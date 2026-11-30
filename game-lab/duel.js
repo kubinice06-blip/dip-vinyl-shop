@@ -1064,12 +1064,15 @@
       const list = [[nm.querySelector(':scope > b'), 1], ...[...els.relics.children].map(e => [e, 1]), ...[...els.pst.children].map(e => [e, 1]), [nm.querySelector('.hpn'), 3]];
       return list.filter(x => x[0]).map(([el, w]) => { const r = el.getBoundingClientRect(); return { el, w, l: r.left - hr.left, r: r.right - hr.left, t: r.top - hr.top, b: r.bottom - hr.top }; }).filter(x => x.r > x.l);
     }
-    function unhideNameRow() { els.p.querySelectorAll('.nmrow .under').forEach(e => e.classList.remove('under')); }
+    function unhideNameRow() { els.p.querySelectorAll('.nmrow .under').forEach(e => e.classList.remove('under')); unshiftHp(); }
+    // 聲望數字讓位（v6 王牌獨立一格：王牌在最右，它的屬性鈕一定蓋到最右的聲望數字）：往左挪到屬性鈕左邊，不藏
+    function unshiftHp() { const h = els.p.querySelector('.nmrow .hpn'); if (h && h._dx) { h._dx = 0; h.style.transform = ''; } }
     // 屬性鈕放哪：跟著打開那張（正上方置中，夾在手牌區裡）。往上蓋到「你」那一列時，先試讓開「你」＋發燒配件／聲望數字，
     //   但只在讓開之後整組的中心還在那張上面（離左右緣 CHIP_IN 以上）時才讓——不然屬性鈕跑到右邊那疊上面、看起來像別張的（審查 F1）。
     //   讓不開就蓋過去：被蓋到的那幾個先藏起來（.under），不露出半截、也不會點到被蓋住的配件（F2）；收回時再出來。
     const CHIP_IN = 6;
     function placeChips(p, W) {
+      unshiftHp();   // 先回原位再量（nameRowItems 量的是現在的位置）
       const pw = els.abpop.offsetWidth, ph = els.abpop.offsetHeight, top = Math.round(p.y - POP_GAP - ph);
       const clampL = l => Math.max(0, Math.min(W - pw, Math.round(l)));
       const nat = clampL(p.x + p.s / 2 - pw / 2);
@@ -1087,6 +1090,16 @@
       els.abpop.style.left = best + 'px';
       els.abpop.style.top = top + 'px';
       const under = new Set(hits(best).map(it => it.el));
+      // 聲望數字被蓋到：往左挪到屬性鈕左邊 6 px（挪過去蓋到的「你」／配件／品味底氣改藏起來）；挪不下（會出到左緣）才照舊藏
+      const hp = items.find(it => it.w > 1);
+      if (hp && under.has(hp.el)) {
+        const dx = Math.round(best - 6 - hp.r);
+        if (hp.l + dx >= 0) {
+          under.delete(hp.el);
+          hp.el._dx = dx; hp.el.style.transform = `translateX(${dx}px)`;
+          all.forEach(it => { if (it.w === 1 && it.t < hp.b && it.b > hp.t && it.l < hp.r + dx + 2 && it.r > hp.l + dx - 2) under.add(it.el); });
+        }
+      }
       all.forEach(it => it.el.classList.toggle('under', under.has(it.el)));
     }
     function layoutHand(animate) {

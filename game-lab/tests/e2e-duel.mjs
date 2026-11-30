@@ -374,15 +374,19 @@ async function runSize(browser, w, h) {
   const errors = [];
   try {
     await boot(page);
-    // ---- 1 版面（v5 手風琴：疊著 → 打開中間那張 → 最左那張 → 王牌；封面同一個大小）
+    // ---- 1 版面（v5 手風琴；v6 王牌獨立一格：王牌固定最右、左邊 5 張平均疊、打開＝浮到最上面、右邊那幾張露右緣一條；疊著 → 打開中間那張 → 最左那張 → 王牌；封面同一個大小）
     const snapHand = () => page.evaluate(() => {
       const D = window.DipLabDuel, rect = el => { if (!el) return null; const b = el.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
       const rectV = el => el && Object.assign(rect(el), { vis: getComputedStyle(el).visibility !== 'hidden' });
       const root = document.querySelector('.dl');
       const rot = t => { const m = getComputedStyle(t).transform; if (!m || m === 'none') return 0; const d = new DOMMatrix(m); return Math.round(Math.atan2(d.b, d.a) * 1800 / Math.PI) / 10; };
       const tiles = [...document.querySelectorAll('.dl [data-tut=hand] .tile:not(.gone)')].map(t => ({ tut: t.dataset.tut, r: rect(t), cv: rect(t.querySelector('.cvw')), up: t.classList.contains('up'), rot: rot(t) }));
-      // 每張露出來的寬：從這張左緣到下一張（蓋在上面那張）左緣
-      const strips = tiles.map((t, k) => k < tiles.length - 1 ? tiles[k + 1].r.l - t.r.l : t.r.w);
+      // 每張露出來（點得到）的寬：沿著手牌那一排（沒浮起那張的 6 成高）逐 px 問 elementFromPoint 是哪一張
+      //   （v6 王牌獨立一格：打開一張時右邊那幾張改左壓右、露右緣一條，「到下一張左緣」的算法不再成立；店主 11-30）
+      const tl = [...document.querySelectorAll('.dl [data-tut=hand] .tile:not(.gone)')], base = tl.find(t => !t.classList.contains('up')) || tl[0];
+      const strips = tl.map(() => 0);
+      if (base) { const br = base.getBoundingClientRect(), y = br.top + br.height * 0.6, hr = document.querySelector('.dl [data-tut=hand]').getBoundingClientRect();
+        for (let x = Math.ceil(hr.left); x < hr.right; x++) { const e = document.elementFromPoint(x + 0.5, y), t = e && e.closest && e.closest('.dl [data-tut=hand] .tile'), j = tl.indexOf(t); if (j >= 0) strips[j]++; } }
       const abs = [...document.querySelectorAll('.dl .pop .ab')].map(b => ({ tut: b.dataset.tut, top: b.classList.contains('top'), r: rect(b) }));
       const x = D.debug(), v = window.DipLabEngine.view(window.__lab.rawDuel());
       return { vh: innerHeight, vw: innerWidth, scroll: [root.scrollHeight, root.clientHeight], doc: [document.documentElement.scrollHeight, document.documentElement.scrollWidth],
@@ -399,16 +403,16 @@ async function runSize(browser, w, h) {
     });
     const inView = (L, list) => list.every(x => x.r.l >= -0.5 && x.r.r <= L.vw + 0.5 && x.r.t >= -0.5 && x.r.b <= L.vh + 0.5);
     const noScroll = L => L.scroll[0] <= L.scroll[1] + 1 && L.doc[0] <= L.vh + 1 && L.doc[1] <= L.vw + 1;
-    // 打開第 k 張（tiles 的索引）：封面跟疊著（F0）一樣大；那張整張露出來（右邊那張的左緣不在它裡面）、浮起、在畫面裡；
-    //   其他照樣疊著（露出 22–35%）；屬性鈕在那張上面、橫向跟那張重疊、不蓋提示句；不捲動；空帶 ≤24
+    // 打開第 k 張（tiles 的索引）：封面跟疊著（F0）一樣大；那張整張露出來（點得到的寬＝整張）、浮起、在畫面裡；
+    //   其他每張都還點得到（露出 ≥22%、≥14 px；v6 王牌獨立一格：右邊那幾張改露右緣一條）；王牌那格整張；屬性鈕在那張上面、橫向跟那張重疊、不蓋提示句；不捲動；空帶 ≤24
     const openCheck = (O, k, F0, nChips) => {
       const up = O.tiles[k], n = O.tiles.length, why = [];
       if (!up || !up.up || O.tiles.filter(t => t.up).length !== 1) why.push('浮起的不是第 ' + k + ' 張');
       if (!O.tiles.every(t => Math.abs(t.r.w - F0) < 0.6 && Math.abs(t.r.h - F0) < 0.6)) why.push('封面大小 ' + O.tiles.map(t => Math.round(t.r.w)).join('/') + ' ≠ ' + Math.round(F0));
-      if (k < n - 1 && O.tiles[k + 1].r.l < up.r.r - 0.5) why.push('右邊那張蓋到打開那張 ' + Math.round(up.r.r - O.tiles[k + 1].r.l) + ' px');
+      if (up && O.strips[k] < F0 - 1.5) why.push('打開那張只露出 ' + O.strips[k] + ' px');
       if (up && !(up.r.t < Math.min(...O.tiles.filter((t, j) => j !== k).map(t => t.r.t)) - 3)) why.push('沒浮起');
       if (!inView(O, O.tiles)) why.push('有封面在畫面外');
-      O.strips.forEach((d, j) => { if (j === k || j === n - 1) return; if (d < 0.22 * F0 - 0.6 || d > 0.35 * F0 + 0.6) why.push('第 ' + j + ' 張露出 ' + Math.round(d) + ' px（' + Math.round(d / F0 * 100) + '%）'); });
+      O.strips.forEach((d, j) => { if (j === k) return; if (j === n - 1 ? d < F0 - 1.5 : (d < 0.22 * F0 - 0.6 || d < 14)) why.push('第 ' + j + ' 張露出 ' + Math.round(d) + ' px（' + Math.round(d / F0 * 100) + '%）'); });
       if (O.abs.length !== nChips) why.push('屬性鈕 ' + O.abs.length + ' 顆');
       if (!O.abs.every(b => b.r.w >= 44 && b.r.h >= 44)) why.push('屬性鈕小於 44');
       if (!inView(O, O.abs)) why.push('屬性鈕在畫面外');
@@ -426,17 +430,19 @@ async function runSize(browser, w, h) {
       (O.st || []).forEach((q, j) => { if (hits(q)) why.push('屬性鈕蓋到品味／底氣 ' + j); });
       if (hits(O.php)) why.push('屬性鈕蓋到聲望數字');
       if (O.php && O.php.vis === false) why.push('聲望數字被藏起來');
-      [O.you, ...(O.rel || []), ...(O.st || [])].forEach(q => { if (q && q.vis === false && !nearGrp(q)) why.push('藏了屬性鈕沒蓋到的「你」／配件／品味底氣'); });
+      // v6 王牌獨立一格：王牌的屬性鈕蓋到最右的聲望數字時，聲望數字往左讓到屬性鈕左邊（不藏）；它挪過去蓋到的「你」／配件／品味底氣可以藏，看得到的不能被它疊到
+      const nearHp = q => O.php && O.php.vis !== false && q.t < O.php.b && q.b > O.php.t && q.l < O.php.r + 3 && q.r > O.php.l - 3;
+      [O.you, ...(O.rel || []), ...(O.st || [])].forEach(q => { if (q && q.vis === false && !nearGrp(q) && !nearHp(q)) why.push('藏了屬性鈕沒蓋到的「你」／配件／品味底氣'); });
+      [O.you, ...(O.rel || []), ...(O.st || [])].forEach(q => { if (q && q.vis !== false && O.php && O.php.vis !== false && q.t < O.php.b - 0.5 && q.b > O.php.t + 0.5 && q.l < O.php.r - 0.5 && q.r > O.php.l + 0.5) why.push('聲望數字疊到看得到的「你」／配件／品味底氣'); });
       if (!noScroll(O)) why.push('捲動');
       if (O.bands.max > 24) why.push('空帶 ' + O.bands.max + ' px（y=' + O.bands.at + '）');
       if (O.oldUi) why.push('還有攤開／虛線框');
       return why;
     };
-    // 審查 F4：打開第 k 張＝只有 k 右邊那疊往右滑開；第 0 張不動、k 和它左邊那幾張不往右、最多往左挪 24 px（360 打開倒數第二張要收 22 px）
+    // v6 王牌獨立一格（店主 11-30）：打開第 k 張＝位置都不動（只換疊的順序；取代審查 F4「只有 k 右邊那疊往右滑開」）
     const moveCheck = (O, C, k) => {
       const d = O.tiles.map((t, j) => t.r.l - C.tiles[j].r.l), why = [];
-      if (Math.abs(d[0]) > 0.6) why.push('第 0 張動了 ' + Math.round(d[0]) + ' px');
-      d.forEach((x, j) => { if (j > 0 && j <= k && (x > 0.6 || x < -24.5)) why.push('第 ' + j + ' 張挪了 ' + Math.round(x) + ' px'); if (j > k && x < 0.5) why.push('右邊第 ' + j + ' 張沒往右滑（' + Math.round(x) + ' px）'); });
+      d.forEach((x, j) => { if (Math.abs(x) > 0.6) why.push('第 ' + j + ' 張橫移了 ' + Math.round(x) + ' px'); });
       return { why, d: d.map(Math.round) };
     };
     const desc = O => `封面 ${O.tiles.map(t => Math.round(t.r.w)).join('/')} px、露出 ${O.strips.map(Math.round).join('/')} px、上緣 ${O.tiles.map(t => Math.round(t.r.t)).join('/')}；屬性鈕 ${O.abs.map(b => b.tut + (b.top ? '*' : '') + ' ' + Math.round(b.r.w) + '×' + Math.round(b.r.h) + '@' + Math.round(b.r.l) + ',' + Math.round(b.r.t)).join('、')}；最大空帶 ${O.bands.max} px`;
@@ -444,10 +450,12 @@ async function runSize(browser, w, h) {
       const F = await snapHand();
       // 店主 17:1x：水平直線（像舊版新接龍）——每張同一個上緣、不轉角；露出左邊約 3 成寬（25–35%）；封面一樣大
       const tops0 = F.tiles.map(t => Math.round(t.r.t)), flat = Math.max(...tops0) - Math.min(...tops0) <= 1 && F.tiles.every(t => !t.rot);
-      const ratio = F.strips.slice(0, -1).map((d, k) => d / F.tiles[k].r.w), okR = ratio.every(x => x >= 0.25 && x <= 0.35);
+      // v6 王牌獨立一格（店主 11-30）：左邊 5 張平均排（前 4 張露出一樣寬、25–45%；第 5 張整張）＋縫 ≥11 px＋王牌整張在最右
+      const ratio = F.strips.slice(0, -2).map((d, k) => d / F.tiles[k].r.w), okR = ratio.every(x => x >= 0.25 && x <= 0.45) && Math.max(...ratio) - Math.min(...ratio) <= 0.03;
+      const gapA = F.tiles.length === 6 ? F.tiles[5].r.l - F.tiles[4].r.r : 0, okSlot = gapA >= 11 && F.strips[4] >= F.tiles[4].r.w - 1.5 && F.strips[5] >= F.tiles[5].r.w - 1.5 && F.tiles[5].r.r <= F.hand.r + 0.5 && F.tiles[5].r.r >= F.hand.r - 1;
       const F0 = F.tiles[0].r.w, same = F.tiles.every(t => Math.abs(t.r.w - F0) < 0.6 && Math.abs(t.r.h - F0) < 0.6);
-      const okF = F.open == null && !F.sel && F.tiles.length === 6 && F.tiles[5].tut === 'hand-ace' && same && inView(F, F.tiles) && noScroll(F) && flat && okR && Math.min(...F.strips) >= 14 && !F.thr && !F.chipRow && !F.oldUi && F.bands.max <= 24 && !F.under;
-      record('1a', size, okF, `疊著：${F.tiles.map(t => t.tut).join(',')}；上緣 ${[...new Set(tops0)].join('/')}、轉角 ${[...new Set(F.tiles.map(t => t.rot))].join('/')}°；封面 ${F.tiles.map(t => Math.round(t.r.w)).join('/')} px，每張露出 ${F.strips.map(Math.round).join('/')} px（${ratio.map(x => Math.round(x * 100)).join('/')}%）；都在畫面裡 ${inView(F, F.tiles)}；最大空帶 ${F.bands.max} px（y=${F.bands.at}）；丟！${F.thr ? '還在' : '沒有'}、星鈕列 ${F.chipRow}（${F.cls}）`);
+      const okF = F.open == null && !F.sel && F.tiles.length === 6 && F.tiles[5].tut === 'hand-ace' && same && inView(F, F.tiles) && noScroll(F) && flat && okR && okSlot && Math.min(...F.strips) >= 14 && !F.thr && !F.chipRow && !F.oldUi && F.bands.max <= 24 && !F.under;
+      record('1a', size, okF, `疊著：${F.tiles.map(t => t.tut).join(',')}；上緣 ${[...new Set(tops0)].join('/')}、轉角 ${[...new Set(F.tiles.map(t => t.rot))].join('/')}°；封面 ${F.tiles.map(t => Math.round(t.r.w)).join('/')} px，每張露出 ${F.strips.map(Math.round).join('/')} px（${ratio.map(x => Math.round(x * 100)).join('/')}%）；王牌格 縫 ${Math.round(gapA)} px、右緣 ${Math.round(F.tiles[5] ? F.tiles[5].r.r : 0)}／手牌區 ${Math.round(F.hand.r)}；都在畫面裡 ${inView(F, F.tiles)}；最大空帶 ${F.bands.max} px（y=${F.bands.at}）；丟！${F.thr ? '還在' : '沒有'}、星鈕列 ${F.chipRow}（${F.cls}）`);
       await shot(page, `${size}-0-stack.png`);
       await tapName(page, 'card-2'); await sleep(320);
       const O = await snapHand(), w2 = openCheck(O, 2, F0, 3).concat(moveCheck(O, F, 2).why);
@@ -467,7 +475,7 @@ async function runSize(browser, w, h) {
       const okA = !wa.length && A.open === 'ace' && A.abs.length === 1 && A.abs[0].tut === 'chip-ace' && stay;
       record('1f', size, okA, `打開王牌（最右）：${wa.join('；') || 'ok'}；其他 5 張跟疊著時同一個位置 ${stay}；${desc(A)}`);
       await shot(page, `${size}-0-openace.png`);
-      // 1h 每一張都打開一次（疊著 → 點那一條）：版面＋只有右邊那疊滑開（F4）
+      // 1h 每一張都打開一次（疊著 → 點那一條）：版面＋位置都不動（v6 王牌獨立一格；原本 F4 只有右邊那疊滑開）
       const hs = [];
       for (let k = 0; k < 5; k++) {
         await page.evaluate(() => window.DipLabDuel.select(null)); await sleep(250);
@@ -556,7 +564,7 @@ async function runSize(browser, w, h) {
       }
       await tapName(page, 'card-2'); await sleep(320);
       const s3 = await snapHand();
-      const ov3 = s3.strips[1] < s3.tiles[1].r.w - 0.5 && s3.tiles[3].r.l >= s3.tiles[2].r.r - 0.5;
+      const ov3 = s3.strips[1] < s3.tiles[1].r.w - 0.5 && s3.strips[2] >= s3.tiles[2].r.w - 1.5 && s3.strips[3] >= 14;   // v6：右邊那張（card-3）還露一條點得到
       record(3, size, s3.open === 2 && s3.sel && s3.sel.i === 2 && s3.abs.length === 3 && s3.abs.every(b => /^chip-2-/.test(b.tut)) && ov3, `點 card-2 → 換成 ${short(s3.sel)}；屬性鈕 ${s3.abs.map(b => b.tut).join(',')}；card-1 又被蓋回去、card-2 整張露出來 ${ov3}`);
       await tapName(page, 'card-2'); await sleep(400);
       const s4 = await page.evaluate(() => { const x = window.DipLabDuel.debug(); return { phase: x.phase, n: x.n, busy: x.busy, open: x.open, sel: x.sel, ab: document.querySelectorAll('.dl .pop .ab').length, leg: !document.querySelector('.dl .trileg').hidden }; });

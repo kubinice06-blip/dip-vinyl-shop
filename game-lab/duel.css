@@ -26,7 +26,7 @@
 .dl .nmrow{display:flex;align-items:baseline;height:20px;min-width:0}
 .dl .nmrow>b{font-size:15px;letter-spacing:.06em;white-space:nowrap;margin-right:8px}
 .dl .nmrow .sp{flex:1}
-.dl .nmrow .hpn{font:700 13px var(--dl-mono);white-space:nowrap;flex:none}
+.dl .nmrow .hpn{font:700 13px var(--dl-mono);white-space:nowrap;flex:none;transition:transform .14s ease-out}   /* v6：王牌的屬性鈕蓋到時往左讓位（duel.js placeChips） */
 .dl .nmrow .hpn span{font:400 10px var(--dl-zh);color:var(--gray,#888);margin-right:4px}
 /* 名字列放不下（duel.js fitRow；審查 #8）：tight 先收「他還有 N 張」的字（條留著）；tight2 再收「聲望」兩字、名字可以省略號——聲望數字永遠在畫面裡 */
 .dl .nmrow.tight .pile small{display:none}
