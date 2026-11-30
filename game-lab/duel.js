@@ -1003,7 +1003,7 @@
     //     要改回整排置中：x0 改成 xc（那時候打開一張，k 和左邊會一起往左挪 30–50 px）。
     //   打開最右那張（王牌／最後一張）：本來就整張露出來，只浮起，其他不動。
     // 王牌獨立一格（v6 店主 11-30）：這場有王牌（S.v.aceCard）就開。王牌固定在最右、整張露出；其他手牌平均排在左邊剩下的寬（疊著等距錯開），
-    //   打開一張＝那張浮起來、蓋到最上面整張露出（左邊那組放不下「往旁邊攤開」的兩張整張＋縫）；王牌用掉了＝那一格留著（虛線框），手牌不跟著跳
+    //   打開一張＝那張浮起來、蓋到最上面整張露出，右邊那幾張改成露右緣一條（左邊那組放不下「往旁邊攤開」的兩張整張＋縫）；王牌用掉了＝那一格留著（虛線框），手牌不跟著跳
     const aceSlotOn = () => !!(S.v && S.v.aceCard);
     function slotGeom(n, W, H, openIdx, hasAce) {
       const L = S.lay || {}, m = hasAce ? n - 1 : n;
@@ -1016,7 +1016,12 @@
       const pos = [];
       for (let k = 0; k < m; k++) pos.push({ x: Math.round(x0 + k * dx), y: y0, s: F, z: k + 1 });
       if (hasAce) pos.push({ x: W - F, y: y0, s: F, z: m + 1 });
-      if (openIdx != null && openIdx >= 0 && openIdx < m) pos[openIdx].z = m + 2;   // 打開那張蓋到最上面
+      // 打開那張蓋到最上面；它右邊那幾張改成「左邊壓右邊」——每張露出右緣一條（寬跟疊著時一樣），左邊那幾張照舊露左緣一條：
+      //   位置都不動，只換疊的順序，每張都還點得到（店主 11-30「這樣豈不是點不到下面的牌了嗎」）
+      if (openIdx != null && openIdx >= 0 && openIdx < m) {
+        pos[openIdx].z = m + 2;
+        for (let k = openIdx + 1; k < m; k++) pos[k].z = m + 1 - (k - openIdx);
+      }
       return { F, dx: Math.round(dx), w: Math.round(dx), wl: Math.round(dx), x0, y0, pos, slotX: W - F };
     }
     function handGeom(n, W, H, openIdx, hasAce) {
