@@ -1170,21 +1170,24 @@
       if (e && e.timeStamp && e.timeStamp < t0 - 1) return;     // 叫出這則的那一下不算
       document.removeEventListener('pointerdown', h, true);
       if (S.soft !== cur) return;
-      if (cur.k < cur.lines.length - 1) { cur.k++; setTimeout(function () { if (S.soft === cur) showSoft(cur); }, 0); return; }
-      dismissSoft('tap');
+      // v6（店主 11-30「我點任何地方都會跳老闆教學」）：只有點老闆的泡泡才換下一句；點別的地方＝整則收掉、算看過（那一下照樣點到底下的東西）
+      var bub = S.root && S.root._ && S.root._.bub, onBub = false;
+      try { onBub = !!(bub && e && e.target && bub.contains(e.target)); } catch (_) {}
+      if (onBub && cur.k < cur.lines.length - 1) { cur.k++; setTimeout(function () { if (S.soft === cur) showSoft(cur); }, 0); return; }
+      dismissSoft(onBub ? 'tap' : 'away');
     };
     cur.off = function () { document.removeEventListener('pointerdown', h, true); };
     // 馬上開始聽（B-map-hint-leak：晚聽的話，那段時間點了收不掉，就被帶進下一個畫面）
     setTimeout(function () { if (S.soft === cur) document.addEventListener('pointerdown', h, true); }, 0);
   }
-  // how：'tap'＝玩家點掉（最後一句停滿 1.2 s 才算看過）；其他（換畫面、教學開始）＝收掉、下次再出
+  // how：'tap'＝玩家點泡泡點完最後一句、'away'＝玩家點了別的地方 → 都算看過（v6 店主 11-30：不再因為點太快就整則重來）；
+  //   'ui'（開抽屜、下一位、換畫面）＝收掉：第一次被收、下次回來再出一次（從頭）；第二次又被收掉就算看過了（V5-play-2；v6 起不看停留多久，最多出兩次）
   function dismissSoft(how) {
     var cur = S.soft; if (!cur) return;
     if (cur.off) cur.off();
     S.soft = null;
-    if (how === 'tap' && cur.lineAt && now() - cur.lineAt >= READ_MS) markSeen(cur.id);
-    // 看了一會兒（≥ READ_MS）才被別的動作收掉（開抽屜、下一位）：下次回來再出一次；第二次又被收掉就算看過了，不再每關一次抽屜就從第一句重來（V5-play-2）
-    else if (how === 'ui' && cur.shownAt && now() - cur.shownAt >= READ_MS) { if (S.softCut[cur.id]) markSeen(cur.id); else S.softCut[cur.id] = true; }
+    if (how === 'tap' || how === 'away') markSeen(cur.id);
+    else if (how === 'ui' && cur.shownAt) { if (S.softCut[cur.id]) markSeen(cur.id); else S.softCut[cur.id] = true; }
     if (!S.lesson) setShow(null);
     setTimeout(pumpSoft, 200);
   }
