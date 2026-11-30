@@ -6482,7 +6482,8 @@
   }
 
   // ======================================================================= 試玩捷徑（v6，店主 11-28；只在預覽站或 ?try=1，TRY）
-  //   左上角半透明「試玩」小鈕 → 小面板：跳過序章／直接到市集挖寶攤／叫想切磋的熟客進店／背景音樂狀態。
+  //   左上角半透明「試玩」小鈕 → 小面板：一顆鈕直接到一個改過的地方（店主 11-30「測試網址讓我直接測試修改的部分就好」）——
+  //   店內背景音樂／熟客找你切磋／市集挖寶攤／王牌獨立一格（直接開打）／老闆第一次來客提示（重看）／跳過序章；在哪個畫面按都行（沒有一趟就開一趟）。
   //   全走現有的除錯鉤子（__lab.jump、__lab.crowd.enc、__lab.bgm、engine jumpTo／stallSession、stalls station），不另寫遊戲邏輯。
   //   正在演序章、開頭旁白、劇情、對決的時候＝改好存檔重新整理（那些流程的計時器換畫面停不掉）；sessionStorage 記著重新整理後接著做哪一件
   var TRY_SS = 'dipGameLab_try';
@@ -6525,6 +6526,30 @@
     if (s && s.mode === 'market' && s.phase === 'grid' && qs('.st-mk .st-mt', app())) { try { if (X.station('dig')) return; } catch (e) { console.error(e); } }
     if (n < 40 && UI.screen === 'night') setTimeout(function () { tryEnterDig(n + 1); }, 250);
   }
+  // 確保在來客畫面、這一位等你開打：沒有一趟（或還在序章）＝當作序章打完、開一趟；正在演開頭旁白／劇情／對決、舞台還沒好＝重新整理接著做（act）
+  function tryNight(act) {
+    var r = save.run, fresh = !r || r.over || inPrologue(r);
+    if (fresh || UI.intro || UI.screen === 'scene' || UI.screen === 'duel' || !UI.stage || !UI.stallsOk) {
+      if (fresh) createRun({ ace: tryNewbie(), prologue: false });
+      tryReload(act); return false;
+    }
+    if (UI.screen !== 'night' || E.nextStep(r) !== 'fight') W.__lab.jump(Math.max(1, r.pos | 0));
+    return true;
+  }
+  // 等來客畫面站穩（沒在走位、沒開面板）再做 fn（最多等 10 秒）
+  function tryOnNight(fn, n) {
+    var r = save.run, ok = r && UI.screen === 'night' && E.nextStep(r) === 'fight' && !UI.going && !qs(':scope > .lb-sheet', UI.panel || D.body);
+    if (ok) { setTimeout(fn, 700); return; }
+    if ((n | 0) < 40) setTimeout(function () { tryOnNight(fn, (n | 0) + 1); }, 250);
+  }
+  // 店內背景音樂：直接進店（包包裡的唱片照輪播）＋面板開著看狀態
+  function tryBgm() { if (!tryNight('bgm')) return; tryOnNight(function () { tryPanel(true, true); }); }
+  // 熟客找你切磋：直接進店再叫一位熟客（③）
+  function trySparGo() { if (!tryNight('spar')) return; tryOnNight(function () { trySpar(); }); }
+  // 王牌獨立一格：直接開打這一位（＝按「下一位」）
+  function tryDuel() { if (!tryNight('duel')) return; tryOnNight(function () { if (UI.screen === 'night') nextGuest(); }); }
+  // 老闆第一次來客提示：把「看過」拿掉、重新整理（教學那邊記在記憶體裡的也一起清掉）→ 進店就出
+  function tryHint() { if (save.seen) delete save.seen.night; tryReload('hintGo'); }
   // ③ 叫一位想切磋的熟客進店（__lab.crowd.enc：他照路人一樣推門進來逛，點他聊天才有切磋）。第一次玩那一趟第 1 位店裡還沒開人流、這一位是傳說藏家（不切磋）＝先跳到下一位
   function trySpar() {
     var r = save.run;
@@ -6554,22 +6579,23 @@
     var h = ''; try { h = tryBgmLines().map(function (s) { return '<div>' + esc(s) + '</div>'; }).join(''); } catch (e) { console.error(e); }
     if (bg.innerHTML !== h) bg.innerHTML = h;
   }
-  function tryPanel(open) {
+  function tryPanel(open, showBgm) {
     if (UI.tryPanel) { UI.tryPanel.remove(); UI.tryPanel = null; clearInterval(UI.tryIv); UI.tryIv = 0; }
     if (UI.tryChip) UI.tryChip.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (!open) return;
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
-      ['skip', 'dig', 'spar', 'bgm'].map(function (k) { return '<button type="button" class="lb-btn two wide" data-t="' + k + '">' + esc(TK(k)) + '<span class="sub">' + esc(TK(k + 'Sub')) + '</span></button>'; }).join('') +
+      ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(function (k) { return '<button type="button" class="lb-btn two wide" data-t="' + k + '">' + esc(TK(k)) + '<span class="sub">' + esc(TK(k + 'Sub')) + '</span></button>'; }).join('') +
       '<div class="bg" hidden aria-live="polite"></div><p class="nt">' + esc(TK('note')) + '</p>');
     p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', TK('title'));
     D.body.appendChild(p); UI.tryPanel = p;
+    if (showBgm) { qs('.bg', p).hidden = false; setTimeout(tryBgmShow, 0); }
     p.addEventListener('click', function (e) {
       e.stopPropagation();
       var b = e.target.closest && e.target.closest('[data-t]'); if (!b) return;
       var t = b.getAttribute('data-t');
-      if (t === 'bgm') { var bg = qs('.bg', p); bg.hidden = !bg.hidden; tryBgmShow(); return; }
       tryPanel(false);
-      if (t === 'skip') tryFresh(); else if (t === 'dig') tryDig(); else if (t === 'spar') trySpar();
+      if (t === 'skip') tryFresh(); else if (t === 'dig') tryDig(); else if (t === 'spar') trySparGo();
+      else if (t === 'bgm') tryBgm(); else if (t === 'duel') tryDuel(); else if (t === 'hint') tryHint();
     });
     UI.tryIv = setInterval(tryBgmShow, 1000);
   }
@@ -6587,6 +6613,10 @@
     if (UI.screen !== 'title' || !UI.stage || !UI.stallsOk) { if (n < 60) setTimeout(function () { tryResume(act, n + 1); }, 200); return; }
     if (act === 'fresh') toast(TK('skipOk'));
     else if (act === 'dig') tryDig();
+    else if (act === 'bgm') tryBgm();
+    else if (act === 'spar') trySparGo();
+    else if (act === 'duel') tryDuel();
+    else if (act === 'hintGo') tryNight('hintGo');
   }
 
   // ======================================================================= boot

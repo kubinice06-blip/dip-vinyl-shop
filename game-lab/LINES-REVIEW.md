@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 1899（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 1903（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -1369,17 +1369,21 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・skipSub | 當作序章打完、回到標題，按推門就開一趟 | 本規格新寫 | `tryKit.ui.skipSub` |
 | （畫面字）・skipOk | 序章跳過了，按推門開一趟。 | 本規格新寫 | `tryKit.ui.skipOk` |
 | （畫面字）・skipDone | 序章早就打完了。 | 本規格新寫 | `tryKit.ui.skipDone` |
-| （畫面字）・dig | 直接到市集挖寶攤 | 本規格新寫 | `tryKit.ui.dig` |
-| （畫面字）・digSub | 跳到這一趟的市集，直接進挖寶攤 | 本規格新寫 | `tryKit.ui.digSub` |
+| （畫面字）・dig | 市集挖寶攤 | 本規格新寫 | `tryKit.ui.dig` |
+| （畫面字）・digSub | 直接進挖寶攤：三張蓋著挑一張 | 本規格新寫 | `tryKit.ui.digSub` |
 | （畫面字）・digFail | 這一趟跳不到市集。 | 本規格新寫 | `tryKit.ui.digFail` |
-| （畫面字）・spar | 叫一位想切磋的熟客進店 | 本規格新寫 | `tryKit.ui.spar` |
-| （畫面字）・sparSub | 來客畫面才叫得來；點他聊天才有切磋 | 本規格新寫 | `tryKit.ui.sparSub` |
+| （畫面字）・spar | 熟客找你切磋 | 本規格新寫 | `tryKit.ui.spar` |
+| （畫面字）・sparSub | 直接進店叫一位熟客；點他聊天才有切磋 | 本規格新寫 | `tryKit.ui.sparSub` |
 | （畫面字）・sparWhere | 先到來客畫面（客人等你開打時）再按。 | 本規格新寫 | `tryKit.ui.sparWhere` |
 | （畫面字）・sparOff | 店裡的人流關著，叫不來。 | 本規格新寫 | `tryKit.ui.sparOff` |
 | （畫面字）・sparBusy | 這一位剛切磋過，換下一位客人再叫。 | 本規格新寫 | `tryKit.ui.sparBusy` |
 | （畫面字）・sparCome | {name}進店了，點他聊天才會問你要不要切磋。 | 本規格新寫 | `tryKit.ui.sparCome` |
-| （畫面字）・bgm | 背景音樂狀態 | 本規格新寫 | `tryKit.ui.bgm` |
-| （畫面字）・bgmSub | 有沒有在響、放哪張、音量 | 本規格新寫 | `tryKit.ui.bgmSub` |
+| （畫面字）・bgm | 店內背景音樂 | 本規格新寫 | `tryKit.ui.bgm` |
+| （畫面字）・bgmSub | 直接進店放包包裡的唱片，下面看有沒有在響 | 本規格新寫 | `tryKit.ui.bgmSub` |
+| （畫面字）・duel | 王牌獨立一格 | 本規格新寫 | `tryKit.ui.duel` |
+| （畫面字）・duelSub | 直接開打這一位，看手牌排法 | 本規格新寫 | `tryKit.ui.duelSub` |
+| （畫面字）・hint | 老闆第一次來客提示 | 本規格新寫 | `tryKit.ui.hint` |
+| （畫面字）・hintSub | 重新看一次；點泡泡換句、點別處就收 | 本規格新寫 | `tryKit.ui.hintSub` |
 | （畫面字）・bgmOn | 在響 | 本規格新寫 | `tryKit.ui.bgmOn` |
 | （畫面字）・bgmOff | 沒在響：{why} | 本規格新寫 | `tryKit.ui.bgmOff` |
 | （畫面字）・whyZone | 這個畫面不放背景音樂 | 本規格新寫 | `tryKit.ui.whyZone` |
