@@ -181,6 +181,8 @@
 .dl .tile{position:absolute;left:0;top:0;width:60px;height:60px;transform-origin:50% 60%;
   transition:transform .18s cubic-bezier(.2,.7,.3,1),width .18s cubic-bezier(.2,.7,.3,1),height .18s cubic-bezier(.2,.7,.3,1)}
 .dl .hand.noanim .tile{transition:none}
+.dl .hand .aceslot{position:absolute;box-sizing:border-box;border:1px dashed #cfcfcf;display:grid;place-items:center;color:#b5b5b5;font-size:12px;letter-spacing:.1em;pointer-events:none}   /* v6 王牌獨立一格：王牌用掉了那格留著 */
+.dl .hand .aceslot[hidden]{display:none}
 .dl .tile .cvw{position:relative;display:block;width:100%;height:100%;-webkit-touch-callout:none}
 .dl .tile .cv{width:100%;height:100%;box-shadow:-2px 2px 5px rgba(0,0,0,.18)}
 .dl .tile.ace .cv{outline:2px solid var(--gold,#b8860b);outline-offset:-1px}

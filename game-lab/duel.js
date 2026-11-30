@@ -96,6 +96,7 @@
   const STACK_DX = 0.3;   // 疊著（店主 17:1x：不要扇形，水平直線像舊版新接龍）：同一條線上每張往右錯開 3 成寬，不轉角、不成弧形
   const OPEN_MIN = 0.22;   // 打開一張時寬度不夠：其他疊著的牌露出來的那一條先收窄（3 成 → 最窄 22%），還不夠才把所有封面一起縮小（sizeBoard）
   const OPEN_GAP = 4;      // 打開那張跟右邊那疊之間留的縫
+  const ACE_GAP = 12;      // v6（店主 11-30「王牌移到右側獨立位子，其他牌平均放在剩下的空位」）：王牌一格固定在手牌區最右、跟左邊那組隔開這麼寬
   const LIFT = 6, POP_GAP = 4;   // 打開那張浮起 6 px；屬性鈕在它上面 4 px（屬性鈕往上蓋「你」那一列，不能再高：390／375 會蓋到相剋圖例的「硬」）
   const RUSH_MS = 350;     // 丟出後 350 ms 內的點擊不算「加速這一手」
   const DBL_MS = 320, DBL_PX = 24;   // 點一張打開後，同一個位置 320 ms 內的第二下＝雙擊的第二下：不算「再點打開那張＝收回」（不會一開就關）
@@ -1001,7 +1002,25 @@
     //     右邊那疊露出來的那一條先收窄（最窄 OPEN_MIN）；還放不下（360 打開後面幾張、390／430 打開倒數第二張）才把 k 左邊那幾條收窄、k 往左挪一點（最多 22 px，360）。
     //     要改回整排置中：x0 改成 xc（那時候打開一張，k 和左邊會一起往左挪 30–50 px）。
     //   打開最右那張（王牌／最後一張）：本來就整張露出來，只浮起，其他不動。
-    function handGeom(n, W, H, openIdx) {
+    // 王牌獨立一格（v6 店主 11-30）：這場有王牌（S.v.aceCard）就開。王牌固定在最右、整張露出；其他手牌平均排在左邊剩下的寬（疊著等距錯開），
+    //   打開一張＝那張浮起來、蓋到最上面整張露出（左邊那組放不下「往旁邊攤開」的兩張整張＋縫）；王牌用掉了＝那一格留著（虛線框），手牌不跟著跳
+    const aceSlotOn = () => !!(S.v && S.v.aceCard);
+    function slotGeom(n, W, H, openIdx, hasAce) {
+      const L = S.lay || {}, m = hasAce ? n - 1 : n;
+      let F = L.F || 80;
+      F = Math.max(30, Math.min(F, Math.floor((W - 8 - ACE_GAP) / (2 + STACK_DX * Math.max(0, m - 1)))));
+      const y0 = Math.max(Math.min(LIFT + 3, H - F), Math.round((H - F) / 2 + 1));
+      const R = W - F - ACE_GAP;                              // 左邊那組可以用的寬（王牌格左緣再往左 ACE_GAP）
+      const dx = m > 1 ? Math.min(F + 8, (R - F) / (m - 1)) : 0;
+      const x0 = m > 1 && dx >= F + 8 ? Math.round((R - F - dx * (m - 1)) / 2) : 0;   // 張數少、排得開：那組在左邊置中
+      const pos = [];
+      for (let k = 0; k < m; k++) pos.push({ x: Math.round(x0 + k * dx), y: y0, s: F, z: k + 1 });
+      if (hasAce) pos.push({ x: W - F, y: y0, s: F, z: m + 1 });
+      if (openIdx != null && openIdx >= 0 && openIdx < m) pos[openIdx].z = m + 2;   // 打開那張蓋到最上面
+      return { F, dx: Math.round(dx), w: Math.round(dx), wl: Math.round(dx), x0, y0, pos, slotX: W - F };
+    }
+    function handGeom(n, W, H, openIdx, hasAce) {
+      if (aceSlotOn()) return slotGeom(n, W, H, openIdx, hasAce);
       const L = S.lay || {};
       let F = L.F || 80;
       F = Math.min(F, Math.floor((W - 8) / (1 + STACK_DX * Math.max(0, n - 1))));
@@ -1075,7 +1094,14 @@
       const open = openIdx >= 0;
       els.hand.classList.toggle('open', open); root.classList.toggle('hopen', open);
       const still = !animate || rm();
-      const g = handGeom(n, W, H, open ? openIdx : null), pos = g.pos;
+      const hasAce = n > 0 && idOf(tiles[n - 1]) === 'ace';
+      const g = handGeom(n, W, H, open ? openIdx : null, hasAce), pos = g.pos;
+      // 王牌格用掉了（不在手牌裡）：那一格留虛線框（v6 王牌獨立一格）
+      if (aceSlotOn() && g.slotX != null) {
+        if (!els.aceSlot) { els.aceSlot = document.createElement('div'); els.aceSlot.className = 'aceslot'; els.aceSlot.setAttribute('aria-hidden', 'true'); els.aceSlot.textContent = T('aceSlot'); els.hand.appendChild(els.aceSlot); }
+        els.aceSlot.hidden = hasAce;
+        els.aceSlot.style.cssText = `left:${g.slotX}px;top:${g.y0}px;width:${g.F}px;height:${g.F}px`;
+      } else if (els.aceSlot) els.aceSlot.hidden = true;
       if (open) { const p = pos[openIdx]; p.y -= LIFT; p.up = true; }   // 疊放順序照舊（右邊那疊在上面）：打開＝右邊那疊滑開把它露出來，像新接龍
       S.handGeom = { F: g.F, dx: g.dx, w: g.w, wl: g.wl, x0: g.x0, y0: g.y0, n, open: open ? openIdx : null };
       // 位置沒變的那張不碰（fit() 每次都會重排一次：不能把正在滑的那張打斷成直接跳到終點）
@@ -1150,7 +1176,9 @@
       // 手牌封面（疊著、打開都同一個大小）：手牌區放得下的最大，不超過牌桌封面的 7 成、128 px（牌桌那兩張才是主角）；
       //   直線疊法上下各留的空不能超過約 24 px（FIXLIST 9）→ 430×932 牌桌封面上限 196、手牌 128；
       //   寬：疊著一排（F＋5×3 成）放得下，而且打開一張（兩張整張＋其他四條收到最窄 22%＋縫）也放得下——寬度不夠先收窄那幾條，還不夠才整排一起縮小
-      const byWStack = Math.floor((hw - 8) / (1 + STACK_DX * (n - 1))), byWOpen = Math.floor((hw - OPEN_GAP) / (2 + OPEN_MIN * (n - 2)));
+      const slot = aceSlotOn();   // 王牌獨立一格：左邊那組（n − 1 張）疊著＋縫＋王牌整張放得下就好（打開＝浮到最上面，不用多留攤開的寬）
+      const byWStack = slot ? Math.floor((hw - 8 - ACE_GAP) / (2 + STACK_DX * (n - 2))) : Math.floor((hw - 8) / (1 + STACK_DX * (n - 1))),
+        byWOpen = slot ? Infinity : Math.floor((hw - OPEN_GAP) / (2 + OPEN_MIN * (n - 2)));
       const F = Math.max(44, Math.min(Math.round(scv * HAND_R), 128, Math.floor((handH - HAND_PAD) / HAND_K), byWStack, byWOpen));
       S.lay = { F, handH, handMin, scv };
       layoutHand(false);
