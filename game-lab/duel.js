@@ -1011,8 +1011,10 @@
       F = Math.max(30, Math.min(F, Math.floor((W - 8 - ACE_GAP) / (2 + STACK_DX * Math.max(0, m - 1)))));
       const y0 = Math.max(Math.min(LIFT + 3, H - F), Math.round((H - F) / 2 + 1));
       const R = W - F - ACE_GAP;                              // 左邊那組可以用的寬（王牌格左緣再往左 ACE_GAP）
-      const dx = m > 1 ? Math.min(F + 8, (R - F) / (m - 1)) : 0;
-      const x0 = m > 1 && dx >= F + 8 ? Math.round((R - F - dx * (m - 1)) / 2) : 0;   // 張數少、排得開：那組在左邊置中
+      // 間距照滿手（手牌上限 handSize 張）算、不照現在幾張：丟出一張＝右邊那幾張往左補位，抽新牌＝接在最右；不會每手整排重新攤開又收回（e2e-encore 375 抓到）
+      const HS = Math.max(m, (E.CFG && E.CFG.handSize) || 5);
+      const dx = HS > 1 ? Math.min(F + 8, (R - F) / (HS - 1)) : 0;
+      const x0 = HS > 1 && dx >= F + 8 ? Math.round((R - F - dx * (HS - 1)) / 2) : 0;   // 滿手也排得開（不會發生在 5 張）：那組在左邊置中
       const pos = [];
       for (let k = 0; k < m; k++) pos.push({ x: Math.round(x0 + k * dx), y: y0, s: F, z: k + 1 });
       if (hasAce) pos.push({ x: W - F, y: y0, s: F, z: m + 1 });
