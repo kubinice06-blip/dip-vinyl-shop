@@ -1001,18 +1001,21 @@ async function runIndex(browser, w, h) {
         lines.push(await page.evaluate(() => ((document.querySelector('#tut .tut-bub .tx') || {}).textContent || '').trim()));
         // 泡泡不蓋對戰台（shop:deck 的框）
         cover.push(await page.evaluate(() => { const b = document.querySelector('#tut .tut-bub'), d = window.__lab.stage.hotRect('deck'); if (!b || !d) return null; const q = b.getBoundingClientRect(); return q.bottom > d.top && q.top < d.bottom && q.right > d.left && q.left < d.right; }));
-        if (k < 3) await page.evaluate(() => document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })));
+        // v6（店主 11-30）：只有點老闆的泡泡才換句；點別處＝整則收掉、算看過
+        if (k < 3) await page.evaluate(() => { const b = document.querySelector('#tut .tut-bub'); (b || document).dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); });
       }
+      if (on) { await sleep(250); await page.evaluate(() => document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }))); await sleep(400); }
+      const eAway = on && await page.evaluate(() => { const t = document.getElementById('tut'); return !(t && /\bon\b/.test(t.className)) && !!window.__lab.save.seen.night; });
       const errs = page._errors.slice();
       const okA = !a.ts.includes(U.hint) && !a.seen;
       const okB = b.nud && b.at >= 300 && (b.ts.includes(U.hint) || b2.ts.includes(U.hint)) && b2.seen && b2.stored && /櫃檯/.test(U.hint) && /賣給老闆/.test(U.hint) && bTab === 'sell' && !b2.lock && !b2.lockSeen;
       const okC = !c.ts.includes(U.hint) && !c.nud && c.lock && c.lockSeen;
       const okD = d.seen && !d.ts.includes(U.hint);
       const okF = f.ace && !f.seen && !f.ts.includes(U.hint);
-      const okE = on && U.intro.length === 4 && lines.length === 4 && lines.every((t, k) => t === U.intro[k]) && /對戰台/.test(lines[0]) && /櫃檯/.test(lines[3]) && /半價/.test(lines[3]) && cover.every(x => x === false);
+      const okE = on && U.intro.length === 4 && lines.length === 4 && lines.every((t, k) => t === U.intro[k]) && /對戰台/.test(lines[0]) && /櫃檯/.test(lines[3]) && /半價/.test(lines[3]) && cover.every(x => x === false) && eAway;
       record(31, size, okA && okB && okC && okD && okE && okF && !errs.length,
         `包包 9 張：不提示 ${okA}；包包 12 張（舊存檔 seen.bagSell）：${b.at} ms 老闆「！」＋櫃檯描框 ${b.nud}、吐司「${U.hint}」${b.ts.includes(U.hint) || b2.ts.includes(U.hint)}、存檔記下 ${b2.stored}、點櫃檯開 ${bTab}；` +
-        `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換王牌的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 4 句「${lines[3] || ''}」、蓋到對戰台 ${JSON.stringify(cover)} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
+        `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換王牌的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 4 句「${lines[3] || ''}」、蓋到對戰台 ${JSON.stringify(cover)}、點別處整則收掉＋看過 ${eAway} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
     });
     return true;
   } finally {
