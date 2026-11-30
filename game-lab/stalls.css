@@ -249,6 +249,11 @@ button.st-sleeve.back{cursor:pointer;}
 .st-cup3 small{font-size:11px;font-weight:400;line-height:1.35;}
 .st-cup3 small.sw{color:var(--red);}
 .lb-btn.pri.st-cup3 small.sw{color:#ffb3bb;}
+/* v6 第 2 段（C.repWear）冬瓜茶順便洗哪張：專輯名可能很長，最多兩行（讀屏照全文） */
+.st-cup3 small.wsh{color:var(--gold-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;}
+.st-cup3 small.wsh .wa{display:inline-block;max-width:5.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;}   /* 只截專輯名，「耐聽回滿」照看得到 */
+.lb-btn.pri.st-cup3 small.wsh{color:#ffe08a;}
+.lb-sheet.st-mk .st-wsh{margin-top:4px;color:var(--gold-ink);}
 /* 小物攤：左＝配件兩件（I-3a 那排）、右＝轉蛋機（投幣：點搖桿 → 晃 → 蛋掉出來 → 點蛋打開，停住） */
 .st-gear2{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;align-items:start;margin-top:4px;}
 .st-gear2 .st-rrow{flex-wrap:wrap;}

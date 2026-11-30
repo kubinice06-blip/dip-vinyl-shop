@@ -281,8 +281,11 @@ export function shapeProblems(C, E) {
     const want = { normal: String(GH.normal), elite: String(GH.elite), boss: String(GH.boss) };
     ok(JSON.stringify(C.rules.hpText) === JSON.stringify(want), 'rules.hpText 要＝無限試煉的客人聲望 C.trial.guestHp ' + JSON.stringify(want));
     const foot = (C.rules.foot || []).join('');
-    ok(foot.includes('你開局 ' + E.CFG.playerHp + ' 聲望（升級會加）') && foot.includes('回 ' + ((C.trial || {}).heal)) && /\{normal\}.*\{boss\}/.test(foot),
-      'rules.foot：你開局 ' + E.CFG.playerHp + ' 聲望（升級會加；＝CFG.playerHp）、打贏回 ' + ((C.trial || {}).heal) + '（＝C.trial.heal）＋{normal}／{boss}');
+    // v6 第 2 段（C.repWear）：開局照 C.trial.youHp（關掉退回 12 時 CFG.playerHp 不用跟著改）；一般客人回 healNormal、菁英藏家回 heal 都要寫
+    const TR = C.trial || {}, hn = Number.isInteger(TR.healNormal) ? TR.healNormal : null;
+    //   有 healNormal 時那一行放不下客人聲望（規則卡 375×548 不捲；content.js 註解）＝不要求 {normal}／{boss}
+    ok(foot.includes('你開局 ' + TR.youHp + ' 聲望（升級會加）') && (hn != null ? foot.includes('打贏回 ' + hn + '；菁英、藏家回 ' + TR.heal + '。') : foot.includes('回 ' + TR.heal) && /\{normal\}.*\{boss\}/.test(foot)),
+      'rules.foot：你開局 ' + TR.youHp + ' 聲望（升級會加；＝C.trial.youHp）、' + (hn != null ? '打贏回 ' + hn + '；菁英、藏家回 ' + TR.heal + '。（＝healNormal／heal）' : '打贏回 ' + TR.heal + '（＝C.trial.heal）＋{normal}／{boss}'));
     ok(/品味/.test(foot) && /底氣/.test(foot) && /最多擋一半/.test(foot), 'rules.foot：要說明品味／底氣（對決名字列的「品」「底」小籤；審查 #11）');
   }
 
@@ -332,8 +335,10 @@ function shapeTrial(C, E, ok) {
   ok(JSON.stringify(T.classes) === JSON.stringify(['normal', 'normal', 'normal', 'elite', 'boss']) && (!E.TRIAL || JSON.stringify(T.classes) === JSON.stringify(E.TRIAL.classes)),
     'trial.classes：一輪 5 位＝一般 3、菁英、藏家（店主定；＝engine TRIAL.classes）');
   ok(int(T.retry, 0), 'trial.retry：每輪說情次數（整數 ≥0）');
-  ok(T.youHp === E.CFG.playerHp, 'trial.youHp 要＝engine CFG.playerHp（' + E.CFG.playerHp + '）');
+  // v6 第 2 段（C.repWear）：開著＝youHp 14＝CFG.playerHp；關掉退回＝youHp 12（CFG.playerHp 只用在沒有 run 的對決，退回不用改）
+  ok(T.youHp === E.CFG.playerHp || ((C.repWear || {}).on === false && T.youHp === 12), 'trial.youHp 要＝engine CFG.playerHp（' + E.CFG.playerHp + '；C.repWear 關掉時 12）');
   ok(int(T.heal, 0) && T.heal <= T.youHp, 'trial.heal：打贏回幾點（整數）');
+  ok(T.healNormal == null || (int(T.healNormal, 0) && T.healNormal <= T.heal), 'trial.healNormal：打贏一般客人回幾（整數、≤ heal；null＝跟 heal 一樣）');
   const GH = T.guestHp || {};
   ok(['normal', 'elite', 'boss'].every(k => int(GH[k], 1)) && GH.boss >= GH.normal && GH.elite >= GH.normal, 'trial.guestHp：一般／菁英／藏家（整數、藏家 ≥ 一般）');
   ok(['normal', 'elite', 'boss'].every(k => int((T.xp || {})[k], 0)), 'trial.xp：贏一般／菁英／藏家的經驗');
@@ -395,7 +400,9 @@ function trialTierShape(C, E, ok) {
     const T = E.trialCfg(C, k), G = T.guestHp, K = T.curve, pr = v => Number.isFinite(v) && v >= 0 && v <= 1;
     ok(G.normal <= G.elite && G.normal <= G.boss, '第 ' + k + ' 階疊完 客人聲望 一般 ≤ 菁英、一般 ≤ 藏家（' + [G.normal, G.elite, G.boss].join('／') + '；第 4 階菁英先 +3、第 5 階藏家才 +3，中間那階菁英比藏家高是照定稿順序）');
     ok([K.hintMix.none.base, K.hintMix.none.max, K.hintMix.half.normal, K.hintMix.half.hard, K.hintMix.half.max, K.q.feintBase, K.q.feintMax].every(pr), '第 ' + k + ' 階疊完 機率要在 0–1');
-    ok(K.deck.buffEvery >= 1 && T.heal + (T.healAdd | 0) + (T.healAddNormal | 0) >= 1, '第 ' + k + ' 階疊完 加星間隔 ≥1、打贏至少回 1');
+    // v6 第 2 段（C.repWear 一般客人只回 1）：第 8 階「小氣」疊完一般客人回 0（engine 夾 0、不會扣）→ 菁英藏家要至少回 1、一般客人 ≥0（主線待決：小氣要不要改「冬瓜茶少回」）
+    ok(K.deck.buffEvery >= 1 && T.heal + (T.healAdd | 0) >= 1, '第 ' + k + ' 階疊完 加星間隔 ≥1、打贏菁英藏家至少回 1');
+    ok(Number.isInteger(T.healNormal) || T.heal + (T.healAdd | 0) + (T.healAddNormal | 0) >= 1, '第 ' + k + ' 階疊完 打贏一般客人至少回 1（有 healNormal＝可以疊到 0，engine finishFight 夾 0）');
   }
   const U = (C.trial || {}).ui || {};
   for (const k of ['tierRow', 'tierN', 'tierZero', 'tierNew', 'tierMore', 'tierTag', 'tierOpen', 'tierLadder', 'tierHow', 'tierReward']) ok(typeof U[k] === 'string' && U[k], 'trial.ui.' + k + '（試煉階級的畫面字）');
@@ -1293,6 +1300,11 @@ export function lineupProblems(C, E) {
   const R = (C.relics || {})[L.slotRelic];
   ok(R && R.type === 'slot', 'lineup.slotRelic（' + L.slotRelic + '）要是 C.relics 裡 type slot 的配件');
   ok(int(W.grooves, 3, 12) && int(W.maxLayers, 1, 3) && int(W.star, 1, 2) && int(W.axes, 1, 2) && int(W.back, 0, W.grooves) && W.restFull === true, 'wear：grooves 3–12、maxLayers 1–3、star 1–2、axes 1–2、back 0–grooves、restFull true（坐板凳回滿）');
+  // v6 第 2 段（C.repWear）：耐聽起點 start／startFirstRun（0／null＝跟上場制同一輪＝HEAD）、整包上場那幾輪換輪回 backPre 格（null＝back）、backAll（回格可以退層）
+  const RW = !!(C.repWear && C.repWear.on);
+  ok(int(W.start | 0, 0, L.from) && (W.startFirstRun == null || int(W.startFirstRun, 1, L.firstRunFrom)) && (W.backPre == null || int(W.backPre, 0, W.grooves)) && typeof W.backAll === 'boolean',
+    'wear.start 0–lineup.from、startFirstRun null／1–firstRunFrom、backPre null／0–grooves、backAll 布林');
+  ok(RW === ((W.start | 0) > 0) && RW === (W.backPre != null) && RW === W.backAll, 'C.repWear.on 要跟 wear.start／backPre／backAll 一起（content.js RW ? 新 : 舊）');
   if (E && E.LINEUP) ok(['n', 'from', 'firstRunFrom', 'slotRelic', 'max', 'pen', 'quietMax', 'benchMode'].every(k => E.LINEUP[k] === L[k]) && ['grooves', 'maxLayers', 'star', 'axes', 'back'].every(k => E.WEAR[k] === W[k]),
     'C.lineup／C.wear 的數字要＝engine LINEUP／WEAR 預設');
   const K = C.career || {}, lad = (K.ladder || []).find(x => x && x.key === 'bench');
@@ -1330,7 +1342,14 @@ export function marketProblems(C, E) {
   const D = F.drinks || {};
   ok(D.tea && int(D.tea.hp, 1, 10) && D.tea.price === 0, 'fair.drinks.tea：冬瓜茶回聲望、免費（＝C 波宵夜）');
   // I-3b 開旗標：出貨 content fair.newStalls true、engine 預設照舊 false（＝I-3a 的 mode：content 'market'、engine 預設 'pick'）；其他數字逐字一樣
-  if (E && E.WAVEC) ok(JSON.stringify(E.WAVEC.stall.fair) === JSON.stringify(Object.assign({}, F, { newStalls: false })) && E.WAVEC.stall.mode === 'pick' && E.WAVEC.stall.fair.newStalls === false, "C.waveC.stall.fair 要＝engine WAVEC 預設（engine 預設 mode 'pick'、newStalls false）");
+  //   v6 第 2 段（C.repWear）：always、drinks.tea 也是 content 開、engine 預設照舊（沒有 always、tea {hp 2, price 0}）→ 比之前換回 engine 的
+  const F0 = Object.assign({}, F, { newStalls: false }), EF = E && E.WAVEC ? E.WAVEC.stall.fair : null;
+  if (EF) { delete F0.always; F0.drinks = Object.assign({}, F.drinks, { tea: EF.drinks && EF.drinks.tea }); }
+  if (E && E.WAVEC) ok(JSON.stringify(EF) === JSON.stringify(F0) && E.WAVEC.stall.mode === 'pick' && EF.newStalls === false && !('always' in EF), "C.waveC.stall.fair 要＝engine WAVEC 預設（engine 預設 mode 'pick'、newStalls false、沒有 always、冬瓜茶 +2）");
+  ok(Array.isArray(F.always) && F.always.every(k => SLOT.includes(k)) && new Set(F.always).size === F.always.length && F.always.length < F.tiles, 'fair.always：每個市集都擺的攤（認得的攤、不重複、比 tiles 少）');
+  ok(!D.tea || ((D.tea.wash == null || [0, 1].includes(D.tea.wash)) && (D.tea.plus == null || [0, 1].includes(D.tea.plus))), 'fair.drinks.tea.wash／plus：0／1');
+  const RWm = !!(C.repWear && C.repWear.on);
+  ok(RWm === F.always.includes('snack') && RWm === !!(D.tea && D.tea.wash && D.tea.plus), 'C.repWear.on 要跟 fair.always 飲料攤、冬瓜茶 wash／plus 一起（content.js RW ? 新 : 舊）');
   const K = C.career || {}, L = k => (K.ladder || []).find(x => x && x.key === k);
   ok(L('tile6') && L('tile6').lv === 4 && L('tile6').marketTiles === F.tiles + 1 && L('tile6').needs === 'market', 'career.ladder Lv4 tile6（marketTiles＝tiles＋1、needs market）');
   ok(L('fortune2') && L('fortune2').lv === 6 && L('fortune2').fortuneFree === 1 && L('fortune2').needs === 'market', 'career.ladder Lv6 fortune2（fortuneFree 1、needs market）');
@@ -1340,7 +1359,8 @@ export function marketProblems(C, E) {
   const need = { mkName: [], mkTitle: [], mkHint: [], mkSlots: ['{n}', '{m}'], mkSlotUsed: [], mkNoSlot: [], mkLeave: ['${n}'], mkLeaveNone: [], mkLeaveAsk: ['{k}', '${n}'], mkLeaveYes: [], mkLeaveNo: [],
     mkWent: [], mkBack: [], mkFlip: ['${n}'], mkFlipFree: [], mkFlipTap: [], mkOmenWarn: [], mkSlipBoss: ['{c}', '{o}', '{h}'], mkSlipElite: ['{c}', '{o}', '{h}'], mkSlipAces: ['{list}'],
     mkSlipAce: ['{pos}', '{attr}'], mkSlipAcesNone: [], mkSlipTop: [], mkOmen: ['{pos}', '{n}'], mkOmenTag: [], mkTea: ['{n}'], mkTeaFull: [], mkStudio: [], mkStudioLeft: ['{n}'],
-    mkStudioDemo: ['{n}'], mkRecord: ['{name}'], mkDemoAuto: ['{n}'] };
+    mkStudioDemo: ['{n}'], mkRecord: ['{name}'], mkDemoAuto: ['{n}'],
+    mkTeaWash: ['{album}'], mkTeaNoWash: [], mkTeaWashed: ['{album}'], mkTeaDone: [], mkTeaMore: [] };   // v6 第 2 段（C.repWear）冬瓜茶 wash／plus
   for (const k of Object.keys(need)) ok(typeof U[k] === 'string' && U[k] && need[k].every(t => U[k].includes(t)), 'waveC.ui.' + k + (need[k].length ? '（要有 ' + need[k].join('') + '）' : ''));
   const FS = W.fairStations || {}, FL = W.fairLines || {};
   for (const k of ['fortune', 'snack', 'gear', 'market']) ok(typeof FS[k] === 'string' && FS[k], 'waveC.fairStations.' + k);

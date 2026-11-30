@@ -587,6 +587,13 @@ body.stage-wait .lb-panel.title .lb-btn{pointer-events:none;opacity:.55;}   /* �
 .lb-bagline .me{flex:none;padding:0 4px 0 6px;gap:3px;}
 .lb-bagline .me .k{font-size:11px;color:var(--gray2);}
 .lb-bagline .me b{font:700 13px 'Space Mono',monospace;}
+/* v6 第 2 段（店主 11-28 第 8 條：聲望不再每場補滿）：沒滿＝數字深金＋下緣細條畫剩幾成（--hpw，ui.js hpLackStyle）；一半以下＝紅。滿的照舊（沒有細條） */
+.lb-bagline .me.lack{position:relative;}
+.lb-bagline .me.lack b{color:var(--gold-ink);}
+.lb-bagline .me.lack.low b{color:var(--red);}
+.lb-bagline .me.lack::after{content:'';position:absolute;left:6px;right:4px;bottom:9px;height:3px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(to right,var(--gold) 0,var(--gold) var(--hpw,100%),var(--hp-bg) var(--hpw,100%),var(--hp-bg) 100%);}
+.lb-bagline .me.lack.low::after{background:linear-gradient(to right,var(--red) 0,var(--red) var(--hpw,100%),var(--hp-bg) var(--hpw,100%),var(--hp-bg) 100%);}
 .lb-me{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--ink);}
 .lb-me li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;}
 .lb-me li b{font-weight:700;}
@@ -1511,3 +1518,4 @@ body.lb-tune-open{overflow:hidden;}
 .lb-try .bg{border:1px dashed var(--ink);padding:5px 8px;margin:0 0 6px;font-size:12px;line-height:1.55;letter-spacing:.02em;}
 .lb-try .bg[hidden]{display:none;}
 .lb-try .nt{margin:0;font-size:11px;color:var(--gray);letter-spacing:.02em;}
+.lb-try .sec{margin:2px 0 4px;font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.06em;}   /* v6 第 2 段：第 2 段那幾顆在上、第 1 段在下 */

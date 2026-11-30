@@ -95,6 +95,8 @@
 //            LS1–LS8 門檻（LS9＝既有門檻在 --enc on 下照樣全過）；JSON 每格多 spar、report 多 encounter
 //   第 I 波 I-2 上場＋耐聽（scratchpad v5/wave-i SPEC-I §3、§5、§3.8、§5.7；engine 的 lineup 段；契約 wave-i/build2/CONTRACT.md）：
 //   --lineup on|off  ＝C.lineup.on（預設跟 content）　--wear on|off＝C.wear.on（沒給＝跟著 --lineup：兩個一起開關，SPEC-I §A-5）。量測一律寫明 --lineup on／off（content 開關改了也是同一份）
+//   --wearFrom k     v6 第 2 段：耐聽從第 k 位那一輪起（newRun wearFrom；跟上場制拆開；沒給＝content C.wear.start／startFirstRun，都沒有＝跟上場制）
+//   --hpx            v6 第 2 段：JSON 每格多 hpx（首戰開打時聲望滿的比例／平均剩幾成〔分段〕、打贏回多少、冬瓜茶每杯實回／洗唱片、耐聽分段、第一次聽膩在第幾位）；scratchpad v6/s2/design.md
 //   --lineupFrom k   上場制從第 k 位那一輪起（newRun lineupFrom；沒給＝content 的 from 11，--safety＝新帳號第一趟 firstRunFrom 11）　--bench n＝每趟替補格（newRun lineupBonus＝樂歷 Lv3；配件側袋另 +1）
 //   --lubase <json>  同 n、同 cap、同旗標、上場與耐聽都關的 --json：W2（會讀的到第 50 位 −4～+1 點、一般玩家中位 −3～+1 位、新手第 1–3 位死亡 ≥ 關 −1 點、到第 10 位 ≤ +2 點；n ≥ 4000 才判）、
 //                    L1（第 1–5 位首戰勝率 會讀的／新手差 ≤1 點、新手第 1–3 位死亡差 ≤1 點）、W5（門票 on÷off ≥0.8、樂歷 on÷off ≥0.95；樂歷用每趟平均 基本＋路線）
@@ -193,6 +195,7 @@ const CAP = +arg('cap', 300);
 const TIER = +arg('tier', 0);
 const APEX = argv.includes('--apex');
 const NO_THIN = argv.includes('--no-thin');
+const HPX = argv.includes('--hpx');   // v6 第 2 段（scratchpad v6/s2/design.md）：JSON 每格多 hpx＝首戰開打時聲望（滿的比例、平均剩幾成，分段）、打贏回多少、冬瓜茶、耐聽分段；不給＝輸出逐字
 const APEX_ACE = arg('apex-ace', null);
 if (APEX_ACE && !(C.cards[APEX_ACE] && EN.apexList(C, C.cards[APEX_ACE].tier).some(x => x.card === APEX_ACE))) { console.error('--apex-ace 要是 C.apexTrial 名單裡的頂點卡 id'); process.exit(2); }
 if (APEX_ACE && !APEX) { console.error('--apex-ace 要跟 --apex 一起用'); process.exit(2); }
@@ -308,7 +311,9 @@ if (LU_ARG) C.lineup = Object.assign({}, C.lineup || {}, { on: LU_ARG === 'on' }
 if (WR_ARG) C.wear = Object.assign({}, C.wear || {}, { on: WR_ARG === 'on' });
 const LU_ON = !!EN.luCfg(C).on, WR_ON = !!EN.wearCfg(C).on, LUX = LU_ON || WR_ON;
 const LU_FROM = arg('lineupFrom', null) != null ? +arg('lineupFrom') : null, BENCH = arg('bench', null) != null ? +arg('bench') : null;
-if (LU_FROM != null && !(Number.isInteger(LU_FROM) && LU_FROM >= 2)) { console.error('--lineupFrom k（≥2 的整數）'); process.exit(2); }
+const WEAR_FROM = arg('wearFrom', null) != null ? +arg('wearFrom') : null;   // v6 第 2 段：耐聽從第 k 位那一輪起（newRun wearFrom；沒給＝content C.wear.start／startFirstRun，都沒有＝跟上場制）
+if (WEAR_FROM != null && !(Number.isInteger(WEAR_FROM) && WEAR_FROM >= 1)) { console.error('--wearFrom k（≥1 的整數）'); process.exit(2); }
+if (LU_FROM != null && !(Number.isInteger(LU_FROM) && LU_FROM >= 1)) { console.error('--lineupFrom k（≥1 的整數；v6 第 2 段放寬：1＝第 1 輪起）'); process.exit(2); }
 if (BENCH != null && !(Number.isInteger(BENCH) && BENCH >= 0 && BENCH <= 2)) { console.error('--bench n（0–2）'); process.exit(2); }
 if ((LU_FROM != null && !LUX) || (BENCH != null && !LU_ON)) { console.error('--lineupFrom／--bench 要上場制開著（--lineup on）'); process.exit(2); }
 const LUBASE = arg('lubase', null) ? JSON.parse(fs.readFileSync(arg('lubase'), 'utf8')) : null, L2BASE = arg('l2base', null) ? JSON.parse(fs.readFileSync(arg('l2base'), 'utf8')) : null;
@@ -516,6 +521,7 @@ function runOnce(pol, flow, i, A) {
   if (FAC) o0.fac = true;                                               // 第 D 波棒二：三流派（?fac=1）
   if (LUX && SAFETY) o0.firstRun = true;                                // 第 I 波 I-2：新帳號第一趟（--safety）上場制第 11 位起
   if (LU_FROM != null) o0.lineupFrom = LU_FROM;
+  if (WEAR_FROM != null) o0.wearFrom = WEAR_FROM;
   if (BENCH != null) o0.lineupBonus = BENCH;
   if (FACTAL_FOR) o0.facTal = FACTAL_FOR(o0.ace);                       // 第 D 波棒三：派樹
   if (FROM) { o0.from = FROM; o0.prologue = false; o0.relics = FROM_RELICS.slice(); }   // 中繼點開局（快速選秀）
@@ -533,7 +539,8 @@ function runOnce(pol, flow, i, A) {
   const TR = TRACE_OUT ? (TRACE_OUT[flow + '|' + pol + '|' + i] = []) : null;   // --trace（LS0(c)）
   const EP = A.ep;                                                      // 客人出牌三色、提示三色、出主屬性那色的手、放水、交還老闆（第 A 波）
   const LU = A.lu ? { snap: null, add: false, newOn: false, b30: false, prev: null } : null;   // 第 I 波 I-2：W1（第 16 位時的包包、之後到第 30 位收了沒）、上一輪的上場
-  const NSX = NS_ON ? { s30: null, df: { coffee: 0, sorghum: 0 }, pen: 0 } : null;   // 第 I 波 I-3b：第 30 位上場五張的主打軸星（M2）、喝著飲料打的場、高粱多扣幾次
+  const NSX = NS_ON ? { s30: null, df: { coffee: 0, sorghum: 0 }, pen: 0 } : null;
+  const HX = A.hx || null; let hxFirstWorn = null;                     // v6 第 2 段 --hpx   // 第 I 波 I-3b：第 30 位上場五張的主打軸星（M2）、喝著飲料打的場、高粱多扣幾次
   for (let guard = 0; ; guard++) {
     if (guard > 40 * CAP + 400) throw new Error('runaway run ' + seedKey + ' ' + pol + ' ' + flow);
     if (run.over) break;
@@ -548,7 +555,9 @@ function runOnce(pol, flow, i, A) {
     const step = EN.nextStep(run);
     if (step === 'stall' || step === 'draft') {                         // 第 C 波：今天的攤位、中繼點開局選秀（bare 不逛攤位）
       const ch = step === 'stall' && flow === 'bare' && run.pending.pick == null ? { type: 'stallLeave' } : EN.cPolicy(run, C, COPT);   // bare 先不逛（剩下錄音室照帶過）
+      const hx0 = HX && ch && ch.type === 'stallAct' && ch.act === 'drink' ? { hp: run.hp, mx: run.maxHp, w: run.wear ? JSON.stringify(run.wear) : '' } : null;
       ok(EN.choose(run, C, ch), 'cPolicy ' + step, ch);
+      if (hx0) { const k = ch.kind || 'tea', D = HX.dr[k] || (HX.dr[k] = { n: 0, hp: 0, zero: 0, full: 0, wear: 0 }); D.n++; D.hp += run.hp - hx0.hp; if (run.hp === hx0.hp) D.zero++; if (hx0.hp >= hx0.mx) D.full++; if ((run.wear ? JSON.stringify(run.wear) : '') !== hx0.w) D.wear++; }
       continue;
     }
     if (step === 'reward') {
@@ -613,6 +622,8 @@ function runOnce(pol, flow, i, A) {
     if (!prologue && lastReached < d) { A.reached[d]++; lastReached = d; }
     if (LU && !prologue) luHit(run, A.lu, d);
     const wear0 = LU && run.stats.wear ? Object.assign({}, run.stats.wear) : null;
+    const hb = HX && !prologue ? hxBand(d) : -1, hp0 = run.hp, mx0 = run.maxHp, hw0 = HX && run.stats.wear ? Object.assign({}, run.stats.wear) : null;
+    if (hb >= 0 && att === 0) { const B = HX.b[hb]; B.f++; if (run.hp >= run.maxHp) B.full++; B.r += run.hp / Math.max(1, run.maxHp); B.miss += run.maxHp - run.hp; B.mx += run.maxHp; }
     const f = EN.startFight(run, C, APEX ? { apex: true } : {});
     if (TR && f) TR.push(['f', d, f.duel.e.hkey >>> 0]);
     if (!f) throw new Error('startFight null at ' + d);
@@ -635,7 +646,12 @@ function runOnce(pol, flow, i, A) {
       if (A.en && duel.p.enc) encRec(A.en, duel, run);                  // 第 I 波翻面（客人場；說情重打也算一場）
     }
     const dareNow = !prologue && !!(run.dare && run.dare.round === run.round);
+    const hpEnd = HX ? duel.p.hp : 0;
     const res = EN.finishFight(run, C);
+    if (hb >= 0) { const B = HX.b[hb];
+      if (res.win) { B.w++; B.heal += res.heal | 0; B.lost += hp0 - Math.max(1, hpEnd); B.nom += EN.trialCfg(C, run.tier).heal | 0; if (run.hp >= run.maxHp) B.fullAfter++; B.lvHp += (run.maxHp - mx0); }
+      if (run.stats.wear) { const w1 = run.stats.wear; B.plays += (w1.plays | 0) - ((hw0 && hw0.plays) | 0); B.worn += (w1.wornPlays | 0) - ((hw0 && hw0.wornPlays) | 0); }
+      if (hxFirstWorn == null && (res.effects || []).some(e => e && e.t === 'worn')) hxFirstWorn = d; }
     if (LU && !prologue && d >= 16 && d <= 30 && run.stats.wear) { const w1 = run.stats.wear; A.lu.p1630 += (w1.plays | 0) - ((wear0 && wear0.plays) | 0); A.lu.w1630 += (w1.wornPlays | 0) - ((wear0 && wear0.wornPlays) | 0);
       if (MK_ON && !EN.benchN(run, C)) { A.lu.p1630n = (A.lu.p1630n | 0) + (w1.plays | 0) - ((wear0 && wear0.plays) | 0); A.lu.w1630n = (A.lu.w1630n | 0) + (w1.wornPlays | 0) - ((wear0 && wear0.wornPlays) | 0); } }   // I-3a sim 棒：市集開著另記沒替補的場（W3 照 I-2 裁定在沒替補時判）
     if (TR && res.offer && Array.isArray(res.offer.relics) && res.offer.relics.length) TR.push(['r', d, res.offer.relics.join(',')]);
@@ -665,6 +681,7 @@ function runOnce(pol, flow, i, A) {
   }
   closeLot();
   if (LU) luEnd(run, A.lu, LU);
+  if (HX) { HX.runs++; if (hxFirstWorn != null) HX.fw.push(hxFirstWorn); else HX.fwNone.push(run.pos); }
   if (LS) LS.runs++;
   if (WS) WS.runs++;
   const end = lostMan ? 0 : cens ? CAP : run.pos;
@@ -684,6 +701,21 @@ function runOnce(pol, flow, i, A) {
     trialAces: (run.acesWon || []).filter(id => !Object.values(C.aces).includes(id)).length } : {}) };
 }
 
+// v6 第 2 段 --hpx：位數段（第 1 位／2–5／6–10／11–15／16–20／21–30／31–50）；每段：首戰數 f、開打時滿的 full、聲望比例和 r、少幾點和 miss、上限和 mx、
+//   打贏 w、回了 heal（實際）、nom（照 T.heal 名目）、lost（這場掉的）、fullAfter（打完是滿的）、lvHp（升級加的上限）、plays／worn（耐聽：出牌次數／聽膩的出牌）；
+//   dr＝飲料攤每杯：n 次、hp 實回、zero 回 0、full 喝的時候已滿、wear 耐聽有變；fw＝這一趟第一次聽膩在第幾位（沒聽膩＝fwNone 記走到第幾位）
+const HX_BANDS = [[1, 1], [2, 5], [6, 10], [11, 15], [16, 20], [21, 30], [31, 50]];
+const hxBand = d => HX_BANDS.findIndex(([a, b]) => d >= a && d <= b);
+const hxZero = () => ({ runs: 0, b: HX_BANDS.map(() => ({ f: 0, full: 0, r: 0, miss: 0, mx: 0, w: 0, heal: 0, nom: 0, lost: 0, fullAfter: 0, lvHp: 0, plays: 0, worn: 0 })), dr: {}, fw: [], fwNone: [] });
+function hxStats(H, n) {
+  const r = (a, b) => (b ? +(a / b).toFixed(4) : null);
+  const fwq = p => { const a = H.fw.slice().sort((x, y) => x - y); return a.length ? a[Math.min(a.length - 1, Math.ceil(p * a.length) - 1)] : null; };
+  const by = k => { const all = H.fw.length + H.fwNone.filter(x => x > k).length; return all ? +(H.fw.filter(x => x <= k).length / all).toFixed(4) : null; };   // 走到過第 k 位以後的趟裡，第 k 位以前就聽膩過的
+  return { runs: H.runs, bands: HX_BANDS.map(([a, b], i) => { const B = H.b[i]; return { from: a, to: b, f: B.f, full: r(B.full, B.f), ratio: r(B.r, B.f), miss: r(B.miss, B.f), mx: r(B.mx, B.f),
+    wins: B.w, heal: r(B.heal, B.w), nom: r(B.nom, B.w), lost: r(B.lost, B.w), fullAfter: r(B.fullAfter, B.w), lvHp: r(B.lvHp, B.w), plays: B.plays, wornShare: r(B.worn, B.plays) }; }),
+    drinks: Object.fromEntries(Object.entries(H.dr).map(([k, D]) => [k, { perRun: r(D.n, n), hp: r(D.hp, D.n), zero: r(D.zero, D.n), full: r(D.full, D.n), wear: r(D.wear, D.n) }])),
+    firstWorn: { runs: H.fw.length, share: r(H.fw.length, H.runs), p25: fwq(0.25), median: fwq(0.5), p75: fwq(0.75), by5: by(5), by10: by(10), by15: by(15), by20: by(20) } };
+}
 // 每手拆解的位數段（11-17）
 const PH_SEGS = ['1–2', '3–4', '5', '6–9', '10'];
 const phSeg = d => d <= 2 ? '1–2' : d <= 4 ? '3–4' : d === 5 ? '5' : d <= 9 ? '6–9' : d === 10 ? '10' : null;
@@ -708,6 +740,7 @@ function runCell(pol, flow, n) {
   if (ENC_ON) A.en = encZero();                                          // 第 I 波翻面（--encore off 不記、JSON 不多欄位）
   if (SPAR_ON) A.sp = sparZero(NP);                                      // 活店切磋（--enc on 才記、JSON 才多 spar）
   if (LUX) A.lu = luZero();                                              // 第 I 波 I-2 上場＋耐聽（關著不記、JSON 不多欄位）
+  if (HPX) A.hx = hxZero();                                              // v6 第 2 段 --hpx
   const recs = [];
   for (let i = 0; i < n; i++) recs.push(runOnce(pol, flow, I0 + i, A));
   const ends = recs.map(r => r.end), fl = recs.map(r => Math.min(r.firstLoss, CAP));
@@ -753,6 +786,7 @@ function runCell(pol, flow, n) {
     ...(A.en ? { enc: encStats(A.en, n) } : {}),
     ...(A.sp ? { spar: sparStatsOf(A.sp, A, recs, n) } : {}),
     ...(A.lu ? { lineup: luStats(A.lu, n) } : {}),
+    ...(A.hx ? { hpx: hxStats(A.hx, n) } : {}),
     ...(A.fx ? { fac: { fights: A.fx.fights, hands: A.fx.hands / Math.max(1, A.fx.fights), perFight: Object.fromEntries(FAC_KEYS.filter(k => A.fx.k[k]).map(k => [k, A.fx.k[k] / Math.max(1, A.fx.fights)])),
       picks: Object.fromEntries(Object.entries(A.fx.picks).map(([k, v]) => [k, v / n])) } } : {}),
     ...(A.lt ? { lot: lotStats(A.lt, n) } : {}),

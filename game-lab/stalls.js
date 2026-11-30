@@ -747,7 +747,8 @@
     // 第 I 波 I-3b（newStalls）：唱片醫生＝洗的價錢起；小物攤＝轉蛋第一顆起；飲料攤有熱美式／高粱（第 2 個市集起）、聲望滿了＝熱美式的價錢起
     if (k === 'doctor') return U('priceFrom', { n: mt(((FAIR().doctor || {}).wash) || 800) });
     if (k === 'gear' && NS()) { var gp = ((FAIR().gacha || {}).price || [])[0]; return U('priceFrom', { n: mt(Math.min(gp > 0 ? gp : 1e9, ST().gearPrice || 3000)) }); }
-    if (k === 'snack') { var r = run(), pp = P(), cf = NS() && pp && !pp.first ? ((FAIR().drinks || {}).coffee || {}).price : 0; return r && r.hp >= r.maxHp ? (cf > 0 ? U('priceFrom', { n: mt(cf) }) : U('mkHpFull')) : U('mkNoCost'); }
+    // v6 第 2 段（C.repWear）冬瓜茶 wash：聲望滿了但有唱片聽膩（喝了會洗到）＝冬瓜茶照樣有用 → 照寫「不花錢」，不寫「聲望已滿」
+    if (k === 'snack') { var r = run(), pp = P(), cf = NS() && pp && !pp.first ? ((FAIR().drinks || {}).coffee || {}).price : 0; return r && r.hp >= r.maxHp && !teaWashId(r) ? (cf > 0 ? U('priceFrom', { n: mt(cf) }) : U('mkHpFull')) : U('mkNoCost'); }
     var t = priceTag(k); return t === U('priceFree') ? U('mkNoCost') : t;
   }
   function mkTileHTML(t) {
@@ -893,12 +894,14 @@
   function snackMkBody(cur) {
     var r = run();
     if ((cur.drinks || []).length > 1) return snackCupsBody(cur);   // 第 I 波 I-3b：一排三杯（冬瓜茶、熱美式、高粱）；只有冬瓜茶＝下面 I-3a 逐字
-    var cups = (cur.drinks || []).map(function (d) {
+    var wl = '', cups = (cur.drinks || []).map(function (d) {
       var n = Math.max(0, Math.min(d.hp | 0, r.maxHp - r.hp));
       var label = d.kind === 'tea' ? (n > 0 ? U('mkTea', { n: n }) : U('mkTeaFull')) : d.kind;
+      if (d.kind === 'tea' && d.wash) wl = teaWashLine(r);              // v6 第 2 段（C.repWear）：冬瓜茶順便洗哪張，寫在杯子下面一行
       return '<button type="button" class="lb-btn pri big st-cup" data-drink="' + esc(d.kind) + '"' + (r.money < (d.price | 0) ? ' disabled' : '') + '>' + icon('snack', 16) + '<span>' + esc(label) + '</span></button>';   // 圖示＝攤位格那個冬瓜茶手搖杯（MK_ICON.snack；修正棒：原本反白成藍色熱飲杯）
     }).join('');
-    return '<p class="note">' + esc(fill(((C().trial || {}).ui || {}).hp || '聲望 {n}/{max}', { n: r.hp, max: r.maxHp })) + '</p><div class="lb-opts st-cups">' + cups + '</div>' + footHTML([backBtn()]);
+    return '<p class="note">' + esc(fill(((C().trial || {}).ui || {}).hp || '聲望 {n}/{max}', { n: r.hp, max: r.maxHp })) + '</p><div class="lb-opts st-cups">' + cups + '</div>' +
+      (wl ? '<p class="note st-wsh">' + esc(wl) + '</p>' : '') + footHTML([backBtn()]);
   }
   // 錄音室試錄（SPEC-D §3.8；?fac=1 有得試）：三條路線各自的下一格，挑一格這一趟有效；也可以照舊錄 demo
   function studioMkBody(cur) {
@@ -970,7 +973,10 @@
         if (f.slot != null) { S.drop = f.slot; sfx('pop'); }
         return;
       }
-      if (f.hp > 0) T(fill(((C().trial || {}).ui || {}).heal || '聲望 +{n}', { n: f.hp }), 'gold');
+      // v6 第 2 段（C.repWear）冬瓜茶 teaWash：聲望那句後面接「《專輯》耐聽回滿了。」（聲望滿了、只洗到唱片＝不說「聲望本來就滿了」）
+      var tw = f.teaWash && card(f.teaWash) ? U('mkTeaWashed', { album: card(f.teaWash).album }) : '';
+      if (f.hp > 0) T(fill(((C().trial || {}).ui || {}).heal || '聲望 +{n}', { n: f.hp }) + (tw ? '・' + tw : ''), 'gold');
+      else if (tw) T(tw, 'gold');
       else if (f.hp === 0 && cur0 && cur0.kind === 'snack') T(U('snackFullToast'));
       if (f.drink) S.pour = { n: (S.pour ? S.pour.n : 0) + 1, kind: f.drink };   // 島台倒一杯（ui isleNow → stage → shop-props isleDraw）
       if (f.drink && f.drink !== 'tea') {                            // 第 I 波 I-3b 熱美式／高粱：吐司一句（接下來幾位）；來客條頭像下會畫杯子＋剩幾位
@@ -1131,6 +1137,15 @@
   //   翻籤、轉蛋、洗唱片一律停住等點：做完攤子自動關的那一下＝hold（面板留著、點「回攤位」才回攤位格）。
   function NS() { try { return !!(E().nsOn && E().nsOn(C())); } catch (_) { return false; } }
   function DN(k) { return ((WC().ui || {}).drinkNames || {})[k] || k; }
+  // v6 第 2 段（C.repWear）冬瓜茶 wash：喝了會洗哪張（engine teaWashPick：最膩那張、上場的優先；null＝沒有聽膩紀錄）與那一行字
+  function teaWashId(r) { var T = (FAIR().drinks || {}).tea || {}; try { return T.wash && r && E().teaWashPick && E().wearOn && E().wearOn(r) ? E().teaWashPick(r, C()) : null; } catch (_) { return null; } }
+  function teaWashLine(r) { var id = teaWashId(r), c = id && card(id); return c ? U('mkTeaWash', { album: c.album }) : U('mkTeaNoWash'); }
+  //   三杯那排（窄）：專輯名太長只截專輯名（.wa 一行省略），「耐聽回滿」一定看得到；字照全文在 DOM 裡（讀屏）
+  function teaWashHTML(r) {
+    var id = teaWashId(r), c = id && card(id); if (!c) return esc(U('mkTeaNoWash'));
+    var t = U('mkTeaWash', { album: '\u0001' }).split('\u0001');
+    return t.length === 2 ? esc(t[0]) + '<span class="wa">' + esc(c.album) + '</span>' + esc(t[1]) : esc(U('mkTeaWash', { album: c.album }));
+  }
   function ZHA(a) { return (E().ZH || {})[a] || a; }
   function noMoney() { return ((C().shopUi || {}).noMoney) || '錢不夠'; }
   function plusOf(id) { var r = run(); try { return r && E().plusOf ? E().plusOf(r, id) : null; } catch (_) { return null; } }
@@ -1199,17 +1214,20 @@
 
   // ---------------- 飲料攤一排三杯（冬瓜茶免費回聲望；熱美式／高粱＝接下來幾位；同時只有一杯在作用，新點的換掉舊的）
   function cupIcon(kind, size) { var MK = W.DipPropsO && W.DipPropsO.MK_ICON, rows = MK && MK[kind === 'tea' ? 'snack' : kind]; var h = ''; try { h = rows ? H.pix(rows, size || 16, 'st-ic') : ''; } catch (_) {} return h || icon('snack', size); }
+  //   v6 第 2 段（C.repWear）冬瓜茶 wash／plus：冬瓜茶那杯多一行「《專輯》耐聽回滿／唱片都還不膩」；喝過（cur.teaDone）＝那杯灰掉寫「喝過了」、上面那行補「還能再點一杯」
   function snackCupsBody(cur) {
-    var r = run(), dk = E().drinkOf ? E().drinkOf(r, C()) : null, hpU = ((C().trial || {}).ui || {}).hp || '聲望 {n}/{max}';
-    var now = fill(hpU, { n: r.hp, max: r.maxHp }) + (dk ? '・' + U('mkDrinkNow', { name: DN(dk.kind), left: U('mkDrinkLeft', { n: dk.left }) }) : '');
+    var r = run(), dk = E().drinkOf ? E().drinkOf(r, C()) : null, hpU = ((C().trial || {}).ui || {}).hp || '聲望 {n}/{max}', done = !!cur.teaDone;
+    var now = fill(hpU, { n: r.hp, max: r.maxHp }) + (dk ? '・' + U('mkDrinkNow', { name: DN(dk.kind), left: U('mkDrinkLeft', { n: dk.left }) }) : '') + (done && U('mkTeaMore') ? '・' + U('mkTeaMore') : '');
     var cups = (cur.drinks || []).map(function (d) {
       var pr = d.price | 0, can = r.money >= pr, sub, sw = '';
-      if (d.kind === 'tea') { var n = Math.max(0, Math.min(d.hp | 0, r.maxHp - r.hp)); sub = n > 0 ? fill(((C().trial || {}).ui || {}).heal || '聲望 +{n}', { n: n }) : U('mkHpFull'); }
+      if (d.kind === 'tea' && done) { sub = U('mkTeaDone'); can = false; }
+      else if (d.kind === 'tea') { var n = Math.max(0, Math.min(d.hp | 0, r.maxHp - r.hp)); sub = n > 0 ? fill(((C().trial || {}).ui || {}).heal || '聲望 +{n}', { n: n }) : U('mkHpFull');
+        if (d.wash) sw = '<small class="wsh">' + teaWashHTML(r) + '</small>'; }
       else if (d.kind === 'coffee') sub = U('mkCoffeeHint', { n: d.n | 0, d: d.def | 0 });
       else sub = U('mkSorghumHint', { n: d.n | 0, a: d.atk | 0, pen: d.pen | 0 });
       if (dk && d.kind !== 'tea') sw = '<small class="sw">' + esc(U('mkDrinkSwap', { name: DN(dk.kind) })) + '</small>';
       return '<button type="button" class="lb-btn st-cup3 k-' + esc(d.kind) + '" data-drink="' + esc(d.kind) + '"' + (can ? '' : ' disabled') + '>' + '<span class="ic">' + cupIcon(d.kind, 18) + '</span>' +
-        '<b>' + esc(DN(d.kind)) + '</b><span class="pr">' + esc(pr > 0 ? money(pr) : U('priceFree')) + '</span><small>' + esc(can ? sub : noMoney()) + '</small>' + sw + '</button>';
+        '<b>' + esc(DN(d.kind)) + '</b><span class="pr">' + esc(pr > 0 ? money(pr) : U('priceFree')) + '</span><small>' + esc(can || (d.kind === 'tea' && done) ? sub : noMoney()) + '</small>' + sw + '</button>';
     }).join('');
     return '<p class="note">' + esc(now) + '</p><div class="st-cups3">' + cups + '</div>' + footHTML([backBtn()]);
   }

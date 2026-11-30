@@ -18,7 +18,7 @@
 //   3  §6.8-2 凶籤（打完第 40 位那一輪，固定種子表裡天然出凶籤；也有「菁英最大那張」）：第 3 張＝凶籤（紅框）→ 那位一般客人品味 +1（guestDef）、
 //      收攤後他的頭像紅標「凶」、點頭像紅字那一句；「菁英最大那張」＝菁英牌組裡總星最大（加星後、不含王牌）那張、頭像面板寫專輯名
 //   4  冬瓜茶（飲料攤）、小物攤（配件那半）、挖寶攤不自己翻（等點）、回攤位不扣時段、時段用完的格子、點島台那一箱＝進那一攤、點收音機＝「先逛完今晚的市集。」：
-//      冬瓜茶聲望 +fair.drinks.tea.hp（不超過上限；sim 棒 11-22 定 2）、只有冬瓜茶一杯、免費、月亮 −1、自動回攤位格；挖寶 2.5 秒後還蓋著 → 回攤位（不扣）→ 再進同一批 →
+//      冬瓜茶聲望 +fair.drinks.tea.hp（不超過上限；sim 棒 11-22 定 2；v6 第 2 段 7，這項只少 2＝+2）、只有冬瓜茶一杯、免費、月亮 −1、自動回攤位格；挖寶 2.5 秒後還蓋著 → 回攤位（不扣）→ 再進同一批 →
 //      （v6 第 7 條盲挑，店主 11-28）沒有「再翻一次」、背面寫那色星數 ≥5 → 點一張＝只翻那張、收進包包、另外兩張還蓋著（沒有鈕）、停住等點「回攤位」→ 自動回；小物攤兩件 $3,000 → 買一件自動回；
 //      時段用完：沒去過的格子灰、點了出「今晚的時段用完了。」、收攤鈕不寫錢、直接收（不問）
 //   5  §6.8-4 錄音室兩種＋中繼點：沒旗標＝點錄音室格直接錄 demo（樂歷 +15、不扣時段、不出面板）；?fac=1＝試錄派樹下一格（面板＝studioOffer、挑一格 trialNodes／tal、不扣時段）
@@ -48,6 +48,9 @@
 //      h 題庫抓不到（路由擋 ../mood-quiz.json＝照 I-3a 翻籤；擋 ../mood-bank.json＝三題照問、翻滿照 I-3a 停住）、i 想要清單滿 200（只唸不加、寫那句）、a 加引擎「第 4 張重壓被擋」（pressMax）
 //   16 §6.7 M5 全點（?newstalls=1、算命接題庫＝出貨的樣子）：照 #7 的判法（cPolicy slotMin −9、flips 3；上場面板那一下歸 P3；11-27 主線 M5 改判：每攤做滿 ≤7、一般輪市集點擊 ≤16），第 15、25 位之後兩輪（照抽）
 //      ＋打完第 35 位那輪（一般輪）固定 唱片醫生／小物攤（轉蛋）／算命／飲料／挖寶、主力聽膩＋新到一張（新三攤一定被策略挑到）；逐攤點擊數、不算題庫多問那一下的點擊數只列
+//   17 v6 第 2 段（content C.repWear；店主 11-28 第 8 條「飲料攤補別的」）：一般輪一排三杯（?newstalls=1）：冬瓜茶那杯「聲望 +5」＋「《最膩那張》耐聽回滿」→ 點冬瓜茶＝
+//      聲望 +5、那張聽膩全清、吐司「聲望 +5・《…》耐聽回滿了。」、月亮 −1、**面板留著**（冬瓜茶灰掉「喝過了」、上面那行「還能再點一杯」）→ 點熱美式＝同一個時段（月亮不再扣）、回攤位格；
+//      來客那條聲望那顆：沒滿＝.lack（深金＋細條）、喝滿＝沒有 .lack；聲望滿但有聽膩的＝飲料攤格第二行「不花錢」（不是「聲望已滿」）；版面照 #15e（面板 ≤55%、鈕 ≥44）
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
 import path from 'path';
 import { execFileSync } from 'child_process';
@@ -615,7 +618,7 @@ async function runSize(browser, w, h) {
       const noSlot = await toastsSince(page, k0), g6 = await mk(page);
       const lv = await leaveMarket(page);
       const okTea = tea === fill(x.mkTea, { n: 2 }) && e1.p.left === 3 && g1 && t1.hp === t1.maxHp && t1.hp - h0.hp === 2 && t1.money === h0.money && t1.p.left === 2 && t1.p.went.snack === 1 && t1.phase === 'grid' &&
-        teaT.some(t => t === fill(x.heal || '聲望 +{n}', { n: 2 }));
+        teaT.some(t => t === fill(x.heal || '聲望 +{n}', { n: 2 }) || t.startsWith(fill(x.heal || '聲望 +{n}', { n: 2 }) + '・'));   // v6 第 2 段：冬瓜茶有洗到唱片＝後面接「・《…》耐聽回滿了。」
       const okBlind = bl.blind && !bl.reroll && bl.note === x.digPick && bl.picks === 6 && J(bl.backs) === J(bl.want) && bl.five &&
         sh.got === 1 && sh.gotId === take && sh.btns === 0 && sh.hold && sh.digGot === 1 && sh.inBag && !othersIn && sh.note === fill(x.digLeft, { n: 2 });
       const okDig = isle[0].kind === 'dig' && d1.sheet && d1.sheet.kind === 'dig' && down1 === 3 && d1.p.left === 2 && d2.p.left === 2 && !d2.p.went.dig && d2.p.seen.includes('dig') &&
@@ -1009,7 +1012,9 @@ async function runSize(browser, w, h) {
       await enter(page, 'snack'); await sheetReady(page, 'snack'); await tapSheet(page, '[data-drink=tea]'); await sleep(200);
       const pour = await C(page, () => { const I = window.__lab.stage.shop.state.isle, X = window.DipLabStalls.isle().find(c => c.kind === 'snack'); return { pour: I && I.pour ? I.pour.hot : null, hot: X ? X.hot : null, mk: [...document.querySelectorAll('.lb-toast.mk')].map(t => t.textContent) }; });
       await gridReady(page);
-      const okTea = pour.pour && pour.pour === pour.hot && (await toastsSince(page, k0)).includes(fill(x.heal, { n: x.fair.drinks.tea.hp }));
+      // v6 第 2 段（C.repWear）冬瓜茶 +7：少 4 點＝回 min(tea.hp, 4)；有洗到唱片＝吐司後面接「・《…》耐聽回滿了。」
+      const teaH = fill(x.heal, { n: Math.min(x.fair.drinks.tea.hp, 4) });
+      const okTea = pour.pour && pour.pour === pour.hot && (await toastsSince(page, k0)).some(t => t === teaH || t.startsWith(teaH + '・'));
       // 錄音室試錄：回攤位（不扣、還能再進）
       await marketAt(page, 10, { money: 20000, fac: true, leave: 1 });
       await enter(page, 'studio'); await sheetReady(page, 'studio');
@@ -1420,6 +1425,48 @@ async function runSize(browser, w, h) {
         `M5 全點（?newstalls=1、算命接題庫；cPolicy slotMin −9、flips 3、錢 $30,000）：` + runs.map(r => `第 ${r.after} 位之後${r.cp ? '（中繼點）' : ''} ${J(r.tiles)} 時段 ${r.slots} → 市集 ${r.taps - r.lu} 下（不算題庫多問的那一下 ${r.taps - r.lu - r.mood}）＋上場面板 ${r.lu} 下 逐攤 ${J(r.per)} ${J(r.log)}${r.ok ? '' : '（沒走完）'}`).join('；') +
         `；市集最多 ${max} 下（≤16；含上場面板 ${maxAll}）、單攤最多 ${perMax} 下（≤7）；新攤動作 ${newOnes.length} 下；${errTxt(page)}${missTxt(page)}`);
     } catch (e) { record(16, size, false, 'exception ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- 17 v6 第 2 段 冬瓜茶洗唱片＋再點一杯、聲望沒滿看得出來（content C.repWear）
+  if (want(17)) {
+    const { ctx, page } = await newPage(browser, w, h); await watchToasts(page);
+    const QN = (x = '') => Q('&fast=1&newstalls=1&mood=0' + x);
+    try {
+      await start(page, { q: QN(), extra: 3 });
+      const x = await UI(page);
+      const s0 = await marketAt(page, 20, { money: 9000, leave: 1, tiles: ['snack', 'doctor', 'gear', 'fortune', 'dig'], free: [] });
+      // 聲望滿＋有一張聽膩：飲料攤格第二行照寫「不花錢」（冬瓜茶還有用）
+      const id0 = await C(page, () => { const r = window.__lab.run; r.hp = r.maxHp; r.wear = r.wear || {}; r.wear[r.bag[1]] = { g: 2, n: 1 }; window.__lab.money(9000); window.__lab.go('night'); return r.bag[1]; }); await gridReady(page);
+      const tile0 = await C(page, () => { const t = document.querySelector('.st-mk .st-mt[data-k="snack"] .pr'); return { pr: t ? t.textContent : null, lack: !!document.querySelector('.lb-bagline .me.lack') }; });
+      // 少 5 點：聲望那顆 .lack；冬瓜茶那杯兩行
+      await C(page, () => { const r = window.__lab.run; r.hp = r.maxHp - 5; window.__lab.money(9000); window.__lab.go('night'); }); await gridReady(page);
+      const me0 = await C(page, () => { const b = document.querySelector('.lb-bagline .me'); return { lack: !!b && b.classList.contains('lack'), w: b ? b.style.getPropertyValue('--hpw') : '', color: b ? getComputedStyle(b.querySelector('b')).color : '' }; });
+      await enter(page, 'snack'); await sheetReady(page, 'snack');
+      const L0 = await layout(page);
+      const c0 = await C(page, () => { const t = document.querySelector('.lb-sheet.stall [data-drink="tea"]'), sm = t ? [...t.querySelectorAll('small')].map(e => e.textContent) : [];
+        return { sm, dis: !!(t && t.disabled), h: t ? Math.round(t.getBoundingClientRect().height) : 0, note: (document.querySelector('.lb-sheet.stall .note') || {}).textContent || '', scroll: (s => s ? s.scrollHeight - s.clientHeight : 0)(document.querySelector('.lb-sheet.stall')) }; });
+      const al = await C(page, id => window.DipLabContent.cards[id].album, id0);
+      const k0 = await toastMark(page), m0 = await mk(page);
+      await tapSheet(page, '[data-drink=tea]'); await sleep(700);
+      const m1 = await mk(page), tt = await toastsSince(page, k0);
+      const c1 = await C(page, () => { const t = document.querySelector('.lb-sheet.stall [data-drink="tea"]'), cf = document.querySelector('.lb-sheet.stall [data-drink="coffee"]'), r = window.__lab.run, b = document.querySelector('.lb-bagline .me');
+        return { open: !!document.querySelector('.lb-sheet.stall.st-k-snack'), dis: !!(t && t.disabled), sm: t ? [...t.querySelectorAll('small')].map(e => e.textContent) : [], cf: !!(cf && !cf.disabled),
+          note: (document.querySelector('.lb-sheet.stall .note') || {}).textContent || '', hp: r.hp, max: r.maxHp, wear: r.wear, teaDone: r.pending && r.pending.cur && r.pending.cur.teaDone, lack: !!(b && b.classList.contains('lack')) }; });
+      await tapSheet(page, '[data-drink="coffee"]'); const g2 = await gridReady(page);
+      const m2 = await mk(page), dk = await C(page, () => window.__lab.run.drink);
+      const heal5 = fill(x.heal || '聲望 +{n}', { n: 5 }), washT = fill(x.mkTeaWashed, { album: al });
+      const okTile = tile0.pr === x.mkNoCost && !tile0.lack;
+      const okMe = me0.lack && me0.w === Math.round(100 * m0.hp / m0.maxHp) + '%';
+      const okCup = J(c0.sm) === J([heal5, fill(x.mkTeaWash, { album: al })]) && !c0.dis && L0.sheetH <= Math.round(L0.vh * 0.55) + 1 && L0.app <= 0 && c0.h >= 44;
+      const okTea = tt.includes(heal5 + '・' + washT) && m1.hp === m1.maxHp && m1.p.left === m0.p.left - 1 && c1.open && c1.dis && J(c1.sm) === J([x.mkTeaDone]) && c1.cf && c1.note.includes(x.mkTeaMore) &&
+        c1.teaDone === 1 && !(c1.wear || {})[id0] && !c1.lack;
+      const okCoffee = g2 && dk && dk.kind === 'coffee' && m2.p.left === m1.p.left && m2.p.went.snack === 1;
+      record(17, size, okTile && okMe && okCup && okTea && okCoffee && !errs(page).length,
+        `聲望滿＋有聽膩：格子「${tile0.pr}」（要「${x.mkNoCost}」）、.lack ${tile0.lack}；少 5：聲望那顆 .lack ${me0.lack} --hpw ${me0.w}（${m0.hp}/${m0.maxHp}）色 ${me0.color}；` +
+        `冬瓜茶那杯 ${J(c0.sm)} 高 ${c0.h}、面板 ${L0.sheetH}/${L0.vh}（捲 ${c0.scroll}）；點了 → 吐司 ${J(tt)}、聲望 ${m1.hp}/${m1.maxHp}、月亮 ${m0.p.left}→${m1.p.left}、面板留著 ${c1.open}、冬瓜茶灰 ${c1.dis} ${J(c1.sm)}、` +
+        `「${c1.note}」、熱美式可點 ${c1.cf}、聽膩 ${J((c1.wear || {})[id0] || null)}、.lack ${c1.lack}；點熱美式 → 回攤位 ${g2}、${J(dk)}、月亮 ${m2.p.left}；${errTxt(page)}`);
+    } catch (e) { record(17, size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 }

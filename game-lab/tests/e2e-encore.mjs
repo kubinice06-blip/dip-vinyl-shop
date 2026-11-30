@@ -413,7 +413,7 @@ async function runSize(browser, w, h) {
       if (!(b2 && b2.go && vF.pHp === hp0 + 2 && !t3.tag && v3.enc.state === 'done' && raw.hist[0] === 2 && raw.on === 2 && raw.apexAt2 === 3)) fails.push('再發動回 2 ' + short([b2, hp0, vF.pHp, t3, v3 && v3.enc, raw]));
       if (!(rc && healNote && rc.includes(healNote) && (how1 === 'forced' || (rc1 && rc1.includes(healNote))))) fails.push('上一手詳情 ' + short([how1, healNote, rc1, rc]));
       // 滿聲望：發動回 1 → 造看穿翻面 → 發動鈕灰、寫原因
-      await lab(page, { ace: 'hall', aceId: OKC, enemy: 'copycat', seed: 4, encore: true, hpNow: 11 });
+      await lab(page, { ace: 'hall', aceId: OKC, enemy: 'copycat', seed: 4, encore: true, hp: 12, hpNow: 11 });   // hp 12：v6 第 2 段 CFG.playerHp 14 之後照舊 11／12 開打（回 2 只回 1＝滿）
       await fireApex(page);
       await force(page, { kind: 'counter', toE: 1, toP: 0, caught: false });
       await throwCard(page, 0);

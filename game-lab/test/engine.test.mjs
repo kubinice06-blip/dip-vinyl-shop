@@ -98,11 +98,19 @@ const WC_OFF = { loot: { on: false }, chest: { on: false }, stall: { on: false }
 //   第 I 波 I-2（SPEC-I §3、§5；sim 棒）：舊段落（含 CW 那幾節 #29–#34，及 #30／#31 的 K）一律用上場、耐聽都 on:false 的拷貝（LUOFF）＝改版前的黃金與斷言照舊，
 //     出貨 content 的 C.lineup.on／C.wear.on 開或關都照過（開了 78 條關著黃金會變，所以先換成拷貝）；上場制在 #35 用 on 的拷貝驗
 const LUOFF = c => Object.assign({}, c, { lineup: Object.assign({}, (c && c.lineup) || {}, { on: false }), wear: Object.assign({}, (c && c.wear) || {}, { on: false }) });
-const C = LUOFF(Object.assign({}, C0, { cards: CARDS, bins: BINS, waveC: WC_OFF, trial: Object.assign({}, C0.trial, { guestHpSteps: [], firstNeed: 0, firstHp: C0.trial.levelHp }) }));
+//   v6 第 2 段（content C.repWear 出貨 on：開局 14、打贏一般客人回 1、每個市集都有飲料攤、冬瓜茶 +7＋洗一張＋喝完再點一杯、耐聽第 1 位起、前三輪換輪回 3 格）：
+//     舊段落一律用 RWOFF 的拷貝＝HEAD 1b5374085 的數字（content.js RW false 時的值；改版前的黃金與斷言照舊）；新規則在 #40 用出貨 content 驗
+const RWOFF = c => {
+  const t = (c && c.trial) || {}, w = (c && c.wear) || {}, wc = (c && c.waveC) || {}, st = wc.stall || {}, f = st.fair;
+  const ru = (c && c.rules) || {}, foot = (ru.foot || []).slice(); if (foot.length > 1) foot[1] = '你開局 12 聲望（升級會加），打贏回 3；客人 {normal}、傳說藏家 {boss}。';
+  return Object.assign({}, c, { repWear: { on: false }, rules: Object.assign({}, ru, { foot }), trial: Object.assign({}, t, { youHp: 12, healNormal: null }), wear: Object.assign({}, w, { start: 0, startFirstRun: null, backPre: null, backAll: false }),
+    waveC: f ? Object.assign({}, wc, { stall: Object.assign({}, st, { fair: Object.assign({}, f, { always: [], drinks: Object.assign({}, f.drinks, { tea: { hp: 2, price: 0 } }) }) }) }) : wc });
+};
+const C = RWOFF(LUOFF(Object.assign({}, C0, { cards: CARDS, bins: BINS, waveC: WC_OFF, trial: Object.assign({}, C0.trial, { guestHpSteps: [], firstNeed: 0, firstHp: C0.trial.levelHp }) })));
 //   第 I 波 I-3a 市集（SPEC-I §6）：舊段落的 CW 一律用 stall.mode 'pick' 的拷貝（MKOFF）＝C 波二選一的黃金與斷言照舊；出貨 content 改 'market' 也照過。市集在 #37 用 'market' 的拷貝驗
 //   v6 第 7 條 挖寶攤盲挑（content waveC.stall.blind.on 出貨 true）：MKOFF 也一起把 blind 關掉＝舊段落的挖寶（翻開、再翻、黃金）照舊；盲挑在 #39 用開著的拷貝驗
 const MKOFF = c => Object.assign({}, c, { waveC: Object.assign({}, (c && c.waveC) || {}, { stall: Object.assign({}, ((c && c.waveC) || {}).stall || {}, { mode: 'pick', blind: Object.assign({}, ((((c && c.waveC) || {}).stall || {}).blind) || {}, { on: false }) }) }) });
-const CW = MKOFF(LUOFF(Object.assign({}, C0, { cards: CARDS, bins: BINS })));
+const CW = RWOFF(MKOFF(LUOFF(Object.assign({}, C0, { cards: CARDS, bins: BINS }))));
 // 第 I 波 I-0：關掉第一位升級（firstNeed 0、firstHp＝levelHp）＝I-0 以前的局內升級（黃金比對用）
 const I0OFF = c => Object.assign({}, c, { trial: Object.assign({}, c.trial || {}, { firstNeed: 0, firstHp: c.trial && Number.isInteger(c.trial.levelHp) ? c.trial.levelHp : 1 }) });
 const SKIP$ = EN.wcCfg(CW).loot.skipCash, CSKIP$ = EN.wcCfg(CW).chest.skipCash, PACKET = EN.wcCfg(CW).loot.packet;   // 出貨的「不收」錢、紅包機率（驗收修正：$200、6%）
@@ -1677,7 +1685,7 @@ section('20 頂點卡純輔助卡試做（?apex=1）：名單與能力、旗標�
   // 控制好的一場：預設王牌、能力換成要測的；兩邊品味／底氣、配件歸零；他的手牌／提示由測試擺
   const ab = (op, params, timing, hold) => ({ id: 't-' + op, card: C.aces.hall, tier: 'hall', name: '測' + op, text: 'x', timing: timing || 'hand', op, params: params || {}, hold: hold || null });
   function duelWith(A, o = {}) {
-    const pDef = EN.playerDef(C, { bag: C.gifts.hall.concat(BP3), ace: 'hall' }, { apex: true });
+    const pDef = EN.playerDef(C, { bag: C.gifts.hall.concat(BP3), ace: 'hall', hp: 12, maxHp: 12 }, { apex: true });   // hp／maxHp 12：v6 第 2 段 CFG.playerHp 14 之後照舊在 12 上驗
     if (A) pDef.ability = A;
     const { duel } = EN.startDuel(pDef, EN.enemyDef(C, 'copycat', {}), { apex: true, seed: o.seed || 11, hintTable: HINTS });
     duel.p.atk = o.atk | 0; duel.p.def = o.def | 0; duel.e.atk = o.eAtk | 0; duel.e.def = o.eDef | 0; duel.p.relics = [];
@@ -3724,7 +3732,7 @@ function driveD(content, o, maxPos) {
 }
 section('30 第 D 波棒一 樂歷（SPEC-D §2）：Lv8 前／關樂歷＝逐字現況（黃金）、careerGain、等級曲線、天賦價與買賣、talentArgs、進局（品味／底氣／聲望／經驗零頭／說情順序／酬勞／金邊／配件三選一／種子格 4）、gigRoom、階梯、抽盤、熟練度、入帳、讀檔整理、V3、流派改名', () => {
   EN.setCtx(null);
-  const K = MKOFF(LUOFF(C0)), X = EN.careerCfg(K), xpAt = lv => EN.careerXpAt(K, lv), car = (lv, spent, o) => Object.assign({ key: 'k', xp: xpAt(lv), spent: spent || {} }, o || {});
+  const K = RWOFF(MKOFF(LUOFF(C0))), X = EN.careerCfg(K), xpAt = lv => EN.careerXpAt(K, lv), car = (lv, spent, o) => Object.assign({ key: 'k', xp: xpAt(lv), spent: spent || {} }, o || {});
   // ---- 1 沒給新參數／Lv8 前／關樂歷＝逐字現況（smart 決策序列＋run JSON 到第 20 位；黃金＝改之前的引擎） ----
   //   第 I 波 I-0：黃金在 K0（關掉第一位升級＝I-0 以前）上比；K（出貨）上每個變體都＝沒給參數那一份
   { const GOLD = [3936987495, 671311097, 230554544, 1581489111], POS = [12, 21, 21, 21], K0 = I0OFF(K), ON = [];
@@ -3953,7 +3961,7 @@ section('30 第 D 波棒一 樂歷（SPEC-D §2）：Lv8 前／關樂歷＝逐�
 
 section('31 第 D 波棒二 三流派（SPEC-D §3.3–§3.5、§6-3；§10.1 第 1、4、5、8 條）：旗標關＝逐字現況（黃金）、三派 outcome 表、代價、第二招上限、preview＝resolve、序章沒有、R-F9、本派格（第 4 格、佔屬性、連升兩級、選秀 guard、存讀檔）、結果行 {n}、換一格', () => {
   EN.setCtx(null);
-  const K = MKOFF(LUOFF(C0)), F = K.factions;   // 第 I 波 I-2 開旗標後：上場制關的拷貝（黃金是上場制以前跑的）
+  const K = RWOFF(MKOFF(LUOFF(C0))), F = K.factions;   // 第 I 波 I-2 開旗標後：上場制關的拷貝（黃金是上場制以前跑的）
   // ---- 1 旗標關＝逐字現況：沒給 fac／fac:false／content 沒有 factions（或 on:false）＝改之前的引擎（smart＋thoughtful 每手決策序列＋run JSON 到第 20 位；黃金＝棒二改之前 HEAD 的 engine／content，
   //      build2/tools/golden2.cjs）；有 fac 的 run 才多 run.fac ----
   { const GOLD = [1464705395, 2818197883, 771687597, 3935375095, 1591152419], POS = [21, 21, 21, 15, 21];
@@ -3995,7 +4003,7 @@ section('31 第 D 波棒二 三流派（SPEC-D §3.3–§3.5、§6-3；§10.1 �
   // ---- 4 三派 outcome 表（同一手、同一提示；數字精確）----
   const mk = (c, o, h) => mkCard('fx-' + c + o + h, c, o, h);
   function facDuel(tier, o = {}) {
-    const src = { bag: K.gifts[tier].concat(BP3), ace: tier, relics: [], fac: { picks: o.picks || {}, tal: {}, trialNodes: {} } };
+    const src = { bag: K.gifts[tier].concat(BP3), ace: tier, relics: [], fac: { picks: o.picks || {}, tal: {}, trialNodes: {} }, hp: 12, maxHp: 12 };   // hp／maxHp 12：v6 第 2 段 CFG.playerHp 14 之後照舊在 12 上驗
     const pDef = EN.playerDef(K, src, Object.assign({ fac: true }, o.apex ? { apex: true } : {}));
     if (o.ability) pDef.ability = o.ability;
     const { duel } = EN.startDuel(pDef, EN.enemyDef(K, 'copycat', {}), Object.assign({ seed: o.seed || 13, hintTable: HINTS }, o.apex ? { apex: true } : {}));
@@ -4326,7 +4334,7 @@ section('32 第 I 波 I-1 安可（SPEC-I §1、附錄 Y；契約 wave-i/build1/
     return norm(EN.startDuel(pDef, EN.enemyDef(K, 'copycat', {}), { seed: o.seed || 17, hintTable: HINTS, encore: true, encCarry: o.carry || null }).duel, o);
   }
   function apexDuel(cardId, o = {}) {
-    const t = EN.tierOfApex(K, cardId), src = { bag: K.gifts[t].concat(BP3), ace: t, aceId: cardId, relics: [] };
+    const t = EN.tierOfApex(K, cardId), src = { bag: K.gifts[t].concat(BP3), ace: t, aceId: cardId, relics: [], hp: 12, maxHp: 12 };   // hp／maxHp 12：v6 第 2 段 CFG.playerHp 14 之後照舊在 12 上驗
     if (o.fac) src.fac = { picks: o.picks || {}, tal: {}, trialNodes: {} };
     const pDef = EN.playerDef(K, src, Object.assign({ apex: true, encore: true }, o.fac ? { fac: true } : {}));
     if (o.ability) pDef.ability = o.ability;
@@ -5249,7 +5257,7 @@ section('34 活店切磋（SPEC-H §7／§8／§12.1）：LE1 不出的情況、
 
 section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5；§10.1 第 1、6、7 條＋棒三）：旗標關／第 0 階＝逐字現況（黃金）、階表疊加與相對值、小氣兩種模式、過關＝第 21 位、開階與紀錄、派點與價、買賣重配、讀檔整理、進局（start／挑著學／深耕／說情 +3／刺蝟／圈內人）、preview＝resolve、?fac=1 客人', () => {
   EN.setCtx(null);
-  const K = MKOFF(LUOFF(C0)), F = K.factions, NT = F.notes;   // 第 I 波 I-2 開旗標後：上場制關的拷貝（棒三黃金是上場制以前跑的）
+  const K = RWOFF(MKOFF(LUOFF(C0))), F = K.factions, NT = F.notes;   // 第 I 波 I-2 開旗標後：上場制關的拷貝（棒三黃金是上場制以前跑的）
   // 棒三的 ?fac=1 調法（content.factions.guest：只在 run.fac 的客人）拿掉＝棒三改之前的 ?fac=1
   const PRE3 = c => Object.assign({}, c, { factions: Object.assign({}, c.factions, { guest: undefined }) });
   // 棒三審查改樹以後：content 的格子照 op 找（各派位置不一樣）；舊樹（start＝本派選項那幾格）留在這裡，驗 engine 的 'first'／'start' 兩種模式
@@ -5483,7 +5491,7 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
   // ---- 8 outcome：刺蝟（異端乙 II）、圈內人（異端乙 III）；facFxOf 吃樹（空的樹＝一個鍵都不多） ----
   { const mk = (c, o, h) => mkCard('fx3-' + c + o + h, c, o, h);
     const facDuel3 = (tier, tal, o = {}) => {
-      const src = { bag: K.gifts[tier].concat(BP3), ace: tier, relics: [], fac: { picks: o.picks || {}, tal: tal || {}, trialNodes: {} } };
+      const src = { bag: K.gifts[tier].concat(BP3), ace: tier, relics: [], fac: { picks: o.picks || {}, tal: tal || {}, trialNodes: {} }, hp: 12, maxHp: 12 };   // v6 第 2 段：照舊在 12 上驗
       const { duel } = EN.startDuel(EN.playerDef(K, src, { fac: true }), EN.enemyDef(K, 'copycat', {}), { seed: 13, hintTable: HINTS });
       duel.p.atk = 0; duel.p.def = 0; duel.e.atk = o.eAtk | 0; duel.e.def = 0; duel.p.relics = []; duel.e.hit = 0; duel.p.hp = o.hp != null ? o.hp : 6; duel.e.hp = 99; duel.e.max = 99;
       return duel;
@@ -5606,7 +5614,8 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
 // =====================================================================================================
 section('36 第 I 波 I-2 上場＋耐聽（SPEC-I §3、§5、§10）：關著逐字、newRun 欄位、第 1 輪整包、換輪挑上場（攤位那一步／lineupDue）、手牌＝上場、耐聽記數與聽膩、說情重打不算、坐板凳回滿、賣掉空一格、換上場、替補、切磋不耗、fixLineup、樂歷 Lv3、配件、策略', () => {
   EN.setCtx(null);
-  const on = (K, x) => Object.assign({}, K, { lineup: Object.assign({}, C0.lineup, { on: true }, x || {}), wear: Object.assign({}, C0.wear, { on: true }) });
+  // v6 第 2 段：這一節驗 I-2 原本的「耐聽跟上場制同一輪起」（＝C.repWear 關掉的退路）→ wear 用 RWOFF 的（start 0、沒有 backPre）；耐聽第 1 位起在 #40 驗
+  const on = (K, x) => Object.assign({}, K, { lineup: Object.assign({}, C0.lineup, { on: true }, x || {}), wear: Object.assign({}, RWOFF(C0).wear, { on: true }) });
   // 流程測試用第 6 位起（from 6；出貨 16 另驗）：第 2 輪就有上場制，測得短
   const CL = on(CW, { from: 6 }), CLnoStall = on(Object.assign({}, CW, { waveC: Object.assign({}, C0.waveC, { stall: Object.assign({}, C0.waveC.stall, { on: false }) }) }), { from: 6 });
   const J = x => JSON.stringify(x), W7 = C0.wear.grooves, N5 = C0.lineup.n;
@@ -6598,6 +6607,162 @@ section('39 v6 第 7 條 挖寶攤盲挑（店主 11-28）：blind 關＝逐字�
     }
     console.log('     blind runs: ' + J({ runs, dig, bad }));
     ok(bad === 0 && dig > 0, 'smart runs with blind dig: every choice legal, some digs taken', { bad, dig }); }
+});
+
+section('40 v6 第 2 段 聲望不補滿＋飲料攤＋耐聽第一場（店主 11-28 第 8、1 條；content C.repWear）：關掉＝HEAD 數字、開局 14、一般回 1 菁英藏家回 3、耐聽第 1 位起（序章、說情不算）、前三輪換輪回 3 格可退層、整輪沒出回滿、第 4 輪起照舊、每個市集都有飲料攤、冬瓜茶 +7＋洗最膩那張（指定、聽膩層優先）＋再點一杯、存讀檔、舊存檔、策略整趟合法', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x);
+  const KS = Object.assign({}, C0, { cards: CARDS, bins: BINS }), KO = RWOFF(KS);   // KS＝出貨（上場制／耐聽、市集、新攤都開）；KO＝C.repWear 關掉的數字
+  const newS = (sk, K, o) => { K = K || KS; const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})); EN.choose(r, K, EN.bargainPolicy(r, K)); return r; };
+  const settle = (r, K, stop) => { for (let g = 0; g < 60 && r.pending && !(stop && stop(r)); g++) { const x = EN.choose(r, K, EN.cPolicy(r, K, {})); if (!ok(x.ok, 'settle choice ok', x.error)) break; } return r; };
+  const toStall = (r, K, pos) => {
+    for (let g = 0; g < 900 && !r.over; g++) {
+      if (EN.nextStep(r) === 'stall' && r.pos >= pos) return r;
+      if (r.pending) { const x = EN.choose(r, K, EN.cPolicy(r, K, {})); if (!ok(x.ok, 'toStall choice ok', x.error)) break; continue; }
+      if (!r.duel) for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch);
+      if (!r.pending && !r.duel && r.lineupDue && EN.runPolicy(r, K)) { EN.choose(r, K, EN.runPolicy(r, K)); continue; }
+      fwin(r, K);
+    }
+    return r;
+  };
+  // 打一場、只出一張（不是 avoid 裡的那張）、一手打贏（debugOutcome）
+  const win1 = (r, K, avoid) => {
+    const f = EN.startFight(r, K, {}), d = f.duel, i = d.p.hand.findIndex(c => c && !(avoid || []).includes(c.id));
+    const id = d.p.hand[i].id; EN.resolveTurn(d, { i, attr: 'c' }, { debugOutcome: { kind: 'counter', toE: 99, toP: 0 } });
+    return { id, wearOn: !!d.wearOn, out: EN.finishFight(r, K) };
+  };
+
+  // ---- 開關與數字：出貨開（youHp 14＝CFG.playerHp、healNormal 1、heal 3、耐聽 start 1、backPre 3、backAll、always 飲料攤、冬瓜茶 +7 wash plus）；RWOFF＝HEAD ----
+  { const T = EN.trialCfg(KS), W = EN.wearCfg(KS), F = EN.fairCfg(KS), T0 = EN.trialCfg(KO), F0 = EN.fairCfg(KO);
+    ok(C0.repWear && C0.repWear.on === true && T.youHp === 14 && EN.CFG.playerHp === 14 && T.healNormal === 1 && T.heal === 3, 'ships C.repWear on: youHp 14 (= CFG.playerHp), healNormal 1, heal 3', T);
+    ok(W.start === 1 && W.startFirstRun === 1 && W.backPre === 3 && W.backAll === true && W.back === 0 && W.grooves === 5 && EN.luCfg(KS).from === 16 && EN.luCfg(KS).firstRunFrom === 16, 'wear start 1／firstRun 1, backPre 3, backAll, back 0, grooves 5; lineup still from 16 (not moved up)');
+    eq([F.always, F.drinks.tea], [['snack'], { hp: 7, price: 0, wash: 1, plus: 1 }], 'fair.always = [snack]; tea +7, wash, plus');
+    ok(T0.youHp === 12 && T0.healNormal == null && !(EN.wearCfg(KO).start > 0) && EN.wearCfg(KO).backPre == null && !EN.wearCfg(KO).backAll && J(F0.always) === '[]' && J(F0.drinks.tea) === J({ hp: 2, price: 0 }), 'RWOFF = HEAD numbers (12, heal 3 for all, wear with lineup, snack by weight, tea +2)');
+    ok(!('always' in EN.WAVEC.stall.fair) && J(EN.WAVEC.stall.fair.drinks.tea) === J({ hp: 2, price: 0 }) && !('start' in EN.WEAR) && !('backPre' in EN.WEAR), 'engine defaults stay HEAD (content turns it on)'); }
+
+  // ---- newRun：14/14、wearFrom 1（新帳號第一趟也是）、上場制照舊 16、開局那幾張算坐板凳候選；關掉＝沒有 wearFrom 鍵 ----
+  { const r = EN.newRun(KS, { seedKey: 'rw-new', runNo: 2, ace: 'hall', prologue: false });
+    ok(r.hp === 14 && r.maxHp === 14 && r.wearFrom === 1 && r.lineupFrom === 16 && EN.wearRound(r) && !EN.luRound(r) && J(r.rested) === J(r.bag) && r.lineup === null && r.lineupDue === false,
+      'newRun: 14/14, wearFrom 1, lineupFrom 16, wearRound at pos 1 (luRound not), rested = opening bag, no lineup', { hp: r.hp, wf: r.wearFrom, lf: r.lineupFrom });
+    const r1 = EN.newRun(KS, { seedKey: 'rw-new1', runNo: 1, firstRun: true, ace: 'hall' });
+    ok(r1.wearFrom === 1 && r1.lineupFrom === 16 && r1.prologue === 'pending' && !EN.wearRound(r1), 'first account run: wearFrom 1 too; the prologue is not a wear round');
+    const f = EN.startFight(r1, KS, {}); ok(f && !f.duel.wearOn, 'prologue fight: no wear count');
+    const r0 = EN.newRun(KO, { seedKey: 'rw-new', runNo: 2, ace: 'hall', prologue: false });
+    ok(!('wearFrom' in r0) && r0.hp === 12 && !EN.wearRound(r0) && J(r0.rested) === '[]', 'off: no wearFrom key, 12/12, no wear round at pos 1, rested []'); }
+
+  // ---- 第 1 位就算耐聽：手牌第 1 位就有 ear（畫面的耐聽點）、出一次＝用掉 1 格；說情重打那場不算 ----
+  { const r = newS('rw-f1'), f = EN.startFight(r, KS, {}), v = EN.view(f.duel);
+    ok(f.duel.wearOn === true && v.hand.filter(Boolean).every(c => c.ear === 5 && c.worn === 0), 'pos 1: duel counts wear; every hand card ear 5, worn 0', v.hand.map(c => c && [c.ear, c.worn]));
+    const id = f.duel.p.hand[0].id; EN.resolveTurn(f.duel, { i: 0, attr: 'c' }, { debugOutcome: { kind: 'counter', toE: 99, toP: 0 } }); const out = EN.finishFight(r, KS);
+    ok(out.win && J(r.wear[id]) === J({ g: 1, n: 0 }) && !(r.rested || []).includes(id), 'pos 1 win: that card used 1 groove and left rested', { w: r.wear, id }); }
+  { const r = newS('rw-retry'); r.safety = false;
+    const f = EN.startFight(r, KS, {}), id = f.duel.p.hand[0].id; EN.resolveTurn(f.duel, { i: 0, attr: 'c' }, { debugOutcome: { kind: 'counter', toE: 0, toP: 99 } }); EN.finishFight(r, KS);
+    ok(r.pending && r.pending.type === 'retry' && J(r.wear[id]) === J({ g: 1, n: 0 }), 'lost first fight: wear counted, retry offered', r.pending);
+    EN.choose(r, KS, { type: 'retry' }); const f2 = EN.startFight(r, KS, {});
+    ok(f2 && !f2.duel.wearOn, 'retry fight (說情重打): no wear count'); }
+
+  // ---- 聲望：一般客人回 1、菁英藏家回 3、不超過上限；關掉＝都回 3 ----
+  { const r = newS('rw-heal'); r.hp = 5; const a = win1(r, KS); settle(r, KS);
+    ok(a.out.win && a.out.cls === 'normal' && a.out.heal === 1 && r.hp === 6, 'normal guest win: +1', a.out);
+    const re = newS('rw-heal-e'); EN.jumpTo(re, KS, 4); re.hp = 5; const b = win1(re, KS);
+    ok(b.out.cls === 'elite' && b.out.heal === 3, 'elite win: +3', [b.out.cls, b.out.heal]);
+    const rb = newS('rw-heal-b'); EN.jumpTo(rb, KS, 5); rb.hp = 5; const c = win1(rb, KS);
+    ok(c.out.cls === 'boss' && c.out.heal === 3, 'collector win: +3', [c.out.cls, c.out.heal]);
+    const rf = newS('rw-heal-f'); const d = win1(rf, KS); ok(d.out.heal === 0 && rf.hp === rf.maxHp, 'full hp: +0');
+    const ro = newS('rw-heal', KO); ro.hp = 5; const e = win1(ro, KO); ok(e.out.heal === 3, 'off: normal guest +3', e.out.heal);
+    const T8 = EN.trialCfg(KS, 8), T12 = EN.trialCfg(KS, 12);
+    ok(T8.healNormal + (T8.healAddNormal | 0) === 0 && T8.heal + (T8.healAdd | 0) === 3 && T12.heal + (T12.healAdd | 0) === 2, 'tiers: 小氣 (8) normal 1→0, elite／collector 3; 更小氣 (12) elite／collector 2');
+    const rt = newS('rw-tier12', KS, { tier: 12 }); rt.hp = 5; const t = win1(rt, KS); ok(t.out.heal === 0 && rt.hp === 5, 'tier 12 normal win: clamped at 0 (never negative)', t.out.heal); }
+
+  // ---- 前三輪換輪：每張回 3 格、可以退層；一整輪沒出過＝回滿 ----
+  { const r = newS('rw-back'); EN.jumpTo(r, KS, 5); settle(r, KS);
+    const bag = r.bag.slice(), [A, B, Cc, D] = bag;
+    r.wear = { [A]: { g: 2, n: 1 }, [B]: { g: 3, n: 1 }, [Cc]: { g: 5, n: 2 }, [D]: { g: 2, n: 0 } }; r.rested = [B];   // B＝整輪沒出過
+    const w = win1(r, KS, [A, B, Cc, D]); settle(r, KS, x => x.pending && x.pending.type === 'stall');
+    ok(r.round === 2 && r.pos === 6, 'round 2 reached', { round: r.round, pos: r.pos });
+    eq([r.wear[A], r.wear[B], r.wear[Cc], r.wear[D]], [{ g: 4, n: 0 }, undefined, { g: 2, n: 1 }, undefined], 'end of round 1: A 1 layer+2 → 4 grooves (layer undone), B rested → full, C maxed (2 layers) → 1 layer+2, D 2 → full');
+    ok(w.wearOn && J(r.wear[w.id]) === J({ g: 0, n: 0 }) || !r.wear[w.id], 'the card played at pos 5 (1 groove) came back to full', r.wear[w.id]);
+    ok(J(r.rested) === J(r.bag) && !EN.luRound(r) && EN.wearRound(r), 'round 2: rested = whole bag again, still no lineup'); }
+  { const r = newS('rw-back3'); EN.jumpTo(r, KS, 15); settle(r, KS); const A = r.bag[0], B = r.bag[1];
+    r.wear = { [A]: { g: 4, n: 1 } }; r.rested = r.rested.filter(x => x !== A);
+    win1(r, KS, [A, B]); settle(r, KS, x => x.pending && x.pending.type === 'stall');
+    ok(r.round === 4 && J(r.wear[A]) === J({ g: 1, n: 1 }) && EN.luRound(r), 'end of round 3 (pos 15→16): still backPre 3 (9→6 = 1 layer+1); round 4 is a lineup round', { round: r.round, w: r.wear[A] }); }
+  { const r = newS('rw-back4'); EN.jumpTo(r, KS, 16); settle(r, KS);
+    for (const ch of EN.lineupPrep(r, KS)) EN.choose(r, KS, ch); if (r.lineupDue && EN.runPolicy(r, KS)) EN.choose(r, KS, EN.runPolicy(r, KS));
+    const L = EN.lineupOf(r, KS), bench = r.bag.filter(x => !L.includes(x)), A = L[0], B = bench[0];
+    ok(L.length === 5 && bench.length > 0, 'round 4: five on the lineup, the rest on the bench', { L: L.length, bench: bench.length });
+    r.wear = { [A]: { g: 2, n: 1 }, [B]: { g: 2, n: 1 } };
+    for (let k = 0; k < 5 && r.pos <= 20; k++) { win1(r, KS, [A]); settle(r, KS, x => x.pending && x.pending.type === 'stall'); if (!r.pending) for (const ch of EN.lineupPrep(r, KS)) EN.choose(r, KS, ch); }
+    ok(r.round === 5 && J(r.wear[A]) === J({ g: 2, n: 1 }) && !r.wear[B], 'end of round 4: lineup card gets nothing back (back 0), bench card full (HEAD rule from round 4)', { round: r.round, A: r.wear[A], B: r.wear[B] }); }
+
+  // ---- 每個市集都有飲料攤（佔一格、不進權重抽；第一個市集照固定組）；關掉＝照權重 ----
+  { let mk = 0, bad = 0, offMiss = 0, offN = 0;
+    for (let s = 0; s < (QUICK ? 3 : 8); s++) {
+      const r = newS('rw-mk-' + s), ro = newS('rw-mk-' + s, KO);
+      for (const pos of [6, 11, 16, 21, 26]) {
+        toStall(r, KS, pos); const p = r.pending; if (!p || p.type !== 'stall') break; mk++;
+        const paid = p.tiles.filter(k => !p.free.includes(k)), want = p.first ? EN.fairCfg(KS).first.length : EN.fairCfg(KS).tiles + (p.cp ? 1 : 0);
+        if (p.tiles.filter(k => k === 'snack').length !== 1 || paid.length !== want) { bad++; ok(false, 'market tiles', { pos, tiles: p.tiles, free: p.free }); }
+        settle(r, KS, x => !x.pending || x.pending.type !== 'stall');
+        toStall(ro, KO, pos); if (ro.pending && ro.pending.type === 'stall' && !ro.pending.first) { offN++; if (!ro.pending.tiles.includes('snack')) offMiss++; }
+        settle(ro, KO, x => !x.pending || x.pending.type !== 'stall');
+      }
+    }
+    ok(mk >= (QUICK ? 12 : 30) && bad === 0, 'every market has exactly one drinks stall; tile count unchanged (always takes one of the tiles)', { mk, bad });
+    ok(offN > 0 && offMiss > 0, 'off: some markets have no drinks stall (by weight)', { offN, offMiss }); }
+
+  // ---- 冬瓜茶：+7（不超過上限）、順便洗最膩那張（聽膩層多→格多→上場的→包包順序；ch.cardId 指定）、喝完同一個時段還能再點一杯（只扣一個時段）、存讀檔 ----
+  { const r = toStall(newS('rw-tea'), KS, 11), p = r.pending;
+    ok(p && p.type === 'stall' && !p.first && p.tiles.includes('snack'), 'second market has the drinks stall', p && p.tiles);
+    const [A, B, Cc] = r.bag; r.wear = { [A]: { g: 1, n: 1 }, [B]: { g: 4, n: 0 }, [Cc]: { g: 3, n: 1 } }; r.hp = r.maxHp - 5; r.money = 20000;
+    const left0 = p.left;
+    ok(EN.teaWashPick(r, KS) === Cc && EN.teaWashPick(r, KS, A) === A && EN.teaWashPick(r, KS, r.bag[3]) === null, 'teaWashPick: most worn (layers, then grooves); cardId picks that one; a card with no wear → null');
+    ok(EN.choose(r, KS, { type: 'stallEnter', kind: 'snack' }).ok, 'enter drinks stall');
+    eq(p.cur.drinks.map(d => d.kind), ['tea', 'coffee', 'sorghum'], 'three cups');
+    eq(p.cur.drinks[0], { kind: 'tea', hp: 7, price: 0, wash: 1, plus: 1 }, 'tea cup: +7, wash, plus');
+    const hp0 = r.hp, x = EN.choose(r, KS, { type: 'stallAct', act: 'drink', kind: 'tea' }), ef = (x.effects || []).find(e => e.drink === 'tea');
+    ok(x.ok && ef && ef.hp === 5 && r.hp === r.maxHp && ef.teaWash === Cc && !r.wear[Cc] && J(r.wear[A]) === J({ g: 1, n: 1 }) && !('wash' in ef), 'tea: +5 (capped at max), washes C (most worn), effect key teaWash (not wash)', { ef, hp0, w: r.wear });
+    ok(p.cur && p.cur.kind === 'snack' && p.cur.teaDone === 1 && p.left === left0 - 1, 'plus: stays on the stall (teaDone), one slot used', { cur: p.cur && p.cur.kind, left: p.left, left0 });
+    const saved = JSON.parse(JSON.stringify(r));
+    eq(EN.choose(r, KS, { type: 'stallAct', act: 'drink', kind: 'tea' }).error, 'notOffered', 'second tea: notOffered');
+    const y = EN.choose(saved, KS, { type: 'stallAct', act: 'drink', kind: 'coffee' });
+    ok(y.ok && saved.drink && saved.drink.kind === 'coffee' && !saved.pending.cur && saved.pending.left === left0 - 1, 'after save／load: coffee on the same slot, stall closes', { drink: saved.drink, left: saved.pending.left }); }
+  { const r = toStall(newS('rw-tea2'), KS, 11), p = r.pending, [A, B] = r.bag; r.wear = { [A]: { g: 1, n: 0 }, [B]: { g: 2, n: 2 } };
+    EN.choose(r, KS, { type: 'stallEnter', kind: 'snack' }); const x = EN.choose(r, KS, { type: 'stallAct', act: 'drink', kind: 'tea', cardId: A });
+    ok(x.ok && !r.wear[A] && J(r.wear[B]) === J({ g: 2, n: 2 }) && (x.effects.find(e => e.drink === 'tea') || {}).teaWash === A, 'tea with cardId: washes the chosen card, not the most worn', r.wear);
+    const r2 = toStall(newS('rw-tea3'), KS, 11); r2.wear = {}; EN.choose(r2, KS, { type: 'stallEnter', kind: 'snack' }); const z = EN.choose(r2, KS, { type: 'stallAct', act: 'drink', kind: 'tea' }), ez = z.effects.find(e => e.drink === 'tea');
+    ok(z.ok && ez && !('teaWash' in ez) && ez.hp === 0, 'nothing worn, full hp: tea +0, no teaWash', ez); }
+  { const r = toStall(newS('rw-tea-off', KO), KO, 11); let seen = 0;
+    for (let g = 0; g < 4 && r.pending && r.pending.type === 'stall' && !r.pending.tiles.includes('snack'); g++) { settle(r, KO, x => !x.pending || x.pending.type !== 'stall'); toStall(r, KO, r.pos + 1); }
+    if (r.pending && r.pending.tiles && r.pending.tiles.includes('snack')) { seen++; r.hp = r.maxHp - 5; EN.choose(r, KO, { type: 'stallEnter', kind: 'snack' });
+      eq(r.pending.cur.drinks[0], { kind: 'tea', hp: 2, price: 0 }, 'off: tea cup is HEAD (+2, no wash／plus)');
+      const x = EN.choose(r, KO, { type: 'stallAct', act: 'drink', kind: 'tea' }); ok(x.ok && r.hp === r.maxHp - 3 && !r.pending.cur, 'off: tea +2 and the stall closes'); }
+    ok(seen === 1, 'off: found a market with the drinks stall'); }
+
+  // ---- 舊存檔（v6 之前開的那一趟：沒有 wearFrom）＝耐聽照舊跟上場制；fixLineup 清掉壞的 wearFrom ----
+  { const r = newS('rw-old'); delete r.wearFrom; r.rested = [];
+    ok(!EN.wearRound(r) && !EN.startFight(r, KS, {}).duel.wearOn, 'old run without wearFrom: no wear at pos 1 (follows lineupFrom 16)');
+    const r2 = newS('rw-fix'); r2.wearFrom = 'x'; EN.fixLineup(r2, KS); ok(!('wearFrom' in r2), 'fixLineup drops a bad wearFrom');
+    const r3 = newS('rw-fix2'); EN.fixLineup(r3, KS); ok(r3.wearFrom === 1, 'fixLineup keeps a good wearFrom'); }
+
+  // ---- 策略整趟（smart，出貨 content）：每個選擇都合法、冬瓜茶有人喝、有洗到唱片、有人喝完再點一杯 ----
+  { let bad = 0, tea = 0, wash = 0, plus = 0, runs = 0;
+    for (let s = 0; s < (QUICK ? 3 : 10); s++) {
+      const r = newS('rw-run-' + s, KS, { ace: TIERS[s % 3] }), R = lcg(EN.fnv1a32('rw-run-' + s)), mem = {};
+      for (let g = 0; g < 4000 && !r.over && r.pos <= 36; g++) {
+        if (r.pending) { const ch = EN.cPolicy(r, KS, {}), cur = r.pending.cur, x = EN.choose(r, KS, ch);
+          if (!x.ok) { bad++; ok(false, 'policy choice ok', { ch, e: x.error }); break; }
+          if (ch.act === 'drink' && ch.kind !== 'tea' && cur && cur.teaDone) plus++; continue; }
+        for (const ch of EN.lineupPrep(r, KS)) EN.choose(r, KS, ch);
+        if (r.lineupDue && EN.runPolicy(r, KS)) { EN.choose(r, KS, EN.runPolicy(r, KS)); continue; }
+        if (EN.canShop(r)) for (const ch of EN.shopPolicy(r, KS, 'smart')) EN.choose(r, KS, ch);
+        const f = EN.startFight(r, KS, {}); let k = 0; while (!f.duel.over && k++ < 20) EN.resolveTurn(f.duel, EN.policies.thoughtful(f.duel, R, mem, KS));
+        EN.finishFight(r, KS);
+      }
+      runs++; const M = (r.stats.c || {}).mk || {}; tea += M.tea | 0; wash += M.teaWash | 0;
+    }
+    console.log('     repWear runs: ' + J({ runs, tea, wash, plus, bad }));
+    ok(bad === 0 && tea > 0 && wash > 0 && plus > 0, 'smart runs: every choice legal; tea drunk, records washed, a second cup after tea', { bad, tea, wash, plus }); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

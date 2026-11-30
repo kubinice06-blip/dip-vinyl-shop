@@ -19,6 +19,8 @@
 //   5  一輪中途賣掉上場那張（櫃檯賣給老闆）→ 下一位開打前跳面板（標題「上場少一張」、原本上場的鎖著）→ 補一張
 //   6  替補格（配件唱片袋側袋）：面板 6 格、上場列多一格替補；戰利品列「換上場」→ 收這張＋換掉哪一張？→ 換好、吐司「《…》換上場」0.7 秒後還看得到
 //   7  §5.9-1／-2、§3.9-4：第 6 位（第 2 輪）不出面板、整包上場、有滑入動畫（對照組）、出牌不算耐聽；真的打完第 10 位藏家 → 攤位逛完 → 上場面板（預設＝lineupPolicy）
+//      v6 第 2 段（content C.repWear；店主 11-28「耐聽第一場開始就要有了」）：耐聽從第 1 位起（C.wear.start 1、run.wearFrom 1）→ 第 LF−5／LF−1 位整包上場那幾場**算**耐聽
+//      （wearOn、出一次＝那張 1 格）；上場制照舊第 LF 位起
 //      → 就這五張 → 第 11 位手牌恰好那五張、出一手還是那五張、沒有滑入；newRun 新帳號第一趟／第二趟的 lineupFrom
 //   8  §5.9-3 前期省一下：包包 6 張、沒新的、沒聽膩 → 換輪沒攤位（lineupDue）與攤位收攤之後都不出面板、出吐司 C.lineup.ui.quiet、上場＝lineupPolicy；
 //      包包 6 張但有一張聽膩 → 照樣出面板
@@ -402,8 +404,12 @@ async function runSize(browser, w, h) {
     try {
       await start(page, { pos: LF - 5 });
       const fr = await C(page, () => { const E = window.DipLabEngine, Cn = window.DipLabContent;
-        return { grooves: Cn.wear.grooves, wfrom: Cn.wear.from, first: E.newRun(Cn, { seedKey: 'x', runNo: 1, ace: 'pearl', firstRun: true }).lineupFrom, second: E.newRun(Cn, { seedKey: 'x', runNo: 2, ace: 'pearl' }).lineupFrom, want1: Cn.lineup.firstRunFrom, want2: Cn.lineup.from, run: window.__lab.run.lineupFrom }; });
+        return { grooves: Cn.wear.grooves, wfrom: Cn.wear.from, wstart: Cn.wear.start, rwf: window.__lab.run.wearFrom, first: E.newRun(Cn, { seedKey: 'x', runNo: 1, ace: 'pearl', firstRun: true }).lineupFrom, second: E.newRun(Cn, { seedKey: 'x', runNo: 2, ace: 'pearl' }).lineupFrom, want1: Cn.lineup.firstRunFrom, want2: Cn.lineup.from, run: window.__lab.run.lineupFrom }; });
       const n6 = await C(page, () => ({ panel: !!document.querySelector('.lb-sheet.lineup'), row: !!document.querySelector('.lb-lurow'), due: window.__lab.run.lineupDue, lineup: window.__lab.run.lineup, bag: window.__lab.run.bag.length }));
+      // v6 第 2 段：上場制之前的包包面板也有耐聽點（每張一排）
+      await jsClick(page, '.lb-bagline [data-a=bag]'); await sleep(500);
+      const bag6 = await C(page, () => ({ ear: document.querySelectorAll('.lb-sheet.bag .lb-ear').length, n: window.__lab.run.bag.length }));
+      await jsClick(page, '.lb-sheet.bag [data-a=close]'); await sleep(400);
       await goFight(page); await sleep(400);
       const d6 = await C(page, () => { const v = window.__lab.duel(), d = window.__lab.rawDuel(); window.__slides = [];
         return { lineup: !!v.lineup, wearOn: !!d.wearOn, plays: 'plays' in d.p, pool: d.p.hand.filter(Boolean).length + d.p.draw.length + d.p.disc.length }; });
@@ -433,12 +439,13 @@ async function runSize(browser, w, h) {
       const id11 = await C(page, () => window.__lab.duel().hand[2].id);
       await playId(page, id11); await sleep(300);
       const h1 = await C(page, () => { const v = window.__lab.duel(); return { ids: v ? v.hand.filter(Boolean).map(c => c.id).sort() : null, slides: window.__slides.slice() }; });
-      const okFrom = fr.first === fr.want1 && fr.second === fr.want2 && fr.run === fr.want2 && fr.want1 === LF && fr.want2 === LF && fr.wfrom === LF && fr.grooves === G;
-      const ok6 = !n6.panel && !n6.row && !n6.due && n6.lineup === null && !d6.lineup && !d6.wearOn && !d6.plays && d6.pool === n6.bag && sl6.length >= 1 && J(w6.wear) === '{}' && !w6.worn;
-      const ok10 = !n10.panel && !n10.row && !d10.lineup && !d10.wearOn && out === 'panel' && p0.pos === LF && !p0.pend && p0.due && J(p0.panel) === J(sorted(p0.pol)) && p0.slots.length === 5;
+      const okFrom = fr.first === fr.want1 && fr.second === fr.want2 && fr.run === fr.want2 && fr.want1 === LF && fr.want2 === LF && fr.wfrom === LF && fr.grooves === G && fr.wstart === 1 && fr.rwf === 1;
+      // v6 第 2 段：整包上場那幾場也算耐聽（wearOn、plays、出過那張 ≥1 格）；上場制照舊（沒有面板、上場列、view.lineup）
+      const ok6 = !n6.panel && !n6.row && !n6.due && n6.lineup === null && bag6.ear === bag6.n && bag6.n > 0 && !d6.lineup && d6.wearOn && d6.plays && d6.pool === n6.bag && sl6.length >= 1 && (w6.wear[id6] || {}).g >= 1 && !w6.worn;
+      const ok10 = !n10.panel && !n10.row && !d10.lineup && d10.wearOn && out === 'panel' && p0.pos === LF && !p0.pend && p0.due && J(p0.panel) === J(sorted(p0.pol)) && p0.slots.length === 5;
       const ok11 = J(r11.lineup) === J(ids0) && !r11.pend && h0.lineup && h0.wearOn && J(h0.ids) === J(sorted(ids0)) && J(h1.ids) === J(sorted(ids0)) && !h1.slides.length;
       record(7, size, okFrom && ok6 && ok10 && ok11 && !errs(page).length,
-        `lineupFrom 新帳號 ${fr.first}／第二趟 ${fr.second}（content ${fr.want1}／${fr.want2}、測試 LF ${LF}；耐聽 ${fr.grooves} 格、測試 G ${G}）；第 ${LF - 5} 位 面板 ${n6.panel}、上場列 ${n6.row}、手牌池 ${d6.pool}/${n6.bag}（整包）、view.lineup ${d6.lineup}、wearOn ${d6.wearOn}、滑入 ${sl6.length}（對照組）、` +
+        `lineupFrom 新帳號 ${fr.first}／第二趟 ${fr.second}（content ${fr.want1}／${fr.want2}、測試 LF ${LF}；耐聽 ${fr.grooves} 格、測試 G ${G}；耐聽起點 content ${fr.wstart}／run ${fr.rwf}；包包耐聽點 ${bag6.ear}/${bag6.n}）；第 ${LF - 5} 位 面板 ${n6.panel}、上場列 ${n6.row}、手牌池 ${d6.pool}/${n6.bag}（整包）、view.lineup ${d6.lineup}、wearOn ${d6.wearOn}、滑入 ${sl6.length}（對照組）、` +
         `出牌後 wear ${J(w6.wear)}；第 ${LF - 1} 位 面板 ${n10.panel}、wearOn ${d10.wearOn}；打完 → 攤位收攤 → ${out}（第 ${p0.pos} 位、pending ${p0.pend}、lineupDue ${p0.due}）、預設＝lineupPolicy ${J(p0.panel) === J(sorted(p0.pol))}、5 格 ${p0.slots.length}；` +
         `就這五張 → 第 ${r11.pos} 位手牌＝上場 ${J(h0.ids) === J(sorted(ids0))}、wearOn ${h0.wearOn}、出一手後 ${J(h1.ids) === J(sorted(ids0))}、滑入 ${h1.slides.length}；${errTxt(page)}`);
     } catch (e) { record(7, size, false, 'exception ' + e.message); }
