@@ -96,7 +96,11 @@ async function sameWinHand(page) {
 async function lab(page, o) { await C(page, o => window.__lab.duelLab.start(o), o); await duelReady(page, 15000); await sleep(300); }
 async function force(page, o) { await C(page, o => window.__lab.force(o), o || null); }
 // 出手牌第 i 張（那張最高的那色）；回這手打完（換手好了）或打完整場
+// 手牌還在滑（換手後補位／抽牌的 transform 過場）就先等它停：不然 HIT_PT 量到的點，點下去時已經換成隔壁那張
+//   （v6 王牌獨立一格：間距照滿手算、補位一次挪約 4 成寬，375 每次都點到隔壁；11-30）
+const handStill = page => page.waitForFunction(() => !document.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.dl .hand')), null, { timeout: 3000, polling: 50 }).catch(() => {});
 async function throwCard(page, i = 0) {
+  await handStill(page);   // 等手牌停（不放在 settle：#3 量換手吐司點了收的時間）
   await tapAt(page, `dt:card-${i}`); await sleep(220);
   await tapAt(page, '.dl .hand .pop .ab.top');
   return settle(page);
@@ -180,6 +184,7 @@ const bluffPlan = page => C(page, () => {
 });
 async function playPlan(page, plan) {
   await C(page, p => window.__lab.duelLab.setNext({ i: p.j, attr: p.Y }), plan);
+  await handStill(page);
   await tapAt(page, `dt:card-${plan.i}`); await sleep(220);
   await tapAt(page, `.dl [data-tut="chip-${plan.i}-${plan.X}"]`);
   return settle(page);
