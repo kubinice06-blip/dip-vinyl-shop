@@ -294,3 +294,20 @@
 - Ann Peebles《This Is Ann Peebles》：Willie Mitchell 前後講兩次，併成一句。
 - 看過照收：Archie Bell 的雙料冠軍與五百大是地位；Braxton《Composition 98》「每遍將近 48 分鐘」、Aube《Spindrift》兩面各 23 分鐘是概念；Dusapin「二十四個時區」同。flag：Asturias《Brilliant Streams》舊稿無年份，不補。QA「盤號」是 Braxton「編號作品」誤報。
 - 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 28 處。
+
+## pl-047（p7）
+
+寫作 2 組 Opus 各 25；字數 152–237；unchanged 0；寫作層 flag 2。主線審稿改 4 處（`review-pl-047.json`）：
+- Betty Wright《Hard to Stop》：鉤子是單曲榜位，改用舊稿的聲音句（放克與絃樂慢歌交替），單曲移到末句。
+- Bananarama：正文「三人的齊唱」與鉤子重複。Bhundu Boys：「發行後，樂團隨後」贅字。Big John Patton《Oh Baby!》：「這是這位」拗口。
+- flag：Betty Wright《This Time for Real》舊稿「唱了六張之後」與「這張就是第六張」矛盾，寫作層改「到了第六張」，照收。Bill Laswell《Silent Recoil》「Low」是發行廠牌，照收。Bell Witch「76 分 40 秒起」改「曲子後段」照收；Bhundu Boys 出處改「也有評論認為」照收。
+- 低於 180 照收不湊字：Band of Horses 152、Barry White 155、Behemoth 162、SILVA 163、Beastie Boys 173（刪的都是榜位、銷量、曲長）。QA「盤號」「曲長」是 Aware「I 到 IV 編號」與 Biig Piig「11:11」盤名誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 36 處。
+
+## pl-048（p7）
+
+寫作 2 組 Opus 各 25；字數 180–239；unchanged 0；flag 0。主線審稿改 4 處（`review-pl-048.json`）：
+- Bill Laswell《Dub Chamber 3》：ROIR 廠牌沿革壓成半句（174）。blink-182《Buddha》：版稅糾紛與重發經過壓成一句。
+- Bloc Party《Intimacy》：刪英國榜位。Błoto《Erozje》：「8 月 3 日深夜」日期到日改「8 月某天深夜」。
+- 看過照收：Björk《Gling-Gló》白金與廠牌最暢銷是地位；Blue Sky Black Death《Glaciers》「13 分鐘長曲發展成整張」是故事。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 39 處。
