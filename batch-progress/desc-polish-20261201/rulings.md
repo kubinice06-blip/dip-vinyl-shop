@@ -276,3 +276,28 @@
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 36 處。
 
 > **p4（2026-12-01）**：pl-021～028 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 41 處。
+
+## pl-029（p5，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 145–240；unchanged 0；寫作層 flag 3。主線審稿改 2 處（`review-pl-029.json`）：
+- Ott《Mir》：新鉤子「Ott 說自己從不想講故事」脫離上下文看不懂，改用舊稿已有的聲音句（慢速 dub 鋪底、罩 ambient），原句挪回正文；156 字（原 185，刪的是曲長與盤號，不湊字）。
+- flag：OMD／Orchestral Manoeuvres in the Dark 兩組重複卡（《Architecture & Morality》《Dazzle Ships》各兩張），銷量數字三方矛盾（單曲八百萬、專輯四百萬、前作三百萬），寫作層兩張都刪掉數字，照收；`omd|architecture & morality` 現行稿無發行年，第二句只寫「OMD 的專輯」，不補料。重複卡本身留給本機判斷（同 pl-005 Aerial）。Orchestra Baobab《Mouhamadou Bamba》現行稿無年份，照收。
+- OFFONOFF《boy.》145 字（原 179，刪曲數曲長與發行日），照收不湊字。
+- 照收：OMD 首作「1981 年 5 月 30 日、聖女貞德殉難 550 週年」日期就是故事（QA 日到日誤報）；「OMD」是 artist 欄與舊稿全名的縮寫（QA 新詞誤報）；Odetta 兩張的 folk revival／work song 取自舊稿尾巴的曲風標籤；St. Matthew Passion 為壓字數刪 Fischer-Dieskau、Siroco 刪 Clapton／Chapman 點名，照收。
+- 結果：50 張上線（50 鍵），回讀 50/50（第一次 0/50，等一分鐘後一致），前台 50/50，CURATED 0，manifest 同步 19 處。
+
+## pl-030（p5）
+
+寫作 2 組 Opus 各 25；字數 127–240；unchanged 0；flag 0。主線審稿改 2 處（`review-pl-030.json`）：
+- Prúdy《Zvoňte zvonky》：新鉤子以「一般被視為」起句、缺主詞，改「beat 與民謠在此交會，這張唱片一般被視為現代斯洛伐克流行音樂的基礎之一」。
+- R.D. Burman《Amar Prem》：寫作層自己提的「同名電影」是推論（舊稿只說片中出現兩次），改成只說「電影配樂」。
+- 照收：Portishead 127（原 124）；Metheny & Mays「1980 年 9 月 15 日」是 Bill Evans 辭世日、曲名來由（QA 日到日誤報）；McCartney II「16 軌機器」是器材；Boulez「作品編號 21」是概念、Kirkpatrick K 編號是故事（QA 盤號誤報）；Peter Grudzien 鉤子改成「壓 500 張寄賣沒賣掉」——私壓落空是這張的地位，不算銷量雜項。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
+
+## pl-031（p5）
+
+寫作 2 組 Opus 各 25；字數 154–238；unchanged 0；flag 0。主線審稿改 11 處（`review-pl-031.json`）：
+- Ras Michael & the Sons of Negus《Rastafari》：新稿通篇沒出現盤名、沒講這張是什麼；第二句改成「《Rastafari》是《Nyahbinghi》銷路不佳後，Tommy Cowan 替樂團加料的一張」（舊稿已有的因果），刪電台節目生平壓回 223。
+- 補盤名（新稿第二句只寫「這是 X 的第 N 張」「唱片 19XX 年」）：Thompson《Pour Down Like Silver》、Rico、Ride 兩張、Rino Gaetano、Robert Hood 兩張、Wyatt、Rick Ross。Nighttime World 補名後 251，刪 M-Plant 錄音室名壓回 229。
+- 照收：Ride《Nowhere》162（原 213，刪日期、錄音室、封面壓紋；封面攝影一句留著，刪了掉到 150 下）；Robert Turman 156、Rino Gaetano 189；Rhian Sheehan 鉤子「紅酒杯也拿來製造雜音」是聲音素材，QA「盤號」是 Part 1–14 曲名體例（正文一句帶過，是這張的形式本身）；Leibowitz 舊稿沒有聲音描述，不補。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
