@@ -301,3 +301,42 @@
 - 補盤名（新稿第二句只寫「這是 X 的第 N 張」「唱片 19XX 年」）：Thompson《Pour Down Like Silver》、Rico、Ride 兩張、Rino Gaetano、Robert Hood 兩張、Wyatt、Rick Ross。Nighttime World 補名後 251，刪 M-Plant 錄音室名壓回 229。
 - 照收：Ride《Nowhere》162（原 213，刪日期、錄音室、封面壓紋；封面攝影一句留著，刪了掉到 150 下）；Robert Turman 156、Rino Gaetano 189；Rhian Sheehan 鉤子「紅酒杯也拿來製造雜音」是聲音素材，QA「盤號」是 Part 1–14 曲名體例（正文一句帶過，是這張的形式本身）；Leibowitz 舊稿沒有聲音描述，不補。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-032（p5）
+
+寫作 2 組 Opus 各 25；字數 174–240；unchanged 0；寫作層 flag 2。主線審稿改 29 處（`review-pl-032.json`，多數是補盤名）：
+- Roy Ayers Ubiquity《Mystic Voyage》（flag）：鉤子「取樣機裡最常出現的兩段律動」沒交代是哪兩首，改用舊稿已有的聲音句（電顫琴＋早期合成器弦樂），取樣地位挪到結尾。
+- Rubén Blades《Maestra Vida》上下集（flag）：上集說母親 Anoland Díaz 只唱 Manuela 年輕時期、下集說整個角色由她唱，不上網查，下集收窄成「也為 Manuela 一角獻聲」。
+- 補盤名（第二句只寫「這是 X 的專輯」）：Fuchsia Swing Song、RTJ2、Raising Hell、Permanent Waves、Glass Swords、Heartbreaker、0°C、Ya Habib、Promise、Night Beat、Galo Negro、Waves、Guzo、Golem、Caravanserai、Surfacing、The Quest、Brahmavidya、Want One。補名後 5 張超過 240，各刪一處與鉤子重複或次要的細節（RTJ2 上架經過、D.M.C. 反對、Bloodshot 長銷、Hugo & Luigi、「隨即」）。
+- 格式：Roni Size「Spice Girls ，」、Blades 下集「長號與 鼓組」刪人名殘留空白。
+- 照收：Sam Rivers《Fuchsia Swing Song》設問鉤子（懸疑型，正文有交代）；Roland Kirk 175、Roy Ayers 178、Ryoji Ikeda 178、Sam Rivers《The Quest》174、Sand 174（刪雜項後，不湊字）；Sandy Denny、Ry Cooder、Sarah Vaughan 盤名過長或同名，不補。
+- 從 pl-034 起派工詞加一句「第二句一定要出現盤名《》」。
+
+## pl-033（p5）
+
+寫作 2 組 Opus 各 25；字數 161–240；unchanged 0；寫作層 flag 1。主線審稿改 9 處（`review-pl-033.json`）：
+- Prokofiev《Prokofiev Plays Prokofiev》（flag）：「世上唯一一份作曲家親自演奏自己協奏曲的錄音」不成立（Rachmaninoff 等也錄過自己的協奏曲），不上網查，收窄成「他唯一一份」。
+- SBB《Ze słowem biegnę do ciebie》、Sequentia：正文與鉤子重複的聲音句刪。
+- 補盤名：Three EPs、Who's to Know、Sheila、Yol Bolsin、ISON、Portrait of Sheila。
+- 照收：Selda Bağcan 國字年份轉阿拉伯數字（QA 新數字誤報）；Shackleton《Music for the Quiet Hour》161（刪限量小冊，留美術設計一句）、SAULT 173；Shai「以成名曲為名」取自舊稿「同名專輯」。
+- 結果（pl-032）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 21 處。
+- 結果（pl-033）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
+
+## pl-034（p5）
+
+寫作 2 組 Opus 各 25（派工詞加「第二句一定要出現盤名」，這批補盤名 0 處）；字數 167–240；unchanged 0；寫作層 flag 2。主線審稿改 6 處（`review-pl-034.json`）：
+- Snapline《Party Is Over, Pornostar》（flag）：舊稿幾乎只有版本、曲長與風格標籤，沒有故事也沒有年份；本線只能刪曲長（189 字）。**建議日後改判 rewrite 走研究重寫**（記在這裡，不進「待店主處理」——不是店主要決定的事）。
+- 曲長刪除：Snowy Red（150，刪後仍 ≥150）、Songs: Ohia、Stan Tracey & Keith Tippett《TNT》。
+- Spirit《Twelve Dreams of Dr. Sardonicus》：正文與鉤子重複「鼓法與吉他互扣」，改成只交代人名與爵士鼓法。
+- Stanley Jordan《Magic Touch》（flag）：舊稿「五軌」「六軌」矛盾，寫作層改「多數曲目」，照收；「1985 年 2 月重啟首波的新片」沒講誰重啟，刪。
+- 照收：Slayyyter 167（刪豪華版）；Stevie Wonder《Innervisions》車禍日期是故事本身（QA 日到日誤報）；Snapline QA「盤號」是「兩軌只用編號當曲名」；Spiritualized《Pure Phase》舊稿無年份，不補。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-035（p5）
+
+寫作 2 組 Opus 各 25；字數 144–238；unchanged 0；寫作層 flag 2。主線審稿改 2 處（`review-pl-035.json`）：
+- Thad Jones & Mel Lewis《Live at the Village Vanguard》（flag）：1967 年錄音卻寫「1967 年葛萊美提名」，屆次年份可疑，不上網查，拿掉年份只留提名。
+- SUPERCAR《Three Out Change》：寫作層把舊稿「仍有樂評形容」改成「常被視為」說太滿，收窄成「仍有人把它形容成」。
+- Terry Callier《What Color Is Love》（flag）：舊稿「絕版近二十年」與「2010 年代才重發」時間對不上，寫作層刪前者，照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 20 處。
+- 照收：Tangerine Dream《Rubycon》144（原 185，刪的是兩面各 17 分多的曲長；同 pl-025 Lawrence English 判準，不加料）；Swans《Cop》171、Swervedriver 172、Tenhi 160；Sufjan《Michigan》鉤子改用「五十州計畫的第一部」（地位），內頁玩笑移正文；Supersilent QA「盤號」是 6.1–6.6 曲名編號，就是盤名的來由。
