@@ -192,3 +192,12 @@
 - J.D. Emmanuel《Wizards》：刪 2007 年再版 300 張兩週售罄（再版壓片數）。
 - Ivo Papasov（flag）：現行稿中文數字年份改阿拉伯數字，同一事實，照收；正文沿用現行稿 Papazov 拼法。
 - 看過照收：James Brown《Cold Sweat》「第一首放克」與 James Ferraro「vaporwave 先驅」由「公認」改「常被視為」；《Sex Machine》兩個排名改「常被列入史上最佳專輯的榜單」；Jade〈Don't Walk Away〉第 4 名刪了會掉到 180 下，留；Instant Funk「8 軌小品拉進 24 軌重製」是故事本身（QA 軌數誤報）。
+- 結果（pl-019）：50 張上線（50 鍵）。同 pl-017，第一次 put 後久等回讀 0/50，重送後 50/50。前台 50/50，CURATED 0，manifest 同步 23 處。
+
+## pl-020（s3）
+
+寫作 2 組 Opus 各 25；字數 174–240；unchanged 0；寫作層 flag 2。主線審稿改 2 處（`review-pl-020.json`）：
+- Jimmy Smith《A New Sound, a New Star》（flag）：現行稿「七首標準曲配兩首原創，其中〈The Preacher〉借自 Horace Silver」歸類對不上，刪計數只留〈The Preacher〉出自 Silver。
+- Jim O'Rourke《Bad Timing》：刪「每首 9 到 14 分鐘」曲長。
+- Jim Hall《Jazz Guitar》（flag）：現行稿「剪短半數曲目」與「只有一首留原長」數目對不上，寫作層只留前一句，照收。
+- 看過照收：Janelle Monáe 兩張的「第幾章」說法前後不一，寫作層在《The Electric Lady》避開章數；Jim Hall《Concierto》「長約 19 分鐘」、Joanna Newsom「三張碟 18 首、超過兩小時」是概念本身，曲長照留。

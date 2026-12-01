@@ -36,6 +36,7 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 
 > **s1（2026-12-01）**：建線＋pl-001～004 上線 200 張（前台 200/200、CURATED 0）。下一個工作階段從 **pl-005** 接。
 > **s2（2026-12-01）**：pl-005～012 上線 400 張（前台 400/400、CURATED 0）。pl-013～028 另兩個工作階段在做；之後從 **pl-029** 接。
+> **s3（2026-12-01）**：pl-013～020 上線 400 張（前台 400/400、CURATED 0）。
 
 ## 待店主處理
 
@@ -57,14 +58,14 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-010 | 經典≥4（Casiopea … Comatose Vigil） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
 | pl-011 | 經典≥4（Connan Mockasin … David Moss） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 9 處；CURATED 0） |
 | pl-012 | 經典≥4（David Murray Trio … Dock Boggs） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
-| pl-013 | 經典≥4（Doldrey … Eddie Chacon） | 50 | | 待做 |
-| pl-014 | 經典≥4（Eddie Gale … EPMD） | 50 | | 待做 |
-| pl-015 | 經典≥4（Era … Fred Astaire） | 50 | | 待做 |
-| pl-016 | 經典≥4（Fred Wesley & The J.B.'s … God Bless） | 50 | | 待做 |
-| pl-017 | 經典≥4（Gombloh … Herbert von Karajan） | 50 | | 待做 |
-| pl-018 | 經典≥4（Herbie Hancock … Immolation） | 50 | | 待做 |
-| pl-019 | 經典≥4（Immortal … James Ferraro） | 50 | | 待做 |
-| pl-020 | 經典≥4（James MacMillan … Joe Morris） | 50 | | 待做 |
+| pl-013 | 經典≥4（Doldrey … Eddie Chacon） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-014 | 經典≥4（Eddie Gale … EPMD） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 0 處；CURATED 0） |
+| pl-015 | 經典≥4（Era … Fred Astaire） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
+| pl-016 | 經典≥4（Fred Wesley & The J.B.'s … God Bless） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-017 | 經典≥4（Gombloh … Herbert von Karajan） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 0 處；CURATED 0） |
+| pl-018 | 經典≥4（Herbie Hancock … Immolation） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
+| pl-019 | 經典≥4（Immortal … James Ferraro） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-020 | 經典≥4（James MacMillan … Joe Morris） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
 | pl-021 | 經典≥4（Joe Pass … Josef K） | 50 | | 待做 |
 | pl-022 | 經典≥4（Josefus … Katarina II） | 50 | | 待做 |
 | pl-023 | 經典≥4（Kate Bush … Klaus Lenz Modern Soul Big Band） | 50 | | 待做 |
