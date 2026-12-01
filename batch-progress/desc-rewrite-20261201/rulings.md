@@ -392,5 +392,6 @@
 
 ### 上線
 
-- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-018.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success。
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-018.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀前幾次 0/60（傳播延遲約 3 分鐘），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 26 處。
 - 本工作階段（r9）WebSearch 合計約 105 次（研究層 rw-017 37、rw-018 46，主線 22）。
