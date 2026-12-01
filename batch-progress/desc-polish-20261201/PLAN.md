@@ -35,6 +35,8 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 - 接手派工詞範例（協調端）：「接 desc-polish 線，做 pl-005～pl-008。先讀 `batch-progress/desc-polish-20261201/PLAN.md` 與 `rulings.md`，照『每一批』做完上線。」
 
 > **s1（2026-12-01）**：建線＋pl-001～004 上線 200 張（前台 200/200、CURATED 0）。下一個工作階段從 **pl-005** 接。
+> **s2（2026-12-01）**：pl-005～012 上線 400 張（前台 400/400、CURATED 0）。pl-013～028 另兩個工作階段在做；之後從 **pl-029** 接。
+> **s3（2026-12-01）**：pl-013～020 上線 400 張（前台 400/400、CURATED 0）。
 
 ## 待店主處理
 
@@ -48,30 +50,30 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-002 | CJK＋經典≥4（小坂明子 … 角松敏生） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 13 處；CURATED 0） |
 | pl-003 | CJK＋經典≥4＋經典≥4（越智義朗 … Albert Collins） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 1 處；CURATED 0） |
 | pl-004 | 經典≥4（Albert King … Andy Kirk） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
-| pl-005 | 經典≥4（Andy Stott … Art Zoyd） | 50 | | 待做 |
-| pl-006 | 經典≥4（Arthur Verocai … Bebel Gilberto） | 50 | | 待做 |
-| pl-007 | 經典≥4（Bebo Valdés Trio con Cachao y Patato … Bill Evans & Jim Hall） | 50 | | 待做 |
-| pl-008 | 經典≥4（Bill Withers … Bonnie "Prince" Billy） | 50 | | 待做 |
-| pl-009 | 經典≥4（Bonnie Raitt … Carlos Surinach） | 50 | | 待做 |
-| pl-010 | 經典≥4（Casiopea … Comatose Vigil） | 50 | | 待做 |
-| pl-011 | 經典≥4（Connan Mockasin … David Moss） | 50 | | 待做 |
-| pl-012 | 經典≥4（David Murray Trio … Dock Boggs） | 50 | | 待做 |
-| pl-013 | 經典≥4（Doldrey … Eddie Chacon） | 50 | | 待做 |
-| pl-014 | 經典≥4（Eddie Gale … EPMD） | 50 | | 待做 |
-| pl-015 | 經典≥4（Era … Fred Astaire） | 50 | | 待做 |
-| pl-016 | 經典≥4（Fred Wesley & The J.B.'s … God Bless） | 50 | | 待做 |
-| pl-017 | 經典≥4（Gombloh … Herbert von Karajan） | 50 | | 待做 |
-| pl-018 | 經典≥4（Herbie Hancock … Immolation） | 50 | | 待做 |
-| pl-019 | 經典≥4（Immortal … James Ferraro） | 50 | | 待做 |
-| pl-020 | 經典≥4（James MacMillan … Joe Morris） | 50 | | 待做 |
-| pl-021 | 經典≥4（Joe Pass … Josef K） | 50 | | 待做 |
-| pl-022 | 經典≥4（Josefus … Katarina II） | 50 | | 待做 |
-| pl-023 | 經典≥4（Kate Bush … Klaus Lenz Modern Soul Big Band） | 50 | | 待做 |
-| pl-024 | 經典≥4（Klaus Schulze … Larry Young） | 50 | | 待做 |
-| pl-025 | 經典≥4（LaSalle Quartet … Lycia） | 50 | | 待做 |
-| pl-026 | 經典≥4（M83 … Michel Legrand） | 50 | | 待做 |
-| pl-027 | 經典≥4（Michel Legrand … Nadja） | 50 | | 待做 |
-| pl-028 | 經典≥4（Naftule Brandwein … O.V. Wright） | 50 | | 待做 |
+| pl-005 | 經典≥4（Andy Stott … Art Zoyd） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-006 | 經典≥4（Arthur Verocai … Bebel Gilberto） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-007 | 經典≥4（Bebo Valdés Trio con Cachao y Patato … Bill Evans & Jim Hall） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 10 處；CURATED 0） |
+| pl-008 | 經典≥4（Bill Withers … Bonnie "Prince" Billy） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-009 | 經典≥4（Bonnie Raitt … Carlos Surinach） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 6 處；CURATED 0） |
+| pl-010 | 經典≥4（Casiopea … Comatose Vigil） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-011 | 經典≥4（Connan Mockasin … David Moss） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 9 處；CURATED 0） |
+| pl-012 | 經典≥4（David Murray Trio … Dock Boggs） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-013 | 經典≥4（Doldrey … Eddie Chacon） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-014 | 經典≥4（Eddie Gale … EPMD） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 0 處；CURATED 0） |
+| pl-015 | 經典≥4（Era … Fred Astaire） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
+| pl-016 | 經典≥4（Fred Wesley & The J.B.'s … God Bless） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-017 | 經典≥4（Gombloh … Herbert von Karajan） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 0 處；CURATED 0） |
+| pl-018 | 經典≥4（Herbie Hancock … Immolation） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
+| pl-019 | 經典≥4（Immortal … James Ferraro） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-020 | 經典≥4（James MacMillan … Joe Morris） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
+| pl-021 | 經典≥4（Joe Pass … Josef K） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 11 處；CURATED 0） |
+| pl-022 | 經典≥4（Josefus … Katarina II） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 7 處；CURATED 0） |
+| pl-023 | 經典≥4（Kate Bush … Klaus Lenz Modern Soul Big Band） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-024 | 經典≥4（Klaus Schulze … Larry Young） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-025 | 經典≥4（LaSalle Quartet … Lycia） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-026 | 經典≥4（M83 … Michel Legrand） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-027 | 經典≥4（Michel Legrand … Nadja） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
+| pl-028 | 經典≥4（Naftule Brandwein … O.V. Wright） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
 | pl-029 | 經典≥4（Objekt … Parliament） | 50 | | 待做 |
 | pl-030 | 經典≥4（Pat Metheny … Ralph Kirkpatrick） | 50 | | 待做 |
 | pl-031 | 經典≥4（Ramsey Lewis … Rockers Hi-Fi） | 50 | | 待做 |
