@@ -1,0 +1,26 @@
+[
+ {
+  "key": "aerosmith|toys in the attic",
+  "old": "錄音軌數有限，效果在錄音時就得定下",
+  "new": "受限於當時的錄音條件，效果在錄音時就得定下",
+  "why": "QA 軌數誤判，改寫法；事實不變"
+ },
+ {
+  "key": "abba|greatest hits",
+  "old": "各國廠牌搶著自行出 ABBA 精選，Polar 只好趕在前頭發自家版本。《Greatest Hits》是 ABBA 1975 年的精選輯，收 1972 到 1975 年的早期單曲，把〈Waterloo〉奪下歐洲歌唱大賽與〈SOS〉〈Mamma Mia〉再度走紅的兩段熱潮收在一起，是 1976 年英國最暢銷的專輯。",
+  "new": "從〈Waterloo〉奪下歐洲歌唱大賽，到〈SOS〉〈Mamma Mia〉讓 ABBA 再度走紅，早期兩段熱潮都在這張裡。《Greatest Hits》是 ABBA 1975 年的精選輯，收 1972 到 1975 年的早期單曲，是 1976 年英國最暢銷的專輯。",
+  "why": "鉤子原為廠牌發行經過（版本雜項），改取地位與內容"
+ },
+ {
+  "key": "a.r. rahman|taal",
+  "old": "，比電影早兩個月上市",
+  "new": "",
+  "why": "發行時間雜項"
+ },
+ {
+  "key": "aerosmith|toys in the attic",
+  "old": "，另有交響樂團",
+  "new": "",
+  "why": "壓回 240 字內"
+ }
+]
