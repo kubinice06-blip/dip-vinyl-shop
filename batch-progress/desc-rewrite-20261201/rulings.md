@@ -630,3 +630,27 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-024.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 8 處。
 - 本工作階段（r12）WebSearch 合計約 73 次（研究層 rw-023 41、rw-024 25，主線 7）。
+
+## rw-035（30 張，經典度≥4：Fela Kuti 5、Fingers Inc.、Fito Páez、Fleet Foxes 2、Francis Lai、Franco Battiato 2、Frank Ocean、Françoise Hardy、Freddie Hubbard 6、Freddie King 3、Fritz Busch、Fritz Reiner 6）— r18（claude/desc-rewrite-r18）
+
+- 研究：3 支 Sonnet，WebSearch 8＋12＋10＝30 次；無 none。thin：Beasts／I.T.T.／Un homme sound、Shakara story、Hubbard 5 張 story、Open Sesame sound、Freddy King Sings story／sound、Getting Ready sound、古典 7 張 story。AllMusic、Sputnik、Gramophone、Analogplanet 403；Ondarock 404。
+- **主線補查**（WebSearch 5 次，facts 標【主線補查】）：Francis Lai（Lai 受訪：開拍前用貝斯、鼓、吉他、電子手風琴錄工作帶，Maurice Vander 鋼琴，直接用進片；官網：Ivan Jullien 編曲、一女一男人聲）→ sound ok；Getting Ready（1970 年 10 月芝加哥前 Chess 錄音室、Russell／Preston／Dunn；電藍調帶搖滾靈魂）→ sound ok；Beasts（AllMusic 有力回歸、Badarou 製作、錄音室感較重）仍 thin；I.T.T.、Freddy King Sings 搜尋無專輯層級編配描述，**聲音段薄寫上線**。
+- 事實裁定：《Un homme et une femme》台灣片名用《男歡女愛》、金球獎寫入圍；Gentleman 寫 Fela 自學鋼琴接手 Igo Chico（非接手吹奏），不寫鼓手；I.T.T. 不寫 Abiola 職稱、不寫陣容團名爭議；Fleet Foxes 不寫 MySpace 次數與榜位；Helplessness Blues 不寫四間錄音室；Fito Páez 不寫《Ciudad de Pobres Corazones》；Channel Orange 不寫 Wurlitzer／Rhodes；Battiato 不寫異國音階；Hubbard 不寫 Ron Carter 電貝斯、First Light 鋼琴手、Red Clay 樓下爭吵；Zarathustra 國家錄音登記寫 2012；Respighi 不寫確切錄音日期；Scheherazade 不寫「一刀未剪」與版本。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 13 處，改動檔 `review-rw-035.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Fela《I.T.T.》 | 「商人 Abiola」→「Abiola」；「一首橫跨兩面的長篇」→「一首長篇」 | 職稱來源互歧；LP 分面屬版本雜項 |
+| Fito Páez | 「也是阿根廷搖滾最暢銷的唱片」→「常被視為阿根廷搖滾最暢銷的唱片」；「開場鼓 loop」→「鼓 loop」 | 研究稿為「被稱為」；軌序 |
+| Hubbard《Red Clay》 | 鉤子改「一生的招牌曲〈Red Clay〉，出自 Freddie Hubbard 轉投 CTI 的第一張唱片。」；刪「1 月」「Hancock 的」壓回 232 | 前四字與 Freddy King Sings 撞 |
+| Hubbard《Straight Life》 | 「CTI粗獷」補空格 | fix-spacing |
+| Reiner 三張（Zarathustra、管弦樂協奏曲、羅馬松樹） | 鉤子「版本」→「錄音」 | QA 鉤子雜項詞 |
+| Reiner《羅馬松樹／噴泉》 | 刪「噴泉組曲結尾的鐘聲從遠處傳來……」 | 研究稿 notes：鐘聲方位是 HDTT 轉錄的聽感 |
+
+其餘逐張四問無改，研究稿逐條對過：Botha 電視上的野獸、西裝是殖民心態、ITT 變國際竊賊、兩種人、公社突襲、計畫長成雙專輯、十天做完、uninformed nostalgia、6 萬美元報廢、開拍前錄好音樂、舊式舞廳曲序、EMI 退回重錄、浪聲車門串場、18 歲自寫自唱、招牌曲、弦樂首進拿葛萊美、Booker Little 輓歌、Tina Brooks 寫最強兩首、上低音號的低音嗓、小號與鼓互喊、〈Hide Away〉成標準曲、器樂成名同年開口唱、Leon Russell 接到芝加哥、第一套完整唐喬望尼、第一份立體聲查拉圖斯特拉、Bartók 學生、急迫感未被超越、衡量標準、銅管史上最好、合唱團首次錄音。30 張前四字互異。
+
+### 上線（rw-035）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-035.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
