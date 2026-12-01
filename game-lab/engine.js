@@ -1567,7 +1567,7 @@
       hint: pl ? hintView(pl.hint) : null,
       eHandN: E.hand.length, pile: E.pile.length, pileMax: E.deckSize,
       eDeckIds: E.deckIds.slice(), eThrownIds: E.thrown.map(c => c.id),
-      hand: P.hand.slice(), ace: aceLive, aceCard: P.ace, aceAxis: aceAxis(P.ace), aceUsed: P.aceUsed,
+      hand: P.hand.slice(), pCards: P.hand.filter(Boolean).length + (P.draw || []).length + (P.disc || []).length, ace: aceLive, aceCard: P.ace, aceAxis: aceAxis(P.ace), aceUsed: P.aceUsed,
       last: st.last, relics: P.relics.map(r => Object.assign({}, r)), dustUsed: P.dustUsed,
       pAtk: P.atk | 0, pDef: P.def | 0, eAtk: E.atk | 0, eDef: E.def | 0,
       eDeck: (E.deckPub || []).map(x => Object.assign({}, x, { plus: x.plus ? Object.assign({}, x.plus) : null })),

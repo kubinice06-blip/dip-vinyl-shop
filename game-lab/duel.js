@@ -1011,8 +1011,10 @@
       F = Math.max(30, Math.min(F, Math.floor((W - 8 - ACE_GAP) / (2 + STACK_DX * Math.max(0, m - 1)))));
       const y0 = Math.max(Math.min(LIFT + 3, H - F), Math.round((H - F) / 2 + 1));
       const R = W - F - ACE_GAP;                              // 左邊那組可以用的寬（王牌格左緣再往左 ACE_GAP）
-      // 間距照滿手（手牌上限 handSize 張）算、不照現在幾張：丟出一張＝右邊那幾張往左補位，抽新牌＝接在最右；不會每手整排重新攤開又收回（e2e-encore 375 抓到）
-      const HS = Math.max(m, (E.CFG && E.CFG.handSize) || 5);
+      // 間距照滿手算、不照現在幾張：丟出一張＝右邊那幾張往左補位，抽新牌＝接在最右；不會每手整排重新攤開又收回（e2e-encore 375 抓到）。
+      //   滿手＝min(手牌上限 handSize, 這場你總共有幾張 pCards)：開局包包只有 4 張＝4 張就排滿到王牌格左邊、不留一格空白（店主 12-01「把空白塞滿」）
+      const HSmax = (E.CFG && E.CFG.handSize) || 5, tot = S.v && Number.isInteger(S.v.pCards) && S.v.pCards > 0 ? S.v.pCards : HSmax;
+      const HS = Math.max(m, Math.min(HSmax, tot));
       const dx = HS > 1 ? Math.min(F + 8, (R - F) / (HS - 1)) : 0;
       const x0 = HS > 1 && dx >= F + 8 ? Math.round((R - F - dx * (HS - 1)) / 2) : 0;   // 滿手也排得開（不會發生在 5 張）：那組在左邊置中
       const pos = [];
