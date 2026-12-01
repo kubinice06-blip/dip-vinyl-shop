@@ -95,3 +95,11 @@
 
 寫作 2 組 Opus 各 25；字數 183–240；unchanged 0；flag 0。主線審稿 0 處：
 - 看過照收：Graham Central Station《Ain't No 'Bout-a-Doubt It》與 H.O.T.《Wolf and Sheep》現行稿沒寫年份，不用卡單 year 欄補（卡面另有年份欄）；「大拇指打進了 Hot 100」指涉不清，寫作層刪；Grizzly Bear 刪無出處的「五百大單曲」；Guruh Gipsy 的 Rolling Stone Indonesia 排名去掉出處；Hariprasad Chaurasia 鉤子「一段吹了約 51 分鐘」是一曲一面的概念，曲長照留。
+- 結果（pl-017）：50 張上線（50 鍵）。第一次 put 後等了十幾分鐘回讀仍 0/50，重送一次 put 後 50/50（原因不明，疑似第一次 put 實際沒落地；之後 verify 久等不到就重送，put 是冪等的）。
+
+## pl-018（s3）
+
+寫作 2 組 Opus 各 25；字數 174–240；unchanged 0；flag 0。主線審稿改 2 處（`review-pl-018.json`）：
+- Il Rovescio della Medaglia《Contaminazione》：刪雜項後殘留孤句「〈La grande fuga〉是這樣的例子」，刪。
+- Idir《Ay Arrac Nneɣ...》：鉤子「給我們的孩子」觸禁詞「我」，改「獻給孩子們」。
+- 看過照收：Hype Williams《One Nation》首壓 1000 張手寫編號一句是封套雜項，但刪掉會掉到 150 以下，照 pl-013 裁定留著（QA「盤號」即此）；Howlin' Wolf 搖椅封面移進正文、Mojo 排名改「常被視為」；Il Paese dei Balocchi「只壓 1800 張試探市場」是發行故事，留。
