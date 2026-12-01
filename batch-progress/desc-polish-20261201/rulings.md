@@ -132,3 +132,73 @@
 - Diaframma《Siberia》：再發加歌的版本差異壓成一句；第一次壓過頭只剩 146 字就寫進 KV，立刻補回「原盤八首、約三十分鐘」到 160 重寫（`before` 沒重跑，舊值快照仍是改前原稿）。
 - 照收：Die Verbannten Kinder Evas 165、Digable Planets《Blowout Comb》173（刪雜項後不湊字）；Dettinger 曲名從 Untitled 改 Oasis 的經過就是盤名來由，不算版本雜項。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-013（s3）
+
+寫作 2 組 Opus 各 25；字數 155–239；unchanged 0；寫作層 flag 2。主線審稿改 5 處（`review-pl-013.json`）：
+- Don Caballero《What Burns Never Returns》：鉤子「整張最強的樂器本來就是他的鼓」是沒出處的評價，改「整張的重心仍是他的鼓」。
+- Don Cherry《Eternal Rhythm》：刪兩段組曲的分鐘數（刪後 175 仍 ≥150）。**裁定**：刪曲長後仍 ≥150 就刪；會掉到 150 以下才留（Don Pullen《Evidence of Things Unseen》留「最長一首鋪了十八分鐘」，155 字）。
+- Donna Summer《Once Upon a Time…》：刪榜位後殘留「單曲面則相對克制」沒內容，刪。
+- Drakkar《Drakkar 74》（flag）：現行稿「首發只賣 100 張」與「1000 卷賣光再壓 20000 卷」矛盾，寫作層已刪前者；第二句補「《Drakkar 74》是柬埔寨樂團 Drakkar 重組後的錄音」。
+- Drugdealer《The End of Comedy》：「像沉重的眼皮」被改成「聽來沉重」意思走樣，改「帶著睏意」。
+- Dom & Roland《Industry》（flag）：現行稿無年份、曲風，第二句用「以 Dom & Roland 名義的作品」帶過，不補料，照收。
+- QA 硬傷「盤號」是 Dream Theater「續篇編號」（故事本身）誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-014（s3）
+
+寫作 2 組 Opus 各 25；字數 164–239；unchanged 0；flag 0。主線審稿 0 處：
+- 看過照收：Edmond Hall「第一次以領班身分」現行稿指涉不清，寫作層改成「兩場裡有他第一次以領班身分進行的錄音」，不上網查證、照收；ELP 首作刪〈The Barbarian〉作曲掛錯名一段、Costello《King of America》刪 Columbia 另錄單曲一句，都是為壓字數刪次要細節。
+- QA 硬傷「鉤子禁詞 我」是 Ensemble Organum「額我略」誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-015（s3）
+
+寫作 2 組 Opus 各 25；字數 160–240；unchanged 0；flag 0。主線審稿改 2 處（`review-pl-015.json`）：
+- Fairuz《Maarifti Feek》：刪 Joseph Harb 時「Ziad Rahbani以及」黏掉半形空格，補上；補完 241 字，「被安置在」改「放在」壓回 240。
+- 其餘看過照收：Flipper's Guitar「澀谷系的起點」、Flume「future bass 原型聲響」、Petrowsky「東德自由爵士之父」、Eurythmics「指標聲響」改「常被視為」；Fiona Apple《Tidal》舊鉤子把出道與領獎混成同一年，寫作層換鉤子已避開；Forhill 現行稿 151 字，維持短稿 160。
+
+## pl-016（s3）
+
+寫作 2 組 Opus 各 25；字數 169–240；unchanged 0；寫作層 flag 2。主線審稿改 5 處（`review-pl-016.json`）：
+- Gerry Mulligan《Night Lights》（flag）：現行稿「整場只彈鋼琴、招牌樂器擱著」與一般認知不符（多數曲目仍吹上低音），不上網查證，**只收窄不加料**：改成「招牌是上低音薩克斯風，在這張唱片裡他也坐到了鋼琴前」。
+- Gabby Pahinui《Gabby》（flag）：現行稿把 kī hōʻalu 譯成「夏威夷滑鍵吉他」（實為 slack key），寫作層只留原文 kī hōʻalu，照收。
+- Freddie Gibbs《Alfredo》：鉤子語序拗口改直述，再避開與 Freddie Jackson 撞前四字。
+- God Bless《Cermin》：鉤子「12 分 02 秒」是故事核心（對抗三分鐘情歌），留「長達 12 分鐘」刪秒數。
+- Giorgio Moroder《From Here to Eternity》：QA「發行日到日」照留——鉤子就是〈I Feel Love〉7 月 2 日與專輯 7 月 22 日相隔二十天，日期是故事本身。
+- QA「軌數」是 Garbage「14 軌類比磁帶」（器材，故事本身）；Mulligan & Webster「1959 11 12」是把「一九五九年十一到十二月」改成阿拉伯數字。
+- 結果（pl-015）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 27 處。
+- 結果（pl-016）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 24 處。
+
+## pl-017（s3）
+
+寫作 2 組 Opus 各 25；字數 183–240；unchanged 0；flag 0。主線審稿 0 處：
+- 看過照收：Graham Central Station《Ain't No 'Bout-a-Doubt It》與 H.O.T.《Wolf and Sheep》現行稿沒寫年份，不用卡單 year 欄補（卡面另有年份欄）；「大拇指打進了 Hot 100」指涉不清，寫作層刪；Grizzly Bear 刪無出處的「五百大單曲」；Guruh Gipsy 的 Rolling Stone Indonesia 排名去掉出處；Hariprasad Chaurasia 鉤子「一段吹了約 51 分鐘」是一曲一面的概念，曲長照留。
+- 結果（pl-017）：50 張上線（50 鍵）。第一次 put 後等了十幾分鐘回讀仍 0/50，重送一次 put 後 50/50（原因不明，疑似第一次 put 實際沒落地；之後 verify 久等不到就重送，put 是冪等的）。
+
+## pl-018（s3）
+
+寫作 2 組 Opus 各 25；字數 174–240；unchanged 0；flag 0。主線審稿改 2 處（`review-pl-018.json`）：
+- Il Rovescio della Medaglia《Contaminazione》：刪雜項後殘留孤句「〈La grande fuga〉是這樣的例子」，刪。
+- Idir《Ay Arrac Nneɣ...》：鉤子「給我們的孩子」觸禁詞「我」，改「獻給孩子們」。
+- 看過照收：Hype Williams《One Nation》首壓 1000 張手寫編號一句是封套雜項，但刪掉會掉到 150 以下，照 pl-013 裁定留著（QA「盤號」即此）；Howlin' Wolf 搖椅封面移進正文、Mojo 排名改「常被視為」；Il Paese dei Balocchi「只壓 1800 張試探市場」是發行故事，留。
+- 結果（pl-018）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
+
+## pl-019（s3）
+
+寫作 2 組 Opus 各 25；字數 159–240；unchanged 0；寫作層 flag 1。主線審稿改 4 處（`review-pl-019.json`）：
+- Inade《Aldebaran》：刪全長 63 分鐘與開場段 11 分鐘兩處曲長。
+- Inspiral Carpets《Life》：刪自家廠牌 Cow Records 靠 T 恤營運一句（廠牌瑣事，161 字仍 ≥150）。
+- J.D. Emmanuel《Wizards》：刪 2007 年再版 300 張兩週售罄（再版壓片數）。
+- Ivo Papasov（flag）：現行稿中文數字年份改阿拉伯數字，同一事實，照收；正文沿用現行稿 Papazov 拼法。
+- 看過照收：James Brown《Cold Sweat》「第一首放克」與 James Ferraro「vaporwave 先驅」由「公認」改「常被視為」；《Sex Machine》兩個排名改「常被列入史上最佳專輯的榜單」；Jade〈Don't Walk Away〉第 4 名刪了會掉到 180 下，留；Instant Funk「8 軌小品拉進 24 軌重製」是故事本身（QA 軌數誤報）。
+- 結果（pl-019）：50 張上線（50 鍵）。同 pl-017，第一次 put 後久等回讀 0/50，重送後 50/50。前台 50/50，CURATED 0，manifest 同步 23 處。
+
+## pl-020（s3）
+
+寫作 2 組 Opus 各 25；字數 174–240；unchanged 0；寫作層 flag 2。主線審稿改 2 處（`review-pl-020.json`）：
+- Jimmy Smith《A New Sound, a New Star》（flag）：現行稿「七首標準曲配兩首原創，其中〈The Preacher〉借自 Horace Silver」歸類對不上，刪計數只留〈The Preacher〉出自 Silver。
+- Jim O'Rourke《Bad Timing》：刪「每首 9 到 14 分鐘」曲長。
+- Jim Hall《Jazz Guitar》（flag）：現行稿「剪短半數曲目」與「只有一首留原長」數目對不上，寫作層只留前一句，照收。
+- 看過照收：Janelle Monáe 兩張的「第幾章」說法前後不一，寫作層在《The Electric Lady》避開章數；Jim Hall《Concierto》「長約 19 分鐘」、Joanna Newsom「三張碟 18 首、超過兩小時」是概念本身，曲長照留。
+- 結果（pl-020）：50 張上線（50 鍵），回讀 50/50（中途一度 28/50→0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 28 處。

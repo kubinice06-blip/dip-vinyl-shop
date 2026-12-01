@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線（desc-polish）s3：pl-013～020 上線 400 張
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Doldrey … Joe Morris）；寫作 16 支 Opus（每批 2 × 25，同時最多兩批在飛），主線逐張審稿改 20 處（013 5、014 0、015 2、016 5、017 0、018 2、019 4、020 2；細目 rulings）。寫作層 flag 7 張，主線一律只刪／收窄不加料（Gerry Mulligan《Night Lights》「整場只彈鋼琴」收窄成「也坐到了鋼琴前」、Jimmy Smith 曲目計數、Drakkar 銷量矛盾等）。新裁定：刪曲長後仍 ≥150 字就刪，會掉到 150 下才留。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-01{3,5,6,8,9}.json,review-pl-020.json,kv-before-pl-0{13..20}.json}`、`desc-tools/batches/{cards,output}/pl-0{13..20}-*.json`、onboarding manifest description.text 同步約 210 處。
+- **驗證**：KV 寫 400 鍵（desc2，無 CJK／desc4），回讀全數一致；pl-017、019 第一次 put 後久等仍 0/50，重送一次才一致（put 冪等，之後 verify 久等不到就重送）。前台 front-check 400/400 新稿、CURATED 0。
+- **下一步**：pl-021～028 另一工作階段在做；之後從 **pl-029** 接。
+
 ### 2026-12-01｜dip-vinyl-shop｜desc-polish s2：pl-005～012 上線 400 張
 
 - **範圍**：一般卡簡介輕修線（不上網、只刪改現行句子）第 2 個工作階段，經典度≥4 層 Andy Stott … Dock Boggs，8 批 × 50 張。
