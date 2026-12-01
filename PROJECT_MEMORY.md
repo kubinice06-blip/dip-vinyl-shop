@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-037、rw-038 上線（60 張，r19）
+
+- **rw-037**（Gil Evans 6、George Russell 4、Solti 3、Benson 3、Ghostface 3、Gentle Giant 2、George Michael 2、Szell 2、Geto Boys 2、Delerue、Gilberto Gil、Neveu）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；Great Jazz Standards、Delerue、Szell 貝九 薄寫；舊稿錯：Breezin' 葛萊美「年度製作獎」、Stratus Seekers「複節奏」。無留置。
+- **rw-038**（Hank Mobley 5、Grateful Dead 3、Helloween 3、GYBE 2、Gram Parsons 2、Grimes 2、Harmonia 2、Nilsson 2、Goblin、Alexiou、Knappertsbusch 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；主線補查 Alexiou；Alexiou、Guy Clark、Anda、Aerial Ballet 聲音薄寫；舊稿錯：Workout 鼓手、Deluxe 時序、Parsifal「從容」。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-03{7,8}.json,kv-before-rw-03{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-03{7,8}*`、onboarding manifest 同步 21 處。
+- **驗證**：QA 0 問題；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 63 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-027、rw-028 上線（60 張，r14）
 
 - **rw-027**（Buzzcocks 3、Camel 3、Beefheart 3、Giulini 3、Casiopea 3、Busch Quartet 2、Caetano 2、Café Tacvba 2、Candlemass 2、Kleiber 2、CCCP 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（鉤子雜項詞、「某某說」改直述、刪榜位、32 軌）；《Protest》聲音薄寫。Giulini《Don Giovanni》是 1970 RAI 廣播現場（卡上 1990 為出版年）、Busch 貝多芬 1932–41 陸續錄成，年份欄未動。

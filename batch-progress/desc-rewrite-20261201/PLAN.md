@@ -81,8 +81,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-034 | 經典度≥4（Enrico Caruso … Fela Kuti） | 30 | r17 | ✅ 上線 30（前台 30；無留置；主線補查 Failure、Exodus、At Last!、Zombie、Cutterpillow；Chicago Solo、Our Latin Thing 聲音薄寫；Caruso 兩張廠牌釘不到泛稱全集；CURATED 0） |
 | rw-035 | 經典度≥4（Fela Kuti … Fritz Reiner） | 30 | r18 | ✅ 上線 30（前台 30；無留置；主線補查 Un homme et une femme、Getting Ready、Beasts；Beasts、I.T.T.、Freddy King Sings 聲音薄寫；CURATED 0） |
 | rw-036 | 經典度≥4（Fritz Reiner … Gentle Giant） | 30 | r18 | ✅ 上線 30（前台 30；無留置；主線補查 13 Songs、Ropin' the Wind；Wunderlich《詩人之戀》聲音薄寫；CURATED 0） |
-| rw-037 | 經典度≥4（Gentle Giant … Ginette Neveu） | 30 | | |
-| rw-038 | 經典度≥4（Goblin … Helloween） | 30 | | |
+| rw-037 | 經典度≥4（Gentle Giant … Ginette Neveu） | 30 | r19 | ✅ 上線 30（前台 30；無留置；Great Jazz Standards、Delerue《Le Mépris》、Szell 貝九 薄寫；CURATED 0） |
+| rw-038 | 經典度≥4（Goblin … Helloween） | 30 | r19 | ✅ 上線 30（前台 30；無留置；主線補查 Haris Alexiou；Alexiou、Guy Clark、Anda、Aerial Ballet 聲音薄寫；CURATED 0） |
 | rw-039 | 經典度≥4（Henryk Górecki … Horace Silver） | 30 | | |
 | rw-040 | 經典度≥4（Hugh Mundell … Jacques Brel） | 30 | | |
 | rw-041 | 經典度≥4（Jacques Brel … Jerry Lee Lewis） | 30 | | |
