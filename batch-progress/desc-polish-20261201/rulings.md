@@ -316,3 +316,4 @@
 - Way Out West《Intensify》：末句「四四拍直拍」與新鉤子重複，刪。
 - Washed Out《Within and Without》（flag）：刪榜位與銷量後 162 字，照收不湊字、不留榜位。
 - 照收：合輯長盤名（《Traveling Through the Jungle》《Thai? Dai!》《Theppabutr Productions》《Pop Yeh Yeh》）只寫主標，卡面另有完整盤名；Venetian Snares「RA 稱 breakcore 史上最重要」改「常被視為」（同既有先例）；Venom「二手 24 軌盤帶」是錄音故事（QA 軌數誤報）；Walter Bishop Jr.「A、B 面各換一位鼓手」是編制。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 28 處。
