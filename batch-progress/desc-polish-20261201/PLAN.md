@@ -40,6 +40,7 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 > **p5（2026-12-01）**：pl-029～036 上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），審稿改 65 處（多數是補盤名）。pl-034 起派工詞加「第二句一定要出現盤名《》」。
 > **p6（2026-12-01）**：pl-037～044 上線 400 張（前台 400/400、CURATED 0），審稿共改 44 處；新裁定：單一來源評價不得升格成「常被視為」。
 > **p7（2026-12-01）**：pl-045～052 上線 400 張（前台 400/400、CURATED 0）。下一個從 **pl-053** 接。
+> **p8（2026-12-01）**：pl-053～060 上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），審稿共改 75 處。
 > **p9（2026-12-01）**：pl-061～068 上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），審稿改 26 處。
 
 ## 待店主處理
@@ -102,14 +103,14 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-050 | 其餘（Claire Chase … Deepchord） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
 | pl-051 | 其餘（Deftones … Early Day Miners） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
 | pl-052 | 其餘（Earth … Evan Parker & Barry Guy） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 11 處；CURATED 0） |
-| pl-053 | 其餘（Evan Parker & Paul Lytton … Giora Feidman） | 50 | | 待做 |
-| pl-054 | 其餘（girl in red … Ho99o9） | 50 | | 待做 |
-| pl-055 | 其餘（Hoàng Oanh … Jacky Terrasson） | 50 | | 待做 |
-| pl-056 | 其餘（Jacky Terrasson … John Coltrane） | 50 | | 待做 |
-| pl-057 | 其餘（John Coltrane … Kenny Drew） | 50 | | 待做 |
-| pl-058 | 其餘（Kenny Drew Trio … Lau Nau） | 50 | | 待做 |
-| pl-059 | 其餘（Laura Branigan … Mahalia Jackson） | 50 | | 待做 |
-| pl-060 | 其餘（Main … moby） | 50 | | 待做 |
+| pl-053 | 其餘（Evan Parker & Paul Lytton … Giora Feidman） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 6 處；CURATED 0） |
+| pl-054 | 其餘（girl in red … Ho99o9） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-055 | 其餘（Hoàng Oanh … Jacky Terrasson） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-056 | 其餘（Jacky Terrasson … John Coltrane） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 17 處；CURATED 0） |
+| pl-057 | 其餘（John Coltrane … Kenny Drew） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-058 | 其餘（Kenny Drew Trio … Lau Nau） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 14 處；CURATED 0） |
+| pl-059 | 其餘（Laura Branigan … Mahalia Jackson） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 9 處；CURATED 0） |
+| pl-060 | 其餘（Main … moby） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 11 處；CURATED 0） |
 | pl-061 | 其餘（Moby … Norah Jones） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
 | pl-062 | 其餘（Norah Jones … Ornette Coleman） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 1 處；CURATED 0） |
 | pl-063 | 其餘（Orphy Robinson … Red Hot Chili Peppers） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |

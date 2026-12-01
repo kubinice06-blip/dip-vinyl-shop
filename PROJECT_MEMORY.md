@@ -6,6 +6,13 @@
 - **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-061～068.json,kv-before-pl-061～068.json}`、`desc-tools/batches/{cards,output}/pl-06[1-8]-*.json`、onboarding manifest description.text 同步 238 處。
 - **驗證**：`kv-token-check` exit 0；KV bulk put 400 鍵 Success（pl-064 兩張補空格／補述語後 241、242 字，先寫進 KV 才發現，已壓回 240 內重寫），逐字回讀 400/400（多批首次 0/50，等 1～3 分鐘後一致）；front-check 前台 400/400、CURATED 0；`before` 時 0 張被別線改過。
 - **建議**：Phelios《Spirits of Rhea》舊稿沒有曲風定位、Ruhi Su《Yunus Emre》舊稿卒年「十三世紀」可疑（已改不提），兩張日後走研究線。
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-053～060 上線 400 張（p8）
+
+- **範圍**：polish 層「其餘」段 Evan Parker & Paul Lytton … moby，8 批 × 50 張，各批 2 支 Opus 寫作、主線逐張審稿。
+- **結果**：400 張全數上線（KV 400 鍵，回讀 400/400、前台 400/400、CURATED 0），審稿共改 75 處（多為刪榜位／認證、曲長、軌序、版本差異；Jimmy Smith 九張 Blue Note 卡鉤子由曲長改成編制概念；Megadeth、KAYTRANADA 鉤子由封套／客座名單改成概念／聲音）。寫作層 flag 6 張（Herbie Hancock《Sunlight》、Khruangbin、Mannheim Steamroller、Makeba、Missy Elliott、Jaheim），一律刪可疑句或照舊稿，不上網補。
+- **低於 150 照收**：HashFinger 130、Jogging House 147、Klimeks 115、less.people 141（舊稿本來就薄，照 pl-051 先例不湊字）。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-05{3..9}.json,review-pl-060.json,kv-before-pl-05{3..9}.json,kv-before-pl-060.json}`、`desc-tools/batches/{cards,output}/pl-05{3..9}*`、`pl-060*`、onboarding manifest 同步 260 處。
+- **驗證**：每批 QA 硬傷僅剩國字年份轉寫與短稿；`wrangler kv bulk put` Success、`pl.mjs verify` 逐字一致、`front-check` 50/50。
 
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-025、rw-026 上線（60 張，r13）
 
