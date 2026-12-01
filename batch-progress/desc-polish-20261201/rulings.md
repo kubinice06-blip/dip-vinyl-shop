@@ -74,3 +74,12 @@
 - Scelsi（Wyttenbach）：鉤子把首演與首錄兩件事塞進一句，與正文重複，縮成首錄開工兩個月作曲家過世。
 - 寫作層提的 Szymanowski 刪「無詞」（同段又講譜了譯詩，自相矛盾）照收；Judee Sill「新廠牌開業第一號歌手」與「同批推出」不衝突，留。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-023（p4）
+
+寫作 2 組 Opus 各 25；字數 158–240；unchanged 0；寫作層 flag 2。主線審稿改 4 處（`review-pl-023.json`）：
+- Kenny Burrell《Introducing》：鉤子「兩天錄九首、放七首」是場次數字雜項，改用編制（Flanagan 鋼琴外加康加）。
+- Khan Jamal：刪結尾 CD／LP 再版沿革。Klaus Lenz Big Band《Aufbruch》：刪前兩張同名盤沿革。
+- Kiss《Destroyer》：末句與鉤子重複，縮成〈Beth〉單曲榜一句。
+- flag：KENSO《Kenso II》片假名引文改寫成 Steve Hackett／Robert Fripp、中文數字改阿拉伯數字——同一事實，照收；King Oliver 盤名太長不寫《》，照收。QA「新數字」三張都是中文數字轉寫。King Sunny Adé「同名曲成為 1983 年國際版專輯骨幹」解讀正確。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 24 處。
