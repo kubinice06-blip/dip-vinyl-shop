@@ -340,3 +340,10 @@
 - Terry Callier《What Color Is Love》（flag）：舊稿「絕版近二十年」與「2010 年代才重發」時間對不上，寫作層刪前者，照收。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 20 處。
 - 照收：Tangerine Dream《Rubycon》144（原 185，刪的是兩面各 17 分多的曲長；同 pl-025 Lawrence English 判準，不加料）；Swans《Cop》171、Swervedriver 172、Tenhi 160；Sufjan《Michigan》鉤子改用「五十州計畫的第一部」（地位），內頁玩笑移正文；Supersilent QA「盤號」是 6.1–6.6 曲名編號，就是盤名的來由。
+
+## pl-036（p5）
+
+寫作 2 組 Opus 各 25；字數 180–240；unchanged 0；寫作層 flag 1。主線審稿改 4 處（`review-pl-036.json`）：
+- The Comsat Angels《Sleep No More》（flag）：U2 首張早於本作，「影響 U2」可疑，刪 U2，留 Editors 與 Interpol。
+- The Dave Pike Set《Noisy Silence - Gentle Noise》：鉤子「為紅色 Citroën 寫的曲子」舊稿沒說是哪首，改用舊稿已有的聲音（震音琴接擴大器、吉他在電／原音／西塔琴間切換）。原句先挪回正文，超到 249 且已寫進 KV，隨即刪掉那句重送（put 冪等，`before` 快照仍是原稿）。
+- 照收：Carter Family 盤名 64 字不寫《》，第二句改「Rounder 1993 年整理的 Victor 錄音全集第一卷」；Heptones、Human Instinct 鉤子是團名由來與鼓手軼事，重判沒標 code 1，照舊稿留；Doors「8 軌設備」是器材（QA 軌序誤報）。
