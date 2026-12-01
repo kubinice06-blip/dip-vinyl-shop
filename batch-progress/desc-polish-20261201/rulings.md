@@ -114,3 +114,21 @@
 - Circuit des Yeux：「題獻給 2016 年 1 月 22 日」是日期到日，改「題獻給那一天」（前句已有 2016 年初）。
 - 照收：Cecil Taylor《Solo》寫作層刪掉舊稿自相矛盾的「大編制」；Chet Baker & Paul Bley 173、Cem Karaca／Charlotte Day Wilson／Clarence Carter 176（刪雜項後，不湊字）；Collegium Musicum「四首各佔一面」是雙碟概念。
 - 結果：50 張上線（50 鍵），回讀 50/50；前台第一次 0/50（Worker 快取），等約兩分鐘後 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-011（s2）
+
+寫作 2 組 Opus 各 25；字數 182–240；unchanged 0；flag 0。主線審稿改 9 處（`review-pl-011.json`）：
+- Corbin《Mourn》：鉤子是舊藝名 Spooky Black 的推特發言，改用專輯概念（隱居林中、死於空難的男人）。
+- Daniel Viglietti：鉤子是錄音地點與時程，改成聲音＋概念（一把吉他一個聲音唱 Guillén、Lorca）；「只有兩首在蒙特維多補錄」改「大半在哈瓦那錄成」壓回 231。
+- Crystal Castles：封面官司壓成一句（主體偏離）。Cranes：刪黑膠無限溝槽版本差異。Niemen《Enigmatic》：「佔滿 A 面，B 面另收三首」改「佔滿一面」。Dark：刪 2022 年復刻。Darren Korb《Transistor》：刪遊戲 EQ 機制。
+- 照收（QA 硬傷誤報）：Constance Demby「Tascam 16 軌錄音機」是器材不是軌序（同 pl-003「八軌機」）；Current 93「1983 年 11 月 25 日」是三島切腹 13 週年，就是鉤子的故事；Curtis Fuller 1959／1960 是舊稿國字轉寫。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-012（s2）
+
+寫作 2 組 Opus 各 25；字數 165–240；unchanged 0；flag 0。主線審稿改 4 處（`review-pl-012.json`）：
+- Deepchord《Lanterns》：鉤子「四首長曲各占十五分鐘以上」改「四首長曲分在兩種燈色底下」。
+- Demon Fuzz《Afreaka!》：刪「整張只有五軌」。
+- Diaframma《Siberia》：再發加歌的版本差異壓成一句；第一次壓過頭只剩 146 字就寫進 KV，立刻補回「原盤八首、約三十分鐘」到 160 重寫（`before` 沒重跑，舊值快照仍是改前原稿）。
+- 照收：Die Verbannten Kinder Evas 165、Digable Planets《Blowout Comb》173（刪雜項後不湊字）；Dettinger 曲名從 Untitled 改 Oasis 的經過就是盤名來由，不算版本雜項。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。

@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜desc-polish s2：pl-005～012 上線 400 張
+
+- **範圍**：一般卡簡介輕修線（不上網、只刪改現行句子）第 2 個工作階段，經典度≥4 層 Andy Stott … Dock Boggs，8 批 × 50 張。
+- **做法**：每批 2 支 Opus 寫作（各 25 張）→ `pl.mjs qa` → 主線逐張審（換掉拿封套、藝名、單曲冷知識、客座名單、曲長當材料的鉤子；刪軌序、版本差異、日期到日）→ KV bulk put → 回讀 → 前台比對 → manifest 同步。
+- **結果**：400 張改稿全上線（KV 400 鍵 desc2），回讀 400/400、前台 400/400、CURATED 0；審稿改 50 處（各批明細見 `rulings.md`）；manifest 同步 218 處。寫作層 flag 3（Aerial 重複卡兩張數字不一致→都拿掉數字；AWB「同名單曲」）。
+- **QA 誤報照收**：國字年份轉阿拉伯數字（Indestructible、Blues-ette）、器材「16 軌錄音機」、Current 93 三島忌日（就是故事本身）。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-005～012.json,kv-before-pl-005～012.json}`、`desc-tools/batches/{cards,output}/pl-005～012*`、onboarding manifest 多檔。
+- **下一步**：pl-013～028 由另兩個工作階段在做；之後從 pl-029 接。留給本機：Anna Thorvaldsdottir／Anna Þorvaldsdóttir《Aerial》疑似重複卡。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線建線＋rw-001、rw-002 上線（60 張）
 
 - **背景**：11-18 重判（`batch-progress/desc-retriage-20261118/`）severe 51／rewrite 9874／polish 3530／keep 256；rewrite 主因沒寫聲音、主體不是專輯。本線做 severe＋rewrite，先做經典度 ≥4 的 5576 張；做法照嚴重簡介線（研究 → 鉤子開頭寫作 → 主線審 → KV），規則以 `desc-tools/prompts/general-desc-base.md` 為準。
