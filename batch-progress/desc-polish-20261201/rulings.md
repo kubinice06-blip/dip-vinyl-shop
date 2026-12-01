@@ -201,3 +201,4 @@
 - Jim O'Rourke《Bad Timing》：刪「每首 9 到 14 分鐘」曲長。
 - Jim Hall《Jazz Guitar》（flag）：現行稿「剪短半數曲目」與「只有一首留原長」數目對不上，寫作層只留前一句，照收。
 - 看過照收：Janelle Monáe 兩張的「第幾章」說法前後不一，寫作層在《The Electric Lady》避開章數；Jim Hall《Concierto》「長約 19 分鐘」、Joanna Newsom「三張碟 18 首、超過兩小時」是概念本身，曲長照留。
+- 結果（pl-020）：50 張上線（50 鍵），回讀 50/50（中途一度 28/50→0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 28 處。
