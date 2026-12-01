@@ -100,3 +100,12 @@
 - Lawrence English《Kiri No Oto》142 字（原 158，低於 150）：刪掉的是比喻鉤子與「八首、43 分鐘」，剩下的都是聲音與錄音地，**照收不湊字**（同 pl-002 拍謝少年的判準：不加料；這張沒有可留回的 credit）。
 - flag：LCD Soundsystem「碟鼓」、Lee Moses「the Diciples」疑誤，不上網查證，照舊稿保留。QA「軌序」是 Led Zeppelin II「8 軌小屋」「Plant 那軌人聲」（器材／錄音故事），照收。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-026（p4）
+
+寫作 2 組 Opus 各 25；字數 126–240；unchanged 0；寫作層 flag 1。主線審稿改 4 處（`review-pl-026.json`）：
+- Method Man《Tical》（flag）：葛萊美得獎的 Mary J. Blige 合唱版是單曲 remix、不在原碟，舊稿「全碟只有一首與 Mary J. Blige 的合唱例外」有誤；不上網補新事實，鉤子改用 RZA 製作的聲音，合唱改寫成「同期與 Mary J. Blige 合唱的……」，不宣稱收在碟上。
+- Manic Street Preachers《The Holy Bible》：刪到 135 字，留回舊稿已有的三支單曲名（不寫榜位）到 177。
+- Memphis Jug Band：正文樂器與鉤子重複，刪。Meshuggah《ObZen》：鉤子補「鼓手」。
+- Maeror Tri《Myein》126 字（原 123），照收。QA 硬傷：Mark Fry「編號的詩節」、Mel Tormé「迷你」、Mercury Rev「2001 年 9 月 11 日上市」（日期本身就是故事）皆照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
