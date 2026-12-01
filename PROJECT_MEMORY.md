@@ -8,6 +8,13 @@
 - **驗證**：QA 0 問題；`kv-token-check` exit 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀逐字一致、前台 60/60。WebSearch 55 次。
 - **待店主處理**：David Bowie《Blackstar》seed 年份 2015 實為 2016 年 1 月 8 日發行（2015 年錄音），未改 seed。
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-031、rw-032 上線（60 張，r16）
+
+- **rw-031**（Bowie 5、Murray Octet 2、Zinman／Górecki、De La Soul 3、Dead Kennedys、Death Grips 3、Deep Purple 3、Deftones 3、Deicide、Deltron 3030、Derrick May、D.A.F.、Dexter Gordon 3、Diamond Head、Dick Lee）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（軌序 2、三藩市→舊金山、Deicide 互斥說法刪、Made in Japan 軌數）；主線補查 Dick Lee 聲音。無留置。
+- **rw-032**（Dinosaur Jr. 2、Lipatti、Dio、DJ Krush 6、DJ Rashad、Dolly Parton 2、Don McLean、Donovan、Dr. John 2、Dream Theater 2、Drive Like Jehu、Dua Lipa、Ellington 4＋與 Coltrane、Duran Duran 2、Goykovich 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 6 處；主線補查 Ellington & Coltrane、Belgrade Blues、Jolene、Kakusei；Kakusei 無故事段、Belgrade Blues、Jolene 薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-03{1,2}.json,kv-before-rw-03{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-03{1,2}*`、onboarding manifest 同步 10 處。
+- **驗證**：QA 0 問題（MiLiGHT「未来」為日文原題）；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 51 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-033、rw-034 上線（60 張，r17）
 
 - **rw-033**（Duster、E SENS、Earth, Wind & Fire 5、Elastica、Elbow 2、Elis Regina、Schwarzkopf 3、Ella Fitzgerald 6、Elvis Costello 3、Emerson SQ 2、ELP 3、Eminem 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；Emerson 巴爾托克、Ella in Berlin 聲音薄寫，Schwarzkopf《Wolf: Lieder》1967 身分釘不到、寫成她與 Moore 的 Wolf 錄音泛稱。

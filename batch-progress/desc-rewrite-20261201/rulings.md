@@ -677,6 +677,55 @@
 - onboarding manifest 同步 2 處。
 - 本工作階段（r15）WebSearch 合計 55 次（研究層 rw-029 22、rw-030 26，主線 7）。
 
+## rw-031（30 張，經典度≥4：David Bowie 5、David Murray Octet 2、Zinman／Górecki、De La Soul 3、Dead Kennedys、Death Grips 3、Deep Purple 3、Deftones 3、Deicide、Deltron 3030、Derrick May、D.A.F.、Dexter Gordon 3、Diamond Head、Dick Lee）— r16（claude/desc-rewrite-r16）
+
+- 研究：3 支 Sonnet，WebSearch 7＋4＋11＝22 次；無 none。thin：Murray Octet 兩張 story、Deicide story、Innovator story（1996 版編輯經過）、《Go》story、Dick Lee sound。AllMusic、Jazzwise、Pitchfork 403／抓不到，Quietus 503。
+- **主線補查**（WebSearch 1 次 extended＋curl 兩頁，facts 標【主線補查】）：Dick Lee《The Mad Chinaman》（Style on the Dot 2019 回顧：合成器鍵盤與鼓機的 Singa-synth-pop、Lee 自承一半改編既有曲調、〈Rasa Sayang〉整首饒舌、1984《Life in the Lion City》已有新加坡原聲帶構想）→ sound 升 ok。其餘 story thin 的卡 what／sound 足夠，薄寫故事段上線。
+- 事實裁定：《Lodger》Eno 只合寫十首裡六首（舊稿「全部合寫」錯）；Górecki 銷量寫 Nonesuch「破百萬」，不寫舊稿七十萬；《Station to Station》不寫錄音日期、榜位、吸毒軼事；《Buhloone》不寫「全程日語」與〈I Am I Be〉歌詞內容；Death Grips 製作寫 Zach Hill 與 Andy Morin（團員說 Morin 不是 Flatlander，派工特注誤寫）；Dead Kennedys 衝浪吉他只寫成聲音描述（Ray 本人否認受衝浪影響）、選市長一句；《Made in Japan》不寫「單曲第 4」（屬《Machine Head》）；《In Rock》是 Mark II 首張、團體第四張；《White Pony》不寫 20 週年曲序；D.A.F. 寫 ARP Odyssey＋類比音序器，不寫 Korg MS-20（派工特注誤寫，無出處）；Derrick May 不寫 TR-909；Dick Lee 不寫福建／粵語童謠（無出處）、白金月數（三／四個月兩說）；《Diamond Eyes》Carpenter 是八弦；Diamond Head 白封套張數不寫；《Go》不寫「Gordon 自認最愛」。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 7 處，改動檔 `review-rw-031.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bowie《Station to Station》 | 「結尾翻唱〈Wild Is the Wind〉」→「翻唱的〈Wild Is the Wind〉」 | 軌序 |
+| Death Grips《Exmilitary》 | 「開場是 Charles Manson 的錄音」→「還剪進 Charles Manson 的錄音」 | 軌序 |
+| Dead Kennedys | 「三藩市」→「舊金山」 | 台灣用語 |
+| Deicide | 鉤子刪「他說錄音時沒用任何效果」；正文刪「數首歌聽得出升降音高」 | 研究稿兩說互斥（樂評聽出音高處理、本人說沒用效果），都不寫 |
+| Dick Lee | 刪「他唱得素樸」 | 出處是 2019 回顧文，語境混著週年音樂會 |
+| Deep Purple《Made in Japan》 | 「用 8 軌機收音」→「用簡陋的錄音機收音」 | QA 軌數；研究稿 Birch 對設備存疑 |
+
+其餘逐張四問無改，研究稿逐條對過：十字苦路十四站與卡巴拉、Ziggy goes to America 與 Garson 一次錄成的鋼琴、《一九八四》授權被拒、Oblique Strategies 換樂器、Visconti 85% 現場與 Sigma Sound、《Ming》被說成《Home》的彩排與〈Mood Indigo〉、三個世代壓縮進八人、牢房牆上的字與卡農、垃圾桶撿到卡帶、氣球爆掉與 Scha Dara Parr、第一張宣言與 Jay Dee、Biafra 的顫音吼唱、網球喘吼與 SkyTrain、在拍子上吼與《Black Google》、自己放上網與現場鼓、賭場燒掉與走廊錄音、盜版促成現場盤與無疊錄、協奏曲後的耳膜攻擊與 Hammond 過 Marshall、虛構人物與 Delgado 轉盤、Date 往低頻壓與 Cavalera、擱置《Eros》與八弦、純粹的邪惡、3030 年的饒舌對決與 Albarn、Clinton 與 Kraftwerk 在電梯裡、用電子樂器演奏的龐克、默念歌詞與國家錄音登記、Powell 不肯演新曲、1961 復出與 Hubbard、Ulrich 看《Sounds》廣告郵購、最後一張變成走出新加坡。30 張前四字互異。
+
+### 上線（rw-031）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-031.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 3 處。
+
+## rw-032（30 張，經典度≥4：Dinosaur Jr. 2、Lipatti、Dio、DJ Krush 6、DJ Rashad、Dolly Parton 2、Don McLean、Donovan、Dr. John 2、Dream Theater 2、Drive Like Jehu、Dua Lipa、Duke Ellington 4、Ellington & Coltrane、Duran Duran 2、Dusko Goykovich 2）— r16
+
+- 研究：3 支 Sonnet，WebSearch 11＋5＋8＝24 次；none：《Kakusei》story。thin：《Meiso》《MiLiGHT》sound、《Bug》story／sound、Lipatti sound、《Jolene》story／sound、《Images and Words》sound、《Yank Crime》story、《Ellington Uptown》《New Orleans Suite》sound、Ellington & Coltrane story、《Swinging Macedonia》story、《Belgrade Blues》story／sound。Pitchfork、AllMusic、Sputnik、Gramophone、Qobuz、Treble、Discogs API 抓不到；日文 Tower／HMV 動態頁取不到。
+- **主線補查**（WebSearch 4 次 extended，facts 標【主線補查】）：Ellington & Coltrane（WTJU：Bob Thiele 撮合、一次錄完）；《Belgrade Blues》（唱片行介紹：成員是 Woody Herman 樂團樂手、Nistico 獨奏鋒利）；《Jolene》（AllMusic 摘要：立體聲場鋪開、人聲置中）；《Kakusei》日文搜尋無製作經過，**無故事段薄寫上線**。
+- 事實裁定：Lipatti 不寫白血病（維基死因肺部膿瘍破裂，研究稿寫 1947 年確診霍奇金氏病）、不寫「原盤 1953」與「12 月 2 日」；Dio 不寫「被 Rainbow 甩過」、後院小木屋、金唱片；《Jaku》寫尺八、津輕三味線、坂田明，不寫舊稿「留白低限、人聲切片」；《Meiso》《Kakusei》不寫尺八；《Krush》不寫「日本第一張 DJ 掛名嘻哈專輯」；《Strictly Turntablized》不寫「第一張海外流通」；《Double Cup》不寫 jazz 取樣、不寫 160 BPM；《Coat of Many Colors》製作人 Bob Ferguson（Wagoner 不是掛名製作人）；《Sunshine Superman》不寫 John Paul Jones；Dua Lipa 外洩後提前一週、不寫擊敗 Taylor Swift；《Rio》只寫 Colin Thurston；Duran Duran 首張不寫同姓 Taylor、Rum Runner；《Such Sweet Thunder》不寫 Strayhorn 綽號；Ellington & Coltrane 不寫「餵和絃」；《Belgrade Blues》與 Mal Waldron 無關（Waldron 在《Swinging Macedonia》）；不提任何藝人近況或生死（研究稿維基頁有藝人近況，與簡介無關）。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 6 處，改動檔 `review-rw-032.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Dinosaur Jr.《Bug》 | 「開場的〈Freak Scene〉」→「其中的〈Freak Scene〉」 | 軌序 |
+| DJ Krush《Meiso》 | 「開場混進帶東方氣氛的音色」→「有的曲子混進東方氣氛與日本傳統樂器的音色」 | 軌序；研究稿 Debaser |
+| Dream Theater《Images and Words》 | 「與 高亢」多餘空格刪除 | 格式 |
+| Ellington《Such Sweet Thunder》 | 「在Stratford」補空格 | 格式 |
+| Goykovich《Belgrade Blues》 | 鉤子「……在貝爾格勒組成了 Dusko Goykovich 的六重奏」→「Dusko Goykovich 的六重奏，班底是 Woody Herman 樂團的美國樂手。」 | 研究稿只說成員來自 Herman 樂團，沒說在貝爾格勒組成 |
+| Lipatti 圓舞曲 | 「不照作品編號」→「不照出版順序」 | QA 盤號誤判；語意不變 |
+
+其餘逐張四問無改，研究稿逐條對過：母帶電平失真、Mascis 最不喜歡、可體松撐住體力與 Legge 運器材、Sound City 搬過停車場、一半饒舌一半演奏、尺八三味線與 breakbeat、古典 dub 要開大音量、不饒舌的嘻哈構想、奧克拉荷馬爆炸案照片、倫敦重做 demo、footwork 碰上 trap 與 Amen、乾洗單背面、〈I Will Always Love You〉告別 Wagoner、《Sgt. Pepper》與 24 個 take、丟掉 Dylan 形象、找別人演 Dr. John、The Meters 與 Toussaint、近兩百位主唱、另類金屬當紅要更重、拆開再組起來、找回父母放的老音樂、前一天碰面拒絕排練、哈林音畫、為紐奧良爵士節作曲與 Hodges 最後錄音、Puck 交給富魯格號、63 歲與 36 歲的四重奏、金屬棒丟在琴弦倒放、Rhodes 站在調音台邊學、巴爾幹爵士的起點、Herman 班底的六重奏。30 張前四字互異。QA 殘留：《MiLiGHT》「未来」是日文原標題，照實不改。
+
+### 上線（rw-032）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-032.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 7 處。
+- 本工作階段（r16）WebSearch 合計 51 次（研究層 rw-031 22、rw-032 24，主線 5）。
+
 ## rw-033（30 張，經典度≥4：Duster、E SENS、Earth, Wind & Fire 5、Elastica、Elbow 2、Elis Regina、Schwarzkopf 3、Ella Fitzgerald 6、Elvis Costello 3、Emerson String Quartet 2、ELP 3、Eminem 2）— r17（claude/desc-rewrite-r17）
 
 - 研究：3 支 Sonnet，WebSearch 9＋11＋2＝22 次；無 none。thin：Falso Brilhante sound、Schwarzkopf《Wolf: Lieder》what／story、Ella《Cole Porter》《Ella in Berlin》sound、《Irving Berlin》《Rodgers and Hart》story、Emerson 巴爾托克 story／sound。AllMusic、Gramophone、NPR 403。
