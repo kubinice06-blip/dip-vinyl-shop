@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-019、rw-020 上線（60 張，r10）
+
+- **rw-019**（顧媚、高中正義 2、高橋幸宏 3、黃霑《黃飛鴻》原聲帶、齊秦 2、김수철 2、산울림 3 집等中日韓台 30 張）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 6 處；主線補查黃小楨（迷誠品專文）、黃鶯鶯、黃乙玲、《불림소리》；黃乙玲、黃鶯鶯、《불림소리》聲音薄寫。黃霑獎項更正為第 28 屆金馬最佳電影音樂。
+- **rw-020**（신해경、윤상、이소라、이승환、한영애、113、2Pac 4、50 Cent 2、A Guy Called Gerald、A.R. Rahman 4、ABBA 6、Aerosmith 3、Aesop Rock 4）：上線 30（回讀 35/35、前台 30/30，CURATED 0），審稿改 7 處；主線補查《Lagaan》、《Black Secret Technology》；한영애、이승환聲音薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{19,20}.json,kv-before-rw-0{19,20}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{19,20}*`、onboarding manifest 同步 42 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0，wrangler@4 bulk put Success、回讀逐字一致、前台 60/60。WebSearch 約 63 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-021、rw-022 上線（60 張，r11）
 
 - **rw-021**（Aesop Rock、Ahmad Jamal 2、山岡晃《沉默之丘》3、Al Green 6、Bashung 2、Alanis、Alcest、Robotnick、Schlippenbach 2、Cortot、Talking Timbuktu、Alice Cooper 4、Almendra、Amebix、Amália 2、Malibu）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 處；主線補查 Jamal《At the Pershing》、Alcest、Talking Timbuktu 葛萊美（維基 raw）。舊稿錯誤更正：Malibu 只入圍最佳城市當代專輯、Globe Unity 無 Mangelsdorff、Almendra 封面非被退回。無留置。

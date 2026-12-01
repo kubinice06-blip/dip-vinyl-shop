@@ -63,8 +63,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-016 | 中日韓台（聲子蟲 … 蛋堡 Soft Lipa） | 30 | | |
 | rw-017 | 中日韓台（裝咖人 … 鈴木良雄） | 30 | | |
 | rw-018 | 中日韓台（閃靈 … 頭脳警察） | 30 | | |
-| rw-019 | 中日韓台（顧媚 … 산울림） | 30 | | |
-| rw-020 | 中日韓台＋經典度≥4（신해경 … Aesop Rock） | 30 | | |
+| rw-019 | 中日韓台（顧媚 … 산울림） | 30 | r10 | ✅ 上線 30（前台 30；無留置；主線補查 黃小楨、黃鶯鶯、黃乙玲、불림소리；黃乙玲、黃鶯鶯、불림소리 聲音薄寫；CURATED 0） |
+| rw-020 | 中日韓台＋經典度≥4（신해경 … Aesop Rock） | 30 | r10 | ✅ 上線 30（前台 30；無留置；主線補查 Lagaan、Black Secret Technology；한영애、이승환 聲音薄寫；CURATED 0） |
 | rw-021 | 經典度≥4（Aesop Rock … Anderson .Paak） | 30 | r11 | ✅ 上線 30（前台 30；無留置；主線補查 Jamal《At the Pershing》、Alcest、Talking Timbuktu；Cortot、Amália 2、Billion Dollar Babies 聲音薄寫；CURATED 0） |
 | rw-022 | 經典度≥4（Anderson .Paak … Aretha Franklin） | 30 | r11 | ✅ 上線 30（前台 30；無留置；Cluytens《安魂曲》無故事段、Straight From the Heart／Doráti 2 薄寫；CURATED 0） |
 | rw-023 | 經典度≥4（Art Blakey and the Jazz Messengers … Bad Bunny） | 30 | r12 | ✅ 上線 30（前台 30；無留置；主線補查 Bad Brains、This Is Augustus Pablo、Toscanini 英雄；英雄 1953、Michelangeli 馬祖卡 薄寫；寫作層 22 張漏《》盤名，主線補；CURATED 0） |

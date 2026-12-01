@@ -350,6 +350,53 @@
 - onboarding manifest 同步 25 處。
 - 本工作階段（r7）WebSearch 合計約 104 次（研究層 rw-013 39、rw-014 45，主線 20）。
 
+## rw-019（30 張，中日韓台：顧媚、高中正義 2、高木元輝 2、高橋幸宏 3、高橋竹山、高爾宣、魏如萱、鮑家街43號、鳳飛飛、鶴田浩二、麋先生、黃乙玲、黃宇寒、黃小楨、黃霑、黃鶯鶯、齊秦 2、가리온、김수철 2、넉살、단편선 순간들、박효신、브로콜리 너마저、산울림）— r10
+
+- 研究：3 支 Sonnet，WebSearch 10＋15＋13＝38 次；none：黃乙玲、黃小楨、黃鶯鶯 sound。Tower、AllMusic、jazzmusicarchives、KKBOX、博客來 403；誠品商品頁為動態載入讀不到。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：黃小楨（迷誠品林貓王專文：金木義則在天母家中製作、只有副歌的〈15 秒練習曲〉、同名曲清唱開頭；豆瓣樂評：三人編制民謠搖滾）→ story／sound ok；黃鶯鶯（小信豬部落格：曹俊鴻製作、陳志遠編曲、二胡＋西洋弦樂、以雪為主調、〈你在我靈魂的邊緣〉無打擊）→ sound thin；黃乙玲（臺灣流行音樂資料庫：陳品製作編曲；vocus 楚天闊：同名曲兩代女人、唱法節制）→ 聲音只寫同名曲；김수철《불림소리》（yes24／ksoundlab／ch.yes24 搜尋摘要：人尋找神的概念、國樂與西洋管弦樂協奏的實驗、舞蹈節大賞紀念盤）→ what ok；黃宇寒 林易祺製作查無獨立出處，不寫。
+- 事實裁定：黃霑《黃飛鴻》是 1991 年電影原聲帶，獎項為第 28 屆金馬最佳電影音樂（舊稿第 29 屆、歌曲獎皆錯）；顧媚唱片多首由麥韻、潘秀瓊、方逸華等人唱；鶴田浩二舊稿耳聾與手帕交棒說法錯（從軍耳傷、手汗），聲音限〈傷だらけの人生〉；高木元輝只寫簧管／貝斯；齊秦《狼的專輯》百張最佳第 73 名無據（是산울림 3 집的名次）；김수철 1 집百大名盤名次兩說不寫；《불림소리》1992 盤的國樂器無直接來源不寫；박효신 官司與相隔年數不寫；단편선「借艾爾加」無據；브로콜리 계피離團與設廠牌不寫成因果。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 6 處，改動檔 `review-rw-019.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 高中正義《Saudade》 | 鉤子改「錄音室遠在舊金山，製作交給美國鼓手，結果拿下 Oricon 冠軍」；刪「常被歸入 city pop 黃金期代表作」 | 該評價只出自店家文案的搜尋摘要 |
+| 高爾宣《#osnrap》 | 「收尾是……原聲版」→「另收一版……原聲版」 | 軌序雜項 |
+| 鶴田浩二 | 刪「專輯榜最高第 2 名」 | 研究稿名次出自單曲條目，分不清專輯或單曲 |
+| 黃小楨 | 「一分多鐘後」→「先是一長段清唱，之後」 | 去曲長式描述 |
+| 黃鶯鶯 | 刪華納重修母帶復刻句 | 版本雜項 |
+| 산울림 3 집 | 「只有 2 軌錄音」→「只用雙軌錄音機」 | QA 軌數誤判，事實不變 |
+
+其餘逐張四問無改，研究稿逐條對過：小雲雀外號、熱帶轉舞曲、北九州 Jazz Street 52、巴黎日本館與梅湘、New Romantic 合成字、法國新浪潮、YMO 作法加世界觀、Jean-Jean 與〈岩木〉、IG 標籤、「逃」字、中央音樂學院門牌、兩百多首歌謠、古い人間、男人的浪漫、阿嬤的情批、被誤認韓文歌、只有副歌的歌、〈將軍令〉主旋律、以雪為主調、陳志遠薩克斯風、狼與鹿、醫院管停車場、告別盤、人尋找神、Arundhati Roy、解散八年後、收著唱、KBS 禁播、月曆畫成音的地圖。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-019.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 26 處。
+
+## rw-020（30 張，中日韓台＋經典度≥4：신해경、윤상、이소라、이승환、한영애、113、2Pac 4、50 Cent 2、A Guy Called Gerald、A.R. Rahman 4、ABBA 6、Aerosmith 3、Aesop Rock 4）— r10
+
+- 研究：3 支 Sonnet，WebSearch 11＋3＋3＝17 次（英文熱門盤多靠維基 WebFetch）；無 none。Pitchfork、AllMusic、Sputnikmusic 擋，Rolling Stone 402。
+- **主線補查**（WebSearch 3 次＋curl 樂評，facts 標【主線補查】）：A.R. Rahman《Lagaan》（Planet Bollywood 樂評：第三張時代劇配樂、印度古典／民謠／西方古典混合、〈Ghanan Ghanan〉六人齊唱、〈Chale Chalo〉打擊樂、〈Waltz for a Romance〉3/4 拍弦樂）→ sound ok；A Guy Called Gerald（The Quietus 2008 重發樂評：盤名取自政府監控技術、底特律 techno 式精簡、多重節奏、reggae／soul／爵士記憶、長年被《Timeless》蓋過）→ sound ok；한영애《바라본다》搜尋無專輯層級聲音，照研究稿薄寫。
+- 事實裁定：Rahman 四張查不到台灣通行中文片名，一律用原名；이승환 不寫「最早自製」；한영애 百大名盤名次兩說不寫；신해경「一人包辦到混音」是一貫做法不寫成本張；113 串流下架回歸日期不寫；2Pac「一天 12 小時錄 27 首」無據不寫；Gerald〈Telling Lies〉混音是 1996 年，「Bowie 說《Earthling》受它影響」無據不寫；《Toys in the Attic》是休息時看《新科學怪人》；《Rocks》保時捷、《Aerosmith》公司放話、《Skelethon》武術家、《Labor Days》Tony Hawk 皆無據不寫；《Labor Days》El-P 未掛製作。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 7 處，改動檔 `review-rw-020.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Aerosmith《Toys in the Attic》 | 「錄音軌數有限」→「受限於當時的錄音條件」；刪「另有交響樂團」壓回 235 字 | QA 軌數誤判；字數 |
+| ABBA《Greatest Hits》 | 鉤子「各國廠牌搶著自行出 ABBA 精選，Polar 只好趕在前頭發自家版本」→「從〈Waterloo〉奪下歐洲歌唱大賽，到〈SOS〉〈Mamma Mia〉讓 ABBA 再度走紅，早期兩段熱潮都在這張裡」 | 原鉤子是廠牌發行經過（版本雜項） |
+| A.R. Rahman《Taal》 | 刪「比電影早兩個月上市」 | 發行時間雜項 |
+| 윤상 1 집 | 第二句補《윤상 1집》；刪「專輯賣出將近 90 萬張」 | QA 無《》；銷量不佔篇幅 |
+| 신해경《속꿈, 속꿈》 | 「她說這個人」→「신해경說這個人」 | 研究稿代名詞來源不明，改用名字 |
+
+其餘逐張四問無改，研究稿逐條對過：谷底與延期、八百萬韓圜合成器、悲傷與憤怒結構、向父親預支遺產、전인권和김현식自來和聲、DJ Mehdi、耍蛇人鍵盤與警哨、社會新聞、獄中空降冠軍、被 Time Warner 擋下的企劃、混音帶到 Dre、送給 The Game、監控技術與《Timeless》、火車車頂、洛迦諾走道起舞、身體與靈魂、國旗三色、Boogaloo、香頌式鋼琴、金色假髮、數位錄音機、〈Hasta Mañana〉、失真過載、邊錄邊寫、夜裡寫歌、朝九晚五、二十首不刪、犯罪題材、demo 變成專輯。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-020.json`；30 張 35 鍵（CJK 5 張另寫 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **35/35 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r10）WebSearch 合計約 63 次（研究層 rw-019 38、rw-020 17，主線 8）。
 ## rw-021（30 張：Aesop Rock、Ahmad Jamal 2、山岡晃《沉默之丘》2／3／4、Al Green 6、Alain Bashung 2、Alanis Morissette、Alcest、Alexander Robotnick、Schlippenbach 2、Cortot、Ali Farka Touré & Ry Cooder、Alice Cooper 4、Almendra、Amebix、Amália Rodrigues 2、Anderson .Paak《Malibu》）— r11
 
 - 研究：3 支 Sonnet，WebSearch 11＋13＋12＝36 次；none 0。thin：Jamal 兩張 story／sound、SH3／SH4 story、Al Green 三張 story、《Let's Stay Together》sound、Alcest sound、Robotnick／Pakistani Pomade story、Cortot story／sound、Billion Dollar Babies／Amália 兩張 sound、Amebix story。AllMusic、Pitchfork、Rolling Stone、Soultracks、sputnik 多為 403／付費牆。
