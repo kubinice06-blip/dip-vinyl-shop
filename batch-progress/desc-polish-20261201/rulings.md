@@ -53,3 +53,21 @@
 - Alvvays《Blue Rev》：「兩人少年時」稿裡沒交代是誰，改「團員」。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
 - 寫作層兩組共用 scratchpad 的 `d.json` 互相覆蓋過一次（不影響輸出檔）；之後派工詞加一句「暫存檔放 scratchpad/<批><組>/」。
+
+## pl-013（s3）
+
+寫作 2 組 Opus 各 25；字數 155–239；unchanged 0；寫作層 flag 2。主線審稿改 5 處（`review-pl-013.json`）：
+- Don Caballero《What Burns Never Returns》：鉤子「整張最強的樂器本來就是他的鼓」是沒出處的評價，改「整張的重心仍是他的鼓」。
+- Don Cherry《Eternal Rhythm》：刪兩段組曲的分鐘數（刪後 175 仍 ≥150）。**裁定**：刪曲長後仍 ≥150 就刪；會掉到 150 以下才留（Don Pullen《Evidence of Things Unseen》留「最長一首鋪了十八分鐘」，155 字）。
+- Donna Summer《Once Upon a Time…》：刪榜位後殘留「單曲面則相對克制」沒內容，刪。
+- Drakkar《Drakkar 74》（flag）：現行稿「首發只賣 100 張」與「1000 卷賣光再壓 20000 卷」矛盾，寫作層已刪前者；第二句補「《Drakkar 74》是柬埔寨樂團 Drakkar 重組後的錄音」。
+- Drugdealer《The End of Comedy》：「像沉重的眼皮」被改成「聽來沉重」意思走樣，改「帶著睏意」。
+- Dom & Roland《Industry》（flag）：現行稿無年份、曲風，第二句用「以 Dom & Roland 名義的作品」帶過，不補料，照收。
+- QA 硬傷「盤號」是 Dream Theater「續篇編號」（故事本身）誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-014（s3）
+
+寫作 2 組 Opus 各 25；字數 164–239；unchanged 0；flag 0。主線審稿 0 處：
+- 看過照收：Edmond Hall「第一次以領班身分」現行稿指涉不清，寫作層改成「兩場裡有他第一次以領班身分進行的錄音」，不上網查證、照收；ELP 首作刪〈The Barbarian〉作曲掛錯名一段、Costello《King of America》刪 Columbia 另錄單曲一句，都是為壓字數刪次要細節。
+- QA 硬傷「鉤子禁詞 我」是 Ensemble Organum「額我略」誤報。
