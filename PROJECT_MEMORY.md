@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-003、rw-004 上線（60 張，s2）
+
+- **rw-003**（松田聖子 5、林憶蓮 3、王菲 3、竹内まりや 4、荒井由実 3、羅大佑 2 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 6 處；主線補查勝訴ストリップ、唱遊、紀曉君、匆匆；SUPREME、Squall、都市觸覺 I、未來的主人翁聲音薄寫。
+- **rw-004**（許冠傑 5、陳奕迅 4、近藤浩治 3、1976 3、조용필 2、陳達 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 4 處；主線補查 1976、9m88、Blow Up、陳達、此情可待；《蔡琴老歌》、《方向感》、許冠傑 5 張薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-00{3,4}.json,kv-before-rw-00{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-00{3,4}*`、onboarding manifest 同步 48 處。
+- **驗證**：QA 0 問題（殘留為日文原文用字）；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 約 90 次。
+- **待查**：高柳昌行《銀巴里セッション》卡單 year 1971，研究層指發行年 1972（錄音 1963），未改 seed。
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-007、rw-008 上線（60 張，工作階段 s4）
 
 - **做了什麼**：照 `batch-progress/desc-rewrite-20261201/PLAN.md`「每一批」跑完兩批中日韓台經典度 ≥4 卡：研究 3 支 Sonnet／批 → 主線補查 → 寫作 2 支 Opus／批 → QA → 主線逐張審 → KV。rw-007（ジョージ大塚、ネーネーズ 2、下村陽子 3、中島みゆき 3、中森明菜 2、久保田利伸 3、井上陽水 2 等）審稿改 4 處；rw-008（伍佰 3、佐藤允彦 2、友川かずき 2、冨田勲、冠宇、周杰倫、周璇、吳鶯音 等）審稿改 7 處。主線補查 10 張（Page 1、コザ dabasa、三上寛、Such A Funky Thang!、把我換成你、單飛、舟唄、白鴿、完美小姐、割れた鏡），薄寫上線 Big Four、YUNTA、TAKE OFF、全曲集、花心、割礼、加川良 等；無留置。細目見 `rulings.md` rw-007／rw-008 段。
