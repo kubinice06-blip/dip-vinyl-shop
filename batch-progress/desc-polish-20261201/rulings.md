@@ -96,3 +96,21 @@
 - Blue in Green：刪黑膠再版與重新母帶的版本差異，只剩 147 字，留回「黑膠版 2015 年才問世」到 161。
 - 照收：Billy Hart 寫作層發現舊鉤子「全是前輩曲子」與正文「另有團員原創」矛盾，改用「本人一首也沒掛名」；Bobby Hutcherson 的 A／B 面分屬兩位作曲者是概念，不算軌序。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-009（s2）
+
+寫作 2 組 Opus 各 25；字數 179–239；unchanged 0；flag 0。主線審稿改 6 處（`review-pl-009.json`）：
+- Canned Heat & John Lee Hooker《Hooker 'n Heat》：鉤子是封面拍攝（掛遺照），改用聲音＋故事（Wilson 一件件疊上樂器、沒等到發行）；封面句移正文後再刪以壓回 224。
+- Budka Suflera《Cień wielkiej góry》：鉤子「B 面是十九分鐘長曲」改成「佔滿整面的長曲」；刪「A 面另有四首」。
+- Café Tacvba：刪商標改字經過，只剩 149 字，留一句團名來源到 183。
+- 照收：Brainticket 內袋警語「一天只聽一次」當鉤子——這句警語本身是這張唱片的聆聽概念與名聲來源，不算單純封套印刷；Brown Eyed Soul 179 字（刪榜位後，不湊字）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 22 處。
+
+## pl-010（s2）
+
+寫作 2 組 Opus 各 25；字數 173–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-010.json`）：
+- Casiopea《Photographs》：鉤子是吉他手在印度留鬍子的軼事，改用聲音（西塔琴、首度 Emulator 取樣）。
+- Charles Lloyd & The Marvels：鉤子是客座名單（Willie Nelson），改用概念＋編制；「各唱一軌」改「各唱一首」。
+- Circuit des Yeux：「題獻給 2016 年 1 月 22 日」是日期到日，改「題獻給那一天」（前句已有 2016 年初）。
+- 照收：Cecil Taylor《Solo》寫作層刪掉舊稿自相矛盾的「大編制」；Chet Baker & Paul Bley 173、Cem Karaca／Charlotte Day Wilson／Clarence Carter 176（刪雜項後，不湊字）；Collegium Musicum「四首各佔一面」是雙碟概念。
+- 結果：50 張上線（50 鍵），回讀 50/50；前台第一次 0/50（Worker 快取），等約兩分鐘後 50/50，CURATED 0，manifest 同步 32 處。
