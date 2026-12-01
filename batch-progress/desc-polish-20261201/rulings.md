@@ -534,3 +534,20 @@
 - flag：Jaheim 卡名「[Ghetto Love]」方括號是資料庫寫法，正文用《Ghetto Love》照收。
 - 看過照收：Muniak「常被視為自由爵士先驅」舊稿已有；Magnetic Eyes 刪「神作」改具名 Dâm-Funk 等音樂人；James Brown《Prisoner of Love》流行榜前二十是地位。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
+
+## pl-057（p8）
+
+寫作 2 組 Opus 各 25；字數 156–240；unchanged 0；flag 0。主線審稿改 8 處（`review-pl-057.json`）：
+- KAYTRANADA《TIMELESS》：鉤子是客座名單（同 pl-010 Charles Lloyd 先例），與末句聲音描述對調（175）。
+- 雜項：Fahey 同名曲「長逾二十三分鐘」（留「獨占一整面」）、Julia Holter 總長、Jungle 2021 年改自營廠牌（偏離本張）、Kalpataru Tree 舊合約上架經過（156）、Kelela 最長曲分鐘數、Burrell《Generation》與鉤子重複的「輪流接話」與〈Mark I〉曲長（181）。
+- 看過照收：Karriem Riggins「53 分鐘剪成 34 段、最短 14 秒」是形式（同 pl-049 Brock Berrigan）；Zorn《Pool》私壓 1000 張、Just Mustard 獎項提名當鉤子＝地位；Kendrick《Section.80》寫作層把首週銷量鉤子換成創作契機，留 2026 年白金認證作後續；Burrell《Pieces of Blue》「同期樂評說」保留具名。短稿 Ganryu Island 167、Ka 161、Zing-Zong 169 不湊字。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
+
+## pl-058（p8）
+
+寫作 2 組 Opus 各 25；字數 115–240；unchanged 0；寫作層 flag 1。主線審稿改 14 處（`review-pl-058.json`）：
+- flag：Khruangbin《A LA SALA》舊稿「編制拉回純器樂」與「人聲比重降到最低」矛盾，刪前者（不上網查證）。
+- 軌序／曲長／版本：Eubanks 組曲總長、Khanate 實體版上架日、KGLW 500 張手工編號（QA 盤號）、Kombi／Kyoto Jazz Sextet 兩張／KUSO GVKI／Lau Nau 的「N 軌、第一首、末軌、後三首」、Kurt Vile 曲長（167）、Lau Nau 芬蘭授權版。
+- 重複：Kenny Drew Trio《Morning》、Korn《Path of Totality》正文與鉤子重複。Kool & the Gang 首張：榜位只留同名曲一條（171）。
+- Klimeks《Overnites》115（原 131）：EP 舊稿本來就薄，刪曲數總長日期後照 pl-051 Dillard 先例不湊字。Kool & the Gang《Open Sesame》舊稿主體是同名單曲、沒有整張的聲音材料，照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
