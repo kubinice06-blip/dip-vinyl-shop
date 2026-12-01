@@ -676,3 +676,45 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-030.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 2 處。
 - 本工作階段（r15）WebSearch 合計 55 次（研究層 rw-029 22、rw-030 26，主線 7）。
+
+## rw-033（30 張，經典度≥4：Duster、E SENS、Earth, Wind & Fire 5、Elastica、Elbow 2、Elis Regina、Schwarzkopf 3、Ella Fitzgerald 6、Elvis Costello 3、Emerson String Quartet 2、ELP 3、Eminem 2）— r17（claude/desc-rewrite-r17）
+
+- 研究：3 支 Sonnet，WebSearch 9＋11＋2＝22 次；無 none。thin：Falso Brilhante sound、Schwarzkopf《Wolf: Lieder》what／story、Ella《Cole Porter》《Ella in Berlin》sound、《Irving Berlin》《Rodgers and Hart》story、Emerson 巴爾托克 story／sound。AllMusic、Gramophone、NPR 403。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：Emerson 巴爾托克（Gramophone 1988-12 評：比 Alban Berg 全集錄得更好、細節更有想像力；1989 Gramophone 年度唱片）→ sound 仍 thin，薄寫；Falso Brilhante（Mariano 為音樂總監、Teatro Bandeirantes 1975–77）；Ella in Berlin 搜尋無小組聲音評述，薄寫。
+- 事實裁定：《Wolf: Lieder》卡無 MBID，1967 年哪一張釘不到，寫成她與 Gerald Moore 的 Wolf 錄音，不寫皇家節慶廳現場、唱完整套、納粹黨；《Vier letzte Lieder》不寫 1964 Concertgebouw（查無）；Wunderhorn 不寫出版年（1899／1905 互斥）；Duster 不寫 16 軌、卡帶先成形、客廳；E SENS 不寫 Supreme Team／BANA、不寫「首位獄中發片」；EWF《That's the Way of the World》不寫 Phenix Horns；Ella《Duke Ellington》不寫「50 份編曲、33 份短缺」、《Rodgers and Hart》不寫伴奏名單、忘詞寫「唱到中途」；Emerson 巴爾托克不寫「留聲機室內樂類」，葛萊美為第 32 屆兩獎；蕭士塔高維契第 43 屆兩獎（英文維基 Emerson 頁「2000」錯）；Tarkus 發行日 6/4（舊稿 6/14 錯，本稿不寫）；Costello、Eminem 舊稿軼事（Elizabeth Arden、Bonnie Bramlett、銷量、官司）查無不寫；Elastica 寫「被指雷同，庭外和解」。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 3 處，改動檔 `review-rw-033.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Elbow《The Seldom Seen Kid》 | 刪「收尾的」 | 軌序 |
+| Schwarzkopf《Vier letzte Lieder》 | 「多半在面對死亡」→「四首裡三首都在面對死亡」 | 語句不通；研究稿除〈Frühling〉外 |
+| ELP《Trilogy》 | 鉤子「疊了太多軌」→「疊錄得太多層」 | QA 鉤子雜項詞 |
+
+其餘逐張四問無改，研究稿逐條對過：二十年後成 cult、喪父與單親母親、電影被淡忘原聲帶冠軍、南美旅行、White 最愛、vocoder 轉合成器、新錄〈September〉、小報盯感情、朋友綽號、作廢的第一張、連演一年多的舞台秀、隔十二年再錄放慢、詩先於炫技、原譜沒有男女對唱、Granz 創 Verve、Ira 選曲改詞、忘詞自編、唯一作曲家進錄音室、爵士圈外的聽眾、Hart 的哀愁歌、資料輸入員六次錄完、推翻重來、原名 Emotional Fascism、Gramophone 年度唱片、Aspen 五個夏天、人工與自然智慧、練習墊鼓型、疊錄太多、當搖滾專輯做、失敗後的分身。30 張前四字互異。QA 0 問題。
+
+### 上線（rw-033）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-033.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+
+## rw-034（30 張，經典度≥4：Caruso 2、Eraserheads 2、Clapton、Erich Kleiber、Erroll Garner、Erykah Badu、Etta James 2、Eugene McDaniels 2、Evan Parker 3、Mravinsky、Exodus、Ezra Collective、De André 2、Failure、Fairport Convention、Faith No More 4、Fania All-Stars 2、Fehlfarben、Fela Kuti）— r17（claude/desc-rewrite-r17）
+
+- 研究：3 支 Sonnet，WebSearch 10＋9＋4＝23 次；無 none。thin：Caruso Vol. I、Cutterpillow、Kleiber、Outlaw、Mravinsky、Ezra、Zombie story；At Last! story／sound；Chicago Solo story／sound；Exodus、Failure、The Real Thing、Our Latin Thing sound。Rappler、Inquirer、AllMusic、Gramophone 403。
+- **主線補查**（WebSearch 7 次，facts 標【主線補查】）：Failure（Sputnik：兩人互換吉他貝斯、Edwards 疊鋼琴打擊；Guitar World：Lita Ford 宅錄）→ sound ok；Exodus（H-Team 雙吉他、Hunolt 補 Hammett）→ sound ok；At Last!（Chess 兄弟製作、Hampton 弦樂評價兩極、RS 500 第 191）→ sound ok；Zombie（Tony Allen stop-time、管樂陣容）；Cutterpillow（Rivera 製作、JR 與香港錄音、Sunken Garden 首演）；The Real Thing、Our Latin Thing 無各聲部細節，聲音段以曲風與段落寫。
+- 事實裁定：Caruso 兩張不指名廠牌（Naxos／RCA 哪套釘不到；「The Caruso Edition」系列名查無），不寫 Gaisberg、一百英鎊、卡內基廳；Eraserheads 不寫 Ely 做 BMG 文案（維基為 A&R Valenciano 聽見）；Garner 不寫 Avakian 自錄失敗（只有搜尋摘要）；Badu 不寫發行日（11/18、11/21 兩說）；At Last! 不寫 Hampton 聽幾個音寫完編曲；McDaniels Agnew 致電用「據說」、不寫 CD 化年份、Outlaw 不寫 Liberty／費城；Evan Parker Holywell 是音樂廳非教堂、循環換氣只屬 Conic Sections、Chicago Solo 不寫獻給 Konitz；Mravinsky 第 4 號倫敦、5／6 號維也納，不寫「巡演空檔搶錄」；Exodus 不寫「審查氣氛」改名；Ezra 廠牌非 Ninja Tune、McQueen 是念白；De André Pivano 自譯、Pavese 促成出版（本稿未寫）；Fairport 車禍 5/11 或 5/12 互斥，本稿未寫；FNM 不寫「誰都還沒買房子」、King for a Day 榜位；Fania《Our Latin Thing》是紀錄片原聲帶，不寫 1974、不寫「壓進街景鬥雞」；Fehlfarben 不寫 Paul 引文。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 2 張，改動檔 `review-rw-034.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| De André《Non al denaro…》 | 鉤子「前五首講嫉妒，後四首講科學與野心」→「嫉妒、科學與野心，唱的是一群小鎮死者」；「這類身分」→「等身分」 | 曲數分段雜項當鉤子；壓回 240 |
+| Failure《Fantastic Planet》 | 「以編號的 Segue 短曲」→「以名為 Segue 的短曲」 | QA 盤號誤判、去編號雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：版稅多於歌劇院酬勞、米蘭鋼琴伴奏、很多實驗、不夠 pop 的退稿、Marley 翻唱成冠軍、第一套完整玫瑰騎士、走音鋼琴與私錄、母親護子的槍、Chess 跨進流行、遠離大城市、直白政治、Gene 改名 Eugene、反對錄獨奏、第一次用次中音、房間自己的想法、唯一訪英、預算太少現場錄、Mercury 首個爵士團、把基督教從天主教救出、太空與成癮的循環、轉向英國傳統、死亡金屬電影配樂、10 到 12 天寫完詞、聽 Tricky 與 Portishead、一首一種曲風、拉丁版 Woodstock、拍成電影、德國 50 大第 1、殭屍比喻軍人。30 張前四字互異。QA 0 問題。
+
+### 上線（rw-034）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-034.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r17）WebSearch 合計約 55 次（研究層 rw-033 22、rw-034 23，主線 10）。
