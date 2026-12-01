@@ -551,3 +551,23 @@
 - 重複：Kenny Drew Trio《Morning》、Korn《Path of Totality》正文與鉤子重複。Kool & the Gang 首張：榜位只留同名曲一條（171）。
 - Klimeks《Overnites》115（原 131）：EP 舊稿本來就薄，刪曲數總長日期後照 pl-051 Dillard 先例不湊字。Kool & the Gang《Open Sesame》舊稿主體是同名單曲、沒有整張的聲音材料，照收。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
+
+## pl-059（p8）
+
+寫作 2 組 Opus 各 25；字數 141–240；unchanged 0；flag 0。主線審稿改 9 處（`review-pl-059.json`）：
+- 榜位／認證：Branigan 白金（鉤子的多國冠軍留作地位）、Możdżer OLiS 名次與雙白金（176）、Linkin Park 破百萬單曲與 17 國登頂（只留 Billboard 200 冠軍，167）、Lorde 名次（161）。
+- 曲長：Laura Jurd「各長 8 到 12 分鐘」、Loop Guru 鉤子「近 22 分鐘」改「長篇終曲」、less.people 總長（141，原 142：舊稿本來就薄，照 pl-051 Dillard 先例）。
+- Lisa O'Neill：曲名一串沒有動詞，補「等曲，都以」；超過 240，刪出生地（218）。
+- 看過照收：Lycia《Wake》只壓 50 卷、Maeror Tri 腦形紙盒是概念／私壓地位；Tabackin「A、B 面換小號手」是編制；Tabackin、Lonnie Liston Smith 舊稿無年份不補；Led Zeppelin 刪 Bonham 辭世一句壓字數。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 40 處。
+
+## pl-060（p8）
+
+寫作 2 組 Opus 各 25；字數 166–240；unchanged 0；寫作層 flag 3。主線審稿改 11 處（`review-pl-060.json`）：
+- Megadeth《Youthanasia》：鉤子是封面畫面（封套），改用盤名雙關概念，封面移到正文當圖像說明；刪白金認證。
+- 榜位：Malia & Boris Blank 瑞士榜（173）、MGMT 亞軍。曲長／總長：Grechuta 鉤子「B 面十四分半」、Mater Suspiria Vision、Halsall（178）。版本：Milton Wright 同貨號兩版（166）、Mndsgn 黑膠再版。Michael Rother「編號樂曲」改「樂曲」。
+- flag：Mannheim Steamroller 舊稿「1976 年得獎之後才做 1975 年的這張」時序矛盾，寫作層刪該句，照收；Makeba 舊鉤子「從此再沒能回家」與史實不合，寫作層改寫避開，照收；Missy Elliott 兩座葛萊美的獎項歸屬可疑，不上網查證，照舊稿。
+- QA「新數字」Mercan Dede、Michael Burks 是舊稿國字年份轉寫。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+> **p8（2026-12-01）**：pl-053～060 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 75 處。
