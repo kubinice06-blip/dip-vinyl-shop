@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-033、rw-034 上線（60 張，r17）
+
+- **rw-033**（Duster、E SENS、Earth, Wind & Fire 5、Elastica、Elbow 2、Elis Regina、Schwarzkopf 3、Ella Fitzgerald 6、Elvis Costello 3、Emerson SQ 2、ELP 3、Eminem 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；Emerson 巴爾托克、Ella in Berlin 聲音薄寫，Schwarzkopf《Wolf: Lieder》1967 身分釘不到、寫成她與 Moore 的 Wolf 錄音泛稱。
+- **rw-034**（Caruso 2、Eraserheads 2、Clapton、Kleiber、Garner、Badu、Etta James 2、McDaniels 2、Evan Parker 3、Mravinsky、Exodus、Ezra Collective、De André 2、Failure、Fairport、Faith No More 4、Fania All-Stars 2、Fehlfarben、Fela）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 張；Chicago Solo、Our Latin Thing 聲音薄寫，Caruso 兩張廠牌釘不到寫成全集泛稱。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-03{3,4}.json,kv-before-rw-03{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-03{3,4}*`、onboarding manifest 同步 23 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0、KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 約 55 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-025、rw-026 上線（60 張，r13）
 
 - **rw-025**（Bill Withers 3、Billy Joel 4、Black Sabbath 4、Bob Dylan 5、Marley 3、Billie Eilish 2、Black Uhuru 2、McTell 2、BoC 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 48 處（多為補《盤名》後壓字數；Withers 鉤子「組裝廁所」無據改、Bix 鉤子比喻改、《Legend》鉤子改照 Robinson 原述）；主線補查 Red、Piano Man、McTell 2、Legend。

@@ -651,3 +651,24 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-033.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
+
+## rw-034（30 張，經典度≥4：Caruso 2、Eraserheads 2、Clapton、Erich Kleiber、Erroll Garner、Erykah Badu、Etta James 2、Eugene McDaniels 2、Evan Parker 3、Mravinsky、Exodus、Ezra Collective、De André 2、Failure、Fairport Convention、Faith No More 4、Fania All-Stars 2、Fehlfarben、Fela Kuti）— r17（claude/desc-rewrite-r17）
+
+- 研究：3 支 Sonnet，WebSearch 10＋9＋4＝23 次；無 none。thin：Caruso Vol. I、Cutterpillow、Kleiber、Outlaw、Mravinsky、Ezra、Zombie story；At Last! story／sound；Chicago Solo story／sound；Exodus、Failure、The Real Thing、Our Latin Thing sound。Rappler、Inquirer、AllMusic、Gramophone 403。
+- **主線補查**（WebSearch 7 次，facts 標【主線補查】）：Failure（Sputnik：兩人互換吉他貝斯、Edwards 疊鋼琴打擊；Guitar World：Lita Ford 宅錄）→ sound ok；Exodus（H-Team 雙吉他、Hunolt 補 Hammett）→ sound ok；At Last!（Chess 兄弟製作、Hampton 弦樂評價兩極、RS 500 第 191）→ sound ok；Zombie（Tony Allen stop-time、管樂陣容）；Cutterpillow（Rivera 製作、JR 與香港錄音、Sunken Garden 首演）；The Real Thing、Our Latin Thing 無各聲部細節，聲音段以曲風與段落寫。
+- 事實裁定：Caruso 兩張不指名廠牌（Naxos／RCA 哪套釘不到；「The Caruso Edition」系列名查無），不寫 Gaisberg、一百英鎊、卡內基廳；Eraserheads 不寫 Ely 做 BMG 文案（維基為 A&R Valenciano 聽見）；Garner 不寫 Avakian 自錄失敗（只有搜尋摘要）；Badu 不寫發行日（11/18、11/21 兩說）；At Last! 不寫 Hampton 聽幾個音寫完編曲；McDaniels Agnew 致電用「據說」、不寫 CD 化年份、Outlaw 不寫 Liberty／費城；Evan Parker Holywell 是音樂廳非教堂、循環換氣只屬 Conic Sections、Chicago Solo 不寫獻給 Konitz；Mravinsky 第 4 號倫敦、5／6 號維也納，不寫「巡演空檔搶錄」；Exodus 不寫「審查氣氛」改名；Ezra 廠牌非 Ninja Tune、McQueen 是念白；De André Pivano 自譯、Pavese 促成出版（本稿未寫）；Fairport 車禍 5/11 或 5/12 互斥，本稿未寫；FNM 不寫「誰都還沒買房子」、King for a Day 榜位；Fania《Our Latin Thing》是紀錄片原聲帶，不寫 1974、不寫「壓進街景鬥雞」；Fehlfarben 不寫 Paul 引文。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 2 張，改動檔 `review-rw-034.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| De André《Non al denaro…》 | 鉤子「前五首講嫉妒，後四首講科學與野心」→「嫉妒、科學與野心，唱的是一群小鎮死者」；「這類身分」→「等身分」 | 曲數分段雜項當鉤子；壓回 240 |
+| Failure《Fantastic Planet》 | 「以編號的 Segue 短曲」→「以名為 Segue 的短曲」 | QA 盤號誤判、去編號雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：版稅多於歌劇院酬勞、米蘭鋼琴伴奏、很多實驗、不夠 pop 的退稿、Marley 翻唱成冠軍、第一套完整玫瑰騎士、走音鋼琴與私錄、母親護子的槍、Chess 跨進流行、遠離大城市、直白政治、Gene 改名 Eugene、反對錄獨奏、第一次用次中音、房間自己的想法、唯一訪英、預算太少現場錄、Mercury 首個爵士團、把基督教從天主教救出、太空與成癮的循環、轉向英國傳統、死亡金屬電影配樂、10 到 12 天寫完詞、聽 Tricky 與 Portishead、一首一種曲風、拉丁版 Woodstock、拍成電影、德國 50 大第 1、殭屍比喻軍人。30 張前四字互異。QA 0 問題。
+
+### 上線（rw-034）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-034.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r17）WebSearch 合計約 55 次（研究層 rw-033 22、rw-034 23，主線 10）。
