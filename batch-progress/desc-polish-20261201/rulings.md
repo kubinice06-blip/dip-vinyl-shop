@@ -53,3 +53,24 @@
 - Alvvays《Blue Rev》：「兩人少年時」稿裡沒交代是誰，改「團員」。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
 - 寫作層兩組共用 scratchpad 的 `d.json` 互相覆蓋過一次（不影響輸出檔）；之後派工詞加一句「暫存檔放 scratchpad/<批><組>/」。
+
+## pl-021（p4，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 159–239；unchanged 0；flag 0。主線審稿改 11 處（`review-pl-021.json`，含二次壓字數）：
+- Coltrane《Traneing In》：舊稿的 block chords 長句講的是標題曲，鉤子別擴成全張；刪掉無承接的「則」，壓回 237。
+- John Lee Hooker《I'm John Lee Hooker》、José Mercé《Aire》：正文末句與鉤子重複，刪。
+- Bluesbreakers、Johnny Cash《American Recordings》、Burnette Trio：「他」指代不清，補主詞；Burnette 留回舊稿「他彈電吉他」並壓字數。
+- 寫作層提的 John Cage 鉤子「三小時」改「兩到三小時」（舊稿正文本身的說法）照收；Goldfinger 刪 Vic Flick 出處照收；John Cale《Fear》刪日期與錄音室後 159 字照收（原 202，不湊字）。
+- QA「盤號」是 Jónsi & Alex「手工編號的圖畫書」誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 23 處。
+
+## pl-022（p4）
+
+寫作 2 組 Opus 各 25；字數 161–240；unchanged 0；flag 0。主線審稿改 7 處（`review-pl-022.json`）：
+- Josefus《Dead Man》：正文又講一次 riff 拉開收回，且留 B 面與曲長，改成一句點出標題曲。
+- Joy Division《Closer》、Ka《The Night's Gambit》：正文與鉤子重複，刪。
+- Jukka Perko《Avara》：「八軌裡有七軌」「詩集編號」是軌數雜項，刪；末句沒有人聲與鉤子重複，刪（183 字）。
+- Julie Tippetts：刪「八軌裡」；「B 面兩首只有她一人」是編制概念，留。
+- Scelsi（Wyttenbach）：鉤子把首演與首錄兩件事塞進一句，與正文重複，縮成首錄開工兩個月作曲家過世。
+- 寫作層提的 Szymanowski 刪「無詞」（同段又講譜了譯詩，自相矛盾）照收；Judee Sill「新廠牌開業第一號歌手」與「同批推出」不衝突，留。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
