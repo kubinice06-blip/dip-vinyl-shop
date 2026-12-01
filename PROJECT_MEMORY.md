@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-037、rw-038 上線（60 張，r19）
+
+- **rw-037**（Gil Evans 6、George Russell 4、Solti 3、Benson 3、Ghostface 3、Gentle Giant 2、George Michael 2、Szell 2、Geto Boys 2、Delerue、Gilberto Gil、Neveu）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；Great Jazz Standards、Delerue、Szell 貝九 薄寫；舊稿錯：Breezin' 葛萊美「年度製作獎」、Stratus Seekers「複節奏」。無留置。
+- **rw-038**（Hank Mobley 5、Grateful Dead 3、Helloween 3、GYBE 2、Gram Parsons 2、Grimes 2、Harmonia 2、Nilsson 2、Goblin、Alexiou、Knappertsbusch 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；主線補查 Alexiou；Alexiou、Guy Clark、Anda、Aerial Ballet 聲音薄寫；舊稿錯：Workout 鼓手、Deluxe 時序、Parsifal「從容」。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-03{7,8}.json,kv-before-rw-03{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-03{7,8}*`、onboarding manifest 同步 21 處。
+- **驗證**：QA 0 問題；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 63 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-025、rw-026 上線（60 張，r13）
 
 - **rw-025**（Bill Withers 3、Billy Joel 4、Black Sabbath 4、Bob Dylan 5、Marley 3、Billie Eilish 2、Black Uhuru 2、McTell 2、BoC 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 48 處（多為補《盤名》後壓字數；Withers 鉤子「組裝廁所」無據改、Bix 鉤子比喻改、《Legend》鉤子改照 Robinson 原述）；主線補查 Red、Piano Man、McTell 2、Legend。

@@ -651,3 +651,25 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-037.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 11 處。
+
+## rw-038（30 張，經典度≥4：Goblin、Godspeed You! Black Emperor 2、Goodie Mob、Gothic Voices、Gram Parsons 2、Grateful Dead 3、Grimes 2、Guy Clark、Géza Anda、Hank Mobley 5、Hans Knappertsbusch、Haris Alexiou、Harmonia 2、Harry Nilsson 2、Harry Roesli Gang、Helen Merrill、Helloween 3）— r19（claude/desc-rewrite-r19）
+
+- 研究：3 支 Sonnet，WebSearch 4＋11＋10＝25 次；none：Haris Alexiou sound。Pitchfork（WebFetch）、AllMusic、Gramophone、Uncut、Sputnik、Discogs 403。
+- **主線補查**（希臘文 extended 搜尋 1 次）：Alexiou《Ta tragoudia tis Haroulas》只查到 Loïzos 自任編曲與指揮（Discogs／MusicBrainz credits），無樂器或樂評描述 → sound thin，**聲音段薄寫上線**（只寫 Loïzos 編曲指揮、她一人唱完）。Guy Clark、Géza Anda、《Aerial Ballet》聲音薄寫；Mobley 3 張、Parsifal 故事薄寫。
+- 事實裁定：Goblin《Profondo rosso》台灣片名查不到可證實者（只有 JustWatch 簡體頁《夜深血红》），**只用原名**；GYBE《'Allelujah!》不寫《Albanian》《Gamelan》暱稱；《American Beauty》不寫 Lesh 開車唱給父親聽；《Workingman's Dead》不寫 Altamont、Gleason；《Europe '72》只寫 1972 年 11 月；Goodie Mob 不寫榜位；《GP》不寫 Wally Heider；Gothic Voices 不寫 symphony 樂器；《Art Angels》不寫 NME 年度第 1；《Visions》不寫安非他命九天；Guy Clark 不寫 Jack Prigg 細節與 Cash；Anda 不寫 Serly 補小節；《Workout》鼓手 Philly Joe Jones（舊稿誤 Blakey）、1961 錄 1962 發行；《Roll Call》不寫 Van Gelder 沿革；1962 Parsifal 不寫成緩慢（舊稿「速度一向從容」與這份錄音相反）；Alexiou 作詞是 Rasoulis 與 Pythagoras（派工單誤寫 Papadopoulos）、只寫 1979；Harmonia《Deluxe》時序照研究稿（舊稿寫反）；Nilsson 不寫「以為是披頭四」；Roesli 再發行廠是 Lamunai（無 Strawberry Rain）、不寫「34 名」「免費送出」；Merrill 不寫 Pettiford／Donaldson；Helloween 不寫分鐘數、手抖、MV。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 3 處，改動檔 `review-rw-038.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Haris Alexiou | 鉤子「作曲者回答：不行，我們剛好是左派。」→「作曲者以剛好是左派為由擋下。」 | 鉤子禁你我；研究稿 Athens Voice 原述 |
+| Harmonia《Deluxe》 | 鉤子「16 軌錄音機」→「整套錄音設備」 | 軌數屬雜項 |
+| Grimes《Art Angels》 | 「潘PAN」→「潘 PAN」 | fix-spacing |
+
+其餘逐張四問無改，研究稿逐條對過：Gaslini 與 Pink Floyd 之後才找 Goblin、Simonetti 一晚兩首、500 張手工黑膠、十年舊現場曲與 Polaris、dirty south 與 Curtis Mayfield 錄音室、上帝氣息上的羽毛與 Hyperion 最暢銷、Grievous Angel 身後發行、Haggard 臨陣抽身與 Emmylou Harris、同年二度進棚與 CSNY 和聲、9 天錄完與 pedal steel、華納出資錄全程巡演與 Pigpen 最後一張、丟掉一年素材自學樂器、GarageBand 三週、34 歲首作與退回編曲、兩個匈牙利人在柏林教堂、Soul Station 音色、初代 Jazz Messengers、1963 音色轉硬與兩場錄音、Hubbard 小號、Miles 節奏組加 Grant Green、拜魯特 55 場 Parsifal、Cluster 伴奏變三人組與 Forst 農舍、Perry 製作與倫敦、明亮伴奏寫孤獨、沒上架分送朋友、Clifford Brown 只替三位歌手伴奏、Kiske 18 歲接主唱、Weikath 寫歌變多與 Hansen 最後一張、加速版 Iron Maiden。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-038.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+- 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
