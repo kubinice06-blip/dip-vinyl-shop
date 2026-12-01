@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線建線＋rw-001、rw-002 上線（60 張）
+
+- **背景**：11-18 重判（`batch-progress/desc-retriage-20261118/`）severe 51／rewrite 9874／polish 3530／keep 256；rewrite 主因沒寫聲音、主體不是專輯。本線做 severe＋rewrite，先做經典度 ≥4 的 5576 張；做法照嚴重簡介線（研究 → 鉤子開頭寫作 → 主線審 → KV），規則以 `desc-tools/prompts/general-desc-base.md` 為準。
+- **建線**：`batch-progress/desc-rewrite-20261201/`——PLAN.md（流程、分批表、工作階段分配）、`batches.json`（5576 張 → 186 批 rw-001～rw-186，中日韓台 575 張排前、同藝人同批）、`rewrite-descs.json`（11-18 快照與重判理由）、`tools/{cut.mjs,rw.mjs,apply-review.mjs,front-check.mjs,addfacts.py}`、`prompt-research.md`／`prompt-writer.md`（舊稿可沿用有出處的好句，研究重點補「這張是什麼」與聲音，sound 至少 3 條；加 Discogs API 用法、原聲帶節）。`rw.mjs qa` 每批都跑鉤子檢查。
+- **rw-001**（Beyond 4、久石譲 5、RC、RHYMESTER、古典錄音 6 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 9 處；主線補查金字塔、ハウル、トトロ；RHYMESTER《リスペクト》薄寫。**rw-002**（久石譲 5、佐野元春 3、山下達郎、張學友、張懸、朴樹等）：上線 30（回讀 60/60、前台 30/30），審稿改 4 處；主線補查 Chrono Cross、愛情萬歲；人生海海、吻別、神的遊戲薄寫。無留置。WebSearch 本工作階段約 95 次（研究 86、主線 9）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/*`、`desc-tools/batches/{cards,research,output}/rw-00{1,2}*`、onboarding manifest 同步 35 處（rw-001 15、rw-002 20）。
+- **下一步**：協調端一次開 4 個工作階段、各領兩批，從 rw-003 往下（PLAN 分批表）；經典度 ≤3 的 4349 張之後再定。
+
 ### 2026-11-27｜dip-vinyl-shop｜game-lab 第 I 波 I-3b：市集新攤（唱片醫生、熱美式／高粱、轉蛋機）＋算命接主站心情題庫（出貨）
 
 - **背景**：SPEC-I §6.3、§6.7、§9；契約 `wave-i/build3b/CONTRACT.md`；裁定 `wave-i/RULING.md`（算命題庫、I-3b 續跑、I-3b 收尾裁定）；報告 `build3b/FINAL.md`、`SIM.md`。週額度中斷後照店主「減少不必要開銷」改成三支串行收尾（修 bug → sim → 全套＋自查），沒開三面審查；開旗標後的 e2e 全套由主線直接重跑（不派代理）。

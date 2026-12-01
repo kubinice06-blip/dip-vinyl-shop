@@ -30,3 +30,25 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-001.json`；30 張 60 鍵（全為 CJK 卡，desc2＋desc4）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/60（傳播延遲約 1–2 分鐘），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處（11 檔）。
+
+## rw-002（30 張，中日韓台：久石譲 5、五月天 2、佐藤允彦トリオ 2、佐野元春 3、光田康典 2、吉村弘、大貫妙子 2、宮間利之とニューハード 2、寺尾聰、山下達郎 2、山本剛トリオ 2、岡部啓一、張學友 2、張懸 2、朴樹）— s1
+
+- 研究：3 支 Sonnet，WebSearch 14＋13＋14＝41 次；none 0。AllMusic、HMV、Tower、Prog Archives、jazzmusicarchives、關鍵評論網、PTT、天下雜誌 403。
+- **主線補查**（WebSearch 3 次＋維基 raw）：光田康典《Chrono Cross》（英文維基 Music of Chrono Cross：兩個世界明暗相反、《Radical Dreamers》主題移入、山崎良轉 PS 音源、PlayStation Awards 金賞）→ sound 升 ok；五月天《愛情萬歲》（中文維基：日本錄音、35 萬張、第 12 屆金曲最佳樂團、〈憨人〉香港首支上榜台語歌）；《人生海海》《吻別》《神的遊戲》搜尋無專輯層級聲音資料，**薄寫上線**。
+- 事實裁定：《Chrono Cross》台灣名《超時空之輪》（writer-base 原聲帶節）；五月天兵役只寫「面臨兵役」（中英維基互斥）；《Mignonne》製作人小倉エージ、牧村憲一 director（舊稿寫反）；《Canto of Aries》不寫富樫打鼓（1970 意外後癱瘓）；《Yamataifu》不寫魏志倭人伝；《Reflections》不寫發行日與銷量數字；《Misty》不寫俱樂部老闆改企劃、Swing Journal 獎項歸屬不明兩張都不寫；《Ride on Time》《Go Ahead!》不寫 Oricon 名次；ナウシカ不寫王蟲童聲；魔女不寫〈中央フリーウェイ〉、40 萬張；《SOMEDAY》不寫 RS Japan 第 11 名；《ナポレオンフィッシュ》不寫樂手人名；張懸兩張不寫製作人；朴樹〈白樺林〉翻唱與錄音名單不寫。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 4 處，改動檔 `review-rw-002.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 五月天《愛情萬歲》 | 「第一首登上香港 903 榜的台語歌」→「第一首登上香港電子傳媒排行榜的台語歌」 | 中文維基：903 專業推介，香港四大電子傳媒第一首上榜台語歌 |
+| 山本剛トリオ《Midnight Sugar》 | 第二句原為 Steinway 軼事，移到人員句之後，第二句改為唱片是什麼 | general-desc-base 第三節骨架 |
+| 張懸《神的遊戲》 | 鉤子「遊戲是我們」→「玩遊戲的是人」 | 鉤子禁你我 |
+
+其餘逐張四問無改，研究稿逐條對過：波妞主題擱兩三個月、紅豬暫貼〈Madness〉、風之谷細野換人、風起西伯利亞鐵路與巴拉萊卡、魔女北歐街道地中海空氣、暫別巡迴、日本錄音、Berklee 歸國、富樫打擊樂的宇宙聲響、背水一戰、I 變 We、反泡沫、兩個平行世界、41 人保加利亞合唱、光暖氣空氣、事務所解散、宣傳沒賣、邪馬台國、星座詩第二作、邊拍西部警察邊錄、廣告曲有預算、可能最後一張、live house 駐場、只彈過 Yamaha、無意義語言、粵語舊曲改國語、試音碟、緣份是神、十三歲離家、蹭王菲的棚。30 張前四字互異。QA 0 問題（〈4:00A.M.〉是曲名，非曲長）。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-002.json`；30 張 60 鍵（全為 CJK 卡）`wrangler@4 kv bulk put --remote` Success；回讀前三次 0/60（傳播延遲），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段 WebSearch 合計約 95 次（研究層 rw-001 45、rw-002 41，主線 9）。
