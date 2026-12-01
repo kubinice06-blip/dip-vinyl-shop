@@ -1,0 +1,20 @@
+[
+ {
+  "key": "fabrizio de andré|non al denaro non all'amore né al cielo",
+  "old": "前五首講嫉妒，後四首講科學與野心，全改寫自一本美國詩集。",
+  "new": "嫉妒、科學與野心，唱的是一群小鎮死者，全取自一本美國詩集。",
+  "why": "鉤子用曲數與分段雜項，改概念"
+ },
+ {
+  "key": "failure|fantastic planet",
+  "old": "以編號的 Segue 短曲串場",
+  "new": "以名為 Segue 的短曲串場",
+  "why": "QA 盤號誤判；去掉編號雜項"
+ },
+ {
+  "key": "fabrizio de andré|non al denaro non all'amore né al cielo",
+  "old": "只留瘋子、法官這類身分",
+  "new": "只留瘋子、法官等身分",
+  "why": "壓回 240"
+ }
+]

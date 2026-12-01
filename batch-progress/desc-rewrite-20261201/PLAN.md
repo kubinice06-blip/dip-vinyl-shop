@@ -73,14 +73,14 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-026 | 經典度≥4（Bob Marley & The Wailers … Bunny Wailer） | 30 | r13 | ✅ 上線 30（前台 30；無留置；主線補查 Brygada Kryzys、Buffalo Springfield、Blackheart Man；Brygada Kryzys、Genius of Bud Powell、Buldožer 聲音薄寫；**待店主處理：Chirping Crickets seed 年份 1962 疑為 1957**；CURATED 0） |
 | rw-027 | 經典度≥4（Bunny Wailer … Cerrone） | 30 | r14 | ✅ 上線 30（前台 30；無留置；《Protest》聲音薄寫；Figaro、Kleiber Schubert、Super Flight 等依研究稿薄寫單塊；CURATED 0） |
 | rw-028 | 經典度≥4（Cerrone … Chick Corea） | 30 | r14 | ✅ 上線 30（前台 30；無留置；Munch 3、Christian、Risqué 故事薄寫，Haden、In Color、CTA 聲音薄寫；CURATED 0） |
-| rw-029 | 經典度≥4（Chris McGregor's Brotherhood of Breath … Creedence Clearwater Revival） | 30 | | |
-| rw-030 | 經典度≥4（Creedence Clearwater Revival … David Bowie） | 30 | | |
-| rw-031 | 經典度≥4（David Bowie … Dick Lee） | 30 | | |
-| rw-032 | 經典度≥4（Dinosaur Jr. … Dusko Goykovich） | 30 | | |
-| rw-033 | 經典度≥4（Duster … Eminem） | 30 | | |
-| rw-034 | 經典度≥4（Enrico Caruso … Fela Kuti） | 30 | | |
-| rw-035 | 經典度≥4（Fela Kuti … Fritz Reiner） | 30 | | |
-| rw-036 | 經典度≥4（Fritz Reiner … Gentle Giant） | 30 | | |
+| rw-029 | 經典度≥4（Chris McGregor's Brotherhood of Breath … Creedence Clearwater Revival） | 30 | r15 | ✅ 上線 30（前台 30；無留置；主線補查 A Rush of Blood、Be；Sabda Alam、City、Les Misérables、Les Troyens 聲音薄寫；CURATED 0） |
+| rw-030 | 經典度≥4（Creedence Clearwater Revival … David Bowie） | 30 | r15 | ✅ 上線 30（前台 30；無留置；主線補查 Two Sevens Clash、Enter、Conference of the Birds；Sukces、CCR 同名首作 聲音薄寫；Blackstar 卡單年 2015 實為 2016 發行（未改 seed）；CURATED 0） |
+| rw-031 | 經典度≥4（David Bowie … Dick Lee） | 30 | r16 | ✅ 上線 30（前台 30；無留置；主線補查 Dick Lee；Murray Octet 2、Deicide、Innovator、Go 故事薄寫；CURATED 0） |
+| rw-032 | 經典度≥4（Dinosaur Jr. … Dusko Goykovich） | 30 | r16 | ✅ 上線 30（前台 30；無留置；主線補查 Ellington & Coltrane、Belgrade Blues、Jolene、Kakusei；Kakusei 無故事段、Belgrade Blues、Jolene 薄寫；CURATED 0） |
+| rw-033 | 經典度≥4（Duster … Eminem） | 30 | r17 | ✅ 上線 30（前台 30；無留置；主線補查 Emerson 巴爾托克、Falso Brilhante；Emerson 巴爾托克、Ella in Berlin 聲音薄寫、Wolf: Lieder 身分釘不到寫成泛稱；CURATED 0） |
+| rw-034 | 經典度≥4（Enrico Caruso … Fela Kuti） | 30 | r17 | ✅ 上線 30（前台 30；無留置；主線補查 Failure、Exodus、At Last!、Zombie、Cutterpillow；Chicago Solo、Our Latin Thing 聲音薄寫；Caruso 兩張廠牌釘不到泛稱全集；CURATED 0） |
+| rw-035 | 經典度≥4（Fela Kuti … Fritz Reiner） | 30 | r18 | ✅ 上線 30（前台 30；無留置；主線補查 Un homme et une femme、Getting Ready、Beasts；Beasts、I.T.T.、Freddy King Sings 聲音薄寫；CURATED 0） |
+| rw-036 | 經典度≥4（Fritz Reiner … Gentle Giant） | 30 | r18 | ✅ 上線 30（前台 30；無留置；主線補查 13 Songs、Ropin' the Wind；Wunderlich《詩人之戀》聲音薄寫；CURATED 0） |
 | rw-037 | 經典度≥4（Gentle Giant … Ginette Neveu） | 30 | | |
 | rw-038 | 經典度≥4（Goblin … Helloween） | 30 | | |
 | rw-039 | 經典度≥4（Henryk Górecki … Horace Silver） | 30 | | |
