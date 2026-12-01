@@ -429,3 +429,73 @@
 - 結果：50 張上線（88 鍵），回讀 88/88，前台 50/50，CURATED 0，manifest 同步 36 處。
 
 > **p6（2026-12-01）**：pl-037～044 八批上線 400 張（回讀全數一致、前台 400/400、CURATED 0），主線審稿共改 44 處。
+## pl-045（p7，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 157–240；unchanged 0；寫作層 flag 2。主線審稿改 8 處（`review-pl-045.json`，含一次前四字去重）：
+- Acetone《Cindy》：刪「專輯收 10 首」軌數。Aidan Baker《Ice Against My Skin》：鉤子與正文重複「預置手法」「credits 三樣」，鉤子改成編制、刪正文 credits 句；與《Noise of Silence》撞「電吉他、」，改「人聲、電吉他」開頭。
+- Air《10 000 Hz Legend》：正文「機器人式的人聲」與鉤子重複，改「人聲路線」；刪銷量後 159（原 206），照收不湊字。
+- Al Green《Have a Good Time》（flag）：「Hodges 四兄弟」可疑（Hi Rhythm 的 Hodges 是三兄弟），不上網補事實，只刪「四」。「西塔琴」照舊稿。
+- Amos Milburn：同一首〈One Scotch…〉出現兩次，前一處改「等曲」。ANARCHY《The KING》：鉤子「13 首對 13 位客座」與正文「同名曲以外幾乎每首」矛盾，鉤子改三代饒舌人。
+- flag：Ahmad Jamal《at the Blackhawk》「最後一次錄音、幾個月後 Crosby 過世」不上網查證，照舊稿。QA「盤號」是 Aidan Baker「手工編號的 CDr」誤報；Andrew Cyrille「照他的說法」保留本人說法，照收。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 34 處。
+
+## pl-046（p7）
+
+寫作 2 組 Opus 各 25；字數 173–240；unchanged 0；寫作層 flag 1。主線審稿改 5 處（`review-pl-046.json`）：
+- Kurylewicz《10+8》：刪〈Rondo〉曲長。Anthony Hamilton：刪「首週賣得比以往都好」銷量句（183）。Aretha《Aretha Arrives》：刪金唱片認證。ASURA《Life²》：刪 2015 年重新母帶（再版雜項，173）。
+- Ann Peebles《This Is Ann Peebles》：Willie Mitchell 前後講兩次，併成一句。
+- 看過照收：Archie Bell 的雙料冠軍與五百大是地位；Braxton《Composition 98》「每遍將近 48 分鐘」、Aube《Spindrift》兩面各 23 分鐘是概念；Dusapin「二十四個時區」同。flag：Asturias《Brilliant Streams》舊稿無年份，不補。QA「盤號」是 Braxton「編號作品」誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 28 處。
+
+## pl-047（p7）
+
+寫作 2 組 Opus 各 25；字數 152–237；unchanged 0；寫作層 flag 2。主線審稿改 4 處（`review-pl-047.json`）：
+- Betty Wright《Hard to Stop》：鉤子是單曲榜位，改用舊稿的聲音句（放克與絃樂慢歌交替），單曲移到末句。
+- Bananarama：正文「三人的齊唱」與鉤子重複。Bhundu Boys：「發行後，樂團隨後」贅字。Big John Patton《Oh Baby!》：「這是這位」拗口。
+- flag：Betty Wright《This Time for Real》舊稿「唱了六張之後」與「這張就是第六張」矛盾，寫作層改「到了第六張」，照收。Bill Laswell《Silent Recoil》「Low」是發行廠牌，照收。Bell Witch「76 分 40 秒起」改「曲子後段」照收；Bhundu Boys 出處改「也有評論認為」照收。
+- 低於 180 照收不湊字：Band of Horses 152、Barry White 155、Behemoth 162、SILVA 163、Beastie Boys 173（刪的都是榜位、銷量、曲長）。QA「盤號」「曲長」是 Aware「I 到 IV 編號」與 Biig Piig「11:11」盤名誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 36 處。
+
+## pl-048（p7）
+
+寫作 2 組 Opus 各 25；字數 180–239；unchanged 0；flag 0。主線審稿改 4 處（`review-pl-048.json`）：
+- Bill Laswell《Dub Chamber 3》：ROIR 廠牌沿革壓成半句（174）。blink-182《Buddha》：版稅糾紛與重發經過壓成一句。
+- Bloc Party《Intimacy》：刪英國榜位。Błoto《Erozje》：「8 月 3 日深夜」日期到日改「8 月某天深夜」。
+- 看過照收：Björk《Gling-Gló》白金與廠牌最暢銷是地位；Blue Sky Black Death《Glaciers》「13 分鐘長曲發展成整張」是故事。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 39 處。
+
+## pl-049（p7）
+
+寫作 2 組 Opus 各 25；字數 157–240；unchanged 0；flag 0。主線審稿改 13 處（`review-pl-049.json`）：
+- Chet Baker《The Trumpet Artistry》：鉤子是「十吋併十二吋」的規格雜項，改用舊稿的編制聲音句（Brookmeyer、Shank 疊管樂厚度），刪 Pacific Jazz 目錄整併。
+- Butthole Surfers：鉤子用金唱片，改成同稿的 Modern Rock Tracks 冠軍（地位），正文刪重複。Cameo：刪金唱片與 Billboard 200 名次，留 R&B 榜冠軍。
+- 雜項刪除：Brock Berrigan 最短曲〈Prologue〉27 秒（總長與曲數留，短曲就是形式；154）、BTS〈Skit〉三分鐘、Buffalo Nichols 的 Fat Possum 沿革（163）、Butcher Brown 封面設計者（150）、CALM 總長與附贈繪本、Charli XCX 單曲榜位、Chaseiro 2018 年 CD 再版、CIRCULAR《Moon Pool》總長。
+- 看過照收：Caedmon 壓 500 張、二手價 1500 英鎊是故事（私壓到被藏家發掘）；Hannibal「三首超過 15 分鐘的長篇構成主體」是形式。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-050（p7）
+
+寫作 2 組 Opus 各 25；字數 152–240；unchanged 0；寫作層 flag 1。主線審稿改 8 處（`review-pl-050.json`）：
+- Clairo《Charm》：刪同日多版本（黑膠、卡帶、SHM-CD、盒裝）與重複的現場合奏句。Comus：刪曲長與 23 秒過場（168）。concrete concrete：刪曲長與致謝名單（163）。
+- Commodores、Crown Heights Affair：刪榜位。Dälek：刪 2024 年重發。Deepchord《Functional Designs》：刪限量版冊子。
+- flag：concrete concrete 舊稿鉤子「混音送東京」與正文「母帶在東京」矛盾，寫作層只留母帶，照收。Kawka 鉤子改成生日禮物、2006 年才聽全曲留在正文，照收。Dark Matter「出自廠方的描述」是聲音描述的依據，不是樂評封號，照收（152）。Deepchord《Functional Designs》鉤子「電線雜訊」與正文矛盾，寫作層改「環境聲」照收。
+- QA「盤號」是 Deathprod《Compositions》曲目編號誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-051（p7）
+
+寫作 2 組 Opus 各 25；字數 119–238；unchanged 0；flag 0。主線審稿改 8 處（`review-pl-051.json`）：
+- 雜項刪除：Doctor Nerve〈Keine Jazz Platte〉10 秒、Donna Summer 金唱片、Doug E. Fresh「至今未發行 CD」、Dream Theater 多榜冠軍壓成一處、Dronny Darko《Outer Tehom》曲長（166）、Durand Jones《Private Space》軌數（163）與《Flowers》先行單曲日期（169）、Don Cherry《Orient》再版定名經過（174）。
+- Dillard《Empress LP》119（原 150）：舊稿就是一段廠方簡介加日期、曲長、標籤；刪雜項後只剩聲音兩句，**照收不湊字**（同 pl-026 Maeror Tri 的判準）。
+- 看過照收：Doves《Kingdom of Rust》的榜位起落是這張的故事（158）；Donald Byrd《Ethiopian Knights》兩首十五、十七分鐘是長 groove 的形式。QA「新數字」Gillespie 1967 年 5 月、Ethiopian Knights 1971 是中文數字轉寫。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 5/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 31 處。
+
+## pl-052（p7）
+
+寫作 2 組 Opus 各 25；字數 150–240；unchanged 0；寫作層 flag 1。主線審稿改 11 處（`review-pl-052.json`）：
+- 雜項刪除：Earth《Phase 3》軌數曲長、Ed Sheeran 榜位、Edamame 軌數總長、Egisto Macchi 與 Eleven Pond 再版、Eluvium 總長、Enrico Rava《Italian Ballads》北美版、Eros Ramazzotti 榜位數字（鉤子已交代歐陸策略）。
+- 主體偏離：Emilíana Torrini 刪四年後替 Kylie 合寫的冠軍；Truffaz 刪前一張的金唱片；Erroll Garner 刪匹茲堡工會榮譽會員。
+- flag：Edanticonf「2012 年出道作」與「自 2010 年起推出作品」（現場演出）不衝突，照收。Echo & the Bunnymen 鉤子是廠牌退貨重錄的故事，名次是地位，照收。ELpH vs Coil 150 照收。QA「盤號」是 Elizabeth Cotten「三張編號專輯」誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 5/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 32 處。
+
+> **p7（2026-12-01）**：pl-045～052 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 61 處。

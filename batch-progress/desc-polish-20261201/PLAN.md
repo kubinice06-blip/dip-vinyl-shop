@@ -39,6 +39,7 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 > **s3（2026-12-01）**：pl-013～020 上線 400 張（前台 400/400、CURATED 0）。
 > **p5（2026-12-01）**：pl-029～036 上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），審稿改 65 處（多數是補盤名）。pl-034 起派工詞加「第二句一定要出現盤名《》」。
 > **p6（2026-12-01）**：pl-037～044 上線 400 張（前台 400/400、CURATED 0），審稿共改 44 處；新裁定：單一來源評價不得升格成「常被視為」。
+> **p7（2026-12-01）**：pl-045～052 上線 400 張（前台 400/400、CURATED 0）。下一個從 **pl-053** 接。
 
 ## 待店主處理
 
@@ -92,14 +93,14 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-042 | 經典≥4＋CJK（Youth Lagoon … ジョージ大塚クインテット） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 6 處；CURATED 0） |
 | pl-043 | CJK（ちあきなおみ … 林強） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 6 處；CURATED 0） |
 | pl-044 | CJK＋其餘（桑原あい … Abdullah Ibrahim Trio） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 9 處；CURATED 0） |
-| pl-045 | 其餘（Acetone … Andrew Cyrille Quintet） | 50 | | 待做 |
-| pl-046 | 其餘（Andrew Hill … Augustus Pablo） | 50 | | 待做 |
-| pl-047 | 其餘（Autechre … Bill Laswell） | 50 | | 待做 |
-| pl-048 | 其餘（Bill Laswell … Boris） | 50 | | 待做 |
-| pl-049 | 其餘（Boston … CIRCULAR） | 50 | | 待做 |
-| pl-050 | 其餘（Claire Chase … Deepchord） | 50 | | 待做 |
-| pl-051 | 其餘（Deftones … Early Day Miners） | 50 | | 待做 |
-| pl-052 | 其餘（Earth … Evan Parker & Barry Guy） | 50 | | 待做 |
+| pl-045 | 其餘（Acetone … Andrew Cyrille Quintet） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-046 | 其餘（Andrew Hill … Augustus Pablo） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-047 | 其餘（Autechre … Bill Laswell） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-048 | 其餘（Bill Laswell … Boris） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-049 | 其餘（Boston … CIRCULAR） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 13 處；CURATED 0） |
+| pl-050 | 其餘（Claire Chase … Deepchord） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-051 | 其餘（Deftones … Early Day Miners） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-052 | 其餘（Earth … Evan Parker & Barry Guy） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 11 處；CURATED 0） |
 | pl-053 | 其餘（Evan Parker & Paul Lytton … Giora Feidman） | 50 | | 待做 |
 | pl-054 | 其餘（girl in red … Ho99o9） | 50 | | 待做 |
 | pl-055 | 其餘（Hoàng Oanh … Jacky Terrasson） | 50 | | 待做 |
