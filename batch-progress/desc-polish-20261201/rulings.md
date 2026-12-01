@@ -307,3 +307,12 @@
 - Ultravox《Rage in Eden》：刪第二句的英國榜位。
 - Tower of Power《Back to Oakland》（flag）：舊稿「號組被 Modern Drummer 選為鼓手值得反覆聆聽的錄音」主詞錯置，寫作層改以專輯為主詞、「常被視為」，照收。
 - 照收：Toro y Moi「2010 年」由舊稿「2009 年…隔年」推出（QA 新數字誤報）；Trinity Roots 163、Troum 173、Transparent Man 160（原稿就短或刪雜項後，不湊字）；Trüby Trio 留 BPM 數字——「電梯音樂卻能跳舞」就是盤名概念。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 27 處。
+
+## pl-040（p6）
+
+寫作 2 組 Opus 各 25；字數 162–240；unchanged 0；寫作層 flag 1。主線審稿改 2 處（`review-pl-040.json`）：
+- Wagon Christ《Throbbing Pouch》：寫作層把「也有評論認為」改成「常被拿來…相提並論」，誇大成共識，改回「也有評論」。
+- Way Out West《Intensify》：末句「四四拍直拍」與新鉤子重複，刪。
+- Washed Out《Within and Without》（flag）：刪榜位與銷量後 162 字，照收不湊字、不留榜位。
+- 照收：合輯長盤名（《Traveling Through the Jungle》《Thai? Dai!》《Theppabutr Productions》《Pop Yeh Yeh》）只寫主標，卡面另有完整盤名；Venetian Snares「RA 稱 breakcore 史上最重要」改「常被視為」（同既有先例）；Venom「二手 24 軌盤帶」是錄音故事（QA 軌數誤報）；Walter Bishop Jr.「A、B 面各換一位鼓手」是編制。
