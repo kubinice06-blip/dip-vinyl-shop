@@ -66,14 +66,14 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-018 | 經典≥4（Herbie Hancock … Immolation） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
 | pl-019 | 經典≥4（Immortal … James Ferraro） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
 | pl-020 | 經典≥4（James MacMillan … Joe Morris） | 50 | s3 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
-| pl-021 | 經典≥4（Joe Pass … Josef K） | 50 | | 待做 |
-| pl-022 | 經典≥4（Josefus … Katarina II） | 50 | | 待做 |
-| pl-023 | 經典≥4（Kate Bush … Klaus Lenz Modern Soul Big Band） | 50 | | 待做 |
-| pl-024 | 經典≥4（Klaus Schulze … Larry Young） | 50 | | 待做 |
-| pl-025 | 經典≥4（LaSalle Quartet … Lycia） | 50 | | 待做 |
-| pl-026 | 經典≥4（M83 … Michel Legrand） | 50 | | 待做 |
-| pl-027 | 經典≥4（Michel Legrand … Nadja） | 50 | | 待做 |
-| pl-028 | 經典≥4（Naftule Brandwein … O.V. Wright） | 50 | | 待做 |
+| pl-021 | 經典≥4（Joe Pass … Josef K） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 11 處；CURATED 0） |
+| pl-022 | 經典≥4（Josefus … Katarina II） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 7 處；CURATED 0） |
+| pl-023 | 經典≥4（Kate Bush … Klaus Lenz Modern Soul Big Band） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-024 | 經典≥4（Klaus Schulze … Larry Young） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-025 | 經典≥4（LaSalle Quartet … Lycia） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-026 | 經典≥4（M83 … Michel Legrand） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
+| pl-027 | 經典≥4（Michel Legrand … Nadja） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
+| pl-028 | 經典≥4（Naftule Brandwein … O.V. Wright） | 50 | p4 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
 | pl-029 | 經典≥4（Objekt … Parliament） | 50 | | 待做 |
 | pl-030 | 經典≥4（Pat Metheny … Ralph Kirkpatrick） | 50 | | 待做 |
 | pl-031 | 經典≥4（Ramsey Lewis … Rockers Hi-Fi） | 50 | | 待做 |

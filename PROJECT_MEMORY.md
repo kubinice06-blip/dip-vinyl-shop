@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-021～028 上線 400 張（p4）
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Joe Pass … O.V. Wright，經典度≥4）。寫作 16 支 Opus（每批 2 組 × 25，同時最多兩批在飛），主線逐張審稿改 41 處（pl-021 11、022 7、023 4、024 4、025 4、026 4、027 2、028 5），細目在 `rulings.md`。主要判準：正文與鉤子重複就刪、版本／再版／封套／總長雜項刪、新鉤子帶出舊稿沒有的數字就換（Luomo「七十七分鐘」）、舊稿事實可疑不上網查證，改成不宣稱（Method Man《Tical》的 Mary J. Blige 合唱版不在原碟）。刪雜項後低於 150 字的 4 張（Lawrence English 142、Ngọt《Gieo》148、Northaunt 147、Maeror Tri 126／原 123）照收不湊字。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-021～028.json,kv-before-pl-021～028.json}`、`desc-tools/batches/{cards,output}/pl-02[1-8]-*.json`、onboarding manifest description.text 同步 215 處。
+- **驗證**：`kv-token-check` exit 0；KV 寫 400 鍵（desc2 400，這 8 批沒有 desc4／CJK 卡），回讀 400/400 一致；front-check 前台 400/400 新稿、CURATED 0；`before` 時 0 張被別線改過。
+- **下一步**：pl-029 起（另兩個工作階段做 pl-005～020）。
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-011、rw-012 上線（60 張）
 
 - **背景**：desc-rewrite 線（`batch-progress/desc-rewrite-20261201/`）工作階段 r6 領 rw-011、rw-012（中日韓台：山口百恵、日本爵士、張國榮、張惠妹、林強原聲 4、松任谷由実 4、梁靜茹、桑布伊等）。
