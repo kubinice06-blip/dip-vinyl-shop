@@ -103,7 +103,7 @@
     "block": "story"
    },
    {
-    "text": "他自辦派對 CHaOS，邀海外 techno 藝人來日本；Tresor 是柏林的 techno 老牌廠牌，他是少數在此出專輯的日本人之一。",
+    "text": "他自辦派對 CHaOS，邀海外 techno 藝人來日本；Tresor 是柏林的 techno 老牌廠牌。",
     "src": "https://ja.wikipedia.org/wiki/田中フミヤ",
     "block": "story"
    },
@@ -214,7 +214,7 @@
     "block": "what"
    },
    {
-    "text": "這張十吋 LP 為百代在香港發行（目錄號 CPA 164，見拍賣頁標示 Rare Hong Kong Chinese Oldies），內容是她上海時期的舊錄音整編；1950 年她轉往話劇，五〇年代之後沒有以歌手身分在香港錄音的紀錄。",
+    "text": "這張十吋 LP 為百代在香港發行（目錄號 CPA 164，見拍賣頁標示 Rare Hong Kong Chinese Oldies），內容是她上海時期的舊錄音整編；英文維基說 1950 年之後她轉向話劇。",
     "src": "https://www.ebay.de/itm/172529370532",
     "block": "what"
    },
@@ -262,7 +262,7 @@
     "block": "sound"
    },
    {
-    "text": "日野元彦與日野皓正是兄弟；日野皓正在同一年代的 East Wind 也有自己的專輯。",
+    "text": "日野元彦與日野皓正是兄弟，兩人都在 East Wind 錄音（日野皓正為本張客席）。",
     "src": "https://lightintheattic.net/products/hip-dancin",
     "block": "story"
    },
@@ -285,14 +285,34 @@
     "text": "2026 年 12 月 11 日 Universal Music 預定重發黑膠（PROZ-7932），Soundohm 預購頁說明文誤貼他人專輯，非益田的說明。",
     "src": "https://soundohm.com/product/trace-lp",
     "block": "after"
+   },
+   {
+    "text": "【主線補查】益田幹夫以日野皓正樂團鋼琴手身分知名，《Trace》是他第一張領銜作，1974 年 6 月在東京 Victor 錄音室錄成，East Wind 發行。",
+    "src": "https://www.discogs.com/release/3382843-Mikio-Masuda-Trace",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】三首各有一位客席管樂手，另三首是鋼琴三重奏；三重奏是岡田勉貝斯、日野元彦鼓，客席有日野皓正 flugelhorn、植松孝夫次中音薩克斯、宮田英夫長笛。",
+    "src": "https://api.discogs.com/releases/3382843",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】唱片行介紹特別推薦植松孝夫的次中音薩克斯，以及日野皓正作曲的鋼琴三重奏〈Alone Alone And Alone〉。",
+    "src": "https://recordshopgg.com/2025/04/03/%E7%9B%8A%E7%94%B0%E5%B9%B9%E5%A4%AB-trace-2/",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】開場〈Pinocchio〉是高速推進的曲子，〈Hard Luck〉厚重而有推進力。",
+    "src": "https://www.universounds.net/product/12033",
+    "block": "sound"
    }
   ],
   "coverage": {
-   "what": "thin",
-   "story": "thin",
-   "sound": "none"
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
   },
-  "notes": "必查清單：ja.wikipedia 益田幹夫（404）、en 維基 East Wind、Jazz Music Archives（WebSearch 摘要，WebFetch 403，無評論）、AllMusic 與 AAJ 只有條目、Soundohm（說明誤貼）、cdjapan（連結誤指他碟）、WebSearch 兩次（日英各一）都沒有樂評或日文介紹。找不到任何描述 Trace 聲音的來源，sound 為 none，寫作不可編造曲風；只能寫陣容與廠牌定位。舊簡介『益田 1949 年生於大阪』『1972 年起側手』『兩首小號手寫、鼓手是弟弟』『三位客席各一軌』『East Wind 是日本フォノグラム為推日本藝人設的廠牌』未查到出處，不用；鼓手兄弟關係屬實。鋼琴三重奏是舊稿說法，實際是六人編制（3＋3 客席）。"
+  "notes": "必查清單：ja.wikipedia 益田幹夫（404）、en 維基 East Wind、Jazz Music Archives（WebSearch 摘要，WebFetch 403，無評論）、AllMusic 與 AAJ 只有條目、Soundohm（說明誤貼）、cdjapan（連結誤指他碟）、WebSearch 兩次（日英各一）都沒有樂評或日文介紹。找不到任何描述 Trace 聲音的來源，sound 為 none，寫作不可編造曲風；只能寫陣容與廠牌定位。舊簡介『益田 1949 年生於大阪』『1972 年起側手』『兩首小號手寫、鼓手是弟弟』『三位客席各一軌』『East Wind 是日本フォノグラム為推日本藝人設的廠牌』未查到出處，不用；鼓手兄弟關係屬實。鋼琴三重奏是舊稿說法，實際是六人編制（3＋3 客席）。 【主線】編制：三曲各有客席（日野皓正 flugelhorn、植松孝夫 tenor、宮田英夫 flute），其餘三曲鋼琴三重奏（岡田勉、日野元彦）；不寫上野生隆。"
  },
  {
   "key": "盛岡夕美子|余韻 (resonance)",
@@ -351,5 +371,247 @@
    "sound": "ok"
   },
   "notes": "舊簡介『借來的鋼琴、謝詞留下出借人名字』Discogs 有 Special Thanks to Yutaka & Atsuko Yoshida for providing the beautiful instrument，吻合，可用但需謹慎；『John Adams 任教期間畢業』未查證，勿寫；『名下到 2025 年才再有新發行』未證實，勿寫。『大半是沒寫成譜的即興』出自再發廠 Bandcamp 說明，Discogs 把她列為 Composed／Arranged，寫作以『再發廠稱』語氣。Test Pressing 評論稱當年賣得好，Métron 稱漸被遺忘，兩者不一致，不寫銷售。"
+ },
+ {
+  "key": "盧冠廷|1989",
+  "artist": "盧冠廷",
+  "album": "1989",
+  "facts": [
+   {
+    "text": "《1989》是盧冠廷第七張粵語專輯，1989 年 11 月 23 日由香港百代發行，張景謙監製，十首歌全部由盧冠廷作曲，Roel A. Garcia 編曲。",
+    "src": "https://zh.wikipedia.org/wiki/1989_(盧冠廷專輯)",
+    "block": "what"
+   },
+   {
+    "text": "1989 年 5 月他應支聯會之邀為籌款計畫《民主歌聲獻中華》寫〈為自由〉（唐書琛填詞），百位以上香港歌手錄唱；之後泰迪羅賓與徐克建議參與的歌手推出民運題材專輯，這是當年唯一整張以此為題的專輯。",
+    "src": "https://zh.wikipedia.org/wiki/盧冠廷",
+    "block": "story"
+   },
+   {
+    "text": "專輯錄於 1989 年 6 至 7 月；盧冠廷說電影配樂與演出是主要收入，能投入的時間有限，張景謙給了他很大的演繹自由。",
+    "src": "https://zh.wikipedia.org/wiki/1989_(盧冠廷專輯)",
+    "block": "story"
+   },
+   {
+    "text": "張景謙負責混音與編曲，節奏部分採 LIVE BAND 方式錄製。",
+    "src": "https://zh.wikipedia.org/wiki/1989_(盧冠廷專輯)",
+    "block": "sound"
+   },
+   {
+    "text": "〈1989序〉用定音鼓、鈸、無品貝斯、弦樂與鋼琴；主打〈漆黑將不再面對〉用木吉他、電吉他、無品貝斯、曼陀林、小提琴與鋼琴。",
+    "src": "https://zh.wikipedia.org/wiki/1989_(盧冠廷專輯)",
+    "block": "sound"
+   },
+   {
+    "text": "〈當年勇〉有木吉他、爵士鼓、曼陀林與 talk-box 吉他；〈人山旗海〉以電吉他、鼓與鍵盤堆出氣勢澎湃的搖滾；〈流亡〉被評為搖滾味濃；〈你是你，我是我〉帶西部民謠風味。",
+    "src": "https://zh.wikipedia.org/wiki/1989_(盧冠廷專輯)",
+    "block": "sound"
+   },
+   {
+    "text": "〈長夜孤魂〉是電影《烈火街頭》（1989）主題曲，導演要求他模仿一首英國樂隊的作品；〈無悔〉是 1990 年電影《望夫成龍》插曲。",
+    "src": "https://zh.wikipedia.org/wiki/1989_(盧冠廷專輯)",
+    "block": "story"
+   },
+   {
+    "text": "評論人潘國靈稱它是『另一張優秀的六四概念大碟』，氣氛始終悲傷；馮禮慈 2008 年把它列入香港 40 張經典唱片。",
+    "src": "https://zh.wikipedia.org/wiki/1989_(盧冠廷專輯)",
+    "block": "what"
+   },
+   {
+    "text": "因題材在中國大陸敏感，專輯長期不在再版名單，直到 2013 年《百代珍藏套裝》才重新收錄。",
+    "src": "https://zh.wikipedia.org/wiki/1989_(盧冠廷專輯)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介事實與 zh 維基吻合（5 月〈為自由〉、泰迪羅賓與徐克、11 月 23 日、第七張粵語大碟、2013 年才重新面世）。『缺席二十四年』是 2013−1989 算出，可用。維基稱 Roel A. Garcia 編曲、張景謙混音與編曲，兩者並存，寫作只寫編曲 Garcia 即可。百福（評論人）批評〈無悔〉沉悶，朱耀偉批評部分歌詞標語化，可作對照。維基『聲音』只列樂器，沒有整體聲響描述，寫作用樂器＋『搖滾、民謠風味』即可，勿多寫。"
+ },
+ {
+  "key": "盧廣仲 crowd lu|100種生活",
+  "artist": "盧廣仲 Crowd Lu",
+  "album": "100種生活",
+  "facts": [
+   {
+    "text": "《100種生活》2008 年 5 月 27 日發行，是盧廣仲的首張專輯，由添翼創越工作室（Team Ear Music）出版，鍾成虎製作，十二首歌的曲皆為盧廣仲所作或參與。",
+    "src": "https://zh.wikipedia.org/wiki/100種生活",
+    "block": "what"
+   },
+   {
+    "text": "首週登上台灣三大音樂排行榜冠軍；2009 年第 20 屆金曲獎拿下最佳新人與最佳作曲人。",
+    "src": "https://zh.wikipedia.org/wiki/盧廣仲",
+    "block": "what"
+   },
+   {
+    "text": "盧廣仲就讀淡江電機系時因車禍住院接觸吉他，後轉入西班牙語系；中文維基引用一位製作人形容他是『被公車撞到的音樂天才』。",
+    "src": "https://zh.wikipedia.org/wiki/盧廣仲",
+    "block": "story"
+   },
+   {
+    "text": "製作人鍾成虎在十週年黑膠導聽會上說，這張專輯是租公寓錄製的，因為那樣聲音比較自由，但為了避開外界噪音吃了不少苦頭。",
+    "src": "https://www.kkbox.com/tw/tc/column/live_reviews-0-513-1.html",
+    "block": "story"
+   },
+   {
+    "text": "主持人張鐵志說對一般唱片公司而言廣仲的外型不亮眼，鍾成虎看中的是他的才華。",
+    "src": "https://www.kkbox.com/tw/tc/column/live_reviews-0-513-1.html",
+    "block": "story"
+   },
+   {
+    "text": "中文維基形容盧廣仲的音樂融合民謠、爵士與流行；專輯歌詞除他自己外，還有陳綺貞、鍾成虎、小玩等人作詞。",
+    "src": "https://zh.wikipedia.org/wiki/盧廣仲",
+    "block": "sound"
+   },
+   {
+    "text": "十週年（2018）推出黑膠版，180 克、33⅓ 轉，由 Bernie Grundman 母帶處理。",
+    "src": "https://www.kkbox.com/tw/tc/column/live_reviews-0-513-1.html",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "必查清單：zh 維基（藝人與專輯頁，專輯頁是空殼：風格、背景、評價未填）、KKBOX 導聽會報導（WebFetch 403，內容取自 WebSearch 摘要）、WebSearch 一次。找不到具體聲音描述（樂器、編曲手法），sound 只有『吉他、民謠／爵士／流行』與租公寓錄音的質感，寫作薄寫，勿編造『木吉他彈唱』細節。舊簡介『首週三大榜冠軍』『最佳新人、最佳作曲』吻合；『最佳編曲人入圍』『金韶獎、金旋獎細節』『表哥鍾繼緯送吉他』未查證，勿寫（表哥說法與鍾成虎製作人容易混淆）。"
+ },
+ {
+  "key": "目黒将司|「ペルソナ3」オリジナル・サウンドトラック",
+  "artist": "目黒将司",
+  "album": "「ペルソナ3」オリジナル・サウンドトラック",
+  "facts": [
+   {
+    "text": "原聲帶為《女神異聞錄3》（Persona 3，2006 年 7 月 13 日 Atlus 於 PS2 發售）的配樂，Aniplex 2006 年 7 月 19 日發行兩片組；全部由目黒将司作曲。",
+    "src": "https://en.wikipedia.org/wiki/Persona_3",
+    "block": "what"
+   },
+   {
+    "text": "川村ゆみ是主唱，Lotus Juice 是副唱，兩人的人聲貫穿全作。",
+    "src": "https://en.wikipedia.org/wiki/Persona_3",
+    "block": "sound"
+   },
+   {
+    "text": "目黒说這是他少數能完全實現自己音樂的遊戲機會；原聲帶大量使用人聲，PS2 能即時串流音樂，讓他不必妥協，也擔心英文歌詞的發音。",
+    "src": "https://en.wikipedia.org/wiki/Persona_3",
+    "block": "story"
+   },
+   {
+    "text": "戰鬥曲〈Mass Destruction〉本來只是原型，反應太好而放進正式遊戲；Kotaku 形容它不是 JRPG 常見的吉他加鼓的昂揚戰鬥曲，而是『奇怪的 funky hip-hop』，有饒舌、女聲與古怪的號角。",
+    "src": "https://kotaku.com/persona-3s-awesome-music-breaks-the-mold-and-our-faces-5893322",
+    "block": "sound"
+   },
+   {
+    "text": "RPGFan 評論：以偏 hip-hop 的人聲曲加 techno 為主，開場〈Burn My Dread〉由輕盈的 hip-hop 人聲推進到吉他 riff；另有 funk 味、爵士、流行、和風（三味線領奏）等曲。",
+    "src": "https://www.rpgfan.com/music-review/persona-3-original-soundtrack/",
+    "block": "sound"
+   },
+   {
+    "text": "人聲多為英文，〈Changing Seasons〉有法文，〈Memories of You〉有日文詞；第二片的 techno 更暗更硬。",
+    "src": "https://www.rpgfan.com/music-review/persona-3-original-soundtrack/",
+    "block": "sound"
+   },
+   {
+    "text": "Square Enix Music 的評論列出電子、重金屬、爵士、J-Rap、工業、J-Pop、大樂團與傳統日本音樂，鋼琴撐起許多曲目，並有顫音很重的弦樂、號角、失真吉他、馬林巴。",
+    "src": "https://squareenixmusic.com/reviews/furyoffrog/persona3.shtml",
+    "block": "sound"
+   },
+   {
+    "text": "評論也指出塔爾塔洛斯（Tartarus）迷宮曲反覆出現，造成重複；饒舌部分有人覺得難聽；Square Enix Music 給 7/10。",
+    "src": "https://squareenixmusic.com/reviews/furyoffrog/persona3.shtml",
+    "block": "what"
+   },
+   {
+    "text": "後續有 2007 年 4 月的重編專輯《Burn My Dread -Reincarnation: Persona 3-》與 Persona 3 FES 新曲。",
+    "src": "https://en.wikipedia.org/wiki/Persona_3",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『PS1 時代 100–200 KB 取樣』『他選英文歌詞因為不像日文詞那樣干擾』未在英維基找到（維基只說英文發音擔心與串流），寫作勿寫。『高中生白天上學夜裡影時間』ja 維基吻合。Square Enix Music 與 RPGFan 說法有些不同（一者批評饒舌），可寫成評價分歧。評論來源為 WebSearch 摘要＋WebFetch 皆取得。Kotaku 稱原聲帶以外也指出〈Iwatodai Dorm〉的稜角號角旋律與小提琴對旋律。"
+ },
+ {
+  "key": "眼鏡蛇樂隊|眼鏡蛇",
+  "artist": "眼鏡蛇樂隊",
+  "album": "眼鏡蛇",
+  "facts": [
+   {
+    "text": "眼鏡蛇樂隊是北京的全女子搖滾樂隊，1989 年春由四位女樂手創立，被視為中國大陸第一支全女子搖滾樂隊。",
+    "src": "https://en.wikipedia.org/wiki/Cobra_(Chinese_band)",
+    "block": "what"
+   },
+   {
+    "text": "她們起初是翻唱樂隊，唱中國民謠與英文流行搖滾，1990 年在『現代音樂會』上走紅；1992 年單曲〈My own Paradise〉收進合輯《Rocking Beijing》。",
+    "src": "https://en.wikipedia.org/wiki/Cobra_(Chinese_band)",
+    "block": "story"
+   },
+   {
+    "text": "核心成員：楊瑩、于津、王曉芳、小南；1992 年楊瑩離團，蘇旖、林雪加入，林雪 1999 年離開。",
+    "src": "https://en.wikipedia.org/wiki/Cobra_(Chinese_band)",
+    "block": "what"
+   },
+   {
+    "text": "英文維基形容她們的音樂是陰鬱、帶藍調味的硬搖滾，混有新浪潮與另類金屬的成分。",
+    "src": "https://en.wikipedia.org/wiki/Cobra_(Chinese_band)",
+    "block": "sound"
+   },
+   {
+    "text": "1991 年《基督教科學箴言報》報導稱于津在台上操作鍵盤，王曉芳打鼓（取自搜尋摘要，原文 403）。",
+    "src": "https://csmonitor.com/1991/0911/11141.html",
+    "block": "sound"
+   },
+   {
+    "text": "1993 年她們到德國巡演，1994 年由法蘭克福 Network Medien 發行《Hypocrisy》（德國版）；中國版 1996 年以《眼鏡蛇》（Yanjingshe）發行。",
+    "src": "https://en.wikipedia.org/wiki/Cobra_(Chinese_band)",
+    "block": "story"
+   },
+   {
+    "text": "她們受到中國與西方媒體關注，部分西方評論者視她們為中國女性主義的進步力量。",
+    "src": "https://en.wikipedia.org/wiki/Cobra_(Chinese_band)",
+    "block": "what"
+   },
+   {
+    "text": "後續：第二張專輯《Cobra II》2000 年發行，樂隊約 2000 年底解散，理由是中國搖滾尚在萌芽、財務與藝術回報機會少。",
+    "src": "https://en.wikipedia.org/wiki/Cobra_(Chinese_band)",
+    "block": "after"
+   },
+   {
+    "text": "【主線補查】眼鏡蛇 1989 年夏天在北京組成，成員是在流行樂圈多年的女樂手；首張專輯的陣容是肖楠吉他主唱、王曉芳鼓與主唱、虞進鍵盤、林雪薩克斯與長笛、所以貝斯。",
+    "src": "https://blog.sina.com.cn/s/blog_17c8fdd330102z49p.html",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】專輯 1994 年在北京百花錄音棚錄完，送到德國完成混音與後期，由紅星生產社發行。",
+    "src": "https://blog.sina.com.cn/s/blog_17c8fdd330102z49p.html",
+    "block": "story"
+   },
+   {
+    "text": "【主線補查】樂隊作品以流暢旋律、細膩編配見長，帶一點迷幻味；不少作品由肖楠作詞作曲並編曲。",
+    "src": "https://baike.baidu.com/item/%E7%9C%BC%E9%95%9C%E8%9B%87%E4%B9%90%E9%98%9F/667293",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】受英式搖滾影響較大，編曲幾乎不用電吉他失真音色，大量使用 MIDI 編程與取樣，情緒偏清新而非憤怒。",
+    "src": "http://www.cnrept.com/geshou/%E7%9C%BC%E9%95%9C%E8%9B%87%E4%B9%90%E9%98%9F.html",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】樂評以「幽暗、神秘、獨立、冷艷」概括她們的音樂。",
+    "src": "https://www.zhihu.com/question/286529515",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "重要：眼鏡蛇是北京樂隊，不是台灣團（任務特注說台灣，查證為誤）；《眼鏡蛇》1996 是中國版，是德國版 Hypocrisy 的同批錄音，這點與舊簡介吻合。必查清單：zh 維基（兩個標題皆 404）、en 維基（兩次）、WebSearch 兩次（繁體、簡體）皆只回英文維基與鏡像；台灣報導、豆瓣樂評、唱片行頁皆未搜到。舊簡介『德國國家電視臺拍音樂片』『三十場歐洲巡演』『十軌 52 分半』未證實，勿寫；『兩處來源都記中國第一支女子搖滾』吻合。簡體曲名〈虚伪〉〈交通灯〉不進簡介（簡體）。聲音只有英文維基一句風格描述，寫作薄寫。 【主線】北京女子搖滾樂隊，不是台灣團；發行年 1995／1996 兩說，正文不寫月份。"
  }
 ]
