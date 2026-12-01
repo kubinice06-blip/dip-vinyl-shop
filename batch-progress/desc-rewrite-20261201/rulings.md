@@ -631,6 +631,51 @@
 - onboarding manifest 同步 8 處。
 - 本工作階段（r12）WebSearch 合計約 73 次（研究層 rw-023 41、rw-024 25，主線 7）。
 
+## rw-027（30 張，經典度≥4：Bunny Wailer《Protest》、Busch Quartet 2、Buzzcocks 3、Caetano Veloso 2、Café Tacvba 2、Camel 3、Candlemass 2、Captain Beefheart 3、Giulini 3、Carlos Kleiber 2、Casiopea 3、Cassiano、CCCP 2、Cerrone《Supernature》）— r14（claude/desc-rewrite-r14）
+
+- 研究：3 支 Sonnet，WebSearch 9＋12＋13＝34 次；none 0。AllMusic、Sputnik、Progarchives、Pitchfork、Gramophone、Tower、HMV 403，Discogs API 401。
+- **主線補查**（英文維基 raw，WebSearch 0 次）：Bunny Wailer《Protest》（維基只有人員表，與研究稿同）→ story／sound 仍 thin，**聲音段薄寫**（編制＋唱法觀察）；《Domingo》pt 維基讀不到，研究稿已有晚期 bossa、輕聲唱法、木吉他，不寫弦樂與長笛。其餘 thin（Figaro、Kleiber Schubert、Super Flight、Cassiano story、CCCP 1986 story）研究稿聲音材料已足，照寫。
+- 事實裁定：Busch 貝多芬晚期四重奏寫 1932–1941 陸續錄成，《大賦格》是 Busch Chamber Players 弦樂團版；Busch Schubert D 810 寫 1936、D 887 寫 1938（卡上 1936 只對前者，不動）；《Transa》寫 1971 錄、1972 發行；《Domingo》寫 1967；Giulini《Don Giovanni》是 1970 年 RAI 羅馬廣播現場（卡上 1990 是出版年，不動），不寫「義大利歌手陣容」「比錄音室版多一分火氣」；《Verdi Requiem》寫 EMI 1963–64 錄音室版，不寫「錄到一半樂團被解散」；Kleiber 不寫父親、場次、新年音樂會；Casiopea《Make Up City》舊稿自費母帶一串無出處不用，《Super Flight》不寫野呂包辦全部作曲，《Mint Jams》不寫發行日；CCCP 1986 錄音地 Reggio Emilia、不寫社論年份與紅膠；Cerrone 不寫榜位，歌詞主題照維基；Nightfall 不寫 Marcolin 電話清唱；Safe as Milk 不寫八軌轉四軌。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 7 處，改動檔 `review-rw-027.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bunny Wailer《Protest》 | 鉤子「唱回自己的版本」→「重新唱了一次」 | QA 鉤子雜項詞 |
+| Busch《貝多芬晚期四重奏》 | 鉤子「錄下的版本」→「錄下的演奏」 | QA 鉤子雜項詞；研究稿原述為錄音取捨 |
+| Casiopea《Make Up City》 | 「3M 的 32 軌數位錄音機」→「3M 的數位多軌錄音機」 | QA 軌數 |
+| Buzzcocks《Love Bites》 | 刪「英國榜第 13 名」 | 以專輯為主 |
+| Beefheart《Doc at the Radar Station》、Cerrone《Supernature》 | 「某某說，……」鉤子改直述 | 出處不寫進簡介 |
+| Kleiber《Brahms 4》 | 「被形容為洗去了一個世紀積累的詮釋殘渣」→「甩開了一個世紀累積下來的詮釋習慣」 | 轉述＋比喻改直述 |
+
+其餘逐張四問無改，研究稿逐條對過：退出 the Wailers、單次 take、78 轉省略反覆、the best album Buzzcocks never made、三遍挑一再疊錄、密集巡演、拒寫亞馬遜公路歌、清晨七點前錄音、jarana 與 huapango、ADAT 排練室、雪雁全器樂、Deram、穀倉鬧鬼、假拉丁文曲風名、防空洞錄音、Chopin 送葬進行曲、DDT 母乳、非催眠音樂、鋼琴即興編成全團、RAI 廣播母帶偏尖、避開奇觀、葛萊美入圍、帕薩卡利亞撥奏、晚期貝多芬而非布魯克納、剪掉觀眾聲、野呂住院、〈朝焼け〉、〈Onda〉浪聲、電車旁臨時錄音室、七〇年代技術九〇年代的髒、機器音樂與 Lene Lovich。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-027.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
+
+## rw-028（30 張，經典度≥4：Cerrone《Love in C minor》、Chance the Rapper 2、Charles Lloyd 2、Mackerras 4、Charles Mingus 7、Munch 3、Charley Patton、Charli xcx、Charlie Christian、Charlie Haden、Charly García、Cheap Trick 2、Chic、Chicago 2、Chick Corea）— r14（claude/desc-rewrite-r14）
+
+- 研究：3 支 Sonnet，WebSearch 10＋11＋9＝30 次；none 0。AllMusic、Pitchfork、Rolling Stone、Gramophone、Brooklyn Rail 403／402。
+- **主線補查**：thin 的卡（Forest Flower、Rusalka、Glagolitic Mass story；Changes One、Dynasty story；Munch 3 story；Christian story；Haden、In Color、CTA sound；Risqué story）研究稿另兩塊材料已足，不另搜，照研究稿薄寫該塊。主線 WebSearch 0 次。
+- 事實裁定：《Glagolitic Mass》是 Supraphon 1984 年 1 月 Rudolfinum（舊稿 Decca 錯）；《Jenůfa》寫 1908 年布爾諾版首錄（故事核心）；《Vixen》不寫全長與葬禮；《Rusalka》不寫 Gramophone 雙獎與葛萊美入圍；Lloyd 2024 不寫「第十一張」、長笛只在〈Late Bloom〉；《Coloring Book》不寫串流數與規則放寬，葛萊美只寫最佳饒舌專輯；《Acid Rap》不寫 Rodney Kyles Jr. 細節；《Love in C minor》不寫 300 萬（單曲數字）、Cerrone 自飛紐約簽 Atlantic；Mingus《Mingus×5》不寫取樣、〈Celia〉非新曲；《Antibes》1960 年 7 月錄、1976 發行（卡上 1976 不動），不寫「距《Presents》三個月」；《Changes One》不寫「最後一個穩定樂團」；《Let My Children》不寫給 Sy Johnson 的信；《Town Hall》不寫退票、收場時間、開場曲；Munch《Daphnis》合唱團是 New England Conservatory Chorus；《Saint-Saëns》不寫 200 克黑膠與復刻；Patton 盒裝不寫 144 軌、128 頁、遺產出資、音高校正；Christian 1987 合輯不混入 2002 四碟版內容；Haden 1969 錄、1970 發行，不寫人數與 Charles Cros／Swing Journal；Corea 不寫〈Windows〉〈Pannonica〉；《At Budokan》寫聲音多取自大阪，不寫「武道館錄音差」；Chicago 不寫榜週數、葛萊美提名，〈Ballet for a Girl in Buchannon〉歸 Pankow；《Brat》《Risqué》不寫榜位與官司。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 1 處，改動檔 `review-rw-028.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Cheap Trick《In Color》 | 「以更重的面貌翻身」→「以更重的現場版本出現」 | 修辭改直述 |
+
+其餘逐張四問無改，研究稿逐條對過：大廠覺得瘋了、迷幻藥只是助燃、四個主題、FM 搖滾電台嬉皮、最早破百萬爵士、造物主玩笑、疫情封鎖寫曲、Fleming／Heppner 捷克語、Kovařovic 刪改、1930 版加回十四小節、青蛙呼應開頭、Bob Hammer 配器、約 50 處剪接、阿提卡、病榻上最好的唱片、Ming dynasty 雙關、Amen 呼應、主辦人要音樂會、合唱遠置後方、1961 重錄、管風琴弦樂下進場、1962 第二次錄、500 碼與 Wald 放鬆、rave 場景、次中音薩克斯風式吉他、西班牙內戰民謠、買樂器留下錄音、大阪錄音、雜訊調小流行調大、享樂的代價、午夜到清晨、Pankow 組曲、《易經》盤名。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-028.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 8 處。
+- 本工作階段（r14）WebSearch 合計 64 次（研究層 rw-027 34、rw-028 30，主線 0）。
+- 待店主處理：無。
+
 ## rw-029（30 張，經典度≥4：Brotherhood of Breath、Chrisye 2、Circle Jerks 2、City、Haskil、Les Misérables、Clipse 3、Coldplay 3、Colin Davis 2、Common 3、Company Flow、Converge 3、Count Basie 2、Crass 3、CCR 2）— r15
 
 - 研究：3 支 Sonnet，WebSearch 7＋6＋9＝22 次；無 none。thin：Sabda Alam、City、Les Misérables、Les Troyens、A Rush of Blood、Parachutes、You Fail Me 的 sound，Wild in the Streets、Be、Funcrusher、April in Paris 的 story。AllMusic、Pitchfork、Guardian、Gramophone、Progarchives 403；Discogs API 401。

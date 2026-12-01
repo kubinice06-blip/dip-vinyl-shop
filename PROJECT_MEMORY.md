@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-027、rw-028 上線（60 張，r14）
+
+- **rw-027**（Buzzcocks 3、Camel 3、Beefheart 3、Giulini 3、Casiopea 3、Busch Quartet 2、Caetano 2、Café Tacvba 2、Candlemass 2、Kleiber 2、CCCP 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（鉤子雜項詞、「某某說」改直述、刪榜位、32 軌）；《Protest》聲音薄寫。Giulini《Don Giovanni》是 1970 RAI 廣播現場（卡上 1990 為出版年）、Busch 貝多芬 1932–41 陸續錄成，年份欄未動。
+- **rw-028**（Mingus 7、Mackerras 4、Munch 3、Chance 2、Lloyd 2、Cheap Trick 2、Chicago 2、Patton 盒裝、Brat、Haden、Clics Modernos、Corea 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 1 處；Munch 3、Christian、Risqué 故事薄寫，Haden、In Color、CTA 聲音薄寫。《Glagolitic Mass》是 Supraphon（舊稿 Decca 錯）。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-02{7,8}.json,kv-before-rw-02{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-02{7,8}*`、onboarding manifest 同步 17 處。
+- **驗證**：QA 0 問題；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 64 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-029、rw-030 上線（60 張，r15）
 
 - **rw-029**（Clipse 3、Coldplay 3、Common 3、Converge 3、Crass 3、Chrisye 2、Circle Jerks 2、Count Basie 2、Colin Davis 2、CCR 2、Haskil、Les Misérables 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 10 處（軌序 3、銷量 1、Badai 分唱與「加進新歌」無據改、版本雜項 1）；主線補查 A Rush of Blood、Be；Sabda Alam、City、Les Misérables、Les Troyens 聲音薄寫。無留置。
