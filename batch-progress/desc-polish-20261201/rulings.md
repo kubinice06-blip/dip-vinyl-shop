@@ -298,3 +298,12 @@
 - Thee Michelle Gun Elephant《Chicken Zombies》：正文重講一次「吉他不靠效果器」，刪。
 - 照收：Theo Parrish《American Intelligence》171（刪黑膠／CD 版本差異後，不湊字）；Unthanks 留「《Mojo》選為年度民謠專輯」（獎項事實，同既有先例）；Temptations《Sky's the Limit》「前五名熱門曲」改「才走紅」是去榜位。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-039（p6）
+
+寫作 2 組 Opus 各 25；字數 156–240；unchanged 0；寫作層 flag 1。主線審稿改 3 處（`review-pl-039.json`）：
+- Underworld《Dubnobasswithmyheadman》：第二句刪改後留下殘句（「引入…Darren Emerson 後。」），補成完整句。
+- Trio《Trio》：刪「頭尾各一段半分鐘短曲」（曲長）與封面印住址電話（封套印刷），156 字，刪的都是雜項，不湊字。
+- Ultravox《Rage in Eden》：刪第二句的英國榜位。
+- Tower of Power《Back to Oakland》（flag）：舊稿「號組被 Modern Drummer 選為鼓手值得反覆聆聽的錄音」主詞錯置，寫作層改以專輯為主詞、「常被視為」，照收。
+- 照收：Toro y Moi「2010 年」由舊稿「2009 年…隔年」推出（QA 新數字誤報）；Trinity Roots 163、Troum 173、Transparent Man 160（原稿就短或刪雜項後，不湊字）；Trüby Trio 留 BPM 數字——「電梯音樂卻能跳舞」就是盤名概念。
