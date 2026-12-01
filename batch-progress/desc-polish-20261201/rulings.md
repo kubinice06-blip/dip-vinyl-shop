@@ -520,4 +520,22 @@
 - 雜項刪除：Radare《Der Endless Dream》總長、Purrple Cat《Adventure Island》總長、Ready for the World 白金與三首 R&B 前十（留〈Oh Sheila〉三榜冠軍一處當地位；原稿 259 超長，刪後 159，不湊字）。
 - flag：Phelios《Spirits of Rhea》現行稿沒有曲風定位，第二句缺「什麼樣的音樂」；本線不上網，照收 168（同舊稿長度），列入日後研究線。
 - 看過照收：Parquet Courts 單一樂評改「當時有樂評形容」（不升格）；Red Garland《When There Are Grey Skies》刪 Pekar、Yanow 兩處具名評價；Random Rab 刪「代表人物」封號；Perfume 留 Oricon 冠軍（第 7 張登頂是地位，172）；Tavernier《Panpipe in Jazz》169、Pole《3》180 照收。Protomartyr「團裡那位夜店看門人」舊稿就沒寫名字，不補。
-- 結果：50 張上線（50 鍵）。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候約三分鐘後一致），前台 50/50，CURATED 0，manifest 同步 31 處。
+
+## pl-064（p9）
+
+寫作 2 組 Opus 各 25；字數 130–240；unchanged 0；寫作層 flag 1。主線審稿改 5 處（`review-pl-064.json`）：
+- Rob Zombie《Educated Horses》：鉤子「木吉他鋪滿整張，Rob Zombie 最偏離早期 industrial 路線」缺述語，補成「是…的一次」；補完 242 字，榜位句壓短回 236（**241／242 字那版已先寫進 KV，立刻改稿重寫**，`before` 快照仍是改前原稿）。
+- Roberto Goyeneche：「Goyeneche1991」補空格後 241，Garello 兩句併一句回 232（同上，已重寫 KV）。
+- Ronny Jordan《A Brighter Day》：刪「五十二秒」曲長。
+- 短稿照收（不湊字，同 pl-051 Dillard 判準）：Richard Hawley《Lowedges》130（原 160，刪發行日與曲長後只剩樂器與家鄉）、Rose Kallal《Perseus》145（原 169，比喻「像墨汁」改直述、刪曲長總長）。
+- flag：Ruhi Su《Yunus Emre》舊稿「死於十三世紀」與一般記載（約 1320 年）不合；寫作層改「古代詩人」不提卒年，照收（162）。
+- 看過照收：Rick Margitza《Hope》留「進了當代爵士專輯榜」不寫名次；Rubén González 鉤子改成〈La lluvia〉漏水錄音的故事。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-065（p9）
+
+寫作 2 組 Opus 各 25；字數 167–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-065.json`）：
+- Seals & Crofts《Summer Breeze》：寫作層鉤子「曼陀林撐起的 soft rock，把二人組送上專輯榜的最高名次」拿榜位繞句，整段改成聲音鉤子＋「是兩人在專輯榜上的最高名次」，榜位只留同名曲 Hot 100 第 6 名；鼓手 Jim Gordon、Jim Keltner 取自舊稿。
+- Sam Rivers《Dimensions & Extensions》：刪「編號當年就排好」（盤號殘影）。Shawn Mendes《Illuminate》：刪單曲榜位，留專輯美加登頂。
+- 看過照收：Shakatak《Night Birds》英國第 4 名、Simple Minds《Once Upon a Time》英國冠軍美國第 10 名、Shawn Mendes《Handwritten》18 歲前空降冠軍都是地位句；Science Of Sleeping 173、Scott Campbell 167、Shabazz Palaces 170、Shedir 176 照收（原稿就短）。
