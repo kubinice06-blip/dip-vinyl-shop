@@ -6,6 +6,12 @@
 - **rw-014**（渡辺香津美 7、滅火器 2、澤野弘之 2、濁水溪公社 2、王心凌 2、甜約翰 2、生祥樂隊等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 3 處＋fix-spacing 1；主線補查 煙雨飄渺《霧島》、瑪啡因《紡織人》（研究層全 none → Hit Fm／五大商品頁補齊）、理想混蛋、生活向上委員会、犬神、進擊、Ganaesia、滅火器兩張；金音獎三項得獎以 Blow 名單確認。濁水溪公社《臭死了》薄寫。無留置。
 - WebSearch 本工作階段約 104 次（研究 84、主線 20）。disk-union.jp 本環境 ENOTFOUND。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{3,4}.json,kv-before-rw-01{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{3,4}*`、onboarding manifest 同步 53 處（rw-013 28、rw-014 25）。
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-005、rw-006 上線（60 張，s3）
+
+- **rw-005**（Copland／Khachaturian／Stravinsky 自指、Ado、AKG、BUDDHA BRAND、郭芝苑、周文中、呂泉生、許常惠、黃秉冀、傅聰、鄭明勳 2、台灣嘻哈 6 等）：上線 30（KV 回讀 60/60、前台 30/30，CURATED 0），審稿改 4 處；主線補查 LU1、Leo王、hello nico、Double X、樂典06、黒船、呂泉生、葛仲珊；許常惠《鄉愁三調》、呂泉生《中華兒童歌謠》薄寫。
+- **rw-006**（OGRE、Pizzicato Five、S.E.N.S.、THE BACK HORN、蕭泰然、陳銀淑、中国火Ⅰ、林尹燦、李雲迪、あがた森魚 2、かぐや姫 2、オフコース 2、ゴダイゴ、サザン、ザ・ピーナッツ、ジョージ大塚等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 11 處；主線補查蕭泰然（樂典05）、THE BACK HORN、中国火Ⅰ、三階建の詩、Sea Breeze（電鋼琴是市川秀男）；中国火Ⅰ 只寫陣容不寫音色。無留置。
+- 待店主參考：Double X《白痴的謊言》seed genres 標 hiphop／electronic，實為龐克（本線不動 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-00{5,6}.json,kv-before-rw-00{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-00{5,6}*`、onboarding manifest 同步 36 處（rw-005 11、rw-006 25）。WebSearch 本工作階段約 104 次（研究 88、主線 16）。
 
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-021～028 上線 400 張（p4）
 
