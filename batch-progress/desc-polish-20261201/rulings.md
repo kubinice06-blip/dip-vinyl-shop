@@ -499,3 +499,21 @@
 - 結果：50 張上線（50 鍵），回讀 50/50（首次 5/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 32 處。
 
 > **p7（2026-12-01）**：pl-045～052 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 61 處。
+## pl-053（p8，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 168–240；unchanged 0；flag 0。主線審稿改 6 處（`review-pl-053.json`）：
+- Svetlanov《Rachmaninoff 2》：改寫多出「接掌錄音的這支樂團」，語意走樣，改回「接掌這支蘇聯樂團」。
+- Ewa Bem：credits 一句與第二句「二重奏」重複，刪。Gábor Lázár：正文「切分」與鉤子重複（179）。Ghostface《Apollo Kids》：刪榜位後殘留「商業面偏冷」，刪。
+- 雜項：Fear Falls Burning「每張貼著編號」（172，原稿 155）；Fila Brazillia 總長。
+- 看過照收：Fresh Blueberry Pancake「只壓 54 張」當鉤子＝私壓地位（同 pl-049 Caedmon 先例）；Gerald Clayton「A 面與 B 面可同時播放」是概念；Extradition、Fennesz《Bécs》、Ewa Bem 的「常被視為／常被稱為」舊稿本來就是泛稱；Café OTO、INDEX:Records、樂評保留具名不升格；Future《Honest》174、Gas Lab 168 刪銷量曲長後不湊字。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-054（p8）
+
+寫作 2 組 Opus 各 25；字數 130–240；unchanged 0；寫作層 flag 1。主線審稿改 5 處（`review-pl-054.json`）：
+- Grant Green《Nigeria》：正文「Blakey 推得很兇」與鉤子重複，改成「沒有管樂的小編制」；刪「七個 take 只有五個上盤」（172）。
+- Greg Osby《Black Book》：刪「最後三首標了組曲名」軌序。Hazard《Lech》：名義一句重複、語序亂，整理。GoGo Penguin、Hidden Rivers：贅字與鉤子重複人名。
+- flag：Herbie Hancock《Sunlight》舊稿稱〈Come Running to Me〉「最接近傳統爵士」可疑，寫作層刪掉，照收（不補事實）。
+- HashFinger《Elsewhere》130（原 154）：刪曲數與曲名後只剩鉤子＋是什麼，照 pl-051 Dillard 先例照收不湊字。QA「新數字」1978／1980 是舊稿國字年份轉寫。
+- 看過照收：Götz Alsmann 隱藏曲移到末句當一句冷知識；Helene Fischer 首週 30 萬張留作地位；Holliger 盤名過長只能全寫；Zender／Scelsi 刪抄譜著作權爭議（主體偏離）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 39 處。
