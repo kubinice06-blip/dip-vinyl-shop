@@ -90,8 +90,8 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-042 | 經典≥4＋CJK（Youth Lagoon … ジョージ大塚クインテット） | 50 | | 待做 |
 | pl-043 | CJK（ちあきなおみ … 林強） | 50 | | 待做 |
 | pl-044 | CJK＋其餘（桑原あい … Abdullah Ibrahim Trio） | 50 | | 待做 |
-| pl-045 | 其餘（Acetone … Andrew Cyrille Quintet） | 50 | | 待做 |
-| pl-046 | 其餘（Andrew Hill … Augustus Pablo） | 50 | | 待做 |
+| pl-045 | 其餘（Acetone … Andrew Cyrille Quintet） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-046 | 其餘（Andrew Hill … Augustus Pablo） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
 | pl-047 | 其餘（Autechre … Bill Laswell） | 50 | | 待做 |
 | pl-048 | 其餘（Bill Laswell … Boris） | 50 | | 待做 |
 | pl-049 | 其餘（Boston … CIRCULAR） | 50 | | 待做 |

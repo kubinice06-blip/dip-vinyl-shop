@@ -276,3 +276,21 @@
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 36 處。
 
 > **p4（2026-12-01）**：pl-021～028 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 41 處。
+
+## pl-045（p7，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 157–240；unchanged 0；寫作層 flag 2。主線審稿改 8 處（`review-pl-045.json`，含一次前四字去重）：
+- Acetone《Cindy》：刪「專輯收 10 首」軌數。Aidan Baker《Ice Against My Skin》：鉤子與正文重複「預置手法」「credits 三樣」，鉤子改成編制、刪正文 credits 句；與《Noise of Silence》撞「電吉他、」，改「人聲、電吉他」開頭。
+- Air《10 000 Hz Legend》：正文「機器人式的人聲」與鉤子重複，改「人聲路線」；刪銷量後 159（原 206），照收不湊字。
+- Al Green《Have a Good Time》（flag）：「Hodges 四兄弟」可疑（Hi Rhythm 的 Hodges 是三兄弟），不上網補事實，只刪「四」。「西塔琴」照舊稿。
+- Amos Milburn：同一首〈One Scotch…〉出現兩次，前一處改「等曲」。ANARCHY《The KING》：鉤子「13 首對 13 位客座」與正文「同名曲以外幾乎每首」矛盾，鉤子改三代饒舌人。
+- flag：Ahmad Jamal《at the Blackhawk》「最後一次錄音、幾個月後 Crosby 過世」不上網查證，照舊稿。QA「盤號」是 Aidan Baker「手工編號的 CDr」誤報；Andrew Cyrille「照他的說法」保留本人說法，照收。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 34 處。
+
+## pl-046（p7）
+
+寫作 2 組 Opus 各 25；字數 173–240；unchanged 0；寫作層 flag 1。主線審稿改 5 處（`review-pl-046.json`）：
+- Kurylewicz《10+8》：刪〈Rondo〉曲長。Anthony Hamilton：刪「首週賣得比以往都好」銷量句（183）。Aretha《Aretha Arrives》：刪金唱片認證。ASURA《Life²》：刪 2015 年重新母帶（再版雜項，173）。
+- Ann Peebles《This Is Ann Peebles》：Willie Mitchell 前後講兩次，併成一句。
+- 看過照收：Archie Bell 的雙料冠軍與五百大是地位；Braxton《Composition 98》「每遍將近 48 分鐘」、Aube《Spindrift》兩面各 23 分鐘是概念；Dusapin「二十四個時區」同。flag：Asturias《Brilliant Streams》舊稿無年份，不補。QA「盤號」是 Braxton「編號作品」誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 28 處。
