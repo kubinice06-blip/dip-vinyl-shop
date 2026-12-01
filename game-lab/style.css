@@ -1230,6 +1230,18 @@ body.lb-tune-open{overflow:hidden;}
 .lb-sheet.apxpick .apx-enc{flex:none;margin:2px 0 0;font-size:11px;line-height:1.5;font-weight:700;color:#8a6100;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
 .lb-sheet.apxpick .apx-enc.full{white-space:normal;}
 .lb-sheet.apxpick .apx-enc:empty{display:none;}
+/* v6 第 3 段出貨（.ship）：每派兩張＝兩個大封面並排、封面下寫能力名、Lv2 起左上角標；說明下多一行王牌養成（王牌 Lv1　立功 3／10，下一級：學會翻面） */
+.lb-sheet.apxpick.ship .apx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:236px;}
+.lb-sheet.apxpick.ship .apx-c .nm{display:block;margin-top:3px;font:700 12px/16px var(--zh);color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em;}
+.lb-sheet.apxpick.ship .apx-c.sel .nm{color:var(--cream-ink,#5a4a10);}
+.lb-sheet.apxpick.ship .apx-c .tm{bottom:19px;}
+.lb-sheet.apxpick .apx-c .lvb{position:absolute;left:0;top:0;z-index:5;font:700 9px/13px var(--en,inherit);padding:0 3px;color:#111;background:var(--gold);letter-spacing:.02em;pointer-events:none;}
+.lb-sheet.apxpick .apx-lv{flex:none;margin:0;font-size:11px;line-height:1.5;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lb-sheet.apxpick .apx-lv .lv{margin-right:6px;color:var(--cream-ink,#5a4a10);}
+.lb-sheet.apxpick .apx-lv:empty{display:none;}
+@media (max-height:600px){
+  .lb-sheet.apxpick.ship .apx-grid{gap:12px;max-width:200px;}
+}
 .lb-rules .rrel .renc b{color:#8a6100;}
 .lb-rules .rrel.wenc{text-align:left;line-height:1.5;}   /* 發燒配件一句＋翻面那句同一段（第 I 波修正輪）：靠左接著寫 */
 /* 規則卡最長的樣子（學會六張）加了翻面那句：四個尺寸都不捲（修正輪量過 375×548 底 544、360×640 620、390×664 604、430×932 927；build1/fix/probe/rules.mjs） */
@@ -1238,6 +1250,9 @@ body.lb-tune-open{overflow:hidden;}
 @media (max-height:600px){ .lb-help .lb-rules .tri{width:88px;max-width:88px;} }
 .drawcard .apx .enc{margin-top:3px;font-size:11.5px;line-height:1.55;color:#5a4200;}
 .drawcard .apx .enc b{color:#8a6100;}
+.drawcard .apx .lv{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(184,134,11,.45);font-size:11.5px;line-height:1.55;color:#444;}   /* v6 第 3 段王牌養成 */
+.drawcard .apx .lv b{margin-right:6px;color:#8a6100;}
+.drawcard .apx .how{font-size:10px;line-height:1.5;color:#888;}
 .drawcard > .enc{margin:-4px auto 10px;max-width:300px;padding:5px 10px;border:1px solid var(--gold,#b8860b);background:var(--cream,#fffbe9);font-size:11.5px;line-height:1.55;color:#5a4200;text-align:left;}
 .drawcard > .enc b{color:#8a6100;}
 /* ---------- 第 I 波 §4：收音機旁「正在播放」（ui.js npSync／npOpen；DOM 掛在舞台 host）＋⏸ 背景音樂三行 ----------

@@ -41,6 +41,11 @@
 //   看穿＝提示框蓋章「真話／唬人！」到這手揭曉；回聲望＝你的聲望條往上長＋「聲望 +2」。結果句那一行（王牌：…）是引擎的 notes。
 //   王牌格狀態：可發動＝金框；發動中＝發亮＋「這手／整場」；用過＝變淡＋「用過」；留著型還沒發動＝封面角小金點。
 //   API：apex(open?)＝開／收能力框；fireApex()＝發動（同按鈕）。data-tut：apex-box、apex-go。
+//   v6 第 3 段（content.assist.on：出貨＝不加網址就是輔助牌；字在 content.assist.ui）：王牌格在最右獨立一格（slotGeom）、用過＝變淡＋外圍虛線框；
+//     養成 Lv2 起右上角標「Lv2」（view.apex.lv）；封幾手的能力（seal params.n）時機小字寫「下一手」（生效那手「這手」、過了＝用過）；
+//     debuff：拿牌（ev.cut）＝「他還有 N 張」那條剛拿掉的幾格閃紅、條上飄「他的牌組 −n」、被拿掉的封面蓋「被拿掉」章往上飄走（.cutfx，≈1.5 秒）；
+//     封色＝提示框角上的章 .sealst（view.eSealNext 有、eSeal 還沒＝灰「下一手封：冷門」；生效那手「封：冷門」那色；到期收起）；
+//     第一次帶拿牌型／封色型王牌開打＝老闆小提示 tip_assistCut／tip_assistSeal
 //
 // 第 I 波 I-1「翻面」（王牌條件加成；view().enc 有才走，content.encore 關／序章／直接開打沒有＝一個元素都不建；scratchpad v5/wave-i SPEC-I §1.6、build1/CONTRACT §3、§7）：
 //   王牌格封面下緣一條籤 .enctag（data-tut enc-tag）：「看穿→再丟」「連剋→再一次」灰＝還在等、金＝翻面了／這手吃加成（字換成「下一手 +1 星」）／上一場留下來的「翻面×1」；用掉就收起。
@@ -626,7 +631,7 @@
       if (tx || !v.over) els.htx.textContent = tx;
       els.hint.classList.toggle('empty', !tx && !(v.over && els.htx.textContent));
       els.hint.classList.toggle('done', !!v.over);
-      if (v.apex) renderStamp(v);
+      if (v.apex) { renderStamp(v); renderSeal(v); }
     }
     // 頂點卡試做・看穿：提示框上蓋的章（發動那手、揭曉前；view().apexReveal）
     function renderStamp(v) {
@@ -820,15 +825,20 @@
     }
     // ---------------- 頂點卡試做（view().apex；旗標關時不走） ----------------
     const apxUI = () => (content.apexTrial && content.apexTrial.ui) || {};
+    const asxUI = () => (content.assist && content.assist.on === true && content.assist.ui) || {};   // v6 第 3 段輔助牌出貨的畫面字（Lv 角標、被拿掉、封色章）
     const apexMode = () => !!(S.v && S.v.apex);
     const fillT = (t, o) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : m));
-    function apexState(X) { return X.live === 'on' ? 'live' : X.used ? 'used' : X.can ? 'can' : 'idle'; }
+    // v6 第 3 段：封幾手的（seal params.n）時機小字寫「下一手」；封住那幾手過了＝王牌格回到「用過」（engine live 照 duel 型一直是 on）
+    const sealN = X => !!(X && X.op === 'seal' && X.params && X.params.n > 0 && asxUI().tmNext);
+    const tmOf = X => sealN(X) ? asxUI().tmNext : ((apxUI().timing || {})[X.timing] || '');
+    function apexState(X, v) { return X.live === 'on' && !(sealN(X) && v && !v.eSealNext) ? 'live' : X.used ? 'used' : X.can ? 'can' : 'idle'; }
     function apexTileHTML(v, c) {
-      const X = v.apex, U = apxUI(), st = apexState(X), tm = (U.timing || {})[X.timing] || '';
-      const lab = st === 'live' ? `<span class="apxs on">${esc(tm)}</span>` : st === 'used' ? `<span class="apxs">${esc(U.used || '')}</span>` : '';
+      const X = v.apex, U = apxUI(), st = apexState(X, v), tm = tmOf(X);   // 封色生效那手的小字＝「這手」
+      const lab = st === 'live' ? `<span class="apxs on">${esc(sealN(X) && v.eSeal ? (U.timing || {}).hand || tm : tm)}</span>` : st === 'used' ? `<span class="apxs">${esc(U.used || '')}</span>` : '';
       const et = encTagHTML(v), ea = et ? '・' + encTagText(v.enc) : '';   // 第 I 波翻面：封面下緣的籤（能力那行「這手／整場／用過」往上挪一格）
+      const lv = X.lv > 1 ? fillT(asxUI().lv || 'Lv{n}', { n: X.lv }) : '';   // v6 第 3 段王牌養成：右上角標（Lv2 起；view.apex.lv）
       return `<div class="tile ace apx ${st}${X.live === 'hold' ? ' hold' : ''}${S.apxOpen ? ' apxon' : ''}${encCls(v)}${et ? ' etag' : ''}" data-tut="hand-ace" data-card="${esc(c.id)}" data-i="ace" data-apex="${st}">`
-        + `<button type="button" class="cvw" data-tut="card-ace" data-act="pick" aria-label="${esc(T('aceSlot') + '：' + title(c) + '・' + X.name + '（' + tm + '）' + ea)}">${img(c)}<span class="acetag">${esc(U.slot || T('aceSlot'))}</span>${lab}${X.live === 'hold' ? '<i class="apxdot" aria-hidden="true"></i>' : ''}${et}</button></div>`;
+        + `<button type="button" class="cvw" data-tut="card-ace" data-act="pick" aria-label="${esc(T('aceSlot') + '：' + title(c) + '・' + X.name + '（' + tm + '）' + (lv ? '・' + lv : '') + ea)}">${img(c)}<span class="acetag">${esc(U.slot || T('aceSlot'))}</span>${lab}${X.live === 'hold' ? '<i class="apxdot" aria-hidden="true"></i>' : ''}${lv ? `<span class="lvb" aria-hidden="true">${esc(lv)}</span>` : ''}${et}</button></div>`;
     }
     function apexTileEl() { return els.tiles.querySelector('.tile[data-i="ace"]'); }
     function ensureApexEls() {
@@ -839,7 +849,7 @@
       els.table.appendChild(els.apxf);
     }
     function apexBoxHTML(X) {
-      const U = apxUI(), tm = (U.timing || {})[X.timing] || '';
+      const U = apxUI(), tm = tmOf(X);
       const el = encLineOf(S.v), en = el && S.v.enc.state !== 'done' ? `<p class="enc ${encTone(S.v.enc)}">${esc(el)}</p>` : '';   // 第 I 波翻面：這張的條件與加成（用掉了就不寫）
       return `<div class="hd"><b>${esc(X.name)}</b><span class="tm">${esc(tm)}</span></div>`
         + (X.used ? `<p class="tx used">${esc(U.usedNote || '')}</p>${en}`
@@ -893,8 +903,11 @@
       if (opts.onSave) try { opts.onSave(duel); } catch (e) { console.error(e); }
       closeApex();
       S.apxEv = ev;
+      const n0 = S.v ? (S.v.pile | 0) + (S.v.eHandN | 0) : 0;   // v6 第 3 段 debuff：拿牌之前「他還有 N 張」
       S.v = view();
       renderHand(S.v); renderHint(S.v); renderP(S.v, { keepHp: true });
+      if (Array.isArray(ev.cut)) cutFx(ev.cut, n0);          // 他的牌組少 n 張：條跟著少（被拿掉的那幾格閃紅收掉）＋被拿掉的封面蓋章飛走
+      if (ev.seal) sealFx();                                  // 封色：提示框角上的章（發動那手灰「下一手封：冷門」）蓋下去
       const U = apxUI(), tl = apexTileEl(), cv = tl && tl.querySelector('.cvw');
       if (cv && !rm()) {
         A(cv, [{ transform: 'translateY(0)' }, { transform: 'translateY(-10px)', offset: .35 }, { transform: 'translateY(0)' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.3,1)' });
@@ -916,6 +929,46 @@
       onEvent(ev);
       emit('apex', ev);
       return true;
+    }
+    // ---- v6 第 3 段 debuff 的演出（content.assist；view().eCutIds／eSeal／eSealNext）----
+    // 拿牌（deckCut）：「他還有 N 張」那條先重畫成新的張數，剛拿掉的那幾格（新張數…舊張數）閃紅收掉；條上方飄「他的牌組 −n」；
+    //   被拿掉的封面（最多兩張）從他那一列下面浮出來、蓋「被拿掉」章、往上飄走（≈1.4 秒；減少動態＝停一下就收）。不吃點擊、不擋出牌
+    function cutFx(ids, n0) {
+      const U = asxUI(), v = S.v; if (!v || S.destroyed) return;
+      renderRec(v);
+      const n1 = Math.max(0, (v.pile | 0) + (v.eHandN | 0)), bars = els.bars ? [...els.bars.children] : [];
+      for (let k = n1; k < Math.min(n0, bars.length); k++) bars[k].classList.add('cut');
+      later(() => bars.forEach(b => b.classList.remove('cut')), 900);
+      log('apex:cut:' + ids.length);
+      if (!ids.length) return;
+      floatAt(els.pileTx, fillT(U.cutFly || '−{n}', { n: ids.length }), 'r');
+      const rr = root.getBoundingClientRect(), pr = (els.rec || els.pileTx).getBoundingClientRect(), hb = els.ehp && els.ehp.getBoundingClientRect();
+      if (!pr.width) return;
+      const box = document.createElement('div'); box.className = 'cutfx'; box.setAttribute('aria-hidden', 'true');
+      box.innerHTML = ids.slice(0, 2).map(id => { const c = (content.cards || {})[id]; return c ? `<span class="cc">${img(c)}<b>${esc(U.cut || '')}</b></span>` : ''; }).join('');
+      if (!box.innerHTML) return;
+      els.fx.appendChild(box);
+      box.style.left = Math.round(pr.right - rr.left) + 'px'; box.style.top = Math.round(Math.max(pr.bottom, hb && hb.height ? hb.bottom : 0) - rr.top + 6) + 'px';   // 他的聲望條下面、右緣對齊「他還有 N 張」（出牌前那裡是牌桌空格）
+      const kf = rm() ? [{ opacity: 1 }, { opacity: 1, offset: .85 }, { opacity: 0 }]
+        : [{ opacity: 0, transform: 'translate(-100%,6px) scale(.8)' }, { opacity: 1, transform: 'translate(-100%,0) scale(1)', offset: .18 }, { opacity: 1, transform: 'translate(-100%,0) scale(1)', offset: .7 }, { opacity: 0, transform: 'translate(-100%,-22px) scale(.92)' }];
+      box.style.transform = 'translate(-100%,0)';
+      const a = A(box, kf, { duration: 1500, easing: 'ease-out', fill: 'forwards' });
+      const rmv = () => box.remove(); if (a) a.finished.then(rmv, rmv); else later(rmv, 1500);
+    }
+    // 封色（seal）：提示框角上一個小章。eSealNext 有、eSeal 還沒＝灰「下一手封：冷門」（發動那手）；eSeal＝生效那手「封：冷門」；到期／沒有＝收起
+    function renderSeal(v) {
+      const U = asxUI(), x = v && !v.over ? (v.eSeal || v.eSealNext || null) : null;
+      let st = els.hint.querySelector('.sealst');
+      if (!x || !ZH[x]) { if (st) st.hidden = true; els.hint.classList.remove('sealed'); return; }
+      if (!st) { st = document.createElement('span'); st.className = 'sealst'; st.setAttribute('role', 'status'); els.hint.appendChild(st); }
+      const on = !!v.eSeal;
+      st.className = 'sealst ' + x + (on ? ' on' : ' next'); st.textContent = fillT(on ? (U.seal || '{x}') : (U.sealNext || U.seal || '{x}'), { x: ZH[x] }); st.hidden = false;
+      els.hint.classList.add('sealed');
+    }
+    function sealFx() {
+      const st = els.hint.querySelector('.sealst:not([hidden])'); if (!st || rm()) return;
+      A(st, [{ transform: 'rotate(-5deg) scale(1.9)', opacity: 0 }, { transform: 'rotate(-5deg) scale(.92)', opacity: 1, offset: .6 }, { transform: 'rotate(-5deg) scale(1)', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      log('apex:seal');
     }
     // 第 I 波 I-2 耐聽（view.hand 每張有 worn／ear 才畫；SPEC-I §3.6 手牌只兩種記號）：聽膩＝封面淡灰斜紋＋左上紅字「−n」（主打軸那顆屬性鈕旁也寫）；
     //   再一次就膩（ear 1、還沒到最多層）＝左上一顆黃點。沒膩、還早的不畫（第一輪看不到任何新東西）
@@ -1751,6 +1804,9 @@
       if (lpHas() && !els.lp.hidden) hint('tip_lastplay', ['lastplay']);   // 一次性：上一手兩張留在上面、點得開（教學中不出，由 tutorial.js queueTip 擋）
       const hk = v.hint && !v.over ? v.hint.kind : null;                       // 11-17 提示分級：第一次半指／不露
       if (hk === 'half') hint('tip_half', ['e-hint']); else if (hk === 'none') hint('tip_none', ['e-hint']);
+      // v6 第 3 段輔助牌：第一次帶拿牌型／封色型王牌開打＝老闆一次性小提示（越早發動越划算／下一手他就出不了）
+      const X = v.apex && !v.over && !v.apex.used ? v.apex : null;
+      if (X && asxUI().cut) { if (X.op === 'deckCut') hint('tip_assistCut', ['hand-ace']); else if (X.op === 'seal') hint('tip_assistSeal', ['hand-ace']); }
       emit('handStart', v);
     }
     // 六手打完／他牌出完的副標（FIXLIST 3：比聲望條剩幾成）。% 用引擎 over 事件的 pct（＝E.pctPair：整數一樣但勝負不同時改一位小數），

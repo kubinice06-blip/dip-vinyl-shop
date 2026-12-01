@@ -9,6 +9,7 @@
  *     apex 開著時，頂點卡（試做名單裡的）三軸改成灰字＋「王牌不比星。」，下面多一塊「王牌能力」：能力名・時機＋說明（他丟的那張不出：客人的王牌照舊 7 星）
  *     第 I 波 I-1「翻面」（content.encore 開著）：「王牌能力」那塊多一行「王牌翻面：看穿他一次，再發動一次。」；
  *       沒開 apex 時三張 7 星王牌也多這一行（「王牌翻面：丟出之後看穿他一次，王牌回到手上（5 星）。」；這一趟 ?fac=1 的異端＝連剋）。他丟的那張不出
+ *     v6 第 3 段（輔助牌出貨：ui.js 不加網址也設 apex）：config({grow}) 有設＝「王牌能力」那塊照養成等級算能力，多一行「王牌 Lv1　立功 3／10，下一級：學會翻面」＋小字怎麼立功
  * }
  *
  * 版面（由上到下，置中、最寬 360）：唱片資訊 → 封面 200px → 藝人 → 專輯 → 年份 → 王牌徽章 → 三軸色格（這一手的那軸標籤金色）
@@ -27,7 +28,7 @@
   var ACE_ZH = { hall: '殿堂', pearl: '流亡', heresy: '異端' };
   // worker 只對正式站、Pages 預覽與 localhost:5179 開 CORS；其他來源（例如本機 8765）不打，主控台不噴錯（B07）
   var DESC_OK = (function () { try { var h = location.hostname; return /(^|\.)dipvinyl\.tw$/.test(h) || /\.pages\.dev$/.test(h) || location.port === '5179'; } catch (_) { return false; } })();
-  var CFG = { onSoundUnlock: null, cardOf: null, apex: false, run: null };   // apex：頂點卡純輔助卡試做（?apex=1；ui.js 設）；run：() → 這一趟（第 D 波棒二 ?fac=1&apex=1 換一格；ui.js 設）
+  var CFG = { onSoundUnlock: null, cardOf: null, apex: false, run: null, grow: null };   // grow：(id) → {lv, label, line, how}｜null（v6 第 3 段王牌養成；ui.js 出貨模式設）   // apex：頂點卡純輔助卡試做（?apex=1；ui.js 設）；run：() → 這一趟（第 D 波棒二 ?fac=1&apex=1 換一格；ui.js 設）
   var S = { mask: null, card: null, resolve: null, offMusic: null, offSound: null, prev: null, started: false, keyH: null, lastFocus: null, cbs: { open: [], close: [] } };
 
   function FX() { return W.DipLabFx || null; }
@@ -90,7 +91,8 @@
     try {
       var run = CFG.run ? CFG.run() : null;          // 第 D 波棒二（?fac=1&apex=1）：帶派別的 run＝換一格之後的能力（engine.apexAbilityOf；沒有 run.fac＝跟 abilityOf 一樣）
       if (run && run.fac && E && E.apexAbilityOf && C && C.apexTrial) return E.apexAbilityOf(C, o.id, run);
-      return E && E.abilityOf && C && C.apexTrial ? E.abilityOf(C, o.id) : null;
+      var G = CFG.grow ? CFG.grow(o.id) : null;        // v6 第 3 段王牌養成：照等級（Lv2 起有翻面）
+      return E && E.abilityOf && C && C.apexTrial ? E.abilityOf(C, o.id, G && G.lv > 1 ? G.lv : undefined) : null;
     } catch (_) { return null; }
   }
   // 第 I 波翻面：「王牌翻面：{條件}，{加成}。」一行（engine encoreLine 的「翻面：」換成 infoTitle「王牌翻面：」）。enc＝{when, give}；ace＝7 星王牌那句
@@ -110,10 +112,18 @@
     var run = null; try { run = CFG.run ? CFG.run() : null; } catch (_) {}
     try { return encHTML(E.aceEncoreOf(C, o.ace, !!(run && run.fac)), true); } catch (_) { return ''; }
   }
+  // v6 第 3 段王牌養成：「王牌 Lv1　立功 3／10，下一級：學會翻面」＋小字「有發動、打贏一場＝立功一次。」（ui.js CFG.grow 給字；沒設＝不出）
+  function growHTML(id) {
+    var G = null; try { G = CFG.grow && id ? CFG.grow(id) : null; } catch (_) { G = null; }
+    if (!G) return '';
+    return '<div class="lv" data-tut="info-lv"><b>' + esc(G.label || '') + '</b>' + esc(G.line || '') + '</div>' + (G.how ? '<div class="how">' + esc(G.how) + '</div>' : '');
+  }
   function apexHTML(A) {
     var U = (W.DipLabContent.apexTrial || {}).ui || {}, tm = (U.timing || {})[A.timing] || '';
+    var X = W.DipLabContent.assist;   // v6 第 3 段：封幾手的（seal params.n）寫「下一手」不寫「整場」
+    if (A.op === 'seal' && A.params && A.params.n > 0 && X && X.on === true && X.ui && X.ui.tmNext) tm = X.ui.tmNext;
     return '<div class="apx" data-ab="' + esc(A.id) + '"><div class="k">' + esc(U.infoTitle || '') + '</div><div class="nm"><b>' + esc(A.name) + '</b>' + (tm ? '<span class="tm">' + esc(tm) + '</span>' : '') + '</div>' +
-      '<div class="tx">' + esc(A.text) + '</div>' + encHTML(A.encore) +
+      '<div class="tx">' + esc(A.text) + '</div>' + encHTML(A.encore) + growHTML(A.card) +
       (A.swapped && W.DipLabContent.factions && W.DipLabContent.factions.ui ? '<div class="sw">' + esc(W.DipLabContent.factions.ui.swapped || '') + '</div>' : '') + '</div>';   // 第 D 波棒二：換過能力
   }
   // ---- 簡介（ui.js 舊 fetchDesc 搬過來；兩邊共用這一份）

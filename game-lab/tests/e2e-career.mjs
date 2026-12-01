@@ -158,7 +158,7 @@ async function seedCareer(page, o) {
       if (o.run.idx != null) { r.idx = o.run.idx; r.pos = (r.round - 1) * 5 + o.run.idx + 1; }
       Object.assign(r, o.run.set || {});
     }
-    const s = { v: 8, seen: { night: true, unlockHint: true, aceSwap: true }, learned: {}, settings: { fastAnim: false, sound: false, autoNext: true }, player: null, run: r, runs: o.runs || [],
+    const s = { v: 8, seen: { night: true, apexPick: true, unlockHint: true, aceSwap: true }, learned: {}, settings: { fastAnim: false, sound: false, autoNext: true }, player: null, run: r, runs: o.runs || [],
       best: o.best || { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: o.lastAce || ace, lastBargain: null };
     if (career) s.career = career;
     if (o.lexpBank) s.lexpBank = o.lexpBank;

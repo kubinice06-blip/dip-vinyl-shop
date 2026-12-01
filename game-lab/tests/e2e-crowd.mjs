@@ -825,7 +825,7 @@ async function lc17(browser, w, h, size) {
         const r = E.newRun(Cn, { seedKey: '20261106', runNo: 1, ace: 'pearl', prologue: false, relics: [] }); r.tut = false; const ch = E.bargainPolicy(r, Cn); if (ch) E.choose(r, Cn, ch); r.idx = 2; r.pos = 3;
         const runs = [{ seedKey: '20261104', runNo: 1, ace: 'hall', result: 'dead', reached: 25, bestStreak: 9, taken: 3, wins: 24, level: 6, checkpoints: [10, 20], lexp: { base: 447, gig: 200, home: 30 } },
           { seedKey: '20261105', runNo: 1, ace: 'pearl', result: 'dead', reached: 26, bestStreak: 9, taken: 3, wins: 25, level: 6, checkpoints: [10, 20], lexp: { base: 453, gig: 100, packet: 15 } }];
-        const s = { v: 8, seen: { night: true, unlockHint: true, aceSwap: true, crowdIntro: true, expertIntro: true }, learned: {}, settings: { fastAnim: false, sound: false, autoNext: true }, player: null, run: r, runs,
+        const s = { v: 8, seen: { night: true, apexPick: true, unlockHint: true, aceSwap: true, crowdIntro: true, expertIntro: true }, learned: {}, settings: { fastAnim: false, sound: false, autoNext: true }, player: null, run: r, runs,
           best: { far: 26, checkpoints: [10, 20], bestStreak: 9 }, shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: 'pearl', lastBargain: null, lexpBank: { base: 900, gig: 300, home: 30, promo: 0, packet: 15, demo: 0, runs: 2 } };
         s.shelf[Cn.aces.pearl] = { at: 'e2e#1', seen: true, own: true, src: 'start' };
         (Cn.gifts.pearl || []).forEach(id => { s.shelf[id] = { at: 'e2e#1', seen: true, own: true, src: 'gift' }; });

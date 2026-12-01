@@ -32,6 +32,9 @@ const ONLY = (process.env.UNLOCK_ONLY || '').split(',').filter(Boolean).map(Numb
 const want = n => !ONLY.length || ONLY.includes(n);
 const SHOTS = process.env.UNLOCK_SHOTS || '';
 const QA = (extra = '') => Q('&fast=1&apex=1' + extra);
+// v6 第 3 段（content C.assist.on：不加網址＝王牌是輔助牌出貨）：「旗標關」（1–3：7 星王牌三選一、藏家帶 C.aces 那張）＝釘 ?apex=0；
+//   出貨的挑王牌（每派兩張都擁有、異端預設 Rallizes）在 e2e-apex #12 驗
+const Q0 = () => Q('&fast=1&apex=0');
 const C = (page, f, a) => page.evaluate(f, a);
 const RALLIZES = "les rallizes dénudés|'77 live", SCUM = "napalm death|scum";
 
@@ -95,9 +98,9 @@ async function runSize(browser, w, h) {
   if (want(1)) {
     const { ctx, page } = await newPage(browser, w, h); await watchToastsEarly(page);
     try {
-      await openTitle(page, Q());
+      await openTitle(page, Q0());
       await seedRun(page, { ace: 'pearl', idx: 0 });              // v5 存檔（解鎖制以前）：上次挑流亡
-      await openTitle(page, Q());
+      await openTitle(page, Q0());
       await sleep(300);
       const x = await TX(page);
       const t1 = await C(page, () => window.__toasts.slice());
@@ -105,7 +108,7 @@ async function runSize(browser, w, h) {
       const u0 = await unl(page);
       // 再整理一次：不再補、不再提示
       await page.evaluate(() => { window.__toasts.length = 0; });
-      await openTitle(page, Q());
+      await openTitle(page, Q0());
       const t2 = await C(page, () => window.__toasts.slice());
       await watchSay(page);
       await jsClick(page, '[data-a=cont]');
@@ -144,9 +147,9 @@ async function runSize(browser, w, h) {
   if (want(2)) {
     const { ctx, page } = await newPage(browser, w, h, { dpr });
     try {
-      await openTitle(page, Q());
+      await openTitle(page, Q0());
       await seedRun(page, { ace: 'hall', idx: 0, ownAces: ['pearl'] });
-      await openTitle(page, Q());
+      await openTitle(page, Q0());
       await watchSay(page);
       await jsClick(page, '[data-a=cont]');
       await waitScreen(page, 'night'); await sleep(1500);
@@ -175,9 +178,9 @@ async function runSize(browser, w, h) {
   if (want(3)) {
     const { ctx, page } = await newPage(browser, w, h, { dpr }); await watchToastsEarly(page);
     try {
-      await openTitle(page, Q());
+      await openTitle(page, Q0());
       await seedRun(page, { ace: 'pearl', idx: 4 });               // 第 5 位＝傳說藏家；只有流亡
-      await openTitle(page, Q());
+      await openTitle(page, Q0());
       await jsClick(page, '[data-a=cont]');
       await waitScreen(page, 'night'); await sleep(800);
       const x = await TX(page);
@@ -201,7 +204,8 @@ async function runSize(browser, w, h) {
       const night = await rewardToNight(page);
       await page.evaluate(() => { window.__lab.jump(10); window.__lab.run.retryLeft = 0; });
       await waitScreen(page, 'night'); await sleep(300);
-      const r2 = await C(page, () => ({ pos: window.__lab.run.pos, bossCard: window.__lab.run.bossCard, heresy: window.DipLabContent.aces.heresy }));
+      // v6 第 3 段：content C.assist 開著時，engine bossCardFor 帶「那派出貨名單第 1 張」（異端＝Rallizes；跟網址 ?apex 無關，解鎖照樣算那派）
+      const r2 = await C(page, () => { const E = window.DipLabEngine, Cn = window.DipLabContent, A = Cn.assist && Cn.assist.on === true && Cn.assist.list ? Cn.assist.list.heresy[0] : null; return { pos: window.__lab.run.pos, bossCard: window.__lab.run.bossCard, heresy: A || Cn.aces.heresy }; });
       await C(page, () => window.__lab.openPage('shelf')); await sleep(500);
       const line = await C(page, () => (document.querySelector('.lb-page .lb-unl') || {}).textContent || '');
       const unlockTxt = fill(x.unlocked, tv('hall', x)) + x.unlockedSub;
@@ -219,7 +223,7 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h, { dpr });
     try {
       await openTitle(page, QA());
-      await seedRun(page, { ace: 'heresy', idx: 0, ownAces: ['hall'], ownIds: [RALLIZES, SCUM] });
+      await seedRun(page, { ace: 'heresy', idx: 0, ownAces: ['hall'], ownIds: [RALLIZES, SCUM], seen: { apexPick: false } });   // e2e-lib 預設 apexPick 看過了：這裡要它自動跳
       await openTitle(page, QA());
       await watchSay(page);
       await jsClick(page, '[data-a=cont]');
@@ -270,7 +274,7 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h);
     try {
       await openTitle(page, QA());
-      await seedRun(page, { ace: 'hall', idx: 0 });                              // 這份存檔第一次開旗標（seen.apexPick 沒記）：原本會自動跳面板
+      await seedRun(page, { ace: 'hall', idx: 0, seen: { apexPick: false } });   // 這份存檔第一次開旗標（seen.apexPick 沒記）：原本會自動跳面板
       await openTitle(page, QA());
       await watchSay(page);
       await jsClick(page, '[data-a=cont]');

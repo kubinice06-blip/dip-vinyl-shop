@@ -28,6 +28,10 @@ const SEED = process.env.LAB_SEED || '20261106';
 const [W, H] = (process.env.LAB_SIZE || '390x664').split('x').map(Number);
 const TIERS = ['hall', 'pearl', 'heresy'];
 const TONIGHT_TIER = TIERS[E.fnv1a32(SEED + '#tonight') % 3];
+// v6 第 3 段開局 5 張（C.assist.gift5）：序章那趟老闆送 5 張＝O12／O14 的張數句顯示時換成 C.assist.ui（ui.js giftBoot）、包包條 1＋5＋3＝9 格、打完撿 Eminem＝包包 9 張。關掉＝照舊 4 張
+const AS = C.assist && C.assist.on === true && C.assist.gift5 ? C.assist : null;
+const NGIFT = E.giftsOf ? E.giftsOf(C, 'hall').length : 4, STRIP_N = 1 + NGIFT + 3;
+const scriptText = b => !AS || NGIFT !== 5 ? b.text : b.id === 'O12' && AS.ui.giftSay ? AS.ui.giftSay : b.id === 'O14' && AS.ui.bagSay ? AS.ui.bagSay : b.text;
 const TONIGHT = C.aces[TONIGHT_TIER];
 const SP = L.spots;
 const ONLY = (process.env.LAB_RUNS || 'C,A,B,K').split(',');   // K＝活店開著（?crowd=1）再跑一次序章（P11，SPEC-H §2.4）
@@ -182,7 +186,7 @@ const errorsOf = page => page._errors.filter(e => !/Failed to load resource/.tes
 function expectedTexts(guess) {
   const flags = { guessRight: guess === 'right', guessWrong: guess !== 'right' };
   return C.script.prologue.concat(C.script.epilogueWin).flatMap(b => b.id === 'E4' ? [b].concat(C.script.drop) : [b])
-    .filter(b => !b.if || flags[b.if]).map(b => ({ id: b.id, text: typeof b.text === 'object' ? b.text[TONIGHT_TIER] : b.text }));
+    .filter(b => !b.if || flags[b.if]).map(b => ({ id: b.id, text: typeof b.text === 'object' ? b.text[TONIGHT_TIER] : scriptText(b) }));
 }
 
 // ---------------------------------------------------------------------------------------------- 一輪 A／B
@@ -216,11 +220,11 @@ async function fullRun(browser, mode) {
   if (fly0) check('P2 ' + label + ' 起飛位置', dist(fly0.o, SP.counter) <= 4 && dist(fly0.p, SP.pay) <= 4, '老闆離 counter ' + dist(fly0.o, SP.counter).toFixed(1) + '、你離 pay ' + dist(fly0.p, SP.pay).toFixed(1));
   else check('P2 ' + label + ' 起飛位置', tap, tap ? '一直點：封面飛的那一下就被點到終點（取樣沒抓到飛行中，改看 ▼）' : '完全不點卻沒看到任何 .lb-fly');
   const o14 = S.filter(s => s.beat === 'O14');
-  const badNext = o14.filter(s => s.nx && s.strip < 8);
-  check('P2 ' + label + ' ▼', o14.length && !badNext.length, 'O14 的 ▼ 只在 8 格都落位後才亮（違反 ' + badNext.length + '）');
+  const badNext = o14.filter(s => s.nx && s.strip < STRIP_N);
+  check('P2 ' + label + ' ▼', o14.length && !badNext.length, 'O14 的 ▼ 只在 ' + STRIP_N + ' 格都落位後才亮（違反 ' + badNext.length + '）');
   if (!tap) {
     let jump = 0; for (let i = 1; i < o14.length; i++) jump = Math.max(jump, o14[i].strip - o14[i - 1].strip);
-    check('P2 ' + label + ' 一張一張', jump <= 2, '包包條每次取樣最多多 ' + jump + ' 格（不會一次亮 8 格）');
+    check('P2 ' + label + ' 一張一張', jump <= 2, '包包條每次取樣最多多 ' + jump + ' 格（不會一次亮 ' + STRIP_N + ' 格）');
   }
   // P3：O17 開始到 O21 選單出現，p、f 都不在 duelP／duelE 40 格內
   const t17 = ev('O17', 'start').t, t21 = (S.find(s => s.menu > 0) || {}).t;
@@ -288,7 +292,7 @@ async function fullRun(browser, mode) {
   check('P11 ' + label, pro.length && pro.every(s => !s.w) && night.length && night.every(s => !s.w), '序章與收尾 w1–w3 藏著（' + pro.filter(s => s.w).length + ' 個取樣露出來）、第一趟第 1 位來客畫面也沒有（' + night.filter(s => s.w).length + '）');
   // 今晚來客：第一位客人已經在店裡、從門邊直接走到對戰台（duelE）等你（第 A 波 1；不剪影、firstGuestInside 用掉）、包包 8 張
   const last = night[night.length - 1];
-  check(label + ' 今晚來客', data.run && !data.run.inside && last.f && !last.f.h && dist(last.f, SP.duelE) <= 1 && data.run.bag === 8, '第一位在對戰台 duelE（離 ' + (last.f ? dist(last.f, SP.duelE).toFixed(1) : '—') + ' 格）、包包 ' + (data.run && data.run.bag) + ' 張');
+  check(label + ' 今晚來客', data.run && !data.run.inside && last.f && !last.f.h && dist(last.f, SP.duelE) <= 1 && data.run.bag === NGIFT + 4, '第一位在對戰台 duelE（離 ' + (last.f ? dist(last.f, SP.duelE).toFixed(1) : '—') + ' 格）、包包 ' + (data.run && data.run.bag) + ' 張');
   // P13：劇本逐字（讀 .lb-dq .tx 打完的字；順序＝依 C.script 展開）
   const want = expectedTexts(opt.guess);
   const shown = [];
@@ -368,7 +372,7 @@ async function tapRun(browser) {
   await skip();
   s = await waitFor(x => x.beat === 'O12' && x.choice, 6000);
   const fin = await page.evaluate(() => ({ tl: window.__lab.timeline().filter(x => x.beat === 'O11' && x.ev === 'step'), log: window.__log.filter(x => x.beat === 'O11' || x.beat === 'O12').map(x => [x.m, x.a]), o: window.__lab.stage.pos('o'), hold: window.__hold.o, txt: document.querySelector('.lb-dq .tx').textContent }));
-  check('P5 ⏩ 停在 O12', s && fin.txt === C.script.prologue.find(b => b.id === 'O12').text, '⏩ 停在下一個有 ui 的句子（O12），字完整顯示');
+  check('P5 ⏩ 停在 O12', s && fin.txt === scriptText(C.script.prologue.find(b => b.id === 'O12')), '⏩ 停在下一個有 ui 的句子（O12），字完整顯示');
   const steps = fin.tl.map(x => x.step + '/' + x.how);
   check('P5 ⏩ 每一步都收尾', steps.join(' ') === 'walk o dig1/tap pose o dig 1000ms/ff walk o dig2/ff pose o dig 1000ms/ff hold o/done',
     'O11 每一步的終點都記在時間軸：' + steps.join('、'));
@@ -410,6 +414,8 @@ async function crowdRun(browser) {
     }
     return 20;
   };
+  // v6 第 3 段（content C.assist.on：王牌＝輔助牌出貨）：序章打完、第 1 位開打前老闆說一句、跳挑王牌面板（新玩家每派兩張都有）＝照真玩家按「就帶這張」收掉再往下
+  if (AS) { const up = await page.waitForSelector('.lb-sheet.apxpick [data-a=ok]', { timeout: 5000 }).then(() => true, () => false); if (up) { await sleep(600); await page.evaluate(() => document.querySelector('.lb-sheet.apxpick [data-a=ok]').click()); await sleep(1500); } }
   await softOff();
   await page.evaluate(() => { const b = document.querySelector('[data-a=go]'); if (b) b.click(); });
   await page.waitForFunction(() => window.__lab.screen() === 'duel' && window.__lab.rawDuel() && !window.__lab.going(), null, { timeout: 20000 }).catch(() => {});

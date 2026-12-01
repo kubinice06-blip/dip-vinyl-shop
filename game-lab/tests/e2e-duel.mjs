@@ -45,6 +45,9 @@ import fs from 'fs';
 import { launch, newPage, SIZES, record, results, sleep, hitPoint, longPress } from './e2e-lib.mjs';
 
 // 跑哪一頁（C 整合後）：LAB_DUEL_PAGE＝index（預設；index.html 的真對決畫面，?debug=1 的 __lab.duelLab 開場）｜harness（dev/duel-harness.html）
+// v6 第 3 段（content C.assist.on：不加網址＝王牌是輔助牌）：這支驗的是 7 星王牌那套（1f 打開王牌、王牌屬性鈕「王牌 硬 7」、9 王牌被剋…）＝index 版一律釘 ?apex=0。
+//   LAB_DUEL_APEX＝''（空字串）不釘＝照出貨預設跑（王牌格換成輔助牌：1f／9 會照 7 星的期待失敗，只當參考）。輔助牌的盤面在 e2e-apex #3–#5、#12–#14 驗
+const DUEL_APEX = process.env.LAB_DUEL_APEX != null ? process.env.LAB_DUEL_APEX : '&apex=0';
 const PAGE = process.env.LAB_DUEL_PAGE || (process.env.LAB_DUEL_URL && /duel-harness/.test(process.env.LAB_DUEL_URL) ? 'harness' : 'index');
 const INDEX = PAGE === 'index';
 const BASE = (process.env.LAB_BASE || (INDEX ? 'http://localhost:8765' : 'http://localhost:8781')).replace(/\/+$/, '');
@@ -195,7 +198,7 @@ async function boot(page, extra = '', seed = 7) {
   if (INDEX) {
     const num = k => { const m = new RegExp('[&?]' + k + '=(\\d+)').exec(extra); return m ? +m[1] : null; };
     const rest = extra.replace(/&(hp|ehp)=\d+/g, '');
-    await page.goto(`${HARNESS}?debug=1&seed=${seed}${rest}`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${HARNESS}?debug=1&seed=${seed}${rest}${DUEL_APEX}`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('[data-a=push],[data-a=cont]', { state: 'visible', timeout: 10000 });
     await page.waitForFunction(() => !document.body.classList.contains('stage-wait') && window.__lab && window.__lab.stage && window.__lab.duelLab, null, { timeout: 10000 });
     await page.evaluate(indexShim, { enemy: ENEMY, seed, hp: num('hp'), ehp: num('ehp') });

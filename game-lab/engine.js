@@ -118,6 +118,26 @@
 //            finishFight：duel.apexMode 時打贏回 content.apexTrial.winHeal（沒給＝C.trial.heal）。藏家、客人帶的王牌照舊 7 星、沒有能力
 //            策略：policies 在 duel.apexMode 且 canApex 時自己決定發動（會讀的＝期望增益 ≥ APEX_TAU[第 n 手]；整場型第 1 手就發動；回聲望＝聲望 ≤ 上限 − N；
 //              看穿＝用「知道真假」的資訊價值；新手、只出最大星、兩步公式、跟提示同色＝第 1 手就發動；亂出＝每手 1/6；先知＝有好處就發動）
+// Assist     v6 第 3 段「王牌＝輔助牌」出貨（店主 11-28 第 2 條、12-01；規格與量測 scratchpad v6/s3/design.md、engine.md）。content.assist.on 不是 true＝這一段一行都不走（跟 a605b245b 逐字；sim 驗）。
+//            assistCfg(content) -> content.assist | null。開著時：startFight／encStart 沒給 o.apex＝輔助牌（上面 Apex 那套，序章照舊 7 星）；給 {apex:false}＝現行 7 星（網址 ?apex=0）
+//            名單：apexList(content, tier)＝assist.list[tier]（每派 2 張，第 1 張＝這派預設；assist.trial true＝C.apexTrial 15 張試做），assist.abil 蓋過 C.apexTrial 那張的能力；
+//              apexAceId 沒挑過＝名單第 1 張（異端＝Rallizes，不是 C.aces 的 Filth）；ownedApex＝解鎖的派、名單那兩張都擁有（不用收）；bossCardFor 解鎖那派帶名單第 1 張、三派都開不帶試做卡
+//            不翻面：assist.encore false＝輔助牌沒有翻面（養成 Lv2 起才有）。打贏回：assist.winHeal {normal, elite, boss}（null＝照 C.trial）
+//            開局 5 張：giftsOf(content, tier)＝content.gifts[tier]＋assist.gift5[tier]；newRun／isGift／applySell／switchAce 都照它；序章那趟劇本外的那張排牌堆最後（教學六手不變）
+//            debuff 原語（APEX_OPS 的 debuff:true；DEBUFF_OPS）：不取 duel.rng（亂數流不分支）
+//              deckCut {n, ace?, hand?}（這手）：他還沒出的牌（牌堆＋暗手，扣掉這手要出的那張）拿掉最大星最高的 n 張（並列：牌堆先、總星高、id）；ace＝他的 7 星王牌也算。
+//                牌出完照舊＝這場結束、比聲望（by 'pile'）。事件 {t:'apex', cut:[ids]}；view.eCutIds（累計）
+//              seal {n?}（整場型；下一手起 n 手，沒給＝整場）：他剩下的牌三色星數加總最高那色出不了（計畫跳過；唬人／讀你落在那色改另一色；招牌那手最強軸是那色＝不走招牌）。
+//                view.eSeal（生效那手）、eSealNext（還沒到期）、eSealTo；事件 seal
+//              plainHint（整場型）：下一手起提示一律明指（view.ePlain）· eHandCap {n}（整場型）：下一手起他的暗手只補到 n 張（view.eHandCap）——量過不出貨，留給之後的配件／天賦
+//              結果句 content.assist.notes（deckCut {d}、seal {x}／sealN {n}、deckCut0＝沒牌可拿）；策略：每種策略都第 1 手發動（亂出照舊 1/6）、guestDist 認封色、estStars 扣拿掉的
+//            王牌養成（存檔層）：assist.grow {need:[Lv2, Lv3], max, cards:{卡 id:[Lv2 格, Lv3 格]}}（格＝{encore?, encN?, op?, params?, text?}）
+//              立功＝這張王牌在主線對決有發動、這場打贏：finishFight 多回 aceXp 1|0（輔助牌模式、不是序章；切磋不回）。畫面記進 save.aceXp {卡 id: 次數}
+//              aceLvOf(content, xp) -> 1..max · growAt(content, id, lv) · abilityOf(content, id, lv)（Lv2 起照格蓋；encN＝翻面加成的數字，進 duel.encNum）
+//              aceGrowView(content, id, xp) -> {lv, xp, next, left, max, nextText, nextKind 'encore'|'encN'|'num'|null, nextN, ability, nextAbility}（畫面角標、挑王牌面板、唱片資訊）
+//              fixAceXp(content, xp) · aceLvsOf(content, xp) -> {id: lv≥2}（newRun o.aceLvs → run.aceLvs）· aceGain(content, xp, id, n) -> {xp, before, after, lv0, lv, up, ability}（不改傳進來的表）
+//              setAceLv(run, content, id, lv)：立功當下升級，這一趟下一場起生效。view.apex.lv（Lv2 起才有）
+//            舊存檔：進行中的一趟照舊（4 張送的不補；run.aceId 不在名單＝回預設；打到一半的那場照開打時的模式）；沒有 save.aceXp＝每張 Lv1
 // Unlock     流派與頂點卡靠遊戲解鎖（店主 11-16；scratchpad v5/unlock 的 BRIEF.md、CONTRACT.md）。引擎不碰存檔：「擁有」由畫面傳進來（owned＝ownedFn 那三種形狀）
 //            TIER_BEATS {pearl:'hall', hall:'heresy', heresy:'pearl'}（流亡剋殿堂、殿堂剋異端、異端剋流亡＝冷剋經、經剋硬、硬剋冷）· unlockChain(start) -> [初始, 它剋的, 再下一派]
 //            apexCards(content, tier?)（頂點卡：三派預設＋試做名單，照 TIERS、名單順序）· tierOfApex(content, id)
@@ -453,29 +473,101 @@
     bounce:      { params: { lose: 'bool' }, timing: ['hand', 'duel'] },
     shield:      { params: { n: [1, 3] }, timing: ['hand', 'duel'], small: true, duelMax: { n: 1 }, smallMax: { n: 1 } },
     halfIn:      { params: {}, timing: ['hand'] },
+    // v6 第 3 段（店主 12-01「輔助牌可以讓對手牌組少一張牌或兩張牌…一些 debuff」）：只有 content.assist 開著時的出貨卡用（C.assist.abil 蓋過 C.apexTrial 那張的能力）
+    deckCut:     { params: { n: [1, 3], ace: 'bool', hand: 'bool' }, timing: ['hand'], now: true, debuff: true },   // hand＝先從他的暗手拿（下一手就少一張好牌）   // 發動當下：他還沒出的牌（牌堆＋暗手，扣掉這手要出的那張）拿掉星最高的 n 張；牌出完＝比聲望（pile）
+    seal:        { params: { n: [1, 6] }, timing: ['duel'], debuff: true },                 // n＝封幾手（沒給＝整場）                        // 下一手起整場：他剩下的牌裡總星最高那色出不了（照實、唬人、讀你都不出那色）
+    plainHint:   { params: {}, timing: ['duel'], debuff: true },                        // 下一手起整場：他的提示都明指（不半指、不露）
+    eHandCap:    { params: { n: [1, 2] }, timing: ['duel'], debuff: true },             // 下一手起整場：他的暗手只補到 n 張（少一張可挑）
   };
+  const DEBUFF_OPS = Object.keys(APEX_OPS).filter(k => APEX_OPS[k].debuff);
   const APEX_TIMINGS = ['hand', 'duel', 'hold'];
   const apexCfg = content => (content && content.apexTrial && typeof content.apexTrial === 'object') ? content.apexTrial : null;
-  // 這一派可以挑的頂點卡（content.apexTrial[tier]；第 1 張＝content.aces[tier]）
-  function apexList(content, tier) { const A = apexCfg(content); return A && TIERS.includes(tier) && Array.isArray(A[tier]) ? A[tier] : []; }
+  // v6 第 3 段「王牌＝輔助牌出貨」（content.assist；on 不是 true＝這一段一行都不走、跟 HEAD a605b245b 逐字相同）：
+  //   on：正式遊戲預設就是輔助牌（fightSetup：o.apex 沒給＝開；給 false＝現行 7 星，網址 ?apex=0）；list：出貨的頂點卡（每派第 1 張＝C.aces）；
+  //   trial：畫面 ?apex=1 時設 true＝名單照 C.apexTrial 全部 15 張（試做）；abil：{卡 id: 蓋過 C.apexTrial 那張的欄位}（debuff 新能力）；
+  //   grow：王牌養成（存檔層，見 aceLvOf）；gift5：開局第 5 張送的（giftsOf）；winHeal：輔助牌模式打贏回幾（null＝照 C.trial 的 healNormal／heal）
+  const assistCfg = content => (content && content.assist && typeof content.assist === 'object' && content.assist.on === true) ? content.assist : null;
+  // 這一派可以挑的頂點卡（content.apexTrial[tier]；第 1 張＝content.aces[tier]）；assist 開著＝出貨名單（trial＝全部）＋abil 蓋過
+  function apexList(content, tier) {
+    const A = apexCfg(content), L = A && TIERS.includes(tier) && Array.isArray(A[tier]) ? A[tier] : [];
+    const S = assistCfg(content); if (!S || !L.length) return L;
+    const ab = S.abil || {}, ship = !S.trial && S.list && Array.isArray(S.list[tier]) ? S.list[tier] : null;
+    return (ship ? ship.map(id => L.find(e => e && e.card === id)).filter(Boolean) : L).map(e => e && ab[e.card] ? Object.assign({}, e, ab[e.card]) : e);
+  }
   function apexEntry(content, cardId) {
     for (const t of TIERS) { const x = apexList(content, t).find(e => e && e.card === cardId); if (x) return Object.assign({ tier: t }, x); }
     return null;
   }
   // 旗標下 run 帶的那張：run.aceId 在這一派名單裡、卡存在、tier 對 → 它；否則（舊存檔、沒挑過、換了派）＝content.aces[run.ace]
   function apexAceId(run, content) {
-    const t = run && TIERS.includes(run.ace) ? run.ace : 'hall', def = (content.aces || {})[t] || null;
+    const t = run && TIERS.includes(run.ace) ? run.ace : 'hall', S = assistCfg(content);
+    const def = (S && !S.trial && S.list && Array.isArray(S.list[t]) && cardOf(content, S.list[t][0]) ? S.list[t][0] : null) || (content.aces || {})[t] || null;   // v6 第 3 段：出貨名單第 1 張＝這派預設（可以不是 C.aces）
     const id = run && run.aceId, c = id ? cardOf(content, id) : null;
     return id && c && c.tier === t && apexList(content, t).some(e => e && e.card === id) ? id : def;
   }
   // 那張的能力（複本；對決狀態裡存這份，存檔讀檔不用再查 content）
-  function abilityOf(content, cardId) {
+  function abilityOf(content, cardId, lv) {
     const e = apexEntry(content, cardId);
     if (!e) return null;
     const out = { id: e.id, card: e.card, tier: e.tier, name: e.name, text: e.text, timing: e.timing, op: e.op, params: clone(e.params || {}), hold: e.hold ? clone(e.hold) : null };
-    const enc = encoreOf(content, e, e.tier);                           // 第 I 波安可（content.encore 開著才有；自己寫的 encore 優先、沒寫照家族）
-    if (enc) out.encore = enc;
+    const g = growAt(content, cardId, lv);                              // v6 第 3 段王牌養成：Lv2／Lv3 那一格蓋過 op／params／text（沒有＝Lv1 逐字）
+    if (g) { if (g.op) out.op = g.op; if (g.params) out.params = clone(g.params); if (g.text) out.text = g.text; out.lv = g.lv; }
+    const S = assistCfg(content);   // v6 第 3 段：assist.encore false＝輔助牌不翻面（少一層規則；會讀的少一點）；只管出貨名單（?apex=1 試做 trial 照舊有翻面）
+    const enc = S && !S.trial && S.encore === false && !(g && g.encore) ? null : encoreOf(content, Object.assign({}, e, g && g.op ? { op: g.op, params: g.params } : {}), e.tier);   // 養成那一格 encore:true＝這一級起有翻面   // 第 I 波安可（content.encore 開著才有；自己寫的 encore 優先、沒寫照家族）
+    if (enc) { if (g && Number.isInteger(g.encN) && g.encN > 0) enc.n = g.encN; out.encore = enc; }
     return out;
+  }
+  // ---- v6 第 3 段 王牌養成（存檔層，不是一趟；content.assist.grow）----
+  //   grow：{ need:[Lv2 要幾點, Lv3 要幾點], max:3, cards:{卡 id:[Lv2 {op?, params, text}, Lv3 {…}]} }；點數＝這張王牌「有發動、這場打贏」幾場（finishFight 回 aceXp 1，畫面記進存檔）
+  //   aceLvOf(content, xp) -> 1|2|3（沒開 assist、沒有 grow＝1）· growAt(content, cardId, lv) -> {lv, op?, params?, text?}|null · aceGrowView(content, cardId, xp) -> {lv, xp, next, need, text}（畫面角標、唱片櫃）
+  //   newRun 收 o.aceLvs {卡 id: 2|3}（畫面照存檔算好給；只留 >1 的）→ run.aceLvs；playerDef 照這一趟帶的那張查（換王牌也跟著換）
+  function growCfg(content) { const S = assistCfg(content); return S && S.grow && typeof S.grow === 'object' ? S.grow : null; }
+  function aceLvOf(content, xp) {
+    const G = growCfg(content); if (!G || !Array.isArray(G.need)) return 1;
+    let lv = 1; for (const k of G.need) { if ((xp | 0) >= (k | 0)) lv++; else break; }
+    return Math.min(lv, Number.isInteger(G.max) ? G.max : G.need.length + 1);
+  }
+  function growAt(content, cardId, lv) {
+    const G = growCfg(content); if (!G || !(lv > 1)) return null;
+    const L = G.cards && G.cards[cardId]; if (!Array.isArray(L)) return null;
+    const k = Math.min(lv, L.length + 1); const x = L[k - 2]; return x ? Object.assign({ lv: k }, clone(x)) : null;
+  }
+  function aceGrowView(content, cardId, xp) {
+    const G = growCfg(content); if (!G) return null;
+    const lv = aceLvOf(content, xp), need = Array.isArray(G.need) ? G.need : [], next = need[lv - 1];
+    const g = next != null ? growAt(content, cardId, lv + 1) : null;   // 最高級＝沒有下一級
+    const cur = growAt(content, cardId, lv), had = !!(cur && cur.encore);
+    return { lv, xp: xp | 0, next: next != null ? next : null, left: next != null ? Math.max(0, next - (xp | 0)) : null, nextText: g ? g.text || null : null,
+      nextKind: !g ? null : g.encN > 0 ? 'encN' : g.encore && !had ? 'encore' : 'num', nextN: g && g.encN > 0 ? g.encN : null,   // 畫面照 nextKind 寫：學會翻面／翻面加成變 n／新說明
+      max: next == null, ability: abilityOf(content, cardId, lv), nextAbility: g ? abilityOf(content, cardId, lv + 1) : null };   // 現在這級、下一級的能力（複本；跟對決裡那份同一個函式算）
+  }
+  // 存檔的立功表 save.aceXp {卡 id: 次數}（畫面存、engine 不碰存檔）：
+  //   fixAceXp(content, xp) -> 乾淨的複本（只留頂點卡、非負整數；壞的整欄＝{}）· aceLvsOf(content, xp) -> {卡 id: 2|3}（newRun 的 o.aceLvs；只給 ≥2 的）
+  //   aceGain(content, xp, cardId, n) -> {xp: 新的表（複本）, id, before, after, lv0, lv, up, ability|null（升級後的能力）}：finishFight 回的 aceXp 加進去（n 0＝不變）；不改傳進來的表
+  //   setAceLv(run, content, cardId, lv)：這一趟馬上換等級（立功當下升級；run.aceLvs；Lv1＝拿掉那格）。下一場開打起生效（打到一半的那場照開打時的能力）
+  function fixAceXp(content, xp) {
+    const out = {}; if (!xp || typeof xp !== 'object' || Array.isArray(xp)) return out;
+    for (const k of Object.keys(xp)) { const v = xp[k]; if (tierOfApex(content, k) && Number.isInteger(v) && v > 0) out[k] = Math.min(v, 1e6); }
+    return out;
+  }
+  function aceLvsOf(content, xp) {
+    const out = {}; if (!growCfg(content)) return out;
+    const X = fixAceXp(content, xp); for (const k of Object.keys(X)) { const lv = aceLvOf(content, X[k]); if (lv > 1) out[k] = lv; }
+    return out;
+  }
+  function aceGain(content, xp, cardId, n) {
+    const X = fixAceXp(content, xp), id = typeof cardId === 'string' && tierOfApex(content, cardId) ? cardId : null;
+    const before = id ? X[id] | 0 : 0, add = Math.max(0, n | 0), after = before + (id ? add : 0);
+    if (id && after > 0) X[id] = after;
+    const lv0 = aceLvOf(content, before), lv = aceLvOf(content, after), up = !!id && lv > lv0;
+    return { xp: X, id, before, after, lv0, lv, up, ability: up ? abilityOf(content, id, lv) : null };
+  }
+  function setAceLv(run, content, cardId, lv) {
+    if (!run || !growCfg(content) || !tierOfApex(content, cardId)) return false;
+    const G = growCfg(content), v = Math.min(Math.max(1, lv | 0), Number.isInteger(G.max) ? G.max : 9), L = Object.assign({}, run.aceLvs || {});
+    if (v > 1) L[cardId] = v; else delete L[cardId];
+    if (Object.keys(L).length) run.aceLvs = L; else delete run.aceLvs;
+    return true;
   }
   const apexOps = (op, params) => op === 'combo' ? ((params && params.ops) || []).map(o => ({ op: o.op, params: o.params || {} })) : [{ op, params: params || {} }];
   const apexHas = (A, op) => !!A && apexOps(A.op, A.params).some(x => x.op === op);
@@ -532,6 +624,7 @@
     let d, hit;
     if (op === 'heal') { const n = AX.ops[0].params.n | 0; d = AX.on && AX.on.heal != null ? AX.on.heal : Math.max(0, Math.min(n, P.max - P.hp)); hit = AX.first && d > 0; }
     else if (op === 'reveal') { d = 0; hit = false; }
+    else if (DEBUFF_OPS.includes(op)) { d = AX.on && Array.isArray(AX.on.cut) ? AX.on.cut.length : 0; hit = !!AX.first && !AX.on.hyp && (op === 'deckCut' ? d > 0 : op === 'seal' ? !!AX.on.seal : true); }   // v6 第 3 段 debuff：發動那手寫一句（拿掉幾張／封哪色），之後不寫；拿不到牌（他只剩這手那張）＝deckCut0
     else if (CRIT_OPS.includes(op)) { d = dE; hit = caught && (d > 0 || h > 0); }          // 拆穿回血 ×1 在滿聲望時抓到：沒多扣、也沒回到＝沒作用
     else if (op === 'counterPlus' || op === 'counterMult' || op === 'tieWin') { d = dE; hit = d > 0; }
     else if (op === 'shield' || op === 'halfIn' || op === 'loseZero') { d = dP; hit = d > 0; }
@@ -542,11 +635,13 @@
     const N = T.notes || {};
     if (AX.src === 'hold') tpl = hit ? (T.holdNotes || {})[op] : null;
     else if (op === 'reveal') tpl = null;                                       // 看穿：提示框蓋章，不進結果句
+    else if (DEBUFF_OPS.includes(op)) tpl = hit ? (op === 'seal' && (AX.ops[0].params.n | 0) > 1 ? N.sealN || N.seal : N[op]) || null : AX.first && !AX.on.hyp && op === 'deckCut' ? N.deckCut0 || null : null;   // 封多手（養成數字版）＝sealN「接下來 {n} 手」
     else if (hit) tpl = op === 'critLeech' ? (d <= 0 ? N.leech : h > 0 ? N.critLeech : (N.crit || N.critLeech)) : N[op];   // 拆穿回血：沒回到（滿聲望）就不寫「回 0 聲望」
     else if (op === 'critLeech' && caught && facOver) tpl = N.leechFac || null;             // 抓到唬人、也有回，但回的是流派那份（取大）：這張沒另外加
     else if (op === 'critLeech' && caught) { tpl = N.leechFull || null; full = true; }      // 抓到唬人但聲望是滿的（不算「沒碰到條件」）
     else if (AX.first) tpl = CRIT_OPS.includes(op) && !feintOf(st, ePlay.attr) ? (N.noneHonest || N.none) : N.none;   // 他這手沒唬你（照結果句的判準）
-    const note = tpl ? Object.assign({ apex: A.id, op, src: AX.src, d, h, hit: !!hit, text: String(tpl).replace(/\{d\}/g, d).replace(/\{h\}/g, h).replace(/\{name\}/g, A.name || '') }, full ? { full: true } : {}) : null;
+    const xv = DEBUFF_OPS.includes(op) && AX.on && AX.on.seal ? ZH[AX.on.seal] : '';   // {x}＝封住那色（經典／冷門／硬蕊）
+    const note = tpl ? Object.assign({ apex: A.id, op, src: AX.src, d, h, hit: !!hit, text: String(tpl).replace(/\{d\}/g, d).replace(/\{h\}/g, h).replace(/\{x\}/g, xv).replace(/\{n\}/g, op === 'seal' ? AX.ops[0].params.n | 0 : '{n}').replace(/\{name\}/g, A.name || '') }, full ? { full: true } : {}, AX.on && AX.on.cut ? { cut: AX.on.cut.slice() } : {}, AX.on && AX.on.seal ? { seal: AX.on.seal } : {}) : null;
     return { info, note };
   }
   function canApex(st) { return !!(st && st.apexMode && st.p && st.p.ace && st.p.ability && !st.p.aceUsed && st.plan && !st.over) && !apexFull(st); }
@@ -559,11 +654,41 @@
     for (const o of apexOps(A.op, A.params)) {
       if (o.op === 'heal') { const h = Math.max(0, Math.min(P.max - P.hp, o.params.n | 0)); P.hp += h; P.apexOn.heal = h; ev.heal = h; }
       if (o.op === 'reveal') { const v = feintOf(st, st.plan.attr) ? 'bluff' : 'honest'; P.apexOn.reveal = v; ev.reveal = v; }   // 11-17：章＝結果句的唬（feintOf），不看藏起來的計畫色
+      // v6 第 3 段 debuff（不取 st.rng）：抽牌當下做完；封色／明指／少一張可挑從下一手起（beginHand 讀 e.seal／e.plain／e.handCap）
+      if (o.op === 'deckCut') { const cut = deckCutDo(st, o.params.n | 0, !!o.params.ace, !!o.params.hand); P.apexOn.cut = cut; ev.cut = cut; }
+      if (o.op === 'seal') { const x = sealPick(st); if (x) { st.e.seal = x; st.e.sealFrom = st.n + 1; if (o.params.n > 0) st.e.sealTo = st.n + (o.params.n | 0); P.apexOn.seal = x; ev.seal = x; } }
+      if (o.op === 'plainHint') { st.e.plain = st.n + 1; ev.plain = true; }
+      if (o.op === 'eHandCap') { st.e.handCap = Math.max(1, o.params.n | 0); st.e.capFrom = st.n + 1; ev.handCap = st.e.handCap; }
     }
     ev.pHp = P.hp;
     st.stats.apexAt = st.n;
     if (P.enc) encFire(st, 'apex');                    // 第 I 波安可：第一次發動＝開始等條件（下一手起）；留下來的＝這手打完能力回來；安可那次＝用掉
     return [ev];
+  }
+
+  // v6 第 3 段 抽牌（deckCut）：他還沒出的牌＝牌堆＋暗手（扣掉這手要出的那張 plan.idx），拿掉最大星（peak；他的王牌 ace＝true 才算，照 7 星）最高的 n 張；
+  //   並列：牌堆先（暗手後）、總星高的先、再照 id。暗手被拿掉的格子在 plan.idx 前面＝plan.idx 往前挪。回拿掉的 id（e.cut 累計，view.eCutIds）
+  function deckCutDo(st, n, withAce, handFirst) {
+    const E = st.e, keep = st.plan ? st.plan.idx : -1, cand = [];
+    E.pile.forEach((c, k) => { if (c && (withAce || !isAce(c))) cand.push({ c, where: 'pile', k }); });
+    E.hand.forEach((c, k) => { if (c && k !== keep && (withAce || !isAce(c))) cand.push({ c, where: 'hand', k }); });
+    const pkOf = c => isAce(c) ? CFG.aceStar : peak(c);
+    const wk = w => handFirst ? (w === 'hand' ? 0 : 1) : 0;
+    cand.sort((x, y) => wk(x.where) - wk(y.where) || pkOf(y.c) - pkOf(x.c) || (x.where === y.where ? 0 : x.where === 'pile' ? -1 : 1) || power(y.c) - power(x.c) || (x.c.id < y.c.id ? -1 : x.c.id > y.c.id ? 1 : 0));
+    const pick = cand.slice(0, Math.max(0, n)), out = pick.map(x => x.c.id);
+    const hk = pick.filter(x => x.where === 'hand').map(x => x.k).sort((a, b) => b - a);
+    for (const k of hk) { E.hand.splice(k, 1); if (st.plan && k < st.plan.idx) st.plan.idx--; }
+    E.pile = E.pile.filter(c => !pick.some(x => x.where === 'pile' && x.c === c));
+    E.cut = (E.cut || []).concat(out);
+    return out;
+  }
+  // 封色（seal）：他剩下的牌（牌堆＋暗手）裡三色星數加起來最高那色（並列 c→o→h）；你剋不剋得到不管（公開牌單算得出來＝看得懂）
+  function sealPick(st) {
+    const E = st.e, left = E.pile.concat(E.hand).filter(Boolean);
+    if (!left.length) return null;
+    let best = null, bs = -1;
+    for (const a of ATTRS) { const t = left.reduce((x, c) => x + star(c, a), 0); if (t > bs) { best = a; bs = t; } }
+    return best;
   }
 
   // ---------- 第 I 波 I-1「安可」（SPEC-I §1、附錄 Y；契約 wave-i/build1/CONTRACT.md；數字與字在 content.encore）----------
@@ -1132,9 +1257,11 @@
     if (DK) { d.atk += DK.atk; d.def += DK.def; if (DK.pen > 0) { d.drinkPen = DK.pen; d.drinkText = String(((((content || {}).waveC || {}).ui || {}).mkPenNote) || ''); } d.drink = DK.kind; }
     const fac = !!(o && o.fac) && !!src.fac && typeof src.fac === 'object' && TIERS.includes(src.ace) && !!facCfg(content);
     if (apex && d.ace) {
-      d.ability = fac ? apexAbilityOf(content, d.ace.id, src) : abilityOf(content, d.ace.id);
-      const A = apexCfg(content);
+      const lv = src.aceLvs && Number.isInteger(src.aceLvs[d.ace.id]) && src.aceLvs[d.ace.id] > 1 ? src.aceLvs[d.ace.id] : 0;   // v6 第 3 段王牌養成（run.aceLvs；沒有＝Lv1）
+      d.ability = fac ? apexAbilityOf(content, d.ace.id, src) : abilityOf(content, d.ace.id, lv);
+      const A = apexCfg(content), S = assistCfg(content);
       d.apexText = { notes: clone(A.notes || {}), holdNotes: clone(A.holdNotes || {}) };
+      if (S && S.notes) Object.assign(d.apexText.notes, clone(S.notes));   // v6 第 3 段 debuff 的結果句（{x}＝拿掉的專輯／封住那色）
       if (fac) { const S = facCfg(content).apexSwap; if (S && S.notes) Object.assign(d.apexText.notes, clone(S.notes)); }
     }
     if (fac) {                                                // 第 D 波棒二：派別被動（outcome 的派別路）
@@ -1191,6 +1318,7 @@
         P0.encPrev = null;
         if (st.apexMode) P0.apexHist = []; else P0.encAce = false;
         st.encNum = Object.assign({}, pDef.encNum); st.encText = clone(pDef.encText || { note: {} });
+        if (Number.isInteger(ec.n) && ec.n > 0) st.encNum[ec.give] = ec.n;   // v6 第 3 段王牌養成：這張的翻面加成另外給數字（Lv3 下一手剋中多扣 2）
         st.stats.enc = { lit: 0, carryIn: 0, carryOut: 0, used: 0, heal: 0 };
         if (cy && typeof cy === 'object' && cy.give === ec.give && ec.give !== 'heal') {
           P0.enc.src = 'carry'; st.stats.enc.carryIn = 1;
@@ -1352,7 +1480,9 @@
   function beginHand(st, events) {
     const E = st.e, P = st.p;
     st.n++;
-    while (E.hand.length < CFG.enemyHand && E.pile.length) E.hand.push(E.pile.shift());
+    const hcap = E.handCap > 0 && st.n >= (E.capFrom | 0) ? Math.min(CFG.enemyHand, E.handCap) : CFG.enemyHand;   // v6 第 3 段 少一張可挑（eHandCap）
+    while (E.hand.length < hcap && E.pile.length) E.hand.push(E.pile.shift());
+    const seal = E.seal && st.n >= (E.sealFrom | 0) && !(E.sealTo > 0 && st.n > E.sealTo) ? E.seal : null;   // v6 第 3 段 封色：這色出不了（計畫跳過、唬人／讀你換另一色；亂數照樣抽完）
     const best = {}; for (const a of ATTRS) best[a] = bestIdx(E.hand, a, false);
     const mOn = mercyOn(st);                              // 這手放不放水（第 11 位起照機率；雜湊，不取亂數）
     const co = E.coef || PLANNERS.normal, m = mOn ? mercyOf(st) : 0, useMercy = !!co.mercy && !!CFG.mercy;
@@ -1360,7 +1490,7 @@
     const mb = E.main && E.mainBias > 0 ? +E.mainBias : 0;   // 出招偏主屬性：主屬性那色多算 mainBias 星（不多取亂數）
     for (const a of ATTRS) {
       const u1 = rng(st), u2 = rng(st);
-      if (best[a] < 0) continue;
+      if (best[a] < 0 || a === seal) continue;
       const s = co.w * (eStarOf(E.hand[best[a]], a) + (a === E.main ? mb : 0)) + u1 * co.nz + (useMercy ? u2 * 5 * m : 0);
       if (plan === null || s > ps) { plan = a; ps = s; }
     }
@@ -1372,7 +1502,7 @@
       plan = sp.attr; attr = sp.attr; why = 'script';
       idx = E.hand.findIndex(c => c && c.id === sp.id);
       if (idx < 0) idx = bestIdx(E.hand, attr, true);
-    } else if (E.sig && st.n === E.sig.n && E.hand.some(c => c && c.id === E.sig.id)) {
+    } else if (E.sig && st.n === E.sig.n && E.hand.some(c => c && c.id === E.sig.id) && topAttr(E.hand.find(c => c && c.id === E.sig.id)) !== seal) {
       idx = E.hand.findIndex(c => c && c.id === E.sig.id);   // 招牌：照實出它最強那軸（老實人；亂數照樣抽完）
       plan = attr = topAttr(E.hand[idx]); why = 'honest';
     } else if (plan !== null && isAce(E.hand[best[plan]])) {
@@ -1390,6 +1520,7 @@
         attr = E.beta != null && E.beta < 1 && hu('beta') >= E.beta ? COUNTER_OF[plan] : BEATS[plan]; why = 'bluff';
       }
     }
+    if (seal && attr === seal && plan !== null && plan !== seal) attr = ATTRS.find(a => a !== seal && a !== plan);   // 封色：唬人／讀你落在封住那色＝改出另一色（還是唬）
     if (idx < 0) idx = bestIdx(E.hand, attr, true);       // 唬人、讀你絕不出王牌
     if (idx < 0) {                                        // 手上只剩王牌（理論上第 2 步已讓 plan＝王牌那軸）：照實出王牌
       idx = E.hand.findIndex(isAce); plan = attr = aceAxis(E.hand[idx]); why = 'ace';
@@ -1397,7 +1528,7 @@
     // 提示分級（新形狀的表才有半指／不露句；教學劇本一律明指）
     const nt = !!(st.hintTable && st.hintTable.own);
     let kind = 'one', not = null;
-    if (!sp && nt && (E.half > 0 || E.none > 0)) {
+    if (!sp && nt && (E.half > 0 || E.none > 0) && !(E.plain && st.n >= E.plain)) {   // v6 第 3 段 明指（plainHint）：雜湊照算也不用＝一律明指
       const u = hu('mix'), nn = E.none > 0 ? +E.none : 0, hh = E.half > 0 ? +E.half : 0;
       if (u < nn) kind = 'none';
       else if (u < nn + hh) { kind = 'half'; const two = ATTRS.filter(a => a !== plan); not = two[hu('not') < 0.5 ? 0 : 1]; }
@@ -1585,7 +1716,13 @@
       out.ace = null;
       out.apex = { card: P.ace, id: A.id, name: A.name, text: A.text, timing: A.timing, op: A.op, params: clone(A.params || {}), hold: A.hold ? clone(A.hold) : null,
         can: canApex(st), used: !!P.aceUsed, on: P.apexOn ? P.apexOn.n : null, live: AX ? AX.src : null, full: !P.aceUsed && apexFull(st) };
+      if (A.lv > 1) out.apex.lv = A.lv;                   // v6 第 3 段王牌養成：Lv2／Lv3（王牌格角標；Lv1 不加鍵）
       out.apexReveal = pl && P.apexOn && P.apexOn.reveal && P.apexOn.n === st.n ? P.apexOn.reveal : null;
+      // v6 第 3 段 debuff：拿掉的牌（公開牌單畫刪除線）、封住那色、明指、他的暗手上限（生效那手起才給；策略 guestDist 讀 eSeal）
+      if (Array.isArray(E.cut) && E.cut.length) out.eCutIds = E.cut.slice();
+      if (E.seal) { const on = !(E.sealTo > 0 && st.n > E.sealTo); out.eSeal = on && st.n >= (E.sealFrom | 0) ? E.seal : null; out.eSealNext = on ? E.seal : null; if (E.sealTo > 0) out.eSealTo = E.sealTo; }
+      if (E.plain) out.ePlain = st.n >= E.plain;
+      if (E.handCap > 0) out.eHandCap = E.handCap;
     }
     if (P.enc) {                                          // 第 I 波安可（契約 §3）：籤的狀態、這手吃的加成（next）、王牌格寫幾星（aceStar）
       const Q = P.enc;
@@ -2036,6 +2173,12 @@
   //   引擎不碰存檔：「擁有」由畫面傳（owned＝ownedFn 三種形狀）。解鎖順序＝被剋鏈：流亡剋殿堂、殿堂剋異端、異端剋流亡（冷剋經、經剋硬、硬剋冷）
   const TIER_BEATS = { pearl: 'hall', hall: 'heresy', heresy: 'pearl' };
   function unlockChain(start) { const s = TIERS.includes(start) ? start : 'hall'; return [s, TIER_BEATS[s], TIER_BEATS[TIER_BEATS[s]]]; }
+  // v6 第 3 段開局 5 張（店主 12-01）：老闆送的那組＝content.gifts[tier]＋（assist 開著）assist.gift5[tier]；沒開＝content.gifts 逐字（四張）
+  function giftsOf(content, tier) {
+    const G = ((content.gifts || {})[tier] || []).slice(), S = assistCfg(content), x = S && S.gift5 ? S.gift5[tier] : null;
+    if (typeof x === 'string' && cardOf(content, x) && !G.includes(x)) G.push(x);
+    return G;
+  }
   function tierOfApex(content, id) { const c = typeof id === 'string' ? cardOf(content, id) : null; return c && TIERS.includes(c.tier) ? c.tier : null; }
   // 頂點卡：三派預設（content.aces）＋試做名單（content.apexTrial）；照 TIERS、名單順序、不重複；卡要存在、tier 要對
   function apexCards(content, tier) {
@@ -2055,8 +2198,9 @@
   //   o.tiers＝已解鎖的派（沒給＝unlockedTiers(content, owned, o)）
   function ownedApex(content, owned, o) {
     const has = ownedFn(owned), tiers = o && Array.isArray(o.tiers) ? o.tiers : unlockedTiers(content, owned, o);
-    const def = TIERS.filter(t => tiers.includes(t)).map(t => (content.aces || {})[t]).filter(Boolean);
-    return apexCards(content).filter(id => has(id) || def.includes(id));
+    const S = assistCfg(content), all = !!S && !S.trial;   // v6 第 3 段出貨：解鎖的派，出貨名單那幾張（預設＋debuff）一開始就都能挑（不用打藏家收）
+    const def = TIERS.filter(t => tiers.includes(t)).flatMap(t => all ? apexList(content, t).map(e => e && e.card) : [(content.aces || {})[t]]).filter(Boolean);
+    return apexCards(content).filter(id => all ? def.includes(id) : has(id) || def.includes(id));   // 出貨：只有名單裡的（打倒藏家收到的 Filth 之類＝不在名單、挑不了，不列）
   }
   // 下一個要解鎖的派：還鎖著、而且被某個已解鎖的派剋的那一派（解鎖 1 派 → 它剋的那派；2 派 → 剩下那派；0 或 3 派 → null）
   function nextUnlock(tiers) {
@@ -2095,9 +2239,10 @@
   function bossCardFor(run, content) {
     const aces = content.aces || {}, legacy = aces[run.bossAce] || null, U = run && run.unlock;
     if (!U) return legacy;
-    const nx = nextUnlock(unlockTiersOf(run, content));
-    if (nx && cardOf(content, aces[nx])) return aces[nx];
-    if (!Array.isArray(U.apex)) return legacy;
+    const nx = nextUnlock(unlockTiersOf(run, content)), S = assistCfg(content), ship = !!S && !S.trial;
+    const nxCard = nx && ship ? apexAceId({ ace: nx }, content) : nx ? aces[nx] : null;   // v6 第 3 段出貨：解鎖那派帶它的預設（出貨名單第 1 張；異端＝Rallizes，不是 Filth）
+    if (nx && cardOf(content, nxCard)) return nxCard;
+    if (!Array.isArray(U.apex) || ship) return legacy;   // 出貨：三派都開後不帶試做卡（頂點卡收集不出貨，只在 ?apex=1）
     const have = new Set(ownedApexOf(run, content)), free = apexCards(content).filter(id => !have.has(id));
     const tag = String(run.seedKey || 'lab') + '#' + (run.runNo || 1) + '#bossApex#' + (run.round || 1);
     const first = ids => ids.map(id => [hash01(tag + '|' + id), id]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)).map(x => x[1])[0];
@@ -2135,8 +2280,8 @@
     const tier = Math.max(0, o.tier | 0), T = trialCfg(content, tier), EC = econ(content);
     const from = Number.isInteger(o.from) && o.from > 1 ? o.from : null;   // 第 C 波中繼點開局（SPEC-C §4.7）：從第 N 位開＝不打序章
     const prologue = from ? false : o.prologue != null ? !!o.prologue : runNo === 1;
-    // 包包＝種子（0–3 張）＋老闆送的補到 4 張（種子跟送的重複：送的往下補下一張）；序章那一趟不挑（裁定 2）
-    const G = ((content.gifts || {})[ace] || []).slice();
+    // 包包＝種子（0–3 張）＋老闆送的補到 4 張（v6 第 3 段 assist 開著＝5 張；種子跟送的重複：送的往下補下一張）；序章那一趟不挑（裁定 2）
+    const G = giftsOf(content, ace);                             // v6 第 3 段：assist.gift5 開著＝每派多送第 5 張
     const seeds = prologue ? [] : seedsOf(content, o.seeds, o.seedMax);   // 第 D 波：o.seedMax（樂歷 Lv12 起 4 格＝送的全換掉）
     const gifts = G.filter(id => !seeds.includes(id)).slice(0, Math.max(0, G.length - seeds.length));
     const run = {
@@ -2164,6 +2309,11 @@
     if (o.aceId != null && apexList(content, ace).some(e => e && e.card === o.aceId) &&
       !(run.unlock && run.unlock.apex && !ownedApexOf(run, content).includes(o.aceId))) run.aceId = o.aceId;   // 頂點卡試做：挑的那張（旗標關時不讀；解鎖制旗標開：要擁有）
     run.taken = run.bag.length;                                   // 收了幾張：老闆送的也算（裁定 9）；種子補的是送的那幾格，一樣算
+    if (assistCfg(content) && o.aceLvs && typeof o.aceLvs === 'object') {   // v6 第 3 段王牌養成：存檔裡每張王牌的等級（畫面照 aceLvOf 算好給；只留 2 以上）
+      const G = growCfg(content), top = G && Number.isInteger(G.max) ? G.max : 9;
+      const L = {}; for (const k of Object.keys(o.aceLvs)) { const v = o.aceLvs[k] | 0; if (v > 1 && tierOfApex(content, k)) L[k] = Math.min(v, top); }
+      if (Object.keys(L).length) run.aceLvs = L;
+    }
     // 第 C 波（SPEC-C §2.2）：功能全關也照樣有這幾欄（舊 run 載入時 fixWaveC 補）；全關時永遠停在初值
     const W = wcCfg(content);
     Object.assign(run, { far0: Math.max(0, o.bestFar | 0), road: [], lexp: {}, tickets: 0, chestDry: Math.max(0, o.chestDry | 0), dare: null, dareLast: null,
@@ -2611,7 +2761,7 @@
     const eDef = o.eDef, prologue = !!o.prologue;
     const opts = { seed: o.seed, hintTable: hintTableOf(content) };
     if (Array.isArray(run.hintSeen)) opts.hintSeen = run.hintSeen;   // 11-17：這一趟看過的提示句（舊存檔沒有＝空）
-    const apex = !!o.apex && !prologue && !!apexCfg(content);   // 頂點卡試做：序章那場照舊 7 星教學
+    const apex = (o.apex != null ? !!o.apex : !!assistCfg(content)) && !prologue && !!apexCfg(content);   // 頂點卡試做：序章那場照舊 7 星教學；v6 第 3 段 assist 開著＝沒給 o.apex 也開（給 false＝現行 7 星）
     if (apex) opts.apex = true;
     if (eDef.ace) opts.enemyAce = eDef.ace;
     else if (eDef.boss && (run.bossCard || run.bossAce)) opts.enemyAce = cardFrom(content, run.bossCard || content.aces[run.bossAce]);
@@ -2630,6 +2780,11 @@
     const po = apex || fac || enc || wr ? Object.assign(apex ? { apex: true } : {}, fac ? { fac: true } : {}, enc ? { encore: true } : {}, wr ? { wear: true } : {}) : undefined;
     let src = Number.isInteger(o.hp) && o.hp > 0 ? Object.assign({}, run, { hp: o.hp, maxHp: o.hp }) : run;
     if (lu) src = Object.assign({}, src, { bag: lineupOf(run, content) });
+    // v6 第 3 段開局 5 張：序章教學劇本只排老闆原本那四張（script.hand）＝劇本外的送的（第 5 張）排到牌堆最後，教學第 1–6 手抽到的牌跟以前一樣
+    if (opts.script && Array.isArray(run.gifts) && run.gifts.length > 4) {
+      const sh = [].concat(opts.script.hand || [], opts.script.draw || []), xtra = run.gifts.filter(id => !sh.includes(id));
+      if (xtra.length) src = Object.assign({}, src, { bag: src.bag.filter(id => !xtra.includes(id)).concat(xtra.filter(id => src.bag.includes(id))) });
+    }
     return { pDef: playerDef(content, src, po), eDef, opts };
   }
   function startFight(run, content, o) {
@@ -2708,7 +2863,9 @@
         for (const id of cards) if ((E.deck || []).some(c => (c && c.id || c) === id) && !run.drops.includes(id)) run.drops.push(id);
       } else {
         S.beaten++;
-        let winHeal = duel.apexMode && apexCfg(content) && Number.isInteger(apexCfg(content).winHeal) ? apexCfg(content).winHeal : cls === 'normal' && Number.isInteger(T.healNormal) && T.healNormal >= 0 ? T.healNormal : T.heal;   // 頂點卡試做：回 winHeal；v6 第 2 段 healNormal＝打贏一般客人回幾（沒給＝heal）
+        const AW0 = assistCfg(content) ? assistCfg(content).winHeal : apexCfg(content) ? apexCfg(content).winHeal : null;   // v6 第 3 段：assist 開著照 assist.winHeal（null＝照 C.trial，不另外蓋；{normal, elite, boss}＝分級）
+        const AW = AW0 && typeof AW0 === 'object' ? AW0[cls] : AW0;
+        let winHeal = duel.apexMode && Number.isInteger(AW) ? AW : cls === 'normal' && Number.isInteger(T.healNormal) && T.healNormal >= 0 ? T.healNormal : T.heal;   // 頂點卡試做：回 winHeal；v6 第 2 段 healNormal＝打贏一般客人回幾（沒給＝heal）
         if (T.healAdd || (T.healAddNormal && cls === 'normal')) winHeal = Math.max(0, winHeal + (T.healAdd | 0) + (cls === 'normal' ? T.healAddNormal | 0 : 0));   // 第 D 波棒三試煉階級「小氣」（add:{healAdd:−1}；§14-5 備案 healAddNormal＝只有一般客人）：兩種模式都少回（SPEC-D §5.2、CRITIQUE 2.2）
         if (duel.p.fac && duel.p.fx && duel.p.fx.lowHeal > 0 && duel.p.hp * 2 < duel.p.max) { lowHeal = duel.p.fx.lowHeal | 0; winHeal += lowHeal; }   // 第 D 波棒二 冷門「熟客」：聲望不到一半時打贏多回
         if (duel.p.fac && duel.p.fx && duel.p.fx.lowHealQ > 0 && duel.p.hp * 3 < duel.p.max) { lowHeal += duel.p.fx.lowHealQ | 0; winHeal += duel.p.fx.lowHealQ | 0; }   // 棒三審查派樹「撐住」：聲望不到三分之一時打贏多回（跟熟客疊）
@@ -2791,6 +2948,7 @@
       else { if (all.length && pd && pd.type === 'reward' && !pd.prologue) pd.worn = all; delete run.wornLate; }
     }
     const out = { win, by: duel.over.by, enemyId, met, offer: run.pending, over: run.over, earn, pos, cls, heal, levelUps: ups, aceWon, aceFirst, aceNew, aceUnlock };
+    if (growCfg(content) && duel.apexMode && !prologue) out.aceXp = win && duel.stats && duel.stats.apexAt > 0 ? 1 : 0;   // v6 第 3 段王牌養成：這張王牌有發動、這場打贏＝1 點（畫面記進存檔；序章、切磋不算）
     if (worn) out.effects = worn.map(x => ({ t: 'worn', id: x.id, n: x.n }));
     if (duel.p.enc) out.encCarry = encCarry;
     if (extra) out.packetCash = extra.packet && extra.packet.kind === 'cash' ? extra.packet.n : 0;   // 第 C 波：紅包那筆（已入帳；畫面 cashAfter 起點要扣回、再演第二段）
@@ -2966,12 +3124,12 @@
     const p = typeof x === 'string' ? relicPrice(content, x) : priceOf(content, x);
     return p == null ? 0 : Math.floor(p * econ(content).sellRate);
   }
-  // 老闆送的不能賣回換錢（FIXLIST 11 追加；第 A 波起櫃檯交還老闆 $0，sellQuote）：這一趟王牌那組的四張禮物（content.gifts[run.ace]）＋王牌本身。別組的禮物卡如果是客人丟的或買的，照舊能賣
+  // 老闆送的不能賣回換錢（FIXLIST 11 追加；第 A 波起櫃檯交還老闆 $0，sellQuote）：這一趟王牌那組的禮物（giftsOf：四張；v6 第 3 段 assist 開著五張）＋王牌本身。別組的禮物卡如果是客人丟的或買的，照舊能賣
   //   run.gifts（從唱片櫃挑牌開局）＝這一趟實際放進包包的那幾張（種子佔掉的不算）；舊的 run 沒有 → 那組四張
   function isGift(run, content, x) {
     const id = x && typeof x === 'object' ? x.id : x;
     if (!run || !id || !content) return false;
-    const G = Array.isArray(run.gifts) ? run.gifts : (((content.gifts || {})[run.ace]) || []);
+    const G = Array.isArray(run.gifts) ? run.gifts : giftsOf(content, run.ace);
     return id === ((content.aces || {})[run.ace]) || G.includes(id);
   }
   // 從唱片櫃帶來的種子不能賣回換錢（店主 11-13 §0 護欄；第 A 波起櫃檯交還老闆 $0，sellQuote）
@@ -2999,7 +3157,7 @@
   // 賣掉（sellCore 驗過的 q）：扣包包、加錢、記 sold；種子從 run.seeds、送的從 run.gifts、撿來的從 run.found 拿掉（之後再買回來＝買的，照半價）
   function applySell(run, content, id, q, effects) {
     if (q.reclaim === 'gift') {
-      if (!Array.isArray(run.gifts)) run.gifts = (((content.gifts || {})[run.ace]) || []).filter(x => run.bag.includes(x));   // 舊的 run 沒有這欄：先補上
+      if (!Array.isArray(run.gifts)) run.gifts = giftsOf(content, run.ace).filter(x => run.bag.includes(x));   // 舊的 run 沒有這欄：先補上
       if (run.gifts.includes(id)) run.gifts.splice(run.gifts.indexOf(id), 1);
     }
     if (q.reclaim === 'seed' && Array.isArray(run.seeds)) run.seeds.splice(run.seeds.indexOf(id), 1);
@@ -3077,7 +3235,7 @@
       run.aceId = want;
       return { ok: true, effects: [{ ace: tier, from: tier, aceId: want, fromId: cur }] };
     }
-    const from = run.ace, G = content.gifts || {};
+    const from = run.ace, G = { hall: giftsOf(content, 'hall'), pearl: giftsOf(content, 'pearl'), heresy: giftsOf(content, 'heresy') };   // v6 第 3 段：assist.gift5 開著＝每派 5 張
     const old = Array.isArray(run.gifts) ? run.gifts : (G[from] || []);
     const slots = run.bag.map((id, k) => old.includes(id) ? k : -1).filter(k => k >= 0);
     const rest = run.bag.filter((id, k) => !slots.includes(k));
@@ -5061,7 +5219,7 @@
     const r = clone(run), X = sparCfg(content);
     const eDef = encDef(r, content, S.who), hp = Math.max(1, ceil6(X.short * (Number.isInteger(r.maxHp) && r.maxHp > 0 ? r.maxHp : CFG.playerHp)));
     const seed = fnv1a32(r.seedKey + '#' + r.runNo + '#enc#' + S.pos + '#' + S.who) || 1;
-    const F = fightSetup(r, view, { eDef, seed, apex: !!(o && o.apex), encore: false, hp });
+    const F = fightSetup(r, view, { eDef, seed, apex: o && o.apex != null ? !!o.apex : undefined, encore: false, hp });   // v6 第 3 段：沒給 o.apex＝照 content.assist（跟主線 startFight 一樣；assist 關＝7 星，逐字）
     const d = startDuel(F.pDef, F.eDef, F.opts);
     d.duel.spar = { round: S.round, pos: S.pos, who: S.who };
     return { duel: d.duel, events: d.events, enemyId: S.who, view };
@@ -6062,7 +6220,7 @@
   // 他各軸星數估計：公開牌單扣掉已亮過的，該軸前三大的平均（四捨五入）。星數讀 view.eDeck（實際、加星後的牌；curve harness core.cjs estStars）
   function estStars(v, content) {
     const left = v.eDeckIds.slice();
-    for (const id of v.eThrownIds) { const k = left.indexOf(id); if (k >= 0) left.splice(k, 1); }
+    for (const id of v.eThrownIds.concat(v.eCutIds || [])) { const k = left.indexOf(id); if (k >= 0) left.splice(k, 1); }   // v6 第 3 段：拿掉的牌（eCutIds）也不算
     const pub = {}; for (const x of v.eDeck || []) pub[x.id] = x;
     const cards = left.map(id => pub[id] || (content && content.cards && content.cards[id])).filter(Boolean);
     const est = {};
@@ -6098,14 +6256,17 @@
   //   他的計畫色 X：明指＝提示那色；半指／不露＝提示 set 裡、常出那色 wMain、其他平分（沒有常出＝平分）
   //   每個 X：讀你 rho→COUNTER_OF[預測]；其他 (1−rho)：照實 q→X、唬人 (1−q)·beta→BEATS[X]、(1−q)(1−beta)→COUNTER_OF[X]
   function guestDist(v, prm) {
-    const h = v.hint || {}, set = h.set || (ATTRS.includes(h.attr) ? [h.attr] : ATTRS), main = v.eMain, rel = v.honesty ? v.honesty.rel : null;
+    const h = v.hint || {}, S = v.eSeal || null, rel = v.honesty ? v.honesty.rel : null, main = v.eMain;
+    let set = h.set || (ATTRS.includes(h.attr) ? [h.attr] : ATTRS);
+    if (S) { const s2 = set.filter(a => a !== S); if (s2.length) set = s2; }   // v6 第 3 段 封色：他不會打算出那色，唬人／讀你落到那色改另一色（同 beginHand）
+    const to = (a, k) => S && k === S ? ATTRS.find(x => x !== S && x !== a) : k;
     const w = {}; let tot = 0;
     for (const a of set) { const p0 = main ? (a === main ? prm.wMain : (1 - prm.wMain) / 2) : 1; w[a] = p0; tot += p0; }
     const H = { c: 0, o: 0, h: 0 }, B = { c: 0, o: 0, h: 0 };
     for (const a of set) {
       const wa = tot > 0 ? w[a] / tot : 1 / set.length, rho = rel ? prm.rho || 0 : 0, q = prm.q, b = prm.beta != null ? prm.beta : 1;
-      H[a] += wa * (1 - rho) * q; B[BEATS[a]] += wa * (1 - rho) * (1 - q) * b; B[COUNTER_OF[a]] += wa * (1 - rho) * (1 - q) * (1 - b);
-      if (rel) { const pred = rel === 'counter' ? COUNTER_OF[a] : rel === 'mirror' ? a : BEATS[a], k = COUNTER_OF[pred]; (k === a ? H : B)[k] += wa * rho; }
+      H[a] += wa * (1 - rho) * q; B[to(a, BEATS[a])] += wa * (1 - rho) * (1 - q) * b; B[to(a, COUNTER_OF[a])] += wa * (1 - rho) * (1 - q) * (1 - b);
+      if (rel) { const pred = rel === 'counter' ? COUNTER_OF[a] : rel === 'mirror' ? a : BEATS[a], k = to(a, COUNTER_OF[pred]); (k === a ? H : B)[k] += wa * rho; }
     }
     return { c: H.c + B.c, o: H.o + B.o, h: H.h + B.h };
   }
@@ -6184,6 +6345,7 @@
   }
   function apexPolicy(name, f, st, R, mem, content) {
     const A = st.p.ability;
+    if (DEBUFF_OPS.some(op => apexHas(A, op)) && name !== 'random') return withApex(f(st, R, mem, content));   // v6 第 3 段 debuff：拿牌越早越多、封色／明指從下一手起＝每種策略都第 1 手就發動
     if (apexHas(A, 'heal')) {
       const act = f(st, R, mem, content), n = apexOps(A.op, A.params).find(x => x.op === 'heal').params.n | 0;
       return st.p.hp <= st.p.max - n ? withApex(act) : act;
@@ -6268,7 +6430,7 @@
     runPolicy, shopPolicy, thinPolicy, bargainPolicy, policies,
     canSeed, isSeed, seedPolicy, bossAceFor, keepCandidates, keepOne, canSwitchAce, switchAce,
     TIER_BEATS, unlockChain, tierOfApex, apexCards, unlockedTiers, ownedApex, nextUnlock, unlockMigrate, unlockTiersOf, ownedApexOf, aceChoices, bossCardFor, fixUnlock,
-    APEX_OPS, APEX_TIMINGS, APEX_TAU, apexList, apexAceId, abilityOf, canApex, activateApex,
+    APEX_OPS, APEX_TIMINGS, APEX_TAU, apexList, apexAceId, abilityOf, canApex, activateApex, DEBUFF_OPS, assistCfg, giftsOf, aceLvOf, growAt, aceGrowView, fixAceXp, aceLvsOf, aceGain, setAceLv,
     WAVEC, wcCfg, floorAt, wcTh, wcPool, lootRow, chestRow, stallSession, stallResume, stallUnlocked, stallLadder, cPolicy, gigPrice, gigKeepN, draftPlan, expLevel,
     deadWeight, isCheckpoint, sellCore, setCtx, lexpBase, fixWaveC, wcFound,
     FORTUNE_SLIPS, FAIR_FREE, FAIR_KINDS, fairCfg, fairOn, isMarket, marketView, fortunesOf, studioOffer, fixMarket, fairValue, stallLeave,   // 第 I 波 I-3a 市集

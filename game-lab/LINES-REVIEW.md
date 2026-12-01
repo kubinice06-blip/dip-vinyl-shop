@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 1931（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 1972（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -1388,6 +1388,14 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・wRest | （整輪沒出） | 本規格新寫 | `tryKit.ui.wRest` |
 | （畫面字）・rules | 規則卡（新寫法） | 本規格新寫 | `tryKit.ui.rules` |
 | （畫面字）・rulesSub | 聲望、耐聽、上場那幾段照新規則 | 本規格新寫 | `tryKit.ui.rulesSub` |
+| （畫面字）・sec3 | 第 3 段：王牌輔助牌 | 本規格新寫 | `tryKit.ui.sec3` |
+| （畫面字）・acePick | 挑王牌（兩張挑一張） | 本規格新寫 | `tryKit.ui.acePick` |
+| （畫面字）・acePickSub | 第 1 位開打前：老闆那句＋挑王牌面板 | 本規格新寫 | `tryKit.ui.acePickSub` |
+| （畫面字）・acePickNo | 這一趟打過第 1 位了：按「跳過序章」開新的一趟再按。 | 本規格新寫 | `tryKit.ui.acePickNo` |
+| （畫面字）・aceLv | 王牌升一級 | 本規格新寫 | `tryKit.ui.aceLv` |
+| （畫面字）・aceLvSub | 這張王牌的立功補到下一級，直接開打看角標 | 本規格新寫 | `tryKit.ui.aceLvSub` |
+| （畫面字）・aceLvMax | 這張王牌已經是最高級。 | 本規格新寫 | `tryKit.ui.aceLvMax` |
+| （畫面字）・aceOff | 現在不是輔助牌模式（網址有 apex=0）。 | 本規格新寫 | `tryKit.ui.aceOff` |
 | （畫面字）・sec0 | 剛改的：手牌排法 | 本規格新寫 | `tryKit.ui.sec0` |
 | （畫面字）・hands | 手牌張數（多拿牌） | 本規格新寫 | `tryKit.ui.hands` |
 | （畫面字）・handsSub | 每按一次 6→7→5 張，直接開打看排法 | 本規格新寫 | `tryKit.ui.handsSub` |
@@ -1560,6 +1568,69 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・shield | 王牌（留著）：被剋少扣 {d} | 本規格新寫 | `apexTrial.holdNotes.shield` |
 | （畫面字）・tieWin | 王牌（留著）：同色同星，他 −{d} | 本規格新寫 | `apexTrial.holdNotes.tieWin` |
 | （畫面字）・counterPlus | 王牌（留著）：剋中多扣 {d} | 本規格新寫 | `apexTrial.holdNotes.counterPlus` |
+
+## 輔助牌出貨・經典流的 debuff 王牌（能力名・時機：說明；挑王牌面板、能力框、唱片資訊）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| Bob Marley & The Wailers《Exodus》・text | 調暗燈光・整場：燈光調暗：下一手，他最強那色出不了。 | 本規格新寫 | `assist.abil.bob marley & the wailers|exodus.text` |
+
+## 輔助牌出貨・冷門流的 debuff 王牌（能力名・時機：說明；挑王牌面板、能力框、唱片資訊）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 高柳昌行《Eclipse/侵蝕》・text | 侵蝕・這手：一點一點蝕掉：他的牌組少最大那張。 | 本規格新寫 | `assist.abil.高柳昌行|eclipse-侵蝕.text` |
+
+## 輔助牌出貨・異端流的 debuff 王牌（能力名・時機：說明；挑王牌面板、能力框、唱片資訊）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| Einstürzende Neubauten《Kollaps》・text | 一拆就塌・這手：一拆就塌：他的牌組少最大兩張。 | 本規格新寫 | `assist.abil.einstürzende neubauten|kollaps.text` |
+
+## 輔助牌出貨・debuff 的結果句（{d}＝拿掉幾張、{x}＝封住那色、{n}＝手數）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・deckCut | 王牌：他的牌組少 {d} 張 | 本規格新寫 | `assist.notes.deckCut` |
+| （畫面字）・deckCut0 | 王牌：他沒有別的牌可拿了 | 本規格新寫 | `assist.notes.deckCut0` |
+| （畫面字）・seal | 王牌：下一手，他出不了{x} | 本規格新寫 | `assist.notes.seal` |
+| （畫面字）・sealN | 王牌：接下來 {n} 手，他出不了{x} | 本規格新寫 | `assist.notes.sealN` |
+| （畫面字）・plainHint | 王牌：下一手起，他的提示都說清楚 | 本規格新寫 | `assist.notes.plainHint` |
+| （畫面字）・eHandCap | 王牌：下一手起，他只剩兩張可挑 | 本規格新寫 | `assist.notes.eHandCap` |
+
+## 輔助牌出貨・畫面字（規則卡第 6 行與頁尾、序章換句、挑王牌面板、王牌格 Lv 角標、領獎吐司、被拿掉／封色的章；{x} 由畫面代入）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・rule | 王牌不比星，一場發動一次。 | 本規格新寫 | `assist.ui.rule` |
+| （畫面字）・intro | 「教學那張王牌是直接上場的。之後它改當輔助牌：一場幫你一次。」 | 本規格新寫 | `assist.ui.intro` |
+| （畫面字）・pickTitle | 「這派的王牌有兩張，挑一張帶著。」 | 本規格新寫 | `assist.ui.pickTitle` |
+| （畫面字）・tutL6 | 王牌一場用一次 | 本規格新寫 | `assist.ui.tutL6` |
+| （畫面字）・lv | Lv{n} | 本規格新寫 | `assist.ui.lv` |
+| （畫面字）・lvLine | 立功 {xp}／{next}，下一級：{text} | 本規格新寫 | `assist.ui.lvLine` |
+| （畫面字）・lvMax | 王牌已經是最高級。 | 本規格新寫 | `assist.ui.lvMax` |
+| （畫面字）・lvHow | 有發動、打贏一場＝立功一次。 | 本規格新寫 | `assist.ui.lvHow` |
+| （畫面字）・lvEnc | 學會翻面 | 本規格新寫 | `assist.ui.lvEnc` |
+| （畫面字）・lvEncN | 翻面加成變成 {n} | 本規格新寫 | `assist.ui.lvEncN` |
+| （畫面字）・lvUp | 王牌升級！《{album}》Lv{n} | 本規格新寫 | `assist.ui.lvUp` |
+| （畫面字）・cut | 被拿掉 | 本規格新寫 | `assist.ui.cut` |
+| （畫面字）・seal | 封：{x} | 本規格新寫 | `assist.ui.seal` |
+| （畫面字）・foot | 你開局 {hp} 聲望（升級會加），打贏回 {normal}；菁英 {elite}、藏家 {boss}。 | 本規格新寫 | `assist.ui.foot` |
+| （畫面字）・giftSay | 「這五張也很適合你。收下吧。」 | 本規格新寫 | `assist.ui.giftSay` |
+| （畫面字）・giftPrompt | （老闆把五張盤遞給你。） | 本規格新寫 | `assist.ui.giftPrompt` |
+| （畫面字）・giftButton | 收下這五張 | 本規格新寫 | `assist.ui.giftButton` |
+| （畫面字）・bagSay | 你把九張唱片放到櫃檯上。老闆一張一張看過，替你收進紙袋。 | 本規格新寫 | `assist.ui.bagSay` |
+| （畫面字）・cutFly | 他的牌組 −{n} | 本規格新寫 | `assist.ui.cutFly` |
+| （畫面字）・sealNext | 下一手封：{x} | 本規格新寫 | `assist.ui.sealNext` |
+| （畫面字）・tmNext | 下一手 | 本規格新寫 | `assist.ui.tmNext` |
+| （畫面字）・lvNow | 王牌 Lv{n} | 本規格新寫 | `assist.ui.lvNow` |
+
+## 輔助牌出貨・一次性老闆小提示（第一次帶拿牌型／封色型王牌開打）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆・tip_assistCut | 拿他的牌，越早發動越划算。 | 本規格新寫 | `assist.tips.tip_assistCut` |
+| 老闆・tip_assistSeal | 封住那色，下一手他就出不了。 | 本規格新寫 | `assist.tips.tip_assistSeal` |
 
 ## 翻面・畫面字（王牌格的籤、結果句小字、頭上小章、吐司、領獎小字、規則卡、紀錄的章；{x} 由畫面代入）
 

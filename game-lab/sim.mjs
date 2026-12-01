@@ -96,6 +96,9 @@
 //   第 I 波 I-2 上場＋耐聽（scratchpad v5/wave-i SPEC-I §3、§5、§3.8、§5.7；engine 的 lineup 段；契約 wave-i/build2/CONTRACT.md）：
 //   --lineup on|off  ＝C.lineup.on（預設跟 content）　--wear on|off＝C.wear.on（沒給＝跟著 --lineup：兩個一起開關，SPEC-I §A-5）。量測一律寫明 --lineup on／off（content 開關改了也是同一份）
 //   --wearFrom k     v6 第 2 段：耐聽從第 k 位那一輪起（newRun wearFrom；跟上場制拆開；沒給＝content C.wear.start／startFirstRun，都沒有＝跟上場制）
+//   v6 第 3 段王牌＝輔助牌出貨（content C.assist.on true；scratchpad v6/s3/design.md、engine.md）：不加旗標＝出貨預設（王牌是輔助牌、出貨名單每派 2 張、開局 5 張、打贏回 1／3／藏家 2）；
+//     --apex＝同樣是輔助牌、多印發動表（試做 45 張要再加 --patch '{"assist":{"trial":true}}'）；--apex0＝現行 7 星（＝網址 ?apex=0）；--aceLv 2|3＝每張王牌都當 Lv k（王牌養成）；
+//     退回量法＝--patch '{"assist":{"on":false}}'（＝HEAD a605b245b 逐字；JSON 只差 patch 回聲欄）。assist 開著時 JSON 多 assist（名單、winHeal、第 5 張、養成等級）
 //   --hpx            v6 第 2 段：JSON 每格多 hpx（首戰開打時聲望滿的比例／平均剩幾成〔分段〕、打贏回多少、冬瓜茶每杯實回／洗唱片、耐聽分段、第一次聽膩在第幾位）；scratchpad v6/s2/design.md
 //   --lineupFrom k   上場制從第 k 位那一輪起（newRun lineupFrom；沒給＝content 的 from 11，--safety＝新帳號第一趟 firstRunFrom 11）　--bench n＝每趟替補格（newRun lineupBonus＝樂歷 Lv3；配件側袋另 +1）
 //   --lubase <json>  同 n、同 cap、同旗標、上場與耐聽都關的 --json：W2（會讀的到第 50 位 −4～+1 點、一般玩家中位 −3～+1 位、新手第 1–3 位死亡 ≥ 關 −1 點、到第 10 位 ≤ +2 點；n ≥ 4000 才判）、
@@ -194,6 +197,8 @@ const MODE = arg('mode', 'all');
 const CAP = +arg('cap', 300);
 const TIER = +arg('tier', 0);
 const APEX = argv.includes('--apex');
+const ACE_LV = +arg('aceLv', 0) | 0;   // v6 第 3 段：--aceLv 2｜3＝王牌養成等級（量 Lv2／Lv3 強度；新存檔＝1）
+const APEX0 = argv.includes('--apex0');   // v6 第 3 段：content.assist 開著時強制現行 7 星（＝網址 ?apex=0；量「只有開局 5 張」用）
 const NO_THIN = argv.includes('--no-thin');
 const HPX = argv.includes('--hpx');   // v6 第 2 段（scratchpad v6/s2/design.md）：JSON 每格多 hpx＝首戰開打時聲望（滿的比例、平均剩幾成，分段）、打贏回多少、冬瓜茶、耐聽分段；不給＝輸出逐字
 const APEX_ACE = arg('apex-ace', null);
@@ -522,6 +527,7 @@ function runOnce(pol, flow, i, A) {
   if (LUX && SAFETY) o0.firstRun = true;                                // 第 I 波 I-2：新帳號第一趟（--safety）上場制第 11 位起
   if (LU_FROM != null) o0.lineupFrom = LU_FROM;
   if (WEAR_FROM != null) o0.wearFrom = WEAR_FROM;
+  if (ACE_LV > 1) o0.aceLvs = Object.fromEntries(EN.apexCards(C).map(id => [id, ACE_LV]));   // v6 第 3 段王牌養成：每張王牌都當作 Lv k（content.assist 開著才有效）
   if (BENCH != null) o0.lineupBonus = BENCH;
   if (FACTAL_FOR) o0.facTal = FACTAL_FOR(o0.ace);                       // 第 D 波棒三：派樹
   if (FROM) { o0.from = FROM; o0.prologue = false; o0.relics = FROM_RELICS.slice(); }   // 中繼點開局（快速選秀）
@@ -624,7 +630,7 @@ function runOnce(pol, flow, i, A) {
     const wear0 = LU && run.stats.wear ? Object.assign({}, run.stats.wear) : null;
     const hb = HX && !prologue ? hxBand(d) : -1, hp0 = run.hp, mx0 = run.maxHp, hw0 = HX && run.stats.wear ? Object.assign({}, run.stats.wear) : null;
     if (hb >= 0 && att === 0) { const B = HX.b[hb]; B.f++; if (run.hp >= run.maxHp) B.full++; B.r += run.hp / Math.max(1, run.maxHp); B.miss += run.maxHp - run.hp; B.mx += run.maxHp; }
-    const f = EN.startFight(run, C, APEX ? { apex: true } : {});
+    const f = EN.startFight(run, C, APEX ? { apex: true } : APEX0 ? { apex: false } : {});
     if (TR && f) TR.push(['f', d, f.duel.e.hkey >>> 0]);
     if (!f) throw new Error('startFight null at ' + d);
     const duel = play(f.duel, pol, R, mem), hands = duel.stats.hands, by = duel.over.by;
@@ -970,7 +976,7 @@ function sparStep(run, pol, SP, X) {
       X.byRound[S.round] = (X.byRound[S.round] | 0) + 1; if (X.byRound[S.round] > 1) SP.multi++;
     } else if (ch.type === 'encAccept') {
       SP.accepted++;
-      const s = EN.encStart(run, C, APEX ? { apex: true } : {});
+      const s = EN.encStart(run, C, APEX ? { apex: true } : APEX0 ? { apex: false } : {});
       if (!s) throw new Error('encStart null at ' + run.pos);
       const duel = play(s.duel, pol, X.R, X.mem, s.view), fin = EN.encFinish(run, C, duel, { owned: X.ownedFn });
       if (fin.error) throw new Error('encFinish ' + fin.error);
@@ -1225,6 +1231,7 @@ const refs = [];                                                           // �
 const T3_N = 4000;
 const report = { N, CAP, TIER, FLOWS, GATE, CFG: Object.assign({}, CFG), trial: EN.trialCfg(C, TIER), economy: C.economy, patch: arg('patch', null) };
 if (APEX) report.apex = APEX_ACE || 'default';                           // 不開 --apex 時 JSON 跟以前逐字相同（不多 "apex": null）
+if (EN.assistCfg(C)) { const S = EN.assistCfg(C); report.assist = { mode: APEX0 ? '7star' : S.trial ? 'trial' : 'ship', list: S.list, winHeal: S.winHeal, gift5: S.gift5, encore: S.encore, aceLv: ACE_LV > 1 ? ACE_LV : 1 }; }   // v6 第 3 段（assist 關＝不多這個鍵）
 if (ACE_T) report.ace = ACE_T;
 if (UNLOCK) report.unlock = true;                                          // 不開 --unlock 時 JSON 跟以前逐字相同
 if (APEX_PARAMS) report.apexParams = APEX_PARAMS;

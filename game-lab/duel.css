@@ -445,3 +445,19 @@
 .dl .tile.apx.used.etag .cvw{opacity:1;-webkit-filter:none;filter:none}   /* 頂點卡用過、在等翻面：封面變淡、籤照樣看得清楚 */
 .dl .tile.apx.used.etag .cv{opacity:.42;-webkit-filter:grayscale(.7);filter:grayscale(.7)}
 .dl-rc .rc-row .tg.enc{background:var(--gold,#b8860b);color:#111}   /* 第 I 波翻面：成立那手的章 */
+/* ===== v6 第 3 段「王牌＝輔助牌」出貨（content.assist）：用過留虛線框、Lv 角標、拿牌演出、封色章 ===== */
+.dl .tile.apx.used::before{content:'';position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border:1px dashed #b5b5b5;pointer-events:none;z-index:1}   /* 用掉了：淡掉的封面外圍一圈虛線（跟 7 星王牌丟出去後那格一樣的框） */
+.dl .tile.apx .lvb{position:absolute;right:0;top:0;z-index:3;font:700 9px/13px var(--dl-mono);padding:0 3px;color:#111;background:var(--gold,#b8860b);letter-spacing:.02em;pointer-events:none}
+.dl .tile.apx.hold .lvb{right:15px}   /* 留著型的小金點在右上角：角標往左讓 */
+.dl .pile .bars i.cut{background:var(--red,#c11628);-webkit-animation:dlCut .85s ease-out forwards;animation:dlCut .85s ease-out forwards}
+@-webkit-keyframes dlCut{0%{background:var(--red,#c11628);transform:none}55%{background:var(--red,#c11628);transform:scaleY(1.4)}100%{background:#e4e4e4;transform:none}}
+@keyframes dlCut{0%{background:var(--red,#c11628);transform:none}55%{background:var(--red,#c11628);transform:scaleY(1.4)}100%{background:#e4e4e4;transform:none}}
+@media (prefers-reduced-motion:reduce){.dl .pile .bars i.cut{-webkit-animation:none;animation:none;background:#e4e4e4}}
+.dl .dl-fx .cutfx{position:absolute;display:flex;gap:4px;pointer-events:none;z-index:16}
+.dl .dl-fx .cutfx .cc{position:relative;display:block;width:40px;height:40px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.dl .dl-fx .cutfx .cc .cv{display:block;width:100%;height:100%;-webkit-filter:grayscale(.6);filter:grayscale(.6)}
+.dl .dl-fx .cutfx .cc b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font:900 10px/14px var(--dl-zh);color:var(--red,#c11628);background:#fff;border:1.5px solid currentColor;padding:0 2px;white-space:nowrap;letter-spacing:.04em}
+.dl .hint .sealst{position:absolute;right:6px;top:-15px;z-index:5;font:900 10px/14px var(--dl-zh);padding:0 4px;border:1.5px solid currentColor;background:#fff;letter-spacing:.06em;transform:rotate(-5deg);pointer-events:none;white-space:nowrap;color:var(--ink,#111)}
+.dl .hint .sealst[hidden]{display:none}
+.dl .hint .sealst.next{color:#8a8a8a}
+.dl .hint .sealst.on.c{color:var(--c,#1f5fae)}.dl .hint .sealst.on.o{color:var(--o,#6a3fa0)}.dl .hint .sealst.on.h{color:var(--h,#c11628)}

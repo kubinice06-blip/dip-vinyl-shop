@@ -12,11 +12,15 @@ import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems } from '../tools/check-content.mjs';
+import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems, assistProblems } from '../tools/check-content.mjs';
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EN = require(path.join(HERE, '../engine.js'));
-const C0 = require(path.join(HERE, '../content.js'));
+const C0S = require(path.join(HERE, '../content.js'));   // 出貨 content（v6 第 3 段 C.assist.on true＝王牌是輔助牌）
+// v6 第 3 段（content C.assist 出貨 on：正式遊戲預設王牌＝輔助牌、開局 5 張、打贏回 1／3／藏家 2、王牌養成）：舊段落（#1–#40）一律用 assist 關的拷貝（ASOFF）
+//   ＝HEAD a605b245b 的行為（沒給 o.apex＝7 星、送的四張、C.apexTrial 15 張；黃金與斷言照舊；sim n60 JSON 跟 HEAD 逐字）；出貨規則在 #41 用 C0S 驗
+const ASOFF = c => Object.assign({}, c, c && c.assist && typeof c.assist === 'object' ? { assist: Object.assign({}, c.assist, { on: false }) } : {});
+const C0 = ASOFF(C0S);
 const { ATTRS, BEATS, COUNTER_OF, CFG, TIERS } = EN;
 const QUICK = process.argv.includes('--quick');
 // 第 I 波安可（content.encore.on）關掉的 content 複本：改版前的黃金（run JSON／決策序列）都是沒有安可的引擎跑的，比對時用這份（安可的逐字現況另在 #32 驗）
@@ -1926,7 +1930,7 @@ section('20 頂點卡純輔助卡試做（?apex=1）：名單與能力、旗標�
 
   // (g) 結果句：notes 照 content 的樣板代入（{d}／{h}／{name}）；每個 op 有一句、≤25 字
   for (const [k, v] of Object.entries(AT.notes)) ok(typeof v === 'string' && [...v.replace(/\{[dhn]\w*\}/g, '12')].length <= 25, 'notes.' + k + ' ≤ 25 chars');
-  for (const op of Object.keys(EN.APEX_OPS)) if (op !== 'reveal') ok(EN.APEX_OPS[op].swapOnly ? ((C0.factions || {}).apexSwap || {}).notes[op] && !AT.notes[op] : AT.notes[op], 'notes for op ' + op);   // 第 D 波棒二：swapOnly（critAdd）只給 ?fac=1&apex=1 換一格，結果句在 C.factions.apexSwap.notes、C.apexTrial 不動
+  for (const op of Object.keys(EN.APEX_OPS)) if (op !== 'reveal') ok(EN.APEX_OPS[op].swapOnly ? ((C0.factions || {}).apexSwap || {}).notes[op] && !AT.notes[op] : EN.APEX_OPS[op].debuff ? ((C0.assist || {}).notes || {})[op] && !AT.notes[op] : AT.notes[op], 'notes for op ' + op);   // v6 第 3 段：debuff 原語（只給 C.assist 出貨卡）的結果句在 C.assist.notes   // 第 D 波棒二：swapOnly（critAdd）只給 ?fac=1&apex=1 換一格，結果句在 C.factions.apexSwap.notes、C.apexTrial 不動
 
   // (h) run：startFight 旗標下開 apexMode（序章那場不開）；打贏回 winHeal；舊存檔沒有 aceId＝預設那張；aceId 不在這派＝預設那張；存檔接著打照開打時的旗標
   { const run = EN.newRun(C, { seedKey: 'apx-run', runNo: 1, ace: 'pearl' });
@@ -6763,6 +6767,239 @@ section('40 v6 第 2 段 聲望不補滿＋飲料攤＋耐聽第一場（店主 
     }
     console.log('     repWear runs: ' + J({ runs, tea, wash, plus, bad }));
     ok(bad === 0 && tea > 0 && wash > 0 && plus > 0, 'smart runs: every choice legal; tea drunk, records washed, a second cup after tea', { bad, tea, wash, plus }); }
+});
+
+section('41 v6 第 3 段 王牌＝輔助牌出貨（content C.assist on；舊段落用 ASOFF）：關掉＝HEAD、預設輔助牌／?apex=0／序章 7 星／切磋也照、名單與 abil（abilLab 不讀、試做照舊翻面）、一場一次不佔這手不取亂數、debuff 四原語（抽牌含王牌也算與牌出完／封色一手與整場／明指／少一張可挑）、開局 5 張（序章劇本外排最後、種子、換派、isGift）、打贏回 1／3／2、王牌養成（純函式、立功、升級下一場生效）、舊存檔續玩、解鎖與藏家、check-content、策略整趟合法', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x);
+  const KS = Object.assign({}, C0, { cards: CARDS, bins: BINS });                                  // assist 關＝HEAD
+  const KA = Object.assign({}, C0S, { cards: CARDS, bins: BINS });                                 // 出貨
+  const KT = Object.assign({}, KA, { assist: Object.assign({}, C0S.assist, { trial: true }) });    // ?apex=1 試做
+  const L = C0S.assist.list, G5 = C0S.assist.gift5, WH = C0S.assist.winHeal, WIN = { kind: 'counter', toE: 99, toP: 0 }, NIL = { kind: 'tie', toE: 0, toP: 0 };
+  const withAbil = (K, card, ab) => Object.assign({}, K, { assist: Object.assign({}, K.assist, { abil: Object.assign({}, K.assist.abil, { [card]: ab }) }) });
+  const newA = (sk, K, o) => { const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})); const bp = EN.bargainPolicy(r, K); if (bp) EN.choose(r, K, bp); return r; };
+  const fire = (d, o) => EN.resolveTurn(d, Object.assign({}, EN.legalActions(d)[0], { apex: true }), o);
+  const playOut = (d, K) => { let g = 0; while (!d.over && g++ < 12) EN.resolveTurn(d, EN.policies.thoughtful(d, null, {}, K)); return d; };
+  const posOf = cls => { for (let p = 2; p < 40; p++) if (EN.classAt(p) === cls) return p; return null; };
+  const OKC = 'radiohead|ok computer', RALL = "les rallizes dénudés|'77 live";
+
+  // ---- 開關：出貨開、舊段落關；關著＝送四張、15 張試做名單、沒給 o.apex＝7 星 ----
+  ok(C0S.assist && C0S.assist.on === true && C0.assist.on === false, 'C.assist ships on; old sections pinned off (ASOFF)');
+  ok(TIERS.every(t => J(EN.giftsOf(KS, t)) === J(C0S.gifts[t]) && EN.apexList(KS, t).length === 15 && EN.apexAceId({ ace: t }, KS) === C0S.aces[t]), 'off: 4 gifts, 15-card trial list, default = C.aces');
+  { const r = newA('as-off', KS); ok(!EN.startFight(r, KS, {}).duel.apexMode && r.gifts.length === 4 && !('aceXp' in fwin(newA('as-off2', KS), KS)), 'off: 7-star without o.apex; 4 gifts; no aceXp'); }
+
+  // ---- 名單、abil、abilLab、翻面、擁有 ----
+  ok(TIERS.every(t => J(EN.apexList(KA, t).map(e => e.card)) === J(L[t]) && EN.apexAceId({ ace: t }, KA) === L[t][0]), 'on: apexList = ship list (2 per tier); default = list[0]');
+  ok(EN.apexAceId({ ace: 'heresy' }, KA) === RALL && EN.abilityOf(KA, RALL).op === 'reveal' && EN.abilityOf(KA, OKC).op === 'heal' && EN.abilityOf(KA, L.pearl[0]).op === 'theirStar', 'defaults: OK Computer heal / Zodiac borrow / Rallizes reveal (not Filth)');
+  ok(EN.apexList(KA, 'hall')[1].op === 'seal' && EN.apexList(KA, 'hall')[1].params.n === 1 && EN.apexList(KA, 'pearl')[1].op === 'deckCut' && EN.apexList(KA, 'pearl')[1].params.n === 1 && EN.apexList(KA, 'heresy')[1].params.n === 2, 'abil: Exodus seal 1 hand / 高柳 cut 1 / Kollaps cut 2');
+  ok(EN.apexList(KT, 'hall').length === 15 && EN.apexList(KT, 'hall').find(e => e.card === L.hall[1]).op === 'seal' && EN.apexList(KT, 'pearl').find(e => e.card === '1976|late summer of 1976 不插電現場實況').op === 'theirStar',
+    'trial: 15 cards with ship abil; abilLab not read (1976 keeps its C.apexTrial ability)');
+  ok(TIERS.every(t => L[t].every(id => !EN.abilityOf(KA, id).encore)) && TIERS.every(t => EN.apexList(KT, t).every(e => !!EN.abilityOf(KT, e.card).encore)), 'ship Lv1: no encore (assist.encore false); trial keeps encore');
+  ok(J(EN.ownedApex(KA, [], { tiers: ['pearl'] })) === J(L.pearl) && J(EN.ownedApex(KA, [C0S.aces.heresy], { tiers: ['heresy'] })) === J(L.heresy), 'ship: both list cards owned from the start; an owned Filth is not listed');
+
+  // ---- 預設輔助牌、?apex=0、序章 7 星（5 張：劇本外排牌堆最後）、切磋 ----
+  { const r = newA('as-on', KA); ok(r.bag.length === 8 && r.gifts.length === 5, 'on: bag 5 gifts + 3 bargain');
+    const d = EN.startFight(r, KA, {}).duel; ok(d.apexMode && d.p.ability.id === 'okc-airbag' && !EN.legalActions(d).some(a => a.ace) && !EN.isLegal(d, { ace: true, attr: 'c' }), 'on: apexMode by default (OK Computer); the ace is not a playable record');
+    ok(!EN.startFight(newA('as-on', KA), KA, { apex: false }).duel.apexMode, 'on: o.apex false = 7-star (?apex=0)'); }
+  { const r = EN.newRun(KA, { seedKey: 'as-pro', runNo: 1, ace: 'pearl' }); ok(r.prologue === 'pending' && r.bag.length === 5 && r.gifts.length === 5, 'on: prologue run bag 5', r.bag);
+    EN.choose(r, KA, EN.bargainPolicy(r, KA));
+    const f = EN.startFight(r, KA, { tutorial: true }), sc = C0S.tutorial.script.pearl;
+    ok(!f.duel.apexMode && J(f.duel.p.hand.slice(0, 4).map(c => c.id)) === J(sc.hand) && f.duel.p.hand[4].id === r.bag[5] && f.duel.p.draw[f.duel.p.draw.length - 1].id === G5.pearl,
+      'on: prologue stays 7-star; script hand + 1st bargain; 5th gift last in pile', f.duel.p.hand.map(c => c.id)); }
+  { const fake = (sk, pos) => ({ seedKey: sk, runNo: 2, pos, prologue: 'done', pending: null, over: null, duel: null, dare: null });
+    let r = null;
+    for (let s = 0; s < 300 && !r; s++) for (let p = 6; p <= 20 && !r; p++) {
+      if (EN.classAt(p) !== 'normal' || !EN.encOffer(fake('as-spar' + s, p), KA)) continue;
+      const x = newA('as-spar' + s, KA); EN.jumpTo(x, KA, p); if (EN.nextStep(x) === 'fight' && EN.encOffer(x, KA)) r = x;
+    }
+    if (ok(!!r, 'spar: found an offer')) {
+      for (const ch of EN.lineupPrep(r, KA)) EN.choose(r, KA, ch);
+      if (r.lineupDue && EN.runPolicy(r, KA)) EN.choose(r, KA, EN.runPolicy(r, KA));   // 換輪挑上場（出貨 content 上場制開著）
+      EN.choose(r, KA, { type: 'encOpen' }); ok(EN.choose(r, KA, { type: 'encAccept' }).ok, 'spar: accepted');
+      const s1 = EN.encStart(r, KA, {}), s0 = EN.encStart(r, KA, { apex: false });
+      ok(s1 && s1.duel.apexMode && s1.duel.p.ability && s0 && !s0.duel.apexMode, 'spar: assist by default (same as the main fight); {apex:false} = 7-star');
+      playOut(s1.duel, KA); ok(!('aceXp' in EN.encFinish(r, KA, s1.duel, {})), 'spar: no aceXp');
+    } }
+
+  // ---- 一場一次、不佔這手、不取亂數 ----
+  { const r = newA('as-once', KA, { ace: 'pearl' }), d = EN.startFight(r, KA, {}).duel;
+    const rng0 = d.rng, n0 = d.n, h0 = J(d.p.hand.map(c => c.id)), ev = EN.activateApex(d);
+    ok(ev.length === 1 && ev[0].t === 'apex' && d.rng === rng0 && d.n === n0 && J(d.p.hand.map(c => c.id)) === h0, 'activateApex: one event, no RNG, hand number and hand unchanged');
+    ok(!EN.canApex(d) && EN.activateApex(d).length === 0 && EN.view(d).apex.used && !EN.isLegal(d, Object.assign({}, EN.legalActions(d)[0], { apex: true })), 'once per fight: canApex false, second activate [], act.apex illegal');
+    const a = EN.legalActions(d)[0], id = d.p.hand[a.i].id, ev2 = EN.resolveTurn(d, a), c = ev2.find(e => e.t === 'clash');
+    ok(c && c.pCard && c.pCard.id === id && (d.over || d.n === n0 + 1), 'the hand still plays a record (the ace does not take the hand)'); }
+  { const K = withAbil(KA, L.pearl[1], { id: 'x-seal-all', name: 'x', text: 'x', timing: 'duel', op: 'seal', params: {}, hold: null, fact: 'x' });
+    let bad = 0;
+    for (const [K2, aceId, tier] of [[KA, L.hall[1], 'hall'], [KA, L.pearl[1], 'pearl'], [KA, L.heresy[1], 'heresy'], [K, L.pearl[1], 'pearl'], [KA, L.heresy[0], 'heresy']]) for (let s = 0; s < 4; s++) {
+      const r = newA('as-rng-' + tier + s, K2, { ace: tier, aceId }); EN.jumpTo(r, K2, 1 + s * 3); const d = EN.startFight(r, K2, {}).duel, dB = JSON.parse(J(d));
+      const r0 = d.rng; EN.activateApex(d); if (d.rng !== r0) bad++;
+      for (let k = 0; k < 4 && !d.over && !dB.over; k++) { EN.resolveTurn(d, EN.legalActions(d)[0], { debugOutcome: NIL }); EN.resolveTurn(dB, EN.legalActions(dB)[0], { debugOutcome: NIL }); if (d.rng !== dB.rng) bad++; }
+    }
+    ok(bad === 0, 'debuffs and reveal never touch duel.rng (same RNG stream as not firing)', bad); }
+
+  // ---- debuff：抽牌（最大的、不拿王牌、王牌也算、牌出完＝比聲望、沒牌可拿）----
+  { let pileEnd = 0, n = 0;
+    for (let s = 0; s < 12; s++) {
+      const r = newA('as-cut-' + s, KA, { ace: 'heresy', aceId: L.heresy[1] }), d = EN.startFight(r, KA, {}).duel;
+      const before = d.e.pile.concat(d.e.hand.filter((c, k) => k !== d.plan.idx)).filter(c => !c.tier), top = Math.max(...before.map(c => EN.peak(c))), left0 = d.e.pile.length + d.e.hand.length;
+      const ev = fire(d), a = ev.find(e => e.t === 'apex');
+      ok(a && a.cut.length === 2 && a.cut.every(id => !CARDS[id].tier) && EN.peak(CARDS[a.cut[0]]) === top, 'deckCut 2: removes the top non-ace cards', a && a.cut);
+      ok(J(EN.view(d).eCutIds) === J(a.cut) && (d.over || d.e.pile.length + d.e.hand.length === left0 - 3), 'deckCut: view.eCutIds; his cards left −2 (−1 played)');
+      const c = ev.find(e => e.t === 'clash'); ok(c.notes.some(x => x.apex && x.op === 'deckCut' && x.text === C0S.assist.notes.deckCut.replace('{d}', 2)), 'deckCut: result note');
+      playOut(d, KA); n++; if (d.over.by === 'pile') pileEnd++;
+      ok(d.n <= Math.min(6, d.e.deckSize - 2), 'deckCut: fight ends by his last card', { n: d.n, size: d.e.deckSize });
+    }
+    ok(pileEnd > 0, 'deckCut: some fights end by pile (比聲望)', { pileEnd, n }); }
+  { const one = newA('as-cut1', KA, { ace: 'pearl', aceId: L.pearl[1] }), d1 = EN.startFight(one, KA, {}).duel, a1 = fire(d1).find(e => e.t === 'apex');
+    ok(a1 && a1.cut.length === 1, '侵蝕: cut 1');
+    const bp = posOf('boss'), K = withAbil(KA, L.heresy[1], { id: 'x-cut-ace', name: 'x', text: 'x', timing: 'hand', op: 'deckCut', params: { n: 2, ace: true }, hold: null, fact: 'x' });
+    let aceCut = 0, aceKept = 0;
+    for (let s = 0; s < 8; s++) for (const KK of [KA, K]) {
+      const r = newA('as-cutace-' + s, KK, { ace: 'heresy', aceId: L.heresy[1] }); EN.jumpTo(r, KK, bp); const d = EN.startFight(r, KK, {}).duel;
+      const left = d.e.pile.concat(d.e.hand.filter((c, k) => k !== d.plan.idx)).some(c => c.tier), a = EN.activateApex(d)[0];
+      if (KK === KA) { if (a.cut.some(id => CARDS[id] && CARDS[id].tier)) aceKept = -99; else if (left) aceKept++; }
+      else if (left && CARDS[a.cut[0]] && CARDS[a.cut[0]].tier) aceCut++;
+      else if (left) aceCut = -99;
+    }
+    ok(aceKept > 0 && aceCut > 0, 'boss: deckCut never takes his 7-star ace by default; ace:true takes it first', { aceKept, aceCut });
+    const r = newA('as-cut0', KA, { ace: 'pearl', aceId: L.pearl[1] }), d = EN.startFight(r, KA, {}).duel;
+    d.e.pile = []; d.e.hand = [d.e.hand[d.plan.idx]]; d.plan.idx = 0;   // 造「他只剩這手要出的那張」（客人 6–7 張、6 手內一般碰不到）
+    const ev = fire(d), a = ev.find(e => e.t === 'apex'), c = ev.find(e => e.t === 'clash');
+    ok(a && a.cut.length === 0 && c.notes.some(x => x.op === 'deckCut' && x.text === C0S.assist.notes.deckCut0) && d.over && d.over.by === 'pile', 'deckCut with only the played card left: nothing cut, deckCut0 note; fight ends by pile', [a, d.over]); }
+  // ---- 封色（出貨＝下一手；整場版）、明指、少一張可挑 ----
+  { let bad = 0, hands = 0, one = 0, oneBad = 0;
+    const KW = withAbil(KA, L.hall[1], { id: 'x-seal-all', name: 'x', text: 'x', timing: 'duel', op: 'seal', params: {}, hold: null, fact: 'x' });
+    for (let s = 0; s < 12; s++) {
+      const r = newA('as-seal-' + s, KA, { ace: 'hall', aceId: L.hall[1] }); EN.jumpTo(r, KA, 1 + (s % 9)); const d = EN.startFight(r, KA, {}).duel;
+      const ev = fire(d), x = (ev.find(e => e.t === 'apex') || {}).seal, c0 = ev.find(e => e.t === 'clash');
+      ok(!!x && ATTRS.includes(x) && c0.notes.some(y => y.op === 'seal' && y.text === C0S.assist.notes.seal.replace('{x}', EN.ZH[x])), 'seal: picked a color, note', x);
+      if (!d.over) { const v = EN.view(d); if (v.eSeal !== x) oneBad++; const e2 = EN.resolveTurn(d, EN.policies.thoughtful(d, null, {}, KA)), c = e2.find(e => e.t === 'clash'); one++; if (c && c.eAttr === x && !c.eAce) oneBad++; }
+      if (!d.over) { const v = EN.view(d); if (v.eSeal || v.eSealNext) oneBad++; }
+      const rw = newA('as-sealw-' + s, KW, { ace: 'hall', aceId: L.hall[1] }); EN.jumpTo(rw, KW, 1 + (s % 9)); const dw = EN.startFight(rw, KW, {}).duel;
+      fire(dw); let g = 0; while (!dw.over && g++ < 10) { const sealed = EN.view(dw).eSeal; const e2 = EN.resolveTurn(dw, EN.policies.thoughtful(dw, null, {}, KW)); const c = e2.find(e => e.t === 'clash'); if (!sealed) { bad++; continue; } hands++; if (c && c.eAttr === sealed && !c.eAce) bad++; }
+    }
+    ok(oneBad === 0 && one >= 6, 'Exodus seal: only the next hand is sealed (he never plays that color there); then lifted', { oneBad, one });
+    ok(bad === 0 && hands >= 12, 'seal (whole fight): he never plays the sealed color afterwards', { bad, hands }); }
+  { let plainBad = 0, capBad = 0, hands = 0;
+    const KP = withAbil(KA, L.heresy[1], { id: 'x-plain', name: 'x', text: 'x', timing: 'duel', op: 'plainHint', params: {}, hold: null, fact: 'x' });
+    const KC = withAbil(KA, L.pearl[1], { id: 'x-cap', name: 'x', text: 'x', timing: 'duel', op: 'eHandCap', params: { n: 2 }, hold: null, fact: 'x' });
+    for (let s = 0; s < 12; s++) {
+      const r2 = newA('as-plain-' + s, KP, { ace: 'heresy', aceId: L.heresy[1] }); EN.jumpTo(r2, KP, 11 + s); const d2 = EN.startFight(r2, KP, {}).duel;
+      fire(d2); let g = 0; while (!d2.over && g++ < 10) { hands++; if (EN.view(d2).hint.kind !== 'one' || !EN.view(d2).ePlain) plainBad++; EN.resolveTurn(d2, EN.policies.thoughtful(d2, null, {}, KP)); }
+      const r3 = newA('as-cap-' + s, KC, { ace: 'pearl', aceId: L.pearl[1] }); const d3 = EN.startFight(r3, KC, {}).duel;
+      fire(d3); g = 0; while (!d3.over && g++ < 10) { if (EN.view(d3).eHandN > 2 || EN.view(d3).eHandCap !== 2) capBad++; EN.resolveTurn(d3, EN.policies.thoughtful(d3, null, {}, KC)); }
+    }
+    ok(plainBad === 0 && hands > 20, 'plainHint: every later hint is explicit', { plainBad, hands }); ok(capBad === 0, 'eHandCap: his hand ≤ 2 afterwards', capBad); }
+
+  // ---- 開局 5 張：種子、Lv12 種子 4、換派、isGift、舊的一趟不補 ----
+  ok(TIERS.every(t => EN.giftsOf(KA, t).length === 5 && EN.giftsOf(KA, t)[4] === G5[t] && !!(CARDS[G5[t]] || {}).pitch && !CARDS[G5[t]].tier), 'on: giftsOf = 4 + 5th (non-apex, has a pitch)');
+  { const SEEDS = C0S.bargain.pool.slice(0, 4);
+    const r3 = EN.newRun(KA, { seedKey: 'as-seed3', runNo: 2, ace: 'pearl', prologue: false, seeds: SEEDS.slice(0, 3) }), r4 = EN.newRun(KA, { seedKey: 'as-seed4', runNo: 2, ace: 'pearl', prologue: false, seeds: SEEDS, seedMax: 4 });
+    ok(r3.bag.length === 5 && J(r3.gifts) === J(EN.giftsOf(KA, 'pearl').slice(0, 2)) && r4.bag.length === 5 && r4.gifts.length === 1, 'seeds 3 → 2 gifts; seedMax 4 → 1 gift (bag stays 5)', [r3.gifts, r4.gifts]);
+    const r = EN.newRun(KA, { seedKey: 'as-sw', runNo: 2, ace: 'hall', prologue: false }), sw = EN.switchAce(r, KA, 'pearl');
+    ok(sw.ok && r.ace === 'pearl' && J(r.gifts) === J(EN.giftsOf(KA, 'pearl')) && r.bag.length === 5 && EN.isGift(r, KA, G5.pearl) && !EN.isGift(r, KA, G5.hall), 'switchAce: the 5 gifts swap to the new tier; isGift knows the 5th', sw);
+    const old = EN.newRun(KS, { seedKey: 'as-old4', runNo: 2, ace: 'hall', prologue: false }); EN.choose(old, KS, EN.bargainPolicy(old, KS));
+    const o2 = JSON.parse(J(old)); ok(o2.gifts.length === 4 && EN.startFight(o2, KA, {}).duel.apexMode && o2.gifts.length === 4 && o2.bag.length === 7, 'old run (4 gifts) continues under ship content: no 5th added; next fight is assist'); }
+
+  // ---- 打贏回：一般 1、菁英 3、藏家 2（輔助牌）；7 星（?apex=0）藏家照 C.trial ----
+  { const got = {}; for (const cls of ['normal', 'elite', 'boss']) for (const apex of [true, false]) {
+      const r = newA('as-heal-' + cls, KA); EN.jumpTo(r, KA, posOf(cls)); r.hp = 4; const f = EN.startFight(r, KA, apex ? {} : { apex: false });
+      let g = 0; while (!f.duel.over && g++ < 12) EN.resolveTurn(f.duel, EN.legalActions(f.duel)[0], { debugOutcome: WIN }); got[cls + (apex ? '' : '7')] = EN.finishFight(r, KA).heal; }
+    const T = EN.trialCfg(KA, 0);
+    ok(got.normal === WH.normal && got.elite === WH.elite && got.boss === WH.boss && got.boss7 === T.heal && got.normal7 === T.healNormal, 'winHeal: assist normal/elite/boss = 1/3/2; 7-star boss = C.trial.heal', got); }
+
+  // ---- 王牌養成：純函式 ----
+  { const NE = C0S.assist.grow.need, EX = L.hall[1];
+    ok(J([0, NE[0] - 1, NE[0], NE[1] - 1, NE[1], 999].map(x => EN.aceLvOf(KA, x))) === J([1, 1, 2, 2, 3, 3]) && EN.aceLvOf(KS, 999) === 1, 'aceLvOf: grow.need; off = 1');
+    ok(J(EN.fixAceXp(KA, { [OKC]: 3, nope: 5, [EX]: -1, [RALL]: 2.5, [L.pearl[0]]: 12 })) === J({ [OKC]: 3, [L.pearl[0]]: 12 }) && J(EN.fixAceXp(KA, [1])) === '{}' && J(EN.fixAceXp(KA, null)) === '{}', 'fixAceXp: apex ids, positive integers only');
+    ok(J(EN.aceLvsOf(KA, { [OKC]: NE[0], [EX]: NE[0] - 1, [RALL]: NE[1], nope: 99 })) === J({ [OKC]: 2, [RALL]: 3 }) && J(EN.aceLvsOf(KA, undefined)) === '{}' && J(EN.aceLvsOf(KS, { [OKC]: 99 })) === '{}', 'aceLvsOf: only ≥2; no save = {}; off = {}');
+    const X0 = { [OKC]: NE[0] - 1 }, g1 = EN.aceGain(KA, X0, OKC, 1), g0 = EN.aceGain(KA, X0, OKC, 0), gx = EN.aceGain(KA, X0, 'nope', 1), g2 = EN.aceGain(KA, {}, EX, 1);
+    ok(g1.up && g1.lv0 === 1 && g1.lv === 2 && g1.after === NE[0] && g1.xp[OKC] === NE[0] && X0[OKC] === NE[0] - 1 && g1.ability && g1.ability.lv === 2 && !!g1.ability.encore, 'aceGain: crossing need[0] = up to Lv2 (learns encore); input not mutated', g1);
+    ok(!g0.up && g0.after === NE[0] - 1 && !gx.up && gx.id === null && J(gx.xp) === J(X0) && !g2.up && g2.xp[EX] === 1 && g2.ability === null, 'aceGain: n 0 / unknown id / below need = no level up');
+    const v0 = EN.aceGrowView(KA, OKC, 0), v1 = EN.aceGrowView(KA, OKC, NE[0] + 2), v2 = EN.aceGrowView(KA, OKC, NE[1]);
+    ok(v0.lv === 1 && v0.next === NE[0] && v0.left === NE[0] && v0.nextKind === 'encore' && !v0.ability.encore && !!v0.nextAbility.encore && !v0.max, 'aceGrowView Lv1: next Lv2 learns encore', v0);
+    ok(v1.lv === 2 && v1.next === NE[1] && v1.left === NE[1] - NE[0] - 2 && v1.nextKind === 'encN' && v1.nextN === 2 && v1.nextAbility.encore.n === 2, 'aceGrowView Lv2: next = encore bonus 2', v1);
+    ok(v2.lv === 3 && v2.max && v2.next === null && v2.left === null && v2.nextKind === null && v2.nextAbility === null && v2.ability.encore.n === 2 && EN.aceGrowView(KS, OKC, 5) === null, 'aceGrowView Lv3 = max; off = null', v2); }
+  // ---- 王牌養成：開打、立功、升級下一場生效 ----
+  { const r = newA('as-lv', KA, { aceLvs: { [OKC]: 3, nope: 2 } }); ok(J(r.aceLvs) === J({ [OKC]: 3 }), 'newRun keeps valid aceLvs > 1', r.aceLvs);
+    const d = EN.startFight(r, KA, {}).duel, g3 = C0S.assist.grow.cards[OKC][1];
+    ok(d.p.ability.lv === 3 && EN.view(d).apex.lv === 3 && d.p.ability.encore && d.p.ability.encore.n === g3.encN && d.encNum[d.p.ability.encore.give] === g3.encN && !EN.abilityOf(KA, OKC).encore && !EN.abilityOf(KA, OKC, 2).encore.n,
+      'Lv3 OK Computer: encore bonus 2 in duel.encNum; view.apex.lv; Lv1 no encore, Lv2 encore');
+    ok(!('aceLvs' in newA('as-lv0', KS, { aceLvs: { [OKC]: 3 } })) && !('lv' in EN.view(EN.startFight(newA('as-lv1', KA), KA, {}).duel).apex), 'off: no run.aceLvs; Lv1: no view.apex.lv');
+    const r2 = newA('as-lvup', KA); const d1 = EN.startFight(r2, KA, {}).duel; ok(!d1.p.ability.lv && !d1.p.ability.encore, 'before: Lv1');
+    ok(EN.setAceLv(r2, KA, OKC, 2) && r2.aceLvs[OKC] === 2 && d1.p.ability.lv == null, 'setAceLv mid-fight: run updated, the running fight keeps its ability');
+    let g = 0; while (!d1.over && g++ < 12) EN.resolveTurn(d1, EN.legalActions(d1)[0], { debugOutcome: WIN }); EN.finishFight(r2, KA);
+    while (r2.pending) EN.choose(r2, KA, EN.cPolicy(r2, KA, {}));
+    const d2 = EN.startFight(r2, KA, {}).duel; ok(d2.p.ability.lv === 2 && !!d2.p.ability.encore, 'after setAceLv: next fight is Lv2 with encore');
+    ok(EN.setAceLv(r2, KA, OKC, 1) && !('aceLvs' in r2) && !EN.setAceLv(r2, KS, OKC, 2) && !EN.setAceLv(r2, KA, 'nope', 2), 'setAceLv Lv1 removes; off / unknown = false'); }
+  { const r = newA('as-xp', KA, { ace: 'heresy' }); r.hp = 8; const d = EN.startFight(r, KA, {}).duel;
+    fire(d, { debugOutcome: WIN }); const o = EN.finishFight(r, KA);
+    ok(o.win && o.aceXp === 1 && o.heal === WH.normal, 'won with the ace fired: aceXp 1', o);
+    const r2 = newA('as-xp2', KA, { ace: 'heresy' }), d2 = EN.startFight(r2, KA, {}).duel; EN.resolveTurn(d2, EN.legalActions(d2)[0], { debugOutcome: WIN });
+    ok(EN.finishFight(r2, KA).aceXp === 0, 'won without firing: aceXp 0');
+    const r3 = newA('as-xp3', KA, { ace: 'heresy' }), d3 = EN.startFight(r3, KA, {}).duel; fire(d3, { debugOutcome: { kind: 'countered', toE: 0, toP: 99 } });
+    ok(EN.finishFight(r3, KA).aceXp === 0, 'fired but lost: aceXp 0');
+    const r4 = newA('as-xp4', KA, { ace: 'heresy' }), d4 = EN.startFight(r4, KA, { apex: false }).duel; let g = 0; while (!d4.over && g++ < 12) EN.resolveTurn(d4, EN.legalActions(d4)[0], { debugOutcome: WIN });
+    ok(!('aceXp' in EN.finishFight(r4, KA)), '7-star fight (?apex=0): no aceXp');
+    const rp = EN.newRun(KA, { seedKey: 'as-xpp', runNo: 1, ace: 'hall' }); EN.choose(rp, KA, EN.bargainPolicy(rp, KA)); const fp = EN.startFight(rp, KA, { tutorial: true });
+    g = 0; while (!fp.duel.over && g++ < 12) EN.resolveTurn(fp.duel, EN.legalActions(fp.duel)[0], { debugOutcome: WIN }); ok(!('aceXp' in EN.finishFight(rp, KA)), 'prologue: no aceXp'); }
+
+  // ---- 舊存檔續玩：試做卡回預設、打到一半的 7 星那場照打完、沒有 aceXp ----
+  { const r = newA('as-old', KS, { ace: 'heresy' }); r.aceId = 'swans|filth';
+    const o = JSON.parse(J(r)); ok(EN.apexAceId(o, KA) === RALL, 'old run with a non-listed ace (Filth) → the tier default (Rallizes)');
+    const f = EN.startFight(r, KS, {}); EN.resolveTurn(f.duel, EN.legalActions(f.duel)[0], { debugOutcome: NIL });
+    const saved = JSON.parse(J(r)), f2 = EN.startFight(saved, KA, {});
+    ok(f2.resumed && !f2.duel.apexMode && EN.legalActions(f2.duel).some(a => a.ace), 'mid-fight save (7-star) resumes as 7-star under ship content');
+    let g = 0; while (!f2.duel.over && g++ < 12) EN.resolveTurn(f2.duel, EN.legalActions(f2.duel)[0], { debugOutcome: WIN });
+    const out = EN.finishFight(saved, KA); ok(out.win && !('aceXp' in out), 'that fight gives no aceXp');
+    while (saved.pending) EN.choose(saved, KA, EN.cPolicy(saved, KA, {}));
+    const f3 = EN.startFight(saved, KA, {}); ok(f3.duel.apexMode && f3.duel.p.ability.id === EN.abilityOf(KA, RALL).id, 'next fight: assist (Rallizes)'); }
+
+  // ---- 解鎖與藏家：解鎖那派帶名單第 1 張；三派都開不帶試做卡；換王牌能換兩張 ----
+  { const one = { unlocked: ['hall'], start: 'hall', apexOwned: [] };
+    const ra = EN.newRun(KA, Object.assign({ seedKey: 'as-unl', runNo: 2, ace: 'hall', prologue: false }, one)), rs = EN.newRun(KS, Object.assign({ seedKey: 'as-unl', runNo: 2, ace: 'hall', prologue: false }, one));
+    const nx = EN.nextUnlock(['hall']);
+    ok(ra.bossCard === EN.apexAceId({ ace: nx }, KA) && rs.bossCard === C0S.aces[nx], 'unlock boss carries the tier default (ship: list[0]; off: C.aces)', [ra.bossCard, rs.bossCard]);
+    ok(J(EN.aceChoices(ra, KA).apex) === J(L.hall), 'aceChoices: both hall cards');
+    const all = { unlocked: TIERS.slice(), start: 'hall', apexOwned: [] }; let legacy = 0, trial = 0;
+    for (let s = 0; s < 6; s++) {
+      const a = EN.newRun(KA, Object.assign({ seedKey: 'as-all' + s, runNo: 2, ace: 'hall', prologue: false }, all)), b = EN.newRun(KS, Object.assign({ seedKey: 'as-all' + s, runNo: 2, ace: 'hall', prologue: false }, all));
+      if (a.bossCard === C0S.aces[a.bossAce]) legacy++; if (b.bossCard !== C0S.aces[b.bossAce]) trial++;
+    }
+    ok(legacy === 6 && trial === 6, 'all tiers unlocked: ship boss = legacy 7-star; off (?apex=1) = a trial card', { legacy, trial });
+    ok(J(EN.aceChoices(EN.newRun(KA, Object.assign({ seedKey: 'as-all', runNo: 2, ace: 'pearl', prologue: false }, all)), KA).apex) === J([].concat(L.hall, L.pearl, L.heresy)), 'aceChoices all tiers: the 6 ship cards'); }
+
+  // ---- check-content：出貨過、壞的抓得到 ----
+  { ok(assistProblems(KA, EN).length === 0, 'assistProblems: ship content passes', assistProblems(KA, EN).slice(0, 5));
+    const bad = patch => assistProblems(Object.assign({}, KA, { assist: Object.assign({}, KA.assist, patch) }), EN).length;
+    const n = {
+      list3: bad({ list: Object.assign({}, L, { hall: L.hall.concat([L.pearl[0]]) }) }),
+      op: bad({ abil: Object.assign({}, KA.assist.abil, { [L.hall[1]]: Object.assign({}, KA.assist.abil[L.hall[1]], { op: 'nope' }) }) }),
+      cutN: bad({ abil: Object.assign({}, KA.assist.abil, { [L.heresy[1]]: Object.assign({}, KA.assist.abil[L.heresy[1]], { params: { n: 9 } }) }) }),
+      gift: bad({ gift5: Object.assign({}, G5, { hall: C0S.gifts.hall[0] }) }),
+      apexGift: bad({ gift5: Object.assign({}, G5, { hall: OKC }) }),
+      need: bad({ grow: Object.assign({}, KA.assist.grow, { need: [10, 5] }) }),
+      encN: bad({ grow: Object.assign({}, KA.assist.grow, { cards: Object.assign({}, KA.assist.grow.cards, { [OKC]: [{ encore: true }, { encN: 9 }] }) }) }),
+      heal: bad({ winHeal: { normal: 1 } }),
+      notes: bad({ notes: Object.assign({}, KA.assist.notes, { deckCut: undefined }) }),
+      onStr: bad({ on: 'yes' }),
+    };
+    ok(Object.values(n).every(x => x > 0), 'assistProblems catches broken fields', n); }
+
+  // ---- 策略整趟（出貨名單兩張 × 三派 × 兩種策略）：每個選擇合法、輔助牌常發動 ----
+  { let bad = 0, fired = 0, fights = 0;
+    for (let s = 0; s < (QUICK ? 6 : 18); s++) {
+      const t = TIERS[s % 3], r = newA('as-run-' + s, KA, { ace: t, aceId: L[t][Math.floor(s / 3) % 2] }), R = lcg(EN.fnv1a32('as-run-' + s)), mem = {}, pol = s % 4 < 2 ? 'thoughtful' : 'novice';
+      for (let g = 0; g < 3000 && !r.over && r.pos <= 16; g++) {
+        if (r.pending) { const x = EN.choose(r, KA, EN.cPolicy(r, KA, {})); if (!x.ok) { bad++; break; } continue; }
+        for (const ch of EN.lineupPrep(r, KA)) EN.choose(r, KA, ch);
+        if (r.lineupDue && EN.runPolicy(r, KA)) { EN.choose(r, KA, EN.runPolicy(r, KA)); continue; }
+        if (EN.canShop(r)) for (const ch of EN.shopPolicy(r, KA, 'smart')) EN.choose(r, KA, ch);
+        const f = EN.startFight(r, KA, {}); let k = 0; while (!f.duel.over && k++ < 20) { const a = EN.policies[pol](f.duel, R, mem, KA); if (!EN.isLegal(f.duel, a)) { bad++; break; } EN.resolveTurn(f.duel, a); }
+        fights++; if (f.duel.p.aceUsed) fired++; EN.finishFight(r, KA);
+      }
+    }
+    ok(bad === 0 && fired > fights * 0.6, 'smart runs with ship content: legal; the ace fires', { bad, fired, fights }); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

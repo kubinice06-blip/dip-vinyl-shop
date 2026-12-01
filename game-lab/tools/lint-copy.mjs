@@ -19,6 +19,7 @@
 //      rarityTag、tonightLinesTag、tutorial steps[].tag／uiTag、shopLineTags、shopUiTag、bargainTag、summaryTag、trialTag（無限試煉 C.trial.ui／levelUp／notes）、seedsTag（從唱片櫃挑牌開局 C.seeds.ui）、
 //      dailyTag（今日推薦集點卡 C.daily，第 B 波）、
 //      tunesTag／radioTag（頻率八格的名字與收音機，v5 第六項第二期）、apexTrialTag（頂點卡純輔助卡試做 ?apex=1：能力名 ≤8、說明 ≤25、畫面字、小提示 ≤20、結果句 ≤25）、
+//      assistTag（v6 第 3 段輔助牌出貨 C.assist：debuff 能力名 ≤8、說明 ≤25、結果句 ≤25、畫面字 ≤30、頁尾 ≤48、小提示 ≤20）、
 //      factionsTag（第 D 波棒二三流派 ?fac=1：派系卡 ≤34、本派選項 名 ≤6 說明 ≤24、結果行小字 ≤16、換一格 ≤25、畫面字 ≤25）、pitches.json）；
 //      無限試煉沒有打烊、第二夜：C.night、C.secondNight 不准回來；畫面字不准再寫「今晚來客／打烊／再來一夜／今晚賣完」
 //      FIXLIST 6：畫面不寫誠實度（C.honesty 只有 q、沒有 zh；不准有 honestyTag）、客人沒有副標（enemies[*].title）；
@@ -620,6 +621,28 @@ if (C.apexTrial) {
   for (const [k, v] of Object.entries(A.tips || {})) one('apexTrial.tips.' + k, v, '頂點卡試做・一次性老闆小提示（第一次看到能力框／第一次「沒作用」）', 20, '老闆');
   for (const [k, v] of Object.entries(A.notes || {})) one('apexTrial.notes.' + k, v, '頂點卡試做・結果行補的一句（{d}＝這手王牌替你多賺／少扣幾點、{h}＝回幾聲望、{name}＝能力名）', 25);
   for (const [k, v] of Object.entries(A.holdNotes || {})) one('apexTrial.holdNotes.' + k, v, '頂點卡試做・結果行補的一句（{d}＝這手王牌替你多賺／少扣幾點、{h}＝回幾聲望、{name}＝能力名）', 25);
+}
+// v6 第 3 段「王牌＝輔助牌」出貨（C.assist、assistTag；scratchpad v6/s3）：出貨三張 debuff 能力（名 ≤8、說明 ≤25）、結果句 ≤25、畫面字 ≤30（規則卡頁尾那行、序章換句照原句長度）、
+//   老闆小提示 ≤20（不算 {x}）；abilLab（量過沒出貨）、grow.numbers（量過不用）不上畫面、不列；fact 不上畫面
+if (C.assist) {
+  const A = C.assist, TZ = { hall: '經典流', pearl: '冷門流', heresy: '異端流' }, TM = ((C.apexTrial || {}).ui || {}).timing || {};
+  const one = (where, v, scene, max, who, text) => {
+    if (typeof v !== 'string' || !v) { err(where, '不是字串'); return; }
+    if (!TAG_OK(C.assistTag)) err(where, '沒有 tag（assistTag）');
+    if (max && len(v.replace(/\{\w+\}/g, '')) > max) err(where, '超過 ' + max + ' 字（不算 {x}）：' + v);
+    add({ scene, where, who: who || '（畫面字）', key: where.split('.').pop(), text: text || v, tag: C.assistTag });
+  };
+  for (const [id, x] of Object.entries(A.abil || {})) {
+    const c = CARDS[id] || {}, w = 'assist.abil.' + id, who = c.artist ? c.artist + '《' + c.album + '》' : id, t = c.tier || '';
+    if (typeof x.name !== 'string' || !x.name || len(x.name) > 8) err(w + '.name', '能力名要 1–8 字：' + x.name);
+    one(w + '.text', x.text, '輔助牌出貨・' + (TZ[t] || t) + '的 debuff 王牌（能力名・時機：說明；挑王牌面板、能力框、唱片資訊）', 25, who, x.name + '・' + (TM[x.timing] || x.timing) + '：' + x.text);
+  }
+  for (const [k, v] of Object.entries(A.notes || {})) one('assist.notes.' + k, v, '輔助牌出貨・debuff 的結果句（{d}＝拿掉幾張、{x}＝封住那色、{n}＝手數）', 25);
+  for (const [k, v] of Object.entries(A.ui || {})) {
+    const long = k === 'foot' ? 48 : k === 'intro' || k === 'bagSay' ? 32 : 30;   // intro＝老闆對白泡泡一句；bagSay＝序章 O14 原句換張數
+    one('assist.ui.' + k, v, '輔助牌出貨・畫面字（規則卡第 6 行與頁尾、序章換句、挑王牌面板、王牌格 Lv 角標、領獎吐司、被拿掉／封色的章；{x} 由畫面代入）', long);
+  }
+  for (const [k, v] of Object.entries(A.tips || {})) one('assist.tips.' + k, v, '輔助牌出貨・一次性老闆小提示（第一次帶拿牌型／封色型王牌開打）', 20, '老闆');
 }
 // 第 I 波 I-1 翻面（C.encore；店主 11-20 從「安可」改名；C.encore.ui、encoreTag）：條件句／加成句 ≤12、籤的兩半 ≤4、樣板與畫面字 ≤25、規則卡那段 ≤40、老闆第一次那句 ≤25、老闆小提示（翻面例外那兩則）≤20（不算 {x}）；
 //   另列每張頂點卡與三張 7 星王牌組出來的說明句（engine encoreLine，給店主過目；≤30）

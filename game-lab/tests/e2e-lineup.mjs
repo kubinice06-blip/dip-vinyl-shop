@@ -46,7 +46,8 @@ const C = (page, f, a) => page.evaluate(f, a);
 const J = x => JSON.stringify(x);
 const errs = page => (page._errors || []).filter(e => !/favicon/.test(e));
 const errTxt = page => `錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`;
-const QL = (x = '') => Q('&fast=1&lineup=1' + x);
+// v6 第 3 段（content C.assist.on：不加網址＝王牌是輔助牌）：#4 的 autoplay 一場要照 7 星王牌那套出牌（輔助牌模式出法不同、聽膩的那幾張跟著變）＝這支釘 ?apex=0（上場／耐聽跟王牌模式無關）
+const QL = (x = '') => Q('&fast=1&lineup=1&apex=0' + x);
 const inter = (a, b) => !!a && !!b && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
 const sorted = a => (a || []).slice().sort();

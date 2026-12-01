@@ -577,7 +577,7 @@ async function seedNight(page, money, bagN, seen, ownAces) {
       const used = new Set([C.aces[r.ace], ...r.bag, ...Object.values(r.shop.bins).flat(), ...r.shop.bargain]);
       r.bag.push(...Object.keys(C.cards).filter(id => !C.cards[id].tier && !used.has(id) && E.priceOf(C, C.cards[id]) != null).slice(0, bagN - r.bag.length));
     }
-    const s = { v: 5, seen: seen || { night: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
+    const s = { v: 5, seen: Object.assign({ apexPick: true }, seen || { night: true }), learned: {},   // v6 第 3 段：挑王牌那段看過了（出貨後第 1 位前會跳挑王牌面板） settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: 'pearl', lastBargain: null };
     [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#1', seen: false }; });
     if (ownAces && ownAces.length) {
@@ -913,7 +913,7 @@ async function runIndex(browser, w, h) {
         const r = E.newRun(C, o), ref = E.newRun(C, o);
         r.tut = false;
         r.shop.bargain = C.bargain.retired.slice(0, 4).concat(C.bargain.pool.slice(0, 2));   // 店主 11-16 換牌之前擺的（三軸加起來 6–7 的舊牌）
-        const s = { v: 5, seen: { night: true, counterSell: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
+        const s = { v: 5, seen: { night: true, apexPick: true, counterSell: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
           best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: 'pearl', lastBargain: null };
         [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#2', seen: false }; });
         localStorage.setItem('dipGameLab_v1', JSON.stringify(s));

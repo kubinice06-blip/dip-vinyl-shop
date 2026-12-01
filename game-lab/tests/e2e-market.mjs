@@ -943,7 +943,7 @@ async function runSize(browser, w, h) {
           const lad = E.ladderList(Cn, 7).filter(L => ['tile6', 'fortune2', 'dig4'].includes(L.key)).map(L => L.key + (L.open ? '+' : '-'));
           const r = E.newRun(Cn, Object.assign({ seedKey: '20261106', runNo: 1, ace: 'hall', prologue: false, relics: [] }, ta));
           r.tut = false; const ch = E.bargainPolicy(r, Cn); if (ch) E.choose(r, Cn, ch);
-          const s = { v: 8, seen: { night: true, unlockHint: true, aceSwap: true }, learned: {}, settings: { fastAnim: false, sound: false, autoNext: true }, player: null, run: r, runs: [],
+          const s = { v: 8, seen: { night: true, apexPick: true, unlockHint: true, aceSwap: true }, learned: {}, settings: { fastAnim: false, sound: false, autoNext: true }, player: null, run: r, runs: [],
             best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: 'hall', lastBargain: null, career };
           s.shelf[Cn.aces.hall] = { at: 'e2e#1', seen: true, own: true, src: 'start' }; (Cn.gifts.hall || []).forEach(id => { s.shelf[id] = { at: 'e2e#1', seen: true, own: true, src: 'gift' }; });
           r.bag.forEach(id => { if (!s.shelf[id]) s.shelf[id] = { at: 'e2e#1', seen: false }; });

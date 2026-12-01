@@ -33,6 +33,7 @@
 //   8  F8 中繼點開局＋?fac=1：選秀每一題升級都只有三格、順序固定 品味→底氣→聲望上限（沒有 [data-lv=fac]、pending.offer 沒有 fac，含 Lv4→5 那題）、選秀送 {pick:'fac'} 被拒（'bad'）；
 //      到第 10 位後 Lv19 打贏 → Lv20 升級面板第 4 格本派照出
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
+import { createRequire } from 'module';
 import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, SEED, jsClick, tapAt, tapReady, waitScreen, noScroll, scrollOk, openTitle, seedRun,
   prologueToDuel, passLoot, watchSay, longPress, infoOpen, closeInfo, answerBargain } from './e2e-lib.mjs';
 
@@ -44,7 +45,10 @@ const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ?
 const errs = page => (page._errors || []).filter(e => !/favicon/.test(e));
 const errTx = page => `錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`;
 const J = x => JSON.stringify(x);
-const QF = (x = '') => Q('&fast=1&fac=1' + x);
+// v6 第 3 段（content C.assist.on：不加網址＝王牌是輔助牌出貨）：這支驗 ?fac=1 的流派三選一、7 星王牌＝?fac=1 的網址一律釘 ?apex=0（?fac=1&apex=1 照舊）；
+//   開局老闆送 5 張（giftsOf）＝流派卡的送的縮圖 5 張
+const GIFT_N = (() => { try { const Cn = createRequire(import.meta.url)('../content.js'); return Cn.assist && Cn.assist.on === true && Cn.assist.gift5 ? 5 : 4; } catch (_) { return 4; } })();
+const QF = (x = '') => Q('&fast=1&fac=1&apex=0' + x);
 const TIERS = ['hall', 'pearl', 'heresy'];
 
 // ---- 規格的字（SPEC-D §3.1、§3.9、§4.2、§6-3；寫死，跟 content 逐字比）----
@@ -59,7 +63,7 @@ const SPEC = {
 // 畫面字（content）
 const FT = page => C(page, () => { const Cn = window.DipLabContent, F = Cn.factions, o = { ui: Object.assign({}, F.ui), notes: Object.assign({}, F.notes), aceTitle: Object.assign({}, Cn.aceTitle), aceIcon: Object.assign({}, Cn.aceIcon || {}),
   aceNewbie: Object.assign({}, Cn.aceNewbie || {}), lockedNote: Cn.trial && Cn.trial.ui ? Cn.trial.ui.aceLockedNote : '', aceLocked: Cn.trial && Cn.trial.ui ? Cn.trial.ui.aceLocked : '', axis: Object.assign({}, Cn.aceAxis), gifts: {} };
-  for (const t of ['hall', 'pearl', 'heresy']) { o[t] = { name: F[t].name, icon: F[t].icon, tagline: F[t].tagline, passive: F[t].passive, cost: F[t].cost, first: F[t].first, picks: F[t].picks.map(p => ({ id: p.id, name: p.name, text: p.text, second: !!p.second })) }; o.gifts[t] = (Cn.gifts[t] || []).length; }
+  for (const t of ['hall', 'pearl', 'heresy']) { o[t] = { name: F[t].name, icon: F[t].icon, tagline: F[t].tagline, passive: F[t].passive, cost: F[t].cost, first: F[t].first, picks: F[t].picks.map(p => ({ id: p.id, name: p.name, text: p.text, second: !!p.second })) }; o.gifts[t] = ((window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, t) : Cn.gifts[t]) || []).length; }
   return o; });
 const stored = page => C(page, () => JSON.parse(localStorage.getItem('dipGameLab_v1') || 'null'));
 // 吐司：一出現就記（升級選完 300 ms 就換畫面）
@@ -265,7 +269,7 @@ async function runSize(browser, w, h) {
           if (c.pas !== X.ui.passive + X[t].passive || c.cost !== X.ui.cost + X[t].cost) w1.push(`${t} 被動／代價「${c.pas}」「${c.cost}」`);
           if (c.pasColor === c.costColor) w1.push(`${t} 被動跟代價同色（${c.pasColor}；代價要灰）`);
           if ((c.nb || '') !== (SPEC.newbie[t] || '')) w1.push(`${t} 新手標「${c.nb}」`);
-          if (c.gifts !== X.gifts[t] || X.gifts[t] !== 4) w1.push(`${t} 送的縮圖 ${c.gifts}／${X.gifts[t]}`);
+          if (c.gifts !== X.gifts[t] || X.gifts[t] !== GIFT_N) w1.push(`${t} 送的縮圖 ${c.gifts}／${X.gifts[t]}`);
           if (c.prof !== fill(X.ui.profOnly, { n: 1 })) w1.push(`${t} 熟練「${c.prof}」`);
           if (c.locked) w1.push(`${t} 新帳號第一次挑卻鎖著`);
         }
@@ -380,7 +384,7 @@ async function runSize(browser, w, h) {
   if (want(2) || want(4)) {
     const { ctx, page } = await newPage(browser, w, h);
     try {
-      const QH = Q('&fac=1');                                 // 不加 ?fast=1：快轉會讓揭曉自己換手（autoNext），這裡要照真玩家停住等點、看結果框
+      const QH = Q('&fac=1&apex=0');                                 // 不加 ?fast=1：快轉會讓揭曉自己換手（autoNext），這裡要照真玩家停住等點、看結果框
       await openTitle(page, QH);
       await C(page, () => localStorage.clear());
       await openTitle(page, QH);
@@ -573,7 +577,7 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h);
     try {
       const plates = {};
-      for (const [k, q] of [['fac', '&fac=1'], ['both', '&fac=1&apex=1'], ['apex', '&apex=1']]) {
+      for (const [k, q] of [['fac', '&fac=1&apex=0'], ['both', '&fac=1&apex=1'], ['apex', '&apex=1']]) {
         await openTitle(page, Q('&fast=1' + q)); await sleep(500);
         plates[k] = await C(page, () => {
           const pl = document.querySelector('.lb-plate'); const vis = s => { const e = pl && pl.querySelector(s); if (!e) return null; const cs = getComputedStyle(e), r = e.getBoundingClientRect();
@@ -649,7 +653,7 @@ async function runSize(browser, w, h) {
       await openTitle(page, QF());
       await seedRun(page, { ace: 'pearl', idx: 1, autoNext: false });
       await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.run.fac = { picks: { p_thorn: 1 }, tal: {}, trialNodes: {} }; s.seen.facFirst = { pearl: 1 }; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); });
-      const QN = Q('');                                       // 沒旗標、不快轉（存檔 autoNext 關＝揭曉後停住等點）
+      const QN = Q('&apex=0');                                       // 沒旗標、不快轉（存檔 autoNext 關＝揭曉後停住等點）
       await openTitle(page, QN);
       const X = await FT(page);
       const t0 = await C(page, () => ({ flag: window.__lab.fac(), plate: !!document.querySelector('.lb-plate .fac, .lb-plate .both') }));

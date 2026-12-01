@@ -277,6 +277,14 @@
       wRest: '（整輪沒出）',
       rules: '規則卡（新寫法）',
       rulesSub: '聲望、耐聽、上場那幾段照新規則',
+      sec3: '第 3 段：王牌輔助牌',
+      acePick: '挑王牌（兩張挑一張）',
+      acePickSub: '第 1 位開打前：老闆那句＋挑王牌面板',
+      acePickNo: '這一趟打過第 1 位了：按「跳過序章」開新的一趟再按。',
+      aceLv: '王牌升一級',
+      aceLvSub: '這張王牌的立功補到下一級，直接開打看角標',
+      aceLvMax: '這張王牌已經是最高級。',
+      aceOff: '現在不是輔助牌模式（網址有 apex=0）。',
       sec0: '剛改的：手牌排法',
       hands: '手牌張數（多拿牌）',
       handsSub: '每按一次 6→7→5 張，直接開打看排法',
@@ -2249,6 +2257,101 @@
   ['hall', 'pearl', 'heresy'].forEach(function (t) { C.apexTrial[t].forEach(function (x) { if (x.card !== C.aces[t]) C.apexTrialOnly.push(x.card); }); });
 
   // ===================================================================
+  // v6 第 3 段「王牌＝輔助牌」出貨（店主 11-28 第 2 條「王牌當輔助卡怎麼不見了？」→ 放最右側獨立一格；12-01「開局會改成五張？還有王牌輔助牌？」、
+  //   「輔助牌可以讓對手牌組少一張牌或兩張牌…一些 debuff」）。規格 scratchpad v6/s3/design.md（量測、試過的方案、選定方案）。
+  //   on：true＝出貨（正式遊戲預設就是輔助牌：engine fightSetup／encStart 沒給 o.apex 就開；畫面 ?apex=0＝現行 7 星、?apex=1＝45 張試做）。
+  //     退回＝false：這一節沒有任何程式讀（跟 a605b245b 逐字相同；sim n60 會讀的＋新手 JSON cmp 驗過，見 scratchpad v6/s3/engine.md）。
+  //   list：出貨的頂點卡（每派第 1 張＝這派預設：經典、冷門＝C.aces，異端改 Rallizes 看穿〔Filth 留在序章 7 星教學〕；第 2 張＝debuff；兩張一開始都擁有）。trial：畫面 ?apex=1 時設 true＝照 C.apexTrial 每派 15 張（試做照舊）。
+  //   abil：{卡 id: 蓋過 C.apexTrial 那張的欄位}（engine apexList 合併；名字、說明、典故只用 C.apexTrial 原本查過的典故，見各筆 fact）。
+  //   gift5：開局第 5 張送的（engine giftsOf；序章那趟也是 5 張，教學劇本外的那張排到牌堆最後）。winHeal：輔助牌模式打贏回幾（{normal, elite, boss}；null＝照 C.trial），不再用 C.apexTrial.winHeal 4。
+  //   grow：王牌養成（存檔層）：need＝Lv2／Lv3 要幾點（這張王牌「有發動、這場打贏」一場 1 點；engine finishFight 回 aceXp）；cards＝每張 Lv2、Lv3 換成什麼。
+  //   notes：debuff 的結果句（{d}＝拿掉幾張、{x}＝封住那色）。
+  // ===================================================================
+  C.assist = {
+    on: true,
+    trial: false,
+    encore: false,   // 輔助牌不翻面（7 星王牌那半照舊）：少一層規則，量起來會讀的 −0.9、新手一樣；養成 Lv2 起翻面回來（grow.cards[…].encore）
+    list: {
+      hall: ["radiohead|ok computer", "bob marley & the wailers|exodus"],
+      pearl: ["barney wilen|zodiac", "高柳昌行|eclipse-侵蝕"],
+      heresy: ["les rallizes dénudés|'77 live", "einstürzende neubauten|kollaps"]
+    },
+    abil: {
+      "bob marley & the wailers|exodus": { id: 'exodus-lights-out', name: '調暗燈光', text: '燈光調暗：下一手，他最強那色出不了。', timing: 'duel', op: 'seal', params: { n: 1 }, hold: null,
+        grade: 'debuff', fact: '專輯裡的〈Turn Your Lights Down Low〉（C.apexTrial 原典故）：把他最亮的那一色調暗到出不了。' },
+      "高柳昌行|eclipse-侵蝕": { id: 'takayanagi-erode', name: '侵蝕', text: '一點一點蝕掉：他的牌組少最大那張。', timing: 'hand', op: 'deckCut', params: { n: 1 }, hold: null,
+        grade: 'debuff', fact: '盤名「侵蝕」（C.apexTrial 原典故；日本自由爵士吉他手）：把他牌組裡最有份量的那張先蝕掉。' },
+      "einstürzende neubauten|kollaps": { id: 'neubauten-collapse', name: '一拆就塌', text: '一拆就塌：他的牌組少最大兩張。', timing: 'hand', op: 'deckCut', params: { n: 2 }, hold: null,
+        grade: 'debuff', fact: '團名＝倒塌的新建築，第一張專輯 Kollaps＝崩塌（C.apexTrial 原典故）：他的牌組一拆就塌兩張。' }
+    },
+    // abilLab：量過、沒出貨的 debuff 能力（engine 不讀：apexList 只合併 abil；?apex=1 試做那兩張照 C.apexTrial 原能力）。sim 量法：--patch '{"assist":{"abil":{…這一格…}}}'。
+    //   少一張可挑（eHandCap，1976）兩邊都變難；他少 1 星改抽牌（Z.S.L.O.）異端已有抽 2；明指（plainHint）量在 Rallizes 上、新手到第 10 位 −26（design.md 段落 4、6）
+    abilLab: {
+      "1976|late summer of 1976 不插電現場實況": { id: '1976-unplug-hand', name: '不插電', text: '拔掉插頭：下一手起，他只剩兩張可挑。', timing: 'duel', op: 'eHandCap', params: { n: 2 }, hold: null,
+        grade: 'debuff（沒出貨）', fact: '拔掉插頭、音量最小的一場（C.apexTrial 原典故；台灣獨立樂團）：他手上的牌也少一張。' },
+      "零與聲音解放組織|z.s.l.o.": { id: 'zslo-cut', name: '往零推', text: '往零推一格：他的牌組少最大那張。', timing: 'hand', op: 'deckCut', params: { n: 1 }, hold: null,
+        grade: 'debuff（沒出貨）', fact: '團名的「零」（C.apexTrial 原典故；林其蔚等人 1990 年代初組成的台灣噪音先驅）：把他的牌組往零推一張。' }
+    },
+    gift5: { hall: "can|ege bamyasi", pearl: "beverly glenn-copeland|...keyboard fantasies...", heresy: "scott walker|tilt" },
+    // 打贏回幾（輔助牌模式）：一般 1、菁英 3 照第 2 段；傳說藏家 3→2（會讀的少 1.6 點：沒有 7 星那一下＋第 5 張讓會讀的 n8000 +1.24，壓回 −0.39；新手第 1–5 位不受影響：藏家是每輪最後一位）。
+    //   量測 design.md 段落 11（W2）；退回＝null（照 C.trial：一般 1、菁英／藏家 3）
+    winHeal: { normal: 1, elite: 3, boss: 2 },
+    // 養成（12-01 量過：Lv2 直接數字 +1＝會讀的到第 50 位 +15、Lv3 +22，太猛）→ Lv2＝學會翻面（輔助牌預設不翻面）、Lv3＝翻面加成 2（下一手剋中多扣 2）；
+    //   全部 Lv2／Lv3 量起來會讀的到第 50 位 +1.1／+1.9、新手不變（新手很少湊到「看穿他一次」；design.md 段落 10）。立功＝有發動、這場打贏；need＝立功幾次升 Lv2／Lv3。
+    //   退回＝grow: null（沒有養成：finishFight 不回 aceXp、run.aceLvs 不收）
+    grow: {
+      need: [10, 40], max: 3,
+      cards: {
+        "radiohead|ok computer": [{ encore: true }, { encore: true, encN: 2 }],
+        "bob marley & the wailers|exodus": [{ encore: true }, { encore: true, encN: 2 }],
+        "barney wilen|zodiac": [{ encore: true }, { encore: true, encN: 2 }],
+        "高柳昌行|eclipse-侵蝕": [{ encore: true }, { encore: true, encN: 2 }],
+        "les rallizes dénudés|'77 live": [{ encore: true }, { encore: true, encN: 2 }],
+        "einstürzende neubauten|kollaps": [{ encore: true }, { encore: true, encN: 2 }]
+      },
+      // 量過不用的 Lv3（數字 +1）：OK Computer 回 3、Exodus 封 2 手、Zodiac＋被剋少扣 1、侵蝕抽 2、Rallizes＋這手 +1 星、Kollaps 抽 2 王牌也算＝全部 Lv3 會讀的 +17、新手到第 10 位 +8（design.md 段落 10）
+      numbers: {
+        "radiohead|ok computer": { params: { n: 3 }, text: '氣囊救了你一命：回 3 聲望。' },
+        "bob marley & the wailers|exodus": { params: { n: 2 }, text: '燈光調暗：接下來兩手，他最強那色出不了。' },
+        "barney wilen|zodiac": { op: 'combo', params: { ops: [{ op: 'theirStar', params: {} }, { op: 'shield', params: { n: 1 } }] }, text: '這場剋他一律剋得動、扣較大的星；被剋少扣 1。' },
+        "高柳昌行|eclipse-侵蝕": { params: { n: 2 }, text: '一點一點蝕掉：他的牌組少最大兩張。' },
+        "les rallizes dénudés|'77 live": { op: 'combo', params: { ops: [{ op: 'reveal', params: {} }, { op: 'star', params: { n: 1 } }] }, text: '照出這手提示是真是唬，這手你 +1 星。' },
+        "einstürzende neubauten|kollaps": { params: { n: 2, ace: true }, text: '一拆就塌：他的牌組少最大兩張，王牌也算。' }
+      }
+    },
+    //   sealN＝封多手（養成數字版、之後的配件：params.n > 1；{n} 手數）；deckCut0＝發動時他已經沒有別的牌可拿（只剩這手那張）
+    notes: { deckCut: '王牌：他的牌組少 {d} 張', deckCut0: '王牌：他沒有別的牌可拿了', seal: '王牌：下一手，他出不了{x}', sealN: '王牌：接下來 {n} 手，他出不了{x}',
+      plainHint: '王牌：下一手起，他的提示都說清楚', eHandCap: '王牌：下一手起，他只剩兩張可挑' },
+    // 畫面字（下一棒接；{x} 由畫面代入）。rule＝規則卡第 6 行「王牌 7 星，一場用一次。」換成這句（六行店主拍板：換句要店主點頭）；intro＝序章打完、第 1 位開打前老闆那句；
+    //   tutL6＝序章小卡 L6（原「王牌 7 星，一場用一次」：序章後還留在「學會的規則」，不能留錯的）；lv*＝王牌養成（王牌格角標、挑王牌面板第三行、唱片資訊、領獎吐司）；
+    //   cut／seal＝他的牌單被拿掉那張的小章、提示框角上封住那色的小章
+    ui: {
+      rule: '王牌不比星，一場發動一次。',
+      intro: '「教學那張王牌是直接上場的。之後它改當輔助牌：一場幫你一次。」',
+      pickTitle: '「這派的王牌有兩張，挑一張帶著。」',
+      tutL6: '王牌一場用一次',
+      lv: 'Lv{n}', lvLine: '立功 {xp}／{next}，下一級：{text}', lvMax: '王牌已經是最高級。', lvHow: '有發動、打贏一場＝立功一次。',
+      lvEnc: '學會翻面', lvEncN: '翻面加成變成 {n}',   // aceGrowView.nextKind 'encore'／'encN' 時的 {text}
+      lvUp: '王牌升級！《{album}》Lv{n}',
+      cut: '被拿掉', seal: '封：{x}',
+      foot: '你開局 {hp} 聲望（升級會加），打贏回 {normal}；菁英 {elite}、藏家 {boss}。',   // 規則卡頁尾第 2 行（winHeal 分級時；比第 2 段那行多 1 字，375×548 要量）
+      // 畫面棒（v6 第 3 段）加的：
+      //   開局 5 張（gift5）時序章 O12／O14 的張數（顯示時換；C.script 原句是店主句、一字不動，要店主點頭才改 content）
+      giftSay: '「這五張也很適合你。收下吧。」', giftPrompt: '（老闆把五張盤遞給你。）', giftButton: '收下這五張',
+      bagSay: '你把九張唱片放到櫃檯上。老闆一張一張看過，替你收進紙袋。',
+      //   cutFly＝發動抽牌那一下「他還有 N 張」上方飄的字（{n} 張；被拿掉的封面另外蓋 cut 章）；sealNext＝提示框角上的章還沒生效（發動那手＝灰；生效那手照 seal）
+      cutFly: '他的牌組 −{n}', sealNext: '下一手封：{x}',
+      //   tmNext＝封幾手的能力（seal params.n）的時機小字：engine 的 timing 是 duel（從下一手起算），畫面寫「下一手」不寫「整場」（挑王牌面板、能力框、王牌格、唱片資訊）
+      tmNext: '下一手',
+      //   挑王牌面板：只有兩張（出貨），每張第三行＝lvLine；第一次（Lv1、沒立功過）多一句 lvHow；唱片資訊「王牌能力」那塊同一行
+      lvNow: '王牌 Lv{n}'
+    },
+    // 一次性老闆小提示（≤20 字）：第一次帶抽牌型、封色型王牌開打
+    tips: { tip_assistCut: '拿他的牌，越早發動越划算。', tip_assistSeal: '封住那色，下一手他就出不了。' }
+  };
+  C.assistTag = '新';   // lint-copy：C.assist 的畫面字（能力、結果句、畫面字、小提示）
+
+  // ===================================================================
   // 第 I 波 I-1「安可」（店主 11-20「每個王牌 發動條件加成 比如 補血的ok computer可以多家條件 如果看穿對手 可以再次發動」；
   //   規格 scratchpad v5/wave-i SPEC-I §1、附錄 Y；給畫面／sim 的契約 wave-i/build1/CONTRACT.md）。
   //   每張王牌＝原本的效果＋一條安可「{條件}，{加成}」：讀對了才有、一場一次、條件成立時這場剛好打完就留到下一位（只留一場）。
@@ -2281,6 +2384,7 @@
       'reveal:hand': { when: 'caught', give: 'hit' },
       'crit:hand': { when: 'sameWin', give: 'again' },
       'critAdd:hand': { when: 'caught', heresy: 'sameWin', give: 'again' },
+      'deckCut:hand': { when: 'caught', heresy: 'sameWin', give: 'hit' },   // v6 第 3 段（C.assist）：拿牌再發動一次＝再拿＝太強，改下一手剋中多扣
       '*:hand': { when: 'caught', heresy: 'sameWin', give: 'again' },
       'mirrorPlus:duel': { when: 'caught', give: 'hit' },
       'theirStar:duel': { when: 'caught', heresy: 'sameWin', give: 'hit' },

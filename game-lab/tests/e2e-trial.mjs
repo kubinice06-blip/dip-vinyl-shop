@@ -62,7 +62,7 @@ async function seedSave(page, o) {
       const ch = E.bargainPolicy(r, Cn); if (ch) E.choose(r, Cn, ch);
       Object.assign(r, o.run.set || {});
     }
-    const s = { v: 8, seen: { night: true, unlockHint: true, aceSwap: true, lv1: true, facPick: true }, learned: {}, settings: { fastAnim: false, sound: false, autoNext: true }, player: null, run: r,
+    const s = { v: 8, seen: { night: true, apexPick: true, unlockHint: true, aceSwap: true, lv1: true, facPick: true }, learned: {}, settings: { fastAnim: false, sound: false, autoNext: true }, player: null, run: r,
       runs: o.runs || [{ seedKey: '20261101', runNo: 1, ace, result: 'dead', reached: 34, bestStreak: 6, taken: 5, wins: 33, level: 8, checkpoints: [10, 20, 30] }],
       best: o.best || { far: 34, checkpoints: [10, 20, 30], bestStreak: 6 }, shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: ace, lastBargain: null, career };
     if (o.trial) s.trial = o.trial;
