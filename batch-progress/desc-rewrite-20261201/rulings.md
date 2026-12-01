@@ -646,3 +646,8 @@
 | Gil Evans《Out of the Cool》 | 鉤子「十四人的樂團」→「約十四人的樂團」 | 研究稿：編制約十四人 |
 
 其餘逐張四問無改，研究稿逐條對過：寫進歌裡的決裂、碎玻璃五拍循環與 Columbia 拒發、芝加哥首度歐巡與三座葛萊美、Nilsson 的 Elektra、指環班底錄莎樂美、一把 Johnny Smith 吉他、Off the Wall 班底與同名曲一天錄完、沒聽過 Jefferson Airplane、LinnDrum 與 Juno-106、題獻兩個巴西人、〈'Round Midnight〉改寫與 Dolphy、六重奏像整組管樂與 chromatic drums、斯德哥爾摩電子拼貼、兩極樂評與 1957 Coltrane、四重奏般的精準、慢板處理成動態、少數主題反覆、祖母與〈Mind Playing Tricks on Me〉、Prince 要關掉 Rap-A-Lot、非洲寫詞、毒販行話標題、RZA 恐怖片鍵盤、Jazz Gallery 駐演、身後葛萊美、World Pacific 選曲、日本巡演排練變週一駐演、合成器補高音域、Weill 更黑暗、東北部笛子樂隊、Sibelius 親筆感謝。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-037.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
