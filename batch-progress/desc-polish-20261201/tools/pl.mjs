@@ -99,11 +99,12 @@ if (cmd === 'qa') {
     const cur = c.get(r.key)?.currentDesc || ''; if (r.hold || !r.desc) { console.log(r.key, '｜留置', r.why || ''); continue; }
     if (r.desc === cur) { same++; continue; }
     const d = r.desc, n = [...d].length, n0 = [...cur].length, p = [], soft = [];
-    if (n > 240 || n < 150) p.push('字數 ' + n); else if (n < 180) (n0 < 180 && n <= n0 ? soft : p).push('短 ' + n + '（原 ' + n0 + '）');
+    if (n > 240 || n < 150) p.push('字數 ' + n); else if (n < 180) soft.push('短 ' + n + '（原 ' + n0 + '）'); // 刪雜項後 150–179 可接受（rulings 建線段）
     if (simp.test(d)) p.push('簡體? ' + d.match(simp)[0]);
     if (/[一-鿿][,;:?!]|[,;:?!][一-鿿]|\([一-鿿]|[一-鿿]\)/.test(d)) p.push('半形標點');
     if (/\b\d{1,2}:\d\d\b/.test(d)) p.push('曲長');
-    if (/第\s?[一二三四五六七八九十\d]+\s?軌|[A-D]\s?面|Side\s?[A-D12]|軌數|\d+\s?軌/.test(d)) p.push('軌序／軌數');
+    if (/第\s?[一二三四五六七八九十\d]+\s?軌|軌數|\d+\s?軌/.test(d)) p.push('軌序／軌數');
+    if (/[A-D]\s?面|Side\s?[A-D12]/.test(d)) soft.push('A／B 面?');
     if (/盤號|目錄號|編號|款號|品番|catalog/i.test(d)) p.push('盤號');
     if (/\d{4}\s?年\s?\d{1,2}\s?月\s?\d{1,2}\s?日/.test(d)) p.push('發行日到日');
     if (/不只[^。]*而是|不僅[^。]*而是/.test(d)) p.push('不只…而是');
@@ -113,7 +114,7 @@ if (cmd === 'qa') {
     if (!d.includes('《')) soft.push('無《》');
     // 新增事實疑點：新稿的數字與原文詞（≥3 字母）在舊稿找不到
     const toks = s => new Set((s.match(/\d+|[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’.-]{2,}/g) || []).map(x => x.toLowerCase().replace(/[.’']$/, '')));
-    const old = toks(cur), oldLow = cur.toLowerCase(); const nw = [...toks(d)].filter(x => !old.has(x) && !oldLow.includes(x));
+    const ca = c.get(r.key); const old = toks(cur + ' ' + ca.artist + ' ' + ca.album), oldLow = (cur + ' ' + ca.artist + ' ' + ca.album).toLowerCase(); const nw = [...toks(d)].filter(x => !old.has(x) && !oldLow.includes(x));
     if (nw.length) p.push('新詞／數字不在舊稿：' + nw.join(' '));
     const m = d.match(/^[^。！？]*[。！？]/); const h = m ? m[0] : '';
     if (!h) p.push('找不到鉤子句'); else {
