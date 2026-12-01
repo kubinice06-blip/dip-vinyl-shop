@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-023、rw-024 上線（60 張，r12）
+
+- **rw-023**（Art Blakey 6、Art Pepper 3、Rubinstein 3、Michelangeli 2、Toscanini 3、Augustus Pablo 3、B.B. King 4、Ash Ra Tempel、ATΩMEGA、Aunt Sally、Autopsy、Bad Brains、Bad Bunny）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 63 處——寫作層 22 張全文漏《》盤名，主線逐張補進第二句再壓回 240；Rubinstein 夜曲年齡算錯刪除、Toscanini《英雄》鉤子改用可證事實。主線補查 Bad Brains、This Is Augustus Pablo、英雄 1953（仍薄寫）。
+- **rw-024**（Bad Religion 2、Beastie Boys 2、Big Black 2、Big Daddy Kane 2、Big L 2、Big Star 3、Bijelo Dugme 2、Bill Evans 6 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處；主線補查 It's a Big Daddy Thing、Lifestylez、The Big Picture。寫作層派工詞加「全文必有《》盤名、連盤名 ≤240」，非 CJK 批次之後照加。
+- **待查**：卡單 year：Bill Evans《Waltz for Debby》1964 實為 1962 初發行（1964 是 Monica Zetterlund 合作盤）；Big Star《Third/Sister Lovers》1987 為再發年（1974 錄、1978 發行）；ATΩMEGA《Đất mẹ》1995 三說（1996／1997）。簡介已照正確年份或避開年份。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-02{3,4}.json,kv-before-rw-02{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-02{3,4}*`、onboarding manifest 26 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0；KV 60 鍵 bulk put Success、回讀逐字一致、前台 60/60。WebSearch 約 73 次。
+
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-045～052 上線 400 張（p7）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Acetone … Evan Parker & Barry Guy，「其餘」層）。寫作 16 支 Opus（每批 2 × 25，同時最多兩批在飛），主線逐張審稿改 61 處（045 8、046 5、047 4、048 4、049 13、050 8、051 8、052 11），細目在 `rulings.md`。主要判準：鉤子用榜位／銷量／規格（十吋併十二吋）就換成舊稿已有的聲音或地位句；與鉤子重複的正文刪；榜位、認證、再版、版本附件、總長、致謝名單、他張成績刪；舊稿可疑處只刪不補（Al Green「Hodges 四兄弟」刪「四」）。刪雜項後低於 150 的 Dillard 119 照收不湊字。
