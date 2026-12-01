@@ -630,3 +630,27 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-024.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 8 處。
 - 本工作階段（r12）WebSearch 合計約 73 次（研究層 rw-023 41、rw-024 25，主線 7）。
+
+## rw-031（30 張，經典度≥4：David Bowie 5、David Murray Octet 2、Zinman／Górecki、De La Soul 3、Dead Kennedys、Death Grips 3、Deep Purple 3、Deftones 3、Deicide、Deltron 3030、Derrick May、D.A.F.、Dexter Gordon 3、Diamond Head、Dick Lee）— r16（claude/desc-rewrite-r16）
+
+- 研究：3 支 Sonnet，WebSearch 7＋4＋11＝22 次；無 none。thin：Murray Octet 兩張 story、Deicide story、Innovator story（1996 版編輯經過）、《Go》story、Dick Lee sound。AllMusic、Jazzwise、Pitchfork 403／抓不到，Quietus 503。
+- **主線補查**（WebSearch 1 次 extended＋curl 兩頁，facts 標【主線補查】）：Dick Lee《The Mad Chinaman》（Style on the Dot 2019 回顧：合成器鍵盤與鼓機的 Singa-synth-pop、Lee 自承一半改編既有曲調、〈Rasa Sayang〉整首饒舌、1984《Life in the Lion City》已有新加坡原聲帶構想）→ sound 升 ok。其餘 story thin 的卡 what／sound 足夠，薄寫故事段上線。
+- 事實裁定：《Lodger》Eno 只合寫十首裡六首（舊稿「全部合寫」錯）；Górecki 銷量寫 Nonesuch「破百萬」，不寫舊稿七十萬；《Station to Station》不寫錄音日期、榜位、吸毒軼事；《Buhloone》不寫「全程日語」與〈I Am I Be〉歌詞內容；Death Grips 製作寫 Zach Hill 與 Andy Morin（團員說 Morin 不是 Flatlander，派工特注誤寫）；Dead Kennedys 衝浪吉他只寫成聲音描述（Ray 本人否認受衝浪影響）、選市長一句；《Made in Japan》不寫「單曲第 4」（屬《Machine Head》）；《In Rock》是 Mark II 首張、團體第四張；《White Pony》不寫 20 週年曲序；D.A.F. 寫 ARP Odyssey＋類比音序器，不寫 Korg MS-20（派工特注誤寫，無出處）；Derrick May 不寫 TR-909；Dick Lee 不寫福建／粵語童謠（無出處）、白金月數（三／四個月兩說）；《Diamond Eyes》Carpenter 是八弦；Diamond Head 白封套張數不寫；《Go》不寫「Gordon 自認最愛」。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 7 處，改動檔 `review-rw-031.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bowie《Station to Station》 | 「結尾翻唱〈Wild Is the Wind〉」→「翻唱的〈Wild Is the Wind〉」 | 軌序 |
+| Death Grips《Exmilitary》 | 「開場是 Charles Manson 的錄音」→「還剪進 Charles Manson 的錄音」 | 軌序 |
+| Dead Kennedys | 「三藩市」→「舊金山」 | 台灣用語 |
+| Deicide | 鉤子刪「他說錄音時沒用任何效果」；正文刪「數首歌聽得出升降音高」 | 研究稿兩說互斥（樂評聽出音高處理、本人說沒用效果），都不寫 |
+| Dick Lee | 刪「他唱得素樸」 | 出處是 2019 回顧文，語境混著週年音樂會 |
+| Deep Purple《Made in Japan》 | 「用 8 軌機收音」→「用簡陋的錄音機收音」 | QA 軌數；研究稿 Birch 對設備存疑 |
+
+其餘逐張四問無改，研究稿逐條對過：十字苦路十四站與卡巴拉、Ziggy goes to America 與 Garson 一次錄成的鋼琴、《一九八四》授權被拒、Oblique Strategies 換樂器、Visconti 85% 現場與 Sigma Sound、《Ming》被說成《Home》的彩排與〈Mood Indigo〉、三個世代壓縮進八人、牢房牆上的字與卡農、垃圾桶撿到卡帶、氣球爆掉與 Scha Dara Parr、第一張宣言與 Jay Dee、Biafra 的顫音吼唱、網球喘吼與 SkyTrain、在拍子上吼與《Black Google》、自己放上網與現場鼓、賭場燒掉與走廊錄音、盜版促成現場盤與無疊錄、協奏曲後的耳膜攻擊與 Hammond 過 Marshall、虛構人物與 Delgado 轉盤、Date 往低頻壓與 Cavalera、擱置《Eros》與八弦、純粹的邪惡、3030 年的饒舌對決與 Albarn、Clinton 與 Kraftwerk 在電梯裡、用電子樂器演奏的龐克、默念歌詞與國家錄音登記、Powell 不肯演新曲、1961 復出與 Hubbard、Ulrich 看《Sounds》廣告郵購、最後一張變成走出新加坡。30 張前四字互異。
+
+### 上線（rw-031）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-031.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 3 處。

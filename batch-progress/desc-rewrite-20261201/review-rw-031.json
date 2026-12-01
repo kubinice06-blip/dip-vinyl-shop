@@ -1,5 +1,44 @@
 [
- {"key":"david bowie|station to station","old":"結尾翻唱〈Wild Is the Wind〉","new":"翻唱的〈Wild Is the Wind〉","why":"軌序（結尾）"},
- {"key":"death grips|exmilitary","old":"開場是 Charles Manson 的錄音","new":"還剪進 Charles Manson 的錄音","why":"軌序（開場）"},
- {"key":"dead kennedys|fresh fruit for rotting vegetables","old":"三藩市硬核龐克","new":"舊金山硬核龐克","why":"台灣用語"}
+ {
+  "key": "david bowie|station to station",
+  "old": "結尾翻唱〈Wild Is the Wind〉",
+  "new": "翻唱的〈Wild Is the Wind〉",
+  "why": "軌序（結尾）"
+ },
+ {
+  "key": "death grips|exmilitary",
+  "old": "開場是 Charles Manson 的錄音",
+  "new": "還剪進 Charles Manson 的錄音",
+  "why": "軌序（開場）"
+ },
+ {
+  "key": "dead kennedys|fresh fruit for rotting vegetables",
+  "old": "三藩市硬核龐克",
+  "new": "舊金山硬核龐克",
+  "why": "台灣用語"
+ },
+ {
+  "key": "deicide|deicide",
+  "old": "Glen Benton 的低吼常被形容為純粹的邪惡，他說錄音時沒用任何效果。",
+  "new": "Glen Benton 的低吼常被形容為純粹的邪惡。",
+  "why": "鉤子後半與研究稿「聽得出升降音高處理」互相打架，刪"
+ },
+ {
+  "key": "deicide|deicide",
+  "old": "，數首歌聽得出升降音高",
+  "new": "",
+  "why": "音高處理與本人說法衝突，不寫"
+ },
+ {
+  "key": "dick lee|the mad chinaman",
+  "old": "，他唱得素樸",
+  "new": "",
+  "why": "素樸唱法出自 2019 年回顧文，語境混著音樂會，不寫"
+ },
+ {
+  "key": "deep purple|made in japan",
+  "old": "由 Martin Birch 用 8 軌機收音",
+  "new": "由 Martin Birch 用簡陋的錄音機收音",
+  "why": "QA 軌數；研究稿 Birch 對設備存疑"
+ }
 ]
