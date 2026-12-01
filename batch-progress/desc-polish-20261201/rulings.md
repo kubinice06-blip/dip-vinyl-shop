@@ -517,3 +517,20 @@
 - HashFinger《Elsewhere》130（原 154）：刪曲數與曲名後只剩鉤子＋是什麼，照 pl-051 Dillard 先例照收不湊字。QA「新數字」1978／1980 是舊稿國字年份轉寫。
 - 看過照收：Götz Alsmann 隱藏曲移到末句當一句冷知識；Helene Fischer 首週 30 萬張留作地位；Holliger 盤名過長只能全寫；Zender／Scelsi 刪抄譜著作權爭議（主體偏離）。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 39 處。
+
+## pl-055（p8）
+
+寫作 2 組 Opus 各 25；字數 167–240；unchanged 0；flag 0。主線審稿改 5 處（`review-pl-055.json`）：
+- 榜位／認證：IAM 法國與瓦隆區冠軍、Isaac Hayes《Joy》Billboard 名次、《Chocolate Chip》金唱片（留 R&B 冠軍當地位，同 pl-049 Cameo）、J. Cole 首週冠軍。
+- Jacky Terrasson《À Paris》：刪末軌一分半與美國版晚一年上架，改成「最多一首擠了七個人同台」。
+- 看過照收：Hurd「被稱為第一個」→「常被視為」（舊稿泛稱，同 pl-042 Аравт）；《Joy》《洛杉磯時報》、Jackie McLean《Action》Scott Yanow、Biret《Boulez》「樂評」都保留具名不升格；Hüsker Dü 總長 19 分鐘、DeJohnette 長曲分鐘數是概念（撐不到兩分鐘的歌、對電台太長）；Macka Fat 舊稿無年份，不用卡單 year 欄補；IDLES 葛萊美提名留作地位。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
+
+## pl-056（p8）
+
+寫作 2 組 Opus 各 25；字數 147–240；unchanged 0；寫作層 flag 1。主線審稿改 17 處（`review-pl-056.json`）：
+- Jimmy Smith 九張 Blue Note 卡舊稿以場次、面別、曲長堆成：《A Date With…》兩卷、《Baby Grand Vol. 2》、《At the Organ Vol. 2》四個鉤子是曲長或單曲版本，改成編制／場次概念；正文刪「八分半」「十六分鐘」「近七分鐘」等曲長、「2 月 11 至 13 日」改「連續三天」。保留「每首四到六分鐘／九到十二分鐘」這類整張篇幅概括（是這系列互相區分的形式）。
+- 雜項：Coltrane《Tenor Conclave》曲長、《Dakar》前身 LP、Nilović 改名重發新增曲、Léandre／Lenoci 錄音室名（170）、Jogging House《Rendezvous》曲數總長（147，原 213；刪限量花色與曲數後只剩鉤子、是什麼、扉頁一句，照 pl-051 Dillard 先例不湊字）。
+- flag：Jaheim 卡名「[Ghetto Love]」方括號是資料庫寫法，正文用《Ghetto Love》照收。
+- 看過照收：Muniak「常被視為自由爵士先驅」舊稿已有；Magnetic Eyes 刪「神作」改具名 Dâm-Funk 等音樂人；James Brown《Prisoner of Love》流行榜前二十是地位。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
