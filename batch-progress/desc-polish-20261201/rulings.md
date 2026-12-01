@@ -276,3 +276,226 @@
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 36 處。
 
 > **p4（2026-12-01）**：pl-021～028 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 41 處。
+
+## pl-029（p5，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 145–240；unchanged 0；寫作層 flag 3。主線審稿改 2 處（`review-pl-029.json`）：
+- Ott《Mir》：新鉤子「Ott 說自己從不想講故事」脫離上下文看不懂，改用舊稿已有的聲音句（慢速 dub 鋪底、罩 ambient），原句挪回正文；156 字（原 185，刪的是曲長與盤號，不湊字）。
+- flag：OMD／Orchestral Manoeuvres in the Dark 兩組重複卡（《Architecture & Morality》《Dazzle Ships》各兩張），銷量數字三方矛盾（單曲八百萬、專輯四百萬、前作三百萬），寫作層兩張都刪掉數字，照收；`omd|architecture & morality` 現行稿無發行年，第二句只寫「OMD 的專輯」，不補料。重複卡本身留給本機判斷（同 pl-005 Aerial）。Orchestra Baobab《Mouhamadou Bamba》現行稿無年份，照收。
+- OFFONOFF《boy.》145 字（原 179，刪曲數曲長與發行日），照收不湊字。
+- 照收：OMD 首作「1981 年 5 月 30 日、聖女貞德殉難 550 週年」日期就是故事（QA 日到日誤報）；「OMD」是 artist 欄與舊稿全名的縮寫（QA 新詞誤報）；Odetta 兩張的 folk revival／work song 取自舊稿尾巴的曲風標籤；St. Matthew Passion 為壓字數刪 Fischer-Dieskau、Siroco 刪 Clapton／Chapman 點名，照收。
+- 結果：50 張上線（50 鍵），回讀 50/50（第一次 0/50，等一分鐘後一致），前台 50/50，CURATED 0，manifest 同步 19 處。
+
+## pl-030（p5）
+
+寫作 2 組 Opus 各 25；字數 127–240；unchanged 0；flag 0。主線審稿改 2 處（`review-pl-030.json`）：
+- Prúdy《Zvoňte zvonky》：新鉤子以「一般被視為」起句、缺主詞，改「beat 與民謠在此交會，這張唱片一般被視為現代斯洛伐克流行音樂的基礎之一」。
+- R.D. Burman《Amar Prem》：寫作層自己提的「同名電影」是推論（舊稿只說片中出現兩次），改成只說「電影配樂」。
+- 照收：Portishead 127（原 124）；Metheny & Mays「1980 年 9 月 15 日」是 Bill Evans 辭世日、曲名來由（QA 日到日誤報）；McCartney II「16 軌機器」是器材；Boulez「作品編號 21」是概念、Kirkpatrick K 編號是故事（QA 盤號誤報）；Peter Grudzien 鉤子改成「壓 500 張寄賣沒賣掉」——私壓落空是這張的地位，不算銷量雜項。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
+
+## pl-031（p5）
+
+寫作 2 組 Opus 各 25；字數 154–238；unchanged 0；flag 0。主線審稿改 11 處（`review-pl-031.json`）：
+- Ras Michael & the Sons of Negus《Rastafari》：新稿通篇沒出現盤名、沒講這張是什麼；第二句改成「《Rastafari》是《Nyahbinghi》銷路不佳後，Tommy Cowan 替樂團加料的一張」（舊稿已有的因果），刪電台節目生平壓回 223。
+- 補盤名（新稿第二句只寫「這是 X 的第 N 張」「唱片 19XX 年」）：Thompson《Pour Down Like Silver》、Rico、Ride 兩張、Rino Gaetano、Robert Hood 兩張、Wyatt、Rick Ross。Nighttime World 補名後 251，刪 M-Plant 錄音室名壓回 229。
+- 照收：Ride《Nowhere》162（原 213，刪日期、錄音室、封面壓紋；封面攝影一句留著，刪了掉到 150 下）；Robert Turman 156、Rino Gaetano 189；Rhian Sheehan 鉤子「紅酒杯也拿來製造雜音」是聲音素材，QA「盤號」是 Part 1–14 曲名體例（正文一句帶過，是這張的形式本身）；Leibowitz 舊稿沒有聲音描述，不補。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-032（p5）
+
+寫作 2 組 Opus 各 25；字數 174–240；unchanged 0；寫作層 flag 2。主線審稿改 29 處（`review-pl-032.json`，多數是補盤名）：
+- Roy Ayers Ubiquity《Mystic Voyage》（flag）：鉤子「取樣機裡最常出現的兩段律動」沒交代是哪兩首，改用舊稿已有的聲音句（電顫琴＋早期合成器弦樂），取樣地位挪到結尾。
+- Rubén Blades《Maestra Vida》上下集（flag）：上集說母親 Anoland Díaz 只唱 Manuela 年輕時期、下集說整個角色由她唱，不上網查，下集收窄成「也為 Manuela 一角獻聲」。
+- 補盤名（第二句只寫「這是 X 的專輯」）：Fuchsia Swing Song、RTJ2、Raising Hell、Permanent Waves、Glass Swords、Heartbreaker、0°C、Ya Habib、Promise、Night Beat、Galo Negro、Waves、Guzo、Golem、Caravanserai、Surfacing、The Quest、Brahmavidya、Want One。補名後 5 張超過 240，各刪一處與鉤子重複或次要的細節（RTJ2 上架經過、D.M.C. 反對、Bloodshot 長銷、Hugo & Luigi、「隨即」）。
+- 格式：Roni Size「Spice Girls ，」、Blades 下集「長號與 鼓組」刪人名殘留空白。
+- 照收：Sam Rivers《Fuchsia Swing Song》設問鉤子（懸疑型，正文有交代）；Roland Kirk 175、Roy Ayers 178、Ryoji Ikeda 178、Sam Rivers《The Quest》174、Sand 174（刪雜項後，不湊字）；Sandy Denny、Ry Cooder、Sarah Vaughan 盤名過長或同名，不補。
+- 從 pl-034 起派工詞加一句「第二句一定要出現盤名《》」。
+
+## pl-033（p5）
+
+寫作 2 組 Opus 各 25；字數 161–240；unchanged 0；寫作層 flag 1。主線審稿改 9 處（`review-pl-033.json`）：
+- Prokofiev《Prokofiev Plays Prokofiev》（flag）：「世上唯一一份作曲家親自演奏自己協奏曲的錄音」不成立（Rachmaninoff 等也錄過自己的協奏曲），不上網查，收窄成「他唯一一份」。
+- SBB《Ze słowem biegnę do ciebie》、Sequentia：正文與鉤子重複的聲音句刪。
+- 補盤名：Three EPs、Who's to Know、Sheila、Yol Bolsin、ISON、Portrait of Sheila。
+- 照收：Selda Bağcan 國字年份轉阿拉伯數字（QA 新數字誤報）；Shackleton《Music for the Quiet Hour》161（刪限量小冊，留美術設計一句）、SAULT 173；Shai「以成名曲為名」取自舊稿「同名專輯」。
+- 結果（pl-032）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 21 處。
+- 結果（pl-033）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
+
+## pl-034（p5）
+
+寫作 2 組 Opus 各 25（派工詞加「第二句一定要出現盤名」，這批補盤名 0 處）；字數 167–240；unchanged 0；寫作層 flag 2。主線審稿改 6 處（`review-pl-034.json`）：
+- Snapline《Party Is Over, Pornostar》（flag）：舊稿幾乎只有版本、曲長與風格標籤，沒有故事也沒有年份；本線只能刪曲長（189 字）。**建議日後改判 rewrite 走研究重寫**（記在這裡，不進「待店主處理」——不是店主要決定的事）。
+- 曲長刪除：Snowy Red（150，刪後仍 ≥150）、Songs: Ohia、Stan Tracey & Keith Tippett《TNT》。
+- Spirit《Twelve Dreams of Dr. Sardonicus》：正文與鉤子重複「鼓法與吉他互扣」，改成只交代人名與爵士鼓法。
+- Stanley Jordan《Magic Touch》（flag）：舊稿「五軌」「六軌」矛盾，寫作層改「多數曲目」，照收；「1985 年 2 月重啟首波的新片」沒講誰重啟，刪。
+- 照收：Slayyyter 167（刪豪華版）；Stevie Wonder《Innervisions》車禍日期是故事本身（QA 日到日誤報）；Snapline QA「盤號」是「兩軌只用編號當曲名」；Spiritualized《Pure Phase》舊稿無年份，不補。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-035（p5）
+
+寫作 2 組 Opus 各 25；字數 144–238；unchanged 0；寫作層 flag 2。主線審稿改 2 處（`review-pl-035.json`）：
+- Thad Jones & Mel Lewis《Live at the Village Vanguard》（flag）：1967 年錄音卻寫「1967 年葛萊美提名」，屆次年份可疑，不上網查，拿掉年份只留提名。
+- SUPERCAR《Three Out Change》：寫作層把舊稿「仍有樂評形容」改成「常被視為」說太滿，收窄成「仍有人把它形容成」。
+- Terry Callier《What Color Is Love》（flag）：舊稿「絕版近二十年」與「2010 年代才重發」時間對不上，寫作層刪前者，照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 20 處。
+- 照收：Tangerine Dream《Rubycon》144（原 185，刪的是兩面各 17 分多的曲長；同 pl-025 Lawrence English 判準，不加料）；Swans《Cop》171、Swervedriver 172、Tenhi 160；Sufjan《Michigan》鉤子改用「五十州計畫的第一部」（地位），內頁玩笑移正文；Supersilent QA「盤號」是 6.1–6.6 曲名編號，就是盤名的來由。
+
+## pl-036（p5）
+
+寫作 2 組 Opus 各 25；字數 180–240；unchanged 0；寫作層 flag 1。主線審稿改 4 處（`review-pl-036.json`）：
+- The Comsat Angels《Sleep No More》（flag）：U2 首張早於本作，「影響 U2」可疑，刪 U2，留 Editors 與 Interpol。
+- The Dave Pike Set《Noisy Silence - Gentle Noise》：鉤子「為紅色 Citroën 寫的曲子」舊稿沒說是哪首，改用舊稿已有的聲音（震音琴接擴大器、吉他在電／原音／西塔琴間切換）。原句先挪回正文，超到 249 且已寫進 KV，隨即刪掉那句重送（put 冪等，`before` 快照仍是原稿）。
+- 照收：Carter Family 盤名 64 字不寫《》，第二句改「Rounder 1993 年整理的 Victor 錄音全集第一卷」；Heptones、Human Instinct 鉤子是團名由來與鼓手軼事，重判沒標 code 1，照舊稿留；Doors「8 軌設備」是器材（QA 軌序誤報）。
+## pl-037（p6，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 178–240；unchanged 0；寫作層 flag 1。主線審稿改 6 處（`review-pl-037.json`，含一次二次壓字數）：
+- The Mars Volta《Frances the Mute》：刪「全長 77 分鐘」（終曲組曲逾 30 分鐘是概念，留）。
+- The Microphones《The Glow Pt. 2》：刪 Pitchfork 後「被選為當年度最佳專輯」讀成普遍共識，補「樂評」；「16 軌類比磁帶」是器材（QA 軌數誤報），照收。
+- The Plastic Cloud：刪封套上客壓廠流水號（封套雜項）；鉤子改成兩面曲風對比，188 字。
+- The Originals：第二句主詞從 Soul 廠牌改回樂團。
+- Paul Butterfield Blues Band：第二句補主語，超出 240 後刪開場曲一句，224。
+- The Radio Dept.《Pet Grief》（flag）：鉤子「貝斯手離團」與正文「前鼓手」不一定矛盾（可能兩人都已離團），不上網查證，照舊稿。
+- 照收：Rolling Stones《Between the Buttons》留「這是美版」一句——卡片就是美版，曲目差異是身分說明；Oscar Peterson《Hello Herbie》178（刪日期與封面掛名後，不湊字）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 22 處。
+
+## pl-038（p6）
+
+寫作 2 組 Opus 各 25；字數 171–240；unchanged 0；flag 0。主線審稿改 5 處（`review-pl-038.json`）：
+- Monk《Big Band and Quartet in Concert》：刪「12 月 30 日」到日與重複的場地名，改「1963 年底那場音樂會」；「這張…一張」改語序。
+- Theo Parrish《First Floor》：末句「招牌拼貼的起點」與鉤子重複，刪。
+- Tim Hecker《Radio Amor》：寫作層把「有樂評稱」改「常被視為」，誇大成共識，改回「有樂評稱」（不具名，不算寫出處）。
+- Thee Michelle Gun Elephant《Chicken Zombies》：正文重講一次「吉他不靠效果器」，刪。
+- 照收：Theo Parrish《American Intelligence》171（刪黑膠／CD 版本差異後，不湊字）；Unthanks 留「《Mojo》選為年度民謠專輯」（獎項事實，同既有先例）；Temptations《Sky's the Limit》「前五名熱門曲」改「才走紅」是去榜位。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-039（p6）
+
+寫作 2 組 Opus 各 25；字數 156–240；unchanged 0；寫作層 flag 1。主線審稿改 3 處（`review-pl-039.json`）：
+- Underworld《Dubnobasswithmyheadman》：第二句刪改後留下殘句（「引入…Darren Emerson 後。」），補成完整句。
+- Trio《Trio》：刪「頭尾各一段半分鐘短曲」（曲長）與封面印住址電話（封套印刷），156 字，刪的都是雜項，不湊字。
+- Ultravox《Rage in Eden》：刪第二句的英國榜位。
+- Tower of Power《Back to Oakland》（flag）：舊稿「號組被 Modern Drummer 選為鼓手值得反覆聆聽的錄音」主詞錯置，寫作層改以專輯為主詞、「常被視為」，照收。
+- 照收：Toro y Moi「2010 年」由舊稿「2009 年…隔年」推出（QA 新數字誤報）；Trinity Roots 163、Troum 173、Transparent Man 160（原稿就短或刪雜項後，不湊字）；Trüby Trio 留 BPM 數字——「電梯音樂卻能跳舞」就是盤名概念。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 27 處。
+
+## pl-040（p6）
+
+寫作 2 組 Opus 各 25；字數 162–240；unchanged 0；寫作層 flag 1。主線審稿改 2 處（`review-pl-040.json`）：
+- Wagon Christ《Throbbing Pouch》：寫作層把「也有評論認為」改成「常被拿來…相提並論」，誇大成共識，改回「也有評論」。
+- Way Out West《Intensify》：末句「四四拍直拍」與新鉤子重複，刪。
+- Washed Out《Within and Without》（flag）：刪榜位與銷量後 162 字，照收不湊字、不留榜位。
+- 照收：合輯長盤名（《Traveling Through the Jungle》《Thai? Dai!》《Theppabutr Productions》《Pop Yeh Yeh》）只寫主標，卡面另有完整盤名；Venetian Snares「RA 稱 breakcore 史上最重要」改「常被視為」（同既有先例）；Venom「二手 24 軌盤帶」是錄音故事（QA 軌數誤報）；Walter Bishop Jr.「A、B 面各換一位鼓手」是編制。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 28 處。
+
+## pl-041（p6）
+
+寫作 2 組 Opus 各 25；字數 164–240；unchanged 0；flag 0。主線審稿改 7 處（`review-pl-041.json`）：
+- Windrunner《MAI》：寫作層把「越南報紙稱」改「常被稱為」、把一位樂評的「前半不如後半」寫成定論，兩處都改回舊稿的具名程度（「越南報紙稱」「國外樂評…也指出」）。**裁定**：單一來源的評價，寫作層只能刪，不能升格成「常被視為」；「常被視為」只用在舊稿已是公認評價或封號時。
+- Wojciech Karolak《Easy!》：刪「八首各 4 到 7 分鐘」曲長。
+- Yabby You：Vivian Jackson 全名移到首次出現處。
+- XXXTENTACION《17》：刪 RIAA 認證，留榜位一句當地位。
+- Young Flowers《Blomsterpistolen》：刪 2021 年授權復刻（版本雜項）；「Stk. 編號」對應影集段落是概念（QA 盤號誤報）。
+- 照收：YMO 首作鉤子「這場惡作劇美國人真的買單」是舊稿原句、講地位，留；Yoshi Wada 164（原 169）；Willie Nelson《Shotgun Willie》榜位改「排行成績不高」，是為了襯托「外圍鄉村革命起點」。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 20 處。
+
+## pl-042（p6）
+
+寫作 2 組 Opus 各 25；字數 166–239；unchanged 0；flag 0。主線審稿改 6 處（`review-pl-042.json`，含一次壓字數）：
+- Zainal Abidin、Ακρίτας、Звуки Му：寫作層把單一來源（The Vibes、progrocks.gr、評論）升格成「常被視為／常被以…概括」，照 pl-041 裁定改回「有媒體稱／有樂評把它列為／評論用」。Ακρίτας 改後 241 字已先寫進 KV，立刻刪「全片」兩字到 239 重寫（`before` 未重跑，舊值快照仍是改前原稿）。
+- Zoviet France：刪雙黑膠後兩面長曲的分鐘數；コスモス・ファクトリー：刪「2 到 5 分鐘」。
+- 照收：Аравт「被稱為第一支…」→「常被視為」、Мустафазаде「被視為奠基者」→「常被視為」，舊稿本來就是泛稱；ジョージ大塚クインテット 166（刪日期、錄音室、品番、曲長後，不湊字）；Zia Mohiuddin Dagar 的 A／B 面各一個 raga 是內容本身；Окуджава、王健兩張聲音描述偏薄，舊稿沒有材料，不加料。
+- 本批 7 張 CJK／非拉丁卡原有 desc4，bulk 共 57 鍵。
+- 結果：50 張上線（57 鍵），回讀 57/57，前台 50/50，CURATED 0，manifest 同步 45 處。
+
+## pl-043（p6）
+
+寫作 2 組 Opus 各 25；字數 154–234；unchanged 0；寫作層 flag 1。主線審稿改 6 處（`review-pl-043.json`）：
+- ちあきなおみ、メトロファルス：假名名稱與中文之間的半形空格刪掉（第二組已統一不留，第一組漏兩張）。
+- 佐藤允彦 & Dauner《Pianology》：刪「長 12 分 23 秒」；原信夫《Operation Glenn Miller》：刪 SDS 企劃編號與「約 38 分鐘」（盤號、總長）。
+- 大野雄二《Lifetide》：「第一軌／第十軌」改「開場／最後一首」——主題首尾呼應是概念，軌號寫法是雜項（QA 軌序）。
+- 本多俊之《Saxophone Music》（flag）：刪編號、黑膠規格、家世後 155 字，照收，不把父親反對一句加回來（家世正是重判要刪的）。
+- 照收：ゆらゆら帝国《しびれ》留「九分多鐘、七分多鐘」——「這張把更長的空間留給演奏」是本張與對盤的差別，篇幅就是概念；QA「簡體 国」是日文原題；北村英治《Because of You》163、三上寛 154、中村八大 169 等短稿是刪雜項後的結果，不湊字；北村昌士「A 面四段變奏、B 面一首長曲」照 pl-002 先例算概念。
+- 本批 CJK 卡全數寫 desc4，bulk 100 鍵。
+- 結果：50 張上線（100 鍵），回讀 100/100，前台 50/50，CURATED 0，manifest 同步 49 處。
+
+## pl-044（p6）
+
+寫作 2 組 Opus 各 25；字數 152–239；unchanged 0；flag 0（派工詞加了 pl-041 的「單一來源不升格」一句，兩組都照做：桑原あい「被雜誌稱為天才電子琴少女」、鈴木宏昌「昭和ジャズ最後の秘宝」直接刪）。主線審稿改 9 處（`review-pl-044.json`）：
+- 8 處假名名稱（日本コロムビア、ソウル・メディア 等）與中文之間的半形空格刪掉，與 pl-043 一致。
+- 笠井紀美子《This Is My Love》：刪「十軌將近五十九分鐘」（「篇幅最長」已交代）。
+- 照收：渡辺貞夫《Sadao Plays Bacharach and Beatles》留〈Blue Jay Way〉十四分鐘——九首八首不到三分半，一首佔三分之一是結構本身；照屋林助兩面各一段二十五分鐘以上的漫談、稲垣次郎《Wandering Birds》的對稱結構都是概念；石川晶「1975 年」是舊稿「Ⓟ'75」轉寫（QA 新數字誤報）；高中正義「来生」是日文人名（QA 簡體誤報）；青葉市子 152、鈴木宏昌 161、Ab Intra 158、非／密閉空間 156，刪雜項後不湊字，鈴木宏昌留「2008 年復刻」一句是因為刪了會掉到 150 以下（pl-013 裁定）。
+- 董事長樂團：刪「華語金曲獎不是官方金曲獎」說明段，照收（壓字數，入圍事實仍在）。
+- 結果：50 張上線（88 鍵），回讀 88/88，前台 50/50，CURATED 0，manifest 同步 36 處。
+
+> **p6（2026-12-01）**：pl-037～044 八批上線 400 張（回讀全數一致、前台 400/400、CURATED 0），主線審稿共改 44 處。
+## pl-045（p7，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 157–240；unchanged 0；寫作層 flag 2。主線審稿改 8 處（`review-pl-045.json`，含一次前四字去重）：
+- Acetone《Cindy》：刪「專輯收 10 首」軌數。Aidan Baker《Ice Against My Skin》：鉤子與正文重複「預置手法」「credits 三樣」，鉤子改成編制、刪正文 credits 句；與《Noise of Silence》撞「電吉他、」，改「人聲、電吉他」開頭。
+- Air《10 000 Hz Legend》：正文「機器人式的人聲」與鉤子重複，改「人聲路線」；刪銷量後 159（原 206），照收不湊字。
+- Al Green《Have a Good Time》（flag）：「Hodges 四兄弟」可疑（Hi Rhythm 的 Hodges 是三兄弟），不上網補事實，只刪「四」。「西塔琴」照舊稿。
+- Amos Milburn：同一首〈One Scotch…〉出現兩次，前一處改「等曲」。ANARCHY《The KING》：鉤子「13 首對 13 位客座」與正文「同名曲以外幾乎每首」矛盾，鉤子改三代饒舌人。
+- flag：Ahmad Jamal《at the Blackhawk》「最後一次錄音、幾個月後 Crosby 過世」不上網查證，照舊稿。QA「盤號」是 Aidan Baker「手工編號的 CDr」誤報；Andrew Cyrille「照他的說法」保留本人說法，照收。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 34 處。
+
+## pl-046（p7）
+
+寫作 2 組 Opus 各 25；字數 173–240；unchanged 0；寫作層 flag 1。主線審稿改 5 處（`review-pl-046.json`）：
+- Kurylewicz《10+8》：刪〈Rondo〉曲長。Anthony Hamilton：刪「首週賣得比以往都好」銷量句（183）。Aretha《Aretha Arrives》：刪金唱片認證。ASURA《Life²》：刪 2015 年重新母帶（再版雜項，173）。
+- Ann Peebles《This Is Ann Peebles》：Willie Mitchell 前後講兩次，併成一句。
+- 看過照收：Archie Bell 的雙料冠軍與五百大是地位；Braxton《Composition 98》「每遍將近 48 分鐘」、Aube《Spindrift》兩面各 23 分鐘是概念；Dusapin「二十四個時區」同。flag：Asturias《Brilliant Streams》舊稿無年份，不補。QA「盤號」是 Braxton「編號作品」誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 28 處。
+
+## pl-047（p7）
+
+寫作 2 組 Opus 各 25；字數 152–237；unchanged 0；寫作層 flag 2。主線審稿改 4 處（`review-pl-047.json`）：
+- Betty Wright《Hard to Stop》：鉤子是單曲榜位，改用舊稿的聲音句（放克與絃樂慢歌交替），單曲移到末句。
+- Bananarama：正文「三人的齊唱」與鉤子重複。Bhundu Boys：「發行後，樂團隨後」贅字。Big John Patton《Oh Baby!》：「這是這位」拗口。
+- flag：Betty Wright《This Time for Real》舊稿「唱了六張之後」與「這張就是第六張」矛盾，寫作層改「到了第六張」，照收。Bill Laswell《Silent Recoil》「Low」是發行廠牌，照收。Bell Witch「76 分 40 秒起」改「曲子後段」照收；Bhundu Boys 出處改「也有評論認為」照收。
+- 低於 180 照收不湊字：Band of Horses 152、Barry White 155、Behemoth 162、SILVA 163、Beastie Boys 173（刪的都是榜位、銷量、曲長）。QA「盤號」「曲長」是 Aware「I 到 IV 編號」與 Biig Piig「11:11」盤名誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 36 處。
+
+## pl-048（p7）
+
+寫作 2 組 Opus 各 25；字數 180–239；unchanged 0；flag 0。主線審稿改 4 處（`review-pl-048.json`）：
+- Bill Laswell《Dub Chamber 3》：ROIR 廠牌沿革壓成半句（174）。blink-182《Buddha》：版稅糾紛與重發經過壓成一句。
+- Bloc Party《Intimacy》：刪英國榜位。Błoto《Erozje》：「8 月 3 日深夜」日期到日改「8 月某天深夜」。
+- 看過照收：Björk《Gling-Gló》白金與廠牌最暢銷是地位；Blue Sky Black Death《Glaciers》「13 分鐘長曲發展成整張」是故事。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 39 處。
+
+## pl-049（p7）
+
+寫作 2 組 Opus 各 25；字數 157–240；unchanged 0；flag 0。主線審稿改 13 處（`review-pl-049.json`）：
+- Chet Baker《The Trumpet Artistry》：鉤子是「十吋併十二吋」的規格雜項，改用舊稿的編制聲音句（Brookmeyer、Shank 疊管樂厚度），刪 Pacific Jazz 目錄整併。
+- Butthole Surfers：鉤子用金唱片，改成同稿的 Modern Rock Tracks 冠軍（地位），正文刪重複。Cameo：刪金唱片與 Billboard 200 名次，留 R&B 榜冠軍。
+- 雜項刪除：Brock Berrigan 最短曲〈Prologue〉27 秒（總長與曲數留，短曲就是形式；154）、BTS〈Skit〉三分鐘、Buffalo Nichols 的 Fat Possum 沿革（163）、Butcher Brown 封面設計者（150）、CALM 總長與附贈繪本、Charli XCX 單曲榜位、Chaseiro 2018 年 CD 再版、CIRCULAR《Moon Pool》總長。
+- 看過照收：Caedmon 壓 500 張、二手價 1500 英鎊是故事（私壓到被藏家發掘）；Hannibal「三首超過 15 分鐘的長篇構成主體」是形式。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-050（p7）
+
+寫作 2 組 Opus 各 25；字數 152–240；unchanged 0；寫作層 flag 1。主線審稿改 8 處（`review-pl-050.json`）：
+- Clairo《Charm》：刪同日多版本（黑膠、卡帶、SHM-CD、盒裝）與重複的現場合奏句。Comus：刪曲長與 23 秒過場（168）。concrete concrete：刪曲長與致謝名單（163）。
+- Commodores、Crown Heights Affair：刪榜位。Dälek：刪 2024 年重發。Deepchord《Functional Designs》：刪限量版冊子。
+- flag：concrete concrete 舊稿鉤子「混音送東京」與正文「母帶在東京」矛盾，寫作層只留母帶，照收。Kawka 鉤子改成生日禮物、2006 年才聽全曲留在正文，照收。Dark Matter「出自廠方的描述」是聲音描述的依據，不是樂評封號，照收（152）。Deepchord《Functional Designs》鉤子「電線雜訊」與正文矛盾，寫作層改「環境聲」照收。
+- QA「盤號」是 Deathprod《Compositions》曲目編號誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-051（p7）
+
+寫作 2 組 Opus 各 25；字數 119–238；unchanged 0；flag 0。主線審稿改 8 處（`review-pl-051.json`）：
+- 雜項刪除：Doctor Nerve〈Keine Jazz Platte〉10 秒、Donna Summer 金唱片、Doug E. Fresh「至今未發行 CD」、Dream Theater 多榜冠軍壓成一處、Dronny Darko《Outer Tehom》曲長（166）、Durand Jones《Private Space》軌數（163）與《Flowers》先行單曲日期（169）、Don Cherry《Orient》再版定名經過（174）。
+- Dillard《Empress LP》119（原 150）：舊稿就是一段廠方簡介加日期、曲長、標籤；刪雜項後只剩聲音兩句，**照收不湊字**（同 pl-026 Maeror Tri 的判準）。
+- 看過照收：Doves《Kingdom of Rust》的榜位起落是這張的故事（158）；Donald Byrd《Ethiopian Knights》兩首十五、十七分鐘是長 groove 的形式。QA「新數字」Gillespie 1967 年 5 月、Ethiopian Knights 1971 是中文數字轉寫。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 5/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 31 處。
+
+## pl-052（p7）
+
+寫作 2 組 Opus 各 25；字數 150–240；unchanged 0；寫作層 flag 1。主線審稿改 11 處（`review-pl-052.json`）：
+- 雜項刪除：Earth《Phase 3》軌數曲長、Ed Sheeran 榜位、Edamame 軌數總長、Egisto Macchi 與 Eleven Pond 再版、Eluvium 總長、Enrico Rava《Italian Ballads》北美版、Eros Ramazzotti 榜位數字（鉤子已交代歐陸策略）。
+- 主體偏離：Emilíana Torrini 刪四年後替 Kylie 合寫的冠軍；Truffaz 刪前一張的金唱片；Erroll Garner 刪匹茲堡工會榮譽會員。
+- flag：Edanticonf「2012 年出道作」與「自 2010 年起推出作品」（現場演出）不衝突，照收。Echo & the Bunnymen 鉤子是廠牌退貨重錄的故事，名次是地位，照收。ELpH vs Coil 150 照收。QA「盤號」是 Elizabeth Cotten「三張編號專輯」誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 5/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 32 處。
+
+> **p7（2026-12-01）**：pl-045～052 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 61 處。
