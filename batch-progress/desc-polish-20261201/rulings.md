@@ -539,3 +539,11 @@
 - Seals & Crofts《Summer Breeze》：寫作層鉤子「曼陀林撐起的 soft rock，把二人組送上專輯榜的最高名次」拿榜位繞句，整段改成聲音鉤子＋「是兩人在專輯榜上的最高名次」，榜位只留同名曲 Hot 100 第 6 名；鼓手 Jim Gordon、Jim Keltner 取自舊稿。
 - Sam Rivers《Dimensions & Extensions》：刪「編號當年就排好」（盤號殘影）。Shawn Mendes《Illuminate》：刪單曲榜位，留專輯美加登頂。
 - 看過照收：Shakatak《Night Birds》英國第 4 名、Simple Minds《Once Upon a Time》英國冠軍美國第 10 名、Shawn Mendes《Handwritten》18 歲前空降冠軍都是地位句；Science Of Sleeping 173、Scott Campbell 167、Shabazz Palaces 170、Shedir 176 照收（原稿就短）。
+- 結果：50 張上線（50 鍵），回讀 50/50（等候數分鐘後一致），前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-066（p9）
+
+寫作 2 組 Opus 各 25；字數 152–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-066.json`）：
+- 雜項刪除：Sinepearl 總長、Sonny Sharrock《Monkey-Pockie-Boo》開場曲 17 分鐘、Stanley Turrentine《Another Story》盤面與錄音順序相反（軌序）。
+- 看過照收：Soulive「那張賣掉 6.5 萬張才換來合約」是簽約故事；Soundgarden「頭一回擠進 Billboard 200」是地位鉤子；Steeleye Span 鉤子改 Hutchings 退團理由（舊稿故事）、刪封套成本；Spock's Beard「奥本亮」照舊稿日文字形；Slave《Slave 88》166、Beresford／Bennink 152 照收（原稿 180／164）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 34 處。
