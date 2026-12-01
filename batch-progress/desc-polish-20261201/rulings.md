@@ -287,6 +287,7 @@
 - Paul Butterfield Blues Band：第二句補主語，超出 240 後刪開場曲一句，224。
 - The Radio Dept.《Pet Grief》（flag）：鉤子「貝斯手離團」與正文「前鼓手」不一定矛盾（可能兩人都已離團），不上網查證，照舊稿。
 - 照收：Rolling Stones《Between the Buttons》留「這是美版」一句——卡片就是美版，曲目差異是身分說明；Oscar Peterson《Hello Herbie》178（刪日期與封面掛名後，不湊字）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 22 處。
 
 ## pl-038（p6）
 
