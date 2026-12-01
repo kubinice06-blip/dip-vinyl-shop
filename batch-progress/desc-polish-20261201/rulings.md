@@ -88,3 +88,10 @@
 - God Bless《Cermin》：鉤子「12 分 02 秒」是故事核心（對抗三分鐘情歌），留「長達 12 分鐘」刪秒數。
 - Giorgio Moroder《From Here to Eternity》：QA「發行日到日」照留——鉤子就是〈I Feel Love〉7 月 2 日與專輯 7 月 22 日相隔二十天，日期是故事本身。
 - QA「軌數」是 Garbage「14 軌類比磁帶」（器材，故事本身）；Mulligan & Webster「1959 11 12」是把「一九五九年十一到十二月」改成阿拉伯數字。
+- 結果（pl-015）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 27 處。
+- 結果（pl-016）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 24 處。
+
+## pl-017（s3）
+
+寫作 2 組 Opus 各 25；字數 183–240；unchanged 0；flag 0。主線審稿 0 處：
+- 看過照收：Graham Central Station《Ain't No 'Bout-a-Doubt It》與 H.O.T.《Wolf and Sheep》現行稿沒寫年份，不用卡單 year 欄補（卡面另有年份欄）；「大拇指打進了 Hot 100」指涉不清，寫作層刪；Grizzly Bear 刪無出處的「五百大單曲」；Guruh Gipsy 的 Rolling Stone Indonesia 排名去掉出處；Hariprasad Chaurasia 鉤子「一段吹了約 51 分鐘」是一曲一面的概念，曲長照留。
