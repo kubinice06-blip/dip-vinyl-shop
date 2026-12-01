@@ -654,3 +654,24 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-035.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
+
+## rw-036（30 張，經典度≥4：Fritz Reiner、Fritz Wunderlich 2、Front 242、Fugazi 3、Funkadelic 6、Ganelin Trio 2、Garth Brooks 3、Gas 2、Gavin Bryars、Genesis 8、Gentle Giant 2）— r18（claude/desc-rewrite-r18）
+
+- 研究：3 支 Sonnet，WebSearch 8＋9＋2＝19 次；無 none。thin：Kijé story、Dichterliebe story／sound、13 Songs sound、Cosmic Slop／Front 242／Free Your Mind／One Nation story、Ancora da Capo story、Garth 首作 story、Ropin' the Wind sound、Narkopop story。Gramophone、AllMusic、Pitchfork、NPR 403。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：《13 Songs》（Sputnikmusic：hardcore 攻擊性與 dub 律動、Lally 貝斯、MacKaye／Picciotto 對答；PopMatters：最貼近 post-hardcore 正統）→ sound ok；《Ropin' the Wind》（Britannica：一半 honky-tonk 一半經典搖滾；維基人員；雙榜空降、首座葛萊美）；《詩人之戀》搜到的評論多指 SWR 盒裝或現場版，無法確認屬本錄音，**聲音段薄寫上線**。
+- 事實裁定：Repeater 上午錄音寫成 Niceley 讀烹飪學校（舊稿「腦袋清醒」錯）；The Argument 寫大提琴、鋼琴、第二組鼓，不寫弦樂與 Niceley；13 Songs 不寫「零電台單曲、零 MV」；One Nation 不寫 Junie Morrison 履歷、Eddie Hazel、合成器鼓機；Cosmic Slop 不寫「賣淫母親」、不提 Hazel；Free Your Mind 寫「Clinton 自述想試、據傳一天內錄成」；Front 242 不寫〈Headhunter〉職場靈感與器材型號；Reiner 只寫芝加哥不寫廳名；Ancora da Capo 只寫 1980 年現場（日期城市三說）；Garth 不寫 Earl Bud Lee 玩笑、CMA 年度單曲、Capitol 最後一張；Gas 不寫 Kompakt 共同創辦人、《Pop》取樣出處；Bryars 不寫「歌者來不及聽見」「見證」；Genesis 不寫舞蹈學校地下室、合成器割草機、Wind & Wuthering 學分與提案；Acquiring the Taste 的 Visconti 宣言寫「據稱」；《Uncle Jam》是第十一張（舊稿第十張）。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 4 處，改動檔 `review-rw-036.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Ganelin《Live in East Germany》 | 鉤子「1978 年，一卷 Ganelin Trio 的母帶被偷運出蘇聯，寄到倫敦只附一個詞：Phenomenal。」→「倫敦的 Leo Records 最早收到的蘇聯走私母帶裡就有 Ganelin Trio，附言只有一個詞：Phenomenal。」；「一首長篇組曲〈Catalogue〉」→「一首連貫的長篇組曲」；Feigin 句壓短 | 1978 年寄出的那卷不一定是本盤 1979 年錄音，研究稿只說本盤屬首批走私錄音之一；曲名含 catalog 觸發 QA；壓回 234 |
+| Genesis《Wind & Wuthering》 | 「錄完基本軌」→「錄完基本伴奏」 | QA 鉤子雜項詞「軌」 |
+
+其餘逐張四問無改，研究稿逐條對過：第一個立體聲基傑、四個短場次錄完、〈Ich grolle nicht〉高音、控制權力與戰爭、Repeater 雙關、post-hardcore 正統、拼 Lego、Funkadelic 需要 hit、原型重金屬、嗑藥錄整張、做得夠激進才不顯遲到、徵兵海報、加速播放的爵士史、Phenomenal、KISS 與 Strait、〈Unwound〉之前愛搖滾、No Fences 的兒子、大鼓退場、停了 17 年、流浪漢哼唱、第一次像搖滾樂團出擊、工黨口號、登報徵主唱、Albert 組曲拆散、節奏機上即興、點弦首錄、濟貧院排練、荷蘭十二天、James Brown、拓展邊界的宣言。30 張前四字互異。
+
+### 上線（rw-036）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-036.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀前兩次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` 頭一次 0/30（Worker 快取），半分鐘後 **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+- 本工作階段（r18）WebSearch 合計 57 次（研究層 rw-035 30、rw-036 19，主線 8）。
