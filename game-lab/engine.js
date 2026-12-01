@@ -730,17 +730,19 @@
   }
   const encFill = (t, o) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => o[k] != null ? o[k] : m);
   // 說明句：「安可：看穿他一次，再發動一次。」；o.ace＝7 星王牌那句（「安可：丟出之後看穿他一次，王牌回到手上（6 星）。」）
+  //   enc.n（正整數）＝這張自己的加成數字（v6 第 3 段王牌養成 Lv3 encN：abilityOf 的 encore.n、畫面照對決的 encNum 給）；沒給＝照 content（只是說明句，不影響結算）
+  const encN = (enc, N) => Number.isInteger(enc && enc.n) && enc.n > 0 ? enc.n : N[enc.give];
   function encoreLine(content, enc, o) {
     const X = encCfg(content); if (!X || !encOk(enc)) return '';
     const U = X.ui || {}, N = encNumOf(content), ace = !!(o && o.ace), G = U.give || {};
-    const give = encFill(ace && enc.give === 'again' ? G.ace : G[enc.give], { n: N[enc.give], star: N.aceStar });
+    const give = encFill(ace && enc.give === 'again' ? G.ace : G[enc.give], { n: encN(enc, N), star: N.aceStar });
     return encFill(ace ? U.aceTpl : U.tpl, { when: (U.when || {})[enc.when] || enc.when, give });
   }
   // 王牌格下方的籤：「看穿→再丟」「連剋→再一次」「同色贏→+1 星」
   function encoreTag(content, enc, o) {
     const X = encCfg(content); if (!X || !encOk(enc)) return '';
     const U = X.ui || {}, N = encNumOf(content), G = U.tagGive || {};
-    const give = encFill(o && o.ace && enc.give === 'again' ? G.ace : G[enc.give], { n: N[enc.give], star: N.aceStar });
+    const give = encFill(o && o.ace && enc.give === 'again' ? G.ace : G[enc.give], { n: encN(enc, N), star: N.aceStar });
     return encFill(U.tag || '{when}→{give}', { when: (U.tagWhen || {})[enc.when] || enc.when, give });
   }
   // 7 星王牌這次丟出去是幾星：安可回來的那張＝aceStar（6），其他＝CFG.aceStar（客人那邊 eStarOf 不動）

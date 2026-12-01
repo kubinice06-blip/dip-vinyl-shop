@@ -790,7 +790,8 @@
     }
     // ---------------- 第 I 波 I-1 翻面（view().enc；沒有＝一個元素都不建、一個 class 都不加） ----------------
     const encUI = () => (content.encore && content.encore.ui) || {};
-    const encNum = k => { const X = content.encore || {}; return Number.isInteger(X[k]) ? X[k] : ({ star: 1, hit: 2, heal: 2 })[k]; };
+    // 這場的數字先看對決狀態（engine startDuel 給的 duel.encNum：v6 第 3 段王牌養成 Lv3 翻面加成 2 只寫在這場），沒有才照 content
+    const encNum = k => { const D = duel && duel.encNum; if (D && Number.isInteger(D[k]) && D[k] > 0) return D[k]; const X = content.encore || {}; return Number.isInteger(X[k]) ? X[k] : ({ star: 1, hit: 2, heal: 2 })[k]; };
     // 預設 7 星王牌丟出去了、在等條件（王牌格留著、不能丟）
     const encGhost = v => !!(v && v.enc && v.enc.mode === 'ace' && v.enc.state === 'wait' && v.aceCard && !aceLive(v));
     // 籤的顏色：金＝翻面了（王牌／能力回來了、這手吃加成、上一場留下來的）；灰＝還在等；用掉＝收起
@@ -799,7 +800,7 @@
       const U = encUI();
       if (Q.next) return fillT((U.next || {})[Q.next], { n: encNum(Q.next) });   // 這手吃加成：「下一手 +1 星」
       if (Q.state === 'carry') return U.carryTag || '';                          // 上一場留下來的：「翻面×1」
-      return typeof E.encoreTag === 'function' ? E.encoreTag(content, Q, { ace: Q.mode === 'ace' }) : '';
+      return typeof E.encoreTag === 'function' ? E.encoreTag(content, Object.assign({}, Q, { n: encNum(Q.give) }), { ace: Q.mode === 'ace' }) : '';
     }
     function encTagHTML(v) {
       const Q = v && v.enc; if (!Q || Q.state === 'done') return '';
@@ -808,7 +809,7 @@
     }
     const encCls = v => v && v.enc ? ' enc ' + encTone(v.enc) + (encGhost(v) ? ' ghost' : '') : '';
     // 說明句（王牌格點一下／能力框）：「翻面：丟出之後看穿他一次，王牌回到手上（6 星）。」
-    const encLineOf = v => v && v.enc && typeof E.encoreLine === 'function' ? E.encoreLine(content, v.enc, { ace: v.enc.mode === 'ace' }) : '';
+    const encLineOf = v => v && v.enc && typeof E.encoreLine === 'function' ? E.encoreLine(content, Object.assign({}, v.enc, { n: encNum(v.enc.give) }), { ace: v.enc.mode === 'ace' }) : '';
     // 7 星王牌這次丟出去是幾星（翻面回來的＝view.aceStar 6；沒有翻面＝封面那軸的星）
     const aceStarOf = (v, c, a) => v && v.aceStar != null && a === aceAx(v) ? v.aceStar : starOf(c, a);
     // 變淡的王牌格點一下：上面一行說明（跟按住發燒配件同一個小框；2.6 秒收）

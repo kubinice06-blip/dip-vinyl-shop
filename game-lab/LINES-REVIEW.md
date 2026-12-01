@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 1972（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 1985（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -1388,13 +1388,26 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・wRest | （整輪沒出） | 本規格新寫 | `tryKit.ui.wRest` |
 | （畫面字）・rules | 規則卡（新寫法） | 本規格新寫 | `tryKit.ui.rules` |
 | （畫面字）・rulesSub | 聲望、耐聽、上場那幾段照新規則 | 本規格新寫 | `tryKit.ui.rulesSub` |
-| （畫面字）・sec3 | 第 3 段：王牌輔助牌 | 本規格新寫 | `tryKit.ui.sec3` |
+| （畫面字）・sec3 | 第 3 段：王牌輔助 | 本規格新寫 | `tryKit.ui.sec3` |
+| （畫面字）・assist | 輔助牌：直接開打 | 本規格新寫 | `tryKit.ui.assist` |
+| （畫面字）・assistSub | 手牌＋最右邊王牌格，點王牌格就發動 | 本規格新寫 | `tryKit.ui.assistSub` |
+| （畫面字）・assistGo | 王牌《{album}》在最右邊，點它就發動。 | 本規格新寫 | `tryKit.ui.assistGo` |
+| （畫面字）・assistHp | 聲望先扣 3：點最右邊《{album}》回聲望。 | 本規格新寫 | `tryKit.ui.assistHp` |
+| （畫面字）・db | {name}：直接開打 | 本規格新寫 | `tryKit.ui.db` |
+| （畫面字）・dbSub | 《{album}》{text} | 本規格新寫 | `tryKit.ui.dbSub` |
+| （畫面字）・dbGo | 王牌換成《{album}》{name}：點最右邊發動。 | 本規格新寫 | `tryKit.ui.dbGo` |
+| （畫面字）・aceAsFail | 換不上這張王牌，回標題再按一次。 | 本規格新寫 | `tryKit.ui.aceAsFail` |
+| （畫面字）・aceNear | 王牌差一點升級 | 本規格新寫 | `tryKit.ui.aceNear` |
+| （畫面字）・aceNearSub | 立功差 1 次：這場發動王牌、打贏就升級 | 本規格新寫 | `tryKit.ui.aceNearSub` |
+| （畫面字）・aceNearGo | 立功 {xp}／{next}：這場發動王牌、打贏就升 Lv{n}。 | 本規格新寫 | `tryKit.ui.aceNearGo` |
+| （畫面字）・aceMax | 王牌直接 Lv3 | 本規格新寫 | `tryKit.ui.aceMax` |
+| （畫面字）・aceMaxSub | 立功補滿到最高級，直接開打看角標 | 本規格新寫 | `tryKit.ui.aceMaxSub` |
+| （畫面字）・aceLvMax | 這張王牌已經是最高級，直接開打。 | 本規格新寫 | `tryKit.ui.aceLvMax` |
+| （畫面字）・gift5 | 開局 5 張 | 本規格新寫 | `tryKit.ui.gift5` |
+| （畫面字）・gift5Sub | 放棄這一趟、開新的一趟，直接打第 1 位 | 本規格新寫 | `tryKit.ui.gift5Sub` |
+| （畫面字）・gift5Go | 老闆送 {n} 張（第 {n} 張《{album}》）＋右邊王牌。 | 本規格新寫 | `tryKit.ui.gift5Go` |
 | （畫面字）・acePick | 挑王牌（兩張挑一張） | 本規格新寫 | `tryKit.ui.acePick` |
-| （畫面字）・acePickSub | 第 1 位開打前：老闆那句＋挑王牌面板 | 本規格新寫 | `tryKit.ui.acePickSub` |
-| （畫面字）・acePickNo | 這一趟打過第 1 位了：按「跳過序章」開新的一趟再按。 | 本規格新寫 | `tryKit.ui.acePickNo` |
-| （畫面字）・aceLv | 王牌升一級 | 本規格新寫 | `tryKit.ui.aceLv` |
-| （畫面字）・aceLvSub | 這張王牌的立功補到下一級，直接開打看角標 | 本規格新寫 | `tryKit.ui.aceLvSub` |
-| （畫面字）・aceLvMax | 這張王牌已經是最高級。 | 本規格新寫 | `tryKit.ui.aceLvMax` |
+| （畫面字）・acePickSub | 老闆那句＋挑王牌面板；打過第 1 位＝開新的一趟 | 本規格新寫 | `tryKit.ui.acePickSub` |
 | （畫面字）・aceOff | 現在不是輔助牌模式（網址有 apex=0）。 | 本規格新寫 | `tryKit.ui.aceOff` |
 | （畫面字）・sec0 | 剛改的：手牌排法 | 本規格新寫 | `tryKit.ui.sec0` |
 | （畫面字）・hands | 手牌張數（多拿牌） | 本規格新寫 | `tryKit.ui.hands` |

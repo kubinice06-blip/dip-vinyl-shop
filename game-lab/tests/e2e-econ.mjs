@@ -50,7 +50,10 @@
 //      流派還鎖著（解鎖制 lockHint）：跟櫃檯提示同一次只出一則（櫃檯的出了，它不出、不記看過），再進來輪到它（不會被永遠擋掉；主線合併 11-16）；
 //      第一次來客的提示（C.shopLines.nightIntro）四句：第 1 句講對戰台、第 4 句講拿來櫃檯半價收；泡泡不蓋對戰台（審查 A-11）
 // 每一項印 PASS／FAIL；任何 FAIL → exit 1。
+import { createRequire } from 'module';
 import { launch, newPage, SIZES, record, results, sleep, URL0, jsClick, waitScreen, infoOpen, closeInfo } from './e2e-lib.mjs';
+// v6 第 3 段（content C.assist.gift5）：開局老闆送 5 張＝包包面板「老闆送的」小籤 5 張
+const GIFT_N = (() => { try { const Cn = createRequire(import.meta.url)('../content.js'); return Cn.assist && Cn.assist.on === true && Cn.assist.gift5 ? 5 : 4; } catch (_) { return 4; } })();
 
 const HURL = (() => {
   const u = process.env.LAB_URL;
@@ -577,7 +580,8 @@ async function seedNight(page, money, bagN, seen, ownAces) {
       const used = new Set([C.aces[r.ace], ...r.bag, ...Object.values(r.shop.bins).flat(), ...r.shop.bargain]);
       r.bag.push(...Object.keys(C.cards).filter(id => !C.cards[id].tier && !used.has(id) && E.priceOf(C, C.cards[id]) != null).slice(0, bagN - r.bag.length));
     }
-    const s = { v: 5, seen: Object.assign({ apexPick: true }, seen || { night: true }), learned: {},   // v6 第 3 段：挑王牌那段看過了（出貨後第 1 位前會跳挑王牌面板） settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
+    // v6 第 3 段：挑王牌那段看過了（出貨後第 1 位前會跳挑王牌面板）
+    const s = { v: 5, seen: Object.assign({ apexPick: true }, seen || { night: true }), learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: 'pearl', lastBargain: null };
     [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#1', seen: false }; });
     if (ownAces && ownAces.length) {
@@ -873,7 +877,7 @@ async function runIndex(browser, w, h) {
       await page.evaluate(id => { const t = [...document.querySelectorAll('.lb-sheet.float.bag .lb-ct')].find(x => x.dataset.cid === id); const c = t && (t.querySelector('[data-info],.lb-cv,img,button') || t); if (c) c.click(); }, cid);
       const info = await infoOpen(page, 2500); if (info) await closeInfo(page);
       const ok0 = l0.bag === '包包24張' && p0 && p0.h3 === '包包 24 張' && p0.money === '$3,000' && p0.n === 25 && p0.top >= 0 && p0.bottom <= p0.vh + 1 && p0.left >= -1 && p0.right <= p0.vw + 1 && p0.docW <= p0.vw &&
-        p0.note === U.bagNote && p0.gifts.length === 4 && p0.gifts.every(g => g === U.giftTag) && p0.sells === 0 && info;
+        p0.note === U.bagNote && p0.gifts.length === GIFT_N && p0.gifts.every(g => g === U.giftTag) && p0.sells === 0 && info;
       await tapSel(page, '.lb-sheet.float.bag [data-a=close]'); await sleep(400);
       // 點老闆（第 1 位開打前＝小選單：聊聊／換一張王牌／賣給老闆）→ 賣給老闆
       const ow = await tapHotWhere(page, h => h.id === 'owner');

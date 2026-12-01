@@ -681,6 +681,8 @@ async function runSize(browser, w, h) {
       }
       const atHome = await page.waitForFunction(() => { const s = window.DipLabStalls.state(); return !!s && s.phase === 'station' && s.kind === 'home' && !!document.querySelector('.lb-sheet.stall.st-k-home'); }, null, { timeout: 12000 }).then(() => true, () => false);
       await sleep(300);
+      // v6 第 3 段（老闆送 5 張）：包包多一張，佇列第 2 首可能排在第二列（面板要捲才看得到）＝照真玩家先捲到它再點
+      await C(page, p => { const e = document.querySelector('.lb-sheet.stall [data-home="' + p + '"]'); if (e) e.scrollIntoView({ block: 'center' }); }, pick); await sleep(250);
       const n1 = await nCalls(page), t1 = Date.now();
       await tapReady(page, `.lb-sheet.stall [data-home="${pick}"]`);
       const ok1 = await waitCalls(page, n1 + 1, 1500); const dt = Date.now() - t1; await sleep(400);
