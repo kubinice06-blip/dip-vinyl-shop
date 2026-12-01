@@ -75,3 +75,24 @@
 - Bardo Pond《Amanita》：刪 LP 加收曲的版本差異後只剩 129 字，照拍謝少年先例留回「CD／卡帶歸 Matador、雙黑膠歸 Drunken Fish」一句到 173 字，不列加收曲。
 - 照收：Bebe & Cece Winans 鉤子是榜位（地位），Asia 鉤子是「當年全美最暢銷」（地位）。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
+
+## pl-007（s2）
+
+寫作 2 組 Opus 各 25；字數 182–239；unchanged 0；flag 0。主線審稿改 10 處（`review-pl-007.json`）：
+- Betty Carter《The Audience with Betty Carter》：鉤子是自創廠牌沿革（還帶設問殘影），改用聲音（即興擬聲撐起開場曲）；刪「長達 25 分鐘」；「被視為」改「常被視為」。
+- Big Moe《City of Syrup》：鉤子「〈Maan!〉回應 Black Rob 的〈Whoa!〉」是單曲冷知識，改人物定調＋盤名概念；後再改語序避開與 Big Mama Thornton 撞前四字「BigM」。
+- Bibio《Ambivalence Avenue》：鉤子是簽約 Warp 的廠牌經過，改用聲音；正文重複句刪。
+- Bebo Valdés：刪「中間隔了一年七個月」與重複的編制句。
+- Bent：刪〈Blue〉10 秒短曲（161 字，軟提示）。Besombes-Rizet：刪廠牌經營者。Bill Evans & Jim Hall《Undercurrent》：刪封面照片來歷。
+- 照收：寫作層把 Pitchfork 滿分改「樂評的滿分評價」、Bell Witch 留開場曲超過二十分鐘（doom 的篇幅本身是聲音特徵）、Keyboard Fantasies 壓量 200／500 兩說寫成「幾百捲」。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
+
+## pl-008（s2）
+
+寫作 2 組 Opus 各 25；字數 182–240；unchanged 0；flag 0。主線審稿改 5 處（`review-pl-008.json`）：
+- Bola Sete《Ocean》：鉤子是藝名由來，改用聲音（一人一把吉他、獨奏堆疊殘響），藝名一句移到正文。
+- Black Moth Super Rainbow：正文與鉤子重複的聲音句壓短；刮香封面留著（和盤名 Dandelion Gum 是同一個概念）。
+- blink-182《Enema of the State》：刪封面護士與書名諧音（封套雜項）。
+- Blue in Green：刪黑膠再版與重新母帶的版本差異，只剩 147 字，留回「黑膠版 2015 年才問世」到 161。
+- 照收：Billy Hart 寫作層發現舊鉤子「全是前輩曲子」與正文「另有團員原創」矛盾，改用「本人一首也沒掛名」；Bobby Hutcherson 的 A／B 面分屬兩位作曲者是概念，不算軌序。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
