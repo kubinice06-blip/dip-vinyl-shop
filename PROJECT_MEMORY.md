@@ -7,6 +7,14 @@
 - **驗證**：`kv-token-check` exit 0；KV 寫 400 鍵（desc2，無 desc4／CJK 卡），回讀 400/400 一致；front-check 前台 400/400 新稿、CURATED 0；`before` 時 0 張被別線改過。
 - **建議**：Snapline《Party Is Over, Pornostar》舊稿只有版本／曲長／標籤，日後改判 rewrite 走研究。OMD／Orchestral Manoeuvres in the Dark 兩組重複卡留本機判斷。
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修 desc-polish pl-037～044 上線（400 張，工作階段 p6）
+
+- **範圍**：經典度≥4 層尾段（The June Brides … Young Jeezy）、CJK 層（Youth Lagoon … 林強）與「其餘」層開頭（桑原あい … Abdullah Ibrahim Trio），8 批 × 50 張，全部改稿上線，unchanged 0。
+- **審稿**：主線逐張審，共改 44 處（037:6、038:5、039:3、040:2、041:7、042:6、043:6、044:9）。主要是殘留曲長／盤號／復刻版本、鉤子與正文重複、殘句、假名與中文間多餘空格。
+- **新裁定**（寫進 `rulings.md` pl-041）：舊稿只有單一來源的評價（某報紙、某網站、某樂評），寫作層只能刪或保留「有樂評稱」程度，**不得升格成「常被視為」**；pl-044 起派工詞已加這句。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-03{7,8,9}.json,review-pl-04{0..4}.json,kv-before-pl-0{37..44}.json}`、`desc-tools/batches/{cards,output}/pl-0{37..44}*`、onboarding manifest 同步。
+- **驗證**：每批 QA 硬傷僅剩誤報（器材「N 軌」、日文漢字、舊稿年份轉寫）；KV bulk put Success、回讀逐字一致（CJK 批含 desc4，pl-042 57 鍵、pl-043 100 鍵、pl-044 88 鍵）；前台 400/400，CURATED 0。pl-042 Ακρίτας 一度以 241 字寫入，當場壓到 239 重寫。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-003、rw-004 上線（60 張，s2）
 
 - **rw-003**（松田聖子 5、林憶蓮 3、王菲 3、竹内まりや 4、荒井由実 3、羅大佑 2 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 6 處；主線補查勝訴ストリップ、唱遊、紀曉君、匆匆；SUPREME、Squall、都市觸覺 I、未來的主人翁聲音薄寫。
