@@ -374,3 +374,25 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-025.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 6 處。
+
+## rw-026（30 張，經典度≥4：Bob Marley & The Wailers 3、Bon Iver 2、Bonnie "Prince" Billy、Bonnie Raitt、Boogie Down Productions 3、Botch、Brand Nubian、Brian Eno 3、Bruce Springsteen 4、Brygada Kryzys、Bud Powell 4、Buddy Holly 2、Buffalo Springfield 2、Buldožer、Bunny Wailer）— r13（claude/desc-rewrite-r13）
+
+- 研究：3 支 Sonnet，WebSearch 9＋7＋10＝26 次；none 0。AllMusic、Sputnik、Treble、NME、Mojo 403，Rolling Stone 付費牆。
+- **主線補查**（波蘭與英文維基 raw，WebSearch 0 次，facts 標【主線補查】）：Brygada Kryzys（波蘭維基：Wawrzyszew 錄音、波蘭第一張正式發行龐克／新浪潮 LP、編制含薩克斯風與打擊樂手）→ sound 仍 thin，**聲音段薄寫**（只寫編制、punkadelic 自述、雷鬼只限〈Ganja〉）；Buffalo Springfield 首張（經紀人製作、團員不滿想重錄、三吉他三主唱、Young 口琴與鋼琴）→ sound ok；《Blackheart Man》（personnel：Tosh 吉他／口風琴／口琴、McCook 長笛、Wailer 口簧琴；歌曲題材）→ sound ok。《The Genius of Bud Powell》、Buldožer 聲音薄寫。
+- 事實裁定：Buddy Holly《The "Chirping" Crickets》寫 1957（原版 Brunswick 1957 年 11 月），**卡上年份 1962 是 Coral 再發行，列待店主處理**；Bud Powell《Vol. Two》寫 1953 錄音、1954 十吋盤；《The Genius of Bud Powell》寫原題《Bud Powell's Moods》、1950 三重奏與 1951 獨奏兩場分開；《Here Come the Warm Jets》照發行寫 1974 年初（卡上 1973 為錄音年，不動）；Criminal Minded 不寫榜位與金唱片、〈The Bridge Is Over〉不寫整首挪用；Ghetto Music 不寫 Ms. Melodie 這張才加入；Bon Iver 不寫熊在前廊、「十首皆地名」改「每首代表一個地方」；I See a Darkness 不寫藝名典故；Uprising 不寫黑色素瘤；Brygada Kryzys 不寫「三首英語」、不寫整張墊 dub；Darkness 不寫在榜週數；Brand Nubian 不寫押韻百分比與銷量；Botch 不寫解散日期與演出場地；Born in the U.S.A. 不寫雷根陣營細節；Buffalo Springfield Again 不寫「偽裝成商人」；Blackheart Man 不寫 Solomonic 與「污名化拉斯塔」。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 3 處，改動檔 `review-rw-026.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bon Iver《For Emma, Forever Ago》 | 鉤子「一台筆電」→「一台電腦」 | 研究稿設備 Power Mac G4 與 Vernon「插上筆電」兩說 |
+| Botch《We Are the Romans》 | 「最後一張專輯」→「最後一張錄音室專輯」；刪「常突然斷掉」壓回 237 字 | 解散後仍有 EP；研究稿原述 |
+
+其餘逐張四問無改，研究稿逐條對過：同批錄音分給《Exodus》、羅德西亞與〈Zimbabwe〉、生前最後錄音室專輯、威斯康辛小屋、每首一個地方、標題曲被 Cash 翻唱後成死亡之歌、十四位高層拒絕、拿 MC Shan 開刀、自稱老師、保存嘻哈、新羅馬人、James Brown 與 Edie Brickell、海洋音樂、十六位不相容樂手、京劇明信片與 Oblique Strategies、〈Vietnam〉、官司停錄、新 Dylan、撤回單張專輯、戒嚴與團名、〈Un Poco Loco〉三個 take、出院不久、獨奏不放慢、搬去巴黎、兩吉他貝斯鼓編制、膝蓋當鼓、拼貼〈Broken Arrow〉、三吉他三主唱、戲仿流行情歌、Blackheart Man 鄉下人物。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-026.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+- 本工作階段（r13）WebSearch 合計 44 次（研究層 rw-025 18、rw-026 26，主線 0；主線補查全用維基 raw）。
+- **待店主處理**：Buddy Holly《The "Chirping" Crickets》seed 年份 1962 疑為 1957（原版 Brunswick 1957 年 11 月；1962 是 Coral 再發行）。

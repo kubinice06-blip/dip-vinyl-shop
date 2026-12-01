@@ -69,8 +69,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-022 | 經典度≥4（Anderson .Paak … Aretha Franklin） | 30 | | |
 | rw-023 | 經典度≥4（Art Blakey and the Jazz Messengers … Bad Bunny） | 30 | | |
 | rw-024 | 經典度≥4（Bad Bunny … Bill Evans） | 30 | | |
-| rw-025 | 經典度≥4（Bill Withers … Bob Marley & The Wailers） | 30 | | |
-| rw-026 | 經典度≥4（Bob Marley & The Wailers … Bunny Wailer） | 30 | | |
+| rw-025 | 經典度≥4（Bill Withers … Bob Marley & The Wailers） | 30 | r13 | ✅ 上線 30（前台 30；無留置；主線補查 Red、Piano Man、McTell 2、Legend；CURATED 0） |
+| rw-026 | 經典度≥4（Bob Marley & The Wailers … Bunny Wailer） | 30 | r13 | ✅ 上線 30（前台 30；無留置；主線補查 Brygada Kryzys、Buffalo Springfield、Blackheart Man；Brygada Kryzys、Genius of Bud Powell、Buldožer 聲音薄寫；**待店主處理：Chirping Crickets seed 年份 1962 疑為 1957**；CURATED 0） |
 | rw-027 | 經典度≥4（Bunny Wailer … Cerrone） | 30 | | |
 | rw-028 | 經典度≥4（Cerrone … Chick Corea） | 30 | | |
 | rw-029 | 經典度≥4（Chris McGregor's Brotherhood of Breath … Creedence Clearwater Revival） | 30 | | |
