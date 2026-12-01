@@ -65,8 +65,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-018 | 中日韓台（閃靈 … 頭脳警察） | 30 | | |
 | rw-019 | 中日韓台（顧媚 … 산울림） | 30 | | |
 | rw-020 | 中日韓台＋經典度≥4（신해경 … Aesop Rock） | 30 | | |
-| rw-021 | 經典度≥4（Aesop Rock … Anderson .Paak） | 30 | | |
-| rw-022 | 經典度≥4（Anderson .Paak … Aretha Franklin） | 30 | | |
+| rw-021 | 經典度≥4（Aesop Rock … Anderson .Paak） | 30 | r11 | ✅ 上線 30（前台 30；無留置；主線補查 Jamal《At the Pershing》、Alcest、Talking Timbuktu；Cortot、Amália 2、Billion Dollar Babies 聲音薄寫；CURATED 0） |
+| rw-022 | 經典度≥4（Anderson .Paak … Aretha Franklin） | 30 | r11 | ✅ 上線 30（前台 30；無留置；Cluytens《安魂曲》無故事段、Straight From the Heart／Doráti 2 薄寫；CURATED 0） |
 | rw-023 | 經典度≥4（Art Blakey and the Jazz Messengers … Bad Bunny） | 30 | | |
 | rw-024 | 經典度≥4（Bad Bunny … Bill Evans） | 30 | | |
 | rw-025 | 經典度≥4（Bill Withers … Bob Marley & The Wailers） | 30 | | |

@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-021、rw-022 上線（60 張，r11）
+
+- **rw-021**（Aesop Rock、Ahmad Jamal 2、山岡晃《沉默之丘》3、Al Green 6、Bashung 2、Alanis、Alcest、Robotnick、Schlippenbach 2、Cortot、Talking Timbuktu、Alice Cooper 4、Almendra、Amebix、Amália 2、Malibu）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 處；主線補查 Jamal《At the Pershing》、Alcest、Talking Timbuktu 葛萊美（維基 raw）。舊稿錯誤更正：Malibu 只入圍最佳城市當代專輯、Globe Unity 無 Mangelsdorff、Almendra 封面非被退回。無留置。
+- **rw-022**（Ventura、Andrew Hill 4、Lloyd Webber 3、Cluytens 2、《雙峰》2、Anita Baker 3、Ann Peebles 2、Doráti 2、黑人奧菲斯、Jobim 2、Aphex Twin 2、666、Fire Music、Aretha 4）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處。Cluytens《安魂曲》無故事段薄寫。舊稿錯誤更正：Duane Allman 在〈Pullin'〉、Young, Gifted and Black 原創只有四首。無留置。
+- WebSearch 本工作階段 68 次（研究 68、主線 0）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-02{1,2}.json,kv-before-rw-02{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-02{1,2}*`、onboarding manifest 同步 22 處（各 11）。
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-003、rw-004 上線（60 張，s2）
 
 - **rw-003**（松田聖子 5、林憶蓮 3、王菲 3、竹内まりや 4、荒井由実 3、羅大佑 2 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 6 處；主線補查勝訴ストリップ、唱遊、紀曉君、匆匆；SUPREME、Squall、都市觸覺 I、未來的主人翁聲音薄寫。
@@ -42,7 +48,7 @@
 
 - **背景**：desc-rewrite 線（`batch-progress/desc-rewrite-20261201/`）工作階段 r6 領 rw-011、rw-012（中日韓台：山口百恵、日本爵士、張國榮、張惠妹、林強原聲 4、松任谷由実 4、梁靜茹、桑布伊等）。
 - **做了什麼**：每批研究 3 支 Sonnet → 主線補查 thin／none → 寫作 2 支 Opus（鉤子開頭、聲音段）→ 機器 QA → 主線逐張審稿 → KV。**rw-011**：主線補查張亞東、廿四味、康士坦的變化球、左小祖咒（推翻研究層「陳珊妮合唱查不到」）；崔萍、張露、指南針、《為妳鍾情》聲音查不到薄寫；審稿改 8 處。**rw-012**：主線補查梅艷芳（條目名《梅艷芳》又名《似水流年》）、梁靜茹 2、桑布伊、林強《地球最後的夜晚》、ユーミン 3；審稿改 5 處。裁定與審稿表在 `rulings.md`。
-- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{1,2}.json,kv-before-rw-01{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{1,2}*`、onboarding manifest 同步。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{1,2}.json,kv-before-rw-01{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{1,2}*`、onboarding manifest 同步 22 處（各 11）。
 - **驗證**：`kv-token-check` exit 0；兩批各 60 鍵（desc2＋desc4）`wrangler@4 kv bulk put --remote` Success，回讀逐字一致、front-check 前台 30/30 新稿、CURATED 0。WebSearch 本工作階段約 98 次。
 
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線（desc-polish）s3：pl-013～020 上線 400 張
