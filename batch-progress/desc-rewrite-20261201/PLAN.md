@@ -71,8 +71,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-024 | 經典度≥4（Bad Bunny … Bill Evans） | 30 | r12 | ✅ 上線 30（前台 30；無留置；主線補查 Big Daddy Thing、Lifestylez、Big Picture；Big Picture、Pljuni、Paris Concert 聲音薄寫；Waltz for Debby 卡單 year 1964 實為 1962、Third 1987 為再發年（未改年份欄）；CURATED 0） |
 | rw-025 | 經典度≥4（Bill Withers … Bob Marley & The Wailers） | 30 | r13 | ✅ 上線 30（前台 30；無留置；主線補查 Red、Piano Man、McTell 2、Legend；CURATED 0） |
 | rw-026 | 經典度≥4（Bob Marley & The Wailers … Bunny Wailer） | 30 | r13 | ✅ 上線 30（前台 30；無留置；主線補查 Brygada Kryzys、Buffalo Springfield、Blackheart Man；Brygada Kryzys、Genius of Bud Powell、Buldožer 聲音薄寫；**待店主處理：Chirping Crickets seed 年份 1962 疑為 1957**；CURATED 0） |
-| rw-027 | 經典度≥4（Bunny Wailer … Cerrone） | 30 | | |
-| rw-028 | 經典度≥4（Cerrone … Chick Corea） | 30 | | |
+| rw-027 | 經典度≥4（Bunny Wailer … Cerrone） | 30 | r14 | ✅ 上線 30（前台 30；無留置；《Protest》聲音薄寫；Figaro、Kleiber Schubert、Super Flight 等依研究稿薄寫單塊；CURATED 0） |
+| rw-028 | 經典度≥4（Cerrone … Chick Corea） | 30 | r14 | ✅ 上線 30（前台 30；無留置；Munch 3、Christian、Risqué 故事薄寫，Haden、In Color、CTA 聲音薄寫；CURATED 0） |
 | rw-029 | 經典度≥4（Chris McGregor's Brotherhood of Breath … Creedence Clearwater Revival） | 30 | | |
 | rw-030 | 經典度≥4（Creedence Clearwater Revival … David Bowie） | 30 | | |
 | rw-031 | 經典度≥4（David Bowie … Dick Lee） | 30 | | |

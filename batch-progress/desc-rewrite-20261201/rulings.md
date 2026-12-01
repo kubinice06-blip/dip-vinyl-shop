@@ -654,3 +654,24 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-027.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
+
+## rw-028（30 張，經典度≥4：Cerrone《Love in C minor》、Chance the Rapper 2、Charles Lloyd 2、Mackerras 4、Charles Mingus 7、Munch 3、Charley Patton、Charli xcx、Charlie Christian、Charlie Haden、Charly García、Cheap Trick 2、Chic、Chicago 2、Chick Corea）— r14（claude/desc-rewrite-r14）
+
+- 研究：3 支 Sonnet，WebSearch 10＋11＋9＝30 次；none 0。AllMusic、Pitchfork、Rolling Stone、Gramophone、Brooklyn Rail 403／402。
+- **主線補查**：thin 的卡（Forest Flower、Rusalka、Glagolitic Mass story；Changes One、Dynasty story；Munch 3 story；Christian story；Haden、In Color、CTA sound；Risqué story）研究稿另兩塊材料已足，不另搜，照研究稿薄寫該塊。主線 WebSearch 0 次。
+- 事實裁定：《Glagolitic Mass》是 Supraphon 1984 年 1 月 Rudolfinum（舊稿 Decca 錯）；《Jenůfa》寫 1908 年布爾諾版首錄（故事核心）；《Vixen》不寫全長與葬禮；《Rusalka》不寫 Gramophone 雙獎與葛萊美入圍；Lloyd 2024 不寫「第十一張」、長笛只在〈Late Bloom〉；《Coloring Book》不寫串流數與規則放寬，葛萊美只寫最佳饒舌專輯；《Acid Rap》不寫 Rodney Kyles Jr. 細節；《Love in C minor》不寫 300 萬（單曲數字）、Cerrone 自飛紐約簽 Atlantic；Mingus《Mingus×5》不寫取樣、〈Celia〉非新曲；《Antibes》1960 年 7 月錄、1976 發行（卡上 1976 不動），不寫「距《Presents》三個月」；《Changes One》不寫「最後一個穩定樂團」；《Let My Children》不寫給 Sy Johnson 的信；《Town Hall》不寫退票、收場時間、開場曲；Munch《Daphnis》合唱團是 New England Conservatory Chorus；《Saint-Saëns》不寫 200 克黑膠與復刻；Patton 盒裝不寫 144 軌、128 頁、遺產出資、音高校正；Christian 1987 合輯不混入 2002 四碟版內容；Haden 1969 錄、1970 發行，不寫人數與 Charles Cros／Swing Journal；Corea 不寫〈Windows〉〈Pannonica〉；《At Budokan》寫聲音多取自大阪，不寫「武道館錄音差」；Chicago 不寫榜週數、葛萊美提名，〈Ballet for a Girl in Buchannon〉歸 Pankow；《Brat》《Risqué》不寫榜位與官司。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 1 處，改動檔 `review-rw-028.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Cheap Trick《In Color》 | 「以更重的面貌翻身」→「以更重的現場版本出現」 | 修辭改直述 |
+
+其餘逐張四問無改，研究稿逐條對過：大廠覺得瘋了、迷幻藥只是助燃、四個主題、FM 搖滾電台嬉皮、最早破百萬爵士、造物主玩笑、疫情封鎖寫曲、Fleming／Heppner 捷克語、Kovařovic 刪改、1930 版加回十四小節、青蛙呼應開頭、Bob Hammer 配器、約 50 處剪接、阿提卡、病榻上最好的唱片、Ming dynasty 雙關、Amen 呼應、主辦人要音樂會、合唱遠置後方、1961 重錄、管風琴弦樂下進場、1962 第二次錄、500 碼與 Wald 放鬆、rave 場景、次中音薩克斯風式吉他、西班牙內戰民謠、買樂器留下錄音、大阪錄音、雜訊調小流行調大、享樂的代價、午夜到清晨、Pankow 組曲、《易經》盤名。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-028.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 8 處。
+- 本工作階段（r14）WebSearch 合計 64 次（研究層 rw-027 34、rw-028 30，主線 0）。
+- 待店主處理：無。
