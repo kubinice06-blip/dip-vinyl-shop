@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-053～060 上線 400 張（p8）
+
+- **範圍**：polish 層「其餘」段 Evan Parker & Paul Lytton … moby，8 批 × 50 張，各批 2 支 Opus 寫作、主線逐張審稿。
+- **結果**：400 張全數上線（KV 400 鍵，回讀 400/400、前台 400/400、CURATED 0），審稿共改 75 處（多為刪榜位／認證、曲長、軌序、版本差異；Jimmy Smith 九張 Blue Note 卡鉤子由曲長改成編制概念；Megadeth、KAYTRANADA 鉤子由封套／客座名單改成概念／聲音）。寫作層 flag 6 張（Herbie Hancock《Sunlight》、Khruangbin、Mannheim Steamroller、Makeba、Missy Elliott、Jaheim），一律刪可疑句或照舊稿，不上網補。
+- **低於 150 照收**：HashFinger 130、Jogging House 147、Klimeks 115、less.people 141（舊稿本來就薄，照 pl-051 先例不湊字）。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-05{3..9}.json,review-pl-060.json,kv-before-pl-05{3..9}.json,kv-before-pl-060.json}`、`desc-tools/batches/{cards,output}/pl-05{3..9}*`、`pl-060*`、onboarding manifest 同步 260 處。
+- **驗證**：每批 QA 硬傷僅剩國字年份轉寫與短稿；`wrangler kv bulk put` Success、`pl.mjs verify` 逐字一致、`front-check` 50/50。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-025、rw-026 上線（60 張，r13）
 
 - **rw-025**（Bill Withers 3、Billy Joel 4、Black Sabbath 4、Bob Dylan 5、Marley 3、Billie Eilish 2、Black Uhuru 2、McTell 2、BoC 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 48 處（多為補《盤名》後壓字數；Withers 鉤子「組裝廁所」無據改、Bix 鉤子比喻改、《Legend》鉤子改照 Robinson 原述）；主線補查 Red、Piano Man、McTell 2、Legend。

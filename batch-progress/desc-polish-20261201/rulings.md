@@ -499,3 +499,75 @@
 - 結果：50 張上線（50 鍵），回讀 50/50（首次 5/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 32 處。
 
 > **p7（2026-12-01）**：pl-045～052 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 61 處。
+## pl-053（p8，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 168–240；unchanged 0；flag 0。主線審稿改 6 處（`review-pl-053.json`）：
+- Svetlanov《Rachmaninoff 2》：改寫多出「接掌錄音的這支樂團」，語意走樣，改回「接掌這支蘇聯樂團」。
+- Ewa Bem：credits 一句與第二句「二重奏」重複，刪。Gábor Lázár：正文「切分」與鉤子重複（179）。Ghostface《Apollo Kids》：刪榜位後殘留「商業面偏冷」，刪。
+- 雜項：Fear Falls Burning「每張貼著編號」（172，原稿 155）；Fila Brazillia 總長。
+- 看過照收：Fresh Blueberry Pancake「只壓 54 張」當鉤子＝私壓地位（同 pl-049 Caedmon 先例）；Gerald Clayton「A 面與 B 面可同時播放」是概念；Extradition、Fennesz《Bécs》、Ewa Bem 的「常被視為／常被稱為」舊稿本來就是泛稱；Café OTO、INDEX:Records、樂評保留具名不升格；Future《Honest》174、Gas Lab 168 刪銷量曲長後不湊字。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-054（p8）
+
+寫作 2 組 Opus 各 25；字數 130–240；unchanged 0；寫作層 flag 1。主線審稿改 5 處（`review-pl-054.json`）：
+- Grant Green《Nigeria》：正文「Blakey 推得很兇」與鉤子重複，改成「沒有管樂的小編制」；刪「七個 take 只有五個上盤」（172）。
+- Greg Osby《Black Book》：刪「最後三首標了組曲名」軌序。Hazard《Lech》：名義一句重複、語序亂，整理。GoGo Penguin、Hidden Rivers：贅字與鉤子重複人名。
+- flag：Herbie Hancock《Sunlight》舊稿稱〈Come Running to Me〉「最接近傳統爵士」可疑，寫作層刪掉，照收（不補事實）。
+- HashFinger《Elsewhere》130（原 154）：刪曲數與曲名後只剩鉤子＋是什麼，照 pl-051 Dillard 先例照收不湊字。QA「新數字」1978／1980 是舊稿國字年份轉寫。
+- 看過照收：Götz Alsmann 隱藏曲移到末句當一句冷知識；Helene Fischer 首週 30 萬張留作地位；Holliger 盤名過長只能全寫；Zender／Scelsi 刪抄譜著作權爭議（主體偏離）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 39 處。
+
+## pl-055（p8）
+
+寫作 2 組 Opus 各 25；字數 167–240；unchanged 0；flag 0。主線審稿改 5 處（`review-pl-055.json`）：
+- 榜位／認證：IAM 法國與瓦隆區冠軍、Isaac Hayes《Joy》Billboard 名次、《Chocolate Chip》金唱片（留 R&B 冠軍當地位，同 pl-049 Cameo）、J. Cole 首週冠軍。
+- Jacky Terrasson《À Paris》：刪末軌一分半與美國版晚一年上架，改成「最多一首擠了七個人同台」。
+- 看過照收：Hurd「被稱為第一個」→「常被視為」（舊稿泛稱，同 pl-042 Аравт）；《Joy》《洛杉磯時報》、Jackie McLean《Action》Scott Yanow、Biret《Boulez》「樂評」都保留具名不升格；Hüsker Dü 總長 19 分鐘、DeJohnette 長曲分鐘數是概念（撐不到兩分鐘的歌、對電台太長）；Macka Fat 舊稿無年份，不用卡單 year 欄補；IDLES 葛萊美提名留作地位。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
+
+## pl-056（p8）
+
+寫作 2 組 Opus 各 25；字數 147–240；unchanged 0；寫作層 flag 1。主線審稿改 17 處（`review-pl-056.json`）：
+- Jimmy Smith 九張 Blue Note 卡舊稿以場次、面別、曲長堆成：《A Date With…》兩卷、《Baby Grand Vol. 2》、《At the Organ Vol. 2》四個鉤子是曲長或單曲版本，改成編制／場次概念；正文刪「八分半」「十六分鐘」「近七分鐘」等曲長、「2 月 11 至 13 日」改「連續三天」。保留「每首四到六分鐘／九到十二分鐘」這類整張篇幅概括（是這系列互相區分的形式）。
+- 雜項：Coltrane《Tenor Conclave》曲長、《Dakar》前身 LP、Nilović 改名重發新增曲、Léandre／Lenoci 錄音室名（170）、Jogging House《Rendezvous》曲數總長（147，原 213；刪限量花色與曲數後只剩鉤子、是什麼、扉頁一句，照 pl-051 Dillard 先例不湊字）。
+- flag：Jaheim 卡名「[Ghetto Love]」方括號是資料庫寫法，正文用《Ghetto Love》照收。
+- 看過照收：Muniak「常被視為自由爵士先驅」舊稿已有；Magnetic Eyes 刪「神作」改具名 Dâm-Funk 等音樂人；James Brown《Prisoner of Love》流行榜前二十是地位。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
+
+## pl-057（p8）
+
+寫作 2 組 Opus 各 25；字數 156–240；unchanged 0；flag 0。主線審稿改 8 處（`review-pl-057.json`）：
+- KAYTRANADA《TIMELESS》：鉤子是客座名單（同 pl-010 Charles Lloyd 先例），與末句聲音描述對調（175）。
+- 雜項：Fahey 同名曲「長逾二十三分鐘」（留「獨占一整面」）、Julia Holter 總長、Jungle 2021 年改自營廠牌（偏離本張）、Kalpataru Tree 舊合約上架經過（156）、Kelela 最長曲分鐘數、Burrell《Generation》與鉤子重複的「輪流接話」與〈Mark I〉曲長（181）。
+- 看過照收：Karriem Riggins「53 分鐘剪成 34 段、最短 14 秒」是形式（同 pl-049 Brock Berrigan）；Zorn《Pool》私壓 1000 張、Just Mustard 獎項提名當鉤子＝地位；Kendrick《Section.80》寫作層把首週銷量鉤子換成創作契機，留 2026 年白金認證作後續；Burrell《Pieces of Blue》「同期樂評說」保留具名。短稿 Ganryu Island 167、Ka 161、Zing-Zong 169 不湊字。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
+
+## pl-058（p8）
+
+寫作 2 組 Opus 各 25；字數 115–240；unchanged 0；寫作層 flag 1。主線審稿改 14 處（`review-pl-058.json`）：
+- flag：Khruangbin《A LA SALA》舊稿「編制拉回純器樂」與「人聲比重降到最低」矛盾，刪前者（不上網查證）。
+- 軌序／曲長／版本：Eubanks 組曲總長、Khanate 實體版上架日、KGLW 500 張手工編號（QA 盤號）、Kombi／Kyoto Jazz Sextet 兩張／KUSO GVKI／Lau Nau 的「N 軌、第一首、末軌、後三首」、Kurt Vile 曲長（167）、Lau Nau 芬蘭授權版。
+- 重複：Kenny Drew Trio《Morning》、Korn《Path of Totality》正文與鉤子重複。Kool & the Gang 首張：榜位只留同名曲一條（171）。
+- Klimeks《Overnites》115（原 131）：EP 舊稿本來就薄，刪曲數總長日期後照 pl-051 Dillard 先例不湊字。Kool & the Gang《Open Sesame》舊稿主體是同名單曲、沒有整張的聲音材料，照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0。
+
+## pl-059（p8）
+
+寫作 2 組 Opus 各 25；字數 141–240；unchanged 0；flag 0。主線審稿改 9 處（`review-pl-059.json`）：
+- 榜位／認證：Branigan 白金（鉤子的多國冠軍留作地位）、Możdżer OLiS 名次與雙白金（176）、Linkin Park 破百萬單曲與 17 國登頂（只留 Billboard 200 冠軍，167）、Lorde 名次（161）。
+- 曲長：Laura Jurd「各長 8 到 12 分鐘」、Loop Guru 鉤子「近 22 分鐘」改「長篇終曲」、less.people 總長（141，原 142：舊稿本來就薄，照 pl-051 Dillard 先例）。
+- Lisa O'Neill：曲名一串沒有動詞，補「等曲，都以」；超過 240，刪出生地（218）。
+- 看過照收：Lycia《Wake》只壓 50 卷、Maeror Tri 腦形紙盒是概念／私壓地位；Tabackin「A、B 面換小號手」是編制；Tabackin、Lonnie Liston Smith 舊稿無年份不補；Led Zeppelin 刪 Bonham 辭世一句壓字數。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 40 處。
+
+## pl-060（p8）
+
+寫作 2 組 Opus 各 25；字數 166–240；unchanged 0；寫作層 flag 3。主線審稿改 11 處（`review-pl-060.json`）：
+- Megadeth《Youthanasia》：鉤子是封面畫面（封套），改用盤名雙關概念，封面移到正文當圖像說明；刪白金認證。
+- 榜位：Malia & Boris Blank 瑞士榜（173）、MGMT 亞軍。曲長／總長：Grechuta 鉤子「B 面十四分半」、Mater Suspiria Vision、Halsall（178）。版本：Milton Wright 同貨號兩版（166）、Mndsgn 黑膠再版。Michael Rother「編號樂曲」改「樂曲」。
+- flag：Mannheim Steamroller 舊稿「1976 年得獎之後才做 1975 年的這張」時序矛盾，寫作層刪該句，照收；Makeba 舊鉤子「從此再沒能回家」與史實不合，寫作層改寫避開，照收；Missy Elliott 兩座葛萊美的獎項歸屬可疑，不上網查證，照舊稿。
+- QA「新數字」Mercan Dede、Michael Burks 是舊稿國字年份轉寫。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+> **p8（2026-12-01）**：pl-053～060 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 75 處。
