@@ -343,6 +343,11 @@
     "text": "AllMusic 給五顆星，DownBeat 四顆星。",
     "src": "https://en.wikipedia.org/wiki/Duke_Ellington_%26_John_Coltrane",
     "block": "after"
+   },
+   {
+    "text": "【主線補查】Impulse! 製作人 Bob Thiele 把 Coltrane 與 Ellington 湊在一起，廠牌想讓 Coltrane 接觸更主流的聽眾；兩人合作順利，整張在一次錄音裡完成。",
+    "src": "https://www.wtju.net/jazz-100-hour-58-still-swinging/",
+    "block": "story"
    }
   ],
   "coverage": {
@@ -350,7 +355,7 @@
    "story": "thin",
    "sound": "ok"
   },
-  "notes": "舊簡介『外界看成兩代對照，實情更像老前輩主動餵和絃給後輩』查無出處，勿沿用；『〈In a Sentimental Mood〉最廣為傳頌』無具名出處。Impulse! 廠牌沿革（Creed Taylor、Bob Thiele）是廠牌雜項，不用。發行月份有 1 月（維基）與 2 月（搜尋所見其他來源）之說，簡介寫『1963 年』即可。story 薄：維基與兩篇文章都未說明促成經過。必查清單：英文維基、udiscovermusic、Jazz Journal、WebSearch 1 次；母語來源不適用。"
+  "notes": "舊簡介『外界看成兩代對照，實情更像老前輩主動餵和絃給後輩』查無出處，勿沿用；『〈In a Sentimental Mood〉最廣為傳頌』無具名出處。Impulse! 廠牌沿革（Creed Taylor、Bob Thiele）是廠牌雜項，不用。發行月份有 1 月（維基）與 2 月（搜尋所見其他來源）之說，簡介寫『1963 年』即可。story 薄：維基與兩篇文章都未說明促成經過。必查清單：英文維基、udiscovermusic、Jazz Journal、WebSearch 1 次；母語來源不適用。 【主線】主線補查 WebSearch 1 次（extended）：促成經過只查到 Thiele 撮合、一次錄成，Coltrane 緊張之說無出處不寫。"
  },
  {
   "key": "duran duran|rio",
@@ -472,5 +477,121 @@
    "sound": "ok"
   },
   "notes": "舊簡介多處可疑：『湊齊五人首演不到一年』——維基只證 Le Bon 1980 年 7 月 16 日首度登台；『Le Bon 與另外三位同姓 Taylor 的團員』無出處；『節奏軌兩週』屬實；『Le Bon 人聲卡關靠 EMI 總監介入』維基寫 EMI 的 Dave Ambrose，是否為總監未證；〈Girls on Film〉MV 由 Godley & Creme 導演，被 BBC 禁播、MTV 播出，是『半裸引發爭議』的版本，屬單曲雜項，不用。Rum Runner 駐店樂團亦無出處。樂團不喜歡新浪漫標籤。必查清單：英文流行盤，使用英文維基；未動 WebSearch。"
+ },
+ {
+  "key": "dusko goykovich|swinging macedonia",
+  "artist": "Dusko Goykovich",
+  "album": "Swinging Macedonia",
+  "facts": [
+   {
+    "text": "Dusko Goykovich 1931 年生於波士尼亞 Jajce，1948 至 1953 年就讀貝爾格勒音樂學院，1956 年移居西德，在 Kurt Edelhagen 樂團待了四年，1961 年獲獎學金到 Berklee；1965 年曾以聲部樂手身分錄 Woody Herman 的專輯。",
+    "src": "https://en.wikipedia.org/wiki/Du%C5%A1ko_Gojkovi%C4%87",
+    "block": "what"
+   },
+   {
+    "text": "1966 年 8 月 30、31 日在科隆 Philips 錄音室錄成，Eckart Rahn 製作；塞爾維亞語維基稱這是他以領隊名義的首張專輯，樂曲全是他自己寫的，取材巴爾幹音樂，並稱它被視為『巴爾幹爵士』的基石之作。",
+    "src": "https://sr.wikipedia.org/wiki/Душко_Гојковић",
+    "block": "what"
+   },
+   {
+    "text": "同行的是 Nathan Davis（長笛、高音與次中音薩克斯風）、Eddie Busnello（中音薩克斯風）、Mal Waldron（鋼琴）、Peter Trunk（貝斯）、Cees See（鼓）；Waldron 當時剛回歐洲，尚未定居德國。",
+    "src": "https://snake-out.blogspot.com/2021/04/1966-dusko-goykovich-swinging-macedonia.html",
+    "block": "what"
+   },
+   {
+    "text": "Ars Nova 稱這是第一張後來被稱為『巴爾幹爵士』的錄音：作品用了來自東南歐的歪斜舞曲節奏（羅馬尼亞、馬其頓、吉普賽音樂）、調式和聲，結構偏離爵士常見的 AABA。",
+    "src": "https://arsnovajazz.blogspot.com/2012/11/swinging-macedonia.html",
+    "block": "sound"
+   },
+   {
+    "text": "拍子上有奇數拍：〈Macedonia〉與〈The Nights of Skopje〉是 5/4，另有 9/4 的曲子；〈Saga Se Karame〉建立在弗里吉亞調式上，Nathan Davis 的高音薩克斯風獨奏被點名。",
+    "src": "https://arsnovajazz.blogspot.com/2012/11/swinging-macedonia.html",
+    "block": "sound"
+   },
+   {
+    "text": "be! Jazz 2018 年重發時的介紹把它說成想把傳統馬其頓節奏帶進爵士的 1960 年代德國錄音，音樂『搖擺、靈魂、調式、帶異國風』，並稱讚 Davis 騰升的調式吹奏。",
+    "src": "https://www.soundohm.com/product/swinging-macedonia-lp",
+    "block": "sound"
+   },
+   {
+    "text": "一位部落格樂評人聽到〈Macedonia〉與〈Fertility Dance〉最強、異國又有力道；Goykovich 技巧強，弱音小號處 Miles Davis 影響明顯；〈The Gypsy〉〈Old Fisherman's Daughter〉〈Bem-Basha〉等較當代的原創被認為較不吸引人，整張『有兩種面貌』。",
+    "src": "https://snake-out.blogspot.com/2021/04/1966-dusko-goykovich-swinging-macedonia.html",
+    "block": "sound"
+   },
+   {
+    "text": "Jazz Journal 的評論人說，他把巴爾幹旋律與音調放進搖擺到咆勃的架構，從一開始就很有辨識度；音色明亮開闊，原創曲偏小調，帶五聲音階的暗示。",
+    "src": "https://jazzjournal.co.uk/?p=5882",
+    "block": "sound"
+   },
+   {
+    "text": "原版由 Philips 發行，後來 Enja 以 CD 再發行。",
+    "src": "https://en.wikipedia.org/wiki/Du%C5%A1ko_Gojkovi%C4%87",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『十首都出自他本人的作曲與編曲』無證，『編曲』尤其無來源，只有塞維基說他作曲；〈The Nights of Skopje〉屬實。舊簡介『1967 Philips 推出』：錄音 1966 年 8 月，專輯年份各來源 1966／1967 不一，簡介寫『1966 年錄音』較穩。Waldron 屬實。story 薄：只有錄音時間地點與製作人，沒有 liner notes 級創作自述；已查英、塞維基、snake-out、arsnovajazz、soundohm、Jazz Journal、WebSearch 1 次、AllMusic 403。奇數拍來自 Ars Nova 單一部落格，可靠度中等，寫作時說 5/4 即可，不加 9/4 細節。"
+ },
+ {
+  "key": "dusko goykovich|belgrade blues",
+  "artist": "Dusko Goykovich",
+  "album": "Belgrade Blues",
+  "facts": [
+   {
+    "text": "PGP RTB 發行的塞爾維亞版 LP（LPV 4201），標為 Duško Gojković Sextet featuring Sal Nistico and Carl Fontana；1966 年 5 月 19 日在貝爾格勒錄音。",
+    "src": "https://jazzmusicarchives.com/album/dusko-goykovich/dusko-gojkovic-sextet-featuring-sal-nistico-and-carl-fontana-%E2%80%8E-belgrade-blues",
+    "block": "what"
+   },
+   {
+    "text": "六重奏：Goykovich（小號、富魯格號）、Sal Nistico（次中音薩克斯風）、Carl Fontana（長號）、Nat Pierce（鋼琴）、Mike Moore（貝斯）、Ronnie Zito（鼓）；沒有 Mal Waldron。",
+    "src": "https://jazzmusicarchives.com/album/dusko-goykovich/dusko-gojkovic-sextet-featuring-sal-nistico-and-carl-fontana-%E2%80%8E-belgrade-blues",
+    "block": "what"
+   },
+   {
+    "text": "Nistico 1962 至 1965 年在 Woody Herman 樂團；維基說他約 1965 年在 Gojković 的六重奏中，與 Herman 樂團的 Carl Fontana、Nat Pierce、Michael Moore 同行；Goykovich 1965 年也以聲部樂手錄過 Herman 的專輯。",
+    "src": "https://en.wikipedia.org/wiki/Sal_Nistico",
+    "block": "what"
+   },
+   {
+    "text": "Nistico 的個人錄音『比大樂團時期更偏咆勃』，例如 1962 年的《Heavyweights》。",
+    "src": "https://en.wikipedia.org/wiki/Sal_Nistico",
+    "block": "sound"
+   },
+   {
+    "text": "Carl Fontana 1966 年還隨 Woody Herman 樂團進行美國國務院贊助的非洲巡迴；歸類為冷爵士長號手。",
+    "src": "https://en.wikipedia.org/wiki/Carl_Fontana",
+    "block": "what"
+   },
+   {
+    "text": "原版四首：〈Belgrade Blues〉〈Wee〉〈It's the Talk of the Town〉〈Be My Love〉，是咆勃與標準曲路線；來源分類為 cool／bebop，並非明確的 hard bop。",
+    "src": "https://jazzmusicarchives.com/album/dusko-goykovich/dusko-gojkovic-sextet-featuring-sal-nistico-and-carl-fontana-%E2%80%8E-belgrade-blues",
+    "block": "sound"
+   },
+   {
+    "text": "貝爾格勒《Vreme》雜誌稱它是『kultni』（傳奇、cult）的 1966 年 PGP RTB 唱片，像九命貓一樣一再復活；數位化與再發行主要由倫敦 Cosmic Sounds（Željko Kerleta）進行。",
+    "src": "https://vreme.com/kultura/sambasador-gojkovic/",
+    "block": "after"
+   },
+   {
+    "text": "2001 年 Cosmic Sounds 把這批貝爾格勒錄音與 1961 年科隆的 International Jazz Octet（Kenny Clarke 參與）錄音合成一張 CD。",
+    "src": "https://jazzmusicarchives.com/album/dusko-goykovich/belgrade-blues(compilation)",
+    "block": "after"
+   },
+   {
+    "text": "【主線補查】唱片行介紹：這是 1966 年的稀有錄音，Goykovich 帶的六重奏成員都是當時 Woody Herman 樂團的樂手；Nistico 的獨奏尤其出色，結構講究、鋒利。",
+    "src": "https://stores.vinylkiosk.com/dusko-gojkovic-belgrade-blues-61-66-yugoslavian-jazz-new-cd/",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "舊簡介事實屬實：1966 年 5 月 19 日、Nistico、Fontana、美國節奏組。『曲風屬 Hard Bop』是 jazzmusicarchives 類別，其他來源稱 cool／bebop，寫『咆勃』較穩。Waldron 與本張無關。年份 1966／1967 各來源不一。必查清單逐項：母語（Vreme 只確認 cult 評價與 Cosmic Sounds）、商品頁（touchelivros 403、45worlds 域名不可達、AllMusic 403）、藝人維基（英、塞）、Nistico／Fontana 維基、WebSearch 3 次；沒有樂評、訪談或 liner notes，story 與 sound 只剩人員與曲目，標 thin，寫作層薄寫，不拿雜項湊。 【主線】主線補查 WebSearch 1 次（extended）：無樂評，只補到唱片行介紹，維持 thin 薄寫。"
  }
 ]
