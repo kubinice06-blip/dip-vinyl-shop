@@ -631,6 +631,51 @@
 - onboarding manifest 同步 8 處。
 - 本工作階段（r12）WebSearch 合計約 73 次（研究層 rw-023 41、rw-024 25，主線 7）。
 
+## rw-035（30 張，經典度≥4：Fela Kuti 5、Fingers Inc.、Fito Páez、Fleet Foxes 2、Francis Lai、Franco Battiato 2、Frank Ocean、Françoise Hardy、Freddie Hubbard 6、Freddie King 3、Fritz Busch、Fritz Reiner 6）— r18（claude/desc-rewrite-r18）
+
+- 研究：3 支 Sonnet，WebSearch 8＋12＋10＝30 次；無 none。thin：Beasts／I.T.T.／Un homme sound、Shakara story、Hubbard 5 張 story、Open Sesame sound、Freddy King Sings story／sound、Getting Ready sound、古典 7 張 story。AllMusic、Sputnik、Gramophone、Analogplanet 403；Ondarock 404。
+- **主線補查**（WebSearch 5 次，facts 標【主線補查】）：Francis Lai（Lai 受訪：開拍前用貝斯、鼓、吉他、電子手風琴錄工作帶，Maurice Vander 鋼琴，直接用進片；官網：Ivan Jullien 編曲、一女一男人聲）→ sound ok；Getting Ready（1970 年 10 月芝加哥前 Chess 錄音室、Russell／Preston／Dunn；電藍調帶搖滾靈魂）→ sound ok；Beasts（AllMusic 有力回歸、Badarou 製作、錄音室感較重）仍 thin；I.T.T.、Freddy King Sings 搜尋無專輯層級編配描述，**聲音段薄寫上線**。
+- 事實裁定：《Un homme et une femme》台灣片名用《男歡女愛》、金球獎寫入圍；Gentleman 寫 Fela 自學鋼琴接手 Igo Chico（非接手吹奏），不寫鼓手；I.T.T. 不寫 Abiola 職稱、不寫陣容團名爭議；Fleet Foxes 不寫 MySpace 次數與榜位；Helplessness Blues 不寫四間錄音室；Fito Páez 不寫《Ciudad de Pobres Corazones》；Channel Orange 不寫 Wurlitzer／Rhodes；Battiato 不寫異國音階；Hubbard 不寫 Ron Carter 電貝斯、First Light 鋼琴手、Red Clay 樓下爭吵；Zarathustra 國家錄音登記寫 2012；Respighi 不寫確切錄音日期；Scheherazade 不寫「一刀未剪」與版本。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 13 處，改動檔 `review-rw-035.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Fela《I.T.T.》 | 「商人 Abiola」→「Abiola」；「一首橫跨兩面的長篇」→「一首長篇」 | 職稱來源互歧；LP 分面屬版本雜項 |
+| Fito Páez | 「也是阿根廷搖滾最暢銷的唱片」→「常被視為阿根廷搖滾最暢銷的唱片」；「開場鼓 loop」→「鼓 loop」 | 研究稿為「被稱為」；軌序 |
+| Hubbard《Red Clay》 | 鉤子改「一生的招牌曲〈Red Clay〉，出自 Freddie Hubbard 轉投 CTI 的第一張唱片。」；刪「1 月」「Hancock 的」壓回 232 | 前四字與 Freddy King Sings 撞 |
+| Hubbard《Straight Life》 | 「CTI粗獷」補空格 | fix-spacing |
+| Reiner 三張（Zarathustra、管弦樂協奏曲、羅馬松樹） | 鉤子「版本」→「錄音」 | QA 鉤子雜項詞 |
+| Reiner《羅馬松樹／噴泉》 | 刪「噴泉組曲結尾的鐘聲從遠處傳來……」 | 研究稿 notes：鐘聲方位是 HDTT 轉錄的聽感 |
+
+其餘逐張四問無改，研究稿逐條對過：Botha 電視上的野獸、西裝是殖民心態、ITT 變國際竊賊、兩種人、公社突襲、計畫長成雙專輯、十天做完、uninformed nostalgia、6 萬美元報廢、開拍前錄好音樂、舊式舞廳曲序、EMI 退回重錄、浪聲車門串場、18 歲自寫自唱、招牌曲、弦樂首進拿葛萊美、Booker Little 輓歌、Tina Brooks 寫最強兩首、上低音號的低音嗓、小號與鼓互喊、〈Hide Away〉成標準曲、器樂成名同年開口唱、Leon Russell 接到芝加哥、第一套完整唐喬望尼、第一份立體聲查拉圖斯特拉、Bartók 學生、急迫感未被超越、衡量標準、銅管史上最好、合唱團首次錄音。30 張前四字互異。
+
+### 上線（rw-035）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-035.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+
+## rw-036（30 張，經典度≥4：Fritz Reiner、Fritz Wunderlich 2、Front 242、Fugazi 3、Funkadelic 6、Ganelin Trio 2、Garth Brooks 3、Gas 2、Gavin Bryars、Genesis 8、Gentle Giant 2）— r18（claude/desc-rewrite-r18）
+
+- 研究：3 支 Sonnet，WebSearch 8＋9＋2＝19 次；無 none。thin：Kijé story、Dichterliebe story／sound、13 Songs sound、Cosmic Slop／Front 242／Free Your Mind／One Nation story、Ancora da Capo story、Garth 首作 story、Ropin' the Wind sound、Narkopop story。Gramophone、AllMusic、Pitchfork、NPR 403。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：《13 Songs》（Sputnikmusic：hardcore 攻擊性與 dub 律動、Lally 貝斯、MacKaye／Picciotto 對答；PopMatters：最貼近 post-hardcore 正統）→ sound ok；《Ropin' the Wind》（Britannica：一半 honky-tonk 一半經典搖滾；維基人員；雙榜空降、首座葛萊美）；《詩人之戀》搜到的評論多指 SWR 盒裝或現場版，無法確認屬本錄音，**聲音段薄寫上線**。
+- 事實裁定：Repeater 上午錄音寫成 Niceley 讀烹飪學校（舊稿「腦袋清醒」錯）；The Argument 寫大提琴、鋼琴、第二組鼓，不寫弦樂與 Niceley；13 Songs 不寫「零電台單曲、零 MV」；One Nation 不寫 Junie Morrison 履歷、Eddie Hazel、合成器鼓機；Cosmic Slop 不寫「賣淫母親」、不提 Hazel；Free Your Mind 寫「Clinton 自述想試、據傳一天內錄成」；Front 242 不寫〈Headhunter〉職場靈感與器材型號；Reiner 只寫芝加哥不寫廳名；Ancora da Capo 只寫 1980 年現場（日期城市三說）；Garth 不寫 Earl Bud Lee 玩笑、CMA 年度單曲、Capitol 最後一張；Gas 不寫 Kompakt 共同創辦人、《Pop》取樣出處；Bryars 不寫「歌者來不及聽見」「見證」；Genesis 不寫舞蹈學校地下室、合成器割草機、Wind & Wuthering 學分與提案；Acquiring the Taste 的 Visconti 宣言寫「據稱」；《Uncle Jam》是第十一張（舊稿第十張）。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 4 處，改動檔 `review-rw-036.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Ganelin《Live in East Germany》 | 鉤子「1978 年，一卷 Ganelin Trio 的母帶被偷運出蘇聯，寄到倫敦只附一個詞：Phenomenal。」→「倫敦的 Leo Records 最早收到的蘇聯走私母帶裡就有 Ganelin Trio，附言只有一個詞：Phenomenal。」；「一首長篇組曲〈Catalogue〉」→「一首連貫的長篇組曲」；Feigin 句壓短 | 1978 年寄出的那卷不一定是本盤 1979 年錄音，研究稿只說本盤屬首批走私錄音之一；曲名含 catalog 觸發 QA；壓回 234 |
+| Genesis《Wind & Wuthering》 | 「錄完基本軌」→「錄完基本伴奏」 | QA 鉤子雜項詞「軌」 |
+
+其餘逐張四問無改，研究稿逐條對過：第一個立體聲基傑、四個短場次錄完、〈Ich grolle nicht〉高音、控制權力與戰爭、Repeater 雙關、post-hardcore 正統、拼 Lego、Funkadelic 需要 hit、原型重金屬、嗑藥錄整張、做得夠激進才不顯遲到、徵兵海報、加速播放的爵士史、Phenomenal、KISS 與 Strait、〈Unwound〉之前愛搖滾、No Fences 的兒子、大鼓退場、停了 17 年、流浪漢哼唱、第一次像搖滾樂團出擊、工黨口號、登報徵主唱、Albert 組曲拆散、節奏機上即興、點弦首錄、濟貧院排練、荷蘭十二天、James Brown、拓展邊界的宣言。30 張前四字互異。
+
+### 上線（rw-036）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-036.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀前兩次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` 頭一次 0/30（Worker 快取），半分鐘後 **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+- 本工作階段（r18）WebSearch 合計 57 次（研究層 rw-035 30、rw-036 19，主線 8）。
+
 ## rw-031（30 張，經典度≥4：David Bowie 5、David Murray Octet 2、Zinman／Górecki、De La Soul 3、Dead Kennedys、Death Grips 3、Deep Purple 3、Deftones 3、Deicide、Deltron 3030、Derrick May、D.A.F.、Dexter Gordon 3、Diamond Head、Dick Lee）— r16（claude/desc-rewrite-r16）
 
 - 研究：3 支 Sonnet，WebSearch 7＋4＋11＝22 次；無 none。thin：Murray Octet 兩張 story、Deicide story、Innovator story（1996 版編輯經過）、《Go》story、Dick Lee sound。AllMusic、Jazzwise、Pitchfork 403／抓不到，Quietus 503。
