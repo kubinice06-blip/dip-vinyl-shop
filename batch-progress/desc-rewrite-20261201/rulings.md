@@ -630,3 +630,27 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-024.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 8 處。
 - 本工作階段（r12）WebSearch 合計約 73 次（研究層 rw-023 41、rw-024 25，主線 7）。
+
+## rw-027（30 張，經典度≥4：Bunny Wailer《Protest》、Busch Quartet 2、Buzzcocks 3、Caetano Veloso 2、Café Tacvba 2、Camel 3、Candlemass 2、Captain Beefheart 3、Giulini 3、Carlos Kleiber 2、Casiopea 3、Cassiano、CCCP 2、Cerrone《Supernature》）— r14（claude/desc-rewrite-r14）
+
+- 研究：3 支 Sonnet，WebSearch 9＋12＋13＝34 次；none 0。AllMusic、Sputnik、Progarchives、Pitchfork、Gramophone、Tower、HMV 403，Discogs API 401。
+- **主線補查**（英文維基 raw，WebSearch 0 次）：Bunny Wailer《Protest》（維基只有人員表，與研究稿同）→ story／sound 仍 thin，**聲音段薄寫**（編制＋唱法觀察）；《Domingo》pt 維基讀不到，研究稿已有晚期 bossa、輕聲唱法、木吉他，不寫弦樂與長笛。其餘 thin（Figaro、Kleiber Schubert、Super Flight、Cassiano story、CCCP 1986 story）研究稿聲音材料已足，照寫。
+- 事實裁定：Busch 貝多芬晚期四重奏寫 1932–1941 陸續錄成，《大賦格》是 Busch Chamber Players 弦樂團版；Busch Schubert D 810 寫 1936、D 887 寫 1938（卡上 1936 只對前者，不動）；《Transa》寫 1971 錄、1972 發行；《Domingo》寫 1967；Giulini《Don Giovanni》是 1970 年 RAI 羅馬廣播現場（卡上 1990 是出版年，不動），不寫「義大利歌手陣容」「比錄音室版多一分火氣」；《Verdi Requiem》寫 EMI 1963–64 錄音室版，不寫「錄到一半樂團被解散」；Kleiber 不寫父親、場次、新年音樂會；Casiopea《Make Up City》舊稿自費母帶一串無出處不用，《Super Flight》不寫野呂包辦全部作曲，《Mint Jams》不寫發行日；CCCP 1986 錄音地 Reggio Emilia、不寫社論年份與紅膠；Cerrone 不寫榜位，歌詞主題照維基；Nightfall 不寫 Marcolin 電話清唱；Safe as Milk 不寫八軌轉四軌。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 7 處，改動檔 `review-rw-027.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bunny Wailer《Protest》 | 鉤子「唱回自己的版本」→「重新唱了一次」 | QA 鉤子雜項詞 |
+| Busch《貝多芬晚期四重奏》 | 鉤子「錄下的版本」→「錄下的演奏」 | QA 鉤子雜項詞；研究稿原述為錄音取捨 |
+| Casiopea《Make Up City》 | 「3M 的 32 軌數位錄音機」→「3M 的數位多軌錄音機」 | QA 軌數 |
+| Buzzcocks《Love Bites》 | 刪「英國榜第 13 名」 | 以專輯為主 |
+| Beefheart《Doc at the Radar Station》、Cerrone《Supernature》 | 「某某說，……」鉤子改直述 | 出處不寫進簡介 |
+| Kleiber《Brahms 4》 | 「被形容為洗去了一個世紀積累的詮釋殘渣」→「甩開了一個世紀累積下來的詮釋習慣」 | 轉述＋比喻改直述 |
+
+其餘逐張四問無改，研究稿逐條對過：退出 the Wailers、單次 take、78 轉省略反覆、the best album Buzzcocks never made、三遍挑一再疊錄、密集巡演、拒寫亞馬遜公路歌、清晨七點前錄音、jarana 與 huapango、ADAT 排練室、雪雁全器樂、Deram、穀倉鬧鬼、假拉丁文曲風名、防空洞錄音、Chopin 送葬進行曲、DDT 母乳、非催眠音樂、鋼琴即興編成全團、RAI 廣播母帶偏尖、避開奇觀、葛萊美入圍、帕薩卡利亞撥奏、晚期貝多芬而非布魯克納、剪掉觀眾聲、野呂住院、〈朝焼け〉、〈Onda〉浪聲、電車旁臨時錄音室、七〇年代技術九〇年代的髒、機器音樂與 Lene Lovich。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-027.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
