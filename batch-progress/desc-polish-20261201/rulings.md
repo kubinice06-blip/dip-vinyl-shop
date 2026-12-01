@@ -317,3 +317,13 @@
 - Washed Out《Within and Without》（flag）：刪榜位與銷量後 162 字，照收不湊字、不留榜位。
 - 照收：合輯長盤名（《Traveling Through the Jungle》《Thai? Dai!》《Theppabutr Productions》《Pop Yeh Yeh》）只寫主標，卡面另有完整盤名；Venetian Snares「RA 稱 breakcore 史上最重要」改「常被視為」（同既有先例）；Venom「二手 24 軌盤帶」是錄音故事（QA 軌數誤報）；Walter Bishop Jr.「A、B 面各換一位鼓手」是編制。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 28 處。
+
+## pl-041（p6）
+
+寫作 2 組 Opus 各 25；字數 164–240；unchanged 0；flag 0。主線審稿改 7 處（`review-pl-041.json`）：
+- Windrunner《MAI》：寫作層把「越南報紙稱」改「常被稱為」、把一位樂評的「前半不如後半」寫成定論，兩處都改回舊稿的具名程度（「越南報紙稱」「國外樂評…也指出」）。**裁定**：單一來源的評價，寫作層只能刪，不能升格成「常被視為」；「常被視為」只用在舊稿已是公認評價或封號時。
+- Wojciech Karolak《Easy!》：刪「八首各 4 到 7 分鐘」曲長。
+- Yabby You：Vivian Jackson 全名移到首次出現處。
+- XXXTENTACION《17》：刪 RIAA 認證，留榜位一句當地位。
+- Young Flowers《Blomsterpistolen》：刪 2021 年授權復刻（版本雜項）；「Stk. 編號」對應影集段落是概念（QA 盤號誤報）。
+- 照收：YMO 首作鉤子「這場惡作劇美國人真的買單」是舊稿原句、講地位，留；Yoshi Wada 164（原 169）；Willie Nelson《Shotgun Willie》榜位改「排行成績不高」，是為了襯托「外圍鄉村革命起點」。
