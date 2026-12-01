@@ -53,3 +53,25 @@
 - Alvvays《Blue Rev》：「兩人少年時」稿裡沒交代是誰，改「團員」。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
 - 寫作層兩組共用 scratchpad 的 `d.json` 互相覆蓋過一次（不影響輸出檔）；之後派工詞加一句「暫存檔放 scratchpad/<批><組>/」。
+
+## pl-005（s2）
+
+寫作 2 組 Opus 各 25；字數 172–240；unchanged 0；寫作層 flag 2（Aerial 重複卡）。主線審稿改 8 處（`review-pl-005.json`）：
+- Anthony Adverse《The Red Shoes》：鉤子「封面左下角印著另一個人的名字」是封套印刷，改用概念（Philippe 寫一整張 bossa nova 致敬 Pressburger）。
+- Anna Thorvaldsdottir／Anna Þorvaldsdóttir《Aerial》（flag）：兩張疑似重複卡，現行稿一寫「六種編制」一寫「五組編制」；不上網查，兩張都拿掉數字。重複卡本身留給本機判斷（不在本線範圍）。
+- Archie Shepp & Horace Parlan《Goin' Home》：與 Anna von Hausswolff《Ceremony》撞前四字「第一次錄」，改「整張只錄靈歌」。
+- Archie Shepp《Mama Too Tight》：刪「B 面收進其餘三首」軌序（178 字，軟提示）。
+- Art Blakey《Orgy in Rhythm》：鉤子「只在其中三軌插話」改「只偶爾插話」。
+- Aphex Twin《Richard D. James Album》：第二句只講封面，改成講是什麼；刪與鉤子重複的 Macintosh 句壓回 235。
+- 照收：Indestructible 的「1964／1966」是舊稿國字「一九六四／一九六六」轉寫，QA 新數字硬傷屬誤報；「Blue Note 最後一次錄音」照舊稿保留。Scelsi 卡加「由 Arditti 四重奏演奏」取自卡單 artist 欄。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
+
+## pl-006（s2）
+
+寫作 2 組 Opus 各 25；字數 182–240；unchanged 0；寫作層 flag 1（AWB「同名單曲」與盤名不同名，寫作層改「單曲」，照收）。主線審稿改 5 處（`review-pl-006.json`）：
+- Barry White《Can't Get Enough》：鉤子「全長僅約三十一分鐘」是曲長，改用聲音鉤子（弦樂與大鍵琴疊在口白唱腔上）。
+- Batsumi：刪「B 面開頭的〈Itumeleng〉長達 16 分鐘」軌序＋曲長。
+- Barry White《I've Got So Much to Give》：刪「一唱就是 8 分鐘」。
+- Bardo Pond《Amanita》：刪 LP 加收曲的版本差異後只剩 129 字，照拍謝少年先例留回「CD／卡帶歸 Matador、雙黑膠歸 Drunken Fish」一句到 173 字，不列加收曲。
+- 照收：Bebe & Cece Winans 鉤子是榜位（地位），Asia 鉤子是「當年全美最暢銷」（地位）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
