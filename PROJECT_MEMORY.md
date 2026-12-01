@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-061～068 上線 400 張（p9）
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Moby … The Winans，「其餘」層）。寫作 16 支 Opus（每批 2 × 25），主線逐張審稿改 26 處（061 3、062 1、063 3、064 5、065 3、066 3、067 3、068 5），細目在 `rulings.md`。主要判準：總長、曲長、榜位、認證、盤號殘影刪；單一具名樂評改「有樂評認為」不升格；刪雜項後低於 150 的 Richard Hawley 130、Rose Kallal 145、Submersion 144 照收不湊字；THE SQUARE 舊稿日文人名前後的空格拿掉。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-061～068.json,kv-before-pl-061～068.json}`、`desc-tools/batches/{cards,output}/pl-06[1-8]-*.json`、onboarding manifest description.text 同步 238 處。
+- **驗證**：`kv-token-check` exit 0；KV bulk put 400 鍵 Success（pl-064 兩張補空格／補述語後 241、242 字，先寫進 KV 才發現，已壓回 240 內重寫），逐字回讀 400/400（多批首次 0/50，等 1～3 分鐘後一致）；front-check 前台 400/400、CURATED 0；`before` 時 0 張被別線改過。
+- **建議**：Phelios《Spirits of Rhea》舊稿沒有曲風定位、Ruhi Su《Yunus Emre》舊稿卒年「十三世紀」可疑（已改不提），兩張日後走研究線。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-025、rw-026 上線（60 張，r13）
 
 - **rw-025**（Bill Withers 3、Billy Joel 4、Black Sabbath 4、Bob Dylan 5、Marley 3、Billie Eilish 2、Black Uhuru 2、McTell 2、BoC 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 48 處（多為補《盤名》後壓字數；Withers 鉤子「組裝廁所」無據改、Bix 鉤子比喻改、《Legend》鉤子改照 Robinson 原述）；主線補查 Red、Piano Man、McTell 2、Legend。

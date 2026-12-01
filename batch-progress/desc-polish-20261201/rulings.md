@@ -547,3 +547,21 @@
 - 雜項刪除：Sinepearl 總長、Sonny Sharrock《Monkey-Pockie-Boo》開場曲 17 分鐘、Stanley Turrentine《Another Story》盤面與錄音順序相反（軌序）。
 - 看過照收：Soulive「那張賣掉 6.5 萬張才換來合約」是簽約故事；Soundgarden「頭一回擠進 Billboard 200」是地位鉤子；Steeleye Span 鉤子改 Hutchings 退團理由（舊稿故事）、刪封套成本；Spock's Beard「奥本亮」照舊稿日文字形；Slave《Slave 88》166、Beresford／Bennink 152 照收（原稿 180／164）。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 34 處。
+
+## pl-067（p9）
+
+寫作 2 組 Opus 各 25；字數 144–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-067.json`）：
+- Steve Roach《Quiet Music 2》：版本沿革（1988 CD、2020 黑膠刪節）壓成 2011 年三 CD 合集一句（184）。Talib Kweli & Madlib《Liberation》：「12 月 31 日」改「年底」（160，原 161）。Syl Johnson：〈前多餘空格。
+- 短稿照收：Submersion《Egress》144（原 170；CD-R 45 張手工印刷是私發故事，留）、Taint 157、The Caretaker 177。QA「盤號」是 Suzanne Ciani「227 張＝Buchla 227 模組」的命名由來，是概念不是盤號。
+- 看過照收：Teddy Pendergrass《Truly Blessed》「11 首裡 10 首製作欄掛他名字」改「幾乎參與每首製作」（同義改寫）；Al-Salaam 鉤子「四人兼唱」改「四道嗓音」（Parker 是專職人聲，修正舊稿內部不一致）；Decemberists、Black Keys、Bluetones 冠軍是地位。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 24 處。
+
+## pl-068（p9）
+
+寫作 2 組 Opus 各 25；字數 172–240；unchanged 0；flag 0。主線審稿改 5 處（`review-pl-068.json`）：
+- The Three Sounds《Soul Symphony》：刪爵士榜第 15 名。A 面一首 26 分鐘的鉤子是組曲形式（同 pl-049 判準），照收。
+- THE SQUARE 三張（《Midnight Lover》《Stars and the Moon》《Yes, No.》）：舊稿日文人名前後夾著空格（「鍵盤手 宮城純子」「伊東たけし 從」），中日文之間不該留空，全數拿掉。
+- 看過照收：Three Sounds《Bottoms Up!》鉤子改成 Blue Note 整版廣告與 Silver、Blakey、Rollins 同頁（地位）；Temptations《Masterpiece》單曲 Hot 100 第 7 名、R&B 冠軍是地位；Observatory「化成流動而神祕的怪獸」是樂團自述（以「他們說」引出），保留；Hare and the Moon 172 照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
+
+> **p9（2026-12-01）**：pl-061～068 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 26 處。新增注意：舊稿日文人名前後夾空格（THE SQUARE 系列）要拿掉；補空格或補述語後要重量字數，超過 240 再壓（pl-064 兩張先寫進 KV 才發現，已重寫）。

@@ -40,6 +40,7 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 > **p5（2026-12-01）**：pl-029～036 上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），審稿改 65 處（多數是補盤名）。pl-034 起派工詞加「第二句一定要出現盤名《》」。
 > **p6（2026-12-01）**：pl-037～044 上線 400 張（前台 400/400、CURATED 0），審稿共改 44 處；新裁定：單一來源評價不得升格成「常被視為」。
 > **p7（2026-12-01）**：pl-045～052 上線 400 張（前台 400/400、CURATED 0）。下一個從 **pl-053** 接。
+> **p9（2026-12-01）**：pl-061～068 上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），審稿改 26 處。
 
 ## 待店主處理
 
@@ -109,14 +110,14 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-058 | 其餘（Kenny Drew Trio … Lau Nau） | 50 | | 待做 |
 | pl-059 | 其餘（Laura Branigan … Mahalia Jackson） | 50 | | 待做 |
 | pl-060 | 其餘（Main … moby） | 50 | | 待做 |
-| pl-061 | 其餘（Moby … Norah Jones） | 50 | | 待做 |
-| pl-062 | 其餘（Norah Jones … Ornette Coleman） | 50 | | 待做 |
-| pl-063 | 其餘（Orphy Robinson … Red Hot Chili Peppers） | 50 | | 待做 |
-| pl-064 | 其餘（Renee Rosnes and the Danish Radio Big Band … Sam Cooke） | 50 | | 待做 |
-| pl-065 | 其餘（Sam Jones … Simple Minds） | 50 | | 待做 |
-| pl-066 | 其餘（Sinepearl … Steve Beresford / Han Bennink） | 50 | | 待做 |
-| pl-067 | 其餘（Steve Roach … The Gerogerigegege） | 50 | | 待做 |
-| pl-068 | 其餘（The Glitch Mob … The Winans） | 50 | | 待做 |
+| pl-061 | 其餘（Moby … Norah Jones） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-062 | 其餘（Norah Jones … Ornette Coleman） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 1 處；CURATED 0） |
+| pl-063 | 其餘（Orphy Robinson … Red Hot Chili Peppers） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-064 | 其餘（Renee Rosnes and the Danish Radio Big Band … Sam Cooke） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-065 | 其餘（Sam Jones … Simple Minds） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-066 | 其餘（Sinepearl … Steve Beresford / Han Bennink） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-067 | 其餘（Steve Roach … The Gerogerigegege） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-068 | 其餘（The Glitch Mob … The Winans） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
 | pl-069 | 其餘（The xx … Tribes of Neurot） | 50 | | 待做 |
 | pl-070 | 其餘（Trio Focan feat. Mika Mylläri & Mikko Helevä … William Bell） | 50 | | 待做 |
 | pl-071 | 其餘（William Parker … Эдуард Артемьев） | 30 | | 待做 |
