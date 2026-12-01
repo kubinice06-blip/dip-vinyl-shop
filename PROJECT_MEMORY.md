@@ -6,6 +6,21 @@
 - **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-021～028.json,kv-before-pl-021～028.json}`、`desc-tools/batches/{cards,output}/pl-02[1-8]-*.json`、onboarding manifest description.text 同步 215 處。
 - **驗證**：`kv-token-check` exit 0；KV 寫 400 鍵（desc2 400，這 8 批沒有 desc4／CJK 卡），回讀 400/400 一致；front-check 前台 400/400 新稿、CURATED 0；`before` 時 0 張被別線改過。
 - **下一步**：pl-029 起（另兩個工作階段做 pl-005～020）。
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線（desc-polish）s3：pl-013～020 上線 400 張
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Doldrey … Joe Morris）；寫作 16 支 Opus（每批 2 × 25，同時最多兩批在飛），主線逐張審稿改 20 處（013 5、014 0、015 2、016 5、017 0、018 2、019 4、020 2；細目 rulings）。寫作層 flag 7 張，主線一律只刪／收窄不加料（Gerry Mulligan《Night Lights》「整場只彈鋼琴」收窄成「也坐到了鋼琴前」、Jimmy Smith 曲目計數、Drakkar 銷量矛盾等）。新裁定：刪曲長後仍 ≥150 字就刪，會掉到 150 下才留。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-01{3,5,6,8,9}.json,review-pl-020.json,kv-before-pl-0{13..20}.json}`、`desc-tools/batches/{cards,output}/pl-0{13..20}-*.json`、onboarding manifest description.text 同步約 210 處。
+- **驗證**：KV 寫 400 鍵（desc2，無 CJK／desc4），回讀全數一致；pl-017、019 第一次 put 後久等仍 0/50，重送一次才一致（put 冪等，之後 verify 久等不到就重送）。前台 front-check 400/400 新稿、CURATED 0。
+- **下一步**：pl-021～028 另一工作階段在做；之後從 **pl-029** 接。
+
+### 2026-12-01｜dip-vinyl-shop｜desc-polish s2：pl-005～012 上線 400 張
+
+- **範圍**：一般卡簡介輕修線（不上網、只刪改現行句子）第 2 個工作階段，經典度≥4 層 Andy Stott … Dock Boggs，8 批 × 50 張。
+- **做法**：每批 2 支 Opus 寫作（各 25 張）→ `pl.mjs qa` → 主線逐張審（換掉拿封套、藝名、單曲冷知識、客座名單、曲長當材料的鉤子；刪軌序、版本差異、日期到日）→ KV bulk put → 回讀 → 前台比對 → manifest 同步。
+- **結果**：400 張改稿全上線（KV 400 鍵 desc2），回讀 400/400、前台 400/400、CURATED 0；審稿改 50 處（各批明細見 `rulings.md`）；manifest 同步 218 處。寫作層 flag 3（Aerial 重複卡兩張數字不一致→都拿掉數字；AWB「同名單曲」）。
+- **QA 誤報照收**：國字年份轉阿拉伯數字（Indestructible、Blues-ette）、器材「16 軌錄音機」、Current 93 三島忌日（就是故事本身）。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-005～012.json,kv-before-pl-005～012.json}`、`desc-tools/batches/{cards,output}/pl-005～012*`、onboarding manifest 多檔。
+- **下一步**：pl-013～028 由另兩個工作階段在做；之後從 pl-029 接。留給本機：Anna Thorvaldsdottir／Anna Þorvaldsdóttir《Aerial》疑似重複卡。
 
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線建線＋rw-001、rw-002 上線（60 張）
 
