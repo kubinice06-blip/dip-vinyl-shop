@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-015、rw-016 上線（60 張，r8）
+
+- **rw-015**（田中フミヤ 2、秋吉敏子 3、竇唯 2、羅文 2、老王樂隊 2、細野・鈴木・山下《Pacific》、米津玄師、米莎、糯米糰、紫薇、美黛、眼鏡蛇、筋肉少女帯 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 12 處＋壓字數 6；主線補查 艷陽天、Satin Doll、赤花、化物語、Trace、眼鏡蛇、Pacific、青春鳥王；美黛、紫薇、白虹、羅文 2 薄寫。眼鏡蛇是北京團（派工特注誤寫台灣）；《Pacific》YMO 重錄是同年（研究稿「隔年」錯）。
+- **rw-016**（菅野よう子 7、蘇打綠 3、蛋堡 3、落日飛車 2、葉蒨文 2、菊地雅章《East Wind》（店主判例）、草東、茄子蛋、脫拉庫 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 2 處；主線補查 小宇宙、Winter Sweet、踩腳踏車、脫拉庫、上海灘；脫拉庫、葉啟田、葉蒨文 2、蕭亞軒、蘇芮 聲音薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{5,6}.json,kv-before-rw-01{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{5,6}*`、onboarding manifest 同步 53 處（rw-015 28、rw-016 25）。
+- **驗證**：`kv-token-check` exit 0；KV 120 鍵 `wrangler@4 kv bulk put --remote` Success，回讀 120/120 一致（寫後 1–2 分鐘才讀到）；front-check 前台 60/60、CURATED 0。WebSearch 本工作階段約 105 次（研究 85、主線 20）。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-003、rw-004 上線（60 張，s2）
 
 - **rw-003**（松田聖子 5、林憶蓮 3、王菲 3、竹内まりや 4、荒井由実 3、羅大佑 2 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 6 處；主線補查勝訴ストリップ、唱遊、紀曉君、匆匆；SUPREME、Squall、都市觸覺 I、未來的主人翁聲音薄寫。

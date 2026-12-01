@@ -372,3 +372,24 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-015.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀第一次 0/60（傳播延遲），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 28 處。
+
+## rw-016（30 張，中日韓台：聲子蟲、脆樂團、脫拉庫、茄子蛋、草東沒有派對、草莓救星、菅野よう子 7（含シートベルツ）、菊地雅章、落日飛車 2、葉啟田、葉蒨文 2、葉麗儀、蕭亞軒、薬師丸ひろ子、蘇打綠 3、蘇芮、蛋堡 3）— r8（claude/desc-rewrite-r8）
+
+- 研究：3 支 Sonnet，WebSearch 15＋11＋15＝41 次；none：脫拉庫 story／sound、葉麗儀 sound、蘇打綠《小宇宙》sound、蛋堡《Winter Sweet》《踩腳踏車》sound。thenewslens、KKBOX、VGMdb、PTT（研究層）、AOTY、Qobuz 403。
+- **主線補查**（WebSearch 5 次＋curl 商品頁與報導，facts 標【主線補查】）：脫拉庫（Hit Fm 專輯資料庫、台灣索尼官網文案：決定盤九首新作＋紀念盤單曲、風格廣泛中快板與情歌；MÜST〈我愛夏天〉）→ story／sound thin，**薄寫上線**；蘇打綠《小宇宙》（文匯報樂評：同名曲煩躁鼓聲與夢幻鋼琴、蘇格蘭琴聲開場；Apple Music、UPEE：〈吵〉假音與弦樂、〈無言歌〉在林暐哲家錄）→ 三塊 ok；蛋堡《Winter Sweet》（亞神商品頁文案：冬天版《收斂水》、四段故事、〈第一支舞〉口白取樣、室內樂、呂聖斐鋼琴、董舜文薩克斯風；豆瓣樂評：三段切片、海鷗聲）→ 三塊 ok；蛋堡《踩腳踏車》（PTT 轉官方文案：Shin-Ski 全張編曲製作、序曲五分鐘寫完一次錄、Matzka 雷鬼、台語〈找王A〉）→ 三塊 ok；葉麗儀《上海灘》（維基：朱穗萍製作、顧嘉煇作曲編曲、伍樂城評語）→ sound thin。葉啟田、葉蒨文 2、蕭亞軒、薬師丸、蘇芮、COWBOY BEBOP BLUE、聲子蟲、草莓救星 **聲音薄寫上線**。
+- 事實裁定：《East Wind》編制照 Discogs／樂評（日野皓正、峰厚介、Juni Booth、Eric Gravatt），不寫鈴木良雄（派工特注誤列），廠牌不寫；《Jinji Kikko》寫 EP；《SOFT STORM》不寫疫情、groove 疲乏，錄音地寫台北 Morisound；《残響のテロル》不寫 Sigur Rós 錄音室，寫冰島；《瓦合》蔡憶凡過世寫 2021 年 10 月；《マクロスF》不寫榜位；茄子蛋不寫〈浪流連〉、月入、自行發行；蘇芮不寫陳志遠、李壽全（只與《搭錯車》相關）；《Winter Sweet》不寫金曲新人入圍與廠牌（亞神頁為 2012 再發）；COWBOY BEBOP BLUE 不寫 Van Gelder Studio。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 2 處，改動檔 `review-rw-016.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 菅野よう子《∀GUNDAM》 | 「作品是富野由悠季肯定所有 Gundam 系列之作」→「富野由悠季把它定位為肯定所有鋼彈系列的作品」 | 原句語意不通；研究稿 fact |
+| 蘇打綠《夏／狂熱》 | 刪「曾孕育 Oasis、Blur 的」 | 錄音室來歷是報導宣傳語，不是這張專輯的事 |
+
+其餘逐張四問無改，研究稿逐條對過：同一夜晚、愛之旅與第 34 屆金曲最佳演唱組合、Be Yourself 註解、一天一條土司、〈床〉與蔡憶凡、隔七年第二張、五國錄音、Gabriela Robin 真身、兩個虛構歌姬、音樂先於畫面、葛利果聖歌與華沙愛樂、be human、Sigur Rós 發想、AllMusic 最好最廣、硬咆勃與木魚、過去現在未來、quiet storm、「拚」字送審、〈焚心以火〉合成器與定音鼓、〈驛動的心〉、「奔」字鼻音、最早 R&B 之一、竹内まりや〈元気を出して〉、韋瓦第計畫、第一張最能代表、六號出口、同月金鼎獎、冬天版《收斂水》、Shin-Ski、蓮蓬頭水聲。30 張前四字互異。菅野《狼雨》《∀鋼彈》中文名為台灣通行譯名，照留。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-016.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀前兩次 0/60（傳播延遲），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 25 處。
+- 本工作階段（r8）WebSearch 合計約 105 次（研究層 rw-015 44、rw-016 41，主線 20）。
