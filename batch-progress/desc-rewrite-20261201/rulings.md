@@ -349,3 +349,27 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-014.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀前幾次 0/60（傳播延遲約 5 分鐘），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 25 處。
 - 本工作階段（r7）WebSearch 合計約 104 次（研究層 rw-013 39、rw-014 45，主線 20）。
+
+## rw-023（30 張，經典度≥4：Art Blakey 6、Art Pepper 3、Rubinstein 3、Michelangeli 2、Toscanini 3、Ash Ra Tempel、ATΩMEGA、Augustus Pablo 3、Aunt Sally、Autopsy、B.B. King 4、Bad Brains、Bad Bunny）— r12
+
+- 研究：3 支 Sonnet，WebSearch 11＋15＋15＝41 次；無 none。thin：Blakey 多張 story、Rubinstein story、Michelangeli 馬祖卡 story／sound、Toscanini《英雄》1953 story／sound、《曼弗雷德》what／sound、Pablo 兩張 sound、B.B. King Regal／Lucille sound、Bad Brains sound。AllMusic、Gramophone、Stereophile、Qobuz、Progarchives 403。
+- **主線補查**（WebSearch 4 次＋curl 原頁，facts 標【主線補查】）：Bad Brains（fastnbulbous 長評：刻意混濁的錄音、H.R. 唱與尖叫切換、〈Jah Calling〉dub 低音、Mind Power 爵士融合出身）→ sound ok；Pablo《This Is》（reggae.be：Barrett 兄弟等節奏組、Far East sound；英維基樂手）→ sound ok；Toscanini《英雄》1953（MusicWeb 兩頁）→ 仍查無 1953 版專評，薄寫，只寫 Carnegie Hall 現場與 8H 乾聲、他一貫的快速度與力度對比；B.B. King Regal（Louder：假音與低吼切換，已在研究稿）。
+- 事實裁定：Rubinstein 夜曲錄音時 78 歲（1887 年 1 月生、1965 年 8 月錄），研究稿 79 歲有誤，刪年齡；1967 補錄屬版本雜項不寫；ATΩMEGA 年份三說（1995／96／97）只寫「九〇年代中期」，〈Bụi hồng〉不寫成原創；Pablo dub 盤不寫年份；Aunt Sally 不寫鋤田正義封面、Sounds Creation、阿木譲製作；B.B. King 不編 Lucille 彈法；Bad Brains 不寫兄弟關係（兩說）；Bad Bunny 不寫「A 面派對 B 面憂鬱」；Blakey《Ugetsu》不寫現場比錄音室旺。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 63 處，改動檔 `review-rw-023.json`）
+
+主要問題：**寫作層 22 張全文沒有《》盤名**（第二句都寫「這是……」「這張……」），QA 擋下；逐張把盤名放進第二句當主詞，英文盤名吃掉 15–40 字，19 張因此超過 240，逐張刪次要句壓回。之後 rw-024 寫作層派工詞加「全文一定要有《》盤名、連盤名 ≤240」。
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 22 張 | 第二句補《原文盤名》 | QA 無《》；卡池格式 |
+| Rubinstein《Nocturnes》 | 鉤子刪「79 歲」；刪「其中一首 1967 年補錄」 | 年齡算錯；版本雜項 |
+| Rubinstein《Polonaises》 | 「〈英雄〉在當年引起轟動」→「〈英雄〉的尾聲一路推進」；三版年份改「與 1930 年代那套」 | 轟動只出自搜尋摘要；壓字數 |
+| Toscanini《英雄》 | 鉤子「RCA 全集改用這份現場」→「Toscanini 留下三份《英雄》錄音，1953 年這份是在音樂廳裡的現場」 | 原鉤子只出自搜尋摘要；三版（1939／49／53）有維基 |
+| Blakey《Birdland Vol. 1》、B.B. King《Indianola》《Lucille》 | 刪「開場」 | 軌序 |
+| Blakey《Jazz Corner》 | 刪「錄音室專輯擱到 2020 年才發行」 | 發行史雜項、壓字數 |
+| Bad Brains | 鉤子改「原是學 Mahavishnu Orchestra 的爵士融合團，後來才轉向 hardcore 與 reggae」 | 鉤子加權 55.5 |
+| Bad Bunny | 刪製作人名單句 | 非聲音、壓字數 |
+| 其餘 | 壓字數刪次要子句（Pepper 原創曲、Rubinstein 偏好錄音室、Pablo Black Ark 經過等） | ≤240 |
+
+其餘逐張四問無改，研究稿逐條對過：Brown 與 Silver 同台、五週前錄好的新曲、三動機開場、錄音室像現場、童謠改調式、日本巡演後、當天早上才知道、出獄後冷而乾、拉丁與 R&B 之外選弦樂、第三套夜曲、不著痕跡的 rubato、三錄波蘭舞曲、蕭邦非最拿手、德布西從一開始、首演羅馬三部曲、刪 118 小節、不彈藍調、團名與母土、最好的起點、十四五歲的 Mundell、兒時朋友 Clive Chin、Sex Pistols 不該坐著看、意外的魔法、國家錄音登記、藝術上最好、致詞被噓、火場搶琴、Mahavishnu 出身、海邊播放清單。30 張前四字互異。
