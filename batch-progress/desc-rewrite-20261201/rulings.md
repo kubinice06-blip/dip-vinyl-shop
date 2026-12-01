@@ -373,3 +373,32 @@
 | 其餘 | 壓字數刪次要子句（Pepper 原創曲、Rubinstein 偏好錄音室、Pablo Black Ark 經過等） | ≤240 |
 
 其餘逐張四問無改，研究稿逐條對過：Brown 與 Silver 同台、五週前錄好的新曲、三動機開場、錄音室像現場、童謠改調式、日本巡演後、當天早上才知道、出獄後冷而乾、拉丁與 R&B 之外選弦樂、第三套夜曲、不著痕跡的 rubato、三錄波蘭舞曲、蕭邦非最拿手、德布西從一開始、首演羅馬三部曲、刪 118 小節、不彈藍調、團名與母土、最好的起點、十四五歲的 Mundell、兒時朋友 Clive Chin、Sex Pistols 不該坐著看、意外的魔法、國家錄音登記、藝術上最好、致詞被噓、火場搶琴、Mahavishnu 出身、海邊播放清單。30 張前四字互異。
+
+### 上線（rw-023）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-023.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
+
+## rw-024（30 張，經典度≥4：Bad Bunny、Bad Religion 2、Baden Powell、Bark Psychosis、Barry Guy／LJCO、Bathory、Bauhaus、BBC Radiophonic Workshop、Beastie Boys 2、Bessie Smith、Big Black 2、Big Daddy Kane 2、Big L 2、Big Pun、Big Star 3、Bijelo Dugme 2、Bill Evans 6）— r12
+
+- 研究：3 支 Sonnet，WebSearch 8＋7＋10＝25 次；無 none。thin：Bad Bunny story、Bathory sound、Kane《Big Daddy Thing》story／sound、Big L 兩張 sound、Big Pun story、Bijelo Dugme 兩張 sound、Paris Concert sound。Pitchfork、AllMusic、Treble、Progarchives、Sputnik 403。
+- **主線補查**（WebSearch 3 次＋curl Albumism、hiphopgoldenage，facts 標【主線補查】）：《It's a Big Daddy Thing》（Albumism 30 週年：Kane 自製為主、Prince Paul／Easy Mo Bee／Teddy Riley、〈Smooth Operator〉取樣拼法、Albert King 取樣）→ story／sound ok；《Lifestylez》（Albumism：D.I.T.C. 製作、〈M.V.P.〉DeBarge 取樣、Harlem 街頭陰沉語調）→ sound ok；《The Big Picture》（錄音地點、製作與客串陣容）→ sound 仍 thin，薄寫。
+- 事實裁定：《Waltz for Debby》卡單 1964 是 Monica Zetterlund 合作盤年份，寫 1961 錄、1962 初發行；《Third/Sister Lovers》寫 1974 錄、1978 發行，不寫卡單 1987；Sister Lovers 名稱由來、Bitanga 改詞與封面被拒、Know What I Mean?「評論一致正面」不寫；Beastie Boys 808 只屬單曲不寫成整張、銷量與 Slayer 客串不寫；Baden Powell 不寫「五重奏」；Bark Psychosis 寫「post-rock 一詞在評論它時被用上、隨後流行」，不寫首創；BBC Radiophonic 製法寫成工作室慣用手法；Bessie Smith 不寫 Louis Armstrong 與封號；Bathory 不寫 clean vocals。
+- 本批寫作層派工詞加「全文一定要有《》原文盤名、連盤名 ≤240」（rw-023 教訓），兩支交件都已含盤名。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 4 處，改動檔 `review-rw-024.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bad Religion《No Control》 | 鉤子「每一軌」→「每個聲部」 | QA 雜項詞誤判；語意不變 |
+| Bad Bunny《X 100PRE》 | 刪「開場是」 | 軌序 |
+| Baden Powell《Tristeza on Guitar》 | 刪「十首裡六首自作」 | 軌數雜項 |
+| Big Black《Atomizer》 | 「開場曲」→「有一首」 | 軌序 |
+
+其餘逐張四問無改，研究稿逐條對過：trap 繞到 bachata、八天錄完、拆壓縮、標題憂傷彈得歡快、教堂 PA、圖形總譜由老師指揮、放慢加合唱、哥德刻板印象、軟木塞與收銀機、Zeppelin 鼓剪進饒舌、Mix Master Mike 入團、只有一架鋼琴、未錄先散、虛構的美國陰暗面、替 Biz 捉刀、快嘴與情聖、Harlem 139 街、a cappella 拼成、首張白金拉丁饒舌、仿 Lennon–McCartney、三人把吉他推前、只剩兩人、最後一張硬搖滾、國家英雄唱革命歌、LaFaro 十天後車禍、兩和弦〈Peace Piece〉、歌唱的聲音、Cannonball 想擺脫靈魂爵士、最後一組三重奏、輓歌與春天。30 張前四字互異。
+
+### 上線（rw-024）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-024.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 8 處。
+- 本工作階段（r12）WebSearch 合計約 73 次（研究層 rw-023 41、rw-024 25，主線 7）。
