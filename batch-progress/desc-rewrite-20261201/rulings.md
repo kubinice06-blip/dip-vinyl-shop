@@ -395,3 +395,147 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-018.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀前幾次 0/60（傳播延遲約 3 分鐘），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 26 處。
 - 本工作階段（r9）WebSearch 合計約 105 次（研究層 rw-017 37、rw-018 46，主線 22）。
+## rw-019（30 張，中日韓台：顧媚、高中正義 2、高木元輝 2、高橋幸宏 3、高橋竹山、高爾宣、魏如萱、鮑家街43號、鳳飛飛、鶴田浩二、麋先生、黃乙玲、黃宇寒、黃小楨、黃霑、黃鶯鶯、齊秦 2、가리온、김수철 2、넉살、단편선 순간들、박효신、브로콜리 너마저、산울림）— r10
+
+- 研究：3 支 Sonnet，WebSearch 10＋15＋13＝38 次；none：黃乙玲、黃小楨、黃鶯鶯 sound。Tower、AllMusic、jazzmusicarchives、KKBOX、博客來 403；誠品商品頁為動態載入讀不到。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：黃小楨（迷誠品林貓王專文：金木義則在天母家中製作、只有副歌的〈15 秒練習曲〉、同名曲清唱開頭；豆瓣樂評：三人編制民謠搖滾）→ story／sound ok；黃鶯鶯（小信豬部落格：曹俊鴻製作、陳志遠編曲、二胡＋西洋弦樂、以雪為主調、〈你在我靈魂的邊緣〉無打擊）→ sound thin；黃乙玲（臺灣流行音樂資料庫：陳品製作編曲；vocus 楚天闊：同名曲兩代女人、唱法節制）→ 聲音只寫同名曲；김수철《불림소리》（yes24／ksoundlab／ch.yes24 搜尋摘要：人尋找神的概念、國樂與西洋管弦樂協奏的實驗、舞蹈節大賞紀念盤）→ what ok；黃宇寒 林易祺製作查無獨立出處，不寫。
+- 事實裁定：黃霑《黃飛鴻》是 1991 年電影原聲帶，獎項為第 28 屆金馬最佳電影音樂（舊稿第 29 屆、歌曲獎皆錯）；顧媚唱片多首由麥韻、潘秀瓊、方逸華等人唱；鶴田浩二舊稿耳聾與手帕交棒說法錯（從軍耳傷、手汗），聲音限〈傷だらけの人生〉；高木元輝只寫簧管／貝斯；齊秦《狼的專輯》百張最佳第 73 名無據（是산울림 3 집的名次）；김수철 1 집百大名盤名次兩說不寫；《불림소리》1992 盤的國樂器無直接來源不寫；박효신 官司與相隔年數不寫；단편선「借艾爾加」無據；브로콜리 계피離團與設廠牌不寫成因果。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 6 處，改動檔 `review-rw-019.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 高中正義《Saudade》 | 鉤子改「錄音室遠在舊金山，製作交給美國鼓手，結果拿下 Oricon 冠軍」；刪「常被歸入 city pop 黃金期代表作」 | 該評價只出自店家文案的搜尋摘要 |
+| 高爾宣《#osnrap》 | 「收尾是……原聲版」→「另收一版……原聲版」 | 軌序雜項 |
+| 鶴田浩二 | 刪「專輯榜最高第 2 名」 | 研究稿名次出自單曲條目，分不清專輯或單曲 |
+| 黃小楨 | 「一分多鐘後」→「先是一長段清唱，之後」 | 去曲長式描述 |
+| 黃鶯鶯 | 刪華納重修母帶復刻句 | 版本雜項 |
+| 산울림 3 집 | 「只有 2 軌錄音」→「只用雙軌錄音機」 | QA 軌數誤判，事實不變 |
+
+其餘逐張四問無改，研究稿逐條對過：小雲雀外號、熱帶轉舞曲、北九州 Jazz Street 52、巴黎日本館與梅湘、New Romantic 合成字、法國新浪潮、YMO 作法加世界觀、Jean-Jean 與〈岩木〉、IG 標籤、「逃」字、中央音樂學院門牌、兩百多首歌謠、古い人間、男人的浪漫、阿嬤的情批、被誤認韓文歌、只有副歌的歌、〈將軍令〉主旋律、以雪為主調、陳志遠薩克斯風、狼與鹿、醫院管停車場、告別盤、人尋找神、Arundhati Roy、解散八年後、收著唱、KBS 禁播、月曆畫成音的地圖。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-019.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 26 處。
+
+## rw-020（30 張，中日韓台＋經典度≥4：신해경、윤상、이소라、이승환、한영애、113、2Pac 4、50 Cent 2、A Guy Called Gerald、A.R. Rahman 4、ABBA 6、Aerosmith 3、Aesop Rock 4）— r10
+
+- 研究：3 支 Sonnet，WebSearch 11＋3＋3＝17 次（英文熱門盤多靠維基 WebFetch）；無 none。Pitchfork、AllMusic、Sputnikmusic 擋，Rolling Stone 402。
+- **主線補查**（WebSearch 3 次＋curl 樂評，facts 標【主線補查】）：A.R. Rahman《Lagaan》（Planet Bollywood 樂評：第三張時代劇配樂、印度古典／民謠／西方古典混合、〈Ghanan Ghanan〉六人齊唱、〈Chale Chalo〉打擊樂、〈Waltz for a Romance〉3/4 拍弦樂）→ sound ok；A Guy Called Gerald（The Quietus 2008 重發樂評：盤名取自政府監控技術、底特律 techno 式精簡、多重節奏、reggae／soul／爵士記憶、長年被《Timeless》蓋過）→ sound ok；한영애《바라본다》搜尋無專輯層級聲音，照研究稿薄寫。
+- 事實裁定：Rahman 四張查不到台灣通行中文片名，一律用原名；이승환 不寫「最早自製」；한영애 百大名盤名次兩說不寫；신해경「一人包辦到混音」是一貫做法不寫成本張；113 串流下架回歸日期不寫；2Pac「一天 12 小時錄 27 首」無據不寫；Gerald〈Telling Lies〉混音是 1996 年，「Bowie 說《Earthling》受它影響」無據不寫；《Toys in the Attic》是休息時看《新科學怪人》；《Rocks》保時捷、《Aerosmith》公司放話、《Skelethon》武術家、《Labor Days》Tony Hawk 皆無據不寫；《Labor Days》El-P 未掛製作。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 7 處，改動檔 `review-rw-020.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Aerosmith《Toys in the Attic》 | 「錄音軌數有限」→「受限於當時的錄音條件」；刪「另有交響樂團」壓回 235 字 | QA 軌數誤判；字數 |
+| ABBA《Greatest Hits》 | 鉤子「各國廠牌搶著自行出 ABBA 精選，Polar 只好趕在前頭發自家版本」→「從〈Waterloo〉奪下歐洲歌唱大賽，到〈SOS〉〈Mamma Mia〉讓 ABBA 再度走紅，早期兩段熱潮都在這張裡」 | 原鉤子是廠牌發行經過（版本雜項） |
+| A.R. Rahman《Taal》 | 刪「比電影早兩個月上市」 | 發行時間雜項 |
+| 윤상 1 집 | 第二句補《윤상 1집》；刪「專輯賣出將近 90 萬張」 | QA 無《》；銷量不佔篇幅 |
+| 신해경《속꿈, 속꿈》 | 「她說這個人」→「신해경說這個人」 | 研究稿代名詞來源不明，改用名字 |
+
+其餘逐張四問無改，研究稿逐條對過：谷底與延期、八百萬韓圜合成器、悲傷與憤怒結構、向父親預支遺產、전인권和김현식自來和聲、DJ Mehdi、耍蛇人鍵盤與警哨、社會新聞、獄中空降冠軍、被 Time Warner 擋下的企劃、混音帶到 Dre、送給 The Game、監控技術與《Timeless》、火車車頂、洛迦諾走道起舞、身體與靈魂、國旗三色、Boogaloo、香頌式鋼琴、金色假髮、數位錄音機、〈Hasta Mañana〉、失真過載、邊錄邊寫、夜裡寫歌、朝九晚五、二十首不刪、犯罪題材、demo 變成專輯。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-020.json`；30 張 35 鍵（CJK 5 張另寫 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **35/35 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r10）WebSearch 合計約 63 次（研究層 rw-019 38、rw-020 17，主線 8）。
+## rw-021（30 張：Aesop Rock、Ahmad Jamal 2、山岡晃《沉默之丘》2／3／4、Al Green 6、Alain Bashung 2、Alanis Morissette、Alcest、Alexander Robotnick、Schlippenbach 2、Cortot、Ali Farka Touré & Ry Cooder、Alice Cooper 4、Almendra、Amebix、Amália Rodrigues 2、Anderson .Paak《Malibu》）— r11
+
+- 研究：3 支 Sonnet，WebSearch 11＋13＋12＝36 次；none 0。thin：Jamal 兩張 story／sound、SH3／SH4 story、Al Green 三張 story、《Let's Stay Together》sound、Alcest sound、Robotnick／Pakistani Pomade story、Cortot story／sound、Billion Dollar Babies／Amália 兩張 sound、Amebix story。AllMusic、Pitchfork、Rolling Stone、Soultracks、sputnik 多為 403／付費牆。
+- **主線補查**（WebSearch 0 次，維基 raw，facts 標【主線補查】）：Jamal《At the Pershing》（當晚全錄 43 首、他挑 8 首、第一張現場專輯、DownBeat「平滑輕盈有彈性的律動」）→ story ok；Alcest（Pitchfork 50 大 shoegaze 描述：透明木吉他、失真雷雲、輕柔和聲；Neige 獨奏全部樂器的最後一張）→ sound ok；Talking Timbuktu 葛萊美最佳世界音樂專輯確認。其餘 thin 卡 sound 都已有 3 條以上具體事實，照寫。
+- 事實裁定：SH2 不寫 McGlynn；SH4 不寫雅樂曲名；Al Green《Let's Stay Together》不寫「僵持八天」（與 Mitchell「一百多個小時」衝突）、《Is Love》不寫燙傷事件、不把 Al Jackson 過世寫成換聲音的原因（時序疑晚於發行）；Jamal 不寫 Miles Davis 說法與取樣名單；Aesop Rock 不寫「住了一年」；Robotnick 不寫「一萬張」「芝加哥 DJ」；Globe Unity 不寫 Mangelsdorff（1966 錄音無他）；Cortot 不寫「錯音多到數不完」「無人企及」與政治段；Malibu 只入圍最佳城市當代專輯（舊稿「年度專輯」錯），不寫 Dre「未來的聲音」與明信片封面；Almendra 封面非「被退回」、不寫 Vik 與三部曲；Fado português 不寫「十四行詩」、〈Gaivota〉是 O'Neill 為既有旋律填詞；Com que voz 不寫 Oulman「全部」作曲；Billion Dollar Babies 不寫行動錄音車；Amebix 不寫合成器與 Killing Joke／Venom。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 9 處，改動檔 `review-rw-021.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jamal《At the Pershing》 | 第二句補盤名《》；刪末句 Billboard 107 週 | QA 無《》；榜位雜項 |
+| Cortot 蕭邦前奏曲 | 「蕭邦 24 首前奏曲」→「蕭邦《24 首前奏曲》」 | QA 無《》 |
+| SH4 | 「比系列前作更重旋律」→「旋律被認為比前作更突出」 | 只有單一樂評此說 |
+| Robotnick | 〈Problèmes d'amour〉補「唱片之一」 | 義大利維基原述為之一 |
+| Globe Unity | 「常被視為……最早」→「被視為」 | 只有一名評論者 |
+| Pakistani Pomade | 「1973 年由 FMP 發行」→「1972 年底錄於不萊梅」、「早期錄音」→「三重奏的第一張錄音」；刪 Lovens 鈴鼓磨擦半句壓回 232 字 | 研究稿只確定 1972 年 11 月錄音，發行年有出入 |
+
+其餘逐張四問無改，研究稿逐條對過：穀倉與 Camu Tao、DownBeat 雞尾酒樂評、Linatti 解構標準曲、山岡晃「安靜的時刻」與五十種音效、SH3 首次大量人聲、SH4 五天困在公寓、鄉村老歌翻唱、鼓前奏取樣兩百次、Mitchell 要他別吼、Buried Grooves 死角說、Christgau 最接近 Stax、Mojo 迪斯可弦樂、Bashung 療養院與 Fauque、阿爾薩斯姑姑與 Landreth／Leadon、Glen Ballard demo 即成品與最年輕年度專輯得主、Neige 童年遠方國度、柏林報紙「Brötzmann 扮演撒旦」與 14 人編制、Parker 最愛三重奏、Cortot 四度錄音與 MusicWeb「最一貫」、Ocean Way 三天錄成、Warner 單曲條件與數百通點播電話、麥克風穿過房間與溫室、Halo of Flies 與 Desperado、西城故事與龐德、Clarín 1985 調查、Largactyl 與 Sepultura／Neurosis、1969 年 1 月兩晚與八位詩人、國家圖書館找詩、衝浪隱喻與 Al Green 等老靈魂。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-021.json`；30 張 30 鍵（desc2；無 desc4、非 CJK）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+
+## rw-022（30 張：Anderson .Paak《Ventura》、Andrew Hill 4、Andrew Lloyd Webber 3、Cluytens 2、Badalamenti《雙峰》2、Anita Baker 3、Ann Peebles 2、Doráti 2、Jobim & Bonfá《黑人奧菲斯》、Jobim 2、Aphex Twin 2、Aphrodite's Child《666》、Archie Shepp《Fire Music》、Aretha Franklin 4）— r11
+
+- 研究：3 支 Sonnet，WebSearch 10＋11＋11＝32 次；none 只有 Cluytens 佛瑞《安魂曲》story。thin：Hill 四張、Phantom、《浮士德》、Compositions、Giving You the Best、Straight From the Heart、Doráti 兩張、《Black Orpheus》sound、《與火同行》、Wave、Aretha 四張 story。AllMusic、Pitchfork、Guardian、Rolling Stone、Jazz Journal 403／429。
+- **主線補查**：不另查（sound 全數 ok 或 ≥3 條具體；story thin 的卡照薄寫，Cluytens《安魂曲》無故事段、以錄音與兩極評價寫成）。
+- 事實裁定：Ventura 不寫「一粗一精」原話與 Nate Dogg 片段；Black Fire 是「Blue Note 首張」、不寫 Hines／Hindemith；Time Lines 不寫錄音室、DownBeat、十音低音型；Phantom 不寫英國榜冠軍；JCS 英國榜位兩說不寫；Cluytens《安魂曲》好評（歷史標準）與批評（偏慢、合唱）並寫；《浮士德》不寫「演出次數最多」；《雙峰》不寫主題曲幾分鐘成形、低音 hook 功勞歸屬；Anita Baker 不寫銷量與「連續兩屆葛萊美」；Peebles 是電子 timbale、不寫 Lennon，RZA 取的是開頭一句；Doráti 不寫麥克風型號與 Reiner 比較（原文講《夜鶯之歌》）、海頓不寫 1974 套裝；Spirit in the Dark 的 Duane Allman 在〈Pullin'〉；Young, Gifted and Black 原創只有四首；Wave 不寫 CTI／A&M 再版說；666 不寫 σαλέπι 與參考電影。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 3 處，改動檔 `review-rw-022.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Andrew Hill《Black Fire》 | 鉤子「常被認為只有 Monk」→「被認為」；「常被視為現代爵士的經典」→「被視為」 | 各只有 uDiscover、AllMusic 一篇 |
+| Andrew Hill《Shades》 | 「常被形容為難以歸類」→「被形容為」 | 只有 AllMusic（Yanow） |
+
+其餘逐張四問無改，研究稿逐條對過：Dre 直播洩漏「Oxnard Ventura」、〈Cadaver〉送葬行進、Iverson 最 inside、癌症後回 Blue Note 與 11/8、劇中劇不協和與最暢銷卡司錄音、每隻貓一種曲風與賦格、找不到投資先出雙唱片與 Grease Band、1900 年全管弦版與兩極評價、Christoff「terrifying villain」與四大必備、Lynch 口述樹林即興 Rhodes、判決隔天發行、「又更投入了一點」、唯一 Billboard 200 冠軍、電子 timbale、RZA 取樣、Stravinsky「浪費地大」與三軌錄音、匈牙利流亡樂手與第一套全集、導演不想用〈Manhã de Carnaval〉、十首全是 Jobim 作品與 Ogerman 弦樂、Stone Flower「像水下錄的」、清醒夢與 Pitchfork 環境第二名、Caustic Window 集資與 138 件器材、Ferris 概念與 Irene Papas、Malcolm X 輓詩、〈Chain of Fools〉轉手與 Clapton、〈I Say a Little Prayer〉排練錄下、Dixie Flyers 與〈Pullin'〉、Nina Simone 翻唱與 1972 葛萊美。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-022.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；傳播延遲後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+- 本工作階段（r11）WebSearch 合計 68 次（研究層 rw-021 36、rw-022 32，主線 0）。
+
+## rw-023（30 張，經典度≥4：Art Blakey 6、Art Pepper 3、Rubinstein 3、Michelangeli 2、Toscanini 3、Ash Ra Tempel、ATΩMEGA、Augustus Pablo 3、Aunt Sally、Autopsy、B.B. King 4、Bad Brains、Bad Bunny）— r12
+
+- 研究：3 支 Sonnet，WebSearch 11＋15＋15＝41 次；無 none。thin：Blakey 多張 story、Rubinstein story、Michelangeli 馬祖卡 story／sound、Toscanini《英雄》1953 story／sound、《曼弗雷德》what／sound、Pablo 兩張 sound、B.B. King Regal／Lucille sound、Bad Brains sound。AllMusic、Gramophone、Stereophile、Qobuz、Progarchives 403。
+- **主線補查**（WebSearch 4 次＋curl 原頁，facts 標【主線補查】）：Bad Brains（fastnbulbous 長評：刻意混濁的錄音、H.R. 唱與尖叫切換、〈Jah Calling〉dub 低音、Mind Power 爵士融合出身）→ sound ok；Pablo《This Is》（reggae.be：Barrett 兄弟等節奏組、Far East sound；英維基樂手）→ sound ok；Toscanini《英雄》1953（MusicWeb 兩頁）→ 仍查無 1953 版專評，薄寫，只寫 Carnegie Hall 現場與 8H 乾聲、他一貫的快速度與力度對比；B.B. King Regal（Louder：假音與低吼切換，已在研究稿）。
+- 事實裁定：Rubinstein 夜曲錄音時 78 歲（1887 年 1 月生、1965 年 8 月錄），研究稿 79 歲有誤，刪年齡；1967 補錄屬版本雜項不寫；ATΩMEGA 年份三說（1995／96／97）只寫「九〇年代中期」，〈Bụi hồng〉不寫成原創；Pablo dub 盤不寫年份；Aunt Sally 不寫鋤田正義封面、Sounds Creation、阿木譲製作；B.B. King 不編 Lucille 彈法；Bad Brains 不寫兄弟關係（兩說）；Bad Bunny 不寫「A 面派對 B 面憂鬱」；Blakey《Ugetsu》不寫現場比錄音室旺。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 63 處，改動檔 `review-rw-023.json`）
+
+主要問題：**寫作層 22 張全文沒有《》盤名**（第二句都寫「這是……」「這張……」），QA 擋下；逐張把盤名放進第二句當主詞，英文盤名吃掉 15–40 字，19 張因此超過 240，逐張刪次要句壓回。之後 rw-024 寫作層派工詞加「全文一定要有《》盤名、連盤名 ≤240」。
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 22 張 | 第二句補《原文盤名》 | QA 無《》；卡池格式 |
+| Rubinstein《Nocturnes》 | 鉤子刪「79 歲」；刪「其中一首 1967 年補錄」 | 年齡算錯；版本雜項 |
+| Rubinstein《Polonaises》 | 「〈英雄〉在當年引起轟動」→「〈英雄〉的尾聲一路推進」；三版年份改「與 1930 年代那套」 | 轟動只出自搜尋摘要；壓字數 |
+| Toscanini《英雄》 | 鉤子「RCA 全集改用這份現場」→「Toscanini 留下三份《英雄》錄音，1953 年這份是在音樂廳裡的現場」 | 原鉤子只出自搜尋摘要；三版（1939／49／53）有維基 |
+| Blakey《Birdland Vol. 1》、B.B. King《Indianola》《Lucille》 | 刪「開場」 | 軌序 |
+| Blakey《Jazz Corner》 | 刪「錄音室專輯擱到 2020 年才發行」 | 發行史雜項、壓字數 |
+| Bad Brains | 鉤子改「原是學 Mahavishnu Orchestra 的爵士融合團，後來才轉向 hardcore 與 reggae」 | 鉤子加權 55.5 |
+| Bad Bunny | 刪製作人名單句 | 非聲音、壓字數 |
+| 其餘 | 壓字數刪次要子句（Pepper 原創曲、Rubinstein 偏好錄音室、Pablo Black Ark 經過等） | ≤240 |
+
+其餘逐張四問無改，研究稿逐條對過：Brown 與 Silver 同台、五週前錄好的新曲、三動機開場、錄音室像現場、童謠改調式、日本巡演後、當天早上才知道、出獄後冷而乾、拉丁與 R&B 之外選弦樂、第三套夜曲、不著痕跡的 rubato、三錄波蘭舞曲、蕭邦非最拿手、德布西從一開始、首演羅馬三部曲、刪 118 小節、不彈藍調、團名與母土、最好的起點、十四五歲的 Mundell、兒時朋友 Clive Chin、Sex Pistols 不該坐著看、意外的魔法、國家錄音登記、藝術上最好、致詞被噓、火場搶琴、Mahavishnu 出身、海邊播放清單。30 張前四字互異。
+
+### 上線（rw-023）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-023.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
+
+## rw-024（30 張，經典度≥4：Bad Bunny、Bad Religion 2、Baden Powell、Bark Psychosis、Barry Guy／LJCO、Bathory、Bauhaus、BBC Radiophonic Workshop、Beastie Boys 2、Bessie Smith、Big Black 2、Big Daddy Kane 2、Big L 2、Big Pun、Big Star 3、Bijelo Dugme 2、Bill Evans 6）— r12
+
+- 研究：3 支 Sonnet，WebSearch 8＋7＋10＝25 次；無 none。thin：Bad Bunny story、Bathory sound、Kane《Big Daddy Thing》story／sound、Big L 兩張 sound、Big Pun story、Bijelo Dugme 兩張 sound、Paris Concert sound。Pitchfork、AllMusic、Treble、Progarchives、Sputnik 403。
+- **主線補查**（WebSearch 3 次＋curl Albumism、hiphopgoldenage，facts 標【主線補查】）：《It's a Big Daddy Thing》（Albumism 30 週年：Kane 自製為主、Prince Paul／Easy Mo Bee／Teddy Riley、〈Smooth Operator〉取樣拼法、Albert King 取樣）→ story／sound ok；《Lifestylez》（Albumism：D.I.T.C. 製作、〈M.V.P.〉DeBarge 取樣、Harlem 街頭陰沉語調）→ sound ok；《The Big Picture》（錄音地點、製作與客串陣容）→ sound 仍 thin，薄寫。
+- 事實裁定：《Waltz for Debby》卡單 1964 是 Monica Zetterlund 合作盤年份，寫 1961 錄、1962 初發行；《Third/Sister Lovers》寫 1974 錄、1978 發行，不寫卡單 1987；Sister Lovers 名稱由來、Bitanga 改詞與封面被拒、Know What I Mean?「評論一致正面」不寫；Beastie Boys 808 只屬單曲不寫成整張、銷量與 Slayer 客串不寫；Baden Powell 不寫「五重奏」；Bark Psychosis 寫「post-rock 一詞在評論它時被用上、隨後流行」，不寫首創；BBC Radiophonic 製法寫成工作室慣用手法；Bessie Smith 不寫 Louis Armstrong 與封號；Bathory 不寫 clean vocals。
+- 本批寫作層派工詞加「全文一定要有《》原文盤名、連盤名 ≤240」（rw-023 教訓），兩支交件都已含盤名。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 4 處，改動檔 `review-rw-024.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bad Religion《No Control》 | 鉤子「每一軌」→「每個聲部」 | QA 雜項詞誤判；語意不變 |
+| Bad Bunny《X 100PRE》 | 刪「開場是」 | 軌序 |
+| Baden Powell《Tristeza on Guitar》 | 刪「十首裡六首自作」 | 軌數雜項 |
+| Big Black《Atomizer》 | 「開場曲」→「有一首」 | 軌序 |
+
+其餘逐張四問無改，研究稿逐條對過：trap 繞到 bachata、八天錄完、拆壓縮、標題憂傷彈得歡快、教堂 PA、圖形總譜由老師指揮、放慢加合唱、哥德刻板印象、軟木塞與收銀機、Zeppelin 鼓剪進饒舌、Mix Master Mike 入團、只有一架鋼琴、未錄先散、虛構的美國陰暗面、替 Biz 捉刀、快嘴與情聖、Harlem 139 街、a cappella 拼成、首張白金拉丁饒舌、仿 Lennon–McCartney、三人把吉他推前、只剩兩人、最後一張硬搖滾、國家英雄唱革命歌、LaFaro 十天後車禍、兩和弦〈Peace Piece〉、歌唱的聲音、Cannonball 想擺脫靈魂爵士、最後一組三重奏、輓歌與春天。30 張前四字互異。
+
+### 上線（rw-024）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-024.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 8 處。
+- 本工作階段（r12）WebSearch 合計約 73 次（研究層 rw-023 41、rw-024 25，主線 7）。

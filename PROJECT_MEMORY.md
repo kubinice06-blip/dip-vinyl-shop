@@ -7,6 +7,47 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{7,8}.json,kv-before-rw-01{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{7,8}*`、onboarding manifest 同步。
 - **驗證**：QA 0 問題（殘留為日文原題、盤名、金庸寫法誤報）；`kv-token-check` exit 0，KV 120 鍵 bulk put Success、回讀逐字一致、front-check 前台 60/60。WebSearch 約 105 次（研究 83、主線 22）。
 - **待店主處理**：鈴木良雄《Touch of Rain》seed 年份 1985，MusicBrainz 首發 1986-03-21（簡介寫 1986）；陳小雲《舞女》seed 年份 1984，中英文維基 1985（簡介寫 1985）。seed 未改。
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-019、rw-020 上線（60 張，r10）
+
+- **rw-019**（顧媚、高中正義 2、高橋幸宏 3、黃霑《黃飛鴻》原聲帶、齊秦 2、김수철 2、산울림 3 집等中日韓台 30 張）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 6 處；主線補查黃小楨（迷誠品專文）、黃鶯鶯、黃乙玲、《불림소리》；黃乙玲、黃鶯鶯、《불림소리》聲音薄寫。黃霑獎項更正為第 28 屆金馬最佳電影音樂。
+- **rw-020**（신해경、윤상、이소라、이승환、한영애、113、2Pac 4、50 Cent 2、A Guy Called Gerald、A.R. Rahman 4、ABBA 6、Aerosmith 3、Aesop Rock 4）：上線 30（回讀 35/35、前台 30/30，CURATED 0），審稿改 7 處；主線補查《Lagaan》、《Black Secret Technology》；한영애、이승환聲音薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{19,20}.json,kv-before-rw-0{19,20}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{19,20}*`、onboarding manifest 同步 42 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0，wrangler@4 bulk put Success、回讀逐字一致、前台 60/60。WebSearch 約 63 次。
+
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-021、rw-022 上線（60 張，r11）
+
+- **rw-021**（Aesop Rock、Ahmad Jamal 2、山岡晃《沉默之丘》3、Al Green 6、Bashung 2、Alanis、Alcest、Robotnick、Schlippenbach 2、Cortot、Talking Timbuktu、Alice Cooper 4、Almendra、Amebix、Amália 2、Malibu）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 處；主線補查 Jamal《At the Pershing》、Alcest、Talking Timbuktu 葛萊美（維基 raw）。舊稿錯誤更正：Malibu 只入圍最佳城市當代專輯、Globe Unity 無 Mangelsdorff、Almendra 封面非被退回。無留置。
+- **rw-022**（Ventura、Andrew Hill 4、Lloyd Webber 3、Cluytens 2、《雙峰》2、Anita Baker 3、Ann Peebles 2、Doráti 2、黑人奧菲斯、Jobim 2、Aphex Twin 2、666、Fire Music、Aretha 4）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處。Cluytens《安魂曲》無故事段薄寫。舊稿錯誤更正：Duane Allman 在〈Pullin'〉、Young, Gifted and Black 原創只有四首。無留置。
+- WebSearch 本工作階段 68 次（研究 68、主線 0）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-02{1,2}.json,kv-before-rw-02{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-02{1,2}*`、onboarding manifest 同步 22 處（各 11）。
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-029～036 上線 400 張（p5）
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Objekt … The John Carter Octet，經典度≥4）。寫作 16 支 Opus（每批 2 組 × 25，同時最多兩批在飛），主線逐張審稿改 65 處（pl-029 2、030 2、031 11、032 29、033 9、034 6、035 2、036 4；031／032 大半是第二句沒寫盤名，pl-034 起派工詞加「第二句一定要出現盤名《》」後歸零）。寫作層 flag 處理：OMD 兩組重複卡銷量矛盾、Prokofiev「世上唯一」、Comsat Angels「影響 U2」、Thad Jones 葛萊美年份等一律收窄不加料。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-029～036.json,kv-before-pl-029～036.json}`、`desc-tools/batches/{cards,output}/pl-0(29|3[0-6])-*.json`、onboarding manifest description.text 同步 202 處。
+- **驗證**：`kv-token-check` exit 0；KV 寫 400 鍵（desc2，無 desc4／CJK 卡），回讀 400/400 一致；front-check 前台 400/400 新稿、CURATED 0；`before` 時 0 張被別線改過。
+- **建議**：Snapline《Party Is Over, Pornostar》舊稿只有版本／曲長／標籤，日後改判 rewrite 走研究。OMD／Orchestral Manoeuvres in the Dark 兩組重複卡留本機判斷。
+
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-023、rw-024 上線（60 張，r12）
+
+- **rw-023**（Art Blakey 6、Art Pepper 3、Rubinstein 3、Michelangeli 2、Toscanini 3、Augustus Pablo 3、B.B. King 4、Ash Ra Tempel、ATΩMEGA、Aunt Sally、Autopsy、Bad Brains、Bad Bunny）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 63 處——寫作層 22 張全文漏《》盤名，主線逐張補進第二句再壓回 240；Rubinstein 夜曲年齡算錯刪除、Toscanini《英雄》鉤子改用可證事實。主線補查 Bad Brains、This Is Augustus Pablo、英雄 1953（仍薄寫）。
+- **rw-024**（Bad Religion 2、Beastie Boys 2、Big Black 2、Big Daddy Kane 2、Big L 2、Big Star 3、Bijelo Dugme 2、Bill Evans 6 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處；主線補查 It's a Big Daddy Thing、Lifestylez、The Big Picture。寫作層派工詞加「全文必有《》盤名、連盤名 ≤240」，非 CJK 批次之後照加。
+- **待查**：卡單 year：Bill Evans《Waltz for Debby》1964 實為 1962 初發行（1964 是 Monica Zetterlund 合作盤）；Big Star《Third/Sister Lovers》1987 為再發年（1974 錄、1978 發行）；ATΩMEGA《Đất mẹ》1995 三說（1996／1997）。簡介已照正確年份或避開年份。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-02{3,4}.json,kv-before-rw-02{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-02{3,4}*`、onboarding manifest 26 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0；KV 60 鍵 bulk put Success、回讀逐字一致、前台 60/60。WebSearch 約 73 次。
+
+
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-045～052 上線 400 張（p7）
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Acetone … Evan Parker & Barry Guy，「其餘」層）。寫作 16 支 Opus（每批 2 × 25，同時最多兩批在飛），主線逐張審稿改 61 處（045 8、046 5、047 4、048 4、049 13、050 8、051 8、052 11），細目在 `rulings.md`。主要判準：鉤子用榜位／銷量／規格（十吋併十二吋）就換成舊稿已有的聲音或地位句；與鉤子重複的正文刪；榜位、認證、再版、版本附件、總長、致謝名單、他張成績刪；舊稿可疑處只刪不補（Al Green「Hodges 四兄弟」刪「四」）。刪雜項後低於 150 的 Dillard 119 照收不湊字。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-045～052.json,kv-before-pl-045～052.json}`、`desc-tools/batches/{cards,output}/pl-04[5-9]-*.json`、`pl-05[0-2]-*.json`、onboarding manifest description.text 同步 258 處。
+- **驗證**：每批 QA 無未處理硬傷（剩下的是中文數字轉寫、「編號」誤報、Dillard 字數）；KV bulk put 400 鍵 Success，逐字回讀 400/400（多批首次 0～5/50，等候後一致），前台 400/400，CURATED 0。下一個從 **pl-053** 接。
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修 desc-polish pl-037～044 上線（400 張，工作階段 p6）
+
+- **範圍**：經典度≥4 層尾段（The June Brides … Young Jeezy）、CJK 層（Youth Lagoon … 林強）與「其餘」層開頭（桑原あい … Abdullah Ibrahim Trio），8 批 × 50 張，全部改稿上線，unchanged 0。
+- **審稿**：主線逐張審，共改 44 處（037:6、038:5、039:3、040:2、041:7、042:6、043:6、044:9）。主要是殘留曲長／盤號／復刻版本、鉤子與正文重複、殘句、假名與中文間多餘空格。
+- **新裁定**（寫進 `rulings.md` pl-041）：舊稿只有單一來源的評價（某報紙、某網站、某樂評），寫作層只能刪或保留「有樂評稱」程度，**不得升格成「常被視為」**；pl-044 起派工詞已加這句。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-03{7,8,9}.json,review-pl-04{0..4}.json,kv-before-pl-0{37..44}.json}`、`desc-tools/batches/{cards,output}/pl-0{37..44}*`、onboarding manifest 同步。
+- **驗證**：每批 QA 硬傷僅剩誤報（器材「N 軌」、日文漢字、舊稿年份轉寫）；KV bulk put Success、回讀逐字一致（CJK 批含 desc4，pl-042 57 鍵、pl-043 100 鍵、pl-044 88 鍵）；前台 400/400，CURATED 0。pl-042 Ακρίτας 一度以 241 字寫入，當場壓到 239 重寫。
 
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-003、rw-004 上線（60 張，s2）
 
@@ -50,7 +91,7 @@
 
 - **背景**：desc-rewrite 線（`batch-progress/desc-rewrite-20261201/`）工作階段 r6 領 rw-011、rw-012（中日韓台：山口百恵、日本爵士、張國榮、張惠妹、林強原聲 4、松任谷由実 4、梁靜茹、桑布伊等）。
 - **做了什麼**：每批研究 3 支 Sonnet → 主線補查 thin／none → 寫作 2 支 Opus（鉤子開頭、聲音段）→ 機器 QA → 主線逐張審稿 → KV。**rw-011**：主線補查張亞東、廿四味、康士坦的變化球、左小祖咒（推翻研究層「陳珊妮合唱查不到」）；崔萍、張露、指南針、《為妳鍾情》聲音查不到薄寫；審稿改 8 處。**rw-012**：主線補查梅艷芳（條目名《梅艷芳》又名《似水流年》）、梁靜茹 2、桑布伊、林強《地球最後的夜晚》、ユーミン 3；審稿改 5 處。裁定與審稿表在 `rulings.md`。
-- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{1,2}.json,kv-before-rw-01{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{1,2}*`、onboarding manifest 同步。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{1,2}.json,kv-before-rw-01{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{1,2}*`、onboarding manifest 同步 22 處（各 11）。
 - **驗證**：`kv-token-check` exit 0；兩批各 60 鍵（desc2＋desc4）`wrangler@4 kv bulk put --remote` Success，回讀逐字一致、front-check 前台 30/30 新稿、CURATED 0。WebSearch 本工作階段約 98 次。
 
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線（desc-polish）s3：pl-013～020 上線 400 張
