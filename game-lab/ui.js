@@ -6670,6 +6670,22 @@
   }
   // 規則卡：直接打開（聲望、耐聽、上場那幾段照新規則）
   function tryRules() { closeModal(); openRules(); }
+  // 店主 12-01「未來有些天賦能多拿牌…六張就擠一點、四張就鬆一點」：這一趟手牌 6→7→5 張（run.handPlus；包包不夠就從各派送的牌補），直接開打看排法
+  function tryHands() {
+    if (!tryNight('hands')) return;
+    tryOnNight(function go1() {
+      var r = save.run; if (!r || UI.screen !== 'night') return;
+      if (E.classAt(r.pos) === 'boss') { W.__lab.jump(r.pos + 1); tryOnNight(go1); return; }
+      if (E.luRound && E.luRound(r) && E.lineupOn && E.lineupOn(r)) { toast(TK('handsLu')); return; }
+      var cur = r.handPlus | 0, next = cur === 0 ? 1 : cur === 1 ? 2 : 0;
+      if (next) r.handPlus = next; else delete r.handPlus;
+      var want = 5 + next, pool = [];
+      Object.keys(C.gifts || {}).forEach(function (t) { (C.gifts[t] || []).forEach(function (id) { if (r.bag.indexOf(id) < 0 && pool.indexOf(id) < 0) pool.push(id); }); });
+      while (r.bag.length < want && pool.length) r.bag.push(pool.shift());
+      r.duel = null; r.duelEnemy = null; persist();
+      toast(TK('handsGo').replace('{n}', String(want))); nextGuest();
+    });
+  }
   // ③ 叫一位想切磋的熟客進店（__lab.crowd.enc：他照路人一樣推門進來逛，點他聊天才有切磋）。第一次玩那一趟第 1 位店裡還沒開人流、這一位是傳說藏家（不切磋）＝先跳到下一位
   function trySpar() {
     var r = save.run;
@@ -6707,6 +6723,7 @@
     var btn = function (k) { return '<button type="button" class="lb-btn two wide" data-t="' + k + '">' + esc(TK(k)) + '<span class="sub">' + esc(TK(k + 'Sub')) + '</span></button>'; };
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
       '<div class="bg" hidden aria-live="polite"></div>' +
+      '<p class="sec">' + esc(TK('sec0')) + '</p>' + ['hands'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec1')) + '</p>' + ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(btn).join('') +
       '<p class="nt">' + esc(TK('note')) + '</p>');
@@ -6722,6 +6739,7 @@
       if (t === 'skip') tryFresh(); else if (t === 'dig') tryDig(); else if (t === 'spar') trySparGo();
       else if (t === 'bgm') tryBgm(); else if (t === 'duel') tryDuel(); else if (t === 'hint') tryHint();
       else if (t === 'wear') tryWear(); else if (t === 'drink') tryDrink(); else if (t === 'hp') tryHp(); else if (t === 'back') tryBack(); else if (t === 'rules') tryRules();
+      else if (t === 'hands') tryHands();
     });
     if (!(lines && lines.length)) UI.tryIv = setInterval(tryBgmShow, 1000);
   }
@@ -6747,6 +6765,7 @@
     else if (act === 'drink') tryDrink();
     else if (act === 'hp') tryHp();
     else if (act === 'back') tryBack();
+    else if (act === 'hands') tryHands();
   }
 
   // ======================================================================= boot

@@ -1242,7 +1242,9 @@
       if (k > 0) E.pile.unshift(E.pile.splice(k, 1)[0]);
       E.sig = sg || null;
     }
-    for (let i = 0; i < CFG.handSize; i++) P.hand.push(pull(st).card);
+    const HSz = Number.isInteger(opts.handSize) && opts.handSize >= 1 && opts.handSize <= 9 && opts.handSize !== CFG.handSize ? opts.handSize : 0;
+    if (HSz) P.hs = HSz;                                          // v6：這場手牌上限（天賦多拿牌；沒給＝CFG.handSize，不多鍵）
+    for (let i = 0; i < (P.hs || CFG.handSize); i++) P.hand.push(pull(st).card);
     const events = [];
     beginHand(st, events);
     return { duel: st, events };
@@ -1567,7 +1569,7 @@
       hint: pl ? hintView(pl.hint) : null,
       eHandN: E.hand.length, pile: E.pile.length, pileMax: E.deckSize,
       eDeckIds: E.deckIds.slice(), eThrownIds: E.thrown.map(c => c.id),
-      hand: P.hand.slice(), pCards: P.hand.filter(Boolean).length + (P.draw || []).length + (P.disc || []).length, ace: aceLive, aceCard: P.ace, aceAxis: aceAxis(P.ace), aceUsed: P.aceUsed,
+      hand: P.hand.slice(), pCards: P.hand.filter(Boolean).length + (P.draw || []).length + (P.disc || []).length, pHand: P.hs || CFG.handSize, ace: aceLive, aceCard: P.ace, aceAxis: aceAxis(P.ace), aceUsed: P.aceUsed,
       last: st.last, relics: P.relics.map(r => Object.assign({}, r)), dustUsed: P.dustUsed,
       pAtk: P.atk | 0, pDef: P.def | 0, eAtk: E.atk | 0, eDef: E.def | 0,
       eDeck: (E.deckPub || []).map(x => Object.assign({}, x, { plus: x.plus ? Object.assign({}, x.plus) : null })),
@@ -2623,6 +2625,8 @@
     const lu = !prologue && lineupOn(run) && luRound(run), wr = !prologue && wearOn(run);
     if (wr && o.wear) opts.wear = true;
     if (lu) opts.lineup = true;
+    // v6（店主 12-01「未來有些天賦或特殊能力能讓玩家多拿牌」）：run.handPlus＝這一趟手牌多幾張（0–3；現在只有試玩面板會給，之後天賦／特殊能力接這裡）
+    if (!prologue && Number.isInteger(run.handPlus) && run.handPlus > 0) opts.handSize = CFG.handSize + Math.min(3, run.handPlus);
     const po = apex || fac || enc || wr ? Object.assign(apex ? { apex: true } : {}, fac ? { fac: true } : {}, enc ? { encore: true } : {}, wr ? { wear: true } : {}) : undefined;
     let src = Number.isInteger(o.hp) && o.hp > 0 ? Object.assign({}, run, { hp: o.hp, maxHp: o.hp }) : run;
     if (lu) src = Object.assign({}, src, { bag: lineupOf(run, content) });

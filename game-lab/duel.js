@@ -97,6 +97,7 @@
   const OPEN_MIN = 0.22;   // 打開一張時寬度不夠：其他疊著的牌露出來的那一條先收窄（3 成 → 最窄 22%），還不夠才把所有封面一起縮小（sizeBoard）
   const OPEN_GAP = 4;      // 打開那張跟右邊那疊之間留的縫
   const ACE_GAP = 12;      // v6（店主 11-30「王牌移到右側獨立位子，其他牌平均放在剩下的空位」）：王牌一格固定在手牌區最右、跟左邊那組隔開這麼寬
+  const MIN_STRIP = 24;     // v6 多拿牌：疊著每張至少露出這麼寬（點得到）；放不下才縮封面
   const LIFT = 6, POP_GAP = 4;   // 打開那張浮起 6 px；屬性鈕在它上面 4 px（屬性鈕往上蓋「你」那一列，不能再高：390／375 會蓋到相剋圖例的「硬」）
   const RUSH_MS = 350;     // 丟出後 350 ms 內的點擊不算「加速這一手」
   const DBL_MS = 320, DBL_PX = 24;   // 點一張打開後，同一個位置 320 ms 內的第二下＝雙擊的第二下：不算「再點打開那張＝收回」（不會一開就關）
@@ -1007,14 +1008,18 @@
     const aceSlotOn = () => !!(S.v && S.v.aceCard);
     function slotGeom(n, W, H, openIdx, hasAce) {
       const L = S.lay || {}, m = hasAce ? n - 1 : n;
+      // 滿手＝min(這場手牌上限 pHand, 這場你總共有幾張 pCards)：開局包包只有 4 張＝4 張就排滿到王牌格左邊、不留一格空白（店主 12-01「把空白塞滿」）；
+      //   天賦多拿牌（pHand 6、7）＝封面一樣大、間距擠一點，擠到每張露出不到 MIN_STRIP 才縮封面（店主 12-01「拿六張就再擠一點 四張就鬆一點」）
+      const base = (E.CFG && E.CFG.handSize) || 5, cap = S.v && Number.isInteger(S.v.pHand) && S.v.pHand > 0 ? S.v.pHand : base;
+      const tot = S.v && Number.isInteger(S.v.pCards) && S.v.pCards > 0 ? S.v.pCards : cap;
+      const HS = Math.max(m, Math.min(cap, tot));
       let F = L.F || 80;
-      F = Math.max(30, Math.min(F, Math.floor((W - 8 - ACE_GAP) / (2 + STACK_DX * Math.max(0, m - 1)))));
+      F = Math.min(F, Math.floor((W - 8 - ACE_GAP) / (2 + STACK_DX * Math.max(0, Math.min(m, base) - 1))));
+      if (HS > 1) F = Math.min(F, Math.floor((W - ACE_GAP - MIN_STRIP * (HS - 1)) / 2));
+      F = Math.max(30, F);
       const y0 = Math.max(Math.min(LIFT + 3, H - F), Math.round((H - F) / 2 + 1));
       const R = W - F - ACE_GAP;                              // 左邊那組可以用的寬（王牌格左緣再往左 ACE_GAP）
-      // 間距照滿手算、不照現在幾張：丟出一張＝右邊那幾張往左補位，抽新牌＝接在最右；不會每手整排重新攤開又收回（e2e-encore 375 抓到）。
-      //   滿手＝min(手牌上限 handSize, 這場你總共有幾張 pCards)：開局包包只有 4 張＝4 張就排滿到王牌格左邊、不留一格空白（店主 12-01「把空白塞滿」）
-      const HSmax = (E.CFG && E.CFG.handSize) || 5, tot = S.v && Number.isInteger(S.v.pCards) && S.v.pCards > 0 ? S.v.pCards : HSmax;
-      const HS = Math.max(m, Math.min(HSmax, tot));
+      // 間距照滿手（HS）算、不照現在幾張：丟出一張＝右邊那幾張往左補位，抽新牌＝接在最右；不會每手整排重新攤開又收回（e2e-encore 375 抓到）
       const dx = HS > 1 ? Math.min(F + 8, (R - F) / (HS - 1)) : 0;
       const x0 = HS > 1 && dx >= F + 8 ? Math.round((R - F - dx * (HS - 1)) / 2) : 0;   // 滿手也排得開（不會發生在 5 張）：那組在左邊置中
       const pos = [];
