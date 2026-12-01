@@ -75,8 +75,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-028 | 經典度≥4（Cerrone … Chick Corea） | 30 | | |
 | rw-029 | 經典度≥4（Chris McGregor's Brotherhood of Breath … Creedence Clearwater Revival） | 30 | | |
 | rw-030 | 經典度≥4（Creedence Clearwater Revival … David Bowie） | 30 | | |
-| rw-031 | 經典度≥4（David Bowie … Dick Lee） | 30 | | |
-| rw-032 | 經典度≥4（Dinosaur Jr. … Dusko Goykovich） | 30 | | |
+| rw-031 | 經典度≥4（David Bowie … Dick Lee） | 30 | r16 | ✅ 上線 30（前台 30；無留置；主線補查 Dick Lee；Murray Octet 2、Deicide、Innovator、Go 故事薄寫；CURATED 0） |
+| rw-032 | 經典度≥4（Dinosaur Jr. … Dusko Goykovich） | 30 | r16 | ✅ 上線 30（前台 30；無留置；主線補查 Ellington & Coltrane、Belgrade Blues、Jolene、Kakusei；Kakusei 無故事段、Belgrade Blues、Jolene 薄寫；CURATED 0） |
 | rw-033 | 經典度≥4（Duster … Eminem） | 30 | r17 | ✅ 上線 30（前台 30；無留置；主線補查 Emerson 巴爾托克、Falso Brilhante；Emerson 巴爾托克、Ella in Berlin 聲音薄寫、Wolf: Lieder 身分釘不到寫成泛稱；CURATED 0） |
 | rw-034 | 經典度≥4（Enrico Caruso … Fela Kuti） | 30 | r17 | ✅ 上線 30（前台 30；無留置；主線補查 Failure、Exodus、At Last!、Zombie、Cutterpillow；Chicago Solo、Our Latin Thing 聲音薄寫；Caruso 兩張廠牌釘不到泛稱全集；CURATED 0） |
 | rw-035 | 經典度≥4（Fela Kuti … Fritz Reiner） | 30 | r18 | ✅ 上線 30（前台 30；無留置；主線補查 Un homme et une femme、Getting Ready、Beasts；Beasts、I.T.T.、Freddy King Sings 聲音薄寫；CURATED 0） |
