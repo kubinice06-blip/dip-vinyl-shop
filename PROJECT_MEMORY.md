@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-035、rw-036 上線（60 張，r18）
+
+- **rw-035**（Fela Kuti 5、Fingers Inc.、Fito Páez、Fleet Foxes 2、Francis Lai、Battiato 2、Frank Ocean、Françoise Hardy、Freddie Hubbard 6、Freddie King 3、Fritz Busch、Fritz Reiner 6）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 13 處；Beasts、I.T.T.、Freddy King Sings 聲音薄寫；Lai 原聲台灣片名用《男歡女愛》。
+- **rw-036**（Reiner、Wunderlich 2、Front 242、Fugazi 3、Funkadelic 6、Ganelin Trio 2、Garth Brooks 3、Gas 2、Gavin Bryars、Genesis 8、Gentle Giant 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處；Wunderlich《詩人之戀》聲音薄寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-03{5,6}.json,kv-before-rw-03{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-03{5,6}*`、onboarding manifest 同步 23 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0、KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 57 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-033、rw-034 上線（60 張，r17）
 
 - **rw-033**（Duster、E SENS、Earth, Wind & Fire 5、Elastica、Elbow 2、Elis Regina、Schwarzkopf 3、Ella Fitzgerald 6、Elvis Costello 3、Emerson SQ 2、ELP 3、Eminem 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；Emerson 巴爾托克、Ella in Berlin 聲音薄寫，Schwarzkopf《Wolf: Lieder》1967 身分釘不到、寫成她與 Moore 的 Wolf 錄音泛稱。
