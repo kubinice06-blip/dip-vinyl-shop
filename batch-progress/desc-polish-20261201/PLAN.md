@@ -1,5 +1,12 @@
 # 一般卡簡介輕修（desc-polish-20261201，批名 pl-NNN）
 
+> ## ✅ 全線收尾（2026-12-01，p10 寫）
+> - **71 批全部上線：3530／3530 張**（retriage polish 級全數），s1～s3、p4～p10 共十個工作階段。
+> - **KV**：每批只寫有改動的卡，desc2 一律寫、原有 desc4 或 CJK 卡同步 desc4；每批逐字回讀一致、`front-check` 前台全數吻合。
+> - **主線審稿共改 426 處**（各批明細見下方分批表與 `rulings.md`）；高峰在 pl-032（補盤名 29 處）→ pl-034 起派工詞加「第二句必有《》」後歸零。
+> - **CURATED 覆蓋 0**：沒有任何一張被前台 CURATED_DESCS 蓋住。
+> - **待店主處理**：無。留給本機判斷（不動 seed）：疑似重複卡 Anna Thorvaldsdottir／Anna Þorvaldsdóttir《Aerial》（pl-005）、OMD／Orchestral Manoeuvres in the Dark《Architecture & Morality》《Dazzle Ships》（pl-029）；Snapline《Party Is Over, Pornostar》（pl-034）建議改判 rewrite 走研究重寫。
+
 11-18 重判（`batch-progress/desc-retriage-20261118/`）把 rewrite 級 13711 張分成 severe 51／rewrite 9874／**polish 3530**／keep 256。
 polish＝這是什麼、故事或概念、聲音**都有**，只有形式問題（做作修辭、設問加「不只…而是…」、超過 240 字、可刪雜項如發行日到日／錄音室名／銷量榜位、第二句沒講是什麼唱片、主體偏到廠牌）。
 本線**不上網、不做研究**，只刪改現行句子。規則以 `desc-tools/prompts/general-desc-base.md` 為準（開頭鉤子、以專輯為主）；語氣與審稿四問照 `apex-desc-base.md`；鉤子形式照 `hook-base.md`「對每張」第 2 點。
@@ -40,6 +47,8 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 > **p5（2026-12-01）**：pl-029～036 上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），審稿改 65 處（多數是補盤名）。pl-034 起派工詞加「第二句一定要出現盤名《》」。
 > **p6（2026-12-01）**：pl-037～044 上線 400 張（前台 400/400、CURATED 0），審稿共改 44 處；新裁定：單一來源評價不得升格成「常被視為」。
 > **p7（2026-12-01）**：pl-045～052 上線 400 張（前台 400/400、CURATED 0）。下一個從 **pl-053** 接。
+> **p8（2026-12-01）**：pl-053～060 上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），審稿共改 75 處。
+> **p9（2026-12-01）**：pl-061～068 上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），審稿改 26 處。
 > **p10（2026-12-01）**：pl-069～071 上線 130 張（KV 130 鍵、回讀 130/130、前台 130/130、CURATED 0），審稿改 19 處。
 
 ## 待店主處理
@@ -102,22 +111,22 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-050 | 其餘（Claire Chase … Deepchord） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
 | pl-051 | 其餘（Deftones … Early Day Miners） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
 | pl-052 | 其餘（Earth … Evan Parker & Barry Guy） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 11 處；CURATED 0） |
-| pl-053 | 其餘（Evan Parker & Paul Lytton … Giora Feidman） | 50 | | 待做 |
-| pl-054 | 其餘（girl in red … Ho99o9） | 50 | | 待做 |
-| pl-055 | 其餘（Hoàng Oanh … Jacky Terrasson） | 50 | | 待做 |
-| pl-056 | 其餘（Jacky Terrasson … John Coltrane） | 50 | | 待做 |
-| pl-057 | 其餘（John Coltrane … Kenny Drew） | 50 | | 待做 |
-| pl-058 | 其餘（Kenny Drew Trio … Lau Nau） | 50 | | 待做 |
-| pl-059 | 其餘（Laura Branigan … Mahalia Jackson） | 50 | | 待做 |
-| pl-060 | 其餘（Main … moby） | 50 | | 待做 |
-| pl-061 | 其餘（Moby … Norah Jones） | 50 | | 待做 |
-| pl-062 | 其餘（Norah Jones … Ornette Coleman） | 50 | | 待做 |
-| pl-063 | 其餘（Orphy Robinson … Red Hot Chili Peppers） | 50 | | 待做 |
-| pl-064 | 其餘（Renee Rosnes and the Danish Radio Big Band … Sam Cooke） | 50 | | 待做 |
-| pl-065 | 其餘（Sam Jones … Simple Minds） | 50 | | 待做 |
-| pl-066 | 其餘（Sinepearl … Steve Beresford / Han Bennink） | 50 | | 待做 |
-| pl-067 | 其餘（Steve Roach … The Gerogerigegege） | 50 | | 待做 |
-| pl-068 | 其餘（The Glitch Mob … The Winans） | 50 | | 待做 |
+| pl-053 | 其餘（Evan Parker & Paul Lytton … Giora Feidman） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 6 處；CURATED 0） |
+| pl-054 | 其餘（girl in red … Ho99o9） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-055 | 其餘（Hoàng Oanh … Jacky Terrasson） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-056 | 其餘（Jacky Terrasson … John Coltrane） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 17 處；CURATED 0） |
+| pl-057 | 其餘（John Coltrane … Kenny Drew） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-058 | 其餘（Kenny Drew Trio … Lau Nau） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 14 處；CURATED 0） |
+| pl-059 | 其餘（Laura Branigan … Mahalia Jackson） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 9 處；CURATED 0） |
+| pl-060 | 其餘（Main … moby） | 50 | p8 | ✅ 上線 50（前台 50；審稿改 11 處；CURATED 0） |
+| pl-061 | 其餘（Moby … Norah Jones） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-062 | 其餘（Norah Jones … Ornette Coleman） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 1 處；CURATED 0） |
+| pl-063 | 其餘（Orphy Robinson … Red Hot Chili Peppers） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-064 | 其餘（Renee Rosnes and the Danish Radio Big Band … Sam Cooke） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-065 | 其餘（Sam Jones … Simple Minds） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-066 | 其餘（Sinepearl … Steve Beresford / Han Bennink） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-067 | 其餘（Steve Roach … The Gerogerigegege） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-068 | 其餘（The Glitch Mob … The Winans） | 50 | p9 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
 | pl-069 | 其餘（The xx … Tribes of Neurot） | 50 | p10 | ✅ 上線 50（前台 50；審稿改 9 處；CURATED 0） |
 | pl-070 | 其餘（Trio Focan feat. Mika Mylläri & Mikko Helevä … William Bell） | 50 | p10 | ✅ 上線 50（前台 50；審稿改 7 處；CURATED 0） |
 | pl-071 | 其餘（William Parker … Эдуард Артемьев） | 30 | p10 | ✅ 上線 30（前台 30；審稿改 3 處；CURATED 0） |
