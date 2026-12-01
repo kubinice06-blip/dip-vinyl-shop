@@ -349,3 +349,28 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-014.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀前幾次 0/60（傳播延遲約 5 分鐘），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 25 處。
 - 本工作階段（r7）WebSearch 合計約 104 次（研究層 rw-013 39、rw-014 45，主線 20）。
+
+## rw-025（30 張，經典度≥4：Bill Withers 3、Billie Eilish 2、Billy Joel 4、Bix Beiderbecke、Black Moon、Black Sabbath 4、Black Uhuru 2、Blind Willie McTell 2、Blue Cheer、Boards of Canada 2、Bob Dylan 5、Bob Marley & The Wailers 3）— r13（claude/desc-rewrite-r13）
+
+- 研究：3 支 Sonnet，WebSearch 7＋8＋3＝18 次；none 0。AllMusic、Pitchfork、Sputnikmusic、Rolling Stone、Phoenix New Times 403／付費牆。
+- **主線補查**（英文維基 raw，WebSearch 0 次，facts 標【主線補查】）：Black Uhuru《Red》（Channel One＋Compass Point、Sly & Robbie 二度製作、Rolling Stone Album Guide「領唱式」唱法、NME 1981 第 3）→ story ok；Billy Joel《Piano Man》（personnel：手風琴、班究琴、踏板鋼棒、小提琴）→ sound ok；McTell 兩張（Ertegun 街頭找人、十二弦音量適合街頭、Piedmont 切分指彈、平順男高音、滑棒）→ sound ok；《Legend》（Dave Robinson 排曲目、刻意吸引白人聽眾、批評去政治化）→ story ok。
+- 事實裁定：Withers 首作時寫「在飛機工廠做機械組裝」，不寫「組裝廁所」（研究稿無）；《Still Bill》寫與樂團成員共同製作；《The Stranger》《52nd Street》葛萊美照實（年度唱片／年度歌曲、年度專輯），不寫被《Thriller》超越；《Nylon Curtain》不寫全程數位錄音；《52nd Street》不寫 Hubbard 借小號拍封面；Sabbath《Vol. 4》不寫製作費與古柯鹼帳單數字、改名歸唱片公司；《Sabbath Bloody Sabbath》不寫 Ozzy 房間失火；Blue Cheer 不寫分貝數與 Fillmore East；McTell《Definitive》收 1929–1933（舊稿 1935 錯）、《Atlanta Twelve String》不寫 1940 Lomax 錄音；BoC《Geogaddi》不寫 666MB／靜音軌、《Tomorrow's Harvest》不寫各國埋黑膠；Dylan《Freewheelin'》不寫抽三換四、《Desire》不寫監獄探視；《Natty Dread》不寫黑人榜第 44、流動廚房；《Legend》不寫 Blackwell 選曲。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 48 處，改動檔 `review-rw-025.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 14 張（Withers 3、Eilish 2、Joel 3、Bix、Black Moon、Sabbath 2、McTell 2） | 第二句補《盤名》，並為壓回 240 字刪次要子句（廠牌名、重複的「與哥哥合寫」、編制贅詞等） | QA「無《》」；英文長盤名吃字數 |
+| Bill Withers《Just as I Am》 | 鉤子「替飛機組裝廁所」→「在飛機工廠做機械組裝」；刪「錄音因經費拆成三場」 | 研究稿只有機械組裝 |
+| Bix Beiderbecke《Singin' the Blues》 | 鉤子「Armstrong 吹得撕裂全場的年代，Bix 把短號吹得像在說話」→「同代人 Louis Armstrong 炫技，Bix Beiderbecke 的短號卻溫潤平穩」 | 原鉤子是比喻；改用 Layman 原述對照 |
+| Sabbath《Heaven and Hell》 | 「讓他改變了寫歌方式」→「選擇多得多」 | 貼近 Iommi 原話 |
+| 《Legend》 | 鉤子「選曲的人刻意避開激進的一面，好讓白人聽眾買單」→「排定曲目的 Dave Robinson 說，這份曲目刻意設計來吸引白人聽眾」 | 原句把樂評批評與 Robinson 自述混成一句 |
+| 《The Definitive Blind Willie McTell》 | 刪末句 Dylan 寫〈Blind Willie McTell〉 | 壓字數；後續與這張無關 |
+| 《Nylon Curtain》 | 合成器句移到越戰句之後、刪「花更長時間打磨聲音」 | 壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：巡演樂團自製、轉 Columbia 拉丁迪斯可、小臥室兄妹、不發先行單曲、回絕 George Martin、52 街爵士樂手、Bill Martin 化名、戰後世代、demo 被拒、Dio 橫跨 riff、城堡軍械庫、律師在錄音室、《Snowblind》、領唱式唱法、首屆葛萊美雷鬼獎、Ertegun 街頭、合約排他化名、Marshall 牆、911 與黑暗唱片、錄影帶恐怖片、納許維爾、明尼亞波利斯重錄、前插電後原聲、首作賣 5000 張、街上遇 Scarlet Rivera、Tosh 補詞、I Threes 取代。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-025.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
