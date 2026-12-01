@@ -571,3 +571,70 @@
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
 
 > **p8（2026-12-01）**：pl-053～060 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 75 處。
+
+
+## pl-061（p9，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 155–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-061.json`）：
+- 雜項刪除：Mr. Scruff《Trouser Jazz》總長與 BPI 銀唱片（鉤子已改成聲音，「六小時 vs 63 分鐘」的對照不在了，總長成了孤立雜項）、Muse《The 2nd Law》榜位壓成英國冠軍一處、Nat King Cole《Tell Me All About Yourself》全長 28 分鐘。
+- 看過照收：Moby《18》留英國榜冠軍（地位）；My Morning Jacket Billboard 第 9 名是「生涯最高」的地位句；竹村延和《Scope》五軌近六十分鐘、開場二十二分鐘是長篇形式（同 pl-049 判準）；Moss《Cthonic Rites》兩首 66 分鐘同理。Netherworld 155（原 162）照收。QA「盤號」是 Nik Bärtsch 曲名 Modul 加編號誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-062（p9）
+
+寫作 2 組 Opus 各 25；字數 176–239；unchanged 0；flag 0。主線審稿改 1 處（`review-pl-062.json`）：
+- Oliver Nelson《Afro/American Sketches》：寫作層把「Down Beat 樂評 Richard B. Hadlock 認為」只刪人名留刊名；出處不寫進簡介，改「有樂評認為」（照 pl-041 裁定不升格）。
+- 看過照收：One Direction「美國史上首支前三張皆空降冠軍的團體」是地位；Opeth《Morningrise》「六首填滿 66 分鐘」是長篇形式；of Montreal「8 軌盤式錄音機」是器材（QA 軌序誤報）；Onra《Nosthaigia》176 刪曲長後照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-063（p9）
+
+寫作 2 組 Opus 各 25；字數 168–239；unchanged 0；寫作層 flag 1。主線審稿改 3 處（`review-pl-063.json`）：
+- 雜項刪除：Radare《Der Endless Dream》總長、Purrple Cat《Adventure Island》總長、Ready for the World 白金與三首 R&B 前十（留〈Oh Sheila〉三榜冠軍一處當地位；原稿 259 超長，刪後 159，不湊字）。
+- flag：Phelios《Spirits of Rhea》現行稿沒有曲風定位，第二句缺「什麼樣的音樂」；本線不上網，照收 168（同舊稿長度），列入日後研究線。
+- 看過照收：Parquet Courts 單一樂評改「當時有樂評形容」（不升格）；Red Garland《When There Are Grey Skies》刪 Pekar、Yanow 兩處具名評價；Random Rab 刪「代表人物」封號；Perfume 留 Oricon 冠軍（第 7 張登頂是地位，172）；Tavernier《Panpipe in Jazz》169、Pole《3》180 照收。Protomartyr「團裡那位夜店看門人」舊稿就沒寫名字，不補。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候約三分鐘後一致），前台 50/50，CURATED 0，manifest 同步 31 處。
+
+## pl-064（p9）
+
+寫作 2 組 Opus 各 25；字數 130–240；unchanged 0；寫作層 flag 1。主線審稿改 5 處（`review-pl-064.json`）：
+- Rob Zombie《Educated Horses》：鉤子「木吉他鋪滿整張，Rob Zombie 最偏離早期 industrial 路線」缺述語，補成「是…的一次」；補完 242 字，榜位句壓短回 236（**241／242 字那版已先寫進 KV，立刻改稿重寫**，`before` 快照仍是改前原稿）。
+- Roberto Goyeneche：「Goyeneche1991」補空格後 241，Garello 兩句併一句回 232（同上，已重寫 KV）。
+- Ronny Jordan《A Brighter Day》：刪「五十二秒」曲長。
+- 短稿照收（不湊字，同 pl-051 Dillard 判準）：Richard Hawley《Lowedges》130（原 160，刪發行日與曲長後只剩樂器與家鄉）、Rose Kallal《Perseus》145（原 169，比喻「像墨汁」改直述、刪曲長總長）。
+- flag：Ruhi Su《Yunus Emre》舊稿「死於十三世紀」與一般記載（約 1320 年）不合；寫作層改「古代詩人」不提卒年，照收（162）。
+- 看過照收：Rick Margitza《Hope》留「進了當代爵士專輯榜」不寫名次；Rubén González 鉤子改成〈La lluvia〉漏水錄音的故事。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-065（p9）
+
+寫作 2 組 Opus 各 25；字數 167–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-065.json`）：
+- Seals & Crofts《Summer Breeze》：寫作層鉤子「曼陀林撐起的 soft rock，把二人組送上專輯榜的最高名次」拿榜位繞句，整段改成聲音鉤子＋「是兩人在專輯榜上的最高名次」，榜位只留同名曲 Hot 100 第 6 名；鼓手 Jim Gordon、Jim Keltner 取自舊稿。
+- Sam Rivers《Dimensions & Extensions》：刪「編號當年就排好」（盤號殘影）。Shawn Mendes《Illuminate》：刪單曲榜位，留專輯美加登頂。
+- 看過照收：Shakatak《Night Birds》英國第 4 名、Simple Minds《Once Upon a Time》英國冠軍美國第 10 名、Shawn Mendes《Handwritten》18 歲前空降冠軍都是地位句；Science Of Sleeping 173、Scott Campbell 167、Shabazz Palaces 170、Shedir 176 照收（原稿就短）。
+- 結果：50 張上線（50 鍵），回讀 50/50（等候數分鐘後一致），前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-066（p9）
+
+寫作 2 組 Opus 各 25；字數 152–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-066.json`）：
+- 雜項刪除：Sinepearl 總長、Sonny Sharrock《Monkey-Pockie-Boo》開場曲 17 分鐘、Stanley Turrentine《Another Story》盤面與錄音順序相反（軌序）。
+- 看過照收：Soulive「那張賣掉 6.5 萬張才換來合約」是簽約故事；Soundgarden「頭一回擠進 Billboard 200」是地位鉤子；Steeleye Span 鉤子改 Hutchings 退團理由（舊稿故事）、刪封套成本；Spock's Beard「奥本亮」照舊稿日文字形；Slave《Slave 88》166、Beresford／Bennink 152 照收（原稿 180／164）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 34 處。
+
+## pl-067（p9）
+
+寫作 2 組 Opus 各 25；字數 144–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-067.json`）：
+- Steve Roach《Quiet Music 2》：版本沿革（1988 CD、2020 黑膠刪節）壓成 2011 年三 CD 合集一句（184）。Talib Kweli & Madlib《Liberation》：「12 月 31 日」改「年底」（160，原 161）。Syl Johnson：〈前多餘空格。
+- 短稿照收：Submersion《Egress》144（原 170；CD-R 45 張手工印刷是私發故事，留）、Taint 157、The Caretaker 177。QA「盤號」是 Suzanne Ciani「227 張＝Buchla 227 模組」的命名由來，是概念不是盤號。
+- 看過照收：Teddy Pendergrass《Truly Blessed》「11 首裡 10 首製作欄掛他名字」改「幾乎參與每首製作」（同義改寫）；Al-Salaam 鉤子「四人兼唱」改「四道嗓音」（Parker 是專職人聲，修正舊稿內部不一致）；Decemberists、Black Keys、Bluetones 冠軍是地位。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 24 處。
+
+## pl-068（p9）
+
+寫作 2 組 Opus 各 25；字數 172–240；unchanged 0；flag 0。主線審稿改 5 處（`review-pl-068.json`）：
+- The Three Sounds《Soul Symphony》：刪爵士榜第 15 名。A 面一首 26 分鐘的鉤子是組曲形式（同 pl-049 判準），照收。
+- THE SQUARE 三張（《Midnight Lover》《Stars and the Moon》《Yes, No.》）：舊稿日文人名前後夾著空格（「鍵盤手 宮城純子」「伊東たけし 從」），中日文之間不該留空，全數拿掉。
+- 看過照收：Three Sounds《Bottoms Up!》鉤子改成 Blue Note 整版廣告與 Silver、Blakey、Rollins 同頁（地位）；Temptations《Masterpiece》單曲 Hot 100 第 7 名、R&B 冠軍是地位；Observatory「化成流動而神祕的怪獸」是樂團自述（以「他們說」引出），保留；Hare and the Moon 172 照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
+
+> **p9（2026-12-01）**：pl-061～068 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 26 處。新增注意：舊稿日文人名前後夾空格（THE SQUARE 系列）要拿掉；補空格或補述語後要重量字數，超過 240 再壓（pl-064 兩張先寫進 KV 才發現，已重寫）。
