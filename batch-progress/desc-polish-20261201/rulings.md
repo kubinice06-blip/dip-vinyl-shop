@@ -638,3 +638,31 @@
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
 
 > **p9（2026-12-01）**：pl-061～068 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 26 處。新增注意：舊稿日文人名前後夾空格（THE SQUARE 系列）要拿掉；補空格或補述語後要重量字數，超過 240 再壓（pl-064 兩張先寫進 KV 才發現，已重寫）。
+
+## pl-069（p10）
+
+寫作 2 組 Opus 各 25；字數 158–240；unchanged 0；flag 0。主線審稿改 9 處（`review-pl-069.json`）：
+- 榜位：The xx《I See You》刪美國 Billboard 第 2（英國冠軍留作地位）；Thompson Twins《Into the Gap》刪美國第 10（鉤子的三首前五與英國三週冠軍是地位，照收）。
+- Thomas Dutronc《Frenchy》：「六首以英文曲名搭配括號法文原題」是曲名體例雜項，刪（170）。
+- TOKYO No.1 SOUL SET《Triple Barrel》：舊稿日文名詞後多餘空格四處清掉。
+- Tom Rainey《Camino Cielo Echo》：寫作層加的「三種寫法輪流出現」舊稿沒有，刪。Tommy Flanagan《Ballads & Blues》：「同一天兩人還以不同編制」——舊稿沒說是兩人，拿掉「兩人」。
+- 看過照收：Spassov《The Long Road》A 面兩種伴奏是概念；Todd Seelye 盤名只寫《Sheer Pluck》（全名過長）；Tinariwen《Imidiwan》、Tom Jones 舊稿無年份不補；Thomas Köner 174、Brinkmann 158、Tribes of Neurot《Grace》173 不湊字。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-070（p10）
+
+寫作 2 組 Opus 各 25；字數 161–240；unchanged 0；寫作層 flag 5。主線審稿改 7 處（`review-pl-070.json`）：
+- flag：Viagra Boys《viagr aboys》舊鉤子「字母被拆開重排」不準（字母順序沒變，只挪了空格），改「團名的空格挪了一個位置」。Washed Out《Mister Mellow》鉤子「十首」與舊稿「12 軌」對不上，拿掉數字。Venetian Snares《My Love Is a Bulldozer》「第二十張」與《My So-Called Life》「第十八張」之間沒有第十九張，寫作層刪序數，照收。William Bell《Wow...》《Relating》舊稿無年份，不補。
+- 雜項：Radio Myanmar 刪最短 5 秒台呼；Violent Onsen Geisha 刪 15 分鐘曲長；Wham!《Fantastic》刪三白金與美國第 83 名（英國冠軍留在鉤子）。
+- Veryan《One Universal Breath》：第二句語法斷裂，重組。Welle: Erdball：末句 SID 音源與鉤子重複，只留人聲編制。
+- 看過照收：Waxahatchee「8 軌機」是器材（QA 誤報）；Tycho《Awake》166、Don Juan 161、Isoviha 179、Voice Crack 172 不湊字。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 22 處。
+
+## pl-071（p10）
+
+寫作 2 組 Opus 各 15；字數 164–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-071.json`）：
+- 前田憲男《Wind-Breakers》：第二句把唱片寫成樂團，改「同名大編制團的唱片」；日文人名前後多餘空格清掉。Yung Lean《Psykos》：「從第一軌到最後一軌」改「從頭到尾」。
+- 看過照收：Menuhin & Shankar《West Meets East, Volume 2》QA「新數字」1968／1967／12 是舊稿國字轉寫；Yazz Ahmed「十年後」改「十多年後」（2014→2025）照收；Yo La Tengo《Fade》保留「美國專輯榜最高的一張」（地位，刪名次）；Wynton Marsalis 葛萊美保留、單一樂評一句刪。
+- 結果：30 張上線（30 鍵），回讀 30/30，前台 30/30，CURATED 0，manifest 同步 18 處。
+
+> **p10（2026-12-01）**：pl-069～071 三批上線 130 張（KV 130 鍵、回讀 130/130、前台 130/130、CURATED 0），主線審稿共改 19 處。

@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。
+- **全線小結**（寫在 PLAN 頂端）：71 批 3530／3530 張全數上線，主線審稿共改 426 處，CURATED 覆蓋 0；待店主處理無，重複卡（Aerial、OMD）與 Snapline 改判建議留給本機。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-0{69,70,71}.json,kv-before-pl-0{69,70,71}.json}`、`desc-tools/batches/{cards,output}/pl-0{69,70,71}*`、onboarding manifest 同步 69 處（29／22／18）。
+- **驗證**：`kv-token-check` exit 0；QA 硬傷只剩誤報（「8 軌機」、國字轉寫數字）；KV 130 鍵 bulk put Success、回讀 130/130、front-check 前台 130/130、CURATED 0。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-037、rw-038 上線（60 張，r19）
 
 - **rw-037**（Gil Evans 6、George Russell 4、Solti 3、Benson 3、Ghostface 3、Gentle Giant 2、George Michael 2、Szell 2、Geto Boys 2、Delerue、Gilberto Gil、Neveu）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；Great Jazz Standards、Delerue、Szell 貝九 薄寫；舊稿錯：Breezin' 葛萊美「年度製作獎」、Stratus Seekers「複節奏」。無留置。
