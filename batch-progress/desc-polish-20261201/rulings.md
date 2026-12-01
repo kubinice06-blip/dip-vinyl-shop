@@ -499,3 +499,25 @@
 - 結果：50 張上線（50 鍵），回讀 50/50（首次 5/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 32 處。
 
 > **p7（2026-12-01）**：pl-045～052 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 61 處。
+
+## pl-061（p9，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 155–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-061.json`）：
+- 雜項刪除：Mr. Scruff《Trouser Jazz》總長與 BPI 銀唱片（鉤子已改成聲音，「六小時 vs 63 分鐘」的對照不在了，總長成了孤立雜項）、Muse《The 2nd Law》榜位壓成英國冠軍一處、Nat King Cole《Tell Me All About Yourself》全長 28 分鐘。
+- 看過照收：Moby《18》留英國榜冠軍（地位）；My Morning Jacket Billboard 第 9 名是「生涯最高」的地位句；竹村延和《Scope》五軌近六十分鐘、開場二十二分鐘是長篇形式（同 pl-049 判準）；Moss《Cthonic Rites》兩首 66 分鐘同理。Netherworld 155（原 162）照收。QA「盤號」是 Nik Bärtsch 曲名 Modul 加編號誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 0/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-062（p9）
+
+寫作 2 組 Opus 各 25；字數 176–239；unchanged 0；flag 0。主線審稿改 1 處（`review-pl-062.json`）：
+- Oliver Nelson《Afro/American Sketches》：寫作層把「Down Beat 樂評 Richard B. Hadlock 認為」只刪人名留刊名；出處不寫進簡介，改「有樂評認為」（照 pl-041 裁定不升格）。
+- 看過照收：One Direction「美國史上首支前三張皆空降冠軍的團體」是地位；Opeth《Morningrise》「六首填滿 66 分鐘」是長篇形式；of Montreal「8 軌盤式錄音機」是器材（QA 軌序誤報）；Onra《Nosthaigia》176 刪曲長後照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-063（p9）
+
+寫作 2 組 Opus 各 25；字數 168–239；unchanged 0；寫作層 flag 1。主線審稿改 3 處（`review-pl-063.json`）：
+- 雜項刪除：Radare《Der Endless Dream》總長、Purrple Cat《Adventure Island》總長、Ready for the World 白金與三首 R&B 前十（留〈Oh Sheila〉三榜冠軍一處當地位；原稿 259 超長，刪後 159，不湊字）。
+- flag：Phelios《Spirits of Rhea》現行稿沒有曲風定位，第二句缺「什麼樣的音樂」；本線不上網，照收 168（同舊稿長度），列入日後研究線。
+- 看過照收：Parquet Courts 單一樂評改「當時有樂評形容」（不升格）；Red Garland《When There Are Grey Skies》刪 Pekar、Yanow 兩處具名評價；Random Rab 刪「代表人物」封號；Perfume 留 Oricon 冠軍（第 7 張登頂是地位，172）；Tavernier《Panpipe in Jazz》169、Pole《3》180 照收。Protomartyr「團裡那位夜店看門人」舊稿就沒寫名字，不補。
+- 結果：50 張上線（50 鍵）。
