@@ -654,3 +654,25 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-029.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），稍後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 8 處。
+
+## rw-030（30 張，經典度≥4：CCR 2、CSN、CSNY、Culture、Current 93 2、Curtis Mayfield 2、Cybotron、Cypress Hill 2、Niemen 2、D'Angelo、Daddy Yankee、Danny Brown 3、Darkthrone 2、Daughters、Dave 2、Dave Holland 2、Bowie 4）— r15
+
+- 研究：3 支 Sonnet，WebSearch 9＋9＋8＝26 次；無 none。thin：CCR 同名首作、Culture、Cybotron、Conference of the Birds、《Sukces》的 sound，《Roots》、Niemen 兩張、《Extensions》的 story。AllMusic、Pitchfork、DJMag、Stereophile、Sputnik、Culture.pl、Progarchives 403；Discogs API 401；Rolling Stone 402。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Culture《Two Sevens Clash》（Agit Reader：rocksteady 式搖擺反襯末日訊息、慢節拍夾銅管、大量鍵盤、ska 重音、福音根源的和聲）→ sound ok；Cybotron《Enter》（The Appendix：Davis 用撫恤金買 ARP、Kraftwerk 質地接 Parliament 貝斯、空心小鼓與咕嘰貝斯線）→ sound ok；《Conference of the Birds》（ECM Reviews：1972 年 11 月錄、Altschul 馬林巴、貝斯前奏、集體自由即興與接力輪奏）→ sound ok；《Sukces》搜尋只有編制與 Progarchives 摘要，照研究稿薄寫。
+- 事實裁定：Blackstar 卡單 2015 實為 2016 年 1 月 8 日發行（寫「2015 年錄、2016 年 1 月 8 日發行」，未改 seed 年份）；《"Heroes"》不寫牆邊戀人與 Fripp 天數；《Hunky Dory》不寫「Ronson 第一次編弦樂」；《Scary Monsters》不寫看電視動念；Dave 不寫串流數字；Daddy Yankee 用 reggaeton；《XXX》寫免費 mixtape；《Old》Charli XCX 在〈Float On〉；Darkthrone 不寫施壓電話與 Helvete；CCR 同名首作不寫 DJ 罷工；Cybotron 不寫《第三波》；Mayfield 不寫 Curtom 經銷沿革；Culture 成員是 Dayes、伴奏樂團不點名（來源不一）；《Dziwny jest ten świat》不寫「第一張自作專輯」。
+- 本批寫作層派工詞加「不寫開場／收尾／最後一首等位置詞」（rw-029 審稿 3 處軌序教訓），交件只剩 1 處。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 2 處，改動檔 `review-rw-030.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Danny Brown《XXX》 | 「從〈DNA〉起轉為反省」→「後半轉為反省」 | 軌序（研究稿：〈DNA〉開啟 B 面） |
+| Darkthrone《Transilvanian Hunger》 | 鉤子「在臥室用一台四軌機，錄完了整張的樂器」→「在自己的臥室裡，一個人錄完整張的樂器」 | QA 鉤子雜項詞；事實不變（研究稿：Fenriz 包辦全部樂器） |
+
+其餘逐張四問無改，研究稿逐條對過：加州人寫沼澤神話、改團名條件、圍一支麥克風相位問題、像拔牙 800 小時、公車上的異象、Blake 夢中預言、搖籃曲命名、水門後的美國、邦哥康加貫穿、撫恤金買 ARP、碎片拼貼、45 轉取樣再放慢、抗議歌曲與管風琴、James Brown 到 Tom Jones、14 年與 Ferguson、caserío 日常、後龐克 techno 靈魂取樣、反省與狂歡、30 歲、屍妝轉黑金屬、檔案往返、治療師療程、Hans Zimmer 的話、窗外鳥群、Eubanks 第一次、唯一整張在柏林、55 Bar、鋼琴三十多首、Major Tom 毒癮者。30 張前四字互異。
+
+### 上線（rw-030）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-030.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 2 處。
+- 本工作階段（r15）WebSearch 合計 55 次（研究層 rw-029 22、rw-030 26，主線 7）。
