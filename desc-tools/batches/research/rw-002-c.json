@@ -270,5 +270,73 @@
    "sound": "thin"
   },
   "notes": "舊簡介問題：(1)『高三才自學摸上鋼琴』我只查到：小學學琴後放棄、高中因聽 Art Blakey 對爵士開竅（PHILE WEB 訪談的提問措辭）；『高三才自學』不是訪談原話，勿用。(2)『賣遍海外／成為該廠牌海外賣得最好的一張』沒有銷量出處；只有 jpc、Music Direct 等商店說它是音響迷愛用盤，不要寫成『海外賣最好』。(3) 錄音日 3 月 1 日、5 月發行、25 歲：3 月 1 日與 25 歲有出處；『5 月由 TBM 發行』沒有直接出處。(4)『藍調根基』可用：Erroll Garner 影響、藍調即興。(5) sound 只有一條具名描述（鈴木裕）加商店描述，標 thin：AllMusic 403、Tower 轉址未成功、Discogs notes 未取；已查 PHILE WEB 訪談（兩頁）、ototoy、jpc、phileweb 新聞。(6) 獎項是否屬於這張：Music Direct（Misty）與 jpc（Midnight Sugar）都寫同年同獎，寫作請避免把獎項寫成單張專屬，或交主線補查。"
+ },
+ {
+  "key": "岡部啓一|nier:automata original soundtrack",
+  "artist": "岡部啓一",
+  "album": "NieR:Automata Original Soundtrack",
+  "facts": [
+   {
+    "text": "遊戲《尼爾：自動人形》（NieR:Automata）由橫尾太郎導演、白金工作室（PlatinumGames）開發、Square Enix 於 2017 年發售；原聲帶 2017 年 3 月 29 日發行，岡部啓一帶領 MONACA 製作，延續前作《NieR》。",
+    "src": "https://ja.wikipedia.org/wiki/NieR:Automata",
+    "block": "what"
+   },
+   {
+    "text": "橫尾太郎的作法常是先寄一首既有的曲子，附上『想要這種感覺』的指示；岡部再從中讀出所需要素作曲。曲子量大，由 MONACA 的帆足圭吾等年輕成員分擔。",
+    "src": "https://www.famitsu.com/news/201703/30129987.html",
+    "block": "story"
+   },
+   {
+    "text": "岡部說，音樂與其貼合場景，更要貼合角色的心情，『對著感情而不是狀況』把哀愁埋進去；曲名由橫尾決定，常出現『這首居然用在這裡』的狀況。",
+    "src": "https://dengekionline.com/elem/000/001/345/1345209",
+    "block": "story"
+   },
+   {
+    "text": "橫尾太郎的強烈意向是全部曲目都有人聲。歌手有前作班底 Emi Evans、中川奈美，新加入 J'Nique Nicole 與河野万里奈。",
+    "src": "https://ja.wikipedia.org/wiki/NieR:Automata",
+    "block": "sound"
+   },
+   {
+    "text": "Emi Evans 唱的是『混沌語言（Chaos Language）』：橫尾要的是聽起來像真語言、但沒有實際意義，才不會干擾玩家與對白。",
+    "src": "https://www.rpgsite.net/interview/20899-emi-evans-interview-new-nier-automata-chaos-language-kaine-coffee",
+    "block": "sound"
+   },
+   {
+    "text": "Evans 在前作《NieR》時期起初拿德語、匈牙利語、威爾士語、日語、法語、拉丁語的發音混合，岡部建議改為每首依一種真語言、想像它在數千年後的樣子；到《自動人形》她為各曲自選真語言，選過保加利亞語、Chamicuro 等。",
+    "src": "https://blog.playstation.com/?p=345019",
+    "block": "sound"
+   },
+   {
+    "text": "曲子是開放世界用的分層／多版本設計：同一首曲子有多個版本，遊戲中依情況無縫切換；岡部寫了強、弱兩種曲子彼此轉換，不是單一循環。獲 CEDEC AWARDS 2017 音效部門最優秀獎。",
+    "src": "https://ja.wikipedia.org/wiki/NieR:Automata",
+    "block": "sound"
+   },
+   {
+    "text": "音效設計新堂雅人另做了依環境即時改變殘響的 echo 系統；岡部以 Pro Tools 調整平衡。",
+    "src": "https://en.wikipedia.org/wiki/Music_of_Nier",
+    "block": "sound"
+   },
+   {
+    "text": "RPGFan（Patrick Gann，2017 年 4 月）描述：〈Song of the Ancients – Atonement〉有意外輕快的弦樂；〈Copied City〉以鋼琴為中心的賦格，聽得到下村陽子與崎元仁的影子；〈The End of YoRHa〉以芯片音樂（chiptune）開場，加上大合唱；全曲從男聲、女聲到混聲合唱貫穿整張。",
+    "src": "https://www.rpgfan.com/music-review/nier-automata-original-soundtrack/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Weight of the World〉有四種結局版：Nicole 英文版、河野万里奈日文版、Evans 的 Nouveau-FR 版與開發團隊合唱的〈the End of YoRHa〉；後者請開發人員一人唱好幾遍、變換音色錄製。",
+    "src": "https://www.famitsu.com/news/201703/30129987.html",
+    "block": "sound"
+   },
+   {
+    "text": "2017 年 The Game Awards 最佳配樂獎、SXSW 2018 最佳配樂獎；原聲帶 Oricon 週榜第 2 名，首週約 3.4 萬張。後續另有《Arranged & Unreleased Tracks》、鋼琴集與管弦樂編曲盤。",
+    "src": "https://ja.wikipedia.org/wiki/NieR:Automata",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介問題：(1) 鉤子『寫給後段關卡的曲子，遊戲一開場就響起，連作曲的人都笑了』與〈Alien Manifestation〉本組完全找不到出處，視為不可用。(2)『橫尾常只丟一句幫這個場景寫首曲子』與 Famitsu 說法不同（橫尾是附既有曲作參考），應改。(3)『比前作更有動態』可由分層多版本支持。(4)『每首都放人聲』有出處（橫尾意向全曲有人聲；岡部 gamescom 稱音樂全是人聲）。(5) 寫作須照 writer-base 原聲帶節：《尼爾：自動人形》＋原名 NieR:Automata、2017、橫尾太郎、MONACA；人造語言人聲照 Emi Evans 的 Chaos Language 寫。(6) 樂器仍偏薄：官方沒有逐曲編制，只有 RPGFan 的弦樂、鋼琴賦格、芯片音樂與合唱；3 碟的原聲帶曲目很多，勿羅列曲名過多。(7)『Grandma』用法語是 PS Blog（Emi 訪談）說法，該文討論的可能是 Replicant 與 Automata 混合內容，使用請謹慎。查了：日文維基、英文維基 Music of Nier、Famitsu 2017、電撃、RPGFan、RPG Site、PS Blog、Inside Games、WebSearch 兩次。 (8) 修正：PS Blog 那篇訪談標題是 Replicant，裡面〈Grandma〉法語、〈Kainé〉蓋爾語的指定屬前作，已從 facts 移除；寫作時『每首依一種真語言』的做法只能寫成『自《NieR》起的作法』，《自動人形》這張以 RPG Site 為準（她自選語言）。"
  }
 ]
