@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-045～052 上線 400 張（p7）
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Acetone … Evan Parker & Barry Guy，「其餘」層）。寫作 16 支 Opus（每批 2 × 25，同時最多兩批在飛），主線逐張審稿改 61 處（045 8、046 5、047 4、048 4、049 13、050 8、051 8、052 11），細目在 `rulings.md`。主要判準：鉤子用榜位／銷量／規格（十吋併十二吋）就換成舊稿已有的聲音或地位句；與鉤子重複的正文刪；榜位、認證、再版、版本附件、總長、致謝名單、他張成績刪；舊稿可疑處只刪不補（Al Green「Hodges 四兄弟」刪「四」）。刪雜項後低於 150 的 Dillard 119 照收不湊字。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-045～052.json,kv-before-pl-045～052.json}`、`desc-tools/batches/{cards,output}/pl-04[5-9]-*.json`、`pl-05[0-2]-*.json`、onboarding manifest description.text 同步 258 處。
+- **驗證**：每批 QA 無未處理硬傷（剩下的是中文數字轉寫、「編號」誤報、Dillard 字數）；KV bulk put 400 鍵 Success，逐字回讀 400/400（多批首次 0～5/50，等候後一致），前台 400/400，CURATED 0。下一個從 **pl-053** 接。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-003、rw-004 上線（60 張，s2）
 
 - **rw-003**（松田聖子 5、林憶蓮 3、王菲 3、竹内まりや 4、荒井由実 3、羅大佑 2 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 6 處；主線補查勝訴ストリップ、唱遊、紀曉君、匆匆；SUPREME、Squall、都市觸覺 I、未來的主人翁聲音薄寫。

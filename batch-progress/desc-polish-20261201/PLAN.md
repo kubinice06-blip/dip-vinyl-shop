@@ -37,6 +37,7 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 > **s1（2026-12-01）**：建線＋pl-001～004 上線 200 張（前台 200/200、CURATED 0）。下一個工作階段從 **pl-005** 接。
 > **s2（2026-12-01）**：pl-005～012 上線 400 張（前台 400/400、CURATED 0）。pl-013～028 另兩個工作階段在做；之後從 **pl-029** 接。
 > **s3（2026-12-01）**：pl-013～020 上線 400 張（前台 400/400、CURATED 0）。
+> **p7（2026-12-01）**：pl-045～052 上線 400 張（前台 400/400、CURATED 0）。下一個從 **pl-053** 接。
 
 ## 待店主處理
 
@@ -96,8 +97,8 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-048 | 其餘（Bill Laswell … Boris） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
 | pl-049 | 其餘（Boston … CIRCULAR） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 13 處；CURATED 0） |
 | pl-050 | 其餘（Claire Chase … Deepchord） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
-| pl-051 | 其餘（Deftones … Early Day Miners） | 50 | | 待做 |
-| pl-052 | 其餘（Earth … Evan Parker & Barry Guy） | 50 | | 待做 |
+| pl-051 | 其餘（Deftones … Early Day Miners） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-052 | 其餘（Earth … Evan Parker & Barry Guy） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 11 處；CURATED 0） |
 | pl-053 | 其餘（Evan Parker & Paul Lytton … Giora Feidman） | 50 | | 待做 |
 | pl-054 | 其餘（girl in red … Ho99o9） | 50 | | 待做 |
 | pl-055 | 其餘（Hoàng Oanh … Jacky Terrasson） | 50 | | 待做 |

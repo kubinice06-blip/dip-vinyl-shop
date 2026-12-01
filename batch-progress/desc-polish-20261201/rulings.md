@@ -329,3 +329,21 @@
 - flag：concrete concrete 舊稿鉤子「混音送東京」與正文「母帶在東京」矛盾，寫作層只留母帶，照收。Kawka 鉤子改成生日禮物、2006 年才聽全曲留在正文，照收。Dark Matter「出自廠方的描述」是聲音描述的依據，不是樂評封號，照收（152）。Deepchord《Functional Designs》鉤子「電線雜訊」與正文矛盾，寫作層改「環境聲」照收。
 - QA「盤號」是 Deathprod《Compositions》曲目編號誤報。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-051（p7）
+
+寫作 2 組 Opus 各 25；字數 119–238；unchanged 0；flag 0。主線審稿改 8 處（`review-pl-051.json`）：
+- 雜項刪除：Doctor Nerve〈Keine Jazz Platte〉10 秒、Donna Summer 金唱片、Doug E. Fresh「至今未發行 CD」、Dream Theater 多榜冠軍壓成一處、Dronny Darko《Outer Tehom》曲長（166）、Durand Jones《Private Space》軌數（163）與《Flowers》先行單曲日期（169）、Don Cherry《Orient》再版定名經過（174）。
+- Dillard《Empress LP》119（原 150）：舊稿就是一段廠方簡介加日期、曲長、標籤；刪雜項後只剩聲音兩句，**照收不湊字**（同 pl-026 Maeror Tri 的判準）。
+- 看過照收：Doves《Kingdom of Rust》的榜位起落是這張的故事（158）；Donald Byrd《Ethiopian Knights》兩首十五、十七分鐘是長 groove 的形式。QA「新數字」Gillespie 1967 年 5 月、Ethiopian Knights 1971 是中文數字轉寫。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 5/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 31 處。
+
+## pl-052（p7）
+
+寫作 2 組 Opus 各 25；字數 150–240；unchanged 0；寫作層 flag 1。主線審稿改 11 處（`review-pl-052.json`）：
+- 雜項刪除：Earth《Phase 3》軌數曲長、Ed Sheeran 榜位、Edamame 軌數總長、Egisto Macchi 與 Eleven Pond 再版、Eluvium 總長、Enrico Rava《Italian Ballads》北美版、Eros Ramazzotti 榜位數字（鉤子已交代歐陸策略）。
+- 主體偏離：Emilíana Torrini 刪四年後替 Kylie 合寫的冠軍；Truffaz 刪前一張的金唱片；Erroll Garner 刪匹茲堡工會榮譽會員。
+- flag：Edanticonf「2012 年出道作」與「自 2010 年起推出作品」（現場演出）不衝突，照收。Echo & the Bunnymen 鉤子是廠牌退貨重錄的故事，名次是地位，照收。ELpH vs Coil 150 照收。QA「盤號」是 Elizabeth Cotten「三張編號專輯」誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50（首次 5/50，等候後一致），前台 50/50，CURATED 0，manifest 同步 32 處。
+
+> **p7（2026-12-01）**：pl-045～052 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 61 處。
