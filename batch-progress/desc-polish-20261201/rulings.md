@@ -276,3 +276,24 @@
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 36 處。
 
 > **p4（2026-12-01）**：pl-021～028 八批上線 400 張（KV 400 鍵、回讀 400/400、前台 400/400、CURATED 0），主線審稿共改 41 處。
+
+## pl-037（p6，2026-12-01）
+
+寫作 2 組 Opus 各 25；字數 178–240；unchanged 0；寫作層 flag 1。主線審稿改 6 處（`review-pl-037.json`，含一次二次壓字數）：
+- The Mars Volta《Frances the Mute》：刪「全長 77 分鐘」（終曲組曲逾 30 分鐘是概念，留）。
+- The Microphones《The Glow Pt. 2》：刪 Pitchfork 後「被選為當年度最佳專輯」讀成普遍共識，補「樂評」；「16 軌類比磁帶」是器材（QA 軌數誤報），照收。
+- The Plastic Cloud：刪封套上客壓廠流水號（封套雜項）；鉤子改成兩面曲風對比，188 字。
+- The Originals：第二句主詞從 Soul 廠牌改回樂團。
+- Paul Butterfield Blues Band：第二句補主語，超出 240 後刪開場曲一句，224。
+- The Radio Dept.《Pet Grief》（flag）：鉤子「貝斯手離團」與正文「前鼓手」不一定矛盾（可能兩人都已離團），不上網查證，照舊稿。
+- 照收：Rolling Stones《Between the Buttons》留「這是美版」一句——卡片就是美版，曲目差異是身分說明；Oscar Peterson《Hello Herbie》178（刪日期與封面掛名後，不湊字）。
+
+## pl-038（p6）
+
+寫作 2 組 Opus 各 25；字數 171–240；unchanged 0；flag 0。主線審稿改 5 處（`review-pl-038.json`）：
+- Monk《Big Band and Quartet in Concert》：刪「12 月 30 日」到日與重複的場地名，改「1963 年底那場音樂會」；「這張…一張」改語序。
+- Theo Parrish《First Floor》：末句「招牌拼貼的起點」與鉤子重複，刪。
+- Tim Hecker《Radio Amor》：寫作層把「有樂評稱」改「常被視為」，誇大成共識，改回「有樂評稱」（不具名，不算寫出處）。
+- Thee Michelle Gun Elephant《Chicken Zombies》：正文重講一次「吉他不靠效果器」，刪。
+- 照收：Theo Parrish《American Intelligence》171（刪黑膠／CD 版本差異後，不湊字）；Unthanks 留「《Mojo》選為年度民謠專輯」（獎項事實，同既有先例）；Temptations《Sky's the Limit》「前五名熱門曲」改「才走紅」是去榜位。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
