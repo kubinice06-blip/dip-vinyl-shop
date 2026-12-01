@@ -24,7 +24,7 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
    **沒有新增事實**、刪改後意思沒走樣。改動寫成 `review-pl-XXX.json`（`[{key, old, new, why}]`），`apply-review.mjs pl-XXX review-pl-XXX.json` 套用後重跑 qa；
    摘要逐條寫進 `rulings.md` 該批段落。寫作層標 `flag` 的卡主線決定改或維持舊稿（維持就把 desc 改回 currentDesc 或刪列）。
 5. **上線**：`pl.mjs before` → `pl.mjs bulk` → `npx -y wrangler@4 kv bulk put publish-stage/kv-pl-XXX-20261201.json --namespace-id 5f65e74b17d644b68a3f542b08a5c105 --remote`
-   → `pl.mjs verify`（逐字回讀）→ `node …/tools/front-check.mjs pl-XXX`（CURATED_DESCS 蓋住的列進本檔「待店主處理」）→ `pl.mjs manifest pl-XXX --write`。
+   → `pl.mjs verify`（逐字回讀；KV 要 60–90 秒才讀得到新值，不一致先等再驗）→ `node …/tools/front-check.mjs pl-XXX`（CURATED_DESCS 蓋住的列進本檔「待店主處理」）→ `pl.mjs manifest pl-XXX --write`。
    `bulk` 只放**有改動**的卡；`before` 時若現行稿已被別線改過會警告、`bulk` 會跳過那張。desc2 一律寫，原有 desc4 或 CJK 卡同步寫 desc4。
 6. 分批表標結果（上線張數、未改、審稿改幾處、CURATED）。
 
@@ -34,6 +34,8 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 - 收工：本檔分批表標結果；`PROJECT_MEMORY.md` 最上方追加一筆；逐一 `git add`；merge origin/main（衝突兩邊都留）；開 PR、自己合併。不訂閱 PR、不排 check-in。
 - 接手派工詞範例（協調端）：「接 desc-polish 線，做 pl-005～pl-008。先讀 `batch-progress/desc-polish-20261201/PLAN.md` 與 `rulings.md`，照『每一批』做完上線。」
 
+> **s1（2026-12-01）**：建線＋pl-001～004 上線 200 張（前台 200/200、CURATED 0）。下一個工作階段從 **pl-005** 接。
+
 ## 待店主處理
 
 （無）
@@ -42,10 +44,10 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 
 | 批 | 範圍 | 張數 | 工作階段 | 狀態 |
 |---|---|---:|---|---|
-| pl-001 | CJK＋經典≥4（Benjamin Britten … 小坂忠） | 50 | | 待做 |
-| pl-002 | CJK＋經典≥4（小坂明子 … 角松敏生） | 50 | | 待做 |
-| pl-003 | CJK＋經典≥4＋經典≥4（越智義朗 … Albert Collins） | 50 | | 待做 |
-| pl-004 | 經典≥4（Albert King … Andy Kirk） | 50 | | 待做 |
+| pl-001 | CJK＋經典≥4（Benjamin Britten … 小坂忠） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-002 | CJK＋經典≥4（小坂明子 … 角松敏生） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 13 處；CURATED 0） |
+| pl-003 | CJK＋經典≥4＋經典≥4（越智義朗 … Albert Collins） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 1 處；CURATED 0） |
+| pl-004 | 經典≥4（Albert King … Andy Kirk） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
 | pl-005 | 經典≥4（Andy Stott … Art Zoyd） | 50 | | 待做 |
 | pl-006 | 經典≥4（Arthur Verocai … Bebel Gilberto） | 50 | | 待做 |
 | pl-007 | 經典≥4（Bebo Valdés Trio con Cachao y Patato … Bill Evans & Jim Hall） | 50 | | 待做 |

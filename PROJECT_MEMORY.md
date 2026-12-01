@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線（desc-polish）建線＋pl-001～004 上線 200 張
+
+- **背景**：11-18 重判把 rewrite 級 13711 張分出 polish 3530 張（這是什麼、故事、聲音都有，只有形式問題）。本線不上網、只刪改現行句子；規則照 `general-desc-base.md`（開頭鉤子、以專輯為主）。
+- **做了什麼**：建 `batch-progress/desc-polish-20261201/`（PLAN、rulings、`prompt-writer.md`、`batches.json`）；3530 張切 71 批 × 50（CJK∩經典≥4 110 → 經典≥4 1983 → CJK 95 → 其餘 1342）；工具 `tools/pl.mjs`（cut／cards 直讀 KV／before／qa／diff／bulk／verify／manifest）、`apply-review.mjs`、`front-check.mjs`（只比有改動的卡）。QA 多擋「新稿數字／原文詞不在舊稿」防新增事實。pl-001～004 寫作 8 支 Opus、主線逐張審改 25 處（細目 rulings）。
+- **主要檔案**：`batch-progress/desc-polish-20261201/*`、`desc-tools/batches/{cards,output}/pl-00{1..4}-*.json`、onboarding manifest 136 處 description.text。
+- **驗證**：KV 寫 310 鍵（desc2 200＋desc4 110），`kv-before-pl-00X.json` 留底；回讀全數一致（KV 寫後 60–90 秒才讀得到）；前台 front-check 200/200 新稿、CURATED 0。
+- **下一步**：協調端開新工作階段從 pl-005 接，一階段 4 批（PLAN「工作階段分配」有派工詞範例）。
+
 ### 2026-11-27｜dip-vinyl-shop｜game-lab 第 I 波 I-3b：市集新攤（唱片醫生、熱美式／高粱、轉蛋機）＋算命接主站心情題庫（出貨）
 
 - **背景**：SPEC-I §6.3、§6.7、§9；契約 `wave-i/build3b/CONTRACT.md`；裁定 `wave-i/RULING.md`（算命題庫、I-3b 續跑、I-3b 收尾裁定）；報告 `build3b/FINAL.md`、`SIM.md`。週額度中斷後照店主「減少不必要開銷」改成三支串行收尾（修 bug → sim → 全套＋自查），沒開三面審查；開旗標後的 e2e 全套由主線直接重跑（不派代理）。

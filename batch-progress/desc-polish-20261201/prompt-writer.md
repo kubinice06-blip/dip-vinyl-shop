@@ -38,5 +38,6 @@
 6. 輸出：`/home/user/dip-vinyl-shop/desc-tools/batches/output/{BATCH}-out-{N}.json`，JSON 陣列
    `[{"key","artist","album","desc"}]`（可加 `flag`、`unchanged`），key 照卡單逐字。
 7. **每做完 5 張就把目前結果寫進輸出檔**（整個陣列覆寫）。**若輸出檔已有內容，讀進來、從尚未寫的 key 接續，不要從頭重寫。**
-8. 寫完用 node 量每張字數、檢查前四字互異，超出範圍的改到範圍內；
+8. 暫存檔一律放 `/tmp/…/scratchpad/{BATCH}-{N}/`（同批另一組也在寫，不要共用檔名）。
+9. 寫完用 node 量每張字數、檢查前四字互異，超出範圍的改到範圍內；
    再自查：新稿裡每個數字、每個原文詞都在 `currentDesc` 裡找得到。回報：張數、字數範圍、unchanged 幾張、flag 幾張。簡短。
