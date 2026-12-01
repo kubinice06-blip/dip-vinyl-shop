@@ -138,7 +138,7 @@ async function watchToasts(page) {
 const toasts = page => C(page, () => (window.__toasts || []).slice());
 const CU = page => C(page, () => { const Cn = window.DipLabContent; return Object.assign({}, Cn.career.ui, { aceTitle: Object.assign({}, Cn.aceTitle), aceNewbie: Object.assign({}, Cn.aceNewbie || {}), best: Cn.summary.best,
   tierOpen: Cn.trial.ui.tierOpen, tier1: (Cn.trial.tiers[0] || {}).text,
-  retryMenu: Cn.trial.ui.retryMenu.slice(), retryPlea: Cn.lines.owner.retryPlea, pickSub: Cn.seeds.ui.pickSub, gigPer: Cn.waveC.stall.gig.lexp, mkLiveUp: Cn.waveC.ui.mkLiveUp }); });
+  retryMenu: Cn.trial.ui.retryMenu.slice(), retryPlea: Cn.lines.owner.retryPlea, pickSub: Cn.seeds.ui.pickSub, giftN: (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, 'hall') : Cn.gifts.hall).length, gigPer: Cn.waveC.stall.gig.lexp, mkLiveUp: Cn.waveC.ui.mkLiveUp }); });
 const stored = page => C(page, () => JSON.parse(localStorage.getItem('dipGameLab_v1') || 'null'));
 // 一份 v8 存檔（D 版形狀）：o.career（null＝沒有這個鍵＝C 波存檔）、o.run（{ace, idx, talent:true＝照 career 的 talentArgs 開, set:{…}}；沒給＝沒有進行中的）、
 //   o.runs、o.best、o.lexpBank、o.lastAce、o.own（再收 n 張能當種子的，src run）。這派預設那張（start）、送的（gift）算擁有
@@ -431,13 +431,13 @@ async function runSize(browser, w, h) {
       await jsClick(page, '[data-a=push]');
       const dn = await driveToNight(page, pickSeeds);
       const r = await C(page, () => { const r = window.__lab.run, Cn = window.DipLabContent; return { talent: r.talent || null, atk: r.atk, def: r.def, maxHp: r.maxHp, hp: r.hp, money: r.money, spent: r.stats.spent | 0, earned: r.stats.earned | 0,
-        plea: r.plea, relicPick: r.relicPick, goldAdd: r.goldAdd, seeds: (r.seeds || []).slice(), bag4: r.bag.slice(0, 4), giftsIn: r.bag.filter(id => Cn.gifts.hall.includes(id)).length, safety: !!r.safety, retryLeft: r.retryLeft,
+        plea: r.plea, relicPick: r.relicPick, goldAdd: r.goldAdd, seeds: (r.seeds || []).slice(), bag4: r.bag.slice(0, 4), giftsIn: r.bag.filter(id => (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, 'hall') : Cn.gifts.hall).includes(id)).length, safety: !!r.safety, retryLeft: r.retryLeft,
         bar: (document.querySelector('.lb-night .nh .sub') || {}).textContent || '' }; });
       const barWant = fill(x.pleaLeft, { n: 1 }) + fill(x.pleaSpare, { n: 1 });
       if (want(4)) {
-        const ok4 = dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: 4, max: 4 }) && dn.seeds.picked === 4 && J(r.talent) === J({ atk: 1, hp: 1, plea: 1, money: 1 }) &&
+        const ok4 = dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: x.giftN, max: 4 }) && dn.seeds.picked === 4 && J(r.talent) === J({ atk: 1, hp: 1, plea: 1, money: 1 }) &&
           r.atk === b.atk + 1 && r.def === b.def && r.maxHp === b.maxHp + 2 && r.money + r.spent - r.earned === b.money + 500 && r.plea === 1 && r.relicPick === 3 && r.goldAdd === 0.01 &&
-          r.seeds.length === 4 && J(r.bag4) === J(r.seeds) && r.giftsIn === 0 && r.bar.includes(barWant);
+          r.seeds.length === 4 && J(r.bag4) === J(r.seeds) && r.giftsIn === Math.max(0, x.giftN - 4) && r.bar.includes(barWant);
         record(4, size, ok4 && !errs(page).length, `到來客 ${J(dn)}；新帳號 ${J(b)}；這一趟 ${J(r)}（來客條要含「${barWant}」）；${errTx(page)}`);
       }
       if (want(9)) {
@@ -503,7 +503,7 @@ async function runSize(browser, w, h) {
       const t1 = await C(page, () => ({ info: (document.querySelector('.lb-foot.info') || {}).textContent || '', offon: (document.querySelector('.lb-foot.info .cx-offon') || {}).textContent || '' }));
       const infoWant = fill(x.best, { n: e.far }) + '・' + x.offBest;
       const ok = o0 && o0.pressed === 'false' && o0.t === x.off && o0.h >= 44 && o1.pressed === 'true' && o1.off === true && o1.stored === true && t0 === x.offOn &&
-        dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: 4, max: 3 }) && dn.seeds.picked === 3 && r.seeds === 3 && !r.talent && r.atk === b.atk && r.maxHp === b.maxHp && !r.relicPick && !r.goldAdd && !r.plea && r.off &&
+        dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: x.giftN, max: 3 }) && dn.seeds.picked === 3 && r.seeds === 3 && !r.talent && r.atk === b.atk && r.maxHp === b.maxHp && !r.relicPick && !r.goldAdd && !r.plea && r.off &&
         ended && e.off === 1 && e.gain > 0 && e.xp === xp0 + e.gain && e.far === e.reached && m.includes(x.partOff) && t1.info.startsWith(infoWant) && t1.offon === x.offOn;
       record(5, size, ok && !errs(page).length, `開關 ${J(o0)} → ${J(o1)}；標題「${t0}」；到來客 ${J(dn)}；這一趟 ${J(r)}（新帳號 ${J(b)}）；打完 ${ended} ${J(e)} 明細 ${J(m)}；重新整理 ${J(t1)}（要「${infoWant}…」）；${errTx(page)}`);
     } catch (e) { record(5, size, false, 'error ' + e.message); }
@@ -720,9 +720,9 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h);
     let later = null;
     try {
-      await openTitle(page, Q());
+      await openTitle(page, Q('&fast=1&apex=0'));   // v6 第 3 段：點老闆換的三派三選一＝7 星那條（出貨的輔助牌是那派兩張挑一張，e2e-apex 驗）
       await seedRun(page, { ace: 'hall', idx: 0, ownAces: ['pearl'] });
-      await openTitle(page, Q());
+      await openTitle(page, Q('&fast=1&apex=0'));
       await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night'); await sleep(1500);
       await C(page, () => window.__lab.stageAction('talk:owner')); await sleep(500);
       await jsClick(page, '.lb-sheet.owner [data-a=swap]');
@@ -1086,7 +1086,8 @@ async function runSize(browser, w, h) {
         const s = await C(page, () => { const r = window.__lab.run, p = r && r.pending; return { scr: window.__lab.screen(), one: !!document.querySelector('#panel > .lb-sheet.one [data-i]'),
           rel: !!document.querySelector('.lb-sheet.relics [data-r]'), rw: !!document.querySelector('#panel .lb-sheet.reward'), cx: !!document.querySelector('.lb-sheet.cxcard'),
           lv: !!document.querySelector('.lb-sheet.level [data-lv]') && !document.querySelector('.lb-sheet.level.arming'), nx: !!document.querySelector('.lb-dq .nx.on'),
-          stall: !!(p && p.type === 'stall'), live: !!document.querySelector('.cx-live'), go: !!document.querySelector('.lb-night [data-a=go]') && !window.__lab.going(), pos: r ? r.pos : null }; });
+          stall: !!(p && p.type === 'stall'), ap: !!document.querySelector('.lb-sheet.apxpick [data-a=ok]'), live: !!document.querySelector('.cx-live'), go: !!document.querySelector('.lb-night [data-a=go]') && !window.__lab.going(), pos: r ? r.pos : null }; });
+        if (s.ap) { await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(1500); continue; }   // v6 第 3 段：序章打完、第 1 位開打前跳挑王牌面板＝照真玩家按「就帶這張」
         if (stop(s)) return s;
         if (s.rw) { await passLoot(page, { until: 'choice', ms: 8000 }); continue; }
         if (s.one) await jsClick(page, '#panel > .lb-sheet.one [data-i="0"]');
