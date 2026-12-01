@@ -212,3 +212,48 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-012.json`；30 張 60 鍵（全為 CJK 卡）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/60（傳播延遲），之後 **60/60 一致**；`front-check` 前台起初 0→5/30（worker 邊緣快取），數分鐘後 **30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 30 處。
 - 本工作階段 WebSearch 合計約 98 次（研究層 rw-011 45、rw-012 42，主線 11）。
+## rw-013（30 張，中日韓台：梅艷芳 3、梶浦由記 3、森進一、椅子樂團、楊乃文 2、武蔵野タンポポ団、比屋定篤子、江蕙 2、沢田研二、河合奈保子、洪佩瑜、浅川マキ、清水靖晃、渋谷毅 2、渡辺真知子、渡辺貞夫 7、渡辺貞夫 & チャーリー・マリアーノ）— r7
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋15＝39 次；none 只有渋谷毅《Shibuyan》sound。AllMusic、jazzmusicarchives、All About Jazz、Tower、博客來、誠品、關鍵評論網、VGMdb、ANN 403；disk-union.jp 本環境連不上（ENOTFOUND）。
+- **主線補查**（WebSearch 9 次＋curl 商品頁，facts 標【主線補查】）：渋谷毅《Shibuyan》（Hoy-Hoy Records 再發文案：鋼琴獨奏、1982 年アケタの店錄、明田川荘之錄 26 小時帶子、停琴與復出經過、標準曲取向）→ story ok；楊乃文《Silence》（中文維基編曲分工、Apple Music 編輯介紹電吉他掃弦）→ sound ok；洪佩瑜《明室》（Blow 發片稿：陳建騏低限製作、聲子蟲同步錄音、陳君豪電子編曲、羅蘭．巴特）→ sound ok；比屋定篤子（otonano 鳥居真道：MPB／Minas／soft rock／Stereolab）→ sound ok；沢田研二（Apple Music、note 樂迷逐曲：小調抒情、女聲對答、井上堯之樂團 riff）→ sound ok；梅艷芳《飛躍舞台》（網易、香港維基：黎小田原創過半、〈不信愛有罪〉林哲司原曲）；浅川マキ（樂迷逐曲：坂本龍一風琴、つのだ☆ひろ、萩原信義木吉他）；江蕙兩張（KISS 電台文案、樂評轉載）。
+- 事實裁定：「烈焰紅唇」卡＝1987 粵語碟，不混 1988 國語碟；森進一《全曲集》不寫總首數；武蔵野タンポポ団不寫發行月日（三說互斥）、寫成現場拼貼盤；江蕙《紅線》不寫廠牌；河合奈保子 David Foster 不是製作人；清水靖晃 Vian 盤名由來、Power Station、坂本參與無據不寫；浅川マキ不寫錄音地點天數；渡辺貞夫 Round Trip 不寫 Newport 年份、My Dear Life 不寫廠牌第一號、Iberian Waltz 不寫作曲人、My Romance 編制兩說不寫；渋谷毅《ドリーム》不寫廠牌（兩說）。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 7 處，改動檔 `review-rw-013.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 河合奈保子《Daydream Coast》 | 鉤子「第一次把整張專輯搬到洛杉磯錄」→「第一張海外錄音專輯，整張在洛杉磯錄成」；刪 Oricon 榜位，改「日本コロムビア海外錄音系列第一彈」 | 研究稿原述是コロムビア海外錄音第 1 彈；榜位不佔篇幅 |
+| 清水靖晃《L'Automne à Pékin》 | 「Cole Porter 的〈Night and Day〉、〈As Time Goes By〉」→ 補「Herman Hupfeld 的」；刪「替它們」壓回 239 字 | 〈As Time Goes By〉非 Porter 作品 |
+| 渋谷毅《Shibuyan》 | 「Monk 的〈Misterioso〉與〈Old Folks〉」→ 調序，〈Old Folks〉不掛 Monk | 原句讀成 Monk 作品 |
+| 渡辺貞夫《Dedicated to Charlie Parker》 | 刪「沒有巴西曲也沒有弦樂」 | 寫作層推論，研究稿無此句 |
+| 渡辺貞夫《My Dear Life》 | 鉤子「播了十六年半的廣播節目」→「資生堂贊助的 FM 東京節目《渡辺貞夫マイ・ディア・ライフ》，把名字借給了這張唱片」；末句改「班底從前一年的東京樂手換成西岸樂手」壓回 232 字 | 節目 1972–1989，1977 年尚未播滿十六年半 |
+
+其餘逐張四問無改，研究稿逐條對過：性感形象與百變、《血疑》赤色、原創比例提高、劇情與音樂反差、七章組曲、虛構語言吟唱、經紀人要他磨嗓、休團復團拿金曲、雪梨念遺傳學 pub rock、電吉他掃弦、一次性的團、MPB 與 Stereolab、重感冒延後錄音、首次男女對唱、黃金組合第一張、海外錄音、羅蘭．巴特、萩原信義木吉他、好萊塢諷刺與讚美、26 小時帶子、鹿兒島 Pannonica、第一次自由寫〈ブルー〉、慶應學生主辦、十三回忌、日本爵士 LP 第一張暢銷、FM 東京節目、歌本抒情、芸術祭大賞、單槍匹馬到紐約、Mariano 寄住。30 張前四字互異。QA 殘留：沢田研二〈再会〉「会」是日文原題，照實不改。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-013.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 28 處。
+
+## rw-014（30 張，中日韓台：渡辺香津美 7、滅火器 2、澤野弘之 2、濁水溪公社 2、濱瀬元彦、濱田金吾、煙雨飄渺、熊仔、爆風スランプ、犬神サーカス団、王心凌 2、王若琳、玖壹壹、珂拉琪、理想混蛋、瑪啡因、甜約翰 2、生活向上委員会大管弦楽団、生祥樂隊）— r7
+
+- 研究：3 支 Sonnet，WebSearch 15＋15＋15＝45 次；none：煙雨飄渺《霧島》三塊、瑪啡因《紡織人》三塊、犬神サーカス団／理想混蛋／生活向上委員会 sound。AllMusic、jazzmusicarchives、Progarchives、allaboutjazz、新聞鏡、Dcard、KKBOX、關鍵評論網、Discogs 403。
+- **主線補查**（WebSearch 11 次＋curl 商品頁與報導，facts 標【主線補查】）：煙雨飄渺（五大唱片商品頁：高雄 emo rock、第二張、畢業前的迷惘與霧島意象、四人編制）→ what／story ok，sound thin；瑪啡因（Hit Fm 專輯資料庫文案：紡織機比喻命運、時鐘聲時間感、合成器電吉他變拍豎笛）→ 三塊 ok；理想混蛋（Blow 發片稿：塔羅「愚者」、建廷被放鳥、電木混合；專訪摘要：Bling Bling 饒舌合成器、騎士墜鬼馬弦樂 2-step）→ ok；生活向上委員会（nobuoo note、K's Jazz Days：13 人、雙鼓雙貝斯、A列車改造、四分之一偽惡一半求怪四分之一正統）→ ok；犬神サーカス団（bokusatsu 全曲評：見世物小屋口上、口白與歌聲兩極、昭和歌謡、三拍子）→ sound ok；《進擊的巨人》（澤野粉絲站 credits：鼓、貝斯、兩吉他、弦樂、六支法國號、[nZk] 管弦、各曲歌手）→ sound ok；Ganaesia（アドリブログ：山木秀夫高亢小鼓、失真吉他、Bruford 式變拍）；滅火器兩張（小白兔唱片文案、BIOS monthly 專訪：一氣呵成的概念作、退伍後一年的痛苦、驚嘆號、開場小號重現入伍）。
+- 事實裁定：Endless Way 不寫「第一張全收原創」、不寫原盤月日；KYLYN 團名由來、Ganaesia 借人與 Miles 邀約、Spice of Life「節奏組重聚」無據不寫；滅火器《海上的人》不寫「詞曲全出自楊大正」（曲有共同作曲）；《再會！青春》〈心內話〉合作者兩說（瑪莎／十九兩）不寫；鋼彈 UC 不寫永井一郎、〈EGO〉；珂拉琪〈萬千花蕊慈母悲哀〉屬前作不寫；生祥《我庄》不寫「入圍五項」與嗩吶；甜約翰、理想混蛋、瑪啡因不寫發行日與募資數字；濁水溪公社《臭死了》查無專輯層級聲音，**薄寫上線**（以 2001 年人事轉折與樂團整體聲音交代，明寫「樂團整體」）。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 3 處＋fix-spacing 1 處，改動檔 `review-rw-014.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 濁水溪公社《鄉土．人民．勃魯斯》 | 「得獎報導列出最佳專輯、最佳樂團與評審團獎」→「最後拿下最佳專輯、最佳樂團與評審團獎」 | 【主線補查】WebSearch 1 次＋Blow 吹音樂第六屆金音完整獲獎名單，三項皆為得獎 |
+| 澤野弘之《進擊的巨人》 | 鉤子「澤野弘之用銅管寫出巨人的尺度」→「六支法國號、一整個管弦樂團，再加上鼓、貝斯與兩把吉他」 | 原鉤子只來自搜尋摘要的英文部落格，改用 credits 事實 |
+| 渡辺香津美《The Spice of Life》 | 「常被拿來和《Discipline》時期的 King Crimson 相比」→「被樂迷拿來……」 | 出處是 Progarchives 使用者評論 |
+| 澤野弘之《鋼彈 UC》 | fix-spacing 補「ガンダム UC」空格 | 卡池格式 |
+
+其餘逐張四問無改，研究稿逐條對過：管樂加進樂團、高亢小鼓、17 歲天才、PIT INN 每週 session、單身飛紐約、無鍵盤三重奏、Mainieri 看現場、飄蕩的迷惘、驚嘆號、旋律先立、法國號、團長離團（薄寫）、入圍五項當屆最多、貝斯居中、數原晉短號、霧與島、BOWZ 豹子膽、強力節奏組、口白與歌聲、十個戀愛階段、ABBA 當參考、不喜歡被叫爵士歌手、六千塊破電腦、阿嬤與奶奶、塔羅愚者、經線緯線、Dear John、城市旁觀者、雙鼓雙貝斯、離庄回不了家。30 張前四字互異。QA 殘留：生活向上委員会「会」是日文團名，照實不改。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-014.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀前幾次 0/60（傳播延遲約 5 分鐘），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 25 處。
+- 本工作階段（r7）WebSearch 合計約 104 次（研究層 rw-013 39、rw-014 45，主線 20）。
