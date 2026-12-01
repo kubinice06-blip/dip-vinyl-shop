@@ -7,6 +7,13 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{5,6}.json,kv-before-rw-01{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{5,6}*`、onboarding manifest 同步 53 處（rw-015 28、rw-016 25）。
 - **驗證**：`kv-token-check` exit 0；KV 120 鍵 `wrangler@4 kv bulk put --remote` Success，回讀 120/120 一致（寫後 1–2 分鐘才讀到）；front-check 前台 60/60、CURATED 0。WebSearch 本工作階段約 105 次（研究 85、主線 20）。
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-017、rw-018 上線（60 張，r9）
+
+- **rw-017**（角松敏生 3、譚詠麟 4、越美晴 2、鄧麗君 2、鈴木弘 2、趙一豪、郭英男、野孩子 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 5 處；主線補查 趙一豪、生命之環（Apple Music 編輯介紹）、Gold Digger／Sea Breeze（Mikiki）、ディランにて、niyago、咒語、夜官巡場；《長江水》薄寫。
+- **rw-018**（閃靈 4、陳明章 3、陳慧嫻 2、陳綺貞 2、電気グルーヴ 2、東邪西毒、無間道、非常階段、頭脳警察 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 7 處；主線補查 東邪西毒、Sunglow、華盛頓砍倒櫻桃樹、我是雷光夏、華麗的冒險；天蠶變、陳慧嫻 2、阮嘸 等聲音薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{7,8}.json,kv-before-rw-01{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{7,8}*`、onboarding manifest 同步。
+- **驗證**：QA 0 問題（殘留為日文原題、盤名、金庸寫法誤報）；`kv-token-check` exit 0，KV 120 鍵 bulk put Success、回讀逐字一致、front-check 前台 60/60。WebSearch 約 105 次（研究 83、主線 22）。
+- **待店主處理**：鈴木良雄《Touch of Rain》seed 年份 1985，MusicBrainz 首發 1986-03-21（簡介寫 1986）；陳小雲《舞女》seed 年份 1984，中英文維基 1985（簡介寫 1985）。seed 未改。
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-019、rw-020 上線（60 張，r10）
 
 - **rw-019**（顧媚、高中正義 2、高橋幸宏 3、黃霑《黃飛鴻》原聲帶、齊秦 2、김수철 2、산울림 3 집等中日韓台 30 張）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 6 處；主線補查黃小楨（迷誠品專文）、黃鶯鶯、黃乙玲、《불림소리》；黃乙玲、黃鶯鶯、《불림소리》聲音薄寫。黃霑獎項更正為第 28 屆金馬最佳電影音樂。
