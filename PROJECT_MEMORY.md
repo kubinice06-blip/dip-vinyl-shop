@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-029、rw-030 上線（60 張，r15）
+
+- **rw-029**（Clipse 3、Coldplay 3、Common 3、Converge 3、Crass 3、Chrisye 2、Circle Jerks 2、Count Basie 2、Colin Davis 2、CCR 2、Haskil、Les Misérables 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 10 處（軌序 3、銷量 1、Badai 分唱與「加進新歌」無據改、版本雜項 1）；主線補查 A Rush of Blood、Be；Sabda Alam、City、Les Misérables、Les Troyens 聲音薄寫。無留置。
+- **rw-030**（Bowie 4、Danny Brown 3、CCR 2、Current 93 2、Mayfield 2、Cypress Hill 2、Niemen 2、Darkthrone 2、Dave 2、Dave Holland 2、CSN、CSNY、Culture、Cybotron、D'Angelo 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；主線補查 Two Sevens Clash、Enter、Conference of the Birds；Sukces、CCR 同名首作 聲音薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{29,30}.json,kv-before-rw-0{29,30}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{29,30}*`、`publish-stage/kv-rw-0{29,30}-20261201.json`、onboarding manifest 同步 10 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀逐字一致、前台 60/60。WebSearch 55 次。
+- **待店主處理**：David Bowie《Blackstar》seed 年份 2015 實為 2016 年 1 月 8 日發行（2015 年錄音），未改 seed。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-035、rw-036 上線（60 張，r18）
 
 - **rw-035**（Fela Kuti 5、Fingers Inc.、Fito Páez、Fleet Foxes 2、Francis Lai、Battiato 2、Frank Ocean、Françoise Hardy、Freddie Hubbard 6、Freddie King 3、Fritz Busch、Fritz Reiner 6）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 13 處；Beasts、I.T.T.、Freddy King Sings 聲音薄寫；Lai 原聲台灣片名用《男歡女愛》。
