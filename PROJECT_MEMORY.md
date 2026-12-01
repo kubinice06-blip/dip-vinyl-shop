@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-029～036 上線 400 張（p5）
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Objekt … The John Carter Octet，經典度≥4）。寫作 16 支 Opus（每批 2 組 × 25，同時最多兩批在飛），主線逐張審稿改 65 處（pl-029 2、030 2、031 11、032 29、033 9、034 6、035 2、036 4；031／032 大半是第二句沒寫盤名，pl-034 起派工詞加「第二句一定要出現盤名《》」後歸零）。寫作層 flag 處理：OMD 兩組重複卡銷量矛盾、Prokofiev「世上唯一」、Comsat Angels「影響 U2」、Thad Jones 葛萊美年份等一律收窄不加料。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-029～036.json,kv-before-pl-029～036.json}`、`desc-tools/batches/{cards,output}/pl-0(29|3[0-6])-*.json`、onboarding manifest description.text 同步 202 處。
+- **驗證**：`kv-token-check` exit 0；KV 寫 400 鍵（desc2，無 desc4／CJK 卡），回讀 400/400 一致；front-check 前台 400/400 新稿、CURATED 0；`before` 時 0 張被別線改過。
+- **建議**：Snapline《Party Is Over, Pornostar》舊稿只有版本／曲長／標籤，日後改判 rewrite 走研究。OMD／Orchestral Manoeuvres in the Dark 兩組重複卡留本機判斷。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-023、rw-024 上線（60 張，r12）
 
 - **rw-023**（Art Blakey 6、Art Pepper 3、Rubinstein 3、Michelangeli 2、Toscanini 3、Augustus Pablo 3、B.B. King 4、Ash Ra Tempel、ATΩMEGA、Aunt Sally、Autopsy、Bad Brains、Bad Bunny）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 63 處——寫作層 22 張全文漏《》盤名，主線逐張補進第二句再壓回 240；Rubinstein 夜曲年齡算錯刪除、Toscanini《英雄》鉤子改用可證事實。主線補查 Bad Brains、This Is Augustus Pablo、英雄 1953（仍薄寫）。
