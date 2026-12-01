@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-011、rw-012 上線（60 張）
+
+- **背景**：desc-rewrite 線（`batch-progress/desc-rewrite-20261201/`）工作階段 r6 領 rw-011、rw-012（中日韓台：山口百恵、日本爵士、張國榮、張惠妹、林強原聲 4、松任谷由実 4、梁靜茹、桑布伊等）。
+- **做了什麼**：每批研究 3 支 Sonnet → 主線補查 thin／none → 寫作 2 支 Opus（鉤子開頭、聲音段）→ 機器 QA → 主線逐張審稿 → KV。**rw-011**：主線補查張亞東、廿四味、康士坦的變化球、左小祖咒（推翻研究層「陳珊妮合唱查不到」）；崔萍、張露、指南針、《為妳鍾情》聲音查不到薄寫；審稿改 8 處。**rw-012**：主線補查梅艷芳（條目名《梅艷芳》又名《似水流年》）、梁靜茹 2、桑布伊、林強《地球最後的夜晚》、ユーミン 3；審稿改 5 處。裁定與審稿表在 `rulings.md`。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{1,2}.json,kv-before-rw-01{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{1,2}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；兩批各 60 鍵（desc2＋desc4）`wrangler@4 kv bulk put --remote` Success，回讀逐字一致、front-check 前台 30/30 新稿、CURATED 0。WebSearch 本工作階段約 98 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線（desc-polish）s3：pl-013～020 上線 400 張
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Doldrey … Joe Morris）；寫作 16 支 Opus（每批 2 × 25，同時最多兩批在飛），主線逐張審稿改 20 處（013 5、014 0、015 2、016 5、017 0、018 2、019 4、020 2；細目 rulings）。寫作層 flag 7 張，主線一律只刪／收窄不加料（Gerry Mulligan《Night Lights》「整場只彈鋼琴」收窄成「也坐到了鋼琴前」、Jimmy Smith 曲目計數、Drakkar 銷量矛盾等）。新裁定：刪曲長後仍 ≥150 字就刪，會掉到 150 下才留。
