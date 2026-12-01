@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-009、rw-010 上線（60 張，工作階段 r5）
+
+- **做了什麼**：照 `batch-progress/desc-rewrite-20261201/PLAN.md`「每一批」跑 rw-009（周雲蓬、沖繩民謠 4、回聲樂團、坂田明 4、台灣樂團、日本爵士、鋼之鍊金術師、魯邦三世、姚莉、姫神等）與 rw-010（孫燕姿、宇多田ヒカル 5、宇宙人、宮間利之 3、富樫雅彦 3、小澤征爾 3、尾崎豊 2、山下洋輔 3 等）：研究 6 支 Sonnet、寫作 4 支 Opus、主線補查（唄ウムイ、夕陽武士《風》、宇宙人同名、我要的幸福等）、主線逐張審稿（rw-009 改 9 處、rw-010 改 7 處，細目在 `rulings.md`）。無留置；薄寫照實（祝い酒、おもいで酒 無聲音段）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-009.json,review-rw-010.json,kv-before-rw-009.json,kv-before-rw-010.json}`、`desc-tools/batches/{cards,research,output}/rw-0{09,10}*`、onboarding manifest description.text 同步。
+- **驗證**：`kv-token-check` exit 0；KV 120 鍵（desc2＋desc4，全為 CJK 卡）bulk put Success，回讀 120/120 一致（寫後數分鐘才讀得到，單鍵 GET 比 bulk get 更晚）；front-check 前台 60/60 新稿、CURATED 0。WebSearch 本工作階段約 89 次（研究 76、主線 13）。
+- **待店主處理**：宮間利之とニューハード《New Herd》seed 年份 1969，Discogs／MusicBrainz／c133 選卡紀錄都是 Three Blind Mice 1974 盤，簡介已照 1974 寫，seed 年份未改。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線建線＋rw-001、rw-002 上線（60 張）
 
 - **背景**：11-18 重判（`batch-progress/desc-retriage-20261118/`）severe 51／rewrite 9874／polish 3530／keep 256；rewrite 主因沒寫聲音、主體不是專輯。本線做 severe＋rewrite，先做經典度 ≥4 的 5576 張；做法照嚴重簡介線（研究 → 鉤子開頭寫作 → 主線審 → KV），規則以 `desc-tools/prompts/general-desc-base.md` 為準。
