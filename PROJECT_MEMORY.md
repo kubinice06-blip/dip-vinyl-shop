@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-005、rw-006 上線（60 張，s3）
+
+- **rw-005**（Copland／Khachaturian／Stravinsky 自指、Ado、AKG、BUDDHA BRAND、郭芝苑、周文中、呂泉生、許常惠、黃秉冀、傅聰、鄭明勳 2、台灣嘻哈 6 等）：上線 30（KV 回讀 60/60、前台 30/30，CURATED 0），審稿改 4 處；主線補查 LU1、Leo王、hello nico、Double X、樂典06、黒船、呂泉生、葛仲珊；許常惠《鄉愁三調》、呂泉生《中華兒童歌謠》薄寫。
+- **rw-006**（OGRE、Pizzicato Five、S.E.N.S.、THE BACK HORN、蕭泰然、陳銀淑、中国火Ⅰ、林尹燦、李雲迪、あがた森魚 2、かぐや姫 2、オフコース 2、ゴダイゴ、サザン、ザ・ピーナッツ、ジョージ大塚等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 11 處；主線補查蕭泰然（樂典05）、THE BACK HORN、中国火Ⅰ、三階建の詩、Sea Breeze（電鋼琴是市川秀男）；中国火Ⅰ 只寫陣容不寫音色。無留置。
+- 待店主參考：Double X《白痴的謊言》seed genres 標 hiphop／electronic，實為龐克（本線不動 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-00{5,6}.json,kv-before-rw-00{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-00{5,6}*`、onboarding manifest 同步 36 處（rw-005 11、rw-006 25）。WebSearch 本工作階段約 104 次（研究 88、主線 16）。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-021～028 上線 400 張（p4）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Joe Pass … O.V. Wright，經典度≥4）。寫作 16 支 Opus（每批 2 組 × 25，同時最多兩批在飛），主線逐張審稿改 41 處（pl-021 11、022 7、023 4、024 4、025 4、026 4、027 2、028 5），細目在 `rulings.md`。主要判準：正文與鉤子重複就刪、版本／再版／封套／總長雜項刪、新鉤子帶出舊稿沒有的數字就換（Luomo「七十七分鐘」）、舊稿事實可疑不上網查證，改成不宣稱（Method Man《Tical》的 Mary J. Blige 合唱版不在原碟）。刪雜項後低於 150 字的 4 張（Lawrence English 142、Ngọt《Gieo》148、Northaunt 147、Maeror Tri 126／原 123）照收不湊字。
