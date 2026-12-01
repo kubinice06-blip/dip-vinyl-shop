@@ -109,3 +109,11 @@
 - Memphis Jug Band：正文樂器與鉤子重複，刪。Meshuggah《ObZen》：鉤子補「鼓手」。
 - Maeror Tri《Myein》126 字（原 123），照收。QA 硬傷：Mark Fry「編號的詩節」、Mel Tormé「迷你」、Mercury Rev「2001 年 9 月 11 日上市」（日期本身就是故事）皆照收。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
+
+## pl-027（p4）
+
+寫作 2 組 Opus 各 25；字數 165–240；unchanged 0；flag 0。主線審稿改 2 處（`review-pl-027.json`）：
+- Miles Davis《Miles Ahead》：刪原版封面照與換封面經過（封套／版本雜項），182 字。
+- Mystic Siva：刪 2013 年找回混音母帶、重製版沿革（版本雜項）。
+- QA「軌序」是 Tubular Bells「疊錄約 274 軌」（錄音故事），照收。Mirthrandir 留一句刻紋冷知識（上限一句）照收；Weinberg 鉤子「從遺忘裡拉出來」是舊稿原句，照收。Nadja《Corrasion》165（原 176）照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 27 處。
