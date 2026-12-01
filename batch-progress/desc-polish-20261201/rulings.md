@@ -311,3 +311,21 @@
 - Bloc Party《Intimacy》：刪英國榜位。Błoto《Erozje》：「8 月 3 日深夜」日期到日改「8 月某天深夜」。
 - 看過照收：Björk《Gling-Gló》白金與廠牌最暢銷是地位；Blue Sky Black Death《Glaciers》「13 分鐘長曲發展成整張」是故事。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 39 處。
+
+## pl-049（p7）
+
+寫作 2 組 Opus 各 25；字數 157–240；unchanged 0；flag 0。主線審稿改 13 處（`review-pl-049.json`）：
+- Chet Baker《The Trumpet Artistry》：鉤子是「十吋併十二吋」的規格雜項，改用舊稿的編制聲音句（Brookmeyer、Shank 疊管樂厚度），刪 Pacific Jazz 目錄整併。
+- Butthole Surfers：鉤子用金唱片，改成同稿的 Modern Rock Tracks 冠軍（地位），正文刪重複。Cameo：刪金唱片與 Billboard 200 名次，留 R&B 榜冠軍。
+- 雜項刪除：Brock Berrigan 最短曲〈Prologue〉27 秒（總長與曲數留，短曲就是形式；154）、BTS〈Skit〉三分鐘、Buffalo Nichols 的 Fat Possum 沿革（163）、Butcher Brown 封面設計者（150）、CALM 總長與附贈繪本、Charli XCX 單曲榜位、Chaseiro 2018 年 CD 再版、CIRCULAR《Moon Pool》總長。
+- 看過照收：Caedmon 壓 500 張、二手價 1500 英鎊是故事（私壓到被藏家發掘）；Hannibal「三首超過 15 分鐘的長篇構成主體」是形式。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-050（p7）
+
+寫作 2 組 Opus 各 25；字數 152–240；unchanged 0；寫作層 flag 1。主線審稿改 8 處（`review-pl-050.json`）：
+- Clairo《Charm》：刪同日多版本（黑膠、卡帶、SHM-CD、盒裝）與重複的現場合奏句。Comus：刪曲長與 23 秒過場（168）。concrete concrete：刪曲長與致謝名單（163）。
+- Commodores、Crown Heights Affair：刪榜位。Dälek：刪 2024 年重發。Deepchord《Functional Designs》：刪限量版冊子。
+- flag：concrete concrete 舊稿鉤子「混音送東京」與正文「母帶在東京」矛盾，寫作層只留母帶，照收。Kawka 鉤子改成生日禮物、2006 年才聽全曲留在正文，照收。Dark Matter「出自廠方的描述」是聲音描述的依據，不是樂評封號，照收（152）。Deepchord《Functional Designs》鉤子「電線雜訊」與正文矛盾，寫作層改「環境聲」照收。
+- QA「盤號」是 Deathprod《Compositions》曲目編號誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。

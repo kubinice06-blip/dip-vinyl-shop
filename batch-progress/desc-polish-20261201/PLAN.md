@@ -94,8 +94,8 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-046 | 其餘（Andrew Hill … Augustus Pablo） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
 | pl-047 | 其餘（Autechre … Bill Laswell） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
 | pl-048 | 其餘（Bill Laswell … Boris） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
-| pl-049 | 其餘（Boston … CIRCULAR） | 50 | | 待做 |
-| pl-050 | 其餘（Claire Chase … Deepchord） | 50 | | 待做 |
+| pl-049 | 其餘（Boston … CIRCULAR） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 13 處；CURATED 0） |
+| pl-050 | 其餘（Claire Chase … Deepchord） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
 | pl-051 | 其餘（Deftones … Early Day Miners） | 50 | | 待做 |
 | pl-052 | 其餘（Earth … Evan Parker & Barry Guy） | 50 | | 待做 |
 | pl-053 | 其餘（Evan Parker & Paul Lytton … Giora Feidman） | 50 | | 待做 |
