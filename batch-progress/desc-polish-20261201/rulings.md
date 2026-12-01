@@ -71,3 +71,20 @@
 寫作 2 組 Opus 各 25；字數 164–239；unchanged 0；flag 0。主線審稿 0 處：
 - 看過照收：Edmond Hall「第一次以領班身分」現行稿指涉不清，寫作層改成「兩場裡有他第一次以領班身分進行的錄音」，不上網查證、照收；ELP 首作刪〈The Barbarian〉作曲掛錯名一段、Costello《King of America》刪 Columbia 另錄單曲一句，都是為壓字數刪次要細節。
 - QA 硬傷「鉤子禁詞 我」是 Ensemble Organum「額我略」誤報。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 29 處。
+
+## pl-015（s3）
+
+寫作 2 組 Opus 各 25；字數 160–240；unchanged 0；flag 0。主線審稿改 2 處（`review-pl-015.json`）：
+- Fairuz《Maarifti Feek》：刪 Joseph Harb 時「Ziad Rahbani以及」黏掉半形空格，補上；補完 241 字，「被安置在」改「放在」壓回 240。
+- 其餘看過照收：Flipper's Guitar「澀谷系的起點」、Flume「future bass 原型聲響」、Petrowsky「東德自由爵士之父」、Eurythmics「指標聲響」改「常被視為」；Fiona Apple《Tidal》舊鉤子把出道與領獎混成同一年，寫作層換鉤子已避開；Forhill 現行稿 151 字，維持短稿 160。
+
+## pl-016（s3）
+
+寫作 2 組 Opus 各 25；字數 169–240；unchanged 0；寫作層 flag 2。主線審稿改 5 處（`review-pl-016.json`）：
+- Gerry Mulligan《Night Lights》（flag）：現行稿「整場只彈鋼琴、招牌樂器擱著」與一般認知不符（多數曲目仍吹上低音），不上網查證，**只收窄不加料**：改成「招牌是上低音薩克斯風，在這張唱片裡他也坐到了鋼琴前」。
+- Gabby Pahinui《Gabby》（flag）：現行稿把 kī hōʻalu 譯成「夏威夷滑鍵吉他」（實為 slack key），寫作層只留原文 kī hōʻalu，照收。
+- Freddie Gibbs《Alfredo》：鉤子語序拗口改直述，再避開與 Freddie Jackson 撞前四字。
+- God Bless《Cermin》：鉤子「12 分 02 秒」是故事核心（對抗三分鐘情歌），留「長達 12 分鐘」刪秒數。
+- Giorgio Moroder《From Here to Eternity》：QA「發行日到日」照留——鉤子就是〈I Feel Love〉7 月 2 日與專輯 7 月 22 日相隔二十天，日期是故事本身。
+- QA「軌數」是 Garbage「14 軌類比磁帶」（器材，故事本身）；Mulligan & Webster「1959 11 12」是把「一九五九年十一到十二月」改成阿拉伯數字。
