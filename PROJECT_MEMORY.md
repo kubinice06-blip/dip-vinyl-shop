@@ -6,6 +6,54 @@
 - **主要檔案**：`desc-tools/batches/{cards,research,output}/rw-00{7,8}*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-00{7,8}.json,kv-before-rw-00{7,8}.json}`、onboarding manifest 同步 53 處（rw-007 26、rw-008 27）。
 - **驗證**：`kv-token-check` exit 0；KV 120 鍵（desc2＋desc4，全為 CJK 卡）`wrangler@4 kv bulk put --remote` Success，回讀 120/120 一致（寫後約 1–2 分鐘才讀到）；front-check 前台 60/60 新稿、CURATED 0。WebSearch 本工作階段約 94 次（研究 79、主線 15）。
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-009、rw-010 上線（60 張，工作階段 r5）
+
+- **做了什麼**：照 `batch-progress/desc-rewrite-20261201/PLAN.md`「每一批」跑 rw-009（周雲蓬、沖繩民謠 4、回聲樂團、坂田明 4、台灣樂團、日本爵士、鋼之鍊金術師、魯邦三世、姚莉、姫神等）與 rw-010（孫燕姿、宇多田ヒカル 5、宇宙人、宮間利之 3、富樫雅彦 3、小澤征爾 3、尾崎豊 2、山下洋輔 3 等）：研究 6 支 Sonnet、寫作 4 支 Opus、主線補查（唄ウムイ、夕陽武士《風》、宇宙人同名、我要的幸福等）、主線逐張審稿（rw-009 改 9 處、rw-010 改 7 處，細目在 `rulings.md`）。無留置；薄寫照實（祝い酒、おもいで酒 無聲音段）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-009.json,review-rw-010.json,kv-before-rw-009.json,kv-before-rw-010.json}`、`desc-tools/batches/{cards,research,output}/rw-0{09,10}*`、onboarding manifest description.text 同步。
+- **驗證**：`kv-token-check` exit 0；KV 120 鍵（desc2＋desc4，全為 CJK 卡）bulk put Success，回讀 120/120 一致（寫後數分鐘才讀得到，單鍵 GET 比 bulk get 更晚）；front-check 前台 60/60 新稿、CURATED 0。WebSearch 本工作階段約 89 次（研究 76、主線 13）。
+- **待店主處理**：宮間利之とニューハード《New Herd》seed 年份 1969，Discogs／MusicBrainz／c133 選卡紀錄都是 Three Blind Mice 1974 盤，簡介已照 1974 寫，seed 年份未改。
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-013、rw-014 上線（60 張，r7）
+
+- **rw-013**（梅艷芳 3、梶浦由記 3、江蕙 2、楊乃文 2、渡辺貞夫 8、渋谷毅 2 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 7 處；主線補查 Shibuyan（Hoy-Hoy 再發文案）、Silence、明室、比屋定篤子、沢田研二、飛躍舞台、浅川マキ、江蕙兩張。
+- **rw-014**（渡辺香津美 7、滅火器 2、澤野弘之 2、濁水溪公社 2、王心凌 2、甜約翰 2、生祥樂隊等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 3 處＋fix-spacing 1；主線補查 煙雨飄渺《霧島》、瑪啡因《紡織人》（研究層全 none → Hit Fm／五大商品頁補齊）、理想混蛋、生活向上委員会、犬神、進擊、Ganaesia、滅火器兩張；金音獎三項得獎以 Blow 名單確認。濁水溪公社《臭死了》薄寫。無留置。
+- WebSearch 本工作階段約 104 次（研究 84、主線 20）。disk-union.jp 本環境 ENOTFOUND。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{3,4}.json,kv-before-rw-01{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{3,4}*`、onboarding manifest 同步 53 處（rw-013 28、rw-014 25）。
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-005、rw-006 上線（60 張，s3）
+
+- **rw-005**（Copland／Khachaturian／Stravinsky 自指、Ado、AKG、BUDDHA BRAND、郭芝苑、周文中、呂泉生、許常惠、黃秉冀、傅聰、鄭明勳 2、台灣嘻哈 6 等）：上線 30（KV 回讀 60/60、前台 30/30，CURATED 0），審稿改 4 處；主線補查 LU1、Leo王、hello nico、Double X、樂典06、黒船、呂泉生、葛仲珊；許常惠《鄉愁三調》、呂泉生《中華兒童歌謠》薄寫。
+- **rw-006**（OGRE、Pizzicato Five、S.E.N.S.、THE BACK HORN、蕭泰然、陳銀淑、中国火Ⅰ、林尹燦、李雲迪、あがた森魚 2、かぐや姫 2、オフコース 2、ゴダイゴ、サザン、ザ・ピーナッツ、ジョージ大塚等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 11 處；主線補查蕭泰然（樂典05）、THE BACK HORN、中国火Ⅰ、三階建の詩、Sea Breeze（電鋼琴是市川秀男）；中国火Ⅰ 只寫陣容不寫音色。無留置。
+- 待店主參考：Double X《白痴的謊言》seed genres 標 hiphop／electronic，實為龐克（本線不動 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-00{5,6}.json,kv-before-rw-00{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-00{5,6}*`、onboarding manifest 同步 36 處（rw-005 11、rw-006 25）。WebSearch 本工作階段約 104 次（研究 88、主線 16）。
+
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-021～028 上線 400 張（p4）
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Joe Pass … O.V. Wright，經典度≥4）。寫作 16 支 Opus（每批 2 組 × 25，同時最多兩批在飛），主線逐張審稿改 41 處（pl-021 11、022 7、023 4、024 4、025 4、026 4、027 2、028 5），細目在 `rulings.md`。主要判準：正文與鉤子重複就刪、版本／再版／封套／總長雜項刪、新鉤子帶出舊稿沒有的數字就換（Luomo「七十七分鐘」）、舊稿事實可疑不上網查證，改成不宣稱（Method Man《Tical》的 Mary J. Blige 合唱版不在原碟）。刪雜項後低於 150 字的 4 張（Lawrence English 142、Ngọt《Gieo》148、Northaunt 147、Maeror Tri 126／原 123）照收不湊字。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-021～028.json,kv-before-pl-021～028.json}`、`desc-tools/batches/{cards,output}/pl-02[1-8]-*.json`、onboarding manifest description.text 同步 215 處。
+- **驗證**：`kv-token-check` exit 0；KV 寫 400 鍵（desc2 400，這 8 批沒有 desc4／CJK 卡），回讀 400/400 一致；front-check 前台 400/400 新稿、CURATED 0；`before` 時 0 張被別線改過。
+- **下一步**：pl-029 起（另兩個工作階段做 pl-005～020）。
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-011、rw-012 上線（60 張）
+
+- **背景**：desc-rewrite 線（`batch-progress/desc-rewrite-20261201/`）工作階段 r6 領 rw-011、rw-012（中日韓台：山口百恵、日本爵士、張國榮、張惠妹、林強原聲 4、松任谷由実 4、梁靜茹、桑布伊等）。
+- **做了什麼**：每批研究 3 支 Sonnet → 主線補查 thin／none → 寫作 2 支 Opus（鉤子開頭、聲音段）→ 機器 QA → 主線逐張審稿 → KV。**rw-011**：主線補查張亞東、廿四味、康士坦的變化球、左小祖咒（推翻研究層「陳珊妮合唱查不到」）；崔萍、張露、指南針、《為妳鍾情》聲音查不到薄寫；審稿改 8 處。**rw-012**：主線補查梅艷芳（條目名《梅艷芳》又名《似水流年》）、梁靜茹 2、桑布伊、林強《地球最後的夜晚》、ユーミン 3；審稿改 5 處。裁定與審稿表在 `rulings.md`。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{1,2}.json,kv-before-rw-01{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{1,2}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；兩批各 60 鍵（desc2＋desc4）`wrangler@4 kv bulk put --remote` Success，回讀逐字一致、front-check 前台 30/30 新稿、CURATED 0。WebSearch 本工作階段約 98 次。
+
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線（desc-polish）s3：pl-013～020 上線 400 張
+
+- **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑 8 批（Doldrey … Joe Morris）；寫作 16 支 Opus（每批 2 × 25，同時最多兩批在飛），主線逐張審稿改 20 處（013 5、014 0、015 2、016 5、017 0、018 2、019 4、020 2；細目 rulings）。寫作層 flag 7 張，主線一律只刪／收窄不加料（Gerry Mulligan《Night Lights》「整場只彈鋼琴」收窄成「也坐到了鋼琴前」、Jimmy Smith 曲目計數、Drakkar 銷量矛盾等）。新裁定：刪曲長後仍 ≥150 字就刪，會掉到 150 下才留。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-01{3,5,6,8,9}.json,review-pl-020.json,kv-before-pl-0{13..20}.json}`、`desc-tools/batches/{cards,output}/pl-0{13..20}-*.json`、onboarding manifest description.text 同步約 210 處。
+- **驗證**：KV 寫 400 鍵（desc2，無 CJK／desc4），回讀全數一致；pl-017、019 第一次 put 後久等仍 0/50，重送一次才一致（put 冪等，之後 verify 久等不到就重送）。前台 front-check 400/400 新稿、CURATED 0。
+- **下一步**：pl-021～028 另一工作階段在做；之後從 **pl-029** 接。
+
+### 2026-12-01｜dip-vinyl-shop｜desc-polish s2：pl-005～012 上線 400 張
+
+- **範圍**：一般卡簡介輕修線（不上網、只刪改現行句子）第 2 個工作階段，經典度≥4 層 Andy Stott … Dock Boggs，8 批 × 50 張。
+- **做法**：每批 2 支 Opus 寫作（各 25 張）→ `pl.mjs qa` → 主線逐張審（換掉拿封套、藝名、單曲冷知識、客座名單、曲長當材料的鉤子；刪軌序、版本差異、日期到日）→ KV bulk put → 回讀 → 前台比對 → manifest 同步。
+- **結果**：400 張改稿全上線（KV 400 鍵 desc2），回讀 400/400、前台 400/400、CURATED 0；審稿改 50 處（各批明細見 `rulings.md`）；manifest 同步 218 處。寫作層 flag 3（Aerial 重複卡兩張數字不一致→都拿掉數字；AWB「同名單曲」）。
+- **QA 誤報照收**：國字年份轉阿拉伯數字（Indestructible、Blues-ette）、器材「16 軌錄音機」、Current 93 三島忌日（就是故事本身）。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-005～012.json,kv-before-pl-005～012.json}`、`desc-tools/batches/{cards,output}/pl-005～012*`、onboarding manifest 多檔。
+- **下一步**：pl-013～028 由另兩個工作階段在做；之後從 pl-029 接。留給本機：Anna Thorvaldsdottir／Anna Þorvaldsdóttir《Aerial》疑似重複卡。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線建線＋rw-001、rw-002 上線（60 張）
 
 - **背景**：11-18 重判（`batch-progress/desc-retriage-20261118/`）severe 51／rewrite 9874／polish 3530／keep 256；rewrite 主因沒寫聲音、主體不是專輯。本線做 severe＋rewrite，先做經典度 ≥4 的 5576 張；做法照嚴重簡介線（研究 → 鉤子開頭寫作 → 主線審 → KV），規則以 `desc-tools/prompts/general-desc-base.md` 為準。
