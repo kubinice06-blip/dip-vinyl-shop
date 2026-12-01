@@ -630,3 +630,27 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-024.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 8 處。
 - 本工作階段（r12）WebSearch 合計約 73 次（研究層 rw-023 41、rw-024 25，主線 7）。
+
+## rw-029（30 張，經典度≥4：Brotherhood of Breath、Chrisye 2、Circle Jerks 2、City、Haskil、Les Misérables、Clipse 3、Coldplay 3、Colin Davis 2、Common 3、Company Flow、Converge 3、Count Basie 2、Crass 3、CCR 2）— r15
+
+- 研究：3 支 Sonnet，WebSearch 7＋6＋9＝22 次；無 none。thin：Sabda Alam、City、Les Misérables、Les Troyens、A Rush of Blood、Parachutes、You Fail Me 的 sound，Wild in the Streets、Be、Funcrusher、April in Paris 的 story。AllMusic、Pitchfork、Guardian、Gramophone、Progarchives 403；Discogs API 401。
+- **主線補查**（WebSearch 3 次＋curl Stereogum、Albumism，facts 標【主線補查】）：《A Rush of Blood to the Head》（Stereogum 20 週年：鋼琴、貝斯、重鼓、弦樂、假音、潔淨質地與節制殘響；Albumism：吉他更重、鋼琴更突出、〈Clocks〉琶音配合成器；Ken Nelson 分段錄）→ sound ok；《Be》（Qobuz：七〇年代靈魂與靈魂爵士；AOTY 摘錄：加速人聲取樣）→ sound ok；《Sabda Alam》搜尋無具體音色描述，照研究稿薄寫。NPR、Tidal、Sputnik、Slant 原頁抓不到。
+- 事實裁定：Brotherhood of Breath 不寫 Neon 廠牌細節與人員名單；《Badai Pasti Berlalu》是 1977 電影原聲帶（非 1999 Gutawa 重錄），Chrisye 與 Berlian Hutauruk 分唱，不寫 In Chung、Broery、銷量；《Sabda Alam》不寫第幾張；Haskil 不寫手術細節，第 20 號只寫第一樂章自寫裝飾奏、第 24 號與 Magaloff 合寫；《Les Misérables》為 1985 倫敦原卡司錄音，不寫〈Bring Him Home〉為 Wilkinson 而寫；Clipse 新作不寫 Kaws 封面與葛萊美結果；《Hell Hath No Fury》官司刪光；Tippett 寫 1970 錄音；Common《Be》不寫「一張紙」軼事、《Resurrection》不寫改名；Funcrusher 不寫貼紙與大廠回絕；Jane Doe 不寫 Jan Welters、「整整一個月」；Atomic Mr. Basie 寫「專輯獲第一屆葛萊美兩獎」；Feeding of the 5000 寫 1978 年錄成、不寫自組廠牌年份；Penis Envy 不點名主唱；Willy and the Poor Boys 不寫福音。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 10 處，改動檔 `review-rw-029.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| City《City》 | 「靠那首〈Am Fenster〉賣出約 50 萬張」→「最廣為人知的是〈Am Fenster〉」 | 銷量雜項；以專輯為主 |
+| Chrisye《Badai Pasti Berlalu》 | 「由 Chrisye 主唱」→「由 Chrisye 與 Berlian Hutauruk 分唱」；「電影賣座後兩人加進新歌」→「電影賣座後兩人受邀出成專輯」；刪「Teguh Karya」「Chrisye 彈貝斯與吉他」壓字數 | 研究稿：兩人分唱；「加進新歌」無據（英維基：Irama Mas 邀出專輯）；≤240 |
+| Clipse《Let God Sort Em Out》 | 「開場曲寫得極坦白」→「專輯直寫喪親之痛」 | 軌序 |
+| Converge《Jane Doe》 | 刪「收尾的」 | 軌序 |
+| Converge《Axe to Fall》 | 刪「開場」 | 軌序 |
+| Converge《You Fail Me》 | 刪 2016 年《Redux》重混一句 | 版本雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：南非流亡擴編大樂團、Guruh 家一個月寫歌、創作自由條件、爵士鼓手 trading fours、硬蕊摻金屬、Gogow 即興小提琴、錄完一個月後跌倒、作曲家自唱 demo、Jay-Z 不要的節拍、七位數解約、食堂桌面鼓聲、太像上一張、Nelson 聽見歌聲、Eno 每首不一樣、全譜 1969 出版、魔笛加 Jung、退回的節拍、小說盤名、家鄉上嘻哈地圖、老放克黏電子噪音、生命最低點、獨立片段、在自己身上找失敗、大樂團站得住、多次假結尾、拒壓留白、交給女性主唱、苦路與地鐵塗鴉、Putah Creek 童年、扮成 jug band。30 張前四字互異。
+
+### 上線（rw-029）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-029.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），稍後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 8 處。
