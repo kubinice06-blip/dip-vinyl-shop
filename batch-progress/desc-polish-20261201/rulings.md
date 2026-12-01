@@ -91,3 +91,12 @@
 - Kode9 & The Spaceape、Krzysztof Sadowski：末句與鉤子重複，刪。
 - QA「軌序」是 Schulze《Moondawn》「16 軌錄音」（器材，即故事），照收。Laboratorium「19 分 55 秒」改「將近二十分鐘」、Lalgudi 刪伴奏者姓名、Kurt Elling 不補「爵士」，皆照收。Komintern 留一句 credit 冷知識（打嗝與叫喊），上限一句。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
+
+## pl-025（p4）
+
+寫作 2 組 Opus 各 25；字數 142–240；unchanged 0；寫作層 flag 2。主線審稿改 4 處（`review-pl-025.json`）：
+- Luomo《Vocalcity》：新鉤子「六首歌接近七十七分鐘」的總長不在舊稿（舊稿只有單曲長度範圍），算新增數字，換掉；正文去重，170 字（原 217）。
+- Léo Ferré：「第一軌的人聲」改「開場曲的人聲」。lovesliescrushing：刪總長。
+- Lawrence English《Kiri No Oto》142 字（原 158，低於 150）：刪掉的是比喻鉤子與「八首、43 分鐘」，剩下的都是聲音與錄音地，**照收不湊字**（同 pl-002 拍謝少年的判準：不加料；這張沒有可留回的 credit）。
+- flag：LCD Soundsystem「碟鼓」、Lee Moses「the Diciples」疑誤，不上網查證，照舊稿保留。QA「軌序」是 Led Zeppelin II「8 軌小屋」「Plant 那軌人聲」（器材／錄音故事），照收。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
