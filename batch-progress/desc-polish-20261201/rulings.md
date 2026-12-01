@@ -103,3 +103,13 @@
 - Il Rovescio della Medaglia《Contaminazione》：刪雜項後殘留孤句「〈La grande fuga〉是這樣的例子」，刪。
 - Idir《Ay Arrac Nneɣ...》：鉤子「給我們的孩子」觸禁詞「我」，改「獻給孩子們」。
 - 看過照收：Hype Williams《One Nation》首壓 1000 張手寫編號一句是封套雜項，但刪掉會掉到 150 以下，照 pl-013 裁定留著（QA「盤號」即此）；Howlin' Wolf 搖椅封面移進正文、Mojo 排名改「常被視為」；Il Paese dei Balocchi「只壓 1800 張試探市場」是發行故事，留。
+- 結果（pl-018）：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
+
+## pl-019（s3）
+
+寫作 2 組 Opus 各 25；字數 159–240；unchanged 0；寫作層 flag 1。主線審稿改 4 處（`review-pl-019.json`）：
+- Inade《Aldebaran》：刪全長 63 分鐘與開場段 11 分鐘兩處曲長。
+- Inspiral Carpets《Life》：刪自家廠牌 Cow Records 靠 T 恤營運一句（廠牌瑣事，161 字仍 ≥150）。
+- J.D. Emmanuel《Wizards》：刪 2007 年再版 300 張兩週售罄（再版壓片數）。
+- Ivo Papasov（flag）：現行稿中文數字年份改阿拉伯數字，同一事實，照收；正文沿用現行稿 Papazov 拼法。
+- 看過照收：James Brown《Cold Sweat》「第一首放克」與 James Ferraro「vaporwave 先驅」由「公認」改「常被視為」；《Sex Machine》兩個排名改「常被列入史上最佳專輯的榜單」；Jade〈Don't Walk Away〉第 4 名刪了會掉到 180 下，留；Instant Funk「8 軌小品拉進 24 軌重製」是故事本身（QA 軌數誤報）。
