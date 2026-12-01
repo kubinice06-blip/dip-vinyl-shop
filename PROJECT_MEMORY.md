@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-007、rw-008 上線（60 張，工作階段 s4）
+
+- **做了什麼**：照 `batch-progress/desc-rewrite-20261201/PLAN.md`「每一批」跑完兩批中日韓台經典度 ≥4 卡：研究 3 支 Sonnet／批 → 主線補查 → 寫作 2 支 Opus／批 → QA → 主線逐張審 → KV。rw-007（ジョージ大塚、ネーネーズ 2、下村陽子 3、中島みゆき 3、中森明菜 2、久保田利伸 3、井上陽水 2 等）審稿改 4 處；rw-008（伍佰 3、佐藤允彦 2、友川かずき 2、冨田勲、冠宇、周杰倫、周璇、吳鶯音 等）審稿改 7 處。主線補查 10 張（Page 1、コザ dabasa、三上寛、Such A Funky Thang!、把我換成你、單飛、舟唄、白鴿、完美小姐、割れた鏡），薄寫上線 Big Four、YUNTA、TAKE OFF、全曲集、花心、割礼、加川良 等；無留置。細目見 `rulings.md` rw-007／rw-008 段。
+- **主要檔案**：`desc-tools/batches/{cards,research,output}/rw-00{7,8}*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-00{7,8}.json,kv-before-rw-00{7,8}.json}`、onboarding manifest 同步 53 處（rw-007 26、rw-008 27）。
+- **驗證**：`kv-token-check` exit 0；KV 120 鍵（desc2＋desc4，全為 CJK 卡）`wrangler@4 kv bulk put --remote` Success，回讀 120/120 一致（寫後約 1–2 分鐘才讀到）；front-check 前台 60/60 新稿、CURATED 0。WebSearch 本工作階段約 94 次（研究 79、主線 15）。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-009、rw-010 上線（60 張，工作階段 r5）
 
 - **做了什麼**：照 `batch-progress/desc-rewrite-20261201/PLAN.md`「每一批」跑 rw-009（周雲蓬、沖繩民謠 4、回聲樂團、坂田明 4、台灣樂團、日本爵士、鋼之鍊金術師、魯邦三世、姚莉、姫神等）與 rw-010（孫燕姿、宇多田ヒカル 5、宇宙人、宮間利之 3、富樫雅彦 3、小澤征爾 3、尾崎豊 2、山下洋輔 3 等）：研究 6 支 Sonnet、寫作 4 支 Opus、主線補查（唄ウムイ、夕陽武士《風》、宇宙人同名、我要的幸福等）、主線逐張審稿（rw-009 改 9 處、rw-010 改 7 處，細目在 `rulings.md`）。無留置；薄寫照實（祝い酒、おもいで酒 無聲音段）。
