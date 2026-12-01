@@ -37,6 +37,7 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 > **s1（2026-12-01）**：建線＋pl-001～004 上線 200 張（前台 200/200、CURATED 0）。下一個工作階段從 **pl-005** 接。
 > **s2（2026-12-01）**：pl-005～012 上線 400 張（前台 400/400、CURATED 0）。pl-013～028 另兩個工作階段在做；之後從 **pl-029** 接。
 > **s3（2026-12-01）**：pl-013～020 上線 400 張（前台 400/400、CURATED 0）。
+> **p6（2026-12-01）**：pl-037～044 上線 400 張（前台 400/400、CURATED 0），審稿共改 44 處；新裁定：單一來源評價不得升格成「常被視為」。
 > **p7（2026-12-01）**：pl-045～052 上線 400 張（前台 400/400、CURATED 0）。下一個從 **pl-053** 接。
 
 ## 待店主處理
@@ -83,14 +84,14 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-034 | 經典≥4（Skinny Puppy … Stevie Wonder） | 50 | | 待做 |
 | pl-035 | 經典≥4（Stone Sour … The Allman Brothers Band） | 50 | | 待做 |
 | pl-036 | 經典≥4（The Allman Brothers Band … The John Carter Octet） | 50 | | 待做 |
-| pl-037 | 經典≥4（The June Brides … The Shaggs） | 50 | | 待做 |
-| pl-038 | 經典≥4（The Shins … Toby Fox） | 50 | | 待做 |
-| pl-039 | 經典≥4（Todd Rundgren … Univers Zero） | 50 | | 待做 |
-| pl-040 | 經典≥4（Unknown Mortal Orchestra … Wayne Jarrett） | 50 | | 待做 |
-| pl-041 | 經典≥4（Wayne Krantz … Young Jeezy） | 50 | | 待做 |
-| pl-042 | 經典≥4＋CJK（Youth Lagoon … ジョージ大塚クインテット） | 50 | | 待做 |
-| pl-043 | CJK（ちあきなおみ … 林強） | 50 | | 待做 |
-| pl-044 | CJK＋其餘（桑原あい … Abdullah Ibrahim Trio） | 50 | | 待做 |
+| pl-037 | 經典≥4（The June Brides … The Shaggs） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 6 處；CURATED 0） |
+| pl-038 | 經典≥4（The Shins … Toby Fox） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-039 | 經典≥4（Todd Rundgren … Univers Zero） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-040 | 經典≥4（Unknown Mortal Orchestra … Wayne Jarrett） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 2 處；CURATED 0） |
+| pl-041 | 經典≥4（Wayne Krantz … Young Jeezy） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 7 處；CURATED 0） |
+| pl-042 | 經典≥4＋CJK（Youth Lagoon … ジョージ大塚クインテット） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 6 處；CURATED 0） |
+| pl-043 | CJK（ちあきなおみ … 林強） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 6 處；CURATED 0） |
+| pl-044 | CJK＋其餘（桑原あい … Abdullah Ibrahim Trio） | 50 | p6 | ✅ 上線 50（前台 50；審稿改 9 處；CURATED 0） |
 | pl-045 | 其餘（Acetone … Andrew Cyrille Quintet） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
 | pl-046 | 其餘（Andrew Hill … Augustus Pablo） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
 | pl-047 | 其餘（Autechre … Bill Laswell） | 50 | p7 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
