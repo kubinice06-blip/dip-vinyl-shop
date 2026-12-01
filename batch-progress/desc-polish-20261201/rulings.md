@@ -83,3 +83,11 @@
 - Kiss《Destroyer》：末句與鉤子重複，縮成〈Beth〉單曲榜一句。
 - flag：KENSO《Kenso II》片假名引文改寫成 Steve Hackett／Robert Fripp、中文數字改阿拉伯數字——同一事實，照收；King Oliver 盤名太長不寫《》，照收。QA「新數字」三張都是中文數字轉寫。King Sunny Adé「同名曲成為 1983 年國際版專輯骨幹」解讀正確。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 24 處。
+
+## pl-024（p4）
+
+寫作 2 組 Opus 各 25；字數 181–239；unchanged 0；flag 0。主線審稿改 4 處（`review-pl-024.json`）：
+- Knxwledge《Hud Dreems》：刪黑膠版限定曲（版本雜項）。Labradford 同名作：刪「七首長約 40 分鐘」。
+- Kode9 & The Spaceape、Krzysztof Sadowski：末句與鉤子重複，刪。
+- QA「軌序」是 Schulze《Moondawn》「16 軌錄音」（器材，即故事），照收。Laboratorium「19 分 55 秒」改「將近二十分鐘」、Lalgudi 刪伴奏者姓名、Kurt Elling 不補「爵士」，皆照收。Komintern 留一句 credit 冷知識（打嗝與叫喊），上限一句。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
