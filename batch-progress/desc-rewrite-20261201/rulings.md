@@ -373,3 +373,27 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-019.json`；30 張 60 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 26 處。
+
+## rw-020（30 張，中日韓台＋經典度≥4：신해경、윤상、이소라、이승환、한영애、113、2Pac 4、50 Cent 2、A Guy Called Gerald、A.R. Rahman 4、ABBA 6、Aerosmith 3、Aesop Rock 4）— r10
+
+- 研究：3 支 Sonnet，WebSearch 11＋3＋3＝17 次（英文熱門盤多靠維基 WebFetch）；無 none。Pitchfork、AllMusic、Sputnikmusic 擋，Rolling Stone 402。
+- **主線補查**（WebSearch 3 次＋curl 樂評，facts 標【主線補查】）：A.R. Rahman《Lagaan》（Planet Bollywood 樂評：第三張時代劇配樂、印度古典／民謠／西方古典混合、〈Ghanan Ghanan〉六人齊唱、〈Chale Chalo〉打擊樂、〈Waltz for a Romance〉3/4 拍弦樂）→ sound ok；A Guy Called Gerald（The Quietus 2008 重發樂評：盤名取自政府監控技術、底特律 techno 式精簡、多重節奏、reggae／soul／爵士記憶、長年被《Timeless》蓋過）→ sound ok；한영애《바라본다》搜尋無專輯層級聲音，照研究稿薄寫。
+- 事實裁定：Rahman 四張查不到台灣通行中文片名，一律用原名；이승환 不寫「最早自製」；한영애 百大名盤名次兩說不寫；신해경「一人包辦到混音」是一貫做法不寫成本張；113 串流下架回歸日期不寫；2Pac「一天 12 小時錄 27 首」無據不寫；Gerald〈Telling Lies〉混音是 1996 年，「Bowie 說《Earthling》受它影響」無據不寫；《Toys in the Attic》是休息時看《新科學怪人》；《Rocks》保時捷、《Aerosmith》公司放話、《Skelethon》武術家、《Labor Days》Tony Hawk 皆無據不寫；《Labor Days》El-P 未掛製作。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 7 處，改動檔 `review-rw-020.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Aerosmith《Toys in the Attic》 | 「錄音軌數有限」→「受限於當時的錄音條件」；刪「另有交響樂團」壓回 235 字 | QA 軌數誤判；字數 |
+| ABBA《Greatest Hits》 | 鉤子「各國廠牌搶著自行出 ABBA 精選，Polar 只好趕在前頭發自家版本」→「從〈Waterloo〉奪下歐洲歌唱大賽，到〈SOS〉〈Mamma Mia〉讓 ABBA 再度走紅，早期兩段熱潮都在這張裡」 | 原鉤子是廠牌發行經過（版本雜項） |
+| A.R. Rahman《Taal》 | 刪「比電影早兩個月上市」 | 發行時間雜項 |
+| 윤상 1 집 | 第二句補《윤상 1집》；刪「專輯賣出將近 90 萬張」 | QA 無《》；銷量不佔篇幅 |
+| 신해경《속꿈, 속꿈》 | 「她說這個人」→「신해경說這個人」 | 研究稿代名詞來源不明，改用名字 |
+
+其餘逐張四問無改，研究稿逐條對過：谷底與延期、八百萬韓圜合成器、悲傷與憤怒結構、向父親預支遺產、전인권和김현식自來和聲、DJ Mehdi、耍蛇人鍵盤與警哨、社會新聞、獄中空降冠軍、被 Time Warner 擋下的企劃、混音帶到 Dre、送給 The Game、監控技術與《Timeless》、火車車頂、洛迦諾走道起舞、身體與靈魂、國旗三色、Boogaloo、香頌式鋼琴、金色假髮、數位錄音機、〈Hasta Mañana〉、失真過載、邊錄邊寫、夜裡寫歌、朝九晚五、二十首不刪、犯罪題材、demo 變成專輯。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-020.json`；30 張 35 鍵（CJK 5 張另寫 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **35/35 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r10）WebSearch 合計約 63 次（研究層 rw-019 38、rw-020 17，主線 8）。
