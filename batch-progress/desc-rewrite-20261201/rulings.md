@@ -52,3 +52,33 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-002.json`；30 張 60 鍵（全為 CJK 卡）`wrangler@4 kv bulk put --remote` Success；回讀前三次 0/60（傳播延遲），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 20 處。
 - 本工作階段 WebSearch 合計約 95 次（研究層 rw-001 45、rw-002 41，主線 9）。
+
+## rw-005（30 張，中日韓台：Copland 自指、Ado、伊福部昭、Khachaturian 自指、ASIAN KUNG-FU GENERATION、betcover!!、BUDDHA BRAND、郭芝苑、周文中、呂泉生、cicada、Deepflow、Double X、杜韻、傅聰、Géza Anda、hello nico、許常惠、黃秉冀、Stravinsky 自指、INU、Leo王、LU1、Mariah、MC HotDog 2、葛仲珊、鄭明勳 2、胡乃元）— s3
+
+- 研究：3 支 Sonnet，WebSearch 15＋15＋14＝44 次；none：BUDDHA BRAND sound、呂泉生 sound、許常惠 sound、LU1 sound。Gramophone、KKBOX、AllMusic、Tower 403。
+- **主線補查**（WebSearch 12 次＋商品頁／Bandcamp／維基 raw，facts 標【主線補查】）：
+  - LU1《男孩》：Bandcamp 官方文案（14？×白天不亮、cool jazz＋Bossa Nova、五年四城）、左邊頻道樂評 → 三塊升 ok。
+  - Leo王：Apple Music 編輯介紹（爵士、Funk、配器、生活小事各曲）→ sound 升 ok。
+  - hello nico：Bitetone 專訪（合成器＋電子鼓＋電吉他偏冷、人聲與真鼓帶溫度；台北異化）→ story／sound 升 ok。
+  - Double X：天人之際部落格（任將達製作、翻唱 Ramones／Talking Heads、〈阿伯的蚵仔麵線和肉圓〉是不知在錄的試唱）→ sound 仍 thin。
+  - BUDDHA BRAND《黒船》：90s-hiphop 盤評（收紐約 1992 年舊曲、freestyle 在〈Broken Language〉beat 上、粗糙消音聲）→ sound thin。
+  - 郭芝苑《樂典06》：PAR 商品頁（2011 兩廳院、NSO、簡文彬／洪毅全、許惠品；《回憶》四樂章等、徐頌仁兩首）→ 三塊升 ok。
+  - 呂泉生：中文維基新格條目＋Apple Music（榮星兒童合唱團、曲目數首）→ 仍薄。
+  - 許常惠《鄉愁三調》：中研院典藏（1961 樂譜出版）；聲音仍查不到 → **薄寫上線**（作品、編制、三樂章、留法、首演、演出者）。
+  - 葛仲珊：世界日報（回歸饒舌本色）；Marie Claire 專訪講的是第二張，不用。
+- 事實裁定：BUDDHA BRAND《黒船》是 1996 年 12 月的單曲／EP 形式作品，稱「唱片」不稱專輯，不寫「借培里黑船」；郭芝苑卡單 year 1973 不是 CD 年（2011），不寫；伊福部昭照卡名與 1989 年 4 月小松一彥／東響現場寫「第 1 番」（法國目錄單數標題、舊稿同；聲音描述取自同曲別版評論，只描述作品）；Géza Anda 不寫 27 首、全集 1961–1969；Stravinsky 不寫「組曲」；黃秉冀不寫年份（韓文維基 1974 與卡單 1978 互斥）；傅聰不寫「細膩內斂」（Classics Today 相反）；杜韻錄音 2017；周文中不寫 Yale、Varèse；呂泉生不寫〈杯底不可飼金魚〉（作詞爭議）；Mariah 寫「亞美尼亞語與日語交替」；胡乃元不寫 1985 大賽與十年後才錄音。Double X 卡單 genres 標 hiphop／electronic 與實際（龐克）不符——seed 的事，本線不動，列給店主參考。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 4 處，改動檔 `review-rw-005.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| LU1《男孩》 | 刪「〈男孩〉這個題目拆成好幾段變奏反覆出現」 | 曲名體例屬雜項 |
+| 葛仲珊《皇后區的皇后》 | 「由前兩張的 beatmaker 剃刀蔣操刀」→「交給前兩張的 beatmaker」 | 人名只來自 KKBOX 轉述，主線搜尋摘要未見，保守不點名 |
+| Ado《狂言》 | 鉤子「有了新版本」→「換了新的形式」；「ボカロP」→「ボカロ P」 | QA 誤判版本雜項；fix-spacing |
+
+其餘逐張四問無改，研究稿逐條對過：作曲家自指、ボカロP 與歌謡曲分工、怪獸配樂改管絃樂、作曲家來西方指揮、第二張要是名盤、同場錄十天、紐約舊曲＋新錄、失聲的一代、書法是哲學基礎、從兒童唱歌開始、兩百六十座高山、楊花大橋、不知在錄的試唱、天使翅膀寓言、最佳馬厝卡獎、彈奏兼指揮、人像齒輪、留法取名三樂章、沈香煙氣、雙調性和弦、史上最好龐克但發片三月解散、找貓寫出台語歌、五年四城、亞美尼亞語與日語、叫大家重新注意饒舌、光華商場盜版、回歸饒舌本色、Messiaen 在場、《真理報》、Bruch 第二號。30 張前四字互異。QA 殘留：傅聰、Anda 全文無《》（盤名是曲目名，照 rw-001 前例）。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-005.json`；30 張 60 鍵（desc2＋desc4）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/60（傳播延遲），之後 **60/60 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
