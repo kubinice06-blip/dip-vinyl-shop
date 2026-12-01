@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-017、rw-018 上線（60 張，r9）
+
+- **rw-017**（角松敏生 3、譚詠麟 4、越美晴 2、鄧麗君 2、鈴木弘 2、趙一豪、郭英男、野孩子 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 5 處；主線補查 趙一豪、生命之環（Apple Music 編輯介紹）、Gold Digger／Sea Breeze（Mikiki）、ディランにて、niyago、咒語、夜官巡場；《長江水》薄寫。
+- **rw-018**（閃靈 4、陳明章 3、陳慧嫻 2、陳綺貞 2、電気グルーヴ 2、東邪西毒、無間道、非常階段、頭脳警察 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 7 處；主線補查 東邪西毒、Sunglow、華盛頓砍倒櫻桃樹、我是雷光夏、華麗的冒險；天蠶變、陳慧嫻 2、阮嘸 等聲音薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{7,8}.json,kv-before-rw-01{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{7,8}*`、onboarding manifest 同步。
+- **驗證**：QA 0 問題（殘留為日文原題、盤名、金庸寫法誤報）；`kv-token-check` exit 0，KV 120 鍵 bulk put Success、回讀逐字一致、front-check 前台 60/60。WebSearch 約 105 次（研究 83、主線 22）。
+- **待店主處理**：鈴木良雄《Touch of Rain》seed 年份 1985，MusicBrainz 首發 1986-03-21（簡介寫 1986）；陳小雲《舞女》seed 年份 1984，中英文維基 1985（簡介寫 1985）。seed 未改。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-003、rw-004 上線（60 張，s2）
 
 - **rw-003**（松田聖子 5、林憶蓮 3、王菲 3、竹内まりや 4、荒井由実 3、羅大佑 2 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 6 處；主線補查勝訴ストリップ、唱遊、紀曉君、匆匆；SUPREME、Squall、都市觸覺 I、未來的主人翁聲音薄寫。
