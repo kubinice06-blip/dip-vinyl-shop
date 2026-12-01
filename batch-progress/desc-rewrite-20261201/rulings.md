@@ -654,3 +654,28 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-031.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 3 處。
+
+## rw-032（30 張，經典度≥4：Dinosaur Jr. 2、Lipatti、Dio、DJ Krush 6、DJ Rashad、Dolly Parton 2、Don McLean、Donovan、Dr. John 2、Dream Theater 2、Drive Like Jehu、Dua Lipa、Duke Ellington 4、Ellington & Coltrane、Duran Duran 2、Dusko Goykovich 2）— r16
+
+- 研究：3 支 Sonnet，WebSearch 11＋5＋8＝24 次；none：《Kakusei》story。thin：《Meiso》《MiLiGHT》sound、《Bug》story／sound、Lipatti sound、《Jolene》story／sound、《Images and Words》sound、《Yank Crime》story、《Ellington Uptown》《New Orleans Suite》sound、Ellington & Coltrane story、《Swinging Macedonia》story、《Belgrade Blues》story／sound。Pitchfork、AllMusic、Sputnik、Gramophone、Qobuz、Treble、Discogs API 抓不到；日文 Tower／HMV 動態頁取不到。
+- **主線補查**（WebSearch 4 次 extended，facts 標【主線補查】）：Ellington & Coltrane（WTJU：Bob Thiele 撮合、一次錄完）；《Belgrade Blues》（唱片行介紹：成員是 Woody Herman 樂團樂手、Nistico 獨奏鋒利）；《Jolene》（AllMusic 摘要：立體聲場鋪開、人聲置中）；《Kakusei》日文搜尋無製作經過，**無故事段薄寫上線**。
+- 事實裁定：Lipatti 不寫白血病（維基死因肺部膿瘍破裂，研究稿寫 1947 年確診霍奇金氏病）、不寫「原盤 1953」與「12 月 2 日」；Dio 不寫「被 Rainbow 甩過」、後院小木屋、金唱片；《Jaku》寫尺八、津輕三味線、坂田明，不寫舊稿「留白低限、人聲切片」；《Meiso》《Kakusei》不寫尺八；《Krush》不寫「日本第一張 DJ 掛名嘻哈專輯」；《Strictly Turntablized》不寫「第一張海外流通」；《Double Cup》不寫 jazz 取樣、不寫 160 BPM；《Coat of Many Colors》製作人 Bob Ferguson（Wagoner 不是掛名製作人）；《Sunshine Superman》不寫 John Paul Jones；Dua Lipa 外洩後提前一週、不寫擊敗 Taylor Swift；《Rio》只寫 Colin Thurston；Duran Duran 首張不寫同姓 Taylor、Rum Runner；《Such Sweet Thunder》不寫 Strayhorn 綽號；Ellington & Coltrane 不寫「餵和絃」；《Belgrade Blues》與 Mal Waldron 無關（Waldron 在《Swinging Macedonia》）；不提任何藝人近況或生死（研究稿維基頁有藝人近況，與簡介無關）。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 6 處，改動檔 `review-rw-032.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Dinosaur Jr.《Bug》 | 「開場的〈Freak Scene〉」→「其中的〈Freak Scene〉」 | 軌序 |
+| DJ Krush《Meiso》 | 「開場混進帶東方氣氛的音色」→「有的曲子混進東方氣氛與日本傳統樂器的音色」 | 軌序；研究稿 Debaser |
+| Dream Theater《Images and Words》 | 「與 高亢」多餘空格刪除 | 格式 |
+| Ellington《Such Sweet Thunder》 | 「在Stratford」補空格 | 格式 |
+| Goykovich《Belgrade Blues》 | 鉤子「……在貝爾格勒組成了 Dusko Goykovich 的六重奏」→「Dusko Goykovich 的六重奏，班底是 Woody Herman 樂團的美國樂手。」 | 研究稿只說成員來自 Herman 樂團，沒說在貝爾格勒組成 |
+| Lipatti 圓舞曲 | 「不照作品編號」→「不照出版順序」 | QA 盤號誤判；語意不變 |
+
+其餘逐張四問無改，研究稿逐條對過：母帶電平失真、Mascis 最不喜歡、可體松撐住體力與 Legge 運器材、Sound City 搬過停車場、一半饒舌一半演奏、尺八三味線與 breakbeat、古典 dub 要開大音量、不饒舌的嘻哈構想、奧克拉荷馬爆炸案照片、倫敦重做 demo、footwork 碰上 trap 與 Amen、乾洗單背面、〈I Will Always Love You〉告別 Wagoner、《Sgt. Pepper》與 24 個 take、丟掉 Dylan 形象、找別人演 Dr. John、The Meters 與 Toussaint、近兩百位主唱、另類金屬當紅要更重、拆開再組起來、找回父母放的老音樂、前一天碰面拒絕排練、哈林音畫、為紐奧良爵士節作曲與 Hodges 最後錄音、Puck 交給富魯格號、63 歲與 36 歲的四重奏、金屬棒丟在琴弦倒放、Rhodes 站在調音台邊學、巴爾幹爵士的起點、Herman 班底的六重奏。30 張前四字互異。QA 殘留：《MiLiGHT》「未来」是日文原標題，照實不改。
+
+### 上線（rw-032）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-032.json`；30 鍵（全為非 CJK、原無 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 7 處。
+- 本工作階段（r16）WebSearch 合計 51 次（研究層 rw-031 22、rw-032 24，主線 5）。

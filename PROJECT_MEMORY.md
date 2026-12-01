@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-031、rw-032 上線（60 張，r16）
+
+- **rw-031**（Bowie 5、Murray Octet 2、Zinman／Górecki、De La Soul 3、Dead Kennedys、Death Grips 3、Deep Purple 3、Deftones 3、Deicide、Deltron 3030、Derrick May、D.A.F.、Dexter Gordon 3、Diamond Head、Dick Lee）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（軌序 2、三藩市→舊金山、Deicide 互斥說法刪、Made in Japan 軌數）；主線補查 Dick Lee 聲音。無留置。
+- **rw-032**（Dinosaur Jr. 2、Lipatti、Dio、DJ Krush 6、DJ Rashad、Dolly Parton 2、Don McLean、Donovan、Dr. John 2、Dream Theater 2、Drive Like Jehu、Dua Lipa、Ellington 4＋與 Coltrane、Duran Duran 2、Goykovich 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 6 處；主線補查 Ellington & Coltrane、Belgrade Blues、Jolene、Kakusei；Kakusei 無故事段、Belgrade Blues、Jolene 薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-03{1,2}.json,kv-before-rw-03{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-03{1,2}*`、onboarding manifest 同步 10 處。
+- **驗證**：QA 0 問題（MiLiGHT「未来」為日文原題）；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 51 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-025、rw-026 上線（60 張，r13）
 
 - **rw-025**（Bill Withers 3、Billy Joel 4、Black Sabbath 4、Bob Dylan 5、Marley 3、Billie Eilish 2、Black Uhuru 2、McTell 2、BoC 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 48 處（多為補《盤名》後壓字數；Withers 鉤子「組裝廁所」無據改、Bix 鉤子比喻改、《Legend》鉤子改照 Robinson 原述）；主線補查 Red、Piano Man、McTell 2、Legend。

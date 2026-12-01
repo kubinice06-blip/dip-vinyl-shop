@@ -1,4 +1,38 @@
 [
- {"key":"dinosaur jr.|bug","old":"開場的〈Freak Scene〉","new":"其中的〈Freak Scene〉","why":"軌序（開場）"},
- {"key":"dj krush|meiso","old":"開場混進帶東方氣氛的音色","new":"有的曲子混進東方氣氛與日本傳統樂器的音色","why":"軌序（開場）；研究稿 Debaser"}
+ {
+  "key": "dinosaur jr.|bug",
+  "old": "開場的〈Freak Scene〉",
+  "new": "其中的〈Freak Scene〉",
+  "why": "軌序（開場）"
+ },
+ {
+  "key": "dj krush|meiso",
+  "old": "開場混進帶東方氣氛的音色",
+  "new": "有的曲子混進東方氣氛與日本傳統樂器的音色",
+  "why": "軌序（開場）；研究稿 Debaser"
+ },
+ {
+  "key": "dream theater|images and words",
+  "old": "鍵盤與 高亢人聲",
+  "new": "鍵盤與高亢人聲",
+  "why": "多餘空格"
+ },
+ {
+  "key": "duke ellington|such sweet thunder",
+  "old": "在Stratford",
+  "new": "在 Stratford",
+  "why": "中英間空格"
+ },
+ {
+  "key": "dusko goykovich|belgrade blues",
+  "old": "Woody Herman 樂團的美國樂手，在貝爾格勒組成了 Dusko Goykovich 的六重奏。",
+  "new": "Dusko Goykovich 的六重奏，班底是 Woody Herman 樂團的美國樂手。",
+  "why": "研究稿只說成員來自 Herman 樂團，沒說在貝爾格勒組成"
+ },
+ {
+  "key": "dinu lipatti|chopin: waltzes (geneva 1950)",
+  "old": "不照作品編號",
+  "new": "不照出版順序",
+  "why": "QA 盤號誤判；語意不變"
+ }
 ]
