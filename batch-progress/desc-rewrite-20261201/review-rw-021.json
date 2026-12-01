@@ -1,0 +1,62 @@
+[
+ {
+  "key": "ahmad jamal|at the pershing: but not for me",
+  "old": "做成他第一張現場專輯，三重奏另有貝斯手",
+  "new": "做成他第一張現場專輯《At the Pershing: But Not for Me》，搭檔是貝斯手",
+  "why": "QA 無《》：第二句補出盤名"
+ },
+ {
+  "key": "ahmad jamal|at the pershing: but not for me",
+  "old": "鋼琴只在上面放精簡的裝飾。專輯在 Billboard 榜上待了 107 週。",
+  "new": "鋼琴只在上面放精簡的裝飾。",
+  "why": "榜位雜項刪除，壓回 240 內"
+ },
+ {
+  "key": "alfred cortot|chopin: 24 préludes",
+  "old": "一生四度錄下蕭邦 24 首前奏曲",
+  "new": "一生四度錄下蕭邦《24 首前奏曲》",
+  "why": "QA 無《》"
+ },
+ {
+  "key": "akira yamaoka|silent hill 4 –the room– original soundtracks",
+  "old": "這一張比系列前作更重旋律",
+  "new": "這一張的旋律被認為比前作更突出",
+  "why": "只有單一樂評（Square Enix Music Online）此說，不寫成直述斷言"
+ },
+ {
+  "key": "alexander robotnick|ce n'est q'un début",
+  "old": "收進常被視為最早帶 house 聲響的〈Problèmes d'amour〉",
+  "new": "收進常被視為最早帶 house 聲響的唱片之一〈Problèmes d'amour〉",
+  "why": "義大利維基原述為「之一」"
+ },
+ {
+  "key": "alexander von schlippenbach|globe unity",
+  "old": "常被視為這種語法最早的大樂團錄音之一",
+  "new": "被視為這種語法最早的大樂團錄音之一",
+  "why": "出處只有一名評論者（Jazz Music Archives 引），不寫「常」"
+ },
+ {
+  "key": "alexander von schlippenbach trio|pakistani pomade",
+  "old": "1973 年由 FMP 發行，是",
+  "new": "1972 年 11 月錄於不萊梅、由 FMP 發行，是",
+  "why": "研究稿只確定 1972 年 11 月錄音，發行年 1972／1973 有出入，改寫錄音時地"
+ },
+ {
+  "key": "alexander von schlippenbach trio|pakistani pomade",
+  "old": "是鋼琴家 Alexander von Schlippenbach、Parker 與鼓手 Paul Lovens 三人的早期錄音",
+  "new": "是鋼琴家 Alexander von Schlippenbach、Parker 與鼓手 Paul Lovens 的第一張三重奏錄音",
+  "why": "研究稿：三人第一張錄音"
+ },
+ {
+  "key": "alexander von schlippenbach trio|pakistani pomade",
+  "old": "Parker 從鳥鳴般的啁啾與分裂音推到嘶啞尖叫；Lovens 少打穩定脈動，用鈸、鈴鼓磨擦鼓組，靠強度升降推進。",
+  "new": "Parker 從鳥鳴般的啁啾與分裂音推到嘶啞尖叫；Lovens 少打穩定脈動，靠鈸與強度升降推進。",
+  "why": "壓回 240 內"
+ },
+ {
+  "key": "alexander von schlippenbach trio|pakistani pomade",
+  "old": "《Pakistani Pomade》1972 年 11 月錄於不萊梅、由 FMP 發行，是鋼琴家 Alexander von Schlippenbach、Parker 與鼓手 Paul Lovens 的第一張三重奏錄音。",
+  "new": "《Pakistani Pomade》1972 年底錄於不萊梅，是鋼琴家 Alexander von Schlippenbach、Parker 與鼓手 Paul Lovens 三重奏的第一張錄音。",
+  "why": "刪廠牌、壓回 240 內"
+ }
+]
