@@ -35,6 +35,7 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 - 接手派工詞範例（協調端）：「接 desc-polish 線，做 pl-005～pl-008。先讀 `batch-progress/desc-polish-20261201/PLAN.md` 與 `rulings.md`，照『每一批』做完上線。」
 
 > **s1（2026-12-01）**：建線＋pl-001～004 上線 200 張（前台 200/200、CURATED 0）。下一個工作階段從 **pl-005** 接。
+> **s2（2026-12-01）**：pl-005～012 上線 400 張（前台 400/400、CURATED 0）。pl-013～028 另兩個工作階段在做；之後從 **pl-029** 接。
 
 ## 待店主處理
 
@@ -48,14 +49,14 @@ CJK 且經典度≥4（110）→ 經典度≥4（1983）→ CJK 且經典度≤3
 | pl-002 | CJK＋經典≥4（小坂明子 … 角松敏生） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 13 處；CURATED 0） |
 | pl-003 | CJK＋經典≥4＋經典≥4（越智義朗 … Albert Collins） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 1 處；CURATED 0） |
 | pl-004 | 經典≥4（Albert King … Andy Kirk） | 50 | s1 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
-| pl-005 | 經典≥4（Andy Stott … Art Zoyd） | 50 | | 待做 |
-| pl-006 | 經典≥4（Arthur Verocai … Bebel Gilberto） | 50 | | 待做 |
-| pl-007 | 經典≥4（Bebo Valdés Trio con Cachao y Patato … Bill Evans & Jim Hall） | 50 | | 待做 |
-| pl-008 | 經典≥4（Bill Withers … Bonnie "Prince" Billy） | 50 | | 待做 |
-| pl-009 | 經典≥4（Bonnie Raitt … Carlos Surinach） | 50 | | 待做 |
-| pl-010 | 經典≥4（Casiopea … Comatose Vigil） | 50 | | 待做 |
-| pl-011 | 經典≥4（Connan Mockasin … David Moss） | 50 | | 待做 |
-| pl-012 | 經典≥4（David Murray Trio … Dock Boggs） | 50 | | 待做 |
+| pl-005 | 經典≥4（Andy Stott … Art Zoyd） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 8 處；CURATED 0） |
+| pl-006 | 經典≥4（Arthur Verocai … Bebel Gilberto） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-007 | 經典≥4（Bebo Valdés Trio con Cachao y Patato … Bill Evans & Jim Hall） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 10 處；CURATED 0） |
+| pl-008 | 經典≥4（Bill Withers … Bonnie "Prince" Billy） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 5 處；CURATED 0） |
+| pl-009 | 經典≥4（Bonnie Raitt … Carlos Surinach） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 6 處；CURATED 0） |
+| pl-010 | 經典≥4（Casiopea … Comatose Vigil） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 3 處；CURATED 0） |
+| pl-011 | 經典≥4（Connan Mockasin … David Moss） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 9 處；CURATED 0） |
+| pl-012 | 經典≥4（David Murray Trio … Dock Boggs） | 50 | s2 | ✅ 上線 50（前台 50；審稿改 4 處；CURATED 0） |
 | pl-013 | 經典≥4（Doldrey … Eddie Chacon） | 50 | | 待做 |
 | pl-014 | 經典≥4（Eddie Gale … EPMD） | 50 | | 待做 |
 | pl-015 | 經典≥4（Era … Fred Astaire） | 50 | | 待做 |
