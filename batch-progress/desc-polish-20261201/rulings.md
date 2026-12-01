@@ -53,3 +53,82 @@
 - Alvvays《Blue Rev》：「兩人少年時」稿裡沒交代是誰，改「團員」。
 - 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
 - 寫作層兩組共用 scratchpad 的 `d.json` 互相覆蓋過一次（不影響輸出檔）；之後派工詞加一句「暫存檔放 scratchpad/<批><組>/」。
+
+## pl-005（s2）
+
+寫作 2 組 Opus 各 25；字數 172–240；unchanged 0；寫作層 flag 2（Aerial 重複卡）。主線審稿改 8 處（`review-pl-005.json`）：
+- Anthony Adverse《The Red Shoes》：鉤子「封面左下角印著另一個人的名字」是封套印刷，改用概念（Philippe 寫一整張 bossa nova 致敬 Pressburger）。
+- Anna Thorvaldsdottir／Anna Þorvaldsdóttir《Aerial》（flag）：兩張疑似重複卡，現行稿一寫「六種編制」一寫「五組編制」；不上網查，兩張都拿掉數字。重複卡本身留給本機判斷（不在本線範圍）。
+- Archie Shepp & Horace Parlan《Goin' Home》：與 Anna von Hausswolff《Ceremony》撞前四字「第一次錄」，改「整張只錄靈歌」。
+- Archie Shepp《Mama Too Tight》：刪「B 面收進其餘三首」軌序（178 字，軟提示）。
+- Art Blakey《Orgy in Rhythm》：鉤子「只在其中三軌插話」改「只偶爾插話」。
+- Aphex Twin《Richard D. James Album》：第二句只講封面，改成講是什麼；刪與鉤子重複的 Macintosh 句壓回 235。
+- 照收：Indestructible 的「1964／1966」是舊稿國字「一九六四／一九六六」轉寫，QA 新數字硬傷屬誤報；「Blue Note 最後一次錄音」照舊稿保留。Scelsi 卡加「由 Arditti 四重奏演奏」取自卡單 artist 欄。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 30 處。
+
+## pl-006（s2）
+
+寫作 2 組 Opus 各 25；字數 182–240；unchanged 0；寫作層 flag 1（AWB「同名單曲」與盤名不同名，寫作層改「單曲」，照收）。主線審稿改 5 處（`review-pl-006.json`）：
+- Barry White《Can't Get Enough》：鉤子「全長僅約三十一分鐘」是曲長，改用聲音鉤子（弦樂與大鍵琴疊在口白唱腔上）。
+- Batsumi：刪「B 面開頭的〈Itumeleng〉長達 16 分鐘」軌序＋曲長。
+- Barry White《I've Got So Much to Give》：刪「一唱就是 8 分鐘」。
+- Bardo Pond《Amanita》：刪 LP 加收曲的版本差異後只剩 129 字，照拍謝少年先例留回「CD／卡帶歸 Matador、雙黑膠歸 Drunken Fish」一句到 173 字，不列加收曲。
+- 照收：Bebe & Cece Winans 鉤子是榜位（地位），Asia 鉤子是「當年全美最暢銷」（地位）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
+
+## pl-007（s2）
+
+寫作 2 組 Opus 各 25；字數 182–239；unchanged 0；flag 0。主線審稿改 10 處（`review-pl-007.json`）：
+- Betty Carter《The Audience with Betty Carter》：鉤子是自創廠牌沿革（還帶設問殘影），改用聲音（即興擬聲撐起開場曲）；刪「長達 25 分鐘」；「被視為」改「常被視為」。
+- Big Moe《City of Syrup》：鉤子「〈Maan!〉回應 Black Rob 的〈Whoa!〉」是單曲冷知識，改人物定調＋盤名概念；後再改語序避開與 Big Mama Thornton 撞前四字「BigM」。
+- Bibio《Ambivalence Avenue》：鉤子是簽約 Warp 的廠牌經過，改用聲音；正文重複句刪。
+- Bebo Valdés：刪「中間隔了一年七個月」與重複的編制句。
+- Bent：刪〈Blue〉10 秒短曲（161 字，軟提示）。Besombes-Rizet：刪廠牌經營者。Bill Evans & Jim Hall《Undercurrent》：刪封面照片來歷。
+- 照收：寫作層把 Pitchfork 滿分改「樂評的滿分評價」、Bell Witch 留開場曲超過二十分鐘（doom 的篇幅本身是聲音特徵）、Keyboard Fantasies 壓量 200／500 兩說寫成「幾百捲」。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 25 處。
+
+## pl-008（s2）
+
+寫作 2 組 Opus 各 25；字數 182–240；unchanged 0；flag 0。主線審稿改 5 處（`review-pl-008.json`）：
+- Bola Sete《Ocean》：鉤子是藝名由來，改用聲音（一人一把吉他、獨奏堆疊殘響），藝名一句移到正文。
+- Black Moth Super Rainbow：正文與鉤子重複的聲音句壓短；刮香封面留著（和盤名 Dandelion Gum 是同一個概念）。
+- blink-182《Enema of the State》：刪封面護士與書名諧音（封套雜項）。
+- Blue in Green：刪黑膠再版與重新母帶的版本差異，只剩 147 字，留回「黑膠版 2015 年才問世」到 161。
+- 照收：Billy Hart 寫作層發現舊鉤子「全是前輩曲子」與正文「另有團員原創」矛盾，改用「本人一首也沒掛名」；Bobby Hutcherson 的 A／B 面分屬兩位作曲者是概念，不算軌序。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
+
+## pl-009（s2）
+
+寫作 2 組 Opus 各 25；字數 179–239；unchanged 0；flag 0。主線審稿改 6 處（`review-pl-009.json`）：
+- Canned Heat & John Lee Hooker《Hooker 'n Heat》：鉤子是封面拍攝（掛遺照），改用聲音＋故事（Wilson 一件件疊上樂器、沒等到發行）；封面句移正文後再刪以壓回 224。
+- Budka Suflera《Cień wielkiej góry》：鉤子「B 面是十九分鐘長曲」改成「佔滿整面的長曲」；刪「A 面另有四首」。
+- Café Tacvba：刪商標改字經過，只剩 149 字，留一句團名來源到 183。
+- 照收：Brainticket 內袋警語「一天只聽一次」當鉤子——這句警語本身是這張唱片的聆聽概念與名聲來源，不算單純封套印刷；Brown Eyed Soul 179 字（刪榜位後，不湊字）。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 22 處。
+
+## pl-010（s2）
+
+寫作 2 組 Opus 各 25；字數 173–240；unchanged 0；flag 0。主線審稿改 3 處（`review-pl-010.json`）：
+- Casiopea《Photographs》：鉤子是吉他手在印度留鬍子的軼事，改用聲音（西塔琴、首度 Emulator 取樣）。
+- Charles Lloyd & The Marvels：鉤子是客座名單（Willie Nelson），改用概念＋編制；「各唱一軌」改「各唱一首」。
+- Circuit des Yeux：「題獻給 2016 年 1 月 22 日」是日期到日，改「題獻給那一天」（前句已有 2016 年初）。
+- 照收：Cecil Taylor《Solo》寫作層刪掉舊稿自相矛盾的「大編制」；Chet Baker & Paul Bley 173、Cem Karaca／Charlotte Day Wilson／Clarence Carter 176（刪雜項後，不湊字）；Collegium Musicum「四首各佔一面」是雙碟概念。
+- 結果：50 張上線（50 鍵），回讀 50/50；前台第一次 0/50（Worker 快取），等約兩分鐘後 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-011（s2）
+
+寫作 2 組 Opus 各 25；字數 182–240；unchanged 0；flag 0。主線審稿改 9 處（`review-pl-011.json`）：
+- Corbin《Mourn》：鉤子是舊藝名 Spooky Black 的推特發言，改用專輯概念（隱居林中、死於空難的男人）。
+- Daniel Viglietti：鉤子是錄音地點與時程，改成聲音＋概念（一把吉他一個聲音唱 Guillén、Lorca）；「只有兩首在蒙特維多補錄」改「大半在哈瓦那錄成」壓回 231。
+- Crystal Castles：封面官司壓成一句（主體偏離）。Cranes：刪黑膠無限溝槽版本差異。Niemen《Enigmatic》：「佔滿 A 面，B 面另收三首」改「佔滿一面」。Dark：刪 2022 年復刻。Darren Korb《Transistor》：刪遊戲 EQ 機制。
+- 照收（QA 硬傷誤報）：Constance Demby「Tascam 16 軌錄音機」是器材不是軌序（同 pl-003「八軌機」）；Current 93「1983 年 11 月 25 日」是三島切腹 13 週年，就是鉤子的故事；Curtis Fuller 1959／1960 是舊稿國字轉寫。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 32 處。
+
+## pl-012（s2）
+
+寫作 2 組 Opus 各 25；字數 165–240；unchanged 0；flag 0。主線審稿改 4 處（`review-pl-012.json`）：
+- Deepchord《Lanterns》：鉤子「四首長曲各占十五分鐘以上」改「四首長曲分在兩種燈色底下」。
+- Demon Fuzz《Afreaka!》：刪「整張只有五軌」。
+- Diaframma《Siberia》：再發加歌的版本差異壓成一句；第一次壓過頭只剩 146 字就寫進 KV，立刻補回「原盤八首、約三十分鐘」到 160 重寫（`before` 沒重跑，舊值快照仍是改前原稿）。
+- 照收：Die Verbannten Kinder Evas 165、Digable Planets《Blowout Comb》173（刪雜項後不湊字）；Dettinger 曲名從 Untitled 改 Oasis 的經過就是盤名來由，不算版本雜項。
+- 結果：50 張上線（50 鍵），回讀 50/50，前台 50/50，CURATED 0，manifest 同步 26 處。
