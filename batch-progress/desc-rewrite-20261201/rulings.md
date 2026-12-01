@@ -630,3 +630,19 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-024.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 8 處。
 - 本工作階段（r12）WebSearch 合計約 73 次（研究層 rw-023 41、rw-024 25，主線 7）。
+
+## rw-037（30 張，經典度≥4：Gentle Giant 2、Georg Solti 3、George Benson 3、George Michael 2、George Russell 4、George Szell 2、Georges Delerue、Geto Boys 2、Ghostface Killah 3、Gil Evans 6、Gilberto Gil、Ginette Neveu）— r19（claude/desc-rewrite-r19）
+
+- 研究：3 支 Sonnet，WebSearch 11＋13＋12＝36 次；none 0。AllMusic、Pitchfork、Gramophone、Progarchives、Sputnik、Qobuz、Discogs API 403。
+- **主線補查**（WebSearch 1 次＋英文維基 raw）：thin 的卡（Elektra／Salome／Russell 3 張／Szell 2 張 story；Older、Out of the Cool、Great Jazz Standards、Expresso 2222、Sweet Basil 兩張、Delerue sound）重抓英文維基 Older、Out of the Cool、Fishscale、Expresso 2222，內容研究層已全收，無新增；研究稿既有資料足以寫聲音段，**Great Jazz Standards、Delerue、Szell 貝九 薄寫上線**。
+- 事實裁定：Delerue 台灣片名用《輕蔑》（搜尋 1 次未找到金馬官方片名；舊稿沿用、可逆）；《Breezin'》葛萊美照實（〈This Masquerade〉年度唱片、專輯最佳流行器樂演奏與錄音工程），舊稿「年度製作獎」錯；Szell 兩張不寫廠牌與發行年、只寫錄音年；《Faith》不寫 Sarm West 遭包圍與銷量；《Older》不寫買斷合約；《The Stratus Seekers》舊稿「複節奏」為 polyphony 誤譯；《Essence》只寫 1966–67 斯德哥爾摩版；《Grip It!》不寫 Geffen 糾紛（屬 1990 重混版）；《Ironman》不寫 R&B 榜冠軍；《Fishscale》不寫「Biggie 未發表」；Neveu 錄音 1945 年 11 月（卡年 1946 為發行年）；《Bud and Bird》第 31 屆葛萊美得獎核實。
+
+### 主線審稿（2026-12-01，逐張 30 張，改 3 處，改動檔 `review-rw-037.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Ghostface Killah《Ironman》 | 「Raekwon 卻出現在十二首」→「出現在大半曲目」 | 曲目數屬雜項；研究稿 17 首中 12 首 |
+| Gilberto Gil《Expresso 2222》 | 「流亡倫敦近三年後」→「三年後」 | 研究稿：結束三年倫敦流亡 |
+| Gil Evans《Out of the Cool》 | 鉤子「十四人的樂團」→「約十四人的樂團」 | 研究稿：編制約十四人 |
+
+其餘逐張四問無改，研究稿逐條對過：寫進歌裡的決裂、碎玻璃五拍循環與 Columbia 拒發、芝加哥首度歐巡與三座葛萊美、Nilsson 的 Elektra、指環班底錄莎樂美、一把 Johnny Smith 吉他、Off the Wall 班底與同名曲一天錄完、沒聽過 Jefferson Airplane、LinnDrum 與 Juno-106、題獻兩個巴西人、〈'Round Midnight〉改寫與 Dolphy、六重奏像整組管樂與 chromatic drums、斯德哥爾摩電子拼貼、兩極樂評與 1957 Coltrane、四重奏般的精準、慢板處理成動態、少數主題反覆、祖母與〈Mind Playing Tricks on Me〉、Prince 要關掉 Rap-A-Lot、非洲寫詞、毒販行話標題、RZA 恐怖片鍵盤、Jazz Gallery 駐演、身後葛萊美、World Pacific 選曲、日本巡演排練變週一駐演、合成器補高音域、Weill 更黑暗、東北部笛子樂隊、Sibelius 親筆感謝。30 張前四字互異。QA 0 問題。
