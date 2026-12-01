@@ -1,0 +1,110 @@
+[
+ {
+  "key": "白虹|醉人的口紅",
+  "old": "是香港百代發行的十吋唱片，收她上海時期的舊錄音",
+  "new": "是香港百代版的唱片，收她上海時期的錄音",
+  "why": "十吋與整編只有單一拍賣頁為據（研究稿 notes），改用「香港百代版」"
+ },
+ {
+  "key": "秋吉敏子|george wein presents toshiko",
+  "old": "這張由 Storyville 的 George Wein 製作的三重奏是她的第二張錄音室專輯",
+  "new": "《George Wein Presents Toshiko》由 Storyville 的 George Wein 製作，是她的第二張錄音室專輯",
+  "why": "QA 無《》：補盤名"
+ },
+ {
+  "key": "秋吉敏子|toshiko mariano quartet",
+  "old": "這張 1961 年由 Candid 發行",
+  "new": "《Toshiko Mariano Quartet》1961 年由 Candid 發行",
+  "why": "QA 無《》：補盤名"
+ },
+ {
+  "key": "秋吉敏子|toshiko's piano",
+  "old": "這是秋吉敏子的第一張唱片",
+  "new": "《Toshiko's Piano》是秋吉敏子的第一張唱片",
+  "why": "QA 無《》：補盤名"
+ },
+ {
+  "key": "笠井紀美子 with gil evans orchestra|satin doll",
+  "old": "改由剛簽下 CBS/Sony 的笠井和他在巡演空檔錄音。Evans 自己編曲、指揮並彈電鋼琴，帶著 Billy Harper 的次中音薩克斯風與長笛。",
+  "new": "改由剛簽下 CBS/Sony 的笠井和他在巡演空檔錄下《Satin Doll》。Evans 編曲、指揮並彈電鋼琴。",
+  "why": "QA 無《》：補盤名；刪 Billy Harper 一句壓回 240 字"
+ },
+ {
+  "key": "篠崎史子 ayako shinozaki|ハープの個展 music now for harp",
+  "old": "成了這張唱片的名字",
+  "new": "成了唱片《ハープの個展》的名字",
+  "why": "QA 無《》：補盤名"
+ },
+ {
+  "key": "篠崎史子 ayako shinozaki|ハープの個展 music now for harp",
+  "old": "〈Poem of Lin〉",
+  "new": "〈リンの詩〉",
+  "why": "原文標題照日本コロムビア官方頁 https://columbia.jp/prod-info/COKM-44570/"
+ },
+ {
+  "key": "紫薇|綠島小夜曲",
+  "old": "1961 年四海唱片請她重錄，",
+  "new": "1961 年四海唱片請她重錄成《綠島小夜曲》，",
+  "why": "QA 無《》：補盤名"
+ },
+ {
+  "key": "羅文|小李飛刀",
+  "old": "這是他 1978 年在娛樂唱片的第二張個人專輯",
+  "new": "《小李飛刀》是他 1978 年在娛樂唱片的第二張個人專輯",
+  "why": "QA 無《》：補盤名"
+ },
+ {
+  "key": "細野晴臣・鈴木茂・山下達郎|pacific",
+  "old": "細野的〈コズミック・サーフィン〉帶宇宙感的電子聲，隔年 YMO 重錄。",
+  "new": "細野的〈コズミック・サーフィン〉帶宇宙感的電子聲，同年稍晚由 YMO 重錄。",
+  "why": "《Pacific》1978-06、YMO 首張 1978-11，同一年（研究稿「隔年」錯）"
+ },
+ {
+  "key": "白虹|醉人的口紅",
+  "old": "1952 年後時代曲移往香港，這類舊錄音也在那裡重新整編。",
+  "new": "1952 年後時代曲的重心移往香港。",
+  "why": "整編過程無第二來源（研究稿 notes）"
+ },
+ {
+  "key": "秋吉敏子|george wein presents toshiko",
+  "old": "，24 歲的她已是令人印象深刻的演奏者",
+  "new": "",
+  "why": "補盤名後超 240，壓字數"
+ },
+ {
+  "key": "秋吉敏子|george wein presents toshiko",
+  "old": "，另收一首日本傳統曲",
+  "new": "",
+  "why": "壓字數"
+ },
+ {
+  "key": "秋吉敏子|toshiko mariano quartet",
+  "old": "，她掛的是婚後名",
+  "new": "",
+  "why": "補盤名後超 240，壓字數"
+ },
+ {
+  "key": "秋吉敏子|toshiko mariano quartet",
+  "old": "兩人婚後組過幾個樂團，",
+  "new": "",
+  "why": "壓字數"
+ },
+ {
+  "key": "秋吉敏子|toshiko's piano",
+  "old": "伴奏是隨 Jazz at the Philharmonic 巡演來日的節奏組",
+  "new": "伴奏借用 Peterson 同行巡演團的節奏組",
+  "why": "補盤名後超 240，壓字數；JATP 事實不變"
+ },
+ {
+  "key": "細野晴臣・鈴木茂・山下達郎|pacific",
+  "old": "細野的〈最後の楽園〉定下全張調子，",
+  "new": "",
+  "why": "改 YMO 時序後超 240，壓字數"
+ },
+ {
+  "key": "目黒将司|「ペルソナ3」オリジナル・サウンドトラック",
+  "old": "（ペルソナ3）",
+  "new": "（ペルソナ 3）",
+  "why": "fix-spacing 卡池格式"
+ }
+]
