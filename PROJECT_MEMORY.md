@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-011、rw-012 上線（60 張）
+
+- **背景**：desc-rewrite 線（`batch-progress/desc-rewrite-20261201/`）工作階段 r6 領 rw-011、rw-012（中日韓台：山口百恵、日本爵士、張國榮、張惠妹、林強原聲 4、松任谷由実 4、梁靜茹、桑布伊等）。
+- **做了什麼**：每批研究 3 支 Sonnet → 主線補查 thin／none → 寫作 2 支 Opus（鉤子開頭、聲音段）→ 機器 QA → 主線逐張審稿 → KV。**rw-011**：主線補查張亞東、廿四味、康士坦的變化球、左小祖咒（推翻研究層「陳珊妮合唱查不到」）；崔萍、張露、指南針、《為妳鍾情》聲音查不到薄寫；審稿改 8 處。**rw-012**：主線補查梅艷芳（條目名《梅艷芳》又名《似水流年》）、梁靜茹 2、桑布伊、林強《地球最後的夜晚》、ユーミン 3；審稿改 5 處。裁定與審稿表在 `rulings.md`。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{1,2}.json,kv-before-rw-01{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{1,2}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；兩批各 60 鍵（desc2＋desc4）`wrangler@4 kv bulk put --remote` Success，回讀逐字一致、front-check 前台 30/30 新稿、CURATED 0。WebSearch 本工作階段約 98 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線建線＋rw-001、rw-002 上線（60 張）
 
 - **背景**：11-18 重判（`batch-progress/desc-retriage-20261118/`）severe 51／rewrite 9874／polish 3530／keep 256；rewrite 主因沒寫聲音、主體不是專輯。本線做 severe＋rewrite，先做經典度 ≥4 的 5576 張；做法照嚴重簡介線（研究 → 鉤子開頭寫作 → 主線審 → KV），規則以 `desc-tools/prompts/general-desc-base.md` 為準。
