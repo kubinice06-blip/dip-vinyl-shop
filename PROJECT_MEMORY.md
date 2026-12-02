@@ -7,6 +7,13 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{49,50}.json,kv-before-rw-0{49,50}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{49,50}*`、onboarding manifest 同步 18 處。
 - **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 本工作階段 62 次。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-051、rw-052 上線（60 張，r26）
+
+- **rw-051**（Neil Young 4、Neurosis 3、Mission of Burma 2、Missy Elliott 2、Moderndog 2、Modest Mouse 2、Morbid Angel 2、Rostropovich 2、Nick Cave 2、MISIA、Mobb Deep、Moby Grape、Mos Def、Black Star、Mr.Children、Perahia、Naushad、Freire）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 1 處；主線補查 MISIA、Black Star；Moderndog 首張聲音薄寫；舊稿錯：Rostropovich 蕭一錄音年、On the Beach 來由、Souls at Zero 鍵盤手。無留置。
+- **rw-052**（Ohio Players 5、Harnoncourt 4、Nirvana 3、Oscar Peterson 3、NUMBER GIRL 2、Omega 2、Orbital 2、Nick Drake、NOFX、Noir Désir、Norah Jones、Novos Baianos、Nujabes、Oasis、Obituary、Osanna）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處（Nujabes 本名研究稿誤作瀨上純→瀬葉淳）；主線補查 Contradiction、Skin Tight；Omega《10000 lépés》聲音薄寫；Harnoncourt「The Symphonies」實為第四、五號現場（舊稿「最後錄音室作品」錯）。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{1,2}.json,kv-before-rw-05{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{1,2}*`、onboarding manifest 同步 12 處。
+- **驗證**：QA 0 問題（古典 4 張無《》照前例）；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 58 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-043、rw-044 上線（60 張，r22）
 
 - **rw-043**（Joni Mitchell 4、Coltrane 3、Johnny Cash 3、Judas Priest 3、Lennon 2、Jorge Ben 2、José Afonso 2、JPEGMAFIA 2、Juan Gabriel 2、Jule Styne 2、Hartman、Prine、Rent、Himig Natin、Judy Garland）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；主線補查 Judas Priest 2、Tábua de Esmeralda、San Quentin；Bitter Tears、Juan Gabriel 2、Himig Natin、Venham mais cinco 聲音薄寫。
