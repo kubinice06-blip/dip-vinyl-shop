@@ -1763,3 +1763,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-075.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 19 處。
+
+## rw-076（30 張，經典度≥4：Astrud Gilberto、Asturias、Aswad 2、At the Drive-In、Argenta、Atmosfear、Atmosphere 2、Attica Blues、Au Pairs、Aura Urziceanu、Auto-Mod、Avant、Average White Band、Avial、Avishai Cohen、Avril Lavigne、Aya RL、Ayalew Mesfin、Ayten Alpman、Azealia Banks、B'z、B.B. King & Bobby Bland、B.P. Convention、B.T. Express、B12、Babes in Toyland 2、Baby Face Willette）— r38
+
+- 研究：3 支 Sonnet，WebSearch 14＋12＋11＝37 次；none 1（B.P. Convention sound）。AllMusic、Qobuz、Progarchives、Discogs、Tower、Jazz Music Archives 403；Last.fm 402。
+- **主線補查**（extended WebSearch 4 次，facts 標【主線補查】）：《The Astrud Gilberto Album》（維基、AOTY：Paich 弦樂、Jobim 吉他與〈Água de Beber〉）→ sound ok；Aya RL（Alternativepop、部落格樂評：電子／新浪潮／冷浪潮、Kukiz 耳語到嘶吼、紅封面、〈Skóra〉未收）→ sound ok；《Memleketim》確認是 1974 Ses Plak LP（非單曲）與編曲 credit；B.P. Convention 仍無樂評。**薄寫上線**：B.P. Convention（無聲音段）、《Memleketim》（無聲音段）、Hulet、En Trance、Aura、Auto-Mod、Attica Blues 聲音偏薄。
+- 事實裁定：Asturias 不寫「想把這張埋掉」、2014 投票、器材型號；At the Drive-In 不寫錄音天數（三天／四天兩說）；Argenta 死因不寫；Hulet 年份寫「1970 年代末」（1978／1979 兩說），不寫 Tony Gad 合成器；New Chapter 是 CBS；Atmosphere「emo rap」寫成「常被與 emo rap 一詞連在一起」；Au Pairs 不寫 Billy；Aura 不寫樂手名單；Auto-Mod 不寫 Crass；Avril 不寫金氏紀錄與銷量；Avial 不寫英文版與找廠牌；B.B. King & Bland 不寫 Cow Palace；B.P. Convention 不寫「硬咆勃」；Spanking Machine 不寫 Michelle Leon。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 處，改動檔 `review-rw-076.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Atmosphere《God Loves Ugly》 | 鉤子「自我厭惡」→「自厭」 | QA 鉤子禁詞「我」 |
+| Babes in Toyland《Spanking Machine》 | 「是Babes」補空格 | fix-spacing |
+| Aswad《Hulet》 | 鉤子「比首張好得多…」→「常被認為比首張好得多…」 | Trouser Press 單一評語，改評價口吻 |
+| B'z《LOOSE》 | 刪「它是 B'z 原創專輯中銷量最高的一張。」 | 銷量屬 8 類 |
+| B.T. Express《Do It》 | 刪「專輯登上 Billboard 200 第 5 名。」 | 榜位屬 8 類 |
+
+其餘逐張四問無改，研究稿逐條對過：從沒當過職業歌手、一人疊錄、Island 轉 CBS、幾乎同步開奏與光輝道路、外國作曲家的西班牙、Jerry Pike 論英國 jazz-funk、替別人說故事、Mo' Wax 先簽、性政治與〈Armagh〉、民謠配爵士與卡內基、新宿 LOFT 現場加效果音、自費〈Separated〉、McIntosh 過世與三把吉他分工、馬拉雅拉姆民謠、拉迪諾老歌、The Matrix、〈Skóra〉不收、被迫停止音樂、「幾乎成了國歌」（土文維基）、拖兩年的首作、兩人原點、KDIA DJ、倉促錄成、底特律機器靈魂、啤酒瓶砸碎、部落式鼓點、福音根底。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-076.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+- 本工作階段（r38）WebSearch 合計 83 次（研究層 rw-075 39、rw-076 37，主線 7）。

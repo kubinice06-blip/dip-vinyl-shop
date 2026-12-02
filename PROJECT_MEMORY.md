@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-075、rw-076 上線（60 張，r38）
+
+- **rw-075**（Art Bears 3、Piazzolla 3、Arditti 2、Asin 2、Arecibo、Ari Lennox、Ariana Grande、Ariel Pink、Armand Hammer、Arovane、Art Ensemble of Chicago、ARTEMIS、Arthur Alexander、Fiedler、Grumiaux、As Mercenárias、Ash、Ashanti、Gamedze、Ashley Henry、ASKII、Asnaqètch Wèrqu、Assagai、Astral Projection）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處（Ash 榜位鉤子改盤名概念）；主線補查 Hopes and Fears、Libertango、Dancing Galaxy；Guerrero、Arecibo、Fiedler、ASKII、Adiós Nonino 等薄寫。無留置。
+- **rw-076**（Aswad 2、Atmosphere 2、Babes in Toyland 2、Astrud Gilberto、Asturias、At the Drive-In、Argenta、Atmosfear、Attica Blues、Au Pairs、Aura Urziceanu、Auto-Mod、Avant、AWB、Avial、Avishai Cohen、Avril Lavigne、Aya RL、Ayalew Mesfin、Ayten Alpman、Azealia Banks、B'z、B.B. King & Bland、B.P. Convention、B.T. Express、B12、Baby Face Willette）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 5 處（刪銷量、榜位）；B.P. Convention、Memleketim 無聲音段薄寫。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-07{5,6}.json,kv-before-rw-07{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-07{5,6}*`、onboarding manifest 同步 36 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 83 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-067、rw-068 上線（60 張，r34）
 
 - **rw-067**（Wayne Shorter 4、Weezer 3、Whitney Houston 3、Furtwängler 3、Christie 3、XTC 3、Kempff 2、Willie Nelson 2、Wire 2、Weyes Blood、Wiley、Wings、Mozart《Requiem》、X）：30 張上線；主線補查 Chairs Missing、Black Sea、All Seeing Eye、綠專輯、Whitney 首張、Wiley、Kempff 全集；Bruckner 1944、Kempff 舒曼、Médée、Indes galantes 薄寫。
