@@ -1333,3 +1333,26 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
+
+## rw-073（30 張，經典度≥4：Anathema、Anca Parghel、Andraé Crouch、Andreas Scholl、Andrew Cyrille、《Evita》、Manze、Nelsons、Kurylewicz、Schiff、Previn 4、Segovia、Andy Stott、Andy Williams、Angie Stone 2、Kidjo、Ani DiFranco、Animal Collective、Thorvaldsdottir、von Hausswolff、Mutter、Annie Fischer、杏里、Answer to Remember、Braxton 2）— r37（claude/desc-rewrite-r37）
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋15＝39 次；none 只有 Parghel、Schiff 的 story。AllMusic、Gramophone、Presto、Tower、ナタリー、Sputnik、Discogs API（401）擋。
+- **主線補查**（WebSearch 6 次＋web-fetch，facts 標【主線補查】）：Answer to Remember（eyescream 訪談：2018 年底尾牙起意、成員與客席、session 曲與多軌疊錄、〈TOKYO〉鼓先慢錄再加速；Rolling Stone Japan：鼓聲高頻亮、往〈RUN〉的混音靠）→ 三塊升 ok；Andy Stott（Fact 訪談：Skidmore 以 email 寄無伴奏人聲、改用 Soundcraft Ghost 類比設備、Sviri「做你不會做的事」、95 bpm、錯誤保留）→ story 升 ok；Angie Stone《Black Diamond》（Orlando Weekly 樂評聲音描述）；Anathema（英文維基：Lee Douglas 首度正式入團、分擔主唱）；Kidjo 官網只有宣傳文、Parghel 搜不到專輯層級資料 → **Parghel 薄寫**（以歌手背景與唱法為主），Cyrille、Kurylewicz、Andy Williams、Mutter 聲音薄寫。
+- 事實裁定：Segovia DG 2002 選輯收 1952–69 錄音、**沒有《恰空》**（舊稿錯）；Previn《睡美人》有刪節寫「近全本」；《Evita》是 1976 概念專輯；Crouch 1972 錄、1973 發行，樂器多為錄音室補錄；Braxton 兩張是 Black Saint（米蘭 Barigozzi），1986 那張只有鋼琴換人（舊稿「鋼琴貝斯同時換」錯）；Kidjo 不寫 Fon／Yorùbá 演唱；Stott 不寫舊稿「她先交嗓音、他再搭骨架」分工；Answer to Remember 舊稿「成員逐曲輪替」「Sony 發行」等全不用；Mutter 錄音月份兩說不寫月份；Fischer 寫「從 1977 年起」；杏里不寫單曲榜位；Anathema 不寫 Dave Stewart 弦樂。Parghel 卡年 1993、維基與 jazzinbelgium 作 1994（Nabel 1993 另有《Beautiful Colours》），正文寫「1990 年代」，未改 seed；Cyrille 卡年 1983、維基 1982（錄音 1982 年 9 月），正文寫錄音年。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 14 處，改動檔 `review-rw-073.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Anathema | 鉤子「沉寂七年後」→「隔了七年才出新作」；補《》盤名；刪年度榜、壓字數 | 前作 2003，2008 有重錄盤，「沉寂」不精確 |
+| Parghel、Crouch、Scholl、Segovia、Cyrille | 第二句「這是／這張」→ 補《》盤名（Segovia 鉤子尾句刪、Crouch 刪「在紐約」壓字數） | 格式 |
+| Cyrille | 鉤子「十多年」→「約十五年」，結尾重複的「非洲化語彙」改「居中推動」 | 研究稿：與 Taylor 合作約 15 年 |
+| Walton | 鉤子「錄下的版本」→「錄下的」 | 鉤子雜項詞 |
+| Stott | 第二句「再請兒時鋼琴老師」→「延續前作找」 | 與鉤子重複 |
+
+其餘逐張四問無改，研究稿逐條對過（RA 年度第一、Cadence 嫌太抽象、〈Everyday〉促成簽約、Mutter 13 歲琉森、Fischer 生前不准發行、角松首次全盤製作、Braxton 筆記本圖形譜等）。30 張前四字互異。QA 殘留：Manze、Fischer 作品卡無《》照前例；Braxton「編號」誤判盤號。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-073.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
