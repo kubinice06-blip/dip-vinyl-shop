@@ -900,3 +900,28 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-038.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
+
+## rw-039（30 張，經典度≥4：Górecki／Zinman、Herbert von Karajan 12、Herbie Hancock 5、Hole 3、Horace Silver 9）— r20（claude/desc-rewrite-r20）
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋10＝34 次；none 無。Gramophone、AllMusic、wikiwand、All About Jazz backgrounder 403，Gramophone 評語只取搜尋摘要、不逐字引。
+- **主線補查**（extended 2 次）：《玫瑰騎士》1956 補 Legge 以妻子 Schwarzkopf 任元帥夫人、MusicWeb「個人化詮釋時代」（Pristine 稱首場不排練直錄開場只有單一宣傳來源，不寫）；《The Jody Grind》補 AllMusic Huey「最被低估之一」與 Qobuz 回到 funky jazz 路線。卡拉揚 7 張 story 以錄音場地、班底、製作人與前後版本比較薄寫；《Tchaikovsky / Dvořák》story、sound 皆薄；Silver《6 Pieces》《Further Explorations》《Trio》《New Faces》與 Hancock《The Piano》聲音薄寫。
+- 事實裁定：Górecki 寫 1991 年錄、1992 年 Nonesuch 發行（非 1976 首演）；英國專輯榜寫「前十」（實第 6）；Cav/Pag 舊稿作曲軼事全不寫；Bohème 不寫母帶規格；Boris 不寫改編本年份；Verklärte Nacht、Sibelius、Serenades 錄音日期來源衝突只寫年份；Sibelius 鉤子（就任後首場音樂會排第四號）依 Gramophone Layton 評論單一來源，採用；《New Faces New Sounds》寫 1952 年錄成（卡單年 1953，未改 seed）、不寫原創曲數；《Horace Silver Trio》是 1956 年兩張 10 吋合編；《Live at Newport '58》不寫榜位；《Cape Verdean Blues》不寫節奏型；《Stylings》不寫 Hayes 年齡；《Maiden Voyage》廣告商不寫（舊稿 Levi's 誤）；《Thrust》榜位不寫；Hole 不寫銷量、鼓手風波、髮夾邀信。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 11 處，改動檔 `review-rw-039.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Karajan 貝多芬 1963 | 「回本的Beethoven 全集。Herbert…」→「回本的貝多芬全集。《Beethoven: 9 Symphonies》是 Herbert…」 | 盤名缺《》、fix-spacing |
+| Karajan Bruckner 9 | 「Bruckner 第九號」→「Bruckner《第九號交響曲》」；「他的Bruckner 交響曲全集」→「他的布魯克納交響曲全集」 | 作品名缺《》、fix-spacing |
+| Karajan Prokofiev 5／Sibelius 4–7／Serenades | 作品名補《》 | 格式 |
+| Hancock《Empyrean Isles》 | 第二句補主詞《Empyrean Isles》，刪「為 Blue Note」、縮評語以壓回 238 字 | 盤名缺《》、字數 |
+| Hancock《Maiden Voyage》 | 第二句補《Maiden Voyage》，刪 Van Gelder Studio | 盤名缺《》；錄音室屬雜項 |
+| Karajan《La Bohème》 | 鉤子「參照版本」→「參照錄音」 | 鉤子雜項詞 |
+| Silver《Stylings》 | 鉤子「曲名說的」→「標題說的」 | 鉤子雜項詞 |
+
+其餘逐張四問無改，研究稿逐條對過：賣西瓜馬車、Directstep 一週後東京直刻、Clark 誦經一 take、1994 多家媒體年度最佳與 Cobain 時序、Corgan 共寫五首、Gordon 拉進 Fleming、Cook–Mitchell「火力」、前一年 Jazz Messengers 班底、Opus de Funk 首錄與 Blakey 兩首打擊樂曲、Cuscuna 國會圖書館出土、Getz 發掘、父親生於維德角與象牙海岸民謠、150 萬馬克十萬套、Cossotto 與 Bergonzi、Dennis Brain、Wunderlich 1966 意外、1966 年第一次錄音對比、Ghiaurov 1966 薩爾茲堡、與 Szell 分歧、弦樂團版唯一第二維也納樂派曲目、Tchaikovsky 總譜註記。30 張前四字互異。QA 0 問題。
+
+### 上線（rw-039）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-039.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀遇快取舊值，約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
