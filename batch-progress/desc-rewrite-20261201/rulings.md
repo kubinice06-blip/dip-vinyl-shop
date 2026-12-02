@@ -1753,6 +1753,50 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
 
+## rw-087（30 張，經典度≥4：Camilla George、Camille Yarbrough、Candi Staton 3、Canned Heat、Cannibal Corpse、Cannonball Adderley、Capone-N-Noreaga、Car Seat Headrest 2、Cara Dillon、Caravan、Carbon Based Lifeforms、Carcass、Cardi B、Carl Craig、Di Sarli、Gardel、Carly Simon、Carmen McRae 2、Carminho、Carole King、Caroline Polachek 2、Carpenters 2、Case、Cassandra Wilson）— r44（claude/desc-rewrite-r44）
+
+- 研究：3 支 Sonnet，WebSearch 12＋13＋10＝35 次；none 0。AllMusic、Pitchfork、Progarchives、Sputnik 403。
+- **主線補查**（WebSearch 4 次＋WebFetch）：Carmen McRae《Alone Live at the Dug》（英文維基：1973-11-21 東京 Dug、她唯一一次自彈鋼琴、無其他樂手；Stereo Review 評〈Supper Time〉）→ story、sound ok；Candi Staton《I'm Just a Prisoner》（dereksmusicblog：Fame Gang 伴奏、新錄音加單曲）sound 仍薄；Carl Craig《Landcruising》（debaser：汽車發動聲開場、氛圍收尾、Tangerine Dream 式〈Einbahn〉）；Case《Open Letter》查無新增。**Case 故事聲音、Prisoner 聲音、Gardel 合輯身分、Carminho 聲音、Cara Dillon／Hydroponic Garden／Cardi B 故事 薄寫上線**。
+- 事實裁定：His Hands 製作人是 Mark Nevers，Will Oldham 只寫同名曲（舊稿「Oldham 製作」錯）；Canned Heat 舊稿「單曲 Hot 100 第 16」實為專輯榜位，不寫榜位；Cannonball 葛萊美寫 1968；Teens of Denial 舊稿垃圾車銷毀無出處；Twin Fantasy 原版長度不寫；Gardel 合輯曲數、張數、開場談話無出處不寫；Di Sarli〈Corazón〉重錄日期不寫；Carly Simon Nilsson 讓位無出處；Carcass 只寫四人編制；Carbon Based Lifeforms 不寫「首作」；Carmen McRae Dug 不寫「新宿」；Carpenters〈Ticket to Ride〉是重錄非重混；Case《Open Letter》是第三張；Camilla George 錄音天數、歌手性別無出處。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 張 8 處，改動檔 `review-rw-087.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Candi Staton《Young Hearts Run Free》 | 「寫了八首裡的五首」→「寫了大半的歌」 | 軌數屬雜項 |
+| Cara Dillon《Cara Dillon》 | 鉤子「九首學生時代就會唱的傳統歌」→「她學生時代就會唱的傳統歌」 | 軌數屬雜項 |
+| Carpenters《The Singles: 1969-1973》 | 「加串場連續混接」→「加了串場接成一段」；兩處刪字壓回 239 | 句子不通；研究稿 c |
+| Carl Craig《Landcruising》 | 鉤子「汽車發動的聲音響起，一趟穿過底特律的車程就此開始」→「整張被構想成開車穿過底特律的配樂，開頭就是汽車發動聲」；第二句改「是獻給這座城市的作品」 | 鉤子畫面感；去重複（研究稿 b 維基） |
+
+其餘逐張四問無改，研究稿逐條對過：Virginia Hamilton 故事集、獨角口語劇、Nevers 製作、與 Sam Cooke 同台、受虐婚姻邊聽邊記、Dr. John 銅管、真實犯罪歌詞、好萊塢錄音室假現場、皇后區叫科威特、Matador 首度召回、筆電原版重錄、Hastings 寫全部歌、Ultimae 從 MP3.com 找到、自稱 progressive、首位女性獨唱者、左手低音線、六十週年精選、Perry 催快、唯一自彈、Donte's 閒聊、法朵屋長大、寫給別人的歌、三種解讀、pangs、Leon Russell 首尾、不叫 greatest hits、Flyte Tyme、Clarksdale 車站。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-087.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success（第一次輸出被 npm notice 截掉，重送同檔看到 Success）；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+
+## rw-088（30 張，經典度≥4：Cassandra Wilson、Cassius、Cast、Cat Power 2、Cat Stevens 2、Cate Le Bon、Catherine Wheel、Cecil Leuter、Cecil Taylor 3、Bartoli、Cedar Walton 2、Celeste Legaspi、Celia Cruz 3、Celine Dion 2、Celtic Frost、Cem Karaca、Central Cee、Cesária Évora、Chabuca Granda、Chaka Khan 2、Chambao）— r44
+
+- 研究：3 支 Sonnet，WebSearch 13＋14＋12＝39 次；none 0。AllMusic、Pitchfork、Kerrang、NPR、Jazzwise、ABS-CBN 403／503，Discogs API 401。
+- **主線補查**（WebSearch 1 次＋WebFetch）：Cast《All Change》（writewyattuk 2022 Power 訪談：排練約兩年才進錄音室、riff 與鼓已定；英文維基：Leckie、Manor、Sawmills、Irish Times「jangly riffs」）→ story ok；Celeste Legaspi Philstar 2017 專訪讀過，未談這張，三塊仍薄。**Legaspi、Cem Karaca、Celia Cruz《La reina》、Boomers、Chambao、Chabuca Granda 聲音薄寫上線**。
+- 事實裁定：Nefertiti 1962-11-23 哥本哈根 Café Montmartre 錄、1965 首發（卡上 1965 是發行年，簡介寫錄音年）；Olu Iwa 1986 年 4 月西柏林錄，卡上 1994 查無出處、簡介不寫 1994——**待店主處理：Cecil Taylor《Olu Iwa》seed 年份 1994 疑為 1986／87**（未改 seed）；Pop Electronique 不斷言 Moog；You Are Free 不寫 Grohl 彈貝斯；Teaser 不寫 Basing Street；Bartoli 杜林手稿、歌劇部數、葛萊美屆次不寫；Legaspi 舊稿六位編曲家、Celerio 五首、Bert De Leon、爵士無出處不寫；Celia Cruz〈Saoco〉、Alegre All Stars、國會圖書館登錄年不寫；Cem Karaca 舊稿曲數、樂團數、Mahzuni、Neşet Ertaş、Yavuz Plak 不寫；Chaka 1981 不寫「離開 Rufus」（同年仍出 Rufus《Camouflage》）；Celtic Frost 寫 Tägtgren 共同製作；Central Cee 不寫 Guardian 評價。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 張 6 處，改動檔 `review-rw-088.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Cast《All Change》 | 鉤子改「手上有好歌，只缺一支好樂團，這是 John Power 組 Cast 時的想法」；刪「英國榜第 7 名」「與 Power 在 The La's 時期共事過的」壓回 218 | 前四字與 Celia & Johnny 撞；榜位雜項 |
+| Chaka Khan《What Cha' Gonna Do for Me》 | 「作曲者的粗糙 demo」→「作曲者唱法更粗的原始 demo」 | 研究稿 c：Doheny demo 唱法較粗 |
+| Celia Cruz《La reina del ritmo cubano》 | 鉤子「當樂團主唱已滿八年」→「已當了好幾年的樂團主唱」；「前後共錄了 188 首歌」→「接替 Myrta Silva 成為主唱」 | 寫作層推算無出處；錄音首數雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：替器樂曲填詞、三週租錄音室、Teenie Hodges、四十首錄一年、稀疏起頭、月亮童話、學做家具、回授噪音、Roger Roger 化名、Griffith 顫音琴、貝斯手病缺、約魯巴語標題、銷量意外、Boomer's、復活節起義團名、〈Tuliro〉意外走紅、棍子敲罐子、Puente 首合作、十四位製作人、內頁承認戀情、七間錄音室、單曲履歷、錄製時年紀、1996 入圍葛萊美、非裔秘魯節奏、Mardin 手法、flamenco chill。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-088.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約兩分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+- 本工作階段（r44）WebSearch 合計 79 次（研究層 rw-087 35、rw-088 39，主線 5）。
+
 ## rw-075（30 張，經典度≥4：Arditti 2、Arecibo、Ari Lennox、Ariana Grande、Ariel Pink、Armand Hammer、Arovane、Art Bears 3、Art Ensemble of Chicago、ARTEMIS、Arthur Alexander、Fiedler、Grumiaux、As Mercenárias、Ash、Ashanti、Gamedze、Ashley Henry、Asin 2、ASKII、Asnaqètch Wèrqu、Assagai、Piazzolla 3、Astral Projection）— r38（claude/desc-rewrite-r38）
 
 - 研究：3 支 Sonnet，WebSearch 15＋10＋14＝39 次；none 0。AllMusic、Pitchfork、Sputnik、RYM、Jazz Music Archives、Gramophone 403／402；Discogs API 401。
