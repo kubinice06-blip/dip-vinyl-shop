@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-053、rw-054 上線（60 張，r27）
+
+- **rw-053**（Otis Redding 8、Pet Shop Boys 5、Klemperer 4、Pavement 4、OutKast 2、Pentagram 2、Oxmo Puccino、Casals、Pankrti、Pata Negra、Peggy Lee）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 28 處（11 張補《》盤名、M.G.'s 補全名、刪 B 面／雙軌錄音機／版本差異）；主線補查 Pankrti、Pata Negra；**待店主處理：《Dictionary of Soul》重複卡兩張（分角度各寫一篇）、《Summer Babe》seed 年 1993 實為 1991 單曲**。無留置。
+- **rw-054**（Public Enemy 3、Radiohead 3、Pink Floyd 3、Boulez 3、Randy Newman 3、Monch 2、Prefab Sprout 2、Prince 2、PiL 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（Internal Affairs 鉤子由未清樣雜項改〈No Mercy〉來歷、Longhair 鉤子去掉無出處的「像整個樂團」、In Rainbows 鉤子「軌」、Kid A 前四字撞）；主線補查 Longhair、Possessed、Webern；Webern 聲音薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{3,4}.json,kv-before-rw-05{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{3,4}*`、onboarding manifest 同步 10 處。
+- **驗證**：QA 0 問題；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 51 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。

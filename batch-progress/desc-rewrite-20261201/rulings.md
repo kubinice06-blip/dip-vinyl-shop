@@ -948,3 +948,28 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-053.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 6 處。
+
+## rw-054（30 張，經典度≥4：Pharoahe Monch 2、Pierre Boulez 3、Pierre Dervaux、Pierre Fournier、Pink Floyd 3、PJ Harvey、Plastikman、Possessed、Prefab Sprout 2、Prince 2、Professor Longhair、Public Enemy 3、Public Image Ltd. 2、Radiohead 3、Rancid、Randy Newman 3）— r27（claude/desc-rewrite-r27）
+
+- 研究：3 支 Sonnet，WebSearch 10＋4＋5＝19 次；none：Boulez Webern sound。thin：Webern story、Bluebeard sound、Dervaux sound、Fournier story／sound、Possessed story、Prince《1999》story、Longhair story、Little Criminals sound。
+- **主線補查**（extended 搜尋 4 次＋WebFetch）：Longhair 補 Ertegun 在紐奧良找到他、Mercury 本名簽約的經過（Rolling Stone 摘錄、WWOZ）→ story ok；Possessed 補 Combat 發行與 WWIII 音樂節；Prince《1999》雙專輯動機只有粉絲 wiki，不寫；Webern 錄音聲響無具名樂評（ClassicsToday 付費牆），只補 BBC Music Magazine「1960 年代、三張 CD」與 Gramophone 稱 Harper → **聲音段薄寫上線**。
+- 事實裁定：Webern 卡單年 1970 實際發行 1978 前後（Sony 日本盤），簡介寫「1960 年代末起錄成」、未改 seed；Fournier／Kempff 是第三次錄全集（舊稿「第二次」錯）；Dervaux 錄於 1957／58 年之交，只寫首演卡司原班；Animals 不寫狗吠、talk box、充氣豬；Saucerful 舊稿錄音期與「五人唯一非精選作」不寫；Longhair 是 1949、1953 錄音的合輯，不寫口哨、16 首；Plastikman 不寫 303 未改裝與德州超速；Public Enemy 不寫早 RATM 一年；Metal Box 不寫 16 吋、krautrock、「錢花在罐上所以即興」；In Rainbows 弦樂是 Millennia Ensemble；Kid A 寫 20 多首、不寫 Lansky 授權信；Rancid 不寫發行日。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 處，改動檔 `review-rw-054.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| internal affairs | 「（全文）」→「Alchemist 原本替 Mobb Deep 做的拍子，Pharoahe …」 | 鉤子原為〈Simon Says〉未清樣的版本／法律雜項，改用研究稿〈No Mercy〉來歷；未清樣事實移到最後一句；補 Lee Stone 自製 |
+| webern: complete works | 「Anton Webern 一生有編號的作品，全部錄完不到三張 CD。」→「Anton Webern 一生正式出版的作品，三張 CD 就收完。」 | QA「編號」誤判盤號；BBC Music Magazine 原述三張 CD |
+| poulenc: dialogues des carmélites | 「最後一場的〈Salve Regina〉仍極為動人。」→「最後一場以修女唱〈Salve Regina〉收尾。」 | 評價詞改直述 |
+| new orleans piano | 「Ahmet Ertegun 在紐奧良的場子裡只聽到一位樂手，卻像整個樂團。那…」→「Ahmet Ertegun 到紐奧良找人，在擠滿人的場子裡只看到一位樂手在彈…」 | 「卻像整個樂團」來源只說 a single musician，不加 |
+| in rainbows | 「把樂團的節奏軌併成一軌，讓他們再也改不動。」→「把團員分開錄的節奏部分合併定案，讓他們再也改不動。」 | 鉤子「軌」屬雜項字樣 |
+| kid a | 「Thom Yorke 寫不出歌，也厭倦搖滾，轉頭去聽」→「寫不出歌、也厭倦搖滾的 Thom Yorke，轉頭去聽」 | 前四字與《Steve McQueen》（Thomas）撞 |
+
+其餘逐張四問無改。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-054.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 4 處。
+- 本工作階段（r27）WebSearch 合計 51 次（研究層 rw-053 26、rw-054 19，主線 6）。
