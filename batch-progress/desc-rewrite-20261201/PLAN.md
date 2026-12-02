@@ -151,8 +151,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-104 | 經典度≥4（Fantastic Plastic Machine … FKJ） | 30 | | |
 | rw-105 | 經典度≥4（Fleetwood Mac … Frank Loesser） | 30 | | |
 | rw-106 | 經典度≥4（Frank Lowe … Front Line Assembly） | 30 | | |
-| rw-107 | 經典度≥4（Frànçois & The Atlas Mountains … Gary Burton & Chick Corea） | 30 | | |
-| rw-108 | 經典度≥4（Gary Clark Jr. … Gladys Knight & the Pips） | 30 | | |
+| rw-107 | 經典度≥4（Frànçois & The Atlas Mountains … Gary Burton & Chick Corea） | 30 | r54 | ✅ 上線 30（前台 30；無留置；主線補查 Saagar、56 Nights、Shapes of Rhythm、Music Is My Sanctuary；Heartbreaker 聲音薄寫，Funeral Moth、Gaiser、Galliano、Gabin、Taifa 等故事薄寫；Step in the Arena 卡單 1990 實為 1991（未改 seed）；CURATED 0） |
+| rw-108 | 經典度≥4（Gary Clark Jr. … Gladys Knight & the Pips） | 30 | r54 | ✅ 上線 30（前台 30；無留置；主線補查 New Direction、Claudine、Neither One of Us；Brassens 2 張、Levert、Gryce／Brown、de Peyer、Oh!、Gisela João 聲音薄寫；Jeru 卡單 1963 實為 1962 錄（未改 seed）；**待店主處理：de Peyer & Amadeus《Mozart: Clarinet Quintet》seed 年份 1968 疑為 1975／76**；CURATED 0） |
 | rw-109 | 經典度≥4（GLAY … Gregory Isaacs） | 30 | | |
 | rw-110 | 經典度≥4（Gregory Isaacs … Gạt Tàn Đầy） | 30 | | |
 | rw-111 | 經典度≥4（H.O.T. … Haustor） | 30 | | |

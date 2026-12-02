@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-107、rw-108 上線（60 張，r54）
+
+- **rw-107**（Frànçois & The Atlas Mountains、Fuck Buttons、Funeral Moth、Funki Porcini、Funkstörung、Future 4、Fuzön、G Herbo、G-Dragon 2、Gabin、Gabriela Ortiz、Gabriels、Gaiser、Gal Costa、Galaxie 500、Galliano、Galt MacDermot 2、Gamma Ray、Gang Starr 2、Garbage、Garth Knox、Gary Bartz 2、Burton & Corea）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；Heartbreaker 聲音薄寫；審稿改 15 張 24 處（11 張第二句補盤名、G Herbo 鉤子無出處改寫、Gabin 刪無出處榜位）。
+- **rw-108**（Gary Clark Jr.、Gary Numan、Gastr del Sol、Gazelle Twin、GBH、Gene、Gene Ammons、Gene Russell、Gene Vincent 2、George Benjamin、Brigman、George Duke、Harrison、Brassens 2、Prêtre《Werther》、Levert、Mulligan、de Peyer & Amadeus、Gryce & Brown、Scott-Heron & Jackson、Gilla Band、Ginuwine、少女時代、Gisela João、Kancheli、Gladys Knight & the Pips 3）：上線 30；審稿改 3 處（「里程碑」、無出處壓量、軌數）。
+- **待店主處理**：de Peyer & Amadeus Quartet《Mozart: Clarinet Quintet》seed 年份 1968，錄音實為 1975／76（DG）（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{7,8}.json,kv-before-rw-10{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{7,8}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 77 次（研究 67、主線 10）。
+
 ### 2026-12-02｜dip-vinyl-shop｜game-lab v6：店主 11-28 試玩回饋九條分四段做完上線（背景音樂、切磋改路人、挖寶攤、聲望不補滿＋耐聽第一場、王牌＝輔助牌＋debuff＋養成＋開局 5 張、手牌排法、熟客冷知識、新發燒配件 11 件）
 
 - **背景**：店主 11-28 試玩回饋九條（scratchpad `v6/PLAN.md`）＋11-30、12-01 追加（手牌排法、王牌獨立一格、老闆提示一直跳、「輔助牌讓對手牌組少一兩張…朝 debuff 想」）。分四段在預覽分支 `claude/v6-play`（claude-v6-play.dip-vinyl-shop.pages.dev）讓店主逐段試玩，12-02 店主「繼續做完」＝第 3 段點頭、第 4 段做完直接拼裝上線。各段報告 scratchpad `v6/s1～s4/FINAL.md`、裁定 `v6/PLAN.md`。

@@ -2175,3 +2175,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-107.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 14 處。
+
+## rw-108（30 張，經典度≥4：Gary Clark Jr.、Gary Numan、Gastr del Sol、Gazelle Twin、GBH、Gene、Gene Ammons、Gene Russell、Gene Vincent 2、George Benjamin、George Brigman、George Duke、George Harrison、Brassens 2、Prêtre《Werther》、Gerald Levert、Mulligan《Jeru》、de Peyer & Amadeus、Gryce & Brown、Scott-Heron & Jackson、Gilla Band、Ginuwine、少女時代、Gisela João、Kancheli、Gladys Knight & the Pips 3）— r54（claude/desc-rewrite-r54）
+
+- 研究：3 支 Sonnet，WebSearch 10＋9＋15＝34 次；none 0。Pitchfork、Guardian、AllMusic、Rolling Stone、Gramophone、Jazzwise、Sputnik、IZM 403／503；Discogs API 401。
+- **主線補查**（WebSearch 4 次，facts 標【主線補查】）：Gene Russell《New Direction》（AllMusic、Vinyl District、Derek's Music Blog：三重奏加 conga、快板 funky 藍調、Guaraldi 式搖擺）→ sound 升 ok；《Claudine》（AllMusic Thom Jurek：B-3、wah-wah、弦樂）→ sound 升 ok；《Neither One of Us》（Derek's Music Blog、Rock Salted：細膩弦樂配重拍放克、六位製作人八位編曲）→ sound 升 ok；Brassens《Nº10》法文搜尋只得到三人編制（MusicBrainz），**聲音薄寫上線**。另 Brassens 兩張、Levert、Gryce／Brown、de Peyer、少女時代《Oh!》、Gisela João 聲音薄寫；Gene、GBH、Ammons、Duke 故事薄寫。
+- 事實裁定：Mulligan《Jeru》曲目沒有〈Jeru〉，不寫「重演舊作」，錄音寫 1962 年（卡單 1963，未改 seed）；**de Peyer & Amadeus 莫札特單簧管五重奏錄音年三說矛盾**（卡單 1968、舊稿 1976、MusicWeb 稱 1975 慕尼黑、Qobuz ℗1976），簡介不寫年份，seed 年份 1968 疑為 1975／76（列待店主處理）；Benjamin《Written on Skin》是 2012 年 7 月艾克斯首演現場、作曲家指揮 Mahler Chamber Orchestra，舊稿 Finley、「15 場」不寫；Prêtre《Werther》不寫「演唱勝於指揮」（Howell 原評不是這意思）、不寫「空白三十多年」（中間有 1954 Nixa-Urania）；Brigman 再發行廠三說，不斷言；Harrison 不寫單曲榜位、福音和聲、西塔琴；Duke 不寫 Fender Rhodes；Gazelle Twin 本名照維基 Bernholz；Kancheli 不寫「樂評人、1984 辭世」「遷居柏林」；Gisela João 不寫 Camané、伴奏人數、Pereira 製作；Ginuwine 不寫地名；《Claudine》台灣片名查不到，用原名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 處，改動檔 `review-rw-108.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| GBH《City Baby Attacked by Rats》 | 「hardcore punk 發展的里程碑」→「發展中的關鍵唱片」 | 「里程碑」屬禁用套語 |
+| George Brigman《Jungle Rot》 | 刪「原盤約 1000 張」 | 研究稿 facts 無壓量出處，且屬雜項 |
+| Gryce & Brown | 「四首全是 Gryce 的曲子」→「曲子全出自 Gryce」 | 軌數屬雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：反寫〈This Land Is Your Land〉、流產與試管療程、原聲吉他下的嗶嗶電子聲、Fever Ray 與偽裝、1982 最快最重、Morrissey 式低吼、只有節奏組撐全場、賣不好後被 DJ 挖出、Gallup 獨奏讓替補用不上、離團吉他手回鍋、地主逼妻吃心、嫌 demo 俗氣自錄、合成器配器的起點、奎師那信仰與清算官司、〈Les Deux Oncles〉爭議、一把吉他一把低音提琴、de los Angeles 最後全劇錄音、鄉村情歌改 R&B、少見的單管樂編制、Stadler 與同儕之首、Hampton 巡演空檔私錄、八人樂團換大廠、在錄音室裡寫歌、人聲取樣做貝斯線、啦啦隊背號、逆流行的傳統法朵、猛砸的鋼琴和弦、Mayfield 單親媽媽組曲、〈Midnight Plane to Houston〉、轉投 Buddah 後 Motown 才發片。de los Angeles「最後一套完整歌劇錄音」對應研究稿 Howell 條。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-108.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r54）WebSearch 合計 77 次（研究層 rw-107 33、rw-108 34，主線 10）。
