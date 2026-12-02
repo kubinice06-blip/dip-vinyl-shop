@@ -6,6 +6,41 @@
 - **rw-104**（Fantastic Plastic Machine、Farmers Manual、Fates Warning、Fats Domino、Fats Navarro、Faust、Fear、Federico Aubele、Feist 2、Fela 2、Weingartner、Fenin、Fennesz、Chaliapin、Fricsay、Fergus McCreadie 2、Utrera 姊妹、Fever Ray、Fields of the Nephilim、Fila Brazillia、Fiona Apple、Fire! Orchestra、First Aid Kit、Fishmans、FKA twigs 2、FKJ）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；審稿改 6 張 8 處。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{3,4}.json,kv-before-rw-10{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{3,4}*`、onboarding manifest 同步。
 - **驗證**：`kv-token-check` exit 0；QA 僅剩古典／長盤名無《》與一處鉤子「版本」誤判；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 71 次（研究 65、主線 6）。
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-097、rw-098 上線（60 張，r49）
+
+- **rw-097**（DIIV、Dilated Peoples、Dillinger、Dimenzió、Mitropoulos《Mahler 1》、Dinah Washington、Dinosaur、Dion、dip、Dipset、DIR EN GREY、Dire Straits 3、Disappears、Disclosure、Discordance Axis、Discus、Dismember、Disturbed、Dixie Chicks 4、Gillespie 2、DJ Food、DJ Jubilee、DJ Koze、DJ Pierre）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 20 處（補《》6 張、軌數／軌序雜項、譯名、壓字數）。Dimenzió、CB 200、DJ Jubilee 聲音薄寫。
+- **rw-098**（DJ Quik、DJ Shadow、DJ Spooky、DJ Vadim、Djavan、Gasparyan、DMX、Dntel、Docteur Nico、Marmarosa、Doechii、Doja Cat、Dollar Brand、DOMi & JD BECK、Domus、Don Byron、Don Ellis、Don Pullen、Donald Byrd、Emerson 兄弟、Hathaway 2、McCaslin、Doris Duke、Caymmi、Ashby、Dorothy Love Coates、Dot Allison、Double Exposure、Doug Carn）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 5 處。DMX、New Ideas、Ode to Life、Doris Duke、Caymmi 聲音薄寫。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-09{7,8}.json,kv-before-rw-09{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-09{7,8}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（首讀皆傳播延遲）、front-check 前台 60/60。WebSearch 79 次（研究層 70、主線 9）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-101、rw-102 上線（60 張，r51）
+
+- **rw-101**（Electrico、Arvanitaki、Elektric Music、Eliane Elias、Elisabeth Schumann、Eliza Carthy、Ella Mai、Ellen Allien、Ellie Goulding、Elliott Smith、Eloy、Elton John 4、《獅子王》、Eluvium 2、Elvin Jones、Elvis、Emancipator、Feuermann、Embrace、Viklický 2、Kirkby & Rooley、Emmylou Harris、Empire of the Sun、En Vogue、Poppe）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 13 張 19 處（補《》、刪榜位、評分兩說的評價、Kirkby 評語錯套）。
+- **rw-102**（Enya 4、Ansermet 3、EPMD 2、Ensemble Recherche 2、Enrique Iglesias、Enrique Morente、Enslaved、EP-4、Epik High、EPO、Erase Errata、Erasure、Eric B. & Rakim、Dolphy、Korngold、Erlend Øye、Ranglin、e.s.t.、Esoteric、Espers、Essential Logic、Esthero、Estrella Morente）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 2 張 4 處。
+- 無留置；薄寫：Kirkby & Rooley、Eliane Elias、Schumann、Eluvium 2、Furrer、Morente、Royal Ballet Gala、Essential Logic。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{1,2}.json,kv-before-rw-10{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{1,2}*`、onboarding manifest 32 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（殘留僅古典曲目名盤無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（兩批首讀皆傳播延遲）、front-check 前台 60/60。WebSearch 約 72 次。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-105、rw-106 上線（60 張，r53）
+
+- **rw-105**（Fleetwood Mac 3、Floating Points、Florence + the Machine、Flower Travellin' Band、Flume、Flux of Pink Indians、Flying Lotus、Flying Saucer Attack、Foals、Fontaines D.C.、Foo Fighters、Foreigner 2、Forests、Fortisakharof、Foster the People、Fotheringay、Four Tops 3、fox capture plan、Foxes in Fiction、Francesca Caccini、Guccini、Franco & Tabu Ley、Corelli、Bretschneider、Loesser）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；Second Album、Guys and Dolls、Corelli《Turandot》薄寫；審稿改 6 張 11 處（Bretschneider 鉤子取曲名體例改聲音）。
+- **rw-106**（Frank Lowe、McComb、Sinatra、Frank Wright、Zappa 4、FGTH、Knuckles 2、Brüggen、Franz Ferdinand、Schreker、Cockerham／Jarrell／Jenkins、Fred Hammond、Fred Neil、Fred Wesley、Aguilar、McGregor、Redd、Roach、Fennell、Free、Freestyle Fellowship、FreeTEMPO、French 79、Frijid Pink、Kreisler、FLA）：上線 30；McComb、Choice、Anak、Olympic 聲音薄寫；審稿改 5 張 11 處。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{5,6}.json,kv-before-rw-10{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{5,6}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 73 次（研究 59、主線 14）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-095、rw-096 上線（60 張，r48）
+
+- **rw-095**（Dennis Brown 4、Depeche Mode 4、Deerhunter 2、Def Leppard 2、Descendents 2、Destiny's Child 2、Devendra Banhart 2、Deathprod、Deathspell Omega、DeepChord／Echospace、Deja-Vu、Del the Funky Homosapien、Delroy Wilson、Denise Jannah、Denise LaSalle、Dennis the Fox、Bailey／Lewis／Zorn《Yankees》、Desmond Dekker、Deux Filles）：上線 30，無留置；主線補查 6 張；審稿改 7 張 10 處（補《》盤名、壓字數、補空格）。
+- **rw-096**（Diana Ross 3、Fischer-Dieskau 4、Dexys 2、Diamanda Galás 2、Dianne Reeves 2、Dewa 19、Dezarie、Dezerter、Ránki、Di Melo、Diam's、Diamantes、Diamond D、Diblo Dibala、Dido、Die Verbannten Kinder Evas、Die Ärzte、Digga D、Digital Mystikz、Digital Underground、Digitalism、DIIV）：上線 30，無留置；主線補查 4 張；審稿未改字。Diana Ross 1970 卡舊稿寫成 1976 同名專輯，整篇改寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-09{5,6}.json,kv-before-rw-09{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-09{5,6}*`、onboarding manifest 31 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（Ránki 長盤名無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60、CURATED 0。WebSearch 73 次（研究 63、主線 10）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-099、rw-100 上線（60 張，r50）
+
+- **rw-099**（Doug Carn、Doves、Drive-By Truckers 3、Drop Nineteens、Drowse、Dru Hill 2、Drudkh 2、Drunken Tiger、Dry Cleaning、Dub Syndicate、Dudu Pukwana、Duke Jordan 2、Duke Pearson 2、Duo Kribo、Dusty Springfield 3、dvsn、Dwele、Dynamic Duo、dZihan & Kamien、Dälek、Eagles 2）：上線 30、無留置；主線補查 Decoration Day、The Dirty South、Dru Hill、Autumn Aurora、Stoned Immaculate、Diamond Express；Desperado 舊稿「書是 Browne 送 Doheny」寫反已更正；審稿改 4 張。
+- **rw-100**（Earl Klugh 2、Earl Sixteen、Earl Sweatshirt、Earl Wild、East、Eazy-E、Ebo Taylor、Ecco2k、Echo & the Bunnymen 2、Ed Sheeran、Eddie Floyd、Eddie Hinton、Eddie Taylor、Editors、Efek Rumah Kaca、Gismonti 3、Egisto Macchi、Ego Ella May、Neubauten、El-P、Elaine Brown、Elecktroids、ELO 3、Electric Youth）：上線 30、無留置；主線補查 Eddie Taylor、Eddie Floyd、Água e Vinho、Efek Rumah Kaca、East；Água e Vinho 薄寫 179；審稿改 8 張 13 處。
+- **主要檔案**：`desc-tools/batches/{cards,research,output}/rw-099*`、`rw-100*`；`batch-progress/desc-rewrite-20261201/`（`rulings.md` 兩批段落、`review-rw-099/100.json`、`kv-before-rw-099/100.json`、`PLAN.md` 分批表）；onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0（Earl Wild 作品卡照例無《》、Água e Vinho 薄寫）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（兩批首讀皆傳播延遲）、front-check 前台 60/60、CURATED 0。WebSearch 73 次。
 
 ### 2026-12-02｜dip-vinyl-shop｜game-lab v6：店主 11-28 試玩回饋九條分四段做完上線（背景音樂、切磋改路人、挖寶攤、聲望不補滿＋耐聽第一場、王牌＝輔助牌＋debuff＋養成＋開局 5 張、手牌排法、熟客冷知識、新發燒配件 11 件）
 
