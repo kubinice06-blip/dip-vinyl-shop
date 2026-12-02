@@ -1742,3 +1742,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+
+## rw-083（30 張，經典度≥4：bodyslam、bohemianvoodoo、Bohren & der Club of Gore 2、Martinů、Bola、Bolt Thrower 2、Bombino、Bonanza Banzai 2、Bone Thugs-n-Harmony、BONES、Boney M.、Bong Peñera、Bonny Light Horseman、Booba、Booker Ervin、Booker Little、Booker T. & the MG's、Bootsy 3、Boris、Borodin Quartet、Bossacucanova、Boston、boygenius、Boyz II Men 2）— r42（claude/desc-rewrite-r42）
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋6＝30 次；none 0。AllMusic、Pitchfork、NPR、Tower、ナタリー 多數 403／503。
+- **主線補查**（WebSearch 5 次＋WebFetch，facts 標【主線補查】）：Boney M.（英文維基：Farrell 從不在唱片上唱、男聲是 Farian；〈Rasputin〉巴拉萊卡鉤子、新聞播報念白）→ sound 升 ok；Bohren《Sunset Mission》（AllMusic：Rhodes、鋼琴、低音提琴、鼓刷、次中音薩克斯風；Sputnik：doom 質地）→ sound 升 ok；Bola《Soup》（Fitton 維基、AMG Electronica、Last.fm）→ sound 升 ok；bohemianvoodoo（Mikiki：「往外的旅程」、四人一起衝的合奏）→ story 升 ok；Bonanza Banzai 兩張（elte.hu 評論頁導向錯誤頁、Bandcamp 404）查無，**薄寫上線**。
+- 事實裁定：Martinů 第六號錄音版本釘不到（MB 推定 Rozhdestvensky 1985 未確證），只寫作品；Borodin 是 1978–83 第二輪全集，不寫「三天寫成」「女兒說題獻」；Booker Little 兩把貝斯是輪替；Green Onions 專輯貝斯是 Lewie Steinberg（舊稿 Duck Dunn 錯）；BONES《Garbage》是混音帶；Bong Peñera 舊稿 Hyatt 封面、CBS/Sony、錄音月份無據刪；Bonanza Banzai 舊稿「主唱說電子樂做到頭」無據刪；Bossacucanova 不寫〈Garota de Ipanema〉與 Vinícius 取樣；Boyz II Men 不寫 Bivins 後台軼事、《II》葛萊美為第 37 屆；Bolt Thrower 不寫授權到期；bodyslam 不寫「紅衫軍」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張，改動檔 `review-rw-083.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bohren《Black Earth》 | 刪「2004 年由 Ipecac 在美國再發」 | 再發行是雜項 |
+| Bonanza Banzai《Induljon a banzáj!》 | 「當時與 Depeche Mode 並列為樂迷愛聽的對象，樂團也被稱作匈牙利的 Depeche Mode」→「樂團常被稱作匈牙利的 Depeche Mode」 | 重複 |
+| Bootsy《Ahh... The Name Is Bootsy, Baby!》 | 第二句改成講唱片是什麼並補《》；刪「P-Funk 旗下第一張靈魂專輯榜冠軍」壓回 229 字 | 全文無《》、骨架 |
+| Bootsy《Stretchin' Out》 | 補《》；James Brown 經歷一句收成「由 Bootsy Collins 在 George Clinton 門下領軍」，壓回 235 字 | 全文無《》；舊稿 JB 經歷研究稿未查證 |
+| Booker T.《Green Onions》 | 補《Green Onions》；刪「當時 Jones 才 17 歲」壓字數 | 全文無《》 |
+| Bootsy's Rubber Band《Player of the Year》 | 鉤子原為「靈魂專輯榜冠軍拿了四次」、結尾「半年賣出逾五十萬張」→ 鉤子改 Bootsy 一人兼貝斯吉他鼓，加錄音地點與編制，刪銷量 | 鉤子與結尾都是榜位銷量（主體不是專輯） |
+
+其餘逐張四問無改，研究稿逐條對過：靛藍比喻人心、往外的旅程、低音大提琴調極低、Clöser 改吹薩克斯風（研究稿：1997 接替 Henseleit 從吉他改吹）、沒有形式的一條線、旋律浮在節拍上、Warhammer 40,000、戰場舊址、回非洲錄、Orwell、政體轉型、回擊 Clones、媒體首次注意、Farian 錄男聲、bossa 推手、九首傳統歌、先賢祠、停在咆勃與自由之間、23 歲、B 面需要一首歌、Pinocchio、〈Redbone〉取樣、drone 打底、作曲家抱頭哭、父子同錄、地下室、〈Emily I'm Sorry〉demo、doo-wop 和聲、團員反對主打。30 張前四字互異。QA 殘留：Martinů 第六號、Borodin 蕭八 全文無《》——作品卡，照先例不硬加。Bolt Thrower「Warhammer 40,000」是原文標題，不算千分位。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-083.json`；30 張 30 鍵（無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），30 秒後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
