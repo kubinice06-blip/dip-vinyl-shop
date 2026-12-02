@@ -65,7 +65,7 @@
    "story": "ok",
    "sound": "ok"
   },
-  "notes": "舊簡介『Pepper Adams 的上低音』沒錯；『當期樂評說他正長成當代最有分量的小號之一』查無來源，不准用。〈Heavy Dipper〉〈New-Ma〉Morgan 自寫查證屬實（維基稱全專輯皆原創），但〈A Night in Tunisia〉是 Gillespie 曲、〈Just One of Those Things〉〈Lover Man〉為標準曲，舊簡介『五首…錄完』沒錯但未講明並非全是原創；『全專輯皆為自己原創』說法與曲目表矛盾（維基原文如此，實際只有 Heavy Dipper、New-Ma 為 Morgan 作），寫作時不要寫『全原創』。查了：維基、uDiscover、Blue Note 頁、AAJ 評論（WebFetch 404，只用搜尋摘要）。AllMusic 403。"
+  "notes": "舊簡介『Adams 的上低音』沒錯；『當期樂評說他正長成當代最有分量的小號之一』查無來源，不准用。維基說『首張全由自己原創曲目構成』與曲目表矛盾：只有〈Heavy Dipper〉〈New-Ma〉是 Morgan 原創，〈A Night in Tunisia〉是 Gillespie 曲，〈Just One of Those Things〉〈Lover Man〉是標準曲，寫作勿寫『全原創』，可寫『沒有 Golson 的曲子』或略去。發行月份來源不一（維基 1 月、uDiscover 3 月），寫『1958 年初』。查了：維基、uDiscover、Blue Note 頁、AAJ（Chell 評論，只用搜尋摘要）、搜尋一次。AllMusic 403。"
  },
  {
   "key": "lee morgan|the gigolo",
@@ -235,7 +235,7 @@
    "story": "thin",
    "sound": "ok"
   },
-  "notes": "舊簡介嚴重錯：寫『他自己還吹次中音』（指 Golson？）、『三管六重奏另配一位中音薩克斯兼長笛』沒講名字，勉強對；但『I Remember Clifford 是 B 面開頭』錯（維基曲序為 B 面第一首，其實正確：Side 2 第一首），『同年已有數種錄音，這裡算最早一批』——Golson 自己 1956 年錄過，無來源不要用。『Lee Morgan, Vol. 3 同年發行』正確。『壓軸那首九分多鐘』錯，最後一首〈Tip-Toeing〉6:39，且舊簡介說『一場錄完』OK。故事為何由 Golson 全包編曲未查到原因，標 thin。查了：維基、AAJ（WebFetch 可用）、Blue Note 頁（無關）、搜尋一次。AllMusic 未取得。"
+  "notes": "舊簡介錯處：『他自己還吹次中音』指 Golson 吹次中音，其實 Golson 是作曲兼編曲兼次中音，應避免含糊；『另配一位中音薩克斯兼長笛』是 Gigi Gryce，寫作要寫對；〈I Remember Clifford〉為 B 面第一首與維基曲序一致；『同年已有數種錄音，這裡是最早一批』無來源，勿用（Golson 此曲 1956 年寫）；『壓軸那首拉到九分多鐘』錯：最後一首〈Tip-Toeing〉6:39，九分多的是〈Hasaan's Dream〉與〈Domingo〉；『Lee Morgan Vol.3 同年發行、是掛名的第三張』屬實。為何由 Golson 包辦全部曲目與編曲未查到理由，故事標 thin。查了：維基、AAJ（Marc Davis）、Blue Note 頁（無關）、搜尋一次；AllMusic 未取得。"
  },
  {
   "key": "lee ritenour|lee ritenour in rio",
@@ -415,6 +415,11 @@
     "text": "樂團後來以 1994 年《Nafas》拿下 1997 年 AIM 最佳搖滾專輯；Man Kidal 1997 年離團另組『Lefthanded '97』，2003 年重聚。",
     "src": "https://ms.wikipedia.org/wiki/Lefthanded",
     "block": "after"
+   },
+   {
+    "text": "【主線補查】NST（2026）：Man Kidal 自 1979 年就是 Rhoma Irama 的樂迷，Lefthanded 還在柔佛時常把 Rhoma 的歌改編成搖滾版；他說〈Seruan〉是受 Rhoma 的理念啟發而寫。",
+    "src": "https://www.nst.com.my/amp/lifestyle/groove/2026/08/1518748/man-kidal-joins-forces-dangdut-king-rhoma-irama",
+    "block": "story"
    }
   ],
   "coverage": {
@@ -422,6 +427,183 @@
    "story": "thin",
    "sound": "thin"
   },
-  "notes": "年份有衝突：英維基列 1987，馬來維基與 Man Kidal 頁寫 1986，一個搜尋摘要把 Seruan 與 Keadilan 寫在 1986；卡單用 1987，寫作勿冒進。舊簡介『兩面共十首』『兩首器樂』：維基只列〈Sentuhan Kidal〉與〈Histeria〉兩首器樂，十首查無；『Esa 加入把以吉他為主的編制撐開』有維基來源；『Sentuhan Kidal 呼應團長彈法』是曲名推論，勿寫成事實；『Warner Music Malaysia 旗下 WEA』只有『WEA』有來源。整張的具體聲音（曲風、歌詞語言、製作）沒有查到，只有團的整體風格與編制，所以 story／sound 標 thin。查了：英／馬來維基、Man Kidal 馬來維基、Utusan 訪談、馬來文搜尋兩次（多為 40 週年報導）、國家檔案館（空）。Discogs／商品頁未找到。"
+  "notes": "年份有衝突：英維基列 1987，馬來維基與 Man Kidal 頁寫 1986，一個搜尋摘要把 Seruan 與 Keadilan 寫在 1986；卡單用 1987，寫作勿冒進。舊簡介『兩面共十首』『兩首器樂』：維基只列〈Sentuhan Kidal〉與〈Histeria〉兩首器樂，十首查無；『Esa 加入把以吉他為主的編制撐開』有維基來源；『Sentuhan Kidal 呼應團長彈法』是曲名推論，勿寫成事實；『Warner Music Malaysia 旗下 WEA』只有『WEA』有來源。整張的具體聲音（曲風、歌詞語言、製作）沒有查到，只有團的整體風格與編制，所以 story／sound 標 thin。查了：英／馬來維基、Man Kidal 馬來維基、Utusan 訪談、馬來文搜尋兩次（多為 40 週年報導）、國家檔案館（空）。Discogs／商品頁未找到。 【主線】主線補查 NST；馬來文樂評仍無，聲音照研究稿雙主奏吉他＋Esa 鍵盤薄寫。"
+ },
+ {
+  "key": "lefty frizzell|saginaw, michigan",
+  "artist": "Lefty Frizzell",
+  "album": "Saginaw, Michigan",
+  "year": 1964,
+  "facts": [
+   {
+    "text": "1964 年 Columbia 發行（CS 8969），十二首，以 1963 年底的同名單曲為名；這首由 Bill Anderson 與 Don Wayne 寫，Don Law 與 Frank Jones 製作，是 Frizzell 十三年來首次登上鄉村榜冠軍，也是他第六首、最後一首冠軍，並獲葛萊美提名。",
+    "src": "https://theseconddisc.com/2021/06/07/honky-tonk-stardust-cowboy-cherry-red-morello-reissue-three-columbia-albums-from-lefty-frizzell",
+    "block": "what"
+   },
+   {
+    "text": "同名歌是一則敘事歌：漁夫之子愛上富家女，被她父親看輕，去阿拉斯加找金礦一無所獲，回來謊稱挖到金礦、把廢地賣給富翁，最後娶到女兒。",
+    "src": "https://en.wikipedia.org/wiki/Saginaw,_Michigan_(song)",
+    "block": "story"
+   },
+   {
+    "text": "Frizzell 自己寫了專輯中五首：〈What Good Did You Get (Out of Breaking My Heart)〉〈When It Rains the Blues〉〈Hello to Him〉〈Don't Let Her See Me Cry〉〈Lonely Heart〉；Merle Kilgore 寫〈There's No Food in This House〉與〈James River〉（後者與 June Carter 合寫），其餘來自其他 Nashville 詞曲人。",
+    "src": "https://theseconddisc.com/2021/06/07/honky-tonk-stardust-cowboy-cherry-red-morello-reissue-three-columbia-albums-from-lefty-frizzell",
+    "block": "story"
+   },
+   {
+    "text": "專輯另收 Wayne Walker 寫的心碎抒情曲〈I'm Not the Man I'm Supposed to Be〉；Copper 雜誌說喜歡 George Jones 的人會聽出他的影響。",
+    "src": "https://psaudio.com/copper/article/lefty-frizzell-country-music-bedrock/",
+    "block": "sound"
+   },
+   {
+    "text": "Frizzell 的唱法是 honky-tonk：Merle Haggard 為其傳記寫序，說他『會把每個字抓住不放，直到決定放掉才去拿下一個字』，並說『我們大多數人都是聽他學會唱歌的』。",
+    "src": "https://en.wikipedia.org/wiki/Lefty_Frizzell",
+    "block": "sound"
+   },
+   {
+    "text": "他的風格早期承自 Jimmie Rodgers、Ernest Tubb 與 Ted Daffan，後來影響了 Merle Haggard、Willie Nelson、George Jones、Keith Whitley 與 Roy Orbison。",
+    "src": "https://en.wikipedia.org/wiki/Lefty_Frizzell",
+    "block": "what"
+   },
+   {
+    "text": "1960 年代他在 Columbia 錄了不少歌但發行甚少，銷量下滑；這首冠軍後他沒能乘勢而起，1960 年代後期只再出兩張專輯，1972 年初轉往 ABC。",
+    "src": "https://theseconddisc.com/2021/06/07/honky-tonk-stardust-cowboy-cherry-red-morello-reissue-three-columbia-albums-from-lefty-frizzell",
+    "block": "after"
+   },
+   {
+    "text": "同名歌後被 Bobby Bare（1966）、Johnny Cash、Leo Kottke（1983）、John Prine 與 Mac Wiseman（2007）、Randy Travis（2013）翻唱，George Jones 的版本特別有名。",
+    "src": "https://en.wikipedia.org/wiki/Saginaw,_Michigan_(song)",
+    "block": "after"
+   },
+   {
+    "text": "【主線補查】Copper（PS Audio）：1963 年〈Saginaw, Michigan〉登上鄉村榜冠軍，這首寫勞動者生活的歌讓他入圍葛萊美，也是他最後一次大成功；Columbia 用這首歌替專輯命名。",
+    "src": "https://www.psaudio.com/blogs/copper/lefty-frizzell-country-music-bedrock",
+    "block": "story"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "舊簡介『George Jones 稱他是鄉村樂的 Elvis』無來源，不要用；『Haggard 說自己那種把字咬鬆的轉音全是跟他學來的』有改寫過，可靠的是維基引的 Haggard 序文（上面兩句），寫作用『Haggard 說大多數人聽他學唱歌』。『蟬聯四週』搜尋摘要稱 4 週（來源不具名），維基只說冠軍，寫作勿寫週數。舊簡介『冠軍紀錄也停在這首』屬實（第六首也是最後一首）。舊簡介整篇講歌手影響，缺這張的聲音：整張的樂器、製作（Nashville 錄音室樂手、鋼棒吉他等）完全沒查到——Copper、theseconddisc、albumblitz（無評論）、維基歌曲頁、搜尋一次都沒有，coverage sound 與 story 標 thin。專輯名年 1964 無誤。主線可再做 extended 搜尋補聲音。 【主線】主線補查 Copper；搜尋摘要提到〈I'm Not the Man〉編曲有和聲、曼陀林、小提琴組，但 Copper 原文未見，不寫。聲音只寫唱法，薄寫。"
+ },
+ {
+  "key": "lemon jelly|lost horizons",
+  "artist": "Lemon Jelly",
+  "album": "Lost Horizons",
+  "year": 2002,
+  "facts": [
+   {
+    "text": "Fred Deakin（DJ、設計公司 Airside 共同創辦人）與 Nick Franglen（錄音室程式設計師，合作過 Primal Scream、Björk、Pulp）1998 年重逢組團；先在自己的 Impotent Fury 廠牌出三張限量 EP，才簽 XL Recordings。",
+    "src": "https://en.wikipedia.org/wiki/Lemon_Jelly",
+    "block": "what"
+   },
+   {
+    "text": "《Lost Horizons》是二人首張全新錄音室專輯，2002 年 10 月 7 日由 XL 發行，Franglen 製作，2001–2002 年錄成；英國榜第 20，2002 年 12 月銀唱片、2003 年 7 月金唱片，入圍 2003 年 Mercury Music Prize 與 Brit Award。",
+    "src": "https://en.wikipedia.org/wiki/Lost_Horizons_(Lemon_Jelly_album)",
+    "block": "what"
+   },
+   {
+    "text": "〈Space Walk〉取樣 1965 年 Gemini 4 任務中 Ed White 太空漫步的實況，錄音出自 1969 年專輯《Flight to the Moon》。",
+    "src": "https://en.wikipedia.org/wiki/Lost_Horizons_(Lemon_Jelly_album)",
+    "block": "story"
+   },
+   {
+    "text": "〈Ramblin' Man〉原想用 Errol Flynn 的取樣，但只有四個地名，於是改請 John Standing 讀出約兩百個地名；〈Nice Weather for Ducks〉以兒歌〈All the Ducks〉為本，因無法取得授權，改由 Enn Reitel 重錄。",
+    "src": "https://en.wikipedia.org/wiki/Lost_Horizons_(Lemon_Jelly_album)",
+    "block": "story"
+   },
+   {
+    "text": "整張混合原聲吉他、福魯格號、合成器、breakbeat、口琴、低音提琴、長笛與薩克斯風，帶爵士影響；評論多形容為溫和悠閒的 lounge pop，夾帶細緻節拍與現成聲音。",
+    "src": "https://en.wikipedia.org/wiki/Lost_Horizons_(Lemon_Jelly_album)",
+    "block": "sound"
+   },
+   {
+    "text": "PopMatters：樂器包括原聲吉他與鋼琴、福魯格號與弱音小號、一段銅管曼波樂隊、合成器、跳動的 breakbeat、唱盤刮擦與 hip-hop 節拍，還有四人團 Original Blend 的假音合唱；〈Elements〉由世界元素旁白開場，逐漸疊出漂浮的密集質地。",
+    "src": "https://popmatters.com/lemonjelly-lost-2495969821.html",
+    "block": "sound"
+   },
+   {
+    "text": "CLUAS：〈Ramblin' Man〉以半歌劇式人聲開場，轉入夢幻弦樂與循環貝斯，吉他漸升、加入 pedal steel 的鄉村味；〈Return to Patagonia〉有滑溜的節奏與騷氣薩克斯風，突然冒出一組俄羅斯男聲合唱；〈Nice Weather for Ducks〉由口說童謠接 Allman Brothers 式吉他 riff，再轉成 Herb Alpert 式銅管。",
+    "src": "https://www.cluas.com/music/albums/lemonjelly.htm",
+    "block": "sound"
+   },
+   {
+    "text": "〈Experiment Number 6〉是最黑暗的一首，以虛構的『田野錄音』讓醫生描述病人因某種藥物衰退至死；Apple Music 形容它以 drum 'n' bass 的快碎拍配醫生口述，評論對它的突兀看法兩極。",
+    "src": "https://en.wikipedia.org/wiki/Lost_Horizons_(Lemon_Jelly_album)",
+    "block": "sound"
+   },
+   {
+    "text": "封面與內頁用同一幅 3D 繪製的鄉村與城市風景（日與夜），由 Deakin 的 Airside 設計。",
+    "src": "https://en.wikipedia.org/wiki/Lost_Horizons_(Lemon_Jelly_album)",
+    "block": "story"
+   },
+   {
+    "text": "Metacritic 81/100；RTÉ 認為 Lemon Jelly『急著不得罪人』，CLUAS 說『沒有弱曲』；PopMatters 稱製作在人味與機械般精確間取得平衡，目標是讓聽的人快樂。",
+    "src": "https://popmatters.com/lemonjelly-lost-2495969821.html",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介通篇講包裝與 EP，要拉回聲音；『才是兩人首張全新創作的錄音室專輯』維基稱 band 自稱 first studio album，OK；『厚紙板、摺頁與鏤空模擬絹印質感』無來源，勿用（維基只說早期 EP 是 10 吋手工絹印封套，與此張無關）；『英國榜第 20、其後金唱片』屬實。lemonjelly.ky 為 2000 年彙整專輯屬實。查了：維基（專輯、樂團）、PopMatters、CLUAS、搜尋一次。AllMusic 未取得。"
+ },
+ {
+  "key": "lena horne|an evening with lena horne live at the supper club",
+  "artist": "Lena Horne",
+  "album": "An Evening With Lena Horne Live at the Supper Club",
+  "year": 1995,
+  "facts": [
+   {
+    "text": "錄音日期是 1994 年 9 月 19 日，地點是紐約曼哈頓的 The Supper Club（館藏目錄與 Christian Science Monitor 1994-12-02 報導皆如此），不是 1957 年 Waldorf-Astoria 的 Empire Room——那是另一張獨立專輯；卡單年 1995 是 Blue Note 發行年（維基 infobox 為 1995 年 3 月 21 日）。",
+    "src": "https://proof.csmonitor.com/1994/1202/02131.html",
+    "block": "what"
+   },
+   {
+    "text": "當年 77 歲的 Horne 先在 Carnegie Hall 連演三場全滿，之後在 Supper Club 為 A&E 特別節目錄影，同一場演出也有影像版；現場觀眾包括 Liza Minnelli、Bobby Short、Lionel Hampton 與 Ed Bradley。",
+    "src": "https://proof.csmonitor.com/1994/1202/02131.html",
+    "block": "story"
+   },
+   {
+    "text": "唱片收十六首（Cole Porter、Duke Ellington、Billy Strayhorn 等的標準曲，約 52 分鐘），Michael Cuscuna 與她的經紀人 Sherman Sneed 製作。",
+    "src": "https://en.wikipedia.org/wiki/An_Evening_with_Lena_Horne",
+    "block": "what"
+   },
+   {
+    "text": "伴奏：Mike Renzi 鋼琴與合成器兼樂團指揮、Rodney Jones 吉他、Ben Brown 貝斯、Akira Tana 鼓；Count Basie Orchestra 的銅管與木管只在其中五首伴奏（館藏目錄：5 selections）。",
+    "src": "https://en.wikipedia.org/wiki/An_Evening_with_Lena_Horne",
+    "block": "sound"
+   },
+   {
+    "text": "曲目含〈Just One of Those Things〉〈Watch What Happens〉〈Ours〉〈Mood Indigo〉，以及她當年新專輯《We'll Be Together Again》裡的〈Maybe〉與〈Something to Live For〉；Basie 樂團自己演奏〈Jumpin' at the Woodside〉與〈April in Paris〉。",
+    "src": "https://proof.csmonitor.com/1994/1202/02131.html",
+    "block": "sound"
+   },
+   {
+    "text": "Duke Egbert（Daily Vault）評：唱歌時嗓音『golden』，但她親密對話式的唱法常滑進幾乎沒旋律的『speech mode』與口白，他覺得散漫；John C. Williams 的上低音薩克斯風在〈I've Got the World on a String〉很美，Rodney Jones 的吉他陪〈Yesterday When I Was Young〉，她在吉他周圍輕巧游移；她常大幅偏離原旋律，尤其〈Do Nothin' Till You Hear from Me〉。",
+    "src": "https://beta.dailyvault.com/review/an-evening-with-lena-horne-live-at-the-supper-club-duke-egbert/",
+    "block": "sound"
+   },
+   {
+    "text": "MusicWeb 的評論說有『hyper-enthusiastic』的現場觀眾推著她，〈I've Got the World on a String〉雖嗓音脆弱仍動人且即興大膽，〈The Lady Is a Tramp〉是全場壓軸但歌詞被她唱亂。",
+    "src": "https://www.musicweb-international.com/jazz/2007/best_horne_3973882.htm",
+    "block": "sound"
+   },
+   {
+    "text": "第 38 屆葛萊美（1996）此專輯讓 Horne 拿下最佳爵士人聲演唱；AllMusic 給 4.5 星。",
+    "src": "https://en.wikipedia.org/wiki/An_Evening_with_Lena_Horne",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "卡名年 1995 為發行年，錄音是 1994 年 9 月 19 日的 Supper Club；Waldorf-Astoria 1957 的推測不成立，那是另一張專輯，寫作勿混。舊簡介『Basie 樂團只在十六首裡的五首』有館藏目錄支持；『曲長 Mood Indigo 只有 1:11』未驗證，不要用；『十三位管樂手』未驗證；舊簡介說『製作人 Cuscuna 與 Sneed』屬實；『拿下葛萊美』屬實（維基稱最佳爵士人聲演唱）。影像版另有 18 首，CD 為 16 首，勿混。Daily Vault 評價偏負面（D+），寫作用平實語氣，不要寫『傑作』。查了：維基、搜尋兩次（館藏、CSMonitor）、Daily Vault、MusicWeb（該篇評論把此場與別張混在一起，只引『觀眾』『Lady Is a Tramp』一句，可信度低）。Presto 與 AllMusic 皆 403。"
  }
 ]
