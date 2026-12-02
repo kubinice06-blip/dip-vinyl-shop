@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{5,6}.json,kv-before-rw-11{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{5,6}*`、onboarding manifest 36 處。
 - **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-121、rw-122 上線（60 張，r61）
+
+- **rw-121**（Jorja Smith、Hofmann、Josef K、Krips、Lhévinne、Suk & Katchen、Jarman、Szigeti、Josey Wales、Joshua Bell、Redman、José James、José José、Nunes Garcia、Journey 2、Joy Division、Joyce、Jr. Walker、Juice WRLD、Juilliard SQ、Juj、Juju、Julia Jacklin、Julian Cope、Julien Baker、June of 44、June Tabor 2、Jungle）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 9 張 11 處（鉤子去廠牌／無出處因果、補《》、壓字數）；主線補查 Suk & Katchen、Secretos、Feminina、Juj。
+- **rw-122**（Junior Byles、Junior Delgado、Junoon、Jurassic 5、Bieber、Hurwitz、Timberlake、Jutta Hipp、Jóhannsson 3、K-Ci & JoJo、K. Leimer、Ka 2、Kaiser Chiefs、Kalacakra、Kalpataru Tree、Kalyanji-Anandji 2、Kamaal Williams、Kamasi、Kanda Bongo Man、Kandace Springs 2、Kano 2、Kansas 2、Karen Dalton）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張 9 處；主線補查 Kalpataru Tree、Kamasi。
+- 無留置。José José《Secretos》seed 年份 1984，實為 1983 年發行（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-12{1,2}.json,kv-before-rw-12{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-12{1,2}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0（作品卡無《》1 筆照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 79 次（研究 74、主線 5）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-127、rw-128 上線（60 張，r64）
 
 - **rw-127**（Laika、Lakecia Benjamin 2、Lakeside、Lalah Hathaway、Lali Puna 2、Lamb、LH&R、LANDROID、Coryell、Larry Graham、Harlow《Hommy》、Levan、Norman、Laserdance、Laufey、Lauge、Marling、Garnier、Melchior、LaVern Baker、Lawrence English、Amar Akbar Anthony、Berman、Leadbelly、Leb i Sol、Lee Fields、Lee Morgan 2）：上線 30；主線補查 Lauge（廠牌頁證實 18 段現場錄音／8 聲道）、Lakeside（UK Vibe）；審稿改 7 張。
