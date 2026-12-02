@@ -179,8 +179,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-132 | 經典度≥4（Madlib … Marc Anthony） | 30 | | |
 | rw-133 | 經典度≥4（Marc Houle … Marj Snyder） | 30 | | |
 | rw-134 | 經典度≥4（Mark Dresser … Mavis Staples） | 30 | | |
-| rw-135 | 經典度≥4（Max Romeo … Meshell Ndegeocello） | 30 | | |
-| rw-136 | 經典度≥4（Meshell Ndegeocello … Mieczysław Kosz） | 30 | | |
+| rw-135 | 經典度≥4（Max Romeo … Meshell Ndegeocello） | 30 | r68 | ✅ 上線 30（前台 30；無留置；主線補查 mei ehara、Melvin Sparks、Peace Beyond Passion、Max Romeo、Golden Time of Day；Maze《Inspiration》《Joy and Pain》、Maxine Brown、Mazhar ve Fuat 聲音薄寫，Medhane、Memphis Minnie 故事薄寫；**待店主處理：Mazhar ve Fuat seed 年份 1971 疑為 1973**；CURATED 0） |
+| rw-136 | 經典度≥4（Meshell Ndegeocello … Mieczysław Kosz） | 30 | r68 | ✅ 上線 30（前台 30；無留置；主線補查 Kosz、Petrucciani 2、Midnight Star、Stearns、McDonald、Microwave 2、Prophet 2、Starmania；Mia X、Prophet 2、Lối thoát、Prokop、Starmania 薄寫，Midnight Star 無故事段；Yonkers 1969 錄 1974 私壓；CURATED 0） |
 | rw-137 | 經典度≥4（Mieczysław Weinberg … Mississippi John Hurt） | 30 | | |
 | rw-138 | 經典度≥4（Mistress Mary … Moodymann） | 30 | | |
 | rw-139 | 經典度≥4（Mor Thiam … Muse） | 30 | | |
@@ -189,8 +189,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-142 | 經典度≥4（Ngọt … Norman Connors） | 30 | | |
 | rw-143 | 經典度≥4（Norman Connors … Oliver Mtukudzi） | 30 | | |
 | rw-144 | 經典度≥4（Olivia Dean … Otis Rush） | 30 | | |
-| rw-145 | 經典度≥4（Otis Spann … Patrice Rushen） | 30 | | |
-| rw-146 | 經典度≥4（Patrice Rushen … Perfect） | 30 | | |
+| rw-145 | 經典度≥4（Otis Spann … Patrice Rushen） | 30 | r73 | ✅ 上線 30（前台 30；無留置；主線補查 Blizzard of Ozz、No More Tears、Padres、Parokya、Parliament；Padres 故事聲音、Mobilizmo 聲音、O.T.B.、Pale Saints、Panocha 故事、Paramore、Parokya 聲音薄寫；Heartland 是 Czech Symphony Strings、80/81 錄於奧斯陸；CURATED 0） |
+| rw-146 | 經典度≥4（Patrice Rushen … Perfect） | 30 | r73 | ✅ 上線 30（前台 30；無留置；主線補查 Menergy、Tranceport、Pepe Romero；Pepe Romero 只寫曲子與編制、Percy Sledge、Perfect、Tranceport、Wave 聲音薄寫；Kopatchinskaja 改正 Ligeti scordatura 對象；CURATED 0） |
 | rw-147 | 經典度≥4（Perfume Genius … Phyllis Hyman） | 30 | | |
 | rw-148 | 經典度≥4（Piano Magic … Porter Robinson） | 30 | | |
 | rw-149 | 經典度≥4（Potato … Queen） | 30 | | |
