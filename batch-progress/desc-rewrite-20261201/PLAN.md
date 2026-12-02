@@ -115,8 +115,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-068 | 經典度≥4（Yazoo … 2NE1） | 30 | | |
 | rw-069 | 經典度≥4（311 … Academy of St Martin in the Fields Chamber Ensemble） | 30 | | |
 | rw-070 | 經典度≥4（Accept … Alan Hawkshaw / Keith Mansfield） | 30 | | |
-| rw-071 | 經典度≥4（Alan Hovhaness … Alkaline Trio） | 30 | | |
-| rw-072 | 經典度≥4（All Saved Freak Band … Anathema） | 30 | | |
+| rw-071 | 經典度≥4（Alan Hovhaness … Alkaline Trio） | 30 | r36 | ✅ 上線 30（前台 30；無留置；主線補查 Goyescas、Iberia、Love's Deep Ocean、Ghosts、Brendel Schubert、Más、Witches' Brew、Shree Rag；Deller《Dido》、Brendel Diabelli 聲音薄寫；CURATED 0） |
+| rw-072 | 經典度≥4（All Saved Freak Band … Anathema） | 30 | r36 | ✅ 上線 30（前台 30；無留置；主線補查 Mind Transplant、Essence of Mystery、Altan Urag；Altan Urag、Amadeus 五重奏、ANARCHY 聲音薄寫；Éthiopiques 9 seed 年 2000 疑為 2001（未改）；CURATED 0） |
 | rw-073 | 經典度≥4（Anathema … Anthony Braxton） | 30 | | |
 | rw-074 | 經典度≥4（Anthony Braxton … Arditti Quartet） | 30 | | |
 | rw-075 | 經典度≥4（Arditti Quartet … Astral Projection） | 30 | | |
