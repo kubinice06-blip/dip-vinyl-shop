@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{39,40}.json,kv-before-rw-1{39,40}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{39,40}*`、onboarding manifest 36 處。
 - **驗證**：`rw.mjs qa` 兩批 0 問題（殘留無《》照前例）；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2（首讀傳播延遲約一分鐘）、`front-check` 前台 30/30×2（CURATED 0）。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-137、rw-138 上線（60 張，r69）
+
+- **rw-137**（Weinberg《The Passenger》、Mighty Baby、Mighty Ryeders、Miguel 2、Atwood-Ferguson、Bosé、Dresch、MIKE、Oldfield《Ommadawn》、Mikey Dread 2、Miki Howard 3、Amnesia 原聲、Mild High Club、Millie Jackson、milo、Milt Jackson、Mina、MindSpring Memories、Riperton、Lambert 2、Freni《Don Carlo》、Vitous、Maisky、Mengelberg、Mississippi John Hurt）：上線 30，主線審稿改 9 張。
+- **rw-138**（Mistress Mary、Mitski、MJ Cole、MJ Lenderman、Moacir Santos 2、Moby、Mocca、Model 500、Moderat、Modern Jazz Big Band 65、Modern Talking、Modeselektor、Mogwai、Mohanik、Molly Tuttle、Momus 2、Monica 2、MONO 3、Monolake 3、Monoton、Caballé、Moodymann 2）：上線 30，主線審稿改 6 張。
+- 無留置；無待店主處理。WebSearch 本工作階段 68 次（研究 61、主線 7）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{7,8}.json,kv-before-rw-13{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{7,8}*`、onboarding manifest 32 處。
+- **驗證**：`kv-token-check` exit 0；`rw.mjs qa` 兩批 0 問題；KV bulk put Success、`rw.mjs verify` 30/30×2（首讀 0/30 傳播延遲）、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-133、rw-134 上線（60 張，r67）
 
 - **rw-133**（Marc Houle、Marc Moulin、Wasilewski 2、Belgrave、Marden Hill、Bliziński、Margo Price、Bethânia、Schneider 2、Yudina、Mariah Carey 5、Marian Anderson、Horne、Manson 2、Alsop、del Monaco、Marion Brown 2、Sumner、Marisa Monte 2、Marius Popp、Marj Snyder）：上線 30（重送後回讀 30/30、前台 30/30，CURATED 0）；審稿改 4 張（Houle 鉤子無出處、Marden Hill 比喻、Yudina 前四字撞、Snyder 研究限制進正文）；主線補查 Bliziński、Marden Hill、Popp。
