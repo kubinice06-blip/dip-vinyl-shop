@@ -55,7 +55,7 @@
    "story": "ok",
    "sound": "thin"
   },
-  "notes": "舊稿『專做受王家衛電影啟發』查無出處（搜尋結果無任何一篇連到王家衛），只能說曲名〈2046〉〈2047〉與《2046》《2047》同號，不可寫成受其啟發；『人造霧』『20:46 列車』文案沒有，Bandcamp 文案只說晚班列車。必查清單：母語（中文）報導——無；通路頁 Bandcamp、vaporwave.wiki——只有文案與標籤；RYM 403；Discogs API 需認證（artists 端點 401）；Resident Advisor 評的是 2017《Dragon Soul》非本張；vaporwave.wiki 無評論。具體聲音（取樣來源、墊音、雨聲、節拍有無）查不到，只有廠牌風格層級描述，標 thin，寫作薄寫並避免寫沒證據的雨聲／取樣。"
+  "notes": "舊稿『專做受王家衛電影啟發』查無出處（搜尋結果無任何一篇連到王家衛），只能說曲名〈2046〉〈2047〉與《2046》《2047》同號，不可寫成受其啟發；『人造霧』『20:46 列車』文案沒有，Bandcamp 文案只說晚班列車。必查清單：母語（中文）報導——無；通路頁 Bandcamp、vaporwave.wiki——只有文案與標籤；RYM 403；Discogs API 需認證（artists 端點 401）；Resident Advisor 評的是 2017《Dragon Soul》非本張；vaporwave.wiki 無評論。具體聲音（取樣來源、墊音、雨聲、節拍有無）查不到，只有廠牌風格層級描述，標 thin，寫作薄寫並避免寫沒證據的雨聲／取樣。 【主線】主線補查一次：查不到 2047 本身的樂評，sound 照實薄寫，只寫 ambient／vaporwave 標籤與廠牌文案的故事；『王家衛』不寫。"
  },
  {
   "key": "hoody|departure",
@@ -227,14 +227,24 @@
     "text": "Bullwackie（Wackies，紐約布朗克斯）與 Andy 的合作是 1982 年的《Dance Hall Style》，是另一張專輯。",
     "src": "https://en.wikipedia.org/wiki/Horace_Andy",
     "block": "after"
+   },
+   {
+    "text": "【主線補查】Roots Archives 登錄：Clocktower 發行，Horace Andy 與 Brad Osbourne 共同製作，在 King Tubby 的錄音室混音；貝斯 Robbie Shakespeare、鼓 Santa Davis。",
+    "src": "https://www.roots-archives.com/album/539",
+    "block": "story"
+   },
+   {
+    "text": "【主線補查】2022 年 Jet Star／Demon 出版《The King Tubby Tapes》，把《Pure Ranking》的歌與另一張 King Tubby 的 dub 混音配成一套。",
+    "src": "https://www.demonmusicgroup.co.uk/?p=16623",
+    "block": "after"
    }
   ],
   "coverage": {
    "what": "ok",
-   "story": "thin",
+   "story": "ok",
    "sound": "thin"
   },
-  "notes": "舊稿『前封面印成 Pure Rankin 少了 g』是封面印刷雜項，不當鉤子；『署名裡有紐約的 Bullwackie's』本次查不到，Bullwackie 與 Andy 的合作在 1982 年《Dance Hall Style》，疑為誤植，不要寫。『Studio One 錄過專輯』是真的（早年），非本張重點。必查：英文維基、Apple、零售商、roots-archives 查過；無母語樂評；Enkis 404、soundsoftheuniverse 403、AllMusic 未取得。具體聲音僅有康加鼓與嗓音描述，thin。"
+  "notes": "舊稿『前封面印成 Pure Rankin 少了 g』是封面印刷雜項，不當鉤子；『署名裡有紐約的 Bullwackie's』本次查不到，Bullwackie 與 Andy 的合作在 1982 年《Dance Hall Style》，疑為誤植，不要寫。『Studio One 錄過專輯』是真的（早年），非本張重點。必查：英文維基、Apple、零售商、roots-archives 查過；無母語樂評；Enkis 404、soundsoftheuniverse 403、AllMusic 未取得。具體聲音僅有康加鼓與嗓音描述，thin。 【主線】主線補查：Bullwackie 不寫；年份照卡 1979（維基一處寫 1978，不寫月日）。聲音仍以 Apple 編輯文字＋節奏組為主，薄寫。"
  },
  {
   "key": "horace tapscott with the pan-afrikan peoples arkestra|the call",
@@ -348,14 +358,24 @@
     "text": "Philips 另有 Salgán 的 LP《Presente y Futuro de Tango》（PY 85503，12 首含〈El choclo〉〈Recuerdo〉〈Boedo〉），曲目與年份與本卡單疑有關聯，未能確認是否同一批錄音。",
     "src": "https://tango-dj.at/archive/albums/Presente_y_Futuro_de_Tango_Horacio_Salgan_PHILIPS_PY_85503.html",
     "block": "what"
+   },
+   {
+    "text": "【主線補查】《Salgán Tango》是 Horacio Salgán y su Orquesta Típica 的 LP，1967 年由 Philips 在阿根廷發行，所收錄音皆錄於 1965 年；內容以探戈為主，另有幾首華爾滋與一首米隆加。",
+    "src": "https://www.discogs.com/release/16133527-Horacio-Salg%C3%A1n-Y-Su-Orquesta-T%C3%ADpica-Salgan-Tango",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】曲目含他自己的作品〈Del 1 al 5〉〈Milonga con Variaciones〉，以及〈Responso〉〈Gallo Ciego〉〈La Última Curda〉〈Milonguero Viejo〉等探戈名曲。",
+    "src": "https://www.discogs.com/release/16133527-Horacio-Salg%C3%A1n-Y-Su-Orquesta-T%C3%ADpica-Salgan-Tango",
+    "block": "what"
    }
   ],
   "coverage": {
-   "what": "thin",
+   "what": "ok",
    "story": "thin",
    "sound": "thin"
   },
-  "notes": "舊稿『在阿根廷黑人家庭長大』全部來源皆未提及，不可沿用；『1944 樂團被電台與 RCA 嫌不協和、1947 解散』西維有（廠牌與電台），『1950 與 Piazzolla 合錄一張 EP』未驗證且 es 維基稱 A fuego lento 啟發 Piazzolla 的說法不正確，不要寫；『錄音 1965 完成、1967 Philips 發行』『署名 Orquesta Típica』『12 首』未找到出處。必查：西文維基、MusicBrainz、Página/12、La Nación、tango-dj.at 皆查；TodoTango 404、AllMusic 頁無評論文字。這張專輯本身（選曲、編制、聲音）實質上查無資料，標 thin；寫作建議以 Salgán 風格（La Nación 的聲音特徵）為底，薄寫並避免宣稱本張編制。"
+  "notes": "舊稿『在阿根廷黑人家庭長大』全部來源皆未提及，不可沿用；『1944 樂團被電台與 RCA 嫌不協和、1947 解散』西維有（廠牌與電台），『1950 與 Piazzolla 合錄一張 EP』未驗證且 es 維基稱 A fuego lento 啟發 Piazzolla 的說法不正確，不要寫；『錄音 1965 完成、1967 Philips 發行』『署名 Orquesta Típica』『12 首』未找到出處。必查：西文維基、MusicBrainz、Página/12、La Nación、tango-dj.at 皆查；TodoTango 404、AllMusic 頁無評論文字。這張專輯本身（選曲、編制、聲音）實質上查無資料，標 thin；寫作建議以 Salgán 風格（La Nación 的聲音特徵）為底，薄寫並避免宣稱本張編制。 【主線】主線補查：仍查不到本張樂評；聲音段用研究稿對他整體樂團風格的描述，並明確寫成大樂團（orquesta típica）編制，薄寫。"
  },
  {
   "key": "hotdog|unang kagat",
