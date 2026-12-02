@@ -901,6 +901,51 @@
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
 
+## rw-045（30 張，經典度≥4：Keith Jarrett Standards Trio 2、Kendrick Lamar 4、Kenny Burrell 2、Ketama／Toumani Diabaté／Danny Thompson、Killing Joke 2、King Crimson 3、King Diamond 2、KISS 4、Koes Bersaudara、Koes Plus 2、Koffi Olomidé、Kraftwerk、Kris Kristofferson、Zimerman、Kyuss、Lana Del Rey、Laurie Anderson）— r23（claude/desc-rewrite-r23）
+
+- 研究：3 支 Sonnet，WebSearch 7＋9＋8＝24 次；none 0。AllMusic、Pitchfork、NPR、Slant 403／封鎖；Billboard 付費牆。
+- **主線補查**（英文維基 raw，不吃搜尋額度；維基 API 被 429 限流，改 index.php?action=raw）：《good kid, m.A.A.d city》（Digi+Phonics 內部製作、回到 Compton）、《DAMN.》（〈HUMBLE.〉原為 Gucci Mane、〈DNA.〉先清唱再做伴奏、倒放曲序預先設計）、《GNX》（Sounwave／Antonoff、錄 80–100 首、1987 Buick GNX 與父親）→ story 升 ok；《Mr. Morale》TDE 最後一張／pgLang 第一張由 GNX 條目證實（研究層原判查無出處）。《"Them"》《Alive!》《KISS》sound 維基無新增，依研究稿寫製作手法與編制；Koffi、Koes Bersaudara、Koes Plus 2、Zimerman 故事或聲音薄寫。
+- 事實裁定：Koffi Olomidé 年份寫 1992（維基；AllMusic／Fnac 1994 為再發）；GKMC 不寫真爸媽語音留言、Sherane、洗禮、滾石第一、Billboard 十年；GNX 不寫串流數字、不以 Drake 為主體；Songhai 不寫「三個佛朗明哥家族」；On View 不寫 Tina Brooks 曲數；Killing Joke 首作不寫 dub；Jarrett《My Foolish Heart》不寫 stride 為定論；Larks' Tongues 長笛只在〈Exiles〉、Muir 離團原因不斷言；《Red》不寫 Cross 解僱細節、Pitchfork 名次、Cobain；《Starless》不寫「唱片公司不知情」；《Abigail》不寫 Mercyful Fate 解散月份；《"Them"》不寫取血細節與發行日；《Alive!》不斷言「只有鼓沒動」、不寫 900 萬；Koes Plus 鼓手 Murry 是團員（舊稿說外人錯）；Big Science 不寫 Harmonizer、自資一千張；Zimerman 不寫廂型車與錄音日期；Kyuss 不寫 Goss 與 Masters of Reality 的關係。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 處，改動檔 `review-rw-045.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jarrett《Standards, Vol. 2》 | 刪「是三人首次同進錄音室」；第二句補《Standards, Vol. 2》；刪「聽來扎實分明」壓回 239 字 | 研究稿同條記三人 1977 年已合錄 Peacock《Tales of Another》，「首次同進錄音室」自相矛盾；全文無《》 |
+| Jarrett《My Foolish Heart》 | 「這是 Keith Jarrett、Gary Peacock 與 Jack DeJohnette 標準曲三重奏」→「《My Foolish Heart》是 Keith Jarrett 標準曲三重奏」；後文 Peacock、DeJohnette 首見補全名 | 全文無《》 |
+| Burrell《On View at the Five Spot Cafe》 | 第二句補《》並改「1959 年的演出」；陣容句、鉤子、Blakey 句壓字數至 240 | 全文無《》、補後超字數 |
+| Lana Del Rey《NFR!》 | 「片名戲仿」→「盤名戲仿」 | 專輯不是電影 |
+
+其餘逐張四問無改，研究稿逐條對過：擱了六年的蒙特勒現場、沒排練兩天半三張、倒放曲序、逃離 Compton 的孩子、GNX 與父親、心理治療兩半、Blue Note 聲音的代表、75 席咖啡館、kora 像非洲話唱的 soleá、同房演奏幾乎不補錄、柏林是冷的地方、Muir 鋸琴鎖鏈與寺院、發行前兩週解散、現場錄音抹掌聲、1845 古宅、茶壺與血、回錄音室補出來的現場、十二弦開唱的〈Black Diamond〉、Ace 躺地板唱、戲院錄回四人硬搖滾、獄卒寫進歌、長笛風鈴鈴鐺、首作慢熱成最暢銷、tcha-tcho、人機共生、嗓子被嫌、蕭邦大賽十多年後、汽油發電機、戲仿 Rockwell、八小時舞台作品。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-045.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+
+## rw-046（30 張，經典度≥4：LCD Soundsystem 2、Led Zeppelin 2、Lee Konitz、Leo Kottke、Leontyne Price 2、Lerner & Loewe 3、Les McCann & Eddie Harris、Lightnin' Rod、Lil Wayne 2、Linda Ronstadt 2、Lorde、Loretta Lynn、Loso、Louis Armstrong 2、Love Song、三大男高音、Lucinda Williams 2、Lucio Battisti 3、Morlot／Become Ocean）— r23（claude/desc-rewrite-r23）
+
+- 研究：3 支 Sonnet，WebSearch 9＋9＋8＝26 次；none 0。Pitchfork、AllMusic、Rolling Stone、Gramophone 403／402。
+- **主線補查**（英文維基 raw）：《Tha Carter III》（製作人陣容、〈Lollipop〉電音泡泡糖、〈Dr. Carter〉）、《Simple Dreams》（Zevon／Kaz／Souther、〈It's So Easy〉沿用編曲、與 Parton 合唱）→ sound 升 ok；《Heart Like a Wheel》（嗓音控制、國家錄音登錄）、《Tha Carter II》（freestyle 與夜店單曲並置、放克藍調伴奏）。Konitz 英文維基只有曲目與人員，contrafact 查不到，**寫成 Tristano 學派特徵**；Loso、三大男高音、Swiss Movement、Hustlers Convention、Knoxville 聲音或故事薄寫。
+- 事實裁定：音樂劇中文名只留《窈窕淑女》（台灣通行），《Brigadoon》《Camelot》中文譯名（《蓬島仙舞》《鳳宮劫美錄》）搜尋 2 次查不到台灣可證實來源，照 rw-038 Goblin 前例只用原名；Konitz 不寫 contrafact；《Aida》不寫謝幕 42 分鐘；《Knoxville》不寫幾天譜完、樂團名照研究稿（New Philharmonia／Philharmonia 有出入，正文只寫 Schippers 指揮）；《My Fair Lady》不寫 Harrison 音域；《Brigadoon》不寫「第一屆」東尼；Kottke 不寫首張／第二張；Swiss Movement 不寫 Varitone；Lorde 不寫「籌備 18 個月」（只是〈Green Light〉）；Loso 獎項是最佳雙人或團體（舊稿「最佳搖滾團體」錯）；《Emozioni》寫成 1968–70 單曲集（舊稿「第三張錄音室專輯」錯）；《Il mio canto libero》不寫冠軍週數；《Una donna per amico》不寫「放克與電子」；《Satch Plays Fats》不寫「只留兩部」；《Coal Miner's Daughter》正文寫 1971 年初發行（卡單年 1970，未改 seed 年份）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-046.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Leo Kottke《6- and 12-String Guitar》 | 刪「封面的犰狳讓它被叫作 Armadillo album。」 | 封套軼事屬雜項 |
+| Lerner & Loewe《Brigadoon》 | 「的音樂劇《蓬島仙舞》1947 年原卡司錄音」→「同名音樂劇的 1947 年原卡司錄音」 | 譯名只見中國大陸音樂平台，台灣通行名無法證實 |
+| Lerner & Loewe《Camelot》 | 「的亞瑟王音樂劇《鳳宮劫美錄》」→「同名亞瑟王音樂劇的」 | 譯名搜尋無可證實來源 |
+| Lucinda Williams《Car Wheels》 | 鉤子「第一版……重來的版本拿下葛萊美」→「在 Austin 錄好的專輯被……推翻，重錄之後才拿下葛萊美」 | QA 鉤子雜項詞「版本」；重錄是故事核心，內容不變 |
+
+其餘逐張四問無改，研究稿逐條對過：銀布錫箔包錄音室、告別六年後談結束、Page 自付錄音費、八首新歌近三面 LP、Parker 年代的獨特中音、一個下午照曲序錄完、Solti 為 RCA 到羅馬再錄、Agee 的田納西夏夜、一天錄完的第一張百萬 LP、開放五度模仿風笛與 RCA 首張原卡司、Jackie Kennedy 與 Camelot、Harris 的唯一指示、Sport 與 Spoon 的故事、外流與《The Leak》、沒副歌的 freestyle、翻唱登頂、最暢銷錄音室專輯、關於獨處、九段歌詞被刪、夢裡得到旋律、Handy 聽母帶落淚、與 Waller 同在 Erskine Tate 樂團、組團時都不是基督徒、世界盃決賽前一晚、第一次與整團現場同錄、兩地廠牌都嫌、科莫湖舊磨坊、騎馬米蘭到羅馬、只寫歌不彈琴、迴文結構。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-046.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+- 本工作階段（r23）WebSearch 合計 52 次（研究層 rw-045 24、rw-046 26，主線 2）。
+
 ## rw-049（30 張，經典度≥4：Maurizio Pollini、Max Romeo、Maxwell 2、Mayhem、MC Lyte 3、MC Solaar 3、Megadeth 4、Mercedes Sosa 4、Mercyful Fate、Merle Haggard 2、Metallica 2、MF DOOM 2、MFSB、MGMT、Mgła、Michael Jackson）— r25（claude/desc-rewrite-r25）
 
 - 研究：3 支 Sonnet，WebSearch 11＋7＋5＝23 次；none 0。AllMusic、Sputnik、NPR 403／503；mercedessosa.org.ar 不在白名單；法文媒體網域搜尋被擋。
