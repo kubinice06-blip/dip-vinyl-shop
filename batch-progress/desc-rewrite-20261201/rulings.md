@@ -2151,3 +2151,52 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-080.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` 傳播中先 13/30，再跑 **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
+
+## rw-099（30 張，經典度≥4：Doug Carn、Doves、Drive-By Truckers 3、Drop Nineteens、Drowse、Dru Hill 2、Drudkh 2、Drunken Tiger、Dry Cleaning、Dub Syndicate、Dudu Pukwana、Duke Jordan 2、Duke Pearson 2、Duo Kribo、Dusty Springfield 3、dvsn、Dwele、Dynamic Duo、dZihan & Kamien、Dälek、Eagles 2）— r50（claude/desc-rewrite-r50）
+
+- 研究：3 支 Sonnet，WebSearch 9＋13＋10＝32 次；none 0。AllMusic、Pitchfork、Sputnik、Metal Archives、jazzmusicarchives 403；namu.wiki／namu.moe 403；Discogs API 要 token。
+- **主線補查**（WebSearch 7 次，facts 標【主線補查】）：Decoration Day（Chase Park 兩週近現場錄、Barbe 製作、Crazy Horse 式毛邊、電曼陀林與踏板鋼棒）→ sound ok；The Dirty South（FAME 錄音、Trouser Press「Stones 多待幾個夏天」、南方搖滾 riff）→ sound ok；Dru Hill 同名（〈Tell Me〉轉音與四部和聲）；Drudkh《Autumn Aurora》（歌詞未公開、Chronicles of Chaos 年度最佳）；Stoned Immaculate（Honest Jon's、Style Scott／Flabba Holt 節奏組）；Diamond Express（Island Studios、獻給 Feza）；Dynamic Duo 韓文查無聲音評論。**薄寫上線**：Dru Hill 同名聲音、Dub Syndicate 故事聲音、Autumn Aurora 故事、Diamond Express 故事、Flight to Denmark 聲音、Duo Kribo 聲音（寫明是樂手整體風格）、Dynamic Duo 聲音、Eagles 精選聲音。
+- 事實裁定：Doug Carn 只寫「管風琴」不寫 Hammond；SRO「15% 利息集資」citation needed 不寫；Drop Nineteens 不寫「五人三吉他兩主唱」；Dru Hill 不寫糖果工廠、Druid Hill Park；Drudkh 不寫成團年與母帶推論；Dry Cleaning 是 2020 年夏與 John Parish 在威爾斯錄（舊稿「兩人改在威爾斯錄完」錯）；Diamond Express 不寫「只有 Moholo 兩邊都在」；Flight to Jordan 不寫 No Problem 副題與法國電影配樂；Tender Feelin's 不寫發行年（1960／1961 兩說），只寫 1959 年底錄；Sweet Honey Bee 不寫單曲榜位；Duo Kribo 不寫 Musica Studio's、軌數、電影年份爭議；A Brand New Me 是 Gamble 與 Huff 兩人共同寫每一首；Dynamic Duo 廠牌兩說不寫；dZihan & Kamien 不寫 Couch Records、序數、曲長；Desperado 的書是 Ned Doheny 送 Jackson Browne（舊稿寫反），不寫 Geffen 怒氣與首週名次；Dwele 不寫簽約年、Kanye 重混；Eagles 精選只一句 RIAA 首張白金。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 張 4 處，改動檔 `review-rw-099.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Dub Syndicate《Stoned Immaculate》 | 第二句起改寫：「常被視為他們最有名的一張，成了狂歡後下山場合的常駐唱片」→「也是他們最為人知的一張，acid house 與 dub 聽眾都愛」；補 Lee 'Scratch' Perry 與 Akabu 獻聲；刪「標題曲從 sound system 到音樂節都能讓人跳」 | 最有名只有 Honest Jon's 一家；「下山」直譯不通；研究稿 sound 條人員 |
+| Duke Pearson《Sweet Honey Bee》 | 「七首全是自作」→「曲子全是自作」 | 軌數屬雜項 |
+| Dusty Springfield《A Brand New Me》 | 「評價因此兩極」→「也有樂評因此嫌它鋪得太滿」 | 研究稿只有 Paste、Christgau 嫌過頭，AllMusic 4.5 星，「兩極」過頭 |
+| Dusty Springfield《A Girl Called Dusty》 | 鉤子「一唱就是一輩子」→「之後整個職涯都沒停過」 | 修辭收斂，對應研究稿 |
+
+其餘逐張四問無改，研究稿逐條對過：Coltrane〈Naima〉填詞、Black Jazz 第四張、錄音室大火轉樂團、《巴黎，德州》取樣、Isbell 入團三天寫標題曲、沒冷氣的制服店樓上、Buford Pusser 組曲（正文寫「一位警長」）、抄 MBV 起家、Pitchfork shoegaze 榜、Skagaströnd 駐村、Fog Storm、差點改唱福音、Enter the Dragon 標題、首張加合成器、烏克蘭詩人入詞、《Mamay》取樣、〈난 널 원해〉禁播、Sting／Led Zeppelin 取樣、念白主唱、封城補寫、township jive 電氣化、中斷五年赴哥本哈根、兩首慢曲、不超過三 take、關燈後的〈3 A.M.〉、卡帶 10 萬卷促成電影、Sigma Sound、Ivor Raymonde 管弦、Baby Washington 翻唱、單曲上線日期當盤名、臥室卡帶、計程車插曲、伊斯坦堡與托斯卡尼、空襲警報般的嗡鳴、Doolin-Dalton、四到五遍、白金認證。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-099.json`；30 張 30 鍵（無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-100（30 張，經典度≥4：Earl Klugh 2、Earl Sixteen、Earl Sweatshirt、Earl Wild、East、Eazy-E、Ebo Taylor、Ecco2k、Echo & the Bunnymen 2、Ed Sheeran、Eddie Floyd、Eddie Hinton、Eddie Taylor、Editors、Efek Rumah Kaca、Egberto Gismonti 3、Egisto Macchi、Ego Ella May、Einstürzende Neubauten、El-P、Elaine Brown、Elecktroids、ELO 3、Electric Youth）— r50
+
+- 研究：3 支 Sonnet，WebSearch 10＋8＋11＝29 次；none 0。AllMusic、Pitchfork、Progarchives、Smithsonian、Jakarta Post 403；Discogs API 要 token。
+- **主線補查**（WebSearch 5 次，facts 標【主線補查】）：Eddie Taylor（Bill Dahl：洛杉磯錄、放克節奏與 Delta 藍調兩面、Walker／Smith）；Eddie Floyd（Stax 1966 錄音班底、Vinyl Me, Please 談銅管、Floyd 粗礪高喊）；Água e Vinho（Paulo Moura、Carneiro 詞）；Efek Rumah Kaca（Jakarta Post：Paviliun、〈Cinta Melulu〉、地下與主流都抓住）；East（Progarchives：交響＋電子＋硬搖滾）。**薄寫上線**：Água e Vinho 179 字（三塊薄）、Earl Sixteen 聲音（寫成 Mikey Dread 同期製作特徵）、East 聲音、Eddie Taylor、Eddie Floyd 聲音、Efek Rumah Kaca 聲音、Finger Paintings 故事、Elecktroids 聲音、Bioritmi 故事。
+- 事實裁定：Klugh 首作貝斯不把 Louis Johnson 寫成核心；Finger Paintings 不寫「Blue Note 最後一張」；Earl Sixteen 不寫 Aquarius／Battery／CBS 混音經過與「裂開的假聲」；Earl Wild 是 1965 倫敦錄、1966 郵購套裝發行，不寫錄音日期、帕格尼尼、葛萊美；East 不寫 Blue Paradise 年份、Dobó Ferenc；Eazy-E 不寫發行日；Ebo Taylor 不寫軌數、曲長與 Atari 鍵盤；Crocodiles 不寫 Mini Pops 鼓機；Heaven Up Here 獎項是 NME 年度最佳專輯（舊稿「最佳封面設計」錯）；Ed Sheeran 不寫 Rubin 原本操刀、15 國登頂；Floyd 不寫 Hayes 想出薩克斯風橋段；Hinton 不寫 Muscle Shoals 現場錄與 11 月；Eddie Taylor 不寫 Eldorado 錄音室、鋼琴與薩克斯風；Editors 不寫 Strokes／Elbow 湊團；Efek Rumah Kaca 不寫公車藝人 Noel 與月日；Água e Vinho 不寫序數與人員爭議；Bioritmi 照卡單 1971；Elaine Brown 不寫 Emory Douglas 封面、資訊部長、原盤未掛名，正文盤名用《Seize the Time》（卡單全名加上超過 240）；Electric Youth 不寫放映室、《Metropolis》、八成類比、團名由來。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 8 張 13 處，改動檔 `review-rw-100.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Ecco2k《E》 | 鉤子「唱自我接納與自我厭惡」→「唱接納自己與厭惡自己」；「是Drain」補空格 | QA 鉤子禁詞（我）、fix-spacing |
+| Earl Sweatshirt《I Don't Like Shit…》 | 第二句「這是他」→ 補《》全名；刪「像在測試音樂能往內部退縮多遠」「篇幅很短，常被形容為一下就過去卻耐聽」壓回 239 | 全文無《》；修辭 |
+| Earl Wild《Rachmaninoff: Piano Concertos》 | 「指揮的 皇家愛樂」去空格；「Horenstein 常被單獨點名，連低沉的法國號都聽得清楚」→「Horenstein 帶領的樂團支撐也常被單獨點名」 | 研究稿：評論者點名 Horenstein 的支撐；法國號是評論者修辭 |
+| Eddie Floyd《Knock on Wood》 | 刪「登上黑人單曲榜第 1 名」，補《Knock on Wood》 | 榜位屬雜項；全文無《》 |
+| Eddie Hinton《Very Extremely Dangerous》 | 「這是他」→ 補《》；「除了翻唱…其餘都是他自寫或合寫」→「歌多是他自寫或合寫」；刪「專輯只賣約兩萬張」 | 全文無《》；壓字數、銷量雜項 |
+| Efek Rumah Kaca 同名 | 「這是雅加達三人樂團 Efek Rumah Kaca」→「《Efek Rumah Kaca》是這支雅加達三人樂團」 | 全文無《》 |
+| Eddie Taylor《I Feel So Bad》 | 鉤子「他卻到這張才第一次以主角掛名」→「教會 Jimmy Reed 彈吉他、替他伴奏多年的 Eddie Taylor，在這張唱片站到了前面」 | 「第一次以主角掛名」研究稿無出處 |
+
+- Earl Wild 是作品卡（盤名即曲目），照前例不加《》（QA 剩 1 筆無《》）。
+- 其餘逐張四問無改，研究稿逐條對過：Chet Atkins、Grusin 編曲、Swing Journal 錄音獎、Gadd／Mason、「可能走得太前面」、randomblackdude、〈Grief〉取樣 Badu、Rolling Stone 年度第 8、Barnett「火花與狂喜」、佩奇首演與芭蕾《Gyémántmadár》、喜劇式匪徒、錄在《Straight Outta Compton》之前、Essiebons 編曲、Year0001 無預警、辭去設計工作、McCulloch 的恐懼、Sergeant 的專輯、Rubin／Blanco 逼出舒適圈、Lorraine Motel 雷暴、為 Otis 而寫、牧師之孫、Muscle Shoals 節奏組、Walker／Smith、Tom Smith 男中音、The Chapel、Munir、馬戲團構想、Shankar、欣古 Iaualapiti、Garbarek 只在收尾、Carneiro 填詞開端、生理學曲名、Studio R7、2015 首度重發、諮商師受訓、Grenfell、MOBO、圍牆倒下後首張、Anita Lane、911 前錄完、Kaoss Pad、黨歌、Hilliard 委託、Tapscott、Kraftwerk 致敬、Stinson 雛形、慕尼黑錄弦樂倫敦疊、父親嫌沒旋律、首次真管弦樂團、瑞士木屋雨停、人聲編碼器、看科幻片寫歌（LOBF 單一來源）、〈A Real Hero〉、Vince Clarke 與 CS-80。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-100.json`；30 張 30 鍵（無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success，但數分鐘後回讀仍 0/30（值未變），照 rw-080 前例**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r50）WebSearch 合計 73 次（研究層 rw-099 32、rw-100 29，主線 12）。
