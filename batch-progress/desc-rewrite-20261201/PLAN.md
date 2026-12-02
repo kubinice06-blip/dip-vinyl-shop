@@ -141,8 +141,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-094 | 經典度≥4（Daryl Hall & John Oates … Death in June） | 30 | | |
 | rw-095 | 經典度≥4（Deathprod … Devendra Banhart） | 30 | | |
 | rw-096 | 經典度≥4（Dewa 19 … DIIV） | 30 | | |
-| rw-097 | 經典度≥4（DIIV … DJ Pierre） | 30 | | |
-| rw-098 | 經典度≥4（DJ Quik … Doug Carn） | 30 | | |
+| rw-097 | 經典度≥4（DIIV … DJ Pierre） | 30 | r49 | ✅ 上線 30（前台 30；無留置；主線補查 Settle、CB 200、Dimenzió、Dire Straits 首張、DJ Jubilee；Dimenzió、CB 200、DJ Jubilee 聲音薄寫；dip 舊稿聲音描述與本人自述相反已改、Discus 出身 Jakarta；CURATED 0） |
+| rw-098 | 經典度≥4（DJ Quik … Doug Carn） | 30 | r49 | ✅ 上線 30（前台 30；無留置；主線補查 DJ Vadim、Dntel、Black Byrd、Ten Percent、Dreamin' Wild；DMX、New Ideas、Ode to Life、Doris Duke、Caymmi 聲音薄寫；Jazz Epistles 錄音年 1960、Black Byrd 榜位更正；CURATED 0） |
 | rw-099 | 經典度≥4（Doug Carn … Eagles） | 30 | | |
 | rw-100 | 經典度≥4（Earl Klugh … Electric Youth） | 30 | | |
 | rw-101 | 經典度≥4（Electrico … Enno Poppe） | 30 | | |

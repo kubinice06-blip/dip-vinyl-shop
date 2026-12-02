@@ -2194,3 +2194,8 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 | Hathaway《Extension of a Man》 | 「開場器樂曲」→「其中一首器樂曲」 | 軌序雜項 |
 
 其餘逐張四問無改，研究稿逐條對過：混音帶換六位數合約、全取樣、illbient 基石、刮碎的老嘻哈人聲、Stevie Wonder 口琴、Eno 在莫斯科、30 天百萬賭約、Gibbard 的夢、三吉他編制、芝加哥拋錨、鱷魚死亡翻滾、虛構行星、Gertze／Ntshoko 三重奏、Badu 生日派對、白色圓頂、拉丁放克與警察暴力、Cage 音樂會、悼 George Adams、爵士圈罵出賣、二次抵押、翻唱成教堂靈魂、Ravel 與 Debussy、〈Warszawa〉、Apollo 伴唱、Caymmi 一家進 Jobim 家、Cadet 編曲家要豎琴、壓過男歌手的嗓音、One Dove 之後六年、Sigma Sound 整支樂隊、器樂曲填詞。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-098.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- 本工作階段（r49）WebSearch 合計 79 次（研究層 rw-097 39、rw-098 31，主線 9）。

@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-097、rw-098 上線（60 張，r49）
+
+- **rw-097**（DIIV、Dilated Peoples、Dillinger、Dimenzió、Mitropoulos《Mahler 1》、Dinah Washington、Dinosaur、Dion、dip、Dipset、DIR EN GREY、Dire Straits 3、Disappears、Disclosure、Discordance Axis、Discus、Dismember、Disturbed、Dixie Chicks 4、Gillespie 2、DJ Food、DJ Jubilee、DJ Koze、DJ Pierre）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 20 處（補《》6 張、軌數／軌序雜項、譯名、壓字數）。Dimenzió、CB 200、DJ Jubilee 聲音薄寫。
+- **rw-098**（DJ Quik、DJ Shadow、DJ Spooky、DJ Vadim、Djavan、Gasparyan、DMX、Dntel、Docteur Nico、Marmarosa、Doechii、Doja Cat、Dollar Brand、DOMi & JD BECK、Domus、Don Byron、Don Ellis、Don Pullen、Donald Byrd、Emerson 兄弟、Hathaway 2、McCaslin、Doris Duke、Caymmi、Ashby、Dorothy Love Coates、Dot Allison、Double Exposure、Doug Carn）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 5 處。DMX、New Ideas、Ode to Life、Doris Duke、Caymmi 聲音薄寫。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-09{7,8}.json,kv-before-rw-09{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-09{7,8}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（首讀皆傳播延遲）、front-check 前台 60/60。WebSearch 79 次（研究層 70、主線 9）。
+
 ### 2026-12-02｜dip-vinyl-shop｜game-lab v6：店主 11-28 試玩回饋九條分四段做完上線（背景音樂、切磋改路人、挖寶攤、聲望不補滿＋耐聽第一場、王牌＝輔助牌＋debuff＋養成＋開局 5 張、手牌排法、熟客冷知識、新發燒配件 11 件）
 
 - **背景**：店主 11-28 試玩回饋九條（scratchpad `v6/PLAN.md`）＋11-30、12-01 追加（手牌排法、王牌獨立一格、老闆提示一直跳、「輔助牌讓對手牌組少一兩張…朝 debuff 想」）。分四段在預覽分支 `claude/v6-play`（claude-v6-play.dip-vinyl-shop.pages.dev）讓店主逐段試玩，12-02 店主「繼續做完」＝第 3 段點頭、第 4 段做完直接拼裝上線。各段報告 scratchpad `v6/s1～s4/FINAL.md`、裁定 `v6/PLAN.md`。
