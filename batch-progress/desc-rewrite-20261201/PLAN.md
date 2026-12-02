@@ -189,8 +189,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-142 | 經典度≥4（Ngọt … Norman Connors） | 30 | | |
 | rw-143 | 經典度≥4（Norman Connors … Oliver Mtukudzi） | 30 | | |
 | rw-144 | 經典度≥4（Olivia Dean … Otis Rush） | 30 | | |
-| rw-145 | 經典度≥4（Otis Spann … Patrice Rushen） | 30 | | |
-| rw-146 | 經典度≥4（Patrice Rushen … Perfect） | 30 | | |
+| rw-145 | 經典度≥4（Otis Spann … Patrice Rushen） | 30 | r73 | ✅ 上線 30（前台 30；無留置；主線補查 Blizzard of Ozz、No More Tears、Padres、Parokya、Parliament；Padres 故事聲音、Mobilizmo 聲音、O.T.B.、Pale Saints、Panocha 故事、Paramore、Parokya 聲音薄寫；Heartland 是 Czech Symphony Strings、80/81 錄於奧斯陸；CURATED 0） |
+| rw-146 | 經典度≥4（Patrice Rushen … Perfect） | 30 | r73 | ✅ 上線 30（前台 30；無留置；主線補查 Menergy、Tranceport、Pepe Romero；Pepe Romero 只寫曲子與編制、Percy Sledge、Perfect、Tranceport、Wave 聲音薄寫；Kopatchinskaja 改正 Ligeti scordatura 對象；CURATED 0） |
 | rw-147 | 經典度≥4（Perfume Genius … Phyllis Hyman） | 30 | | |
 | rw-148 | 經典度≥4（Piano Magic … Porter Robinson） | 30 | | |
 | rw-149 | 經典度≥4（Potato … Queen） | 30 | | |
