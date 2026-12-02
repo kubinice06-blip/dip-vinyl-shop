@@ -135,8 +135,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-088 | 經典度≥4（Cassandra Wilson … Chambao） | 30 | r44 | ✅ 上線 30（前台 30；無留置；主線補查 All Change；Legaspi、Cem Karaca、La reina、Boomers、Chambao、Chabuca 聲音薄寫；**待店主處理：Cecil Taylor《Olu Iwa》seed 年份 1994 疑為 1986／87**；CURATED 0） |
 | rw-089 | 經典度≥4（Chamillionaire … Cher） | 30 | r45 | ✅ 上線 30（前台 30；無留置；主線補查 Aznavour；Aznavour 聲音薄寫，Chamillionaire、This Moment Is Mine、The Ringer、Now's the Time、Chavez、Chaweewan、Carmichael 單塊薄寫；CURATED 0） |
 | rw-090 | 經典度≥4（Cheryl Lynn … Cirkus） | 30 | r45 | ✅ 上線 30（前台 30；無留置；主線補查 A.R.C.、Chico Buarque；Connor、Ludwig《大地之歌》、Rousset、Lulu 聲音薄寫，Christine and the Queens、Chuck Brown 故事薄寫；CURATED 0） |
-| rw-091 | 經典度≥4（Cities Last Broadcast … Conflict） | 30 | | |
-| rw-092 | 經典度≥4（Connie Converse … Curren$y x The Alchemist） | 30 | | |
+| rw-091 | 經典度≥4（Cities Last Broadcast … Conflict） | 30 | r46 | ✅ 上線 30（前台 30；無留置；主線補查 Alvorecer、Canto das Três Raças、Commodores 2、Collective Soul；Comme d'habitude、Alvorecer、Memorial Album 聲音薄寫；Clara Schumann、Franck／Debussy、《海》作品卡只寫作品；CURATED 0） |
+| rw-092 | 經典度≥4（Connie Converse … Curren$y x The Alchemist） | 30 | r46 | ✅ 上線 30（前台 30；無留置；主線補查 Space Between Us、Crystal Castles II、Somewhere Along the Highway；Cro-Magnon、Csaba Deseő、Crying Nut 薄寫；Wolpe 任職年與編制、Deseő 廠牌更正；CURATED 0） |
 | rw-093 | 經典度≥4（Current Joys … Daryl Hall & John Oates） | 30 | | |
 | rw-094 | 經典度≥4（Daryl Hall & John Oates … Death in June） | 30 | | |
 | rw-095 | 經典度≥4（Deathprod … Devendra Banhart） | 30 | | |

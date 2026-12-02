@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-091、rw-092 上線（60 張，r46）
+
+- **rw-091**（Abbado 3、Clifford Brown 3、Clara Nunes 2、Debussy 2、Coil 2、Commodores 2、Cities Last Broadcast、Clairo、Clara Schumann、Claude François、Clifford Jordan、clipping.、Close Lobsters、Cluster、Clutchy Hopkins、Cocteau Twins、Coldcut、Coleman Hawkins、Collective Soul、Compton's Most Wanted、Supervía、Conflict）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 7 張 12 處（補《》、壓字數、出處不入文）。
+- **rw-092**（Crowded House 2、Crystal Castles 2、Cult of Luna 2、Connie Converse、Continuum（Wolpe）、Conway the Machine、Conway Twitty、Conya Doss、Corinne Bailey Rae、Cormega、Cosmic Child、Cosmosis、Basie、Count Bass D、Counting Crows、Craig Armstrong、Cream、Crispy Ambulance、Cro-Magnon、Crub、Crush、Crying Nut、Csaba Deseő、Cultural Roots、Culture Club、CunninLynguists、Curren$y）：上線 30（回讀 30、前台 30、CURATED 0）；審稿 0 改。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-09{1,2}.json,kv-before-rw-09{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-09{1,2}*`、onboarding manifest 28 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（rw-092 首讀傳播延遲）、front-check 前台 60/60。WebSearch 73 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-089、rw-090 上線（60 張，r45）
 
 - **rw-089**（Chanté Moore 2、Tolliver 2、Parker 2、Cher 2、Chamillionaire、Change、Changmo、Chanticleer、Chapterhouse、Aznavour、Brackeen、Bradley、Charles Brown、Dutoit《三角帽》、Earland、Gayle、Gerhardt Korngold、Kynard、Mingus《Cornell 1964》、Rosen、Haden & Metheny、Diz 'n Bird、Chavez、Chaweewan Dumnern、Khaled & Boutella、Carmichael）：30 張上線，審稿改 2 處；Aznavour 聲音薄寫。無留置。

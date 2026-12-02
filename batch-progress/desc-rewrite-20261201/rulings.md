@@ -1752,6 +1752,45 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+
+## rw-091（30 張，經典度≥4：Cities Last Broadcast、Clairo、Clara Nunes 2、Clara Schumann、Debussy 2、Claude François、Abbado 3、Clifford Brown 3、Clifford Jordan、clipping.、Close Lobsters、Cluster、Clutchy Hopkins、Cocteau Twins、Coil 2、Coldcut、Coleman Hawkins、Collective Soul、Commodores 2、Compton's Most Wanted、Supervía、Conflict）— r46
+
+- 研究：3 支 Sonnet，WebSearch 9＋11＋9＝29 次；none 0。AllMusic、Pitchfork、Slant、Sputnik、Gramophone、Discogs API 擋。
+- **主線補查**（WebSearch 3 次＋抓頁代理）：Clara Nunes《Alvorecer》（pt 維基、Cravo Albin：Adelzon Alves 重塑形象、編曲群、吉他與 cavaquinho）、《Canto das Três Raças》（同名曲錄音班底、samba-enredo 寫法）、Commodores 同名（uDiscover：EWF 式律動、六人署名）、《Natural High》（Carmichael 管弦編曲、Cal Harris 合成器）、Collective Soul（三吉他分工、鼓 sample 循環）→ sound ok；Claude François 專輯條目英法皆 404，無新增。**Comme d'habitude、Alvorecer、Memorial Album 聲音薄寫**；Coleman Hawkins、Natural High、Close Lobsters、Coldcut 故事薄寫。
+- 事實裁定：Clara Schumann、Franck／Debussy 奏鳴曲、Debussy《海》三張為作品卡，釘不到錄音，只寫作品；Abbado Mahler 6 不寫舊稿「上回錄此曲隔二十多年」（另有柏林愛樂錄音）；Barbiere「第一份採用 Zedda 校訂本」只有轉述，寫「採用校訂本的早期錄音」、Berganza 是次女高音；Clara Nunes 不寫銷量（50 萬／30 萬衝突）、不寫「巴西第一位破十萬女歌手」；Canto 樂手名單只屬同名曲；Clairo「盤名呼應關節炎」查無出處不寫；Clutchy Hopkins 幕後身分未證實、廠牌來源互相矛盾不寫；Clifford Brown 三張分開：Quartet＝1953 巴黎 Vogue、Jazz Immortal＝1954 Pacific Jazz 西岸七重奏、Memorial＝Blue Note 1953 兩場身後彙編；Supervía 生平壓到一句，素材取自 Marston 復刻評論。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張 12 處，改動檔 `review-rw-091.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Clara Schumann、Abbado Mahler 6 | 「這份唱片／這是」→《盤名》；刪首演獨奏、終樂章賦格、「第三份錄音」「鬆緊彈性大膽」壓回 240 | QA 無《》、字數 |
+| Franck／Debussy 奏鳴曲 | 第二句改為《Franck: Sonata in A major / Debussy: Sonata no. 3》收……，刪 1917、調性、鋼琴吃重 | 補《》並壓字數 |
+| Clifford Brown Quartet | Renaud 後補空格 | fix-spacing |
+| Close Lobsters | 「美國的 Rolling Stone 則稱它」→「在美國則被評為」 | 出處不寫進簡介 |
+| Coldcut | Mark E. Smith 一句指明〈(I'm) in Deep〉，「近乎即興地」→「即興般」 | 免讀成全碟；字數 |
+
+其餘逐張四問無改：降靈會、父親人脈質疑、女歌手不賣唱片、三種族血統、樂團退場的樂章、黑暗中奏完、很少去海邊、〈My Way〉原意、胃癌手術後、Rosina 原為女低音、完整芭蕾、Hampton 錄音禁令、西岸七重奏、身後追思、玻璃珠遊戲、星際奴隸起義、美國大學電台、沒有合成器、身分之謎、Fraser 的語言、幻覺、糞變黃金、兼職 DJ、搖擺與咆勃、鼓聲取樣、Easy 與 Brick House、Hot 100 冠軍、開車掃射配樂（樂團自述概念，保留）、原調唱回、新聞剪接。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-091.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
+
+## rw-092（30 張，經典度≥4：Connie Converse、Continuum（Wolpe）、Conway the Machine、Conway Twitty、Conya Doss、Corinne Bailey Rae、Cormega、Cosmic Child、Cosmosis、Basie、Count Bass D、Counting Crows、Craig Armstrong、Cream、Crispy Ambulance、Cro-Magnon、Crowded House 2、Crub、Crush、Crying Nut、Crystal Castles 2、Csaba Deseő、Cult of Luna 2、Cultural Roots、Culture Club、CunninLynguists、Curren$y x The Alchemist）— r46
+
+- 研究：3 支 Sonnet，WebSearch 15＋12＋12＝39 次；none 0。Pitchfork、AllMusic、BBC、SoulTracks、Slant、AllAboutJazz、HMV、Sputnik、Discogs API 擋。
+- **主線補查**（WebSearch 2 次＋抓頁代理）：Craig Armstrong（維基：Fraser、Buchanan 客唱，Sly II／Balcony Scene 改編；AllMusic 摘要：哀傷管弦、低鳴和弦、遠處電子）、Crystal Castles《II》（70 首 demo CD-R、多地錄音、Sigur Rós／Stina Nordenstam 取樣）、Cult of Luna《Somewhere Along the Highway》（Coetzee 靈感、穀倉現場合奏、兩鼓三吉他編制）→ sound ok；Cro-Magnon 首作（mastered.jp、ARBAN 為後期作品，HMV 403）無新增。**Cro-Magnon、Csaba Deseő 196、Crying Nut 199 薄寫**；Cosmosis、Basie、Corinne Bailey Rae、Crispy Ambulance 故事薄，Twitty、Cormega、Cosmic Child 聲音薄。
+- 事實裁定：Wolpe 在黑山學院任音樂主任 1952–56（舊稿 1950–53 錯），〈From Here On Farther〉是單簧管、低音單簧管、小提琴、鋼琴四重奏（舊稿說單簧管獨奏錯）；Connie Converse 和聲手法查無出處不寫；Conya Doss 舊稿前作《Just Because》2004 未核對到、「Find a Way 貝斯線」「教會唱法」不寫；Corinne Bailey Rae「Artful Dodger 成員 Mark Hill」不寫；Crowded House 首張舊稿「洛杉磯與墨爾本三間錄音室」「紐西蘭冠軍」不符（實為澳洲冠軍、紐西蘭第 3）；Counting Crows 〈Mr. Jones〉軼事與榜位不寫；Count Bass D 生年與藝名諧音不寫；Crying Nut 手風琴手 1999 年才入團、首作不寫手風琴與海外版盤名；Csaba Deseő 發行方是 Hungaroton（舊稿 Pepita 錯），不寫 Vukán 譜曲；Cultural Roots 現場樂隊無取樣；Culture Club 不寫 Handy Man 官司與榜位；Curren$y 取樣來源只見搜尋摘要不寫；Cosmic Child 華語歌原題含簡體字，只寫「兩首用華語唱」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 0 處，改動檔 `review-rw-092.json` 為空）
+
+逐張四問無改：廚房錄音擱五十年、三鋼琴要指揮（研究稿 Enactments 織體）、地下室錄音、搖滾時期偷寫的鄉村歌、特教老師、首週英國冠軍、Def Jam 冷凍、兩年怪日子、吉他手轉 Goa（Last.fm 評價寫成「常被視為」）、Birdland 兩晚、教會學樂器、租屋圍圈錄音（Duritz 自述）、改寫 Massive Attack、錄音室與舞台各半、倒置的鼓、嘻哈廠牌押 disco、三人編制、Finn 兄弟、angklung 前奏、一人包辦、獨立龐克進大眾、壓迫主題、冰島教堂、中提琴手改拉小提琴、八角穀倉、《大都會》、七〇式和聲配 dancehall、第五名團員、從失戀寫到 911、免費送出的帶子。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-092.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r46）WebSearch 合計 73 次（研究層 rw-091 29、rw-092 39，主線 5）。
 ## rw-089（30 張，經典度≥4：Chamillionaire、Change、Changmo、Chanticleer、Chanté Moore 2、Chapterhouse、Aznavour、Brackeen、Bradley、Charles Brown、Dutoit《三角帽》、Earland、Gayle、Gerhardt Korngold、Kynard、Mingus《Cornell 1964》、Rosen《Night Fantasies》、Tolliver 2、Haden & Metheny、Parker 2、Diz 'n Bird、Chavez、Chaweewan Dumnern、Khaled & Boutella、Carmichael、Cher 2）— r45（claude/desc-rewrite-r45）
 
 - 研究：3 支 Sonnet，WebSearch 11＋12＋14＝37 次；none 只有 Aznavour sound。AllMusic、Pitchfork、Gramophone、Discogs、namu.wiki 403／擋。
