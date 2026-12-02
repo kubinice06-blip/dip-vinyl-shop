@@ -101,14 +101,29 @@
     "text": "2022 年 Playwright 十週年公演中辦了紀念本作的「after SCENES」演出。",
     "src": "https://ja.wikipedia.org/wiki/bohemianvoodoo",
     "block": "after"
+   },
+   {
+    "text": "【主線補查】bohemianvoodoo 2008 年在橫濱成軍，2010 年首張《Lapis Lazuli》；2012 年 12 月加入 Playwright 後發表第二張《SCENES》，獲高度評價，成了團員自己都吃驚的長銷盤。",
+    "src": "https://mikiki.tokyo.jp/articles/-/4396",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】木村イオリ（鋼琴）回顧：前作（《SCENES》）多是「往外的旅程」意象的曲子；聲音是「就算粗略，四個人朝同一方向一口氣衝出去」的合奏，下一張《Aromatic》才轉向吉他、鋼琴往前、底部細緻支撐。",
+    "src": "https://mikiki.tokyo.jp/articles/-/4396",
+    "block": "story"
+   },
+   {
+    "text": "【主線補查】當時編制：木村イオリ（鋼琴／鍵盤）、bashiry（吉他）、Nassy（貝斯）加鼓手，作曲主要是木村與 bashiry；客席小號島裕介（Tower 收錄資訊，搜尋摘要）。",
+    "src": "https://tower.jp/item/3170411",
+    "block": "sound"
    }
   ],
   "coverage": {
    "what": "ok",
-   "story": "thin",
+   "story": "ok",
    "sound": "thin"
   },
-  "notes": "日文維基、Billboard JAPAN 商品頁、Magcul 報導都查了，沒有專輯概念或樂器細節。判 thin 前清單：(1)母語搜尋 2 次（第一次被戲劇網站污染，第二次找到 Billboard/Magcul/musichearts）；(2)Billboard JAPAN 商品頁已抓，Tower/HMV/CDJournal 未命中；(3)日文維基已抓；(4)英文樂評無。musichearts.fm/artist/32634-bohemianvoodoo/history 與 magcul 的 Yokohama Jazz Lab 專文（Magcul 英文頁 404，搜尋結果摘要有）尚可由主線補查。舊簡介錯處／可疑：『鼓手是創團的井上孝利』日文維基支持（2013 離團）；『其餘 11 首兩人分寫、多在 5 分鐘左右』『橫濱四人器樂團』無來源，不要沿用；舊簡介『曲子 YouTube 數百萬次』與維基約 500 萬一致。13 首含客座（島裕介為小號手與首張製作人）。聲音只有『旋律性、流行感、強律動、吉他＋鋼琴＋貝斯＋鼓』，寫作請薄寫。"
+  "notes": "日文維基、Billboard JAPAN 商品頁、Magcul 報導都查了，沒有專輯概念或樂器細節。判 thin 前清單：(1)母語搜尋 2 次（第一次被戲劇網站污染，第二次找到 Billboard/Magcul/musichearts）；(2)Billboard JAPAN 商品頁已抓，Tower/HMV/CDJournal 未命中；(3)日文維基已抓；(4)英文樂評無。musichearts.fm/artist/32634-bohemianvoodoo/history 與 magcul 的 Yokohama Jazz Lab 專文（Magcul 英文頁 404，搜尋結果摘要有）尚可由主線補查。舊簡介錯處／可疑：『鼓手是創團的井上孝利』日文維基支持（2013 離團）；『其餘 11 首兩人分寫、多在 5 分鐘左右』『橫濱四人器樂團』無來源，不要沿用；舊簡介『曲子 YouTube 數百萬次』與維基約 500 萬一致。13 首含客座（島裕介為小號手與首張製作人）。聲音只有『旋律性、流行感、強律動、吉他＋鋼琴＋貝斯＋鼓』，寫作請薄寫。 【主線補查】Mikiki 給了「往外的旅程」概念與「四人一起衝」的合奏；聲音仍偏薄，寫編制＋合奏取向即可。Tower／ナタリー／官網 403。"
  },
  {
   "key": "bohren & der club of gore|black earth",
@@ -207,14 +222,29 @@
     "text": "AllMusic 給 3.5/5；Sputnikmusic 使用者 4.5/5、Progarchives 使用者平均 4.53（27 筆評分）。",
     "src": "https://en.wikipedia.org/wiki/Sunset_Mission",
     "block": "what"
+   },
+   {
+    "text": "【主線補查】第三張全長專輯，也是薩克斯風手 Christoph Clöser 加入後的第一張，比早期作品更明確地往爵士走；次中音薩克斯風取代了前兩張的吉他。",
+    "src": "https://en.wikipedia.org/wiki/Sunset_Mission",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】AllMusic James Mason：拿 Trevor Jones 與 Angelo Badalamenti 的電影配樂相比，聽得到收斂的 Fender Rhodes、鋼琴、低音提琴、鼓刷輕掃與搖曳的次中音薩克斯風；早期作品的金屬色彩完全拿掉，像一首集體即興的長組曲。",
+    "src": "https://www.allmusic.com/album/sunset-mission-mw0000065860",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】Sputnikmusic 則認為它仍承襲 doom metal（尤其 Black Sabbath）那種陰暗、沉重、緩慢的質地（搜尋摘要）。",
+    "src": "https://www.sputnikmusic.com/review/28667/Bohren-und-der-Club-of-Gore-Sunset-Mission/",
+    "block": "sound"
    }
   ],
   "coverage": {
    "what": "ok",
    "story": "thin",
-   "sound": "thin"
+   "sound": "ok"
   },
-  "notes": "sound 缺具名樂評對本盤樂器配置的細述：AllMusic 403、Aquarium Drunkard 付費牆只露開頭、Microgenre 無樂器描述、Sputnik/Progarchives 只在搜尋摘要。第 7 條借用同團《Black Earth》PopMatters 的描述，不可直接當成本盤事實，寫作時只能寫樂團手法的一貫性或略過。舊簡介『Clöser 1997 年入團』『吉他換次中音薩克斯』與維基一致；『九首共 73 分鐘』『16 分 31 秒』是曲長雜項不要寫；舊簡介說『Clöser 頭一次錄進專輯』：他 1997 入團，《Midnight Radio》(1997) 時期是否已吹薩克斯未證實，維基只說本作是『first to feature saxophonist』，寫『第一張有他的薩克斯風』即可。"
+  "notes": "sound 缺具名樂評對本盤樂器配置的細述：AllMusic 403、Aquarium Drunkard 付費牆只露開頭、Microgenre 無樂器描述、Sputnik/Progarchives 只在搜尋摘要。第 7 條借用同團《Black Earth》PopMatters 的描述，不可直接當成本盤事實，寫作時只能寫樂團手法的一貫性或略過。舊簡介『Clöser 1997 年入團』『吉他換次中音薩克斯』與維基一致；『九首共 73 分鐘』『16 分 31 秒』是曲長雜項不要寫；舊簡介說『Clöser 頭一次錄進專輯』：他 1997 入團，《Midnight Radio》(1997) 時期是否已吹薩克斯未證實，維基只說本作是『first to feature saxophonist』，寫『第一張有他的薩克斯風』即可。 【主線補查】已補聲音。"
  },
  {
   "key": "bohuslav martinů|symphony no. 6",
@@ -298,6 +328,203 @@
     "text": "郵件群組貼文列出曲目如〈glink〉〈versivo〉〈forcasa 1–3〉，並說此盤由「bolaman」自己寫、錄、製作。",
     "src": "https://analogue.bytenoise.co.uk/message/bb9156fc9af65cd2cab1dd8357598b13e2be6ede",
     "block": "story"
+   },
+   {
+    "text": "【主線補查】Bola 是 Darrell Fitton 的化名，《Soup》是 1998 年在 Skam 的首張專輯（2003 年重新母帶、換封面再發）；盤名是 Bola 的諧音雙關（Bowl of Soup）。Fitton 早年借器材給 Autechre、在《Incunabula》當助手，之前在 Brahma。",
+    "src": "https://en.wikipedia.org/wiki/Darrell_Fitton",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】AMG Electronica（Vladimir Bogdanov）：把後 techno 的機械節拍氛圍與溫暖、帶惆悵的類比靈魂樂結合得令人印象深刻。",
+    "src": "https://en.wikipedia.org/wiki/Darrell_Fitton",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】Last.fm 專輯介紹：多數曲子是高度機械化、旋律帶惆悵的後 techno，聽得到 Tangerine Dream、Skinny Puppy、Vangelis 的影響；Ambient Exotica（搜尋摘要）稱它是 Skam 最旋律化、合成器最厚的專輯之一，繁複節拍壓在合成器音牆下。",
+    "src": "https://www.last.fm/music/Bola/Soup",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "Pitchfork（Andy Beta）403 無法抓、AllMusic 403；Boomkat/Bleep/Discogs notes 未查（可由主線補）。舊簡介『Gescom 同團、Andy Maddocks 是 Skam 創辦人、Skam 靠 Lego Feet 單曲起家』此次未驗證，且主體是廠牌關係，請不要沿用。『合成器層疊』『靜謐與溫暖交錯』舊簡介的聲音說法與 AMG 的『溫暖類比』大致相符，但具體樂器沒有來源（不要寫『合成器層疊』以外的型號）。判 thin 清單：母語無（英國）；英文樂評僅 AMG 摘錄與郵件群組；Pitchfork 403。 【主線補查】已補聲音。"
+ },
+ {
+  "key": "bolt thrower|realm of chaos",
+  "artist": "Bolt Thrower",
+  "album": "Realm of Chaos",
+  "facts": [
+   {
+    "text": "《Realm of Chaos》是英國考文垂死亡金屬團 Bolt Thrower 的第二張專輯，1989 年 10 月 28 日由 Earache 發行；Loco Studios 錄音（1989 年 4 月）、Slaughterhouse Studios 由 Colin Richardson 混音，Bolt Thrower 與 Digby Pearson 製作。",
+    "src": "https://en.wikipedia.org/wiki/Realm_of_Chaos_(album)",
+    "block": "what"
+   },
+   {
+    "text": "盤名與歌詞取材 Games Workshop 的 Warhammer 40,000 宇宙，與該公司 1988 年的規則書《Realm of Chaos: Slaves to Darkness》同名。據樂評摘述，Games Workshop 聽到樂團第二次 Peel session 的錄音後，主動提供封面美術，樂團立刻接受。",
+    "src": "https://en.wikipedia.org/wiki/Realm_of_Chaos_(album)",
+    "block": "story"
+   },
+   {
+    "text": "封面由 John Sibbick 繪製，John Blanche 擔任美術指導；2005 年 Earache 換封面再發，樂團表示沒有參與、拿不到版稅，勸樂迷別買。",
+    "src": "https://en.wikipedia.org/wiki/Realm_of_Chaos_(album)",
+    "block": "after"
+   },
+   {
+    "text": "維基稱相較先前作品更快、riff 更突出，許多歌以 blast beat 為重，吉他獨奏被形容為混亂，但沉重的 riff 仍是核心。",
+    "src": "https://en.wikipedia.org/wiki/Realm_of_Chaos_(album)",
+    "block": "sound"
+   },
+   {
+    "text": "Death Metal.org 樂評：riff 變得更緊，由「兩和弦研磨式 riff」彼此對撞，搭配較長的單音旋律主奏增加氣氛；聽得出 Slayer 與龐克影響，是偏向 death metal 結構的精簡 grindcore；製作「飽滿、略混濁」。",
+    "src": "https://www.deathmetal.org/bands/bolt_thrower/bolt_thrower-realm_of_chaos/",
+    "block": "sound"
+   },
+   {
+    "text": "Metal Crypt 樂評：吉他沉重、獨奏混亂（如〈Eternal War〉〈World Eater〉），主唱 Karl Willetts 嘶吼但「聽得清楚」，整體降調，聽起來「像戰爭一樣凶狠」，與戰爭題材歌詞相配；相較同類團偏慢，歌曲彼此相似。",
+    "src": "https://metalcrypt.com/pages/review.php?revid=4489",
+    "block": "sound"
+   },
+   {
+    "text": "搜尋摘要中的另一篇樂評說它是「blasting deathgrind 與中速老派死亡金屬的結合」，是 Bolt Thrower 專輯中快段最多的一張，吉他調得極低、riff 仍然清晰。AllMusic 給 2.5/5。",
+    "src": "https://www.deathmetal.org/bands/bolt_thrower/bolt_thrower-realm_of_chaos/",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介主體是封面授權與 Games Workshop 拒絕續約（2005 年）：維基只說 2005 再發換封面、樂團未參與；『授權只到 2002 年』『Games Workshop 拒絕續約』此次沒找到來源，不要沿用。第 7 條摘自搜尋結果摘要（來源頁為 Metal Archives 類站未逐頁抓）；舊簡介「Earache 同期簽 Napalm Death、Carcass」此次未驗，已不列入 facts。Death Metal.org 與 Metal Crypt 對速度說法不一（前者較快的 grind、後者相對慢），寫作避免講絕對速度。曲目／日期雜項不寫。"
+ },
+ {
+  "key": "bolt thrower|those once loyal",
+  "artist": "Bolt Thrower",
+  "album": "Those Once Loyal",
+  "facts": [
+   {
+    "text": "《Those Once Loyal》是 Bolt Thrower 第八張也是最後一張錄音室專輯，2005 年 11 月 11 日由 Metal Blade 發行；主唱 Dave Ingram 2004 年 8 月離團，Karl Willetts 同年 11 月回歸，是他自 1998 年《Mercenary》後首度回來。",
+    "src": "https://en.wikipedia.org/wiki/Those_Once_Loyal",
+    "block": "what"
+   },
+   {
+    "text": "2005 年 5 月到 9 月中在考文垂 Sable Rose Studios 由 Andy Faulkner 製作；從鼓開始、最後錄人聲，分段完成。貝斯手 Jo Bench 的貝斯在混音裡特別突出，她說那是一場賭注，結果贏了。",
+    "src": "https://en.wikipedia.org/wiki/Those_Once_Loyal",
+    "block": "story"
+   },
+   {
+    "text": "歌詞多由 Willetts 寫，取材軍事史上的戰場舊址，寫戰爭對個人與群體的影響、榮譽、忠誠與同袍情誼；多位樂評與學者指出第一次世界大戰是核心，Willetts 與吉他手 Gavin Ward 說專輯不是在美化戰爭。封面來自倫敦 Guards Memorial 的銘牌，盤名是獻給樂迷。",
+    "src": "https://en.wikipedia.org/wiki/Those_Once_Loyal",
+    "block": "story"
+   },
+   {
+    "text": "樂評形容它延續樂團一貫的聲音：中速律動、旋律性 riff、吉他獨奏與低吼人聲，編排更緊、製作更乾淨；〈The Killchain〉是樂團原本想當成一整組「鏈」演出的六首之末。",
+    "src": "https://en.wikipedia.org/wiki/Those_Once_Loyal",
+    "block": "sound"
+   },
+   {
+    "text": "Chronicles of Chaos（Jackie Smit）給 9/10，稱「勢不可擋的勝利」；Rock Hard、Metal.de 同為 9/10，Terrorizer 8.5/10；AllMusic（James Christopher Monger）較保留，說不變可以是優點也可以是缺點。",
+    "src": "https://en.wikipedia.org/wiki/Those_Once_Loyal",
+    "block": "what"
+   },
+   {
+    "text": "德國 Offizielle Top 100 專輯榜最高第 76 名，是樂團生涯最高榜位。2015 年鼓手 Martin Kearns 辭世，樂團 2016 年解散。",
+    "src": "https://en.wikipedia.org/wiki/Those_Once_Loyal",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "維基頁後 1637 字未讀（分頁截斷），可能含後續與遺產；不影響。舊簡介『2008 起無限期停止錄音室創作、只留巡演』此次未驗。『榜位』只當後續一句帶過，主體改成戰爭題材與製作。聲音描述靠維基摘述樂評（無逐段原文），具體手法：中速律動、旋律 riff、吉他獨奏、低吼、高混音的貝斯。"
+ },
+ {
+  "key": "bombino|deran",
+  "artist": "Bombino",
+  "album": "Deran",
+  "facts": [
+   {
+    "text": "《Deran》是尼日圖阿雷格吉他手兼歌手 Bombino 的第六張錄音室專輯，2018 年 5 月 18 日由 Partisan 發行，前作是《Azel》（2015）。",
+    "src": "https://en.wikipedia.org/wiki/Deran_(album)",
+    "block": "what"
+   },
+   {
+    "text": "錄於 2018 年，地點是卡薩布蘭卡的 Studio HIBA（摩洛哥國王名下的錄音室），另在波士頓與布魯塞爾 Studio Youba Dia 也有錄；製作人是他的經紀人 Eric Herman。",
+    "src": "https://en.wikipedia.org/wiki/Deran_(album)",
+    "block": "story"
+   },
+   {
+    "text": "OkayAfrica（Angel E. Fraden）說這是他自 2004 年現場錄音《Agamgam》後首張在非洲大陸錄的專輯，「幾乎沒怎麼製作」；專輯像一份十年回顧，串起沙漠藍調、傳統民謠與「Tuareggae」，目標是「更靠近非洲」。",
+    "src": "https://www.okayafrica.com/bombino-gets-closer-to-africa-in-his-new-tuareg-blues-album-deran/184776",
+    "block": "story"
+   },
+   {
+    "text": "OkayAfrica：這次拿掉了前作《Azel》製作人 Dave Longstreth 疊得厚的編曲，彈奏克制而細緻；〈Takamba〉與〈Adouagh Chegren〉聽來像現場錄的，還原他在尼日與阿爾及利亞戶外演出的開闊感。",
+    "src": "https://www.okayafrica.com/bombino-gets-closer-to-africa-in-his-new-tuareg-blues-album-deran/184776",
+    "block": "sound"
+   },
+   {
+    "text": "Robert Christgau 給三星（搜尋摘要），說他丟掉帶雷鬼味的路線、回到最拿手的圖阿雷格吉他風，點名〈Deran Deran Alkheir〉與〈Tehigren〉。NPR First Listen 稱標題曲環繞催眠般的多重節奏、吉他閃爍；Rebelbase 說〈Takamba〉是帶一點迷幻、讓人想像沙漠景色的器樂曲。",
+    "src": "https://www.npr.org/2018/05/10/609098165/first-listen-bombino-deran",
+    "block": "sound"
+   },
+   {
+    "text": "〈Imajghane〉與曲名多取自圖阿雷格人、語言與 takamba 傳統；維基稱專輯擁抱文化與傳承。樂隊有 Illias Mohammed（吉他、人聲）、Corey Wilhelm（鼓與打擊）、Youba Dia（貝斯）。",
+    "src": "https://store.partisanrecords.com/release/108237-bombino-deran?lang=en_US",
+    "block": "what"
+   },
+   {
+    "text": "發行前一天《紐約時報》稱他「Sultan of Shred」；第 61 屆葛萊美最佳世界音樂專輯入圍，他是首位獲葛萊美提名的尼日藝人。NPR 的 Jason Heller 說他的演奏「穿越世紀地訴說與呼吸」。",
+    "src": "https://en.wikipedia.org/wiki/Deran_(album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "NPR 頁 503，第 5 條 NPR 與 Christgau、Rebelbase 的描述是搜尋結果摘要，非逐頁抓取；請在寫作中只取『多重節奏、呼喊式合唱（call-and-response）、流暢帶藍調味的吉他』這類大意。舊簡介『〈Imajghane〉唱的是圖阿雷格人自身、〈Deran Deran Alkheir〉是祝福語』只有維基曲名脈絡支持，未逐首查證；『入圍』寫成入圍不是得獎。『部分錄於 Studio HIBA』對（另有波士頓與布魯塞爾）。Studio 資訊屬雜項，可一句帶過或略。"
+ },
+ {
+  "key": "bonanza banzai|1984",
+  "artist": "Bonanza Banzai",
+  "album": "1984",
+  "facts": [
+   {
+    "text": "Bonanza Banzai 是 1988 年在布達佩斯成立的匈牙利 synth-pop 三人組，Kovács Ákos（主唱、作詞、吉他、鼓）、Hauber Zsolt（合成器、鋼琴、打擊）、Menczel Gábor（合成器與編程）；媒體曾稱他們是「匈牙利的 Depeche Mode」。",
+    "src": "https://hu.wikipedia.org/wiki/Bonanza_Banzai",
+    "block": "what"
+   },
+   {
+    "text": "《1984》是第三張錄音室專輯，1991 年春天在 Hungaroton 發行（CD），Tom-Tom Studio 錄音；音樂由三人共同署名，詞是 Kovács Ákos 寫的。匈牙利維基稱它是「具代表性的專輯」，同名曲〈1984〉至今仍是標誌性歌曲。",
+    "src": "https://hu.wikipedia.org/wiki/1984_(Bonanza_Banzai-album)",
+    "block": "what"
+   },
+   {
+    "text": "專輯的靈感來自 George Orwell 的《1984》；Ákos 2012 年談新作《2084》時說，其標題與開場曲同時致敬 Orwell 與他早年這張 1991 年的同名 synth-pop 專輯。",
+    "src": "https://infostart.hu/kultura/2012/10/03/megjelent-akos-szintipop-lemeze-522171/amp",
+    "block": "story"
+   },
+   {
+    "text": "首軌曲名〈Szárnyas fejvadász〉與電影《銀翼殺手》（Blade Runner）的匈牙利文片名相同（推斷，來源只列曲名，未明說取材）；曲目另有〈Provokatőr〉〈Támadás〉〈Techno Forever〉等，專輯整體帶 Orwell 式反烏托邦意象。",
+    "src": "https://hu.wikipedia.org/wiki/1984_(Bonanza_Banzai-album)",
+    "block": "story"
+   },
+   {
+    "text": "曲風標為 synth-pop；曲目中英文標題如〈Like the Rain〉〈Right〉與〈Techno Forever〉並存，匈牙利維基未描述具體合成器音色。",
+    "src": "https://hu.wikipedia.org/wiki/1984_(Bonanza_Banzai-album)",
+    "block": "sound"
+   },
+   {
+    "text": "樂團 1989 年首張《Induljon a banzáj!》賣 5 萬張達金唱片，1992 年《Elmondatott》約 8 萬張為商業巔峰，1994 年 11 月 12 日告別演唱會後解散；共 8 張錄音室與 2 張現場，5 張金唱片。",
+    "src": "https://hu.wikipedia.org/wiki/Bonanza_Banzai",
+    "block": "after"
    }
   ],
   "coverage": {
@@ -305,6 +532,6 @@
    "story": "thin",
    "sound": "thin"
   },
-  "notes": "Pitchfork（Andy Beta）403 無法抓、AllMusic 403；Boomkat/Bleep/Discogs notes 未查（可由主線補）。舊簡介『Gescom 同團、Andy Maddocks 是 Skam 創辦人、Skam 靠 Lego Feet 單曲起家』此次未驗證，且主體是廠牌關係，請不要沿用。『合成器層疊』『靜謐與溫暖交錯』舊簡介的聲音說法與 AMG 的『溫暖類比』大致相符，但具體樂器沒有來源（不要寫『合成器層疊』以外的型號）。判 thin 清單：母語無（英國）；英文樂評僅 AMG 摘錄與郵件群組；Pitchfork 403。"
+  "notes": "判 thin 清單：(1)匈牙利文搜尋 2 次（含 Ákos 2012 訪談），只得到維基與 Infostart，無 1984 樂評；(2)hu 維基樂團與專輯頁已抓，無聲音細節；(3)英文維基只有一句 synth-pop；(4)Discogs/AllMusic（AllMusic 條目在搜尋結果，未抓）未取得 notes。舊簡介『主唱說電子樂做到頭了、另兩位說黃金期正要來；Kovács 因此想換風格』此次完全沒找到來源，不可沿用，鉤子需重寫。『開場曲取材《銀翼殺手》』只是從曲名（匈文片名）推斷，不可寫成確定。『以 Orwell 作品為本』來源是維基『靈感來自』，可寫。聲音只能寫 synth-pop 加 Depeche Mode 比擬，另可寫 Ákos 2012 訪談提到的『舊式合成器音色』是他 2012 年新作而非本盤，不要混。專輯年份：卡單 1991 對。建議薄寫（150 字上下）。"
  }
 ]
