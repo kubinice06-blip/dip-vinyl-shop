@@ -125,8 +125,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-078 | 經典度≥4（Barış Manço … Bert Jansch） | 30 | | |
 | rw-079 | 經典度≥4（Betty Davis … Bilal） | 30 | | |
 | rw-080 | 經典度≥4（Bill Callahan … Bismillah Khan） | 30 | | |
-| rw-081 | 經典度≥4（Björk … Bloodstone） | 30 | | |
-| rw-082 | 經典度≥4（Blossom Dearie … Bobby Womack） | 30 | | |
+| rw-081 | 經典度≥4（Björk … Bloodstone） | 30 | r41 | ✅ 上線 30（前台 30；無留置；主線補查 BS&T、Bloodstone、Blind Guardian、Blackstreet、Black Roots、Black Infinity；Black Infinity、Black Kray、Black Roots 薄寫，Blind Guardian 聲音薄寫；CURATED 0） |
+| rw-082 | 經典度≥4（Blossom Dearie … Bobby Womack） | 30 | r41 | ✅ 上線 30（前台 30；無留置；主線補查 BoA、Blue Magic、Secret Treaties、Dreamer、Across 110th Street；Dreamer、Post-Motown Bop、Across 110th Street 聲音薄寫；His California Album 卡單 genres 疑誤（未改）；CURATED 0） |
 | rw-083 | 經典度≥4（bodyslam … Boyz II Men） | 30 | | |
 | rw-084 | 經典度≥4（BOØWY … Brown Eyed Soul） | 30 | | |
 | rw-085 | 經典度≥4（Bruno Mars … Burning Spear） | 30 | | |

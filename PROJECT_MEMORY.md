@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-081、rw-082 上線（60 張，r41）
+
+- **rw-081**（black midi 3、Blackalicious 2、Bladee 2、Blondie 2、Blood Orange 2、Björk、Black Dice、Black Infinity、Black Kray、Black Merda、Black Pumas、Black Roots、Black Sheep、Black Tambourine、Blackstreet、Blanck Mass、Blind Guardian、Blind Melon、blink-182、Bloc Party、Blonde Redhead、BS&T、Bloodrock、Bloodstone）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 張 12 處；Black Infinity、Black Kray、Black Roots 薄寫。
+- **rw-082**（Bobby Womack 4、Blur 3、Bobby Hutcherson 3、Blue Öyster Cult 2、Bob Seger 2、Bobbie Gentry 2、Bobby "Blue" Bland 2、Blossom Dearie、Blue Magic、Blue Mitchell、Blue Note All-Stars、BoA、Bob Andy、Bob Frank、Bob James、Bobbi Humphrey、Bobby Caldwell、Bobby Patterson、Bobby Watson & Horizon）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 8 處（單一出處的「常被視為」降級、刪曲數）。
+- 無留置、無待店主處理。卡單 genres 疑誤：Bobby "Blue" Bland《His California Album》標 hiphop/jazz（未改 seed）。Discogs API 本日 401。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-08{1,2}.json,kv-before-rw-08{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-08{1,2}*`、onboarding manifest 同步 22 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（首讀傳播延遲）、front-check 前台 60/60。WebSearch 58 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-067、rw-068 上線（60 張，r34）
 
 - **rw-067**（Wayne Shorter 4、Weezer 3、Whitney Houston 3、Furtwängler 3、Christie 3、XTC 3、Kempff 2、Willie Nelson 2、Wire 2、Weyes Blood、Wiley、Wings、Mozart《Requiem》、X）：30 張上線；主線補查 Chairs Missing、Black Sea、All Seeing Eye、綠專輯、Whitney 首張、Wiley、Kempff 全集；Bruckner 1944、Kempff 舒曼、Médée、Indes galantes 薄寫。
