@@ -121,8 +121,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-074 | 經典度≥4（Anthony Braxton … Arditti Quartet） | 30 | r37 | ✅ 上線 30（前台 30；無留置；主線補查 Guia、Venditti、Popkiller；Arditti 三塊、Arcana、Zambujo、Archive、Mairena 薄寫；寫作層前半漏《》主線補 14 張；CURATED 0） |
 | rw-075 | 經典度≥4（Arditti Quartet … Astral Projection） | 30 | | |
 | rw-076 | 經典度≥4（Astrud Gilberto … Baby Face Willette） | 30 | | |
-| rw-077 | 經典度≥4（Baby Huey … Barry White） | 30 | | |
-| rw-078 | 經典度≥4（Barış Manço … Bert Jansch） | 30 | | |
+| rw-077 | 經典度≥4（Baby Huey … Barry White） | 30 | r39 | ✅ 上線 30（前台 30；無留置；主線補查 Improvisations、Not Fragile、Icon Is Love；Choirboys Gas、Far East 薄寫，Banyen、Streisand 2、Utility 聲音薄寫，Barbecue Bob、Blue Record、Ithaca 故事薄寫；CURATED 0） |
+| rw-078 | 經典度≥4（Barış Manço … Bert Jansch） | 30 | r39 | ✅ 上線 30（前台 30；無留置；主線補查 Jamboree、Human Patterns、B.G. in Hi-Fi、Don't Play That Song!、Soul Stirrin'；Bergendy 薄寫 180，Bersarin、Bennie Green 故事、Zimmermann、Berlin 聲音薄寫；Herrmann《北西北》是 1979 Laurie Johnson 重錄；CURATED 0） |
 | rw-079 | 經典度≥4（Betty Davis … Bilal） | 30 | | |
 | rw-080 | 經典度≥4（Bill Callahan … Bismillah Khan） | 30 | | |
 | rw-081 | 經典度≥4（Björk … Bloodstone） | 30 | | |
