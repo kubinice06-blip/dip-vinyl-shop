@@ -106,6 +106,16 @@
     "text": "2012 年 8 月 The Find Mag 報導 Juj 正在做一張將由 Huh What & Where 與 WeDidIt 出 12 吋黑膠的作品，進度緩慢；首支外流曲為〈Essential Oils〉（此曲名同時出現在 Walnut 曲目中，兩者關係未確認）。",
     "src": "https://thefindmag.com/?p=22662",
     "block": "story"
+   },
+   {
+    "text": "【主線補查】HW&W 廠牌頁：《Walnut》是洛杉磯 beatmaker Juj（本名 Julian Burg，全部曲目自寫自製）第三張正式作品，距第二張《Slack》隔了兩年；廠牌說他的風格是一大堆效果、反拍與不時掃過的 ambient 氛圍，初聽像雜亂、聲音隨意、節拍沒踩準，熟悉後才聽懂，各曲從 drone、ambient 到 downtempo 各有性格。廠牌原文用「a serious case of the knuckleball」形容他（蝴蝶球的比喻有出處，但屬修辭，正文不用）。",
+    "src": "https://huhwhatwhere.bandcamp.com/album/walnut",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】Juj 在廠牌訪談自稱這張是他過去一年左右做的東西裡「最不爛的」那些的合集；2013 年 2 月以數位與限量黑膠發行。",
+    "src": "https://huhwhatwhere.bandcamp.com/album/walnut",
+    "block": "story"
    }
   ],
   "coverage": {
@@ -113,7 +123,7 @@
    "story": "thin",
    "sound": "thin"
   },
-  "notes": "舊簡介『投的是一記蝴蝶球』疑為廠牌文案，Bandcamp 現文只見『acquired taste』，查無 butterfly/knuckleball 字樣，不要沿用。『第三張正式發行』有 Bandcamp 出處；『15 首』『Inside 20 秒』是曲目雜項不寫。必查清單：1 母語搜尋——英文唱片，改搜英文報導，WebSearch 兩次只得 The Find Mag；2 Bandcamp（HW&W 頁已讀，jujmusic 頁僅見另張單曲）、Juno 403、Last.fm 402（改用 curl 取到 bio）；3 藝人維基——查無維基條目；4 AllMusic/Pitchfork/RYM 未見評論，Discogs artists API 需驗證 401、releases API 無 id 取不到（MusicBrainz 無 Discogs 連結）。結論：sound 只有廠牌描述與標籤，主線 extended 補查可再試 RYM、Discogs release notes。2012 年 The Find Mag 的專輯疑指另一張（HW&W 12 吋），別混。"
+  "notes": "舊簡介『投的是一記蝴蝶球』疑為廠牌文案，Bandcamp 現文只見『acquired taste』，查無 butterfly/knuckleball 字樣，不要沿用。『第三張正式發行』有 Bandcamp 出處；『15 首』『Inside 20 秒』是曲目雜項不寫。必查清單：1 母語搜尋——英文唱片，改搜英文報導，WebSearch 兩次只得 The Find Mag；2 Bandcamp（HW&W 頁已讀，jujmusic 頁僅見另張單曲）、Juno 403、Last.fm 402（改用 curl 取到 bio）；3 藝人維基——查無維基條目；4 AllMusic/Pitchfork/RYM 未見評論，Discogs artists API 需驗證 401、releases API 無 id 取不到（MusicBrainz 無 Discogs 連結）。結論：sound 只有廠牌描述與標籤，主線 extended 補查可再試 RYM、Discogs release notes。2012 年 The Find Mag 的專輯疑指另一張（HW&W 12 吋），別混。 【主線】主線：舊稿蝴蝶球比喻出自廠牌頁 knuckleball，研究稿判查無出處需更正；但屬修辭，正文不用。訪談自述那條來自搜尋摘要轉述廠牌訪談，正文可寫成他自己的說法但不加引號。"
  },
  {
   "key": "juju|chapter two: nia",
@@ -404,5 +414,169 @@
    "sound": "ok"
   },
   "notes": "舊簡介的樂器表（樓梯、木頭、鋼管、Moog）屬於 credit，只能用一句帶過，不當鉤子。『八首曲目全由四人共同創作』未驗證；錄音日期、地點與 Weston 有維基出處（維基頁來自 liner credit）。story 是 thin：找不到訪談或藝人自述，必查清單：Chicago Reader 與 Salon 原文（429／404）、AllMusic 403、Pitchfork 被擋、Touch and Go／Quarterstick 頁 404／400，WebSearch 2 次，維基藝人與專輯條目已讀，Spectrum Culture 只有帶過。「artist_」欄位為雜訊請忽略。母語英文。Orlando Weekly 稱『第四張』與維基『第三張』不一致，寫作避免序數。"
+ },
+ {
+  "key": "june tabor|ashes and diamonds",
+  "artist": "June Tabor",
+  "album": "Ashes and Diamonds",
+  "facts": [
+   {
+    "text": "June Tabor 的第二張個人專輯，1977 年 Topic（LP 12TS360）發行，接在 1976 年首張《Airs and Graces》之後；她 1947 年生於英格蘭 Warwick，1965 年聽到 Anne Briggs 的 EP《The Hazards of Love》決心唱歌，無正規音樂訓練。",
+    "src": "https://en.wikipedia.org/wiki/June_Tabor",
+    "block": "what"
+   },
+   {
+    "text": "1980 年 Southern Rag（fRoots 前身）專訪：她約十六歲在 Leamington 的民謠俱樂部首次登台，唱的是聖詩，因為還不會民謠；之後靠唱片學傳統歌，在浴室裡練裝飾音，主要照 Anne Briggs 的 EP 模仿，後來加入 Belle Stewart 的專輯，揉合愛爾蘭的裝飾唱法與蘇格蘭傳統風格。",
+    "src": "https://frootsmag.com/june-tabor-on-decorating-in-the-bathroom",
+    "block": "story"
+   },
+   {
+    "text": "她在同篇專訪說，Topic 時期的兩張專輯《Airs & Graces》與《Ashes & Diamonds》賣得不錯，受 John Peel 節目播放幫助；她受 Martin Clark 這類復興歌手影響，用較節制的裝飾，並說唱者要「find out what you can do and then not do it most of the time」。",
+    "src": "https://frootsmag.com/june-tabor-on-decorating-in-the-bathroom",
+    "block": "story"
+   },
+   {
+    "text": "製作人 Paul Brown，Nic Kinsey 在 Livingston Studios 與 Sound Techniques 錄音。",
+    "src": "https://www.mainlynorfolk.info/june.tabor/records/ashesanddiamonds.html",
+    "block": "story"
+   },
+   {
+    "text": "樂手：Tabor 人聲；Jon Gillaspie 合成器、鋼琴、直笛；Nic Jones 小提琴與吉他；Tony Hall 手風琴（melodeon）；Doug Morter 電吉他；Rick Kemp 貝斯；Nigel Pegrum 鼓——也就是民謠歌手加上電吉他、貝斯、鼓與合成器的編制。",
+    "src": "https://www.mainlynorfolk.info/june.tabor/records/ashesanddiamonds.html",
+    "block": "sound"
+   },
+   {
+    "text": "多數歌是傳統民謠，由 Tabor 編曲：〈Reynard the Fox〉〈The Devil and Bailiff McGlynn〉〈Clerk Saunders〉〈The Earl of Aboyne〉〈Cold and Raw〉等；另有 Eric Bogle 的〈Now I'm Easy〉與〈No Man's Land〉、Dave Goulder 的〈The Easter Tree〉；〈Lord Maxwell's Last Goodnight〉用傳統歌詞配 Gillaspie 譜的新曲；收尾〈Flowers of the Forest〉是器樂，由 Gillaspie 編曲。",
+    "src": "https://www.mainlynorfolk.info/june.tabor/records/ashesanddiamonds.html",
+    "block": "sound"
+   },
+   {
+    "text": "Tabor 的唱腔：以裝飾音節制、咬字清楚、說故事為先（她自述 unaccompanied 時優先清楚講故事與咬字）；她早年曾與一個搖滾樂團和一個帶爵士色彩的團體一起唱過。",
+    "src": "https://frootsmag.com/june-tabor-on-decorating-in-the-bathroom",
+    "block": "sound"
+   },
+   {
+    "text": "1989 年 Topic 發行 CD（TSCD360），1992 年美國 Green Linnet 再版。",
+    "src": "https://www.mainlynorfolk.info/june.tabor/records/ashesanddiamonds.html",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "舊簡介『十八歲把自己鎖在浴室兩星期』查無出處，專訪只說在浴室練裝飾音、主要仿 Briggs EP，不沿用兩星期與十八歲；『聽到一張 EP 才決定唱歌』與維基一致；『把兩位歌手的唱法揉在一起』與專訪的 Briggs 加 Belle Stewart 吻合；『完全沒受過音樂教育』維基說無正規訓練。曲長不寫。必查清單：1 報導——Southern Rag 專訪已讀（泛談，非專談本張）、WebSearch 2 次；2 商品頁——RareVinyl、Topic 無描述；3 維基 June Tabor 已讀，專輯維基頁 404；4 AllMusic 403、Slipcue 無評、mainlynorfolk 只有曲目與人員。找不到針對本張的樂評或 Tabor 對本張的自述，sound 只能寫編制與曲目來源，專輯在生涯中的位置也只有『第二張』。搜尋摘要提 Martin Simpson 與本張人員不符：本張人員表無 Simpson，勿寫。Irish Times 把年份寫成 1978，採 1977。若主線 extended 補查，可試 Tabor 的 Topic 迷你傳記與 Songlines。"
+ },
+ {
+  "key": "june tabor & oysterband|ragged kingdom",
+  "artist": "June Tabor & Oysterband",
+  "album": "Ragged Kingdom",
+  "facts": [
+   {
+    "text": "英國民謠歌手 June Tabor 與 Oysterband 繼 1990 年《Freedom and Rain》後的二度合作，2011 年 9 月 19 日由 Topic 發行；重聚的起點是 fRoots 雜誌 30 週年派對（The Roundhouse）上同台，雙方覺得默契回來了。",
+    "src": "https://www.topicrecords.co.uk/2011/09/june-tabor-oysterband-ragged-kingdom-tscd585/",
+    "block": "story"
+   },
+   {
+    "text": "2011 年 2–4 月先後在 Monmouth 附近的 Rockfield Studios 與 Brighton 的 Metway Studios 錄成，製作人是樂團的 Al Scott。",
+    "src": "https://www.topicrecords.co.uk/2011/09/june-tabor-oysterband-ragged-kingdom-tscd585/",
+    "block": "story"
+   },
+   {
+    "text": "Oysterband 的 Ian Telfer 說他們專注每首歌的故事、避開陳腔濫調的敘事，也「deliberately left some of the tracks just a little raw」。",
+    "src": "https://www.topicrecords.co.uk/2011/09/june-tabor-oysterband-ragged-kingdom-tscd585/",
+    "block": "story"
+   },
+   {
+    "text": "Tabor 談〈Love Will Tear Us Apart〉：歌詞裡的絕望「is like nothing else」（Songlines 專訪）；前作《Freedom and Rain》Jones 的形容是「樂團的躁動與 June 嗓音的靜止」互相成全。",
+    "src": "https://www.songlines.co.uk/features/fireside-stories-with-june-tabor-and-oysterband-s-john-jones",
+    "block": "story"
+   },
+   {
+    "text": "曲目多為傳統歌改編，也翻唱 Joy Division〈Love Will Tear Us Apart〉、Bob Dylan〈Seven Curses〉、PJ Harvey〈That Was My Veil〉與 Dan Penn／Chips Moman〈Dark End of the Street〉；《Guardian》Robin Denselow 給五星。",
+    "src": "https://en.wikipedia.org/wiki/Ragged_Kingdom",
+    "block": "what"
+   },
+   {
+    "text": "〈Love Will Tear Us Apart〉相較原版厚重的製作大幅縮減：兩把人聲、吉他與小提琴／大提琴，被 klofmag 評為直接傳達心碎；〈Judas (Was a Red-Headed Man)〉用戲劇性的吉他、打擊與尖銳小提琴；〈Hills of Shiloh〉比 Judy Collins 1963 年版更偏藍調；〈Fountains Flowing〉Tabor 曾清唱錄過，這次改為全樂團；大提琴推動〈Seven Curses〉，John Jones 的手風琴配〈Dark End of the Street〉。",
+    "src": "https://klofmag.com/2011/09/june-tabor-oysterband-ragged-kingdom",
+    "block": "sound"
+   },
+   {
+    "text": "〈Son David〉是 Tabor 與 John Jones 的母子對唱；〈(When I Was No But) Sweet Sixteen〉是 Jeannie Robertson 的名曲，用無伴奏合唱式的和聲；〈That Was My Veil〉裡 Tabor 唱得比平常更鬆。",
+    "src": "https://klofmag.com/2011/09/june-tabor-oysterband-ragged-kingdom",
+    "block": "sound"
+   },
+   {
+    "text": "樂器：Tabor 人聲；John Jones 手風琴；Alan Prosser 小提琴、吉他、kantele；Ray Cooper 大提琴、貝斯、風琴、曼陀林；Al Scott 貝斯、mandola；Ian Telfer 小提琴；Dil Davies 鼓。Topic 稱它把 Tabor 深沉有表現力的嗓音配上 Oysterband 的民謠搖滾能量。",
+    "src": "https://www.topicrecords.co.uk/2011/09/june-tabor-oysterband-ragged-kingdom-tscd585/",
+    "block": "sound"
+   },
+   {
+    "text": "評價：fRoots 2011 年度票選第一名；Songlines 稱「a masterpiece」；Mojo 五星。2012 年 BBC Radio 2 Folk Awards 拿下最佳專輯、最佳團體，〈Bonny Bunch of Roses〉獲最佳傳統曲目；英國專輯榜最高 59 名、獨立榜第 9 名。",
+    "src": "https://en.wikipedia.org/wiki/BBC_Radio_2_Folk_Awards",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介全部可證：二度合作、〈Bonny Bunch of Roses〉〈Son David〉、翻唱曲、fRoots 年終第一、三獎皆有出處（獎項為 2012 BBC Radio 2 Folk Awards：Best Album／Best Group／Best Traditional Track，維基 BBC Radio 2 Folk Awards 條）。搜尋摘要曾說曲目沒有〈Love Will Tear Us Apart〉，是錯的，Topic 官方與維基都有。『Dan Penn 的靈魂樂標準曲』是 Dan Penn／Chips Moman 合寫。AllMusic 發行日 10/18 與官方 9/19 不同，採官方。曲目、曲長不寫。"
+ },
+ {
+  "key": "jungle|jungle",
+  "artist": "Jungle",
+  "album": "Jungle",
+  "facts": [
+   {
+    "text": "Jungle 是倫敦的 Josh Lloyd-Watson 與 Tom McFarland 組成的團（兩人自九歲便是朋友，曾在 shoegaze 團 Born Blonde），2013 年初成軍；同名首張專輯 2014 年 7 月 14 日由 XL Recordings 發行，後來擴編成七人現場樂團。",
+    "src": "https://en.wikipedia.org/wiki/Jungle_(band)",
+    "block": "what"
+   },
+   {
+    "text": "英國專輯榜第 7、獨立專輯榜冠軍，美國 Billboard 200 第 84；英國金唱片（10 萬張）；入圍 2014 Mercury Prize。Metacritic 72 分（21 篇）；NME 的 Mark Beaumont 稱它「the pop-art album of summer」，批評則說太光滑、可預期、整張聽下來易疲。",
+    "src": "https://en.wikipedia.org/wiki/Jungle_(Jungle_album)",
+    "block": "what"
+   },
+   {
+    "text": "概念：Lloyd-Watson 說專輯受《Grand Theft Auto》影響，「每首歌都是一部有地點的電影」——例如〈The Heat〉設定在海灘、代表快樂。他們也談 Gorillaz 與 David Bowie 的虛構人格如何替音樂造出一個世界。",
+    "src": "https://www.irishtimes.com/culture/jungle-talk-influences-from-bowie-to-grand-theft-auto-and-beyond-1.1890215",
+    "block": "story"
+   },
+   {
+    "text": "製作方式：不拿參考曲進錄音室，因為模仿會做出僵硬的衍生品；〈Busy Earnin'〉先用粗糙的自製方式錄，再把錄音剪切、重新取樣，有取樣的質感卻不用真取樣、也不必清版權；這首歌經歷約 18 個版本，最後的律動來自一段八分鐘剪輯的最後 45 秒。",
+    "src": "https://www.irishtimes.com/culture/jungle-talk-influences-from-bowie-to-grand-theft-auto-and-beyond-1.1890215",
+    "block": "story"
+   },
+   {
+    "text": "早期刻意匿名，以「J」與「T」現身，把重點放在封面與影像上；Lloyd-Watson 說他不想在自己專輯封面上看到自己的臉。",
+    "src": "https://www.irishtimes.com/culture/jungle-talk-influences-from-bowie-to-grand-theft-auto-and-beyond-1.1890215",
+    "block": "story"
+   },
+   {
+    "text": "聲音：混合 nu-disco、disco、funk 與靈魂，有處理過的假聲人聲、Leslie 喇叭與調變效果，並混入警笛、門板嘎吱等現場收來的聲響；從 J Dilla、Madvillain 等偏左翼的嘻哈製作人借來混濁的 lo-fi 質地。",
+    "src": "https://en.wikipedia.org/wiki/Jungle_(Jungle_album)",
+    "block": "sound"
+   },
+   {
+    "text": "Irish Times 形容整張溫暖、有律動、很夏天，是「blasting through open windows on sunny days」的音樂；兩人以製作人身分工作，用 Roland RE-501 Chorus Echo 做類比失真（搜尋摘要轉述）。",
+    "src": "https://www.irishtimes.com/culture/jungle-talk-influences-from-bowie-to-grand-theft-auto-and-beyond-1.1890215",
+    "block": "sound"
+   },
+   {
+    "text": "單曲：〈Platoon〉與〈The Heat〉（2013 年 12 月）、〈Busy Earnin'〉（2014 年 4 月）、〈Time〉（9 月）。",
+    "src": "https://en.wikipedia.org/wiki/Jungle_(Jungle_album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介整篇講影像宣傳（Oliver Hadlee Pearch 導演、High Rollaz 溜冰），屬 8 類，不當主體；『舞者比主創更常露臉』、『215 英鎊』類細節本組未找到出處，不沿用。『登英國榜第 7、獨立榜冠軍、Mercury 短名單』屬實。『同年 9 月入選 Mercury 短名單』屬實（維基：九月）。搜尋摘要說『hotel room 做鼓』『RE-501』只見摘要，未查證，寫作勿用或標存疑。Drowned in Sound 與 NME 評論原文未讀（DiS 轉址、未再抓）。"
  }
 ]
