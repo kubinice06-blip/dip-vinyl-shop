@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{5,6}.json,kv-before-rw-11{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{5,6}*`、onboarding manifest 36 處。
 - **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-125、rw-126 上線（60 張，r63）
+
+- **rw-125**（Kikagaku Moyo、Kim Jung Mi、King Missile、King Tubby、Kings of Leon、Kondrashin、KIRINJI、Kirk Franklin、Flagstad、Renft、Tennstedt、KMD、KMFDM 2、Knxwledge、KOHH 2、松風鉱一、Koko Taylor 2、Kokoroko、Kool & the Gang 4、Kool G Rap 3、Korn、Kraftklub）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 12 張 15 處（補《》、刪榜位銷量、軌序）；主線補查 UNTITLED、Nihil、Klouds、Babi Yar 版本鎖定。
+- **rw-126**（Krakatau、Kreator、Kris Kross、Kronos 2、KRS-One、Kruder & Dorfmeister、Komeda 2、KT Tunstall、KTL、Elling、Masur、Kurt Vile、Kyary、Kylesa、Kylie、L'Acephale、L7、La Düsseldorf、La Paquera、La Rumeur、Labelle、Lacksley Castell、Déczi、Lady Gaga 2、Lady Pank、Ladysmith、Laibach）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 2 張 6 處；主線補查 Extreme Aggression、KRS-One、Masur 版本。
+- 無留置。**待店主處理**：Kim Jung Mi《Now》seed 年份 1968，實為 1973（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-12{5,6}.json,kv-before-rw-12{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-12{5,6}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0（殘留誤判已記 rulings）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 73 次（研究 64、主線 9）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-113、rw-114 上線（60 張，r57）
 
 - **rw-113**（Herbert Henck 2、Herbie Nichols、Hexvessel、Hieroglyphics、High Contrast、Higher Brothers、Highwoods、Hindi Zahra、Hiromi、Hong Kong Express、Hoody、Hootie、Horace Andy、Tapscott、Salgán、Hotdog、Howie B、Howlin' Wolf 2、Hozier、Hudson Mohawke、Masekela 2、Alfvén、Hujan、Hum 2、Humble Pie、Humpback Oak）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 23 張（補《》後壓字數、Howie B 鉤子改去曲序、刪無出處的 Rounder／美式流行手感／英倫入侵動機／晚期浪漫派）。
