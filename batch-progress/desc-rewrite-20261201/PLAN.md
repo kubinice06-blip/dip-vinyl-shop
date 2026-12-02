@@ -169,8 +169,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | | |
 | rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | | |
 | rw-124 | 經典度≥4（Kemistry & Storm … Kiasmos） | 30 | | |
-| rw-125 | 經典度≥4（Kikagaku Moyo … Kraftklub） | 30 | | |
-| rw-126 | 經典度≥4（Krakatau … Laibach） | 30 | | |
+| rw-125 | 經典度≥4（Kikagaku Moyo … Kraftklub） | 30 | r63 | ✅ 上線 30（前台 30；無留置；主線補查 UNTITLED、Nihil、Klouds、Babi Yar；Renft 無聲音段、Klouds 無故事段，Kim Jung Mi、Flagstad、Emergency、Dirt、Wanted 聲音薄寫；Kondrashin 鎖 1980 Philips 慕尼黑版；**待店主處理：Kim Jung Mi《Now》seed 年份 1968 實為 1973**；CURATED 0） |
+| rw-126 | 經典度≥4（Krakatau … Laibach） | 30 | r63 | ✅ 上線 30（前台 30；無留置；主線補查 Extreme Aggression、KRS-One、Masur；Masur 無聲音段，Krakatau、Ballet Etudes、Déczi、La Paquera、La Rumeur、Labelle、Shaka Zulu 聲音薄寫；Elling 葛萊美為入圍；CURATED 0） |
 | rw-127 | 經典度≥4（Laika … Lee Morgan） | 30 | | |
 | rw-128 | 經典度≥4（Lee Morgan … Lilys） | 30 | | |
 | rw-129 | 經典度≥4（Lindisfarne … Loreena McKennitt） | 30 | | |

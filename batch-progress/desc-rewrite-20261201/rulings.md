@@ -2592,3 +2592,24 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-125.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（首送輸出被截，重送見 Success）；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 11 處。
+
+## rw-126（30 張，經典度≥4：Krakatau、Kreator、Kris Kross、Kronos Quartet 2、KRS-One、Kruder & Dorfmeister、Komeda 2、KT Tunstall、KTL、Kurt Elling、Masur、Kurt Vile、Kyary Pamyu Pamyu、Kylesa、Kylie Minogue、L'Acephale、L7、La Düsseldorf、La Paquera、La Rumeur、Labelle、Lacksley Castell、Laco Déczi、Lady Gaga 2、Lady Pank、Ladysmith Black Mambazo、Laibach）— r63
+
+- 研究：3 支 Sonnet，WebSearch 11＋13＋6＝30 次；none 0。AllMusic、Juno、Invisible Oranges、Sputnik、Discogs、radio.cz、jazzmusicarchives 403；Discogs API 401。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Kreator《Extreme Aggression》（英文維基：德國帶子作廢、移師好萊塢、Blackfire 代彈、Billboard／AllMusic 聲音評語；Sputnik：Burns 製作清晰但乾冷）→ story、sound ok；KRS-One 同名（英文維基、Albumism、The Source：製作人分工、紐約骨幹）；Masur（classicalmusicguide、MusicWeb：兩套 Gewandhaus 錄音，1970 年代 Eterna 第一套、1980 年代末 Teldec 重錄）→ 卡年 1972 鎖第一套。**薄寫上線**：Masur 無聲音段、Krakatau、Ballet Etudes、Laco Déczi、La Paquera、La Rumeur、Labelle、Shaka Zulu 聲音薄，DJ-Kicks 無故事段。
+- 事實裁定：Krakatau 依印尼文維基寫成往流行走，不寫融合爵士名作；Ballet Etudes 錄音地點哥本哈根／華沙兩說不寫；《Knife in the Water》不寫再發行版本與奧斯卡；Masur 不寫確切錄音年與 1989 年聲明；KT Tunstall 不寫臨時遞補、鈴鼓、首批張數；Kurt Elling 研究稿「獲葛萊美」與「連續第四次入圍」矛盾，Elling 首座葛萊美在 2010 年，寫入圍；Lacksley Castell 製作人是 Robert "Flacko" Palmer（非 Hugh James）；Ladysmith 不寫《Graceland》爭議、Laibach 不寫禁名年數、Labelle 不寫國家錄音登記表（實為葛萊美名人堂）、La Rumeur 不寫最高法院；The Fame Monster 葛萊美未查證不寫。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 張 6 處，改動檔 `review-rw-126.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kurt Elling《Live in Chicago》 | 「Green Mill連錄」補空格 | 格式；葛萊美寫入圍經核對 |
+| Komeda《Knife in the Water》 | 刪「音樂與劇情緊密綁定」；「兩人的合作延續到《Rosemary's Baby》」→「Komeda 後來也為 Polanski 寫了《Rosemary's Baby》的配樂」；「《水中刀》（Nóż w wodzie，1962）」→「1962 年的《水中刀》」 | 「兩人」指代不明（前句是 Rosengren 與 Komeda）；壓回 240 |
+
+其餘逐張四問無改，研究稿逐條對過：沒有主唱的融合樂團往流行走、德國帶子作廢移師好萊塢、十九歲製作人與十三歲饒舌手、1973 年廣播聽見 Crumb、mbira 與 kora 為主角與 2024 國家錄音登記處、「第一個循環的完成」、放慢的 drum and bass、華沙冷淡的組曲打開歐洲、Polanski 首部長片、循環踏板上電視、為舞台劇湊組、一首詩請上三位薩克斯手、Mendelssohn 執掌過的樂團、「我們的《Tusk》」、要沒聽過的樂器、兩套鼓組與後半迷霧、沒有抒情慢歌、Bataille 秘密團體、比首作工整比前作更重、Neu! 之後的 motorik、bulería 女王、小冊引來內政部提告與 2004 年無罪、巡演後南下找 Toussaint、20 歲首張、西岸風當道吹 hard bop、Carl Bean 的靈感、巡演恐懼化成怪物、故意拼成 Pank、《Graceland》之後由 Paul Simon 製作、〈Live Is Life〉改成軍樂。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-126.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+- 本工作階段（r63）WebSearch 合計 73 次（研究層 rw-125 34、rw-126 30，主線 9）。
