@@ -89,8 +89,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-042 | 經典度≥4（Jerry Lee Lewis … John Coltrane） | 30 | | |
 | rw-043 | 經典度≥4（John Coltrane … Jule Styne） | 30 | | |
 | rw-044 | 經典度≥4（Julius Eastman … Keith Jarrett, Gary Peacock, Jack DeJohnette） | 30 | | |
-| rw-045 | 經典度≥4（Keith Jarrett, Gary Peacock, Jack DeJohnette … Laurie Anderson） | 30 | | |
-| rw-046 | 經典度≥4（LCD Soundsystem … Ludovic Morlot） | 30 | | |
+| rw-045 | 經典度≥4（Keith Jarrett, Gary Peacock, Jack DeJohnette … Laurie Anderson） | 30 | r23 | 進行中 |
+| rw-046 | 經典度≥4（LCD Soundsystem … Ludovic Morlot） | 30 | r23 | 進行中 |
 | rw-047 | 經典度≥4（Ludwig van Beethoven … Maná） | 30 | | |
 | rw-048 | 經典度≥4（Marc-André Hamelin … Maurizio Pollini） | 30 | | |
 | rw-049 | 經典度≥4（Maurizio Pollini … Michael Jackson） | 30 | | |
