@@ -2174,3 +2174,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-109.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
+
+## rw-110（30 張，經典度≥4：Gregory Isaacs、Gregory Porter、Sokolov、Griselda、Grizzly Bear 2、Groove Armada、Group Home、Grover Washington Jr. 2、Grupo Niche、Guadalcanal Diary、Guarneri Quartet、Gucci Mane 2、Cantelli、Novaes、Guns N' Roses 2、GusGus、Gustaf Hildebrand、Gustav Brom、Leonhardt、Gwen Stefani、Gwyneth Herbert、Szabados & MAKUZ、Souzay、Wand、Günther Fischer-Quintett、Gạt Tàn Đầy）— r55
+
+- 研究：3 支 Sonnet，WebSearch 14＋10＋13＝37 次；none 0。Gramophone、Discogs 網頁、jazzmusicarchives、BBC 403。
+- **主線補查**（extended WebSearch 3 次＋商品頁，facts 標【主線補查】）：《Winelight》（維基、Songfacts：〈Just the Two of Us〉原是器樂構想，Withers 修詞、錄音時才第一次見到 Washington）→ story ok；Novaes 夜曲（Baltimore Sun 1994 Vox 重發評、維基、論壇談 Vox 單聲道錄音）→ sound ok；Souzay Fauré（Discogs 1974 La Voix de Son Maître 四張 LP、Hyperion 專文 Nectoux 年代排序、CDandLP 評錄音平衡偏 Ameling）→ story ok。**薄寫上線**：Grupo Niche、Guadalcanal Diary、Guarneri 聲音（只寫樂團整體風格）、Novaes what／story、Herbert、Szabados、Wand 聲音、Trap House、Brom、GusGus 故事。
+- 事實裁定：Isaacs《The Lonely Lover》伴奏人員各源矛盾不斷言；Porter 不寫 Don Was 建議；Shields 不寫巡演後立刻搬 Marfa；Yellow House 不寫錄音年；Mister Magic 不寫首作與 Kudu 沿革；Winelight 葛萊美寫最佳爵士融合演出，入圍年度歌曲屬〈Just the Two of Us〉不寫成標題曲；WWCD 不寫「整張無取樣」；Sokolov 不寫一年 60 場、柴可夫斯基大賽；Grupo Niche 不寫張序（英西維基 12／10 衝突）；GNR 不寫出貨量、白金、Price／Sex Pistols、Stradlin 離團；Gucci 兩張不寫案件；Cantelli 不寫集中營與神父；Novaes 不寫「Debussy 選中她」、不寫 1957（卡單年無法證實）；Szabados 不寫「受 1956 年啟發」（只英文維基）；Fischer 不寫《Eolomea》；Gạt Tàn Đầy 用同名曲英文原稿改越文（Dương Thụ 建議）當鉤子，不寫搖滾大會日期；Souzay 寫「少數二重唱之一」；Wand 是 1979/6/24 Ottobeuren 現場、2005 Profil 發行，不寫「母帶擱在檔案櫃」；Leonhardt 不寫管風琴出處與錄音地。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 張 5 處，改動檔 `review-rw-110.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Sokolov《The Salzburg Recital》 | 刪「第 2 號陰暗，第 3 號左手顆粒分明」→「詮釋與他 1990 年的現場版一致得驚人」 | 與 Distler 原評（A 小調左手不協和被磨圓）對不上；改用 Gramophone 條 |
+| Grizzly Bear《Yellow House》 | 鉤子「錄下基本軌」→「錄音」 | QA 鉤子雜項 |
+| Günther Fischer-Quintett | 鉤子「曲名卻叫單調」→「歌名的意思卻是單調」；刪正文重複的「拍號常變」 | QA 鉤子雜項；壓回 240 內 |
+
+其餘逐張四問無改，研究稿逐條對過：同一副冷靜嗓子、自認爵士歌手、二十年沒出唱片、沒有副歌的販毒故事、Marfa 錄音作廢、鱈魚角深夜、像取樣其實是演奏、DJ Premier 包辦、靈魂爵士雙榜冠軍、器樂構想請 Withers、寫給妻子的〈Busca por dentro〉、宗教狂熱與人體自燃、Razumovsky 委託、從 Usher 到 Nicki Minaj、確立形象的首作、Toscanini 的繼承人、歌唱音色的女士、〈Coma〉的電擊器、較嚴肅較政治的一半、4AD 的冷調 funk、金屬刮擦與孩子哭聲、Brom 沒寫任何一首、帶回 Froberger、寫作瓶頸寫成主打、自費三天錄完、芭蕾委託擴編三十人、兩位歌手分唱、第二次錄第九、〈Monotonie〉的拍號、英文原稿改越文。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-110.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success。**首送時 QA 剩一張 241 字（Fischer）因指令串接未擋下就送出**，修到 236 後重產 bulk 重送 Success；回讀 **30/30 一致**、`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+- 本工作階段（r55）WebSearch 合計 78 次（研究層 rw-109 31、rw-110 37，主線 10）。

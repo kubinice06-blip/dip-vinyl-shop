@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-109、rw-110 上線（60 張，r55）
+
+- **rw-109**（GLAY、Glenn Lewis、Gloria Estefan、Gloria Scott、God Bless 2、Gojira、Gold Panda、Gong 2、Goo Goo Dolls、Bregović、Lightfoot、Gorguts、Gracie Abrams、Graciela Susana、Grand Funk Railroad、Grand Puba、Grannie、Grant Green、Bacewicz、Greasy Cafe、Green Day、Green on Red、Green Velvet、GREENMACHiNE 2、Piatigorsky／Heifetz、Gregory Isaacs 2）：上線 30；主線補查 6 張；《Soon Forward》鉤子「Sly & Robbie 合作從這張開始」與同批《Cool Ruler》矛盾，改用 Taxi 首支熱門；Greasy Cafe 是泰國唱作人（協調端派工特注誤寫台灣，已更正）。
+- **rw-110**（Gregory Isaacs、Gregory Porter、Sokolov、Griselda、Grizzly Bear 2、Groove Armada、Group Home、Grover Washington Jr. 2、Grupo Niche、Guadalcanal Diary、Guarneri、Gucci Mane 2、Cantelli、Novaes、Guns N' Roses 2、GusGus、Hildebrand、Brom、Leonhardt、Gwen Stefani、Gwyneth Herbert、Szabados、Souzay、Wand、Günther Fischer、Gạt Tàn Đầy）：上線 30；主線補查 Winelight、Novaes、Souzay；首送 KV 時一張 241 字溜過（`rw.mjs qa` exit 0 不擋串接），修後重送。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{09,10}.json,kv-before-rw-1{09,10}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{09,10}*`、onboarding manifest 25 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60（CURATED 0）。WebSearch 78 次（研究 68、主線 10）。
+
 ### 2026-12-02｜dip-vinyl-shop｜game-lab v6：店主 11-28 試玩回饋九條分四段做完上線（背景音樂、切磋改路人、挖寶攤、聲望不補滿＋耐聽第一場、王牌＝輔助牌＋debuff＋養成＋開局 5 張、手牌排法、熟客冷知識、新發燒配件 11 件）
 
 - **背景**：店主 11-28 試玩回饋九條（scratchpad `v6/PLAN.md`）＋11-30、12-01 追加（手牌排法、王牌獨立一格、老闆提示一直跳、「輔助牌讓對手牌組少一兩張…朝 debuff 想」）。分四段在預覽分支 `claude/v6-play`（claude-v6-play.dip-vinyl-shop.pages.dev）讓店主逐段試玩，12-02 店主「繼續做完」＝第 3 段點頭、第 4 段做完直接拼裝上線。各段報告 scratchpad `v6/s1～s4/FINAL.md`、裁定 `v6/PLAN.md`。
