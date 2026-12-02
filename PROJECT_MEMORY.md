@@ -7,6 +7,13 @@
 - 卡單年份疑誤（未改 seed，正文照實）：Éthiopiques 1 為 1998（卡 1997）、Éthiopiques 10 為 2002（卡 2001）。無留置、無待店主處理。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-06{5,6}.json,kv-before-rw-06{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-06{5,6}*`、onboarding manifest 同步 40 處。
 - **驗證**：`kv-token-check` exit 0；QA 0（rw-065 剩 2 筆誤判：「暫用音軌」「版本」）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 72 次。
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-059、rw-060 上線（60 張，r30）
+
+- **rw-059**（Talking Heads 5、Richter 5、Suprême NTM 4、Taylor Swift 3、Swans 2、SZA 2、Talk Talk 2、The Band 2、Supertramp、Yokota、Takács、Tenório Jr、The Bats）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；主線補查 Speaking in Tongues、folklore、Embalo；Richter 舊稿多處錯（Schumann Fantasie 非布拉格之春、D.960 非同場 D.899），Appassionata 不釘錄音；數張古典聲音薄寫。
+- **rw-060**（The Beatles 9、The Byrds 4、The Fall 4、The Black Dog 3、The Clash 3、Go-Betweens 2、Chameleons、Congos、Flying Burrito Brothers、Germs、Get Up Kids）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 6 處（刪錄音機軌數、壓片數）；A Hard Day's Night 聲音薄寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{59,60}.json,kv-before-rw-0{59,60}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{59,60}*`、onboarding manifest 同步 7 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 40 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-071、rw-072 上線（60 張，r36）
 
 - **rw-071**（Ayler 3、Alice in Chains 3、ABQ 2、Aldous Harding 2、Brendel 2、de Larrocha 2、Alicia Keys 2、Qasimov 2、Hovhaness、Stivell、Showdown!、Mangelsdorff、Ciccolini、Sanz、Gibson、Zemlinsky、Deller、Ali Akbar Khan、Alice Clark、Alkaline Trio）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 14 處（5 張補《》並壓字數、Love's Deep Ocean 葡萄葉比喻是樂評說的不是本人、Goyescas「常被認為勝過 Decca」改）；Deller《Dido》、Brendel Diabelli 聲音薄寫。無留置。

@@ -1378,6 +1378,51 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-066.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 60 秒後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
 - 本工作階段（r33）WebSearch 合計 72 次（研究層 rw-065 26、rw-066 37，主線 9）。
+## rw-059（30 張，經典度≥4：Supertramp、Suprême NTM 4、Susumu Yokota、Sviatoslav Richter 5、Swans 2、SZA 2、Takács Quartet、Talk Talk 2、Talking Heads 5、Taylor Swift 3、Tenório Jr、The Band 2、The Bats）— r30（claude/desc-rewrite-r30）
+
+- 研究：3 支 Sonnet，WebSearch 12＋8＋3＝23 次；none 0。thin：NTM《1993》sound、Sakura story、Appassionata what／story、Prokofiev 7 sound、Schumann Fantasie sound、Takács story、It's My Life story、77 story、Speaking in Tongues story、Stop Making Sense sound、folklore sound、Embalo story、Daddy's Highway story。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：《Speaking in Tongues》補錄音地點分工與作曲署名 → story ok；《folklore》補原聲吉他／鋼琴／弦樂與 Dessner 參與 11 首 → sound ok；《Embalo》補 RGE 邀約、自選樂手與編曲、班底（Raul de Souza、Paulo Moura、Milton Banana）→ story ok。其餘 thin 卡薄寫上線（Appassionata 不釘錄音、Prokofiev 7／Schumann／Takács 聲音段以作品結構＋具名評語撐、NTM《1993》聲音薄寫、Stop Making Sense 聲音薄寫）。
+- 事實裁定：Appassionata 卡無法釘定是 1959 布拉格、1960 RCA 或卡內基哪一份 → 不寫錄音地點日期；D.960 不寫同場 D.899、魯道夫音樂廳、《Richter in Prague》、舒曼促成出版；Prokofiev 7 不寫「整場壓軸」與史達林獎；Schumann Fantasie 改寫為 1959 年 11 月布拉格 Rudolfinum 獨奏會（舊稿「布拉格之春」錯），2008 年首度發行；Takács 寫 1996 年德國錄、1998 Gramophone Award 室內樂類（舊稿「1998 錄」不準），不寫團員異動；Sakura 不寫 Glass／Eno 稱讚；Supertramp 不寫 42 首 demo、三間錄音室；NTM 不寫銷量與官司；Fearless 不寫〈Love Story〉20 分鐘、最年輕得主、銷量；Red 不寫首週銷量；Embalo 失蹤只一句、不寫 2025 指紋與發現地；Big Pink 不寫錄於地下室；Daddy's Highway 不寫〈Block of Wood〉舊作。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 處，改動檔 `review-rw-059.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Suprême NTM《Paris sous les bombes》 | 刪「這也是他們第一張金唱片。」 | 銷量認證不佔篇幅 |
+| Talking Heads《Fear of Music》 | 「基礎軌就在鼓手家錄成」→「樂團就在鼓手家把演奏錄下」 | QA「軌」字樣 |
+| The Bats《Daddy's Highway》 | 「8 軌設備」→「錄音設備」 | 錄音機軌數屬雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：Dreamer 照 demo 演奏、宣傳標語上不了電台、bombes 是噴漆罐、電話交換歌詞、錄音師不懂嘻哈、放慢到心跳、照譜彈、四天首演、慢到有名、讓魔鬼去彈、被迫分離、花三十年、巡演中拉長、控制、SOS 暱稱、拱形結構、五十位樂手留十八、合成器往後推、錄音車停樓下、鼓點比 James Brown、CBGB 到人人愛戴、先唱無意義音節、台上一人一台卡帶機、唯一分手專輯、虛構角色、無畏的定義、21 歲唯一領銜作、Clapton 離開 Cream、Woodstock 鎮議會否決、格拉斯哥朋友借設備。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-059.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 3 處。
+
+## rw-060（30 張，經典度≥4：The Beatles 9、The Black Dog 3、The Byrds 4、The Chameleons、The Clash 3、The Congos、The Fall 4、The Flying Burrito Brothers、The Germs、The Get Up Kids、The Go-Betweens 2）— r30（claude/desc-rewrite-r30）
+
+- 研究：3 支 Sonnet，WebSearch 1＋5＋8＝14 次；none 0。thin 只有《A Hard Day's Night》sound（十二弦 Rickenbacker、開場和弦、口琴鋼琴點綴已足以成段，不另補查）。Beatles Bible、AllMusic、Pitchfork 403，Beatles 九張以英文維基為主。
+- 事實裁定：《Magical Mystery Tour》卡是 1967 年美國 Capitol 擴成的 LP，英國原版六首雙 EP——這是作品身分核心，准寫一句；Please Please Me 不寫「晚上十點棚快關門」；Help! 不寫「fat Elvis」「錄太快太樂觀」；Rubber Soul 西塔琴只寫「帶進 Beatles 的錄音」；白色專輯不寫鼓組鮮花與「刪成 14 首」，只寫 Martin 主張精簡成單碟；《Bytes》不寫登榜、化名與成員對應；《Spanners》不寫第幾張；Sweetheart 寫 Parsons 主唱「部分因合約問題改由他人重唱」，不寫 Opry 倒采、南非巡演；Notorious 不寫〈Triad〉與封面馬；Chameleons 不用 Quietus 專訪的 Space Echo／dub 貝斯（非特指本作）；Combat Rock 製作人 Glyn Johns（Louder 誤植 Jones），不寫失蹤傳聞與開除鼓手；Congos 不寫 Island 拒發、Blood and Fire 重混；Hex 冰島錄音 1981 年 8 月；The Fall 不寫榜位週數發行日與 Brix 婚姻；Burrito 不寫西裝圖案；Germs 不寫死因；Get Up Kids 不寫銷量；16 Lovers Lane 不寫 10 分鐘寫成、榜位、巡演月數；Before Hollywood 不寫獨立榜名次。Witch Trials 鉤子「盤名掛 Live 其實一天錄完」視為錄音故事，保留。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 處，改動檔 `review-rw-060.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| The Beatles《Please Please Me》 | 刪兩軌機、立體聲左右分家，改寫 Lennon 口琴、四人輪流主唱 | 錄音機軌數與版本差異屬雜項 |
+| The Beatles《Sgt. Pepper's》 | 「只有四軌機…縮混併軌」→「錄音設備有限…反覆縮混」 | 軌數屬雜項 |
+| The Congos《Heart of the Congos》 | 刪「因他與 Island 有糾紛，首版據稱只壓了幾百張」 | 壓片數屬雜項、「據稱」無定論 |
+| The Congos《Heart of the Congos》 | 「在四軌機上反覆疊錄」→「反覆疊錄」 | 軌數屬雜項 |
+| The Clash《Sandinista!》 | 「1981 年 樂評票選」→「1981 年 Village Voice 樂評票選」 | 多餘空格；榜單補名稱 |
+| The Clash《Sandinista!》 | 刪「全部歌曲首度署名給整個樂團」 | 壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：一天錄大半張、plastic soul、虛構軍樂隊、Rishikesh 寫約 40 首、十二弦影響 Byrds、country and western 專輯、〈Yesterday〉弦樂四重奏、雙 EP 與 LP、臥病寫出第一首歌、複節奏像矽晶片森巴、北英格蘭口音機場廣播、303 接世界音樂採樣、bluegrass 到 Moog 的構想、錄半年走一半團員、傳道書經 Seeger 譜曲、Masekela 首度銅管、雙吉他互補、〈Garageland〉回嘴、雙專輯剪成一張、放棄版稅、牛叫聲來自紙筒、兩套鼓對擺、Country 'n' Northern、一天錄完、耳朵流血、cosmic American music、第一次被聽清楚、鍵盤帶來合成器流行感、搬回雪梨、秋天海濱小鎮。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-060.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒時回讀 0/30（傳播未完），再等 50 秒回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 4 處。
+- 本工作階段（r30）WebSearch 合計 40 次（研究層 rw-059 23、rw-060 14，主線 3）。
+
 ## rw-071（30 張，經典度≥4：Hovhaness、Stivell、Alban Berg Quartett 2、Ayler 3、Showdown!、Mangelsdorff、Ciccolini、Aldous Harding 2、Sanz、Gibson、Zemlinsky、Brendel 2、Deller、Ali Akbar Khan、Alice Clark、Alice in Chains 3、de Larrocha 2、Alicia Keys 2、Qasimov 2、Alkaline Trio）— r36（claude/desc-rewrite-r36）
 
 - 研究：3 支 Sonnet，WebSearch 10＋15＋7＝32 次；none 0。AllMusic、Gramophone、Discogs 多半 403。
