@@ -7,6 +7,53 @@
 - 無留置。**待店主處理**：Hank Williams《Hank Williams Sings》seed 年份 1952，維基為 1951 年 11 月 MGM 發行（未改 seed）。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{1,2}.json,kv-before-rw-11{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{1,2}*`、onboarding manifest 32 處。
 - **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（rw-112 首讀 0/30 傳播延遲、20 秒後一致）、front-check 前台 60/60（CURATED 0）。WebSearch 61 次（研究 57、主線 4）。
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-113、rw-114 上線（60 張，r57）
+
+- **rw-113**（Herbert Henck 2、Herbie Nichols、Hexvessel、Hieroglyphics、High Contrast、Higher Brothers、Highwoods、Hindi Zahra、Hiromi、Hong Kong Express、Hoody、Hootie、Horace Andy、Tapscott、Salgán、Hotdog、Howie B、Howlin' Wolf 2、Hozier、Hudson Mohawke、Masekela 2、Alfvén、Hujan、Hum 2、Humble Pie、Humpback Oak）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 23 張（補《》後壓字數、Howie B 鉤子改去曲序、刪無出處的 Rounder／美式流行手感／英倫入侵動機／晚期浪漫派）。
+- **rw-114**（Hunters & Collectors、Hurd 2、Hux Flux、Héctor Lavoe 2、Hüsker Dü 3、Hạc San、Ian & Sylvia、Xenakis、Ferrer 2、Ice-T、Ida Cox、Haendel、Ideal、IDLES 2、Idris Muhammad、Friedman、Markevitch、Ijahman、Ike & Tina 2、Ike Quebec、Illa J、Wilkins 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 2 張（Ideal 觀眾數、Markevitch 刪推定發行年）。寫作派工詞加「第二句《盤名》」後 QA 一次 0。
+- 無留置、無待店主處理（Friedman 卡年 1936 無出處、實為 1923–31 錄音，記在 rulings，未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{3,4}.json,kv-before-rw-11{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0（HKE「盤號」為 Dream Catalogue 誤判）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 81 次（研究 70、主線 11）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-119、rw-120 上線（60 張，r60）
+
+- **rw-119**（Sample／Brown／Manne、Joe Val、Joel Ross 2、Jogja Hip Hop Foundation、Gateway、John Carpenter 2、Carter & Bradford、John Denver 2、Digweed、Gardiner 6、John Fahey 2、John Hammond、Hartford、John Holt、John Jenkins、John Lee Hooker、Mayall、Mayer、McLaughlin、Mellencamp、Talbot）：30 張上線；主線審稿改 10 張 22 處（曲數、軌序、補《盤名》、字數）。
+- **rw-120**（John Patton、Stevens & Parker、Villemonte、Jurassic Park、John Williams 吉他、Zorn、Johnnie Taylor 2、Clegg、Dyani、Griffin、Hallyday 2、Johnny Hammond 2、Hodges、Mathis、Osbourne 2、Răducanu 2、Johnny Winter、Jolie Holland、Cowherd、Lucien、Jonathan Wilson、Greenwood、Savall 2、Bolet）：30 張上線；審稿改 1 張（Villemonte 鉤子由重發改為地位）。
+- 無留置；薄寫：Jogja 聲音、Villemonte 故事、Răducanu 2／Osbourne 2 聲音、Hodges 故事、Bolet（卡上盤名不對應單冊，不指明冊別）。CURATED 0。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{19,20}.json,kv-before-rw-1{19,20}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{19,20}*`、onboarding manifest 40 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 76 次（研究 66、主線 10）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-121、rw-122 上線（60 張，r61）
+
+- **rw-121**（Jorja Smith、Hofmann、Josef K、Krips、Lhévinne、Suk & Katchen、Jarman、Szigeti、Josey Wales、Joshua Bell、Redman、José James、José José、Nunes Garcia、Journey 2、Joy Division、Joyce、Jr. Walker、Juice WRLD、Juilliard SQ、Juj、Juju、Julia Jacklin、Julian Cope、Julien Baker、June of 44、June Tabor 2、Jungle）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 9 張 11 處（鉤子去廠牌／無出處因果、補《》、壓字數）；主線補查 Suk & Katchen、Secretos、Feminina、Juj。
+- **rw-122**（Junior Byles、Junior Delgado、Junoon、Jurassic 5、Bieber、Hurwitz、Timberlake、Jutta Hipp、Jóhannsson 3、K-Ci & JoJo、K. Leimer、Ka 2、Kaiser Chiefs、Kalacakra、Kalpataru Tree、Kalyanji-Anandji 2、Kamaal Williams、Kamasi、Kanda Bongo Man、Kandace Springs 2、Kano 2、Kansas 2、Karen Dalton）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張 9 處；主線補查 Kalpataru Tree、Kamasi。
+- 無留置。José José《Secretos》seed 年份 1984，實為 1983 年發行（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-12{1,2}.json,kv-before-rw-12{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-12{1,2}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0（作品卡無《》1 筆照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 79 次（研究 74、主線 5）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-127、rw-128 上線（60 張，r64）
+
+- **rw-127**（Laika、Lakecia Benjamin 2、Lakeside、Lalah Hathaway、Lali Puna 2、Lamb、LH&R、LANDROID、Coryell、Larry Graham、Harlow《Hommy》、Levan、Norman、Laserdance、Laufey、Lauge、Marling、Garnier、Melchior、LaVern Baker、Lawrence English、Amar Akbar Anthony、Berman、Leadbelly、Leb i Sol、Lee Fields、Lee Morgan 2）：上線 30；主線補查 Lauge（廠牌頁證實 18 段現場錄音／8 聲道）、Lakeside（UK Vibe）；審稿改 7 張。
+- **rw-128**（Lee Morgan 4、Ritenour、Leftfield、Lefthanded、Frizzell、Lemon Jelly、Lena Horne、Lenine、Tristano、Leon Bridges、Leon Ware、Bernstein 2、Cohen、Kogan、Stokowski、Hutson、Lester Young、Lewis Taylor、Lightnin' Hopkins 2、Lil Durk 2、Lil Nas X、Lil Uzi Vert、Boulanger、Lilys）：上線 30；主線補查 Lenine、Lilys、Lefthanded、Frizzell；審稿改 5 張。
+- 無留置、CURATED 0、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-12{7,8}.json,kv-before-rw-12{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-12{7,8}*`、onboarding manifest（32 處同步）。
+- **驗證**：`kv-token-check` exit 0；QA 0（古典作品卡無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（rw-128 首送未生效、重送後一致）、front-check 前台 60/60。WebSearch 85 次（研究 77、主線 8）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-123、rw-124 上線（60 張，r62）
+
+- **rw-123**（Karen Dalton、Karimata、Leister & Amadeus、Richter 3、KAROL G、KaS Product、Kasabian、Kassa Overall、Katatonia 2、Kate Bush 2、Kate Rusby、Katy Perry、Kavinsky、Kay Hoffman、Kebnekajse、Keenan Nasution、Kehlani、灰野敬二、Keith Hudson、Keith Washington、KeiyaA、Keke Wyatt、Kelly Clarkson、Kelly Price 2、Kem）30 張上線；審稿改 5 張。
+- **rw-124**（Kemistry & Storm、Ken Ishii、Kendrick Scott、Kenneth Gilbert、Kenny Barron、Burrell & Coltrane、Kenny Dorham 6、Kenny Knight、Lattimore、Kenny Rogers 2、Nagano、Kerri Chandler、Keyon Harrold、Keyshia Cole 2、Khaled、Khalid、Khan Jamal、Khotin 2、Khruangbin、Khundi Panda、Khánh Ly、Kiasmos）30 張上線；審稿改 3 張。
+- 無留置；CURATED 0。Kelly Clarkson《Breakaway》卡單年 2003，實為 2004 年 11 月發行（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-12{3,4}.json,kv-before-rw-12{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-12{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 84 次（研究 78、主線 6）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-117、rw-118 上線（60 張，r59）
+
+- **rw-117**（James Booker 2、James Brown 2、Ehnes、James Gang、Horner《Titanic》、James P. Johnson、Cullum、Jamiroquai、Garbarek、Bunnett、Jane's Addiction、Japan、Jasmine Myra、Isbell 2、Jason Moran 4、Jazzmeia Horn 2、Jazzyfact、Martinon、Caussimon、Kurzel《血教育》、JMT、Jeff Beck、Jeff Mills）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；主線補查 5 張；審稿改 10 張 17 處（補《》後壓字數、坂本龍一語意）。
+- **rw-118**（Jefre Cantu-Ledesma、Hval、Jenny Lewis、Jerry Butler、Jerusalem Quartet、Jessye Norman、Jewel、Jhené Aiko、Jihye Lee、Croce、Jim Ford、Jim Spencer、Jim Sullivan、Jimmy Carter、Jimmy Reed 2、Rogers、Smith、Witherspoon、jinsang、Joan Baez 3、Sabina、Joe Arroyo、Bataan、Joe Gibbs、Lovano 2、Joe Pass）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；主線補查 5 張；Jim Spencer 薄寫 163；審稿改 8 處（無出處評價、曲數雜項）。
+- 無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{7,8}.json,kv-before-rw-11{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{7,8}*`、onboarding manifest 39 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（Ehnes、Caussimon 無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（兩批首讀皆傳播延遲）、front-check 前台 60/60。WebSearch 85 次（研究 75、主線 10）。
 
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-093、rw-094 上線（60 張，r47）
 
