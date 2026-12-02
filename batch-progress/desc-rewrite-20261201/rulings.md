@@ -2993,6 +2993,56 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
 
+## rw-137（30 張，經典度≥4：Weinberg《The Passenger》、Mighty Baby、Mighty Ryeders、Miguel 2、Atwood-Ferguson、Bosé、Dresch、MIKE、Oldfield《Ommadawn》、Mikey Dread 2、Miki Howard 3、Amnesia 原聲、Mild High Club、Millie Jackson、milo、Milt Jackson、Mina、MindSpring Memories、Riperton、Lambert 2、Freni《Don Carlo》、Vitous、Maisky、Mengelberg、Mississippi John Hurt）— r69（claude/desc-rewrite-r69）
+
+- 研究：3 支 Sonnet，WebSearch 12＋11＋12＝35 次；none 只有 MindSpring Memories story（私人 Bandcamp 上傳，無介紹文）。Discogs API 401、AllMusic／WhoSampled／Gramophone 403、Pitchfork 封鎖、Fonó 連不上。
+- **主線補查**（extended WebSearch 4 次＋curl，facts 標【主線補查】）：Milt Jackson《Bags' Opus》（AllMusic Yanow：Jazztet 前夕、Golson 兩曲早期版本；Dusty Groove 編曲稜角）→ sound ok；Mengelberg《Impromptus》（FMP 官方 Bandcamp：1988/6/4 柏林錄、1990/7 發行；Giddins 撥琴腔、唱成 bebop 雞、吹口哨；The Wire 對歌曲形式的眷戀）→ what、sound ok；Maisky（Discogs：1984/1 La Chaux-de-Fonds；豆瓣：速度偏快）；Freni（Classics Today 四幕版首選、論壇共識樂團出色但平衡過前）→ story、sound ok。
+- 事實裁定：Weinberg 卡片錄音版本釘不到，以作品寫、不斷言指揮；舊稿「父母與妹妹在 Trawniki 遇害」查無出處不寫；Mighty Baby 不寫團名由 John Curd 建議與錄音日數；Mighty Ryeders 不寫 Sun Glo、Criteria、1994 復刻；Miguel《Kaleidoscope Dream》是 2012/9（舊稿 10 月錯），《Wildheart》R&B／嘻哈榜第 2（舊稿冠軍錯）；Bags' Opus〈I Remember Clifford〉〈Whisper Not〉都是 Golson 作品（舊稿錯）；Mengelberg 卡單年 1989 正文不寫（1988 錄、1990 發行）；Miki Howard 同名不寫爵士；Hurt 不寫「三指法」與曲數；Lambert 不寫首週銷量與白金週數。
+- 薄寫：MindSpring Memories（無故事段）、Mighty Ryeders 故事、Bosé／Dresch／Wildheart 聲音、Maisky 聲音、Mina 聲音。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 張，改動檔 `review-rw-137.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Mighty Baby 同名 | 補《Mighty Baby》；刪「也有轉向鄉村搖滾的原音曲」壓字數 | QA 無《》 |
+| Atwood-Ferguson《Les Jardins Mystiques Vol.1》 | 補《》；刪片名直譯與「自己拉小提琴、中提琴與大提琴」 | QA 無《》、壓回 240 |
+| milo | 補《》；刪標題改自 The Roots、「幾段近乎口語詩」 | QA 無《》、壓回 240 |
+| Dresch《Mozdulatlan Utazás》 | 「2000 年先在英國以《Riding the Wind》發行」→「2000 年發行」 | 版本雜項（重判理由即「講英國版」） |
+| Vitous《Infinite Search》 | 鉤子原是陣容介紹、與第二句重複 → 改以〈Freedom Jazz Dance〉重做成狂奔為鉤子；Vitouš 拼法統一為卡上 Vitous；刪無出處的「電鋼琴」與製作人 | 研究稿 sound 事實 |
+| Maisky《Arpeggione》 | 「揉弦濃、演奏偏響，與 Argerich 搭檔節拍更靈活」→「一向以濃重的揉弦與飽滿的音量著稱，這張的速度也偏快、樂句推得較急」；刪 attacca | 「節拍更靈活」無出處；揉弦音量是他整體風格評價 |
+| Mengelberg《Impromptus》 | 鉤子「他從不把鋼琴當神殿」→「撥琴腔、吹口哨，還在琴邊唱得像一隻 bebop 雞」 | 原句是無出處的修辭；改用 Giddins 描述 |
+
+其餘逐張四問無改，研究稿逐條對過：郵輪上認出女囚與 Bach 夏康對抗圓舞曲、Head 倒閉與 IT 好評、avant soul 與 shoegaze 吉他、聖費爾南多谷、十四年約六十位樂手、壓低嗓音甩掉少女標籤、Griffin 與 Grappelli 傳統、dj blackpower 與 Elza Soares 取樣、母帶掉氧化層與愛爾蘭語詞句、工程師不能開口與 jingle、King Tubby 勸擴寫成歌、《Malcolm X》飾演 Holiday、新 Whitney Houston 定位、Levert 戀人製作、只用真實樂器採樣、三地住處三年、情婦與元配兩面、Baldwin 演講、Morricone 馬賽警笛、Stevie Wonder 忙《Songs in the Key of Life》、私家偵探父母、離婚雙碟、Karajan 交響曲式處理、1928 淡出與 Avalon 重新發現。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-137.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（未同步），稍後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
+
+## rw-138（30 張，經典度≥4：Mistress Mary、Mitski、MJ Cole、MJ Lenderman、Moacir Santos 2、Moby、Mocca、Model 500、Moderat、Modern Jazz Big Band 65、Modern Talking、Modeselektor、Mogwai、Mohanik、Molly Tuttle、Momus 2、Monica 2、MONO 3、Monolake 3、Monoton、Caballé《Lucrezia Borgia》、Moodymann 2）— r69
+
+- 研究：3 支 Sonnet，WebSearch 9＋8＋9＝26 次；none 0。Discogs API 401、Pitchfork 封鎖、AllMusic／AAJ 403、NPR 503。a、c 兩組共用暫存檔互相覆寫過一次，c 組自行搬回，主線核對三檔各 10 鍵無殘留。
+- **主線補查**（extended WebSearch 3 次，facts 標【主線補查】）：Moodymann《Mahogany Brown》（AllMusic Bush：disco dub＋tech-house；Yoyaku 灰塵感與爵士味；Endless Grooves 口白串連）→ sound ok；Mocca《My Diary》（維基、Last.fm、Indieaccent、Pophariini：swing／bossa nova、女孩日記視角、萬隆 indie 指標）→ story、sound ok；Moacir Santos《Saudade》（Jazz da Gama 思念伯南布哥；Dusty Groove 原聲電聲混用）→ story ok。
+- 事實裁定：MJ Lenderman 舊稿 severe（曲長開頭）整篇重寫為角色寫作；Moacir Santos《Maestro》錄音室是 A&R（舊稿 A&M 錯）、不寫「全出自他一個人」，《Saudade》不寫「帶家人回巴西走一趟」（查無出處）；Mitski 不寫「只有她與 Hyland 兩人」；Model 500 不寫 von Oswald 錄音工程、不寫「首張全長」；Modern Talking 榜位銷量整段不用（de 維基與舊稿矛盾）；Modeselektor 不寫取名由來；Mohanik 不寫口琴、鍵盤、青少年、紀錄片與發行年，選寺院因為有電；Molly Tuttle 葛萊美為最佳藍草專輯得獎；MJB65 不寫編制人數與成員日後地位；Caballé 不寫「不到一個月學會」「Callas 加 Tebaldi」；Mahogany Brown 不寫「整張幾乎沒有人聲」。
+- 薄寫：Modern Jazz Big Band 65（故事、聲音）、Momus《Circus Maximus》聲音、Monolake《Cinemascope》《Gravity》與 MONO《You Are There》故事。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張，改動檔 `review-rw-138.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| MONO《Hymn to the Immortal Wind》 | 鉤子「主角是一陣不朽的風」→「主題是一陣看不見的不朽之風」 | 研究稿只確認故事主題，「主角」無出處 |
+| Monolake《Gravity》 | 刪「比同年的《Cinemascope》更早問世」 | 發行先後無出處 |
+| Caballé《Lucrezia Borgia》 | 鉤子「換來 25 分鐘的起立鼓掌」→「贏得全場久久不停的起立掌聲」；「是RCA」補空格；刪「由」壓字數 | QA「分鐘」誤判（掌聲長度），改寫避開 |
+| Modeselektor《Happy Birthday!》 | 小寫英文標籤開頭改為「他們替自己貼的標籤是…」；補兩處中英空格；壓回 240 | 不成句 |
+| Modern Talking《The 1st Album》 | 「pad與」補空格 | fix-spacing |
+
+其餘逐張四問無改，研究稿逐條對過：送到 Elvis 手上與 Clarence White 主奏、走紅後回頭找根、雙簧管少年與 Mercury 入圍、虛張聲勢的男人們、教過 Baden Powell 與 baião／frevo、思念伯南布哥、Mott Street 公寓廉價器材與 Pazz & Jop 第 3、女孩日記、沒有 drop、Dellé 開口與 Hansa 真空管、東柏林一場拆兩張、六人假聲合唱、Seventeen Seconds 與 Spiderland、牛奶祝福器材、彎樹比喻、聖經與古羅馬題材、恐同報導與原名《The Homosexual》、Miss Thang 外號、轉向中速抒情、旅館房間寫曲與千羽鶴、磁帶嘶聲、夜裡車聲與 MIGROS 廣告人聲、DAT 直混與 Ableton、一個音就夠、福音 techno 與 Norma Jean Bell、對底特律最直白的頌歌。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-138.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 60 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+- 本工作階段（r69）WebSearch 合計 68 次（研究層 rw-137 35、rw-138 26，主線 7）。
 ## rw-133（30 張，經典度≥4：Marc Houle、Marc Moulin、Wasilewski 2、Belgrave、Marden Hill、Bliziński、Margo Price、Bethânia、Schneider 2、Yudina、Mariah Carey 5、Marian Anderson、Horne《Semiramide》、Manson 2、Alsop《Mass》、del Monaco《Otello》、Marion Brown 2、Sumner、Marisa Monte 2、Marius Popp、Marj Snyder）— r67（claude/desc-rewrite-r67）
 
 - 研究：3 支 Sonnet，WebSearch 11＋5＋9＝25 次；none 0。AllMusic、Discogs、Juno、ECM、Gramophone、Qobuz 401／403；Discogs API 需 token。派工特注 a／b 分組邊界寫錯一張（Schneider《Evanescence》在 b），b 組照做無影響。
