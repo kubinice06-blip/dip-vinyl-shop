@@ -2151,3 +2151,26 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-080.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` 傳播中先 13/30，再跑 **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
+
+## rw-109（30 張，經典度≥4：GLAY、Glenn Lewis、Gloria Estefan、Gloria Scott、God Bless 2、Gojira、Gold Panda、Gong 2、Goo Goo Dolls、Goran Bregović、Gordon Lightfoot、Gorguts、Gracie Abrams、Graciela Susana、Grand Funk Railroad、Grand Puba、Grannie、Grant Green、Grażyna Bacewicz、Greasy Cafe、Green Day、Green on Red、Green Velvet、GREENMACHiNE 2、Piatigorsky／Heifetz、Gregory Isaacs 2）— r55（claude/desc-rewrite-r55）
+
+- 研究：3 支 Sonnet，WebSearch 9＋11＋11＝31 次；none 只有 Graciela Susana sound（主線補後升 thin）。AllMusic、Pitchfork、Progarchives、Tower、Treblezine、Suara Merdeka 403。
+- **主線補查**（extended／standard WebSearch 6 次＋WebFetch，facts 標【主線補查】）：God Bless《Semut Hitam》（indolawas、sukanimusik：八年空窗、Log Zhelebour 帶回錄音室、全員作曲、Iwan Fals 三首詞；維基〈Kehidupan〉引 Rolling Stone Indonesia 的吉他／鍵盤／貝斯描述）→ story ok；Gloria Scott（Discogs 編曲 Gene Page／Tom Brock、Juno 聲音）；Graciela Susana（Universal 商品頁曲目、Oricon 220 週；日文維基〈サバの女王〉）；Gorguts（Metal Hammer、Exclaim! 聲音）→ sound ok；Gregory Isaacs《Soon Forward》（AllMusic 班底與 roots／dub／dancehall 交界）→ ok；GREENMACHiNE《The Earth Beater》（Discogs 埼玉錄音、Doomed & Stoned、Collective Zine）→ ok。**薄寫上線**：Graciela Susana（聲音只寫曲目構成）、Greasy Cafe 聲音、Glenn Lewis、God Bless 兩張聲音、Lightfoot 故事。
+- **協調端派工特注錯誤**：c 組特注把 Greasy Cafe 寫成「台灣，厚厚的厚」——憑印象、錯；研究層查明是泰國唱作人 Apichai Tragoolpadetgrai（Smallroom），派工後已即時更正、未採用。教訓同前例：特注不寫未查證的事實。
+- 事實裁定：Gong《You》不寫離團（Smyth 1974/8、Allen 1975/4，舊稿時序錯），glissando 吉他歸 Allen；Bregović 片名用《流浪者之歌》（僅中文維基佐證），坎城是最佳導演獎，不寫法國版併 Kuduz；Lightfoot 不寫單曲月份、同日封頂、戀情；Estefan 不寫「首張西語專輯」（來源衝突）；Semut Hitam 不寫 40 萬張；Grannie 不寫 Mellotron、1972 被偷、Manor Park；Piatigorsky／Heifetz 寫 Wallenstein／RCA Victor Symphony 1960 錄 1961 發行，不寫好萊塢；Bacewicz 作品卡不指定錄音；Graciela Susana 全碟語言組成未驗證，不寫「用日語唱整張」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 張 15 處，改動檔 `review-rw-109.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Gregory Isaacs《Soon Forward》 | 鉤子「Sly & Robbie 與 Isaacs 的合作從這張開始」→「同名曲是 Sly & Robbie 製作，成了他們新廠牌 Taxi 的第一首熱門」；補 Dennis Brown 和聲 | 前作《Cool Ruler》1978 已由 Sly Dunbar、Robbie Shakespeare 伴奏（同批卡），Trouser Press 說法與維基矛盾 |
+| Gloria Scott | 「White 製作並編曲」→「White 製作」 | Discogs 編曲列 Gene Page、Tom Brock |
+| Graciela Susana | 「整張是用日語唱…」→「整張翻唱歐洲香頌、拉丁歌曲與日本歌曲」 | 語言組成未驗證 |
+| Glenn Lewis、God Bless、GFR、Grannie、Bacewicz | 補《》盤名；Glenn Lewis 刪夜店與 Billboard 200 名次、God Bless 刪「被指抄襲」、GFR 刪「長年掌製作的」「更重」「Billboard」壓回 240 內 | QA |
+
+其餘逐張四問無改，研究稿逐條對過：七十多首 demo、Stevie Wonder 才藝賽、讓兒子認識古巴、七年約只做一張、廣播規格混音台、八年空窗、野孩子、艾塞克斯兩週、錄音車開進公社、三部曲終章即興、《X 情人》解開瓶頸、〈Ederlezi〉、原聲民謠的高峰、沙壇城、Swift 巡演開場、探戈酒吧少女、錄音第一天的單曲、離開 Brand Nubian、一百英鎊、底特律現場、車禍、Technicolor 概念、demo 被偷、Cacavas 風琴、面無表情的吟誦、三天錄完、嗑茫的歌詞、Brahms 和解、Cool Ruler 外號。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-109.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
