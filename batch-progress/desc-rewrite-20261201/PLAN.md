@@ -163,8 +163,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-116 | 經典度≥4（Israel Vibration … James Booker） | 30 | | |
 | rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | | |
 | rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | | |
-| rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | | |
-| rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | | |
+| rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | r60 | ✅ 上線 30（前台 30；無留置；主線補查 Talbot、Digweed、Solomon、Fairy Queen、Jogja；Jogja 聲音薄寫（團體層級）、Hartford、McLaughlin 故事薄；CURATED 0） |
+| rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | r60 | ✅ 上線 30（前台 30；無留置；主線補查 Villemonte、Who's Making Love、Jazz în trio、Gang、Greenwood；Villemonte 故事、Răducanu 2 與 Osbourne 2 聲音、Hodges 故事、Bolet（不指明冊別）薄寫；CURATED 0） |
 | rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | | |
 | rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | | |
 | rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | | |

@@ -2591,3 +2591,23 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-119.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**、`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 20 處（14 檔）。
+
+## rw-120（30 張，經典度≥4：John Patton、Stevens & Parker、Villemonte、Jurassic Park、John Williams 吉他、Zorn、Johnnie Taylor 2、Clegg & Savuka、Dyani、Griffin、Hallyday 2、Johnny Hammond 2、Hodges、Mathis、Osbourne 2、Răducanu 2、Johnny Winter、Jolie Holland、Cowherd、Lucien、Jonathan Wilson、Greenwood、Savall 2、Bolet）— r60
+
+- 研究：3 支 Sonnet，WebSearch 11＋13＋10＝34 次；none：Villemonte story、Răducanu《Jazz în trio》sound。AllMusic、Gramophone、Pitchfork、Qobuz、IDAGIO、Filmtracks 多 403，Discogs API 401。
+- **主線補查**（extended WebSearch 5 次，facts 標【主線補查】）：Villemonte（拍賣與唱片行頁：1977 私壓首張、據稱臥室四軌、知性當代民謠、2008／2009／2011 重發）→ story thin；Johnnie Taylor《Who's Making Love》（uDiscover：Davis＋Al Jackson 製作、更 funk 一級、串起新舊 Stax）→ what、sound ok；Răducanu《Jazz în trio》（Discogs：1966 錄 1967 發、post-bop、Monk／Mingus／Ellington 曲目、Chiriac 解說）→ what ok，**聲音薄寫**（只寫曲目取向與編制）；Hallyday《Gang》（Nightfall：Goldman 彈吉他鍵盤唱和聲、吉他＋合成器、〈J'oublierai ton nom〉合成器旋律）→ sound ok；Greenwood（Line of Best Fit／Filmtracks／PopMatters：幾乎全弦樂、Abbey Road、撥奏敲擊、不協和）→ sound ok。**薄寫上線**：Villemonte 故事、Răducanu 兩張聲音、Osbourne 兩張聲音（只寫伴奏組成）、Hodges 故事、Bolet（不指明冊別）。
+- 事實裁定：Aranjuez 是 1965 Ormandy／費城＋1967 Groves／ECO，不寫倫敦；《Eargasm》錄於 Detroit、Muscle Shoals、Dallas（舊稿 Memphis 錯）；Jurassic Park 不寫「滑稽的芭蕾」；Clegg 不套 Paul Simon 評語；《Song for Biko》不寫「政治轉型見證」；Mathis 編曲指揮 Glenn Osser（不是 Percy Faith）；Osbourne《Folly Ranking》伴奏 Sly & Robbie（不寫 Roots Radics），《Water Pumping》不寫「Jammy 編曲」；《Jazz în trio》不寫鋼琴手（Popp 參與來源互斥）、《Jazz în țara mea》不寫年份（1967／1976 分歧）、不寫羅姆素材混入；Bolet 卡上盤名不對應單冊，不寫冊別與琴種；Marais 是第五冊，不寫「羅曼式教堂」（屬第四冊），演奏照 Gramophone 寫輕快有生氣；Greenwood 不寫微分音、滑音，台灣片名《黑金企業》（寫作層補，主線確認為台灣通行譯名）；Lucien 不寫葛萊美提名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 1 張 2 處，改動檔 `review-rw-120.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Villemonte《People Like You》 | 鉤子「原盤稀有，三十多年後才由韓國與日本的廠牌出成 CD。」→「一張自費壓製的民謠 LP，多年後成了收藏圈追逐的私壓珍品。」；第二句刪重複的「自費壓製」 | 鉤子取材重發屬版本雜項，改用地位 |
+
+其餘逐張四問無改，研究稿逐條對過：風琴不能當鋼琴彈、八年後再對錄的最長之夜、Spielberg 在波蘭聽 demo、慢板英國管、索引卡作曲、三城混血的號角靈魂、Davis 翻新 Stax、三黑三白的新團、獻給 Biko、Griffin 與 Coltrane 唯一同場、Goldman 量身寫、兒子譜曲、B-3 在 Cobham 與 Airto 上唱歌、離開 CTI 彈進節奏組、Ellington 只坐鋼琴、Mathis 典型唱法、多倫多十年返鄉、改唱 Hopeton Lewis、最早一批羅馬尼亞爵士唱片、爵士先生的七人樂團、Bloomfield 請上 Fillmore、Tom Waits 提名、替 Blade 寫歌多年、黑人 Sinatra、CDR 流傳、幾乎只留弦樂、Marais 最後一冊、師徒電影、Bolet 不靠敲打。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-120.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**、`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段（r60）WebSearch 合計約 76 次（研究層 rw-119 32、rw-120 34，主線 10）。
