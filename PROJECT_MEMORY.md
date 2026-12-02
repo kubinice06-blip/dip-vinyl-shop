@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-089、rw-090 上線（60 張，r45）
+
+- **rw-089**（Chanté Moore 2、Tolliver 2、Parker 2、Cher 2、Chamillionaire、Change、Changmo、Chanticleer、Chapterhouse、Aznavour、Brackeen、Bradley、Charles Brown、Dutoit《三角帽》、Earland、Gayle、Gerhardt Korngold、Kynard、Mingus《Cornell 1964》、Rosen、Haden & Metheny、Diz 'n Bird、Chavez、Chaweewan Dumnern、Khaled & Boutella、Carmichael）：30 張上線，審稿改 2 處；Aznavour 聲音薄寫。無留置。
+- **rw-090**（Chuck Berry 4、Cheryl Lynn、Chet Baker、Chet Faker、Cheval de Frise、A.R.C.、Chico Buarque、Chico Science、Chillies、Connor、Chris Dave、Stapleton、Christ.、Ludwig《大地之歌》、Christian Death、Aguilera、Christine and the Queens、Jensen、Dohnányi《Lulu》、Rousset、Christopher Cross、Christy Moore、Chronixx、Chubb Rock、Chuck Brown、Ciara、Cirkus）：30 張上線，審稿改 3 處；主線補查 A.R.C.、Chico Buarque。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{89,90}.json,kv-before-rw-0{89,90}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{89,90}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-090 殘留 1 為「編號」誤判）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60、CURATED 0。WebSearch 70 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-067、rw-068 上線（60 張，r34）
 
 - **rw-067**（Wayne Shorter 4、Weezer 3、Whitney Houston 3、Furtwängler 3、Christie 3、XTC 3、Kempff 2、Willie Nelson 2、Wire 2、Weyes Blood、Wiley、Wings、Mozart《Requiem》、X）：30 張上線；主線補查 Chairs Missing、Black Sea、All Seeing Eye、綠專輯、Whitney 首張、Wiley、Kempff 全集；Bruckner 1944、Kempff 舒曼、Médée、Indes galantes 薄寫。
