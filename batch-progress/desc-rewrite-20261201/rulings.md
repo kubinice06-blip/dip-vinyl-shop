@@ -1333,3 +1333,26 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
+
+## rw-063（30 張，經典度≥4：Monk 6、Thin Lizzy、Thinking Plague、Beecham 2、Throbbing Gristle 2、Thursday、Tina Turner、TLC 3、Tom Zé 3、Ton Steine Scherben 2、Tony Oxley、Tony Scott、Toots and the Maytals 2、Tortoise 2、Toto、Tracy Chapman）— r32（claude/desc-rewrite-r32）
+
+- 研究：3 支 Sonnet，WebSearch 11＋3＋7＝21 次；none 0。AllMusic、Pitchfork、Progarchives（Cloudflare 驗證頁）、Gramophone、Stereophile 403／503。
+- **主線補查**（WebSearch 6 次＋WebFetch／維基 raw，facts 標【主線補查】）：D.o.A（1001albums 部落格轉錄原版內附說明：四位團員各收一首個人作品、〈Weeping〉四種原聲小提琴接 space-echo、〈Death Threats〉取自答錄機；The National：〈Hamburger Lady〉取材醫師來信、燒傷住院女子）→ story／sound 升 ok；Thinking Plague（Cuneiform Bandcamp：錄音 1992–1998、編制、Alternative Press 評語含馬戲團樂段）→ story／sound 升 ok；Tracy Chapman（英文維基：Kershenbaum 要她站在最前面、詳細編制）→ sound 升 ok；Tortoise《Millions》（Line of Best Fit：〈Djed〉是磁帶拼貼）→ story 升 ok；Todos os Olhos（葡文學術：批判 MPB 體制、發行後反應不佳）。TLC 首作、Tom Zé 首作搜尋無專輯層級新資料，**聲音薄寫上線**。
+- 事實裁定：Five Spot 鼓手 Roy Haynes（Shadow Wilson 屬 Carnegie Hall），發行寫 1993（卡單年），Cuscuna／T.S. Monk 交母帶不寫；Carnegie 不寫 9 月 27 日；Alone in San Francisco 不寫 Nellie 急病；Underground 不寫葛萊美封面，「唯一圓舞曲」寫「常被稱為」；Live and Dangerous 不寫確定三場、不寫白金；Beecham Delius 卡單盤名對不到單一發行，只寫 Beecham 早年 Delius 錄音與詮釋，不寫曲目；Haydn 不寫「全在巴黎」與鬧翻 LPO；Private Dancer 不寫 Cliff Richard、兩週交件；Todos os Olhos 地板拋光機不歸給本作；Djanger Bali 舊稿工作坊、排練一年無出處不寫；Toto IV 不寫深夜紀錄片；Tracy Chapman 不寫曼德拉演唱會；Funky Kingston 寫 1973 原版，不混 1975 美國版曲目。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 19 處，改動檔 `review-rw-063.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Tortoise《TNT》 | 鉤子「整整一年，Tortoise 幾乎沒有一起合奏」→「錄《TNT》時，Tortoise 幾乎沒有一起合奏」 | 「一年」研究稿無出處 |
+| Thin Lizzy《Live and Dangerous》 | 「2011 年 NME 把它排在最偉大現場專輯第 1 名」→「它常被列為最好的現場專輯之一」 | 出處不寫進簡介 |
+| Thinking Plague《In Extremis》 | 「低音薩克斯風」→「上低音薩克斯風」；「清亮的嗓音」→「男童高音般的嗓音」 | Cuneiform credits：Harris 吹 baritone；Progarchives 評 Perry 嗓音像男童高音 |
+| Throbbing Gristle《D.o.A》 | 「四把原聲小提琴」→「四種」；刪「從撿來的對話到完整作曲都有」「〈Walls of Sound〉拼接五個地點的現場」 | 原版說明 four types；壓字數 |
+| Monk Five Spot、Alone in SF、Carnegie、Beecham Delius、TG 20 JFG、TG D.o.A | 第二句「這是……」補《盤名》（6 處），超出 240 的 6 張刪重複或次要子句（Juanita 句合併、Blackhawk 演出、〈Everything Happens to Me〉、「整理檔案時」、Delius 音樂節年份與歌劇首演、TG 特價唱片重複句與 Gristleizer 名稱） | QA 無《》；字數 |
+
+其餘逐張四問無改，研究稿逐條對過：Misterioso 與 Griffin 僅有合作、Monk's Dream 銷量最好與四重奏高峰、Underground 四首新曲比六〇年代其他專輯都多、Carnegie 美國之音帶四十八年、Beecham Haydn 不用大鍵琴與十九世紀版譜、TG 20 JFG 惡作劇標題、Thursday 地下室協作、Private Dancer 倫敦四組製作人與 DX7、CrazySexyCool 成長與 Left Eye 療養、FanMail 打字機與 Vic-E、TLC 首作取樣與串場、Estudando o Samba 果汁機（Songlines）、Todos os Olhos 批判 MPB、Tom Zé 音樂節首獎、Ton Steine Scherben 佔屋與 Rauch-Haus、Oxley 宣言氣質與十音列、Djanger Bali pelog 與 bop、Funky Kingston 迦納銅管疊錄、In the Dark 改唱牙買加、Djed 磁帶拼貼、TNT 硬碟疊錄、Toto IV 解約壓力與〈Africa〉製作、Chapman 咖啡館與 Kershenbaum。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-063.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
