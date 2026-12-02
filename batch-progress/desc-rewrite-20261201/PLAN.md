@@ -117,8 +117,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-070 | 經典度≥4（Accept … Alan Hawkshaw / Keith Mansfield） | 30 | | |
 | rw-071 | 經典度≥4（Alan Hovhaness … Alkaline Trio） | 30 | | |
 | rw-072 | 經典度≥4（All Saved Freak Band … Anathema） | 30 | | |
-| rw-073 | 經典度≥4（Anathema … Anthony Braxton） | 30 | | |
-| rw-074 | 經典度≥4（Anthony Braxton … Arditti Quartet） | 30 | | |
+| rw-073 | 經典度≥4（Anathema … Anthony Braxton） | 30 | r37 | ✅ 上線 30（前台 30；無留置；主線補查 Answer to Remember、Andy Stott、Black Diamond、Anathema；Parghel 薄寫，Cyrille、Kurylewicz、Andy Williams、Mutter 聲音薄寫；Parghel 卡年 1993 疑為 1994、Cyrille 1983 疑為 1982（未改 seed）；CURATED 0） |
+| rw-074 | 經典度≥4（Anthony Braxton … Arditti Quartet） | 30 | r37 | ✅ 上線 30（前台 30；無留置；主線補查 Guia、Venditti、Popkiller；Arditti 三塊、Arcana、Zambujo、Archive、Mairena 薄寫；寫作層前半漏《》主線補 14 張；CURATED 0） |
 | rw-075 | 經典度≥4（Arditti Quartet … Astral Projection） | 30 | | |
 | rw-076 | 經典度≥4（Astrud Gilberto … Baby Face Willette） | 30 | | |
 | rw-077 | 經典度≥4（Baby Huey … Barry White） | 30 | | |

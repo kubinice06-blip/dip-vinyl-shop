@@ -1356,3 +1356,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-073.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 12 處。
+
+## rw-074（30 張，經典度≥4：Anthony Braxton 7、Anthony Hamilton、Anthony Rother 2、Anthrax、Antisect、Venditti、Mairena、Pappano《Tosca》、Zambujo、Aqua、Arab Strap、Arca 3、Arcade Fire、Volodos、Arcadium、Arcana、Arch Enemy、Archive、Arctic Monkeys 2、Arditti／Ferneyhough）— r37（claude/desc-rewrite-r37）
+
+- 研究：3 支 Sonnet，WebSearch 13＋8＋10＝31 次；none 0。AllMusic、Pitchfork、Gramophone、Sputnik、NME、Prog Archives 擋，Discogs API 401。
+- **主線補查**（WebSearch 5 次，facts 標【主線補查】）：Zambujo《Guia》（Museu do Fado：第四張、São Luiz 首演、Songlines Top of the World；Qobuz：走出單純法朵）；Venditti（Rolling Stone Italia：發行一週後莫洛綁架案；Il Giorno：他自稱最重要的唱片、收進政治、溝通、毒品等主題；Debaser 編曲評語）；Rother《Popkiller》（Forced Exposure：自家 Datapunk 的藝人專輯；Reflections of Darkness：俱樂部熱潮、歌詞被嫌空泛）；Arditti、Arcana 搜不到新料 → **薄寫**（Arditti 三塊、Arcana 故事聲音、Zambujo 編制、Archive 整張聲音只有〈Again〉、Mairena 曲目、Venditti 聲音只寫編制）。
+- 事實裁定：Braxton 七張各取區隔點（Arista 首張、倫敦整晚兩大段、鋼琴取代長號、Blackwell、Waldron 與 Monk、蒙特勒／柏林換長號、Town Hall 上下半場），`Quartet (London)` 的聲音評語屬同巡演他場，正文標「巡演中」；《Six Compositions: Quartet》不寫 Kandinsky 封面、Montreux/Berlin 不寫 Composition 63 與 Gruppe Neue Musik、1984 那張不寫 Crispell「頭一回」；New York, Fall 1974 的 Moog 曲照 Heffley 歸 38A；Hamilton 不寫 Soul Life 簽約與 2002 解約；Tosca 不寫 Raimondi 1992 電視版；Volodos 只有〈土耳其進行曲〉確定自改編；Arditti 不寫 Abbey Road、24 樂章、作曲家在場、年份；FWN 不寫東倫敦與單曲數；Archive 不寫法國金唱片；Aqua 不寫訴訟；Zambujo 不寫 16 歲移居；Anthrax 不寫錄音室與火災。Antisect 卡年 1983、研究稿 1984 年 1 月發行，正文寫「1984 年初」，未改 seed。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 49 處，改動檔 `review-rw-074.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 第 1–14 張（Braxton 7、Hamilton、Rother 2、Anthrax、Antisect、Venditti、Mairena） | 寫作層第一組漏《》盤名，第二句「這是…」全改《盤名》是…，連帶壓字數（刪廠牌句、次要人名曲名、重複語） | 格式；以專輯為主 |
+| Braxton《Quartet (London) 1985》 | 鉤子「十首編號作品」→「十段作品」；聲音段加「巡演中」 | 研究稿：九首編號作品＋Collage Form；Something Else! 評的是同巡演他場 |
+| Mairena | 第二句改講唱片本身、鉤子補主詞 | 骨架 |
+| Tosca | 原名也用《》 | 格式 |
+| Arcana | 「Bjärgö創立」補空格 | fix-spacing 不認 ö |
+| Arctic Monkeys《Favourite Worst Nightmare》 | 鉤子「光是 Helders 的鼓就值得一聽」→「Helders 的鼓被認為光聽就值得」 | Guardian 單一評語，改評價口吻 |
+
+其餘逐張四問無改，研究稿逐條對過（Waldron 為 Holiday 伴奏至辭世、Gossow 首張與 C 調弦、Win Butler「郊區寄出的信」、Volodos 德國唱片評論人獎、Venditti 生日發行、Mojo 徵人廣告等）。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-074.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
