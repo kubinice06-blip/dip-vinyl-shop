@@ -1742,3 +1742,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+
+## rw-081（30 張，經典度≥4：Björk、Black Dice、Black Infinity、Black Kray、Black Merda、black midi 3、Black Pumas、Black Roots、Black Sheep、Black Tambourine、Blackalicious 2、Blackstreet、Bladee 2、Blanck Mass、Blind Guardian、Blind Melon、blink-182、Bloc Party、Blonde Redhead、Blondie 2、Blood Orange 2、BS&T、Bloodrock、Bloodstone）— r41（claude/desc-rewrite-r41）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋3＝23 次；none 0。AllMusic、Pitchfork、Guardian、Rolling Stone、Sputnik 403，NPR 503，Discogs API 401。
+- **主線補查**（WebSearch 6 次＋WebFetch，facts 標【主線補查】）：BS&T 銅管編制（維基）→ sound ok；Bloodstone 錄音地在洛杉磯 Village Recorder 非倫敦（story 仍 thin）；Blind Guardian Rasmussen、Distorted Sound 重混評（sound 仍 thin）；Blackstreet 新陣容、Riley 1Xtra 訪談 → story ok；Black Roots United Reggae 樂團聲音描述（仍 thin）；Black Infinity 越文搜尋無專評。
+- **薄寫**：Black Infinity《666 Metal》、Black Kray《Goth Luv》、Black Roots 聲音段用樂團／藝人整體描述，不寫成專輯評價。
+- 事實裁定：《Hellfire》不是戰爭專輯（Sun Tzu 是拳手名），刪 Private Tristan Bongo；《Vulnicura》不寫「曲序按時間軸」「iTunes」；Black Pumas 不寫「街頭翻唱〈Fast Car〉」，Burton 在聖塔莫尼卡碼頭賣唱；Black Merda 不寫 1966 服役讀報；Black Infinity 舊稿合輯是 Metal Hammer《Planet Metal》；Schlagenheim 不寫「五小時即興」；Blind Guardian 不寫「四首 demo」；Bloc Party 不寫〈Banquet〉故事；BS&T 三首單曲是前五非前二、不寫「力壓 Abbey Road」；blink-182 不寫首週 35 萬張；Bloodstone 不寫單曲 pop／soul 名次（維基自相矛盾）與「假音」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 張 12 處，改動檔 `review-rw-081.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Black Roots、Black Merda、Black Sheep、Black Tambourine、Blind Melon | 補《》盤名；Black Sheep 刪物化女性短劇、Black Tambourine 刪「60 年代流行歌與龐克的回聲」、Blind Melon 刪〈No Rain〉MV 句，壓回 240 | QA |
+| Black Roots | 「常被列為英國雷鬼樂團最好的 LP 之一」→「發行時被樂評稱為…」 | 出處只有 Sounds 一家 |
+| Black Kray《Goth Luv》 | 「常被列為」→「曾被列為」他的代表作之一 | 只有 Pitchfork 一份清單 |
+| Bladee《Cold Visions》 | 刪「收 30 首歌」；「常被視為」→「被樂評視為」最完整的作品 | 軌數雜項；評價只有 Pitchfork |
+| Blood Orange《Cupid Deluxe》 | 「Samantha Urbani 唱了七首」→併入客座名單 | 曲數雜項 |
+
+其餘逐張四問無改：為弦樂寫曲、效果踏板取代歌、越南箏音色、Goth Money、Hendrix 之後、人物群像、史詩動作片、Windmill 現場、碼頭賣唱、St. Pauls 失業青年、Native Tongues 小弟、回授當鉤子、辭職全職、Nia＝目的、talk box、家中兩週、Future 與 The Cure 之間、人群之獸、巡演物色 Rasmussen、老 Stones 唱片、廠牌要複製、聲樂課、騎馬意外、女子團體聲響、〈Denis〉、搬進曼哈頓、Freetown、九人銅管、墜機之歌、法國號英國管。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-081.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
