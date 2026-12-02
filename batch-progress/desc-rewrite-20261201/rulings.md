@@ -1764,3 +1764,18 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-079.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` 首次 15/30，再跑 **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 16 處。
+
+## rw-080（30 張，經典度≥4：Bill Callahan、Bill Charlap Trio 2、Bill Conti、Bill Fay、Bill LaBounty、Bill Madison、Bill Monroe、Bill Wilson、Billie Holiday、Billy Bragg、Billy Harper、Billy Idol、Billy Parker's Fourth World、Billy Paul、Billy Strayhorn、billy woods 3、Bim Sherman 2、Binary Star 2、Binder Quintet、Binker and Moses、Biosphere、Biosphere／Deathprod、Birgit Nilsson 2、Bismillah Khan）— r40
+
+- 研究：3 支 Sonnet，WebSearch 10＋6＋15＝31 次；none 0。AllMusic、All About Jazz、Pitchfork、Filmtracks、Folkways 403。
+- **主線補查**（extended WebSearch 8 次＋WebFetch＋Discogs API，facts 標【主線補查】）：Billy Harper《Black Saint》（維基、Boomkat、London Jazz Collector：廠牌首作、巴黎五重奏、旋律太強不算自由爵士）、Billy Paul（AllMusic、部落客聲音）、Fourth World（All About Jazz、封套文字、McBee 與 Bridgewater 兄弟一問一答）、Bim Sherman《Across the Red Sea》（官方 Bandcamp、Shfl）與《Miracle》（Debaser、NTS、Qobuz）、Bill Fay（Music Aficionado：Gibbs 27 人樂團）、Bill LaBounty（AllMusic 使用者評：Rhodes、yacht rock）→ story／sound 升 ok。**薄寫上線**：Bismillah Khan（聲音只寫 shehnai 構造與 Todi 性格）、Binder Quintet（聲音只寫〈Vasvirág〉並寫明）、Bill Monroe 聲音、LaBounty 與 Charlap 兩張故事。
+- 事實裁定：Nilsson 兩張都**不是 Decca**——Turandot 是 RCA 1959 羅馬 Leinsdorf，Wagner Arias 是 EMI 1957 倫敦 Ludwig，且大部分是立體聲（舊稿「單聲道」錯）；Charlap Vanguard 錄音年 2003／2005 衝突，只寫 2007 發行；Billie Holiday 是 1956 Clef 專輯非電影原聲，不寫 1955 bonus 編曲；Bill Fay 編曲是 Mike Gibbs（舊稿 Del Newman 無出處）；Bill Madison 的 Saloon 是錄音室不是廠牌；Bill Wilson 不寫聽了幾首；Binary Star 不寫月份、不寫「20 倍」；Bim Sherman 舊稿 Sly Dunbar、Style Scott、Berry Street 名單無出處不寫；不寫：Rocky 72 級石階、Charlap《Birth of the Cool》曲目與同屆入圍者、LaBounty 翻唱與 Hot 100、Fourth World 婚姻關係、Bragg 客座分工、Billy Paul 電台封殺、Binker and Moses 軌數。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 張 7 處（含壓字數），改動檔 `review-rw-080.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bim Sherman《Miracle》 | 「周圍只留 Skip McDonald 的吉他與貝斯」→「…吉他與 Doug Wimbish 的貝斯」；刪「與幾首新曲」「，也替他打開了全新的聽眾群」壓回 236 | 貝斯是 Wimbish（Debaser、Qobuz），原句把貝斯歸給 McDonald |
+| billy woods《Maps》 | 「同年進了多份年度榜前三名」→「同年列入 Pitchfork 與 Stereogum 年度榜第 3 名」；刪「woods 把弧線比作英雄旅程」，「重心在途中而不是目的地，最後回到家」→「重心放在旅途本身，結尾回到家」 | 研究稿只證兩份榜單第 3；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：末日也是啟示、第一張現場錄音、伯恩斯坦歌本、2.5 萬美元配樂、27 人樂團、Rhodes 與 Gadd／Porcaro、唱片公司說不好賣、Nashville sound 擠壓、敲 Johnston 家門、Carnegie Hall 朗讀、馬雅可夫斯基、太有旋律不算自由爵士、鼓機取代鼓手、最政治化的靈性爵士、360 度涵蓋所有領域、午夜省棚租、帳單裡的美國、Kharms、轟隆節奏裡的甜嗓、孟買弦樂、服刑時成團、500 美元一遍錄成、匈牙利民歌遇自由爵士、兩天錄進母帶、McCandless、認不出的 Nordheim、Turandot 讓她有錢、沒做成的《指環》、紅堡獨立日。30 張前四字互異。QA 0 問題。
