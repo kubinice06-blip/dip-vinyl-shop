@@ -8,6 +8,13 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{7,8}.json,kv-before-rw-10{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{7,8}*`、onboarding manifest 同步。
 - **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 77 次（研究 67、主線 10）。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-109、rw-110 上線（60 張，r55）
+
+- **rw-109**（GLAY、Glenn Lewis、Gloria Estefan、Gloria Scott、God Bless 2、Gojira、Gold Panda、Gong 2、Goo Goo Dolls、Bregović、Lightfoot、Gorguts、Gracie Abrams、Graciela Susana、Grand Funk Railroad、Grand Puba、Grannie、Grant Green、Bacewicz、Greasy Cafe、Green Day、Green on Red、Green Velvet、GREENMACHiNE 2、Piatigorsky／Heifetz、Gregory Isaacs 2）：上線 30；主線補查 6 張；《Soon Forward》鉤子「Sly & Robbie 合作從這張開始」與同批《Cool Ruler》矛盾，改用 Taxi 首支熱門；Greasy Cafe 是泰國唱作人（協調端派工特注誤寫台灣，已更正）。
+- **rw-110**（Gregory Isaacs、Gregory Porter、Sokolov、Griselda、Grizzly Bear 2、Groove Armada、Group Home、Grover Washington Jr. 2、Grupo Niche、Guadalcanal Diary、Guarneri、Gucci Mane 2、Cantelli、Novaes、Guns N' Roses 2、GusGus、Hildebrand、Brom、Leonhardt、Gwen Stefani、Gwyneth Herbert、Szabados、Souzay、Wand、Günther Fischer、Gạt Tàn Đầy）：上線 30；主線補查 Winelight、Novaes、Souzay；首送 KV 時一張 241 字溜過（`rw.mjs qa` exit 0 不擋串接），修後重送。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{09,10}.json,kv-before-rw-1{09,10}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{09,10}*`、onboarding manifest 25 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60（CURATED 0）。WebSearch 78 次（研究 68、主線 10）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-103、rw-104 上線（60 張，r52）
 
 - **rw-103**（Ethel Smyth、Etnica、Jochum 4、Ormandy、Ysaÿe、Eva Olmerová、Everclear、Svetlanov、Evoken、Ewa Demarczyk、MacColl、EXO、Explosions in the Sky、Eyedea & Abilities、Eyeless in Gaza、f(x)、Faces、Faith Evans、Faith Hill、Faithless、Falco 2、Fall Out Boy 2、Fanfare Ciocărlia、Fanny Mendelssohn、Fantastic Negrito）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；審稿改 6 張 6 處。MacColl 卡實為 Folkways 1964 Vol. 2 MacColl 獨唱（卡名掛 & A.L. Lloyd，未改 seed）。
