@@ -87,8 +87,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-040 | 經典度≥4（Hugh Mundell … Jacques Brel） | 30 | | |
 | rw-041 | 經典度≥4（Jacques Brel … Jerry Lee Lewis） | 30 | | |
 | rw-042 | 經典度≥4（Jerry Lee Lewis … John Coltrane） | 30 | | |
-| rw-043 | 經典度≥4（John Coltrane … Jule Styne） | 30 | | |
-| rw-044 | 經典度≥4（Julius Eastman … Keith Jarrett, Gary Peacock, Jack DeJohnette） | 30 | | |
+| rw-043 | 經典度≥4（John Coltrane … Jule Styne） | 30 | r22 | ✅ 上線 30（前台 30；無留置；主線補查 Screaming for Vengeance、Stained Class、Tábua de Esmeralda、At San Quentin；Bitter Tears、Juan Gabriel 2 張、Himig Natin、Venham mais cinco 聲音薄寫；CURATED 0） |
+| rw-044 | 經典度≥4（Julius Eastman … Keith Jarrett, Gary Peacock, Jack DeJohnette） | 30 | r22 | ✅ 上線 30（前台 30；無留置；主線補查 Standards Vol. 1、Kantata Takwa、Cabaret；Kryl 3 張、Dogon A.D.、Starwheel 聲音精簡；CURATED 0） |
 | rw-045 | 經典度≥4（Keith Jarrett, Gary Peacock, Jack DeJohnette … Laurie Anderson） | 30 | | |
 | rw-046 | 經典度≥4（LCD Soundsystem … Ludovic Morlot） | 30 | | |
 | rw-047 | 經典度≥4（Ludwig van Beethoven … Maná） | 30 | | |
