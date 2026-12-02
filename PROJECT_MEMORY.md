@@ -8,6 +8,27 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-08{1,2}.json,kv-before-rw-08{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-08{1,2}*`、onboarding manifest 同步 22 處。
 - **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（首讀傳播延遲）、front-check 前台 60/60。WebSearch 58 次。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-075、rw-076 上線（60 張，r38）
+
+- **rw-075**（Art Bears 3、Piazzolla 3、Arditti 2、Asin 2、Arecibo、Ari Lennox、Ariana Grande、Ariel Pink、Armand Hammer、Arovane、Art Ensemble of Chicago、ARTEMIS、Arthur Alexander、Fiedler、Grumiaux、As Mercenárias、Ash、Ashanti、Gamedze、Ashley Henry、ASKII、Asnaqètch Wèrqu、Assagai、Astral Projection）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處（Ash 榜位鉤子改盤名概念）；主線補查 Hopes and Fears、Libertango、Dancing Galaxy；Guerrero、Arecibo、Fiedler、ASKII、Adiós Nonino 等薄寫。無留置。
+- **rw-076**（Aswad 2、Atmosphere 2、Babes in Toyland 2、Astrud Gilberto、Asturias、At the Drive-In、Argenta、Atmosfear、Attica Blues、Au Pairs、Aura Urziceanu、Auto-Mod、Avant、AWB、Avial、Avishai Cohen、Avril Lavigne、Aya RL、Ayalew Mesfin、Ayten Alpman、Azealia Banks、B'z、B.B. King & Bland、B.P. Convention、B.T. Express、B12、Baby Face Willette）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 5 處（刪銷量、榜位）；B.P. Convention、Memleketim 無聲音段薄寫。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-07{5,6}.json,kv-before-rw-07{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-07{5,6}*`、onboarding manifest 同步 36 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 83 次。
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-083、rw-084 上線（60 張，r42）
+
+- **rw-083**（Bootsy 3、Bohren 2、Bolt Thrower 2、Bonanza Banzai 2、Boyz II Men 2、bodyslam、bohemianvoodoo、Martinů、Bola、Bombino、Bone Thugs、BONES、Boney M.、Bong Peñera、Bonny Light Horseman、Booba、Booker Ervin、Booker Little、Booker T.、Boris、Borodin Quartet、Bossacucanova、Boston、boygenius）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 張（4 張補《》、Player of the Year 鉤子由榜位改編制）；主線補查 Boney M.、Sunset Mission、Bola、bohemianvoodoo；Bonanza Banzai 2、Bong Peñera、Bootsy 3 等薄寫；舊稿錯：Green Onions 專輯貝斯是 Steinberg 非 Duck Dunn。
+- **rw-084**（BOØWY 2、Brandy 2、Brenda Fassie 2、Britney Spears 2、Broadcast 2、Bram Stoker、Brand New、Brandee Younger、Brandi Carlile、BrandNew Sunset、Brandon Coleman、Brandon Woody、Brant Bjork、Brave Old World、Breakbot、Brent Faiyaz、Bennett & Hawkshaw、Brian Blade、Brian Reitzell、Brides of Funkenstein、Brigitte Fontaine、Brisa Roché、Brittany Howard、Brooks & Dunn、Brown Eyed Soul）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 5 張 8 處；主線補查 Breakbot、Science Fiction、Brides、Fontaine、Brown Eyed Soul；BrandNew Sunset 薄寫。
+- 無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-08{3,4}.json,kv-before-rw-08{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-08{3,4}*`、onboarding manifest 同步 31 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-083 剩 Martinů、Borodin 作品卡無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 約 72 次。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-077、rw-078 上線（60 張，r39）
+
+- **rw-077**（Streisand 3、Barry Guy 3、BBNG 2、Hannigan 2、Baby Huey、Baby Keem、BTO、Backstreet Boys、Backxwash、Bad Dream Fancy Dress、Badfinger、Bajofondo、Bamboo、Band of Horses、Bangles、Banteay Ampil、Banyen Rakkaen、Barbara、Barbecue Bob、Barenaked Ladies、Barker、Baroness、Barry Brown、Barry White）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 張；主線補查 Improvisations、Not Fragile、Icon Is Love；Choirboys Gas、Far East 薄寫。
+- **rw-078**（Beat Happening 2、Beenzino 2、Belle and Sebastian 2、Manço、Bat for Lashes、Baths、Batushka、Beach Fossils、Beanfield、Bee Gees、Beenie Man、Behemoth、Belcea、Ben E. King、Ben LaMar Gay、Bennie Green、Benny Carter、Goodman、Bergendy、Bergsonist、Berlin、Herrmann、Parmegiani、Purdie、Zimmermann、Bersarin Quartett、Bert Jansch）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 6 張；主線補查 Jamboree、Human Patterns、B.G. in Hi-Fi、Don't Play That Song!、Soul Stirrin'；Bergendy 薄寫 180。Herrmann《North by Northwest》卡是 1979 年 Laurie Johnson 數位重錄，正文寫清。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-07{7,8}.json,kv-before-rw-07{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-07{7,8}*`、onboarding manifest 同步 34 處。
+- **驗證**：`kv-token-check` exit 0；QA 剩長盤名無《》4 筆（照 rw-069 前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 74 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-067、rw-068 上線（60 張，r34）
 
 - **rw-067**（Wayne Shorter 4、Weezer 3、Whitney Houston 3、Furtwängler 3、Christie 3、XTC 3、Kempff 2、Willie Nelson 2、Wire 2、Weyes Blood、Wiley、Wings、Mozart《Requiem》、X）：30 張上線；主線補查 Chairs Missing、Black Sea、All Seeing Eye、綠專輯、Whitney 首張、Wiley、Kempff 全集；Bruckner 1944、Kempff 舒曼、Médée、Indes galantes 薄寫。
@@ -30,6 +51,7 @@
 - 卡單年份疑誤（未改 seed，正文照實）：Éthiopiques 1 為 1998（卡 1997）、Éthiopiques 10 為 2002（卡 2001）。無留置、無待店主處理。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-06{5,6}.json,kv-before-rw-06{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-06{5,6}*`、onboarding manifest 同步 40 處。
 - **驗證**：`kv-token-check` exit 0；QA 0（rw-065 剩 2 筆誤判：「暫用音軌」「版本」）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 72 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-059、rw-060 上線（60 張，r30）
 
 - **rw-059**（Talking Heads 5、Richter 5、Suprême NTM 4、Taylor Swift 3、Swans 2、SZA 2、Talk Talk 2、The Band 2、Supertramp、Yokota、Takács、Tenório Jr、The Bats）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；主線補查 Speaking in Tongues、folklore、Embalo；Richter 舊稿多處錯（Schumann Fantasie 非布拉格之春、D.960 非同場 D.899），Appassionata 不釘錄音；數張古典聲音薄寫。
@@ -43,6 +65,7 @@
 - **rw-072**（Akinmusire 4、Mouzon 3、Amadeus Quartet 3、Alèmayèhu Eshèté 2、Amon Düül／II、All Saved Freak Band、Alpha、Altan Urag、Alton Ellis、Alva Noto、Alvvays、Amadou & Mariam、Amaro Freitas、America、Amerie、Amy Beach、Amy Winehouse、Amyl and the Sniffers、Ana Moura、ANARCHY、Anathema）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處（Elvis 比喻句、America 榜位與評語式說法、Desfado 銷量）；Altan Urag、Amadeus 五重奏、ANARCHY 聲音薄寫；Éthiopiques 9 seed 年 2000 疑為 2001（未改）。無留置。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-07{1,2}.json,kv-before-rw-07{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-07{1,2}*`、onboarding manifest 同步 29 處。
 - **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 `wrangler@4 kv bulk put --remote`、回讀 60/60、front-check 前台 60/60。WebSearch 76 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-069、rw-070 上線（60 張，r35）
 
 - **rw-069**（Tribe 2、Aaliyah 2、8Ball & MJG 2、Abdullah Ibrahim 2、AC/DC 2、311、5uu's、6LACK、702、808 State、:Of the Wand & the Moon:、:wumpscut:、A Filetta、APBS、A Silver Mt. Zion、AWVFTS、A$AP Rocky、a-ha、Rahman《Bombay》、A.R. Kane、Ab-Soul、Abbey Lincoln、Abbhama、Abdel Halim Hafez、ASMF Mendelssohn）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 8 處；A Silver Mt. Zion 盤名 86 字無《》留殘。
@@ -50,6 +73,7 @@
 - **注意**：Discogs API（masters／releases）本日回 401，PLAN「不吃額度的突破口」暫失效。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{69,70}.json,kv-before-rw-0{69,70}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{69,70}*`、onboarding manifest 同步 24 處。
 - **驗證**：`kv-token-check` exit 0；QA 0（rw-069 剩 A Silver Mt. Zion 無《》）；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 81 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-063、rw-064 上線（60 張，r32）
 
 - **rw-063**（Monk 6、TLC 3、Tom Zé 3、Beecham 2、Throbbing Gristle 2、Ton Steine Scherben 2、Toots 2、Tortoise 2、Thin Lizzy、Thinking Plague、Thursday、Tina Turner、Tony Oxley、Tony Scott、Toto、Tracy Chapman）：上線 30（回讀 30/30、前台 30/30，CURATED 0），無留置；主線審稿改 19 處（含 6 張補《》與壓字數）；TLC 首作、Tom Zé 首作聲音薄寫。
@@ -84,6 +108,7 @@
 - **rw-054**（Public Enemy 3、Radiohead 3、Pink Floyd 3、Boulez 3、Randy Newman 3、Monch 2、Prefab Sprout 2、Prince 2、PiL 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（Internal Affairs 鉤子由未清樣雜項改〈No Mercy〉來歷、Longhair 鉤子去掉無出處的「像整個樂團」、In Rainbows 鉤子「軌」、Kid A 前四字撞）；主線補查 Longhair、Possessed、Webern；Webern 聲音薄寫。無留置。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{3,4}.json,kv-before-rw-05{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{3,4}*`、onboarding manifest 同步 10 處。
 - **驗證**：QA 0 問題；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 51 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-045、rw-046 上線（60 張，r23）
 
 - **rw-045**（Kendrick Lamar 4、KISS 4、King Crimson 3、Jarrett Standards Trio 2、Burrell 2、Killing Joke 2、King Diamond 2、Koes Plus 2、Songhai、Koes Bersaudara、Koffi、Kraftwerk、Kristofferson、Zimerman、Kyuss、Lana Del Rey、Laurie Anderson）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；主線審稿 9 處（Standards Vol. 2「三人首次同進錄音室」與 1977《Tales of Another》矛盾刪除、三張補《》、Lana「片名」→「盤名」）。
