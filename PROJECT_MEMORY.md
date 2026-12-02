@@ -7,6 +7,62 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{5,6}.json,kv-before-rw-05{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{5,6}*`、onboarding manifest 同步 23 處。
 - **驗證**：`kv-token-check` exit 0；QA 0（rw-056 剩 Scott Ross 古典泛稱無《》，照 rw-001 前例）；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 55 次。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-053、rw-054 上線（60 張，r27）
+
+- **rw-053**（Otis Redding 8、Pet Shop Boys 5、Klemperer 4、Pavement 4、OutKast 2、Pentagram 2、Oxmo Puccino、Casals、Pankrti、Pata Negra、Peggy Lee）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 28 處（11 張補《》盤名、M.G.'s 補全名、刪 B 面／雙軌錄音機／版本差異）；主線補查 Pankrti、Pata Negra；**待店主處理：《Dictionary of Soul》重複卡兩張（分角度各寫一篇）、《Summer Babe》seed 年 1993 實為 1991 單曲**。無留置。
+- **rw-054**（Public Enemy 3、Radiohead 3、Pink Floyd 3、Boulez 3、Randy Newman 3、Monch 2、Prefab Sprout 2、Prince 2、PiL 2 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（Internal Affairs 鉤子由未清樣雜項改〈No Mercy〉來歷、Longhair 鉤子去掉無出處的「像整個樂團」、In Rainbows 鉤子「軌」、Kid A 前四字撞）；主線補查 Longhair、Possessed、Webern；Webern 聲音薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{3,4}.json,kv-before-rw-05{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{3,4}*`、onboarding manifest 同步 10 處。
+- **驗證**：QA 0 問題；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 51 次。
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-045、rw-046 上線（60 張，r23）
+
+- **rw-045**（Kendrick Lamar 4、KISS 4、King Crimson 3、Jarrett Standards Trio 2、Burrell 2、Killing Joke 2、King Diamond 2、Koes Plus 2、Songhai、Koes Bersaudara、Koffi、Kraftwerk、Kristofferson、Zimerman、Kyuss、Lana Del Rey、Laurie Anderson）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；主線審稿 9 處（Standards Vol. 2「三人首次同進錄音室」與 1977《Tales of Another》矛盾刪除、三張補《》、Lana「片名」→「盤名」）。
+- **rw-046**（Lerner & Loewe 3、Battisti 3、LCD 2、Led Zeppelin 2、Price 2、Lil Wayne 2、Ronstadt 2、Armstrong 2、Lucinda Williams 2、Konitz、Kottke、Lorde、Loretta Lynn、Loso、Love Song、三大男高音、Become Ocean 等）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；主線審稿 4 處（Kottke 封面軼事刪、《Brigadoon》《Camelot》中文譯名查不到只用原名、Car Wheels 鉤子）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{5,6}.json,kv-before-rw-04{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{5,6}*`、onboarding manifest 21 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀逐字一致、前台 60/60。WebSearch 52 次。無待店主處理（Loretta Lynn《Coal Miner's Daughter》卡年 1970、實際 1971 年初發行，正文照實，未改 seed）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-049、rw-050 上線（60 張，r25）
+
+- **rw-049**（Megadeth 4、Mercedes Sosa 4、MC Lyte 3、MC Solaar 3、Maxwell 2、Haggard 2、Metallica 2、MF DOOM 2、Pollini、Max Romeo、Mayhem、Mercyful Fate、MFSB、MGMT、Mgła、Off the Wall）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處；Pollini、Sing Me Back Home、Homenaje、Traigo、Cinquième As 聲音薄寫。無留置。
+- **rw-050**（Miles Davis 14、Michael Jackson 3、Kiwanuka 2、Mineral 2、Ministry 2、Minutemen 2、Misfits 2、松原みき、Minor Threat、MISIA）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（Bad 鉤子曲數、Dangerous「格萊美」、兩處曲數雜項、会館）；Got to Be There 聲音薄寫；舊稿錯：Porgy「第三度合作」、Sorcerer「Shorter 首次同錄音室」。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{49,50}.json,kv-before-rw-0{49,50}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{49,50}*`、onboarding manifest 同步 18 處。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 本工作階段 62 次。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-051、rw-052 上線（60 張，r26）
+
+- **rw-051**（Neil Young 4、Neurosis 3、Mission of Burma 2、Missy Elliott 2、Moderndog 2、Modest Mouse 2、Morbid Angel 2、Rostropovich 2、Nick Cave 2、MISIA、Mobb Deep、Moby Grape、Mos Def、Black Star、Mr.Children、Perahia、Naushad、Freire）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 1 處；主線補查 MISIA、Black Star；Moderndog 首張聲音薄寫；舊稿錯：Rostropovich 蕭一錄音年、On the Beach 來由、Souls at Zero 鍵盤手。無留置。
+- **rw-052**（Ohio Players 5、Harnoncourt 4、Nirvana 3、Oscar Peterson 3、NUMBER GIRL 2、Omega 2、Orbital 2、Nick Drake、NOFX、Noir Désir、Norah Jones、Novos Baianos、Nujabes、Oasis、Obituary、Osanna）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處（Nujabes 本名研究稿誤作瀨上純→瀬葉淳）；主線補查 Contradiction、Skin Tight；Omega《10000 lépés》聲音薄寫；Harnoncourt「The Symphonies」實為第四、五號現場（舊稿「最後錄音室作品」錯）。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{1,2}.json,kv-before-rw-05{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{1,2}*`、onboarding manifest 同步 12 處。
+- **驗證**：QA 0 問題（古典 4 張無《》照前例）；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 58 次。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-043、rw-044 上線（60 張，r22）
+
+- **rw-043**（Joni Mitchell 4、Coltrane 3、Johnny Cash 3、Judas Priest 3、Lennon 2、Jorge Ben 2、José Afonso 2、JPEGMAFIA 2、Juan Gabriel 2、Jule Styne 2、Hartman、Prine、Rent、Himig Natin、Judy Garland）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；主線補查 Judas Priest 2、Tábua de Esmeralda、San Quentin；Bitter Tears、Juan Gabriel 2、Himig Natin、Venham mais cinco 聲音薄寫。
+- **rw-044**（Böhm 6、Keith Jarrett 5＋三重奏 2、Ferrier 3、Kryl 3、Kammarheit 2、Kanye 2、Eastman、Hemphill、Björling、Starker、Saariaho、Cabaret、Kantata Takwa）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；主線補查 Standards Vol. 1、Kantata Takwa、Cabaret。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{3,4}.json,kv-before-rw-04{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 只剩同名／作品名盤無《》；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀逐字一致、前台 60/60。WebSearch 70 次（研究 56、主線 14）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-039、rw-040 上線（60 張，r20）
+
+- **rw-039**（Górecki／Zinman、Karajan 12、Herbie Hancock 5、Hole 3、Horace Silver 9）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 11 處（多為作品名補《》、鉤子雜項詞）；卡拉揚 7 張故事、Serenades、Silver 4 張、《The Piano》聲音薄寫。
+- **rw-040**（Hugh Mundell 2、Héroes del Silencio 3、I Musici、IAM 2、Ice Cube 2、Il Balletto di Bronzo、In Flames、Infected Mushroom 2、Interpol 2、INXS、Isaac Hayes 5、Perlman 3、Jackson Browne 3、Brel 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處；Paganini、Berg、Les Marquises、Truck Turner 薄寫。
+- **待店主處理**：Isaac Hayes《Shaft》與《Shaft: Music From the Soundtrack》是同一張 1971 原聲（MB 單一 release group），卡池重複，兩張暫以不同側重上線。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{39,40}.json,kv-before-rw-0{39,40}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{39,40}*`、onboarding manifest 同步。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0、KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 62 次（研究層 58、主線 4）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-047、rw-048 上線（60 張，r24）
+
+- **rw-047**（Madonna 5、貝多芬作品卡 5、Lynyrd Skynyrd 3、Maanam 2、Machito 2、Magazine 2、Mahmoud Ahmed 2、Maná 2、Artaud、Paêbirú、Lunatic、Lustmord、Mahavishnu、Makaveli、Mankunku）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 處；主線補查 Paêbirú；貝多芬 5 張只寫作品不掛錄音；舊稿錯：Skynyrd 團名年、Magazine 鍵盤手 Formula、Ere Mela Mela 混入 1978 曲、Mankunku 重發廠。無留置。
+- **rw-048**（Argerich 7、Mary J. Blige 6、Callas 5、Marvin Gaye 4、Pollini 3、Massive Attack 2、Hamelin、Kubišová、Marty Robbins）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 13 處（多為古典曲名補《》與壓字數）；主線補查 Kubišová；Callas 5 張身分逐張釘定；Argerich Rachmaninoff 3 是 1982 柏林現場（卡單 1995 為 DG 發行年）。**待店主處理：Kubišová《Songy a balady》seed 年份 1970 疑為 1969。**
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{7,8}.json,kv-before-rw-04{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{7,8}*`、onboarding manifest 同步 21 處（15＋6）。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 49 次（研究 47、主線 2）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-041、rw-042 上線（60 張，r21）
+
+- **rw-041**（James Taylor 3、Janet Jackson 4、JAY-Z 3、Jefferson Airplane 3、Jaga Jazzist 2、Jawbreaker 2、Bock & Harnick 2、Brel、Thibaud & Cortot、Carr、Baker、Heifetz、Horenstein、Jarre、Morton、Jerry Lee Lewis 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處（JT 廠牌鉤子、Reasonable Doubt 無據評價）；主線補查 Surrealistic Pillow、Volunteers、Fiddler、Brel；The Pearls、She Loves Me、Brel、Carr 聲音薄寫。無留置。
+- **rw-042**（Coltrane 8、Bach 作品卡 6、Henderson 4、Sutherland 3、Barbirolli 3、Jethro Tull 2、Serrat、Adams、Barry、Jerry Lee Lewis）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處（Aqualung 銷量、前四字撞）；主線補查 Crescent；Operatic Arias、Mediterráneo、Concerti 聲音薄寫。Barbirolli VW5 是 Philharmonia。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{1,2}.json,kv-before-rw-04{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{1,2}*`、onboarding manifest 同步 19 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 51 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。
@@ -91,7 +147,7 @@
 
 - **rw-017**（角松敏生 3、譚詠麟 4、越美晴 2、鄧麗君 2、鈴木弘 2、趙一豪、郭英男、野孩子 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 5 處；主線補查 趙一豪、生命之環（Apple Music 編輯介紹）、Gold Digger／Sea Breeze（Mikiki）、ディランにて、niyago、咒語、夜官巡場；《長江水》薄寫。
 - **rw-018**（閃靈 4、陳明章 3、陳慧嫻 2、陳綺貞 2、電気グルーヴ 2、東邪西毒、無間道、非常階段、頭脳警察 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 7 處；主線補查 東邪西毒、Sunglow、華盛頓砍倒櫻桃樹、我是雷光夏、華麗的冒險；天蠶變、陳慧嫻 2、阮嘸 等聲音薄寫。無留置。
-- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{7,8}.json,kv-before-rw-01{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{7,8}*`、onboarding manifest 同步。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{7,8}.json,kv-before-rw-01{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{7,8}*`、onboarding manifest 同步 21 處（15＋6）。
 - **驗證**：QA 0 問題（殘留為日文原題、盤名、金庸寫法誤報）；`kv-token-check` exit 0，KV 120 鍵 bulk put Success、回讀逐字一致、front-check 前台 60/60。WebSearch 約 105 次（研究 83、主線 22）。
 - **待店主處理**：鈴木良雄《Touch of Rain》seed 年份 1985，MusicBrainz 首發 1986-03-21（簡介寫 1986）；陳小雲《舞女》seed 年份 1984，中英文維基 1985（簡介寫 1985）。seed 未改。
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-019、rw-020 上線（60 張，r10）
@@ -132,7 +188,7 @@
 - **範圍**：經典度≥4 層尾段（The June Brides … Young Jeezy）、CJK 層（Youth Lagoon … 林強）與「其餘」層開頭（桑原あい … Abdullah Ibrahim Trio），8 批 × 50 張，全部改稿上線，unchanged 0。
 - **審稿**：主線逐張審，共改 44 處（037:6、038:5、039:3、040:2、041:7、042:6、043:6、044:9）。主要是殘留曲長／盤號／復刻版本、鉤子與正文重複、殘句、假名與中文間多餘空格。
 - **新裁定**（寫進 `rulings.md` pl-041）：舊稿只有單一來源的評價（某報紙、某網站、某樂評），寫作層只能刪或保留「有樂評稱」程度，**不得升格成「常被視為」**；pl-044 起派工詞已加這句。
-- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-03{7,8,9}.json,review-pl-04{0..4}.json,kv-before-pl-0{37..44}.json}`、`desc-tools/batches/{cards,output}/pl-0{37..44}*`、onboarding manifest 同步。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-03{7,8,9}.json,review-pl-04{0..4}.json,kv-before-pl-0{37..44}.json}`、`desc-tools/batches/{cards,output}/pl-0{37..44}*`、onboarding manifest 同步 21 處（15＋6）。
 - **驗證**：每批 QA 硬傷僅剩誤報（器材「N 軌」、日文漢字、舊稿年份轉寫）；KV bulk put Success、回讀逐字一致（CJK 批含 desc4，pl-042 57 鍵、pl-043 100 鍵、pl-044 88 鍵）；前台 400/400，CURATED 0。pl-042 Ακρίτας 一度以 241 字寫入，當場壓到 239 重寫。
 
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-003、rw-004 上線（60 張，s2）
@@ -190,7 +246,7 @@
 ### 2026-12-01｜dip-vinyl-shop｜desc-polish s2：pl-005～012 上線 400 張
 
 - **範圍**：一般卡簡介輕修線（不上網、只刪改現行句子）第 2 個工作階段，經典度≥4 層 Andy Stott … Dock Boggs，8 批 × 50 張。
-- **做法**：每批 2 支 Opus 寫作（各 25 張）→ `pl.mjs qa` → 主線逐張審（換掉拿封套、藝名、單曲冷知識、客座名單、曲長當材料的鉤子；刪軌序、版本差異、日期到日）→ KV bulk put → 回讀 → 前台比對 → manifest 同步。
+- **做法**：每批 2 支 Opus 寫作（各 25 張）→ `pl.mjs qa` → 主線逐張審（換掉拿封套、藝名、單曲冷知識、客座名單、曲長當材料的鉤子；刪軌序、版本差異、日期到日）→ KV bulk put → 回讀 → 前台比對 → manifest 同步 21 處（15＋6）。
 - **結果**：400 張改稿全上線（KV 400 鍵 desc2），回讀 400/400、前台 400/400、CURATED 0；審稿改 50 處（各批明細見 `rulings.md`）；manifest 同步 218 處。寫作層 flag 3（Aerial 重複卡兩張數字不一致→都拿掉數字；AWB「同名單曲」）。
 - **QA 誤報照收**：國字年份轉阿拉伯數字（Indestructible、Blues-ette）、器材「16 軌錄音機」、Current 93 三島忌日（就是故事本身）。
 - **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-005～012.json,kv-before-pl-005～012.json}`、`desc-tools/batches/{cards,output}/pl-005～012*`、onboarding manifest 多檔。
