@@ -3016,3 +3016,23 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-135.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 16 處。
+
+## rw-136（30 張，經典度≥4：Meshell Ndegeocello 2、Meshuggah、Metro Area、Mette Henriette、Metá Metá、Mia X、Michael Angelo、Michael Bublé、Michael McDonald、Michael Prophet 2、Rabin、Rother、Seyer、Stearns、Tilson Thomas《Ives 4》、Wollny、Yonkers、Prokop、We'll Remember Komeda、Starmania、Petrucciani 2、Polnareff、DOOM Eternal、Microwave 2、Midnight Star、Kosz）— r68
+
+- 研究：3 支 Sonnet，WebSearch 14＋12＋13＝39 次；none 0。AllMusic、jazzmusicarchives、Qobuz、Sputnik、Revolver 403；Petrucciani《Music》英文維基與 Microwave 兩張越文專輯頁 404。
+- **主線補查**（extended WebSearch 10 次＋curl，facts 標【主線補查】）：Kosz（Jazz Forum 2017/12、JazzPRESS、Audiostereo：四首浪漫派改寫、整個鍵盤音域、Cecil Taylor 影子、波蘭廣播音樂廳錄音）→ sound ok；Petrucciani《Pianism》（AllMusic Yanow、Richard Cook）、《Music》（AllMusic：合成器退在背景）→ sound ok；Midnight Star（vocoder、synth funk）→ sound ok；Starmania（錄音地與 Berger 鍵盤）；Microwave 兩張（越文維基、Tuổi Trẻ）；Michael Prophet 兩張（Global Groovers、樂迷評論）；Stearns（維基、Electronic Music Critic 長笛動機、Scaruffi）→ sound ok；McDonald（AllMusic Rhodes、Omartian；UCR）→ sound ok。**薄寫上線**：Mia X 故事與聲音、Prophet 兩張、Chaosphere 故事、Rother 故事、Lối thoát 聲音、Prokop 聲音、Starmania 聲音、Midnight Star 無故事段。
+- 事實裁定：Meshell《No More Water》不寫 Giovanni 對談與醞釀十年，《Omnichord》不寫整理遺物翻出 Real Book（實為父親當年給她）；Meshuggah 不寫「兇到做不出更狠」；Metá Metá 不寫 Jazz Village；Michael Angelo 不寫洞穴、Tascam、Liberty 財務、acetate、500 張（鼓為 Frank Gautieri）；Bublé 不寫唯一原創歸功、第幾張；Metro Area 不寫「四張 12 吋彙整」；McDonald 發行時仍在 Doobie 告別巡演（舊稿「離團兩年」錯）；Mette Henriette 不寫與 Eicher 相遇地；Mia X 不寫榜位；《Serious Reasoning》不寫 Clinton Fearon、Santa Davis，只寫 McCook／Ellis；Rabin 不寫立體聲雙 LP、Ricci 唯一對照、1963 崩潰；Rother 不寫 Kraftwerk 履歷；Seyer 不寫 Aiello、Russo、廠牌；Stearns 不寫 Roswell；Wollny 不寫電動立式貝斯；Yonkers 1969 錄、1974 私壓、同時發四張（舊稿三張錯），不寫 500 張、25 美分；Komeda 致敬盤不寫八人帶鼓、小提琴聲道、錄音年月（1972／1973 兩說）；Polnareff 不寫 Jimmy Page、一人包辦；DOOM Eternal 不寫延誤交件；Lối thoát 不寫文化廳改詞、幾十首、11 首；Thời gian 不寫首數（Tiền Phong 9、舊稿 10）；Midnight Star 不寫 Wes Boatman；Kosz 不寫 flexatone（屬 Stańko 另張）、A／B 面。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 1 張 3 處，改動檔 `review-rw-136.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Michael Prophet《Righteous Are The Conqueror》 | 鉤子「1980 年的 Channel One 錄音室裡，Roots Radics 替一副新嗓子全力伴奏。」→「Roots Radics 在 Channel One 全力出動，替 Michael Prophet 伴奏。」；第二句「是牙買加歌手 Michael Prophet 的」→「是這位牙買加歌手 1980 年的」；「Radics 的節奏緩慢，常被形容為 roots 轉向 dancehall 時期的聲音」→「他的嗓音常被形容正適合 roots 轉向 dancehall 的那段時期」 | 他 1978 年已出單曲，「新嗓子」不準；QA 前四字與 Polnareff 撞；研究稿【主線補查】說的是嗓音、「緩慢」無出處 |
+
+其餘逐張四問無改，研究稿逐條對過：百歲冥誕發行與第三部致敬、第 67 屆葛萊美；父親給的 Real Book 與不看螢幕、首屆另類爵士獎；Rockdetector 4/4 對 23/16 與 Kidman「混亂」；tribal 年代偏愛舊 disco；ECM 首張首作雙專輯、二十出頭、約 13 人；摩洛哥街頭與阿拉伯音階、三天錄完、拉丁葛萊美入圍；No Limit 第一位女 MC 與金唱片；錄音室下班空檔、鼓以外自奏、Anthology 2015；「Debbie's record」與寧願有瑕疵；單飛感覺很怪、Toto 班底、〈Regulate〉；試音後改名、King Tubby 混音、〈Warn Them Jah〉近爵士；Heifetz→Galamian「沒有弱點」、MusicWeb 分毫不差與內涵質疑、近距收音尖銳；Liebezeit 鼓其餘一人、Plank 錄音室；Mom R&B 與 Tyler 在 SoundCloud 發現；夏夜沙漠到星際與長笛動機；兩位指揮、1965 完整首演、四分音鋼琴；em 改名、Mahler 字句、大鍵琴；玩具音調產生器與 sound on sound；Ur 與 Kainar、art rock、撤出通路；Komeda 的 Polanski 配樂、〈Kattorna〉中東色彩；舞台首演晚一年、追加曲目上電視、SNEP 鑽石；Gomez／Jackson、手風琴與高音薩克斯各一次；Lundvall 1970 年代的話、六週巡演；光州〈五月之歌〉、Padua 最精彩時刻；約 2000 份徵選、Ganganbaigal 最後錄音、鏈鋸怠速；Tiền Phong 越寫越甜；五六種編曲、錄三次、Album Vàng；肯塔基州立大學、雙白金、〈Slow Jam〉quiet storm；十二歲失明、唯一領銜錄音室專輯、隔年華沙墜樓。QA 殘留：Tilson Thomas 盤名是曲目名，照前例不加《》。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-136.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段（r68）WebSearch 合計 84 次（研究層 rw-135 30、rw-136 39，主線 15）。
