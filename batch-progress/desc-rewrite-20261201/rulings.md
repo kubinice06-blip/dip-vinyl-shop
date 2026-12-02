@@ -951,3 +951,44 @@
 - onboarding manifest 同步 6 處。
 - 本工作階段（r24）WebSearch 合計 49 次（研究層 rw-047 19、rw-048 28，主線 2）。
 - 過程備註：主線一度在研究層尚未交件時自行打出「研究完成」字樣並提前派出 rw-048 研究層（尖峰 6 支，仍在上限內），實際交件以代理回報與輸出檔為準，未影響稿件。
+
+## rw-041（30 張，經典度≥4：Brel、Thibaud & Cortot、Jaga Jazzist 2、James Carr、James Taylor 3、Janet Baker、Janet Jackson 4、Jane's Addiction、Janis Joplin、Heifetz、Horenstein、Jawbreaker 2、JAY-Z 3、Jarre、Jefferson Airplane 3、Jelly Roll Morton、Bock & Harnick 2、Jerry Lee Lewis）— r21（claude/desc-rewrite-r21）
+
+- 研究：3 支 Sonnet，WebSearch 9＋6＋3＝18 次；none 0。Gramophone、ADP、jazzmusicarchives 403。
+- **主線補查**（WebSearch 5 次，facts 標【主線補查】）：Surrealistic Pillow（Rolling Stone 三層和聲、Balin 木吉他配長笛、Kaukonen 獨奏）→ sound ok；Volunteers（多層吉他、Kaukonen 編聖詩）；Fiddler（Don Walker 配器）；Brel（Popp／Legrand 分工、收藏者站弦樂與爵士）；James Carr 搜尋無整張聲音資料。**The Pearls、She Loves Me、Brel、Carr 聲音薄寫上線**。
+- 事實裁定：Thibaud & Cortot 佛瑞 1927 倫敦、法朗克 1929 巴黎分開寫，婚禮／首演軼事刪；Baker《Sea Pictures》樂團 LSO（MusicWeb 2020 誤 Hallé）；Jaga Jazzist 不寫廠牌、耳鳴、搬芝加哥；Carr 不寫榜位；Heifetz 不用 Gramophone 摘要轉述；Horenstein 舊稿第八號首演整段刪；Morton 不寫軌數與「1902 發明爵士」；Fiddler 只寫 klezmer 與東歐色彩；She Loves Me 不寫 Don Walker、圓舞曲。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-041.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| James Taylor《JT》 | 鉤子「轉投 Columbia 的第一張，…」→「James Taylor 在這張唱得比過去都不拘謹。」，廠牌移第二句 | 鉤子不用廠牌 |
+| JAY-Z《Reasonable Doubt》 | 刪「與他最好的作品」 | 研究稿無具名出處 |
+
+其餘逐張四問無改：條件子句堆疊、Casals 三重奏、BBC 聽眾票選、九人疊樂器、Dan Penn 評價、7600 美元十天、樂評聽出疲倦、套曲重新流行、明尼阿波利斯錄音、〈星條旗〉1814、巡演崩潰、性的溝通、Avery 貝斯線、Joplin 過世、四段電影主題、遠處後號、矛頭指向龐克圈、站在吉他音箱前、販毒的代價、退休宣傳、《Annie》取樣、Mini-Pops 預設鍵、Garcia 玩笑、核戰史詩、反戰與農場並列、記譜的即興、乳品商對上帝、匿名筆友、Star-Club 收音。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-041.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 90 秒後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+
+## rw-042（30 張，經典度≥4：Jerry Lee Lewis、Jethro Tull 2、Serrat、Sutherland 3、Joe Henderson 4、Bach 作品卡 6、Adams、Barbirolli 3、John Barry、Coltrane 8）— r21
+
+- 研究：3 支 Sonnet，WebSearch 8＋6＋11＝25 次；none 0。Gramophone、AllMusic、CSM、NPR 403／503。
+- **主線補查**（WebSearch 3 次）：Crescent（uDiscover、Tidal：開場兩首抒情曲、〈Wise One〉鐘聲鋼琴轉拉丁中板）→ sound ok；Operatic Arias、Serrat 搜尋無新增，**Operatic Arias、Mediterráneo、Bach《Concerti》（199 字）聲音薄寫上線**。
+- 事實裁定：Bach 六張是作品卡（無指定版本），以作品本身寫，兩張平均律分寫全集與第一冊，舊稿「第二冊融合法義德」無據不用，Goldberg 失眠伯爵標「相傳、學者存疑」；經文歌 BWV 226 只寫 1729 年 10 月 Ernesti 葬禮（舊稿 10 月 24 日無據），Brahms 夏康名言無出處不寫；Barbirolli Vaughan Williams 5 是 1962 Philharmonia（派工特注誤寫 Hallé，研究層更正）、Elgar 1 只寫 1956–57、馬勒 9 不寫「繼 Beecham 之後」；Serrat 不寫 2004 票選、Eurovision、封殺六年；Jethro Tull 不寫遊民照片、白金、離婚；Henderson Vol. 2 不寫「四首別人寫」、Mode for Joe 不寫發行月份；Coltrane Vanguard 只寫 1961 年 11 月、《Impressions》不寫 DownBeat 論戰、《My Favorite Things》不寫「第一張高音」、〈Alabama〉與 King 悼詞寫成傳記說法、《Lush Life》不寫〈I Hear a Rhapsody〉人員；《與狼共舞》沿用台灣片名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-042.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jethro Tull《Aqualung》 | 刪「也是銷量最高的一張」 | 銷量雜項 |
+| Coltrane《"Live" at the Village Vanguard》 | 鉤子改「那段旋律在開始演奏前根本還沒構想出來，Coltrane 事後這麼說。」 | 與《Inner Urge》前四字撞 |
+
+其餘逐張四問無改：看彈琴多過聽唱、不是概念專輯、管弦樂團跟不上、海邊寫歌、向前輩女高音致意、Amina 難唱、唱紅《Lucia》後首張獨唱、兩首標準曲出自首作、Coltrane 節奏組、七人編制、沒有鋼琴的三重奏、改編自舊協奏曲、兩輪二十四調、C 大調前奏曲、低音線而非旋律、單旋律多聲部、葬禮經文歌、尼克森在世、樂團主動要求錄音、Beethoven 式 Adagio、戰時溫和交響曲、研究原住民音樂卻不用、A Love Supreme 前半年、兩個和弦、單聲道試聽帶、同一段錄音延後發行、雙低音模擬印度、〈Alabama〉、沒有鋼琴的三重奏標準曲。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
+- 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。

@@ -7,6 +7,13 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{7,8}.json,kv-before-rw-04{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{7,8}*`、onboarding manifest 同步 21 處（15＋6）。
 - **驗證**：`kv-token-check` exit 0；QA 0 問題；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 49 次（研究 47、主線 2）。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-041、rw-042 上線（60 張，r21）
+
+- **rw-041**（James Taylor 3、Janet Jackson 4、JAY-Z 3、Jefferson Airplane 3、Jaga Jazzist 2、Jawbreaker 2、Bock & Harnick 2、Brel、Thibaud & Cortot、Carr、Baker、Heifetz、Horenstein、Jarre、Morton、Jerry Lee Lewis 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處（JT 廠牌鉤子、Reasonable Doubt 無據評價）；主線補查 Surrealistic Pillow、Volunteers、Fiddler、Brel；The Pearls、She Loves Me、Brel、Carr 聲音薄寫。無留置。
+- **rw-042**（Coltrane 8、Bach 作品卡 6、Henderson 4、Sutherland 3、Barbirolli 3、Jethro Tull 2、Serrat、Adams、Barry、Jerry Lee Lewis）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處（Aqualung 銷量、前四字撞）；主線補查 Crescent；Operatic Arias、Mediterráneo、Concerti 聲音薄寫。Barbirolli VW5 是 Philharmonia。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{1,2}.json,kv-before-rw-04{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{1,2}*`、onboarding manifest 同步 19 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 51 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。

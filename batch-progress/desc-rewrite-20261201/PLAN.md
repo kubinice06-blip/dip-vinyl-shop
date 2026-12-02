@@ -85,8 +85,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-038 | 經典度≥4（Goblin … Helloween） | 30 | r19 | ✅ 上線 30（前台 30；無留置；主線補查 Haris Alexiou；Alexiou、Guy Clark、Anda、Aerial Ballet 聲音薄寫；CURATED 0） |
 | rw-039 | 經典度≥4（Henryk Górecki … Horace Silver） | 30 | | |
 | rw-040 | 經典度≥4（Hugh Mundell … Jacques Brel） | 30 | | |
-| rw-041 | 經典度≥4（Jacques Brel … Jerry Lee Lewis） | 30 | | |
-| rw-042 | 經典度≥4（Jerry Lee Lewis … John Coltrane） | 30 | | |
+| rw-041 | 經典度≥4（Jacques Brel … Jerry Lee Lewis） | 30 | r21 | ✅ 上線 30（前台 30；無留置；主線補查 Surrealistic Pillow、Volunteers、Fiddler、Brel；The Pearls、She Loves Me、Brel、Carr 聲音薄寫；CURATED 0） |
+| rw-042 | 經典度≥4（Jerry Lee Lewis … John Coltrane） | 30 | r21 | ✅ 上線 30（前台 30；無留置；主線補查 Crescent；Operatic Arias、Mediterráneo、Bach《Concerti》聲音薄寫；CURATED 0） |
 | rw-043 | 經典度≥4（John Coltrane … Jule Styne） | 30 | | |
 | rw-044 | 經典度≥4（Julius Eastman … Keith Jarrett, Gary Peacock, Jack DeJohnette） | 30 | | |
 | rw-045 | 經典度≥4（Keith Jarrett, Gary Peacock, Jack DeJohnette … Laurie Anderson） | 30 | | |
