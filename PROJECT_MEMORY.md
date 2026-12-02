@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-115、rw-116 上線（60 張，r58）
+
+- **rw-115**（Immortal Technique、Imrat Khan、Incognito 2、Incubus、India.Arie 2、Indian Ocean、Indian Summer、Indochine 2、Indra Lesmana、Indus Creed、Ingrid Michaelson、Ini Kamoze、Injury Reserve、Inner City、Intrusion、Iris DeMent、Irma Thomas、Iron & Wine、Iron Maiden 4、Irreversible Entanglements、Arditti《Freeman Etudes》2、Schweizer、Isis）：上線 30（回讀 30/30（60 秒後重讀）、前台 30/30，CURATED 0）；審稿改 4 張 5 處（補《》、壓字數、刪 Irma Thomas 無出處的「颶風後停擺」）；主線補查 Iris DeMent、Inner City、Incubus、Indochine《3》、Iron Maiden 2、Cage 2 等。
+- **rw-116**（Israel Vibration、Kertész、Ithaca、IU、Papasov、Iwan Fals 2、Izrael、J Balvin 2、J Dilla 3、J. Cole、J.J. Johnson、DeJohnette、Jack Johnson、Mittoo、Jackie Wilson 2、Jackson C. Frank、Dutronc、Jade Warrior、Jah Lion、Jah Wobble、Jaimie Branch 2、James、James Blake、James Booker）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿 0 改；主線補查 Overgrown、Jah Lion、Keep On Dancing、Have You Heard?、Izrael。
+- 無留置；無待店主處理。WebSearch 本工作階段 88 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{5,6}.json,kv-before-rw-11{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{5,6}*`、onboarding manifest 36 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-127、rw-128 上線（60 張，r64）
 
 - **rw-127**（Laika、Lakecia Benjamin 2、Lakeside、Lalah Hathaway、Lali Puna 2、Lamb、LH&R、LANDROID、Coryell、Larry Graham、Harlow《Hommy》、Levan、Norman、Laserdance、Laufey、Lauge、Marling、Garnier、Melchior、LaVern Baker、Lawrence English、Amar Akbar Anthony、Berman、Leadbelly、Leb i Sol、Lee Fields、Lee Morgan 2）：上線 30；主線補查 Lauge（廠牌頁證實 18 段現場錄音／8 聲道）、Lakeside（UK Vibe）；審稿改 7 張。
