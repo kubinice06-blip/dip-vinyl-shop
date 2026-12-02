@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-101、rw-102 上線（60 張，r51）
+
+- **rw-101**（Electrico、Arvanitaki、Elektric Music、Eliane Elias、Elisabeth Schumann、Eliza Carthy、Ella Mai、Ellen Allien、Ellie Goulding、Elliott Smith、Eloy、Elton John 4、《獅子王》、Eluvium 2、Elvin Jones、Elvis、Emancipator、Feuermann、Embrace、Viklický 2、Kirkby & Rooley、Emmylou Harris、Empire of the Sun、En Vogue、Poppe）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 13 張 19 處（補《》、刪榜位、評分兩說的評價、Kirkby 評語錯套）。
+- **rw-102**（Enya 4、Ansermet 3、EPMD 2、Ensemble Recherche 2、Enrique Iglesias、Enrique Morente、Enslaved、EP-4、Epik High、EPO、Erase Errata、Erasure、Eric B. & Rakim、Dolphy、Korngold、Erlend Øye、Ranglin、e.s.t.、Esoteric、Espers、Essential Logic、Esthero、Estrella Morente）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 2 張 4 處。
+- 無留置；薄寫：Kirkby & Rooley、Eliane Elias、Schumann、Eluvium 2、Furrer、Morente、Royal Ballet Gala、Essential Logic。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{1,2}.json,kv-before-rw-10{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{1,2}*`、onboarding manifest 32 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（殘留僅古典曲目名盤無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（兩批首讀皆傳播延遲）、front-check 前台 60/60。WebSearch 約 72 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜game-lab v6：店主 11-28 試玩回饋九條分四段做完上線（背景音樂、切磋改路人、挖寶攤、聲望不補滿＋耐聽第一場、王牌＝輔助牌＋debuff＋養成＋開局 5 張、手牌排法、熟客冷知識、新發燒配件 11 件）
 
 - **背景**：店主 11-28 試玩回饋九條（scratchpad `v6/PLAN.md`）＋11-30、12-01 追加（手牌排法、王牌獨立一格、老闆提示一直跳、「輔助牌讓對手牌組少一兩張…朝 debuff 想」）。分四段在預覽分支 `claude/v6-play`（claude-v6-play.dip-vinyl-shop.pages.dev）讓店主逐段試玩，12-02 店主「繼續做完」＝第 3 段點頭、第 4 段做完直接拼裝上線。各段報告 scratchpad `v6/s1～s4/FINAL.md`、裁定 `v6/PLAN.md`。

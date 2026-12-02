@@ -145,8 +145,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-098 | 經典度≥4（DJ Quik … Doug Carn） | 30 | | |
 | rw-099 | 經典度≥4（Doug Carn … Eagles） | 30 | | |
 | rw-100 | 經典度≥4（Earl Klugh … Electric Youth） | 30 | | |
-| rw-101 | 經典度≥4（Electrico … Enno Poppe） | 30 | | |
-| rw-102 | 經典度≥4（Enrique Iglesias … Estrella Morente） | 30 | | |
+| rw-101 | 經典度≥4（Electrico … Enno Poppe） | 30 | r51 | ✅ 上線 30（前台 30；無留置；主線補查 Eluvium 2、En Vogue、Kirkby & Rooley、Eliane Elias；Kirkby、Eliane Elias、Schumann、Eluvium 2 薄寫；CURATED 0） |
+| rw-102 | 經典度≥4（Enrique Iglesias … Estrella Morente） | 30 | r51 | ✅ 上線 30（前台 30；無留置；主線補查 Furrer、Epik High；Furrer、Morente、Royal Ballet Gala、Essential Logic 薄寫；Korngold 禁演年、Enslaved 年齡更正；CURATED 0） |
 | rw-103 | 經典度≥4（Ethel Smyth … Fantastic Negrito） | 30 | | |
 | rw-104 | 經典度≥4（Fantastic Plastic Machine … FKJ） | 30 | | |
 | rw-105 | 經典度≥4（Fleetwood Mac … Frank Loesser） | 30 | | |

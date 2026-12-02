@@ -2175,3 +2175,24 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-101.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 16 處。
+
+## rw-102（30 張，經典度≥4：Enrique Iglesias、Enrique Morente、Ensemble Recherche 2、Enslaved、Enya 4、EP-4、Epik High、EPMD 2、EPO、Erase Errata、Erasure、Eric B. & Rakim、Dolphy、Korngold、Erlend Øye、Ansermet 3、Ranglin、e.s.t.、Esoteric、Espers、Essential Logic、Esthero、Estrella Morente）— r51（claude/desc-rewrite-r51）
+
+- 研究：3 支 Sonnet，WebSearch 11＋11＋11＝33 次；none 0。AllMusic、Metal Archives、Progarchives、Pitchfork、WhoSampled、Tower、Gramophone 403；韓維基 404。
+- **主線補查**（WebSearch 2 次；Kairos 冊子 PDF 404、UE 403）：Furrer（Musica Austria／IRCAM：〈Aria〉1999 Witten 首演即本盤演出者、〈Gaspra〉1988 給 5–9 件樂器、音色與節奏型態）——演奏技法仍無具名來源，**薄寫上線**；Epik High（主題「對墮落、死亡與愛的觀察」、客席、NME〈Paris〉法式旋律、韓國大衆音樂賞入圍）→ sound 仍偏薄，不編鋼琴取樣。
+- 事實裁定：Morente 不拿《Homenaje》得獎當本張內容；Sciarrino 不寫「壓軸 13 人」；Enslaved 錄音時 Ivar 15 歲（舊稿「創團 15 歲」錯）、不寫命案；《Shepherd Moons》不寫「放不放得進《Watermark》」；《The Celts》原名《Enya》1987 年 2 月發行（卡單 1986，未改 seed）、1992 改名重發；Epik High「最後一張」寫成據說，지선 照韓文原名；EPMD 不寫拆夥與榜位；Erase Errata 有貝斯（Ellie Erickson），小號由 Hoyston 兼；Eric B. & Rakim 取樣以放克靈魂為主、約三分之一偏爵士，不寫拆夥；Korngold 納粹禁演 1933（舊稿 1931 錯）；Øye 不寫發行日；Royal Ballet Gala 是皇家歌劇院管絃樂團、Kingsway Hall；Ranglin 鋼琴 Monty Alexander（無 Ibo Cooper）；e.s.t. 不寫 techno、Jan Johansson、弓奏；Esoteric 不寫錄音天數；Esthero 不寫爵士小號；Estrella Morente 吉他手 Lagos、Sanlúcar 等四人，無 Vicente Amigo、Sabicas。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 張 4 處，改動檔 `review-rw-102.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Erasure《The Innocents》 | 刪「也是他們第一張英國冠軍專輯」 | 榜位屬雜項 |
+| Dolphy《Far Cry》 | 補兩處中英空格；「完全無伴奏」→「無伴奏」壓回 238 字 | 格式 |
+
+其餘逐張四問無改，研究稿逐條對過：鉤子取自故事／概念／聲音／地位（拉丁人非拉丁音樂、風琴代吉他、首演原班、安靜而緊繃、通風管風聲、日記、數百人聲聲部、BBC 一首變整套、水庫邊錄人聲、《昭和崩御》改名、墮落死亡與愛、Bear Mountain 寫歌、dubplate 鼓聲、Sugar Babe 起點、無調單音吉他、真弦樂進合成器流行、題材轉向戰爭街頭、無伴奏〈Tenderly〉、23 歲雙城首演、十城十製作人、透明織體、芭蕾出身、一段段錄出的晚會、雷鬼回到搖擺、Gagarin、效果器當主角、民謠變形到回授、兩支薩克斯風加牛鈴、trip-hop 混佛朗明哥、父親製作）。30 張前四字互異。QA 殘留：Furrer、Sciarrino 盤名是曲目名，照前例不硬加《》。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-102.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段 WebSearch 合計約 72 次（研究層 rw-101 32、rw-102 33，主線 7）。
