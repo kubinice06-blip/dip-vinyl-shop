@@ -1,5 +1,52 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-143、rw-144 上線（60 張，r72）
+
+- **rw-143**（Norman Connors、Nosaj Thing、NoSo、Nouvelle Vague、Novalis、NSYNC、Nusrat、NxWorries、N’Dambi、O.C.、O.P. Nayyar 2、O.V. Wright 2、Oberon、Objekt、Ocean Colour Scene、Oddział Zamknięty、ODESZA、Of Monsters and Men、Oistrakh 等《Triple Concerto》、Okkervil River、ODB、Ola Belle Reed、Old and New Dreams、OCMS、Oleta Adams、Neuwirth《Orlando》、Olive、Mtukudzi）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 2 張 3 處（Triple Concerto 爭議與清單措辭、Kashmir Ki Kali 單一榜單）；主線補查 Ola Belle Reed、Oleta Adams、Tuku Music、N’Dambi、C.I.D.。
+- **rw-144**（Olivia Dean 2、Newton-John、Rodrigo、Ollie & The Nightingales、Omar-S、Omara Portuondo、One Direction、Oneness of Juju、OPN、Onyx、Opal、Opeth、Orange Juice、Baobab、Ordo Rosarius Equilibrio、Orelsan、Organized Konfusion 2、Gencebay、Ornette 2、Orpheus、Fernández Fierro、Os Mutantes、Osibisa 2、Vänskä《Kullervo》、Otis Brown III、Otis Rush）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 4 張（Woyaya 鉤子禁詞與字數、Omar-S／Omara 單一樂評評價、Baobab「沉寂 15 年」）；主線補查 Fernández Fierro、Woyaya、Otis Rush、Ordo、Gencebay。
+- 無留置；無待店主處理。WebSearch 本工作階段 80 次（研究 68、主線 12）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{3,4}.json,kv-before-rw-14{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{3,4}-*`、onboarding manifest 30 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-137、rw-138 上線（60 張，r69）
+
+- **rw-137**（Weinberg《The Passenger》、Mighty Baby、Mighty Ryeders、Miguel 2、Atwood-Ferguson、Bosé、Dresch、MIKE、Oldfield《Ommadawn》、Mikey Dread 2、Miki Howard 3、Amnesia 原聲、Mild High Club、Millie Jackson、milo、Milt Jackson、Mina、MindSpring Memories、Riperton、Lambert 2、Freni《Don Carlo》、Vitous、Maisky、Mengelberg、Mississippi John Hurt）：上線 30，主線審稿改 9 張。
+- **rw-138**（Mistress Mary、Mitski、MJ Cole、MJ Lenderman、Moacir Santos 2、Moby、Mocca、Model 500、Moderat、Modern Jazz Big Band 65、Modern Talking、Modeselektor、Mogwai、Mohanik、Molly Tuttle、Momus 2、Monica 2、MONO 3、Monolake 3、Monoton、Caballé、Moodymann 2）：上線 30，主線審稿改 6 張。
+- 無留置；無待店主處理。WebSearch 本工作階段 68 次（研究 61、主線 7）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{7,8}.json,kv-before-rw-13{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{7,8}*`、onboarding manifest 32 處。
+- **驗證**：`kv-token-check` exit 0；`rw.mjs qa` 兩批 0 問題；KV bulk put Success、`rw.mjs verify` 30/30×2（首讀 0/30 傳播延遲）、`front-check` 前台 30/30×2（CURATED 0）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-133、rw-134 上線（60 張，r67）
+
+- **rw-133**（Marc Houle、Marc Moulin、Wasilewski 2、Belgrave、Marden Hill、Bliziński、Margo Price、Bethânia、Schneider 2、Yudina、Mariah Carey 5、Marian Anderson、Horne、Manson 2、Alsop、del Monaco、Marion Brown 2、Sumner、Marisa Monte 2、Marius Popp、Marj Snyder）：上線 30（重送後回讀 30/30、前台 30/30，CURATED 0）；審稿改 4 張（Houle 鉤子無出處、Marden Hill 比喻、Yudina 前四字撞、Snyder 研究限制進正文）；主線補查 Bliziński、Marden Hill、Popp。
+- **rw-134**（Dresser、Mark Murphy 2、Marlena Shaw、Dietrich、Marlene Kuntz、Maroon 5、Ambrosius、Martha & the Vandellas、Solal、Carthy、Simpson、Topley-Bird、Martinho da Vila、Brabbins、Gaye & Terrell、Halvorson 3、Mary Lou Williams 2、Mary Mary、Masta Ace、Master P、Shipp 2、Gendron、Ravel、Pollini、Mavis Staples）：上線 30（重送後回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張（補《》4、比喻、榜位）；主線補查 Pollini、Shipp。
+- 無留置；無待店主處理。WebSearch 本工作階段 65 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{3,4}.json,kv-before-rw-13{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{3,4}*`、onboarding manifest 31 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題（殘留古典曲目名不加《》照前例）；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-141、rw-142 上線（60 張，r71）
+
+- **rw-141**（Natacha Atlas、Lafourcade、Natalie Cole、Natalie Prass、Nate Morgan、Nate Smith、Milstein、Natural Snow Buildings、Naughty by Nature 2、Nazareth、Makhathini 3、Ne-Yo 2、Ned Doheny、Järvi《Stenhammar 2》、Neil Diamond、NELL、Melba、Nelly 2、Nena、Marriner、New Found Glory、New Risen Throne、NewJeans、Neşet Ertaş、Ngũ Cung）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張 25 處（多為補《》與壓字數；刪 Milstein 未證的作品結構句、NbN 鉤子更正取樣來源）；主線補查 Milstein、Nazareth、Natural Snow Buildings、Natalie Cole。
+- **rw-142**（Ngọt、Nick Cave 2、Nick Ingman、Nick Lowe、Nicki Minaj、Nico 2、Hodges & Hind、Night Lovell、Nightmares on Wax、Nightwish、Banerjee、Nina Simone 2、NIN 2、Nardini／Roger、Nisvanis 3、Nitty Gritty、No Doubt、No-Man、Noah Howard、Nocturnal Emissions、Noel Ellis、Noname、Noori、Norman Connors）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 5 張 7 處（刪無出處的「代表作」、Noori 作曲歸屬更正、兩處「常被」降級）；主線補查 Night Lovell、Nocturnal Emissions、Noori、Nisvanis 2、Banerjee。KV 第一次 bulk put 印 Success 卻沒生效，重寫一次才 30/30。
+- 無留置；無待店主處理。WebSearch 本工作階段 80 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{1,2}.json,kv-before-rw-14{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{1,2}*`、onboarding manifest 30 處。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-135、rw-136 上線（60 張，r68）
+
+- **rw-135**（Max Romeo、Vengerov、Maxine Brown、Maxïmo Park、Maze 4、Mazhar ve Fuat、Mazzy Star、MC5、McCoy Tyner 3、Mdou Moctar、Me'Shell 2、Meat Loaf 2、Medhane、Medicine、mei ehara、Melanie Martinez、Melody Gardot、Melody's Echo Chamber、Melvin Sparks、Melvins、Memphis Minnie、Memphis Slim、Mercan Dede）上線 30；主線補查 mei ehara、Melvin Sparks、Peace Beyond Passion、Max Romeo、Maze《Golden Time》；審稿改 7 張（4 張補《》、Memphis Minnie 去重複、Bat Out of Hell II 鉤子講清是 Steinman 的歌詞本）。
+- **rw-136**（Meshell 2、Meshuggah、Metro Area、Mette Henriette、Metá Metá、Mia X、Michael Angelo、Bublé、McDonald、Michael Prophet 2、Rabin、Rother、Seyer、Stearns、Tilson Thomas、Wollny、Yonkers、Prokop、Komeda 致敬、Starmania、Petrucciani 2、Polnareff、DOOM Eternal、Microwave 2、Midnight Star、Kosz）上線 30；主線補查 Kosz、Petrucciani 2、Midnight Star、Stearns、McDonald、Microwave 2、Prophet 2、Starmania；審稿改 1 張（Prophet《Righteous》鉤子與嗓音句）。
+- 無留置。**待店主處理**：Mazhar ve Fuat《Türküz Türkü Çağırırız!》seed 年份 1971 疑為 1973（土文維基、Shadoks；正文寫 1973，未改 seed）。WebSearch 本工作階段 84 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{5,6}.json,kv-before-rw-13{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{5,6}*`、onboarding manifest 36 處。
+- **驗證**：`rw.mjs qa` 殘留僅古典作品卡無《》（照前例）與一筆鉤子誤判；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-145、rw-146 上線（60 張，r73）
+
+- **rw-145**（Otis Spann、Ott、Out of the Blue、Owen Pallett、Ozzy 3、P!nk、P-MODEL、P. Mobil、P.M. Dawn、P.O.D.、Padres、Pale Saints、Pan Sonic、Panna Fredda、Panocha、Pantera、Pantha du Prince、Paolo Conte、Papa Roach、Paramore、Parliament、Parokya ni Edgar、PARTYNEXTDOOR 2、Passion Pit、Pat Benatar、Pat Metheny、Patrice Rushen）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 3 張 4 處（刪發行日、單曲榜位換取樣構成、Metheny 鉤子改保守）；主線補查 Ozzy 2、Padres、Parokya、Parliament。
+- **rw-146**（Patrice Rushen 2、Kopatchinskaja、Patrick Cowley 3、Patsy Cline、Patti Smith、Patty Griffin、Paul Bley 2、Paul Brady、Paul Desmond、McCartney 2、Oakenfold、Paul Simon 4、Paul Wall、Paulinho da Viola、Pavel Haas Quartet、Pearl Jam 2、People Under the Stairs、Pepe Romero、Percy Sledge、Pere Ubu、Perfect）：上線 30（回讀 30/30（重送後）、前台 30/30，CURATED 0）；審稿改 6 處（曲數雜項、Ligeti scordatura 對象更正、兩處鉤子雜項詞）；主線補查 Menergy、Tranceport、Pepe Romero。
+- 無留置；無待店主處理。WebSearch 本工作階段 73 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{5,6}.json,kv-before-rw-14{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{5,6}*`、onboarding manifest 26 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-115、rw-116 上線（60 張，r58）
 
 - **rw-115**（Immortal Technique、Imrat Khan、Incognito 2、Incubus、India.Arie 2、Indian Ocean、Indian Summer、Indochine 2、Indra Lesmana、Indus Creed、Ingrid Michaelson、Ini Kamoze、Injury Reserve、Inner City、Intrusion、Iris DeMent、Irma Thomas、Iron & Wine、Iron Maiden 4、Irreversible Entanglements、Arditti《Freeman Etudes》2、Schweizer、Isis）：上線 30（回讀 30/30（60 秒後重讀）、前台 30/30，CURATED 0）；審稿改 4 張 5 處（補《》、壓字數、刪 Irma Thomas 無出處的「颶風後停擺」）；主線補查 Iris DeMent、Inner City、Incubus、Indochine《3》、Iron Maiden 2、Cage 2 等。

@@ -177,20 +177,20 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-130 | 經典度≥4（Lorraine Ellison … Luedji Luna） | 30 | | |
 | rw-131 | 經典度≥4（Luiz Bonfá … Maddy Prior & June Tabor） | 30 | | |
 | rw-132 | 經典度≥4（Madlib … Marc Anthony） | 30 | | |
-| rw-133 | 經典度≥4（Marc Houle … Marj Snyder） | 30 | | |
-| rw-134 | 經典度≥4（Mark Dresser … Mavis Staples） | 30 | | |
-| rw-135 | 經典度≥4（Max Romeo … Meshell Ndegeocello） | 30 | | |
-| rw-136 | 經典度≥4（Meshell Ndegeocello … Mieczysław Kosz） | 30 | | |
-| rw-137 | 經典度≥4（Mieczysław Weinberg … Mississippi John Hurt） | 30 | | |
-| rw-138 | 經典度≥4（Mistress Mary … Moodymann） | 30 | | |
+| rw-133 | 經典度≥4（Marc Houle … Marj Snyder） | 30 | r67 | ✅ 上線 30（前台 30；無留置；主線補查 Bliziński、Marden Hill、Marius Popp；Yudina 薄寫 199，Anderson、Horne、Snyder、del Monaco、Sumner 等薄寫；CURATED 0） |
+| rw-134 | 經典度≥4（Mark Dresser … Mavis Staples） | 30 | r67 | ✅ 上線 30（前台 30；無留置；主線補查 Pollini／Quartetto Italiano、Shipp《EPR》；Dresser、Marlena Shaw、Dietrich、Gaye & Terrell、Mary Lou Williams 2 聲音薄寫；Ravel 只寫作品；CURATED 0） |
+| rw-135 | 經典度≥4（Max Romeo … Meshell Ndegeocello） | 30 | r68 | ✅ 上線 30（前台 30；無留置；主線補查 mei ehara、Melvin Sparks、Peace Beyond Passion、Max Romeo、Golden Time of Day；Maze《Inspiration》《Joy and Pain》、Maxine Brown、Mazhar ve Fuat 聲音薄寫，Medhane、Memphis Minnie 故事薄寫；**待店主處理：Mazhar ve Fuat seed 年份 1971 疑為 1973**；CURATED 0） |
+| rw-136 | 經典度≥4（Meshell Ndegeocello … Mieczysław Kosz） | 30 | r68 | ✅ 上線 30（前台 30；無留置；主線補查 Kosz、Petrucciani 2、Midnight Star、Stearns、McDonald、Microwave 2、Prophet 2、Starmania；Mia X、Prophet 2、Lối thoát、Prokop、Starmania 薄寫，Midnight Star 無故事段；Yonkers 1969 錄 1974 私壓；CURATED 0） |
+| rw-137 | 經典度≥4（Mieczysław Weinberg … Mississippi John Hurt） | 30 | r69 | ✅ 上線 30（前台 30；無留置；主線補查 Bags' Opus、Impromptus、Maisky、Don Carlo；MindSpring Memories 無故事段，Mighty Ryeders 故事、Bosé／Dresch／Wildheart／Maisky／Mina 聲音薄寫；Weinberg 釘不到錄音以作品寫；CURATED 0） |
+| rw-138 | 經典度≥4（Mistress Mary … Moodymann） | 30 | r69 | ✅ 上線 30（前台 30；無留置；主線補查 Mahogany Brown、My Diary、Saudade；MJB65 薄寫，Circus Maximus 聲音、Cinemascope／Gravity／You Are There 故事薄寫；Lenderman severe 重寫；CURATED 0） |
 | rw-139 | 經典度≥4（Mor Thiam … Muse） | 30 | | |
 | rw-140 | 經典度≥4（Music Emporium … Nat King Cole） | 30 | | |
-| rw-141 | 經典度≥4（Natacha Atlas … Ngũ Cung） | 30 | | |
-| rw-142 | 經典度≥4（Ngọt … Norman Connors） | 30 | | |
-| rw-143 | 經典度≥4（Norman Connors … Oliver Mtukudzi） | 30 | | |
-| rw-144 | 經典度≥4（Olivia Dean … Otis Rush） | 30 | | |
-| rw-145 | 經典度≥4（Otis Spann … Patrice Rushen） | 30 | | |
-| rw-146 | 經典度≥4（Patrice Rushen … Perfect） | 30 | | |
+| rw-141 | 經典度≥4（Natacha Atlas … Ngũ Cung） | 30 | r71 | ✅ 上線 30（前台 30；無留置；主線補查 Milstein、Nazareth、Natural Snow Buildings、Natalie Cole；Lafourcade、Ne-Yo、NELL、Nena、Ngũ Cung、Ertaş 聲音，Doheny、Marriner、Melba 故事 薄寫；CURATED 0） |
+| rw-142 | 經典度≥4（Ngọt … Norman Connors） | 30 | r71 | ✅ 上線 30（前台 30；無留置；主線補查 Night Lovell、Nocturnal Emissions、Noori、Nisvanis 2、Banerjee；Night Lovell、Banerjee 故事，Nisvanis 2006／2016 聲音，Nick Ingman、Noname、Nitty Gritty 薄寫；CURATED 0） |
+| rw-143 | 經典度≥4（Norman Connors … Oliver Mtukudzi） | 30 | r72 | ✅ 上線 30（前台 30；無留置；主線補查 Ola Belle Reed、Oleta Adams、Tuku Music、N’Dambi、C.I.D.；Nosaj Thing、NxWorries、O.V. Wright 2、Objekt、ODESZA、Of Monsters and Men、Triple Concerto 故事薄寫；CURATED 0） |
+| rw-144 | 經典度≥4（Olivia Dean … Otis Rush） | 30 | r72 | ✅ 上線 30（前台 30；無留置；主線補查 Destrucción masiva、Woyaya、Right Place Wrong Time、Ordo Equilibrio、Bir Teselli Ver；Omara、Omar-S、Opal 故事、Orpheus、Osibisa 同名、Gencebay 聲音薄寫；CURATED 0） |
+| rw-145 | 經典度≥4（Otis Spann … Patrice Rushen） | 30 | r73 | ✅ 上線 30（前台 30；無留置；主線補查 Blizzard of Ozz、No More Tears、Padres、Parokya、Parliament；Padres 故事聲音、Mobilizmo 聲音、O.T.B.、Pale Saints、Panocha 故事、Paramore、Parokya 聲音薄寫；Heartland 是 Czech Symphony Strings、80/81 錄於奧斯陸；CURATED 0） |
+| rw-146 | 經典度≥4（Patrice Rushen … Perfect） | 30 | r73 | ✅ 上線 30（前台 30；無留置；主線補查 Menergy、Tranceport、Pepe Romero；Pepe Romero 只寫曲子與編制、Percy Sledge、Perfect、Tranceport、Wave 聲音薄寫；Kopatchinskaja 改正 Ligeti scordatura 對象；CURATED 0） |
 | rw-147 | 經典度≥4（Perfume Genius … Phyllis Hyman） | 30 | | |
 | rw-148 | 經典度≥4（Piano Magic … Porter Robinson） | 30 | | |
 | rw-149 | 經典度≥4（Potato … Queen） | 30 | | |

@@ -1,0 +1,86 @@
+[
+ {
+  "key": "mighty baby|mighty baby",
+  "old": "組成，這是他們 1969 年的首張專輯。",
+  "new": "組成，《Mighty Baby》是他們 1969 年的首張專輯。",
+  "why": "QA 無《》"
+ },
+ {
+  "key": "mighty baby|mighty baby",
+  "old": "，也有轉向鄉村搖滾的原音曲",
+  "new": "",
+  "why": "壓回 240"
+ },
+ {
+  "key": "miguel atwood-ferguson|les jardins mystiques vol.1",
+  "old": "2023 年由 Brainfeeder 發行這張，片名是法文的「神祕花園」，他把它定為",
+  "new": "2023 年由 Brainfeeder 發行《Les Jardins Mystiques Vol.1》，他把它定為",
+  "why": "QA 無《》；刪片名直譯壓字數"
+ },
+ {
+  "key": "milo|who told you to think??!!?!?!?!",
+  "old": "這是主修過哲學的 milo 2017 年在自設廠牌 Ruby Yacht 發行的第三張專輯，標題改自 The Roots，也回應嫌他太裝的聽眾。",
+  "new": "《who told you to think??!!?!?!?!》是主修過哲學的 milo 2017 年在自設廠牌 Ruby Yacht 發行的第三張專輯。",
+  "why": "QA 無《》；刪標題由來壓字數"
+ },
+ {
+  "key": "mihály dresch quartet|mozdulatlan utazás",
+  "old": "，2000 年先在英國以《Riding the Wind》發行",
+  "new": "，2000 年發行",
+  "why": "版本雜項（11-18 重判理由即「講英國版」）"
+ },
+ {
+  "key": "miroslav vitous|infinite search",
+  "old": "捷克低音提琴手 Miroslav Vitouš 的首張個人作，陣中有 Herbie Hancock 與 John McLaughlin。《Infinite Search》1969 年錄於紐約，由 Herbie Mann 製作，介於 post-bop 與爵士融合之間，另有 Joe Henderson 的次中音與 Jack DeJohnette 的鼓。〈Freedom Jazz Dance〉被徹底重做，常被形容為低音提琴領著狂奔，電鋼琴與電吉他傾瀉無旋律的音串，次中音平靜漂浮。",
+  "new": "一首 Eddie Harris 的舊曲，被一位低音提琴手領著重做成一場狂奔。《Infinite Search》是捷克低音提琴手 Miroslav Vitous 的首張個人專輯，1969 年錄於紐約，由 Herbie Mann 製作，介於 post-bop 與爵士融合之間，陣中有 Herbie Hancock、John McLaughlin、Joe Henderson 與 Jack DeJohnette。〈Freedom Jazz Dance〉被徹底改造，常被形容為低音提琴在前方狂奔、DeJohnette 緊跟，鋼琴與電吉他傾瀉無旋律的音串，次中音在上方平靜漂浮。",
+  "why": "原鉤子只是陣容介紹、與第二句重複；改以〈Freedom Jazz Dance〉重做為鉤子；Vitouš 拼法統一為卡上 Vitous；刪無出處的「電鋼琴」"
+ },
+ {
+  "key": "mischa maisky|schubert: arpeggione sonata",
+  "old": "Maisky 揉弦濃、演奏偏響，與 Argerich 搭檔節拍更靈活。",
+  "new": "Maisky 一向以濃重的揉弦與飽滿的音量著稱，這張的速度也偏快、樂句推得較急。",
+  "why": "「節拍更靈活」研究稿無出處；揉弦與音量是他整體風格，改寫明；速度偏快照主線補查"
+ },
+ {
+  "key": "misha mengelberg|impromptus",
+  "old": "他從不把鋼琴當神殿，這場獨奏裡又是撥琴腔、又是吹口哨。",
+  "new": "撥琴腔、吹口哨，還在琴邊唱得像一隻 bebop 雞。",
+  "why": "「不把鋼琴當神殿」無出處的修辭；改用 Giddins 的描述"
+ },
+ {
+  "key": "miroslav vitous|infinite search",
+  "old": "一首 Eddie Harris 的舊曲，被一位低音提琴手領著重做成一場狂奔。《Infinite Search》是捷克低音提琴手 Miroslav Vitous 的首張個人專輯，1969 年錄於紐約，由 Herbie Mann 製作，介於 post-bop 與爵士融合之間，陣中有 Herbie Hancock、John McLaughlin、Joe Henderson 與 Jack DeJohnette。〈Freedom Jazz Dance〉被徹底改造，常被形容為低音提琴在前方狂奔、DeJohnette 緊跟，鋼琴與電吉他傾瀉無旋律的音串，次中音在上方平靜漂浮。",
+  "new": "一首 Eddie Harris 的舊曲，被低音提琴領著重做成一場狂奔。《Infinite Search》是捷克低音提琴手 Miroslav Vitous 1969 年在紐約錄的首張個人專輯，介於 post-bop 與爵士融合之間，陣中有 Herbie Hancock、John McLaughlin、Joe Henderson 與 Jack DeJohnette。〈Freedom Jazz Dance〉被徹底改造：低音提琴在前方狂奔、鼓緊跟，鋼琴與電吉他傾瀉無旋律的音串，次中音在上方平靜漂浮。",
+  "why": "壓回 240：刪製作人、「常被形容為」"
+ },
+ {
+  "key": "miguel atwood-ferguson|les jardins mystiques vol.1",
+  "old": "他自己拉小提琴、中提琴與大提琴，",
+  "new": "",
+  "why": "加《》後超字數，刪"
+ },
+ {
+  "key": "milo|who told you to think??!!?!?!?!",
+  "old": "，幾段近乎口語詩",
+  "new": "",
+  "why": "加《》後超字數，刪"
+ },
+ {
+  "key": "mischa maisky|schubert: arpeggione sonata",
+  "old": "，以 attacca 連成一氣",
+  "new": "",
+  "why": "超字數，刪"
+ },
+ {
+  "key": "miroslav vitous|infinite search",
+  "old": "被低音提琴領著重做成一場狂奔",
+  "new": "被重做成一場狂奔",
+  "why": "壓回 240"
+ },
+ {
+  "key": "miroslav vitous|infinite search",
+  "old": "、鼓緊跟，鋼琴與電吉他傾瀉無旋律的音串，次中音在上方平靜漂浮",
+  "new": "，鋼琴與電吉他傾瀉無旋律的音串，次中音平靜漂浮",
+  "why": "壓回 240"
+ }
+]

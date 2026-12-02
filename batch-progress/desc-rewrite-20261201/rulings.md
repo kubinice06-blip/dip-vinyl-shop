@@ -2993,6 +2993,244 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
 
+## rw-137（30 張，經典度≥4：Weinberg《The Passenger》、Mighty Baby、Mighty Ryeders、Miguel 2、Atwood-Ferguson、Bosé、Dresch、MIKE、Oldfield《Ommadawn》、Mikey Dread 2、Miki Howard 3、Amnesia 原聲、Mild High Club、Millie Jackson、milo、Milt Jackson、Mina、MindSpring Memories、Riperton、Lambert 2、Freni《Don Carlo》、Vitous、Maisky、Mengelberg、Mississippi John Hurt）— r69（claude/desc-rewrite-r69）
+
+- 研究：3 支 Sonnet，WebSearch 12＋11＋12＝35 次；none 只有 MindSpring Memories story（私人 Bandcamp 上傳，無介紹文）。Discogs API 401、AllMusic／WhoSampled／Gramophone 403、Pitchfork 封鎖、Fonó 連不上。
+- **主線補查**（extended WebSearch 4 次＋curl，facts 標【主線補查】）：Milt Jackson《Bags' Opus》（AllMusic Yanow：Jazztet 前夕、Golson 兩曲早期版本；Dusty Groove 編曲稜角）→ sound ok；Mengelberg《Impromptus》（FMP 官方 Bandcamp：1988/6/4 柏林錄、1990/7 發行；Giddins 撥琴腔、唱成 bebop 雞、吹口哨；The Wire 對歌曲形式的眷戀）→ what、sound ok；Maisky（Discogs：1984/1 La Chaux-de-Fonds；豆瓣：速度偏快）；Freni（Classics Today 四幕版首選、論壇共識樂團出色但平衡過前）→ story、sound ok。
+- 事實裁定：Weinberg 卡片錄音版本釘不到，以作品寫、不斷言指揮；舊稿「父母與妹妹在 Trawniki 遇害」查無出處不寫；Mighty Baby 不寫團名由 John Curd 建議與錄音日數；Mighty Ryeders 不寫 Sun Glo、Criteria、1994 復刻；Miguel《Kaleidoscope Dream》是 2012/9（舊稿 10 月錯），《Wildheart》R&B／嘻哈榜第 2（舊稿冠軍錯）；Bags' Opus〈I Remember Clifford〉〈Whisper Not〉都是 Golson 作品（舊稿錯）；Mengelberg 卡單年 1989 正文不寫（1988 錄、1990 發行）；Miki Howard 同名不寫爵士；Hurt 不寫「三指法」與曲數；Lambert 不寫首週銷量與白金週數。
+- 薄寫：MindSpring Memories（無故事段）、Mighty Ryeders 故事、Bosé／Dresch／Wildheart 聲音、Maisky 聲音、Mina 聲音。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 張，改動檔 `review-rw-137.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Mighty Baby 同名 | 補《Mighty Baby》；刪「也有轉向鄉村搖滾的原音曲」壓字數 | QA 無《》 |
+| Atwood-Ferguson《Les Jardins Mystiques Vol.1》 | 補《》；刪片名直譯與「自己拉小提琴、中提琴與大提琴」 | QA 無《》、壓回 240 |
+| milo | 補《》；刪標題改自 The Roots、「幾段近乎口語詩」 | QA 無《》、壓回 240 |
+| Dresch《Mozdulatlan Utazás》 | 「2000 年先在英國以《Riding the Wind》發行」→「2000 年發行」 | 版本雜項（重判理由即「講英國版」） |
+| Vitous《Infinite Search》 | 鉤子原是陣容介紹、與第二句重複 → 改以〈Freedom Jazz Dance〉重做成狂奔為鉤子；Vitouš 拼法統一為卡上 Vitous；刪無出處的「電鋼琴」與製作人 | 研究稿 sound 事實 |
+| Maisky《Arpeggione》 | 「揉弦濃、演奏偏響，與 Argerich 搭檔節拍更靈活」→「一向以濃重的揉弦與飽滿的音量著稱，這張的速度也偏快、樂句推得較急」；刪 attacca | 「節拍更靈活」無出處；揉弦音量是他整體風格評價 |
+| Mengelberg《Impromptus》 | 鉤子「他從不把鋼琴當神殿」→「撥琴腔、吹口哨，還在琴邊唱得像一隻 bebop 雞」 | 原句是無出處的修辭；改用 Giddins 描述 |
+
+其餘逐張四問無改，研究稿逐條對過：郵輪上認出女囚與 Bach 夏康對抗圓舞曲、Head 倒閉與 IT 好評、avant soul 與 shoegaze 吉他、聖費爾南多谷、十四年約六十位樂手、壓低嗓音甩掉少女標籤、Griffin 與 Grappelli 傳統、dj blackpower 與 Elza Soares 取樣、母帶掉氧化層與愛爾蘭語詞句、工程師不能開口與 jingle、King Tubby 勸擴寫成歌、《Malcolm X》飾演 Holiday、新 Whitney Houston 定位、Levert 戀人製作、只用真實樂器採樣、三地住處三年、情婦與元配兩面、Baldwin 演講、Morricone 馬賽警笛、Stevie Wonder 忙《Songs in the Key of Life》、私家偵探父母、離婚雙碟、Karajan 交響曲式處理、1928 淡出與 Avalon 重新發現。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-137.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（未同步），稍後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
+
+## rw-138（30 張，經典度≥4：Mistress Mary、Mitski、MJ Cole、MJ Lenderman、Moacir Santos 2、Moby、Mocca、Model 500、Moderat、Modern Jazz Big Band 65、Modern Talking、Modeselektor、Mogwai、Mohanik、Molly Tuttle、Momus 2、Monica 2、MONO 3、Monolake 3、Monoton、Caballé《Lucrezia Borgia》、Moodymann 2）— r69
+
+- 研究：3 支 Sonnet，WebSearch 9＋8＋9＝26 次；none 0。Discogs API 401、Pitchfork 封鎖、AllMusic／AAJ 403、NPR 503。a、c 兩組共用暫存檔互相覆寫過一次，c 組自行搬回，主線核對三檔各 10 鍵無殘留。
+- **主線補查**（extended WebSearch 3 次，facts 標【主線補查】）：Moodymann《Mahogany Brown》（AllMusic Bush：disco dub＋tech-house；Yoyaku 灰塵感與爵士味；Endless Grooves 口白串連）→ sound ok；Mocca《My Diary》（維基、Last.fm、Indieaccent、Pophariini：swing／bossa nova、女孩日記視角、萬隆 indie 指標）→ story、sound ok；Moacir Santos《Saudade》（Jazz da Gama 思念伯南布哥；Dusty Groove 原聲電聲混用）→ story ok。
+- 事實裁定：MJ Lenderman 舊稿 severe（曲長開頭）整篇重寫為角色寫作；Moacir Santos《Maestro》錄音室是 A&R（舊稿 A&M 錯）、不寫「全出自他一個人」，《Saudade》不寫「帶家人回巴西走一趟」（查無出處）；Mitski 不寫「只有她與 Hyland 兩人」；Model 500 不寫 von Oswald 錄音工程、不寫「首張全長」；Modern Talking 榜位銷量整段不用（de 維基與舊稿矛盾）；Modeselektor 不寫取名由來；Mohanik 不寫口琴、鍵盤、青少年、紀錄片與發行年，選寺院因為有電；Molly Tuttle 葛萊美為最佳藍草專輯得獎；MJB65 不寫編制人數與成員日後地位；Caballé 不寫「不到一個月學會」「Callas 加 Tebaldi」；Mahogany Brown 不寫「整張幾乎沒有人聲」。
+- 薄寫：Modern Jazz Big Band 65（故事、聲音）、Momus《Circus Maximus》聲音、Monolake《Cinemascope》《Gravity》與 MONO《You Are There》故事。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張，改動檔 `review-rw-138.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| MONO《Hymn to the Immortal Wind》 | 鉤子「主角是一陣不朽的風」→「主題是一陣看不見的不朽之風」 | 研究稿只確認故事主題，「主角」無出處 |
+| Monolake《Gravity》 | 刪「比同年的《Cinemascope》更早問世」 | 發行先後無出處 |
+| Caballé《Lucrezia Borgia》 | 鉤子「換來 25 分鐘的起立鼓掌」→「贏得全場久久不停的起立掌聲」；「是RCA」補空格；刪「由」壓字數 | QA「分鐘」誤判（掌聲長度），改寫避開 |
+| Modeselektor《Happy Birthday!》 | 小寫英文標籤開頭改為「他們替自己貼的標籤是…」；補兩處中英空格；壓回 240 | 不成句 |
+| Modern Talking《The 1st Album》 | 「pad與」補空格 | fix-spacing |
+
+其餘逐張四問無改，研究稿逐條對過：送到 Elvis 手上與 Clarence White 主奏、走紅後回頭找根、雙簧管少年與 Mercury 入圍、虛張聲勢的男人們、教過 Baden Powell 與 baião／frevo、思念伯南布哥、Mott Street 公寓廉價器材與 Pazz & Jop 第 3、女孩日記、沒有 drop、Dellé 開口與 Hansa 真空管、東柏林一場拆兩張、六人假聲合唱、Seventeen Seconds 與 Spiderland、牛奶祝福器材、彎樹比喻、聖經與古羅馬題材、恐同報導與原名《The Homosexual》、Miss Thang 外號、轉向中速抒情、旅館房間寫曲與千羽鶴、磁帶嘶聲、夜裡車聲與 MIGROS 廣告人聲、DAT 直混與 Ableton、一個音就夠、福音 techno 與 Norma Jean Bell、對底特律最直白的頌歌。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-138.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 60 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+- 本工作階段（r69）WebSearch 合計 68 次（研究層 rw-137 35、rw-138 26，主線 7）。
+## rw-133（30 張，經典度≥4：Marc Houle、Marc Moulin、Wasilewski 2、Belgrave、Marden Hill、Bliziński、Margo Price、Bethânia、Schneider 2、Yudina、Mariah Carey 5、Marian Anderson、Horne《Semiramide》、Manson 2、Alsop《Mass》、del Monaco《Otello》、Marion Brown 2、Sumner、Marisa Monte 2、Marius Popp、Marj Snyder）— r67（claude/desc-rewrite-r67）
+
+- 研究：3 支 Sonnet，WebSearch 11＋5＋9＝25 次；none 0。AllMusic、Discogs、Juno、ECM、Gramophone、Qobuz 401／403；Discogs API 需 token。派工特注 a／b 分組邊界寫錯一張（Schneider《Evanescence》在 b），b 組照做無影響。
+- **主線補查**（extended WebSearch 3 次＋curl，facts 標【主線補查】）：Bliziński《The Wave》（JazzPRESS 波蘭爵士正典、Muzeum Jazzu：唯一個人專輯、選 Hall／Montgomery／Pass 常彈的標準曲、兩組節奏組、不滿錄音而自建錄音室）→ story、sound ok；Marden Hill《Cadaquez》（The Sho Fidelity él Records 指南：盤名取自達利隱居地、原名 Sixty Minute Man、lounge／配樂／巴洛克流行／cool jazz／衝浪拼貼、日本 cult）→ story、sound ok；Marius Popp（Soft Records 2013 再版頁含 1977 原版封底文：1976 錄、五重奏陣容、Enescu 編寫近 Gil Evans、〈Trifoiul cu cinci foi〉巴西風）→ story、sound ok。**薄寫上線**：Yudina（199，版本釘不到以她的 Mozart 整體寫）、Houle／Belgrave／Schneider《Coming About》故事、Moulin／Bethânia／del Monaco／Sumner 聲音、Anderson／Horne 故事與聲音、Snyder 身分與故事。
+- 事實裁定：Bethânia 不寫「第一位破百萬」（Clara Nunes 在前）；Wasilewski《Faithful》錄於盧加諾（舊稿琉森錯）；《Coming About》五首原創（舊稿七首錯）、Scott Robinson 吹低音薩克斯風另加特雷門琴；Moulin、Marden Hill、Snyder 舊稿 credit 全無出處不用；Bliziński 錄音年 1979／卡年 1980 不一，正文不寫年份；Houle 發行日兩說不寫；Yudina 不寫廠牌年份、不寫 Stalin 傳說；Anderson 不寫確切錄音年；Horne 不寫「第一份商業錄音」；Manson 不寫 Reznor 砸吉他與《滾石》引語；Mimi 不寫 Virgin 解約金；Monte《Mais》非全原創、《Verde…》不寫 Philip Glass；Popp 不寫三吉他三鼓手、女聲、曲長；Afternoon of a Georgia Faun 年份 1970／1971 兩說，寫「1970 年錄成」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張，改動檔 `review-rw-133.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Marc Houle《Restore》 | 鉤子「化名取自 Commodore 64…極簡 techno 也帶著電玩味」→「Magda 巡演時播了他在家做的曲子，Richie Hawtin 因此邀 Marc Houle 加入 Minus」；化名降為正文一句 | 「電玩味」無出處；鉤子改取故事 |
+| Marden Hill《Cadaquéz》 | 「把一大堆六〇年代配樂燉成一鍋，再用較新的設備重播」→「取材大量六〇年代電影配樂，再用較新的設備重新做出來」 | 比喻 |
+| Yudina《Mozart》 | 鉤子改以「彈 Mozart 時，」開頭 | 前四字與 Monte《Mais》相撞 |
+| Marj Snyder《Let the Son Shine》 | 鉤子「生平幾乎沒有記載」→「1971 年私壓的基督教民謠，三十多年後才被選輯重新翻出」；第二句寫明 Numero 2006 選輯；刪「〈Tick Tock〉的打擊像時鐘滴答」壓回 240 | 研究限制不進正文；比喻性描述 |
+
+其餘逐張四問無改，研究稿逐條對過：RA「教科書範例」、Moulin「不是爵士專輯」與調式 house、Eisler／Coleman／Pascoal 與 6/8–11/8、Stańko 節奏組與 Prince 下行音型、Belgrave Ray Charles／Motown 與 Rhodes→Moog→銅管、Bliziński Charlie Christian 系譜與 Czyż「不炫技」、Sun Studio 夜錄三天與賣車典當婚戒、Bethânia 浪漫轉身與 Rosinha de Valença、Gil Evans 助理三年與 Grammy 提名、Evanescence 盤名源自 Evans、Yudina「讓自己在 Mozart 與聽眾之間降到最少」與 Woolf 偏硬偏脆、Carey 五張（哨音 melisma 與 Idol、Music Box 低音區、Daydream 高音當質地、Butterfly 氣音與嘻哈製作、Mimi 卸下防備與樂團現場）、Boghetti 落淚、Arsace 女聲與〈Serbami ognor〉、尼采超人與紐奧良八個月、Omēga／Alpha 與華麗搖滾、FBI 警告白宮與 Alsop 速度、Karajan 先錄沒有他的段落與 Blyth 比較、zomari 與木笛鳥鳴、Geechee 後裔與 Adzenyah、Fiddle King 與 Atkins、Mais 加法與總和、五種顏色與 Pale Blue Eyes、Enescu 近 Gil Evans、Snyder 唱腔明朗篤定。QA 殘留：Yudina 盤名是曲目名，照前例不加《》。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-133.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote`，首送回讀 0/30，照前例**重送同一檔**（Success）後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+
+## rw-134（30 張，經典度≥4：Mark Dresser、Mark Murphy 2、Marlena Shaw、Dietrich、Marlene Kuntz、Maroon 5、Marsha Ambrosius、Martha & the Vandellas、Solal、Carthy、Martin Simpson、Topley-Bird、Martinho da Vila、Brabbins《Gothic》、Gaye & Terrell、Halvorson 3、Mary Lou Williams 2、Mary Mary、Masta Ace、Master P、Shipp 2、Gendron、Ravel《Daphnis》、Pollini & Quartetto Italiano、Mavis Staples）— r67
+
+- 研究：3 支 Sonnet，WebSearch 9＋14＋10＝33 次；none 0。AllMusic、jazzmusicarchives、Nova Brasil 403，Hyperion 頁只抓到導覽列，NPR 503。
+- **主線補查**（extended WebSearch 4 次＋curl，facts 標【主線補查】）：Pollini／Quartetto Italiano（Le Deblocnot'：DG 向 Philips 借來四重奏、1979 年 1 月、行板浪漫而嚴謹、諧謔曲鋼琴斷奏與犀利弦樂、錄音極佳）→ story、sound ok；Shipp《Expansion, Power, Release》（Free Jazz Collective：相較 2019 新作明顯近歌曲形式）。Dresser（找到的是 2014 現場評論，不屬本盤，不採）、Marlena Shaw（只有 Yanow 與 liner notes）補查無新料。**薄寫上線**：Dresser 聲音（以整體獨奏手法寫，不寫拾音器）、Marlena Shaw、Dietrich、Maroon 5、Martinho、Gaye & Terrell 聲音，Shipp《EPR》聲音（三人一貫聲音），Mary Lou Williams 2 張聲音。
+- 事實裁定：Ravel 卡池未釘錄音，只寫作品；Gendron 不寫 Prades、1945；Maneri 寫小提琴（維基兩張皆 violin）；Mavis 不寫 Nels Cline；Masta Ace 不寫廠牌倒閉原因；Master P 聲音用 PopMatters 808／Casio，不用舊稿「陽光放克」；Stolen Moments 不寫〈Birdland〉開錄前兩天抽掉；Kuntz 不寫「出院後親自指點」；Dietrich 不寫「最後一場」；Topley-Bird Mercury 為入圍；Martinho 不寫五百大名次；Gaye & Terrell 錄音橫跨 1966–67、含 Terrell 早先獨唱母帶；Dragon's Head 舊稿曲序錯；Solal 不寫九一一。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張，改動檔 `review-rw-134.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Mark Murphy《Stolen Moments》 | 「這張同名專輯」→「同名專輯《Stolen Moments》」；刪〈Birdland〉未獲授權一句 | 補《》；授權雜項 |
+| Dietrich《in London》 | 「它 1965 年發行」→「《Marlene Dietrich in London》1965 年發行」；刪雜耍開場與舞群換裝、男歌手的歌；「合作的最後一個演出季」→「最後一季」 | 補《》，壓回 240 |
+| Solal《NY-1》 | 補《》盤名；刪「克服航班受阻」「2003 年由 Blue Note 發行」；首夜一句與節奏一句精簡 | 補《》，發行雜項，壓回 240 |
+| Martin Carthy 同名 | 「這張 1965 年的同名首作由他」→「《Martin Carthy》是他 1965 年的同名首作，自彈」；刪 Paul Simon 嫌隙 2000 年化解 | 補《》；人際軼事與專輯無關 |
+| Mavis Staples | 「悶燒般的嗓音」→「嗓音」 | 比喻 |
+| Master P《Ghetto D》 | 「第二週衝上」→「登上」 | 榜位細節 |
+
+其餘逐張四問無改，研究稿逐條對過：Dresser 按點上下兩音與悼 Mingus、Clarke–Boland 八人與科隆第四天、Nelson 填詞擱近十年與 12/8、Blue Note 首位女歌手與蒙特勒首秀、Yanow「幾乎每個音都彎」、Bacharach 遮住音域與 Seeger／Dylan、〈Sonica〉宣言與鼓棒學自 Sonic Youth、Jane 命名與 The Police、Floetry 後自寫自製與〈Sour Times〉、〈Jimmy Mack〉擱兩年與 merengue 節拍、Stewart shuffle、Carthy 只唱英格蘭老歌與 Swarbrick、BBC Radio 2 最佳專輯與 lap steel、Tricky〈Ragga〉與 Homme、軍政府否決森巴與 cuíca／法國號、54 行譜表與台外銅管、Funk Brothers、Halvorson 三張（疫情鉛筆譜紙與 Mivos、加密歌詞與 Kidambi 卡納提克、吉他貝斯鼓與 Sharrock 刮奏）、Williams 掌控與 Coltrane 浪潮、無調落到放克與 McCoy Tyner、讚美詩配世俗節拍與 Mayfield 取樣、出獄青年進嘻哈學校與 jeep beat、PopMatters「又響又快又失控」、無鼓近歌曲形式、十二段組曲補〈Solitude〉、Edison Award 與 spiccato、〈日出〉山洞露水與無詞合唱、五位義大利人與 1980 解散、A.V. Club「歷久而非復古」。QA 殘留：Gendron、Pollini 盤名是曲目名，照前例不加《》。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-134.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，兩次回讀 0/30，照前例**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 21 處。
+- 本工作階段（r67）WebSearch 合計 65 次（研究層 rw-133 25、rw-134 33，主線 7）。
+## rw-141（30 張，經典度≥4：Natacha Atlas、Lafourcade、Natalie Cole、Natalie Prass、Nate Morgan、Nate Smith、Milstein、Natural Snow Buildings、Naughty by Nature 2、Nazareth、Makhathini 3、Ne-Yo 2、Ned Doheny、Järvi《Stenhammar 2》、Neil Diamond、NELL、Melba、Nelly 2、Nena、Marriner《布蘭登堡》、New Found Glory、New Risen Throne、NewJeans、Neşet Ertaş、Ngũ Cung）— r71（claude/desc-rewrite-r71）
+
+- 研究：3 支 Sonnet，WebSearch 14＋9＋12＝35 次；none 0。AllMusic、Gramophone、Presto、Qobuz、NME、Discogs、Metal Archives、namu、AOTY 個人評論頁 403。
+- **主線補查**（extended WebSearch 6 次＋WebFetch，facts 標【主線補查】）：Milstein（MusicWeb：Philharmonia／Barzin 1959 年 10 月、晶瑩輕巧乾淨不浪漫）→ sound 補足；Nazareth（Louder：Charlton 自製、九天、肯特郡啤酒花烘乾窯、牛鈴；Metal Music Archives 藍調 riff）→ sound ok；Natural Snow Buildings（ProgArchives 家中八軌、Students of Decay 2008 再發行、woodlanddecay 木吉他與被壓低的人聲、AOTY 157 分鐘兩碟）→ story、sound ok；Natalie Cole（AllMusic Curtom／Universal、Richard Evans、福音味；Christgau）→ sound ok；Lafourcade 搜一次無樂器細節。**薄寫上線**：Lafourcade、Ne-Yo《In My Own Words》、NELL、Nena、Ngũ Cung、Ertaş 聲音，Doheny、Marriner、Gedida、Nate Morgan、NbN 同名故事，Melba what／story，New Risen Throne 聲音只用整個計畫語氣。
+- 事實裁定：Milstein 是 Philharmonia／Barzin 1959（不寫 Abbey Road、單聲道立體聲）；NbN 1991 同名非首作（1989 年以 The New Style 出過一張）；Nate Morgan 不寫師承、一生三張、中風；Gedida 不寫單曲榜 16；NSB 不寫 25 首、50 套、Digitalis，地名 Vitré／Vitry 兩說不寫；Makhathini《Modes》不寫 Msaki／amahubo、《Ntu》不寫 Penny Lane 與發行日；Järvi 1984 是 BIS、哥特堡交響、交響曲為 1983 現場（非 DG）；Doheny 不掛 yacht rock；Neil Diamond 不寫四聲道與 30 人樂團；NELL 的 Seo Taiji 照訪談（給過聲音意見）；Melba 不指名合集，甜點與 1920 廣播刪；Ertaş《Gönül Dağı》是 Kalan 1999《Külliyat》一輯、收 1969–1974 舊錄音；Nena 不寫榜位；Marriner 寫 1981 年發行、Szeryng 只獨奏二、五號；New Risen Throne 成員拼 Stiehl；Ngũ Cung 不用 Hanoi Times 摘要條。
+- 派工失誤：寫作特注把 Makhathini《uNomkhubulwane》誤標在第二組，實為第 14 張由第一組寫；第二組未重寫，無重複。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 13 張 25 處，改動檔 `review-rw-141.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Milstein | 第二句改「《Mendelssohn: Violin Concerto》是 Nathan Milstein 1959 年 10 月與 Philharmonia Orchestra、指揮 Leon Barzin 錄下的孟德爾頌……」；刪「作品本身也不照慣例，極短引子後……第一主題。」 | QA 無《》；研究稿標該條「舊簡介所述，未另證」，且講作品不講錄音 |
+| Ne-Yo《Year of the Gentleman》 | 鉤子刪「，這張唱片從標題到形象都是西裝」、「這是他」→「《Year of the Gentleman》是他」；刪「他自己掛名執行製作，」 | QA 無《》；壓字數 |
+| Ned Doheny | 「這是」→「《Hard Candy》是」；「絕版多年，二手價一路走高」→「後來絕版、價格高漲」；刪「電台友善的」 | QA 無《》；壓字數 |
+| Järvi | 「這是」→「《Stenhammar: Symphony no. 2》是」；刪「第二號寫於 1911 至 1915 年，」「，第一樂章強度尤其高」 | QA 無《》；壓字數 |
+| Neil Diamond | 「這是」→「《Hot August Night》是」；刪「，老歌都重新編過」 | QA 無《》；壓字數 |
+| NELL | 「這是……也是進入 Seo Taiji 旗下廠牌後的首作，由 Seo Taiji 製作」→「《Let It Rain》是……，由 Seo Taiji 製作」 | QA 無《》；廠牌句刪 |
+| Nelly 2 張 | 「這是他」→「《Country Grammar》是他」「《Nellyville》是他」 | QA 無《》 |
+| Nena | 「同名首張專輯」→「同名首張專輯《Nena》」 | QA 無《》 |
+| Marriner | 「這是」→「《Bach: Brandenburg Concertos》是」；「Petri等人。六首編制各不相同……古大提琴。」→「Petri 等人。」 | QA 無《》；fix-spacing；編制講作品不講錄音 |
+| New Found Glory | 「這是」→「《Sticks and Stones》是」；刪「，〈Singled Out〉以電子前奏開場」 | QA 無《》；壓字數 |
+| New Risen Throne | 「是羅馬人 Gabriele Panci 以 Stiehl 為名經營的……這張 2007 年的專輯」→「是 Stiehl 經營的……2007 年的《Whispers of the Approaching Wastefulness》」；刪「，也是一系列概念配樂的起點」 | QA 無《》；壓字數 |
+| NewJeans | 「這是」→「《New Jeans》是」；刪「〈Attention〉在團員名單公布前就直接放出 MV」 | QA 無《》；發行雜項 |
+| NbN 同名 | 鉤子「〈ABC〉的鋼琴與人聲」→「〈ABC〉的取樣」 | 研究稿只說〈O.P.P.〉取樣〈ABC〉，「鋼琴與人聲」是 Boney M. 那條 |
+| Natural Snow Buildings | 鉤子「在家中用八軌機錄出」→「在自己家裡錄出」 | QA 鉤子雜項誤判（軌） |
+
+其餘逐張四問無改，研究稿逐條對過：Gedida 4/4 與 9/8、Encyclopedia of Popular Music「自然混合」；Lafourcade 三年 30 首、感情結束、拉丁葛萊美與第 58 屆葛萊美；Cole 的 Franklin 婉拒曲、首位非裔最佳新人；Prass 的 Spacebomb；Morgan 雷根時代之初、後 Coltrane；Kinfolk 訪問雙親、10/8；NSB 巴黎大學相識；Nazareth McCafferty talk box、tabla、以毒攻毒；Makhathini 三張各自的祖先通信、Ntu、女神與水；Doheny 客座名單；Järvi 現場掌聲、Brahms／Dvořák；Diamond 澳洲 1970 年代最暢銷、Tree People；NELL 600 小時；Melba 聲學錄音限制；Nellyville 回應批評、更好笑；Nena 滾石演唱會；NRT「uncompromising classic」；Ertaş「feryat」。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-141.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（未同步），稍後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-142（30 張，經典度≥4：Ngọt、Nick Cave 2、Nick Ingman、Nick Lowe、Nicki Minaj、Nico 2、Hodges & Hind《Ferneyhough》、Night Lovell、Nightmares on Wax、Nightwish、Nikhil Banerjee、Nina Simone 2、Nine Inch Nails 2、Nardini／Roger《Jungle Obsession》、Nisvanis 3、Nitty Gritty Dirt Band、No Doubt、No-Man、Noah Howard、Nocturnal Emissions、Noel Ellis、Noname、Noori、Norman Connors）— r71
+
+- 研究：3 支 Sonnet，WebSearch 13＋12＋9＝34 次；none：Night Lovell story、Banerjee story、Nisvanis《Гар хангалга》story／sound、《Нисдэг таваг》三塊全 none。Complex、Sputnik、AllMusic、Metal Archives、Discogs 網頁 403。
+- **主線補查**（extended WebSearch 5 次＋WebFetch，facts 標【主線補查】）：Night Lovell（Yahoo 製作人陣容 Dylan Brady、Blank Body、glocque；Come Up Show／Sputnik 摘要）→ story thin；Nocturnal Emissions（Bandcamp 介紹、Ayers 自評、樂團檔案頁摘要）→ sound ok；Noori（官網 2003 credits 與主題、Turyal 回顧文 Blur／Blink-182、烏爾都語）→ story、sound ok；Nisvanis《Нисдэг таваг》（mn 維基、zindaa 15 週年文：第三張、Pentatonic 2006 最佳專輯首度頒給搖滾樂團、〈Улаан хэрүүлч〉2005 最佳另類歌曲）→ what ok；《Хүчилтөрөгч》（zindaa：Hi-Fi 金唱片、蒙古第一張另類專輯）；Banerjee（MusicRepublic、Discogs：tabla 是 Swapan Chaudhuri）。**薄寫上線**：Night Lovell 故事、Banerjee 故事、Nisvanis 2006／2016 聲音（只用樂團整體 grunge 語氣）、Nick Ingman 故事聲音（商家文案）、Pink Friday、Let Love In 故事、Noname、Nitty Gritty 聲音、Noah Howard、Connors 故事。
+- 事實裁定：Ngọt 不碰 2024 停演爭議；《Murder Ballads》不寫銷量（舊稿「2000 年前逾百萬」錯）；Nick Lowe 不寫預算與一手包辦；Hodges & Hind 廠牌 NEOS；Night Lovell 不寫 SCPP 由來；Banerjee 的 tabla 是 Swapan Chaudhuri；Nisvanis 不寫 Galsansükh 改名、首支 MV、18 首、DVD、贊助、盤名直譯、成軍 20 年；Noori 不寫 1996 組團、13 首；Nocturnal Emissions 不寫盤名由來（單一說法）；Connors 不寫兩位貝斯手同場。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張 7 處，改動檔 `review-rw-142.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| NIN《The Fragile》 | 刪「後來常被視為他的代表作。」 | 研究稿無出處，寫作層自補 |
+| Noori | 「Ali Noor 包辦作曲、編曲與製作，也唱主唱、彈吉他與鍵盤」→「Ali Noor 擔任製作並寫下多數歌曲，主唱、吉他與鍵盤也都由他包辦」 | 官網 credits：Ali Hamza、Aqeel Rubi、Zehra Nigah、Channi 也寫了歌 |
+| No-Man | 「frippertronics與」補空格；「常被比作 Japan 與 Talk Talk」→「被樂評形容像 Japan 與 Talk Talk 的交叉」 | fix-spacing；研究稿只有一篇 1994 樂評 |
+| Night Lovell | 「常被視為全面升級的一張」→「被認為比前作全面進步」 | 只有 Yahoo 一篇 |
+| NIN《Pretty Hate Machine》 | 鉤子「錄音室打烊之後，Trent Reznor 才開始錄自己的歌」→「錄音室夜班的空檔，Trent Reznor 錄下自己的歌」 | 研究稿是夜班雜工趁空檔錄 demo；壓回 239 字 |
+
+其餘逐張四問無改，研究稿逐條對過：Ngọt 小學同學、60 天募款、披頭四＋Nirvana；Let Love In 的 PopMatters 鋼琴與軍樂鼓、Arctic Monkeys 翻唱；Murder Ballads 雷鬼〈Stagger Lee〉、Kylie 與 PJ Harvey；Ingman 為 Radiohead、Oasis 編曲；Lowe lo-fi 厚鼓；Pink Friday 各種人格、女性饒舌重回主流；Desertshore 喪母、Ari 演唱；The End 打給 Morrison 的電話、西德國歌、邦哥鼓；Hodges 親唱〈Opus Contra Naturam〉；Nightmares 微醺而非茫掉；Once 芬蘭最貴錄音、西塔琴；Banerjee Megh 深夜與 Re 從 Ma 滑下、全閉合 jawari；Pastel Blues 的 Hansberry 與 Malcolm X；Four Women 遭電台抵制；PHM「第一張工業樂歌手創作人專輯」、木塊取樣、人聲只錄兩遍；Fragile 北非小調；Jungle Obsession 以《叢林奇譚》為想像；Nisvanis 三張各自事實；Mr. Bojangles 車後箱、1963 Uncle Charlie；Tragic Kingdom ska 復興；No-Man 父母家錄音室；Judson Hall《Penguin Guide》標誌性錄音；Fruiting Body 職場對話與狗吠；Noel Ellis 馬爾頓地下室 1979 錄、1983 發行；Telefone 第一通電話、Airbnb、Pitchfork 第 27；Noori 青少年經典金曲；Connors Cobblestone 首作。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-142.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 印 Success，但數分鐘後回讀仍 0/30（KV 仍是舊稿）；同一檔再 bulk put 一次（Success）後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r71）WebSearch 合計 80 次（研究層 rw-141 35、rw-142 34，主線 11）。
+
+## rw-135（30 張，經典度≥4：Max Romeo、Vengerov、Maxine Brown、Maxïmo Park、Maze 4、Mazhar ve Fuat、Mazzy Star、MC5、McCoy Tyner 3、Mdou Moctar、Me'Shell 2、Meat Loaf 2、Medhane、Medicine、mei ehara、Melanie Martinez、Melody Gardot、Melody's Echo Chamber、Melvin Sparks、Melvins、Memphis Minnie、Memphis Slim、Mercan Dede）— r68（claude/desc-rewrite-r68）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋10＝30 次；none 0。AllMusic、Qobuz、Gramophone、Natalie、Tower 403，Discogs API 401。
+- **主線補查**（extended WebSearch 5 次＋curl，facts 標【主線補查】）：mei ehara《Sway》（TAP the POP、カクバリズム特設頁、HMV：辻村豪文首次製作、保留宅錄 demo 改成極簡帶律動編曲、歌聲透明帶混濁）→ story、sound ok；Melvin Sparks（AllMusic Unterberger、Dusty Groove：最帶藍調味的 soul-jazz 吉他、Spencer 管風琴）→ sound ok；Peace Beyond Passion（SoulBounce、AllMusic、Written in Music）→ sound ok；Max Romeo（Reggae-Vibes、AllMusic、Duff Guide）→ story、sound ok；Maze《Golden Time of Day》（AllMusic Henderson：不追 disco、平滑悠閒）→ sound ok。**薄寫上線**：Maze《Inspiration》《Joy and Pain》、Maxine Brown、Mazhar ve Fuat 聲音，Medhane、Memphis Minnie 故事。
+- 事實裁定：Mazhar ve Fuat 正文寫 1973（研究稿：土文維基、Shadoks；**卡單 year 1971 疑誤，待店主處理，未改 seed**），不寫 Aşık Veysel、四張 45 轉、出海；Maze 不寫 Lowry 取團名與費城組團年（兩說矛盾）；《Joy and Pain》只寫 Rob Base 套用副歌，不寫 ATCQ；Mazzy Star 不寫滾石星等（舊稿兩星錯，實為三星）與認證；Maxïmo Park 不寫 lo-fi 鼓機（鼓為真人）；Vengerov 鎖 1994/5 Abbey Road、Rostropovich／LSO，不寫 Gramophone 兩項；Meat Loaf 舊稿 Clive Davis、自掏腰包、522 週、多倫多被偷、Crosby 版稅不寫；Medhane 不寫 Medslaus／Navy Blue；Medicine 舊稿廠牌印刷整段不要；Mdou Moctar 不寫「首度推進西方廠牌」「後台一次錄完」；Memphis Minnie 不寫 Broonzy 引言；Memphis Slim《Gate of Horn》寫錄音室專輯（PopMatters；Analog Planet 說現場，採前者）；Gardot 不寫車禍、葛萊美；Melanie Martinez 不寫《The Voice》與首週銷量；Mercan Dede 不寫「四元素系列」、Globalfest。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張 11 處，改動檔 `review-rw-135.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Maxine Brown 精選 | 「這是英國 Kent 1990 年發行的精選，收的是」→「《Oh No Not My Baby》是英國 Kent 1990 年發行的精選，收」；刪「Brown 出身福音團，」 | QA 無《》；壓字數 |
+| Maze 首張 | 「錄成這張首作。Frankie Beverly 寫了」→「錄成首作《Maze featuring Frankie Beverly》。Beverly 寫了」；刪「專輯拿下樂團第一張金唱片。」 | QA 無《》；壓字數 |
+| Mazhar ve Fuat | 「這是 Mazhar Alanson」→「《Türküz Türkü Çağırırız!》是 Mazhar Alanson」；刪「勸他們的是廠牌的 Ergin Bener，」 | QA 無《》；壓字數 |
+| Mazzy Star | 「這是 Mazzy Star 1993 年」→「《So Tonight That I Might See》是 Mazzy Star 1993 年」；刪「別處有 slide 吉他與弦樂；」 | QA 無《》；壓字數 |
+| Memphis Minnie | 「1934–35 年分手後，她在」→「之後她在」 | 與鉤子重複講拆夥 |
+| Meat Loaf《Bat Out of Hell II》 | 鉤子「一本歌詞本被偷」→「Jim Steinman 的歌詞本被偷」；正文「由 Jim Steinman」→「由 Steinman」 | 研究稿：被偷的是 Steinman 的歌詞本 |
+
+其餘逐張四問無改，研究稿逐條對過：AllMusic 製作人換多位／文化訊息串起、Classical Music 夜曲拉近 adagio 與華彩流連、門廊聽孩子跳繩、Epworth／Warp 與水星獎入圍、Henderson 流行電台不理仍拿金唱片、Bogalusa Studio in the Country 與「可能最好」、標題曲 1989 英國重發第 57、Gaye 建議改名、Ergin Bener 勸改土耳其語、Roback 只關心故事、Landau 與 Marcus「缺低音」、東京獨奏悼 Coltrane、Nicholson 原音 Steinway、Inception 右手抒情與 Effendi、巡演空檔短場次與 highlife 式雙吉他、聖經書卷曲名與 Albumism neo soul、Rundgren 戲仿 Springsteen 與 A.V. Club 摩托車吉他、Time 音牆與雪橇鈴、Quietus「full-thought」、Laner 卡式四軌、辻村首次製作、童年愛哭被取笑、Mendoza 豎琴弦樂、Flying Lotus 錄音時間與動脈瘤延後、PopMatters Drop-D 車禍聲、Melrose 監製轉都會、PopMatters Murphy 短爆發獨奏、Womex 水環繞的伊斯坦堡、Christgau 慢而自白與 Coleman 鋼琴蓋過貝斯。QA 殘留：Vengerov 盤名是曲目名，照前例不加《》；Peace Beyond Passion 鉤子「曲名」為 QA 誤判（講的是曲名嵌聖經書卷的概念，非曲名體例雜項）。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-135.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+
+## rw-136（30 張，經典度≥4：Meshell Ndegeocello 2、Meshuggah、Metro Area、Mette Henriette、Metá Metá、Mia X、Michael Angelo、Michael Bublé、Michael McDonald、Michael Prophet 2、Rabin、Rother、Seyer、Stearns、Tilson Thomas《Ives 4》、Wollny、Yonkers、Prokop、We'll Remember Komeda、Starmania、Petrucciani 2、Polnareff、DOOM Eternal、Microwave 2、Midnight Star、Kosz）— r68
+
+- 研究：3 支 Sonnet，WebSearch 14＋12＋13＝39 次；none 0。AllMusic、jazzmusicarchives、Qobuz、Sputnik、Revolver 403；Petrucciani《Music》英文維基與 Microwave 兩張越文專輯頁 404。
+- **主線補查**（extended WebSearch 10 次＋curl，facts 標【主線補查】）：Kosz（Jazz Forum 2017/12、JazzPRESS、Audiostereo：四首浪漫派改寫、整個鍵盤音域、Cecil Taylor 影子、波蘭廣播音樂廳錄音）→ sound ok；Petrucciani《Pianism》（AllMusic Yanow、Richard Cook）、《Music》（AllMusic：合成器退在背景）→ sound ok；Midnight Star（vocoder、synth funk）→ sound ok；Starmania（錄音地與 Berger 鍵盤）；Microwave 兩張（越文維基、Tuổi Trẻ）；Michael Prophet 兩張（Global Groovers、樂迷評論）；Stearns（維基、Electronic Music Critic 長笛動機、Scaruffi）→ sound ok；McDonald（AllMusic Rhodes、Omartian；UCR）→ sound ok。**薄寫上線**：Mia X 故事與聲音、Prophet 兩張、Chaosphere 故事、Rother 故事、Lối thoát 聲音、Prokop 聲音、Starmania 聲音、Midnight Star 無故事段。
+- 事實裁定：Meshell《No More Water》不寫 Giovanni 對談與醞釀十年，《Omnichord》不寫整理遺物翻出 Real Book（實為父親當年給她）；Meshuggah 不寫「兇到做不出更狠」；Metá Metá 不寫 Jazz Village；Michael Angelo 不寫洞穴、Tascam、Liberty 財務、acetate、500 張（鼓為 Frank Gautieri）；Bublé 不寫唯一原創歸功、第幾張；Metro Area 不寫「四張 12 吋彙整」；McDonald 發行時仍在 Doobie 告別巡演（舊稿「離團兩年」錯）；Mette Henriette 不寫與 Eicher 相遇地；Mia X 不寫榜位；《Serious Reasoning》不寫 Clinton Fearon、Santa Davis，只寫 McCook／Ellis；Rabin 不寫立體聲雙 LP、Ricci 唯一對照、1963 崩潰；Rother 不寫 Kraftwerk 履歷；Seyer 不寫 Aiello、Russo、廠牌；Stearns 不寫 Roswell；Wollny 不寫電動立式貝斯；Yonkers 1969 錄、1974 私壓、同時發四張（舊稿三張錯），不寫 500 張、25 美分；Komeda 致敬盤不寫八人帶鼓、小提琴聲道、錄音年月（1972／1973 兩說）；Polnareff 不寫 Jimmy Page、一人包辦；DOOM Eternal 不寫延誤交件；Lối thoát 不寫文化廳改詞、幾十首、11 首；Thời gian 不寫首數（Tiền Phong 9、舊稿 10）；Midnight Star 不寫 Wes Boatman；Kosz 不寫 flexatone（屬 Stańko 另張）、A／B 面。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 1 張 3 處，改動檔 `review-rw-136.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Michael Prophet《Righteous Are The Conqueror》 | 鉤子「1980 年的 Channel One 錄音室裡，Roots Radics 替一副新嗓子全力伴奏。」→「Roots Radics 在 Channel One 全力出動，替 Michael Prophet 伴奏。」；第二句「是牙買加歌手 Michael Prophet 的」→「是這位牙買加歌手 1980 年的」；「Radics 的節奏緩慢，常被形容為 roots 轉向 dancehall 時期的聲音」→「他的嗓音常被形容正適合 roots 轉向 dancehall 的那段時期」 | 他 1978 年已出單曲，「新嗓子」不準；QA 前四字與 Polnareff 撞；研究稿【主線補查】說的是嗓音、「緩慢」無出處 |
+
+其餘逐張四問無改，研究稿逐條對過：百歲冥誕發行與第三部致敬、第 67 屆葛萊美；父親給的 Real Book 與不看螢幕、首屆另類爵士獎；Rockdetector 4/4 對 23/16 與 Kidman「混亂」；tribal 年代偏愛舊 disco；ECM 首張首作雙專輯、二十出頭、約 13 人；摩洛哥街頭與阿拉伯音階、三天錄完、拉丁葛萊美入圍；No Limit 第一位女 MC 與金唱片；錄音室下班空檔、鼓以外自奏、Anthology 2015；「Debbie's record」與寧願有瑕疵；單飛感覺很怪、Toto 班底、〈Regulate〉；試音後改名、King Tubby 混音、〈Warn Them Jah〉近爵士；Heifetz→Galamian「沒有弱點」、MusicWeb 分毫不差與內涵質疑、近距收音尖銳；Liebezeit 鼓其餘一人、Plank 錄音室；Mom R&B 與 Tyler 在 SoundCloud 發現；夏夜沙漠到星際與長笛動機；兩位指揮、1965 完整首演、四分音鋼琴；em 改名、Mahler 字句、大鍵琴；玩具音調產生器與 sound on sound；Ur 與 Kainar、art rock、撤出通路；Komeda 的 Polanski 配樂、〈Kattorna〉中東色彩；舞台首演晚一年、追加曲目上電視、SNEP 鑽石；Gomez／Jackson、手風琴與高音薩克斯各一次；Lundvall 1970 年代的話、六週巡演；光州〈五月之歌〉、Padua 最精彩時刻；約 2000 份徵選、Ganganbaigal 最後錄音、鏈鋸怠速；Tiền Phong 越寫越甜；五六種編曲、錄三次、Album Vàng；肯塔基州立大學、雙白金、〈Slow Jam〉quiet storm；十二歲失明、唯一領銜錄音室專輯、隔年華沙墜樓。QA 殘留：Tilson Thomas 盤名是曲目名，照前例不加《》。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-136.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段（r68）WebSearch 合計 84 次（研究層 rw-135 30、rw-136 39，主線 15）。
+
+## rw-145（30 張，經典度≥4：Otis Spann、Ott、Out of the Blue、Owen Pallett、Ozzy Osbourne 3、P!nk、P-MODEL、P. Mobil、P.M. Dawn、P.O.D.、Padres、Pale Saints、Pan Sonic、Panna Fredda、Panocha、Pantera、Pantha du Prince、Paolo Conte、Papa Roach、Paramore、Parliament、Parokya ni Edgar、PARTYNEXTDOOR 2、Passion Pit、Pat Benatar、Pat Metheny、Patrice Rushen）— r73（claude/desc-rewrite-r73）
+
+- 研究：3 支 Sonnet，WebSearch 10＋12＋11＝33 次；none 只有 Padres《Night》sound（主線補回）。AllMusic、Pitchfork、Inquirer、Rappler 403；Light in the Attic P-MODEL 頁 404。
+- **主線補查**（WebSearch 6 次＋curl，facts 標【主線補查】）：Blizzard of Ozz（Guitar World Max Norman 專訪：獨奏再疊兩軌分左右；Norman 1982 專訪：鼓貝斯節奏吉他同錄）→ sound ok；No More Tears（Louder：Baron／Purdell 整理編曲留大合唱位置、比八〇年代作品直接）；Padres《Night》（Sinema.SG：1997 年 Rock Records、〈November 91〉、吉他為主；Singapore Revisited：此前只有迷你專輯與單曲）→ what ok；Parokya（維基、Qobuz：Robert Javier 製作、少搞笑多認真歌）→ story ok；Parliament（Stereogum、Albumism：Wesley／Worrell 管樂編曲、歪斜管樂）→ sound ok。Mobilizmo 匈文樂評查無。搜尋摘要裡的「AMS 延遲 408ms」「Wylde 偏藍調鄉村搖滾」抓原頁對不上，沒進 facts。**薄寫上線**：Padres 故事與聲音、Mobilizmo 聲音（只寫匈牙利語硬搖滾）、O.T.B. 與 Pale Saints 故事、Panocha 故事（聲音取全集評論）、Paramore 聲音、Parokya 聲音。
+- 事實裁定：Heartland 管弦是 Czech Symphony Strings（派工特注 Czech Philharmonic 錯）；80/81 錄於奧斯陸 Talent Studio（派工特注紐約錯）；Before the Dawn 是 fusion、只有〈What's the Story〉偏放克；PARTYNEXTDOOR 2013 同名是 mixtape；TWO Billboard 200 最高 15（舊稿 19 錯，正文不寫）；Pale Saints Fryer 6 首／Norton 5 首（舊稿把 Norton 寫成主製）；Panna Fredda 先叫 I Vun Vun 才改名（舊稿順序反）；Otis Spann 的 Dirty Rivers 寫「一般認為」；Pan Sonic 不寫「第三張」與改名月份；Pantha du Prince 不寫「只有動物能察覺」；Panocha 不寫錄音日期與坎城獎；Parokya 不寫機場編盤名；Papa Roach 不寫 Iron Maiden 抄襲爭議；Passion Pit 不寫分送同學與英國榜位；Paolo Conte 盤名寫《Paolo Conte》（卡單括號年份是區分用）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 張 4 處，改動檔 `review-rw-145.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| P.O.D.《Satellite》 | 刪「發行日恰好是 9 月 11 日」 | 發行日到日屬雜項 |
+| P.M. Dawn《Utopian Experience》 | 「〈Set Adrift〉登上 Hot 100 冠軍」→「兩人在倫敦自己製作，取樣還拉到 The Beatles 與 Sly and the Family Stone」（兩步，第二步壓回 225 字） | 單曲榜位換成整張取樣構成與錄音經過 |
+| Pat Metheny《80/81》 | 鉤子「把 Haden 和 DeJohnette 第一次湊在一起」→「第一次找來 Haden 與 DeJohnette 當節奏組」 | 兩人首次合作只有單篇樂評說法，改成限於 Metheny 本人 |
+
+其餘逐張四問無改，研究稿逐條對過：酬勞不夠回芝加哥與整班人馬、Hallucinogen dub 重混後的首張、Blue Note 自組六重奏與 Van Gelder、農夫 Lewis 與小提琴迴圈、與 Sabbath 較勁、Rhoads 最後一張與 Louis Clark 弦樂、排練室即興的標題曲與 Lemmy 歌詞、化妝師電話簿與九歲的詩、反烏托邦 technopop 與音樂釘書機、審查與 -izmus 盤名、意識流饒舌與 Kraftwerk 取樣、Benson 鍵盤 loop 與 Eek-A-Mouse、Joe Ng 與〈November 91〉、Fryer／Norton 分頭製作、打字機箱與釣具盒、唱片未發樂團先散、全集的技術光澤、分地錄音與最低調弦、山崩村莊與教堂鐘聲、Fantini 合作與爵士電子並列、Handler 要生的龐克聲音、raw energy 與 Refused 引用、Worrell 鍵盤與歪斜管樂、首作太成功的怪盤名與〈Harana〉、OVO 第一位與暗沉 R&B、Disclosure〈Latch〉慢板化、禮儀書盤名與躁鬱症、錄得像現場與 Kate Bush 翻唱、奧斯陸與雙次中音、Monterey 十七歲與 fusion。QA 0 問題；30 張前四字互異。
+
+## rw-146（30 張，經典度≥4：Patrice Rushen 2、Kopatchinskaja、Patrick Cowley 3、Patsy Cline、Patti Smith、Patty Griffin、Paul Bley 2、Paul Brady、Paul Desmond、Paul McCartney 2、Paul Oakenfold、Paul Simon 4、Paul Wall、Paulinho da Viola、Pavel Haas Quartet、Pearl Jam 2、People Under the Stairs、Pepe Romero、Percy Sledge、Pere Ubu、Perfect）— r73
+
+- 研究：3 支 Sonnet，WebSearch 11＋10＋10＝31 次；none 0。AllMusic、Juno、Gramophone、Presto 細節頁 403；thereflex.nl 網路被擋。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Menergy（909originals：Vangelis 式合成器開場、脈動 electro riff、三次 drop）→ sound ok；Tranceport（EM Critic：Kinetic 在美國平價發行、此前只能買進口盤、替 Oakenfold 打開美國市場）→ story ok；Pepe Romero（classical-music.com：好評全指 1992 重錄版，與 1979 版不同）。**薄寫上線**：Menergy 故事、Wave 聲音、Tranceport 聲音、Pepe Romero（只寫曲子與編制）、Percy Sledge（靠同名曲）、Perfect 聲音（單篇部落格，中性語氣）、Closer 故事、Vitalogy。
+- 事實裁定：Open, to Love 1973 年 2 月發行（舊稿 1972 錯），不寫「第一張純獨奏」與 Carla／Peacock 感情關係；Patsy Cline 首張不寫成 Nashville Sound、〈Walkin' After Midnight〉單曲是 Paul Cohen 製作；Wave 不寫標題曲口白；Living with Ghosts 寫「少量重錄與清理」；Megatron Man 不寫 Paul Parker 客唱；Mind Warp 不寫輪椅與 Blecman 協同製作；Take Ten 拍號不斷言 10/8；Hearts and Bones 不寫「Garfunkel 和聲被抹掉」（維基 citation needed）；Rhythm of the Saints 巴西五趟（舊稿四度錯）；Paul Simon 1972 不寫 Clive Davis；Ram 不寫 Lennon diss、George Martin 管弦（存疑）；Brady 不寫 Irvine 在〈The Creel〉；Paulinho 不斷言 cavaquinho；Pere Ubu 不寫薩克斯風；Perfect 不寫團名冷知識；Pavel Haas 不寫作曲家遇害；Paul Wall 不寫 Mr. Lee、牙套；Pepe Romero 不套用 1992 版評價；Pearl Jam 不寫銷量。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 6 處，改動檔 `review-rw-146.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Rushen《Prelusion》 | 刪「五首」 | 曲數雜項 |
+| Kopatchinskaja《Bartók / Eötvös / Ligeti》 | 「Ligeti 一首的獨奏琴調高約 69 音分」→「Ligeti 一首的樂團裡有微分音調音的小提琴與中提琴」 | Ligeti 小提琴協奏曲的 scordatura 在樂團的一把小提琴與中提琴，獨奏琴標準調音；研究稿把對象寫錯 |
+| Cowley《Menergy》 | 刪「只有五首長曲」 | 曲數雜項 |
+| Griffin《Living with Ghosts》 | 「十首全是自己寫的」→「歌全是自己寫的」 | 曲數雜項 |
+| Brady《Welcome Here Kind Stranger》 | 鉤子「版本」→「唱法」 | QA 鉤子雜項詞 |
+| Pearl Jam《Vitalogy》 | 鉤子「錄音前二十分鐘」→「進錄音室前一刻」 | QA 鉤子雜項詞（分鐘） |
+
+其餘逐張四問無改，研究稿逐條對過：差一個月滿二十歲與 Joe Henderson、自掏腰包推〈Forget Me Nots〉、哥倫比亞號七名組員與六位小提琴手、Prophet-5 與原型聲碼器、Sylvester 與〈I Feel Love〉、病中完成與反烏托邦、同天錄她想唱的歌與 Don Helms、被雪困住與 Rundgren 救回、廠牌改發獨唱版與救護車警笛、原聲鋼琴延音與 ECM 獨奏鋼琴的影響、不守拍子的三重奏、採集自老歌手與三把布祖基、〈Take Five〉之後與 Jim Hall、紐約試奏挑樂手與 Abbey Road 路線、Lennon 遇害中斷與蒙特塞拉特、進口盤與 progressive trance、Carrie Fisher 與 Nile Rodgers、金斯敦與 Los Incas、離婚題材與 Bob James、電線桿上的麥克風與 Vincent Nguini、糖果烤漆車與〈Drive Slow〉、獻給 Portela、首張唱片獲 Gramophone 獎與 Colin Currie、Vs. 現場站位錄音與 EBow、斯德哥爾摩黑膠與〈Montego Slay〉、英國管慢板與 1992 重錄、DJ 要他改詞與 Farfisa、黑羊與 EML 合成器、三首經典與最後兩小時錄下。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-145、rw-146）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-14{5,6}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success。rw-145 首讀 0/30、數分鐘後回讀 **30/30 一致**；rw-146 見下行。`front-check` **前台 30/30 新稿**×2（CURATED 0）。
+- onboarding manifest 同步 rw-145 14 處、rw-146 12 處。
+- 本工作階段（r73）WebSearch 合計 73 次（研究層 rw-145 33、rw-146 31，主線 9）。
+
 ## rw-143（30 張，經典度≥4：Norman Connors、Nosaj Thing、NoSo、Nouvelle Vague、Novalis、NSYNC、Nusrat、NxWorries、N’Dambi、O.C.、O.P. Nayyar 2、O.V. Wright 2、Oberon、Objekt、Ocean Colour Scene、Oddział Zamknięty、ODESZA、Of Monsters and Men、Oistrakh／Rostropovich／Richter／Karajan、Okkervil River、ODB、Ola Belle Reed、Old and New Dreams、Old Crow Medicine Show、Oleta Adams、Neuwirth《Orlando》、Olive、Mtukudzi）— r72（claude/desc-rewrite-r72）
 
 - 研究：3 支 Sonnet，WebSearch 9＋12＋10＝31 次；none 0。Pitchfork、AllMusic、Discogs、NPR、Gramophone 403／不可抓。
