@@ -2152,6 +2152,51 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
 
+## rw-101（30 張，經典度≥4：Electrico、Arvanitaki、Elektric Music、Eliane Elias、Elisabeth Schumann、Eliza Carthy、Ella Mai、Ellen Allien、Ellie Goulding、Elliott Smith、Eloy、Elton John 4、《獅子王》、Eluvium 2、Elvin Jones、Elvis、Emancipator、Feuermann、Embrace、Viklický 2、Kirkby & Rooley、Emmylou Harris、Empire of the Sun、En Vogue、Poppe）— r51（claude/desc-rewrite-r51）
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋9＝32 次；none 0。AllMusic、Pitchfork、Filmtracks、Gramophone 403；德維基 Ellen Allien 404。
+- **主線補查**（WebSearch 5 次＋WebFetch Cyclic Defrost 訪談，facts 標【主線補查】）：Eluvium《Copia》（Penny Black：捨吉他改銅管弦樂鋼琴、2006 夏錄）、《Talk Amongst the Trees》（PopMatters：吉他浸在迴圈裡）——兩張故事仍薄，Cooper 未逐張談概念，薄寫；En Vogue（Foster & McElroy 寫九首、公司一度不想發、Complex 和聲評語）→ story／sound 升 ok；Kirkby & Rooley 原盤樂評查不到，**薄寫上線**；Eliane Elias 編曲手法查不到，薄寫。
+- 事實裁定：Electrico 是新加坡樂團，COMPASS 年份不寫；Arvanitaki 不寫 oud；Eliane Elias 不寫「首度加入歌聲」（單一來源與他處矛盾）、AllMusic 評分兩說（四星／一星）評價不寫；Schumann 合輯版本、廠牌、年份查不到不寫，嗓音描述寫成她本人特質；Ella Mai 不寫第八支主打與 Mustard 看影片；Elliott Smith 不寫「只差人聲」；《Madman》不寫錄音四天；《獅子王》不寫 Zimmer 合成器打擊（只有搜尋摘要）與奧斯卡；Elvin Jones 不寫 Ronnie Scott；Emancipator 不寫 Thao Nguyen、發行日；Feuermann Haydn 樂團名不寫死；Embrace 九場；Viklický《Okno》鼓手 Vinton Johnson；Empire of the Sun 不寫廣告與榜位；En Vogue〈My Lovin'〉原創；Poppe 不寫微分音。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 13 張 19 處，改動檔 `review-rw-101.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Electrico、Eluvium《Talk》、Elvis、Emancipator、Embrace、Viklický 2 | 補《》 | 全文無《》 |
+| Eliane Elias | 刪「常被視為把巴西音樂與爵士接起來的一張」 | AllMusic 評分兩說 |
+| Schumann | 「一九二〇至四〇年代」→「1920 至 1940 年代」；後段「高而銀亮」→「偏高」 | 數字體例；與鉤子重複 |
+| Ellie Goulding、Elliott Smith | 刪英國榜第一、美國排名最高 | 榜位屬雜項 |
+| Kirkby & Rooley | 補 1989；「嗓音以清澈著稱，錄音維持近距離的室內規模」→「編制只有歌聲與魯特琴，回到 Dowland 歌曲原本在家中演唱的規模」 | 清澈／近距離評的是 Consort 全集，不套到本盤 |
+| Emancipator、Viklický 2 | 刪「氣氛沉思」「音色動機串起來」「製作人改安排」「同名曲重錄」壓回 240 內 | 補《》後超長 |
+
+其餘逐張四問無改：鉤子取自故事／概念／聲音／地位（改名重新開始、Dinkjian 寫整張、離開 Kraftwerk、17 歲隨 Jobim 巡演、銀亮嗓音、回頭唱英格蘭老歌、三張 EP 計畫、techno 裡的吉他、臥室工作室、遺留五十多首、防空避難所、船長與牛仔、城堡、巡演夾縫、未踏美國、Zimmer 安魂曲、放下吉他、聽不出樂器、無鋼琴三重奏、Sun 時期鬆散勁、MySpace 臥室盤、慢而浪漫的 Haydn、九場、Berklee 同學、民謠借名、四十年搭檔、Parsons 輓歌、拆夥又合作、公司不想發、Burroughs 結構）。30 張前四字互異。QA 殘留：Schumann、Feuermann 合輯無《》——盤名是曲目名，照前例不硬加。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-101.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+
+## rw-102（30 張，經典度≥4：Enrique Iglesias、Enrique Morente、Ensemble Recherche 2、Enslaved、Enya 4、EP-4、Epik High、EPMD 2、EPO、Erase Errata、Erasure、Eric B. & Rakim、Dolphy、Korngold、Erlend Øye、Ansermet 3、Ranglin、e.s.t.、Esoteric、Espers、Essential Logic、Esthero、Estrella Morente）— r51（claude/desc-rewrite-r51）
+
+- 研究：3 支 Sonnet，WebSearch 11＋11＋11＝33 次；none 0。AllMusic、Metal Archives、Progarchives、Pitchfork、WhoSampled、Tower、Gramophone 403；韓維基 404。
+- **主線補查**（WebSearch 2 次；Kairos 冊子 PDF 404、UE 403）：Furrer（Musica Austria／IRCAM：〈Aria〉1999 Witten 首演即本盤演出者、〈Gaspra〉1988 給 5–9 件樂器、音色與節奏型態）——演奏技法仍無具名來源，**薄寫上線**；Epik High（主題「對墮落、死亡與愛的觀察」、客席、NME〈Paris〉法式旋律、韓國大衆音樂賞入圍）→ sound 仍偏薄，不編鋼琴取樣。
+- 事實裁定：Morente 不拿《Homenaje》得獎當本張內容；Sciarrino 不寫「壓軸 13 人」；Enslaved 錄音時 Ivar 15 歲（舊稿「創團 15 歲」錯）、不寫命案；《Shepherd Moons》不寫「放不放得進《Watermark》」；《The Celts》原名《Enya》1987 年 2 月發行（卡單 1986，未改 seed）、1992 改名重發；Epik High「最後一張」寫成據說，지선 照韓文原名；EPMD 不寫拆夥與榜位；Erase Errata 有貝斯（Ellie Erickson），小號由 Hoyston 兼；Eric B. & Rakim 取樣以放克靈魂為主、約三分之一偏爵士，不寫拆夥；Korngold 納粹禁演 1933（舊稿 1931 錯）；Øye 不寫發行日；Royal Ballet Gala 是皇家歌劇院管絃樂團、Kingsway Hall；Ranglin 鋼琴 Monty Alexander（無 Ibo Cooper）；e.s.t. 不寫 techno、Jan Johansson、弓奏；Esoteric 不寫錄音天數；Esthero 不寫爵士小號；Estrella Morente 吉他手 Lagos、Sanlúcar 等四人，無 Vicente Amigo、Sabicas。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 張 4 處，改動檔 `review-rw-102.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Erasure《The Innocents》 | 刪「也是他們第一張英國冠軍專輯」 | 榜位屬雜項 |
+| Dolphy《Far Cry》 | 補兩處中英空格；「完全無伴奏」→「無伴奏」壓回 238 字 | 格式 |
+
+其餘逐張四問無改，研究稿逐條對過：鉤子取自故事／概念／聲音／地位（拉丁人非拉丁音樂、風琴代吉他、首演原班、安靜而緊繃、通風管風聲、日記、數百人聲聲部、BBC 一首變整套、水庫邊錄人聲、《昭和崩御》改名、墮落死亡與愛、Bear Mountain 寫歌、dubplate 鼓聲、Sugar Babe 起點、無調單音吉他、真弦樂進合成器流行、題材轉向戰爭街頭、無伴奏〈Tenderly〉、23 歲雙城首演、十城十製作人、透明織體、芭蕾出身、一段段錄出的晚會、雷鬼回到搖擺、Gagarin、效果器當主角、民謠變形到回授、兩支薩克斯風加牛鈴、trip-hop 混佛朗明哥、父親製作）。30 張前四字互異。QA 殘留：Furrer、Sciarrino 盤名是曲目名，照前例不硬加《》。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-102.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段 WebSearch 合計約 72 次（研究層 rw-101 32、rw-102 33，主線 7）。
+
 ## rw-105（30 張，經典度≥4：Fleetwood Mac 3、Floating Points、Florence + the Machine、Flower Travellin' Band、Flume、Flux of Pink Indians、Flying Lotus、Flying Saucer Attack、Foals、Fontaines D.C.、Foo Fighters、Foreigner 2、Forests、Fortisakharof、Foster the People、Fotheringay、Four Tops 3、fox capture plan、Foxes in Fiction、Francesca Caccini、Guccini、Franco & Tabu Ley、Corelli、Bretschneider、Loesser）— r53（claude/desc-rewrite-r53）
 
 - 研究：3 支 Sonnet，WebSearch 6＋5＋11＝22 次；none 0。Pitchfork、AllMusic、Guardian、Tower、triple j 403。

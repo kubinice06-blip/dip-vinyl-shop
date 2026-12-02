@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-101、rw-102 上線（60 張，r51）
+
+- **rw-101**（Electrico、Arvanitaki、Elektric Music、Eliane Elias、Elisabeth Schumann、Eliza Carthy、Ella Mai、Ellen Allien、Ellie Goulding、Elliott Smith、Eloy、Elton John 4、《獅子王》、Eluvium 2、Elvin Jones、Elvis、Emancipator、Feuermann、Embrace、Viklický 2、Kirkby & Rooley、Emmylou Harris、Empire of the Sun、En Vogue、Poppe）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 13 張 19 處（補《》、刪榜位、評分兩說的評價、Kirkby 評語錯套）。
+- **rw-102**（Enya 4、Ansermet 3、EPMD 2、Ensemble Recherche 2、Enrique Iglesias、Enrique Morente、Enslaved、EP-4、Epik High、EPO、Erase Errata、Erasure、Eric B. & Rakim、Dolphy、Korngold、Erlend Øye、Ranglin、e.s.t.、Esoteric、Espers、Essential Logic、Esthero、Estrella Morente）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 2 張 4 處。
+- 無留置；薄寫：Kirkby & Rooley、Eliane Elias、Schumann、Eluvium 2、Furrer、Morente、Royal Ballet Gala、Essential Logic。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{1,2}.json,kv-before-rw-10{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{1,2}*`、onboarding manifest 32 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（殘留僅古典曲目名盤無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（兩批首讀皆傳播延遲）、front-check 前台 60/60。WebSearch 約 72 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-105、rw-106 上線（60 張，r53）
 
 - **rw-105**（Fleetwood Mac 3、Floating Points、Florence + the Machine、Flower Travellin' Band、Flume、Flux of Pink Indians、Flying Lotus、Flying Saucer Attack、Foals、Fontaines D.C.、Foo Fighters、Foreigner 2、Forests、Fortisakharof、Foster the People、Fotheringay、Four Tops 3、fox capture plan、Foxes in Fiction、Francesca Caccini、Guccini、Franco & Tabu Ley、Corelli、Bretschneider、Loesser）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；Second Album、Guys and Dolls、Corelli《Turandot》薄寫；審稿改 6 張 11 處（Bretschneider 鉤子取曲名體例改聲音）。

@@ -145,8 +145,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-098 | 經典度≥4（DJ Quik … Doug Carn） | 30 | | |
 | rw-099 | 經典度≥4（Doug Carn … Eagles） | 30 | r50 | ✅ 上線 30（前台 30；無留置；主線補查 Decoration Day、The Dirty South、Dru Hill、Autumn Aurora、Stoned Immaculate、Diamond Express；Dru Hill 同名、Stoned Immaculate、Flight to Denmark、Duo Kribo、Dynamic Duo、Eagles 精選 聲音薄寫；Desperado 送書方向更正；CURATED 0） |
 | rw-100 | 經典度≥4（Earl Klugh … Electric Youth） | 30 | r50 | ✅ 上線 30（前台 30；無留置；主線補查 Eddie Taylor、Eddie Floyd、Água e Vinho、Efek Rumah Kaca、East；Água e Vinho 薄寫 179，Earl Sixteen、East、Elecktroids 聲音薄寫；Heaven Up Here 獎項更正為 NME 年度最佳；CURATED 0） |
-| rw-101 | 經典度≥4（Electrico … Enno Poppe） | 30 | | |
-| rw-102 | 經典度≥4（Enrique Iglesias … Estrella Morente） | 30 | | |
+| rw-101 | 經典度≥4（Electrico … Enno Poppe） | 30 | r51 | ✅ 上線 30（前台 30；無留置；主線補查 Eluvium 2、En Vogue、Kirkby & Rooley、Eliane Elias；Kirkby、Eliane Elias、Schumann、Eluvium 2 薄寫；CURATED 0） |
+| rw-102 | 經典度≥4（Enrique Iglesias … Estrella Morente） | 30 | r51 | ✅ 上線 30（前台 30；無留置；主線補查 Furrer、Epik High；Furrer、Morente、Royal Ballet Gala、Essential Logic 薄寫；Korngold 禁演年、Enslaved 年齡更正；CURATED 0） |
 | rw-103 | 經典度≥4（Ethel Smyth … Fantastic Negrito） | 30 | | |
 | rw-104 | 經典度≥4（Fantastic Plastic Machine … FKJ） | 30 | | |
 | rw-105 | 經典度≥4（Fleetwood Mac … Frank Loesser） | 30 | r53 | ✅ 上線 30（前台 30；無留置；主線補查 Skin、Los Angeles、Flux、FSA、BUTTERFLY、Omona Wapi、Four Tops 同名、Torches、Foreigner 同名；Second Album 故事、Guys and Dolls／Corelli《Turandot》聲音薄寫；Fortisakharof 非首次共同名義、Caccini 只寫作品；CURATED 0） |
