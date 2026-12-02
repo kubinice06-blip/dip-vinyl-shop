@@ -7,6 +7,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{1,2}.json,kv-before-rw-05{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{1,2}*`、onboarding manifest 同步 12 處。
 - **驗證**：QA 0 問題（古典 4 張無《》照前例）；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 58 次。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-039、rw-040 上線（60 張，r20）
+
+- **rw-039**（Górecki／Zinman、Karajan 12、Herbie Hancock 5、Hole 3、Horace Silver 9）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 11 處（多為作品名補《》、鉤子雜項詞）；卡拉揚 7 張故事、Serenades、Silver 4 張、《The Piano》聲音薄寫。
+- **rw-040**（Hugh Mundell 2、Héroes del Silencio 3、I Musici、IAM 2、Ice Cube 2、Il Balletto di Bronzo、In Flames、Infected Mushroom 2、Interpol 2、INXS、Isaac Hayes 5、Perlman 3、Jackson Browne 3、Brel 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處；Paganini、Berg、Les Marquises、Truck Turner 薄寫。
+- **待店主處理**：Isaac Hayes《Shaft》與《Shaft: Music From the Soundtrack》是同一張 1971 原聲（MB 單一 release group），卡池重複，兩張暫以不同側重上線。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{39,40}.json,kv-before-rw-0{39,40}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{39,40}*`、onboarding manifest 同步。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0、KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 62 次（研究層 58、主線 4）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-047、rw-048 上線（60 張，r24）
 
 - **rw-047**（Madonna 5、貝多芬作品卡 5、Lynyrd Skynyrd 3、Maanam 2、Machito 2、Magazine 2、Mahmoud Ahmed 2、Maná 2、Artaud、Paêbirú、Lunatic、Lustmord、Mahavishnu、Makaveli、Mankunku）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 處；主線補查 Paêbirú；貝多芬 5 張只寫作品不掛錄音；舊稿錯：Skynyrd 團名年、Magazine 鍵盤手 Formula、Ere Mela Mela 混入 1978 曲、Mankunku 重發廠。無留置。
