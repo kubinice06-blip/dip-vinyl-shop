@@ -901,6 +901,47 @@
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
 
+## rw-051（30 張，經典度≥4：MISIA、Mission of Burma 2、Missy Elliott 2、Mobb Deep、Moby Grape、Moderndog 2、Modest Mouse 2、Morbid Angel 2、Mos Def、Black Star、Mr.Children、Rostropovich 2、Perahia、Naushad、Neil Young 4、Nelson Freire、Neurosis 3、Nick Cave 2）— r26（claude/desc-rewrite-r26）
+
+- 研究：3 支 Sonnet，WebSearch 8＋3＋10＝21 次；none 0。Pitchfork、AllMusic、Gramophone、Sputnik、Rolling Stone、Tower、Discogs 403／付費牆。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：MISIA（DJM 部落格逐曲聲音：sweet soul、acid jazz、disco funk、電鋼琴慢歌）→ sound 升 ok；Black Star（Albumism：Hi-Tek 爵士器樂、〈Definition〉取樣 BDP 與 Yellowman、Cannonball 開場）→ sound 升 ok；Moderndog《เสริมสุขภาพ》只補到 Bakery Music 首發與 Coke Music Contest，**聲音段只寫類型與影響**。Signals story、Perahia story、Freire story 薄寫。
+- 事實裁定：《Signals, Calls, and Marches》寫首張 EP（1980 已有單曲）；MISIA 不寫福音（本人非教會出身）；Moderndog《Love Me Love My Life》不寫 Seesan 獎、聲音寫電子實驗；Modest Mouse Phil Ek 是西雅圖重錄三首、不寫自剪鋼絲；Moby Grape 不寫發行派對與被捕；〈Work It〉只寫 Hot 100 最高第 2；Rostropovich 蕭一是 1959 年 11 月 Ormandy／費城（舊稿年份錯）、不寫首錄與 DSCH 貫穿；德弗札克 DG 1968 年 9 月，不寫錄音日、教堂、Proms；Perahia 不寫「1994 又傷」與發行年；Naushad 不寫 Lata 浴室、兩萬五千盧比，片名用原名；《On the Beach》來由不是 Whitten／Berry；《Chrome Dreams》寫 1977 編成、2023 發行，不寫英國榜；《Zuma》寫「製作人海邊的住處」；《Boatman's Call》不寫 PJ Harvey 電話分手；《Souls at Zero》鍵盤取樣 Simon McIlroy；《Through Silver in Blood》不寫 16 毫米。古典 4 張盤名是曲目名，全文無《》照前例不硬加。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 1 處，改動檔 `review-rw-051.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Perahia《Chopin: Études》 | 鉤子「右手拇指一道割傷，讓……離開鍵盤好幾年」→「先是拇指割傷，後是手骨發炎，讓……」 | 研究稿：1990 割傷感染、1992 手骨發炎後才離開數年 |
+
+其餘逐張四問無改，研究稿逐條對過：筒美京平旋律旁的刮碟與弦樂、磁帶團員、錄得比現場乾淨、只想替別人寫歌、Aaliyah 後回到老派、放慢 Herbie Hancock 鋼琴、五人都唱與 crosstalk、拒絕被挖角、選擇不要流行、森林鋪成購物中心、大廠後弄古怪聲音、讓佛州樂團去躲、2003 年最暢銷 death metal（SoundScan）、親手彈貝斯康加、先擱個人專輯、印表機與雨聲、入侵捷克一個月後高舉總譜、四天背譜、拉格加西式管弦、Kershaw 只留第一次、老闆警告就馬上發、四十六年後發行、與 Crazy Horse 再掛名、Gewandhaus 現場、穿過地獄的鐵路、受 hip-hop 啟發取樣、Albini 一週錄完、坐到鋼琴前、惡夢。30 張前四字互異。QA 殘留只有古典 4 張無《》。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-051.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭一次 0/30（傳播延遲），約半分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
+
+## rw-052（30 張，經典度≥4：Nick Drake、Harnoncourt 4、Nirvana 3、NOFX、Noir Désir、Norah Jones、Novos Baianos、Nujabes、NUMBER GIRL 2、Oasis、Obituary、Ohio Players 5、Omega 2、Orbital 2、Osanna、Oscar Peterson 3）— r26（claude/desc-rewrite-r26）
+
+- 研究：3 支 Sonnet，WebSearch 9＋10＋12＝31 次；none：Ohio Players《Contradiction》story。AllMusic、Pitchfork、Gramophone、Presto、Sputnik、Tower 403。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：《Contradiction》（英文維基：自製、三間錄音室；Christgau：同名曲與〈Far East Mississippi〉；v13：口琴）→ story 升 thin；《Skin Tight》（Apple Music：九天即興、爵士／硬搖滾／抒情／福音、Hammond 與合成器）；Omega《10000 lépés》匈牙利文 extended 搜尋無聲音樂評，**聲音段只寫曲型並置與編制**。Haydn、Poppea、NOFX、Norah Jones、Nujabes、NUMBER GIRL 2 張、Osanna、Peterson 2 張 故事薄寫。
+- 事實裁定：Harnoncourt《Beethoven: The Symphonies》實為第四、五號（Concentus Musicus，2015 年 5 月 Musikverein 現場、2016 Sony），正文點明只有兩首、是現場錄音，舊稿「最後一份錄音室作品」錯；Haydn 錄音地 Konzerthaus（舊稿 Musikverein 錯）、不寫「十七年大提琴」；《L'Orfeo》只寫 1968 年底；《In Utero》不寫 Simon Ritchie Band 與酬勞；Bleach、Tostaky 樂迷評論不寫成斷言；Oasis 不寫「找錯人」「只有〈Slide Away〉」「4 天 10 萬張」；Obituary 不寫封面；《Honey》封面傳言（Snopes 判假）不寫；Osanna 不寫 Be-In 燒光錢；《Gammapolis》不寫 Bacillus 與審查改的年數；《Night Train》不寫白天進棚；《We Get Requests》不寫點播概念與心電感應（只有 AI 百科）；《Snivilisation》不寫四分鐘靜默（單曲 B 面）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-052.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Nujabes《Modal Soul》 | 鉤子「瀨上純生前發行的最後一張專輯，全部由他一人製作。」→「這是瀬葉淳生前發行的最後一張專輯。」 | 本名瀬葉淳（Seba Jun），研究稿誤作「瀨上純」；「一人製作」無據 |
+| Harnoncourt《Die Schöpfung》 | 「Konzerthaus 指揮 這團與」→「指揮這個樂團與」；「由 Teldec 發行」→「Teldec 發行」 | 空格與指代；壓回 240 |
+| Novos Baianos《Acabou Chorare》 | 鉤子刪「用四軌」 | 軌數屬雜項（QA 鉤子雜項） |
+
+其餘逐張四問無改，研究稿逐條對過：像《Pet Sounds》的器樂、照總譜分派樂器群、第五號是群眾起義、現代樂團的古樂細膩、抄本沒寫樂器、兩個極端與 Albini、像不像喪禮、30 小時與 606.17 美元（錄音經過）、Europe 的 Marshall、拉美一年帶回歌詞、Blue Note 的民謠靈魂鄉村、雞舍錄音室、博多弁在紐約州錄、祭囃子碰上 dub、混音定型、不用 blast beat、消防車警笛、人聲最後錄、回頭撿 Westbound、錄音第三天離團、九天即興、匈牙利最多翻唱、移民寓言、太陽能發電機、重複節拍入法、叫賣聲與東方節奏、棚內即興〈Hymn to Freedom〉、德國錄紐約疊弦樂、Verve 最後一張。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-052.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
+- 本工作階段（r26）WebSearch 合計 58 次（研究層 rw-051 21、rw-052 31，主線 6）。
+
 ## rw-043（30 張，經典度≥4：John Coltrane 3、Coltrane & Hartman、John Lennon 2、John Prine、Johnny Cash 3、Rent、Joni Mitchell 4、Jorge Ben 2、José Afonso 2、JPEGMAFIA 2、Juan de la Cruz Band、Juan Gabriel 2、Judas Priest 3、Judy Garland、Jule Styne 2）— r22（claude/desc-rewrite-r22）
 
 - 研究：3 支 Sonnet，WebSearch 10＋8＋9＝27 次；none 0。AllMusic、Pitchfork、ABS-CBN、Rolling Stone（tollbit）403。
