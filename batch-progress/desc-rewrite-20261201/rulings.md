@@ -1354,3 +1354,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-059.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 3 處。
+
+## rw-060（30 張，經典度≥4：The Beatles 9、The Black Dog 3、The Byrds 4、The Chameleons、The Clash 3、The Congos、The Fall 4、The Flying Burrito Brothers、The Germs、The Get Up Kids、The Go-Betweens 2）— r30（claude/desc-rewrite-r30）
+
+- 研究：3 支 Sonnet，WebSearch 1＋5＋8＝14 次；none 0。thin 只有《A Hard Day's Night》sound（十二弦 Rickenbacker、開場和弦、口琴鋼琴點綴已足以成段，不另補查）。Beatles Bible、AllMusic、Pitchfork 403，Beatles 九張以英文維基為主。
+- 事實裁定：《Magical Mystery Tour》卡是 1967 年美國 Capitol 擴成的 LP，英國原版六首雙 EP——這是作品身分核心，准寫一句；Please Please Me 不寫「晚上十點棚快關門」；Help! 不寫「fat Elvis」「錄太快太樂觀」；Rubber Soul 西塔琴只寫「帶進 Beatles 的錄音」；白色專輯不寫鼓組鮮花與「刪成 14 首」，只寫 Martin 主張精簡成單碟；《Bytes》不寫登榜、化名與成員對應；《Spanners》不寫第幾張；Sweetheart 寫 Parsons 主唱「部分因合約問題改由他人重唱」，不寫 Opry 倒采、南非巡演；Notorious 不寫〈Triad〉與封面馬；Chameleons 不用 Quietus 專訪的 Space Echo／dub 貝斯（非特指本作）；Combat Rock 製作人 Glyn Johns（Louder 誤植 Jones），不寫失蹤傳聞與開除鼓手；Congos 不寫 Island 拒發、Blood and Fire 重混；Hex 冰島錄音 1981 年 8 月；The Fall 不寫榜位週數發行日與 Brix 婚姻；Burrito 不寫西裝圖案；Germs 不寫死因；Get Up Kids 不寫銷量；16 Lovers Lane 不寫 10 分鐘寫成、榜位、巡演月數；Before Hollywood 不寫獨立榜名次。Witch Trials 鉤子「盤名掛 Live 其實一天錄完」視為錄音故事，保留。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 處，改動檔 `review-rw-060.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| The Beatles《Please Please Me》 | 刪兩軌機、立體聲左右分家，改寫 Lennon 口琴、四人輪流主唱 | 錄音機軌數與版本差異屬雜項 |
+| The Beatles《Sgt. Pepper's》 | 「只有四軌機…縮混併軌」→「錄音設備有限…反覆縮混」 | 軌數屬雜項 |
+| The Congos《Heart of the Congos》 | 刪「因他與 Island 有糾紛，首版據稱只壓了幾百張」 | 壓片數屬雜項、「據稱」無定論 |
+| The Congos《Heart of the Congos》 | 「在四軌機上反覆疊錄」→「反覆疊錄」 | 軌數屬雜項 |
+| The Clash《Sandinista!》 | 「1981 年 樂評票選」→「1981 年 Village Voice 樂評票選」 | 多餘空格；榜單補名稱 |
+| The Clash《Sandinista!》 | 刪「全部歌曲首度署名給整個樂團」 | 壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：一天錄大半張、plastic soul、虛構軍樂隊、Rishikesh 寫約 40 首、十二弦影響 Byrds、country and western 專輯、〈Yesterday〉弦樂四重奏、雙 EP 與 LP、臥病寫出第一首歌、複節奏像矽晶片森巴、北英格蘭口音機場廣播、303 接世界音樂採樣、bluegrass 到 Moog 的構想、錄半年走一半團員、傳道書經 Seeger 譜曲、Masekela 首度銅管、雙吉他互補、〈Garageland〉回嘴、雙專輯剪成一張、放棄版稅、牛叫聲來自紙筒、兩套鼓對擺、Country 'n' Northern、一天錄完、耳朵流血、cosmic American music、第一次被聽清楚、鍵盤帶來合成器流行感、搬回雪梨、秋天海濱小鎮。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-060.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒時回讀 0/30（傳播未完），再等 50 秒回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 4 處。
+- 本工作階段（r30）WebSearch 合計 40 次（研究層 rw-059 23、rw-060 14，主線 3）。

@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-059、rw-060 上線（60 張，r30）
+
+- **rw-059**（Talking Heads 5、Richter 5、Suprême NTM 4、Taylor Swift 3、Swans 2、SZA 2、Talk Talk 2、The Band 2、Supertramp、Yokota、Takács、Tenório Jr、The Bats）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；主線補查 Speaking in Tongues、folklore、Embalo；Richter 舊稿多處錯（Schumann Fantasie 非布拉格之春、D.960 非同場 D.899），Appassionata 不釘錄音；數張古典聲音薄寫。
+- **rw-060**（The Beatles 9、The Byrds 4、The Fall 4、The Black Dog 3、The Clash 3、Go-Betweens 2、Chameleons、Congos、Flying Burrito Brothers、Germs、Get Up Kids）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 6 處（刪錄音機軌數、壓片數）；A Hard Day's Night 聲音薄寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{59,60}.json,kv-before-rw-0{59,60}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{59,60}*`、onboarding manifest 同步 7 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 40 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-055、rw-056 上線（60 張，r28）
 
 - **rw-055**（Roxy Music 5、Robert Wyatt 3、Roy Ayers Ubiquity 3、Randy Travis 2、Red House Painters 2、Rick James 2、Rihanna 2、Rodgers & Hammerstein 2、Republika、Villalobos、Richard & Linda Thompson、《真善美》、Kajanus、Roberta Flack、Robyn、Rod Stewart、Rush）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 11 處；Always & Forever、真善美 聲音薄寫，Vibrations 故事薄寫。
