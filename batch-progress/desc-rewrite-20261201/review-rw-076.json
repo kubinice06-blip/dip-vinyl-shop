@@ -1,0 +1,7 @@
+[
+ {"key":"atmosphere|god loves ugly","old":"Slug 把自嘲、自我厭惡和搞砸的感情","new":"Slug 把自嘲、自厭和搞砸的感情","why":"QA 鉤子禁詞（我）"},
+ {"key":"babes in toyland|spanking machine","old":"是Babes in Toyland","new":"是 Babes in Toyland","why":"fix-spacing"},
+ {"key":"aswad|hulet","old":"比首張好得多，卻也聽得出方向上的猶豫。","new":"常被認為比首張好得多，卻也聽得出方向上的猶豫。","why":"Trouser Press 單一評語寫成直述，改評價口吻"},
+ {"key":"b'z|loose","old":"，〈消えない虹〉則是鋼琴抒情曲。它是 B'z 原創專輯中銷量最高的一張。","new":"，〈消えない虹〉則是鋼琴抒情曲。","why":"銷量屬 8 類雜項"},
+ {"key":"b.t. express|do it (’til you’re satisfied)","old":"歌詞多是舞池口號式的吟唱。專輯登上 Billboard 200 第 5 名。","new":"歌詞多是舞池口號式的吟唱。","why":"榜位屬 8 類雜項"}
+]

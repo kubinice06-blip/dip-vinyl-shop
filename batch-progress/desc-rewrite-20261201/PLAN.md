@@ -119,22 +119,22 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-072 | 經典度≥4（All Saved Freak Band … Anathema） | 30 | r36 | ✅ 上線 30（前台 30；無留置；主線補查 Mind Transplant、Essence of Mystery、Altan Urag；Altan Urag、Amadeus 五重奏、ANARCHY 聲音薄寫；Éthiopiques 9 seed 年 2000 疑為 2001（未改）；CURATED 0） |
 | rw-073 | 經典度≥4（Anathema … Anthony Braxton） | 30 | r37 | ✅ 上線 30（前台 30；無留置；主線補查 Answer to Remember、Andy Stott、Black Diamond、Anathema；Parghel 薄寫，Cyrille、Kurylewicz、Andy Williams、Mutter 聲音薄寫；Parghel 卡年 1993 疑為 1994、Cyrille 1983 疑為 1982（未改 seed）；CURATED 0） |
 | rw-074 | 經典度≥4（Anthony Braxton … Arditti Quartet） | 30 | r37 | ✅ 上線 30（前台 30；無留置；主線補查 Guia、Venditti、Popkiller；Arditti 三塊、Arcana、Zambujo、Archive、Mairena 薄寫；寫作層前半漏《》主線補 14 張；CURATED 0） |
-| rw-075 | 經典度≥4（Arditti Quartet … Astral Projection） | 30 | | |
-| rw-076 | 經典度≥4（Astrud Gilberto … Baby Face Willette） | 30 | | |
-| rw-077 | 經典度≥4（Baby Huey … Barry White） | 30 | | |
-| rw-078 | 經典度≥4（Barış Manço … Bert Jansch） | 30 | | |
-| rw-079 | 經典度≥4（Betty Davis … Bilal） | 30 | | |
-| rw-080 | 經典度≥4（Bill Callahan … Bismillah Khan） | 30 | | |
-| rw-081 | 經典度≥4（Björk … Bloodstone） | 30 | | |
-| rw-082 | 經典度≥4（Blossom Dearie … Bobby Womack） | 30 | | |
-| rw-083 | 經典度≥4（bodyslam … Boyz II Men） | 30 | | |
-| rw-084 | 經典度≥4（BOØWY … Brown Eyed Soul） | 30 | | |
+| rw-075 | 經典度≥4（Arditti Quartet … Astral Projection） | 30 | r38 | ✅ 上線 30（前台 30；無留置；主線補查 Hopes and Fears、Libertango、Dancing Galaxy；Guerrero、Arecibo、Fiedler、Asin《Himig》、ASKII、Adiós Nonino 薄寫；CURATED 0） |
+| rw-076 | 經典度≥4（Astrud Gilberto … Baby Face Willette） | 30 | r38 | ✅ 上線 30（前台 30；無留置；主線補查 Astrud Gilberto、Aya RL、Memleketim；B.P. Convention、Memleketim 無聲音段，Hulet、En Trance、Aura、Auto-Mod、Attica Blues 薄寫；CURATED 0） |
+| rw-077 | 經典度≥4（Baby Huey … Barry White） | 30 | r39 | ✅ 上線 30（前台 30；無留置；主線補查 Improvisations、Not Fragile、Icon Is Love；Choirboys Gas、Far East 薄寫，Banyen、Streisand 2、Utility 聲音薄寫，Barbecue Bob、Blue Record、Ithaca 故事薄寫；CURATED 0） |
+| rw-078 | 經典度≥4（Barış Manço … Bert Jansch） | 30 | r39 | ✅ 上線 30（前台 30；無留置；主線補查 Jamboree、Human Patterns、B.G. in Hi-Fi、Don't Play That Song!、Soul Stirrin'；Bergendy 薄寫 180，Bersarin、Bennie Green 故事、Zimmermann、Berlin 聲音薄寫；Herrmann《北西北》是 1979 Laurie Johnson 重錄；CURATED 0） |
+| rw-079 | 經典度≥4（Betty Davis … Bilal） | 30 | r40 | ✅ 上線 30（前台 30；無留置；主線補查 Big Ass 2、Betty Wright 3；Bhaskara、Bhimsen Joshi、Broonzy Folk Songs 薄寫，Big Ass 2、Return of 4Eva、Danger High Voltage 聲音薄寫；Betty Wright Live 觀眾聲疑疊錄、寫「標為現場」；CURATED 0） |
+| rw-080 | 經典度≥4（Bill Callahan … Bismillah Khan） | 30 | r40 | ✅ 上線 30（前台 30；無留置；主線補查 Black Saint、Billy Paul、Fourth World、Bim Sherman 2、Bill Fay、LaBounty；Bismillah Khan、Binder Quintet 薄寫，Bill Monroe 聲音薄寫；Nilsson 兩張非 Decca（RCA／EMI）；KV 首送未生效、重送後一致；CURATED 0） |
+| rw-081 | 經典度≥4（Björk … Bloodstone） | 30 | r41 | ✅ 上線 30（前台 30；無留置；主線補查 BS&T、Bloodstone、Blind Guardian、Blackstreet、Black Roots、Black Infinity；Black Infinity、Black Kray、Black Roots 薄寫，Blind Guardian 聲音薄寫；CURATED 0） |
+| rw-082 | 經典度≥4（Blossom Dearie … Bobby Womack） | 30 | r41 | ✅ 上線 30（前台 30；無留置；主線補查 BoA、Blue Magic、Secret Treaties、Dreamer、Across 110th Street；Dreamer、Post-Motown Bop、Across 110th Street 聲音薄寫；His California Album 卡單 genres 疑誤（未改）；CURATED 0） |
+| rw-083 | 經典度≥4（bodyslam … Boyz II Men） | 30 | r42 | ✅ 上線 30（前台 30；無留置；主線補查 Boney M.、Sunset Mission、Bola、bohemianvoodoo；Bonanza Banzai 2 張、bohemianvoodoo、Bong Peñera、Bootsy 3 張 薄寫；Martinů 6 錄音版本釘不到只寫作品；CURATED 0） |
+| rw-084 | 經典度≥4（BOØWY … Brown Eyed Soul） | 30 | r42 | ✅ 上線 30（前台 30；無留置；主線補查 Breakbot、Science Fiction、Brides of Funkenstein、Fontaine、Brown Eyed Soul；BrandNew Sunset 薄寫，Brandy、Fassie 2、Wasteland、Brides、Brown Eyed Soul 聲音薄寫；CURATED 0） |
 | rw-085 | 經典度≥4（Bruno Mars … Burning Spear） | 30 | | |
 | rw-086 | 經典度≥4（Burzum … Camila Cabello） | 30 | | |
-| rw-087 | 經典度≥4（Camilla George … Cassandra Wilson） | 30 | | |
-| rw-088 | 經典度≥4（Cassandra Wilson … Chambao） | 30 | | |
-| rw-089 | 經典度≥4（Chamillionaire … Cher） | 30 | | |
-| rw-090 | 經典度≥4（Cheryl Lynn … Cirkus） | 30 | | |
+| rw-087 | 經典度≥4（Camilla George … Cassandra Wilson） | 30 | r44 | ✅ 上線 30（前台 30；無留置；主線補查 Alone Live at the Dug、I'm Just a Prisoner、Landcruising；Case、Prisoner 聲音、Gardel 合輯、Carminho 聲音、Cara Dillon／Hydroponic Garden／Cardi B 故事 薄寫；CURATED 0） |
+| rw-088 | 經典度≥4（Cassandra Wilson … Chambao） | 30 | r44 | ✅ 上線 30（前台 30；無留置；主線補查 All Change；Legaspi、Cem Karaca、La reina、Boomers、Chambao、Chabuca 聲音薄寫；**待店主處理：Cecil Taylor《Olu Iwa》seed 年份 1994 疑為 1986／87**；CURATED 0） |
+| rw-089 | 經典度≥4（Chamillionaire … Cher） | 30 | r45 | ✅ 上線 30（前台 30；無留置；主線補查 Aznavour；Aznavour 聲音薄寫，Chamillionaire、This Moment Is Mine、The Ringer、Now's the Time、Chavez、Chaweewan、Carmichael 單塊薄寫；CURATED 0） |
+| rw-090 | 經典度≥4（Cheryl Lynn … Cirkus） | 30 | r45 | ✅ 上線 30（前台 30；無留置；主線補查 A.R.C.、Chico Buarque；Connor、Ludwig《大地之歌》、Rousset、Lulu 聲音薄寫，Christine and the Queens、Chuck Brown 故事薄寫；CURATED 0） |
 | rw-091 | 經典度≥4（Cities Last Broadcast … Conflict） | 30 | r46 | ✅ 上線 30（前台 30；無留置；主線補查 Alvorecer、Canto das Três Raças、Commodores 2、Collective Soul；Comme d'habitude、Alvorecer、Memorial Album 聲音薄寫；Clara Schumann、Franck／Debussy、《海》作品卡只寫作品；CURATED 0） |
 | rw-092 | 經典度≥4（Connie Converse … Curren$y x The Alchemist） | 30 | r46 | ✅ 上線 30（前台 30；無留置；主線補查 Space Between Us、Crystal Castles II、Somewhere Along the Highway；Cro-Magnon、Csaba Deseő、Crying Nut 薄寫；Wolpe 任職年與編制、Deseő 廠牌更正；CURATED 0） |
 | rw-093 | 經典度≥4（Current Joys … Daryl Hall & John Oates） | 30 | | |
