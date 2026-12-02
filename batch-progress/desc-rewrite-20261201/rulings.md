@@ -3008,3 +3008,31 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 | O.P. Nayyar《Kashmir Ki Kali》 | 「它被列入寶萊塢百大專輯第 15 名。」→「它在一份寶萊塢百大原聲專輯榜上排第 15 名。」 | 單一榜單（Film Companion），原句讀來像公認排行 |
 
 其餘逐張四問無改，研究稿逐條對過：Valentine Love 後轉向走到底與 Sanders 收尾、Low End Theory 與 Bach 取樣、手術恢復期與臥室錄音、2003 電話提議與 Dead Kennedys 香頌、Reichel 建議改唱德文、皮諾丘與 2000 年度最暢銷、hamd／naat／manqabat 與十歲 Rahat、〈Suede〉口頭禪與 Gil Scott-Heron 取樣、Vibe 女低音與〈Lonely Woman〉放克、寧窮不失尊重與〈A Day in the Life〉、1956 票房冠軍與哀婉弓弦、約 30 首曲子、Offbeat 聖杯與匆匆湊成、Rocksalted 復古 soul 範本、99 張私壓、唯一鼓滾、四年打磨與 Weller 風琴鋼琴、Nowy Świat 簽名會、鳥鳴打字機、群唱、Classic FM 前所未聞與 Candor 合作多年、Hardin 同名曲、RZA 地下室與 Touré 原創唱腔、母親祖母的歌與 Bud Reed 口琴、重組 Coleman 四重奏落空、Boone Drug 與 Nirvana 能量、波灣戰爭思念之歌、女性作曲整晚歌劇與花腔、Durutti Column 取樣、吉他弦上找 mbira。QA 0 問題，30 張前四字互異。
+
+### rw-143 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-143.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（同一檔送了兩次，第一次輸出被 npm notice 蓋住），回讀首次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-144（30 張，經典度≥4：Olivia Dean 2、Olivia Newton-John、Olivia Rodrigo、Ollie & The Nightingales、Omar-S、Omara Portuondo、One Direction、Oneness of Juju、OPN、Onyx、Opal、Opeth、Orange Juice、Orchestra Baobab、Ordo Rosarius Equilibrio、Orelsan、Organized Konfusion 2、Orhan Gencebay、Ornette Coleman 2、Orpheus、Fernández Fierro、Os Mutantes、Osibisa 2、Vänskä《Kullervo》、Otis Brown III、Otis Rush）— r72
+
+- 研究：3 支 Sonnet，WebSearch 9＋14＋14＝37 次；none 0。AllMusic、Pitchfork、Gramophone、Progarchives、jazzmusicarchives 403。
+- **主線補查**（WebSearch 7 次＋curl，facts 標【主線補查】）：Fernández Fierro（Página/12 2004/3/18：比首作更狂暴、11 人加歌手編制；lavaca：原盤名對小布希的回嘴、從 Barracas 廢橋丟鋼琴的封面）→ story、sound ok；Osibisa《Woyaya》（Visconti 製作、吟唱轉康加鼓、長笛、電鋼琴、Garfunkel 翻唱）→ story、sound ok；Otis Rush（維基 Wally Heider 1971/2、Capitol 不發、Bullfrog 1976；Chadbourne 吉他乾淨、管樂節制）→ sound ok；Ordo Rosarius Equilibrio（Funprox 原聲吉他與儀式鼓、Scaruffi apocalyptic folk）→ sound ok；Orhan Gencebay（土耳其維基：同名歌是首次個人錄音、首次用土耳其藝術音樂動機、45 轉約六十萬張；Medium：首張 LP 集結 45 轉後以此名再發）→ what、story ok；Omara Portuondo、Omar-S 補查無新料。**薄寫上線**：Omara 故事、Omar-S 故事、Opal 故事、Orpheus 故事與聲音、Osibisa 同名聲音、Orhan Gencebay 聲音只寫同名曲。
+- 事實裁定：Olivia Dean 兩張分寫、Northern soul 無出處不寫；Omara 不寫生年、葛萊美入圍、Cooder／Gold／de Marcos 製作（研究層查無），只寫系列第一張沒有 Cooder 滑音吉他；Ollie & The Nightingales 只寫 Booker T. 管風琴、不寫 MGs 伴奏，〈I Got a Sure Thing〉未收錄；Oneness of Juju 不寫 Black Fire 創辦細節；Sour 不寫版稅；Omar-S 不寫一人包辦、AOS-6000、〈Bobien Larkin〉；One Direction 不寫金氏紀錄；Orange Juice 不寫開場曲重錄；Baobab 不寫 N'Dour 間接害解散；Ordo 年份 2000（維基 2001 錯），發行時團名 Ordo Equilibrio；Orelsan 不寫銷量榜位；《Stress》不寫小女孩；Gencebay 不寫 bağlama 領奏加西式弦樂團、廠牌與曲數（Harika 10 首／İstanbul Plak 12 首兩說）；Orpheus 不寫 Scheindlin、Purchase、「第一張 DG」（1985 已簽 DG）；Fernández Fierro 不寫 13 首、Zita、Venturín、自費（Página/12 2004-02-22 那篇是講 Molotov，研究層已剔除）；Golden Circle 只用 Vol. 2 曲目；Kullervo 合唱團 YL 即赫爾辛基大學合唱團。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 張，改動檔 `review-rw-144.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Osibisa《Woyaya》 | 鉤子「Wɔyaya 是 Ga 語的「我們正在前進」」→「Wɔyaya 在迦納 Ga 語裡是「一起往前走」的意思」；刪「各樂器彼此對話、沒有誰獨大」 | QA 鉤子禁詞「我」（引文內），意譯；改後 245 字壓回 231 |
+| Omar-S | 鉤子「常被視為 Omar-S 最好作品的關鍵」→「是 Omar-S 最好的作品共有的祕訣」；「在hi-hat」補空格 | 只有 RA 一家這樣說；fix-spacing |
+| Omara Portuondo | 刪「常被視為系列衍生專輯中最強的」 | 只有 Austin Chronicle 一家「perhaps the best」 |
+| Orchestra Baobab | 「沉寂 15 年後重組的錄音室專輯」→「重組後、相隔 15 年的第一張錄音室專輯」 | 研究稿是「15 年來第一張錄音室專輯」 |
+
+其餘逐張四問無改，研究稿逐條對過：Between Islands 改名與 Windrush、東倫敦八週與 Mickalene Thomas、第一張無鄉村曲與環保動物權、EP 擴成專輯與 Dan Nigro、1968 Stax 急需新藝人與 Al Bell、FXHE 與 RA／mnshift 聲音、無 Cooder 滑音吉他、X Factor 第 3 名與首個空降冠軍的英國團、Plunky 自述打擊加薩克斯風、Chipspeech 第一張有人聲、四人共用麥克風與〈Slam〉第 4、Velvet Underground meets T. Rex 與 Hope Sandoval、白天錄夜裡寫與 Wilson、Rough Trade 出資倫敦錄音與 Kidron、Attisso 收到寄來的吉他、對立並置母題與兩部曲、Skread 與 Stromae〈La Pluie〉、沒進 Billboard 與 Paul C、〈Stray Bullet〉與 Buckwild、首次個人錄音與 Kürdîlihicazkâr A–B–A、首次在唱片上拉小提琴吹小號與 Moffett 木琴、1959 老四重奏與 fuzz 貝斯、無指揮與 Bizet 慢樂章雙簧管、原盤名與丟鋼琴、Gil 與 Veloso 被捕與 RS 巴西 44、Osei 沒意識到新風格與三週錄音、Kullervo 兄妹與 Paasikivi／Laukka、婚禮人聲與 Shania 翻唱、Capitol 擱置與 1978 葛萊美入圍。QA 0 問題，30 張前四字互異。
+
+### rw-144 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
