@@ -7,6 +7,7 @@
 - 無留置；無待店主處理。WebSearch 本工作階段 68 次（研究 61、主線 7）。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{7,8}.json,kv-before-rw-13{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{7,8}*`、onboarding manifest 32 處。
 - **驗證**：`kv-token-check` exit 0；`rw.mjs qa` 兩批 0 問題；KV bulk put Success、`rw.mjs verify` 30/30×2（首讀 0/30 傳播延遲）、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-141、rw-142 上線（60 張，r71）
 
 - **rw-141**（Natacha Atlas、Lafourcade、Natalie Cole、Natalie Prass、Nate Morgan、Nate Smith、Milstein、Natural Snow Buildings、Naughty by Nature 2、Nazareth、Makhathini 3、Ne-Yo 2、Ned Doheny、Järvi《Stenhammar 2》、Neil Diamond、NELL、Melba、Nelly 2、Nena、Marriner、New Found Glory、New Risen Throne、NewJeans、Neşet Ertaş、Ngũ Cung）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張 25 處（多為補《》與壓字數；刪 Milstein 未證的作品結構句、NbN 鉤子更正取樣來源）；主線補查 Milstein、Nazareth、Natural Snow Buildings、Natalie Cole。
