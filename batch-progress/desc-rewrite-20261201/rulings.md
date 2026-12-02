@@ -3043,6 +3043,63 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - onboarding manifest 同步 20 處。
 - 本工作階段（r65）WebSearch 合計 80 次（研究層 rw-129 35、rw-130 35，主線 10）。
 
+## rw-141（30 張，經典度≥4：Natacha Atlas、Lafourcade、Natalie Cole、Natalie Prass、Nate Morgan、Nate Smith、Milstein、Natural Snow Buildings、Naughty by Nature 2、Nazareth、Makhathini 3、Ne-Yo 2、Ned Doheny、Järvi《Stenhammar 2》、Neil Diamond、NELL、Melba、Nelly 2、Nena、Marriner《布蘭登堡》、New Found Glory、New Risen Throne、NewJeans、Neşet Ertaş、Ngũ Cung）— r71（claude/desc-rewrite-r71）
+
+- 研究：3 支 Sonnet，WebSearch 14＋9＋12＝35 次；none 0。AllMusic、Gramophone、Presto、Qobuz、NME、Discogs、Metal Archives、namu、AOTY 個人評論頁 403。
+- **主線補查**（extended WebSearch 6 次＋WebFetch，facts 標【主線補查】）：Milstein（MusicWeb：Philharmonia／Barzin 1959 年 10 月、晶瑩輕巧乾淨不浪漫）→ sound 補足；Nazareth（Louder：Charlton 自製、九天、肯特郡啤酒花烘乾窯、牛鈴；Metal Music Archives 藍調 riff）→ sound ok；Natural Snow Buildings（ProgArchives 家中八軌、Students of Decay 2008 再發行、woodlanddecay 木吉他與被壓低的人聲、AOTY 157 分鐘兩碟）→ story、sound ok；Natalie Cole（AllMusic Curtom／Universal、Richard Evans、福音味；Christgau）→ sound ok；Lafourcade 搜一次無樂器細節。**薄寫上線**：Lafourcade、Ne-Yo《In My Own Words》、NELL、Nena、Ngũ Cung、Ertaş 聲音，Doheny、Marriner、Gedida、Nate Morgan、NbN 同名故事，Melba what／story，New Risen Throne 聲音只用整個計畫語氣。
+- 事實裁定：Milstein 是 Philharmonia／Barzin 1959（不寫 Abbey Road、單聲道立體聲）；NbN 1991 同名非首作（1989 年以 The New Style 出過一張）；Nate Morgan 不寫師承、一生三張、中風；Gedida 不寫單曲榜 16；NSB 不寫 25 首、50 套、Digitalis，地名 Vitré／Vitry 兩說不寫；Makhathini《Modes》不寫 Msaki／amahubo、《Ntu》不寫 Penny Lane 與發行日；Järvi 1984 是 BIS、哥特堡交響、交響曲為 1983 現場（非 DG）；Doheny 不掛 yacht rock；Neil Diamond 不寫四聲道與 30 人樂團；NELL 的 Seo Taiji 照訪談（給過聲音意見）；Melba 不指名合集，甜點與 1920 廣播刪；Ertaş《Gönül Dağı》是 Kalan 1999《Külliyat》一輯、收 1969–1974 舊錄音；Nena 不寫榜位；Marriner 寫 1981 年發行、Szeryng 只獨奏二、五號；New Risen Throne 成員拼 Stiehl；Ngũ Cung 不用 Hanoi Times 摘要條。
+- 派工失誤：寫作特注把 Makhathini《uNomkhubulwane》誤標在第二組，實為第 14 張由第一組寫；第二組未重寫，無重複。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 13 張 25 處，改動檔 `review-rw-141.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Milstein | 第二句改「《Mendelssohn: Violin Concerto》是 Nathan Milstein 1959 年 10 月與 Philharmonia Orchestra、指揮 Leon Barzin 錄下的孟德爾頌……」；刪「作品本身也不照慣例，極短引子後……第一主題。」 | QA 無《》；研究稿標該條「舊簡介所述，未另證」，且講作品不講錄音 |
+| Ne-Yo《Year of the Gentleman》 | 鉤子刪「，這張唱片從標題到形象都是西裝」、「這是他」→「《Year of the Gentleman》是他」；刪「他自己掛名執行製作，」 | QA 無《》；壓字數 |
+| Ned Doheny | 「這是」→「《Hard Candy》是」；「絕版多年，二手價一路走高」→「後來絕版、價格高漲」；刪「電台友善的」 | QA 無《》；壓字數 |
+| Järvi | 「這是」→「《Stenhammar: Symphony no. 2》是」；刪「第二號寫於 1911 至 1915 年，」「，第一樂章強度尤其高」 | QA 無《》；壓字數 |
+| Neil Diamond | 「這是」→「《Hot August Night》是」；刪「，老歌都重新編過」 | QA 無《》；壓字數 |
+| NELL | 「這是……也是進入 Seo Taiji 旗下廠牌後的首作，由 Seo Taiji 製作」→「《Let It Rain》是……，由 Seo Taiji 製作」 | QA 無《》；廠牌句刪 |
+| Nelly 2 張 | 「這是他」→「《Country Grammar》是他」「《Nellyville》是他」 | QA 無《》 |
+| Nena | 「同名首張專輯」→「同名首張專輯《Nena》」 | QA 無《》 |
+| Marriner | 「這是」→「《Bach: Brandenburg Concertos》是」；「Petri等人。六首編制各不相同……古大提琴。」→「Petri 等人。」 | QA 無《》；fix-spacing；編制講作品不講錄音 |
+| New Found Glory | 「這是」→「《Sticks and Stones》是」；刪「，〈Singled Out〉以電子前奏開場」 | QA 無《》；壓字數 |
+| New Risen Throne | 「是羅馬人 Gabriele Panci 以 Stiehl 為名經營的……這張 2007 年的專輯」→「是 Stiehl 經營的……2007 年的《Whispers of the Approaching Wastefulness》」；刪「，也是一系列概念配樂的起點」 | QA 無《》；壓字數 |
+| NewJeans | 「這是」→「《New Jeans》是」；刪「〈Attention〉在團員名單公布前就直接放出 MV」 | QA 無《》；發行雜項 |
+| NbN 同名 | 鉤子「〈ABC〉的鋼琴與人聲」→「〈ABC〉的取樣」 | 研究稿只說〈O.P.P.〉取樣〈ABC〉，「鋼琴與人聲」是 Boney M. 那條 |
+| Natural Snow Buildings | 鉤子「在家中用八軌機錄出」→「在自己家裡錄出」 | QA 鉤子雜項誤判（軌） |
+
+其餘逐張四問無改，研究稿逐條對過：Gedida 4/4 與 9/8、Encyclopedia of Popular Music「自然混合」；Lafourcade 三年 30 首、感情結束、拉丁葛萊美與第 58 屆葛萊美；Cole 的 Franklin 婉拒曲、首位非裔最佳新人；Prass 的 Spacebomb；Morgan 雷根時代之初、後 Coltrane；Kinfolk 訪問雙親、10/8；NSB 巴黎大學相識；Nazareth McCafferty talk box、tabla、以毒攻毒；Makhathini 三張各自的祖先通信、Ntu、女神與水；Doheny 客座名單；Järvi 現場掌聲、Brahms／Dvořák；Diamond 澳洲 1970 年代最暢銷、Tree People；NELL 600 小時；Melba 聲學錄音限制；Nellyville 回應批評、更好笑；Nena 滾石演唱會；NRT「uncompromising classic」；Ertaş「feryat」。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-141.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（未同步），稍後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-142（30 張，經典度≥4：Ngọt、Nick Cave 2、Nick Ingman、Nick Lowe、Nicki Minaj、Nico 2、Hodges & Hind《Ferneyhough》、Night Lovell、Nightmares on Wax、Nightwish、Nikhil Banerjee、Nina Simone 2、Nine Inch Nails 2、Nardini／Roger《Jungle Obsession》、Nisvanis 3、Nitty Gritty Dirt Band、No Doubt、No-Man、Noah Howard、Nocturnal Emissions、Noel Ellis、Noname、Noori、Norman Connors）— r71
+
+- 研究：3 支 Sonnet，WebSearch 13＋12＋9＝34 次；none：Night Lovell story、Banerjee story、Nisvanis《Гар хангалга》story／sound、《Нисдэг таваг》三塊全 none。Complex、Sputnik、AllMusic、Metal Archives、Discogs 網頁 403。
+- **主線補查**（extended WebSearch 5 次＋WebFetch，facts 標【主線補查】）：Night Lovell（Yahoo 製作人陣容 Dylan Brady、Blank Body、glocque；Come Up Show／Sputnik 摘要）→ story thin；Nocturnal Emissions（Bandcamp 介紹、Ayers 自評、樂團檔案頁摘要）→ sound ok；Noori（官網 2003 credits 與主題、Turyal 回顧文 Blur／Blink-182、烏爾都語）→ story、sound ok；Nisvanis《Нисдэг таваг》（mn 維基、zindaa 15 週年文：第三張、Pentatonic 2006 最佳專輯首度頒給搖滾樂團、〈Улаан хэрүүлч〉2005 最佳另類歌曲）→ what ok；《Хүчилтөрөгч》（zindaa：Hi-Fi 金唱片、蒙古第一張另類專輯）；Banerjee（MusicRepublic、Discogs：tabla 是 Swapan Chaudhuri）。**薄寫上線**：Night Lovell 故事、Banerjee 故事、Nisvanis 2006／2016 聲音（只用樂團整體 grunge 語氣）、Nick Ingman 故事聲音（商家文案）、Pink Friday、Let Love In 故事、Noname、Nitty Gritty 聲音、Noah Howard、Connors 故事。
+- 事實裁定：Ngọt 不碰 2024 停演爭議；《Murder Ballads》不寫銷量（舊稿「2000 年前逾百萬」錯）；Nick Lowe 不寫預算與一手包辦；Hodges & Hind 廠牌 NEOS；Night Lovell 不寫 SCPP 由來；Banerjee 的 tabla 是 Swapan Chaudhuri；Nisvanis 不寫 Galsansükh 改名、首支 MV、18 首、DVD、贊助、盤名直譯、成軍 20 年；Noori 不寫 1996 組團、13 首；Nocturnal Emissions 不寫盤名由來（單一說法）；Connors 不寫兩位貝斯手同場。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張 7 處，改動檔 `review-rw-142.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| NIN《The Fragile》 | 刪「後來常被視為他的代表作。」 | 研究稿無出處，寫作層自補 |
+| Noori | 「Ali Noor 包辦作曲、編曲與製作，也唱主唱、彈吉他與鍵盤」→「Ali Noor 擔任製作並寫下多數歌曲，主唱、吉他與鍵盤也都由他包辦」 | 官網 credits：Ali Hamza、Aqeel Rubi、Zehra Nigah、Channi 也寫了歌 |
+| No-Man | 「frippertronics與」補空格；「常被比作 Japan 與 Talk Talk」→「被樂評形容像 Japan 與 Talk Talk 的交叉」 | fix-spacing；研究稿只有一篇 1994 樂評 |
+| Night Lovell | 「常被視為全面升級的一張」→「被認為比前作全面進步」 | 只有 Yahoo 一篇 |
+| NIN《Pretty Hate Machine》 | 鉤子「錄音室打烊之後，Trent Reznor 才開始錄自己的歌」→「錄音室夜班的空檔，Trent Reznor 錄下自己的歌」 | 研究稿是夜班雜工趁空檔錄 demo；壓回 239 字 |
+
+其餘逐張四問無改，研究稿逐條對過：Ngọt 小學同學、60 天募款、披頭四＋Nirvana；Let Love In 的 PopMatters 鋼琴與軍樂鼓、Arctic Monkeys 翻唱；Murder Ballads 雷鬼〈Stagger Lee〉、Kylie 與 PJ Harvey；Ingman 為 Radiohead、Oasis 編曲；Lowe lo-fi 厚鼓；Pink Friday 各種人格、女性饒舌重回主流；Desertshore 喪母、Ari 演唱；The End 打給 Morrison 的電話、西德國歌、邦哥鼓；Hodges 親唱〈Opus Contra Naturam〉；Nightmares 微醺而非茫掉；Once 芬蘭最貴錄音、西塔琴；Banerjee Megh 深夜與 Re 從 Ma 滑下、全閉合 jawari；Pastel Blues 的 Hansberry 與 Malcolm X；Four Women 遭電台抵制；PHM「第一張工業樂歌手創作人專輯」、木塊取樣、人聲只錄兩遍；Fragile 北非小調；Jungle Obsession 以《叢林奇譚》為想像；Nisvanis 三張各自事實；Mr. Bojangles 車後箱、1963 Uncle Charlie；Tragic Kingdom ska 復興；No-Man 父母家錄音室；Judson Hall《Penguin Guide》標誌性錄音；Fruiting Body 職場對話與狗吠；Noel Ellis 馬爾頓地下室 1979 錄、1983 發行；Telefone 第一通電話、Airbnb、Pitchfork 第 27；Noori 青少年經典金曲；Connors Cobblestone 首作。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-142.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 印 Success，但數分鐘後回讀仍 0/30（KV 仍是舊稿）；同一檔再 bulk put 一次（Success）後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r71）WebSearch 合計 80 次（研究層 rw-141 35、rw-142 34，主線 11）。
+
 ## rw-135（30 張，經典度≥4：Max Romeo、Vengerov、Maxine Brown、Maxïmo Park、Maze 4、Mazhar ve Fuat、Mazzy Star、MC5、McCoy Tyner 3、Mdou Moctar、Me'Shell 2、Meat Loaf 2、Medhane、Medicine、mei ehara、Melanie Martinez、Melody Gardot、Melody's Echo Chamber、Melvin Sparks、Melvins、Memphis Minnie、Memphis Slim、Mercan Dede）— r68（claude/desc-rewrite-r68）
 
 - 研究：3 支 Sonnet，WebSearch 11＋9＋10＝30 次；none 0。AllMusic、Qobuz、Gramophone、Natalie、Tower 403，Discogs API 401。
