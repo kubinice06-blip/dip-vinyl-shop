@@ -101,20 +101,20 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-054 | 經典度≥4（Pharoahe Monch … Randy Newman） | 30 | r27 | ✅ 上線 30（前台 30；無留置；主線補查 Longhair、Possessed、Webern；Webern 聲音薄寫、Fournier／Kempff、Little Criminals 薄寫；Webern seed 年 1970 疑為 1978 發行（未改）；CURATED 0） |
 | rw-055 | 經典度≥4（Randy Travis … Rush） | 30 | r28 | ✅ 上線 30（前台 30；無留置；主線補查 Shleep、First Take、Every Picture、南太平洋、Siren、Country Life、Lifeline、真善美、Alcachofa；Always & Forever、真善美 聲音薄寫，Vibrations 故事薄寫；CURATED 0） |
 | rw-056 | 經典度≥4（Ryuichi Sakamoto, David Byrne and Cong Su … Selena） | 30 | r28 | ✅ 上線 30（前台 30；無留置；主線補查 Scott 3、Scott 4、Amen、Soul Men、Search；Search 2 張、Portrait of a Legend、Twistin'、Mr. Scarface Is Back 聲音薄寫；CURATED 0） |
-| rw-057 | 經典度≥4（Selena … Sonny Clark） | 30 | | |
-| rw-058 | 經典度≥4（Sonny Clark … Supertramp） | 30 | | |
+| rw-057 | 經典度≥4（Selena … Sonny Clark） | 30 | r29 | ✅ 上線 30（前台 30；無留置；主線補查 Beneath the Remains、Sounds of Silence、S&G 精選輯、Go-Go、Make It Happen、Cindai；Rattle《Mahler 2》聲音薄寫；Canción Animal 製作人更正 Cerati／Bosio；CURATED 0） |
+| rw-058 | 經典度≥4（Sonny Clark … Supertramp） | 30 | r29 | ✅ 上線 30（前台 30；無留置；主線補查 Hotter than July、Signed Sealed & Delivered、Herbman Hustling；Bitter Sweet、Live Loving 聲音薄寫；Space Is the Place 非原聲帶；Heliocentric Vol. 1 卡單 1992 為再發年（未改 seed）；CURATED 0） |
 | rw-059 | 經典度≥4（Supertramp … The Bats） | 30 | | |
 | rw-060 | 經典度≥4（The Beatles … The Go-Betweens） | 30 | | |
-| rw-061 | 經典度≥4（The Hilliard Ensemble … The Pretty Things） | 30 | | |
-| rw-062 | 經典度≥4（The Prodigy … Thelonious Monk） | 30 | | |
-| rw-063 | 經典度≥4（Thelonious Monk … Tracy Chapman） | 30 | | |
-| rw-064 | 經典度≥4（Transsylvania Phoenix … Various Artists） | 30 | | |
+| rw-061 | 經典度≥4（The Hilliard Ensemble … The Pretty Things） | 30 | r31 | ✅ 上線 30（前台 30；無留置；主線補查 Labcabincalifornia、Muswell Hillbillies、Zenyatta；Zenyatta 聲音薄寫，Pérotin、Ockeghem、Liar 故事薄寫；Ockeghem 實為 EMI Reflexe 非 ECM；CURATED 0） |
+| rw-062 | 經典度≥4（The Prodigy … Thelonious Monk） | 30 | r31 | ✅ 上線 30（前台 30；無留置；主線補查 After Hours、Tim、Let It Be、Things Fall Apart、Mighty Love、Soul Folk、It's Monk's Time；Let It Be、Tim 聲音薄寫，Out of Our Heads、Mighty Love、Soul Folk、It's Monk's Time 故事薄寫；CURATED 0） |
+| rw-063 | 經典度≥4（Thelonious Monk … Tracy Chapman） | 30 | r32 | ✅ 上線 30（前台 30；無留置；主線補查 D.o.A、In Extremis、Tracy Chapman、Millions、Todos os Olhos；TLC 首作、Tom Zé 首作 聲音薄寫；CURATED 0） |
+| rw-064 | 經典度≥4（Transsylvania Phoenix … Various Artists） | 30 | r32 | ✅ 上線 30（前台 30；無留置；主線補查 Replicas、War、Pre-Millennium Tension、Indestructible Beat；Tighten Up 2、Natty Rebel、Lifun、Hazehi Laylaty、House Sound 薄寫；CURATED 0） |
 | rw-065 | 經典度≥4（Various Artists … Various Artists） | 30 | | |
 | rw-066 | 經典度≥4（Various Artists … Wayne Shorter） | 30 | | |
 | rw-067 | 經典度≥4（Wayne Shorter … XTC） | 30 | | |
 | rw-068 | 經典度≥4（Yazoo … 2NE1） | 30 | | |
-| rw-069 | 經典度≥4（311 … Academy of St Martin in the Fields Chamber Ensemble） | 30 | | |
-| rw-070 | 經典度≥4（Accept … Alan Hawkshaw / Keith Mansfield） | 30 | | |
+| rw-069 | 經典度≥4（311 … Academy of St Martin in the Fields Chamber Ensemble） | 30 | r35 | ✅ 上線 30（前台 30；無留置；主線補查 Abbey Lincoln、Ab-Soul；702、A Filetta、Ibrahim《Africa》、Abdel Halim、ASMF Mendelssohn 薄寫；A Silver Mt. Zion 盤名 86 字無《》留殘；Discogs API 本日 401；CURATED 0） |
+| rw-070 | 經典度≥4（Accept … Alan Hawkshaw / Keith Mansfield） | 30 | r35 | ✅ 上線 30（前台 30；無留置；主線補查 Picking Up the Pieces；Aisha、AKLO、Picking Up the Pieces 薄寫，Boult Enigma／After 7 聲音薄寫；Boult Enigma 是 1962 World Record Club 版非 EMI；CURATED 0） |
 | rw-071 | 經典度≥4（Alan Hovhaness … Alkaline Trio） | 30 | r36 | ✅ 上線 30（前台 30；無留置；主線補查 Goyescas、Iberia、Love's Deep Ocean、Ghosts、Brendel Schubert、Más、Witches' Brew、Shree Rag；Deller《Dido》、Brendel Diabelli 聲音薄寫；CURATED 0） |
 | rw-072 | 經典度≥4（All Saved Freak Band … Anathema） | 30 | r36 | ✅ 上線 30（前台 30；無留置；主線補查 Mind Transplant、Essence of Mystery、Altan Urag；Altan Urag、Amadeus 五重奏、ANARCHY 聲音薄寫；Éthiopiques 9 seed 年 2000 疑為 2001（未改）；CURATED 0） |
 | rw-073 | 經典度≥4（Anathema … Anthony Braxton） | 30 | | |

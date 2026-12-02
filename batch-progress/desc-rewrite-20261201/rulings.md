@@ -1377,3 +1377,187 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-072.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；30 秒後首讀 0/30（傳播延遲，未重寫），再等 90 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 18 處。
 - 本工作階段（r36）WebSearch 合計 76 次（研究層 rw-071 32、rw-072 33，主線 11）。
+## rw-069（30 張，經典度≥4：311、5uu's、6LACK、702、808 State、8Ball & MJG 2、:Of the Wand & the Moon:、:wumpscut:、A Filetta、APBS、A Silver Mt. Zion、ATCQ 2、AWVFTS、A$AP Rocky、a-ha、A. R. Rahman、A.R. Kane、Aaliyah 2、Ab-Soul、Abbey Lincoln、Abbhama、Abdel Halim Hafez、Abdullah Ibrahim 2、AC/DC 2、ASMF Chamber Ensemble）— r35（claude/desc-rewrite-r35）
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋11＝35 次；none 0（Ibrahim《Africa - Tears and Laughter》story none）。AllMusic、Sputnik、Prog Archives、Qobuz 403；**Discogs API 本日回 401**（不再是免 token 突破口，rw-070 起派工詞註明不用）。
+- **主線補查**（WebSearch 6 次，facts 標【主線補查】）：Abbey Lincoln（Jazz Journal Andy Hamilton：Freedom Now 續作、唱在拍子後、Bessie Smith 式藍調、Dolphy 四樣樂器）→ story／sound ok；Ab-Soul（XXL、Exclaim、AllHipHop：Digi+Phonics、陰森與靈魂味、AM 電台靈魂樂）→ sound ok；Ibrahim《Africa》、A Filetta、A Silver Mt. Zion、702 搜尋無新增。**702、A Filetta、Ibrahim《Africa》、Abdel Halim、ASMF Mendelssohn 薄寫上線。**
+- 事實裁定：Abdel Halim《La Takzebi》身分（1975？是否單曲長版）釘不到，只寫歌曲來歷與 1962 首唱；Bombay 不寫發行日（舊稿 3/10 是上映日）、無台灣通行片名用原名；ASMF 不寫「為八重奏成立」與創立年；Abbhama 寫「1978 年錄成」、不寫借用名單；AC/DC 不寫榜位認證；舊稿查無出處的 6LACK 5000 美元、8Ball 榜位金唱片、:wumpscut: Pipeline DJ、5uu's 1984 組團、a-ha 初版 300 張等一律不寫；Ibrahim《Water》不寫改名流亡傳記。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 8 處，改動檔 `review-rw-069.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 808 State《Ex:El》 | 「Björk 主動找上曼徹斯特」→「找上 808 State」 | 主詞錯置 |
+| AC/DC《Let There Be Rock》 | 「要了一整張吉他 riff」→「錄出」 | 語意不明 |
+| :Of the Wand & the Moon: | 第二句補《:Emptiness:Emptiness:Emptiness:》；刪「以長年樂迷身分」「長曲裡還有取樣人聲與軍樂式打擊」 | QA 無《》；壓回 240 |
+| AWVFTS | 第二句補《A Winged Victory for the Sullen》；刪柏林教堂與廣播大樓 | QA 無《》；壓字數 |
+| ASMF Mendelssohn | 《弦樂八重奏》《弦樂五重奏》補《》 | rw-048 前例 |
+| A Silver Mt. Zion | 句讀；**QA「無《》」留殘**——盤名 86 字，補全名後 255 字以上，照 Scott Ross 前例不硬加 | 字數 |
+
+其餘逐張四問無改，研究稿逐條對過：饒舌搖滾雷鬼與 Ron Saint Germain、Kerman 三人重組與 Bob Drake、五年舊約與 trap 化 R&B、Missy 寫給 TLC、Björk 即興人聲與七九和弦、T-Mix 一人製作、Stax 取樣與 MC Breed、盧恩與營火田野錄音、德語配音取樣與 Skinny Puppy、蕨類團名、Death By Audio 踏板、愛犬 Wanda、團內化學已死與 The Ummah、洗腎與 Q-Tip 家錄音室、角色互換與大鋼琴、取樣不肯刪、老合成器等半小時與 Fairlight、Ratnam 沉默五分鐘與 Jaijaiwanti、dream pop 一詞、拍吸血鬼片與 Static Major、與 Kelly 切割與 Timbaland、女友過世與 SOPA、Freedom Now 續作、印尼最佳專輯榜與卡帶、Najat 先唱、斯圖加特四重奏、Ekaya 七重奏、Beany and Cecil 台詞、Albert Studios 兩週、16 歲八重奏。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-069.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+
+## rw-070（30 張，經典度≥4：Accept 2、Ace of Base、Acetone、Acopia、Actress、Adele 2、Adele Sebastian、Boult 3、Affinity、African Head Charge、After 7、After Dinner、Aga Zaryan 2、Against Me!、AI、Aim、Aimee Mann、Air、Airplay、Aisha、AKLO、Al B. Sure!、Alabama Shakes 2、Hawkshaw / Mansfield）— r35
+
+- 研究：3 支 Sonnet，WebSearch 10＋15＋13＝38 次；none 0。AllMusic、Pitchfork、BBC、Uncut、Tower.jp 403／503；Discogs API 401 依派工未用。
+- **主線補查**（WebSearch 2 次）：Aga Zaryan《Picking Up the Pieces》（維基、polish-jazz、press kit：洛杉磯錄音、波蘭榜冠軍、〈Here's to Life〉、Koonse、Horn／Mitchell 比較）→ 補 facts；Aisha 只查到 Dubroom 既有內容。**Aisha、AKLO、Picking Up the Pieces、Boult Enigma（聲音）、After 7（聲音）、Adele Sebastian（故事）薄寫上線。**
+- 事實裁定：Boult《Enigma》是 1961 錄、1962 World Record Club 版（倫敦愛樂），不是 EMI，1970 版評語不套用；《Planets》寫 1978 晚年重錄、不寫第幾次；《London Symphony》只寫 1918 修訂版淵源；Acopia 是第二張、Acetone 是第三張；Adele《25》舊稿致詞、連坐週數、首週銷量、鑽石不寫；Adele Sebastian 不寫死因（腎衰竭／狼瘡兩說）；Al B. Sure! 主製作 Kyle West 與本人、Teddy Riley 兩首；Against Me! 舊稿「鼓手錄完只差人聲離團」更正為 Weinberg 離團、2013 重錄；Alabama Shakes 不寫葛萊美提名數與 debut 名次；AKLO 不寫混血、三語、製作人；Aisha 不寫年份（1986／1987／1988 三說）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-070.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Accept《Balls to the Wall》 | 鉤子「在美國唯一拿到金唱片的 Accept 專輯」→「Accept 把人權與受壓迫的少數寫進歌詞，再用中速重拍和整團吼出來的副歌唱出來」；正文刪重複的人權句 | 鉤子用認證是銷量雜項，改取概念（研究稿 Hoffmann、Kaufmann 自述） |
+| Airplay | 〈After the Love Has Gone〉「出自兩人之手」→「有兩人參與寫作」 | 該曲與 Bill Champlin 合寫 |
+| Hawkshaw / Mansfield | 「KPM  1969」雙空格 | fix-spacing |
+
+其餘逐張四問無改，研究稿逐條對過：人工心臟報導與 Dierks、合成器切分吉他與牙買加鄰居、slowcore 標籤與半速、與日常脫節與家中自製、《創世紀》《失樂園》與 sidechain、MySpace 示範帶、不再寫分手歌與 Kurstin、Tapscott 大樂團與馬林巴、Elgar 來信、首演前兩小時見總譜、豎琴西敏寺鐘聲與 H. G. Wells、Ronnie Scott 經紀與 John Paul Jones 編曲、田野吟唱與 Bonjo、Babyface 兄弟與 Fairlight／DX7、O'Rourke／Zorn 稱讚與 Haco、Miłosz 詩選與 Tokaj、沒有鋼琴也沒有鼓、跨性別與鼓重錄、麥克風成癮與首登紅白、電影對白取樣與 Grand Central、唱片公司嫌沒主打與 Jon Brion、Threadgill 換樂器與 Penguin Core Collection、Toto 走紅與 Porcaro、父親 sound system 與 The Orb 取樣、WOOFIN' 最佳饒舌手、表哥 Juno-106、樂器串音與 Space Echo、暖氣爐變弦樂、圖書館音樂與 NFL Films。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-070.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀兩次 0/30（傳播延遲），約 2 分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r35）WebSearch 合計 81 次（研究層 rw-069 35、rw-070 38，主線 8）。
+
+## rw-063（30 張，經典度≥4：Monk 6、Thin Lizzy、Thinking Plague、Beecham 2、Throbbing Gristle 2、Thursday、Tina Turner、TLC 3、Tom Zé 3、Ton Steine Scherben 2、Tony Oxley、Tony Scott、Toots and the Maytals 2、Tortoise 2、Toto、Tracy Chapman）— r32（claude/desc-rewrite-r32）
+
+- 研究：3 支 Sonnet，WebSearch 11＋3＋7＝21 次；none 0。AllMusic、Pitchfork、Progarchives（Cloudflare 驗證頁）、Gramophone、Stereophile 403／503。
+- **主線補查**（WebSearch 6 次＋WebFetch／維基 raw，facts 標【主線補查】）：D.o.A（1001albums 部落格轉錄原版內附說明：四位團員各收一首個人作品、〈Weeping〉四種原聲小提琴接 space-echo、〈Death Threats〉取自答錄機；The National：〈Hamburger Lady〉取材醫師來信、燒傷住院女子）→ story／sound 升 ok；Thinking Plague（Cuneiform Bandcamp：錄音 1992–1998、編制、Alternative Press 評語含馬戲團樂段）→ story／sound 升 ok；Tracy Chapman（英文維基：Kershenbaum 要她站在最前面、詳細編制）→ sound 升 ok；Tortoise《Millions》（Line of Best Fit：〈Djed〉是磁帶拼貼）→ story 升 ok；Todos os Olhos（葡文學術：批判 MPB 體制、發行後反應不佳）。TLC 首作、Tom Zé 首作搜尋無專輯層級新資料，**聲音薄寫上線**。
+- 事實裁定：Five Spot 鼓手 Roy Haynes（Shadow Wilson 屬 Carnegie Hall），發行寫 1993（卡單年），Cuscuna／T.S. Monk 交母帶不寫；Carnegie 不寫 9 月 27 日；Alone in San Francisco 不寫 Nellie 急病；Underground 不寫葛萊美封面，「唯一圓舞曲」寫「常被稱為」；Live and Dangerous 不寫確定三場、不寫白金；Beecham Delius 卡單盤名對不到單一發行，只寫 Beecham 早年 Delius 錄音與詮釋，不寫曲目；Haydn 不寫「全在巴黎」與鬧翻 LPO；Private Dancer 不寫 Cliff Richard、兩週交件；Todos os Olhos 地板拋光機不歸給本作；Djanger Bali 舊稿工作坊、排練一年無出處不寫；Toto IV 不寫深夜紀錄片；Tracy Chapman 不寫曼德拉演唱會；Funky Kingston 寫 1973 原版，不混 1975 美國版曲目。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 19 處，改動檔 `review-rw-063.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Tortoise《TNT》 | 鉤子「整整一年，Tortoise 幾乎沒有一起合奏」→「錄《TNT》時，Tortoise 幾乎沒有一起合奏」 | 「一年」研究稿無出處 |
+| Thin Lizzy《Live and Dangerous》 | 「2011 年 NME 把它排在最偉大現場專輯第 1 名」→「它常被列為最好的現場專輯之一」 | 出處不寫進簡介 |
+| Thinking Plague《In Extremis》 | 「低音薩克斯風」→「上低音薩克斯風」；「清亮的嗓音」→「男童高音般的嗓音」 | Cuneiform credits：Harris 吹 baritone；Progarchives 評 Perry 嗓音像男童高音 |
+| Throbbing Gristle《D.o.A》 | 「四把原聲小提琴」→「四種」；刪「從撿來的對話到完整作曲都有」「〈Walls of Sound〉拼接五個地點的現場」 | 原版說明 four types；壓字數 |
+| Monk Five Spot、Alone in SF、Carnegie、Beecham Delius、TG 20 JFG、TG D.o.A | 第二句「這是……」補《盤名》（6 處），超出 240 的 6 張刪重複或次要子句（Juanita 句合併、Blackhawk 演出、〈Everything Happens to Me〉、「整理檔案時」、Delius 音樂節年份與歌劇首演、TG 特價唱片重複句與 Gristleizer 名稱） | QA 無《》；字數 |
+
+其餘逐張四問無改，研究稿逐條對過：Misterioso 與 Griffin 僅有合作、Monk's Dream 銷量最好與四重奏高峰、Underground 四首新曲比六〇年代其他專輯都多、Carnegie 美國之音帶四十八年、Beecham Haydn 不用大鍵琴與十九世紀版譜、TG 20 JFG 惡作劇標題、Thursday 地下室協作、Private Dancer 倫敦四組製作人與 DX7、CrazySexyCool 成長與 Left Eye 療養、FanMail 打字機與 Vic-E、TLC 首作取樣與串場、Estudando o Samba 果汁機（Songlines）、Todos os Olhos 批判 MPB、Tom Zé 音樂節首獎、Ton Steine Scherben 佔屋與 Rauch-Haus、Oxley 宣言氣質與十音列、Djanger Bali pelog 與 bop、Funky Kingston 迦納銅管疊錄、In the Dark 改唱牙買加、Djed 磁帶拼貼、TNT 硬碟疊錄、Toto IV 解約壓力與〈Africa〉製作、Chapman 咖啡館與 Kershenbaum。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-063.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
+
+## rw-064（30 張，經典度≥4：Phoenix、Tricky 2、Trúbrot、Tubeway Army、Serafin《Rigoletto》、U-Roy 2、U2 2、Udo Lindenberg、Umm Kulthum 4、Usher 3、Van Cliburn 2、Van Halen 3、Various Artists 7）— r32
+
+- 研究：3 支 Sonnet，WebSearch 6＋9＋11＝26 次；none 0。Progarchives、AllMusic、Gramophone、BBC 原頁 403；Discogs API 要驗證。
+- **主線補查**（WebSearch 5 次＋WebFetch／維基 raw，facts 標【主線補查】）：Replicas（hi-fi news 專文：Minimoog 頓悟、未完成科幻小說、吉他與真貝斯真鼓、終曲鼓機）→ sound ok；War（英文維基：Edge 減少延遲、節拍器、Wickham 電小提琴、Coconuts 和聲、戰爭主題）→ sound ok；Pre-Millennium Tension（英文維基：想做龐克唱片、牙買加錄、更陰森）→ sound ok；Indestructible Beat（Mail & Guardian：啟發《Graceland》；維基：內頁稱 mbaqanga 實含四種風格；Steve Pick：小提琴、吉他花奏、West Nkosi 製作）→ story ok。Tighten Up 2 搜尋無專輯層級聲音資料，**聲音薄寫上線**；U-Roy《Natty Rebel》、Trúbrot、Hazehi Laylaty、House Sound of Chicago 亦依研究稿薄寫。
+- 事實裁定：Maxinquaye 舊稿家世細節不寫；Rigoletto 不寫 Serafin 年紀、Callas 只唱一輪 Gilda；U-Roy 只寫〈Natty Rebel〉建在〈Soul Rebel〉上，其餘 riddim、錄音地不寫；Enta Omri 年份兩說不寫、納瑟施壓與電吉他不寫；Fakarouni 俄羅斯主題不寫；Alf Leila 分鐘數兩說不寫；Hazehi Laylaty 首唱寫 1968（播出日兩說不寫）；8701 第二次延期日期不寫；Van Cliburn 不寫通宵錄完、封底印刷、決賽日期（4/11 與 4/13 兩說）；《1984》寫旋律被團員否決（舊稿「Roth 拒填詞」錯）、吉他獨奏仍在；Van Halen 首作 demo 數不寫；Artificial Intelligence 封面設計者不寫；Cambodian Rocks 卡帶來歷只寫「市場與攤販」、年份 1996；Saturday Night Fever 銷量與週數不寫、沿用台灣片名《週末夜狂熱》；House Sound 不寫 Pete Tong（單一來源）與「第一首」宣稱；Smithsonian 不寫頁數、編號。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-064.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Tubeway Army《Replicas》 | 「錄音室裡別人留下的一台 Minimoog」→「偶然看到的」 | hi-fi news 只說在錄音室看到 |
+| Tricky《Maxinquaye》 | 「盤名取自早逝的母親，常與《Blue Lines》並列」→「常與 Massive Attack《Blue Lines》並列」 | 補藝人名；壓字數 |
+| 《The Indestructible Beat of Soweto》 | 「十二首 1980 年代初的錄音」→「十二首南非城鎮的當代錄音」 | 年代無出處 |
+| 《Cambodian Rocks》 | 鉤子「碟上沒有一個曲名、沒有一個歌手名字……」→「這些歌發行時沒有署名，唱歌的人有多位據信死於赤柬。」 | QA 鉤子雜項（曲名）；保留同一故事 |
+
+其餘逐張四問無改，研究稿逐條對過：Phoenix 禁演時扮寓言動物與十四世紀動物寓言集、Tricky 拼接不合拍取樣與 Saunders 變調、PMT 想做龐克唱片、Lifun 一個人的一生與六週寫成、Replicas 科幻小說與第一次用鼓機、Rigoletto 三十年後仍壓過新版與 Callas 下行滑音、U-Roy 吼唸尖叫與伊莉莎白二世、Natty Rebel 與 Front Line 選輯、Achtung Baby〈One〉與八度疊唱、War 第一張英國冠軍與團結工聯核武、Andrea Doria 1956 沉船與 Cello 弦樂四重奏、Alf Leila 婚禮節奏與 Farah Faza、Enta Omri 雲之會與 Kurd、Fakarouni 記譜鼓獨奏與 Rast 轉調、Hazehi 戰後第一首情歌與首句重唱四次、Confessions 是 Dupri 自己的故事、8701 Napster 外流與 87／01、My Way 與 Dupri 同住、Cliburn 23 歲與第一張白金古典專輯、Rach 3 Kondrashin 與和弦版裝飾奏、Eruption 暖手獨奏、5150 壁球場與 Lamborghini、Fair Warning 深夜重錄與滑管、AI 坐著聽與 IDM、Stevie Wonder 配樂與鼓軌循環、House 內頁科技版 soul、Smithsonian 唯一標準是優秀與 Joplin／Morton 並置、Tighten Up 賣給白人工人少年。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-064.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段（r32）WebSearch 合計 58 次（研究層 rw-063 21、rw-064 26，主線 11）。
+
+## rw-061（30 張，經典度≥4：Hilliard Ensemble 3、Human League、Jesus Lizard 2、Hendrix 2、Kinks 6、The Knife 3、Mothers of Invention、Notorious B.I.G.、Offspring、Pharcyde 2、Pogues 2、Police 4、Pop Group、Pretty Things）— r31（claude/desc-rewrite-r31）
+
+- 研究：3 支 Sonnet，WebSearch 8＋4＋2＝14 次；none 0。AllMusic、Pitchfork、Gramophone 403；Discogs API 401。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：Labcabincalifornia（Labcabin 住所兼錄音室、Q-Tip 帶子）→ story ok；Muswell Hillbillies（都市更新與強制遷居、家族為角色原型）→ story ok；Zenyatta Mondatta 只補到 Summers 延響和弦，**聲音薄寫上線**。Pérotin、Ockeghem、Liar 故事薄寫。
+- 事實裁定：Ockeghem 不是 ECM（EMI Reflexe，Requiem 1984 Temple Church、Mi-mi 1988 Boxgrove）；舊稿「手稿空白頁」「葛利果聖歌補齊」、Mi-mi 解釋不寫；Liar 不寫日期與「唯一一次英國進榜」；Electric Ladyland 不寫夜店巧遇、斷弦、kazoo；Axis 不寫「七曲」；Arthur「年度最佳」是 Greil Marcus 評語，不寫；Goat 不寫〈Mouth Breather〉；Face to Face 不寫「第一張全部自寫」、Mellotron、海鷗；Silent Shout 不寫六座 Grammis、NPR「只有一個人聲」；Shaking the Habitual 不寫「後殖民」；Smash、Life After Death 不寫銷量；Police 不寫埋帶子、hi-hat、二手磁帶；Pogues 不寫「八人」「Chevron 獲延攬」；S.F. Sorrow 不寫影響《Tommy》；Pop Group 不把影響名單歸給 Pitchfork。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-061.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jesus Lizard《Liar》 | 「與前作《Goat》並列為同年代最重要的噪音搖滾唱片」→「緊接在前作《Goat》之後」 | 與《Goat》定位句重複 |
+| Police《Outlandos d'Amour》 | 鉤子刪第二句「他隔天就拿去說服廠牌。」，「錄音」→「早期錄音」 | 鉤子拆兩句、第二句不是講唱片；研究稿 Miles 對早期錄音嗤之以鼻 |
+
+其餘逐張四問無改，研究稿逐條對過：Boxgrove 1988、聲部後段轉高音域、Gesualdo 殺妻與 Classics Today 最完整、Ockeghem 約六位歌者不用顫音、Dare 兩個 17 歲女孩與 Linn LM-1 起手、唯一吉他觸發閘門、Azerrad 膠帶嚎叫、Albini 五六天、Yow 往旁邊跨一步、Redding 派對、五十多個 take 與 Chandler 求去、計程車母帶與熨斗、第一次立體聲 phasing、Arthur 電視劇取消與姊夫原型、Face to Face 音效被唱片公司擋下、割紙盆與 AC-30、1938 年金屬共鳴吉他、Muswell 都市更新、Something Else 樂團排行最低、Silent Shout 變調與類比錄音、Deep Cuts 首作約 1000 張與免費軟體、性別研究課與 Foucault、Zappa 對《Sgt. Pepper》、遇害後 16 天、Smash 約 20 天 2 萬美元、Pharcyde J-Swift 自彈、Q-Tip 帶子與 Labcabin、Ranken 概括樂團生活、Costello 原聘兩首、Koestler 與榮格、Oberheim 音序器、Sting 吹薩克斯風、£1500、Hilversum 稅務、Bovell、早於《Tommy》五個月。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-061.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 1 分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 4 處。
+
+## rw-062（30 張，經典度≥4：Prodigy、Replacements 3、Rolling Stones 7、Roots 2、Slits、Spinners 2、Staple Singers 2、Stooges、Sugarcubes、Triffids、Weeknd 3、Who 3、Monk 3）— r31
+
+- 研究：3 支 Sonnet，WebSearch 3＋3＋2＝8 次；none 0。AllMusic、Pitchfork、Sputnik 403；Discogs API 401。
+- **主線補查**（WebSearch 7 次，facts 標【主線補查】）：After Hours（EW／Rolling Stone／Stereogum：80 年代 synth-pop、Max Martin 與 OPN）→ sound ok；Tim（混音貝斯大吉他小、Chilton 試錄、2023 Stasium 重混）；Let It Be（只補到更幽默多樣）；Things Fall Apart（Electric Lady、Soulquarians 協力、Dilla 影響打鼓）；Mighty Love（Sigma 常駐樂手）；Soul Folk in Action（第一張 Stax、Cropper、〈The Weight〉）；It's Monk's Time（錄音日期與 Riley 加入）。**Let It Be、Tim 聲音薄寫，Out of Our Heads、Mighty Love、Soul Folk in Action、It's Monk's Time 故事薄寫上線**。
+- 事實裁定：Prodigy 寫回應法案但註明 Howlett 不想政治化；Hot Rocks 母帶是 1960 年代母帶；Let It Be 不寫收音機命名說法；Pleased to Meet Me 不寫《Where's Bob?》；Let It Bleed 不寫 Jones 被開除與過世日期；Sticky Fingers 不寫 69 週、Wild Horses 給 Parsons；Tattoo You 不寫「巡演檔期」；Spinners 寫 Smith 與 Wynne 並列主唱；undun 主角姓 Stevens、不寫 25 歲；Stooges 不寫「Cale 首次製作」「Lou Reed 衣櫥混音」；Be Altitude 管樂是後來疊錄；Soul Folk 不寫 MG's 伴奏；Sugarcubes 不寫「自己製作」；Quadrophenia 不寫發行日；Starboy 不寫門縫；Born Sandy 不寫盤名取自未收錄的歌；Sell Out 不寫上法院；Tommy 不寫美國榜位。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 處（含壓字數），改動檔 `review-rw-062.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Stones《Hot Rocks》 | 刪「專輯在美國賣出逾 1200 萬張。」 | 銷量雜項，地位已在鉤子 |
+| Spinners《Spinners》 | 鉤子「Atlantic 旗下任挑一團」→「Atlantic 旗下的 R&B 團體任挑一組」；刪「專輯登上 Soul LP 榜冠軍。」 | 研究稿 Bell 從 R&B 名單挑；壓字數 |
+| Stones《Tattoo You》 | 鉤子「將近十年份」→「橫跨 1972 到 1980 年」；刪「再補唱」「也有 Mick Taylor 的吉他」 | 研究稿 session 年份；壓字數 |
+| Spinners《Mighty Love》 | 刪「專輯拿下 R&B 專輯榜冠軍，是他們連續第二張。」 | 243 字超長；榜位雜項 |
+| Staple Singers《Be Altitude》 | 刪「常被視為他們這時期最好的一張」→「由 Al Bell 製作與編曲」；「Al Bell 在 Muscle Shoals 錄下」→「Muscle Shoals 的節奏組錄下…他再到孟菲斯疊上」 | 「最好」無具名出處；研究稿節奏由 Muscle Shoals Rhythm Section 錄、Bell 在 Ardent 疊錄 |
+| Stooges | 刪「發行時只到美國專輯榜第 106 名。」 | 榜位雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：Criminal Justice Act、Howlett 不想政治化、第一次編排歌與曼陀林十二弦、三人編制與 Memphis Horns、Dickinson 管風琴、Tommy Erdelyi 與原版混音、Jimmy Miller 首次製作、Jones 西塔琴與卡帶錄音機、Bach Choir 與 Merry Clayton、Jagger 現在的律動與 Mesa/Boogie、最低沉最藥味與 Muscle Shoals、ABKCO 聖誕檔期與樂團未參與、第一支美國冠軍單曲、Kimsey 三個月與浴室殘響、約 145 首選 14、Redford Stevens 倒敘與 Sufjan、Bovell 與 Budgie、五人輪流主唱、金恩遇刺同年與〈Long Walk to D.C.〉、錄音期間現寫三首與 Cale 混音被退、Birthday 後大廠沒給主導權、Norton 開錄前三天、Parkdale 氣球屋與 Polaris 入圍、凌晨三點到五點、Bowie 與 Prince、海盜電台與 8 月立法、Meher Baba 與 Lambert 取名、ARP 2500 與自學大提琴、Hawkins 與 Coltrane 七重奏、Five Spot、無伴奏鋼琴起頭與 Planer 晚期最好之一。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-062.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 1 分鐘內回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
+- 本工作階段（r31）WebSearch 合計 32 次（研究層 rw-061 14、rw-062 8，主線 10）。
+
+## rw-057（30 張，經典度≥4：Selena、Sepultura 3、Shania Twain、Shellac 2、Shpongle、Silver Jews、Silvio Rodríguez、Simon & Garfunkel 4、Simon Rattle 2、Sinéad O'Connor、Siti Nurhaliza、Skepta、Slick Rick、Sly & the Family Stone 2、Smashing Pumpkins、Smokey Robinson 3、Snoop Dogg、Soda Stereo、Solange、Sonny Clark）— r29（claude/desc-rewrite-r29）
+
+- 研究：3 支 Sonnet，WebSearch 10＋7＋5＝22 次；none 0。AllMusic、Pitchfork、NME、Gramophone、Presto、BBC 403／封鎖。研究稿 a 組一度在存檔時被截成 5 張（進行中存檔蓋掉），已從前一版提交還原 10 張並保留主線補查。
+- **主線補查**（英文維基 raw＋extended WebSearch 2 次，facts 標【主線補查】）：《Beneath the Remains》（Rivadavia 聲音描述、deathrash、Burns 帶器材）→ sound 升 ok；《Sounds of Silence》（Tom Wilson 電氣疊錄、Songbook 舊歌、〈Anji〉）→ sound 升 ok；《Simon and Garfunkel's Greatest Hits》（四首未發行現場版、掌聲交叉淡入、美國最暢銷二重唱專輯）→ story／sound 升 ok；《Going to a Go-Go》（Tarplin riff、舊錄音）；《Make It Happen》（HDH 與 Wonder 參與、warr.org 聲音描述、改名重發）→ story／sound 升 ok；《Cindai》（首次與 Pak Ngah 合作、首張傳統專輯）。**薄寫上線**：Rattle《Mahler 2》聲音段只寫作品編制與結構。
+- 事實裁定：《Chaos A.D.》古堡錄的是〈Kaiowas〉（舊稿〈Refuse/Resist〉錯）；《Canción Animal》製作是 Cerati 與 Zeta Bosio（舊稿 Carlos Alomar 錯，屬《Doble vida》）；Selena 認證與榜位不寫；Shellac 封套、「不疊錄」不寫；Silvio 漁船軼事不寫；Shpongle 未查證的成軍與首演不寫；《Cool Struttin'》不寫〈Sippin' at Bells〉作者與發行月份；《Doggystyle》不寫 talk box；《A Quiet Storm》開場照 UDiscover 寫合成器暴風雨音效；Sinéad 不寫葛萊美與弦樂編寫者；Cindai 不寫銷量與發行月份；S&G 精選輯不編出版動機。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 10 處（含壓字數），改動檔 `review-rw-057.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Rattle《Porgy and Bess》 | 鉤子「在 Glyndebourne 全部唱了回來」→「1986 年在 Glyndebourne 唱了回來」 | 研究稿：1986 Glyndebourne 用完整原始總譜；「全部」過強 |
+| Siti Nurhaliza《Cindai》 | 「十首裡只有兩首新歌」→「只有〈Cindai〉與〈Joget Berhibur〉是新歌」；編制句與得獎句合併、刪「1998 年」「唱片」壓回 239 字 | 軌數屬雜項；壓字數 |
+| Smashing Pumpkins《Mellon Collie》 | 刪「28 首」「從 57 首候選」改「從大批候選歌裡選出」；「疊上約 70 軌」→「層層疊錄好幾十層」 | 軌數屬雜項 |
+| Sonny Clark《Cool Struttin'》 | 鉤子「一位 27 歲的鋼琴手」→「一位年輕鋼琴手」 | Clark 生於 1931 年 7 月，1958 年 1 月錄音時 26 歲，研究稿有疑 |
+| Shellac《1000 Hurts》 | 「第四張專輯」→「錄音室專輯」 | At Action Park、Terraform 之後應為第三張，研究稿序數有疑，拿掉 |
+| S&G《Parsley, Sage, Rosemary and Thyme》 | 鉤子「八軌錄音機是兩人說服 Columbia 才拿到的…」→「Paul Simon 旅居英國時寫下的歌，在這張被做成層層疊錄的和聲對位。」；第二句刪重複的英國時期 | 錄音機軌數屬雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：〈Como la Flor〉擱十年、Burns 飛里約、一週調鼓、古堡錄原聲曲、四把小提琴、人聲當樂器、更惡毒、印度日蝕、錄音室裡的藥、寫了十年才出首張、養老院錄音、拆夥後精選、不知情的電氣疊錄、學生時代辦《復活》、Glyndebourne、17 世紀古詩疊嘻哈鼓、cindai 布、當成電影、睡前故事、團結的樂團、唱片公司要的公式、終將一死、合成器暴風雨、Tarplin 和弦、沒選上的單曲改了專輯名、48 小時混音、丟下新浪潮、建構世界、Miles 節奏組。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-057.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 5 處。
+
+## rw-058（30 張，經典度≥4：Sonny Clark、Soul II Soul、Souls of Mischief、Stars of the Lid、Steel Pulse、Stephen Sondheim 3、Steve Reich、Stevie Ray Vaughan 2、Stevie Wonder 4、Stiff Little Fingers、Suede 3、Sugar Babe、Sugar Minott 5、Suicidal Tendencies、Sun Ra 3、Supertramp）— r29（claude/desc-rewrite-r29）
+
+- 研究：3 支 Sonnet，WebSearch 11＋8＋9＝28 次；none 0。AllMusic、Pitchfork、Kranky、Tower、NPR、Discogs API（要 token）403／封鎖。
+- **主線補查**（英文維基 raw＋extended WebSearch 1 次，facts 標【主線補查】）：《Hotter than July》（前作失利、Wonderland Studios、Marley、〈Happy Birthday〉與內套、〈All I Do〉舊歌與和聲陣容）→ story 升 ok；《Signed, Sealed & Delivered》（第一次凸顯製作人角色、Christgau／Aletti 評語）→ story 升 ok；《Herbman Hustling》（AllMusic Greene、Perfect Sound Forever Doumerc 聲音描述）→ sound 升 ok。Stars of the Lid、Steel Pulse、Texas Flood 維基無更多聲音資料。**薄寫上線**：《Bitter Sweet》《Live Loving》聲音段；Steel Pulse、《Company》、《魔法黑森林》、《Texas Flood》、《Signed, Sealed & Delivered》聲音偏薄。
+- 事實裁定：《Space Is the Place》是 1973 Blue Thumb 錄音室專輯，不是電影原聲帶；《Heliocentric Worlds Vol. 1》寫 1965 年 ESP-Disk 原作（卡單 1992 為再發年，未改 seed）；《Drumming》是 1987 Nonesuch 版；Sondheim 三張皆原卡司錄音，《Company》無通行中文名只用原名；Inflammable Material 寫「Rough Trade 的第一張專輯」；不寫：Ike Quebec 復出、Soul II Soul 年度名次、〈Heather〉、McBride 辭世日、Sweeney「RCA 自《Hair》以來」、東尼獎座數、Drumming 長度、感恩節連假、Nixon 辭職隔天、Jeff Beck 爭議、假日法案票數、Butler 離團日期、Suede 銷量、Coming Up 單曲名次、Sugar Babe 品番與解散月份、Bitter Sweet 樂手與封底副標、Herbman 鼓手與製作人、「MTV 第一首硬蕊龐克」、Magic City 曲長、Breakfast 錄八個月。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 處（含壓字數與 QA），改動檔 `review-rw-058.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Stiff Little Fingers《Inflammable Material》 | 鉤子「十三首歌裡只有六首直接寫北愛」→「不到一半的歌直接寫北愛」 | 軌數屬雜項，保留比例 |
+| Sugar Minott《Bitter Sweet》 | 「八首歌多半是…」→「歌多半是…」 | 軌數屬雜項 |
+| Sugar Minott《Ghetto-ology》 | 「由新樂團 Soul Syndicate」→「由 Soul Syndicate 樂團」 | Soul Syndicate 1970 年代初已活躍，「新」有疑 |
+| Sugar Minott《Black Roots》 | 鉤子「不再借老底軌」→「不再借老節奏」 | QA 鉤子雜項誤判（底軌＝riddim），改字 |
+| Sonny Clark《Leapin' and Lopin'》 | 第二句補《Leapin' and Lopin'》、「七首裡他寫了四首」→「大半曲子出自他手」；刪「唯一的」「，和其餘的 bop 速度形成對比」壓回 237 字 | 漏《》盤名；軌數；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：最後一張領銜作、sound system 不是樂團、一元特價箱的 Cobham、drone 退到後面、以家鄉命名、沒有線性劇情、願望成真的後果、工廠汽笛、瘧疾打斷鼓樂課、倉庫中央現場錄、不戴耳機、車禍後轉內省、鍵盤取代弦樂團、前作失利後回穩、20 歲第一次當製作人、不到一半寫北愛、Butler 錄到一半離團、性與憂鬱、像精選輯、四谷搖滾咖啡館、老節奏配新詞、dancehall 早期代表曲、原創節奏、steppers 混 one-drop、殘響打擊、惡名先行、短版擴成一整面、低音馬林巴與定音鼓、故鄉伯明罕、理念衝突改成好玩的歌。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-058.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
+- 本工作階段（r29）WebSearch 合計 55 次（研究層 rw-057 22、rw-058 28，主線 5）。
