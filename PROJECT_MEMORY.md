@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-08{1,2}.json,kv-before-rw-08{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-08{1,2}*`、onboarding manifest 同步 22 處。
 - **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（首讀傳播延遲）、front-check 前台 60/60。WebSearch 58 次。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-087、rw-088 上線（60 張，r44）
+
+- **rw-087**（Candi Staton 3、Car Seat Headrest 2、Carmen McRae 2、Caroline Polachek 2、Carpenters 2、Camilla George、Camille Yarbrough、Canned Heat、Cannibal Corpse、Cannonball、Capone-N-Noreaga、Cara Dillon、Caravan、Carbon Based Lifeforms、Carcass、Cardi B、Carl Craig、Di Sarli、Gardel、Carly Simon、Carminho、Carole King、Case、Cassandra Wilson）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 8 處；主線補查 Alone Live at the Dug（唯一自彈鋼琴）、Prisoner、Landcruising；Case、Gardel 合輯等薄寫。無留置。
+- **rw-088**（Cecil Taylor 3、Celia Cruz 3、Cat Power 2、Cat Stevens 2、Cedar Walton 2、Celine Dion 2、Chaka Khan 2、Cassandra Wilson、Cassius、Cast、Cate Le Bon、Catherine Wheel、Cecil Leuter、Bartoli、Legaspi、Celtic Frost、Cem Karaca、Central Cee、Cesária Évora、Chabuca Granda、Chambao）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 6 處；主線補查 All Change；Legaspi、Cem Karaca 等聲音薄寫。無留置。
+- **待店主處理**：Cecil Taylor《Olu Iwa》seed 年份 1994 查無出處，錄音 1986、首發 1986／87（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-08{7,8}.json,kv-before-rw-08{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-08{7,8}*`、onboarding manifest 31 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（rw-088 首讀 0/30 傳播延遲，兩分鐘後一致）、front-check 前台 60/60、CURATED 0。WebSearch 79 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-075、rw-076 上線（60 張，r38）
 
 - **rw-075**（Art Bears 3、Piazzolla 3、Arditti 2、Asin 2、Arecibo、Ari Lennox、Ariana Grande、Ariel Pink、Armand Hammer、Arovane、Art Ensemble of Chicago、ARTEMIS、Arthur Alexander、Fiedler、Grumiaux、As Mercenárias、Ash、Ashanti、Gamedze、Ashley Henry、ASKII、Asnaqètch Wèrqu、Assagai、Astral Projection）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處（Ash 榜位鉤子改盤名概念）；主線補查 Hopes and Fears、Libertango、Dancing Galaxy；Guerrero、Arecibo、Fiedler、ASKII、Adiós Nonino 等薄寫。無留置。
