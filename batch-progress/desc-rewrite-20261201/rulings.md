@@ -2176,3 +2176,21 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-097.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
+
+## rw-098（30 張，經典度≥4：DJ Quik、DJ Shadow、DJ Spooky、DJ Vadim、Djavan、Gasparyan、DMX、Dntel、Docteur Nico、Marmarosa、Doechii、Doja Cat、Dollar Brand、DOMi & JD BECK、Domus、Don Byron、Don Ellis、Don Pullen、Donald Byrd、Emerson 兄弟、Donny Hathaway 2、McCaslin、Doris Duke、Caymmi、Ashby、Dorothy Love Coates、Dot Allison、Double Exposure、Doug Carn）— r49
+
+- 研究：3 支 Sonnet，WebSearch 12＋9＋10＝31 次；none 0。AllMusic、Pitchfork、Tidal、Gramophone 內文、NPR 403／503，Discogs 401。
+- **主線補查**（WebSearch 2 次＋抓頁代理 2 次）：DJ Vadim（Village Voice 1999 回顧首作：無人聲 mixtape 式銜接、刮碟、節拍變奏、Grandmaster Flash／KRS-One／Chuck D 人聲碎片；Bandcamp Daily 陰暗器樂嘻哈）→ story、sound ok；Dntel（Almost Cool 逐曲聲音、維基客唱名單與「Bloop」取樣）→ sound ok；《Black Byrd》（維基人員欄、Mizell 製作）→ sound ok；Double Exposure《Ten Percent》（維基：Sigma Sound、Young／Baker／Montana 製作、弦樂銅管法國號編制、Gibbons 混音）→ story、sound ok；《Dreamin' Wild》（維基：搖滾／靈魂／R&B／鄉村／放克混合）。Ellis《New Ideas》、Pullen《Ode to Life》、Caymmi、Ode to Life、Wikipedia 頁 404，**DMX、New Ideas、Ode to Life、Doris Duke、Caymmi 聲音薄寫**。
+- 事實裁定：DJ Quik 不寫「一手做完」（另有 Stan Jones 貝斯、Richie Rich 合成器）；Gasparyan 原版 1983 Melodiya、1988 Eno 莫斯科、1989 Opal，不寫 UNESCO、Gabriel 引言、「八段」；DMX 不點〈Slippin'〉取樣曲名；Docteur Nico 合輯不寫曲數、不斷定樂團時期；Djavan 不寫 Discoteca Básica 名次；Jazz Epistles 1960 年 1 月錄（舊稿 1959 錯）；Ellis 不寫「兩架鋼琴」；《Black Byrd》標題曲 R&B 第 19 名（舊稿「逼近冠軍」錯）；Emerson 不寫壓片數與「30–50 張」、重發 2012；Byron 不寫 Bearsville；Coates 合輯是 1950 年代 Specialty 錄音、部分未發行（舊稿「主體 1951 首批」不成立）；Dot Allison 不寫壓片數、Kevin Shields、Hammond 與管鐘；Double Exposure 不寫 MFSB 名號；Doug Carn 不寫發行日、「二十張四年」、薩克斯手名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 處，改動檔 `review-rw-098.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| DJ Quik《Quik Is the Name》 | 鉤子「四軌混音帶」→「混音帶」 | QA 鉤子雜項（器材細節） |
+| DMX《Flesh of My Flesh》 | 刪「收尾的」 | 軌序雜項 |
+| Dollar Brand 合刻 | 鉤子「南非第一張黑人樂團專輯，1960 年初錄於約翰尼斯堡」→「南非黑人樂手的第一張爵士全長專輯，錄於 1960 年初」 | 照 Ibrahim 維基措辭；城市研究稿未載 |
+| Don Byron《Nu Blaxploitation》 | 「Mandrill 三首曲子」→「Mandrill 的曲子」 | 曲數雜項 |
+| Hathaway《Extension of a Man》 | 「開場器樂曲」→「其中一首器樂曲」 | 軌序雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：混音帶換六位數合約、全取樣、illbient 基石、刮碎的老嘻哈人聲、Stevie Wonder 口琴、Eno 在莫斯科、30 天百萬賭約、Gibbard 的夢、三吉他編制、芝加哥拋錨、鱷魚死亡翻滾、虛構行星、Gertze／Ntshoko 三重奏、Badu 生日派對、白色圓頂、拉丁放克與警察暴力、Cage 音樂會、悼 George Adams、爵士圈罵出賣、二次抵押、翻唱成教堂靈魂、Ravel 與 Debussy、〈Warszawa〉、Apollo 伴唱、Caymmi 一家進 Jobim 家、Cadet 編曲家要豎琴、壓過男歌手的嗓音、One Dove 之後六年、Sigma Sound 整支樂隊、器樂曲填詞。30 張前四字互異。QA 0 問題。
