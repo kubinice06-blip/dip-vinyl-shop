@@ -922,3 +922,27 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-049.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭幾次 0/30（傳播延遲），約三分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 7 處。
+
+## rw-050（30 張，經典度≥4：Michael Jackson 3、Michael Kiwanuka 2、松原みき、Miles Davis 14、Mineral 2、Ministry 2、Minor Threat、Minutemen 2、Misfits 2、MISIA）— r25（claude/desc-rewrite-r25）
+
+- 研究：3 支 Sonnet，WebSearch 11＋14＋9＝34 次；none 0。AllMusic、Pitchfork、Sputnik、NME、EW、HMV 403；Rolling Stone Kiwanuka 訪談付費牆。
+- **主線補查**（WebSearch 2 次，facts 標【主線補查】）：Mineral《EndSerenading》（Sputnik：閃爍細膩的彈法；ink19：比首作安靜內斂；Treble：層層疊起的質地）→ sound ok；《Got to Be There》只查到製作與編曲分工（英文維基）→ **聲音段薄寫上線**。Pocket Park、Walkin'、Pangaea 故事薄寫；Vol. 3、Seven Steps、Sorcerer 聲音較短。
+- 事實裁定：《Porgy and Bess》是與 Gil Evans 第二次大編制合作（舊稿「第三度」「未用原班人馬」錯，只有 Coltrane 缺席）；《Bad》不寫與 Jones 分道揚鑣；《Dangerous》不寫「最暢銷 New Jack Swing」，葛萊美錄音工程獎屬工程師；《Got to Be There》榜位只用 Billboard 200 第 14、R&B 第 3；《Love & Hate》不寫十分鐘前奏；《Pocket Park》是真人樂隊，不寫 city pop 泛論，出道年照日文維基 1979；《On the Corner》不寫 Buckmaster 搬家、《Gruppen》、Bangs；《Miles in Tokyo》寫 1964 錄、1969 日本發行，不寫松本英彥；《Cookin'》單日錄成，不寫 Weinstock；《E.S.P.》不寫「自 Kind of Blue 以來首次全團原創」；《Pangaea》樂團手法出自《Agharta》頁，寫成「這一晚的樂團」，不寫隱退病因與美國發行年；《Seven Steps》不寫標題曲成常備曲；《Someday》不寫三拍、不寫月份；《Sorcerer》不寫「Shorter 首次同錄音室」（1962 錄音陣容無 Shorter）；Ministry 不寫 Tisdale、Patty／Scaccia；Minor Threat 不寫「一分鐘內」；Misfits 不寫有出入的錄音時間；MISIA 不寫藝名由來，銷量只寫逾 200 萬。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 處，改動檔 `review-rw-050.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Michael Jackson《Bad》 | 鉤子「寫了約六十首、錄了三十三首，最後只留下十一首」→「兩年半的錄音、約六十首自寫歌，最後由 Quincy Jones 收斂成一張」 | 鉤子以曲數堆疊，改以錄音經過為主 |
+| Michael Jackson《Dangerous》 | 「這張也拿下 1993 年格萊美最佳錄音工程獎」→「錄音工程拿下 1993 年葛萊美獎」；「不靠現成」→「不用現成的」 | 「格萊美」支語；獎屬工程師；壓回 240 |
+| Miles Davis《Miles in Tokyo》 | 「会館」→「會館」 | QA 簡體 |
+| Minutemen《Double Nickels》 | 刪「共 45 首」 | 曲數雜項 |
+| Ministry《Psalm 69》 | 刪「錄了約 30 首只留 9 首」 | 曲數雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：工業噪音當節奏、十三歲首張個人作、被勸改姓、《Big Little Lies》片頭曲、母親是爵士歌手、不列演奏者、一條音階、亞美尼亞教堂、中速藍調、進棚就煮、邊錄邊改寫、Ellington 悼念曲、戒毒後首批錄音、首次來日、合約錄音、大阪兩場、Williams 十七歲、Coltrane 被叫回、沒有一首自寫、吉他音色糟但喜歡、拆夥前錄成、cut-up、醉話換預算、口白說明 straight edge、Hüsker Dü 雙專輯、Watt 寫全部音樂、Danzig 已離團、找不到公司發行、5000 張黑膠。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-050.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+- 本工作階段（r25）WebSearch 合計 62 次（研究層 rw-049 23、rw-050 34，主線 5）。

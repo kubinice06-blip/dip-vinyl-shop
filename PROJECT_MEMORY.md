@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-049、rw-050 上線（60 張，r25）
+
+- **rw-049**（Megadeth 4、Mercedes Sosa 4、MC Lyte 3、MC Solaar 3、Maxwell 2、Haggard 2、Metallica 2、MF DOOM 2、Pollini、Max Romeo、Mayhem、Mercyful Fate、MFSB、MGMT、Mgła、Off the Wall）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處；Pollini、Sing Me Back Home、Homenaje、Traigo、Cinquième As 聲音薄寫。無留置。
+- **rw-050**（Miles Davis 14、Michael Jackson 3、Kiwanuka 2、Mineral 2、Ministry 2、Minutemen 2、Misfits 2、松原みき、Minor Threat、MISIA）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（Bad 鉤子曲數、Dangerous「格萊美」、兩處曲數雜項、会館）；Got to Be There 聲音薄寫；舊稿錯：Porgy「第三度合作」、Sorcerer「Shorter 首次同錄音室」。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{49,50}.json,kv-before-rw-0{49,50}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{49,50}*`、onboarding manifest 同步 18 處。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 本工作階段 62 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。
