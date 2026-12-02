@@ -2566,3 +2566,31 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-104.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
 - 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。
+
+## rw-121（30 張，經典度≥4：Jorja Smith、Hofmann、Josef K、Krips、Lhévinne、Suk & Katchen、Jarman、Szigeti、Josey Wales、Joshua Bell、Joshua Redman、José James、José José、Nunes Garcia、Journey 2、Joy Division、Joyce、Jr. Walker、Juice WRLD、Juilliard SQ、Juj、Juju、Julia Jacklin、Julian Cope、Julien Baker、June of 44、June Tabor 2、Jungle）— r61（claude/desc-rewrite-r61）
+
+- 研究：3 支 Sonnet，WebSearch 11＋15＋13＝39 次；none 0。AllMusic、Pitchfork、Juno、RYM、Gramophone 403／被擋；Discogs API 回 401（要驗證）。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Suk & Katchen（NPR：不炫技、Kingsway Hall；Gramophone：滑音極節制；MusicWeb：多年首選）；José José《Secretos》（La Nación 2024：Alejandro 要他收短句尾長音、第十九張、到西班牙合作）；Joyce《Feminina》（Rolling Stone Brasil：商業上最成功、合寫者）；Juj《Walnut》（HW&W 廠牌頁：第三張、距《Slack》兩年、效果／反拍／ambient，舊稿「蝴蝶球」其實出自廠牌頁 knuckleball，但屬修辭不用）。**薄寫上線**：Hofmann、Krips 故事；Lhévinne、Suk & Katchen 故事與聲音；José James 故事；Jorja Smith、Josey Wales、《Secretos》、《Feminina》、Jr. Walker 聲音；Juj、June Tabor《Ashes and Diamonds》故事與聲音；《Substance》故事。
+- 事實裁定：《Secretos》發行年寫 1983（卡單 1984，西英維基與 La Nación 一致，未改 seed），不寫銷量；Hofmann 這場只是他在 Casimir Hall 的最後一場（1946 年卡內基還有一場），不寫日期、刻錄經過；Krips 不寫錄音場地（Walthamstow／Kingsway 衝突）與日期；Lhévinne 舊稿「其餘兩片是雙鋼琴與鋼琴卷」錯（是廣播與私人錄音，鋼琴卷另一系列）；Szigeti 的《Contrasts》是 1940 年 5 月紐約 Columbia 錄音，國會圖書館是 4 月的奏鳴曲獨奏會（舊稿混淆）；Jarman 不寫 Koester 製作；Jorja Smith 不寫 BRIT、Mercury 得主（舊稿「The 1975 奪獎」錯，2018 得主是 Wolf Alice）；José James 不寫簽約日、Conan、Tyner 巡演；Nunes Garcia 不寫「官方沒採用」「加爾默羅第三會委託」、不寫廠牌；《Escape》不寫父親叮嚀；Jr. Walker 不寫 Marsh 引語；Juice WRLD 不寫只演一次、85% 版稅；Juilliard 不寫發行日與片數（兩說）；Julian Cope 錄音在劍橋 Spaceward（舊稿沃里克郡錯），不寫龜殼、全裸、215 英鎊；June Tabor 不寫「十八歲、鎖浴室兩星期」，只寫在浴室練裝飾音；Julien Baker 不寫 6131 下架重做母帶。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 張 11 處，改動檔 `review-rw-121.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Krips《Schubert 9》 | 鉤子「發行隔年，它就被評為…」→「1959 年的樂評就說它是唱片上最好的舒伯特第九，立體聲也格外出色。」 | 研究稿只有 High Fidelity 1959 年 12 月，「發行隔年」無出處 |
+| Lhévinne《The Complete Recordings》 | 鉤子「技巧驚人的…錄音由 Marston 收成三片全集」→「除了鋼琴卷，Josef Lhévinne 留下的錄音都收進這三片。」 | 鉤子以發行廠為材料；研究稿：鋼琴卷在另一系列 |
+| Suk & Katchen《Brahms: Violin Sonatas》 | 鉤子「錄完…全集，Katchen 接著找 Suk」→「替 Decca 錄過一整套 Brahms 獨奏鋼琴作品的 Julius Katchen，在這裡和小提琴家 Josef Suk 合作。」 | 先後與因果無出處 |
+| José James《No Beginning No End》 | 鉤子「Blue Note 首作把…」→「hip-hop 節拍、爵士轉折與經典 R&B 的情感，被 José James 放進同一張唱片。」，第二句補《》與 Blue Note；刪「編制精簡，」「另有民謠式的原聲吉他歌與小編制弦樂」壓回 240 | 廠牌當鉤子；全文無《》 |
+| José José《Secretos》 | 「十首歌的詞曲、編曲與製作」→「作曲、編曲與製作」 | 研究稿：部分歌詞由 Alejandro 的妻子或女兒合寫 |
+| Josey Wales 同名 | 第二句補《》；刪「他先在 U-Roy 的音響系統出身，再到 Lawes 的 Volcano 走紅」壓字數 | 全文無《》；U-Roy 師承後文已寫 |
+| Journey《Frontiers》 | 鉤子「Journey 把鍵盤推到了吉他前面」→「Journey 的鍵盤聲蓋過了吉他」 | 研究稿是 AllMusic 的聽感，不是樂團意圖 |
+| Joy Division《Substance》 | 「四首非專輯單曲、大部分 B 面」→「非專輯單曲、大部分 B-side」（fix-spacing 補空格） | QA 軌數；B 面誤判 |
+| June Tabor《Ashes and Diamonds》 | 「小提琴與 合成器和鋼琴」→「小提琴、合成器與鋼琴」 | 多餘空格 |
+
+- Suk & Katchen 是作品卡（盤名即曲目），照前例不加《》（QA 剩 1 筆無《》）。
+- 其餘逐張四問無改，研究稿逐條對過：語音備忘錄、16 到 21 歲、〈Sirens〉取樣、貴族從不匆忙、面臨解職、醋酸盤雜音、「flat and disinfected」、比利時兩天重錄、Ross 的 funk 刷弦、Decca tree、Pathé／Victor、Worcester 現場、〈冬風〉、NPR 不炫技、Gaddy 唯一錄音、〈Non-Cognitive Aspects of the City〉、Szigeti 去信 Goodman 委託、降調弦、U-Roy chatting、不走 slackness、奧斯卡配樂、Chaconne 擴成協奏曲、每首喚起一種情緒、Mehldau／McBride／Blade、Palladino 共同製作、Hindi Zahra、收短尾音、Maria I 與母親同時過世、Kyrie 近 Mozart、Cain 一下午合寫、Fantasy 現場同步、板式殘響、只會兩個調吹〈Road Runner〉、freestyle 錄成、Carter 坐開、兩座普立茲、間奏如排練、Juju 改名 Oneness of Juju、Pharoah〈Black Unity〉、Burke Reid 三週、鋼琴悶音收呼吸、Brian Wilson 照片、Spaceward、教會電台訊號滲入、Bob Weston、樓梯與鋼管打擊、Anne Briggs EP、fRoots 30 週年派對、GTA 每首一部電影、J Dilla 質地。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-121.json`；30 鍵（desc2，無 CJK、無既有 desc4）`wrangler@4 kv bulk put --remote` Success（第一次輸出被截斷看不到結果，重送同一檔親眼看到 Success，冪等）；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。

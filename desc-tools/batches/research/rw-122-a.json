@@ -133,7 +133,7 @@
    "story": "thin",
    "sound": "thin"
   },
-  "notes": "舊簡介稱 Sly Dunbar／Robbie Shakespeare、管風琴、三人號角、Errol Thompson／Sylvan Morris 混音：搜尋摘要僅有 Sly & Robbie 一說，未找到可靠出處（Roots Archives credits 欄空白、45worlds 抓不到），搜尋摘要提到的 Irish Times 說法無法驗證，已不收進 facts。1958 年生、牙買加人可信。退休金說法有出處。必查清單：母語（牙買加）報導＝無；通路頁＝Roots Archives、45worlds 無 credits；維基＝Wikipedia 無專輯頁；英文樂評＝AllMusic 403、無專輯評論；Discogs API 401（需 token）。Pressure Sounds/Blood & Fire/Trojan 未找到此盤再發行資料。sound 缺具體樂器構成，寫作只能寫嗓音與主題，不要編造編制。"
+  "notes": "舊簡介稱 Sly Dunbar／Robbie Shakespeare、管風琴、三人號角、Errol Thompson／Sylvan Morris 混音：搜尋摘要僅有 Sly & Robbie 一說，未找到可靠出處（Roots Archives credits 欄空白、45worlds 抓不到），搜尋摘要提到的 Irish Times 說法無法驗證，已不收進 facts。1958 年生、牙買加人可信。退休金說法有出處。必查清單：母語（牙買加）報導＝無；通路頁＝Roots Archives、45worlds 無 credits；維基＝Wikipedia 無專輯頁；英文樂評＝AllMusic 403、無專輯評論；Discogs API 401（需 token）。Pressure Sounds/Blood & Fire/Trojan 未找到此盤再發行資料。sound 缺具體樂器構成，寫作只能寫嗓音與主題，不要編造編制。 補查：第二次搜尋顯示「首作」有爭議（Wikipedia 列有 Dance a Dub 1978 等更早作品，此張可能只是首張 DEB／完整個人 LP），寫作避免寫『首張專輯』，可寫『DEB 發行的個人專輯』；Joe Gibbs 非本專輯製作人；Channel One／Revolutionaries 無證據。sound 維持 thin，嚴禁編造編制。"
  },
  {
   "key": "junoon|inquilaab",
@@ -353,5 +353,345 @@
    "sound": "ok"
   },
   "notes": "舊簡介事實：〈Sorry〉擋在〈Hello〉後登頂、蟬聯三週，及專輯日期 11/13、〈What Do You Mean?〉首週登頂（首支冠軍單曲）——本次未逐條查證 Hot 100 週數；葛萊美「四項全數落空」維基只記專輯入圍，〈Love Yourself〉另兩項提名未查，建議不沿用。「Def Jam 等三家廠牌」未查。舊簡介全是榜位，寫作請轉向告解式概念+EDM/tropical house+慢歌。最後一條 Slant 依搜尋摘要，Slant 全文 403，寫作別引用。"
+ },
+ {
+  "key": "justin hurwitz|la la land: original motion picture score",
+  "artist": "Justin Hurwitz",
+  "album": "La La Land: Original Motion Picture Score",
+  "facts": [
+   {
+    "text": "卡片這張是純器樂「Original Motion Picture Score」，與 2016/12/9 Interscope 的《Original Motion Picture Soundtrack》（15 軌，含演員演唱曲）是不同發行；Score 版為 30 軌、約 53 分鐘，幾乎全由 Hurwitz 署名",
+    "src": "https://en.wikipedia.org/wiki/La_La_Land_(soundtrack)",
+    "block": "what"
+   },
+   {
+    "text": "Hurwitz 是導演 Damien Chazelle 的哈佛同學，也做過 Chazelle 前兩部電影的音樂；歌詞由 Benj Pasek 與 Justin Paul 負責",
+    "src": "https://en.wikipedia.org/wiki/La_La_Land_(soundtrack)",
+    "block": "what"
+   },
+   {
+    "text": "電影獲第 89 屆奧斯卡最佳原創配樂與最佳原創歌曲（〈City of Stars〉），另獲金球獎（配樂與歌曲）與 BAFTA 最佳電影音樂；Hurwitz 在第 60 屆葛萊美拿下最佳視覺媒體配樂專輯",
+    "src": "https://en.wikipedia.org/wiki/La_La_Land_(soundtrack)",
+    "block": "after"
+   },
+   {
+    "text": "Hurwitz 在 Chazelle 還在寫劇本時就開始作曲：先找出主旋律，與 Chazelle 討論各旋律放在哪、有時刻意與劇情反著放",
+    "src": "https://www.yourclassical.org/story/2016/12/21/lalaland/justinhurwitz",
+    "block": "story"
+   },
+   {
+    "text": "片子沒用暫時配樂（temp music），因為音樂是結構核心；他後製期間約八個月在 Chazelle 隔壁辦公室寫，逐場接收 QuickTime 檔",
+    "src": "https://www.motionpictures.org/2016/12/composer-justin-hurwitz-creating-la-la-lands-gorgeous-score/",
+    "block": "story"
+   },
+   {
+    "text": "〈Mia & Sebastian's Theme〉是全片主旋律：Sebastian 在餐廳彈離聖誕歌曲、「彈出自己的靈魂」，Mia 聽見而愛上他；〈Late for the Date〉裡 Mia 在家庭晚餐中腦內響起這旋律而離席奔去",
+    "src": "https://www.yourclassical.org/story/2016/12/21/lalaland/justinhurwitz",
+    "block": "story"
+   },
+   {
+    "text": "天文館（Griffith Observatory）一場以此主題為底，Hurwitz 開拍前就依劇本寫好並配器數分鐘，剪輯後再依畫面調整；原有三分鐘序曲被剪掉，片子改由〈Another Day of Sun〉開場",
+    "src": "https://www.yourclassical.org/story/2016/12/21/lalaland/justinhurwitz",
+    "block": "story"
+   },
+   {
+    "text": "〈City of Stars〉的旋律原就是一段主題，後來與詞人合寫成歌，結尾幻想段再次回來",
+    "src": "https://www.yourclassical.org/story/2016/12/21/lalaland/justinhurwitz",
+    "block": "story"
+   },
+   {
+    "text": "管弦樂團由 Peter Rotter 召集，95 位樂手加 40 人合唱團；Hurwitz 寫了每一個管弦樂音符",
+    "src": "https://www.motionpictures.org/2016/12/composer-justin-hurwitz-creating-la-la-lands-gorgeous-score/",
+    "block": "sound"
+   },
+   {
+    "text": "爵士組樂手依 lead sheet 演奏、保留即興：Randy Kerber 鋼琴、Peter Erskine 鼓、Bob Sheppard 次中音薩克斯風、Wayne Bergeron 小號、Andy Martin 長號、Kevin Axt 貝斯、Wad Culbreath 顫音琴等",
+    "src": "https://www.motionpictures.org/2016/12/composer-justin-hurwitz-creating-la-la-lands-gorgeous-score/",
+    "block": "sound"
+   },
+   {
+    "text": "拍攝前先在小錄音室錄爵士樂團，讓片中演奏場面聽來可信；歌舞場面的旋律被改編成爵士曲目在背景回返",
+    "src": "https://www.motionpictures.org/2016/12/composer-justin-hurwitz-creating-la-la-lands-gorgeous-score/",
+    "block": "sound"
+   },
+   {
+    "text": "所有曲目為原創，刻意寫得稍有復古感卻又現代",
+    "src": "https://www.motionpictures.org/2016/12/composer-justin-hurwitz-creating-la-la-lands-gorgeous-score/",
+    "block": "sound"
+   },
+   {
+    "text": "片中的電子元素：Seb 與 The Messengers 合奏時 Native Instruments Maschine 鼓機打斷爵士鋼琴，〈Start a Fire〉用了 Roli Seaboard，從爵士滑向 electro-pop（Engadget 訪談）",
+    "src": "https://www.engadget.com/2017/03/14/justin-hurwitz-la-la-land-interview/",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "卡片是 Score 版（純器樂 30 軌），不是 Soundtrack；寫作請別把演員演唱歌曲（City of Stars 的 Gosling／Stone 版）當成這張的內容，歌曲只作為旋律來源提。舊簡介『哈佛室友畢業作是爵士音樂劇』（Guy and Madeline on a Park Bench）本次未查，維基只確認哈佛同學；『畢業作』建議不沿用或另查。『Hurwitz 在劇本階段就作曲』有 YourClassical 佐證。『主旋律首次出現是 Sebastian 在餐廳彈離聖誕歌』符合。電影情節（爵士鋼琴手、洛杉磯）可簡述。這張專輯 Billboard 名次維基寫的是 Soundtrack 版，勿套到 Score 版。"
+ },
+ {
+  "key": "justin timberlake|justified",
+  "artist": "Justin Timberlake",
+  "album": "Justified",
+  "facts": [
+   {
+    "text": "《Justified》2002 年 11 月 5 日由 Jive 發行，是 Timberlake 脫離 *NSYNC 休團後的首張個人專輯，他想擺脫男團流行形象，走更成熟的 R&B",
+    "src": "https://en.wikipedia.org/wiki/Justified_(album)",
+    "block": "what"
+   },
+   {
+    "text": "Stereogum：他在 *NSYNC 2002 年 Celebrity 巡演後開工，約六週內在 Westlake、Manhattan Center 與維吉尼亞海灘等錄音室寫完錄完",
+    "src": "https://stereogum.com/2204934/justin-timberlake-justified-turns-20/reviews/the-anniversary",
+    "block": "story"
+   },
+   {
+    "text": "Neptunes（Pharrell Williams 與 Chad Hugo）製作並共寫大部分，包含〈Señorita〉；Timbaland、Scott Storch、Brian McKnight、The Underdogs、P. Diddy 也參與；〈Cry Me a River〉是 Timberlake 與 Timbaland 的首次合作，Timbaland 此後成為他最信任的製作人",
+    "src": "https://stereogum.com/2204934/justin-timberlake-justified-turns-20/reviews/the-anniversary",
+    "block": "story"
+   },
+   {
+    "text": "維基與 Stereogum 都記載：Neptunes 做的曲子不少原本是為 Michael Jackson 準備，被拒後改給 Timberlake；創作者參考 Earth, Wind & Fire 與 Jackson 的《Off the Wall》《Thriller》，目標是喚起 Jackson 而非複製",
+    "src": "https://stereogum.com/2204934/justin-timberlake-justified-turns-20/reviews/the-anniversary",
+    "block": "story"
+   },
+   {
+    "text": "Metacritic 68；評者稱讚題材成熟，批評部分歌詞與慢歌；NME 認為他是在借用黑人音樂才華（Timbaland 與 Neptunes）",
+    "src": "https://en.wikipedia.org/wiki/Justified_(album)",
+    "block": "what"
+   },
+   {
+    "text": "〈Cry Me a River〉Hot 100 第 3 名並獲葛萊美最佳男流行人聲表演；專輯獲葛萊美最佳流行演唱專輯；英國專輯榜冠軍，Billboard 200 第 2 名",
+    "src": "https://en.wikipedia.org/wiki/Justified_(album)",
+    "block": "after"
+   },
+   {
+    "text": "Timberlake 與 Christina Aguilera 合辦 Justified & Stripped Tour，之後單獨開 Justified World Tour",
+    "src": "https://en.wikipedia.org/wiki/Justified_(album)",
+    "block": "after"
+   },
+   {
+    "text": "Stereogum：Neptunes 的「極簡、冒泡的機器人放克」定義了大半張專輯",
+    "src": "https://stereogum.com/2204934/justin-timberlake-justified-turns-20/reviews/the-anniversary",
+    "block": "sound"
+   },
+   {
+    "text": "〈Cry Me a River〉獨樹一格：受葛利果聖歌影響的流行 R&B 慢歌",
+    "src": "https://stereogum.com/2204934/justin-timberlake-justified-turns-20/reviews/the-anniversary",
+    "block": "sound"
+   },
+   {
+    "text": "Entertainment Weekly（轉引商品頁）稱他滑順的假音與 Neptunes、Timbaland 的古怪律動與節奏重音非常合；Apple Music 稱 Neptunes 部分是〈Rock Your Body〉那種閃亮的太空時代放克，Timbaland 是〈Cry Me a River〉層疊的打擊樂煉金術",
+    "src": "https://www.mightyape.co.nz/product/Justified/1528603",
+    "block": "sound"
+   },
+   {
+    "text": "Slant 把專輯分成 Neptunes 製作、Timbaland 製作與兩首平淡慢歌三大塊（依搜尋摘要）",
+    "src": "https://slantmagazine.com/music/review/justin-timberlake-justified/222",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介：「據 Pharrell 所述」「〈Rock Your Body〉曾被《Invincible》退回」本次未找到 Pharrell 原話出處，維基只說『據稱原為 MJ 準備』，寫成『據傳』即可，不要寫 Pharrell 說；首週 43.9 萬、Billboard 200 亞軍：維基說 debut at No. 2，43.9 萬未查證。〈Cry Me a River〉暗指分手（Britney）舊簡介未查，勿寫實。銷量 Wikipedia 說逾 1000 萬、Stereogum 說 700 萬，衝突，避免寫。Grammy：維基說得最佳流行演唱專輯，Stereogum 說兩座，一致。EW 與 Apple Music 引述是經商品頁轉述，非原文，寫作若引用要標『轉引』或避免。"
+ },
+ {
+  "key": "jutta hipp|new faces - new sounds from germany",
+  "artist": "Jutta Hipp",
+  "album": "New Faces - New Sounds From Germany",
+  "facts": [
+   {
+    "text": "Jutta Hipp 1925 年生於萊比錫，戰時參加萊比錫 Hot Club 接觸爵士，戰後家人移居慕尼黑，曾與 Charlie Tabor、Hans Koller Quartet 合作，之後自組五重奏（1953–55）",
+    "src": "https://blp1553.blogspot.com/2021/04/blp-5056.html",
+    "block": "what"
+   },
+   {
+    "text": "1954 年 1 月 Leonard Feather 隨 Jazz Club USA 巡演，在杜伊斯堡擠滿人的地下室俱樂部聽到她的五重奏；德國爵士聯盟的 Horst Lippmann 協助安排錄音",
+    "src": "https://blp1553.blogspot.com/2021/04/blp-5056.html",
+    "block": "story"
+   },
+   {
+    "text": "錄音日期 1954 年 4 月 24 日，地點法蘭克福 Franz Althoff Bau，工程師 Heinz Ballauff、Lippmann 監製；編制 Hipp 鋼琴、Emil Mangelsdorff 中音薩克斯風、Joki Freund 次中音薩克斯風、Hans Kresse 貝斯、Karl Sanner 鼓",
+    "src": "https://blp1553.blogspot.com/2021/04/blp-5056.html",
+    "block": "story"
+   },
+   {
+    "text": "Blue Note 以「New Faces – New Sounds」系列於美國發行（BLP 5056，10 吋，維基記 1956），封面 Trudy Farmilant 設計；內頁 Feather 寫道 Hipp 是「原創且重要的新聲音」，Blue Note 很榮幸是第一家把她的五重奏帶給美國聽眾的廠牌",
+    "src": "https://blp1553.blogspot.com/2021/04/blp-5056.html",
+    "block": "what"
+   },
+   {
+    "text": "德文維基：她是第一位與 Blue Note 簽約的歐洲爵士樂手；1955 年在《Podium》讀者票選拿下德國爵士鋼琴手第一",
+    "src": "https://de.wikipedia.org/wiki/Jutta_Hipp",
+    "block": "what"
+   },
+   {
+    "text": "1955 年 11 月 Feather 帶她到紐約，1956 年錄了兩張 Hickory House 現場三重奏與 Zoot Sims 合作專輯後事業收束；1958 年因怯場、酗酒與演出減少不再彈琴，之後在服裝公司當縫紉工約 35 年，Blue Note 直到 2000 年才找到她",
+    "src": "https://en.wikipedia.org/wiki/Jutta_Hipp",
+    "block": "after"
+   },
+   {
+    "text": "2003 年她於紐約皇后區去世；2011 年萊比錫以她命名街道，2025 年紀錄片《Being Hipp》",
+    "src": "https://de.wikipedia.org/wiki/Jutta_Hipp",
+    "block": "after"
+   },
+   {
+    "text": "內頁形容她的鋼琴恬靜、單線條，被比作 Lennie Tristano；與 Mangelsdorff、Freund 組成的樂團讓人想起 Tristano 1950 年的五重奏，但 Feather 說獨奏並非模仿",
+    "src": "https://blp1553.blogspot.com/2021/04/blp-5056.html",
+    "block": "sound"
+   },
+   {
+    "text": "維基歸為 cool jazz（Tristano、Lee Konitz、Warne Marsh 一脈）；Hipp 後來說自己其實不特別偏愛 cool jazz",
+    "src": "https://en.wikipedia.org/wiki/Jutta_Hipp",
+    "block": "sound"
+   },
+   {
+    "text": "八軌中四首是完整五重奏、兩首是兩位吹奏手各領銜的四重奏、兩首是鋼琴加節奏組；曲目多為美國標準曲（〈What's New〉〈Blue Skies〉〈Laura〉〈Ghost of a Chance〉〈Don't Worry 'Bout Me〉），〈Mon Petit〉為她自己的編曲",
+    "src": "https://blp1553.blogspot.com/2021/04/blp-5056.html",
+    "block": "sound"
+   },
+   {
+    "text": "Blue Note 官方簡介：她最初受 Tristano 啟發，當年評論說她太受 Horace Silver 影響；1956 年與 Zoot Sims 的專輯才呈現「相當原創的風格」",
+    "src": "https://www.bluenote.com/artist/jutta-hipp/",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介：「Leonard Feather 在杜伊斯堡聽了一場，三個月後進棚」正確（1 月→4 月）；「1954 年 4 月 24 日」正確；「目錄號 BLP 5056」正確；「Horst Lippmann 監製」正確；「同期紙本 1955 年 1 月評論給 61 分」本次沒查到出處，不沿用；『少數非美國領班、少數女性領班』沒查到，德文維基只說她是第一位與 Blue Note 簽約的歐洲爵士樂手，可改用。舊簡介「中音與次中音薩克斯風配上她的鋼琴、貝斯與鼓」正確。年份 1954 錄音／1956（維基）美國發行，寫作用『1954 年錄於法蘭克福』。AllMusic 未取得。"
+ },
+ {
+  "key": "jóhann jóhannsson|arrival (ost)",
+  "artist": "Jóhann Jóhannsson",
+  "album": "Arrival (OST)",
+  "facts": [
+   {
+    "text": "《Arrival》是 Jóhannsson 為 Denis Villeneuve 同名科幻片寫的配樂，2016 年 11 月 11 日（電影上映日）由 Deutsche Grammophon 發行，20 軌 56 分鐘；他與 Villeneuve 此前合作過《Prisoners》《Sicario》",
+    "src": "https://en.wikipedia.org/wiki/Arrival_(soundtrack)",
+    "block": "what"
+   },
+   {
+    "text": "Villeneuve 給他「carte blanche」實驗；片子拍攝與初剪都沒有暫時配樂",
+    "src": "https://en.wikipedia.org/wiki/Arrival_(soundtrack)",
+    "block": "story"
+   },
+   {
+    "text": "他在前期就開始寫，依據劇本中語言、時間與溝通的概念；一個主要主題寫於開拍第一週，當時他還沒看過任何畫面",
+    "src": "https://www.slashfilm.com/547630/johann-johannsson-arrival-music/",
+    "block": "story"
+   },
+   {
+    "text": "選用人聲因為故事講的是溝通、語言與人類學——人類如何與沒有共同參照的智慧物種對話；他也以外星文字的圓形當作音樂的模型",
+    "src": "https://www.slashfilm.com/547630/johann-johannsson-arrival-music/",
+    "block": "story"
+   },
+   {
+    "text": "片頭片尾用 Max Richter〈On the Nature of Daylight〉；Jóhannsson 寫過自己的人聲版，但 Villeneuve 偏好 Richter，他也支持這個選擇",
+    "src": "https://www.slashfilm.com/547630/johann-johannsson-arrival-music/",
+    "block": "story"
+   },
+   {
+    "text": "學院以片中大量使用 Richter 既有曲為由，裁定這份配樂不符第 89 屆奧斯卡資格；仍入圍 BAFTA 與金球獎，並獲 Seattle Film Critics Society 最佳原創配樂",
+    "src": "https://en.wikipedia.org/wiki/Arrival_(soundtrack)",
+    "block": "after"
+   },
+   {
+    "text": "人聲是核心：與室內合唱團 Theatre of Voices（Paul Hillier 指揮）及實驗人聲家合作，用喉音與泛音歌唱等延伸技法，把嗓音當質地樂器",
+    "src": "https://www.slashfilm.com/547630/johann-johannsson-arrival-music/",
+    "block": "sound"
+   },
+   {
+    "text": "Jóhannsson 說要把人聲疊層，並以類比磁帶循環與數位方式處理；〈Heptapod B〉是專輯最早的人聲處理示範（依搜尋摘要轉述 Vice／Qobuz）",
+    "src": "https://vice.com/en/article/premiere-arrival-johann-johannsson-full-track",
+    "block": "sound"
+   },
+   {
+    "text": "Clash（7/10）：配樂克制而令人不安，一個顫動的主旋律懸在原地，反覆出現的持續鋼琴音營造悄然逼近的恐懼；電子手法把人聲扭成陌生形狀",
+    "src": "https://www.clashmusic.com/reviews/johann-johannsson-arrival-ost/",
+    "block": "sound"
+   },
+   {
+    "text": "Clash 認為各曲色調多變，單獨當專輯聽較弱，配合電影最好；較傳統、浮誇的段落如〈Escalation〉不討喜",
+    "src": "https://www.clashmusic.com/reviews/johann-johannsson-arrival-ost/",
+    "block": "what"
+   },
+   {
+    "text": "AllMusic 稱它是「fantastic album」（轉自維基）",
+    "src": "https://en.wikipedia.org/wiki/Arrival_(soundtrack)",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介：奧斯卡取消資格、Richter〈On the Nature of Daylight〉、BAFTA 與金球入圍、11/11 DG 發行皆有出處；但『學院依規則認定既有音樂會干擾評審』細節維基僅說『裁定不合資格』。Jóhannsson 寫過自己的人聲版是 Slashfilm 訪談所說。維基的 Vice 磁帶循環語句為搜尋摘要轉述，Vice 全文沒抓，寫作用『人聲疊層、類比與數位處理』一句帶過即可；維基另說他形容聲音「不加任何處理就詭異」（搜尋摘要與 Vice 相左），不用。Hildur Guðnadóttir 大提琴參與《Arrival》是 Universal press release 摘要，未驗證。舊簡介全篇資格爭議，寫作要轉向人聲/概念。"
+ },
+ {
+  "key": "jóhann jóhannsson|englabörn & variations",
+  "artist": "Jóhann Jóhannsson",
+  "album": "Englabörn & Variations",
+  "facts": [
+   {
+    "text": "《Englabörn》是 Jóhannsson 2002 年在 Touch 發行的首張個人專輯，16 軌，本為冰島劇作家 Hávar Sigurjónsson 的舞台劇寫的配樂，後來脫離劇場獨立流傳；Pitchfork 2003 年評 8.9，2008 年評 8.0；AllMusic 四星",
+    "src": "https://en.wikipedia.org/wiki/Englab%C3%B6rn",
+    "block": "what"
+   },
+   {
+    "text": "Jóhannsson 稱專輯完成於「apocalyptic autumn of 2001」；它的輕盈與當時帶流行色彩的音樂形成對比",
+    "src": "https://acloserlisten.com/2018/03/26/johann-johannsson-englaborn-variations/",
+    "block": "story"
+   },
+   {
+    "text": "《Englabörn & Variations》2018 年 3 月 23 日由 Deutsche Grammophon 發行，是兩張一組：第一碟重新混音、重製的《Englabörn》，第二碟是《Variations》，多位音樂家重新詮釋原曲；Jóhannsson 於 2018 年 2 月 9 日去世，此套在他生前已完成製作，在家人支持下發行",
+    "src": "https://www.deutschegrammophon.com/de/kuenstler/johann-johannsson/neuigkeiten/englaboern-variations-denkwuerdiges-doppelalbum-des-juengst-verstorbenen-johann-johannsson-246684",
+    "block": "story"
+   },
+   {
+    "text": "Variations 碟參與者：坂本龍一、Hildur Guðnadóttir、Alex Somers 與 A Winged Victory for the Sullen（Adam Wiltzie、Dustin O'Halloran）、Víkingur Ólafsson（標題曲鋼琴獨奏版）、Theatre of Voices（以人聲取代弦樂）、Jóhannsson 自己也重做幾首",
+    "src": "https://acloserlisten.com/2018/03/26/johann-johannsson-englaborn-variations/",
+    "block": "story"
+   },
+   {
+    "text": "坂本龍一稱這音樂的聲音豐富度與抒情密度強烈、「很冰島」（DG 稿引述）",
+    "src": "https://www.deutschegrammophon.com/de/kuenstler/johann-johannsson/neuigkeiten/englaboern-variations-denkwuerdiges-doppelalbum-des-juengst-verstorbenen-johann-johannsson-246684",
+    "block": "after"
+   },
+   {
+    "text": "原版由 Eþos 弦樂四重奏搭配僵硬的電子聲：〈Odi Et Amo〉有機器合成人聲朗誦卡圖盧斯詩作，RA 評者說這組合帶出「深沉的悲傷與失落」",
+    "src": "https://ra.co/reviews/22278",
+    "block": "sound"
+   },
+   {
+    "text": "〈Sálfræðingur〉用鐘琴、風鈴與打擊樂，帶出推進與沉思並存的情緒；維基列出的樂器還有鋼琴、管風琴、和聲簧風琴（harmonium）與鐘琴，電子由他自己製作",
+    "src": "https://ra.co/reviews/22278",
+    "block": "sound"
+   },
+   {
+    "text": "RA：Hildur Guðnadóttir 以大提琴加電子在〈Sálfræðingur Deyr〉裡找到潛藏的低吼；A Winged Victory for the Sullen 把〈Ég Heyrði Allt Án Þess Að Hlusta〉變得莊嚴；坂本龍一的〈Jói & Karen〉移進深空；Theatre of Voices 把前者做成聖詠，並為〈Odi Et Amo〉收尾",
+    "src": "https://ra.co/reviews/22278",
+    "block": "sound"
+   },
+   {
+    "text": "重製讓聲音更清晰、更響；A Winged Victory for the Sullen 的柔和鋼琴開場",
+    "src": "https://acloserlisten.com/2018/03/26/johann-johannsson-englaborn-variations/",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介：「十六年前首作被重新混音」與「Jóhannsson 2018/2/9 辭世、這套他生前完成製作、3/23 上線、是他辭世後第一部問世作品」：生前完成製作與 DG 公告相符（公告為『在他逝世後宣布』），『辭世後第一部問世』沒找到明確出處，建議不沿用或寫『他辭世後一個多月發行』。『坂本龍一等友人』OK。專輯年份卡上寫 2018（合輯）；原作 2002。維基 Englabörn 頁寫「Touch Music」，實為 Touch 廠牌，寫作用『Touch』。Pitchfork 分數取自維基未見原文。Variations 『Víkingur Ólafsson』算冰島鋼琴家。Rutger Hoedemaekers 之類 remix 未證實，不收。"
  }
 ]
