@@ -6,6 +6,13 @@
 - **rw-142**（Ngọt、Nick Cave 2、Nick Ingman、Nick Lowe、Nicki Minaj、Nico 2、Hodges & Hind、Night Lovell、Nightmares on Wax、Nightwish、Banerjee、Nina Simone 2、NIN 2、Nardini／Roger、Nisvanis 3、Nitty Gritty、No Doubt、No-Man、Noah Howard、Nocturnal Emissions、Noel Ellis、Noname、Noori、Norman Connors）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 5 張 7 處（刪無出處的「代表作」、Noori 作曲歸屬更正、兩處「常被」降級）；主線補查 Night Lovell、Nocturnal Emissions、Noori、Nisvanis 2、Banerjee。KV 第一次 bulk put 印 Success 卻沒生效，重寫一次才 30/30。
 - 無留置；無待店主處理。WebSearch 本工作階段 80 次。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{1,2}.json,kv-before-rw-14{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{1,2}*`、onboarding manifest 30 處。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-145、rw-146 上線（60 張，r73）
+
+- **rw-145**（Otis Spann、Ott、Out of the Blue、Owen Pallett、Ozzy 3、P!nk、P-MODEL、P. Mobil、P.M. Dawn、P.O.D.、Padres、Pale Saints、Pan Sonic、Panna Fredda、Panocha、Pantera、Pantha du Prince、Paolo Conte、Papa Roach、Paramore、Parliament、Parokya ni Edgar、PARTYNEXTDOOR 2、Passion Pit、Pat Benatar、Pat Metheny、Patrice Rushen）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 3 張 4 處（刪發行日、單曲榜位換取樣構成、Metheny 鉤子改保守）；主線補查 Ozzy 2、Padres、Parokya、Parliament。
+- **rw-146**（Patrice Rushen 2、Kopatchinskaja、Patrick Cowley 3、Patsy Cline、Patti Smith、Patty Griffin、Paul Bley 2、Paul Brady、Paul Desmond、McCartney 2、Oakenfold、Paul Simon 4、Paul Wall、Paulinho da Viola、Pavel Haas Quartet、Pearl Jam 2、People Under the Stairs、Pepe Romero、Percy Sledge、Pere Ubu、Perfect）：上線 30（回讀 30/30（重送後）、前台 30/30，CURATED 0）；審稿改 6 處（曲數雜項、Ligeti scordatura 對象更正、兩處鉤子雜項詞）；主線補查 Menergy、Tranceport、Pepe Romero。
+- 無留置；無待店主處理。WebSearch 本工作階段 73 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{5,6}.json,kv-before-rw-14{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{5,6}*`、onboarding manifest 26 處。
 - **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
 
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-115、rw-116 上線（60 張，r58）
