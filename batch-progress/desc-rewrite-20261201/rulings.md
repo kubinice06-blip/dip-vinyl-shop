@@ -900,3 +900,18 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-038.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
+
+## rw-043（30 張，經典度≥4：John Coltrane 3、Coltrane & Hartman、John Lennon 2、John Prine、Johnny Cash 3、Rent、Joni Mitchell 4、Jorge Ben 2、José Afonso 2、JPEGMAFIA 2、Juan de la Cruz Band、Juan Gabriel 2、Judas Priest 3、Judy Garland、Jule Styne 2）— r22（claude/desc-rewrite-r22）
+
+- 研究：3 支 Sonnet，WebSearch 10＋8＋9＝27 次；none 0。AllMusic、Pitchfork、ABS-CBN、Rolling Stone（tollbit）403。
+- **主線補查**（WebSearch 8 次）：Judas Priest《Screaming for Vengeance》（Sputnik、Grammy.com、Allom 談雙吉他較勁）、《Stained Class》（Stereogum、Loudwire、Louder）→ sound 升 ok；Jorge Ben《A Tábua de Esmeralda》（Elemental 再版資料：Trio Mocotó 伴奏、編曲 Milito／de Paulo／Bellard；Tapajós 回音與人聲疊錄；AllMusic 法文：編曲克制）→ sound 升 ok；《At San Quentin》補 Rolling Stone 1969 保留非音樂現場、〈San Quentin〉連唱兩次；《Venham mais cinco》補 Branco 編曲兼演奏（arquivo JMB）、錄音地仍查不到。《Siempre en mi mente》《Recuerdos II》《Bitter Tears》搜尋無聲音描述，**薄寫上線**；《Himig Natin》《Venham mais cinco》聲音薄寫。
+- 事實裁定：《Transition》不寫製作人、不寫〈Dear Lord〉抽換；《Double Fantasy》不寫小蒼蘭、Geffen 沒聽歌就簽、八週冠軍；《John Prine》不寫 Ebert、Fifth Peg；Cash 不用 Tennessee Three 名稱；《Hejira》單簧管是 Abe Most（舊稿 Abe Laboriel 錯）、Pastorius 四首；《Rent》台灣名《吉屋出租》（表演藝術評論台）、猝逝寫「首演前夕」、不寫福音／R&B；《Cantigas do Maio》不寫凌晨三點與避車聲；《Venham mais cinco》送審者是電台審查人員（舊稿「歌手」錯）；《Veteran》不寫廠牌；《Himig Natin》同名曲歸 Pepe Smith、不寫廣播節目與發行日；《Recuerdos II》不寫銷量（700 萬到 2000 萬各說）；《Painkiller》不寫「首度合作」Tsangarides（1976 已合作）；《Gypsy》不寫 Cole Porter／李爾王、立體聲；《Funny Girl》《Gypsy》台灣名查不到只用原名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-043.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Judas Priest《Painkiller》 | 「並用 Minimoog 疊了多數的貝斯聲部」→「自稱用 Minimoog 疊了多數的貝斯聲部」 | 研究稿：Airey 本人說法，Ian Hill 掛名貝斯 |
+| Jule Styne《Funny Girl》 | 「編劇……一再改詞」→「一再改劇本」 | Isobel Lennart 寫劇本台詞，詞作是 Bob Merrill |
+
+其餘逐張四問無改，研究稿逐條對過：四重奏最後錄音與擴編重錄、只帶兩個音進棚、藍調與自由之間、Hartman 自認非爵士歌手與無譜一次錄成、原始療法後請回弦樂、百慕達暴風雨掌舵六小時與輪流曲序、郵差被要求唱自己的歌、Henderson 小屋與拼接單句、一千名囚犯與歌詞紙跟奏、Ira Hayes 母親的黑石、《波希米亞人》搬到東村、Burundi 鼓循環、1973 空白年、Jaco 少彈根音、Laurel Canyon 與轉向鋼琴、翠玉錄、電吉他與非洲鼓、碎石地腳步聲、電台審查人員、砍掉上百首、離線版、廁所裡寫同名曲、全部自寫、Lucha Villa 女兒、Travis 雙大鼓、兩把吉他較勁、五人都寫歌、復出舞台、22 歲首度擔綱、強勢舞台媽媽。30 張前四字互異。QA 殘留：Coltrane & Hartman、《John Prine》兩張同名盤全文無《》（寫成「這張 1963 年的合作盤」「同名首張」，照實不硬加）。
