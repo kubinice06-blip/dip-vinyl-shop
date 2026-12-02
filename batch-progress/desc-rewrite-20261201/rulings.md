@@ -1357,3 +1357,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-057.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 5 處。
+
+## rw-058（30 張，經典度≥4：Sonny Clark、Soul II Soul、Souls of Mischief、Stars of the Lid、Steel Pulse、Stephen Sondheim 3、Steve Reich、Stevie Ray Vaughan 2、Stevie Wonder 4、Stiff Little Fingers、Suede 3、Sugar Babe、Sugar Minott 5、Suicidal Tendencies、Sun Ra 3、Supertramp）— r29（claude/desc-rewrite-r29）
+
+- 研究：3 支 Sonnet，WebSearch 11＋8＋9＝28 次；none 0。AllMusic、Pitchfork、Kranky、Tower、NPR、Discogs API（要 token）403／封鎖。
+- **主線補查**（英文維基 raw＋extended WebSearch 1 次，facts 標【主線補查】）：《Hotter than July》（前作失利、Wonderland Studios、Marley、〈Happy Birthday〉與內套、〈All I Do〉舊歌與和聲陣容）→ story 升 ok；《Signed, Sealed & Delivered》（第一次凸顯製作人角色、Christgau／Aletti 評語）→ story 升 ok；《Herbman Hustling》（AllMusic Greene、Perfect Sound Forever Doumerc 聲音描述）→ sound 升 ok。Stars of the Lid、Steel Pulse、Texas Flood 維基無更多聲音資料。**薄寫上線**：《Bitter Sweet》《Live Loving》聲音段；Steel Pulse、《Company》、《魔法黑森林》、《Texas Flood》、《Signed, Sealed & Delivered》聲音偏薄。
+- 事實裁定：《Space Is the Place》是 1973 Blue Thumb 錄音室專輯，不是電影原聲帶；《Heliocentric Worlds Vol. 1》寫 1965 年 ESP-Disk 原作（卡單 1992 為再發年，未改 seed）；《Drumming》是 1987 Nonesuch 版；Sondheim 三張皆原卡司錄音，《Company》無通行中文名只用原名；Inflammable Material 寫「Rough Trade 的第一張專輯」；不寫：Ike Quebec 復出、Soul II Soul 年度名次、〈Heather〉、McBride 辭世日、Sweeney「RCA 自《Hair》以來」、東尼獎座數、Drumming 長度、感恩節連假、Nixon 辭職隔天、Jeff Beck 爭議、假日法案票數、Butler 離團日期、Suede 銷量、Coming Up 單曲名次、Sugar Babe 品番與解散月份、Bitter Sweet 樂手與封底副標、Herbman 鼓手與製作人、「MTV 第一首硬蕊龐克」、Magic City 曲長、Breakfast 錄八個月。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 處（含壓字數與 QA），改動檔 `review-rw-058.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Stiff Little Fingers《Inflammable Material》 | 鉤子「十三首歌裡只有六首直接寫北愛」→「不到一半的歌直接寫北愛」 | 軌數屬雜項，保留比例 |
+| Sugar Minott《Bitter Sweet》 | 「八首歌多半是…」→「歌多半是…」 | 軌數屬雜項 |
+| Sugar Minott《Ghetto-ology》 | 「由新樂團 Soul Syndicate」→「由 Soul Syndicate 樂團」 | Soul Syndicate 1970 年代初已活躍，「新」有疑 |
+| Sugar Minott《Black Roots》 | 鉤子「不再借老底軌」→「不再借老節奏」 | QA 鉤子雜項誤判（底軌＝riddim），改字 |
+| Sonny Clark《Leapin' and Lopin'》 | 第二句補《Leapin' and Lopin'》、「七首裡他寫了四首」→「大半曲子出自他手」；刪「唯一的」「，和其餘的 bop 速度形成對比」壓回 237 字 | 漏《》盤名；軌數；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：最後一張領銜作、sound system 不是樂團、一元特價箱的 Cobham、drone 退到後面、以家鄉命名、沒有線性劇情、願望成真的後果、工廠汽笛、瘧疾打斷鼓樂課、倉庫中央現場錄、不戴耳機、車禍後轉內省、鍵盤取代弦樂團、前作失利後回穩、20 歲第一次當製作人、不到一半寫北愛、Butler 錄到一半離團、性與憂鬱、像精選輯、四谷搖滾咖啡館、老節奏配新詞、dancehall 早期代表曲、原創節奏、steppers 混 one-drop、殘響打擊、惡名先行、短版擴成一整面、低音馬林巴與定音鼓、故鄉伯明罕、理念衝突改成好玩的歌。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-058.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
+- 本工作階段（r29）WebSearch 合計 55 次（研究層 rw-057 22、rw-058 28，主線 5）。
