@@ -119,8 +119,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-072 | 經典度≥4（All Saved Freak Band … Anathema） | 30 | r36 | ✅ 上線 30（前台 30；無留置；主線補查 Mind Transplant、Essence of Mystery、Altan Urag；Altan Urag、Amadeus 五重奏、ANARCHY 聲音薄寫；Éthiopiques 9 seed 年 2000 疑為 2001（未改）；CURATED 0） |
 | rw-073 | 經典度≥4（Anathema … Anthony Braxton） | 30 | r37 | ✅ 上線 30（前台 30；無留置；主線補查 Answer to Remember、Andy Stott、Black Diamond、Anathema；Parghel 薄寫，Cyrille、Kurylewicz、Andy Williams、Mutter 聲音薄寫；Parghel 卡年 1993 疑為 1994、Cyrille 1983 疑為 1982（未改 seed）；CURATED 0） |
 | rw-074 | 經典度≥4（Anthony Braxton … Arditti Quartet） | 30 | r37 | ✅ 上線 30（前台 30；無留置；主線補查 Guia、Venditti、Popkiller；Arditti 三塊、Arcana、Zambujo、Archive、Mairena 薄寫；寫作層前半漏《》主線補 14 張；CURATED 0） |
-| rw-075 | 經典度≥4（Arditti Quartet … Astral Projection） | 30 | | |
-| rw-076 | 經典度≥4（Astrud Gilberto … Baby Face Willette） | 30 | | |
+| rw-075 | 經典度≥4（Arditti Quartet … Astral Projection） | 30 | r38 | ✅ 上線 30（前台 30；無留置；主線補查 Hopes and Fears、Libertango、Dancing Galaxy；Guerrero、Arecibo、Fiedler、Asin《Himig》、ASKII、Adiós Nonino 薄寫；CURATED 0） |
+| rw-076 | 經典度≥4（Astrud Gilberto … Baby Face Willette） | 30 | r38 | ✅ 上線 30（前台 30；無留置；主線補查 Astrud Gilberto、Aya RL、Memleketim；B.P. Convention、Memleketim 無聲音段，Hulet、En Trance、Aura、Auto-Mod、Attica Blues 薄寫；CURATED 0） |
 | rw-077 | 經典度≥4（Baby Huey … Barry White） | 30 | r39 | ✅ 上線 30（前台 30；無留置；主線補查 Improvisations、Not Fragile、Icon Is Love；Choirboys Gas、Far East 薄寫，Banyen、Streisand 2、Utility 聲音薄寫，Barbecue Bob、Blue Record、Ithaca 故事薄寫；CURATED 0） |
 | rw-078 | 經典度≥4（Barış Manço … Bert Jansch） | 30 | r39 | ✅ 上線 30（前台 30；無留置；主線補查 Jamboree、Human Patterns、B.G. in Hi-Fi、Don't Play That Song!、Soul Stirrin'；Bergendy 薄寫 180，Bersarin、Bennie Green 故事、Zimmermann、Berlin 聲音薄寫；Herrmann《北西北》是 1979 Laurie Johnson 重錄；CURATED 0） |
 | rw-079 | 經典度≥4（Betty Davis … Bilal） | 30 | | |
