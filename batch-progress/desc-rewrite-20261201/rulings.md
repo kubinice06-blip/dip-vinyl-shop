@@ -900,3 +900,27 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-038.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
+
+## rw-047（30 張，經典度≥4：貝多芬作品卡 5、Spinetta《Artaud》、Paêbirú、Lunatic、Lustmord、Lynyrd Skynyrd 3、Maanam 2、Machito 2、Madonna 5、Magazine 2、Mahavishnu、Mahmoud Ahmed 2、Makaveli、Mankunku、Maná 2）— r24（claude/desc-rewrite-r24）
+
+- 研究：3 支 Sonnet，WebSearch 3＋6＋10＝19 次；none：無。thin：Fidelio sound、貝三協 story／sound、Paêbirú sound、Lunatic story、Second Helping story、Street Survivors sound、Maanam story、Nocny patrol sound、Kenya story、O'Farrill what、Like a Virgin story、Ere Mela Mela／Alèmyé sound、Birds of Fire story、Maná 2。AllMusic 403、Discogs API 401、Buda 官網 500、Slate／booska-p 403。
+- **主線補查**（extended 1 次）：Paêbirú 聲音補 PopMatters（freakout 與田園段落擺盪）、AllMusic（後 Tropicália、流行民謠、迷幻、東北部音樂）→ sound ok。其餘 thin 塊照研究稿薄寫：Fidelio、貝三協只寫段落與調性；Nocny patrol 聲音只寫編制；Street Survivors 只寫 Gaines 分工；Mahmoud Ahmed 兩張與《Sueños Líquidos》聲音薄寫。
+- 事實裁定：貝多芬 5 張是作品卡，只寫作品，不掛任何錄音；貝三協不寫「草稿擱七年」「手稿末位數字」（無出處）。Skynyrd 團名舊稿 1970 實為 1968，本稿不寫團名由來。Lunatic 不寫「製作人六組」（維基三組）。Paêbirú 重發廠牌英葡維基衝突（Shadoks／Mr Bongo），不寫。Maanam 首張不寫月份與製作人掛名（來源互斥）。Machito《Afro-Cuban Jazz》身分寫到「1956 年出版、核心是 1950 年 Machito 樂團與 Parker 的組曲」，名單以 1950 年錄音為界；《Kenya》不寫 A.K. Salim／René Hernández 編曲與七人打擊組（無出處）。Madonna 不寫 27 國冠軍、2500 萬張、單曲榜位、Pepsi 風波。Magazine 鍵盤手是 Dave Formula（派工單誤寫 Formby）。Mahavishnu 不寫雙頸吉他與奇數拍（無出處）。Mahmoud Ahmed 不寫 Walias、qenet、風琴；《Ere Mela Mela》寫 1975 Kaifa 原版，1986 Crammed 是兩張 Kaifa LP 選編；《Alèmyé》不寫 Amha 十月、45 轉、雅典壓片。Mankunku 重發是 Jazzman 2017／Mr Bongo 2021（Matsuli 重發的是另一張）。Maná 不寫舊稿團史與歌詞；《Sueños Líquidos》百萬張是西美合計，不寫。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 處，改動檔 `review-rw-047.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Madonna《Like a Prayer》 | 鉤子「第一次不靠層層疊錄」→「這回不再層層疊錄」 | 研究稿只說不同於早期疊錄，「第一次」無出處 |
+| Lynyrd Skynyrd 首張 | 補《(Pronounced 'Lĕh-'nérd 'Skin-'nérd)》盤名；刪「簽下」「讓樂團在南方搖滾站穩」；〈Simple Man〉句縮成「樂團仍自己錄完」；三吉他句改「三把吉他並列」；〈Free Bird〉後半句縮短 | QA 無《》與字數（中途 259→237） |
+| 貝多芬 7 號／大提琴奏鳴曲／貝三協 | 補《》：《A 大調第七號交響曲》《大提琴奏鳴曲》《C 小調第三號鋼琴協奏曲》 | QA 無《》 |
+| Fidelio | 鉤子「改了三個版本」→「改寫了三次」 | 避「版本」雜項字樣；三次改寫本身是故事核心 |
+| Immaculate Collection | 鉤子「全都不是原來的版本」→「全都重新混過」 | 同上；QSound 重混是本作概念 |
+| Mahmoud Ahmed《Ere Mela Mela》 | 鉤子「一張比利時重發」→「比利時 Crammed Discs 推出這批錄音」；正文去重改「1986 年那張是從兩張 Kaifa LP 選曲」；「錄下、由 Kaifa Records 發行的 LP」→「錄下的 Kaifa LP」 | 避「重發」字樣；研究稿 Crammed 版取自兩張 Kaifa LP；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：唯一歌劇改寫三次與救援歌劇、Kreutzer 沒演過且稱荒誕難解與托爾斯泰、舞蹈的神化（華格納）、大提琴重複鋼琴左手、翻譜空白頁、掛 Pescado Rabioso 之名與 Artaud 解藥、Recife 洪水毀約 1000 張、法國首張獨立廠牌金唱片與 Mobb Deep、地下空間錄音與 Atari 一秒取樣與《失樂園》朗誦、回應 Neil Young 與 The Who 暖場、Gaines 與空難、Kora 歌詞進日常用語、戒嚴與 Neil Black 英語版、Kenya 七小號五長號、Parker 與五樂章、同室現場演奏、Rodgers 少用合成器與 Chic 節奏組、Orbit 粗糙與梵文、QSound、Leonard 鋼琴先行、Devoto 與 Formula、杜斯妥也夫斯基與 Hannett、無歌詞高速齊奏、Christgau 雙薩克斯風、Makaveli 身後發行、哞叫的公牛與 Pillay 獨奏落淚、Maná 四種歌、Puerto Vallarta 與水。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-047.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（快取延遲），約三分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。

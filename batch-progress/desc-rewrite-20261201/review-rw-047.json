@@ -1,3 +1,74 @@
 [
-{"key":"madonna|like a prayer","old":"Madonna 第一次不靠層層疊錄","new":"Madonna 這回不再層層疊錄","why":"研究稿只說『不同於早期的疊錄』，「第一次」無出處"}
+ {
+  "key": "madonna|like a prayer",
+  "old": "Madonna 第一次不靠層層疊錄",
+  "new": "Madonna 這回不再層層疊錄",
+  "why": "研究稿只說『不同於早期的疊錄』，「第一次」無出處"
+ },
+ {
+  "key": "lynyrd skynyrd|(pronounced 'lĕh-'nérd 'skin-'nérd)",
+  "old": "三把吉他同台，是 Lynyrd Skynyrd 一出道就亮出的招牌。這張 1973 年的首張專輯由 Al Kooper 簽下並製作，讓樂團在南方搖滾站穩。Kooper 想刪掉〈Simple Man〉，樂團請他到外面等，自己錄完。Ed King 從貝斯改彈主音吉他，和 Allen Collins、Gary Rossington 組成三吉他陣容，",
+  "new": "三把吉他同台，是 Lynyrd Skynyrd 出道的招牌。《(Pronounced 'Lĕh-'nérd 'Skin-'nérd)》是 1973 年的首張專輯，由 Al Kooper 製作。Kooper 想刪掉〈Simple Man〉，樂團仍自己錄完。Ed King 從貝斯改彈吉他，與 Allen Collins、Gary Rossington 並列，",
+  "why": "補《》盤名並壓字數；刪「簽下」「讓樂團在南方搖滾站穩」（無聲音資訊）"
+ },
+ {
+  "key": "ludwig van beethoven|symphony no. 7",
+  "old": "A 大調第七號交響曲 Op. 92",
+  "new": "《A 大調第七號交響曲》Op. 92",
+  "why": "補《》"
+ },
+ {
+  "key": "ludwig van beethoven|complete music for piano and violoncello",
+  "old": "貝多芬的五首大提琴奏鳴曲寫在",
+  "new": "貝多芬的五首《大提琴奏鳴曲》寫在",
+  "why": "補《》"
+ },
+ {
+  "key": "ludwig van beethoven|piano concerto no. 3 in c minor",
+  "old": "C 小調第三號鋼琴協奏曲 Op. 37",
+  "new": "《C 小調第三號鋼琴協奏曲》Op. 37",
+  "why": "補《》"
+ },
+ {
+  "key": "lynyrd skynyrd|(pronounced 'lĕh-'nérd 'skin-'nérd)",
+  "old": "後半轉成快速布吉，雙吉他輪番獨奏。",
+  "new": "後半轉成快速布吉與雙吉他獨奏。",
+  "why": "壓字數到 240 內"
+ },
+ {
+  "key": "ludwig van beethoven|fidelio",
+  "old": "前後改了三個版本。",
+  "new": "前後改寫了三次。",
+  "why": "鉤子避「版本」雜項字樣（改寫三次本身是故事核心）"
+ },
+ {
+  "key": "madonna|the immaculate collection",
+  "old": "收在這裡的全都不是原來的版本。",
+  "new": "收在這裡的全都重新混過。",
+  "why": "鉤子避「版本」雜項字樣；QSound 重混是本作概念核心"
+ },
+ {
+  "key": "mahmoud ahmed|ere mela mela",
+  "old": "1986 年一張比利時重發，讓西方聽眾第一次聽到 Mahmoud Ahmed 的聲音。",
+  "new": "1986 年比利時 Crammed Discs 推出這批錄音，西方聽眾才第一次聽到 Mahmoud Ahmed。",
+  "why": "鉤子避「重發」字樣；材料是地位（西方首度接觸）"
+ },
+ {
+  "key": "mahmoud ahmed|ere mela mela",
+  "old": "；1986 年 Crammed Discs 選曲重發後，他在西方打開名號。",
+  "new": "；1986 年那張是從兩張 Kaifa LP 選曲。",
+  "why": "鉤子已點名 Crammed，正文去重；研究稿：Crammed 版取自兩張 Kaifa LP；壓字數"
+ },
+ {
+  "key": "lynyrd skynyrd|(pronounced 'lĕh-'nérd 'skin-'nérd)",
+  "old": "Ed King 從貝斯改彈吉他，與 Allen Collins、Gary Rossington 並列，",
+  "new": "Ed King、Allen Collins、Gary Rossington 三把吉他並列，",
+  "why": "壓字數"
+ },
+ {
+  "key": "mahmoud ahmed|ere mela mela",
+  "old": "錄下、由 Kaifa Records 發行的 LP",
+  "new": "錄下的 Kaifa LP",
+  "why": "壓字數"
+ }
 ]
