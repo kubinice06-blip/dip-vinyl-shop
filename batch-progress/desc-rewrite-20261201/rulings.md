@@ -2152,6 +2152,44 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
 
+## rw-095（30 張，經典度≥4：Deathprod、Deathspell Omega、DeepChord／Echospace、Deerhunter 2、Def Leppard 2、Deja-Vu、Del the Funky Homosapien、Delroy Wilson、Denise Jannah、Denise LaSalle、Dennis Brown 4、Dennis the Fox、Depeche Mode 4、Bailey／Lewis／Zorn、Descendents 2、Desmond Dekker、Destiny's Child 2、Deux Filles、Devendra Banhart 2）— r48（claude/desc-rewrite-r48）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋6＝26 次；none 0。AllMusic、Qobuz、Gramophone、Juno、allaboutjazz 403，Discogs API 401。
+- **主線補查**（extended WebSearch 6 次，facts 標【主線補查】）：Halcyon Digest（musicOMH、Beats Per Minute、Sputnik：Ben Allen 加重低頻、放慢的電子鼓循環、〈Coronado〉薩克斯風）→ sound ok；Delroy Wilson（Analog Record Shop、Perfect Sound Forever：Bunny Lee 首次製作、Barrett 兄弟節奏）→ story ok；Yankees（維基、AllMusic）→ sound ok；Descendents《All》（維基、Punknews）；Words of Wisdom（AllMusic Nathan Bush）；Denise Jannah（Discogs）。**薄寫上線**：Denise Jannah、Words of Wisdom、Delroy Wilson 聲音、LaSalle 聲音、No Man Is an Island 聲音、Descendents 兩張聲音、Dekker 聲音、Cripple Crow 故事、Deathprod 故事。
+- 事實裁定：Microcastle 不寫外流（舊稿日期與維基衝突，Weird Era 非補償之作）；Hysteria 不寫「三年半」與 Lange 車禍（實為倦怠）；Del 不寫盤名由來（兩說）與 2023 受訪；Liumin 寫「日本街頭」不寫東京；Rejoicing 寫「最初交出 57 首」不寫「一口氣錄下」與發行日；Dekker 不寫英國專輯榜第 27（無出處）與封面誤植；Deux Filles 不寫北非失蹤；Black Celebration 不寫「製作人再也沒回來」；Music for the Masses 不寫 Gahan 親邀 Bascombe；Dennis the Fox 不寫 DJ Shadow 取樣出處；Visions 不寫年份（1977／1978 兩說）；LaSalle 單曲製作人不斷言；Yankees 不寫年份（1982／1983）；Destiny's Child 兩張不寫官司與銷量；Words of Wisdom 不寫 Sly & Robbie（只見 Amazon 編輯文）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張 10 處，改動檔 `review-rw-095.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Deathprod、Halcyon Digest、Denise Jannah、Denise LaSalle、No Man Is an Island、Visions、Wolf & Leopards | 第二句補《》盤名（寫作層為壓字數寫成「這張」）；為回到 240 內，分別刪 Supersilent 成員、曲風標籤、「主唱兼打擊」、「首先是詞曲作者」、「替 Dodd 錄約三十首」、節奏帶條件、同名曲歌詞一句 | QA 無《》；第二句要講出是什麼唱片 |
+| Visions of Dennis Brown | 「Gibbs 與Errol」補半形空格 | fix-spacing |
+
+- 逐條對研究稿：Hysteria Billboard 200 冠軍、Deathspell Decibel 2013 黑金屬百大、Yankees「十年來最好的即興唱片之一」（Penguin Guide）、Dekker〈007〉首張打進英國前 20 的牙買加製作唱片、Survivor「Beyoncé 製作全部曲目」（維基）、All 概念來自釣魚行、Deja-Vu 比 ELP、Del 19 歲與 Boogie Men 藍本，皆有出處。
+- 其餘逐張四問無改。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-095.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），數分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-096（30 張，經典度≥4：Dewa 19、Dexys Midnight Runners 2、Dezarie、Dezerter、Dezső Ránki、Di Melo、Diam's、Diamanda Galás 2、Diamantes、Diamond D、Diana Ross 3、Dianne Reeves 2、Diblo Dibala & Loketo、Dido、Die Verbannten Kinder Evas、Die Ärzte、Fischer-Dieskau 4、Digga D、Digital Mystikz、Digital Underground、Digitalism、DIIV）— r48
+
+- 研究：3 支 Sonnet，WebSearch 13＋13＋11＝37 次；none 0。Gramophone、laut.de、Pitchfork、Fanfare 抓不到。
+- **主線補查**（extended WebSearch 4 次，facts 標【主線補查】）：Dezarie《Fya》（Ireggae：Tuff Lion 節奏與主奏吉他；維基：先收進 Midnite 與 I Grade 的《Nemozian Rasta》）→ story ok；Diana Ross 1970（Albumism：編曲收斂；維基：Ashford & Simpson 舊歌本重編）；Die Verbannten Kinder Evas（維基、Metal Archives：Witchhunt 簽約、去金屬的 Summoning）→ story ok；Ránki（維基：Grand Prix du Disque）。**薄寫上線**：Dezerter、Dezarie、Diam's、Diamantes、Ránki 聲音；Dewa 19、Too-Rye-Ay、Dianne Reeves 兩張、Super Soukous、Return II Space、Idealism、Debil 故事；Kindertotenlieder、Schwanengesang 聲音。
+- 事實裁定：**Diana Ross 1970 卡舊稿整段寫的是 1976 年同名專輯（〈Love Hangover〉、《Mahogany》），全部捨棄**，改寫 1970 首作（卡單年份 1970 正確）；Fischer-Dieskau 四張逐張釘錄音：《亡兒之歌》Böhm／柏林愛樂 1963 年 4 月錄、DG 1964 首發，《磨坊少女》Moore 1961 年 12 月柏林（EMI，卡單 1962），《冬之旅》Brendel 1985 年 7 月（Philips，1986 發行），《天鵝之歌》Moore／DG 1972；不寫「錄於喪妻之後」（日期未核）、《冬之旅》不寫「晚期最受推崇」；Ránki 敘事曲 Op. 23 第一號、Op. 38 第二號（舊稿顛倒）；Galás 不寫「利未記」，舊稿「弟弟」應為哥哥；Digitalism 是德國二人組；Made in the Pyrex 寫 mixtape、不解釋 Pyrex；Return II Space 寫 Mala 的作品掛 DM 名義；Sex Packets 不寫發行日與 2Pac；DIIV 被捕是 2013 年 9 月（舊稿 2014 年 1 月錯）；Dewa 19 不寫發行日；Di Melo 不寫版稅與作曲比賽；Diblo Dibala 不寫「Loketo 意為臀部」「1986 巴黎成立」；Dianne Reeves 不寫「客座只有兩位」「五人團」；Die Verbannten 不寫女聲 Nora El Shammah。
+
+### 主線審稿（2026-12-02，逐張 30 張，未改字，改動檔 `review-rw-096.json` 為空）
+
+- 逐句對研究稿：Ránki 18 歲茨維考首獎、1972 Grand Prix、Muzsika「帶回近乎純真」；Galás 哥哥 1986 過世；Dido 憂鬱與恐慌發作；Die Verbannten 兩人同為 Summoning 成員、Salve Regina、Dowland／Shelley、韓文樂評只有鍵盤與人聲；Diana Ross〈Ain't No Mountain〉口白開場堆成福音味管弦樂；The Boss 全曲舞曲榜冠軍、首張金唱片；Digga D 行為令與英國榜第 3；Mahler 長女 1907 死於同病；《冬之旅》七次中第六次、60 歲、起初否決發行（寫「據說」）；Diamond D 自述、Benson／EWF 取樣；Dewa 19「許多樂評視為最好」；Dexys 12 天、Mojo「1980 最灼熱」；A Little Moonlight 從重編制收回三重奏、連續第三座。
+- Ránki 卡盤名過長，照 Zimmermann 前例不加《》（QA 剩 1 筆無《》）。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-096.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0／13／0 波動（傳播延遲），數分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r48）WebSearch 合計 73 次（研究層 rw-095 26、rw-096 37，主線 10）。
+
 ## rw-099（30 張，經典度≥4：Doug Carn、Doves、Drive-By Truckers 3、Drop Nineteens、Drowse、Dru Hill 2、Drudkh 2、Drunken Tiger、Dry Cleaning、Dub Syndicate、Dudu Pukwana、Duke Jordan 2、Duke Pearson 2、Duo Kribo、Dusty Springfield 3、dvsn、Dwele、Dynamic Duo、dZihan & Kamien、Dälek、Eagles 2）— r50（claude/desc-rewrite-r50）
 
 - 研究：3 支 Sonnet，WebSearch 9＋13＋10＝32 次；none 0。AllMusic、Pitchfork、Sputnik、Metal Archives、jazzmusicarchives 403；namu.wiki／namu.moe 403；Discogs API 要 token。
