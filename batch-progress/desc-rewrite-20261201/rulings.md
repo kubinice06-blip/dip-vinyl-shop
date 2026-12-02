@@ -2151,3 +2151,24 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-080.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` 傳播中先 13/30，再跑 **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
+
+## rw-095（30 張，經典度≥4：Deathprod、Deathspell Omega、DeepChord／Echospace、Deerhunter 2、Def Leppard 2、Deja-Vu、Del the Funky Homosapien、Delroy Wilson、Denise Jannah、Denise LaSalle、Dennis Brown 4、Dennis the Fox、Depeche Mode 4、Bailey／Lewis／Zorn、Descendents 2、Desmond Dekker、Destiny's Child 2、Deux Filles、Devendra Banhart 2）— r48（claude/desc-rewrite-r48）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋6＝26 次；none 0。AllMusic、Qobuz、Gramophone、Juno、allaboutjazz 403，Discogs API 401。
+- **主線補查**（extended WebSearch 6 次，facts 標【主線補查】）：Halcyon Digest（musicOMH、Beats Per Minute、Sputnik：Ben Allen 加重低頻、放慢的電子鼓循環、〈Coronado〉薩克斯風）→ sound ok；Delroy Wilson（Analog Record Shop、Perfect Sound Forever：Bunny Lee 首次製作、Barrett 兄弟節奏）→ story ok；Yankees（維基、AllMusic）→ sound ok；Descendents《All》（維基、Punknews）；Words of Wisdom（AllMusic Nathan Bush）；Denise Jannah（Discogs）。**薄寫上線**：Denise Jannah、Words of Wisdom、Delroy Wilson 聲音、LaSalle 聲音、No Man Is an Island 聲音、Descendents 兩張聲音、Dekker 聲音、Cripple Crow 故事、Deathprod 故事。
+- 事實裁定：Microcastle 不寫外流（舊稿日期與維基衝突，Weird Era 非補償之作）；Hysteria 不寫「三年半」與 Lange 車禍（實為倦怠）；Del 不寫盤名由來（兩說）與 2023 受訪；Liumin 寫「日本街頭」不寫東京；Rejoicing 寫「最初交出 57 首」不寫「一口氣錄下」與發行日；Dekker 不寫英國專輯榜第 27（無出處）與封面誤植；Deux Filles 不寫北非失蹤；Black Celebration 不寫「製作人再也沒回來」；Music for the Masses 不寫 Gahan 親邀 Bascombe；Dennis the Fox 不寫 DJ Shadow 取樣出處；Visions 不寫年份（1977／1978 兩說）；LaSalle 單曲製作人不斷言；Yankees 不寫年份（1982／1983）；Destiny's Child 兩張不寫官司與銷量；Words of Wisdom 不寫 Sly & Robbie（只見 Amazon 編輯文）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張 10 處，改動檔 `review-rw-095.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Deathprod、Halcyon Digest、Denise Jannah、Denise LaSalle、No Man Is an Island、Visions、Wolf & Leopards | 第二句補《》盤名（寫作層為壓字數寫成「這張」）；為回到 240 內，分別刪 Supersilent 成員、曲風標籤、「主唱兼打擊」、「首先是詞曲作者」、「替 Dodd 錄約三十首」、節奏帶條件、同名曲歌詞一句 | QA 無《》；第二句要講出是什麼唱片 |
+| Visions of Dennis Brown | 「Gibbs 與Errol」補半形空格 | fix-spacing |
+
+- 逐條對研究稿：Hysteria Billboard 200 冠軍、Deathspell Decibel 2013 黑金屬百大、Yankees「十年來最好的即興唱片之一」（Penguin Guide）、Dekker〈007〉首張打進英國前 20 的牙買加製作唱片、Survivor「Beyoncé 製作全部曲目」（維基）、All 概念來自釣魚行、Deja-Vu 比 ELP、Del 19 歲與 Boogie Men 藍本，皆有出處。
+- 其餘逐張四問無改。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-095.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），數分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
