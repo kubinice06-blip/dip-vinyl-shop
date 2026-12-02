@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{1,2}.json,kv-before-rw-13{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{1,2}*`、onboarding manifest 37 處。
 - **驗證**：`kv-token-check` exit 0；`rw.mjs qa` 兩批 0 問題；KV `wrangler@4 kv bulk put --remote` Success×2、`rw.mjs verify` 30/30×2（rw-131 首讀 0/30 傳播延遲，一分鐘後一致）、`front-check` 前台 30/30×2。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-137、rw-138 上線（60 張，r69）
+
+- **rw-137**（Weinberg《The Passenger》、Mighty Baby、Mighty Ryeders、Miguel 2、Atwood-Ferguson、Bosé、Dresch、MIKE、Oldfield《Ommadawn》、Mikey Dread 2、Miki Howard 3、Amnesia 原聲、Mild High Club、Millie Jackson、milo、Milt Jackson、Mina、MindSpring Memories、Riperton、Lambert 2、Freni《Don Carlo》、Vitous、Maisky、Mengelberg、Mississippi John Hurt）：上線 30，主線審稿改 9 張。
+- **rw-138**（Mistress Mary、Mitski、MJ Cole、MJ Lenderman、Moacir Santos 2、Moby、Mocca、Model 500、Moderat、Modern Jazz Big Band 65、Modern Talking、Modeselektor、Mogwai、Mohanik、Molly Tuttle、Momus 2、Monica 2、MONO 3、Monolake 3、Monoton、Caballé、Moodymann 2）：上線 30，主線審稿改 6 張。
+- 無留置；無待店主處理。WebSearch 本工作階段 68 次（研究 61、主線 7）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{7,8}.json,kv-before-rw-13{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{7,8}*`、onboarding manifest 32 處。
+- **驗證**：`kv-token-check` exit 0；`rw.mjs qa` 兩批 0 問題；KV bulk put Success、`rw.mjs verify` 30/30×2（首讀 0/30 傳播延遲）、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-133、rw-134 上線（60 張，r67）
 
 - **rw-133**（Marc Houle、Marc Moulin、Wasilewski 2、Belgrave、Marden Hill、Bliziński、Margo Price、Bethânia、Schneider 2、Yudina、Mariah Carey 5、Marian Anderson、Horne、Manson 2、Alsop、del Monaco、Marion Brown 2、Sumner、Marisa Monte 2、Marius Popp、Marj Snyder）：上線 30（重送後回讀 30/30、前台 30/30，CURATED 0）；審稿改 4 張（Houle 鉤子無出處、Marden Hill 比喻、Yudina 前四字撞、Snyder 研究限制進正文）；主線補查 Bliziński、Marden Hill、Popp。
@@ -15,6 +23,7 @@
 - 無留置；無待店主處理。WebSearch 本工作階段 65 次。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{3,4}.json,kv-before-rw-13{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{3,4}*`、onboarding manifest 31 處。
 - **驗證**：`rw.mjs qa` 兩批 0 問題（殘留古典曲目名不加《》照前例）；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-141、rw-142 上線（60 張，r71）
 
 - **rw-141**（Natacha Atlas、Lafourcade、Natalie Cole、Natalie Prass、Nate Morgan、Nate Smith、Milstein、Natural Snow Buildings、Naughty by Nature 2、Nazareth、Makhathini 3、Ne-Yo 2、Ned Doheny、Järvi《Stenhammar 2》、Neil Diamond、NELL、Melba、Nelly 2、Nena、Marriner、New Found Glory、New Risen Throne、NewJeans、Neşet Ertaş、Ngũ Cung）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張 25 處（多為補《》與壓字數；刪 Milstein 未證的作品結構句、NbN 鉤子更正取樣來源）；主線補查 Milstein、Nazareth、Natural Snow Buildings、Natalie Cole。
