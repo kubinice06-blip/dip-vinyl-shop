@@ -2992,3 +2992,29 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+
+## rw-131（30 張，經典度≥4：Luiz Bonfá、Lull、Luna、Lupe Fiasco 2、Luther Vandross 3、Lykke Li、Lyn Collins、Léo Ferré 2、m-flo、M. Ward、M.O.P. 2、M.S. Subbulakshmi、M.S. Viswanathan、M83、Ma Rainey 2、Mac DeMarco 2、Mac Miller、Maceo Parker 2、Mach-Hommy、Machinedrum、Madan Mohan、Silly Sisters）— r66（claude/desc-rewrite-r66）
+
+- 研究：3 支 Sonnet，WebSearch 9＋12＋8＝29 次；none 0。Folkways、AllMusic、45worlds、jazzmusicarchives、Qobuz 403；**Discogs API 現在要 token（401）**，不再當突破口。
+- **主線補查**（WebSearch 7 次＋WebFetch，facts 標【主線補查】）：Lull（Daily Kos 逐曲聲音：濕潤有機合成器、人聲取樣、鳥鳴、遠方低吼、《Jacob's Ladder》取樣；AllMusic 摘要）→ sound ok；Maceo Parker《Us》（jazzmusicarchives 摘要：Brown 製作色彩、三 jam 三圓滑一抒情、〈Soul of a Black Man〉Brown 口白）→ sound ok；Madan Mohan《Mera Saaya》（官方網站 madanmohan.in：兩版主題曲、Bhimpalasi、Lata 生病延誤、對白織進旋律、〈Jhumka Gira Re〉Binaca 年度第 2）→ story、sound ok；Mac DeMarco《2》（維基 Music 段）→ sound ok；Ferré《Verlaine et Rimbaud》（From Between the Cracks 長文：譜曲方法、1964/5/25–28 錄音陣容、逐首聲音）→ sound ok；Apoorva Raagangal（維基：Balamuralikrishna 自述、Vani Jairam 突破）。**薄寫上線**：Maceo《Us》故事、Subbulakshmi 聲音（只有編制與唱法）、Apoorva Raagangal 聲音（只有 raga 結構）、Machinedrum 故事。
+- 事實裁定：Lyn Collins 不寫「史上被取樣最多」「3500 首」（WhoSampled 數字指她全部錄音）；Lull 舊稿「四天」「Jasmine Café」「經 Earache 同意」無出處不寫，年份 1992 Sentrax；Lupe 兩張舊稿的 Arista 解約／〈Touch the Sky〉、〈He Say, She Say〉男孩說法不寫；Luther《The Night I Fell in Love》和聲是 Darlene Love 等多人，不寫一人疊錄；Luna 不寫 Sean Eden 加入時間；M83 不寫「以《Mellon Collie》為藍本」；M.O.P.《Warriorz》〈Ante Up〉由 DR Period 製作，英國第 4 名的是〈Cold as Ice〉；m-flo 不寫認證與銷量；Maceo《Us》品番 PE 6601（舊稿 6600 錯），不寫人員；Mera Saaya 不寫「拉格 Nand」，Filmfare 是提名後被除名不寫；Ma Rainey 兩張合輯不寫確切曲數與合輯年。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 11 張，改動檔 `review-rw-131.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Luiz Bonfá《Solo in Rio 1959》 | 第二句改為「《Solo in Rio 1959》是這批錄音 2005 年的 Smithsonian 重發；錄音師 Emory Cook 1990 年把母帶捐出後才重新出土」；壓縮後段 | 原第二句沒講這是什麼唱片、缺《》；超字數 |
+| Lull | 「這是 Mick Harris…」→「《Dreamt About Dreaming》是…」；刪「一人」「低頻」 | 補《》；「一人」無直接出處 |
+| Lupe Fiasco《The Cool》 | 補《》、刪「也是概念專輯」 | 補《》壓字數 |
+| Luther 2 張（Never Too Much、The Night I Fell in Love） | 補《》；刪「人聲編曲自己負責」「而有品味」等 | 補《》壓字數 |
+| Lykke Li | 鉤子「Link Wray 遇上 The Shangri-Las」→「Link Wray、Ethiopiques 與 The Shangri-Las 撞在一起」；補《》；刪「比首作更黑暗、更直接」「唱腔比前作有力」 | Fader 原話三者並列，不刪中項；壓字數 |
+| Lyn Collins | 鉤子「起點就在這張首作」→「被取用最多的那段吶喊就出自這張首作」；同名曲句改「含五段 break，在嘻哈與 drum and bass 中被廣泛取樣」 | 「起點」是寫作層推論；研究稿維基條：吶喊段最常被取用、五段 break |
+| Léo Ferré 2 張 | 補《Amour Anarchie》《Verlaine et Rimbaud》；刪「第四張詩人譜曲專輯」等壓字數 | 補《》 |
+| Ma Rainey 2 張 | 補《Ma Rainey's Black Bottom》《Mother of the Blues》；刪「常被當作入門選集」 | 補《》壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：Wareham 最喜歡、A.V. Club 慵懶 twang 與爵士節奏組、theremin／vibraphone／大提琴、滾石九〇年代第 99；Food and Liquor 雜貨店善惡拔河、Soundtrakk 弦樂銅管、〈Daydreamin'〉第 50 屆葛萊美；The Cool 右手腐朽、Streets／Game 擬人；Give Me the Reason 的 Cissy Houston 等和聲、《Ruthless People》、Hines 二重唱只有鋼琴與節奏組；Never Too Much 30 歲簽約、CHIC 和聲、Albumism 成人當代靈魂樂、斷奏鍵盤與 slap 貝斯；Night 的 tasteful and understated、Aretha 句法；Wounded Rhymes 洛杉磯半年、Holy Mountain、Lomax、四天現場錄；Amour Anarchie Hendrix 生病、Zoo 兩首、管弦主色；m-flo 日文維基「合作熱潮先驅」、客座名單、舞池流行到 ska；Post-War 四間錄音室、定音鼓曼陀林；Firing Squad 木琴與豎琴循環；Warriorz POW MAG 巔峰、Premier 執行製作、Foreigner 取樣、〈Ante Up〉推擠；Subbulakshmi Gandhi「寧可聽念」（Seminar 2004）、definitive version；Apoorva Raagangal 年齡懸殊關係、Mahati→Bhairavi；M83 Joshua Tree 公路、兄弟姊妹兩碟；Ma Rainey Paramount 雜訊、Lovie Austin／Armstrong／Georgia Band／Tampa Red、卡祖笛鋸琴舞台對白；《2》公寓一人包辦；Salad Days「關於絕對沒事的歌」、同一台 Fostex、Polaris 短名單；Faces Larry Fisherman、Bukowski／Thompson、2021 上架；LOPG「2% jazz、98% funky」、Dulfer 首合作；Pray for Haiti 三語切換、Best New Music；Room(s) 筆電耳機、RA 滿分年度第 2；Mera Saaya 官方網站；Silly Sisters Green Man Review 聲音描述、Carthy／Thompson、一次性計畫。30 張前四字互異，QA 0。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-131.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，即時回讀 0/30，等約一分鐘後回讀 **30/30 一致**。
+- `front-check` **前台 30/30 新稿**（CURATED 0）；onboarding manifest 同步 15 處。
