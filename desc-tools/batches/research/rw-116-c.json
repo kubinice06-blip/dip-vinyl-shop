@@ -104,11 +104,6 @@
     "block": "sound"
    },
    {
-    "text": "歌詞冷嘲巴黎生活：〈Les play boys〉與〈L'espace d'une fille〉被一位樂評人形容成嘲弄式地逛過巴黎酒吧與閨房；〈Et moi, et moi, et moi〉的詞據 Lanzmann 說寫的是徹底的自私（沿用舊簡介說法，來源為舊稿）。",
-    "src": "https://en.wikipedia.org/wiki/Jacques_Dutronc_(1966_album)",
-    "block": "sound"
-   },
-   {
     "text": "1967 年 4 月法國總理龐畢度在國民議會演說中提到〈Les Cactus〉，Dutronc 回應「我是龐畢度的仙人掌」。",
     "src": "https://blog.son-video.com/2023/04/le-rewind-jacques-dutronc/",
     "block": "after"
@@ -124,7 +119,7 @@
    "story": "ok",
    "sound": "thin"
   },
-  "notes": "舊簡介通篇講單曲〈Et moi〉與銷量，且說『兩位主管較勁』『Lanzmann 說寫的是自私』在我查到的來源裡沒找到，fr 維基只說 Wolfsohn 提議 Lanzmann 寫歌、Benjamin 版本失敗；『兩位主管』疑為舊稿誤寫。舊稿的『瑞士第 7』未查證。genres 欄標 soul 明顯不對，實為法式搖滾／yéyé 諷刺。sound 只有編制與少量描述（無 fuzz 證據，不要寫 fuzz）；『被評人形容嘲弄式逛巴黎』出處是搜尋摘要未指名，寫作別用。fr.wikipedia 專輯條 404，Wiki fr 藝人條與 son-video、en 專輯條讀過；AllMusic/Music Story 評論頁未讀到全文。查了：母語搜尋、通路商品頁（son-video）、藝人維基。"
+  "notes": "舊簡介通篇講單曲〈Et moi〉與銷量，且說『兩位主管較勁』『Lanzmann 說寫的是自私』在我查到的來源裡沒找到，fr 維基只說 Wolfsohn 提議 Lanzmann 寫歌、Benjamin 版本失敗；『兩位主管』疑為舊稿誤寫。舊稿的『瑞士第 7』未查證。genres 欄標 soul 明顯不對，實為法式搖滾／yéyé 諷刺。sound 只有編制與少量描述（無 fuzz 證據，不要寫 fuzz）。fr.wikipedia 專輯條 404，Wiki fr 藝人條與 son-video、en 專輯條讀過；AllMusic/Music Story 評論頁未讀到全文。查了：母語搜尋、通路商品頁（son-video）、藝人維基。"
  },
  {
   "key": "jade warrior|last autumn's dream",
@@ -179,5 +174,403 @@
    "sound": "ok"
   },
   "notes": "舊簡介以簽約軼事為主；『廠牌本身興趣缺缺』與『1973 新錄音遭拒發、合約解除』我沒查到可靠出處，不要沿用。『內省器樂〈Dark River〉、粗暴短曲〈The Demon Trucker〉』與維基的分類吻合。這張本身的故事（為何這樣做）查不到，story 標 thin；已試：英文維基專輯與樂團條、Sister Ray 商品頁、Louder 評論、Progarchives（403）、Prog 雜誌（403）。寫作勿寫 Assagai 簽約當主體。"
+ },
+ {
+  "key": "jah lion|colombia colly",
+  "artist": "Jah Lion",
+  "album": "Colombia Colly",
+  "year": 1976,
+  "facts": [
+   {
+    "text": "Jah Lion 本名 Pat Francis，另以 Jah Lloyd 之名錄音；Lee \"Scratch\" Perry 幫這位 deejay 改名 Jah Lion。1976 年 Island 發行，據多處商品與列表記載錄於 Perry 的 Black Ark。",
+    "src": "https://en.wikipedia.org/wiki/Jah_Lloyd",
+    "block": "what"
+   },
+   {
+    "text": "1976 年 Perry 一口氣做了兩張 deejay 專輯，另一張是 Prince Jazzbo《Natty Passing Thru》。Small Axe Reggae 頁稱兩張一出就被視為經典，影響力隨年月增長；該頁認為多數人覺得〈Dread Ina Jamdong〉最好。",
+    "src": "https://sites.google.com/view/smallaxereggae/jah-lloyd",
+    "block": "story"
+   },
+   {
+    "text": "Black Ark 1973 年建在 Perry 位於京斯敦 Washington Gardens 的自家後院，設備簡陋：四軌 Soundcraft 混音台、TEAC 錄音機、Echoplex 與 Roland Space Echo，電路由 King Tubby 設計。",
+    "src": "https://en.wikipedia.org/wiki/Black_Ark",
+    "block": "story"
+   },
+   {
+    "text": "Perry 在四軌上一層層疊樂器與音效，連打碎玻璃、嬰兒哭聲、雨聲與動物聲都拿來用，錄的時候就預想好多個 version。",
+    "src": "https://en.wikipedia.org/wiki/Black_Ark",
+    "block": "sound"
+   },
+   {
+    "text": "Jah Lion 在 Perry 的節奏底上以 deejay 的 chatting 與 toasting 為主，Horizons 商品頁稱是在一批 reggae 經典 riddim 上的『great chattin' and toastin'』。",
+    "src": "https://www.horizonsmusic.co.uk/products/jah-lion-colombia-colly",
+    "block": "sound"
+   },
+   {
+    "text": "Hi-Voltage 商品頁把整張形容成一組 dub 混音，稱 Perry 的製作是『surrealistic, idiosyncratic』的 remix 手法，並提到有 Peggy Lee〈Fever〉的牙買加腔改編（曲目為〈Hay Fever〉；該頁只寫 Fever，未指曲名）。",
+    "src": "https://hivoltagerecords.com/products/jah-lion-colombia-colly-lp-new",
+    "block": "sound"
+   },
+   {
+    "text": "〈Soldier and Police War〉是 Junior Murvin〈Police & Thieves〉的 deejay 版，登上牙買加 reggae 榜首（此曲為後來 CD／重發版的加收曲）；〈Wisdom〉後來用在電影《Countryman》的配樂。",
+    "src": "https://en.wikipedia.org/wiki/Jah_Lloyd",
+    "block": "after"
+   },
+   {
+    "text": "Small Axe 與 Hi-Voltage 兩頁都稱這張算是冷門盤，吸引力主要在 Perry 的製作；Music On Vinyl 2020 年重發 180 克黑膠。",
+    "src": "https://www.horizonsmusic.co.uk/products/jah-lion-colombia-colly",
+    "block": "after"
+   },
+   {
+    "text": "【主線補查】AllMusic 稱它是早期的一批 dub 混音，看得出 Perry 超現實、獨特 remix 手法的起點；商品評論形容聲音朦朧、回音很重。",
+    "src": "https://www.allmusic.com/album/colombia-colly-mw0000951253",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】標題曲有 Jah Lion 繞著節奏編進去的巫毒式合唱，〈Black Lion〉是慢板的 dread 頌歌。",
+    "src": "https://www.reggae-vibes.com/reviews/2020/12/jah-lion-colombia-colly/",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "舊簡介的『Perry dub 手法被拿來和 Stockhausen 相比、例子正是 Jah Lion』我查不到任何出處，不准沿用。『曾是 The Mediators 的歌手』未查證。Island 1976 與〈Wisdom〉用於《Countryman》屬實。Black Ark 的錄音地點只有商品頁與列表（Wikipedia 專輯條未寫），Black Ark 條也沒寫這張。musician 名單查不到。必查清單：維基(en)、Black Ark 條、AllMusic(403)、Sounds of the Universe(403)、Juno(403)、Horizons／Hi-Voltage／Small Axe 商品與介紹頁、Roots Archives、WebSearch 兩次，沒找到具名樂評。story/sound 薄寫，聲音只能寫『Perry 的 dub 式混音＋deejay 念唱』。"
+ },
+ {
+  "key": "jah wobble's invaders of the heart|rising above bedlam",
+  "artist": "Jah Wobble's Invaders of the Heart",
+  "album": "Rising Above Bedlam",
+  "year": 1991,
+  "facts": [
+   {
+    "text": "1991 年 9 月 30 日 Oval Records 在英國發行（美國由 East West 發行），錄於倫敦 Oval、Alaska、Greenhouse 三間錄音室；前一張是 1989 年《Without Judgement》。",
+    "src": "https://en.wikipedia.org/wiki/Rising_Above_Bedlam",
+    "block": "what"
+   },
+   {
+    "text": "Jah Wobble 原是 Public Image Ltd 的創團貝斯手，Invaders of the Heart 是他 1982 年起帶的樂團；樂團名取自 BBC 紀錄片《The Romany Trail》（追蹤羅姆人樂手從拉賈斯坦遷移到中東）。",
+    "src": "https://www.loudersound.com/features/the-outer-limits-how-prog-is-jah-wobble",
+    "block": "story"
+   },
+   {
+    "text": "Wobble 說這個時期的概念是用『drones 與各種零散的部件拼在一起』的世界音樂；他對 drone 的興趣來自短波收音機，進而接觸中東、伊朗與蘇非音樂；他的貝斯風格最早受 dub reggae 啟發。",
+    "src": "https://www.loudersound.com/features/the-outer-limits-how-prog-is-jah-wobble",
+    "block": "story"
+   },
+   {
+    "text": "陣容：Wobble 彈貝斯、唱歌，並加鍵盤、鼓機程式與 timbales；Justin Adams 彈電吉他與西班牙吉他、阿拉伯打擊樂與 saz；Mark Ferda 負責鍵盤、鼓機程式、取樣與效果。",
+    "src": "https://en.wikipedia.org/wiki/Rising_Above_Bedlam",
+    "block": "sound"
+   },
+   {
+    "text": "Hot Press 把它形容成帶 dub 律動、混進阿拉伯與西班牙旋律的『21 世紀世界音樂』，覺得像一種新的摩爾式音樂；Wobble 在標題曲裡用 rap 念出一段荒誕的都市意識流。",
+    "src": "https://www.hotpress.com/music/rising-above-bedlam-572501",
+    "block": "sound"
+   },
+   {
+    "text": "Sinéad O'Connor 唱開場〈Visions of You〉與另一首；Natacha Atlas 唱了四首並參與寫歌，Hot Press 稱她的唱腔戲劇性十足。",
+    "src": "https://www.hotpress.com/music/rising-above-bedlam-572501",
+    "block": "sound"
+   },
+   {
+    "text": "Hot Press 的評論把這張視為一張慶祝『沒有邊界的單一世界音樂市場』的唱片，說這就是倫敦這個地球村應有的聲音。",
+    "src": "https://www.hotpress.com/music/rising-above-bedlam-572501",
+    "block": "what"
+   },
+   {
+    "text": "AllMusic 給四顆星，Trouser Press 稱它是野心之作、與 Wobble 1980 年代較平的作品拉開距離。入圍 1992 年水星獎，〈Visions of You〉是他第一支英國前 40 單曲。",
+    "src": "https://en.wikipedia.org/wiki/Rising_Above_Bedlam",
+    "block": "after"
+   },
+   {
+    "text": "Louder 稱這張與 1994 年《Take Me to God》是 Wobble 藝術與商業的高峰，顯示他有跨界吸引力。",
+    "src": "https://www.loudersound.com/features/the-outer-limits-how-prog-is-jah-wobble",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『Wobble 1978 年加入 PiL』我沒在讀到的頁面核到年份（維基只說創團貝斯手），不確定就不要寫年份。『單曲排英國第 35 名』也沒核到（維基藝人條只說首支前 40）。水星獎入圍是 1992 年。Sources 對 Mercury 有 1991／1992 之爭，採多數的 1992 屆。『Natacha Atlas co-writes〈Bomba〉〈Erzulie〉』屬單曲。Wobble 條說專輯未上榜，專輯條說 ARIA 第 121。"
+ },
+ {
+  "key": "jaimie branch|fly or die",
+  "artist": "Jaimie Branch",
+  "album": "Fly or Die",
+  "year": 2017,
+  "facts": [
+   {
+    "text": "2017 年 5 月 5 日 International Anthem 發行，是 Jaimie Branch 第一張以領銜身分發行的專輯，此前她已在芝加哥合作與製作約十年；曾與噪音搖滾團 Musket、實驗爵士三重奏 Rupert 合作，發行時已搬到布魯克林 Red Hook。",
+    "src": "https://daily.bandcamp.com/2017/05/30/jaimie-branch-fly-or-die-review/",
+    "block": "what"
+   },
+   {
+    "text": "名義上是個人專輯，實際是四重奏：Branch 小號、Tomeka Reid 大提琴、Jason Ajemian 貝斯、Chad Taylor 鼓；Matt Schneider 吉他、Ben LaMar Gay 與 Josh Berman 短號客串。Dave Vettraino 與 David Allen 錄音混音，Branch 與 Vettraino 剪輯。",
+    "src": "https://intlanthem.com/releases-2/jaimie-branch-fly-or-die",
+    "block": "what"
+   },
+   {
+    "text": "一則零售商商品註記稱樂團是在 Branch 姊妹 Kate 位於 Red Hook 的公寓裡錄了一個下午（單一二手來源，需當傳述）。",
+    "src": "https://laden.siluh.com/products/jaimie-branch-fly-or-die-lp",
+    "block": "story"
+   },
+   {
+    "text": "Bandcamp Daily 的 Marcus J. Moore 稱它是首尾連貫的組曲，應從頭聽到尾；音樂以爵士為根，融入嘻哈、民謠與氛圍。〈leaves of glass〉與〈waltzer〉緩慢，有 Eno 式的氛圍感。",
+    "src": "https://daily.bandcamp.com/2017/05/30/jaimie-branch-fly-or-die-review/",
+    "block": "sound"
+   },
+   {
+    "text": "All About Jazz 的 Karl Ackermann：Branch 用小號與電子效果，嗡嗡的延伸技法遠超小號平常音域；音樂在自由爵士、近噪音段落與較精緻的場景間移動。〈Meanwhile〉以 Schneider 民謠式原聲吉他開場，〈Theme 002〉有拉丁主題。",
+    "src": "https://www.allaboutjazz.com/fly-or-die-jaimie-branch-international-anthem-recording-company-review-by-karl-ackermann.php",
+    "block": "sound"
+   },
+   {
+    "text": "〈The Storm〉由 Reid 旋轉的大提琴與 Taylor 雷鳴般的鼓構成；〈Theme Nothing〉被稱為全張核心，拉丁爵士旋律建在 Branch 零星的號角哀嚎與 Taylor 的節奏律動上。",
+    "src": "https://www.allaboutjazz.com/fly-or-die-jaimie-branch-international-anthem-recording-company-review-by-karl-ackermann.php",
+    "block": "sound"
+   },
+   {
+    "text": "廠牌介紹稱這是一段『35 分鐘的動態旅程』，一位評論人形容成『Art Ensemble of Chicago 在藝術龐克閣樓裡即興』；Branch 的古典訓練與爵士、龐克、噪音、獨立搖滾、嘻哈經歷都進了這張。",
+    "src": "https://intlanthem.com/releases-2/jaimie-branch-fly-or-die",
+    "block": "what"
+   },
+   {
+    "text": "NPR Music 選為 2017 年 50 大專輯之一；Reid 之後離團，Lester St. Louis 在 2019 年《Fly or Die II》接任大提琴。",
+    "src": "https://daily.bandcamp.com/features/jaimie-branch-interview",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "舊簡介錯誤：『十四歲搬到芝加哥近郊』『公寓地點在 Red Hook』把兩件事混了（Red Hook 是她當時住的布魯克林社區，公寓是姊妹 Kate 的，來源是單一零售商）；『Dave Vettraino 家庭錄音室』『約 35 分鐘』中，35 分鐘來自廠牌介紹，Vettraino 是錄音工程師，『家庭錄音室』沒核到。標題曲 52 秒是曲長雜項，不用。故事面（為何做、錄音經過）只有零售商一句，標 thin；已試：Bandcamp Daily、AAJ、廠牌頁、en 維基（藝人條）、一次母語（英語）搜尋，沒找到訪談原文。注意寫作不要寫『一個下午錄完』為定論。"
+ },
+ {
+  "key": "jaimie branch|fly or die fly or die fly or die ((world war))",
+  "artist": "Jaimie Branch",
+  "album": "Fly or Die Fly or Die Fly or Die ((world war))",
+  "year": 2023,
+  "facts": [
+   {
+    "text": "2023 年 8 月 25 日 International Anthem 發行，是 Fly or Die 的第三張也是最後一張；樂團此時陣容為 Branch、Lester St. Louis（大提琴、長笛、馬林巴）、Jason Ajemian（貝斯）、Chad Taylor（鼓、拇指琴、定音鼓）。",
+    "src": "https://en.wikipedia.org/wiki/Fly_or_Die_Fly_or_Die_Fly_or_Die_((world_war))",
+    "block": "what"
+   },
+   {
+    "text": "2022 年 4 月 25–29 日在內布拉斯加州 Omaha 的 Bemis Center 駐村期間錄下；7 月 18–23 日在芝加哥 International Anthem Studios 剪輯、疊錄、混音。",
+    "src": "https://shorefire.com/releases/entry/jaimie-branchs-finalfly-or-diealbum-out-august-25-on-international-anthem",
+    "block": "story"
+   },
+   {
+    "text": "Branch 2022 年 8 月 22 日過世時，專輯幾乎完成，只差混音微調、曲名與封面；她的家人（以姊妹 Kate Branch 為首）、團員與廠牌夥伴蒐集她的訊息、郵件與片段，照她會做的方式完成。Ajemian 則說這不算遺作計畫，「幾乎都做完了」。",
+    "src": "https://shorefire.com/releases/entry/jaimie-branchs-finalfly-or-diealbum-out-august-25-on-international-anthem",
+    "block": "story"
+   },
+   {
+    "text": "團員在內頁寫「jaimie never had small ideas」，稱這是樂團最大、最費力的一張：她想要更長的曲式、更多轉調、更多噪音、更多歌唱，當然還有律動與旋律，並希望它華麗、宏大、充滿生命。",
+    "src": "https://shorefire.com/releases/entry/jaimie-branchs-finalfly-or-diealbum-out-august-25-on-international-anthem",
+    "block": "story"
+   },
+   {
+    "text": "Branch 的人聲比前作更突出；主打〈take over the world〉從硬核般的強度轉到對人聲與拍號的迷幻處理，帶出她的龐克根源。",
+    "src": "https://shorefire.com/releases/entry/jaimie-branchs-finalfly-or-diealbum-out-august-25-on-international-anthem",
+    "block": "sound"
+   },
+   {
+    "text": "〈the mountain〉重新詮釋 Meat Puppets 的〈Comin' Down〉，是 Branch 與 Ajemian 的對唱，也是唯一非團內創作的曲目；部分曲目加入長號、長笛、低音單簧管、康加鼓與合唱。",
+    "src": "https://shorefire.com/releases/entry/jaimie-branchs-finalfly-or-diealbum-out-august-25-on-international-anthem",
+    "block": "sound"
+   },
+   {
+    "text": "開頭是合成器旋律、持續的弦樂與定音鼓，接著轉進帶放克味的風琴與大提琴；中間有拉丁、加勒比色彩、用馬林巴與打擊的曲子，漸漸滑入 dub 式迷幻；結尾是疏落哀傷的藍調。〈burning grey〉〈take over the world〉是高能量的抗議曲。",
+    "src": "https://daily.bandcamp.com/features/jaimie-branch-interview",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 的 Matt Collar 稱其有迷幻搖滾質感，混合原音室內樂即興與街頭派對的熱鬧；Metacritic 95/100，Pitchfork 評為 Best New Album，NYT 的 Giovanni Russonello 稱其與前兩張同樣『電光石火』。",
+    "src": "https://en.wikipedia.org/wiki/Fly_or_Die_Fly_or_Die_Fly_or_Die_((world_war))",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『混音只差微調、曲名與封面未定』屬實（Shorefire）；但『最後的收尾由家人、團員與廠牌夥伴接手』要注意 Ajemian 對『遺作計畫』的說法有分歧，寫作用『幾近完成』較穩。『7 月轉往芝加哥剪輯混音』屬實。曲目表／曲長不寫。「得年 39 歲、布魯克林家中」未再查，寫作可略。"
+ },
+ {
+  "key": "james|laid",
+  "artist": "James",
+  "album": "Laid",
+  "year": 1993,
+  "facts": [
+   {
+    "text": "1993 年發行，製作人 Brian Eno；是 1992 年《Seven》賣出百萬張、小號手 Andy Diagram 離團之後的六人編制。James 自 1986 年《Stutter》起就想找 Eno 製作。",
+    "src": "https://en.wikipedia.org/wiki/Laid_(James_album)",
+    "block": "what"
+   },
+   {
+    "text": "James 曾在美國替 Neil Young 的原聲演出暖場，那段經驗促成《Laid》精簡、褪去裝飾的做法。",
+    "src": "https://en.wikipedia.org/wiki/Laid_(James_album)",
+    "block": "story"
+   },
+   {
+    "text": "Eno 先聽樂團的排練錄音帶，挑出可以擴寫的想法，有些只有約 20 秒；1993 年 2、3 月先在威爾斯 Wrexham 的 The Windings、再到 Wiltshire 的 Real World Studios 錄，六週工期是刻意要逼出即興感。",
+    "src": "https://en.wikipedia.org/wiki/Laid_(James_album)",
+    "block": "story"
+   },
+   {
+    "text": "Eno 還另開一間錄音室做實驗，那批東西後來成了 1994 年的《Wah Wah》；錄音混音多由 Benedict Fenner 負責。",
+    "src": "https://en.wikipedia.org/wiki/Laid_(James_album)",
+    "block": "story"
+   },
+   {
+    "text": "風格是民謠與流行搖滾，編曲稀疏而如夢；Eno 在部分曲子加貝斯、鍵盤與和聲，Larry Gott 在〈Laid〉彈 slide 吉他（自《Stutter》後首度用此樂器），Saul Davies 彈小提琴與吉他，Mark Hunter 在〈Dream Thrum〉吹 melodica。",
+    "src": "https://en.wikipedia.org/wiki/Laid_(James_album)",
+    "block": "sound"
+   },
+   {
+    "text": "最後一首〈Skindiving〉是氛圍曲收尾。歌詞題材包括偏執的愛（〈Out to Get You〉）、人質與《等待果陀》（〈One of the Three〉）、文化如何塑造個人（〈Dream Thrum〉）、童年受虐（〈Lullaby〉）。",
+    "src": "https://en.wikipedia.org/wiki/Laid_(James_album)",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 的 Ned Raggett 稱這種更安靜的聲音是樂團的創作標竿，『可以說是藝術頂峰』；Melody Maker 的 Ian Gittins 稱之為『remarkable rebirth』；NME 的 Johnny Dee 卻不喜歡 Eno 的製作，認為抽掉了歌的個性。",
+    "src": "https://en.wikipedia.org/wiki/Laid_(James_album)",
+    "block": "what"
+   },
+   {
+    "text": "英國榜第 3、美國 Billboard 200 第 72，英美皆金唱片；單曲〈Sometimes (Lester Piggott)〉英國第 18、〈Laid〉英國第 25。",
+    "src": "https://en.wikipedia.org/wiki/Laid_(James_album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『Eno 妻子是歌迷、央他去聽排練帶』與『Eno 不喜歡〈One of the Three〉、團員趁他休假自錄』我在讀到的維基條中沒找到出處（舊稿聲稱團員回憶），不沿用，除非主線另補。舊稿『Hot 100 第 61 名』與維基條自相矛盾（67／61）。維基說『名單未列小號』，舊稿未提小號。一個重要提醒：不要拿榜位當主體。已試：en 維基專輯條（AllMusic/NME 評論頁未開），母語為英語。"
+ },
+ {
+  "key": "james blake|overgrown",
+  "artist": "James Blake",
+  "album": "Overgrown",
+  "year": 2013,
+  "facts": [
+   {
+    "text": "James Blake 的第二張專輯，2010–2012 年間錄成，2013 年 4 月 5 日由 Atlas、Republic、Polydor 發行；承接首張同名專輯的成功，以及後續偏 R&B 的 EP《Enough Thunder》《Love What Happened Here》。",
+    "src": "https://en.wikipedia.org/wiki/Overgrown",
+    "block": "what"
+   },
+   {
+    "text": "Blake 對 Hot Press 說，他的戀愛關係影響了這張的寫作，他『無法否認』；專輯情緒被描述為心碎驅動。",
+    "src": "https://en.wikipedia.org/wiki/Overgrown",
+    "block": "story"
+   },
+   {
+    "text": "2012 年他曾與 Kanye West、Justin Vernon 合作；〈Digital Lion〉由 Brian Eno 與 Blake、Rob McAndrews 共同寫成，Eno 參與；RZA 在第四首〈Take a Fall for Me〉擔任人聲。",
+    "src": "https://en.wikipedia.org/wiki/Overgrown",
+    "block": "story"
+   },
+   {
+    "text": "Blake 自己製作，並包辦錄音、混音與樂器演奏；風格列為 R&B、電子與靈魂。",
+    "src": "https://en.wikipedia.org/wiki/Overgrown",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 的 Fred Thomas 把它放在 dub 與 trip-hop 之間，有 dubstep 式的取樣切片，也有一位歌手兼寫手獨自彈鋼琴的段落。",
+    "src": "https://en.wikipedia.org/wiki/Overgrown",
+    "block": "sound"
+   },
+   {
+    "text": "Metacritic 82/100；Guardian 的 Paul MacInnes 寫 Blake 的作曲能力『明顯成長』。2013 年 10 月 30 日獲水星獎，擊敗 Laura Mvula、Disclosure 與 David Bowie；〈Retrograde〉獲 Ivor Novello 最佳當代歌曲。",
+    "src": "https://en.wikipedia.org/wiki/Overgrown",
+    "block": "after"
+   },
+   {
+    "text": "【主線補查】Drowned in Sound 評：比首作更私密、不以舞池為目標，是讓人沉思而非消費的唱片；首支單曲〈Retrograde〉從琶音慢慢長成一股情緒湧動的聲浪。",
+    "src": "https://www.drownedinsound.org/archive-album-review-james-blake-overgrown-4146256/",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】The Crimson 評：洞穴般的電子聲響與 glitch 製作，把 Blake 的孤獨感牢牢放在當下。",
+    "src": "https://www.thecrimson.com/article/2013/4/9/james-blake-overgrown-album-review/",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】The Quietus 評價保留，認為製作的重量幾乎淹沒了他的意圖。",
+    "src": "https://thequietus.com/quietus-reviews/james-blake-overgrown-review/",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "舊簡介以獎項、榜位為主，聲音幾乎沒有；『葛萊美最佳新人提名』屬實但『第二張之姿』是舊稿推論。『英國榜最高第 8、美國 Dance/Electronic 榜冠軍』未核到，不用。聲音描述只有 Fred Thomas 一句與製作自力完成，具體樂器（鋼琴、低頻、人聲處理）沒有出處；NME 頁未讀到內文，沒進 facts。已試：en 維基、搜尋一次；NME/Spin/Pitchfork 頁未再開。這張建議主線補查（extended 搜尋或 Pitchfork／Guardian 評論頁）再寫。"
+ },
+ {
+  "key": "james booker|classified",
+  "artist": "James Booker",
+  "album": "Classified",
+  "year": 1982,
+  "facts": [
+   {
+    "text": "1982 年 Rounder 發行，製作人 Scott Billington；Booker 生前最後一張錄音室專輯（1983 年 11 月過世，43 歲），也是他六年來第一次進錄音室，目的是重啟事業並協助他復健。",
+    "src": "https://popmatters.com/james-booker-classified-interview-2646433979.html",
+    "block": "what"
+   },
+   {
+    "text": "Billington 與經理 John Parsons 先組了一支每週在 Maple Leaf 演出的班底：Alvin \"Red\" Tyler 次中音薩克斯風、Johnny Vidacovich 鼓、James Singleton 貝斯，做大量前製，好讓現場自然成形。",
+    "src": "https://popmatters.com/james-booker-classified-interview-2646433979.html",
+    "block": "story"
+   },
+   {
+    "text": "1982 年 10 月在紐奧良 Ultrasonic Studios 錄製；前兩天 Booker 退縮、不願演奏準備好的曲子、開頭不告訴樂團調性，最後一個早上才開始彈，錄完獨奏鋼琴，下午樂團到場很快錄完其餘，據 Billington 全部約四小時。",
+    "src": "https://popmatters.com/james-booker-classified-interview-2646433979.html",
+    "block": "story"
+   },
+   {
+    "text": "Billington 形容 Booker 的技巧驚人：左手承襲 stride 傳統，右手像在彈兩三隻手；他可以拉長或壓縮時間、重塑歌曲，同一首每次用不同律動與和弦彈；錄音反映從古典影響到幽默與角色人聲的範圍。",
+    "src": "https://popmatters.com/james-booker-classified-interview-2646433979.html",
+    "block": "sound"
+   },
+   {
+    "text": "Jazz Journal 的 Derek Ansell：Booker 邊彈邊唱，音色『粗糙卻脈動』，是藍調、福音、R&B 與波吉的混合，帶些爵士；專輯開場是獨奏鋼琴，其他曲目以小編制伴奏；他在 Professor Longhair 式的波吉鋼琴上最自在。",
+    "src": "https://jazzjournal.co.uk/2020/11/24/james-booker-classified/",
+    "block": "sound"
+   },
+   {
+    "text": "曲目混合翻唱與自作：Fats Domino〈One for the Highway〉、Roger Miller〈King of the Road〉、Lloyd Price〈Lawdy Miss Clawdy〉、〈Hound Dog〉、〈Angel Eyes〉長段獨奏鋼琴，以及自寫的〈Classified〉〈Three Keys〉。Ansell 認為〈Angel Eyes〉是最佳純爵士曲。",
+    "src": "https://jazzjournal.co.uk/2020/11/24/james-booker-classified/",
+    "block": "sound"
+   },
+   {
+    "text": "Professor Longhair 組曲在 Booker 為了去兌現支票而中途離開時戛然而止（維基專輯條記載）。",
+    "src": "https://en.wikipedia.org/wiki/Classified_(James_Booker_album)",
+    "block": "story"
+   },
+   {
+    "text": "AllMusic 給五顆星，稱『80 年代初最偉大的藍調專輯之一』；Christgau B+，認為左手用得太多、動態不夠細；2013 年 Rounder 推出重混擴充版，加十首（多為未發表）。",
+    "src": "https://en.wikipedia.org/wiki/Classified_(James_Booker_album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『錄音期間屢因他反覆狀況與入獄而中斷』來自維基；PopMatters 的 Billington 說法是三天排程中前兩天他不合作、全部約四小時。兩者並存，寫作二選一。『獨奏與四重奏兩種編制』屬實。『James Singleton、Alvin Tyler、Johnny Vidacovich』名字拼法依維基。曲目不要列太多。日期：Jazz Journal 寫 10 月 18–20 日。"
  }
 ]
