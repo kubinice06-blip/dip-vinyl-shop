@@ -2566,3 +2566,32 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-104.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
 - 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。
+
+## rw-113（30 張，經典度≥4：Herbert Henck 2、Herbie Nichols、Hexvessel、Hieroglyphics、High Contrast、Higher Brothers、Highwoods String Band、Hindi Zahra、Hiromi、Hong Kong Express、Hoody、Hootie & the Blowfish、Horace Andy、Horace Tapscott、Horacio Salgán、Hotdog、Howie B、Howlin' Wolf 2、Hozier、Hudson Mohawke、Hugh Masekela 2、Hugo Alfvén、Hujan、Hum 2、Humble Pie、Humpback Oak）— r57（claude/desc-rewrite-r57）
+
+- 研究：3 支 Sonnet，WebSearch 12＋13＋9＝34 次；none 0。AllMusic、Sputnik、Gramophone、RYM、Prog Archives 403。
+- **主線補查**（WebSearch 7 次，facts 標【主線補查】）：High Contrast《True Colours》（RA 2002 評、Bandcamp 官方影響範圍、Discogs〈Agua De Beber〉取樣、Electronic Music Critic）、Hindi Zahra《Handmade》（Khaleej Times、Songlines、BBC 的吉普賽爵士吉他）、Masekela《The Promise of a Future》（Vox Pop 評：器樂為主、非洲／加勒比海／靈魂／藍調）、Salgán《Salgán Tango》（Discogs：1967 Philips、1965 錄音、探戈為主另有華爾滋與米隆加）、Horace Andy《Pure Ranking》（Roots Archives：Shakespeare／Santa Davis、Tubby 錄音室混音；2022《The King Tubby Tapes》）→ 對應塊升 ok。**薄寫上線**：Hong Kong Express《2047》聲音（查不到本張樂評）、Hujan 聲音、Hoody 故事與聲音、Hotdog 聲音（只有 Manila Sound 一般特徵）、Salgán 聲音（用樂團整體風格）、High Contrast 故事。
+- 事實裁定：Barraqué 不寫「慢樂章比快樂章長」（維基作兩部分相當）；Nichols 的比較四人含 Wilson；Hieroglyphics 不寫「四人」；Higher Brothers 不列團員；Hiromi 的 Jackson 彈六弦 contrabass guitar；Hindi Zahra 不寫「混音、封面都她一人」；Hong Kong Express 不寫王家衛（無出處）；Horace Andy 不寫 Bullwackie（那是 1982《Dance Hall Style》）；Salgán 不寫「黑人家庭」；Hotdog 不寫 Tanny Cruz 與英文歌軌數；Tapscott 廠牌創辦人名字舊稿 Bruce 實為 Tom，避開不寫；Alfvén 卡池未釘錄音，只寫作品（1894 婚禮舞曲、Skagen、2/4→3/4 結構）；Hujan 不寫〈Pagi Yang Gelap〉（EP 單曲）；Hudson Mohawke 封面非 LuckyMe 設計；Humpback Oak 不寫小提琴手 Atwell Jansen；Humble Pie 不寫 Frampton 離團原因；Highwoods 不寫 Rounder（研究稿無直接出處）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 23 張，改動檔 `review-rw-113.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 23 張（Nichols、Hexvessel、Hieroglyphics、High Contrast、Highwoods、Hootie、Horace Andy、Salgán、Hotdog、Howie B、Wolf 2、Hozier、HudMo、Masekela 2、Alfvén、Hujan、Hum 2、Humble Pie、Humpback Oak） | 第二句「這是……」改成「《盤名》是……」 | QA 無《》 |
+| Howie B《Music for Babies》 | 鉤子「一張寫當上父親的唱片，開頭兩首連拍子都沒有。」→「Howie B 把當上父親的心情，做成一張適合睡袋而非舞池的唱片。」；刪重複的「比較適合睡前而非舞池」與「只錄了十八天」 | 鉤子取曲序屬雜項邊緣，改取 Irish Times「睡袋音樂」的聲音定位 |
+| Highwoods | 刪「由 Rounder 發行」；末句壓成「從保存轉向歡快」 | 研究稿 notes：Rounder 無直接出處；壓字數 |
+| Horace Andy | 刪「替 Clocktower 廠牌錄的」 | 以專輯為主 |
+| Hotdog | 刪「帶著美式流行的手感」；「也常被視為」→「被視為」 | 無出處；壓字數 |
+| Real Folk Blues | 刪「不是新錄的專輯」「回應英倫入侵後湧現的藍調聽眾」 | 後者研究稿未列；壓字數 |
+| London Sessions | 刪「Wolf 起初覺得這是糟糕的主意，教琴之後氣氛才鬆開」「長年吉他手」 | 壓字數 |
+| Hozier、HudMo、Hujan、Masekela 2、Humpback Oak | 刪「撥奏貝斯」「IDM 的脆響」「副歌好記、前奏抓耳」「他離開先前的流行爵士翻唱路線」「旋律就取自那段南非曲調」「製作簡單，沒有太多錄音室花招」等 | 壓字數（加《》後超 240） |
+| Alfvén | 刪「Alfvén 屬晚期浪漫派，配器靈巧、色彩豐富」 | 研究稿未列出處；壓字數 |
+| Hum《You'd Prefer an Astronaut》 | 刪「在芝加哥錄成」與「靠〈Stars〉賣出超過二十五萬張」 | 銷量不佔篇幅；壓字數 |
+| Humble Pie | 刪「Peter Frampton 離團後由 Marriott 主導」 | 壓字數；鉤子已點出 Marriott 主導製作 |
+
+其餘逐句對過研究稿：Henck 的靜默隨曲程增加（Grillo、Clements）、剪開指尖的手套（〈X〉）、Nichols 入門最好起點（All About Jazz）、Hexvessel 的 Sabbath riff 與 didgeridoo、Hieroglyphics 八位製作人與 Fact 獨立嘻哈百大、High Contrast「鼓打貝斯史上最偉大專輯之一」（Mixmag 2022）、黑車「差一位」、Highwoods 從保存轉向歡快（Bluegrass Today）、Hindi Zahra 手作與 Victoires、Hiromi「生きる」與三天錄音、HKE 文案與 2047 期限、Hoody AOMG 首位女藝人、Hootie 28 天 20 萬美元、Andy 預示 dancehall（維基）、Tapscott 觀護所與 16 人、Salgán 電台嫌不協和、Hotdog 翻唱 disco 時代、Wolf 牛奶瓶滑音、學不會約德爾、Hozier 閣樓錄音室、HudMo 免費外掛與姆比拉、Masekela 流亡倫敦、Alfvén 1894 婚禮、Hujan MySpace、Hum 九〇年代失落經典（AllMusic）與 Chino Moreno、Marriott 體力透支、Humpback Oak sadcore 與 Bandwagon「影響最深」。Hum Pitchfork 第 81 名寫作層未寫進正文。QA：Hong Kong Express「盤號」為誤判（Dream Catalogue 含 catalog），其餘 0；30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-113.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 1 分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 21 處。
