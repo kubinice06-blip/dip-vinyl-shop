@@ -181,8 +181,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-134 | 經典度≥4（Mark Dresser … Mavis Staples） | 30 | | |
 | rw-135 | 經典度≥4（Max Romeo … Meshell Ndegeocello） | 30 | | |
 | rw-136 | 經典度≥4（Meshell Ndegeocello … Mieczysław Kosz） | 30 | | |
-| rw-137 | 經典度≥4（Mieczysław Weinberg … Mississippi John Hurt） | 30 | | |
-| rw-138 | 經典度≥4（Mistress Mary … Moodymann） | 30 | | |
+| rw-137 | 經典度≥4（Mieczysław Weinberg … Mississippi John Hurt） | 30 | r69 | ✅ 上線 30（前台 30；無留置；主線補查 Bags' Opus、Impromptus、Maisky、Don Carlo；MindSpring Memories 無故事段，Mighty Ryeders 故事、Bosé／Dresch／Wildheart／Maisky／Mina 聲音薄寫；Weinberg 釘不到錄音以作品寫；CURATED 0） |
+| rw-138 | 經典度≥4（Mistress Mary … Moodymann） | 30 | r69 | ✅ 上線 30（前台 30；無留置；主線補查 Mahogany Brown、My Diary、Saudade；MJB65 薄寫，Circus Maximus 聲音、Cinemascope／Gravity／You Are There 故事薄寫；Lenderman severe 重寫；CURATED 0） |
 | rw-139 | 經典度≥4（Mor Thiam … Muse） | 30 | | |
 | rw-140 | 經典度≥4（Music Emporium … Nat King Cole） | 30 | | |
 | rw-141 | 經典度≥4（Natacha Atlas … Ngũ Cung） | 30 | | |

@@ -1,3 +1,74 @@
-[{"key":"mono|hymn to the immortal wind","old":"一則附在 CD 裡的短篇故事，主角是一陣不朽的風。","new":"CD 裡附了一則短篇故事，主題是一陣看不見的不朽之風。","why":"研究稿只確認故事主題是 immortal wind，「主角」無出處"},
-{"key":"monolake|gravity","old":"，比同年的《Cinemascope》更早問世","new":"","why":"發行先後研究稿無出處"},
-{"key":"montserrat caballé|donizetti: lucrezia borgia","old":"是RCA","new":"是 RCA","why":"中英空格"}]
+[
+ {
+  "key": "mono|hymn to the immortal wind",
+  "old": "一則附在 CD 裡的短篇故事，主角是一陣不朽的風。",
+  "new": "CD 裡附了一則短篇故事，主題是一陣看不見的不朽之風。",
+  "why": "研究稿只確認故事主題是 immortal wind，「主角」無出處"
+ },
+ {
+  "key": "monolake|gravity",
+  "old": "，比同年的《Cinemascope》更早問世",
+  "new": "",
+  "why": "發行先後研究稿無出處"
+ },
+ {
+  "key": "montserrat caballé|donizetti: lucrezia borgia",
+  "old": "是RCA",
+  "new": "是 RCA",
+  "why": "中英空格"
+ },
+ {
+  "key": "montserrat caballé|donizetti: lucrezia borgia",
+  "old": "換來 25 分鐘的起立鼓掌。",
+  "new": "換來全場起立、久久不停的掌聲。",
+  "why": "QA 鉤子「分鐘」誤判（掌聲長度），改寫避開"
+ },
+ {
+  "key": "modeselektor|happy birthday!",
+  "old": "happy metal、hard rap、country-ambient、Russian crunk，是他們替自己貼的標籤。",
+  "new": "他們替自己貼的標籤是 happy metal、hard rap、country-ambient 與 Russian crunk。",
+  "why": "小寫英文開頭不成句，改語序"
+ },
+ {
+  "key": "modeselektor|happy birthday!",
+  "old": "是Modeselektor",
+  "new": "是 Modeselektor",
+  "why": "中英空格"
+ },
+ {
+  "key": "modeselektor|happy birthday!",
+  "old": "疊在hip-hop",
+  "new": "疊在 hip-hop",
+  "why": "中英空格"
+ },
+ {
+  "key": "modern talking|the 1st album",
+  "old": "pad與",
+  "new": "pad 與",
+  "why": "中英空格"
+ },
+ {
+  "key": "modeselektor|happy birthday!",
+  "old": "，回頭做好玩、跨類型舞曲的一張",
+  "new": "，回頭做好玩的跨類型舞曲",
+  "why": "壓回 240"
+ },
+ {
+  "key": "montserrat caballé|donizetti: lucrezia borgia",
+  "old": "在紐約換來",
+  "new": "在紐約贏得",
+  "why": "語順"
+ },
+ {
+  "key": "montserrat caballé|donizetti: lucrezia borgia",
+  "old": "全場起立、久久不停的掌聲",
+  "new": "全場久久不停的起立掌聲",
+  "why": "壓回 240"
+ },
+ {
+  "key": "montserrat caballé|donizetti: lucrezia borgia",
+  "old": "由 Jonel Perlea 指揮，",
+  "new": "Jonel Perlea 指揮，",
+  "why": "壓回 240"
+ }
+]
