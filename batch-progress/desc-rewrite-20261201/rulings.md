@@ -1742,3 +1742,26 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+
+## rw-091（30 張，經典度≥4：Cities Last Broadcast、Clairo、Clara Nunes 2、Clara Schumann、Debussy 2、Claude François、Abbado 3、Clifford Brown 3、Clifford Jordan、clipping.、Close Lobsters、Cluster、Clutchy Hopkins、Cocteau Twins、Coil 2、Coldcut、Coleman Hawkins、Collective Soul、Commodores 2、Compton's Most Wanted、Supervía、Conflict）— r46
+
+- 研究：3 支 Sonnet，WebSearch 9＋11＋9＝29 次；none 0。AllMusic、Pitchfork、Slant、Sputnik、Gramophone、Discogs API 擋。
+- **主線補查**（WebSearch 3 次＋抓頁代理）：Clara Nunes《Alvorecer》（pt 維基、Cravo Albin：Adelzon Alves 重塑形象、編曲群、吉他與 cavaquinho）、《Canto das Três Raças》（同名曲錄音班底、samba-enredo 寫法）、Commodores 同名（uDiscover：EWF 式律動、六人署名）、《Natural High》（Carmichael 管弦編曲、Cal Harris 合成器）、Collective Soul（三吉他分工、鼓 sample 循環）→ sound ok；Claude François 專輯條目英法皆 404，無新增。**Comme d'habitude、Alvorecer、Memorial Album 聲音薄寫**；Coleman Hawkins、Natural High、Close Lobsters、Coldcut 故事薄寫。
+- 事實裁定：Clara Schumann、Franck／Debussy 奏鳴曲、Debussy《海》三張為作品卡，釘不到錄音，只寫作品；Abbado Mahler 6 不寫舊稿「上回錄此曲隔二十多年」（另有柏林愛樂錄音）；Barbiere「第一份採用 Zedda 校訂本」只有轉述，寫「採用校訂本的早期錄音」、Berganza 是次女高音；Clara Nunes 不寫銷量（50 萬／30 萬衝突）、不寫「巴西第一位破十萬女歌手」；Canto 樂手名單只屬同名曲；Clairo「盤名呼應關節炎」查無出處不寫；Clutchy Hopkins 幕後身分未證實、廠牌來源互相矛盾不寫；Clifford Brown 三張分開：Quartet＝1953 巴黎 Vogue、Jazz Immortal＝1954 Pacific Jazz 西岸七重奏、Memorial＝Blue Note 1953 兩場身後彙編；Supervía 生平壓到一句，素材取自 Marston 復刻評論。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張 12 處，改動檔 `review-rw-091.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Clara Schumann、Abbado Mahler 6 | 「這份唱片／這是」→《盤名》；刪首演獨奏、終樂章賦格、「第三份錄音」「鬆緊彈性大膽」壓回 240 | QA 無《》、字數 |
+| Franck／Debussy 奏鳴曲 | 第二句改為《Franck: Sonata in A major / Debussy: Sonata no. 3》收……，刪 1917、調性、鋼琴吃重 | 補《》並壓字數 |
+| Clifford Brown Quartet | Renaud 後補空格 | fix-spacing |
+| Close Lobsters | 「美國的 Rolling Stone 則稱它」→「在美國則被評為」 | 出處不寫進簡介 |
+| Coldcut | Mark E. Smith 一句指明〈(I'm) in Deep〉，「近乎即興地」→「即興般」 | 免讀成全碟；字數 |
+
+其餘逐張四問無改：降靈會、父親人脈質疑、女歌手不賣唱片、三種族血統、樂團退場的樂章、黑暗中奏完、很少去海邊、〈My Way〉原意、胃癌手術後、Rosina 原為女低音、完整芭蕾、Hampton 錄音禁令、西岸七重奏、身後追思、玻璃珠遊戲、星際奴隸起義、美國大學電台、沒有合成器、身分之謎、Fraser 的語言、幻覺、糞變黃金、兼職 DJ、搖擺與咆勃、鼓聲取樣、Easy 與 Brick House、Hot 100 冠軍、開車掃射配樂（樂團自述概念，保留）、原調唱回、新聞剪接。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-091.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
