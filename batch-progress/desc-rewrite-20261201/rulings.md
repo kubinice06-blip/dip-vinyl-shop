@@ -3025,3 +3025,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-141.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（未同步），稍後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
+
+## rw-142（30 張，經典度≥4：Ngọt、Nick Cave 2、Nick Ingman、Nick Lowe、Nicki Minaj、Nico 2、Hodges & Hind《Ferneyhough》、Night Lovell、Nightmares on Wax、Nightwish、Nikhil Banerjee、Nina Simone 2、Nine Inch Nails 2、Nardini／Roger《Jungle Obsession》、Nisvanis 3、Nitty Gritty Dirt Band、No Doubt、No-Man、Noah Howard、Nocturnal Emissions、Noel Ellis、Noname、Noori、Norman Connors）— r71
+
+- 研究：3 支 Sonnet，WebSearch 13＋12＋9＝34 次；none：Night Lovell story、Banerjee story、Nisvanis《Гар хангалга》story／sound、《Нисдэг таваг》三塊全 none。Complex、Sputnik、AllMusic、Metal Archives、Discogs 網頁 403。
+- **主線補查**（extended WebSearch 5 次＋WebFetch，facts 標【主線補查】）：Night Lovell（Yahoo 製作人陣容 Dylan Brady、Blank Body、glocque；Come Up Show／Sputnik 摘要）→ story thin；Nocturnal Emissions（Bandcamp 介紹、Ayers 自評、樂團檔案頁摘要）→ sound ok；Noori（官網 2003 credits 與主題、Turyal 回顧文 Blur／Blink-182、烏爾都語）→ story、sound ok；Nisvanis《Нисдэг таваг》（mn 維基、zindaa 15 週年文：第三張、Pentatonic 2006 最佳專輯首度頒給搖滾樂團、〈Улаан хэрүүлч〉2005 最佳另類歌曲）→ what ok；《Хүчилтөрөгч》（zindaa：Hi-Fi 金唱片、蒙古第一張另類專輯）；Banerjee（MusicRepublic、Discogs：tabla 是 Swapan Chaudhuri）。**薄寫上線**：Night Lovell 故事、Banerjee 故事、Nisvanis 2006／2016 聲音（只用樂團整體 grunge 語氣）、Nick Ingman 故事聲音（商家文案）、Pink Friday、Let Love In 故事、Noname、Nitty Gritty 聲音、Noah Howard、Connors 故事。
+- 事實裁定：Ngọt 不碰 2024 停演爭議；《Murder Ballads》不寫銷量（舊稿「2000 年前逾百萬」錯）；Nick Lowe 不寫預算與一手包辦；Hodges & Hind 廠牌 NEOS；Night Lovell 不寫 SCPP 由來；Banerjee 的 tabla 是 Swapan Chaudhuri；Nisvanis 不寫 Galsansükh 改名、首支 MV、18 首、DVD、贊助、盤名直譯、成軍 20 年；Noori 不寫 1996 組團、13 首；Nocturnal Emissions 不寫盤名由來（單一說法）；Connors 不寫兩位貝斯手同場。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張 7 處，改動檔 `review-rw-142.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| NIN《The Fragile》 | 刪「後來常被視為他的代表作。」 | 研究稿無出處，寫作層自補 |
+| Noori | 「Ali Noor 包辦作曲、編曲與製作，也唱主唱、彈吉他與鍵盤」→「Ali Noor 擔任製作並寫下多數歌曲，主唱、吉他與鍵盤也都由他包辦」 | 官網 credits：Ali Hamza、Aqeel Rubi、Zehra Nigah、Channi 也寫了歌 |
+| No-Man | 「frippertronics與」補空格；「常被比作 Japan 與 Talk Talk」→「被樂評形容像 Japan 與 Talk Talk 的交叉」 | fix-spacing；研究稿只有一篇 1994 樂評 |
+| Night Lovell | 「常被視為全面升級的一張」→「被認為比前作全面進步」 | 只有 Yahoo 一篇 |
+| NIN《Pretty Hate Machine》 | 鉤子「錄音室打烊之後，Trent Reznor 才開始錄自己的歌」→「錄音室夜班的空檔，Trent Reznor 錄下自己的歌」 | 研究稿是夜班雜工趁空檔錄 demo；壓回 239 字 |
+
+其餘逐張四問無改，研究稿逐條對過：Ngọt 小學同學、60 天募款、披頭四＋Nirvana；Let Love In 的 PopMatters 鋼琴與軍樂鼓、Arctic Monkeys 翻唱；Murder Ballads 雷鬼〈Stagger Lee〉、Kylie 與 PJ Harvey；Ingman 為 Radiohead、Oasis 編曲；Lowe lo-fi 厚鼓；Pink Friday 各種人格、女性饒舌重回主流；Desertshore 喪母、Ari 演唱；The End 打給 Morrison 的電話、西德國歌、邦哥鼓；Hodges 親唱〈Opus Contra Naturam〉；Nightmares 微醺而非茫掉；Once 芬蘭最貴錄音、西塔琴；Banerjee Megh 深夜與 Re 從 Ma 滑下、全閉合 jawari；Pastel Blues 的 Hansberry 與 Malcolm X；Four Women 遭電台抵制；PHM「第一張工業樂歌手創作人專輯」、木塊取樣、人聲只錄兩遍；Fragile 北非小調；Jungle Obsession 以《叢林奇譚》為想像；Nisvanis 三張各自事實；Mr. Bojangles 車後箱、1963 Uncle Charlie；Tragic Kingdom ska 復興；No-Man 父母家錄音室；Judson Hall《Penguin Guide》標誌性錄音；Fruiting Body 職場對話與狗吠；Noel Ellis 馬爾頓地下室 1979 錄、1983 發行；Telefone 第一通電話、Airbnb、Pitchfork 第 27；Noori 青少年經典金曲；Connors Cobblestone 首作。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-142.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 印 Success，但數分鐘後回讀仍 0/30（KV 仍是舊稿）；同一檔再 bulk put 一次（Success）後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r71）WebSearch 合計 80 次（研究層 rw-141 35、rw-142 34，主線 11）。
