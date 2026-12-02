@@ -159,8 +159,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-112 | 經典度≥4（Haustor … Herbert Grönemeyer） | 30 | r56 | ✅ 上線 30（前台 30；無留置；主線補查 Electric Hush、Charade、Mensch；Hello Meteor 三塊、Haustor 同名、Hemant Kumar 聲音、Dreamboat Annie 故事薄寫；Central Heating 主打與 Walcha 失明年齡更正；CURATED 0） |
 | rw-113 | 經典度≥4（Herbert Henck … Humpback Oak） | 30 | r57 | ✅ 上線 30（前台 30；無留置；主線補查 True Colours、Handmade、Promise of a Future、Salgán Tango、Pure Ranking；HKE《2047》、Hujan、Hotdog、Salgán 聲音薄寫，Hoody、High Contrast 故事薄寫；Alfvén 卡池未釘錄音只寫作品；CURATED 0） |
 | rw-114 | 經典度≥4（Hunters & Collectors … Immanuel Wilkins） | 30 | r57 | ✅ 上線 30（前台 30；無留置；主線補查 Hurd 2、Ida Cox、Markevitch、Ijahman；Hurd 2、Hux Flux、Ida Cox、Ijahman 聲音薄寫，Ferrer 2 故事薄寫；Friedman 卡年 1936 無出處（實為 1923–31 錄音，未改 seed）；CURATED 0） |
-| rw-115 | 經典度≥4（Immortal Technique … Isis） | 30 | | |
-| rw-116 | 經典度≥4（Israel Vibration … James Booker） | 30 | | |
+| rw-115 | 經典度≥4（Immortal Technique … Isis） | 30 | r58 | ✅ 上線 30（前台 30；無留置；主線補查 Iris DeMent、Inner City、Incubus、Indochine《3》、100° and Rising、Iron Maiden 2、Cage 2；Imrat Khan、Indra Lesmana、Ingrid Michaelson、Indus Creed、Ini Kamoze 薄寫；Irma Thomas 寫作層自補「颶風後停擺」已刪；Indochine《3》舊稿銷量更正；CURATED 0） |
+| rw-116 | 經典度≥4（Israel Vibration … James Booker） | 30 | r58 | ✅ 上線 30（前台 30；無留置；主線補查 Overgrown、Jah Lion、Keep On Dancing、Have You Heard?、Izrael；IU、Papasov、Opini、Vibras、Energía、J.J. Johnson、Dutronc、Jade Warrior 薄寫；In Between Dreams 舊稿「Billboard 冠軍」錯；審稿 0 改；CURATED 0） |
 | rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Junco Partner、Places、Rides Again、Gentlemen Take Polaroids、Metropolis；Booker 2、There It Is、Ehnes 故事、Snowtown／Caussimon 聲音薄寫；審稿 17 處（補《》壓字數）；CURATED 0） |
 | rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Rabbit Fur Coat、Ice Man Cometh、Landscapes、Farewell Angelina、For Django；Jim Spencer 薄寫 163、Carter／jinsang／Rogers 薄寫；審稿 8 處；CURATED 0） |
 | rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | r60 | ✅ 上線 30（前台 30；無留置；主線補查 Talbot、Digweed、Solomon、Fairy Queen、Jogja；Jogja 聲音薄寫（團體層級）、Hartford、McLaughlin 故事薄；CURATED 0） |

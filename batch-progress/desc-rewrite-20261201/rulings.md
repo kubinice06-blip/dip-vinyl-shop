@@ -2954,3 +2954,41 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-128.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，但數分鐘後回讀仍 0/30，照 rw-080／rw-100 前例**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 14 處。
 - 本工作階段（r64）WebSearch 合計 85 次（研究層 rw-127 41、rw-128 36，主線 8）。
+## rw-115（30 張，經典度≥4：Immortal Technique、Imrat Khan、Incognito 2、Incubus、India.Arie 2、Indian Ocean、Indian Summer、Indochine 2、Indra Lesmana、Indus Creed、Ingrid Michaelson、Ini Kamoze、Injury Reserve、Inner City、Intrusion、Iris DeMent、Irma Thomas、Iron & Wine、Iron Maiden 4、Irreversible Entanglements、Arditti《Freeman Etudes》2、Irène Schweizer、Isis）— r58（claude/desc-rewrite-r58）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋14＝34 次；none 0。Pitchfork、AllMusic、Slant、ProgArchives、Sputnik、NRJ、DJ Mag 403，Discogs API／網頁不通，Mode 舊網址 404。
+- **主線補查**（extended WebSearch 10 次，facts 標【主線補查】）：Iris DeMent（Folk Alley、No Depression：獻給父親、〈No Time to Cry〉、Cowboy Arms、精簡的鄉村福音質地）→ story ok；Inner City（〈Good Life〉公寓做伴奏、租 24 小時錄音室）→ story ok；Indra Lesmana（Mad Hatter Studios、Zebra）；Incubus（Sputnik phaser／delay、Punknews 製作與刷碟）→ sound ok；Indochine《3》（法文維基 Ferber／Red Bus、Philippe Eidel；合成器＋鼓機）→ sound ok；Incognito《100°》（AllMusic：Maysa 缺席、Pamela Anderson 主唱；Abbey Road／Trident II）→ story ok；Iron Maiden 同名（ProgArchives、維基：團員自製 13 天）、Piece of Mind（Compass Point、McBrain）→ sound ok；Cage 兩張（Mode 介紹）。**薄寫上線**：Imrat Khan、Tribes Vibes and Scribes、Indus Creed、Ini Kamoze 故事，Indra Lesmana、Ingrid Michaelson 故事與聲音，L'Aventurier 聲音只寫曲風標籤，Iron & Wine、Schweizer 故事，Cage 兩張聲音。
+- 事實裁定：Imrat Khan 不寫「前後只有三個版本」、不寫哪面是 surbahar；Indra Lesmana 錄於洛杉磯（派工特注「澳洲」錯）；Incognito《100°》主唱 Pamela Anderson（舊稿 Maysa Leak 錯）；India.Arie《Voyage》不寫〈Little Things〉指彈與人聲打擊、《Acoustic Soul》不寫「也許不是那塊料」；Indian Summer 不寫 Wyper 籌 Vertigo 放棄他們、不寫同日各壓一萬張；Indochine《3》舊稿 50 萬張改逾 75 萬張（研究稿 SNEP 條）；Ingrid 不寫 Hot 100 名次與 160 萬銷量；Ini Kamoze 不寫同台 Yellowman、廠牌不斷言；Irma Thomas 不寫 Capricorn、Muscle Shoals、Hornsby／Carr；Iris DeMent 葛萊美是入圍；Powerslave 不寫離團、331 天 189 場、雙白金、榜位（來源互相矛盾）；Isis 內頁引 Rheingold 與 Steffen（舊稿寫成 Bentham／Foucault 原文錯），不寫與 Tool 巡演；Cage 兩張不寫 Arditti 學歷與 LSO、不寫發行日；Schweizer 不寫「鋼琴走音重錄」（單一來源）；Irreversible Entanglements 不寫錄音地、日期、曲數。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 張 5 處，改動檔 `review-rw-115.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Incognito《100° and Rising》 | 補「是 acid」空格；刪「第五張」 | fix-spacing 後 241 字，壓回 240 內 |
+| Iron Maiden 同名 | 「這張 1980 年的同名專輯」→「1980 年的同名專輯《Iron Maiden》」 | QA 無《》 |
+| Irreversible Entanglements 同名 | 補《Irreversible Entanglements》 | QA 無《》 |
+| Irma Thomas《In Between Tears》 | 鉤子「出軌」→「偷情」；「這位紐奧良靈魂女王颶風後停擺數年」→「此前多在小廠牌出片的紐奧良靈魂女王」 | QA 鉤子雜項誤判；「颶風後停擺」研究稿無出處（卡崔娜是 2005 年），寫作層自補 |
+
+其餘逐張四問無改，研究稿逐條對過：Mumia 開場口白、Marva 不碰 Pa、Maysa 缺席換 Pamela Anderson、爵士放克走進 acid jazz、甩掉睪固酮過量、藝術學院拿起吉他、葛萊美落空七個月、喀拉拉的阿拉美語禱文、替 Sabbath 暖場拿到合約、〈3e sexe〉題材轉向、檔期多錄五首 demo、二十歲錄音名單、場地不准演原創、《實習醫生》音樂製作人、Sly & Robbie 延長 dub 混音、布拉格錄音、公寓做的〈Good Life〉、獻給父親與兒子出生、獻給父親的第二張、Swamp Dogg 翻轉視角、布希連任的困惑、團員自製 13 天、Birch 坐上製作台、不寫當代題材、法老的死亡、反警察暴力集會、Cage 刻意寫難、聽了 Arditti 才回頭寫完、歐洲女性鋼琴家最早的獨奏、Bentham 圓形監獄。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-115.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success。首次回讀 0/30（剛寫入未同步），60 秒後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
+
+## rw-116（30 張，經典度≥4：Israel Vibration、Kertész《新世界》、Ithaca、IU、Ivo Papasov、Iwan Fals 2、Izrael、J Balvin 2、J Dilla 3、J. Cole、J.J. Johnson、Jack DeJohnette、Jack Johnson、Jackie Mittoo、Jackie Wilson 2、Jackson C. Frank、Jacques Dutronc、Jade Warrior、Jah Lion、Jah Wobble、Jaimie Branch 2、James、James Blake、James Booker）— r58
+
+- 研究：3 支 Sonnet，WebSearch 13＋13＋13＝39 次；none 0。Discogs API 要 token、網頁 403；AllMusic、Pitchfork、Guardian、Gramophone、namu、Slant、Treble 不可抓；archiwumpolskiegorocka.pl 網路被擋。
+- **主線補查**（extended WebSearch 5 次，facts 標【主線補查】）：James Blake《Overgrown》（Drowned in Sound、The Crimson、The Quietus）→ sound ok；Jah Lion（AllMusic、Reggae Vibes）→ sound ok；Jackie Mittoo（AllMusic Stephen Cook、AOTY 聽眾評）→ sound ok；DeJohnette《Have You Heard?》（Sperrazza 專文：Peacock 住東京、兩人首次合作；樂評聲音描述）→ story ok；Izrael（Esensja、Laboratorium MF、Magazyn Kontakt）→ story、sound ok。**薄寫上線**：IU、Papasov、Iwan Fals《Opini》、J Balvin《Vibras》、J.J. Johnson、Higher and Higher、Dutronc 聲音，J Balvin《Energía》、Jade Warrior、Jah Lion、Branch《Fly or Die》故事。
+- 事實裁定：Kertész 卡單 1967 鎖定 LSO 版（Kingsway Hall），不寫「最早立體聲 Dvořák 全集之一」；Israel Vibration 不寫 Hugh Booth 林間聽見；IU 的 Corinne Bailey Rae 是客席非合寫；Iwan Fals Galang 生年 1981（舊稿 1982 錯，正文不寫）；J Balvin 不寫拉丁葛萊美與葛萊美提名；Izrael 不寫封面倒排、dub 時長，錄音地兩說不寫；Ithaca 再發行廠照研究稿（派工特注 Merry-Go-Round 等三家錯）；Welcome 2 Detroit 不寫「唯一一張親自饒舌又彈奏」；J. Cole 不寫法拍、發行日；J.J. Johnson 不寫藍圖檢驗員；In Between Dreams 美國最高第 2（舊稿冠軍錯），只寫澳英冠軍；Lonely Teardrops 不寫 Dick Jacobs 指揮；Keep On Dancing 曲數 14（舊稿 12 錯）；DeJohnette 不寫 Milestone 晚一年、Neophilia 開場；Jah Lion 不寫 Stockhausen、Mediators；Jade Warrior 不寫廠牌冷淡與 1973 拒發；Dutronc 不寫兩位主管較勁、fuzz；Laid 不寫 Eno 妻子、〈One of the Three〉、團員自錄、Hot 100；Wobble 不寫 1978 加入 PiL、單曲名次，水星獎只寫入圍；Jackson C. Frank 錄音時長三說，寫「只花幾小時」；Booker 錄音經過取 Billington 版。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 0 處，改動檔 `review-rw-116.json`（空））
+
+逐張四問無改，研究稿逐條對過：復健中心被逐出、LSO 首席任內錄完九首、BBC 新人受 Moody Blues 啟發、青春的日記、被迫改名與 1982 年被捕、油價與兒子出生、失業大學生向母親道歉、Brygada Kryzys 解散後轉雷鬼、憂鬱空曠的節拍、三個三分之一、合約卡住一週做完、醫院裡的 SP-303、BBE 給的創作自由、買回老家門牌、長號吹出小號般流暢、Peacock 住東京、北岸自家錄音室、〈Ram Jam〉後的器樂系列、Carl Davis 不用紐約樂手、Gordy 寫的早期單曲、屏風隔開怯場、Vogue 負責人的助理、三類曲子並陳、Perry 改名、短波收音機與 drone、領銜首作的四重奏、她要的更長曲式更多噪音、Neil Young 暖場後剝精簡、戀愛關係影響寫作、六年沒進錄音室。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-116.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；60 秒後回讀 **30/30 一致**、`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
+- 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
+
