@@ -403,8 +403,10 @@
     return '<div class="st-rrows">' + ids.map(function (id) {
       var can = r.money + (full && !slot(id) ? back : 0) >= price;
       var x = null; try { x = H.relicOf(id); } catch (_) {} if (!x) return '';
-      var ic = ''; try { ic = H.relicIcon(id, 30); } catch (_) {}
-      return '<div class="st-rrow"><span class="pix">' + ic + '</span><span class="tx"><b class="nm">' + esc(x.name) + '</b><span class="ds">' + esc(x.desc) + '</span></span>' +
+      var ic = '', more = [], dot = ''; try { ic = H.relicIcon(id, 30); } catch (_) {}
+      try { more = H.relicMore ? H.relicMore(id) || [] : []; dot = H.relicDot ? H.relicDot(id) || '' : ''; } catch (_) {}   // v6 第 4 段 gear2：削弱類小紅點、灰字（削弱對手／有代價、唱片架進度）
+      return '<div class="st-rrow"><span class="pix">' + ic + dot + '</span><span class="tx"><b class="nm">' + esc(x.name) + '</b><span class="ds">' + esc(x.desc) + '</span>' +
+        more.map(function (t) { return '<span class="g2t">' + esc(t) + '</span>'; }).join('') + '</span>' +
         '<button type="button" class="lb-btn pri" ' + attr + '="' + esc(id) + '"' + (can ? '' : ' disabled') + '>' + esc(lbl) + '</button></div>';
     }).join('') + '</div>';
   }

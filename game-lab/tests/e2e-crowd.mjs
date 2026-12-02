@@ -160,6 +160,8 @@ function doorFirst(tl, log, scr) {
   return { w: w0 != null && w1 != null ? Math.round(w1 - w0) : null, g: ev[0].g - scr.g, kind: ev[0].kind, wall: ev[0].t - scr.t };
 }
 const errs = page => page._errors.filter(e => !/Failed to load resource/.test(e));
+// v6 第 4 段（C.trivia）：只驗聊天舊行為（▼、最後一句停多久、輪替、again）的那幾項網址加 ?trivia=0（冷知識的新預設在 e2e-trivia.mjs）
+const TV0 = '&crowd=1&trivia=0';
 const C = (page, fn, a) => page.evaluate(fn, a);
 const cs = page => C(page, () => window.__cs.slice());
 const calls = (page, m) => C(page, m => window.__calls.filter(c => !m || c.m === m), m);
@@ -361,7 +363,7 @@ async function lc2b(browser, w, h, size, label) {
 
 // ===================================================================================== LC4 點人（泡泡、▼、最後一句不擋封面）
 async function lc4(browser, w, h, size) {
-  const { ctx, page } = await openNight(browser, w, h);
+  const { ctx, page } = await openNight(browser, w, h, { q: TV0 });   // v6 第 4 段：第一次點熟客＝冷知識保證段（e2e-trivia T1 驗）；這項驗泡泡▼／最後一句的舊行為＝釘 ?trivia=0
   try {
     await C(page, () => window.__lab.crowd.freezeAt(['c-world']));
     await sleep(500);
@@ -417,7 +419,7 @@ async function lc4(browser, w, h, size) {
   } catch (err) { record('LC4', size, false, 'error ' + err.message); }
   await ctx.close();
   // fast=0：停多久
-  const { ctx: c2x, page: p2 } = await openNight(browser, w, h, { fast: false, settle: 2500 });
+  const { ctx: c2x, page: p2 } = await openNight(browser, w, h, { fast: false, settle: 2500, q: TV0 });
   try {
     await C(p2, () => window.__lab.crowd.freezeAt(['c-world']));
     await sleep(400);
@@ -490,7 +492,7 @@ async function lc5(browser, w, h, size) {
 async function lc6(browser, w, h, size) {
   // 小魚以前（別趟）聊過 3 段：這一趟第一次遇到＝開場 again
   const regs = { v: 1, n: 3, met: { xiaoyu: { talks: 3, againAt: 'old#1', seen: {} } }, seen: { passer: [], owner: {} }, enc: { offered: 0, fought: 0, won: 0, lost: 0 } };
-  const { ctx, page } = await openNight(browser, w, h, { regulars: regs });
+  const { ctx, page } = await openNight(browser, w, h, { regulars: regs, q: TV0 }   /* v6 第 4 段：輪替／again／busy 的舊行為＝釘 ?trivia=0（冷知識換掉 again 的那條 e2e-trivia 驗） */);
   const seg = async () => {
     await tapPerson(page, 'w1'); await sleep(450);
     let s = await chatS(page); if (!s) return null;

@@ -1538,3 +1538,7 @@ body.lb-tune-open{overflow:hidden;}
 .lb-relic .pix{position:relative}
 .lb-relic .pix .g2dot{position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--red,#c11628);border:1.5px solid #fff;box-sizing:content-box}
 .lb-relic .g2t{font-size:10px;font-weight:400;color:var(--gray2);line-height:1.35}
+.st-rrow .pix{position:relative}
+.st-rrow .pix .g2dot{position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--red,#c11628);border:1.5px solid #fff;box-sizing:content-box}
+.st-rrow .g2t{display:block;font-size:10px;font-weight:400;color:var(--gray2);line-height:1.35}
+.lb-relic.cell.g2 .ds{text-wrap:balance}   /* 試玩棒：三選一格子窄，新配件說明（≤16 字）會剩一兩個字掉到下一行（「牌組少一／張。」）→ 兩行拉平；只套新配件（關 gear2＝舊配件換行照舊） */

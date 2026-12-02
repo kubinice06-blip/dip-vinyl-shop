@@ -8,15 +8,18 @@
 //   2 監聽喇叭：他第一次唬人那手（setNext 照提示反著出）他封面蓋紅章「唬」、結果行「監聽喇叭：拆穿 −2」、一場一次
 //   3 鑽石唱針：他剋中你那手結果行「鑽石唱針：被剋多 2」紅字（.ns.cost）
 //   4 說明框：對決點配件圖示＝說明＋灰字（監聽喇叭「削弱對手」、鑽石唱針「有代價」；唱片架進度照這一趟的 run，測試對決沒有＝不寫）；包包的配件清單同樣灰字＋削弱類小紅點＋唱片架進度
-//   5 菁英獎勵：打贏菁英（force KO）領獎框有新配件（rewardTwo）、削弱類小紅點；挑新的削弱類＝老闆說一次「這件開打就整他，不用按。」（save.seen.tip_gearDebuff）
-//   6 唱片架：已贏 4 位、打贏這位＝吐司「唱片架：聲望上限 +1」、上限 +1、g2rackHp 1；配件清單進度「再贏 5 位（已加 1／3）」
+//   5 菁英獎勵：打贏菁英（force KO）領獎框至少一件新配件（rewardTwo：抽到的都是舊的才補一件）、削弱類小紅點；挑新的削弱類＝老闆說一次「這件開打就整他，不用按。」（save.seen.tip_gearDebuff）
+//   6 唱片架：已贏 4 位、打贏這位＝吐司「唱片架：聲望上限 +1」（有回聲望＝同一顆後面接「・聲望 +n」）、上限 +1、g2rackHp 1；配件清單進度「再贏 5 位（已加 1／3）」
 //   7 退回開關 ?gear2=0：存檔身上的新配件讀檔就拿掉、測試對決帶新配件不生效（沒有 g2Start）、試玩面板沒有新配件那幾顆
+//   9 市集器材行：新配件在攤位裡（器材行兩件；換幾個市集直到看到新的）、圖示是像素圖（不是退回的一個字）、說明照現行
 //   8 試玩面板（?try=1）：乾淨存檔按「品相放大鏡：直接開打」→ 菁英、帶著它、開場 −2；同一頁再按一次（連按）也到位；洗碟機（手牌一張聽膩）、三件組合、說明框、菁英獎勵
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { createRequire } from 'module';
 import { launch, newPage, openTitle, Q, SIZES, record, results, sleep, seedRun, jsClick, waitScreen, duelReady, tapAt, watchSay } from './e2e-lib.mjs';
 
+const require0 = createRequire(import.meta.url);
 const ONLY = process.env.GEAR_ONLY ? new Set(process.env.GEAR_ONLY.split(',').map(s => s.trim())) : null;
 const want = k => !ONLY || ONLY.has(String(k));
 const SHOTS = process.env.LAB_SHOTS || path.join(os.tmpdir(), 'e2e-gear-shots');
@@ -25,6 +28,8 @@ const C = (page, fn, a) => page.evaluate(fn, a);
 const errs = page => (page._errors || []).filter(e => !/favicon|Failed to load resource/.test(e));
 const track = page => { page._errors = page._errors || []; };
 const SQ = (extra = '') => Q('&fast=1' + extra);
+const RELIC_NAMES = Object.fromEntries(Object.entries(require0('../content.js').relics).map(([k, v]) => [k, v.name]));
+const window_name = id => RELIC_NAMES[id] || id;
 const U2 = page => C(page, () => Object.assign({}, window.DipLabContent.gear2.ui, { relics: window.DipLabContent.relics, assist: window.DipLabContent.assist.ui, coach: window.DipLabContent.coachTips || {} }));
 async function shot(page, name) { try { await page.screenshot({ path: path.join(SHOTS, name) }); } catch (_) {} }
 async function watchToasts(page) {
@@ -231,7 +236,7 @@ async function runSize(browser, w, h) {
       await sleep(2600);
       const after = await C(page, () => ({ relics: window.__lab.run.relics.slice(), seen: !!window.__lab.save.seen.tip_gearDebuff, said: (window.__said || []).map(x => x.t), toasts: window.__toasts.slice() }));
       const tip = u.tip, saidTip = after.said.includes(tip) || after.toasts.includes(tip);
-      const ok5 = cls === 'elite' && rw.ids.length >= 2 && !!nw && rw.ids.every(x => x.dot === (x.g2 === 'debuff')) && after.relics.includes(nw.id) && after.seen && saidTip;
+      const ok5 = cls === 'elite' && rw.ids.length >= 1 && !!nw && rw.ids.every(x => x.dot === (x.g2 === 'debuff')) && after.relics.includes(nw.id) && after.seen && saidTip;
       record('G5 菁英獎勵', size, ok5 && !errs(page).length, `第 ${cls} 位；領獎框 ${JSON.stringify(rw)}；挑 ${nw && nw.id} → ${JSON.stringify(after)}；錯誤 ${errs(page).length}`);
     } catch (e) { record('G5 菁英獎勵', size, false, 'error ' + e.message); }
     await ctx.close();
@@ -256,7 +261,7 @@ async function runSize(browser, w, h) {
       await page.waitForFunction(() => ['reward', 'night'].includes(window.__lab.screen()), null, { timeout: 20000 }).catch(() => {});
       await sleep(1800);
       const a = await C(page, () => ({ scr: window.__lab.screen(), maxHp: window.__lab.run.maxHp, k: window.__lab.run.g2rackHp | 0, wins: window.__lab.run.g2rack | 0, toasts: window.__toasts.slice() }));
-      record('G6 唱片架', size, a.toasts.includes(u.rackUp) && a.maxHp === m0 + 1 && a.k === 1 && a.wins === 5 && !errs(page).length, `上限 ${m0}→${a.maxHp}、${JSON.stringify(a)}；錯誤 ${errs(page).length}`);
+      record('G6 唱片架', size, a.toasts.some(t => t === u.rackUp || t.startsWith(u.rackUp + '・')) && a.maxHp === m0 + 1 && a.k === 1 && a.wins === 5 && !errs(page).length, `上限 ${m0}→${a.maxHp}、${JSON.stringify(a)}；錯誤 ${errs(page).length}`);
     } catch (e) { record('G6 唱片架', size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -283,6 +288,46 @@ async function runSize(browser, w, h) {
     await ctx.close();
   }
 
+  // 9 市集器材行
+  if (want(9)) {
+    const { ctx, page } = await newPage(browser, w, h); track(page);
+    try {
+      await openTitle(page, SQ());
+      await seedRun(page, { idx: 0, autoNext: true });
+      await openTitle(page, SQ());
+      await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night'); await sleep(800);
+      let got = null, tried = [];
+      for (const after of [15, 20, 25, 30, 35, 40, 45, 50]) {
+        const ids = await C(page, after => {
+          const r = window.__lab.run, E = window.DipLabEngine, Cn = window.DipLabContent;
+          E.jumpTo(r, Cn, after + 1); E.stallSession(r, Cn);
+          const p = r.pending; if (!p || p.mode !== 'market') return null;
+          p.free = []; p.tiles = ['gear', 'snack', 'dig', 'fortune', 'doctor'];
+          if (!(E.choose(r, Cn, { type: 'stallEnter', kind: 'gear' }) || {}).ok || !p.cur) return null;
+          return (p.cur.relics || []).slice();
+        }, after);
+        tried.push(after + ':' + JSON.stringify(ids));
+        if (ids && ids.length) {
+          const g2 = await C(page, ids => ids.filter(id => (window.DipLabContent.relics[id] || {}).g2), ids);
+          if (g2.length) { got = { after, ids, g2 }; break; }
+        }
+      }
+      let rows = null;
+      if (got) {
+        await C(page, () => { window.__lab.money(20000); window.__lab.go('night'); });
+        await page.waitForSelector('.lb-sheet.stall [data-relic]', { timeout: 8000 }).catch(() => {});
+        await sleep(700);
+        rows = await C(page, () => [...document.querySelectorAll('.lb-sheet.stall .st-rrow')].map(b => ({ id: (b.querySelector('[data-relic]') || { getAttribute: () => null }).getAttribute('data-relic'), pix: !!(b.querySelector('.pix') && b.querySelector('.pix').children.length) && !b.querySelector('.lb-ri'),
+          dot: !!b.querySelector('.g2dot'), g: [...b.querySelectorAll('.g2t')].map(x => x.textContent), tx: (b.querySelector('.nm') || {}).textContent || '' })));
+        await shot(page, `g9-gear-${size}.png`);
+      }
+      const deb = id => ((require0('../content.js').relics[id] || {}).g2 === 'debuff');
+      const ok9 = !!got && rows && rows.length === got.ids.length && rows.every(r => r.pix && r.tx === window_name(r.id) && r.dot === deb(r.id)) && got.g2.every(id => rows.some(r => r.id === id));
+      record('G9 市集器材行', size, ok9 && !errs(page).length, `${JSON.stringify(got)}；攤位 ${JSON.stringify(rows)}；試過 ${tried.join(' ')}；錯誤 ${errs(page).length}`);
+    } catch (e) { record('G9 市集器材行', size, false, 'error ' + e.message); }
+    await ctx.close();
+  }
+
   // 8 試玩面板（乾淨存檔、連按）
   if (want(8)) {
     const press = async (page, t) => { await C(page, () => { const c = document.querySelector('.lb-try-chip'); if (c) c.click(); }); await sleep(300); return C(page, t => { const b = document.querySelector('.lb-try [data-t="' + t + '"]'); if (!b) return false; b.click(); return true; }, t); };
@@ -290,7 +335,7 @@ async function runSize(browser, w, h) {
     const duelState = () => { const L = window.__lab; if (!L || L.screen() !== 'duel' || !window.DipLabDuel.debug()) return null; const d = window.DipLabDuel.debug(), r = L.save.run; return { pos: r.pos, cls: window.DipLabEngine.classAt(r.pos), relics: r.relics.slice(), g2: d.view.g2Start || null, hand: d.view.hand ? d.view.hand.map(c => c && c.worn) : null }; };
     const cases = [['g2:loupe', s => s.cls === 'elite' && s.relics[0] === 'loupe' && s.g2 && s.g2.some(x => x.relic === 'loupe')],
       ['g2:washer', s => s.relics[0] === 'washer' && (s.hand || []).some(x => (x | 0) > 0)],
-      ['combo', s => s.relics.slice(0, 3).join() === 'monitor,tube,loupe' && s.cls === 'elite'],
+      ['combo', (s, k) => k ? s.relics.slice(0, 3).join() === 'cabinet,rack,preamp' : s.relics.slice(0, 3).join() === 'monitor,tube,loupe' && s.cls === 'elite'],   // 每按一次換一組
       ['rew', s => s.cls === 'elite']];
     for (const [t, chk] of cases) {
       const { ctx, page } = await newPage(browser, w, h); track(page);
@@ -302,7 +347,7 @@ async function runSize(browser, w, h) {
         await C(page, () => window.__lab.jump(window.__lab.save.run.pos)); await sleep(1200);
         const b2 = await press(page, t), s2 = await until(page, duelState);
         if (t === 'g2:loupe') await shot(page, `g8-try-loupe-${size}.png`);
-        record('G8 試玩 ' + t, size, b1 && b2 && s1 && chk(s1) && s2 && chk(s2) && !errs(page).length, `乾淨存檔 ${JSON.stringify(s1)}；連按 ${JSON.stringify(s2)}；錯誤 ${errs(page).length}` + (errs(page).length ? ' ' + errs(page).slice(0, 2).join(' | ') : ''));
+        record('G8 試玩 ' + t, size, b1 && b2 && s1 && chk(s1, 0) && s2 && chk(s2, 1) && !errs(page).length, `乾淨存檔 ${JSON.stringify(s1)}；連按 ${JSON.stringify(s2)}；錯誤 ${errs(page).length}` + (errs(page).length ? ' ' + errs(page).slice(0, 2).join(' | ') : ''));
       } catch (e) { record('G8 試玩 ' + t, size, false, 'error ' + e.message); }
       await ctx.close();
     }
