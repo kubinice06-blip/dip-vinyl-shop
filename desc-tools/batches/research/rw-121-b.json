@@ -118,7 +118,7 @@
    "story": "thin",
    "sound": "ok"
   },
-  "notes": "舊簡介的簽約日期、Conan 上電視、McCoy Tyner 巡演等細節本組沒查到任何出處，全部不要沿用（NPR 頁 503，未讀到）；『倫敦／巴黎錄音地點』也沒查證。第8條 src 是搜尋頁、不合格，寫作層不要用（只當『評價分歧』參考），或主線補查 Jazzwise／Irish Times。story 偏薄：缺為何做這張、概念；必查清單：母語不適用；NPR 503；維基專輯頁 404（只有藝人頁，無此段）；英文樂評已讀 PopMatters、theartsdesk。WebSearch 1 次。"
+  "notes": "舊簡介的簽約日期、Conan 上電視、McCoy Tyner 巡演等細節本組沒查到任何出處，全部不要沿用（NPR 頁 503，未讀到）；『倫敦／巴黎錄音地點』也沒查證。評價分歧（Jazzwise 三星、Irish Times 四星、Sputnik 4.0、DownBeat 拿它比 D'Angelo《Voodoo》）出自搜尋摘要，沒有直接讀到原文，不進 facts。story 偏薄：缺為何做這張、概念；必查清單：母語不適用；NPR 503；維基專輯頁 404（只有藝人頁，無此段）；英文樂評已讀 PopMatters、theartsdesk。WebSearch 1 次。"
  },
  {
   "key": "josé josé|secretos",
@@ -169,6 +169,16 @@
     "text": "〈Lo dudo〉〈El amor acaba〉是最成功的單曲；西語維基稱第 27 屆葛萊美（1985）入圍最佳拉丁流行專輯，輸給 Plácido Domingo《Always in My Heart》；後來 DMX、Noreaga、Akwid 都取樣過這張的歌。",
     "src": "https://en.wikipedia.org/wiki/Secretos",
     "block": "after"
+   },
+   {
+    "text": "【主線補查】哥斯大黎加電台主持人 José Bustos 回憶：開錄時 José José 習慣把句尾長音拖得很長，Manuel Alejandro 要他把尾音收短；José José 說他一直這樣唱也賣得很好，Alejandro 回答跟他合作會賣得更多。Bustos 把這張視為 José José 跟 Alejandro 合作後達到的歌唱成熟。",
+    "src": "https://www.nacion.com/viva/musica/jose-jose-y-los-secretos-detras-del-album-mas/H23KPQ3ADFGGFCFRX3FY7XHLPA/story/",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】La Nación（2024）：這張是 José José 第十九張錄音室專輯、他銷量最大的唱片（光在墨西哥就超過五百萬張），1983 年底由 Ariola 發行，十首歌裡有〈Lo dudo〉〈He renunciado a ti〉〈Quiero perderme contigo〉；他為了這張越過大西洋到西班牙，與當時西班牙抒情歌的核心作者 Manuel Alejandro 合作。",
+    "src": "https://www.nacion.com/viva/musica/jose-jose-y-los-secretos-detras-del-album-mas/H23KPQ3ADFGGFCFRX3FY7XHLPA/story/",
+    "block": "story"
    }
   ],
   "coverage": {
@@ -176,7 +186,7 @@
    "story": "ok",
    "sound": "thin"
   },
-  "notes": "西語來源優先已做（es.wikipedia、nacion.com、expreso.ec、elfinanciero）。年份：舊簡介與卡單寫 1984，但西語維基、英文維基、La Nación 都寫 1983（1983 年 10 月發行；單曲到 1984 年 7 月），應為 1983；『Grammy 第 27 屆（1985）』屬實。舊簡介『光墨西哥就賣兩百萬張』來源不一（2–5 百萬、全球 4–7 百萬都有），『22 項金白金認證』維基有但無出處，建議不要寫銷量。『十首全出自同一位西班牙作曲家』屬實。『轉音細膩、濃烈交響編曲』無來源，不要沿用。Sound 實在查不到樂器描述：已試 es／en 維基、La Nación、Expreso、El Financiero、WebSearch 2 次、AllMusic 403；主線若要補，可試 Amazon／Sony 商品頁或 AllMusic 評。西語 Wiki 的銷量與『40 週冠軍』明說無出處，不用。"
+  "notes": "西語來源優先已做（es.wikipedia、nacion.com、expreso.ec、elfinanciero）。年份：舊簡介與卡單寫 1984，但西語維基、英文維基、La Nación 都寫 1983（1983 年 10 月發行；單曲到 1984 年 7 月），應為 1983；『Grammy 第 27 屆（1985）』屬實。舊簡介『光墨西哥就賣兩百萬張』來源不一（2–5 百萬、全球 4–7 百萬都有），『22 項金白金認證』維基有但無出處，建議不要寫銷量。『十首全出自同一位西班牙作曲家』屬實。『轉音細膩、濃烈交響編曲』無來源，不要沿用。Sound 實在查不到樂器描述：已試 es／en 維基、La Nación、Expreso、El Financiero、WebSearch 2 次、AllMusic 403；主線若要補，可試 Amazon／Sony 商品頁或 AllMusic 評。西語 Wiki 的銷量與『40 週冠軍』明說無出處，不用。 【主線】發行年寫 1983（卡單 1984，未改 seed）。聲音段只寫 Alejandro 包辦詞曲製作編曲、要他收短尾音這類，不寫樂團編制細節。"
  },
  {
   "key": "josé maurício nunes garcia|requiem",
@@ -351,5 +361,222 @@
    "sound": "ok"
   },
   "notes": "舊簡介事實（Faithfully 被 Paul Elliott 稱為最佳 power ballad、換曲、Valory 最後一張、六白金、榜上第二）維基都屬實；但大半篇是榜位銷量，要改寫成整張的聲音。『四首單曲進前四十』屬實。sound 以維基與 UCR 評語為主，Mix 的 Cain 回憶（Steinway 與 ARP Omni）來自搜尋摘要未直接讀到，不要用。美國 Songwriter 稱 Faithfully 是與 Keith Olsen 錄的（Journey 舊事），與維基製作人欄位不符，不要寫誰製作這首。必查清單：英文樂評已讀；母語不適用。WebSearch 1 次。"
+ },
+ {
+  "key": "joy division|substance",
+  "artist": "Joy Division",
+  "album": "Substance",
+  "facts": [
+   {
+    "text": "《Substance》是 Joy Division 的單曲與 B 面合輯，1988 年 7 月 11 日由 Factory 發行，是 New Order《Substance 1987》的姊妹作；收錄 1977 年 12 月到 1980 年 3 月的錄音。",
+    "src": "https://en.wikipedia.org/wiki/Substance_(Joy_Division_album)",
+    "block": "what"
+   },
+   {
+    "text": "內容是四首非專輯單曲〈Transmission〉〈Komakino〉〈Love Will Tear Us Apart〉〈Atmosphere〉，加上大部分 B 面，以及 EP《An Ideal for Living》《A Factory Sample》與《Earcom 2: Contradiction》上的曲子；CD 版比黑膠多收數首（LP 37 分、CD 62 分鐘）。",
+    "src": "https://en.wikipedia.org/wiki/Substance_(Joy_Division_album)",
+    "block": "what"
+   },
+   {
+    "text": "NME 的 Gavin Martin（1988 年 7 月 16 日，標題「Ashes and Diamonds」）說這張收了單曲、B 面、flexi 贈品與零碎作品，包括早期 demo 與未完成曲；並說發行也部分是為了幫 New Order 解決稅務問題（經理 Rob Gretton 的說法）。",
+    "src": "https://mycuttings.blogspot.com/2018/02/joy-division-nme-substance-review-16.html",
+    "block": "story"
+   },
+   {
+    "text": "Martin 聽早期 Warsaw 時期的歌是不熟練的龐克：〈Warsaw〉的吉他刺耳而崩塌，〈Leaders of Men〉是囂張的龐克；〈Digital〉〈Autosuggestion〉才出現樂團空曠、碎裂的風格，有回響的合成鼓與「像碎玻璃的吉他」。",
+    "src": "https://mycuttings.blogspot.com/2018/02/joy-division-nme-substance-review-16.html",
+    "block": "sound"
+   },
+   {
+    "text": "Martin 認為製作人 Martin Hannett 給最好的歌帶來超越時間的氛圍感；Ian Curtis 的歌聲「冷硬、哀沉」，彌補了音域有限。Martin 也批評樂團對黑暗的迷戀雖有力量，卻從沒探索能讓人振作的情感。他把〈Transmission〉〈She's Lost Control〉〈Atmosphere〉〈Love Will Tear Us Apart〉視為最重要的四首。",
+    "src": "https://mycuttings.blogspot.com/2018/02/joy-division-nme-substance-review-16.html",
+    "block": "sound"
+   },
+   {
+    "text": "樂團成員：Ian Curtis（主唱）、Bernard Sumner（吉他與合成器）、Peter Hook（貝斯）、Stephen Morris（鼓）；曲風被歸為 post-punk、punk、gothic rock。",
+    "src": "https://en.wikipedia.org/wiki/Substance_(Joy_Division_album)",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 五星、Uncut 8/10、Robert Christgau B+；UK 專輯榜最高第 7，也是樂團唯一一張進 Billboard 200 的專輯（第 146），英國金唱片認證。",
+    "src": "https://en.wikipedia.org/wiki/Substance_(Joy_Division_album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "這是合輯，不是新錄的專輯，寫作層要寫『收了哪些時期、聽起來怎樣』。舊簡介開頭的 Subst1mce／Wim Crouwel 字體屬封套印刷，不當鉤子（維基確認屬實，但雜項）。『Brett Wickens』是 Peter Saville 公司設計師屬實。『四首非專輯單曲』『黑膠略去 Komakino』『UK 第 7』屬實。必查清單：母語不適用；維基與 NME 當年樂評已讀；post-punk.com 404；Tiny Mix Tapes 失效；AllMusic 403。story 薄：合輯無創作故事，NME 的稅務說法是 Gretton 轉述，可寫『Factory 趁 New Order《Substance 1987》之後補出』。WebSearch 1 次。"
+ },
+ {
+  "key": "joyce|feminina",
+  "artist": "Joyce",
+  "album": "Feminina",
+  "facts": [
+   {
+    "text": "《Feminina》是 Joyce（Joyce Moreno）1980 年在 EMI-Odeon 發行的專輯，1980 年 1 月錄音，José Milton 製作，歸類為 MPB 與 Latin jazz；Rolling Stone Brasil 稱它是她至今最大的商業成功。",
+    "src": "https://en.wikipedia.org/wiki/Feminina",
+    "block": "what"
+   },
+   {
+    "text": "Joyce 自述：1980 年她的生活在改變——生下女兒後曾長時間離開音樂，之後再度密集作曲，作品被大牌歌手錄製，EMI-Odeon 邀她錄自己的專輯；她說《Feminina》是她事業與人生的里程碑。",
+    "src": "https://rollingstone.com.br/?p=14300",
+    "block": "story"
+   },
+   {
+    "text": "專輯中多首歌後來被 Elis Regina、Milton Nascimento、Nana Caymmi、Maria Bethânia 與 Quarteto em Cy 重新錄製。",
+    "src": "https://rollingstone.com.br/?p=14300",
+    "block": "after"
+   },
+   {
+    "text": "〈Clareana〉是寫給她兩個女兒 Clara Moreno 與 Ana Martins 的歌，入圍 Festival MPB 80 決賽，成為她在巴西的第一首暢銷曲。",
+    "src": "https://en.wikipedia.org/wiki/Feminina",
+    "block": "story"
+   },
+   {
+    "text": "標題曲〈Feminina〉是一場年輕女子與母親談『身為女人是什麼』的對話；Spectrum Culture 的評者認為它其實是在講 Joyce 自己。1980 版的編制精簡：Joyce 彈原聲吉他，加打擊樂、貝斯與一段更尖利的長笛獨奏；1977 年紐約為未發行專輯《Natureza》錄的版本長近 11 分鐘，有 Nana Vasconcelos 打擊樂與 Joe Farrell 長笛。",
+    "src": "https://spectrumculture.com/?p=95841",
+    "block": "sound"
+   },
+   {
+    "text": "參與樂手：Joyce（人聲、古典吉他）、Mauro Senise（長笛、薩克斯風）、Danilo Caymmi／Jorginho／Paulo Guimarães（長笛）、Helvius Vilela（鋼琴）、Hélio Delmiro 與 Cláudio Guimarães（吉他）、Fernando Leporace（貝斯、人聲）、Tutti Moreno（鼓與打擊樂）、Lize Bravo（人聲）。",
+    "src": "https://en.wikipedia.org/wiki/Feminina",
+    "block": "sound"
+   },
+   {
+    "text": "Rough Trade 的商品頁形容它是「一場聲音與色彩的盛宴」，嗓音穿梭在精緻和聲與爵士取向的編曲之間。",
+    "src": "https://shop.roughtrade.com/products/feminina-3",
+    "block": "sound"
+   },
+   {
+    "text": "創作上有 Ana Terra、Maurício Maestro 與 Fernando Leporace 協力（Rolling Stone Brasil 說法）；〈Aldeia de Ogum〉後來在 1990 年代經 Gilles Peterson 推廣，成為舞池曲。2010 年推出 30 週年紀念版，附 Joyce 親寫的內頁文字。",
+    "src": "https://rollingstone.com.br/?p=14300",
+    "block": "after"
+   },
+   {
+    "text": "封面由 Luiz Fernando 與妻子 Luhli 拍攝，她素顏出鏡，吉他雖不在畫面中，但標題字『f』被畫成吉他，成為她的標誌。",
+    "src": "https://en.wikipedia.org/wiki/Feminina",
+    "block": "story"
+   },
+   {
+    "text": "【主線補查】Rolling Stone Brasil（Paulo Cavalcanti，2010）：1980 年的《Feminina》至今仍是 Joyce 商業上最成功的專輯，由參加 TV Globo「MPB-80」音樂節的〈Clareana〉帶動，那首歌是寫給她兩個女兒的；整張由 Joyce 創作，Ana Terra、Maurício Maestro、Fernando Leporace 在部分曲目合寫，另有〈Essa Mulher〉〈Compor〉〈Aldeia de Ogum〉。",
+    "src": "https://rollingstone.com.br/?p=15801",
+    "block": "story"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "葡語來源：Rolling Stone Brasil（兩篇，p=14300 已讀、p=15801 未讀）。Rolling Stone Brasil 稱它是她的『第七張』，Rough Trade 稱『第六張』，來源不一，不要寫第幾張。舊簡介『1968 年同名首作出道』『以第一人稱女性語言寫作、又以吉他見長』『Festival MPB 80 決賽、生涯首支暢銷曲』部分屬實（決賽與首支暢銷屬實，其餘本組無出處，且 1968 首作年份未查證）。封面與標題字屬雜項，不必當主體。Sound 只能找到編制（樂手名單與標題曲編制）與 Rough Trade 兩句，具體聲音描述薄：已試 en／pt 維基、Rolling Stone Brasil、Spectrum Culture、Rough Trade、WebSearch 2 次；Tidal 專訪 403、Sounds of the Universe 403。主線可補查 Tidal 專訪與 Discogs notes。 【主線】主線補查沒找到更具體的編制描述，聲音段照研究稿既有條目薄寫。"
+ },
+ {
+  "key": "jr. walker & the all stars|road runner",
+  "artist": "Jr. Walker & the All Stars",
+  "album": "Road Runner",
+  "facts": [
+   {
+    "text": "《Road Runner》是 Jr. Walker & the All Stars 的第二張專輯，1966 年在 Motown 旗下 Soul 廠牌發行（國際版為 Tamla/Motown）；Billboard R&B 專輯榜第 6、整體榜第 64，生出四首單曲。",
+    "src": "https://en.wikipedia.org/wiki/Road_Runner_(Junior_Walker_album)",
+    "block": "what"
+   },
+   {
+    "text": "陣容：Junior Walker（薩克斯風、主唱）、Willie Woods（吉他）、Vic Thomas（鍵盤）、James Graves（鼓）；錄音另有 Motown 錄音室樂手 James Jamerson（貝斯）；列名製作人共八位，含 Lamont Dozier、Brian Holland、Berry Gordy Jr.、Harvey Fuqua。",
+    "src": "https://en.wikipedia.org/wiki/Road_Runner_(Junior_Walker_album)",
+    "block": "what"
+   },
+   {
+    "text": "標題曲〈(I'm a) Road Runner〉先出現在 1965 年首張《Shotgun》，1966 年 3 月重發單曲；Holland–Dozier–Holland 所寫，Walker 吹次中音薩克斯風獨奏，Mike Terry 吹上低音薩克斯風，Jamerson 彈貝斯，Johnny Dawson 打鈴鼓。",
+    "src": "https://en.wikipedia.org/wiki/(I%27m_a)_Road_Runner",
+    "block": "sound"
+   },
+   {
+    "text": "Lamont Dozier 說團隊決定讓 Walker 唱這首：Walker 只會用兩個調吹這首，所以唱的是自己吹不了的調，薩克斯風軌錄後被加速對上，Dozier 說剛好合適。",
+    "src": "https://en.wikipedia.org/wiki/(I%27m_a)_Road_Runner",
+    "block": "story"
+   },
+   {
+    "text": "uDiscover：Walker 的「Selmer 薩克斯風獨奏與 gutbucket 嗓音」在 1960 年代是焦點；早期熱門有粗礫、沒修飾的靈魂味，與 Motown 其他較光滑的歌手相反；樂團被稱為 Motown 名冊上「最 funky 的暢銷者」，專輯常有許多器樂曲。",
+    "src": "https://www.udiscovermusic.com/artist/jr-walker-the-all-stars",
+    "block": "sound"
+   },
+   {
+    "text": "〈How Sweet It Is (to Be Loved by You)〉是 Holland–Dozier–Holland 先給 Marvin Gaye 的歌，Walker 版 R&B 第 3、流行第 18；〈(I'm a) Road Runner〉R&B 第 4、流行第 20；〈Pucker Up Buttercup〉R&B 第 11；翻唱〈Money (That's What I Want)〉R&B 第 35。",
+    "src": "https://en.wikipedia.org/wiki/Road_Runner_(Junior_Walker_album)",
+    "block": "after"
+   },
+   {
+    "text": "Dave Marsh 在《The Heart of Rock & Soul》（1999）把〈(I'm a) Road Runner〉排在第 467 名，稱讚 Walker 的薩克斯風與歌的貝斯和吉他；後來 Fleetwood Mac、Peter Frampton 都翻唱過。",
+    "src": "https://en.wikipedia.org/wiki/Road_Runner_(Junior_Walker_album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "卡單 genres 列 hiphop 疑為誤標（內容為 Motown 靈魂／R&B）。舊簡介 Marsh 引語『Motown 天堂裡唯一的 gutbucket 明星』與『轟鳴貝斯、鈴鼓與碎裂薩克斯風』本組沒查到出處（維基只說 Marsh 稱讚薩克斯風與貝斯吉他，該句引文無法證實），不要沿用引語；『千大單曲書』即《The Heart of Rock & Soul》，名次 467 屬實。專輯整張的創作故事查不到（沒有訪談、樂評文）：已試 en 維基（專輯與單曲頁）、uDiscover、WebSearch 2 次、AllMusic 只有榜位；Billboard 與 Cash Box 當年評無法取得。Willie Woods 與 Walker 的樂團成員為維基列名，錄音時 Jamerson 為錄音室樂手。WebSearch 1 次（本張）。 sound 僅 2 條具體（樂器編制與 Walker 的 gutbucket 嗓音／sax），標 thin。"
+ },
+ {
+  "key": "juice wrld|goodbye & good riddance",
+  "artist": "Juice WRLD",
+  "album": "Goodbye & Good Riddance",
+  "facts": [
+   {
+    "text": "《Goodbye & Good Riddance》是 Juice WRLD（Jarad Higgins）的首張錄音室專輯，2018 年 5 月發行，Billboard 200 最高第 4；在 SoundCloud 時期他由 Lil Bibby 的 Grade A Productions 簽下，2018 年初再與 Interscope 簽合資約，Billboard 當時報導金額為 300 萬美元。",
+    "src": "https://en.wikipedia.org/wiki/Juice_Wrld",
+    "block": "what"
+   },
+   {
+    "text": "這張專輯最初以《Fuck You Bella》之名在 SoundCloud 出現，後改名並刪去曲目中對 Bella 的指涉；2018 年 7 月加入〈Wasted〉（Lil Uzi Vert 客座），12 月串流版再加〈Armed and Dangerous〉，2021 與 2023 年另有週年版。",
+    "src": "https://en.wikipedia.org/wiki/Goodbye_%26_Good_Riddance",
+    "block": "story"
+   },
+   {
+    "text": "Juice WRLD 向 Zane Lowe 說他做音樂是為了幫助別人走過處境，也分享自己的；他想比早期較不紮實的作品放進更多真心。",
+    "src": "https://en.wikipedia.org/wiki/Goodbye_%26_Good_Riddance",
+    "block": "story"
+   },
+   {
+    "text": "他說整張專輯大多是即興：絕大部分是直接在錄音時 freestyle 整首歌，而不是先寫下來。",
+    "src": "https://en.wikipedia.org/wiki/Juice_Wrld",
+    "block": "story"
+   },
+   {
+    "text": "Nick Mira 製作大部分曲目，其他製作人還有 Benny Blanco、Cardo、Cashmere Cat、Taz Taylor 等；Lil Uzi Vert 是唯一客座；風格歸為 hip hop 與 emo rap。",
+    "src": "https://en.wikipedia.org/wiki/Goodbye_%26_Good_Riddance",
+    "block": "sound"
+   },
+   {
+    "text": "取樣與引用：前奏與一段插曲取樣 Billie Eilish 與 Khalid 的〈Lovely〉，〈Scared of Love〉取樣 Ghost Loft 的〈So High〉，〈Lucid Dreams〉引用 Sting〈Shape of My Heart〉的旋律（Sting 列為詞曲作者）。",
+    "src": "https://en.wikipedia.org/wiki/Goodbye_%26_Good_Riddance",
+    "block": "sound"
+   },
+   {
+    "text": "In Review Online 的 Joshua Minsoo Kim（2019）：「富情感的製作」與「無可挑剔的 topline」，Juice WRLD 激動的嗓音撐住了整張，多數歌有不錯的鉤子但很少發展；主題是青少年的焦慮、失戀、憤怒與孤注一擲。",
+    "src": "https://inreviewonline.com/2019/01/13/goodbye-good-riddance/",
+    "block": "sound"
+   },
+   {
+    "text": "Pitchfork 的 Jay Balfour（6.4/10）稱它是一張既討喜又刺耳的青少年分手專輯，稱讚其把心攤在外面；HipHopDX 的 Bryan Hahn（3.2/5）批評歌詞缺焦點。Sputnikmusic 的評者形容多為中慢板的 hip-hop 節拍。",
+    "src": "https://en.wikipedia.org/wiki/Goodbye_%26_Good_Riddance",
+    "block": "what"
+   },
+   {
+    "text": "〈Lucid Dreams〉在 Billboard Hot 100 最高第 2；它原見於 2017 年 6 月的 EP《9 9 9》。",
+    "src": "https://en.wikipedia.org/wiki/Juice_Wrld",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "舊簡介事實：『簽約前只公開表演過一次、高中同學派對』本組沒查到出處，不要沿用；『三百多萬美元合約』維基寫 300 萬（Billboard 2018 年 3 月報導）屬實；『Sting 抽走約 85% 版稅』沒查到，不要寫。『Lucid Dreams 是專輯中他唯一寫下來的歌，其他即興』是維基藝人頁的轉述，原話來源未驗證，寫作時可寫成『他自述大多即興』。舊簡介『Billboard 200 第 4』屬實。具體聲音（吉他、808、鼓組）沒有查到：已試 en 維基、In Review Online、WebSearch 2 次；Pitchfork／Tidal／ratingsgame 403。sound 只能寫：emo rap、旋律主導的 topline、中慢板節拍、取樣自 Billie Eilish／Khalid、Sting 引用。"
  }
 ]
