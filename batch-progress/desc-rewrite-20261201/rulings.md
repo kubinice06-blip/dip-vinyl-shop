@@ -2573,6 +2573,51 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 13 處。
 - 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。
 
+## rw-119（30 張，經典度≥4：Sample／Brown／Manne、Joe Val、Joel Ross 2、Jogja Hip Hop Foundation、Gateway、John Carpenter 2、Carter & Bradford、John Denver 2、Digweed、Gardiner 6、John Fahey 2、John Hammond、Hartford、John Holt、John Jenkins、John Lee Hooker、Mayall、Mayer、McLaughlin、Mellencamp、Talbot）— r60（claude/desc-rewrite-r60）
+
+- 研究：3 支 Sonnet，WebSearch 12＋10＋10＝32 次；none 0。AllMusic、Pitchfork、Gramophone、Presto、Idagio、tribunnews 403。
+- **主線補查**（extended WebSearch 5 次＋抓頁代理 1 次，facts 標【主線補查】）：Talbot《The Lord's Supper》（RYM 評：無伴奏合唱與原聲吉他撥弦的懺悔開頭、後半內省；Amazon 簡介：皈依後新信仰塑造本作）→ sound ok；Digweed GU006（維基：雙 CD、progressive house／trance、美國版 GU001；Amazon：第一片夢幻慢堆、第二片偏 trance 加速）→ sound ok；Gardiner《Solomon》（Presto：1984 年 6 月 St John's Smith Square、哥廷根演出後、Philips；Gramophone：Watkinson 圓潤對 Argenta 明亮；合唱咬字）→ story、sound ok；《Fairy Queen》（Presto／Gramophone：Archiv、十位獨唱、合唱紀律）→ sound ok；Jogja Hip Hop Foundation（pamityang2an：與 Sindhunata 神父詩作合作的專輯書、2006–2013 合作中選曲、Semar 比喻、古爪哇文本）→ story ok，**聲音只寫團體層級**。
+- 事實裁定：Jogja 年份 2013／2014 分歧不寫；《The Fog》寫「鋼琴與合成器」不斷定主次；《Lost Themes》是數位疊錄、不寫類比；Gluck 是 Philips、《Fairy Queen》是 Archiv；Idomeneo 不寫慕尼黑版與總長；Denver 不寫流星雨、不寫弦樂（《Rocky Mountain High》）；Fahey《America》不寫調弦，《Yellow Princess》不寫葡萄牙／巴西／印度；Hammond 的 Bloomfield 寫鋼琴；McLaughlin 不寫 Holland 被 Miles 徵召；Mayer 不寫「三人編制錄進曼菲斯」；Mellencamp 不寫 Farm Aid；Talbot 不寫年份（1978／1979 分歧）、樂團只寫「管弦樂團」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 10 張 22 處，改動檔 `review-rw-119.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Sample／Brown／Manne《The Three》 | 「五首標準曲加上」→「曲目多是標準曲，唯一原創是」；刪「技術」「日本」 | 曲數雜項；字數 |
+| Gateway | 「四首出自 Holland」→「多數出自 Holland」 | 曲數雜項 |
+| Carpenter《Lost Themes》 | 「用不限軌數的錄法」→「以數位錄音一層層」 | QA 軌數；研究稿 Carpenter 自述 |
+| Mellencamp《Scarecrow》 | 鉤子刪「開場曲」 | 鉤子軌序雜項 |
+| Jenkins／Burrell | 刪「壓軸藍調則輪流獨奏」「Kenny Burrell 共同掛名」「厚實的」「獨奏清楚有力」，補《盤名》 | 軌序；QA 無《》；字數 |
+| Digweed GU006 | 鉤子「兩個多小時混音」→「一套雙 CD 混音」，補《盤名》 | 時長無出處；QA 無《》 |
+| Jogja、Denver 精選、Gardiner 巴哈、Holt | 補《盤名》；Jogja 刪字母換位／雙關、「作為致敬」「神父詩人」，Denver「Billboard 200」→「專輯榜」，Holt 刪與鉤子重複的反毒戰爭句 | QA 無《》；字數 |
+
+其餘逐張四問無改，研究稿逐條對過：直刻盤一口氣演完、修打字機的男高音、兩支琴槌少踩踏板、七樂章不說是哪次抉擇、神父的詩改用爪哇語、即興像事先寫好、沒有片約的家中即興、一指兩音小調動機、Ornette 牽線、老歌重錄、州歌、夢幻到 trance、〈Crucifixus〉四人、假聲男高音唱 Orfeo、最早古樂器彌賽亞之一、雙合唱、倫敦現場、哥廷根不刪節、雙專輯只發一半、Saint-Saëns 序曲、The Band 三人伴奏、電視形象判若兩人、班機上看見燃燒大麻田、薩克斯與電吉他齊奏、73 歲第一座葛萊美、Green 的回授長音、藍調接流行、帶自由傾向的 post-bop、中西部農民沒落、禮儀經文譜成唱片。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-119.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**、`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處（14 檔）。
+
+## rw-120（30 張，經典度≥4：John Patton、Stevens & Parker、Villemonte、Jurassic Park、John Williams 吉他、Zorn、Johnnie Taylor 2、Clegg & Savuka、Dyani、Griffin、Hallyday 2、Johnny Hammond 2、Hodges、Mathis、Osbourne 2、Răducanu 2、Johnny Winter、Jolie Holland、Cowherd、Lucien、Jonathan Wilson、Greenwood、Savall 2、Bolet）— r60
+
+- 研究：3 支 Sonnet，WebSearch 11＋13＋10＝34 次；none：Villemonte story、Răducanu《Jazz în trio》sound。AllMusic、Gramophone、Pitchfork、Qobuz、IDAGIO、Filmtracks 多 403，Discogs API 401。
+- **主線補查**（extended WebSearch 5 次，facts 標【主線補查】）：Villemonte（拍賣與唱片行頁：1977 私壓首張、據稱臥室四軌、知性當代民謠、2008／2009／2011 重發）→ story thin；Johnnie Taylor《Who's Making Love》（uDiscover：Davis＋Al Jackson 製作、更 funk 一級、串起新舊 Stax）→ what、sound ok；Răducanu《Jazz în trio》（Discogs：1966 錄 1967 發、post-bop、Monk／Mingus／Ellington 曲目、Chiriac 解說）→ what ok，**聲音薄寫**（只寫曲目取向與編制）；Hallyday《Gang》（Nightfall：Goldman 彈吉他鍵盤唱和聲、吉他＋合成器、〈J'oublierai ton nom〉合成器旋律）→ sound ok；Greenwood（Line of Best Fit／Filmtracks／PopMatters：幾乎全弦樂、Abbey Road、撥奏敲擊、不協和）→ sound ok。**薄寫上線**：Villemonte 故事、Răducanu 兩張聲音、Osbourne 兩張聲音（只寫伴奏組成）、Hodges 故事、Bolet（不指明冊別）。
+- 事實裁定：Aranjuez 是 1965 Ormandy／費城＋1967 Groves／ECO，不寫倫敦；《Eargasm》錄於 Detroit、Muscle Shoals、Dallas（舊稿 Memphis 錯）；Jurassic Park 不寫「滑稽的芭蕾」；Clegg 不套 Paul Simon 評語；《Song for Biko》不寫「政治轉型見證」；Mathis 編曲指揮 Glenn Osser（不是 Percy Faith）；Osbourne《Folly Ranking》伴奏 Sly & Robbie（不寫 Roots Radics），《Water Pumping》不寫「Jammy 編曲」；《Jazz în trio》不寫鋼琴手（Popp 參與來源互斥）、《Jazz în țara mea》不寫年份（1967／1976 分歧）、不寫羅姆素材混入；Bolet 卡上盤名不對應單冊，不寫冊別與琴種；Marais 是第五冊，不寫「羅曼式教堂」（屬第四冊），演奏照 Gramophone 寫輕快有生氣；Greenwood 不寫微分音、滑音，台灣片名《黑金企業》（寫作層補，主線確認為台灣通行譯名）；Lucien 不寫葛萊美提名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 1 張 2 處，改動檔 `review-rw-120.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Villemonte《People Like You》 | 鉤子「原盤稀有，三十多年後才由韓國與日本的廠牌出成 CD。」→「一張自費壓製的民謠 LP，多年後成了收藏圈追逐的私壓珍品。」；第二句刪重複的「自費壓製」 | 鉤子取材重發屬版本雜項，改用地位 |
+
+其餘逐張四問無改，研究稿逐條對過：風琴不能當鋼琴彈、八年後再對錄的最長之夜、Spielberg 在波蘭聽 demo、慢板英國管、索引卡作曲、三城混血的號角靈魂、Davis 翻新 Stax、三黑三白的新團、獻給 Biko、Griffin 與 Coltrane 唯一同場、Goldman 量身寫、兒子譜曲、B-3 在 Cobham 與 Airto 上唱歌、離開 CTI 彈進節奏組、Ellington 只坐鋼琴、Mathis 典型唱法、多倫多十年返鄉、改唱 Hopeton Lewis、最早一批羅馬尼亞爵士唱片、爵士先生的七人樂團、Bloomfield 請上 Fillmore、Tom Waits 提名、替 Blade 寫歌多年、黑人 Sinatra、CDR 流傳、幾乎只留弦樂、Marais 最後一冊、師徒電影、Bolet 不靠敲打。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-120.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**、`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段（r60）WebSearch 合計約 76 次（研究層 rw-119 32、rw-120 34，主線 10）。
+
 ## rw-121（30 張，經典度≥4：Jorja Smith、Hofmann、Josef K、Krips、Lhévinne、Suk & Katchen、Jarman、Szigeti、Josey Wales、Joshua Bell、Joshua Redman、José James、José José、Nunes Garcia、Journey 2、Joy Division、Joyce、Jr. Walker、Juice WRLD、Juilliard SQ、Juj、Juju、Julia Jacklin、Julian Cope、Julien Baker、June of 44、June Tabor 2、Jungle）— r61（claude/desc-rewrite-r61）
 
 - 研究：3 支 Sonnet，WebSearch 11＋15＋13＝39 次；none 0。AllMusic、Pitchfork、Juno、RYM、Gramophone 403／被擋；Discogs API 回 401（要驗證）。
