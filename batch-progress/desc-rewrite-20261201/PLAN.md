@@ -111,8 +111,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-064 | 經典度≥4（Transsylvania Phoenix … Various Artists） | 30 | r32 | ✅ 上線 30（前台 30；無留置；主線補查 Replicas、War、Pre-Millennium Tension、Indestructible Beat；Tighten Up 2、Natty Rebel、Lifun、Hazehi Laylaty、House Sound 薄寫；CURATED 0） |
 | rw-065 | 經典度≥4（Various Artists … Various Artists） | 30 | r33 | ✅ 上線 30（前台 30；無留置；主線補查 Éthiopiques 1、Easy Rider、午夜牛郎、霸道橫行、Grease、Tresor II、Laos；Tresor II、Laos、Iron Muse、Matrix、Grease 聲音薄寫；12 張補《》；Éthiopiques 1 卡單年 1997 實為 1998（未改 seed）；CURATED 0） |
 | rw-066 | 經典度≥4（Various Artists … Wayne Shorter） | 30 | r33 | ✅ 上線 30（前台 30；無留置；主線補查 Parra《Canciones reencontradas》；Vasco 2、Parra、Horowitz 1965／柴可夫斯基、Honky Tonk Heroes 聲音薄寫；Éthiopiques 10 卡單年 2001 實為 2002（未改 seed）；CURATED 0） |
-| rw-067 | 經典度≥4（Wayne Shorter … XTC） | 30 | | |
-| rw-068 | 經典度≥4（Yazoo … 2NE1） | 30 | | |
+| rw-067 | 經典度≥4（Wayne Shorter … XTC） | 30 | r34 | ✅ 上線 30（前台 30；無留置；主線補查 Chairs Missing、Black Sea、All Seeing Eye、綠專輯、Whitney 首張、Wiley、Kempff 全集；Bruckner 1944、Kempff 舒曼、Médée、Indes galantes 薄寫；CURATED 0） |
+| rw-068 | 經典度≥4（Yazoo … 2NE1） | 30 | r34 | ✅ 上線 30（前台 30；無留置；主線補查 Οδός Ονείρων、Pop Mechanics、ไมโคร；1000 Eyes《Duality》薄寫 172、Μικρούτσικος、Mravinsky 5、Пугачёва、ไมโคร 2 等聲音薄寫；**待店主處理：Mravinsky 蕭五 seed 年份 1992 是發行年、錄音 1983–84**；CURATED 0） |
 | rw-069 | 經典度≥4（311 … Academy of St Martin in the Fields Chamber Ensemble） | 30 | r35 | ✅ 上線 30（前台 30；無留置；主線補查 Abbey Lincoln、Ab-Soul；702、A Filetta、Ibrahim《Africa》、Abdel Halim、ASMF Mendelssohn 薄寫；A Silver Mt. Zion 盤名 86 字無《》留殘；Discogs API 本日 401；CURATED 0） |
 | rw-070 | 經典度≥4（Accept … Alan Hawkshaw / Keith Mansfield） | 30 | r35 | ✅ 上線 30（前台 30；無留置；主線補查 Picking Up the Pieces；Aisha、AKLO、Picking Up the Pieces 薄寫，Boult Enigma／After 7 聲音薄寫；Boult Enigma 是 1962 World Record Club 版非 EMI；CURATED 0） |
 | rw-071 | 經典度≥4（Alan Hovhaness … Alkaline Trio） | 30 | r36 | ✅ 上線 30（前台 30；無留置；主線補查 Goyescas、Iberia、Love's Deep Ocean、Ghosts、Brendel Schubert、Más、Witches' Brew、Shree Rag；Deller《Dido》、Brendel Diabelli 聲音薄寫；CURATED 0） |
