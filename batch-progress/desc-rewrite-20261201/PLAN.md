@@ -161,8 +161,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-114 | 經典度≥4（Hunters & Collectors … Immanuel Wilkins） | 30 | | |
 | rw-115 | 經典度≥4（Immortal Technique … Isis） | 30 | | |
 | rw-116 | 經典度≥4（Israel Vibration … James Booker） | 30 | | |
-| rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | | |
-| rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | | |
+| rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Junco Partner、Places、Rides Again、Gentlemen Take Polaroids、Metropolis；Booker 2、There It Is、Ehnes 故事、Snowtown／Caussimon 聲音薄寫；審稿 17 處（補《》壓字數）；CURATED 0） |
+| rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Rabbit Fur Coat、Ice Man Cometh、Landscapes、Farewell Angelina、For Django；Jim Spencer 薄寫 163、Carter／jinsang／Rogers 薄寫；審稿 8 處；CURATED 0） |
 | rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | | |
 | rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | | |
 | rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | | |
