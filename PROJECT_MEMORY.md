@@ -7,6 +7,7 @@
 - 無留置；無待店主處理。WebSearch 本工作階段 75 次。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{39,40}.json,kv-before-rw-1{39,40}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{39,40}*`、onboarding manifest 36 處。
 - **驗證**：`rw.mjs qa` 兩批 0 問題（殘留無《》照前例）；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2（首讀傳播延遲約一分鐘）、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-135、rw-136 上線（60 張，r68）
 
 - **rw-135**（Max Romeo、Vengerov、Maxine Brown、Maxïmo Park、Maze 4、Mazhar ve Fuat、Mazzy Star、MC5、McCoy Tyner 3、Mdou Moctar、Me'Shell 2、Meat Loaf 2、Medhane、Medicine、mei ehara、Melanie Martinez、Melody Gardot、Melody's Echo Chamber、Melvin Sparks、Melvins、Memphis Minnie、Memphis Slim、Mercan Dede）上線 30；主線補查 mei ehara、Melvin Sparks、Peace Beyond Passion、Max Romeo、Maze《Golden Time》；審稿改 7 張（4 張補《》、Memphis Minnie 去重複、Bat Out of Hell II 鉤子講清是 Steinman 的歌詞本）。
