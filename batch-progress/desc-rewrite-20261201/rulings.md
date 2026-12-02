@@ -2292,6 +2292,30 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 10 處。
 - 本工作階段（r55）WebSearch 合計 78 次（研究層 rw-109 31、rw-110 37，主線 10）。
 
+## rw-111（30 張，經典度≥4：H.O.T.、Haikara、Hailu Mergia、HAIM、Haken、Hal Galper、Hallucinator、Halou、Hamiet Bluiett、Hamza El Din、Hank Ballard、Hank Williams 2、Rosbaud《Moses und Aron》、Zimmer & Gerrard《Gladiator》、Happy Mondays 2、Haranga、Harlem River Drive、Arlen《The Wizard of Oz》、Harold Land、Harold Melvin & the Blue Notes 4、Belafonte／Makeba、Harry Chapin、Harry Styles、Hatfield and the North、Haustor《Bolero》）— r56（claude/desc-rewrite-r56）
+
+- 研究：3 支 Sonnet，WebSearch 12＋9＋9＝30 次；none 0。AllMusic、Progarchives、Discogs 網頁、Pitchfork、BBC 多半 403。
+- **主線補查**（extended WebSearch 1 次＋抓頁代理 9 頁，facts 標【主線補查】）：Galper《Reach Out!》（halgalper.com Cadence 口述史：modal／intervallic 曲子、五聲音階工作坊、NEA 補助組團）→ story、sound ok；Bluiett《Ebu》（維基：四重奏編制、Kelsey 評語）；Harold Melvin《Wake Up Everybody》（維基＋Derek's Music Blog 逐曲聲音）→ sound ok；《I Miss You》《Black & Blue》（維基人員欄、編曲）；Belafonte／Makeba（維基：錄音室錄成、科薩語祖魯語、Gwangwa 編曲）→ sound ok；Chapin（維基人員欄：西塔琴、大鍵琴、班卓琴、弦樂）；H.O.T.（維基：團員自寫、社會批判歌詞）。**薄寫上線**：Haranga 三塊、H.O.T. 聲音、Bluiett 故事、Rosbaud 錄音本身的聲音（改寫作品）、Black & Blue／I Miss You 故事。
+- 事實裁定：Haranga 確認為蒙古烏蘭巴托硬搖滾團，舊稿 Stonehenge、文化參贊、Mercedes、類比鼓無出處全刪；《Hank Williams Sings》維基 1951 年 11 月發行（卡單 1952，未改 seed）、伴奏寫納許維爾棚內樂手不寫 Drifting Cowboys；《Moanin' the Blues》是第二張也是最後一張錄音室專輯（舊稿「四個月後」錯）；Rosbaud 是 1954-03-12 漢堡 NWDR 音樂會首演錄音，不寫發行年（1957／58 兩說）；《The Wizard of Oz》是 1956 MGM 對白加音樂原聲 LP，舊稿「同一軌抽不出」無出處；Bummed 不寫藥丸數（舊稿 200、實為 500）；Pills 不寫鴉片與「預購即白金」；Harold Land 不寫「五重奏 1971 拆夥」；To Be True 不寫 Paige 加入年；Wake Up Everybody 不寫能源危機與連冠週數；Haustor 不寫 Subotić 1986 赴巴西（實為 1990）與火場救母帶；Belafonte／Makeba 不寫〈Nongqongqo〉點名曼德拉與得獎日期；Hamza 不寫 Dylan；HAIM 不寫 BBC Sound of 2013；Haken 不寫「簽進新廠牌的第一張」；Hailu Mergia 不寫 Walias 避審查引言。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 張 21 處，改動檔 `review-rw-111.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Hamza El Din《Al Oud》 | 「九首全是」→「曲子全是」 | 曲數雜項 |
+| 《Hank Williams Sings》 | 刪「八首」「八首裡五首是他自寫」→「其中他自寫的〈I Saw the Light〉與 Leon Payne 寫的〈Lost Highway〉」 | 曲數雜項；〈Lost Highway〉是 Leon Payne 作品（研究稿 b），原句易讀成 Williams 自寫 |
+| 《Moanin' the Blues》 | 「編出八首」→「編選」 | 曲數雜項 |
+| Haikara | 「常被點名」→「被樂評點名」；刪「鼓手兼敲管鐘」 | 單一樂評不寫「常被」；字數 |
+| 《Pills 'n' Thrills and Bellyaches》、Belafonte／Makeba、Hatfield、Harlem River Drive | 補《盤名》，再刪修飾語、後續句（收藏圈搶手貨、兩首長篇、Calyx 曲名、合唱和聲等）壓回 240 內 | QA 無《》；字數 |
+
+其餘逐張四問無改，研究稿逐條對過：團員開始自寫、芬蘭語黑暗前衛、計程車上練琴、家庭翻唱樂團、一座山的隱喻、Brecker 兄弟回來吹原聲、dub techno 推向聲音藝術、廠牌倒閉後的續作、最大的聲音、電機工程師與 Newport、坦帕的扭腰舞、怪曲子堆放處、Rose 喝咖啡、Sprechstimme、自創語言、住宿式錄音室遠離搖頭丸、在洛杉磯錄的 Madchester、鑼與小號手風琴、為了跨界、連對白一起的原聲、音量表打在紅區、主唱其實是 Pendergrass、全是抒情曲、壓不下去的 hi-hat、Pendergrass 的最後一張、流亡的 Makeba、妻子的詩、性與悲傷、Canterbury 超級樂團、Rundek 一人寫成。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-111.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（第一次輸出被 npm notice 截掉，重送一次確認 Success）；回讀 **30/30 一致**、`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+- **待店主處理**：Hank Williams《Hank Williams Sings》seed 年份 1952 疑為 1951（維基：1951 年 11 月 MGM 發行）。
+
 ## rw-097（30 張，經典度≥4：DIIV、Dilated Peoples、Dillinger、Dimenzió、Mitropoulos《Mahler 1》、Dinah Washington、Dinosaur、Dion、dip、Dipset、DIR EN GREY、Dire Straits 3、Disappears、Disclosure、Discordance Axis、Discus、Dismember、Disturbed、Dixie Chicks 4、Gillespie 2、DJ Food、DJ Jubilee、DJ Koze、DJ Pierre）— r49（claude/desc-rewrite-r49）
 
 - 研究：3 支 Sonnet，WebSearch 14＋10＋15＝39 次；none 0。AllMusic、Sputnik、Pitchfork、RYM、Discogs 網頁 403，Discogs API 401（要 token）。
