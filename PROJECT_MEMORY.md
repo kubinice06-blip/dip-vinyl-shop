@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-129、rw-130 上線（60 張，r65）
+
+- **rw-129**（Lindisfarne、Linea Aspera、LINION、Linkin Park 2、LKJ、Loueke、Lionel Richie、Lip Cream、Litfiba、Lithics、Little Feat、Little Richard、Little Simz、Little Sonny、Live、Lizzo、LL Cool J、Llorca、Lloyd、Logan Richardson、Lokua Kanza、Lol Coxhill、Loleatta、Lombard、Lonnie Johnson、Lonnie Smith、Lord Kitchener、Lords of the Underground、Loreena McKennitt）：上線 30（回讀 30/30（約兩分鐘後重讀）、前台 30/30，CURATED 0）；審稿改 25 張（寫作層第二句漏《盤名》24 張補齊並壓字數、Lindisfarne 鋼琴歸屬、Llorca 刪無出處比較）；主線補查 LINION、Lindisfarne、Lokua Kanza、Lombard、Lloyd。
+- **rw-130**（Lorraine Ellison、Los Prisioneros、Los Tigres、Lotte Lehmann、Lou Donaldson 2、Lou Rawls 2、Lou Reed《Berlin》、Louis Killen、Louis Smith、Farrenc 第三號、Lovage、Love Unlimited 2、lovesliescrushing、Lowell Fulson、Loyle Carner、Pavarotti 2、Lucio Dalla 2、LUCKI、Lucky Daye、Lucky Dube、Lucky Thompson、Lucy Dacus、Ludacris 2、Luedji Luna）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 3 張（Farrenc 讚語年份、Luedji Luna 不歸屬 Nina Simone、器材詞）；主線補查 Lucky Thompson、Word of Mouf、Lucky Dube、Ellison、Los Tigres。
+- 無留置；無待店主處理。WebSearch 本工作階段 80 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{29,30}.json,kv-before-rw-1{29,30}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{29,30}*`、onboarding manifest 40 處。
+- **驗證**：`rw.mjs qa` rw-129 0 問題、rw-130 殘留 1（器材詞「四軌錄音機」照前例保留）；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-143、rw-144 上線（60 張，r72）
 
 - **rw-143**（Norman Connors、Nosaj Thing、NoSo、Nouvelle Vague、Novalis、NSYNC、Nusrat、NxWorries、N’Dambi、O.C.、O.P. Nayyar 2、O.V. Wright 2、Oberon、Objekt、Ocean Colour Scene、Oddział Zamknięty、ODESZA、Of Monsters and Men、Oistrakh 等《Triple Concerto》、Okkervil River、ODB、Ola Belle Reed、Old and New Dreams、OCMS、Oleta Adams、Neuwirth《Orlando》、Olive、Mtukudzi）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 2 張 3 處（Triple Concerto 爭議與清單措辭、Kashmir Ki Kali 單一榜單）；主線補查 Ola Belle Reed、Oleta Adams、Tuku Music、N’Dambi、C.I.D.。

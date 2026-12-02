@@ -173,8 +173,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-126 | 經典度≥4（Krakatau … Laibach） | 30 | r63 | ✅ 上線 30（前台 30；無留置；主線補查 Extreme Aggression、KRS-One、Masur；Masur 無聲音段，Krakatau、Ballet Etudes、Déczi、La Paquera、La Rumeur、Labelle、Shaka Zulu 聲音薄寫；Elling 葛萊美為入圍；CURATED 0） |
 | rw-127 | 經典度≥4（Laika … Lee Morgan） | 30 | r64 | ✅ 上線 30（前台 30；無留置；主線補查 Lauge、Lakeside；Lauge 薄寫 195、Larry Graham、Norman 聲音薄寫；Melchior 釘不到版本以整體寫；CURATED 0） |
 | rw-128 | 經典度≥4（Lee Morgan … Lilys） | 30 | r64 | ✅ 上線 30（前台 30；無留置；主線補查 Lenine、Lilys、Lefthanded、Frizzell；Lefthanded、Frizzell 聲音薄寫，Stokowski 無故事段；Lena Horne 是 1994 Supper Club 實況；CURATED 0） |
-| rw-129 | 經典度≥4（Lindisfarne … Loreena McKennitt） | 30 | | |
-| rw-130 | 經典度≥4（Lorraine Ellison … Luedji Luna） | 30 | | |
+| rw-129 | 經典度≥4（Lindisfarne … Loreena McKennitt） | 30 | r65 | ✅ 上線 30（前台 30；無留置；主線補查 LINION、Lindisfarne、Lokua Kanza、Lombard、Lloyd；Lloyd、Kitchener、Lip Cream 薄寫；寫作層第二句漏《盤名》24 張審稿補齊；CURATED 0） |
+| rw-130 | 經典度≥4（Lorraine Ellison … Luedji Luna） | 30 | r65 | ✅ 上線 30（前台 30；無留置；主線補查 Lucky Thompson、Word of Mouf、Lucky Dube、Ellison、Los Tigres；Ellison、Los Tigres、Louis Smith、High C's 薄寫；Lehmann 釘 1946 Town Hall、Farrenc 只寫作品；CURATED 0） |
 | rw-131 | 經典度≥4（Luiz Bonfá … Maddy Prior & June Tabor） | 30 | r66 | ✅ 上線 30（前台 30；無留置；主線補查 Lull、Maceo《Us》、Mera Saaya、Mac DeMarco《2》、Verlaine et Rimbaud、Apoorva Raagangal；Maceo《Us》故事、Subbulakshmi 與 Apoorva Raagangal 聲音、Machinedrum 故事薄寫；Maceo《Us》品番實為 PE 6601；CURATED 0） |
 | rw-132 | 經典度≥4（Madlib … Marc Anthony） | 30 | r66 | ✅ 上線 30（前台 30；無留置；主線補查 寺下誠、Hadjidakis、MJQ、Left Alone、Madredeus；Magnolian、Madredeus、Mahalia 2、Hadjidakis、Tokyo Reverie、Manowar、MJQ 薄寫；Discogs API 現需 token；CURATED 0） |
 | rw-133 | 經典度≥4（Marc Houle … Marj Snyder） | 30 | r67 | ✅ 上線 30（前台 30；無留置；主線補查 Bliziński、Marden Hill、Marius Popp；Yudina 薄寫 199，Anderson、Horne、Snyder、del Monaco、Sumner 等薄寫；CURATED 0） |
