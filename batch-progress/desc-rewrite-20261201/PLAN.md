@@ -147,8 +147,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-100 | 經典度≥4（Earl Klugh … Electric Youth） | 30 | | |
 | rw-101 | 經典度≥4（Electrico … Enno Poppe） | 30 | | |
 | rw-102 | 經典度≥4（Enrique Iglesias … Estrella Morente） | 30 | | |
-| rw-103 | 經典度≥4（Ethel Smyth … Fantastic Negrito） | 30 | | |
-| rw-104 | 經典度≥4（Fantastic Plastic Machine … FKJ） | 30 | | |
+| rw-103 | 經典度≥4（Ethel Smyth … Fantastic Negrito） | 30 | r52 | ✅ 上線 30（前台 30；無留置；主線補查 Fall Out Boy 2、Falco 3、Jochum 第七號；Etnica、Jochum 第五號／Te Deum、Ysaÿe、Olmerová、Demarczyk、EXO 等薄寫；Smyth、Fanny Mendelssohn 作品卡只寫作品；CURATED 0） |
+| rw-104 | 經典度≥4（Fantastic Plastic Machine … FKJ） | 30 | r52 | ✅ 上線 30（前台 30；無留置；主線補查 Elizium；FPM、Fates Warning、Navarro、Fenin、Fricsay、Utrera 姊妹、Fila Brazillia 薄寫；Weingartner 改寫為 1924–40 分次累積；CURATED 0） |
 | rw-105 | 經典度≥4（Fleetwood Mac … Frank Loesser） | 30 | | |
 | rw-106 | 經典度≥4（Frank Lowe … Front Line Assembly） | 30 | | |
 | rw-107 | 經典度≥4（Frànçois & The Atlas Mountains … Gary Burton & Chick Corea） | 30 | | |

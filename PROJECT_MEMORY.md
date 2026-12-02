@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-103、rw-104 上線（60 張，r52）
+
+- **rw-103**（Ethel Smyth、Etnica、Jochum 4、Ormandy、Ysaÿe、Eva Olmerová、Everclear、Svetlanov、Evoken、Ewa Demarczyk、MacColl、EXO、Explosions in the Sky、Eyedea & Abilities、Eyeless in Gaza、f(x)、Faces、Faith Evans、Faith Hill、Faithless、Falco 2、Fall Out Boy 2、Fanfare Ciocărlia、Fanny Mendelssohn、Fantastic Negrito）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；審稿改 6 張 6 處。MacColl 卡實為 Folkways 1964 Vol. 2 MacColl 獨唱（卡名掛 & A.L. Lloyd，未改 seed）。
+- **rw-104**（Fantastic Plastic Machine、Farmers Manual、Fates Warning、Fats Domino、Fats Navarro、Faust、Fear、Federico Aubele、Feist 2、Fela 2、Weingartner、Fenin、Fennesz、Chaliapin、Fricsay、Fergus McCreadie 2、Utrera 姊妹、Fever Ray、Fields of the Nephilim、Fila Brazillia、Fiona Apple、Fire! Orchestra、First Aid Kit、Fishmans、FKA twigs 2、FKJ）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；審稿改 6 張 8 處。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{3,4}.json,kv-before-rw-10{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 僅剩古典／長盤名無《》與一處鉤子「版本」誤判；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 71 次（研究 65、主線 6）。
+
 ### 2026-12-02｜dip-vinyl-shop｜game-lab v6：店主 11-28 試玩回饋九條分四段做完上線（背景音樂、切磋改路人、挖寶攤、聲望不補滿＋耐聽第一場、王牌＝輔助牌＋debuff＋養成＋開局 5 張、手牌排法、熟客冷知識、新發燒配件 11 件）
 
 - **背景**：店主 11-28 試玩回饋九條（scratchpad `v6/PLAN.md`）＋11-30、12-01 追加（手牌排法、王牌獨立一格、老闆提示一直跳、「輔助牌讓對手牌組少一兩張…朝 debuff 想」）。分四段在預覽分支 `claude/v6-play`（claude-v6-play.dip-vinyl-shop.pages.dev）讓店主逐段試玩，12-02 店主「繼續做完」＝第 3 段點頭、第 4 段做完直接拼裝上線。各段報告 scratchpad `v6/s1～s4/FINAL.md`、裁定 `v6/PLAN.md`。

@@ -2175,3 +2175,28 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-103.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（送了兩次同一檔，冪等）；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
+
+## rw-104（30 張，經典度≥4：Fantastic Plastic Machine、Farmers Manual、Fates Warning、Fats Domino、Fats Navarro、Faust、Fear、Federico Aubele、Feist 2、Fela 2、Weingartner、Fenin、Fennesz、Chaliapin、Fricsay、Fergus McCreadie 2、Utrera 姊妹、Fever Ray、Fields of the Nephilim、Fila Brazillia、Fiona Apple、Fire! Orchestra、First Aid Kit、Fishmans、FKA twigs 2、FKJ）— r52
+
+- 研究：3 支 Sonnet，WebSearch 12＋11＋11＝34 次；none 0。AllMusic、Pitchfork、Progarchives、Qobuz、Discogs、Slant 403；Rune Grammofon 廠牌頁 404；touchmusic.org.uk 被轉址到可疑網站，未跟進。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：Fields of the Nephilim《Elizium》（Trouser Press Fasolino：Sisters of Mercy＋Morricone、比前作圓滑、McCoy 唱法柔和、類合唱效果；Louder：經典陣容最後一張）→ sound ok；Fantastic Plastic Machine 日文搜尋無新料。**薄寫上線**：FPM 故事、Fates Warning 故事、Navarro 聲音、Fenin 故事、Fricsay 聲音（只一篇 MusicWeb）、Utrera 姊妹（聲音寫兩人唱法）、Fila Brazillia 故事、Fire! 故事、Lion's Roar 故事。
+- 事實裁定：Faust 定價只當一句故事，不寫榜位、虧損、銷量、便士數、封面作者（各來源互相矛盾）；Fear 不寫 SNL 細節與薩克斯風手；Fats Domino 曲名照 LP〈Ain't It a Shame〉；Navarro 發行年 1951／1952 兩說不寫；Aubele 不寫「五位歌手」「小號」「邦戈康加」；Feist 不寫 Colin Stetson、Polaris 首位女性、銷量榜位葛萊美提名數；Weingartner 寫成 1924–1940 分次累積的第一套同一指揮全集，不寫成 1930 年代單一套；Chaliapin 是 1928/7 柯芬園實況選段、只他唱俄文；Fricsay 是德語版 DG 錄音室錄音，不寫「一道比一道亮」（劇本第六門後轉暗）與「隔年發行」；Utrera 姊妹年份 1967／1970／1979 衝突不寫；Fenin 不寫「轉去做 dub techno」（廠牌明說是老派 dub 手法）與 Stavöstrand 並列；McCreadie 不寫製作／版權歸屬與發行月份；Fever Ray 全文避開性別代詞（Dreijer 現用 they／them），不寫蠟像致詞、Grammis 抵制；Fila Brazillia 不寫團名由來、週年版；Fiona Apple 不寫泡棉蘋果與 Free Fiona；First Aid Kit Polar 典禮唱〈Red Dirt Girl〉；Fishmans 盤名寫《宇宙 日本 世田谷》，不寫標題由大到小、世田谷住地，柏原讓 1998 年 12 月離團；FKJ 不寫 13／14 歲故事；Elizium 錄音不只船屋；LP1 不寫 Arca 共製（來源衝突）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 8 處（含壓字數），改動檔 `review-rw-104.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Farmers Manual《Explorers_We》 | 「內設 60 個起始點」→「切出許多起始點」 | 起始點數近似軌數，屬雜項；保留隨機播放概念 |
+| Fennesz《Black Sea》 | 「〈Glide〉…合錄，尾段的原聲吉他帶凱爾特味」→「…合錄；專輯尾段的原聲吉他…」 | RA：凱爾特味在專輯最後兩首，不是〈Glide〉尾段 |
+| Fergus McCreadie《Forest Floor》 | 「Dollar寫下」→「Dollar 寫下」 | 漏空格 |
+| Fishmans《宇宙 日本 世田谷》 | 鉤子「ZAK 錄這批歌時」→「錄到〈Daydream〉時，工程師 ZAK…」；「鳥鳴、彈指與原音吉他」→「鳥鳴與原音吉他」 | 英文維基：ZAK 是錄〈Daydream〉時感到終結；壓回 240 |
+| FKA twigs《LP1》 | 「twigs 主導製作」→「twigs 與多位製作人共同製作」 | 研究稿：與 Arca、Clams Casino、Epworth 等共同製作 |
+| Fats Navarro《Memorial Album》 | 首兩句重組：鉤子「1950 年 Fats Navarro 死於肺結核，得年 26。」＋「《Fats Navarro Memorial Album》是 Blue Note 為他編的紀念盤…他被視為 bebop 小號的先驅」，刪 Clifford Brown／Lee Morgan 影響名單 | 補《》、鉤子加權 ≤50、壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：森巴取樣與迪斯可人聲、正弦波大屠殺與 PKD、Blind Guardian 改名、「彈了十五年的 R&B」、私人錄音帶剪成唱片與 The Wire 拼貼最佳示範、Spheeris 紀錄片促成簽約、母親清唱〈Malena〉與往返華盛頓九次、Big Sur 兩座柴爐、La Frette 不戴耳機、泥地混戰與 Turntable Lab「第一張真正經典」、Baker 穿越撒哈拉與 Rolling Stone 50 佳現場、Columbia 百年紀念最後五首、老派錄音室 dub、海鳥被噪音吞沒、只他唱俄文、上過 Bartók 的課、蘇格蘭的音符爵士的手法、封鎖期搬回 Dollar、soleá 與 bulerías、洗碗機清潔錠、連續長曲構想與 Andy Jackson、取樣與現場演奏交織、兩個版本與紐約抗議、Fylkingen 28 人、Mogis 主動聯絡、走音合成器、六顆纖維瘤、一百首挑十二。30 張前四字互異。QA 殘留：Weingartner、Fricsay、Utrera 姊妹無《》（作品名／長盤名，照前例）；Fiona Apple 鉤子「版本」為誤判——兩版錄音與外流就是故事核心。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-104.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。

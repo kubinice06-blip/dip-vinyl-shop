@@ -1,4 +1,50 @@
 [
-{"key":"farmers manual|explorers_we","old":"主碟是一整段不間斷的錄音，內設 60 個起始點，設計成用隨機播放跳著聽。","new":"主碟是一整段不間斷的錄音，切出許多起始點，設計成用隨機播放跳著聽。","why":"起始點數量近似軌數，屬雜項；保留隨機播放的概念"},
-{"key":"fennesz|black sea","old":"〈Glide〉是與 Rosy Parlane 在巴黎現場合錄，尾段的原聲吉他帶淡淡凱爾特味。","new":"〈Glide〉是與 Rosy Parlane 在巴黎現場合錄；專輯尾段的原聲吉他帶淡淡凱爾特味。","why":"RA：凱爾特味的原聲吉他在專輯最後兩首，不是〈Glide〉的尾段"}
+ {
+  "key": "farmers manual|explorers_we",
+  "old": "主碟是一整段不間斷的錄音，內設 60 個起始點，設計成用隨機播放跳著聽。",
+  "new": "主碟是一整段不間斷的錄音，切出許多起始點，設計成用隨機播放跳著聽。",
+  "why": "起始點數量近似軌數，屬雜項；保留隨機播放的概念"
+ },
+ {
+  "key": "fennesz|black sea",
+  "old": "〈Glide〉是與 Rosy Parlane 在巴黎現場合錄，尾段的原聲吉他帶淡淡凱爾特味。",
+  "new": "〈Glide〉是與 Rosy Parlane 在巴黎現場合錄；專輯尾段的原聲吉他帶淡淡凱爾特味。",
+  "why": "RA：凱爾特味的原聲吉他在專輯最後兩首，不是〈Glide〉的尾段"
+ },
+ {
+  "key": "fergus mccreadie|forest floor",
+  "old": "搬回家鄉 Dollar寫下",
+  "new": "搬回家鄉 Dollar 寫下",
+  "why": "中英間漏空格"
+ },
+ {
+  "key": "fishmans|uchu nippon setagaya",
+  "old": "工程師 ZAK 錄這批歌時，已感到樂團的終結將至。",
+  "new": "錄到〈Daydream〉時，工程師 ZAK 已感到樂團的終結將至。",
+  "why": "英文維基：ZAK 是在錄〈Daydream〉時感到終結，原句泛化成整批歌"
+ },
+ {
+  "key": "fka twigs|lp1",
+  "old": "twigs 主導製作",
+  "new": "twigs 與多位製作人共同製作",
+  "why": "研究稿：她與 Arca、Clams Casino、Epworth 等共同製作，「主導」無出處"
+ },
+ {
+  "key": "fishmans|uchu nippon setagaya",
+  "old": "鳥鳴、彈指與原音吉他",
+  "new": "鳥鳴與原音吉他",
+  "why": "壓回 240"
+ },
+ {
+  "key": "fats navarro|fats navarro memorial album",
+  "old": "Blue Note 替他編了這張紀念盤。收錄他 1947 至 1949 年在 Blue Note 的四場錄音；他被視為 bebop 即興的先驅，影響了 Clifford Brown 與 Lee Morgan。",
+  "new": "Blue Note 替他編了《Fats Navarro Memorial Album》，收錄他 1947 至 1949 年在 Blue Note 的四場錄音。",
+  "why": "補《》、壓字數（刪影響名單）"
+ },
+ {
+  "key": "fats navarro|fats navarro memorial album",
+  "old": "1950 年 Fats Navarro 死於肺結核，Blue Note 替他編了《Fats Navarro Memorial Album》，收錄他 1947 至 1949 年在 Blue Note 的四場錄音。",
+  "new": "1950 年 Fats Navarro 死於肺結核，得年 26。《Fats Navarro Memorial Album》是 Blue Note 為他編的紀念盤，收錄他 1947 至 1949 年在 Blue Note 的四場錄音；他被視為 bebop 小號的先驅。",
+  "why": "鉤子拆短（加權 ≤50）"
+ }
 ]
