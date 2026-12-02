@@ -1334,6 +1334,52 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
 
+## rw-069（30 張，經典度≥4：311、5uu's、6LACK、702、808 State、8Ball & MJG 2、:Of the Wand & the Moon:、:wumpscut:、A Filetta、APBS、A Silver Mt. Zion、ATCQ 2、AWVFTS、A$AP Rocky、a-ha、A. R. Rahman、A.R. Kane、Aaliyah 2、Ab-Soul、Abbey Lincoln、Abbhama、Abdel Halim Hafez、Abdullah Ibrahim 2、AC/DC 2、ASMF Chamber Ensemble）— r35（claude/desc-rewrite-r35）
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋11＝35 次；none 0（Ibrahim《Africa - Tears and Laughter》story none）。AllMusic、Sputnik、Prog Archives、Qobuz 403；**Discogs API 本日回 401**（不再是免 token 突破口，rw-070 起派工詞註明不用）。
+- **主線補查**（WebSearch 6 次，facts 標【主線補查】）：Abbey Lincoln（Jazz Journal Andy Hamilton：Freedom Now 續作、唱在拍子後、Bessie Smith 式藍調、Dolphy 四樣樂器）→ story／sound ok；Ab-Soul（XXL、Exclaim、AllHipHop：Digi+Phonics、陰森與靈魂味、AM 電台靈魂樂）→ sound ok；Ibrahim《Africa》、A Filetta、A Silver Mt. Zion、702 搜尋無新增。**702、A Filetta、Ibrahim《Africa》、Abdel Halim、ASMF Mendelssohn 薄寫上線。**
+- 事實裁定：Abdel Halim《La Takzebi》身分（1975？是否單曲長版）釘不到，只寫歌曲來歷與 1962 首唱；Bombay 不寫發行日（舊稿 3/10 是上映日）、無台灣通行片名用原名；ASMF 不寫「為八重奏成立」與創立年；Abbhama 寫「1978 年錄成」、不寫借用名單；AC/DC 不寫榜位認證；舊稿查無出處的 6LACK 5000 美元、8Ball 榜位金唱片、:wumpscut: Pipeline DJ、5uu's 1984 組團、a-ha 初版 300 張等一律不寫；Ibrahim《Water》不寫改名流亡傳記。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 8 處，改動檔 `review-rw-069.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 808 State《Ex:El》 | 「Björk 主動找上曼徹斯特」→「找上 808 State」 | 主詞錯置 |
+| AC/DC《Let There Be Rock》 | 「要了一整張吉他 riff」→「錄出」 | 語意不明 |
+| :Of the Wand & the Moon: | 第二句補《:Emptiness:Emptiness:Emptiness:》；刪「以長年樂迷身分」「長曲裡還有取樣人聲與軍樂式打擊」 | QA 無《》；壓回 240 |
+| AWVFTS | 第二句補《A Winged Victory for the Sullen》；刪柏林教堂與廣播大樓 | QA 無《》；壓字數 |
+| ASMF Mendelssohn | 《弦樂八重奏》《弦樂五重奏》補《》 | rw-048 前例 |
+| A Silver Mt. Zion | 句讀；**QA「無《》」留殘**——盤名 86 字，補全名後 255 字以上，照 Scott Ross 前例不硬加 | 字數 |
+
+其餘逐張四問無改，研究稿逐條對過：饒舌搖滾雷鬼與 Ron Saint Germain、Kerman 三人重組與 Bob Drake、五年舊約與 trap 化 R&B、Missy 寫給 TLC、Björk 即興人聲與七九和弦、T-Mix 一人製作、Stax 取樣與 MC Breed、盧恩與營火田野錄音、德語配音取樣與 Skinny Puppy、蕨類團名、Death By Audio 踏板、愛犬 Wanda、團內化學已死與 The Ummah、洗腎與 Q-Tip 家錄音室、角色互換與大鋼琴、取樣不肯刪、老合成器等半小時與 Fairlight、Ratnam 沉默五分鐘與 Jaijaiwanti、dream pop 一詞、拍吸血鬼片與 Static Major、與 Kelly 切割與 Timbaland、女友過世與 SOPA、Freedom Now 續作、印尼最佳專輯榜與卡帶、Najat 先唱、斯圖加特四重奏、Ekaya 七重奏、Beany and Cecil 台詞、Albert Studios 兩週、16 歲八重奏。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-069.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+
+## rw-070（30 張，經典度≥4：Accept 2、Ace of Base、Acetone、Acopia、Actress、Adele 2、Adele Sebastian、Boult 3、Affinity、African Head Charge、After 7、After Dinner、Aga Zaryan 2、Against Me!、AI、Aim、Aimee Mann、Air、Airplay、Aisha、AKLO、Al B. Sure!、Alabama Shakes 2、Hawkshaw / Mansfield）— r35
+
+- 研究：3 支 Sonnet，WebSearch 10＋15＋13＝38 次；none 0。AllMusic、Pitchfork、BBC、Uncut、Tower.jp 403／503；Discogs API 401 依派工未用。
+- **主線補查**（WebSearch 2 次）：Aga Zaryan《Picking Up the Pieces》（維基、polish-jazz、press kit：洛杉磯錄音、波蘭榜冠軍、〈Here's to Life〉、Koonse、Horn／Mitchell 比較）→ 補 facts；Aisha 只查到 Dubroom 既有內容。**Aisha、AKLO、Picking Up the Pieces、Boult Enigma（聲音）、After 7（聲音）、Adele Sebastian（故事）薄寫上線。**
+- 事實裁定：Boult《Enigma》是 1961 錄、1962 World Record Club 版（倫敦愛樂），不是 EMI，1970 版評語不套用；《Planets》寫 1978 晚年重錄、不寫第幾次；《London Symphony》只寫 1918 修訂版淵源；Acopia 是第二張、Acetone 是第三張；Adele《25》舊稿致詞、連坐週數、首週銷量、鑽石不寫；Adele Sebastian 不寫死因（腎衰竭／狼瘡兩說）；Al B. Sure! 主製作 Kyle West 與本人、Teddy Riley 兩首；Against Me! 舊稿「鼓手錄完只差人聲離團」更正為 Weinberg 離團、2013 重錄；Alabama Shakes 不寫葛萊美提名數與 debut 名次；AKLO 不寫混血、三語、製作人；Aisha 不寫年份（1986／1987／1988 三說）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-070.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Accept《Balls to the Wall》 | 鉤子「在美國唯一拿到金唱片的 Accept 專輯」→「Accept 把人權與受壓迫的少數寫進歌詞，再用中速重拍和整團吼出來的副歌唱出來」；正文刪重複的人權句 | 鉤子用認證是銷量雜項，改取概念（研究稿 Hoffmann、Kaufmann 自述） |
+| Airplay | 〈After the Love Has Gone〉「出自兩人之手」→「有兩人參與寫作」 | 該曲與 Bill Champlin 合寫 |
+| Hawkshaw / Mansfield | 「KPM  1969」雙空格 | fix-spacing |
+
+其餘逐張四問無改，研究稿逐條對過：人工心臟報導與 Dierks、合成器切分吉他與牙買加鄰居、slowcore 標籤與半速、與日常脫節與家中自製、《創世紀》《失樂園》與 sidechain、MySpace 示範帶、不再寫分手歌與 Kurstin、Tapscott 大樂團與馬林巴、Elgar 來信、首演前兩小時見總譜、豎琴西敏寺鐘聲與 H. G. Wells、Ronnie Scott 經紀與 John Paul Jones 編曲、田野吟唱與 Bonjo、Babyface 兄弟與 Fairlight／DX7、O'Rourke／Zorn 稱讚與 Haco、Miłosz 詩選與 Tokaj、沒有鋼琴也沒有鼓、跨性別與鼓重錄、麥克風成癮與首登紅白、電影對白取樣與 Grand Central、唱片公司嫌沒主打與 Jon Brion、Threadgill 換樂器與 Penguin Core Collection、Toto 走紅與 Porcaro、父親 sound system 與 The Orb 取樣、WOOFIN' 最佳饒舌手、表哥 Juno-106、樂器串音與 Space Echo、暖氣爐變弦樂、圖書館音樂與 NFL Films。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-070.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀兩次 0/30（傳播延遲），約 2 分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r35）WebSearch 合計 81 次（研究層 rw-069 35、rw-070 38，主線 8）。
+
 ## rw-063（30 張，經典度≥4：Monk 6、Thin Lizzy、Thinking Plague、Beecham 2、Throbbing Gristle 2、Thursday、Tina Turner、TLC 3、Tom Zé 3、Ton Steine Scherben 2、Tony Oxley、Tony Scott、Toots and the Maytals 2、Tortoise 2、Toto、Tracy Chapman）— r32（claude/desc-rewrite-r32）
 
 - 研究：3 支 Sonnet，WebSearch 11＋3＋7＝21 次；none 0。AllMusic、Pitchfork、Progarchives（Cloudflare 驗證頁）、Gramophone、Stereophile 403／503。

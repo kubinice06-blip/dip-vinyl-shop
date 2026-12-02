@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-069、rw-070 上線（60 張，r35）
+
+- **rw-069**（Tribe 2、Aaliyah 2、8Ball & MJG 2、Abdullah Ibrahim 2、AC/DC 2、311、5uu's、6LACK、702、808 State、:Of the Wand & the Moon:、:wumpscut:、A Filetta、APBS、A Silver Mt. Zion、AWVFTS、A$AP Rocky、a-ha、Rahman《Bombay》、A.R. Kane、Ab-Soul、Abbey Lincoln、Abbhama、Abdel Halim Hafez、ASMF Mendelssohn）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 8 處；A Silver Mt. Zion 盤名 86 字無《》留殘。
+- **rw-070**（Boult 3、Accept 2、Adele 2、Aga Zaryan 2、Alabama Shakes 2、Ace of Base、Acetone、Acopia、Actress、Adele Sebastian、Affinity、African Head Charge、After 7、After Dinner、Against Me!、AI、Aim、Aimee Mann、Air、Airplay、Aisha、AKLO、Al B. Sure!、Hawkshaw / Mansfield）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處（Accept 金唱片鉤子改概念、Airplay 合寫者）。
+- **注意**：Discogs API（masters／releases）本日回 401，PLAN「不吃額度的突破口」暫失效。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{69,70}.json,kv-before-rw-0{69,70}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{69,70}*`、onboarding manifest 同步 24 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-069 剩 A Silver Mt. Zion 無《》）；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 81 次。
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-063、rw-064 上線（60 張，r32）
 
 - **rw-063**（Monk 6、TLC 3、Tom Zé 3、Beecham 2、Throbbing Gristle 2、Ton Steine Scherben 2、Toots 2、Tortoise 2、Thin Lizzy、Thinking Plague、Thursday、Tina Turner、Tony Oxley、Tony Scott、Toto、Tracy Chapman）：上線 30（回讀 30/30、前台 30/30，CURATED 0），無留置；主線審稿改 19 處（含 6 張補《》與壓字數）；TLC 首作、Tom Zé 首作聲音薄寫。

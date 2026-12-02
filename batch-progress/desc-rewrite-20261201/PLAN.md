@@ -113,8 +113,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-066 | 經典度≥4（Various Artists … Wayne Shorter） | 30 | | |
 | rw-067 | 經典度≥4（Wayne Shorter … XTC） | 30 | | |
 | rw-068 | 經典度≥4（Yazoo … 2NE1） | 30 | | |
-| rw-069 | 經典度≥4（311 … Academy of St Martin in the Fields Chamber Ensemble） | 30 | | |
-| rw-070 | 經典度≥4（Accept … Alan Hawkshaw / Keith Mansfield） | 30 | | |
+| rw-069 | 經典度≥4（311 … Academy of St Martin in the Fields Chamber Ensemble） | 30 | r35 | ✅ 上線 30（前台 30；無留置；主線補查 Abbey Lincoln、Ab-Soul；702、A Filetta、Ibrahim《Africa》、Abdel Halim、ASMF Mendelssohn 薄寫；A Silver Mt. Zion 盤名 86 字無《》留殘；Discogs API 本日 401；CURATED 0） |
+| rw-070 | 經典度≥4（Accept … Alan Hawkshaw / Keith Mansfield） | 30 | r35 | ✅ 上線 30（前台 30；無留置；主線補查 Picking Up the Pieces；Aisha、AKLO、Picking Up the Pieces 薄寫，Boult Enigma／After 7 聲音薄寫；Boult Enigma 是 1962 World Record Club 版非 EMI；CURATED 0） |
 | rw-071 | 經典度≥4（Alan Hovhaness … Alkaline Trio） | 30 | | |
 | rw-072 | 經典度≥4（All Saved Freak Band … Anathema） | 30 | | |
 | rw-073 | 經典度≥4（Anathema … Anthony Braxton） | 30 | | |
