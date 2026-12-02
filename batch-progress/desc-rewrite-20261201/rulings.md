@@ -2992,6 +2992,51 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+## rw-139（30 張，經典度≥4：Mor Thiam、Morcheeba、Rosenthal、Subotnick、Molelekwa、Mother Earth、Motherjane、Mott the Hoople、Motörhead、Mountain、Mournful Congregation、Mr Velcro Fastener、Mr. Bungle 2、Mr. Fingers 2、Mr. Sirius 2、mt. fujitive、Mtume、Muddy Waters 4、Muhal Richard Abrams 2、Muluken Melesse、Mumford & Sons、Muse 2）— r70（claude/desc-rewrite-r70）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋11＝31 次；none 0。Pitchfork、AllMusic、ProgArchives、Sputnik、disk union 403／404，Jazzman 商品頁 404。
+- **主線補查**（extended WebSearch 6 次＋web-fetch，facts 標【主線補查】）：Mother Earth（Ace 再發頁：錄音室計畫擴成類比大製作、Eugene McDaniels／Traffic／Maxayn 影響；Louder Than War、SHFL 聲音）→ story、sound ok；Mr. Sirius《Barren Dream》（Rock Sanctuary：宮武一人多樂器、定音鼓＋Mellotron、6/8 鋼琴琶音、12 弦＋長笛；Sound Chaser 手風琴）→ story、sound ok；Abrams《Colors》（Black Saint Bandcamp、Dave Holland 官網：逐首換編制、Holland 拉大提琴）、《Mama and Daddy》（RS Jazz Record Guide「黑人室內樂」）→ sound ok；Mott 補查無聲音樂評。**薄寫上線**：Rosenthal（版本釘不到，寫成 1928–1942 蕭邦錄音泛稱）、Mott 聲音（只寫 credits）、Mr Velcro Fastener 故事、mt. fujitive、Mr. Sirius《Dirge》故事、Muluken Melesse 聲音。
+- 事實裁定：Mr. Sirius 舊稿「沒有 Mellotron／Hammond」錯；Ammnesia 1989（非 1988），不寫「多一個 m」；Introduction 不寫 Robert Owens；Molelekwa 不寫年份與「最後一張」；Mother Earth 不寫年份（Ace 記 1994/2 發行）、不寫 Moog／Rhodes；Motherjane 吉他手是 Baiju MD；Mountain 不寫「鋼琴反覆重錄」「第四場演出」；Mr Velcro Fastener 不寫 Bunker／Clone；Mtume 是 James Mtume 1974 錄、1977 發；Sigh No More 不寫「被趕出錄音室」；Origin of Symmetry 不寫〈New Born〉假聲說；Colors 的 John Blake 是小提琴；Mama and Daddy 十人編制。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張，改動檔 `review-rw-139.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Mor Thiam | 「自費壓片」→「小量私壓」 | 研究稿是小廠 Rite 客製小量壓片，無「自費」出處 |
+| Mr. Sirius《Dirge》 | 刪「不再只是兩人計畫」 | 與《Barren Dream》稿「三人樂團」矛盾 |
+| Muddy Waters《Fathers and Sons》 | 刪 Billboard 200 前半，改補 Buddy Miles 結尾加入 | 榜位雜項 |
+| Muddy Waters《London Sessions》 | 「拿下 1972 年葛萊美獎」→寫明最佳民族或傳統民謠錄音獎 | 年份／屆次易混 |
+| Muse《Absolution》 | 刪英國首週冠軍 | 榜位，以專輯為主 |
+
+其餘逐張四問無改，研究稿逐條對過（火之鼓與飢荒募款、Jazzman 經 Akon 同意重發、Godfrey 兄弟 demo 與西塔琴／pedal steel、Rosenthal 1928–1942 約三小時、蘇美哀歌與 Buchla 委製、marabi 傳統與 Valdés／Purim、Baiju MD 與奇數拍、Bowie 之後自製、Carroll 兩天錄音室、Pappalardi 與長島 Cream、2003 錄 2005 發、圖爾庫兩個 Tatu、加州夢黑暗面與 Brian Wilson、飛碟與 Kagel、Juno-60／TR-909 與 2022 Alleviated 正式授權、MCA 首張、MPC 2000 XL 與 2025 重發、Sais 與 Body Sounds、四張 Muddy Waters 編制、Kyma 與游泳池錄鼓、Michio Kaku 與 Gilmour 船屋）。QA 殘留：Rosenthal（泛稱盤名）、Muluken Melesse（同名盤）無《》，照前例不加。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-139.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（送了兩次，第一次輸出被 npm notice 蓋住），首次回讀 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+## rw-140（30 張，經典度≥4：Music Emporium、Musica Antiqua Köln 2、Musiq Soulchild 2、Mute Beat、Mutiny、Muzsikás、MX-80 Sound、Mylène Farmer 2、Mystikal、Mystique、Márta Sebestyén、Mötley Crüe 2、Múm 2、Müzeyyen Senar、Mýa、M’bilia Bel 2、Nala Sinephro、Nanci Griffith、Nappy Roots、Nara Leão、Nas 3、Nat King Cole）— r70
+
+- 研究：3 支 Sonnet，WebSearch 13＋10＋11＝34 次；none 0。AllMusic、Metal Archives、Sputnik、Phoenix New Times、Americana UK 403，fr 維基部分頁 404，Discogs API 401。
+- **主線補查**（extended WebSearch 4 次，facts 標【主線補查】）：Mute Beat《Dub Wise》（Discogs master：1989 Overheat 初版、宮崎泉／King Tubby／Lee Perry／Bullwackie 分頭混音、樂手；1994 Pony Canyon 為再發，卡單 1989 正確）；Bach《Musical Offering》（medieval.org 六人編制、Amazon 編輯介紹各樂章編制變換）→ sound ok；Sebestyén《Apocrypha》（Chicago Reader、RootsWorld 電子光暈、AllMusic 三張匈牙利唱片、Discogs credits）→ story、sound ok；Senar（Deezer 曲目：藝術歌曲＋魯米利亞民謠＋tanbur／ud taksim）。**薄寫上線**：Mute Beat 故事與聲音、Muzsikás 聲音、Mystikal 故事、Senar（選輯，年份 1972／1977／2004 不一，正文不寫年份）、M’bilia Bel 2 張、Nat King Cole 聲音（只寫編制）。
+- 事實裁定：Music Emporium 不寫越南；Tafelmusik 不斷言精選／全集；Aijuswanaseing 不寫 demo 推銷、Def Jam 邀約；Mutiny 不寫歌詞單批評 Clinton；MX-80 只在歐洲發行；Farmer 不寫 MV 軼事；Mystique 是新加坡 NYHC 風硬核（非 metal）；Shout at the Devil 不寫「酒後開保時捷」；Yesterday Was Dramatic 不寫悶熱小房間與木工；Mýa 標題來源兩說不斷言；M’bilia Bel 舊稿倫敦現場、Upper Cut Club、藝名由來、布魯塞爾錄音全無出處不沿用；Nanci Griffith 葛萊美為 1994 得獎；Nappy Roots 不寫葛萊美入圍與白金；Life Is Good 葛萊美只寫入圍；Stillmatic 不寫榜位；Nat King Cole 是 1960《The Magic of Christmas》、1962 改名，不寫 1953 Nelson Riddle；Nara Leão 只寫移居巴黎。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 13 張，改動檔 `review-rw-140.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Music Emporium、Mutiny、Muzsikás、Múm《Yesterday》、Senar | 「這是／本作／這張是」→ 補《盤名》；Mutiny 刪 Columbia 與〈Give Up the Funk〉credit、Muzsikás 刪 Hungaroton／Hannibal；Music Emporium 刪催眠風琴收尾、Múm 刪 2019 週年版、Senar 刪「唱法最貼近」壓字數 | QA 無《》；廠牌、版本雜項 |
+| Juslisen、Let's Get Ready、Endlessness | 刪 Billboard 200／英國爵士榜冠軍 | 榜位，以專輯為主 |
+| Nat King Cole | 刪聖誕榜兩週冠軍與 RIAA 6 倍白金，留「1960 年代最暢銷的聖誕專輯」 | 榜位與認證雜項 |
+| Nappy Roots | 「是Nappy」補空格 | fix-spacing |
+
+其餘逐張四問無改，研究稿逐條對過（五屆手風琴冠軍與約 300 張、拉丁謎語卡農與 1979 慕尼黑、200 訂閱者與 1988 錄、灰狗巴士寫歌、Charlie Byrd 與 Meters 取樣、日本第一支 dub、黑人 Led Zeppelin 與 Syndrum、táncház 與特蘭西瓦尼亞、Bruce Anderson 鋸齒吉他、Baudelaire 與尺八、LA 九個月與《西藏生死書》、Neptunes 與 Curtis Mayfield 假音、Quality Control 與 Cro-Mags／Leeway、Cserepes duduk、Sixx 過量與溫哥華 Bob Rock、Sister 五角星、Galtarviti 燈塔、多爾瑪巴赫切宮五次、Mýa 出版公司與聲樂課、Super Mazembe 翻唱、L'Explosive 改名、三連音琶音與 21 位弦樂手、Dylan 口琴與 Prine 和聲、Bar-Kays、Tuca 與 Menescal、Escobar 化名與 Trackmasters、《Here, My Dear》與 No I.D.、Ether 與《The Source》五麥克風、Carmichael 編曲）。Dr. Feelgood 鉤子用「唯一的 Billboard 冠軍」屬地位鉤子、研究稿有出處，留。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-140.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
+- 本工作階段（r70）WebSearch 合計 75 次（研究層 rw-139 31、rw-140 34，主線 10）。
+
 ## rw-131（30 張，經典度≥4：Luiz Bonfá、Lull、Luna、Lupe Fiasco 2、Luther Vandross 3、Lykke Li、Lyn Collins、Léo Ferré 2、m-flo、M. Ward、M.O.P. 2、M.S. Subbulakshmi、M.S. Viswanathan、M83、Ma Rainey 2、Mac DeMarco 2、Mac Miller、Maceo Parker 2、Mach-Hommy、Machinedrum、Madan Mohan、Silly Sisters）— r66（claude/desc-rewrite-r66）
 
 - 研究：3 支 Sonnet，WebSearch 9＋12＋8＝29 次；none 0。Folkways、AllMusic、45worlds、jazzmusicarchives、Qobuz 403；**Discogs API 現在要 token（401）**，不再當突破口。
