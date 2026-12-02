@@ -131,8 +131,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-084 | 經典度≥4（BOØWY … Brown Eyed Soul） | 30 | | |
 | rw-085 | 經典度≥4（Bruno Mars … Burning Spear） | 30 | | |
 | rw-086 | 經典度≥4（Burzum … Camila Cabello） | 30 | | |
-| rw-087 | 經典度≥4（Camilla George … Cassandra Wilson） | 30 | | |
-| rw-088 | 經典度≥4（Cassandra Wilson … Chambao） | 30 | | |
+| rw-087 | 經典度≥4（Camilla George … Cassandra Wilson） | 30 | r44 | ✅ 上線 30（前台 30；無留置；主線補查 Alone Live at the Dug、I'm Just a Prisoner、Landcruising；Case、Prisoner 聲音、Gardel 合輯、Carminho 聲音、Cara Dillon／Hydroponic Garden／Cardi B 故事 薄寫；CURATED 0） |
+| rw-088 | 經典度≥4（Cassandra Wilson … Chambao） | 30 | r44 | ✅ 上線 30（前台 30；無留置；主線補查 All Change；Legaspi、Cem Karaca、La reina、Boomers、Chambao、Chabuca 聲音薄寫；**待店主處理：Cecil Taylor《Olu Iwa》seed 年份 1994 疑為 1986／87**；CURATED 0） |
 | rw-089 | 經典度≥4（Chamillionaire … Cher） | 30 | | |
 | rw-090 | 經典度≥4（Cheryl Lynn … Cirkus） | 30 | | |
 | rw-091 | 經典度≥4（Cities Last Broadcast … Conflict） | 30 | | |

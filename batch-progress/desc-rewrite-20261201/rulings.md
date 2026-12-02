@@ -1783,6 +1783,6 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 ### 上線
 
-- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-088.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀見下；`front-check` 見下。
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-088.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約兩分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 14 處。
 - 本工作階段（r44）WebSearch 合計 79 次（研究層 rw-087 35、rw-088 39，主線 5）。
