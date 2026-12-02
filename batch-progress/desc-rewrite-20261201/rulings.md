@@ -922,3 +922,26 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-045.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
+
+## rw-046（30 張，經典度≥4：LCD Soundsystem 2、Led Zeppelin 2、Lee Konitz、Leo Kottke、Leontyne Price 2、Lerner & Loewe 3、Les McCann & Eddie Harris、Lightnin' Rod、Lil Wayne 2、Linda Ronstadt 2、Lorde、Loretta Lynn、Loso、Louis Armstrong 2、Love Song、三大男高音、Lucinda Williams 2、Lucio Battisti 3、Morlot／Become Ocean）— r23（claude/desc-rewrite-r23）
+
+- 研究：3 支 Sonnet，WebSearch 9＋9＋8＝26 次；none 0。Pitchfork、AllMusic、Rolling Stone、Gramophone 403／402。
+- **主線補查**（英文維基 raw）：《Tha Carter III》（製作人陣容、〈Lollipop〉電音泡泡糖、〈Dr. Carter〉）、《Simple Dreams》（Zevon／Kaz／Souther、〈It's So Easy〉沿用編曲、與 Parton 合唱）→ sound 升 ok；《Heart Like a Wheel》（嗓音控制、國家錄音登錄）、《Tha Carter II》（freestyle 與夜店單曲並置、放克藍調伴奏）。Konitz 英文維基只有曲目與人員，contrafact 查不到，**寫成 Tristano 學派特徵**；Loso、三大男高音、Swiss Movement、Hustlers Convention、Knoxville 聲音或故事薄寫。
+- 事實裁定：音樂劇中文名只留《窈窕淑女》（台灣通行），《Brigadoon》《Camelot》中文譯名（《蓬島仙舞》《鳳宮劫美錄》）搜尋 2 次查不到台灣可證實來源，照 rw-038 Goblin 前例只用原名；Konitz 不寫 contrafact；《Aida》不寫謝幕 42 分鐘；《Knoxville》不寫幾天譜完、樂團名照研究稿（New Philharmonia／Philharmonia 有出入，正文只寫 Schippers 指揮）；《My Fair Lady》不寫 Harrison 音域；《Brigadoon》不寫「第一屆」東尼；Kottke 不寫首張／第二張；Swiss Movement 不寫 Varitone；Lorde 不寫「籌備 18 個月」（只是〈Green Light〉）；Loso 獎項是最佳雙人或團體（舊稿「最佳搖滾團體」錯）；《Emozioni》寫成 1968–70 單曲集（舊稿「第三張錄音室專輯」錯）；《Il mio canto libero》不寫冠軍週數；《Una donna per amico》不寫「放克與電子」；《Satch Plays Fats》不寫「只留兩部」；《Coal Miner's Daughter》正文寫 1971 年初發行（卡單年 1970，未改 seed 年份）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-046.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Leo Kottke《6- and 12-String Guitar》 | 刪「封面的犰狳讓它被叫作 Armadillo album。」 | 封套軼事屬雜項 |
+| Lerner & Loewe《Brigadoon》 | 「的音樂劇《蓬島仙舞》1947 年原卡司錄音」→「同名音樂劇的 1947 年原卡司錄音」 | 譯名只見中國大陸音樂平台，台灣通行名無法證實 |
+| Lerner & Loewe《Camelot》 | 「的亞瑟王音樂劇《鳳宮劫美錄》」→「同名亞瑟王音樂劇的」 | 譯名搜尋無可證實來源 |
+| Lucinda Williams《Car Wheels》 | 鉤子「第一版……重來的版本拿下葛萊美」→「在 Austin 錄好的專輯被……推翻，重錄之後才拿下葛萊美」 | QA 鉤子雜項詞「版本」；重錄是故事核心，內容不變 |
+
+其餘逐張四問無改，研究稿逐條對過：銀布錫箔包錄音室、告別六年後談結束、Page 自付錄音費、八首新歌近三面 LP、Parker 年代的獨特中音、一個下午照曲序錄完、Solti 為 RCA 到羅馬再錄、Agee 的田納西夏夜、一天錄完的第一張百萬 LP、開放五度模仿風笛與 RCA 首張原卡司、Jackie Kennedy 與 Camelot、Harris 的唯一指示、Sport 與 Spoon 的故事、外流與《The Leak》、沒副歌的 freestyle、翻唱登頂、最暢銷錄音室專輯、關於獨處、九段歌詞被刪、夢裡得到旋律、Handy 聽母帶落淚、與 Waller 同在 Erskine Tate 樂團、組團時都不是基督徒、世界盃決賽前一晚、第一次與整團現場同錄、兩地廠牌都嫌、科莫湖舊磨坊、騎馬米蘭到羅馬、只寫歌不彈琴、迴文結構。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-046.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+- 本工作階段（r23）WebSearch 合計 52 次（研究層 rw-045 24、rw-046 26，主線 2）。

@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-045、rw-046 上線（60 張，r23）
+
+- **rw-045**（Kendrick Lamar 4、KISS 4、King Crimson 3、Jarrett Standards Trio 2、Burrell 2、Killing Joke 2、King Diamond 2、Koes Plus 2、Songhai、Koes Bersaudara、Koffi、Kraftwerk、Kristofferson、Zimerman、Kyuss、Lana Del Rey、Laurie Anderson）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；主線審稿 9 處（Standards Vol. 2「三人首次同進錄音室」與 1977《Tales of Another》矛盾刪除、三張補《》、Lana「片名」→「盤名」）。
+- **rw-046**（Lerner & Loewe 3、Battisti 3、LCD 2、Led Zeppelin 2、Price 2、Lil Wayne 2、Ronstadt 2、Armstrong 2、Lucinda Williams 2、Konitz、Kottke、Lorde、Loretta Lynn、Loso、Love Song、三大男高音、Become Ocean 等）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；主線審稿 4 處（Kottke 封面軼事刪、《Brigadoon》《Camelot》中文譯名查不到只用原名、Car Wheels 鉤子）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{5,6}.json,kv-before-rw-04{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{5,6}*`、onboarding manifest 21 處。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀逐字一致、前台 60/60。WebSearch 52 次。無待店主處理（Loretta Lynn《Coal Miner's Daughter》卡年 1970、實際 1971 年初發行，正文照實，未改 seed）。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。
