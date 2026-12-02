@@ -127,8 +127,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-080 | 經典度≥4（Bill Callahan … Bismillah Khan） | 30 | | |
 | rw-081 | 經典度≥4（Björk … Bloodstone） | 30 | | |
 | rw-082 | 經典度≥4（Blossom Dearie … Bobby Womack） | 30 | | |
-| rw-083 | 經典度≥4（bodyslam … Boyz II Men） | 30 | | |
-| rw-084 | 經典度≥4（BOØWY … Brown Eyed Soul） | 30 | | |
+| rw-083 | 經典度≥4（bodyslam … Boyz II Men） | 30 | r42 | 進行中 |
+| rw-084 | 經典度≥4（BOØWY … Brown Eyed Soul） | 30 | r42 | 進行中 |
 | rw-085 | 經典度≥4（Bruno Mars … Burning Spear） | 30 | | |
 | rw-086 | 經典度≥4（Burzum … Camila Cabello） | 30 | | |
 | rw-087 | 經典度≥4（Camilla George … Cassandra Wilson） | 30 | | |
