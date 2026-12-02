@@ -2151,3 +2151,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-080.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` 傳播中先 13/30，再跑 **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
+
+## rw-101（30 張，經典度≥4：Electrico、Arvanitaki、Elektric Music、Eliane Elias、Elisabeth Schumann、Eliza Carthy、Ella Mai、Ellen Allien、Ellie Goulding、Elliott Smith、Eloy、Elton John 4、《獅子王》、Eluvium 2、Elvin Jones、Elvis、Emancipator、Feuermann、Embrace、Viklický 2、Kirkby & Rooley、Emmylou Harris、Empire of the Sun、En Vogue、Poppe）— r51（claude/desc-rewrite-r51）
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋9＝32 次；none 0。AllMusic、Pitchfork、Filmtracks、Gramophone 403；德維基 Ellen Allien 404。
+- **主線補查**（WebSearch 5 次＋WebFetch Cyclic Defrost 訪談，facts 標【主線補查】）：Eluvium《Copia》（Penny Black：捨吉他改銅管弦樂鋼琴、2006 夏錄）、《Talk Amongst the Trees》（PopMatters：吉他浸在迴圈裡）——兩張故事仍薄，Cooper 未逐張談概念，薄寫；En Vogue（Foster & McElroy 寫九首、公司一度不想發、Complex 和聲評語）→ story／sound 升 ok；Kirkby & Rooley 原盤樂評查不到，**薄寫上線**；Eliane Elias 編曲手法查不到，薄寫。
+- 事實裁定：Electrico 是新加坡樂團，COMPASS 年份不寫；Arvanitaki 不寫 oud；Eliane Elias 不寫「首度加入歌聲」（單一來源與他處矛盾）、AllMusic 評分兩說（四星／一星）評價不寫；Schumann 合輯版本、廠牌、年份查不到不寫，嗓音描述寫成她本人特質；Ella Mai 不寫第八支主打與 Mustard 看影片；Elliott Smith 不寫「只差人聲」；《Madman》不寫錄音四天；《獅子王》不寫 Zimmer 合成器打擊（只有搜尋摘要）與奧斯卡；Elvin Jones 不寫 Ronnie Scott；Emancipator 不寫 Thao Nguyen、發行日；Feuermann Haydn 樂團名不寫死；Embrace 九場；Viklický《Okno》鼓手 Vinton Johnson；Empire of the Sun 不寫廣告與榜位；En Vogue〈My Lovin'〉原創；Poppe 不寫微分音。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 13 張 19 處，改動檔 `review-rw-101.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Electrico、Eluvium《Talk》、Elvis、Emancipator、Embrace、Viklický 2 | 補《》 | 全文無《》 |
+| Eliane Elias | 刪「常被視為把巴西音樂與爵士接起來的一張」 | AllMusic 評分兩說 |
+| Schumann | 「一九二〇至四〇年代」→「1920 至 1940 年代」；後段「高而銀亮」→「偏高」 | 數字體例；與鉤子重複 |
+| Ellie Goulding、Elliott Smith | 刪英國榜第一、美國排名最高 | 榜位屬雜項 |
+| Kirkby & Rooley | 補 1989；「嗓音以清澈著稱，錄音維持近距離的室內規模」→「編制只有歌聲與魯特琴，回到 Dowland 歌曲原本在家中演唱的規模」 | 清澈／近距離評的是 Consort 全集，不套到本盤 |
+| Emancipator、Viklický 2 | 刪「氣氛沉思」「音色動機串起來」「製作人改安排」「同名曲重錄」壓回 240 內 | 補《》後超長 |
+
+其餘逐張四問無改：鉤子取自故事／概念／聲音／地位（改名重新開始、Dinkjian 寫整張、離開 Kraftwerk、17 歲隨 Jobim 巡演、銀亮嗓音、回頭唱英格蘭老歌、三張 EP 計畫、techno 裡的吉他、臥室工作室、遺留五十多首、防空避難所、船長與牛仔、城堡、巡演夾縫、未踏美國、Zimmer 安魂曲、放下吉他、聽不出樂器、無鋼琴三重奏、Sun 時期鬆散勁、MySpace 臥室盤、慢而浪漫的 Haydn、九場、Berklee 同學、民謠借名、四十年搭檔、Parsons 輓歌、拆夥又合作、公司不想發、Burroughs 結構）。30 張前四字互異。QA 殘留：Schumann、Feuermann 合輯無《》——盤名是曲目名，照前例不硬加。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-101.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
