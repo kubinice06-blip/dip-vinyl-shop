@@ -2590,3 +2590,26 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-123.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 15/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
+
+## rw-124（30 張，經典度≥4：Kemistry & Storm、Ken Ishii、Kendrick Scott Oracle、Kenneth Gilbert、Kenny Barron、Burrell & Coltrane、Kenny Dorham 6、Kenny Knight、Kenny Lattimore、Kenny Rogers 2、Nagano《Doktor Faust》、Kerri Chandler、Keyon Harrold、Keyshia Cole 2、Khaled、Khalid、Khan Jamal、Khotin 2、Khruangbin、Khundi Panda、Khánh Ly、Kiasmos）— r62
+
+- 研究：3 支 Sonnet，WebSearch 15＋10＋14＝39 次；none 1（Khundi Panda 聲音）。Discogs API 401、AllMusic 403。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Kenneth Gilbert（英國大鍵琴雜誌訪談：錄庫普蘭用 Frank Hubbard 本人造的大鍵琴、為 CBC 三百週年全集到巴黎蒐集資料促成 Heugel 校訂版、替 HM 錄第二次全集）→ sound ok；Kendrick Scott（Glide：Jahi Sundance 在插曲段落的嘻哈切分與人聲取樣；PopMatters：傳統樂隊聲音模型）→ sound ok；Khundi Panda《가로사옥》（韓國大眾音樂賞選評強烈電子音、Rhythmer 乾淨節拍、IZM 製作替饒舌打底、本人說強項是貝斯線）→ sound none→thin。
+- **薄寫上線**：Khundi Panda 聲音、Kenny Rogers 兩張聲音、Lattimore 故事、Dorham《Matador》聲音、Chandler 故事、Khan Jamal 故事、Khotin《Beautiful You》故事、Khánh Ly 聲音。
+- 事實裁定：Ken Ishii《Jelly Tones》不是首張（前有兩張），MV 獎不寫年份；Gilbert 錄音地點 Saint-Benoît-du-Lac／Queen Mary Church 兩說不寫，年份寫 1970 年前後；Kendrick Scott 不寫「曲名大於符號」「唱盤只出現在七軌」；Barron 前兩張是 Impulse!；Rogers《Greatest Hits》是第二張精選；Kenny Knight 不寫 Black Flag（同名舊團）；Chandler 不用 RA《Stratosphere》評；Harrold 不寫 Nas 簽約與 Mass Appeal；Keyshia Cole〈Let It Go〉才是 Missy Elliott 合作；Nagano 葛萊美年份兩說不寫；Khalid 不寫手機備忘錄；Khotin《New Tab》不寫錄兩年；Kiasmos 不寫結識經過與團名由來；Khánh Ly 不列曲目。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 張，改動檔 `review-rw-124.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kendrick Scott Oracle | 「一段自我懷疑之後」→「一段懷疑自己的低潮之後」 | QA 鉤子禁詞「我」 |
+| Khan Jamal | 句末補「。」 | 漏標點 |
+| Kenneth Gilbert | 刪「（《Second livre de clavecin》）」 | 原名已在盤名《》中重複 |
+
+其餘逐張四問無改，研究稿逐條對過：DJ-Kicks 首張 d&b 與首組女性、三成為聽眾七成為自己、從橋走到牆、Hubbard 大鍵琴、Impulse! 二重奏三重奏、Jazz Journal 收斂抒情、四個 set、3/2 clave 與 Patato、唯一沒有其他管樂、Lion 跟著擺動與最後領銜作、Blue Train 節奏組、存貨丟垃圾箱與 POB／Numero 重發、反駁刻板描繪、〈Lady〉先給 Commodores、CMA 年度專輯、兩種補完結局、Zanzibar 駐場、筆電硬碟失竊、不再怪罪別人、九小時車程、Khaled 無法成行與 Don Was 重做節奏、Joel Little、SteepleChase 哥本哈根、Ghostly 重發、捷運廣播與 Bandcamp 年度、穀倉與泰國卡帶、三部曲終章與韓國大眾音樂獎第二度、Sơn Ca 系列與赤腳歌后、兩週變四週。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-124.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 40 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段（r62）WebSearch 合計 84 次（研究層 rw-123 39、rw-124 39，主線 6）。
