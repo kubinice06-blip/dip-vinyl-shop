@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{3,4}.json,kv-before-rw-11{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{3,4}*`、onboarding manifest 同步。
 - **驗證**：`kv-token-check` exit 0；QA 0（HKE「盤號」為 Dream Catalogue 誤判）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 81 次（研究 70、主線 11）。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-119、rw-120 上線（60 張，r60）
+
+- **rw-119**（Sample／Brown／Manne、Joe Val、Joel Ross 2、Jogja Hip Hop Foundation、Gateway、John Carpenter 2、Carter & Bradford、John Denver 2、Digweed、Gardiner 6、John Fahey 2、John Hammond、Hartford、John Holt、John Jenkins、John Lee Hooker、Mayall、Mayer、McLaughlin、Mellencamp、Talbot）：30 張上線；主線審稿改 10 張 22 處（曲數、軌序、補《盤名》、字數）。
+- **rw-120**（John Patton、Stevens & Parker、Villemonte、Jurassic Park、John Williams 吉他、Zorn、Johnnie Taylor 2、Clegg、Dyani、Griffin、Hallyday 2、Johnny Hammond 2、Hodges、Mathis、Osbourne 2、Răducanu 2、Johnny Winter、Jolie Holland、Cowherd、Lucien、Jonathan Wilson、Greenwood、Savall 2、Bolet）：30 張上線；審稿改 1 張（Villemonte 鉤子由重發改為地位）。
+- 無留置；薄寫：Jogja 聲音、Villemonte 故事、Răducanu 2／Osbourne 2 聲音、Hodges 故事、Bolet（卡上盤名不對應單冊，不指明冊別）。CURATED 0。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{19,20}.json,kv-before-rw-1{19,20}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{19,20}*`、onboarding manifest 40 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 76 次（研究 66、主線 10）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-121、rw-122 上線（60 張，r61）
 
 - **rw-121**（Jorja Smith、Hofmann、Josef K、Krips、Lhévinne、Suk & Katchen、Jarman、Szigeti、Josey Wales、Joshua Bell、Redman、José James、José José、Nunes Garcia、Journey 2、Joy Division、Joyce、Jr. Walker、Juice WRLD、Juilliard SQ、Juj、Juju、Julia Jacklin、Julian Cope、Julien Baker、June of 44、June Tabor 2、Jungle）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 9 張 11 處（鉤子去廠牌／無出處因果、補《》、壓字數）；主線補查 Suk & Katchen、Secretos、Feminina、Juj。

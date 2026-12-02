@@ -163,8 +163,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-116 | 經典度≥4（Israel Vibration … James Booker） | 30 | | |
 | rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Junco Partner、Places、Rides Again、Gentlemen Take Polaroids、Metropolis；Booker 2、There It Is、Ehnes 故事、Snowtown／Caussimon 聲音薄寫；審稿 17 處（補《》壓字數）；CURATED 0） |
 | rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Rabbit Fur Coat、Ice Man Cometh、Landscapes、Farewell Angelina、For Django；Jim Spencer 薄寫 163、Carter／jinsang／Rogers 薄寫；審稿 8 處；CURATED 0） |
-| rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | | |
-| rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | | |
+| rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | r60 | ✅ 上線 30（前台 30；無留置；主線補查 Talbot、Digweed、Solomon、Fairy Queen、Jogja；Jogja 聲音薄寫（團體層級）、Hartford、McLaughlin 故事薄；CURATED 0） |
+| rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | r60 | ✅ 上線 30（前台 30；無留置；主線補查 Villemonte、Who's Making Love、Jazz în trio、Gang、Greenwood；Villemonte 故事、Răducanu 2 與 Osbourne 2 聲音、Hodges 故事、Bolet（不指明冊別）薄寫；CURATED 0） |
 | rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | r61 | ✅ 上線 30（前台 30；無留置；主線補查 Suk & Katchen、Secretos、Feminina、Juj；Hofmann、Krips、Lhévinne、Suk & Katchen、José James、Juj、June Tabor 等薄寫；Secretos 卡單 1984 實為 1983（未改 seed）；Julian Cope 錄音地是劍橋；CURATED 0） |
 | rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | r61 | ✅ 上線 30（前台 30；無留置；主線補查 Kalpataru Tree、Kamasi Washington；Junior Delgado、Kalacakra、Kanda Bongo Man、Don、Kandace Springs 2、Home Sweet Home 薄寫；Ka《Grief Pedigree》只 7 首有影片；CURATED 0） |
 | rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | r62 | ✅ 上線 30（前台 30；無留置；主線補查 Leister／Amadeus Brahms；Karimata、KaS Product、Richter 2、Kay Hoffman、Keenan、Hudson、灰野、Keith Washington、Keke Wyatt、Kelly Price 2 薄寫；Breakaway 卡單年 2003 實為 2004（未改 seed）；CURATED 0） |
