@@ -1752,6 +1752,46 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+## rw-089（30 張，經典度≥4：Chamillionaire、Change、Changmo、Chanticleer、Chanté Moore 2、Chapterhouse、Aznavour、Brackeen、Bradley、Charles Brown、Dutoit《三角帽》、Earland、Gayle、Gerhardt Korngold、Kynard、Mingus《Cornell 1964》、Rosen《Night Fantasies》、Tolliver 2、Haden & Metheny、Parker 2、Diz 'n Bird、Chavez、Chaweewan Dumnern、Khaled & Boutella、Carmichael、Cher 2）— r45（claude/desc-rewrite-r45）
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋14＝37 次；none 只有 Aznavour sound。AllMusic、Pitchfork、Gramophone、Discogs、namu.wiki 403／擋。
+- **主線補查**（WebSearch extended 1 次）：Aznavour《Charles Aznavour (Il faut savoir)》只確認 1961 年 12 月 Barclay、Paul Mauriat 編曲、Eddie Barclay 共同製作，無聲音樂評，**聲音段薄寫上線**。Chamillionaire、Moore《This Moment Is Mine》、Tolliver《The Ringer》、Parker《Now's the Time》、Chavez、Chaweewan、Carmichael 依研究稿薄寫單塊。
+- 事實裁定：Aznavour 卡是 1961 年 12 月《Il faut savoir》那張，不是同年 1 月《Je m'voyais déjà》；〈Il faut savoir〉冠軍週數單一來源不寫；Chapterhouse 不寫「Scene That Celebrates Itself」；Change 不寫 Ray Caviano／RFC；Bradley 不寫「62 歲進錄音室」（2002 年起已出單曲）；Changmo 不寫柏克萊、生年；Gayle 錄音性質（現場／錄音室）衝突只寫 1991 年柏林；Gerhardt 不斷言是 1972 或 1973 哪張 LP、不寫「奧斯卡第一次頒給作曲家」；Mingus 不寫榜位與內頁執筆；Rosen 奏鳴曲不寫年份；Tolliver 舊稿 Cowell／Hopps 對話、Keyon Harrold 獨奏無出處不寫；Haden & Metheny 不寫「第一座／第十座」；Diz 'n Bird 不寫廠牌與目錄號；Chavez 不寫重錄十天、MAGNET 引語；Carmichael 的 Shabaka Hutchings 是製作人非成員；Cher《Believe》不寫「the Cher effect」；Chaweewan 不寫「150 套」、國家藝術家寫 1993。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-089.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Charles Aznavour 同名（Il faut savoir） | 鉤子「1960 年底在布魯塞爾，」→「1960 年底一場首演，」 | 法文維基同段先寫巴黎 Alhambra、後連到布魯塞爾 Alhambra，城市不一致 |
+| Cher《Gypsys, Tramps & Thieves》 | 鉤子「製作人從 Sonny Bono 換成 Snuff Garrett，Cher 一個週末就做完一張專輯。」→「製作人換成 Snuff Garrett 之後，Cher 說一張專輯一個週末就能做完。」 | 研究稿 UCR：Cher 2017 年的概括說法；前任製作人未查證 |
+
+其餘逐張四問無改，研究稿逐條對過：種族臨檢拿葛萊美、波隆納伴奏紐約補唱、26 歲獻母親、全男聲當代情歌、demo 換合約、不只爵士味、Stooges 現場變迴響吉他、背對觀眾、Ornette 班底、模仿 James Brown、Dr. John 與 Ruth Brown 跨刀、深歌與貝多芬動機、翻流行歌進榜、地鐵月台到 Coltrane 鼓手、作曲家之子製作、左手與踏板、Dolphy 離世前三個月、四位委託者之一、倫敦首錄、隔二十年大樂團、密蘇里老友、Parker 自己要弦樂、只有一支管樂器、加州分手後首次同台、吉他牆與莊嚴人聲、mor lam 女王配 khaen、raï 國際化、父親指河、給舞廳與同志聽眾、一個週末一張。30 張前四字互異。QA 0 問題（盤名內半形逗號照原文）。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-089.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+## rw-090（30 張，經典度≥4：Cheryl Lynn、Chet Baker、Chet Faker、Cheval de Frise、A.R.C.、Chico Buarque、Chico Science、Chillies、Chris Connor、Chris Dave、Stapleton、Christ.、Ludwig《大地之歌》、Christian Death、Aguilera《Stripped》、Christine and the Queens、Christine Jensen、Dohnányi《Lulu》、Rousset《Rameau》、Christopher Cross、Christy Moore、Chronixx、Chubb Rock、Chuck Berry 4、Chuck Brown、Ciara、Cirkus）— r45
+
+- 研究：3 支 Sonnet，WebSearch 12＋9＋9＝30 次；none 0。AllMusic、Pitchfork、Gramophone、Discogs、Progarchives 403。
+- **主線補查**（WebSearch 2 次＋WebFetch ecmreviews）：A.R.C.（ecmreviews：Holland 粗礪貝斯、〈Thanatos〉淡入淡出、〈Nefertitti〉開場；Tonstudio Bauer、Eicher、Circle）、Chico Buarque（英文維基：〈Cálice〉帶搖滾色彩、其餘較傳統，MPB-4 合唱、Francis Hime 鋼琴）→ sound 補足。Chris Connor、Ludwig《大地之歌》（只寫作品配器）、Rousset、Dohnányi《Lulu》聲音薄寫；Christine and the Queens、Chuck Brown 故事薄寫。
+- 事實裁定：Ludwig 卡是 1972 年 Bernstein／以色列愛樂／Kollo 版（非 Klemperer）；Dohnányi《Lulu》1976 錄、1978 發行，不寫 Helene Berg 去世；Rousset 1989 年 6 月 Castres 錄、1991 年發行，舊稿「錄完同年創團」錯；Chico Buarque〈Pedaço de Mim〉合唱是 Zizi Possi（舊稿寫 Milton 錯），不寫 70 萬張；Stapleton 不寫亞利桑那沙漠、Jeep，廠牌 Mercury Nashville；Aguilera 不寫預付款；Christine and the Queens 不寫單曲日期、變裝皇后；Jensen 不寫 Doxas；Cross 不寫冠軍日期；Chet Faker 不寫藝名致敬、Hype Machine、Hottest 100；Chet Baker 不寫署名推論；Cheval de Frise 不寫舊帶與錄音月份；Chico Science 不寫〈Maracatu Atômico〉來由；Chris Dave 不寫生平軼事；Cirkus 不寫 Smokie、Hollies 經紀人、Ron Richards、團名來源；Chubb Rock 不寫布朗大學；Chuck Brown 不寫殺人罪；Chronixx 不寫 iTunes 冠軍；Ciara 不寫「五個月簽入」；Chuck Berry 四張分從曲風拼盤、器樂與〈Low Feeling〉、〈Johnny B. Goode〉riff、獄中地圖集切入，不寫 Alan Freed 版稅。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 處，改動檔 `review-rw-090.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Christine Jensen《Treelines》 | 鉤子「曲名一棵接一棵取自樹種，寫的是她在加拿大西岸長大的風景。」→「她把加拿大西岸童年裡的樹與海，寫成一整張大樂團唱片。」 | 曲名體例屬雜項鉤子；改用研究稿 Exclaim!／Audaud 的概念 |
+| Ludwig《Das Lied von der Erde》 | 「第九號的魔咒」→「第九交響曲的魔咒」 | QA 盤號誤判 |
+| Ciara《Goodies》 | 鉤子「Lil Jon 替一位喬治亞少女做出〈Yeah!〉的女聲對應曲」→「一位喬治亞少女唱出了 Usher〈Yeah!〉的女聲對應曲」 | 研究稿只說設定成〈Yeah!〉的對應曲，不把企畫歸給 Lil Jon |
+
+其餘逐張四問無改，研究稿逐條對過：老牌錄音室樂手做 disco、曲子出自鋼琴手、一人包辦、拒馬團名、山達基用語、Phono 73 麥克風被切、maracatu 大鼓配嘻哈、一扇窗十種語言、伴奏壓到最少、鼓手唱片少鼓獨奏、Phoenix 回 Nashville、Radiophonic 老電子音、第九的魔咒、陰森有戲劇性、自己掌舵、筆電節奏起手、西岸樹與海、第三幕 268 小節、古琴與仿製琴、四大獎第一人、形同 Planxty 首張、拒絕 dancehall 題材、戰爭與種族隔離進派對饒舌、calypso 到午夜藍調、〈Blue Feeling〉放慢、Louis Jordan 的 riff、獄中地圖集、go-go 節拍、〈Yeah!〉對應曲、Sunderland 私壓。30 張前四字互異。QA 殘留 1：《大地之歌》「始終沒有編號」是故事核心（無編號交響曲），「編號」為誤判。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-090.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次與重送後回讀 0/30（傳播延遲），約十分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r45）WebSearch 合計 70 次（研究層 rw-089 37、rw-090 30，主線 3）。
 
 ## rw-081（30 張，經典度≥4：Björk、Black Dice、Black Infinity、Black Kray、Black Merda、black midi 3、Black Pumas、Black Roots、Black Sheep、Black Tambourine、Blackalicious 2、Blackstreet、Bladee 2、Blanck Mass、Blind Guardian、Blind Melon、blink-182、Bloc Party、Blonde Redhead、Blondie 2、Blood Orange 2、BS&T、Bloodrock、Bloodstone）— r41（claude/desc-rewrite-r41）
 

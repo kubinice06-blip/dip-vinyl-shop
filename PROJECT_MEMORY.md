@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-089、rw-090 上線（60 張，r45）
+
+- **rw-089**（Chanté Moore 2、Tolliver 2、Parker 2、Cher 2、Chamillionaire、Change、Changmo、Chanticleer、Chapterhouse、Aznavour、Brackeen、Bradley、Charles Brown、Dutoit《三角帽》、Earland、Gayle、Gerhardt Korngold、Kynard、Mingus《Cornell 1964》、Rosen、Haden & Metheny、Diz 'n Bird、Chavez、Chaweewan Dumnern、Khaled & Boutella、Carmichael）：30 張上線，審稿改 2 處；Aznavour 聲音薄寫。無留置。
+- **rw-090**（Chuck Berry 4、Cheryl Lynn、Chet Baker、Chet Faker、Cheval de Frise、A.R.C.、Chico Buarque、Chico Science、Chillies、Connor、Chris Dave、Stapleton、Christ.、Ludwig《大地之歌》、Christian Death、Aguilera、Christine and the Queens、Jensen、Dohnányi《Lulu》、Rousset、Christopher Cross、Christy Moore、Chronixx、Chubb Rock、Chuck Brown、Ciara、Cirkus）：30 張上線，審稿改 3 處；主線補查 A.R.C.、Chico Buarque。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{89,90}.json,kv-before-rw-0{89,90}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{89,90}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-090 殘留 1 為「編號」誤判）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60、CURATED 0。WebSearch 70 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-079、rw-080 上線（60 張，r40）
 
 - **rw-079**（Big K.R.I.T. 4、Betty Davis 3、Betty Wright 3、Beyoncé 2、Big Ass 2、Broonzy 2、Betty Harris、LaVette、Sills、Bhaskara、Bhimsen Joshi、Big Dipper、Big Freedia、Big Moe、Big Sleep、Big Thief、Big Tymers、Horton、Big Youth、Bilal）：研究 3 支 Sonnet（WebSearch 30），主線補查 Big Ass 2、Betty Wright 3；寫作 2 支 Opus；主線審稿改 4 張 5 處（軌數雜項、Bhimsen 鉤子改取專輯概念、Bhaskara 刪單一來源銷量）。《Betty Wright Live》觀眾聲兩來源疑疊錄，寫「標為現場」。
