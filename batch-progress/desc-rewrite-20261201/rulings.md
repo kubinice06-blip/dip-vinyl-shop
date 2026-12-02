@@ -2151,3 +2151,28 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-080.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` 傳播中先 13/30，再跑 **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
+
+## rw-093（30 張，經典度≥4：Current Joys、Curtis Amy & Dupree Bolton、Curve、Cuushe、Cymande、Czerwone Gitary、Bartkowski、Cá Hồi Hoang、Cæcilie Norby 2、Salvant、Dag Nasty、Damian Marley、Damon Locks、Damso、Danger Doom、Danger Mouse & Luppi、Danger Mouse & Sparklehorse、Balavoine、Barenboim、Melingo、Trifonov、Danish String Quartet、Elfman《Batman》、Danzig、Dara Puspita、Dargaard 2、Darkstar、Hall & Oates《H2O》）— r47（claude/desc-rewrite-r47）
+
+- 研究：3 支 Sonnet，WebSearch 14＋12＋10＝36 次；none 0。AllMusic、Pitchfork、metal-archives、Sputnik、Filmtracks、Qobuz 403。
+- **主線補查**（extended WebSearch 7 次＋curl 商品頁／樂評，facts 標【主線補查】）：Bartkowski《Drums Dream》（Jazz Forum 9/2017：唯一一張自己名義的國內專輯、前半雙軌疊錄鼓與 Stańko／Szukalski／Makowicz 對話、後半波蘭廣播大樂團）→ story／sound ok；Norby《First Conversation》（GAFFA：Blue Note 第四張、成熟藍調色調）；Danish String Quartet《Wood Works》（Dacapo 廠牌頁彙整 The Strad、Klassisk、The Whole Note 評語）→ ok；Dara Puspita《A Go Go》（No No Boy：兩吉他貝斯鼓三聲部、衝浪搖滾通鼓與延遲回音、曼谷夜店磨練）→ ok；Damso（Le Shaker：trap／afro／pop；Flatmates 原頁未取到，那條不用）；Balavoine（法維基：Andy Scott 製作、流行／前衛搖滾）。**薄寫上線**：Czerwone Gitary、Norby 同名、Katanga 故事、Balavoine 聲音、Danzig 聲音、Dargaard 兩張與 Darkstar 故事。
+- 事實裁定：Curve《Doppelgänger》是 1992 年發行（卡單 1991 為錄音年），不寫 Dave Stewart／Anxious／榜位；Cuushe 不寫柏林錄音、薩克斯風手；Norby《First Conversation》銷量 1.5 萬（GAFFA 2002-10）與 4 萬兩說衝突，都不寫，丹麥榜／Per Jørgensen／Kongshaug 無出處不寫；Barenboim 套是 1967–68 年 Abbey Road 與 Klemperer／New Philharmonia，不寫「錄到 1972」；Trifonov 是第 60 屆葛萊美（舊稿 59 屆錯）；DSQ 錄音 2013 年（舊稿 2014 錯）；Dargaard「合唱與定音鼓全出自鍵盤」、Toriser 改拉丁文詞無出處不寫；Melingo 年份 2007／2008 不定、不寫年份；Danger Doom 不寫配音員、Adult Swim 出資；Rome 錄音室只寫「羅馬的老錄音室」；Dara Puspita 是 El Shinta 不是 Mesra，不寫吉他分工、EP／LP；Darkstar 不寫「33 轉慢放」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 17 張 25 處，改動檔 `review-rw-093.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Norby 同名、Danger Doom、Dark Night of the Soul、Maldito tango、Wood Works、Danzig、Dargaard 2、North、Rome、Le Chanteur、H2O | 第二句「這是…」→「《盤名》是…」 | QA「無《》」；第二句要點名唱片 |
+| Barenboim《Beethoven: Piano Concertos》 | 鉤子「鋼琴家二十出頭」→「二十五歲」 | 研究稿：1942 年生，錄音時 24–25 歲 |
+| Balavoine《Le Chanteur》 | 「同年秋天他主演音樂劇《Starmania》」→「…在音樂劇《Starmania》錄音版主演 Johnny Rockfort」；刪「靠藝術總監力保才留在廠牌」「樂手一起待在控制室」 | 研究稿：1978 年秋是錄音版、舞台版在後；壓字數 |
+| Curve《Doppelgänger》 | 刪「後來被列進五十張最佳 shoegaze 專輯，」 | 榜單未具名屬雜項；評價句保留（Pitchfork 2016 Erlewine） |
+| Wood Works | 刪「十三首」、合併錄音句 | 曲數屬雜項；壓字數 |
+| H2O | 刪「蟬聯 Hot 100 冠軍四週」 | 榜位屬雜項；壓字數 |
+| Danger Doom、Dark Night、Danzig、North | 壓字數（刪錄音年段、「兩人最後的作品之一」、重複全名、OMD 一句） | 補《》後超過 240 |
+
+其餘逐張四問無改，研究稿逐條對過：Rattigan 拿掉鼓、出獄四個月、Flood／Moulder、四年後第二張、Al Green 同台後芝加哥錄音、波蘭披頭四與化名、唯一自己名義、4:59 的 Bin 與 Maru、第一位簽 Blue Note 的歐洲人、Danielsson 與 Rainbow Studio、Vanguard 是角色、MXR chorus、Jamrock 後補 Nas、花園蟬鳴、ipséité 定義、Adult Swim 卡通、黃昏三鏢客合唱團、Iggy Pop 到 David Lynch、三萬張底線、Klemperer 腦瘤、鋸琴與長號、五天錄完、Fanø 婚禮音樂、五音蝙蝠主題與電子管風琴、Rubin 剝回基本款、印尼第一支女子搖滾團、Abigor 鍵盤手、魯特琴與英國管、丟掉整張重做、Maneater 寫紐約。Cymande 末句「樂團的歌常被嘻哈取樣」講樂團整體，照實。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-093.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、再讀 14/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
