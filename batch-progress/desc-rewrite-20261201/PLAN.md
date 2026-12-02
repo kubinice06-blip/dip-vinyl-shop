@@ -135,8 +135,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-088 | 經典度≥4（Cassandra Wilson … Chambao） | 30 | | |
 | rw-089 | 經典度≥4（Chamillionaire … Cher） | 30 | | |
 | rw-090 | 經典度≥4（Cheryl Lynn … Cirkus） | 30 | | |
-| rw-091 | 經典度≥4（Cities Last Broadcast … Conflict） | 30 | | |
-| rw-092 | 經典度≥4（Connie Converse … Curren$y x The Alchemist） | 30 | | |
+| rw-091 | 經典度≥4（Cities Last Broadcast … Conflict） | 30 | r46 | ✅ 上線 30（前台 30；無留置；主線補查 Alvorecer、Canto das Três Raças、Commodores 2、Collective Soul；Comme d'habitude、Alvorecer、Memorial Album 聲音薄寫；Clara Schumann、Franck／Debussy、《海》作品卡只寫作品；CURATED 0） |
+| rw-092 | 經典度≥4（Connie Converse … Curren$y x The Alchemist） | 30 | r46 | ✅ 上線 30（前台 30；無留置；主線補查 Space Between Us、Crystal Castles II、Somewhere Along the Highway；Cro-Magnon、Csaba Deseő、Crying Nut 薄寫；Wolpe 任職年與編制、Deseő 廠牌更正；CURATED 0） |
 | rw-093 | 經典度≥4（Current Joys … Daryl Hall & John Oates） | 30 | | |
 | rw-094 | 經典度≥4（Daryl Hall & John Oates … Death in June） | 30 | | |
 | rw-095 | 經典度≥4（Deathprod … Devendra Banhart） | 30 | | |

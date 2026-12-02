@@ -1765,3 +1765,19 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-091.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 12 處。
+
+## rw-092（30 張，經典度≥4：Connie Converse、Continuum（Wolpe）、Conway the Machine、Conway Twitty、Conya Doss、Corinne Bailey Rae、Cormega、Cosmic Child、Cosmosis、Basie、Count Bass D、Counting Crows、Craig Armstrong、Cream、Crispy Ambulance、Cro-Magnon、Crowded House 2、Crub、Crush、Crying Nut、Crystal Castles 2、Csaba Deseő、Cult of Luna 2、Cultural Roots、Culture Club、CunninLynguists、Curren$y x The Alchemist）— r46
+
+- 研究：3 支 Sonnet，WebSearch 15＋12＋12＝39 次；none 0。Pitchfork、AllMusic、BBC、SoulTracks、Slant、AllAboutJazz、HMV、Sputnik、Discogs API 擋。
+- **主線補查**（WebSearch 2 次＋抓頁代理）：Craig Armstrong（維基：Fraser、Buchanan 客唱，Sly II／Balcony Scene 改編；AllMusic 摘要：哀傷管弦、低鳴和弦、遠處電子）、Crystal Castles《II》（70 首 demo CD-R、多地錄音、Sigur Rós／Stina Nordenstam 取樣）、Cult of Luna《Somewhere Along the Highway》（Coetzee 靈感、穀倉現場合奏、兩鼓三吉他編制）→ sound ok；Cro-Magnon 首作（mastered.jp、ARBAN 為後期作品，HMV 403）無新增。**Cro-Magnon、Csaba Deseő 196、Crying Nut 199 薄寫**；Cosmosis、Basie、Corinne Bailey Rae、Crispy Ambulance 故事薄，Twitty、Cormega、Cosmic Child 聲音薄。
+- 事實裁定：Wolpe 在黑山學院任音樂主任 1952–56（舊稿 1950–53 錯），〈From Here On Farther〉是單簧管、低音單簧管、小提琴、鋼琴四重奏（舊稿說單簧管獨奏錯）；Connie Converse 和聲手法查無出處不寫；Conya Doss 舊稿前作《Just Because》2004 未核對到、「Find a Way 貝斯線」「教會唱法」不寫；Corinne Bailey Rae「Artful Dodger 成員 Mark Hill」不寫；Crowded House 首張舊稿「洛杉磯與墨爾本三間錄音室」「紐西蘭冠軍」不符（實為澳洲冠軍、紐西蘭第 3）；Counting Crows 〈Mr. Jones〉軼事與榜位不寫；Count Bass D 生年與藝名諧音不寫；Crying Nut 手風琴手 1999 年才入團、首作不寫手風琴與海外版盤名；Csaba Deseő 發行方是 Hungaroton（舊稿 Pepita 錯），不寫 Vukán 譜曲；Cultural Roots 現場樂隊無取樣；Culture Club 不寫 Handy Man 官司與榜位；Curren$y 取樣來源只見搜尋摘要不寫；Cosmic Child 華語歌原題含簡體字，只寫「兩首用華語唱」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 0 處，改動檔 `review-rw-092.json` 為空）
+
+逐張四問無改：廚房錄音擱五十年、三鋼琴要指揮（研究稿 Enactments 織體）、地下室錄音、搖滾時期偷寫的鄉村歌、特教老師、首週英國冠軍、Def Jam 冷凍、兩年怪日子、吉他手轉 Goa（Last.fm 評價寫成「常被視為」）、Birdland 兩晚、教會學樂器、租屋圍圈錄音（Duritz 自述）、改寫 Massive Attack、錄音室與舞台各半、倒置的鼓、嘻哈廠牌押 disco、三人編制、Finn 兄弟、angklung 前奏、一人包辦、獨立龐克進大眾、壓迫主題、冰島教堂、中提琴手改拉小提琴、八角穀倉、《大都會》、七〇式和聲配 dancehall、第五名團員、從失戀寫到 911、免費送出的帶子。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-092.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r46）WebSearch 合計 73 次（研究層 rw-091 29、rw-092 39，主線 5）。
