@@ -2174,3 +2174,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-105.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（首次輸出被 npm 訊息截斷，重送同一檔確認 Success）；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 12 處。
+
+## rw-106（30 張，經典度≥4：Frank Lowe、Frank McComb、Sinatra、Frank Wright、Zappa 4、FGTH、Frankie Knuckles 2、Brüggen、Franz Ferdinand、Schreker、Cockerham／Jarrell／Jenkins、Fred Hammond、Fred Neil、Fred Wesley、Freddie Aguilar、Freddie McGregor、Freddie Redd、Freddie Roach、Fennell、Free、Freestyle Fellowship、FreeTEMPO、French 79、Frijid Pink、Kreisler、Front Line Assembly）— r53
+
+- 研究：3 支 Sonnet，WebSearch 11＋13＋13＝37 次；none 0。AllMusic、Discogs、Tower、HMV、County 官網 403／404。
+- **主線補查**（WebSearch 5 次＋WebFetch，facts 標【主線補查】）：Sinatra《Where Are You?》（維基、Amazon 編輯評、AOTY：第一張 Jenkins 合作與立體聲、為立體聲寫的弦樂、法國號）、《One Size Fits All》（維基〈Inca Roads〉：Underwood 馬林巴、Duke 主唱與合成器）、Cockerham／Jarrell／Jenkins（Slipcue、Down Home：Freeman 召集的馬拉松場次、吼唱、無品班卓）、FreeTEMPO（Tower、HMV：DJ 支持、巴西／deep house／爵士、〈Sky High〉）、Knuckles《Choice》（Spirit of House：七〇到九〇年代選曲）→ 升 ok。**薄寫上線**：McComb 聲音、Knuckles《Choice》聲音（只寫選曲橫跨的曲風）、Aguilar《Anak》聲音（不臆測編制）、French 79 故事與聲音。
+- 事實裁定：Zappa 四張分開寫，Sheik Yerbouti 不寫廠牌開張、《Läther》、Phonogram；Over-Nite Sensation 不寫「第二張金唱片」；Apostrophe 單曲榜位不寫（舊稿 87 實為 86）；Pleasuredome 不寫「Fairlight 做出」（Horn 偏用 Linn）與開場組曲；Frank Wright 是四人無貝斯（舊稿「三人」錯）；Frank Lowe 不寫 Memphis Four、AACM／BAG；McComb 不寫 Rhodes 與 Moog；Brüggen 首發廠牌釘不到（非 Philips），不寫 Lucy van Dael；Schreker 是 Decca Entartete Musik、Zagrosek／柏林德意志交響，錄音年寫「九〇年代中」；Cockerham 卡為 1973 County LP，不寫 Arthur Smith 軼事與曲數，補查來源描述的是 2004 雙 CD（同場次）；Fred Neil 不用「一次錄成」軼事；Wesley 不寫〈Four Play〉上不了電台（Salon 說播放最多）；Aguilar 不寫〈Pulubi〉；Fennell 卡為 1990 Mercury CD 合輯、卡年 1959 為錄音年，只寫證實的 Holst《Hammersmith》、Jacob、Walton，不寫 Vaughan Williams 與 Holst 軍樂組曲（屬另一張）；Kreisler 判定為 RCA 錄音全集，不寫張數、BMG、偽作數字；Freestyle Fellowship 不寫 Sun Music 與壓量；FLA 不寫 Greg Reely、「巔峰之作」；Free 不寫 Andy Johns；French 79 不寫「前」吉他手。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張 11 處，改動檔 `review-rw-106.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Frans Brüggen《Vivaldi op. 10》 | 「這套錄音…班底後來在 1981 年成為十八世紀樂團。」→「《Vivaldi: Recorder Concertos op. 10》1979 年在荷蘭哈倫錄成，伴奏用古樂器。」；刪「，這在當時的古樂界是新做法」 | QA 無《》；研究稿說伴奏是「當時剛成立」的十八世紀樂團成員，與「1981 年後來成為」時序矛盾，刪；壓字數 |
+| Fred Wesley《A Blow for Me, A Toot to You》 | 「這是」→ 補《》全名；刪「；他說 Clinton 的錄音室輕鬆愛玩，和 Brown 只談公事不同」 | QA 無《》；壓字數 |
+| Freddie McGregor《Big Ship》 | 「這是」→「《Big Ship》是」；刪「聽得出他對美國靈魂樂的熱愛，」 | QA 無《》；壓字數 |
+| Freddie Redd《The Music From The Connection》 | 「這張 1960 年的 Blue Note 唱片收的是他為舞台劇《The Connection》寫的配樂。那是一齣戲中戲」→「《The Music From The Connection》是他 1960 年在 Blue Note 錄下的同名舞台劇配樂。原劇是一齣戲中戲」；刪「，對白間穿插爵士樂」「，旋律性強」 | 正文補盤名；壓回 237 |
+| Frank Zappa《Sheik Yerbouti》 | 刪「，也是他賣得最多的專輯」 | 研究稿無出處，且與《Apostrophe (')》「商業上最成功」（Billboard 200 第 10、RIAA 金）並列易矛盾 |
+
+其餘逐張四問無改，研究稿逐條對過：自由爵士裡的古箏、等到自己名下的唱片、離開 Riddle 交給弦樂、巴黎冬天獻給 Coltrane、Nanook 的夢、馬林巴主角、受傷後新團巡演磨曲、現場底子疊錄、Kiss 遇上 Donna Summer、九個月猶豫 48 小時錄完、house 教父選舊唱片、橫笛協奏曲改直笛、搬出鋼琴與原聲吉他、駝背貴族的樂園、三位北卡樂手、兩張碟兩種場地、格林威治村核心人物、九小時銅管錄音、向父親道歉的歌、收拾時即興的〈Big Ship〉、說服劇作家用寫好的曲子、舞廳搬進錄音室、縮編管樂團、嫌前作太乾淨、公寓錄音室、澀谷 HMV 口碑、廣告配樂人的個人計畫、錄音時段剩下的時間、連續顫音、vocoder 人聲。Sinatra「最好的作品之一」對應 Positive Feedback；Frank Wright「最好的作品」對應 Burning Ambulance；McComb「2000 年代最佳」對應 SoulTracks；Pleasuredome「定義 1980 年代」對應 Pitchfork；Kreisler 鉤子對應 MusicWeb Woolf。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-106.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r53）WebSearch 合計 73 次（研究層 rw-105 22、rw-106 37，主線 14）。
