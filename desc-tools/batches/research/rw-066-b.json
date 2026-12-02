@@ -58,37 +58,52 @@
   "album": "Tchaikovsky: Piano Concerto No. 1 / Beethoven: Piano Concerto No. 5 \"Emperor\"",
   "facts": [
    {
-    "text": "1943 年 4 月 25 日卡內基音樂廳，Horowitz 與 Toscanini 指揮 NBC 交響樂團演出柴可夫斯基第一號，是為美國財政部戰爭公債（War Bonds）舉辦的義演；Toscanini 編的〈星條旗〉手稿也在該場被拍賣。",
-    "src": "https://data.carnegiehall.org/events/15884/nt",
+    "text": "1943 年 4 月 25 日卡內基音樂廳的全柴可夫斯基音樂會：入場券只能靠購買戰爭公債取得，Horowitz 與 Toscanini 都不收演出費，整場募得 1100 萬美元；與 NBC 交響樂團演出柴可夫斯基第一號。",
+    "src": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/HorowitzPianoConcertoNo1.pdf",
     "block": "story"
    },
    {
-    "text": "這場現場演出 1959 年由 RCA Victor 以 LP 首度發行，被普遍認為優於兩人 1941 年的錄音室版本，並入選 Grammy 名人堂。",
+    "text": "Toscanini 通常不指揮協奏曲，但欣賞 Horowitz，兩人相處融洽，詮釋上有分歧時 Horowitz 總是讓步；兩人 1941 年已錄過這首的錄音室版。（Horowitz 1933 年娶 Toscanini 之女 Wanda。）",
+    "src": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/HorowitzPianoConcertoNo1.pdf",
+    "block": "story"
+   },
+   {
+    "text": "1959 年 RCA Victor 以 LP 首度發行這場現場錄音，被普遍認為優於 1941 年錄音室版，入選 Grammy 名人堂；2004 年入選美國國會圖書館國家錄音登錄。",
     "src": "https://en.wikipedia.org/wiki/Vladimir_Horowitz",
     "block": "what"
    },
    {
-    "text": "Horowitz 的招牌：極端力度對比、不刺耳的龐大音量、緊繃準確的觸鍵；Oscar Levant 形容他的八度『輝煌、準確、像子彈一樣刻出來』。",
+    "text": "Cesare Civetta（國會圖書館專文）：卡內基音樂廳聲學偏乾，滿場更乾；錄音裡鋼琴偏突出、與樂團不太自然，但麥克風貼近鋼琴，因此清楚聽得到 Horowitz 的演奏。",
+    "src": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/HorowitzPianoConcertoNo1.pdf",
+    "block": "sound"
+   },
+   {
+    "text": "Civetta：Horowitz 的技巧『不可思議』，尤其在裝飾奏、第一與第三樂章連發的八度，以及第二、三樂章的快速段落；第三樂章 Toscanini 把漸強一點一點堆到 Horowitz『雷鳴般』的八度，高潮『過頭』。",
+    "src": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/HorowitzPianoConcertoNo1.pdf",
+    "block": "sound"
+   },
+   {
+    "text": "Civetta：Horowitz 喜歡把這首彈得很快以展現獨門技巧；Toscanini 的熱情也反映在快速度上；第二樂章有七小節 Horowitz 搶在樂團前面；樂曲尾聲的最後一個音一落，觀眾就開始鼓掌。",
+    "src": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/HorowitzPianoConcertoNo1.pdf",
+    "block": "sound"
+   },
+   {
+    "text": "Horowitz 一貫的彈法：極端力度對比、不刺耳的龐大音量、緊而準的觸鍵；Oscar Levant 稱他的八度『輝煌、準確、像子彈一樣刻出來』。",
     "src": "https://en.wikipedia.org/wiki/Vladimir_Horowitz",
     "block": "sound"
    },
    {
-    "text": "1952 年版《皇帝》由 Fritz Reiner 指揮，為 RCA 的錄音室錄音；Reiner 以『精準與節制』聞名，Stravinsky 稱他帶的芝加哥交響樂團是『世上最精準、最靈活的樂團』。",
+    "text": "《皇帝》是 1952 年由 Fritz Reiner 指揮的 RCA 錄音室錄音（舊簡介說法）；Reiner 以『精準與節制』聞名，Stravinsky 稱其芝加哥交響樂團是『世上最精準、最靈活的樂團』。",
     "src": "https://en.wikipedia.org/wiki/Fritz_Reiner",
     "block": "what"
-   },
-   {
-    "text": "Toscanini 是 Horowitz 的岳父（Horowitz 娶了 Wanda Toscanini）；柴一的 1943 現場版為兩人合作的另一次，早在 1941 年已有錄音室版。",
-    "src": "https://en.wikipedia.org/wiki/Piano_Concerto_No._1_(Tchaikovsky)",
-    "block": "story"
    }
   ],
   "coverage": {
    "what": "ok",
-   "story": "thin",
+   "story": "ok",
    "sound": "thin"
   },
-  "notes": "舊簡介待查：『募得 1100 萬美元』本次未能證實（Carnegie Hall、維基都沒寫金額），不要寫。『兩人都不收演出費』未查到，不要寫。『1987 年首度合成一張』本次未查到出處。《皇帝》1952 Reiner 錄音年份只有 Reiner 維基頁沒提到，需要寫作時保留『舊簡介說』謹慎，或不寫日期。Gramophone 403、swapacd 404、AllMusic 403、Carnegie Hall 403（細節來自搜尋摘要）。具名樂評對這兩份錄音的聲音描述沒拿到，sound 只有 Horowitz 一般風格，寫作請避免說成這張的實測。WebSearch 1 次（累計 2）。"
+  "notes": "已用國會圖書館專文確認：義演、不收費、1100 萬美元都有出處（舊簡介對）；Toscanini 是岳父。『1987 年首度合成一張』本次未查到出處，不寫；《皇帝》1952 Reiner 的錄音年份與日期（4 月 26 日）、聲音與具名樂評都沒查到（Gramophone 403、swapacd 404、英維基與 Reiner 頁都沒提），Emperor 只能一句帶過，且標 thin。1943 錄音的鋼琴偏突出與聲學偏乾，是 Civetta 一人的說法，寫作要寫成『有評論指出』。Beecham 1928 軼事不用。WebSearch 共 3 次（含 extended 1 次）。"
  },
  {
   "key": "vladimir sofronitsky|scriabin: piano works",
@@ -356,41 +371,157 @@
   "album": "Canto libre",
   "facts": [
    {
-    "text": "第五張錄音室專輯，1970 年由 Odeon（今 EMI Chile）發行，錄於 1970 年，由 Jara 自己製作；他彈吉他、演唱，原盤 11 首約 39 分鐘。",
-    "src": "https://en.wikipedia.org/wiki/Canto_libre",
+    "text": "1970 年冬天在 Odeon 錄音室錄成，Odeon（今 EMI Chile）發行；官方計為 Jara 第五張專輯（Archivo Víctor Jara 則稱是他在 Odeon 的第三張 LP）。Jara 自己製作，演唱並彈吉他。",
+    "src": "https://archivovictorjara.cl/centro-de-documentacion/discografia/victor-jara-1970/",
     "block": "what"
    },
    {
-    "text": "Quilapayún、Inti-Illimani 兩個團體，加上一度是 Quilapayún 成員的 Patricio Castillo 協力參與；Jara 的妻子 Joan Jara 為 1993 年再版寫了 liner notes。",
-    "src": "https://en.wikipedia.org/wiki/Canto_libre",
+    "text": "收 6 首 Jara 自己的歌與 5 首他人之作，後者取自拉丁美洲數國：祕魯民謠〈Inga〉、玻利維亞〈El tinku〉、波多黎各 Rafael Hernández 的〈Lamento borincano〉、墨西哥〈Corrido de Pancho Villa〉、〈Canción del árbol del olvido〉（烏拉圭詩人 Fernán Silva Valdés 詞、阿根廷 Alberto Ginastera 曲）。",
+    "src": "https://archivovictorjara.cl/centro-de-documentacion/discografia/victor-jara-1970/",
+    "block": "what"
+   },
+   {
+    "text": "Jara 1970 年 7 月對《El Siglo》說：《Canto libre》是『一個拉丁美洲主義的節奏與音樂實驗』；他想特別強調弦樂器的音樂探索——吉他、charango、guitarrón，並相信民間樂器有很大潛力。",
+    "src": "https://archivovictorjara.cl/centro-de-documentacion/discografia/victor-jara-1970/",
     "block": "story"
    },
    {
-    "text": "曲目混合傳統或改編曲與他人作品：〈Ingá〉〈El tinku〉〈Corrido de Pancho Villa〉為傳統／改編，〈Lamento borincano〉是 Rafael Hernández 所作，〈Ventolera〉又名〈Venceremos〉。",
-    "src": "https://en.wikipedia.org/wiki/Canto_libre",
-    "block": "what"
+    "text": "Archivo Víctor Jara 說 Inti-Illimani 的樂手與吉他手 Patricio Castillo（當時仍是 Quilapayún 成員）參與；這是 Jara 離開 Quilapayún 後第一張由 Inti-Illimani 協力伴奏的專輯（collector 部落格 El Gramófono de Uku 的說法）。",
+    "src": "https://archivovictorjara.cl/centro-de-documentacion/discografia/victor-jara-1970/",
+    "block": "story"
    },
    {
-    "text": "類型被歸為拉丁美洲民謠、智利新歌運動與抗議歌曲；AllMusic 給 4.5 星。",
-    "src": "https://en.wikipedia.org/wiki/Canto_libre",
-    "block": "what"
-   },
-   {
-    "text": "Memoria Chilena 概述 Jara 的音樂：把浪漫歌曲、抗議歌曲、搖滾與民謠融在一起，部分歌曲帶迷幻色彩（與 Los Blops 合作，指其他專輯）。",
-    "src": "https://www.memoriachilena.gob.cl/602/w3-article-98159.html",
+    "text": "Perrerac：獨唱的歌曲演唱親密而富表現力，和聲上近似中世紀吟遊詩人的歌唱；有 Inti-Illimani 伴奏的歌，編曲更豐富，加上人聲與節奏伴奏；專輯收入『afro』節奏，並初步嘗試把原住民樂器自由地用進來。",
+    "src": "https://perrerac.org/album/victor-jara-canto-libre-1970/2200/",
     "block": "sound"
    },
    {
-    "text": "1969 年《Pongo en tus manos abiertas》的樂風是探戈、cumbia、cueca 等南美民謠形式（見該專輯條目）；同期 Jara 與 Quilapayún、Inti-Illimani 合作，是新歌運動的核心圈子。",
-    "src": "https://inreviewonline.com/2019/07/03/pongo-en-tus-manos-abiertas",
+    "text": "Archivo Víctor Jara 的介紹認為這是 Jara 最好的專輯，點出〈Angelita Huenumán〉〈La pala〉〈Caminando, caminando〉的獨唱像吟遊詩人，Inti-Illimani 伴奏的歌音響堆疊更豐富。",
+    "src": "https://archivovictorjara.cl/centro-de-documentacion/discografia/victor-jara-1970/",
+    "block": "sound"
+   },
+   {
+    "text": "錄於 Allende 當選總統前不久，Jara 剛離開戲劇導演工作、全力投入歌唱；Perrerac 把它看成對外來文化滲透的回應與對自身文化認同的尋找。器樂曲〈Ventolera〉後來在 Unidad Popular 集會以〈Venceremos〉之名成為群舞。",
+    "src": "https://perrerac.org/album/victor-jara-canto-libre-1970/2200/",
+    "block": "story"
+   },
+   {
+    "text": "Odeon 直到 2009 年（智利獨立兩百週年）才把整張以 CD 重發，之前只在合輯裡收部分曲目；AllMusic 給 4.5 星。",
+    "src": "https://archivovictorjara.cl/centro-de-documentacion/discografia/victor-jara-1970/",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "重查後改 coverage：原先西文維基 404／AllMusic 403，改用 Archivo Víctor Jara 與 Perrerac（西文）補齊。舊簡介錯：『十一首裡有阿根廷、波多黎各、墨西哥的歌』對（〈Canción del árbol del olvido〉詞曲者是烏拉圭人與阿根廷人），但『Quilapayún 與 Inti-Illimani 兩個團體都參與』不對——Archivo 與 Perrerac 只說 Inti-Illimani 與 Castillo（個人）；原 Wikipedia 把 Quilapayún 列為客座，來源不一，寫作用 Inti-Illimani。『Jara 個人名下第五張』是官方計法，OK。封面（上鎖的門，Patricio Guzmán 攝影，Joan Jara 說內頁白鴿）屬雜項，不寫。AllMusic 評分各處不一（4.5／5 或 9/10），不寫分數。WebSearch 共 2 次用於此盤。"
+ },
+ {
+  "key": "walter gieseking|debussy: préludes",
+  "artist": "Walter Gieseking",
+  "album": "Debussy: Préludes",
+  "facts": [
+   {
+    "text": "1953 年 8 月 12–16 日（第一冊，Columbia LP 33CX1098）與 1954 年 12 月（第二冊）在倫敦 Abbey Road 錄成，Columbia 發行；Gieseking 1938 年另錄過第一冊，這是他的第二輪 Préludes。",
+    "src": "https://gramophone.co.uk/review/debussy-pr%C3%A9ludes-7",
+    "block": "what"
+   },
+   {
+    "text": "Jed Distler（Classics Today）：Gieseking 的踏板處理是『精細微調的踏板效果』，在 1953 年版的中頻較為突出的轉製中更容易聽見；他的『奇蹟般的音色濃淡與半色調』符合 Debussy 理想中『沒有琴槌的鋼琴』。",
+    "src": "https://www.classicstoday.com/?p=4245",
+    "block": "sound"
+   },
+   {
+    "text": "Distler 指出 1938/39 的 78 轉版輪廓更尖銳、力度對比更明顯，1953 年版較柔和。",
+    "src": "https://www.classicstoday.com/?p=4245",
+    "block": "sound"
+   },
+   {
+    "text": "Robert Maycock（BBC Music Magazine）：Gieseking 與較早以手指為主的法式彈法相反；〈Ce qu'a vu le vent d'ouest〉可聽到『全臂重量轟然落下』；他讓音樂事件落在兩三個層次上，旋律背後的和弦彷彿位在不同的空間位置，給 Préludes 縱深感；〈Feux d'artifice〉的爆裂『更像火山而非煙火』。",
+    "src": "https://www.classical-music.com/reviews/instrumental/debussy-15",
+    "block": "sound"
+   },
+   {
+    "text": "Maycock 形容錄音有『房間裡的鋼琴』的親密感，精確度讓音樂像視覺經驗。",
+    "src": "https://www.classical-music.com/reviews/instrumental/debussy-15",
+    "block": "sound"
+   },
+   {
+    "text": "Stephen Greenbank（MusicWeb International）：他的音色『豐潤、溫暖』，色彩『一整片調色盤』，整個音響世界像浸在印象派的洗染中；1953–55 的重錄比 1938 年版音色更醇、技巧的光彩略減，細節與聲部平衡仍敏感。",
+    "src": "https://musicweb-international.com/classrev/2022/Sep/Debussy-Gieseking-6040.htm",
+    "block": "sound"
+   },
+   {
+    "text": "Paul Corfield Godfrey（MusicWeb）：他的速度常比現代預期更快，但無損其『各方面都是經典』的地位，是後輩的基準；2013 年 Pristine 單聲道新轉製讓鋼琴聽來鮮活、置於有共鳴的空間，優於早期 EMI 轉製的侷促。",
+    "src": "https://musicweb-international.com/classrev/2013/Aug13/Debussy_preludes_PAKM061.htm",
+    "block": "sound"
+   },
+   {
+    "text": "搜尋摘要轉述：評論指他踏板用得大方，把演奏包在共鳴雲裡；有批評者抱怨他音色混濁、常偏離樂譜，但連最嚴厲的批評者也驚歎他能把一句樂句的踏板處理成無限層次的濃淡；1954 年《Gramophone》評論開頭說，只有極樂觀或極自負的鋼琴家才敢在 Gieseking 之後錄這套前奏曲。",
+    "src": "https://www.classical-music.com/reviews/instrumental/debussy-15",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "舊簡介的『火車上讀譜背譜』是記憶力軼事，不要寫；『第一冊 1953 年 8 月、第二冊 1954 年 12 月』經搜尋確認，但 Gramophone 與 classicstoday 部分頁面 403，日期出自搜尋摘要；『第二冊 1955 年才問世』未查。第 8 條 facts 的 src 是搜尋聚合摘要，不能算單一來源，寫作只用前七條。classical-music.com 的 Maycock 評論可能針對另一個再版，但內容講的是 Gieseking 的 Préludes，用於泛指這套演奏。Distler 評論對應 1953 年第一冊 CD；Greenbank 評論是 Documents/Archipel 類歷史集，涵蓋 1931–1949 年與 1953–55 重錄，引『音色醇厚』時要寫成這套演奏的整體印象。Godfrey 說第一冊可說定版；『傳奇』類說法一律不用。WebSearch 1 次。"
+ },
+ {
+  "key": "war|the world is a ghetto",
+  "artist": "War",
+  "album": "The World Is a Ghetto",
+  "facts": [
+   {
+    "text": "War 的第五張專輯，1972 年 11 月由 United Artists 發行，錄於洛杉磯 Crystal Industries，製作 Jerry Goldstein、Lonnie Jordan、Howard E. Scott；專輯概念由口琴手 Lee Oskar 掛名。",
+    "src": "https://en.wikipedia.org/wiki/The_World_Is_a_Ghetto",
+    "block": "what"
+   },
+   {
+    "text": "登上 Billboard 200 冠軍，並是《Billboard》1973 年度最暢銷專輯；專輯與標題曲都拿到 RIAA 金唱片。",
+    "src": "https://en.wikipedia.org/wiki/The_World_Is_a_Ghetto",
+    "block": "what"
+   },
+   {
+    "text": "〈The Cisco Kid〉1973 年 2 月作單曲發行，Hot 100 最高第 2，是 War 在 Hot 100 的最高名次；寫的是 1950 年代電視劇裡牛仔 Cisco 與 Pancho 的冒險；標誌是薩克斯風、口琴與長笛齊奏的四音樂句、吉他的另一組四音樂句，加上放克節奏組。",
+    "src": "https://en.wikipedia.org/wiki/The_Cisco_Kid_(song)",
+    "block": "sound"
+   },
+   {
+    "text": "Bruce Eder（AllMusic）稱讚製作，拿它與 Curtis Mayfield《Curtis》和 Marvin Gaye《What's Going On》相比；Geoffrey Himes（《Washington Post》）稱之為 progressive soul 的典範；Gordon Fletcher（《Rolling Stone》）看到 War 走向『更接近完全掌握自己的音樂』。",
+    "src": "https://en.wikipedia.org/wiki/The_World_Is_a_Ghetto",
+    "block": "what"
+   },
+   {
+    "text": "Robert Christgau 給 B：他認為這個『非洲根源樂團』的冠軍專輯難以愛上，嫌它帶爵士的野心；〈City, Country, City〉底子紮實但長達 13 分鐘，上頭有點混濁；〈Four Cornered Room〉像在發明一種類型，他戲稱『blackstrap-rock』。",
+    "src": "https://www.robertchristgau.com/get_album.php?id=4132",
+    "block": "sound"
+   },
+   {
+    "text": "Christopher Thelen（Daily Vault）：funk-rock；貝斯手 B.B. Dickerson 在柔和與放克之間切換，Lee Oskar 的口琴很突出；〈The Cisco Kid〉幾秒內就鎖進放克律動並維持約四分半；標題曲速度慢、延伸，把多種風格混在一起，約十分鐘，他覺得略拖。",
+    "src": "https://beta.dailyvault.com/review/the-world-is-a-ghetto-christopher-thelen/",
+    "block": "sound"
+   },
+   {
+    "text": "Colin Larkin 把 War 的放克、R&B、搖滾與拉丁融合稱為『progressive soul』；Martin C. Strong 稱他們『70 年代最兇猛的 progressive soul 樂團之一』；Christgau 在樂團條目讚『強而看似昏沉的律動』，並指其歌常談種族衝突，卻被不少人當作新奇歌曲。",
+    "src": "https://en.wikipedia.org/wiki/War_(band)",
+    "block": "sound"
+   },
+   {
+    "text": "Charles Miller 吹豎笛與薩克斯風，Lee Oskar 吹口琴，全程有打擊樂；該專輯被認為是少數在 FM 電台隔離黑人搖滾樂團的年代，仍在泛非社群成為經典的黑人搖滾唱片（Bruce Britt）；Rolling Stone 500 大專輯原榜排第 444。",
+    "src": "https://en.wikipedia.org/wiki/The_World_Is_a_Ghetto",
     "block": "after"
    }
   ],
   "coverage": {
    "what": "ok",
    "story": "thin",
-   "sound": "thin"
+   "sound": "ok"
   },
-  "notes": "判 thin 前查了：英維基 Canto libre（只列曲目、客座與 AllMusic 4.5 星，無聲音描述）、西維基（404）、AllMusic（403）、Wikiwand（403）、Memoria Chilena 兩篇（沒提這張）、搜尋 1 次（西文，僅得版本資訊，無樂器細節）。Discogs notes 與 victorjara.org（網域不可達）未查。聲音幾乎沒有具名描述；寫作請只寫『拉丁美洲各地的歌（阿根廷、波多黎各、墨西哥、秘魯）+ 兩個團體合作 + Jara 自製』，聲音一段用泛稱薄寫，不要編樂器。舊簡介的曲目來源（〈Canción del árbol del olvido〉阿根廷、〈Lamento borincano〉波多黎各、〈Corrido de Pancho Villa〉墨西哥）待查：維基說〈Lamento borincano〉Rafael Hernández（波多黎各人）、〈Ingá〉為祕魯民謠（搜尋摘要），未見阿根廷曲。『上鎖的門』封面屬雜項不寫。第 3、6 條 facts 的 src 為旁證，不是直接描述這張。"
+  "notes": "舊簡介事實大致對：Billboard 200 冠軍、年度最暢銷、RIAA 金唱片、Howard Miller 繪封面、〈The Cisco Kid〉是 War 在 Hot 100 最高名次。注意『同名標題曲與〈The Cisco Kid〉皆取得金唱片銷量』維基支持（專輯與標題曲、Cisco Kid 都金唱片）。封面、榜位屬雜項，不當主體。story 薄：缺錄音過程／創作訪談；Pitchfork（Sadie Sartini Garner，2023，8.8/10）與 AllMusic 全文未能開啟。Pitchfork 8.8 的出處是維基評論表，不寫。曲長（13:18、10:10 與 10:17）來源不一，不寫。WebSearch 1 次（累計 13）。"
  }
 ]

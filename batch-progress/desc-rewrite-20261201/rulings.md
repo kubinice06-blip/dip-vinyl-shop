@@ -1333,3 +1333,26 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
+
+## rw-065（30 張，經典度≥4：Various Artists 合輯 20、電影原聲 10——Woodstock、Éthiopiques 1／3、Hyperdub、柬埔寨 2、Easy Rider、阿甘正傳、火爆浪子、希臘 2、星際異攻隊、I Am the Center、寮國 khène、午夜牛郎、Fahnestock、Music of Indonesia 2、Platinum Breakz、霸道橫行、Saigon Rock & Soul、Sounds of the South、泰國 4、謀殺綠腳趾、Iron Muse、駭客任務、印尼 70 年代搖滾、Tresor II）— r33（claude/desc-rewrite-r33）
+
+- 研究：3 支 Sonnet，WebSearch 8＋8＋10＝26 次；none 0。AllMusic、Buda Musique、Discogs、dust-to-digital、rogerebert 403／500。**Discogs API `/masters/<id>` 現在回「You must authenticate」**（不再是免認證突破口）。
+- **主線補查**（WebSearch 7 次＋WebFetch，facts 標【主線補查】）：Éthiopiques 1（Village Voice：五聲音階、不規則節奏配美式爵士放克樂器、阿姆哈拉花腔、錄得粗糙）→ sound ok；Easy Rider（Ultimate Classic Rock 逐曲樂風）→ sound ok；午夜牛郎（MFiles：半音階口琴、Fun City 輕爵士、唱片版口琴 Tommy Reilly）→ sound ok；霸道橫行（AV Club、維基：K-Billy 七〇年代電台、Dylan 式民謠搖滾）→ sound ok；Grease（American Songwriter：Gibb 製作的 disco 主題曲）；Tresor II（AllMusic Birchmeier 摘要）、Laos（Asian Ethnology 評論、lam saravane 維基）。**Tresor II、Laos、Iron Muse、Matrix、Grease 聲音薄寫上線**。
+- 事實裁定：合輯第二句講「誰編、收什麼」，再發行廠與編纂人一句帶過，系列編號、冊子頁數、軌數不寫；Éthiopiques 1 寫 1998 年出版（卡單 1997 是系列起始年，未改 seed）；舊稿不用的：Woodstock「華納 10 萬美元」、Éthiopiques 1 Bahta Gèbrè-Heywèt、Hyperdub「岔進 footwork」（2013 年才連上）、Don't Think 36 頁小冊、阿甘〈Turn! Turn! Turn!〉場景、Grease Valli／Teen Angel 選角、Greek Rhapsody Peristeris 曲數與 Lautarchiv、Laos 長篇伴奏歸 Khamsy Khounsavath（舊稿誤 Nouthong）、Fahnestock 不寫日本、星際異攻隊 Walkman 被沒收、Platinum Breakz 骷髏標誌出自 Goldie、Saigon「樂手自燒唱片」（實為 1975 後新政府銷毀）、Sound of Siam「luk thung 1964 命名」、Lebowski〈Tumbling Tumbleweeds〉寫 Bob Nolan 不寫 Dylan；台灣片名《謀殺綠腳趾》《霸道橫行》《午夜牛郎》照中文維基。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 22 處，改動檔 `review-rw-065.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Éthiopiques 1 | 「R&B 與靈魂樂來自美軍電台與夜總會」→「R&B 與靈魂樂影響來自美軍電台與夜總會」 | 研究稿原述是「影響」 |
+| The Matrix | 鉤子「片中的管弦配樂，一首都不在這張原聲帶裡。」→「《駭客任務》的夜店與動作戲，配的是 big beat 與工業金屬。」；正文補「Don Davis 的管弦配樂另出一張，不在這裡」；刪「Wachowski 姊妹編導」與 Billboard 第 7 名 | 原鉤子是收錄範圍雜項；壓字數、榜位雜項 |
+| Tresor II | 鉤子「常被視為第一手的原始文件」→「要了解底特律 techno 和柏林的關係，這張常被視為最好的一份歷史。」 | 「原始文件」無出處；照 AllMusic Birchmeier 原意 |
+| Laos、Fahnestock、Music of Indonesia 2、Saigon、Sounds of the South、Thai Beat、Thai Pop、Iron Muse、Sound of Siam 1／2、Shocking Shaking Days、Tresor II（12 張） | 第二句補《》盤名 | 寫作層漏盤名（rw-023 前例） |
+| 上列其中 10 張 | 補《》後超過 240，整段精簡：刪「民族音樂學者」「法國」「三兄妹」「James Brown 式」「Ozark」「Rhoma Irama 帶社會與宗教評論」「錄音粗糙」等修飾；Sound of Siam 1「曼谷一帶」→「泰國」；Laos「兼用大小兩種 khène 的獨奏」→「的 khène 獨奏」 | 字數；Sound of Siam 研究稿未限曼谷 |
+
+其餘逐張四問無改，研究稿逐條對過：台上報幕與祈雨喊聲、國營電台偷錄、Derg 之前的放克、五週年新舊雙碟、奧克蘭圖書館卡帶、女聲顫音、暫用音軌全數保留、只准美國歌、最後一刻改找 Gibb、戰俘營錄音、士麥那大火、數百首半熟悉的歌、二手店與健康食品店、婚禮節慶的 lam saravane、Nilsson 落選的新歌、防務情報與鋁盤、dangdut 鼓聲、回應 Bukem、剃刀與〈Stuck in the Middle〉、難民卡帶、McDowell 被發掘、〈James Bond Theme〉、Shadow Music 到迪斯可、Coen 先分歌給角色、Anne Briggs 首錄、khaen 與 phin、鄉下人進曼谷、蘇哈托審查。30 張前四字互異。QA 殘留 2 筆誤判（Easy Rider「暫用音軌」的「軌」、Thai Beat「版本」指改編）。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-065.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 30 秒後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 30 處。
