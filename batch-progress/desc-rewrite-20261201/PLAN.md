@@ -157,8 +157,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-110 | 經典度≥4（Gregory Isaacs … Gạt Tàn Đầy） | 30 | r55 | ✅ 上線 30（前台 30；無留置；主線補查 Winelight、Novaes、Souzay；Grupo Niche、Guadalcanal、Guarneri、Herbert、Szabados、Wand 聲音薄寫，Trap House、Brom、GusGus 故事薄寫；Novaes 卡單年 1957 無法證實（未改 seed）；CURATED 0） |
 | rw-111 | 經典度≥4（H.O.T. … Haustor） | 30 | | |
 | rw-112 | 經典度≥4（Haustor … Herbert Grönemeyer） | 30 | | |
-| rw-113 | 經典度≥4（Herbert Henck … Humpback Oak） | 30 | | |
-| rw-114 | 經典度≥4（Hunters & Collectors … Immanuel Wilkins） | 30 | | |
+| rw-113 | 經典度≥4（Herbert Henck … Humpback Oak） | 30 | r57 | ✅ 上線 30（前台 30；無留置；主線補查 True Colours、Handmade、Promise of a Future、Salgán Tango、Pure Ranking；HKE《2047》、Hujan、Hotdog、Salgán 聲音薄寫，Hoody、High Contrast 故事薄寫；Alfvén 卡池未釘錄音只寫作品；CURATED 0） |
+| rw-114 | 經典度≥4（Hunters & Collectors … Immanuel Wilkins） | 30 | r57 | ✅ 上線 30（前台 30；無留置；主線補查 Hurd 2、Ida Cox、Markevitch、Ijahman；Hurd 2、Hux Flux、Ida Cox、Ijahman 聲音薄寫，Ferrer 2 故事薄寫；Friedman 卡年 1936 無出處（實為 1923–31 錄音，未改 seed）；CURATED 0） |
 | rw-115 | 經典度≥4（Immortal Technique … Isis） | 30 | | |
 | rw-116 | 經典度≥4（Israel Vibration … James Booker） | 30 | | |
 | rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Junco Partner、Places、Rides Again、Gentlemen Take Polaroids、Metropolis；Booker 2、There It Is、Ehnes 故事、Snowtown／Caussimon 聲音薄寫；審稿 17 處（補《》壓字數）；CURATED 0） |
