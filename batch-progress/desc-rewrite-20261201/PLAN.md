@@ -139,8 +139,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-092 | 經典度≥4（Connie Converse … Curren$y x The Alchemist） | 30 | r46 | ✅ 上線 30（前台 30；無留置；主線補查 Space Between Us、Crystal Castles II、Somewhere Along the Highway；Cro-Magnon、Csaba Deseő、Crying Nut 薄寫；Wolpe 任職年與編制、Deseő 廠牌更正；CURATED 0） |
 | rw-093 | 經典度≥4（Current Joys … Daryl Hall & John Oates） | 30 | | |
 | rw-094 | 經典度≥4（Daryl Hall & John Oates … Death in June） | 30 | | |
-| rw-095 | 經典度≥4（Deathprod … Devendra Banhart） | 30 | | |
-| rw-096 | 經典度≥4（Dewa 19 … DIIV） | 30 | | |
+| rw-095 | 經典度≥4（Deathprod … Devendra Banhart） | 30 | r48 | ✅ 上線 30（前台 30；無留置；主線補查 Halcyon Digest、Better Must Come、Yankees、All、Words of Wisdom、Denise Jannah；Jannah、Words of Wisdom 薄寫，Delroy Wilson、LaSalle、No Man Is an Island、Descendents 2、Dekker 聲音薄寫；CURATED 0） |
+| rw-096 | 經典度≥4（Dewa 19 … DIIV） | 30 | r48 | ✅ 上線 30（前台 30；無留置；主線補查 Fya、Diana Ross 1970、Die Verbannten Kinder Evas、Ránki；Dezerter、Dezarie、Diam's、Diamantes、Ránki 聲音薄寫；Diana Ross 1970 舊稿誤寫 1976 同名專輯，全改；CURATED 0） |
 | rw-097 | 經典度≥4（DIIV … DJ Pierre） | 30 | | |
 | rw-098 | 經典度≥4（DJ Quik … Doug Carn） | 30 | | |
 | rw-099 | 經典度≥4（Doug Carn … Eagles） | 30 | | |
