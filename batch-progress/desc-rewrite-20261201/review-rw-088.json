@@ -1,0 +1,38 @@
+[
+ {
+  "key": "cast|all change",
+  "old": "John Power 說，他手上有好歌，只缺一支好樂團。",
+  "new": "手上有好歌，只缺一支好樂團，這是 John Power 組 Cast 時的想法。",
+  "why": "QA 前四字與 Celia & Johnny 撞"
+ },
+ {
+  "key": "chaka khan|what cha' gonna do for me",
+  "old": "Arif Mardin 改拿作曲者的粗糙 demo 當範本。",
+  "new": "Arif Mardin 改拿作曲者唱法更粗的原始 demo 當範本。",
+  "why": "研究稿 c：是 demo 唱法較粗，不是 demo 粗糙"
+ },
+ {
+  "key": "celia cruz|la reina del ritmo cubano",
+  "old": "這時她當樂團主唱已滿八年。",
+  "new": "這時她已當了好幾年的樂團主唱。",
+  "why": "「滿八年」是寫作層推算，研究稿無此說"
+ },
+ {
+  "key": "celia cruz|la reina del ritmo cubano",
+  "old": "她 1950 年入團，前後共錄了 188 首歌。",
+  "new": "她 1950 年接替 Myrta Silva 成為主唱。",
+  "why": "錄音首數屬雜項；研究稿 b"
+ },
+ {
+  "key": "cast|all change",
+  "old": "由與 Power 在 The La's 時期共事過的 John Leckie 製作",
+  "new": "由 John Leckie 製作",
+  "why": "壓字數"
+ },
+ {
+  "key": "cast|all change",
+  "old": "英國榜第 7 名，是 Polydor",
+  "new": "是 Polydor",
+  "why": "壓字數；榜位不佔篇幅"
+ }
+]
