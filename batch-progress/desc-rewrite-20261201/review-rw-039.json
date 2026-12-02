@@ -1,0 +1,68 @@
+[
+ {
+  "key": "herbert von karajan|beethoven: 9 symphonies (1963)",
+  "old": "回本的Beethoven 全集。Herbert von Karajan 與柏林愛樂",
+  "new": "回本的貝多芬全集。《Beethoven: 9 Symphonies》是 Herbert von Karajan 與柏林愛樂",
+  "why": "盤名缺《》；fix-spacing（的Beethoven）"
+ },
+ {
+  "key": "herbert von karajan|bruckner: symphony no. 9",
+  "old": "Bruckner 第九號的眾多錄音裡",
+  "new": "Bruckner《第九號交響曲》的眾多錄音裡",
+  "why": "作品名缺《》"
+ },
+ {
+  "key": "herbert von karajan|bruckner: symphony no. 9",
+  "old": "他的Bruckner 交響曲全集",
+  "new": "他的布魯克納交響曲全集",
+  "why": "fix-spacing（的Bruckner）"
+ },
+ {
+  "key": "herbert von karajan|prokofiev: symphony no. 5",
+  "old": "就是第五號交響曲。",
+  "new": "就是《第五號交響曲》。",
+  "why": "作品名缺《》"
+ },
+ {
+  "key": "herbert von karajan|sibelius: symphonies 4-7",
+  "old": "錄的第四至第七號交響曲",
+  "new": "錄的《第四至第七號交響曲》",
+  "why": "作品名缺《》"
+ },
+ {
+  "key": "herbert von karajan|tchaikovsky / dvořák: serenades for strings",
+  "old": "的兩首弦樂小夜曲",
+  "new": "的兩首《弦樂小夜曲》",
+  "why": "作品名缺《》"
+ },
+ {
+  "key": "herbie hancock|empyrean isles",
+  "old": "Herbie Hancock 1964 年為 Blue Note 錄下的第四張個人專輯",
+  "new": "《Empyrean Isles》是 Herbie Hancock 1964 年為 Blue Note 錄下的第四張個人專輯",
+  "why": "第二句缺主詞與盤名《》"
+ },
+ {
+  "key": "herbie hancock|maiden voyage",
+  "old": "Herbie Hancock 1965 年在 Van Gelder Studio 錄成、由 Blue Note 發行，",
+  "new": "《Maiden Voyage》是 Herbie Hancock 1965 年錄成、由 Blue Note 發行的專輯，",
+  "why": "第二句缺盤名《》；錄音室屬雜項，刪"
+ },
+ {
+  "key": "herbert von karajan|puccini: la bohème",
+  "old": "此劇的參照版本",
+  "new": "此劇的參照錄音",
+  "why": "鉤子雜項詞（版本）"
+ },
+ {
+  "key": "horace silver|the stylings of silver",
+  "old": "曲名說的就是這種轉換",
+  "new": "標題說的就是這種轉換",
+  "why": "鉤子雜項詞（曲名）"
+ },
+ {
+  "key": "herbie hancock|empyrean isles",
+  "old": "1964 年為 Blue Note 錄下的第四張個人專輯，常被視為確立他為重要藝術家的唱片",
+  "new": "1964 年錄下的第四張個人專輯，常被視為確立他藝術家地位的唱片",
+  "why": "加《》後 251 字超長，刪廠牌、縮句"
+ }
+]
