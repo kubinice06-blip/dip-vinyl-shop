@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-141、rw-142 上線（60 張，r71）
+
+- **rw-141**（Natacha Atlas、Lafourcade、Natalie Cole、Natalie Prass、Nate Morgan、Nate Smith、Milstein、Natural Snow Buildings、Naughty by Nature 2、Nazareth、Makhathini 3、Ne-Yo 2、Ned Doheny、Järvi《Stenhammar 2》、Neil Diamond、NELL、Melba、Nelly 2、Nena、Marriner、New Found Glory、New Risen Throne、NewJeans、Neşet Ertaş、Ngũ Cung）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張 25 處（多為補《》與壓字數；刪 Milstein 未證的作品結構句、NbN 鉤子更正取樣來源）；主線補查 Milstein、Nazareth、Natural Snow Buildings、Natalie Cole。
+- **rw-142**（Ngọt、Nick Cave 2、Nick Ingman、Nick Lowe、Nicki Minaj、Nico 2、Hodges & Hind、Night Lovell、Nightmares on Wax、Nightwish、Banerjee、Nina Simone 2、NIN 2、Nardini／Roger、Nisvanis 3、Nitty Gritty、No Doubt、No-Man、Noah Howard、Nocturnal Emissions、Noel Ellis、Noname、Noori、Norman Connors）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 5 張 7 處（刪無出處的「代表作」、Noori 作曲歸屬更正、兩處「常被」降級）；主線補查 Night Lovell、Nocturnal Emissions、Noori、Nisvanis 2、Banerjee。KV 第一次 bulk put 印 Success 卻沒生效，重寫一次才 30/30。
+- 無留置；無待店主處理。WebSearch 本工作階段 80 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{1,2}.json,kv-before-rw-14{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{1,2}*`、onboarding manifest 30 處。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-135、rw-136 上線（60 張，r68）
 
 - **rw-135**（Max Romeo、Vengerov、Maxine Brown、Maxïmo Park、Maze 4、Mazhar ve Fuat、Mazzy Star、MC5、McCoy Tyner 3、Mdou Moctar、Me'Shell 2、Meat Loaf 2、Medhane、Medicine、mei ehara、Melanie Martinez、Melody Gardot、Melody's Echo Chamber、Melvin Sparks、Melvins、Memphis Minnie、Memphis Slim、Mercan Dede）上線 30；主線補查 mei ehara、Melvin Sparks、Peace Beyond Passion、Max Romeo、Maze《Golden Time》；審稿改 7 張（4 張補《》、Memphis Minnie 去重複、Bat Out of Hell II 鉤子講清是 Steinman 的歌詞本）。
