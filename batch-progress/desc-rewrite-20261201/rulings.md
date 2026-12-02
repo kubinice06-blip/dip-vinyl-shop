@@ -2152,6 +2152,56 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
 
+## rw-093（30 張，經典度≥4：Current Joys、Curtis Amy & Dupree Bolton、Curve、Cuushe、Cymande、Czerwone Gitary、Bartkowski、Cá Hồi Hoang、Cæcilie Norby 2、Salvant、Dag Nasty、Damian Marley、Damon Locks、Damso、Danger Doom、Danger Mouse & Luppi、Danger Mouse & Sparklehorse、Balavoine、Barenboim、Melingo、Trifonov、Danish String Quartet、Elfman《Batman》、Danzig、Dara Puspita、Dargaard 2、Darkstar、Hall & Oates《H2O》）— r47（claude/desc-rewrite-r47）
+
+- 研究：3 支 Sonnet，WebSearch 14＋12＋10＝36 次；none 0。AllMusic、Pitchfork、metal-archives、Sputnik、Filmtracks、Qobuz 403。
+- **主線補查**（extended WebSearch 7 次＋curl 商品頁／樂評，facts 標【主線補查】）：Bartkowski《Drums Dream》（Jazz Forum 9/2017：唯一一張自己名義的國內專輯、前半雙軌疊錄鼓與 Stańko／Szukalski／Makowicz 對話、後半波蘭廣播大樂團）→ story／sound ok；Norby《First Conversation》（GAFFA：Blue Note 第四張、成熟藍調色調）；Danish String Quartet《Wood Works》（Dacapo 廠牌頁彙整 The Strad、Klassisk、The Whole Note 評語）→ ok；Dara Puspita《A Go Go》（No No Boy：兩吉他貝斯鼓三聲部、衝浪搖滾通鼓與延遲回音、曼谷夜店磨練）→ ok；Damso（Le Shaker：trap／afro／pop；Flatmates 原頁未取到，那條不用）；Balavoine（法維基：Andy Scott 製作、流行／前衛搖滾）。**薄寫上線**：Czerwone Gitary、Norby 同名、Katanga 故事、Balavoine 聲音、Danzig 聲音、Dargaard 兩張與 Darkstar 故事。
+- 事實裁定：Curve《Doppelgänger》是 1992 年發行（卡單 1991 為錄音年），不寫 Dave Stewart／Anxious／榜位；Cuushe 不寫柏林錄音、薩克斯風手；Norby《First Conversation》銷量 1.5 萬（GAFFA 2002-10）與 4 萬兩說衝突，都不寫，丹麥榜／Per Jørgensen／Kongshaug 無出處不寫；Barenboim 套是 1967–68 年 Abbey Road 與 Klemperer／New Philharmonia，不寫「錄到 1972」；Trifonov 是第 60 屆葛萊美（舊稿 59 屆錯）；DSQ 錄音 2013 年（舊稿 2014 錯）；Dargaard「合唱與定音鼓全出自鍵盤」、Toriser 改拉丁文詞無出處不寫；Melingo 年份 2007／2008 不定、不寫年份；Danger Doom 不寫配音員、Adult Swim 出資；Rome 錄音室只寫「羅馬的老錄音室」；Dara Puspita 是 El Shinta 不是 Mesra，不寫吉他分工、EP／LP；Darkstar 不寫「33 轉慢放」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 17 張 25 處，改動檔 `review-rw-093.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Norby 同名、Danger Doom、Dark Night of the Soul、Maldito tango、Wood Works、Danzig、Dargaard 2、North、Rome、Le Chanteur、H2O | 第二句「這是…」→「《盤名》是…」 | QA「無《》」；第二句要點名唱片 |
+| Barenboim《Beethoven: Piano Concertos》 | 鉤子「鋼琴家二十出頭」→「二十五歲」 | 研究稿：1942 年生，錄音時 24–25 歲 |
+| Balavoine《Le Chanteur》 | 「同年秋天他主演音樂劇《Starmania》」→「…在音樂劇《Starmania》錄音版主演 Johnny Rockfort」；刪「靠藝術總監力保才留在廠牌」「樂手一起待在控制室」 | 研究稿：1978 年秋是錄音版、舞台版在後；壓字數 |
+| Curve《Doppelgänger》 | 刪「後來被列進五十張最佳 shoegaze 專輯，」 | 榜單未具名屬雜項；評價句保留（Pitchfork 2016 Erlewine） |
+| Wood Works | 刪「十三首」、合併錄音句 | 曲數屬雜項；壓字數 |
+| H2O | 刪「蟬聯 Hot 100 冠軍四週」 | 榜位屬雜項；壓字數 |
+| Danger Doom、Dark Night、Danzig、North | 壓字數（刪錄音年段、「兩人最後的作品之一」、重複全名、OMD 一句） | 補《》後超過 240 |
+
+其餘逐張四問無改，研究稿逐條對過：Rattigan 拿掉鼓、出獄四個月、Flood／Moulder、四年後第二張、Al Green 同台後芝加哥錄音、波蘭披頭四與化名、唯一自己名義、4:59 的 Bin 與 Maru、第一位簽 Blue Note 的歐洲人、Danielsson 與 Rainbow Studio、Vanguard 是角色、MXR chorus、Jamrock 後補 Nas、花園蟬鳴、ipséité 定義、Adult Swim 卡通、黃昏三鏢客合唱團、Iggy Pop 到 David Lynch、三萬張底線、Klemperer 腦瘤、鋸琴與長號、五天錄完、Fanø 婚禮音樂、五音蝙蝠主題與電子管風琴、Rubin 剝回基本款、印尼第一支女子搖滾團、Abigor 鍵盤手、魯特琴與英國管、丟掉整張重做、Maneater 寫紐約。Cymande 末句「樂團的歌常被嘻哈取樣」講樂團整體，照實。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-093.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、再讀 14/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
+
+## rw-094（30 張，經典度≥4：Hall & Oates《Voices》、Das EFX、Dashboard Confessional、Dave Hollister 2、Dave Matthews Band、Dave Tarras、Holzman（Wolpe）、David Jahson、Mancuso《The Loft》、Munrow、David Murray、Oistrakh 3、David Ruffin、David S. Ware、David Sylvian、Deacon Blue、Dead Boys、Dead Can Dance、deadmau5、DEAN、Dean Hurley、Death 2、Death Cab for Cutie 2、Death in June 2）— r47
+
+- 研究：3 支 Sonnet，WebSearch 8＋13＋7＝28 次；none 1（David Jahson sound，主線補後升 thin）。AllMusic、Pitchfork、Sputnik、metal-archives、Gramophone、jazzmusicarchives 403／擋；Discogs API 401（release notes 空）。
+- 版本鎖定：Oistrakh 貝多芬協奏曲＝Cluytens／法國國家廣播管弦樂團，1958 年 11 月 Salle Wagram，EMI 1959；蕭士塔高維契第一號＝Mitropoulos／紐約愛樂，1956 年 1 月 Carnegie Hall，Columbia；奏鳴曲全集＝Oborin，1962 年巴黎，Philips。
+- **主線補查**（extended WebSearch 5 次＋curl，facts 標【主線補查】）：Death《Leprosy》（Angry Metal Guy：「更多」原則、Morrisound、中速／狂暴切換、Rozz 與 Schuldiner 獨奏對照、〈Pull the Plug〉安樂死）→ story／sound ok；Hollister《Chicago '85》（Soul in Stereo：比首作更精緻、成熟男人 R&B）→ sound ok；David Jahson（RYM／Amazon 使用者評：每首接 dub 版、紮實 roots 節奏、含蓄管樂）→ sound thin；Munrow、Ware《Cryptology》查不到逐曲配器（Gramophone、jazzmusicarchives 擋），薄寫。**薄寫上線**：David Jahson、Tarras 故事、Oistrakh 協奏曲／奏鳴曲故事、Munrow 聲音、Cryptology 聲音、Dead Boys 聲音、Death in June 兩張故事。
+- 事實裁定：Das EFX 不寫簽 East West／Hit Squad；Tarras 不寫 YIVO／NEA 經費，寫成 Yazoo 合輯、以 Tarras 為核心（非個人專輯）；Mancuso 不確定是第一輯還是第二輯，不寫年份、雙碟、曲目；Holzman 不寫樂章數與錄音地點；Oistrakh & Oborin 不寫「1935 華沙比賽結識」「Le Chant du Monde 先發」；Ruffin 不寫錄音起訖月份；Murray 不寫「刻意繞開 Coltrane」；Sylvian 不寫「比 Japan 任何一張高」（英國榜第 4 照寫）；Dead Boys 不寫「hardcore 世代翻唱最多」；deadmau5 不寫頭盔；Dean Hurley 不寫「授權限制只出數位」；Death《Sound of Perseverance》不以〈Painkiller〉為主體；《Leprosy》製作是 Dan Johnson（Scott Burns 是工程師），不寫發行日、「死亡金屬之父」；Dead Can Dance 不斷言哪首用哪件樂器；DEAN 只寫「3 月」；Death in June《Nada!》Leagas 在發行前（4 月義大利巡演後）就已離團，不寫「3 月發行」；《But, What Ends…》不寫封閉溝槽、寫作地點、詞曲全出 Pearce、Jim Jones（寫「人民聖殿教合唱團」）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 23 張，改動檔 `review-rw-094.json`，old／new 全文對照）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 22 張（Dashboard、Hollister《Chicago '85》、Tarras、Holzman、Mancuso、Oistrakh 3、Ruffin、Ware、Sylvian、Deacon Blue、Dead Boys、Dead Can Dance、deadmau5、DEAN、Death 2、Death Cab 2、Death in June 2） | 第二句「這是…」→「《盤名》是…」 | QA「無《》」 |
+| 同上，補《》後超 240 的 21 張 | 壓字數，刪的都是次要資訊：Dashboard 改簽 Vagrant 細節（鉤子改「改簽廠牌後首作被斷貨」）、〈One Woman Man〉、Tarras 生平縮句、Holzman〈Stehende Musik〉首錄與 Wolpe 生平縮句、Mancuso 共同製作人、Oistrakh「EMI 1959 發行」「Columbia 發行」、Oborin 蕭邦大賽、Ruffin「由 Motown 發行」、Ware 成員改簡稱、Sylvian 半原聲曲、Dead Boys〈Hey Little Girl〉、deadmau5〈Ghosts 'n' Stuff〉改版次數、DEAN「詞曲自寫」與 Billboard 年度榜、Leprosy 歌詞題材縮句、Sound of Perseverance 三週錄完與身故句、We Have the Facts 錄音期與〈Title Track〉、But What Ends 的 Tibet 與打擊 | 字數 180–240 |
+| Sylvian《Brilliant Trees》 | 刪「是他當時個人最高名次」 | 研究稿只證「當時個人最高」但屬榜位雜項；壓字數 |
+| Ware《Cryptology》 | 鉤子「David S. Ware 說這張是一場冥想…」→「一場向 Coltrane 致意的冥想，David S. Ware 這樣形容這張唱片。」 | 與 Oistrakh 協奏曲開頭前四字「Davi」相撞；Oistrakh 鉤子同步改為「四次錄音室錄音裡，這一次常被視為他最好的貝多芬協奏曲。」 |
+| Oistrakh《Shostakovich: Violin Concerto no. 1》 | 「是此曲的首批商業錄音」→「是此曲最早的商業錄音之一」 | 研究稿只證首批之一，語氣放保守 |
+
+其餘逐張四問無改，研究稿逐條對過：Kiss on My List 示範帶、CR-78、EPMD 才藝賽一百美元、九首同水準、Drive-Thru 斷貨、兩週半三次合練、成長歲月寫成婚姻、Cape Wrath 取樣、Hathaway、Redman 開場與 Tom's Diner 取樣、交換現場錄音帶、Lillywhite、Sapoznik、Bulgar、1925 奏鳴曲先驅、Ali Baba riddim、不對拍不混音、51 首、Ayler 與 Ladies' Fort、Kreisler 裝飾奏、擱七年的協奏曲、鋼片琴與兩架豎琴、Oborin 節制、Mendelssohn〈Frühlingslied〉、Coltrane 冥想、坂本與 Hassell、格拉斯哥內城、試聽帶照原樣發行、Quivvy Church 三個月、progressive house 到 trance、〈Pour Up〉先行、Lynch 錄音室十二年、更暴力更尖刻更炫技、Nuclear Blast 條件、穀倉與全數位、鼓手走了對節拍器、He's Able、Leagas 發行前離團。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-094.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘內回讀三次都 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**（同 rw-080 前例）；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r47）WebSearch 合計 76 次（研究層 rw-093 36、rw-094 28，主線 12）。
+
 ## rw-107（30 張，經典度≥4：Frànçois & The Atlas Mountains、Fuck Buttons、Funeral Moth、Funki Porcini、Funkstörung、Future 4、Fuzön、G Herbo、G-Dragon 2、Gabin、Gabriela Ortiz、Gabriels、Gaiser、Gal Costa、Galaxie 500、Galliano、Galt MacDermot 2、Gamma Ray、Gang Starr 2、Garbage、Garth Knox、Gary Bartz 2、Burton & Corea）— r54（claude/desc-rewrite-r54）
 
 - 研究：3 支 Sonnet，WebSearch 12＋10＋11＝33 次；none 0。Pitchfork、Guardian、AllMusic、Gramophone、Last.fm、Concreteweb 403／402／521；Discogs API 本日 401；namu.wiki 擋。

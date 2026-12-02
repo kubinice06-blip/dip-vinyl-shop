@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-093、rw-094 上線（60 張，r47）
+
+- **rw-093**（Current Joys、Katanga!、Curve、Cuushe、Cymande、Czerwone Gitary、Bartkowski、Cá Hồi Hoang、Norby 2、Salvant、Dag Nasty、Damian Marley、Damon Locks、Damso、Danger Doom、Rome、Dark Night of the Soul、Balavoine、Barenboim、Melingo、Trifonov、Danish String Quartet、Elfman《Batman》、Danzig、Dara Puspita、Dargaard 2、Darkstar、Hall & Oates《H2O》）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 17 張 25 處（補《》、Barenboim 年齡、Starmania 錄音版、壓字數）；主線補查 Drums Dream、Wood Works、A Go Go 等。
+- **rw-094**（Hall & Oates《Voices》、Das EFX、Dashboard、Hollister 2、DMB、Tarras、Holzman、David Jahson、Mancuso、Munrow、Murray、Oistrakh 3、Ruffin、Ware、Sylvian、Deacon Blue、Dead Boys、Dead Can Dance、deadmau5、DEAN、Dean Hurley、Death 2、Death Cab 2、Death in June 2）：上線 30（回讀 30/30（重送後）、前台 30/30，CURATED 0）；審稿改 23 張（補《》後壓字數、Ware／Oistrakh 鉤子去撞）；Oistrakh 三張版本鎖定。
+- 無留置。**待店主處理**：Curve《Doppelgänger》seed 年份 1991，實為 1992 年 3 月發行（1991 為錄音年）（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-09{3,4}.json,kv-before-rw-09{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-09{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（rw-094 首送未生效、重送後一致）、front-check 前台 60/60。WebSearch 76 次（研究 64、主線 12）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-107、rw-108 上線（60 張，r54）
 
 - **rw-107**（Frànçois & The Atlas Mountains、Fuck Buttons、Funeral Moth、Funki Porcini、Funkstörung、Future 4、Fuzön、G Herbo、G-Dragon 2、Gabin、Gabriela Ortiz、Gabriels、Gaiser、Gal Costa、Galaxie 500、Galliano、Galt MacDermot 2、Gamma Ray、Gang Starr 2、Garbage、Garth Knox、Gary Bartz 2、Burton & Corea）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；Heartbreaker 聲音薄寫；審稿改 15 張 24 處（11 張第二句補盤名、G Herbo 鉤子無出處改寫、Gabin 刪無出處榜位）。
