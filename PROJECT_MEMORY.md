@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-131、rw-132 上線（60 張，r66）
+
+- **rw-131**（Luiz Bonfá、Lull、Luna、Lupe Fiasco 2、Luther Vandross 3、Lykke Li、Lyn Collins、Léo Ferré 2、m-flo、M. Ward、M.O.P. 2、Subbulakshmi、M.S. Viswanathan、M83、Ma Rainey 2、Mac DeMarco 2、Mac Miller、Maceo Parker 2、Mach-Hommy、Machinedrum、Madan Mohan、Silly Sisters）：研究 3＋主線補查 6 張（Lull、Maceo《Us》、Mera Saaya 等）→ 寫作 2 → 主線審改 11 張（多為補《》與壓字數；Lyn Collins 鉤子推論改回有出處事實）→ KV 30 鍵。
+- **rw-132**（Madlib、Madredeus、Magdalena Bay、Maggie Rogers、Magma 3、Magnolian、Mahala Rai Banda、Mahalia Jackson 2、McCraven、寺下誠、Mal Waldron 5、Mansur、Mandrill 2、Schoof、MJQ、Manics、Manitoba、Hadjidakis、Manowar、Dibango、Katché、Marc Anthony）：主線補查 5 張 → 審改 5 張（MJQ 無出處的銷售榜冠軍、Hadjidakis 曲長推論、Africadelic 再版雜項等）→ KV 30 鍵。
+- 無留置；無待店主處理（CURATED 0）。Discogs API 現在要 token（401），不再是冷門盤突破口。WebSearch 本工作階段約 57 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{1,2}.json,kv-before-rw-13{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{1,2}*`、onboarding manifest 37 處。
+- **驗證**：`kv-token-check` exit 0；`rw.mjs qa` 兩批 0 問題；KV `wrangler@4 kv bulk put --remote` Success×2、`rw.mjs verify` 30/30×2（rw-131 首讀 0/30 傳播延遲，一分鐘後一致）、`front-check` 前台 30/30×2。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-115、rw-116 上線（60 張，r58）
 
 - **rw-115**（Immortal Technique、Imrat Khan、Incognito 2、Incubus、India.Arie 2、Indian Ocean、Indian Summer、Indochine 2、Indra Lesmana、Indus Creed、Ingrid Michaelson、Ini Kamoze、Injury Reserve、Inner City、Intrusion、Iris DeMent、Irma Thomas、Iron & Wine、Iron Maiden 4、Irreversible Entanglements、Arditti《Freeman Etudes》2、Schweizer、Isis）：上線 30（回讀 30/30（60 秒後重讀）、前台 30/30，CURATED 0）；審稿改 4 張 5 處（補《》、壓字數、刪 Irma Thomas 無出處的「颶風後停擺」）；主線補查 Iris DeMent、Inner City、Incubus、Indochine《3》、Iron Maiden 2、Cage 2 等。

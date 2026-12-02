@@ -3018,3 +3018,26 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-131.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，即時回讀 0/30，等約一分鐘後回讀 **30/30 一致**。
 - `front-check` **前台 30/30 新稿**（CURATED 0）；onboarding manifest 同步 15 處。
+- 本工作階段（r66）WebSearch 合計約 57 次（研究層 rw-131 29、rw-132 41，主線 11，含 rw-132 補查 4）。
+
+## rw-132（30 張，經典度≥4：Madlib、Madredeus、Magdalena Bay、Maggie Rogers、Magma 3、Magnolian、Mahala Rai Banda、Mahalia Jackson 2、Makaya McCraven、寺下誠、Mal Waldron 5、Mallikarjun Mansur、Mandrill 2、Manfred Schoof、Manhattan Jazz Quintet、Manic Street Preachers、Manitoba、Manos Hadjidakis、Manowar、Manu Dibango、Manu Katché、Marc Anthony）— r66（claude/desc-rewrite-r66）
+
+- 研究：3 支 Sonnet，WebSearch 13＋13＋15＝41 次；none 0。AllMusic、Pitchfork、Prog Archives、jazzmusicarchives、metalmusicarchives 403，Rolling Stone 402，International Anthem 網域解析不到，Discogs API 401。
+- **主線補查**（WebSearch 5 次＋WebFetch，facts 標【主線補查】）：寺下誠《Great Harvest》（Light in the Attic 商品頁：〈Samoa〉長頸鹿、〈大豊作〉受 McCoy Tyner 啟發、異國情調與鄉愁；@jazz 摘要：1977 赴美、増尾製作、Bob Berg）→ sound ok；Hadjidakis（Athina 9.84 專文：三年前在巴黎寫、「同一氛圍的十首管弦樂歌曲」；Discogs 摘要 Billy Byers 編曲）；MJQ（AllMusic 摘要：1984/7/11 A&R 錄音、雙管編制與選曲）；Mal Waldron《Left Alone》（維基：DownBeat 四星）；Madredeus（AOTY：葡萄牙地方音樂＋現代古典＋民謠）。**薄寫上線**：Magnolian、Madredeus 聲音、Mahalia 2 張、Hadjidakis 聲音（191 字）、Tokyo Reverie、Manowar、MJQ 聲音。
+- 事實裁定：Madlib 舊稿「Dilla 唱片收藏當素材」無出處、黑膠印錯曲名屬雜項，都不寫；Madredeus 西班牙名次兩說不寫；Magma 不寫 Fender Rhodes（只寫鋼琴與電鋼琴）；Magnolian 舊稿藝名雙關、SXSW、Fat Cat、蒙語演唱無出處不寫；Mahalia 合輯刪合約金額、大遊行、葬禮；《Newport 1958》不與 Ellington 同名專輯混；寺下誠不寫「二十七歲」「West End Sound 是増尾自宅」；《The Quest》Dolphy 是團員不是客席；《Tokyo Reverie》是受《Swing Journal》邀請（舊稿「純屬私人旅行」錯）；McCraven 不寫 Shabaka 在倫敦與年度榜；Mandrill 不寫〈Fencewalk〉被 Ice Cube 等取樣；Katché 不寫獻給 Petrucciani；Mansur 年份 1968／1969 兩說不寫。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張，改動檔 `review-rw-132.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Manhattan Jazz Quintet | 「它在日本登上銷售榜冠軍」→「1984 年獲《Swing Journal》金唱片獎」；第二句併為「是《Swing Journal》與 King 唱片提議成軍後的首作」等壓字數 | 研究稿只有金唱片獎，無銷售榜冠軍出處 |
+| Hadjidakis《Gioconda's Smile》 | 刪「多是篇幅很短的小品」 | 研究層由曲目表曲長推得，屬曲長雜項 |
+| Manowar《Kings of Metal》 | 鉤子「…交給威爾斯男聲合唱團，沒用上吉他」→「…交給威爾斯男聲合唱團來唱」 | 「沒用上吉他」無出處 |
+| Manu Dibango《Africadelic》 | 「曲名只是編號，後來的再版才補上正式曲名」→「供電視與電影當背景音樂」 | 再版補曲名屬版本雜項；改寫 library music 用途（研究稿 Mondiaphone 條） |
+| Mal Waldron《Tokyo Reverie》 | 鉤子「把這趟停留寫成了八首鋼琴獨奏」→「在東京錄音室獨自彈完一整張自己的曲子」；「八首都是」→「曲子全是」 | 曲子是否訪日期間寫成無出處；避開軌數 |
+
+其餘逐張四問無改，研究稿逐條對過：Madlib 約三年、Jaylib、Scratched Vinyl 極短器樂拍子與寶萊塢、RA dub 式聲道；Madredeus Great Linford Manor、葡萄牙榜第 1、《里斯本的故事》同期錄音；Imaginal Disk 植入碟片、瑞典遠端 20 人弦樂、Jupiter-8 與 Prophet-5；Maggie Rogers 兩年磨合與「不知道怎樣讓作品像自己」、葛萊美最佳新人入圍；1001° 續篇故事、吉他手離團不補；Üdü Wüdü 的 Ork 行星、布拉姆斯圓舞曲；Ẁurdah Ïtah 的 demo 糾紛、三個下午、以鋼琴為主；Magnolian beehype 與 MTS.kg；Mahala Rai Banda Exclaim! 軍樂隊精準、歐洲世界音樂榜第 3；Mahalia Mitch Miller 要民謠古典被拒、Columbia 輕流行編制；Newport 午夜壓軸、《Jazz on a Summer's Day》、Ellison 的 Basie 比喻；Universal Beings 四城剪接；Free at Last Rüedi「從結構出發」、1963 藥物過量；Left Alone 飛機上寫詞；Meditations 杯盤聲與兩手如二重奏；The Quest〈Thirteen〉與 5/4；Mansur Parrikar 巔峰期、不走長 alap；Composite Truth 最成功、Yes 味與 calypso；Mandrill Is 靈魂／拉丁爵士／爵士搖滾等比；Voices 樂團聲明「節奏的呼吸」；JfPL Albini 類比錄音、1994 住院；Up in Flames Metro Times「丟下機器的冷調」、Mercury Rev／Brian Wilson；Kings of Metal Loudwire power metal 第 13；Neighbourhood ECM Reviews「從不搶戲」、刷子與擦弦；Contra la Corriente 三週、1300 首挑九首、Cucco Peña。30 張前四字互異，QA 0。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-132.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）；onboarding manifest 同步 22 處。
