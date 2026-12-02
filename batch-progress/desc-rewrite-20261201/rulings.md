@@ -901,6 +901,54 @@
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
 
+## rw-055（30 張，經典度≥4：Randy Travis 2、Red House Painters 2、Republika、Villalobos、Richard & Linda Thompson、《真善美》原聲帶、Rick James 2、Rihanna 2、Kajanus、Robert Wyatt 3、Roberta Flack、Robyn、Rod Stewart、Rodgers & Hammerstein 2、Roxy Music 5、Roy Ayers Ubiquity 3、Rush）— r28（claude/desc-rewrite-r28）
+
+- 研究：3 支 Sonnet，WebSearch 11＋6＋7＝24 次；none 0。AllMusic、Pitchfork（WebFetch）、Gramophone、Sputnik、LA Times 403／封鎖。
+- **主線補查**（英文維基 raw，WebSearch 0 次，facts 標【主線補查】）：《Shleep》（回到合作編制、The Wire 年度唱片、樂手樂器）→ story／sound 升 ok；《First Take》（Pitchfork 約 10 小時錄成、AllMusic 聲音描述、電影帶動登頂）；《Every Picture Tells a Story》（Maggie May 由 B 面翻紅、Faces 全員參與、曼陀林與和聲）；《南太平洋》（Rittmann／Bennett 配器、為兩位主角嗓音寫歌）；《Siren》（Frith、Allan Jones、Erlewine 聲音描述）；《Country Life》（盤名、〈Casanova〉〈Three and Nine〉）；《Lifeline》（錄音地與樂手）；《真善美》（新歌替換、Kostal、國家錄音登記）；《Alcachofa》（RA 描述）。**薄寫上線**：《Always & Forever》聲音段、《真善美》聲音段、《Vibrations》故事段。
+- 事實裁定：《Storms of Life》不寫「1987 年登冠軍」「1985 年 2 月簽約」；Villalobos 不寫法蘭克福、〈Dexter〉最知名；Rick James 不寫「首位非裔男歌手入圍」「punk-funk 起點」「蟬聯兩週」；Republika 錄音地只寫華沙，不寫銷量與酬勞；〈I Have Confidence〉詞曲兩說，不寫作者；Kajanus 沒錄第四號（舊稿錯），不寫 HMV（實為 EMI-Columbia）；Robyn 葛萊美入圍曲是〈Call Your Girlfriend〉；《Rock Bottom》不寫樓層，寫明 Wyatt 否認是意外的直接產物；《Shleep》不寫 Weller 寫哪首；Rihanna 兩張不寫外流與榜位軼事；Brynner 東尼獎是男配角；《For Your Pleasure》Pitchfork 非滿分（未寫）；《Avalon》不寫天鵝之歌與婚事；《Siren》不寫迪斯可貝斯；Roy Ayers 不寫 Big Daddy Kane／Common 取樣；《Moving Pictures》不寫暖身巡演。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 11 處（含 QA 修正），改動檔 `review-rw-055.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Roy Ayers《Everybody Loves the Sunshine》 | 「這張和Philip Woo 更大量用上合成器」→「他和鍵盤手 Philip Woo 在這張更大量用上合成器」；第二句補盤名、刪 Miles Davis 背景句 | 主詞缺漏與空格；QA 無《》、超字數 |
+| Red House Painters 同名（Rollercoaster） | 「這是 Red House Painters 1993 年…」→「同名的《Red House Painters》是樂團 1993 年…因此常被叫作《Rollercoaster》」 | QA 無《》；卡名即帶暱稱 |
+| Rod Stewart《Every Picture Tells a Story》 | 第二句補盤名；刪「因合約限制署名含糊」「單曲與專輯同時拿下英美冠軍」；「單曲另一面」→「另一面」 | QA 無《》、壓字數 |
+| Rush《Moving Pictures》 | 「第一次用 48 軌錄音」→「在魁北克 Le Studio 錄音」 | 軌數屬雜項 |
+| Villalobos《Alcachofa》 | 鉤子補「2010 年」讀者票選；「奠定他在…前沿的位置」→「屬於…的前沿」 | 研究稿：RA 2010 讀者票選；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：被嫌太鄉村、孩子睡前禱告、錄音像惡夢、掛團名一人做完、戒嚴後一切都政治、懷孕中婚變、開拍前預錄、Motown 自寫自製、水牛城組 Stone City Band、取名為反、剪短頭髮、作曲家堅持找 Kajanus、倒過來的爵士搖滾、改編朋友的曲子、回到一屋子樂手、約十小時錄完、拆三次發行、把 Faces 拉進個人專輯、為兩位主角嗓音寫歌、避開真正的泰國音樂、海地歌手讓 Ferry 重錄、Hamilton 情緒板、獨奏引用他人音樂、德國銅管加伊莉莎白曲調、擁抱舞曲、做給大眾聽、戲仿當紅靈魂團、三城錄音、現場專輯改錄音室。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-055.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+
+## rw-056（30 張，經典度≥4：《末代皇帝》原聲帶、S.D. Burman 2、Salif Keita 3、Salil Chowdhury、Sam & Dave 3、Sam Cooke 3、Santana 4、Satyricon、Scarface 3、Scott Ross、Scott Walker 3、Search 2、Secos & Molhados、Selena 2）— r28（claude/desc-rewrite-r28）
+
+- 研究：3 支 Sonnet，WebSearch 11＋11＋8＝30 次；none 0。AllMusic、Criterion、Britannica、Qobuz、NPR、RapReviews、Pitchfork 403／封鎖；英文維基 raw 偶被 429。
+- **主線補查**（英文維基 raw＋extended WebSearch 1 次，facts 標【主線補查】）：《Scott 3》（第一張以自寫歌為主、Mark Lager 聲音描述、人氣下滑）→ story 升 ok；《Scott 4》（骨架般民謠化編曲、Sartre／Camus 接 Bartók 調式）→ sound 升 ok；《Amen》（DownBeat「world beat 的《Aja》」、葛萊美入圍）；《Soul Men》（〈Soul Man〉葛萊美、Hayes 掛名製作）。Search《Fenomena》extended 搜尋只得目錄頁，**Search 兩張聲音段薄寫上線**；《Portrait of a Legend》《Twistin' the Night Away》《Mr. Scarface Is Back》《Santana III》聲音薄寫，《Double Dynamite》《Soul Men》《Amen》故事薄寫。
+- 事實裁定：《末代皇帝》《Moffou》不寫發行月份（來源互斥）；Guide 塔布拉、Bandini Bhatiyali 歸屬不寫；Madhumati 不寫 Manohari Singh 作曲，莫札特只一句「被拿來比作」；《Soro》Rail Band 1967（舊稿 1969 錯，本稿未寫）；《Hold On》不寫寫歌分鐘數；《Double Dynamite》不寫英國榜；《Soul Men》不寫 Jim Stewart 工程；《Abraxas》不寫 Klarwein 泥屋自述；Santana 首作不寫 Grateful Dead 暖場、〈Jingo〉不署 Copland；《Supernatural》不寫葛萊美座數；Neal Schon 年齡不寫；Scott Ross 寫 1984 年 6 月到 1985 年 9 月錄完，不寫琴型與 take 數；《Scott 4》不寫唱片行分區傳聞；《Bish Bosch》不寫兩年、天文數字、三部曲；Search 不寫銷量與〈Isabella〉作曲；Secos 不寫化妝三說與銷量；《Amor Prohibido》不寫同日登冠軍；《Dreaming of You》不寫三個年份重返冠軍；Satyricon 不寫廠牌沿革與曲長。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 處（含壓字數），改動檔 `review-rw-056.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Santana《Santana III》 | 鉤子「這支樂團的根在拉丁鼓與銅管的傳統」→「Santana 的根被認為在拉丁鼓與銅管的傳統」；刪「錄音時樂團仍在摸索方向，」 | 單一樂評（Gleason）觀點不寫成直述；壓字數 |
+| Scott Walker《Scott 4》 | 鉤子補主詞「Scott Walker 想把…」；刪「不久就絕版」、「華約部隊」→「華約」 | 主詞不明；壓字數 |
+| Scott Walker《Bish Bosch》 | 「是他 2012 年的最後一張…」→「是 Scott Walker 2012 年的專輯，他最後也最長的一張個人錄音室作品」；刪「比前兩張快得多」「像牙醫鑽頭的打擊」 | 主詞不明；壓字數 |
+| Secos & Molhados 同名 | 「簡陋的 4 軌機」→「簡陋的設備」 | 軌數屬雜項 |
+| Selena《Amor Prohibido》 | 「登上 拉丁專輯榜首」刪多餘空格 | 格式 |
+| Sam Cooke《Live at the Harlem Square Club, 1963》 | 鉤子「凌晨一點的邁阿密夜店，RCA 的工程師架起八支麥克風」→「RCA 嫌這場演出太吵太粗，母帶封存了二十多年」；第二句補盤名 | QA 無《》；麥克風數屬雜項，改用封存故事 |
+
+其餘逐張四問無改，研究稿逐條對過：被找去演戲卻一週寫配樂、同一旋律差半音、冷戰五年後破冰、合成器學 balafon、world beat 的《Aja》、驅鳥小笛與俱樂部、被說是失敗作曲家、外借 Stax、唯一抒情單曲、暴動後店門寫 soul、ABKCO 單卷收完生涯、被硬塞錄 twist（AllMusic Eder）、開場四首組曲、第三次才錄成、三十年後找回 Clive Davis、農場小木屋寫 riff、寫死者母親、延長〈Mind Playing Tricks〉、聯邦盯上與錄音器、第一個獨自錄完 555 首、crooner 唱 Proust、Zercon 變棕矮星、紅到印尼、新加坡兩週錄完、vira 改 4/4、曾祖母的禁戀、遇害時正做標題曲。30 張前四字互異。QA 殘留：Scott Ross《D. Scarlatti: Sonatas》全文無《》——盤名即作品泛稱，照 rw-001 古典前例不硬加。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-056.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 50 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r28）WebSearch 合計 55 次（研究層 rw-055 24、rw-056 30，主線 1）。
+
 ## rw-053（30 張，經典度≥4：Otis Redding 8、Otto Klemperer 4、Pet Shop Boys 5、Pavement 4、OutKast 2、Pentagram 2、Oxmo Puccino、Pablo Casals、Pankrti、Pata Negra、Peggy Lee）— r27（claude/desc-rewrite-r27）
 
 - 研究：3 支 Sonnet，WebSearch 6＋15＋5＝26 次；none 無。thin：Immortal story、Mahler 2 sound、Brahms 1 story、Casals story、Summer Babe story／sound、Pentagram 兩張、Actually sound、Brighten sound。
