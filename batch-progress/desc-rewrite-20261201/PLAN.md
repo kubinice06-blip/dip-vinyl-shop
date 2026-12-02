@@ -161,18 +161,18 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-114 | 經典度≥4（Hunters & Collectors … Immanuel Wilkins） | 30 | | |
 | rw-115 | 經典度≥4（Immortal Technique … Isis） | 30 | | |
 | rw-116 | 經典度≥4（Israel Vibration … James Booker） | 30 | | |
-| rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | | |
-| rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | | |
+| rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Junco Partner、Places、Rides Again、Gentlemen Take Polaroids、Metropolis；Booker 2、There It Is、Ehnes 故事、Snowtown／Caussimon 聲音薄寫；審稿 17 處（補《》壓字數）；CURATED 0） |
+| rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Rabbit Fur Coat、Ice Man Cometh、Landscapes、Farewell Angelina、For Django；Jim Spencer 薄寫 163、Carter／jinsang／Rogers 薄寫；審稿 8 處；CURATED 0） |
 | rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | | |
 | rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | | |
 | rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | | |
 | rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | | |
-| rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | | |
-| rw-124 | 經典度≥4（Kemistry & Storm … Kiasmos） | 30 | | |
+| rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | r62 | ✅ 上線 30（前台 30；無留置；主線補查 Leister／Amadeus Brahms；Karimata、KaS Product、Richter 2、Kay Hoffman、Keenan、Hudson、灰野、Keith Washington、Keke Wyatt、Kelly Price 2 薄寫；Breakaway 卡單年 2003 實為 2004（未改 seed）；CURATED 0） |
+| rw-124 | 經典度≥4（Kemistry & Storm … Kiasmos） | 30 | r62 | ✅ 上線 30（前台 30；無留置；主線補查 Gilbert Couperin、Kendrick Scott、Khundi Panda；Khundi Panda、Rogers 2、Matador、Khánh Ly 聲音薄寫，Lattimore、Chandler、Khan Jamal、Khotin 故事薄寫；CURATED 0） |
 | rw-125 | 經典度≥4（Kikagaku Moyo … Kraftklub） | 30 | | |
 | rw-126 | 經典度≥4（Krakatau … Laibach） | 30 | | |
-| rw-127 | 經典度≥4（Laika … Lee Morgan） | 30 | | |
-| rw-128 | 經典度≥4（Lee Morgan … Lilys） | 30 | | |
+| rw-127 | 經典度≥4（Laika … Lee Morgan） | 30 | r64 | ✅ 上線 30（前台 30；無留置；主線補查 Lauge、Lakeside；Lauge 薄寫 195、Larry Graham、Norman 聲音薄寫；Melchior 釘不到版本以整體寫；CURATED 0） |
+| rw-128 | 經典度≥4（Lee Morgan … Lilys） | 30 | r64 | ✅ 上線 30（前台 30；無留置；主線補查 Lenine、Lilys、Lefthanded、Frizzell；Lefthanded、Frizzell 聲音薄寫，Stokowski 無故事段；Lena Horne 是 1994 Supper Club 實況；CURATED 0） |
 | rw-129 | 經典度≥4（Lindisfarne … Loreena McKennitt） | 30 | | |
 | rw-130 | 經典度≥4（Lorraine Ellison … Luedji Luna） | 30 | | |
 | rw-131 | 經典度≥4（Luiz Bonfá … Maddy Prior & June Tabor） | 30 | | |
