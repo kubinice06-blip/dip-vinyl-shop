@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-063、rw-064 上線（60 張，r32）
+
+- **rw-063**（Monk 6、TLC 3、Tom Zé 3、Beecham 2、Throbbing Gristle 2、Ton Steine Scherben 2、Toots 2、Tortoise 2、Thin Lizzy、Thinking Plague、Thursday、Tina Turner、Tony Oxley、Tony Scott、Toto、Tracy Chapman）：上線 30（回讀 30/30、前台 30/30，CURATED 0），無留置；主線審稿改 19 處（含 6 張補《》與壓字數）；TLC 首作、Tom Zé 首作聲音薄寫。
+- **rw-064**（Various Artists 7、Umm Kulthum 4、Usher 3、Van Halen 3、Tricky 2、U-Roy 2、U2 2、Van Cliburn 2、Phoenix、Trúbrot、Tubeway Army、Serafin、Udo Lindenberg）：上線 30（回讀 30/30、前台 30/30，CURATED 0），無留置；主線審稿改 4 處；Tighten Up 2、Natty Rebel 等薄寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-06{3,4}.json,kv-before-rw-06{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-06{3,4}*`、onboarding manifest（29 處）。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 58 次。無待店主處理。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-055、rw-056 上線（60 張，r28）
 
 - **rw-055**（Roxy Music 5、Robert Wyatt 3、Roy Ayers Ubiquity 3、Randy Travis 2、Red House Painters 2、Rick James 2、Rihanna 2、Rodgers & Hammerstein 2、Republika、Villalobos、Richard & Linda Thompson、《真善美》、Kajanus、Roberta Flack、Robyn、Rod Stewart、Rush）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 11 處；Always & Forever、真善美 聲音薄寫，Vibrations 故事薄寫。

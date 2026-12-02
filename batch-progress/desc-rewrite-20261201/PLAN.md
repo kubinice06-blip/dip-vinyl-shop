@@ -107,8 +107,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-060 | 經典度≥4（The Beatles … The Go-Betweens） | 30 | | |
 | rw-061 | 經典度≥4（The Hilliard Ensemble … The Pretty Things） | 30 | | |
 | rw-062 | 經典度≥4（The Prodigy … Thelonious Monk） | 30 | | |
-| rw-063 | 經典度≥4（Thelonious Monk … Tracy Chapman） | 30 | | |
-| rw-064 | 經典度≥4（Transsylvania Phoenix … Various Artists） | 30 | | |
+| rw-063 | 經典度≥4（Thelonious Monk … Tracy Chapman） | 30 | r32 | ✅ 上線 30（前台 30；無留置；主線補查 D.o.A、In Extremis、Tracy Chapman、Millions、Todos os Olhos；TLC 首作、Tom Zé 首作 聲音薄寫；CURATED 0） |
+| rw-064 | 經典度≥4（Transsylvania Phoenix … Various Artists） | 30 | r32 | ✅ 上線 30（前台 30；無留置；主線補查 Replicas、War、Pre-Millennium Tension、Indestructible Beat；Tighten Up 2、Natty Rebel、Lifun、Hazehi Laylaty、House Sound 薄寫；CURATED 0） |
 | rw-065 | 經典度≥4（Various Artists … Various Artists） | 30 | | |
 | rw-066 | 經典度≥4（Various Artists … Wayne Shorter） | 30 | | |
 | rw-067 | 經典度≥4（Wayne Shorter … XTC） | 30 | | |
