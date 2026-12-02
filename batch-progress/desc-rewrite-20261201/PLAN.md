@@ -107,8 +107,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-060 | 經典度≥4（The Beatles … The Go-Betweens） | 30 | | |
 | rw-061 | 經典度≥4（The Hilliard Ensemble … The Pretty Things） | 30 | r31 | ✅ 上線 30（前台 30；無留置；主線補查 Labcabincalifornia、Muswell Hillbillies、Zenyatta；Zenyatta 聲音薄寫，Pérotin、Ockeghem、Liar 故事薄寫；Ockeghem 實為 EMI Reflexe 非 ECM；CURATED 0） |
 | rw-062 | 經典度≥4（The Prodigy … Thelonious Monk） | 30 | r31 | ✅ 上線 30（前台 30；無留置；主線補查 After Hours、Tim、Let It Be、Things Fall Apart、Mighty Love、Soul Folk、It's Monk's Time；Let It Be、Tim 聲音薄寫，Out of Our Heads、Mighty Love、Soul Folk、It's Monk's Time 故事薄寫；CURATED 0） |
-| rw-063 | 經典度≥4（Thelonious Monk … Tracy Chapman） | 30 | | |
-| rw-064 | 經典度≥4（Transsylvania Phoenix … Various Artists） | 30 | | |
+| rw-063 | 經典度≥4（Thelonious Monk … Tracy Chapman） | 30 | r32 | ✅ 上線 30（前台 30；無留置；主線補查 D.o.A、In Extremis、Tracy Chapman、Millions、Todos os Olhos；TLC 首作、Tom Zé 首作 聲音薄寫；CURATED 0） |
+| rw-064 | 經典度≥4（Transsylvania Phoenix … Various Artists） | 30 | r32 | ✅ 上線 30（前台 30；無留置；主線補查 Replicas、War、Pre-Millennium Tension、Indestructible Beat；Tighten Up 2、Natty Rebel、Lifun、Hazehi Laylaty、House Sound 薄寫；CURATED 0） |
 | rw-065 | 經典度≥4（Various Artists … Various Artists） | 30 | | |
 | rw-066 | 經典度≥4（Various Artists … Wayne Shorter） | 30 | | |
 | rw-067 | 經典度≥4（Wayne Shorter … XTC） | 30 | | |
