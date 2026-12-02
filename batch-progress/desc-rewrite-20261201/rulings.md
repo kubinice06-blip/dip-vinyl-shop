@@ -1742,3 +1742,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+
+## rw-087（30 張，經典度≥4：Camilla George、Camille Yarbrough、Candi Staton 3、Canned Heat、Cannibal Corpse、Cannonball Adderley、Capone-N-Noreaga、Car Seat Headrest 2、Cara Dillon、Caravan、Carbon Based Lifeforms、Carcass、Cardi B、Carl Craig、Di Sarli、Gardel、Carly Simon、Carmen McRae 2、Carminho、Carole King、Caroline Polachek 2、Carpenters 2、Case、Cassandra Wilson）— r44（claude/desc-rewrite-r44）
+
+- 研究：3 支 Sonnet，WebSearch 12＋13＋10＝35 次；none 0。AllMusic、Pitchfork、Progarchives、Sputnik 403。
+- **主線補查**（WebSearch 4 次＋WebFetch）：Carmen McRae《Alone Live at the Dug》（英文維基：1973-11-21 東京 Dug、她唯一一次自彈鋼琴、無其他樂手；Stereo Review 評〈Supper Time〉）→ story、sound ok；Candi Staton《I'm Just a Prisoner》（dereksmusicblog：Fame Gang 伴奏、新錄音加單曲）sound 仍薄；Carl Craig《Landcruising》（debaser：汽車發動聲開場、氛圍收尾、Tangerine Dream 式〈Einbahn〉）；Case《Open Letter》查無新增。**Case 故事聲音、Prisoner 聲音、Gardel 合輯身分、Carminho 聲音、Cara Dillon／Hydroponic Garden／Cardi B 故事 薄寫上線**。
+- 事實裁定：His Hands 製作人是 Mark Nevers，Will Oldham 只寫同名曲（舊稿「Oldham 製作」錯）；Canned Heat 舊稿「單曲 Hot 100 第 16」實為專輯榜位，不寫榜位；Cannonball 葛萊美寫 1968；Teens of Denial 舊稿垃圾車銷毀無出處；Twin Fantasy 原版長度不寫；Gardel 合輯曲數、張數、開場談話無出處不寫；Di Sarli〈Corazón〉重錄日期不寫；Carly Simon Nilsson 讓位無出處；Carcass 只寫四人編制；Carbon Based Lifeforms 不寫「首作」；Carmen McRae Dug 不寫「新宿」；Carpenters〈Ticket to Ride〉是重錄非重混；Case《Open Letter》是第三張；Camilla George 錄音天數、歌手性別無出處。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 張 8 處，改動檔 `review-rw-087.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Candi Staton《Young Hearts Run Free》 | 「寫了八首裡的五首」→「寫了大半的歌」 | 軌數屬雜項 |
+| Cara Dillon《Cara Dillon》 | 鉤子「九首學生時代就會唱的傳統歌」→「她學生時代就會唱的傳統歌」 | 軌數屬雜項 |
+| Carpenters《The Singles: 1969-1973》 | 「加串場連續混接」→「加了串場接成一段」；兩處刪字壓回 239 | 句子不通；研究稿 c |
+| Carl Craig《Landcruising》 | 鉤子「汽車發動的聲音響起，一趟穿過底特律的車程就此開始」→「整張被構想成開車穿過底特律的配樂，開頭就是汽車發動聲」；第二句改「是獻給這座城市的作品」 | 鉤子畫面感；去重複（研究稿 b 維基） |
+
+其餘逐張四問無改，研究稿逐條對過：Virginia Hamilton 故事集、獨角口語劇、Nevers 製作、與 Sam Cooke 同台、受虐婚姻邊聽邊記、Dr. John 銅管、真實犯罪歌詞、好萊塢錄音室假現場、皇后區叫科威特、Matador 首度召回、筆電原版重錄、Hastings 寫全部歌、Ultimae 從 MP3.com 找到、自稱 progressive、首位女性獨唱者、左手低音線、六十週年精選、Perry 催快、唯一自彈、Donte's 閒聊、法朵屋長大、寫給別人的歌、三種解讀、pangs、Leon Russell 首尾、不叫 greatest hits、Flyte Tyme、Clarksdale 車站。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-087.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success（第一次輸出被 npm notice 截掉，重送同檔看到 Success）；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
