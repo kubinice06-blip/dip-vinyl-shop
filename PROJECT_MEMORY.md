@@ -7,6 +7,13 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{1,2}.json,kv-before-rw-05{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{1,2}*`、onboarding manifest 同步 12 處。
 - **驗證**：QA 0 問題（古典 4 張無《》照前例）；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 58 次。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-043、rw-044 上線（60 張，r22）
+
+- **rw-043**（Joni Mitchell 4、Coltrane 3、Johnny Cash 3、Judas Priest 3、Lennon 2、Jorge Ben 2、José Afonso 2、JPEGMAFIA 2、Juan Gabriel 2、Jule Styne 2、Hartman、Prine、Rent、Himig Natin、Judy Garland）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；主線補查 Judas Priest 2、Tábua de Esmeralda、San Quentin；Bitter Tears、Juan Gabriel 2、Himig Natin、Venham mais cinco 聲音薄寫。
+- **rw-044**（Böhm 6、Keith Jarrett 5＋三重奏 2、Ferrier 3、Kryl 3、Kammarheit 2、Kanye 2、Eastman、Hemphill、Björling、Starker、Saariaho、Cabaret、Kantata Takwa）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；主線補查 Standards Vol. 1、Kantata Takwa、Cabaret。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{3,4}.json,kv-before-rw-04{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 只剩同名／作品名盤無《》；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀逐字一致、前台 60/60。WebSearch 70 次（研究 56、主線 14）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-039、rw-040 上線（60 張，r20）
 
 - **rw-039**（Górecki／Zinman、Karajan 12、Herbie Hancock 5、Hole 3、Horace Silver 9）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 11 處（多為作品名補《》、鉤子雜項詞）；卡拉揚 7 張故事、Serenades、Silver 4 張、《The Piano》聲音薄寫。

@@ -942,6 +942,47 @@
 - onboarding manifest 同步 6 處。
 - 本工作階段（r26）WebSearch 合計 58 次（研究層 rw-051 21、rw-052 31，主線 6）。
 
+## rw-043（30 張，經典度≥4：John Coltrane 3、Coltrane & Hartman、John Lennon 2、John Prine、Johnny Cash 3、Rent、Joni Mitchell 4、Jorge Ben 2、José Afonso 2、JPEGMAFIA 2、Juan de la Cruz Band、Juan Gabriel 2、Judas Priest 3、Judy Garland、Jule Styne 2）— r22（claude/desc-rewrite-r22）
+
+- 研究：3 支 Sonnet，WebSearch 10＋8＋9＝27 次；none 0。AllMusic、Pitchfork、ABS-CBN、Rolling Stone（tollbit）403。
+- **主線補查**（WebSearch 8 次）：Judas Priest《Screaming for Vengeance》（Sputnik、Grammy.com、Allom 談雙吉他較勁）、《Stained Class》（Stereogum、Loudwire、Louder）→ sound 升 ok；Jorge Ben《A Tábua de Esmeralda》（Elemental 再版資料：Trio Mocotó 伴奏、編曲 Milito／de Paulo／Bellard；Tapajós 回音與人聲疊錄；AllMusic 法文：編曲克制）→ sound 升 ok；《At San Quentin》補 Rolling Stone 1969 保留非音樂現場、〈San Quentin〉連唱兩次；《Venham mais cinco》補 Branco 編曲兼演奏（arquivo JMB）、錄音地仍查不到。《Siempre en mi mente》《Recuerdos II》《Bitter Tears》搜尋無聲音描述，**薄寫上線**；《Himig Natin》《Venham mais cinco》聲音薄寫。
+- 事實裁定：《Transition》不寫製作人、不寫〈Dear Lord〉抽換；《Double Fantasy》不寫小蒼蘭、Geffen 沒聽歌就簽、八週冠軍；《John Prine》不寫 Ebert、Fifth Peg；Cash 不用 Tennessee Three 名稱；《Hejira》單簧管是 Abe Most（舊稿 Abe Laboriel 錯）、Pastorius 四首；《Rent》台灣名《吉屋出租》（表演藝術評論台）、猝逝寫「首演前夕」、不寫福音／R&B；《Cantigas do Maio》不寫凌晨三點與避車聲；《Venham mais cinco》送審者是電台審查人員（舊稿「歌手」錯）；《Veteran》不寫廠牌；《Himig Natin》同名曲歸 Pepe Smith、不寫廣播節目與發行日；《Recuerdos II》不寫銷量（700 萬到 2000 萬各說）；《Painkiller》不寫「首度合作」Tsangarides（1976 已合作）；《Gypsy》不寫 Cole Porter／李爾王、立體聲；《Funny Girl》《Gypsy》台灣名查不到只用原名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-043.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Judas Priest《Painkiller》 | 「並用 Minimoog 疊了多數的貝斯聲部」→「自稱用 Minimoog 疊了多數的貝斯聲部」 | 研究稿：Airey 本人說法，Ian Hill 掛名貝斯 |
+| Jule Styne《Funny Girl》 | 「編劇……一再改詞」→「一再改劇本」 | Isobel Lennart 寫劇本台詞，詞作是 Bob Merrill |
+
+其餘逐張四問無改，研究稿逐條對過：四重奏最後錄音與擴編重錄、只帶兩個音進棚、藍調與自由之間、Hartman 自認非爵士歌手與無譜一次錄成、原始療法後請回弦樂、百慕達暴風雨掌舵六小時與輪流曲序、郵差被要求唱自己的歌、Henderson 小屋與拼接單句、一千名囚犯與歌詞紙跟奏、Ira Hayes 母親的黑石、《波希米亞人》搬到東村、Burundi 鼓循環、1973 空白年、Jaco 少彈根音、Laurel Canyon 與轉向鋼琴、翠玉錄、電吉他與非洲鼓、碎石地腳步聲、電台審查人員、砍掉上百首、離線版、廁所裡寫同名曲、全部自寫、Lucha Villa 女兒、Travis 雙大鼓、兩把吉他較勁、五人都寫歌、復出舞台、22 歲首度擔綱、強勢舞台媽媽。30 張前四字互異。QA 殘留：Coltrane & Hartman、《John Prine》兩張同名盤全文無《》（寫成「這張 1963 年的合作盤」「同名首張」，照實不硬加）。
+
+### 上線（rw-043）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-043.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），約兩分鐘後 **30/30 一致**；`front-check` 首輪 29/30，Meditations 邊緣快取延遲，單張重打即為新稿 → **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
+
+## rw-044（30 張，經典度≥4：Julius Eastman、Julius Hemphill、Björling／Beecham、Starker、Saariaho、Kammarheit 2、Cabaret、Kantata Takwa、Kanye West 2、Karel Kryl 3、Karl Böhm 6、Kathleen Ferrier 3、Keith Jarrett 5、Jarrett／Peacock／DeJohnette 2）— r22（claude/desc-rewrite-r22）
+
+- 研究：3 支 Sonnet，WebSearch 9＋13＋7＝29 次；none 0。AllMusic、Gramophone、Stereophile、Jazzwise、AllAboutJazz、Tirto、Jakarta Post、Discogs API 403／401。
+- **主線補查**（WebSearch 3 次）：《Standards, Vol. 1》（維基、Something Else：〈God Bless the Child〉反覆推進的福音味搖擺、DeJohnette 放開打、Peacock 不只是支撐；《Tales of Another》與 Eicher 提議重聚）→ sound 升 ok；Kantata Takwa（Kompas、Musikeras、kamarmusik：吉他 Eet Sjahranie／Raidy Noor、鼓 Budhy Haryono、薩克斯風 Embong Rahardjo、Djody 失真間奏、〈Paman Doblang〉取自 Rendra 1978 未審入獄的詩）→ sound 升 ok；Cabaret（castalbums：Lieberson 製作、Don Walker 配器、1967 葛萊美；Playbill：Kit Kat 樂隊小編制）。Kryl 三張、《Dogon A.D.》、《The Starwheel》聲音照研究稿精簡寫。
+- 事實裁定：《Femenine》卡上是 Apartment House 2019 版（舊稿即此版），1974 年錄音 2016 年才發行，不寫「一小時不換速度」；Saariaho 是 2009 Harmonia Mundi／Nagano／柏林德意志交響樂團版，錄於柏林與慕尼黑（舊稿「都在柏林」錯）；Starker 不寫試水溫、1964 單獨 LP、簡化訊號路徑；Björling 不寫三百場、咳嗽員、聖誕前上市；Cabaret 台灣名查不到只用原名；Kantata Takwa 不寫十萬人、演唱會日期（6 月／1 月互斥）與成員數；Hemphill 不寫一千張；《College Dropout》不寫下巴三塊；《Graduation》不寫「終結幫派饒舌」；《Karavana mraků》主題多半戲仿諷刺；《Così》錄音 1962（卡年 1963 為發行年）、樂團 Philharmonia；《Tristan》取自 1966 年 7、8 月多場演出（舊稿「一晚錄一幕」錯），不套 Culshaw 對《女武神》的評語；《Requiem》排除 1971 年 12 月另一場 DVD 的評語；《最後四首歌》錄音年 1953／1954 互斥，寫「1953 年前後」；《Wozzeck》是柏林德意志歌劇院、Ufa 錄音室（不是 Jesus-Christus-Kirche）；《Bye Bye Blackbird》標題曲在開頭（舊稿「收尾」錯）、Miles 逝後 13 天；《Belonging》不寫 Garbarek 與 Lloyd／Russell 相識；《Bremen/Lausanne》不寫多國年度最佳、只寫 DownBeat；任何一張都不寫哼唱（無來源）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-044.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Keith Jarrett《Solo Concerts: Bremen/Lausanne》 | 鉤子「這在當時是頭一回」→「常被視為頭一回」 | 「首次」是 Ted Gioia 的看法 |
+| Kathleen Ferrier《Bach & Handel Arias》 | 「Boult 不加樂器」→「Boult 不另加樂器」 | 研究稿：不加額外樂器、伴奏仍是交響式 |
+
+其餘逐張四問無改，研究稿逐條對過：兩音節奏細胞與雪橇鈴、樂手沒到只好四人錄、三位主角同在紐約與 Beecham 慢速、連奏與貼近麥克風、行吟詩人與中東調式、冷霧 drone 與卡式機、拉普蘭的山與低頻、Weill 的柏林與 Lenya、民謠歌手鍵盤手與詩人、加速靈魂樂取樣、U2 體育場與 Daft Punk、入侵之夜與電台錄音室、戲仿諷刺的流亡盤、偽裝成古典唱片、補回宣敘調、四年後更快的崔斯坦、Berg 配器討論與清晰抒情、不以 Haydn 聞名的經典《四季》、紀念碑式慢速《安魂曲》、della Casa 明亮不沉醉、Walter 聽試唱、最後錄音室錄音之一、還沒唱熟的奧菲歐、Blue Note 三晚全錄、完全即興首發、合約不准掛名、獨奏念頭始於《Facing You》、火焰的語言、回頭彈標準曲、Miles 逝後 13 天。30 張前四字互異。QA 殘留：Starker、Kantata Takwa、Blue Note、Bremen/Lausanne 四張全文無《》（盤名為作品或同名，照實不硬加）。
+
+### 上線（rw-044）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-044.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀前幾分鐘 0/30（傳播延遲，期間重送一次同檔），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
+- 本工作階段（r22）WebSearch 合計 70 次（研究層 rw-043 27、rw-044 29，主線 14）。
+
 ## rw-039（30 張，經典度≥4：Górecki／Zinman、Herbert von Karajan 12、Herbie Hancock 5、Hole 3、Horace Silver 9）— r20（claude/desc-rewrite-r20）
 
 - 研究：3 支 Sonnet，WebSearch 13＋11＋10＝34 次；none 無。Gramophone、AllMusic、wikiwand、All About Jazz backgrounder 403，Gramophone 評語只取搜尋摘要、不逐字引。
