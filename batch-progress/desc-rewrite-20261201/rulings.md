@@ -2992,3 +2992,19 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+
+## rw-145（30 張，經典度≥4：Otis Spann、Ott、Out of the Blue、Owen Pallett、Ozzy Osbourne 3、P!nk、P-MODEL、P. Mobil、P.M. Dawn、P.O.D.、Padres、Pale Saints、Pan Sonic、Panna Fredda、Panocha、Pantera、Pantha du Prince、Paolo Conte、Papa Roach、Paramore、Parliament、Parokya ni Edgar、PARTYNEXTDOOR 2、Passion Pit、Pat Benatar、Pat Metheny、Patrice Rushen）— r73（claude/desc-rewrite-r73）
+
+- 研究：3 支 Sonnet，WebSearch 10＋12＋11＝33 次；none 只有 Padres《Night》sound（主線補回）。AllMusic、Pitchfork、Inquirer、Rappler 403；Light in the Attic P-MODEL 頁 404。
+- **主線補查**（WebSearch 6 次＋curl，facts 標【主線補查】）：Blizzard of Ozz（Guitar World Max Norman 專訪：獨奏再疊兩軌分左右；Norman 1982 專訪：鼓貝斯節奏吉他同錄）→ sound ok；No More Tears（Louder：Baron／Purdell 整理編曲留大合唱位置、比八〇年代作品直接）；Padres《Night》（Sinema.SG：1997 年 Rock Records、〈November 91〉、吉他為主；Singapore Revisited：此前只有迷你專輯與單曲）→ what ok；Parokya（維基、Qobuz：Robert Javier 製作、少搞笑多認真歌）→ story ok；Parliament（Stereogum、Albumism：Wesley／Worrell 管樂編曲、歪斜管樂）→ sound ok。Mobilizmo 匈文樂評查無。搜尋摘要裡的「AMS 延遲 408ms」「Wylde 偏藍調鄉村搖滾」抓原頁對不上，沒進 facts。**薄寫上線**：Padres 故事與聲音、Mobilizmo 聲音（只寫匈牙利語硬搖滾）、O.T.B. 與 Pale Saints 故事、Panocha 故事（聲音取全集評論）、Paramore 聲音、Parokya 聲音。
+- 事實裁定：Heartland 管弦是 Czech Symphony Strings（派工特注 Czech Philharmonic 錯）；80/81 錄於奧斯陸 Talent Studio（派工特注紐約錯）；Before the Dawn 是 fusion、只有〈What's the Story〉偏放克；PARTYNEXTDOOR 2013 同名是 mixtape；TWO Billboard 200 最高 15（舊稿 19 錯，正文不寫）；Pale Saints Fryer 6 首／Norton 5 首（舊稿把 Norton 寫成主製）；Panna Fredda 先叫 I Vun Vun 才改名（舊稿順序反）；Otis Spann 的 Dirty Rivers 寫「一般認為」；Pan Sonic 不寫「第三張」與改名月份；Pantha du Prince 不寫「只有動物能察覺」；Panocha 不寫錄音日期與坎城獎；Parokya 不寫機場編盤名；Papa Roach 不寫 Iron Maiden 抄襲爭議；Passion Pit 不寫分送同學與英國榜位；Paolo Conte 盤名寫《Paolo Conte》（卡單括號年份是區分用）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 張 4 處，改動檔 `review-rw-145.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| P.O.D.《Satellite》 | 刪「發行日恰好是 9 月 11 日」 | 發行日到日屬雜項 |
+| P.M. Dawn《Utopian Experience》 | 「〈Set Adrift〉登上 Hot 100 冠軍」→「兩人在倫敦自己製作，取樣還拉到 The Beatles 與 Sly and the Family Stone」（兩步，第二步壓回 225 字） | 單曲榜位換成整張取樣構成與錄音經過 |
+| Pat Metheny《80/81》 | 鉤子「把 Haden 和 DeJohnette 第一次湊在一起」→「第一次找來 Haden 與 DeJohnette 當節奏組」 | 兩人首次合作只有單篇樂評說法，改成限於 Metheny 本人 |
+
+其餘逐張四問無改，研究稿逐條對過：酬勞不夠回芝加哥與整班人馬、Hallucinogen dub 重混後的首張、Blue Note 自組六重奏與 Van Gelder、農夫 Lewis 與小提琴迴圈、與 Sabbath 較勁、Rhoads 最後一張與 Louis Clark 弦樂、排練室即興的標題曲與 Lemmy 歌詞、化妝師電話簿與九歲的詩、反烏托邦 technopop 與音樂釘書機、審查與 -izmus 盤名、意識流饒舌與 Kraftwerk 取樣、Benson 鍵盤 loop 與 Eek-A-Mouse、Joe Ng 與〈November 91〉、Fryer／Norton 分頭製作、打字機箱與釣具盒、唱片未發樂團先散、全集的技術光澤、分地錄音與最低調弦、山崩村莊與教堂鐘聲、Fantini 合作與爵士電子並列、Handler 要生的龐克聲音、raw energy 與 Refused 引用、Worrell 鍵盤與歪斜管樂、首作太成功的怪盤名與〈Harana〉、OVO 第一位與暗沉 R&B、Disclosure〈Latch〉慢板化、禮儀書盤名與躁鬱症、錄得像現場與 Kate Bush 翻唱、奧斯陸與雙次中音、Monterey 十七歲與 fusion。QA 0 問題；30 張前四字互異。
