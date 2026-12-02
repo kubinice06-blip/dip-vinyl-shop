@@ -2566,3 +2566,24 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-104.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
 - 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。
+
+## rw-117（30 張，經典度≥4：James Booker 2、James Brown 2、Ehnes、James Gang、Horner《Titanic》、James P. Johnson、Jamie Cullum、Jamiroquai、Garbarek、Bunnett、Jane's Addiction、Japan、Jasmine Myra、Isbell 2、Jason Moran 4、Jazzmeia Horn 2、Jazzyfact、Martinon、Caussimon、Jed Kurzel、Jedi Mind Tricks、Jeff Beck、Jeff Mills）— r59（claude/desc-rewrite-r59）
+
+- 研究：3 支 Sonnet，WebSearch 10＋13＋14＝37 次；none 0。AllMusic、Filmtracks、The Strad、namu.wiki 403，IZM 404，Discogs API 401。
+- **主線補查**（WebSearch 5 次＋抓頁代理 1 次，facts 標【主線補查】）：《Junco Partner》（1976 年 2 月與 Joe Boyd 錄成）story 仍 thin；《Places》（ECM 頁 Down Beat：管風琴像路德教會音樂、DeJohnette 集中在鈸）；《Rides Again》（UCR 2015 訪談：Peters 入團、Record Plant、Szymczyk 電聲／原聲兩面計畫、〈Funk #49〉暖身 riff、震壞監聽喇叭）→ story ok；《Gentlemen Take Polaroids》（Classic Pop：Sylvian 主導、先錄 sequencer、中途搬 Townhouse、Dean 只彈約四首）→ story ok；《Metropolis》（5 Magazine／Quietus：第一部量身配樂、觀眾視角）→ story ok。**薄寫上線**：Booker 兩張與《There It Is》、Ehnes 故事；《Say It Loud》聲音；Kurzel《Snowtown》、Caussimon 聲音；Jazzyfact、Martinon、《Nashville Sound》、《Modernistic》故事。
+- 事實裁定：Cullum 不寫「混饒舌」與英國銷量；《Say It Loud》不寫星數；James Gang 不寫 Hot 100、〈Funk #49〉由來改用 UCR 訪談；《There It Is》貝斯手不點名；Carolina Shout 是 1988 Biograph 紙卷合輯（不寫軌數、不寫「全是獨奏」）；Jamiroquai 不寫 Sinclair／Zender；Bunnett 卡年 2005（維基 2006），不寫「合作三十年」；Myra 不寫 Jazz North；Moran《Modernistic》不寫六歲學琴；《Same Mother》Sewell 只在部分曲目；ALL RISE 不寫紙糊面具；《Love and Liberation》不寫葛萊美提名（《A Social Call》提名屬實照寫）；JMT 不寫銷量、「週五三小時」、跟爸媽同住；《Truth》鼓手是 Mickey Waller，不寫 Keith Moon 軼事；《Snowtown》台譯《血教育》（中文維基）；Caussimon 1970 年錄、Ferré 是部分曲子作曲者。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 10 張 17 處，改動檔 `review-rw-117.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 《Say It Loud》、Bunnett、《Nashville Sound》、ALL RISE、Same Mother、A Social Call、Love and Liberation | 第二句／正文補《盤名》，並刪修飾語或次要曲例壓回 240（「比預期更偏 R&B」、新奧爾良樂手、製作人仍是 Cobb、Rhodes／Wurlitzer 型號、重探藍調美學、〈Wade in the Water〉、次中音伴奏、〈I Thought About You〉） | QA 無《》；字數 |
+| Japan | 「坂本龍一也參與共同創作與合成器」→「坂本龍一則首度參與他們的錄音，共寫一首並彈合成器」 | 語意不清，照研究稿 |
+| Titanic | 「粗剪時」→「粗剪版時」 | 語句 |
+
+其餘逐張四問無改，研究稿逐條對過（Offbeat 並列生前最好、Grand Prix du Disque de Jazz、金恩遇刺後立場、反毒口白、1793 Guadagnini、三張金唱片第一張、Enya 粗剪、Ellington 放慢紙卷、類比錄音、無家可歸後寫不出歌、路德教會管風琴、changüí 不走 clave、追思女友、先錄 sequencer、封城寫曲、從戒酒轉向他人、睽違六年掛團名、舞會起點、髒髒的小鋼琴、同一個母親、土耳其女子電話、Betty Carter 盤名、行動號召、爵士嘻哈帶進大眾、ORTF 難駕馭、六天錄完、不評論畫面、九個月臥室、三首流行單曲之後、觀眾視角）。Ehnes（古典曲目名盤）、Caussimon（長盤名）無《》照前例。QA 餘 2 皆屬此例。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-117.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
