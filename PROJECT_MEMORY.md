@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-077、rw-078 上線（60 張，r39）
+
+- **rw-077**（Streisand 3、Barry Guy 3、BBNG 2、Hannigan 2、Baby Huey、Baby Keem、BTO、Backstreet Boys、Backxwash、Bad Dream Fancy Dress、Badfinger、Bajofondo、Bamboo、Band of Horses、Bangles、Banteay Ampil、Banyen Rakkaen、Barbara、Barbecue Bob、Barenaked Ladies、Barker、Baroness、Barry Brown、Barry White）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 張；主線補查 Improvisations、Not Fragile、Icon Is Love；Choirboys Gas、Far East 薄寫。
+- **rw-078**（Beat Happening 2、Beenzino 2、Belle and Sebastian 2、Manço、Bat for Lashes、Baths、Batushka、Beach Fossils、Beanfield、Bee Gees、Beenie Man、Behemoth、Belcea、Ben E. King、Ben LaMar Gay、Bennie Green、Benny Carter、Goodman、Bergendy、Bergsonist、Berlin、Herrmann、Parmegiani、Purdie、Zimmermann、Bersarin Quartett、Bert Jansch）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 6 張；主線補查 Jamboree、Human Patterns、B.G. in Hi-Fi、Don't Play That Song!、Soul Stirrin'；Bergendy 薄寫 180。Herrmann《North by Northwest》卡是 1979 年 Laurie Johnson 數位重錄，正文寫清。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-07{7,8}.json,kv-before-rw-07{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-07{7,8}*`、onboarding manifest 同步 34 處。
+- **驗證**：`kv-token-check` exit 0；QA 剩長盤名無《》4 筆（照 rw-069 前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 74 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-067、rw-068 上線（60 張，r34）
 
 - **rw-067**（Wayne Shorter 4、Weezer 3、Whitney Houston 3、Furtwängler 3、Christie 3、XTC 3、Kempff 2、Willie Nelson 2、Wire 2、Weyes Blood、Wiley、Wings、Mozart《Requiem》、X）：30 張上線；主線補查 Chairs Missing、Black Sea、All Seeing Eye、綠專輯、Whitney 首張、Wiley、Kempff 全集；Bruckner 1944、Kempff 舒曼、Médée、Indes galantes 薄寫。
