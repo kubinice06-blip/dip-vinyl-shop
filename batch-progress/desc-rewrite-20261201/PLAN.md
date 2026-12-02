@@ -83,8 +83,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-036 | 經典度≥4（Fritz Reiner … Gentle Giant） | 30 | r18 | ✅ 上線 30（前台 30；無留置；主線補查 13 Songs、Ropin' the Wind；Wunderlich《詩人之戀》聲音薄寫；CURATED 0） |
 | rw-037 | 經典度≥4（Gentle Giant … Ginette Neveu） | 30 | r19 | ✅ 上線 30（前台 30；無留置；Great Jazz Standards、Delerue《Le Mépris》、Szell 貝九 薄寫；CURATED 0） |
 | rw-038 | 經典度≥4（Goblin … Helloween） | 30 | r19 | ✅ 上線 30（前台 30；無留置；主線補查 Haris Alexiou；Alexiou、Guy Clark、Anda、Aerial Ballet 聲音薄寫；CURATED 0） |
-| rw-039 | 經典度≥4（Henryk Górecki … Horace Silver） | 30 | | |
-| rw-040 | 經典度≥4（Hugh Mundell … Jacques Brel） | 30 | | |
+| rw-039 | 經典度≥4（Henryk Górecki … Horace Silver） | 30 | r20 | ✅ 上線 30（前台 30；無留置；主線補查 Rosenkavalier、Jody Grind；卡拉揚 7 張故事、Serenades、Silver 4 張、The Piano 聲音薄寫；New Faces New Sounds 卡單年 1953 實為 1952 錄（未改 seed）；CURATED 0） |
+| rw-040 | 經典度≥4（Hugh Mundell … Jacques Brel） | 30 | r20 | ✅ 上線 30（前台 30；無留置；主線補查 Time and Place、AmeriKKKa's Most Wanted；Paganini、Berg、Les Marquises、Truck Turner 薄寫；**待店主處理：Isaac Hayes《Shaft》與《Shaft: Music From the Soundtrack》是同一張原聲、卡池重複**；CURATED 0） |
 | rw-041 | 經典度≥4（Jacques Brel … Jerry Lee Lewis） | 30 | r21 | ✅ 上線 30（前台 30；無留置；主線補查 Surrealistic Pillow、Volunteers、Fiddler、Brel；The Pearls、She Loves Me、Brel、Carr 聲音薄寫；CURATED 0） |
 | rw-042 | 經典度≥4（Jerry Lee Lewis … John Coltrane） | 30 | r21 | ✅ 上線 30（前台 30；無留置；主線補查 Crescent；Operatic Arias、Mediterráneo、Bach《Concerti》聲音薄寫；CURATED 0） |
 | rw-043 | 經典度≥4（John Coltrane … Jule Styne） | 30 | | |
