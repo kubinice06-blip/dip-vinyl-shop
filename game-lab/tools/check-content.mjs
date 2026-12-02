@@ -1632,7 +1632,7 @@ export function gear2Problems(C, E) {
   list('reward', 'reward', r => r.g2 === 'debuff', '要是 debuff 類的新配件（菁英／藏家獎勵只放削弱）');
   list('gear', 'gear', r => r.g2 != null, '要是帶 g2 的新配件');
   if (ok(G.pref && typeof G.pref === 'object' && !Array.isArray(G.pref), 'gear2.pref 要是物件')) for (const [id, v] of Object.entries(G.pref)) ok(R[id] && typeof v === 'number' && isFinite(v) && v >= 0 && v <= 10, 'gear2.pref.' + id + '：配件要存在、值 0–10');
-  const U = G.ui || {}, UK = { hpCut: ['n'], rackUp: [], rackLeft: ['n', 'k', 'max'], tagDebuff: [], tagCost: [], tip: [], stampBluff: [] };
+  const U = G.ui || {}, UK = { hpCut: ['n'], rackUp: [], rackLeft: ['n', 'k', 'max'], rackMax: ['k', 'max'], tagDebuff: [], tagCost: [], tip: [], stampBluff: [] };
   for (const [k, holes] of Object.entries(UK)) {
     const v = U[k];
     if (!ok(typeof v === 'string' && v, 'gear2.ui.' + k + ' 要是字串')) continue;

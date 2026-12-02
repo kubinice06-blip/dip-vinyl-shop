@@ -2171,7 +2171,14 @@
       p.relics = p.relics.filter(id => !isG2(id)); ch = true;
       if (!p.relics.length) { p.relicDone = true; if (p.need === 'cardOrRelic') p.need = 'card'; }
     }
-    if (p && p.cur && typeof p.cur === 'object' && Array.isArray(p.cur.relics) && p.cur.relics.some(isG2)) { p.cur.relics = p.cur.relics.filter(id => !isG2(id)); ch = true; }
+    // 市集：還沒做過動作的攤（看過一眼回攤位格的 seen、開著沒動的 cur）有新配件＝整格丟掉，下次進攤用關著的 content 照同一把金鑰重抽（＝第 3 段那攤原本的貨）；
+    //   做過動作的才逐件拿掉（主線 12-02 複查：倉庫兩件都是新配件時原本會變空攤）
+    const g2Cur = c => c && typeof c === 'object' && Array.isArray(c.relics) && c.relics.some(isG2);
+    if (p && p.type === 'stall' && p.mode === 'market') {
+      if (p.seen && typeof p.seen === 'object') for (const k of Object.keys(p.seen)) if (g2Cur(p.seen[k]) && !(p.acts && p.acts[k] > 0)) { delete p.seen[k]; ch = true; }
+      if (g2Cur(p.cur) && !(p.acts && p.acts[p.cur.kind] > 0)) { p.cur = null; ch = true; }
+    }
+    if (p && g2Cur(p.cur)) { p.cur.relics = p.cur.relics.filter(id => !isG2(id)); ch = true; }
     return ch;
   }
   // 唱片架的進度（配件說明框「再贏 n 位（已加 k／max）」）：身上沒有唱片架（或 gear2 關著）＝null

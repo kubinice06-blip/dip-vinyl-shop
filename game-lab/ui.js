@@ -2826,7 +2826,8 @@
   function g2Dot(id) { var r = relicOf(id); return r && r.g2 === 'debuff' && g2On() ? '<i class="g2dot" aria-hidden="true"></i>' : ''; }
   function g2Rack(id) {
     var r = relicOf(id), rv = r && r.fx && r.fx.rack > 0 && g2On() && save && save.run && E.rackView ? E.rackView(save.run, C) : null;
-    return rv && rv.id === id ? G2U('rackLeft', { n: rv.left, k: rv.k, max: rv.max }) : '';
+    // 加滿了改講「已加滿」（主線 12-02 複查：原本寫「再贏 0 位」像還會加）
+    return rv && rv.id === id ? (rv.k >= rv.max ? G2U('rackMax', { k: rv.k, max: rv.max }) : G2U('rackLeft', { n: rv.left, k: rv.k, max: rv.max })) : '';
   }
   function g2More(id) { return [g2Tag(id), g2Rack(id)].filter(Boolean); }
   function relicPanel(choices, opts) {
@@ -2955,7 +2956,8 @@
     });
     save.relics = r.relics.slice(0, 3);          // 身上的配件帶到下一趟（engine 建議；最多三件）
     persist();
-    if (res.ok) (res.effects || []).forEach(function (f) { if (f.gainRelic) gearTip(f.gainRelic); });
+    // 轉蛋抽到的配件 effect 鍵是 relic（{gacha, cell:'relic', relic}）：也算第一次拿到（主線 12-02 複查）
+    if (res.ok) (res.effects || []).forEach(function (f) { var g = f.gainRelic || (f.gacha != null && f.relic); if (g) gearTip(g); });
     return res;
   }
   // v6 第 4 段 gear2：第一次拿到削弱對手的配件（save.seen.tip_gearDebuff）＝老闆說一句（不在店裡＝吐司）
@@ -7533,7 +7535,12 @@
       .then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; });
     UI.triviaP = Promise.race([get, to]).then(function (j) {
       clearTimeout(tm); UI.triviaP = null;
-      if (j && typeof j === 'object' && j.c && typeof j.c === 'object' && !Array.isArray(j.c)) UI.trivia = j; else UI.triviaFailAt = Date.now();
+      if (j && typeof j === 'object' && j.c && typeof j.c === 'object' && !Array.isArray(j.c)) {
+        // 條目形狀不對（t 不是字串陣列、null）的那張整張不用（主線 12-02 複查：原本保證段挑到壞條目會在記完 met 之後丟例外，六位熟客都點不出話）；整張丟＝其他卡的條目索引（tv.said）不動
+        var okIt = function (x) { return !!x && typeof x === 'object' && Array.isArray(x.t) && x.t.length > 0 && x.t.every(function (s) { return typeof s === 'string' && !!s; }); };
+        Object.keys(j.c).forEach(function (id) { var a = j.c[id]; if (!(Array.isArray(a) && a.length && a.every(okIt))) delete j.c[id]; });
+        UI.trivia = j;
+      } else UI.triviaFailAt = Date.now();
       return UI.trivia || null;
     });
     return UI.triviaP;

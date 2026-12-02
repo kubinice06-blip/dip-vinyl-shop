@@ -720,7 +720,8 @@ function runOnce(pol, flow, i, A) {
 // v6 第 4 段 gear2：這一趟拿到的新配件（獎勵＋攤位、買的；--give 帶的不算）、結束時還帶著的
 function g2Of(run) {
   const S = run.stats, isG2 = id => !!(C.relics[id] && C.relics[id].g2);
-  return { got: (S.relicsGot || []).concat(S.relicsBought || []).filter(isG2), end: (run.relics || []).filter(isG2) };
+  // relicsGot 已含攤位花錢買的（engine stallRelic 兩個清單都推；櫃檯只賣三件加成、不會有新配件）＝只看 relicsGot，不重複算（主線 12-02 複查）
+  return { got: (S.relicsGot || []).filter(isG2), end: (run.relics || []).filter(isG2) };
 }
 function g2Stats(recs, n) {
   const got = {}, end = {}; let tot = 0, any = 0;

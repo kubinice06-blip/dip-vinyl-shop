@@ -7171,7 +7171,24 @@ section('42 v6 第 4 段 發燒配件 gear2（content C.gear2 on；舊段落用 
   { const r = newA('g2-fix', KX, { relics: ['tube', 'dustcover'] }); r.pending = { type: 'reward', relics: ['loupe'], cards: [], need: 'cardOrRelic', cardDone: true, relicDone: false };
     const s0 = J(r); ok(EN.fixGear2(r, KX) === false && J(r) === s0, 'fixGear2: on = untouched');
     ok(EN.fixGear2(r, KO) === true && J(r.relics) === J(['dustcover']) && J(r.pending.relics) === '[]' && r.pending.relicDone === true && r.pending.need === 'card' && EN.fixGear2(r, KO) === false, 'fixGear2: off strips run／reward relics once');
-    const st = { pending: { type: 'stall', cur: { relics: ['obi', 'rack'] } }, relics: [] }; ok(EN.fixGear2(st, KO) && J(st.pending.cur.relics) === J(['obi']), 'fixGear2: off strips the stall slot'); }
+    const st = { pending: { type: 'stall', cur: { relics: ['obi', 'rack'] } }, relics: [] }; ok(EN.fixGear2(st, KO) && J(st.pending.cur.relics) === J(['obi']), 'fixGear2: off strips the stall slot');
+    // 市集（主線 12-02 複查）：沒做過動作的攤有新配件＝整格丟掉、關著重進＝跟關著時同一把金鑰的貨；做過動作的才逐件拿掉
+    const mk = { pending: { type: 'stall', mode: 'market', acts: { market: 1 }, seen: { gear: { kind: 'gear', key: 'k1', relics: ['dustcover', 'preamp'] }, trade: { kind: 'trade', cards: [] } },
+      cur: { kind: 'warehouse', key: 'k2', relics: ['diamond', 'loupe'] } }, relics: [] };
+    ok(EN.fixGear2(mk, KO) && !('gear' in mk.pending.seen) && 'trade' in mk.pending.seen && mk.pending.cur === null, 'fixGear2: market untouched stalls with new gear are dropped (re-rolled when re-entered)');
+    const mk2 = { pending: { type: 'stall', mode: 'market', acts: { gear: 1 }, seen: {}, cur: { kind: 'gear', key: 'k3', relics: ['obi', 'tube'] } }, relics: [] };
+    ok(EN.fixGear2(mk2, KO) && J(mk2.pending.cur.relics) === J(['obi']), 'fixGear2: market stall already acted on keeps its slot, new gear filtered');
+    let wh = 0;
+    for (let s = 0; s < 600 && !wh; s++) {
+      const r3 = EN.newRun(KX, { seedKey: 'g2-wh-' + s, runNo: 2, ace: 'hall', prologue: false }); const bp = EN.bargainPolicy(r3, KX); if (bp) EN.choose(r3, KX, bp);
+      EN.jumpTo(r3, KX, 6); r3.pending = null; EN.stallSession(r3, KX);
+      const p3 = r3.pending; if (!p3 || p3.mode !== 'market' || !p3.tiles.includes('warehouse') || !EN.choose(r3, KX, { type: 'stallEnter', kind: 'warehouse' }).ok) continue;
+      if (!(p3.cur.relics || []).length || !p3.cur.relics.every(id => KX.relics[id].g2)) continue;
+      const off = JSON.parse(J(r3)); off.pending.cur = null; EN.choose(off, KO, { type: 'stallEnter', kind: 'warehouse' });
+      const sv = JSON.parse(J(r3)); EN.fixGear2(sv, KO); EN.choose(sv, KO, { type: 'stallEnter', kind: 'warehouse' });
+      wh = 1; ok(sv.pending.cur && J(sv.pending.cur) === J(off.pending.cur) && (sv.pending.cur.relics || []).every(id => !KX.relics[id].g2), 'fixGear2: warehouse with two new gear re-rolls to the gear2-off goods');
+    }
+    ok(wh === 1, 'fixGear2: found a warehouse seed with two new gear'); }
   { const r = newA('g2-save', KX, { relics: ['monitor', 'diamond', 'gauge'] }); const f = EN.startFight(r, KX, {}); EN.resolveTurn(f.duel, EN.legalActions(f.duel)[0]);
     const r2 = JSON.parse(J(r)); let g = 0; const a1 = [], a2 = [];
     while (!r.duel.over && g++ < 12) { const x = EN.legalActions(r.duel)[0]; a1.push(J(EN.resolveTurn(r.duel, x))); a2.push(J(EN.resolveTurn(r2.duel, x))); }

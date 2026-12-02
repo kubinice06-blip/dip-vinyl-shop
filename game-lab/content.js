@@ -461,7 +461,7 @@
     reward: ['monitor', 'loupe', 'mat', 'brush', 'tube', 'gauge'],
     gear: ['preamp', 'rack', 'cabinet', 'diamond', 'washer', 'monitor', 'loupe', 'mat', 'brush', 'tube', 'gauge'],
     pref: { monitor: 3, loupe: 3, tube: 3, gauge: 2, brush: 2, mat: 1, rack: 3, cabinet: 2, diamond: 2, preamp: 1, washer: 1 },
-    ui: { hpCut: '他的聲望 −{n}', rackUp: '唱片架：聲望上限 +1', rackLeft: '再贏 {n} 位（已加 {k}／{max}）', tagDebuff: '削弱對手', tagCost: '有代價', tip: '這件開打就整他，不用按。', stampBluff: '唬' } };
+    ui: { hpCut: '他的聲望 −{n}', rackUp: '唱片架：聲望上限 +1', rackLeft: '再贏 {n} 位（已加 {k}／{max}）', rackMax: '已加滿（{k}／{max}）', tagDebuff: '削弱對手', tagCost: '有代價', tip: '這件開打就整他，不用按。', stampBluff: '唬' } };
   C.gear2Tag = '新';
 
   // ===================================================================
@@ -3304,7 +3304,7 @@
     { id: 'afang-tvOut-03', who: 'afang', cat: 'tvOut', text: '就在這箱，可以先試聽。', need: { onShelf: true }, tag: '新' },
     // 老陳
     { id: 'laochen-tvIn-bag-01', who: 'laochen', cat: 'tvIn', text: '你包包那張《{album}》，我年輕時聽過。', need: { src: 'bag' }, tag: '新' },
-    { id: 'laochen-tvIn-bag-02', who: 'laochen', cat: 'tvIn', text: '同學，這張你也有，老師考你一題：', need: { src: 'bag' }, tag: '新' },
+    { id: 'laochen-tvIn-bag-02', who: 'laochen', cat: 'tvIn', text: '同學，這張你也有，老師補充一件事：', need: { src: 'bag' }, tag: '新' },
     { id: 'laochen-tvIn-shelf-01', who: 'laochen', cat: 'tvIn', text: '這箱有張《{album}》，我說個典故。', need: { src: 'shelf' }, tag: '新' },
     { id: 'laochen-tvIn-shelf-02', who: 'laochen', cat: 'tvIn', text: '這張我記在清單上，因為這件事：', need: { src: 'shelf' }, tag: '新' },
     { id: 'laochen-tvIn-own-01', who: 'laochen', cat: 'tvIn', text: '我袋子裡這張剛買的，講給你聽：', need: { src: 'own' }, tag: '新' },
