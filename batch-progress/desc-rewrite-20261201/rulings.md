@@ -1797,6 +1797,50 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 14 處。
 - 本工作階段（r44）WebSearch 合計 79 次（研究層 rw-087 35、rw-088 39，主線 5）。
 
+## rw-075（30 張，經典度≥4：Arditti 2、Arecibo、Ari Lennox、Ariana Grande、Ariel Pink、Armand Hammer、Arovane、Art Bears 3、Art Ensemble of Chicago、ARTEMIS、Arthur Alexander、Fiedler、Grumiaux、As Mercenárias、Ash、Ashanti、Gamedze、Ashley Henry、Asin 2、ASKII、Asnaqètch Wèrqu、Assagai、Piazzolla 3、Astral Projection）— r38（claude/desc-rewrite-r38）
+
+- 研究：3 支 Sonnet，WebSearch 15＋10＋14＝39 次；none 0。AllMusic、Pitchfork、Sputnik、RYM、Jazz Music Archives、Gramophone 403／402；Discogs API 401。
+- **主線補查**（extended WebSearch 3 次，facts 標【主線補查】）：《Hopes and Fears》（AllMusic Mason：〈On Suicide〉半歌劇式朗誦配簧風琴；Frith 兼奏樂器）→ sound ok；《Libertango》（sin80／維基：1974 年 5 月米蘭 Mondial Sound、Pagani 製作、義大利錄音室樂手名單、Libertad＋Tango）→ story ok；《Dancing Galaxy》（AllMusic Bush「intelligent trance」高峰、acid 線條、《沙丘》取樣）。**薄寫上線**：Guerrero《Zayin》聲音只寫 MusicWeb 的描述、Arecibo 故事、Fiedler 故事與聲音、Asin《Himig》與 ASKII 聲音、《Adiós Nonino》聲音。
+- 事實裁定：Guerrero 不寫「辭世兩個月開錄」「科隆」（查無錄音日期地點）；Reynolds 不寫「團員錄音當電子素材」「工程物理」，電子聲部寫巴黎 UPIC；Arecibo 不寫 NASA 三地天線、Jim Doyle；Ariana 不寫三個月錄完與榜位；Ariel Pink 不寫「12 首 5 首重錄」、Tito Jackson 錄音室；Armand Hammer 標題照 Quietus 寫成街頭手寫告示，不寫試紙灰市；Arovane 不寫拆錄音室、櫻花季；ARTEMIS 不寫 Don Was，Jensen 那首是改編〈Fool on the Hill〉；Arthur Alexander 不寫 Dylan；Fiedler 不寫立體聲備份、Offenbach 孫子、品番；Grumiaux 伴奏照 MusicWeb 寫「速度偏慢、較厚重」（舊稿「清爽」相反）；As Mercenárias 影響寫成樂評比較；Gamedze 不寫 Kelley 內頁、主修歷史、錄音天數；Asin 不寫成員名單與團名典故（來源矛盾），《Himig》廠牌不寫 Ugat、不寫 apl.de.ap；ASKII 不寫巫妖王；Asnaqètch 不寫 25 分錢買琴、1952 登台；《Adiós Nonino》不寫〈Tangata〉，寫成約半小時；《Summit》Presti 只寫電貝斯；Dancing Galaxy 不寫總長。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 處，改動檔 `review-rw-075.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Ash《1977》 | 鉤子「愛爾蘭樂團的專輯第一次空降英國榜冠軍…」→「盤名是《星際大戰》首映的那一年，也是兩位團員出生的年份。」，第二句刪重複的盤名由來 | 榜位紀錄當鉤子屬 8 類；研究稿維基可證 Wheeler、Hamilton 生於 1977 |
+| Asin《Asin》 | 鉤子「第一個把…」→「常被視為第一個把…」 | 研究稿為「被認為」，不寫直述封號 |
+| Arecibo | 刪「2009 年再發行」 | 版本雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：一小時沒有旋律、電腦聲音取代弦樂、脈衝星訊號、Dreamville 首位女藝人、Mac Miller 與婚約、4AD 第一次進錄音室、手寫收購告示、十小時航程、Henry Cow 掛名、Krause 拒唱暴力歌詞、亞眠雕刻、無鼓手小樂器、Newport 當場簽約、Beatles／Stones 翻唱、Rosenthal 編曲、BBC 評最好的莫札特、全女班底罵警察、Gotti 請寫副歌、黑格爾正反合、移民血統、〈Balita〉反獨裁、地城之旅、azmari、〈Hey Jude〉改 highlife、悼父半小時、米蘭電貝斯、Mulligan 住米蘭、《沙丘》取樣。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-075.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
+
+## rw-076（30 張，經典度≥4：Astrud Gilberto、Asturias、Aswad 2、At the Drive-In、Argenta、Atmosfear、Atmosphere 2、Attica Blues、Au Pairs、Aura Urziceanu、Auto-Mod、Avant、Average White Band、Avial、Avishai Cohen、Avril Lavigne、Aya RL、Ayalew Mesfin、Ayten Alpman、Azealia Banks、B'z、B.B. King & Bobby Bland、B.P. Convention、B.T. Express、B12、Babes in Toyland 2、Baby Face Willette）— r38
+
+- 研究：3 支 Sonnet，WebSearch 14＋12＋11＝37 次；none 1（B.P. Convention sound）。AllMusic、Qobuz、Progarchives、Discogs、Tower、Jazz Music Archives 403；Last.fm 402。
+- **主線補查**（extended WebSearch 4 次，facts 標【主線補查】）：《The Astrud Gilberto Album》（維基、AOTY：Paich 弦樂、Jobim 吉他與〈Água de Beber〉）→ sound ok；Aya RL（Alternativepop、部落格樂評：電子／新浪潮／冷浪潮、Kukiz 耳語到嘶吼、紅封面、〈Skóra〉未收）→ sound ok；《Memleketim》確認是 1974 Ses Plak LP（非單曲）與編曲 credit；B.P. Convention 仍無樂評。**薄寫上線**：B.P. Convention（無聲音段）、《Memleketim》（無聲音段）、Hulet、En Trance、Aura、Auto-Mod、Attica Blues 聲音偏薄。
+- 事實裁定：Asturias 不寫「想把這張埋掉」、2014 投票、器材型號；At the Drive-In 不寫錄音天數（三天／四天兩說）；Argenta 死因不寫；Hulet 年份寫「1970 年代末」（1978／1979 兩說），不寫 Tony Gad 合成器；New Chapter 是 CBS；Atmosphere「emo rap」寫成「常被與 emo rap 一詞連在一起」；Au Pairs 不寫 Billy；Aura 不寫樂手名單；Auto-Mod 不寫 Crass；Avril 不寫金氏紀錄與銷量；Avial 不寫英文版與找廠牌；B.B. King & Bland 不寫 Cow Palace；B.P. Convention 不寫「硬咆勃」；Spanking Machine 不寫 Michelle Leon。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 處，改動檔 `review-rw-076.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Atmosphere《God Loves Ugly》 | 鉤子「自我厭惡」→「自厭」 | QA 鉤子禁詞「我」 |
+| Babes in Toyland《Spanking Machine》 | 「是Babes」補空格 | fix-spacing |
+| Aswad《Hulet》 | 鉤子「比首張好得多…」→「常被認為比首張好得多…」 | Trouser Press 單一評語，改評價口吻 |
+| B'z《LOOSE》 | 刪「它是 B'z 原創專輯中銷量最高的一張。」 | 銷量屬 8 類 |
+| B.T. Express《Do It》 | 刪「專輯登上 Billboard 200 第 5 名。」 | 榜位屬 8 類 |
+
+其餘逐張四問無改，研究稿逐條對過：從沒當過職業歌手、一人疊錄、Island 轉 CBS、幾乎同步開奏與光輝道路、外國作曲家的西班牙、Jerry Pike 論英國 jazz-funk、替別人說故事、Mo' Wax 先簽、性政治與〈Armagh〉、民謠配爵士與卡內基、新宿 LOFT 現場加效果音、自費〈Separated〉、McIntosh 過世與三把吉他分工、馬拉雅拉姆民謠、拉迪諾老歌、The Matrix、〈Skóra〉不收、被迫停止音樂、「幾乎成了國歌」（土文維基）、拖兩年的首作、兩人原點、KDIA DJ、倉促錄成、底特律機器靈魂、啤酒瓶砸碎、部落式鼓點、福音根底。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-076.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+- 本工作階段（r38）WebSearch 合計 83 次（研究層 rw-075 39、rw-076 37，主線 7）。
 ## rw-083（30 張，經典度≥4：bodyslam、bohemianvoodoo、Bohren & der Club of Gore 2、Martinů、Bola、Bolt Thrower 2、Bombino、Bonanza Banzai 2、Bone Thugs-n-Harmony、BONES、Boney M.、Bong Peñera、Bonny Light Horseman、Booba、Booker Ervin、Booker Little、Booker T. & the MG's、Bootsy 3、Boris、Borodin Quartet、Bossacucanova、Boston、boygenius、Boyz II Men 2）— r42（claude/desc-rewrite-r42）
 
 - 研究：3 支 Sonnet，WebSearch 13＋11＋6＝30 次；none 0。AllMusic、Pitchfork、NPR、Tower、ナタリー 多數 403／503。
