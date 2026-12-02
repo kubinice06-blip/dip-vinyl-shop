@@ -1333,3 +1333,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
+
+## rw-057（30 張，經典度≥4：Selena、Sepultura 3、Shania Twain、Shellac 2、Shpongle、Silver Jews、Silvio Rodríguez、Simon & Garfunkel 4、Simon Rattle 2、Sinéad O'Connor、Siti Nurhaliza、Skepta、Slick Rick、Sly & the Family Stone 2、Smashing Pumpkins、Smokey Robinson 3、Snoop Dogg、Soda Stereo、Solange、Sonny Clark）— r29（claude/desc-rewrite-r29）
+
+- 研究：3 支 Sonnet，WebSearch 10＋7＋5＝22 次；none 0。AllMusic、Pitchfork、NME、Gramophone、Presto、BBC 403／封鎖。研究稿 a 組一度在存檔時被截成 5 張（進行中存檔蓋掉），已從前一版提交還原 10 張並保留主線補查。
+- **主線補查**（英文維基 raw＋extended WebSearch 2 次，facts 標【主線補查】）：《Beneath the Remains》（Rivadavia 聲音描述、deathrash、Burns 帶器材）→ sound 升 ok；《Sounds of Silence》（Tom Wilson 電氣疊錄、Songbook 舊歌、〈Anji〉）→ sound 升 ok；《Simon and Garfunkel's Greatest Hits》（四首未發行現場版、掌聲交叉淡入、美國最暢銷二重唱專輯）→ story／sound 升 ok；《Going to a Go-Go》（Tarplin riff、舊錄音）；《Make It Happen》（HDH 與 Wonder 參與、warr.org 聲音描述、改名重發）→ story／sound 升 ok；《Cindai》（首次與 Pak Ngah 合作、首張傳統專輯）。**薄寫上線**：Rattle《Mahler 2》聲音段只寫作品編制與結構。
+- 事實裁定：《Chaos A.D.》古堡錄的是〈Kaiowas〉（舊稿〈Refuse/Resist〉錯）；《Canción Animal》製作是 Cerati 與 Zeta Bosio（舊稿 Carlos Alomar 錯，屬《Doble vida》）；Selena 認證與榜位不寫；Shellac 封套、「不疊錄」不寫；Silvio 漁船軼事不寫；Shpongle 未查證的成軍與首演不寫；《Cool Struttin'》不寫〈Sippin' at Bells〉作者與發行月份；《Doggystyle》不寫 talk box；《A Quiet Storm》開場照 UDiscover 寫合成器暴風雨音效；Sinéad 不寫葛萊美與弦樂編寫者；Cindai 不寫銷量與發行月份；S&G 精選輯不編出版動機。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 10 處（含壓字數），改動檔 `review-rw-057.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Rattle《Porgy and Bess》 | 鉤子「在 Glyndebourne 全部唱了回來」→「1986 年在 Glyndebourne 唱了回來」 | 研究稿：1986 Glyndebourne 用完整原始總譜；「全部」過強 |
+| Siti Nurhaliza《Cindai》 | 「十首裡只有兩首新歌」→「只有〈Cindai〉與〈Joget Berhibur〉是新歌」；編制句與得獎句合併、刪「1998 年」「唱片」壓回 239 字 | 軌數屬雜項；壓字數 |
+| Smashing Pumpkins《Mellon Collie》 | 刪「28 首」「從 57 首候選」改「從大批候選歌裡選出」；「疊上約 70 軌」→「層層疊錄好幾十層」 | 軌數屬雜項 |
+| Sonny Clark《Cool Struttin'》 | 鉤子「一位 27 歲的鋼琴手」→「一位年輕鋼琴手」 | Clark 生於 1931 年 7 月，1958 年 1 月錄音時 26 歲，研究稿有疑 |
+| Shellac《1000 Hurts》 | 「第四張專輯」→「錄音室專輯」 | At Action Park、Terraform 之後應為第三張，研究稿序數有疑，拿掉 |
+| S&G《Parsley, Sage, Rosemary and Thyme》 | 鉤子「八軌錄音機是兩人說服 Columbia 才拿到的…」→「Paul Simon 旅居英國時寫下的歌，在這張被做成層層疊錄的和聲對位。」；第二句刪重複的英國時期 | 錄音機軌數屬雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：〈Como la Flor〉擱十年、Burns 飛里約、一週調鼓、古堡錄原聲曲、四把小提琴、人聲當樂器、更惡毒、印度日蝕、錄音室裡的藥、寫了十年才出首張、養老院錄音、拆夥後精選、不知情的電氣疊錄、學生時代辦《復活》、Glyndebourne、17 世紀古詩疊嘻哈鼓、cindai 布、當成電影、睡前故事、團結的樂團、唱片公司要的公式、終將一死、合成器暴風雨、Tarplin 和弦、沒選上的單曲改了專輯名、48 小時混音、丟下新浪潮、建構世界、Miles 節奏組。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-057.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 5 處。
