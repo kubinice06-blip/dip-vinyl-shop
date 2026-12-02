@@ -177,6 +177,11 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-130 | 經典度≥4（Lorraine Ellison … Luedji Luna） | 30 | r65 | ✅ 上線 30（前台 30；無留置；主線補查 Lucky Thompson、Word of Mouf、Lucky Dube、Ellison、Los Tigres；Ellison、Los Tigres、Louis Smith、High C's 薄寫；Lehmann 釘 1946 Town Hall、Farrenc 只寫作品；CURATED 0） |
 | rw-131 | 經典度≥4（Luiz Bonfá … Maddy Prior & June Tabor） | 30 | | |
 | rw-132 | 經典度≥4（Madlib … Marc Anthony） | 30 | | |
+
+| rw-129 | 經典度≥4（Lindisfarne … Loreena McKennitt） | 30 | | |
+| rw-130 | 經典度≥4（Lorraine Ellison … Luedji Luna） | 30 | | |
+| rw-131 | 經典度≥4（Luiz Bonfá … Maddy Prior & June Tabor） | 30 | r66 | ✅ 上線 30（前台 30；無留置；主線補查 Lull、Maceo《Us》、Mera Saaya、Mac DeMarco《2》、Verlaine et Rimbaud、Apoorva Raagangal；Maceo《Us》故事、Subbulakshmi 與 Apoorva Raagangal 聲音、Machinedrum 故事薄寫；Maceo《Us》品番實為 PE 6601；CURATED 0） |
+| rw-132 | 經典度≥4（Madlib … Marc Anthony） | 30 | r66 | ✅ 上線 30（前台 30；無留置；主線補查 寺下誠、Hadjidakis、MJQ、Left Alone、Madredeus；Magnolian、Madredeus、Mahalia 2、Hadjidakis、Tokyo Reverie、Manowar、MJQ 薄寫；Discogs API 現需 token；CURATED 0） |
 | rw-133 | 經典度≥4（Marc Houle … Marj Snyder） | 30 | r67 | ✅ 上線 30（前台 30；無留置；主線補查 Bliziński、Marden Hill、Marius Popp；Yudina 薄寫 199，Anderson、Horne、Snyder、del Monaco、Sumner 等薄寫；CURATED 0） |
 | rw-134 | 經典度≥4（Mark Dresser … Mavis Staples） | 30 | r67 | ✅ 上線 30（前台 30；無留置；主線補查 Pollini／Quartetto Italiano、Shipp《EPR》；Dresser、Marlena Shaw、Dietrich、Gaye & Terrell、Mary Lou Williams 2 聲音薄寫；Ravel 只寫作品；CURATED 0） |
 | rw-135 | 經典度≥4（Max Romeo … Meshell Ndegeocello） | 30 | r68 | ✅ 上線 30（前台 30；無留置；主線補查 mei ehara、Melvin Sparks、Peace Beyond Passion、Max Romeo、Golden Time of Day；Maze《Inspiration》《Joy and Pain》、Maxine Brown、Mazhar ve Fuat 聲音薄寫，Medhane、Memphis Minnie 故事薄寫；**待店主處理：Mazhar ve Fuat seed 年份 1971 疑為 1973**；CURATED 0） |
