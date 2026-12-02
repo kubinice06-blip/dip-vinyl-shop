@@ -2566,3 +2566,29 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-104.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
 - 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。
+
+## rw-125（30 張，經典度≥4：Kikagaku Moyo、Kim Jung Mi、King Missile、King Tubby、Kings of Leon、Kondrashin、KIRINJI、Kirk Franklin、Flagstad、Renft、Tennstedt、KMD、KMFDM 2、Knxwledge、KOHH 2、松風鉱一、Koko Taylor 2、Kokoroko、Kool & the Gang 4、Kool G Rap 3、Korn、Kraftklub）— r63（claude/desc-rewrite-r63）
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋11＝34 次；none 只有 Renft sound、Klouds story。AllMusic、Pitchfork、WhoSampled、Presto、Gramophone 403；Discogs API 401；de.wikipedia 404 改用鏡像。
+- **主線補查**（WebSearch 6 次＋curl，facts 標【主線補查】）：KOHH《UNTITLED》（rockin'on 三宅正一、TURN 高久大輝：〈ひとつ〉無節拍弦樂鋼琴、Taka 重搖滾、終段〈ロープ〉、無預告發行）→ 三塊升 ok；KMFDM《Nihil》（英文維基 GA：Konietzko 獨寫、吉他最後混、三頸鋼棒吉他加失真、銅管、Keyboard 雜誌與 Greg Kot 評語）→ 三塊 ok；Knxwledge《Klouds》（Boomkat：後 Dilla 爵士靈魂取樣）what 升 ok、story 仍無；Kondrashin（talkclassical：1980 年 12 月慕尼黑 BRSO＋合唱、Shirley-Quirk、Philips；Spectator 1982）版本鎖定；Kool & the Gang《Emergency》、Renft 搜尋無新料。**薄寫上線**：Renft 無聲音段、Klouds 無故事段、Kim Jung Mi／Flagstad 聲音薄、Emergency、KOHH《Dirt》、Wanted: Dead or Alive 聲音薄。
+- 事實裁定：Kim Jung Mi《Now》首發 1973（卡單 1968 誤，**待店主處理：seed 年份**）；Kondrashin 卡鎖 1980 Philips 慕尼黑版，不寫盤號、實況或錄音室，舊稿「接手者缺席、攝影機被拆」無出處不寫；Flagstad 卡是 BBC Legends（1953 RFH Wesendonck＋1957 Proms Grieg），不寫「最後一次公開獨唱」與首發年；King Missile 不寫 Kramer 製作（來源互斥）；Knxwledge 不寫封面、片長、卡帶版；Kokoroko 成團經過、Korn 銷量、Ladies' Night 百萬單曲、4,5,6 廠牌收攤、Live and Let Die 封面「倒吊」皆無出處不寫；Wanted: Dead or Alive 的 Large Professor 用「據稱」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 12 張 15 處，改動檔 `review-rw-125.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kondrashin《Babi Yar》 | 補「第十三號交響曲《娘子谷》」；刪「諷刺的」壓回 238 | 補《》 |
+| Tennstedt《Mahler 6》 | 「指揮 倫敦愛樂 的」去空格 | 格式 |
+| King Missile | CMJ 榜首句 → 「讓樂團因此簽上 Atlantic」 | 榜位雜項 |
+| KOHH《Dirt》 | 刪 Oricon 名次 | 榜位雜項 |
+| 松風鉱一《At the Room 427》 | 第二句補《》；刪「在開場曲」「在學園祭期間對一小群聽眾演出」 | 軌序雜項、壓字數 |
+| Koko Taylor 兩張 | 第二句補《》；刪「最好的藍調派對專輯」、R&B 榜第 4 名 | 補《》、榜位雜項 |
+| Kool & the Gang《Celebrate!》《Emergency》 | 刪 R&B 榜冠軍、雙白金與四首 Top 20 | 榜位銷量雜項 |
+| Kool G Rap & DJ Polo《Live and Let Die》 | 刪 Billboard 200 第 185 名句 | 榜位雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：里斯本找爵士吉他手製作、嗓音被批低俗、念獨白不唱歌、混音台上抽軌、削掉南方鄉村腔與披頭四混音台、首演指揮出走後重錄、〈エイリアンズ〉被重新聽見與 Music Magazine 50 名盤、討回 hip-hop gospel 的債、1957 Proms 全場 Grieg 時 62 歲、東德歌詞藏批評、Proms 版比 EMI 錄音室版快、Elektra 因封面撤片、像真正的樂團、吉他最後混、錯拍小鼓、早逝搖滾明星、無節拍開場、教室裡的首張領銜作、Alligator 重新出發、〈Wang Dang Doodle〉入國家錄音登記表、〈Abusey Junction〉後等好幾年、前一張專輯的一句歌詞、沒有 Deodato 改用合成器、被叫老手轉流行、叢林咕噥出自巡演工作人員、身上有懸賞、〈Cop Killer〉風波、Nas 靈感、吉他不像吉他、不想去柏林。30 張前四字互異。QA 殘留：Tennstedt 無《》（作品名，照前例）；King Tubby 鉤子「軌」是混音手法、KMD 鉤子「封面」是撤片故事核心，均誤判。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-125.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（首送輸出被截，重送見 Success）；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。

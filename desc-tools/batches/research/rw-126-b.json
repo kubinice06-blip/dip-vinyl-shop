@@ -144,6 +144,16 @@
     "text": "另一篇評論稱該套萊比錫版《蘇格蘭》如風吹、《宗教改革》莊嚴（搜尋摘要，來源指向 Gramophone Masur 全集評，未能開讀）。",
     "src": "https://gramophone.co.uk/review/the-complete-warner-classics-edition-teldec-and-emi-recordings-kurt-masur",
     "block": "sound"
+   },
+   {
+    "text": "【主線補查】Masur 與 Leipzig Gewandhausorchester 錄過兩套 Mendelssohn 交響曲：1970 年代為 Eterna（西方由 Eurodisc 發行）錄的第一套，1980 年代末另為 Teldec 重錄第 1–5 號。",
+    "src": "https://classicalmusicguide.com/viewtopic.php?t=12590",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】MusicWeb 評 Masur 指揮 Gewandhaus 的 Mendelssohn 弦樂交響曲新鮮、迷人，錄音也極好。",
+    "src": "http://www.musicweb-international.com/classrev/2002/oct02/mendelssohn_symphonies.htm",
+    "block": "sound"
    }
   ],
   "coverage": {
@@ -151,7 +161,7 @@
    "story": "thin",
    "sound": "thin"
   },
-  "notes": "重大問題：卡單年份 1972、內容『五首成熟交響曲、Eterna 1971-72』本次無法證實。能查到的 Masur／Gewandhaus 錄音是 (a) 1971 年 12 首少年弦樂交響曲（Eterna 原版，Berlin Classics 2023 重發）、(b) 1988–89 Teldec 的 1–5 號。1971-72 的 1–5 號 Eterna／Philips 套版沒有任何來源。極可能卡單與實際錄音對不上，建議人工核對 Discogs（API 要 token 401、網頁 403，無法查）。舊簡介『1989 年呼籲聲明』是真事（萊比錫周一遊行），但與本張無關，可刪。必查清單：母語（德文）搜尋已做一次、通路商品頁（Berlin Classics／ArkivMusic）已查、Discogs 失敗、英文樂評僅找到 1988 版。"
+  "notes": "重大問題：卡單年份 1972、內容『五首成熟交響曲、Eterna 1971-72』本次無法證實。能查到的 Masur／Gewandhaus 錄音是 (a) 1971 年 12 首少年弦樂交響曲（Eterna 原版，Berlin Classics 2023 重發）、(b) 1988–89 Teldec 的 1–5 號。1971-72 的 1–5 號 Eterna／Philips 套版沒有任何來源。極可能卡單與實際錄音對不上，建議人工核對 Discogs（API 要 token 401、網頁 403，無法查）。舊簡介『1989 年呼籲聲明』是真事（萊比錫周一遊行），但與本張無關，可刪。必查清單：母語（德文）搜尋已做一次、通路商品頁（Berlin Classics／ArkivMusic）已查、Discogs 失敗、英文樂評僅找到 1988 版。 【主線】卡年 1972 對應 1970 年代 Eterna 第一套；確切錄音年與收錄範圍釘不到，寫作只寫「1970 年代初與 Gewandhaus 錄的第一套」，不寫盤號、不寫 Teldec 版細節，聲音薄寫。"
  },
  {
   "key": "kurt vile|wakin on a pretty daze",
@@ -205,5 +215,338 @@
    "sound": "ok"
   },
   "notes": "舊簡介『少了 Adam Granduciel』『三位客席鼓手』『Mary Lattimore 豎琴』與維基相符；Granduciel 離團原因維基頁摘要未提，需另證，寫作可略。曲長（9:31、10:26）依規則不要用。所有 facts 都來自單一維基頁摘要，未另開 Pitchfork／AllMusic 原文（未用搜尋額度）。"
+ },
+ {
+  "key": "kyary pamyu pamyu|pamyu pamyu revolution",
+  "artist": "Kyary Pamyu Pamyu",
+  "album": "Pamyu Pamyu Revolution",
+  "facts": [
+   {
+    "text": "2012 年 5 月 23 日由 Unborde（Warner Music Japan）發行的首張錄音室專輯，12 首；全曲由中田ヤスタカ作詞作曲編曲，英文維基列他同時負責演奏、製作、錄音、混音與母帶。",
+    "src": "https://en.wikipedia.org/wiki/Pamyu_Pamyu_Revolution",
+    "block": "what"
+   },
+   {
+    "text": "日文維基把它歸為テクノポップ，由中田ヤスタカ與石坂敬一製作；英文維基列 J-pop、electropop、bubblegum pop。",
+    "src": "https://ja.wikipedia.org/wiki/ぱみゅぱみゅレボリューション",
+    "block": "what"
+   },
+   {
+    "text": "專輯沒有預先定下概念，きゃりー本人說像『ドキドキワクワクの「きゃりーランド」』。",
+    "src": "https://ja.wikipedia.org/wiki/ぱみゅぱみゅレボリューション",
+    "block": "story"
+   },
+   {
+    "text": "きゃりー向中田要求用上她以前沒聽過的樂器，像薩克斯風與手風琴；她自己的評語是聲音很帥、歌詞卻很鬧。",
+    "src": "https://ja.wikipedia.org/wiki/ぱみゅぱみゅレボリューション",
+    "block": "sound"
+   },
+   {
+    "text": "〈おやすみ〉是慢速圓舞曲（ワルツ），音高與拉長音的處理複雜，錄了很多遍；後來成為電影《くるみ割り人形》主題曲，另做了 extended mix。",
+    "src": "https://ja.wikipedia.org/wiki/ぱみゅぱみゅレボリューション",
+    "block": "sound"
+   },
+   {
+    "text": "〈Drinker〉是中田替當時 19 歲不能喝酒的她，想像醉酒世界寫成的歌；〈おねだり44℃〉從兩人閒聊而來，她稱為『翹班翹課你我都有』的歌。",
+    "src": "https://ja.wikipedia.org/wiki/ぱみゅぱみゅレボリューション",
+    "block": "story"
+   },
+   {
+    "text": "〈ぎりぎりセーフ〉以原宿為舞台，寫她從原宿站走到所屬事務所的路；〈スキすぎてキレそう〉是兩人認識後第一首錄的歌。",
+    "src": "https://ja.wikipedia.org/wiki/ぱみゅぱみゅレボリューション",
+    "block": "story"
+   },
+   {
+    "text": "Rolling Stone Japan 給三顆星，The Japan Times 評為『Highly Favorable』。",
+    "src": "https://en.wikipedia.org/wiki/Pamyu_Pamyu_Revolution",
+    "block": "what"
+   },
+   {
+    "text": "限定盤附 64 頁寫真集（部分在洛杉磯拍攝）與 MV／現場 DVD。",
+    "src": "https://en.wikipedia.org/wiki/Pamyu_Pamyu_Revolution",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "舊簡介『12 歲當模特兒、寫部落格被中田賞識』本次未驗；維基日文段落摘要沒提，建議不用或另證。『PONPONPON MV 逾 5000 萬觀看』未查。搜尋日文（ナタリー）沒找到該盤評論，只找到 2018《じゃぱみゅ》對談；ナタリー頁面未直接 WebFetch。聲音只有薩克斯／手風琴／華爾滋三條具體，其餘多為標籤，sound 標 thin。中田風格（快節奏 electro、chiptune 質感）只在 2018 對談提及，不屬本張，勿套用。榜位依指示不用。"
+ },
+ {
+  "key": "kylesa|spiral shadow",
+  "artist": "Kylesa",
+  "album": "Spiral Shadow",
+  "facts": [
+   {
+    "text": "2010 年 Season of Mist 發行的第五張錄音室專輯，2010 年 6 月錄於南卡羅來納州 Columbia 的 The Jam Room，由 Phillip Cope 製作；Cope 與 Laura Pleasants 兩人彈吉他並共同主唱，Corey Barhorst 彈貝斯與鍵盤。",
+    "src": "https://en.wikipedia.org/wiki/Spiral_Shadow",
+    "block": "what"
+   },
+   {
+    "text": "Metacritic 85 分（9 篇，標為普遍好評）；Exclaim! 把它排進 2010 年度金屬專輯第 4 名。",
+    "src": "https://en.wikipedia.org/wiki/Spiral_Shadow",
+    "block": "what"
+   },
+   {
+    "text": "Exclaim! 的 Greg Pratt：兩位鼓手配合精準；〈Tired Climb〉開場就展現鼓的互動；〈Cheating Synergy〉是傳統重金屬與 Neurosis 式 sludge 的突然撞擊；〈Don't Look Back〉是他們最旋律化的一首。",
+    "src": "https://exclaim.ca/music/article/kylesa-spiral_shadow",
+    "block": "sound"
+   },
+   {
+    "text": "Pratt 指〈To Forget〉有帶鬼魅感的女聲、不尋常的打擊樂與近古典硬搖滾的旋律，仍然很重。",
+    "src": "https://exclaim.ca/music/article/kylesa-spiral_shadow",
+    "block": "sound"
+   },
+   {
+    "text": "Punknews 的 Joe Pelone：比前作《Static Tensions》更好入口，有 90 年代另類搖滾（Alice in Chains）傾向；雙鼓組撞擊失真吉他，人聲在夢幻與粗啞之間切換；Barhorst 的厚重毛躁貝斯與縈繞的鍵盤線增添氣氛；後半偏向朦朧迷幻，人聲被埋進去、吉他糊住混音。",
+    "src": "https://www.punknews.org/review/9746",
+    "block": "sound"
+   },
+   {
+    "text": "Kerrang! 的評語是『towering, hazy, stoner metal』（高聳、朦朧的 stoner metal）。",
+    "src": "https://en.wikipedia.org/wiki/Spiral_Shadow",
+    "block": "sound"
+   },
+   {
+    "text": "Austin Chronicle 把它比成 Jane's Addiction 與 Kyuss 穿同一件皮衣；Treble 稱是樂團至今最好的一張，點名〈Drop Out〉與〈Cheating Synergy〉的氛圍段落。",
+    "src": "https://www.treblezine.com/kylesa-spiral-shadow/",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『2001 Savannah 成軍』『2006 加入 Carl McGinley 與 Jeff Porter』本次未驗。維基 personnel 列 Carl McGinley 與 Tyler Newberry 兩位鼓手，與舊簡介『雙鼓手』一致，但 Jeff Porter 不在此張，需小心。歐洲 25 日、美國 26 日發行日本次未驗。Treble 與 Austin Chronicle 兩條來自搜尋摘要（Treble 頁 403 未能開讀），寫作可用性較低。各源對標題曲長度說法不一（5:12 vs 約 10 分），勿寫。Pitchfork 被擋。"
+ },
+ {
+  "key": "kylie minogue|fever",
+  "artist": "Kylie Minogue",
+  "album": "Fever",
+  "facts": [
+   {
+    "text": "2001 年 10 月 1 日 Parlophone 發行的第八張錄音室專輯，錄於 2001 年 1 至 8 月，地點含都柏林 Windmill Lane、芝加哥 Hutch、倫敦 Olympic 與 Canterbury 的 Stella；製作／作曲群有 Cathy Dennis、Rob Davis、Richard Stannard、Julian Gallagher、TommyD、Pascal Gabriel、Mark Picchiotti 等。",
+    "src": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)",
+    "block": "what"
+   },
+   {
+    "text": "NME 的 Alex Needham 認為它是前作《Light Years》『frothy disco』的更新，並聽出『filter disco effect』（濾波迪斯可）；Wikipedia 另列這張沒有一首抒情慢歌。",
+    "src": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)",
+    "block": "sound"
+   },
+   {
+    "text": "視覺概念是造型師 William Baker 與設計師 Tony Hung 提出的『electro-minimalism』；封面由 Vincent Peters 拍攝，靈感來自 Grace Jones 的《Island Life》。",
+    "src": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)",
+    "block": "story"
+   },
+   {
+    "text": "開場〈More More More〉由 TommyD 製作，帶 funky 的低音線；Stereogum 的 Jaelani Turner-Williams 形容那是 deep house 式的低音。",
+    "src": "https://stereogum.com/2162104/kylie-minogue-fever-turns-20/reviews/the-anniversary/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Can't Get You Out of My Head〉由 Cathy Dennis 與 Rob Davis 製作，是機械感（robotic）的中速舞曲／迪斯可；〈Come into My World〉出自同一組人，感覺相近。",
+    "src": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)",
+    "block": "sound"
+   },
+   {
+    "text": "〈Love at First Sight〉以電鋼琴（Rhodes，Julian Gallagher 彈）前奏開場；〈Fever〉帶合成流行（synthpop）色彩，製作裡有『suggestive panting』（挑逗的喘息聲）。",
+    "src": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)",
+    "block": "sound"
+   },
+   {
+    "text": "〈Fragile〉由 Rob Davis 製作，帶氛圍感與些許 ambient；〈Dancefloor〉由 Steve Anderson 編曲與程式，加入長笛、小號與 Gavyn Wright 的弦樂；〈Burning Up〉收尾，是『slow burn』的迪斯可。",
+    "src": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)",
+    "block": "sound"
+   },
+   {
+    "text": "RTÉ 的 Cristín Leach（2001）：把 70、80 年代迪斯可透過 90 年代的鏡片重新處理，從輕甜的 funk 一路推成穩定累積的拍子，有尖銳的電子聲、輕盈的人聲，有些像 Madonna，結尾一首汗淋淋。",
+    "src": "https://www.rte.ie/entertainment/music-reviews/2001/1011/448574-minoguek",
+    "block": "sound"
+   },
+   {
+    "text": "Stereogum 的 Turner-Williams（20 週年）：以合成器驅動的 Europop 與 disco-pop 為底、帶 cyber-groove；〈Love Affair〉〈Your Love〉〈Burning Up〉等後段用了較多類比樂器；整張的人聲偏氣音，尤其〈In Your Eyes〉。",
+    "src": "https://stereogum.com/2162104/kylie-minogue-fever-turns-20/reviews/the-anniversary/",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 的 Chris True 給五星、稱沒有弱曲；Pitchfork 的 Dominique Leone 給 7.6；Slant 的 Sal Cinquemani 批評單調；Metacritic 68 分（15 篇）。",
+    "src": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『前 glam rock 吉他手 Rob Davis（Mud）』『六支英國冠軍』『美國 Hot 100 第 7』『Billboard 200 第 3』皆屬單曲榜位，依指示不用；Rob Davis 是 Mud 成員為已知事實但本次沒另查。Pitchfork／Guardian 原文被擋未開。維基其餘 120000 字元後未讀。"
+ },
+ {
+  "key": "l'acephale|l'acéphale",
+  "artist": "L'Acephale",
+  "album": "L'Acéphale",
+  "facts": [
+   {
+    "text": "L'Acéphale 是 Order of the Vulture 的 Set Sothis Nox La 起頭的奧勒岡波特蘭計畫；這是第三張全長，2019 年 4 月 19 日由德國 Eisenwald 發行，距 2009 年的《Stahlhartes Gehäuse》十年。",
+    "src": "https://decibelmagazine.com/2019/03/06/video-premiere-lacephales-sovereignty/",
+    "block": "what"
+   },
+   {
+    "text": "團名取自 Bataille 1930 年代的秘密團體 Acéphale，主腦形容那個團體親尼采、反法西斯；歌詞這次直接取自 Bataille 與團員 Laure，並與 Bataille 的社會學學院有關。",
+    "src": "https://decibelmagazine.com/2019/03/06/video-premiere-lacephales-sovereignty/",
+    "block": "story"
+   },
+   {
+    "text": "歌曲寫於 2005 至 2013 年，2013 年起錄音，歷經錄音室搬遷、成員時程與與工程師 Gabriel Espinoza 的長期混音而拖延；母帶為 Sky Onion 的 Gus Elg。",
+    "src": "https://decibelmagazine.com/2019/03/06/video-premiere-lacephales-sovereignty/",
+    "block": "story"
+   },
+   {
+    "text": "Decibel：聲音是黑金屬混 neofolk、post-industrial、dark ambient、前衛與 musique concrète；開場〈Sovereignty〉先從詭異的合成器霧中展開，再轉進快速黑金屬。",
+    "src": "https://decibelmagazine.com/2019/03/06/video-premiere-lacephales-sovereignty/",
+    "block": "sound"
+   },
+   {
+    "text": "編制：Markus Wolff（Waldteufel）人聲與 Moog／合成器及封面、Jared Huston 吉他、Danny 貝斯（含即興音景）、Carl Annala 對旋律、Charlie Mumma 早期鼓，〈Runenberg〉與〈Winternacht〉有 Liz 的貝斯與人聲，另有 Geneviève Beaulieu（Menace Ruine）以 Bataille 詩作做的合作曲。",
+    "src": "https://decibelmagazine.com/2019/03/06/video-premiere-lacephales-sovereignty/",
+    "block": "sound"
+   },
+   {
+    "text": "Metal Temple（Sean McGuirk，9/10）：失真吉他、原聲／民謠段落、滑音吉他、Moog 與 bones；人聲有法國民謠歌手、德語旁白與藏傳式的 drone 唱法；噪音、取樣與工業質地貫穿。",
+    "src": "https://metal-temple.com/?p=45201",
+    "block": "sound"
+   },
+   {
+    "text": "Metal Temple 逐曲：〈Runenberg〉是直線的軍鼓式黑金屬節奏、底下有電子風暴；〈In Gloria In Excelsis Mihi〉是法國民謠女聲配遠方的失真吉他；〈Hark The Battle-Cry Is Ringing〉像扭曲的二戰戰歌，滑音吉他與 drone 唱腔推向刺耳失真；〈Last Will〉是短暫的 death grind 爆發後化進環境霧；〈Sleep〉有滴答鐘聲與單一鋼琴音，從喪禮 doom 走進 crust punk；〈Winternacht〉以 19 分鐘的氛圍黑金屬收尾。",
+    "src": "https://metal-temple.com/?p=45201",
+    "block": "sound"
+   },
+   {
+    "text": "Metal Reviews 的 Ashley Jacob（2019/4/16）：混進進程、死亡與黑金屬及 dark folk，『precision-engineered kind of raw』；侵略的咆哮段落對照緩慢陰沉的鋪陳，也有清亮歌劇式唱法與民謠段，催眠式的原聲 drone 在部分段落是主角；需要耐心，氣氛先累積才進入重段。",
+    "src": "https://tollbit.metalreviews.com/reviews/album/10132",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "Bandcamp／Eternal Warfare／Cold Spring 頁未直接 WebFetch（沒做）；英文維基無此專輯／樂團頁（404）。Metal Reviews 實際評者為 Ashley Jacob（搜尋摘要誤標 Goat）。舊簡介『光混音花約六年』與 Decibel『長期混音、2013 起錄』相容但『六年』數字是搜尋摘要（'recorded over six years'），未在 Decibel 頁逐字確認。Invisible Oranges 訪談 403 未讀、Sputnik 403。“新民謠、後工業、旋律黑金屬”舊簡介標籤可由 Decibel 佐證。團員 Markus Wolff 與搜尋摘要的 Set Sothis Nox La 是否同一人未驗，勿混用。"
+ },
+ {
+  "key": "l7|bricks are heavy",
+  "artist": "L7",
+  "album": "Bricks Are Heavy",
+  "facts": [
+   {
+    "text": "1992 年 4 月 Slash Records 發行的第三張錄音室專輯，由樂團與 Butch Vig 共同製作；Vig 還負責錄音與混音。鼓在洛杉磯 Van Nuys 的 Sound City 錄，疊錄在威斯康辛 Madison 的 Smart Studios 完成。",
+    "src": "https://en.wikipedia.org/wiki/Bricks_Are_Heavy",
+    "block": "story"
+   },
+   {
+    "text": "L7 是在去 Sound City 拜訪錄《Nevermind》的 Nirvana 之後選了 Vig（搜尋摘要，來源為維基）。",
+    "src": "https://en.wikipedia.org/wiki/Bricks_Are_Heavy",
+    "block": "story"
+   },
+   {
+    "text": "維基載：Vig 對調音與疊層編排很龜毛，吉他有時透過不同音箱疊錄，使聲音比樂團早期更工整，但仍比前作更重更髒；Donita Sparks 在重發小冊中稱讚 Vig 對歌曲寫作的直覺（PopMatters 摘要）。",
+    "src": "https://en.wikipedia.org/wiki/Bricks_Are_Heavy",
+    "block": "sound"
+   },
+   {
+    "text": "Classic Rock（Album of the Week Club）：失真吉他主導，聽得到 Black Sabbath《Paranoid》式的 riff 與 Pixies 式的狂亂；節奏組扎實而推進，貝斯有力，快歌與較慢較泥濘的曲子並陳；全長約 37 分鐘。",
+    "src": "https://www.loudersound.com/music/albums/l7-bricks-are-heavy",
+    "block": "sound"
+   },
+   {
+    "text": "Louder 該頁讚〈Diet Pill〉有『grind-and-groove』的催眠吉他，〈Wargasm〉〈Everglade〉〈Shitlist〉被點名；批評則是歌曲彼此相似。",
+    "src": "https://www.loudersound.com/music/albums/l7-bricks-are-heavy",
+    "block": "sound"
+   },
+   {
+    "text": "Spectrum Culture 的 Will Pinfold（2022 重發評，70%）：比起狂亂的首作與《Smell the Magic》，這張相對工整甚至『polite』；Donita Sparks 常用低沉、平板、帶陰沉感的唱腔而非嘶吼；律動受控而殘暴，〈Wargasm〉開場帶金屬質感、人聲克制，〈Scrap〉〈Diet Pill〉很 groovy；他認為更大的改變是歌曲寫得更尖銳。",
+    "src": "https://spectrumculture.com/2022/10/11/l7-bricks-are-heavy-reissue-review/",
+    "block": "sound"
+   },
+   {
+    "text": "Robert Christgau（Playboy）稱它是『如何半途迎合市場又推進你的音樂』的示範；NME 的 Angela Lewis 讚『polished, virile white heat rock』；LA Times 的 Jonathan Gold 欣賞但嫌 Vig 太滑；Rolling Stone 的 Arion Berger 認為製作讓它只是吵鬧而非末日；Chicago Tribune 的 Greg Kot 嫌好歌不多、缺變化。",
+    "src": "https://en.wikipedia.org/wiki/Bricks_Are_Heavy",
+    "block": "what"
+   },
+   {
+    "text": "AllMusic 的 Eduardo Rivadavia 稱 Vig 幫樂團取得緊密、扎實的聲音（搜尋摘要，未開原文）。",
+    "src": "https://en.wikipedia.org/wiki/Bricks_Are_Heavy",
+    "block": "sound"
+   },
+   {
+    "text": "後來被視為 grunge 名盤：Treble 的 30 張 grunge 專輯第 15、Loudwire 第 16。",
+    "src": "https://en.wikipedia.org/wiki/Bricks_Are_Heavy",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『Vig 已以 Nirvana、Smashing Pumpkins 聞名』時序：Vig 製作《Nevermind》（1991）與 Pumpkins《Gish》（1991），成立。〈Pretend We're Dead〉Modern Rock 第 8、20 週為榜位，依規則不用；Spectrum Culture 稱該曲是大流行時刻（compared to R.E.M. 'Stand'），可只作評語。『Slash 4 月 14 日』未另驗。『硬核 punk 底子』說法與 Spectrum 的 'frazzled punk debut' 方向一致。Sound City 與『拜訪 Nirvana』細節為搜尋摘要，未逐字確認。"
+ },
+ {
+  "key": "la düsseldorf|viva",
+  "artist": "La Düsseldorf",
+  "album": "Viva",
+  "facts": [
+   {
+    "text": "1978 年的第二張專輯，Radar／Teldec 發行；1978 年 6 至 9 月錄於樂團自己的 La Düsseldorf Studio，由 Klaus Dinger 製作，全曲 Dinger 作曲。Klaus 唱歌、打擊、吉他，並以化名 Nikolas van Rhijn 彈鍵盤與合成器；Thomas Dinger 人聲與打擊；Hans Lampe 鼓與打擊；Andreas Schell 在〈Cha Cha 2000〉彈鋼琴；Harald Konietzko 彈兩首的貝斯。",
+    "src": "https://en.wikipedia.org/wiki/Viva_(La_D%C3%BCsseldorf_album)",
+    "block": "what"
+   },
+   {
+    "text": "Smash Hits（1979，7/10）形容它是『有大量合成器的現代德國搖滾』，明亮而旋律感足；AllMusic 給四星半。",
+    "src": "https://en.wikipedia.org/wiki/Viva_(La_D%C3%BCsseldorf_album)",
+    "block": "what"
+   },
+   {
+    "text": "KosmischeSynth（2010）：由推進的 motorik 脈衝驅動；合成器、吉他、風琴糊成難以分辨的一團，是帶歐陸味、有後龐克與新浪潮邊角的盤旋和聲。",
+    "src": "https://headheritage.co.uk/?p=7262",
+    "block": "sound"
+   },
+   {
+    "text": "同評：〈White Overalls〉是快而歡快的 motorik 曲；人聲 Klaus 唱和平、愛與美，弟弟 Thomas 的合唱模仿足球場觀眾；標題曲〈Viva〉以德國電台足球轉播開場，吉他隨後進場。",
+    "src": "https://headheritage.co.uk/?p=7262",
+    "block": "sound"
+   },
+   {
+    "text": "同評：〈Rheinita〉約七分鐘、無人聲，加入鋼琴，以鳥鳴漸弱收尾；〈Geld〉是最憤怒的抗議曲，中途崩解再重建；〈Cha Cha 2000〉占滿 B 面，攀升成暈眩的螺旋後，以鋼琴即興作結。",
+    "src": "https://headheritage.co.uk/?p=7262",
+    "block": "sound"
+   },
+   {
+    "text": "DeBaser 的 Neu!_Cannas（2008）：前幾首又快又衝、近乎即興，人聲唱喊如民俗節慶；〈Rheinita〉是較平靜的核心，用疏落鋼琴、合成器長音與效果織出『天堂般的旋律』；〈Cha Cha 2000〉節奏上癮、結構模糊；整體玩心重、鬆散，比多數 krautrock 更親近流行。",
+    "src": "https://en.debaser.it/la-duesseldorf/viva/review",
+    "block": "sound"
+   },
+   {
+    "text": "〈Vögel〉（約 1 分 27 秒）是純鳥鳴的短曲，位於第四軌。",
+    "src": "https://en.wikipedia.org/wiki/Viva_(La_D%C3%BCsseldorf_album)",
+    "block": "sound"
+   },
+   {
+    "text": "Monolith Cocktail：它把合成器鋪在帶政治意味的鼓點與人聲之上；Debaser 與其他評論都視之為 Dinger 在 Neu! 之後的延續（搜尋摘要）。",
+    "src": "https://monolithcocktail.com/a-z/archive-l-p/la-dusseldorf/",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "舊簡介『樂團累計銷量破百萬』『David Bowie 稱讚是八零年代的聲音』『〈Rheinita〉商業最成功單曲』本次未直接驗證（Rheinita 維基頁摘要稱 1979 單曲是最成功發行），Bowie 引言務必另證，否則刪。〈Vögel〉時長 90 秒與維基 1:27 相符。發行月份『10 月』未驗。Monolith Cocktail 頁未開讀。〈Cha Cha 2000〉時長各源不同（19:53／20:01），勿寫。story 薄：沒有訪談談 Dinger 為何做這張；『Vig／廠牌』無關。"
  }
 ]
