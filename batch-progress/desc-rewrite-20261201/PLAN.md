@@ -97,8 +97,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-050 | 經典度≥4（Michael Jackson … MISIA） | 30 | r25 | ✅ 上線 30（前台 30；無留置；主線補查 EndSerenading、Got to Be There；Got to Be There 聲音薄寫；CURATED 0） |
 | rw-051 | 經典度≥4（MISIA … Nick Cave and the Bad Seeds） | 30 | r26 | ✅ 上線 30（前台 30；無留置；主線補查 MISIA、Black Star；Moderndog 首張聲音薄寫，Signals、Perahia、Freire 故事薄寫；CURATED 0） |
 | rw-052 | 經典度≥4（Nick Drake … Oscar Peterson） | 30 | r26 | ✅ 上線 30（前台 30；無留置；主線補查 Contradiction、Skin Tight；Omega《10000 lépés》聲音薄寫；Nujabes 本名更正瀬葉淳；Harnoncourt「The Symphonies」實為第四、五號；CURATED 0） |
-| rw-053 | 經典度≥4（Otis Redding … Pet Shop Boys） | 30 | | |
-| rw-054 | 經典度≥4（Pharoahe Monch … Randy Newman） | 30 | | |
+| rw-053 | 經典度≥4（Otis Redding … Pet Shop Boys） | 30 | r27 | ✅ 上線 30（前台 30；無留置；主線補查 Pankrti、Pata Negra；Immortal、Klemperer Mahler 2／Brahms 1、Casals、Summer Babe、Pentagram 2 薄寫；**待店主處理：《Dictionary of Soul》重複卡兩張；Summer Babe seed 年份 1993 實為 1991 單曲**；CURATED 0） |
+| rw-054 | 經典度≥4（Pharoahe Monch … Randy Newman） | 30 | r27 | ✅ 上線 30（前台 30；無留置；主線補查 Longhair、Possessed、Webern；Webern 聲音薄寫、Fournier／Kempff、Little Criminals 薄寫；Webern seed 年 1970 疑為 1978 發行（未改）；CURATED 0） |
 | rw-055 | 經典度≥4（Randy Travis … Rush） | 30 | | |
 | rw-056 | 經典度≥4（Ryuichi Sakamoto, David Byrne and Cong Su … Selena） | 30 | | |
 | rw-057 | 經典度≥4（Selena … Sonny Clark） | 30 | | |
