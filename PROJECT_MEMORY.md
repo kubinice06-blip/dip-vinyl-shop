@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-065、rw-066 上線（60 張，r33）
+
+- **rw-065**（Various Artists：合輯 20——Éthiopiques 1／3、Hyperdub、柬埔寨 2、希臘 2、寮國 khène、Fahnestock、Music of Indonesia 2、Platinum Breakz、Saigon Rock & Soul、Sounds of the South、泰國 4、Iron Muse、印尼 70 年代搖滾、Tresor II、I Am the Center；電影原聲 10——Woodstock、Easy Rider、阿甘正傳、火爆浪子、星際異攻隊、午夜牛郎、霸道橫行、謀殺綠腳趾、駭客任務）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 22 處（12 張補《》盤名後精簡、Matrix 鉤子由收錄範圍改聲音、Tresor II 鉤子無出處改 AllMusic 原意）；Tresor II、Laos、Iron Muse、Matrix、Grease 聲音薄寫。**Discogs API `/masters` 現在要認證**，不再是免額度突破口。
+- **rw-066**（Horowitz 4、War 4、Wayne Shorter 3、Éthiopiques 10／13、Vasco Rossi 2、Violeta Parra 2、Vladislav Delay 2、Víctor Jara 2、Zevon 2、Waylon 2、Bunyan、Vital Signs、Sofronitsky、Voivod、Gieseking）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處（兩張鉤子點名 Rolling Stone 改事實敘述、War 年度銷量鉤子改聲音）；Vasco 2、Parra《Canciones reencontradas》、Horowitz 1965／柴可夫斯基、Honky Tonk Heroes 聲音薄寫。
+- 卡單年份疑誤（未改 seed，正文照實）：Éthiopiques 1 為 1998（卡 1997）、Éthiopiques 10 為 2002（卡 2001）。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-06{5,6}.json,kv-before-rw-06{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-06{5,6}*`、onboarding manifest 同步 40 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-065 剩 2 筆誤判：「暫用音軌」「版本」）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 72 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-055、rw-056 上線（60 張，r28）
 
 - **rw-055**（Roxy Music 5、Robert Wyatt 3、Roy Ayers Ubiquity 3、Randy Travis 2、Red House Painters 2、Rick James 2、Rihanna 2、Rodgers & Hammerstein 2、Republika、Villalobos、Richard & Linda Thompson、《真善美》、Kajanus、Roberta Flack、Robyn、Rod Stewart、Rush）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 11 處；Always & Forever、真善美 聲音薄寫，Vibrations 故事薄寫。

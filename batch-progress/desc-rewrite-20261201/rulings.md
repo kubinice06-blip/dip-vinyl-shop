@@ -1356,3 +1356,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-065.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 30 秒後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 30 處。
+
+## rw-066（30 張，經典度≥4：Éthiopiques 10／13、Vasco Rossi 2、Vashti Bunyan、Violeta Parra 2、Vital Signs、Horowitz 4、Sofronitsky、Vladislav Delay 2、Voivod、Víctor Jara 2、Gieseking、War 4、Warren Zevon 2、Waylon Jennings 2、Wayne Shorter 3）— r33
+
+- 研究：3 支 Sonnet，WebSearch 10＋15＋12＝37 次；none 只有 Parra《Canciones reencontradas》sound。AllMusic、Sputnik、Gramophone、NPR、Jazzwise 403／503。
+- **主線補查**（WebSearch 2 次，facts 標【主線補查】）：Parra《Canciones reencontradas》（西文維基：1961–63 錄音、幾乎只有自己的原聲吉他、Isabel 與 Ángel 二重唱；Discoteca Nacional Chile：1963 年 8 月為 Arion 錄、原版八首）→ sound thin；Vasco《Bollicine》義大利文搜尋只有週年報導與網友評論，無新增。**Vasco 2 張、Parra《Canciones reencontradas》、Horowitz 1965／柴可夫斯基、Honky Tonk Heroes 聲音薄寫上線**。
+- 事實裁定：Éthiopiques 10 寫 2002（卡單 2001，未改 seed）；Éthiopiques 13 不寫「1994 年先以 Ethiopian Groove 發行」；Vital Signs 不寫「白沙瓦大學兩位同學」「第一支流行搖滾樂團」；Bunyan 不寫 1968 出發與外赫布里底；Parra《Canciones reencontradas》不寫 1974／1978 曲目相同、《Últimas》不寫 Sosa／Baez 翻唱年份與名人堂、原版無弦樂；Horowitz 1965 不寫廠牌（派工特注誤把研究稿第 11 張 RCA 的更正套到 1965 卡，寫作層兩邊對不上就不寫，審稿確認 At the Met 寫 RCA Red Seal 有出處）、開場失誤用排練錄音接補照研究稿；葛萊美類別只寫有出處的；《皇帝》1952 Reiner 只一句帶過；Sofronitsky 不寫姻親與出國次數、套裝片數；Entain 寫成部分改編《Ele》加新曲；Pongo 不寫 Puerto Montt 學生圍毆；Canto libre 合作樂團只寫 Inti-Illimani；Gieseking 不寫背譜軼事；All Day Music 不寫榜位與白金；Honky Tonk Heroes 不寫「outlaw 一詞由此而來」、改「常被視為第一張真正的 outlaw country 專輯」；Dreaming My Dreams 不寫 Hillbilly Central 與製作權沿革；Juju 不寫「調式探索濃烈滾燙」；Native Dancer 不寫 Ana Maria 鼓勵合作。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 處，改動檔 `review-rw-066.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Vasco Rossi《Bollicine》 | 鉤子「義大利 Rolling Stone 2012 年的義大利百大專輯，第一名是《Bollicine》。」→「義大利史上百大專輯的榜單上，排第一的是《Bollicine》。」 | 簡介不寫出處（apex-desc-base 第三節）；研究稿 Rolling Stone Italia 2012 |
+| Violeta Parra《Las Últimas Composiciones》 | 鉤子「智利版 Rolling Stone 選出的智利史上最佳專輯，…」→「常被選為智利史上最佳專輯的，…」 | 同上；研究稿 2008 RS 智利第 1、2024《Los 600》第 2 |
+| War《The World Is a Ghetto》 | 鉤子「《Billboard》1973 年的年度最暢銷專輯」刪，改以「放克節奏組上疊著口琴、薩克斯風、豎笛與長笛，打擊樂從頭到尾沒停。」開頭；第二句併入樂團名 | 榜位銷量不當鉤子（舊稿被判 rewrite 的正是榜位） |
+
+其餘逐張四問無改，研究稿逐條對過：Tezeta 是記憶與鄉愁、軍政府之前的最後十年、反諷記者帶上 Sanremo、馬車近兩年、子女整理巴黎遺稿、〈Dil Dil Pakistan〉先紅、離開六十年回莫斯科、十二年沒公開演出、78 歲大都會歌劇院、戰爭公債 1100 萬美元、Richter 與 Gilels 的老師、推進長曲周圍無拍 dub、沒有旋律的長曲、收起 thrash 速度、英國回來後點名道姓、拉丁美洲節奏實驗、沒有琴槌的鋼琴、離開 Eric Burdon、鳥鳴般的口琴、與唱片公司糾纏兩年、巴塞隆納酒吧駐唱、〈Werewolves〉59 次、Shaver 堵人、同一房間錄、Coltrane 節奏組、巡演巴西聽見 Nascimento、Motown 式貝斯線。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-066.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 60 秒後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+- 本工作階段（r33）WebSearch 合計 72 次（研究層 rw-065 26、rw-066 37，主線 9）。
