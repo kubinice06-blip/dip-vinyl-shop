@@ -3041,6 +3041,52 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-132.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）；onboarding manifest 同步 22 處。
 
+## rw-133（30 張，經典度≥4：Marc Houle、Marc Moulin、Wasilewski 2、Belgrave、Marden Hill、Bliziński、Margo Price、Bethânia、Schneider 2、Yudina、Mariah Carey 5、Marian Anderson、Horne《Semiramide》、Manson 2、Alsop《Mass》、del Monaco《Otello》、Marion Brown 2、Sumner、Marisa Monte 2、Marius Popp、Marj Snyder）— r67（claude/desc-rewrite-r67）
+
+- 研究：3 支 Sonnet，WebSearch 11＋5＋9＝25 次；none 0。AllMusic、Discogs、Juno、ECM、Gramophone、Qobuz 401／403；Discogs API 需 token。派工特注 a／b 分組邊界寫錯一張（Schneider《Evanescence》在 b），b 組照做無影響。
+- **主線補查**（extended WebSearch 3 次＋curl，facts 標【主線補查】）：Bliziński《The Wave》（JazzPRESS 波蘭爵士正典、Muzeum Jazzu：唯一個人專輯、選 Hall／Montgomery／Pass 常彈的標準曲、兩組節奏組、不滿錄音而自建錄音室）→ story、sound ok；Marden Hill《Cadaquez》（The Sho Fidelity él Records 指南：盤名取自達利隱居地、原名 Sixty Minute Man、lounge／配樂／巴洛克流行／cool jazz／衝浪拼貼、日本 cult）→ story、sound ok；Marius Popp（Soft Records 2013 再版頁含 1977 原版封底文：1976 錄、五重奏陣容、Enescu 編寫近 Gil Evans、〈Trifoiul cu cinci foi〉巴西風）→ story、sound ok。**薄寫上線**：Yudina（199，版本釘不到以她的 Mozart 整體寫）、Houle／Belgrave／Schneider《Coming About》故事、Moulin／Bethânia／del Monaco／Sumner 聲音、Anderson／Horne 故事與聲音、Snyder 身分與故事。
+- 事實裁定：Bethânia 不寫「第一位破百萬」（Clara Nunes 在前）；Wasilewski《Faithful》錄於盧加諾（舊稿琉森錯）；《Coming About》五首原創（舊稿七首錯）、Scott Robinson 吹低音薩克斯風另加特雷門琴；Moulin、Marden Hill、Snyder 舊稿 credit 全無出處不用；Bliziński 錄音年 1979／卡年 1980 不一，正文不寫年份；Houle 發行日兩說不寫；Yudina 不寫廠牌年份、不寫 Stalin 傳說；Anderson 不寫確切錄音年；Horne 不寫「第一份商業錄音」；Manson 不寫 Reznor 砸吉他與《滾石》引語；Mimi 不寫 Virgin 解約金；Monte《Mais》非全原創、《Verde…》不寫 Philip Glass；Popp 不寫三吉他三鼓手、女聲、曲長；Afternoon of a Georgia Faun 年份 1970／1971 兩說，寫「1970 年錄成」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張，改動檔 `review-rw-133.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Marc Houle《Restore》 | 鉤子「化名取自 Commodore 64…極簡 techno 也帶著電玩味」→「Magda 巡演時播了他在家做的曲子，Richie Hawtin 因此邀 Marc Houle 加入 Minus」；化名降為正文一句 | 「電玩味」無出處；鉤子改取故事 |
+| Marden Hill《Cadaquéz》 | 「把一大堆六〇年代配樂燉成一鍋，再用較新的設備重播」→「取材大量六〇年代電影配樂，再用較新的設備重新做出來」 | 比喻 |
+| Yudina《Mozart》 | 鉤子改以「彈 Mozart 時，」開頭 | 前四字與 Monte《Mais》相撞 |
+| Marj Snyder《Let the Son Shine》 | 鉤子「生平幾乎沒有記載」→「1971 年私壓的基督教民謠，三十多年後才被選輯重新翻出」；第二句寫明 Numero 2006 選輯；刪「〈Tick Tock〉的打擊像時鐘滴答」壓回 240 | 研究限制不進正文；比喻性描述 |
+
+其餘逐張四問無改，研究稿逐條對過：RA「教科書範例」、Moulin「不是爵士專輯」與調式 house、Eisler／Coleman／Pascoal 與 6/8–11/8、Stańko 節奏組與 Prince 下行音型、Belgrave Ray Charles／Motown 與 Rhodes→Moog→銅管、Bliziński Charlie Christian 系譜與 Czyż「不炫技」、Sun Studio 夜錄三天與賣車典當婚戒、Bethânia 浪漫轉身與 Rosinha de Valença、Gil Evans 助理三年與 Grammy 提名、Evanescence 盤名源自 Evans、Yudina「讓自己在 Mozart 與聽眾之間降到最少」與 Woolf 偏硬偏脆、Carey 五張（哨音 melisma 與 Idol、Music Box 低音區、Daydream 高音當質地、Butterfly 氣音與嘻哈製作、Mimi 卸下防備與樂團現場）、Boghetti 落淚、Arsace 女聲與〈Serbami ognor〉、尼采超人與紐奧良八個月、Omēga／Alpha 與華麗搖滾、FBI 警告白宮與 Alsop 速度、Karajan 先錄沒有他的段落與 Blyth 比較、zomari 與木笛鳥鳴、Geechee 後裔與 Adzenyah、Fiddle King 與 Atkins、Mais 加法與總和、五種顏色與 Pale Blue Eyes、Enescu 近 Gil Evans、Snyder 唱腔明朗篤定。QA 殘留：Yudina 盤名是曲目名，照前例不加《》。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-133.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote`，首送回讀 0/30，照前例**重送同一檔**（Success）後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+
+## rw-134（30 張，經典度≥4：Mark Dresser、Mark Murphy 2、Marlena Shaw、Dietrich、Marlene Kuntz、Maroon 5、Marsha Ambrosius、Martha & the Vandellas、Solal、Carthy、Martin Simpson、Topley-Bird、Martinho da Vila、Brabbins《Gothic》、Gaye & Terrell、Halvorson 3、Mary Lou Williams 2、Mary Mary、Masta Ace、Master P、Shipp 2、Gendron、Ravel《Daphnis》、Pollini & Quartetto Italiano、Mavis Staples）— r67
+
+- 研究：3 支 Sonnet，WebSearch 9＋14＋10＝33 次；none 0。AllMusic、jazzmusicarchives、Nova Brasil 403，Hyperion 頁只抓到導覽列，NPR 503。
+- **主線補查**（extended WebSearch 4 次＋curl，facts 標【主線補查】）：Pollini／Quartetto Italiano（Le Deblocnot'：DG 向 Philips 借來四重奏、1979 年 1 月、行板浪漫而嚴謹、諧謔曲鋼琴斷奏與犀利弦樂、錄音極佳）→ story、sound ok；Shipp《Expansion, Power, Release》（Free Jazz Collective：相較 2019 新作明顯近歌曲形式）。Dresser（找到的是 2014 現場評論，不屬本盤，不採）、Marlena Shaw（只有 Yanow 與 liner notes）補查無新料。**薄寫上線**：Dresser 聲音（以整體獨奏手法寫，不寫拾音器）、Marlena Shaw、Dietrich、Maroon 5、Martinho、Gaye & Terrell 聲音，Shipp《EPR》聲音（三人一貫聲音），Mary Lou Williams 2 張聲音。
+- 事實裁定：Ravel 卡池未釘錄音，只寫作品；Gendron 不寫 Prades、1945；Maneri 寫小提琴（維基兩張皆 violin）；Mavis 不寫 Nels Cline；Masta Ace 不寫廠牌倒閉原因；Master P 聲音用 PopMatters 808／Casio，不用舊稿「陽光放克」；Stolen Moments 不寫〈Birdland〉開錄前兩天抽掉；Kuntz 不寫「出院後親自指點」；Dietrich 不寫「最後一場」；Topley-Bird Mercury 為入圍；Martinho 不寫五百大名次；Gaye & Terrell 錄音橫跨 1966–67、含 Terrell 早先獨唱母帶；Dragon's Head 舊稿曲序錯；Solal 不寫九一一。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張，改動檔 `review-rw-134.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Mark Murphy《Stolen Moments》 | 「這張同名專輯」→「同名專輯《Stolen Moments》」；刪〈Birdland〉未獲授權一句 | 補《》；授權雜項 |
+| Dietrich《in London》 | 「它 1965 年發行」→「《Marlene Dietrich in London》1965 年發行」；刪雜耍開場與舞群換裝、男歌手的歌；「合作的最後一個演出季」→「最後一季」 | 補《》，壓回 240 |
+| Solal《NY-1》 | 補《》盤名；刪「克服航班受阻」「2003 年由 Blue Note 發行」；首夜一句與節奏一句精簡 | 補《》，發行雜項，壓回 240 |
+| Martin Carthy 同名 | 「這張 1965 年的同名首作由他」→「《Martin Carthy》是他 1965 年的同名首作，自彈」；刪 Paul Simon 嫌隙 2000 年化解 | 補《》；人際軼事與專輯無關 |
+| Mavis Staples | 「悶燒般的嗓音」→「嗓音」 | 比喻 |
+| Master P《Ghetto D》 | 「第二週衝上」→「登上」 | 榜位細節 |
+
+其餘逐張四問無改，研究稿逐條對過：Dresser 按點上下兩音與悼 Mingus、Clarke–Boland 八人與科隆第四天、Nelson 填詞擱近十年與 12/8、Blue Note 首位女歌手與蒙特勒首秀、Yanow「幾乎每個音都彎」、Bacharach 遮住音域與 Seeger／Dylan、〈Sonica〉宣言與鼓棒學自 Sonic Youth、Jane 命名與 The Police、Floetry 後自寫自製與〈Sour Times〉、〈Jimmy Mack〉擱兩年與 merengue 節拍、Stewart shuffle、Carthy 只唱英格蘭老歌與 Swarbrick、BBC Radio 2 最佳專輯與 lap steel、Tricky〈Ragga〉與 Homme、軍政府否決森巴與 cuíca／法國號、54 行譜表與台外銅管、Funk Brothers、Halvorson 三張（疫情鉛筆譜紙與 Mivos、加密歌詞與 Kidambi 卡納提克、吉他貝斯鼓與 Sharrock 刮奏）、Williams 掌控與 Coltrane 浪潮、無調落到放克與 McCoy Tyner、讚美詩配世俗節拍與 Mayfield 取樣、出獄青年進嘻哈學校與 jeep beat、PopMatters「又響又快又失控」、無鼓近歌曲形式、十二段組曲補〈Solitude〉、Edison Award 與 spiccato、〈日出〉山洞露水與無詞合唱、五位義大利人與 1980 解散、A.V. Club「歷久而非復古」。QA 殘留：Gendron、Pollini 盤名是曲目名，照前例不加《》。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-134.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，兩次回讀 0/30，照前例**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 21 處。
+- 本工作階段（r67）WebSearch 合計 65 次（研究層 rw-133 25、rw-134 33，主線 7）。
 ## rw-141（30 張，經典度≥4：Natacha Atlas、Lafourcade、Natalie Cole、Natalie Prass、Nate Morgan、Nate Smith、Milstein、Natural Snow Buildings、Naughty by Nature 2、Nazareth、Makhathini 3、Ne-Yo 2、Ned Doheny、Järvi《Stenhammar 2》、Neil Diamond、NELL、Melba、Nelly 2、Nena、Marriner《布蘭登堡》、New Found Glory、New Risen Throne、NewJeans、Neşet Ertaş、Ngũ Cung）— r71（claude/desc-rewrite-r71）
 
 - 研究：3 支 Sonnet，WebSearch 14＋9＋12＝35 次；none 0。AllMusic、Gramophone、Presto、Qobuz、NME、Discogs、Metal Archives、namu、AOTY 個人評論頁 403。
