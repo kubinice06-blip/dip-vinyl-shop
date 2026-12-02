@@ -935,3 +935,9 @@
 | Kathleen Ferrier《Bach & Handel Arias》 | 「Boult 不加樂器」→「Boult 不另加樂器」 | 研究稿：不加額外樂器、伴奏仍是交響式 |
 
 其餘逐張四問無改，研究稿逐條對過：兩音節奏細胞與雪橇鈴、樂手沒到只好四人錄、三位主角同在紐約與 Beecham 慢速、連奏與貼近麥克風、行吟詩人與中東調式、冷霧 drone 與卡式機、拉普蘭的山與低頻、Weill 的柏林與 Lenya、民謠歌手鍵盤手與詩人、加速靈魂樂取樣、U2 體育場與 Daft Punk、入侵之夜與電台錄音室、戲仿諷刺的流亡盤、偽裝成古典唱片、補回宣敘調、四年後更快的崔斯坦、Berg 配器討論與清晰抒情、不以 Haydn 聞名的經典《四季》、紀念碑式慢速《安魂曲》、della Casa 明亮不沉醉、Walter 聽試唱、最後錄音室錄音之一、還沒唱熟的奧菲歐、Blue Note 三晚全錄、完全即興首發、合約不准掛名、獨奏念頭始於《Facing You》、火焰的語言、回頭彈標準曲、Miles 逝後 13 天。30 張前四字互異。QA 殘留：Starker、Kantata Takwa、Blue Note、Bremen/Lausanne 四張全文無《》（盤名為作品或同名，照實不硬加）。
+
+### 上線（rw-044）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-044.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀前幾分鐘 0/30（傳播延遲，期間重送一次同檔），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
+- 本工作階段（r22）WebSearch 合計 70 次（研究層 rw-043 27、rw-044 29，主線 14）。

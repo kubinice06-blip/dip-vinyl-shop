@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-043、rw-044 上線（60 張，r22）
+
+- **rw-043**（Joni Mitchell 4、Coltrane 3、Johnny Cash 3、Judas Priest 3、Lennon 2、Jorge Ben 2、José Afonso 2、JPEGMAFIA 2、Juan Gabriel 2、Jule Styne 2、Hartman、Prine、Rent、Himig Natin、Judy Garland）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；主線補查 Judas Priest 2、Tábua de Esmeralda、San Quentin；Bitter Tears、Juan Gabriel 2、Himig Natin、Venham mais cinco 聲音薄寫。
+- **rw-044**（Böhm 6、Keith Jarrett 5＋三重奏 2、Ferrier 3、Kryl 3、Kammarheit 2、Kanye 2、Eastman、Hemphill、Björling、Starker、Saariaho、Cabaret、Kantata Takwa）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；主線補查 Standards Vol. 1、Kantata Takwa、Cabaret。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{3,4}.json,kv-before-rw-04{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 只剩同名／作品名盤無《》；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀逐字一致、前台 60/60。WebSearch 70 次（研究 56、主線 14）。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。
