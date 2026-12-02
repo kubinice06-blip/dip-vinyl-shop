@@ -2992,3 +2992,29 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+
+## rw-137（30 張，經典度≥4：Weinberg《The Passenger》、Mighty Baby、Mighty Ryeders、Miguel 2、Atwood-Ferguson、Bosé、Dresch、MIKE、Oldfield《Ommadawn》、Mikey Dread 2、Miki Howard 3、Amnesia 原聲、Mild High Club、Millie Jackson、milo、Milt Jackson、Mina、MindSpring Memories、Riperton、Lambert 2、Freni《Don Carlo》、Vitous、Maisky、Mengelberg、Mississippi John Hurt）— r69（claude/desc-rewrite-r69）
+
+- 研究：3 支 Sonnet，WebSearch 12＋11＋12＝35 次；none 只有 MindSpring Memories story（私人 Bandcamp 上傳，無介紹文）。Discogs API 401、AllMusic／WhoSampled／Gramophone 403、Pitchfork 封鎖、Fonó 連不上。
+- **主線補查**（extended WebSearch 4 次＋curl，facts 標【主線補查】）：Milt Jackson《Bags' Opus》（AllMusic Yanow：Jazztet 前夕、Golson 兩曲早期版本；Dusty Groove 編曲稜角）→ sound ok；Mengelberg《Impromptus》（FMP 官方 Bandcamp：1988/6/4 柏林錄、1990/7 發行；Giddins 撥琴腔、唱成 bebop 雞、吹口哨；The Wire 對歌曲形式的眷戀）→ what、sound ok；Maisky（Discogs：1984/1 La Chaux-de-Fonds；豆瓣：速度偏快）；Freni（Classics Today 四幕版首選、論壇共識樂團出色但平衡過前）→ story、sound ok。
+- 事實裁定：Weinberg 卡片錄音版本釘不到，以作品寫、不斷言指揮；舊稿「父母與妹妹在 Trawniki 遇害」查無出處不寫；Mighty Baby 不寫團名由 John Curd 建議與錄音日數；Mighty Ryeders 不寫 Sun Glo、Criteria、1994 復刻；Miguel《Kaleidoscope Dream》是 2012/9（舊稿 10 月錯），《Wildheart》R&B／嘻哈榜第 2（舊稿冠軍錯）；Bags' Opus〈I Remember Clifford〉〈Whisper Not〉都是 Golson 作品（舊稿錯）；Mengelberg 卡單年 1989 正文不寫（1988 錄、1990 發行）；Miki Howard 同名不寫爵士；Hurt 不寫「三指法」與曲數；Lambert 不寫首週銷量與白金週數。
+- 薄寫：MindSpring Memories（無故事段）、Mighty Ryeders 故事、Bosé／Dresch／Wildheart 聲音、Maisky 聲音、Mina 聲音。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 張，改動檔 `review-rw-137.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Mighty Baby 同名 | 補《Mighty Baby》；刪「也有轉向鄉村搖滾的原音曲」壓字數 | QA 無《》 |
+| Atwood-Ferguson《Les Jardins Mystiques Vol.1》 | 補《》；刪片名直譯與「自己拉小提琴、中提琴與大提琴」 | QA 無《》、壓回 240 |
+| milo | 補《》；刪標題改自 The Roots、「幾段近乎口語詩」 | QA 無《》、壓回 240 |
+| Dresch《Mozdulatlan Utazás》 | 「2000 年先在英國以《Riding the Wind》發行」→「2000 年發行」 | 版本雜項（重判理由即「講英國版」） |
+| Vitous《Infinite Search》 | 鉤子原是陣容介紹、與第二句重複 → 改以〈Freedom Jazz Dance〉重做成狂奔為鉤子；Vitouš 拼法統一為卡上 Vitous；刪無出處的「電鋼琴」與製作人 | 研究稿 sound 事實 |
+| Maisky《Arpeggione》 | 「揉弦濃、演奏偏響，與 Argerich 搭檔節拍更靈活」→「一向以濃重的揉弦與飽滿的音量著稱，這張的速度也偏快、樂句推得較急」；刪 attacca | 「節拍更靈活」無出處；揉弦音量是他整體風格評價 |
+| Mengelberg《Impromptus》 | 鉤子「他從不把鋼琴當神殿」→「撥琴腔、吹口哨，還在琴邊唱得像一隻 bebop 雞」 | 原句是無出處的修辭；改用 Giddins 描述 |
+
+其餘逐張四問無改，研究稿逐條對過：郵輪上認出女囚與 Bach 夏康對抗圓舞曲、Head 倒閉與 IT 好評、avant soul 與 shoegaze 吉他、聖費爾南多谷、十四年約六十位樂手、壓低嗓音甩掉少女標籤、Griffin 與 Grappelli 傳統、dj blackpower 與 Elza Soares 取樣、母帶掉氧化層與愛爾蘭語詞句、工程師不能開口與 jingle、King Tubby 勸擴寫成歌、《Malcolm X》飾演 Holiday、新 Whitney Houston 定位、Levert 戀人製作、只用真實樂器採樣、三地住處三年、情婦與元配兩面、Baldwin 演講、Morricone 馬賽警笛、Stevie Wonder 忙《Songs in the Key of Life》、私家偵探父母、離婚雙碟、Karajan 交響曲式處理、1928 淡出與 Avalon 重新發現。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-137.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（未同步），稍後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
