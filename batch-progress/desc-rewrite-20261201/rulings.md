@@ -941,3 +941,95 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-052.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 6 處。
 - 本工作階段（r26）WebSearch 合計 58 次（研究層 rw-051 21、rw-052 31，主線 6）。
+
+## rw-047（30 張，經典度≥4：貝多芬作品卡 5、Spinetta《Artaud》、Paêbirú、Lunatic、Lustmord、Lynyrd Skynyrd 3、Maanam 2、Machito 2、Madonna 5、Magazine 2、Mahavishnu、Mahmoud Ahmed 2、Makaveli、Mankunku、Maná 2）— r24（claude/desc-rewrite-r24）
+
+- 研究：3 支 Sonnet，WebSearch 3＋6＋10＝19 次；none：無。thin：Fidelio sound、貝三協 story／sound、Paêbirú sound、Lunatic story、Second Helping story、Street Survivors sound、Maanam story、Nocny patrol sound、Kenya story、O'Farrill what、Like a Virgin story、Ere Mela Mela／Alèmyé sound、Birds of Fire story、Maná 2。AllMusic 403、Discogs API 401、Buda 官網 500、Slate／booska-p 403。
+- **主線補查**（extended 1 次）：Paêbirú 聲音補 PopMatters（freakout 與田園段落擺盪）、AllMusic（後 Tropicália、流行民謠、迷幻、東北部音樂）→ sound ok。其餘 thin 塊照研究稿薄寫：Fidelio、貝三協只寫段落與調性；Nocny patrol 聲音只寫編制；Street Survivors 只寫 Gaines 分工；Mahmoud Ahmed 兩張與《Sueños Líquidos》聲音薄寫。
+- 事實裁定：貝多芬 5 張是作品卡，只寫作品，不掛任何錄音；貝三協不寫「草稿擱七年」「手稿末位數字」（無出處）。Skynyrd 團名舊稿 1970 實為 1968，本稿不寫團名由來。Lunatic 不寫「製作人六組」（維基三組）。Paêbirú 重發廠牌英葡維基衝突（Shadoks／Mr Bongo），不寫。Maanam 首張不寫月份與製作人掛名（來源互斥）。Machito《Afro-Cuban Jazz》身分寫到「1956 年出版、核心是 1950 年 Machito 樂團與 Parker 的組曲」，名單以 1950 年錄音為界；《Kenya》不寫 A.K. Salim／René Hernández 編曲與七人打擊組（無出處）。Madonna 不寫 27 國冠軍、2500 萬張、單曲榜位、Pepsi 風波。Magazine 鍵盤手是 Dave Formula（派工單誤寫 Formby）。Mahavishnu 不寫雙頸吉他與奇數拍（無出處）。Mahmoud Ahmed 不寫 Walias、qenet、風琴；《Ere Mela Mela》寫 1975 Kaifa 原版，1986 Crammed 是兩張 Kaifa LP 選編；《Alèmyé》不寫 Amha 十月、45 轉、雅典壓片。Mankunku 重發是 Jazzman 2017／Mr Bongo 2021（Matsuli 重發的是另一張）。Maná 不寫舊稿團史與歌詞；《Sueños Líquidos》百萬張是西美合計，不寫。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 處，改動檔 `review-rw-047.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Madonna《Like a Prayer》 | 鉤子「第一次不靠層層疊錄」→「這回不再層層疊錄」 | 研究稿只說不同於早期疊錄，「第一次」無出處 |
+| Lynyrd Skynyrd 首張 | 補《(Pronounced 'Lĕh-'nérd 'Skin-'nérd)》盤名；刪「簽下」「讓樂團在南方搖滾站穩」；〈Simple Man〉句縮成「樂團仍自己錄完」；三吉他句改「三把吉他並列」；〈Free Bird〉後半句縮短 | QA 無《》與字數（中途 259→237） |
+| 貝多芬 7 號／大提琴奏鳴曲／貝三協 | 補《》：《A 大調第七號交響曲》《大提琴奏鳴曲》《C 小調第三號鋼琴協奏曲》 | QA 無《》 |
+| Fidelio | 鉤子「改了三個版本」→「改寫了三次」 | 避「版本」雜項字樣；三次改寫本身是故事核心 |
+| Immaculate Collection | 鉤子「全都不是原來的版本」→「全都重新混過」 | 同上；QSound 重混是本作概念 |
+| Mahmoud Ahmed《Ere Mela Mela》 | 鉤子「一張比利時重發」→「比利時 Crammed Discs 推出這批錄音」；正文去重改「1986 年那張是從兩張 Kaifa LP 選曲」；「錄下、由 Kaifa Records 發行的 LP」→「錄下的 Kaifa LP」 | 避「重發」字樣；研究稿 Crammed 版取自兩張 Kaifa LP；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：唯一歌劇改寫三次與救援歌劇、Kreutzer 沒演過且稱荒誕難解與托爾斯泰、舞蹈的神化（華格納）、大提琴重複鋼琴左手、翻譜空白頁、掛 Pescado Rabioso 之名與 Artaud 解藥、Recife 洪水毀約 1000 張、法國首張獨立廠牌金唱片與 Mobb Deep、地下空間錄音與 Atari 一秒取樣與《失樂園》朗誦、回應 Neil Young 與 The Who 暖場、Gaines 與空難、Kora 歌詞進日常用語、戒嚴與 Neil Black 英語版、Kenya 七小號五長號、Parker 與五樂章、同室現場演奏、Rodgers 少用合成器與 Chic 節奏組、Orbit 粗糙與梵文、QSound、Leonard 鋼琴先行、Devoto 與 Formula、杜斯妥也夫斯基與 Hannett、無歌詞高速齊奏、Christgau 雙薩克斯風、Makaveli 身後發行、哞叫的公牛與 Pillay 獨奏落淚、Maná 四種歌、Puerto Vallarta 與水。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-047.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（快取延遲），約三分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-048（30 張，經典度≥4：Hamelin《Medtner》、Maria Callas 5、Marta Kubišová、Martha Argerich 7、Marty Robbins、Marvin Gaye 4、Mary J. Blige 6、Massive Attack 2、Maurizio Pollini 3）— r24（claude/desc-rewrite-r24）
+
+- 研究：3 支 Sonnet，WebSearch 12＋7＋9＝28 次；none：無。thin：Hamelin、Norma、Sonnambula、Ballo、Préludes、Debut、Liszt 奏鳴曲 story；Lisbon Traviata、Ballo、Kubišová、Schoenberg sound；Prokofiev 3、Rachmaninoff 3、Chopin／Liszt、I Want You、Blige 5 張、Protection、Pollini 3 張 story。Gramophone、Guardian、Presto、AllMusic 403。
+- **主線補查**（extended 1 次）：Kubišová 補捷文維基 Matzner 評論（嗓音、分句、音準、表情幅度）與 1968/11–1969/1 Dejvice 錄音。其餘 thin 塊薄寫：古典錄音卡故事塊多只寫錄音身分，篇幅放在演奏特點。
+- 身分裁定：1954 Norma＝Serafin／Scala EMI 錄音室單聲道；Lisbon Traviata＝1958/3/27 Ghione 指揮 São Carlos 現場、Emissora Nacional 轉播（舊稿 Rádio Difusão Portuguesa 錯）；1957 Sonnambula＝Votto 的 EMI 錄音室版（不是現場、不寫「重演期間錄音」）；1964 Carmen＝Prêtre 巴黎錄音室版；1956 Ballo＝Votto 錄音室版。Argerich《Rachmaninoff 3》卡單 year 1995 是 DG 發行年，演奏是 1982/12 柏林現場（Chailly、柏林廣播交響），不寫 Philips LP 與 Freire；Prokofiev 3 只寫 1967 年；《Debut Recital》時序是 1957 大賽後停琴、1960 錄音，不寫「首位西方冠軍」「比 Horowitz」；Liszt 不寫「八度像單音」。
+- 事實裁定：Hamelin 不寫 Diapason d'Or，Distler 評論（2006 單碟）只當手法描述，Rachmaninoff／Maharajah 軼事刪。Kubišová 發行年寫 1969（捷文維基 1969/7），〈Modlitba pro Martu〉不寫「第三次錄音」。Robbins 寫西班牙式吉他（尼龍弦無出處）。Gaye《I Want You》不寫 Gordy 轉手、仰躺錄音、Janis Hunter、封面；《United》疊錄只兩首；《Midnight Love》不寫「一人演奏」。Blige 不寫 2025 國會圖書館、8 週、Harrell 離職、「原本只打算出精選」。Pollini 不寫踏板、目錄號；貝多芬晚期是 1975–77 慕尼黑與維也納（舊稿只寫維也納）。
+- **待店主處理**：Marta Kubišová《Songy a balady》seed 年份 1970 疑為 1969（捷文維基：1969 年 7 月發行）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 13 處，改動檔 `review-rw-048.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Callas《Norma》 | 鉤子「聲音比六年後重錄時更穩」→「常被形容唱得更像戰士」；正文刪重複的戰士句 | 「更穩」無出處；研究稿 The Callas Legacy「更像戰士而非女人」 |
+| Marty Robbins | 刪「他說這是牛仔音樂，不是鄉村與西部」；「這是 … 由 Columbia 發行的專輯」→補《Gunfighter Ballads and Trail Songs》 | 壓字數；補《》 |
+| Marvin Gaye《United》 | 鉤子「一個從氣音轉到嘶唱只要幾秒，另一個可以退到旁邊當陪襯」→點名 Terrell 與 Gaye；第二句改「兩人」並刪「在底特律 Motown 錄成」 | 懸疑鉤子正文未交代誰是誰；壓字數 |
+| Callas《Carmen》 | 「錄的全曲」→「錄的《Carmen》全曲」；刪「樂團帶法式色彩」 | 補《》；壓字數 |
+| Hamelin、Argerich Liszt／Prokofiev／Rachmaninoff／Chopin & Liszt | 曲名補《》（《鋼琴奏鳴曲》《B 小調鋼琴奏鳴曲》《第三號鋼琴協奏曲》《G 大調鋼琴協奏曲》《第一號鋼琴協奏曲》）；Prokofiev 刪「讓第三號站穩常演曲目」 | QA 無《》；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：首套由一人錄齊與標竿、Callas Violetta 六十多次與距最後一場五個月、soprano sfogato、Carmen 待感情像男人與唯一法語全曲、先錄後登台 Amelia、1970 整肅下架與 1989 重現、布拉格之春回聲、Golden Kids Orchestra 與西塔琴豎琴、Préludes 1975 錄音、Busoni 與日內瓦後停琴、Liszt 意見兩極、Abbado 首張 DG、1982 柏林現場、Gulda 五天、蕭邦大賽三年後、八小時場次與國會圖書館（寫作層已刪）、內頁性與愛主張與四位編曲家、康加鼓與弦樂開場與 Ware 組曲、Ostend 與 TR-808／Jupiter-8、從沒寫過歌邊哭邊唱與 New Jack Swing 長成 hip-hop soul、Schoolly D 與 MC Lyte 取樣、Clapton／Elton John／Aretha、19 位製作人、Babyface 與 Ayers／Benson、Pareles 數位化脆度與 18 組製作人與第 49 屆葛萊美、伊斯坦堡卡帶、Hooper 與五位主唱、Gramophone 大獎與 2019／2022 重錄、EMI 未發行、Schoenberg 全集。30 張前四字互異。QA 0 問題（古典曲名已補《》）。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-048.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀前兩次 0/30（快取延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
+- 本工作階段（r24）WebSearch 合計 49 次（研究層 rw-047 19、rw-048 28，主線 2）。
+- 過程備註：主線一度在研究層尚未交件時自行打出「研究完成」字樣並提前派出 rw-048 研究層（尖峰 6 支，仍在上限內），實際交件以代理回報與輸出檔為準，未影響稿件。
+
+## rw-041（30 張，經典度≥4：Brel、Thibaud & Cortot、Jaga Jazzist 2、James Carr、James Taylor 3、Janet Baker、Janet Jackson 4、Jane's Addiction、Janis Joplin、Heifetz、Horenstein、Jawbreaker 2、JAY-Z 3、Jarre、Jefferson Airplane 3、Jelly Roll Morton、Bock & Harnick 2、Jerry Lee Lewis）— r21（claude/desc-rewrite-r21）
+
+- 研究：3 支 Sonnet，WebSearch 9＋6＋3＝18 次；none 0。Gramophone、ADP、jazzmusicarchives 403。
+- **主線補查**（WebSearch 5 次，facts 標【主線補查】）：Surrealistic Pillow（Rolling Stone 三層和聲、Balin 木吉他配長笛、Kaukonen 獨奏）→ sound ok；Volunteers（多層吉他、Kaukonen 編聖詩）；Fiddler（Don Walker 配器）；Brel（Popp／Legrand 分工、收藏者站弦樂與爵士）；James Carr 搜尋無整張聲音資料。**The Pearls、She Loves Me、Brel、Carr 聲音薄寫上線**。
+- 事實裁定：Thibaud & Cortot 佛瑞 1927 倫敦、法朗克 1929 巴黎分開寫，婚禮／首演軼事刪；Baker《Sea Pictures》樂團 LSO（MusicWeb 2020 誤 Hallé）；Jaga Jazzist 不寫廠牌、耳鳴、搬芝加哥；Carr 不寫榜位；Heifetz 不用 Gramophone 摘要轉述；Horenstein 舊稿第八號首演整段刪；Morton 不寫軌數與「1902 發明爵士」；Fiddler 只寫 klezmer 與東歐色彩；She Loves Me 不寫 Don Walker、圓舞曲。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-041.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| James Taylor《JT》 | 鉤子「轉投 Columbia 的第一張，…」→「James Taylor 在這張唱得比過去都不拘謹。」，廠牌移第二句 | 鉤子不用廠牌 |
+| JAY-Z《Reasonable Doubt》 | 刪「與他最好的作品」 | 研究稿無具名出處 |
+
+其餘逐張四問無改：條件子句堆疊、Casals 三重奏、BBC 聽眾票選、九人疊樂器、Dan Penn 評價、7600 美元十天、樂評聽出疲倦、套曲重新流行、明尼阿波利斯錄音、〈星條旗〉1814、巡演崩潰、性的溝通、Avery 貝斯線、Joplin 過世、四段電影主題、遠處後號、矛頭指向龐克圈、站在吉他音箱前、販毒的代價、退休宣傳、《Annie》取樣、Mini-Pops 預設鍵、Garcia 玩笑、核戰史詩、反戰與農場並列、記譜的即興、乳品商對上帝、匿名筆友、Star-Club 收音。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-041.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 90 秒後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+
+## rw-042（30 張，經典度≥4：Jerry Lee Lewis、Jethro Tull 2、Serrat、Sutherland 3、Joe Henderson 4、Bach 作品卡 6、Adams、Barbirolli 3、John Barry、Coltrane 8）— r21
+
+- 研究：3 支 Sonnet，WebSearch 8＋6＋11＝25 次；none 0。Gramophone、AllMusic、CSM、NPR 403／503。
+- **主線補查**（WebSearch 3 次）：Crescent（uDiscover、Tidal：開場兩首抒情曲、〈Wise One〉鐘聲鋼琴轉拉丁中板）→ sound ok；Operatic Arias、Serrat 搜尋無新增，**Operatic Arias、Mediterráneo、Bach《Concerti》（199 字）聲音薄寫上線**。
+- 事實裁定：Bach 六張是作品卡（無指定版本），以作品本身寫，兩張平均律分寫全集與第一冊，舊稿「第二冊融合法義德」無據不用，Goldberg 失眠伯爵標「相傳、學者存疑」；經文歌 BWV 226 只寫 1729 年 10 月 Ernesti 葬禮（舊稿 10 月 24 日無據），Brahms 夏康名言無出處不寫；Barbirolli Vaughan Williams 5 是 1962 Philharmonia（派工特注誤寫 Hallé，研究層更正）、Elgar 1 只寫 1956–57、馬勒 9 不寫「繼 Beecham 之後」；Serrat 不寫 2004 票選、Eurovision、封殺六年；Jethro Tull 不寫遊民照片、白金、離婚；Henderson Vol. 2 不寫「四首別人寫」、Mode for Joe 不寫發行月份；Coltrane Vanguard 只寫 1961 年 11 月、《Impressions》不寫 DownBeat 論戰、《My Favorite Things》不寫「第一張高音」、〈Alabama〉與 King 悼詞寫成傳記說法、《Lush Life》不寫〈I Hear a Rhapsody〉人員；《與狼共舞》沿用台灣片名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-042.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jethro Tull《Aqualung》 | 刪「也是銷量最高的一張」 | 銷量雜項 |
+| Coltrane《"Live" at the Village Vanguard》 | 鉤子改「那段旋律在開始演奏前根本還沒構想出來，Coltrane 事後這麼說。」 | 與《Inner Urge》前四字撞 |
+
+其餘逐張四問無改：看彈琴多過聽唱、不是概念專輯、管弦樂團跟不上、海邊寫歌、向前輩女高音致意、Amina 難唱、唱紅《Lucia》後首張獨唱、兩首標準曲出自首作、Coltrane 節奏組、七人編制、沒有鋼琴的三重奏、改編自舊協奏曲、兩輪二十四調、C 大調前奏曲、低音線而非旋律、單旋律多聲部、葬禮經文歌、尼克森在世、樂團主動要求錄音、Beethoven 式 Adagio、戰時溫和交響曲、研究原住民音樂卻不用、A Love Supreme 前半年、兩個和弦、單聲道試聽帶、同一段錄音延後發行、雙低音模擬印度、〈Alabama〉、沒有鋼琴的三重奏標準曲。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
+- 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
