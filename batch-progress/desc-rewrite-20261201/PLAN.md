@@ -171,8 +171,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-124 | 經典度≥4（Kemistry & Storm … Kiasmos） | 30 | r62 | ✅ 上線 30（前台 30；無留置；主線補查 Gilbert Couperin、Kendrick Scott、Khundi Panda；Khundi Panda、Rogers 2、Matador、Khánh Ly 聲音薄寫，Lattimore、Chandler、Khan Jamal、Khotin 故事薄寫；CURATED 0） |
 | rw-125 | 經典度≥4（Kikagaku Moyo … Kraftklub） | 30 | | |
 | rw-126 | 經典度≥4（Krakatau … Laibach） | 30 | | |
-| rw-127 | 經典度≥4（Laika … Lee Morgan） | 30 | | |
-| rw-128 | 經典度≥4（Lee Morgan … Lilys） | 30 | | |
+| rw-127 | 經典度≥4（Laika … Lee Morgan） | 30 | r64 | ✅ 上線 30（前台 30；無留置；主線補查 Lauge、Lakeside；Lauge 薄寫 195、Larry Graham、Norman 聲音薄寫；Melchior 釘不到版本以整體寫；CURATED 0） |
+| rw-128 | 經典度≥4（Lee Morgan … Lilys） | 30 | r64 | ✅ 上線 30（前台 30；無留置；主線補查 Lenine、Lilys、Lefthanded、Frizzell；Lefthanded、Frizzell 聲音薄寫，Stokowski 無故事段；Lena Horne 是 1994 Supper Club 實況；CURATED 0） |
 | rw-129 | 經典度≥4（Lindisfarne … Loreena McKennitt） | 30 | | |
 | rw-130 | 經典度≥4（Lorraine Ellison … Luedji Luna） | 30 | | |
 | rw-131 | 經典度≥4（Luiz Bonfá … Maddy Prior & June Tabor） | 30 | | |

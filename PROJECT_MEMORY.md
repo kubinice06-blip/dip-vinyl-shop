@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-127、rw-128 上線（60 張，r64）
+
+- **rw-127**（Laika、Lakecia Benjamin 2、Lakeside、Lalah Hathaway、Lali Puna 2、Lamb、LH&R、LANDROID、Coryell、Larry Graham、Harlow《Hommy》、Levan、Norman、Laserdance、Laufey、Lauge、Marling、Garnier、Melchior、LaVern Baker、Lawrence English、Amar Akbar Anthony、Berman、Leadbelly、Leb i Sol、Lee Fields、Lee Morgan 2）：上線 30；主線補查 Lauge（廠牌頁證實 18 段現場錄音／8 聲道）、Lakeside（UK Vibe）；審稿改 7 張。
+- **rw-128**（Lee Morgan 4、Ritenour、Leftfield、Lefthanded、Frizzell、Lemon Jelly、Lena Horne、Lenine、Tristano、Leon Bridges、Leon Ware、Bernstein 2、Cohen、Kogan、Stokowski、Hutson、Lester Young、Lewis Taylor、Lightnin' Hopkins 2、Lil Durk 2、Lil Nas X、Lil Uzi Vert、Boulanger、Lilys）：上線 30；主線補查 Lenine、Lilys、Lefthanded、Frizzell；審稿改 5 張。
+- 無留置、CURATED 0、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-12{7,8}.json,kv-before-rw-12{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-12{7,8}*`、onboarding manifest（32 處同步）。
+- **驗證**：`kv-token-check` exit 0；QA 0（古典作品卡無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（rw-128 首送未生效、重送後一致）、front-check 前台 60/60。WebSearch 85 次（研究 77、主線 8）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-123、rw-124 上線（60 張，r62）
 
 - **rw-123**（Karen Dalton、Karimata、Leister & Amadeus、Richter 3、KAROL G、KaS Product、Kasabian、Kassa Overall、Katatonia 2、Kate Bush 2、Kate Rusby、Katy Perry、Kavinsky、Kay Hoffman、Kebnekajse、Keenan Nasution、Kehlani、灰野敬二、Keith Hudson、Keith Washington、KeiyaA、Keke Wyatt、Kelly Clarkson、Kelly Price 2、Kem）30 張上線；審稿改 5 張。
