@@ -7,6 +7,7 @@
 - 無留置；無待店主處理。WebSearch 本工作階段 75 次。
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{39,40}.json,kv-before-rw-1{39,40}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{39,40}*`、onboarding manifest 36 處。
 - **驗證**：`rw.mjs qa` 兩批 0 問題（殘留無《》照前例）；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2（首讀傳播延遲約一分鐘）、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-145、rw-146 上線（60 張，r73）
 
 - **rw-145**（Otis Spann、Ott、Out of the Blue、Owen Pallett、Ozzy 3、P!nk、P-MODEL、P. Mobil、P.M. Dawn、P.O.D.、Padres、Pale Saints、Pan Sonic、Panna Fredda、Panocha、Pantera、Pantha du Prince、Paolo Conte、Papa Roach、Paramore、Parliament、Parokya ni Edgar、PARTYNEXTDOOR 2、Passion Pit、Pat Benatar、Pat Metheny、Patrice Rushen）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 3 張 4 處（刪發行日、單曲榜位換取樣構成、Metheny 鉤子改保守）；主線補查 Ozzy 2、Padres、Parokya、Parliament。
