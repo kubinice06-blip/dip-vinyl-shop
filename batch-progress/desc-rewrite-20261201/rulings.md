@@ -2992,3 +2992,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+## rw-139（30 張，經典度≥4：Mor Thiam、Morcheeba、Rosenthal、Subotnick、Molelekwa、Mother Earth、Motherjane、Mott the Hoople、Motörhead、Mountain、Mournful Congregation、Mr Velcro Fastener、Mr. Bungle 2、Mr. Fingers 2、Mr. Sirius 2、mt. fujitive、Mtume、Muddy Waters 4、Muhal Richard Abrams 2、Muluken Melesse、Mumford & Sons、Muse 2）— r70（claude/desc-rewrite-r70）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋11＝31 次；none 0。Pitchfork、AllMusic、ProgArchives、Sputnik、disk union 403／404，Jazzman 商品頁 404。
+- **主線補查**（extended WebSearch 6 次＋web-fetch，facts 標【主線補查】）：Mother Earth（Ace 再發頁：錄音室計畫擴成類比大製作、Eugene McDaniels／Traffic／Maxayn 影響；Louder Than War、SHFL 聲音）→ story、sound ok；Mr. Sirius《Barren Dream》（Rock Sanctuary：宮武一人多樂器、定音鼓＋Mellotron、6/8 鋼琴琶音、12 弦＋長笛；Sound Chaser 手風琴）→ story、sound ok；Abrams《Colors》（Black Saint Bandcamp、Dave Holland 官網：逐首換編制、Holland 拉大提琴）、《Mama and Daddy》（RS Jazz Record Guide「黑人室內樂」）→ sound ok；Mott 補查無聲音樂評。**薄寫上線**：Rosenthal（版本釘不到，寫成 1928–1942 蕭邦錄音泛稱）、Mott 聲音（只寫 credits）、Mr Velcro Fastener 故事、mt. fujitive、Mr. Sirius《Dirge》故事、Muluken Melesse 聲音。
+- 事實裁定：Mr. Sirius 舊稿「沒有 Mellotron／Hammond」錯；Ammnesia 1989（非 1988），不寫「多一個 m」；Introduction 不寫 Robert Owens；Molelekwa 不寫年份與「最後一張」；Mother Earth 不寫年份（Ace 記 1994/2 發行）、不寫 Moog／Rhodes；Motherjane 吉他手是 Baiju MD；Mountain 不寫「鋼琴反覆重錄」「第四場演出」；Mr Velcro Fastener 不寫 Bunker／Clone；Mtume 是 James Mtume 1974 錄、1977 發；Sigh No More 不寫「被趕出錄音室」；Origin of Symmetry 不寫〈New Born〉假聲說；Colors 的 John Blake 是小提琴；Mama and Daddy 十人編制。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張，改動檔 `review-rw-139.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Mor Thiam | 「自費壓片」→「小量私壓」 | 研究稿是小廠 Rite 客製小量壓片，無「自費」出處 |
+| Mr. Sirius《Dirge》 | 刪「不再只是兩人計畫」 | 與《Barren Dream》稿「三人樂團」矛盾 |
+| Muddy Waters《Fathers and Sons》 | 刪 Billboard 200 前半，改補 Buddy Miles 結尾加入 | 榜位雜項 |
+| Muddy Waters《London Sessions》 | 「拿下 1972 年葛萊美獎」→寫明最佳民族或傳統民謠錄音獎 | 年份／屆次易混 |
+| Muse《Absolution》 | 刪英國首週冠軍 | 榜位，以專輯為主 |
+
+其餘逐張四問無改，研究稿逐條對過（火之鼓與飢荒募款、Jazzman 經 Akon 同意重發、Godfrey 兄弟 demo 與西塔琴／pedal steel、Rosenthal 1928–1942 約三小時、蘇美哀歌與 Buchla 委製、marabi 傳統與 Valdés／Purim、Baiju MD 與奇數拍、Bowie 之後自製、Carroll 兩天錄音室、Pappalardi 與長島 Cream、2003 錄 2005 發、圖爾庫兩個 Tatu、加州夢黑暗面與 Brian Wilson、飛碟與 Kagel、Juno-60／TR-909 與 2022 Alleviated 正式授權、MCA 首張、MPC 2000 XL 與 2025 重發、Sais 與 Body Sounds、四張 Muddy Waters 編制、Kyma 與游泳池錄鼓、Michio Kaku 與 Gilmour 船屋）。QA 殘留：Rosenthal（泛稱盤名）、Muluken Melesse（同名盤）無《》，照前例不加。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-139.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（送了兩次，第一次輸出被 npm notice 蓋住），首次回讀 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
