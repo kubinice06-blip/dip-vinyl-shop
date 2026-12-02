@@ -1761,3 +1761,23 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-089.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
+## rw-090（30 張，經典度≥4：Cheryl Lynn、Chet Baker、Chet Faker、Cheval de Frise、A.R.C.、Chico Buarque、Chico Science、Chillies、Chris Connor、Chris Dave、Stapleton、Christ.、Ludwig《大地之歌》、Christian Death、Aguilera《Stripped》、Christine and the Queens、Christine Jensen、Dohnányi《Lulu》、Rousset《Rameau》、Christopher Cross、Christy Moore、Chronixx、Chubb Rock、Chuck Berry 4、Chuck Brown、Ciara、Cirkus）— r45
+
+- 研究：3 支 Sonnet，WebSearch 12＋9＋9＝30 次；none 0。AllMusic、Pitchfork、Gramophone、Discogs、Progarchives 403。
+- **主線補查**（WebSearch 2 次＋WebFetch ecmreviews）：A.R.C.（ecmreviews：Holland 粗礪貝斯、〈Thanatos〉淡入淡出、〈Nefertitti〉開場；Tonstudio Bauer、Eicher、Circle）、Chico Buarque（英文維基：〈Cálice〉帶搖滾色彩、其餘較傳統，MPB-4 合唱、Francis Hime 鋼琴）→ sound 補足。Chris Connor、Ludwig《大地之歌》（只寫作品配器）、Rousset、Dohnányi《Lulu》聲音薄寫；Christine and the Queens、Chuck Brown 故事薄寫。
+- 事實裁定：Ludwig 卡是 1972 年 Bernstein／以色列愛樂／Kollo 版（非 Klemperer）；Dohnányi《Lulu》1976 錄、1978 發行，不寫 Helene Berg 去世；Rousset 1989 年 6 月 Castres 錄、1991 年發行，舊稿「錄完同年創團」錯；Chico Buarque〈Pedaço de Mim〉合唱是 Zizi Possi（舊稿寫 Milton 錯），不寫 70 萬張；Stapleton 不寫亞利桑那沙漠、Jeep，廠牌 Mercury Nashville；Aguilera 不寫預付款；Christine and the Queens 不寫單曲日期、變裝皇后；Jensen 不寫 Doxas；Cross 不寫冠軍日期；Chet Faker 不寫藝名致敬、Hype Machine、Hottest 100；Chet Baker 不寫署名推論；Cheval de Frise 不寫舊帶與錄音月份；Chico Science 不寫〈Maracatu Atômico〉來由；Chris Dave 不寫生平軼事；Cirkus 不寫 Smokie、Hollies 經紀人、Ron Richards、團名來源；Chubb Rock 不寫布朗大學；Chuck Brown 不寫殺人罪；Chronixx 不寫 iTunes 冠軍；Ciara 不寫「五個月簽入」；Chuck Berry 四張分從曲風拼盤、器樂與〈Low Feeling〉、〈Johnny B. Goode〉riff、獄中地圖集切入，不寫 Alan Freed 版稅。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 處，改動檔 `review-rw-090.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Christine Jensen《Treelines》 | 鉤子「曲名一棵接一棵取自樹種，寫的是她在加拿大西岸長大的風景。」→「她把加拿大西岸童年裡的樹與海，寫成一整張大樂團唱片。」 | 曲名體例屬雜項鉤子；改用研究稿 Exclaim!／Audaud 的概念 |
+| Ludwig《Das Lied von der Erde》 | 「第九號的魔咒」→「第九交響曲的魔咒」 | QA 盤號誤判 |
+| Ciara《Goodies》 | 鉤子「Lil Jon 替一位喬治亞少女做出〈Yeah!〉的女聲對應曲」→「一位喬治亞少女唱出了 Usher〈Yeah!〉的女聲對應曲」 | 研究稿只說設定成〈Yeah!〉的對應曲，不把企畫歸給 Lil Jon |
+
+其餘逐張四問無改，研究稿逐條對過：老牌錄音室樂手做 disco、曲子出自鋼琴手、一人包辦、拒馬團名、山達基用語、Phono 73 麥克風被切、maracatu 大鼓配嘻哈、一扇窗十種語言、伴奏壓到最少、鼓手唱片少鼓獨奏、Phoenix 回 Nashville、Radiophonic 老電子音、第九的魔咒、陰森有戲劇性、自己掌舵、筆電節奏起手、西岸樹與海、第三幕 268 小節、古琴與仿製琴、四大獎第一人、形同 Planxty 首張、拒絕 dancehall 題材、戰爭與種族隔離進派對饒舌、calypso 到午夜藍調、〈Blue Feeling〉放慢、Louis Jordan 的 riff、獄中地圖集、go-go 節拍、〈Yeah!〉對應曲、Sunderland 私壓。30 張前四字互異。QA 殘留 1：《大地之歌》「始終沒有編號」是故事核心（無編號交響曲），「編號」為誤判。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-090.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀與前台見下。
+- 本工作階段（r45）WebSearch 合計 70 次（研究層 rw-089 37、rw-090 30，主線 3）。

@@ -133,8 +133,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-086 | 經典度≥4（Burzum … Camila Cabello） | 30 | | |
 | rw-087 | 經典度≥4（Camilla George … Cassandra Wilson） | 30 | | |
 | rw-088 | 經典度≥4（Cassandra Wilson … Chambao） | 30 | | |
-| rw-089 | 經典度≥4（Chamillionaire … Cher） | 30 | | |
-| rw-090 | 經典度≥4（Cheryl Lynn … Cirkus） | 30 | | |
+| rw-089 | 經典度≥4（Chamillionaire … Cher） | 30 | r45 | ✅ 上線 30（前台 30；無留置；主線補查 Aznavour；Aznavour 聲音薄寫，Chamillionaire、This Moment Is Mine、The Ringer、Now's the Time、Chavez、Chaweewan、Carmichael 單塊薄寫；CURATED 0） |
+| rw-090 | 經典度≥4（Cheryl Lynn … Cirkus） | 30 | r45 | ✅ 上線 30（前台 30；無留置；主線補查 A.R.C.、Chico Buarque；Connor、Ludwig《大地之歌》、Rousset、Lulu 聲音薄寫，Christine and the Queens、Chuck Brown 故事薄寫；CURATED 0） |
 | rw-091 | 經典度≥4（Cities Last Broadcast … Conflict） | 30 | | |
 | rw-092 | 經典度≥4（Connie Converse … Curren$y x The Alchemist） | 30 | | |
 | rw-093 | 經典度≥4（Current Joys … Daryl Hall & John Oates） | 30 | | |
