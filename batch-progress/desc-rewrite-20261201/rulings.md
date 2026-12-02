@@ -2199,3 +2199,182 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-098.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - 本工作階段（r49）WebSearch 合計 79 次（研究層 rw-097 39、rw-098 31，主線 9）。
+
+## rw-101（30 張，經典度≥4：Electrico、Arvanitaki、Elektric Music、Eliane Elias、Elisabeth Schumann、Eliza Carthy、Ella Mai、Ellen Allien、Ellie Goulding、Elliott Smith、Eloy、Elton John 4、《獅子王》、Eluvium 2、Elvin Jones、Elvis、Emancipator、Feuermann、Embrace、Viklický 2、Kirkby & Rooley、Emmylou Harris、Empire of the Sun、En Vogue、Poppe）— r51（claude/desc-rewrite-r51）
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋9＝32 次；none 0。AllMusic、Pitchfork、Filmtracks、Gramophone 403；德維基 Ellen Allien 404。
+- **主線補查**（WebSearch 5 次＋WebFetch Cyclic Defrost 訪談，facts 標【主線補查】）：Eluvium《Copia》（Penny Black：捨吉他改銅管弦樂鋼琴、2006 夏錄）、《Talk Amongst the Trees》（PopMatters：吉他浸在迴圈裡）——兩張故事仍薄，Cooper 未逐張談概念，薄寫；En Vogue（Foster & McElroy 寫九首、公司一度不想發、Complex 和聲評語）→ story／sound 升 ok；Kirkby & Rooley 原盤樂評查不到，**薄寫上線**；Eliane Elias 編曲手法查不到，薄寫。
+- 事實裁定：Electrico 是新加坡樂團，COMPASS 年份不寫；Arvanitaki 不寫 oud；Eliane Elias 不寫「首度加入歌聲」（單一來源與他處矛盾）、AllMusic 評分兩說（四星／一星）評價不寫；Schumann 合輯版本、廠牌、年份查不到不寫，嗓音描述寫成她本人特質；Ella Mai 不寫第八支主打與 Mustard 看影片；Elliott Smith 不寫「只差人聲」；《Madman》不寫錄音四天；《獅子王》不寫 Zimmer 合成器打擊（只有搜尋摘要）與奧斯卡；Elvin Jones 不寫 Ronnie Scott；Emancipator 不寫 Thao Nguyen、發行日；Feuermann Haydn 樂團名不寫死；Embrace 九場；Viklický《Okno》鼓手 Vinton Johnson；Empire of the Sun 不寫廣告與榜位；En Vogue〈My Lovin'〉原創；Poppe 不寫微分音。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 13 張 19 處，改動檔 `review-rw-101.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Electrico、Eluvium《Talk》、Elvis、Emancipator、Embrace、Viklický 2 | 補《》 | 全文無《》 |
+| Eliane Elias | 刪「常被視為把巴西音樂與爵士接起來的一張」 | AllMusic 評分兩說 |
+| Schumann | 「一九二〇至四〇年代」→「1920 至 1940 年代」；後段「高而銀亮」→「偏高」 | 數字體例；與鉤子重複 |
+| Ellie Goulding、Elliott Smith | 刪英國榜第一、美國排名最高 | 榜位屬雜項 |
+| Kirkby & Rooley | 補 1989；「嗓音以清澈著稱，錄音維持近距離的室內規模」→「編制只有歌聲與魯特琴，回到 Dowland 歌曲原本在家中演唱的規模」 | 清澈／近距離評的是 Consort 全集，不套到本盤 |
+| Emancipator、Viklický 2 | 刪「氣氛沉思」「音色動機串起來」「製作人改安排」「同名曲重錄」壓回 240 內 | 補《》後超長 |
+
+其餘逐張四問無改：鉤子取自故事／概念／聲音／地位（改名重新開始、Dinkjian 寫整張、離開 Kraftwerk、17 歲隨 Jobim 巡演、銀亮嗓音、回頭唱英格蘭老歌、三張 EP 計畫、techno 裡的吉他、臥室工作室、遺留五十多首、防空避難所、船長與牛仔、城堡、巡演夾縫、未踏美國、Zimmer 安魂曲、放下吉他、聽不出樂器、無鋼琴三重奏、Sun 時期鬆散勁、MySpace 臥室盤、慢而浪漫的 Haydn、九場、Berklee 同學、民謠借名、四十年搭檔、Parsons 輓歌、拆夥又合作、公司不想發、Burroughs 結構）。30 張前四字互異。QA 殘留：Schumann、Feuermann 合輯無《》——盤名是曲目名，照前例不硬加。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-101.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+
+## rw-102（30 張，經典度≥4：Enrique Iglesias、Enrique Morente、Ensemble Recherche 2、Enslaved、Enya 4、EP-4、Epik High、EPMD 2、EPO、Erase Errata、Erasure、Eric B. & Rakim、Dolphy、Korngold、Erlend Øye、Ansermet 3、Ranglin、e.s.t.、Esoteric、Espers、Essential Logic、Esthero、Estrella Morente）— r51（claude/desc-rewrite-r51）
+
+- 研究：3 支 Sonnet，WebSearch 11＋11＋11＝33 次；none 0。AllMusic、Metal Archives、Progarchives、Pitchfork、WhoSampled、Tower、Gramophone 403；韓維基 404。
+- **主線補查**（WebSearch 2 次；Kairos 冊子 PDF 404、UE 403）：Furrer（Musica Austria／IRCAM：〈Aria〉1999 Witten 首演即本盤演出者、〈Gaspra〉1988 給 5–9 件樂器、音色與節奏型態）——演奏技法仍無具名來源，**薄寫上線**；Epik High（主題「對墮落、死亡與愛的觀察」、客席、NME〈Paris〉法式旋律、韓國大衆音樂賞入圍）→ sound 仍偏薄，不編鋼琴取樣。
+- 事實裁定：Morente 不拿《Homenaje》得獎當本張內容；Sciarrino 不寫「壓軸 13 人」；Enslaved 錄音時 Ivar 15 歲（舊稿「創團 15 歲」錯）、不寫命案；《Shepherd Moons》不寫「放不放得進《Watermark》」；《The Celts》原名《Enya》1987 年 2 月發行（卡單 1986，未改 seed）、1992 改名重發；Epik High「最後一張」寫成據說，지선 照韓文原名；EPMD 不寫拆夥與榜位；Erase Errata 有貝斯（Ellie Erickson），小號由 Hoyston 兼；Eric B. & Rakim 取樣以放克靈魂為主、約三分之一偏爵士，不寫拆夥；Korngold 納粹禁演 1933（舊稿 1931 錯）；Øye 不寫發行日；Royal Ballet Gala 是皇家歌劇院管絃樂團、Kingsway Hall；Ranglin 鋼琴 Monty Alexander（無 Ibo Cooper）；e.s.t. 不寫 techno、Jan Johansson、弓奏；Esoteric 不寫錄音天數；Esthero 不寫爵士小號；Estrella Morente 吉他手 Lagos、Sanlúcar 等四人，無 Vicente Amigo、Sabicas。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 張 4 處，改動檔 `review-rw-102.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Erasure《The Innocents》 | 刪「也是他們第一張英國冠軍專輯」 | 榜位屬雜項 |
+| Dolphy《Far Cry》 | 補兩處中英空格；「完全無伴奏」→「無伴奏」壓回 238 字 | 格式 |
+
+其餘逐張四問無改，研究稿逐條對過：鉤子取自故事／概念／聲音／地位（拉丁人非拉丁音樂、風琴代吉他、首演原班、安靜而緊繃、通風管風聲、日記、數百人聲聲部、BBC 一首變整套、水庫邊錄人聲、《昭和崩御》改名、墮落死亡與愛、Bear Mountain 寫歌、dubplate 鼓聲、Sugar Babe 起點、無調單音吉他、真弦樂進合成器流行、題材轉向戰爭街頭、無伴奏〈Tenderly〉、23 歲雙城首演、十城十製作人、透明織體、芭蕾出身、一段段錄出的晚會、雷鬼回到搖擺、Gagarin、效果器當主角、民謠變形到回授、兩支薩克斯風加牛鈴、trip-hop 混佛朗明哥、父親製作）。30 張前四字互異。QA 殘留：Furrer、Sciarrino 盤名是曲目名，照前例不硬加《》。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-102.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段 WebSearch 合計約 72 次（研究層 rw-101 32、rw-102 33，主線 7）。
+
+## rw-105（30 張，經典度≥4：Fleetwood Mac 3、Floating Points、Florence + the Machine、Flower Travellin' Band、Flume、Flux of Pink Indians、Flying Lotus、Flying Saucer Attack、Foals、Fontaines D.C.、Foo Fighters、Foreigner 2、Forests、Fortisakharof、Foster the People、Fotheringay、Four Tops 3、fox capture plan、Foxes in Fiction、Francesca Caccini、Guccini、Franco & Tabu Ley、Corelli、Bretschneider、Loesser）— r53（claude/desc-rewrite-r53）
+
+- 研究：3 支 Sonnet，WebSearch 6＋5＋11＝22 次；none 0。Pitchfork、AllMusic、Guardian、Tower、triple j 403。
+- **主線補查**（WebSearch 9 次＋WebFetch，facts 標【主線補查】）：Flume《Skin》（NME、Interview、TIME、Complex：隨機器、面對面合作、墨西哥）、Flying Lotus《Los Angeles》（Groove.de：城市對出生年、1Xtra 每週首播、聲音）、Flux（Punknews、Won't Be Governed：Rimbaud 剪回授串曲、聲音、掩體地圖）、FSA（維基、官方 Bandcamp：螺絲起子刮弦、rural psychedelia）、fox capture plan（ナタリー、Mikiki：弦樂從《ヤメゴク》配樂延伸、三部作終章）、Omona Wapi（Steve Pick、Amazon 編輯評）、Four Tops 同名、Torches、Foreigner 同名 → story／sound 升 ok。**薄寫上線**：Four Tops《Second Album》故事、Loesser《Guys and Dolls》聲音（只有歌詞方言）、Corelli《Turandot》聲音（只寫嗓音）。
+- 事實裁定：Fortisakharof《1900?》**不是**兩人首次共同名義（1988《Stories from the Box》已合作），舊稿英文盤、Foreign Affair、詞曲分工無出處不寫；Caccini 卡池未釘錄音，只寫作品（1625 佛羅倫斯、Ariosto 題材、降／升記號對應女／男角色）；Corelli《Turandot》寫 1965 EMI、Molinari-Pradelli、羅馬歌劇院樂團與合唱，不寫「在歌劇院錄音」「1966 首發」；Flux 年份照卡單 1982（維基作 1983 年 1 月），不寫月日；不寫：Tusk 道奇球場 112 人銅管、1975 同名「十天、20 倍」、Lungs 撞 Michael Jackson 回榜、FSA 手繪標籤與首批 1000 張、Loesser 連演場數與 Grammy 名人堂、Guccini「二十分鐘寫完」、Foxes in Fiction 城市數與總長、fox capture plan Oricon 名次與錄音室數、Forests「邪典英雄」、Foo Fighters「只留兩首」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 11 處，改動檔 `review-rw-105.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Frank Bretschneider《Rhythm》 | 鉤子「曲名借自科幻小說篇名，聲音卻一點都不冷。」→「早年只玩正弦波與白噪音的 Frank Bretschneider，這次把重心交給節拍。」；正文刪重複的「他早期以正弦波與白噪音為素材，這張改以」、「東德出身的電子音樂人 Frank Bretschneider」→「這位東德出身的電子音樂人」 | 鉤子取曲名體例屬雜項，改取聲音轉向（研究稿 sound 條）；壓回 228 |
+| Forests《Spending Eternity…》 | 「這是新加坡三人團…元旦發行」→ 補《》全名、刪「元旦」；刪「從寫到錄約花兩年，」「，歌詞取材朋友與自己的經歷」 | QA 無《》；壓字數 |
+| Four Tops《Still Waters Run Deep》 | 「這張…製作人是 Norman Whitfield 的長期夥伴 Frank Wilson」→「《Still Waters Run Deep》…製作人是 Frank Wilson」 | QA 無《》；「Whitfield 長期夥伴」只有維基一句，且非本張重點 |
+| Flume《Skin》 | 鉤子「隨機跑二十分鐘」→「的隨機器跑上一陣」 | QA 鉤子雜項誤判（分鐘），改寫避開 |
+| Foster the People《Torches》 | 「那首歌」→「〈Pumped Up Kicks〉」；刪「，Foster 與多位製作人合作完成」 | 點名單曲；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：加州搭檔轉流行搖滾、左右聲道吉他對決、面紙盒小鼓與 140 萬美元、被森林吞沒的鳥、五年剪貼簿、日本製造在多倫多錄、倫理主張的盤名、城市對出生年、螺絲起子刮弦、沼澤般的放克、東京與《阿基拉》、婚姻破裂的冬天、縮編四人、試唱唱 Jones 的舊歌、奈良便利商店、以色列夏天、上班時錄的歌、只留一張的 Denny 樂團、Stubbs 音域上緣、拍手與低音薩克斯風、連兩年下滑、第一次請弦樂、弟弟與好友過世、第一部女性歌劇、寫「根」、兩位宿敵、Nilsson 配 Corelli、Loesser 詞曲一手包。Elaenia「RA 年度最佳」、Then Play On「Peter Green 最後一張原創」、Made in Japan「Japrocksampler 第 18」、FSA「Fact 最佳後搖滾 20 張」皆對應研究稿。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-105.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（首次輸出被 npm 訊息截斷，重送同一檔確認 Success）；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
+
+## rw-106（30 張，經典度≥4：Frank Lowe、Frank McComb、Sinatra、Frank Wright、Zappa 4、FGTH、Frankie Knuckles 2、Brüggen、Franz Ferdinand、Schreker、Cockerham／Jarrell／Jenkins、Fred Hammond、Fred Neil、Fred Wesley、Freddie Aguilar、Freddie McGregor、Freddie Redd、Freddie Roach、Fennell、Free、Freestyle Fellowship、FreeTEMPO、French 79、Frijid Pink、Kreisler、Front Line Assembly）— r53
+
+- 研究：3 支 Sonnet，WebSearch 11＋13＋13＝37 次；none 0。AllMusic、Discogs、Tower、HMV、County 官網 403／404。
+- **主線補查**（WebSearch 5 次＋WebFetch，facts 標【主線補查】）：Sinatra《Where Are You?》（維基、Amazon 編輯評、AOTY：第一張 Jenkins 合作與立體聲、為立體聲寫的弦樂、法國號）、《One Size Fits All》（維基〈Inca Roads〉：Underwood 馬林巴、Duke 主唱與合成器）、Cockerham／Jarrell／Jenkins（Slipcue、Down Home：Freeman 召集的馬拉松場次、吼唱、無品班卓）、FreeTEMPO（Tower、HMV：DJ 支持、巴西／deep house／爵士、〈Sky High〉）、Knuckles《Choice》（Spirit of House：七〇到九〇年代選曲）→ 升 ok。**薄寫上線**：McComb 聲音、Knuckles《Choice》聲音（只寫選曲橫跨的曲風）、Aguilar《Anak》聲音（不臆測編制）、French 79 故事與聲音。
+- 事實裁定：Zappa 四張分開寫，Sheik Yerbouti 不寫廠牌開張、《Läther》、Phonogram；Over-Nite Sensation 不寫「第二張金唱片」；Apostrophe 單曲榜位不寫（舊稿 87 實為 86）；Pleasuredome 不寫「Fairlight 做出」（Horn 偏用 Linn）與開場組曲；Frank Wright 是四人無貝斯（舊稿「三人」錯）；Frank Lowe 不寫 Memphis Four、AACM／BAG；McComb 不寫 Rhodes 與 Moog；Brüggen 首發廠牌釘不到（非 Philips），不寫 Lucy van Dael；Schreker 是 Decca Entartete Musik、Zagrosek／柏林德意志交響，錄音年寫「九〇年代中」；Cockerham 卡為 1973 County LP，不寫 Arthur Smith 軼事與曲數，補查來源描述的是 2004 雙 CD（同場次）；Fred Neil 不用「一次錄成」軼事；Wesley 不寫〈Four Play〉上不了電台（Salon 說播放最多）；Aguilar 不寫〈Pulubi〉；Fennell 卡為 1990 Mercury CD 合輯、卡年 1959 為錄音年，只寫證實的 Holst《Hammersmith》、Jacob、Walton，不寫 Vaughan Williams 與 Holst 軍樂組曲（屬另一張）；Kreisler 判定為 RCA 錄音全集，不寫張數、BMG、偽作數字；Freestyle Fellowship 不寫 Sun Music 與壓量；FLA 不寫 Greg Reely、「巔峰之作」；Free 不寫 Andy Johns；French 79 不寫「前」吉他手。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張 11 處，改動檔 `review-rw-106.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Frans Brüggen《Vivaldi op. 10》 | 「這套錄音…班底後來在 1981 年成為十八世紀樂團。」→「《Vivaldi: Recorder Concertos op. 10》1979 年在荷蘭哈倫錄成，伴奏用古樂器。」；刪「，這在當時的古樂界是新做法」 | QA 無《》；研究稿說伴奏是「當時剛成立」的十八世紀樂團成員，與「1981 年後來成為」時序矛盾，刪；壓字數 |
+| Fred Wesley《A Blow for Me, A Toot to You》 | 「這是」→ 補《》全名；刪「；他說 Clinton 的錄音室輕鬆愛玩，和 Brown 只談公事不同」 | QA 無《》；壓字數 |
+| Freddie McGregor《Big Ship》 | 「這是」→「《Big Ship》是」；刪「聽得出他對美國靈魂樂的熱愛，」 | QA 無《》；壓字數 |
+| Freddie Redd《The Music From The Connection》 | 「這張 1960 年的 Blue Note 唱片收的是他為舞台劇《The Connection》寫的配樂。那是一齣戲中戲」→「《The Music From The Connection》是他 1960 年在 Blue Note 錄下的同名舞台劇配樂。原劇是一齣戲中戲」；刪「，對白間穿插爵士樂」「，旋律性強」 | 正文補盤名；壓回 237 |
+| Frank Zappa《Sheik Yerbouti》 | 刪「，也是他賣得最多的專輯」 | 研究稿無出處，且與《Apostrophe (')》「商業上最成功」（Billboard 200 第 10、RIAA 金）並列易矛盾 |
+
+其餘逐張四問無改，研究稿逐條對過：自由爵士裡的古箏、等到自己名下的唱片、離開 Riddle 交給弦樂、巴黎冬天獻給 Coltrane、Nanook 的夢、馬林巴主角、受傷後新團巡演磨曲、現場底子疊錄、Kiss 遇上 Donna Summer、九個月猶豫 48 小時錄完、house 教父選舊唱片、橫笛協奏曲改直笛、搬出鋼琴與原聲吉他、駝背貴族的樂園、三位北卡樂手、兩張碟兩種場地、格林威治村核心人物、九小時銅管錄音、向父親道歉的歌、收拾時即興的〈Big Ship〉、說服劇作家用寫好的曲子、舞廳搬進錄音室、縮編管樂團、嫌前作太乾淨、公寓錄音室、澀谷 HMV 口碑、廣告配樂人的個人計畫、錄音時段剩下的時間、連續顫音、vocoder 人聲。Sinatra「最好的作品之一」對應 Positive Feedback；Frank Wright「最好的作品」對應 Burning Ambulance；McComb「2000 年代最佳」對應 SoulTracks；Pleasuredome「定義 1980 年代」對應 Pitchfork；Kreisler 鉤子對應 MusicWeb Woolf。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-106.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r53）WebSearch 合計 73 次（研究層 rw-105 22、rw-106 37，主線 14）。
+
+## rw-095（30 張，經典度≥4：Deathprod、Deathspell Omega、DeepChord／Echospace、Deerhunter 2、Def Leppard 2、Deja-Vu、Del the Funky Homosapien、Delroy Wilson、Denise Jannah、Denise LaSalle、Dennis Brown 4、Dennis the Fox、Depeche Mode 4、Bailey／Lewis／Zorn、Descendents 2、Desmond Dekker、Destiny's Child 2、Deux Filles、Devendra Banhart 2）— r48（claude/desc-rewrite-r48）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋6＝26 次；none 0。AllMusic、Qobuz、Gramophone、Juno、allaboutjazz 403，Discogs API 401。
+- **主線補查**（extended WebSearch 6 次，facts 標【主線補查】）：Halcyon Digest（musicOMH、Beats Per Minute、Sputnik：Ben Allen 加重低頻、放慢的電子鼓循環、〈Coronado〉薩克斯風）→ sound ok；Delroy Wilson（Analog Record Shop、Perfect Sound Forever：Bunny Lee 首次製作、Barrett 兄弟節奏）→ story ok；Yankees（維基、AllMusic）→ sound ok；Descendents《All》（維基、Punknews）；Words of Wisdom（AllMusic Nathan Bush）；Denise Jannah（Discogs）。**薄寫上線**：Denise Jannah、Words of Wisdom、Delroy Wilson 聲音、LaSalle 聲音、No Man Is an Island 聲音、Descendents 兩張聲音、Dekker 聲音、Cripple Crow 故事、Deathprod 故事。
+- 事實裁定：Microcastle 不寫外流（舊稿日期與維基衝突，Weird Era 非補償之作）；Hysteria 不寫「三年半」與 Lange 車禍（實為倦怠）；Del 不寫盤名由來（兩說）與 2023 受訪；Liumin 寫「日本街頭」不寫東京；Rejoicing 寫「最初交出 57 首」不寫「一口氣錄下」與發行日；Dekker 不寫英國專輯榜第 27（無出處）與封面誤植；Deux Filles 不寫北非失蹤；Black Celebration 不寫「製作人再也沒回來」；Music for the Masses 不寫 Gahan 親邀 Bascombe；Dennis the Fox 不寫 DJ Shadow 取樣出處；Visions 不寫年份（1977／1978 兩說）；LaSalle 單曲製作人不斷言；Yankees 不寫年份（1982／1983）；Destiny's Child 兩張不寫官司與銷量；Words of Wisdom 不寫 Sly & Robbie（只見 Amazon 編輯文）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張 10 處，改動檔 `review-rw-095.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Deathprod、Halcyon Digest、Denise Jannah、Denise LaSalle、No Man Is an Island、Visions、Wolf & Leopards | 第二句補《》盤名（寫作層為壓字數寫成「這張」）；為回到 240 內，分別刪 Supersilent 成員、曲風標籤、「主唱兼打擊」、「首先是詞曲作者」、「替 Dodd 錄約三十首」、節奏帶條件、同名曲歌詞一句 | QA 無《》；第二句要講出是什麼唱片 |
+| Visions of Dennis Brown | 「Gibbs 與Errol」補半形空格 | fix-spacing |
+
+- 逐條對研究稿：Hysteria Billboard 200 冠軍、Deathspell Decibel 2013 黑金屬百大、Yankees「十年來最好的即興唱片之一」（Penguin Guide）、Dekker〈007〉首張打進英國前 20 的牙買加製作唱片、Survivor「Beyoncé 製作全部曲目」（維基）、All 概念來自釣魚行、Deja-Vu 比 ELP、Del 19 歲與 Boogie Men 藍本，皆有出處。
+- 其餘逐張四問無改。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-095.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），數分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-096（30 張，經典度≥4：Dewa 19、Dexys Midnight Runners 2、Dezarie、Dezerter、Dezső Ránki、Di Melo、Diam's、Diamanda Galás 2、Diamantes、Diamond D、Diana Ross 3、Dianne Reeves 2、Diblo Dibala & Loketo、Dido、Die Verbannten Kinder Evas、Die Ärzte、Fischer-Dieskau 4、Digga D、Digital Mystikz、Digital Underground、Digitalism、DIIV）— r48
+
+- 研究：3 支 Sonnet，WebSearch 13＋13＋11＝37 次；none 0。Gramophone、laut.de、Pitchfork、Fanfare 抓不到。
+- **主線補查**（extended WebSearch 4 次，facts 標【主線補查】）：Dezarie《Fya》（Ireggae：Tuff Lion 節奏與主奏吉他；維基：先收進 Midnite 與 I Grade 的《Nemozian Rasta》）→ story ok；Diana Ross 1970（Albumism：編曲收斂；維基：Ashford & Simpson 舊歌本重編）；Die Verbannten Kinder Evas（維基、Metal Archives：Witchhunt 簽約、去金屬的 Summoning）→ story ok；Ránki（維基：Grand Prix du Disque）。**薄寫上線**：Dezerter、Dezarie、Diam's、Diamantes、Ránki 聲音；Dewa 19、Too-Rye-Ay、Dianne Reeves 兩張、Super Soukous、Return II Space、Idealism、Debil 故事；Kindertotenlieder、Schwanengesang 聲音。
+- 事實裁定：**Diana Ross 1970 卡舊稿整段寫的是 1976 年同名專輯（〈Love Hangover〉、《Mahogany》），全部捨棄**，改寫 1970 首作（卡單年份 1970 正確）；Fischer-Dieskau 四張逐張釘錄音：《亡兒之歌》Böhm／柏林愛樂 1963 年 4 月錄、DG 1964 首發，《磨坊少女》Moore 1961 年 12 月柏林（EMI，卡單 1962），《冬之旅》Brendel 1985 年 7 月（Philips，1986 發行），《天鵝之歌》Moore／DG 1972；不寫「錄於喪妻之後」（日期未核）、《冬之旅》不寫「晚期最受推崇」；Ránki 敘事曲 Op. 23 第一號、Op. 38 第二號（舊稿顛倒）；Galás 不寫「利未記」，舊稿「弟弟」應為哥哥；Digitalism 是德國二人組；Made in the Pyrex 寫 mixtape、不解釋 Pyrex；Return II Space 寫 Mala 的作品掛 DM 名義；Sex Packets 不寫發行日與 2Pac；DIIV 被捕是 2013 年 9 月（舊稿 2014 年 1 月錯）；Dewa 19 不寫發行日；Di Melo 不寫版稅與作曲比賽；Diblo Dibala 不寫「Loketo 意為臀部」「1986 巴黎成立」；Dianne Reeves 不寫「客座只有兩位」「五人團」；Die Verbannten 不寫女聲 Nora El Shammah。
+
+### 主線審稿（2026-12-02，逐張 30 張，未改字，改動檔 `review-rw-096.json` 為空）
+
+- 逐句對研究稿：Ránki 18 歲茨維考首獎、1972 Grand Prix、Muzsika「帶回近乎純真」；Galás 哥哥 1986 過世；Dido 憂鬱與恐慌發作；Die Verbannten 兩人同為 Summoning 成員、Salve Regina、Dowland／Shelley、韓文樂評只有鍵盤與人聲；Diana Ross〈Ain't No Mountain〉口白開場堆成福音味管弦樂；The Boss 全曲舞曲榜冠軍、首張金唱片；Digga D 行為令與英國榜第 3；Mahler 長女 1907 死於同病；《冬之旅》七次中第六次、60 歲、起初否決發行（寫「據說」）；Diamond D 自述、Benson／EWF 取樣；Dewa 19「許多樂評視為最好」；Dexys 12 天、Mojo「1980 最灼熱」；A Little Moonlight 從重編制收回三重奏、連續第三座。
+- Ránki 卡盤名過長，照 Zimmermann 前例不加《》（QA 剩 1 筆無《》）。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-096.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0／13／0 波動（傳播延遲），數分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r48）WebSearch 合計 73 次（研究層 rw-095 26、rw-096 37，主線 10）。
+
+## rw-099（30 張，經典度≥4：Doug Carn、Doves、Drive-By Truckers 3、Drop Nineteens、Drowse、Dru Hill 2、Drudkh 2、Drunken Tiger、Dry Cleaning、Dub Syndicate、Dudu Pukwana、Duke Jordan 2、Duke Pearson 2、Duo Kribo、Dusty Springfield 3、dvsn、Dwele、Dynamic Duo、dZihan & Kamien、Dälek、Eagles 2）— r50（claude/desc-rewrite-r50）
+
+- 研究：3 支 Sonnet，WebSearch 9＋13＋10＝32 次；none 0。AllMusic、Pitchfork、Sputnik、Metal Archives、jazzmusicarchives 403；namu.wiki／namu.moe 403；Discogs API 要 token。
+- **主線補查**（WebSearch 7 次，facts 標【主線補查】）：Decoration Day（Chase Park 兩週近現場錄、Barbe 製作、Crazy Horse 式毛邊、電曼陀林與踏板鋼棒）→ sound ok；The Dirty South（FAME 錄音、Trouser Press「Stones 多待幾個夏天」、南方搖滾 riff）→ sound ok；Dru Hill 同名（〈Tell Me〉轉音與四部和聲）；Drudkh《Autumn Aurora》（歌詞未公開、Chronicles of Chaos 年度最佳）；Stoned Immaculate（Honest Jon's、Style Scott／Flabba Holt 節奏組）；Diamond Express（Island Studios、獻給 Feza）；Dynamic Duo 韓文查無聲音評論。**薄寫上線**：Dru Hill 同名聲音、Dub Syndicate 故事聲音、Autumn Aurora 故事、Diamond Express 故事、Flight to Denmark 聲音、Duo Kribo 聲音（寫明是樂手整體風格）、Dynamic Duo 聲音、Eagles 精選聲音。
+- 事實裁定：Doug Carn 只寫「管風琴」不寫 Hammond；SRO「15% 利息集資」citation needed 不寫；Drop Nineteens 不寫「五人三吉他兩主唱」；Dru Hill 不寫糖果工廠、Druid Hill Park；Drudkh 不寫成團年與母帶推論；Dry Cleaning 是 2020 年夏與 John Parish 在威爾斯錄（舊稿「兩人改在威爾斯錄完」錯）；Diamond Express 不寫「只有 Moholo 兩邊都在」；Flight to Jordan 不寫 No Problem 副題與法國電影配樂；Tender Feelin's 不寫發行年（1960／1961 兩說），只寫 1959 年底錄；Sweet Honey Bee 不寫單曲榜位；Duo Kribo 不寫 Musica Studio's、軌數、電影年份爭議；A Brand New Me 是 Gamble 與 Huff 兩人共同寫每一首；Dynamic Duo 廠牌兩說不寫；dZihan & Kamien 不寫 Couch Records、序數、曲長；Desperado 的書是 Ned Doheny 送 Jackson Browne（舊稿寫反），不寫 Geffen 怒氣與首週名次；Dwele 不寫簽約年、Kanye 重混；Eagles 精選只一句 RIAA 首張白金。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 張 4 處，改動檔 `review-rw-099.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Dub Syndicate《Stoned Immaculate》 | 第二句起改寫：「常被視為他們最有名的一張，成了狂歡後下山場合的常駐唱片」→「也是他們最為人知的一張，acid house 與 dub 聽眾都愛」；補 Lee 'Scratch' Perry 與 Akabu 獻聲；刪「標題曲從 sound system 到音樂節都能讓人跳」 | 最有名只有 Honest Jon's 一家；「下山」直譯不通；研究稿 sound 條人員 |
+| Duke Pearson《Sweet Honey Bee》 | 「七首全是自作」→「曲子全是自作」 | 軌數屬雜項 |
+| Dusty Springfield《A Brand New Me》 | 「評價因此兩極」→「也有樂評因此嫌它鋪得太滿」 | 研究稿只有 Paste、Christgau 嫌過頭，AllMusic 4.5 星，「兩極」過頭 |
+| Dusty Springfield《A Girl Called Dusty》 | 鉤子「一唱就是一輩子」→「之後整個職涯都沒停過」 | 修辭收斂，對應研究稿 |
+
+其餘逐張四問無改，研究稿逐條對過：Coltrane〈Naima〉填詞、Black Jazz 第四張、錄音室大火轉樂團、《巴黎，德州》取樣、Isbell 入團三天寫標題曲、沒冷氣的制服店樓上、Buford Pusser 組曲（正文寫「一位警長」）、抄 MBV 起家、Pitchfork shoegaze 榜、Skagaströnd 駐村、Fog Storm、差點改唱福音、Enter the Dragon 標題、首張加合成器、烏克蘭詩人入詞、《Mamay》取樣、〈난 널 원해〉禁播、Sting／Led Zeppelin 取樣、念白主唱、封城補寫、township jive 電氣化、中斷五年赴哥本哈根、兩首慢曲、不超過三 take、關燈後的〈3 A.M.〉、卡帶 10 萬卷促成電影、Sigma Sound、Ivor Raymonde 管弦、Baby Washington 翻唱、單曲上線日期當盤名、臥室卡帶、計程車插曲、伊斯坦堡與托斯卡尼、空襲警報般的嗡鳴、Doolin-Dalton、四到五遍、白金認證。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-099.json`；30 張 30 鍵（無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-100（30 張，經典度≥4：Earl Klugh 2、Earl Sixteen、Earl Sweatshirt、Earl Wild、East、Eazy-E、Ebo Taylor、Ecco2k、Echo & the Bunnymen 2、Ed Sheeran、Eddie Floyd、Eddie Hinton、Eddie Taylor、Editors、Efek Rumah Kaca、Egberto Gismonti 3、Egisto Macchi、Ego Ella May、Einstürzende Neubauten、El-P、Elaine Brown、Elecktroids、ELO 3、Electric Youth）— r50
+
+- 研究：3 支 Sonnet，WebSearch 10＋8＋11＝29 次；none 0。AllMusic、Pitchfork、Progarchives、Smithsonian、Jakarta Post 403；Discogs API 要 token。
+- **主線補查**（WebSearch 5 次，facts 標【主線補查】）：Eddie Taylor（Bill Dahl：洛杉磯錄、放克節奏與 Delta 藍調兩面、Walker／Smith）；Eddie Floyd（Stax 1966 錄音班底、Vinyl Me, Please 談銅管、Floyd 粗礪高喊）；Água e Vinho（Paulo Moura、Carneiro 詞）；Efek Rumah Kaca（Jakarta Post：Paviliun、〈Cinta Melulu〉、地下與主流都抓住）；East（Progarchives：交響＋電子＋硬搖滾）。**薄寫上線**：Água e Vinho 179 字（三塊薄）、Earl Sixteen 聲音（寫成 Mikey Dread 同期製作特徵）、East 聲音、Eddie Taylor、Eddie Floyd 聲音、Efek Rumah Kaca 聲音、Finger Paintings 故事、Elecktroids 聲音、Bioritmi 故事。
+- 事實裁定：Klugh 首作貝斯不把 Louis Johnson 寫成核心；Finger Paintings 不寫「Blue Note 最後一張」；Earl Sixteen 不寫 Aquarius／Battery／CBS 混音經過與「裂開的假聲」；Earl Wild 是 1965 倫敦錄、1966 郵購套裝發行，不寫錄音日期、帕格尼尼、葛萊美；East 不寫 Blue Paradise 年份、Dobó Ferenc；Eazy-E 不寫發行日；Ebo Taylor 不寫軌數、曲長與 Atari 鍵盤；Crocodiles 不寫 Mini Pops 鼓機；Heaven Up Here 獎項是 NME 年度最佳專輯（舊稿「最佳封面設計」錯）；Ed Sheeran 不寫 Rubin 原本操刀、15 國登頂；Floyd 不寫 Hayes 想出薩克斯風橋段；Hinton 不寫 Muscle Shoals 現場錄與 11 月；Eddie Taylor 不寫 Eldorado 錄音室、鋼琴與薩克斯風；Editors 不寫 Strokes／Elbow 湊團；Efek Rumah Kaca 不寫公車藝人 Noel 與月日；Água e Vinho 不寫序數與人員爭議；Bioritmi 照卡單 1971；Elaine Brown 不寫 Emory Douglas 封面、資訊部長、原盤未掛名，正文盤名用《Seize the Time》（卡單全名加上超過 240）；Electric Youth 不寫放映室、《Metropolis》、八成類比、團名由來。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 8 張 13 處，改動檔 `review-rw-100.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Ecco2k《E》 | 鉤子「唱自我接納與自我厭惡」→「唱接納自己與厭惡自己」；「是Drain」補空格 | QA 鉤子禁詞（我）、fix-spacing |
+| Earl Sweatshirt《I Don't Like Shit…》 | 第二句「這是他」→ 補《》全名；刪「像在測試音樂能往內部退縮多遠」「篇幅很短，常被形容為一下就過去卻耐聽」壓回 239 | 全文無《》；修辭 |
+| Earl Wild《Rachmaninoff: Piano Concertos》 | 「指揮的 皇家愛樂」去空格；「Horenstein 常被單獨點名，連低沉的法國號都聽得清楚」→「Horenstein 帶領的樂團支撐也常被單獨點名」 | 研究稿：評論者點名 Horenstein 的支撐；法國號是評論者修辭 |
+| Eddie Floyd《Knock on Wood》 | 刪「登上黑人單曲榜第 1 名」，補《Knock on Wood》 | 榜位屬雜項；全文無《》 |
+| Eddie Hinton《Very Extremely Dangerous》 | 「這是他」→ 補《》；「除了翻唱…其餘都是他自寫或合寫」→「歌多是他自寫或合寫」；刪「專輯只賣約兩萬張」 | 全文無《》；壓字數、銷量雜項 |
+| Efek Rumah Kaca 同名 | 「這是雅加達三人樂團 Efek Rumah Kaca」→「《Efek Rumah Kaca》是這支雅加達三人樂團」 | 全文無《》 |
+| Eddie Taylor《I Feel So Bad》 | 鉤子「他卻到這張才第一次以主角掛名」→「教會 Jimmy Reed 彈吉他、替他伴奏多年的 Eddie Taylor，在這張唱片站到了前面」 | 「第一次以主角掛名」研究稿無出處 |
+
+- Earl Wild 是作品卡（盤名即曲目），照前例不加《》（QA 剩 1 筆無《》）。
+- 其餘逐張四問無改，研究稿逐條對過：Chet Atkins、Grusin 編曲、Swing Journal 錄音獎、Gadd／Mason、「可能走得太前面」、randomblackdude、〈Grief〉取樣 Badu、Rolling Stone 年度第 8、Barnett「火花與狂喜」、佩奇首演與芭蕾《Gyémántmadár》、喜劇式匪徒、錄在《Straight Outta Compton》之前、Essiebons 編曲、Year0001 無預警、辭去設計工作、McCulloch 的恐懼、Sergeant 的專輯、Rubin／Blanco 逼出舒適圈、Lorraine Motel 雷暴、為 Otis 而寫、牧師之孫、Muscle Shoals 節奏組、Walker／Smith、Tom Smith 男中音、The Chapel、Munir、馬戲團構想、Shankar、欣古 Iaualapiti、Garbarek 只在收尾、Carneiro 填詞開端、生理學曲名、Studio R7、2015 首度重發、諮商師受訓、Grenfell、MOBO、圍牆倒下後首張、Anita Lane、911 前錄完、Kaoss Pad、黨歌、Hilliard 委託、Tapscott、Kraftwerk 致敬、Stinson 雛形、慕尼黑錄弦樂倫敦疊、父親嫌沒旋律、首次真管弦樂團、瑞士木屋雨停、人聲編碼器、看科幻片寫歌（LOBF 單一來源）、〈A Real Hero〉、Vince Clarke 與 CS-80。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-100.json`；30 張 30 鍵（無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success，但數分鐘後回讀仍 0/30（值未變），照 rw-080 前例**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r50）WebSearch 合計 73 次（研究層 rw-099 32、rw-100 29，主線 12）。
