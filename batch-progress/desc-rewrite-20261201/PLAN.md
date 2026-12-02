@@ -155,8 +155,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-108 | 經典度≥4（Gary Clark Jr. … Gladys Knight & the Pips） | 30 | r54 | ✅ 上線 30（前台 30；無留置；主線補查 New Direction、Claudine、Neither One of Us；Brassens 2 張、Levert、Gryce／Brown、de Peyer、Oh!、Gisela João 聲音薄寫；Jeru 卡單 1963 實為 1962 錄（未改 seed）；**待店主處理：de Peyer & Amadeus《Mozart: Clarinet Quintet》seed 年份 1968 疑為 1975／76**；CURATED 0） |
 | rw-109 | 經典度≥4（GLAY … Gregory Isaacs） | 30 | r55 | ✅ 上線 30（前台 30；無留置；主線補查 Semut Hitam、Gloria Scott、Graciela Susana、Gorguts、Soon Forward、The Earth Beater；Graciela Susana、Greasy Cafe、God Bless 2 聲音薄寫，Glenn Lewis、Lightfoot 故事薄寫；Greasy Cafe 是泰國唱作人（派工特注誤寫台灣）；CURATED 0） |
 | rw-110 | 經典度≥4（Gregory Isaacs … Gạt Tàn Đầy） | 30 | r55 | ✅ 上線 30（前台 30；無留置；主線補查 Winelight、Novaes、Souzay；Grupo Niche、Guadalcanal、Guarneri、Herbert、Szabados、Wand 聲音薄寫，Trap House、Brom、GusGus 故事薄寫；Novaes 卡單年 1957 無法證實（未改 seed）；CURATED 0） |
-| rw-111 | 經典度≥4（H.O.T. … Haustor） | 30 | | |
-| rw-112 | 經典度≥4（Haustor … Herbert Grönemeyer） | 30 | | |
+| rw-111 | 經典度≥4（H.O.T. … Haustor） | 30 | r56 | ✅ 上線 30（前台 30；無留置；主線補查 Reach Out!、Ebu、Wake Up Everybody、Belafonte／Makeba、Verities & Balderdash；Haranga 三塊、H.O.T. 聲音、Bluiett、Black & Blue、I Miss You 薄寫；**待店主處理：Hank Williams《Hank Williams Sings》seed 年份 1952 疑為 1951**；CURATED 0） |
+| rw-112 | 經典度≥4（Haustor … Herbert Grönemeyer） | 30 | r56 | ✅ 上線 30（前台 30；無留置；主線補查 Electric Hush、Charade、Mensch；Hello Meteor 三塊、Haustor 同名、Hemant Kumar 聲音、Dreamboat Annie 故事薄寫；Central Heating 主打與 Walcha 失明年齡更正；CURATED 0） |
 | rw-113 | 經典度≥4（Herbert Henck … Humpback Oak） | 30 | r57 | ✅ 上線 30（前台 30；無留置；主線補查 True Colours、Handmade、Promise of a Future、Salgán Tango、Pure Ranking；HKE《2047》、Hujan、Hotdog、Salgán 聲音薄寫，Hoody、High Contrast 故事薄寫；Alfvén 卡池未釘錄音只寫作品；CURATED 0） |
 | rw-114 | 經典度≥4（Hunters & Collectors … Immanuel Wilkins） | 30 | r57 | ✅ 上線 30（前台 30；無留置；主線補查 Hurd 2、Ida Cox、Markevitch、Ijahman；Hurd 2、Hux Flux、Ida Cox、Ijahman 聲音薄寫，Ferrer 2 故事薄寫；Friedman 卡年 1936 無出處（實為 1923–31 錄音，未改 seed）；CURATED 0） |
 | rw-115 | 經典度≥4（Immortal Technique … Isis） | 30 | | |
