@@ -1790,3 +1790,49 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-084.json`；30 張 30 鍵（無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段 WebSearch 合計約 72 次（研究層 rw-083 30、rw-084 32，主線 10）。
+## rw-077（30 張，經典度≥4：Baby Huey、Baby Keem、BTO、Backstreet Boys、Backxwash、Bad Dream Fancy Dress、BBNG 2、Badfinger、Bajofondo、Bamboo、Band of Horses、Bangles、Banteay Ampil、Banyen Rakkaen、Barbara、Hannigan 2、Barbecue Bob、Streisand 3、Barenaked Ladies、Barker、Baroness、Barry Brown、Barry Guy 3、Barry White）— r39（claude/desc-rewrite-r39）
+
+- 研究：3 支 Sonnet，WebSearch 11＋14＋7＝32 次；none 0。AllMusic、Pitchfork、Slant、Miami New Times、Billboard 403／402；Discogs API 401；Intakt 專輯頁 404、emanemdisks.com 解析不到（emanemdisc.com 可用）。研究 b 組與 rw-078-b 共用 scratchpad 腳本名撞檔，rw-077-a 被重複追加 14 筆（內容相同），主線依 key 去重。
+- **主線補查**（WebSearch 4 次＋WebFetch，facts 標【主線補查】）：Improvisations Are Forever Now（Emanem 頁：Riverside Studios 一個下午、Hamilton／Cowley 聲音描述）→ 三塊 ok；Not Fragile（維基、Louder、Blogcritics：雙吉他、厚實節奏吉他）→ sound ok；The Icon Is Love（混音前置男中音、1970 年代以來首張普獲好評）；Far East、Choirboys Gas 查無新增。**薄寫上線**：Choirboys Gas（三塊薄）、Far East（故事聲音薄）、Banyen 聲音、Barbecue Bob 故事、Streisand《People》《The Way We Were》聲音、Utility 聲音、Blue Record 故事、Ithaca 故事。
+- 事實裁定：Bad Dream 不寫簽約軼事、Alway 打扮、Catrin Rees；Bajofondo 不寫「取樣 Zitarrosa」；BBNG IV 不寫長笛；Backxwash 不寫「三部曲視角逐部往回推」；Bamboo 不寫 Chris Sy、Watering Hole、賒帳錄音、「菲勞國歌」、製作人；Band of Horses 只寫 Bridwell 曾與團員同在 Carissa's Wierd（不寫鼓手）；Banyen 國家藝術家寫 2013、不寫丈夫；Banteay Ampil 不寫 Rithisen 營地與封底原文；let me tell you 廠牌 Winter & Winter、不寫字數；Crazy Girl Crazy 不寫「生涯第一次」「駐團」，改編寫 Hannigan 與 Elliott 共同；Streisand〈People〉不寫「9 月重錄」（單曲 1963 年 12 月已錄）；Stunt 饒舌即興約四分鐘、約一半入歌（舊稿「三分半」錯）；Far East 不寫 Robbie Shakespeare、管樂、合成器、封底；Barry White 不寫程式鼓、Ocean Way；Blue Record 不寫銷量與週榜。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張 9 處，改動檔 `review-rw-077.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Backstreet Boys《Millennium》 | 刪「首週在美賣出 113.4 萬張」 | 銷量屬雜項 |
+| Bad Dream Fancy Dress《Choirboys Gas》 | 「常被視為對 girl group 刻板形象的拆解」→「也有樂評說這張唱片徹底拆解了…」 | 只有 Melody Maker 一則，不寫成「常被視為」 |
+| Bajofondo、Barbra Streisand Album、Improvisations | 補《》盤名（Improvisations 用原 LP 盤名） | QA |
+| Improvisations | 人名首次用全名；刪「有時聽不出誰是誰」 | 研究稿無此說 |
+| Barenaked Ladies《Stunt》 | 鉤子刪「約四分鐘」，正文「約兩分鐘」→「即興的一半」 | 曲長屬雜項 |
+
+- Baby Huey、Backxwash、Banyen Rakkaen 盤名過長，補《》超過 240，照 rw-069 前例留殘（QA 剩 3 筆無《》）。
+- 其餘逐張四問無改：主唱錄到一半辭世、先寫 beat 再攬全局、Yes《Fragile》玩笑、訴訟後最暢銷、離開基督教、不守音準的二人組、直錄磁帶、首次請歌手、三位製作人、探戈上電子節拍、被 Rivermaya 逐出、ELO 式構想、Prince 送歌、難民營樂隊、華服舞台秀、夢裡的黑鷹、Ophelia 的字、邊指揮邊唱、班鳩掃弦上十二弦、首演前已錄單曲、夜總會現場擱置、主題曲先紅、即興饒舌、功利主義 techno、非金屬製作人、節奏被反覆重用、殘響很短的禮堂、一個下午、畫作與建築、懷舊風潮。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-077.json`；30 鍵 `wrangler@4 kv bulk put --remote`（首送輸出被 npm notice 截斷、重送見 Success），約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
+
+## rw-078（30 張，經典度≥4：Barış Manço、Bat for Lashes、Baths、Batushka、Beach Fossils、Beanfield、Beat Happening 2、Bee Gees、Beenie Man、Beenzino 2、Behemoth、Belcea、Belle and Sebastian 2、Ben E. King、Ben LaMar Gay、Bennie Green、Benny Carter、Goodman、Bergendy、Bergsonist、Berlin、Herrmann、Parmegiani、Purdie、Zimmermann、Bersarin Quartett、Bert Jansch）— r39
+
+- 研究：3 支 Sonnet，WebSearch 7＋11＋13＝31 次；none 0（Bennie Green story none，主線補後 thin）。namu.wiki 本站 403 改 namu.moe；AllMusic、Jazzwise、Qobuz、Progarchives 403／503；Discogs API 401。
+- **主線補查**（WebSearch 7 次＋WebFetch）：Jamboree（維基：暗、dark and sexy、Fisk／Lanegan／Conner、Lunsford 卡弦、Thompson 評）→ story／sound ok；Human Patterns（Exclaim!：九成程式節拍、拉丁骨幹）；B.G. in Hi-Fi（AllMusic：為 12 吋高傳真 LP 重錄、1955 年 3 月前十；單支電容麥、單聲道）→ story ok；Don't Play That Song!（維基製作編曲、Starostin：單曲合集、Drifters 式 doo-wop）→ story／sound ok；Soul Stirrin'（AAJ Davis、Flophouse 同名曲描述；Flophouse 曲目表混到別張，只取描述）；Bergendy 查無匈牙利文樂評。**薄寫上線**：Bergendy《Jazz》180 字、Bersarin Quartett 故事、Bennie Green 故事、Zimmermann／Berlin／Goodman 聲音、Beanfield 故事、Behemoth 故事、Beenie Man 故事。
+- 事實裁定：Manço 只寫年份（1976 年 1 月發行、卡 1975）；Baths 不寫發行日；Beach Fossils 不提鼓手；Beanfield 不寫成員；Jamboree 不寫 Cobain 最愛；Bee Gees 不寫〈Lamplight〉之爭；Behemoth 不寫發行日；Tigermilk 封面是 Murdoch 當時女友、三天錄完（舊稿「團員友人」「五天」錯）；Bennie Green 不寫 Gonzales 唱幾首；Ben LaMar Gay 不寫〈Muhal〉致敬；Goodman 單聲道、不寫 Riverside Plaza Hotel；**Herrmann《北西北》卡上 1980 是 Laurie Johnson 指揮 London Studio Symphony Orchestra 1979 年數位重錄，不是 1959 電影原聲**，正文寫清；Zimmermann 三樂手對應 Ubu／Don Quixote／Molly Bloom（舊稿「五場芭蕾各掛角色」錯），1993 發行年未證實不寫；Parmegiani 首演日期衝突不寫；Purdie 不寫 Beatles 補鼓爭議、盤名照卡單不加「!」；Bersarin 不寫團名誤導、「消失」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 9 處，改動檔 `review-rw-078.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Behemoth《Demigod》 | 「里程碑」→「代表作」 | 禁用套語 |
+| Beat Happening 同名、Dear Catastrophe Waitress、Don't Play That Song!、Bersarin Quartett | 補《》盤名；Beat Happening 刪「1983 到 1985 年間分散於幾處錄成」、DCW 刪「Horn 以電子手法改造聲音聞名，是出人意料的人選」、Ben E. King 刪「編曲多出自 Stan Applebaum」壓回 240 內 | QA |
+| Bat for Lashes《Two Suns》 | 鉤子「另一個自我」→「分身」 | QA 鉤子禁詞誤判（自我） |
+
+- Zimmermann 作品卡盤名過長，照前例留殘（QA 剩 1 筆無《》）。
+- 其餘逐張四問無改：替建國百年寫歌、金髮分身 Pearl、生活聲響剪進節拍、鐘聲與合唱、颶風淹錄音室、程式節拍疊現場鼓、沒有貝斯、變暗、虛構船難、納許維爾提琴、時鐘上的 12、隔七年、死亡金屬領頭、作曲家過世兩週後首演、Horn 經女兒聽到、學院音樂課出唱片、〈Stand by Me〉首次上專輯、七張沒發的專輯、不受 J.J. Johnson 影響、請來 Webster、高傳真重錄、beat 樂團交出爵士、聲音自傳、被禁播的歌、凡丹戈節奏、Sagan 與世界誕生、〈Cold Sweat〉打成爵士放克、三個文學人物、虛構電影配樂、走紅後的新歌。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-078.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success，首讀 0/30（傳播延遲），約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r39）WebSearch 合計 74 次（研究層 rw-077 32、rw-078 31，主線 11）。
