@@ -1355,3 +1355,21 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-067.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 6 處。
+
+## rw-068（30 張，經典度≥4：Yazoo、Mravinsky 2、Yussef Kamaal、Z.Z. Hill 2、ZZ Top、Ärsenik、Μικρούτσικος、Χατζιδάκις 2、Θεοδωράκης & Φαραντούρη、Алиса 2、Пугачёва、Курёхин 2、Соёл Эрдэнэ、คาราบาว、ไมโคร 2、!!!、$uicideboy$、10,000 Maniacs、1000 Eyes、10cc、112、2 Chainz、21 Savage、2NE1）— r34
+
+- 研究：3 支 Sonnet，WebSearch 15＋9＋15＝39 次；none 0（1000 Eyes story none）。AllMusic、Discogs（網頁 403、API 401）、Pitchfork、Slate、Blockdit、Matichon 擋。
+- **主線補查**（WebSearch 4 次＋WebFetch）：Οδός Ονείρων（Sputnik：music hall／抒情／器樂切換、bouzouki、長笛；protothema：不是 Επιθεώρηση）→ sound ok；Pop Mechanics（PointCulture 目錄樂器分工）；ไมโคร《เอี่ยมอ่องอรทัย》（Blockdit 摘要：痛快搖滾與失戀搖滾兩路）；1000 Eyes Bandcamp 404、Μικρούτσικος 編制查無新增。**1000 Eyes《Duality》薄寫 172 字**；Μικρούτσικος、Ο μεγάλος ερωτικός、Μαουτχάουζεν、Mravinsky 5、Пугачёва、Pop Mechanics、ไมโคร 兩張 聲音薄寫。
+- 事實裁定：Mravinsky 8 是 1982 年 3 月列寧格勒現場，Philips／Icone 高半音屬版本差異不寫，舊稿「最後一次的第八號」不寫；Mravinsky 5 卡上 1992 是 Erato 發行年，錄音 1983 年底／1984 年 4 月衝突，寫「1980 年代」；Ärsenik 發行日衝突只寫 1998、不寫 Victoires 入圍；Z.Z. Hill 不寫合約向誰買、「二十世紀最暢銷藍調單曲」；ZZ Top 不寫〈La Grange〉訴訟；Μικρούτσικος 夜數衝突不寫；Χατζιδάκις 舊稿「吉他鋼琴弦樂室內編制」無出處不寫；Pop Mechanics 發行年 1986／87／88 衝突，寫「1980 年代後期 Leo Records 在西方發行」；ไมโคร 冰塊軼事不寫；1000 Eyes 不寫地點、不比 Portishead／山岡晃；2 Chainz 客座與封面、21 Savage 告密者、$uicideboy$「全由 $crim 製作」、2NE1 Gaon 與銷量、10cc 加拿大冠軍不寫。
+- **待店主處理**：Mravinsky《Shostakovich: Symphony no. 5》seed 年份 1992 是 Erato 發行年，錄音在 1983–84（未改 seed）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張 6 處，改動檔 `review-rw-068.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Курёхин《Introduction In Pop Mechanics》 | 「現場錄音」→「由在場者私錄的現場」；刪「全碟是兩段長篇」 | 研究稿 Meduza；軌數雜項 |
+| ไมโคร《ร็อค เล็ก เล็ก》 | 刪「銷量約 100 萬張」 | 與鉤子重複 |
+| Mravinsky 第五號 | 「少數音質良好的立體聲版本」→「才留下…音質良好的立體聲錄音」 | 研究稿原意為他此曲唯一好立體聲錄音 |
+| คาราบาว《เมด อิน ไทยแลนด์》 | 鉤子改「題目是唱片公司老闆出的：…」 | 與 Μικρούτσικος 前四字撞 |
+
+其餘逐張四問無改：藍調歌手碰上合成器手、首演指揮再演、總譜高舉、一個和弦進行、回南方小廠、藍調歌劇、剪接意外、只有一首明亮、送作曲家的禮物、軍政府時期純淨之愛、攝影師領路、集中營戀情、疊上對白、行動錄音車、虛構作曲家、沒有固定成員、空白磁帶出入境、文化部長要披頭四、主唱出走、真人鼓手、堤防新聞、歡快旋律唱虐童、SIGNALIS 作曲者、不是 5cc、被退的歌、trap 翻身、Morgan Freeman 旁白、三首主打。30 張前四字互異。QA 0 問題（Duality 薄寫 172）。
