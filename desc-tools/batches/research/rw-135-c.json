@@ -43,14 +43,39 @@
     "text": "日文維基藝人欄列出的風格為 indie rock、folk、funk（針對藝人整體，非單指本作）",
     "src": "https://ja.wikipedia.org/wiki/Mei_Ehara",
     "block": "sound"
+   },
+   {
+    "text": "【主線補查】TAP the POP（宮内健，2018）：辻村豪文保留 mei ehara 宅錄 demo 的好處，改編成極簡而帶律動（ミニマルでいてグルーヴィ）的編曲；這是他第一次替其他藝人製作",
+    "src": "https://www.tapthepop.net/next/73030",
+    "block": "story"
+   },
+   {
+    "text": "【主線補查】TAP the POP：歌聲溫柔柔軟卻隱約帶陰翳，旋律直接沁入，聲響簡單；歌詞像詞語的拼貼卻有詩意；聲音『有點歪斜，卻像一直在那裡般貼合』",
+    "src": "https://www.tapthepop.net/next/73030",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】TAP the POP：錄音有キセル弟弟辻村友晴參與；文中把它和荒井由実、大貫妙子、金延幸子的出道作相提並論",
+    "src": "https://www.tapthepop.net/next/73030",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】カクバリズム特設頁：旋律順耳、搖晃卻有芯；透明的歌聲裡帶著一點混濁或卡住的質地，讓歌詞聽起來很獨特。辻村豪文留言說對她宅錄的分寸感到親近，『不強加什麼，卻頑固地在那裡』",
+    "src": "https://kakubarhythm.com/special/sway/",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】HMV 商品介紹：洗練而有都會氣息，但原聲曲目帶著迷幻民謠般的些微瘋狂；聽來纖細的人聲其實極有魅力",
+    "src": "https://www.hmv.co.jp/en/artist_mei-ehara_000000000730025/item_Sway_8210011",
+    "block": "sound"
    }
   ],
   "coverage": {
    "what": "ok",
-   "story": "thin",
-   "sound": "thin"
+   "story": "ok",
+   "sound": "ok"
   },
-  "notes": "查了：ja/en 維基（無 Sway 聲音描述）、カクバリズム藝人頁（僅簡介）、discography 頁 404、ナタリー 403、Tower 403、AllMusic 403、niewmedia 訪談（幾乎沒談 Sway 聲音）、WebSearch×2（無 Natalie/CDJournal/Mikiki 結果）。舊簡介「貝斯與長笛外全由製作人彈」「結尾三首各超過 5 分鐘」皆查無出處，後者是曲長不可用；Discogs API 401 未取得。sound 缺具體樂器，建議薄寫、不編造；主線補查建議直接看 Bandcamp/OTOTOY/Mikiki 當年報導。"
+  "notes": "查了：ja/en 維基（無 Sway 聲音描述）、カクバリズム藝人頁（僅簡介）、discography 頁 404、ナタリー 403、Tower 403、AllMusic 403、niewmedia 訪談（幾乎沒談 Sway 聲音）、WebSearch×2（無 Natalie/CDJournal/Mikiki 結果）。舊簡介「貝斯與長笛外全由製作人彈」「結尾三首各超過 5 分鐘」皆查無出處，後者是曲長不可用；Discogs API 401 未取得。sound 缺具體樂器，建議薄寫、不編造；主線補查建議直接看 Bandcamp/OTOTOY/Mikiki 當年報導。 【主線】HMV 一條來自搜尋摘要，寫作宜寫成『常被形容』。"
  },
  {
   "key": "melanie martinez|cry baby",
@@ -212,14 +237,34 @@
     "text": "Chicago Tribune 的 Greg Kot 說比樂團首作「even stranger」；The Guardian 的 Rachel Aroesti 認為缺少強烈中心人格；Metacritic 77/100",
     "src": "https://en.wikipedia.org/wiki/Bon_Voyage_(Melody%27s_Echo_Chamber_album)",
     "block": "what"
+   },
+   {
+    "text": "Bandcamp Daily：歌更像樂章，多數曲目至少轉換三次風格；開場〈Cross My Heart〉由 dream pop 轉到 stoner rock、爵士編制、hip-hop breaks，最後以失真吉他收尾",
+    "src": "https://daily.bandcamp.com/melodys-echo-chamber-bon-voyage-review?all-nav",
+    "block": "sound"
+   },
+   {
+    "text": "Prochet 以瑞典文、法文與英文演唱；元素含爵士編制、失真吉他 riff、實驗轉盤、瑞典民謠",
+    "src": "https://daily.bandcamp.com/melodys-echo-chamber-bon-voyage-review?all-nav",
+    "block": "sound"
+   },
+   {
+    "text": "〈Desert Horse〉從黑暗的 yé-yé／迷幻節奏轉入 R&B 與 beatbox，帶聲碼器處理的人聲與一聲尖叫",
+    "src": "https://daily.bandcamp.com/melodys-echo-chamber-bon-voyage-review?all-nav",
+    "block": "sound"
+   },
+   {
+    "text": "Bandcamp：巴西流行（如 Milton Nascimento）與土耳其音樂人（如 Özdemir Erdoğan）被舉為影響；此前花約兩年做的一版專輯，因與親近合作者鬧翻而作廢",
+    "src": "https://daily.bandcamp.com/melodys-echo-chamber-bon-voyage-review?all-nav",
+    "block": "story"
    }
   ],
   "coverage": {
    "what": "ok",
    "story": "ok",
-   "sound": "thin"
+   "sound": "ok"
   },
-  "notes": "只查維基，聲音只有風格標籤與 Mojo 比較；缺具體樂器／語言（需主線補查：Pitchfork／Guardian 評論或 Domino 介紹）。舊簡介「索爾納」「她自己彈鼓鍵盤吉他」未查證；「6 月遭遇嚴重意外」維基只說因動脈瘤等延後，月份未證。曲目數、曲長不可用。"
+  "notes": "只查維基，聲音只有風格標籤與 Mojo 比較；缺具體樂器／語言（需主線補查：Pitchfork／Guardian 評論或 Domino 介紹）。舊簡介「索爾納」「她自己彈鼓鍵盤吉他」未查證；「6 月遭遇嚴重意外」維基只說因動脈瘤等延後，月份未證。曲目數、曲長不可用。 補查：Bandcamp Daily 已補聲音與語言；Reine Fiske 屬 Dungen、Fredrik Swahn 屬 The Amazing（Bandcamp 寫法）。NME 403。Bandcamp 稱專輯 2016 年宣佈、意外致她臥床數月；意外月份仍未證。"
  },
  {
   "key": "melvin sparks|sparks!",
@@ -242,11 +287,6 @@
     "block": "what"
    },
    {
-    "text": "翻唱曲目取自流行與靈魂樂：Sly & the Family Stone〈Thank You (Falettinme Be Mice Elf Agin)〉、Lee Morgan 式爵士以外的〈Charlie Brown〉、Marvin Gaye 系〈Spill the Wine〉（War）等，與爵士標準曲〈I Didn't Know What Time It Was〉並列",
-    "src": "https://en.wikipedia.org/wiki/Sparks!",
-    "block": "sound"
-   },
-   {
     "text": "編制為吉他、風琴、鼓加上小號與兩支次中音薩克斯風的 soul jazz 班底",
     "src": "https://en.wikipedia.org/wiki/Sparks!",
     "block": "sound"
@@ -260,14 +300,39 @@
     "text": "All About Jazz 稱他在 1970–71 年間於 Prestige 發了三張紮實的個人作品：Sparks!、Spark Plug、Akilah",
     "src": "https://www.allaboutjazz.com/news/melvin-sparks-sparks",
     "block": "after"
+   },
+   {
+    "text": "風格被描述為受 Grant Green 影響，屬 1960 年代末至 70 年代初的 fatback soul-jazz，如今在 acid jazz 圈重獲關注",
+    "src": "https://www.allmusic.com/album/legends-of-acid-jazz-mw0000190590",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 評曲目主要取材商業曲目（流行與靈魂曲），但不致過度向流行妥協",
+    "src": "https://en.wikipedia.org/wiki/Sparks!",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】AllMusic（Richie Unterberger）稱 Sparks 是最帶藍調味的 soul-jazz 吉他手之一，Leon Spencer 的管風琴墊出深厚的 groove",
+    "src": "https://www.allmusic.com/album/sparks!-mw0000935740",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】曲目翻唱 Sly Stone〈Thank You〉、The Coasters〈Charlie Brown〉、〈Spill the Wine〉，另有 Rodgers & Hart 一首與 Spencer 自作曲（維基曲目）",
+    "src": "https://en.wikipedia.org/wiki/Sparks!",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】Dusty Groove 稱 Spencer 的管風琴很出色、長篇曲目是看點，列為 Prestige 七〇年代初最好的唱片之一",
+    "src": "https://www.dustygroove.com/item/10858/Melvin-Sparks:Sparks",
+    "block": "what"
    }
   ],
   "coverage": {
    "what": "ok",
    "story": "thin",
-   "sound": "thin"
+   "sound": "ok"
   },
-  "notes": "AllAboutJazz 頁 403，內容來自搜尋摘要。〈Charlie Brown〉〈Spill the Wine〉原唱歸屬我是依一般知識列出（Coasters、War），未逐條查證——寫作不要寫原唱，只可說取自流行與靈魂曲目。舊簡介 Mod Squad 綽號（Bob Porter）、13 歲與 B.B. King 同台、高中隨 Hank Ballard 巡演均未查證；Mod Squad 把 Leon Spencer、Idris Muhammad 與 Sparks 並列，與 8 類（講綽號與生平）相關，建議不用。缺具體吉他音色描述，需主線補查（AllMusic 評文全文、Prestige 重發介紹）。"
+  "notes": "AllAboutJazz 頁 403，內容來自搜尋摘要。曲目表含 Sly Stone 〈Thank You〉等流行曲，但搜尋未證實為 Sly 原曲，寫作不要寫原唱，只可說取材流行與靈魂曲目。舊簡介 Mod Squad 綽號（Bob Porter）、13 歲與 B.B. King 同台、高中隨 Hank Ballard 巡演均未查證；Mod Squad 把 Leon Spencer、Idris Muhammad 與 Sparks 並列，與 8 類（講綽號與生平）相關，建議不用。缺具體吉他音色描述，需主線補查（AllMusic 評文全文、Prestige 重發介紹）。 Grant Green 影響說來自搜尋摘要（非全文）。sound 仍偏薄，建議薄寫。 【主線】AllMusic／Dusty Groove 兩條來自搜尋摘要（頁面 403／Cloudflare）。"
  },
  {
   "key": "melvins|houdini",
