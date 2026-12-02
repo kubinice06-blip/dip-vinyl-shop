@@ -1333,3 +1333,23 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
+
+## rw-061（30 張，經典度≥4：Hilliard Ensemble 3、Human League、Jesus Lizard 2、Hendrix 2、Kinks 6、The Knife 3、Mothers of Invention、Notorious B.I.G.、Offspring、Pharcyde 2、Pogues 2、Police 4、Pop Group、Pretty Things）— r31（claude/desc-rewrite-r31）
+
+- 研究：3 支 Sonnet，WebSearch 8＋4＋2＝14 次；none 0。AllMusic、Pitchfork、Gramophone 403；Discogs API 401。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：Labcabincalifornia（Labcabin 住所兼錄音室、Q-Tip 帶子）→ story ok；Muswell Hillbillies（都市更新與強制遷居、家族為角色原型）→ story ok；Zenyatta Mondatta 只補到 Summers 延響和弦，**聲音薄寫上線**。Pérotin、Ockeghem、Liar 故事薄寫。
+- 事實裁定：Ockeghem 不是 ECM（EMI Reflexe，Requiem 1984 Temple Church、Mi-mi 1988 Boxgrove）；舊稿「手稿空白頁」「葛利果聖歌補齊」、Mi-mi 解釋不寫；Liar 不寫日期與「唯一一次英國進榜」；Electric Ladyland 不寫夜店巧遇、斷弦、kazoo；Axis 不寫「七曲」；Arthur「年度最佳」是 Greil Marcus 評語，不寫；Goat 不寫〈Mouth Breather〉；Face to Face 不寫「第一張全部自寫」、Mellotron、海鷗；Silent Shout 不寫六座 Grammis、NPR「只有一個人聲」；Shaking the Habitual 不寫「後殖民」；Smash、Life After Death 不寫銷量；Police 不寫埋帶子、hi-hat、二手磁帶；Pogues 不寫「八人」「Chevron 獲延攬」；S.F. Sorrow 不寫影響《Tommy》；Pop Group 不把影響名單歸給 Pitchfork。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-061.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jesus Lizard《Liar》 | 「與前作《Goat》並列為同年代最重要的噪音搖滾唱片」→「緊接在前作《Goat》之後」 | 與《Goat》定位句重複 |
+| Police《Outlandos d'Amour》 | 鉤子刪第二句「他隔天就拿去說服廠牌。」，「錄音」→「早期錄音」 | 鉤子拆兩句、第二句不是講唱片；研究稿 Miles 對早期錄音嗤之以鼻 |
+
+其餘逐張四問無改，研究稿逐條對過：Boxgrove 1988、聲部後段轉高音域、Gesualdo 殺妻與 Classics Today 最完整、Ockeghem 約六位歌者不用顫音、Dare 兩個 17 歲女孩與 Linn LM-1 起手、唯一吉他觸發閘門、Azerrad 膠帶嚎叫、Albini 五六天、Yow 往旁邊跨一步、Redding 派對、五十多個 take 與 Chandler 求去、計程車母帶與熨斗、第一次立體聲 phasing、Arthur 電視劇取消與姊夫原型、Face to Face 音效被唱片公司擋下、割紙盆與 AC-30、1938 年金屬共鳴吉他、Muswell 都市更新、Something Else 樂團排行最低、Silent Shout 變調與類比錄音、Deep Cuts 首作約 1000 張與免費軟體、性別研究課與 Foucault、Zappa 對《Sgt. Pepper》、遇害後 16 天、Smash 約 20 天 2 萬美元、Pharcyde J-Swift 自彈、Q-Tip 帶子與 Labcabin、Ranken 概括樂團生活、Costello 原聘兩首、Koestler 與榮格、Oberheim 音序器、Sting 吹薩克斯風、£1500、Hilversum 稅務、Bovell、早於《Tommy》五個月。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-061.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 1 分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 4 處。
