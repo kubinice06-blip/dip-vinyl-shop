@@ -147,8 +147,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-100 | 經典度≥4（Earl Klugh … Electric Youth） | 30 | r50 | ✅ 上線 30（前台 30；無留置；主線補查 Eddie Taylor、Eddie Floyd、Água e Vinho、Efek Rumah Kaca、East；Água e Vinho 薄寫 179，Earl Sixteen、East、Elecktroids 聲音薄寫；Heaven Up Here 獎項更正為 NME 年度最佳；CURATED 0） |
 | rw-101 | 經典度≥4（Electrico … Enno Poppe） | 30 | r51 | ✅ 上線 30（前台 30；無留置；主線補查 Eluvium 2、En Vogue、Kirkby & Rooley、Eliane Elias；Kirkby、Eliane Elias、Schumann、Eluvium 2 薄寫；CURATED 0） |
 | rw-102 | 經典度≥4（Enrique Iglesias … Estrella Morente） | 30 | r51 | ✅ 上線 30（前台 30；無留置；主線補查 Furrer、Epik High；Furrer、Morente、Royal Ballet Gala、Essential Logic 薄寫；Korngold 禁演年、Enslaved 年齡更正；CURATED 0） |
-| rw-103 | 經典度≥4（Ethel Smyth … Fantastic Negrito） | 30 | | |
-| rw-104 | 經典度≥4（Fantastic Plastic Machine … FKJ） | 30 | | |
+| rw-103 | 經典度≥4（Ethel Smyth … Fantastic Negrito） | 30 | r52 | ✅ 上線 30（前台 30；無留置；主線補查 Fall Out Boy 2、Falco 3、Jochum 第七號；Etnica、Jochum 第五號／Te Deum、Ysaÿe、Olmerová、Demarczyk、EXO 等薄寫；Smyth、Fanny Mendelssohn 作品卡只寫作品；CURATED 0） |
+| rw-104 | 經典度≥4（Fantastic Plastic Machine … FKJ） | 30 | r52 | ✅ 上線 30（前台 30；無留置；主線補查 Elizium；FPM、Fates Warning、Navarro、Fenin、Fricsay、Utrera 姊妹、Fila Brazillia 薄寫；Weingartner 改寫為 1924–40 分次累積；CURATED 0） |
 | rw-105 | 經典度≥4（Fleetwood Mac … Frank Loesser） | 30 | r53 | ✅ 上線 30（前台 30；無留置；主線補查 Skin、Los Angeles、Flux、FSA、BUTTERFLY、Omona Wapi、Four Tops 同名、Torches、Foreigner 同名；Second Album 故事、Guys and Dolls／Corelli《Turandot》聲音薄寫；Fortisakharof 非首次共同名義、Caccini 只寫作品；CURATED 0） |
 | rw-106 | 經典度≥4（Frank Lowe … Front Line Assembly） | 30 | r53 | ✅ 上線 30（前台 30；無留置；主線補查 Where Are You?、One Size Fits All、Stay All Night、FreeTEMPO、Choice；McComb、Choice、Anak、Olympic 聲音薄寫；Frank Wright 是四人無貝斯、Fennell 只寫證實曲目、Brüggen 首發廠牌釘不到；CURATED 0） |
 | rw-107 | 經典度≥4（Frànçois & The Atlas Mountains … Gary Burton & Chick Corea） | 30 | | |

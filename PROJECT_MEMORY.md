@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-103、rw-104 上線（60 張，r52）
+
+- **rw-103**（Ethel Smyth、Etnica、Jochum 4、Ormandy、Ysaÿe、Eva Olmerová、Everclear、Svetlanov、Evoken、Ewa Demarczyk、MacColl、EXO、Explosions in the Sky、Eyedea & Abilities、Eyeless in Gaza、f(x)、Faces、Faith Evans、Faith Hill、Faithless、Falco 2、Fall Out Boy 2、Fanfare Ciocărlia、Fanny Mendelssohn、Fantastic Negrito）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；審稿改 6 張 6 處。MacColl 卡實為 Folkways 1964 Vol. 2 MacColl 獨唱（卡名掛 & A.L. Lloyd，未改 seed）。
+- **rw-104**（Fantastic Plastic Machine、Farmers Manual、Fates Warning、Fats Domino、Fats Navarro、Faust、Fear、Federico Aubele、Feist 2、Fela 2、Weingartner、Fenin、Fennesz、Chaliapin、Fricsay、Fergus McCreadie 2、Utrera 姊妹、Fever Ray、Fields of the Nephilim、Fila Brazillia、Fiona Apple、Fire! Orchestra、First Aid Kit、Fishmans、FKA twigs 2、FKJ）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；審稿改 6 張 8 處。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{3,4}.json,kv-before-rw-10{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 僅剩古典／長盤名無《》與一處鉤子「版本」誤判；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 71 次（研究 65、主線 6）。
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-097、rw-098 上線（60 張，r49）
 
 - **rw-097**（DIIV、Dilated Peoples、Dillinger、Dimenzió、Mitropoulos《Mahler 1》、Dinah Washington、Dinosaur、Dion、dip、Dipset、DIR EN GREY、Dire Straits 3、Disappears、Disclosure、Discordance Axis、Discus、Dismember、Disturbed、Dixie Chicks 4、Gillespie 2、DJ Food、DJ Jubilee、DJ Koze、DJ Pierre）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 20 處（補《》6 張、軌數／軌序雜項、譯名、壓字數）。Dimenzió、CB 200、DJ Jubilee 聲音薄寫。
