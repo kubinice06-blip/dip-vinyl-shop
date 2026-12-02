@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-079、rw-080 上線（60 張，r40）
+
+- **rw-079**（Big K.R.I.T. 4、Betty Davis 3、Betty Wright 3、Beyoncé 2、Big Ass 2、Broonzy 2、Betty Harris、LaVette、Sills、Bhaskara、Bhimsen Joshi、Big Dipper、Big Freedia、Big Moe、Big Sleep、Big Thief、Big Tymers、Horton、Big Youth、Bilal）：研究 3 支 Sonnet（WebSearch 30），主線補查 Big Ass 2、Betty Wright 3；寫作 2 支 Opus；主線審稿改 4 張 5 處（軌數雜項、Bhimsen 鉤子改取專輯概念、Bhaskara 刪單一來源銷量）。《Betty Wright Live》觀眾聲兩來源疑疊錄，寫「標為現場」。
+- **rw-080**（billy woods 3、Charlap 2、Bim Sherman 2、Binary Star 2、Nilsson 2、Biosphere 2、Callahan、Conti《洛基》、Bill Fay、LaBounty、Bill Madison、Monroe、Bill Wilson、Billie Holiday、Bragg、Harper、Idol、Fourth World、Billy Paul、Strayhorn、Binder Quintet、Binker and Moses、Bismillah Khan）：研究 3 支 Sonnet（WebSearch 31），主線補查 7 張；主線審稿改 2 張（Miracle 貝斯歸屬、Maps 年度榜過寬）。Nilsson 兩張是 RCA／EMI 不是 Decca。
+- 無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{79,80}.json,kv-before-rw-0{79,80}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{79,80}*`、onboarding manifest 33 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success（rw-080 首送後回讀未變，重送後一致）、回讀 60/60、front-check 前台 60/60、CURATED 0。WebSearch 73 次（研究 61、主線 12）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-075、rw-076 上線（60 張，r38）
 
 - **rw-075**（Art Bears 3、Piazzolla 3、Arditti 2、Asin 2、Arecibo、Ari Lennox、Ariana Grande、Ariel Pink、Armand Hammer、Arovane、Art Ensemble of Chicago、ARTEMIS、Arthur Alexander、Fiedler、Grumiaux、As Mercenárias、Ash、Ashanti、Gamedze、Ashley Henry、ASKII、Asnaqètch Wèrqu、Assagai、Astral Projection）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處（Ash 榜位鉤子改盤名概念）；主線補查 Hopes and Fears、Libertango、Dancing Galaxy；Guerrero、Arecibo、Fiedler、ASKII、Adiós Nonino 等薄寫。無留置。

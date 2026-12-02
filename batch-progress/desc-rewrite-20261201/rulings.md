@@ -1928,3 +1928,9 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 | billy woods《Maps》 | 「同年進了多份年度榜前三名」→「同年列入 Pitchfork 與 Stereogum 年度榜第 3 名」；刪「woods 把弧線比作英雄旅程」，「重心在途中而不是目的地，最後回到家」→「重心放在旅途本身，結尾回到家」 | 研究稿只證兩份榜單第 3；壓字數 |
 
 其餘逐張四問無改，研究稿逐條對過：末日也是啟示、第一張現場錄音、伯恩斯坦歌本、2.5 萬美元配樂、27 人樂團、Rhodes 與 Gadd／Porcaro、唱片公司說不好賣、Nashville sound 擠壓、敲 Johnston 家門、Carnegie Hall 朗讀、馬雅可夫斯基、太有旋律不算自由爵士、鼓機取代鼓手、最政治化的靈性爵士、360 度涵蓋所有領域、午夜省棚租、帳單裡的美國、Kharms、轟隆節奏裡的甜嗓、孟買弦樂、服刑時成團、500 美元一遍錄成、匈牙利民歌遇自由爵士、兩天錄進母帶、McCandless、認不出的 Nordheim、Turandot 讓她有錢、沒做成的《指環》、紅堡獨立日。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-080.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` 傳播中先 13/30，再跑 **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+- 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
