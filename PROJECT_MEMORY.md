@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-085、rw-086 上線（60 張，r43）
+
+- **rw-085**（Bruno Walter 5、Bruno Mars 3、Built to Spill 3、BTS 2、Budapest String Quartet 2、Burning Spear 2、Bryan Adams、Bryson Tiller、BT、Buddy Rich、Buffalo、Buffalo Tom、Bugge Wesseltoft、BUMP OF CHICKEN、Bun B、Bunk Johnson、Burial、Burna Boy、Burnin Red Ivanhoe）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；Budapest《Haydn Quartets》薄寫 173；審稿改 3 張 6 處。
+- **rw-086**（Butthole Surfers 2、Camarón 2、Cameo 2、Burzum、Busdriver、Bush、Butterfingers、Byron Allen、Byron Janis、Bartók、Bức Tường、C. Ramchandra、C418、Cab Calloway、Cabaret Voltaire、Caifanes、Cal Tjader、Caldera、Calibre、Caligula’s Horse、Calle 13、Calvin Harris、Calypso Rose、Cam'ron、Camera Obscura、Cameron Graves、Camila Cabello）：上線 30；審稿改 6 張 9 處。
+- **待店主處理**：Byron Janis《The Mercury Masters》seed 年份 1962，實為 2023 年 Decca 盒裝（收 1960–64 錄音）（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-08{5,6}.json,kv-before-rw-08{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-08{5,6}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 75 次（研究 64、主線 11）。
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-091、rw-092 上線（60 張，r46）
 
 - **rw-091**（Abbado 3、Clifford Brown 3、Clara Nunes 2、Debussy 2、Coil 2、Commodores 2、Cities Last Broadcast、Clairo、Clara Schumann、Claude François、Clifford Jordan、clipping.、Close Lobsters、Cluster、Clutchy Hopkins、Cocteau Twins、Coldcut、Coleman Hawkins、Collective Soul、Compton's Most Wanted、Supervía、Conflict）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 7 張 12 處（補《》、壓字數、出處不入文）。
