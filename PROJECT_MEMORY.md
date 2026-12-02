@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-133、rw-134 上線（60 張，r67）
+
+- **rw-133**（Marc Houle、Marc Moulin、Wasilewski 2、Belgrave、Marden Hill、Bliziński、Margo Price、Bethânia、Schneider 2、Yudina、Mariah Carey 5、Marian Anderson、Horne、Manson 2、Alsop、del Monaco、Marion Brown 2、Sumner、Marisa Monte 2、Marius Popp、Marj Snyder）：上線 30（重送後回讀 30/30、前台 30/30，CURATED 0）；審稿改 4 張（Houle 鉤子無出處、Marden Hill 比喻、Yudina 前四字撞、Snyder 研究限制進正文）；主線補查 Bliziński、Marden Hill、Popp。
+- **rw-134**（Dresser、Mark Murphy 2、Marlena Shaw、Dietrich、Marlene Kuntz、Maroon 5、Ambrosius、Martha & the Vandellas、Solal、Carthy、Simpson、Topley-Bird、Martinho da Vila、Brabbins、Gaye & Terrell、Halvorson 3、Mary Lou Williams 2、Mary Mary、Masta Ace、Master P、Shipp 2、Gendron、Ravel、Pollini、Mavis Staples）：上線 30（重送後回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張（補《》4、比喻、榜位）；主線補查 Pollini、Shipp。
+- 無留置；無待店主處理。WebSearch 本工作階段 65 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{3,4}.json,kv-before-rw-13{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{3,4}*`、onboarding manifest 31 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題（殘留古典曲目名不加《》照前例）；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-141、rw-142 上線（60 張，r71）
 
 - **rw-141**（Natacha Atlas、Lafourcade、Natalie Cole、Natalie Prass、Nate Morgan、Nate Smith、Milstein、Natural Snow Buildings、Naughty by Nature 2、Nazareth、Makhathini 3、Ne-Yo 2、Ned Doheny、Järvi《Stenhammar 2》、Neil Diamond、NELL、Melba、Nelly 2、Nena、Marriner、New Found Glory、New Risen Throne、NewJeans、Neşet Ertaş、Ngũ Cung）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張 25 處（多為補《》與壓字數；刪 Milstein 未證的作品結構句、NbN 鉤子更正取樣來源）；主線補查 Milstein、Nazareth、Natural Snow Buildings、Natalie Cole。
