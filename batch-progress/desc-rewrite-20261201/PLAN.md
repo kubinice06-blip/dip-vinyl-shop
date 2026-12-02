@@ -153,8 +153,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-106 | 經典度≥4（Frank Lowe … Front Line Assembly） | 30 | r53 | ✅ 上線 30（前台 30；無留置；主線補查 Where Are You?、One Size Fits All、Stay All Night、FreeTEMPO、Choice；McComb、Choice、Anak、Olympic 聲音薄寫；Frank Wright 是四人無貝斯、Fennell 只寫證實曲目、Brüggen 首發廠牌釘不到；CURATED 0） |
 | rw-107 | 經典度≥4（Frànçois & The Atlas Mountains … Gary Burton & Chick Corea） | 30 | | |
 | rw-108 | 經典度≥4（Gary Clark Jr. … Gladys Knight & the Pips） | 30 | | |
-| rw-109 | 經典度≥4（GLAY … Gregory Isaacs） | 30 | | |
-| rw-110 | 經典度≥4（Gregory Isaacs … Gạt Tàn Đầy） | 30 | | |
+| rw-109 | 經典度≥4（GLAY … Gregory Isaacs） | 30 | r55 | ✅ 上線 30（前台 30；無留置；主線補查 Semut Hitam、Gloria Scott、Graciela Susana、Gorguts、Soon Forward、The Earth Beater；Graciela Susana、Greasy Cafe、God Bless 2 聲音薄寫，Glenn Lewis、Lightfoot 故事薄寫；Greasy Cafe 是泰國唱作人（派工特注誤寫台灣）；CURATED 0） |
+| rw-110 | 經典度≥4（Gregory Isaacs … Gạt Tàn Đầy） | 30 | r55 | ✅ 上線 30（前台 30；無留置；主線補查 Winelight、Novaes、Souzay；Grupo Niche、Guadalcanal、Guarneri、Herbert、Szabados、Wand 聲音薄寫，Trap House、Brom、GusGus 故事薄寫；Novaes 卡單年 1957 無法證實（未改 seed）；CURATED 0） |
 | rw-111 | 經典度≥4（H.O.T. … Haustor） | 30 | | |
 | rw-112 | 經典度≥4（Haustor … Herbert Grönemeyer） | 30 | | |
 | rw-113 | 經典度≥4（Herbert Henck … Humpback Oak） | 30 | | |
