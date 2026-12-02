@@ -185,8 +185,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-138 | 經典度≥4（Mistress Mary … Moodymann） | 30 | | |
 | rw-139 | 經典度≥4（Mor Thiam … Muse） | 30 | | |
 | rw-140 | 經典度≥4（Music Emporium … Nat King Cole） | 30 | | |
-| rw-141 | 經典度≥4（Natacha Atlas … Ngũ Cung） | 30 | | |
-| rw-142 | 經典度≥4（Ngọt … Norman Connors） | 30 | | |
+| rw-141 | 經典度≥4（Natacha Atlas … Ngũ Cung） | 30 | r71 | 進行中 |
+| rw-142 | 經典度≥4（Ngọt … Norman Connors） | 30 | r71 | 進行中 |
 | rw-143 | 經典度≥4（Norman Connors … Oliver Mtukudzi） | 30 | | |
 | rw-144 | 經典度≥4（Olivia Dean … Otis Rush） | 30 | | |
 | rw-145 | 經典度≥4（Otis Spann … Patrice Rushen） | 30 | | |
