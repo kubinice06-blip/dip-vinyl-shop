@@ -1334,6 +1334,49 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
 
+## rw-071（30 張，經典度≥4：Hovhaness、Stivell、Alban Berg Quartett 2、Ayler 3、Showdown!、Mangelsdorff、Ciccolini、Aldous Harding 2、Sanz、Gibson、Zemlinsky、Brendel 2、Deller、Ali Akbar Khan、Alice Clark、Alice in Chains 3、de Larrocha 2、Alicia Keys 2、Qasimov 2、Alkaline Trio）— r36（claude/desc-rewrite-r36）
+
+- 研究：3 支 Sonnet，WebSearch 10＋15＋7＝32 次；none 0。AllMusic、Gramophone、Discogs 多半 403。
+- **主線補查**（WebSearch 8 次，facts 標【主線補查】）：Goyescas（Hispavox 1960 年代初首錄、火熱炫技、錄音偏硬）、Iberia（Classics Today 推薦、1972 年 5 月）、Love's Deep Ocean（父女合唱、互接樂句、愛的寓言）→ story／sound ok；Ghosts（Cherry 對比 Ayler、Murray 鼓）→ sound ok；Brendel Schubert（兩輪 Philips 錄音、卡年 1993 對不到單一錄音）；Más（製作人、佛朗明哥／熱帶節奏、Vicente Amigo、Monterrey bulerías 轉 rumba）；Witches' Brew（Wilkinson、Kingsway Hall）；Shree Rag（塔布拉 Shankar Ghosh、日落時辰）。**Deller《Dido》、Brendel Diabelli 聲音薄寫上線**。
+- 事實裁定：Hovhaness、Zemlinsky 為作品卡，寫作品本身；ABQ 不寫團名由來與曲序；Ciccolini 只寫「1980 年代重錄」，不寫分六次、《夜曲》；Showdown! 不寫醞釀三十年；Gibson 不寫與浮士德芭蕾同批人馬；Brendel Schubert 不寫錄音年月地點；Deller 不寫「一句也沒唱」；Shree Rag 塔布拉更正 Shankar Ghosh、不寫「第一位在美國錄印度古典 LP」；Alice Clark 不寫厚重管弦；AIC 不寫榜位銷量、Facelift 不用石膏冰桶軼事；Iberia 不寫錄音日與獎項；Diary 不寫六座城市；Spiritual Music 不寫 Fargana 生年。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 14 處，改動檔 `review-rw-071.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| ABQ Beethoven、Ayler《Ghosts》、Brendel Schubert、Alice Clark、Qasimov《Spiritual Music of Azerbaijan》 | 補《》（「這是…的第一套」→《Beethoven: The Late String Quartets》是…；「這張沒有鋼琴的唱片」→《Ghosts》；等） | QA 無《》 |
+| 同上四張 | 壓字數：ABQ 刪「晚期貝多芬被美化有其風險」「錄音的共鳴稍多」；Brendel 刪「三首聽起來像同一個整體」；Alice Clark「卻不蓋過她控制得宜、帶點沉靜的嗓音」→「不蓋過她的嗓音」；Spiritual Music 刪「中亞音樂系列」「系列介紹蘇聯時期斷裂的傳統」「通常越唱越強、越唱越高」 | 補《》後超過 240 |
+| Qasimov《Love's Deep Ocean》 | 鉤子「亞塞拜然人用葡萄葉把餡料包起來，Alim Qasimov 說他的歌詞也這樣寫」→「就像亞塞拜然菜用葡萄葉把餡料包起來，這張的歌詞把愛包進寓言裡」；第二句補主詞、刪重複的寓言 | 葡萄葉比喻出自樂評 Ken Hunt，不是 Qasimov 自述（研究稿 c） |
+| de Larrocha《Goyescas》 | 「重音與樂句常被認為勝過她 1977 年…的 Decca 重錄」→「比她 1977 年…的 Decca 重錄更火熱」 | 「勝過」只一位樂評（MusicWeb Woolf），多數樂評偏好 Decca 版；不給「常被認為」 |
+
+其餘逐張四問無改，研究稿逐條對過：Stokowski 休士頓首秀與 NBC 轉播、雙重賦格改自 1936 四重奏與五支法國號、Philips 單曲換專輯與十二位樂手、Gramophone 1985 首套全上 CD、Mozart 1994 成套與 Teldec 舊錄、Ghosts 兩版與 Peacock 開場、Love Cry 兄弟最後同錄與電子大鍵琴、Judson Hall 無觀眾與〈La Marseillaise〉、Telecaster／Stratocaster 與 1986 葛萊美、六位客人的二重奏、一週四千張、Rockfield 一個月、Party 布里斯托與 Parish、Monterrey bulerías、Witches' Brew 曲目與 Wilkinson、Zemlinsky Tagore 七首與簧風琴、Diabelli「所謂的圓舞曲」與 Vox、Mary Thomas、St. Paul's Chapel 與微分音、Record Plant 兩天、AIC 同名 drop D 與不用節拍器、Bogner 改裝 Marshall 與 glam metal 對照、Jar of Flies 一週與弦樂四重奏、Iberia 四次錄音與十度、Keys 皇后區地下室與 Chopin、Diary 取樣與 Brahms、hal、Nusrat 題獻、Skiba／Andriano。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-071.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote`（輸出被 `tail` 截掉沒看到 Success 行；以回讀為準）→ 約 20 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+
+## rw-072（30 張，經典度≥4：All Saved Freak Band、Alpha、Mouzon 3、Altan Urag、Alton Ellis、Alva Noto、Alvvays、Alèmayèhu Eshèté 2、Amadeus Quartet 3、Amadou & Mariam、Amaro Freitas、Akinmusire 4、America、Amerie、Amon Düül、Amon Düül II、Amy Beach、Amy Winehouse、Amyl and the Sniffers、Ana Moura、ANARCHY、Anathema）— r36（claude/desc-rewrite-r36）
+
+- 研究：3 支 Sonnet，WebSearch 8＋11＋14＝33 次；none 0。AllMusic、Pitchfork、Discogs、Progarchives、Natalie 多半 403。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：Mind Transplant（Bolin／Ritenour 分攤吉他、Mouzon 兼合成器、相對《Spectrum》讓 Bolin 當主角）→ story／sound ok；Essence of Mystery（1972 年底 A&R 錄音、Larry Willis 電鋼琴、Ron Wynn 評語）→ sound ok；Altan Urag 搜尋查無這張的樂評，只補樂器編制。**Altan Urag（207 字）、Amadeus《Schubert: String Quintet》、ANARCHY 聲音薄寫上線**。
+- 事實裁定：All Saved Freak Band 不寫 Tom Miller 上《Life》、「死了三人」；Mouzon 不寫「下一個黑人超級巨星」廣告；Sunday Coming 不寫 1994 年的〈Joy in the Morning〉與共同掛名；Éthiopiques 22 違規錄音者是製作人 Amha Eshèté，不是歌手；Éthiopiques 9 年份依維基與 AllMusic 寫 2001（卡年 2000，未改 seed）；Amadeus 五重奏第二大提琴 Robert Cohen、1986 年倫敦錄音，不寫 Rostropovich、舊稿場地年份；Welcome to Mali 不寫 Tunde Adebimpe、Santigold；Akinmusire《Tender Spot》是第五張錄音室專輯（非 Blue Note 第五張）、《Rift》不寫曲數；Amon Düül 不寫「分裂前錄音」「製作人未經同意發行」「磁帶處理」；Amy Beach 愛爾蘭曲調數不講死；ANARCHY 不寫「沉穩厚重」「17 歲總長」；Amerie 不寫「兩三小時完成」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-072.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Éthiopiques 22 | 「帶顫抖般的拖音，像 Elvis 用阿姆哈拉語唱歌」→「…，常被拿來和 Elvis 相比」 | 比喻句（PopMatters 原話）改平實 |
+| America 同名 | 「樂團是英國音樂產業推出的」→「由倫敦的經紀人與製作人一手推出」；刪「專輯隨即登上 Billboard 200 冠軍五週」 | 評語式說法改成研究稿具體事實（Dexter、Samwell）；榜位雜項 |
+| Ana Moura《Desfado》 | 刪「專輯拿下葡萄牙榜冠軍與六白金」 | 榜位銷量雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：Glenn Schwartz 與 Rock The World 自家廠牌、兩位車禍成員題獻、Sylvia Plath 與 Bacharach／Legrand 取樣、Electric Lady 與 Moog、AllMusic「最好的 fusion 錄音之一」、McCoy Tyner 鼓手與 tabla／Mellotron、Foal's Been Born 與民族音樂班同學、Coxsone 與〈These Eyes〉、Uni 三部曲與 208 個縮寫、Chad VanGaalen 與 Polaris 決選、Derg 1974 與 Amha Records 打破壟斷、計程車司機之子與 James Brown 封號、Amadeus 1947–1987 未換團員、〈皇帝〉持續低音克制、Schidlof 過世與少一人即解散、〈Sabali〉Albarn 與 kora、Baquaqua 與 Tereza de Benguela、Vanguard 新曲雙碟、奧克蘭仕紳化與 Rhodes、〈Rollcall for Those Absent〉與 OSSO、Monk 大賽與 Moran 共製、倫敦 Trident 錄音與《Sgt. Pepper》、Rich Harrison 七首與 The Meters breakdown、公社不必會樂器與錄出三張份、三位團員各主導一面與《Chamsin》、Dvořák 主張與 1896 BSO 首演、19 歲與 Sinatra 雙關、封城倉庫與 AIR Awards、Henson Studios 與 Herbie Hancock、少年院與 ZEEBRA、《Alternative 3》與 Patterson 最後一張。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-072.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；30 秒後首讀 0/30（傳播延遲，未重寫），再等 90 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
+- 本工作階段（r36）WebSearch 合計 76 次（研究層 rw-071 32、rw-072 33，主線 11）。
 ## rw-069（30 張，經典度≥4：311、5uu's、6LACK、702、808 State、8Ball & MJG 2、:Of the Wand & the Moon:、:wumpscut:、A Filetta、APBS、A Silver Mt. Zion、ATCQ 2、AWVFTS、A$AP Rocky、a-ha、A. R. Rahman、A.R. Kane、Aaliyah 2、Ab-Soul、Abbey Lincoln、Abbhama、Abdel Halim Hafez、Abdullah Ibrahim 2、AC/DC 2、ASMF Chamber Ensemble）— r35（claude/desc-rewrite-r35）
 
 - 研究：3 支 Sonnet，WebSearch 13＋11＋11＝35 次；none 0（Ibrahim《Africa - Tears and Laughter》story none）。AllMusic、Sputnik、Prog Archives、Qobuz 403；**Discogs API 本日回 401**（不再是免 token 突破口，rw-070 起派工詞註明不用）。

@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-071、rw-072 上線（60 張，r36）
+
+- **rw-071**（Ayler 3、Alice in Chains 3、ABQ 2、Aldous Harding 2、Brendel 2、de Larrocha 2、Alicia Keys 2、Qasimov 2、Hovhaness、Stivell、Showdown!、Mangelsdorff、Ciccolini、Sanz、Gibson、Zemlinsky、Deller、Ali Akbar Khan、Alice Clark、Alkaline Trio）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 14 處（5 張補《》並壓字數、Love's Deep Ocean 葡萄葉比喻是樂評說的不是本人、Goyescas「常被認為勝過 Decca」改）；Deller《Dido》、Brendel Diabelli 聲音薄寫。無留置。
+- **rw-072**（Akinmusire 4、Mouzon 3、Amadeus Quartet 3、Alèmayèhu Eshèté 2、Amon Düül／II、All Saved Freak Band、Alpha、Altan Urag、Alton Ellis、Alva Noto、Alvvays、Amadou & Mariam、Amaro Freitas、America、Amerie、Amy Beach、Amy Winehouse、Amyl and the Sniffers、Ana Moura、ANARCHY、Anathema）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處（Elvis 比喻句、America 榜位與評語式說法、Desfado 銷量）；Altan Urag、Amadeus 五重奏、ANARCHY 聲音薄寫；Éthiopiques 9 seed 年 2000 疑為 2001（未改）。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-07{1,2}.json,kv-before-rw-07{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-07{1,2}*`、onboarding manifest 同步 29 處。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 `wrangler@4 kv bulk put --remote`、回讀 60/60、front-check 前台 60/60。WebSearch 76 次。
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-069、rw-070 上線（60 張，r35）
 
 - **rw-069**（Tribe 2、Aaliyah 2、8Ball & MJG 2、Abdullah Ibrahim 2、AC/DC 2、311、5uu's、6LACK、702、808 State、:Of the Wand & the Moon:、:wumpscut:、A Filetta、APBS、A Silver Mt. Zion、AWVFTS、A$AP Rocky、a-ha、Rahman《Bombay》、A.R. Kane、Ab-Soul、Abbey Lincoln、Abbhama、Abdel Halim Hafez、ASMF Mendelssohn）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 8 處；A Silver Mt. Zion 盤名 86 字無《》留殘。
