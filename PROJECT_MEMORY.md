@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-047、rw-048 上線（60 張，r24）
+
+- **rw-047**（Madonna 5、貝多芬作品卡 5、Lynyrd Skynyrd 3、Maanam 2、Machito 2、Magazine 2、Mahmoud Ahmed 2、Maná 2、Artaud、Paêbirú、Lunatic、Lustmord、Mahavishnu、Makaveli、Mankunku）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 處；主線補查 Paêbirú；貝多芬 5 張只寫作品不掛錄音；舊稿錯：Skynyrd 團名年、Magazine 鍵盤手 Formula、Ere Mela Mela 混入 1978 曲、Mankunku 重發廠。無留置。
+- **rw-048**（Argerich 7、Mary J. Blige 6、Callas 5、Marvin Gaye 4、Pollini 3、Massive Attack 2、Hamelin、Kubišová、Marty Robbins）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 13 處（多為古典曲名補《》與壓字數）；主線補查 Kubišová；Callas 5 張身分逐張釘定；Argerich Rachmaninoff 3 是 1982 柏林現場（卡單 1995 為 DG 發行年）。**待店主處理：Kubišová《Songy a balady》seed 年份 1970 疑為 1969。**
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-04{7,8}.json,kv-before-rw-04{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-04{7,8}*`、onboarding manifest 同步 21 處（15＋6）。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 49 次（研究 47、主線 2）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-041、rw-042 上線（60 張，r21）
 
 - **rw-041**（James Taylor 3、Janet Jackson 4、JAY-Z 3、Jefferson Airplane 3、Jaga Jazzist 2、Jawbreaker 2、Bock & Harnick 2、Brel、Thibaud & Cortot、Carr、Baker、Heifetz、Horenstein、Jarre、Morton、Jerry Lee Lewis 等）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處（JT 廠牌鉤子、Reasonable Doubt 無據評價）；主線補查 Surrealistic Pillow、Volunteers、Fiddler、Brel；The Pearls、She Loves Me、Brel、Carr 聲音薄寫。無留置。
@@ -91,7 +98,7 @@
 
 - **rw-017**（角松敏生 3、譚詠麟 4、越美晴 2、鄧麗君 2、鈴木弘 2、趙一豪、郭英男、野孩子 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 5 處；主線補查 趙一豪、生命之環（Apple Music 編輯介紹）、Gold Digger／Sea Breeze（Mikiki）、ディランにて、niyago、咒語、夜官巡場；《長江水》薄寫。
 - **rw-018**（閃靈 4、陳明章 3、陳慧嫻 2、陳綺貞 2、電気グルーヴ 2、東邪西毒、無間道、非常階段、頭脳警察 等）：上線 30（回讀 60/60、前台 30/30，CURATED 0），審稿改 7 處；主線補查 東邪西毒、Sunglow、華盛頓砍倒櫻桃樹、我是雷光夏、華麗的冒險；天蠶變、陳慧嫻 2、阮嘸 等聲音薄寫。無留置。
-- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{7,8}.json,kv-before-rw-01{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{7,8}*`、onboarding manifest 同步。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-01{7,8}.json,kv-before-rw-01{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-01{7,8}*`、onboarding manifest 同步 21 處（15＋6）。
 - **驗證**：QA 0 問題（殘留為日文原題、盤名、金庸寫法誤報）；`kv-token-check` exit 0，KV 120 鍵 bulk put Success、回讀逐字一致、front-check 前台 60/60。WebSearch 約 105 次（研究 83、主線 22）。
 - **待店主處理**：鈴木良雄《Touch of Rain》seed 年份 1985，MusicBrainz 首發 1986-03-21（簡介寫 1986）；陳小雲《舞女》seed 年份 1984，中英文維基 1985（簡介寫 1985）。seed 未改。
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-019、rw-020 上線（60 張，r10）
@@ -132,7 +139,7 @@
 - **範圍**：經典度≥4 層尾段（The June Brides … Young Jeezy）、CJK 層（Youth Lagoon … 林強）與「其餘」層開頭（桑原あい … Abdullah Ibrahim Trio），8 批 × 50 張，全部改稿上線，unchanged 0。
 - **審稿**：主線逐張審，共改 44 處（037:6、038:5、039:3、040:2、041:7、042:6、043:6、044:9）。主要是殘留曲長／盤號／復刻版本、鉤子與正文重複、殘句、假名與中文間多餘空格。
 - **新裁定**（寫進 `rulings.md` pl-041）：舊稿只有單一來源的評價（某報紙、某網站、某樂評），寫作層只能刪或保留「有樂評稱」程度，**不得升格成「常被視為」**；pl-044 起派工詞已加這句。
-- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-03{7,8,9}.json,review-pl-04{0..4}.json,kv-before-pl-0{37..44}.json}`、`desc-tools/batches/{cards,output}/pl-0{37..44}*`、onboarding manifest 同步。
+- **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-03{7,8,9}.json,review-pl-04{0..4}.json,kv-before-pl-0{37..44}.json}`、`desc-tools/batches/{cards,output}/pl-0{37..44}*`、onboarding manifest 同步 21 處（15＋6）。
 - **驗證**：每批 QA 硬傷僅剩誤報（器材「N 軌」、日文漢字、舊稿年份轉寫）；KV bulk put Success、回讀逐字一致（CJK 批含 desc4，pl-042 57 鍵、pl-043 100 鍵、pl-044 88 鍵）；前台 400/400，CURATED 0。pl-042 Ακρίτας 一度以 241 字寫入，當場壓到 239 重寫。
 
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-003、rw-004 上線（60 張，s2）
@@ -190,7 +197,7 @@
 ### 2026-12-01｜dip-vinyl-shop｜desc-polish s2：pl-005～012 上線 400 張
 
 - **範圍**：一般卡簡介輕修線（不上網、只刪改現行句子）第 2 個工作階段，經典度≥4 層 Andy Stott … Dock Boggs，8 批 × 50 張。
-- **做法**：每批 2 支 Opus 寫作（各 25 張）→ `pl.mjs qa` → 主線逐張審（換掉拿封套、藝名、單曲冷知識、客座名單、曲長當材料的鉤子；刪軌序、版本差異、日期到日）→ KV bulk put → 回讀 → 前台比對 → manifest 同步。
+- **做法**：每批 2 支 Opus 寫作（各 25 張）→ `pl.mjs qa` → 主線逐張審（換掉拿封套、藝名、單曲冷知識、客座名單、曲長當材料的鉤子；刪軌序、版本差異、日期到日）→ KV bulk put → 回讀 → 前台比對 → manifest 同步 21 處（15＋6）。
 - **結果**：400 張改稿全上線（KV 400 鍵 desc2），回讀 400/400、前台 400/400、CURATED 0；審稿改 50 處（各批明細見 `rulings.md`）；manifest 同步 218 處。寫作層 flag 3（Aerial 重複卡兩張數字不一致→都拿掉數字；AWB「同名單曲」）。
 - **QA 誤報照收**：國字年份轉阿拉伯數字（Indestructible、Blues-ette）、器材「16 軌錄音機」、Current 93 三島忌日（就是故事本身）。
 - **主要檔案**：`batch-progress/desc-polish-20261201/{PLAN.md,rulings.md,review-pl-005～012.json,kv-before-pl-005～012.json}`、`desc-tools/batches/{cards,output}/pl-005～012*`、onboarding manifest 多檔。
