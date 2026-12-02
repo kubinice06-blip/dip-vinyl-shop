@@ -1353,3 +1353,28 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-061.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 1 分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 4 處。
+
+## rw-062（30 張，經典度≥4：Prodigy、Replacements 3、Rolling Stones 7、Roots 2、Slits、Spinners 2、Staple Singers 2、Stooges、Sugarcubes、Triffids、Weeknd 3、Who 3、Monk 3）— r31
+
+- 研究：3 支 Sonnet，WebSearch 3＋3＋2＝8 次；none 0。AllMusic、Pitchfork、Sputnik 403；Discogs API 401。
+- **主線補查**（WebSearch 7 次，facts 標【主線補查】）：After Hours（EW／Rolling Stone／Stereogum：80 年代 synth-pop、Max Martin 與 OPN）→ sound ok；Tim（混音貝斯大吉他小、Chilton 試錄、2023 Stasium 重混）；Let It Be（只補到更幽默多樣）；Things Fall Apart（Electric Lady、Soulquarians 協力、Dilla 影響打鼓）；Mighty Love（Sigma 常駐樂手）；Soul Folk in Action（第一張 Stax、Cropper、〈The Weight〉）；It's Monk's Time（錄音日期與 Riley 加入）。**Let It Be、Tim 聲音薄寫，Out of Our Heads、Mighty Love、Soul Folk in Action、It's Monk's Time 故事薄寫上線**。
+- 事實裁定：Prodigy 寫回應法案但註明 Howlett 不想政治化；Hot Rocks 母帶是 1960 年代母帶；Let It Be 不寫收音機命名說法；Pleased to Meet Me 不寫《Where's Bob?》；Let It Bleed 不寫 Jones 被開除與過世日期；Sticky Fingers 不寫 69 週、Wild Horses 給 Parsons；Tattoo You 不寫「巡演檔期」；Spinners 寫 Smith 與 Wynne 並列主唱；undun 主角姓 Stevens、不寫 25 歲；Stooges 不寫「Cale 首次製作」「Lou Reed 衣櫥混音」；Be Altitude 管樂是後來疊錄；Soul Folk 不寫 MG's 伴奏；Sugarcubes 不寫「自己製作」；Quadrophenia 不寫發行日；Starboy 不寫門縫；Born Sandy 不寫盤名取自未收錄的歌；Sell Out 不寫上法院；Tommy 不寫美國榜位。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 處（含壓字數），改動檔 `review-rw-062.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Stones《Hot Rocks》 | 刪「專輯在美國賣出逾 1200 萬張。」 | 銷量雜項，地位已在鉤子 |
+| Spinners《Spinners》 | 鉤子「Atlantic 旗下任挑一團」→「Atlantic 旗下的 R&B 團體任挑一組」；刪「專輯登上 Soul LP 榜冠軍。」 | 研究稿 Bell 從 R&B 名單挑；壓字數 |
+| Stones《Tattoo You》 | 鉤子「將近十年份」→「橫跨 1972 到 1980 年」；刪「再補唱」「也有 Mick Taylor 的吉他」 | 研究稿 session 年份；壓字數 |
+| Spinners《Mighty Love》 | 刪「專輯拿下 R&B 專輯榜冠軍，是他們連續第二張。」 | 243 字超長；榜位雜項 |
+| Staple Singers《Be Altitude》 | 刪「常被視為他們這時期最好的一張」→「由 Al Bell 製作與編曲」；「Al Bell 在 Muscle Shoals 錄下」→「Muscle Shoals 的節奏組錄下…他再到孟菲斯疊上」 | 「最好」無具名出處；研究稿節奏由 Muscle Shoals Rhythm Section 錄、Bell 在 Ardent 疊錄 |
+| Stooges | 刪「發行時只到美國專輯榜第 106 名。」 | 榜位雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：Criminal Justice Act、Howlett 不想政治化、第一次編排歌與曼陀林十二弦、三人編制與 Memphis Horns、Dickinson 管風琴、Tommy Erdelyi 與原版混音、Jimmy Miller 首次製作、Jones 西塔琴與卡帶錄音機、Bach Choir 與 Merry Clayton、Jagger 現在的律動與 Mesa/Boogie、最低沉最藥味與 Muscle Shoals、ABKCO 聖誕檔期與樂團未參與、第一支美國冠軍單曲、Kimsey 三個月與浴室殘響、約 145 首選 14、Redford Stevens 倒敘與 Sufjan、Bovell 與 Budgie、五人輪流主唱、金恩遇刺同年與〈Long Walk to D.C.〉、錄音期間現寫三首與 Cale 混音被退、Birthday 後大廠沒給主導權、Norton 開錄前三天、Parkdale 氣球屋與 Polaris 入圍、凌晨三點到五點、Bowie 與 Prince、海盜電台與 8 月立法、Meher Baba 與 Lambert 取名、ARP 2500 與自學大提琴、Hawkins 與 Coltrane 七重奏、Five Spot、無伴奏鋼琴起頭與 Planer 晚期最好之一。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-062.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 1 分鐘內回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
+- 本工作階段（r31）WebSearch 合計 32 次（研究層 rw-061 14、rw-062 8，主線 10）。
