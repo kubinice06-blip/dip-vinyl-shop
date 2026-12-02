@@ -177,8 +177,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-130 | 經典度≥4（Lorraine Ellison … Luedji Luna） | 30 | | |
 | rw-131 | 經典度≥4（Luiz Bonfá … Maddy Prior & June Tabor） | 30 | | |
 | rw-132 | 經典度≥4（Madlib … Marc Anthony） | 30 | | |
-| rw-133 | 經典度≥4（Marc Houle … Marj Snyder） | 30 | | |
-| rw-134 | 經典度≥4（Mark Dresser … Mavis Staples） | 30 | | |
+| rw-133 | 經典度≥4（Marc Houle … Marj Snyder） | 30 | r67 | ✅ 上線 30（前台 30；無留置；主線補查 Bliziński、Marden Hill、Marius Popp；Yudina 薄寫 199，Anderson、Horne、Snyder、del Monaco、Sumner 等薄寫；CURATED 0） |
+| rw-134 | 經典度≥4（Mark Dresser … Mavis Staples） | 30 | r67 | ✅ 上線 30（前台 30；無留置；主線補查 Pollini／Quartetto Italiano、Shipp《EPR》；Dresser、Marlena Shaw、Dietrich、Gaye & Terrell、Mary Lou Williams 2 聲音薄寫；Ravel 只寫作品；CURATED 0） |
 | rw-135 | 經典度≥4（Max Romeo … Meshell Ndegeocello） | 30 | | |
 | rw-136 | 經典度≥4（Meshell Ndegeocello … Mieczysław Kosz） | 30 | | |
 | rw-137 | 經典度≥4（Mieczysław Weinberg … Mississippi John Hurt） | 30 | | |

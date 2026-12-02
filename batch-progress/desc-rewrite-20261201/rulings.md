@@ -3014,3 +3014,28 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-133.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote`，首送回讀 0/30，照前例**重送同一檔**（Success）後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
+
+## rw-134（30 張，經典度≥4：Mark Dresser、Mark Murphy 2、Marlena Shaw、Dietrich、Marlene Kuntz、Maroon 5、Marsha Ambrosius、Martha & the Vandellas、Solal、Carthy、Martin Simpson、Topley-Bird、Martinho da Vila、Brabbins《Gothic》、Gaye & Terrell、Halvorson 3、Mary Lou Williams 2、Mary Mary、Masta Ace、Master P、Shipp 2、Gendron、Ravel《Daphnis》、Pollini & Quartetto Italiano、Mavis Staples）— r67
+
+- 研究：3 支 Sonnet，WebSearch 9＋14＋10＝33 次；none 0。AllMusic、jazzmusicarchives、Nova Brasil 403，Hyperion 頁只抓到導覽列，NPR 503。
+- **主線補查**（extended WebSearch 4 次＋curl，facts 標【主線補查】）：Pollini／Quartetto Italiano（Le Deblocnot'：DG 向 Philips 借來四重奏、1979 年 1 月、行板浪漫而嚴謹、諧謔曲鋼琴斷奏與犀利弦樂、錄音極佳）→ story、sound ok；Shipp《Expansion, Power, Release》（Free Jazz Collective：相較 2019 新作明顯近歌曲形式）。Dresser（找到的是 2014 現場評論，不屬本盤，不採）、Marlena Shaw（只有 Yanow 與 liner notes）補查無新料。**薄寫上線**：Dresser 聲音（以整體獨奏手法寫，不寫拾音器）、Marlena Shaw、Dietrich、Maroon 5、Martinho、Gaye & Terrell 聲音，Shipp《EPR》聲音（三人一貫聲音），Mary Lou Williams 2 張聲音。
+- 事實裁定：Ravel 卡池未釘錄音，只寫作品；Gendron 不寫 Prades、1945；Maneri 寫小提琴（維基兩張皆 violin）；Mavis 不寫 Nels Cline；Masta Ace 不寫廠牌倒閉原因；Master P 聲音用 PopMatters 808／Casio，不用舊稿「陽光放克」；Stolen Moments 不寫〈Birdland〉開錄前兩天抽掉；Kuntz 不寫「出院後親自指點」；Dietrich 不寫「最後一場」；Topley-Bird Mercury 為入圍；Martinho 不寫五百大名次；Gaye & Terrell 錄音橫跨 1966–67、含 Terrell 早先獨唱母帶；Dragon's Head 舊稿曲序錯；Solal 不寫九一一。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張，改動檔 `review-rw-134.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Mark Murphy《Stolen Moments》 | 「這張同名專輯」→「同名專輯《Stolen Moments》」；刪〈Birdland〉未獲授權一句 | 補《》；授權雜項 |
+| Dietrich《in London》 | 「它 1965 年發行」→「《Marlene Dietrich in London》1965 年發行」；刪雜耍開場與舞群換裝、男歌手的歌；「合作的最後一個演出季」→「最後一季」 | 補《》，壓回 240 |
+| Solal《NY-1》 | 補《》盤名；刪「克服航班受阻」「2003 年由 Blue Note 發行」；首夜一句與節奏一句精簡 | 補《》，發行雜項，壓回 240 |
+| Martin Carthy 同名 | 「這張 1965 年的同名首作由他」→「《Martin Carthy》是他 1965 年的同名首作，自彈」；刪 Paul Simon 嫌隙 2000 年化解 | 補《》；人際軼事與專輯無關 |
+| Mavis Staples | 「悶燒般的嗓音」→「嗓音」 | 比喻 |
+| Master P《Ghetto D》 | 「第二週衝上」→「登上」 | 榜位細節 |
+
+其餘逐張四問無改，研究稿逐條對過：Dresser 按點上下兩音與悼 Mingus、Clarke–Boland 八人與科隆第四天、Nelson 填詞擱近十年與 12/8、Blue Note 首位女歌手與蒙特勒首秀、Yanow「幾乎每個音都彎」、Bacharach 遮住音域與 Seeger／Dylan、〈Sonica〉宣言與鼓棒學自 Sonic Youth、Jane 命名與 The Police、Floetry 後自寫自製與〈Sour Times〉、〈Jimmy Mack〉擱兩年與 merengue 節拍、Stewart shuffle、Carthy 只唱英格蘭老歌與 Swarbrick、BBC Radio 2 最佳專輯與 lap steel、Tricky〈Ragga〉與 Homme、軍政府否決森巴與 cuíca／法國號、54 行譜表與台外銅管、Funk Brothers、Halvorson 三張（疫情鉛筆譜紙與 Mivos、加密歌詞與 Kidambi 卡納提克、吉他貝斯鼓與 Sharrock 刮奏）、Williams 掌控與 Coltrane 浪潮、無調落到放克與 McCoy Tyner、讚美詩配世俗節拍與 Mayfield 取樣、出獄青年進嘻哈學校與 jeep beat、PopMatters「又響又快又失控」、無鼓近歌曲形式、十二段組曲補〈Solitude〉、Edison Award 與 spiccato、〈日出〉山洞露水與無詞合唱、五位義大利人與 1980 解散、A.V. Club「歷久而非復古」。QA 殘留：Gendron、Pollini 盤名是曲目名，照前例不加《》。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-134.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，兩次回讀 0/30，照前例**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 21 處。
+- 本工作階段（r67）WebSearch 合計 65 次（研究層 rw-133 25、rw-134 33，主線 7）。
