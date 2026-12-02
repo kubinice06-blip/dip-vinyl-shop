@@ -925,3 +925,27 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-039.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀遇快取舊值，約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
+
+## rw-040（30 張，經典度≥4：Hugh Mundell 2、Héroes del Silencio 3、I Musici、IAM 2、Ice Cube 2、Il Balletto di Bronzo、In Flames、Infected Mushroom 2、Interpol 2、INXS、Isaac Hayes 5、Itzhak Perlman 3、Jackson Browne 3、Jacques Brel 2）— r20（claude/desc-rewrite-r20）
+
+- 研究：3 支 Sonnet，WebSearch 6＋8＋10＝24 次；none 無。AllMusic、Gramophone、Presto、Prog Archives、Sputnik、Pitchfork 多 403，部分評語取搜尋摘要。
+- **主線補查**（extended 2 次）：Mundell《Time and Place》補 Reggae Vibes「首作自然延伸、歌聲更成熟」與 Pablo 私下嫌隙仍共同製作、Mun Rock 自家廠牌；Ice Cube《AmeriKKKa's Most Wanted》補 Spin 訪談「複雜的 funk」與 Sputnik 對 Bomb Squad／Sir Jinx 節拍的描述（寫作層已併入）。《Antics》story、Perlman《Paganini》story／sound、《Berg》sound、Hayes《Movement》《Truck Turner》story、Brel《Les Marquises》sound 薄寫。
+- **Isaac Hayes《Shaft》與《Shaft: Music From the Soundtrack》是同一張 1971 原聲（MusicBrainz 只有一個專輯級 release group edb44be8-a63e-3ebf-bff0-959fd37c3bc5），卡池重複**。本批兩張都上線，內容區隔：《Shaft》寫配樂來由與孟菲斯重錄，另一張寫聲音構成。**合併或下架其中一張屬卡池結構，列待店主處理。**
+- 事實裁定：I Musici 寫 1959 年 Felix Ayo 立體聲重錄（1955 單聲道一句帶過），不寫 Bachzaal 與銷量；《El espíritu del vino》鍵盤是 Copi Corellano（舊稿誤 Manzanera）；《Senderos》不寫銷量；《AmeriKKKa's》不寫「電椅獨白開場」；IAM《Ombre》不寫軌數與銷量；Mundell 不寫律師家庭、Joe Gibbs 結識；《The Jester Race》不寫 Gelotte「首度入團」；Infected Mushroom 不寫 YoYo 廠牌、生年、Enzyme、「退伍後」；《Antics》不寫巡演試演；《Shaft》寫他本想演主角（舊稿「起初不想接」相反）；《Kick》不寫榜位認證；《Paganini》不寫 Heifetz／Menuhin 錄曲數、三天倫敦，Gramophone 兩條疑評他人錄音不用；《Mendelssohn/Bruch》不寫 Grubb；《Late for the Sky》不寫 Runyon 火災；《The Pretender》寫 Phyllis Major 自殺、全碟只有一首寫於她死後；Brel《N°4》不寫 Au Rêve 與 Gabriello；《Les Marquises》鐵箱寄給評論人、不寫預訂數。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 處，改動檔 `review-rw-040.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Perlman《Paganini》 | 鉤子「二十四首隨想曲，他當成一整套來錄，而不是挑幾首炫技」→「二十六歲那年，Itzhak Perlman 把 Paganini 的二十四首隨想曲一次錄齊」，第二句改「這份 1972 年為 EMI 錄的《24 Caprices》全集，是他……」，刪重複的「這份錄音」 | 原鉤子無出處（暗承已刪的 Heifetz／Menuhin 比較）；研究稿 Warner／維基：1972 年 26 歲 |
+| Perlman《Berg》 | 「Alban Berg 小提琴協奏曲」→「Berg《小提琴協奏曲》」 | 作品名缺《》 |
+| Perlman《Mendelssohn / Bruch》 | 「Mendelssohn 小提琴協奏曲與 Bruch 第一號」→「Mendelssohn 與 Bruch 的《小提琴協奏曲》」 | 作品名缺《》 |
+| Brel《N°4》 | 「這是他 1959 年」→「《N°4》是他 1959 年」 | 盤名缺《》 |
+| Interpol《Antics》 | 鉤子「主唱就在錄音室餐廳裡架起小房間住下」→「樂團就在錄音室的餐廳裡架起一間小錄音房」 | 研究稿：餐廳架 Pro Tools 小房間、Banks 住在屋裡，原句混成一件事 |
+
+其餘逐張四問無改，研究稿逐條對過：十六歲與八首自寫、Manzanera 先看過現場、Benasque 閉關與 Ezrin 洛杉磯、「過度之路」巡演、十二人無指揮與 ClassicsToday「存世最久」、紐約版重做 80%／24 天與兒童故事唱片取樣、雙專輯與 1972 聲光秀取樣、Dre 原想製作與紐約 Greene Street、死亡／生命兩面與《Boyz n the Hood》、地球最後一人三次相遇、兩把主奏和聲、九年古典鋼琴與 doom metal、160 BPM 與果阿、911 後兩個月 Bridgeport 與關燈唱、雪梨等計程車、毛片與孟菲斯重錄與 2014 國家錄音登記簿、hi-hat 與 Charles Pitts wah-wah、Larry Shaw 定名與 Portishead 取樣、John Blair 小提琴、女聲喊名與 flanger 鋼琴、1978 年 11 月 Symphony Hall、Abbey Road 第一錄音室、六週與前作一半預算、Geffen 為他開 Asylum、Landau 剛做完《Born to Run》、快到唱不下去與 ondes Martenot、每天最多兩首與四十人樂團一次錄完。30 張前四字互異。QA 0 問題。
+
+### 上線（rw-040）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-040.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（Paganini 審稿後續修一處，整檔重 put 一次，亦 Success）；回讀遇快取舊值，數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- 本工作階段（r20）WebSearch 合計 62 次（研究層 rw-039 34、rw-040 24，主線 4）。

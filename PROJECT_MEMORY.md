@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-039、rw-040 上線（60 張，r20）
+
+- **rw-039**（Górecki／Zinman、Karajan 12、Herbie Hancock 5、Hole 3、Horace Silver 9）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 11 處（多為作品名補《》、鉤子雜項詞）；卡拉揚 7 張故事、Serenades、Silver 4 張、《The Piano》聲音薄寫。
+- **rw-040**（Hugh Mundell 2、Héroes del Silencio 3、I Musici、IAM 2、Ice Cube 2、Il Balletto di Bronzo、In Flames、Infected Mushroom 2、Interpol 2、INXS、Isaac Hayes 5、Perlman 3、Jackson Browne 3、Brel 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處；Paganini、Berg、Les Marquises、Truck Turner 薄寫。
+- **待店主處理**：Isaac Hayes《Shaft》與《Shaft: Music From the Soundtrack》是同一張 1971 原聲（MB 單一 release group），卡池重複，兩張暫以不同側重上線。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{39,40}.json,kv-before-rw-0{39,40}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{39,40}*`、onboarding manifest 同步。
+- **驗證**：QA 0 問題；`kv-token-check` exit 0、KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 62 次（研究層 58、主線 4）。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。
