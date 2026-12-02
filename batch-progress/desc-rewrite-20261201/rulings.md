@@ -2151,3 +2151,26 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-080.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` 傳播中先 13/30，再跑 **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
+
+## rw-105（30 張，經典度≥4：Fleetwood Mac 3、Floating Points、Florence + the Machine、Flower Travellin' Band、Flume、Flux of Pink Indians、Flying Lotus、Flying Saucer Attack、Foals、Fontaines D.C.、Foo Fighters、Foreigner 2、Forests、Fortisakharof、Foster the People、Fotheringay、Four Tops 3、fox capture plan、Foxes in Fiction、Francesca Caccini、Guccini、Franco & Tabu Ley、Corelli、Bretschneider、Loesser）— r53（claude/desc-rewrite-r53）
+
+- 研究：3 支 Sonnet，WebSearch 6＋5＋11＝22 次；none 0。Pitchfork、AllMusic、Guardian、Tower、triple j 403。
+- **主線補查**（WebSearch 9 次＋WebFetch，facts 標【主線補查】）：Flume《Skin》（NME、Interview、TIME、Complex：隨機器、面對面合作、墨西哥）、Flying Lotus《Los Angeles》（Groove.de：城市對出生年、1Xtra 每週首播、聲音）、Flux（Punknews、Won't Be Governed：Rimbaud 剪回授串曲、聲音、掩體地圖）、FSA（維基、官方 Bandcamp：螺絲起子刮弦、rural psychedelia）、fox capture plan（ナタリー、Mikiki：弦樂從《ヤメゴク》配樂延伸、三部作終章）、Omona Wapi（Steve Pick、Amazon 編輯評）、Four Tops 同名、Torches、Foreigner 同名 → story／sound 升 ok。**薄寫上線**：Four Tops《Second Album》故事、Loesser《Guys and Dolls》聲音（只有歌詞方言）、Corelli《Turandot》聲音（只寫嗓音）。
+- 事實裁定：Fortisakharof《1900?》**不是**兩人首次共同名義（1988《Stories from the Box》已合作），舊稿英文盤、Foreign Affair、詞曲分工無出處不寫；Caccini 卡池未釘錄音，只寫作品（1625 佛羅倫斯、Ariosto 題材、降／升記號對應女／男角色）；Corelli《Turandot》寫 1965 EMI、Molinari-Pradelli、羅馬歌劇院樂團與合唱，不寫「在歌劇院錄音」「1966 首發」；Flux 年份照卡單 1982（維基作 1983 年 1 月），不寫月日；不寫：Tusk 道奇球場 112 人銅管、1975 同名「十天、20 倍」、Lungs 撞 Michael Jackson 回榜、FSA 手繪標籤與首批 1000 張、Loesser 連演場數與 Grammy 名人堂、Guccini「二十分鐘寫完」、Foxes in Fiction 城市數與總長、fox capture plan Oricon 名次與錄音室數、Forests「邪典英雄」、Foo Fighters「只留兩首」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 11 處，改動檔 `review-rw-105.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Frank Bretschneider《Rhythm》 | 鉤子「曲名借自科幻小說篇名，聲音卻一點都不冷。」→「早年只玩正弦波與白噪音的 Frank Bretschneider，這次把重心交給節拍。」；正文刪重複的「他早期以正弦波與白噪音為素材，這張改以」、「東德出身的電子音樂人 Frank Bretschneider」→「這位東德出身的電子音樂人」 | 鉤子取曲名體例屬雜項，改取聲音轉向（研究稿 sound 條）；壓回 228 |
+| Forests《Spending Eternity…》 | 「這是新加坡三人團…元旦發行」→ 補《》全名、刪「元旦」；刪「從寫到錄約花兩年，」「，歌詞取材朋友與自己的經歷」 | QA 無《》；壓字數 |
+| Four Tops《Still Waters Run Deep》 | 「這張…製作人是 Norman Whitfield 的長期夥伴 Frank Wilson」→「《Still Waters Run Deep》…製作人是 Frank Wilson」 | QA 無《》；「Whitfield 長期夥伴」只有維基一句，且非本張重點 |
+| Flume《Skin》 | 鉤子「隨機跑二十分鐘」→「的隨機器跑上一陣」 | QA 鉤子雜項誤判（分鐘），改寫避開 |
+| Foster the People《Torches》 | 「那首歌」→「〈Pumped Up Kicks〉」；刪「，Foster 與多位製作人合作完成」 | 點名單曲；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：加州搭檔轉流行搖滾、左右聲道吉他對決、面紙盒小鼓與 140 萬美元、被森林吞沒的鳥、五年剪貼簿、日本製造在多倫多錄、倫理主張的盤名、城市對出生年、螺絲起子刮弦、沼澤般的放克、東京與《阿基拉》、婚姻破裂的冬天、縮編四人、試唱唱 Jones 的舊歌、奈良便利商店、以色列夏天、上班時錄的歌、只留一張的 Denny 樂團、Stubbs 音域上緣、拍手與低音薩克斯風、連兩年下滑、第一次請弦樂、弟弟與好友過世、第一部女性歌劇、寫「根」、兩位宿敵、Nilsson 配 Corelli、Loesser 詞曲一手包。Elaenia「RA 年度最佳」、Then Play On「Peter Green 最後一張原創」、Made in Japan「Japrocksampler 第 18」、FSA「Fact 最佳後搖滾 20 張」皆對應研究稿。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-105.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（首次輸出被 npm 訊息截斷，重送同一檔確認 Success）；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
