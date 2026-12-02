@@ -129,8 +129,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-082 | 經典度≥4（Blossom Dearie … Bobby Womack） | 30 | | |
 | rw-083 | 經典度≥4（bodyslam … Boyz II Men） | 30 | | |
 | rw-084 | 經典度≥4（BOØWY … Brown Eyed Soul） | 30 | | |
-| rw-085 | 經典度≥4（Bruno Mars … Burning Spear） | 30 | | |
-| rw-086 | 經典度≥4（Burzum … Camila Cabello） | 30 | | |
+| rw-085 | 經典度≥4（Bruno Mars … Burning Spear） | 30 | r43 | ✅ 上線 30（前台 30；無留置；主線補查 jupiter、There's Nothing Wrong With Love、M 144；Budapest《Haydn Quartets》薄寫 173，Buddy Rich、Bun B、Bunk Johnson、Burnin Red Ivanhoe 聲音薄寫；CURATED 0） |
+| rw-086 | 經典度≥4（Burzum … Camila Cabello） | 30 | r43 | ✅ 上線 30（前台 30；無留置；主線補查 Bartók at the Piano、Tâm hồn của đá、Calle Real、Navrang、Calibre；Bartók、Bức Tường、Butterfingers、Navrang、Calibre 聲音薄寫；**待店主處理：Byron Janis《The Mercury Masters》seed 年份 1962 實為 2023 盒裝**；CURATED 0） |
 | rw-087 | 經典度≥4（Camilla George … Cassandra Wilson） | 30 | | |
 | rw-088 | 經典度≥4（Cassandra Wilson … Chambao） | 30 | | |
 | rw-089 | 經典度≥4（Chamillionaire … Cher） | 30 | | |

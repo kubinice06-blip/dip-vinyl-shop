@@ -1762,3 +1762,28 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-085.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 16 處。
+
+## rw-086（30 張，經典度≥4：Burzum、Busdriver、Bush、Butterfingers、Butthole Surfers 2、Byron Allen Trio、Byron Janis、Bartók、Bức Tường、C. Ramchandra、C418、Cab Calloway、Cabaret Voltaire、Caifanes、Cal Tjader、Caldera、Calibre、Caligula’s Horse、Calle 13、Calvin Harris、Calypso Rose、Cam'ron、Camarón 2、Cameo 2、Camera Obscura、Cameron Graves、Camila Cabello）— r43
+
+- 研究：3 支 Sonnet，WebSearch 10＋13＋11＝34 次；none 0。AllMusic、Discogs、Sputnik、Progarchives、Qobuz、BBC、Guardian、Pitchfork、NME 擋。
+- **主線補查**（WebSearch 5 次＋curl 抓頁，facts 標【主線補查】）：Bartók at the Piano（RYM、AllMusic、Classics Today：1981 Hungaroton、唱片／紙捲／現場來源、Szigeti 1940 音樂會、音質不一）→ what ok；Bức Tường（VnExpress：第一張專業製作的越南搖滾專輯、歌詞天真的批評）；Calle Real（Paco de Lucía 基金會：三首 bulerías、Lorca tanguillos、Benavent 貝斯、Dantas 首次 cajón、Amargós 弦樂）→ sound ok；Navrang（樂迷部落格：舞蹈曲段、流行到古典、Asha Bhosle 取代 Lata）；Calibre（搜尋摘要：jazzstep、〈Say If You Love〉陰暗靈魂樂，寫成「被形容為」）。Bartók、Bức Tường、Butterfingers、Navrang、Calibre 聲音 依研究稿薄寫。
+- 事實裁定：Burzum 不寫刑案；Byron Janis《The Mercury Masters》是 2023 年 Decca 盒裝（1960–64 Mercury 錄音），卡單年 1962 與發行年不符，正文寫成盒裝、未改 seed；Bartók 收錄日期館藏到 1940 與盤名 1945 衝突，照盤名寫 1920 到 1945，rubato／19 世紀風格寫成聽者看法；Bức Tường 成團學校是 Đại học Xây dựng（舊稿「建築大學」錯，正文不寫）、「北方第一張搖滾團 CD」寫成樂團自述；Navrang 無台灣通行譯名只用原名；C418 遊戲用台灣譯名《當個創世神》；Cab Calloway 舊稿 Chu Berry、Hinton、Cole、Gillespie 屬 1930 年代後期不寫，「Brunswick 收齊」錯；Cabaret Voltaire 單曲名次兩說不寫；Caifanes 不寫 Eno／Manzanera 人選與認證；Caldera 不寫 Dunn 合成器獨奏；Calibre 不寫 EBTG 重混，廠牌是 Creative Source（Signature 2003 年才成立）；Caligula’s Horse 不寫「四章各講一位藝術家」；Soy gitano 是 Royal Philharmonic Orchestra（派工特注誤寫倫敦愛樂，研究層更正），Lorca 曲只寫〈Nana del caballo grande〉；Calle Real 舊稿駐唱十二年等不寫；Word Up! 不寫「Blackmon 包辦製作貝斯鼓」；Planetary Prince 不寫 Mack Avenue 與錄音天數；Camera Obscura 不寫 Lloyd Cole 要純演奏版；Calypso Rose 不寫 Manu Chao 混音、WOMEX；Locust Abortion Technician 不寫兩房、積蓄。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 9 處，改動檔 `review-rw-086.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bartók《Bartók at the Piano》 | rubato 一句改成「有聽者認為」；補音質一句；刪 Szigeti 一句壓回 217 | 出處是留言者；壓字數 |
+| Caldera《Sky Islands》 | 鉤子由團名改為「首作靠打擊樂、第二張改往放克弦樂合成器」；正文補樂團組成 | 團名屬雜項 |
+| Calibre《Musique Concrète》 | 鉤子改寫通順、主詞明確 | 語句 |
+| Calypso Rose《Far from Home》 | 「他回頭補唱三首」→「Manu Chao…加入自己的人聲」；刪一句壓字數 | 指代錯成製作人 |
+| Calle 13 | 「也指向」→「同時指向」 | 連用「也」 |
+| Butthole Surfers《Locust Abortion Technician》 | 「八軌盤帶機」→「盤帶錄音機」 | QA 鉤子雜項誤判 |
+
+其餘逐張四問無改：一人包辦樂器、快嘴刮碟、太美國要拉回英國、grunge 流行、工具棚、只留一張、第一位赴蘇交流、作曲家坐到琴前、北方第一張 CD、詩人的繆思、鋼琴回響、忘詞即興 hi-de-ho、不適合跳舞的 machine funk、團員不再說話、DJ 唸不出原名、Cage 命名、概念四章、警衛的問句、麥克風交給別人、三小時談話、喜歡哪個拍子、吉他和擊掌、交響樂團重錄、合成器站到前面、鼻音對甜嗓、斯德哥爾摩兩週、宇宙戰爭、〈Havana〉延後專輯。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-086.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- 本工作階段（r43）WebSearch 合計 75 次（研究層 rw-085 30、rw-086 34，主線 11）。
+- **待店主處理**：Byron Janis《The Mercury Masters》seed 年份 1962，實為 2023 年 Decca 盒裝（收 1960–64 錄音）（未改 seed）。
