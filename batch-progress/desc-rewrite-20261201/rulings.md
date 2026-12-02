@@ -1797,6 +1797,7 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-086.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - 本工作階段（r43）WebSearch 合計 75 次（研究層 rw-085 30、rw-086 34，主線 11）。
 - **待店主處理**：Byron Janis《The Mercury Masters》seed 年份 1962，實為 2023 年 Decca 盒裝（收 1960–64 錄音）（未改 seed）。
+
 ## rw-091（30 張，經典度≥4：Cities Last Broadcast、Clairo、Clara Nunes 2、Clara Schumann、Debussy 2、Claude François、Abbado 3、Clifford Brown 3、Clifford Jordan、clipping.、Close Lobsters、Cluster、Clutchy Hopkins、Cocteau Twins、Coil 2、Coldcut、Coleman Hawkins、Collective Soul、Commodores 2、Compton's Most Wanted、Supervía、Conflict）— r46
 
 - 研究：3 支 Sonnet，WebSearch 9＋11＋9＝29 次；none 0。AllMusic、Pitchfork、Slant、Sputnik、Gramophone、Discogs API 擋。
@@ -1835,6 +1836,7 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-092.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 16 處。
 - 本工作階段（r46）WebSearch 合計 73 次（研究層 rw-091 29、rw-092 39，主線 5）。
+
 ## rw-089（30 張，經典度≥4：Chamillionaire、Change、Changmo、Chanticleer、Chanté Moore 2、Chapterhouse、Aznavour、Brackeen、Bradley、Charles Brown、Dutoit《三角帽》、Earland、Gayle、Gerhardt Korngold、Kynard、Mingus《Cornell 1964》、Rosen《Night Fantasies》、Tolliver 2、Haden & Metheny、Parker 2、Diz 'n Bird、Chavez、Chaweewan Dumnern、Khaled & Boutella、Carmichael、Cher 2）— r45（claude/desc-rewrite-r45）
 
 - 研究：3 支 Sonnet，WebSearch 11＋12＋14＝37 次；none 只有 Aznavour sound。AllMusic、Pitchfork、Gramophone、Discogs、namu.wiki 403／擋。
@@ -1854,6 +1856,7 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-089.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
+
 ## rw-090（30 張，經典度≥4：Cheryl Lynn、Chet Baker、Chet Faker、Cheval de Frise、A.R.C.、Chico Buarque、Chico Science、Chillies、Chris Connor、Chris Dave、Stapleton、Christ.、Ludwig《大地之歌》、Christian Death、Aguilera《Stripped》、Christine and the Queens、Christine Jensen、Dohnányi《Lulu》、Rousset《Rameau》、Christopher Cross、Christy Moore、Chronixx、Chubb Rock、Chuck Berry 4、Chuck Brown、Ciara、Cirkus）— r45
 
 - 研究：3 支 Sonnet，WebSearch 12＋9＋9＝30 次；none 0。AllMusic、Pitchfork、Gramophone、Discogs、Progarchives 403。
@@ -2014,6 +2017,7 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-076.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段（r38）WebSearch 合計 83 次（研究層 rw-075 39、rw-076 37，主線 7）。
+
 ## rw-083（30 張，經典度≥4：bodyslam、bohemianvoodoo、Bohren & der Club of Gore 2、Martinů、Bola、Bolt Thrower 2、Bombino、Bonanza Banzai 2、Bone Thugs-n-Harmony、BONES、Boney M.、Bong Peñera、Bonny Light Horseman、Booba、Booker Ervin、Booker Little、Booker T. & the MG's、Bootsy 3、Boris、Borodin Quartet、Bossacucanova、Boston、boygenius、Boyz II Men 2）— r42（claude/desc-rewrite-r42）
 
 - 研究：3 支 Sonnet，WebSearch 13＋11＋6＝30 次；none 0。AllMusic、Pitchfork、NPR、Tower、ナタリー 多數 403／503。
@@ -2247,6 +2251,7 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-108.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 16 處。
 - 本工作階段（r54）WebSearch 合計 77 次（研究層 rw-107 33、rw-108 34，主線 10）。
+
 ## rw-109（30 張，經典度≥4：GLAY、Glenn Lewis、Gloria Estefan、Gloria Scott、God Bless 2、Gojira、Gold Panda、Gong 2、Goo Goo Dolls、Goran Bregović、Gordon Lightfoot、Gorguts、Gracie Abrams、Graciela Susana、Grand Funk Railroad、Grand Puba、Grannie、Grant Green、Grażyna Bacewicz、Greasy Cafe、Green Day、Green on Red、Green Velvet、GREENMACHiNE 2、Piatigorsky／Heifetz、Gregory Isaacs 2）— r55（claude/desc-rewrite-r55）
 
 - 研究：3 支 Sonnet，WebSearch 9＋11＋11＝31 次；none 只有 Graciela Susana sound（主線補後升 thin）。AllMusic、Pitchfork、Progarchives、Tower、Treblezine、Suara Merdeka 403。
@@ -2518,6 +2523,7 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-100.json`；30 張 30 鍵（無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success，但數分鐘後回讀仍 0/30（值未變），照 rw-080 前例**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r50）WebSearch 合計 73 次（研究層 rw-099 32、rw-100 29，主線 12）。
+
 ## rw-103（30 張，經典度≥4：Ethel Smyth、Etnica、Jochum 4、Ormandy、Ysaÿe、Eva Olmerová、Everclear、Svetlanov、Evoken、Ewa Demarczyk、MacColl、EXO、Explosions in the Sky、Eyedea & Abilities、Eyeless in Gaza、f(x)、Faces、Faith Evans、Faith Hill、Faithless、Falco 2、Fall Out Boy 2、Fanfare Ciocărlia、Fanny Mendelssohn、Fantastic Negrito）— r52（claude/desc-rewrite-r52）
 
 - 研究：3 支 Sonnet，WebSearch 10＋15＋6＝31 次；none 0。AllMusic、Gramophone、Pitchfork、Empik、namu.wiki 403；Discogs API 需 token。
@@ -2616,6 +2622,58 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-114.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 14 處。
 
+## rw-121（30 張，經典度≥4：Jorja Smith、Hofmann、Josef K、Krips、Lhévinne、Suk & Katchen、Jarman、Szigeti、Josey Wales、Joshua Bell、Joshua Redman、José James、José José、Nunes Garcia、Journey 2、Joy Division、Joyce、Jr. Walker、Juice WRLD、Juilliard SQ、Juj、Juju、Julia Jacklin、Julian Cope、Julien Baker、June of 44、June Tabor 2、Jungle）— r61（claude/desc-rewrite-r61）
+
+- 研究：3 支 Sonnet，WebSearch 11＋15＋13＝39 次；none 0。AllMusic、Pitchfork、Juno、RYM、Gramophone 403／被擋；Discogs API 回 401（要驗證）。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Suk & Katchen（NPR：不炫技、Kingsway Hall；Gramophone：滑音極節制；MusicWeb：多年首選）；José José《Secretos》（La Nación 2024：Alejandro 要他收短句尾長音、第十九張、到西班牙合作）；Joyce《Feminina》（Rolling Stone Brasil：商業上最成功、合寫者）；Juj《Walnut》（HW&W 廠牌頁：第三張、距《Slack》兩年、效果／反拍／ambient，舊稿「蝴蝶球」其實出自廠牌頁 knuckleball，但屬修辭不用）。**薄寫上線**：Hofmann、Krips 故事；Lhévinne、Suk & Katchen 故事與聲音；José James 故事；Jorja Smith、Josey Wales、《Secretos》、《Feminina》、Jr. Walker 聲音；Juj、June Tabor《Ashes and Diamonds》故事與聲音；《Substance》故事。
+- 事實裁定：《Secretos》發行年寫 1983（卡單 1984，西英維基與 La Nación 一致，未改 seed），不寫銷量；Hofmann 這場只是他在 Casimir Hall 的最後一場（1946 年卡內基還有一場），不寫日期、刻錄經過；Krips 不寫錄音場地（Walthamstow／Kingsway 衝突）與日期；Lhévinne 舊稿「其餘兩片是雙鋼琴與鋼琴卷」錯（是廣播與私人錄音，鋼琴卷另一系列）；Szigeti 的《Contrasts》是 1940 年 5 月紐約 Columbia 錄音，國會圖書館是 4 月的奏鳴曲獨奏會（舊稿混淆）；Jarman 不寫 Koester 製作；Jorja Smith 不寫 BRIT、Mercury 得主（舊稿「The 1975 奪獎」錯，2018 得主是 Wolf Alice）；José James 不寫簽約日、Conan、Tyner 巡演；Nunes Garcia 不寫「官方沒採用」「加爾默羅第三會委託」、不寫廠牌；《Escape》不寫父親叮嚀；Jr. Walker 不寫 Marsh 引語；Juice WRLD 不寫只演一次、85% 版稅；Juilliard 不寫發行日與片數（兩說）；Julian Cope 錄音在劍橋 Spaceward（舊稿沃里克郡錯），不寫龜殼、全裸、215 英鎊；June Tabor 不寫「十八歲、鎖浴室兩星期」，只寫在浴室練裝飾音；Julien Baker 不寫 6131 下架重做母帶。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 張 11 處，改動檔 `review-rw-121.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Krips《Schubert 9》 | 鉤子「發行隔年，它就被評為…」→「1959 年的樂評就說它是唱片上最好的舒伯特第九，立體聲也格外出色。」 | 研究稿只有 High Fidelity 1959 年 12 月，「發行隔年」無出處 |
+| Lhévinne《The Complete Recordings》 | 鉤子「技巧驚人的…錄音由 Marston 收成三片全集」→「除了鋼琴卷，Josef Lhévinne 留下的錄音都收進這三片。」 | 鉤子以發行廠為材料；研究稿：鋼琴卷在另一系列 |
+| Suk & Katchen《Brahms: Violin Sonatas》 | 鉤子「錄完…全集，Katchen 接著找 Suk」→「替 Decca 錄過一整套 Brahms 獨奏鋼琴作品的 Julius Katchen，在這裡和小提琴家 Josef Suk 合作。」 | 先後與因果無出處 |
+| José James《No Beginning No End》 | 鉤子「Blue Note 首作把…」→「hip-hop 節拍、爵士轉折與經典 R&B 的情感，被 José James 放進同一張唱片。」，第二句補《》與 Blue Note；刪「編制精簡，」「另有民謠式的原聲吉他歌與小編制弦樂」壓回 240 | 廠牌當鉤子；全文無《》 |
+| José José《Secretos》 | 「十首歌的詞曲、編曲與製作」→「作曲、編曲與製作」 | 研究稿：部分歌詞由 Alejandro 的妻子或女兒合寫 |
+| Josey Wales 同名 | 第二句補《》；刪「他先在 U-Roy 的音響系統出身，再到 Lawes 的 Volcano 走紅」壓字數 | 全文無《》；U-Roy 師承後文已寫 |
+| Journey《Frontiers》 | 鉤子「Journey 把鍵盤推到了吉他前面」→「Journey 的鍵盤聲蓋過了吉他」 | 研究稿是 AllMusic 的聽感，不是樂團意圖 |
+| Joy Division《Substance》 | 「四首非專輯單曲、大部分 B 面」→「非專輯單曲、大部分 B-side」（fix-spacing 補空格） | QA 軌數；B 面誤判 |
+| June Tabor《Ashes and Diamonds》 | 「小提琴與 合成器和鋼琴」→「小提琴、合成器與鋼琴」 | 多餘空格 |
+
+- Suk & Katchen 是作品卡（盤名即曲目），照前例不加《》（QA 剩 1 筆無《》）。
+- 其餘逐張四問無改，研究稿逐條對過：語音備忘錄、16 到 21 歲、〈Sirens〉取樣、貴族從不匆忙、面臨解職、醋酸盤雜音、「flat and disinfected」、比利時兩天重錄、Ross 的 funk 刷弦、Decca tree、Pathé／Victor、Worcester 現場、〈冬風〉、NPR 不炫技、Gaddy 唯一錄音、〈Non-Cognitive Aspects of the City〉、Szigeti 去信 Goodman 委託、降調弦、U-Roy chatting、不走 slackness、奧斯卡配樂、Chaconne 擴成協奏曲、每首喚起一種情緒、Mehldau／McBride／Blade、Palladino 共同製作、Hindi Zahra、收短尾音、Maria I 與母親同時過世、Kyrie 近 Mozart、Cain 一下午合寫、Fantasy 現場同步、板式殘響、只會兩個調吹〈Road Runner〉、freestyle 錄成、Carter 坐開、兩座普立茲、間奏如排練、Juju 改名 Oneness of Juju、Pharoah〈Black Unity〉、Burke Reid 三週、鋼琴悶音收呼吸、Brian Wilson 照片、Spaceward、教會電台訊號滲入、Bob Weston、樓梯與鋼管打擊、Anne Briggs EP、fRoots 30 週年派對、GTA 每首一部電影、J Dilla 質地。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-121.json`；30 鍵（desc2，無 CJK、無既有 desc4）`wrangler@4 kv bulk put --remote` Success（第一次輸出被截斷看不到結果，重送同一檔親眼看到 Success，冪等）；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+
+## rw-122（30 張，經典度≥4：Junior Byles、Junior Delgado、Junoon、Jurassic 5、Justin Bieber、Justin Hurwitz、Justin Timberlake、Jutta Hipp、Jóhann Jóhannsson 3、K-Ci & JoJo、K. Leimer、Ka 2、Kaiser Chiefs、Kalacakra、Kalpataru Tree、Kalyanji-Anandji 2、Kamaal Williams、Kamasi Washington、Kanda Bongo Man、Kandace Springs 2、Kano 2、Kansas 2、Karen Dalton）— r61
+
+- 研究：3 支 Sonnet，WebSearch 13＋13＋9＝35 次；none 0。AllMusic、Pitchfork、BBC、Juno 403／被擋；Discogs API 401。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：Kalpataru Tree（Fluid Radio 2008 專訪：Curtis Humphrey、FastTracker 2 起家、大量吉他與電貝斯不肯只點滑鼠、被批評母帶不夠專業、只上 fakescience.com 與 CD Baby；psybient.org：dub 骨幹）→ story／sound ok；Kamasi Washington《Heaven and Earth》（NPR：天堂是他腦中的世界、對照外在現實；維基：Henson／Stagg Street、Jurek 少漫遊多聚焦、Chinen 音色結實）→ story ok。**薄寫上線**：Junior Delgado 故事與聲音、Kalacakra 故事、Kanda Bongo Man 故事、《Don》聲音、《Soul Eyes》聲音、《The Women Who Raised Me》《Home Sweet Home》故事、Kamasi 199 字。
+- 事實裁定：Junior Byles 不寫 Festival Song Contest 季軍；Junior Delgado 不寫「首張」（爭議）、不寫編制（Sly & Robbie、管風琴、號角查無出處），年份照卡單 1979（1978 兩說）；Hurwitz 卡上是 Score 純器樂版，歌曲只當旋律來源；Timberlake 只寫「據傳原為 Michael Jackson 準備」，不寫 Pharrell 原話與銷量；Jutta Hipp 不寫「61 分評論」，改寫第一位與 Blue Note 簽約的歐洲爵士樂手；Bieber 不寫冠軍週數與廠牌；Jurassic 5 不寫第幾張、發行日；《Englabörn & Variations》不寫「辭世後第一部」，寫生前已完成；《Arrival》磁帶循環只一句帶過（實際寫成類比與數位處理）；K. Leimer 不寫卡夫卡藝名；K-Ci & JoJo 不寫 Rory Bennett、榜位週數；Ka《Grief Pedigree》只有 7 首拍影片（舊稿「每首拍短片剪成長片」錯），Ka 2024 年過世用過去式；Kaiser Chiefs 不寫〈I Predict a Riot〉名次，Stephen Street 是樂團選的；Kalacakra 不寫 1975 暖場、閣樓 demo、封面畫家；《Qurbani》不寫 Boney M. 印地語版、班加羅爾，Nazia 是在英國家庭晚餐被發現；Kamaal Williams 不寫簽證撤銷；Kamasi 不寫隱藏碟、政治背景；Kanda Bongo Man 不寫「機械工換檔」；Kandace Springs 不寫「照原唱挑班底」、Prince 聽到的翻唱不在專輯上；Kansas 不寫〈Carry On Wayward Son〉臨時交稿；Karen Dalton 不寫 Paramount（維基作 Just Sunshine，兩者都未查實，正文不寫廠牌）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 9 處，改動檔 `review-rw-122.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kalyanji-Anandji《Don》 | 「翻成年度賣座片」→「翻成賣座片」 | 研究稿只說年度前幾名、黃金週年 |
+| Kandace Springs《The Women Who Raised Me》 | 「而且她從 14 歲起就在唱」→「而且多數她從 14 歲起就在唱」 | 研究稿：14 歲起表演其中多數 |
+| Junior Byles《Beat Down Babylon》 | 鉤子「補上空缺的是一位前消防員」→「補上空缺的是 Junior Byles」 | 同批 Ka 鉤子也用消防員，避免重複 |
+| Kalacakra《Crawling to Lhasa》 | 鉤子刪「用八軌」 | QA 鉤子雜項（軌） |
+| Kalpataru Tree《Scattered Fragments…》 | 第二句補《》；刪「他約 2005 年接觸西岸 chillout 製作人後開始這個計畫」「帶一點 post-rock 色彩」壓回 214 | 全文無《》；post-rock 只有用戶評論 |
+
+- 其餘逐張四問無改，研究稿逐條對過：Perry 與 Marley 合作結束後補缺、鞭聲音效與 version、「它是我的退休金」、與 Dennis Brown 共同製作、板球世界盃主題後才補進、蘇菲詩人、〈Monkey Bars〉原為器樂、Good Life Café、Skrillex 六首、tropical house、天文館戲開拍前寫好、95 人加 40 人合唱、*NSYNC 休團、葛利果聖歌、Feather 杜伊斯堡地下室、Tristano 1950 五重奏、圓形文字、Theatre of Voices、Max Richter 舊曲致奧斯卡不符資格、Eþos 四重奏與合成人聲朗誦卡圖盧斯、Glotman 補完、黑白膠卷拍紀念碑、第一張自己監製、Jodeci 重組擱置、當鋪找樂器、Micromoog 磁帶循環、該隱與亞伯、壞掉的音樂盒、7 首影片、Coxon 摩托車、自費 1000 張、Nazia 最年輕 Filmfare、母親客廳一支麥克風、天堂對照人間、歌段間插吉他獨奏、Prince 勸她找自己的聲音、Larry Klein 現場錄進磁帶、〈月光奏鳴曲〉、East Ham 20 歲、〈War Pigs〉取樣、隔六年、Canning Town、沼澤鱷魚犰狳、Walsh 短暫離團、設備故障移納許維爾、〈Dust in the Wind〉練指彈、兩個孩子狗和馬、Bearsville 約六個月、2006 Light in the Attic 重發。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-122.json`；30 鍵（desc2，無 CJK、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r61）WebSearch 合計 79 次（研究層 rw-121 39、rw-122 35，主線 5）。
+
 ## rw-123（30 張，經典度≥4：Karen Dalton、Karimata、Leister & Amadeus、Richter 3、KAROL G、KaS Product、Kasabian、Kassa Overall、Katatonia 2、Kate Bush 2、Kate Rusby、Katy Perry、Kavinsky、Kay Hoffman、Kebnekajse、Keenan Nasution、Kehlani、灰野敬二、Keith Hudson、Keith Washington、KeiyaA、Keke Wyatt、Kelly Clarkson、Kelly Price 2、Kem）— r62（claude/desc-rewrite-r62）
 
 - 研究：3 支 Sonnet，WebSearch 12＋15＋12＝39 次；none 0。Discogs API 401、AllMusic／Gramophone／Tower 403。
@@ -2710,6 +2768,7 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-118.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 22 處。
 - 本工作階段（r59）WebSearch 合計 85 次（研究層 rw-117 37、rw-118 38，主線 10）。
+
 ## rw-127（30 張，經典度≥4：Laika、Lakecia Benjamin 2、Lakeside、Lalah Hathaway、Lali Puna 2、Lamb、LH&R、LANDROID、Coryell、Larry Graham、Harlow、Levan、Norman、Laserdance、Laufey、Lauge、Marling、Garnier、Melchior、LaVern Baker、Lawrence English、Laxmikant-Pyarelal、Berman、Leadbelly、Leb i Sol、Lee Fields、Lee Morgan 2）— r64（claude/desc-rewrite-r64）
 
 - 研究：3 支 Sonnet，WebSearch 14＋13＋14＝41 次；none 0。AllMusic、Pitchfork、NPR、SoulTracks、Progarchives 403；Discogs API 需 token。
