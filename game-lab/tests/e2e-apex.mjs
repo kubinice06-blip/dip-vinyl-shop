@@ -33,6 +33,13 @@
 //      有一趟在打時第一下只變「再按一次…」不換局，第二下才開新的一趟（不再問派）；不開旗標時沒有這顆鈕
 //   解鎖制（店主 11-16）：1–4、9 的存檔先放好三派與《'77 Live》《Thriller》（打倒藏家拿到的）；7 先放好另外兩派；8 是新玩家（只有初始流派那一張）。
 //      上鎖本身（新存檔只有初始派、點不了、打倒藏家掉被剋那派、沒收到的卡不能挑）在 tests/e2e-unlock.mjs
+//   v6 第 3 段（content C.assist.on：王牌＝輔助牌出貨，不加網址就是）：1–6、8、9、11 照舊驗 ?apex=1 試做（C.assist.trial：45 張、收集、跳過序章鈕；頁尾照 assist.winHeal）；
+//      7、10「不開旗標＝現行 7 星」改釘 ?apex=0；11 的開局包包＝老闆送的 5 張＋特價箱 3 張。新預設自己的測項：
+//   12 出貨預設（不加網址）：老闆那句 → 挑王牌面板（每派兩張、沒有試做章與「已收」、封面下能力名、王牌 Lv1 那行、不捲）→ 挑 Exodus（「下一手」）→ 王牌格輔助牌在最右獨立一格、
+//      能力框、發動不佔這手 → 提示框角上灰章「下一手封：X」→ 結果句「王牌：下一手，他出不了X」→ 下一手章「封：X」、他沒出 X → 再下一手章收起、王牌格「用過」＋虛線框
+//   13 拿牌：Kollaps「他還有 7 張」→ 5 張、條上兩格閃紅、被拿掉兩張蓋章（cutfx）、結果句「王牌：他的牌組少 2 張」；高柳少 1 張；老闆小提示 tip_assistCut
+//   14 王牌養成：aceXp 9 → 發動＋打贏＝10 → 吐司「王牌升級！《Zodiac》Lv2：學會翻面」、save.aceXp、run.aceLvs → 下一場角標 Lv2、唱片資訊 Lv 行＋怎麼立功
+//   15 出貨的規則卡（第 6 行、頁尾 1／3／2、不寫翻面段、不捲）、標題沒有試做章與跳過鈕、序章 O12／O14 換張數句、L6、開局包包前 5 張＝giftsOf
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
 import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, noScroll, scrollOk, duelReady, tapAt, hitPoint,
   seededContinue, seedRun, watchSay, tapHot, longPress, infoOpen, closeInfo, openTitle, prologueToDuel, advanceUntil } from './e2e-lib.mjs';
@@ -69,7 +76,7 @@ const expDet = (page, id) => C(page, id => { const E = window.DipLabEngine, Cn =
 // 解鎖制（店主 11-16）：三派都解鎖、'77 Live 與 Thriller 收過（打倒藏家拿到的）＝這幾項要挑的都挑得到
 async function toNightWithPanel(page) {
   await openTitle(page, QA());
-  await seedRun(page, { ace: 'heresy', idx: 0, ownAces: ['hall', 'pearl'], ownIds: [RALLIZES, THRILLER] });
+  await seedRun(page, { ace: 'heresy', idx: 0, ownAces: ['hall', 'pearl'], ownIds: [RALLIZES, THRILLER], seen: { apexPick: false } });   // e2e-lib 預設 apexPick 看過了：這裡要它自動跳
   await openTitle(page, QA());
   await watchSay(page); await watchToasts(page);          // 老闆那句在來客畫面一畫出來就說：先包好再按「繼續」
   await jsClick(page, '[data-a=cont]');
@@ -315,7 +322,9 @@ async function runSize(browser, w, h) {
       const ci = inf ? await C(page, () => { const m = document.querySelector('#cardInfoMask'); return { apx: (m.querySelector('.apx') || {}).textContent || '', ns: (m.querySelector('.apxns') || {}).textContent || '', dim: !!m.querySelector('.stats.apxdim') }; }) : null;
       const ab = await C(page, () => window.DipLabEngine.abilityOf(window.DipLabContent, window.DipLabContent.aces.pearl));
       if (inf) await closeInfo(page);
-      const ok6 = plate === u.tag && rl && rl.l6.includes(u.rule) && !rl.l6.includes('王牌 7 星') && rl.foot.includes('打贏回 4') && rl.sc <= 1 && scrollOk(sc) &&
+      // v6 第 3 段：content C.assist 開著時，?apex=1 試做的打贏回也照 assist.winHeal（engine finishFight 同一份）＝頁尾照 C.assist.ui.foot；關著照舊「打贏回 4」
+      const footWant = await C(page, () => { const A = window.DipLabContent.assist, T = window.DipLabContent.trial; return A && A.on === true && A.winHeal ? A.ui.foot.replace('{hp}', T.youHp).replace('{normal}', A.winHeal.normal).replace('{elite}', A.winHeal.elite).replace('{boss}', A.winHeal.boss) : '打贏回 4'; });
+      const ok6 = plate === u.tag && rl && rl.l6.includes(u.rule) && !rl.l6.includes('王牌 7 星') && rl.foot.includes(footWant) && rl.sc <= 1 && scrollOk(sc) &&
         inf && ci.apx.includes(u.infoTitle) && ci.apx.includes(ab.name) && ci.apx.includes(ab.text) && ci.ns === u.noStar && ci.dim;
       record(6, size, ok6 && !errs(page).length, `標題牌「${plate}」；規則卡 ${JSON.stringify(rl)} ${JSON.stringify(sc)}；唱片資訊 ${JSON.stringify(ci)}（卡池 ${total.cards}）`);
     } catch (e) { record(6, size, false, 'error ' + e.message); }
@@ -326,7 +335,7 @@ async function runSize(browser, w, h) {
   if (want(7)) {
     const { ctx, page } = await newPage(browser, w, h); track(page);
     try {
-      await seededContinue(page, { ace: 'hall', idx: 0, ownAces: ['pearl', 'heresy'] }, Q());   // 解鎖制：三派都解鎖了＝三選一跟現在一樣
+      await seededContinue(page, { ace: 'hall', idx: 0, ownAces: ['pearl', 'heresy'] }, Q('&apex=0'));   // 解鎖制：三派都解鎖了＝三選一跟現在一樣。v6 第 3 段：出貨後不加網址＝輔助牌，「現行 7 星」釘 ?apex=0
       await waitScreen(page, 'night');
       await sleep(2600);
       const auto = await C(page, () => !!document.querySelector('.lb-sheet.apxpick'));
@@ -482,7 +491,7 @@ async function runSize(browser, w, h) {
   if (want(10)) {
     const { ctx, page } = await newPage(browser, w, h); track(page);
     try {
-      await seededContinue(page, { ace: 'heresy', idx: 0 }, Q());
+      await seededContinue(page, { ace: 'heresy', idx: 0 }, Q('&apex=0'));   // v6 第 3 段：「旗標關」＝?apex=0（出貨後不加網址＝輔助牌；出貨名單的四張照常看得到，其他 38 張照舊當作不存在）
       await waitScreen(page, 'night');
       await sleep(600);
       const has = await C(page, id => { const c = window.DipLabContent.cards[id]; window.__lab.save.shelf[id] = { at: 'r1', seen: true }; return !!(c && c.previewUrl) && window.DipLabContent.apexTrialOnly.includes(id); }, RALLIZES);
@@ -589,7 +598,7 @@ async function runSize(browser, w, h) {
       const night = await waitScreen(page, 'night');
       // 只收到流亡那一張＝沒得挑：不跳挑王牌面板（老闆照說那句；等 4 秒確定沒跳）
       const up = await page.waitForSelector('.lb-sheet.apxpick .apx-c', { timeout: 4000 }).then(() => true, () => false);
-      const r0 = await C(page, () => { const r = window.__lab.run, S = window.__lab.save, C = window.DipLabContent; return { pos: r.pos, pro: !!r.prologue, bag: r.bag.length, picked: !!(r.shop && r.shop.bargainPicked), no: r.runNo,
+      const r0 = await C(page, () => { const r = window.__lab.run, S = window.__lab.save, C = window.DipLabContent; return { pos: r.pos, pro: !!r.prologue, bag: r.bag.length, gifts: (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(C, r.ace) : C.gifts[r.ace]).length, picked: !!(r.shop && r.shop.bargainPicked), no: r.runNo,
         ace: r.ace, last: S.lastAce, start: (S.shelf[C.aces.pearl] || {}).src || null, tiers: (r.unlock && r.unlock.tiers || []).join() }; });
       const after = await C(page, () => ({ scr: window.__lab.screen(), panel: !!document.querySelector('.lb-sheet.apxpick') }));
       // 有一趟在打：回標題 → 第一下只變字、第二下才換局
@@ -607,7 +616,7 @@ async function runSize(browser, w, h) {
       const ok = has.includes(u.skip.replace(' ▸', '')) && sub === u.skipSubFirst && first0 && fpOk(fp0) &&
         back.scr === 'title' && !back.run && !back.sheet && back.plate === 'visible' && !back.lastAce && back.skip && !back.going &&
         first && fpOk(fp) && night && !up &&
-        r0.pos === 1 && !r0.pro && r0.bag === 7 && r0.picked && r0.ace === 'pearl' && r0.last === 'pearl' && r0.start === 'start' && r0.tiers === 'pearl' &&
+        r0.pos === 1 && !r0.pro && r0.bag === r0.gifts + 3 && r0.picked && r0.ace === 'pearl' && r0.last === 'pearl' && r0.start === 'start' && r0.tiers === 'pearl' &&
         after.scr === 'night' && !after.panel && armed.t === u.skipAgain && armed.scr === 'title' && !ask2 && night2 && no2.no !== no1 && no2.ace === 'pearl';
       record(11, size, ok && !errs(page).length, `鈕「${has}」小字「${sub}」；先挑初始流派 ${first0} ${JSON.stringify(fp0)} → ✕ ${JSON.stringify(back)} → 再點 ${first} ${JSON.stringify(fp)}；來客 ${night}、自動跳面板 ${up}（不該跳）；run ${JSON.stringify(r0)}；挑完 ${JSON.stringify(after)}；` +
         `有一趟時第一下 ${JSON.stringify(armed)}；第二下 ${night2}（再問派 ${ask2}）runNo ${no1}→${JSON.stringify(no2)}；錯誤 ${errs(page).length}`);
@@ -620,6 +629,169 @@ async function runSize(browser, w, h) {
       record(11, size + '/off', n === 0 && !errs(o.page).length, `不開旗標：跳過鈕 ${n} 顆`);
     } catch (e) { record(11, size + '/off', false, 'error ' + e.message); }
     await o.ctx.close();
+  }
+
+  // ================================================================ v6 第 3 段：輔助牌出貨＝不加網址的預設（content C.assist.on；scratchpad v6/s3）
+  const SQ = (extra = '') => Q('&fast=1' + extra);
+  const XU = page => C(page, () => { const Cn = window.DipLabContent, A = Cn.assist; return Object.assign({}, A.ui, { tips: A.tips, notes: A.notes, timing: Cn.apexTrial.ui.timing, use: Cn.apexTrial.ui.use, list: A.list, winHeal: A.winHeal, youHp: Cn.trial.youHp }); });
+  const abName = (page, id) => C(page, id => (window.DipLabEngine.abilityOf(window.DipLabContent, id) || {}).name || '', id);
+  const fire = async page => { await tapAt(page, 'dt:card-ace'); await sleep(400); await tapAt(page, '.dl .apx-box .go'); await sleep(350); };
+  // 出一張（照 engine 最大星那色；不管輸贏）＝這手結束
+  const playOne = async page => {
+    const pl = await C(page, () => { const E = window.DipLabEngine, d = window.__lab.rawDuel(); for (let i = 0; i < d.p.hand.length; i++) for (const a of ['c', 'o', 'h']) if (d.p.hand[i] && E.isLegal(d, { i, attr: a })) return { i, a }; return null; });
+    if (!pl) return false;
+    await tapAt(page, `dt:card-${pl.i}`); await sleep(250); await tapAt(page, `.dl [data-tut="chip-${pl.i}-${pl.a}"]`);
+    await duelReady(page, 15000); await sleep(300); return true;
+  };
+  const sealState = page => C(page, () => { const st = document.querySelector('.dl .hint .sealst'), v = window.DipLabDuel.debug().view; return { t: st && !st.hidden ? st.textContent : '', cls: st ? st.className : '', seal: v.eSeal || null, next: v.eSealNext || null, n: v.n,
+    tile: (document.querySelector('.dl .tile[data-i=ace] .apxs') || {}).textContent || '', st: (document.querySelector('.dl .tile[data-i=ace]') || { dataset: {} }).dataset.apex }; });
+
+  // 12 出貨預設（不加網址）：第 1 位開打前老闆那句 → 挑王牌面板（每派兩張、沒有試做章、不寫「已收」、能力名、王牌 Lv1 那行、不捲）→ 挑 Exodus →
+  //    對決：王牌格＝輔助牌（不能比星）；能力框「調暗燈光・下一手」→ 發動：手數不變、提示框角上灰章「下一手封：X」、結果句「王牌：下一手，他出不了X」→
+  //    下一手：章「封：X」（那色）、他真的沒出 X；再下一手：章收起、王牌格「用過」（虛線框）
+  if (want(12)) {
+    const { ctx, page } = await newPage(browser, w, h); track(page);
+    try {
+      await openTitle(page, SQ());
+      await seedRun(page, { ace: 'hall', idx: 0, ownAces: ['pearl', 'heresy'], seen: { apexPick: false } });
+      await openTitle(page, SQ());
+      await watchSay(page); await watchToasts(page);
+      await jsClick(page, '[data-a=cont]');
+      await waitScreen(page, 'night');
+      const up = await page.waitForSelector('.lb-sheet.apxpick .apx-c', { timeout: 9000 }).then(() => true, () => false);
+      await sleep(600);
+      const u = await XU(page), sc0 = await noScroll(page);
+      const p0 = await pickState(page);
+      const px = await C(page, () => { const s = document.querySelector('.lb-sheet.apxpick'); return { nm: [...s.querySelectorAll('.apx-c .nm')].map(x => x.textContent), lv: (s.querySelector('.apx-lv') || {}).textContent || '', ship: s.classList.contains('ship'),
+        flag: window.__lab.apex(), trial: !!window.DipLabContent.assist.trial, said: window.__said.map(x => x.t) }; });
+      const EX = u.list.hall[1], OKC = u.list.hall[0];
+      const names = [await abName(page, OKC), await abName(page, EX)];
+      await tapAt(page, `.lb-sheet.apxpick .apx-c[data-cid="${EX}"]`); await sleep(250);
+      const p1 = await pickState(page);
+      await tapAt(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(1300);
+      const a1 = await C(page, () => ({ aceId: window.__lab.run.aceId, last: window.__lab.save.lastAceId }));
+      const ok12a = up && px.flag && !px.trial && px.ship && px.said.includes(u.intro.replace(/^「|」$/g, '')) && p0 && p0.title === u.pickTitle && !p0.tag && p0.n === 2 && p0.sel === OKC && !p0.tc &&
+        p0.tabs.join() === 'hall*,pearl,heresy' && p0.okIn && p0.sheetScroll <= 1 && p0.inView && scrollOk(sc0) && px.nm.join() === names.join() && px.lv.includes(u.lvNow.replace('{n}', 1)) &&
+        px.lv.includes(u.lvEnc) && p1.sel === EX && p1.tm[1] === u.tmNext && p1.det.includes(u.tmNext) && a1.aceId === EX && a1.last === EX;
+      // 對決
+      await jsClick(page, '[data-a=go]'); await duelReady(page); await sleep(400);
+      const t0 = await C(page, () => { const d = window.__lab.rawDuel(), tl = document.querySelector('.dl .tile[data-i=ace]'), r = tl.getBoundingClientRect(), hand = [...document.querySelectorAll('.dl [data-tut=hand] .tile:not([data-i=ace])')].map(x => x.getBoundingClientRect().right);
+        return { mode: d.apexMode, ace: d.p.ace.id, cls: tl.className, legal: window.DipLabEngine.legalActions(d).some(a => a.ace), inView: r.left >= 0 && r.right <= innerWidth + .5, right: Math.round(r.right), handMax: Math.round(Math.max(...hand)), left: Math.round(r.left) }; });
+      await tapAt(page, 'dt:card-ace'); await sleep(400);
+      const box = await C(page, () => { const b = document.querySelector('.dl .apx-box'); return b && !b.hidden ? { name: (b.querySelector('.hd b') || {}).textContent, tm: (b.querySelector('.hd .tm') || {}).textContent, go: !!b.querySelector('.go:not([disabled])') } : null; });
+      await tapAt(page, '.dl .apx-box .go'); await sleep(400);
+      const s1 = await sealState(page);
+      const x = s1.next, ZH = { c: '經典', o: '冷門', h: '硬蕊' };
+      await playOne(page);
+      const notes1 = await C(page, () => (window.DipLabDuel.debug().last || { ct: {} }).ct.notes || []);
+      const s2 = await sealState(page);
+      // 他這一手（封住那手）真的沒出 x
+      await playOne(page);
+      const thrown = await C(page, () => { const L = window.__lab.rawDuel().log; return L.map(r => r.eAttr); });
+      const s3 = await sealState(page);
+      const used = await C(page, () => { const tl = document.querySelector('.dl .tile[data-i=ace]'); return { st: tl.dataset.apex, before: getComputedStyle(tl, '::before').borderStyle }; });
+      const ok12b = t0.mode && t0.ace === EX && /\bapx\b/.test(t0.cls) && !t0.legal && t0.inView && t0.left >= t0.handMax && box && box.name === names[1] && box.tm === u.tmNext && box.go &&
+        s1.n === 1 && !!x && !s1.seal && s1.t === u.sealNext.replace('{x}', ZH[x]) && /\bnext\b/.test(s1.cls) && s1.tile === u.tmNext &&
+        notes1.some(t => t === u.notes.seal.replace('{x}', ZH[x])) && s2.n === 2 && s2.seal === x && s2.t === u.seal.replace('{x}', ZH[x]) && /\bon\b/.test(s2.cls) && s2.tile === u.timing.hand &&
+        thrown.length === 2 && thrown[1] && thrown[1] !== x && s3.n === 3 && !s3.t && s3.st === 'used' && used.st === 'used' && used.before === 'dashed';
+      record(12, size, ok12a && ok12b && !errs(page).length, `出貨面板 ${up} ${JSON.stringify({ p0, px, names })} ${JSON.stringify(sc0)} → 挑 Exodus ${JSON.stringify(a1)}（${p1.tm.join('/')}）；` +
+        `對決 ${JSON.stringify(t0)} 能力框 ${JSON.stringify(box)}；發動 ${JSON.stringify(s1)} → 結果句 ${JSON.stringify(notes1)} → ${JSON.stringify(s2)} → 他出 ${JSON.stringify(thrown)} → ${JSON.stringify(s3)} ${JSON.stringify(used)}；錯誤 ${errs(page).length}`);
+    } catch (e) { record(12, size, false, 'error ' + e.message); }
+    await ctx.close();
+  }
+
+  // 13 拿牌（deckCut；__lab.duelLab 不加網址＝輔助牌）：Kollaps 發動＝「他還有 7 張」→ 5 張（跟 view 一樣）、條上剛拿掉那兩格閃紅（.cut）、被拿掉的兩張封面蓋「被拿掉」章（cutfx）、
+  //    手數不變、結果句「王牌：他的牌組少 2 張」；高柳（侵蝕）少 1 張；第一次帶拿牌型王牌開打＝老闆小提示 tip_assistCut
+  if (want(13)) {
+    const { ctx, page } = await newPage(browser, w, h); track(page);
+    try {
+      await openTitle(page, SQ());
+      const u = await XU(page);
+      const lab = o => C(page, o => window.__lab.duelLab.start(o), o).then(() => duelReady(page));
+      await page.evaluate(() => { window.__tips = []; new MutationObserver(() => { const b = document.querySelector('[data-tip]'); if (b && !b.hidden && !window.__tips.includes(b.dataset.tip)) window.__tips.push(b.dataset.tip); }).observe(document.body, { subtree: true, attributes: true, childList: true }); });
+      await lab({ ace: 'heresy', aceId: u.list.heresy[1], enemy: 'copycat', seed: 4 }); await sleep(500);
+      const tipSeen = await C(page, () => window.__tips.slice());
+      const b0 = await C(page, () => ({ t: document.querySelector('.dl .pile small').textContent, n: window.__lab.rawDuel().n, mode: window.__lab.rawDuel().apexMode }));
+      await tapAt(page, 'dt:card-ace'); await sleep(400);
+      await page.evaluate(() => { window.__cut = null; new MutationObserver(() => { const x = document.querySelector('.dl .cutfx'); if (x && !window.__cut) window.__cut = { cc: x.querySelectorAll('.cc').length, st: [...x.querySelectorAll('.cc b')].map(b => b.textContent), red: document.querySelectorAll('.dl .pile .bars i.cut').length }; }).observe(document.querySelector('.dl .dl-fx'), { childList: true }); });
+      await tapAt(page, '.dl .apx-box .go'); await sleep(250);
+      const b1 = await C(page, () => { const v = window.DipLabDuel.debug().view; return { t: document.querySelector('.dl .pile small').textContent, left: (v.pile | 0) + (v.eHandN | 0), cut: (v.eCutIds || []).length, n: v.n, fx: window.__cut }; });
+      await playOne(page);
+      const notes = await C(page, () => (window.DipLabDuel.debug().last || { ct: {} }).ct.notes || []);
+      await lab({ ace: 'pearl', aceId: u.list.pearl[1], enemy: 'copycat', seed: 5 }); await sleep(400);
+      const c0 = await C(page, () => document.querySelector('.dl .pile small').textContent);
+      await fire(page);
+      const c1 = await C(page, () => ({ t: document.querySelector('.dl .pile small').textContent, cut: (window.DipLabDuel.debug().view.eCutIds || []).length }));
+      const pile = n => '他還有 ' + n + ' 張';
+      const ok13 = b0.mode && b0.t === pile(7) && b1.t === pile(5) && b1.left === 5 && b1.cut === 2 && b1.n === 1 && b1.fx && b1.fx.cc === 2 && b1.fx.st.every(s => s === u.cut) && b1.fx.red === 2 &&
+        notes.includes(u.notes.deckCut.replace('{d}', 2)) && c0 === pile(7) && c1.t === pile(6) && c1.cut === 1 && tipSeen.includes('tip_assistCut');
+      record(13, size, ok13 && !errs(page).length, `Kollaps ${JSON.stringify(b0)} → ${JSON.stringify(b1)} 結果句 ${JSON.stringify(notes)}；侵蝕 ${c0} → ${JSON.stringify(c1)}；小提示 ${JSON.stringify(tipSeen)}；錯誤 ${errs(page).length}`);
+    } catch (e) { record(13, size, false, 'error ' + e.message); }
+    await ctx.close();
+  }
+
+  // 14 王牌養成：存檔 aceXp {Zodiac: 9}＝Lv1、挑王牌面板「立功 9／10」→ 主線對決發動＋打贏（__lab.force KO）＝立功第 10 次 → 領獎吐司「王牌升級！《Zodiac》Lv2：學會翻面」、
+  //    save.aceXp 10、run.aceLvs Lv2 → 下一場王牌格右上「Lv2」、能力框多翻面那行；唱片資訊「王牌 Lv2　立功 10／40，下一級：翻面加成變成 2」＋怎麼立功
+  if (want(14)) {
+    const { ctx, page } = await newPage(browser, w, h); track(page);
+    try {
+      await openTitle(page, SQ());
+      const u = await XU(page), ZOD = u.list.pearl[0];
+      await seedRun(page, { ace: 'pearl', idx: 0, ownAces: ['hall', 'heresy'] });
+      await C(page, id => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.aceXp = { [id]: 9 }; s.seen = Object.assign(s.seen || {}, { apexPick: true }); localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }, ZOD);
+      await openTitle(page, SQ());
+      await watchToasts(page);
+      await jsClick(page, '[data-a=cont]');
+      await waitScreen(page, 'night'); await sleep(900);
+      const x0 = await C(page, () => ({ xp: Object.assign({}, window.__lab.save.aceXp), lvs: window.__lab.run.aceLvs || null }));
+      await jsClick(page, '[data-a=go]'); await duelReady(page); await sleep(400);
+      const lv0 = await C(page, () => !!document.querySelector('.dl .tile[data-i=ace] .lvb'));
+      await fire(page);
+      await C(page, () => window.__lab.force({ kind: 'counter', toE: 99, toP: 0 }));
+      await playOne(page).catch(() => {});
+      await C(page, () => window.__lab.force(null));
+      const rw = await page.waitForFunction(() => ['reward', 'night'].includes(window.__lab.screen()), null, { timeout: 20000 }).then(() => true, () => false);
+      await sleep(1500);
+      const x1 = await C(page, () => ({ scr: window.__lab.screen(), xp: Object.assign({}, window.__lab.save.aceXp), lvs: window.__lab.run.aceLvs || null, toasts: window.__toasts.slice() }));
+      const up = u.lvUp.replace('{album}', 'Zodiac').replace('{n}', 2) + '：' + u.lvEnc;
+      // 唱片資訊（領獎畫面之後：在下一場的王牌格按住）
+      await C(page, () => { const r = window.__lab.run; if (r && r.pending) window.__lab.run.pending = null; });
+      await C(page, () => window.__lab.duelLab.start({ ace: 'pearl', aceId: "barney wilen|zodiac", enemy: 'copycat', seed: 3 })); await duelReady(page); await sleep(400);
+      const t1 = await C(page, () => ({ lvb: (document.querySelector('.dl .tile[data-i=ace] .lvb') || {}).textContent || '', lv: window.DipLabDuel.debug().view.apex.lv || 1 }));
+      await longPress(page, ctx, 'dt:card-ace', 700);
+      const inf = await infoOpen(page);
+      const ci = inf ? await C(page, () => ({ lv: (document.querySelector('#cardInfoMask .apx .lv') || {}).textContent || '', how: (document.querySelector('#cardInfoMask .apx .how') || {}).textContent || '', enc: !!document.querySelector('#cardInfoMask .apx .enc') })) : null;
+      if (inf) await closeInfo(page);
+      const lvLine2 = u.lvNow.replace('{n}', 2) + u.lvLine.replace('{xp}', 10).replace('{next}', 40).replace('{text}', u.lvEncN.replace('{n}', 2));
+      const ok14 = x0.xp[ZOD] === 9 && !x0.lvs && !lv0 && rw && x1.xp[ZOD] === 10 && x1.lvs && x1.lvs[ZOD] === 2 && x1.toasts.some(t => t.includes(up)) &&
+        t1.lv === 2 && t1.lvb === u.lv.replace('{n}', 2) && ci && ci.lv === lvLine2 && ci.how === u.lvHow && ci.enc;
+      record(14, size, ok14 && !errs(page).length, `開打前 ${JSON.stringify(x0)} 角標 ${lv0}；打贏 ${rw} ${JSON.stringify(x1)}（要「${up}」）；下一場 ${JSON.stringify(t1)}；唱片資訊 ${JSON.stringify(ci)}（要「${lvLine2}」）；錯誤 ${errs(page).length}`);
+    } catch (e) { record(14, size, false, 'error ' + e.message); }
+    await ctx.close();
+  }
+
+  // 15 出貨的規則卡、標題、序章字、開局 5 張：規則卡第 6 行「王牌不比星，一場發動一次。」、頁尾「打贏回 1；菁英 3、藏家 2」、不寫翻面段（Lv1 不翻面）、不捲；
+  //    標題沒有試做章、沒有跳過序章鈕；序章 O12／O14＝「這五張」「收下這五張」「九張」、L6＝「王牌一場用一次」；新的一趟包包前 5 張＝老闆送的 5 張（giftsOf）
+  if (want(15)) {
+    const { ctx, page } = await newPage(browser, w, h); track(page);
+    try {
+      await openTitle(page, SQ());
+      const u = await XU(page);
+      const ttl = await C(page, () => ({ skip: document.querySelectorAll('[data-a=skip]').length, plate: !!document.querySelector('.lb-plate .apx') }));
+      await C(page, () => window.__lab.rules()); await sleep(400);
+      const rl = await C(page, () => { const m = document.querySelector('.lb-modal .lb-help'); if (!m) return null; const li = [...m.querySelectorAll('.rl li')].map(x => x.textContent); return { l6: li[5] || '', foot: (m.querySelector('.rfoot') || {}).textContent || '', enc: !!m.querySelector('.renc'), sc: m.scrollHeight - m.clientHeight }; });
+      const sc = await noScroll(page);
+      await jsClick(page, '.lb-modal [data-x]'); await sleep(200);
+      const sp = await C(page, () => { const Cn = window.DipLabContent, b = id => Cn.script.prologue.find(x => x.id === id) || {}; return { o12: b('O12').text, pr: b('O12').prompt, bt: b('O12').button, o14: b('O14').text, l6: Cn.tutorial.learned.L6 }; });
+      await seedRun(page, { ace: 'heresy', idx: 0 });
+      const bag = await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); return { bag: s.run.bag.slice(0, 5), gifts: window.DipLabEngine.giftsOf(window.DipLabContent, 'heresy'), g5: window.DipLabContent.assist.gift5.heresy }; });
+      const foot = u.foot.replace('{hp}', u.youHp).replace('{normal}', u.winHeal.normal).replace('{elite}', u.winHeal.elite).replace('{boss}', u.winHeal.boss);
+      const ok15 = !ttl.skip && !ttl.plate && rl && rl.l6.includes(u.rule) && !rl.l6.includes('王牌 7 星') && rl.foot.includes(foot) && !rl.enc && rl.sc <= 1 && scrollOk(sc) &&
+        sp.o12 === u.giftSay && sp.pr === u.giftPrompt && sp.bt === u.giftButton && sp.o14 === u.bagSay && sp.l6 === u.tutL6 &&
+        bag.gifts.length === 5 && bag.gifts[4] === bag.g5 && JSON.stringify(bag.bag) === JSON.stringify(bag.gifts);
+      record(15, size, ok15 && !errs(page).length, `標題 ${JSON.stringify(ttl)}；規則卡 ${JSON.stringify(rl)} ${JSON.stringify(sc)}（頁尾要「${foot}」）；序章字 ${JSON.stringify(sp)}；開局 ${JSON.stringify(bag)}；錯誤 ${errs(page).length}`);
+    } catch (e) { record(15, size, false, 'error ' + e.message); }
+    await ctx.close();
   }
 }
 

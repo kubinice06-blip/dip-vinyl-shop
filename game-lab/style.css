@@ -587,6 +587,13 @@ body.stage-wait .lb-panel.title .lb-btn{pointer-events:none;opacity:.55;}   /* �
 .lb-bagline .me{flex:none;padding:0 4px 0 6px;gap:3px;}
 .lb-bagline .me .k{font-size:11px;color:var(--gray2);}
 .lb-bagline .me b{font:700 13px 'Space Mono',monospace;}
+/* v6 第 2 段（店主 11-28 第 8 條：聲望不再每場補滿）：沒滿＝數字深金＋下緣細條畫剩幾成（--hpw，ui.js hpLackStyle）；一半以下＝紅。滿的照舊（沒有細條） */
+.lb-bagline .me.lack{position:relative;}
+.lb-bagline .me.lack b{color:var(--gold-ink);}
+.lb-bagline .me.lack.low b{color:var(--red);}
+.lb-bagline .me.lack::after{content:'';position:absolute;left:6px;right:4px;bottom:9px;height:3px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(to right,var(--gold) 0,var(--gold) var(--hpw,100%),var(--hp-bg) var(--hpw,100%),var(--hp-bg) 100%);}
+.lb-bagline .me.lack.low::after{background:linear-gradient(to right,var(--red) 0,var(--red) var(--hpw,100%),var(--hp-bg) var(--hpw,100%),var(--hp-bg) 100%);}
 .lb-me{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--ink);}
 .lb-me li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;}
 .lb-me li b{font-weight:700;}
@@ -1076,6 +1083,10 @@ body.lb-tune-open{overflow:hidden;}
 @-webkit-keyframes cwSpark{0%{opacity:1;-webkit-transform:scale(1);}50%{opacity:.55;-webkit-transform:scale(.55);}}
 @keyframes cwSpark{0%{opacity:1;transform:scale(1);}50%{opacity:.55;transform:scale(.55);}}
 @media (prefers-reduced-motion:reduce){ .ds-anc .cw-spark{-webkit-animation:none;animation:none;} }
+/* 切磋（v6 第 3 條，店主 11-28）：想找你切磋的熟客頭上一個小記號＝小對話框裡一張唱片（crowd.js wantMark；靜態不閃、不吃點擊，點他聊天才有切磋） */
+.ds-anc .cw-encmk{position:absolute;right:-11px;top:-17px;width:15px;height:13px;box-sizing:border-box;background:#fff6dc;border:1px solid #3a2a12;border-radius:3px;pointer-events:none;}
+.ds-anc .cw-encmk::before{content:"";position:absolute;left:3px;top:2px;width:7px;height:7px;border-radius:50%;background:#1b1410;box-shadow:inset 0 0 0 2px #1b1410,inset 0 0 0 3px #e0523a;}
+.ds-anc .cw-encmk::after{content:"";position:absolute;left:2px;bottom:-4px;width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #3a2a12;}
 /* ---------- 第 D 波棒二：三流派（?fac=1；ui.js 標題旗標章、facPickPanel、levelPanel 第 4 格、facInfo、頂欄一字圖示；旗標關時這些 class 都不出現） ---------- */
 /* 標題旗標章：只開 ?fac=1＝右上一顆「流派試做」；兩個旗標都開＝左上「流派試做」＋右上「頂點卡試做」並排；
    矮螢幕（≤600px 高；棒一 FINAL §3-3：375×548 標題區零餘裕）合成一顆「流派＋頂點卡試做」。章都是絕對定位，不佔標題牌、面板的高 */
@@ -1219,6 +1230,18 @@ body.lb-tune-open{overflow:hidden;}
 .lb-sheet.apxpick .apx-enc{flex:none;margin:2px 0 0;font-size:11px;line-height:1.5;font-weight:700;color:#8a6100;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
 .lb-sheet.apxpick .apx-enc.full{white-space:normal;}
 .lb-sheet.apxpick .apx-enc:empty{display:none;}
+/* v6 第 3 段出貨（.ship）：每派兩張＝兩個大封面並排、封面下寫能力名、Lv2 起左上角標；說明下多一行王牌養成（王牌 Lv1　立功 3／10，下一級：學會翻面） */
+.lb-sheet.apxpick.ship .apx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:236px;}
+.lb-sheet.apxpick.ship .apx-c .nm{display:block;margin-top:3px;font:700 12px/16px var(--zh);color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em;}
+.lb-sheet.apxpick.ship .apx-c.sel .nm{color:var(--cream-ink,#5a4a10);}
+.lb-sheet.apxpick.ship .apx-c .tm{bottom:19px;}
+.lb-sheet.apxpick .apx-c .lvb{position:absolute;left:0;top:0;z-index:5;font:700 9px/13px var(--en,inherit);padding:0 3px;color:#111;background:var(--gold);letter-spacing:.02em;pointer-events:none;}
+.lb-sheet.apxpick .apx-lv{flex:none;margin:0;font-size:11px;line-height:1.5;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lb-sheet.apxpick .apx-lv .lv{margin-right:6px;color:var(--cream-ink,#5a4a10);}
+.lb-sheet.apxpick .apx-lv:empty{display:none;}
+@media (max-height:600px){
+  .lb-sheet.apxpick.ship .apx-grid{gap:12px;max-width:200px;}
+}
 .lb-rules .rrel .renc b{color:#8a6100;}
 .lb-rules .rrel.wenc{text-align:left;line-height:1.5;}   /* 發燒配件一句＋翻面那句同一段（第 I 波修正輪）：靠左接著寫 */
 /* 規則卡最長的樣子（學會六張）加了翻面那句：四個尺寸都不捲（修正輪量過 375×548 底 544、360×640 620、390×664 604、430×932 927；build1/fix/probe/rules.mjs） */
@@ -1227,6 +1250,9 @@ body.lb-tune-open{overflow:hidden;}
 @media (max-height:600px){ .lb-help .lb-rules .tri{width:88px;max-width:88px;} }
 .drawcard .apx .enc{margin-top:3px;font-size:11.5px;line-height:1.55;color:#5a4200;}
 .drawcard .apx .enc b{color:#8a6100;}
+.drawcard .apx .lv{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(184,134,11,.45);font-size:11.5px;line-height:1.55;color:#444;}   /* v6 第 3 段王牌養成 */
+.drawcard .apx .lv b{margin-right:6px;color:#8a6100;}
+.drawcard .apx .how{font-size:10px;line-height:1.5;color:#888;}
 .drawcard > .enc{margin:-4px auto 10px;max-width:300px;padding:5px 10px;border:1px solid var(--gold,#b8860b);background:var(--cream,#fffbe9);font-size:11.5px;line-height:1.55;color:#5a4200;text-align:left;}
 .drawcard > .enc b{color:#8a6100;}
 /* ---------- 第 I 波 §4：收音機旁「正在播放」（ui.js npSync／npOpen；DOM 掛在舞台 host）＋⏸ 背景音樂三行 ----------
@@ -1493,3 +1519,26 @@ body.lb-tune-open{overflow:hidden;}
 .dl .tile .cvw .wn ~ .pz,.dl .tile .cvw .al ~ .pz{top:15px;}
 .dl .nmrow .st>.sk{position:relative;display:inline-flex;align-items:center;line-height:0;padding:1px;background:#fff;border:1px solid var(--ink,#111);}   /* I-3b 對決：喝著的那杯 */
 .dl .nmrow .st>.sk.pen::after{content:'';position:absolute;right:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--red);border:1px solid #fff;}
+
+/* ---------- v6 試玩捷徑（店主 11-28；只在預覽站 *.pages.dev 或 ?try=1，ui.js tryKit）：左上角半透明小鈕＋小面板，掛在 body、不進 #app ---------- */
+.lb-try-chip{position:fixed;left:2px;top:36px;z-index:2147482000;min-width:0;height:22px;padding:0 6px;border:1px solid var(--ink);border-radius:11px;
+  background:rgba(255,255,255,.6);color:var(--ink);font:700 11px/20px var(--zh);letter-spacing:.08em;opacity:.7;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.lb-try-chip[aria-expanded="true"]{opacity:1;background:#fff;}
+.lb-try{position:fixed;left:8px;top:62px;z-index:2147482001;width:min(300px,calc(100vw - 16px));max-height:calc(100% - 72px);overflow:auto;-webkit-overflow-scrolling:touch;
+  background:#fff;border:2px solid var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px 8px 8px;font-family:var(--zh);color:var(--ink);}
+.lb-try .hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px;}
+.lb-try .hd b{font-size:14px;letter-spacing:.08em;}
+.lb-try .x{width:36px;height:36px;border:0;background:none;color:var(--ink);font-size:16px;cursor:pointer;}
+.lb-try .lb-btn{margin:0 0 6px;padding:6px 10px;min-height:44px;}
+.lb-try .bg{border:1px dashed var(--ink);padding:5px 8px;margin:0 0 6px;font-size:12px;line-height:1.55;letter-spacing:.02em;}
+.lb-try .bg[hidden]{display:none;}
+.lb-try .nt{margin:0;font-size:11px;color:var(--gray);letter-spacing:.02em;}
+.lb-try .sec{margin:2px 0 4px;font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.06em;}   /* v6 第 2 段：第 2 段那幾顆在上、第 1 段在下 */
+/* v6 第 4 段 gear2：削弱對手的配件圖示右上角小紅點（領獎挑一件、配件清單）；說明多一行灰字（削弱對手／有代價、唱片架進度） */
+.lb-relic .pix{position:relative}
+.lb-relic .pix .g2dot{position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--red,#c11628);border:1.5px solid #fff;box-sizing:content-box}
+.lb-relic .g2t{font-size:10px;font-weight:400;color:var(--gray2);line-height:1.35}
+.st-rrow .pix{position:relative}
+.st-rrow .pix .g2dot{position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--red,#c11628);border:1.5px solid #fff;box-sizing:content-box}
+.st-rrow .g2t{display:block;font-size:10px;font-weight:400;color:var(--gray2);line-height:1.35}
+.lb-relic.cell.g2 .ds{text-wrap:balance}   /* 試玩棒：三選一格子窄，新配件說明（≤16 字）會剩一兩個字掉到下一行（「牌組少一／張。」）→ 兩行拉平；只套新配件（關 gear2＝舊配件換行照舊） */

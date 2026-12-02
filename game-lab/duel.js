@@ -41,6 +41,11 @@
 //   看穿＝提示框蓋章「真話／唬人！」到這手揭曉；回聲望＝你的聲望條往上長＋「聲望 +2」。結果句那一行（王牌：…）是引擎的 notes。
 //   王牌格狀態：可發動＝金框；發動中＝發亮＋「這手／整場」；用過＝變淡＋「用過」；留著型還沒發動＝封面角小金點。
 //   API：apex(open?)＝開／收能力框；fireApex()＝發動（同按鈕）。data-tut：apex-box、apex-go。
+//   v6 第 3 段（content.assist.on：出貨＝不加網址就是輔助牌；字在 content.assist.ui）：王牌格在最右獨立一格（slotGeom）、用過＝變淡＋外圍虛線框；
+//     養成 Lv2 起右上角標「Lv2」（view.apex.lv）；封幾手的能力（seal params.n）時機小字寫「下一手」（生效那手「這手」、過了＝用過）；
+//     debuff：拿牌（ev.cut）＝「他還有 N 張」那條剛拿掉的幾格閃紅、條上飄「他的牌組 −n」、被拿掉的封面蓋「被拿掉」章往上飄走（.cutfx，≈1.5 秒）；
+//     封色＝提示框角上的章 .sealst（view.eSealNext 有、eSeal 還沒＝灰「下一手封：冷門」；生效那手「封：冷門」那色；到期收起）；
+//     第一次帶拿牌型／封色型王牌開打＝老闆小提示 tip_assistCut／tip_assistSeal
 //
 // 第 I 波 I-1「翻面」（王牌條件加成；view().enc 有才走，content.encore 關／序章／直接開打沒有＝一個元素都不建；scratchpad v5/wave-i SPEC-I §1.6、build1/CONTRACT §3、§7）：
 //   王牌格封面下緣一條籤 .enctag（data-tut enc-tag）：「看穿→再丟」「連剋→再一次」灰＝還在等、金＝翻面了／這手吃加成（字換成「下一手 +1 星」）／上一場留下來的「翻面×1」；用掉就收起。
@@ -96,6 +101,8 @@
   const STACK_DX = 0.3;   // 疊著（店主 17:1x：不要扇形，水平直線像舊版新接龍）：同一條線上每張往右錯開 3 成寬，不轉角、不成弧形
   const OPEN_MIN = 0.22;   // 打開一張時寬度不夠：其他疊著的牌露出來的那一條先收窄（3 成 → 最窄 22%），還不夠才把所有封面一起縮小（sizeBoard）
   const OPEN_GAP = 4;      // 打開那張跟右邊那疊之間留的縫
+  const ACE_GAP = 12;      // v6（店主 11-30「王牌移到右側獨立位子，其他牌平均放在剩下的空位」）：王牌一格固定在手牌區最右、跟左邊那組隔開這麼寬
+  const MIN_STRIP = 24;     // v6 多拿牌：疊著每張至少露出這麼寬（點得到）；放不下才縮封面
   const LIFT = 6, POP_GAP = 4;   // 打開那張浮起 6 px；屬性鈕在它上面 4 px（屬性鈕往上蓋「你」那一列，不能再高：390／375 會蓋到相剋圖例的「硬」）
   const RUSH_MS = 350;     // 丟出後 350 ms 內的點擊不算「加速這一手」
   const DBL_MS = 320, DBL_PX = 24;   // 點一張打開後，同一個位置 320 ms 內的第二下＝雙擊的第二下：不算「再點打開那張＝收回」（不會一開就關）
@@ -274,7 +281,8 @@
     if (apx && c.eAce && U && U.eAceNote) notes.push(U.eAceNote);   // 旗標下你的王牌不比星，他帶的照舊 7 星：丟出來那手寫明（審查 11-16）
     const encLine = c.enc ? encLitText(c.enc) : '';                // 第 I 波翻面：成立那手多一行（結果框金字、上一手那行、紀錄都看得到）
     if (encLine) notes.push(encLine);
-    return { l1, l2, l3, cls, rule, notes, bluff: (c.script ? !!c.bluff : lie || gotRead) && !saw, read, saw, gotRead, encLine };
+    const cost = (c.notes || []).filter(n => n && typeof n === 'object' && n.cost && n.text).map(n => n.text);   // v6 第 4 段 gear2：代價那下（鑽石唱針被剋多扣）＝紅字
+    return { l1, l2, l3, cls, rule, notes, bluff: (c.script ? !!c.bluff : lie || gotRead) && !saw, read, saw, gotRead, encLine, cost };
   }
 
   // ------------------------------------------------------------------ module state
@@ -624,7 +632,7 @@
       if (tx || !v.over) els.htx.textContent = tx;
       els.hint.classList.toggle('empty', !tx && !(v.over && els.htx.textContent));
       els.hint.classList.toggle('done', !!v.over);
-      if (v.apex) renderStamp(v);
+      if (v.apex) { renderStamp(v); renderSeal(v); }
     }
     // 頂點卡試做・看穿：提示框上蓋的章（發動那手、揭曉前；view().apexReveal）
     function renderStamp(v) {
@@ -783,7 +791,8 @@
     }
     // ---------------- 第 I 波 I-1 翻面（view().enc；沒有＝一個元素都不建、一個 class 都不加） ----------------
     const encUI = () => (content.encore && content.encore.ui) || {};
-    const encNum = k => { const X = content.encore || {}; return Number.isInteger(X[k]) ? X[k] : ({ star: 1, hit: 2, heal: 2 })[k]; };
+    // 這場的數字先看對決狀態（engine startDuel 給的 duel.encNum：v6 第 3 段王牌養成 Lv3 翻面加成 2 只寫在這場），沒有才照 content
+    const encNum = k => { const D = duel && duel.encNum; if (D && Number.isInteger(D[k]) && D[k] > 0) return D[k]; const X = content.encore || {}; return Number.isInteger(X[k]) ? X[k] : ({ star: 1, hit: 2, heal: 2 })[k]; };
     // 預設 7 星王牌丟出去了、在等條件（王牌格留著、不能丟）
     const encGhost = v => !!(v && v.enc && v.enc.mode === 'ace' && v.enc.state === 'wait' && v.aceCard && !aceLive(v));
     // 籤的顏色：金＝翻面了（王牌／能力回來了、這手吃加成、上一場留下來的）；灰＝還在等；用掉＝收起
@@ -792,7 +801,7 @@
       const U = encUI();
       if (Q.next) return fillT((U.next || {})[Q.next], { n: encNum(Q.next) });   // 這手吃加成：「下一手 +1 星」
       if (Q.state === 'carry') return U.carryTag || '';                          // 上一場留下來的：「翻面×1」
-      return typeof E.encoreTag === 'function' ? E.encoreTag(content, Q, { ace: Q.mode === 'ace' }) : '';
+      return typeof E.encoreTag === 'function' ? E.encoreTag(content, Object.assign({}, Q, { n: encNum(Q.give) }), { ace: Q.mode === 'ace' }) : '';
     }
     function encTagHTML(v) {
       const Q = v && v.enc; if (!Q || Q.state === 'done') return '';
@@ -801,7 +810,7 @@
     }
     const encCls = v => v && v.enc ? ' enc ' + encTone(v.enc) + (encGhost(v) ? ' ghost' : '') : '';
     // 說明句（王牌格點一下／能力框）：「翻面：丟出之後看穿他一次，王牌回到手上（6 星）。」
-    const encLineOf = v => v && v.enc && typeof E.encoreLine === 'function' ? E.encoreLine(content, v.enc, { ace: v.enc.mode === 'ace' }) : '';
+    const encLineOf = v => v && v.enc && typeof E.encoreLine === 'function' ? E.encoreLine(content, Object.assign({}, v.enc, { n: encNum(v.enc.give) }), { ace: v.enc.mode === 'ace' }) : '';
     // 7 星王牌這次丟出去是幾星（翻面回來的＝view.aceStar 6；沒有翻面＝封面那軸的星）
     const aceStarOf = (v, c, a) => v && v.aceStar != null && a === aceAx(v) ? v.aceStar : starOf(c, a);
     // 變淡的王牌格點一下：上面一行說明（跟按住發燒配件同一個小框；2.6 秒收）
@@ -818,15 +827,20 @@
     }
     // ---------------- 頂點卡試做（view().apex；旗標關時不走） ----------------
     const apxUI = () => (content.apexTrial && content.apexTrial.ui) || {};
+    const asxUI = () => (content.assist && content.assist.on === true && content.assist.ui) || {};   // v6 第 3 段輔助牌出貨的畫面字（Lv 角標、被拿掉、封色章）
     const apexMode = () => !!(S.v && S.v.apex);
     const fillT = (t, o) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : m));
-    function apexState(X) { return X.live === 'on' ? 'live' : X.used ? 'used' : X.can ? 'can' : 'idle'; }
+    // v6 第 3 段：封幾手的（seal params.n）時機小字寫「下一手」；封住那幾手過了＝王牌格回到「用過」（engine live 照 duel 型一直是 on）
+    const sealN = X => !!(X && X.op === 'seal' && X.params && X.params.n > 0 && asxUI().tmNext);
+    const tmOf = X => sealN(X) ? asxUI().tmNext : ((apxUI().timing || {})[X.timing] || '');
+    function apexState(X, v) { return X.live === 'on' && !(sealN(X) && v && !v.eSealNext) ? 'live' : X.used ? 'used' : X.can ? 'can' : 'idle'; }
     function apexTileHTML(v, c) {
-      const X = v.apex, U = apxUI(), st = apexState(X), tm = (U.timing || {})[X.timing] || '';
-      const lab = st === 'live' ? `<span class="apxs on">${esc(tm)}</span>` : st === 'used' ? `<span class="apxs">${esc(U.used || '')}</span>` : '';
+      const X = v.apex, U = apxUI(), st = apexState(X, v), tm = tmOf(X);   // 封色生效那手的小字＝「這手」
+      const lab = st === 'live' ? `<span class="apxs on">${esc(sealN(X) && v.eSeal ? (U.timing || {}).hand || tm : tm)}</span>` : st === 'used' ? `<span class="apxs">${esc(U.used || '')}</span>` : '';
       const et = encTagHTML(v), ea = et ? '・' + encTagText(v.enc) : '';   // 第 I 波翻面：封面下緣的籤（能力那行「這手／整場／用過」往上挪一格）
+      const lv = X.lv > 1 ? fillT(asxUI().lv || 'Lv{n}', { n: X.lv }) : '';   // v6 第 3 段王牌養成：右上角標（Lv2 起；view.apex.lv）
       return `<div class="tile ace apx ${st}${X.live === 'hold' ? ' hold' : ''}${S.apxOpen ? ' apxon' : ''}${encCls(v)}${et ? ' etag' : ''}" data-tut="hand-ace" data-card="${esc(c.id)}" data-i="ace" data-apex="${st}">`
-        + `<button type="button" class="cvw" data-tut="card-ace" data-act="pick" aria-label="${esc(T('aceSlot') + '：' + title(c) + '・' + X.name + '（' + tm + '）' + ea)}">${img(c)}<span class="acetag">${esc(U.slot || T('aceSlot'))}</span>${lab}${X.live === 'hold' ? '<i class="apxdot" aria-hidden="true"></i>' : ''}${et}</button></div>`;
+        + `<button type="button" class="cvw" data-tut="card-ace" data-act="pick" aria-label="${esc(T('aceSlot') + '：' + title(c) + '・' + X.name + '（' + tm + '）' + (lv ? '・' + lv : '') + ea)}">${img(c)}<span class="acetag">${esc(U.slot || T('aceSlot'))}</span>${lab}${X.live === 'hold' ? '<i class="apxdot" aria-hidden="true"></i>' : ''}${lv ? `<span class="lvb" aria-hidden="true">${esc(lv)}</span>` : ''}${et}</button></div>`;
     }
     function apexTileEl() { return els.tiles.querySelector('.tile[data-i="ace"]'); }
     function ensureApexEls() {
@@ -837,7 +851,7 @@
       els.table.appendChild(els.apxf);
     }
     function apexBoxHTML(X) {
-      const U = apxUI(), tm = (U.timing || {})[X.timing] || '';
+      const U = apxUI(), tm = tmOf(X);
       const el = encLineOf(S.v), en = el && S.v.enc.state !== 'done' ? `<p class="enc ${encTone(S.v.enc)}">${esc(el)}</p>` : '';   // 第 I 波翻面：這張的條件與加成（用掉了就不寫）
       return `<div class="hd"><b>${esc(X.name)}</b><span class="tm">${esc(tm)}</span></div>`
         + (X.used ? `<p class="tx used">${esc(U.usedNote || '')}</p>${en}`
@@ -891,8 +905,11 @@
       if (opts.onSave) try { opts.onSave(duel); } catch (e) { console.error(e); }
       closeApex();
       S.apxEv = ev;
+      const n0 = S.v ? (S.v.pile | 0) + (S.v.eHandN | 0) : 0;   // v6 第 3 段 debuff：拿牌之前「他還有 N 張」
       S.v = view();
       renderHand(S.v); renderHint(S.v); renderP(S.v, { keepHp: true });
+      if (Array.isArray(ev.cut)) cutFx(ev.cut, n0);          // 他的牌組少 n 張：條跟著少（被拿掉的那幾格閃紅收掉）＋被拿掉的封面蓋章飛走
+      if (ev.seal) sealFx();                                  // 封色：提示框角上的章（發動那手灰「下一手封：冷門」）蓋下去
       const U = apxUI(), tl = apexTileEl(), cv = tl && tl.querySelector('.cvw');
       if (cv && !rm()) {
         A(cv, [{ transform: 'translateY(0)' }, { transform: 'translateY(-10px)', offset: .35 }, { transform: 'translateY(0)' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.3,1)' });
@@ -914,6 +931,75 @@
       onEvent(ev);
       emit('apex', ev);
       return true;
+    }
+    // ---- v6 第 3 段 debuff 的演出（content.assist；view().eCutIds／eSeal／eSealNext）----
+    // 拿牌（deckCut）：「他還有 N 張」那條先重畫成新的張數，剛拿掉的那幾格（新張數…舊張數）閃紅收掉；條上方飄「他的牌組 −n」；
+    //   被拿掉的封面（最多兩張）從他那一列下面浮出來、蓋「被拿掉」章、往上飄走（≈1.4 秒；減少動態＝停一下就收）。不吃點擊、不擋出牌
+    function cutFx(ids, n0) {
+      const U = asxUI(), v = S.v; if (!v || S.destroyed) return;
+      renderRec(v);
+      const n1 = Math.max(0, (v.pile | 0) + (v.eHandN | 0)), bars = els.bars ? [...els.bars.children] : [];
+      for (let k = n1; k < Math.min(n0, bars.length); k++) bars[k].classList.add('cut');
+      later(() => bars.forEach(b => b.classList.remove('cut')), 900);
+      log('apex:cut:' + ids.length);
+      if (!ids.length) return;
+      floatAt(els.pileTx, fillT(U.cutFly || '−{n}', { n: ids.length }), 'r');
+      const rr = root.getBoundingClientRect(), pr = (els.rec || els.pileTx).getBoundingClientRect(), hb = els.ehp && els.ehp.getBoundingClientRect();
+      if (!pr.width) return;
+      const box = document.createElement('div'); box.className = 'cutfx'; box.setAttribute('aria-hidden', 'true');
+      box.innerHTML = ids.slice(0, 2).map(id => { const c = (content.cards || {})[id]; return c ? `<span class="cc">${img(c)}<b>${esc(U.cut || '')}</b></span>` : ''; }).join('');
+      if (!box.innerHTML) return;
+      els.fx.appendChild(box);
+      box.style.left = Math.round(pr.right - rr.left) + 'px'; box.style.top = Math.round(Math.max(pr.bottom, hb && hb.height ? hb.bottom : 0) - rr.top + 6) + 'px';   // 他的聲望條下面、右緣對齊「他還有 N 張」（出牌前那裡是牌桌空格）
+      const kf = rm() ? [{ opacity: 1 }, { opacity: 1, offset: .85 }, { opacity: 0 }]
+        : [{ opacity: 0, transform: 'translate(-100%,6px) scale(.8)' }, { opacity: 1, transform: 'translate(-100%,0) scale(1)', offset: .18 }, { opacity: 1, transform: 'translate(-100%,0) scale(1)', offset: .7 }, { opacity: 0, transform: 'translate(-100%,-22px) scale(.92)' }];
+      box.style.transform = 'translate(-100%,0)';
+      const a = A(box, kf, { duration: 1500, easing: 'ease-out', fill: 'forwards' });
+      const rmv = () => box.remove(); if (a) a.finished.then(rmv, rmv); else later(rmv, 1500);
+    }
+    // 封色（seal）：提示框角上一個小章。eSealNext 有、eSeal 還沒＝灰「下一手封：冷門」（發動那手）；eSeal＝生效那手「封：冷門」；到期／沒有＝收起
+    function renderSeal(v) {
+      const U = asxUI(), x = v && !v.over ? (v.eSeal || v.eSealNext || null) : null;
+      let st = els.hint.querySelector('.sealst');
+      if (!x || !ZH[x]) { if (st) st.hidden = true; els.hint.classList.remove('sealed'); return; }
+      if (!st) { st = document.createElement('span'); st.className = 'sealst'; st.setAttribute('role', 'status'); els.hint.appendChild(st); }
+      const on = !!v.eSeal;
+      st.className = 'sealst ' + x + (on ? ' on' : ' next'); st.textContent = fillT(on ? (U.seal || '{x}') : (U.sealNext || U.seal || '{x}'), { x: ZH[x] }); st.hidden = false;
+      els.hint.classList.add('sealed');
+    }
+    // ---- v6 第 4 段 gear2（content.gear2；view().g2Start／clash.notes 的 relic）----
+    const g2UI = () => (content.gear2 && content.gear2.on === true && content.gear2.ui) || {};
+    // 開場 debuff（第 1 手、提示出來前後）：每件生效的配件那顆圖示依序閃一下；拿牌＝照第 3 段拿牌演出（條少一格閃紅、「他的牌組 −n」、被拿掉的封面蓋章）；
+    //   扣聲望＝他的聲望條缺口閃一下＋「他的聲望 −n」（兩件都帶＝一次浮合計）。第 1 手結果行最前面寫那幾件的 note（S.g2Notes）
+    function g2StartFx(v) {
+      S.g2Done = true;
+      const L = v.g2Start, R = content.relics || {}, U = g2UI();
+      const cut = [].concat(...L.map(x => Array.isArray(x.cut) ? x.cut : [])), hp = L.reduce((a, x) => a + Math.abs(x.eHp | 0), 0);
+      S.g2Notes = L.map(x => (R[x.relic] && R[x.relic].note) || '').filter((x, k, a) => x && a.indexOf(x) === k);
+      log('g2:start:' + L.map(x => x.relic).join(','));
+      const flash = id => { const b = els.relics.querySelector(`[data-relic="${cssEsc(id)}"]`); if (b && !rm()) A(b, [{ transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(184,134,11,0)' }, { transform: 'scale(1.3)', boxShadow: '0 0 0 3px rgba(184,134,11,.65)', offset: .4 }, { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(184,134,11,0)' }], { duration: 700 }); };
+      L.forEach((x, k) => later(() => { if (!S.destroyed) flash(x.relic); }, (260 + k * 240) / S.speed));
+      const t1 = (520 + L.length * 240) / S.speed;
+      if (cut.length) later(() => { if (!S.destroyed && S.v) cutFx(cut, Math.max(0, (S.v.pile | 0) + (S.v.eHandN | 0)) + cut.length); }, t1);
+      if (hp > 0) later(() => {
+        if (S.destroyed) return;
+        floatAt(els.ehpn, fillT(U.hpCut || '−{n}', { n: hp }), 'g');
+        if (els.ehp && !rm()) A(els.ehp, [{ filter: 'none' }, { filter: 'drop-shadow(0 0 3px rgba(200,40,30,.9))', offset: .35 }, { filter: 'none' }], { duration: 700 });
+        log('g2:hp:' + hp);
+      }, t1 + (cut.length ? 380 : 0) / S.speed);
+    }
+    // 監聽喇叭：他第一次唬人那手揭曉，他那張封面蓋紅章「唬」（樣式同第 3 段看穿章；一場一次，換手收掉）
+    function g2Stamp() {
+      const U = g2UI(), cv = els.se && els.se.querySelector('.cvw'); if (!cv || !U.stampBluff) return;
+      const st = document.createElement('span'); st.className = 'g2st'; st.setAttribute('role', 'status'); st.textContent = U.stampBluff;
+      cv.appendChild(st);
+      if (!rm()) A(st, [{ transform: 'rotate(-8deg) scale(1.9)', opacity: 0 }, { transform: 'rotate(-8deg) scale(.92)', opacity: 1, offset: .6 }, { transform: 'rotate(-8deg) scale(1)', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      log('g2:stamp');
+    }
+    function sealFx() {
+      const st = els.hint.querySelector('.sealst:not([hidden])'); if (!st || rm()) return;
+      A(st, [{ transform: 'rotate(-5deg) scale(1.9)', opacity: 0 }, { transform: 'rotate(-5deg) scale(.92)', opacity: 1, offset: .6 }, { transform: 'rotate(-5deg) scale(1)', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      log('apex:seal');
     }
     // 第 I 波 I-2 耐聽（view.hand 每張有 worn／ear 才畫；SPEC-I §3.6 手牌只兩種記號）：聽膩＝封面淡灰斜紋＋左上紅字「−n」（主打軸那顆屬性鈕旁也寫）；
     //   再一次就膩（ear 1、還沒到最多層）＝左上一顆黃點。沒膩、還早的不畫（第一輪看不到任何新東西）
@@ -1001,7 +1087,38 @@
     //     右邊那疊露出來的那一條先收窄（最窄 OPEN_MIN）；還放不下（360 打開後面幾張、390／430 打開倒數第二張）才把 k 左邊那幾條收窄、k 往左挪一點（最多 22 px，360）。
     //     要改回整排置中：x0 改成 xc（那時候打開一張，k 和左邊會一起往左挪 30–50 px）。
     //   打開最右那張（王牌／最後一張）：本來就整張露出來，只浮起，其他不動。
-    function handGeom(n, W, H, openIdx) {
+    // 王牌獨立一格（v6 店主 11-30）：這場有王牌（S.v.aceCard）就開。王牌固定在最右、整張露出；其他手牌平均排在左邊剩下的寬（疊著等距錯開），
+    //   打開一張＝那張浮起來、蓋到最上面整張露出，右邊那幾張改成露右緣一條（左邊那組放不下「往旁邊攤開」的兩張整張＋縫）；王牌用掉了＝那一格留著（虛線框），手牌不跟著跳
+    const aceSlotOn = () => !!(S.v && S.v.aceCard);
+    function slotGeom(n, W, H, openIdx, hasAce) {
+      const L = S.lay || {}, m = hasAce ? n - 1 : n;
+      // 滿手＝min(這場手牌上限 pHand, 這場你總共有幾張 pCards)：開局包包只有 4 張＝4 張就排滿到王牌格左邊、不留一格空白（店主 12-01「把空白塞滿」）；
+      //   天賦多拿牌（pHand 6、7）＝封面一樣大、間距擠一點，擠到每張露出不到 MIN_STRIP 才縮封面（店主 12-01「拿六張就再擠一點 四張就鬆一點」）
+      const base = (E.CFG && E.CFG.handSize) || 5, cap = S.v && Number.isInteger(S.v.pHand) && S.v.pHand > 0 ? S.v.pHand : base;
+      const tot = S.v && Number.isInteger(S.v.pCards) && S.v.pCards > 0 ? S.v.pCards : cap;
+      const HS = Math.max(m, Math.min(cap, tot));
+      let F = L.F || 80;
+      F = Math.min(F, Math.floor((W - 8 - ACE_GAP) / (2 + STACK_DX * Math.max(0, Math.min(m, base) - 1))));
+      if (HS > 1) F = Math.min(F, Math.floor((W - ACE_GAP - MIN_STRIP * (HS - 1)) / 2));
+      F = Math.max(30, F);
+      const y0 = Math.max(Math.min(LIFT + 3, H - F), Math.round((H - F) / 2 + 1));
+      const R = W - F - ACE_GAP;                              // 左邊那組可以用的寬（王牌格左緣再往左 ACE_GAP）
+      // 間距照滿手（HS）算、不照現在幾張：丟出一張＝右邊那幾張往左補位，抽新牌＝接在最右；不會每手整排重新攤開又收回（e2e-encore 375 抓到）
+      const dx = HS > 1 ? Math.min(F + 8, (R - F) / (HS - 1)) : 0;
+      const x0 = HS > 1 && dx >= F + 8 ? Math.round((R - F - dx * (HS - 1)) / 2) : 0;   // 滿手也排得開（不會發生在 5 張）：那組在左邊置中
+      const pos = [];
+      for (let k = 0; k < m; k++) pos.push({ x: Math.round(x0 + k * dx), y: y0, s: F, z: k + 1 });
+      if (hasAce) pos.push({ x: W - F, y: y0, s: F, z: m + 1 });
+      // 打開那張蓋到最上面；它右邊那幾張改成「左邊壓右邊」——每張露出右緣一條（寬跟疊著時一樣），左邊那幾張照舊露左緣一條：
+      //   位置都不動，只換疊的順序，每張都還點得到（店主 11-30「這樣豈不是點不到下面的牌了嗎」）
+      if (openIdx != null && openIdx >= 0 && openIdx < m) {
+        pos[openIdx].z = m + 2;
+        for (let k = openIdx + 1; k < m; k++) pos[k].z = m + 1 - (k - openIdx);
+      }
+      return { F, dx: Math.round(dx), w: Math.round(dx), wl: Math.round(dx), x0, y0, pos, slotX: W - F };
+    }
+    function handGeom(n, W, H, openIdx, hasAce) {
+      if (aceSlotOn()) return slotGeom(n, W, H, openIdx, hasAce);
       const L = S.lay || {};
       let F = L.F || 80;
       F = Math.min(F, Math.floor((W - 8) / (1 + STACK_DX * Math.max(0, n - 1))));
@@ -1040,12 +1157,15 @@
       const list = [[nm.querySelector(':scope > b'), 1], ...[...els.relics.children].map(e => [e, 1]), ...[...els.pst.children].map(e => [e, 1]), [nm.querySelector('.hpn'), 3]];
       return list.filter(x => x[0]).map(([el, w]) => { const r = el.getBoundingClientRect(); return { el, w, l: r.left - hr.left, r: r.right - hr.left, t: r.top - hr.top, b: r.bottom - hr.top }; }).filter(x => x.r > x.l);
     }
-    function unhideNameRow() { els.p.querySelectorAll('.nmrow .under').forEach(e => e.classList.remove('under')); }
+    function unhideNameRow() { els.p.querySelectorAll('.nmrow .under').forEach(e => e.classList.remove('under')); unshiftHp(); }
+    // 聲望數字讓位（v6 王牌獨立一格：王牌在最右，它的屬性鈕一定蓋到最右的聲望數字）：往左挪到屬性鈕左邊，不藏
+    function unshiftHp() { const h = els.p.querySelector('.nmrow .hpn'); if (h && h._dx) { h._dx = 0; h.style.transform = ''; } }
     // 屬性鈕放哪：跟著打開那張（正上方置中，夾在手牌區裡）。往上蓋到「你」那一列時，先試讓開「你」＋發燒配件／聲望數字，
     //   但只在讓開之後整組的中心還在那張上面（離左右緣 CHIP_IN 以上）時才讓——不然屬性鈕跑到右邊那疊上面、看起來像別張的（審查 F1）。
     //   讓不開就蓋過去：被蓋到的那幾個先藏起來（.under），不露出半截、也不會點到被蓋住的配件（F2）；收回時再出來。
     const CHIP_IN = 6;
     function placeChips(p, W) {
+      unshiftHp();   // 先回原位再量（nameRowItems 量的是現在的位置）
       const pw = els.abpop.offsetWidth, ph = els.abpop.offsetHeight, top = Math.round(p.y - POP_GAP - ph);
       const clampL = l => Math.max(0, Math.min(W - pw, Math.round(l)));
       const nat = clampL(p.x + p.s / 2 - pw / 2);
@@ -1063,6 +1183,16 @@
       els.abpop.style.left = best + 'px';
       els.abpop.style.top = top + 'px';
       const under = new Set(hits(best).map(it => it.el));
+      // 聲望數字被蓋到：往左挪到屬性鈕左邊 6 px（挪過去蓋到的「你」／配件／品味底氣改藏起來）；挪不下（會出到左緣）才照舊藏
+      const hp = items.find(it => it.w > 1);
+      if (hp && under.has(hp.el)) {
+        const dx = Math.round(best - 6 - hp.r);
+        if (hp.l + dx >= 0) {
+          under.delete(hp.el);
+          hp.el._dx = dx; hp.el.style.transform = `translateX(${dx}px)`;
+          all.forEach(it => { if (it.w === 1 && it.t < hp.b && it.b > hp.t && it.l < hp.r + dx + 2 && it.r > hp.l + dx - 2) under.add(it.el); });
+        }
+      }
       all.forEach(it => it.el.classList.toggle('under', under.has(it.el)));
     }
     function layoutHand(animate) {
@@ -1075,7 +1205,14 @@
       const open = openIdx >= 0;
       els.hand.classList.toggle('open', open); root.classList.toggle('hopen', open);
       const still = !animate || rm();
-      const g = handGeom(n, W, H, open ? openIdx : null), pos = g.pos;
+      const hasAce = n > 0 && idOf(tiles[n - 1]) === 'ace';
+      const g = handGeom(n, W, H, open ? openIdx : null, hasAce), pos = g.pos;
+      // 王牌格用掉了（不在手牌裡）：那一格留虛線框（v6 王牌獨立一格）
+      if (aceSlotOn() && g.slotX != null) {
+        if (!els.aceSlot) { els.aceSlot = document.createElement('div'); els.aceSlot.className = 'aceslot'; els.aceSlot.setAttribute('aria-hidden', 'true'); els.aceSlot.textContent = T('aceSlot'); els.hand.appendChild(els.aceSlot); }
+        els.aceSlot.hidden = hasAce;
+        els.aceSlot.style.cssText = `left:${g.slotX}px;top:${g.y0}px;width:${g.F}px;height:${g.F}px`;
+      } else if (els.aceSlot) els.aceSlot.hidden = true;
       if (open) { const p = pos[openIdx]; p.y -= LIFT; p.up = true; }   // 疊放順序照舊（右邊那疊在上面）：打開＝右邊那疊滑開把它露出來，像新接龍
       S.handGeom = { F: g.F, dx: g.dx, w: g.w, wl: g.wl, x0: g.x0, y0: g.y0, n, open: open ? openIdx : null };
       // 位置沒變的那張不碰（fit() 每次都會重排一次：不能把正在滑的那張打斷成直接跳到終點）
@@ -1150,7 +1287,9 @@
       // 手牌封面（疊著、打開都同一個大小）：手牌區放得下的最大，不超過牌桌封面的 7 成、128 px（牌桌那兩張才是主角）；
       //   直線疊法上下各留的空不能超過約 24 px（FIXLIST 9）→ 430×932 牌桌封面上限 196、手牌 128；
       //   寬：疊著一排（F＋5×3 成）放得下，而且打開一張（兩張整張＋其他四條收到最窄 22%＋縫）也放得下——寬度不夠先收窄那幾條，還不夠才整排一起縮小
-      const byWStack = Math.floor((hw - 8) / (1 + STACK_DX * (n - 1))), byWOpen = Math.floor((hw - OPEN_GAP) / (2 + OPEN_MIN * (n - 2)));
+      const slot = aceSlotOn();   // 王牌獨立一格：左邊那組（n − 1 張）疊著＋縫＋王牌整張放得下就好（打開＝浮到最上面，不用多留攤開的寬）
+      const byWStack = slot ? Math.floor((hw - 8 - ACE_GAP) / (2 + STACK_DX * (n - 2))) : Math.floor((hw - 8) / (1 + STACK_DX * (n - 1))),
+        byWOpen = slot ? Infinity : Math.floor((hw - OPEN_GAP) / (2 + OPEN_MIN * (n - 2)));
       const F = Math.max(44, Math.min(Math.round(scv * HAND_R), 128, Math.floor((handH - HAND_PAD) / HAND_K), byWStack, byWOpen));
       S.lay = { F, handH, handMin, scv };
       layoutHand(false);
@@ -1291,7 +1430,8 @@
     function relicTap(btn) {
       const id = btn.dataset.relic, r = (S.v.relics || []).find(x => x.id === id); if (!r) return;
       emit('relic', id);
-      els.pop.innerHTML = `<b>${esc(r.name || '')}</b>${esc(r.line || r.desc || '')}`;
+      let more = []; try { if (typeof hooks.relicMore === 'function') more = hooks.relicMore(id) || []; } catch (e) { console.error(e); }   // v6 第 4 段 gear2：灰字「削弱對手／有代價」、唱片架進度
+      els.pop.innerHTML = `<b>${esc(r.name || '')}</b>${esc(r.line || r.desc || '')}${more.map(x => `<i class="g2t">${esc(x)}</i>`).join('')}`;
       els.pop.hidden = false;
       const br = btn.getBoundingClientRect(), rr = root.getBoundingClientRect();
       els.pop.style.left = Math.max(8, Math.min(rr.width - 230, br.left - rr.left - 8)) + 'px';
@@ -1449,7 +1589,8 @@
       const f1 = ct.first ? `<span class="ns f1">${esc(ct.first)}</span>` : '';   // 第 D 波棒二：第一次觸發那句（另起一行；沒有＝一字不變）
       // 第 I 波翻面：成立那手的「翻面！…」（notes 最後一句）另起一行、金字
       const nt = ct.encLine ? ct.notes.filter(x => x !== ct.encLine) : ct.notes, f2 = ct.encLine ? `<span class="ns f1 enc" data-tut="enc-lit">${esc(ct.encLine)}</span>` : '';
-      l2.innerHTML = `<span class="v key">${esc(ct.l2)}</span>${nt.length || f1 || f2 ? `<span class="nt">${nt.map((x, k) => `<span class="ns">${esc(x)}${k < nt.length - 1 ? '・' : ''}</span>`).join('')}${f1}${f2}</span>` : ''}`;
+      const cst = ct.cost || [];
+      l2.innerHTML = `<span class="v key">${esc(ct.l2)}</span>${nt.length || f1 || f2 ? `<span class="nt">${nt.map((x, k) => `<span class="ns${cst.indexOf(x) >= 0 ? ' cost' : ''}">${esc(x)}${k < nt.length - 1 ? '・' : ''}</span>`).join('')}${f1}${f2}</span>` : ''}`;
       c.querySelector('.l3').innerHTML = segHTML(ct.l3);
       c.querySelector('.l3').hidden = !ct.l3;
       c.classList.add('on');
@@ -1584,6 +1725,8 @@
       // 第 I 波翻面：這手成立（或上一場留下來的這手生效）＝{t:'encore'}；結果句吃 enc（clashText 多一行）
       const ee = evs.find(e => e.t === 'encore') || null;
       const ct = clashText(ee ? Object.assign({}, cl, { enc: { give: ee.give, mode: ee.mode, src: ee.src, heal: ee.heal, carry: !!ee.carry } }) : cl, T, hints, apexMode() ? apxUI() : undefined);
+      // v6 第 4 段 gear2：開場 debuff 寫在第 1 手的結果行最前面（「碳纖維刷：他 −1 張」「真空管：他 −1」），之後不再寫
+      if ((cl.n | 0) === 1 && S.g2Notes && S.g2Notes.length) { ct.notes = S.g2Notes.concat(ct.notes); S.g2Notes = null; }
       // 第 D 波棒二（?fac=1）：這一派第一次觸發被動或代價那手，結果框補一句（ui.js 決定、記 save.seen.facFirst；只顯示，不改結算）
       if (cl.fac && Object.keys(cl.fac).length && typeof hooks.facFirst === 'function') { try { const f1 = hooks.facFirst(cl); if (f1) ct.first = String(f1); } catch (e) { console.error(e); } }
       const rec = { n: v0.n, act, sel, evs, ct };
@@ -1624,6 +1767,7 @@
       setHp(els.php, els.phpn, v1.pHp, v1.pMax, true);
       if (cl.toE > 0) floatAt(els.ehpn, '−' + cl.toE, 'g');
       if (cl.toP > 0) floatAt(els.phpn, '−' + cl.toP, 'r');
+      if ((cl.notes || []).some(n => n && n.relic === 'monitor')) g2Stamp();   // v6 第 4 段 gear2 監聽喇叭：他第一次唬人那手，他那張封面蓋紅章「唬」
       if (ee && ct.encLine) encLit(ee, cl);
       // 結果句裡有配件或品味／底氣那句：那顆閃一下（品味／底氣：你的在你那一列、他的（eAtk／eDef）在他那一列）
       const noteEl = n => !n ? null : n.apex ? (apexTileEl() || {}).firstElementChild || null : n.relic ? els.relics.querySelector(`[data-relic="${cssEsc(n.relic)}"]`)
@@ -1696,6 +1840,10 @@
       if (lpHas() && !els.lp.hidden) hint('tip_lastplay', ['lastplay']);   // 一次性：上一手兩張留在上面、點得開（教學中不出，由 tutorial.js queueTip 擋）
       const hk = v.hint && !v.over ? v.hint.kind : null;                       // 11-17 提示分級：第一次半指／不露
       if (hk === 'half') hint('tip_half', ['e-hint']); else if (hk === 'none') hint('tip_none', ['e-hint']);
+      // v6 第 3 段輔助牌：第一次帶拿牌型／封色型王牌開打＝老闆一次性小提示（越早發動越划算／下一手他就出不了）
+      const X = v.apex && !v.over && !v.apex.used ? v.apex : null;
+      if (X && asxUI().cut) { if (X.op === 'deckCut') hint('tip_assistCut', ['hand-ace']); else if (X.op === 'seal') hint('tip_assistSeal', ['hand-ace']); }
+      if (Array.isArray(v.g2Start) && v.g2Start.length && !S.g2Done) g2StartFx(v);   // v6 第 4 段 gear2：開場 debuff 演出（只第 1 手）
       emit('handStart', v);
     }
     // 六手打完／他牌出完的副標（FIXLIST 3：比聲望條剩幾成）。% 用引擎 over 事件的 pct（＝E.pctPair：整數一樣但勝負不同時改一位小數），

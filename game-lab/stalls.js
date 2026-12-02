@@ -59,7 +59,7 @@
   function sfx(n, o) { try { H.sfx(n, o); } catch (e) { console.error(e); } }
   function A() { var a = {}; try { a = H.anim() || {}; } catch (_) {} return { fast: !!a.fast, k: a.k > 0 ? a.k : 1, rm: !!a.rm }; }
   // 時間（毫秒，正常速度）：動畫加速＝自己翻 1.5→0.6 秒、站之間 0.6→0.3 秒；?fast=1 再除 k
-  var T0 = { autoflip: 1500, between: 600, studio: 800, flipGap: 150, turn: 110 };
+  var T0 = { autoflip: 1500, between: 600, studio: 800, flipGap: 150, turn: 110, digShow: 1400 };   // digShow：C 波二選一（緊急退回）盲挑挑完翻開那張停多久再走
   function ms(key) { var a = A(), v = T0[key]; if (a.fast) v = key === 'autoflip' ? 600 : v / 2; return Math.round(v / a.k); }
   function after(fn, t) { var tok = S; return H.after(function () { if (S !== tok || !S) return; fn(); }, t); }
   function qs(sel, root) { return (root || D).querySelector(sel); }
@@ -328,12 +328,27 @@
     var r = run();
     return cardBtn(id, 'data-take', U('take'), { cls: (gold ? 'gold' : ''), disabled: r.bag.indexOf(id) >= 0 });
   }
+  // v6 第 7 條 挖寶攤盲挑（店主 11-28「只能抽一張，選定後才揭曉」；cur.blind＝引擎發牌時 content waveC.stall.blind 開著）：
+  //   三張蓋著、背面露顏色＋那色星數（金邊那張有金邊），點背面或「挑這張」＝收那張（不能反悔、不能再翻）；挑完只翻那張（got），其他留在箱底不翻（st-left，沒有鈕）
+  function blindTile(cur, i, got) {
+    var id = cur.cards[i], c = card(id); if (!c) return '';
+    var gold = cur.gold === id, a = E().topAttr(c), lab = U('digBack', { attr: ZHA(a), n: c[a] | 0 }), cls = 'lb-ct st-c st-down ax-' + a + (gold ? ' gold' : '');
+    if (got === i) return H.tileHTML(c, { cls: 'st-c st-got' + (gold ? ' gold' : '') + (A().rm ? '' : ' st-turn'), data: 'data-k="' + i + '"', extra: '<span class="st-tag">' + esc(U('digGot')) + '</span>' });
+    if (got != null) return '<div class="' + cls + ' st-left" data-k="' + i + '"><span class="st-back" aria-hidden="true"><i class="rec"></i></span><div class="ar st-dcol">' + esc(lab) + '</div></div>';
+    return '<div class="' + cls + '" data-k="' + i + '"><button type="button" class="st-back" data-dig="' + i + '" aria-label="' + esc(U('digPickAria', { attr: ZHA(a), n: c[a] | 0 })) + '"><i class="rec" aria-hidden="true"></i></button>' +
+      '<div class="ar st-dcol">' + esc(lab) + '</div><div class="al">&nbsp;</div><button type="button" class="lb-pickb key" data-dig="' + i + '">' + esc(U('digPickBtn')) + '</button></div>';
+  }
+  function blindGrid(cur, got) { return gridHTML(cur.cards.map(function (_, i) { return blindTile(cur, i, got); }).join(''), cur.cards.length); }
+  function blindNote(t) { return '<p class="note st-dtap">' + esc(t) + '</p>'; }
   function digBody(cur) {
+    if (cur.blind) return S.digShow ? blindGrid(cur, S.digGot) + blindNote(U('digLeft', { n: cur.cards.length - 1 }))   // C 波二選一：挑完翻開那張、停一下就走（act）
+      : blindGrid(cur, null) + blindNote(U('digPick')) + footHTML([btn('data-a="skip"', U('skip', { n: mt(ST().skipCash || 400) }))]);
     var j = cur.rolls + 1, cost = (ST().reroll || 500) * j;
     return gridHTML(cur.cards.map(function (_, i) { return digTile(cur, i); }).join(''), cur.cards.length) +
       footHTML([btn('data-a="reroll"', U('reroll', { n: mt(cost) }), { disabled: !canAfford(cost) }), btn('data-a="skip"', U('skip', { n: mt(ST().skipCash || 400) }))]);
   }
   function digArm(cur) {
+    if (cur.blind) return;                                                     // v6 盲挑：不自己翻、重新整理回來也不翻
     if (A().rm || S.resumed) { S.flipped = cur.cards.map(function () { return true; }); return; }
     after(function () { autoFlip(cur); }, ms('autoflip'));
   }
@@ -388,8 +403,10 @@
     return '<div class="st-rrows">' + ids.map(function (id) {
       var can = r.money + (full && !slot(id) ? back : 0) >= price;
       var x = null; try { x = H.relicOf(id); } catch (_) {} if (!x) return '';
-      var ic = ''; try { ic = H.relicIcon(id, 30); } catch (_) {}
-      return '<div class="st-rrow"><span class="pix">' + ic + '</span><span class="tx"><b class="nm">' + esc(x.name) + '</b><span class="ds">' + esc(x.desc) + '</span></span>' +
+      var ic = '', more = [], dot = ''; try { ic = H.relicIcon(id, 30); } catch (_) {}
+      try { more = H.relicMore ? H.relicMore(id) || [] : []; dot = H.relicDot ? H.relicDot(id) || '' : ''; } catch (_) {}   // v6 第 4 段 gear2：削弱類小紅點、灰字（削弱對手／有代價、唱片架進度）
+      return '<div class="st-rrow"><span class="pix">' + ic + dot + '</span><span class="tx"><b class="nm">' + esc(x.name) + '</b><span class="ds">' + esc(x.desc) + '</span>' +
+        more.map(function (t) { return '<span class="g2t">' + esc(t) + '</span>'; }).join('') + '</span>' +
         '<button type="button" class="lb-btn pri" ' + attr + '="' + esc(id) + '"' + (can ? '' : ' disabled') + '>' + esc(lbl) + '</button></div>';
     }).join('') + '</div>';
   }
@@ -530,6 +547,7 @@
     if (a === 'gigMinus') { S.gigN = Math.max(1, (S.gigN || 1) - 1); sfx('tick'); renderStation(); return; }
     if (a === 'gigPlus') { S.gigN = (S.gigN || 1) + 1; sfx('tick'); renderStation(); return; }
     var X = function (o) { return Object.assign({ type: 'stallAct' }, o); };
+    if (t.hasAttribute('data-dig')) return act(X({ act: 'take', cardId: (cur.cards || [])[+t.getAttribute('data-dig')] }));   // v6 盲挑：點背面＝收那張
     if (t.hasAttribute('data-take')) return act(X({ act: 'take', cardId: t.getAttribute('data-take') }));
     if (t.hasAttribute('data-buy')) return act(X({ act: 'buy', cardId: t.getAttribute('data-buy') }));
     if (t.hasAttribute('data-sell')) return act(X({ act: 'sell', cardId: t.getAttribute('data-sell') }));
@@ -590,6 +608,14 @@
     if (ch.act === 'sell') S.sub = null;
     try { H.refresh(); } catch (_) {}
     var p2 = P();
+    if (cur0 && cur0.kind === 'dig' && cur0.blind && ch.act === 'take' && S.sheet && S.sheet.isConnected) {   // v6 盲挑：先翻開挑的那張（其他留在箱底），停一下才走
+      S.digShow = true; S.digGot = cur0.cards.indexOf(ch.cardId); S.busy = true;
+      if (cur0.gold === ch.cardId) sfx('ding');
+      S.sheet.innerHTML = headHTML(cur0) + digBody(cur0);
+      var lb = qs('[data-a=leave]', S.sheet); if (lb) lb.parentNode.removeChild(lb);
+      after(function () { S.busy = false; S.digShow = false; S.digGot = null; S.cur = null; closeStation(); lightUp([]); restoreNpc(); next(true); }, ms('digShow'));
+      return;
+    }
     if (!p2 || p2.k !== k0 || p2.cur !== cur0) { S.cur = null; closeStation(); lightUp([]); restoreNpc(); return next(true); }
     if (ch.act === 'reroll') { S.flipped = cur0.cards.map(function () { return false; }); S.curKey = cur0.key; digArm(cur0); }
     renderStation();
@@ -672,6 +698,7 @@
   function state() {
     if (!S) return null;
     var o = { phase: S.phase, sel: S.sel, kind: S.cur ? S.cur.kind : (S.kind || null), flipped: (S.flipped || []).slice(), sub: S.sub || null, confirm: !!S.confirm };
+    if (S.digShow || (S.hold && S.hold.kind === 'dig')) o.digGot = S.digGot;   // v6 盲挑：挑完翻開的是第幾張（C 波停一下／市集停住等點）
     if (S.mk) { o.mode = 'market'; o.hold = !!S.hold; if (S.hold) o.kind = S.hold.kind; o.pour = S.pour || null;
       // 第 I 波 I-3b：清潔墊上那張（doc）、轉蛋機（gacha）、算命心情題（ask：還沒進攤的那一題；moodQ：現在問的題目 id；mood：結果）
       var dc = S.hold && S.hold.kind === 'doctor' ? S.hold : S.cur && S.cur.kind === 'doctor' ? S.cur : null;
@@ -722,7 +749,8 @@
     // 第 I 波 I-3b（newStalls）：唱片醫生＝洗的價錢起；小物攤＝轉蛋第一顆起；飲料攤有熱美式／高粱（第 2 個市集起）、聲望滿了＝熱美式的價錢起
     if (k === 'doctor') return U('priceFrom', { n: mt(((FAIR().doctor || {}).wash) || 800) });
     if (k === 'gear' && NS()) { var gp = ((FAIR().gacha || {}).price || [])[0]; return U('priceFrom', { n: mt(Math.min(gp > 0 ? gp : 1e9, ST().gearPrice || 3000)) }); }
-    if (k === 'snack') { var r = run(), pp = P(), cf = NS() && pp && !pp.first ? ((FAIR().drinks || {}).coffee || {}).price : 0; return r && r.hp >= r.maxHp ? (cf > 0 ? U('priceFrom', { n: mt(cf) }) : U('mkHpFull')) : U('mkNoCost'); }
+    // v6 第 2 段（C.repWear）冬瓜茶 wash：聲望滿了但有唱片聽膩（喝了會洗到）＝冬瓜茶照樣有用 → 照寫「不花錢」，不寫「聲望已滿」
+    if (k === 'snack') { var r = run(), pp = P(), cf = NS() && pp && !pp.first ? ((FAIR().drinks || {}).coffee || {}).price : 0; return r && r.hp >= r.maxHp && !teaWashId(r) ? (cf > 0 ? U('priceFrom', { n: mt(cf) }) : U('mkHpFull')) : U('mkNoCost'); }
     var t = priceTag(k); return t === U('priceFree') ? U('mkNoCost') : t;
   }
   function mkTileHTML(t) {
@@ -868,12 +896,14 @@
   function snackMkBody(cur) {
     var r = run();
     if ((cur.drinks || []).length > 1) return snackCupsBody(cur);   // 第 I 波 I-3b：一排三杯（冬瓜茶、熱美式、高粱）；只有冬瓜茶＝下面 I-3a 逐字
-    var cups = (cur.drinks || []).map(function (d) {
+    var wl = '', cups = (cur.drinks || []).map(function (d) {
       var n = Math.max(0, Math.min(d.hp | 0, r.maxHp - r.hp));
       var label = d.kind === 'tea' ? (n > 0 ? U('mkTea', { n: n }) : U('mkTeaFull')) : d.kind;
+      if (d.kind === 'tea' && d.wash) wl = teaWashLine(r);              // v6 第 2 段（C.repWear）：冬瓜茶順便洗哪張，寫在杯子下面一行
       return '<button type="button" class="lb-btn pri big st-cup" data-drink="' + esc(d.kind) + '"' + (r.money < (d.price | 0) ? ' disabled' : '') + '>' + icon('snack', 16) + '<span>' + esc(label) + '</span></button>';   // 圖示＝攤位格那個冬瓜茶手搖杯（MK_ICON.snack；修正棒：原本反白成藍色熱飲杯）
     }).join('');
-    return '<p class="note">' + esc(fill(((C().trial || {}).ui || {}).hp || '聲望 {n}/{max}', { n: r.hp, max: r.maxHp })) + '</p><div class="lb-opts st-cups">' + cups + '</div>' + footHTML([backBtn()]);
+    return '<p class="note">' + esc(fill(((C().trial || {}).ui || {}).hp || '聲望 {n}/{max}', { n: r.hp, max: r.maxHp })) + '</p><div class="lb-opts st-cups">' + cups + '</div>' +
+      (wl ? '<p class="note st-wsh">' + esc(wl) + '</p>' : '') + footHTML([backBtn()]);
   }
   // 錄音室試錄（SPEC-D §3.8；?fac=1 有得試）：三條路線各自的下一格，挑一格這一趟有效；也可以照舊錄 demo
   function studioMkBody(cur) {
@@ -887,7 +917,8 @@
   function mkBodyHTML(cur) {
     var r = run();
     switch (cur.kind) {
-      case 'dig': { var cost = (ST().reroll || 500) * (cur.rolls + 1), none = !(S.flipped || []).some(Boolean);
+      case 'dig': { if (cur.blind) return blindGrid(cur, null) + blindNote(U('digPick')) + footHTML([backBtn()]);   // v6 盲挑：只能挑一張、沒有再翻
+        var cost = (ST().reroll || 500) * (cur.rolls + 1), none = !(S.flipped || []).some(Boolean);
         return gridHTML(cur.cards.map(function (_, i) { return digTile(cur, i); }).join(''), cur.cards.length) +
           '<p class="note st-dtap"' + (none ? '' : ' hidden') + '>' + esc(U('mkDigTap')) + '</p>' +   // 挖寶不自己翻：還沒翻＝寫出來要點（修正棒）
           footHTML([btn('data-a="reroll"', U('reroll', { n: mt(cost) }), { disabled: !canAfford(cost) }), backBtn()]); }
@@ -944,7 +975,10 @@
         if (f.slot != null) { S.drop = f.slot; sfx('pop'); }
         return;
       }
-      if (f.hp > 0) T(fill(((C().trial || {}).ui || {}).heal || '聲望 +{n}', { n: f.hp }), 'gold');
+      // v6 第 2 段（C.repWear）冬瓜茶 teaWash：聲望那句後面接「《專輯》耐聽回滿了。」（聲望滿了、只洗到唱片＝不說「聲望本來就滿了」）
+      var tw = f.teaWash && card(f.teaWash) ? U('mkTeaWashed', { album: card(f.teaWash).album }) : '';
+      if (f.hp > 0) T(fill(((C().trial || {}).ui || {}).heal || '聲望 +{n}', { n: f.hp }) + (tw ? '・' + tw : ''), 'gold');
+      else if (tw) T(tw, 'gold');
       else if (f.hp === 0 && cur0 && cur0.kind === 'snack') T(U('snackFullToast'));
       if (f.drink) S.pour = { n: (S.pour ? S.pour.n : 0) + 1, kind: f.drink };   // 島台倒一杯（ui isleNow → stage → shop-props isleDraw）
       if (f.drink && f.drink !== 'tea') {                            // 第 I 波 I-3b 熱美式／高粱：吐司一句（接下來幾位）；來客條頭像下會畫杯子＋剩幾位
@@ -989,6 +1023,7 @@
     var p2 = P();
     if (!p2) return finish();
     if (o.close || !p2.cur) {
+      if (cur0 && cur0.kind === 'dig' && cur0.blind && ch.act === 'take') { S.hold = cur0; S.cur = null; S.phase = 'hold'; S.digGot = cur0.cards.indexOf(ch.cardId); if (cur0.gold === ch.cardId) sfx('ding'); return mkRenderStation(); }   // v6 盲挑：翻開挑的那張、停住等點
       if (cur0 && cur0.kind === 'fortune' && o.flip) { S.hold = cur0; S.cur = null; S.phase = 'hold'; return mkRenderStation(); }   // 第 3 張：停住等點「記下了」
       if (cur0 && ((cur0.kind === 'doctor' && o.doc) || (cur0.kind === 'gear' && o.gacha))) { S.hold = cur0; S.cur = null; S.phase = 'hold'; gachaArm(); return mkRenderStation(); }   // I-3b：洗／壓完、轉完，停住等點
       return mkBackToGrid();
@@ -1020,6 +1055,7 @@
     }
     var cur = S.cur; if (!cur) return;
     var X = function (o) { return Object.assign({ type: 'stallAct' }, o); };
+    if (t.hasAttribute('data-dig')) return mkAct(X({ act: 'take', cardId: (cur.cards || [])[+t.getAttribute('data-dig')] }));   // v6 盲挑：點背面＝收那張（選了才翻）
     if (t.hasAttribute('data-flip')) { flipOne(cur, +t.getAttribute('data-flip')); return; }    // 挖寶攤：點一張翻一張（不自己翻）
     if (a === 'sell') { sfx('tick'); S.sub = 'sell'; mkRenderStation(); return; }
     if (a === 'sellBack') { sfx('tick'); S.sub = null; mkRenderStation(); return; }
@@ -1103,6 +1139,15 @@
   //   翻籤、轉蛋、洗唱片一律停住等點：做完攤子自動關的那一下＝hold（面板留著、點「回攤位」才回攤位格）。
   function NS() { try { return !!(E().nsOn && E().nsOn(C())); } catch (_) { return false; } }
   function DN(k) { return ((WC().ui || {}).drinkNames || {})[k] || k; }
+  // v6 第 2 段（C.repWear）冬瓜茶 wash：喝了會洗哪張（engine teaWashPick：最膩那張、上場的優先；null＝沒有聽膩紀錄）與那一行字
+  function teaWashId(r) { var T = (FAIR().drinks || {}).tea || {}; try { return T.wash && r && E().teaWashPick && E().wearOn && E().wearOn(r) ? E().teaWashPick(r, C()) : null; } catch (_) { return null; } }
+  function teaWashLine(r) { var id = teaWashId(r), c = id && card(id); return c ? U('mkTeaWash', { album: c.album }) : U('mkTeaNoWash'); }
+  //   三杯那排（窄）：專輯名太長只截專輯名（.wa 一行省略），「耐聽回滿」一定看得到；字照全文在 DOM 裡（讀屏）
+  function teaWashHTML(r) {
+    var id = teaWashId(r), c = id && card(id); if (!c) return esc(U('mkTeaNoWash'));
+    var t = U('mkTeaWash', { album: '\u0001' }).split('\u0001');
+    return t.length === 2 ? esc(t[0]) + '<span class="wa">' + esc(c.album) + '</span>' + esc(t[1]) : esc(U('mkTeaWash', { album: c.album }));
+  }
   function ZHA(a) { return (E().ZH || {})[a] || a; }
   function noMoney() { return ((C().shopUi || {}).noMoney) || '錢不夠'; }
   function plusOf(id) { var r = run(); try { return r && E().plusOf ? E().plusOf(r, id) : null; } catch (_) { return null; } }
@@ -1111,6 +1156,7 @@
   // 做完攤子自動關（醫生做滿、轉蛋轉滿）停住那一下的鈕：還有別的攤＝回攤位；什麼都不能逛了＝收攤回店（少按一下）
   function holdBtn() { return mkNothingLeft() ? btn('data-a="notedLeave"', U('mkLeaveNone'), { pri: true }) : btn('data-a="noted"', U('mkBack'), { pri: true }); }
   function holdBody(cur) {
+    if (cur.kind === 'dig') return blindGrid(cur, S.digGot != null ? S.digGot : -1) + blindNote(U('digLeft', { n: cur.cards.length - 1 })) + footHTML([holdBtn()]);   // v6 盲挑：只翻挑的那張
     if (cur.kind === 'doctor') return doctorBody(cur, true);
     if (cur.kind === 'gear' && cur.gacha) return gearGachaBody(cur, true);
     if (cur.kind === 'fortune') { var mr = moodRes(cur); if (mr) return moodResultBody(cur, mr); }
@@ -1170,17 +1216,20 @@
 
   // ---------------- 飲料攤一排三杯（冬瓜茶免費回聲望；熱美式／高粱＝接下來幾位；同時只有一杯在作用，新點的換掉舊的）
   function cupIcon(kind, size) { var MK = W.DipPropsO && W.DipPropsO.MK_ICON, rows = MK && MK[kind === 'tea' ? 'snack' : kind]; var h = ''; try { h = rows ? H.pix(rows, size || 16, 'st-ic') : ''; } catch (_) {} return h || icon('snack', size); }
+  //   v6 第 2 段（C.repWear）冬瓜茶 wash／plus：冬瓜茶那杯多一行「《專輯》耐聽回滿／唱片都還不膩」；喝過（cur.teaDone）＝那杯灰掉寫「喝過了」、上面那行補「還能再點一杯」
   function snackCupsBody(cur) {
-    var r = run(), dk = E().drinkOf ? E().drinkOf(r, C()) : null, hpU = ((C().trial || {}).ui || {}).hp || '聲望 {n}/{max}';
-    var now = fill(hpU, { n: r.hp, max: r.maxHp }) + (dk ? '・' + U('mkDrinkNow', { name: DN(dk.kind), left: U('mkDrinkLeft', { n: dk.left }) }) : '');
+    var r = run(), dk = E().drinkOf ? E().drinkOf(r, C()) : null, hpU = ((C().trial || {}).ui || {}).hp || '聲望 {n}/{max}', done = !!cur.teaDone;
+    var now = fill(hpU, { n: r.hp, max: r.maxHp }) + (dk ? '・' + U('mkDrinkNow', { name: DN(dk.kind), left: U('mkDrinkLeft', { n: dk.left }) }) : '') + (done && U('mkTeaMore') ? '・' + U('mkTeaMore') : '');
     var cups = (cur.drinks || []).map(function (d) {
       var pr = d.price | 0, can = r.money >= pr, sub, sw = '';
-      if (d.kind === 'tea') { var n = Math.max(0, Math.min(d.hp | 0, r.maxHp - r.hp)); sub = n > 0 ? fill(((C().trial || {}).ui || {}).heal || '聲望 +{n}', { n: n }) : U('mkHpFull'); }
+      if (d.kind === 'tea' && done) { sub = U('mkTeaDone'); can = false; }
+      else if (d.kind === 'tea') { var n = Math.max(0, Math.min(d.hp | 0, r.maxHp - r.hp)); sub = n > 0 ? fill(((C().trial || {}).ui || {}).heal || '聲望 +{n}', { n: n }) : U('mkHpFull');
+        if (d.wash) sw = '<small class="wsh">' + teaWashHTML(r) + '</small>'; }
       else if (d.kind === 'coffee') sub = U('mkCoffeeHint', { n: d.n | 0, d: d.def | 0 });
       else sub = U('mkSorghumHint', { n: d.n | 0, a: d.atk | 0, pen: d.pen | 0 });
       if (dk && d.kind !== 'tea') sw = '<small class="sw">' + esc(U('mkDrinkSwap', { name: DN(dk.kind) })) + '</small>';
       return '<button type="button" class="lb-btn st-cup3 k-' + esc(d.kind) + '" data-drink="' + esc(d.kind) + '"' + (can ? '' : ' disabled') + '>' + '<span class="ic">' + cupIcon(d.kind, 18) + '</span>' +
-        '<b>' + esc(DN(d.kind)) + '</b><span class="pr">' + esc(pr > 0 ? money(pr) : U('priceFree')) + '</span><small>' + esc(can ? sub : noMoney()) + '</small>' + sw + '</button>';
+        '<b>' + esc(DN(d.kind)) + '</b><span class="pr">' + esc(pr > 0 ? money(pr) : U('priceFree')) + '</span><small>' + esc(can || (d.kind === 'tea' && done) ? sub : noMoney()) + '</small>' + sw + '</button>';
     }).join('');
     return '<p class="note">' + esc(now) + '</p><div class="st-cups3">' + cups + '</div>' + footHTML([backBtn()]);
   }

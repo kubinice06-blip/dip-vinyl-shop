@@ -91,7 +91,7 @@ const SU = C.seeds.ui, SH = C.shopUi, SL = C.shopLines, D7 = C.daily;
 const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
 const RALLIZES = "les rallizes dénudés|'77 live", THRILLER = 'michael jackson|thriller';
 // 序章做完、人物、解鎖制那派那張（不然載入時補記、多一則吐司）；seen 把會擋路的一次性提示都算看過（各項自己再拿掉要測的）
-const BASE7 = (o = {}) => Object.assign({ v: 7, seen: { night: true, aceSwap: true, counterSell: true, unlockHint: true }, learned: {}, settings: { fastAnim: false, sound: false },
+const BASE7 = (o = {}) => Object.assign({ v: 7, seen: { night: true, apexPick: true, aceSwap: true, counterSell: true, unlockHint: true }, learned: {}, settings: { fastAnim: false, sound: false },
   player: { name: '你', avatar: { head: 'neat' } }, run: null, runs: [{ seedKey: '20261105', runNo: 1, ace: 'pearl', result: 'dead', reached: 3, bestStreak: 1, taken: 5, wins: 2 }],
   runSeq: {}, best: { far: 3, checkpoints: [], bestStreak: 1 }, shelf: { [ACE.pearl]: { at: '20261105#1', seen: true, own: true, src: 'start' } }, relics: [],
   tutorialDone: true, prologueDone: true, lastAce: 'pearl', lastBargain: null, bring: null, want: [] }, o);
@@ -215,7 +215,7 @@ function fixtureP1() {
   shelf[ACE.pearl] = { at: '', seen: true, own: true, src: 'start' };
   shelf[CORE[30]] = { at: '20261105#1', seen: true };
   shelf['gone-old-card-x'] = { at: '20261105#1', seen: true, own: true, src: 'gift' };   // 早就移掉的卡：照舊濾掉
-  const s = BASE7({ seen: { night: true }, run: r, shelf, runSeq: { 20261105: 1, 20261106: 2 }, best: { far: 7, checkpoints: [], bestStreak: 3 },
+  const s = BASE7({ seen: { night: true, apexPick: true }, run: r, shelf, runSeq: { 20261105: 1, 20261106: 2 }, best: { far: 7, checkpoints: [], bestStreak: 3 },
     runs: [{ seedKey: '20261105', runNo: 1, ace: 'pearl', result: 'dead', reached: 7, bestStreak: 3, taken: 2, wins: 5, seeds: [CORE[20]], kept: CORE[20], aces: [ACE.pearl] }],
     lastBargain: r.shop.bargain.slice(0, 3), bring: { id: CORE.filter(id => E.rarity(C.cards[id]) !== 'legendary')[40], at: 1763300000000 }, want: [CORE[10], CORE[11], CORE[12]], lastAceId: ACE.pearl });
   const ids = Object.keys(shelf).filter(id => C.cards[id]);
@@ -351,7 +351,7 @@ async function P4(w, h, size) {
   const r0 = newRun({ seedKey: 'p4-' + size, runNo: 1, ace: 'pearl' });
   const { ctx, page } = await fresh(w, h, { watchStorage: true });
   try {
-    await seedLS(page, BASE7({ run: r0, seen: { night: true, aceSwap: true, counterSell: true, unlockHint: true, lotHint: true } }));
+    await seedLS(page, BASE7({ run: r0, seen: { night: true, apexPick: true, aceSwap: true, counterSell: true, unlockHint: true, lotHint: true } }));
     await openTitle(page, Q());
     const nn = await contNight(page);
     const s1 = await shelfNow(page), l1 = await lotNow(page);
@@ -446,7 +446,7 @@ async function P6(w, h, size) {
   if (!f) { record('P6-0', size, false, '600 個 seed 找不到第 1 位架上中一張的'); return; }
   const { ctx, page } = await fresh(w, h);
   try {
-    await seedLS(page, BASE7({ run: f.r, want: f.wl, seen: { night: true, aceSwap: true, counterSell: true, unlockHint: true, lotHint: true } }));
+    await seedLS(page, BASE7({ run: f.r, want: f.wl, seen: { night: true, apexPick: true, aceSwap: true, counterSell: true, unlockHint: true, lotHint: true } }));
     await openTitle(page, Q());
     await contNight(page);
     const msg = fill(SH.wantOnShelf, { album: C.cards[f.id].album, bin: C.bins[f.key].label + '（' + C.bins[f.key].zh + '）' });   // 店裡名牌英文＋中文（驗收）
@@ -585,7 +585,7 @@ async function P8(w, h, size) {
     try {
       await page.addInitScript(() => { window.__media = []; document.addEventListener('dip:media', e => window.__media.push(e.detail && e.detail.n)); });
       await page.route(/cards-media\.json/, async r => { await new Promise(z => setTimeout(z, 12000)); await r.continue(); });
-      await seedLS(page, BASE7({ run: r0, seen: { night: true, aceSwap: true, counterSell: true, unlockHint: true, lotHint: true, lotAll: true } }));
+      await seedLS(page, BASE7({ run: r0, seen: { night: true, apexPick: true, aceSwap: true, counterSell: true, unlockHint: true, lotHint: true, lotAll: true } }));
       const ms = await openTitle(page, Q());
       await contNight(page);
       await page.evaluate(k => { window.DipLabEcon.openBin(k); }, key);
@@ -795,7 +795,7 @@ async function P10b(w, h, size) {
 async function P1b(w, h, size) {
   const gifted = new Set(Object.values(C.gifts).flat()), free = CORE.filter(id => !gifted.has(id) && REV[id]);
   const k1 = free[3], k2 = free[7], ace = ACE.hall;
-  const v4 = toOld({ v: 4, seen: { night: true }, learned: { L1: true }, settings: { fastAnim: true, sound: false }, player: null,
+  const v4 = toOld({ v: 4, seen: { night: true, apexPick: true }, learned: { L1: true }, settings: { fastAnim: true, sound: false }, player: null,
     run: { v: 4, bag: [k1], order: ['copycat'], relics: [], stats: {}, ace: 'hall', times: ['22:00'] }, nights: [{ seedKey: '20261106', nightNo: 1, ace: 'hall', result: 'clear', reached: '02:00', wins: 6, taken: [ace, k1] }],
     best: { clears: 1, bySeedKey: { 20261106: 1 } }, shelf: { [ace]: { at: '20261106#1', seen: true }, [k1]: { at: '20261106#1', seen: true }, [k2]: { at: '20261106#1', seen: false } },
     relics: ['stylus'], unlocks: { secondNightTeaser: true }, tutorialDone: true, prologueDone: true, lastAce: 'hall', lastBargain: null });
@@ -963,7 +963,7 @@ async function P2(w, h, size) {
   const r = E.newRun(C, { seedKey: '20261106', runNo: 3, ace: 'heresy', prologue: false }); E.choose(r, C, E.bargainPolicy(r, C)); E.jumpTo(r, C, 7); r.aceWon = true;
   delete r.want; if (r.shop) delete r.shop.lot;
   const known = C.enemies.copycat.deck[0];
-  const s = { v: 5, seen: { night: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r,
+  const s = { v: 5, seen: { night: true, apexPick: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r,
     runs: [{ seedKey: '20261101', runNo: 1, ace: 'hall', result: 'dead', reached: 12, bestStreak: 11, taken: 9, wins: 11 }, { seedKey: '20261102', runNo: 2, ace: 'hall', result: 'dead', reached: 3, bestStreak: 2, taken: 7, wins: 2 }],
     runSeq: { 20261101: 1 }, best: { far: 12, checkpoints: [10], bestStreak: 11 }, shelf: { [known]: { at: '20261101#1', seen: true }, [ACE.hall]: { at: '20261101#1', seen: true } }, relics: [],
     tutorialDone: true, prologueDone: true, lastAce: 'heresy', lastBargain: null };
@@ -988,7 +988,7 @@ async function P11(w, h, size) {
   POOLC.filter(id => !C.cards[id].tier).slice(0, 3000).forEach(id => { shelf[id] = { at: '20261105#1', seen: true }; });
   const { ctx, page } = await fresh(w, h);
   try {
-    await seedLS(page, BASE7({ run: r, shelf, seen: { night: true, aceSwap: true, counterSell: true, unlockHint: true, lotHint: true, lotAll: true } }));
+    await seedLS(page, BASE7({ run: r, shelf, seen: { night: true, apexPick: true, aceSwap: true, counterSell: true, unlockHint: true, lotHint: true, lotAll: true } }));
     await openTitle(page, Q());
     await contNight(page); await sleep(2000);
     const cdp = await ctx.newCDPSession(page);

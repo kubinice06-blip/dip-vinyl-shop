@@ -26,7 +26,7 @@
 .dl .nmrow{display:flex;align-items:baseline;height:20px;min-width:0}
 .dl .nmrow>b{font-size:15px;letter-spacing:.06em;white-space:nowrap;margin-right:8px}
 .dl .nmrow .sp{flex:1}
-.dl .nmrow .hpn{font:700 13px var(--dl-mono);white-space:nowrap;flex:none}
+.dl .nmrow .hpn{font:700 13px var(--dl-mono);white-space:nowrap;flex:none;transition:transform .14s ease-out}   /* v6：王牌的屬性鈕蓋到時往左讓位（duel.js placeChips） */
 .dl .nmrow .hpn span{font:400 10px var(--dl-zh);color:var(--gray,#888);margin-right:4px}
 /* 名字列放不下（duel.js fitRow；審查 #8）：tight 先收「他還有 N 張」的字（條留著）；tight2 再收「聲望」兩字、名字可以省略號——聲望數字永遠在畫面裡 */
 .dl .nmrow.tight .pile small{display:none}
@@ -181,6 +181,8 @@
 .dl .tile{position:absolute;left:0;top:0;width:60px;height:60px;transform-origin:50% 60%;
   transition:transform .18s cubic-bezier(.2,.7,.3,1),width .18s cubic-bezier(.2,.7,.3,1),height .18s cubic-bezier(.2,.7,.3,1)}
 .dl .hand.noanim .tile{transition:none}
+.dl .hand .aceslot{position:absolute;box-sizing:border-box;border:1px dashed #cfcfcf;display:grid;place-items:center;color:#b5b5b5;font-size:12px;letter-spacing:.1em;pointer-events:none}   /* v6 王牌獨立一格：王牌用掉了那格留著 */
+.dl .hand .aceslot[hidden]{display:none}
 .dl .tile .cvw{position:relative;display:block;width:100%;height:100%;-webkit-touch-callout:none}
 .dl .tile .cv{width:100%;height:100%;box-shadow:-2px 2px 5px rgba(0,0,0,.18)}
 .dl .tile.ace .cv{outline:2px solid var(--gold,#b8860b);outline-offset:-1px}
@@ -443,3 +445,23 @@
 .dl .tile.apx.used.etag .cvw{opacity:1;-webkit-filter:none;filter:none}   /* 頂點卡用過、在等翻面：封面變淡、籤照樣看得清楚 */
 .dl .tile.apx.used.etag .cv{opacity:.42;-webkit-filter:grayscale(.7);filter:grayscale(.7)}
 .dl-rc .rc-row .tg.enc{background:var(--gold,#b8860b);color:#111}   /* 第 I 波翻面：成立那手的章 */
+/* ===== v6 第 3 段「王牌＝輔助牌」出貨（content.assist）：用過留虛線框、Lv 角標、拿牌演出、封色章 ===== */
+.dl .tile.apx.used::before{content:'';position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border:1px dashed #b5b5b5;pointer-events:none;z-index:1}   /* 用掉了：淡掉的封面外圍一圈虛線（跟 7 星王牌丟出去後那格一樣的框） */
+.dl .tile.apx .lvb{position:absolute;right:0;top:0;z-index:3;font:700 9px/13px var(--dl-mono);padding:0 3px;color:#111;background:var(--gold,#b8860b);letter-spacing:.02em;pointer-events:none}
+.dl .tile.apx.hold .lvb{right:15px}   /* 留著型的小金點在右上角：角標往左讓 */
+.dl .pile .bars i.cut{background:var(--red,#c11628);-webkit-animation:dlCut .85s ease-out forwards;animation:dlCut .85s ease-out forwards}
+@-webkit-keyframes dlCut{0%{background:var(--red,#c11628);transform:none}55%{background:var(--red,#c11628);transform:scaleY(1.4)}100%{background:#e4e4e4;transform:none}}
+@keyframes dlCut{0%{background:var(--red,#c11628);transform:none}55%{background:var(--red,#c11628);transform:scaleY(1.4)}100%{background:#e4e4e4;transform:none}}
+@media (prefers-reduced-motion:reduce){.dl .pile .bars i.cut{-webkit-animation:none;animation:none;background:#e4e4e4}}
+.dl .dl-fx .cutfx{position:absolute;display:flex;gap:4px;pointer-events:none;z-index:16}
+.dl .dl-fx .cutfx .cc{position:relative;display:block;width:40px;height:40px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.dl .dl-fx .cutfx .cc .cv{display:block;width:100%;height:100%;-webkit-filter:grayscale(.6);filter:grayscale(.6)}
+.dl .dl-fx .cutfx .cc b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font:900 10px/14px var(--dl-zh);color:var(--red,#c11628);background:#fff;border:1.5px solid currentColor;padding:0 2px;white-space:nowrap;letter-spacing:.04em}
+.dl .hint .sealst{position:absolute;right:6px;top:-15px;z-index:5;font:900 10px/14px var(--dl-zh);padding:0 4px;border:1.5px solid currentColor;background:#fff;letter-spacing:.06em;transform:rotate(-5deg);pointer-events:none;white-space:nowrap;color:var(--ink,#111)}
+.dl .hint .sealst[hidden]{display:none}
+.dl .hint .sealst.next{color:#8a8a8a}
+.dl .hint .sealst.on.c{color:var(--c,#1f5fae)}.dl .hint .sealst.on.o{color:var(--o,#6a3fa0)}.dl .hint .sealst.on.h{color:var(--h,#c11628)}
+/* v6 第 4 段 gear2（content.gear2）：代價那下的結果句紅字（鑽石唱針被剋多扣）、監聽喇叭拆穿那手他封面上的紅章「唬」、配件說明框的灰字（削弱對手／有代價、唱片架進度） */
+.dl .callout .l2 .nt .ns.cost{color:var(--red,#c11628)}
+.dl .slot .cvw .g2st{position:absolute;right:-6px;top:-8px;z-index:6;font:900 15px/20px var(--dl-zh);padding:0 5px;color:var(--red,#c11628);border:2px solid currentColor;background:#fff;transform:rotate(-8deg);pointer-events:none;white-space:nowrap}
+.dl .dl-pop .g2t{display:block;font-style:normal;font-size:11px;color:var(--gray2,#777);line-height:1.4}

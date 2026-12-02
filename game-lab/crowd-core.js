@@ -34,11 +34,16 @@
 //              沒給（也沒有 card.vars）就不檢查空格。{name} 另外：句子帶 need.met（指定熟客）就算填得到（導演用那位的名字）
 //     recent:  這個人最近幾段講過的 id（段的陣列 [[id…],…]，記憶體就好）；有給就保證「同一位連續 recentN＋1 段沒有同一句」；回傳更新後的
 //     cat:     硬指定分類（busy、again…；或周姐知識段拆開用 fact／loreIn／loreOut）；count：硬指定幾句
+//     trivia:  v6 第 4 段熟客講唱片冷知識（ui.js 判過閘門、找到那張卡才給；沒給＝逐字現況）：{ src:'bag'|'shelf'|'own', first?, force?, againP?, outP? }
+//              first＝這份存檔第一次點熟客（保證段）：沒見過＝hello 第 1 泡＋冷知識開場；見過＝直接講一段冷知識。force＝試玩鈕（直接講一段）
+//              權重：ctx.talk.w.trivia／expert.trivia（ui.js 只在 C.trivia.on 時塞）；台詞 cat 'tvIn'（need.src）／'tvOut'（need.onShelf＝src shelf 才用）
 //     expert:  是不是行家（省略＝who === 'zhoujie'）
 //     talk:    C.crowd.talk（權重、環長係數…；省略＝DEF.talk）
 //   }
 // 輸出：cat＝這一段的分類（導演記進 visit）；ids＝依序要講的句子 id（每句可能 1–2 泡）；seen／recent＝更新後的（導演存回去）；
 //   mode 'lore'＋quoteAt：周姐摘句段，摘句泡泡插在 ids[quoteAt] 前面；mode 'fact'：樣板段。
+//   mode 'trivia'＋quoteAt：冷知識段（cat 'trivia'；保證段 cat 'hello'＋tvFirst），冷知識泡泡插在 lines[quoteAt] 前面；greet＝這段當這一趟的招呼（noteChat 記 againAt）。
+//     保證段的 hello 那句只講第 1 泡（lines[0] 是複本：text 只剩第 1 泡、part 0）
 //   講完導演做：save.regulars.n += 1；熟客 met[id] = noteChat(met[id], 結果, runTag)。
 //
 // need（台詞出場條件；未知的鍵＝不成立，寧可不講也不亂講）
@@ -228,7 +233,11 @@
     for (const key of Object.keys(need)) {
       const v = need[key];
       if (key === 'at') { const at = isArr(v) ? v : [v]; if (!ctx.at || at.indexOf(ctx.at) < 0) return false; continue; }
-      if (key === 'onShelf') { if (!!(ctx.card && ctx.card.onShelf) !== !!v) return false; continue; }
+      if (key === 'onShelf') {
+        const on = ctx.trivia && (line.cat === 'tvIn' || line.cat === 'tvOut') ? ctx.trivia.src === 'shelf' : !!(ctx.card && ctx.card.onShelf);   // 冷知識的收尾：那張是架上那張
+        if (on !== !!v) return false; continue;
+      }
+      if (key === 'src') { if (!ctx.trivia || ctx.trivia.src !== v) return false; continue; }   // 冷知識開場：照那張從哪來（包包／架上／他帶的）
       if (key === 'o' || key === 'h' || key === 'c') { if (!ctx.card || !cmpAxis(ctx.card[key], v)) return false; continue; }
       if (key === 'met') {
         const M = new Set((ctx.metIds || []).map(String));
@@ -271,7 +280,7 @@
     const cat = res && res.cat;
     return {
       talks: (Math.max(0, r.talks | 0)) + 1,
-      againAt: (cat === 'hello' || cat === 'again') && runTag != null ? String(runTag) : (typeof r.againAt === 'string' ? r.againAt : ''),
+      againAt: (cat === 'hello' || cat === 'again' || (res && res.greet)) && runTag != null ? String(runTag) : (typeof r.againAt === 'string' ? r.againAt : ''),
       seen: res && res.seen && !isArr(res.seen) ? res.seen : (r.seen || {})
     };
   }
@@ -389,6 +398,19 @@
       return finish('know', [first, second], { mode: 'fact' });
     }
 
+    // 冷知識段（v6 第 4 段）：開場（tvIn，照那張從哪來）→〔冷知識 1–2 泡，畫面插在 quoteAt〕→ 收尾（tvOut，outP；保證段、招呼段不接）
+    const TV = ctx.trivia && typeof ctx.trivia === 'object' ? ctx.trivia : null;
+    function tvCan(level) { return !!TV && cands('tvIn', level, true).length > 0; }
+    function tvSeg(level, extra) {
+      const c = level == null ? candsAny('tvIn') : cands('tvIn', level);
+      if (!c.length) return null;
+      const a = take('tvIn', c);
+      let b = null;
+      const outP = num(TV.outP) ? TV.outP : 0.5;
+      if (!(extra && extra.greet) && hash01(n + '#' + who + '#tvOut') < outP) { const o2 = cands('tvOut', 0); if (o2.length) b = take('tvOut', o2); }
+      return finish('trivia', [a, b], Object.assign({ mode: 'trivia', quoteAt: 1 }, extra || {}));
+    }
+
     // ---------- 硬指定分類 ----------
     if (ctx.cat) {
       if (ctx.cat === 'know') return know(0) || know(1) || know(2);
@@ -401,6 +423,14 @@
     // 沒見過 → hello（一段：照台詞表順序取到 2 泡為止）
     if (regular && !ctx.met) {
       const H = linesIn('hello').filter(l => usable(l, ctx));
+      // 冷知識保證段：這份存檔第一次點熟客＝hello 第 1 泡（自我介紹）＋冷知識開場（＋畫面插冷知識），不接收尾
+      if (H.length && TV && (TV.first || TV.force) && tvCan(2)) {
+        const h0 = H[0], key = keyOf('hello'), s = (seen[key] || []).filter(x => x !== String(h0.id)); s.push(String(h0.id));
+        seen[key] = s.slice(-ringLen(totalOf(shared ? '*' : 'hello'), T.ringK)); taken.add(String(h0.id));
+        const hp = Object.assign({}, h0, { text: [textsOf(h0)[0]], part: 0 });
+        const a = take('tvIn', candsAny('tvIn'));
+        return finish('hello', [hp, a], { mode: 'trivia', quoteAt: 2, tvFirst: true });
+      }
       if (H.length) {
         const got = []; let bubbles = 0;
         for (const l of H) { got.push(l); taken.add(String(l.id)); bubbles += textsOf(l).length; if (bubbles >= 2) break; }
@@ -411,9 +441,13 @@
     // 這一趟第一次遇到他的第一段 → again。同一次來（進門到出門）已經打過招呼的不再講（標題認識了他、按繼續他還在店裡＝同一次來；build2 審查）
     const greeted = isArr(ctx.visit) && (ctx.visit.indexOf('hello') >= 0 || ctx.visit.indexOf('again') >= 0);
     if (regular && ctx.met && !greeted && ctx.runTag != null && String(ctx.againAt == null ? '' : ctx.againAt) !== String(ctx.runTag)) {
+      // 冷知識：這一趟第一次遇到他，againP 機率（保證段、試玩鈕一定）改講冷知識（開場句本身有招呼口吻；greet＝記這一趟招呼過）
+      if (TV && tvCan(2) && (TV.first || TV.force || hash01(n + '#' + who + '#tvAgain') < (num(TV.againP) ? TV.againP : 0.25))) { const t = tvSeg(null, { greet: true }); if (t) return t; }
       const r = oneOf('again');
       if (r) return r;
     }
+    // 冷知識保證段（見過他、這一趟已經招呼過）、試玩鈕：直接講一段
+    if (regular && TV && (TV.first || TV.force) && tvCan(2)) { const t = tvSeg(null); if (t) return t; }
     const W = Object.assign({}, expert ? T.expert : T.w);
     const visit = isArr(ctx.visit) ? ctx.visit : [];
     const talks = Math.max(0, ctx.talks | 0);
@@ -421,9 +455,10 @@
       shelf: () => (isArr(ctx.shelf) ? ctx.shelf.length > 0 : num(ctx.shelf) ? ctx.shelf > 0 : !!ctx.shelf),
       close: () => talks >= (num(T.closeAt) ? T.closeAt : DEF.talk.closeAt),
       mem: () => (ctx.runs | 0) >= 1 && talks >= (num(T.memAt) ? T.memAt : DEF.talk.memAt),
-      trip: () => !!ctx.trip && visit.indexOf('trip') < 0
+      trip: () => !!ctx.trip && visit.indexOf('trip') < 0,
+      trivia: () => !!TV
     };
-    const can = (cat, level) => (gate[cat] ? gate[cat]() : true) && (cat === 'know' ? knowCan(level) : cands(cat, level, true).length > 0);
+    const can = (cat, level) => (gate[cat] ? gate[cat]() : true) && (cat === 'know' ? knowCan(level) : cat === 'trivia' ? tvCan(level) : cands(cat, level, true).length > 0);
     for (let level = 0; level <= 2; level++) {
       // trip：權重表沒有它（熟客、老闆）→ 有條件成立而且這次來還沒講過 → 35%
       if (!('trip' in W) && can('trip', level) && hash01(n + '#' + who + '#trip') < (num(T.trip) ? T.trip : DEF.talk.trip)) return oneOf('trip', level);
@@ -434,6 +469,7 @@
       const cat = weighted(avail, c => W[c], hash01(n + '#' + who + '#cat'));
       if (!cat) continue;
       if (cat === 'know') { const r = know(level); if (r) return r; continue; }
+      if (cat === 'trivia') { const r = tvSeg(level); if (r) return r; continue; }
       return oneOf(cat, level);
     }
     return null;

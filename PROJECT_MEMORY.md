@@ -1,5 +1,20 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜game-lab v6：店主 11-28 試玩回饋九條分四段做完上線（背景音樂、切磋改路人、挖寶攤、聲望不補滿＋耐聽第一場、王牌＝輔助牌＋debuff＋養成＋開局 5 張、手牌排法、熟客冷知識、新發燒配件 11 件）
+
+- **背景**：店主 11-28 試玩回饋九條（scratchpad `v6/PLAN.md`）＋11-30、12-01 追加（手牌排法、王牌獨立一格、老闆提示一直跳、「輔助牌讓對手牌組少一兩張…朝 debuff 想」）。分四段在預覽分支 `claude/v6-play`（claude-v6-play.dip-vinyl-shop.pages.dev）讓店主逐段試玩，12-02 店主「繼續做完」＝第 3 段點頭、第 4 段做完直接拼裝上線。各段報告 scratchpad `v6/s1～s4/FINAL.md`、裁定 `v6/PLAN.md`。
+- **第 1 段（?v=98）**：背景音樂不再切 audioSession 'ambient'（iPhone 靜音鍵原本整個消音）、真的在響才寫「正在播放」、換曲／停止／回標題淡出 0.8 秒、接回淡入 1.2 秒；想切磋的熟客不上對戰台、像路人逛，點他聊天才有邀請；市集挖寶攤三張蓋著挑一張才翻（engine stall.blind，重整也蓋著）；預覽站試玩捷徑（只有 *.pages.dev 或非 dipvinyl.tw 的 ?try=1，正式站看不到）。M3 2.86 照收。
+- **11-30～12-01 修正（?v=99～107）**：第一次來客的老闆提示只在點泡泡時換句、點別處整則收掉；對決王牌移到最右獨立一格、其他手牌照「這場你總共有幾張」平均排滿左邊（4 張鬆、6 張擠一點、每張至少露 24 px、打開一張右邊改左壓右）；engine opts.handSize／run.handPlus（天賦多拿牌的接口）；試玩面板改一顆鈕直達一個改過的地方。
+- **第 2 段（`C.repWear.on`；?v=105）**：聲望不每場補滿（開局 14、打贏一般回 1、菁英／藏家回 3）；每個市集都有飲料攤，冬瓜茶 +7 順便讓最膩那張耐聽回滿、喝完可再點一杯；耐聽從每一趟第 1 位起（新帳號第一趟也是；前三輪換輪回 3 格、整輪沒出回滿）。
+- **第 3 段（`C.assist.on`；?v=108）**：王牌＝輔助牌出貨（最右獨立一格、一場發動一次、不佔這手；?apex=0＝7 星、?apex=1＝45 張試做）；每派兩張：OK Computer 回 2／Exodus 封他最強那色一手、Zodiac 借星／高柳 侵蝕 他牌組少最大 1 張、Rallizes 看穿／Kollaps 少最大 2 張；打贏回 1／菁英 3／藏家 2；開局 5 張（Can／Glenn-Copeland／Tilt）；王牌養成 save.aceXp（立功 10＝Lv2 學會翻面、40＝Lv3 翻面加成 2）；挑王牌面板照真的路走、不疊老闆泡泡。規則卡第 6 行「王牌不比星，一場發動一次。」、序章張數句顯示時換（content 原句不動）。
+- **第 4 段（`C.trivia.on`／`C.gear2.on`；`?trivia=0`／`?gear2=0`；?v=110，主線驗收後 ?v=111）**：
+  - 熟客冷知識：原本只有周姐講、第一下一定是打招呼、講的是藝人介紹（隨手玩家一趟 0.33 段、第一下 0%）→ 六位熟客都講「他手上舉著那張唱片」的冷知識（你包包／王牌 → 他那箱架上 → 他自己帶的），開場／收尾各自口吻（`C.triviaLines` 54 句），泡泡下緣小字「《專輯》・站名」不附連結；**這份存檔第一次點任何熟客保證講你王牌那張**；之後權重 15（周姐 25）、again 25%、全店間隔 ≥3 段、一趟 ≤3 段、講過的不重複。資料 `game-lab/trivia.json`（238 張、437 條、828 泡；只從 `desc-tools/batches/research` 已查證筆記摘，摘句兩棒→查核棒改 46 刪 24→主線複查四組反向查核 93 條、改 89 刪 2；`tools/build-trivia.mjs --check` 防編造：數字／拉丁字／括號字都要在原文）。延後載入、2.5 秒逾時照舊講、壞條目整張不用。主線驗收另修：`fixGear2` 關掉新配件時，市集沒動過的攤整格重抽（原本只濾掉新配件、會留下空格）；唱片架加滿改「已加滿（3／3）」；轉蛋抽到削弱類也有老闆提示；sim 新配件不重複算。
+  - 新發燒配件 11 件（6 件削弱對手）：監聽喇叭（他第一次唬人扣 2、封面蓋「唬」）、品相放大鏡（菁英藏家開場 −2）、軟木唱盤墊（他剋不動你扣 2）、碳纖維刷（菁英藏家牌組隨機少 1 張）、真空管擴大機（開打 −1）、針壓計（他第一次扣你品味少 1）；唱頭放大器（連剋第二手 +1）、唱片架（每贏 5 位上限 +1、最多 3）、音響櫃（滿三件剋中 +1）、鑽石唱針（剋中 +2／被剋 +2）、超音波洗碟機（聽膩剋中 +3）。菁英／藏家獎勵池加 6 件削弱＋rewardTwo（每次至少看得到一件新的，雜湊不取 run.rng）；器材行／倉庫／市集器材／轉蛋 11 件都有；全部 $3,000；櫃檯、序章不動。畫面：11 個像素圖示、開場 debuff 演出、結果行小字、削弱類小紅點、說明框灰字、唱片架進度、第一次拿削弱類老闆一句。量過不收：碰王牌（+27～+32）、封色（+8～+17）、他第一手 −1 星（+30）、給情報的監聽喇叭（+37／新手 +54）。
+- **sim（各段 n4000～8000 對前一段 HEAD 同一批客人）**：第 4 段 §9a +0.19、§9b 0、§9c 0、§9d +0.39、L1 +0.06、W5 1.02／1.001、M3 2.993、試煉 t4 −1.20／t8 −0.73 全過；第 3 段 §9a −0.39、§9b +1、L1 −0.90、M3 3.02（+0.058 照收）；第 2 段 §9a +0.70、§9c −0.78、試煉 t8 −8.2（變難）。各段開關關掉＝前一段逐字（sim n60 JSON cmp）。
+- **主要檔案**：`game-lab/{engine.js,content.js,ui.js,duel.js,duel.css,crowd.js,crowd-core.js,cardinfo.js,tutorial.js,stalls.js,stalls.css,fx.js,style.css,sim.mjs,index.html（?v=111）,trivia.json,LINES-REVIEW.md}`、`game-lab/tools/{build-trivia.mjs,check-content.mjs,lint-copy.mjs}`、`game-lab/test/{engine.test.mjs,crowd.test.mjs}`、`game-lab/tests/e2e-*.mjs`（新增 e2e-gear、e2e-trivia）。
+- **驗證（拼裝後主線全套）**：單元 `test/engine.test.mjs` 529,550 過／0 敗（含 fixGear2 市集新測）、`run-units` 505,169 過／0 敗、`check-content`／`check-covers`／`lint-copy`／`build-trivia --check` 全 OK；e2e 25 套 1,041 項（390×664＋375×548）全過——併行時 bgm #37［390］字卡停 5,999 ms（門檻 6,000）、encore #5［375］找不到籌碼各 1 項時序抖動，單獨重跑 43/43、15/15 過；各段開關關掉＝前一段逐字（sim n60 JSON cmp，第 4 段 `--gear2 off` 對 0907a571a 逐位元相同）。
+- **留著的**：開局送的 15 張只有 3 張有研究筆記（另 12 張等研究產線補）；背景音樂不跟靜音鍵（要改回設 BGM_MUTE_SWITCH）；真 iPhone 沒驗；挖寶 M3 2.86、第 3 段 M3 3.02 照收；F-1／F-2／G、E 線暫停。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-085、rw-086 上線（60 張，r43）
 
 - **rw-085**（Bruno Walter 5、Bruno Mars 3、Built to Spill 3、BTS 2、Budapest String Quartet 2、Burning Spear 2、Bryan Adams、Bryson Tiller、BT、Buddy Rich、Buffalo、Buffalo Tom、Bugge Wesseltoft、BUMP OF CHICKEN、Bun B、Bunk Johnson、Burial、Burna Boy、Burnin Red Ivanhoe）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；Budapest《Haydn Quartets》薄寫 173；審稿改 3 張 6 處。

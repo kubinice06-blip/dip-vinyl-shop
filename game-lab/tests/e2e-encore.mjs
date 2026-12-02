@@ -31,6 +31,8 @@
 //   10 存檔（真的一趟）：翻面了重新整理 → 金、5 星照丟；run.encCarry 壞掉（{give:'heal'}、字串）→ null、照玩，好的留著 → 金籤；舊版對決（沒有 p.enc）照舊打完、沒有籤、不留
 //   7  說明：唱片資訊（7 星王牌「王牌翻面：丟出之後…」；?apex=1 頂點卡「王牌翻面：看穿他一次…」）、規則卡一段「翻面：…」（不捲；學會六張小卡＝最長的樣子也不捲，同 e2e.spec #39）、
 //      ?apex=1 挑王牌面板三派 45 張逐一點（收到的＝選、沒收到的＝看說明）：「翻面：…」一行＝engine encoreLine、一行放得下（面板不捲、「就這張」在畫面裡）；點那行＝看全文
+//   v6 第 3 段（content C.assist.on：不加網址＝王牌是輔助牌，Lv1 不翻面）：「預設模式」（7 星王牌翻面：1、2、7 的 7 星那半、9、10）一律釘 ?apex=0；?apex=1 那幾項照舊。
+//     輔助牌的翻面（養成 Lv2 起）在 e2e-apex #14 驗（唱片資訊有翻面那行）。
 //   每項最後看主控台 0 錯誤、畫面上的字沒有「安可」。任何 FAIL → exit 1。
 import fs from 'fs';
 import { createRequire } from 'module';
@@ -96,7 +98,11 @@ async function sameWinHand(page) {
 async function lab(page, o) { await C(page, o => window.__lab.duelLab.start(o), o); await duelReady(page, 15000); await sleep(300); }
 async function force(page, o) { await C(page, o => window.__lab.force(o), o || null); }
 // 出手牌第 i 張（那張最高的那色）；回這手打完（換手好了）或打完整場
+// 手牌還在滑（換手後補位／抽牌的 transform 過場）就先等它停：不然 HIT_PT 量到的點，點下去時已經換成隔壁那張
+//   （v6 王牌獨立一格：間距照滿手算、補位一次挪約 4 成寬，375 每次都點到隔壁；11-30）
+const handStill = page => page.waitForFunction(() => !document.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.dl .hand')), null, { timeout: 3000, polling: 50 }).catch(() => {});
 async function throwCard(page, i = 0) {
+  await handStill(page);   // 等手牌停（不放在 settle：#3 量換手吐司點了收的時間）
   await tapAt(page, `dt:card-${i}`); await sleep(220);
   await tapAt(page, '.dl .hand .pop .ab.top');
   return settle(page);
@@ -180,6 +186,7 @@ const bluffPlan = page => C(page, () => {
 });
 async function playPlan(page, plan) {
   await C(page, p => window.__lab.duelLab.setNext({ i: p.j, attr: p.Y }), plan);
+  await handStill(page);
   await tapAt(page, `dt:card-${plan.i}`); await sleep(220);
   await tapAt(page, `.dl [data-tut="chip-${plan.i}-${plan.X}"]`);
   return settle(page);
@@ -202,7 +209,7 @@ async function runSize(browser, w, h) {
   if (want(1) || want(6)) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
     try {
-      await openTitle(page, Q('&fast=1'));
+      await openTitle(page, Q('&fast=1&apex=0'));
       await watchToasts(page); await watchSay(page);
       await lab(page, { ace: 'hall', enemy: 'copycat', seed: 2, encore: true });
       await watchFloats(page);
@@ -284,7 +291,7 @@ async function runSize(browser, w, h) {
   if (want(2) || want(6)) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
     try {
-      await seededContinue(page, { ace: 'hall', idx: 0 }, Q('&fast=1'));
+      await seededContinue(page, { ace: 'hall', idx: 0 }, Q('&fast=1&apex=0'));
       await waitScreen(page, 'night'); await sleep(500);
       await jsClick(page, '[data-a=go]');
       await duelReady(page, 25000);
@@ -323,7 +330,7 @@ async function runSize(browser, w, h) {
       await shot(page, `${size}-2b-carry.png`);
       if (!(rw.tx === '翻面留到下一位' && rw.vis && rw.carry && rw.carry.give === 'again' && rw.litAt.join() === '3:caught:again')) fails.push('領獎小字 ' + short(rw));
       // 領獎畫面重新整理（存檔來回：run.encCarry 過 validRun 留著）→ 小字還在
-      await openTitle(page, Q('&fast=1'));
+      await openTitle(page, Q('&fast=1&apex=0'));
       await jsClick(page, '[data-a=cont]');
       await waitScreen(page, 'reward', 20000); await sleep(1500);
       const rwR = await rwOf();
@@ -408,7 +415,7 @@ async function runSize(browser, w, h) {
       if (!(b2 && b2.go && vF.pHp === hp0 + 2 && !t3.tag && v3.enc.state === 'done' && raw.hist[0] === 2 && raw.on === 2 && raw.apexAt2 === 3)) fails.push('再發動回 2 ' + short([b2, hp0, vF.pHp, t3, v3 && v3.enc, raw]));
       if (!(rc && healNote && rc.includes(healNote) && (how1 === 'forced' || (rc1 && rc1.includes(healNote))))) fails.push('上一手詳情 ' + short([how1, healNote, rc1, rc]));
       // 滿聲望：發動回 1 → 造看穿翻面 → 發動鈕灰、寫原因
-      await lab(page, { ace: 'hall', aceId: OKC, enemy: 'copycat', seed: 4, encore: true, hpNow: 11 });
+      await lab(page, { ace: 'hall', aceId: OKC, enemy: 'copycat', seed: 4, encore: true, hp: 12, hpNow: 11 });   // hp 12：v6 第 2 段 CFG.playerHp 14 之後照舊 11／12 開打（回 2 只回 1＝滿）
       await fireApex(page);
       await force(page, { kind: 'counter', toE: 1, toP: 0, caught: false });
       await throwCard(page, 0);
@@ -595,7 +602,7 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
     try {
       const fails = [];
-      await openTitle(page, Q('&fast=1&fac=1'));
+      await openTitle(page, Q('&fast=1&fac=1&apex=0'));
       await lab(page, { ace: 'heresy', enemy: 'copycat', seed: 10, encore: true });
       await C(page, () => { window.__lab.run.fac = { picks: {}, tal: {}, trialNodes: {} }; });   // 真的 ?fac=1 一趟：run 帶派別（duelLab 只給對決帶）
       const t0 = await aceTile(page), v0 = await V(page), facOn = await C(page, () => window.__lab.rawDuel().p.fac || null);
@@ -630,12 +637,12 @@ async function runSize(browser, w, h) {
   if (want(10)) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
     const LS = (page, f, a) => C(page, ([f, a]) => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); new Function('s', 'a', f)(s, a); localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }, [f, a]);
-    const reload = async (page, scr) => { await openTitle(page, Q('&fast=1')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, scr, 20000); await sleep(600); };
+    const reload = async (page, scr) => { await openTitle(page, Q('&fast=1&apex=0')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, scr, 20000); await sleep(600); };
     const goDuel = async page => { await jsClick(page, '[data-a=go]'); await duelReady(page, 25000); await page.waitForFunction(() => !window.__lab.going(), null, { timeout: 15000 }).catch(() => {}); await sleep(300); };
     try {
       const fails = [];
       // (a)
-      await seededContinue(page, { ace: 'hall', idx: 0 }, Q('&fast=1'));
+      await seededContinue(page, { ace: 'hall', idx: 0 }, Q('&fast=1&apex=0'));
       await waitScreen(page, 'night'); await sleep(500);
       await goDuel(page);
       await force(page, { kind: 'counter', toE: 1, toP: 0, caught: true });
@@ -650,7 +657,7 @@ async function runSize(browser, w, h) {
       if (!(va.enc.state === 'hit' && stored && stored.st === 'hit' && stored.encAce === true && vr && vr.n === n0 && vr.enc.state === 'hit' && vr.aceStar === 5 && /\blit\b/.test(tr.cls) && ar.chip && ar.chip.n === '5'))
         fails.push('(a) 重新整理 ' + short({ va: va && va.enc, stored, vr: vr && [vr.n, vr.enc, vr.aceStar], tr, ar }));
       // (b) 壞的 encCarry → null；好的留著
-      await seededContinue(page, { ace: 'hall', idx: 1 }, Q('&fast=1'));
+      await seededContinue(page, { ace: 'hall', idx: 1 }, Q('&fast=1&apex=0'));
       await waitScreen(page, 'night'); await sleep(400);
       const pos0 = await C(page, () => window.__lab.run.pos);
       await LS(page, 's.run.encCarry = { give: "heal" };');
@@ -667,7 +674,7 @@ async function runSize(browser, w, h) {
       if (!(rb1.carry === null && rb1.pos === pos0 && !rb1.over && rb2.carry === null && rb2.pos === pos0)) fails.push('(b) 壞的 encCarry ' + short([pos0, rb1, rb2]));
       if (!(rb3.carry && rb3.carry.give === 'again' && tb.tag === '翻面×1' && vb.enc.state === 'carry' && rb4.carry === null)) fails.push('(b) 好的留著 ' + short([rb3, tb, vb && vb.enc, rb4]));
       // (c) 舊版對決（沒有 p.enc）
-      await seededContinue(page, { ace: 'hall', idx: 2 }, Q('&fast=1'));
+      await seededContinue(page, { ace: 'hall', idx: 2 }, Q('&fast=1&apex=0'));
       await waitScreen(page, 'night'); await sleep(400);
       await goDuel(page);
       await sleep(300);
@@ -693,7 +700,7 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
     try {
       const fails = [];
-      await openTitle(page, Q('&fast=1'));
+      await openTitle(page, Q('&fast=1&apex=0'));
       await lab(page, { ace: 'hall', enemy: 'copycat', seed: 2, encore: true });
       await longPress(page, ctx, 'dt:card-ace', 700);
       const i1 = await infoOpen(page) ? await C(page, () => { const e = document.querySelector('#cardInfoMask .drawcard > .enc'); return e ? e.textContent : null; }) : 'no-info';
@@ -721,7 +728,7 @@ async function runSize(browser, w, h) {
       await closeInfo(page);
       if (i2 !== '王牌翻面：看穿他一次，下一手剋中多扣 ' + HIT + '。') fails.push('頂點卡唱片資訊 ' + short(i2));
       await openTitle(page, Q('&fast=1&apex=1'));
-      await seedRun(page, { ace: 'heresy', idx: 0, ownAces: ['hall', 'pearl'], ownIds: [] });
+      await seedRun(page, { ace: 'heresy', idx: 0, ownAces: ['hall', 'pearl'], ownIds: [], seen: { apexPick: false } });   // 要挑王牌面板自動跳（e2e-lib 預設看過了）
       await openTitle(page, Q('&fast=1&apex=1'));
       await jsClick(page, '[data-a=cont]');
       await waitScreen(page, 'night');

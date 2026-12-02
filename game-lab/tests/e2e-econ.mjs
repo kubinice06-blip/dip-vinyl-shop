@@ -50,7 +50,10 @@
 //      流派還鎖著（解鎖制 lockHint）：跟櫃檯提示同一次只出一則（櫃檯的出了，它不出、不記看過），再進來輪到它（不會被永遠擋掉；主線合併 11-16）；
 //      第一次來客的提示（C.shopLines.nightIntro）四句：第 1 句講對戰台、第 4 句講拿來櫃檯半價收；泡泡不蓋對戰台（審查 A-11）
 // 每一項印 PASS／FAIL；任何 FAIL → exit 1。
+import { createRequire } from 'module';
 import { launch, newPage, SIZES, record, results, sleep, URL0, jsClick, waitScreen, infoOpen, closeInfo } from './e2e-lib.mjs';
+// v6 第 3 段（content C.assist.gift5）：開局老闆送 5 張＝包包面板「老闆送的」小籤 5 張
+const GIFT_N = (() => { try { const Cn = createRequire(import.meta.url)('../content.js'); return Cn.assist && Cn.assist.on === true && Cn.assist.gift5 ? 5 : 4; } catch (_) { return 4; } })();
 
 const HURL = (() => {
   const u = process.env.LAB_URL;
@@ -577,7 +580,8 @@ async function seedNight(page, money, bagN, seen, ownAces) {
       const used = new Set([C.aces[r.ace], ...r.bag, ...Object.values(r.shop.bins).flat(), ...r.shop.bargain]);
       r.bag.push(...Object.keys(C.cards).filter(id => !C.cards[id].tier && !used.has(id) && E.priceOf(C, C.cards[id]) != null).slice(0, bagN - r.bag.length));
     }
-    const s = { v: 5, seen: seen || { night: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
+    // v6 第 3 段：挑王牌那段看過了（出貨後第 1 位前會跳挑王牌面板）
+    const s = { v: 5, seen: Object.assign({ apexPick: true }, seen || { night: true }), learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: 'pearl', lastBargain: null };
     [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#1', seen: false }; });
     if (ownAces && ownAces.length) {
@@ -873,7 +877,7 @@ async function runIndex(browser, w, h) {
       await page.evaluate(id => { const t = [...document.querySelectorAll('.lb-sheet.float.bag .lb-ct')].find(x => x.dataset.cid === id); const c = t && (t.querySelector('[data-info],.lb-cv,img,button') || t); if (c) c.click(); }, cid);
       const info = await infoOpen(page, 2500); if (info) await closeInfo(page);
       const ok0 = l0.bag === '包包24張' && p0 && p0.h3 === '包包 24 張' && p0.money === '$3,000' && p0.n === 25 && p0.top >= 0 && p0.bottom <= p0.vh + 1 && p0.left >= -1 && p0.right <= p0.vw + 1 && p0.docW <= p0.vw &&
-        p0.note === U.bagNote && p0.gifts.length === 4 && p0.gifts.every(g => g === U.giftTag) && p0.sells === 0 && info;
+        p0.note === U.bagNote && p0.gifts.length === GIFT_N && p0.gifts.every(g => g === U.giftTag) && p0.sells === 0 && info;
       await tapSel(page, '.lb-sheet.float.bag [data-a=close]'); await sleep(400);
       // 點老闆（第 1 位開打前＝小選單：聊聊／換一張王牌／賣給老闆）→ 賣給老闆
       const ow = await tapHotWhere(page, h => h.id === 'owner');
@@ -913,7 +917,7 @@ async function runIndex(browser, w, h) {
         const r = E.newRun(C, o), ref = E.newRun(C, o);
         r.tut = false;
         r.shop.bargain = C.bargain.retired.slice(0, 4).concat(C.bargain.pool.slice(0, 2));   // 店主 11-16 換牌之前擺的（三軸加起來 6–7 的舊牌）
-        const s = { v: 5, seen: { night: true, counterSell: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
+        const s = { v: 5, seen: { night: true, apexPick: true, counterSell: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r, runs: [],
           best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: 'pearl', lastBargain: null };
         [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#2', seen: false }; });
         localStorage.setItem('dipGameLab_v1', JSON.stringify(s));
@@ -1001,18 +1005,21 @@ async function runIndex(browser, w, h) {
         lines.push(await page.evaluate(() => ((document.querySelector('#tut .tut-bub .tx') || {}).textContent || '').trim()));
         // 泡泡不蓋對戰台（shop:deck 的框）
         cover.push(await page.evaluate(() => { const b = document.querySelector('#tut .tut-bub'), d = window.__lab.stage.hotRect('deck'); if (!b || !d) return null; const q = b.getBoundingClientRect(); return q.bottom > d.top && q.top < d.bottom && q.right > d.left && q.left < d.right; }));
-        if (k < 3) await page.evaluate(() => document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })));
+        // v6（店主 11-30）：只有點老闆的泡泡才換句；點別處＝整則收掉、算看過
+        if (k < 3) await page.evaluate(() => { const b = document.querySelector('#tut .tut-bub'); (b || document).dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); });
       }
+      if (on) { await sleep(250); await page.evaluate(() => document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }))); await sleep(400); }
+      const eAway = on && await page.evaluate(() => { const t = document.getElementById('tut'); return !(t && /\bon\b/.test(t.className)) && !!window.__lab.save.seen.night; });
       const errs = page._errors.slice();
       const okA = !a.ts.includes(U.hint) && !a.seen;
       const okB = b.nud && b.at >= 300 && (b.ts.includes(U.hint) || b2.ts.includes(U.hint)) && b2.seen && b2.stored && /櫃檯/.test(U.hint) && /賣給老闆/.test(U.hint) && bTab === 'sell' && !b2.lock && !b2.lockSeen;
       const okC = !c.ts.includes(U.hint) && !c.nud && c.lock && c.lockSeen;
       const okD = d.seen && !d.ts.includes(U.hint);
       const okF = f.ace && !f.seen && !f.ts.includes(U.hint);
-      const okE = on && U.intro.length === 4 && lines.length === 4 && lines.every((t, k) => t === U.intro[k]) && /對戰台/.test(lines[0]) && /櫃檯/.test(lines[3]) && /半價/.test(lines[3]) && cover.every(x => x === false);
+      const okE = on && U.intro.length === 4 && lines.length === 4 && lines.every((t, k) => t === U.intro[k]) && /對戰台/.test(lines[0]) && /櫃檯/.test(lines[3]) && /半價/.test(lines[3]) && cover.every(x => x === false) && eAway;
       record(31, size, okA && okB && okC && okD && okE && okF && !errs.length,
         `包包 9 張：不提示 ${okA}；包包 12 張（舊存檔 seen.bagSell）：${b.at} ms 老闆「！」＋櫃檯描框 ${b.nud}、吐司「${U.hint}」${b.ts.includes(U.hint) || b2.ts.includes(U.hint)}、存檔記下 ${b2.stored}、點櫃檯開 ${bTab}；` +
-        `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換王牌的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 4 句「${lines[3] || ''}」、蓋到對戰台 ${JSON.stringify(cover)} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
+        `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換王牌的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 4 句「${lines[3] || ''}」、蓋到對戰台 ${JSON.stringify(cover)}、點別處整則收掉＋看過 ${eAway} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
     });
     return true;
   } finally {
