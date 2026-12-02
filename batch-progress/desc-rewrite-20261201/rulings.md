@@ -2151,3 +2151,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-080.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` 傳播中先 13/30，再跑 **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
+
+## rw-103（30 張，經典度≥4：Ethel Smyth、Etnica、Jochum 4、Ormandy、Ysaÿe、Eva Olmerová、Everclear、Svetlanov、Evoken、Ewa Demarczyk、MacColl、EXO、Explosions in the Sky、Eyedea & Abilities、Eyeless in Gaza、f(x)、Faces、Faith Evans、Faith Hill、Faithless、Falco 2、Fall Out Boy 2、Fanfare Ciocărlia、Fanny Mendelssohn、Fantastic Negrito）— r52（claude/desc-rewrite-r52）
+
+- 研究：3 支 Sonnet，WebSearch 10＋15＋6＝31 次；none 0。AllMusic、Gramophone、Pitchfork、Empik、namu.wiki 403；Discogs API 需 token。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Fall Out Boy《Take This to Your Grave》（Stereogum 20 週年：軟化 hardcore、Stump 藍調低吟與假聲、Wentz 嘶吼、九天寫完其餘歌曲）、《From Under the Cork Tree》（Myspace 的 Neal Avron 口述：Stump 的 R&B 嗓音、〈Sugar〉主歌退五六次、每天只唱一段副歌）、《Falco 3》（GRAMMY.com 35 週年：〈藍色多瑙河〉引子、NDW／Eurodance／hip-hop、兩首翻唱）→ sound ok；Jochum 第七號（jpc：1926 指揮首演即第七號、第一套全集 1959–67、1964 柏林愛樂；Classics Today：DG 比 EMI 明亮銳利）→ story ok；第五號補 Classics Today 磁帶嘶聲。**薄寫上線**：Etnica、Jochum 第五號／Te Deum 聲音、Ysaÿe、Eva Olmerová、Ewa Demarczyk（不寫伴奏編制）、EXO（聲音只到主打曲）、Evoken 故事、Eyeless in Gaza 聲音、Eyedea／Faith Hill／Faithless／Iag Bari 故事。
+- 事實裁定：Smyth《The Wreckers》卡片年 1906 是首演年，照作品卡寫歌劇，不寫 Chandos 序曲＋Mass in D 那張碟，「抱走總譜」只寫「帶走演出材料」；MacColl 這張是 Folkways 1964 Vol. 2（FG 3510）MacColl 一人無伴奏，1956 Riverside 兩人合錄只當背景一句，不寫「依 Child 編號逐首唱完」（錯）；Eva Olmerová 寫 1968 Supraphon 錄音（S+HQ、Rokl、Pánek 合唱團、Mahalia Jackson 福音歌），不寫唱片俱樂部版／改名、A 面管風琴／B 面顫音琴（無出處）、不寫入獄；Ormandy 不寫「腦中想著費城弦樂」（第二號 1906–07 寫於 Dresden，年代不通）、不寫「錄四次」；Ysaÿe 不寫《Schéhérazade》；Jochum 第七號不寫「另收兩首經文歌」「10 月」，Te Deum 不寫教堂名，Carmina Burana 不寫錄音年（1952／1953 兩說）；Svetlanov 樂團名 Russian Federation Academic SO（舊稿「國家模範交響樂團」不準）；Explosions in the Sky 的 Michael James 是貝斯手；Faces 不寫 Monty Python 標題由來；Falco《Einzelhaft》不寫正背面對調，《Falco 3》不寫發行日、登頂是 1986 年 3 月；Fall Out Boy 寫芝加哥北郊，不寫地下室、服藥過量；Fanny Mendelssohn 只寫作品、不寫義大利之旅；Fantastic Negrito 不寫「連三張同獎」「合約終止」「2014 改名」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 6 處，改動檔 `review-rw-103.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| f(x)《Red Light》 | 「這是 Sulli 最後一張專輯」→「這也是 Sulli 退團前最後一張 f(x) 專輯」 | Sulli 2019 另有個人單曲專輯，原句不精確 |
+| Faces《A Nod Is as Good as a Wink…》 | 鉤子「Glyn Johns 接手製作後…第一次變得聚焦」→「加入製作後…比前兩張聚焦得多」 | 研究稿：共同製作、比前兩張更聚焦 |
+| Falco《Einzelhaft》 | 「最具國際影響力的」→「最好、也最具國際影響力的」 | 貼近 Falter（Stöger）原評 |
+| Falco《Falco 3》 | 「疊上 scratch、dub 回音與音效」→「合成器、hook 與一再重複的短句都經過精算」 | scratch／dub 出自研究層標為年份可疑的 Trouser Press 頁；改用主線補查 GRAMMY.com |
+| Fall Out Boy《Take This to Your Grave》 | 「回到威斯康辛 與 O'Keefe 九天錄完新歌」→「回到威斯康辛找 O'Keefe，九天內寫完其餘的歌」 | Stereogum：九天是寫完其餘歌曲；修多餘空格 |
+| Eva Olmerová 同名 | 「這是…的錄音，常被視為她最好的正規專輯」→「《Eva Olmerová》是…的錄音」 | 補《》；「最好的正規專輯」是捷克維基對《Jazz Feeling》的評語，身分對應未定 |
+
+其餘逐張四問無改，研究稿逐條對過：康瓦爾劫船、米蘭唱片行與 OrbMag 最佳 Goa 之一、作曲家沒聽過第五號與 Schalk 三角鐵鐃鈸、1926 指揮首演第七號、兩架鋼琴首演 Te Deum 與維基參考版本、看在朋友份上錄 Orff、刪節演出與 MusicWeb「burnished classic」、Milstein 與 Gingold、「我就是個歌手」、前廊逃生路線、二十七首同一指揮樂團與自掏腰包、耳語死腔與客席大提琴、詩演成短劇、無伴奏 Child 民謠、韓華兩隊、電影旁白、對戰冠軍與 DMC、第一次疊錄、Krystal 更暗形象、Chucky Thompson 鋼琴、全情歌拿鄉村葛萊美、舞廳是教堂、三天填詞、唯一德語 Hot 100 冠軍、主歌退五六次、hardcore 副業、自耕農與家傳銅管、丈夫畫插圖、仕紳化的奧克蘭。30 張前四字互異。QA 殘留：古典 6 張（Jochum 3、Ormandy、Ysaÿe、Svetlanov）盤名是曲目名或全集名，照前例不硬加《》。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-103.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（送了兩次同一檔，冪等）；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
