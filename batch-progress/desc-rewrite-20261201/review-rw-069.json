@@ -1,0 +1,50 @@
+[
+ {
+  "key": "808 state|ex:el",
+  "old": "Björk 主動找上曼徹斯特，",
+  "new": "Björk 主動找上 808 State，",
+  "why": "主詞錯置（找上的是樂團不是城市）"
+ },
+ {
+  "key": "ac/dc|let there be rock",
+  "old": "樂團回到雪梨，要了一整張吉他 riff。",
+  "new": "樂團回到雪梨，錄出一整張吉他 riff。",
+  "why": "「要了」語意不明"
+ },
+ {
+  "key": ":of the wand & the moon:|:emptiness:emptiness:emptiness:",
+  "old": "這是丹麥人 Kim Larsen 的 neofolk 計畫的第二張專輯，2001 年發行；他離開金屬團 Saturnus 後，以長年樂迷身分起了這個計畫，",
+  "new": "《:Emptiness:Emptiness:Emptiness:》是丹麥人 Kim Larsen 的 neofolk 計畫 2001 年的第二張專輯；他離開金屬團 Saturnus 後起了這個計畫，",
+  "why": "QA 無《》，補盤名；壓字數"
+ },
+ {
+  "key": "a winged victory for the sullen|a winged victory for the sullen",
+  "old": "這是 Dustin O'Halloran 與 Adam Wiltzie 的雙人企劃同名首作，2011 年發行。他們花了兩年在六間歐洲錄音室錄音，包括柏林一座教堂與前東德廣播大樓，全程類比。",
+  "new": "《A Winged Victory for the Sullen》是 Dustin O'Halloran 與 Adam Wiltzie 2011 年的同名首作。他們花了兩年在六間歐洲錄音室錄音，全程類比。",
+  "why": "QA 無《》，補盤名；刪錄音地點壓字數"
+ },
+ {
+  "key": "academy of st martin in the fields chamber ensemble|mendelssohn: octet / string quintet op. 87",
+  "old": "寫下這首弦樂八重奏時",
+  "new": "寫下《弦樂八重奏》時",
+  "why": "QA 無《》，古典曲名補《》（rw-048 前例）"
+ },
+ {
+  "key": "academy of st martin in the fields chamber ensemble|mendelssohn: octet / string quintet op. 87",
+  "old": "另收晚年的弦樂五重奏 Op. 87",
+  "new": "另收晚年的《弦樂五重奏》Op. 87",
+  "why": "同上"
+ },
+ {
+  "key": ":of the wand & the moon:|:emptiness:emptiness:emptiness:",
+  "old": "，夾著營火劈啪聲這類田野錄音，長曲裡還有取樣人聲與軍樂式打擊。",
+  "new": "，夾著營火劈啪聲這類田野錄音。",
+  "why": "補盤名後壓回 240"
+ },
+ {
+  "key": "a silver mt. zion|he has left us alone but shafts of light sometimes grace the corner of our rooms...",
+  "old": "這是 A Silver Mt. Zion 的首作，2000 年發行，成員從 Godspeed You! Black Emperor 分出。〈For Wanda〉",
+  "new": "這是 A Silver Mt. Zion 的首作，2000 年發行，成員從 Godspeed You! Black Emperor 分出，〈For Wanda〉",
+  "why": "句讀；盤名 86 字，補全名超出 240，QA「無《》」照 Scott Ross 前例留殘"
+ }
+]

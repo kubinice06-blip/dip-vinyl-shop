@@ -1,5 +1,60 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-073、rw-074 上線（60 張，r37）
+
+- **rw-073**（Previn 4、Angie Stone 2、Braxton 2、Anathema、Parghel、Crouch、Scholl、Cyrille、《Evita》、Manze、Nelsons、Kurylewicz、Schiff、Segovia、Stott、Andy Williams、Kidjo、DiFranco、Animal Collective、Thorvaldsdottir、von Hausswolff、Mutter、Annie Fischer、杏里、Answer to Remember）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 14 處；主線補查 Answer to Remember、Stott、Black Diamond、Anathema；Parghel 薄寫；舊稿錯：Segovia 選輯沒有《恰空》、Braxton 1986 只換鋼琴。無留置。
+- **rw-074**（Braxton 7、Arca 3、Rother 2、Arctic Monkeys 2、Hamilton、Anthrax、Antisect、Venditti、Mairena、Pappano《Tosca》、Zambujo、Aqua、Arab Strap、Arcade Fire、Volodos、Arcadium、Arcana、Arch Enemy、Archive、Arditti）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 49 處（寫作層前半 14 張漏《》盤名，主線補並壓字數）；主線補查 Guia、Venditti、Popkiller；Arditti、Arcana、Zambujo、Archive、Mairena 薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-07{3,4}.json,kv-before-rw-07{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-07{3,4}*`、onboarding manifest 同步 29 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-073 剩 Manze、Fischer 作品卡無《》照前例）；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 81 次（研究 70、主線 11）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-065、rw-066 上線（60 張，r33）
+
+- **rw-065**（Various Artists：合輯 20——Éthiopiques 1／3、Hyperdub、柬埔寨 2、希臘 2、寮國 khène、Fahnestock、Music of Indonesia 2、Platinum Breakz、Saigon Rock & Soul、Sounds of the South、泰國 4、Iron Muse、印尼 70 年代搖滾、Tresor II、I Am the Center；電影原聲 10——Woodstock、Easy Rider、阿甘正傳、火爆浪子、星際異攻隊、午夜牛郎、霸道橫行、謀殺綠腳趾、駭客任務）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 22 處（12 張補《》盤名後精簡、Matrix 鉤子由收錄範圍改聲音、Tresor II 鉤子無出處改 AllMusic 原意）；Tresor II、Laos、Iron Muse、Matrix、Grease 聲音薄寫。**Discogs API `/masters` 現在要認證**，不再是免額度突破口。
+- **rw-066**（Horowitz 4、War 4、Wayne Shorter 3、Éthiopiques 10／13、Vasco Rossi 2、Violeta Parra 2、Vladislav Delay 2、Víctor Jara 2、Zevon 2、Waylon 2、Bunyan、Vital Signs、Sofronitsky、Voivod、Gieseking）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處（兩張鉤子點名 Rolling Stone 改事實敘述、War 年度銷量鉤子改聲音）；Vasco 2、Parra《Canciones reencontradas》、Horowitz 1965／柴可夫斯基、Honky Tonk Heroes 聲音薄寫。
+- 卡單年份疑誤（未改 seed，正文照實）：Éthiopiques 1 為 1998（卡 1997）、Éthiopiques 10 為 2002（卡 2001）。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-06{5,6}.json,kv-before-rw-06{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-06{5,6}*`、onboarding manifest 同步 40 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-065 剩 2 筆誤判：「暫用音軌」「版本」）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 72 次。
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-059、rw-060 上線（60 張，r30）
+
+- **rw-059**（Talking Heads 5、Richter 5、Suprême NTM 4、Taylor Swift 3、Swans 2、SZA 2、Talk Talk 2、The Band 2、Supertramp、Yokota、Takács、Tenório Jr、The Bats）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 3 處；主線補查 Speaking in Tongues、folklore、Embalo；Richter 舊稿多處錯（Schumann Fantasie 非布拉格之春、D.960 非同場 D.899），Appassionata 不釘錄音；數張古典聲音薄寫。
+- **rw-060**（The Beatles 9、The Byrds 4、The Fall 4、The Black Dog 3、The Clash 3、Go-Betweens 2、Chameleons、Congos、Flying Burrito Brothers、Germs、Get Up Kids）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 6 處（刪錄音機軌數、壓片數）；A Hard Day's Night 聲音薄寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{59,60}.json,kv-before-rw-0{59,60}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{59,60}*`、onboarding manifest 同步 7 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 40 次。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-071、rw-072 上線（60 張，r36）
+
+- **rw-071**（Ayler 3、Alice in Chains 3、ABQ 2、Aldous Harding 2、Brendel 2、de Larrocha 2、Alicia Keys 2、Qasimov 2、Hovhaness、Stivell、Showdown!、Mangelsdorff、Ciccolini、Sanz、Gibson、Zemlinsky、Deller、Ali Akbar Khan、Alice Clark、Alkaline Trio）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 14 處（5 張補《》並壓字數、Love's Deep Ocean 葡萄葉比喻是樂評說的不是本人、Goyescas「常被認為勝過 Decca」改）；Deller《Dido》、Brendel Diabelli 聲音薄寫。無留置。
+- **rw-072**（Akinmusire 4、Mouzon 3、Amadeus Quartet 3、Alèmayèhu Eshèté 2、Amon Düül／II、All Saved Freak Band、Alpha、Altan Urag、Alton Ellis、Alva Noto、Alvvays、Amadou & Mariam、Amaro Freitas、America、Amerie、Amy Beach、Amy Winehouse、Amyl and the Sniffers、Ana Moura、ANARCHY、Anathema）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處（Elvis 比喻句、America 榜位與評語式說法、Desfado 銷量）；Altan Urag、Amadeus 五重奏、ANARCHY 聲音薄寫；Éthiopiques 9 seed 年 2000 疑為 2001（未改）。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-07{1,2}.json,kv-before-rw-07{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-07{1,2}*`、onboarding manifest 同步 29 處。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 `wrangler@4 kv bulk put --remote`、回讀 60/60、front-check 前台 60/60。WebSearch 76 次。
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-069、rw-070 上線（60 張，r35）
+
+- **rw-069**（Tribe 2、Aaliyah 2、8Ball & MJG 2、Abdullah Ibrahim 2、AC/DC 2、311、5uu's、6LACK、702、808 State、:Of the Wand & the Moon:、:wumpscut:、A Filetta、APBS、A Silver Mt. Zion、AWVFTS、A$AP Rocky、a-ha、Rahman《Bombay》、A.R. Kane、Ab-Soul、Abbey Lincoln、Abbhama、Abdel Halim Hafez、ASMF Mendelssohn）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 8 處；A Silver Mt. Zion 盤名 86 字無《》留殘。
+- **rw-070**（Boult 3、Accept 2、Adele 2、Aga Zaryan 2、Alabama Shakes 2、Ace of Base、Acetone、Acopia、Actress、Adele Sebastian、Affinity、African Head Charge、After 7、After Dinner、Against Me!、AI、Aim、Aimee Mann、Air、Airplay、Aisha、AKLO、Al B. Sure!、Hawkshaw / Mansfield）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處（Accept 金唱片鉤子改概念、Airplay 合寫者）。
+- **注意**：Discogs API（masters／releases）本日回 401，PLAN「不吃額度的突破口」暫失效。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{69,70}.json,kv-before-rw-0{69,70}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{69,70}*`、onboarding manifest 同步 24 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-069 剩 A Silver Mt. Zion 無《》）；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 81 次。
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-063、rw-064 上線（60 張，r32）
+
+- **rw-063**（Monk 6、TLC 3、Tom Zé 3、Beecham 2、Throbbing Gristle 2、Ton Steine Scherben 2、Toots 2、Tortoise 2、Thin Lizzy、Thinking Plague、Thursday、Tina Turner、Tony Oxley、Tony Scott、Toto、Tracy Chapman）：上線 30（回讀 30/30、前台 30/30，CURATED 0），無留置；主線審稿改 19 處（含 6 張補《》與壓字數）；TLC 首作、Tom Zé 首作聲音薄寫。
+- **rw-064**（Various Artists 7、Umm Kulthum 4、Usher 3、Van Halen 3、Tricky 2、U-Roy 2、U2 2、Van Cliburn 2、Phoenix、Trúbrot、Tubeway Army、Serafin、Udo Lindenberg）：上線 30（回讀 30/30、前台 30/30，CURATED 0），無留置；主線審稿改 4 處；Tighten Up 2、Natty Rebel 等薄寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-06{3,4}.json,kv-before-rw-06{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-06{3,4}*`、onboarding manifest（29 處）。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 58 次。無待店主處理。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-061、rw-062 上線（60 張，r31）
+
+- **rw-061**（Kinks 6、Police 4、Hilliard Ensemble 3、The Knife 3、Jesus Lizard 2、Hendrix 2、Pharcyde 2、Pogues 2、Human League、Mothers of Invention、Notorious B.I.G.、Offspring、Pop Group、Pretty Things）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；Zenyatta 聲音薄寫，Pérotin、Ockeghem、Liar 故事薄寫；Ockeghem 實為 EMI Reflexe。
+- **rw-062**（Rolling Stones 7、Replacements 3、Weeknd 3、Who 3、Monk 3、Roots 2、Spinners 2、Staple Singers 2、Prodigy、Slits、Stooges、Sugarcubes、Triffids）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 處；Let It Be、Tim 聲音薄寫，Out of Our Heads、Mighty Love、Soul Folk in Action、It's Monk's Time 故事薄寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-06{1,2}.json,kv-before-rw-06{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-06{1,2}*`、onboarding manifest 同步 10 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 32 次。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-057、rw-058 上線（60 張，r29）
+
+- **rw-057**（Simon & Garfunkel 4、Sepultura 3、Smokey Robinson 3、Shellac 2、Simon Rattle 2、Sly & the Family Stone 2、Selena、Shania、Shpongle、Silver Jews、Silvio Rodríguez、Sinéad、Siti Nurhaliza、Skepta、Slick Rick、Smashing Pumpkins、Snoop Dogg、Soda Stereo、Solange、Sonny Clark）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 10 處；主線補查 6 張；Rattle《Mahler 2》聲音薄寫；舊稿錯：《Canción Animal》製作人（Alomar→Cerati／Bosio）、《Chaos A.D.》古堡錄的是〈Kaiowas〉。無留置。
+- **rw-058**（Sugar Minott 5、Stevie Wonder 4、Sondheim 3、Suede 3、Sun Ra 3、SRV 2、Sonny Clark、Soul II Soul、Souls of Mischief、Stars of the Lid、Steel Pulse、Steve Reich、Stiff Little Fingers、Sugar Babe、Suicidal Tendencies、Supertramp）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處；主線補查 3 張；Bitter Sweet、Live Loving 聲音薄寫；《Space Is the Place》是錄音室專輯非原聲帶。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{7,8}.json,kv-before-rw-05{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{7,8}*`、onboarding manifest 同步 14 處。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 55 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-055、rw-056 上線（60 張，r28）
 
 - **rw-055**（Roxy Music 5、Robert Wyatt 3、Roy Ayers Ubiquity 3、Randy Travis 2、Red House Painters 2、Rick James 2、Rihanna 2、Rodgers & Hammerstein 2、Republika、Villalobos、Richard & Linda Thompson、《真善美》、Kajanus、Roberta Flack、Robyn、Rod Stewart、Rush）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 11 處；Always & Forever、真善美 聲音薄寫，Vibrations 故事薄寫。
