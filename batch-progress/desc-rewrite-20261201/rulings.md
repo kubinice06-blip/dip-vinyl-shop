@@ -2992,3 +2992,31 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+
+## rw-129（30 張，經典度≥4：Lindisfarne、Linea Aspera、LINION、Linkin Park 2、Linton Kwesi Johnson、Lionel Loueke、Lionel Richie、Lip Cream、Litfiba、Lithics、Little Feat、Little Richard、Little Simz、Little Sonny、Live、Lizzo、LL Cool J、Llorca、Lloyd、Logan Richardson、Lokua Kanza、Lol Coxhill、Loleatta Holloway、Lombard、Lonnie Johnson、Lonnie Smith、Lord Kitchener、Lords of the Underground、Loreena McKennitt）— r65（claude/desc-rewrite-r65）
+
+- 研究：3 支 Sonnet，WebSearch 8＋12＋15＝35 次；none 0。Pitchfork、NME、Guardian、AllMusic、Africultures 403；Discogs API 401。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：LINION（Roomie 專訪：過半鼓由洛杉磯恩師 Efa Etoroma, Jr. 自家鼓房越洋錄、〈JOMO〉用貝斯寫、合成器與延伸和弦）→ sound ok；Lindisfarne（At The Barrier：把 Geordie 文化帶到全英；Marcello Carlin：大鼓＋口琴舞步、口琴小提琴鋼琴曼陀林推到合唱高潮）→ story、sound ok；Lokua Kanza（Afrisson：多變嗓音、移民／種族／混血／bolingo 題材、跨國合作）→ sound ok；Lombard（Born in the 80s：Ostrowska 宏亮主唱、電子只在〈Diamentowa kula〉）→ sound ok；Lloyd（AllMusic、Qobuz 評語）仍薄。**薄寫上線**：Lloyd 三塊、Lord Kitchener 故事與聲音、Lokua Kanza 故事、Lip Cream 故事與聲音、Little Sonny 聲音（只寫編制）、Linton Kwesi Johnson／Loueke／Lithics 故事、Richie／Little Richard 聲音。
+- 事實裁定：LINION 是台灣人（派工特注猜韓國錯，研究層更正）；Hybrid Theory 是「約 42 場試演」不是寄給 42 家公司、不寫鑽石；Lip Cream 不寫 Jam Studio、品番、往 thrash 靠；Karibu 不寫十軌七首自寫與 Gilfema；LKJ 不寫 Brixton 騷亂與 BBC，年份照卡單 1983（1983／1984 兩說）；Little Richard 是 Specialty 第二張 LP、單曲集成；Little Sonny 不寫拍照與 Star Trek 典故，只寫「1969 年底錄成」；Little Simz 不寫 Mercury 入圍與 Ivor Novello；Live 不寫 52 週與 Album Rock 10 週冠軍；Lizzo 不寫兩首各拿葛萊美；Lloyd 不寫〈You〉R&B 冠軍與四白金；Llorca 不寫 Fasttracker、Commodore 64、「1997 年加入 F Communications」；Lord Kitchener 收錄期 1955–1965（CREM），不拿 1963–76 Road March 十冠講這張；Lonnie Smith 不寫「Dr.」由來與 Pine Grill；Lol Coxhill 不寫軌數、不寫「布里克斯頓小學孩子」；Lords 不寫 Shaw University；Lombard 禁播只針對〈Przeżyj to sam〉不寫，聲音寫成吉他搖滾；Loleatta 1976／1977 兩說不寫年份；Logan Richardson 不寫發行日；Loreena〈Lady of Shalott〉不寫「整首」（有刪行）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 25 張，改動檔 `review-rw-129.json`）
+
+QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這是…的專輯」而沒放盤名。逐張把第二句主詞改成《盤名》（Linea Aspera、LKJ、Loueke、Little Sonny 改在句中插入），超過 240 字的 15 張再刪一句次要內容壓回：
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Lindisfarne | 刪「在倫敦」；「Rod Clements 的小提琴和鋼琴」→「Rod Clements 的小提琴，以及鋼琴」 | 鋼琴是 Alan Hull 的（研究稿編制條），原句讀成 Clements 彈鋼琴 |
+| Lloyd | 第二句「常被視為比首作進步」刪 | 與鉤子重複 |
+| Llorca | 刪「比倫敦的 acid jazz 更滑順」 | 研究稿無此比較的出處 |
+| Little Sonny | 「三把吉他和 鍵盤」→「三把吉他與鍵盤」；刪 Wattstax 後續 | 多餘空格；壓字數 |
+| Live | 刪「靠電台逐週爬上美國專輯榜冠軍」 | 榜位雜項 |
+| Lord Kitchener | 刪「三卷中的第一卷」「他被稱為 calypso 宗師」 | 壓字數；封號 |
+| Lizzo | 刪「並任執行製作」；年度專輯入圍刪，只留最佳都會當代專輯獎 | 壓字數 |
+| 其餘壓字數 | Richie 刪「想保留原點子的純真」、Lip Cream 刪「兼顧節奏與字面」、Lithics 刪「不守死板的 backbeat」、Little Feat 刪陣容維持到 1979、Little Richard 刪「在紐奧良錄成」、LL Cool J 刪同行攻擊與情歌／警察騷擾一句、Loleatta 刪「費城老將」、Lonnie Johnson 刪重複音彈法、Lonnie Smith 刪原創與翻奏交替、Loreena 刪劇場戲劇感 | 加《》後超字數 |
+
+其餘逐句對過研究稿：紐卡索酒吧生活、骨學與神經科學詞彙、越洋鼓房、Bennington 青少年經歷與 42 場試演、Meteora 修道院群取名、LKJ 無伴奏念詩與 NME 第 16、17 歲碰吉他與彈舌、鋼琴先錄點子、Lip Cream 學美國與 Chaos U.K. 暖場、Litfiba 車諾比／福克蘭題材與 Emulator、Lithics 尖刻流行樂團、Little Feat 擴成六人、離開搖滾去傳道十個月、阿姆斯特丹旅館、底特律俱樂部多年、哥哥房間寫〈Lightning Crashes〉、Lizzo 長笛、Marley Marl 家用錄音室、Llorca 不肯被叫音樂家、Bruno Mars 翻奏、26 國肯定與「不夠非洲」批評、Coxhill 雙專輯雜燴、Salsoul 費城／芝加哥兩組班底、迪斯可之死與兩位女主唱、Lonnie Johnson 旅館打工與 Snowden 26 年首錄、講道台睡著的牧師、鋼鼓樂團愛演 Kitchener、Juice Crew 之後第一組、balalaika 心跳。QA 0 問題、30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-129.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（未同步），約兩分鐘後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
