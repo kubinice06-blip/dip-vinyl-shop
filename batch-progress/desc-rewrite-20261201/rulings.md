@@ -2591,3 +2591,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-127.json`；30 鍵（desc2，無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 18 處。
+
+## rw-128（30 張，經典度≥4：Lee Morgan 4、Ritenour、Leftfield、Lefthanded、Frizzell、Lemon Jelly、Lena Horne、Lenine、Tristano、Leon Bridges、Leon Ware、Bernstein 2、Cohen、Kogan、Stokowski、Hutson、Lester Young、Lewis Taylor、Lightnin' Hopkins 2、Lil Durk 2、Lil Nas X、Lil Uzi Vert、Lili Boulanger、Lilys）— r64
+
+- 研究：3 支 Sonnet，WebSearch 13＋12＋11＝36 次；none 0（Stokowski story none 由寫作層省略故事段）。AllMusic、Pitchfork、Gramophone、Presto、Schott、Sputnik 403；Discogs API 需 token。
+- **主線補查**（WebSearch 6 次＋curl，facts 標【主線補查】）：Lenine《Na Pressão》（Brazzil：原備材料過時、在唱片公司壓力下從頭重寫＝盤名由來；samba／rap／coco／maracatu／funk／rock／xaxado／techno／xote；開場取樣 Jackson do Pandeiro）→ story、sound ok；Lilys（Toppermost：Heasley 一人計畫、電鋸式吉他、突兀轉速轉調、人聲埋住）→ sound ok；Lefthanded（NST：〈Seruan〉受 Rhoma Irama 理念啟發）；Frizzell（Copper：冠軍單曲入圍葛萊美、最後一次大成功）。Hutson、The Voice 補查無新料。**薄寫上線**：Lefthanded 聲音、Frizzell 聲音（只寫唱法）、Procrastinator、Hutson、Stokowski（無故事段）、Kogan 聲音、Bernstein 5 故事、The Voice 聲音。
+- 事實裁定：Lena Horne 是 1994/9 紐約 The Supper Club 實況、1995 Blue Note（派工特注猜測的 1957 Waldorf-Astoria 錯，研究層更正）；Bernstein 第二號不斷言實況、第五號不寫場館（法蘭克福／Musikverein 兩說）、不寫「辭職那年夏天」；Kogan 是 Monteux／波士頓交響、RCA、1958/1，不寫「美國首演」；Tristano 1976 年先由日本 East Wind 發行（舊稿「1978 首次」錯）；Cooker 不寫「全原創」；Gigolo 的 Sidewinder 式結構歸〈Yes I Can, No You Can't〉；Vol. 3 不寫曲長；Lefthanded 年份 1986／1987 兩說，正文不寫年份；Lenine 不寫 Discoteca Básica 名次；Lewis Taylor 不寫「一人包辦」（Sabina Smyth 參與）；Lightnin' 聲音是明亮（舊稿「溫暖」錯）；Montero 不寫三菱、葛萊美入圍數；Boulanger 只寫「沒有鋼琴、三四週」；Lilys〈Snowflakes〉不寫成器樂；Leon Bridges 錄在舊高爾夫用品倉庫臨時場地；Hutson 不寫專輯榜位。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張，改動檔 `review-rw-128.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Lee Morgan《The Cooker》 | 鉤子「剛替《Blue Train》錄完四天」→「剛替 Coltrane 的《Blue Train》錄完不久」；刪「Blue Note」「三連舌」壓字數 | 《Blue Train》1957/9/15、本作 9/29 相隔兩週，研究稿「四天」與日期不合 |
+| Lee Ritenour《In Rio》 | 「1979 年先在日本由 JVC 發行的 fusion 專輯」→「他 1979 年的 fusion 專輯」 | 首發地與廠牌屬版本雜項 |
+| Stokowski《Rhapsodies》 | 「Liszt、Enescu 的狂想曲與 Smetana〈Moldau〉與…」→「Liszt 與 Enescu 的狂想曲，以及 Smetana 的…」；刪黑膠再版被音響刊物評為最好 RCA 再版 | 讀不順；再版評價是版本雜項且出處為商家轉引 |
+| Lester Young《with the Oscar Peterson Trio》 | 「這是他 1952 年…」→「《Lester Young with the Oscar Peterson Trio》是他 1952 年…」；刪「三重奏實為四人」「Peterson 插進簡短獨奏」壓字數 | 補《》 |
+| Leon Bridges、Tristano | 「8 軌磁帶機」→「八軌磁帶機」；「多軌疊錄」→「疊錄」 | QA 軌數誤判（器材詞，非軌序） |
+
+其餘逐張四問無改，研究稿逐條對過：uDiscover blowing session 與走出 Brown 影子、Pepper Adams 上低音、帶威脅感的 funk、近八年搭檔最後一次、Golson 包辦五首與 AAJ、原聲吉他全張與 Jazzwise 拉丁風味、沒有窗的小房間三年與不像廣告配樂、雙主奏吉他與 Esa、Haggard「咬住每個字」、Ed White 與兩百個地名、七十七歲與 Renzi 小編制／Basie 五首、debaser 早於 Ornette 五六年、推桿果嶺與 1948 Collins 調音台、Gordy 把 demo 給 Gaye 與 cult 名盤、第三次錄第二號與廳堂偏乾、RFK 葬禮 Adagietto 與 MusicWeb 基準級、「又深又長的憂鬱」與 Buckmaster、kochari 舞曲與題獻 Oistrakh、MusicWeb Woolf 咬勁與滑音、接替 Mayfield 與九首自寫、Yanow 定版詮釋、Bittersweet 鐘聲與受傷動物、Bluesville 獨奏與 DC-7、Gaskin／Evans 三重奏、Breihan 與 Paris Beuller、King Von 與 Stereogum melodic rap 先聲、Take a Daytrip、三人格與 Pitchfork 技術最進步、首位女性羅馬大獎與齊唱二重唱、Ankeny「MBV 沒做出的 Loveless 續作」。QA 殘留：Bernstein 2 張、Kogan 盤名是曲目名，照前例不加《》。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-128.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，但數分鐘後回讀仍 0/30，照 rw-080／rw-100 前例**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+- 本工作階段（r64）WebSearch 合計 85 次（研究層 rw-127 41、rw-128 36，主線 8）。
