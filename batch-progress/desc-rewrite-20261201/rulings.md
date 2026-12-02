@@ -2613,3 +2613,51 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-124.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 40 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 20 處。
 - 本工作階段（r62）WebSearch 合計 84 次（研究層 rw-123 39、rw-124 39，主線 6）。
+
+## rw-117（30 張，經典度≥4：James Booker 2、James Brown 2、Ehnes、James Gang、Horner《Titanic》、James P. Johnson、Jamie Cullum、Jamiroquai、Garbarek、Bunnett、Jane's Addiction、Japan、Jasmine Myra、Isbell 2、Jason Moran 4、Jazzmeia Horn 2、Jazzyfact、Martinon、Caussimon、Jed Kurzel、Jedi Mind Tricks、Jeff Beck、Jeff Mills）— r59（claude/desc-rewrite-r59）
+
+- 研究：3 支 Sonnet，WebSearch 10＋13＋14＝37 次；none 0。AllMusic、Filmtracks、The Strad、namu.wiki 403，IZM 404，Discogs API 401。
+- **主線補查**（WebSearch 5 次＋抓頁代理 1 次，facts 標【主線補查】）：《Junco Partner》（1976 年 2 月與 Joe Boyd 錄成）story 仍 thin；《Places》（ECM 頁 Down Beat：管風琴像路德教會音樂、DeJohnette 集中在鈸）；《Rides Again》（UCR 2015 訪談：Peters 入團、Record Plant、Szymczyk 電聲／原聲兩面計畫、〈Funk #49〉暖身 riff、震壞監聽喇叭）→ story ok；《Gentlemen Take Polaroids》（Classic Pop：Sylvian 主導、先錄 sequencer、中途搬 Townhouse、Dean 只彈約四首）→ story ok；《Metropolis》（5 Magazine／Quietus：第一部量身配樂、觀眾視角）→ story ok。**薄寫上線**：Booker 兩張與《There It Is》、Ehnes 故事；《Say It Loud》聲音；Kurzel《Snowtown》、Caussimon 聲音；Jazzyfact、Martinon、《Nashville Sound》、《Modernistic》故事。
+- 事實裁定：Cullum 不寫「混饒舌」與英國銷量；《Say It Loud》不寫星數；James Gang 不寫 Hot 100、〈Funk #49〉由來改用 UCR 訪談；《There It Is》貝斯手不點名；Carolina Shout 是 1988 Biograph 紙卷合輯（不寫軌數、不寫「全是獨奏」）；Jamiroquai 不寫 Sinclair／Zender；Bunnett 卡年 2005（維基 2006），不寫「合作三十年」；Myra 不寫 Jazz North；Moran《Modernistic》不寫六歲學琴；《Same Mother》Sewell 只在部分曲目；ALL RISE 不寫紙糊面具；《Love and Liberation》不寫葛萊美提名（《A Social Call》提名屬實照寫）；JMT 不寫銷量、「週五三小時」、跟爸媽同住；《Truth》鼓手是 Mickey Waller，不寫 Keith Moon 軼事；《Snowtown》台譯《血教育》（中文維基）；Caussimon 1970 年錄、Ferré 是部分曲子作曲者。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 10 張 17 處，改動檔 `review-rw-117.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 《Say It Loud》、Bunnett、《Nashville Sound》、ALL RISE、Same Mother、A Social Call、Love and Liberation | 第二句／正文補《盤名》，並刪修飾語或次要曲例壓回 240（「比預期更偏 R&B」、新奧爾良樂手、製作人仍是 Cobb、Rhodes／Wurlitzer 型號、重探藍調美學、〈Wade in the Water〉、次中音伴奏、〈I Thought About You〉） | QA 無《》；字數 |
+| Japan | 「坂本龍一也參與共同創作與合成器」→「坂本龍一則首度參與他們的錄音，共寫一首並彈合成器」 | 語意不清，照研究稿 |
+| Titanic | 「粗剪時」→「粗剪版時」 | 語句 |
+
+其餘逐張四問無改，研究稿逐條對過（Offbeat 並列生前最好、Grand Prix du Disque de Jazz、金恩遇刺後立場、反毒口白、1793 Guadagnini、三張金唱片第一張、Enya 粗剪、Ellington 放慢紙卷、類比錄音、無家可歸後寫不出歌、路德教會管風琴、changüí 不走 clave、追思女友、先錄 sequencer、封城寫曲、從戒酒轉向他人、睽違六年掛團名、舞會起點、髒髒的小鋼琴、同一個母親、土耳其女子電話、Betty Carter 盤名、行動號召、爵士嘻哈帶進大眾、ORTF 難駕馭、六天錄完、不評論畫面、九個月臥室、三首流行單曲之後、觀眾視角）。Ehnes（古典曲目名盤）、Caussimon（長盤名）無《》照前例。QA 餘 2 皆屬此例。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-117.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+
+## rw-118（30 張，經典度≥4：Jefre Cantu-Ledesma、Jenny Hval、Jenny Lewis、Jerry Butler、Jerusalem Quartet、Jessye Norman、Jewel、Jhené Aiko、Jihye Lee、Jim Croce、Jim Ford、Jim Spencer、Jim Sullivan、Jimmy Carter & Dallas County Green、Jimmy Reed 2、Jimmy Rogers、Jimmy Smith、Witherspoon、jinsang、Joan Baez 3、Sabina、Joe Arroyo、Joe Bataan、Joe Gibbs、Lovano 2、Joe Pass）— r59
+
+- 研究：3 支 Sonnet，WebSearch 15＋12＋11＝38 次；none 0（Spencer story／sound 原為 none）。Pitchfork、AllMusic、Gramophone、NPR、Slant、Elsewhere 403／503，Discogs API 401。研究層 a 組一次 WebFetch 遇到網頁內嵌給 AI 的指令，已忽略。
+- **主線補查**（WebSearch 5 次＋抓頁代理 1 次，facts 標【主線補查】）：《Rabbit Fur Coat》（Village Voice／Vice／Spin：Mogis 製作、Watson Twins 是 Silver Lake 鄰居、向 Laura Nyro 致敬）→ story ok；《The Ice Man Cometh》（Elemental 重發說明：Gamble & Huff 首次整張、Sigma／Cameo-Parkway、Bobby Martin 與 Thom Bell 編曲）→ story ok；Spencer《Landscapes》（Numero 專文：自製、自有廠 Thoth、密爾瓦基地下圈背景；無錄音與聲音描述）→ **薄寫 163 字**；《Farewell, Angelina》（Enjoy the Music、Glide：Langhorne 低調電吉他、過渡期）→ story、sound ok；《For Django》（AAJ、AllMusic：不照抄 Hot Club、Christian 路數、Pisano 節奏吉他）→ sound ok。**薄寫上線**：Spencer、Jimmy Carter & Dallas County Green、jinsang、Rogers（聲音寫同批 Chess 錄音通論）、Witherspoon 聲音、Jessye Norman、Jerusalem Quartet 聲音、Jim Ford 聲音。
+- 事實裁定：Jerusalem 不寫 Teldex、錄音日期、中提琴手，「墓誌銘」說法有分歧不寫，只取獻詞；Norman 不寫生平與軌序；Jewel 不寫銷量、廂型車；Lewis 不寫母親與大衣、Team Love；Aiko 不寫豎琴；Butler 不寫百萬銷量；Spencer 不寫廠牌名典故、Snopek 地下室禁書、Croce 比較；Carter 不寫 BIBS、Columbia 母帶、hhv-mag；Reed《Carnegie Hall》是棚內重現，演出年份各源衝突（1960／1961）不寫；《Rockin' with Reed》不寫「一句一句餵詞」；Rogers 不寫離團年份；Smith《Midnight Special》不點名 Burrell；Witherspoon 不寫 McShann 與 1949 榜位；jinsang 不寫取樣來源；Diamonds & Rust 不寫「從詮釋者轉為創作者的分水嶺」；Farewell 貝斯手各源衝突不點名；Sabina 不寫發行日、張序與唱片公司名；Musa Original 不寫張序、Chelito De Castro、Billboard 2018；Gibbs 年份 1975（Apple 1973），不寫 Gibbs 生平、刻紋縮寫、混音器材；Friendly Fire 不寫成對決（兩人各三首＋三首標準曲）；From the Soul 不寫 Blackwell 的 Ornette 背景；For Django 不寫「全真空管」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 8 張 8 處，改動檔 `review-rw-118.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jefre《A Year With 13 Moons》 | 刪「常被視為他最像歌的一張」 | 研究稿只說「專輯裡最像歌的段落」 |
+| Jenny Lewis | 「聲音捨棄鍵盤與重鼓，只用……」→「聲音以簡單的原聲吉他刷弦配三部和聲為主」 | 「捨棄鍵盤」只出自搜尋摘要，且研究稿載 Kurstin 彈鍵盤 |
+| Jim Ford | 「Gene Page 編了其中六首」→「負責部分編曲」 | 軌數雜項 |
+| Jimmy Carter | 「八首都是他自己寫的歌」→「歌全是他自己寫的」 | 軌數雜項 |
+| Witherspoon | 「五首演出」→「演出」 | 曲數雜項 |
+| Baez《Vol. 2》 | 「在兩首裡加入」→「在部分曲子加入」 | 曲數雜項 |
+| Bataan《Riot!》 | 「與Martin」補空格 | fix-spacing |
+| Lovano《From the Soul》 | 「常被視為他的代表作」→「常被列為他評價最高的唱片之一」 | 維基「代表作」標 citation needed；改依 Penguin Guide 王冠、AllMusic 4.5 星 |
+
+其餘逐張四問無改，研究稿逐條對過（穀倉駐村與分手專輯、主題錄完才浮現、鄰居雙胞胎、費城靈魂雛形、第八號獻詞、崔斯坦習作、咖啡館現場、哀悼兄長的旅程、首爾獨立歌手轉大樂團、撞球館老大、Sly Stone 評語、密爾瓦基地下圈、失蹤一句帶過、農場工人樂團、棚內重現的卡內基廳、Reed 配方、Muddy 身旁第二把吉他、同場拆兩張、過氣 shouter 復興、無人聲由亮轉暗、Dylan 電話改歌、Langhorne 電吉他、一把吉他唱老歌謠、十九天五百夜、Joesón 吊床、警笛與人群、調音台是樂器、Petrucciani 唯一同錄、jam session 對話、不照抄 Hot Club）。30 張前四字互異。QA 0 問題（Spencer 薄寫 163 照規定）。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-118.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 22 處。
+- 本工作階段（r59）WebSearch 合計 85 次（研究層 rw-117 37、rw-118 38，主線 10）。
