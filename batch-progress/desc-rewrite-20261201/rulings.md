@@ -1766,3 +1766,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-083.json`；30 張 30 鍵（無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30（傳播延遲），30 秒後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 14 處。
+
+## rw-084（30 張，經典度≥4：BOØWY 2、Bram Stoker、Brand New、Brandee Younger、Brandi Carlile、BrandNew Sunset、Brandon Coleman、Brandon Woody、Brandy 2、Brant Bjork、Brave Old World、Breakbot、Brenda Fassie 2、Brent Faiyaz、Bennett & Hawkshaw、Brian Blade Fellowship、Brian Reitzell、Brides of Funkenstein、Brigitte Fontaine、Brisa Roché、Britney Spears 2、Brittany Howard、Broadcast 2、Brooks & Dunn、Brown Eyed Soul）— r42（claude/desc-rewrite-r42）
+
+- 研究：3 支 Sonnet，WebSearch 11＋10＋11＝32 次；none 0。AllMusic、Progarchives、Pitchfork、DJ Mag、namu.wiki、Tower 403；英文維基多頁 404。
+- **主線補查**（WebSearch 5 次＋WebFetch，facts 標【主線補查】）：Breakbot（英文維基、DIY、RA：Ruckazoid／Irfane／Pacific!、靈魂樂貝斯線、《Off the Wall》與《Discovery》取向）→ sound 升 ok；Brand New《Science Fiction》（Mike Sapone 製作、豐厚光滑質地、念白插段）→ sound 升 ok；Brides of Funkenstein（英文維基：Clinton 製作、P-Funk 樂手名單、當年樂評）→ sound 升 ok；Brigitte Fontaine（Boomkat、WeWantSounds：死亡／社會反叛／女性慾望、Vannier 豐潤帶放克的編曲）→ sound 升 ok；Brown Eyed Soul（韓文維基：第 2 張正規專輯、風雨海三段間奏、〈My Story〉未上節目拿《音樂銀行》第一）；BrandNew Sunset《Welcome Home》專輯本身查無資料，**薄寫上線**（以樂團轉向泰語後的作品定位）。
+- 事實裁定：BOØWY 不寫 Oricon 名次與銷量（128 萬／150 萬兩說）；Bram Stoker 錄音在 De Lane Lea（Louder 訪談），舊稿 Morgan Studios、Windmill 預付、巴哈觸技曲無據刪；BrandNew Sunset 的 Season Awards 是 2016《Of Space and Time》得的，不寫；Brandon Woody 是 Blue Note 首作（舊稿「廠牌首作」不準）；Brandon Coleman 是替 Childish Gambino 等人寫歌（最終稿未寫）；Brandee Younger 不寫葛萊美與「首位黑人女性」；Brave Old World 不寫錄音年地（Klezmershack 1992 與舊稿 1993 漢堡矛盾）；Hawkshaw 不寫 Shadows 人事與 KPM 名稱由來；Brian Blade 不寫補錄與 Les Paul；Fontaine 不寫 Higelin 對唱、不用「早於 Melody Nelson 三年」廠牌文案；Brisa Roché 不寫 Truffaz、地鐵賣唱；Broadcast 不寫 Stein「自動書寫」、1995 成立、United States of America 影響；Brown Eyed Soul 是第 2 張正規專輯，不寫銷量、不寫 Philly soul；Brooks & Dunn 不寫 RIAA 倍數；Brittany Howard 不寫獎項；Hannibal 台灣譯名《雙面人魔》照原聲帶節加。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張 8 處，改動檔 `review-rw-084.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Bram Stoker《Heavy Rock Spectacular》 | 第二句「這是」→《Heavy Rock Spectacular》、刪「由 Windmill」；刪「風琴常衝到最前面，進行卻直線而輕快，」壓回 231 字 | 全文無《》；廠牌只帶過 |
+| Brandee Younger《Somewhere Different》 | 補《》；刪「Ron Carter 在兩首裡彈貝斯」壓回 228 字 | 全文無《》 |
+| Brandi Carlile《By the Way, I Forgive You》 | 補《》；刪「〈The Mother〉寫給女兒」壓回 231 字 | 全文無《》 |
+| Brandy《Never Say Never》 | 鉤子「Britney Spears 與 Christina Aguilera 都說……受它影響」→「想呈現更成熟的一面，Brandy 把第二張專輯交給 Rodney Jerkins 統籌」，影響移到第二句 | 與 Britney 卡前四字撞；鉤子改用概念 |
+| Brown Eyed Soul | 刪「距首張隔了四年」 | 研究稿無出處 |
+
+其餘逐張四問無改，研究稿逐條對過：回到 Live House、決定解散後錄、2004 年才知已發行、座標命名音檔、豎琴非傳統場景、Buckmaster 弦樂、硬搖滾帶進泰國、六年前做完、Solange 巡演後回巴爾的摩、《Thea》停播、約書亞樹一星期、圍牆倒下、Justice／Air 混音後的首作、〈Black President〉出獄後仍禁、township jive＋kwaito＋泡泡糖合成器、疫情中走紅、ARP Odyssey、校園槍擊、只看一遍即興、P-Funk 原班換女聲、擺脫 Vian 與 Gréco、九天巴黎錄完、寫給 TLC 的 demo、更放克更尖銳、以早逝姊姊命名、病床旁寫歌、便宜類比合成器、午餐撮合、風雨海三段間奏。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-084.json`；30 張 30 鍵（無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+- 本工作階段 WebSearch 合計約 72 次（研究層 rw-083 30、rw-084 32，主線 10）。

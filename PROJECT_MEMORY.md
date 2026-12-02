@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-083、rw-084 上線（60 張，r42）
+
+- **rw-083**（Bootsy 3、Bohren 2、Bolt Thrower 2、Bonanza Banzai 2、Boyz II Men 2、bodyslam、bohemianvoodoo、Martinů、Bola、Bombino、Bone Thugs、BONES、Boney M.、Bong Peñera、Bonny Light Horseman、Booba、Booker Ervin、Booker Little、Booker T.、Boris、Borodin Quartet、Bossacucanova、Boston、boygenius）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 張（4 張補《》、Player of the Year 鉤子由榜位改編制）；主線補查 Boney M.、Sunset Mission、Bola、bohemianvoodoo；Bonanza Banzai 2、Bong Peñera、Bootsy 3 等薄寫；舊稿錯：Green Onions 專輯貝斯是 Steinberg 非 Duck Dunn。
+- **rw-084**（BOØWY 2、Brandy 2、Brenda Fassie 2、Britney Spears 2、Broadcast 2、Bram Stoker、Brand New、Brandee Younger、Brandi Carlile、BrandNew Sunset、Brandon Coleman、Brandon Woody、Brant Bjork、Brave Old World、Breakbot、Brent Faiyaz、Bennett & Hawkshaw、Brian Blade、Brian Reitzell、Brides of Funkenstein、Brigitte Fontaine、Brisa Roché、Brittany Howard、Brooks & Dunn、Brown Eyed Soul）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 5 張 8 處；主線補查 Breakbot、Science Fiction、Brides、Fontaine、Brown Eyed Soul；BrandNew Sunset 薄寫。
+- 無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-08{3,4}.json,kv-before-rw-08{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-08{3,4}*`、onboarding manifest 同步 31 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-083 剩 Martinů、Borodin 作品卡無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 約 72 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-067、rw-068 上線（60 張，r34）
 
 - **rw-067**（Wayne Shorter 4、Weezer 3、Whitney Houston 3、Furtwängler 3、Christie 3、XTC 3、Kempff 2、Willie Nelson 2、Wire 2、Weyes Blood、Wiley、Wings、Mozart《Requiem》、X）：30 張上線；主線補查 Chairs Missing、Black Sea、All Seeing Eye、綠專輯、Whitney 首張、Wiley、Kempff 全集；Bruckner 1944、Kempff 舒曼、Médée、Indes galantes 薄寫。
