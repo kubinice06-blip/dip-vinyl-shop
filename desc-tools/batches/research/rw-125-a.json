@@ -133,7 +133,7 @@
    "story": "ok",
    "sound": "thin"
   },
-  "notes": "年份：1973 確認（韓文維基、商品頁、KpopStarz）。卡單 1968 需改。舊稿「1971 出道」正確；「1973 申重鉉創作並製作《Now》與《Wind》」錯：Wind 是 Now 裡的一首歌／不是獨立專輯（KpopStarz 把〈Wind〉當作 Now 的曲目），而《바람》（Wind/風）是同年另一張專輯，不要寫成《Now》與《Wind》兩張一起製作的說法也可，但注意英文譯名混淆。舊稿「同期申重鉉因拒寫頌歌遭沒收吉他剪髮」本次未查證，不沿用。「專輯多數遭銷毀」只有英維「據信」，不要寫成事實。韓文維基說她 1975 年才被問訊，舊稿「被捕」有誤，英維與商品頁只說被問訊／捲入。sound 具體樂器資料薄（吉他、傳統音樂元素、夢幻唱腔）；查了韓文維基、英維、商品頁、씨네21、KpopStarz 摘要（KpopStarz 原頁 404）、一次韓文搜尋；IZM、weiv 未查到，故 sound 標 thin。LITA 頁不是同一張。"
+  "notes": "年份：1973 確認（韓文維基、kpopalbums 商品頁、KpopStarz），卡單 1968 錯，應改 1973。序號：韓文維基與商品頁列為她的第四張（《바람》第三張），KpopStarz 稱第三張，來源不一，寫作不寫序號。舊稿「1971 還是高中生出道」有英維印證；「1973 年由申重鉉創作並製作《Now》與《Wind》」：《바람》(Wind) 是同年另一張專輯，KpopStarz 又把〈Wind〉當作 Now 的曲目，英文名稱易混，寫作避開。舊稿「同期申重鉉拒寫頌歌遭沒收吉他剪髮」本次未查證，不沿用。「專輯多數遭銷毀」英維僅寫「據信（believed）被丟棄」，不可當事實。舊稿說 1975 她被捕，英維寫「在大麻事件中被逮捕」，商品頁寫申重鉉被捕後她被警方問訊，來源互歧，寫作用「捲入／被問訊」較保守。sound 具體樂器資料薄（申重鉉電吉他、傳統韓國音樂元素、夢幻慵懶唱腔），故 sound 標 thin。查了：韓文維基、英維（兩頁）、kpopalbums 商品頁、씨네21（只讀搜尋摘要）、KpopStarz（原頁 404，只有搜尋摘要）、一次韓文搜尋；IZM、weiv 未直接讀到；Discogs API 401。"
  },
  {
   "key": "king missile|mystical shit",
@@ -358,6 +358,21 @@
     "text": "Kondrashin 的莫斯科愛樂錄音（Melodiya 錄音室版，1966 年 Everest 版為其首張西方發行）使用官方改過、淡化猶太色彩的〈Babi Yar〉文本；此為搜尋摘要所述，非 1980 版。",
     "src": "https://gramophone.co.uk/review/shostakovich-symphony-no-13-prokofiev-october-cantata-excpts",
     "block": "what"
+   },
+   {
+    "text": "【主線補查】Kondrashin 1978 年出走蘇聯後，1980 年 12 月在慕尼黑與 Bavarian Radio Symphony Orchestra 及合唱團、男低音 John Shirley-Quirk 為 Philips 錄下第十三號；他原定 1981 年接任該團首席指揮，1981 年 3 月猝逝。",
+    "src": "https://www.talkclassical.com/threads/the-definitive-babi-yar.25527/",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】1962 年 12 月首演前，原定男低音退出，臨時改由 Vitaly Gromadsky 擔任；Kondrashin 1967 年另有莫斯科錄音室版。",
+    "src": "https://www.talkclassical.com/threads/the-definitive-babi-yar.25527/",
+    "block": "story"
+   },
+   {
+    "text": "【主線補查】1982 年 The Spectator 評這版演唱極為出色。",
+    "src": "https://archive.spectator.co.uk/article/12th-june-1982/25/arts",
+    "block": "what"
    }
   ],
   "coverage": {
@@ -365,6 +380,248 @@
    "story": "ok",
    "sound": "thin"
   },
-  "notes": "【版本鎖定失敗】卡單 1980 年版（慕尼黑巴伐利亞廣播交響樂團、1980 年 12 月）我沒有查證到：兩次搜尋、Kondrashin 英維、ru 維基、Gramophone（403）、AllMusic（403）、MusicBrainz（無結果／503）、Discogs（403／401）都沒有任何資料證實該場錄音存在或誰獨唱。舊稿說「1980 年 12 月慕尼黑、BRSO、同年發行」是未證實的；Kondrashin 1981 年 3 月才過世，1980 年末仍在西方活動，合理但無出處。搜尋摘要給的 Philips／Rintzler 是 Haitink 1984 版，不要混。寫作層請：不寫獨唱名、不寫 Philips、不寫「同年發行」；只能寫「Kondrashin 首演者本人再指揮」並加保守措辭，或交主線用 extended 搜尋／實體盤資料補。首演故事：舊稿「原定獨唱退出、接手者最後一刻缺席、改由 Gromadsky、攝影機被拆走」——ru 維基只確認 Gromadsky 唱首演；英維說「數位演唱者退出」；『攝影機被拆』與『接手者缺席』我沒查到出處，不沿用。舊稿日期 12 月 18 日（首演）正確。coverage what/sound thin 因 1980 版本資料為零。"
+  "notes": "【版本鎖定失敗】卡單 1980 年版（慕尼黑巴伐利亞廣播交響樂團、1980 年 12 月）我沒有查證到：兩次搜尋、Kondrashin 英維、ru 維基、Gramophone（403）、AllMusic（403）、MusicBrainz（無結果／503）、Discogs（403／401）都沒有任何資料證實該場錄音存在或誰獨唱。舊稿說「1980 年 12 月慕尼黑、BRSO、同年發行」是未證實的；Kondrashin 1981 年 3 月才過世，1980 年末仍在西方活動，合理但無出處。搜尋摘要給的 Philips／Rintzler 是 Haitink 1984 版，不要混。寫作層請：不寫獨唱名、不寫 Philips、不寫「同年發行」；只能寫「Kondrashin 首演者本人再指揮」並加保守措辭，或交主線用 extended 搜尋／實體盤資料補。首演故事：舊稿「原定獨唱退出、接手者最後一刻缺席、改由 Gromadsky、攝影機被拆走」——ru 維基只確認 Gromadsky 唱首演；英維說「數位演唱者退出」；『攝影機被拆』與『接手者缺席』我沒查到出處，不沿用。舊稿日期 12 月 18 日（首演）正確。coverage what/sound thin 因 1980 版本資料為零。 【主線】卡年 1980 鎖定為 Philips 慕尼黑版（Shirley-Quirk）；只有論壇與 DSCH 摘要佐證，寫作只寫指揮、樂團、合唱、獨唱與年份，不寫盤號與實況／錄音室。"
+ },
+ {
+  "key": "kirinji|3",
+  "artist": "KIRINJI",
+  "album": "3",
+  "facts": [
+   {
+    "text": "2000 年 11 月 8 日由 Warner 旗下 A.K.A. Records 發行的第三張專輯，由冨田恵一繼前作之後再度製作；冨田恵一製作 KIRINJI 第 1 到第 5 張專輯。Oricon 最高第 18 名。",
+    "src": "https://ja.wikipedia.org/wiki/KIRINJI",
+    "block": "what"
+   },
+   {
+    "text": "冨田恵一（冨田ラボ）做出的夢幻、交響式編曲，被認為決定了早期 KIRINJI 的聲音；堀込高樹說冨田「把我們想做的事好好引出來並具體化」。",
+    "src": "https://www.korg.com/jp/features/artists/2018/1024/",
+    "block": "story"
+   },
+   {
+    "text": "當時是一年巡演三次的活躍期（日文維基年表）。",
+    "src": "https://ja.wikipedia.org/wiki/KIRINJI",
+    "block": "story"
+   },
+   {
+    "text": "2010 年《Music Magazine》評這張「塞滿了 KIRINJI 與製作人冨田恵一的作曲技巧與手腕」；該誌 2019 年「過去 50 年 50 張日本名盤」中排第 49 名。",
+    "src": "https://en.wikipedia.org/wiki/3_(Kirinji_album)",
+    "block": "what"
+   },
+   {
+    "text": "〈エイリアンズ〉詞曲出自堀込泰行，製作與編曲為冨田恵一與 KIRINJI；他說想為「日本占大多數、文化上不起眼的土地」寫一首歌。單曲 2000 年 10 月 12 日先發，Oricon 最高 42 名。",
+    "src": "https://ja.wikipedia.org/wiki/エイリアンズ",
+    "block": "story"
+   },
+   {
+    "text": "〈エイリアンズ〉後來因翻唱（鈴木康博、秦基博、のん、JUJU、Uru 等）與廣告、影視使用而被重新發現；《關ジャム 完全燃SHOW》2021 年排第 16 名、《Music Magazine》2024 年 2000 年代 J-POP 特集排第 2 名。",
+    "src": "https://ja.wikipedia.org/wiki/エイリアンズ",
+    "block": "after"
+   },
+   {
+    "text": "一位日文樂評人聽出開場曲〈グッデイ・グッバイ〉是巴薩諾瓦味的曲子，前奏的編曲特別出色；旋律幾乎圍繞 C# 打轉，卻靠爵士取向、頗複雜的和弦進行（如 A–F#m7♭5–DM7–A）撐起來。",
+    "src": "https://www.ne.jp/asahi/bun/music/Cool_Disks/kirinji.html",
+    "block": "sound"
+   },
+   {
+    "text": "同篇樂評認為鍵盤與鼓的節奏構成骨架，質感偏打込み（程式化），混音走「オフ」的拐彎口味，編曲獨創性高但混音取向可能分人。",
+    "src": "https://www.ne.jp/asahi/bun/music/Cool_Disks/kirinji.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈イカロスの末裔〉是取材希臘神話的文學系流行歌；〈車と女〉歌詞由外部作詞者加藤丈史寫，是專輯最快的一首；〈Shurrasco ver.3〉為短的器樂間奏。",
+    "src": "https://en.wikipedia.org/wiki/3_(Kirinji_album)",
+    "block": "sound"
+   },
+   {
+    "text": "專輯封面是兄弟兩人的臉被噴上油與水的混合物，設計者為伊藤桂司。",
+    "src": "https://en.wikipedia.org/wiki/3_(Kirinji_album)",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "舊稿事實大致可用：2000 年 11 月、13 首、Oricon 18、冨田恵一、堀込泰行寫〈エイリアンズ〉都有印證。舊稿「1996 組成、1998 Warner 出道」「想替缺乏文化氣息的郊外寫歌」我只確認 1998 與冨田是出道時製作；「郊外」措辭日文維基寫的是「文化上不起眼的土地」，不要寫成「缺乏文化氣息」。銷量／榜位是雜項，只作帶過。注意 en.wikipedia.org/wiki/3_(Kirinji_album) 這個網址我是由日文頁路徑（3_(キリンジのアルバム)）取得英文摘要，WebFetch 回傳的是專輯條目摘要，網址以實際可讀的為準，寫作層不必引網址。sound 缺具體樂器（弦、號角）資料；樂評只有一篇個人站；Billboard Japan 商品頁無介紹，Tower／CDJournal／ナタリー未讀到（搜尋未給連結），所以 sound 標 thin。查了：日文維基（KIRINJI、エイリアンズ）、Billboard Japan、KORG 專訪、個人樂評站、一次日文搜尋。"
+ },
+ {
+  "key": "kirk franklin|the nu nation project",
+  "artist": "Kirk Franklin",
+  "album": "The Nu Nation Project",
+  "facts": [
+   {
+    "text": "1998 年 9 月 22 日在 GospoCentric／Interscope 發行，Franklin 的第五張專輯（Rolling Stone 稱第四張，來源不一）；他把自己的唱詩班 The Family 與 God's Property 併在同一盤，並新組 One Nation Crew。",
+    "src": "https://en.wikipedia.org/wiki/The_Nu_Nation_Project",
+    "block": "what"
+   },
+   {
+    "text": "前作 God's Property from Kirk Franklin's Nu Nation（1997）是跨界熱賣專輯，這張延續其路線，Variety 稱 Franklin 為「urban gospel 的在位王者」。",
+    "src": "https://en.wikipedia.org/wiki/Kirk_Franklin",
+    "block": "story"
+   },
+   {
+    "text": "Rolling Stone 把它框成：Franklin 向數十年來借用教會風味的靈魂歌手與饒舌歌手「討還」他的 hip-hop gospel 之債。",
+    "src": "https://www.rollingstone.com/music/music-album-reviews/r-100346/",
+    "block": "story"
+   },
+   {
+    "text": "〈Lean on Me〉由 Franklin 與流行製作人 Dan Shea 製作，客串 Bono、Mary J. Blige、R. Kelly、Crystal Lewis；〈Revolution〉由 Rodney Jerkins 共同製作並饒舌；另翻唱 Bill Withers〈Gonna Be a Lovely Day〉。",
+    "src": "https://en.wikipedia.org/wiki/The_Nu_Nation_Project",
+    "block": "sound"
+   },
+   {
+    "text": "其他客串：Rance Allen 與 Men of Standard（〈Something About the Name Jesus〉）、Donnie McClurkin（〈Smile Again〉）、Fred Hammond（〈My Desire〉）；多首由 The Family、God's Property、Nu Nation 與合唱團擔任背景人聲。",
+    "src": "https://en.wikipedia.org/wiki/The_Nu_Nation_Project",
+    "block": "sound"
+   },
+   {
+    "text": "樂評對聲音評價分歧：Plugged In 的 Bob Waliszewski 稱「71 分鐘腎上腺素般的昂揚」，〈You've Been Delivered〉像奮興會的熱烈；Amazon 的評論者說它音樂上沒什麼突破、R&B 製作有些老套且唱得過火，但稱讚其「令人著迷、某種程度上革命性的 gospel-pop 聲音」。",
+    "src": "https://www.pluggedin.com/album-reviews/kirkfranklin-thenunationproject/",
+    "block": "sound"
+   },
+   {
+    "text": "類型被歸為都會當代福音（urban contemporary gospel）／當代靈魂福音，維基與維基列 genres 為 contemporary gospel、soul、Christian hip hop。",
+    "src": "https://en.wikipedia.org/wiki/Kirk_Franklin",
+    "block": "sound"
+   },
+   {
+    "text": "歌詞以基督為中心：讚美耶穌、承諾跟隨、安慰受苦者、鼓勵服事飢餓與無家者（Plugged In 摘要）。",
+    "src": "https://www.pluggedin.com/album-reviews/kirkfranklin-thenunationproject/",
+    "block": "story"
+   },
+   {
+    "text": "首週約 10.5 萬張、Billboard 200 第 7 名；2000 年 3 月 RIAA 雙白金；獲 1999 年葛萊美最佳當代靈魂福音專輯。",
+    "src": "https://en.wikipedia.org/wiki/The_Nu_Nation_Project",
+    "block": "after"
+   },
+   {
+    "text": "1998 年 11 月 God's Property 創辦人 Linda Searight 控告 Franklin 逼她簽下不公平合約；1999 年 Franklin 在 Nu Nation 巡演後解散 The Family；2000 年 The Family 歌手為版稅另提訴訟。",
+    "src": "https://en.wikipedia.org/wiki/Kirk_Franklin",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "舊稿事實對（1998/9、首週 10.5 萬、第 7 名、2000 雙白金、三百萬張、葛萊美、Bono 等客串）但全是榜位與客座，寫作時只當尾句。「兩段 Interlude 短劇串成連續敘事」：英維只列〈Interlude: The Verdict〉與〈Interlude: The Car (Stomp)〉兩軌，並說無敘事描述，「連續敘事」不可沿用。Rolling Stone 評論頁需付費轉址，只讀到搜尋摘要；AllMusic 沒讀到。sound 具體構成（編制、節奏、取樣）幾乎只有「hip-hop／R&B／福音合唱」概述，標 thin；專輯概念（為何叫 Nu Nation）沒找到出處。查了：英維兩頁、Plugged In、搜尋一次、RS（付費）、AllMusic 未讀到。"
+ },
+ {
+  "key": "kirsten flagstad|wagner: wesendonck lieder",
+  "artist": "Kirsten Flagstad",
+  "album": "Wagner: Wesendonck Lieder",
+  "facts": [
+   {
+    "text": "【版本】BBC Legends 的 CD 把兩場 BBC 錄音併成一盤：1953 年 Royal Festival Hall 的 Wagner 節目（《Wesendonck Lieder》與伊索爾德〈愛之死〉），Malcolm Sargent 指揮 BBC 交響樂團；1957 年 9 月 Royal Albert Hall 全場 Grieg 歌曲的告別音樂會（Sargent 指揮 BBC 交響樂團）。Wagner 部分來自大英圖書館聲音檔案，此前未曾發行。",
+    "src": "https://marbecks.co.nz/detail/135343/ORCHESTRAL-SONGS",
+    "block": "what"
+   },
+   {
+    "text": "BBC Legends 盤發行於 2007 年 10 月 28 日（搜尋摘要與舊稿的「2006」有出入；Pristine 重製的 Grieg 單盤 PASC528 另為後來版本）。",
+    "src": "https://marbecks.co.nz/detail/135343/ORCHESTRAL-SONGS",
+    "block": "after"
+   },
+   {
+    "text": "1957 年 9 月 7 日的 Proms 音樂會是為紀念 Grieg 逝世五十週年，全場只演他的作品：十首 Grieg 歌曲（含〈Våren〉〈Fyremål〉Reger 配器的〈Eros〉）加安可〈Jeg elsker dig〉，另有《秋天》《抒情組曲》與《Sigurd Jorsalfar》進行曲。",
+    "src": "https://www.musicweb-international.com/classrev/2018/Sep/Grieg_Flagstad_PASC528.htm",
+    "block": "story"
+   },
+   {
+    "text": "她當時 62 歲、已正式退休約兩年，被說服登台獻唱這場追思；Pristine 盤標題稱之為她的「final concert performance」，但 MusicWeb 評論並未獨立證實這是她最後一次公開演出。",
+    "src": "https://www.musicweb-international.com/classrev/2018/Sep/Grieg_Flagstad_PASC528.htm",
+    "block": "story"
+   },
+   {
+    "text": "MusicWeb 的 Göran Forsling 稱她音色穩定明亮、弱音細膩，有些滑音，嗓音成熟而不老。",
+    "src": "https://www.musicweb-international.com/classrev/2018/Sep/Grieg_Flagstad_PASC528.htm",
+    "block": "sound"
+   },
+   {
+    "text": "英維稱她 1950 年後的嗓音比以前「更暗、更重、更不靈活」，不願唱高音；Harold Schonberg 形容有種「相當冷的銀色質地」。",
+    "src": "https://en.wikipedia.org/wiki/Kirsten_Flagstad",
+    "block": "sound"
+   },
+   {
+    "text": "《Wesendonck Lieder》是 Wagner 為女高音與鋼琴寫的五首歌，詞出自贊助人 Otto Wesendonck 之妻 Mathilde；1862 年首版未署作者名；〈Träume〉與〈Im Treibhaus〉被視為《崔斯坦與伊索德》的「習作」，前者含第二幕愛情二重唱的雛形，後者用在第三幕前奏。",
+    "src": "https://en.wikipedia.org/wiki/Wesendonck_Lieder",
+    "block": "story"
+   },
+   {
+    "text": "管弦樂版由 Felix Mottl 於 1893 年 8 月 3 日配器成大編制管弦樂；Wagner 自己只替〈Träume〉配了室內編制。",
+    "src": "https://en.wikipedia.org/wiki/Wesendonck_Lieder",
+    "block": "sound"
+   },
+   {
+    "text": "1955 年 3 月 20 日卡內基音樂廳告別音會中也唱過管弦樂版 Wesendonck（World Records LP 發行）；她最後一場歌劇演出是 1953 年 6 月 5 日在奧斯陸唱《Dido》。",
+    "src": "https://en.wikipedia.org/wiki/Kirsten_Flagstad",
+    "block": "after"
+   },
+   {
+    "text": "Hunt 版 CD 的說明另載：Wesendonck 錄於 1952 年 9 月 5 日柏林、Georges Sébastian 指揮；Grieg 為 1957 年 7 月 9 日 Albert Hall。與 BBC Legends 說法不同（搜尋摘要）。",
+    "src": "https://www.musicweb-international.com/classrev/2018/Sep/Grieg_Flagstad_PASC528.htm",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "【版本鎖定】卡年 1953 對應 BBC Legends（2007）盤裡 1953 年 Royal Festival Hall、Sargent 指揮 BBC SO 的 Wesendonck 實況，不是 1948 Dobrowen、也不是 1952 EMI 錄音室版（我沒查到證明那些是此盤）。此盤同時收 1957 Grieg 告別音樂會，所以舊稿的 1957 Grieg 敘述「有出處、沒錯」：1957 年 9 月 Royal Albert Hall、Sargent，為紀念 Grieg 逝世五十週年；但「那也是她最後一次公開獨唱」只有 Pristine 盤名稱「final concert performance」支持，MusicWeb 不獨立確認，寫作請用「她後來說是告別」之類保守措辭或不寫。舊稿「整套遲至 2006 年才首度發行」：BBC Legends 在 2007 年 10 月，Marbecks 頁寫 Wagner 部分『此前未發行』；2006 年版本說法（Apple/videolan 摘要）與此不一致，建議寫「2007 年才首度發行」或不寫年份。舊稿「兩場都由 Sargent 指揮」有印證；1957 為 Sargent、BBC SO，但「兩年退隱」英維寫她 1955 卡內基告別、之後仍有演出，不寫「退隱」年數。sound 缺本版具體聲音描述，只有 Grieg 場的樂評與歌曲背景，標 thin。查了：英維（Flagstad、Wesendonck Lieder）、MusicWeb、Marbecks、一次搜尋；Gramophone/AllMusic/Discogs 未讀到。"
+ },
+ {
+  "key": "klaus renft combo|renft",
+  "artist": "Klaus Renft Combo",
+  "album": "Renft",
+  "facts": [
+   {
+    "text": "1974 年 Amiga 發行，是樂團在東德時期「很長一段時間僅有的兩張錄音室專輯」中的第二張；第二張發行前團名由 Klaus Renft Combo 縮短為 Renft（德文維基）。",
+    "src": "https://de.wikipedia.org/wiki/Klaus_Renft_Combo",
+    "block": "what"
+   },
+   {
+    "text": "樂團 1958 年由 Klaus Jentzsch（藝名 Renft）在萊比錫創立，早期受 Fats Domino、Little Richard、後來 Rolling Stones 與 Beatles 影響，在 1967 年解禁後成為東德最受歡迎的搖滾樂團之一。",
+    "src": "https://de.wikipedia.org/wiki/Klaus_Renft_Combo",
+    "block": "what"
+   },
+   {
+    "text": "從 1969 年起，日益批判政權的詞人 Gerulf Pannach 與 Kurt Demmler 成為樂團寫詞人；許多歌詞帶有對「現實存在的社會主義」的隱晦批評。",
+    "src": "https://de.wikipedia.org/wiki/Klaus_Renft_Combo",
+    "block": "story"
+   },
+   {
+    "text": "Pannach 本人是法律系輟學生，1970–71 年在萊比錫市文化局工作並與 Renft 合作，1972 年起為自由藝術家。",
+    "src": "https://de.wikipedia.org/wiki/Gerulf_Pannach",
+    "block": "story"
+   },
+   {
+    "text": "〈Zwischen Liebe und Zorn〉（Peter「Cäsar」Gläser 作曲、Pannach 作詞，1972 年 B 面曲）不在 1973 年第一張專輯；其高亢的合唱受 Led Zeppelin〈Whole Lotta Love〉啟發。（說明樂團聲音的搖滾血統，但此曲不在 1974 年《Renft》上。）",
+    "src": "https://de.wikipedia.org/wiki/Zwischen_Liebe_und_Zorn",
+    "block": "sound"
+   },
+   {
+    "text": "Pannach 作詞、為第三張專輯寫的歌（含講 NVA 良心拒絕者的〈Glaubensfragen〉與講逃離東德失敗的〈Rockballade vom kleinen Otto〉）被當局拒絕，樂團 1975 年夏天被禁，Amiga 的授權換發時官員說他們「不再以樂團存在」，Stasi 視其為「太激進」。",
+    "src": "https://de.wikipedia.org/wiki/Klaus_Renft_Combo",
+    "block": "story"
+   },
+   {
+    "text": "禁令後 Pannach 與吉他手 Christian Kunert 因簽署抗議 Biermann 被逐出境（1976 年 11 月被捕、九個月羈押後 1977 年被逐出東德）；繼承者之一為 Karussell。",
+    "src": "https://de.wikipedia.org/wiki/Gerulf_Pannach",
+    "block": "after"
+   },
+   {
+    "text": "Amiga 8 55 396 的曲目由 Gläser、Thomas Schoppe、Kunert、Demmler 等人作曲（含兩首〈Ich bau euch ein Lied〉），45worlds 列的成員為 Peter Gläser、Jochen Hohl、Klaus Jentzsch、Peter Kschentz、Christian Kunert、Thomas Schoppe。（日期寫 1976 年 2 月，與 1974 不符；版本資料僅供查證。）",
+    "src": "https://www.45worlds.com/vinyl/album/855396",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "舊稿事實：Renft 為創團者母親娘家姓這一點本次沒查證，不沿用；1958 年萊比錫創團、1962 禁演、1965 beat 團禁、1967 解禁（de wiki 有）；「出了僅有兩張錄音室專輯、第二張前團名縮短」有印證；「1975 解散起因是第三張歌詞」有印證（de wiki：Pannach 作詞的第三張歌被拒、1975 夏天被禁）。「樂團的舞台形象」未證實。注意：卡單 1974、英維年表同；45worlds 寫 1976-02，來源歧異，寫作取 1974。【sound 為 none】我查了：德文維基樂團頁與 Zwischen Liebe und Zorn、Pannach 頁、英維、AllMusic（403）、Progarchives（403）、devinylhunter（404）、45worlds（網域被封）、兩次德文搜尋——都沒有任何針對《Renft》這張專輯的音樂描述（編制、曲風、曲目聲音）；也沒有第二張曲目與詞的樂評。豆瓣、renft.de、Discogs notes（401）未讀到。建議主線 extended 搜尋或查 Discogs release notes 補；否則寫作層寫「概況＋歷史位置」，不編聲音。 【主線】主線 WebSearch 一次無聲音描述，聲音段薄寫，只寫編制與詞作。"
  }
 ]
