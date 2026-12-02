@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-067、rw-068 上線（60 張，r34）
+
+- **rw-067**（Wayne Shorter 4、Weezer 3、Whitney Houston 3、Furtwängler 3、Christie 3、XTC 3、Kempff 2、Willie Nelson 2、Wire 2、Weyes Blood、Wiley、Wings、Mozart《Requiem》、X）：30 張上線；主線補查 Chairs Missing、Black Sea、All Seeing Eye、綠專輯、Whitney 首張、Wiley、Kempff 全集；Bruckner 1944、Kempff 舒曼、Médée、Indes galantes 薄寫。
+- **rw-068**（Mravinsky 2、Z.Z. Hill 2、Χατζιδάκις 2、Алиса 2、Курёхин 2、ไมโคร 2、Yazoo、Yussef Kamaal、ZZ Top、Ärsenik、Μικρούτσικος、Θεοδωράκης、Пугачёва、Соёл Эрдэнэ、คาราบาว、!!!、$uicideboy$、10,000 Maniacs、1000 Eyes、10cc、112、2 Chainz、21 Savage、2NE1）：30 張上線；1000 Eyes《Duality》薄寫 172 字。
+- **待店主處理**：Mravinsky《Shostakovich: Symphony no. 5》seed 年份 1992 是 Erato 發行年，錄音 1983–84（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-06{7,8}.json,kv-before-rw-06{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-06{7,8}*`、onboarding manifest 27 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success（rw-068 首送後回讀未變，重送後一致）、回讀 60/60、front-check 前台 60/60、CURATED 0。WebSearch 69 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-073、rw-074 上線（60 張，r37）
 
 - **rw-073**（Previn 4、Angie Stone 2、Braxton 2、Anathema、Parghel、Crouch、Scholl、Cyrille、《Evita》、Manze、Nelsons、Kurylewicz、Schiff、Segovia、Stott、Andy Williams、Kidjo、DiFranco、Animal Collective、Thorvaldsdottir、von Hausswolff、Mutter、Annie Fischer、杏里、Answer to Remember）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 14 處；主線補查 Answer to Remember、Stott、Black Diamond、Anathema；Parghel 薄寫；舊稿錯：Segovia 選輯沒有《恰空》、Braxton 1986 只換鋼琴。無留置。
