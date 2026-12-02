@@ -2595,3 +2595,23 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-113.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 1 分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
+
+## rw-114（30 張，經典度≥4：Hunters & Collectors、Hurd 2、Hux Flux、Héctor Lavoe 2、Hüsker Dü 3、Hạc San、Ian & Sylvia、Xenakis、Ibrahim Ferrer 2、Ice-T、Ida Cox、Ida Haendel、Ideal、IDLES 2、Idris Muhammad、Ignaz Friedman、Markevitch、Ijahman、Ike & Tina Turner 2、Ike Quebec、Illa J、Immanuel Wilkins 2）— r57
+
+- 研究：3 支 Sonnet，WebSearch 12＋14＋10＝36 次；none 0。Discogs API 401、AllMusic／Gramophone 403。
+- **主線補查**（WebSearch 4 次，facts 標【主線補查】）：Hurd 兩張（英文維基：古典重金屬、Metallica／Iron Maiden 等影響、五聲音階與馬頭琴）、Ida Cox（Yanow：1940 後未錄音、Hawkins 五重奏編制；Syncopated Times）、Markevitch（Gramophone「自成一格」、Warner：精準與即興般驚奇）、Ijahman（Small Axe：四首、拉斯塔信仰、走在時代前面）。**薄寫上線**：Hurd 兩張聲音、Hux Flux 聲音、Ida Cox 聲音、Ijahman 聲音、Ferrer 兩張故事、Wilkins《Omega》聲音。
+- 事實裁定：Human Frailty 不寫 Conny Plank／德國錄音／澳洲榜 89（那是《The Jaws of Life》），榜位只寫首度進前十；Hurd 兩卷名為精選、實為 1993–95 自錄原創、1997 同發；Hux Flux 是 Dennis Tapper 個人計畫，不寫 Nova Tekk 與取樣；《La Voz》不寫 Felipe Rodríguez 封號；《Warehouse》由 Warner Bros. 發行、《Flip Your Wig》留在 SST；Hạc San 不寫 Yvol 家錄音室／三首純器樂／Art Hacova；Ice-T 不寫 Body Count 首現、O.G. 普及；Ferrer 不寫「街上被找到」；Xenakis 收 Bohor、Concret PH、Diamorphoses、Orient-Occident，後兩件不編音源；Haendel 只寫 Sibelius 寫信稱讚、不引原話；IDLES 不寫 Mercury、不寫《Brutalism》未進榜；Friedman 不寫 1936、HMV、踏瓣、卷號、首數（卡年 1936 無出處，未改 seed）；Markevitch 釘 1959 EMI 立體聲版；Ijahman 製作是 Chris Blackwell；River Deep 不寫兩萬美元、Ike 不准進錄音室；《Blues Blood》事件為 1965（舊稿 1964 錯）；《Omega》不寫紐約時報年度第一。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 張 2 處，改動檔 `review-rw-114.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Ideal《Ideal》 | 「台下約十七萬人」→「台下約十七萬五千人」 | 研究稿：約 17.5 萬觀眾 |
+| Markevitch《The Rite of Spring》 | 刪「，1960 年發行」 | 1960 發行年是研究層由卡年推定，無直接出處 |
+
+其餘逐句對過研究稿：Seymour 催做商業唱片、銅管對位與馬林巴、Hurd 蒙古最早重金屬之一與三遍傳說、Hux Flux forest psy 前驅、Blades 讓出〈El Cantante〉、Colón 舊團班底、Flip Your Wig 自製最久與留 SST、New Day Rising Spot 堅持製作與 Christgau「finest」、Mould 對 Hart「不超過一半」、Hạc San 官賀串接與海浪聲、Tyson 半小時寫歌與 CBC 票選、Concret PH 木炭、Ferrer 補位 bolero 歌手與拉丁葛萊美新人、Buenos Hermanos 葛萊美、Ice-T 警世寓言、Cox 無冕女王與中風退休、Haendel「towering account」、Ideal 國會大廈暖場與德國榜第 3、IDLES 三次錄音與 Danny Nedelko、Idris「groove 鼓王」由來、Friedman 聲學錄音與 rubato、Markevitch「第二個 Igor」、Ijahman 獄中皈依與冷淡後成經典、River Deep 兩位製作人、Workin' Together 最成功、Grant Green 改彈節奏吉他、Illa J 用哥哥存貨 beat、Harlem Six 與葛萊美入圍、Omega 的 An American Tradition。QA 0 問題，30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-114.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
