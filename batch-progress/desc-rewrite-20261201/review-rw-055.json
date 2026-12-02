@@ -1,3 +1,68 @@
 [
-{"key":"roy ayers ubiquity|everybody loves the sunshine","old":"這張和Philip Woo 更大量用上合成器","new":"這張他和鍵盤手 Philip Woo 更大量用上合成器","why":"主詞缺漏與中英空格；研究稿 Albumism：Ayers 與鍵盤手 Philip Woo 更大量使用合成器"}
+ {
+  "key": "roy ayers ubiquity|everybody loves the sunshine",
+  "old": "這張和Philip Woo 更大量用上合成器",
+  "new": "這張他和鍵盤手 Philip Woo 更大量用上合成器",
+  "why": "主詞缺漏與中英空格；研究稿 Albumism：Ayers 與鍵盤手 Philip Woo 更大量使用合成器"
+ },
+ {
+  "key": "roy ayers ubiquity|everybody loves the sunshine",
+  "old": "這是他 1976 年以 Ubiquity 名義發行的唱片，也是他商業上最成功的一張。他早年受 Miles Davis 電氣化實驗啟發，把爵士混進 funk 與 R&B，",
+  "new": "《Everybody Loves the Sunshine》是他 1976 年以 Ubiquity 名義發行的唱片，也是他商業上最成功的一張，把爵士混進 funk 與 R&B；",
+  "why": "QA 超字數 242、無《》；刪 Miles Davis 背景句，補盤名"
+ },
+ {
+  "key": "red house painters|red house painters (rollercoaster)",
+  "old": "這是 Red House Painters 1993 年由 4AD 發行的第二張專輯，封面是一座雲霄飛車，",
+  "new": "同名的《Red House Painters》是樂團 1993 年由 4AD 發行的第二張專輯，封面是一座雲霄飛車，因此常被叫作《Rollercoaster》，",
+  "why": "QA 無《》；卡名即帶 Rollercoaster 暱稱"
+ },
+ {
+  "key": "rod stewart|every picture tells a story",
+  "old": "這是他 1971 年的第三張個人專輯，混合硬搖滾、民謠與藍調。Faces 五人都參與錄音，因合約限制署名含糊，用得最多",
+  "new": "《Every Picture Tells a Story》是他 1971 年的第三張個人專輯，混合硬搖滾、民謠與藍調。Faces 五人都參與錄音，用得最多",
+  "why": "QA 無《》；刪合約署名細節壓字數"
+ },
+ {
+  "key": "rod stewart|every picture tells a story",
+  "old": "原本主打的是一首 Tim Hardin 的翻唱，單曲另一面的〈Maggie May〉反而更紅",
+  "new": "原本主打 Tim Hardin 的翻唱，另一面的〈Maggie May〉反而更紅",
+  "why": "壓字數"
+ },
+ {
+  "key": "rush|moving pictures",
+  "old": "他們在魁北克 Le Studio 第一次用 48 軌錄音。",
+  "new": "他們在魁北克 Le Studio 錄音，混音轉進數位錄音機，是早期的數位錄音。",
+  "why": "QA 軌數；研究稿：混到 Sony 數位機，早期數位錄音"
+ },
+ {
+  "key": "ricardo villalobos|alcachofa",
+  "old": "Resident Advisor 讀者票選的 2000 年代百大專輯",
+  "new": "Resident Advisor 2010 年讀者票選的 2000 年代百大專輯",
+  "why": "研究稿：RA 2010 年讀者票選"
+ },
+ {
+  "key": "roy ayers ubiquity|everybody loves the sunshine",
+  "old": "，也是他商業上最成功的一張，把爵士混進 funk 與 R&B；這張他和鍵盤手 Philip Woo 更大量用上合成器。",
+  "new": "，也是他商業上最成功的一張；他和鍵盤手 Philip Woo 在這張更大量用上合成器。",
+  "why": "壓字數"
+ },
+ {
+  "key": "rod stewart|every picture tells a story",
+  "old": "，單曲與專輯同時拿下英美冠軍。",
+  "new": "。",
+  "why": "壓字數（榜位屬次要）"
+ },
+ {
+  "key": "rush|moving pictures",
+  "old": "他們在魁北克 Le Studio 錄音，混音轉進數位錄音機，是早期的數位錄音。",
+  "new": "他們在魁北克 Le Studio 錄音。",
+  "why": "壓字數"
+ },
+ {
+  "key": "ricardo villalobos|alcachofa",
+  "old": "，奠定他在 microhouse 與 minimal techno 前沿的位置。",
+  "new": "，屬於 microhouse 與 minimal techno 的前沿。",
+  "why": "壓字數"
+ }
 ]

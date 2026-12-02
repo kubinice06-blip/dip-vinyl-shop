@@ -900,3 +900,26 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-038.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
+
+## rw-055（30 張，經典度≥4：Randy Travis 2、Red House Painters 2、Republika、Villalobos、Richard & Linda Thompson、《真善美》原聲帶、Rick James 2、Rihanna 2、Kajanus、Robert Wyatt 3、Roberta Flack、Robyn、Rod Stewart、Rodgers & Hammerstein 2、Roxy Music 5、Roy Ayers Ubiquity 3、Rush）— r28（claude/desc-rewrite-r28）
+
+- 研究：3 支 Sonnet，WebSearch 11＋6＋7＝24 次；none 0。AllMusic、Pitchfork（WebFetch）、Gramophone、Sputnik、LA Times 403／封鎖。
+- **主線補查**（英文維基 raw，WebSearch 0 次，facts 標【主線補查】）：《Shleep》（回到合作編制、The Wire 年度唱片、樂手樂器）→ story／sound 升 ok；《First Take》（Pitchfork 約 10 小時錄成、AllMusic 聲音描述、電影帶動登頂）；《Every Picture Tells a Story》（Maggie May 由 B 面翻紅、Faces 全員參與、曼陀林與和聲）；《南太平洋》（Rittmann／Bennett 配器、為兩位主角嗓音寫歌）；《Siren》（Frith、Allan Jones、Erlewine 聲音描述）；《Country Life》（盤名、〈Casanova〉〈Three and Nine〉）；《Lifeline》（錄音地與樂手）；《真善美》（新歌替換、Kostal、國家錄音登記）；《Alcachofa》（RA 描述）。**薄寫上線**：《Always & Forever》聲音段、《真善美》聲音段、《Vibrations》故事段。
+- 事實裁定：《Storms of Life》不寫「1987 年登冠軍」「1985 年 2 月簽約」；Villalobos 不寫法蘭克福、〈Dexter〉最知名；Rick James 不寫「首位非裔男歌手入圍」「punk-funk 起點」「蟬聯兩週」；Republika 錄音地只寫華沙，不寫銷量與酬勞；〈I Have Confidence〉詞曲兩說，不寫作者；Kajanus 沒錄第四號（舊稿錯），不寫 HMV（實為 EMI-Columbia）；Robyn 葛萊美入圍曲是〈Call Your Girlfriend〉；《Rock Bottom》不寫樓層，寫明 Wyatt 否認是意外的直接產物；《Shleep》不寫 Weller 寫哪首；Rihanna 兩張不寫外流與榜位軼事；Brynner 東尼獎是男配角；《For Your Pleasure》Pitchfork 非滿分（未寫）；《Avalon》不寫天鵝之歌與婚事；《Siren》不寫迪斯可貝斯；Roy Ayers 不寫 Big Daddy Kane／Common 取樣；《Moving Pictures》不寫暖身巡演。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 11 處（含 QA 修正），改動檔 `review-rw-055.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Roy Ayers《Everybody Loves the Sunshine》 | 「這張和Philip Woo 更大量用上合成器」→「他和鍵盤手 Philip Woo 在這張更大量用上合成器」；第二句補盤名、刪 Miles Davis 背景句 | 主詞缺漏與空格；QA 無《》、超字數 |
+| Red House Painters 同名（Rollercoaster） | 「這是 Red House Painters 1993 年…」→「同名的《Red House Painters》是樂團 1993 年…因此常被叫作《Rollercoaster》」 | QA 無《》；卡名即帶暱稱 |
+| Rod Stewart《Every Picture Tells a Story》 | 第二句補盤名；刪「因合約限制署名含糊」「單曲與專輯同時拿下英美冠軍」；「單曲另一面」→「另一面」 | QA 無《》、壓字數 |
+| Rush《Moving Pictures》 | 「第一次用 48 軌錄音」→「在魁北克 Le Studio 錄音」 | 軌數屬雜項 |
+| Villalobos《Alcachofa》 | 鉤子補「2010 年」讀者票選；「奠定他在…前沿的位置」→「屬於…的前沿」 | 研究稿：RA 2010 讀者票選；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：被嫌太鄉村、孩子睡前禱告、錄音像惡夢、掛團名一人做完、戒嚴後一切都政治、懷孕中婚變、開拍前預錄、Motown 自寫自製、水牛城組 Stone City Band、取名為反、剪短頭髮、作曲家堅持找 Kajanus、倒過來的爵士搖滾、改編朋友的曲子、回到一屋子樂手、約十小時錄完、拆三次發行、把 Faces 拉進個人專輯、為兩位主角嗓音寫歌、避開真正的泰國音樂、海地歌手讓 Ferry 重錄、Hamilton 情緒板、獨奏引用他人音樂、德國銅管加伊莉莎白曲調、擁抱舞曲、做給大眾聽、戲仿當紅靈魂團、三城錄音、現場專輯改錄音室。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-055.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
