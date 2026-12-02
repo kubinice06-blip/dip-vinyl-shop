@@ -125,10 +125,6 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-078 | 經典度≥4（Barış Manço … Bert Jansch） | 30 | r39 | ✅ 上線 30（前台 30；無留置；主線補查 Jamboree、Human Patterns、B.G. in Hi-Fi、Don't Play That Song!、Soul Stirrin'；Bergendy 薄寫 180，Bersarin、Bennie Green 故事、Zimmermann、Berlin 聲音薄寫；Herrmann《北西北》是 1979 Laurie Johnson 重錄；CURATED 0） |
 | rw-079 | 經典度≥4（Betty Davis … Bilal） | 30 | r40 | ✅ 上線 30（前台 30；無留置；主線補查 Big Ass 2、Betty Wright 3；Bhaskara、Bhimsen Joshi、Broonzy Folk Songs 薄寫，Big Ass 2、Return of 4Eva、Danger High Voltage 聲音薄寫；Betty Wright Live 觀眾聲疑疊錄、寫「標為現場」；CURATED 0） |
 | rw-080 | 經典度≥4（Bill Callahan … Bismillah Khan） | 30 | r40 | ✅ 上線 30（前台 30；無留置；主線補查 Black Saint、Billy Paul、Fourth World、Bim Sherman 2、Bill Fay、LaBounty；Bismillah Khan、Binder Quintet 薄寫，Bill Monroe 聲音薄寫；Nilsson 兩張非 Decca（RCA／EMI）；KV 首送未生效、重送後一致；CURATED 0） |
-| rw-081 | 經典度≥4（Björk … Bloodstone） | 30 | | |
-| rw-082 | 經典度≥4（Blossom Dearie … Bobby Womack） | 30 | | |
-| rw-079 | 經典度≥4（Betty Davis … Bilal） | 30 | | |
-| rw-080 | 經典度≥4（Bill Callahan … Bismillah Khan） | 30 | | |
 | rw-081 | 經典度≥4（Björk … Bloodstone） | 30 | r41 | ✅ 上線 30（前台 30；無留置；主線補查 BS&T、Bloodstone、Blind Guardian、Blackstreet、Black Roots、Black Infinity；Black Infinity、Black Kray、Black Roots 薄寫，Blind Guardian 聲音薄寫；CURATED 0） |
 | rw-082 | 經典度≥4（Blossom Dearie … Bobby Womack） | 30 | r41 | ✅ 上線 30（前台 30；無留置；主線補查 BoA、Blue Magic、Secret Treaties、Dreamer、Across 110th Street；Dreamer、Post-Motown Bop、Across 110th Street 聲音薄寫；His California Album 卡單 genres 疑誤（未改）；CURATED 0） |
 | rw-083 | 經典度≥4（bodyslam … Boyz II Men） | 30 | r42 | ✅ 上線 30（前台 30；無留置；主線補查 Boney M.、Sunset Mission、Bola、bohemianvoodoo；Bonanza Banzai 2 張、bohemianvoodoo、Bong Peñera、Bootsy 3 張 薄寫；Martinů 6 錄音版本釘不到只寫作品；CURATED 0） |
