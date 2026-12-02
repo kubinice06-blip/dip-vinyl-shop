@@ -2587,3 +2587,28 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-117.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
+
+## rw-118（30 張，經典度≥4：Jefre Cantu-Ledesma、Jenny Hval、Jenny Lewis、Jerry Butler、Jerusalem Quartet、Jessye Norman、Jewel、Jhené Aiko、Jihye Lee、Jim Croce、Jim Ford、Jim Spencer、Jim Sullivan、Jimmy Carter & Dallas County Green、Jimmy Reed 2、Jimmy Rogers、Jimmy Smith、Witherspoon、jinsang、Joan Baez 3、Sabina、Joe Arroyo、Joe Bataan、Joe Gibbs、Lovano 2、Joe Pass）— r59
+
+- 研究：3 支 Sonnet，WebSearch 15＋12＋11＝38 次；none 0（Spencer story／sound 原為 none）。Pitchfork、AllMusic、Gramophone、NPR、Slant、Elsewhere 403／503，Discogs API 401。研究層 a 組一次 WebFetch 遇到網頁內嵌給 AI 的指令，已忽略。
+- **主線補查**（WebSearch 5 次＋抓頁代理 1 次，facts 標【主線補查】）：《Rabbit Fur Coat》（Village Voice／Vice／Spin：Mogis 製作、Watson Twins 是 Silver Lake 鄰居、向 Laura Nyro 致敬）→ story ok；《The Ice Man Cometh》（Elemental 重發說明：Gamble & Huff 首次整張、Sigma／Cameo-Parkway、Bobby Martin 與 Thom Bell 編曲）→ story ok；Spencer《Landscapes》（Numero 專文：自製、自有廠 Thoth、密爾瓦基地下圈背景；無錄音與聲音描述）→ **薄寫 163 字**；《Farewell, Angelina》（Enjoy the Music、Glide：Langhorne 低調電吉他、過渡期）→ story、sound ok；《For Django》（AAJ、AllMusic：不照抄 Hot Club、Christian 路數、Pisano 節奏吉他）→ sound ok。**薄寫上線**：Spencer、Jimmy Carter & Dallas County Green、jinsang、Rogers（聲音寫同批 Chess 錄音通論）、Witherspoon 聲音、Jessye Norman、Jerusalem Quartet 聲音、Jim Ford 聲音。
+- 事實裁定：Jerusalem 不寫 Teldex、錄音日期、中提琴手，「墓誌銘」說法有分歧不寫，只取獻詞；Norman 不寫生平與軌序；Jewel 不寫銷量、廂型車；Lewis 不寫母親與大衣、Team Love；Aiko 不寫豎琴；Butler 不寫百萬銷量；Spencer 不寫廠牌名典故、Snopek 地下室禁書、Croce 比較；Carter 不寫 BIBS、Columbia 母帶、hhv-mag；Reed《Carnegie Hall》是棚內重現，演出年份各源衝突（1960／1961）不寫；《Rockin' with Reed》不寫「一句一句餵詞」；Rogers 不寫離團年份；Smith《Midnight Special》不點名 Burrell；Witherspoon 不寫 McShann 與 1949 榜位；jinsang 不寫取樣來源；Diamonds & Rust 不寫「從詮釋者轉為創作者的分水嶺」；Farewell 貝斯手各源衝突不點名；Sabina 不寫發行日、張序與唱片公司名；Musa Original 不寫張序、Chelito De Castro、Billboard 2018；Gibbs 年份 1975（Apple 1973），不寫 Gibbs 生平、刻紋縮寫、混音器材；Friendly Fire 不寫成對決（兩人各三首＋三首標準曲）；From the Soul 不寫 Blackwell 的 Ornette 背景；For Django 不寫「全真空管」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 8 張 8 處，改動檔 `review-rw-118.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jefre《A Year With 13 Moons》 | 刪「常被視為他最像歌的一張」 | 研究稿只說「專輯裡最像歌的段落」 |
+| Jenny Lewis | 「聲音捨棄鍵盤與重鼓，只用……」→「聲音以簡單的原聲吉他刷弦配三部和聲為主」 | 「捨棄鍵盤」只出自搜尋摘要，且研究稿載 Kurstin 彈鍵盤 |
+| Jim Ford | 「Gene Page 編了其中六首」→「負責部分編曲」 | 軌數雜項 |
+| Jimmy Carter | 「八首都是他自己寫的歌」→「歌全是他自己寫的」 | 軌數雜項 |
+| Witherspoon | 「五首演出」→「演出」 | 曲數雜項 |
+| Baez《Vol. 2》 | 「在兩首裡加入」→「在部分曲子加入」 | 曲數雜項 |
+| Bataan《Riot!》 | 「與Martin」補空格 | fix-spacing |
+| Lovano《From the Soul》 | 「常被視為他的代表作」→「常被列為他評價最高的唱片之一」 | 維基「代表作」標 citation needed；改依 Penguin Guide 王冠、AllMusic 4.5 星 |
+
+其餘逐張四問無改，研究稿逐條對過（穀倉駐村與分手專輯、主題錄完才浮現、鄰居雙胞胎、費城靈魂雛形、第八號獻詞、崔斯坦習作、咖啡館現場、哀悼兄長的旅程、首爾獨立歌手轉大樂團、撞球館老大、Sly Stone 評語、密爾瓦基地下圈、失蹤一句帶過、農場工人樂團、棚內重現的卡內基廳、Reed 配方、Muddy 身旁第二把吉他、同場拆兩張、過氣 shouter 復興、無人聲由亮轉暗、Dylan 電話改歌、Langhorne 電吉他、一把吉他唱老歌謠、十九天五百夜、Joesón 吊床、警笛與人群、調音台是樂器、Petrucciani 唯一同錄、jam session 對話、不照抄 Hot Club）。30 張前四字互異。QA 0 問題（Spencer 薄寫 163 照規定）。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-118.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success。
