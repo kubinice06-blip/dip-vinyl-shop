@@ -1742,3 +1742,24 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+
+## rw-075（30 張，經典度≥4：Arditti 2、Arecibo、Ari Lennox、Ariana Grande、Ariel Pink、Armand Hammer、Arovane、Art Bears 3、Art Ensemble of Chicago、ARTEMIS、Arthur Alexander、Fiedler、Grumiaux、As Mercenárias、Ash、Ashanti、Gamedze、Ashley Henry、Asin 2、ASKII、Asnaqètch Wèrqu、Assagai、Piazzolla 3、Astral Projection）— r38（claude/desc-rewrite-r38）
+
+- 研究：3 支 Sonnet，WebSearch 15＋10＋14＝39 次；none 0。AllMusic、Pitchfork、Sputnik、RYM、Jazz Music Archives、Gramophone 403／402；Discogs API 401。
+- **主線補查**（extended WebSearch 3 次，facts 標【主線補查】）：《Hopes and Fears》（AllMusic Mason：〈On Suicide〉半歌劇式朗誦配簧風琴；Frith 兼奏樂器）→ sound ok；《Libertango》（sin80／維基：1974 年 5 月米蘭 Mondial Sound、Pagani 製作、義大利錄音室樂手名單、Libertad＋Tango）→ story ok；《Dancing Galaxy》（AllMusic Bush「intelligent trance」高峰、acid 線條、《沙丘》取樣）。**薄寫上線**：Guerrero《Zayin》聲音只寫 MusicWeb 的描述、Arecibo 故事、Fiedler 故事與聲音、Asin《Himig》與 ASKII 聲音、《Adiós Nonino》聲音。
+- 事實裁定：Guerrero 不寫「辭世兩個月開錄」「科隆」（查無錄音日期地點）；Reynolds 不寫「團員錄音當電子素材」「工程物理」，電子聲部寫巴黎 UPIC；Arecibo 不寫 NASA 三地天線、Jim Doyle；Ariana 不寫三個月錄完與榜位；Ariel Pink 不寫「12 首 5 首重錄」、Tito Jackson 錄音室；Armand Hammer 標題照 Quietus 寫成街頭手寫告示，不寫試紙灰市；Arovane 不寫拆錄音室、櫻花季；ARTEMIS 不寫 Don Was，Jensen 那首是改編〈Fool on the Hill〉；Arthur Alexander 不寫 Dylan；Fiedler 不寫立體聲備份、Offenbach 孫子、品番；Grumiaux 伴奏照 MusicWeb 寫「速度偏慢、較厚重」（舊稿「清爽」相反）；As Mercenárias 影響寫成樂評比較；Gamedze 不寫 Kelley 內頁、主修歷史、錄音天數；Asin 不寫成員名單與團名典故（來源矛盾），《Himig》廠牌不寫 Ugat、不寫 apl.de.ap；ASKII 不寫巫妖王；Asnaqètch 不寫 25 分錢買琴、1952 登台；《Adiós Nonino》不寫〈Tangata〉，寫成約半小時；《Summit》Presti 只寫電貝斯；Dancing Galaxy 不寫總長。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 處，改動檔 `review-rw-075.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Ash《1977》 | 鉤子「愛爾蘭樂團的專輯第一次空降英國榜冠軍…」→「盤名是《星際大戰》首映的那一年，也是兩位團員出生的年份。」，第二句刪重複的盤名由來 | 榜位紀錄當鉤子屬 8 類；研究稿維基可證 Wheeler、Hamilton 生於 1977 |
+| Asin《Asin》 | 鉤子「第一個把…」→「常被視為第一個把…」 | 研究稿為「被認為」，不寫直述封號 |
+| Arecibo | 刪「2009 年再發行」 | 版本雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：一小時沒有旋律、電腦聲音取代弦樂、脈衝星訊號、Dreamville 首位女藝人、Mac Miller 與婚約、4AD 第一次進錄音室、手寫收購告示、十小時航程、Henry Cow 掛名、Krause 拒唱暴力歌詞、亞眠雕刻、無鼓手小樂器、Newport 當場簽約、Beatles／Stones 翻唱、Rosenthal 編曲、BBC 評最好的莫札特、全女班底罵警察、Gotti 請寫副歌、黑格爾正反合、移民血統、〈Balita〉反獨裁、地城之旅、azmari、〈Hey Jude〉改 highlife、悼父半小時、米蘭電貝斯、Mulligan 住米蘭、《沙丘》取樣。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-075.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
