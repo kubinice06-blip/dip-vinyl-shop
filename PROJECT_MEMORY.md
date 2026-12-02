@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-049、rw-050 上線（60 張，r25）
+
+- **rw-049**（Megadeth 4、Mercedes Sosa 4、MC Lyte 3、MC Solaar 3、Maxwell 2、Haggard 2、Metallica 2、MF DOOM 2、Pollini、Max Romeo、Mayhem、Mercyful Fate、MFSB、MGMT、Mgła、Off the Wall）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處；Pollini、Sing Me Back Home、Homenaje、Traigo、Cinquième As 聲音薄寫。無留置。
+- **rw-050**（Miles Davis 14、Michael Jackson 3、Kiwanuka 2、Mineral 2、Ministry 2、Minutemen 2、Misfits 2、松原みき、Minor Threat、MISIA）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 7 處（Bad 鉤子曲數、Dangerous「格萊美」、兩處曲數雜項、会館）；Got to Be There 聲音薄寫；舊稿錯：Porgy「第三度合作」、Sorcerer「Shorter 首次同錄音室」。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-0{49,50}.json,kv-before-rw-0{49,50}.json}`、`desc-tools/batches/{cards,research,output}/rw-0{49,50}*`、onboarding manifest 同步 18 處。
+- **驗證**：`kv-token-check` exit 0；QA 0 問題；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 本工作階段 62 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-051、rw-052 上線（60 張，r26）
 
 - **rw-051**（Neil Young 4、Neurosis 3、Mission of Burma 2、Missy Elliott 2、Moderndog 2、Modest Mouse 2、Morbid Angel 2、Rostropovich 2、Nick Cave 2、MISIA、Mobb Deep、Moby Grape、Mos Def、Black Star、Mr.Children、Perahia、Naushad、Freire）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 1 處；主線補查 MISIA、Black Star；Moderndog 首張聲音薄寫；舊稿錯：Rostropovich 蕭一錄音年、On the Beach 來由、Souls at Zero 鍵盤手。無留置。

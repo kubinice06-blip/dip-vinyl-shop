@@ -93,8 +93,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-046 | 經典度≥4（LCD Soundsystem … Ludovic Morlot） | 30 | | |
 | rw-047 | 經典度≥4（Ludwig van Beethoven … Maná） | 30 | r24 | ✅ 上線 30（前台 30；無留置；主線補查 Paêbirú；Fidelio、貝三協、Nocny patrol、Street Survivors、Mahmoud Ahmed 2、Sueños Líquidos 薄寫；貝多芬 5 張作品卡只寫作品；CURATED 0） |
 | rw-048 | 經典度≥4（Marc-André Hamelin … Maurizio Pollini） | 30 | r24 | ✅ 上線 30（前台 30；無留置；主線補查 Kubišová；Kubišová、Lisbon Traviata、Ballo、Schoenberg 聲音薄寫；**待店主處理：Kubišová《Songy a balady》seed 年份 1970 疑為 1969**；CURATED 0） |
-| rw-049 | 經典度≥4（Maurizio Pollini … Michael Jackson） | 30 | | |
-| rw-050 | 經典度≥4（Michael Jackson … MISIA） | 30 | | |
+| rw-049 | 經典度≥4（Maurizio Pollini … Michael Jackson） | 30 | r25 | ✅ 上線 30（前台 30；無留置；主線補查 Rust in Peace、Pollini；Pollini、Sing Me Back Home、Homenaje、Traigo、Cinquième As 聲音薄寫；CURATED 0） |
+| rw-050 | 經典度≥4（Michael Jackson … MISIA） | 30 | r25 | ✅ 上線 30（前台 30；無留置；主線補查 EndSerenading、Got to Be There；Got to Be There 聲音薄寫；CURATED 0） |
 | rw-051 | 經典度≥4（MISIA … Nick Cave and the Bad Seeds） | 30 | r26 | ✅ 上線 30（前台 30；無留置；主線補查 MISIA、Black Star；Moderndog 首張聲音薄寫，Signals、Perahia、Freire 故事薄寫；CURATED 0） |
 | rw-052 | 經典度≥4（Nick Drake … Oscar Peterson） | 30 | r26 | ✅ 上線 30（前台 30；無留置；主線補查 Contradiction、Skin Tight；Omega《10000 lépés》聲音薄寫；Nujabes 本名更正瀬葉淳；Harnoncourt「The Symphonies」實為第四、五號；CURATED 0） |
 | rw-053 | 經典度≥4（Otis Redding … Pet Shop Boys） | 30 | | |

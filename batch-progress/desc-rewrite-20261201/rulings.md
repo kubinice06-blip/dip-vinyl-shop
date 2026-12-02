@@ -901,6 +901,52 @@
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
 
+## rw-049（30 張，經典度≥4：Maurizio Pollini、Max Romeo、Maxwell 2、Mayhem、MC Lyte 3、MC Solaar 3、Megadeth 4、Mercedes Sosa 4、Mercyful Fate、Merle Haggard 2、Metallica 2、MF DOOM 2、MFSB、MGMT、Mgła、Michael Jackson）— r25（claude/desc-rewrite-r25）
+
+- 研究：3 支 Sonnet，WebSearch 11＋7＋5＝23 次；none 0。AllMusic、Sputnik、NPR 403／503；mercedessosa.org.ar 不在白名單；法文媒體網域搜尋被擋。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：Rust in Peace（Guitar World：Friedman 東方音階；MusicRadar：與 Mustaine 五聲音階對比）→ sound ok；Pollini（Classics Today 列為「真正經典」、DG The Originals 再發行），無專評聲音描述 → **薄寫上線**；Sing Me Back Home 搜尋無專輯聲音細節 → 聲音段只寫編制，薄寫。Homenaje a Violeta Parra、Traigo un pueblo en mi voz、Cinquième As 聲音薄寫；Don't Break the Oath 故事薄寫。
+- 事實裁定：MC Solaar 不寫「半歲移民」「詞彙量」、《Cinquième As》不寫發行日（2／13、3／13 兩說）、《Prose Combat》不寫 2025 下架；MC Lyte 不寫世貿雙塔封面、First Priority 成立原因，《Eyes on This》研究稿推論的聲音條不用；Mayhem 不寫 Hellhammer 重錄貝斯（Vice 與挪威維基互斥）；Maxwell 不寫 Columbia 保留；Megadeth 不寫 MTV、Capitol 版權、Dimebag；Sosa《en Argentina》不寫 La Plata 被捕年份（1978／1979 互斥），場數寫「十多場」；《Mujeres Argentinas》不寫《Güemes》角色；《Homenaje》不寫〈Me gustan los estudiantes〉；Mercyful Fate 不寫解散原因；Haggard 不寫「97% 屬實」「越獄」「在榜 17 週」；Black Album 不寫 Dr. No、take 數、冠軍週數；MM..FOOD 不寫 staHHr；MGMT 不寫 Ghostbusters 45 分鐘、校園玩笑；MFSB 不寫第幾張（專輯頁與團頁互斥）；Off the Wall 不寫 Karen Carpenter、Top 10 數。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-049.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Megadeth《Countdown to Extinction》 | 鉤子「電腦點擊音軌」→「電腦排好的節拍」 | QA 鉤子雜項「軌」 |
+| MC Lyte《Eyes on This》 | 「隔年的第二張，讓」→「第二張專輯就讓」 | 「隔年」指涉不明 |
+| MC Lyte《Ain't No Other》 | 「第一張金唱片」→「第一支金唱片單曲」 | 研究稿：〈Ruffneck〉金唱片是單曲 |
+| Sosa《Homenaje a Violeta Parra》 | 「專輯收了」→「其中收了」 | 連兩句同字開頭 |
+
+其餘逐張四問無改，研究稿逐條對過：Boulez 23 歲與音列主題化、1976 緊急狀態與 Black Ark 四軌疊錄、成人戀愛組曲與 Leon Ware、三部曲與銅管、Grieghallen 主舞台圍幕錄鼓、首張女性單飛饒舌專輯、轉向 boom-bap、Billboard 200 首位、爵士節拍讓位歌詞、首次當藝術總監、tempête 換 tempo、社會意識歌詞、Friedman 東方音階、程式化節拍與 groove、加速挑戰 Metallica、〈Gracias a la vida〉推向西語世界、Teatro Ópera 康乃馨、八位女性、土地分配、黑金屬源頭、San Quentin、死囚原型、只建立在兩個 riff、Burton 教對位、失去弟弟後的面罩、野餐菜單與字母重組、《Soul Train》主題曲、舊壓縮器、Cioran、Jones 自薦。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-049.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭幾次 0/30（傳播延遲），約三分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 7 處。
+
+## rw-050（30 張，經典度≥4：Michael Jackson 3、Michael Kiwanuka 2、松原みき、Miles Davis 14、Mineral 2、Ministry 2、Minor Threat、Minutemen 2、Misfits 2、MISIA）— r25（claude/desc-rewrite-r25）
+
+- 研究：3 支 Sonnet，WebSearch 11＋14＋9＝34 次；none 0。AllMusic、Pitchfork、Sputnik、NME、EW、HMV 403；Rolling Stone Kiwanuka 訪談付費牆。
+- **主線補查**（WebSearch 2 次，facts 標【主線補查】）：Mineral《EndSerenading》（Sputnik：閃爍細膩的彈法；ink19：比首作安靜內斂；Treble：層層疊起的質地）→ sound ok；《Got to Be There》只查到製作與編曲分工（英文維基）→ **聲音段薄寫上線**。Pocket Park、Walkin'、Pangaea 故事薄寫；Vol. 3、Seven Steps、Sorcerer 聲音較短。
+- 事實裁定：《Porgy and Bess》是與 Gil Evans 第二次大編制合作（舊稿「第三度」「未用原班人馬」錯，只有 Coltrane 缺席）；《Bad》不寫與 Jones 分道揚鑣；《Dangerous》不寫「最暢銷 New Jack Swing」，葛萊美錄音工程獎屬工程師；《Got to Be There》榜位只用 Billboard 200 第 14、R&B 第 3；《Love & Hate》不寫十分鐘前奏；《Pocket Park》是真人樂隊，不寫 city pop 泛論，出道年照日文維基 1979；《On the Corner》不寫 Buckmaster 搬家、《Gruppen》、Bangs；《Miles in Tokyo》寫 1964 錄、1969 日本發行，不寫松本英彥；《Cookin'》單日錄成，不寫 Weinstock；《E.S.P.》不寫「自 Kind of Blue 以來首次全團原創」；《Pangaea》樂團手法出自《Agharta》頁，寫成「這一晚的樂團」，不寫隱退病因與美國發行年；《Seven Steps》不寫標題曲成常備曲；《Someday》不寫三拍、不寫月份；《Sorcerer》不寫「Shorter 首次同錄音室」（1962 錄音陣容無 Shorter）；Ministry 不寫 Tisdale、Patty／Scaccia；Minor Threat 不寫「一分鐘內」；Misfits 不寫有出入的錄音時間；MISIA 不寫藝名由來，銷量只寫逾 200 萬。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 處，改動檔 `review-rw-050.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Michael Jackson《Bad》 | 鉤子「寫了約六十首、錄了三十三首，最後只留下十一首」→「兩年半的錄音、約六十首自寫歌，最後由 Quincy Jones 收斂成一張」 | 鉤子以曲數堆疊，改以錄音經過為主 |
+| Michael Jackson《Dangerous》 | 「這張也拿下 1993 年格萊美最佳錄音工程獎」→「錄音工程拿下 1993 年葛萊美獎」；「不靠現成」→「不用現成的」 | 「格萊美」支語；獎屬工程師；壓回 240 |
+| Miles Davis《Miles in Tokyo》 | 「会館」→「會館」 | QA 簡體 |
+| Minutemen《Double Nickels》 | 刪「共 45 首」 | 曲數雜項 |
+| Ministry《Psalm 69》 | 刪「錄了約 30 首只留 9 首」 | 曲數雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：工業噪音當節奏、十三歲首張個人作、被勸改姓、《Big Little Lies》片頭曲、母親是爵士歌手、不列演奏者、一條音階、亞美尼亞教堂、中速藍調、進棚就煮、邊錄邊改寫、Ellington 悼念曲、戒毒後首批錄音、首次來日、合約錄音、大阪兩場、Williams 十七歲、Coltrane 被叫回、沒有一首自寫、吉他音色糟但喜歡、拆夥前錄成、cut-up、醉話換預算、口白說明 straight edge、Hüsker Dü 雙專輯、Watt 寫全部音樂、Danzig 已離團、找不到公司發行、5000 張黑膠。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-050.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+- 本工作階段（r25）WebSearch 合計 62 次（研究層 rw-049 23、rw-050 34，主線 5）。
+
 ## rw-051（30 張，經典度≥4：MISIA、Mission of Burma 2、Missy Elliott 2、Mobb Deep、Moby Grape、Moderndog 2、Modest Mouse 2、Morbid Angel 2、Mos Def、Black Star、Mr.Children、Rostropovich 2、Perahia、Naushad、Neil Young 4、Nelson Freire、Neurosis 3、Nick Cave 2）— r26（claude/desc-rewrite-r26）
 
 - 研究：3 支 Sonnet，WebSearch 8＋3＋10＝21 次；none 0。Pitchfork、AllMusic、Gramophone、Sputnik、Rolling Stone、Tower、Discogs 403／付費牆。
