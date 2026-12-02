@@ -3020,3 +3020,25 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-129.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（未同步），約兩分鐘後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 20 處。
+
+## rw-130（30 張，經典度≥4：Lorraine Ellison、Los Prisioneros、Los Tigres del Norte、Lotte Lehmann、Lou Donaldson 2、Lou Rawls 2、Lou Reed《Berlin》、Louis Killen、Louis Smith、Farrenc 第三號、Lovage、Love Unlimited 2、lovesliescrushing、Lowell Fulson、Loyle Carner、Pavarotti 2、Lucio Dalla 2、LUCKI、Lucky Daye、Lucky Dube、Lucky Thompson、Lucy Dacus、Ludacris 2、Luedji Luna）— r65
+
+- 研究：3 支 Sonnet，WebSearch 12＋14＋9＝35 次；none 0。AllMusic、Pitchfork、Rockol、Stereogum、NME、Qobuz 403；uDiscover 被 Incapsula 擋。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Lucky Thompson（ABC Jazz：厭惡美國爵士業移居法國、在法國接觸高音薩克斯風；維基：四首吹高音、Yanow 入門推薦）→ story、sound ok；Ludacris《Word of Mouf》（RapReviews：〈Rollout〉Timbaland 粗野銅管；維基製作群與 Rolling Stone／EW 評語）→ sound ok；Lucky Dube（Afro-Synth：Siluma 製作、合成器為主的非洲雷鬼）→ sound ok；Lorraine Ellison（維基：首張 LP 多是爵士與流行標準曲，與〈Stay with Me〉路線不同）；Los Tigres（AllMusic、uDiscover 摘要：毒梟 corrido 與移民、反毒立場）。**薄寫上線**：Lorraine Ellison、Los Tigres、Louis Smith、Love Unlimited 首張、Pavarotti 兩張、Dalla 1977 聲音，Louis Killen 聲音，Donaldson 2、Rawls《Soulin'》、Lotte Lehmann 故事，lovesliescrushing 故事。
+- 事實裁定：Lotte Lehmann 卡單 1946 釘為紐約 Town Hall 現場、Paul Ulanowsky 鋼琴（Music & Arts），不混 1928 Odeon 與 1941 Walter 版，不寫「兼併前移居美國」；Los Prisioneros 首批 500 卷、Fusión 是經理的唱片行（舊稿錯，正文不寫）；Los Tigres 不寫 2025 年十州罰款；Lorraine Ellison 不把〈Stay with Me〉寫成本專輯收錄或核心（收錄專輯各源不一）；Blues Walk 不寫與 Clifford Brown 同名異曲、Foster 搭檔十三年；Berlin 不寫「平反什麼？」；Killen 大多清唱、少數 concertina（舊稿「九首配手風琴」錯）；Farrenc 作品卡只寫作品，不斷言 Equilbey 錄音，不寫 1849/4 首演、Adam 評語、薪水；Fulson 是 Ace 合輯，不寫「合約因素」與 Otis／Carla 翻唱；L'elisir 釘為 1970 Decca／Bonynge／ECO，不寫「應急之作」；High C's 不寫曲目與年份；Loyle Carner 製作以 Kwes 為主、Madlib 只一首，不寫〈HGU〉駕訓課；Love Unlimited 第二張不寫 Gene Page 弦樂與「概念由 White 構思」；Dalla 1979 不寫「兩首因碟裝不下割捨」，1977 不寫〈Quale allegria〉母喪；Lucy Dacus 不寫榜位、Richmond、〈Thumbs〉；Luedji Luna 不寫讀法律；LUCKI 不寫 16 歲輟學與「alternative trap 自稱」；Lucky Thompson 不寫「八首六首自作」與開場曲。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 張，改動檔 `review-rw-130.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Los Prisioneros | 「用 8 軌錄完」→「用八軌器材錄完」 | QA 軌數誤判（器材詞） |
+| Farrenc 第三號 | 「1849 年…首演，當時就被認為是許多男性作曲家都會引以為榮的作品」→「1849 年…演出；評論家早在 1847 年就稱她的交響曲是…」 | 研究稿：Maurice Borges 讚語在 1847 年、針對她的交響曲；1849 只證實演出 |
+| Luedji Luna | 「翻唱 Nina Simone〈Ain't Got No〉」→「翻唱〈Ain't Got No〉」 | 研究稿來源沒寫 Nina Simone（原曲出自音樂劇《Hair》），不歸屬 |
+
+其餘逐句對過研究稿：Ellison 自稱走錯方向與 Nancy Wilson 模子、Teletón 斷訊與 Korg 程式鼓、第一張拉丁榜冠軍與兒子吃藥致死的父親、Lehmann 第三次錄這套聯篇、Barretto 康加鼓、Blue Note 不喜歡〈Funky Mama〉與 Patton 首秀、Gamble & Huff 量身寫歌與唯一流行前十、H.B. Barnum 編曲範本、Ezrin 要他寫戀人後來與錄下兒子哭聲、全英不到二十間民謠俱樂部與 Topic 首張傳統獨唱、Transition 倒閉與化名 Cannonball、第一位女性鋼琴教授與單簧管慢板、Automator 的愛情唱片、排練近一年與 HDH 編曲、Supremes 之後第一個進前五的女團與雪橇鈴、十二弦吉他與四軌錄音機、〈It Takes Money〉沒發、父親教開車與寄養機構、Sutherland 教呼吸、九個高音 C 十七次謝幕、詞交給詩人與 Philip K. Dick、Carimate 城堡、LUCKI 招供、宗教團體與 14 場錄音、〈Liquor Slave〉躲審查與表哥 Siluma、法國接觸高音薩克斯風、七歲起的日記與 NPR 第 3、七美元賣《Incognegro》、Dolemite 段子、懷第一胎與 Kato Change。QA 殘留 1：lovesliescrushing 鉤子「四軌錄音機」是器材詞，照 rw-128 Leon Bridges 前例保留。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-130.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段（r65）WebSearch 合計 80 次（研究層 rw-129 35、rw-130 35，主線 10）。
