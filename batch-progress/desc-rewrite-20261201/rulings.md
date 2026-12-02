@@ -1333,3 +1333,24 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
+
+## rw-059（30 張，經典度≥4：Supertramp、Suprême NTM 4、Susumu Yokota、Sviatoslav Richter 5、Swans 2、SZA 2、Takács Quartet、Talk Talk 2、Talking Heads 5、Taylor Swift 3、Tenório Jr、The Band 2、The Bats）— r30（claude/desc-rewrite-r30）
+
+- 研究：3 支 Sonnet，WebSearch 12＋8＋3＝23 次；none 0。thin：NTM《1993》sound、Sakura story、Appassionata what／story、Prokofiev 7 sound、Schumann Fantasie sound、Takács story、It's My Life story、77 story、Speaking in Tongues story、Stop Making Sense sound、folklore sound、Embalo story、Daddy's Highway story。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：《Speaking in Tongues》補錄音地點分工與作曲署名 → story ok；《folklore》補原聲吉他／鋼琴／弦樂與 Dessner 參與 11 首 → sound ok；《Embalo》補 RGE 邀約、自選樂手與編曲、班底（Raul de Souza、Paulo Moura、Milton Banana）→ story ok。其餘 thin 卡薄寫上線（Appassionata 不釘錄音、Prokofiev 7／Schumann／Takács 聲音段以作品結構＋具名評語撐、NTM《1993》聲音薄寫、Stop Making Sense 聲音薄寫）。
+- 事實裁定：Appassionata 卡無法釘定是 1959 布拉格、1960 RCA 或卡內基哪一份 → 不寫錄音地點日期；D.960 不寫同場 D.899、魯道夫音樂廳、《Richter in Prague》、舒曼促成出版；Prokofiev 7 不寫「整場壓軸」與史達林獎；Schumann Fantasie 改寫為 1959 年 11 月布拉格 Rudolfinum 獨奏會（舊稿「布拉格之春」錯），2008 年首度發行；Takács 寫 1996 年德國錄、1998 Gramophone Award 室內樂類（舊稿「1998 錄」不準），不寫團員異動；Sakura 不寫 Glass／Eno 稱讚；Supertramp 不寫 42 首 demo、三間錄音室；NTM 不寫銷量與官司；Fearless 不寫〈Love Story〉20 分鐘、最年輕得主、銷量；Red 不寫首週銷量；Embalo 失蹤只一句、不寫 2025 指紋與發現地；Big Pink 不寫錄於地下室；Daddy's Highway 不寫〈Block of Wood〉舊作。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 處，改動檔 `review-rw-059.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Suprême NTM《Paris sous les bombes》 | 刪「這也是他們第一張金唱片。」 | 銷量認證不佔篇幅 |
+| Talking Heads《Fear of Music》 | 「基礎軌就在鼓手家錄成」→「樂團就在鼓手家把演奏錄下」 | QA「軌」字樣 |
+| The Bats《Daddy's Highway》 | 「8 軌設備」→「錄音設備」 | 錄音機軌數屬雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：Dreamer 照 demo 演奏、宣傳標語上不了電台、bombes 是噴漆罐、電話交換歌詞、錄音師不懂嘻哈、放慢到心跳、照譜彈、四天首演、慢到有名、讓魔鬼去彈、被迫分離、花三十年、巡演中拉長、控制、SOS 暱稱、拱形結構、五十位樂手留十八、合成器往後推、錄音車停樓下、鼓點比 James Brown、CBGB 到人人愛戴、先唱無意義音節、台上一人一台卡帶機、唯一分手專輯、虛構角色、無畏的定義、21 歲唯一領銜作、Clapton 離開 Cream、Woodstock 鎮議會否決、格拉斯哥朋友借設備。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-059.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 3 處。
