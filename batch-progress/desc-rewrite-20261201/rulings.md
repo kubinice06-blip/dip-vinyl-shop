@@ -900,3 +900,22 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-038.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
+
+## rw-051（30 張，經典度≥4：MISIA、Mission of Burma 2、Missy Elliott 2、Mobb Deep、Moby Grape、Moderndog 2、Modest Mouse 2、Morbid Angel 2、Mos Def、Black Star、Mr.Children、Rostropovich 2、Perahia、Naushad、Neil Young 4、Nelson Freire、Neurosis 3、Nick Cave 2）— r26（claude/desc-rewrite-r26）
+
+- 研究：3 支 Sonnet，WebSearch 8＋3＋10＝21 次；none 0。Pitchfork、AllMusic、Gramophone、Sputnik、Rolling Stone、Tower、Discogs 403／付費牆。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：MISIA（DJM 部落格逐曲聲音：sweet soul、acid jazz、disco funk、電鋼琴慢歌）→ sound 升 ok；Black Star（Albumism：Hi-Tek 爵士器樂、〈Definition〉取樣 BDP 與 Yellowman、Cannonball 開場）→ sound 升 ok；Moderndog《เสริมสุขภาพ》只補到 Bakery Music 首發與 Coke Music Contest，**聲音段只寫類型與影響**。Signals story、Perahia story、Freire story 薄寫。
+- 事實裁定：《Signals, Calls, and Marches》寫首張 EP（1980 已有單曲）；MISIA 不寫福音（本人非教會出身）；Moderndog《Love Me Love My Life》不寫 Seesan 獎、聲音寫電子實驗；Modest Mouse Phil Ek 是西雅圖重錄三首、不寫自剪鋼絲；Moby Grape 不寫發行派對與被捕；〈Work It〉只寫 Hot 100 最高第 2；Rostropovich 蕭一是 1959 年 11 月 Ormandy／費城（舊稿年份錯）、不寫首錄與 DSCH 貫穿；德弗札克 DG 1968 年 9 月，不寫錄音日、教堂、Proms；Perahia 不寫「1994 又傷」與發行年；Naushad 不寫 Lata 浴室、兩萬五千盧比，片名用原名；《On the Beach》來由不是 Whitten／Berry；《Chrome Dreams》寫 1977 編成、2023 發行，不寫英國榜；《Zuma》寫「製作人海邊的住處」；《Boatman's Call》不寫 PJ Harvey 電話分手；《Souls at Zero》鍵盤取樣 Simon McIlroy；《Through Silver in Blood》不寫 16 毫米。古典 4 張盤名是曲目名，全文無《》照前例不硬加。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 1 處，改動檔 `review-rw-051.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Perahia《Chopin: Études》 | 鉤子「右手拇指一道割傷，讓……離開鍵盤好幾年」→「先是拇指割傷，後是手骨發炎，讓……」 | 研究稿：1990 割傷感染、1992 手骨發炎後才離開數年 |
+
+其餘逐張四問無改，研究稿逐條對過：筒美京平旋律旁的刮碟與弦樂、磁帶團員、錄得比現場乾淨、只想替別人寫歌、Aaliyah 後回到老派、放慢 Herbie Hancock 鋼琴、五人都唱與 crosstalk、拒絕被挖角、選擇不要流行、森林鋪成購物中心、大廠後弄古怪聲音、讓佛州樂團去躲、2003 年最暢銷 death metal（SoundScan）、親手彈貝斯康加、先擱個人專輯、印表機與雨聲、入侵捷克一個月後高舉總譜、四天背譜、拉格加西式管弦、Kershaw 只留第一次、老闆警告就馬上發、四十六年後發行、與 Crazy Horse 再掛名、Gewandhaus 現場、穿過地獄的鐵路、受 hip-hop 啟發取樣、Albini 一週錄完、坐到鋼琴前、惡夢。30 張前四字互異。QA 殘留只有古典 4 張無《》。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-051.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭一次 0/30（傳播延遲），約半分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
