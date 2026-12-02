@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-139、rw-140 上線（60 張，r70）
+
+- **rw-139**（Mor Thiam、Morcheeba、Rosenthal、Subotnick、Molelekwa、Mother Earth、Motherjane、Mott the Hoople、Motörhead、Mountain、Mournful Congregation、Mr Velcro Fastener、Mr. Bungle 2、Mr. Fingers 2、Mr. Sirius 2、mt. fujitive、Mtume、Muddy Waters 4、Abrams 2、Muluken Melesse、Mumford & Sons、Muse 2）：上線 30，主線審改 5 張。
+- **rw-140**（Music Emporium、Musica Antiqua Köln 2、Musiq Soulchild 2、Mute Beat、Mutiny、Muzsikás、MX-80、Mylène Farmer 2、Mystikal、Mystique、Sebestyén、Mötley Crüe 2、Múm 2、Senar、Mýa、M’bilia Bel 2、Nala Sinephro、Nanci Griffith、Nappy Roots、Nara Leão、Nas 3、Nat King Cole）：上線 30，主線審改 13 張。
+- 無留置；無待店主處理。WebSearch 本工作階段 75 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{39,40}.json,kv-before-rw-1{39,40}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{39,40}*`、onboarding manifest 36 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題（殘留無《》照前例）；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2（首讀傳播延遲約一分鐘）、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-115、rw-116 上線（60 張，r58）
 
 - **rw-115**（Immortal Technique、Imrat Khan、Incognito 2、Incubus、India.Arie 2、Indian Ocean、Indian Summer、Indochine 2、Indra Lesmana、Indus Creed、Ingrid Michaelson、Ini Kamoze、Injury Reserve、Inner City、Intrusion、Iris DeMent、Irma Thomas、Iron & Wine、Iron Maiden 4、Irreversible Entanglements、Arditti《Freeman Etudes》2、Schweizer、Isis）：上線 30（回讀 30/30（60 秒後重讀）、前台 30/30，CURATED 0）；審稿改 4 張 5 處（補《》、壓字數、刪 Irma Thomas 無出處的「颶風後停擺」）；主線補查 Iris DeMent、Inner City、Incubus、Indochine《3》、Iron Maiden 2、Cage 2 等。

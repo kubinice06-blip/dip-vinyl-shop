@@ -3014,3 +3014,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-139.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（送了兩次，第一次輸出被 npm notice 蓋住），首次回讀 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
+## rw-140（30 張，經典度≥4：Music Emporium、Musica Antiqua Köln 2、Musiq Soulchild 2、Mute Beat、Mutiny、Muzsikás、MX-80 Sound、Mylène Farmer 2、Mystikal、Mystique、Márta Sebestyén、Mötley Crüe 2、Múm 2、Müzeyyen Senar、Mýa、M’bilia Bel 2、Nala Sinephro、Nanci Griffith、Nappy Roots、Nara Leão、Nas 3、Nat King Cole）— r70
+
+- 研究：3 支 Sonnet，WebSearch 13＋10＋11＝34 次；none 0。AllMusic、Metal Archives、Sputnik、Phoenix New Times、Americana UK 403，fr 維基部分頁 404，Discogs API 401。
+- **主線補查**（extended WebSearch 4 次，facts 標【主線補查】）：Mute Beat《Dub Wise》（Discogs master：1989 Overheat 初版、宮崎泉／King Tubby／Lee Perry／Bullwackie 分頭混音、樂手；1994 Pony Canyon 為再發，卡單 1989 正確）；Bach《Musical Offering》（medieval.org 六人編制、Amazon 編輯介紹各樂章編制變換）→ sound ok；Sebestyén《Apocrypha》（Chicago Reader、RootsWorld 電子光暈、AllMusic 三張匈牙利唱片、Discogs credits）→ story、sound ok；Senar（Deezer 曲目：藝術歌曲＋魯米利亞民謠＋tanbur／ud taksim）。**薄寫上線**：Mute Beat 故事與聲音、Muzsikás 聲音、Mystikal 故事、Senar（選輯，年份 1972／1977／2004 不一，正文不寫年份）、M’bilia Bel 2 張、Nat King Cole 聲音（只寫編制）。
+- 事實裁定：Music Emporium 不寫越南；Tafelmusik 不斷言精選／全集；Aijuswanaseing 不寫 demo 推銷、Def Jam 邀約；Mutiny 不寫歌詞單批評 Clinton；MX-80 只在歐洲發行；Farmer 不寫 MV 軼事；Mystique 是新加坡 NYHC 風硬核（非 metal）；Shout at the Devil 不寫「酒後開保時捷」；Yesterday Was Dramatic 不寫悶熱小房間與木工；Mýa 標題來源兩說不斷言；M’bilia Bel 舊稿倫敦現場、Upper Cut Club、藝名由來、布魯塞爾錄音全無出處不沿用；Nanci Griffith 葛萊美為 1994 得獎；Nappy Roots 不寫葛萊美入圍與白金；Life Is Good 葛萊美只寫入圍；Stillmatic 不寫榜位；Nat King Cole 是 1960《The Magic of Christmas》、1962 改名，不寫 1953 Nelson Riddle；Nara Leão 只寫移居巴黎。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 13 張，改動檔 `review-rw-140.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Music Emporium、Mutiny、Muzsikás、Múm《Yesterday》、Senar | 「這是／本作／這張是」→ 補《盤名》；Mutiny 刪 Columbia 與〈Give Up the Funk〉credit、Muzsikás 刪 Hungaroton／Hannibal；Music Emporium 刪催眠風琴收尾、Múm 刪 2019 週年版、Senar 刪「唱法最貼近」壓字數 | QA 無《》；廠牌、版本雜項 |
+| Juslisen、Let's Get Ready、Endlessness | 刪 Billboard 200／英國爵士榜冠軍 | 榜位，以專輯為主 |
+| Nat King Cole | 刪聖誕榜兩週冠軍與 RIAA 6 倍白金，留「1960 年代最暢銷的聖誕專輯」 | 榜位與認證雜項 |
+| Nappy Roots | 「是Nappy」補空格 | fix-spacing |
+
+其餘逐張四問無改，研究稿逐條對過（五屆手風琴冠軍與約 300 張、拉丁謎語卡農與 1979 慕尼黑、200 訂閱者與 1988 錄、灰狗巴士寫歌、Charlie Byrd 與 Meters 取樣、日本第一支 dub、黑人 Led Zeppelin 與 Syndrum、táncház 與特蘭西瓦尼亞、Bruce Anderson 鋸齒吉他、Baudelaire 與尺八、LA 九個月與《西藏生死書》、Neptunes 與 Curtis Mayfield 假音、Quality Control 與 Cro-Mags／Leeway、Cserepes duduk、Sixx 過量與溫哥華 Bob Rock、Sister 五角星、Galtarviti 燈塔、多爾瑪巴赫切宮五次、Mýa 出版公司與聲樂課、Super Mazembe 翻唱、L'Explosive 改名、三連音琶音與 21 位弦樂手、Dylan 口琴與 Prine 和聲、Bar-Kays、Tuca 與 Menescal、Escobar 化名與 Trackmasters、《Here, My Dear》與 No I.D.、Ether 與《The Source》五麥克風、Carmichael 編曲）。Dr. Feelgood 鉤子用「唯一的 Billboard 冠軍」屬地位鉤子、研究稿有出處，留。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-140.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
+- 本工作階段（r70）WebSearch 合計 75 次（研究層 rw-139 31、rw-140 34，主線 10）。
