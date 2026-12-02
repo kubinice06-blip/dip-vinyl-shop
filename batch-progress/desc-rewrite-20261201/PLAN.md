@@ -165,8 +165,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Rabbit Fur Coat、Ice Man Cometh、Landscapes、Farewell Angelina、For Django；Jim Spencer 薄寫 163、Carter／jinsang／Rogers 薄寫；審稿 8 處；CURATED 0） |
 | rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | | |
 | rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | | |
-| rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | | |
-| rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | | |
+| rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | r61 | ✅ 上線 30（前台 30；無留置；主線補查 Suk & Katchen、Secretos、Feminina、Juj；Hofmann、Krips、Lhévinne、Suk & Katchen、José James、Juj、June Tabor 等薄寫；Secretos 卡單 1984 實為 1983（未改 seed）；Julian Cope 錄音地是劍橋；CURATED 0） |
+| rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | r61 | ✅ 上線 30（前台 30；無留置；主線補查 Kalpataru Tree、Kamasi Washington；Junior Delgado、Kalacakra、Kanda Bongo Man、Don、Kandace Springs 2、Home Sweet Home 薄寫；Ka《Grief Pedigree》只 7 首有影片；CURATED 0） |
 | rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | r62 | ✅ 上線 30（前台 30；無留置；主線補查 Leister／Amadeus Brahms；Karimata、KaS Product、Richter 2、Kay Hoffman、Keenan、Hudson、灰野、Keith Washington、Keke Wyatt、Kelly Price 2 薄寫；Breakaway 卡單年 2003 實為 2004（未改 seed）；CURATED 0） |
 | rw-124 | 經典度≥4（Kemistry & Storm … Kiasmos） | 30 | r62 | ✅ 上線 30（前台 30；無留置；主線補查 Gilbert Couperin、Kendrick Scott、Khundi Panda；Khundi Panda、Rogers 2、Matador、Khánh Ly 聲音薄寫，Lattimore、Chandler、Khan Jamal、Khotin 故事薄寫；CURATED 0） |
 | rw-125 | 經典度≥4（Kikagaku Moyo … Kraftklub） | 30 | r63 | ✅ 上線 30（前台 30；無留置；主線補查 UNTITLED、Nihil、Klouds、Babi Yar；Renft 無聲音段、Klouds 無故事段，Kim Jung Mi、Flagstad、Emergency、Dirt、Wanted 聲音薄寫；Kondrashin 鎖 1980 Philips 慕尼黑版；**待店主處理：Kim Jung Mi《Now》seed 年份 1968 實為 1973**；CURATED 0） |
