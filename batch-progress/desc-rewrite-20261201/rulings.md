@@ -1333,3 +1333,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
+
+## rw-071（30 張，經典度≥4：Hovhaness、Stivell、Alban Berg Quartett 2、Ayler 3、Showdown!、Mangelsdorff、Ciccolini、Aldous Harding 2、Sanz、Gibson、Zemlinsky、Brendel 2、Deller、Ali Akbar Khan、Alice Clark、Alice in Chains 3、de Larrocha 2、Alicia Keys 2、Qasimov 2、Alkaline Trio）— r36（claude/desc-rewrite-r36）
+
+- 研究：3 支 Sonnet，WebSearch 10＋15＋7＝32 次；none 0。AllMusic、Gramophone、Discogs 多半 403。
+- **主線補查**（WebSearch 8 次，facts 標【主線補查】）：Goyescas（Hispavox 1960 年代初首錄、火熱炫技、錄音偏硬）、Iberia（Classics Today 推薦、1972 年 5 月）、Love's Deep Ocean（父女合唱、互接樂句、愛的寓言）→ story／sound ok；Ghosts（Cherry 對比 Ayler、Murray 鼓）→ sound ok；Brendel Schubert（兩輪 Philips 錄音、卡年 1993 對不到單一錄音）；Más（製作人、佛朗明哥／熱帶節奏、Vicente Amigo、Monterrey bulerías 轉 rumba）；Witches' Brew（Wilkinson、Kingsway Hall）；Shree Rag（塔布拉 Shankar Ghosh、日落時辰）。**Deller《Dido》、Brendel Diabelli 聲音薄寫上線**。
+- 事實裁定：Hovhaness、Zemlinsky 為作品卡，寫作品本身；ABQ 不寫團名由來與曲序；Ciccolini 只寫「1980 年代重錄」，不寫分六次、《夜曲》；Showdown! 不寫醞釀三十年；Gibson 不寫與浮士德芭蕾同批人馬；Brendel Schubert 不寫錄音年月地點；Deller 不寫「一句也沒唱」；Shree Rag 塔布拉更正 Shankar Ghosh、不寫「第一位在美國錄印度古典 LP」；Alice Clark 不寫厚重管弦；AIC 不寫榜位銷量、Facelift 不用石膏冰桶軼事；Iberia 不寫錄音日與獎項；Diary 不寫六座城市；Spiritual Music 不寫 Fargana 生年。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 14 處，改動檔 `review-rw-071.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| ABQ Beethoven、Ayler《Ghosts》、Brendel Schubert、Alice Clark、Qasimov《Spiritual Music of Azerbaijan》 | 補《》（「這是…的第一套」→《Beethoven: The Late String Quartets》是…；「這張沒有鋼琴的唱片」→《Ghosts》；等） | QA 無《》 |
+| 同上四張 | 壓字數：ABQ 刪「晚期貝多芬被美化有其風險」「錄音的共鳴稍多」；Brendel 刪「三首聽起來像同一個整體」；Alice Clark「卻不蓋過她控制得宜、帶點沉靜的嗓音」→「不蓋過她的嗓音」；Spiritual Music 刪「中亞音樂系列」「系列介紹蘇聯時期斷裂的傳統」「通常越唱越強、越唱越高」 | 補《》後超過 240 |
+| Qasimov《Love's Deep Ocean》 | 鉤子「亞塞拜然人用葡萄葉把餡料包起來，Alim Qasimov 說他的歌詞也這樣寫」→「就像亞塞拜然菜用葡萄葉把餡料包起來，這張的歌詞把愛包進寓言裡」；第二句補主詞、刪重複的寓言 | 葡萄葉比喻出自樂評 Ken Hunt，不是 Qasimov 自述（研究稿 c） |
+| de Larrocha《Goyescas》 | 「重音與樂句常被認為勝過她 1977 年…的 Decca 重錄」→「比她 1977 年…的 Decca 重錄更火熱」 | 「勝過」只一位樂評（MusicWeb Woolf），多數樂評偏好 Decca 版；不給「常被認為」 |
+
+其餘逐張四問無改，研究稿逐條對過：Stokowski 休士頓首秀與 NBC 轉播、雙重賦格改自 1936 四重奏與五支法國號、Philips 單曲換專輯與十二位樂手、Gramophone 1985 首套全上 CD、Mozart 1994 成套與 Teldec 舊錄、Ghosts 兩版與 Peacock 開場、Love Cry 兄弟最後同錄與電子大鍵琴、Judson Hall 無觀眾與〈La Marseillaise〉、Telecaster／Stratocaster 與 1986 葛萊美、六位客人的二重奏、一週四千張、Rockfield 一個月、Party 布里斯托與 Parish、Monterrey bulerías、Witches' Brew 曲目與 Wilkinson、Zemlinsky Tagore 七首與簧風琴、Diabelli「所謂的圓舞曲」與 Vox、Mary Thomas、St. Paul's Chapel 與微分音、Record Plant 兩天、AIC 同名 drop D 與不用節拍器、Bogner 改裝 Marshall 與 glam metal 對照、Jar of Flies 一週與弦樂四重奏、Iberia 四次錄音與十度、Keys 皇后區地下室與 Chopin、Diary 取樣與 Brahms、hal、Nusrat 題獻、Skiba／Andriano。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-071.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote`（輸出被 `tail` 截掉沒看到 Success 行；以回讀為準）→ 約 20 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
