@@ -58,5 +58,17 @@
   "old": "、像牙醫鑽頭的打擊",
   "new": "",
   "why": "壓字數"
+ },
+ {
+  "key": "sam cooke|live at the harlem square club, 1963",
+  "old": "凌晨一點的邁阿密夜店，RCA 的工程師架起八支麥克風。這是 Sam Cooke 1963 年在 Harlem Square Club 的現場錄音，常被列為史上最好的現場專輯之一。RCA 嫌它太吵太粗，母帶封存二十多年，1985 年才發行。",
+  "new": "RCA 嫌這場演出太吵太粗，母帶一封就是二十多年。《Live at the Harlem Square Club, 1963》是 Sam Cooke 1963 年在邁阿密夜店的凌晨場現場錄音，1985 年才發行，常被列為史上最好的現場專輯之一。",
+  "why": "QA 無《》；鉤子改用封存故事，麥克風數量屬雜項"
+ },
+ {
+  "key": "sam cooke|live at the harlem square club, 1963",
+  "old": "母帶一封就是二十多年",
+  "new": "母帶封存了二十多年",
+  "why": "壓字數"
  }
 ]

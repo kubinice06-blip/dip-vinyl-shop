@@ -99,8 +99,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-052 | 經典度≥4（Nick Drake … Oscar Peterson） | 30 | | |
 | rw-053 | 經典度≥4（Otis Redding … Pet Shop Boys） | 30 | | |
 | rw-054 | 經典度≥4（Pharoahe Monch … Randy Newman） | 30 | | |
-| rw-055 | 經典度≥4（Randy Travis … Rush） | 30 | | |
-| rw-056 | 經典度≥4（Ryuichi Sakamoto, David Byrne and Cong Su … Selena） | 30 | | |
+| rw-055 | 經典度≥4（Randy Travis … Rush） | 30 | r28 | ✅ 上線 30（前台 30；無留置；主線補查 Shleep、First Take、Every Picture、南太平洋、Siren、Country Life、Lifeline、真善美、Alcachofa；Always & Forever、真善美 聲音薄寫，Vibrations 故事薄寫；CURATED 0） |
+| rw-056 | 經典度≥4（Ryuichi Sakamoto, David Byrne and Cong Su … Selena） | 30 | r28 | ✅ 上線 30（前台 30；無留置；主線補查 Scott 3、Scott 4、Amen、Soul Men、Search；Search 2 張、Portrait of a Legend、Twistin'、Mr. Scarface Is Back 聲音薄寫；CURATED 0） |
 | rw-057 | 經典度≥4（Selena … Sonny Clark） | 30 | | |
 | rw-058 | 經典度≥4（Sonny Clark … Supertramp） | 30 | | |
 | rw-059 | 經典度≥4（Supertramp … The Bats） | 30 | | |

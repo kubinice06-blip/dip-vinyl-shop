@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-055、rw-056 上線（60 張，r28）
+
+- **rw-055**（Roxy Music 5、Robert Wyatt 3、Roy Ayers Ubiquity 3、Randy Travis 2、Red House Painters 2、Rick James 2、Rihanna 2、Rodgers & Hammerstein 2、Republika、Villalobos、Richard & Linda Thompson、《真善美》、Kajanus、Roberta Flack、Robyn、Rod Stewart、Rush）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 11 處；Always & Forever、真善美 聲音薄寫，Vibrations 故事薄寫。
+- **rw-056**（Santana 4、Sam & Dave 3、Sam Cooke 3、Salif Keita 3、Scarface 3、Scott Walker 3、S.D. Burman 2、Search 2、Selena 2、《末代皇帝》、Salil Chowdhury、Satyricon、Scott Ross、Secos & Molhados）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 處；Search 2 張、Portrait of a Legend、Twistin'、Mr. Scarface Is Back 聲音薄寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{5,6}.json,kv-before-rw-05{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{5,6}*`、onboarding manifest 同步 23 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-056 剩 Scott Ross 古典泛稱無《》，照 rw-001 前例）；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 55 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。
