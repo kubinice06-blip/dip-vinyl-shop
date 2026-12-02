@@ -919,3 +919,25 @@
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-051.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭一次 0/30（傳播延遲），約半分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 6 處。
+
+## rw-052（30 張，經典度≥4：Nick Drake、Harnoncourt 4、Nirvana 3、NOFX、Noir Désir、Norah Jones、Novos Baianos、Nujabes、NUMBER GIRL 2、Oasis、Obituary、Ohio Players 5、Omega 2、Orbital 2、Osanna、Oscar Peterson 3）— r26（claude/desc-rewrite-r26）
+
+- 研究：3 支 Sonnet，WebSearch 9＋10＋12＝31 次；none：Ohio Players《Contradiction》story。AllMusic、Pitchfork、Gramophone、Presto、Sputnik、Tower 403。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：《Contradiction》（英文維基：自製、三間錄音室；Christgau：同名曲與〈Far East Mississippi〉；v13：口琴）→ story 升 thin；《Skin Tight》（Apple Music：九天即興、爵士／硬搖滾／抒情／福音、Hammond 與合成器）；Omega《10000 lépés》匈牙利文 extended 搜尋無聲音樂評，**聲音段只寫曲型並置與編制**。Haydn、Poppea、NOFX、Norah Jones、Nujabes、NUMBER GIRL 2 張、Osanna、Peterson 2 張 故事薄寫。
+- 事實裁定：Harnoncourt《Beethoven: The Symphonies》實為第四、五號（Concentus Musicus，2015 年 5 月 Musikverein 現場、2016 Sony），正文點明只有兩首、是現場錄音，舊稿「最後一份錄音室作品」錯；Haydn 錄音地 Konzerthaus（舊稿 Musikverein 錯）、不寫「十七年大提琴」；《L'Orfeo》只寫 1968 年底；《In Utero》不寫 Simon Ritchie Band 與酬勞；Bleach、Tostaky 樂迷評論不寫成斷言；Oasis 不寫「找錯人」「只有〈Slide Away〉」「4 天 10 萬張」；Obituary 不寫封面；《Honey》封面傳言（Snopes 判假）不寫；Osanna 不寫 Be-In 燒光錢；《Gammapolis》不寫 Bacillus 與審查改的年數；《Night Train》不寫白天進棚；《We Get Requests》不寫點播概念與心電感應（只有 AI 百科）；《Snivilisation》不寫四分鐘靜默（單曲 B 面）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-052.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Nujabes《Modal Soul》 | 鉤子「瀨上純生前發行的最後一張專輯，全部由他一人製作。」→「這是瀬葉淳生前發行的最後一張專輯。」 | 本名瀬葉淳（Seba Jun），研究稿誤作「瀨上純」；「一人製作」無據 |
+| Harnoncourt《Die Schöpfung》 | 「Konzerthaus 指揮 這團與」→「指揮這個樂團與」；「由 Teldec 發行」→「Teldec 發行」 | 空格與指代；壓回 240 |
+| Novos Baianos《Acabou Chorare》 | 鉤子刪「用四軌」 | 軌數屬雜項（QA 鉤子雜項） |
+
+其餘逐張四問無改，研究稿逐條對過：像《Pet Sounds》的器樂、照總譜分派樂器群、第五號是群眾起義、現代樂團的古樂細膩、抄本沒寫樂器、兩個極端與 Albini、像不像喪禮、30 小時與 606.17 美元（錄音經過）、Europe 的 Marshall、拉美一年帶回歌詞、Blue Note 的民謠靈魂鄉村、雞舍錄音室、博多弁在紐約州錄、祭囃子碰上 dub、混音定型、不用 blast beat、消防車警笛、人聲最後錄、回頭撿 Westbound、錄音第三天離團、九天即興、匈牙利最多翻唱、移民寓言、太陽能發電機、重複節拍入法、叫賣聲與東方節奏、棚內即興〈Hymn to Freedom〉、德國錄紐約疊弦樂、Verve 最後一張。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-052.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
+- 本工作階段（r26）WebSearch 合計 58 次（研究層 rw-051 21、rw-052 31，主線 6）。

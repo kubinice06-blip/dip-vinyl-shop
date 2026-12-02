@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-051、rw-052 上線（60 張，r26）
+
+- **rw-051**（Neil Young 4、Neurosis 3、Mission of Burma 2、Missy Elliott 2、Moderndog 2、Modest Mouse 2、Morbid Angel 2、Rostropovich 2、Nick Cave 2、MISIA、Mobb Deep、Moby Grape、Mos Def、Black Star、Mr.Children、Perahia、Naushad、Freire）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 1 處；主線補查 MISIA、Black Star；Moderndog 首張聲音薄寫；舊稿錯：Rostropovich 蕭一錄音年、On the Beach 來由、Souls at Zero 鍵盤手。無留置。
+- **rw-052**（Ohio Players 5、Harnoncourt 4、Nirvana 3、Oscar Peterson 3、NUMBER GIRL 2、Omega 2、Orbital 2、Nick Drake、NOFX、Noir Désir、Norah Jones、Novos Baianos、Nujabes、Oasis、Obituary、Osanna）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 4 處（Nujabes 本名研究稿誤作瀨上純→瀬葉淳）；主線補查 Contradiction、Skin Tight；Omega《10000 lépés》聲音薄寫；Harnoncourt「The Symphonies」實為第四、五號現場（舊稿「最後錄音室作品」錯）。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-05{1,2}.json,kv-before-rw-05{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-05{1,2}*`、onboarding manifest 同步 12 處。
+- **驗證**：QA 0 問題（古典 4 張無《》照前例）；KV bulk put Success、回讀逐字一致、前台 60/60。WebSearch 58 次。
+
 ### 2026-12-01｜dip-vinyl-shop｜一般卡簡介輕修線 pl-069～071 上線 130 張＋全線收尾（p10）
 
 - **做了什麼**：照 `batch-progress/desc-polish-20261201/PLAN.md`「每一批」跑最後三批（The xx … Эдуард Артемьев）。寫作 6 支 Opus（pl-069／070 各 2×25、pl-071 2×15），主線逐張審稿改 19 處（069 9、070 7、071 3）：刪殘留榜位／曲長、Viagra Boys 鉤子「字母重排」不準改「空格挪位」、Washed Out「十首」與 12 軌矛盾拿掉數字、前田憲男《Wind-Breakers》第二句把唱片寫成樂團、日文人名多餘空格。
