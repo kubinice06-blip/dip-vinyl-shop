@@ -1742,3 +1742,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+
+## rw-079（30 張，經典度≥4：Betty Davis 3、Betty Harris、Betty Wright 3、Bettye LaVette、Beverly Sills、Beyoncé 2、Bhaskara、Bhimsen Joshi、Big Ass 2、Big Bill Broonzy 2、Big Dipper、Big Freedia、Big K.R.I.T. 4、Big Moe、Big Sleep、Big Thief、Big Tymers、Big Walter Horton、Big Youth、Bilal）— r40（claude/desc-rewrite-r40）
+
+- 研究：3 支 Sonnet，WebSearch 9＋11＋10＝30 次；none 只有 Big Ass 兩張 sound（主線補後升 thin）。AllMusic、Pitchfork、SPIN、Folkways、Thairath、Discogs 網頁 403／503。
+- **主線補查**（extended WebSearch 4 次＋WebFetch，facts 標【主線補查】）：Big Ass《My World》《Seven》（FEED 29 週年專文：同名概念先於整張、「旋律好聽但音樂重」自述；換到 Genie 後鼓手自寫快歌主打的壓力）→ story ok；Betty Wright《I Love the Way You Love》（The Vinyl Cut：轉向靈魂抒情、南方靈魂聲音）→ sound ok；《Danger High Voltage》（Discogs／RYM 使用者評論：銅管、刷弦、conga）；《Betty Wright Live》（Bad Cat Records 店評）。**薄寫上線**：Bhaskara 86、Bhimsen Joshi（聲音寫 raga 性格非本錄音）、Big Ass 兩張聲音、Broonzy《Folk Songs》、《Return of 4Eva》聲音、Danger High Voltage 聲音。
+- 事實裁定：**《Betty Wright Live》兩個獨立來源（Bad Cat Records、500 Favorite Songs）都認為觀眾聲是疊錄**，寫「標為現場的專輯」，不寫現場演出；串入的是〈Pure Love〉不是〈Clean Up Woman〉；Sills《Three Queens》是 1975 年從三部全曲（1969 Mackerras／1971 Ceccato／1972 Rudel）抽出的選段精選，不寫「都鐸」（Maria Stuarda 是蘇格蘭女王）、不寫「一個樂季唱完」；Bhaskara 是印尼爵士融合團（非巴西）；Big Dipper 的 Oliphant 來自 XS／Iron Gerbils 不是 Volcano Suns；Big Tymers 是「該團唯一冠軍專輯」不是 Cash Money 首張；Broonzy《Folk Songs》不寫 Seeger 同台實況；不寫：Betty Davis 底特律 NAACP／禁播、Rolling Stone 四星、Lem 作詞、Mathew Knowles 執行製作、Fort Apache、DJ Wally Sparks、威利旺卡 MV、Alligator 前一年創辦、Bhimsen 品番與伴奏者。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 張 5 處，改動檔 `review-rw-079.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Betty Davis《They Say I'm Different》 | 「八首歌全由她…」→「歌曲全由她…」 | 軌數屬雜項 |
+| Bettye LaVette《I've Got My Own Hell to Raise》 | 「十首全翻唱女性創作者」→「全碟翻唱女性創作者的歌」 | 軌數屬雜項 |
+| Bhimsen Joshi《Ragas Yaman-Kalyan, Multani》 | 鉤子「十一歲離家找老師…Jalandhar 找回家」→「入夜的 raga 與午後的 raga，被他放進同一張唱片。」；刪正文重複的「這張並排兩個時辰相反的 raga：」 | 鉤子取自歌手童年、與本張無關，改取專輯概念（研究稿 sound 條） |
+| Bhaskara《Bhaskara 86》 | 「卡帶賣出約 7.5 萬捲，在當時的印尼爵士很少見」→「由 Ireng Maulana 製作與監督」 | 銷量屬雜項且印尼維基單一來源、自標缺參考 |
+
+其餘逐張四問無改，研究稿逐條對過：Santana 轉灣區樂手、Funk House 進錄音室、爵士迪斯可藍調、從洛杉磯飛紐奧良、日記裡的詩、KC 班底、快滿十九歲、Joe Henry 稀疏編制、NYCO 三女王、虛構德州電台、Chi-Lites 銅管、North Sea 首支印尼團、同名概念先行、換公司自寫快歌、喉癌最後兩年、身後出版、噪音吉他疊和聲、bounce 對準 EDM、雙碟雙名、虛構星球、免費混音帶、Rolling Stone 2011 年度第 32、南區的 Isaac Hayes、改名後解散、尚普蘭湖屋、Hot Boys 走了三人、師徒口琴交棒、作曲者的成長、Spin Doctors 鼓手 demo。Bilal「25 年來最重要首作之一」對應 Mark Anthony Neal（PopMatters）。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-079.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` 首次 15/30，再跑 **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
