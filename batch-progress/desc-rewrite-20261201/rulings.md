@@ -900,3 +900,25 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-038.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
+
+## rw-049（30 張，經典度≥4：Maurizio Pollini、Max Romeo、Maxwell 2、Mayhem、MC Lyte 3、MC Solaar 3、Megadeth 4、Mercedes Sosa 4、Mercyful Fate、Merle Haggard 2、Metallica 2、MF DOOM 2、MFSB、MGMT、Mgła、Michael Jackson）— r25（claude/desc-rewrite-r25）
+
+- 研究：3 支 Sonnet，WebSearch 11＋7＋5＝23 次；none 0。AllMusic、Sputnik、NPR 403／503；mercedessosa.org.ar 不在白名單；法文媒體網域搜尋被擋。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：Rust in Peace（Guitar World：Friedman 東方音階；MusicRadar：與 Mustaine 五聲音階對比）→ sound ok；Pollini（Classics Today 列為「真正經典」、DG The Originals 再發行），無專評聲音描述 → **薄寫上線**；Sing Me Back Home 搜尋無專輯聲音細節 → 聲音段只寫編制，薄寫。Homenaje a Violeta Parra、Traigo un pueblo en mi voz、Cinquième As 聲音薄寫；Don't Break the Oath 故事薄寫。
+- 事實裁定：MC Solaar 不寫「半歲移民」「詞彙量」、《Cinquième As》不寫發行日（2／13、3／13 兩說）、《Prose Combat》不寫 2025 下架；MC Lyte 不寫世貿雙塔封面、First Priority 成立原因，《Eyes on This》研究稿推論的聲音條不用；Mayhem 不寫 Hellhammer 重錄貝斯（Vice 與挪威維基互斥）；Maxwell 不寫 Columbia 保留；Megadeth 不寫 MTV、Capitol 版權、Dimebag；Sosa《en Argentina》不寫 La Plata 被捕年份（1978／1979 互斥），場數寫「十多場」；《Mujeres Argentinas》不寫《Güemes》角色；《Homenaje》不寫〈Me gustan los estudiantes〉；Mercyful Fate 不寫解散原因；Haggard 不寫「97% 屬實」「越獄」「在榜 17 週」；Black Album 不寫 Dr. No、take 數、冠軍週數；MM..FOOD 不寫 staHHr；MGMT 不寫 Ghostbusters 45 分鐘、校園玩笑；MFSB 不寫第幾張（專輯頁與團頁互斥）；Off the Wall 不寫 Karen Carpenter、Top 10 數。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-049.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Megadeth《Countdown to Extinction》 | 鉤子「電腦點擊音軌」→「電腦排好的節拍」 | QA 鉤子雜項「軌」 |
+| MC Lyte《Eyes on This》 | 「隔年的第二張，讓」→「第二張專輯就讓」 | 「隔年」指涉不明 |
+| MC Lyte《Ain't No Other》 | 「第一張金唱片」→「第一支金唱片單曲」 | 研究稿：〈Ruffneck〉金唱片是單曲 |
+| Sosa《Homenaje a Violeta Parra》 | 「專輯收了」→「其中收了」 | 連兩句同字開頭 |
+
+其餘逐張四問無改，研究稿逐條對過：Boulez 23 歲與音列主題化、1976 緊急狀態與 Black Ark 四軌疊錄、成人戀愛組曲與 Leon Ware、三部曲與銅管、Grieghallen 主舞台圍幕錄鼓、首張女性單飛饒舌專輯、轉向 boom-bap、Billboard 200 首位、爵士節拍讓位歌詞、首次當藝術總監、tempête 換 tempo、社會意識歌詞、Friedman 東方音階、程式化節拍與 groove、加速挑戰 Metallica、〈Gracias a la vida〉推向西語世界、Teatro Ópera 康乃馨、八位女性、土地分配、黑金屬源頭、San Quentin、死囚原型、只建立在兩個 riff、Burton 教對位、失去弟弟後的面罩、野餐菜單與字母重組、《Soul Train》主題曲、舊壓縮器、Cioran、Jones 自薦。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-049.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭幾次 0/30（傳播延遲），約三分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 7 處。
