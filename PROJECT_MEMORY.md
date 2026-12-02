@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-113、rw-114 上線（60 張，r57）
+
+- **rw-113**（Herbert Henck 2、Herbie Nichols、Hexvessel、Hieroglyphics、High Contrast、Higher Brothers、Highwoods、Hindi Zahra、Hiromi、Hong Kong Express、Hoody、Hootie、Horace Andy、Tapscott、Salgán、Hotdog、Howie B、Howlin' Wolf 2、Hozier、Hudson Mohawke、Masekela 2、Alfvén、Hujan、Hum 2、Humble Pie、Humpback Oak）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 23 張（補《》後壓字數、Howie B 鉤子改去曲序、刪無出處的 Rounder／美式流行手感／英倫入侵動機／晚期浪漫派）。
+- **rw-114**（Hunters & Collectors、Hurd 2、Hux Flux、Héctor Lavoe 2、Hüsker Dü 3、Hạc San、Ian & Sylvia、Xenakis、Ferrer 2、Ice-T、Ida Cox、Haendel、Ideal、IDLES 2、Idris Muhammad、Friedman、Markevitch、Ijahman、Ike & Tina 2、Ike Quebec、Illa J、Wilkins 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 2 張（Ideal 觀眾數、Markevitch 刪推定發行年）。寫作派工詞加「第二句《盤名》」後 QA 一次 0。
+- 無留置、無待店主處理（Friedman 卡年 1936 無出處、實為 1923–31 錄音，記在 rulings，未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{3,4}.json,kv-before-rw-11{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0（HKE「盤號」為 Dream Catalogue 誤判）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 81 次（研究 70、主線 11）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-119、rw-120 上線（60 張，r60）
 
 - **rw-119**（Sample／Brown／Manne、Joe Val、Joel Ross 2、Jogja Hip Hop Foundation、Gateway、John Carpenter 2、Carter & Bradford、John Denver 2、Digweed、Gardiner 6、John Fahey 2、John Hammond、Hartford、John Holt、John Jenkins、John Lee Hooker、Mayall、Mayer、McLaughlin、Mellencamp、Talbot）：30 張上線；主線審稿改 10 張 22 處（曲數、軌序、補《盤名》、字數）。
