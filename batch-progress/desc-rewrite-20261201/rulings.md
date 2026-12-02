@@ -915,3 +915,8 @@
 | Jule Styne《Funny Girl》 | 「編劇……一再改詞」→「一再改劇本」 | Isobel Lennart 寫劇本台詞，詞作是 Bob Merrill |
 
 其餘逐張四問無改，研究稿逐條對過：四重奏最後錄音與擴編重錄、只帶兩個音進棚、藍調與自由之間、Hartman 自認非爵士歌手與無譜一次錄成、原始療法後請回弦樂、百慕達暴風雨掌舵六小時與輪流曲序、郵差被要求唱自己的歌、Henderson 小屋與拼接單句、一千名囚犯與歌詞紙跟奏、Ira Hayes 母親的黑石、《波希米亞人》搬到東村、Burundi 鼓循環、1973 空白年、Jaco 少彈根音、Laurel Canyon 與轉向鋼琴、翠玉錄、電吉他與非洲鼓、碎石地腳步聲、電台審查人員、砍掉上百首、離線版、廁所裡寫同名曲、全部自寫、Lucha Villa 女兒、Travis 雙大鼓、兩把吉他較勁、五人都寫歌、復出舞台、22 歲首度擔綱、強勢舞台媽媽。30 張前四字互異。QA 殘留：Coltrane & Hartman、《John Prine》兩張同名盤全文無《》（寫成「這張 1963 年的合作盤」「同名首張」，照實不硬加）。
+
+### 上線（rw-043）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-043.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），約兩分鐘後 **30/30 一致**；`front-check` 首輪 29/30，Meditations 邊緣快取延遲，單張重打即為新稿 → **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
