@@ -2151,3 +2151,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-080.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` 傳播中先 13/30，再跑 **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
+
+## rw-107（30 張，經典度≥4：Frànçois & The Atlas Mountains、Fuck Buttons、Funeral Moth、Funki Porcini、Funkstörung、Future 4、Fuzön、G Herbo、G-Dragon 2、Gabin、Gabriela Ortiz、Gabriels、Gaiser、Gal Costa、Galaxie 500、Galliano、Galt MacDermot 2、Gamma Ray、Gang Starr 2、Garbage、Garth Knox、Gary Bartz 2、Burton & Corea）— r54（claude/desc-rewrite-r54）
+
+- 研究：3 支 Sonnet，WebSearch 12＋10＋11＝33 次；none 0。Pitchfork、Guardian、AllMusic、Gramophone、Last.fm、Concreteweb 403／402／521；Discogs API 本日 401；namu.wiki 擋。
+- **主線補查**（WebSearch 6 次＋維基 raw＋WebFetch，facts 標【主線補查】）：Fuzön《Saagar》（英文維基 Saagar (album)：數位錄音、〈Aankhon Ke Saagar〉jam 成形、raga Yaman、Patiala thumri、七首 raga）→ story／sound 升 ok；Future《56 Nights》（維基、RapReviews：808 Mafia／Southside、Auto-Tune 半唱半念、〈No Compadre〉合成器線、硬碟 400 首）→ sound 升 ok；Galt MacDermot《Shapes of Rhythm》（FUNKretrospect：Kilmarnock 自資、Mid-Manhattan Rhythm Section、calypso 與內省小品、〈Coffee Cold〉由來）→ story／sound 升 ok；Gary Bartz《Music Is My Sanctuary》（AllMusic 搜尋摘要：Mizell 兄弟、原始 disco、純粹派反彈）→ sound 升 ok。G-Dragon《Heartbreaker》韓文搜尋與 namu.wiki 均無專輯層級聲音描述，**聲音薄寫上線**；Funeral Moth 聲音（團方自述）、Gaiser、Galliano、Gabin、Taifa、Pluto、Funkstörung 故事薄寫。
+- 事實裁定：Future《56 Nights》監禁地寫「阿聯酋」（杜拜機場被捕、Abu Dhabi 服刑，來源互斥）；《HNDRXX》不寫 Jimi Hendrix 命名；《Monster》不寫 Pitchfork 分數；《Hair》用原名、不寫裸體官司；《Shapes of Rhythm》不寫 Gang Starr 取樣（維基名單無）；《Step in the Arena》寫 1991 年 1 月（卡單 1990，未改 seed）；Garth Knox 廠牌 Montaigne／Naïve 互斥不寫，Kurtág、Dusapin 一筆帶過；《Taifa》貝斯是 Juni Booth（舊稿 Ron Carter 屬《Uhuru》）；Galliano 受 Last Poets 影響的是 Crispin Robinson；Gabin 不寫 Di Battista；Gaiser 不寫 downtempo／VOID；Heartbreaker 不寫銷量與抄襲爭議。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 15 張 24 處（含 9 處壓字數），改動檔 `review-rw-107.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| G Herbo《Ballin Like I'm Kobe》 | 鉤子「每張混音帶都以一位死去的朋友命名，這張的 Kobe 是…」→「盤名裡的 Kobe 不是籃球明星，而是遇害的朋友 Jacobi D. Herring。」；第二句補盤名；刪 theMind／Sonta 副歌句壓回 213 | 「每張都以死去朋友命名」研究稿無出處 |
+| Gabin《Gabin》 | 刪「打進義大利榜第 3 名」；補《Gabin》 | 研究稿無此榜位，且屬單曲榜位雜項 |
+| Galaxie 500《On Fire》 | 「這是紐約三人組的第二張」→「《On Fire》是這支三人組的第二張」 | 樂團是哈佛同學在麻州組成，紐約只是錄音地（Kramer 的 Noise New York） |
+| Galliano | 刪 Talkin' Loud 廠牌、口語詩重複、lounge | 以專輯為主；壓字數 |
+| Gabriels、Gaiser、Galaxie 500、Galliano、Shapes of Rhythm、Gamma Ray、Hard to Earn、Step in the Arena、Garbage、Music Is My Sanctuary、G Herbo | 第二句「這是…」→「《盤名》是…」 | 寫作層 11 張第二句漏盤名 |
+| Gabriels、Gaiser、Shapes of Rhythm、Gamma Ray、Hard to Earn、Garbage、Music Is My Sanctuary | 各刪一個次要子句壓回 240 內（〈If You Only Knew〉、M_nus 熱潮、爵士轉 funk 重述、〈Afterlife〉獻詞、尊重主題、怪異音效、Mizell 製作重述） | 補盤名後超字數 |
+
+其餘逐張四問無改，研究稿逐條對過：舊禮拜堂殘響、Weatherall 推向四拍、自稱 Extreme Doom、二手店與色情薄膜唱片取樣、Björk／Wu-Tang 混音後五年、阿聯酋 56 天、Future Hendrix 分身、《Honest》失利後、Big Rube 獨白、錄音室 jam 成形、對首張無共鳴、六歲入行〈A Boy〉、Scofield 貝斯手＋chill room DJ、亮粉革命、Sounwave、冷乾單色極簡 techno、Gil 與 Veloso 流亡歸來、三天錄大半張、口語詩＋reggae＋dub、total funk show、自資廠牌器樂唱片、Hansen 八年來首度專職主唱、Premier 不耐 jazz-rap 標籤、冷門黑膠挖掘、MTV 只播一次的影帶、Knox 首演〈Loop〉、Mizell 控制台、NTU Troop 第一卷、慕尼黑深夜即興。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-107.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
