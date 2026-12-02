@@ -900,3 +900,51 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-038.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
+
+## rw-053（30 張，經典度≥4：Otis Redding 8、Otto Klemperer 4、Pet Shop Boys 5、Pavement 4、OutKast 2、Pentagram 2、Oxmo Puccino、Pablo Casals、Pankrti、Pata Negra、Peggy Lee）— r27（claude/desc-rewrite-r27）
+
+- 研究：3 支 Sonnet，WebSearch 6＋15＋5＝26 次；none 無。thin：Immortal story、Mahler 2 sound、Brahms 1 story、Casals story、Summer Babe story／sound、Pentagram 兩張、Actually sound、Brighten sound。
+- **主線補查**（extended 搜尋 2 次＋WebFetch Pulse／Večer／VinylRoute）：Pankrti《Državni ljubimci》補到 reggae、較柔的 new wave 製作、被審查掉的政治概念專輯構想 → story／sound ok；Pata Negra 補到 Raimundo 在 bulería 上彈藍調、Rafael 主唱 → sound ok。Pulse「全體樂評選年度專輯」與斯洛維尼亞樂評嚴苛相衝，只寫 Džuboks／南斯拉夫年度最佳。
+- 事實裁定：兩張《Dictionary of Soul》是**重複卡**（complete & unbelievable… 與 the dictionary of soul），兩篇分角度寫（構成與聲音／製作人時期與 Stax 錄音分工），**重複卡留給店主／本機處理**；《King & Queen》寫成雙人專輯；《Pain in My Heart》不寫 Wexler 發行協議與 Toussaint 提告；Klemperer Fidelio 不寫錄音月份、Brahms 安魂曲不寫「近乎停滯」「五個時段」、Brahms 1 不寫腦瘤髖骨；Casals 寫 1936、1937 兩次錄音；OutKast 不寫「第一張鑽石」；Oxmo 不寫面具；Pankrti 不寫 Igor Vidmar 徽章事件；Pata Negra 不寫外請樂手；Crooked Rain 不寫 Lollapalooza；《Summer Babe》照 1991 年 7 吋單曲寫（卡單年 1993 是《Westing》合輯年，未改 seed）；Pentagram《Relentless》寫 1985 首作、1993 改名；PSB 不寫 Elvis 特輯、Being Boring 悼友、隔年出櫃、West End Girls 消失的主歌。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 28 處，改動檔 `review-rw-053.json`）
+
+QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這張…的專輯」帶過）、Wowee Zowee「B 面」、Soul Album 鉤子「版本」。
+
+| key | 改動 | 依據 |
+|---|---|---|
+| complete & unbelievable: the otis redding dictionary of soul | 「這是 Otis Redding 1966 年的最後一張個人錄音室專輯，常被視…」→「《Dictionary of Soul》是 Otis Redding 196…」 | 補《》盤名 |
+| complete & unbelievable: the otis redding dictionary of soul | 「他與 Steve Cropper、Isaac Hayes 合寫」→「他與 Steve Cropper 等人合寫」 | 字數 |
+| complete & unbelievable: the otis redding dictionary of soul | 「M.G.'s 與 Memphis Horns 的伴奏柔韌有肌肉；」→「Booker T. & the M.G.'s 伴奏；」 | 簡稱補全名；「柔韌有肌肉」修辭 |
+| the dictionary of soul | 「這是 Otis Redding 1966 年的靈魂樂專輯，也是他最後一張個人…」→「《Dictionary of Soul》是 Otis Redding 196…」 | 補《》盤名、M.G.'s 補全名 |
+| king & queen | 「班底是 M.G.'s 與 Memphis Horns；」→「班底是 Booker T. & the M.G.'s；」 | 簡稱補全名（字數） |
+| the dock of the bay | 「這是 Otis Redding 1968 年的第一張遺作專輯」→「《The Dock of the Bay》是 Otis Redding 19…」 | 補《》盤名 |
+| the great otis redding sings soul ballads | 「這是 Otis Redding 1965 年的第二張專輯」→「《Sings Soul Ballads》是 Otis Redding 196…」 | 補《》盤名 |
+| the great otis redding sings soul ballads | 「錄音期間換上雙軌錄音機，立體聲把樂器分在左右聲道。」→「」 | 錄音機軌數屬雜項 |
+| the soul album | 「改唱成自己的版本。」→「改唱成自己的歌。」 | 鉤子「版本」字樣 |
+| beethoven: fidelio | 「整齊如一人」→「整齊一致」 | 比喻 |
+| brahms: ein deutsches requiem | 「錄下 Brahms 這部作品」→「錄下 Brahms《德意志安魂曲》」 | 補《》 |
+| mahler: symphony no. 2 resurrection | 「1907 年 Otto Klemperer 憑著這紙推薦，到布拉格新德意志劇…」→「這是 Otto Klemperer 在倫敦帶 Philharmonia 樂團…」 | 第二句改講這是什麼唱片 |
+| brahms: symphony no. 1 | 「Brahms 第一號交響曲」→「Brahms《第一號交響曲》」 | 補《》 |
+| dvořák: cello concerto / bruch: kol nidrei | 「Pablo Casals 的德弗札克，」→「Pablo Casals 的德弗札克《大提琴協奏曲》，」 | 補《》 |
+| dvořák: cello concerto / bruch: kol nidrei | 「協奏曲的速度有些段落比慣例快、有些更慢，時而極自由、時而嚴謹；」→「協奏曲的速度時快時慢，時而極自由、時而嚴謹；」 | 字數 |
+| blues de la frontera | 「這是 Raimundo 與 Rafael Amador 以 Pata Neg…」→「《Blues de la frontera》是 Raimundo 與 Raf…」 | 補《》盤名 |
+| blues de la frontera | 「這也是兩兄弟一起錄的最後一張。」→「」 | 字數 |
+| crooked rain, crooked rain | 「這張 1994 年的專輯常被視為」→「1994 年的《Crooked Rain, Crooked Rain》常被視為」 | 補《》盤名 |
+| crooked rain, crooked rain | 「旋律多以開闊的大調收尾，歌曲直接好入口，轉接處保留鬆散粗糙的線頭，比首作溫暖…」→「歌曲直接好入口，轉接處仍鬆散粗糙。」 | 「線頭」比喻；字數 |
+| brighten the corners | 「這張 1997 年的專輯盤名」→「1997 年的《Brighten the Corners》盤名」 | 補《》盤名 |
+| brighten the corners | 「〈Blue Hawaiian〉是一段風琴狂歡，」→「」 | 字數；「狂歡」修辭 |
+| wowee zowee | 「這張 1995 年的專輯」→「1995 年的《Wowee Zowee》」 | 補《》盤名 |
+| wowee zowee | 「部分是前作落選曲重錄；Stephen Malkmus 主張連 B 面曲也收進來。」→「部分是前作落選曲重錄。」 | B 面屬雜項 |
+| be forewarned | 「這是 doom metal 樂團 Pentagram」→「《Be Forewarned》是 doom metal 樂團 Pentagram」 | 補《》盤名 |
+| black coffee | 「1956 年加錄的幾首換了一組人，加進豎琴、吉他與顫音琴。」→「」 | 版本差異不寫 |
+| the dictionary of soul | 「Hayes 則替」→「Hayes 替」 | 字數 |
+| the dictionary of soul | 「常用哼的把樂句」→「常哼著把樂句」 | 字數 |
+| please | 「是英國二人組在美國唯一的白金專輯」→「是這個英國二人組的首張專輯」 | 第二句講銷量改講是什麼 |
+
+其餘逐張四問無改。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-053.json`；30 張 30 鍵 `wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
