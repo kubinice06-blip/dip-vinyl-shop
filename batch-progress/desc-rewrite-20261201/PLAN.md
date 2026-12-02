@@ -161,8 +161,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-114 | 經典度≥4（Hunters & Collectors … Immanuel Wilkins） | 30 | | |
 | rw-115 | 經典度≥4（Immortal Technique … Isis） | 30 | | |
 | rw-116 | 經典度≥4（Israel Vibration … James Booker） | 30 | | |
-| rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | | |
-| rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | | |
+| rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | r59 | |
+| rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | r59 | |
 | rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | | |
 | rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | | |
 | rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | | |
