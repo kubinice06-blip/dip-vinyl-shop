@@ -48,6 +48,11 @@
     "text": "舊簡介提到的 Eurythmics〈There Must Be an Angel〉重製曲確實收在本作，但本組未能查到其曲長與製作細節的可靠來源（只見舊簡介一家之言），建議不要寫 9 分 17 秒。",
     "src": "https://musicbrainz.org/release-group/63fdd530-2b6e-32da-a22f-4465c635a86d",
     "block": "sound"
+   },
+   {
+    "text": "AllMusic 的 Steve Huey 評本作「explores more down-tempo territory and concentrates more on creating texture with his mixes」，也就是比首作更偏向 down-tempo、更著重用混音堆質地。",
+    "src": "https://en.wikipedia.org/wiki/Fantastic_Plastic_Machine_(musician)",
+    "block": "sound"
    }
   ],
   "coverage": {
@@ -55,7 +60,7 @@
    "story": "thin",
    "sound": "ok"
   },
-  "notes": "必查清單：日文搜尋一次（ナタリー等）沒有找到本盤專題；Tower.jp 與 AllMusic、Pitchfork、CDJournal 皆 403／無法抓取（Tower、HMV 商品頁未能讀）；ja 維基只有出道年表，本盤無專頁；Discogs API 現需 token 無法用；en 維基與 Tinnitist 有聲音描述。story 塊 thin：查不到田中對本盤概念的自述。舊簡介「星號遮住廠牌名」「小西康陽掛名廠牌製作人」「9 分 17 秒」等皆沒找到可靠來源，不要沿用，也不要拿廠牌當主體。聲音可寫：渋谷系底、森巴取樣、巴薩諾瓦節奏、go-go、迪斯可天后人聲、house 與 northern／Philly soul 影響。主線若要補 story，請再做 extended 日文搜尋或讀 Tower／HMV 商品頁。"
+  "notes": "必查清單：日文搜尋兩次（ナタリー等、ルクス關鍵字）都只回英文維基轉載，沒有找到本盤專題；Discogs 頁 403；Tower.jp 與 AllMusic、Pitchfork、CDJournal 皆 403／無法抓取（Tower、HMV 商品頁未能讀）；ja 維基只有出道年表，本盤無專頁；Discogs API 現需 token 無法用；Wikipedia 另有 Huey 引言；en 維基與 Tinnitist 有聲音描述。story 塊 thin：查不到田中對本盤概念的自述。舊簡介「星號遮住廠牌名」「小西康陽掛名廠牌製作人」「9 分 17 秒」等皆沒找到可靠來源，不要沿用，也不要拿廠牌當主體。聲音可寫：渋谷系底、森巴取樣、巴薩諾瓦節奏、go-go、迪斯可天后人聲、house 與 northern／Philly soul 影響。主線若要補 story，請再做 extended 日文搜尋或讀 Tower／HMV 商品頁。"
  },
  {
   "key": "farmers manual|explorers_we",
@@ -356,5 +361,222 @@
    "sound": "ok"
   },
   "notes": "舊簡介問題：(1) 榜位與除名敘事在英文維基自相矛盾（一處說因價格未能上榜，一處說升到第 12 名後被除名），「第 12 名」「估計虧損 2000 英鎊」只在英文維基專輯頁有，無獨立出處，寫作不要寫。(2) 銷量也有分歧：Louder 說六萬張以上，維基 Faust 頁說十萬以上、BPI 銀唱片認證；不要寫確切數字。(3) 定價 49 便士（專輯頁、Louder）與 48 便士（Faust 頁）有分歧，寫 49 便士只當一句故事。(4) 地點：專輯頁寫 Wümme, Bremen，Louder 寫 Hamburg 鄉間，Sound on Sound 寫漢堡郊外的學校；寫「德國鄉間」較安全。(5)「The Wire 稱本作展現了聲音拼貼藝術的最佳表現」有出處，但屬 1998 年榜單（非多年後隨口一說）。(6) 封面設計：Bridget Riley 一說可疑，不要寫。曲名 J'ai Mal Aux Dents／Flashback Caruso 是第 1 版原版的標題嗎有疑：原版無題，Louder 用的是後來重發的標題，若寫曲名請註明為重發版標題或不提。"
+ },
+ {
+  "key": "fear|the record",
+  "artist": "Fear",
+  "album": "The Record",
+  "facts": [
+   {
+    "text": "《The Record》是洛杉磯龐克樂團 Fear 的首張專輯，1981 年 12 月於洛杉磯 Sound City Studios 錄製，1982 年 5 月 16 日由 Slash Records 發行，Gary Lubow 製作；被視為 1980 年代洛杉磯 hardcore 場景的經典、也常被認為是樂團最佳作。",
+    "src": "https://en.wikipedia.org/wiki/The_Record_(Fear_album)",
+    "block": "what"
+   },
+   {
+    "text": "Slash 社長 Bob Biggs 在 1981 年看過其妻 Penelope Spheeris 拍的紀錄片《The Decline of Western Civilization》後簽下 Fear；片中樂團以辱罵挑釁觀眾，台下有人爬上台打架。",
+    "src": "https://en.wikipedia.org/wiki/Fear_(band)",
+    "block": "story"
+   },
+   {
+    "text": "1981 年萬聖夜 John Belushi 促成 Fear 上《Saturday Night Live》，台下衝撞者在片場鬧場，演出被提早中斷，造成約兩萬美元損失，部分夜店此後不再訂他們。",
+    "src": "https://en.wikipedia.org/wiki/Fear_(band)",
+    "block": "story"
+   },
+   {
+    "text": "錄音時的陣容：主唱兼節奏吉他 Lee Ving、主奏吉他 Philo Cramer、貝斯 Derf Scratch、鼓手 Spit Stix；Ving 與 Cramer 合寫〈Let's Have a War〉與〈We Destroy the Family〉。",
+    "src": "https://en.wikipedia.org/wiki/Fear_(band)",
+    "block": "what"
+   },
+   {
+    "text": "Debaser 樂評：整張是「lightning-fast」的短曲，十五首、每首約一到兩分半；Fear 被稱為加州 hardcore 浪潮裡最髒最兇的樂團之一，並加入了藍調與爵士元素，像一種『pre-crossover』。",
+    "src": "https://en.debaser.it/fear/the-record/review",
+    "block": "sound"
+   },
+   {
+    "text": "Debaser 描述：〈Beef Boloney〉先以單把吉他慢慢起頭，再炸成狂暴的副歌與失真；〈Camarillo〉有西班牙風的吉他獨奏；〈I Don't Care About You〉近乎旋律性、鼓放在最前面；〈New York's Alright If You Like Saxophones〉裡的薩克斯風獨奏據稱是 Lee Ving 自己吹的（各來源對薩克斯風手說法不一）。",
+    "src": "https://en.debaser.it/fear/the-record/review",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 的 Mark Deming 給 4.5／5 星，說它像是「the punk equivalent of the movie Animal House」；Robert Christgau 給 C+（說 Ving 唱得像 Punk Brother）。Kurt Cobain 把它列進自己的前 50 專輯；Duff McKagan 說後台上台前仍放這張；〈Let's Have a War〉進了《Repo Man》原聲帶。",
+    "src": "https://en.wikipedia.org/wiki/The_Record_(Fear_album)",
+    "block": "after"
+   },
+   {
+    "text": "2012 年新陣容重錄為《The Fear Record》（The End Records），評價多半負面；2022 年 Fear 從 Warner 手中收回《The Record》母帶版權。",
+    "src": "https://en.wikipedia.org/wiki/The_Record_(Fear_album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "注意：舊簡介「原想找 15 至 20 人，最後來了 35 至 40 人」「舞台監督遭南瓜擲中」「中斷在〈Let's Have a War〉」本組沒找到可靠出處（英文維基只說鬧場、被切斷、兩萬美元損失），舊簡介整段 SNL 細節請勿沿用，且 SNL 故事是專輯發行前半年的事，不是這張專輯。「半年後首張專輯才上市」成立（1981-10-31 → 1982-05-16）。「專輯 1981 年 12 月錄製」成立。Michigan Daily 1982 年評論（digital.bentley.umich.edu）WebFetch 403，只見搜尋摘要（『製作人馴服了 Lee Ving 的教官式吼唱』），未列為 facts；『Zappa-heads』『laundry list』一類出處不明的說法也未列入。薩克斯風手說法分歧：維基列 David Urquitti，Debaser 說 Lee Ving，Sputnik 列 Derf Scratch，寫作時不要寫誰吹。Slash Records 先簽約、Decline 紀錄片是這張專輯的真正前情。Cream 1982（J. Kordosh）文章本文抓不到，Sputnik／AllMusic 403。"
+ },
+ {
+  "key": "federico aubele|gran hotel buenos aires",
+  "artist": "Federico Aubele",
+  "album": "Gran Hotel Buenos Aires",
+  "facts": [
+   {
+    "text": "Federico Aubele 生於布宜諾斯艾利斯、12 歲開始玩音樂；《Gran Hotel Buenos Aires》是他的首作，2004 年 2 月由 Thievery Corporation 創辦的 Eighteenth Street Lounge（ESL Music）發行，Thievery Corporation 製作。",
+    "src": "https://en.wikipedia.org/wiki/Federico_Aubele",
+    "block": "what"
+   },
+   {
+    "text": "Aubele 2001 年在布宜諾斯艾利斯寫出 demo，把 dub 與 reggae 混進拉丁味和原聲吉他，寄給海外廠牌，ESL（Thievery Corporation 的廠牌）最有興趣。專輯後來是製作在華盛頓、在柏林打磨：他前後約九次往返華盛頓、歷時約十四個月，預算因此上升。",
+    "src": "https://www.pagina12.com.ar/diario/suplementos/no/12-1775-2005-07-07.html?mobile=1",
+    "block": "story"
+   },
+   {
+    "text": "錄音時一位阿根廷歌手因為簽證兩度被拒，只好在布宜諾斯艾利斯另錄；Aubele 的母親用無伴奏方式唱探戈〈Malena〉，後面接上現代化的伴奏。專輯 2004 年先在歐洲與美國上市，2005 年才進阿根廷。",
+    "src": "https://www.pagina12.com.ar/diario/suplementos/no/12-1775-2005-07-07.html?mobile=1",
+    "block": "story"
+   },
+   {
+    "text": "All About Jazz 描述聲音是 flamenco、tango、reggae、dub、拉丁味 hip-hop 與帶 bandoneon 的民謠混成，全部架在強調節拍的 groove 與有回響的迴聲上，整體情緒是浪漫而溫暖。",
+    "src": "https://www.allaboutjazz.com/gran-hotel-buenos-aires-federico-aubele-eighteenth-street-lounge-music-review-by-aaj-staff",
+    "block": "sound"
+   },
+   {
+    "text": "Aubele 的吉他貫串全張，多半驅動重複的 groove，偶爾加上漣漪般偏離中心的點綴；另有帶 reggae 味的鍵盤、bandoneon、濃密的合成器與打擊樂層次；〈Salvación〉用雙聲道吉他，聽起來像民謠般自然。",
+    "src": "https://www.allaboutjazz.com/gran-hotel-buenos-aires-federico-aubele-eighteenth-street-lounge-music-review-by-aaj-staff",
+    "block": "sound"
+   },
+   {
+    "text": "人聲主要交給客座歌手：Sumaia 以氣音與輕盈高音開頭與收尾，在〈Besos De Sal〉走進爵士女伶的路數；Gabriela Maiaru 在〈Postales〉〈Esta Noche〉夢幻帶惆悵；La Susi 也參與；Aubele 本人只唱〈Salvación〉，嗓音不炫技，但脆弱與克制適合這首歌。",
+    "src": "https://www.allaboutjazz.com/gran-hotel-buenos-aires-federico-aubele-eighteenth-street-lounge-music-review-by-aaj-staff",
+    "block": "sound"
+   },
+   {
+    "text": "Minnesota Daily 說核心是拉丁民謠吉他、輕盈旋律，trip-hop 節拍與厚重低音賦予專輯性格，Thievery Corporation 的製作加入冷靜的 chill-out 氛圍；音樂柔軟細緻、織體卻很講究，帶爵士、dub 與電子的細微色彩。",
+    "src": "https://mndaily.com/214262/arts-entertainment/sultry-sounds-south-america",
+    "block": "sound"
+   },
+   {
+    "text": "〈Esta Noche〉被用在影集《Alias》第 8 集與《The L Word》第二季一集；Thievery 另邀 Aubele 在美國巡演（含 Coachella）擔任貝斯手。",
+    "src": "https://es.wikipedia.org/wiki/Federico_Aubele",
+    "block": "after"
+   },
+   {
+    "text": "Aubele 事後說第二張（由 Kid Loco 在巴黎製作）更複雜、電吉他與節拍更繁；首作則多是原聲吉他，帶 dub、reggae 與拉丁影響。",
+    "src": "https://www.pagina12.com.ar/diario/suplementos/no/12-1775-2005-07-07.html?mobile=1",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介核對：「經濟危機那年搬柏林」——英文維基寫 2002 年搬柏林、Página12 寫 2001 年在布宜諾斯艾利斯寫 demo（阿根廷危機 2001 年底），搬家年份有分歧，不要寫成『危機那年』。「ESL 是華盛頓特區 Thievery Corporation 1996 年創辦」ESL 官網寫 1996 年由 Eric Hilton 與 Rob Garza 成立，成立。「他把 demo 用電子郵件寄給 ESL」成立（英文維基與西班牙維基）。「人聲五位歌手」不成立：AAJ 只列 Sumaia、Gabriela Maiaru、La Susi 與 Aubele 本人，加上母親唱〈Malena〉；舊簡介「小號」「邦戈鼓與康加鼓」本組沒找到出處，不要沿用，ES 維基說發行年 2003 vs 2004 有分歧，採 2004。AAJ 把歌手名拼作 Gabriela Maiaru，舊簡介作 Gabriela Mairu，採 Maiaru。"
+ },
+ {
+  "key": "feist|metals",
+  "artist": "Feist",
+  "album": "Metals",
+  "facts": [
+   {
+    "text": "《Metals》是加拿大創作歌手 Feist 的第四張專輯，2011 年 9 月底至 10 月初在歐美陸續由 Arts & Crafts、Cherrytree、Polydor 發行；在《The Reminder》巡演後她說自己「情感上耳聾（emotionally deaf）」、停止玩音樂約兩年，大部分歌是巴黎住過一段時間後寫的。",
+    "src": "https://en.wikipedia.org/wiki/Metals_(album)",
+    "block": "story"
+   },
+   {
+    "text": "標題部分受 Charles C. Mann 的書《1491》啟發；Feist 形容目標是『modern ancient』——新舊樂器並用；歌詞常用自然意象，談死亡與孤獨，音樂汲取爵士、藍調與民謠。",
+    "src": "https://en.wikipedia.org/wiki/Metals_(album)",
+    "block": "story"
+   },
+   {
+    "text": "歌曲先在多倫多一個沒有窗戶的排練室編好，她不想在那裡錄，改到加州 Big Sur 一棟租來的房子／海邊木造穀倉裡錄：空曠的木頭空間、光線灑進來、兩端各一座柴爐，從兩座山間看得見海，每晚太陽就落在那裡。Feist 說：「很難再找到這麼完美的地方。」",
+    "src": "https://www.thenationalnews.com/arts-culture/music/feist-s-latest-album-emerges-from-solitude-found-in-a-big-sur-barn-1.464604",
+    "block": "story"
+   },
+   {
+    "text": "製作團隊是 Feist、Chilly Gonzales、Mocky 與 Valgeir Sigurðsson（Björk 的合作者）；參與者還有鍵盤手 Brian LeBarton 與打擊樂手 Dean Stone。主要錄音約在 2011 年 2 至 3 月進行，樂團在 Big Sur 先錄好基本軌（維基資訊框與正文時間不一致）。",
+    "src": "https://en.wikipedia.org/wiki/Metals_(album)",
+    "block": "story"
+   },
+   {
+    "text": "基本軌完成後，製作團隊找來灣區的 Real Vocal String Quartet（小提琴 Alisa Rose、Irene Sazer，中提琴 Dina Maccabee，大提琴 Jessica Ivry），原本只用在幾首，最後出現在超過半張專輯；Feist 事先構思好弦樂，只給鬆散指示，例如要琶音哪個音階，樂手即興補上。",
+    "src": "https://www.pastemagazine.com/music/feist/real-vocal-string-quartet-feists-secret-weapon",
+    "block": "sound"
+   },
+   {
+    "text": "四位弦樂手同時也唱歌，五個人圍著麥克風，Feist 像合唱指揮；〈Caught a Long Wind〉的弦樂有暈眩感，〈The Circle Married the Line〉以疊起來的弦樂和聲加輕聲人聲撐起平靜的氣氛。",
+    "src": "https://www.pastemagazine.com/music/feist/real-vocal-string-quartet-feists-secret-weapon",
+    "block": "sound"
+   },
+   {
+    "text": "Feist 說這些歌「比我以前做的任何東西都更像一張專輯」，目標是寫出「八十歲還能帶在身邊的歌」。",
+    "src": "https://www.thenationalnews.com/arts-culture/music/feist-s-latest-album-emerges-from-solitude-found-in-a-big-sur-barn-1.464604",
+    "block": "story"
+   },
+   {
+    "text": "Metacritic 81／100；Pitchfork 7.7／10、Spin 7／10；《紐約時報》與 Globe and Mail 都把它選為 2011 年最佳專輯之一。首週在美國賣約 38000 張，Billboard 200 第 7 名，是她第一張美國前十；2012 年拿下加拿大 Polaris Music Prize、獲 BRIT Awards 最佳國際女歌手提名。",
+    "src": "https://en.wikipedia.org/wiki/Metals_(album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介核對：「Colin Stetson 與 Broken Social Scene 一脈成員」本組查不到出處（維基與商品／採訪都只列 Gonzales、Mocky、Sigurðsson、LeBarton、Stone 與 RVSQ），不要沿用。「Polaris 是創辦以來首位獲獎的女性」未查證（Polaris 2007 年起有 Final Fantasy、Caribou、Feist 等，女性得主一事本組沒查到，請不要寫；若要寫請再核）。「就地搭起臨時的錄音場地」「部分工作在多倫多收尾」成立於 SPIN／National 的摘要。「10 月 4 日由 Arts & Crafts 等三家推出」：北美 10 月 4 日，歐洲 9 月 30 日，成立。Big Sur 地點說法有「barn」與「rented house」兩種，二者可能是同一處不同描述，寫作可寫『海邊的木造老屋』或避免定義。曲目表不進 facts。"
+ },
+ {
+  "key": "feist|the reminder",
+  "artist": "Feist",
+  "album": "The Reminder",
+  "facts": [
+   {
+    "text": "《The Reminder》是 Feist 的第三張專輯，2007 年 4 月 23 日先在北美以外發行、5 月 1 日在美加上市；接在《Let It Die》（2004）之後，PopMatters（Christian John Wikane，2007 年 4 月 30 日）形容比前作更有機、更樸素、不那麼光滑，Feist 的人聲更多樣更有自信。",
+    "src": "https://popmatters.com/feist-the-reminder-2496211029.html",
+    "block": "what"
+   },
+   {
+    "text": "錄音地點是巴黎近郊 Seine 河畔的一棟老莊園（Studio La Frette），地下室是錄音室，樓上客廳與起居室也都拉了線錄音；Feist 在這裡待了約兩週半（亦有來源說不到兩週），曲子之前在柏林的公寓裡花數週磨出來。",
+    "src": "https://www.pastemagazine.com/music/feist/leslie-feist-lets-it-bleed",
+    "block": "story"
+   },
+   {
+    "text": "製作人是 Chilly Gonzales 與 Renaud Letang，Mocky 與 Jamie Lidell 等朋友一起住進去；Feist 的現場樂團成員 Bryden 與 Jesse Baird、Julian Brown、Afie Jurvanen 也參與。",
+    "src": "https://www.pastemagazine.com/music/feist/leslie-feist-lets-it-bleed",
+    "block": "story"
+   },
+   {
+    "text": "Feist 說『重要的是錄到人們同在一個房間裡一起演奏』：樂手不靠耳機隔開，而是在同一空間；吉他擴大器、鋼琴、顫音琴、風琴分散在各房間，兩套鼓放在另一間，直立貝斯放在走廊借自然共鳴，窗戶開著，麥克風彼此收進對方的聲音；〈So Sorry〉〈The Water〉等是沒有疊錄的第一次錄音。",
+    "src": "https://www.pastemagazine.com/music/feist/leslie-feist-lets-it-bleed",
+    "block": "sound"
+   },
+   {
+    "text": "工程師 Renaud Letang 在 Sound On Sound 說：貝斯、鼓、鋼琴、吉他與參考人聲在 La Frette 一起跟著節拍器現場錄，用 1972 年的 Neve A646 調音台與 Neumann M49、U67 等老麥克風；銅管也在這裡錄；弦樂、班祖琴與〈1234〉的人聲在多倫多 Woodshed Studio 疊錄；他整張錄音與混音「完全沒用外掛（plug-in）」。〈1234〉混音時他拿掉一些銅管，因為『奶油太多了』。",
+    "src": "https://www.soundonsound.com/techniques/secrets-mix-engineers-renaud-letang",
+    "block": "sound"
+   },
+   {
+    "text": "PopMatters 列出的聲音：原聲吉他與毛躁的電吉他、鋼琴、風琴、顫音琴、班祖琴（Feist）、鈴鼓與鐘、銅管、手風琴、弦樂、一個「town hall」風格的合唱團，以及〈The Park〉裡的鳥鳴現場錄音；〈So Sorry〉是只有吉他與人聲的低聲開場，〈I Feel It All〉歡快，〈The Water〉哀歌式（Mocky 共同製作）。",
+    "src": "https://popmatters.com/feist-the-reminder-2496211029.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Sealion〉改編自 Nina Simone 1964 年的〈See Line Woman〉；〈1234〉由 Sally Seltmann 作曲，2007 年 9 月被用在第三代 iPod nano 廣告，推進英國與美國榜單前十（Billboard Hot 100 第 8 名）。",
+    "src": "https://en.wikipedia.org/wiki/The_Reminder",
+    "block": "after"
+   },
+   {
+    "text": "Metacritic 79／100；Pitchfork 8.8／10（Ryan Dombal）、Entertainment Weekly A、Spin 4／5、Uncut 4／5；2008 年拿下 Juno Awards 年度專輯與流行專輯，並獲葛萊美提名。",
+    "src": "https://en.wikipedia.org/wiki/The_Reminder",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊簡介核對：「巴黎老莊園朋友合宿兩週」成立（兩週到兩週半，有分歧）；「兩百年歷史」與 SOS 的『100 年』與其他報導的『19 世紀』（約 150+ 年）不一致，不要寫年數。「Gonzales、Jamie Lidell 等陪她住進去」成立。「專輯 2007 年 4 月先在歐洲發行」成立（北美以外 4/23）。「播出當月賣出 24.9 萬份」「最高 Billboard 200 第 16 名」「四項葛萊美提名」本組沒找到出處，不要沿用。維基專輯頁寫錄音 2006 年 3 月，與其他來源 2006 年冬／春也許一致，寫作避免月份。AllMusic 與 Pitchfork 全文未能抓到。〈1234〉是主角但本組以整張聲音為重，寫作避免只寫廣告。"
  }
 ]
