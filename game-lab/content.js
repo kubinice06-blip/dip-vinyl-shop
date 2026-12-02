@@ -247,10 +247,55 @@
   // v6 試玩捷徑（店主 11-28 試玩用；ui.js tryKit）：只在預覽站（*.pages.dev）或網址帶 ?try=1 出現，正式站看不到。
   //   畫面左上角半透明「試玩」小鈕 → 小面板：一顆鈕直接到一個改過的地方（店主 11-30：店內背景音樂、熟客切磋、市集挖寶攤、王牌獨立一格、老闆第一次來客提示、跳過序章）。{x} 由畫面代入
   //   v6 第 2 段（聲望不補滿＋飲料攤、耐聽第 1 位起；C.repWear）的五顆（sec2），第 1 段那六顆留在最下面（sec1）
-  //   v6 第 3 段（王牌＝輔助牌出貨；sec3）排最上面：輔助牌直接開打、每張 debuff 一顆、王牌差一點升級／直接 Lv3、開局 5 張、挑王牌；順序 sec3 → sec2 → sec0（手牌排法）→ sec1
+  //   v6 第 3 段（王牌＝輔助牌出貨；sec3）：輔助牌直接開打、每張 debuff 一顆、王牌差一點升級／直接 Lv3、開局 5 張、挑王牌
+//   v6 第 4 段（sec4）排最上面；順序 sec4 → sec3 → sec2 → sec0（手牌排法）→ sec1
   // ===================================================================
   C.tryKit = {
     ui: {
+      // v6 第 4 段（熟客冷知識 C.trivia＋新發燒配件 C.gear2；sec4）排最上面：熟客講冷知識／第一次見面保證／三種來源；新配件一件一顆直接開打（{name}＝配件名、{desc}＝說明、how_<id>＝怎麼觸發）；三件組合；說明框；菁英獎勵
+      sec4: '第 4 段：冷知識與新配件',   // relic（試玩面板：新發燒配件）
+      tv: '熟客講冷知識',
+      tvSub: '叫一位熟客來講一段，點他看下一句',
+      tvGo: '{name}進店了，點他看下一句。',
+      tvFirst: '第一次見面保證',
+      tvFirstSub: '重來第一次點熟客：招呼＋你王牌那張',
+      tvFirstGo: '小魚第一次見面：招呼＋你王牌那張的冷知識',
+      tvSrc: '冷知識三種來源',
+      tvSrcSub: '每按一次換：你包包／架上那張／他帶的',
+      tvSrcGo: '這次講{src}，點{name}看下一句。',
+      srcBag: '你包包那張',
+      srcShelf: '他停那箱架上那張',
+      srcOwn: '他自己帶來的',
+      tvOff: '冷知識關著（網址有 trivia=0）。',
+      tvFail: '冷知識載不到，等一下再按。',
+      gear: '{name}：直接開打',
+      gearSub: '{desc}',
+      gearGo: '帶著「{name}」開打：{how}',
+      how_monitor: '他第一次唬你那手，扣他 2',
+      how_loupe: '直接打菁英：開場他 −2',
+      how_mat: '手牌換大星，讓他剋不動你',
+      how_brush: '直接打菁英：他牌組少一張',
+      how_tube: '開打他的聲望就 −1',
+      how_gauge: '他第一次扣你，品味少算 1',
+      how_preamp: '連剋兩手，第二手多扣 1',
+      how_rack: '已算贏 4 位：打贏這場上限 +1',
+      how_cabinet: '配件補滿三件：剋中多扣 1',   // relic（試玩面板：音響櫃）
+      how_diamond: '剋中多扣 2，被剋也多扣 2',
+      how_washer: '手牌有張聽膩：用它剋中多扣 3',
+      combo: '三件組合開打',
+      comboSub: '每按一次換：削弱三件／條件三件／混搭',
+      comboGo: '{set}：{names}',
+      comboA: '削弱三件',
+      comboB: '條件三件',
+      comboC: '混搭三件',
+      box: '配件說明框',   // relic（試玩面板：新發燒配件）
+      boxSub: '新配件 11 件：說明、灰字、唱片架進度',   // relic（試玩面板：新發燒配件）
+      boxTitle: '新發燒配件',   // relic（試玩面板：新發燒配件）
+      rew: '菁英獎勵挑一件',
+      rewSub: '直接開打菁英，打贏挑配件（有一件新的）',   // relic（試玩面板：新發燒配件）
+      rewGo: '打贏這位菁英，領獎挑一件（有一件新的）',
+      gearOff: '新配件關著（網址有 gear2=0）。',   // relic（試玩面板：新發燒配件）
+      gearFail: '湊不出這件要的手牌，換下一位再按。',
       chip: '試玩',
       title: '試玩捷徑',
       close: '收起',
@@ -387,6 +432,37 @@
     relicPool: ['obi', 'testpress', 'stylus', 'dustcover', 'cleaner']
   };
   C.relicShop = { pool: ['boost_c', 'boost_o', 'boost_h'] };     // 櫃檯只賣三件屬性加成（D §6）
+  // v6 第 4 段 gear2：新發燒配件 11 件（店主 11-28 第 5 條「參考其他 roguelike 或卡牌遊戲」、12-01「朝 debuff 想」；設計與量測 scratchpad v6/s4/design.md B 節）。
+  //   g2＝類別：'debuff' 削弱對手（6 件）／'cond' 條件／'grow' 成長／'cost' 有代價；fx＝engine 的效果鍵（engine 檔頭 Gear2；check-content gear2Problems 擋鍵名與範圍）：
+  //     bluffHit n＝他第一次唬人扣他 n（一場一次）　eHp −n＝開打他的聲望 −n（最低 1）　blockHit n＝他剋不動你扣他 n　cut n＋cutMode 'rand'＝他牌堆隨機少 n 張（不拿王牌）
+  //     atkFirst n＝每場他第一次扣你，他的品味少算 n　cls＝只對哪類客人（normal／elite／boss）　combo n＝連剋兩手第二手多扣 n　rack 位／max＝每打贏幾位聲望上限 +1（最多 max）
+  //     fullHit n／need＝配件帶滿 need 件剋中多扣 n　hit n＝剋中多扣 n　hurt n＝被剋多扣 n（結果句 note2）　wornHit n＝聽膩的那張剋中多扣 n
+  //   量過不出貨（碰王牌、封色、他的星數、給情報）見 design.md B-4「試過、不收的」。價錢照 C.economy.relicPrice（不個別定價）
+  Object.assign(C.relics, {
+    monitor: { id: 'monitor', name: '監聽喇叭',     icon: 'monitor', desc: '他第一次唬人，扣他 2。',   note: '監聽喇叭：拆穿 −2', g2: 'debuff', fx: { bluffHit: 2 }, tag: '新' },
+    loupe:   { id: 'loupe',   name: '品相放大鏡',   icon: 'loupe',   desc: '菁英、藏家開場聲望 −2。', note: '放大鏡：他 −2',     g2: 'debuff', fx: { eHp: -2, cls: ['elite', 'boss'] }, tag: '新' },
+    mat:     { id: 'mat',     name: '軟木唱盤墊',   icon: 'mat',     desc: '他剋不動你時，扣他 2。',   note: '唱盤墊：他 −2',     g2: 'debuff', fx: { blockHit: 2 }, tag: '新' },
+    brush:   { id: 'brush',   name: '碳纖維刷',     icon: 'brush',   desc: '菁英、藏家的牌組少一張。', note: '碳纖維刷：他 −1 張', g2: 'debuff', fx: { cut: 1, cutMode: 'rand', cls: ['elite', 'boss'] }, tag: '新' },
+    tube:    { id: 'tube',    name: '真空管擴大機', icon: 'tube',    desc: '開打時，他的聲望 −1。',   note: '真空管：他 −1',     g2: 'debuff', fx: { eHp: -1 }, tag: '新' },
+    gauge:   { id: 'gauge',   name: '針壓計',       icon: 'gauge',   desc: '他第一次扣你，品味少 1。', note: '針壓計：品味 −1',  g2: 'debuff', fx: { atkFirst: 1 }, tag: '新' },
+    preamp:  { id: 'preamp',  name: '唱頭放大器',   icon: 'preamp',  desc: '連剋兩手，第二手多扣 1。', note: '放大器：多扣 1',    g2: 'cond', fx: { combo: 1 }, tag: '新' },
+    rack:    { id: 'rack',    name: '唱片架',       icon: 'rack',    desc: '每打贏 5 位，聲望上限 +1。', note: '唱片架：上限 +1', g2: 'grow', fx: { rack: 5, max: 3 }, tag: '新' },
+    cabinet: { id: 'cabinet', name: '音響櫃',       icon: 'cabinet', desc: '配件帶滿三件，剋中多扣 1。', note: '音響櫃：多扣 1',  g2: 'cond', fx: { fullHit: 1, need: 3 }, tag: '新' },   // relic 音響櫃：數的是配件格（側袋不算）
+    diamond: { id: 'diamond', name: '鑽石唱針',     icon: 'diamond', desc: '剋中多扣 2，被剋多扣 2。', note: '鑽石唱針：多扣 2',  note2: '鑽石唱針：被剋多 2', g2: 'cost', fx: { hit: 2, hurt: 2 }, tag: '新' },
+    washer:  { id: 'washer',  name: '超音波洗碟機', icon: 'washer',  desc: '聽膩的唱片剋中，多扣 3。', note: '洗碟機：多扣 3',    g2: 'cond', fx: { wornHit: 3 }, tag: '新' }
+  });
+  // C.gear2：on＝退回開關（false＝新配件哪裡都拿不到、身上的不生效、沒有 rewardTwo＝跟 0907a571a 逐字，sim n60 JSON 驗）。
+  //   reward＝菁英／藏家獎勵池多的（只放削弱類）；gear＝攤位（器材行、老闆的倉庫、市集器材、轉蛋）多的；序章三選一、櫃檯照舊不動
+  //   rewardTwo＝菁英／藏家獎勵框抽到的都是舊配件時，再用雜湊補一件新的（不取 run.rng；樂歷 Lv10 三選一＝第三件換成新的）
+  //   pref＝自動遊玩（sim、策略）挑配件的分數（舊配件：顏色配件＝包包那色 4 星以上張數、防塵套 3、洗碟水 1）
+  //   ui＝畫面字（{n}{k}{max} 由畫面代入；gear2Tag）：hpCut 開場扣他聲望的浮字、rackUp 領獎那行、rackLeft 說明框進度、tagDebuff／tagCost 說明框灰字、tip 第一次拿到削弱類的老闆小提示、
+  //     stampBluff 監聽喇叭拆穿那手他封面上的紅章
+  C.gear2 = { on: true, rewardTwo: true,
+    reward: ['monitor', 'loupe', 'mat', 'brush', 'tube', 'gauge'],
+    gear: ['preamp', 'rack', 'cabinet', 'diamond', 'washer', 'monitor', 'loupe', 'mat', 'brush', 'tube', 'gauge'],
+    pref: { monitor: 3, loupe: 3, tube: 3, gauge: 2, brush: 2, mat: 1, rack: 3, cabinet: 2, diamond: 2, preamp: 1, washer: 1 },
+    ui: { hpCut: '他的聲望 −{n}', rackUp: '唱片架：聲望上限 +1', rackLeft: '再贏 {n} 位（已加 {k}／{max}）', tagDebuff: '削弱對手', tagCost: '有代價', tip: '這件開打就整他，不用按。', stampBluff: '唬' } };
+  C.gear2Tag = '新';
 
   // ===================================================================
   // 經濟（台幣行情，FIXLIST 8＋X／Y 契約；整趟無限試煉帶著走，輸了開新一趟才歸零）。畫面一律寫千分位（$1,200；engine.moneyText）
@@ -3175,6 +3251,78 @@
     axis: { c: '經典', o: '冷門', h: '硬蕊' }, axisMin: 4,
     maxFilled: 40
   };
+  // v6 第 4 段 熟客講唱片冷知識（店主 11-28 第 4 條；設計 scratchpad v6/s4/design.md A 節）：開關與數字（規則層先放；ui.js／crowd-core.js／trivia.json 由冷知識那幾棒接）。
+  //   on＝退回開關（false＝ui.js 一行都不走：不抓 trivia.json、權重表不加、hello 不改＝0907a571a 逐字）；w／wz＝冷知識的權重（周姐 wz）；againP＝again 那段換成冷知識的機率；
+  //   gap＝全店兩段冷知識至少隔幾段；maxTrip＝一趟最多幾段；srcW＝三個來源（你包包／他停那箱架上／他自己帶的）的權重、firstSrc＝第一次見面保證段講哪個來源；
+  //   outP＝講完接收尾句的機率；ring＝存檔記講過的條目上限；maxAlbum＝泡泡小字的專輯名超過幾字就截（截完補「…」）；timeout＝載 trivia.json 的逾時（ms）；site／srcFmt＝泡泡小字「《專輯》・站名」
+  C.trivia = { on: true, w: 15, wz: 25, againP: 0.25, gap: 3, maxTrip: 3, srcW: { bag: 30, shelf: 40, own: 30 }, firstSrc: 'bag', outP: 0.5, ring: 400, maxAlbum: 12, timeout: 2500,
+    site: { wikipedia: '維基百科', discogs: 'Discogs', allmusic: 'AllMusic', pitchfork: 'Pitchfork', bandcamp: 'Bandcamp', musicbrainz: 'MusicBrainz' }, srcFmt: '《{album}》・{site}' };
+  C.triviaTag = '新';
+  // C.triviaLines：冷知識段的開場（tvIn）與收尾（tvOut），熟客口吻（設計 A-2 表；tag 新）。另一個陣列、不併進 C.chat：C.trivia.on false 時 C.chat 一字不差（check-content LD3 句數、crowd.test 不動）。
+  //   tvIn need.src＝'bag' 你包包那張（含這一趟的輔助王牌）｜'shelf' 他停那箱架上那張｜'own' 他自己帶來的（他口味的卡）；每位每個來源 2 句、至少 1 句不帶 {album}（專輯名太長、填完超過 maxFilled 就用那句）。
+  //   tvOut：講完接一句（outP）；need.onShelf＝只在架上那張用（「就在這箱」）。空格只准 {album}（ui.js 先填好那張的專輯名再交給 crowd-core chatPick）
+  C.triviaLines = [
+    // 小魚
+    { id: 'xiaoyu-tvIn-bag-01', who: 'xiaoyu', cat: 'tvIn', text: '你包包那張《{album}》，借我看一下！', need: { src: 'bag' }, tag: '新' },
+    { id: 'xiaoyu-tvIn-bag-02', who: 'xiaoyu', cat: 'tvIn', text: '欸你也有這張！我學長說過一件事：', need: { src: 'bag' }, tag: '新' },
+    { id: 'xiaoyu-tvIn-shelf-01', who: 'xiaoyu', cat: 'tvIn', text: '這箱有張《{album}》，我剛查到一件事：', need: { src: 'shelf' }, tag: '新' },
+    { id: 'xiaoyu-tvIn-shelf-02', who: 'xiaoyu', cat: 'tvIn', text: '你看這張，我剛從箱子抽出來的。', need: { src: 'shelf' }, tag: '新' },
+    { id: 'xiaoyu-tvIn-own-01', who: 'xiaoyu', cat: 'tvIn', text: '這張《{album}》是我上禮拜買的！', need: { src: 'own' }, tag: '新' },
+    { id: 'xiaoyu-tvIn-own-02', who: 'xiaoyu', cat: 'tvIn', text: '我最近一直在聽這張，跟你說喔：', need: { src: 'own' }, tag: '新' },
+    { id: 'xiaoyu-tvOut-01', who: 'xiaoyu', cat: 'tvOut', text: '好酷喔，我要去跟室友炫耀。', tag: '新' },
+    { id: 'xiaoyu-tvOut-02', who: 'xiaoyu', cat: 'tvOut', text: '我也是剛知道的啦。', tag: '新' },
+    { id: 'xiaoyu-tvOut-03', who: 'xiaoyu', cat: 'tvOut', text: '就在這箱，你要不要先拿？', need: { onShelf: true }, tag: '新' },
+    // 阿凱
+    { id: 'akai-tvIn-bag-01', who: 'akai', cat: 'tvIn', text: '你那張《{album}》，給我看一下。', need: { src: 'bag' }, tag: '新' },
+    { id: 'akai-tvIn-bag-02', who: 'akai', cat: 'tvIn', text: '這張你也有？那你知道這個嗎：', need: { src: 'bag' }, tag: '新' },
+    { id: 'akai-tvIn-shelf-01', who: 'akai', cat: 'tvIn', text: '這箱那張《{album}》，跟你說個事。', need: { src: 'shelf' }, tag: '新' },
+    { id: 'akai-tvIn-shelf-02', who: 'akai', cat: 'tvIn', text: '這張先借我拿一下，跟你講個東西。', need: { src: 'shelf' }, tag: '新' },
+    { id: 'akai-tvIn-own-01', who: 'akai', cat: 'tvIn', text: '我包包剛好帶這張，聽好：', need: { src: 'own' }, tag: '新' },
+    { id: 'akai-tvIn-own-02', who: 'akai', cat: 'tvIn', text: '《{album}》，我下班路上剛聽完。', need: { src: 'own' }, tag: '新' },
+    { id: 'akai-tvOut-01', who: 'akai', cat: 'tvOut', text: '不信你回家自己查。', tag: '新' },
+    { id: 'akai-tvOut-02', who: 'akai', cat: 'tvOut', text: '……我只是剛好知道而已。', tag: '新' },
+    { id: 'akai-tvOut-03', who: 'akai', cat: 'tvOut', text: '在這箱，要買快一點。', need: { onShelf: true }, tag: '新' },
+    // 大頭
+    { id: 'datou-tvIn-bag-01', who: 'datou', cat: 'tvIn', text: '欸你那張《{album}》！我放過！你知道嗎：', need: { src: 'bag' }, tag: '新' },
+    { id: 'datou-tvIn-bag-02', who: 'datou', cat: 'tvIn', text: '這張我在酒吧放過，跟你說：', need: { src: 'bag' }, tag: '新' },
+    { id: 'datou-tvIn-shelf-01', who: 'datou', cat: 'tvIn', text: '這箱有《{album}》耶，我跟你講：', need: { src: 'shelf' }, tag: '新' },
+    { id: 'datou-tvIn-shelf-02', who: 'datou', cat: 'tvIn', text: '這張我差點排進歌單，因為：', need: { src: 'shelf' }, tag: '新' },
+    { id: 'datou-tvIn-own-01', who: 'datou', cat: 'tvIn', text: '我今天背這張來試聽，聽我說：', need: { src: 'own' }, tag: '新' },
+    { id: 'datou-tvIn-own-02', who: 'datou', cat: 'tvIn', text: '《{album}》，我週末要放的！', need: { src: 'own' }, tag: '新' },
+    { id: 'datou-tvOut-01', who: 'datou', cat: 'tvOut', text: '這種梗放歌的時候講，台下超嗨。', tag: '新' },
+    { id: 'datou-tvOut-02', who: 'datou', cat: 'tvOut', text: '記起來，下次你也可以講。', tag: '新' },
+    { id: 'datou-tvOut-03', who: 'datou', cat: 'tvOut', text: '在這箱，手腳要快！', need: { onShelf: true }, tag: '新' },
+    // 阿芳
+    { id: 'afang-tvIn-bag-01', who: 'afang', cat: 'tvIn', text: '你包包那張《{album}》，店裡客人也問過。', need: { src: 'bag' }, tag: '新' },
+    { id: 'afang-tvIn-bag-02', who: 'afang', cat: 'tvIn', text: '這張我店裡也有放，有個小故事：', need: { src: 'bag' }, tag: '新' },
+    { id: 'afang-tvIn-shelf-01', who: 'afang', cat: 'tvIn', text: '這箱那張《{album}》，我想起一件事。', need: { src: 'shelf' }, tag: '新' },
+    { id: 'afang-tvIn-shelf-02', who: 'afang', cat: 'tvIn', text: '這張封面好熟，我跟你說：', need: { src: 'shelf' }, tag: '新' },
+    { id: 'afang-tvIn-own-01', who: 'afang', cat: 'tvIn', text: '這張是我早上開店放的，跟你說：', need: { src: 'own' }, tag: '新' },
+    { id: 'afang-tvIn-own-02', who: 'afang', cat: 'tvIn', text: '《{album}》，我店裡最近常放。', need: { src: 'own' }, tag: '新' },
+    { id: 'afang-tvOut-01', who: 'afang', cat: 'tvOut', text: '下次來店裡，我放給你聽。', tag: '新' },
+    { id: 'afang-tvOut-02', who: 'afang', cat: 'tvOut', text: '客人聽到這個都很驚訝。', tag: '新' },
+    { id: 'afang-tvOut-03', who: 'afang', cat: 'tvOut', text: '就在這箱，可以先試聽。', need: { onShelf: true }, tag: '新' },
+    // 老陳
+    { id: 'laochen-tvIn-bag-01', who: 'laochen', cat: 'tvIn', text: '你包包那張《{album}》，我年輕時聽過。', need: { src: 'bag' }, tag: '新' },
+    { id: 'laochen-tvIn-bag-02', who: 'laochen', cat: 'tvIn', text: '同學，這張你也有，老師考你一題：', need: { src: 'bag' }, tag: '新' },
+    { id: 'laochen-tvIn-shelf-01', who: 'laochen', cat: 'tvIn', text: '這箱有張《{album}》，我說個典故。', need: { src: 'shelf' }, tag: '新' },
+    { id: 'laochen-tvIn-shelf-02', who: 'laochen', cat: 'tvIn', text: '這張我記在清單上，因為這件事：', need: { src: 'shelf' }, tag: '新' },
+    { id: 'laochen-tvIn-own-01', who: 'laochen', cat: 'tvIn', text: '我袋子裡這張剛買的，講給你聽：', need: { src: 'own' }, tag: '新' },
+    { id: 'laochen-tvIn-own-02', who: 'laochen', cat: 'tvIn', text: '《{album}》這張啊，我查過資料：', need: { src: 'own' }, tag: '新' },
+    { id: 'laochen-tvOut-01', who: 'laochen', cat: 'tvOut', text: '這些啊，都是查資料看來的。', tag: '新' },
+    { id: 'laochen-tvOut-02', who: 'laochen', cat: 'tvOut', text: '年紀大了，就愛講這些。', tag: '新' },
+    { id: 'laochen-tvOut-03', who: 'laochen', cat: 'tvOut', text: '在這箱，你可以翻翻看。', need: { onShelf: true }, tag: '新' },
+    // 周姐
+    { id: 'zhoujie-tvIn-bag-01', who: 'zhoujie', cat: 'tvIn', text: '你那張《{album}》，我顧店時賣過。', need: { src: 'bag' }, tag: '新' },
+    { id: 'zhoujie-tvIn-bag-02', who: 'zhoujie', cat: 'tvIn', text: '這張我熟，跟你說件事：', need: { src: 'bag' }, tag: '新' },
+    { id: 'zhoujie-tvIn-shelf-01', who: 'zhoujie', cat: 'tvIn', text: '這箱那張《{album}》，有段故事：', need: { src: 'shelf' }, tag: '新' },
+    { id: 'zhoujie-tvIn-shelf-02', who: 'zhoujie', cat: 'tvIn', text: '你看這張，以前店裡客人很愛問：', need: { src: 'shelf' }, tag: '新' },
+    { id: 'zhoujie-tvIn-own-01', who: 'zhoujie', cat: 'tvIn', text: '我今天帶這張來給老闆聽，你聽好：', need: { src: 'own' }, tag: '新' },
+    { id: 'zhoujie-tvIn-own-02', who: 'zhoujie', cat: 'tvIn', text: '《{album}》這張，我說件你不知道的。', need: { src: 'own' }, tag: '新' },
+    { id: 'zhoujie-tvOut-01', who: 'zhoujie', cat: 'tvOut', text: '我不亂講，資料上都查得到。', tag: '新' },
+    { id: 'zhoujie-tvOut-02', who: 'zhoujie', cat: 'tvOut', text: '這種事，以前顧店我天天講。', tag: '新' },
+    { id: 'zhoujie-tvOut-03', who: 'zhoujie', cat: 'tvOut', text: '就在這箱，自己去聽。', need: { onShelf: true }, tag: '新' }
+  ];
 
   // 第 D 波棒二：三流派（網址 ?fac=1 試做旗標；scratchpad v5/wave-d SPEC-D §3.2–§3.5、§3.9–§3.10、§4.2、§6-3；給畫面／sim 的契約 build2/CONTRACT.md）。
   //   旗標關（run 沒有 fac）時沒有任何程式讀這一節。名稱、一字圖示照 C.aceTitle／C.aceIcon（預設就換，不跟旗標）。

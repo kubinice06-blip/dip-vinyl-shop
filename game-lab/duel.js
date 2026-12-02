@@ -281,7 +281,8 @@
     if (apx && c.eAce && U && U.eAceNote) notes.push(U.eAceNote);   // 旗標下你的王牌不比星，他帶的照舊 7 星：丟出來那手寫明（審查 11-16）
     const encLine = c.enc ? encLitText(c.enc) : '';                // 第 I 波翻面：成立那手多一行（結果框金字、上一手那行、紀錄都看得到）
     if (encLine) notes.push(encLine);
-    return { l1, l2, l3, cls, rule, notes, bluff: (c.script ? !!c.bluff : lie || gotRead) && !saw, read, saw, gotRead, encLine };
+    const cost = (c.notes || []).filter(n => n && typeof n === 'object' && n.cost && n.text).map(n => n.text);   // v6 第 4 段 gear2：代價那下（鑽石唱針被剋多扣）＝紅字
+    return { l1, l2, l3, cls, rule, notes, bluff: (c.script ? !!c.bluff : lie || gotRead) && !saw, read, saw, gotRead, encLine, cost };
   }
 
   // ------------------------------------------------------------------ module state
@@ -966,6 +967,35 @@
       st.className = 'sealst ' + x + (on ? ' on' : ' next'); st.textContent = fillT(on ? (U.seal || '{x}') : (U.sealNext || U.seal || '{x}'), { x: ZH[x] }); st.hidden = false;
       els.hint.classList.add('sealed');
     }
+    // ---- v6 第 4 段 gear2（content.gear2；view().g2Start／clash.notes 的 relic）----
+    const g2UI = () => (content.gear2 && content.gear2.on === true && content.gear2.ui) || {};
+    // 開場 debuff（第 1 手、提示出來前後）：每件生效的配件那顆圖示依序閃一下；拿牌＝照第 3 段拿牌演出（條少一格閃紅、「他的牌組 −n」、被拿掉的封面蓋章）；
+    //   扣聲望＝他的聲望條缺口閃一下＋「他的聲望 −n」（兩件都帶＝一次浮合計）。第 1 手結果行最前面寫那幾件的 note（S.g2Notes）
+    function g2StartFx(v) {
+      S.g2Done = true;
+      const L = v.g2Start, R = content.relics || {}, U = g2UI();
+      const cut = [].concat(...L.map(x => Array.isArray(x.cut) ? x.cut : [])), hp = L.reduce((a, x) => a + Math.abs(x.eHp | 0), 0);
+      S.g2Notes = L.map(x => (R[x.relic] && R[x.relic].note) || '').filter((x, k, a) => x && a.indexOf(x) === k);
+      log('g2:start:' + L.map(x => x.relic).join(','));
+      const flash = id => { const b = els.relics.querySelector(`[data-relic="${cssEsc(id)}"]`); if (b && !rm()) A(b, [{ transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(184,134,11,0)' }, { transform: 'scale(1.3)', boxShadow: '0 0 0 3px rgba(184,134,11,.65)', offset: .4 }, { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(184,134,11,0)' }], { duration: 700 }); };
+      L.forEach((x, k) => later(() => { if (!S.destroyed) flash(x.relic); }, (260 + k * 240) / S.speed));
+      const t1 = (520 + L.length * 240) / S.speed;
+      if (cut.length) later(() => { if (!S.destroyed && S.v) cutFx(cut, Math.max(0, (S.v.pile | 0) + (S.v.eHandN | 0)) + cut.length); }, t1);
+      if (hp > 0) later(() => {
+        if (S.destroyed) return;
+        floatAt(els.ehpn, fillT(U.hpCut || '−{n}', { n: hp }), 'g');
+        if (els.ehp && !rm()) A(els.ehp, [{ filter: 'none' }, { filter: 'drop-shadow(0 0 3px rgba(200,40,30,.9))', offset: .35 }, { filter: 'none' }], { duration: 700 });
+        log('g2:hp:' + hp);
+      }, t1 + (cut.length ? 380 : 0) / S.speed);
+    }
+    // 監聽喇叭：他第一次唬人那手揭曉，他那張封面蓋紅章「唬」（樣式同第 3 段看穿章；一場一次，換手收掉）
+    function g2Stamp() {
+      const U = g2UI(), cv = els.se && els.se.querySelector('.cvw'); if (!cv || !U.stampBluff) return;
+      const st = document.createElement('span'); st.className = 'g2st'; st.setAttribute('role', 'status'); st.textContent = U.stampBluff;
+      cv.appendChild(st);
+      if (!rm()) A(st, [{ transform: 'rotate(-8deg) scale(1.9)', opacity: 0 }, { transform: 'rotate(-8deg) scale(.92)', opacity: 1, offset: .6 }, { transform: 'rotate(-8deg) scale(1)', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      log('g2:stamp');
+    }
     function sealFx() {
       const st = els.hint.querySelector('.sealst:not([hidden])'); if (!st || rm()) return;
       A(st, [{ transform: 'rotate(-5deg) scale(1.9)', opacity: 0 }, { transform: 'rotate(-5deg) scale(.92)', opacity: 1, offset: .6 }, { transform: 'rotate(-5deg) scale(1)', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1)' });
@@ -1400,7 +1430,8 @@
     function relicTap(btn) {
       const id = btn.dataset.relic, r = (S.v.relics || []).find(x => x.id === id); if (!r) return;
       emit('relic', id);
-      els.pop.innerHTML = `<b>${esc(r.name || '')}</b>${esc(r.line || r.desc || '')}`;
+      let more = []; try { if (typeof hooks.relicMore === 'function') more = hooks.relicMore(id) || []; } catch (e) { console.error(e); }   // v6 第 4 段 gear2：灰字「削弱對手／有代價」、唱片架進度
+      els.pop.innerHTML = `<b>${esc(r.name || '')}</b>${esc(r.line || r.desc || '')}${more.map(x => `<i class="g2t">${esc(x)}</i>`).join('')}`;
       els.pop.hidden = false;
       const br = btn.getBoundingClientRect(), rr = root.getBoundingClientRect();
       els.pop.style.left = Math.max(8, Math.min(rr.width - 230, br.left - rr.left - 8)) + 'px';
@@ -1558,7 +1589,8 @@
       const f1 = ct.first ? `<span class="ns f1">${esc(ct.first)}</span>` : '';   // 第 D 波棒二：第一次觸發那句（另起一行；沒有＝一字不變）
       // 第 I 波翻面：成立那手的「翻面！…」（notes 最後一句）另起一行、金字
       const nt = ct.encLine ? ct.notes.filter(x => x !== ct.encLine) : ct.notes, f2 = ct.encLine ? `<span class="ns f1 enc" data-tut="enc-lit">${esc(ct.encLine)}</span>` : '';
-      l2.innerHTML = `<span class="v key">${esc(ct.l2)}</span>${nt.length || f1 || f2 ? `<span class="nt">${nt.map((x, k) => `<span class="ns">${esc(x)}${k < nt.length - 1 ? '・' : ''}</span>`).join('')}${f1}${f2}</span>` : ''}`;
+      const cst = ct.cost || [];
+      l2.innerHTML = `<span class="v key">${esc(ct.l2)}</span>${nt.length || f1 || f2 ? `<span class="nt">${nt.map((x, k) => `<span class="ns${cst.indexOf(x) >= 0 ? ' cost' : ''}">${esc(x)}${k < nt.length - 1 ? '・' : ''}</span>`).join('')}${f1}${f2}</span>` : ''}`;
       c.querySelector('.l3').innerHTML = segHTML(ct.l3);
       c.querySelector('.l3').hidden = !ct.l3;
       c.classList.add('on');
@@ -1693,6 +1725,8 @@
       // 第 I 波翻面：這手成立（或上一場留下來的這手生效）＝{t:'encore'}；結果句吃 enc（clashText 多一行）
       const ee = evs.find(e => e.t === 'encore') || null;
       const ct = clashText(ee ? Object.assign({}, cl, { enc: { give: ee.give, mode: ee.mode, src: ee.src, heal: ee.heal, carry: !!ee.carry } }) : cl, T, hints, apexMode() ? apxUI() : undefined);
+      // v6 第 4 段 gear2：開場 debuff 寫在第 1 手的結果行最前面（「碳纖維刷：他 −1 張」「真空管：他 −1」），之後不再寫
+      if ((cl.n | 0) === 1 && S.g2Notes && S.g2Notes.length) { ct.notes = S.g2Notes.concat(ct.notes); S.g2Notes = null; }
       // 第 D 波棒二（?fac=1）：這一派第一次觸發被動或代價那手，結果框補一句（ui.js 決定、記 save.seen.facFirst；只顯示，不改結算）
       if (cl.fac && Object.keys(cl.fac).length && typeof hooks.facFirst === 'function') { try { const f1 = hooks.facFirst(cl); if (f1) ct.first = String(f1); } catch (e) { console.error(e); } }
       const rec = { n: v0.n, act, sel, evs, ct };
@@ -1733,6 +1767,7 @@
       setHp(els.php, els.phpn, v1.pHp, v1.pMax, true);
       if (cl.toE > 0) floatAt(els.ehpn, '−' + cl.toE, 'g');
       if (cl.toP > 0) floatAt(els.phpn, '−' + cl.toP, 'r');
+      if ((cl.notes || []).some(n => n && n.relic === 'monitor')) g2Stamp();   // v6 第 4 段 gear2 監聽喇叭：他第一次唬人那手，他那張封面蓋紅章「唬」
       if (ee && ct.encLine) encLit(ee, cl);
       // 結果句裡有配件或品味／底氣那句：那顆閃一下（品味／底氣：你的在你那一列、他的（eAtk／eDef）在他那一列）
       const noteEl = n => !n ? null : n.apex ? (apexTileEl() || {}).firstElementChild || null : n.relic ? els.relics.querySelector(`[data-relic="${cssEsc(n.relic)}"]`)
@@ -1808,6 +1843,7 @@
       // v6 第 3 段輔助牌：第一次帶拿牌型／封色型王牌開打＝老闆一次性小提示（越早發動越划算／下一手他就出不了）
       const X = v.apex && !v.over && !v.apex.used ? v.apex : null;
       if (X && asxUI().cut) { if (X.op === 'deckCut') hint('tip_assistCut', ['hand-ace']); else if (X.op === 'seal') hint('tip_assistSeal', ['hand-ace']); }
+      if (Array.isArray(v.g2Start) && v.g2Start.length && !S.g2Done) g2StartFx(v);   // v6 第 4 段 gear2：開場 debuff 演出（只第 1 手）
       emit('handStart', v);
     }
     // 六手打完／他牌出完的副標（FIXLIST 3：比聲望條剩幾成）。% 用引擎 over 事件的 pct（＝E.pctPair：整數一樣但勝負不同時改一位小數），

@@ -99,6 +99,9 @@
 //   v6 第 3 段王牌＝輔助牌出貨（content C.assist.on true；scratchpad v6/s3/design.md、engine.md）：不加旗標＝出貨預設（王牌是輔助牌、出貨名單每派 2 張、開局 5 張、打贏回 1／3／藏家 2）；
 //     --apex＝同樣是輔助牌、多印發動表（試做 45 張要再加 --patch '{"assist":{"trial":true}}'）；--apex0＝現行 7 星（＝網址 ?apex=0）；--aceLv 2|3＝每張王牌都當 Lv k（王牌養成）；
 //     退回量法＝--patch '{"assist":{"on":false}}'（＝HEAD a605b245b 逐字；JSON 只差 patch 回聲欄）。assist 開著時 JSON 多 assist（名單、winHeal、第 5 張、養成等級）
+//   v6 第 4 段發燒配件 11 件（content C.gear2.on true；scratchpad v6/s4/design.md B 節、s4/engine.md）：不加旗標＝出貨預設（菁英／藏家獎勵池多 6 件削弱＋rewardTwo、攤位多 11 件）；
+//     --gear2 on|off＝C.gear2.on（--patch 之後套；off＝HEAD 0907a571a 逐字，JSON 只差沒有 gear2 鍵）；--give a,b＝開局多帶這幾件（照打序章；量單帶強度配 --set relicMax=4，
+//     三件組合 --set relicMax=6）。gear2 開著時 JSON 每格多 gear2（每趟拿到幾件新的〔獎勵＋買的〕、各件每趟拿到幾次、一趟結束還帶著的比例）、report 多 gear2（reward／gear／rewardTwo）
 //   --hpx            v6 第 2 段：JSON 每格多 hpx（首戰開打時聲望滿的比例／平均剩幾成〔分段〕、打贏回多少、冬瓜茶每杯實回／洗唱片、耐聽分段、第一次聽膩在第幾位）；scratchpad v6/s2/design.md
 //   --lineupFrom k   上場制從第 k 位那一輪起（newRun lineupFrom；沒給＝content 的 from 11，--safety＝新帳號第一趟 firstRunFrom 11）　--bench n＝每趟替補格（newRun lineupBonus＝樂歷 Lv3；配件側袋另 +1）
 //   --lubase <json>  同 n、同 cap、同旗標、上場與耐聽都關的 --json：W2（會讀的到第 50 位 −4～+1 點、一般玩家中位 −3～+1 位、新手第 1–3 位死亡 ≥ 關 −1 點、到第 10 位 ≤ +2 點；n ≥ 4000 才判）、
@@ -262,6 +265,11 @@ const WC_ARG = arg('wc', null);
 if (WC_ARG === 'off') deepMerge(C, { waveC: { loot: { on: false }, chest: { on: false }, stall: { on: false }, safety: { on: false } }, trial: { guestHpSteps: [] } });
 else if (WC_ARG) { C.waveC = C.waveC || {}; deepMerge(C.waveC, JSON.parse(WC_ARG)); }
 if (arg('patch', null)) deepMerge(C, JSON.parse(arg('patch')));
+// v6 第 4 段（見檔頭）：--gear2 on|off（--patch 之後套）
+const G2_ARG = arg('gear2', null);
+if (G2_ARG != null && !['on', 'off'].includes(G2_ARG)) { console.error('--gear2 on|off'); process.exit(2); }
+if (G2_ARG && C.gear2 && typeof C.gear2 === 'object') C.gear2.on = G2_ARG === 'on';
+const G2_ON = !!(EN.g2On && EN.g2On(C));
 // 第 D 波棒二（見檔頭）：--fac 三流派、--nofacpick 本派選項不出、--facfx 疊進被動 fx（--patch 之後套）
 const FAC = argv.includes('--fac');
 const NOFACPICK = argv.includes('--nofacpick');
@@ -347,7 +355,8 @@ const FROM = arg('from', null) != null ? +arg('from') : null;
 if (FROM != null && !(Number.isInteger(FROM) && FROM > 1 && EN.isCheckpoint(FROM, C))) { console.error('--from N（N 要是中繼點：' + [10, 20, 30, 50, 75, 100].join('／') + '…）'); process.exit(2); }
 const FROM_RELICS = (arg('from-relics', '') || '').split(',').filter(Boolean);
 const RET_RELICS = arg('returning', null) ? arg('returning').split(',').filter(Boolean) : null;
-for (const id of FROM_RELICS.concat(RET_RELICS || [])) if (!(C.relics || {})[id]) { console.error('沒有配件 ' + id); process.exit(2); }
+const GIVE_RELICS = (arg('give', '') || '').split(',').filter(Boolean);   // v6 第 4 段：開局多帶這幾件（照打序章；見檔頭）
+for (const id of FROM_RELICS.concat(RET_RELICS || [], GIVE_RELICS)) if (!(C.relics || {})[id]) { console.error('沒有配件 ' + id); process.exit(2); }
 if ((FROM || SAFETY || COPT_SET) && !WC_ON) { console.error('--from／--safety／--copt 要 C 波開著（不要 --wc off）'); process.exit(2); }
 const DBASE = arg('dbase', null) ? JSON.parse(fs.readFileSync(arg('dbase'), 'utf8')) : null;
 const CPBASE = arg('cpbase', null) ? JSON.parse(fs.readFileSync(arg('cpbase'), 'utf8')) : null;   // C1：中繼點開局的「從頭打」對照（新帳號 會讀的 smart）
@@ -532,6 +541,7 @@ function runOnce(pol, flow, i, A) {
   if (FACTAL_FOR) o0.facTal = FACTAL_FOR(o0.ace);                       // 第 D 波棒三：派樹
   if (FROM) { o0.from = FROM; o0.prologue = false; o0.relics = FROM_RELICS.slice(); }   // 中繼點開局（快速選秀）
   if (RET_RELICS) { o0.prologue = false; o0.relics = RET_RELICS.slice(); }   // 老玩家：不打序章、帶 3 件配件
+  if (GIVE_RELICS.length) o0.relics = (o0.relics || []).concat(GIVE_RELICS);   // v6 第 4 段 --give
   const run = EN.newRun(C, o0);
   const RM = [], CW = A.cw || null; let rmSeen = 0;                       // 第 C 波：每輪開頭（攤位之前）的錢；踢館帖那輪首戰
   const LS = A.lt || null, WS = A.wt || null, wantSet = WS ? new Set(run.want) : null;
@@ -704,7 +714,19 @@ function runOnce(pol, flow, i, A) {
     ...(CW ? { wc: S.c || {}, lexp: sum.lexp || {}, rm: RM, road: (run.road || []).length, drops: (run.drops || []).length, from: sum.from || 1 } : {}),
     ...(NSX ? { nsx: Object.assign({}, NSX, { pressN: run.pressN | 0 }) } : {}),
     ...(UNLOCK ? { aces: (run.acesWon || []).length, unlocks: (run.acesWon || []).filter(id => !(run.unlock.tiers || []).includes(EN.tierOfApex(C, id))).length,
-    trialAces: (run.acesWon || []).filter(id => !Object.values(C.aces).includes(id)).length } : {}) };
+    trialAces: (run.acesWon || []).filter(id => !Object.values(C.aces).includes(id)).length } : {}),
+    ...(G2_ON ? { g2: g2Of(run) } : {}) };
+}
+// v6 第 4 段 gear2：這一趟拿到的新配件（獎勵＋攤位、買的；--give 帶的不算）、結束時還帶著的
+function g2Of(run) {
+  const S = run.stats, isG2 = id => !!(C.relics[id] && C.relics[id].g2);
+  return { got: (S.relicsGot || []).concat(S.relicsBought || []).filter(isG2), end: (run.relics || []).filter(isG2) };
+}
+function g2Stats(recs, n) {
+  const got = {}, end = {}; let tot = 0, any = 0;
+  for (const r of recs) { const g = r.g2 || { got: [], end: [] }; tot += g.got.length; if (g.got.length) any++; for (const id of g.got) got[id] = (got[id] | 0) + 1; for (const id of g.end) end[id] = (end[id] | 0) + 1; }
+  const per = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, Math.round(1e4 * o[k] / Math.max(1, n)) / 1e4]));
+  return { perRun: tot / Math.max(1, n), anyShare: any / Math.max(1, n), got: per(got), end: per(end) };
 }
 
 // v6 第 2 段 --hpx：位數段（第 1 位／2–5／6–10／11–15／16–20／21–30／31–50）；每段：首戰數 f、開打時滿的 full、聲望比例和 r、少幾點和 miss、上限和 mx、
@@ -793,6 +815,7 @@ function runCell(pol, flow, n) {
     ...(A.sp ? { spar: sparStatsOf(A.sp, A, recs, n) } : {}),
     ...(A.lu ? { lineup: luStats(A.lu, n) } : {}),
     ...(A.hx ? { hpx: hxStats(A.hx, n) } : {}),
+    ...(G2_ON ? { gear2: g2Stats(recs, n) } : {}),
     ...(A.fx ? { fac: { fights: A.fx.fights, hands: A.fx.hands / Math.max(1, A.fx.fights), perFight: Object.fromEntries(FAC_KEYS.filter(k => A.fx.k[k]).map(k => [k, A.fx.k[k] / Math.max(1, A.fx.fights)])),
       picks: Object.fromEntries(Object.entries(A.fx.picks).map(([k, v]) => [k, v / n])) } } : {}),
     ...(A.lt ? { lot: lotStats(A.lt, n) } : {}),
@@ -1231,6 +1254,7 @@ const refs = [];                                                           // �
 const T3_N = 4000;
 const report = { N, CAP, TIER, FLOWS, GATE, CFG: Object.assign({}, CFG), trial: EN.trialCfg(C, TIER), economy: C.economy, patch: arg('patch', null) };
 if (APEX) report.apex = APEX_ACE || 'default';                           // 不開 --apex 時 JSON 跟以前逐字相同（不多 "apex": null）
+if (G2_ON) report.gear2 = { reward: C.gear2.reward, gear: C.gear2.gear, rewardTwo: !!C.gear2.rewardTwo, ...(GIVE_RELICS.length ? { give: GIVE_RELICS } : {}) };   // v6 第 4 段（gear2 關＝不多這個鍵）
 if (EN.assistCfg(C)) { const S = EN.assistCfg(C); report.assist = { mode: APEX0 ? '7star' : S.trial ? 'trial' : 'ship', list: S.list, winHeal: S.winHeal, gift5: S.gift5, encore: S.encore, aceLv: ACE_LV > 1 ? ACE_LV : 1 }; }   // v6 第 3 段（assist 關＝不多這個鍵）
 if (ACE_T) report.ace = ACE_T;
 if (UNLOCK) report.unlock = true;                                          // 不開 --unlock 時 JSON 跟以前逐字相同

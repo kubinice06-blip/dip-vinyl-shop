@@ -647,6 +647,76 @@ section('LE14 路線：左排走 in、右排走 leaving、跨排走上面，都�
 });
 
 // =====================================================================================================================
+// LE-TV v6 第 4 段 熟客講唱片冷知識（ctx.trivia；content C.triviaLines）
+// =====================================================================================================================
+section('LE-TV 冷知識：沒給 ctx.trivia＝逐字現況（加了 tvIn／tvOut 句也一樣）', () => {
+  const CC = require(path.join(LAB, 'content.js'));
+  if (!Array.isArray(CC.triviaLines) || !Array.isArray(CC.chat)) { notes.push('沒有 C.triviaLines，跳過'); return; }
+  const pool0 = CC.chat, pool1 = CC.chat.concat(CC.triviaLines);
+  let n = 0;
+  for (const who of Object.keys(CC.regulars)) for (let k = 0; k < 60; k++) {
+    const met = k % 5 !== 0, ctx = { met, talks: k % 15, againAt: k % 3 ? 'a' : 'b', runTag: 'a', visit: k % 4 ? ['chat'] : [], runs: k % 2, trip: k % 3 ? { pos: 3 + k, streak: 1 } : null };
+    const a = K.chatPick({ who, pool: pool0, seen: {}, n: k, ctx: Object.assign({}, ctx) }), b = K.chatPick({ who, pool: pool1, seen: {}, n: k, ctx: Object.assign({}, ctx) });
+    if (JSON.stringify(a) !== JSON.stringify(b)) { ok(false, '多了冷知識句、沒給 ctx.trivia 卻不一樣：' + who + '#' + k); n++; }
+  }
+  ok(n === 0, '六位熟客各 60 段：沒給 ctx.trivia＝跟沒有冷知識句逐字相同');
+});
+section('LE-TV 冷知識：保證段（沒見過＝hello 第 1 泡＋開場；見過＝直接一段）、again 換成冷知識、權重、onShelf 收尾', () => {
+  const CC = require(path.join(LAB, 'content.js'));
+  if (!Array.isArray(CC.triviaLines)) return;
+  const pool = CC.chat.concat(CC.triviaLines.map(l => Object.assign({}, l, { text: [String(l.text).replace('{album}', 'Zodiac')] })));
+  for (const who of Object.keys(CC.regulars)) {
+    // 沒見過＋first：hello 第 1 泡（part 0）＋包包那句開場，mode trivia、quoteAt 2、沒有收尾
+    const r0 = K.chatPick({ who, pool, seen: {}, n: 7, ctx: { met: false, trivia: { src: 'bag', first: true } } });
+    const h0 = CC.chat.find(l => l.who === who && l.cat === 'hello');
+    ok(r0 && r0.cat === 'hello' && r0.mode === 'trivia' && r0.quoteAt === 2 && r0.tvFirst === true && r0.lines.length === 2, who + ' 保證段的形狀', r0 && { cat: r0.cat, mode: r0.mode, q: r0.quoteAt, n: r0.lines.length });
+    ok(r0 && r0.lines[0].id === h0.id && r0.lines[0].text.length === 1 && r0.lines[0].text[0] === [].concat(h0.text)[0] && r0.lines[0].part === 0, who + ' 保證段 hello 只講第 1 泡');
+    ok(r0 && r0.lines[1].cat === 'tvIn' && r0.lines[1].need.src === 'bag', who + ' 保證段第 2 句＝包包那句開場');
+    // 見過＋first（這一趟招呼過了）：直接一段 trivia
+    const r1 = K.chatPick({ who, pool, seen: {}, n: 3, ctx: { met: true, talks: 5, againAt: 'a', runTag: 'a', visit: [], trivia: { src: 'own', first: true } } });
+    ok(r1 && r1.cat === 'trivia' && r1.mode === 'trivia' && r1.quoteAt === 1 && r1.lines[0].need.src === 'own', who + ' 見過＋保證：直接一段（他帶的）', r1 && r1.cat);
+    // 見過、這一趟第一次遇到＋first：冷知識當招呼（greet、不接收尾）；noteChat 記 againAt
+    const r2 = K.chatPick({ who, pool, seen: {}, n: 3, ctx: { met: true, talks: 5, againAt: 'old', runTag: 'new', visit: [], trivia: { src: 'shelf', first: true } } });
+    ok(r2 && r2.cat === 'trivia' && r2.greet === true && r2.lines.length === 1 && r2.lines[0].need.src === 'shelf', who + ' 這一趟第一次遇到＋保證：冷知識當招呼', r2 && { cat: r2.cat, greet: r2.greet, n: r2.lines.length });
+    ok(K.noteChat({ talks: 5, againAt: 'old' }, r2, 'new').againAt === 'new', who + ' greet＝記 againAt');
+    // again 換成冷知識的機率（againP）：0＝一定 again、1＝一定 trivia
+    const a0 = K.chatPick({ who, pool, seen: {}, n: 3, ctx: { met: true, againAt: 'old', runTag: 'new', trivia: { src: 'bag', againP: 0 } } });
+    const a1 = K.chatPick({ who, pool, seen: {}, n: 3, ctx: { met: true, againAt: 'old', runTag: 'new', trivia: { src: 'bag', againP: 1 } } });
+    ok(a0 && a0.cat === 'again' && a1 && a1.cat === 'trivia' && a1.greet, who + ' againP 0／1');
+    // 權重：w.trivia 很大＝挑到 trivia；收尾 outP 1＝一定接，架上那句只在 src shelf
+    const big = Object.assign({}, K.DEF.talk, { w: Object.assign({}, K.DEF.talk.w, { trivia: 1e6 }), expert: Object.assign({}, K.DEF.talk.expert, { trivia: 1e6 }) });
+    let shelfOut = 0, otherOut = 0, tv = 0;
+    for (let k = 0; k < 40; k++) {
+      const src = ['bag', 'shelf', 'own'][k % 3];
+      const r = K.chatPick({ who, pool, seen: {}, n: k, ctx: { met: true, talks: 3, againAt: 'a', runTag: 'a', visit: [], talk: big, trivia: { src, outP: 1 } } });
+      if (r && r.cat === 'trivia') {
+        tv++;
+        ok(r.lines[0].need.src === src, who + ' 開場照來源');
+        const out = r.lines[1];
+        if (out && out.need && out.need.onShelf) { if (src === 'shelf') shelfOut++; else otherOut++; }
+      }
+    }
+    ok(tv >= 36, who + ' 權重很大＝幾乎都是冷知識（' + tv + '/40）');
+    ok(otherOut === 0, who + ' 「就在這箱」收尾只在架上那張');
+    // 沒給權重（ctx.talk 沒有 trivia）、也不是保證段：不會出冷知識
+    let none = 0;
+    for (let k = 0; k < 30; k++) { const r = K.chatPick({ who, pool, seen: {}, n: k, ctx: { met: true, talks: 3, againAt: 'a', runTag: 'a', visit: [], trivia: { src: 'own' } } }); if (r && r.cat === 'trivia') none++; }
+    ok(none === 0, who + ' 沒給權重：不出冷知識');
+  }
+});
+section('LE-TV 冷知識：C.triviaLines 形狀（每位每個來源 ≥2、至少一句不帶 {album}、收尾 ≥2）', () => {
+  const CC = require(path.join(LAB, 'content.js'));
+  if (!Array.isArray(CC.triviaLines)) return;
+  for (const who of Object.keys(CC.regulars)) {
+    for (const src of ['bag', 'shelf', 'own']) {
+      const a = CC.triviaLines.filter(l => l.who === who && l.cat === 'tvIn' && l.need && l.need.src === src);
+      ok(a.length >= 2 && a.some(l => !/\{album\}/.test(l.text)), who + ' ' + src + ' 開場 ≥2、有一句不帶 {album}');
+    }
+    ok(CC.triviaLines.filter(l => l.who === who && l.cat === 'tvOut').length >= 2, who + ' 收尾 ≥2');
+  }
+});
+
+// =====================================================================================================================
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 for (const n of notes) console.log('note: ' + n);
 if (fail) { for (const f of fails) console.log('  FAIL ' + f); process.exit(1); }

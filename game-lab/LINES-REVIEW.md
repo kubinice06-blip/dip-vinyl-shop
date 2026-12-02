@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 1985（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 2540（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -600,6 +600,17 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 絕版編號標 | 冷門出招時 +1 星。｜絕版編號標：+1 星 | 本規格新寫 | `relics.boost_o` |
 | 內圈刻字 | 硬蕊出招時 +1 星。｜內圈刻字：+1 星 | 本規格新寫 | `relics.boost_h` |
 | 唱片袋側袋 | 多一張替補，聽膩時頂上。｜側袋：替補頂上 | 本規格新寫 | `relics.sleeve` |
+| 監聽喇叭 | 他第一次唬人，扣他 2。｜監聽喇叭：拆穿 −2 | 本規格新寫 | `relics.monitor` |
+| 品相放大鏡 | 菁英、藏家開場聲望 −2。｜放大鏡：他 −2 | 本規格新寫 | `relics.loupe` |
+| 軟木唱盤墊 | 他剋不動你時，扣他 2。｜唱盤墊：他 −2 | 本規格新寫 | `relics.mat` |
+| 碳纖維刷 | 菁英、藏家的牌組少一張。｜碳纖維刷：他 −1 張 | 本規格新寫 | `relics.brush` |
+| 真空管擴大機 | 開打時，他的聲望 −1。｜真空管：他 −1 | 本規格新寫 | `relics.tube` |
+| 針壓計 | 他第一次扣你，品味少 1。｜針壓計：品味 −1 | 本規格新寫 | `relics.gauge` |
+| 唱頭放大器 | 連剋兩手，第二手多扣 1。｜放大器：多扣 1 | 本規格新寫 | `relics.preamp` |
+| 唱片架 | 每打贏 5 位，聲望上限 +1。｜唱片架：上限 +1 | 本規格新寫 | `relics.rack` |
+| 音響櫃 | 配件帶滿三件，剋中多扣 1。｜音響櫃：多扣 1 | 本規格新寫 | `relics.cabinet` |
+| 鑽石唱針 | 剋中多扣 2，被剋多扣 2。｜鑽石唱針：多扣 2 | 本規格新寫 | `relics.diamond` |
+| 超音波洗碟機 | 聽膩的唱片剋中，多扣 3。｜洗碟機：多扣 3 | 本規格新寫 | `relics.washer` |
 
 ## 序章引導教學・第 1 手（老闆的泡泡）
 
@@ -1361,6 +1372,49 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
+| （畫面字）・sec4 | 第 4 段：冷知識與新配件 | 本規格新寫 | `tryKit.ui.sec4` |
+| （畫面字）・tv | 熟客講冷知識 | 本規格新寫 | `tryKit.ui.tv` |
+| （畫面字）・tvSub | 叫一位熟客來講一段，點他看下一句 | 本規格新寫 | `tryKit.ui.tvSub` |
+| （畫面字）・tvGo | {name}進店了，點他看下一句。 | 本規格新寫 | `tryKit.ui.tvGo` |
+| （畫面字）・tvFirst | 第一次見面保證 | 本規格新寫 | `tryKit.ui.tvFirst` |
+| （畫面字）・tvFirstSub | 重來第一次點熟客：招呼＋你王牌那張 | 本規格新寫 | `tryKit.ui.tvFirstSub` |
+| （畫面字）・tvFirstGo | 小魚第一次見面：招呼＋你王牌那張的冷知識 | 本規格新寫 | `tryKit.ui.tvFirstGo` |
+| （畫面字）・tvSrc | 冷知識三種來源 | 本規格新寫 | `tryKit.ui.tvSrc` |
+| （畫面字）・tvSrcSub | 每按一次換：你包包／架上那張／他帶的 | 本規格新寫 | `tryKit.ui.tvSrcSub` |
+| （畫面字）・tvSrcGo | 這次講{src}，點{name}看下一句。 | 本規格新寫 | `tryKit.ui.tvSrcGo` |
+| （畫面字）・srcBag | 你包包那張 | 本規格新寫 | `tryKit.ui.srcBag` |
+| （畫面字）・srcShelf | 他停那箱架上那張 | 本規格新寫 | `tryKit.ui.srcShelf` |
+| （畫面字）・srcOwn | 他自己帶來的 | 本規格新寫 | `tryKit.ui.srcOwn` |
+| （畫面字）・tvOff | 冷知識關著（網址有 trivia=0）。 | 本規格新寫 | `tryKit.ui.tvOff` |
+| （畫面字）・tvFail | 冷知識載不到，等一下再按。 | 本規格新寫 | `tryKit.ui.tvFail` |
+| （畫面字）・gear | {name}：直接開打 | 本規格新寫 | `tryKit.ui.gear` |
+| （畫面字）・gearSub | {desc} | 本規格新寫 | `tryKit.ui.gearSub` |
+| （畫面字）・gearGo | 帶著「{name}」開打：{how} | 本規格新寫 | `tryKit.ui.gearGo` |
+| （畫面字）・how_monitor | 他第一次唬你那手，扣他 2 | 本規格新寫 | `tryKit.ui.how_monitor` |
+| （畫面字）・how_loupe | 直接打菁英：開場他 −2 | 本規格新寫 | `tryKit.ui.how_loupe` |
+| （畫面字）・how_mat | 手牌換大星，讓他剋不動你 | 本規格新寫 | `tryKit.ui.how_mat` |
+| （畫面字）・how_brush | 直接打菁英：他牌組少一張 | 本規格新寫 | `tryKit.ui.how_brush` |
+| （畫面字）・how_tube | 開打他的聲望就 −1 | 本規格新寫 | `tryKit.ui.how_tube` |
+| （畫面字）・how_gauge | 他第一次扣你，品味少算 1 | 本規格新寫 | `tryKit.ui.how_gauge` |
+| （畫面字）・how_preamp | 連剋兩手，第二手多扣 1 | 本規格新寫 | `tryKit.ui.how_preamp` |
+| （畫面字）・how_rack | 已算贏 4 位：打贏這場上限 +1 | 本規格新寫 | `tryKit.ui.how_rack` |
+| （畫面字）・how_cabinet | 配件補滿三件：剋中多扣 1 | 本規格新寫 | `tryKit.ui.how_cabinet` |
+| （畫面字）・how_diamond | 剋中多扣 2，被剋也多扣 2 | 本規格新寫 | `tryKit.ui.how_diamond` |
+| （畫面字）・how_washer | 手牌有張聽膩：用它剋中多扣 3 | 本規格新寫 | `tryKit.ui.how_washer` |
+| （畫面字）・combo | 三件組合開打 | 本規格新寫 | `tryKit.ui.combo` |
+| （畫面字）・comboSub | 每按一次換：削弱三件／條件三件／混搭 | 本規格新寫 | `tryKit.ui.comboSub` |
+| （畫面字）・comboGo | {set}：{names} | 本規格新寫 | `tryKit.ui.comboGo` |
+| （畫面字）・comboA | 削弱三件 | 本規格新寫 | `tryKit.ui.comboA` |
+| （畫面字）・comboB | 條件三件 | 本規格新寫 | `tryKit.ui.comboB` |
+| （畫面字）・comboC | 混搭三件 | 本規格新寫 | `tryKit.ui.comboC` |
+| （畫面字）・box | 配件說明框 | 本規格新寫 | `tryKit.ui.box` |
+| （畫面字）・boxSub | 新配件 11 件：說明、灰字、唱片架進度 | 本規格新寫 | `tryKit.ui.boxSub` |
+| （畫面字）・boxTitle | 新發燒配件 | 本規格新寫 | `tryKit.ui.boxTitle` |
+| （畫面字）・rew | 菁英獎勵挑一件 | 本規格新寫 | `tryKit.ui.rew` |
+| （畫面字）・rewSub | 直接開打菁英，打贏挑配件（有一件新的） | 本規格新寫 | `tryKit.ui.rewSub` |
+| （畫面字）・rewGo | 打贏這位菁英，領獎挑一件（有一件新的） | 本規格新寫 | `tryKit.ui.rewGo` |
+| （畫面字）・gearOff | 新配件關著（網址有 gear2=0）。 | 本規格新寫 | `tryKit.ui.gearOff` |
+| （畫面字）・gearFail | 湊不出這件要的手牌，換下一位再按。 | 本規格新寫 | `tryKit.ui.gearFail` |
 | （畫面字）・chip | 試玩 | 本規格新寫 | `tryKit.ui.chip` |
 | （畫面字）・title | 試玩捷徑 | 本規格新寫 | `tryKit.ui.title` |
 | （畫面字）・close | 收起 | 本規格新寫 | `tryKit.ui.close` |
@@ -1644,6 +1698,19 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | 老闆・tip_assistCut | 拿他的牌，越早發動越划算。 | 本規格新寫 | `assist.tips.tip_assistCut` |
 | 老闆・tip_assistSeal | 封住那色，下一手他就出不了。 | 本規格新寫 | `assist.tips.tip_assistSeal` |
+
+## 發燒配件・gear2 畫面字（說明框灰字、開場扣聲望浮字、唱片架領獎那行與進度、第一次拿到削弱類的老闆小提示；{n}{k}{max} 由畫面代入）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・hpCut | 他的聲望 −{n} | 本規格新寫 | `gear2.ui.hpCut` |
+| （畫面字）・rackUp | 唱片架：聲望上限 +1 | 本規格新寫 | `gear2.ui.rackUp` |
+| （畫面字）・rackLeft | 再贏 {n} 位（已加 {k}／{max}） | 本規格新寫 | `gear2.ui.rackLeft` |
+| （畫面字）・tagDebuff | 削弱對手 | 本規格新寫 | `gear2.ui.tagDebuff` |
+| （畫面字）・tagCost | 有代價 | 本規格新寫 | `gear2.ui.tagCost` |
+| 老闆・tip | 這件開打就整他，不用按。 | 本規格新寫 | `gear2.ui.tip` |
+| （畫面字）・stampBluff | 唬 | 本規格新寫 | `gear2.ui.stampBluff` |
+| 鑽石唱針・note2 | 鑽石唱針：被剋多 2 | 本規格新寫 | `relics.diamond.note2` |
 
 ## 翻面・畫面字（王牌格的籤、結果句小字、頭上小章、吐司、領獎小字、規則卡、紀錄的章；{x} 由畫面代入）
 
@@ -2608,6 +2675,534 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・encVoidNote | 剛剛的切磋沒打完，這盤不算，什麼都不扣。 | 本規格新寫 | `crowdUi.encVoidNote` |
 | （畫面字）・encWait | 先挑完唱片或改拿錢，再叫下一位。 | 本規格新寫 | `crowdUi.encWait` |
 | （畫面字）・encSrc | 切磋贏來的 | 本規格新寫 | `crowdUi.encSrc` |
+
+## 活店・冷知識・小魚
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 小魚・xiaoyu-tvIn-bag-01（開場・你包包那張（含輔助王牌）） | 你包包那張《{album}》，借我看一下！ | 本規格新寫 | `triviaLines.xiaoyu-tvIn-bag-01` |
+| 小魚・xiaoyu-tvIn-bag-02（開場・你包包那張（含輔助王牌）） | 欸你也有這張！我學長說過一件事： | 本規格新寫 | `triviaLines.xiaoyu-tvIn-bag-02` |
+| 小魚・xiaoyu-tvIn-shelf-01（開場・他停那箱架上那張） | 這箱有張《{album}》，我剛查到一件事： | 本規格新寫 | `triviaLines.xiaoyu-tvIn-shelf-01` |
+| 小魚・xiaoyu-tvIn-shelf-02（開場・他停那箱架上那張） | 你看這張，我剛從箱子抽出來的。 | 本規格新寫 | `triviaLines.xiaoyu-tvIn-shelf-02` |
+| 小魚・xiaoyu-tvIn-own-01（開場・他自己帶來的） | 這張《{album}》是我上禮拜買的！ | 本規格新寫 | `triviaLines.xiaoyu-tvIn-own-01` |
+| 小魚・xiaoyu-tvIn-own-02（開場・他自己帶來的） | 我最近一直在聽這張，跟你說喔： | 本規格新寫 | `triviaLines.xiaoyu-tvIn-own-02` |
+| 小魚・xiaoyu-tvOut-01（收尾） | 好酷喔，我要去跟室友炫耀。 | 本規格新寫 | `triviaLines.xiaoyu-tvOut-01` |
+| 小魚・xiaoyu-tvOut-02（收尾） | 我也是剛知道的啦。 | 本規格新寫 | `triviaLines.xiaoyu-tvOut-02` |
+| 小魚・xiaoyu-tvOut-03（收尾・那張在架上才講） | 就在這箱，你要不要先拿？ | 本規格新寫 | `triviaLines.xiaoyu-tvOut-03` |
+
+## 活店・冷知識・阿凱
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 阿凱・akai-tvIn-bag-01（開場・你包包那張（含輔助王牌）） | 你那張《{album}》，給我看一下。 | 本規格新寫 | `triviaLines.akai-tvIn-bag-01` |
+| 阿凱・akai-tvIn-bag-02（開場・你包包那張（含輔助王牌）） | 這張你也有？那你知道這個嗎： | 本規格新寫 | `triviaLines.akai-tvIn-bag-02` |
+| 阿凱・akai-tvIn-shelf-01（開場・他停那箱架上那張） | 這箱那張《{album}》，跟你說個事。 | 本規格新寫 | `triviaLines.akai-tvIn-shelf-01` |
+| 阿凱・akai-tvIn-shelf-02（開場・他停那箱架上那張） | 這張先借我拿一下，跟你講個東西。 | 本規格新寫 | `triviaLines.akai-tvIn-shelf-02` |
+| 阿凱・akai-tvIn-own-01（開場・他自己帶來的） | 我包包剛好帶這張，聽好： | 本規格新寫 | `triviaLines.akai-tvIn-own-01` |
+| 阿凱・akai-tvIn-own-02（開場・他自己帶來的） | 《{album}》，我下班路上剛聽完。 | 本規格新寫 | `triviaLines.akai-tvIn-own-02` |
+| 阿凱・akai-tvOut-01（收尾） | 不信你回家自己查。 | 本規格新寫 | `triviaLines.akai-tvOut-01` |
+| 阿凱・akai-tvOut-02（收尾） | ……我只是剛好知道而已。 | 本規格新寫 | `triviaLines.akai-tvOut-02` |
+| 阿凱・akai-tvOut-03（收尾・那張在架上才講） | 在這箱，要買快一點。 | 本規格新寫 | `triviaLines.akai-tvOut-03` |
+
+## 活店・冷知識・大頭
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 大頭・datou-tvIn-bag-01（開場・你包包那張（含輔助王牌）） | 欸你那張《{album}》！我放過！你知道嗎： | 本規格新寫 | `triviaLines.datou-tvIn-bag-01` |
+| 大頭・datou-tvIn-bag-02（開場・你包包那張（含輔助王牌）） | 這張我在酒吧放過，跟你說： | 本規格新寫 | `triviaLines.datou-tvIn-bag-02` |
+| 大頭・datou-tvIn-shelf-01（開場・他停那箱架上那張） | 這箱有《{album}》耶，我跟你講： | 本規格新寫 | `triviaLines.datou-tvIn-shelf-01` |
+| 大頭・datou-tvIn-shelf-02（開場・他停那箱架上那張） | 這張我差點排進歌單，因為： | 本規格新寫 | `triviaLines.datou-tvIn-shelf-02` |
+| 大頭・datou-tvIn-own-01（開場・他自己帶來的） | 我今天背這張來試聽，聽我說： | 本規格新寫 | `triviaLines.datou-tvIn-own-01` |
+| 大頭・datou-tvIn-own-02（開場・他自己帶來的） | 《{album}》，我週末要放的！ | 本規格新寫 | `triviaLines.datou-tvIn-own-02` |
+| 大頭・datou-tvOut-01（收尾） | 這種梗放歌的時候講，台下超嗨。 | 本規格新寫 | `triviaLines.datou-tvOut-01` |
+| 大頭・datou-tvOut-02（收尾） | 記起來，下次你也可以講。 | 本規格新寫 | `triviaLines.datou-tvOut-02` |
+| 大頭・datou-tvOut-03（收尾・那張在架上才講） | 在這箱，手腳要快！ | 本規格新寫 | `triviaLines.datou-tvOut-03` |
+
+## 活店・冷知識・阿芳
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 阿芳・afang-tvIn-bag-01（開場・你包包那張（含輔助王牌）） | 你包包那張《{album}》，店裡客人也問過。 | 本規格新寫 | `triviaLines.afang-tvIn-bag-01` |
+| 阿芳・afang-tvIn-bag-02（開場・你包包那張（含輔助王牌）） | 這張我店裡也有放，有個小故事： | 本規格新寫 | `triviaLines.afang-tvIn-bag-02` |
+| 阿芳・afang-tvIn-shelf-01（開場・他停那箱架上那張） | 這箱那張《{album}》，我想起一件事。 | 本規格新寫 | `triviaLines.afang-tvIn-shelf-01` |
+| 阿芳・afang-tvIn-shelf-02（開場・他停那箱架上那張） | 這張封面好熟，我跟你說： | 本規格新寫 | `triviaLines.afang-tvIn-shelf-02` |
+| 阿芳・afang-tvIn-own-01（開場・他自己帶來的） | 這張是我早上開店放的，跟你說： | 本規格新寫 | `triviaLines.afang-tvIn-own-01` |
+| 阿芳・afang-tvIn-own-02（開場・他自己帶來的） | 《{album}》，我店裡最近常放。 | 本規格新寫 | `triviaLines.afang-tvIn-own-02` |
+| 阿芳・afang-tvOut-01（收尾） | 下次來店裡，我放給你聽。 | 本規格新寫 | `triviaLines.afang-tvOut-01` |
+| 阿芳・afang-tvOut-02（收尾） | 客人聽到這個都很驚訝。 | 本規格新寫 | `triviaLines.afang-tvOut-02` |
+| 阿芳・afang-tvOut-03（收尾・那張在架上才講） | 就在這箱，可以先試聽。 | 本規格新寫 | `triviaLines.afang-tvOut-03` |
+
+## 活店・冷知識・老陳
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老陳・laochen-tvIn-bag-01（開場・你包包那張（含輔助王牌）） | 你包包那張《{album}》，我年輕時聽過。 | 本規格新寫 | `triviaLines.laochen-tvIn-bag-01` |
+| 老陳・laochen-tvIn-bag-02（開場・你包包那張（含輔助王牌）） | 同學，這張你也有，老師考你一題： | 本規格新寫 | `triviaLines.laochen-tvIn-bag-02` |
+| 老陳・laochen-tvIn-shelf-01（開場・他停那箱架上那張） | 這箱有張《{album}》，我說個典故。 | 本規格新寫 | `triviaLines.laochen-tvIn-shelf-01` |
+| 老陳・laochen-tvIn-shelf-02（開場・他停那箱架上那張） | 這張我記在清單上，因為這件事： | 本規格新寫 | `triviaLines.laochen-tvIn-shelf-02` |
+| 老陳・laochen-tvIn-own-01（開場・他自己帶來的） | 我袋子裡這張剛買的，講給你聽： | 本規格新寫 | `triviaLines.laochen-tvIn-own-01` |
+| 老陳・laochen-tvIn-own-02（開場・他自己帶來的） | 《{album}》這張啊，我查過資料： | 本規格新寫 | `triviaLines.laochen-tvIn-own-02` |
+| 老陳・laochen-tvOut-01（收尾） | 這些啊，都是查資料看來的。 | 本規格新寫 | `triviaLines.laochen-tvOut-01` |
+| 老陳・laochen-tvOut-02（收尾） | 年紀大了，就愛講這些。 | 本規格新寫 | `triviaLines.laochen-tvOut-02` |
+| 老陳・laochen-tvOut-03（收尾・那張在架上才講） | 在這箱，你可以翻翻看。 | 本規格新寫 | `triviaLines.laochen-tvOut-03` |
+
+## 活店・冷知識・周姐
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 周姐・zhoujie-tvIn-bag-01（開場・你包包那張（含輔助王牌）） | 你那張《{album}》，我顧店時賣過。 | 本規格新寫 | `triviaLines.zhoujie-tvIn-bag-01` |
+| 周姐・zhoujie-tvIn-bag-02（開場・你包包那張（含輔助王牌）） | 這張我熟，跟你說件事： | 本規格新寫 | `triviaLines.zhoujie-tvIn-bag-02` |
+| 周姐・zhoujie-tvIn-shelf-01（開場・他停那箱架上那張） | 這箱那張《{album}》，有段故事： | 本規格新寫 | `triviaLines.zhoujie-tvIn-shelf-01` |
+| 周姐・zhoujie-tvIn-shelf-02（開場・他停那箱架上那張） | 你看這張，以前店裡客人很愛問： | 本規格新寫 | `triviaLines.zhoujie-tvIn-shelf-02` |
+| 周姐・zhoujie-tvIn-own-01（開場・他自己帶來的） | 我今天帶這張來給老闆聽，你聽好： | 本規格新寫 | `triviaLines.zhoujie-tvIn-own-01` |
+| 周姐・zhoujie-tvIn-own-02（開場・他自己帶來的） | 《{album}》這張，我說件你不知道的。 | 本規格新寫 | `triviaLines.zhoujie-tvIn-own-02` |
+| 周姐・zhoujie-tvOut-01（收尾） | 我不亂講，資料上都查得到。 | 本規格新寫 | `triviaLines.zhoujie-tvOut-01` |
+| 周姐・zhoujie-tvOut-02（收尾） | 這種事，以前顧店我天天講。 | 本規格新寫 | `triviaLines.zhoujie-tvOut-02` |
+| 周姐・zhoujie-tvOut-03（收尾・那張在架上才講） | 就在這箱，自己去聽。 | 本規格新寫 | `triviaLines.zhoujie-tvOut-03` |
+
+## 活店・冷知識（trivia.json：研究筆記摘的，ref＝檔#筆#條；泡泡下緣小字《專輯》・站名）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| Barney Wilen《Zodiac》・barney wilen｜zodiac#0（ad-14-a.json#1#0） | 這張十二首曲子，是用十二星座命名的。 | 本規格新寫 | `trivia.json#barney wilen|zodiac#0` |
+| Barney Wilen《Zodiac》・barney wilen｜zodiac#1（ad-14-a.json#1#3） | Wilen 跟封面畫家想用這張當配樂，做動畫電影。｜草圖都畫了，劇情有超級英雄，最後電影沒成。 | 本規格新寫 | `trivia.json#barney wilen|zodiac#1` |
+| Bob Marley & The Wailers《Exodus》・bob marley & the wailers｜exodus#0（ad-06-a.json#8#7） | Marley 是先定好專輯名稱，才寫標題曲的。 | 本規格新寫 | `trivia.json#bob marley & the wailers|exodus#0` |
+| Bob Marley & The Wailers《Exodus》・bob marley & the wailers｜exodus#1（ad-06-a.json#8#3） | 精選《Legend》收的歌，就屬這張最多。｜〈Three Little Birds〉也是出自這張。 | 本規格新寫 | `trivia.json#bob marley & the wailers|exodus#1` |
+| Charles Brackeen《Rhythm X》・charles brackeen｜rhythm x#0（c59-a.json#1#0） | 這張 1968 年就錄好了，｜卻等到 1973 年才發行。 | 本規格新寫 | `trivia.json#charles brackeen|rhythm x#0` |
+| Charles Brackeen《Rhythm X》・charles brackeen｜rhythm x#1（c59-a.json#1#2） | 跟他合奏的另外三位，｜全是 Ornette Coleman 樂團的核心成員。 | 本規格新寫 | `trivia.json#charles brackeen|rhythm x#1` |
+| Scott Walker《Tilt》・scott walker｜tilt#0（c50b-b.json#5#0） | 這張跟前一張錄音室專輯，隔了十一年。 | 本規格新寫 | `trivia.json#scott walker|tilt#0` |
+| Scott Walker《Tilt》・scott walker｜tilt#1（c50b-b.json#5#2） | 開場曲的歌詞，取自 Pasolini 1969 年的詩。 | 本規格新寫 | `trivia.json#scott walker|tilt#1` |
+| Swans《Filth》・swans｜filth#0（ad-11-c.json#3#2） | 封面那張其實是 X 光片，｜是 Mosimann 當牙科助理的女友提供的。 | 本規格新寫 | `trivia.json#swans|filth#0` |
+| Swans《Filth》・swans｜filth#1（ad-11-c.json#3#3） | 這張有兩個貝斯手、兩個鼓手。｜鼓手還拿金屬帶去敲桌子。 | 本規格新寫 | `trivia.json#swans|filth#1` |
+| りんけんバンド《なんくる》・りんけんバンド｜なんくる#0（c76-a.json#2#5） | 照屋林賢的老家，就是一間三線店兼唱片行。｜祖父跟父親都是代表沖繩的音樂家。 | 本規格新寫 | `trivia.json#りんけんバンド|なんくる#0` |
+| りんけんバンド《なんくる》・りんけんバンド｜なんくる#1（c76-a.json#2#5） | 上原知子六歲就在民謠界出道，｜樂團的服裝，全是她親手做的。 | 本規格新寫 | `trivia.json#りんけんバンド|なんくる#1` |
+| billy woods《Church》・billy woods｜church#0（sd-058-a.json#3#6） | 〈Schism〉裡有一段狗吠的取樣，｜而且越來越響。 | 本規格新寫 | `trivia.json#billy woods|church#0` |
+| 蔡琴《蔡琴老歌》・蔡琴｜蔡琴老歌#0（c49a-d.json#2#0） | 這張原本的盤名只叫《老歌》。｜唱的是 1930 至 50 年代的國語電影歌曲。 | 本規格新寫 | `trivia.json#蔡琴|蔡琴老歌#0` |
+| Merzbow《Noisembryo》・merzbow｜noisembryo#0（sd-042-b.json#7#0） | Merzbow 這名字的由來，｜是 Kurt Schwitters 的 Merzbau。 | 本規格新寫 | `trivia.json#merzbow|noisembryo#0` |
+| Merzbow《Noisembryo》・merzbow｜noisembryo#1（sd-042-b.json#7#4） | 有傳聞說，廠牌老闆改了舊車的 CD 播放器，｜反覆播這張，抗議警察叫他移車。 | 本規格新寫 | `trivia.json#merzbow|noisembryo#1` |
+| KIRINJI《3》・kirinji｜3#0（add-20261030-sf02-a.json#8#5） | 封面是把混了油的液體，｜噴在兄弟兩人臉上拍成的。 | 本規格新寫 | `trivia.json#kirinji|3#0` |
+| KIRINJI《3》・kirinji｜3#1（add-20261030-sf02-a.json#8#7） | 泰行寫〈エイリアンズ〉時，｜想做出適合缺乏文化氣息的郊外的歌。 | 本規格新寫 | `trivia.json#kirinji|3#1` |
+| The Field Mice《For Keeps》・the field mice｜for keeps#0（c74-a.json#3#0） | Davies 會加入，是她的團員趁暖場時，｜把她的 demo 卡帶和一封信交給 Wratten。 | 本規格新寫 | `trivia.json#the field mice|for keeps#0` |
+| 三上寛・古澤良治郎《職業》・三上寛・古澤良治郎｜職業#0（c87-a.json#8#1） | 這張是 1979 年在岩手的現場錄音，｜唱片卻到 1987 年才出。 | 本規格新寫 | `trivia.json#三上寛・古澤良治郎|職業#0` |
+| 三上寛・古澤良治郎《職業》・三上寛・古澤良治郎｜職業#1（c87-a.json#8#5） | 封底印的曲序跟 CD 上的不一樣，｜漏了第一軌一段沒有標題的鼓獨奏。 | 本規格新寫 | `trivia.json#三上寛・古澤良治郎|職業#1` |
+| Ganelin Trio《Ancora da Capo》・ganelin trio｜ancora da capo#0（c53-c.json#2#2） | 三人裡吹薩克斯風的那位，還拉小提琴。｜鋼琴手 Ganelin 還兼電吉他跟打擊。 | 本規格新寫 | `trivia.json#ganelin trio|ancora da capo#0` |
+| Ganelin Trio《Ancora da Capo》・ganelin trio｜ancora da capo#1（c53-c.json#2#0） | 1982 年的原盤，其實是分開賣的兩張黑膠。 | 本規格新寫 | `trivia.json#ganelin trio|ancora da capo#1` |
+| Chet Baker《She Was Too Good to Me》・chet baker｜she was too good to me#0（c131-b.json#10#2） | 標題曲改自 Rodgers & Hart 的歌，｜原曲叫〈He Was Too Good to Me〉。 | 本規格新寫 | `trivia.json#chet baker|she was too good to me#0` |
+| Chet Baker《She Was Too Good to Me》・chet baker｜she was too good to me#1（c131-b.json#10#1） | 第八首〈My Future Just Passed〉，｜要到 1987 年才發表。 | 本規格新寫 | `trivia.json#chet baker|she was too good to me#1` |
+| Robert Johnson《The Complete Recordings》・robert johnson｜the complete recordings#0（sd-022-c.json#6#1） | 他的錄音只有兩次，第一次在旅館裡錄。｜是 Gunter Hotel 的 414 房改的。 | 本規格新寫 | `trivia.json#robert johnson|the complete recordings#0` |
+| Robert Johnson《The Complete Recordings》・robert johnson｜the complete recordings#1（sd-022-c.json#6#4） | Keith Richards 第一次聽，以為是兩把吉他。｜不知道其實只有他一個人。 | 本規格新寫 | `trivia.json#robert johnson|the complete recordings#1` |
+| Karel Kryl《Bratříčku, zavírej vrátka》・karel kryl｜bratříčku, zavírej vrátka#0（c56-a.json#4#2） | Supraphon 先拒絕，Panton 社長當場接受。｜那時做一張唱片通常要一年，這張出得特別快。 | 本規格新寫 | `trivia.json#karel kryl|bratříčku, zavírej vrátka#0` |
+| Karel Kryl《Bratříčku, zavírej vrátka》・karel kryl｜bratříčku, zavírej vrátka#1（c56-a.json#4#6） | Panton 副手曾建議拿掉一首歌，｜理由是那首結尾有一句粗話。 | 本規格新寫 | `trivia.json#karel kryl|bratříčku, zavírej vrátka#1` |
+| Neşet Ertaş《Gönül Dağı》・neşet ertaş｜gönül dağı#0（c98-b.json#19#2） | 他的外號是「Bozkırın Tezenesi」，｜意思是草原的撥子。 | 本規格新寫 | `trivia.json#neşet ertaş|gönül dağı#0` |
+| Neşet Ertaş《Gönül Dağı》・neşet ertaş｜gönül dağı#1（c98-b.json#19#4） | 他從沒上過學，小提琴、bağlama 都是自學。｜他說：「我藝術的百分之九十要歸功於父親。」 | 本規格新寫 | `trivia.json#neşet ertaş|gönül dağı#1` |
+| Amália Rodrigues《Amália no Olympia》・amália rodrigues｜amália no olympia#0（sd-024-c.json#8#3） | 這場 Olympia 版的〈Coimbra〉，｜成了她第一首國際熱門曲。 | 本規格新寫 | `trivia.json#amália rodrigues|amália no olympia#0` |
+| Amália Rodrigues《Amália no Olympia》・amália rodrigues｜amália no olympia#1（sd-024-c.json#8#1） | 她從 1956 年起登上 Olympia，｜一路唱到 1992 年，前後十個樂季。 | 本規格新寫 | `trivia.json#amália rodrigues|amália no olympia#1` |
+| Darren Korb《Bastion: Original Soundtrack》・darren korb｜bastion: original soundtrack#0（c101-b.json#10#2） | 這張配樂，是在 Korb 紐約公寓的衣櫥裡錄的。｜連三千多句旁白也是在那裡錄的。 | 本規格新寫 | `trivia.json#darren korb|bastion: original soundtrack#0` |
+| Darren Korb《Bastion: Original Soundtrack》・darren korb｜bastion: original soundtrack#1（c101-b.json#10#2） | Korb 會接這份工作，是兒時玩伴找他的。｜這也是他配樂的第一款電玩。 | 本規格新寫 | `trivia.json#darren korb|bastion: original soundtrack#1` |
+| Selda Bağcan《Türkülerimiz 1》・selda bağcan｜türkülerimiz 1#0（c55-a.json#10#1） | 1971 年她出道時，還在念工程物理系的最後一年。 | 本規格新寫 | `trivia.json#selda bağcan|türkülerimiz 1#0` |
+| Selda Bağcan《Türkülerimiz 1》・selda bağcan｜türkülerimiz 1#1（c55-a.json#10#2） | 她哥哥們在安卡拉開的音樂俱樂部，｜就叫 Beethoven。 | 本規格新寫 | `trivia.json#selda bağcan|türkülerimiz 1#1` |
+| Quilapayún《La Fragua》・quilapayún｜la fragua#0（c98-b.json#8#4） | 這是他們第一張雙唱片，形式是清唱劇。｜詞曲全是 Sergio Ortega 寫的。 | 本規格新寫 | `trivia.json#quilapayún|la fragua#0` |
+| Quilapayún《La Fragua》・quilapayún｜la fragua#1（c98-b.json#8#3） | 這是 DICAP 第一張立體聲的唱片。 | 本規格新寫 | `trivia.json#quilapayún|la fragua#1` |
+| The Group for Contemporary Music《Babbitt: Soli e Duettini》・the group for contemporary music｜babbitt: soli e duettini#0（add-20261024-mc48-a.json#0#2） | 整張沒有合奏，每首都是獨奏或二重奏。｜像〈Around the Horn〉就只有一支圓號。 | 本規格新寫 | `trivia.json#the group for contemporary music|babbitt: soli e duettini#0` |
+| The Group for Contemporary Music《Babbitt: Soli e Duettini》・the group for contemporary music｜babbitt: soli e duettini#1（add-20261024-mc48-a.json#0#7） | Babbitt 1958 年有篇文章，標題被編輯改掉，｜改叫〈Who Cares if You Listen?〉 | 本規格新寫 | `trivia.json#the group for contemporary music|babbitt: soli e duettini#1` |
+| 知名定男《赤花》・知名定男｜赤花#0（c113-a.json#8#3） | 這張的〈バイバイ沖縄〉當年走紅，｜但越出了傳統民謠的框架，評價兩極。 | 本規格新寫 | `trivia.json#知名定男|赤花#0` |
+| 知名定男《赤花》・知名定男｜赤花#1（c113-a.json#8#4） | 2000 年安室奈美惠的〈NEVER END〉，｜三線就是他彈的。 | 本規格新寫 | `trivia.json#知名定男|赤花#1` |
+| Pedro Carneiro《Xenakis: Psappha / Rebonds / Okho》・pedro carneiro｜xenakis: psappha - rebonds - okho#0（add-20261022-mc4-c.json#0#7） | 《Okho》的低音鼓，全曲只敲兩次。｜聲音靠六種事先定義的擊法組成。 | 本規格新寫 | `trivia.json#pedro carneiro|xenakis: psappha - rebonds - okho#0` |
+| Pedro Carneiro《Xenakis: Psappha / Rebonds / Okho》・pedro carneiro｜xenakis: psappha - rebonds - okho#1（add-20261022-mc4-c.json#0#2） | 《Psappha》這個名字，取自希臘女詩人薩福。 | 本規格新寫 | `trivia.json#pedro carneiro|xenakis: psappha - rebonds - okho#1` |
+| Blockhead《Downtown Science》・blockhead｜downtown science#0（add-20261106-ml78-a.json#0#2） | 這張附一張 DVD，裝的是比賽徵來的影片。｜對應的是他首張專輯的每一首。 | 本規格新寫 | `trivia.json#blockhead|downtown science#0` |
+| Blockhead《Downtown Science》・blockhead｜downtown science#1（add-20261106-ml78-a.json#0#3） | Aesop Rock 的《Labor Days》，｜大部分曲目都是他製作的。 | 本規格新寫 | `trivia.json#blockhead|downtown science#1` |
+| Flatt & Scruggs《Foggy Mountain Jamboree》・flatt & scruggs｜foggy mountain jamboree#0（c51a-b.json#4#0） | 這張 1957 年才發行，｜但裡面十二軌是 1951 到 1955 年錄的。 | 本規格新寫 | `trivia.json#flatt & scruggs|foggy mountain jamboree#0` |
+| Flatt & Scruggs《Foggy Mountain Jamboree》・flatt & scruggs｜foggy mountain jamboree#1（c51a-b.json#4#3） | 彈節奏吉他的，是 Chet Atkins。 | 本規格新寫 | `trivia.json#flatt & scruggs|foggy mountain jamboree#1` |
+| Raw Material《Time Is...》・raw material｜time is...#0（c68-b.json#1#2） | 〈Ride On Pony〉的宣傳單曲寄給了記者，｜但那張單曲從來沒有正式發行。 | 本規格新寫 | `trivia.json#raw material|time is...#0` |
+| Raw Material《Time Is...》・raw material｜time is...#1（c68-b.json#1#3） | Neon 每一張的封套都找 Marcus Keef 做，｜他之前替 Vertigo 做過多張對開封套。 | 本規格新寫 | `trivia.json#raw material|time is...#1` |
+| Paco de Lucía《Sólo quiero caminar》・paco de lucía｜sólo quiero caminar#0（c50c-e.json#5#4） | cajón 是他 1977 年從利馬帶回西班牙的。｜他在宴會上跟秘魯樂手 Caitro Soto 同場。 | 本規格新寫 | `trivia.json#paco de lucía|sólo quiero caminar#0` |
+| Paco de Lucía《Sólo quiero caminar》・paco de lucía｜sólo quiero caminar#1（c50c-e.json#5#1） | 盤名的意思是「我只想走路」。 | 本規格新寫 | `trivia.json#paco de lucía|sólo quiero caminar#1` |
+| 登川誠仁《スピリチュアル ユニティ》・登川誠仁｜スピリチュアル ユニティ#0（sd-008-a.json#6#4） | 他以快速撥奏三線出名，｜被叫作「沖繩的 Jimi Hendrix」。 | 本規格新寫 | `trivia.json#登川誠仁|スピリチュアル ユニティ#0` |
+| 登川誠仁《スピリチュアル ユニティ》・登川誠仁｜スピリチュアル ユニティ#1（sd-008-a.json#6#0） | 這張的起點是一支廣告：｜1999 年他跟中川敬在 NTT 廣告同台。 | 本規格新寫 | `trivia.json#登川誠仁|スピリチュアル ユニティ#1` |
+| Georges Brassens《Nº2 : Georges Brassens interprète ses dernières compositions》・georges brassens｜nº2 : georges brassens interprète ses dernières compositions#0（c98-b.json#0#2） | 這張 1953 年出版時，其實沒有標題。｜封面正面那行字，就被當作它的稱呼。 | 本規格新寫 | `trivia.json#georges brassens|nº2 : georges brassens interprète ses dernières compositions#0` |
+| Georges Brassens《Nº2 : Georges Brassens interprète ses dernières compositions》・georges brassens｜nº2 : georges brassens interprète ses dernières compositions#1（c98-b.json#0#5） | 〈La Cane de Jeanne〉是首致意的歌，｜Jeanne Planche 在他初到巴黎時收留過他。 | 本規格新寫 | `trivia.json#georges brassens|nº2 : georges brassens interprète ses dernières compositions#1` |
+| Pete Seeger《American Favorite Ballads, Vol. 1》・pete seeger｜american favorite ballads, vol. 1#0（sd-045-a.json#4#0） | 這系列是 Moses Asch 邀他錄的，｜1957 到 1962 年，一共錄成五張。 | 本規格新寫 | `trivia.json#pete seeger|american favorite ballads, vol. 1#0` |
+| Pete Seeger《American Favorite Ballads, Vol. 1》・pete seeger｜american favorite ballads, vol. 1#1（sd-045-a.json#4#4） | 他在這系列主要彈五弦班鳩琴，｜唱 Leadbelly 的歌時，會換十二弦吉他。 | 本規格新寫 | `trivia.json#pete seeger|american favorite ballads, vol. 1#1` |
+| Alexander von Schlippenbach《Globe Unity》・alexander von schlippenbach｜globe unity#0（ax5u-a.json#4#0） | Berlin Jazz Festival 委託他寫曲，｜樂團就是這樣成立的。 | 本規格新寫 | `trivia.json#alexander von schlippenbach|globe unity#0` |
+| Alexander von Schlippenbach《Globe Unity》・alexander von schlippenbach｜globe unity#1（ax5u-a.json#4#1） | 1966 年 11 月首演時，樂評褒貶不一。｜隔月就把兩首錄成這張。 | 本規格新寫 | `trivia.json#alexander von schlippenbach|globe unity#1` |
+| IAM《... de la planète Mars》・iam｜... de la planète mars#0（sd-036-b.json#2#4） | 開場曲〈Pharaon revient〉的取樣，｜來自古代史教育唱片和 1970 年代的聲光秀原聲帶。 | 本規格新寫 | `trivia.json#iam|... de la planète mars#0` |
+| IAM《... de la planète Mars》・iam｜... de la planète mars#1（sd-036-b.json#2#2） | 做這張時，團員就住在錄音室裡寫歌。｜Imhotep 說：「一切都毫不費力」。 | 本規格新寫 | `trivia.json#iam|... de la planète mars#1` |
+| Charles Wuorinen《Wuorinen: Scherzo / First String Quartet / Viola Variations / Second Piano Quintet》・charles wuorinen｜wuorinen: scherzo - first string quartet - viola variations - second piano quintet#0（add-20261024-mc46-c.json#2#4） | 第一號四重奏有三個短樂章，｜中間的慢樂章，長度是兩邊的兩倍。 | 本規格新寫 | `trivia.json#charles wuorinen|wuorinen: scherzo - first string quartet - viola variations - second piano quintet#0` |
+| Charles Wuorinen《Wuorinen: Scherzo / First String Quartet / Viola Variations / Second Piano Quintet》・charles wuorinen｜wuorinen: scherzo - first string quartet - viola variations - second piano quintet#1（add-20261024-mc46-c.json#2#3） | Second Piano Quintet 的第三樂章，｜在第四樂章之後，又「回來」一次。 | 本規格新寫 | `trivia.json#charles wuorinen|wuorinen: scherzo - first string quartet - viola variations - second piano quintet#1` |
+| José Afonso《Cantares do andarilho》・josé afonso｜cantares do andarilho#0（sd-038-c.json#0#0） | 唱片公司 Orfeu 每月付他 15000 埃斯庫多，｜條件是一年交一張專輯。 | 本規格新寫 | `trivia.json#josé afonso|cantares do andarilho#0` |
+| José Afonso《Cantares do andarilho》・josé afonso｜cantares do andarilho#1（sd-038-c.json#0#8） | 〈Senhora do Almortão〉這首，｜Rui Pato 把吉他當打擊樂器，拍琴面。 | 本規格新寫 | `trivia.json#josé afonso|cantares do andarilho#1` |
+| The Mountain Goats《Nothing for Juice》・the mountain goats｜nothing for juice#0（c84-a.json#3#9） | 有樂評說，這張的歌幾乎都用｜「I saw」「I watched」這類句子開頭。 | 本規格新寫 | `trivia.json#the mountain goats|nothing for juice#0` |
+| The Mountain Goats《Nothing for Juice》・the mountain goats｜nothing for juice#1（c84-a.json#3#3） | 〈Going To Kansas〉的客座吉他，｜是 Graeme Jefferies 彈的。 | 本規格新寫 | `trivia.json#the mountain goats|nothing for juice#1` |
+| 宇宙人《一萬小時》・宇宙人｜一萬小時#0（c126-b.json#9#2） | 團名來自 2004 年雅典奧運的跨欄金牌，｜Félix Sánchez 熱身的樣子「很宇宙」。 | 本規格新寫 | `trivia.json#宇宙人|一萬小時#0` |
+| 宇宙人《一萬小時》・宇宙人｜一萬小時#1（c126-b.json#9#2） | 成軍十週年時，他們跑去喜馬拉雅山拍紀錄片。 | 本規格新寫 | `trivia.json#宇宙人|一萬小時#1` |
+| Umm Kulthum《Amal Hayaty》・umm kulthum｜amal hayaty#0（sd-052-b.json#5#5） | 她跟 Abdel Wahab 合作的十首歌，｜幾乎都加了電吉他。 | 本規格新寫 | `trivia.json#umm kulthum|amal hayaty#0` |
+| Umm Kulthum《Amal Hayaty》・umm kulthum｜amal hayaty#1（sd-052-b.json#5#0） | 盤名的意思是「我生命的希望」。 | 本規格新寫 | `trivia.json#umm kulthum|amal hayaty#1` |
+| 光田康典《Chrono Cross Original Soundtrack》・光田康典｜chrono cross original soundtrack#0（ost-1-a.json#0#10） | 離開 Square 後，他只替 Square 寫了這部。｜合約還讓他保有這份配樂的所有權。 | 本規格新寫 | `trivia.json#光田康典|chrono cross original soundtrack#0` |
+| 光田康典《Chrono Cross Original Soundtrack》・光田康典｜chrono cross original soundtrack#1（ost-1-a.json#0#7） | 光田替兩個平行世界各寫一版，｜同一座城鎮有 Home 跟 Another 兩首。 | 本規格新寫 | `trivia.json#光田康典|chrono cross original soundtrack#1` |
+| Pablo Casals《Dvořák: Cello Concerto / Bruch: Kol Nidrei》・pablo casals｜dvořák: cello concerto - bruch: kol nidrei#0（c100-a.json#31#2） | 〈Kol Nidrei〉是 1936 年錄的，｜Dvořák 協奏曲是 1937 年另外錄的。 | 本規格新寫 | `trivia.json#pablo casals|dvořák: cello concerto - bruch: kol nidrei#0` |
+| 大工哲弘《あがろーざ》・大工哲弘｜あがろーざ#0（sd-015-b.json#3#2） | 他 1993 年才出第一張 CD，｜1996 年還巡迴了非洲五國。 | 本規格新寫 | `trivia.json#大工哲弘|あがろーざ#0` |
+| Abdel Halim Hafez《Ya Malekan Kalby》・abdel halim hafez｜ya malekan kalby#0（c55-a.json#33#1） | 1973 年那張黑膠，這首歌就佔滿 A、B 兩面。｜唱片還是在希臘壓的。 | 本規格新寫 | `trivia.json#abdel halim hafez|ya malekan kalby#0` |
+| Abdel Halim Hafez《Ya Malekan Kalby》・abdel halim hafez｜ya malekan kalby#1（c55-a.json#33#5） | 他 1953 年臨時代替別人上電台現場唱，｜就這樣被發掘了。 | 本規格新寫 | `trivia.json#abdel halim hafez|ya malekan kalby#1` |
+| 久石譲《となりのトトロ サウンドトラック集》・久石譲｜となりのトトロ サウンドトラック集#0（ost-1-c.json#2#4） | 雨中公車站那場，宮崎駿一開始不要音樂。｜高畑勳建議用極簡音樂，久石就重新寫了一首。 | 本規格新寫 | `trivia.json#久石譲|となりのトトロ サウンドトラック集#0` |
+| 久石譲《となりのトトロ サウンドトラック集》・久石譲｜となりのトトロ サウンドトラック集#1（ost-1-c.json#2#8） | 2020 年所澤市把西武鐵道所澤站的發車旋律，｜換成〈さんぽ〉跟〈となりのトトロ〉。 | 本規格新寫 | `trivia.json#久石譲|となりのトトロ サウンドトラック集#1` |
+| Quartetto Prometeo《Sciarrino: Quartetto N.7 / Quartetto N.8 / Sei quartetti brevi》・quartetto prometeo｜sciarrino: quartetto n.7 - quartetto n.8 - sei quartetti brevi#0（add-20261023-mc32-a.json#1#4） | 第八號四重奏的首演，｜就是這張的 Quartetto Prometeo 拉的。 | 本規格新寫 | `trivia.json#quartetto prometeo|sciarrino: quartetto n.7 - quartetto n.8 - sei quartetti brevi#0` |
+| Martin Goldray《Babbitt: Piano Music Since 1983》・martin goldray｜babbitt: piano music since 1983#0（add-20261024-mc48-c.json#1#2） | 盤名說的「1983 年以後」，｜指的是 1983 到 1994 年寫的四首。 | 本規格新寫 | `trivia.json#martin goldray|babbitt: piano music since 1983#0` |
+| Martin Goldray《Babbitt: Piano Music Since 1983》・martin goldray｜babbitt: piano music since 1983#1（add-20261024-mc48-c.json#1#8） | 四首都是鋼琴獨奏，每首 12 到 16 分鐘，｜連續不停地在整個鍵盤上跳動。 | 本規格新寫 | `trivia.json#martin goldray|babbitt: piano music since 1983#1` |
+| George Szell《Dvořák: Slavonic Dances》・george szell｜dvořák: slavonic dances#0（c48a-c.json#0#3） | Szell 在布拉格德意志劇院當過首席指揮，｜那是 1930 到 1937 年的事。 | 本規格新寫 | `trivia.json#george szell|dvořák: slavonic dances#0` |
+| Hank Williams《Hank Williams Sings》・hank williams｜hank williams sings#0（c98-a.json#0#3） | 他的第一張專輯，是從賣不好的單曲裡挑的。｜傳記作者說，這張是冷門怪曲的傾倒場。 | 本規格新寫 | `trivia.json#hank williams|hank williams sings#0` |
+| Hank Williams《Hank Williams Sings》・hank williams｜hank williams sings#1（c98-a.json#0#4） | 八首裡有五首是他自己寫的，｜真正的暢銷曲只有〈Wedding Bells〉。 | 本規格新寫 | `trivia.json#hank williams|hank williams sings#1` |
+| Jill Scott《Beautifully Human: Words and Sounds Vol. 2》・jill scott｜beautifully human: words and sounds vol. 2#0（c96-b.json#1#9） | 〈Golden〉有收進《俠盜獵車手 IV》，｜在虛構電台 The Vibe 98.8 的歌單裡。 | 本規格新寫 | `trivia.json#jill scott|beautifully human: words and sounds vol. 2#0` |
+| Jill Scott《Beautifully Human: Words and Sounds Vol. 2》・jill scott｜beautifully human: words and sounds vol. 2#1（c96-b.json#1#6） | 〈Rasool〉取樣了 Barry White，｜用的是〈Mellow Mood Pt. 1〉。 | 本規格新寫 | `trivia.json#jill scott|beautifully human: words and sounds vol. 2#1` |
+| Shankar《Who's to Know》・shankar｜who's to know#0（c99-b.json#13#5） | 他設計的雙頸電小提琴，第一次上唱片，｜就是 1981 年的這張跟《Face Value》。 | 本規格新寫 | `trivia.json#shankar|who's to know#0` |
+| Shankar《Who's to Know》・shankar｜who's to know#1（c99-b.json#13#5） | 雙頸小提琴的原型，是他用厚紙板做的。｜前後花了約一年半改設計。 | 本規格新寫 | `trivia.json#shankar|who's to know#1` |
+| Los Van Van《Songo》・los van van｜songo#0（sd-041-a.json#2#3） | 這張是 1988 年在巴黎重錄的，｜把樂團以前的代表曲重新錄一遍。 | 本規格新寫 | `trivia.json#los van van|songo#0` |
+| Los Van Van《Songo》・los van van｜songo#1（sd-041-a.json#2#0） | 團名取自一句甘蔗收成運動的口號。 | 本規格新寫 | `trivia.json#los van van|songo#1` |
+| Gregory Isaacs《Cool Ruler》・gregory isaacs｜cool ruler#0（add-20261022-ml1-a.json#0#6） | 盤名「Cool Ruler」，後來成了他一輩子的外號。 | 本規格新寫 | `trivia.json#gregory isaacs|cool ruler#0` |
+| Gregory Isaacs《Cool Ruler》・gregory isaacs｜cool ruler#1（add-20261022-ml1-a.json#0#3） | 伴奏是 The Revolutionaries，｜打鼓的是 Sly Dunbar。 | 本規格新寫 | `trivia.json#gregory isaacs|cool ruler#1` |
+| R.D. Burman《Yaadon Ki Baaraat》・r.d. burman｜yaadon ki baaraat#0（c99-b.json#6#3） | 這部片被認為是第一部 masala 片，｜也是 Aamir Khan 當童星的出道片。 | 本規格新寫 | `trivia.json#r.d. burman|yaadon ki baaraat#0` |
+| R.D. Burman《Yaadon Ki Baaraat》・r.d. burman｜yaadon ki baaraat#1（c99-b.json#6#1） | 原盤 B 面，同名標題曲出現了兩次。 | 本規格新寫 | `trivia.json#r.d. burman|yaadon ki baaraat#1` |
+| Neşet Ertaş《Kendim Ettim Kendim Buldum》・neşet ertaş｜kendim ettim kendim buldum#0（c55-a.json#27#0） | 這首同名曲，1970 年就被三位歌手各自錄成 45 轉。｜他自己卻到 1988 年才在這張唱它。 | 本規格新寫 | `trivia.json#neşet ertaş|kendim ettim kendim buldum#0` |
+| Neşet Ertaş《Kendim Ettim Kendim Buldum》・neşet ertaş｜kendim ettim kendim buldum#1（c55-a.json#27#5） | 他在安卡拉電台唱 bozlak 唱到全國知名，｜之後二十多年，每半個月回電台錄十五分鐘。 | 本規格新寫 | `trivia.json#neşet ertaş|kendim ettim kendim buldum#1` |
+| 嘉手苅林昌《語やびら島うた 彈 ~嘉手苅林昌の世界~》・嘉手苅林昌｜語やびら島うた 彈 ~嘉手苅林昌の世界~#0（c113-a.json#0#1） | 這張的幫腔裡有大工哲弘，｜第二把三線是知名定男，司儀還有照屋林助。 | 本規格新寫 | `trivia.json#嘉手苅林昌|語やびら島うた 彈 ~嘉手苅林昌の世界~#0` |
+| 嘉手苅林昌《語やびら島うた 彈 ~嘉手苅林昌の世界~》・嘉手苅林昌｜語やびら島うた 彈 ~嘉手苅林昌の世界~#1（c113-a.json#0#4） | 他戰後回沖繩本島，靠趕馬車維生。｜竹中勞稱他「島唄の神様」。 | 本規格新寫 | `trivia.json#嘉手苅林昌|語やびら島うた 彈 ~嘉手苅林昌の世界~#1` |
+| Ladysmith Black Mambazo《Ushaka》・ladysmith black mambazo｜ushaka#0（sd-076-c.json#4#0） | 他們比賽一直拿冠軍，｜最後被禁止再參加，只能改用演出見觀眾。 | 本規格新寫 | `trivia.json#ladysmith black mambazo|ushaka#0` |
+| Ladysmith Black Mambazo《Ushaka》・ladysmith black mambazo｜ushaka#1（sd-076-c.json#4#6） | isicathamiya 的舞步用腳尖輕踩，｜是礦工夜裡唱歌，怕吵到營區守衛。 | 本規格新寫 | `trivia.json#ladysmith black mambazo|ushaka#1` |
+| Julie-Anne Derome《Solo》・julie-anne derome｜solo#0（add-20261024-mc47-c.json#0#3） | 她拉的〈Sequenza VIII〉約 17 分鐘，｜比多數版本長了將近五分鐘。 | 本規格新寫 | `trivia.json#julie-anne derome|solo#0` |
+| Julie-Anne Derome《Solo》・julie-anne derome｜solo#1（add-20261024-mc47-c.json#0#2） | 這張是在魁北克的聖奧古斯丁教堂錄的。 | 本規格新寫 | `trivia.json#julie-anne derome|solo#1` |
+| Jill Scott《The Real Thing: Words and Sounds Vol. 3》・jill scott｜the real thing: words and sounds vol. 3#0（c96-b.json#2#8） | 〈Whenever You're Around〉這首，｜是找一堆樂手 jam，再從即興裡剪出來的。 | 本規格新寫 | `trivia.json#jill scott|the real thing: words and sounds vol. 3#0` |
+| Yellowman《Nobody Move, Nobody Get Hurt》・yellowman｜nobody move, nobody get hurt#0（c51b-e.json#6#5） | Eazy-E 取樣了〈Nobody Move〉，｜1988 年做成他同名的曲子。 | 本規格新寫 | `trivia.json#yellowman|nobody move, nobody get hurt#0` |
+| Yellowman《Nobody Move, Nobody Get Hurt》・yellowman｜nobody move, nobody get hurt#1（c51b-e.json#6#0） | 這張原本只叫《Nobody Move》，｜1984 年在牙買加以外發行時才改名。 | 本規格新寫 | `trivia.json#yellowman|nobody move, nobody get hurt#1` |
+| José Afonso《Cantigas do Maio》・josé afonso｜cantigas do maio#0（c63-a.json#24#4、c63-a.json#24#3） | 〈Grândola, Vila Morena〉的腳步聲，｜是凌晨三點在錄音室外的碎石地上錄的。 | 本規格新寫 | `trivia.json#josé afonso|cantigas do maio#0` |
+| José Afonso《Cantigas do Maio》・josé afonso｜cantigas do maio#1（c63-a.json#24#0） | 這張是在法國 Hérouville 錄的，｜首壓標籤上還印著「Made in England」。 | 本規格新寫 | `trivia.json#josé afonso|cantigas do maio#1` |
+| Augustus Pablo《Original Rockers》・augustus pablo｜original rockers#0（c57-a.json#31#5） | 他的口風琴，是跟一位女同學借來的。｜那時他在 Kingston College 學風琴。 | 本規格新寫 | `trivia.json#augustus pablo|original rockers#0` |
+| Augustus Pablo《Original Rockers》・augustus pablo｜original rockers#1（c57-a.json#31#5） | Augustus Pablo 這名字，原本是別人的名義，｜用來泛稱鍵盤器樂錄音，他後來接了過來。 | 本規格新寫 | `trivia.json#augustus pablo|original rockers#1` |
+| Curtis Macomber《Sessions / Hoffman / Adolphe: Soliloquy》・curtis macomber｜sessions - hoffman - adolphe: soliloquy#0（add-20261024-mc48-e.json#3#4） | Sessions 的小提琴獨奏奏鳴曲，｜被說是他第一首序列作品，但沒全程用十二音。 | 本規格新寫 | `trivia.json#curtis macomber|sessions - hoffman - adolphe: soliloquy#0` |
+| The Watersons《Sound, Sound Your Instruments of Joy》・the watersons｜sound, sound your instruments of joy#0（c117-b.json#19#2） | 他們原本四個人都沒學過讀譜，｜最早是跟祖母一起唱獵歌、聖歌和頌歌。 | 本規格新寫 | `trivia.json#the watersons|sound, sound your instruments of joy#0` |
+| The Watersons《Sound, Sound Your Instruments of Joy》・the watersons｜sound, sound your instruments of joy#1（c117-b.json#19#2） | 一個人唱主旋律，其他人再加進來，｜音域不夠就自己挑一個和聲音。 | 本規格新寫 | `trivia.json#the watersons|sound, sound your instruments of joy#1` |
+| Trio Recherche《Rihm: Musik für drei Streicher》・trio recherche｜rihm: musik für drei streicher#0（add-20261023-mc32-b.json#3#5） | 這首是 Rihm 的「筆記本作品」之一，｜幾乎不先構思、不反覆修改，近乎即興地寫。 | 本規格新寫 | `trivia.json#trio recherche|rihm: musik für drei streicher#0` |
+| Trio Recherche《Rihm: Musik für drei Streicher》・trio recherche｜rihm: musik für drei streicher#1（add-20261023-mc32-b.json#3#1） | 這張在卡爾斯魯厄錄音，｜那裡也正是 Rihm 的出生地。 | 本規格新寫 | `trivia.json#trio recherche|rihm: musik für drei streicher#1` |
+| Whitney Houston《The Bodyguard: Original Soundtrack Album》・whitney houston｜the bodyguard: original soundtrack album#0（ost-2-a.json#5#7） | 這首〈I Will Always Love You〉，｜Elvis 曾想翻唱，但 Parton 不肯分一半版權。 | 本規格新寫 | `trivia.json#whitney houston|the bodyguard: original soundtrack album#0` |
+| Whitney Houston《The Bodyguard: Original Soundtrack Album》・whitney houston｜the bodyguard: original soundtrack album#1（ost-2-a.json#5#3） | 科斯納看了她一支 MV，就認定她是女主角。｜她猶豫到科斯納承諾「不會讓妳摔下去」才答應。 | 本規格新寫 | `trivia.json#whitney houston|the bodyguard: original soundtrack album#1` |
+| Nouvel Ensemble Moderne《Carter: Triple Duo / Clarinet Concerto / Gra / Enchanted Preludes》・nouvel ensemble moderne｜carter: triple duo - clarinet concerto - gra - enchanted preludes#0（add-20261022-mc4-e.json#1#3） | 〈Triple Duo〉的六位樂手分成三組二重奏，｜鋼琴就跟一位打擊樂手搭一組。 | 本規格新寫 | `trivia.json#nouvel ensemble moderne|carter: triple duo - clarinet concerto - gra - enchanted preludes#0` |
+| Roberto Goyeneche《Cantor de mi barrio》・roberto goyeneche｜cantor de mi barrio#0（add-20261020-ts4-d.json#1#4） | Horacio Salgán 搭上他開的公車，｜聽見他邊開車邊唱，就邀他進樂團。 | 本規格新寫 | `trivia.json#roberto goyeneche|cantor de mi barrio#0` |
+| Roberto Goyeneche《Cantor de mi barrio》・roberto goyeneche｜cantor de mi barrio#1（add-20261020-ts4-d.json#1#3） | 他的綽號叫「El Polaco」，波蘭佬，｜其實他是巴斯克裔，只是頭髮淡又瘦。 | 本規格新寫 | `trivia.json#roberto goyeneche|cantor de mi barrio#1` |
+| Woody Guthrie《Struggle》・woody guthrie｜struggle#0（sd-053-b.json#5#4） | 〈Lost John〉是唯一有樂團感的一首，｜他跟 Cisco Houston 邊彈吉他邊吆喝。 | 本規格新寫 | `trivia.json#woody guthrie|struggle#0` |
+| Woody Guthrie《Struggle》・woody guthrie｜struggle#1（sd-053-b.json#5#0） | 這張最早是三張 78 轉的唱片，｜一共只有六首歌。 | 本規格新寫 | `trivia.json#woody guthrie|struggle#1` |
+| Michael Chapman《Rainmaker》・michael chapman｜rainmaker#0（sd-042-b.json#9#11） | Chapman 說，製作人 Gus Dudgeon｜不久前還只是 Decca 的打雜小弟。 | 本規格新寫 | `trivia.json#michael chapman|rainmaker#0` |
+| Michael Chapman《Rainmaker》・michael chapman｜rainmaker#1（sd-042-b.json#9#0） | 他當過藝術、攝影和音樂老師，｜1967 年 26 歲時被「發現」。 | 本規格新寫 | `trivia.json#michael chapman|rainmaker#1` |
+| Ali Akbar Khan《Shree Rag》・ali akbar khan｜shree rag#0（c99-b.json#12#1） | 這張只有一首 raga，｜拆成 A、B 兩面，合起來約 40 分鐘。 | 本規格新寫 | `trivia.json#ali akbar khan|shree rag#0` |
+| Ali Akbar Khan《Shree Rag》・ali akbar khan｜shree rag#1（c99-b.json#12#5） | 他父親管教極嚴，課從天亮前就開始，｜常常一天上十八小時。 | 本規格新寫 | `trivia.json#ali akbar khan|shree rag#1` |
+| King Tubby《Shalom Dub》・king tubby｜shalom dub#0（sd-039-b.json#8#4） | Aggrovators 的名字來自一間唱片行，｜Bunny Lee 開的 Agro Sounds。 | 本規格新寫 | `trivia.json#king tubby|shalom dub#0` |
+| King Tubby《Shalom Dub》・king tubby｜shalom dub#1（sd-039-b.json#8#1） | 他把浴室改成了簡易的人聲間。 | 本規格新寫 | `trivia.json#king tubby|shalom dub#1` |
+| Yellowman《King Yellowman》・yellowman｜king yellowman#0（c99-a.json#15#1） | 十首裡有六首，是把兩個曲名用斜線併起來的組曲。 | 本規格新寫 | `trivia.json#yellowman|king yellowman#0` |
+| Yellowman《King Yellowman》・yellowman｜king yellowman#1（c99-a.json#15#3） | 他是第一位簽進美國大廠的 dancehall 藝人，｜簽的是 Columbia。 | 本規格新寫 | `trivia.json#yellowman|king yellowman#1` |
+| Randy Travis《Always & Forever》・randy travis｜always & forever#0（c51d-b.json#2#5） | 〈I Told You So〉這首，｜後來 Carrie Underwood 跟他出了合唱版。 | 本規格新寫 | `trivia.json#randy travis|always & forever#0` |
+| 明田川荘之《Yamazaki Blues》・明田川荘之｜yamazaki blues#0（c67-a.json#6#2） | 〈Yamazaki Blues〉跟貝斯手山崎弘一同名，｜龜山賢一的鼓，只出現在〈Kameyama Blues〉。 | 本規格新寫 | `trivia.json#明田川荘之|yamazaki blues#0` |
+| 明田川荘之《Yamazaki Blues》・明田川荘之｜yamazaki blues#1（c67-a.json#6#1） | 明田川荘之在這張除了彈琴，還開口唱。 | 本規格新寫 | `trivia.json#明田川荘之|yamazaki blues#1` |
+| คาราวาน《คนตีเหล็ก》・คาราวาน｜คนตีเหล็ก#0（sd-097-a.json#5#5） | 標題曲〈คนตีเหล็ก〉，｜2024 年 50 週年演唱會上還在唱。 | 本規格新寫 | `trivia.json#คาราวาน|คนตีเหล็ก#0` |
+| คาราวาน《คนตีเหล็ก》・คาราวาน｜คนตีเหล็ก#1（sd-097-a.json#5#1） | 他們早期常把英美民謠的旋律，｜配上泰文歌詞來唱。 | 本規格新寫 | `trivia.json#คาราวาน|คนตีเหล็ก#1` |
+| Orhan Gencebay《Hatasız Kul Olmaz》・orhan gencebay｜hatasız kul olmaz#0（c55-a.json#23#0） | 這張收的是他灌成 45 轉的歌，｜還有用在他自己電影裡的曲子。 | 本規格新寫 | `trivia.json#orhan gencebay|hatasız kul olmaz#0` |
+| 梶浦由記《NOIR ORIGINAL SOUNDTRACK I》・梶浦由記｜noir original soundtrack i#0（c102-a.json#16#2） | See-Saw 1995 年停止活動，｜是這部動畫的〈Indio〉找石川智晶來唱，才重新開始。 | 本規格新寫 | `trivia.json#梶浦由記|noir original soundtrack i#0` |
+| 梶浦由記《NOIR ORIGINAL SOUNDTRACK I》・梶浦由記｜noir original soundtrack i#1（c102-a.json#16#1） | 《NOIR》後來有兩部精神續作，｜三部合稱「持槍少女」三部曲。 | 本規格新寫 | `trivia.json#梶浦由記|noir original soundtrack i#1` |
+| Arturo Benedetti Michelangeli《Chopin: 10 Mazurkas / Ballade op. 23 / Scherzo op. 31》・arturo benedetti michelangeli｜chopin: 10 mazurkas - ballade op. 23 - scherzo op. 31#0（c100-a.json#36#3） | 他還三度參加過 Mille Miglia 公路賽。 | 本規格新寫 | `trivia.json#arturo benedetti michelangeli|chopin: 10 mazurkas - ballade op. 23 - scherzo op. 31#0` |
+| Arturo Benedetti Michelangeli《Chopin: 10 Mazurkas / Ballade op. 23 / Scherzo op. 31》・arturo benedetti michelangeli｜chopin: 10 mazurkas - ballade op. 23 - scherzo op. 31#1（c100-a.json#36#2） | 1949 年蕭邦逝世百年，｜他被國際評審團選為官方指定的鋼琴家。 | 本規格新寫 | `trivia.json#arturo benedetti michelangeli|chopin: 10 mazurkas - ballade op. 23 - scherzo op. 31#1` |
+| Rufus featuring Chaka Khan《Rufus Featuring Chaka Khan》・rufus featuring chaka khan｜rufus featuring chaka khan#0（c96-b.json#16#7） | Mary J. Blige 的首張專輯，｜就翻唱了這張的〈Sweet Thing〉。 | 本規格新寫 | `trivia.json#rufus featuring chaka khan|rufus featuring chaka khan#0` |
+| Rufus featuring Chaka Khan《Rufus Featuring Chaka Khan》・rufus featuring chaka khan｜rufus featuring chaka khan#1（c96-b.json#16#4） | 號組是 Tower of Power 來吹的。 | 本規格新寫 | `trivia.json#rufus featuring chaka khan|rufus featuring chaka khan#1` |
+| Andrew Cyrille《What About?》・andrew cyrille｜what about?#0（ax5u-b.json#0#2） | 整張五首全是擊樂獨奏，｜〈Pioneering〉這首還加了哨子。 | 本規格新寫 | `trivia.json#andrew cyrille|what about?#0` |
+| Andrew Cyrille《What About?》・andrew cyrille｜what about?#1（ax5u-b.json#0#1） | 這張是 BYG 在巴黎約一週密集錄音的一部分，｜同期還錄了 Archie Shepp 的專輯。 | 本規格新寫 | `trivia.json#andrew cyrille|what about?#1` |
+| Joe Bataan《Gypsy Woman》・joe bataan｜gypsy woman#0（sd-038-a.json#2#0） | 他爸媽是菲律賓裔和非裔，不是波多黎各人，｜卻成了拉丁音樂的代表人物。 | 本規格新寫 | `trivia.json#joe bataan|gypsy woman#0` |
+| Joe Bataan《Gypsy Woman》・joe bataan｜gypsy woman#1（sd-038-a.json#2#4） | 標題曲原本是 The Impressions 的抒情歌，｜他改成了 boogaloo，拍手是雙倍速。 | 本規格新寫 | `trivia.json#joe bataan|gypsy woman#1` |
+| John Zorn《Cobra》・john zorn｜cobra#0（add-20261023-mc36-c.json#0#0） | 這首沒有樂譜，只有一疊指令卡和一套規則，｜由一位提示者用手勢和卡片即時指揮。 | 本規格新寫 | `trivia.json#john zorn|cobra#0` |
+| John Zorn《Cobra》・john zorn｜cobra#1（add-20261023-mc36-c.json#0#1） | 曲名取自 TSR 出版的桌上兵棋遊戲。 | 本規格新寫 | `trivia.json#john zorn|cobra#1` |
+| Maria Callas《Bellini: La sonnambula (1957)》・maria callas｜bellini: la sonnambula (1957)#0（c48b-c.json#4#1） | Visconti 為她打造過一版史卡拉製作，｜這份錄音就是在那版重演時錄的。 | 本規格新寫 | `trivia.json#maria callas|bellini: la sonnambula (1957)#0` |
+| Maria Callas《Bellini: La sonnambula (1957)》・maria callas｜bellini: la sonnambula (1957)#1（c48b-c.json#4#3） | Amina 原本寫給 soprano sfogato，｜一種兼跨女高音與女低音音域的聲種。 | 本規格新寫 | `trivia.json#maria callas|bellini: la sonnambula (1957)#1` |
+| 植松伸夫《Final Fantasy VII: Original Soundtrack》・植松伸夫｜final fantasy vii: original soundtrack#0（ost-1-a.json#1#5） | 植松本來想用 CD 音質配人聲，｜但讀取太久，只好改回主機內建音源。 | 本規格新寫 | `trivia.json#植松伸夫|final fantasy vii: original soundtrack#0` |
+| 植松伸夫《Final Fantasy VII: Original Soundtrack》・植松伸夫｜final fantasy vii: original soundtrack#1（ost-1-a.json#1#7） | 植松最先寫的是開場曲，｜北瀨佳範先讓他看了開場動畫。 | 本規格新寫 | `trivia.json#植松伸夫|final fantasy vii: original soundtrack#1` |
+| Joan Baez《Joan Baez, Vol. 2》・joan baez｜joan baez, vol. 2#0（c98-a.json#21#2） | 藍草樂團 the Greenbriar Boys，｜在其中兩首幫她伴唱。 | 本規格新寫 | `trivia.json#joan baez|joan baez, vol. 2#0` |
+| Barrington Levy《Teach Me Culture》・barrington levy｜teach me culture#0（add-20261023-ml9-b.json#8#3） | 他的歌聲在 1990 年代，｜被大量取樣進 jungle 作品。 | 本規格新寫 | `trivia.json#barrington levy|teach me culture#0` |
+| Barrington Levy《Teach Me Culture》・barrington levy｜teach me culture#1（add-20261023-ml9-b.json#8#1） | 這張的製作人是他自己跟 Helena Hall，｜不是 Junjo Lawes。 | 本規格新寫 | `trivia.json#barrington levy|teach me culture#1` |
+| りんけんバンド《カラハーイ》・りんけんバンド｜カラハーイ#0（c113-a.json#25#4） | 1998 年他們在北谷町開了展演空間，｜店名就叫「カラハーイ」，跟這張同名。 | 本規格新寫 | `trivia.json#りんけんバンド|カラハーイ#0` |
+| りんけんバンド《カラハーイ》・りんけんバンド｜カラハーイ#1（c113-a.json#25#1） | 這張裡的二胡，是趙國良拉的。 | 本規格新寫 | `trivia.json#りんけんバンド|カラハーイ#1` |
+| Jacqueline du Pré《Dvořák: Cello Concerto / Waldesruhe》・jacqueline du pré｜dvořák: cello concerto - waldesruhe#0（sd-037-a.json#2#3） | 1970 年 Barenboim 第一次指揮芝加哥交響，｜開場就是她拉這首，一週後兩人就進錄音室。 | 本規格新寫 | `trivia.json#jacqueline du pré|dvořák: cello concerto - waldesruhe#0` |
+| Jacqueline du Pré《Dvořák: Cello Concerto / Waldesruhe》・jacqueline du pré｜dvořák: cello concerto - waldesruhe#1（sd-037-a.json#2#0） | 指揮是她丈夫 Daniel Barenboim。 | 本規格新寫 | `trivia.json#jacqueline du pré|dvořák: cello concerto - waldesruhe#1` |
+| R.D. Burman《1942: A Love Story》・r.d. burman｜1942: a love story#0（c99-b.json#8#4） | 這部片的片頭音樂，｜用的是 Holst《行星組曲》的〈火星，戰爭之神〉。 | 本規格新寫 | `trivia.json#r.d. burman|1942: a love story#0` |
+| R.D. Burman《1942: A Love Story》・r.d. burman｜1942: a love story#1（c99-b.json#8#1） | 〈Kuchh Na Kaho〉在這張出現三次，｜男聲、合唱、女聲各一版。 | 本規格新寫 | `trivia.json#r.d. burman|1942: a love story#1` |
+| Los Wembler's de Iquitos《Al Ritmo de los Wembler's》・los wembler's de iquitos｜al ritmo de los wembler's#0（sd-041-a.json#3#2） | 樂團是鞋匠兼福音派傳道人的爸爸，｜帶著五個兒子在伊基托斯組成的。 | 本規格新寫 | `trivia.json#los wembler's de iquitos|al ritmo de los wembler's#0` |
+| Los Wembler's de Iquitos《Al Ritmo de los Wembler's》・los wembler's de iquitos｜al ritmo de los wembler's#1（sd-041-a.json#3#3） | 他們靠收音機接觸美國迷幻搖滾，｜後來改用電吉他和 wah-wah 踏板。 | 本規格新寫 | `trivia.json#los wembler's de iquitos|al ritmo de los wembler's#1` |
+| Zodiac《Music in the Universe》・zodiac｜music in the universe#0（sd-054-a.json#1#3） | 這張的靈感，來自他們去星城見太空人，｜聽太空人講太空飛行的親身經歷。 | 本規格新寫 | `trivia.json#zodiac|music in the universe#0` |
+| Zodiac《Music in the Universe》・zodiac｜music in the universe#1（sd-054-a.json#1#4） | 這張封面有兩種版本，｜一種有穿太空衣，一種沒穿。 | 本規格新寫 | `trivia.json#zodiac|music in the universe#1` |
+| Jóhann Jóhannsson《Sicario: Original Motion Picture Soundtrack》・jóhann jóhannsson｜sicario: original motion picture soundtrack#0（add-20261023-md14-a.json#0#3） | 那些電子音沒有用合成器，｜是音效設計 B. J. Nilsen 錄製加工的。 | 本規格新寫 | `trivia.json#jóhann jóhannsson|sicario: original motion picture soundtrack#0` |
+| Jóhann Jóhannsson《Sicario: Original Motion Picture Soundtrack》・jóhann jóhannsson｜sicario: original motion picture soundtrack#1（add-20261023-md14-a.json#0#2） | 樂團部分先錄好，再由他剪接、加工，｜整個錄製花了超過一年。 | 本規格新寫 | `trivia.json#jóhann jóhannsson|sicario: original motion picture soundtrack#1` |
+| 林強《驚蟄》・林強｜驚蟄#0（sd-006-a.json#7#16） | 為了台灣味，林強去收了媽祖繞境的鞭炮聲，｜還有電視噪音，都做進新作裡。 | 本規格新寫 | `trivia.json#林強|驚蟄#0` |
+| 林強《驚蟄》・林強｜驚蟄#1（sd-006-a.json#7#9） | 專輯裡有三首，用在侯孝賢《最好的時光》的配樂。 | 本規格新寫 | `trivia.json#林強|驚蟄#1` |
+| Burial《South London Boroughs》・burial｜south london boroughs#0（c97-b.json#0#3） | 他大約從 2002 年起，｜就寄信和自製的 CD-R 給 Kode9。 | 本規格新寫 | `trivia.json#burial|south london boroughs#0` |
+| Burial《South London Boroughs》・burial｜south london boroughs#1（c97-b.json#0#2） | 他是 Hyperdub 簽下的第一位藝人。 | 本規格新寫 | `trivia.json#burial|south london boroughs#1` |
+| Jascha Heifetz《Bruch: Scottish Fantasy》・jascha heifetz｜bruch: scottish fantasy#0（sd-037-b.json#5#1） | 這首題獻給 Sarasate，首演卻是 Joachim。｜Bruch 不滿意，說 Joachim「毀了」這首。 | 本規格新寫 | `trivia.json#jascha heifetz|bruch: scottish fantasy#0` |
+| Jascha Heifetz《Bruch: Scottish Fantasy》・jascha heifetz｜bruch: scottish fantasy#1（sd-037-b.json#5#0） | Bruch 寫這首時，還沒去過蘇格蘭，｜不過 1868 年他在慕尼黑讀過一本蘇格蘭音樂集。 | 本規格新寫 | `trivia.json#jascha heifetz|bruch: scottish fantasy#1` |
+| Orchestra Baobab《Tribute to Ndiouga Dieng》・orchestra baobab｜tribute to ndiouga dieng#0（c99-a.json#5#2） | 樂團 1970 年成立時，｜是達卡 Baobab Club 的駐店樂團。 | 本規格新寫 | `trivia.json#orchestra baobab|tribute to ndiouga dieng#0` |
+| Orchestra Baobab《Tribute to Ndiouga Dieng》・orchestra baobab｜tribute to ndiouga dieng#1（c99-a.json#5#2） | 1987 年樂團解散後，舊作被發成 CD，｜在歐洲走紅，促成 2001 年重組。 | 本規格新寫 | `trivia.json#orchestra baobab|tribute to ndiouga dieng#1` |
+| Snoop Dogg《Tha Last Meal》・snoop dogg｜tha last meal#0（c96-a.json#16#3） | 他說盤名是指唱片公司主管，最後一次吃他的飯。｜他講的是 Priority Records。 | 本規格新寫 | `trivia.json#snoop dogg|tha last meal#0` |
+| Big Youth《Natty Cultural Dread》・big youth｜natty cultural dread#0（c57-a.json#41#0） | 製作人 Manley Buchanan，｜其實就是 Big Youth 本人。 | 本規格新寫 | `trivia.json#big youth|natty cultural dread#0` |
+| Big Youth《Natty Cultural Dread》・big youth｜natty cultural dread#1（c57-a.json#41#5） | 他的牙齒鑲了紅、金、綠三色寶石。 | 本規格新寫 | `trivia.json#big youth|natty cultural dread#1` |
+| Dusty Springfield《Ev'rything's Coming Up Dusty》・dusty springfield｜ev'rything's coming up dusty#0（c96-b.json#5#4） | 首張賣得好，她成了 Philips 最暢銷的女歌手，｜所以這張用了對開封套，還附大量內頁文字。 | 本規格新寫 | `trivia.json#dusty springfield|ev'rything's coming up dusty#0` |
+| Dusty Springfield《Ev'rything's Coming Up Dusty》・dusty springfield｜ev'rything's coming up dusty#1（c96-b.json#5#6） | 其中兩首原唱是 Baby Washington，｜那是 Springfield 最喜歡的歌手之一。 | 本規格新寫 | `trivia.json#dusty springfield|ev'rything's coming up dusty#1` |
+| Mark Fell & Gábor Lázár《The Neurobiology of Moral Decision Making》・mark fell & gábor lázár｜the neurobiology of moral decision making#0（add-20261023-mc15-e.json#1#4） | 十首的曲名，｜就是 Untitled 1 到 Untitled 10。 | 本規格新寫 | `trivia.json#mark fell & gábor lázár|the neurobiology of moral decision making#0` |
+| Mark Fell & Gábor Lázár《The Neurobiology of Moral Decision Making》・mark fell & gábor lázár｜the neurobiology of moral decision making#1（add-20261023-mc15-e.json#1#1） | 兩人會合作，是因為同在斯德哥爾摩 EMS，｜Lázár 在那駐村，Fell 是客座作曲家。 | 本規格新寫 | `trivia.json#mark fell & gábor lázár|the neurobiology of moral decision making#1` |
+| The Upsetters《Revolution Dub》・the upsetters｜revolution dub#0（add-20261011-dt1-b.json#5#4） | Perry 把麥克風對著電視，｜把喜劇的對白跟罐頭笑聲錄進曲子裡。 | 本規格新寫 | `trivia.json#the upsetters|revolution dub#0` |
+| The Upsetters《Revolution Dub》・the upsetters｜revolution dub#1（add-20261011-dt1-b.json#5#8） | Holger Czukay 說，這張改變了他的人生。 | 本規格新寫 | `trivia.json#the upsetters|revolution dub#1` |
+| 菅野よう子《残響のテロル オリジナル・サウンドトラック》・菅野よう子｜残響のテロル オリジナル・サウンドトラック#0（ost-1-e.json#2#5） | 菅野帶著冰島的工作人員與樂手，｜在 Sigur Rós 的雷克雅維克錄音室錄配樂。 | 本規格新寫 | `trivia.json#菅野よう子|残響のテロル オリジナル・サウンドトラック#0` |
+| 菅野よう子《残響のテロル オリジナル・サウンドトラック》・菅野よう子｜残響のテロル オリジナル・サウンドトラック#1（ost-1-e.json#2#4） | 渡邊信一郎是從冰島音樂發想這部動畫的，｜劇中還出現冰島語的關鍵字。 | 本規格新寫 | `trivia.json#菅野よう子|残響のテロル オリジナル・サウンドトラック#1` |
+| Joan Sutherland《Operatic Arias》・joan sutherland｜operatic arias#0（c100-a.json#24#4） | 是丈夫 Richard Bonynge 一步步說服她，｜放下華格納，改走美聲路線。 | 本規格新寫 | `trivia.json#joan sutherland|operatic arias#0` |
+| Joan Sutherland《Operatic Arias》・joan sutherland｜operatic arias#1（c100-a.json#24#1） | 整張只有五首，｜最長的瘋狂場景有 16 分 15 秒。 | 本規格新寫 | `trivia.json#joan sutherland|operatic arias#1` |
+| Ryoji Ikeda《Mort aux vaches》・ryoji ikeda｜mort aux vaches#0（sd-086-c.json#4#3） | 這張只有兩首，約 20 分鐘那首，｜是〈Headphonics〉跟〈+/-〉接起來改編的。 | 本規格新寫 | `trivia.json#ryoji ikeda|mort aux vaches#0` |
+| Blueboy《If Wishes Were Horses》・blueboy｜if wishes were horses#0（sd-026-c.json#3#1） | 他們寄了〈Clearer〉的 demo 給 Sarah，｜這張是 Sarah 旗下的第一張專輯。 | 本規格新寫 | `trivia.json#blueboy|if wishes were horses#0` |
+| Blueboy《If Wishes Were Horses》・blueboy｜if wishes were horses#1（sd-026-c.json#3#2） | 這張只有八首，原版一首單曲都不收，｜Sarah 的原則之一，就是不把單曲塞進專輯。 | 本規格新寫 | `trivia.json#blueboy|if wishes were horses#1` |
+| Johnny Osbourne《Nightfall》・johnny osbourne｜nightfall#0（add-20261023-ml32-e.json#1#1） | 這張混音是 Scientist 做的，｜地點在 King Tubby's Studio。 | 本規格新寫 | `trivia.json#johnny osbourne|nightfall#0` |
+| Johnny Osbourne《Water Pumping》・johnny osbourne｜water pumping#0（c57-a.json#29#0） | 標題曲改編自 Hopeton Lewis，｜原曲叫〈Take It Easy〉。 | 本規格新寫 | `trivia.json#johnny osbourne|water pumping#0` |
+| Johnny Osbourne《Water Pumping》・johnny osbourne｜water pumping#1（c57-a.json#29#5） | 他錄完《Come Back Darling》那天，｜就移民去了多倫多。 | 本規格新寫 | `trivia.json#johnny osbourne|water pumping#1` |
+| José Afonso《Venham mais cinco》・josé afonso｜venham mais cinco#0（c98-b.json#20#2） | 這張是在巴黎的 Aquarium 錄音室錄的，｜1973 年聖誕節發行。 | 本規格新寫 | `trivia.json#josé afonso|venham mais cinco#0` |
+| Daniel Kawka《Boulez: Mémoriale / Dérive 1 / Dérive 2》・daniel kawka｜boulez: mémoriale - dérive 1 - dérive 2#0（add-20261022-mc4-b.json#0#4） | Dérive 2 是送 Carter 八十歲的生日禮物，｜Carter 直到 2006 年才聽到完整版。 | 本規格新寫 | `trivia.json#daniel kawka|boulez: mémoriale - dérive 1 - dérive 2#0` |
+| Daniel Kawka《Boulez: Mémoriale / Dérive 1 / Dérive 2》・daniel kawka｜boulez: mémoriale - dérive 1 - dérive 2#1（add-20261022-mc4-b.json#0#0） | 整張約 63 分鐘，｜光 Dérive 2 就佔了 50 分 40 秒。 | 本規格新寫 | `trivia.json#daniel kawka|boulez: mémoriale - dérive 1 - dérive 2#1` |
+| The Paradise Bangkok Molam International Band《Planet Lam》・the paradise bangkok molam international band｜planet lam#0（cseaa-e.json#1#2） | 整張大約五天錄完，排練也算在內，｜一首兩三次抓不到，就直接換下一首。 | 本規格新寫 | `trivia.json#the paradise bangkok molam international band|planet lam#0` |
+| The Paradise Bangkok Molam International Band《Planet Lam》・the paradise bangkok molam international band｜planet lam#1（cseaa-e.json#1#1） | 盤名取自 Maft Sai 開的現場空間，｜就是曼谷的 Studio Lam。 | 本規格新寫 | `trivia.json#the paradise bangkok molam international band|planet lam#1` |
+| Heavenly《Heavenly vs. Satan》・heavenly｜heavenly vs. satan#0（c74-a.json#4#3） | 原盤的刻紋是倒著寫的，｜A 面刻著「NATAS NATAS NATAS」。 | 本規格新寫 | `trivia.json#heavenly|heavenly vs. satan#0` |
+| Heavenly《Heavenly vs. Satan》・heavenly｜heavenly vs. satan#1（c74-a.json#4#1） | Sarah 看了他們的第二場演出，｜就主動說要幫他們發唱片。 | 本規格新寫 | `trivia.json#heavenly|heavenly vs. satan#1` |
+| Miranda Cuckson《Carter / Sessions / Eckardt》・miranda cuckson｜carter - sessions - eckardt#0（add-20261023-mc43-d.json#2#5） | Eckardt 本來是重金屬與爵士團的吉他手，｜發現 Webern 之後，才轉向作曲。 | 本規格新寫 | `trivia.json#miranda cuckson|carter - sessions - eckardt#0` |
+| Tangerine Dream《Exit》・tangerine dream｜exit#0（add-20261023-mc11-b.json#1#7） | 標題曲〈Exit〉，｜後來用在《Stranger Things》第六集。 | 本規格新寫 | `trivia.json#tangerine dream|exit#0` |
+| Altarmang《Void》・altarmang｜void#0（add-20261023-md29-d.json#3#1） | 這張最早是卡帶，只做了 50 張，｜只隨《The Solar Zine》第二期附贈。 | 本規格新寫 | `trivia.json#altarmang|void#0` |
+| Altarmang《Void》・altarmang｜void#1（add-20261023-md29-d.json#3#2） | 素材是 2014 年冬天一次即興錄下的，｜之後再經效果器重錄到磁帶上。 | 本規格新寫 | `trivia.json#altarmang|void#1` |
+| Lustmord《Dark Matter》・lustmord｜dark matter#0（add-20261023-md22-d.json#2#1） | 素材是宇宙活動的錄音，來源包括 NASA。｜蒐集期間從 1993 到 2003 年。 | 本規格新寫 | `trivia.json#lustmord|dark matter#0` |
+| Lustmord《Dark Matter》・lustmord｜dark matter#1（add-20261023-md22-d.json#2#2） | 很多電磁振動超出人耳範圍，｜他用軟體把它們移到聽得到的頻率。 | 本規格新寫 | `trivia.json#lustmord|dark matter#1` |
+| Lil Peep《HELLBOY》・lil peep｜hellboy#0（add-20261023-md16-a.json#2#4） | 〈We Think Too Much〉取樣的是｜Aphex Twin 的〈Lichen〉。 | 本規格新寫 | `trivia.json#lil peep|hellboy#0` |
+| Lil Peep《HELLBOY》・lil peep｜hellboy#1（add-20261023-md16-a.json#2#8） | 他說自己讀過 Hellboy 漫畫，是這個角色的粉絲。 | 本規格新寫 | `trivia.json#lil peep|hellboy#1` |
+| Raekwon《Only Built 4 Cuban Linx... Pt. II》・raekwon｜only built 4 cuban linx... pt. ii#0（c96-a.json#7#2） | 這是 1995 年那張首作的續集，2009 年才出。｜因為他一直重寫，加上發行問題，一延再延。 | 本規格新寫 | `trivia.json#raekwon|only built 4 cuban linx... pt. ii#0` |
+| Raekwon《Only Built 4 Cuban Linx... Pt. II》・raekwon｜only built 4 cuban linx... pt. ii#1（c96-a.json#7#5） | 他一度簽進 Dr. Dre 的 Aftermath，｜後來 Dre 忙《Detox》，合作就拆了。 | 本規格新寫 | `trivia.json#raekwon|only built 4 cuban linx... pt. ii#1` |
+| Sven Grünberg《OM》・sven grünberg｜om#0（sd-049-b.json#2#1） | 這張的樂器，全是他一個人彈的。 | 本規格新寫 | `trivia.json#sven grünberg|om#0` |
+| Sven Grünberg《OM》・sven grünberg｜om#1（sd-049-b.json#2#8） | 2024 年 EMA 把這張搬上現場，｜說是「解開 Grünberg 密碼」，因為曲子沒寫成譜。 | 本規格新寫 | `trivia.json#sven grünberg|om#1` |
+| Dr. Dre《Compton》・dr. dre｜compton#0（c51c-b.json#4#1） | 他放棄了難產多年的《Detox》，｜拍 N.W.A 傳記片時受到激勵，才錄了這張。 | 本規格新寫 | `trivia.json#dr. dre|compton#0` |
+| Rhythm & Sound《See Mi Yah》・rhythm & sound｜see mi yah#0（sd-046-c.json#5#0） | 整張只用同一條節奏，｜上面疊十位歌手的十個版本。 | 本規格新寫 | `trivia.json#rhythm & sound|see mi yah#0` |
+| Radiohead《OK Computer》・radiohead｜ok computer#0（ad-05-b.json#0#9） | 〈Airbag〉的鼓，是取樣剪出來的。｜剪的是 Phil Selway 幾秒的鼓聲。 | 本規格新寫 | `trivia.json#radiohead|ok computer#0` |
+| Radiohead《OK Computer》・radiohead｜ok computer#1（ad-05-b.json#0#8） | 〈Fitter Happier〉是合成語音在唸，｜唸的是 Macintosh 的語音「Fred」。 | 本規格新寫 | `trivia.json#radiohead|ok computer#1` |
+| Beverly Glenn-Copeland《...Keyboard Fantasies...》・beverly glenn-copeland｜...keyboard fantasies...#0（c65-a.json#3#3） | 發行很多年後，被日本收藏家重新發現。｜就是 Ryota Masuko，2015 年的事。 | 本規格新寫 | `trivia.json#beverly glenn-copeland|...keyboard fantasies...#0` |
+| Beverly Glenn-Copeland《...Keyboard Fantasies...》・beverly glenn-copeland｜...keyboard fantasies...#1（c65-a.json#3#1） | 他自己彈 Yamaha DX-7 合成器，｜節奏機是 Roland TR-707，封面他也有份。 | 本規格新寫 | `trivia.json#beverly glenn-copeland|...keyboard fantasies...#1` |
+| Einstürzende Neubauten《Kollaps》・einstürzende neubauten｜kollaps#0（ad-12-a.json#9#2） | 團名的意思是「倒塌的新建築」。｜成軍不到兩個月，柏林會議廳屋頂就塌了。 | 本規格新寫 | `trivia.json#einstürzende neubauten|kollaps#0` |
+| Einstürzende Neubauten《Kollaps》・einstürzende neubauten｜kollaps#1（ad-12-a.json#9#6） | 〈Helga〉只有 11 秒，｜標題曲〈Kollaps〉卻有 8 分 3 秒。 | 本規格新寫 | `trivia.json#einstürzende neubauten|kollaps#1` |
+| Les Rallizes Dénudés《'77 Live》・les rallizes dénudés｜'77 live#0（ax7u-r1.json#0#4） | 錄音來源是單支麥克風錄的開盤帶，｜加上調音台直接錄的卡帶。 | 本規格新寫 | `trivia.json#les rallizes dénudés|'77 live#0` |
+| Les Rallizes Dénudés《'77 Live》・les rallizes dénudés｜'77 live#1（ax7u-r1.json#0#2） | 水谷的效果器，據說多達 8 到 10 顆。｜裡面有 fuzz，也有 Big Muff。 | 本規格新寫 | `trivia.json#les rallizes dénudés|'77 live#1` |
+| 高柳昌行《Eclipse/侵蝕》・高柳昌行｜eclipse-侵蝕#0（ad-19-b.json#4#3） | 原版只壓了 100 張，很快就不見了。｜31 年後才出成 CD。 | 本規格新寫 | `trivia.json#高柳昌行|eclipse-侵蝕#0` |
+| 高柳昌行《Eclipse/侵蝕》・高柳昌行｜eclipse-侵蝕#1（ad-19-b.json#4#8） | 早期演出，有觀眾說天花板油漆會剝落，｜掉到觀眾身上。高柳有時還把金屬鏈拖過琴弦。 | 本規格新寫 | `trivia.json#高柳昌行|eclipse-侵蝕#1` |
+| Nass El Ghiwane《Nass El Ghiwane》・nass el ghiwane｜nass el ghiwane#0（c55-a.json#36#2） | 馬丁．史柯西斯說他們是「非洲的滾石」。｜還買了〈Ya Sah〉的版權，用在《基督最後的誘惑》。 | 本規格新寫 | `trivia.json#nass el ghiwane|nass el ghiwane#0` |
+| Nass El Ghiwane《Nass El Ghiwane》・nass el ghiwane｜nass el ghiwane#1（c55-a.json#36#1） | 他們是第一支把班鳩琴帶進摩洛哥 chaabi 的團。 | 本規格新寫 | `trivia.json#nass el ghiwane|nass el ghiwane#1` |
+| Millie Jackson《Hard Times》・millie jackson｜hard times#0（sd-080-c.json#3#2） | 這張封面貼著「僅限成年人」的標籤。｜錄音是在 Nashville 的 Sound Shop。 | 本規格新寫 | `trivia.json#millie jackson|hard times#0` |
+| Millie Jackson《Hard Times》・millie jackson｜hard times#1（sd-080-c.json#3#5） | B 面中段是串燒，一段唱、一段說。｜〈Finger Rap〉是她自己寫的口白曲。 | 本規格新寫 | `trivia.json#millie jackson|hard times#1` |
+| 老王樂隊《暮夜徐行》・老王樂隊｜暮夜徐行#0（c126-a.json#12#2） | 盤名取自蘇軾的〈定風波〉，｜是他貶謫黃州時寫的。 | 本規格新寫 | `trivia.json#老王樂隊|暮夜徐行#0` |
+| 老王樂隊《暮夜徐行》・老王樂隊｜暮夜徐行#1（c126-a.json#12#1） | 第 1 軌曲名叫〈disc01〉，｜第 6 軌叫〈disc02〉，曲目表切成兩半。 | 本規格新寫 | `trivia.json#老王樂隊|暮夜徐行#1` |
+| Nujabes / Fat Jon《samurai champloo music record: departure》・nujabes - fat jon｜samurai champloo music record: departure#0（sd-044-a.json#6#3） | 當時 Nujabes 不公開國籍，｜業界找他時，還不知道他是日本人。 | 本規格新寫 | `trivia.json#nujabes - fat jon|samurai champloo music record: departure#0` |
+| Nujabes / Fat Jon《samurai champloo music record: departure》・nujabes - fat jon｜samurai champloo music record: departure#1（sd-044-a.json#6#9） | Fat Jon 愛把曲子淡入淡出接起來，｜可是渡邊偏好突然收尾跟轉場。 | 本規格新寫 | `trivia.json#nujabes - fat jon|samurai champloo music record: departure#1` |
+| 傷心欲絕《還是偶爾想要偉大》・傷心欲絕｜還是偶爾想要偉大#0（c126-a.json#14#2） | 2013 年主唱跟吉他手大吵一架，｜樂團休團，2015 年才復團。 | 本規格新寫 | `trivia.json#傷心欲絕|還是偶爾想要偉大#0` |
+| 陳明章《戀戀風塵 電影原聲帶》・陳明章｜戀戀風塵 電影原聲帶#0（c49a-d.json#7#2） | 原始母帶被消磁了，陳懷恩從垃圾桶撿回七捲工作帶。｜日曬雨淋六、七年，居然完好如初。 | 本規格新寫 | `trivia.json#陳明章|戀戀風塵 電影原聲帶#0` |
+| 陳明章《戀戀風塵 電影原聲帶》・陳明章｜戀戀風塵 電影原聲帶#1（c49a-d.json#7#0） | 陳懷恩借住陳明章家三天三夜，｜邊聊邊把整部電影的配樂勾勒出來。 | 本規格新寫 | `trivia.json#陳明章|戀戀風塵 電影原聲帶#1` |
+| The Louvin Brothers《Tragic Songs of Life》・the louvin brothers｜tragic songs of life#0（c51b-b.json#0#2） | Ira 彈曼陀林，唱上面的高音主聲部，｜Charlie 彈節奏吉他，唱下面的和聲。 | 本規格新寫 | `trivia.json#the louvin brothers|tragic songs of life#0` |
+| The Louvin Brothers《Tragic Songs of Life》・the louvin brothers｜tragic songs of life#1（c51b-b.json#0#5） | 兩兄弟從小學 shape note 讀譜唱法，｜那套訓練決定了他們一輩子的方向。 | 本規格新寫 | `trivia.json#the louvin brothers|tragic songs of life#1` |
+| 宇宙人《地球漫步》・宇宙人｜地球漫步#0（c127-a.json#11#2） | 這張做了兩年，詞曲、編曲、錄音都自己來。｜開場〈一起去跑步〉是《真愛趁現在》的片頭曲。 | 本規格新寫 | `trivia.json#宇宙人|地球漫步#0` |
+| 大野雄二《Original Soundtrack from Lupin III》・大野雄二｜original soundtrack from lupin iii#0（ost-1-d.json#7#2） | 製作人對大野雄二的要求只有一句：｜「Quincy Jones 風」。 | 本規格新寫 | `trivia.json#大野雄二|original soundtrack from lupin iii#0` |
+| 大野雄二《Original Soundtrack from Lupin III》・大野雄二｜original soundtrack from lupin iii#1（ost-1-d.json#7#7） | 「You & Explosion Band」這名字，｜是出原聲帶需要名字才取的，沒有固定團員。 | 本規格新寫 | `trivia.json#大野雄二|original soundtrack from lupin iii#1` |
+| Martin Carthy《Sweet Wivelsfield》・martin carthy｜sweet wivelsfield#0（sd-041-c.json#9#2） | 盤名是 Carthy 的太太 Norma 想的。｜Sweet William 是雜交花，就像民謠的混血。 | 本規格新寫 | `trivia.json#martin carthy|sweet wivelsfield#0` |
+| Martin Carthy《Sweet Wivelsfield》・martin carthy｜sweet wivelsfield#1（sd-041-c.json#9#3） | 有一種石竹就叫「Sweet Wivelsfield」，｜是 Allwood Bros 用自家苗圃的地名取的。 | 本規格新寫 | `trivia.json#martin carthy|sweet wivelsfield#1` |
+| คาราวาน《บ้านนาสะเทือน》・คาราวาน｜บ้านนาสะเทือน#0（c129-b.json#15#3） | 第 4 軌〈คิดถึงบ้าน〉是這首歌第一次錄音。｜隔年 คาราบาว 重錄，改名〈เดือนเพ็ญ〉。 | 本規格新寫 | `trivia.json#คาราวาน|บ้านนาสะเทือน#0` |
+| คาราวาน《บ้านนาสะเทือน》・คาราวาน｜บ้านนาสะเทือน#1（c129-b.json#15#0） | 第 9 軌跟團名同名，長 10 分 30 秒，｜一首就佔了整張快四分之一。 | 本規格新寫 | `trivia.json#คาราวาน|บ้านนาสะเทือน#1` |
+| Eugen Jochum《Bruckner: Te Deum》・eugen jochum｜bruckner: te deum#0（c48a-e.json#1#4） | 首演時沒有樂團，是用兩架鋼琴代替。｜第一次完整的管弦樂演出，要到 1886 年。 | 本規格新寫 | `trivia.json#eugen jochum|bruckner: te deum#0` |
+| Eugen Jochum《Bruckner: Te Deum》・eugen jochum｜bruckner: te deum#1（c48a-e.json#1#3） | Bruckner 說這首是他「一生的驕傲」。 | 本規格新寫 | `trivia.json#eugen jochum|bruckner: te deum#1` |
+| Quartetto Italiano《Schubert: String Quartet op. 161 D 887》・quartetto italiano｜schubert: string quartet op. 161 d 887#0（sd-045-c.json#9#6） | 舒伯特 1826 年 6 月，只花幾天就寫完。｜第一次完整首演，要等到 1850 年。 | 本規格新寫 | `trivia.json#quartetto italiano|schubert: string quartet op. 161 d 887#0` |
+| Alain Damiens《Stravinsky / Boulez / Denisov / Stockhausen / Berio》・alain damiens｜stravinsky - boulez - denisov - stockhausen - berio#0（add-20261023-mc43-e.json#1#7） | 〈In Freundschaft〉是一份生日禮物，｜送給單簧管家 Suzanne Stephens 的。 | 本規格新寫 | `trivia.json#alain damiens|stravinsky - boulez - denisov - stockhausen - berio#0` |
+| Alain Damiens《Stravinsky / Boulez / Denisov / Stockhausen / Berio》・alain damiens｜stravinsky - boulez - denisov - stockhausen - berio#1（add-20261023-mc43-e.json#1#5） | 〈Domaines〉的 Original 六段，｜順序由演奏者自己決定。 | 本規格新寫 | `trivia.json#alain damiens|stravinsky - boulez - denisov - stockhausen - berio#1` |
+| Jeffrey Swann《Wuorinen / Boulez: Second Sonata / Troisième Sonate pour piano》・jeffrey swann｜wuorinen - boulez: second sonata - troisième sonate pour piano#0（sd-073-b.json#9#2） | Boulez 第三號奏鳴曲，路線由演奏者自己選，｜〈Trope〉甚至可以略過某些段落。 | 本規格新寫 | `trivia.json#jeffrey swann|wuorinen - boulez: second sonata - troisième sonate pour piano#0` |
+| Jeffrey Swann《Wuorinen / Boulez: Second Sonata / Troisième Sonate pour piano》・jeffrey swann｜wuorinen - boulez: second sonata - troisième sonate pour piano#1（add-20261024-mc48-a.json#4#4） | 封面是 Kandinsky 1921 年的畫，｜畫名叫《Red Spot II》。 | 本規格新寫 | `trivia.json#jeffrey swann|wuorinen - boulez: second sonata - troisième sonate pour piano#1` |
+| Artur Schnabel《The Complete Schubert Recordings》・artur schnabel｜the complete schubert recordings#0（sd-025-c.json#4#1） | 藝術歌曲是他太太唱的，｜四手聯彈的搭檔是他兒子。 | 本規格新寫 | `trivia.json#artur schnabel|the complete schubert recordings#0` |
+| Artur Schnabel《The Complete Schubert Recordings》・artur schnabel｜the complete schubert recordings#1（sd-025-c.json#4#9） | 1930 年代，舒伯特的鋼琴奏鳴曲還不普及，｜他的錄音，屬於早期把它們帶進主流的那批。 | 本規格新寫 | `trivia.json#artur schnabel|the complete schubert recordings#1` |
+| Emil Gilels《Grieg: Lyric Pieces》・emil gilels｜grieg: lyric pieces#0（sd-021-c.json#0#0） | 全部 66 首裡，Gilels 自己挑了 20 首。｜曲序照創作年代排，最後收在〈Remembrances〉。 | 本規格新寫 | `trivia.json#emil gilels|grieg: lyric pieces#0` |
+| Elliott Smith《Roman Candle》・elliott smith｜roman candle#0（c50c-d.json#8#3） | 全部樂器他自己來，錄在自己的四軌機上。｜收音只用一支 SM57，加一支便宜的麥克風。 | 本規格新寫 | `trivia.json#elliott smith|roman candle#0` |
+| Elliott Smith《Roman Candle》・elliott smith｜roman candle#1（c50c-d.json#8#2） | 這批錄音本來沒打算發，只想談張 7 吋單曲。｜Cavity Search 聽完，當場要整張發行。 | 本規格新寫 | `trivia.json#elliott smith|roman candle#1` |
+| Juan Gabriel《Siempre en mi mente》・juan gabriel｜siempre en mi mente#0（c99-b.json#22#4） | 〈María José〉寫給演員的小女兒，｜那位演員就是 Lucha Villa。 | 本規格新寫 | `trivia.json#juan gabriel|siempre en mi mente#0` |
+| Los Destellos《Constelación》・los destellos｜constelación#0（sd-040-c.json#4#1） | cumbia 本來靠管樂跟手風琴，｜Delgado 把它們換成了吉他。 | 本規格新寫 | `trivia.json#los destellos|constelación#0` |
+| Los Destellos《Constelación》・los destellos｜constelación#1（sd-040-c.json#4#5） | 〈Onsta la yerbita〉磁帶回音很重，｜樂評說是 Santana 式的長 jam。 | 本規格新寫 | `trivia.json#los destellos|constelación#1` |
+| Herbert von Karajan《Mascagni: Cavalleria rusticana / Leoncavallo: Pagliacci》・herbert von karajan｜mascagni: cavalleria rusticana - leoncavallo: pagliacci#0（c48b-c.json#5#4） | Mascagni 為了趕比賽，兩個月就寫完《鄉間騎士》。｜首演那晚，26 歲的他謝幕 40 次。 | 本規格新寫 | `trivia.json#herbert von karajan|mascagni: cavalleria rusticana - leoncavallo: pagliacci#0` |
+| Herbert von Karajan《Mascagni: Cavalleria rusticana / Leoncavallo: Pagliacci》・herbert von karajan｜mascagni: cavalleria rusticana - leoncavallo: pagliacci#1（c48b-c.json#5#5） | 兩齣獨幕歌劇排成同一晚的傳統，｜是 1893 年在紐約大都會歌劇院開始的。 | 本規格新寫 | `trivia.json#herbert von karajan|mascagni: cavalleria rusticana - leoncavallo: pagliacci#1` |
+| Léo Ferré《Il n'y a plus rien》・léo ferré｜il n'y a plus rien#0（c98-b.json#3#5） | 第 1 軌的人聲是 Danièle Licari，｜其他樂手是誰，到現在還沒被認出來。 | 本規格新寫 | `trivia.json#léo ferré|il n'y a plus rien#0` |
+| Léo Ferré《Il n'y a plus rien》・léo ferré｜il n'y a plus rien#1（c98-b.json#3#2） | 從配器到指揮，全是 Ferré 自己來。｜這是他第一張一手包辦的交響作品。 | 本規格新寫 | `trivia.json#léo ferré|il n'y a plus rien#1` |
+| Elizabeth Cotten《Volume 3: When I'm Gone》・elizabeth cotten｜volume 3: when i'm gone#0（c98-a.json#20#4） | 她是左撇子，把右手用的吉他反過來彈，｜所以低音用手指、旋律用拇指彈。 | 本規格新寫 | `trivia.json#elizabeth cotten|volume 3: when i'm gone#0` |
+| Elizabeth Cotten《Volume 3: When I'm Gone》・elizabeth cotten｜volume 3: when i'm gone#1（c98-a.json#20#4） | 〈Freight Train〉是她十來歲時自己寫的。 | 本規格新寫 | `trivia.json#elizabeth cotten|volume 3: when i'm gone#1` |
+| Toumani Diabaté《Djelika》・toumani diabaté｜djelika#0（c99-a.json#4#3） | 他出身連續七十代的樂人家族，｜他爸 1970 年錄了史上第一張科拉琴專輯。 | 本規格新寫 | `trivia.json#toumani diabaté|djelika#0` |
+| Alan Stivell《Chemins de terre》・alan stivell｜chemins de terre#0（c51d-b.json#3#4） | 藝名 Stivell 在布列塔尼語是「泉」的意思。｜他爸一生的夢想，是把凱爾特豎琴重新做出來。 | 本規格新寫 | `trivia.json#alan stivell|chemins de terre#0` |
+| Alan Stivell《Chemins de terre》・alan stivell｜chemins de terre#1（c51d-b.json#3#3） | Stivell 在這張又彈豎琴又吹蘇格蘭風笛，｜還有哨笛、Mellotron 跟簧風琴。 | 本規格新寫 | `trivia.json#alan stivell|chemins de terre#1` |
+| Juan Luis Guerra y 440《Areíto》・juan luis guerra y 440｜areíto#0（c99-b.json#19#3） | areíto 是加勒比先民邊唱邊跳的敘事歌，｜全村圍著營火，一場可以跳到隔天。 | 本規格新寫 | `trivia.json#juan luis guerra y 440|areíto#0` |
+| Juan Luis Guerra y 440《Areíto》・juan luis guerra y 440｜areíto#1（c99-b.json#19#4） | 〈El costo de la vida〉是西語版，｜原曲是剛果樂手的〈Kimia Eve〉。 | 本規格新寫 | `trivia.json#juan luis guerra y 440|areíto#1` |
+| Mari Poll《Berio / Schnittke / Boulez: Solo Violin Works》・mari poll｜berio - schnittke - boulez: solo violin works#0（add-20261023-mc43-c.json#4#6） | 《Anthèmes I》裡長而靜止的和聲音，｜代表希伯來字母，構思來自 Boulez 童年聽的哀歌。 | 本規格新寫 | `trivia.json#mari poll|berio - schnittke - boulez: solo violin works#0` |
+| Mari Poll《Berio / Schnittke / Boulez: Solo Violin Works》・mari poll｜berio - schnittke - boulez: solo violin works#1（add-20261023-mc43-c.json#4#4） | Berio 的《Sequenza》一共 14 首，｜從 1958 年的長笛，寫到 2002 年的大提琴。 | 本規格新寫 | `trivia.json#mari poll|berio - schnittke - boulez: solo violin works#1` |
+| あがた森魚《噫無情（レ・ミゼラブル）》・あがた森魚｜噫無情（レ・ミゼラブル）#0（add-20261006-shop-b.json#2#1） | 這張的製作人是松本隆，｜他是はっぴいえんど的前鼓手，也寫詞。 | 本規格新寫 | `trivia.json#あがた森魚|噫無情（レ・ミゼラブル）#0` |
+| あがた森魚《噫無情（レ・ミゼラブル）》・あがた森魚｜噫無情（レ・ミゼラブル）#1（add-20261006-shop-b.json#2#4） | B 面是一串短曲，｜〈はいからはくち〉只有 1 分 16 秒。 | 本規格新寫 | `trivia.json#あがた森魚|噫無情（レ・ミゼラブル）#1` |
+| 川井憲次《INNOCENCE O.S.T.》・川井憲次｜innocence o.s.t.#0（sd-004-c.json#2#4） | 音樂盒的曲子錄好後，拿到大谷石採石場遺跡，｜在地下空間放出來重錄，取得空間殘響。 | 本規格新寫 | `trivia.json#川井憲次|innocence o.s.t.#0` |
+| 川井憲次《INNOCENCE O.S.T.》・川井憲次｜innocence o.s.t.#1（sd-004-c.json#2#1） | 〈傀儡謡〉的合唱有 75 名民謠歌手，｜前作《攻殻機動隊》的〈謡〉只有 3 人。 | 本規格新寫 | `trivia.json#川井憲次|innocence o.s.t.#1` |
+| Georges Brassens《Nº10 : Les Copains d'abord》・georges brassens｜nº10 : les copains d'abord#0（c98-b.json#1#2） | 這張發行時其實沒有標題，｜大家就用第一首歌的歌名叫它。 | 本規格新寫 | `trivia.json#georges brassens|nº10 : les copains d'abord#0` |
+| Georges Brassens《Nº10 : Les Copains d'abord》・georges brassens｜nº10 : les copains d'abord#1（c98-b.json#1#3） | 同名曲是寫給電影《Les Copains》的。｜導演是 Yves Robert，1965 年上映的喜劇。 | 本規格新寫 | `trivia.json#georges brassens|nº10 : les copains d'abord#1` |
+| Nicolas Hodges《Aperghis: Works for Piano》・nicolas hodges｜aperghis: works for piano#0（add-20261023-mc43-b.json#0#9） | 壓軸的〈Simata〉是 1969 年寫給預置鋼琴的，｜這版還加上了環形調變處理。 | 本規格新寫 | `trivia.json#nicolas hodges|aperghis: works for piano#0` |
+| Nicolas Hodges《Aperghis: Works for Piano》・nicolas hodges｜aperghis: works for piano#1（add-20261023-mc43-b.json#0#6） | 〈À tombeau ouvert〉第一個完整版，｜2004 年就是 Hodges 首演的。 | 本規格新寫 | `trivia.json#nicolas hodges|aperghis: works for piano#1` |
+| R.D. Burman《Amar Prem》・r.d. burman｜amar prem#0（c99-b.json#5#4） | 他寫好的曲子被爸爸 S.D. Burman 退回重寫，｜爸爸問：「你這個曲子裡的作曲家在哪裡？」 | 本規格新寫 | `trivia.json#r.d. burman|amar prem#0` |
+| R.D. Burman《Amar Prem》・r.d. burman｜amar prem#1（c99-b.json#5#5） | 〈Raina Beeti Jaye〉併了兩個 raga，｜起句用 Todi，中段用 Khamaj。 | 本規格新寫 | `trivia.json#r.d. burman|amar prem#1` |
+| ネーネーズ《なーらび》・ネーネーズ｜なーらび#0（c76-a.json#9#3） | 第 13 軌〈谷茶バヤシ〉的名單多一個人：｜登川誠仁，掛人聲跟三線。 | 本規格新寫 | `trivia.json#ネーネーズ|なーらび#0` |
+| ネーネーズ《なーらび》・ネーネーズ｜なーらび#1（c76-a.json#9#1） | 開場的〈ニトゥイ〉只有 46 秒，｜括號裡自己標明是序曲。 | 本規格新寫 | `trivia.json#ネーネーズ|なーらび#1` |
+| Zbigniew Preisner《La Double Vie de Véronique》・zbigniew preisner｜la double vie de véronique#0（c88-b.json#5#8） | 掛名的作曲家 Van den Budenmayer，｜是他跟導演虛構的，因為「我們兩個都愛荷蘭」。 | 本規格新寫 | `trivia.json#zbigniew preisner|la double vie de véronique#0` |
+| Zbigniew Preisner《La Double Vie de Véronique》・zbigniew preisner｜la double vie de véronique#1（c88-b.json#5#2） | 有兩軌掛在 Van den Budenmayer 名下，｜還各自標了 1798 年版、1802 年版。 | 本規格新寫 | `trivia.json#zbigniew preisner|la double vie de véronique#1` |
+| Johnny Osbourne《Fally Lover》・johnny osbourne｜fally lover#0（sd-038-b.json#9#9） | 他被叫做「Dancehall Godfather」，｜因為很多人找他錄 dubplate。 | 本規格新寫 | `trivia.json#johnny osbourne|fally lover#0` |
+| Devendra Banhart《Niño Rojo》・devendra banhart｜niño rojo#0（sd-063-b.json#9#2） | 這張跟《Rejoicing in the Hands》，｜是 2003 年在亞特蘭大同一批 session 錄的。 | 本規格新寫 | `trivia.json#devendra banhart|niño rojo#0` |
+| Devendra Banhart《Niño Rojo》・devendra banhart｜niño rojo#1（sd-063-b.json#9#9） | 樂評常拿他比 Marc Bolan，｜他說 2004 年寫歌時還沒聽過。 | 本規格新寫 | `trivia.json#devendra banhart|niño rojo#1` |
+| Irakere《Grupo Irakere》・irakere｜grupo irakere#0（sd-022-a.json#5#4） | 〈Chéquere-son〉幾乎每個樂句，｜都是從〈Billie's Bounce〉重組出來的。 | 本規格新寫 | `trivia.json#irakere|grupo irakere#0` |
+| Irakere《Grupo Irakere》・irakere｜grupo irakere#1（sd-022-a.json#5#1） | 團名在約魯巴語是「植被」的意思。 | 本規格新寫 | `trivia.json#irakere|grupo irakere#1` |
+| Otto Klemperer《Mendelssohn: A Midsummer Night's Dream》・otto klemperer｜mendelssohn: a midsummer night's dream#0（c48a-b.json#6#4） | Mendelssohn 17 歲就寫出序曲，｜完整的劇樂要到 1842 年才補齊。 | 本規格新寫 | `trivia.json#otto klemperer|mendelssohn: a midsummer night's dream#0` |
+| Otto Klemperer《Mendelssohn: A Midsummer Night's Dream》・otto klemperer｜mendelssohn: a midsummer night's dream#1（c48a-b.json#6#0） | 這版 1960 年在倫敦 Abbey Road 錄的。 | 本規格新寫 | `trivia.json#otto klemperer|mendelssohn: a midsummer night's dream#1` |
+| Léo Ferré《Verlaine et Rimbaud chantés par Léo Ferré》・léo ferré｜verlaine et rimbaud chantés par léo ferré#0（c98-b.json#2#6） | 這是流行音樂史上第一張錄音室雙唱片。 | 本規格新寫 | `trivia.json#léo ferré|verlaine et rimbaud chantés par léo ferré#0` |
+| Léo Ferré《Verlaine et Rimbaud chantés par Léo Ferré》・léo ferré｜verlaine et rimbaud chantés par léo ferré#1（c98-b.json#2#4） | Rimbaud 的曲子大多在城堡裡寫的，｜二十四首寫好後，在巴黎錄了四天。 | 本規格新寫 | `trivia.json#léo ferré|verlaine et rimbaud chantés par léo ferré#1` |
+| Van Cliburn《Prokofiev: Piano Concerto no. 3 / MacDowell: Piano Concerto no. 2》・van cliburn｜prokofiev: piano concerto no. 3 - macdowell: piano concerto no. 2#0（c100-a.json#10#4） | 他贏了 1958 年莫斯科柴可夫斯基大賽，｜回國在紐約有彩帶遊行，古典音樂家只有他。 | 本規格新寫 | `trivia.json#van cliburn|prokofiev: piano concerto no. 3 - macdowell: piano concerto no. 2#0` |
+| 梶浦由記《the Garden of sinners -劇場版「空の境界」音楽集-》・梶浦由記｜the garden of sinners -劇場版「空の境界」音楽集-#0（ost-1-e.json#3#4） | Kalafina 是梶浦由記 2007 年組的女聲團，｜主要就是為了唱《空の境界》的主題曲。 | 本規格新寫 | `trivia.json#梶浦由記|the garden of sinners -劇場版「空の境界」音楽集-#0` |
+| 梶浦由記《the Garden of sinners -劇場版「空の境界」音楽集-》・梶浦由記｜the garden of sinners -劇場版「空の境界」音楽集-#1（c102-a.json#19#2） | 七部劇場版的原聲，本來是跟 DVD 綁一起賣，｜一章一組，2011 年才集成這張。 | 本規格新寫 | `trivia.json#梶浦由記|the garden of sinners -劇場版「空の境界」音楽集-#1` |
+| Augustus Pablo《Rockers Meets King Tubbys in a Fire House》・augustus pablo｜rockers meets king tubbys in a fire house#0（add-20261023-ml9-a.json#0#2） | 「Fire House」就是 Waterhouse 區，｜Tubby 的錄音室在那，也跟他的唱片標籤雙關。 | 本規格新寫 | `trivia.json#augustus pablo|rockers meets king tubbys in a fire house#0` |
+| Augustus Pablo《Rockers Meets King Tubbys in a Fire House》・augustus pablo｜rockers meets king tubbys in a fire house#1（add-20261023-ml9-a.json#0#3） | 混音名單裡有 Prince Jammy，｜可是封面上沒印他的名字。 | 本規格新寫 | `trivia.json#augustus pablo|rockers meets king tubbys in a fire house#1` |
+| Spirogyra《Old Boot Wine》・spirogyra｜old boot wine#0（c117-a.json#2#2） | 他們三張專輯的鼓都是 Dave Mattacks，｜他是 Fairport Convention 的鼓手。 | 本規格新寫 | `trivia.json#spirogyra|old boot wine#0` |
+| Spirogyra《Old Boot Wine》・spirogyra｜old boot wine#1（c117-a.json#2#1） | 〈World's Eyes〉長 7 分 31 秒，｜整張只有這首超過五分鐘。 | 本規格新寫 | `trivia.json#spirogyra|old boot wine#1` |
+| Tammy Wynette《D-I-V-O-R-C-E》・tammy wynette｜d-i-v-o-r-c-e#0（c98-a.json#10#3） | 錄音期只有 3 月 22 日到 25 日。｜裡面還翻唱了〈Yesterday〉。 | 本規格新寫 | `trivia.json#tammy wynette|d-i-v-o-r-c-e#0` |
+| Tammy Wynette《D-I-V-O-R-C-E》・tammy wynette｜d-i-v-o-r-c-e#1（c98-a.json#10#4） | 她說恨自己沒寫出標題曲，｜因為那首歌完全貼合她的人生。 | 本規格新寫 | `trivia.json#tammy wynette|d-i-v-o-r-c-e#1` |
+| Anna Thorvaldsdottir《In the Light of Air》・anna thorvaldsdottir｜in the light of air#0（add-20261023-md14-e.json#3#1） | 〈In the Light of Air〉分四個樂章，｜最後一個樂章就有 16 分 5 秒。 | 本規格新寫 | `trivia.json#anna thorvaldsdottir|in the light of air#0` |
+| Jascha Heifetz《Korngold: Violin Concerto》・jascha heifetz｜korngold: violin concerto#0（c48c-c.json#4#0） | 這張在好萊塢 Republic Studios 錄的，｜地點是第九號攝影棚。 | 本規格新寫 | `trivia.json#jascha heifetz|korngold: violin concerto#0` |
+| Jascha Heifetz《Korngold: Violin Concerto》・jascha heifetz｜korngold: violin concerto#1（c48c-c.json#4#2） | Korngold 說旋律設想的是 Caruso，｜不是 Paganini，而 Heifetz 兩者都是。 | 本規格新寫 | `trivia.json#jascha heifetz|korngold: violin concerto#1` |
+| ネーネーズ《あしび》・ネーネーズ｜あしび#0（sd-014-a.json#3#4） | 這張收了〈No Woman, No Cry〉，｜是 Bob Marley 那首的沖繩語改編版。 | 本規格新寫 | `trivia.json#ネーネーズ|あしび#0` |
+| ネーネーズ《あしび》・ネーネーズ｜あしび#1（sd-014-a.json#3#0） | 「ネーネー」在沖繩日語裡是「姊姊」的意思。 | 本規格新寫 | `trivia.json#ネーネーズ|あしび#1` |
+| Arturo Toscanini《Respighi: Pini di Roma / Fontane di Roma / Feste Romane》・arturo toscanini｜respighi: pini di roma - fontane di roma - feste romane#0（c100-a.json#0#3） | 1949 年錄《羅馬節日》，器材被推到極限，｜因為 Toscanini 堅持把全部力度都收進來。 | 本規格新寫 | `trivia.json#arturo toscanini|respighi: pini di roma - fontane di roma - feste romane#0` |
+| Arturo Toscanini《Respighi: Pini di Roma / Fontane di Roma / Feste Romane》・arturo toscanini｜respighi: pini di roma - fontane di roma - feste romane#1（c100-a.json#0#4） | 三首的錄音順序，剛好跟作曲順序相反，｜最後寫的《節日》1949 年最先錄。 | 本規格新寫 | `trivia.json#arturo toscanini|respighi: pini di roma - fontane di roma - feste romane#1` |
+| Pascal Dusapin《Dusapin: Comoedia / Fist / Aria / Hop' / Aks / Coda / Attacca》・pascal dusapin｜dusapin: comoedia - fist - aria - hop' - aks - coda - attacca#0（add-20261024-mc46-e.json#1#1） | 他不用電子音響，打擊樂只用定音鼓。 | 本規格新寫 | `trivia.json#pascal dusapin|dusapin: comoedia - fist - aria - hop' - aks - coda - attacca#0` |
+| Pascal Dusapin《Dusapin: Comoedia / Fist / Aria / Hop' / Aks / Coda / Attacca》・pascal dusapin｜dusapin: comoedia - fist - aria - hop' - aks - coda - attacca#1（add-20261024-mc46-e.json#1#6） | 〈Aks〉的歌詞，用的是奧克語民間文本，｜是巴黎民間藝術與傳統博物館委託的。 | 本規格新寫 | `trivia.json#pascal dusapin|dusapin: comoedia - fist - aria - hop' - aks - coda - attacca#1` |
+| Pauline Oliveros《Accordion & Voice》・pauline oliveros｜accordion & voice#0（c51d-a.json#0#4） | 有一首的演奏指示只有一句：｜持續一個音，直到想改變它的念頭消失。 | 本規格新寫 | `trivia.json#pauline oliveros|accordion & voice#0` |
+| Pauline Oliveros《Accordion & Voice》・pauline oliveros｜accordion & voice#1（c51d-a.json#0#1） | 她九歲從鋼琴家媽媽手上拿到手風琴，｜直到這張，才把手風琴放到唱片正中央。 | 本規格新寫 | `trivia.json#pauline oliveros|accordion & voice#1` |
+| Umm Kulthum《Lesa Faker》・umm kulthum｜lesa faker#0（c99-b.json#2#1） | 這張黑膠只有一首歌，拆成 A、B 兩面。｜A 面 15 分鐘，B 面 16 分鐘。 | 本規格新寫 | `trivia.json#umm kulthum|lesa faker#0` |
+| Umm Kulthum《Lesa Faker》・umm kulthum｜lesa faker#1（sd-052-b.json#6#6） | 她跟作曲家 Sunbati 鬧翻過，冷戰約三年，｜是 Ahmed Rami 出面調解才和好。 | 本規格新寫 | `trivia.json#umm kulthum|lesa faker#1` |
+| ネーネーズ《コザ dabasa》・ネーネーズ｜コザ dabasa#0（c76-a.json#8#3） | Ry Cooder 也來客串，彈滑管吉他。｜第 4、5 軌的鼓是 Jim Keltner。 | 本規格新寫 | `trivia.json#ネーネーズ|コザ dabasa#0` |
+| ネーネーズ《コザ dabasa》・ネーネーズ｜コザ dabasa#1（c76-a.json#8#7） | 〈黄金の花〉當過「筑紫哲也のニュース23」的片尾曲。 | 本規格新寫 | `trivia.json#ネーネーズ|コザ dabasa#1` |
+| Burning Spear《Garvey's Ghost》・burning spear｜garvey's ghost#0（add-20261011-dt1-a.json#6#5） | 〈John Burns Skank〉這曲名，｜用的就是混音工程師 John Burns 的名字。 | 本規格新寫 | `trivia.json#burning spear|garvey's ghost#0` |
+| Burning Spear《Garvey's Ghost》・burning spear｜garvey's ghost#1（add-20261011-dt1-a.json#6#4） | dub 是在倫敦 Island Studios 混的，｜那裡又叫「Fallout Shelter」。 | 本規格新寫 | `trivia.json#burning spear|garvey's ghost#1` |
+| Quatuor Diotima《Fuentes: Broken Mirrors / Liquid Crystals / Ice Reflection / Glass Distortion》・quatuor diotima｜fuentes: broken mirrors - liquid crystals - ice reflection - glass distortion#0（add-20261024-mc46-a.json#0#2） | 四首的名字是鏡子、液晶、冰、玻璃，｜全是光滑、易碎、會折射的東西。 | 本規格新寫 | `trivia.json#quatuor diotima|fuentes: broken mirrors - liquid crystals - ice reflection - glass distortion#0` |
+| Quatuor Diotima《Fuentes: Broken Mirrors / Liquid Crystals / Ice Reflection / Glass Distortion》・quatuor diotima｜fuentes: broken mirrors - liquid crystals - ice reflection - glass distortion#1（add-20261024-mc46-a.json#0#7） | 作曲家說自己的音樂是：｜「精心安排、萬花筒般的混亂」。 | 本規格新寫 | `trivia.json#quatuor diotima|fuentes: broken mirrors - liquid crystals - ice reflection - glass distortion#1` |
+| Fania All-Stars《Our Latin Thing (Nuestra cosa)》・fania all-stars｜our latin thing (nuestra cosa)#0（c99-b.json#15#5） | 這場演出辦在曼哈頓的 Cheetah 夜總會，｜電影把演出跟下東城的街頭場景剪在一起。 | 本規格新寫 | `trivia.json#fania all-stars|our latin thing (nuestra cosa)#0` |
+| Fania All-Stars《Our Latin Thing (Nuestra cosa)》・fania all-stars｜our latin thing (nuestra cosa)#1（c99-b.json#15#7） | 這部片是第一部談 salsa 的電影，｜講它對紐約拉丁裔文化的影響。 | 本規格新寫 | `trivia.json#fania all-stars|our latin thing (nuestra cosa)#1` |
+| Van Cliburn《Rachmaninoff: Piano Concerto no. 3》・van cliburn｜rachmaninoff: piano concerto no. 3#0（c100-a.json#9#2） | 這是他回美國後，在 Carnegie Hall 的現場。｜指揮是在莫斯科決賽替他指揮的 Kondrashin。 | 本規格新寫 | `trivia.json#van cliburn|rachmaninoff: piano concerto no. 3#0` |
+| Van Cliburn《Rachmaninoff: Piano Concerto no. 3》・van cliburn｜rachmaninoff: piano concerto no. 3#1（c100-a.json#9#4） | 這首協奏曲題獻給 Josef Hofmann，｜可是他從沒公開演過，說它「不適合」他。 | 本規格新寫 | `trivia.json#van cliburn|rachmaninoff: piano concerto no. 3#1` |
+| Harold Budd《Abandoned Cities》・harold budd｜abandoned cities#0（c97-b.json#22#4） | Budd 常被歸進 Ambient，｜他卻說自己是被「綁架」進那個分類的。 | 本規格新寫 | `trivia.json#harold budd|abandoned cities#0` |
+| Harold Budd《Abandoned Cities》・harold budd｜abandoned cities#1（c97-b.json#22#1） | 整張只有兩首，一面一首。｜B 面那首就有 23 分 5 秒。 | 本規格新寫 | `trivia.json#harold budd|abandoned cities#1` |
+| Tabu Ley Rochereau《Africa Worldwide: 35th Anniversary Album》・tabu ley rochereau｜africa worldwide: 35th anniversary album#0（sd-090-a.json#0#1） | 這批錄音是在路易斯安那州錄的，｜錄音室叫 Dockside Studios。 | 本規格新寫 | `trivia.json#tabu ley rochereau|africa worldwide: 35th anniversary album#0` |
+| Tabu Ley Rochereau《Africa Worldwide: 35th Anniversary Album》・tabu ley rochereau｜africa worldwide: 35th anniversary album#1（c99-a.json#3#3） | 1970 年他登上巴黎奧林匹亞劇院，｜是繼 Umm Kulthum 之後第二位非洲藝人。 | 本規格新寫 | `trivia.json#tabu ley rochereau|africa worldwide: 35th anniversary album#1` |
+| りんけんバンド《ありがとう》・りんけんバンド｜ありがとう#0（c113-a.json#24#0） | 這張最早其實是卡帶，｜在沖繩的マルテル錄音室錄的。 | 本規格新寫 | `trivia.json#りんけんバンド|ありがとう#0` |
+| りんけんバンド《ありがとう》・りんけんバンド｜ありがとう#1（sd-002-b.json#4#1） | 主唱上原知子 1988 年才加入，｜她跟照屋林賢是夫妻。 | 本規格新寫 | `trivia.json#りんけんバンド|ありがとう#1` |
+| Amália Rodrigues《Gostava de ser quem era》・amália rodrigues｜gostava de ser quem era#0（c50b-a.json#4#1） | 十首 fado 的歌詞，全是她自己寫的，｜這是她生涯第一張詞全出自己手的唱片。 | 本規格新寫 | `trivia.json#amália rodrigues|gostava de ser quem era#0` |
+| Amália Rodrigues《Gostava de ser quem era》・amália rodrigues｜gostava de ser quem era#1（c50b-a.json#4#2） | 曲子全由她的兩位吉他手包辦。 | 本規格新寫 | `trivia.json#amália rodrigues|gostava de ser quem era#1` |
+| Devendra Banhart《Oh Me Oh My...》・devendra banhart｜oh me oh my...#0（sd-063-c.json#0#2） | 這些歌是他到處漂流時，用借來的四軌錄的，｜舊金山、巴黎、洛杉磯、紐約都有。 | 本規格新寫 | `trivia.json#devendra banhart|oh me oh my...#0` |
+| Devendra Banhart《Oh Me Oh My...》・devendra banhart｜oh me oh my...#1（sd-063-c.json#0#3） | Gira 想過進錄音室重錄，最後決定不要，｜他說聽起來像在誰家閣樓找到的東西。 | 本規格新寫 | `trivia.json#devendra banhart|oh me oh my...#1` |
+| José Afonso《Traz outro amigo também》・josé afonso｜traz outro amigo também#0（sd-038-c.json#1#10） | 這張在倫敦錄，棚裡有大量即興。 | 本規格新寫 | `trivia.json#josé afonso|traz outro amigo também#0` |
+| José Afonso《Traz outro amigo também》・josé afonso｜traz outro amigo também#1（sd-038-c.json#1#7） | 這張加進兩位吉他手，編配變得更複雜，｜標題曲裡，吉他像在替人聲下評註。 | 本規格新寫 | `trivia.json#josé afonso|traz outro amigo também#1` |
+| Otto Klemperer《Wagner: Der fliegende Holländer》・otto klemperer｜wagner: der fliegende holländer#0（c48b-d.json#2#2） | 錄音時在錄音室牆上加裝好幾支喇叭，｜用來增加殘響，這套叫 Ambiophonic。 | 本規格新寫 | `trivia.json#otto klemperer|wagner: der fliegende holländer#0` |
+| Otto Klemperer《Wagner: Der fliegende Holländer》・otto klemperer｜wagner: der fliegende holländer#1（c48b-d.json#2#3） | 錄音錄到一半，同一批人還辦了場音樂會，｜1968 年 3 月 19 日在倫敦，BBC 有轉播。 | 本規格新寫 | `trivia.json#otto klemperer|wagner: der fliegende holländer#1` |
+| A.R. Rahman《Taal》・a.r. rahman｜taal#0（c99-b.json#10#4） | 導演說片名要歸功於 Rahman，｜「Taal 就是音樂，音樂就是 Taal。」 | 本規格新寫 | `trivia.json#a.r. rahman|taal#0` |
+| A.R. Rahman《Taal》・a.r. rahman｜taal#1（c99-b.json#10#4） | 原聲帶比電影早兩個月發行。 | 本規格新寫 | `trivia.json#a.r. rahman|taal#1` |
+| Los Mirlos《El sonido selvático》・los mirlos｜el sonido selvático#0（sd-040-c.json#8#2） | 在 Moyobamba 買不到打擊樂器，｜他們就自己做 timbales 跟 tumbas。 | 本規格新寫 | `trivia.json#los mirlos|el sonido selvático#0` |
+| Los Mirlos《El sonido selvático》・los mirlos｜el sonido selvático#1（sd-040-c.json#8#3） | Rodríguez 說，迷幻並不是他們的目標，｜他們要的是量身打造、與眾不同的聲音。 | 本規格新寫 | `trivia.json#los mirlos|el sonido selvático#1` |
+| Robert Miller《Wuorinen / Wolpe / Wyner / Perle: Contemporary Piano Music》・robert miller｜wuorinen - wolpe - wyner - perle: contemporary piano music#0（add-20261024-mc48-e.json#0#2） | Robert Miller 一邊當律師、一邊彈琴，｜1965 年還當上律師事務所合夥人。 | 本規格新寫 | `trivia.json#robert miller|wuorinen - wolpe - wyner - perle: contemporary piano music#0` |
+| Robert Miller《Wuorinen / Wolpe / Wyner / Perle: Contemporary Piano Music》・robert miller｜wuorinen - wolpe - wyner - perle: contemporary piano music#1（add-20261024-mc48-e.json#0#4） | Wuorinen 的奏鳴曲是寫給他的，｜作曲家說，這是「對受獻演奏者演技的一場慶祝」。 | 本規格新寫 | `trivia.json#robert miller|wuorinen - wolpe - wyner - perle: contemporary piano music#1` |
+| The Mighty Diamonds《Stand Up to Your Judgment》・the mighty diamonds｜stand up to your judgment#0（c99-a.json#16#3） | 他們最早叫 The Limelight，｜主唱媽媽叫他們「The Diamonds」，才改名。 | 本規格新寫 | `trivia.json#the mighty diamonds|stand up to your judgment#0` |
+| The Mighty Diamonds《Stand Up to Your Judgment》・the mighty diamonds｜stand up to your judgment#1（c99-a.json#16#3） | 他們的和聲跟台步，受 Motown 演唱組影響，｜主唱還點名 The Temptations。 | 本規格新寫 | `trivia.json#the mighty diamonds|stand up to your judgment#1` |
+| りんけんバンド《ゴンゴン》・りんけんバンド｜ゴンゴン#0（c113-a.json#27#1） | 這張的名單裡有一整支紐約班底，｜弦樂編曲跟鍵盤是 Philippe Saisse。 | 本規格新寫 | `trivia.json#りんけんバンド|ゴンゴン#0` |
+| りんけんバンド《ゴンゴン》・りんけんバンド｜ゴンゴン#1（c113-a.json#27#0） | 〈めでたい めでたい〉收了兩次，｜最後一軌是「島ヴァージョン」。 | 本規格新寫 | `trivia.json#りんけんバンド|ゴンゴン#1` |
+| Burning Spear《Dry & Heavy》・burning spear｜dry & heavy#0（add-20261022-ml1-c.json#5#7） | 《Marcus Garvey》被 Island 重混過，｜所以這時期他堅持自己製作。 | 本規格新寫 | `trivia.json#burning spear|dry & heavy#0` |
+| Burning Spear《Dry & Heavy》・burning spear｜dry & heavy#1（add-20261022-ml1-c.json#5#5） | 1976 年底他跟團員分道揚鑣，｜之後就他一個人用 Burning Spear 的名字。 | 本規格新寫 | `trivia.json#burning spear|dry & heavy#1` |
+| Horace Andy《Showcase》・horace andy｜showcase#0（add-20261023-ml45-c.json#2#6） | 製作人 Dawkins 跟 Horace Andy，｜是在 Dawkins 紐約布朗克斯的唱片行認識的。 | 本規格新寫 | `trivia.json#horace andy|showcase#0` |
+| Horace Andy《Showcase》・horace andy｜showcase#1（add-20261023-ml45-c.json#2#9） | 他本名叫 Horace Keith Hinds。 | 本規格新寫 | `trivia.json#horace andy|showcase#1` |
+| 鷺巣詩郎《NEON GENESIS EVANGELION II》・鷺巣詩郎｜neon genesis evangelion ii#0（sd-011-b.json#2#3） | 電視播的時候，林原惠只錄了副歌，｜歌迷要求後，才錄成完整版收進來。 | 本規格新寫 | `trivia.json#鷺巣詩郎|neon genesis evangelion ii#0` |
+| 鷺巣詩郎《NEON GENESIS EVANGELION II》・鷺巣詩郎｜neon genesis evangelion ii#1（sd-011-b.json#2#6） | 鷺巣的配樂走復古路線，用 1970 年代的音色，｜大致避開了合成器。 | 本規格新寫 | `trivia.json#鷺巣詩郎|neon genesis evangelion ii#1` |
+| Tony Scott & The Indonesian All Stars《Djanger Bali》・tony scott & the indonesian all stars｜djanger bali#0（cseab-a.json#2#4） | Tony Scott 要他們「拿出不一樣的東西」，｜樂手們在 Suyoso 家排練了整整一年。 | 本規格新寫 | `trivia.json#tony scott & the indonesian all stars|djanger bali#0` |
+| Tony Scott & The Indonesian All Stars《Djanger Bali》・tony scott & the indonesian all stars｜djanger bali#1（cseab-a.json#2#1） | 這張是在西德黑森林的 SABA 錄音室錄的。 | 本規格新寫 | `trivia.json#tony scott & the indonesian all stars|djanger bali#1` |
+| 菅野よう子《WOLF'S RAIN》・菅野よう子｜wolf's rain#0（c102-a.json#6#3） | 東京錄好的整套樂團伴奏，她在美國臨時換掉，｜改成人聲加一把木吉他，Steve Conte 都嚇到。 | 本規格新寫 | `trivia.json#菅野よう子|wolf's rain#0` |
+| 菅野よう子《WOLF'S RAIN》・菅野よう子｜wolf's rain#1（c102-a.json#6#2） | 它跟《COWBOY BEBOP》同編劇、同作曲，｜角色設計也一樣，導演倒不是同一人。 | 本規格新寫 | `trivia.json#菅野よう子|wolf's rain#1` |
+| Even as We Speak《Feral Pop Frenzy》・even as we speak｜feral pop frenzy#0（c74-a.json#10#3） | 這張在五間錄音室錄，｜另外還在鼓手 Anita 的廚房錄。 | 本規格新寫 | `trivia.json#even as we speak|feral pop frenzy#0` |
+| Even as We Speak《Feral Pop Frenzy》・even as we speak｜feral pop frenzy#1（c74-a.json#10#1） | 他們替 John Peel 錄過三次 session，｜錄過 Peel session 的澳洲團不多。 | 本規格新寫 | `trivia.json#even as we speak|feral pop frenzy#1` |
+| Arditti Quartet《Gerhard: Complete String Quartets, Chaconne》・arditti quartet｜gerhard: complete string quartets, chaconne#0（add-20261024-mc46-b.json#1#0） | Gerhard 是荀白克唯一的西班牙學生，｜1923 到 1928 年，在維也納跟柏林學作曲。 | 本規格新寫 | `trivia.json#arditti quartet|gerhard: complete string quartets, chaconne#0` |
+| Arditti Quartet《Gerhard: Complete String Quartets, Chaconne》・arditti quartet｜gerhard: complete string quartets, chaconne#1（add-20261024-mc46-b.json#1#4） | 第二號分成七個很短的小樂章，｜最短的一段只有半分鐘左右。 | 本規格新寫 | `trivia.json#arditti quartet|gerhard: complete string quartets, chaconne#1` |
+| Big Youth《Hit the Road Jack》・big youth｜hit the road jack#0（c99-a.json#13#4） | 他入行前在 Sheraton 飯店當柴油機械工，｜Big Youth 這綽號是同事取的。 | 本規格新寫 | `trivia.json#big youth|hit the road jack#0` |
+| Big Youth《Hit the Road Jack》・big youth｜hit the road jack#1（c99-a.json#13#4） | 1973 年他在 Carib Theatre 演出時，｜亮出了一頭雷鬼髮辮。 | 本規格新寫 | `trivia.json#big youth|hit the road jack#1` |
+| Roscoe Mitchell Sextet《Sound》・roscoe mitchell sextet｜sound#0（add-20261023-mc31-b.json#0#5） | 這張用了玩具跟腳踏車喇叭當聲源，｜有人說，這張的重心是「聲音，不是音高」。 | 本規格新寫 | `trivia.json#roscoe mitchell sextet|sound#0` |
+| Roscoe Mitchell Sextet《Sound》・roscoe mitchell sextet｜sound#1（add-20261023-mc31-b.json#0#3） | B 面整面是 21 分 30 秒的〈Sound〉，｜其實是兩段錄音剪接起來的。 | 本規格新寫 | `trivia.json#roscoe mitchell sextet|sound#1` |
+| Toro y Moi《Underneath the Pine》・toro y moi｜underneath the pine#0（add-20261104-ml60-a.json#0#3） | 這張全用現場樂器，一個取樣都沒用，｜跟取樣為主的第一張拉開距離。 | 本規格新寫 | `trivia.json#toro y moi|underneath the pine#0` |
+| Toro y Moi《Underneath the Pine》・toro y moi｜underneath the pine#1（add-20261104-ml60-a.json#0#4） | 他說靈感有恐怖片配樂跟 space disco，｜還有作曲家 Piero Umiliani。 | 本規格新寫 | `trivia.json#toro y moi|underneath the pine#1` |
+| 嘉手苅林昌《The Last Session》・嘉手苅林昌｜the last session#0（c113-a.json#3#1） | 整張只有兩個人：嘉手苅林昌跟普久原恆勇，｜兩把三線，不是樂團編制。 | 本規格新寫 | `trivia.json#嘉手苅林昌|the last session#0` |
+| 嘉手苅林昌《The Last Session》・嘉手苅林昌｜the last session#1（c113-a.json#3#2） | 十三軌加起來，剛好 50 分鐘整。 | 本規格新寫 | `trivia.json#嘉手苅林昌|the last session#1` |
+| Selda Bağcan《Özgürlük ve Demokrasiyi Çizmek》・selda bağcan｜özgürlük ve demokrasiyi çizmek#0（sd-087-a.json#6#7） | 她把 Atilla İlhan 的詩譜成了歌，｜就是這張裡的〈An Gelir〉。 | 本規格新寫 | `trivia.json#selda bağcan|özgürlük ve demokrasiyi çizmek#0` |
+| Amália Rodrigues《Fado português》・amália rodrigues｜fado português#0（c50b-a.json#3#2） | Alain Oulman 把詩直接譜成 fado，｜有一首用了十六世紀詩人 Camões 的詩。 | 本規格新寫 | `trivia.json#amália rodrigues|fado português#0` |
+| Bone Thugs-n-Harmony《The Art of War》・bone thugs-n-harmony｜the art of war#0（c96-a.json#11#5） | 這張一度傳說要叫《DNA Level C》，｜倒過來拼就是 Cleveland。 | 本規格新寫 | `trivia.json#bone thugs-n-harmony|the art of war#0` |
+| Bone Thugs-n-Harmony《The Art of War》・bone thugs-n-harmony｜the art of war#1（c96-a.json#11#6） | 〈Thug Luv〉裡 2Pac 那段 verse，｜Bizzy Bone 說他只花 1 分 51 秒就寫好。 | 本規格新寫 | `trivia.json#bone thugs-n-harmony|the art of war#1` |
+| りんけんバンド《チェレン》・りんけんバンド｜チェレン#0（c76-a.json#10#2） | 照屋林賢的樂器欄，三線之外，｜還另外列了一項叫 Cheren 的三線。 | 本規格新寫 | `trivia.json#りんけんバンド|チェレン#0` |
+| りんけんバンド《チェレン》・りんけんバンド｜チェレン#1（c76-a.json#10#6） | 〈ポンポンポン〉的和聲，｜是山原やんばる少年少女合唱團唱的。 | 本規格新寫 | `trivia.json#りんけんバンド|チェレン#1` |
+| Dinu Lipatti《Chopin: Waltzes (Geneva 1950)》・dinu lipatti｜chopin: waltzes (geneva 1950)#0（c48a-b.json#2#0） | Legge 把 EMI 的器材搬進日內瓦廣播電台，｜九天錄下的母帶，重達 42 公斤。 | 本規格新寫 | `trivia.json#dinu lipatti|chopin: waltzes (geneva 1950)#0` |
+| Dinu Lipatti《Chopin: Waltzes (Geneva 1950)》・dinu lipatti｜chopin: waltzes (geneva 1950)#1（c48a-b.json#2#1） | 十四首圓舞曲的順序是他自己排的，｜降 A 大調那首，在四個不同日期錄過。 | 本規格新寫 | `trivia.json#dinu lipatti|chopin: waltzes (geneva 1950)#1` |
+| 植松伸夫《FINAL FANTASY IX Original Soundtrack》・植松伸夫｜final fantasy ix original soundtrack#0（ost-1-a.json#2#4） | 伊藤裕之原本只要他寫十首左右，｜他花一年寫了約 160 首，用進遊戲約 140 首。 | 本規格新寫 | `trivia.json#植松伸夫|final fantasy ix original soundtrack#0` |
+| 植松伸夫《FINAL FANTASY IX Original Soundtrack》・植松伸夫｜final fantasy ix original soundtrack#1（ost-1-a.json#2#5） | 植松特地休了兩週假去歐洲，｜看德國等地的古堡找靈感。 | 本規格新寫 | `trivia.json#植松伸夫|final fantasy ix original soundtrack#1` |
+| 血肉果汁機 Flesh Juicer《深海童話》・血肉果汁機 flesh juicer｜深海童話#0（sd-018-b.json#5#7） | 這張的故事跟前作《GIGO》同時發生，｜是平行事件，不是續集。 | 本規格新寫 | `trivia.json#血肉果汁機 flesh juicer|深海童話#0` |
+| 血肉果汁機 Flesh Juicer《深海童話》・血肉果汁機 flesh juicer｜深海童話#1（c91-b.json#15#1） | 第 2 軌是〈打開太陽〉，｜第 10 軌是〈關閉太陽〉。 | 本規格新寫 | `trivia.json#血肉果汁機 flesh juicer|深海童話#1` |
+| Los Van Van《Sandunguera》・los van van｜sandunguera#0（sd-078-b.json#0#6） | 這張 1986 年的 LP 是德國廠牌出的，｜內袋附西班牙文歌詞跟德文翻譯。 | 本規格新寫 | `trivia.json#los van van|sandunguera#0` |
+| Los Van Van《Sandunguera》・los van van｜sandunguera#1（sd-078-b.json#0#1） | 他們是古巴第一個用合成器跟鼓機的團。 | 本規格新寫 | `trivia.json#los van van|sandunguera#1` |
+| Arditti Quartet《Dusapin: Quatuors à cordes & Trio》・arditti quartet｜dusapin: quatuors à cordes & trio#0（add-20261023-mc32-a.json#2#3） | 第二號《Time Zones》在光碟上切成 24 段，｜短的約 18 秒，長的約 3 分半。 | 本規格新寫 | `trivia.json#arditti quartet|dusapin: quatuors à cordes & trio#0` |
+| Arditti Quartet《Dusapin: Quatuors à cordes & Trio》・arditti quartet｜dusapin: quatuors à cordes & trio#1（add-20261023-mc32-a.json#2#6） | Dusapin 年輕時是爵士鋼琴手，｜卻一直不肯替鋼琴作曲，直到 1997 年。 | 本規格新寫 | `trivia.json#arditti quartet|dusapin: quatuors à cordes & trio#1` |
+| Johnny Osbourne《Folly Ranking》・johnny osbourne｜folly ranking#0（add-20261022-ml1-c.json#2#1） | 標題曲 1979 年先出單曲，｜製作人當時還叫 Prince Jammy。 | 本規格新寫 | `trivia.json#johnny osbourne|folly ranking#0` |
+| Mari Asakawa《Carter / Babbitt: The Flow of Music: Piano Works of Carter & Babbitt》・mari asakawa｜carter - babbitt: the flow of music: piano works of carter & babbitt#0（add-20261024-mc48-a.json#2#3） | 〈Night Fantasies〉由四位鋼琴家共同委託，｜意象是失眠的夜裡，思緒四處漂移。 | 本規格新寫 | `trivia.json#mari asakawa|carter - babbitt: the flow of music: piano works of carter & babbitt#0` |
+| Mari Asakawa《Carter / Babbitt: The Flow of Music: Piano Works of Carter & Babbitt》・mari asakawa｜carter - babbitt: the flow of music: piano works of carter & babbitt#1（add-20261024-mc48-a.json#2#4） | 光〈Night Fantasies〉一首，｜就占了全盤三分之一強的時間。 | 本規格新寫 | `trivia.json#mari asakawa|carter - babbitt: the flow of music: piano works of carter & babbitt#1` |
+| りんけんバンド《アジマァ》・りんけんバンド｜アジマァ#0（sd-002-b.json#5#6） | 這張收的〈春でぇむん〉，｜後來被收進中學國語課本。 | 本規格新寫 | `trivia.json#りんけんバンド|アジマァ#0` |
+| Rose Kallal《Perseus》・rose kallal｜perseus#0（add-20261024-md32-d.json#2#7） | 這張是她在布魯克林的工作室，｜用模組系統跟效果器做出來的。 | 本規格新寫 | `trivia.json#rose kallal|perseus#0` |
+| Rose Kallal《Perseus》・rose kallal｜perseus#1（add-20261024-md32-d.json#2#7） | 她的創作橫跨 16 毫米膠片跟聲音，｜把老舊跟現代的技術混在一起。 | 本規格新寫 | `trivia.json#rose kallal|perseus#1` |
+| Ennio Morricone《The Mission (Original Sound Track From the Film)》・ennio morricone｜the mission (original sound track from the film)#0（ost-2-c.json#5#4） | 〈Gabriel's Oboe〉填上義大利文歌詞，｜就成了〈Nella fantasia〉。 | 本規格新寫 | `trivia.json#ennio morricone|the mission (original sound track from the film)#0` |
+| Ennio Morricone《The Mission (Original Sound Track From the Film)》・ennio morricone｜the mission (original sound track from the film)#1（ost-2-c.json#5#6） | 這張的拉丁文歌詞，是 Morricone 的太太寫的，｜她叫 Maria Travia。 | 本規格新寫 | `trivia.json#ennio morricone|the mission (original sound track from the film)#1` |
+| Georges Prêtre《Massenet: Werther》・georges prêtre｜massenet: werther#0（c48b-d.json#0#3） | 《Werther》被巴黎的劇院嫌太陰鬱退件，｜1892 年先在維也納用德語首演。 | 本規格新寫 | `trivia.json#georges prêtre|massenet: werther#0` |
+| Georges Prêtre《Massenet: Werther》・georges prêtre｜massenet: werther#1（c48b-d.json#0#4） | 1931 年之後，這齣很久沒有新的全曲錄音，｜樂評說，是這版把它推回國際劇目。 | 本規格新寫 | `trivia.json#georges prêtre|massenet: werther#1` |
+| Yabby You《Beware Dub》・yabby you｜beware dub#0（c99-a.json#17#3） | 「Yabby You」這名字，｜來自〈Conquering Lion〉開頭的吟唱。 | 本規格新寫 | `trivia.json#yabby you|beware dub#0` |
+| Yabby You《Beware Dub》・yabby you｜beware dub#1（c99-a.json#17#3） | 他信的是耶穌，不是海爾·塞拉西一世，｜所以綽號叫「Jesus Dread」。 | 本規格新寫 | `trivia.json#yabby you|beware dub#1` |
+| Yevgeny Mravinsky《Shostakovich: Symphony no. 11 The Year 1905》・yevgeny mravinsky｜shostakovich: symphony no. 11 the year 1905#0（sd-053-c.json#6#3） | 終樂章才出現管鐘，常拿教堂鐘代替，｜跟 celesta 一起當作警報。 | 本規格新寫 | `trivia.json#yevgeny mravinsky|shostakovich: symphony no. 11 the year 1905#0` |
+| Yevgeny Mravinsky《Shostakovich: Symphony no. 11 The Year 1905》・yevgeny mravinsky｜shostakovich: symphony no. 11 the year 1905#1（sd-053-c.json#6#7） | 樂評說，第二跟第三樂章之間，｜有一處笨拙的磁帶剪接。 | 本規格新寫 | `trivia.json#yevgeny mravinsky|shostakovich: symphony no. 11 the year 1905#1` |
+| 富樫雅彦《We Now Create - Music for Strings, Winds and Percussions》・富樫雅彦｜we now create - music for strings, winds and percussions#0（c174-a.json#1#2） | 封面設計掛的是富樫自己的名字，｜他常自己設計專輯封面。 | 本規格新寫 | `trivia.json#富樫雅彦|we now create - music for strings, winds and percussions#0` |
+| 富樫雅彦《We Now Create - Music for Strings, Winds and Percussions》・富樫雅彦｜we now create - music for strings, winds and percussions#1（c174-a.json#1#0） | 四首曲子是 1969 年 5 月 23 日，｜在東京一天之內錄完的。 | 本規格新寫 | `trivia.json#富樫雅彦|we now create - music for strings, winds and percussions#1` |
+| Mica Levi《Monos》・mica levi｜monos#0（add-20261023-md14-a.json#3#2） | 這份配樂從對著玻璃瓶吹的哨音開始，｜再加上定音鼓跟一種合成器音色。 | 本規格新寫 | `trivia.json#mica levi|monos#0` |
+| Mica Levi《Monos》・mica levi｜monos#1（add-20261023-md14-a.json#3#4） | 配樂在片中用得很節制，｜只佔大約 22 分鐘。 | 本規格新寫 | `trivia.json#mica levi|monos#1` |
+| Augustus Pablo《Africa Must Be Free… by 1983 Dub》・augustus pablo｜africa must be free… by 1983 dub#0（add-20261023-ml9-a.json#2#1） | 這是 Hugh Mundell 首張專輯的 dub，｜把人聲專輯的節奏拆開重混。 | 本規格新寫 | `trivia.json#augustus pablo|africa must be free… by 1983 dub#0` |
+| Christopher Young《Sinister: Original Motion Picture Soundtrack》・christopher young｜sinister: original motion picture soundtrack#0（ost-2-d.json#9#6） | 這是他第一次寫全合成器的配樂，｜平常他寫的是管弦樂。 | 本規格新寫 | `trivia.json#christopher young|sinister: original motion picture soundtrack#0` |
+| Christopher Young《Sinister: Original Motion Picture Soundtrack》・christopher young｜sinister: original motion picture soundtrack#1（ost-2-d.json#9#5） | Christopher Young 原本是爵士鼓手，｜聽了 Bernard Herrmann 才轉做配樂。 | 本規格新寫 | `trivia.json#christopher young|sinister: original motion picture soundtrack#1` |
+| Todd Seelye《Sheer Pluck: Berio / Mamlok / Dillon / Babbitt / Wuorinen / Carter / Morris》・todd seelye｜sheer pluck: berio - mamlok - dillon - babbitt - wuorinen - carter - morris#0（add-20261024-mc48-c.json#2#2） | 盤名取自 Babbitt 的一首吉他曲，｜是他 1984 年的作品。 | 本規格新寫 | `trivia.json#todd seelye|sheer pluck: berio - mamlok - dillon - babbitt - wuorinen - carter - morris#0` |
+| Todd Seelye《Sheer Pluck: Berio / Mamlok / Dillon / Babbitt / Wuorinen / Carter / Morris》・todd seelye｜sheer pluck: berio - mamlok - dillon - babbitt - wuorinen - carter - morris#1（add-20261024-mc48-c.json#2#7） | 封面用的是 Picasso 的畫。 | 本規格新寫 | `trivia.json#todd seelye|sheer pluck: berio - mamlok - dillon - babbitt - wuorinen - carter - morris#1` |
+| Los Destellos《En orbita》・los destellos｜en orbita#0（sd-040-c.json#5#3） | 〈Para Elisa〉改編自貝多芬的〈給愛麗絲〉。 | 本規格新寫 | `trivia.json#los destellos|en orbita#0` |
+| Sunn O)))《White1》・sunn o)))｜white1#0（add-20261022-md3-a.json#2#2） | 〈My Wall〉長 25 分 16 秒，｜有一半是 Julian Cope 在朗誦詩。 | 本規格新寫 | `trivia.json#sunn o)))|white1#0` |
+| Sunn O)))《White1》・sunn o)))｜white1#1（add-20261022-md3-a.json#2#3） | 有一首開頭用挪威語唱，｜歌詞出自挪威民謠〈Håvard Hedde〉。 | 本規格新寫 | `trivia.json#sunn o)))|white1#1` |
+| billy woods《Terror Management》・billy woods｜terror management#0（add-20261022-md4-a.json#1#2） | 《Hiding Places》一做完，他馬上動筆寫這張，｜故意做短，想讓它像「一幅被打碎的畫」。 | 本規格新寫 | `trivia.json#billy woods|terror management#0` |
+| billy woods《Terror Management》・billy woods｜terror management#1（add-20261022-md4-a.json#1#8） | 他說有兩首歌對這張來說，｜「太諷刺、太好笑」，不確定要放哪。 | 本規格新寫 | `trivia.json#billy woods|terror management#1` |
+| Los Mirlos《Tirense con la escoba》・los mirlos｜tirense con la escoba#0（sd-078-a.json#9#1） | Jorge 的爸爸 Gustavo 彈手風琴，｜是兄弟們的音樂啟蒙。 | 本規格新寫 | `trivia.json#los mirlos|tirense con la escoba#0` |
+| Los Mirlos《Tirense con la escoba》・los mirlos｜tirense con la escoba#1（sd-078-a.json#9#7） | 八〇年代他們在阿根廷大賣，｜還在 1981 年的電影裡露臉。 | 本規格新寫 | `trivia.json#los mirlos|tirense con la escoba#1` |
+| Los Wembler's de Iquitos《Fiesta en la selva》・los wembler's de iquitos｜fiesta en la selva#0（sd-078-b.json#1#0） | 他們來自伊基托斯，秘魯亞馬遜最大的城市，｜那裡只能搭飛機或走河運才到得了。 | 本規格新寫 | `trivia.json#los wembler's de iquitos|fiesta en la selva#0` |
+| The Brooklyn Allstars《There Ain't No Water In Hell》・the brooklyn allstars｜there ain't no water in hell#0（sd-090-c.json#7#8） | TK 老闆邀 Spann 到邁阿密，｜Spann 記得老闆送他一輛露營車，開回北卡羅來納。 | 本規格新寫 | `trivia.json#the brooklyn allstars|there ain't no water in hell#0` |
+| The Brooklyn Allstars《There Ain't No Water In Hell》・the brooklyn allstars｜there ain't no water in hell#1（sd-090-c.json#7#4） | Spann 說，團裡有個連自己都不知道的招牌聲音，｜改掉之後被聽眾拒絕，才知道歌迷那麼多。 | 本規格新寫 | `trivia.json#the brooklyn allstars|there ain't no water in hell#1` |
+| A Cryo Chamber Collaboration《Nyarlathotep》・a cryo chamber collaboration｜nyarlathotep#0（add-20261023-md28-a.json#2#0） | 整張約 190 分鐘，只有三首，｜最長一首 71 分 56 秒。 | 本規格新寫 | `trivia.json#a cryo chamber collaboration|nyarlathotep#0` |
+| A Cryo Chamber Collaboration《Nyarlathotep》・a cryo chamber collaboration｜nyarlathotep#1（add-20261023-md28-a.json#2#2） | 25 位 dark ambient 藝人，｜連線各自的錄音室，合作超過一年。 | 本規格新寫 | `trivia.json#a cryo chamber collaboration|nyarlathotep#1` |
+| Supersilent《12》・supersilent｜12#0（add-20261023-md18-c.json#5#3） | 有些段落在 Emanuel Vigeland 美術館錄，｜以長殘響出名，而且全程沒有排練。 | 本規格新寫 | `trivia.json#supersilent|12#0` |
+| Supersilent《12》・supersilent｜12#1（add-20261023-md18-c.json#5#2） | 盤名叫《12》，｜裡面卻有十三首，從〈12.1〉到〈12.13〉。 | 本規格新寫 | `trivia.json#supersilent|12#1` |
+| Kassel Jaeger《Toxic Cosmopolitanism》・kassel jaeger｜toxic cosmopolitanism#0（add-20261024-md32-c.json#3#3） | 素材是 balafon、藏傳法鑼、排笛這些樂器，｜但處理到聽不出是哪裡的聲音。 | 本規格新寫 | `trivia.json#kassel jaeger|toxic cosmopolitanism#0` |
+| Kassel Jaeger《Toxic Cosmopolitanism》・kassel jaeger｜toxic cosmopolitanism#1（add-20261024-md32-c.json#3#2） | B 面四首，只用 A 面那首的素材重組。 | 本規格新寫 | `trivia.json#kassel jaeger|toxic cosmopolitanism#1` |
+| Biosphere《Shenzhou》・biosphere｜shenzhou#0（c50c-a.json#0#1） | 整張大量取樣 Debussy 的管弦樂，｜主要是《La mer》，重組成環境音樂。 | 本規格新寫 | `trivia.json#biosphere|shenzhou#0` |
+| Biosphere《Shenzhou》・biosphere｜shenzhou#1（c50c-a.json#0#2） | 盤名 Shenzhou 在中文有兩個意思，｜神舟太空船，也是指這片土地的神州。 | 本規格新寫 | `trivia.json#biosphere|shenzhou#1` |
+| Experimental Audio Research《Pestrepeller》・experimental audio research｜pestrepeller#0（sd-066-c.json#8#2） | 錄音在他家鄉 Rugby 的 RCS Studio，｜致謝名單裡還有兩家合成器製造方。 | 本規格新寫 | `trivia.json#experimental audio research|pestrepeller#0` |
+| Experimental Audio Research《Pestrepeller》・experimental audio research｜pestrepeller#1（sd-066-c.json#8#3） | 兩段長曲用的是 EMS Synthi VCS3，｜第三首換成 Serge 模組合成器。 | 本規格新寫 | `trivia.json#experimental audio research|pestrepeller#1` |
+| The Haxan Cloak《The Haxan Cloak》・the haxan cloak｜the haxan cloak#0（add-20261022-md1-e.json#3#1） | 這張是在他爸媽家的棚屋裡錄的，｜用的是弦樂、麥克風跟筆電。 | 本規格新寫 | `trivia.json#the haxan cloak|the haxan cloak#0` |
+| The Haxan Cloak《The Haxan Cloak》・the haxan cloak｜the haxan cloak#1（add-20261022-md1-e.json#3#8） | Krlic 後來替《Midsommar》配樂，｜也幫 Björk 做過製作。 | 本規格新寫 | `trivia.json#the haxan cloak|the haxan cloak#1` |
+| Nurse With Wound《Echo Poeme: Sequence No. 2》・nurse with wound｜echo poeme: sequence no. 2#0（add-20261023-md11-b.json#6#1） | 這張的靈感來自電影《去年在馬倫巴》，｜是 Alain Resnais 1961 年的作品。 | 本規格新寫 | `trivia.json#nurse with wound|echo poeme: sequence no. 2#0` |
+| Nurse With Wound《Echo Poeme: Sequence No. 2》・nurse with wound｜echo poeme: sequence no. 2#1（add-20261023-md11-b.json#6#2） | 封套設計署名 Babs Santini，｜其實就是 Stapleton 的筆名。 | 本規格新寫 | `trivia.json#nurse with wound|echo poeme: sequence no. 2#1` |
 
 ## 流派試做・經典流的派系卡與本派說明（定位、被動、代價、讀法；first＝第一次觸發那手結果行補的一句）
 

@@ -6,7 +6,7 @@
  * 用法（ui.js）：
  *   DipLabCrowd.configure({ stage()→Stage, content:C, speed()→倍速, paused()→bool, seqTag()→'seedKey#runNo#pos'|null, titleTag()→'title#…',
  *                           ownerFree()→bool, shelfCard(binKey, u)→卡 id|null, reduced()→bool, on:bool,
- *                           chat?(who, info)→{bubbles:[{text,quote?,src?}], cat}|Promise, chatEnd?(who), fastK()→?fast=1 的 4｜1, hint?(kind, dry), quiet?()→bool })
+ *                           chat?(who, info)→{bubbles:[{text,quote?,src?}], cat, hold?（v6 第 4 段冷知識：講的時候舉著那張）}|Promise, chatEnd?(who), fastK()→?fast=1 的 4｜1, hint?(kind, dry), quiet?()→bool })
  *   start('live'|'calm'|'still', o?)   o.duel：對決畫面（開打清對戰區＋鏡頭收完還被切頭的先藏）；o.reserve：[stop id]（攤位：c-pay 給站主）；
  *                                      o.market：第 I 波 I-3a 市集（還是 still：原地不進不出；島邊的人讓開、只開 c-listen／c-pay，見 market）
  *   market(on)                         第 I 波 I-3a 市集（SPEC-I §6.10、§8；stalls.js 開市集叫 true、收攤叫 false）：島邊八個停留點上的人讓到試聽桌、櫃檯前（拿著翻到的那張結帳）或出門；
@@ -1245,6 +1245,8 @@
     S.chat = null;
     var t = st();
     if (!dropped && t) { try { t.say(c.id, null); } catch (_) {} }
+    // v6 第 4 段冷知識：講的時候舉著的那張放下（本來就拿著要結帳的那張照拿）
+    if (c.hold && c.sl && t) { try { t.hold(c.sl.id, c.sl.holding ? { sleeve: c.sl.holding } : null); } catch (e) { console.error(e); } }
     if (c.sl) talkDone(c.sl);
     try { if (typeof H.chatEnd === 'function') H.chatEnd(c.who); } catch (e) { console.error(e); }
   }
@@ -1328,6 +1330,8 @@
       if (!res || !res.bubbles || !res.bubbles.length) { chatEnd(c); return; }
       if (!o.busy) { sl.talkN = (sl.talkN | 0) + 1; if (res.cat) sl.cats.push(res.cat); }
       c.bubbles = res.bubbles; c.cat = res.cat || null;
+      // v6 第 4 段冷知識（host.chat 回 hold＝卡 id）：講之前把那張舉在手上（Stage.hold，跟結帳拿著那張同一套畫法），chatEnd 放下
+      if (res.hold) { var t = st(); if (t) { try { t.hold(sl.id, { sleeve: res.hold }); c.hold = res.hold; } catch (e) { console.error(e); } } }
       chatShow(c);
     }, function (e) { console.error(e); if (S.chat === c) chatEnd(c); });
     return true;
@@ -1355,7 +1359,8 @@
   function chatState() {
     var c = S.chat; if (!c) return null;
     return { id: c.id, who: c.who, name: c.name, i: c.i, n: c.bubbles.length, more: !!c.more, pending: !!c.pending, cat: c.cat || null,
-      text: c.bubbles[c.i] ? String(c.bubbles[c.i].text) : null, quote: !!(c.bubbles[c.i] && c.bubbles[c.i].quote), until: c.until };
+      text: c.bubbles[c.i] ? String(c.bubbles[c.i].text) : null, quote: !!(c.bubbles[c.i] && c.bubbles[c.i].quote), until: c.until,
+      src: c.bubbles[c.i] && c.bubbles[c.i].src ? String(c.bubbles[c.i].src) : null, hold: c.hold || null };
   }
   // 鍵盤 Enter／空白鍵＝下一句（抽屜、面板開著不吃；焦點在按鈕、輸入框上照原本的行為）
   function onKey(ev) {

@@ -1534,3 +1534,7 @@ body.lb-tune-open{overflow:hidden;}
 .lb-try .bg[hidden]{display:none;}
 .lb-try .nt{margin:0;font-size:11px;color:var(--gray);letter-spacing:.02em;}
 .lb-try .sec{margin:2px 0 4px;font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.06em;}   /* v6 第 2 段：第 2 段那幾顆在上、第 1 段在下 */
+/* v6 第 4 段 gear2：削弱對手的配件圖示右上角小紅點（領獎挑一件、配件清單）；說明多一行灰字（削弱對手／有代價、唱片架進度） */
+.lb-relic .pix{position:relative}
+.lb-relic .pix .g2dot{position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--red,#c11628);border:1.5px solid #fff;box-sizing:content-box}
+.lb-relic .g2t{font-size:10px;font-weight:400;color:var(--gray2);line-height:1.35}

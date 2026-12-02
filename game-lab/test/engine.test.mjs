@@ -12,14 +12,18 @@ import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems, assistProblems } from '../tools/check-content.mjs';
+import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems, assistProblems, gear2Problems } from '../tools/check-content.mjs';
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EN = require(path.join(HERE, '../engine.js'));
-const C0S = require(path.join(HERE, '../content.js'));   // 出貨 content（v6 第 3 段 C.assist.on true＝王牌是輔助牌）
+const C0X = require(path.join(HERE, '../content.js'));   // 出貨 content（v6 第 3 段 C.assist.on true＝王牌是輔助牌；v6 第 4 段 C.gear2.on true＝新發燒配件 11 件）
 // v6 第 3 段（content C.assist 出貨 on：正式遊戲預設王牌＝輔助牌、開局 5 張、打贏回 1／3／藏家 2、王牌養成）：舊段落（#1–#40）一律用 assist 關的拷貝（ASOFF）
 //   ＝HEAD a605b245b 的行為（沒給 o.apex＝7 星、送的四張、C.apexTrial 15 張；黃金與斷言照舊；sim n60 JSON 跟 HEAD 逐字）；出貨規則在 #41 用 C0S 驗
 const ASOFF = c => Object.assign({}, c, c && c.assist && typeof c.assist === 'object' ? { assist: Object.assign({}, c.assist, { on: false }) } : {});
+// v6 第 4 段（content C.gear2 出貨 on：新配件 11 件、菁英／藏家獎勵池＋rewardTwo、攤位）：#1–#41 一律用 gear2 關的拷貝（G2OFF）＝HEAD 0907a571a 的行為（黃金與斷言一條都不改；
+//   sim n60 JSON 跟 HEAD 逐字）；#41 的「出貨」＝第 3 段出貨（assist 開、gear2 關＝C0S）；gear2 出貨規則在 #42 用 C0X 驗
+const G2OFF = c => Object.assign({}, c, c && c.gear2 && typeof c.gear2 === 'object' ? { gear2: Object.assign({}, c.gear2, { on: false }) } : {});
+const C0S = G2OFF(C0X);
 const C0 = ASOFF(C0S);
 const { ATTRS, BEATS, COUNTER_OF, CFG, TIERS } = EN;
 const QUICK = process.argv.includes('--quick');
@@ -123,7 +127,7 @@ const COFF = Object.assign({}, C, { lot: Object.assign({}, C.lot, { on: false })
 // ---------------- helpers ----------------
 const card = id => { const c = C.cards[id]; if (!c) throw new Error('missing card ' + id); return c; };
 const ENEMY_IDS = ['man', ...C.normals, ...C.elites, C.boss];
-const RELIC_IDS = Object.keys(C.relics);
+const RELIC_IDS = Object.keys(C.relics).filter(id => !C.relics[id].g2);   // v6 第 4 段：舊段落只用舊的 10 件（gear2 新配件在 #42 驗）＝HEAD 0907a571a 的組合
 const HINTS = { c: C.hints.c.map(h => h.id), o: C.hints.o.map(h => h.id), h: C.hints.h.map(h => h.id) };
 const otherTier = (tier, k) => TIERS.filter(t => t !== tier)[k % 2];
 // 每色一張（topAttr 純色；店主 11-16 特價箱換牌後池子是 經 4／冷 4／硬 4 照順序排，原本 [0][3][6] 是舊的 3／3／3 排法）
@@ -7000,6 +7004,210 @@ section('41 v6 第 3 段 王牌＝輔助牌出貨（content C.assist on；舊段
       }
     }
     ok(bad === 0 && fired > fights * 0.6, 'smart runs with ship content: legal; the ace fires', { bad, fired, fights }); }
+});
+
+section('42 v6 第 4 段 發燒配件 gear2（content C.gear2 on；舊段落用 G2OFF）：關掉＝HEAD、每件效果（逐個合法動作 × 他假設的牌）、preview＝resolve、開場 debuff 不取亂數、碳纖維刷不拿王牌、聲望最低 1、監聽喇叭／針壓計一場一次、唱片架上限、rewardTwo 不取 run.rng 與三選一、池子成員、relicPref、view 欄位、fixGear2／rackView、check-content、策略整趟合法', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x);
+  const KX = Object.assign({}, C0X, { cards: CARDS, bins: BINS });     // 出貨（assist 開、gear2 開）
+  const KO = G2OFF(KX);                                                 // gear2 關（＝第 3 段出貨）
+  const GX = C0X.gear2, R = C0X.relics, G2 = Object.keys(R).filter(id => R[id].g2);
+  const DEB = G2.filter(id => R[id].g2 === 'debuff');
+  const newA = (sk, K, o) => { const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})); const bp = EN.bargainPolicy(r, K); if (bp) EN.choose(r, K, bp); return r; };
+  const posOf = cls => { for (let p = 2; p < 40; p++) if (EN.classAt(p) === cls) return p; return null; };
+
+  // ---- 開關：出貨開、舊段落關；關著＝新配件哪裡都拿不到、身上的不生效 ----
+  ok(GX.on === true && C0S.gear2.on === false && C0.gear2.on === false, 'C.gear2 ships on; old sections pinned off (G2OFF)');
+  ok(J(G2) === J(['monitor', 'loupe', 'mat', 'brush', 'tube', 'gauge', 'preamp', 'rack', 'cabinet', 'diamond', 'washer']) && J(DEB) === J(GX.reward), '11 new relics; 6 debuff = the reward pool', G2);
+  ok(EN.g2On(KX) && !EN.g2On(KO) && J(EN.g2List(KX, 'gear')) === J(GX.gear) && EN.g2List(KO, 'reward').length === 0 && EN.g2List(KO, 'gear').length === 0, 'g2On / g2List follow gear2.on');
+  { const a = EN.newRun(KX, { seedKey: 'g2-new', runNo: 2, ace: 'hall', prologue: false, relics: ['monitor', 'dustcover'] }), b = EN.newRun(KO, { seedKey: 'g2-new', runNo: 2, ace: 'hall', prologue: false, relics: ['monitor', 'dustcover'] });
+    ok(J(a.relics) === J(['monitor', 'dustcover']) && J(b.relics) === J(['dustcover']), 'newRun: off drops new relics (relicOk)', [a.relics, b.relics]); }
+  { const pX = EN.playerDef(KX, { bag: C0X.gifts.hall, ace: 'hall', relics: ['tube', 'obi'] }), pO = EN.playerDef(KO, { bag: C0X.gifts.hall, ace: 'hall', relics: ['tube', 'obi'] });
+    ok(J(pX.relics.map(r => r.id)) === J(['tube', 'obi']) && J(pX.relics[0].fx) === J(R.tube.fx) && pX.relics[0].g2 === 'debuff' && !('fx' in pX.relics[1]) && J(pO.relics.map(r => r.id)) === J(['obi']),
+      'playerDef: on copies fx／g2 (old relics have no fx); off filters new relics out'); }
+  ok(G2.every(id => EN.relicPrice(KX, id) === 3000 && EN.sellValue(KX, id) === 1500), 'every new relic $3,000, sells for $1,500');
+
+  // ---- 每件效果：同一顆種子、有／沒有那件（他品味／底氣 0），逐個合法動作 × 他假設出的牌（三色 × 1–6 星）比 preview ----
+  const BAG = [].concat(C0X.gifts.hall, C0X.gifts.pearl, C0X.gifts.heresy).filter(id => CARDS[id]).slice(0, 9);
+  const ED = o => Object.assign({}, EN.enemyDef(KX, 'copycat', {}), { atk: 0, def: 0 }, o || {});
+  const PD = (relics, o) => EN.playerDef(KX, Object.assign({ bag: BAG, ace: 'hall', relics, atk: 0, def: 0 }, o || {}));
+  const mk = (relics, s, eo, po) => EN.startDuel(PD(relics, po), ED(eo), { seed: s }).duel;
+  const lie = (d, a) => { const h = EN.view(d).hint; return !h ? false : h.kind === 'one' ? a !== h.attr : h.kind === 'half' ? a === h.not : false; };
+  const cmpFx = (base, withX, rule, name, o) => {
+    o = o || {}; let n = 0, hit = 0, badN = 0, first = null;
+    for (let s = 1; s <= (QUICK ? 12 : 40); s++) {
+      const A = mk(base, s, o.eo), B = mk(withX, s, o.eo);
+      if (o.prep) { o.prep(A); o.prep(B); }
+      if (A.rng !== B.rng || J(A.p.hand) !== J(B.p.hand) || J(A.plan) !== J(B.plan)) { badN++; first = first || 'rng／hand／plan differ at seed ' + s; continue; }
+      for (const act of EN.legalActions(A)) for (const attr of ATTRS) for (let star = 1; star <= 6; star++) {
+        const e = { attr, star }, a = EN.preview(A, act, e), b = EN.preview(B, act, e);
+        n++; const v = rule(a, b, act, e, A);
+        if (v === 'hit') hit++; else if (v !== true) { badN++; if (!first) first = { s, act, e, a, b }; }
+      }
+    }
+    ok(n > 100 && hit > 0 && badN === 0, name, first || { n, hit });
+  };
+  const same = (a, b) => a.kind === b.kind && a.toE === b.toE && a.toP === b.toP;
+  const noteHas = (b, id) => b.notes.some(x => x.relic === id);
+  cmpFx([], ['diamond'], (a, b) => a.kind === 'counter' ? (b.toE === a.toE + 2 && b.toP === a.toP && noteHas(b, 'diamond') ? 'hit' : 'x')
+    : a.kind === 'countered' ? (b.toP === a.toP + 2 && b.toE === a.toE && b.notes.some(x => x.relic === 'diamond' && x.cost === true && x.text === R.diamond.note2) ? 'hit' : 'x') : same(a, b) && !noteHas(b, 'diamond'),
+    'diamond: counter +2; countered +2 (note2, cost:true); else nothing');
+  cmpFx([], ['mat'], (a, b) => a.blocked === 'gap' && a.by === 'e' ? (b.toE === a.toE + 2 && b.toP === a.toP && noteHas(b, 'mat') ? 'hit' : 'x') : same(a, b) && !noteHas(b, 'mat'), 'mat: he cannot counter you (gap) → −2 him; else nothing');
+  cmpFx([], ['monitor'], (a, b, act, e, A) => lie(A, e.attr) ? (b.toE === a.toE + 2 && b.toP === a.toP && noteHas(b, 'monitor') ? 'hit' : 'x') : same(a, b) && !noteHas(b, 'monitor'), 'monitor: his first bluff (feintOf) → −2 him; honest → nothing');
+  cmpFx([], ['preamp'], (a, b) => a.kind === 'counter' ? (b.toE === a.toE + 1 && noteHas(b, 'preamp') ? 'hit' : 'x') : same(a, b), 'preamp: counter after a counter last hand → +1', { prep: d => { d.p.g2prev = { n: d.n - 1, kind: 'counter' }; } });
+  cmpFx([], ['preamp'], (a, b) => same(a, b) && !noteHas(b, 'preamp') ? (a.kind === 'counter' ? 'hit' : true) : 'x', 'preamp: last hand not a counter (or not the previous hand) → nothing', { prep: d => { d.p.g2prev = { n: d.n - 1, kind: 'countered' }; } });
+  cmpFx(['dustcover', 'stylus'], ['cabinet', 'dustcover', 'stylus'], (a, b) => a.kind === 'counter' ? (b.toE === a.toE + 1 && noteHas(b, 'cabinet') ? 'hit' : 'x') : same(a, b), 'cabinet: 3 relics → counter +1');
+  cmpFx(['dustcover'], ['cabinet', 'dustcover'], (a, b) => same(a, b) && !noteHas(b, 'cabinet') ? (a.kind === 'counter' ? 'hit' : true) : 'x', 'cabinet: only 2 relics → nothing');
+  cmpFx([], ['washer'], (a, b, act) => act.i === 0 && a.kind === 'counter' ? (b.toE === a.toE + 3 && noteHas(b, 'washer') ? 'hit' : 'x') : same(a, b) && !noteHas(b, 'washer'), 'washer: a worn record counters → +3; fresh ones nothing',
+    { prep: d => { d.p.hand[0] = Object.assign({}, d.p.hand[0], { worn: 1 }); } });
+  cmpFx([], ['gauge'], (a, b) => a.toP > 0 ? (b.toP === a.toP - 1 && b.toE === a.toE && noteHas(b, 'gauge') ? 'hit' : 'x') : same(a, b) && !noteHas(b, 'gauge'), 'gauge: his first hit on you counts his taste 1 less', { eo: { atk: 2 } });
+  cmpFx([], ['gauge'], (a, b) => same(a, b) && !noteHas(b, 'gauge') ? (a.toP > 0 ? 'hit' : true) : 'x', 'gauge: he has no taste → nothing');
+  cmpFx([], ['tube', 'loupe', 'brush'], (a, b) => same(a, b) ? (a.kind === 'counter' ? 'hit' : true) : 'x', 'start-only relics (tube／loupe／brush) do not touch the hand result');
+
+  // ---- 監聽喇叭／針壓計：一場一次（commit 才記） ----
+  { let done = 0;
+    for (let s = 1; s < 80 && done < 6; s++) {
+      const B = mk(['monitor'], s), h = EN.view(B).hint; if (!h || h.kind !== 'one' || !B.e.hand.length) continue;
+      const a = ATTRS.find(x => x !== h.attr), act = EN.legalActions(B)[0], pv = EN.preview(B, act, { i: 0, attr: a });
+      const ev = EN.resolveTurn(B, act, { forcedPlay: { i: 0, attr: a } }), c = ev.find(x => x.t === 'clash');
+      ok(c && c.notes.some(x => x.relic === 'monitor') && c.toE === pv.toE && B.e.g2bluff === true, 'monitor: the first bluff resolves with the note (= preview)', { s, c });
+      if (B.over) { done++; continue; }
+      const h2 = EN.view(B).hint, lie2 = h2 && h2.kind === 'one' ? ATTRS.find(x => x !== h2.attr) : h2 && h2.kind === 'half' ? h2.not : null;
+      if (lie2) ok(!EN.preview(B, EN.legalActions(B)[0], { attr: lie2, star: 3 }).notes.some(x => x.relic === 'monitor'), 'monitor: second bluff → nothing (once per fight)');
+      done++;
+    }
+    ok(done >= 3, 'monitor: found bluff hands', done); }
+  { let done = 0;
+    for (let s = 1; s < 120 && done < 6; s++) {
+      const B = mk(['gauge'], s, { atk: 2 }), act = EN.legalActions(B).find(x => !x.ace) || EN.legalActions(B)[0];
+      const fi = B.e.hand.findIndex((c, i) => ATTRS.some(a => { const p = EN.preview(B, act, { i, attr: a }); return p && p.toP > 0; })); if (fi < 0) continue;
+      const fa = ATTRS.find(a => EN.preview(B, act, { i: fi, attr: a }).toP > 0), pv = EN.preview(B, act, { i: fi, attr: fa });
+      const c = EN.resolveTurn(B, act, { forcedPlay: { i: fi, attr: fa } }).find(x => x.t === 'clash');
+      ok(c && c.toP === pv.toP && c.notes.some(x => x.relic === 'gauge') && B.e.g2atk === true, 'gauge: first hit on you resolves with the note (= preview)', { s, c });
+      if (B.over) { done++; continue; }
+      const a2 = EN.legalActions(B)[0]; let any = false;
+      for (const at of ATTRS) for (let st = 1; st <= 6; st++) { const p = EN.preview(B, a2, { attr: at, star: st }); if (p.toP > 0) { any = true; ok(!p.notes.some(x => x.relic === 'gauge'), 'gauge: second hit → nothing (once per fight)'); } }
+      if (any) done++;
+    }
+    ok(done >= 3, 'gauge: found hit hands', done); }
+
+  // ---- preview＝resolve（三件一組 × 整場、他品味 2、菁英；thoughtful 出牌） ----
+  { let hands = 0, badN = 0, first = null;
+    for (const set of [['monitor', 'mat', 'diamond'], ['gauge', 'preamp', 'washer'], ['cabinet', 'tube', 'loupe'], ['brush', 'monitor', 'gauge']])
+      for (let s = 1; s <= (QUICK ? 8 : 30); s++) {
+        const d = mk(set, s, { atk: 2, elite: true }); if (set.includes('washer')) d.p.hand[1] = Object.assign({}, d.p.hand[1], { worn: 2 });
+        let g = 0;
+        while (!d.over && g++ < 12) {
+          const act = EN.policies.thoughtful(d, null, {}, KX), pv = EN.preview(d, act, { i: d.plan.idx, attr: d.plan.attr });
+          const c = EN.resolveTurn(d, act).find(x => x.t === 'clash'); hands++;
+          if (!c || c.toE !== pv.toE || c.toP !== pv.toP || J(c.notes) !== J(pv.notes)) { badN++; if (!first) first = { set, s, n: d.n, pv, c }; }
+        }
+      }
+    ok(hands > 50 && badN === 0, 'preview === resolve with new relics (toE／toP／notes)', first || { hands }); }
+
+  // ---- 開場 debuff：不取亂數、扣聲望（最低 1、上限不動、只對那類客人）、碳纖維刷（隨機、不拿王牌、eCutIds）、view 第 1 手 g2Start ----
+  { const A = mk([], 3), T = mk(['tube'], 3), L = mk(['loupe'], 3), LE = mk(['loupe'], 3, { elite: true }), TB = mk(['tube', 'loupe'], 3, { boss: true }), T1 = mk(['tube'], 3, { hp: 1 });
+    ok([T, L, LE, TB, T1].every(d => d.rng === A.rng && J(d.p.hand) === J(A.p.hand)), 'g2Start takes no RNG (same rng／hand)');
+    ok(T.e.hp === A.e.hp - 1 && T.e.max === A.e.max && L.e.hp === A.e.hp && LE.e.hp === A.e.hp - 2 && TB.e.hp === A.e.hp - 3 && T1.e.hp === 1, 'eHp: tube −1 any guest; loupe −2 elite／boss only; both −3; never below 1; max unchanged',
+      [A.e.hp, T.e.hp, L.e.hp, LE.e.hp, TB.e.hp, T1.e.hp]);
+    const vT = EN.view(T), vA = EN.view(A), vL = EN.view(L), vTB = EN.view(TB);
+    ok(J(vT.g2Start) === J([{ relic: 'tube', eHp: -1 }]) && J(vTB.g2Start) === J([{ relic: 'tube', eHp: -1 }, { relic: 'loupe', eHp: -2 }]) && !('g2Start' in vL) && !('g2Start' in vA) && !('eCutIds' in vA) && !('g2Start' in EN.view(T1)),
+      'view.g2Start (hand 1): what happened; nothing happened → no key; no new relics → no key');
+    EN.resolveTurn(T, EN.legalActions(T)[0]); ok(T.over || !('g2Start' in EN.view(T)), 'view.g2Start only on hand 1'); }
+  { const ace = CARDS[C0X.aces.pearl]; let n = 0, aceCut = 0, normalCut = 0; const seen = new Set();
+    for (let s = 1; s <= (QUICK ? 40 : 120); s++) {
+      const A = EN.startDuel(PD([]), ED({ boss: true }), { seed: s, enemyAce: ace }).duel, B = EN.startDuel(PD(['brush']), ED({ boss: true }), { seed: s, enemyAce: ace }).duel;
+      const N = mk(['brush'], s), N0 = mk([], s);
+      if (N.e.pile.length + N.e.hand.length !== N0.e.pile.length + N0.e.hand.length || N.e.cut) normalCut++;
+      const cut = B.e.cut || [], left = d => d.e.pile.concat(d.e.hand).filter(Boolean);   // 開場拿牌在補暗手之前：比「牌堆＋暗手」
+      if (B.rng !== A.rng || cut.length !== 1 || left(B).length !== left(A).length - 1 || !left(A).some(c => c.id === cut[0]) || left(B).some(c => c.id === cut[0])) { ok(false, 'brush: boss loses exactly 1 card (pile＋hand), no RNG', { s, cut }); break; }
+      if (cut[0] === ace.id || !left(B).some(c => c.id === ace.id)) aceCut++;
+      const v = EN.view(B); if (J(v.eCutIds) !== J(cut) || J(v.g2Start) !== J([{ relic: 'brush', cut }])) { ok(false, 'brush: view eCutIds／g2Start (no assist)', v); break; }
+      seen.add(cut[0]); n++;
+    }
+    ok(n > 20 && aceCut === 0 && normalCut === 0 && seen.size > 2, 'brush: elite／boss only, never the 7-star ace, hash-random (varies by seed)', { n, aceCut, normalCut, kinds: seen.size }); }
+
+  // ---- 主線對決（輔助牌模式）：菁英開打時 eCutIds 照給、亂數照舊 ----
+  { const pe = posOf('elite'), r1 = newA('g2-elite', KX, { relics: ['brush', 'tube'] }), r0 = newA('g2-elite', KX);
+    EN.jumpTo(r1, KX, pe); EN.jumpTo(r0, KX, pe);
+    const d1 = EN.startFight(r1, KX, {}).duel, d0 = EN.startFight(r0, KX, {}).duel, v = EN.view(d1);
+    ok(d1.apexMode && d1.rng === d0.rng && d1.e.hp === d0.e.hp - 1 && J(v.eCutIds) === J(d1.e.cut) && v.eCutIds.length === 1 && v.g2Start.length === 2, 'main fight (assist on): elite gets cut 1 and −1, same RNG', v.g2Start); }
+
+  // ---- 唱片架：每打贏 5 位上限 +1（最多 3）、領獎小字、rackView、關著不算 ----
+  { const r = newA('g2-rack', KX, { relics: ['rack'] }); r.g2rack = 4; const mx = r.maxHp;
+    const o = fwin(r, KX); const ef = (o.effects || []).find(x => x.t === 'rack');
+    ok(o.win && r.g2rack === 5 && r.g2rackHp === 1 && r.maxHp === mx + 1 && J(ef) === J({ t: 'rack', n: 1, k: 1, max: 3 }) && J(r.pending.rack) === J({ k: 1, max: 3 }), '5th win with the rack: max +1, effect, pending.rack', { o, r: [r.g2rack, r.g2rackHp, r.maxHp, mx] });
+    ok(J(EN.rackView(r, KX)) === J({ id: 'rack', every: 5, max: 3, k: 1, wins: 5, left: 5 }), 'rackView after 5 wins', EN.rackView(r, KX));
+    const q = newA('g2-rack2', KX, { relics: ['rack'] }); q.g2rack = 14; q.g2rackHp = 3; const mq = q.maxHp, oq = fwin(q, KX);
+    ok(q.g2rack === 15 && q.g2rackHp === 3 && q.maxHp === mq && !(oq.effects || []).some(x => x.t === 'rack') && EN.rackView(q, KX).left === 0, 'rack: capped at 3');
+    const w = newA('g2-rack3', KX, { relics: ['rack'] }); fwin(w, KX); ok(w.g2rack === 1 && !w.g2rackHp && EN.rackView(w, KX).left === 4, 'old run without the fields: starts at 0');
+    const z = newA('g2-rack4', KO); z.relics.push('rack'); z.g2rack = 4; const mz = z.maxHp; fwin(z, KO);
+    ok(z.g2rack === 4 && z.maxHp === mz && EN.rackView(z, KO) === null && EN.rackView(newA('g2-rack5', KX), KX) === null, 'rack: off = not counted; no rack = rackView null'); }
+
+  // ---- 菁英／藏家獎勵：池子＋6 件削弱、rewardTwo（不取 run.rng；抽到舊的才補一件新的；Lv10 三選一＝第三件換新的）；關著＝只有舊池 ----
+  { const OLD = C0X.rewards.relicPool, pos = [posOf('elite'), posOf('boss')]; let two = 0, one = 0, badN = 0, first = null, three = 0;
+    for (let s = 0; s < (QUICK ? 24 : 80); s++) for (const p of pos) {
+      const a = newA('g2-rw' + s, KX), b = newA('g2-rw' + s, KO), c = newA('g2-rw' + s, KX); c.relicPick = 3;
+      for (const r of [a, b, c]) EN.jumpTo(r, KX, p);
+      fwin(a, KX); fwin(b, KO); fwin(c, KX);
+      const A = a.pending.relics, B = b.pending.relics, Cc = c.pending.relics, nA = A.filter(id => R[id].g2);
+      const okA = a.rng === b.rng && A.every(id => OLD.includes(id) || GX.reward.includes(id)) && nA.length === 1 && (R[A[0]].g2 ? A.length === 1 : A.length === 2 && R[A[1]].g2);   // 池子大小不同＝抽到的舊件可能不同，但亂數次數一樣
+      const okB = B.length === 1 && B.every(id => OLD.includes(id));
+      const okC = Cc.length === 3 && new Set(Cc).size === 3 && Cc.some(id => R[id].g2) && Cc.every(id => OLD.includes(id) || GX.reward.includes(id));
+      if (!(okA && okB && okC)) { badN++; if (!first) first = { s, p, A, B, Cc, rng: [a.rng, b.rng] }; }
+      if (A.length === 2) two++; else one++; if (Cc.filter(id => R[id].g2).length === 1 && !R[Cc[0]].g2 && !R[Cc[1]].g2) three++;
+    }
+    ok(badN === 0 && two > 0 && one > 0 && three > 0, 'reward: run.rng same as off; old pick kept + one new (hash); new pick alone; Lv10 three keep one new; off = old pool only', first || { two, one, three }); }
+
+  // ---- 攤位（器材行／倉庫／市集器材／轉蛋）＝原本 ∪ 11 件；身上有的不列；關著沒有 ----
+  { const r = newA('g2-wc', KX, { relics: ['diamond'] }), all = EN.wcRelics(r, KX, 'k', Infinity, false), off = EN.wcRelics(r, KO, 'k', Infinity, false);
+    ok(GX.gear.filter(id => id !== 'diamond').every(id => all.includes(id)) && !all.includes('diamond') && !off.some(id => R[id].g2) && off.length > 0 && J(all.filter(id => !R[id].g2)) === J(off), 'wcRelics: on adds the 11 (minus owned); off = old pool, same order', [all, off]); }
+
+  // ---- relicPref 認 C.gear2.pref；關著＝0 ----
+  { const r = newA('g2-pref', KX);
+    ok(EN.relicPref(r, KX, ['washer', 'loupe']) === 'loupe' && EN.relicPref(r, KX, ['preamp', 'monitor', 'mat']) === 'monitor' && EN.relicPref(r, KO, ['washer', 'loupe']) === 'washer', 'relicPref: gear2.pref (on); 0 when off'); }
+
+  // ---- 存檔：fixGear2（關著＝拿掉）、舊存檔 ----
+  { const r = newA('g2-fix', KX, { relics: ['tube', 'dustcover'] }); r.pending = { type: 'reward', relics: ['loupe'], cards: [], need: 'cardOrRelic', cardDone: true, relicDone: false };
+    const s0 = J(r); ok(EN.fixGear2(r, KX) === false && J(r) === s0, 'fixGear2: on = untouched');
+    ok(EN.fixGear2(r, KO) === true && J(r.relics) === J(['dustcover']) && J(r.pending.relics) === '[]' && r.pending.relicDone === true && r.pending.need === 'card' && EN.fixGear2(r, KO) === false, 'fixGear2: off strips run／reward relics once');
+    const st = { pending: { type: 'stall', cur: { relics: ['obi', 'rack'] } }, relics: [] }; ok(EN.fixGear2(st, KO) && J(st.pending.cur.relics) === J(['obi']), 'fixGear2: off strips the stall slot'); }
+  { const r = newA('g2-save', KX, { relics: ['monitor', 'diamond', 'gauge'] }); const f = EN.startFight(r, KX, {}); EN.resolveTurn(f.duel, EN.legalActions(f.duel)[0]);
+    const r2 = JSON.parse(J(r)); let g = 0; const a1 = [], a2 = [];
+    while (!r.duel.over && g++ < 12) { const x = EN.legalActions(r.duel)[0]; a1.push(J(EN.resolveTurn(r.duel, x))); a2.push(J(EN.resolveTurn(r2.duel, x))); }
+    ok(J(a1) === J(a2) && a1.length > 0, 'save／load mid-duel with new relics: same events'); }
+
+  // ---- check-content：出貨過、壞法都抓到 ----
+  { ok(gear2Problems(C0X, EN).length === 0, 'gear2Problems: ship content passes', gear2Problems(C0X, EN));
+    const RL = (id, x) => ({ relics: Object.assign({}, C0X.relics, { [id]: Object.assign({}, C0X.relics[id], x) }) });
+    const bad = patch => gear2Problems(Object.assign({}, C0X, patch), EN).length;
+    const G = x => ({ gear2: Object.assign({}, GX, x) });
+    const n = {
+      aceDown: bad(RL('loupe', { fx: { eHp: -2, aceDown: 1 } })), range: bad(RL('tube', { fx: { eHp: -9 } })), noDebuff: bad(RL('mat', { fx: { combo: 1 } })), condDebuff: bad(RL('preamp', { fx: { combo: 1, eHp: -1 } })),
+      cutMode: bad(RL('brush', { fx: { cut: 1 } })), cls: bad(RL('loupe', { fx: { eHp: -2, cls: ['vip'] } })), rackMax: bad(RL('rack', { fx: { rack: 5 } })), note2: bad(RL('diamond', { note2: undefined })),
+      g2: bad(RL('washer', { g2: 'odd' })), price: bad(RL('tube', { price: 2000 })), oldFx: bad(RL('obi', { fx: { hit: 1 } })), desc: bad(RL('mat', { desc: '他剋不動你的時候，扣他兩點聲望喔。' })),
+      reward: bad(G({ reward: ['monitor', 'preamp'] })), gear: bad(G({ gear: ['monitor', 'obi'] })), pool: bad({ rewards: Object.assign({}, C0X.rewards, { relicPool: C0X.rewards.relicPool.concat(['tube']) }) }),
+      ui: bad(G({ ui: Object.assign({}, GX.ui, { hpCut: '他的聲望變少了' }) })), tip: bad(G({ ui: Object.assign({}, GX.ui, { tip: '這一件開打的時候就會自動整他，你完全不用按喔。' }) })), onStr: bad(G({ on: 'yes' })), pref: bad(G({ pref: { monitor: 99 } })),
+    };
+    ok(Object.values(n).every(x => x > 0), 'gear2Problems catches broken fields', n);
+    ok(gear2Problems(Object.assign({}, C0X, { gear2: undefined }), EN).length > 0 && gear2Problems(Object.assign({}, C0X, { gear2: undefined, relics: Object.fromEntries(Object.entries(C0X.relics).filter(([, r]) => !r.g2)) }), EN).length === 0, 'gear2 removed: new relics must go too'); }
+
+  // ---- 策略整趟（出貨 content：開局帶三件新的／沒帶）：每個選擇合法、新配件拿得到 ----
+  { let bad = 0, fights = 0, got = 0;
+    const sets = [[], ['monitor', 'gauge', 'diamond'], ['cabinet', 'preamp', 'washer'], ['brush', 'loupe', 'tube'], ['rack', 'mat', 'gauge']];
+    for (let s = 0; s < (QUICK ? 10 : 30); s++) {
+      const t = TIERS[s % 3], r = newA('g2-run-' + s, KX, { ace: t, relics: sets[s % sets.length] }), RG = lcg(EN.fnv1a32('g2-run-' + s)), mem = {}, pol = s % 4 < 2 ? 'thoughtful' : 'novice';
+      for (let g = 0; g < 3000 && !r.over && r.pos <= 21; g++) {
+        if (r.pending) { const x = EN.choose(r, KX, EN.cPolicy(r, KX, {})); if (!x.ok) { bad++; break; } continue; }
+        for (const ch of EN.lineupPrep(r, KX)) EN.choose(r, KX, ch);
+        if (r.lineupDue && EN.runPolicy(r, KX)) { EN.choose(r, KX, EN.runPolicy(r, KX)); continue; }
+        if (EN.canShop(r)) for (const ch of EN.shopPolicy(r, KX, 'smart')) EN.choose(r, KX, ch);
+        const f = EN.startFight(r, KX, {}); let k = 0; while (!f.duel.over && k++ < 20) { const a = EN.policies[pol](f.duel, RG, mem, KX); if (!EN.isLegal(f.duel, a)) { bad++; break; } EN.resolveTurn(f.duel, a); }
+        fights++; EN.finishFight(r, KX);
+      }
+      got += r.stats.relicsGot.concat(r.stats.relicsBought).filter(id => R[id] && R[id].g2).length;
+    }
+    ok(bad === 0 && fights > 50 && got > 0, 'smart runs with ship content (gear2 on): legal; new relics show up', { bad, fights, got }); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

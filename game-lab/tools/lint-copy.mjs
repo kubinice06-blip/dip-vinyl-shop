@@ -644,6 +644,26 @@ if (C.assist) {
   }
   for (const [k, v] of Object.entries(A.tips || {})) one('assist.tips.' + k, v, '輔助牌出貨・一次性老闆小提示（第一次帶拿牌型／封色型王牌開打）', 20, '老闆');
 }
+// v6 第 4 段發燒配件 gear2（C.gear2.ui、gear2Tag；scratchpad v6/s4/design.md B-5）：說明框灰字、扣聲望浮字、唱片架領獎那行與進度 ≤16（不算 {n}{k}{max}）、老闆小提示 ≤20；
+//   新配件的 desc／note 照上面配件那條（≤16／≤12）；鑽石唱針被剋那下的結果句 note2 ≤12（relics[].tag）。LINES-REVIEW 節「發燒配件・gear2 畫面字」
+if (C.gear2) {
+  const U = C.gear2.ui || {};
+  for (const [k, v] of Object.entries(U)) {
+    const where = 'gear2.ui.' + k, max = k === 'tip' ? 20 : 16;
+    if (typeof v !== 'string' || !v) { err(where, '不是字串'); continue; }
+    if (!TAG_OK(C.gear2Tag)) err(where, '沒有 tag（gear2Tag）');
+    const holes = (v.match(/\{(\w+)\}/g) || []).filter(h => !['{n}', '{k}', '{max}'].includes(h));
+    if (holes.length) err(where, '只准 {n}{k}{max} 空格：' + holes.join(''));
+    if (len(v.replace(/\{\w+\}/g, '')) > max) err(where, '超過 ' + max + ' 字（不算 {x}）：' + v);
+    add({ scene: '發燒配件・gear2 畫面字（說明框灰字、開場扣聲望浮字、唱片架領獎那行與進度、第一次拿到削弱類的老闆小提示；{n}{k}{max} 由畫面代入）', where, who: k === 'tip' ? '老闆' : '（畫面字）', key: k, text: v, tag: C.gear2Tag });
+  }
+  for (const [id, r] of Object.entries(C.relics || {})) {
+    if (r.note2 == null) continue;
+    if (typeof r.note2 !== 'string' || !r.note2) { err('relics.' + id + '.note2', '不是字串'); continue; }
+    if (len(r.note2) > 12) err('relics.' + id + '.note2', '超過 12 字：' + r.note2);
+    add({ scene: '發燒配件・gear2 畫面字（說明框灰字、開場扣聲望浮字、唱片架領獎那行與進度、第一次拿到削弱類的老闆小提示；{n}{k}{max} 由畫面代入）', where: 'relics.' + id + '.note2', who: r.name, key: 'note2', text: r.note2, tag: r.tag });
+  }
+}
 // 第 I 波 I-1 翻面（C.encore；店主 11-20 從「安可」改名；C.encore.ui、encoreTag）：條件句／加成句 ≤12、籤的兩半 ≤4、樣板與畫面字 ≤25、規則卡那段 ≤40、老闆第一次那句 ≤25、老闆小提示（翻面例外那兩則）≤20（不算 {x}）；
 //   另列每張頂點卡與三張 7 星王牌組出來的說明句（engine encoreLine，給店主過目；≤30）
 if (C.encore && C.encore.ui) {
@@ -874,6 +894,71 @@ const quotesPaired = s => { let d = 0; for (const ch of s) { if (ch === '「') d
       scanned.push('lore.json（src 比對 ' + (man.shards || 64) + ' 片）');
     } else if (!lore) warns.push('略過（尚無 lore.json）');
   } catch (e) { warns.push('lore.json 讀不了：' + e.message); }
+}
+// v6 第 4 段 熟客講唱片冷知識（C.trivia、C.triviaLines、triviaTag；game-lab/trivia.json；scratchpad v6/s4/design.md A）：
+//   C.triviaLines（冷知識段的開場 tvIn／收尾 tvOut，熟客口吻）：tag「新」、id 全域唯一（也不撞 C.chat）、who 是熟客、cat tvIn（need.src bag／shelf／own）／tvOut（need 只准 onShelf）、
+//     空格只准 {album}、《》只包 {album}、拿掉空格沒有拉丁字母與數字、≤28 字（不算 {album}）；每位每個來源 ≥2 句、至少一句不帶 {album}、收尾 ≥2 句。LINES-REVIEW 節「活店・冷知識・<名字>」
+//   trivia.json 的每一泡（build-trivia triviaProblems：≤28 字、破折號、禁用字、防編造〔數字／拉丁字／括號字 ⊂ ref 那條原文〕、ref 存在、src 相同、卡在 C.cards）；
+//     泡泡照現有禁用字規則再掃一次；全部列進 LINES-REVIEW 節「活店・冷知識（trivia.json）」（說話者欄＝藝人《專輯》，key＝卡 id#k）
+{
+  const R = C.regulars || {}, TV = C.triviaLines;
+  const chatIds = new Set([].concat(C.chat || [], C.ownerChat || []).map(l => l && l.id));
+  const SRC_ZH = { bag: '開場・你包包那張（含輔助王牌）', shelf: '開場・他停那箱架上那張', own: '開場・他自己帶來的' };
+  if (C.trivia && !Array.isArray(TV)) err('triviaLines', 'C.trivia 有開關就要有 C.triviaLines 陣列');
+  if (Array.isArray(TV)) {
+    const ids = new Set(), cnt = {};
+    TV.forEach((l, k) => {
+      const where = 'triviaLines.' + ((l && l.id) || '[' + k + ']');
+      if (!l || typeof l !== 'object') { err(where, '不是物件'); return; }
+      if (!l.id || ids.has(l.id) || chatIds.has(l.id)) err(where, 'id 要有、全域唯一（不撞 C.chat）：' + l.id); ids.add(l.id);
+      if (l.tag !== '新') err(where, 'tag 要是「新」');
+      if (!R[l.who]) err(where, 'who 要是 C.regulars 的鍵：' + l.who);
+      if (l.cat !== 'tvIn' && l.cat !== 'tvOut') err(where, 'cat 要是 tvIn／tvOut：' + l.cat);
+      const need = l.need || {};
+      if (l.cat === 'tvIn' && !['bag', 'shelf', 'own'].includes(need.src)) err(where, 'tvIn 要有 need.src（bag／shelf／own）');
+      if (Object.keys(need).some(x => l.cat === 'tvIn' ? x !== 'src' : x !== 'onShelf')) err(where, 'need 只准 ' + (l.cat === 'tvIn' ? 'src' : 'onShelf') + '：' + JSON.stringify(need));
+      const texts = [].concat(l.text == null ? [] : l.text);
+      if (!texts.length || texts.some(t => typeof t !== 'string' || !t)) { err(where, 'text 要是字串'); return; }
+      for (const t of texts) {
+        const holes = (t.match(/\{(\w+)\}/g) || []).filter(h => h !== '{album}');
+        if (holes.length) err(where, '空格只准 {album}：' + holes.join(''));
+        const bare = t.replace(/\{\w+\}/g, '');
+        if (/[A-Za-z0-9０-９]/.test(bare)) err(where, '手寫句不准拉丁字母、數字：' + t);
+        if ((t.match(/《/g) || []).length !== (t.match(/《\{album\}》/g) || []).length || /》/.test(t.replace(/《\{album\}》/g, ''))) err(where, '《》只准包 {album}：' + t);
+        if (len(bare) > 28) err(where, '超過 28 字（不算 {album}）：' + t);
+        if (!quotesPaired(t)) err(where, '「」不成對：' + t);
+        for (const f of FORBID) if (t.includes(f)) err(where, '禁用字串「' + f + '」：' + t);
+        if (t.includes('—')) err(where, '破折號：' + t);
+      }
+      const key = l.who + '#' + (l.cat === 'tvIn' ? need.src : 'out');
+      cnt[key] = cnt[key] || { n: 0, plain: 0 }; cnt[key].n++; if (!texts.some(t => /\{album\}/.test(t))) cnt[key].plain++;
+      add({ scene: '活店・冷知識・' + ((R[l.who] || {}).name || l.who), where, who: (R[l.who] || {}).name || l.who,
+        key: l.id + '（' + (l.cat === 'tvIn' ? SRC_ZH[need.src] || need.src : need.onShelf ? '收尾・那張在架上才講' : '收尾') + '）', text: texts.join('｜'), tag: l.tag });
+    });
+    for (const who of Object.keys(R)) {
+      for (const src of ['bag', 'shelf', 'own']) { const x = cnt[who + '#' + src] || { n: 0, plain: 0 }; if (x.n < 2 || x.plain < 1) err('triviaLines.' + who, src + ' 開場要 ≥2 句、至少一句不帶 {album}（有 ' + x.n + '、不帶 ' + x.plain + '）'); }
+      if (((cnt[who + '#out'] || {}).n | 0) < 2) err('triviaLines.' + who, '收尾要 ≥2 句');
+    }
+  }
+  // trivia.json
+  try {
+    const raw = read(path.join(LAB, 'trivia.json'));
+    if (!raw) { if (C.trivia && C.trivia.on) err('trivia.json', 'C.trivia.on 開著但沒有 game-lab/trivia.json（node game-lab/tools/build-trivia.mjs --from …）'); }
+    else {
+      const J = JSON.parse(raw);
+      const { triviaProblems } = await import('./build-trivia.mjs');
+      for (const p of triviaProblems(J, C, { bytes: Buffer.byteLength(raw) })) err('trivia.json', p);
+      const strs = [];
+      for (const [id, arr] of Object.entries(J.c || {})) (arr || []).forEach((it, k) => {
+        const c = (C.cards || {})[id] || {};
+        (it.t || []).forEach(b => strs.push({ s: b, line: 0, src: '' }));
+        add({ scene: '活店・冷知識（trivia.json：研究筆記摘的，ref＝檔#筆#條；泡泡下緣小字《專輯》・站名）', where: 'trivia.json#' + id + '#' + k, who: (c.artist || '') + '《' + (c.album || id) + '》',
+          key: id + '#' + k + '（' + [].concat(it.ref).join('、') + '）', text: (it.t || []).join('｜'), tag: C.triviaTag || '新' });
+      });
+      scanStrings('trivia.json', strs, { allDash: true });
+      scanned.push('trivia.json（' + J.n + ' 張卡、' + strs.length + ' 泡）');
+    }
+  } catch (e) { err('trivia.json', '讀不了：' + e.message); }
 }
 // 第 D 波棒二：三流派（?fac=1；C.factions、factionsTag）：派系卡（定位、被動、代價、讀法、第一次觸發那句）≤34、本派選項（名 ≤6、說明 ≤24）、結果行小字 ≤16、
 //   ?fac=1&apex=1 換一格的能力說明 ≤25、結果句 ≤25、畫面字 ≤25（不算 {x}）

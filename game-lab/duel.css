@@ -461,3 +461,7 @@
 .dl .hint .sealst[hidden]{display:none}
 .dl .hint .sealst.next{color:#8a8a8a}
 .dl .hint .sealst.on.c{color:var(--c,#1f5fae)}.dl .hint .sealst.on.o{color:var(--o,#6a3fa0)}.dl .hint .sealst.on.h{color:var(--h,#c11628)}
+/* v6 第 4 段 gear2（content.gear2）：代價那下的結果句紅字（鑽石唱針被剋多扣）、監聽喇叭拆穿那手他封面上的紅章「唬」、配件說明框的灰字（削弱對手／有代價、唱片架進度） */
+.dl .callout .l2 .nt .ns.cost{color:var(--red,#c11628)}
+.dl .slot .cvw .g2st{position:absolute;right:-6px;top:-8px;z-index:6;font:900 15px/20px var(--dl-zh);padding:0 5px;color:var(--red,#c11628);border:2px solid currentColor;background:#fff;transform:rotate(-8deg);pointer-events:none;white-space:nowrap}
+.dl .dl-pop .g2t{display:block;font-style:normal;font-size:11px;color:var(--gray2,#777);line-height:1.4}

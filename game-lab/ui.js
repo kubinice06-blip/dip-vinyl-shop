@@ -421,6 +421,11 @@
     if (s.run && E.fixMarket && ((E.fairOn && E.fairOn(C)) || marketish(s.run))) { try { E.fixMarket(s.run, C); } catch (e) { console.error(e); } }
     // 活店第二階段（切磋，CONTRACT §6）：run.spar／run.stats.spar 形狀不對就刪；'offer' 但不是這一位＝刪；'fighting' 留著給來客畫面判作廢
     if (s.run && E.fixEnc) { try { E.fixEnc(s.run, C); } catch (e) { console.error(e); } }
+    // v6 第 4 段 gear2 退回開關（C.gear2.on false／?gear2=0）：身上、領獎框、攤位這一格的新配件拿掉（開著不動）；帶到下一趟的 save.relics 同一條
+    if (E.fixGear2 && !g2On()) {
+      if (s.run) { try { E.fixGear2(s.run, C); } catch (e) { console.error(e); } }
+      s.relics = (s.relics || []).filter(function (id) { return !(C.relics && C.relics[id] && C.relics[id].g2); });
+    }
     // 第 D 波棒二（CONTRACT §1）：帶派別的 run 整理（形狀、不認得的本派選項、待選升級裡不認得或拿過的本派格）；沒有 run.fac＝不動
     if (s.run && s.run.fac != null && E.fixFac) { try { E.fixFac(s.run, C); } catch (e) { console.error(e); } }
     // 第 D 波（SPEC-D §2.5；CONTRACT §3.1-1）：樂歷整理（型別、spent 截上限、點數不夠全退、prof／tree／drawn）；抽盤雜湊的 key 空的就補（＝seedKey()）
@@ -1118,7 +1123,19 @@
     lock: ['............', '....kkkk....', '...kk..kk...', '...k....k...', '...k....k...', '..kkkkkkkk..', '..kyyyyyyk..', '..kyykkyyk..', '..kyykkyyk..', '..kyyyyyyk..', '..kkkkkkkk..', '............'],
     unlock: ['.....kkkk...', '....kk..kk..', '....k....k..', '....k.......', '....k.......', '..kkkkkkkk..', '..kyyyyyyk..', '..kyykkyyk..', '..kyykkyyk..', '..kyyyyyyk..', '..kkkkkkkk..', '............'],
     sleeve: ['............', '.kkkkkkkkk..', '.kwwwwwwwkk.', '.kw.kkk.wkk.', '.kwk...kwkk.', '.kwk...kwkk.', '.kw.kkk.wkk.', '.kwwwwwwwkk.', '.kkkkkkkkkk.', '..kkkkkkkk..', '............', '............'],   // 第 I 波 I-2 唱片袋側袋（替補格）
-    matrix: ['............', '...kkkkkk...', '..kkkkkkkk..', '.kkkkkkkkkk.', '.kw.....wkk.', '.kkkddddkkk.', '.kkkd..dkkk.', '.kkkddddkkk.', '.kkkkkkkkkk.', '..kkkkkkkk..', '...kkkkkk...', '............']
+    matrix: ['............', '...kkkkkk...', '..kkkkkkkk..', '.kkkkkkkkkk.', '.kw.....wkk.', '.kkkddddkkk.', '.kkkd..dkkk.', '.kkkddddkkk.', '.kkkkkkkkkk.', '..kkkkkkkk..', '...kkkkkk...', '............'],
+    // v6 第 4 段 gear2 新配件 11 件（12×12，k 黑／d 深灰／w 白／y 黃；草稿 scratchpad v6/s4/w/icons.mjs）：監聽喇叭、品相放大鏡、軟木唱盤墊、碳纖維刷、真空管擴大機、針壓計、唱頭放大器、唱片架、音響櫃、鑽石唱針、超音波洗碟機
+    monitor: ['............', '..kkkkkkkk..', '..kwwwwwwk..', '..kw.kk.wk..', '..kw.kk.wk..', '..kwwwwwwk..', '..kw.kk.wk..', '..kwkddkwk..', '..kwkddkwk..', '..kw.kk.wk..', '..kkkkkkkk..', '............'],
+    loupe: ['............', '...kkkk.....', '..kwwwwk....', '.kww..wwk...', '.kw....wk...', '.kw....wk...', '.kww..wwk...', '..kwwwwkk...', '...kkkkkkk..', '.......kkkk.', '........kkk.', '............'],
+    mat: ['............', '...dddddd...', '..dwdwdwdd..', '.dwdwdwdwdd.', '.ddwdkkdwdd.', '.dwdkkkkdwd.', '.ddwkkkkwdd.', '.dwddkkdwdd.', '.ddwdwdwdwd.', '..ddwdwdwd..', '...dddddd...', '............'],
+    brush: ['............', '..kkkkkkkk..', '..kwwwwwwk..', '..kkkkkkkk..', '....kddk....', '..kkkkkkkk..', '..kdkdkdkk..', '..kdkdkdkk..', '..kdkdkdkk..', '..kkkkkkkk..', '............', '............'],
+    tube: ['............', '..ww....ww..', '.wyyw..wyyw.', '.wyyw..wyyw.', '.wyyw..wyyw.', '..ww....ww..', '.kkkkkkkkkk.', '.kddddddddk.', '.kdkddddkdk.', '.kkkkkkkkkk.', '............', '............'],
+    gauge: ['............', '...kkkkkk...', '..kwwwwwwk..', '.kww.k..wwk.', '.kw...k..wk.', '.kw...k..wk.', '.kw..kk..wk.', '.kwwwwwwwwk.', '.kkkkkkkkkk.', '.kddddddddk.', '.kkkkkkkkkk.', '............'],
+    preamp: ['............', '............', '.kkkkkkkkkk.', '.kddddddddk.', '.kdkkdkkdyk.', '.kdkkdkkddk.', '.kddddddddk.', '.kkkkkkkkkk.', '..k......k..', '............', '............', '............'],
+    rack: ['............', '.kkkkkkkkkk.', '.k.kdkdkd.k.', '.k.kdkdkd.k.', '.k.kdkdkd.k.', '.kkkkkkkkkk.', '.k.kdkdk..k.', '.k.kdkdk..k.', '.k.kdkdk..k.', '.kkkkkkkkkk.', '.k........k.', '............'],
+    cabinet: ['............', '.kkkkkkkkkk.', '.kddddddddk.', '.kdkkkkkkdk.', '.kdkwwwwkdk.', '.kdkkkkkkdk.', '.kkkkkkkkkk.', '.kdddkkdddk.', '.kddykkyddk.', '.kdddkkdddk.', '.kkkkkkkkkk.', '..k......k..'],
+    diamond: ['............', '.........kk.', '........kk..', '.......kk...', '......kk....', '.....kk.....', '....kk......', '...kk.......', '..kyk.......', '.kywyk......', '..kyk.......', '............'],
+    washer: ['............', '..w...w.....', '.w.w.w.w.w..', '..w...w.w.w.', '.kkkkkkkkkk.', '.kwwwkwwwwk.', '.kw.wkw.wwk.', '.kwwwkwwwwk.', '.kkkkkkkkkk.', '.kddddddddk.', '.kkkkkkkkkk.', '............']
   };
   function pix(rows, size, cls) { return (typeof W.pixArtHTML === 'function' && rows) ? W.pixArtHTML(rows, size, cls) : ''; }
   function relicOf(id) { return (C && C.relics && C.relics[id]) || null; }
@@ -2470,6 +2487,15 @@
     // 出貨：序章小卡 L6「王牌 7 星，一場用一次」序章後還留在規則卡「學會的規則」裡＝換成 C.assist.ui.tutL6（序章那場照舊 7 星，這句兩邊都對）
     if (assistShip() && XU('tutL6') && C.tutorial && C.tutorial.learned && C.tutorial.learned.L6) C.tutorial.learned.L6 = XU('tutL6');
   }
+  // v6 第 4 段（店主 11-28 第 4、5 條）：網址 ?trivia=0＝熟客冷知識關（C.trivia.on false：活店聊天＝第 3 段逐字）；?gear2=0＝新發燒配件關（C.gear2.on false：engine 拿不到、身上的不生效＝第 3 段逐字）。
+  //   gear2 開著：一次性老闆小提示 tip_gearDebuff（第一次拿到削弱對手的配件；C.gear2.ui.tip）
+  function s4Boot() {
+    if (QS.trivia === '0' && C.trivia) C.trivia.on = false;
+    if (QS.gear2 === '0' && C.gear2) C.gear2.on = false;
+    if (g2On() && G2U('tip')) { if (!C.coachTips) C.coachTips = {}; C.coachTips.tip_gearDebuff = G2U('tip'); }
+  }
+  function g2On() { return !!(E && E.g2On ? E.g2On(C) : C && C.gear2 && C.gear2.on); }
+  function G2U(k, o) { var U = (C && C.gear2 && C.gear2.ui) || {}; return U[k] ? fill(U[k], o) : ''; }
   // 開局 5 張（content C.assist.gift5；跟 ?apex 無關：engine newRun 照 content 給）：序章老闆那兩句的張數（O12「這四張」、O14「八張」）顯示時換成 C.assist.ui 那幾句。
   //   C.script 的原句是店主句（tools/owner-lines-v4.json），content 一字不動；換句要店主點頭（scratchpad v6/s3/ui.md）
   function giftBoot() {
@@ -2789,10 +2815,20 @@
     var cell = !!(o && o.cell);
     return ids.map(function (id) {
       var r = relicOf(id); if (!r) return '';
-      if (cell) return '<button type="button" class="lb-btn lb-relic cell" ' + attr + '="' + esc(id) + '" title="' + esc(r.name + '：' + r.desc) + '"><span class="pix">' + relicIcon(id, 24) + '</span><span class="nm key">' + esc(r.name) + '</span><span class="ds">' + esc(r.desc) + '</span></button>';
-      return '<button type="button" class="lb-btn big lb-relic" ' + attr + '="' + esc(id) + '"><span class="pix">' + relicIcon(id, 30) + '</span><span class="tx"><span class="nm key">' + esc(r.name) + '</span><span class="ds">' + esc(r.desc) + '</span></span></button>';
+      // v6 第 4 段 gear2：削弱類右上角小紅點；說明多一行灰字（削弱對手／有代價；格子版只放 title）
+      var dot = g2Dot(id), tg = g2Tag(id);
+      if (cell) return '<button type="button" class="lb-btn lb-relic cell' + (tg ? ' g2' : '') + '" ' + attr + '="' + esc(id) + '" title="' + esc(r.name + '：' + r.desc + (tg ? '（' + tg + '）' : '')) + '"><span class="pix">' + relicIcon(id, 24) + dot + '</span><span class="nm key">' + esc(r.name) + '</span><span class="ds">' + esc(r.desc) + '</span></button>';
+      return '<button type="button" class="lb-btn big lb-relic' + (tg ? ' g2' : '') + '" ' + attr + '="' + esc(id) + '"><span class="pix">' + relicIcon(id, 30) + dot + '</span><span class="tx"><span class="nm key">' + esc(r.name) + '</span><span class="ds">' + esc(r.desc) + '</span>' + (tg ? '<span class="g2t">' + esc(tg) + '</span>' : '') + '</span></button>';
     }).join('');
   }
+  // v6 第 4 段 gear2（C.gear2 開著才有）：說明框灰字（削弱對手／有代價）、削弱類小紅點、唱片架進度（再贏 n 位（已加 k／max））
+  function g2Tag(id) { var r = relicOf(id); if (!r || !r.g2 || !g2On()) return ''; return r.g2 === 'debuff' ? G2U('tagDebuff') : r.g2 === 'cost' ? G2U('tagCost') : ''; }
+  function g2Dot(id) { var r = relicOf(id); return r && r.g2 === 'debuff' && g2On() ? '<i class="g2dot" aria-hidden="true"></i>' : ''; }
+  function g2Rack(id) {
+    var r = relicOf(id), rv = r && r.fx && r.fx.rack > 0 && g2On() && save && save.run && E.rackView ? E.rackView(save.run, C) : null;
+    return rv && rv.id === id ? G2U('rackLeft', { n: rv.left, k: rv.k, max: rv.max }) : '';
+  }
+  function g2More(id) { return [g2Tag(id), g2Rack(id)].filter(Boolean); }
   function relicPanel(choices, opts) {
     opts = opts || {};
     return new Promise(function (res) {
@@ -2919,7 +2955,14 @@
     });
     save.relics = r.relics.slice(0, 3);          // 身上的配件帶到下一趟（engine 建議；最多三件）
     persist();
+    if (res.ok) (res.effects || []).forEach(function (f) { if (f.gainRelic) gearTip(f.gainRelic); });
     return res;
+  }
+  // v6 第 4 段 gear2：第一次拿到削弱對手的配件（save.seen.tip_gearDebuff）＝老闆說一句（不在店裡＝吐司）
+  function gearTip(id) {
+    var x = relicOf(id); if (!x || x.g2 !== 'debuff' || !g2On() || !G2U('tip') || !save.seen || save.seen.tip_gearDebuff || UI.auto) return;
+    save.seen.tip_gearDebuff = true; persist();
+    setTimeout(function () { var o = stg('pos', 'o'); if (o && !o.hidden && UI.stage && UI.screen !== 'duel') stageSay('o', G2U('tip'), 'owner', 4200); else toast(G2U('tip')); }, 1600 / speed());
   }
   // 這一趟收進包包的唱片（結算那面牆；張數照 engine run.taken）：老闆送的、特價、獎勵、買的、藏家的王牌
   //   舊的 run（存檔、__lab 做的）沒有 r.got：用老闆送的＋包包＋獎勵＋買的湊
@@ -3613,6 +3656,7 @@
       onEvent: function () {},
       player: { name: '你', avatar: playerAv() },
       relicIcon: function (id, size) { return relicIcon(id, size); },
+      relicMore: function (id) { return g2More(id); },   // v6 第 4 段 gear2：對決配件說明框多的灰字、唱片架進度
       resolveOpts: function () {
         var o = UI.force ? { debugOutcome: UI.force } : {};
         var lo = loseOutcome(save.run && save.run.duel); if (lo) o.debugOutcome = lo;
@@ -3835,7 +3879,8 @@
       if (lootP.kind === 'chest' && out.earn > 0) cashAfter(r.money - out.earn - dareC, r.money - dareC);
     } else if (out.earn > 0) cashAfter(r.money - out.earn - pkC - dareC, r.money);
     // 第 D 波棒三派樹「深耕」（口碑／識破／破例）：多回的那幾點已含在 heal 裡，同一顆吐司後面補一句「口碑：多回 1 聲望」
-    if (lvUp) toastAfter(XU('lvUp', { album: lvUp.album, n: lvUp.lv }) + (lvUp.text ? '：' + lvUp.text : ''), 'gold long');   // 「王牌升級！《OK Computer》Lv2：學會翻面」
+    if (lvUp) toastAfter(XU('lvUp', { album: lvUp.album, n: lvUp.lv }) + (lvUp.text ? '：' + lvUp.text : ''), 'gold long');
+    if ((out.effects || []).some(function (f) { return f && f.t === 'rack'; }) && G2U('rackUp')) toastAfter(G2U('rackUp'), 'gold');   // v6 第 4 段 gear2 唱片架：這場打贏加了聲望上限   // 「王牌升級！《OK Computer》Lv2：學會翻面」
     if (out.heal > 0) toastAfter(TU('heal', { n: out.heal }) + (out.deep > 0 && FU('deepWin') ? '・' + FU('deepWin', { name: facDeepName(r), n: out.deep }) : ''), 'gold');
     // 差一點摘要（第 A 波 4）：輸了記下他剩幾聲望、第幾手被翻盤（結算畫面用；說情再打贏就換掉）
     if (!out.win && !inPrologue(r)) r.lastLoss = lossInfo(duel); else if (out.win) r.lastLoss = null;
@@ -5472,7 +5517,8 @@
     var html = '<div class="hd"><h3>發燒配件</h3><button type="button" class="x" data-a="close" aria-label="關閉">✕</button></div>' +
       '<p class="sub">' + esc((C.rules && C.rules.relics) || '') + '</p><div class="lb-opts">' + (r.relics.length ? r.relics.map(function (id) {
         var x = relicOf(id);
-        return '<div class="lb-relic static"><span class="pix">' + relicIcon(id, 30) + '</span><span class="tx"><span class="nm">' + esc(x.name) + '</span><span class="ds">' + esc(x.desc) + '</span></span></div>';
+        return '<div class="lb-relic static"><span class="pix">' + relicIcon(id, 30) + g2Dot(id) + '</span><span class="tx"><span class="nm">' + esc(x.name) + '</span><span class="ds">' + esc(x.desc) + '</span>' +
+          g2More(id).map(function (t) { return '<span class="g2t">' + esc(t) + '</span>'; }).join('') + '</span></div>';   // v6 第 4 段 gear2：灰字、唱片架進度
       }).join('') : '<p class="sub">還沒有。序章收尾、打贏菁英或藏家，或兩位客人之間到櫃檯買。</p>') + '</div>';
     floatSheet(html, 'relics');
   }
@@ -6912,6 +6958,134 @@
     UI.tryWho = who;
     toast(TK('sparCome', { name: C.regulars[who].name }));
   }
+  // ---- v6 第 4 段（熟客冷知識 C.trivia、新發燒配件 C.gear2）
+  //   熟客講冷知識：輪流叫一位熟客（小魚→阿凱→大頭→阿芳→老陳→周姐）推門進來站在他愛停的箱子前、直接講一段（UI.tvForce：不算這一趟的上限、不記講過）；
+  //   第一次見面保證：拿掉 save.regulars.tv.first 與小魚的 met＝照真的路（第一次點熟客那段）；三種來源：輪 包包／架上（先把一張有冷知識的卡塞進他停那箱）／他自己帶的。
+  //   先記看過老闆的第一次來客提示、熟客提示（進店時排好的老闆泡泡不疊在聊天泡泡上）；店裡的人清掉再叫（一定有空位）
+  var TRY_TV_WHO = ['xiaoyu', 'akai', 'datou', 'afang', 'laochen', 'zhoujie'], TRY_TV_SRC = ['bag', 'shelf', 'own'];
+  function trySeenTv() { if (!save.seen) save.seen = {}; save.seen.night = true; save.seen.crowdIntro = true; save.seen.expertIntro = true; }
+  function tryTvWhere(act, fn) {
+    if (!tvOn()) { toast(TK('tvOff')); return; }
+    trySeenTv(); trySeenPick();
+    if (!tryNight(act)) return;
+    tryOnNight(function go1() {
+      var r = save.run; if (!r || UI.screen !== 'night') return;
+      var first = !(save.runs && save.runs.length), from = (C.crowd && C.crowd.firstRunFrom) || 2;
+      if (first && r.pos < from) { W.__lab.jump(from); tryOnNight(go1); return; }   // 第一次玩那一趟第 1 位店裡還沒開人流
+      if (!crowdChatOn()) { toast(TK('sparOff')); return; }
+      loadTrivia().then(function (j) { if (!j) { toast(TK('tvFail')); return; } fn(r); });
+    });
+  }
+  // who 進店站在他愛停的箱子前（店裡先清空）→ setup(stop) → 點他；回 stop
+  function tryTvCall(who, setup, msg) {
+    var likes = ((C.regulars[who] || {}).likes || []).filter(function (id) { return id !== 'c-listen'; });
+    var stops = []; try { stops = UI.stage.crowdStops() || []; } catch (_) {}
+    var st = stops.filter(function (x) { return likes.indexOf(x.id) >= 0 && x.bin; })[0] || stops.filter(function (x) { return x.bin; })[0];
+    if (!st) { toast(TK('sparOff')); return; }
+    W.__lab.crowd.close(); W.__lab.crowd.clear();
+    if (setup) setup(st);
+    if (!W.__lab.crowd.spawn(who, st.id, { ms: 90000 })) { toast(TK('sparOff')); return; }
+    toast(msg);
+    setTimeout(function () { if (UI.screen === 'night') W.__lab.crowd.chat(who); }, 700 / speed());
+    return st;
+  }
+  function tryTv() {
+    tryTvWhere('tv', function () {
+      var k = UI.tryTvK | 0, who = TRY_TV_WHO[k % TRY_TV_WHO.length]; UI.tryTvK = k + 1;
+      UI.tvForce = { who: who, src: null };
+      tryTvCall(who, null, TK('tvGo', { name: C.regulars[who].name }));
+    });
+  }
+  function tryTvFirst() {
+    tryTvWhere('tvFirst', function () {
+      var reg = regsOf(); tvReg().first = false; delete reg.met.xiaoyu; UI.tvForce = null; UI.chatDirty = true; persist();
+      tryTvCall('xiaoyu', null, TK('tvFirstGo'));
+    });
+  }
+  function tryTvSrc() {
+    tryTvWhere('tvSrc', function (r) {
+      var k = UI.tryTvS | 0, src = TRY_TV_SRC[k % 3], who = TRY_TV_WHO[(UI.tryTvK | 0) % TRY_TV_WHO.length]; UI.tryTvS = k + 1; UI.tryTvK = (UI.tryTvK | 0) + 1;
+      if (src === 'bag') {   // 你包包：這一趟的王牌一定有冷知識（輔助王牌 6 張、序章 Filth 都有）
+        var ace = aceIdOf(r); if (!tvItems(ace)) { var any = Object.keys(UI.trivia.c).filter(function (id) { return card(id) && !card(id).tier; })[0]; if (any && r.bag.indexOf(any) < 0) r.bag.push(any); }
+      }
+      UI.tvForce = { who: who, src: src };
+      tryTvCall(who, function (st) {
+        if (src !== 'shelf') return;
+        var bins = r.shop && r.shop.bins; if (!bins) return;
+        var arr = Array.isArray(bins[st.bin]) ? bins[st.bin] : (bins[st.bin] = []);
+        if (!arr.some(function (id) { return !!tvItems(id); })) {
+          var pick = Object.keys(UI.trivia.c).filter(function (id) { var c = card(id); return c && !c.tier && c.bin === st.bin; })[0] || Object.keys(UI.trivia.c).filter(function (id) { var c = card(id); return c && !c.tier; })[0];
+          if (pick) arr.unshift(pick);
+        }
+        persist();
+      }, TK('tvSrcGo', { src: TK(src === 'bag' ? 'srcBag' : src === 'shelf' ? 'srcShelf' : 'srcOwn'), name: C.regulars[who].name }));
+    });
+  }
+  //   新配件：一件一顆直接開打（放進配件格最前面，滿了擠掉最後一件、不賣）；要條件的先擺好：放大鏡／碳纖維刷＝直接打這一輪菁英；軟木唱盤墊＝手牌換兩張大星；
+  //   音響櫃＝配件格補滿三件；洗碟機＝手牌一張聽膩（同第 2 段耐聽那顆）；唱片架＝已算贏 4 位；針壓計＝第 2 位以後
+  var TRY_G2_COMBO = [['monitor', 'tube', 'loupe'], ['cabinet', 'rack', 'preamp'], ['cabinet', 'diamond', 'gauge']];
+  function tryG2Ids() { return g2On() ? Object.keys(C.relics || {}).filter(function (id) { return C.relics[id] && C.relics[id].g2; }) : []; }
+  function tryGearPut(r, ids) {
+    var slot = function (id) { return !!(E.isSlotRelic && E.isSlotRelic(C, id)); }, max = (E.CFG && E.CFG.relicMax) || 3;
+    var rest = r.relics.filter(function (id) { return !slot(id) && ids.indexOf(id) < 0; });
+    r.relics = ids.concat(rest).slice(0, Math.max(max, ids.length)).concat(r.relics.filter(slot));
+    if (r.relics.filter(function (id) { return !slot(id); }).length > max) r.relics = r.relics.filter(function (id) { return slot(id) || ids.indexOf(id) >= 0; }).slice(0, max);
+  }
+  function tryElite(r) { for (var p = r.pos; p < r.pos + 5; p++) if (E.classAt(p) === 'elite') { if (p !== r.pos) W.__lab.jump(p); return true; } return false; }
+  function tryBigHand(r) {
+    var bigs = Object.keys(C.cards).filter(function (id) { var c = C.cards[id]; return c && !c.tier && !c.pool && r.bag.indexOf(id) < 0 && Math.max(c.c | 0, c.o | 0, c.h | 0) >= 5; }).slice(0, 12);
+    for (var t = 0; t < 4; t++) {
+      var h = tryHandIds(r); if (h.length < 2 || bigs.length < 2) return false;
+      [h[0], h[1]].forEach(function (id, i) { var k = r.bag.indexOf(id); if (k >= 0) r.bag[k] = bigs[(t * 2 + i) % bigs.length]; });
+      var h2 = tryHandIds(r); if (h2.filter(function (id) { var c = card(id); return c && Math.max(c.c | 0, c.o | 0, c.h | 0) >= 5; }).length >= 2) return true;
+    }
+    return false;
+  }
+  function tryGearFight(act, ids, msg, pre) {
+    if (!g2On()) { toast(TK('gearOff')); return; }
+    tryFightWith(act, function go2(r) {
+      if (pre && pre.elite && E.classAt(r.pos) !== 'elite' && tryElite(r)) { tryOnNight(function () { go2(save.run); }); return; }   // 跳到這一輪菁英：等來客畫面站穩再擺
+      if (pre && pre.pos2 && r.pos < 2) { W.__lab.jump(2); tryOnNight(function () { go2(save.run); }); return; }
+      tryGearPut(r, ids);
+      if (pre && pre.fill) { ['dustcover', 'cleaner', 'stylus'].forEach(function (id) { if (r.relics.filter(function (x) { return !(E.isSlotRelic && E.isSlotRelic(C, x)); }).length < ((E.CFG && E.CFG.relicMax) || 3) && r.relics.indexOf(id) < 0) r.relics.push(id); }); }
+      if (pre && pre.rack) { r.g2rack = 4; if ((r.g2rackHp | 0) >= 3) { r.maxHp -= r.g2rackHp | 0; r.hp = Math.min(r.hp, r.maxHp); r.g2rackHp = 0; } }
+      if (pre && pre.big && !tryBigHand(r)) { toast(TK('gearFail')); return; }
+      if (pre && pre.worn && !tryWearSet()) { toast(TK('gearFail')); return; }
+      r.duel = null; r.duelEnemy = null; save.relics = r.relics.slice(0, 3); persist();
+      toast(msg, 'long');
+      nextGuest();
+    });
+  }
+  function tryGear(id) {
+    var R = relicOf(id); if (!R || !R.g2) { toast(TK('gearOff')); return; }
+    var pre = { loupe: { elite: true }, brush: { elite: true }, mat: { big: true }, cabinet: { fill: true }, washer: { worn: true }, rack: { rack: true }, gauge: { pos2: true } }[id] || null;
+    tryGearFight('g2:' + id, [id], TK('gearGo', { name: R.name, how: TK('how_' + id) }), pre);
+  }
+  function tryGearCombo() {
+    var k = UI.tryG2C | 0, ids = TRY_G2_COMBO[k % 3]; UI.tryG2C = k + 1;
+    tryGearFight('g2combo', ids, TK('comboGo', { set: TK(['comboA', 'comboB', 'comboC'][k % 3]), names: ids.map(function (id) { return (relicOf(id) || {}).name || id; }).join('、') }), ids.indexOf('loupe') >= 0 ? { elite: true } : ids.indexOf('cabinet') >= 0 ? { fill: true } : null);
+  }
+  // 配件說明框：新配件 11 件（說明、灰字「削弱對手／有代價」、唱片架進度）一次看；哪個畫面都行
+  function tryGearBox() {
+    if (!g2On()) { toast(TK('gearOff')); return; }
+    var html = '<div class="hd"><h3>' + esc(TK('boxTitle')) + '</h3><button type="button" class="x" data-a="close" aria-label="關閉">✕</button></div><div class="lb-opts">' + tryG2Ids().map(function (id) {
+      var x = relicOf(id);
+      return '<div class="lb-relic static"><span class="pix">' + relicIcon(id, 30) + g2Dot(id) + '</span><span class="tx"><span class="nm">' + esc(x.name) + '</span><span class="ds">' + esc(x.desc) + '</span>' +
+        g2More(id).map(function (t) { return '<span class="g2t">' + esc(t) + '</span>'; }).join('') + '</span></div>';
+    }).join('') + '</div>';
+    floatSheet(html, 'relics');
+  }
+  // 菁英獎勵挑一件：直接開打這一輪菁英（配件格滿了先空一格）；打贏＝領獎框（rewardTwo：至少一件新的）
+  function tryGearRew() {
+    if (!g2On()) { toast(TK('gearOff')); return; }
+    tryFightWith('g2rew', function go3(r) {
+      if (E.classAt(r.pos) !== 'elite' && tryElite(r)) { tryOnNight(function () { go3(save.run); }); return; }
+      if (E.relicFull && E.relicFull(r, C, 'monitor')) { var nx = r.relics.filter(function (id) { return !(E.isSlotRelic && E.isSlotRelic(C, id)); }); r.relics.splice(r.relics.indexOf(nx[nx.length - 1]), 1); save.relics = r.relics.slice(0, 3); }
+      r.duel = null; r.duelEnemy = null; persist();
+      toast(TK('rewGo'), 'long');
+      nextGuest();
+    });
+  }
   // ④ 背景音樂狀態（__lab.bgm 的重點＋fx 現在的音量）：面板開著每秒更新
   function tryBgmLines() {
     var b = W.__lab.bgm(), f = FX(), g = null;
@@ -6939,8 +7113,12 @@
     // v6 第 3 段：王牌輔助（出貨模式才有）放最上面；第 2 段、剛改的手牌排法、第 1 段依序往下
     var s3 = !assistShip() ? '' : '<p class="sec">' + esc(TK('sec3')) + '</p>' + btn('assist') + tryDbIds().map(dbBtn).join('') +
       (growOn() ? ['aceNear', 'aceMax'].map(btn).join('') : '') + ['gift5', 'acePick'].map(btn).join('');
+    // v6 第 4 段：熟客冷知識（C.trivia 開著）、新配件一件一顆（C.gear2 開著；字＝配件名、小字＝說明）、三件組合、說明框、菁英獎勵 → 排最上面
+    var g2Btn = function (id) { var R = relicOf(id) || {}; return '<button type="button" class="lb-btn two wide" data-t="g2:' + esc(id) + '">' + esc(TK('gear', { name: R.name || id })) + '<span class="sub">' + esc(TK('gearSub', { desc: R.desc || '' })) + '</span></button>'; };
+    var s4 = !tvOn() && !g2On() ? '' : '<p class="sec">' + esc(TK('sec4')) + '</p>' + (tvOn() ? ['tv', 'tvFirst', 'tvSrc'].map(btn).join('') : '') +
+      (g2On() ? tryG2Ids().map(g2Btn).join('') + ['combo', 'box', 'rew'].map(btn).join('') : '');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
-      '<div class="bg" hidden aria-live="polite"></div>' + s3 +
+      '<div class="bg" hidden aria-live="polite"></div>' + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec0')) + '</p>' + ['hands'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec1')) + '</p>' + ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(btn).join('') +
@@ -6959,6 +7137,8 @@
       else if (t === 'wear') tryWear(); else if (t === 'drink') tryDrink(); else if (t === 'hp') tryHp(); else if (t === 'back') tryBack(); else if (t === 'rules') tryRules();
       else if (t === 'hands') tryHands(); else if (t === 'acePick') tryAcePick();
       else if (t === 'assist') tryAssist(); else if (/^db\d$/.test(t)) tryDb(+t.slice(2)); else if (t === 'aceNear') tryAceNear(); else if (t === 'aceMax') tryAceMax(); else if (t === 'gift5') tryGift5();
+      else if (t === 'tv') tryTv(); else if (t === 'tvFirst') tryTvFirst(); else if (t === 'tvSrc') tryTvSrc();
+      else if (/^g2:/.test(t)) tryGear(t.slice(3)); else if (t === 'combo') tryGearCombo(); else if (t === 'box') tryGearBox(); else if (t === 'rew') tryGearRew();
     });
     if (!(lines && lines.length)) UI.tryIv = setInterval(tryBgmShow, 1000);
   }
@@ -6991,6 +7171,8 @@
     else if (act === 'aceNear') tryAceNear();
     else if (act === 'aceMax') tryAceMax();
     else if (act === 'gift5Go') tryGift5Go();
+    else if (act === 'tv') tryTv(); else if (act === 'tvFirst') tryTvFirst(); else if (act === 'tvSrc') tryTvSrc();
+    else if (/^g2:/.test(act)) tryGear(act.slice(3)); else if (act === 'g2combo') tryGearCombo(); else if (act === 'g2rew') tryGearRew();
   }
 
   // ======================================================================= boot
@@ -7227,6 +7409,7 @@
     else if (id === 'scene') mode = p.noCrowd ? 'off' : (p.crowd || 'off');     // 序章、收尾、再挑戰開場＝藏；對決後場景（非序章）＝still
     else if (id === 'home' || id === 'taipei') { crowdCall('stop', { keep: true }); return; }   // 換店：藏起來、記著誰在哪，回來照放
     if (mode === 'off') crowdCall('stop'); else crowdCall('start', mode, o);
+    if (mode === 'live' && tvOn() && !UI.trivia) loadTrivia();   // v6 第 4 段冷知識：活店第一次進 live 就在背景先抓（不等點人）
   }
   // ---- 活店聊天（SPEC-H §5、§6.4、§8）：導演（crowd.js）點人時叫 crowdChat(who, info) → { bubbles:[{text, quote?, src?}], cat }（周姐要讀 lore.json 時回 Promise）。
   //   挑句＝DipCrowdCore.chatPick（輪替、need、空格）；這裡組 ctx（這一趟的事、記得你、架上那張、周姐那張卡）、填空格、記 save.regulars（只標 dirty，收泡泡或換畫面才存）。
@@ -7310,8 +7493,106 @@
     return { id: x.id, o: c.o, h: c.h, c: c.c, onShelf: !!x.onShelf, lore: !!quotes, quotes: quotes || null, vars: factVars(c, x.onShelf ? x.bin : null), artist: c.artist };
   }
   function regsOf() { if (!save.regulars || typeof save.regulars !== 'object' || !save.regulars.met) save.regulars = fixRegulars(save.regulars); return save.regulars; }
+
+  // ---- v6 第 4 段 熟客講唱片冷知識（C.trivia；店主 11-28 第 4 條；設計 scratchpad v6/s4/design.md A）。C.trivia.on false（?trivia=0）＝這一節一行都不走（不抓 trivia.json、權重不加、hello 不改）。
+  //   資料 game-lab/trivia.json（tools/build-trivia.mjs；只從 desc-tools/batches/research 已查證的筆記摘、ref＝檔#筆#條）：活店第一次進 live 在背景先抓（loadTrivia；2.5 秒逾時、失敗 30 秒內不重打）。
+  //   講哪張：他手上舉起來那張（crowd.js 講之前 Stage.hold、講完放下）——你包包那張（含這一趟的輔助王牌）／他停那箱架上那張／他自己帶來的（他口味的卡：愛停的箱、切磋牌組）。
+  //   保證：這份存檔第一次點熟客（save.regulars.tv.first 還沒記）＝hello 第 1 泡＋你王牌那張的冷知識（沒見過）或直接一段（見過）；trivia.json 沒載到＝照舊、不記 first。
+  //   之後：權重 w 15（周姐 wz 25）、again 換成冷知識 againP、全店熟客兩段冷知識之間 ≥gap 段（記憶體）、一趟最多 maxTrip 段（保證段、試玩鈕不算）、這次來只講一次、
+  //   講過的條目存 save.regulars.tv.said（'卡 id#k'，≤ring；全講完才從最舊那半重來）、同一張卡同一趟只講一次。
+  function tvOn() { return !!(C && C.trivia && C.trivia.on); }
+  function TVC(k, d) { var T = (C && C.trivia) || {}; return T[k] != null ? T[k] : d; }
+  function loadTrivia() {
+    if (UI.trivia) return Promise.resolve(UI.trivia);
+    if (UI.triviaP) return UI.triviaP;
+    if (!tvOn() || typeof W.fetch !== 'function' || Date.now() - (UI.triviaFailAt || 0) < 30000) return Promise.resolve(null);
+    var ctl = null; try { ctl = W.AbortController ? new AbortController() : null; } catch (_) { ctl = null; }
+    var tm = 0;
+    var to = new Promise(function (res) { tm = setTimeout(function () { if (ctl) try { ctl.abort(); } catch (_) {} res(null); }, +TVC('timeout', 2500) || 2500); });
+    var get = W.fetch('trivia.json' + (ASSET_V ? '?v=' + encodeURIComponent(ASSET_V) : ''), ctl ? { signal: ctl.signal } : {})
+      .then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; });
+    UI.triviaP = Promise.race([get, to]).then(function (j) {
+      clearTimeout(tm); UI.triviaP = null;
+      if (j && typeof j === 'object' && j.c && typeof j.c === 'object' && !Array.isArray(j.c)) UI.trivia = j; else UI.triviaFailAt = Date.now();
+      return UI.trivia || null;
+    });
+    return UI.triviaP;
+  }
+  function tvItems(id) { var T = UI.trivia, a = T && T.c && id ? T.c[id] : null; return Array.isArray(a) && a.length ? a : null; }
+  function tvReg() { var reg = regsOf(); if (!reg.tv || typeof reg.tv !== 'object') reg.tv = { first: false, said: [] }; if (!Array.isArray(reg.tv.said)) reg.tv.said = []; return reg.tv; }
+  // 這一趟講過幾段、講過哪幾張（記憶體）；標題回訪＝同一天
+  function tvTrip() {
+    var K = W.DipCrowdCore, tag = save.run && K ? K.tripTag(save.run) : 'title#' + seedKey();
+    if (!UI.tvTrip || UI.tvTrip.tag !== tag) UI.tvTrip = { tag: tag, n: 0, cards: {} };
+    return UI.tvTrip;
+  }
+  // 他的口味（同 scratchpad s4/w/lore-cards.mjs 的 taste）：卡的箱在他愛停的那幾箱，或在他的切磋牌組
+  function tvTaste(id, who) {
+    var c = card(id), R = (C.regulars || {})[who]; if (!c || !R) return false;
+    var likes = (R.likes || []).map(function (s) { return String(s).replace(/^c-/, ''); });
+    return (!!c.bin && likes.indexOf(c.bin) >= 0) || ((R.enc && R.enc.deck) || []).indexOf(id) >= 0;
+  }
+  function tvFree(id, said) { var a = tvItems(id); if (!a) return -1; for (var k = 0; k < a.length; k++) if (said.indexOf(id + '#' + k) < 0) return k; return -1; }
+  // 三個來源各有哪幾張（排掉這一趟講過的卡、存檔講過的條目）：bag＝你這一趟的輔助王牌＋包包（王牌排第一）；shelf＝他停那箱架上；own＝他口味的
+  function tvSources(who, info, said, all) {
+    var r = save.run, trip = tvTrip(), ok = function (id) { return !!card(id) && (all || !trip.cards[id]) && tvFree(id, said) >= 0; };
+    var bag = [];
+    if (r) { var ace = aceIdOf(r); if (ace) bag.push(ace); (r.bag || []).forEach(function (id) { if (bag.indexOf(id) < 0) bag.push(id); }); }
+    var bins = r && r.shop && r.shop.bins, shelf = info && info.bin && bins && Array.isArray(bins[info.bin]) ? bins[info.bin].slice() : [];
+    var own = Object.keys((UI.trivia && UI.trivia.c) || {}).filter(function (id) { return tvTaste(id, who); });
+    return { bag: bag.filter(ok), shelf: shelf.filter(ok), own: own.filter(ok) };
+  }
+  // 挑一條：o.first＝保證段（先找包包＝你的王牌那張）、o.src＝指定來源（試玩鈕）；回 { id, k, item, src, said（挑的時候用的 said：全講完砍過一半的）} | null
+  var TV_SRC = ['bag', 'shelf', 'own'];
+  function tvPick(who, info, o) {
+    o = o || {};
+    var K = W.DipCrowdCore; if (!UI.trivia || !K) return null;
+    var said = tvReg().said.slice(), S = null, n = regsOf().n;
+    for (var pass = 0; pass < 16; pass++) {
+      S = tvSources(who, info, said, !!o.force);
+      if (S.bag.length || S.shelf.length || S.own.length) break;
+      if (!said.length) return null;
+      said = said.slice(Math.ceil(said.length / 2));          // 他口味的全講完了：砍掉較舊的一半再挑（同 chatPick level 2）
+    }
+    var have = TV_SRC.filter(function (k) { return S[k].length > 0; }); if (!have.length) return null;
+    var src = null;
+    if (o.src && S[o.src] && S[o.src].length) src = o.src;
+    else if (o.first) { var f = TVC('firstSrc', 'bag'); src = S[f] && S[f].length ? f : have[0]; }
+    else { var SW = TVC('srcW', {}); src = K.weighted(have, function (k) { return +SW[k] || 0; }, K.hash01(n + '#' + who + '#tvSrc')) || have[0]; }
+    var list = S[src], id = o.first && src === 'bag' ? list[0] : list[Math.min(list.length - 1, Math.floor(K.hash01(n + '#' + who + '#tvCard#' + src) * list.length))];
+    var k = tvFree(id, said);
+    return k < 0 ? null : { id: id, k: k, item: tvItems(id)[k], src: src, said: said };
+  }
+  // 泡泡下緣小字「《專輯》・站名」（專輯名超過 maxAlbum 字截掉補「…」；站名照網址：C.trivia.site 認得的換中文／品牌名，其他＝主機名去掉 www.）
+  function tvSrcText(id, url) {
+    var c = card(id) || {}, al = Array.from ? Array.from(String(c.album || '')) : String(c.album || '').split(''), max = +TVC('maxAlbum', 12) || 12;
+    var album = al.length > max ? al.slice(0, max).join('') + '…' : al.join(''), host = '';
+    try { host = new URL(url).hostname; } catch (_) { host = ''; }
+    var S0 = TVC('site', {}), site = Object.keys(S0).filter(function (k) { return host.indexOf(k) >= 0; })[0];
+    return fill(TVC('srcFmt', '《{album}》・{site}'), { album: album, site: site ? S0[site] : host.replace(/^www\./, '') });
+  }
+  // 冷知識的開場／收尾句：先把 {album} 填好（chatPick 的空格檢查、maxFilled 照填完的算）
+  function tvPool(who, id) {
+    var c = card(id) || {}, max = (C.crowdFact && C.crowdFact.maxFilled) || 40;
+    return (C.triviaLines || []).filter(function (l) { return l && l.who === who; }).map(function (l) {
+      return Object.assign({}, l, { text: chatTexts(l).map(function (t) { return chatFill(t, { album: c.album || null }); }) });
+    }).filter(function (l) { return l.text.every(function (t) { return !/\{[a-zA-Z]+\}/.test(t) && chatLen(t) <= max; }); });
+  }
+  // 這一段能不能講冷知識（不是保證段、試玩鈕的時候）：這一趟 < maxTrip、全店間隔 ≥gap、這次來還沒講過
+  function tvGate(info) {
+    if (tvTrip().n >= (+TVC('maxTrip', 3) || 0)) return false;
+    if ((UI.tvGap == null ? Infinity : UI.tvGap) < (+TVC('gap', 3) || 0)) return false;
+    return (info.cats || []).indexOf('trivia') < 0;
+  }
   function crowdChat(who, info) {
     info = info || {};
+    // 冷知識：保證段（第一次點熟客）、試玩鈕要 trivia.json：還沒載到就先載（2.5 秒逾時；失敗＝照舊講、不記 first）
+    var rg = who !== 'owner' && who !== 'passer' && !!(C.regulars || {})[who];
+    if (rg && tvOn() && !info.busy && !UI.trivia && save && (!tvReg().first || (UI.tvForce && UI.tvForce.who === who)))
+      return loadTrivia().then(function () { return crowdChatNow(who, info); });
+    return crowdChatNow(who, info);
+  }
+  function crowdChatNow(who, info) {
     var K = W.DipCrowdCore; if (!K || typeof K.chatPick !== 'function' || !save) return null;
     var R = C.regulars || {}, reg = regsOf(), r = save.run, night = !!r && UI.screen === 'night';
     if (who !== 'owner' && who !== 'passer' && !R[who]) return null;
@@ -7330,6 +7611,21 @@
     else { m = reg.met[who] || null; seen = m ? m.seen : {}; ctx.met = !!m; ctx.talks = m ? m.talks : 0; ctx.againAt = m ? m.againAt : ''; ctx.runTag = runTag; }
     if (info.busy) ctx.cat = 'busy';
     var expert = !!(R[who] && R[who].expert);
+    // 冷知識（v6 第 4 段）：保證段／試玩鈕／過了閘門才找卡；找到＝ctx.trivia＋權重（C.trivia.w／wz）＋那張的開場收尾句（{album} 先填好）
+    var tvx = null, tvLines = [];
+    if (tvOn() && R[who] && !info.busy && UI.trivia) {
+      var force = UI.tvForce && UI.tvForce.who === who ? UI.tvForce : null, first = !tvReg().first;
+      if (force) UI.tvForce = null;
+      if (force || first || tvGate(info)) tvx = tvPick(who, info, { first: first && !force, src: force ? force.src : null, force: !!force });
+      if (tvx) {
+        tvx.first = first && !force; tvx.force = !!force;
+        tvLines = tvPool(who, tvx.id);
+        var T0 = Object.assign({}, K.DEF && K.DEF.talk, (C.crowd && C.crowd.talk) || {}), Tw = +TVC('w', 15) || 0, Tz = +TVC('wz', 25) || 0;
+        T0.w = Object.assign({}, T0.w || {}, { trivia: Tw }); T0.expert = Object.assign({}, T0.expert || {}, { trivia: Tz });
+        ctx.talk = T0;
+        ctx.trivia = { src: tvx.src, first: tvx.first, force: tvx.force, againP: +TVC('againP', 0.25), outP: +TVC('outP', 0.5) };
+      }
+    }
     // 架上（shelf）：他停那箱架上的一張；只講那張的專輯名、藝人（不說稀有度、星數、剋誰；§5.6）
     var bins = r && r.shop && r.shop.bins, shelf = info.bin && bins && Array.isArray(bins[info.bin]) ? bins[info.bin].filter(function (id) { return !!card(id); }) : [];
     if (shelf.length) {
@@ -7338,7 +7634,7 @@
     }
     var pick = function (kc) {
       var v = Object.assign({}, kc ? kc.vars : {}, vars);
-      return K.chatPick({ who: who, pool: chatPool(pool, v), seen: seen, n: reg.n, ctx: Object.assign({}, ctx, kc ? { card: kc } : {}) });
+      return K.chatPick({ who: who, pool: tvLines.length ? chatPool(pool, v).concat(tvLines) : chatPool(pool, v), seen: seen, n: reg.n, ctx: Object.assign({}, ctx, kc ? { card: kc } : {}) });
     };
     var done = function (res, kc) {
       if (!res || !res.lines || !res.lines.length) return null;
@@ -7354,6 +7650,25 @@
       UI.chatDirty = true;
       var v = Object.assign({}, kc ? kc.vars : {}, vars), out = [];
       var quote = null;
+      if (res.mode === 'trivia' && tvx) {
+        // 冷知識段：開場（保證段＝hello 第 1 泡＋開場）→ 冷知識 1–2 泡（quote 泡、小字「《專輯》・站名」）→ 收尾；講的時候他手上拿著那張（hold）
+        var tq = tvx.item.t.map(function (t) { return { text: t, quote: true, src: tvSrcText(tvx.id, tvx.item.src) }; });
+        res.lines.forEach(function (l, i) {
+          if (tq && i === res.quoteAt) { out = out.concat(tq); tq = null; }
+          chatTexts(l).forEach(function (t) { out.push({ text: chatFill(t, v) }); });
+        });
+        if (tq) out = out.concat(tq);
+        if (!tvx.force) {
+          var tv = tvReg();
+          tv.said = tvx.said.filter(function (x) { return x !== tvx.id + '#' + tvx.k; }).concat([tvx.id + '#' + tvx.k]).slice(-(+TVC('ring', 400) || 400));
+          tv.first = true;
+          var tp = tvTrip(); tp.cards[tvx.id] = true; if (!tvx.first) tp.n++;
+          UI.tvGap = 0;
+        }
+        UI.tvLast = { who: who, id: tvx.id, k: tvx.k, src: tvx.src, first: !!tvx.first, force: !!tvx.force, cat: res.cat };   // 測試、試玩面板用
+        return { bubbles: out, cat: res.cat === 'hello' ? 'hello' : 'trivia', hold: tvx.id };
+      }
+      if (R[who] && !info.busy && tvOn()) UI.tvGap = (UI.tvGap == null ? +TVC('gap', 3) : UI.tvGap) + 1;   // 全店熟客聊過幾段（兩段冷知識之間的間隔）
       if (res.mode === 'lore' && kc && kc.quotes) {
         quote = { text: kc.quotes[Math.min(kc.quotes.length - 1, Math.floor(K.hash01(reg.n + '#zhoujie#q') * kc.quotes.length))], quote: true,
           src: chatFill((C.crowdUi && C.crowdUi.src) || '{artist}', { artist: kc.artist }) };
@@ -7419,8 +7734,11 @@
       met[id] = { talks: nn(e.talks), againAt: typeof e.againAt === 'string' && e.againAt.length <= 40 ? e.againAt : '', seen: cats(e.seen) };
     });
     var sn = obj(o.seen), en = obj(o.enc);
-    return { v: 1, n: nn(o.n), met: met, seen: { passer: ids(sn.passer), owner: cats(sn.owner) },
+    var out = { v: 1, n: nn(o.n), met: met, seen: { passer: ids(sn.passer), owner: cats(sn.owner) },
       enc: { offered: nn(en.offered), fought: nn(en.fought), won: nn(en.won), lost: nn(en.lost) } };
+    // v6 第 4 段冷知識：tv＝{ first（第一次點熟客的保證段講過了）, said（講過的條目 '卡 id#k'，≤400）}；舊檔沒有＝不加（用到才建，C.trivia 關著＝存檔形狀照舊）
+    if (o.tv != null) { var tv = obj(o.tv); out.tv = { first: tv.first === true, said: (Array.isArray(tv.said) ? tv.said : []).filter(function (x) { return typeof x === 'string' && x.length <= 300; }).slice(-400) }; }
+    return out;
   }
   // iOS < 15.4 沒有 svh：100vh 會比可視區高。改用可視高。
   function svhFallback() {
@@ -8166,6 +8484,7 @@
     E = W.DipLabEngine; C = W.DipLabContent;
     if (!E || !C || !app() || !E.newRun) { if (app()) app().innerHTML = '<div class="lb-boot">載入失敗，請重新整理。</div>'; return; }
     apexBoot();
+    s4Boot();                                          // v6 第 4 段：冷知識（?trivia=0 關）、新發燒配件（?gear2=0 關）的退回開關；要在 loadSave 之前（讀檔照開關收掉新配件）
     giftBoot();
     facBoot();                                         // 第 D 波棒二：三流派（?fac=1）
     lineupBoot();                                      // 第 I 波 I-2：上場＋耐聽（施工期間 ?lineup=1；要在 loadSave 之前：讀檔整理照 content 的開關）
