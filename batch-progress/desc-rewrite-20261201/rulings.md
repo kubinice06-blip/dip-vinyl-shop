@@ -1333,3 +1333,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-042.json`；30 鍵 `wrangler@4 kv bulk put --remote` Success；約 90 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
+
+## rw-069（30 張，經典度≥4：311、5uu's、6LACK、702、808 State、8Ball & MJG 2、:Of the Wand & the Moon:、:wumpscut:、A Filetta、APBS、A Silver Mt. Zion、ATCQ 2、AWVFTS、A$AP Rocky、a-ha、A. R. Rahman、A.R. Kane、Aaliyah 2、Ab-Soul、Abbey Lincoln、Abbhama、Abdel Halim Hafez、Abdullah Ibrahim 2、AC/DC 2、ASMF Chamber Ensemble）— r35（claude/desc-rewrite-r35）
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋11＝35 次；none 0（Ibrahim《Africa - Tears and Laughter》story none）。AllMusic、Sputnik、Prog Archives、Qobuz 403；**Discogs API 本日回 401**（不再是免 token 突破口，rw-070 起派工詞註明不用）。
+- **主線補查**（WebSearch 6 次，facts 標【主線補查】）：Abbey Lincoln（Jazz Journal Andy Hamilton：Freedom Now 續作、唱在拍子後、Bessie Smith 式藍調、Dolphy 四樣樂器）→ story／sound ok；Ab-Soul（XXL、Exclaim、AllHipHop：Digi+Phonics、陰森與靈魂味、AM 電台靈魂樂）→ sound ok；Ibrahim《Africa》、A Filetta、A Silver Mt. Zion、702 搜尋無新增。**702、A Filetta、Ibrahim《Africa》、Abdel Halim、ASMF Mendelssohn 薄寫上線。**
+- 事實裁定：Abdel Halim《La Takzebi》身分（1975？是否單曲長版）釘不到，只寫歌曲來歷與 1962 首唱；Bombay 不寫發行日（舊稿 3/10 是上映日）、無台灣通行片名用原名；ASMF 不寫「為八重奏成立」與創立年；Abbhama 寫「1978 年錄成」、不寫借用名單；AC/DC 不寫榜位認證；舊稿查無出處的 6LACK 5000 美元、8Ball 榜位金唱片、:wumpscut: Pipeline DJ、5uu's 1984 組團、a-ha 初版 300 張等一律不寫；Ibrahim《Water》不寫改名流亡傳記。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 8 處，改動檔 `review-rw-069.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 808 State《Ex:El》 | 「Björk 主動找上曼徹斯特」→「找上 808 State」 | 主詞錯置 |
+| AC/DC《Let There Be Rock》 | 「要了一整張吉他 riff」→「錄出」 | 語意不明 |
+| :Of the Wand & the Moon: | 第二句補《:Emptiness:Emptiness:Emptiness:》；刪「以長年樂迷身分」「長曲裡還有取樣人聲與軍樂式打擊」 | QA 無《》；壓回 240 |
+| AWVFTS | 第二句補《A Winged Victory for the Sullen》；刪柏林教堂與廣播大樓 | QA 無《》；壓字數 |
+| ASMF Mendelssohn | 《弦樂八重奏》《弦樂五重奏》補《》 | rw-048 前例 |
+| A Silver Mt. Zion | 句讀；**QA「無《》」留殘**——盤名 86 字，補全名後 255 字以上，照 Scott Ross 前例不硬加 | 字數 |
+
+其餘逐張四問無改，研究稿逐條對過：饒舌搖滾雷鬼與 Ron Saint Germain、Kerman 三人重組與 Bob Drake、五年舊約與 trap 化 R&B、Missy 寫給 TLC、Björk 即興人聲與七九和弦、T-Mix 一人製作、Stax 取樣與 MC Breed、盧恩與營火田野錄音、德語配音取樣與 Skinny Puppy、蕨類團名、Death By Audio 踏板、愛犬 Wanda、團內化學已死與 The Ummah、洗腎與 Q-Tip 家錄音室、角色互換與大鋼琴、取樣不肯刪、老合成器等半小時與 Fairlight、Ratnam 沉默五分鐘與 Jaijaiwanti、dream pop 一詞、拍吸血鬼片與 Static Major、與 Kelly 切割與 Timbaland、女友過世與 SOPA、Freedom Now 續作、印尼最佳專輯榜與卡帶、Najat 先唱、斯圖加特四重奏、Ekaya 七重奏、Beany and Cecil 台詞、Albert Studios 兩週、16 歲八重奏。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-069.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
