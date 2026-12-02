@@ -2992,3 +2992,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+
+## rw-135（30 張，經典度≥4：Max Romeo、Vengerov、Maxine Brown、Maxïmo Park、Maze 4、Mazhar ve Fuat、Mazzy Star、MC5、McCoy Tyner 3、Mdou Moctar、Me'Shell 2、Meat Loaf 2、Medhane、Medicine、mei ehara、Melanie Martinez、Melody Gardot、Melody's Echo Chamber、Melvin Sparks、Melvins、Memphis Minnie、Memphis Slim、Mercan Dede）— r68（claude/desc-rewrite-r68）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋10＝30 次；none 0。AllMusic、Qobuz、Gramophone、Natalie、Tower 403，Discogs API 401。
+- **主線補查**（extended WebSearch 5 次＋curl，facts 標【主線補查】）：mei ehara《Sway》（TAP the POP、カクバリズム特設頁、HMV：辻村豪文首次製作、保留宅錄 demo 改成極簡帶律動編曲、歌聲透明帶混濁）→ story、sound ok；Melvin Sparks（AllMusic Unterberger、Dusty Groove：最帶藍調味的 soul-jazz 吉他、Spencer 管風琴）→ sound ok；Peace Beyond Passion（SoulBounce、AllMusic、Written in Music）→ sound ok；Max Romeo（Reggae-Vibes、AllMusic、Duff Guide）→ story、sound ok；Maze《Golden Time of Day》（AllMusic Henderson：不追 disco、平滑悠閒）→ sound ok。**薄寫上線**：Maze《Inspiration》《Joy and Pain》、Maxine Brown、Mazhar ve Fuat 聲音，Medhane、Memphis Minnie 故事。
+- 事實裁定：Mazhar ve Fuat 正文寫 1973（研究稿：土文維基、Shadoks；**卡單 year 1971 疑誤，待店主處理，未改 seed**），不寫 Aşık Veysel、四張 45 轉、出海；Maze 不寫 Lowry 取團名與費城組團年（兩說矛盾）；《Joy and Pain》只寫 Rob Base 套用副歌，不寫 ATCQ；Mazzy Star 不寫滾石星等（舊稿兩星錯，實為三星）與認證；Maxïmo Park 不寫 lo-fi 鼓機（鼓為真人）；Vengerov 鎖 1994/5 Abbey Road、Rostropovich／LSO，不寫 Gramophone 兩項；Meat Loaf 舊稿 Clive Davis、自掏腰包、522 週、多倫多被偷、Crosby 版稅不寫；Medhane 不寫 Medslaus／Navy Blue；Medicine 舊稿廠牌印刷整段不要；Mdou Moctar 不寫「首度推進西方廠牌」「後台一次錄完」；Memphis Minnie 不寫 Broonzy 引言；Memphis Slim《Gate of Horn》寫錄音室專輯（PopMatters；Analog Planet 說現場，採前者）；Gardot 不寫車禍、葛萊美；Melanie Martinez 不寫《The Voice》與首週銷量；Mercan Dede 不寫「四元素系列」、Globalfest。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張 11 處，改動檔 `review-rw-135.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Maxine Brown 精選 | 「這是英國 Kent 1990 年發行的精選，收的是」→「《Oh No Not My Baby》是英國 Kent 1990 年發行的精選，收」；刪「Brown 出身福音團，」 | QA 無《》；壓字數 |
+| Maze 首張 | 「錄成這張首作。Frankie Beverly 寫了」→「錄成首作《Maze featuring Frankie Beverly》。Beverly 寫了」；刪「專輯拿下樂團第一張金唱片。」 | QA 無《》；壓字數 |
+| Mazhar ve Fuat | 「這是 Mazhar Alanson」→「《Türküz Türkü Çağırırız!》是 Mazhar Alanson」；刪「勸他們的是廠牌的 Ergin Bener，」 | QA 無《》；壓字數 |
+| Mazzy Star | 「這是 Mazzy Star 1993 年」→「《So Tonight That I Might See》是 Mazzy Star 1993 年」；刪「別處有 slide 吉他與弦樂；」 | QA 無《》；壓字數 |
+| Memphis Minnie | 「1934–35 年分手後，她在」→「之後她在」 | 與鉤子重複講拆夥 |
+| Meat Loaf《Bat Out of Hell II》 | 鉤子「一本歌詞本被偷」→「Jim Steinman 的歌詞本被偷」；正文「由 Jim Steinman」→「由 Steinman」 | 研究稿：被偷的是 Steinman 的歌詞本 |
+
+其餘逐張四問無改，研究稿逐條對過：AllMusic 製作人換多位／文化訊息串起、Classical Music 夜曲拉近 adagio 與華彩流連、門廊聽孩子跳繩、Epworth／Warp 與水星獎入圍、Henderson 流行電台不理仍拿金唱片、Bogalusa Studio in the Country 與「可能最好」、標題曲 1989 英國重發第 57、Gaye 建議改名、Ergin Bener 勸改土耳其語、Roback 只關心故事、Landau 與 Marcus「缺低音」、東京獨奏悼 Coltrane、Nicholson 原音 Steinway、Inception 右手抒情與 Effendi、巡演空檔短場次與 highlife 式雙吉他、聖經書卷曲名與 Albumism neo soul、Rundgren 戲仿 Springsteen 與 A.V. Club 摩托車吉他、Time 音牆與雪橇鈴、Quietus「full-thought」、Laner 卡式四軌、辻村首次製作、童年愛哭被取笑、Mendoza 豎琴弦樂、Flying Lotus 錄音時間與動脈瘤延後、PopMatters Drop-D 車禍聲、Melrose 監製轉都會、PopMatters Murphy 短爆發獨奏、Womex 水環繞的伊斯坦堡、Christgau 慢而自白與 Coleman 鋼琴蓋過貝斯。QA 殘留：Vengerov 盤名是曲目名，照前例不加《》；Peace Beyond Passion 鉤子「曲名」為 QA 誤判（講的是曲名嵌聖經書卷的概念，非曲名體例雜項）。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-135.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
