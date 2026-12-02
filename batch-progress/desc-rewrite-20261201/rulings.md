@@ -900,3 +900,25 @@
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-038.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
 - 本工作階段（r19）WebSearch 合計 63 次（研究層 rw-037 36、rw-038 25，主線 2）。
+
+## rw-045（30 張，經典度≥4：Keith Jarrett Standards Trio 2、Kendrick Lamar 4、Kenny Burrell 2、Ketama／Toumani Diabaté／Danny Thompson、Killing Joke 2、King Crimson 3、King Diamond 2、KISS 4、Koes Bersaudara、Koes Plus 2、Koffi Olomidé、Kraftwerk、Kris Kristofferson、Zimerman、Kyuss、Lana Del Rey、Laurie Anderson）— r23（claude/desc-rewrite-r23）
+
+- 研究：3 支 Sonnet，WebSearch 7＋9＋8＝24 次；none 0。AllMusic、Pitchfork、NPR、Slant 403／封鎖；Billboard 付費牆。
+- **主線補查**（英文維基 raw，不吃搜尋額度；維基 API 被 429 限流，改 index.php?action=raw）：《good kid, m.A.A.d city》（Digi+Phonics 內部製作、回到 Compton）、《DAMN.》（〈HUMBLE.〉原為 Gucci Mane、〈DNA.〉先清唱再做伴奏、倒放曲序預先設計）、《GNX》（Sounwave／Antonoff、錄 80–100 首、1987 Buick GNX 與父親）→ story 升 ok；《Mr. Morale》TDE 最後一張／pgLang 第一張由 GNX 條目證實（研究層原判查無出處）。《"Them"》《Alive!》《KISS》sound 維基無新增，依研究稿寫製作手法與編制；Koffi、Koes Bersaudara、Koes Plus 2、Zimerman 故事或聲音薄寫。
+- 事實裁定：Koffi Olomidé 年份寫 1992（維基；AllMusic／Fnac 1994 為再發）；GKMC 不寫真爸媽語音留言、Sherane、洗禮、滾石第一、Billboard 十年；GNX 不寫串流數字、不以 Drake 為主體；Songhai 不寫「三個佛朗明哥家族」；On View 不寫 Tina Brooks 曲數；Killing Joke 首作不寫 dub；Jarrett《My Foolish Heart》不寫 stride 為定論；Larks' Tongues 長笛只在〈Exiles〉、Muir 離團原因不斷言；《Red》不寫 Cross 解僱細節、Pitchfork 名次、Cobain；《Starless》不寫「唱片公司不知情」；《Abigail》不寫 Mercyful Fate 解散月份；《"Them"》不寫取血細節與發行日；《Alive!》不斷言「只有鼓沒動」、不寫 900 萬；Koes Plus 鼓手 Murry 是團員（舊稿說外人錯）；Big Science 不寫 Harmonizer、自資一千張；Zimerman 不寫廂型車與錄音日期；Kyuss 不寫 Goss 與 Masters of Reality 的關係。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 處，改動檔 `review-rw-045.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jarrett《Standards, Vol. 2》 | 刪「是三人首次同進錄音室」；第二句補《Standards, Vol. 2》；刪「聽來扎實分明」壓回 239 字 | 研究稿同條記三人 1977 年已合錄 Peacock《Tales of Another》，「首次同進錄音室」自相矛盾；全文無《》 |
+| Jarrett《My Foolish Heart》 | 「這是 Keith Jarrett、Gary Peacock 與 Jack DeJohnette 標準曲三重奏」→「《My Foolish Heart》是 Keith Jarrett 標準曲三重奏」；後文 Peacock、DeJohnette 首見補全名 | 全文無《》 |
+| Burrell《On View at the Five Spot Cafe》 | 第二句補《》並改「1959 年的演出」；陣容句、鉤子、Blakey 句壓字數至 240 | 全文無《》、補後超字數 |
+| Lana Del Rey《NFR!》 | 「片名戲仿」→「盤名戲仿」 | 專輯不是電影 |
+
+其餘逐張四問無改，研究稿逐條對過：擱了六年的蒙特勒現場、沒排練兩天半三張、倒放曲序、逃離 Compton 的孩子、GNX 與父親、心理治療兩半、Blue Note 聲音的代表、75 席咖啡館、kora 像非洲話唱的 soleá、同房演奏幾乎不補錄、柏林是冷的地方、Muir 鋸琴鎖鏈與寺院、發行前兩週解散、現場錄音抹掌聲、1845 古宅、茶壺與血、回錄音室補出來的現場、十二弦開唱的〈Black Diamond〉、Ace 躺地板唱、戲院錄回四人硬搖滾、獄卒寫進歌、長笛風鈴鈴鐺、首作慢熱成最暢銷、tcha-tcho、人機共生、嗓子被嫌、蕭邦大賽十多年後、汽油發電機、戲仿 Rockwell、八小時舞台作品。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-045.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
