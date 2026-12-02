@@ -118,11 +118,6 @@
     "block": "sound"
    },
    {
-    "text": "編制為 Max Cavalera 主唱與節奏吉他、Andreas Kisser 主奏吉他、Igor Cavalera 鼓，貝斯為 Paulo Jr. 加入前的陣容（貝斯由 Paulo 之前的 Max 兼任之說未證實，不寫）。",
-    "src": "https://en.wikipedia.org/wiki/Beneath_the_Remains",
-    "block": "sound"
-   },
-   {
     "text": "Max 在 1997 年再版小冊中說，這張是樂團「真正找到自己風格」的專輯。",
     "src": "https://en.wikipedia.org/wiki/Beneath_the_Remains",
     "block": "story"
@@ -136,6 +131,11 @@
     "text": "Decibel 2013 年 1 月將它選入 Hall of Fame；原版封面畫作後來被 Obituary 拿去做《Cause of Death》封面。",
     "src": "https://en.wikipedia.org/wiki/Beneath_the_Remains",
     "block": "after"
+   },
+   {
+    "text": "Max Cavalera 主唱兼節奏吉他、Andreas Kisser 主奏吉他、Igor Cavalera 鼓；維基未提吉他音色或唱法細節。",
+    "src": "https://en.wikipedia.org/wiki/Beneath_the_Remains",
+    "block": "sound"
    }
   ],
   "coverage": {
@@ -143,7 +143,7 @@
    "story": "ok",
    "sound": "thin"
   },
-  "notes": "舊稿預算「8000 美元估、最後近 16000，差額由廠牌與 Max 預支版稅分攤」：維基只證實預算 8000、最終近兩倍，版稅預支沒查到出處，不要寫。「Scott Burns 與他們自己共同製作」維基寫 Burns 製作兼工程，寫作時只寫 Burns 製作。第三條 sound 的貝斯那條是我加的警示，勿入稿。sound 具體描述只有 Rivadavia 一句與風格對照，缺吉他音色／鼓法的樂評原文；沒另做搜尋（預算留給其他卡）。"
+  "notes": "舊稿預算「8000 美元估、最後近 16000，差額由廠牌與 Max 預支版稅分攤」：維基只證實預算 8000、最終近兩倍，版稅預支沒查到出處，不要寫。「Scott Burns 與他們自己共同製作」維基寫 Burns 製作兼工程，寫作時只寫 Burns 製作。sound 具體描述只有 Rivadavia 一句與風格對照，缺吉他音色／鼓法的樂評原文；沒另做搜尋（預算留給其他卡）。"
  },
  {
   "key": "sepultura|arise",
@@ -244,7 +244,7 @@
     "block": "sound"
    },
    {
-    "text": "Max 稱〈Biotech Is Godzilla〉是「純 hardcore」，歌詞由 Jello Biafra 提供（Max 想要一首反納粹歌，Biafra 的構想來自他參訪 Eco '92）；整張的方針按 Max 的話是「diversity was the key」。",
+    "text": "Max 稱〈Biotech Is Godzilla〉是「純 hardcore」；這首是 Max 想要一首反納粹歌時，由 Jello Biafra 提議、靈感來自 Biafra 參訪 Eco '92；Max 說整張的關鍵是「diversity was the key」。",
     "src": "https://en.wikipedia.org/wiki/Chaos_A.D.",
     "block": "sound"
    },
@@ -279,7 +279,7 @@
    "story": "ok",
    "sound": "ok"
   },
-  "notes": "舊稿「Refuse/Resist 部分段落在 Chepstow Castle 錄成」：維基寫的是〈Kaiowas〉在 Chepstow Castle 廢墟錄成，舊稿搞錯曲名。舊稿「南威爾斯」對（Rockfield）。我在 Biotech 那條寫成 Biafra 供歌詞，維基原文是「由 Jello Biafra 建議（suggested）」，寫作時只能說靈感來自 Biafra，不可說他寫詞；Dead Kennedys cover 之說我的卡單提示不成立，勿寫。Xavante 維基未提。"
+  "notes": "舊稿「Refuse/Resist 部分段落在 Chepstow Castle 錄成」：維基寫的是〈Kaiowas〉在 Chepstow Castle 廢墟錄成，舊稿搞錯曲名。舊稿「南威爾斯」對（Rockfield）。Biotech 一條維基只說 Biafra 提議，寫作時不可說他寫詞；Dead Kennedys cover 之說我的卡單提示不成立，勿寫。Xavante 維基未提。"
  },
  {
   "key": "shania twain|come on over",
@@ -343,5 +343,315 @@
    "sound": "ok"
   },
   "notes": "舊稿榜位銷量（Billboard 200 最高 2、50 週鄉村榜冠軍、RIAA 雙鑽、全球 4000 萬）本次未重新查證，寫作時請少用；「12 支單曲」「從未登上 Billboard 200 榜首」同樣未查。舊稿「Mutt Lange 資歷 AC/DC、Def Leppard」屬常識但本次沒取來源。維基頁只讀了前 10 萬字。搜尋 0 次（只用維基）。"
+ },
+ {
+  "key": "shellac|at action park",
+  "artist": "Shellac",
+  "album": "At Action Park",
+  "facts": [
+   {
+    "text": "1994 年由 Touch and Go 發行，Shellac 首張錄音室專輯（之前只有 1993 年兩支單曲）；Steve Albini（吉他、主唱）、Bob Weston（貝斯）、Todd Trainer（鼓）三人。",
+    "src": "https://en.wikipedia.org/wiki/At_Action_Park",
+    "block": "what"
+   },
+   {
+    "text": "Albini 此前待過 Big Black 與 Rapeman，兩團都是 noise rock 三人編制；Albini 與 Weston 本身都是錄音工程師，偏好稀疏的類比聲音、少疊錄、講究麥克風位置與器材選擇。",
+    "src": "https://en.wikipedia.org/wiki/Shellac_(band)",
+    "block": "what"
+   },
+   {
+    "text": "1994 年 3 月錄於倫敦 Southern Studios 與法國 Noyant-la-Gravoyère 的 Black Box，由 Shellac 自己製作。",
+    "src": "https://en.wikipedia.org/wiki/At_Action_Park",
+    "block": "story"
+   },
+   {
+    "text": "Greg Kot 的樂評指出旋律從屬於 groove 與動態，人聲只是混音裡的一件樂器；Albini 的吉他用於色彩與質地，而不是主奏，並稱錄音工程「extraordinary」。",
+    "src": "https://en.wikipedia.org/wiki/At_Action_Park",
+    "block": "sound"
+   },
+   {
+    "text": "Guitar World 的 David Grad 形容節奏組精準，吉他不斷湧出銳利的金屬聲（「storm after storm of skittering sonic steel」）。",
+    "src": "https://en.wikipedia.org/wiki/At_Action_Park",
+    "block": "sound"
+   },
+   {
+    "text": "Sputnikmusic 的樂評稱 Albini 的 riff 刮耳、金屬質、極度刺耳；鼓脆而鮮明，對上 Weston 厚而粗粒的貝斯 groove；整張變化不多，但聲音獨特，一致反而成了優點。",
+    "src": "https://sputnikmusic.com/album/17522/Shellac-At-Action-Park/",
+    "block": "sound"
+   },
+   {
+    "text": "評者另有「方塊狀、稜角分明、帶點 techno 般機械感，但錄音溫暖」的說法（Clark）。",
+    "src": "https://en.wikipedia.org/wiki/At_Action_Park",
+    "block": "sound"
+   },
+   {
+    "text": "Shellac 夥伴愛用鋁製琴頸的 Travis Bean 吉他與 Interfax Harmonic Percolator 失真踏板，Albini 用銅製彈片。",
+    "src": "https://en.wikipedia.org/wiki/Shellac_(band)",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 的 Mark Deming 說歌詞仍離不開「性、暴力與反社會行為」，是 Big Black 時期的延續。",
+    "src": "https://en.wikipedia.org/wiki/At_Action_Park",
+    "block": "story"
+   },
+   {
+    "text": "AllMusic 給 4 顆星；Fact 雜誌 2012 年將它列為 1990 年代第 18 名，稱讚其稜角分明、既注定失敗又驅動前進的感覺；Russian Circles 的 Mike Sullivan 說這張影響了他的吉他演奏。",
+    "src": "https://en.wikipedia.org/wiki/At_Action_Park",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "舊稿「封套是手工壓印的假遊樂園地圖、觸電急救文字取自 Weston 舊電子學課本」本次沒查到出處，封套本也屬雜項不用。舊稿「全類比、不疊錄、無客串」：維基只說偏好少疊錄，不要寫「不疊錄」成斷言。「第三個樂團」Big Black、Rapeman、Shellac 順序對。Pitchfork 被擋、未取得。故事塊偏薄：搜尋 2 次（英文樂評），未見訪談；Albini 本人錄音說法以間接來源為主。"
+ },
+ {
+  "key": "shellac|1000 hurts",
+  "artist": "Shellac",
+  "album": "1000 Hurts",
+  "facts": [
+   {
+    "text": "2000 年 8 月 8 日由 Touch and Go 發行，Shellac 第四張錄音室專輯（接在 1998 年《Terraform》之後），1998–1999 年錄於 Albini 在芝加哥的 Electrical Audio，全程用類比盤帶。",
+    "src": "https://en.wikipedia.org/wiki/1000_Hurts",
+    "block": "what"
+   },
+   {
+    "text": "樂團在宣傳文案裡說這張「比上一張更惡毒」（more mean-spirited），沒有《Terraform》那種長達 12 分鐘的歌，最長一首 5:44；而且「Todd sings」，鼓手 Todd Trainer 也唱了。",
+    "src": "https://en.wikipedia.org/wiki/1000_Hurts",
+    "block": "story"
+   },
+   {
+    "text": "NME 的樂評把它視為《Terraform》情感死胎之後 Albini「靈魂的重新點燃」。",
+    "src": "https://www.piccadillyrecords.com/20523/Shellac-1000-Hurts-Touch-And-Go",
+    "block": "after"
+   },
+   {
+    "text": "Ink 19 的 TJ Stankus：Albini 的吉他「聽起來正是吉他不該有的聲音」；有些歌就圍著同一個每拍重複的吉他刷弦寫成；幾乎不疊錄、演奏克制，歌多半短而攻擊性強；沒人真的會唱，但為 Spartan 般的力量添了「raw anger」。",
+    "src": "https://ink19.com/2000/11/magazine/music-reviews/shellac",
+    "block": "sound"
+   },
+   {
+    "text": "Dallas Observer 形容像「音波大鎚」，結合 Fugazi 的精準與 Jesus Lizard 的原始怒氣。",
+    "src": "https://www.dallasobserver.com/music/out-there-6394233",
+    "block": "sound"
+   },
+   {
+    "text": "開場有仿 Magnetic Reference Laboratory 校準盤帶上的報讀口白；標題指 1000 Hz 正弦波（錄音測量常用）；封面致敬 Ampex 盤帶盒——這些與樂團的類比迷戀有關，但屬概念雜項，只可一句帶過。",
+    "src": "https://en.wikipedia.org/wiki/1000_Hurts",
+    "block": "story"
+   },
+   {
+    "text": "樂評：Pitchfork 8.3、NME 4.5/5、The Guardian 4/5、AllMusic 4/5（Andy Kellman）、Rolling Stone 2/5；Rockfeedback 2009 年選為十年最佳；Savages 的 Jehnny Beth 說這張讓她「想當貝斯手」。",
+    "src": "https://en.wikipedia.org/wiki/1000_Hurts",
+    "block": "after"
+   },
+   {
+    "text": "Albini 與 Weston 都是全職錄音工程師，樂團因此長年慢速創作，兩張專輯隔得很開。",
+    "src": "https://en.wikipedia.org/wiki/Shellac_(band)",
+    "block": "story"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "舊稿「封面仿 Ampex 盤帶紙盒」「開場口白模仿校準盤帶」維基有；「Prayer to God」歌詞本次未查證，勿寫細節；「Billboard Top Heatseekers 第 49」維基有。Albini 的 1998–1999 兩年錄音在 Electrical Audio 為搜尋摘要來源。注意：AllMusic 評分各來源不一（維基表 4/5、搜尋摘要稱 1 星），別寫。NME 原文 403、Pitchfork 被擋，鼓與貝斯的具體描述缺。搜尋 2 次，已盡。"
+ },
+ {
+  "key": "shpongle|tales of the inexpressible",
+  "artist": "Shpongle",
+  "album": "Tales of the Inexpressible",
+  "facts": [
+   {
+    "text": "2001 年 7 月 1 日發行，Shpongle 第二張專輯，接續 1999 年《Are You Shpongled?》；英國由 Twisted Records、美國由 Kinetic/BMG 發行。",
+    "src": "https://en.wikipedia.org/wiki/Tales_of_the_Inexpressible",
+    "block": "what"
+   },
+   {
+    "text": "Shpongle 的名字出自 Raja Ram：中期 1990 年代在 Glastonbury 有人問他感覺如何，他答「I'm… shpongled」；後來他與 Simon Posford 在印度看日蝕，想用音樂捕捉那種夢境般的體驗。",
+    "src": "https://thatmusicmag.com/shpongle-tales-of-the-inexpressible-2001/",
+    "block": "story"
+   },
+   {
+    "text": "錄於 Posford 在多塞特的 Hallucinogen Sound Labs 工作室，由 Posford 與 Raja Ram 製作。",
+    "src": "https://en.wikipedia.org/wiki/Tales_of_the_Inexpressible",
+    "block": "story"
+   },
+   {
+    "text": "Raja Ram 吹長笛並演奏西班牙與東亞樂器；Posford 負責編程、古典吉他、合成器與貝斯；另有大提琴與原聲貝斯（Harry Escot）、原聲吉他（Pete Callard）與兩位女聲 Michele Adamson、Abigail Gorton。",
+    "src": "https://en.wikipedia.org/wiki/Tales_of_the_Inexpressible",
+    "block": "sound"
+   },
+   {
+    "text": "That Music Magazine 的 Geno Thackara 描述：開場是尖細的西班牙吉他，接著是輕盈跳動的 tabla、怪異的人聲、氛圍大提琴與長笛、老電影取樣、土耳其詠唱；節奏聽起來像從土裡長出來而不是編程出來的。",
+    "src": "https://thatmusicmag.com/shpongle-tales-of-the-inexpressible-2001/",
+    "block": "sound"
+   },
+   {
+    "text": "取樣包括：Terence McKenna 講座（〈A New Way to Say 'Hooray!'〉）、《侏羅紀公園：失落的世界》的恐龍聲與《Forbidden Planet》對白（〈Shpongleyes〉）、取自取樣 CD 的 merengue 銅管與加速的 Ella Fitzgerald 人聲（〈My Head Feels Like a Frisbee〉）、土耳其人聲（〈Around the World in a Tea Daze〉）。",
+    "src": "https://en.wikipedia.org/wiki/Tales_of_the_Inexpressible",
+    "block": "sound"
+   },
+   {
+    "text": "Thackara 稱銅管（mariachi 風）被數位處理成像 rave 曲一樣重擊；整體「該是團亂卻成立」，聽感「怪異地陌生又熟悉」。",
+    "src": "https://thatmusicmag.com/shpongle-tales-of-the-inexpressible-2001/",
+    "block": "sound"
+   },
+   {
+    "text": "Apple Music 簡介說它比首作拓寬了調色盤，加入佛朗明哥吉他、非洲鼓與拉丁元素。",
+    "src": "https://music.apple.com/us/album/5296669",
+    "block": "sound"
+   },
+   {
+    "text": "〈Dorset Perception〉曲名呼應 Aldous Huxley《The Doors of Perception》；背面把〈Room 23〉印成「Room 2ॐ」。",
+    "src": "https://en.wikipedia.org/wiki/Tales_of_the_Inexpressible",
+    "block": "story"
+   },
+   {
+    "text": "2018 年 2 月 26 日推出重新母帶的超級豪華版。",
+    "src": "https://en.wikipedia.org/wiki/Tales_of_the_Inexpressible",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿「1996 年 Posford 與 Raja Ram 在薩里湊成」「同月在日本 Solstice 音樂祭首演」「Raja Ram 繪製水彩插畫」本次均未查證，勿用；舊稿稱「曲子全在 Posford 工作室寫成」維基寫 Hallucinogen Sound Labs 在多塞特。psybient 為維基分類，無具名樂評使用。維基頁無具名樂評；AllMusic 403。搜尋 1 次。"
+ },
+ {
+  "key": "silver jews|american water",
+  "artist": "Silver Jews",
+  "album": "American Water",
+  "facts": [
+   {
+    "text": "1998 年 10 月 20 日由 Drag City（美國）與 Domino（歐洲）發行，Silver Jews 第三張專輯，承接 1996 年《The Natural Bridge》；錄於布魯克林 Rare Book Room，Nicolas Vernhes 與樂團共同製作，母帶在 Abbey Road。",
+    "src": "https://en.wikipedia.org/wiki/American_Water_(album)",
+    "block": "what"
+   },
+   {
+    "text": "David Berman 錄音時深陷藥癮，他說「錄音室裡有很多藥」，但想做一張「做的時候你覺得有趣」的唱片；工作名稱曾是《The Late, Great Silver Jews》（向 Townes Van Zandt 致意）。",
+    "src": "https://en.wikipedia.org/wiki/American_Water_(album)",
+    "block": "story"
+   },
+   {
+    "text": "陣容：Berman 主唱與吉他、Stephen Malkmus 吉他（〈Federal Dust〉為主唱，〈People〉〈Blue Arrangements〉〈Send in the Clouds〉與 Berman 對唱）、Mike Fellows 貝斯、Tim Barnes 鼓、Chris Stroffolino 鍵盤與小號。",
+    "src": "https://www.stereogum.com/2018961/silver-jews-american-water-turns-20/franchises/reviews/the-anniversary/",
+    "block": "story"
+   },
+   {
+    "text": "Pitchfork 的 Matthew Strauss 稱它是樂團目錄裡的「sea change」：Berman 擁抱旋律，做成一張溫暖、歡迎人的唱片；Berman 把日常觀察寫成既深刻又陰森。",
+    "src": "https://en.wikipedia.org/wiki/American_Water_(album)",
+    "block": "what"
+   },
+   {
+    "text": "Malkmus 的吉他被形容為俏皮、技巧高超，讓整張亮起來；Stereogum 提到他的 wah 吉他與人聲飄在 Fellows 鬆散的貝斯線周圍。",
+    "src": "https://en.wikipedia.org/wiki/American_Water_(album)",
+    "block": "sound"
+   },
+   {
+    "text": "Barnes 的鼓以十六分音符與講究的 hi-hat 為特色；編曲鬆弛（slack）、帶鄉村味；〈We Are Real〉〈Buckingham Rabbit〉等偏鄉村、輕快；〈Night Society〉是輕盈的器樂曲。",
+    "src": "https://www.stereogum.com/2018961/silver-jews-american-water-turns-20/franchises/reviews/the-anniversary/",
+    "block": "sound"
+   },
+   {
+    "text": "收尾〈The Wild Kindness〉由 Stroffolino 的沉鬱鍵盤襯底，沉重而收束全張。",
+    "src": "https://www.stereogum.com/2018961/silver-jews-american-water-turns-20/franchises/reviews/the-anniversary/",
+    "block": "sound"
+   },
+   {
+    "text": "歌詞主題是對弱勢者的連帶感，以及隨機與秩序之間的拉扯，延續《The Natural Bridge》。",
+    "src": "https://en.wikipedia.org/wiki/American_Water_(album)",
+    "block": "story"
+   },
+   {
+    "text": "Pitchfork 當年給 9.9、2017 年再評 9.4；Rolling Stone Album Guide 的 Rob Sheffield 給五顆星；Pitchfork 90 年代前 150 張第 21，〈Random Rules〉列 90 年代單曲第 103。",
+    "src": "https://en.wikipedia.org/wiki/American_Water_(album)",
+    "block": "after"
+   },
+   {
+    "text": "2009 年 1 月樂團最後一場演出在 Cumberland Caverns，以本張第二首〈Smith & Jones Forever〉收尾。",
+    "src": "https://en.wikipedia.org/wiki/American_Water_(album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿事實（Rare Book Room、Vernhes、Malkmus 回歸、Berman 說藥很多、Random Rules 第 103）皆有維基佐證；「重新迎回 Malkmus」其實他自創團起就參與，說「迎回」不妥，不要寫。「Pitchfork 九〇年代最佳 200 首單曲第 103」對。Berman 2003 年險些喪命、後來戒毒，屬後續，可一句帶過。維基指兩首被刪的歌不用。Pitchfork 原文被擋。搜尋 1 次。"
+ },
+ {
+  "key": "silvio rodríguez|días y flores",
+  "artist": "Silvio Rodríguez",
+  "album": "Días y Flores",
+  "facts": [
+   {
+    "text": "1975 年由古巴 EGREM 發行，Silvio Rodríguez 第一張正式個人專輯，nueva trova 代表作；1974–1975 年錄於哈瓦那 EGREM 錄音室，Frank Fernández 製作、Jerzy Belc 錄音。",
+    "src": "https://es.wikipedia.org/wiki/D%C3%ADas_y_Flores_(Silvio_Rodr%C3%ADguez)",
+    "block": "what"
+   },
+   {
+    "text": "維基稱這張保留了 ICAIC 聲響實驗小組的聲音，把古巴傳統音樂與搖滾、爵士元素融在一起。",
+    "src": "https://es.wikipedia.org/wiki/D%C3%ADas_y_Flores_(Silvio_Rodr%C3%ADguez)",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 給 4.5 顆星。",
+    "src": "https://es.wikipedia.org/wiki/D%C3%ADas_y_Flores_(Silvio_Rodr%C3%ADguez)",
+    "block": "what"
+   },
+   {
+    "text": "Silvio 說錄首張時他已寫了十年歌，有「很多積壓的素材」，這張是「我的第一次展覽」（Página/12，2006）。",
+    "src": "https://www.pagina12.com.ar/diario/suplementos/espectaculos/3-3240-2006-07-27.html",
+    "block": "story"
+   },
+   {
+    "text": "Corvan 的樂評說這批歌是從一千多首中挑出，錄在簡陋的混音台上；Silvio 在 1974 年 11 月進錄音室。",
+    "src": "https://corvan81.wixsite.com/lacavernadecorvan/en/dias-y-flores-1975",
+    "block": "story"
+   },
+   {
+    "text": "Silvio 自述這些歌是古巴「trova」傳統的產物，帶著他那個年代的「rabias y amores」，並想起在 Escambray 掃盲與軍營的場景；專輯中有一首〈El Mayor〉致敬 1873 年陣亡的 Ignacio Agramante。",
+    "src": "https://zurrondelaprendiz.com/discos/dias-y-flores",
+    "block": "story"
+   },
+   {
+    "text": "〈Como esperando abril〉有 EGREM 管弦樂團弦樂、Emiliano Salvador 鋼琴、Eduardo Ramos 貝斯、Luis Ballard 長笛、Pancho Amat 的 tres 與打擊；〈Playa Girón〉僅有吉他；〈Sueño con serpientes〉與〈Días y flores〉由 Silvio 與 Frank Fernández 包辦所有樂器，Fernández 彈管風琴。",
+    "src": "https://zurrondelaprendiz.com/discos/dias-y-flores",
+    "block": "sound"
+   },
+   {
+    "text": "Corvan 描述：〈Sueño con serpientes〉先朗誦詩，配單一吉他 riff，另一把帶回音、似 cithara 的吉他呼應，加閃爍的鍵盤；〈Pequeña serenata diurna〉是 bossa nova 風的抒情曲，帶突出鍵盤、薩克斯風與爵士鋼琴尾奏；〈Esta canción〉是細緻的鋼琴曲。",
+    "src": "https://corvan81.wixsite.com/lacavernadecorvan/en/dias-y-flores-1975",
+    "block": "sound"
+   },
+   {
+    "text": "〈En el claro de la luna〉用 habanera 節奏與弦樂，回到獨奏鋼琴，被評者視為專輯高點；〈Días y flores〉近乎無伴奏起頭，之後加入吉他與似 clavichord 的鍵盤。",
+    "src": "https://corvan81.wixsite.com/lacavernadecorvan/en/dias-y-flores-1975",
+    "block": "sound"
+   },
+   {
+    "text": "Frank Fernández 在唱片說明裡強調「語言的多樣性」，從〈Pequeña serenata diurna〉的簡單抒情到〈Sueño con serpientes〉與〈Días y flores〉的「戲劇性反覆」，後兩首帶即興與結構變化；Silvio 也吸收古巴傳統與他國流行音樂的節奏與旋律細胞。",
+    "src": "https://zurrondelaprendiz.com/discos/dias-y-flores",
+    "block": "sound"
+   },
+   {
+    "text": "〈Santiago de Chile〉的音樂「加強歌詞的憤怒」（Corvan）。佛朗哥時期的西班牙版以《Te doy una canción》名義發行，因〈Santiago de Chile〉與〈Días y flores〉遭審查，改放〈Madre〉與〈Te doy una canción〉；佛朗哥之後的新版才恢復，共十三首。",
+    "src": "https://es.wikipedia.org/wiki/D%C3%ADas_y_Flores_(Silvio_Rodr%C3%ADguez)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿「Playa Girón 漁船五個月六十多首歌（1969–70）、他當時在 Leo Brouwer 的 ICAIC 小組」：本次沒找到佐證出處（只確認〈Playa Girón〉是專輯曲目、他寫歌十年），勿當專輯本身的故事。舊稿「鋼琴與弦樂鋪底」只對部分曲，不要概括；「聲援政變後智利難民」未證實，只能說〈Santiago de Chile〉被佛朗哥審查。Corvan 稱 Spain 版另丟最後兩首、與維基說法不完全一致，採維基。EGREM 與 Brouwer 連結見 Corvan。EcuRed 503。搜尋 2 次。薩克斯風人名各來源不同（Manuel／Orlando Valera），不寫。"
  }
 ]
