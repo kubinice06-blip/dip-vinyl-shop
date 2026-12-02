@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{3,4}.json,kv-before-rw-14{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{3,4}-*`、onboarding manifest 30 處。
 - **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-139、rw-140 上線（60 張，r70）
+
+- **rw-139**（Mor Thiam、Morcheeba、Rosenthal、Subotnick、Molelekwa、Mother Earth、Motherjane、Mott the Hoople、Motörhead、Mountain、Mournful Congregation、Mr Velcro Fastener、Mr. Bungle 2、Mr. Fingers 2、Mr. Sirius 2、mt. fujitive、Mtume、Muddy Waters 4、Abrams 2、Muluken Melesse、Mumford & Sons、Muse 2）：上線 30，主線審改 5 張。
+- **rw-140**（Music Emporium、Musica Antiqua Köln 2、Musiq Soulchild 2、Mute Beat、Mutiny、Muzsikás、MX-80、Mylène Farmer 2、Mystikal、Mystique、Sebestyén、Mötley Crüe 2、Múm 2、Senar、Mýa、M’bilia Bel 2、Nala Sinephro、Nanci Griffith、Nappy Roots、Nara Leão、Nas 3、Nat King Cole）：上線 30，主線審改 13 張。
+- 無留置；無待店主處理。WebSearch 本工作階段 75 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{39,40}.json,kv-before-rw-1{39,40}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{39,40}*`、onboarding manifest 36 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題（殘留無《》照前例）；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2（首讀傳播延遲約一分鐘）、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-131、rw-132 上線（60 張，r66）
 
 - **rw-131**（Luiz Bonfá、Lull、Luna、Lupe Fiasco 2、Luther Vandross 3、Lykke Li、Lyn Collins、Léo Ferré 2、m-flo、M. Ward、M.O.P. 2、Subbulakshmi、M.S. Viswanathan、M83、Ma Rainey 2、Mac DeMarco 2、Mac Miller、Maceo Parker 2、Mach-Hommy、Machinedrum、Madan Mohan、Silly Sisters）：研究 3＋主線補查 6 張（Lull、Maceo《Us》、Mera Saaya 等）→ 寫作 2 → 主線審改 11 張（多為補《》與壓字數；Lyn Collins 鉤子推論改回有出處事實）→ KV 30 鍵。
