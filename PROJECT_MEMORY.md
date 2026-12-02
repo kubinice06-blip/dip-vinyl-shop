@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-135、rw-136 上線（60 張，r68）
+
+- **rw-135**（Max Romeo、Vengerov、Maxine Brown、Maxïmo Park、Maze 4、Mazhar ve Fuat、Mazzy Star、MC5、McCoy Tyner 3、Mdou Moctar、Me'Shell 2、Meat Loaf 2、Medhane、Medicine、mei ehara、Melanie Martinez、Melody Gardot、Melody's Echo Chamber、Melvin Sparks、Melvins、Memphis Minnie、Memphis Slim、Mercan Dede）上線 30；主線補查 mei ehara、Melvin Sparks、Peace Beyond Passion、Max Romeo、Maze《Golden Time》；審稿改 7 張（4 張補《》、Memphis Minnie 去重複、Bat Out of Hell II 鉤子講清是 Steinman 的歌詞本）。
+- **rw-136**（Meshell 2、Meshuggah、Metro Area、Mette Henriette、Metá Metá、Mia X、Michael Angelo、Bublé、McDonald、Michael Prophet 2、Rabin、Rother、Seyer、Stearns、Tilson Thomas、Wollny、Yonkers、Prokop、Komeda 致敬、Starmania、Petrucciani 2、Polnareff、DOOM Eternal、Microwave 2、Midnight Star、Kosz）上線 30；主線補查 Kosz、Petrucciani 2、Midnight Star、Stearns、McDonald、Microwave 2、Prophet 2、Starmania；審稿改 1 張（Prophet《Righteous》鉤子與嗓音句）。
+- 無留置。**待店主處理**：Mazhar ve Fuat《Türküz Türkü Çağırırız!》seed 年份 1971 疑為 1973（土文維基、Shadoks；正文寫 1973，未改 seed）。WebSearch 本工作階段 84 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-13{5,6}.json,kv-before-rw-13{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-13{5,6}*`、onboarding manifest 36 處。
+- **驗證**：`rw.mjs qa` 殘留僅古典作品卡無《》（照前例）與一筆鉤子誤判；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-145、rw-146 上線（60 張，r73）
 
 - **rw-145**（Otis Spann、Ott、Out of the Blue、Owen Pallett、Ozzy 3、P!nk、P-MODEL、P. Mobil、P.M. Dawn、P.O.D.、Padres、Pale Saints、Pan Sonic、Panna Fredda、Panocha、Pantera、Pantha du Prince、Paolo Conte、Papa Roach、Paramore、Parliament、Parokya ni Edgar、PARTYNEXTDOOR 2、Passion Pit、Pat Benatar、Pat Metheny、Patrice Rushen）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 3 張 4 處（刪發行日、單曲榜位換取樣構成、Metheny 鉤子改保守）；主線補查 Ozzy 2、Padres、Parokya、Parliament。
