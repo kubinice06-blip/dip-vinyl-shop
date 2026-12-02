@@ -157,14 +157,14 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-110 | 經典度≥4（Gregory Isaacs … Gạt Tàn Đầy） | 30 | r55 | ✅ 上線 30（前台 30；無留置；主線補查 Winelight、Novaes、Souzay；Grupo Niche、Guadalcanal、Guarneri、Herbert、Szabados、Wand 聲音薄寫，Trap House、Brom、GusGus 故事薄寫；Novaes 卡單年 1957 無法證實（未改 seed）；CURATED 0） |
 | rw-111 | 經典度≥4（H.O.T. … Haustor） | 30 | | |
 | rw-112 | 經典度≥4（Haustor … Herbert Grönemeyer） | 30 | | |
-| rw-113 | 經典度≥4（Herbert Henck … Humpback Oak） | 30 | | |
-| rw-114 | 經典度≥4（Hunters & Collectors … Immanuel Wilkins） | 30 | | |
+| rw-113 | 經典度≥4（Herbert Henck … Humpback Oak） | 30 | r57 | ✅ 上線 30（前台 30；無留置；主線補查 True Colours、Handmade、Promise of a Future、Salgán Tango、Pure Ranking；HKE《2047》、Hujan、Hotdog、Salgán 聲音薄寫，Hoody、High Contrast 故事薄寫；Alfvén 卡池未釘錄音只寫作品；CURATED 0） |
+| rw-114 | 經典度≥4（Hunters & Collectors … Immanuel Wilkins） | 30 | r57 | ✅ 上線 30（前台 30；無留置；主線補查 Hurd 2、Ida Cox、Markevitch、Ijahman；Hurd 2、Hux Flux、Ida Cox、Ijahman 聲音薄寫，Ferrer 2 故事薄寫；Friedman 卡年 1936 無出處（實為 1923–31 錄音，未改 seed）；CURATED 0） |
 | rw-115 | 經典度≥4（Immortal Technique … Isis） | 30 | r58 | ✅ 上線 30（前台 30；無留置；主線補查 Iris DeMent、Inner City、Incubus、Indochine《3》、100° and Rising、Iron Maiden 2、Cage 2；Imrat Khan、Indra Lesmana、Ingrid Michaelson、Indus Creed、Ini Kamoze 薄寫；Irma Thomas 寫作層自補「颶風後停擺」已刪；Indochine《3》舊稿銷量更正；CURATED 0） |
 | rw-116 | 經典度≥4（Israel Vibration … James Booker） | 30 | r58 | ✅ 上線 30（前台 30；無留置；主線補查 Overgrown、Jah Lion、Keep On Dancing、Have You Heard?、Izrael；IU、Papasov、Opini、Vibras、Energía、J.J. Johnson、Dutronc、Jade Warrior 薄寫；In Between Dreams 舊稿「Billboard 冠軍」錯；審稿 0 改；CURATED 0） |
 | rw-117 | 經典度≥4（James Booker … Jeff Mills） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Junco Partner、Places、Rides Again、Gentlemen Take Polaroids、Metropolis；Booker 2、There It Is、Ehnes 故事、Snowtown／Caussimon 聲音薄寫；審稿 17 處（補《》壓字數）；CURATED 0） |
 | rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | r59 | ✅ 上線 30（前台 30；無留置；主線補查 Rabbit Fur Coat、Ice Man Cometh、Landscapes、Farewell Angelina、For Django；Jim Spencer 薄寫 163、Carter／jinsang／Rogers 薄寫；審稿 8 處；CURATED 0） |
-| rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | | |
-| rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | | |
+| rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | r60 | ✅ 上線 30（前台 30；無留置；主線補查 Talbot、Digweed、Solomon、Fairy Queen、Jogja；Jogja 聲音薄寫（團體層級）、Hartford、McLaughlin 故事薄；CURATED 0） |
+| rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | r60 | ✅ 上線 30（前台 30；無留置；主線補查 Villemonte、Who's Making Love、Jazz în trio、Gang、Greenwood；Villemonte 故事、Răducanu 2 與 Osbourne 2 聲音、Hodges 故事、Bolet（不指明冊別）薄寫；CURATED 0） |
 | rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | r61 | ✅ 上線 30（前台 30；無留置；主線補查 Suk & Katchen、Secretos、Feminina、Juj；Hofmann、Krips、Lhévinne、Suk & Katchen、José James、Juj、June Tabor 等薄寫；Secretos 卡單 1984 實為 1983（未改 seed）；Julian Cope 錄音地是劍橋；CURATED 0） |
 | rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | r61 | ✅ 上線 30（前台 30；無留置；主線補查 Kalpataru Tree、Kamasi Washington；Junior Delgado、Kalacakra、Kanda Bongo Man、Don、Kandace Springs 2、Home Sweet Home 薄寫；Ka《Grief Pedigree》只 7 首有影片；CURATED 0） |
 | rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | r62 | ✅ 上線 30（前台 30；無留置；主線補查 Leister／Amadeus Brahms；Karimata、KaS Product、Richter 2、Kay Hoffman、Keenan、Hudson、灰野、Keith Washington、Keke Wyatt、Kelly Price 2 薄寫；Breakaway 卡單年 2003 實為 2004（未改 seed）；CURATED 0） |

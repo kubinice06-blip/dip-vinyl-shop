@@ -2573,6 +2573,100 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 13 處。
 - 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。
 
+## rw-113（30 張，經典度≥4：Herbert Henck 2、Herbie Nichols、Hexvessel、Hieroglyphics、High Contrast、Higher Brothers、Highwoods String Band、Hindi Zahra、Hiromi、Hong Kong Express、Hoody、Hootie & the Blowfish、Horace Andy、Horace Tapscott、Horacio Salgán、Hotdog、Howie B、Howlin' Wolf 2、Hozier、Hudson Mohawke、Hugh Masekela 2、Hugo Alfvén、Hujan、Hum 2、Humble Pie、Humpback Oak）— r57（claude/desc-rewrite-r57）
+
+- 研究：3 支 Sonnet，WebSearch 12＋13＋9＝34 次；none 0。AllMusic、Sputnik、Gramophone、RYM、Prog Archives 403。
+- **主線補查**（WebSearch 7 次，facts 標【主線補查】）：High Contrast《True Colours》（RA 2002 評、Bandcamp 官方影響範圍、Discogs〈Agua De Beber〉取樣、Electronic Music Critic）、Hindi Zahra《Handmade》（Khaleej Times、Songlines、BBC 的吉普賽爵士吉他）、Masekela《The Promise of a Future》（Vox Pop 評：器樂為主、非洲／加勒比海／靈魂／藍調）、Salgán《Salgán Tango》（Discogs：1967 Philips、1965 錄音、探戈為主另有華爾滋與米隆加）、Horace Andy《Pure Ranking》（Roots Archives：Shakespeare／Santa Davis、Tubby 錄音室混音；2022《The King Tubby Tapes》）→ 對應塊升 ok。**薄寫上線**：Hong Kong Express《2047》聲音（查不到本張樂評）、Hujan 聲音、Hoody 故事與聲音、Hotdog 聲音（只有 Manila Sound 一般特徵）、Salgán 聲音（用樂團整體風格）、High Contrast 故事。
+- 事實裁定：Barraqué 不寫「慢樂章比快樂章長」（維基作兩部分相當）；Nichols 的比較四人含 Wilson；Hieroglyphics 不寫「四人」；Higher Brothers 不列團員；Hiromi 的 Jackson 彈六弦 contrabass guitar；Hindi Zahra 不寫「混音、封面都她一人」；Hong Kong Express 不寫王家衛（無出處）；Horace Andy 不寫 Bullwackie（那是 1982《Dance Hall Style》）；Salgán 不寫「黑人家庭」；Hotdog 不寫 Tanny Cruz 與英文歌軌數；Tapscott 廠牌創辦人名字舊稿 Bruce 實為 Tom，避開不寫；Alfvén 卡池未釘錄音，只寫作品（1894 婚禮舞曲、Skagen、2/4→3/4 結構）；Hujan 不寫〈Pagi Yang Gelap〉（EP 單曲）；Hudson Mohawke 封面非 LuckyMe 設計；Humpback Oak 不寫小提琴手 Atwell Jansen；Humble Pie 不寫 Frampton 離團原因；Highwoods 不寫 Rounder（研究稿無直接出處）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 23 張，改動檔 `review-rw-113.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 23 張（Nichols、Hexvessel、Hieroglyphics、High Contrast、Highwoods、Hootie、Horace Andy、Salgán、Hotdog、Howie B、Wolf 2、Hozier、HudMo、Masekela 2、Alfvén、Hujan、Hum 2、Humble Pie、Humpback Oak） | 第二句「這是……」改成「《盤名》是……」 | QA 無《》 |
+| Howie B《Music for Babies》 | 鉤子「一張寫當上父親的唱片，開頭兩首連拍子都沒有。」→「Howie B 把當上父親的心情，做成一張適合睡袋而非舞池的唱片。」；刪重複的「比較適合睡前而非舞池」與「只錄了十八天」 | 鉤子取曲序屬雜項邊緣，改取 Irish Times「睡袋音樂」的聲音定位 |
+| Highwoods | 刪「由 Rounder 發行」；末句壓成「從保存轉向歡快」 | 研究稿 notes：Rounder 無直接出處；壓字數 |
+| Horace Andy | 刪「替 Clocktower 廠牌錄的」 | 以專輯為主 |
+| Hotdog | 刪「帶著美式流行的手感」；「也常被視為」→「被視為」 | 無出處；壓字數 |
+| Real Folk Blues | 刪「不是新錄的專輯」「回應英倫入侵後湧現的藍調聽眾」 | 後者研究稿未列；壓字數 |
+| London Sessions | 刪「Wolf 起初覺得這是糟糕的主意，教琴之後氣氛才鬆開」「長年吉他手」 | 壓字數 |
+| Hozier、HudMo、Hujan、Masekela 2、Humpback Oak | 刪「撥奏貝斯」「IDM 的脆響」「副歌好記、前奏抓耳」「他離開先前的流行爵士翻唱路線」「旋律就取自那段南非曲調」「製作簡單，沒有太多錄音室花招」等 | 壓字數（加《》後超 240） |
+| Alfvén | 刪「Alfvén 屬晚期浪漫派，配器靈巧、色彩豐富」 | 研究稿未列出處；壓字數 |
+| Hum《You'd Prefer an Astronaut》 | 刪「在芝加哥錄成」與「靠〈Stars〉賣出超過二十五萬張」 | 銷量不佔篇幅；壓字數 |
+| Humble Pie | 刪「Peter Frampton 離團後由 Marriott 主導」 | 壓字數；鉤子已點出 Marriott 主導製作 |
+
+其餘逐句對過研究稿：Henck 的靜默隨曲程增加（Grillo、Clements）、剪開指尖的手套（〈X〉）、Nichols 入門最好起點（All About Jazz）、Hexvessel 的 Sabbath riff 與 didgeridoo、Hieroglyphics 八位製作人與 Fact 獨立嘻哈百大、High Contrast「鼓打貝斯史上最偉大專輯之一」（Mixmag 2022）、黑車「差一位」、Highwoods 從保存轉向歡快（Bluegrass Today）、Hindi Zahra 手作與 Victoires、Hiromi「生きる」與三天錄音、HKE 文案與 2047 期限、Hoody AOMG 首位女藝人、Hootie 28 天 20 萬美元、Andy 預示 dancehall（維基）、Tapscott 觀護所與 16 人、Salgán 電台嫌不協和、Hotdog 翻唱 disco 時代、Wolf 牛奶瓶滑音、學不會約德爾、Hozier 閣樓錄音室、HudMo 免費外掛與姆比拉、Masekela 流亡倫敦、Alfvén 1894 婚禮、Hujan MySpace、Hum 九〇年代失落經典（AllMusic）與 Chino Moreno、Marriott 體力透支、Humpback Oak sadcore 與 Bandwagon「影響最深」。Hum Pitchfork 第 81 名寫作層未寫進正文。QA：Hong Kong Express「盤號」為誤判（Dream Catalogue 含 catalog），其餘 0；30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-113.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 1 分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 21 處。
+
+## rw-114（30 張，經典度≥4：Hunters & Collectors、Hurd 2、Hux Flux、Héctor Lavoe 2、Hüsker Dü 3、Hạc San、Ian & Sylvia、Xenakis、Ibrahim Ferrer 2、Ice-T、Ida Cox、Ida Haendel、Ideal、IDLES 2、Idris Muhammad、Ignaz Friedman、Markevitch、Ijahman、Ike & Tina Turner 2、Ike Quebec、Illa J、Immanuel Wilkins 2）— r57
+
+- 研究：3 支 Sonnet，WebSearch 12＋14＋10＝36 次；none 0。Discogs API 401、AllMusic／Gramophone 403。
+- **主線補查**（WebSearch 4 次，facts 標【主線補查】）：Hurd 兩張（英文維基：古典重金屬、Metallica／Iron Maiden 等影響、五聲音階與馬頭琴）、Ida Cox（Yanow：1940 後未錄音、Hawkins 五重奏編制；Syncopated Times）、Markevitch（Gramophone「自成一格」、Warner：精準與即興般驚奇）、Ijahman（Small Axe：四首、拉斯塔信仰、走在時代前面）。**薄寫上線**：Hurd 兩張聲音、Hux Flux 聲音、Ida Cox 聲音、Ijahman 聲音、Ferrer 兩張故事、Wilkins《Omega》聲音。
+- 事實裁定：Human Frailty 不寫 Conny Plank／德國錄音／澳洲榜 89（那是《The Jaws of Life》），榜位只寫首度進前十；Hurd 兩卷名為精選、實為 1993–95 自錄原創、1997 同發；Hux Flux 是 Dennis Tapper 個人計畫，不寫 Nova Tekk 與取樣；《La Voz》不寫 Felipe Rodríguez 封號；《Warehouse》由 Warner Bros. 發行、《Flip Your Wig》留在 SST；Hạc San 不寫 Yvol 家錄音室／三首純器樂／Art Hacova；Ice-T 不寫 Body Count 首現、O.G. 普及；Ferrer 不寫「街上被找到」；Xenakis 收 Bohor、Concret PH、Diamorphoses、Orient-Occident，後兩件不編音源；Haendel 只寫 Sibelius 寫信稱讚、不引原話；IDLES 不寫 Mercury、不寫《Brutalism》未進榜；Friedman 不寫 1936、HMV、踏瓣、卷號、首數（卡年 1936 無出處，未改 seed）；Markevitch 釘 1959 EMI 立體聲版；Ijahman 製作是 Chris Blackwell；River Deep 不寫兩萬美元、Ike 不准進錄音室；《Blues Blood》事件為 1965（舊稿 1964 錯）；《Omega》不寫紐約時報年度第一。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 張 2 處，改動檔 `review-rw-114.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Ideal《Ideal》 | 「台下約十七萬人」→「台下約十七萬五千人」 | 研究稿：約 17.5 萬觀眾 |
+| Markevitch《The Rite of Spring》 | 刪「，1960 年發行」 | 1960 發行年是研究層由卡年推定，無直接出處 |
+
+其餘逐句對過研究稿：Seymour 催做商業唱片、銅管對位與馬林巴、Hurd 蒙古最早重金屬之一與三遍傳說、Hux Flux forest psy 前驅、Blades 讓出〈El Cantante〉、Colón 舊團班底、Flip Your Wig 自製最久與留 SST、New Day Rising Spot 堅持製作與 Christgau「finest」、Mould 對 Hart「不超過一半」、Hạc San 官賀串接與海浪聲、Tyson 半小時寫歌與 CBC 票選、Concret PH 木炭、Ferrer 補位 bolero 歌手與拉丁葛萊美新人、Buenos Hermanos 葛萊美、Ice-T 警世寓言、Cox 無冕女王與中風退休、Haendel「towering account」、Ideal 國會大廈暖場與德國榜第 3、IDLES 三次錄音與 Danny Nedelko、Idris「groove 鼓王」由來、Friedman 聲學錄音與 rubato、Markevitch「第二個 Igor」、Ijahman 獄中皈依與冷淡後成經典、River Deep 兩位製作人、Workin' Together 最成功、Grant Green 改彈節奏吉他、Illa J 用哥哥存貨 beat、Harlem Six 與葛萊美入圍、Omega 的 An American Tradition。QA 0 問題，30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-114.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+
+## rw-119（30 張，經典度≥4：Sample／Brown／Manne、Joe Val、Joel Ross 2、Jogja Hip Hop Foundation、Gateway、John Carpenter 2、Carter & Bradford、John Denver 2、Digweed、Gardiner 6、John Fahey 2、John Hammond、Hartford、John Holt、John Jenkins、John Lee Hooker、Mayall、Mayer、McLaughlin、Mellencamp、Talbot）— r60（claude/desc-rewrite-r60）
+
+- 研究：3 支 Sonnet，WebSearch 12＋10＋10＝32 次；none 0。AllMusic、Pitchfork、Gramophone、Presto、Idagio、tribunnews 403。
+- **主線補查**（extended WebSearch 5 次＋抓頁代理 1 次，facts 標【主線補查】）：Talbot《The Lord's Supper》（RYM 評：無伴奏合唱與原聲吉他撥弦的懺悔開頭、後半內省；Amazon 簡介：皈依後新信仰塑造本作）→ sound ok；Digweed GU006（維基：雙 CD、progressive house／trance、美國版 GU001；Amazon：第一片夢幻慢堆、第二片偏 trance 加速）→ sound ok；Gardiner《Solomon》（Presto：1984 年 6 月 St John's Smith Square、哥廷根演出後、Philips；Gramophone：Watkinson 圓潤對 Argenta 明亮；合唱咬字）→ story、sound ok；《Fairy Queen》（Presto／Gramophone：Archiv、十位獨唱、合唱紀律）→ sound ok；Jogja Hip Hop Foundation（pamityang2an：與 Sindhunata 神父詩作合作的專輯書、2006–2013 合作中選曲、Semar 比喻、古爪哇文本）→ story ok，**聲音只寫團體層級**。
+- 事實裁定：Jogja 年份 2013／2014 分歧不寫；《The Fog》寫「鋼琴與合成器」不斷定主次；《Lost Themes》是數位疊錄、不寫類比；Gluck 是 Philips、《Fairy Queen》是 Archiv；Idomeneo 不寫慕尼黑版與總長；Denver 不寫流星雨、不寫弦樂（《Rocky Mountain High》）；Fahey《America》不寫調弦，《Yellow Princess》不寫葡萄牙／巴西／印度；Hammond 的 Bloomfield 寫鋼琴；McLaughlin 不寫 Holland 被 Miles 徵召；Mayer 不寫「三人編制錄進曼菲斯」；Mellencamp 不寫 Farm Aid；Talbot 不寫年份（1978／1979 分歧）、樂團只寫「管弦樂團」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 10 張 22 處，改動檔 `review-rw-119.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Sample／Brown／Manne《The Three》 | 「五首標準曲加上」→「曲目多是標準曲，唯一原創是」；刪「技術」「日本」 | 曲數雜項；字數 |
+| Gateway | 「四首出自 Holland」→「多數出自 Holland」 | 曲數雜項 |
+| Carpenter《Lost Themes》 | 「用不限軌數的錄法」→「以數位錄音一層層」 | QA 軌數；研究稿 Carpenter 自述 |
+| Mellencamp《Scarecrow》 | 鉤子刪「開場曲」 | 鉤子軌序雜項 |
+| Jenkins／Burrell | 刪「壓軸藍調則輪流獨奏」「Kenny Burrell 共同掛名」「厚實的」「獨奏清楚有力」，補《盤名》 | 軌序；QA 無《》；字數 |
+| Digweed GU006 | 鉤子「兩個多小時混音」→「一套雙 CD 混音」，補《盤名》 | 時長無出處；QA 無《》 |
+| Jogja、Denver 精選、Gardiner 巴哈、Holt | 補《盤名》；Jogja 刪字母換位／雙關、「作為致敬」「神父詩人」，Denver「Billboard 200」→「專輯榜」，Holt 刪與鉤子重複的反毒戰爭句 | QA 無《》；字數 |
+
+其餘逐張四問無改，研究稿逐條對過：直刻盤一口氣演完、修打字機的男高音、兩支琴槌少踩踏板、七樂章不說是哪次抉擇、神父的詩改用爪哇語、即興像事先寫好、沒有片約的家中即興、一指兩音小調動機、Ornette 牽線、老歌重錄、州歌、夢幻到 trance、〈Crucifixus〉四人、假聲男高音唱 Orfeo、最早古樂器彌賽亞之一、雙合唱、倫敦現場、哥廷根不刪節、雙專輯只發一半、Saint-Saëns 序曲、The Band 三人伴奏、電視形象判若兩人、班機上看見燃燒大麻田、薩克斯與電吉他齊奏、73 歲第一座葛萊美、Green 的回授長音、藍調接流行、帶自由傾向的 post-bop、中西部農民沒落、禮儀經文譜成唱片。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-119.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**、`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處（14 檔）。
+
+## rw-120（30 張，經典度≥4：John Patton、Stevens & Parker、Villemonte、Jurassic Park、John Williams 吉他、Zorn、Johnnie Taylor 2、Clegg & Savuka、Dyani、Griffin、Hallyday 2、Johnny Hammond 2、Hodges、Mathis、Osbourne 2、Răducanu 2、Johnny Winter、Jolie Holland、Cowherd、Lucien、Jonathan Wilson、Greenwood、Savall 2、Bolet）— r60
+
+- 研究：3 支 Sonnet，WebSearch 11＋13＋10＝34 次；none：Villemonte story、Răducanu《Jazz în trio》sound。AllMusic、Gramophone、Pitchfork、Qobuz、IDAGIO、Filmtracks 多 403，Discogs API 401。
+- **主線補查**（extended WebSearch 5 次，facts 標【主線補查】）：Villemonte（拍賣與唱片行頁：1977 私壓首張、據稱臥室四軌、知性當代民謠、2008／2009／2011 重發）→ story thin；Johnnie Taylor《Who's Making Love》（uDiscover：Davis＋Al Jackson 製作、更 funk 一級、串起新舊 Stax）→ what、sound ok；Răducanu《Jazz în trio》（Discogs：1966 錄 1967 發、post-bop、Monk／Mingus／Ellington 曲目、Chiriac 解說）→ what ok，**聲音薄寫**（只寫曲目取向與編制）；Hallyday《Gang》（Nightfall：Goldman 彈吉他鍵盤唱和聲、吉他＋合成器、〈J'oublierai ton nom〉合成器旋律）→ sound ok；Greenwood（Line of Best Fit／Filmtracks／PopMatters：幾乎全弦樂、Abbey Road、撥奏敲擊、不協和）→ sound ok。**薄寫上線**：Villemonte 故事、Răducanu 兩張聲音、Osbourne 兩張聲音（只寫伴奏組成）、Hodges 故事、Bolet（不指明冊別）。
+- 事實裁定：Aranjuez 是 1965 Ormandy／費城＋1967 Groves／ECO，不寫倫敦；《Eargasm》錄於 Detroit、Muscle Shoals、Dallas（舊稿 Memphis 錯）；Jurassic Park 不寫「滑稽的芭蕾」；Clegg 不套 Paul Simon 評語；《Song for Biko》不寫「政治轉型見證」；Mathis 編曲指揮 Glenn Osser（不是 Percy Faith）；Osbourne《Folly Ranking》伴奏 Sly & Robbie（不寫 Roots Radics），《Water Pumping》不寫「Jammy 編曲」；《Jazz în trio》不寫鋼琴手（Popp 參與來源互斥）、《Jazz în țara mea》不寫年份（1967／1976 分歧）、不寫羅姆素材混入；Bolet 卡上盤名不對應單冊，不寫冊別與琴種；Marais 是第五冊，不寫「羅曼式教堂」（屬第四冊），演奏照 Gramophone 寫輕快有生氣；Greenwood 不寫微分音、滑音，台灣片名《黑金企業》（寫作層補，主線確認為台灣通行譯名）；Lucien 不寫葛萊美提名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 1 張 2 處，改動檔 `review-rw-120.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Villemonte《People Like You》 | 鉤子「原盤稀有，三十多年後才由韓國與日本的廠牌出成 CD。」→「一張自費壓製的民謠 LP，多年後成了收藏圈追逐的私壓珍品。」；第二句刪重複的「自費壓製」 | 鉤子取材重發屬版本雜項，改用地位 |
+
+其餘逐張四問無改，研究稿逐條對過：風琴不能當鋼琴彈、八年後再對錄的最長之夜、Spielberg 在波蘭聽 demo、慢板英國管、索引卡作曲、三城混血的號角靈魂、Davis 翻新 Stax、三黑三白的新團、獻給 Biko、Griffin 與 Coltrane 唯一同場、Goldman 量身寫、兒子譜曲、B-3 在 Cobham 與 Airto 上唱歌、離開 CTI 彈進節奏組、Ellington 只坐鋼琴、Mathis 典型唱法、多倫多十年返鄉、改唱 Hopeton Lewis、最早一批羅馬尼亞爵士唱片、爵士先生的七人樂團、Bloomfield 請上 Fillmore、Tom Waits 提名、替 Blade 寫歌多年、黑人 Sinatra、CDR 流傳、幾乎只留弦樂、Marais 最後一冊、師徒電影、Bolet 不靠敲打。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-120.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**、`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段（r60）WebSearch 合計約 76 次（研究層 rw-119 32、rw-120 34，主線 10）。
+
 ## rw-121（30 張，經典度≥4：Jorja Smith、Hofmann、Josef K、Krips、Lhévinne、Suk & Katchen、Jarman、Szigeti、Josey Wales、Joshua Bell、Joshua Redman、José James、José José、Nunes Garcia、Journey 2、Joy Division、Joyce、Jr. Walker、Juice WRLD、Juilliard SQ、Juj、Juju、Julia Jacklin、Julian Cope、Julien Baker、June of 44、June Tabor 2、Jungle）— r61（claude/desc-rewrite-r61）
 
 - 研究：3 支 Sonnet，WebSearch 11＋15＋13＝39 次；none 0。AllMusic、Pitchfork、Juno、RYM、Gramophone 403／被擋；Discogs API 回 401（要驗證）。
