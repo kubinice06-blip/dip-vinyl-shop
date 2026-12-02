@@ -1742,3 +1742,22 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+## rw-089（30 張，經典度≥4：Chamillionaire、Change、Changmo、Chanticleer、Chanté Moore 2、Chapterhouse、Aznavour、Brackeen、Bradley、Charles Brown、Dutoit《三角帽》、Earland、Gayle、Gerhardt Korngold、Kynard、Mingus《Cornell 1964》、Rosen《Night Fantasies》、Tolliver 2、Haden & Metheny、Parker 2、Diz 'n Bird、Chavez、Chaweewan Dumnern、Khaled & Boutella、Carmichael、Cher 2）— r45（claude/desc-rewrite-r45）
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋14＝37 次；none 只有 Aznavour sound。AllMusic、Pitchfork、Gramophone、Discogs、namu.wiki 403／擋。
+- **主線補查**（WebSearch extended 1 次）：Aznavour《Charles Aznavour (Il faut savoir)》只確認 1961 年 12 月 Barclay、Paul Mauriat 編曲、Eddie Barclay 共同製作，無聲音樂評，**聲音段薄寫上線**。Chamillionaire、Moore《This Moment Is Mine》、Tolliver《The Ringer》、Parker《Now's the Time》、Chavez、Chaweewan、Carmichael 依研究稿薄寫單塊。
+- 事實裁定：Aznavour 卡是 1961 年 12 月《Il faut savoir》那張，不是同年 1 月《Je m'voyais déjà》；〈Il faut savoir〉冠軍週數單一來源不寫；Chapterhouse 不寫「Scene That Celebrates Itself」；Change 不寫 Ray Caviano／RFC；Bradley 不寫「62 歲進錄音室」（2002 年起已出單曲）；Changmo 不寫柏克萊、生年；Gayle 錄音性質（現場／錄音室）衝突只寫 1991 年柏林；Gerhardt 不斷言是 1972 或 1973 哪張 LP、不寫「奧斯卡第一次頒給作曲家」；Mingus 不寫榜位與內頁執筆；Rosen 奏鳴曲不寫年份；Tolliver 舊稿 Cowell／Hopps 對話、Keyon Harrold 獨奏無出處不寫；Haden & Metheny 不寫「第一座／第十座」；Diz 'n Bird 不寫廠牌與目錄號；Chavez 不寫重錄十天、MAGNET 引語；Carmichael 的 Shabaka Hutchings 是製作人非成員；Cher《Believe》不寫「the Cher effect」；Chaweewan 不寫「150 套」、國家藝術家寫 1993。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-089.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Charles Aznavour 同名（Il faut savoir） | 鉤子「1960 年底在布魯塞爾，」→「1960 年底一場首演，」 | 法文維基同段先寫巴黎 Alhambra、後連到布魯塞爾 Alhambra，城市不一致 |
+| Cher《Gypsys, Tramps & Thieves》 | 鉤子「製作人從 Sonny Bono 換成 Snuff Garrett，Cher 一個週末就做完一張專輯。」→「製作人換成 Snuff Garrett 之後，Cher 說一張專輯一個週末就能做完。」 | 研究稿 UCR：Cher 2017 年的概括說法；前任製作人未查證 |
+
+其餘逐張四問無改，研究稿逐條對過：種族臨檢拿葛萊美、波隆納伴奏紐約補唱、26 歲獻母親、全男聲當代情歌、demo 換合約、不只爵士味、Stooges 現場變迴響吉他、背對觀眾、Ornette 班底、模仿 James Brown、Dr. John 與 Ruth Brown 跨刀、深歌與貝多芬動機、翻流行歌進榜、地鐵月台到 Coltrane 鼓手、作曲家之子製作、左手與踏板、Dolphy 離世前三個月、四位委託者之一、倫敦首錄、隔二十年大樂團、密蘇里老友、Parker 自己要弦樂、只有一支管樂器、加州分手後首次同台、吉他牆與莊嚴人聲、mor lam 女王配 khaen、raï 國際化、父親指河、給舞廳與同志聽眾、一個週末一張。30 張前四字互異。QA 0 問題（盤名內半形逗號照原文）。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-089.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
