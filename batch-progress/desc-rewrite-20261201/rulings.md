@@ -2992,3 +2992,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+
+## rw-133（30 張，經典度≥4：Marc Houle、Marc Moulin、Wasilewski 2、Belgrave、Marden Hill、Bliziński、Margo Price、Bethânia、Schneider 2、Yudina、Mariah Carey 5、Marian Anderson、Horne《Semiramide》、Manson 2、Alsop《Mass》、del Monaco《Otello》、Marion Brown 2、Sumner、Marisa Monte 2、Marius Popp、Marj Snyder）— r67（claude/desc-rewrite-r67）
+
+- 研究：3 支 Sonnet，WebSearch 11＋5＋9＝25 次；none 0。AllMusic、Discogs、Juno、ECM、Gramophone、Qobuz 401／403；Discogs API 需 token。派工特注 a／b 分組邊界寫錯一張（Schneider《Evanescence》在 b），b 組照做無影響。
+- **主線補查**（extended WebSearch 3 次＋curl，facts 標【主線補查】）：Bliziński《The Wave》（JazzPRESS 波蘭爵士正典、Muzeum Jazzu：唯一個人專輯、選 Hall／Montgomery／Pass 常彈的標準曲、兩組節奏組、不滿錄音而自建錄音室）→ story、sound ok；Marden Hill《Cadaquez》（The Sho Fidelity él Records 指南：盤名取自達利隱居地、原名 Sixty Minute Man、lounge／配樂／巴洛克流行／cool jazz／衝浪拼貼、日本 cult）→ story、sound ok；Marius Popp（Soft Records 2013 再版頁含 1977 原版封底文：1976 錄、五重奏陣容、Enescu 編寫近 Gil Evans、〈Trifoiul cu cinci foi〉巴西風）→ story、sound ok。**薄寫上線**：Yudina（199，版本釘不到以她的 Mozart 整體寫）、Houle／Belgrave／Schneider《Coming About》故事、Moulin／Bethânia／del Monaco／Sumner 聲音、Anderson／Horne 故事與聲音、Snyder 身分與故事。
+- 事實裁定：Bethânia 不寫「第一位破百萬」（Clara Nunes 在前）；Wasilewski《Faithful》錄於盧加諾（舊稿琉森錯）；《Coming About》五首原創（舊稿七首錯）、Scott Robinson 吹低音薩克斯風另加特雷門琴；Moulin、Marden Hill、Snyder 舊稿 credit 全無出處不用；Bliziński 錄音年 1979／卡年 1980 不一，正文不寫年份；Houle 發行日兩說不寫；Yudina 不寫廠牌年份、不寫 Stalin 傳說；Anderson 不寫確切錄音年；Horne 不寫「第一份商業錄音」；Manson 不寫 Reznor 砸吉他與《滾石》引語；Mimi 不寫 Virgin 解約金；Monte《Mais》非全原創、《Verde…》不寫 Philip Glass；Popp 不寫三吉他三鼓手、女聲、曲長；Afternoon of a Georgia Faun 年份 1970／1971 兩說，寫「1970 年錄成」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張，改動檔 `review-rw-133.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Marc Houle《Restore》 | 鉤子「化名取自 Commodore 64…極簡 techno 也帶著電玩味」→「Magda 巡演時播了他在家做的曲子，Richie Hawtin 因此邀 Marc Houle 加入 Minus」；化名降為正文一句 | 「電玩味」無出處；鉤子改取故事 |
+| Marden Hill《Cadaquéz》 | 「把一大堆六〇年代配樂燉成一鍋，再用較新的設備重播」→「取材大量六〇年代電影配樂，再用較新的設備重新做出來」 | 比喻 |
+| Yudina《Mozart》 | 鉤子改以「彈 Mozart 時，」開頭 | 前四字與 Monte《Mais》相撞 |
+| Marj Snyder《Let the Son Shine》 | 鉤子「生平幾乎沒有記載」→「1971 年私壓的基督教民謠，三十多年後才被選輯重新翻出」；第二句寫明 Numero 2006 選輯；刪「〈Tick Tock〉的打擊像時鐘滴答」壓回 240 | 研究限制不進正文；比喻性描述 |
+
+其餘逐張四問無改，研究稿逐條對過：RA「教科書範例」、Moulin「不是爵士專輯」與調式 house、Eisler／Coleman／Pascoal 與 6/8–11/8、Stańko 節奏組與 Prince 下行音型、Belgrave Ray Charles／Motown 與 Rhodes→Moog→銅管、Bliziński Charlie Christian 系譜與 Czyż「不炫技」、Sun Studio 夜錄三天與賣車典當婚戒、Bethânia 浪漫轉身與 Rosinha de Valença、Gil Evans 助理三年與 Grammy 提名、Evanescence 盤名源自 Evans、Yudina「讓自己在 Mozart 與聽眾之間降到最少」與 Woolf 偏硬偏脆、Carey 五張（哨音 melisma 與 Idol、Music Box 低音區、Daydream 高音當質地、Butterfly 氣音與嘻哈製作、Mimi 卸下防備與樂團現場）、Boghetti 落淚、Arsace 女聲與〈Serbami ognor〉、尼采超人與紐奧良八個月、Omēga／Alpha 與華麗搖滾、FBI 警告白宮與 Alsop 速度、Karajan 先錄沒有他的段落與 Blyth 比較、zomari 與木笛鳥鳴、Geechee 後裔與 Adzenyah、Fiddle King 與 Atkins、Mais 加法與總和、五種顏色與 Pale Blue Eyes、Enescu 近 Gil Evans、Snyder 唱腔明朗篤定。QA 殘留：Yudina 盤名是曲目名，照前例不加《》。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-133.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote`，首送回讀 0/30，照前例**重送同一檔**（Success）後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
