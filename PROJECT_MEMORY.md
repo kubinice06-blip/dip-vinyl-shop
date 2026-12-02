@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-143、rw-144 上線（60 張，r72）
+
+- **rw-143**（Norman Connors、Nosaj Thing、NoSo、Nouvelle Vague、Novalis、NSYNC、Nusrat、NxWorries、N’Dambi、O.C.、O.P. Nayyar 2、O.V. Wright 2、Oberon、Objekt、Ocean Colour Scene、Oddział Zamknięty、ODESZA、Of Monsters and Men、Oistrakh 等《Triple Concerto》、Okkervil River、ODB、Ola Belle Reed、Old and New Dreams、OCMS、Oleta Adams、Neuwirth《Orlando》、Olive、Mtukudzi）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 2 張 3 處（Triple Concerto 爭議與清單措辭、Kashmir Ki Kali 單一榜單）；主線補查 Ola Belle Reed、Oleta Adams、Tuku Music、N’Dambi、C.I.D.。
+- **rw-144**（Olivia Dean 2、Newton-John、Rodrigo、Ollie & The Nightingales、Omar-S、Omara Portuondo、One Direction、Oneness of Juju、OPN、Onyx、Opal、Opeth、Orange Juice、Baobab、Ordo Rosarius Equilibrio、Orelsan、Organized Konfusion 2、Gencebay、Ornette 2、Orpheus、Fernández Fierro、Os Mutantes、Osibisa 2、Vänskä《Kullervo》、Otis Brown III、Otis Rush）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 4 張（Woyaya 鉤子禁詞與字數、Omar-S／Omara 單一樂評評價、Baobab「沉寂 15 年」）；主線補查 Fernández Fierro、Woyaya、Otis Rush、Ordo、Gencebay。
+- 無留置；無待店主處理。WebSearch 本工作階段 80 次（研究 68、主線 12）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{3,4}.json,kv-before-rw-14{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{3,4}-*`、onboarding manifest 30 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-139、rw-140 上線（60 張，r70）
 
 - **rw-139**（Mor Thiam、Morcheeba、Rosenthal、Subotnick、Molelekwa、Mother Earth、Motherjane、Mott the Hoople、Motörhead、Mountain、Mournful Congregation、Mr Velcro Fastener、Mr. Bungle 2、Mr. Fingers 2、Mr. Sirius 2、mt. fujitive、Mtume、Muddy Waters 4、Abrams 2、Muluken Melesse、Mumford & Sons、Muse 2）：上線 30，主線審改 5 張。
