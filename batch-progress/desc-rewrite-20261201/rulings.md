@@ -1334,6 +1334,53 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
 
+## rw-073（30 張，經典度≥4：Anathema、Anca Parghel、Andraé Crouch、Andreas Scholl、Andrew Cyrille、《Evita》、Manze、Nelsons、Kurylewicz、Schiff、Previn 4、Segovia、Andy Stott、Andy Williams、Angie Stone 2、Kidjo、Ani DiFranco、Animal Collective、Thorvaldsdottir、von Hausswolff、Mutter、Annie Fischer、杏里、Answer to Remember、Braxton 2）— r37（claude/desc-rewrite-r37）
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋15＝39 次；none 只有 Parghel、Schiff 的 story。AllMusic、Gramophone、Presto、Tower、ナタリー、Sputnik、Discogs API（401）擋。
+- **主線補查**（WebSearch 6 次＋web-fetch，facts 標【主線補查】）：Answer to Remember（eyescream 訪談：2018 年底尾牙起意、成員與客席、session 曲與多軌疊錄、〈TOKYO〉鼓先慢錄再加速；Rolling Stone Japan：鼓聲高頻亮、往〈RUN〉的混音靠）→ 三塊升 ok；Andy Stott（Fact 訪談：Skidmore 以 email 寄無伴奏人聲、改用 Soundcraft Ghost 類比設備、Sviri「做你不會做的事」、95 bpm、錯誤保留）→ story 升 ok；Angie Stone《Black Diamond》（Orlando Weekly 樂評聲音描述）；Anathema（英文維基：Lee Douglas 首度正式入團、分擔主唱）；Kidjo 官網只有宣傳文、Parghel 搜不到專輯層級資料 → **Parghel 薄寫**（以歌手背景與唱法為主），Cyrille、Kurylewicz、Andy Williams、Mutter 聲音薄寫。
+- 事實裁定：Segovia DG 2002 選輯收 1952–69 錄音、**沒有《恰空》**（舊稿錯）；Previn《睡美人》有刪節寫「近全本」；《Evita》是 1976 概念專輯；Crouch 1972 錄、1973 發行，樂器多為錄音室補錄；Braxton 兩張是 Black Saint（米蘭 Barigozzi），1986 那張只有鋼琴換人（舊稿「鋼琴貝斯同時換」錯）；Kidjo 不寫 Fon／Yorùbá 演唱；Stott 不寫舊稿「她先交嗓音、他再搭骨架」分工；Answer to Remember 舊稿「成員逐曲輪替」「Sony 發行」等全不用；Mutter 錄音月份兩說不寫月份；Fischer 寫「從 1977 年起」；杏里不寫單曲榜位；Anathema 不寫 Dave Stewart 弦樂。Parghel 卡年 1993、維基與 jazzinbelgium 作 1994（Nabel 1993 另有《Beautiful Colours》），正文寫「1990 年代」，未改 seed；Cyrille 卡年 1983、維基 1982（錄音 1982 年 9 月），正文寫錄音年。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 14 處，改動檔 `review-rw-073.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Anathema | 鉤子「沉寂七年後」→「隔了七年才出新作」；補《》盤名；刪年度榜、壓字數 | 前作 2003，2008 有重錄盤，「沉寂」不精確 |
+| Parghel、Crouch、Scholl、Segovia、Cyrille | 第二句「這是／這張」→ 補《》盤名（Segovia 鉤子尾句刪、Crouch 刪「在紐約」壓字數） | 格式 |
+| Cyrille | 鉤子「十多年」→「約十五年」，結尾重複的「非洲化語彙」改「居中推動」 | 研究稿：與 Taylor 合作約 15 年 |
+| Walton | 鉤子「錄下的版本」→「錄下的」 | 鉤子雜項詞 |
+| Stott | 第二句「再請兒時鋼琴老師」→「延續前作找」 | 與鉤子重複 |
+
+其餘逐張四問無改，研究稿逐條對過（RA 年度第一、Cadence 嫌太抽象、〈Everyday〉促成簽約、Mutter 13 歲琉森、Fischer 生前不准發行、角松首次全盤製作、Braxton 筆記本圖形譜等）。30 張前四字互異。QA 殘留：Manze、Fischer 作品卡無《》照前例；Braxton「編號」誤判盤號。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-073.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
+
+## rw-074（30 張，經典度≥4：Anthony Braxton 7、Anthony Hamilton、Anthony Rother 2、Anthrax、Antisect、Venditti、Mairena、Pappano《Tosca》、Zambujo、Aqua、Arab Strap、Arca 3、Arcade Fire、Volodos、Arcadium、Arcana、Arch Enemy、Archive、Arctic Monkeys 2、Arditti／Ferneyhough）— r37（claude/desc-rewrite-r37）
+
+- 研究：3 支 Sonnet，WebSearch 13＋8＋10＝31 次；none 0。AllMusic、Pitchfork、Gramophone、Sputnik、NME、Prog Archives 擋，Discogs API 401。
+- **主線補查**（WebSearch 5 次，facts 標【主線補查】）：Zambujo《Guia》（Museu do Fado：第四張、São Luiz 首演、Songlines Top of the World；Qobuz：走出單純法朵）；Venditti（Rolling Stone Italia：發行一週後莫洛綁架案；Il Giorno：他自稱最重要的唱片、收進政治、溝通、毒品等主題；Debaser 編曲評語）；Rother《Popkiller》（Forced Exposure：自家 Datapunk 的藝人專輯；Reflections of Darkness：俱樂部熱潮、歌詞被嫌空泛）；Arditti、Arcana 搜不到新料 → **薄寫**（Arditti 三塊、Arcana 故事聲音、Zambujo 編制、Archive 整張聲音只有〈Again〉、Mairena 曲目、Venditti 聲音只寫編制）。
+- 事實裁定：Braxton 七張各取區隔點（Arista 首張、倫敦整晚兩大段、鋼琴取代長號、Blackwell、Waldron 與 Monk、蒙特勒／柏林換長號、Town Hall 上下半場），`Quartet (London)` 的聲音評語屬同巡演他場，正文標「巡演中」；《Six Compositions: Quartet》不寫 Kandinsky 封面、Montreux/Berlin 不寫 Composition 63 與 Gruppe Neue Musik、1984 那張不寫 Crispell「頭一回」；New York, Fall 1974 的 Moog 曲照 Heffley 歸 38A；Hamilton 不寫 Soul Life 簽約與 2002 解約；Tosca 不寫 Raimondi 1992 電視版；Volodos 只有〈土耳其進行曲〉確定自改編；Arditti 不寫 Abbey Road、24 樂章、作曲家在場、年份；FWN 不寫東倫敦與單曲數；Archive 不寫法國金唱片；Aqua 不寫訴訟；Zambujo 不寫 16 歲移居；Anthrax 不寫錄音室與火災。Antisect 卡年 1983、研究稿 1984 年 1 月發行，正文寫「1984 年初」，未改 seed。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 49 處，改動檔 `review-rw-074.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| 第 1–14 張（Braxton 7、Hamilton、Rother 2、Anthrax、Antisect、Venditti、Mairena） | 寫作層第一組漏《》盤名，第二句「這是…」全改《盤名》是…，連帶壓字數（刪廠牌句、次要人名曲名、重複語） | 格式；以專輯為主 |
+| Braxton《Quartet (London) 1985》 | 鉤子「十首編號作品」→「十段作品」；聲音段加「巡演中」 | 研究稿：九首編號作品＋Collage Form；Something Else! 評的是同巡演他場 |
+| Mairena | 第二句改講唱片本身、鉤子補主詞 | 骨架 |
+| Tosca | 原名也用《》 | 格式 |
+| Arcana | 「Bjärgö創立」補空格 | fix-spacing 不認 ö |
+| Arctic Monkeys《Favourite Worst Nightmare》 | 鉤子「光是 Helders 的鼓就值得一聽」→「Helders 的鼓被認為光聽就值得」 | Guardian 單一評語，改評價口吻 |
+
+其餘逐張四問無改，研究稿逐條對過（Waldron 為 Holiday 伴奏至辭世、Gossow 首張與 C 調弦、Win Butler「郊區寄出的信」、Volodos 德國唱片評論人獎、Venditti 生日發行、Mojo 徵人廣告等）。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-074.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀頭兩次 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+
 ## rw-065（30 張，經典度≥4：Various Artists 合輯 20、電影原聲 10——Woodstock、Éthiopiques 1／3、Hyperdub、柬埔寨 2、Easy Rider、阿甘正傳、火爆浪子、希臘 2、星際異攻隊、I Am the Center、寮國 khène、午夜牛郎、Fahnestock、Music of Indonesia 2、Platinum Breakz、霸道橫行、Saigon Rock & Soul、Sounds of the South、泰國 4、謀殺綠腳趾、Iron Muse、駭客任務、印尼 70 年代搖滾、Tresor II）— r33（claude/desc-rewrite-r33）
 
 - 研究：3 支 Sonnet，WebSearch 8＋8＋10＝26 次；none 0。AllMusic、Buda Musique、Discogs、dust-to-digital、rogerebert 403／500。**Discogs API `/masters/<id>` 現在回「You must authenticate」**（不再是免認證突破口）。

@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-073、rw-074 上線（60 張，r37）
+
+- **rw-073**（Previn 4、Angie Stone 2、Braxton 2、Anathema、Parghel、Crouch、Scholl、Cyrille、《Evita》、Manze、Nelsons、Kurylewicz、Schiff、Segovia、Stott、Andy Williams、Kidjo、DiFranco、Animal Collective、Thorvaldsdottir、von Hausswolff、Mutter、Annie Fischer、杏里、Answer to Remember）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 14 處；主線補查 Answer to Remember、Stott、Black Diamond、Anathema；Parghel 薄寫；舊稿錯：Segovia 選輯沒有《恰空》、Braxton 1986 只換鋼琴。無留置。
+- **rw-074**（Braxton 7、Arca 3、Rother 2、Arctic Monkeys 2、Hamilton、Anthrax、Antisect、Venditti、Mairena、Pappano《Tosca》、Zambujo、Aqua、Arab Strap、Arcade Fire、Volodos、Arcadium、Arcana、Arch Enemy、Archive、Arditti）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 49 處（寫作層前半 14 張漏《》盤名，主線補並壓字數）；主線補查 Guia、Venditti、Popkiller；Arditti、Arcana、Zambujo、Archive、Mairena 薄寫。無留置。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-07{3,4}.json,kv-before-rw-07{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-07{3,4}*`、onboarding manifest 同步 29 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（rw-073 剩 Manze、Fischer 作品卡無《》照前例）；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 81 次（研究 70、主線 11）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-065、rw-066 上線（60 張，r33）
 
 - **rw-065**（Various Artists：合輯 20——Éthiopiques 1／3、Hyperdub、柬埔寨 2、希臘 2、寮國 khène、Fahnestock、Music of Indonesia 2、Platinum Breakz、Saigon Rock & Soul、Sounds of the South、泰國 4、Iron Muse、印尼 70 年代搖滾、Tresor II、I Am the Center；電影原聲 10——Woodstock、Easy Rider、阿甘正傳、火爆浪子、星際異攻隊、午夜牛郎、霸道橫行、謀殺綠腳趾、駭客任務）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 22 處（12 張補《》盤名後精簡、Matrix 鉤子由收錄範圍改聲音、Tresor II 鉤子無出處改 AllMusic 原意）；Tresor II、Laos、Iron Muse、Matrix、Grease 聲音薄寫。**Discogs API `/masters` 現在要認證**，不再是免額度突破口。
