@@ -1334,6 +1334,51 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 9 處。
 - 本工作階段（r21）WebSearch 合計 51 次（研究層 rw-041 18、rw-042 25，主線 8）。
 
+## rw-061（30 張，經典度≥4：Hilliard Ensemble 3、Human League、Jesus Lizard 2、Hendrix 2、Kinks 6、The Knife 3、Mothers of Invention、Notorious B.I.G.、Offspring、Pharcyde 2、Pogues 2、Police 4、Pop Group、Pretty Things）— r31（claude/desc-rewrite-r31）
+
+- 研究：3 支 Sonnet，WebSearch 8＋4＋2＝14 次；none 0。AllMusic、Pitchfork、Gramophone 403；Discogs API 401。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：Labcabincalifornia（Labcabin 住所兼錄音室、Q-Tip 帶子）→ story ok；Muswell Hillbillies（都市更新與強制遷居、家族為角色原型）→ story ok；Zenyatta Mondatta 只補到 Summers 延響和弦，**聲音薄寫上線**。Pérotin、Ockeghem、Liar 故事薄寫。
+- 事實裁定：Ockeghem 不是 ECM（EMI Reflexe，Requiem 1984 Temple Church、Mi-mi 1988 Boxgrove）；舊稿「手稿空白頁」「葛利果聖歌補齊」、Mi-mi 解釋不寫；Liar 不寫日期與「唯一一次英國進榜」；Electric Ladyland 不寫夜店巧遇、斷弦、kazoo；Axis 不寫「七曲」；Arthur「年度最佳」是 Greil Marcus 評語，不寫；Goat 不寫〈Mouth Breather〉；Face to Face 不寫「第一張全部自寫」、Mellotron、海鷗；Silent Shout 不寫六座 Grammis、NPR「只有一個人聲」；Shaking the Habitual 不寫「後殖民」；Smash、Life After Death 不寫銷量；Police 不寫埋帶子、hi-hat、二手磁帶；Pogues 不寫「八人」「Chevron 獲延攬」；S.F. Sorrow 不寫影響《Tommy》；Pop Group 不把影響名單歸給 Pitchfork。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 處，改動檔 `review-rw-061.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Jesus Lizard《Liar》 | 「與前作《Goat》並列為同年代最重要的噪音搖滾唱片」→「緊接在前作《Goat》之後」 | 與《Goat》定位句重複 |
+| Police《Outlandos d'Amour》 | 鉤子刪第二句「他隔天就拿去說服廠牌。」，「錄音」→「早期錄音」 | 鉤子拆兩句、第二句不是講唱片；研究稿 Miles 對早期錄音嗤之以鼻 |
+
+其餘逐張四問無改，研究稿逐條對過：Boxgrove 1988、聲部後段轉高音域、Gesualdo 殺妻與 Classics Today 最完整、Ockeghem 約六位歌者不用顫音、Dare 兩個 17 歲女孩與 Linn LM-1 起手、唯一吉他觸發閘門、Azerrad 膠帶嚎叫、Albini 五六天、Yow 往旁邊跨一步、Redding 派對、五十多個 take 與 Chandler 求去、計程車母帶與熨斗、第一次立體聲 phasing、Arthur 電視劇取消與姊夫原型、Face to Face 音效被唱片公司擋下、割紙盆與 AC-30、1938 年金屬共鳴吉他、Muswell 都市更新、Something Else 樂團排行最低、Silent Shout 變調與類比錄音、Deep Cuts 首作約 1000 張與免費軟體、性別研究課與 Foucault、Zappa 對《Sgt. Pepper》、遇害後 16 天、Smash 約 20 天 2 萬美元、Pharcyde J-Swift 自彈、Q-Tip 帶子與 Labcabin、Ranken 概括樂團生活、Costello 原聘兩首、Koestler 與榮格、Oberheim 音序器、Sting 吹薩克斯風、£1500、Hilversum 稅務、Bovell、早於《Tommy》五個月。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-061.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 1 分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 4 處。
+
+## rw-062（30 張，經典度≥4：Prodigy、Replacements 3、Rolling Stones 7、Roots 2、Slits、Spinners 2、Staple Singers 2、Stooges、Sugarcubes、Triffids、Weeknd 3、Who 3、Monk 3）— r31
+
+- 研究：3 支 Sonnet，WebSearch 3＋3＋2＝8 次；none 0。AllMusic、Pitchfork、Sputnik 403；Discogs API 401。
+- **主線補查**（WebSearch 7 次，facts 標【主線補查】）：After Hours（EW／Rolling Stone／Stereogum：80 年代 synth-pop、Max Martin 與 OPN）→ sound ok；Tim（混音貝斯大吉他小、Chilton 試錄、2023 Stasium 重混）；Let It Be（只補到更幽默多樣）；Things Fall Apart（Electric Lady、Soulquarians 協力、Dilla 影響打鼓）；Mighty Love（Sigma 常駐樂手）；Soul Folk in Action（第一張 Stax、Cropper、〈The Weight〉）；It's Monk's Time（錄音日期與 Riley 加入）。**Let It Be、Tim 聲音薄寫，Out of Our Heads、Mighty Love、Soul Folk in Action、It's Monk's Time 故事薄寫上線**。
+- 事實裁定：Prodigy 寫回應法案但註明 Howlett 不想政治化；Hot Rocks 母帶是 1960 年代母帶；Let It Be 不寫收音機命名說法；Pleased to Meet Me 不寫《Where's Bob?》；Let It Bleed 不寫 Jones 被開除與過世日期；Sticky Fingers 不寫 69 週、Wild Horses 給 Parsons；Tattoo You 不寫「巡演檔期」；Spinners 寫 Smith 與 Wynne 並列主唱；undun 主角姓 Stevens、不寫 25 歲；Stooges 不寫「Cale 首次製作」「Lou Reed 衣櫥混音」；Be Altitude 管樂是後來疊錄；Soul Folk 不寫 MG's 伴奏；Sugarcubes 不寫「自己製作」；Quadrophenia 不寫發行日；Starboy 不寫門縫；Born Sandy 不寫盤名取自未收錄的歌；Sell Out 不寫上法院；Tommy 不寫美國榜位。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 處（含壓字數），改動檔 `review-rw-062.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Stones《Hot Rocks》 | 刪「專輯在美國賣出逾 1200 萬張。」 | 銷量雜項，地位已在鉤子 |
+| Spinners《Spinners》 | 鉤子「Atlantic 旗下任挑一團」→「Atlantic 旗下的 R&B 團體任挑一組」；刪「專輯登上 Soul LP 榜冠軍。」 | 研究稿 Bell 從 R&B 名單挑；壓字數 |
+| Stones《Tattoo You》 | 鉤子「將近十年份」→「橫跨 1972 到 1980 年」；刪「再補唱」「也有 Mick Taylor 的吉他」 | 研究稿 session 年份；壓字數 |
+| Spinners《Mighty Love》 | 刪「專輯拿下 R&B 專輯榜冠軍，是他們連續第二張。」 | 243 字超長；榜位雜項 |
+| Staple Singers《Be Altitude》 | 刪「常被視為他們這時期最好的一張」→「由 Al Bell 製作與編曲」；「Al Bell 在 Muscle Shoals 錄下」→「Muscle Shoals 的節奏組錄下…他再到孟菲斯疊上」 | 「最好」無具名出處；研究稿節奏由 Muscle Shoals Rhythm Section 錄、Bell 在 Ardent 疊錄 |
+| Stooges | 刪「發行時只到美國專輯榜第 106 名。」 | 榜位雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：Criminal Justice Act、Howlett 不想政治化、第一次編排歌與曼陀林十二弦、三人編制與 Memphis Horns、Dickinson 管風琴、Tommy Erdelyi 與原版混音、Jimmy Miller 首次製作、Jones 西塔琴與卡帶錄音機、Bach Choir 與 Merry Clayton、Jagger 現在的律動與 Mesa/Boogie、最低沉最藥味與 Muscle Shoals、ABKCO 聖誕檔期與樂團未參與、第一支美國冠軍單曲、Kimsey 三個月與浴室殘響、約 145 首選 14、Redford Stevens 倒敘與 Sufjan、Bovell 與 Budgie、五人輪流主唱、金恩遇刺同年與〈Long Walk to D.C.〉、錄音期間現寫三首與 Cale 混音被退、Birthday 後大廠沒給主導權、Norton 開錄前三天、Parkdale 氣球屋與 Polaris 入圍、凌晨三點到五點、Bowie 與 Prince、海盜電台與 8 月立法、Meher Baba 與 Lambert 取名、ARP 2500 與自學大提琴、Hawkins 與 Coltrane 七重奏、Five Spot、無伴奏鋼琴起頭與 Planer 晚期最好之一。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-062.json`；30 張 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 1 分鐘內回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 6 處。
+- 本工作階段（r31）WebSearch 合計 32 次（研究層 rw-061 14、rw-062 8，主線 10）。
+
 ## rw-057（30 張，經典度≥4：Selena、Sepultura 3、Shania Twain、Shellac 2、Shpongle、Silver Jews、Silvio Rodríguez、Simon & Garfunkel 4、Simon Rattle 2、Sinéad O'Connor、Siti Nurhaliza、Skepta、Slick Rick、Sly & the Family Stone 2、Smashing Pumpkins、Smokey Robinson 3、Snoop Dogg、Soda Stereo、Solange、Sonny Clark）— r29（claude/desc-rewrite-r29）
 
 - 研究：3 支 Sonnet，WebSearch 10＋7＋5＝22 次；none 0。AllMusic、Pitchfork、NME、Gramophone、Presto、BBC 403／封鎖。研究稿 a 組一度在存檔時被截成 5 張（進行中存檔蓋掉），已從前一版提交還原 10 張並保留主線補查。

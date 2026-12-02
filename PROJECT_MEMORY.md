@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-061、rw-062 上線（60 張，r31）
+
+- **rw-061**（Kinks 6、Police 4、Hilliard Ensemble 3、The Knife 3、Jesus Lizard 2、Hendrix 2、Pharcyde 2、Pogues 2、Human League、Mothers of Invention、Notorious B.I.G.、Offspring、Pop Group、Pretty Things）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 2 處；Zenyatta 聲音薄寫，Pérotin、Ockeghem、Liar 故事薄寫；Ockeghem 實為 EMI Reflexe。
+- **rw-062**（Rolling Stones 7、Replacements 3、Weeknd 3、Who 3、Monk 3、Roots 2、Spinners 2、Staple Singers 2、Prodigy、Slits、Stooges、Sugarcubes、Triffids）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 9 處；Let It Be、Tim 聲音薄寫，Out of Our Heads、Mighty Love、Soul Folk in Action、It's Monk's Time 故事薄寫。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-06{1,2}.json,kv-before-rw-06{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-06{1,2}*`、onboarding manifest 同步 10 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 bulk put Success、回讀 60/60、front-check 前台 60/60。WebSearch 32 次。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-057、rw-058 上線（60 張，r29）
 
 - **rw-057**（Simon & Garfunkel 4、Sepultura 3、Smokey Robinson 3、Shellac 2、Simon Rattle 2、Sly & the Family Stone 2、Selena、Shania、Shpongle、Silver Jews、Silvio Rodríguez、Sinéad、Siti Nurhaliza、Skepta、Slick Rick、Smashing Pumpkins、Snoop Dogg、Soda Stereo、Solange、Sonny Clark）：上線 30（回讀 30/30、前台 30/30，CURATED 0），審稿改 10 處；主線補查 6 張；Rattle《Mahler 2》聲音薄寫；舊稿錯：《Canción Animal》製作人（Alomar→Cerati／Bosio）、《Chaos A.D.》古堡錄的是〈Kaiowas〉。無留置。
