@@ -1742,3 +1742,23 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-068.json`；第一次 `wrangler@4 kv bulk put --remote` 回 Success，但數分鐘後回讀仍 0/30（值未變），**重送同一檔**後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
+
+## rw-085（30 張，經典度≥4：Bruno Mars 3、Bruno Walter 5、Bryan Adams、Bryson Tiller、BT、BTS 2、Budapest String Quartet 2、Buddy Rich、Buffalo、Buffalo Tom、Bugge Wesseltoft、Built to Spill 3、BUMP OF CHICKEN、Bun B、Bunk Johnson、Burial、Burna Boy、Burnin Red Ivanhoe、Burning Spear 2）— r43（claude/desc-rewrite-r43）
+
+- 研究：3 支 Sonnet，WebSearch 8＋12＋10＝30 次；none 1（Budapest《Mozart: Haydn Quartets》sound）。AllMusic、Qobuz、Gramophone、Medium、Treble、Sputnik、Rolling Stone（402）擋。
+- **主線補查**（WebSearch 6 次＋curl 抓頁，facts 標【主線補查】）：jupiter（note.com 樂曲解析：開放和弦與延伸和弦、增川琶音對位、旋律性貝斯、鬼音小鼓）→ sound ok；There's Nothing Wrong With Love（Spectrum Culture：旋律為重、近 power pop、〈Car〉吉他收尾、大提琴客席；影響 Modest Mouse）→ sound ok；Burnin Red Ivanhoe（Unencumbered Music Reviews：半數丹麥語、Mothers of Invention 影響、北歐藍本）；Budapest 莫札特、Buddy Rich、BT 查無新增。**Budapest《Mozart: Haydn Quartets》薄寫 173 字**；Buddy Rich、Bun B、Bunk Johnson、Burnin Red Ivanhoe、Brahms 2 故事 依研究稿薄寫。
+- 事實裁定：Columbia Symphony Orchestra 只寫「多由洛杉磯愛樂團員組成」，舊稿「心臟病發後不再登台」「片廠樂團 55 人」無出處不寫；Mahler 9 舊稿「戰前最後身影」「再也無法留在維也納」不寫；Bryson Tiller〈Don't〉SoundCloud 上傳是 2014、舊稿寫反，不寫日期；Reckless 不寫銷量、不點名單一鼓手；24K Magic 葛萊美只寫年度專輯（第 60 屆，主線核對屬實）；《大地之歌》1911 年慕尼黑由 Walter 首演（主線核對）；Wings 不寫「七人各寫一首」；Bugge 不寫曲數；Buffalo「來月經的火山」無出處不寫；Buffalo Tom 不寫 J Mascis 製作（Diffuser 錯）；Perfect from Now On 母帶是高溫損壞；jupiter 在榜回數不寫；Garvey's Ghost 的不滿限於《Marcus Garvey》重混、不寫成對 dub 版；Budapest 莫札特錄音地點（國會圖書館）只有搜尋摘要不寫，琴的來歷不寫。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 張 6 處，改動檔 `review-rw-085.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Built to Spill《There's Nothing Wrong With Love》 | 鉤子由「結尾的假預告」改為「從童年遊戲寫到即將當父親」的概念；刪隱藏軌一句，改收 Modest Mouse 影響；壓字數 | 隱藏軌屬軌序雜項 |
+| Budapest《Mozart: Haydn Quartets》 | 刪「錄於國會圖書館」「2003 年 Sony 重發」 | 地點未證實；再發屬版本雜項 |
+
+其餘逐張四問無改：Versace 屋頂派對、書名兩半、第二張不選單一路線、81 歲第三次田園、紐約強硬到西岸抒情、82 歲 Brahms 4、首演者 25 年後首錄、德奧合併前兩個月、「搖滾在哪裡？」、拒絕 OVO、Sasha 出錢、七名成員七年、Demian、立體聲多了力量、題獻海頓、大樂團退潮仍組團、比 AC/DC 更早、Nirvana 爆紅要求混響、house 節奏進樂團、五小時即興剪歌、故意不讓電台播、四つ打ち、Pimp C 在獄中、門牙與 1942 再錄、不用音序器、旅館六週、丹麥雙 LP、首次自製、太嚇人重混。30 張前四字互異。QA 0 問題（Haydn 薄寫 173）。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-085.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
