@@ -2197,6 +2197,53 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 16 處。
 - 本工作階段 WebSearch 合計約 72 次（研究層 rw-101 32、rw-102 33，主線 7）。
 
+## rw-105（30 張，經典度≥4：Fleetwood Mac 3、Floating Points、Florence + the Machine、Flower Travellin' Band、Flume、Flux of Pink Indians、Flying Lotus、Flying Saucer Attack、Foals、Fontaines D.C.、Foo Fighters、Foreigner 2、Forests、Fortisakharof、Foster the People、Fotheringay、Four Tops 3、fox capture plan、Foxes in Fiction、Francesca Caccini、Guccini、Franco & Tabu Ley、Corelli、Bretschneider、Loesser）— r53（claude/desc-rewrite-r53）
+
+- 研究：3 支 Sonnet，WebSearch 6＋5＋11＝22 次；none 0。Pitchfork、AllMusic、Guardian、Tower、triple j 403。
+- **主線補查**（WebSearch 9 次＋WebFetch，facts 標【主線補查】）：Flume《Skin》（NME、Interview、TIME、Complex：隨機器、面對面合作、墨西哥）、Flying Lotus《Los Angeles》（Groove.de：城市對出生年、1Xtra 每週首播、聲音）、Flux（Punknews、Won't Be Governed：Rimbaud 剪回授串曲、聲音、掩體地圖）、FSA（維基、官方 Bandcamp：螺絲起子刮弦、rural psychedelia）、fox capture plan（ナタリー、Mikiki：弦樂從《ヤメゴク》配樂延伸、三部作終章）、Omona Wapi（Steve Pick、Amazon 編輯評）、Four Tops 同名、Torches、Foreigner 同名 → story／sound 升 ok。**薄寫上線**：Four Tops《Second Album》故事、Loesser《Guys and Dolls》聲音（只有歌詞方言）、Corelli《Turandot》聲音（只寫嗓音）。
+- 事實裁定：Fortisakharof《1900?》**不是**兩人首次共同名義（1988《Stories from the Box》已合作），舊稿英文盤、Foreign Affair、詞曲分工無出處不寫；Caccini 卡池未釘錄音，只寫作品（1625 佛羅倫斯、Ariosto 題材、降／升記號對應女／男角色）；Corelli《Turandot》寫 1965 EMI、Molinari-Pradelli、羅馬歌劇院樂團與合唱，不寫「在歌劇院錄音」「1966 首發」；Flux 年份照卡單 1982（維基作 1983 年 1 月），不寫月日；不寫：Tusk 道奇球場 112 人銅管、1975 同名「十天、20 倍」、Lungs 撞 Michael Jackson 回榜、FSA 手繪標籤與首批 1000 張、Loesser 連演場數與 Grammy 名人堂、Guccini「二十分鐘寫完」、Foxes in Fiction 城市數與總長、fox capture plan Oricon 名次與錄音室數、Forests「邪典英雄」、Foo Fighters「只留兩首」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 11 處，改動檔 `review-rw-105.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Frank Bretschneider《Rhythm》 | 鉤子「曲名借自科幻小說篇名，聲音卻一點都不冷。」→「早年只玩正弦波與白噪音的 Frank Bretschneider，這次把重心交給節拍。」；正文刪重複的「他早期以正弦波與白噪音為素材，這張改以」、「東德出身的電子音樂人 Frank Bretschneider」→「這位東德出身的電子音樂人」 | 鉤子取曲名體例屬雜項，改取聲音轉向（研究稿 sound 條）；壓回 228 |
+| Forests《Spending Eternity…》 | 「這是新加坡三人團…元旦發行」→ 補《》全名、刪「元旦」；刪「從寫到錄約花兩年，」「，歌詞取材朋友與自己的經歷」 | QA 無《》；壓字數 |
+| Four Tops《Still Waters Run Deep》 | 「這張…製作人是 Norman Whitfield 的長期夥伴 Frank Wilson」→「《Still Waters Run Deep》…製作人是 Frank Wilson」 | QA 無《》；「Whitfield 長期夥伴」只有維基一句，且非本張重點 |
+| Flume《Skin》 | 鉤子「隨機跑二十分鐘」→「的隨機器跑上一陣」 | QA 鉤子雜項誤判（分鐘），改寫避開 |
+| Foster the People《Torches》 | 「那首歌」→「〈Pumped Up Kicks〉」；刪「，Foster 與多位製作人合作完成」 | 點名單曲；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：加州搭檔轉流行搖滾、左右聲道吉他對決、面紙盒小鼓與 140 萬美元、被森林吞沒的鳥、五年剪貼簿、日本製造在多倫多錄、倫理主張的盤名、城市對出生年、螺絲起子刮弦、沼澤般的放克、東京與《阿基拉》、婚姻破裂的冬天、縮編四人、試唱唱 Jones 的舊歌、奈良便利商店、以色列夏天、上班時錄的歌、只留一張的 Denny 樂團、Stubbs 音域上緣、拍手與低音薩克斯風、連兩年下滑、第一次請弦樂、弟弟與好友過世、第一部女性歌劇、寫「根」、兩位宿敵、Nilsson 配 Corelli、Loesser 詞曲一手包。Elaenia「RA 年度最佳」、Then Play On「Peter Green 最後一張原創」、Made in Japan「Japrocksampler 第 18」、FSA「Fact 最佳後搖滾 20 張」皆對應研究稿。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-105.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success（首次輸出被 npm 訊息截斷，重送同一檔確認 Success）；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
+
+## rw-106（30 張，經典度≥4：Frank Lowe、Frank McComb、Sinatra、Frank Wright、Zappa 4、FGTH、Frankie Knuckles 2、Brüggen、Franz Ferdinand、Schreker、Cockerham／Jarrell／Jenkins、Fred Hammond、Fred Neil、Fred Wesley、Freddie Aguilar、Freddie McGregor、Freddie Redd、Freddie Roach、Fennell、Free、Freestyle Fellowship、FreeTEMPO、French 79、Frijid Pink、Kreisler、Front Line Assembly）— r53
+
+- 研究：3 支 Sonnet，WebSearch 11＋13＋13＝37 次；none 0。AllMusic、Discogs、Tower、HMV、County 官網 403／404。
+- **主線補查**（WebSearch 5 次＋WebFetch，facts 標【主線補查】）：Sinatra《Where Are You?》（維基、Amazon 編輯評、AOTY：第一張 Jenkins 合作與立體聲、為立體聲寫的弦樂、法國號）、《One Size Fits All》（維基〈Inca Roads〉：Underwood 馬林巴、Duke 主唱與合成器）、Cockerham／Jarrell／Jenkins（Slipcue、Down Home：Freeman 召集的馬拉松場次、吼唱、無品班卓）、FreeTEMPO（Tower、HMV：DJ 支持、巴西／deep house／爵士、〈Sky High〉）、Knuckles《Choice》（Spirit of House：七〇到九〇年代選曲）→ 升 ok。**薄寫上線**：McComb 聲音、Knuckles《Choice》聲音（只寫選曲橫跨的曲風）、Aguilar《Anak》聲音（不臆測編制）、French 79 故事與聲音。
+- 事實裁定：Zappa 四張分開寫，Sheik Yerbouti 不寫廠牌開張、《Läther》、Phonogram；Over-Nite Sensation 不寫「第二張金唱片」；Apostrophe 單曲榜位不寫（舊稿 87 實為 86）；Pleasuredome 不寫「Fairlight 做出」（Horn 偏用 Linn）與開場組曲；Frank Wright 是四人無貝斯（舊稿「三人」錯）；Frank Lowe 不寫 Memphis Four、AACM／BAG；McComb 不寫 Rhodes 與 Moog；Brüggen 首發廠牌釘不到（非 Philips），不寫 Lucy van Dael；Schreker 是 Decca Entartete Musik、Zagrosek／柏林德意志交響，錄音年寫「九〇年代中」；Cockerham 卡為 1973 County LP，不寫 Arthur Smith 軼事與曲數，補查來源描述的是 2004 雙 CD（同場次）；Fred Neil 不用「一次錄成」軼事；Wesley 不寫〈Four Play〉上不了電台（Salon 說播放最多）；Aguilar 不寫〈Pulubi〉；Fennell 卡為 1990 Mercury CD 合輯、卡年 1959 為錄音年，只寫證實的 Holst《Hammersmith》、Jacob、Walton，不寫 Vaughan Williams 與 Holst 軍樂組曲（屬另一張）；Kreisler 判定為 RCA 錄音全集，不寫張數、BMG、偽作數字；Freestyle Fellowship 不寫 Sun Music 與壓量；FLA 不寫 Greg Reely、「巔峰之作」；Free 不寫 Andy Johns；French 79 不寫「前」吉他手。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張 11 處，改動檔 `review-rw-106.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Frans Brüggen《Vivaldi op. 10》 | 「這套錄音…班底後來在 1981 年成為十八世紀樂團。」→「《Vivaldi: Recorder Concertos op. 10》1979 年在荷蘭哈倫錄成，伴奏用古樂器。」；刪「，這在當時的古樂界是新做法」 | QA 無《》；研究稿說伴奏是「當時剛成立」的十八世紀樂團成員，與「1981 年後來成為」時序矛盾，刪；壓字數 |
+| Fred Wesley《A Blow for Me, A Toot to You》 | 「這是」→ 補《》全名；刪「；他說 Clinton 的錄音室輕鬆愛玩，和 Brown 只談公事不同」 | QA 無《》；壓字數 |
+| Freddie McGregor《Big Ship》 | 「這是」→「《Big Ship》是」；刪「聽得出他對美國靈魂樂的熱愛，」 | QA 無《》；壓字數 |
+| Freddie Redd《The Music From The Connection》 | 「這張 1960 年的 Blue Note 唱片收的是他為舞台劇《The Connection》寫的配樂。那是一齣戲中戲」→「《The Music From The Connection》是他 1960 年在 Blue Note 錄下的同名舞台劇配樂。原劇是一齣戲中戲」；刪「，對白間穿插爵士樂」「，旋律性強」 | 正文補盤名；壓回 237 |
+| Frank Zappa《Sheik Yerbouti》 | 刪「，也是他賣得最多的專輯」 | 研究稿無出處，且與《Apostrophe (')》「商業上最成功」（Billboard 200 第 10、RIAA 金）並列易矛盾 |
+
+其餘逐張四問無改，研究稿逐條對過：自由爵士裡的古箏、等到自己名下的唱片、離開 Riddle 交給弦樂、巴黎冬天獻給 Coltrane、Nanook 的夢、馬林巴主角、受傷後新團巡演磨曲、現場底子疊錄、Kiss 遇上 Donna Summer、九個月猶豫 48 小時錄完、house 教父選舊唱片、橫笛協奏曲改直笛、搬出鋼琴與原聲吉他、駝背貴族的樂園、三位北卡樂手、兩張碟兩種場地、格林威治村核心人物、九小時銅管錄音、向父親道歉的歌、收拾時即興的〈Big Ship〉、說服劇作家用寫好的曲子、舞廳搬進錄音室、縮編管樂團、嫌前作太乾淨、公寓錄音室、澀谷 HMV 口碑、廣告配樂人的個人計畫、錄音時段剩下的時間、連續顫音、vocoder 人聲。Sinatra「最好的作品之一」對應 Positive Feedback；Frank Wright「最好的作品」對應 Burning Ambulance；McComb「2000 年代最佳」對應 SoulTracks；Pleasuredome「定義 1980 年代」對應 Pitchfork；Kreisler 鉤子對應 MusicWeb Woolf。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-106.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r53）WebSearch 合計 73 次（研究層 rw-105 22、rw-106 37，主線 14）。
+
 ## rw-095（30 張，經典度≥4：Deathprod、Deathspell Omega、DeepChord／Echospace、Deerhunter 2、Def Leppard 2、Deja-Vu、Del the Funky Homosapien、Delroy Wilson、Denise Jannah、Denise LaSalle、Dennis Brown 4、Dennis the Fox、Depeche Mode 4、Bailey／Lewis／Zorn、Descendents 2、Desmond Dekker、Destiny's Child 2、Deux Filles、Devendra Banhart 2）— r48（claude/desc-rewrite-r48）
 
 - 研究：3 支 Sonnet，WebSearch 11＋9＋6＝26 次；none 0。AllMusic、Qobuz、Gramophone、Juno、allaboutjazz 403，Discogs API 401。
