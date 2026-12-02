@@ -179,8 +179,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-132 | 經典度≥4（Madlib … Marc Anthony） | 30 | r66 | ✅ 上線 30（前台 30；無留置；主線補查 寺下誠、Hadjidakis、MJQ、Left Alone、Madredeus；Magnolian、Madredeus、Mahalia 2、Hadjidakis、Tokyo Reverie、Manowar、MJQ 薄寫；Discogs API 現需 token；CURATED 0） |
 | rw-133 | 經典度≥4（Marc Houle … Marj Snyder） | 30 | | |
 | rw-134 | 經典度≥4（Mark Dresser … Mavis Staples） | 30 | | |
-| rw-135 | 經典度≥4（Max Romeo … Meshell Ndegeocello） | 30 | | |
-| rw-136 | 經典度≥4（Meshell Ndegeocello … Mieczysław Kosz） | 30 | | |
+| rw-135 | 經典度≥4（Max Romeo … Meshell Ndegeocello） | 30 | r68 | ✅ 上線 30（前台 30；無留置；主線補查 mei ehara、Melvin Sparks、Peace Beyond Passion、Max Romeo、Golden Time of Day；Maze《Inspiration》《Joy and Pain》、Maxine Brown、Mazhar ve Fuat 聲音薄寫，Medhane、Memphis Minnie 故事薄寫；**待店主處理：Mazhar ve Fuat seed 年份 1971 疑為 1973**；CURATED 0） |
+| rw-136 | 經典度≥4（Meshell Ndegeocello … Mieczysław Kosz） | 30 | r68 | ✅ 上線 30（前台 30；無留置；主線補查 Kosz、Petrucciani 2、Midnight Star、Stearns、McDonald、Microwave 2、Prophet 2、Starmania；Mia X、Prophet 2、Lối thoát、Prokop、Starmania 薄寫，Midnight Star 無故事段；Yonkers 1969 錄 1974 私壓；CURATED 0） |
 | rw-137 | 經典度≥4（Mieczysław Weinberg … Mississippi John Hurt） | 30 | | |
 | rw-138 | 經典度≥4（Mistress Mary … Moodymann） | 30 | | |
 | rw-139 | 經典度≥4（Mor Thiam … Muse） | 30 | | |
