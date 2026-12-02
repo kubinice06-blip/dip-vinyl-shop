@@ -252,14 +252,34 @@
     "text": "評論描述她的嗓音『粗獷鮮明』（raw and distinct）、具誘人的魅力（Rambles 評後期專輯《Kismet》）",
     "src": "https://mail.rambles.net/sebestyen_kismet.html",
     "block": "sound"
+   },
+   {
+    "text": "【主線補查】Chicago Reader 稱它是少數完全值得的『世界音樂』唱片之一，Sebestyén 的歌聲與 Károly Cserepes 超脫塵世般的編曲結合",
+    "src": "https://chicagoreader.com/arts-culture/marta-sebestyen-musikas/",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】RootsWorld：Cserepes 為這些民歌罩上電子的光暈，出奇明亮、節奏有趣，比她其他錄音更浪漫",
+    "src": "https://www.rootsworld.com/rw/feature/hungary.html",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】AllMusic：收錄她與 Cserepes 合作、只在匈牙利發行的三張傳統音樂專輯（主題為愛、聖誕與移民）的歌",
+    "src": "https://www.allmusic.com/artist/m%C3%A1rta-sebesty%C3%A9n-mn0000360268/biography",
+    "block": "story"
+   },
+   {
+    "text": "【主線補查】Discogs credits：Cserepes 負責電腦、合成器、duduk、長笛與編曲；Hannibal 1992 年 3 月發行",
+    "src": "https://www.discogs.com/release/12296806-M%C3%A1rta-Sebesty%C3%A9n-Apocrypha",
+    "block": "sound"
    }
   ],
   "coverage": {
    "what": "ok",
-   "story": "thin",
-   "sound": "thin"
+   "story": "ok",
+   "sound": "ok"
   },
-  "notes": "必查清單：英維基（artist 頁，無專輯頁）、匈維基（無專輯段落）、Muzsikás 維基、Rambles、RYM（經搜尋摘要，直接 fetch 403）、AllMusic 403、Discogs API 401、MusicBrainz 僅確認 1992。母語搜尋 1 次（匈文）無結果。舊稿：『duduk』『Cserepes 吹 duduk 彈合成器』未找到出處，勿用；『標題曲約 7 分鐘』屬雜項。舊稿說三張來源的匈文名稱與 RYM 英文名不同（Jeles Napok＝聖誕民謠、Szerelemlemez＝The Love Record、Kivándorlás＝Emigration），Emigration 年份 RYM 寫 1989，與舊稿一致。聲音只確定『Cserepes 編曲、大量合成器、人聲主導』，寫時別編樂器。用了 2 次 WebSearch。"
+  "notes": "必查清單：英維基（artist 頁，無專輯頁）、匈維基（無專輯段落）、Muzsikás 維基、Rambles、RYM（經搜尋摘要，直接 fetch 403）、AllMusic 403、Discogs API 401、MusicBrainz 僅確認 1992。母語搜尋 1 次（匈文）無結果。舊稿：『duduk』『Cserepes 吹 duduk 彈合成器』未找到出處，勿用；『標題曲約 7 分鐘』屬雜項。舊稿說三張來源的匈文名稱與 RYM 英文名不同（Jeles Napok＝聖誕民謠、Szerelemlemez＝The Love Record、Kivándorlás＝Emigration），Emigration 年份 RYM 寫 1989，與舊稿一致。聲音只確定『Cserepes 編曲、大量合成器、人聲主導』，寫時別編樂器。用了 2 次 WebSearch。 【主線】duduk 在 Discogs credits 有，可寫。"
  },
  {
   "key": "mötley crüe|dr. feelgood",
@@ -567,6 +587,11 @@
     "text": "她最大宗的錄音是 Odeon 等廠牌的 78 轉『taş plak』，這類選輯多半是從舊錄音重編",
     "src": "https://tr.wikipedia.org/wiki/Müzeyyen_Senar",
     "block": "what"
+   },
+   {
+    "text": "【主線補查】15 首選輯，以 Selahattin Pınar 作曲、Fuat Edip Baksı 作詞的〈Bir Bahar Akşamı〉為名，收土耳其藝術歌曲（şarkı）與〈Evlerinin Önü〉〈Vardar Ovası〉等民謠，中間穿插 tanbur 與 ud 的即興 taksim",
+    "src": "https://www.deezer.com/tr/album/445282",
+    "block": "sound"
    }
   ],
   "coverage": {
@@ -574,7 +599,7 @@
    "story": "thin",
    "sound": "thin"
   },
-  "notes": "必查清單：母語搜尋 1 次（plak、廠牌），土維基、英維基、Habertürk、Biyografiler（曲目表，唯一能確認 15 軌的來源）、AllMusic 403、Discogs 401。找不到這張唱片本身的簡介、錄音年份、器樂樂手或具名樂評。身分判定：Efsane Sesler 是典藏系列選輯，1977 年份存疑（英維基列 2004），寫作不要說『1977 年的新專輯』，也不要說樂手陣容。舊稿 1936/Atatürk 事實屬歌手生平（5 次演唱：1936–38，不是『往後三年』），這張專輯本身要靠曲目性質（藝術歌曲＋Rumeli 民謠＋兩段 taksim）。1938 安卡拉電台『首批廣播』舊稿說法未證，維基寫的是 1938 年遷安卡拉為國家電台演唱。用了 1 次 WebSearch。主線可再補查。"
+  "notes": "必查清單：母語搜尋 1 次（plak、廠牌），土維基、英維基、Habertürk、Biyografiler（曲目表，唯一能確認 15 軌的來源）、AllMusic 403、Discogs 401。找不到這張唱片本身的簡介、錄音年份、器樂樂手或具名樂評。身分判定：Efsane Sesler 是典藏系列選輯，1977 年份存疑（英維基列 2004），寫作不要說『1977 年的新專輯』，也不要說樂手陣容。舊稿 1936/Atatürk 事實屬歌手生平（5 次演唱：1936–38，不是『往後三年』），這張專輯本身要靠曲目性質（藝術歌曲＋Rumeli 民謠＋兩段 taksim）。1938 安卡拉電台『首批廣播』舊稿說法未證，維基寫的是 1938 年遷安卡拉為國家電台演唱。用了 1 次 WebSearch。主線可再補查。 【主線】年份各平台 1972／1977／2004 不一，正文不寫年份，寫成她的選輯。"
  },
  {
   "key": "mýa|fear of flying",
