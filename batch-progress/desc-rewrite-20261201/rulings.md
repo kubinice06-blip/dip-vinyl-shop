@@ -2594,3 +2594,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-121.json`；30 鍵（desc2，無 CJK、無既有 desc4）`wrangler@4 kv bulk put --remote` Success（第一次輸出被截斷看不到結果，重送同一檔親眼看到 Success，冪等）；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 14 處。
+
+## rw-122（30 張，經典度≥4：Junior Byles、Junior Delgado、Junoon、Jurassic 5、Justin Bieber、Justin Hurwitz、Justin Timberlake、Jutta Hipp、Jóhann Jóhannsson 3、K-Ci & JoJo、K. Leimer、Ka 2、Kaiser Chiefs、Kalacakra、Kalpataru Tree、Kalyanji-Anandji 2、Kamaal Williams、Kamasi Washington、Kanda Bongo Man、Kandace Springs 2、Kano 2、Kansas 2、Karen Dalton）— r61
+
+- 研究：3 支 Sonnet，WebSearch 13＋13＋9＝35 次；none 0。AllMusic、Pitchfork、BBC、Juno 403／被擋；Discogs API 401。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：Kalpataru Tree（Fluid Radio 2008 專訪：Curtis Humphrey、FastTracker 2 起家、大量吉他與電貝斯不肯只點滑鼠、被批評母帶不夠專業、只上 fakescience.com 與 CD Baby；psybient.org：dub 骨幹）→ story／sound ok；Kamasi Washington《Heaven and Earth》（NPR：天堂是他腦中的世界、對照外在現實；維基：Henson／Stagg Street、Jurek 少漫遊多聚焦、Chinen 音色結實）→ story ok。**薄寫上線**：Junior Delgado 故事與聲音、Kalacakra 故事、Kanda Bongo Man 故事、《Don》聲音、《Soul Eyes》聲音、《The Women Who Raised Me》《Home Sweet Home》故事、Kamasi 199 字。
+- 事實裁定：Junior Byles 不寫 Festival Song Contest 季軍；Junior Delgado 不寫「首張」（爭議）、不寫編制（Sly & Robbie、管風琴、號角查無出處），年份照卡單 1979（1978 兩說）；Hurwitz 卡上是 Score 純器樂版，歌曲只當旋律來源；Timberlake 只寫「據傳原為 Michael Jackson 準備」，不寫 Pharrell 原話與銷量；Jutta Hipp 不寫「61 分評論」，改寫第一位與 Blue Note 簽約的歐洲爵士樂手；Bieber 不寫冠軍週數與廠牌；Jurassic 5 不寫第幾張、發行日；《Englabörn & Variations》不寫「辭世後第一部」，寫生前已完成；《Arrival》磁帶循環只一句帶過（實際寫成類比與數位處理）；K. Leimer 不寫卡夫卡藝名；K-Ci & JoJo 不寫 Rory Bennett、榜位週數；Ka《Grief Pedigree》只有 7 首拍影片（舊稿「每首拍短片剪成長片」錯），Ka 2024 年過世用過去式；Kaiser Chiefs 不寫〈I Predict a Riot〉名次，Stephen Street 是樂團選的；Kalacakra 不寫 1975 暖場、閣樓 demo、封面畫家；《Qurbani》不寫 Boney M. 印地語版、班加羅爾，Nazia 是在英國家庭晚餐被發現；Kamaal Williams 不寫簽證撤銷；Kamasi 不寫隱藏碟、政治背景；Kanda Bongo Man 不寫「機械工換檔」；Kandace Springs 不寫「照原唱挑班底」、Prince 聽到的翻唱不在專輯上；Kansas 不寫〈Carry On Wayward Son〉臨時交稿；Karen Dalton 不寫 Paramount（維基作 Just Sunshine，兩者都未查實，正文不寫廠牌）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 6 張 9 處，改動檔 `review-rw-122.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kalyanji-Anandji《Don》 | 「翻成年度賣座片」→「翻成賣座片」 | 研究稿只說年度前幾名、黃金週年 |
+| Kandace Springs《The Women Who Raised Me》 | 「而且她從 14 歲起就在唱」→「而且多數她從 14 歲起就在唱」 | 研究稿：14 歲起表演其中多數 |
+| Junior Byles《Beat Down Babylon》 | 鉤子「補上空缺的是一位前消防員」→「補上空缺的是 Junior Byles」 | 同批 Ka 鉤子也用消防員，避免重複 |
+| Kalacakra《Crawling to Lhasa》 | 鉤子刪「用八軌」 | QA 鉤子雜項（軌） |
+| Kalpataru Tree《Scattered Fragments…》 | 第二句補《》；刪「他約 2005 年接觸西岸 chillout 製作人後開始這個計畫」「帶一點 post-rock 色彩」壓回 214 | 全文無《》；post-rock 只有用戶評論 |
+
+- 其餘逐張四問無改，研究稿逐條對過：Perry 與 Marley 合作結束後補缺、鞭聲音效與 version、「它是我的退休金」、與 Dennis Brown 共同製作、板球世界盃主題後才補進、蘇菲詩人、〈Monkey Bars〉原為器樂、Good Life Café、Skrillex 六首、tropical house、天文館戲開拍前寫好、95 人加 40 人合唱、*NSYNC 休團、葛利果聖歌、Feather 杜伊斯堡地下室、Tristano 1950 五重奏、圓形文字、Theatre of Voices、Max Richter 舊曲致奧斯卡不符資格、Eþos 四重奏與合成人聲朗誦卡圖盧斯、Glotman 補完、黑白膠卷拍紀念碑、第一張自己監製、Jodeci 重組擱置、當鋪找樂器、Micromoog 磁帶循環、該隱與亞伯、壞掉的音樂盒、7 首影片、Coxon 摩托車、自費 1000 張、Nazia 最年輕 Filmfare、母親客廳一支麥克風、天堂對照人間、歌段間插吉他獨奏、Prince 勸她找自己的聲音、Larry Klein 現場錄進磁帶、〈月光奏鳴曲〉、East Ham 20 歲、〈War Pigs〉取樣、隔六年、Canning Town、沼澤鱷魚犰狳、Walsh 短暫離團、設備故障移納許維爾、〈Dust in the Wind〉練指彈、兩個孩子狗和馬、Bearsville 約六個月、2006 Light in the Attic 重發。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-122.json`；30 鍵（desc2，無 CJK、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r61）WebSearch 合計 79 次（研究層 rw-121 39、rw-122 35，主線 5）。

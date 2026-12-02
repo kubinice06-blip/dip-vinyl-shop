@@ -165,8 +165,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-118 | 經典度≥4（Jefre Cantu-Ledesma … Joe Pass） | 30 | | |
 | rw-119 | 經典度≥4（Joe Sample / Ray Brown / Shelly Manne … John Michael Talbot） | 30 | | |
 | rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | | |
-| rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | | |
-| rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | | |
+| rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | r61 | ✅ 上線 30（前台 30；無留置；主線補查 Suk & Katchen、Secretos、Feminina、Juj；Hofmann、Krips、Lhévinne、Suk & Katchen、José James、Juj、June Tabor 等薄寫；Secretos 卡單 1984 實為 1983（未改 seed）；Julian Cope 錄音地是劍橋；CURATED 0） |
+| rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | r61 | ✅ 上線 30（前台 30；無留置；主線補查 Kalpataru Tree、Kamasi Washington；Junior Delgado、Kalacakra、Kanda Bongo Man、Don、Kandace Springs 2、Home Sweet Home 薄寫；Ka《Grief Pedigree》只 7 首有影片；CURATED 0） |
 | rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | | |
 | rw-124 | 經典度≥4（Kemistry & Storm … Kiasmos） | 30 | | |
 | rw-125 | 經典度≥4（Kikagaku Moyo … Kraftklub） | 30 | | |
