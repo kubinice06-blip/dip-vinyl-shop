@@ -2992,3 +2992,36 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+
+## rw-141（30 張，經典度≥4：Natacha Atlas、Lafourcade、Natalie Cole、Natalie Prass、Nate Morgan、Nate Smith、Milstein、Natural Snow Buildings、Naughty by Nature 2、Nazareth、Makhathini 3、Ne-Yo 2、Ned Doheny、Järvi《Stenhammar 2》、Neil Diamond、NELL、Melba、Nelly 2、Nena、Marriner《布蘭登堡》、New Found Glory、New Risen Throne、NewJeans、Neşet Ertaş、Ngũ Cung）— r71（claude/desc-rewrite-r71）
+
+- 研究：3 支 Sonnet，WebSearch 14＋9＋12＝35 次；none 0。AllMusic、Gramophone、Presto、Qobuz、NME、Discogs、Metal Archives、namu、AOTY 個人評論頁 403。
+- **主線補查**（extended WebSearch 6 次＋WebFetch，facts 標【主線補查】）：Milstein（MusicWeb：Philharmonia／Barzin 1959 年 10 月、晶瑩輕巧乾淨不浪漫）→ sound 補足；Nazareth（Louder：Charlton 自製、九天、肯特郡啤酒花烘乾窯、牛鈴；Metal Music Archives 藍調 riff）→ sound ok；Natural Snow Buildings（ProgArchives 家中八軌、Students of Decay 2008 再發行、woodlanddecay 木吉他與被壓低的人聲、AOTY 157 分鐘兩碟）→ story、sound ok；Natalie Cole（AllMusic Curtom／Universal、Richard Evans、福音味；Christgau）→ sound ok；Lafourcade 搜一次無樂器細節。**薄寫上線**：Lafourcade、Ne-Yo《In My Own Words》、NELL、Nena、Ngũ Cung、Ertaş 聲音，Doheny、Marriner、Gedida、Nate Morgan、NbN 同名故事，Melba what／story，New Risen Throne 聲音只用整個計畫語氣。
+- 事實裁定：Milstein 是 Philharmonia／Barzin 1959（不寫 Abbey Road、單聲道立體聲）；NbN 1991 同名非首作（1989 年以 The New Style 出過一張）；Nate Morgan 不寫師承、一生三張、中風；Gedida 不寫單曲榜 16；NSB 不寫 25 首、50 套、Digitalis，地名 Vitré／Vitry 兩說不寫；Makhathini《Modes》不寫 Msaki／amahubo、《Ntu》不寫 Penny Lane 與發行日；Järvi 1984 是 BIS、哥特堡交響、交響曲為 1983 現場（非 DG）；Doheny 不掛 yacht rock；Neil Diamond 不寫四聲道與 30 人樂團；NELL 的 Seo Taiji 照訪談（給過聲音意見）；Melba 不指名合集，甜點與 1920 廣播刪；Ertaş《Gönül Dağı》是 Kalan 1999《Külliyat》一輯、收 1969–1974 舊錄音；Nena 不寫榜位；Marriner 寫 1981 年發行、Szeryng 只獨奏二、五號；New Risen Throne 成員拼 Stiehl；Ngũ Cung 不用 Hanoi Times 摘要條。
+- 派工失誤：寫作特注把 Makhathini《uNomkhubulwane》誤標在第二組，實為第 14 張由第一組寫；第二組未重寫，無重複。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 13 張 25 處，改動檔 `review-rw-141.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Milstein | 第二句改「《Mendelssohn: Violin Concerto》是 Nathan Milstein 1959 年 10 月與 Philharmonia Orchestra、指揮 Leon Barzin 錄下的孟德爾頌……」；刪「作品本身也不照慣例，極短引子後……第一主題。」 | QA 無《》；研究稿標該條「舊簡介所述，未另證」，且講作品不講錄音 |
+| Ne-Yo《Year of the Gentleman》 | 鉤子刪「，這張唱片從標題到形象都是西裝」、「這是他」→「《Year of the Gentleman》是他」；刪「他自己掛名執行製作，」 | QA 無《》；壓字數 |
+| Ned Doheny | 「這是」→「《Hard Candy》是」；「絕版多年，二手價一路走高」→「後來絕版、價格高漲」；刪「電台友善的」 | QA 無《》；壓字數 |
+| Järvi | 「這是」→「《Stenhammar: Symphony no. 2》是」；刪「第二號寫於 1911 至 1915 年，」「，第一樂章強度尤其高」 | QA 無《》；壓字數 |
+| Neil Diamond | 「這是」→「《Hot August Night》是」；刪「，老歌都重新編過」 | QA 無《》；壓字數 |
+| NELL | 「這是……也是進入 Seo Taiji 旗下廠牌後的首作，由 Seo Taiji 製作」→「《Let It Rain》是……，由 Seo Taiji 製作」 | QA 無《》；廠牌句刪 |
+| Nelly 2 張 | 「這是他」→「《Country Grammar》是他」「《Nellyville》是他」 | QA 無《》 |
+| Nena | 「同名首張專輯」→「同名首張專輯《Nena》」 | QA 無《》 |
+| Marriner | 「這是」→「《Bach: Brandenburg Concertos》是」；「Petri等人。六首編制各不相同……古大提琴。」→「Petri 等人。」 | QA 無《》；fix-spacing；編制講作品不講錄音 |
+| New Found Glory | 「這是」→「《Sticks and Stones》是」；刪「，〈Singled Out〉以電子前奏開場」 | QA 無《》；壓字數 |
+| New Risen Throne | 「是羅馬人 Gabriele Panci 以 Stiehl 為名經營的……這張 2007 年的專輯」→「是 Stiehl 經營的……2007 年的《Whispers of the Approaching Wastefulness》」；刪「，也是一系列概念配樂的起點」 | QA 無《》；壓字數 |
+| NewJeans | 「這是」→「《New Jeans》是」；刪「〈Attention〉在團員名單公布前就直接放出 MV」 | QA 無《》；發行雜項 |
+| NbN 同名 | 鉤子「〈ABC〉的鋼琴與人聲」→「〈ABC〉的取樣」 | 研究稿只說〈O.P.P.〉取樣〈ABC〉，「鋼琴與人聲」是 Boney M. 那條 |
+| Natural Snow Buildings | 鉤子「在家中用八軌機錄出」→「在自己家裡錄出」 | QA 鉤子雜項誤判（軌） |
+
+其餘逐張四問無改，研究稿逐條對過：Gedida 4/4 與 9/8、Encyclopedia of Popular Music「自然混合」；Lafourcade 三年 30 首、感情結束、拉丁葛萊美與第 58 屆葛萊美；Cole 的 Franklin 婉拒曲、首位非裔最佳新人；Prass 的 Spacebomb；Morgan 雷根時代之初、後 Coltrane；Kinfolk 訪問雙親、10/8；NSB 巴黎大學相識；Nazareth McCafferty talk box、tabla、以毒攻毒；Makhathini 三張各自的祖先通信、Ntu、女神與水；Doheny 客座名單；Järvi 現場掌聲、Brahms／Dvořák；Diamond 澳洲 1970 年代最暢銷、Tree People；NELL 600 小時；Melba 聲學錄音限制；Nellyville 回應批評、更好笑；Nena 滾石演唱會；NRT「uncompromising classic」；Ertaş「feryat」。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-141.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首次回讀 0/30（未同步），稍後重讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
