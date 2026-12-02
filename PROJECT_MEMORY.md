@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-097、rw-098 上線（60 張，r49）
+
+- **rw-097**（DIIV、Dilated Peoples、Dillinger、Dimenzió、Mitropoulos《Mahler 1》、Dinah Washington、Dinosaur、Dion、dip、Dipset、DIR EN GREY、Dire Straits 3、Disappears、Disclosure、Discordance Axis、Discus、Dismember、Disturbed、Dixie Chicks 4、Gillespie 2、DJ Food、DJ Jubilee、DJ Koze、DJ Pierre）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 20 處（補《》6 張、軌數／軌序雜項、譯名、壓字數）。Dimenzió、CB 200、DJ Jubilee 聲音薄寫。
+- **rw-098**（DJ Quik、DJ Shadow、DJ Spooky、DJ Vadim、Djavan、Gasparyan、DMX、Dntel、Docteur Nico、Marmarosa、Doechii、Doja Cat、Dollar Brand、DOMi & JD BECK、Domus、Don Byron、Don Ellis、Don Pullen、Donald Byrd、Emerson 兄弟、Hathaway 2、McCaslin、Doris Duke、Caymmi、Ashby、Dorothy Love Coates、Dot Allison、Double Exposure、Doug Carn）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 5 處。DMX、New Ideas、Ode to Life、Doris Duke、Caymmi 聲音薄寫。無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-09{7,8}.json,kv-before-rw-09{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-09{7,8}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（首讀皆傳播延遲）、front-check 前台 60/60。WebSearch 79 次（研究層 70、主線 9）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-101、rw-102 上線（60 張，r51）
 
 - **rw-101**（Electrico、Arvanitaki、Elektric Music、Eliane Elias、Elisabeth Schumann、Eliza Carthy、Ella Mai、Ellen Allien、Ellie Goulding、Elliott Smith、Eloy、Elton John 4、《獅子王》、Eluvium 2、Elvin Jones、Elvis、Emancipator、Feuermann、Embrace、Viklický 2、Kirkby & Rooley、Emmylou Harris、Empire of the Sun、En Vogue、Poppe）：上線 30（回讀 30、前台 30、CURATED 0）；審稿改 13 張 19 處（補《》、刪榜位、評分兩說的評價、Kirkby 評語錯套）。

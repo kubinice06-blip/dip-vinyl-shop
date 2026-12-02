@@ -141,8 +141,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-094 | 經典度≥4（Daryl Hall & John Oates … Death in June） | 30 | | |
 | rw-095 | 經典度≥4（Deathprod … Devendra Banhart） | 30 | r48 | ✅ 上線 30（前台 30；無留置；主線補查 Halcyon Digest、Better Must Come、Yankees、All、Words of Wisdom、Denise Jannah；Jannah、Words of Wisdom 薄寫，Delroy Wilson、LaSalle、No Man Is an Island、Descendents 2、Dekker 聲音薄寫；CURATED 0） |
 | rw-096 | 經典度≥4（Dewa 19 … DIIV） | 30 | r48 | ✅ 上線 30（前台 30；無留置；主線補查 Fya、Diana Ross 1970、Die Verbannten Kinder Evas、Ránki；Dezerter、Dezarie、Diam's、Diamantes、Ránki 聲音薄寫；Diana Ross 1970 舊稿誤寫 1976 同名專輯，全改；CURATED 0） |
-| rw-097 | 經典度≥4（DIIV … DJ Pierre） | 30 | | |
-| rw-098 | 經典度≥4（DJ Quik … Doug Carn） | 30 | | |
+| rw-097 | 經典度≥4（DIIV … DJ Pierre） | 30 | r49 | ✅ 上線 30（前台 30；無留置；主線補查 Settle、CB 200、Dimenzió、Dire Straits 首張、DJ Jubilee；Dimenzió、CB 200、DJ Jubilee 聲音薄寫；dip 舊稿聲音描述與本人自述相反已改、Discus 出身 Jakarta；CURATED 0） |
+| rw-098 | 經典度≥4（DJ Quik … Doug Carn） | 30 | r49 | ✅ 上線 30（前台 30；無留置；主線補查 DJ Vadim、Dntel、Black Byrd、Ten Percent、Dreamin' Wild；DMX、New Ideas、Ode to Life、Doris Duke、Caymmi 聲音薄寫；Jazz Epistles 錄音年 1960、Black Byrd 榜位更正；CURATED 0） |
 | rw-099 | 經典度≥4（Doug Carn … Eagles） | 30 | r50 | ✅ 上線 30（前台 30；無留置；主線補查 Decoration Day、The Dirty South、Dru Hill、Autumn Aurora、Stoned Immaculate、Diamond Express；Dru Hill 同名、Stoned Immaculate、Flight to Denmark、Duo Kribo、Dynamic Duo、Eagles 精選 聲音薄寫；Desperado 送書方向更正；CURATED 0） |
 | rw-100 | 經典度≥4（Earl Klugh … Electric Youth） | 30 | r50 | ✅ 上線 30（前台 30；無留置；主線補查 Eddie Taylor、Eddie Floyd、Água e Vinho、Efek Rumah Kaca、East；Água e Vinho 薄寫 179，Earl Sixteen、East、Elecktroids 聲音薄寫；Heaven Up Here 獎項更正為 NME 年度最佳；CURATED 0） |
 | rw-101 | 經典度≥4（Electrico … Enno Poppe） | 30 | r51 | ✅ 上線 30（前台 30；無留置；主線補查 Eluvium 2、En Vogue、Kirkby & Rooley、Eliane Elias；Kirkby、Eliane Elias、Schumann、Eluvium 2 薄寫；CURATED 0） |

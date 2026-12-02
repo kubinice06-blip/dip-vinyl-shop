@@ -2152,6 +2152,54 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 17 處。
 - 本工作階段（r40）WebSearch 合計 73 次（研究層 rw-079 30、rw-080 31，主線 12）。
 
+## rw-097（30 張，經典度≥4：DIIV、Dilated Peoples、Dillinger、Dimenzió、Mitropoulos《Mahler 1》、Dinah Washington、Dinosaur、Dion、dip、Dipset、DIR EN GREY、Dire Straits 3、Disappears、Disclosure、Discordance Axis、Discus、Dismember、Disturbed、Dixie Chicks 4、Gillespie 2、DJ Food、DJ Jubilee、DJ Koze、DJ Pierre）— r49（claude/desc-rewrite-r49）
+
+- 研究：3 支 Sonnet，WebSearch 14＋10＋15＝39 次；none 0。AllMusic、Sputnik、Pitchfork、RYM、Discogs 網頁 403，Discogs API 401（要 token）。
+- **主線補查**（WebSearch 5 次＋抓頁代理，facts 標【主線補查】）：Disclosure《Settle》（Stereogum 十週年回顧、RA 2013：兄弟背景、〈Latch〉鼓機／pad／貝斯、傳道者取樣、客唱名單）→ story、sound ok；Dillinger《CB 200》（英文維基人員欄：Channel One 班底、Hoo Kim 製作）→ story ok、sound 仍薄；Dimenzió（Discogs 摘要：1981 Pepita、1980 年 8 月錄、四人編制、2002 P-Vine）→ **聲音段薄寫只寫編制與 jazz-funk 標籤**；Dire Straits 首張（維基：Basing Street 三週、Winwood 不加修飾、Rolling Stone 形容）→ story ok；DJ Jubilee（盤名指 St. Thomas 國宅、Billboard R&B 61）→ 聲音只寫 bounce 共同底層。
+- 事實裁定：Dillinger 不寫 Sly & Robbie（人員欄無 Robbie）、不寫 Mango；Dimenzió 舊稿 Rhodes／顫音琴／西塔琴／邦戈無出處不寫；Mitropoulos 寫「最早的商業錄音之一」（mahlercat 有 Walter 1939 廣播），不寫「說服董事會」；Dinah Washington 弦樂編曲照 uDiscover（不寫「管弦樂托底」）；dip 照 OTOTOY ヤマジ自述（Pavement 式、生猛），舊稿「轟音退後、孤獨空洞」相反不沿用；Dipset 是五人（舊稿四人錯）；Dire Straits 首張 Stratocaster 是 David 的；Disappears 不寫 Hallogallo 巡演；Discus 出身 Jakarta（舊稿 Yogyakarta 錯）；Dismember HM-2 只寫成 Blomqvist 自述、降 B 調弦屬 Entombed 不寫；Discordance Axis 調弦與音色不寫；《Bird and Diz》1950-06-06 錄、1952 Clef 發行，「唯一一次同台」改「最後一次」，不寫「點名 Monk、混音壓低 Monk」；Jubilee 官司與「同年 11 月」不寫；Koze 不寫「腦科學講座」；DJ Pierre 不把 Wild Pitch 掛 303。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 20 處，改動檔 `review-rw-097.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Dimenzió、Mitropoulos、Wide Open Spaces、Bird and Diz、Sonny Side Up、DJ Jubilee | 補《盤名》 | QA 無《》 |
+| Dinosaur | 「八首全是 Jurd 原創」→「曲子全是」 | 軌數雜項 |
+| Taking the Long Way | 鉤子「十四首歌全由團員參與共寫」→「整張歌全由團員參與共寫」 | 軌數當鉤子屬雜項 |
+| Fly | 「參與了五首歌的詞曲」→「也參與詞曲」 | 軌數雜項 |
+| Sonny Side Up | 刪「在開場」 | 軌序意味 |
+| Dillinger、DJ Pierre | 京斯敦→金斯敦、馬丁路德金→馬丁·路德·金恩 | 台灣通行譯名 |
+| Mitropoulos、Wide Open Spaces、Bird and Diz、Sonny Side Up、DJ Jubilee | 補盤名後超 240，刪後續句或修飾語 | 字數 |
+
+其餘逐張四問無改，研究稿逐條對過：沒自來水的畫家工作室、首作被擱置、deejay 唸誦、Dés 第一個樂團、最早商業錄音之一、藍調女王轉向弦樂、小號與鼓同一有機體、送葬音樂、Pavement 式生猛、9/11 音樂、枯萎意象、蒙哲臘小錄音室、龐克年代的精簡、Iovine 與 Bittan、Shelley 入團、Burial 之後空房做曲、福音戰士取材、Hasan 的混合、HM-2、太金屬、謀殺民謠、同場原音錄、全員共寫、父親選歌、最後一次同進錄音室、Sonny 雙關、撞球錄音拼貼、King of Bounce、恐懼腦區、Wild Pitch 長前奏。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-097.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+
+## rw-098（30 張，經典度≥4：DJ Quik、DJ Shadow、DJ Spooky、DJ Vadim、Djavan、Gasparyan、DMX、Dntel、Docteur Nico、Marmarosa、Doechii、Doja Cat、Dollar Brand、DOMi & JD BECK、Domus、Don Byron、Don Ellis、Don Pullen、Donald Byrd、Emerson 兄弟、Donny Hathaway 2、McCaslin、Doris Duke、Caymmi、Ashby、Dorothy Love Coates、Dot Allison、Double Exposure、Doug Carn）— r49
+
+- 研究：3 支 Sonnet，WebSearch 12＋9＋10＝31 次；none 0。AllMusic、Pitchfork、Tidal、Gramophone 內文、NPR 403／503，Discogs 401。
+- **主線補查**（WebSearch 2 次＋抓頁代理 2 次）：DJ Vadim（Village Voice 1999 回顧首作：無人聲 mixtape 式銜接、刮碟、節拍變奏、Grandmaster Flash／KRS-One／Chuck D 人聲碎片；Bandcamp Daily 陰暗器樂嘻哈）→ story、sound ok；Dntel（Almost Cool 逐曲聲音、維基客唱名單與「Bloop」取樣）→ sound ok；《Black Byrd》（維基人員欄、Mizell 製作）→ sound ok；Double Exposure《Ten Percent》（維基：Sigma Sound、Young／Baker／Montana 製作、弦樂銅管法國號編制、Gibbons 混音）→ story、sound ok；《Dreamin' Wild》（維基：搖滾／靈魂／R&B／鄉村／放克混合）。Ellis《New Ideas》、Pullen《Ode to Life》、Caymmi、Ode to Life、Wikipedia 頁 404，**DMX、New Ideas、Ode to Life、Doris Duke、Caymmi 聲音薄寫**。
+- 事實裁定：DJ Quik 不寫「一手做完」（另有 Stan Jones 貝斯、Richie Rich 合成器）；Gasparyan 原版 1983 Melodiya、1988 Eno 莫斯科、1989 Opal，不寫 UNESCO、Gabriel 引言、「八段」；DMX 不點〈Slippin'〉取樣曲名；Docteur Nico 合輯不寫曲數、不斷定樂團時期；Djavan 不寫 Discoteca Básica 名次；Jazz Epistles 1960 年 1 月錄（舊稿 1959 錯）；Ellis 不寫「兩架鋼琴」；《Black Byrd》標題曲 R&B 第 19 名（舊稿「逼近冠軍」錯）；Emerson 不寫壓片數與「30–50 張」、重發 2012；Byron 不寫 Bearsville；Coates 合輯是 1950 年代 Specialty 錄音、部分未發行（舊稿「主體 1951 首批」不成立）；Dot Allison 不寫壓片數、Kevin Shields、Hammond 與管鐘；Double Exposure 不寫 MFSB 名號；Doug Carn 不寫發行日、「二十張四年」、薩克斯手名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 處，改動檔 `review-rw-098.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| DJ Quik《Quik Is the Name》 | 鉤子「四軌混音帶」→「混音帶」 | QA 鉤子雜項（器材細節） |
+| DMX《Flesh of My Flesh》 | 刪「收尾的」 | 軌序雜項 |
+| Dollar Brand 合刻 | 鉤子「南非第一張黑人樂團專輯，1960 年初錄於約翰尼斯堡」→「南非黑人樂手的第一張爵士全長專輯，錄於 1960 年初」 | 照 Ibrahim 維基措辭；城市研究稿未載 |
+| Don Byron《Nu Blaxploitation》 | 「Mandrill 三首曲子」→「Mandrill 的曲子」 | 曲數雜項 |
+| Hathaway《Extension of a Man》 | 「開場器樂曲」→「其中一首器樂曲」 | 軌序雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：混音帶換六位數合約、全取樣、illbient 基石、刮碎的老嘻哈人聲、Stevie Wonder 口琴、Eno 在莫斯科、30 天百萬賭約、Gibbard 的夢、三吉他編制、芝加哥拋錨、鱷魚死亡翻滾、虛構行星、Gertze／Ntshoko 三重奏、Badu 生日派對、白色圓頂、拉丁放克與警察暴力、Cage 音樂會、悼 George Adams、爵士圈罵出賣、二次抵押、翻唱成教堂靈魂、Ravel 與 Debussy、〈Warszawa〉、Apollo 伴唱、Caymmi 一家進 Jobim 家、Cadet 編曲家要豎琴、壓過男歌手的嗓音、One Dove 之後六年、Sigma Sound 整支樂隊、器樂曲填詞。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-098.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- 本工作階段（r49）WebSearch 合計 79 次（研究層 rw-097 39、rw-098 31，主線 9）。
+
 ## rw-101（30 張，經典度≥4：Electrico、Arvanitaki、Elektric Music、Eliane Elias、Elisabeth Schumann、Eliza Carthy、Ella Mai、Ellen Allien、Ellie Goulding、Elliott Smith、Eloy、Elton John 4、《獅子王》、Eluvium 2、Elvin Jones、Elvis、Emancipator、Feuermann、Embrace、Viklický 2、Kirkby & Rooley、Emmylou Harris、Empire of the Sun、En Vogue、Poppe）— r51（claude/desc-rewrite-r51）
 
 - 研究：3 支 Sonnet，WebSearch 11＋12＋9＝32 次；none 0。AllMusic、Pitchfork、Filmtracks、Gramophone 403；德維基 Ellen Allien 404。
