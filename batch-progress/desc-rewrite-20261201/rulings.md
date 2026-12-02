@@ -2566,3 +2566,28 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-104.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
 - 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。
+
+## rw-127（30 張，經典度≥4：Laika、Lakecia Benjamin 2、Lakeside、Lalah Hathaway、Lali Puna 2、Lamb、LH&R、LANDROID、Coryell、Larry Graham、Harlow、Levan、Norman、Laserdance、Laufey、Lauge、Marling、Garnier、Melchior、LaVern Baker、Lawrence English、Laxmikant-Pyarelal、Berman、Leadbelly、Leb i Sol、Lee Fields、Lee Morgan 2）— r64（claude/desc-rewrite-r64）
+
+- 研究：3 支 Sonnet，WebSearch 14＋13＋14＝41 次；none 0。AllMusic、Pitchfork、NPR、SoulTracks、Progarchives 403；Discogs API 需 token。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：Lauge《Latitudes》（Fallen Metropolis 專輯頁 fam020-latitudes：18 段獨立現場錄音、每軌限 8 聲道、一次錄完不剪輯、drone／ambient——研究層只讀到單曲頁標為 thin，舊稿這幾項其實有出處）→ what ok；Lakeside《Fantastic Voyage》（UK Vibe 回顧：低吼貝斯線抓住流行樂迷、收攏首張的靈魂味、舞曲素材最強、前作錄得倉促）→ sound ok。**薄寫上線**：Lauge（195 字，85 分鐘與海洋曲名無出處不寫）、Larry Graham 故事與聲音、Norman 聲音、Laserdance 故事、Melchior／LaVern Baker／Berman／Leb i Sol／Lee Fields／Candy 故事、Amar Akbar Anthony 聲音。
+- 事實裁定：Melchior《Wagner: Arias》對不到確切版本（最可能是 Sony 整理的 Columbia 1940 年代 78 轉），以他的華格納錄音整體寫，不寫 1940 與廠牌；Amar Akbar Anthony 無台灣通行片名只用原名，〈Parda Hai Parda〉第二位歌手來源矛盾不寫；Berman 不寫政治禁令；Leadbelly 錄在 Frederic Ramsey 家（非自家公寓）、1948 秋三晚，不寫具體日期與「病中」；Search for the New Land 不寫榜位；Levan 1979 錄音不寫成混 dub；Hommy 不寫段數與〈El Judío Maravilloso〉；Coryell 只寫發行年 1970；Lakeside 不寫太空／航海概念；LH&R 不寫疊錄唱出 Basie 樂團、不寫曲名；Lalah Hathaway 不寫第幾張；Lee Fields 不寫賣房地產；Leb i Sol 不寫 Rolling Stone 名次、〈Verni pas〉；Cruel Optimism 不寫聲波武器、脫歐。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 7 張，改動檔 `review-rw-127.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Laika《Silver Apples of the Moon》 | 「Fiedler 與 Fixsen 1994 年在倫敦組團後的首張專輯」→「在倫敦組成的 Laika 1994 年首張專輯」；鉤子去掉「在 Laika 的首作裡」；「被列進…榜」→「常被列進最佳 trip hop 與後搖滾專輯」；壓回 240 | 研究稿：1993 年組團、1994 年發首張；Fact、Treble 兩份榜單 |
+| Lali Puna《Scary World Theory》 | 刪「Radiohead 也是他們的愛好者」 | 冷知識與故事或聲音無關 |
+| Larry Norman《In Another Land》 | 刪「兩面分題 (In the World) 與 (But Not of the World)」 | 封套雜項 |
+| Lauge《Latitudes》 | 第三句原本重述鉤子同一組事實 →「音樂歸在實驗 drone 與 ambient，十八段各自獨立；因為一次錄完、不做後製，每一段留下的就是當場演奏出來的聲音」 | 去重複；事實仍限廠牌頁 |
+| Laura Marling《I Speak Because I Can》 | 「荷馬史詩和 Margaret Atwood 的反寫」→「…和 Margaret Atwood 對它的反寫」 | 《The Penelopiad》是對荷馬的反寫，原句讀成兩物並列 |
+| Laxmikant-Pyarelal《Amar Akbar Anthony》 | 「那首四人合唱」→「那首四人合唱〈Humko Tumse Ho Gaya Hai Pyar〉」 | 鉤子懸念在正文交代是哪一首 |
+| Lee Morgan《Candy》 | 「才 19、20 歲」→「才 19 歲」 | 1938 年 7 月生，1957/11 與 1958/2 兩次錄音都是 19 歲 |
+
+其餘逐張四問無改，研究稿逐條對過：每天早上醒來都難過、按年代聽兩年 Coltrane 與 Workman 共同製作、Lakeside 自製自編自混與 Coolio 取樣、Lalah 第一次全程作主與 R&B 榜首進前十、Morr「被大系統欺騙」、techno 四四拍寫成流行歌、20 秒取樣機與向 New Order 借四軌、Slant trip hop 第 10、vocalese 定義、Landers 小鎮團名與 Cave Studio、Coryell 第一天「飄進外太空」、Sam Dees 主打、Hommy 製作逾一年六十多位樂手與 Carnegie Hall 首演、Levan「感覺重於技巧」與 AllMusic 音質最好之一、Norman 緊貼聖經預言與最暢銷、spacesynth 知名度與 Jarre 式、Laufey「愛的專輯」與葛萊美、Garnier 20 秒循環混 25 次與在家錄、Cahier「蓋著蓋子的男高音」、Atlantic 單曲集成專輯、Berlant 標題與難民／BLM／無人機、四人唯一同曲、Distler 八度塑成樂句與參考錄音、Ramsey 晚飯與五分鐘上限、Leb i Sol 轉爵士與 Holdsworth、Little JB 與真實弦樂、Levin 內頁、Lion 與 Wolff 擱置。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-127.json`；30 鍵（desc2，無 CJK 卡、無既有 desc4）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 18 處。
