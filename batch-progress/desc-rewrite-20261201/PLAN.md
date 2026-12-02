@@ -149,8 +149,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-102 | 經典度≥4（Enrique Iglesias … Estrella Morente） | 30 | | |
 | rw-103 | 經典度≥4（Ethel Smyth … Fantastic Negrito） | 30 | | |
 | rw-104 | 經典度≥4（Fantastic Plastic Machine … FKJ） | 30 | | |
-| rw-105 | 經典度≥4（Fleetwood Mac … Frank Loesser） | 30 | | |
-| rw-106 | 經典度≥4（Frank Lowe … Front Line Assembly） | 30 | | |
+| rw-105 | 經典度≥4（Fleetwood Mac … Frank Loesser） | 30 | r53 | ✅ 上線 30（前台 30；無留置；主線補查 Skin、Los Angeles、Flux、FSA、BUTTERFLY、Omona Wapi、Four Tops 同名、Torches、Foreigner 同名；Second Album 故事、Guys and Dolls／Corelli《Turandot》聲音薄寫；Fortisakharof 非首次共同名義、Caccini 只寫作品；CURATED 0） |
+| rw-106 | 經典度≥4（Frank Lowe … Front Line Assembly） | 30 | r53 | ✅ 上線 30（前台 30；無留置；主線補查 Where Are You?、One Size Fits All、Stay All Night、FreeTEMPO、Choice；McComb、Choice、Anak、Olympic 聲音薄寫；Frank Wright 是四人無貝斯、Fennell 只寫證實曲目、Brüggen 首發廠牌釘不到；CURATED 0） |
 | rw-107 | 經典度≥4（Frànçois & The Atlas Mountains … Gary Burton & Chick Corea） | 30 | | |
 | rw-108 | 經典度≥4（Gary Clark Jr. … Gladys Knight & the Pips） | 30 | | |
 | rw-109 | 經典度≥4（GLAY … Gregory Isaacs） | 30 | | |

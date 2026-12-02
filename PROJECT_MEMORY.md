@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-105、rw-106 上線（60 張，r53）
+
+- **rw-105**（Fleetwood Mac 3、Floating Points、Florence + the Machine、Flower Travellin' Band、Flume、Flux of Pink Indians、Flying Lotus、Flying Saucer Attack、Foals、Fontaines D.C.、Foo Fighters、Foreigner 2、Forests、Fortisakharof、Foster the People、Fotheringay、Four Tops 3、fox capture plan、Foxes in Fiction、Francesca Caccini、Guccini、Franco & Tabu Ley、Corelli、Bretschneider、Loesser）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；Second Album、Guys and Dolls、Corelli《Turandot》薄寫；審稿改 6 張 11 處（Bretschneider 鉤子取曲名體例改聲音）。
+- **rw-106**（Frank Lowe、McComb、Sinatra、Frank Wright、Zappa 4、FGTH、Knuckles 2、Brüggen、Franz Ferdinand、Schreker、Cockerham／Jarrell／Jenkins、Fred Hammond、Fred Neil、Fred Wesley、Aguilar、McGregor、Redd、Roach、Fennell、Free、Freestyle Fellowship、FreeTEMPO、French 79、Frijid Pink、Kreisler、FLA）：上線 30；McComb、Choice、Anak、Olympic 聲音薄寫；審稿改 5 張 11 處。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-10{5,6}.json,kv-before-rw-10{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-10{5,6}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 73 次（研究 59、主線 14）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-095、rw-096 上線（60 張，r48）
 
 - **rw-095**（Dennis Brown 4、Depeche Mode 4、Deerhunter 2、Def Leppard 2、Descendents 2、Destiny's Child 2、Devendra Banhart 2、Deathprod、Deathspell Omega、DeepChord／Echospace、Deja-Vu、Del the Funky Homosapien、Delroy Wilson、Denise Jannah、Denise LaSalle、Dennis the Fox、Bailey／Lewis／Zorn《Yankees》、Desmond Dekker、Deux Filles）：上線 30，無留置；主線補查 6 張；審稿改 7 張 10 處（補《》盤名、壓字數、補空格）。
