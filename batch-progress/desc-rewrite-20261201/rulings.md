@@ -2992,3 +2992,19 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 18 處。
 - 本工作階段（r58）WebSearch 合計 88 次（研究層 rw-115 34、rw-116 39，主線 15）。
 
+
+## rw-143（30 張，經典度≥4：Norman Connors、Nosaj Thing、NoSo、Nouvelle Vague、Novalis、NSYNC、Nusrat、NxWorries、N’Dambi、O.C.、O.P. Nayyar 2、O.V. Wright 2、Oberon、Objekt、Ocean Colour Scene、Oddział Zamknięty、ODESZA、Of Monsters and Men、Oistrakh／Rostropovich／Richter／Karajan、Okkervil River、ODB、Ola Belle Reed、Old and New Dreams、Old Crow Medicine Show、Oleta Adams、Neuwirth《Orlando》、Olive、Mtukudzi）— r72（claude/desc-rewrite-r72）
+
+- 研究：3 支 Sonnet，WebSearch 9＋12＋10＝31 次；none 0。Pitchfork、AllMusic、Discogs、NPR、Gramophone 403／不可抓。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Ola Belle Reed（Bluegrass Today：Rounder 創立初期、生猛不修飾的阿帕拉契老派唱法、Registry 2019、〈High on a Mountain〉經 Ken Irwin 給 Del McCoury）→ story、sound ok；Oleta Adams（維基 Orzabal／Bascombe 製作；樂評部落格的鋼琴、弗呂號、福音與爵士曲目描述）→ story、sound ok；Mtukudzi（Qobuz mbira 式吉他與 Korekore 鼓、NZ Herald）→ sound ok；N’Dambi（Exclaim! Chinwah 製作、stutter soul、拖步貝斯；Dusty Groove）→ sound ok；O.P. Nayyar《C.I.D.》（Cineplot：Majrooh 合作、歌推進劇情、Bombay 主題曲；MFT3F：不走 Mancini 式犯罪爵士、拉丁味）→ story、sound ok。**薄寫上線**：Nosaj Thing、NxWorries、N’Dambi、O.V. Wright 2 張、Objekt、ODESZA、Of Monsters and Men、Triple Concerto、Mtukudzi 故事段。
+- 事實裁定：Novalis 詩作譜曲的是〈Wunderschätze〉（舊稿寫成同名曲錯），Mühlböck 不列；Nusrat 不寫錄音年份（1985／1988／Fair Deal 三說），寫成加曼陀林與吉他的較輕版本（舊稿「傳統路線最好進」錯）；NxWorries 屋頂鈴鼓、PBW 提議、寄拍子回填無出處不寫，曲數 19（舊稿 18 錯）不寫；NoSo 不寫「全由本人製作」；N’Dambi 銷量（5 萬／7 萬）不寫；NSYNC 官司一句；Norman Connors 不寫 Henderson 在 Miles 團、不寫爵士榜；A Nickel 年份 1971／1972 兩說不寫；Oberon 不寫 Colin Sanders／Acorn／SSL；Oddział 年份 1983／1984 兩說不寫，風格寫朋克、新浪潮、硬搖滾混搭；Moseley Shoals 不寫 Weller 巡演打工；Objekt 不寫 Abbott《Flatland》呼應；Old and New Dreams 是 1976 錄、Black Saint 版，只一首 Coleman 作品；Orlando 正式發行是 C Major 影像（非 Kairos）；Olive 寫「隔年重混再發」；Tuku Music 年份照南非首發 1998，katekwe 無出處不寫。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 張 3 處，改動檔 `review-rw-143.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Oistrakh 等《Triple Concerto》 | 「現場並不融洽，Richter 對慢樂章的速度不滿。」→「Richter 事後對慢樂章的速度並不滿意。」 | 研究稿只有 Gramophone 旁證 Richter 不滿慢樂章速度，「現場不融洽」是推論 |
+| 同上 | 「常被列為必聽的貝多芬錄音。」→「它也被列入必聽的貝多芬錄音名單。」 | 只有 Classic FM 一份清單 |
+| O.P. Nayyar《Kashmir Ki Kali》 | 「它被列入寶萊塢百大專輯第 15 名。」→「它在一份寶萊塢百大原聲專輯榜上排第 15 名。」 | 單一榜單（Film Companion），原句讀來像公認排行 |
+
+其餘逐張四問無改，研究稿逐條對過：Valentine Love 後轉向走到底與 Sanders 收尾、Low End Theory 與 Bach 取樣、手術恢復期與臥室錄音、2003 電話提議與 Dead Kennedys 香頌、Reichel 建議改唱德文、皮諾丘與 2000 年度最暢銷、hamd／naat／manqabat 與十歲 Rahat、〈Suede〉口頭禪與 Gil Scott-Heron 取樣、Vibe 女低音與〈Lonely Woman〉放克、寧窮不失尊重與〈A Day in the Life〉、1956 票房冠軍與哀婉弓弦、約 30 首曲子、Offbeat 聖杯與匆匆湊成、Rocksalted 復古 soul 範本、99 張私壓、唯一鼓滾、四年打磨與 Weller 風琴鋼琴、Nowy Świat 簽名會、鳥鳴打字機、群唱、Classic FM 前所未聞與 Candor 合作多年、Hardin 同名曲、RZA 地下室與 Touré 原創唱腔、母親祖母的歌與 Bud Reed 口琴、重組 Coleman 四重奏落空、Boone Drug 與 Nirvana 能量、波灣戰爭思念之歌、女性作曲整晚歌劇與花腔、Durutti Column 取樣、吉他弦上找 mbira。QA 0 問題，30 張前四字互異。
