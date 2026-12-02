@@ -8,6 +8,30 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{3,4}.json,kv-before-rw-11{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{3,4}*`、onboarding manifest 同步。
 - **驗證**：`kv-token-check` exit 0；QA 0（HKE「盤號」為 Dream Catalogue 誤判）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 81 次（研究 70、主線 11）。
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-127、rw-128 上線（60 張，r64）
+
+- **rw-127**（Laika、Lakecia Benjamin 2、Lakeside、Lalah Hathaway、Lali Puna 2、Lamb、LH&R、LANDROID、Coryell、Larry Graham、Harlow《Hommy》、Levan、Norman、Laserdance、Laufey、Lauge、Marling、Garnier、Melchior、LaVern Baker、Lawrence English、Amar Akbar Anthony、Berman、Leadbelly、Leb i Sol、Lee Fields、Lee Morgan 2）：上線 30；主線補查 Lauge（廠牌頁證實 18 段現場錄音／8 聲道）、Lakeside（UK Vibe）；審稿改 7 張。
+- **rw-128**（Lee Morgan 4、Ritenour、Leftfield、Lefthanded、Frizzell、Lemon Jelly、Lena Horne、Lenine、Tristano、Leon Bridges、Leon Ware、Bernstein 2、Cohen、Kogan、Stokowski、Hutson、Lester Young、Lewis Taylor、Lightnin' Hopkins 2、Lil Durk 2、Lil Nas X、Lil Uzi Vert、Boulanger、Lilys）：上線 30；主線補查 Lenine、Lilys、Lefthanded、Frizzell；審稿改 5 張。
+- 無留置、CURATED 0、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-12{7,8}.json,kv-before-rw-12{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-12{7,8}*`、onboarding manifest（32 處同步）。
+- **驗證**：`kv-token-check` exit 0；QA 0（古典作品卡無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（rw-128 首送未生效、重送後一致）、front-check 前台 60/60。WebSearch 85 次（研究 77、主線 8）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-123、rw-124 上線（60 張，r62）
+
+- **rw-123**（Karen Dalton、Karimata、Leister & Amadeus、Richter 3、KAROL G、KaS Product、Kasabian、Kassa Overall、Katatonia 2、Kate Bush 2、Kate Rusby、Katy Perry、Kavinsky、Kay Hoffman、Kebnekajse、Keenan Nasution、Kehlani、灰野敬二、Keith Hudson、Keith Washington、KeiyaA、Keke Wyatt、Kelly Clarkson、Kelly Price 2、Kem）30 張上線；審稿改 5 張。
+- **rw-124**（Kemistry & Storm、Ken Ishii、Kendrick Scott、Kenneth Gilbert、Kenny Barron、Burrell & Coltrane、Kenny Dorham 6、Kenny Knight、Lattimore、Kenny Rogers 2、Nagano、Kerri Chandler、Keyon Harrold、Keyshia Cole 2、Khaled、Khalid、Khan Jamal、Khotin 2、Khruangbin、Khundi Panda、Khánh Ly、Kiasmos）30 張上線；審稿改 3 張。
+- 無留置；CURATED 0。Kelly Clarkson《Breakaway》卡單年 2003，實為 2004 年 11 月發行（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-12{3,4}.json,kv-before-rw-12{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-12{3,4}*`、onboarding manifest 同步。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60、front-check 前台 60/60。WebSearch 84 次（研究 78、主線 6）。
+
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-117、rw-118 上線（60 張，r59）
+
+- **rw-117**（James Booker 2、James Brown 2、Ehnes、James Gang、Horner《Titanic》、James P. Johnson、Cullum、Jamiroquai、Garbarek、Bunnett、Jane's Addiction、Japan、Jasmine Myra、Isbell 2、Jason Moran 4、Jazzmeia Horn 2、Jazzyfact、Martinon、Caussimon、Kurzel《血教育》、JMT、Jeff Beck、Jeff Mills）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；主線補查 5 張；審稿改 10 張 17 處（補《》後壓字數、坂本龍一語意）。
+- **rw-118**（Jefre Cantu-Ledesma、Hval、Jenny Lewis、Jerry Butler、Jerusalem Quartet、Jessye Norman、Jewel、Jhené Aiko、Jihye Lee、Croce、Jim Ford、Jim Spencer、Jim Sullivan、Jimmy Carter、Jimmy Reed 2、Rogers、Smith、Witherspoon、jinsang、Joan Baez 3、Sabina、Joe Arroyo、Bataan、Joe Gibbs、Lovano 2、Joe Pass）：上線 30（回讀 30/30、前台 30/30、CURATED 0）；主線補查 5 張；Jim Spencer 薄寫 163；審稿改 8 處（無出處評價、曲數雜項）。
+- 無留置、無待店主處理。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{7,8}.json,kv-before-rw-11{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{7,8}*`、onboarding manifest 39 處。
+- **驗證**：`kv-token-check` exit 0；QA 0（Ehnes、Caussimon 無《》照前例）；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（兩批首讀皆傳播延遲）、front-check 前台 60/60。WebSearch 85 次（研究 75、主線 10）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-093、rw-094 上線（60 張，r47）
 
 - **rw-093**（Current Joys、Katanga!、Curve、Cuushe、Cymande、Czerwone Gitary、Bartkowski、Cá Hồi Hoang、Norby 2、Salvant、Dag Nasty、Damian Marley、Damon Locks、Damso、Danger Doom、Rome、Dark Night of the Soul、Balavoine、Barenboim、Melingo、Trifonov、Danish String Quartet、Elfman《Batman》、Danzig、Dara Puspita、Dargaard 2、Darkstar、Hall & Oates《H2O》）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 17 張 25 處（補《》、Barenboim 年齡、Starmania 錄音版、壓字數）；主線補查 Drums Dream、Wood Works、A Go Go 等。
