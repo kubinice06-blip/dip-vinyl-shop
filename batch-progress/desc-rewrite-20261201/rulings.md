@@ -1753,6 +1753,56 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 21 處。
 - 本工作階段（r34）WebSearch 合計 69 次（研究層 rw-067 19、rw-068 39，主線 11）。
 
+## rw-081（30 張，經典度≥4：Björk、Black Dice、Black Infinity、Black Kray、Black Merda、black midi 3、Black Pumas、Black Roots、Black Sheep、Black Tambourine、Blackalicious 2、Blackstreet、Bladee 2、Blanck Mass、Blind Guardian、Blind Melon、blink-182、Bloc Party、Blonde Redhead、Blondie 2、Blood Orange 2、BS&T、Bloodrock、Bloodstone）— r41（claude/desc-rewrite-r41）
+
+- 研究：3 支 Sonnet，WebSearch 11＋9＋3＝23 次；none 0。AllMusic、Pitchfork、Guardian、Rolling Stone、Sputnik 403，NPR 503，Discogs API 401。
+- **主線補查**（WebSearch 6 次＋WebFetch，facts 標【主線補查】）：BS&T 銅管編制（維基）→ sound ok；Bloodstone 錄音地在洛杉磯 Village Recorder 非倫敦（story 仍 thin）；Blind Guardian Rasmussen、Distorted Sound 重混評（sound 仍 thin）；Blackstreet 新陣容、Riley 1Xtra 訪談 → story ok；Black Roots United Reggae 樂團聲音描述（仍 thin）；Black Infinity 越文搜尋無專評。
+- **薄寫**：Black Infinity《666 Metal》、Black Kray《Goth Luv》、Black Roots 聲音段用樂團／藝人整體描述，不寫成專輯評價。
+- 事實裁定：《Hellfire》不是戰爭專輯（Sun Tzu 是拳手名），刪 Private Tristan Bongo；《Vulnicura》不寫「曲序按時間軸」「iTunes」；Black Pumas 不寫「街頭翻唱〈Fast Car〉」，Burton 在聖塔莫尼卡碼頭賣唱；Black Merda 不寫 1966 服役讀報；Black Infinity 舊稿合輯是 Metal Hammer《Planet Metal》；Schlagenheim 不寫「五小時即興」；Blind Guardian 不寫「四首 demo」；Bloc Party 不寫〈Banquet〉故事；BS&T 三首單曲是前五非前二、不寫「力壓 Abbey Road」；blink-182 不寫首週 35 萬張；Bloodstone 不寫單曲 pop／soul 名次（維基自相矛盾）與「假音」。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 9 張 12 處，改動檔 `review-rw-081.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Black Roots、Black Merda、Black Sheep、Black Tambourine、Blind Melon | 補《》盤名；Black Sheep 刪物化女性短劇、Black Tambourine 刪「60 年代流行歌與龐克的回聲」、Blind Melon 刪〈No Rain〉MV 句，壓回 240 | QA |
+| Black Roots | 「常被列為英國雷鬼樂團最好的 LP 之一」→「發行時被樂評稱為…」 | 出處只有 Sounds 一家 |
+| Black Kray《Goth Luv》 | 「常被列為」→「曾被列為」他的代表作之一 | 只有 Pitchfork 一份清單 |
+| Bladee《Cold Visions》 | 刪「收 30 首歌」；「常被視為」→「被樂評視為」最完整的作品 | 軌數雜項；評價只有 Pitchfork |
+| Blood Orange《Cupid Deluxe》 | 「Samantha Urbani 唱了七首」→併入客座名單 | 曲數雜項 |
+
+其餘逐張四問無改：為弦樂寫曲、效果踏板取代歌、越南箏音色、Goth Money、Hendrix 之後、人物群像、史詩動作片、Windmill 現場、碼頭賣唱、St. Pauls 失業青年、Native Tongues 小弟、回授當鉤子、辭職全職、Nia＝目的、talk box、家中兩週、Future 與 The Cure 之間、人群之獸、巡演物色 Rasmussen、老 Stones 唱片、廠牌要複製、聲樂課、騎馬意外、女子團體聲響、〈Denis〉、搬進曼哈頓、Freetown、九人銅管、墜機之歌、法國號英國管。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-081.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
+
+## rw-082（30 張，經典度≥4：Blossom Dearie、Blue Magic、Blue Mitchell、Blue Note All-Stars、Blue Öyster Cult 2、Blur 3、BoA、Bob Andy、Bob Frank、Bob James、Bob Seger 2、Bobbi Humphrey、Bobbie Gentry 2、Bobby "Blue" Bland 2、Bobby Caldwell、Bobby Hutcherson 3、Bobby Patterson、Bobby Watson & Horizon、Bobby Womack 4）— r41
+
+- 研究：3 支 Sonnet，WebSearch 6＋6＋12＝24 次；none 0。AllMusic、Sputnik、Dallas Observer 403，NPR 503，Pitchfork、Guardian 擋，Blue Note All-Stars 英文維基 404。
+- **主線補查**（WebSearch 5 次＋WebFetch，facts 標【主線補查】）：BoA《No.1》（Jakarta Post 轉載 Korea Herald：Ziggy 鼓程式、Max Martin 式主歌、demo 在李秀滿車上被改選主打）→ story ok；Blue Magic（Subjective Sounds 逐曲聲音）；Secret Treaties（UCR：〈Astronomy〉鋼琴領奏、〈ME 262〉）→ sound ok；Dreamer（sessiondays 樂手表：Carlton、Felder、Omartian clavinet／合成器、銅管、Sid Sharp 弦樂）→ sound ok；Across 110th Street（Vinyl Factory、歌唱曲與 J.J. Johnson 器樂分兩半）。
+- **薄寫**：Dreamer、Post-Motown Bop、Across 110th Street 聲音段只寫查得到的；BoA、Bob Andy 聲音段收著寫。
+- 事實裁定：Blossom Dearie 不寫 Barclay 夫婦／Eddie Barclay 邀請，Verve 這張不是她首張專輯；Blue Mitchell 不寫「三個舊夥伴」「Blue Note 領銜首作」；《Agents of Fortune》牛鈴演奏者三說，不寫；Secret Treaties 不寫黑白三部曲、Desdinova；Modern Life 不寫 44 場巡演、〈Waterloo Sunset〉、Leisure 銷量；Bob James《One》取樣最早是 1986 年 Ultramagnetic MCs，不寫「1988 才開始」與發行日；Bob Frank 不寫 Dickinson 製作、灌溉系統；Bob Andy 是 1966–68 單曲合輯；Delta Sweete 不寫 Cashbox 鄉村榜與舊稿三首翻唱；Ode to Billie Joe 不寫「弦樂錄音隔天換 A 面」；Happenings 不寫香水廣告傳聞；Patterson 不寫 Sound City 錄音；The Poet 不寫「八首登冠」、版稅糾紛；Bravest Man 不寫「十八年」與錄音地點；Total Eclipse 錄音地兩說不寫；Across 110th Street 鉤子用《Jackie Brown》台灣片名《危險關係》。
+- 卡單 genres：Bobby "Blue" Bland《His California Album》標 hiphop/jazz 與內容（soul-blues）不符（研究層提出，未改 seed）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 8 張 8 處，改動檔 `review-rw-082.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| BoA《No.1》 | 「社長的車上」→「李秀滿的車上」 | 研究稿 |
+| Bob Andy《Song Book》 | 「常被視為不只雷鬼迷該收的經典」→「雷鬼唱片指南把它列為人人都該收藏的一張」 | 出處只有 Rough Guides |
+| Bobbie Gentry《The Delta Sweete》 | 「十二首中八首自寫」→「多數歌出自她手」 | 曲數雜項 |
+| Bobby "Blue" Bland《His California Album》 | 刪「後來常被稱為遺落的經典」 | 無出處 |
+| Patterson、Watson、The Poet、Dialogue | 「常被視為」→「被樂評稱為／發行時被樂評評為／被視為」；Watson 刪「三張」壓回 240 | 單一出處 |
+
+其餘逐張四問無改：先學鋼琴再學詞、MFSB、23 歲 Corea、Shorter 重錄〈Masquelero〉、每人都主唱、Melody Maker 讀者票選、〈Tender〉、Coxon 要粗糙、塗鴉盤名、demo 改選主打、舞廳傳開、Dickinson 的評語、〈Soulero〉、少年戀情、陌生人、預錄伴奏即興長笛、橋上丟了什麼、南方組曲、Jay-Z 取樣、戒酒兩年、七千觀眾、顫音琴兩種打法、沒有管樂手、音程線條、沒有一首被記得的歌、AACM 或 M-Base、《危險關係》開場、Sly 家節奏機、Gorillaz 邀唱、情歌快歌兩面。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-082.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
+- 本工作階段（r41）WebSearch 合計 58 次（研究層 rw-081 23、rw-082 24，主線 11）。
+
 ## rw-087（30 張，經典度≥4：Camilla George、Camille Yarbrough、Candi Staton 3、Canned Heat、Cannibal Corpse、Cannonball Adderley、Capone-N-Noreaga、Car Seat Headrest 2、Cara Dillon、Caravan、Carbon Based Lifeforms、Carcass、Cardi B、Carl Craig、Di Sarli、Gardel、Carly Simon、Carmen McRae 2、Carminho、Carole King、Caroline Polachek 2、Carpenters 2、Case、Cassandra Wilson）— r44（claude/desc-rewrite-r44）
 
 - 研究：3 支 Sonnet，WebSearch 12＋13＋10＝35 次；none 0。AllMusic、Pitchfork、Progarchives、Sputnik 403。
