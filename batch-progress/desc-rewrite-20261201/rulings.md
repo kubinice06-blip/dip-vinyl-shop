@@ -2566,3 +2566,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-104.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
 - 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。
+
+## rw-123（30 張，經典度≥4：Karen Dalton、Karimata、Leister & Amadeus、Richter 3、KAROL G、KaS Product、Kasabian、Kassa Overall、Katatonia 2、Kate Bush 2、Kate Rusby、Katy Perry、Kavinsky、Kay Hoffman、Kebnekajse、Keenan Nasution、Kehlani、灰野敬二、Keith Hudson、Keith Washington、KeiyaA、Keke Wyatt、Kelly Clarkson、Kelly Price 2、Kem）— r62（claude/desc-rewrite-r62）
+
+- 研究：3 支 Sonnet，WebSearch 12＋15＋12＝39 次；none 0。Discogs API 401、AllMusic／Gramophone／Tower 403。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Leister／Amadeus《Brahms: Clarinet Quintet》（clarinet.org Leister 訪談：第一份錄音、樂評稱最佳、Brainin「弱不到那個程度」／「用一根弓毛」；classicalguy：多年參考版本、音色控制圓滑、錄音不貼近但細節清楚）→ story、sound ok；Karimata、Keith Washington 搜尋無新料。
+- **薄寫上線**：Karimata（故事與聲音，年份 1985／86／87 衝突寫「1980 年代中期」）、KaS Product 故事、Richter《約翰受難曲》《B 小調彌撒》故事、Katatonia《Great Cold Distance》故事、Rusby 故事、Kay Hoffman 聲音、Keenan Nasution、Hudson 故事、灰野故事、Keith Washington、Keke Wyatt、Kelly Price 2 張聲音。
+- 事實裁定：Karimata 不寫 Embong、客席歌手、North Sea 日期；KaS Product 不寫 Marquis de Sade 暖場與 la vague froide；灰野不寫「2017 年重發」（實為 Black Editions 首次海外黑膠，2017／2018 兩說）與曲目數；Hudson 不寫 Chalk Farm 與「第一張完整雷鬼專輯」；Kavinsky 不寫「賽車手」；Kay Hoffman 不寫國籍出生地；Breakaway 寫 2004（卡單 2003，實為 2004 年 11 月發行；未改 seed）；Kelly Price《Mirror Mirror》不用未核對的 Christgau 頁。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張，改動檔 `review-rw-123.json`＋直接修 2 張）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Leister／Amadeus | 「約 1967 年」→「1967 年」 | 錄音年有出處 |
+| Keenan Nasution | 「被列為印尼最佳專輯第 44 名」→「被 Rolling Stone Indonesia 列為 150 大印尼專輯第 44 名」 | 榜單寫清媒體 |
+| Kay Hoffman | 「Pierrot Lunaire 的女高音。原定由義大利 RCA 發行而未成，1985 年才在日本限量壓片。」→「Pierrot Lunaire 的 Jacqueline Darby，原定的 RCA 發行告吹。」 | 女高音只一源，改寫人名；日本壓片鉤子已講 |
+| Karen Dalton | 補《》盤名、刪 Capitol、刪「製作人一度錄不成」、壓回 237 | QA 無《》 |
+| Kasabian | 補《》盤名、聲音句精簡、刪榜位句 | QA 無《》，壓回 239 |
+
+其餘逐張四問無改，研究稿逐條對過：假裝錄音帶沒在轉、Rolling Stone Indonesia 150、BBC 約 100 人不笨重、Cookson「對許多人來說無人能比」、Wunderlich 最後錄音之一、每首代表一位病人、13 歲 demo 與 Gilmour、三個半八度、Joyce 遺產方、Mercury 入圍、甜膩卻也宣洩、1986 法拉利殭屍、fiddlers rock、TLC 標題架構、預告十年後手法、無鼓的〈Fight Your Revolution〉、兩週內寫成、Steve Huff 包辦、Clive Davis 與流行搖滾、T-Neck 與白金、咖啡館版與一萬張。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-123.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 15/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
