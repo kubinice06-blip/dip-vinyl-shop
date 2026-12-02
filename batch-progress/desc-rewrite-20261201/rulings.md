@@ -1357,3 +1357,25 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-069.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），之後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 11 處。
+
+## rw-070（30 張，經典度≥4：Accept 2、Ace of Base、Acetone、Acopia、Actress、Adele 2、Adele Sebastian、Boult 3、Affinity、African Head Charge、After 7、After Dinner、Aga Zaryan 2、Against Me!、AI、Aim、Aimee Mann、Air、Airplay、Aisha、AKLO、Al B. Sure!、Alabama Shakes 2、Hawkshaw / Mansfield）— r35
+
+- 研究：3 支 Sonnet，WebSearch 10＋15＋13＝38 次；none 0。AllMusic、Pitchfork、BBC、Uncut、Tower.jp 403／503；Discogs API 401 依派工未用。
+- **主線補查**（WebSearch 2 次）：Aga Zaryan《Picking Up the Pieces》（維基、polish-jazz、press kit：洛杉磯錄音、波蘭榜冠軍、〈Here's to Life〉、Koonse、Horn／Mitchell 比較）→ 補 facts；Aisha 只查到 Dubroom 既有內容。**Aisha、AKLO、Picking Up the Pieces、Boult Enigma（聲音）、After 7（聲音）、Adele Sebastian（故事）薄寫上線。**
+- 事實裁定：Boult《Enigma》是 1961 錄、1962 World Record Club 版（倫敦愛樂），不是 EMI，1970 版評語不套用；《Planets》寫 1978 晚年重錄、不寫第幾次；《London Symphony》只寫 1918 修訂版淵源；Acopia 是第二張、Acetone 是第三張；Adele《25》舊稿致詞、連坐週數、首週銷量、鑽石不寫；Adele Sebastian 不寫死因（腎衰竭／狼瘡兩說）；Al B. Sure! 主製作 Kyle West 與本人、Teddy Riley 兩首；Against Me! 舊稿「鼓手錄完只差人聲離團」更正為 Weinberg 離團、2013 重錄；Alabama Shakes 不寫葛萊美提名數與 debut 名次；AKLO 不寫混血、三語、製作人；Aisha 不寫年份（1986／1987／1988 三說）。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 4 處，改動檔 `review-rw-070.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Accept《Balls to the Wall》 | 鉤子「在美國唯一拿到金唱片的 Accept 專輯」→「Accept 把人權與受壓迫的少數寫進歌詞，再用中速重拍和整團吼出來的副歌唱出來」；正文刪重複的人權句 | 鉤子用認證是銷量雜項，改取概念（研究稿 Hoffmann、Kaufmann 自述） |
+| Airplay | 〈After the Love Has Gone〉「出自兩人之手」→「有兩人參與寫作」 | 該曲與 Bill Champlin 合寫 |
+| Hawkshaw / Mansfield | 「KPM  1969」雙空格 | fix-spacing |
+
+其餘逐張四問無改，研究稿逐條對過：人工心臟報導與 Dierks、合成器切分吉他與牙買加鄰居、slowcore 標籤與半速、與日常脫節與家中自製、《創世紀》《失樂園》與 sidechain、MySpace 示範帶、不再寫分手歌與 Kurstin、Tapscott 大樂團與馬林巴、Elgar 來信、首演前兩小時見總譜、豎琴西敏寺鐘聲與 H. G. Wells、Ronnie Scott 經紀與 John Paul Jones 編曲、田野吟唱與 Bonjo、Babyface 兄弟與 Fairlight／DX7、O'Rourke／Zorn 稱讚與 Haco、Miłosz 詩選與 Tokaj、沒有鋼琴也沒有鼓、跨性別與鼓重錄、麥克風成癮與首登紅白、電影對白取樣與 Grand Central、唱片公司嫌沒主打與 Jon Brion、Threadgill 換樂器與 Penguin Core Collection、Toto 走紅與 Porcaro、父親 sound system 與 The Orb 取樣、WOOFIN' 最佳饒舌手、表哥 Juno-106、樂器串音與 Space Echo、暖氣爐變弦樂、圖書館音樂與 NFL Films。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-070.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀兩次 0/30（傳播延遲），約 2 分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r35）WebSearch 合計 81 次（研究層 rw-069 35、rw-070 38，主線 8）。
