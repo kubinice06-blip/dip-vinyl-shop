@@ -2567,6 +2567,53 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 13 處。
 - 本工作階段（r52）WebSearch 合計 71 次（研究層 rw-103 31、rw-104 34，主線 6）。
 
+## rw-123（30 張，經典度≥4：Karen Dalton、Karimata、Leister & Amadeus、Richter 3、KAROL G、KaS Product、Kasabian、Kassa Overall、Katatonia 2、Kate Bush 2、Kate Rusby、Katy Perry、Kavinsky、Kay Hoffman、Kebnekajse、Keenan Nasution、Kehlani、灰野敬二、Keith Hudson、Keith Washington、KeiyaA、Keke Wyatt、Kelly Clarkson、Kelly Price 2、Kem）— r62（claude/desc-rewrite-r62）
+
+- 研究：3 支 Sonnet，WebSearch 12＋15＋12＝39 次；none 0。Discogs API 401、AllMusic／Gramophone／Tower 403。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Leister／Amadeus《Brahms: Clarinet Quintet》（clarinet.org Leister 訪談：第一份錄音、樂評稱最佳、Brainin「弱不到那個程度」／「用一根弓毛」；classicalguy：多年參考版本、音色控制圓滑、錄音不貼近但細節清楚）→ story、sound ok；Karimata、Keith Washington 搜尋無新料。
+- **薄寫上線**：Karimata（故事與聲音，年份 1985／86／87 衝突寫「1980 年代中期」）、KaS Product 故事、Richter《約翰受難曲》《B 小調彌撒》故事、Katatonia《Great Cold Distance》故事、Rusby 故事、Kay Hoffman 聲音、Keenan Nasution、Hudson 故事、灰野故事、Keith Washington、Keke Wyatt、Kelly Price 2 張聲音。
+- 事實裁定：Karimata 不寫 Embong、客席歌手、North Sea 日期；KaS Product 不寫 Marquis de Sade 暖場與 la vague froide；灰野不寫「2017 年重發」（實為 Black Editions 首次海外黑膠，2017／2018 兩說）與曲目數；Hudson 不寫 Chalk Farm 與「第一張完整雷鬼專輯」；Kavinsky 不寫「賽車手」；Kay Hoffman 不寫國籍出生地；Breakaway 寫 2004（卡單 2003，實為 2004 年 11 月發行；未改 seed）；Kelly Price《Mirror Mirror》不用未核對的 Christgau 頁。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 5 張，改動檔 `review-rw-123.json`＋直接修 2 張）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Leister／Amadeus | 「約 1967 年」→「1967 年」 | 錄音年有出處 |
+| Keenan Nasution | 「被列為印尼最佳專輯第 44 名」→「被 Rolling Stone Indonesia 列為 150 大印尼專輯第 44 名」 | 榜單寫清媒體 |
+| Kay Hoffman | 「Pierrot Lunaire 的女高音。原定由義大利 RCA 發行而未成，1985 年才在日本限量壓片。」→「Pierrot Lunaire 的 Jacqueline Darby，原定的 RCA 發行告吹。」 | 女高音只一源，改寫人名；日本壓片鉤子已講 |
+| Karen Dalton | 補《》盤名、刪 Capitol、刪「製作人一度錄不成」、壓回 237 | QA 無《》 |
+| Kasabian | 補《》盤名、聲音句精簡、刪榜位句 | QA 無《》，壓回 239 |
+
+其餘逐張四問無改，研究稿逐條對過：假裝錄音帶沒在轉、Rolling Stone Indonesia 150、BBC 約 100 人不笨重、Cookson「對許多人來說無人能比」、Wunderlich 最後錄音之一、每首代表一位病人、13 歲 demo 與 Gilmour、三個半八度、Joyce 遺產方、Mercury 入圍、甜膩卻也宣洩、1986 法拉利殭屍、fiddlers rock、TLC 標題架構、預告十年後手法、無鼓的〈Fight Your Revolution〉、兩週內寫成、Steve Huff 包辦、Clive Davis 與流行搖滾、T-Neck 與白金、咖啡館版與一萬張。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-123.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 15/30（傳播延遲），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+
+## rw-124（30 張，經典度≥4：Kemistry & Storm、Ken Ishii、Kendrick Scott Oracle、Kenneth Gilbert、Kenny Barron、Burrell & Coltrane、Kenny Dorham 6、Kenny Knight、Kenny Lattimore、Kenny Rogers 2、Nagano《Doktor Faust》、Kerri Chandler、Keyon Harrold、Keyshia Cole 2、Khaled、Khalid、Khan Jamal、Khotin 2、Khruangbin、Khundi Panda、Khánh Ly、Kiasmos）— r62
+
+- 研究：3 支 Sonnet，WebSearch 15＋10＋14＝39 次；none 1（Khundi Panda 聲音）。Discogs API 401、AllMusic 403。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Kenneth Gilbert（英國大鍵琴雜誌訪談：錄庫普蘭用 Frank Hubbard 本人造的大鍵琴、為 CBC 三百週年全集到巴黎蒐集資料促成 Heugel 校訂版、替 HM 錄第二次全集）→ sound ok；Kendrick Scott（Glide：Jahi Sundance 在插曲段落的嘻哈切分與人聲取樣；PopMatters：傳統樂隊聲音模型）→ sound ok；Khundi Panda《가로사옥》（韓國大眾音樂賞選評強烈電子音、Rhythmer 乾淨節拍、IZM 製作替饒舌打底、本人說強項是貝斯線）→ sound none→thin。
+- **薄寫上線**：Khundi Panda 聲音、Kenny Rogers 兩張聲音、Lattimore 故事、Dorham《Matador》聲音、Chandler 故事、Khan Jamal 故事、Khotin《Beautiful You》故事、Khánh Ly 聲音。
+- 事實裁定：Ken Ishii《Jelly Tones》不是首張（前有兩張），MV 獎不寫年份；Gilbert 錄音地點 Saint-Benoît-du-Lac／Queen Mary Church 兩說不寫，年份寫 1970 年前後；Kendrick Scott 不寫「曲名大於符號」「唱盤只出現在七軌」；Barron 前兩張是 Impulse!；Rogers《Greatest Hits》是第二張精選；Kenny Knight 不寫 Black Flag（同名舊團）；Chandler 不用 RA《Stratosphere》評；Harrold 不寫 Nas 簽約與 Mass Appeal；Keyshia Cole〈Let It Go〉才是 Missy Elliott 合作；Nagano 葛萊美年份兩說不寫；Khalid 不寫手機備忘錄；Khotin《New Tab》不寫錄兩年；Kiasmos 不寫結識經過與團名由來；Khánh Ly 不列曲目。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 3 張，改動檔 `review-rw-124.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kendrick Scott Oracle | 「一段自我懷疑之後」→「一段懷疑自己的低潮之後」 | QA 鉤子禁詞「我」 |
+| Khan Jamal | 句末補「。」 | 漏標點 |
+| Kenneth Gilbert | 刪「（《Second livre de clavecin》）」 | 原名已在盤名《》中重複 |
+
+其餘逐張四問無改，研究稿逐條對過：DJ-Kicks 首張 d&b 與首組女性、三成為聽眾七成為自己、從橋走到牆、Hubbard 大鍵琴、Impulse! 二重奏三重奏、Jazz Journal 收斂抒情、四個 set、3/2 clave 與 Patato、唯一沒有其他管樂、Lion 跟著擺動與最後領銜作、Blue Train 節奏組、存貨丟垃圾箱與 POB／Numero 重發、反駁刻板描繪、〈Lady〉先給 Commodores、CMA 年度專輯、兩種補完結局、Zanzibar 駐場、筆電硬碟失竊、不再怪罪別人、九小時車程、Khaled 無法成行與 Don Was 重做節奏、Joel Little、SteepleChase 哥本哈根、Ghostly 重發、捷運廣播與 Bandcamp 年度、穀倉與泰國卡帶、三部曲終章與韓國大眾音樂獎第二度、Sơn Ca 系列與赤腳歌后、兩週變四週。30 張前四字互異。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-124.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 40 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 20 處。
+- 本工作階段（r62）WebSearch 合計 84 次（研究層 rw-123 39、rw-124 39，主線 6）。
+
 ## rw-117（30 張，經典度≥4：James Booker 2、James Brown 2、Ehnes、James Gang、Horner《Titanic》、James P. Johnson、Jamie Cullum、Jamiroquai、Garbarek、Bunnett、Jane's Addiction、Japan、Jasmine Myra、Isbell 2、Jason Moran 4、Jazzmeia Horn 2、Jazzyfact、Martinon、Caussimon、Jed Kurzel、Jedi Mind Tricks、Jeff Beck、Jeff Mills）— r59（claude/desc-rewrite-r59）
 
 - 研究：3 支 Sonnet，WebSearch 10＋13＋14＝37 次；none 0。AllMusic、Filmtracks、The Strad、namu.wiki 403，IZM 404，Discogs API 401。

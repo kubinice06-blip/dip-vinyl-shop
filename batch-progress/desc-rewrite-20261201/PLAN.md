@@ -167,8 +167,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-120 | 經典度≥4（John Patton … Jorge Bolet） | 30 | | |
 | rw-121 | 經典度≥4（Jorja Smith … Jungle） | 30 | | |
 | rw-122 | 經典度≥4（Junior Byles … Karen Dalton） | 30 | | |
-| rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | | |
-| rw-124 | 經典度≥4（Kemistry & Storm … Kiasmos） | 30 | | |
+| rw-123 | 經典度≥4（Karen Dalton … Kem） | 30 | r62 | ✅ 上線 30（前台 30；無留置；主線補查 Leister／Amadeus Brahms；Karimata、KaS Product、Richter 2、Kay Hoffman、Keenan、Hudson、灰野、Keith Washington、Keke Wyatt、Kelly Price 2 薄寫；Breakaway 卡單年 2003 實為 2004（未改 seed）；CURATED 0） |
+| rw-124 | 經典度≥4（Kemistry & Storm … Kiasmos） | 30 | r62 | ✅ 上線 30（前台 30；無留置；主線補查 Gilbert Couperin、Kendrick Scott、Khundi Panda；Khundi Panda、Rogers 2、Matador、Khánh Ly 聲音薄寫，Lattimore、Chandler、Khan Jamal、Khotin 故事薄寫；CURATED 0） |
 | rw-125 | 經典度≥4（Kikagaku Moyo … Kraftklub） | 30 | | |
 | rw-126 | 經典度≥4（Krakatau … Laibach） | 30 | | |
 | rw-127 | 經典度≥4（Laika … Lee Morgan） | 30 | | |
