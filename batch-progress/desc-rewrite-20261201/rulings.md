@@ -2316,6 +2316,27 @@ QA 初跑 12 張問題：11 張沒有《》盤名（寫作層用「這是／這�
 - onboarding manifest 同步 17 處。
 - **待店主處理**：Hank Williams《Hank Williams Sings》seed 年份 1952 疑為 1951（維基：1951 年 11 月 MGM 發行）。
 
+## rw-112（30 張，經典度≥4：Haustor 同名、Hawkwind、Headache、Headie One、Heart 2、Heatwave 2、Heaven 17 2、Heavenly、Heavy D & the Boyz、Hedvig Mollestad Trio、Heights of Abraham、Holliger 2（Carter／尹伊桑、Zelenka）、Helen Reddy、Hello Meteor、Helmet、Walcha《Bach: The Organ Works》、Heltah Skeltah、Hemant Kumar《Sahib Bibi Aur Ghulam》、Henry Cow 2、Mancini《Charade》、Szeryng／Monteux《Brahms》、Blomstedt 2（Hindemith、Nielsen）、Grönemeyer 2）— r56
+
+- 研究：3 支 Sonnet，WebSearch 7＋12＋8＝27 次；none 0。AllMusic、Soultracks、Sputnik、Guardian、Gramophone、atulsongaday 403。
+- **主線補查**（extended WebSearch 3 次，facts 標【主線補查】）：Heights of Abraham《Electric Hush》（AllMusic：收斂人聲、合成器、薩克斯風、shuffling 節拍）→ sound ok；Mancini《Charade》（AllMusic Cook：歐陸輕音樂巡禮、拉丁與 bossa nova 曲）；Grönemeyer《Mensch》（Plattentests、laut.de、Nordkurier：groove、提琴與吉他、硬吉他歌與抒情、〈Demo (Letzter Tag)〉節拍器）→ sound ok。**薄寫上線**：Hello Meteor 三塊（只有 Bandcamp 簽語、標籤與聽眾評語）、Haustor 聲音、Heights of Abraham 故事、Hemant Kumar 聲音（只寫兩位女聲分工與 Raga Pilu、主題旋律）、Dreamboat Annie 故事。
+- 事實裁定：Heatwave《Central Heating》主打是〈The Groove Line〉，〈Always and Forever〉〈Boogie Nights〉屬首作《Too Hot to Handle》（舊稿錯），〈Boogie Nights〉英國最高第 2 不是冠軍；Headache 人聲是 AI 合成聲；Heart《Little Queen》〈Barracuda〉起因是電台宣傳人員影射（舊稿說 Mushroom 廣告錯）、《Dreamboat Annie》不寫 Mike Fisher 逃兵役；Heaven 17 首作單曲未進榜（舊稿第 45 名錯）、續作不寫「六十人管弦」等；Walcha 十九歲失明（舊稿十六歲錯），卡單 1952 對應 1947–52 單聲道 Archiv 套；Heavy D 不寫金唱片日期、主力製作是 Eddie F 不是 Teddy Riley；Reddy 不寫三筆捐款，電影用原版；Hedvig 不寫 Richard Williams 柏林報導；Szeryng 這份是 1958 LSO／Monteux、RCA 1959 發行；Blomstedt Hindemith 不寫禁演、Nielsen 收第四、五號（1987 年 11 月 Davies Hall）；Grönemeyer《4630 Bochum》不寫封面粉筆地址、《Mensch》不寫靜默秒數；Henry Cow《Legend》不寫 21/8 拍、《In Praise of Learning》不寫「左翼立場」；Helmet 不寫 Albini 爭議；Mancini 台灣片名《謎中謎》為通行譯名。
+
+### 主線審稿（2026-12-02，逐張 30 張，改 2 張 2 處，改動檔 `review-rw-112.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Henry Cow《Legend》 | 刪「錄音師據說剛做完《Tubular Bells》喝醉，第一場由 Mike Oldfield 代打。」 | 只有「據說」的錄音軼事，與專輯本身無關；刪後 187 字 |
+| Szeryng《Brahms: Violin Concerto》 | 「中音聲部偶有殘響」→「中音聲部偶有殘響讓織體變稠」 | 照 Valin 原評補完整 |
+
+其餘逐張四問無改，研究稿逐條對過：薩克斯風與長號的新浪潮、太空搖滾成形與 Calvert 日誌、沒有真人的念白、以母親命名、長笛十二弦配硬搖滾、電台宣傳人員的影射、Temperton 離團前、首作裡的兩首名曲、一面純電子一面真貝斯、Virgin 不限預算、Talulah Gosh 之後、轉向有概念的唱片、Black Sabbath 與聖詠、早於 trip hop 之名、尹伊桑最後作品、Zelenka 復興二十五年後重錄、自己寫婦運歌、廣播如夢、走路想 riff、Archiv 第一位藝人、Rock 與 Ruck 的嗓音、懂孟加拉的作曲家、與 Slapp Happy 合併、為即興設計、歐陸輕音樂巡禮、Grand Prix du Disque、Grünewald 祭壇畫、兩組定音鼓對打、郵遞區號、哥哥與妻子相繼過世。30 張前四字互異。QA 0 問題。
+
+### 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-112.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30（傳播延遲），約 20 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r56）WebSearch 合計 61 次（研究層 rw-111 30、rw-112 27，主線 4）。
+
 ## rw-097（30 張，經典度≥4：DIIV、Dilated Peoples、Dillinger、Dimenzió、Mitropoulos《Mahler 1》、Dinah Washington、Dinosaur、Dion、dip、Dipset、DIR EN GREY、Dire Straits 3、Disappears、Disclosure、Discordance Axis、Discus、Dismember、Disturbed、Dixie Chicks 4、Gillespie 2、DJ Food、DJ Jubilee、DJ Koze、DJ Pierre）— r49（claude/desc-rewrite-r49）
 
 - 研究：3 支 Sonnet，WebSearch 14＋10＋15＝39 次；none 0。AllMusic、Sputnik、Pitchfork、RYM、Discogs 網頁 403，Discogs API 401（要 token）。

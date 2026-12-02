@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-111、rw-112 上線（60 張，r56）
+
+- **rw-111**（H.O.T.、Haikara、Hailu Mergia、HAIM、Haken、Hal Galper、Hallucinator、Halou、Bluiett、Hamza El Din、Hank Ballard、Hank Williams 2、Rosbaud《Moses und Aron》、《Gladiator》、Happy Mondays 2、Haranga、Harlem River Drive、《The Wizard of Oz》、Harold Land、Harold Melvin & the Blue Notes 4、Belafonte／Makeba、Chapin、Harry Styles、Hatfield and the North、Haustor《Bolero》）：上線 30；主線補查 5 張；Haranga（蒙古硬搖滾團）三塊薄寫；審稿改 9 張 21 處（曲數雜項、〈Lost Highway〉作者、4 張補《》後壓字數）。
+- **rw-112**（Haustor 同名、Hawkwind、Headache、Headie One、Heart 2、Heatwave 2、Heaven 17 2、Heavenly、Heavy D、Hedvig Mollestad、Heights of Abraham、Holliger 2、Reddy、Hello Meteor、Helmet、Walcha、Heltah Skeltah、Hemant Kumar、Henry Cow 2、Mancini《Charade》、Szeryng、Blomstedt 2、Grönemeyer 2）：上線 30；主線補查 3 張；Hello Meteor 三塊薄寫；審稿改 2 處（刪 Legend「據說」軼事）。
+- 無留置。**待店主處理**：Hank Williams《Hank Williams Sings》seed 年份 1952，維基為 1951 年 11 月 MGM 發行（未改 seed）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-11{1,2}.json,kv-before-rw-11{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-11{1,2}*`、onboarding manifest 32 處。
+- **驗證**：`kv-token-check` exit 0；QA 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、回讀 60/60（rw-112 首讀 0/30 傳播延遲、20 秒後一致）、front-check 前台 60/60（CURATED 0）。WebSearch 61 次（研究 57、主線 4）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-093、rw-094 上線（60 張，r47）
 
 - **rw-093**（Current Joys、Katanga!、Curve、Cuushe、Cymande、Czerwone Gitary、Bartkowski、Cá Hồi Hoang、Norby 2、Salvant、Dag Nasty、Damian Marley、Damon Locks、Damso、Danger Doom、Rome、Dark Night of the Soul、Balavoine、Barenboim、Melingo、Trifonov、Danish String Quartet、Elfman《Batman》、Danzig、Dara Puspita、Dargaard 2、Darkstar、Hall & Oates《H2O》）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 17 張 25 處（補《》、Barenboim 年齡、Starmania 錄音版、壓字數）；主線補查 Drums Dream、Wood Works、A Go Go 等。
