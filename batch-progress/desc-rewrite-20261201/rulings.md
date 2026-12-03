@@ -3418,6 +3418,51 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
 
+## rw-151（30 張，經典度≥4：Rainbow、Ralph Peterson、Rammstein 2、Ramnad Krishnan、Ramsey Lewis、Rangers、Rank and File、Raphael Saadiq、Ras Kass、Rasmee Isan Soul、Raspberries、Ratt、Ravi Shankar 3、Raw Material、Ray Barretto 2、Ray Lema、Ray Lynch、RAYE、Reba McEntire、Rebecca Clarke《Viola Sonata》、RHCP、Red Velvet 2、Redbone、Redman 2）— r76（claude/desc-rewrite-r76）
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋9＝33 次；none 0。AllMusic、Discogs、Progarchives、Sputnik 多頁 403；Bangkok Post、Rolling Stone 付費牆或轉址。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Sundown（Big Takeover：Kinman 兄弟一高一低和聲、Buck Owens 取向、反工作之歌）→ sound ok；Sehnsucht、Long Live Rock 'n' Roll、《V》補查無新料。**薄寫上線**：《V》故事與聲音、Long Live Rock 'n' Roll 與 Sehnsucht 聲音、Sounds of India 聲音（只有編制）、Nangadeef 故事與聲音、Reba 聲音。
+- 事實裁定：Rebecca Clarke 是作品卡，只寫作品，不寫錄音（舊稿 Amy Beach 那張無法釘定）、不寫「怕偏袒鄰居」「1921 出版」與參賽件數（72／73 衝突）；Rasmee 藝人名義 Rasmee Isan Soul，不寫 jariang、發行日、獎項；Raw Material 再發是 Akarma／Repertoire，不寫 Esoteric；Raspberries 榜位衝突（16／36），不寫；Vidwan 舊稿「C 面 20:17」不符，不寫；Ras Kass〈Nature of the Threat〉舊稿「近九分鐘」錯（7:43），不寫曲長與叔本華／Barashango；Saadiq 用字 gospeldelic（舊稿拼錯），不寫「生造」；《V》1988 先在日本 Somethin' Else 發行、1989 Blue Note 再發；Reba 是首張白金（舊稿金唱片錯）；RHCP 寫 28 首（舊稿 38 無據）；Ray Lynch 白金不寫年份；Redman 不寫趕出家門、「埋進土裡」、銷量；Red Velvet 不寫 IZM 評者名。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 6 張 8 處，改動檔 `review-rw-151.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Rainbow《Long Live Rock 'n' Roll》 | 「power metal 的源頭之一」→「影響源之一」；「1977 年在法國城堡錄音室錄成」→「專輯在法國城堡錄音室錄成」 | 研究稿只說影響源（VH1 Metal Evolution）；壓字數 |
+| Ramnad Krishnan《Vidwan》 | 「最後一首結尾留給打擊獨奏的段落」→「長篇的一首在結尾留給打擊獨奏」 | 「最後一首」屬軌序 |
+| Ramsey Lewis《The In Crowd》 | 「並拿下葛萊美獎」→「同名曲並拿下葛萊美最佳爵士器樂演出獎」；「貝斯活潑得像在說話」→「貝斯輕快活潑」 | 葛萊美是單曲演出獎（研究稿 1966 年最佳爵士器樂演出）；壓字數 |
+| Ravi Shankar《Monterey》 | 鉤子「不受 40 分鐘限制」→「不受演出時間上限約束」；「整張只有三段」→「演出由三段組成」 | QA 鉤子雜項詞；近似軌數 |
+| Reba McEntire《Whoever's in New England》 | 鉤子「出軌」→「有外遇」 | QA 雜項詞誤判（軌） |
+
+其餘逐張四問無改，研究稿逐條對過：power metal 影響、Blakey 第二鼓手與日本先發、Klitschko 出場曲與 Babelsberg 管弦、全德語 RIAA 白金與 Helnwein 以外的聲音、Manhattan Towers Hotel 與 kanjira、女服務生點唱機、達拉斯郊區與 The Wire 薄膠片、Kinman 兄弟與 Gram Parsons、黑膠刮進混音與 pirate soul、Cleaver 與哥德式節奏、Studio 28 六小時與高棉語歌、Abbey Road 與雙重性格、Mickey Ratt 與 Aerosmith 式派頭、三小時與 ektal、21 人合唱與 Harrison、口白入門與 Chatur Lal、Neon 與 Van der Graaf、Típica 73 前後兩張、Mango 與 Courtney Pine、ARP Odyssey 與 Adi Da、離開廠牌自主發行與 BRIT、Jimmy Bowen 與首張白金、信封與化名傳言及八度音階、Meet the Beatles 式 12 首與模組合成器、velvet 升級版與 Billboard 2010s 第 5、只選 red 與 808、Wounded Knee 與 Gene Page、回到光裡與對分製作、Sermon 留他一人在錄音室與兩個人格。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-151）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-151.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 20 處。
+
+## rw-152（30 張，經典度≥4：Regina Spektor 2、Rei Harakami、Scotto／Tebaldi《蝴蝶夫人》、Renaud、Jacobs《Giulio Cesare》、REO Speedwagon、Resurrection Band、Return to Forever、Reuben Wilson、Rex Orange County、Rheingold、Rhiannon Giddens、Chailly 2、Muti《Cherubini》、Bonynge《Hoffmann》、Richard Devine、Richard Thompson、Rick Ross 2、Rick Springfield、Rina Sawayama、Alessandrini《Monteverdi 8》、Ringo Starr、Ripple、Rita Marley、Rivermaya 2）— r76
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋12＝35 次；none 0。Pitchfork、AllMusic、Tower.jp、Gramophone、Discogs 多頁 403。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Ripple（Discrepancy Records：跨種族七人、銅管與多層人聲、Kool & the Gang／Sly 取向）→ sound ok；Rita Marley（Dubroom：舞曲與獻給 Jah 的頌歌、Wailers 班底與 Sly and Robbie、Tuff Gong 錄音）→ sound ok；Rivermaya《Trip》（英文維基：Blanco 專職吉他首張、從 AOR 轉另類搖滾）→ story ok；Rheingold 補查無新料。**薄寫上線**：lust、Mistral gagnant、Rheingold、Gurre-Lieder、Cherubini、Hoffmann、Rumor and Sigh、Working Class Dog、Ringo、Rivermaya 兩張的聲音；Return to Forever、Reuben Wilson、Rex Orange County、Ripple 的故事。
+- 事實裁定：Scotto 版 1966 年 8 月錄、卡上 1967 為出版年；Tebaldi 版 1958 是她第一次登台唱蝴蝶那年，1951 單聲道版不混寫；兩版不寫 Time 封面、「沒有脊椎」，不以 Bergonzi 區分；Apricot Princess 是第二張（舊稿說首張錯），不寫八人弦樂；Lipswitch 是全長專輯（舊稿迷你專輯錯），不寫「Warp 第一位美國音樂人」；Reuben Wilson 拳擊細節無據不寫；Gurre-Lieder 的 Tove 是 Susan Dunn，年份來源衝突（1985／1990）不寫；Varèse 不寫「Amériques 世界首錄」；Cherubini 不寫 1973 錄音月份與四聲道；Hoffmann 不寫「幾十年被放棄」；Alessandrini「第三輯」實為第三張 CD、留聲機獎是樂團整體紀錄，都不寫；Renaud 不寫三十分鐘寫成、BVA 名次、銷量（兩說）；REO 不寫概念專輯；Ripple 是 GRC 發行（派工特注誤寫 Salsoul 前身，研究層更正）、不寫十人編制；Ringo 四位前披頭四都參與但沒有一首四人同框；Rita Marley 不寫製作人、錄音室、弦樂；Rivermaya 首張不寫年齡，《Trip》不寫「錄音途中吉他手離團」；Springfield 不寫狗名與銷量；Port of Miami 不寫管弦樂；Sawayama 不寫 BPI 改規則。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 5 張 9 處，改動檔 `review-rw-152.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Rheingold 同名 | 「〈Dreiklangsdimensionen〉帶打擊感的合成器音色出自製作人 Conny Plank 的建議」→「製作人是 Conny Plank，〈Dreiklangsdimensionen〉用上帶打擊感的合成器音色」 | 「Plank 建議」只有單一報導，主線搜尋另見 Staiger 自稱是他的主意（Electricity Club 訪談摘要），來源互斥，不寫歸屬 |
+| Giddens《Tomorrow Is My Turn》 | 鉤子「十一首歌裡，只有一首是她自己寫的」→「整張只有一首歌出自她自己的筆下」 | 曲數雜項 |
+| Chailly《Gurre-Lieder》 | 「柏林電台交響樂團」→「柏林廣播交響樂團」 | 台灣通行譯名 |
+| Thompson《Rumor and Sigh》 | 鉤子「最常被點的歌」→「最受歌迷點播的歌之一」；「Hammond 風琴」→「風琴」 | 研究稿是「之一」（維基）；壓字數 |
+| Ripple 同名 | 鉤子「原版絕版近三十年，……2023 年才由 Soul Jazz 重發」→「一句 oh-la oh-la ay 的吟唱，讓 Ripple 的出道單曲被取樣了幾十年」；末句改「就靠那句吟唱撐起」；重發一句刪除 | QA 鉤子雜項詞（重發），鉤子改取聲音與地位；再版屬雜項；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：主流廠牌配器與 anti-folk、Kundera 的 kitsch 與 Sire 重發、第一次開口唱〈終わりの季節〉與 SC-88Pro、1965 大都會首演與 Barbirolli 慢速、天使之聲與 Serafin、妻子一句話留下同名歌與洛杉磯錄音、Larmore／Ragin 與分組低音管、三天排練與保留 demo 能量、基督教廠牌拒發與復活節早晨、科羅拉多牧場錄音室與 Wakeman、Hammond 腳踏低音與 Liberty 轉型、Tyler 的信與《Flower Boy》、CR-78 與不演現場、T Bone Burnett 與前輩女歌手的歌、十支法國號與說唱、柏林倉庫大火與 ASKO、只用男聲的 D 小調、四女角四反派與 Stella、Csound／SuperCollider 與 Autechre、獄警照片與 Maybach Music、古柯鹼入口與 Jay-Z、General Hospital 與 Keith Olsen、Dirty Hit 與 Clarence Clarity、戰爭與愛情兩半與 Naïve、四位前披頭四與 Jack Nitzsche、跨種族七人與銅管、Wailers 班底與 Grub Cooper 編曲和聲、Xaga 改名與〈Ulan〉、Blanco 專職吉他與轉向另類搖滾。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-152）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-152.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 13 處。
+- 本工作階段（r76）WebSearch 合計 76 次（研究層 rw-151 33、rw-152 35，主線 8）。
+
 ## rw-147（30 張，經典度≥4：Perfume Genius、Periphery、Pete La Roca、Namlook & Mixmaster Morris、Pete Rock 3、Brötzmann 2、Peter Cat Recording Co.、Peter Gabriel、Peter Hammill、Pears & Bream、Peter Serkin、Peter Tosh 3、Vasks、Petit Biscuit、Petula Clark、Peverelist、pH-1、Pharoah Sanders、Phelios、Phil Collins、Phil Keaggy、Philip Jeck、Phyllis Hyman 3）— r74（claude/desc-rewrite-r74）
 
 - 研究：3 支 Sonnet，WebSearch 10＋8＋9＝27 次；none 0。Discogs API 本環境回 401；AllMusic、Pitchfork、Gramophone 多數 403。

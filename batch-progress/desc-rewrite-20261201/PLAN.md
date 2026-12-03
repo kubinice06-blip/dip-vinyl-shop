@@ -195,8 +195,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-148 | 經典度≥4（Piano Magic … Porter Robinson） | 30 | r74 | ✅ 上線 30（前台 30；無留置；主線補查 ORIGATO PLASTICO、Union；Schaeffer 收錄曲兩說不一致→不點名；Akendengué、Port Blue、Pop Shuvit、Poll、Plavi Orkestar、Pino Daniele 薄寫；Placebo 首作錄音兩週；CURATED 0） |
 | rw-149 | 經典度≥4（Potato … Queen） | 30 | r75 | ✅ 上線 30（前台 30；無留置；主線補查 Propellerheads、It's Almost Dry、Prince Far I；Potato、Prince Alla、Prism、Pru、Pure Saturday 薄寫，Psychic TV、Pylon、Q and Not U、Quantic 故事、Quazar 聲音薄寫；Prism 是日本團、Pru 是泰國團（派工特注猜錯，照卡單）；CURATED 0） |
 | rw-150 | 經典度≥4（Queen … Rahsaan Roland Kirk） | 30 | r75 | ✅ 上線 30（前台 30；無留置；主線補查 Sholay、Raekwon、Volunteered Slavery；Greatest Hits、1942 聲音，All Hail the Queen、Yaadon、Shalimar、Podger、Lupu、Má vlast 故事，Ferrell、Rae & Christian 薄寫；Burman 五部只用原片名；CURATED 0） |
-| rw-151 | 經典度≥4（Rainbow … Redman） | 30 | | |
-| rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | | |
+| rw-151 | 經典度≥4（Rainbow … Redman） | 30 | r76 | ✅ 上線 30（前台 30；無留置；主線補查 Sundown；V、Long Live Rock 'n' Roll、Sehnsucht、Sounds of India、Nangadeef、Reba 薄寫；Clarke《Viola Sonata》作品卡只寫作品；CURATED 0） |
+| rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | r76 | ✅ 上線 30（前台 30；無留置；主線補查 Ripple、Rita Marley、Trip；lust、Rheingold、Gurre-Lieder、Cherubini、Hoffmann、Ringo、Rivermaya 2 等聲音薄寫；Ripple 是 GRC 非 Salsoul；CURATED 0） |
 | rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | | |
 | rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | | |
 | rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | r78 | ✅ 上線 30（前台 30；無留置；主線補查 Sadistics、Accardo、Mangwana、Samara Joy；Sandy Harless 三塊、Blacks' Magic、Very Necessary 聲音、Accardo／Rivers／Samara Joy／Brugnolini／Fabio／SBB 2／Scolohofo 故事薄寫；Sadistics 不寫灰田勝彥、McCoy 是替 Jarvis Cocker 開場；CURATED 0） |
