@@ -3417,3 +3417,25 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
+
+## rw-151（30 張，經典度≥4：Rainbow、Ralph Peterson、Rammstein 2、Ramnad Krishnan、Ramsey Lewis、Rangers、Rank and File、Raphael Saadiq、Ras Kass、Rasmee Isan Soul、Raspberries、Ratt、Ravi Shankar 3、Raw Material、Ray Barretto 2、Ray Lema、Ray Lynch、RAYE、Reba McEntire、Rebecca Clarke《Viola Sonata》、RHCP、Red Velvet 2、Redbone、Redman 2）— r76（claude/desc-rewrite-r76）
+
+- 研究：3 支 Sonnet，WebSearch 13＋11＋9＝33 次；none 0。AllMusic、Discogs、Progarchives、Sputnik 多頁 403；Bangkok Post、Rolling Stone 付費牆或轉址。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Sundown（Big Takeover：Kinman 兄弟一高一低和聲、Buck Owens 取向、反工作之歌）→ sound ok；Sehnsucht、Long Live Rock 'n' Roll、《V》補查無新料。**薄寫上線**：《V》故事與聲音、Long Live Rock 'n' Roll 與 Sehnsucht 聲音、Sounds of India 聲音（只有編制）、Nangadeef 故事與聲音、Reba 聲音。
+- 事實裁定：Rebecca Clarke 是作品卡，只寫作品，不寫錄音（舊稿 Amy Beach 那張無法釘定）、不寫「怕偏袒鄰居」「1921 出版」與參賽件數（72／73 衝突）；Rasmee 藝人名義 Rasmee Isan Soul，不寫 jariang、發行日、獎項；Raw Material 再發是 Akarma／Repertoire，不寫 Esoteric；Raspberries 榜位衝突（16／36），不寫；Vidwan 舊稿「C 面 20:17」不符，不寫；Ras Kass〈Nature of the Threat〉舊稿「近九分鐘」錯（7:43），不寫曲長與叔本華／Barashango；Saadiq 用字 gospeldelic（舊稿拼錯），不寫「生造」；《V》1988 先在日本 Somethin' Else 發行、1989 Blue Note 再發；Reba 是首張白金（舊稿金唱片錯）；RHCP 寫 28 首（舊稿 38 無據）；Ray Lynch 白金不寫年份；Redman 不寫趕出家門、「埋進土裡」、銷量；Red Velvet 不寫 IZM 評者名。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 6 張 8 處，改動檔 `review-rw-151.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Rainbow《Long Live Rock 'n' Roll》 | 「power metal 的源頭之一」→「影響源之一」；「1977 年在法國城堡錄音室錄成」→「專輯在法國城堡錄音室錄成」 | 研究稿只說影響源（VH1 Metal Evolution）；壓字數 |
+| Ramnad Krishnan《Vidwan》 | 「最後一首結尾留給打擊獨奏的段落」→「長篇的一首在結尾留給打擊獨奏」 | 「最後一首」屬軌序 |
+| Ramsey Lewis《The In Crowd》 | 「並拿下葛萊美獎」→「同名曲並拿下葛萊美最佳爵士器樂演出獎」；「貝斯活潑得像在說話」→「貝斯輕快活潑」 | 葛萊美是單曲演出獎（研究稿 1966 年最佳爵士器樂演出）；壓字數 |
+| Ravi Shankar《Monterey》 | 鉤子「不受 40 分鐘限制」→「不受演出時間上限約束」；「整張只有三段」→「演出由三段組成」 | QA 鉤子雜項詞；近似軌數 |
+| Reba McEntire《Whoever's in New England》 | 鉤子「出軌」→「有外遇」 | QA 雜項詞誤判（軌） |
+
+其餘逐張四問無改，研究稿逐條對過：power metal 影響、Blakey 第二鼓手與日本先發、Klitschko 出場曲與 Babelsberg 管弦、全德語 RIAA 白金與 Helnwein 以外的聲音、Manhattan Towers Hotel 與 kanjira、女服務生點唱機、達拉斯郊區與 The Wire 薄膠片、Kinman 兄弟與 Gram Parsons、黑膠刮進混音與 pirate soul、Cleaver 與哥德式節奏、Studio 28 六小時與高棉語歌、Abbey Road 與雙重性格、Mickey Ratt 與 Aerosmith 式派頭、三小時與 ektal、21 人合唱與 Harrison、口白入門與 Chatur Lal、Neon 與 Van der Graaf、Típica 73 前後兩張、Mango 與 Courtney Pine、ARP Odyssey 與 Adi Da、離開廠牌自主發行與 BRIT、Jimmy Bowen 與首張白金、信封與化名傳言及八度音階、Meet the Beatles 式 12 首與模組合成器、velvet 升級版與 Billboard 2010s 第 5、只選 red 與 808、Wounded Knee 與 Gene Page、回到光裡與對分製作、Sermon 留他一人在錄音室與兩個人格。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-151）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-151.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 20 處。
