@@ -3445,3 +3445,25 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-149.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 19 處。
+
+## rw-150（30 張，經典度≥4：Queen 3、Queen Latifah 2、QOTSA 2、Quicksand、Quicksilver、Quilapayún、Quincy Jones 2、R.D. Burman 5、R.E.M.、R.L. Burnside、R.N.A. Organism、Podger、Ferrell、Lupu、Rae & Christian、Raekwon、Kubelík 2、RATM 2、Rahsaan Roland Kirk）— r75
+
+- 研究：3 支 Sonnet，WebSearch 3＋11＋11＝25 次；none 0。AllMusic、Business Standard、Newsdrum、Presto、jazzmusicarchives 403；R.N.A. Organism 日英維基 404，改用 Newtone、NTS、Rush Hour、HHV Mag。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Sholay（Business Standard：反覆主題、吉他轉印度聲音、吉他和弦法國號打擊；Backgroundscore）→ sound ok；Raekwon（A.V. Club／NPR：灰塵靈魂 loop、功夫片取樣、RZA 式拖沓放克）→ sound ok；Rahsaan Roland Kirk（維基 recorded 欄、AllMusic Jurek 吟誦詩與 post-bop 藍調、Apple 放克 vamp）→ sound ok。**薄寫上線**：Queen《Greatest Hits》聲音、All Hail the Queen 故事、1942 聲音、Yaadon Ki Baaraat 故事、Shalimar 故事、Podger 故事、Ferrell、Lupu 故事、Rae & Christian、Kubelík《Má vlast》故事。
+- 事實裁定：R.D. Burman 五部片台灣通行中文名查不到，一律只用原名；盤號全不寫；Sholay 不寫 1979 白金、用 BFI 2002 票選代替「印度影史最大」；Yaadon 不寫 Moog（影迷部落格）；Hare Rama 不寫最佳音樂總監入圍；Walking in Space 不寫葛萊美獎名；Too Bad Jim 不寫「女婿」與 Quad 混音；R.N.A. Organism 不寫化名、兒童吉他、垃圾場小提琴、Bandcamp Daily，寄帶只寫航空寄給阿木譲（Music Magazine 說法，不寫「從倫敦」）；Ferrell 不寫 Petrucciani／Shorter／Blue Note 現場母帶、不寫「以《Rachelle Ferrell》之名首發」（那是 1992 年另一張）；Rae & Christian 不寫 Ducie House 軼事與榜位（15／150 矛盾）；Kubelík《Má vlast》1958 年 4 月 Sofiensaal 錄、1959 發行，五次全套中的第二次；《Meistersinger》擱置原因寫「說法不一」，不寫 Fischer-Dieskau；Lupu 不寫 2005 集結版出版細節；Podger 不寫巴哈獎；News of the World 不寫 Sid Vicious；Rated R 不寫 Halford；Songs for the Deaf 不寫 Oliveri 力主概念；La Fragua 不寫 D 面內容與「DICAP 第一張立體聲」；All Hail the Queen 只寫 1989 年（11/7、11/28 兩說）。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 3 張 4 處，改動檔 `review-rw-150.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kubelík《Má vlast》 | 鉤子「整套《我的祖國》」→「整套 Smetana 交響詩組曲」；刪「帶著磁帶雜音，打擊樂沒有完整收進來」 | QA 鉤子禁詞「我」（曲名內）；改後超字數，刪錄音瑕疵細節 |
+| Burnside《Too Bad Jim》 | 「是R.L.」→「是 R.L.」 | fix-spacing |
+| Queen《Greatest Hits》 | 「十首出自 Mercury、五首出自 May、兩首出自 Deacon」→「歌多出自 Mercury 與 May，也有 Deacon 的作品」 | 曲數屬雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：前七年單曲與 2500 萬張、兩個月錄音室與削回基本、May 肝炎潰瘍與 Echoplex、國會圖書館登記與 45 King、Winki 鑰匙與 patois、R 級貼紙與 15/8、沙漠公路電台與 Grohl、比憤怒更動腦與 Cage 切分、Bo Diddley 組曲與 Fillmore、Ortega 清唱劇與流亡、Off the Wall 之後與 CS-80、Van Gelder 與 Valerie Simpson、最後一部配樂與 Dadra taal、加德滿都嬉皮與 transichord、最貴電影與塔朗泰拉、BFI 第一與啤酒瓶、三兄弟重逢與杯碟聲、換樂器與曼陀林、juke joint 與開放 G 調、航空卡帶與 dub 貝斯、無指揮與神學院教堂、六個八度與日本先發、Decca 首錄 D 784 與 D 960 速度、Womack 與爵士取樣、十四年續集與功夫片取樣、五次全套與〈Šárka〉、庫房二十多年與 Myto／Calig、排練室打洞與 Whammy、筆敲弦直升機聲與葛萊美、放克 vamp 與 Spirit Choir。QA 0 問題，30 張前四字互異。
+
+### rw-150 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-150.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r75）WebSearch 合計 62 次（研究層 rw-149 31、rw-150 25，主線 6）。

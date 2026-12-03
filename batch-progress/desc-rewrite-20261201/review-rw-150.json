@@ -1,0 +1,26 @@
+[
+ {
+  "key": "rafael kubelík|smetana: má vlast",
+  "old": "Rafael Kubelík 一生錄過五次整套《我的祖國》，這是第二次。",
+  "new": "Rafael Kubelík 一生錄過五次整套 Smetana 交響詩組曲，這是第二次。",
+  "why": "QA 鉤子禁詞「我」（曲名內）；盤名留在第二句的《Má vlast》"
+ },
+ {
+  "key": "r.l. burnside|too bad jim",
+  "old": "是R.L. Burnside",
+  "new": "是 R.L. Burnside",
+  "why": "fix-spacing"
+ },
+ {
+  "key": "queen|greatest hits",
+  "old": "英國版十首出自 Freddie Mercury、五首出自 Brian May、兩首出自 John Deacon，",
+  "new": "歌多出自 Freddie Mercury 與 Brian May，也有 John Deacon 的作品，",
+  "why": "曲數屬雜項"
+ },
+ {
+  "key": "rafael kubelík|smetana: má vlast",
+  "old": "，帶著磁帶雜音，打擊樂沒有完整收進來",
+  "new": "",
+  "why": "改鉤子後超字數，刪錄音瑕疵細節"
+ }
+]
