@@ -3441,3 +3441,35 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-165.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、約數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 10 處。
+
+## rw-166（30 張，經典度≥4：Budos Band、Cadillacs、Caravans、Cardigans、Carpenters、Cars 2、Caulfield Cult、Chantels、Charles Lloyd New Quartet、Charlottes、Chemical Brothers 2、Chi-Lites 2、The Church、Cinematic Orchestra 2、The Clean、Clovers、Coasters、Comet Is Coming、Composers Quartet 2、Contemporary Jazz Quintet、Cosmic Jokers、The Coup 2、Cranberries、Crusaders）— r83
+
+- 研究：3 支 Sonnet，WebSearch 8＋8＋10＝26 次；none 0。AllMusic、Pitchfork、Daptone 頁 403。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Budos Band（PopMatters 2005：11 人編制與打擊組、〈Monkey See, Monkey Do〉的斷奏小號與上低音薩克斯風、人聲片段）→ sound ok；Candy-O（American Songwriter：光澤少稜角多、Hawkes 合成器、〈Double Life〉接〈Shoo Be Doo〉接同名曲）→ sound ok；Carpenters（維基與 MusicRadar：Wrecking Crew 伴奏、Richard 編曲、Bacharach 歌的翻唱史）→ sound ok；Coup《Party Music》（Albumism 20 週年回顧：現場樂器、放克 electro 混合、〈Ghetto Manifesto〉貝斯線）→ sound ok；Clovers（Mark Barry 評論：名為同名實為 1950–56 暢銷單曲集、Atlantic 最早 LP 之一）→ what ok。**薄寫上線**：Budos 故事、Cadillacs 聲音、Carpenters 故事、Charlottes／Surrender／A Lonely Man／CJQ／Crusaders 故事、Clovers 故事與聲音。
+- 事實裁定：Carpenters「三大獎入圍」「八項提名」「RS 2003 第 175」、Candy-O「八十三歲」「姪女說服」、Caulfield「雲霄飛車」「殘酷地誠實」、Charlottes「背後站著 John Peel」（實為 Peel 是樂迷並邀錄 session）、Clean「集結早年絕版黑膠」與 44 首、Church 序數與發行日、Clovers 編號與 Bailey 入伍時間、Every Day「Fontella Bass 唱三首」（實為兩首）、CJQ 的 Duke Pearson 製作與 Van Gelder、Cosmic Jokers「法院判合約無效」、Coup「真人樂隊、Dead Prez 客座」、Cranberries「第 5 張延遲登頂」、Crusaders Henderson 1976 離團與「大批吉他手與管弦樂手」、Coasters〈Smokey Joe's Cafe〉與獨立製作合約皆不寫；〈Oh Girl〉不點名主唱；Passin' Thru 年份照 2017；Babbitt 第二號不寫年份；Composers Quartet 團員為 Raimondi、Ajemian、Dupouy、Rudiakov；Caravans 卡單 genre 標 rock 疑誤（應為 gospel，未改 seed）。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 13 張，改動檔 `review-rw-166.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Carpenters | 鉤子「被唱過好幾回，直到 Carpenters 兄妹的版本才紅」→「好幾位歌手唱過，直到 Carpenters 兄妹來唱才紅」 | QA：「版本」觸發鉤子雜項詞 |
+| Caulfield Cult | 鉤子「憂鬱與自我懷疑」→「憂鬱與懷疑自己」 | QA：鉤子禁詞「我」 |
+| Cadillacs | 「後來的〈Zoom〉加進活力與幽默，常被拿來和 The Coasters 比較」→「〈Zoom〉〈Peek-A-Boo〉……後者常被拿來和 The Coasters 比較」；刪「寫了〈Speedoo〉」重複 | 研究稿說被比 Coasters 的是〈Peek-A-Boo〉；壓字數 |
+| Passin' Thru | 「常被視為這個四重奏最好的錄音」→「被認為可能是……」；刪「夏天」 | 單一出處 JazzTimes 原話是「可能」 |
+| Exit Planet Dust | 「常被列為史上最好的舞曲專輯之一」→「曾被評為史上第二好的舞曲專輯」 | 研究稿：Muzik 2002 年第二名 |
+| Clean《Anthology》 | 「常被視為 Flying Nun 影響最深的一團」→「被視為……」 | 單一出處（維基） |
+| Clovers | 補《The Clovers》、刪「名為同名專輯」；「常被視為最早跨向搖滾樂的 R&B 團體之一」→「被視為……」 | QA 無《》；單一出處 Vocal Group Hall of Fame |
+| Coasters | 補《The Coasters》；「一齣齣短劇」→「短劇」 | QA 無《》；壓字數 |
+| Composers Quartet《Carter》 | 補盤名，刪團員名單 | QA 無《》；壓字數 |
+| Composers Quartet《Crawford Seeger / Perle / Babbitt…》 | 補盤名；刪「Nonesuch 發行」「不協和對位」「以小三度建構」「漲落逐音傳遞」「齊奏出完整音列」 | QA 無《》；長盤名吃掉約 95 字，壓回 239 |
+| Contemporary Jazz Quintet | 補盤名；刪「常被比作 Miles Davis 五重奏」「比同期作品前瞻」「曲子全由成員自寫」 | QA 無《》；Miles 比較為單一出處；壓字數 |
+| Cosmic Jokers | 補《The Cosmic Jokers》；「1973 年一場即興錄音」→「1973 年的即興錄音」；刪「Ash Ra Tempel 的」 | QA 無《》；研究稿是 1973 年初的多次錄音 |
+| Cranberries | 補盤名；「〈Linger〉加入弦樂四重奏」→「用弦樂鋪陳」；刪 Stephen Street 與「兩首單曲」 | QA 無《》；研究稿只說弦樂鋪陳；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：Afro-soul 與 Daptone、Navarro 編舞、Caesar 單飛與明亮獨唱疊混濁和聲、〈Lovefool〉bossa 轉 disco 與沉悶／開朗兩面、Wrecking Crew 與 Karen 打鼓、Ocasek 減少疊錄和聲、試聽帶電台播紅與 Syndrums、Wong 自製不要錄得比現場好、52 次與天主教堂、十週年與〈Dream Weaver〉、Huntingdon 與 Simon Scott、Dust Brothers 改名與串接連播、三位客席主唱與〈Sunshine Underground〉、Record 巡演所見與口白、〈Oh Girl〉口琴與海鷗聲、澳洲嬉皮對上西岸老手與 EBow、《持攝影機的人》與 Fontella Bass、沒拍出的電影與〈To Build a Home〉、Pavement／Yo La Tengo 之前的吉他、Ertegun 寫的第一首榜首與薩克斯風獨奏、全盛期唯一 LP 與多錄幾次、台邊高大身影與三天錄音、Carter 時間觀與分開坐、Göttsching 在唱片行聽到、C.E.O. 舞曲與封面撤下、皮條客敘事曲與 Dogday、Limerick 野心宣言與 MTV、迪斯可退潮與 Randy Crawford。QA 0 問題，30 張前四字互異。
+
+### rw-166 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-166.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r83）WebSearch 合計約 58 次（研究層 rw-165 25、rw-166 26，主線 7）。
