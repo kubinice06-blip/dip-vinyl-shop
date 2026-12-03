@@ -3418,6 +3418,54 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
 
+## rw-155（30 張，經典度≥4：Sadistics、Sage Francis、Salt-N-Pepa 3、Accardo、Sam Dees、Sam Gopal、Sam Mangwana、Sam Rivers、Sam Smith、Samara Joy、Sampha、Sandra Wright、Brugnolini、Sandy Harless、Sara Bareilles、Sarah McCoy、Sarah Webster Fabio、Sathima Bea Benjamin、Saul Williams 2、Saves the Day、SBB 2、SBTRKT、ScHoolboy Q、Scientist 2、Scolohofo）— r78（claude/desc-rewrite-r78）
+
+- 研究：3 支 Sonnet，WebSearch 12＋13＋10＝35 次；none 0。AllMusic、Pitchfork、Tower、ProgArchives、Guardian、NME 403；Discogs API 401。
+- **主線補查**（WebSearch 7 次＋curl，facts 標【主線補查】）：Sadistics（Victor 復刻商品說明：RAJI 主唱、海盜主題概念盤、〈The Tokyo Taste〉〈香港戀歌〉；大映レコード：A 面海盜組曲、B 面 city pop）→ sound ok；Accardo（ClassicsToday：最好的完整錄音、後來的錄音少了銳氣；Gramophone：DG 類比錄音溫暖空間感）→ sound ok；Mangwana（Rumba on the River：加快倫巴、改唱法英語、拉哥斯約二十四小時錄三張）→ sound ok；Samara Joy（Stereophile：Paterson／Grasso 核心、McCallister 參與編曲；Sear Sound）→ sound ok。Blacks' Magic、Very Necessary、Sam Rivers 聲音評論查無新料。**薄寫上線**：Sandy Harless（三塊全薄，只用 Numero 文案）、Blacks' Magic 故事與聲音、Very Necessary 聲音、Accardo 故事、Sam Rivers 故事、Samara Joy 故事、Brugnolini 故事、Fabio 故事、SBB 2 與 Scolohofo 故事。
+- 事實裁定：Sadistics 海盜概念有 Victor 官方說明可寫，主唱寫 RAJI，灰田勝彥查無來源不寫，Roxy Music 開場屬 Mika Band 時期不寫；Accardo 不寫錄音月份、套裝片數、所用名琴；Sam Dees 十首原創但他只掛四首，不寫「全數自寫」；Mangwana 不寫 Mandjeku 團長，錄音地寫拉哥斯；Sam Rivers 不寫 Holland 拉大提琴（僅部落格）與發行年爭議、「形狀僵硬」無出處；Sandra Wright 錄音地只寫阿拉巴馬；Sampha 不寫評審時間、二度罹癌、榜位；Sarah McCoy 是替 Jarvis Cocker 開場、Gonzales 在台下（舊稿反）；Fabio 伴奏不寫「全是孩子」；Sathima 寫 1996 年出版；SBB《Welcome》不寫全唱英語、開場器樂、西德先發，《Pamięć》不寫「三年」；Scientist 錄音 Channel One、混音 King Tubby's，本名兩說不寫；SBTRKT 不寫藝名由來。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 11 張 26 處，改動檔 `review-rw-155.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Accardo《Paganini: Violin Concertos》 | 「這套是這位以帕格尼尼著稱的…」→「《Paganini: Violin Concertos》是這位…」；刪「對許多帕格尼尼愛好者仍是標竿」 | 補盤名（QA 無《》），壓字數 |
+| Mangwana《Sam Mangwana et l'African All Stars》 | 成軍與錄音兩句合併為「《…》是 Sam Mangwana 與阿比讓的 African All Stars 1978 年在拉哥斯錄下的專輯，樂手多是 Afrisa 老將，改多唱法語與英語」；鉤子「讓一群剛果樂手」→「讓剛果樂手」；「兩把交織的吉他」→「交織的吉他」；刪「約二十四小時錄出三張」（四步） | 補盤名，壓回 239 字 |
+| Sathima《A Morning in Paris》 | 補《A Morning in Paris》；刪「自己也唱了」「結果」「靠工程師私留的拷貝」 | 補盤名，壓字數 |
+| SBTRKT《SBTRKT》 | 「同名首張專輯」後補《SBTRKT》 | 補盤名 |
+| Scientist《Space Invaders》 | 「這是 King Tubby 的徒弟」→「《Scientist Meets the Space Invaders》是這位 King Tubby 的徒弟」；刪「這組聲音常被視為他那段時期最有辨識度的作品」；Wayne Wade 句縮短 | 補盤名；該評價研究稿無具名出處 |
+| Scientist《World Cup》 | 「這張 1982 年的 dub 專輯」→「《Scientist Wins the World Cup》是他 1982 年的 dub 專輯，」；刪「有時連貝斯也抽掉」「鋼琴與管風琴偶爾接過焦點」；「樂於想像擊敗前殖民宗主國」→「想像擊敗前宗主國」 | 補盤名、修語法、壓字數 |
+| Saul Williams《NiggyTardust!》 | 正文補盤名；刪「也嘲諷當代嘻哈」、Bowie 後的《Ziggy Stardust》、U2 翻唱一句、「願付者付 5 美元」 | 正文原本沒寫出盤名，補上後壓字數 |
+| Sam Rivers《Paragon》 | 「在五首曲子裡輪著換」→「在曲子之間輪著換」；「五首都是」→「曲子都是」 | 曲數雜項 |
+| Sam Smith《In the Lonely Hour》 | 鉤子「二十軌」→「二十層」 | QA 鉤子雜項詞「軌」 |
+| Fabio《Boss Soul》 | 「標題寫明是十二首詩配上…」→「副標寫明是配上…的詩」 | 曲數雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：海盜組曲與 city pop 兩面、十多位製作人配日記、自掌製作與穿插對話、課堂作業回敬 Doug E. Fresh 與〈Push It〉重發、男人被品頭論足與 Hurby 最後一次製作、首位錄齊六首與 Dutoit 總奏、disco 當道與 Rhodes 管風琴長笛、tabla 與 Lemmy fuzz、〈Sweet Mother〉與加快倫巴、三重奏輪換樂器與 loft jazz、二十層人聲與單戀、葛萊美雙獎與 Grasso 二重奏、母親病逝與 kora、Stax 擱置十五年、觀光局紀錄片配樂與 Carnini 管風琴、水族箱出資與 Numero、回嘴的〈Love Song〉與 Mellotron、Jarvis Cocker 暖場與 Gonzales 製作、Folkways 詩朗讀與康加、Ellington 的條件、父親講道錄音與 Rubin、Reznor 製作與免費下載、Weezer 與 Joni Mitchell 與十一天、Skrzek 包辦與 Minimoog、Roskilde 首支波蘭團與 Conny Plank、面具與 Sampha、蓋家庭錄音室與 Terrace Martin、Channel One／King Tubby's 兩段製程、世界盃想像。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-155）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-155.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 15 處。
+
+## rw-156（30 張，經典度≥4：Scorpions、Joplin《Treemonisha》、Scratch Acid、Screaming Trees、Sean Paul、Sebadoh、SEED Ensemble、Seefeel 2、Seke Molenga & Kalo Kawongolo、Semisonic、Sephiroth、Gainsbourg、Koussevitzky、Celibidache 2、Seringai、Severed Heads、Sezen Aksu、Shabaka and the Ancestors、Shai Maestro、Shakira、Shakkazombie、Shalamar、Sham 69、shame、Shamek Farrah、Shape of Despair、Shark Move、Sharon Jones）— r78
+
+- 研究：3 支 Sonnet，WebSearch 11＋11＋13＝35 次；none 只有 Shakkazombie sound（主線補回 thin）。Pitchfork、AllMusic、Rolling Stone、Tower、NPR、Quietus、Jazzwise 讀不到；Discogs API 401。
+- **主線補查**（WebSearch 1 次＋curl，facts 標【主線補查】）：Shakkazombie（Apple Music 編輯介紹：Tsutchie 音響空間感的 track 配兩位饒舌手直白的饒舌、〈虹〉〈共に行こう〉被評為九〇年代後半經典；ガジェット通信：流行與驚險兼具、開場帶恐怖片感）→ sound thin。**薄寫上線**：Shakkazombie、Seringai、Seke Molenga 聲音、Shalamar 與 Shai Maestro 聲音、Celibidache 兩張（聲音寫成他慕尼黑時期的整體風格）、Severed Heads／Scratch Acid／Screaming Trees 故事、Sebadoh 故事。
+- 事實裁定：Joplin 卡定為 2011 Rick Benjamin／Paragon Ragtime Orchestra 版（十一件樂器加鋼琴），不是 Schuller 1975，不寫 1915 Harlem 試唱；Seefeel《Sol.Hz》是 2026 Warp 版，不是 1996《(Ch-Vox)》，《Succour》「近 Aphex Twin」是 2017 追溯說法不寫；SEED 寫水星獎入圍、不寫 Langston Hughes；Seke Molenga 不寫 Boris Gardiner；Sebadoh 不寫 Albini 製作與 Tim O'Heir（早期在 Albini 家與 Bob Weston 錄、Fort Apache 完成）；Sean Paul 不寫〈Temperature〉冠軍與 Damian Marley；Screaming Trees 不寫 Pickerel 錄音期間離團（1991 已離團）；Gainsbourg《Bonnie and Clyde》寫成兩人各自曲目的彙編、標題曲唯一新歌（舊稿「合作單曲首度彙整」錯）；Koussevitzky 卡定為 1943《展覽會之畫》＋1944 Bartók 廣播錄音合輯（卡單 1944 對應 Bartók），寫兩部委託作，聲音照實寫音質差與刪節；Celibidache 不寫 EMI 1998 First Authorized Edition（查無），第 8 號錄音地寫 Herkulessaal（舊稿 Gasteig 屬第 4 號）；Seringai 樂迷稱號寫 Serigala Militia，不寫 Arian13 編輯、封面、廠牌、發行日；Sephiroth 不寫 1990 創立、Nightland、自包人聲；Severed Heads 製作是樂團與 Topsy Keevil，不寫 Ellard 一人包辦；Sezen Aksu 只寫 1991，不寫八首編曲、亞美尼亞裔、小麻雀、四千萬張；Shabaka 寫約翰尼斯堡、一天錄完；Shark Move 的 Bhagu Ramchand 是出資者；Shakira 鑽石是哥倫比亞銷售認證；Shamek Farrah 不寫〈Umoja Suite〉聲音（Norman Person 作曲）；Shakkazombie 不寫 Dabo、Macka-Chin、Suiken 客串。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 3 張 3 處，改動檔 `review-rw-156.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Screaming Trees《Sweet Oblivion》 | 刪「最後在美國賣出約 30 萬張」 | 銷量雜項 |
+| Shalamar《Friends》 | 刪「專輯拿下美國 R&B 榜冠軍、英國第 6 名」 | 榜位雜項，鉤子已交代英國大賣 |
+| Celibidache《Bruckner 4 (Munich 1988)》 | 刪「常被視為他慕尼黑錄音裡最出色的一場」（補句號） | 研究稿只有 MusicWeb 單篇說「很可能是皇冠上的寶石」，「常被視為」過度 |
+
+其餘逐張四問無改，研究稿逐條對過：Meine 聲帶手術與 Dokken 代唱、Benjamin 重做配器與散拍合唱、Cobain 日記與阿拉伯風吉他、Fleming 拿掉 wah-wah、牙買加錄音與更硬的舞廳節拍、Gaffney 離團與 Bob Fay、慶祝年輕黑人英國人與 Grenfell、太陽加電與啄木鳥老樹、無合成器與 ASR-10 取樣、剛果歌手到 Black Ark、六十多首與 Nick Launay 拼接、開羅冰島現場錄音與 dark ambient／industrial 起伏、Bonnie Parker 的詩與彙編、Ravel 配器委託與戰時廣播音質、唱片傳不出現場與極慢速度、檔案庫擱置近四十年與 Herkulessaal、樂迷以盤名自稱與 high octane rock、錄音帶循環配合成器流行、九〇年代土耳其流行起點與 kemençe／kanun、約翰尼斯堡一天錄完與 Mseleku、卡瓦菲〈伊薩卡〉、十萬美元預算與 Neruda、Tsutchie 空間感、body-popping 與 Leon Sylvers III、Oi! 大合唱與現場／錄音室兩半、南倫敦 post-punk、Pharoah Sanders 並列與 Q-Tip 取樣、長笛與無詞女聲、蘇哈托時代私壓與假聲、Daptone 全類比與福音靈魂。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-156）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-156.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success。首讀 0/30、約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 14 處。
+- 本工作階段（r78）WebSearch 合計 78 次（研究層 rw-155 35、rw-156 35，主線 8）。
+
 ## rw-163（30 張，經典度≥4：System of a Down、Sztywny Pal Azji、Tellier、Mendes & Brasil '66、T-Bone Walker、T. Rex、T.I. 2、T.S.O.L.、Ta-ku 2、Tabu Ley、Tacoma Radar、Tad、Dameron、Taking Back Sunday、Talib Kweli、Talulah Gosh、Tamam Shud、Tamikrest、Tammy Wynette 2、Tank、Tanzmuzik、Tappa Zukie 2、Taraf de Haïdouks、Tarnation、Tashi、Tatevik Oganesyan）— r82（claude/desc-rewrite-r82）
 
 - 研究：3 支 Sonnet，WebSearch 11＋14＋12＝37 次；none：Tashi sound、Tatevik sound（主線補回）。AllMusic、Pitchfork、Rolling Stone、Gramophone、Sterns、Milesago、NPR 403／503；Discogs API 401。
