@@ -203,8 +203,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | | |
 | rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | | |
 | rw-158 | 經典度≥4（Sinke Dûs … Sneaker Pimps） | 30 | | |
-| rw-159 | 經典度≥4（Snoh Aalegra … Spice Girls） | 30 | | |
-| rw-160 | 經典度≥4（Spin Doctors … Steve Lacy） | 30 | | |
+| rw-159 | 經典度≥4（Snoh Aalegra … Spice Girls） | 30 | r80 | ✅ 上線 30（前台 30；無留置；主線補查 Saturday Morning、Magic Fly；Sofa Surfers 薄寫 200 字，Solomon、Rock 'n' Soul、Soulja Slim 等薄寫；Spectrum 是日本團；CURATED 0） |
+| rw-160 | 經典度≥4（Spin Doctors … Steve Lacy） | 30 | r80 | ✅ 上線 30（前台 30；無留置；主線補查 Word Gets Around、True Colours；Spin Doctors、Spliff、Torossi、Transient 等薄寫；Sugar 卡單年 1971 實為 1970（未改 seed）；CURATED 0） |
 | rw-161 | 經典度≥4（Steve Lacy … Super Besse） | 30 | | |
 | rw-162 | 經典度≥4（Super Cat … Syrius） | 30 | | |
 | rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | | |

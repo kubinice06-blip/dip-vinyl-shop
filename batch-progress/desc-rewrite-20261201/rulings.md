@@ -3442,3 +3442,30 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 | Spice Girls《Spice》 | 刪「全球約 2300 萬張，是女子團體最暢銷的專輯」 | 銷量不佔篇幅 |
 
 其餘逐張四問無改，研究稿逐條對過：cinematic soul 與濾波人聲、平安夜一次錄完與 Chaz Ramirez、Organized Noize 加 Big Rube、計程車請託與偷運樂譜、Tursa 與 apocalyptic folk、中風與《槌子鍵琴》慢板、Joe Henry 四天不排練、Royal Theatre 加冕、Rochester 尋獲與 National 鋼殼吉他、Flamingo Club 與 Iglauer、Vig 流線化、Watt 與 Shelley、《Spin》採訪 LL Cool J 與音箱爆音拼貼、Philip K. Dick 與 Jazzmaster、一週兩場與 Barry Harris、雙 Sonny 對換四小節、九位黑人女性與雙鼓、bounce 拖慢、open C 與曼陀林、ambient dub、ARP 與鼓機音序、Spacek 假音與 tape-loop、Compass Point 與 Norman 薩克斯風、沒存貨重寫與聲牆、Howie Tee 與 Desmond Dekker 斑鳩琴、海盜電台與 Reese 貝斯、颱風音效與片假名、Naumburg 委託與十二音列、平分版稅與 Girl Power。QA 0 問題；30 張前四字互異。
+
+## rw-160（30 張，經典度≥4：Spin Doctors、Spiritualized、SPK、Spliff、Split Enz、Squeeze、Squid、St Germain、St. Vincent、Stacey Kent、Stan Kenton、Stan Tracey、Stanley Turrentine 3、Steeleye Span、Steely Dan 6、Torossi、Wicked、Steppenwolf、Stereolab 2、Stereophonics 2、Steve Lacy）— r80
+
+- 研究：3 支 Sonnet，WebSearch 8＋8＋7＝23 次；none 0。AllMusic、Juno、Jazz Music Archives、All About Jazz、DJ Mag、Sputnik 403；Discogs API 401；Light in the Attic、Schema 404。
+- **主線補查**（WebSearch 1 次＋curl，facts 標【主線補查】）：Word Gets Around（Drowned in Sound：Bush／Bird 原樣錄下現場的粗糙、小鎮題材與盤名出處）→ sound ok；True Colours（維基：Armstrong Studios、Tickle、Tim Finn／Crombie 自述、Neil Finn 份量加重）→ story 補強，聲音仍薄。**薄寫上線**：Spin Doctors、Spliff、Split Enz 聲音、St Germain 故事、MASSEDUCTION 聲音、Portraits Plus 聲音、Never Let Me Go／Sugar 故事、Torossi、Transient、Performance and Cocktails、Steely Dan 早期兩張故事。
+- 事實裁定：Boulevard Complete Series 是 2002 年美國版、曲目有增有減（舊稿「擴充版、新曲取自 1999 精選」錯），只寫一句；Split Enz 雷射蝕刻「首例」維基無引註不寫；Squid 不寫獨立榜八週冠軍；SPK 不寫 Callan Park 與 1978；Portraits Plus 不寫 EMI Studios，致意對象只寫 Rollins／Monk／Gil Evans／Ellington；Sugar 不寫年份（維基 1970-11，卡單 1971，未改 seed）、不指名鍵盤手；Never Let Me Go 不寫「標題曲出自 Shirley Scott」；Steely Dan 不寫巡演、官司、車禍、榜位，Royal Scam 不寫「百大吉他獨奏第 80 名」；Steeleye 不寫「全是傳統歌」與榜位；Steppenwolf 不寫 heavy metal 一詞出處；Torossi 不以化名為主體、不寫 1986 Costanza 版；Wicked 不寫東尼獎，中文名用《魔法壞女巫》（台灣 2024 電影版通行譯名，音樂劇舊譯《女巫前傳》，取現行通行者）；Word Gets Around 不寫 35 家搶簽與全英獎。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 10 張 17 處，改動檔 `review-rw-160.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Spin Doctors | 「專輯才登上 Billboard 200 第 3 名」→「專輯才跟著被聽見」 | 榜位雜項 |
+| SPK | 鉤子「團名借自西德精神病患團體宣言，主唱當過護理員」→「主唱 Graeme Revell 當過精神科病房的護理員，SPK 的首張全長專輯寫的正是精神病狀態」；後文主題句改「也寫智能障礙」、人名改簡稱 | 舊稿被判講團名由來；改取概念 |
+| Squeeze《East Side Story》 | 「最後由 Elvis Costello 掌創作方向」→「最後大半由 Elvis Costello 與 Roger Bechirian 製作」；壓字數刪「甚至西部風」「英國樂團」 | 研究稿：兩人共同製作 |
+| Portraits Plus | 鉤子刪「六首自作曲」 | 曲數雜項 |
+| Turrentine《Sugar》 | 刪「整張只放三首長曲」 | 曲數雜項 |
+| Steeleye Span | 刪「也是樂團第一張金唱片」 | 認證雜項 |
+| Stereolab《Transient》 | 補《》；刪「常被視為沒有因大廠妥協」「再出現口語播報」等壓字數 | QA 無《》 |
+| Steve Lacy《Evidence》 | 「六首裡四首是 Monk 的作品」→「曲目以 Monk 的作品為主」 | 曲數雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：電台重新挖出、紅綠藍黑四組套曲與 3800 英鎊、倫敦占屋自錄與類比節奏機、Nina Hagen 伴奏與〈Carbonara〉、Armstrong Studios 與 Neil Finn、四製作人雙專輯構想與 Carrack、短篇小說盤名與蜜蜂錄音、爵士樂手進 house 與 clave、第一人稱與語音備忘、石黑一雄寫詞與 Tomlinson 譜曲、Russo 多線對位與 Holman 賦格、Newk 與 Rocky Mount、夫妻化名與 Barretto、CTI 首張與 Hubbard／Benson、Village Gate 與 McCann、Mike Batt 弦樂與 Bob Johnson 強力和弦、Palmer 代唱與電西塔琴、單音合成器疊薩克斯風組、Wendel 鼓機與 Purdie shuffle、Porcaro 聽 Mingus 與 Phil Woods、talk box 學小號與 Horace Silver 貝斯型、Larry Carlton 寫譜、library 放克與 Carosello、〈Over the Rainbow〉七音與主導動機、Hammond 與 Mekler、Pro Tools loop 與 Mouse on Mars、測試片取樣、Kerrang! 與鍵盤質地、Cwmaman 與原樣錄下、無鋼琴四重奏與 Higgins。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-159、rw-160）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-1{59,60}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**×2；`front-check` **前台 30/30 新稿**×2（CURATED 0）。
+- onboarding manifest 同步 rw-159 14 處、rw-160 10 處。
+- 本工作階段（r80）WebSearch 合計 62 次（研究層 rw-159 34、rw-160 23，主線 5）。
