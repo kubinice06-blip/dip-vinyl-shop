@@ -1,0 +1,164 @@
+[
+ {
+  "key": "the carpenters|close to you",
+  "old": "同一首 Bacharach 的歌被唱過好幾回，直到 Carpenters 兄妹的版本才紅。",
+  "new": "同一首 Bacharach 的歌好幾位歌手唱過，直到 Carpenters 兄妹來唱才紅。",
+  "why": "QA：鉤子「版本」觸發雜項詞"
+ },
+ {
+  "key": "the caulfield cult|cult",
+  "old": "把憂鬱與自我懷疑直接唱出來",
+  "new": "把憂鬱與懷疑自己直接唱出來",
+  "why": "QA：鉤子禁詞「我」"
+ },
+ {
+  "key": "the cadillacs|the fabulous cadillacs",
+  "old": "後來的〈Zoom〉加進活力與幽默，常被拿來和 The Coasters 比較",
+  "new": "後來的〈Zoom〉〈Peek-A-Boo〉加進活力與幽默，後者常被拿來和 The Coasters 比較",
+  "why": "研究稿說被拿來比 The Coasters 的是〈Peek-A-Boo〉"
+ },
+ {
+  "key": "the charles lloyd new quartet|passin' thru",
+  "old": "常被視為這個四重奏最好的錄音",
+  "new": "被認為可能是這個四重奏最好的錄音",
+  "why": "單一出處（JazzTimes，原話是「可能」）"
+ },
+ {
+  "key": "the chemical brothers|exit planet dust",
+  "old": "常被列為史上最好的舞曲專輯之一",
+  "new": "曾被評為史上第二好的舞曲專輯",
+  "why": "研究稿是 Muzik 2002 年評為第二，寫精確"
+ },
+ {
+  "key": "the clean|anthology",
+  "old": "常被視為 Flying Nun 影響最深的一團",
+  "new": "被視為 Flying Nun 影響最深的一團",
+  "why": "單一出處（維基）"
+ },
+ {
+  "key": "the clovers|the clovers",
+  "old": "這張 1956 年的同名 LP 是 Atlantic 最早的 LP 之一，名為同名專輯，實際上集結",
+  "new": "《The Clovers》是 1956 年的 LP，也是 Atlantic 最早的 LP 之一，名為同名專輯，實際上集結",
+  "why": "QA：無《》盤名"
+ },
+ {
+  "key": "the clovers|the clovers",
+  "old": "他們常被視為最早跨向搖滾樂的 R&B 團體之一",
+  "new": "他們被視為最早跨向搖滾樂的 R&B 團體之一",
+  "why": "單一出處（Vocal Group Hall of Fame）"
+ },
+ {
+  "key": "the coasters|the coasters",
+  "old": "這張 1957 年的同名 LP 是他們全盛期唯一的一張",
+  "new": "《The Coasters》是 1957 年的同名 LP，也是他們全盛期唯一的一張",
+  "why": "QA：無《》盤名"
+ },
+ {
+  "key": "the composers quartet|carter: string quartets nos. 1 & 2",
+  "old": "1970 年這張由 The Composers Quartet 在作曲家監督下錄成：Matthew Raimondi、Anahid Ajemian、Jean Dupouy 與 Michael Rudiakov。",
+  "new": "《Carter: String Quartets nos. 1 & 2》1970 年由 The Composers Quartet 在作曲家監督下錄成。",
+  "why": "QA：無《》盤名；為字數刪團員名單"
+ },
+ {
+  "key": "the cosmic jokers|the cosmic jokers",
+  "old": "Ash Ra Tempel 的 Manuel Göttsching",
+  "new": "Manuel Göttsching",
+  "why": "為補盤名壓字數"
+ },
+ {
+  "key": "the cosmic jokers|the cosmic jokers",
+  "old": "拿 1973 年一場即興錄音剪成，1974 年發行，演奏者事先並不知情",
+  "new": "拿 1973 年的即興錄音剪成同名專輯《The Cosmic Jokers》，演奏者事先並不知情",
+  "why": "QA：無《》盤名；研究稿是「1973 年初的錄音」，不寫成單一一場"
+ },
+ {
+  "key": "the cadillacs|the fabulous cadillacs",
+  "old": "經理人 Esther Navarro 寫了〈Speedoo〉，也讓樂團開始編舞",
+  "new": "經理人 Esther Navarro 還讓樂團開始編舞",
+  "why": "上一處改動後超過 240 字，刪重複的作曲交代"
+ },
+ {
+  "key": "the charles lloyd new quartet|passin' thru",
+  "old": "錄自 2016 年夏天 Montreux",
+  "new": "錄自 2016 年 Montreux",
+  "why": "壓字數"
+ },
+ {
+  "key": "the clovers|the clovers",
+  "old": "，也是 Atlantic 最早的 LP 之一，名為同名專輯，實際上集結",
+  "new": "，是 Atlantic 最早的 LP 之一，實際上集結",
+  "why": "補盤名後壓字數"
+ },
+ {
+  "key": "the coasters|the coasters",
+  "old": "把歌寫成一齣齣短劇",
+  "new": "把歌寫成短劇",
+  "why": "補盤名後壓字數"
+ },
+ {
+  "key": "the coasters|the coasters",
+  "old": "是 1957 年的同名 LP，也是他們全盛期",
+  "new": "是 1957 年的 LP，是他們全盛期",
+  "why": "補盤名後壓字數"
+ },
+ {
+  "key": "the cranberries|everybody else is doing it, so why can't we?",
+  "old": "這是愛爾蘭樂團",
+  "new": "《Everybody Else Is Doing It, So Why Can't We?》是愛爾蘭樂團",
+  "why": "QA：無《》盤名"
+ },
+ {
+  "key": "the cranberries|everybody else is doing it, so why can't we?",
+  "old": "〈Linger〉加入弦樂四重奏，是一首憂鬱的分手歌。兩首單曲靠 MTV 翻紅，專輯 1994 年登上英國榜首。",
+  "new": "〈Linger〉用弦樂鋪陳，是憂鬱的分手歌。單曲靠 MTV 翻紅後，專輯 1994 年登上英國榜首。",
+  "why": "研究稿只說弦樂鋪陳，「弦樂四重奏」無出處；補盤名後壓字數"
+ },
+ {
+  "key": "the contemporary jazz quintet|introducing kenny cox and the contemporary jazz quintet",
+  "old": "這張是鋼琴家 Kenny Cox 領軍的五重奏 1969 年發行的首張專輯",
+  "new": "《Introducing Kenny Cox and the Contemporary Jazz Quintet》是鋼琴家 Kenny Cox 領軍的五重奏 1969 年的首張專輯",
+  "why": "QA：無《》盤名"
+ },
+ {
+  "key": "the contemporary jazz quintet|introducing kenny cox and the contemporary jazz quintet",
+  "old": "，常被比作 1960 年代中後期的 Miles Davis 五重奏",
+  "new": "",
+  "why": "單一出處（AllMusic），補盤名後壓字數一併刪"
+ },
+ {
+  "key": "the composers quartet|crawford seeger / perle / babbitt: string quartet / string quartet no. 5 / string quartet no. 2",
+  "old": "這張 1973 年由 Nonesuch 發行，The Composers Quartet 演奏三首二十世紀美國現代四重奏。Crawford 這首寫於 1931 年，用不協和對位，第三樂章",
+  "new": "《Crawford Seeger / Perle / Babbitt: String Quartet / String Quartet No. 5 / String Quartet No. 2》是 The Composers Quartet 1973 年在 Nonesuch 的錄音，收三首美國現代四重奏。Crawford 這首寫於 1931 年，第三樂章",
+  "why": "QA：無《》盤名"
+ },
+ {
+  "key": "the composers quartet|crawford seeger / perle / babbitt: string quartet / string quartet no. 5 / string quartet no. 2",
+  "old": "Perle 第五號用十二音組，以小三度建構，每個樂章",
+  "new": "Perle 第五號用十二音組，每個樂章",
+  "why": "補盤名後壓字數"
+ },
+ {
+  "key": "the composers quartet|crawford seeger / perle / babbitt: string quartet / string quartet no. 5 / string quartet no. 2",
+  "old": "形式隨音程逐步登場展開",
+  "new": "音程逐步登場",
+  "why": "補盤名後壓字數"
+ },
+ {
+  "key": "the cranberries|everybody else is doing it, so why can't we?",
+  "old": "（上列逐條改後仍超過 240 字）",
+  "new": "（整段重排，見 rw-166-out-2.json 定稿）",
+  "why": "長盤名補《》後壓到 240 內：Cranberries 刪製作人；CJQ 刪「曲子全由成員自寫」；Crawford 刪漲落逐音、齊奏音列兩個子句"
+ },
+ {
+  "key": "the contemporary jazz quintet|introducing kenny cox and the contemporary jazz quintet",
+  "old": "（上列逐條改後仍超過 240 字）",
+  "new": "（整段重排，見 rw-166-out-2.json 定稿）",
+  "why": "長盤名補《》後壓到 240 內：Cranberries 刪製作人；CJQ 刪「曲子全由成員自寫」；Crawford 刪漲落逐音、齊奏音列兩個子句"
+ },
+ {
+  "key": "the composers quartet|crawford seeger / perle / babbitt: string quartet / string quartet no. 5 / string quartet no. 2",
+  "old": "（上列逐條改後仍超過 240 字）",
+  "new": "（整段重排，見 rw-166-out-2.json 定稿）",
+  "why": "長盤名補《》後壓到 240 內：Cranberries 刪製作人；CJQ 刪「曲子全由成員自寫」；Crawford 刪漲落逐音、齊奏音列兩個子句"
+ }
+]

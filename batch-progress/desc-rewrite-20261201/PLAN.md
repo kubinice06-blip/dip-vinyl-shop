@@ -191,26 +191,26 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-144 | 經典度≥4（Olivia Dean … Otis Rush） | 30 | r72 | ✅ 上線 30（前台 30；無留置；主線補查 Destrucción masiva、Woyaya、Right Place Wrong Time、Ordo Equilibrio、Bir Teselli Ver；Omara、Omar-S、Opal 故事、Orpheus、Osibisa 同名、Gencebay 聲音薄寫；CURATED 0） |
 | rw-145 | 經典度≥4（Otis Spann … Patrice Rushen） | 30 | r73 | ✅ 上線 30（前台 30；無留置；主線補查 Blizzard of Ozz、No More Tears、Padres、Parokya、Parliament；Padres 故事聲音、Mobilizmo 聲音、O.T.B.、Pale Saints、Panocha 故事、Paramore、Parokya 聲音薄寫；Heartland 是 Czech Symphony Strings、80/81 錄於奧斯陸；CURATED 0） |
 | rw-146 | 經典度≥4（Patrice Rushen … Perfect） | 30 | r73 | ✅ 上線 30（前台 30；無留置；主線補查 Menergy、Tranceport、Pepe Romero；Pepe Romero 只寫曲子與編制、Percy Sledge、Perfect、Tranceport、Wave 聲音薄寫；Kopatchinskaja 改正 Ligeti scordatura 對象；CURATED 0） |
-| rw-147 | 經典度≥4（Perfume Genius … Phyllis Hyman） | 30 | | |
-| rw-148 | 經典度≥4（Piano Magic … Porter Robinson） | 30 | | |
-| rw-149 | 經典度≥4（Potato … Queen） | 30 | | |
-| rw-150 | 經典度≥4（Queen … Rahsaan Roland Kirk） | 30 | | |
+| rw-147 | 經典度≥4（Perfume Genius … Phyllis Hyman） | 30 | r74 | ✅ 上線 30（前台 30；無留置；主線補查 Living All Alone、A Black Box；Periphery、Soul Survivor、Legalize It、Downtown、pH-1、Hyman 1981 聲音，Main Ingredient、Nipples、Pears & Bream、Phelios、Peverelist、Tauhid 故事薄寫；Tauhid 改正為第二張領銜作；CURATED 0） |
+| rw-148 | 經典度≥4（Piano Magic … Porter Robinson） | 30 | r74 | ✅ 上線 30（前台 30；無留置；主線補查 ORIGATO PLASTICO、Union；Schaeffer 收錄曲兩說不一致→不點名；Akendengué、Port Blue、Pop Shuvit、Poll、Plavi Orkestar、Pino Daniele 薄寫；Placebo 首作錄音兩週；CURATED 0） |
+| rw-149 | 經典度≥4（Potato … Queen） | 30 | r75 | ✅ 上線 30（前台 30；無留置；主線補查 Propellerheads、It's Almost Dry、Prince Far I；Potato、Prince Alla、Prism、Pru、Pure Saturday 薄寫，Psychic TV、Pylon、Q and Not U、Quantic 故事、Quazar 聲音薄寫；Prism 是日本團、Pru 是泰國團（派工特注猜錯，照卡單）；CURATED 0） |
+| rw-150 | 經典度≥4（Queen … Rahsaan Roland Kirk） | 30 | r75 | ✅ 上線 30（前台 30；無留置；主線補查 Sholay、Raekwon、Volunteered Slavery；Greatest Hits、1942 聲音，All Hail the Queen、Yaadon、Shalimar、Podger、Lupu、Má vlast 故事，Ferrell、Rae & Christian 薄寫；Burman 五部只用原片名；CURATED 0） |
 | rw-151 | 經典度≥4（Rainbow … Redman） | 30 | r76 | ✅ 上線 30（前台 30；無留置；主線補查 Sundown；V、Long Live Rock 'n' Roll、Sehnsucht、Sounds of India、Nangadeef、Reba 薄寫；Clarke《Viola Sonata》作品卡只寫作品；CURATED 0） |
 | rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | r76 | ✅ 上線 30（前台 30；無留置；主線補查 Ripple、Rita Marley、Trip；lust、Rheingold、Gurre-Lieder、Cherubini、Hoffmann、Ringo、Rivermaya 2 等聲音薄寫；Ripple 是 GRC 非 Salsoul；CURATED 0） |
 | rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | | |
 | rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | | |
-| rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | | |
-| rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | | |
-| rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | | |
-| rw-158 | 經典度≥4（Sinke Dûs … Sneaker Pimps） | 30 | | |
-| rw-159 | 經典度≥4（Snoh Aalegra … Spice Girls） | 30 | | |
-| rw-160 | 經典度≥4（Spin Doctors … Steve Lacy） | 30 | | |
-| rw-161 | 經典度≥4（Steve Lacy … Super Besse） | 30 | | |
-| rw-162 | 經典度≥4（Super Cat … Syrius） | 30 | | |
-| rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | | |
-| rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | | |
-| rw-165 | 經典度≥4（The Alan Skidmore Quintet … The Brothers Johnson） | 30 | | |
-| rw-166 | 經典度≥4（The Budos Band … The Crusaders） | 30 | | |
+| rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | r78 | ✅ 上線 30（前台 30；無留置；主線補查 Sadistics、Accardo、Mangwana、Samara Joy；Sandy Harless 三塊、Blacks' Magic、Very Necessary 聲音、Accardo／Rivers／Samara Joy／Brugnolini／Fabio／SBB 2／Scolohofo 故事薄寫；Sadistics 不寫灰田勝彥、McCoy 是替 Jarvis Cocker 開場；CURATED 0） |
+| rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | r78 | ✅ 上線 30（前台 30；無留置；主線補查 Shakkazombie；Shakkazombie、Seringai、Seke Molenga、Shalamar、Shai Maestro 聲音、Celibidache 2 薄寫；Joplin 定為 2011 Benjamin 版、Koussevitzky 定為 1943／44 廣播合輯、Gainsbourg 是彙編；CURATED 0） |
+| rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | r79 | ✅ 上線 30（前台 30；無留置；主線補查 Cherkassky、Shironamhin、SIANspheric、Sheila on 7、Silent Scream；Silent Scream 薄寫 150、Shironamhin／SIANspheric／Victor Sessions／Silly Fools 3 張 聲音薄寫；CURATED 0） |
+| rw-158 | 經典度≥4（Sinke Dûs … Sneaker Pimps） | 30 | r79 | ✅ 上線 30（前台 30；無留置；主線補查 Skepticism、Deep Frieze、Slot Machine《Cell》；Slam 薄寫 176、Sinke Dûs 聲音薄寫；CURATED 0） |
+| rw-159 | 經典度≥4（Snoh Aalegra … Spice Girls） | 30 | r80 | ✅ 上線 30（前台 30；無留置；主線補查 Saturday Morning、Magic Fly；Sofa Surfers 薄寫 200 字，Solomon、Rock 'n' Soul、Soulja Slim 等薄寫；Spectrum 是日本團；CURATED 0） |
+| rw-160 | 經典度≥4（Spin Doctors … Steve Lacy） | 30 | r80 | ✅ 上線 30（前台 30；無留置；主線補查 Word Gets Around、True Colours；Spin Doctors、Spliff、Torossi、Transient 等薄寫；Sugar 卡單年 1971 實為 1970（未改 seed）；CURATED 0） |
+| rw-161 | 經典度≥4（Steve Lacy … Super Besse） | 30 | r81 | ✅ 上線 30（前台 30；無留置；主線補查 Straight Horn、Joker、Gemini Rights、Melt、Styx 2、sugar plant、Super Besse、Substantial；Straight Horn 故事、Duur／Paradise Theatre／Substantial／Gin Diaries 聲音薄寫；CURATED 0） |
+| rw-162 | 經典度≥4（Super Cat … Syrius） | 30 | r81 | ✅ 上線 30（前台 30；無留置；主線補查 Sylvester、Cadogan；Pelarian、Synopsis 薄寫，Cadogan、Syleena 等聲音薄寫；寫作層 12 張漏《》主線補；CURATED 0） |
+| rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Tashi、Tatevik、Tanzmuzik；SPA、T.S.O.L.、Tammy 2、Tank、Tappa Zukie in Dub、Tatevik 等薄寫；CURATED 0） |
+| rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Eye in the Sky、The Adverts；Pendergrass 3 張故事、Testament 2 張聲音、Tete、Tha Blue Herb 薄寫；Adverts 製作人更正 John Leckie；CURATED 0） |
+| rw-165 | 經典度≥4（The Alan Skidmore Quintet … The Brothers Johnson） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Flying Start；Skidmore 聲音、Flying High／Lemon of Pink／Light Up the Night／Right on Time 故事、Look Out for #1 聲音薄寫；CURATED 0） |
+| rw-166 | 經典度≥4（The Budos Band … The Crusaders） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Budos、Candy-O、Carpenters、Party Music、Clovers；Budos／Carpenters／Charlottes／Surrender／A Lonely Man／CJQ／Crusaders 故事、Cadillacs 聲音、Clovers 薄寫；長盤名 3 張補《》壓字數；Caravans 卡單 genre 疑誤（rock→gospel，未改）；CURATED 0） |
 | rw-167 | 經典度≥4（The Crystals … The Everly Brothers） | 30 | | |
 | rw-168 | 經典度≥4（The Evpatoria Report … The Intruders） | 30 | | |
 | rw-169 | 經典度≥4（The Isley Brothers … The Kingston Trio） | 30 | | |
