@@ -3417,3 +3417,28 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
+
+## rw-159（30 張，經典度≥4：Snoh Aalegra、Social Distortion、Society of Soul、Sofa Surfers、Gubaidulina、Sol Invictus、Solomon、Solomon Burke 2、Son House、Son Seals、Sonic Youth 4、Sonny Criss、Sonny Rollins、Sons of Kemet、Soulja Slim、Soundgarden、Sounds From the Ground、Space、Spacek、Spandau Ballet、Sparks、Special Ed、Special Request、Spectrum、Speculum Musicae、Spice Girls）— r80（claude/desc-rewrite-r80）
+
+- 研究：3 支 Sonnet，WebSearch 14＋9＋11＝34 次；none 0。AllMusic、Gramophone、Pitchfork、Sputnik、Amoeba 403；Discogs API 需 token。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Sonny Criss《Saturday Morning》（維基：1975-03-01 錄、Schlitten 製作、Harris／Vinnegar／McBrowne 四重奏、慢板藍調；Crisscraft 早一週 2-24 錄，故本張不是復出首作）→ story ok；Space《Magic Fly》（Electronic Sound 長文：ARP Axxe 五分鐘寫成、占星節目配樂、Iliesco 速度加倍墊大鼓、化名 Ecama 避開 Polydor、Joe Hammer 跟 Korg Mini Pops 120 觸發的貝斯音序打鼓）→ story／sound ok；Sofa Surfers《Transit》（Discogs API master 無 notes、scaruffi 只有曲目）查無。**薄寫上線**：Sofa Surfers（200 字，只寫團與單曲、聲音標籤）、Solomon 故事、Burke《Rock 'n' Soul》聲音、Society of Soul 故事、Soulja Slim 故事、Spacek／Special Ed 故事、Sounds From the Ground 聲音（寫成兩人一貫做法）、Criss 聲音。
+- 事實裁定：Spectrum 是日本銅管搖滾團（新田一郎、Victor 1979），不是荷蘭；Gubaidulina 不寫 1979 批判與 1981-05-30 首演日；Solomon 不寫 ALP 1141 與 1959 年 9 月；Burke 不寫〈Everybody Needs Somebody to Love〉榜位、滾石翻唱、「當場要求補上靈魂」；Snoh Aalegra 不寫 No I.D. 核心製作與 Roc Nation；Sofa Surfers 國際版 MCA（舊稿 Klein 衝突），不寫月份與 Monoscope；EVOL〈In the Kingdom #19〉口白者來源衝突（Moore／Ranaldo）不寫是誰，Watt 不寫「Boon 死後第一把貝斯」；Sonny Rollins 不寫 Gillespie 慫恿；Son Seals 不寫替 Nighthawk 打鼓；Sons of Kemet 不寫 Ada Eastman 103 歲；Soundgarden 團員衝突寫「據報」、不寫限量黑膠；Spacek 不寫 Francis Hylton 與團員同姓；Sounds From the Ground 不寫 Colein、progressive house；Spandau 不寫 Clare Grogan；Spice Girls 不寫 37 國冠軍；Magic Fly 不寫 Minimoog 與 Ecosse Films。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 14 張 20 處，改動檔 `review-rw-159.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Sofa Surfers《Transit》 | 鉤子「一支 Dorfmeister 做的混音讓他們打開名號」與 K&D 合輯句 → 「首張專輯先在歐洲 dub 與 techno 圈紅了起來」＋國際版 MCA，單曲混音縮成一句；後續再刪四人全名壓字數（200 字） | 原稿主體仍是單曲混音與合輯（11-18 判 8 同一毛病），改以專輯為主 |
+| Gubaidulina《Offertorium》 | 「Kremer 與 BSO 1988 年的首次錄音」→「小提琴協奏曲《Offertorium》的首次錄音，Kremer 獨奏、Dutoit 指揮」；刪「也讓她在西方廣受注意」「中段有尖銳的爆發」壓字數 | 研究稿是「此曲首次錄音」，原句易讀成兩方首次合作 |
+| Sol Invictus《Trees in Winter》 | 鉤子「1990 年多數人期待電吉他與合成器，Wakeford 卻轉向原聲民謠」→「Tony Wakeford 放下早期的工業聲響，改拿原聲吉他、長笛和弦樂」 | 「多數人期待」是單篇評者的時代鋪陳，改取聲音 |
+| Sonic Youth《Dirty》 | 刪「約 18 首歌在錄音後被刪」 | 數量雜項 |
+| Sonny Criss《Saturday Morning》 | 「1975 年春天」→「1975 年初」 | 兩場錄音是 2-24 與 3-01 |
+| Soulja Slim | 刪 Billboard 200 第 13 名 | 榜位雜項 |
+| Space《Magic Fly》 | 鉤子「五分鐘就寫出」→「接上沒多久就寫出」 | QA 鉤子雜項詞（分鐘） |
+| Sparks《Propaganda》 | 刪英國第 9 名 | 榜位雜項 |
+| Son House | 補《Father of the Delta Blues》、刪「雙 CD」「包括原專輯與未發表」、日期「4 月」與末句壓縮 | QA 無《》、版本雜項、壓字數 |
+| Spectrum | 補《Spectrum》 | QA 無《》 |
+| Speculum Musicae | 補《Notturno / Speculum Speculi》，第二句改寫、聲音句壓縮 | QA 無《》、壓字數 |
+| Spice Girls《Spice》 | 刪「全球約 2300 萬張，是女子團體最暢銷的專輯」 | 銷量不佔篇幅 |
+
+其餘逐張四問無改，研究稿逐條對過：cinematic soul 與濾波人聲、平安夜一次錄完與 Chaz Ramirez、Organized Noize 加 Big Rube、計程車請託與偷運樂譜、Tursa 與 apocalyptic folk、中風與《槌子鍵琴》慢板、Joe Henry 四天不排練、Royal Theatre 加冕、Rochester 尋獲與 National 鋼殼吉他、Flamingo Club 與 Iglauer、Vig 流線化、Watt 與 Shelley、《Spin》採訪 LL Cool J 與音箱爆音拼貼、Philip K. Dick 與 Jazzmaster、一週兩場與 Barry Harris、雙 Sonny 對換四小節、九位黑人女性與雙鼓、bounce 拖慢、open C 與曼陀林、ambient dub、ARP 與鼓機音序、Spacek 假音與 tape-loop、Compass Point 與 Norman 薩克斯風、沒存貨重寫與聲牆、Howie Tee 與 Desmond Dekker 斑鳩琴、海盜電台與 Reese 貝斯、颱風音效與片假名、Naumburg 委託與十二音列、平分版稅與 Girl Power。QA 0 問題；30 張前四字互異。
