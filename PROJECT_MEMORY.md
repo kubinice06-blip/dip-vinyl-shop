@@ -7,6 +7,76 @@
 - 無留置；無待店主處理（seed 年份疑點 Ponselle 1939、Mystery Girl 1988 記在 PLAN，未改 seed）。WebSearch 本工作階段 83 次。
 - 主要檔案：`desc-tools/batches/{cards,research,output}/rw-15{3,4}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-15{3,4}.json,kv-before-rw-15{3,4}.json}`、onboarding manifest 26 處。驗證：`rw.mjs qa` 0 問題（rw-153 殘留〈Altered States〉無《》照前例）、KV verify 30/30×2、front-check 30/30×2。
 
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-151、rw-152 上線（60 張，r76）
+
+- **rw-151**（Rainbow、Ralph Peterson、Rammstein 2、Ramnad Krishnan、Ramsey Lewis、Rangers、Rank and File、Raphael Saadiq、Ras Kass、Rasmee Isan Soul、Raspberries、Ratt、Ravi Shankar 3、Raw Material、Ray Barretto 2、Ray Lema、Ray Lynch、RAYE、Reba、Rebecca Clarke、RHCP、Red Velvet 2、Redbone、Redman 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張 8 處（power metal「源頭」改影響源、葛萊美是單曲演出獎、軌序與鉤子雜項詞）；主線補查 Sundown。
+- **rw-152**（Regina Spektor 2、Rei Harakami、Scotto／Tebaldi《蝴蝶夫人》、Renaud、Jacobs、REO、Resurrection Band、Return to Forever、Reuben Wilson、Rex Orange County、Rheingold、Giddens、Chailly 2、Muti、Bonynge、Devine、Thompson、Rick Ross 2、Springfield、Sawayama、Alessandrini、Ringo、Ripple、Rita Marley、Rivermaya 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 5 張 9 處（Rheingold 合成器音色歸屬來源互斥刪去、Ripple 鉤子改取聲音、譯名與字數）；主線補查 Ripple、Rita Marley、Trip。
+- 無留置；無待店主處理。WebSearch 本工作階段 76 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-15{1,2}.json,kv-before-rw-15{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-15{1,2}*`、onboarding manifest 33 處。
+- **驗證**：`rw.mjs qa` rw-151、rw-152 皆 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-147、rw-148 上線（60 張，r74）
+
+- **rw-147**（Perfume Genius、Periphery、Pete La Roca、Dreamfish、Pete Rock 3、Brötzmann 2、Peter Cat、Peter Gabriel《Car》、Hammill、Pears & Bream、Serkin《Takemitsu》、Peter Tosh 3、Vasks、Petit Biscuit、Petula Clark、Peverelist、pH-1、Tauhid、Phelios、Phil Collins、Keaggy、Jeck《Stoke》、Phyllis Hyman 3）：研究 3 支 Sonnet、寫作 2 支 Opus，主線補查 Living All Alone、A Black Box；主線審稿改 6 處；Tauhid 改正為第二張領銜作。
+- **rw-148**（Piano Magic、Akendengué、Monteux 2、Schaeffer、Aimard《Ligeti》、Pigs x7 2、Pino Daniele、Pixies、Placebo 2、Plaid 2、Planning for Burial、Planxty、Plastics、Plavi Orkestar、Domingo《Otello》、Pointer Sisters、Polaris、Poll、Poolside、Pop Shuvit、Pop Smoke、Porcupine Tree、Port Blue、Porter Ricks 2、Porter Robinson）：主線補查 ORIGATO PLASTICO、Union；Schaeffer 收錄曲兩說不一致，裁定正文不點名；主線審稿改 11 處。
+- 無留置；無待店主處理（Vasks 卡單年 1997、Teldec 實為 1999，未改 seed，正文不寫年）。WebSearch 本工作階段 64 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{7,8}.json,kv-before-rw-14{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{7,8}*`、onboarding manifest（rw-147 18 處、rw-148 17 處）。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-149、rw-150 上線（60 張，r75）
+
+- **rw-149**（Potato、Preoccupations、Pretenders、Prince Alla、Prince Buster、Prince Far I、Prince Fatty、Principal Edwards、Prism、Procol Harum 2、Propellerheads、Protoje、Pru、Psychic TV、Pulp 2、Puma Blue、PUNPEE、Pure Saturday、Purity Ring、Pusha T 2、Pylon、Pérotin、Q and Not U、Quantic、Quartetto Italiano、Quazar、Queen）：研究 3 支＋主線補查 3 張，審稿改 17 張；KV 30 鍵、前台 30/30。Prism 是日本團、Pru 是泰國團（派工特注猜錯，研究層照卡單更正）。
+- **rw-150**（Queen 3、Queen Latifah 2、QOTSA 2、Quicksand、Quicksilver、Quilapayún、Quincy Jones 2、R.D. Burman 5、R.E.M.、Burnside、R.N.A. Organism、Podger、Ferrell、Lupu、Rae & Christian、Raekwon、Kubelík 2、RATM 2、Kirk）：研究 3 支＋主線補查 3 張，審稿改 3 張；KV 30 鍵、前台 30/30。
+- 無留置；無待店主處理。WebSearch 本工作階段 62 次（研究 56、主線 6）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{49,50}.json,kv-before-rw-1{49,50}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{49,50}*`、onboarding manifest 32 處。
+- **驗證**：`kv-token-check` exit 0；`rw.mjs qa` rw-149 殘留 1（Quartetto Italiano 曲目清單盤名無《》照前例）、rw-150 0；KV bulk put Success×2、`rw.mjs verify` 30/30×2（首讀傳播延遲約一分鐘）、`front-check` 前台 30/30×2、CURATED 0。
+
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-165、rw-166 上線（60 張，r83）
+
+- **rw-165**（Alan Skidmore Quintet、Allman Brothers Band 2、Art of Noise、Association、Auteurs、Avett Brothers、B-52's、Bar-Kays 2、Beach Boys 4、The Beat、Birthday Party 2、Black Angels、Black Keys、Blackbyrds 2、THE BLUE HEARTS、Blue Nile、The Books 2、Breeders 2、Brothers Johnson 3）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 7 張 8 處（Allman 同名補《》、Sunflower 鉤子「基本軌」、Association／Beat／City Life／Lemon of Pink 單一出處評價降調、Saxa 年齡）；主線補查 Flying Start。
+- **rw-166**（Budos Band、Cadillacs、Caravans、Cardigans、Carpenters、Cars 2、Caulfield Cult、Chantels、Charles Lloyd New Quartet、Charlottes、Chemical Brothers 2、Chi-Lites 2、The Church、Cinematic Orchestra 2、The Clean、Clovers、Coasters、Comet Is Coming、Composers Quartet 2、Contemporary Jazz Quintet、Cosmic Jokers、The Coup 2、Cranberries、Crusaders）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張（寫作層 7 張漏《》盤名補齊並壓字數、Carpenters／Caulfield 鉤子、Cadillacs 比較對象、Passin' Thru／Exit Planet Dust／Clean／Clovers 評價措辭、Cranberries「弦樂四重奏」無出處）；主線補查 Budos、Candy-O、Carpenters、Party Music、Clovers。
+- 無留置；無待店主處理（Caravans 卡單 genre 標 rock 疑為 gospel，只記於 rulings）。WebSearch 本工作階段約 58 次（研究 51、主線 7）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-16{5,6}.json,kv-before-rw-16{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-16{5,6}*`、onboarding manifest。
+- **驗證**：`kv-token-check` exit 0；`rw.mjs qa` 0 問題×2；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success×2、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-159、rw-160 上線（60 張，r80）
+
+- **rw-159**（Snoh Aalegra、Social Distortion、Society of Soul、Sofa Surfers、Gubaidulina、Sol Invictus、Solomon、Solomon Burke 2、Son House、Son Seals、Sonic Youth 4、Sonny Criss、Sonny Rollins、Sons of Kemet、Soulja Slim、Soundgarden、Sounds From the Ground、Space、Spacek、Spandau Ballet、Sparks、Special Ed、Special Request、Spectrum、Speculum Musicae、Spice Girls）：上線 30；審稿改 14 張 20 處。
+- **rw-160**（Spin Doctors、Spiritualized、SPK、Spliff、Split Enz、Squeeze、Squid、St Germain、St. Vincent、Stacey Kent、Stan Kenton、Stan Tracey、Turrentine 3、Steeleye Span、Steely Dan 6、Torossi、Wicked、Steppenwolf、Stereolab 2、Stereophonics 2、Steve Lacy）：上線 30；審稿改 10 張 17 處。
+- 無留置；無待店主處理（CURATED 0）。WebSearch 本工作階段 62 次（研究 57、主線 5）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{59,60}.json,kv-before-rw-1{59,60}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{59,60}*`、onboarding manifest 24 處。
+- **驗證**：`kv-token-check` exit 0；`rw.mjs qa` 兩批 0 問題；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-155、rw-156 上線（60 張，r78）
+
+- **rw-155**（Sadistics、Sage Francis、Salt-N-Pepa 3、Accardo、Sam Dees、Sam Gopal、Sam Mangwana、Sam Rivers、Sam Smith、Samara Joy、Sampha、Sandra Wright、Brugnolini、Sandy Harless、Sara Bareilles、Sarah McCoy、Fabio、Sathima、Saul Williams 2、Saves the Day、SBB 2、SBTRKT、ScHoolboy Q、Scientist 2、Scolohofo）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 11 張（6 張補《盤名》並壓字數、曲數雜項 2、鉤子「軌」、無出處評價 1）；主線補查 Sadistics、Accardo、Mangwana、Samara Joy。
+- **rw-156**（Scorpions、Joplin《Treemonisha》、Scratch Acid、Screaming Trees、Sean Paul、Sebadoh、SEED、Seefeel 2、Seke Molenga、Semisonic、Sephiroth、Gainsbourg、Koussevitzky、Celibidache 2、Seringai、Severed Heads、Sezen Aksu、Shabaka、Shai Maestro、Shakira、Shakkazombie、Shalamar、Sham 69、shame、Shamek Farrah、Shape of Despair、Shark Move、Sharon Jones）：上線 30（回讀 30/30（約一分鐘後重讀）、前台 30/30，CURATED 0）；審稿改 3 張（銷量、榜位、Celibidache 過度評價）；主線補查 Shakkazombie。
+- 無留置；無待店主處理。WebSearch 本工作階段 78 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-15{5,6}.json,kv-before-rw-15{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-15{5,6}*`、onboarding manifest 29 處。
+- **驗證**：`rw.mjs qa` rw-155、rw-156 皆 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-163、rw-164 上線（60 張，r82）
+
+- **rw-163**（System of a Down、Sztywny Pal Azji、Tellier、Mendes & Brasil '66、T-Bone Walker、T. Rex、T.I. 2、T.S.O.L.、Ta-ku 2、Tabu Ley、Tacoma Radar、Tad、Dameron、Taking Back Sunday、Talib Kweli、Talulah Gosh、Tamam Shud、Tamikrest、Tammy Wynette 2、Tank、Tanzmuzik、Tappa Zukie 2、Taraf、Tarnation、Tashi、Tatevik Oganesyan）：研究 3＋主線補查 3 張（Tashi、Tatevik、Tanzmuzik）→ 寫作 2 → 主線審改 14 張 18 處 → 上線 30。
+- **rw-164**（Tavares、Tears for Fears 2、Teddy Edwards、Pendergrass 4、Teddy Wilson、Teebs、Teena Marie、TFC、Telefon Tel Aviv、TVP 2、Temple of the Dog、Blanchard、TTD、Carrington、Riley、Testament 2、Montoliu、Tha Blue Herb、Thad Jones 2、Thandi Ntuli、The Adverts、APP 2）：主線補查 2 張 → 審改 10 張 13 處 → 上線 30。
+- 無留置；無待店主處理。WebSearch 本工作階段 72 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-16{3,4}.json,kv-before-rw-16{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-16{3,4}*`、onboarding manifest 32 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題（殘留無《》照前例）；`kv-token-check` exit 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-161、rw-162 上線（60 張，r81）
+
+- **rw-161**（Steve Lacy 2（同名異人）、Steve Miller Band、Winwood、Steven Wilson 2、Stevie Nicks、Sting 2、Stone Sour、STP 2、Straitjacket Fits、Stray Cats、Strings、Stromae 2、Sturgill Simpson、Styx 2、Sublime、Substantial、Suchmos、Suff Daddy、sugar plant、Suicide、Sum 41、Summer Walker、SDRE、Super Besse）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 8 張（Wilson 刪無出處的倫敦、sugar plant／Sum 41 單一來源去「常」、Summer Walker 鉤子重複、Suicide／SDRE 補《》）；主線補查 Straight Horn、Joker、Gemini Rights、Melt、Styx 2、sugar plant、Super Besse、Substantial。
+- **rw-162**（Super Cat … Syrius）：上線 30（前台 30/30，CURATED 0）；審稿改 17 張（寫作層 12 張漏《》補齊並壓字數、Superchunk 鉤子曲數、單一來源去「常」4 處、Seven Waves 軌數誤判）；主線補查 Sylvester、Cadogan；Pelarian、Synopsis 薄寫。
+- 無留置；無待店主處理。WebSearch 本工作階段約 68 次（研究層 24＋31，主線 13）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-16{1,2}.json,kv-before-rw-16{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-16{1,2}*`、onboarding manifest。
+- **驗證**：`rw.mjs qa` 0 問題×2；`kv-token-check` exit 0；KV bulk put Success×2、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-157、rw-158 上線（60 張，r79）
+
+- **rw-157**（She & Him、Shearwater、Sheila E.、Sheila on 7、Shemekia Copeland 2、Sheryl Crow、Shin Joong Hyun 選輯、SHINee 3、Shiner、Shirley Collins、Shironamhin、Showbiz & A.G.、Shuggie Otis、Cherkassky、Sia、Sial、SIANspheric、Bechet 2、Silent Scream、Silly Fools 3、Silver Convention、Silverchair、SMD、Singers & Players）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 3 張 4 處（Sia 單曲榜位、Silent Scream 製作人未證、Victor Sessions 鉤子詞）；主線補查 Cherkassky、Shironamhin、SIANspheric、Sheila on 7、Silent Scream。
+- **rw-158**（Sinke Dûs、Siouxsie、Sippie Wallace、SIRUP、Sister Nancy、Sister Sledge、Skalpel、Skepticism、Skid Row、Skinny Puppy 5、Skream、Slam、Slayer、Sleater-Kinney、Sleep 2、Sleep Research Facility、Sleepy John Estes、Slipknot、Slot Machine、Slowdive 2、Smash Mouth、Smif-N-Wessun、Snarky Puppy、Sneaker Pimps）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張 8 處（單一出處的「常被視為」4 處、銷量 2 處）；主線補查 Skepticism、Deep Frieze、Slot Machine《Cell》。
+- 無留置；無待店主處理。WebSearch 本工作階段 77 次（研究 68、主線 9）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-15{7,8}.json,kv-before-rw-15{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-15{7,8}*`、onboarding manifest 30 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV `wrangler@4 kv bulk put --remote` Success×2、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-129、rw-130 上線（60 張，r65）
 
 - **rw-129**（Lindisfarne、Linea Aspera、LINION、Linkin Park 2、LKJ、Loueke、Lionel Richie、Lip Cream、Litfiba、Lithics、Little Feat、Little Richard、Little Simz、Little Sonny、Live、Lizzo、LL Cool J、Llorca、Lloyd、Logan Richardson、Lokua Kanza、Lol Coxhill、Loleatta、Lombard、Lonnie Johnson、Lonnie Smith、Lord Kitchener、Lords of the Underground、Loreena McKennitt）：上線 30（回讀 30/30（約兩分鐘後重讀）、前台 30/30，CURATED 0）；審稿改 25 張（寫作層第二句漏《盤名》24 張補齊並壓字數、Lindisfarne 鋼琴歸屬、Llorca 刪無出處比較）；主線補查 LINION、Lindisfarne、Lokua Kanza、Lombard、Lloyd。
