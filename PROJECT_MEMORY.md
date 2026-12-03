@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-149、rw-150 上線（60 張，r75）
+
+- **rw-149**（Potato、Preoccupations、Pretenders、Prince Alla、Prince Buster、Prince Far I、Prince Fatty、Principal Edwards、Prism、Procol Harum 2、Propellerheads、Protoje、Pru、Psychic TV、Pulp 2、Puma Blue、PUNPEE、Pure Saturday、Purity Ring、Pusha T 2、Pylon、Pérotin、Q and Not U、Quantic、Quartetto Italiano、Quazar、Queen）：研究 3 支＋主線補查 3 張，審稿改 17 張；KV 30 鍵、前台 30/30。Prism 是日本團、Pru 是泰國團（派工特注猜錯，研究層照卡單更正）。
+- **rw-150**（Queen 3、Queen Latifah 2、QOTSA 2、Quicksand、Quicksilver、Quilapayún、Quincy Jones 2、R.D. Burman 5、R.E.M.、Burnside、R.N.A. Organism、Podger、Ferrell、Lupu、Rae & Christian、Raekwon、Kubelík 2、RATM 2、Kirk）：研究 3 支＋主線補查 3 張，審稿改 3 張；KV 30 鍵、前台 30/30。
+- 無留置；無待店主處理。WebSearch 本工作階段 62 次（研究 56、主線 6）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{49,50}.json,kv-before-rw-1{49,50}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{49,50}*`、onboarding manifest 32 處。
+- **驗證**：`kv-token-check` exit 0；`rw.mjs qa` rw-149 殘留 1（Quartetto Italiano 曲目清單盤名無《》照前例）、rw-150 0；KV bulk put Success×2、`rw.mjs verify` 30/30×2（首讀傳播延遲約一分鐘）、`front-check` 前台 30/30×2、CURATED 0。
+
 ### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-165、rw-166 上線（60 張，r83）
 
 - **rw-165**（Alan Skidmore Quintet、Allman Brothers Band 2、Art of Noise、Association、Auteurs、Avett Brothers、B-52's、Bar-Kays 2、Beach Boys 4、The Beat、Birthday Party 2、Black Angels、Black Keys、Blackbyrds 2、THE BLUE HEARTS、Blue Nile、The Books 2、Breeders 2、Brothers Johnson 3）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 7 張 8 處（Allman 同名補《》、Sunflower 鉤子「基本軌」、Association／Beat／City Life／Lemon of Pink 單一出處評價降調、Saxa 年齡）；主線補查 Flying Start。
