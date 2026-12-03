@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-147、rw-148 上線（60 張，r74）
+
+- **rw-147**（Perfume Genius、Periphery、Pete La Roca、Dreamfish、Pete Rock 3、Brötzmann 2、Peter Cat、Peter Gabriel《Car》、Hammill、Pears & Bream、Serkin《Takemitsu》、Peter Tosh 3、Vasks、Petit Biscuit、Petula Clark、Peverelist、pH-1、Tauhid、Phelios、Phil Collins、Keaggy、Jeck《Stoke》、Phyllis Hyman 3）：研究 3 支 Sonnet、寫作 2 支 Opus，主線補查 Living All Alone、A Black Box；主線審稿改 6 處；Tauhid 改正為第二張領銜作。
+- **rw-148**（Piano Magic、Akendengué、Monteux 2、Schaeffer、Aimard《Ligeti》、Pigs x7 2、Pino Daniele、Pixies、Placebo 2、Plaid 2、Planning for Burial、Planxty、Plastics、Plavi Orkestar、Domingo《Otello》、Pointer Sisters、Polaris、Poll、Poolside、Pop Shuvit、Pop Smoke、Porcupine Tree、Port Blue、Porter Ricks 2、Porter Robinson）：主線補查 ORIGATO PLASTICO、Union；Schaeffer 收錄曲兩說不一致，裁定正文不點名；主線審稿改 11 處。
+- 無留置；無待店主處理（Vasks 卡單年 1997、Teldec 實為 1999，未改 seed，正文不寫年）。WebSearch 本工作階段 64 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-14{7,8}.json,kv-before-rw-14{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-14{7,8}*`、onboarding manifest（rw-147 18 處、rw-148 17 處）。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
 ### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-149、rw-150 上線（60 張，r75）
 
 - **rw-149**（Potato、Preoccupations、Pretenders、Prince Alla、Prince Buster、Prince Far I、Prince Fatty、Principal Edwards、Prism、Procol Harum 2、Propellerheads、Protoje、Pru、Psychic TV、Pulp 2、Puma Blue、PUNPEE、Pure Saturday、Purity Ring、Pusha T 2、Pylon、Pérotin、Q and Not U、Quantic、Quartetto Italiano、Quazar、Queen）：研究 3 支＋主線補查 3 張，審稿改 17 張；KV 30 鍵、前台 30/30。Prism 是日本團、Pru 是泰國團（派工特注猜錯，研究層照卡單更正）。
