@@ -3478,3 +3478,44 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-162.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 16 處。
 - 本工作階段（r81）WebSearch 合計約 68 次（研究層 rw-161 24、rw-162 31，主線 13）。
+
+## rw-157（30 張，經典度≥4：She & Him、Shearwater、Sheila E.、Sheila on 7、Shemekia Copeland 2、Sheryl Crow、Shin Joong Hyun 選輯、SHINee 3、Shiner、Shirley Collins、Shironamhin、Showbiz & A.G.、Shuggie Otis、Cherkassky、Sia、Sial、SIANspheric、Sidney Bechet 2、Silent Scream、Silly Fools 3、Silver Convention、Silverchair、Simian Mobile Disco、Singers & Players）— r79
+
+- 研究：3 支 Sonnet，WebSearch 14＋12＋14＝40 次；none 只有 Silent Scream 的 story／sound（主線補回 sound）。AllMusic、Pitchfork、Sputnik、Discogs、NME 403；韓文維基 404。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Cherkassky（Baltimore Sun 1993/1/3：夏康舞曲尺度親密、交響練習曲音色豐潤重內聲部、夜曲慢將近一分鐘；Decca Gramophone Awards Collection 標 1993 器樂獎）→ sound ok；Shironamhin（英文維基：2003/12 Rabbit 錄音室、Zia 製作、都市生活主題）→ story ok、sound 仍薄；SIANspheric（AllMusic 摘要：dream pop 偏 ambient 端；Bandcamp 2016 黑膠重發）→ 薄寫；Sheila on 7（印尼維基：Eross 旋律性吉他、RS Indonesia 第 33）→ sound ok；Silent Scream（泰維基：post-grunge／modern rock、主唱 Ben、首支單曲〈สัญญา〉）→ 薄寫 150。
+- 事實裁定：Sial 是新加坡樂團（派工特注寫馬來西亞錯）；Sheila E. 不寫「六首全掛 Prince」；Shuggie Otis 不寫包辦鍵盤（George Duke 彈風琴、電鋼琴）；Cherkassky 寫「1993 年 Gramophone 器樂獎」不加年度；Bechet《The Fabulous》不寫〈Summertime〉（1939 錄音在 BLP 1201），寫 1951／1953 兩場合成、最後的 Blue Note 錄音；She & Him 不寫電影、Thompson 舊曲、Portland demo；Copeland 不寫九座獎、高中畢業；Sheryl Crow 不寫她說服 A&M；SHINee《Odd》不寫 Melon；Shiner 不寫黑膠促成重組；Silent Scream 不寫 Season Awards；Silly Fools《Mint》不寫百萬銷量；Silverchair 不寫銷量榜位、Festival Studios；SMD 不寫巡演散團。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 3 張 4 處，改動檔 `review-rw-157.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Sia《1000 Forms of Fear》 | 刪「〈Chandelier〉打進 Hot 100 第 8 名，是她首次以主唱身分上榜。」 | 單曲榜位雜項 |
+| Silent Scream《Lost and Found》 | 刪「吉他手 Winai 同時兼任製作人，」；「部分歌帶著金屬的重量」→「部分歌曲帶著一點金屬的重量」 | 研究稿只說 Winai 身兼製作人，未證是本張製作人；刪後 147 字補回 150 |
+| Bechet《The Victor Sessions》 | 鉤子「多軌疊錄」→「一人疊錄」 | QA 鉤子雜項詞「軌」 |
+
+其餘逐張四問無改，研究稿逐條對過：多軌疊錄成一人女團與 Spector 式鼓、Echo Lab 的貓頭鷹驢子土狼與 pastoral prog、Marvin Gaye 巡演後 Prince 牽線與 OB-8／LM-1、Djuhana 要求補歌與 Yogya 浪潮、捐血質問與藍調音樂獎、十歲 Cotton Club 與 Vivino 吉他、週二聚會與 Bottrell、拒寫朴正熙頌歌與 LITA 首度海外發行、Onew 首次作詞、Minho 擔心新風格與盤名、丹麥〈Show the World〉改編、J Robbins 旋律與不協和、Etchingham 與 flute organ、薩羅琴、Jack Bruce 取樣、Baltimore Sun 三段聲音、RCA 合約義務與 Kurstin 樂器、Noise Not Music／Quietus 聲音、Steve Reich 層疊、Hentoff 巴黎軼事、〈Sheik of Araby〉六件樂器、Seesan 獎項、session 歌手與反覆貝斯線、九天錄完與 Kevin Shirley、ADSR 與模組合成器、兩種唱法與 Nyahbinghi 彈跳。
+
+## rw-158（30 張，經典度≥4：Sinke Dûs、Siouxsie and the Banshees、Sippie Wallace、SIRUP、Sister Nancy、Sister Sledge、Skalpel、Skepticism、Skid Row、Skinny Puppy 5、Skream、Slam、Slayer、Sleater-Kinney、Sleep 2、Sleep Research Facility、Sleepy John Estes、Slipknot、Slot Machine、Slowdive 2、Smash Mouth、Smif-N-Wessun、Snarky Puppy、Sneaker Pimps）— r79
+
+- 研究：3 支 Sonnet，WebSearch 11＋8＋9＝28 次；none 0。AllMusic、Pitchfork、Sputnik、Spin、Discogs 403；Metal Archives、Chronicles of Chaos 擋或 503。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Skepticism（Metal Archives／RYM 摘要：管風琴的教堂感、吉他偏悶由風琴主導、與 EP《Ethere》相連）→ sound ok；Deep Frieze（Cold Spring 商品頁：南極座標、深淵式 drone；聽眾：風聲底層＋細微合成器＋glitch）→ sound ok；Slot Machine《Cell》（The Concert：半前衛、歌詞詩意；Pantip 樂迷長評：太空黑暗主題、泰式鑼聲開場、老派 hard rock 一首、人聲混得偏沉）→ sound ok；Sister Nancy（68to05、AOTY 查無具體聲音）→ 照研究稿。
+- 事實裁定：Sinke Dûs 是瑞典人 Marcus Lönebrink 的個人計畫（派工特注寫荷蘭錯）；Sippie Wallace 不寫「在 Storyville 錄下」與軌數（Storyville 是丹麥廠牌，錄音在哥本哈根）；Sister Nancy 不寫 Chinna Smith、音響起家；Skalpel 不寫 1958／1985 與附贈碟；Sister Sledge 不寫 Hot 100 與發行月；Skid Row 不寫婚禮軼事；Skinny Puppy《Bites》寫乾淨細緻的合成器流行；Skepticism 不寫發行年（1997／1998 兩說）；Slam 不寫 KRU 編曲；Sleater-Kinney 原版 Chainsaw（非 Kill Rock Stars）、刻意不用貝斯、錄音寫「數天」；Slayer 不寫 Phantom of the Opera；Sleep《The Sciences》不寫鼓更凶、Hammond；Iowa 不寫輪椅；Pygmalion 不寫 Eno；groundUP 不寫台下親友；Dah Shinin' 不寫近十年團名；Becoming X 不寫單曲重發名次與取樣；Deep Frieze 內頁標語當概念核心留一句。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 6 張 8 處，改動檔 `review-rw-158.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Siouxsie《A Kiss in the Dreamhouse》 | 刪「，常被視為樂團的創作高峰」 | 「創作高峰」只有 Uncut 一家 |
+| Sister Nancy《One, Two...》 | 「常被視為女性 deejay 崛起的標誌」→「在牙買加媒體筆下標誌了女性 deejay 的崛起」；刪「當天錄的」；「整張是 rub-a-dub 的 dancehall，她的念唱」→「整張是 rub-a-dub dancehall，念唱」 | 只有 Jamaica Observer 一家；壓回 237 字 |
+| Sippie Wallace《Women Be Wise》 | 鉤子「在哥本哈根重新開口」→「在哥本哈根錄音」 | 「重新開口」暗示中斷演唱，研究稿未證 |
+| Skream《Skream!》 | 「常被視為」→「被樂評稱為」 | 只有 Trench 一家 |
+| Slayer《Show No Mercy》 | 刪「它成了 Metal Blade 當時最暢銷的唱片。」 | 銷量雜項 |
+| Smash Mouth《Astro Lounge》 | 刪「專輯拿下美國三白金。」 | 銷量雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：akrasia 主觀經驗與 Cyclic Law 文案、真弦樂之爭與磁帶迴圈、Paul Oliver「last link」與 Raitt 翻唱、陰陽個性與 trackmaker 先做節奏、Yellowman 錄音啟發與 Stalag、Atlantic 交給 Chic 與從沒進過俱樂部、翻波蘭爵士老唱片兩年、風琴為沮喪不為哥德、會議中心大廳的鼓與 Wagener、四張 Skinny Puppy 各自時期（Bites 合成器流行、Mind 的 Goettel／Mirage 與真電鋸、VIVIsectVI 動物實驗與 loop 聲牆、Too Dark Park 環境崩壞與 Chapman Stick、Last Rights 分開錄與 document of delusion）、Trench 曲風跨度、首張四萬張算失敗、毛巾悶鈸與自費、Chainsaw 與左右聲道、四年磨一首與客製擴大機、多年 riff 與水煙壺、南極氣象站紀錄片、Broonzy 寫過死訊、「We got into a war」與 blast beat、Pantip 泰式鑼聲、Aphex Twin 與一週解約、「比預期更流行」與 looper、兩天補寫〈All Star〉、Da Beatminerz boom bap 與牙買加腔、「會即興的無人聲流行樂團」與 Shapeshifter Lab、Corner demo 與 Dayton 條件。
+
+### 上線（rw-157、rw-158）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-15{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success×2；45 秒後回讀 **30/30 一致**×2；`front-check` **前台 30/30 新稿**×2（CURATED 0）。
+- onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
+- 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。

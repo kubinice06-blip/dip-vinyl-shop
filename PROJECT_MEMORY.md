@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-16{1,2}.json,kv-before-rw-16{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-16{1,2}*`、onboarding manifest。
 - **驗證**：`rw.mjs qa` 0 問題×2；`kv-token-check` exit 0；KV bulk put Success×2、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
 
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-157、rw-158 上線（60 張，r79）
+
+- **rw-157**（She & Him、Shearwater、Sheila E.、Sheila on 7、Shemekia Copeland 2、Sheryl Crow、Shin Joong Hyun 選輯、SHINee 3、Shiner、Shirley Collins、Shironamhin、Showbiz & A.G.、Shuggie Otis、Cherkassky、Sia、Sial、SIANspheric、Bechet 2、Silent Scream、Silly Fools 3、Silver Convention、Silverchair、SMD、Singers & Players）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 3 張 4 處（Sia 單曲榜位、Silent Scream 製作人未證、Victor Sessions 鉤子詞）；主線補查 Cherkassky、Shironamhin、SIANspheric、Sheila on 7、Silent Scream。
+- **rw-158**（Sinke Dûs、Siouxsie、Sippie Wallace、SIRUP、Sister Nancy、Sister Sledge、Skalpel、Skepticism、Skid Row、Skinny Puppy 5、Skream、Slam、Slayer、Sleater-Kinney、Sleep 2、Sleep Research Facility、Sleepy John Estes、Slipknot、Slot Machine、Slowdive 2、Smash Mouth、Smif-N-Wessun、Snarky Puppy、Sneaker Pimps）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張 8 處（單一出處的「常被視為」4 處、銷量 2 處）；主線補查 Skepticism、Deep Frieze、Slot Machine《Cell》。
+- 無留置；無待店主處理。WebSearch 本工作階段 77 次（研究 68、主線 9）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-15{7,8}.json,kv-before-rw-15{7,8}.json}`、`desc-tools/batches/{cards,research,output}/rw-15{7,8}*`、onboarding manifest 30 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV `wrangler@4 kv bulk put --remote` Success×2、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-129、rw-130 上線（60 張，r65）
 
 - **rw-129**（Lindisfarne、Linea Aspera、LINION、Linkin Park 2、LKJ、Loueke、Lionel Richie、Lip Cream、Litfiba、Lithics、Little Feat、Little Richard、Little Simz、Little Sonny、Live、Lizzo、LL Cool J、Llorca、Lloyd、Logan Richardson、Lokua Kanza、Lol Coxhill、Loleatta、Lombard、Lonnie Johnson、Lonnie Smith、Lord Kitchener、Lords of the Underground、Loreena McKennitt）：上線 30（回讀 30/30（約兩分鐘後重讀）、前台 30/30，CURATED 0）；審稿改 25 張（寫作層第二句漏《盤名》24 張補齊並壓字數、Lindisfarne 鋼琴歸屬、Llorca 刪無出處比較）；主線補查 LINION、Lindisfarne、Lokua Kanza、Lombard、Lloyd。

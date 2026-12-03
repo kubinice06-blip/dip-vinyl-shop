@@ -201,8 +201,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | | |
 | rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | | |
 | rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | | |
-| rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | | |
-| rw-158 | 經典度≥4（Sinke Dûs … Sneaker Pimps） | 30 | | |
+| rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | r79 | ✅ 上線 30（前台 30；無留置；主線補查 Cherkassky、Shironamhin、SIANspheric、Sheila on 7、Silent Scream；Silent Scream 薄寫 150、Shironamhin／SIANspheric／Victor Sessions／Silly Fools 3 張 聲音薄寫；CURATED 0） |
+| rw-158 | 經典度≥4（Sinke Dûs … Sneaker Pimps） | 30 | r79 | ✅ 上線 30（前台 30；無留置；主線補查 Skepticism、Deep Frieze、Slot Machine《Cell》；Slam 薄寫 176、Sinke Dûs 聲音薄寫；CURATED 0） |
 | rw-159 | 經典度≥4（Snoh Aalegra … Spice Girls） | 30 | | |
 | rw-160 | 經典度≥4（Spin Doctors … Steve Lacy） | 30 | | |
 | rw-161 | 經典度≥4（Steve Lacy … Super Besse） | 30 | r81 | ✅ 上線 30（前台 30；無留置；主線補查 Straight Horn、Joker、Gemini Rights、Melt、Styx 2、sugar plant、Super Besse、Substantial；Straight Horn 故事、Duur／Paradise Theatre／Substantial／Gin Diaries 聲音薄寫；CURATED 0） |
