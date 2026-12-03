@@ -3472,3 +3472,9 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 | Syrius | 「專輯先在澳洲發行」→「《Devil's Masquerade》先在澳洲發行」 | QA 無《》 |
 
 其餘逐張四問無改，研究稿逐條對過：最早由美國大廠推出的 dancehall 與 Ninjaman、Ballance 分手與 Pachyderm、比 MV 便宜與考克尼俚語、只帶兩首歌進康瓦爾與半速吉他、Big John Patton 與 Ellison、虛擬網路巡迴與 25 萬張、硬與軟的平衡與美洲獅吼聲、Coil 曲名與鎖槽節奏、圖書館助理與 Boris Gardiner／Zap Pow、父親的藍調唱片與 Hambridge、2010 挪威最暢銷與 Horntveth、魁北克學生抗議與〈Edie's Dream〉、Buchla 公司與 Niblock 閣樓、海浪聲與兩年週末錄音、MP3 與〈Tom's Diner〉、Saint-Saëns 留譜離場與循環曲式、Swamp Dogg 化身與梅肯、Rubber Band 官司與 slap 貝斯、bouzouki 與兩碟、Ramli 沙啞嗓音與 rock kapak、Deep Purple 與 Santana、福音團體與〈Weak〉、Ummagumma 與倒放吉他、Riperton 笑聲與 Twinight、金恩遇刺與早於《What's Going On》、Syl Johnson 之女與 Hi-Tek、Fuqua 與 Martha Wash、Zentralquartett 前身、Syreeta 與 ARP 2600、雪梨錄音與雙薩克斯風。QA 0 問題，30 張前四字互異。
+
+### rw-162 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-162.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r81）WebSearch 合計約 68 次（研究層 rw-161 24、rw-162 31，主線 13）。
