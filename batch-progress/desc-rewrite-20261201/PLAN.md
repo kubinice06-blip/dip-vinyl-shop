@@ -209,8 +209,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-162 | 經典度≥4（Super Cat … Syrius） | 30 | r81 | ✅ 上線 30（前台 30；無留置；主線補查 Sylvester、Cadogan；Pelarian、Synopsis 薄寫，Cadogan、Syleena 等聲音薄寫；寫作層 12 張漏《》主線補；CURATED 0） |
 | rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Tashi、Tatevik、Tanzmuzik；SPA、T.S.O.L.、Tammy 2、Tank、Tappa Zukie in Dub、Tatevik 等薄寫；CURATED 0） |
 | rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Eye in the Sky、The Adverts；Pendergrass 3 張故事、Testament 2 張聲音、Tete、Tha Blue Herb 薄寫；Adverts 製作人更正 John Leckie；CURATED 0） |
-| rw-165 | 經典度≥4（The Alan Skidmore Quintet … The Brothers Johnson） | 30 | | |
-| rw-166 | 經典度≥4（The Budos Band … The Crusaders） | 30 | | |
+| rw-165 | 經典度≥4（The Alan Skidmore Quintet … The Brothers Johnson） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Flying Start；Skidmore 聲音、Flying High／Lemon of Pink／Light Up the Night／Right on Time 故事、Look Out for #1 聲音薄寫；CURATED 0） |
+| rw-166 | 經典度≥4（The Budos Band … The Crusaders） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Budos、Candy-O、Carpenters、Party Music、Clovers；Budos／Carpenters／Charlottes／Surrender／A Lonely Man／CJQ／Crusaders 故事、Cadillacs 聲音、Clovers 薄寫；長盤名 3 張補《》壓字數；Caravans 卡單 genre 疑誤（rock→gospel，未改）；CURATED 0） |
 | rw-167 | 經典度≥4（The Crystals … The Everly Brothers） | 30 | | |
 | rw-168 | 經典度≥4（The Evpatoria Report … The Intruders） | 30 | | |
 | rw-169 | 經典度≥4（The Isley Brothers … The Kingston Trio） | 30 | | |
