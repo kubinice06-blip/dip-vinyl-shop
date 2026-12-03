@@ -3465,6 +3465,56 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-14{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success。兩批首讀 0/30，約一分鐘後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**×2（CURATED 0）。
 - onboarding manifest 同步 rw-147 18 處、rw-148 17 處。
 - 本工作階段（r74）WebSearch 合計 64 次（研究層 rw-147 27、rw-148 33，主線 4）。
+## rw-149（30 張，經典度≥4：Potato、Preoccupations、Pretenders、Prince Alla、Prince Buster、Prince Far I、Prince Fatty、Principal Edwards、Prism、Procol Harum 2、Propellerheads、Protoje、Pru、Psychic TV、Pulp 2、Puma Blue、PUNPEE、Pure Saturday、Purity Ring、Pusha T 2、Pylon、Pérotin、Q and Not U、Quantic、Quartetto Italiano、Quazar、Queen）— r75（claude/desc-rewrite-r75）
+
+- 研究：3 支 Sonnet，WebSearch 12＋13＋6＝31 次；none 0。AllMusic、Pitchfork、Progarchives、Sputnik、soundsoftheuniverse 403。
+- **身分裁定**：派工特注有兩處是協調端猜錯，研究層照卡單更正——Prism 是日本 fusion 團（和田アキラ，Polydor 1977），不是加拿大 AOR 團（卡 genres jazz、舊稿皆日本團）；Pru 是曼谷樂團（Noi／Sukie，Bakery Music 2001），不是美國 neo-soul 歌手（卡 genres rock、sub th）。Quazar 是 Glenn Goins 的底特律放克團（非 Stepney）。Pérotin 照 Bach／貝多芬前例當作品卡，只寫作品、不掛錄音。教訓：派工特注不再猜身分，一律寫「以卡單為準」。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Propellerheads（Austin Chronicle 1998：放克搖滾底、取樣與尖叫搖滾 loop、Bassey lounge、De La Soul；Salon 管弦銅管）→ sound ok；Pusha T《It's Almost Dry》（NME：Ye 靈魂取樣 vs Pharrell 甜膩鍵盤；Line of Best Fit：各六首、低鳴貝斯、比 Daytona 更流行）→ sound ok；Prince Far I（Qobuz：系列以 Roots Radics 樂手為底）。**薄寫上線**：Potato 故事聲音、Prince Alla 故事聲音、Prince Far I 故事、Prism 故事聲音、Pru 故事、Psychic TV 故事、Pure Saturday（199 字）、Pylon 故事、Q and Not U 故事、Quantic 故事、Quazar 聲音。
+- 事實裁定：Principal Edwards 原盤是 Dandelion（舊稿 Elektra 錯），不寫人數；A Salty Dog 不寫「Fisher 畫封面」「Cordell 共同製作」；Prism 不寫 roadie、拜師、品番；Potato 不寫「最晚加入的 Pup」；Prince Alla 不寫 Bull Bay；Pru 不寫賣花環取名、Seesan 獎；Pure Saturday 發行年寫「1990 年代中期」（1994／1995／1996 三說）、不寫倉庫與 5000 卷；PUNPEE 不寫 5lack 胞弟與時光機車；This Is Hardcore 不引「心境變質」；Puma Blue 不寫學鼓學吉他年齡；Protoje 寫「多數由 Winta James 製作」；Purity Ring 不寫日記與肋骨意象；Daytona 不寫凌晨一點與遺產方、不寫榜位；It's Almost Dry 不寫 Drake；Pylon 不寫紐約幾場與模切封套；Quantic 不寫 Martin Denny 取樣與 Lucy 吹薩克斯風；Quartetto Italiano 寫 1965 年 8 月沃韋錄音，不用樂團沿革與金唱片。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 17 張 23 處，改動檔 `review-rw-149.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Potato《Life》 | 「樂團停擺一年」→「樂團一度暫停」；「吉他樂團編制撐起旋律為重的泰文歌」→「以吉他樂團編制唱泰文歌」 | 研究稿只有 2002/10 過世、2003 重組；「旋律為重」無出處 |
+| Preoccupations、Pretenders、Pulp《His 'n' Hers》、Prince Far I、Quantic、Quartetto Italiano | 「常被視為／常被讀成」→「被視為／被讀成」 | 皆只有單一來源（SPIN、Loder、Raggett、Aquarium Drunkard、Qobuz、Hurwitz） |
+| Prince Alla | 刪「常被視為同時代的 roots 經典」 | 只出自小站 Small Axe Reggae |
+| Prince Buster | 「常被認為」→「一般認為」 | 只有英文維基一說 |
+| Prince Far I | 「1978 年在這裡把主角讓給 dub」→「1978 年這張《Cry Tuff Dub Encounter Chapter 1》把主角讓給 dub」；刪「以低沉吟誦嗓音出名的」「吉他有 Bingy Bunny」 | QA 無《》；「在這裡」誤指錄音在倫敦（倫敦只是混音）；補後超字數 |
+| Prince Fatty | 補《Survival of the Fattest》；鼓手只留 Style Scott、刪薩克斯風手；「翻唱〈Gin and Juice〉」→「帶進嘻哈眼光」 | QA 無《》、超字數；鉤子已寫翻唱，改補研究稿「嘻哈眼光」 |
+| Prism、Psychic TV、Pure Saturday | 補《Prism》《Force the Hand of Chance》《Pure Saturday》；Psychic TV 刪〈Ov Power〉一句 | QA 無《》；補後超字數 |
+| Pusha T《It's Almost Dry》 | 鉤子「傑作」→「畫作」 | QA 鉤子禁詞；研究稿原話是畫畫比喻 |
+| Q and Not U | 鉤子「雙軌和聲」→「疊錄的和聲」 | QA 鉤子雜項詞「軌」 |
+
+其餘逐張四問無改，研究稿逐條對過：Pee 過世與 Seed 年度專輯、Women 舊團員與 Polaris 短名單、兩位團員藥物過世與鐵鎚打擊、Bosrah 與 Tapper Zukie、Blue Beat 首張 ska 與 Madness 團名、Gooseberry 地下室與 Flabba Holt、Stüssy 單曲與 Hollie Cook、Exeter 大學生與 Dandelion 首組藝人、和田アキラ與 Clapton 暖場、海鷗與首次管弦、Brooker 暗色現代藍調與 Repent Walpurgis、間諜片主題與 Bassey、各年代雷鬼與 vocoder、主唱哼旋律與 Bakery、原聲吉他弦樂與 Marc Almond、性階級偷窺與 Candida Doyle 鍵盤、一首歌開工與 Bond 式標題曲、臥室轉整團與 Hammond、2057 年設定與外部 beat、週六練團與 The Cure／Ride、email 往返與 sidechain、King Push 改名與取樣、畫作比喻與兩位製作人分工、R.E.M. 鼓手與 Stamey／Holder、tenor 持續音與 Anonymous IV、MacKaye 製作與 go-go、臥室取樣與 downtempo、沃韋錄音與兩首分得清、Goins 病逝與 Brailey、第一張自製與 16 週。QA 殘留：Quartetto Italiano 盤名是曲目清單、無《》照作品卡前例。30 張前四字互異。
+
+### rw-149 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-149.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
+
+## rw-150（30 張，經典度≥4：Queen 3、Queen Latifah 2、QOTSA 2、Quicksand、Quicksilver、Quilapayún、Quincy Jones 2、R.D. Burman 5、R.E.M.、R.L. Burnside、R.N.A. Organism、Podger、Ferrell、Lupu、Rae & Christian、Raekwon、Kubelík 2、RATM 2、Rahsaan Roland Kirk）— r75
+
+- 研究：3 支 Sonnet，WebSearch 3＋11＋11＝25 次；none 0。AllMusic、Business Standard、Newsdrum、Presto、jazzmusicarchives 403；R.N.A. Organism 日英維基 404，改用 Newtone、NTS、Rush Hour、HHV Mag。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Sholay（Business Standard：反覆主題、吉他轉印度聲音、吉他和弦法國號打擊；Backgroundscore）→ sound ok；Raekwon（A.V. Club／NPR：灰塵靈魂 loop、功夫片取樣、RZA 式拖沓放克）→ sound ok；Rahsaan Roland Kirk（維基 recorded 欄、AllMusic Jurek 吟誦詩與 post-bop 藍調、Apple 放克 vamp）→ sound ok。**薄寫上線**：Queen《Greatest Hits》聲音、All Hail the Queen 故事、1942 聲音、Yaadon Ki Baaraat 故事、Shalimar 故事、Podger 故事、Ferrell、Lupu 故事、Rae & Christian、Kubelík《Má vlast》故事。
+- 事實裁定：R.D. Burman 五部片台灣通行中文名查不到，一律只用原名；盤號全不寫；Sholay 不寫 1979 白金、用 BFI 2002 票選代替「印度影史最大」；Yaadon 不寫 Moog（影迷部落格）；Hare Rama 不寫最佳音樂總監入圍；Walking in Space 不寫葛萊美獎名；Too Bad Jim 不寫「女婿」與 Quad 混音；R.N.A. Organism 不寫化名、兒童吉他、垃圾場小提琴、Bandcamp Daily，寄帶只寫航空寄給阿木譲（Music Magazine 說法，不寫「從倫敦」）；Ferrell 不寫 Petrucciani／Shorter／Blue Note 現場母帶、不寫「以《Rachelle Ferrell》之名首發」（那是 1992 年另一張）；Rae & Christian 不寫 Ducie House 軼事與榜位（15／150 矛盾）；Kubelík《Má vlast》1958 年 4 月 Sofiensaal 錄、1959 發行，五次全套中的第二次；《Meistersinger》擱置原因寫「說法不一」，不寫 Fischer-Dieskau；Lupu 不寫 2005 集結版出版細節；Podger 不寫巴哈獎；News of the World 不寫 Sid Vicious；Rated R 不寫 Halford；Songs for the Deaf 不寫 Oliveri 力主概念；La Fragua 不寫 D 面內容與「DICAP 第一張立體聲」；All Hail the Queen 只寫 1989 年（11/7、11/28 兩說）。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 3 張 4 處，改動檔 `review-rw-150.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kubelík《Má vlast》 | 鉤子「整套《我的祖國》」→「整套 Smetana 交響詩組曲」；刪「帶著磁帶雜音，打擊樂沒有完整收進來」 | QA 鉤子禁詞「我」（曲名內）；改後超字數，刪錄音瑕疵細節 |
+| Burnside《Too Bad Jim》 | 「是R.L.」→「是 R.L.」 | fix-spacing |
+| Queen《Greatest Hits》 | 「十首出自 Mercury、五首出自 May、兩首出自 Deacon」→「歌多出自 Mercury 與 May，也有 Deacon 的作品」 | 曲數屬雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：前七年單曲與 2500 萬張、兩個月錄音室與削回基本、May 肝炎潰瘍與 Echoplex、國會圖書館登記與 45 King、Winki 鑰匙與 patois、R 級貼紙與 15/8、沙漠公路電台與 Grohl、比憤怒更動腦與 Cage 切分、Bo Diddley 組曲與 Fillmore、Ortega 清唱劇與流亡、Off the Wall 之後與 CS-80、Van Gelder 與 Valerie Simpson、最後一部配樂與 Dadra taal、加德滿都嬉皮與 transichord、最貴電影與塔朗泰拉、BFI 第一與啤酒瓶、三兄弟重逢與杯碟聲、換樂器與曼陀林、juke joint 與開放 G 調、航空卡帶與 dub 貝斯、無指揮與神學院教堂、六個八度與日本先發、Decca 首錄 D 784 與 D 960 速度、Womack 與爵士取樣、十四年續集與功夫片取樣、五次全套與〈Šárka〉、庫房二十多年與 Myto／Calig、排練室打洞與 Whammy、筆敲弦直升機聲與葛萊美、放克 vamp 與 Spirit Choir。QA 0 問題，30 張前四字互異。
+
+### rw-150 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-150.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r75）WebSearch 合計 62 次（研究層 rw-149 31、rw-150 25，主線 6）。
+
 ## rw-165（30 張，經典度≥4：Alan Skidmore Quintet、Allman Brothers Band 2、Art of Noise、Association、Auteurs、Avett Brothers、B-52's、Bar-Kays 2、Beach Boys 4、The Beat、Birthday Party 2、Black Angels、Black Keys、Blackbyrds 2、THE BLUE HEARTS、Blue Nile、The Books 2、Breeders 2、Brothers Johnson 3）— r83（claude/desc-rewrite-r83）
 
 - 研究：3 支 Sonnet，WebSearch 9＋8＋8＝25 次；none 0。AllMusic、Pitchfork、jazzmusicarchives、Mojo、Jazzwise 403。

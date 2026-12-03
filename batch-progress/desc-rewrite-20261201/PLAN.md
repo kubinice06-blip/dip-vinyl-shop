@@ -193,8 +193,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-146 | 經典度≥4（Patrice Rushen … Perfect） | 30 | r73 | ✅ 上線 30（前台 30；無留置；主線補查 Menergy、Tranceport、Pepe Romero；Pepe Romero 只寫曲子與編制、Percy Sledge、Perfect、Tranceport、Wave 聲音薄寫；Kopatchinskaja 改正 Ligeti scordatura 對象；CURATED 0） |
 | rw-147 | 經典度≥4（Perfume Genius … Phyllis Hyman） | 30 | r74 | ✅ 上線 30（前台 30；無留置；主線補查 Living All Alone、A Black Box；Periphery、Soul Survivor、Legalize It、Downtown、pH-1、Hyman 1981 聲音，Main Ingredient、Nipples、Pears & Bream、Phelios、Peverelist、Tauhid 故事薄寫；Tauhid 改正為第二張領銜作；CURATED 0） |
 | rw-148 | 經典度≥4（Piano Magic … Porter Robinson） | 30 | r74 | ✅ 上線 30（前台 30；無留置；主線補查 ORIGATO PLASTICO、Union；Schaeffer 收錄曲兩說不一致→不點名；Akendengué、Port Blue、Pop Shuvit、Poll、Plavi Orkestar、Pino Daniele 薄寫；Placebo 首作錄音兩週；CURATED 0） |
-| rw-149 | 經典度≥4（Potato … Queen） | 30 | | |
-| rw-150 | 經典度≥4（Queen … Rahsaan Roland Kirk） | 30 | | |
+| rw-149 | 經典度≥4（Potato … Queen） | 30 | r75 | ✅ 上線 30（前台 30；無留置；主線補查 Propellerheads、It's Almost Dry、Prince Far I；Potato、Prince Alla、Prism、Pru、Pure Saturday 薄寫，Psychic TV、Pylon、Q and Not U、Quantic 故事、Quazar 聲音薄寫；Prism 是日本團、Pru 是泰國團（派工特注猜錯，照卡單）；CURATED 0） |
+| rw-150 | 經典度≥4（Queen … Rahsaan Roland Kirk） | 30 | r75 | ✅ 上線 30（前台 30；無留置；主線補查 Sholay、Raekwon、Volunteered Slavery；Greatest Hits、1942 聲音，All Hail the Queen、Yaadon、Shalimar、Podger、Lupu、Má vlast 故事，Ferrell、Rae & Christian 薄寫；Burman 五部只用原片名；CURATED 0） |
 | rw-151 | 經典度≥4（Rainbow … Redman） | 30 | | |
 | rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | | |
 | rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | | |
