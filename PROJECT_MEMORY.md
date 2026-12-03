@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-151、rw-152 上線（60 張，r76）
+
+- **rw-151**（Rainbow、Ralph Peterson、Rammstein 2、Ramnad Krishnan、Ramsey Lewis、Rangers、Rank and File、Raphael Saadiq、Ras Kass、Rasmee Isan Soul、Raspberries、Ratt、Ravi Shankar 3、Raw Material、Ray Barretto 2、Ray Lema、Ray Lynch、RAYE、Reba、Rebecca Clarke、RHCP、Red Velvet 2、Redbone、Redman 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張 8 處（power metal「源頭」改影響源、葛萊美是單曲演出獎、軌序與鉤子雜項詞）；主線補查 Sundown。
+- **rw-152**（Regina Spektor 2、Rei Harakami、Scotto／Tebaldi《蝴蝶夫人》、Renaud、Jacobs、REO、Resurrection Band、Return to Forever、Reuben Wilson、Rex Orange County、Rheingold、Giddens、Chailly 2、Muti、Bonynge、Devine、Thompson、Rick Ross 2、Springfield、Sawayama、Alessandrini、Ringo、Ripple、Rita Marley、Rivermaya 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 5 張 9 處（Rheingold 合成器音色歸屬來源互斥刪去、Ripple 鉤子改取聲音、譯名與字數）；主線補查 Ripple、Rita Marley、Trip。
+- 無留置；無待店主處理。WebSearch 本工作階段 76 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-15{1,2}.json,kv-before-rw-15{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-15{1,2}*`、onboarding manifest 33 處。
+- **驗證**：`rw.mjs qa` rw-151、rw-152 皆 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-129、rw-130 上線（60 張，r65）
 
 - **rw-129**（Lindisfarne、Linea Aspera、LINION、Linkin Park 2、LKJ、Loueke、Lionel Richie、Lip Cream、Litfiba、Lithics、Little Feat、Little Richard、Little Simz、Little Sonny、Live、Lizzo、LL Cool J、Llorca、Lloyd、Logan Richardson、Lokua Kanza、Lol Coxhill、Loleatta、Lombard、Lonnie Johnson、Lonnie Smith、Lord Kitchener、Lords of the Underground、Loreena McKennitt）：上線 30（回讀 30/30（約兩分鐘後重讀）、前台 30/30，CURATED 0）；審稿改 25 張（寫作層第二句漏《盤名》24 張補齊並壓字數、Lindisfarne 鋼琴歸屬、Llorca 刪無出處比較）；主線補查 LINION、Lindisfarne、Lokua Kanza、Lombard、Lloyd。

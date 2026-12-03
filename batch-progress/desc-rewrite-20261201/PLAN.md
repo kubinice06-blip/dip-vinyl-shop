@@ -195,8 +195,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-148 | 經典度≥4（Piano Magic … Porter Robinson） | 30 | | |
 | rw-149 | 經典度≥4（Potato … Queen） | 30 | | |
 | rw-150 | 經典度≥4（Queen … Rahsaan Roland Kirk） | 30 | | |
-| rw-151 | 經典度≥4（Rainbow … Redman） | 30 | | |
-| rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | | |
+| rw-151 | 經典度≥4（Rainbow … Redman） | 30 | r76 | ✅ 上線 30（前台 30；無留置；主線補查 Sundown；V、Long Live Rock 'n' Roll、Sehnsucht、Sounds of India、Nangadeef、Reba 薄寫；Clarke《Viola Sonata》作品卡只寫作品；CURATED 0） |
+| rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | r76 | ✅ 上線 30（前台 30；無留置；主線補查 Ripple、Rita Marley、Trip；lust、Rheingold、Gurre-Lieder、Cherubini、Hoffmann、Ringo、Rivermaya 2 等聲音薄寫；Ripple 是 GRC 非 Salsoul；CURATED 0） |
 | rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | | |
 | rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | | |
 | rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | | |

@@ -3439,3 +3439,26 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 ### 上線（rw-151）
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-151.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 20 處。
+
+## rw-152（30 張，經典度≥4：Regina Spektor 2、Rei Harakami、Scotto／Tebaldi《蝴蝶夫人》、Renaud、Jacobs《Giulio Cesare》、REO Speedwagon、Resurrection Band、Return to Forever、Reuben Wilson、Rex Orange County、Rheingold、Rhiannon Giddens、Chailly 2、Muti《Cherubini》、Bonynge《Hoffmann》、Richard Devine、Richard Thompson、Rick Ross 2、Rick Springfield、Rina Sawayama、Alessandrini《Monteverdi 8》、Ringo Starr、Ripple、Rita Marley、Rivermaya 2）— r76
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋12＝35 次；none 0。Pitchfork、AllMusic、Tower.jp、Gramophone、Discogs 多頁 403。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Ripple（Discrepancy Records：跨種族七人、銅管與多層人聲、Kool & the Gang／Sly 取向）→ sound ok；Rita Marley（Dubroom：舞曲與獻給 Jah 的頌歌、Wailers 班底與 Sly and Robbie、Tuff Gong 錄音）→ sound ok；Rivermaya《Trip》（英文維基：Blanco 專職吉他首張、從 AOR 轉另類搖滾）→ story ok；Rheingold 補查無新料。**薄寫上線**：lust、Mistral gagnant、Rheingold、Gurre-Lieder、Cherubini、Hoffmann、Rumor and Sigh、Working Class Dog、Ringo、Rivermaya 兩張的聲音；Return to Forever、Reuben Wilson、Rex Orange County、Ripple 的故事。
+- 事實裁定：Scotto 版 1966 年 8 月錄、卡上 1967 為出版年；Tebaldi 版 1958 是她第一次登台唱蝴蝶那年，1951 單聲道版不混寫；兩版不寫 Time 封面、「沒有脊椎」，不以 Bergonzi 區分；Apricot Princess 是第二張（舊稿說首張錯），不寫八人弦樂；Lipswitch 是全長專輯（舊稿迷你專輯錯），不寫「Warp 第一位美國音樂人」；Reuben Wilson 拳擊細節無據不寫；Gurre-Lieder 的 Tove 是 Susan Dunn，年份來源衝突（1985／1990）不寫；Varèse 不寫「Amériques 世界首錄」；Cherubini 不寫 1973 錄音月份與四聲道；Hoffmann 不寫「幾十年被放棄」；Alessandrini「第三輯」實為第三張 CD、留聲機獎是樂團整體紀錄，都不寫；Renaud 不寫三十分鐘寫成、BVA 名次、銷量（兩說）；REO 不寫概念專輯；Ripple 是 GRC 發行（派工特注誤寫 Salsoul 前身，研究層更正）、不寫十人編制；Ringo 四位前披頭四都參與但沒有一首四人同框；Rita Marley 不寫製作人、錄音室、弦樂；Rivermaya 首張不寫年齡，《Trip》不寫「錄音途中吉他手離團」；Springfield 不寫狗名與銷量；Port of Miami 不寫管弦樂；Sawayama 不寫 BPI 改規則。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 5 張 9 處，改動檔 `review-rw-152.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Rheingold 同名 | 「〈Dreiklangsdimensionen〉帶打擊感的合成器音色出自製作人 Conny Plank 的建議」→「製作人是 Conny Plank，〈Dreiklangsdimensionen〉用上帶打擊感的合成器音色」 | 「Plank 建議」只有單一報導，主線搜尋另見 Staiger 自稱是他的主意（Electricity Club 訪談摘要），來源互斥，不寫歸屬 |
+| Giddens《Tomorrow Is My Turn》 | 鉤子「十一首歌裡，只有一首是她自己寫的」→「整張只有一首歌出自她自己的筆下」 | 曲數雜項 |
+| Chailly《Gurre-Lieder》 | 「柏林電台交響樂團」→「柏林廣播交響樂團」 | 台灣通行譯名 |
+| Thompson《Rumor and Sigh》 | 鉤子「最常被點的歌」→「最受歌迷點播的歌之一」；「Hammond 風琴」→「風琴」 | 研究稿是「之一」（維基）；壓字數 |
+| Ripple 同名 | 鉤子「原版絕版近三十年，……2023 年才由 Soul Jazz 重發」→「一句 oh-la oh-la ay 的吟唱，讓 Ripple 的出道單曲被取樣了幾十年」；末句改「就靠那句吟唱撐起」；重發一句刪除 | QA 鉤子雜項詞（重發），鉤子改取聲音與地位；再版屬雜項；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：主流廠牌配器與 anti-folk、Kundera 的 kitsch 與 Sire 重發、第一次開口唱〈終わりの季節〉與 SC-88Pro、1965 大都會首演與 Barbirolli 慢速、天使之聲與 Serafin、妻子一句話留下同名歌與洛杉磯錄音、Larmore／Ragin 與分組低音管、三天排練與保留 demo 能量、基督教廠牌拒發與復活節早晨、科羅拉多牧場錄音室與 Wakeman、Hammond 腳踏低音與 Liberty 轉型、Tyler 的信與《Flower Boy》、CR-78 與不演現場、T Bone Burnett 與前輩女歌手的歌、十支法國號與說唱、柏林倉庫大火與 ASKO、只用男聲的 D 小調、四女角四反派與 Stella、Csound／SuperCollider 與 Autechre、獄警照片與 Maybach Music、古柯鹼入口與 Jay-Z、General Hospital 與 Keith Olsen、Dirty Hit 與 Clarence Clarity、戰爭與愛情兩半與 Naïve、四位前披頭四與 Jack Nitzsche、跨種族七人與銅管、Wailers 班底與 Grub Cooper 編曲和聲、Xaga 改名與〈Ulan〉、Blanco 專職吉他與轉向另類搖滾。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-152）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-152.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 13 處。
+- 本工作階段（r76）WebSearch 合計 76 次（研究層 rw-151 33、rw-152 35，主線 8）。
