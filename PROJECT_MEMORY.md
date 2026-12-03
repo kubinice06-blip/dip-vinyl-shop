@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-159、rw-160 上線（60 張，r80）
+
+- **rw-159**（Snoh Aalegra、Social Distortion、Society of Soul、Sofa Surfers、Gubaidulina、Sol Invictus、Solomon、Solomon Burke 2、Son House、Son Seals、Sonic Youth 4、Sonny Criss、Sonny Rollins、Sons of Kemet、Soulja Slim、Soundgarden、Sounds From the Ground、Space、Spacek、Spandau Ballet、Sparks、Special Ed、Special Request、Spectrum、Speculum Musicae、Spice Girls）：上線 30；審稿改 14 張 20 處。
+- **rw-160**（Spin Doctors、Spiritualized、SPK、Spliff、Split Enz、Squeeze、Squid、St Germain、St. Vincent、Stacey Kent、Stan Kenton、Stan Tracey、Turrentine 3、Steeleye Span、Steely Dan 6、Torossi、Wicked、Steppenwolf、Stereolab 2、Stereophonics 2、Steve Lacy）：上線 30；審稿改 10 張 17 處。
+- 無留置；無待店主處理（CURATED 0）。WebSearch 本工作階段 62 次（研究 57、主線 5）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{59,60}.json,kv-before-rw-1{59,60}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{59,60}*`、onboarding manifest 24 處。
+- **驗證**：`kv-token-check` exit 0；`rw.mjs qa` 兩批 0 問題；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
 ### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-155、rw-156 上線（60 張，r78）
 
 - **rw-155**（Sadistics、Sage Francis、Salt-N-Pepa 3、Accardo、Sam Dees、Sam Gopal、Sam Mangwana、Sam Rivers、Sam Smith、Samara Joy、Sampha、Sandra Wright、Brugnolini、Sandy Harless、Sara Bareilles、Sarah McCoy、Fabio、Sathima、Saul Williams 2、Saves the Day、SBB 2、SBTRKT、ScHoolboy Q、Scientist 2、Scolohofo）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 11 張（6 張補《盤名》並壓字數、曲數雜項 2、鉤子「軌」、無出處評價 1）；主線補查 Sadistics、Accardo、Mangwana、Samara Joy。
