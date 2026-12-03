@@ -3441,3 +3441,34 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-161.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
+
+## rw-162（30 張，經典度≥4：Super Cat、Superchunk、Supergrass 2、Superstar Quamallah、Supreme Beings of Leisure、Surgeon 2、Susan Cadogan、Susan Tedeschi、Susanne Sundfør、SUUNS、Suzanne Ciani 2、Suzanne Vega、Richter／Borodin 法朗克、Swamp Dogg、Sweat Band、Sweeney's Men、Sweet Charity 2、SWV、Syd Barrett、Syl Johnson 2、Syleena Johnson、Sylvester、Synopsis、Syreeta、Syrius）— r81
+
+- 研究：3 支 Sonnet，WebSearch 8＋10＋13＝31 次；none 1（Sweet Charity《Pelarian》story）。AllMusic、Pitchfork、Discogs（API 401）、Progarchives、Malay Mail 403。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Sylvester（PopMatters：同志俱樂部駐唱後被 Fuqua 看中、教會色彩嗓音；維基 1977 Fantasy Studios；Dusty Groove 守住靈魂樂本能）→ story、sound ok；Susan Cadogan（Sister Ray：單曲英國第 4、隔年同名專輯、Perry 製作；United Reggae：翻唱 Millie Jackson、Perry 製作與 Upsetters 器樂版）；Synopsis（Intakt 頁只有《Auf der Elbe…》資料，未補進）、Sweet Charity《Pelarian》（搜尋只有低可信度年表，未補進）。**薄寫上線**：Pelarian（180）、Synopsis（197）、Cadogan 聲音、Syleena Johnson、Supergrass《In It for the Money》、SUUNS、Seven Waves、Solitude Standing 聲音。
+- 事實裁定：Sweet Charity 是新加坡團（舊稿寫馬來西亞錯），不寫 WEA 新加坡分公司、連發六張、〈Anak〉借 Freddie Aguilar，〈Kamelia〉只說在下一張；Richter／Borodin 錄音年 1981／1986 兩說不寫，與 1958／66 錄音分開；Sweeney's Men 不寫 Terry Woods 進 The Pogues；Syl Johnson《Dresses Too Short》不用 Bobby Radcliff 同名專輯資料；Sylvester 舊稿生平（Cockettes、教會詩班、男裝封面）研究層未證實不寫；Cadogan 年份兩說（單曲 1975、專輯常記 1976），正文不寫發行年；Quamallah 不寫 Brick Records；SBOL 不寫 Katayama／好萊塢／Rick Torres；Surgeon 不寫駐場三年；I Should Coco 不寫全球銷量；Buchla Concerts 不寫教堂、別冊、NEA；SUUNS 不寫 Bambi 重錄、trap hi-hat、6/8；Sundfør 不寫認證（雙白金，舊稿白金錯）。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 17 張 31 處，改動檔 `review-rw-162.json`）
+
+寫作層 2 號有 12 張漏寫盤名《》（rw-023 前例），主線逐張補上並壓回 240 字內。
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Superchunk《Foolish》 | 鉤子「用三天錄了十七首歌」→「只花三天就錄完這批歌」 | 曲數屬雜項 |
+| Supreme Beings of Leisure | 「常被拿來和 Portishead 相比」→「被拿來…」；補《Supreme Beings of Leisure》 | 只有 A.V. Club；QA 無《》 |
+| Suzanne Ciani《Seven Waves》 | 「24 軌不夠，同一軌常在段落間輪流換樂器」→「音軌不夠用，不同樂器常在段落間輪流共用同一條」 | QA 軌數誤判，避開數字 |
+| Richter／Borodin《Franck: Piano Quintet》 | 補盤名；刪「鋼琴與弦樂平衡得當」；「1879 年的 F 小調五重奏」→「1879 年的作品」 | QA 無《》；壓字數 |
+| Swamp Dogg | 補《Total Destruction to Your Mind》；刪「標題曲呼應 Beatles」 | QA 無《》；壓字數 |
+| Sweat Band | 「改掛 Sweat Band 發行」→「改以《Sweat Band》發行」 | QA 無《》 |
+| Sweeney's Men 選輯 | 補盤名；「、水手歌與阿帕拉契歌曲」→「與水手歌」；鉤子「常被認為」→「被認為」 | QA 無《》；壓字數；研究稿只有「被認為」 |
+| Sweet Charity 同名 | 補《Sweet Charity》；刪「起初在婚宴、舞會與飯店夜總會演出」 | QA 無《》；壓字數 |
+| SWV《It's About Time》 | 補盤名；刪「在快節奏舞曲、浪漫慢歌與挑逗的曲子間轉換」 | QA 無《》；壓字數 |
+| Syd Barrett《The Madcap Laughs》 | 補盤名；刪「最後由兩位前團員倉促完成」（與鉤子重複）；「錄音在 Abbey Road 斷續」→「錄音斷續」 | 補名；壓字數 |
+| Syl Johnson《Is It Because I'm Black》 | 補盤名；「常被稱為第一張黑人概念專輯」→「有人稱它是…」；刪「暗示的是驕傲而非挫敗」「收尾的〈Right On〉轉成派對曲」 | 研究稿「部分來源」；壓字數 |
+| Syleena Johnson | 補《Chapter 2: The Voice》；「常被視為」→「被視為」 | 只有 AllMusic 一家 |
+| Sylvester | 補《Sylvester》；刪「沒把誇張的一面調大」 | QA 無《》；壓字數 |
+| Synopsis | 「常被視為東德自由爵士的先驅」→「被視為」；補《Synopsis》 | 只有部落格；QA 無《》 |
+| Syreeta | 補《Stevie Wonder Presents Syreeta》；刪「〈Come and Get This Stuff〉是辣的放克」 | 補名；壓字數 |
+| Syrius | 「專輯先在澳洲發行」→「《Devil's Masquerade》先在澳洲發行」 | QA 無《》 |
+
+其餘逐張四問無改，研究稿逐條對過：最早由美國大廠推出的 dancehall 與 Ninjaman、Ballance 分手與 Pachyderm、比 MV 便宜與考克尼俚語、只帶兩首歌進康瓦爾與半速吉他、Big John Patton 與 Ellison、虛擬網路巡迴與 25 萬張、硬與軟的平衡與美洲獅吼聲、Coil 曲名與鎖槽節奏、圖書館助理與 Boris Gardiner／Zap Pow、父親的藍調唱片與 Hambridge、2010 挪威最暢銷與 Horntveth、魁北克學生抗議與〈Edie's Dream〉、Buchla 公司與 Niblock 閣樓、海浪聲與兩年週末錄音、MP3 與〈Tom's Diner〉、Saint-Saëns 留譜離場與循環曲式、Swamp Dogg 化身與梅肯、Rubber Band 官司與 slap 貝斯、bouzouki 與兩碟、Ramli 沙啞嗓音與 rock kapak、Deep Purple 與 Santana、福音團體與〈Weak〉、Ummagumma 與倒放吉他、Riperton 笑聲與 Twinight、金恩遇刺與早於《What's Going On》、Syl Johnson 之女與 Hi-Tek、Fuqua 與 Martha Wash、Zentralquartett 前身、Syreeta 與 ARP 2600、雪梨錄音與雙薩克斯風。QA 0 問題，30 張前四字互異。
