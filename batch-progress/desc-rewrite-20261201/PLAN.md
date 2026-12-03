@@ -199,8 +199,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | | |
 | rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | | |
 | rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | | |
-| rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | | |
-| rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | | |
+| rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | r78 | ✅ 上線 30（前台 30；無留置；主線補查 Sadistics、Accardo、Mangwana、Samara Joy；Sandy Harless 三塊、Blacks' Magic、Very Necessary 聲音、Accardo／Rivers／Samara Joy／Brugnolini／Fabio／SBB 2／Scolohofo 故事薄寫；Sadistics 不寫灰田勝彥、McCoy 是替 Jarvis Cocker 開場；CURATED 0） |
+| rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | r78 | ✅ 上線 30（前台 30；無留置；主線補查 Shakkazombie；Shakkazombie、Seringai、Seke Molenga、Shalamar、Shai Maestro 聲音、Celibidache 2 薄寫；Joplin 定為 2011 Benjamin 版、Koussevitzky 定為 1943／44 廣播合輯、Gainsbourg 是彙編；CURATED 0） |
 | rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | r79 | ✅ 上線 30（前台 30；無留置；主線補查 Cherkassky、Shironamhin、SIANspheric、Sheila on 7、Silent Scream；Silent Scream 薄寫 150、Shironamhin／SIANspheric／Victor Sessions／Silly Fools 3 張 聲音薄寫；CURATED 0） |
 | rw-158 | 經典度≥4（Sinke Dûs … Sneaker Pimps） | 30 | r79 | ✅ 上線 30（前台 30；無留置；主線補查 Skepticism、Deep Frieze、Slot Machine《Cell》；Slam 薄寫 176、Sinke Dûs 聲音薄寫；CURATED 0） |
 | rw-159 | 經典度≥4（Snoh Aalegra … Spice Girls） | 30 | r80 | ✅ 上線 30（前台 30；無留置；主線補查 Saturday Morning、Magic Fly；Sofa Surfers 薄寫 200 字，Solomon、Rock 'n' Soul、Soulja Slim 等薄寫；Spectrum 是日本團；CURATED 0） |
