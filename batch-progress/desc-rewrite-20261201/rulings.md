@@ -3437,3 +3437,31 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 | Hyman《Living All Alone》 | 「她寬廣的女低音」→「她的歌聲」 | 無出處 |
 
 其餘逐張四問無改，研究稿逐條對過：Utley 製作與克隆氏症身體意象、djenty 一詞與第四任主唱重錄、Basra 單一和弦、Shulgin 致幻魚與兩天錄完、PeteStrumentals 1990–95 存檔重混、Soul Survivor 量身 beat 與〈Truly Yours '98〉、Main Ingredient 器樂插段與《Voodoo》取樣、BRÖ 與馬克思、Nipples 是 Eicher 製作、Ezrin 公寓寫歌、Bream 1951 魯特琴、武満徹出席錄音與〈For Away〉、Bush Doctor 與 Jagger、Sly & Robbie 國際生涯起點、〈Legalize It〉封殺、Vasks 三段華彩與鳥鳴、Petit Biscuit 18 歲生日、Hatch「管弦樂團像搖滾樂團」與 Billboard 200 第 21 名、Jarvik 人工心臟、HALO 縮寫與 Mokyo、Sharrock 首錄、Chaindlk 軍樂式鼓、Collins 鼓機即興與 909／Linn／Simmons、Keaggy 原聲疊錄、Jeck 現場剪輯與唱機型號、Sophisticated Ladies 與 Henderson 對唱、Martinelli 與新傑克搖擺。
+
+## rw-148（30 張，經典度≥4：Piano Magic、Akendengué、Monteux 2、Schaeffer、Aimard《Ligeti Études》、Pigs x7 2、Pino Daniele、Pixies、Placebo 2、Plaid 2、Planning for Burial、Planxty、Plastics、Plavi Orkestar、Domingo《Otello》、Pointer Sisters、Polaris、Poll、Poolside、Pop Shuvit、Pop Smoke、Porcupine Tree、Port Blue、Porter Ricks 2、Porter Robinson）— r74
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋10＝33 次；none 0。Discogs API 401；AllMusic、Tower、Pitchfork、Sputnik 403。
+- **主線補查**（WebSearch 2 次，facts 標【主線補查】）：Plastics《ORIGATO PLASTICO》（唱片行評：中板居多、加薩克斯風與口琴；RYM：比前作暗、歌詞偏悲觀、更不協和）→ sound ok；Polaris《Union》（Tower／HMV：坂田学 2005 年 3 月退團、あらきゆうこ加入，柏原譲主導的夢幻程式音色、強韌多變的節奏編排；Amazon：原田郁子客座、キセル提供〈渚へカーブ〉）→ story／sound ok。
+- **Schaeffer《Musique concrète》裁定**：1962 BAM 唱片收錄曲兩個來源不一致（Frémeaux：1959 兩張 45 轉合併；Cacophonic／SoundOhm：Volumes、Crucifixion 等），正文不點名收錄曲，只寫 1958 GRM 重組後新世代的成果與具象音樂手法。
+- **薄寫上線**：Akendengué 故事聲音、Pino Daniele 聲音、Aimard／Monteux 2／Pigs 2 故事、Double Figure／Not for Threes／Leaving 故事、Plavi Orkestar 聲音、Poll 聲音、Pop Shuvit 聲音、Port Blue 故事聲音、《Otello》聲音。
+- 事實裁定：Placebo 首作錄音寫 1996 年 3 月約兩週（舊稿兩個月錯）；Without You I'm Nothing 不用 Bowie 和聲當鉤子；Planxty 不寫 Moynihan「接替」Moore 與保加利亞不對稱節拍；Plastics 不寫佐久間提議節奏盒與 Kraftwerk；Polaris 不寫 ZAK 與曲長；Poll 不寫 fuzz、bouzouki、sitar；Pointer Sisters 不寫 Fairlight 與鼓機型號；《Otello》分清電影刪〈柳樹之歌〉與唱片完整收錄；Pop Shuvit 禁播寫「部分電台」；Porter Robinson 寫「約一百首 demo 都在模仿前作」；Akendengué 不寫流亡年份與編目號；Pixies 不寫法國金唱片。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 8 張 11 處，改動檔 `review-rw-148.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Monteux《Franck》 | 刪「同年他接下倫敦交響樂團首席指揮」；「D 小調交響曲」→「《Symphony in D minor》」 | 研究稿無此條且與錄音無關；QA 缺《》 |
+| Pigs《King of Cowards》 | 「只有三首長曲的前作」→「滿是長曲的前作」 | 曲數雜項 |
+| Plaid《Double Figure》 | 「混入acid」補空格 | fix-spacing |
+| Polaris《Union》 | 鉤子「鼓手換成あらきゆうこ之後，律動比前作更厚實」→「清澈的人聲飄在 dub 手法上，Polaris 這次把律動做得比前作更厚實。」 | 來源沒把律動與換鼓手連起來（寫作層自行推論，該層也自報） |
+| Pop Smoke | 「遇害時，歌已完成約八成」→「50 Cent 接手時……已完成約八成」 | 來源說的是 50 Cent 介入前 |
+| Port Blue《The Airship》 | 鉤子「用純器樂寫了一趟飛船航程」→「先做了一整張沒有人聲的夢境風景」；刪「曲名串成一趟旅程，從起飛、船艙寫到抵達雪梨港」 | 旅程敘事是從曲名推出，來源未明言；曲名雜項 |
+| Porter Ricks 同名 | 補《Porter Ricks》；刪「沒有照首作延伸」；「〈Decay Chart〉漂進單調的 drone」→「也有曲子漂進單調的 drone」 | QA 缺《》與字數超標 |
+
+其餘逐張四問無改，研究稿逐條對過：Bunyan 1970 年後首次錄音、Akendengué 受傷但站著與查禁、Monteux 1951 波士頓版常被視為最好與 1929 巴黎版、GRM 1958 重組、Aimard 1997 Gramophone 獎與〈Désordre〉黑白鍵、Viscerals 英國獨立榜第 3、Pino Daniele 沙發寫歌與 Tenco、Santiago「guitar hell」、Placebo didgeridoo 與 Osborne、Björk〈Lilith〉、Irvine 布加勒斯特森林兩個月、Plastics 島武實節奏盒與〈Eight Days a Week〉、Plavi 逾 50 萬張、Maazel 照力度記號、Break Out 兩座葛萊美、Poll 布袋俗名與反戰歌、Pop Shuvit 日本三張合約、Jess Jackson 混音六個多月、Deadwing 電影劇本、Porter Robinson supersaw／808／drop。
+
+### 上線（rw-147、rw-148）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-14{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success。兩批首讀 0/30，約一分鐘後回讀 **30/30 一致**。`front-check` **前台 30/30 新稿**×2（CURATED 0）。
+- onboarding manifest 同步 rw-147 18 處、rw-148 17 處。
+- 本工作階段（r74）WebSearch 合計 64 次（研究層 rw-147 27、rw-148 33，主線 4）。
