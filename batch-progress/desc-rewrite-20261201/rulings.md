@@ -3417,3 +3417,26 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
+
+## rw-153（30 張，經典度≥4：Rob Zombie、Casadesus 2、Robert Glasper 2、Robert Hood、Flack & Hathaway、Roc Marciano 2、Rocío Dúrcal、Rodan、Woodward《Barraqué》、Rohff、Kühn 兄弟 2、Schulte & Feinberg《Babbitt》、Rome、Ron Miles、Ron Trent 3、Ronnie Foster、Rory Gallagher 2、Rosa Ponselle、Rosalyn Tureck、Rosanne Cash、Rose Royce 3）— r77（claude/desc-rewrite-r77）
+
+- 研究：3 支 Sonnet，WebSearch 12＋12＋15＝39 次；none 0。AllMusic、Pitchfork、Gramophone、Naxos、Presto、AllAboutJazz 等 403。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Rohff（Sefronia 2001 樂評：題材轉向嫉妒、冒險、當父親；Manu Key 全程監製、DJ Mehdi 等；電子與 DJ Maître 傳統兩路）→ story、sound ok；Casadesus 23 & 24（MusicWeb：K.488 約 1959 年 Columbia Symphony）；Rome（Debaser：轉向 Cohen／Cave 唱作人路線的起點）；Rosanne Cash（維基樂手：Steuart Smith 電吉他與尼龍弦吉他、O'Connor 曼多拉、Tench 鍵盤）→ sound ok；Tureck Partitas 聲音補查無可用來源（raygum 商品頁抓不到原文）。**薄寫上線**：Casadesus 23 & 24、Dúrcal 故事與聲音、Kühn 兩張、Rome、Tureck 聲音、Cash 聲音。
+- 事實裁定：Casadesus 17 & 23 是 1956 年米蘭 RAI／Previtali 廣播現場（非 Medici 科隆 Jochum 版），不寫叔叔 Marius；23 & 24 不寫確切年月、2001 合輯、K.365；Dúrcal 不寫一個月百萬、〈Fue un placer conocerte〉非首次合作；Ron Trent《Altered States》照實寫成 1990 年 Warehouse 十二吋〈The Afterlife〉的另一面曲子，不寫 Djax 再壓、Prescription 年份；Ponselle 寫 1928–29 Victor 錄音（卡單 1939 查無支持，未改 seed），不寫 Ponchielli／Spontini；Tureck 寫 1949–50 首錄，不寫 Gould 軼事；Car Wash 台灣通行片名查不到只用原名，單曲登頂不寫成專輯冠軍；Strikes Again 不寫 Gene Page、英國第 2、Big Break、LinnDrum；Irish Tour '74 不寫兩百萬張與錄音城市；Rohff 不寫科摩羅、Top 50、再壓；Rome 不寫 Karlsdorf、章名；Rodan 不寫成軍補人細節；Babbitt 曲名寫文字遊戲（Gann liner notes），不寫「覺得好笑」；Woodward 不寫目錄號與發行年（EMI 1973／Unicorn 1979 兩說）。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 9 張，改動檔 `review-rw-153.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Robert Hood《Internal Empire》 | 「常被視為第一張配得上 minimal 之名的 techno 專輯」→「常被視為他極簡主張最完整的呈現」 | 前者只有 RA 一家；後者 AllMusic、Jake Cole 兩家 |
+| Roc Marciano《Reloaded》 | 「像 1992 年的作品」→「像九〇年代初的作品」 | XXL 比喻性年份，避免讀成發行年 |
+| Kühn《Transfiguration》 | 刪「常被視為他們最好的唱片之一」 | 只有 Dusty Groove 一家 |
+| Rosanne Cash《King's Record Shop》 | 「常被視為女性主義的鄉村頌歌」→「被樂評形容為……」；刪「常被視為她最受評論肯定的作品」 | 各只有單一來源 |
+| Casadesus 2 張、Flack & Hathaway、Ron Trent《What Do the Stars Say to You》、Tureck | 第二句補《盤名》；為壓回 240 字刪「速度偏快」「斷奏聽得清楚」「慢板轉入升 F 小調」「〈Where Is the Love〉拿下葛萊美」「距上一張個人作十一年」「並親自混音」「本質上是手指技巧而非和弦式」等次要子句；「放棄取悅舞池，適合整張一次聽完」→「不為舞池而做」 | QA 無《》；字數 |
+
+其餘逐張四問無改，研究稿逐條對過：White Zombie 休團副業與 Clouser／Humphrey、廣播現場首發、一明一暗兩首協奏曲、主唱換人樂隊不換、同一晚兩個檔期與 Chris Dave、客廳錄音與窗外人群、俱樂部〈You've Got a Friend〉與 Wexler、拿掉鼓的兩小節循環、皮條客角色與 Knxwledge、西班牙歌手唱 ranchera、發酵分解的歌與 Bob Weston、作曲家在場與第二首奏鳴曲、暴力故事退場、圍牆與兄弟、六個鋼琴手勢、西班牙內戰與家族、父親病重與 Frisell／Moran、朋友臥室與 Depeche Mode 式弦樂、出道九年才出首張、疫情與 Ponty、DownBeat 的七〇年代 Blue Note 放克、找 Glover 離開硬搖滾形象、動亂中的貝爾法斯特、1892 後首度重演《Norma》、Town Hall 六週全巴哈、家暴題材與 Winwood 和聲、錄音早於開拍、〈Wishing on a Star〉與 quiet storm、男女主唱輪流。QA 殘留：Ron Trent〈Altered States〉無《》（實為十二吋上的曲子，照實用〈〉）。30 張前四字互異。
+
+### rw-153 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-153.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀前兩次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
