@@ -3417,3 +3417,23 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
+
+## rw-147（30 張，經典度≥4：Perfume Genius、Periphery、Pete La Roca、Namlook & Mixmaster Morris、Pete Rock 3、Brötzmann 2、Peter Cat Recording Co.、Peter Gabriel、Peter Hammill、Pears & Bream、Peter Serkin、Peter Tosh 3、Vasks、Petit Biscuit、Petula Clark、Peverelist、pH-1、Pharoah Sanders、Phelios、Phil Collins、Phil Keaggy、Philip Jeck、Phyllis Hyman 3）— r74（claude/desc-rewrite-r74）
+
+- 研究：3 支 Sonnet，WebSearch 10＋8＋9＝27 次；none 0。Discogs API 本環境回 401；AllMusic、Pitchfork、Gramophone 多數 403。
+- **主線補查**（WebSearch 2 次，facts 標【主線補查】）：Hyman《Living All Alone》（AllMusic Theakston：全張憂鬱、八〇年代中期拋光製作、合唱效果人聲、合成器編程，〈Old Friend〉最被點名）→ story／sound ok；Hammill《A Black Box》（維基：一面短歌、一面多段長曲〈Flight〉；storiadellamusica：低傳真自家錄音配當時新式合成器與鼓機）→ sound ok。
+- **薄寫上線**：Periphery 聲音、Soul Survivor 聲音、Main Ingredient 故事、Nipples 故事、Pears & Bream 故事、Legalize It 聲音、Downtown 聲音、Hyman 1981 聲音、pH-1 聲音、Phelios／Peverelist／Tauhid 故事。
+- 事實裁定：Tauhid 寫「第二張領銜作、在 Impulse! 的第一張」（舊稿「首張」錯）；Jeck《Stoke》不寫 180 台唱機（屬《Vinyl Requiem》）；For Adolphe Sax 不寫錄音月份與絹印封面；Phelios 舊稿獻詞、拉丁文、親手演奏全無出處不寫；Hyman 1991 不寫「躁鬱」；Vasks 不寫發行年（卡單 1997、Teldec 實為 1999，未改 seed）與薩爾茲堡委託；Peter Cat 不寫團名由來、封面長輩身分；Keaggy 不寫錄音經費（兩說衝突）。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 6 張 6 處，改動檔 `review-rw-147.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| La Roca《Basra》 | 「極節制的鼓獨奏」→「催眠式的鼓獨奏」 | 研究稿原文是催眠式，「極節制」無出處 |
+| Hammill《A Black Box》 | 「七首短歌之外，另有一首分成七段的長曲」→「一組短歌之外，另有一首多段式長曲」 | 曲數、段數雜項 |
+| Pears & Bream | 刪「九首」 | 曲數雜項 |
+| Serkin《Takemitsu》 | 刪「八首」 | 曲數雜項 |
+| Peverelist | 「Peverelist2009」補空格 | 格式 |
+| Hyman《Living All Alone》 | 「她寬廣的女低音」→「她的歌聲」 | 無出處 |
+
+其餘逐張四問無改，研究稿逐條對過：Utley 製作與克隆氏症身體意象、djenty 一詞與第四任主唱重錄、Basra 單一和弦、Shulgin 致幻魚與兩天錄完、PeteStrumentals 1990–95 存檔重混、Soul Survivor 量身 beat 與〈Truly Yours '98〉、Main Ingredient 器樂插段與《Voodoo》取樣、BRÖ 與馬克思、Nipples 是 Eicher 製作、Ezrin 公寓寫歌、Bream 1951 魯特琴、武満徹出席錄音與〈For Away〉、Bush Doctor 與 Jagger、Sly & Robbie 國際生涯起點、〈Legalize It〉封殺、Vasks 三段華彩與鳥鳴、Petit Biscuit 18 歲生日、Hatch「管弦樂團像搖滾樂團」與 Billboard 200 第 21 名、Jarvik 人工心臟、HALO 縮寫與 Mokyo、Sharrock 首錄、Chaindlk 軍樂式鼓、Collins 鼓機即興與 909／Linn／Simmons、Keaggy 原聲疊錄、Jeck 現場剪輯與唱機型號、Sophisticated Ladies 與 Henderson 對唱、Martinelli 與新傑克搖擺。
