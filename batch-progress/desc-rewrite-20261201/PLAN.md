@@ -197,8 +197,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-150 | 經典度≥4（Queen … Rahsaan Roland Kirk） | 30 | | |
 | rw-151 | 經典度≥4（Rainbow … Redman） | 30 | | |
 | rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | | |
-| rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | | |
-| rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | | |
+| rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | r77 | ✅ 上線 30（前台 30；無留置；主線補查 Rohff、Casadesus 23 & 24、Rome、King's Record Shop；Casadesus 23 & 24、Dúrcal、Kühn 2 張、Rome、Tureck 薄寫；Ron Trent〈Altered States〉實為十二吋上的曲子；Ponselle 卡單年 1939 實為 1928–29 錄音（未改 seed）；CURATED 0） |
+| rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | r77 | ✅ 上線 30（前台 30；無留置；主線補查 Dašek《Dialogy》、Rags to Rufus、WHALABOUT?、Archduke；Dašek、Archduke、Ruhi Su、Barsaat Ki Raat、Mystery Girl 薄寫；SAB 非渡辺貞夫；Mystery Girl 卡單年 1988 實為 1989 發行（未改 seed）；CURATED 0） |
 | rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | | |
 | rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | | |
 | rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | | |
