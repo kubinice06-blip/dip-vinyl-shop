@@ -3417,3 +3417,31 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
+
+## rw-149（30 張，經典度≥4：Potato、Preoccupations、Pretenders、Prince Alla、Prince Buster、Prince Far I、Prince Fatty、Principal Edwards、Prism、Procol Harum 2、Propellerheads、Protoje、Pru、Psychic TV、Pulp 2、Puma Blue、PUNPEE、Pure Saturday、Purity Ring、Pusha T 2、Pylon、Pérotin、Q and Not U、Quantic、Quartetto Italiano、Quazar、Queen）— r75（claude/desc-rewrite-r75）
+
+- 研究：3 支 Sonnet，WebSearch 12＋13＋6＝31 次；none 0。AllMusic、Pitchfork、Progarchives、Sputnik、soundsoftheuniverse 403。
+- **身分裁定**：派工特注有兩處是協調端猜錯，研究層照卡單更正——Prism 是日本 fusion 團（和田アキラ，Polydor 1977），不是加拿大 AOR 團（卡 genres jazz、舊稿皆日本團）；Pru 是曼谷樂團（Noi／Sukie，Bakery Music 2001），不是美國 neo-soul 歌手（卡 genres rock、sub th）。Quazar 是 Glenn Goins 的底特律放克團（非 Stepney）。Pérotin 照 Bach／貝多芬前例當作品卡，只寫作品、不掛錄音。教訓：派工特注不再猜身分，一律寫「以卡單為準」。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Propellerheads（Austin Chronicle 1998：放克搖滾底、取樣與尖叫搖滾 loop、Bassey lounge、De La Soul；Salon 管弦銅管）→ sound ok；Pusha T《It's Almost Dry》（NME：Ye 靈魂取樣 vs Pharrell 甜膩鍵盤；Line of Best Fit：各六首、低鳴貝斯、比 Daytona 更流行）→ sound ok；Prince Far I（Qobuz：系列以 Roots Radics 樂手為底）。**薄寫上線**：Potato 故事聲音、Prince Alla 故事聲音、Prince Far I 故事、Prism 故事聲音、Pru 故事、Psychic TV 故事、Pure Saturday（199 字）、Pylon 故事、Q and Not U 故事、Quantic 故事、Quazar 聲音。
+- 事實裁定：Principal Edwards 原盤是 Dandelion（舊稿 Elektra 錯），不寫人數；A Salty Dog 不寫「Fisher 畫封面」「Cordell 共同製作」；Prism 不寫 roadie、拜師、品番；Potato 不寫「最晚加入的 Pup」；Prince Alla 不寫 Bull Bay；Pru 不寫賣花環取名、Seesan 獎；Pure Saturday 發行年寫「1990 年代中期」（1994／1995／1996 三說）、不寫倉庫與 5000 卷；PUNPEE 不寫 5lack 胞弟與時光機車；This Is Hardcore 不引「心境變質」；Puma Blue 不寫學鼓學吉他年齡；Protoje 寫「多數由 Winta James 製作」；Purity Ring 不寫日記與肋骨意象；Daytona 不寫凌晨一點與遺產方、不寫榜位；It's Almost Dry 不寫 Drake；Pylon 不寫紐約幾場與模切封套；Quantic 不寫 Martin Denny 取樣與 Lucy 吹薩克斯風；Quartetto Italiano 寫 1965 年 8 月沃韋錄音，不用樂團沿革與金唱片。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 17 張 23 處，改動檔 `review-rw-149.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Potato《Life》 | 「樂團停擺一年」→「樂團一度暫停」；「吉他樂團編制撐起旋律為重的泰文歌」→「以吉他樂團編制唱泰文歌」 | 研究稿只有 2002/10 過世、2003 重組；「旋律為重」無出處 |
+| Preoccupations、Pretenders、Pulp《His 'n' Hers》、Prince Far I、Quantic、Quartetto Italiano | 「常被視為／常被讀成」→「被視為／被讀成」 | 皆只有單一來源（SPIN、Loder、Raggett、Aquarium Drunkard、Qobuz、Hurwitz） |
+| Prince Alla | 刪「常被視為同時代的 roots 經典」 | 只出自小站 Small Axe Reggae |
+| Prince Buster | 「常被認為」→「一般認為」 | 只有英文維基一說 |
+| Prince Far I | 「1978 年在這裡把主角讓給 dub」→「1978 年這張《Cry Tuff Dub Encounter Chapter 1》把主角讓給 dub」；刪「以低沉吟誦嗓音出名的」「吉他有 Bingy Bunny」 | QA 無《》；「在這裡」誤指錄音在倫敦（倫敦只是混音）；補後超字數 |
+| Prince Fatty | 補《Survival of the Fattest》；鼓手只留 Style Scott、刪薩克斯風手；「翻唱〈Gin and Juice〉」→「帶進嘻哈眼光」 | QA 無《》、超字數；鉤子已寫翻唱，改補研究稿「嘻哈眼光」 |
+| Prism、Psychic TV、Pure Saturday | 補《Prism》《Force the Hand of Chance》《Pure Saturday》；Psychic TV 刪〈Ov Power〉一句 | QA 無《》；補後超字數 |
+| Pusha T《It's Almost Dry》 | 鉤子「傑作」→「畫作」 | QA 鉤子禁詞；研究稿原話是畫畫比喻 |
+| Q and Not U | 鉤子「雙軌和聲」→「疊錄的和聲」 | QA 鉤子雜項詞「軌」 |
+
+其餘逐張四問無改，研究稿逐條對過：Pee 過世與 Seed 年度專輯、Women 舊團員與 Polaris 短名單、兩位團員藥物過世與鐵鎚打擊、Bosrah 與 Tapper Zukie、Blue Beat 首張 ska 與 Madness 團名、Gooseberry 地下室與 Flabba Holt、Stüssy 單曲與 Hollie Cook、Exeter 大學生與 Dandelion 首組藝人、和田アキラ與 Clapton 暖場、海鷗與首次管弦、Brooker 暗色現代藍調與 Repent Walpurgis、間諜片主題與 Bassey、各年代雷鬼與 vocoder、主唱哼旋律與 Bakery、原聲吉他弦樂與 Marc Almond、性階級偷窺與 Candida Doyle 鍵盤、一首歌開工與 Bond 式標題曲、臥室轉整團與 Hammond、2057 年設定與外部 beat、週六練團與 The Cure／Ride、email 往返與 sidechain、King Push 改名與取樣、畫作比喻與兩位製作人分工、R.E.M. 鼓手與 Stamey／Holder、tenor 持續音與 Anonymous IV、MacKaye 製作與 go-go、臥室取樣與 downtempo、沃韋錄音與兩首分得清、Goins 病逝與 Brailey、第一張自製與 16 週。QA 殘留：Quartetto Italiano 盤名是曲目清單、無《》照作品卡前例。30 張前四字互異。
+
+### rw-149 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-149.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
