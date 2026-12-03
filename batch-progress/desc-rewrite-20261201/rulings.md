@@ -3417,3 +3417,27 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
+
+## rw-161（30 張，經典度≥4：Steve Lacy 2（同名異人）、Steve Miller Band、Winwood、Steven Wilson 2、Stevie Nicks、Sting 2、Stone Sour、STP 2、Straitjacket Fits、Stray Cats、Strings、Stromae 2、Sturgill Simpson、Styx 2、Sublime、Substantial、Suchmos、Suff Daddy、sugar plant、Suicide、Sum 41、Summer Walker、SDRE、Super Besse）— r81（claude/desc-rewrite-r81）
+
+- 研究：3 支 Sonnet，WebSearch 4＋9＋11＝24 次；none 1（Substantial sound）。AllMusic、Pitchfork、Discogs（API 401）、NPR、Rolling Stone 403／402。
+- **主線補查**（WebSearch 9 次＋curl，facts 標【主線補查】）：Straight Horn（MusicWeb：粗啞上低音對尖酸高音、無鋼琴）→ sound ok；The Joker（Yahoo／USA Today J50 專文：Miller 的「五個鉤子」——Space Cowboy 歌詞、滑音吉他、副歌、和聲、狼哨；Louder：Robert Johnson 原聲現場版）→ sound ok；Gemini Rights（Line of Best Fit、Crack：neo-funk、〈Mercury〉放克 bossa nova）→ sound ok；Melt（AudioCulture 一、二部：Airforce／Platinum、MacKillop「商量不是下令」、多製作效果）→ story ok；Grand Illusion（Louder 讀者評：三主唱、和聲、合成器排場）→ sound ok；Paradise Theatre（UCR：Shaw／Young 直接搖滾 vs DeYoung）；sugar plant（Worcester Phoenix 1997：派對後到日出的時段、刷弦與持續音吉他、慢拍、電子音色）→ 三塊 ok；Super Besse（The Arts Desk 評第二張時的樂團描述）→ sound ok；Substantial（Bandcamp 豪華版製作名單：多數 Nujabes、三首 Monorisick、自己 beatbox）。**薄寫上線**：Straight Horn 故事、Duur 聲音、Paradise Theatre 聲音、Substantial 聲音、Gin Diaries 聲音。
+- 事實裁定：兩個 Steve Lacy 不互提；Nicks 不寫 Petty 人聲被抹去（與維基共唱相左）；Winwood 不寫 Jennings「多數」作詞；Raven 不寫英國榜第 28；Core 不寫「把 Pearl Jam 撞進 Alice in Chains」，只寫「發行時常被指抄 Pearl Jam」；Purple 不寫「主體錄音三週半」；Sublime 不寫認證（RIAA 已 Diamond）；sugar plant 年份照卡 1996（日本首發，美版 1997），Worcester Phoenix 評分低不寫評價；Super Besse 人數兩說不寫、不寫 Korg，Arts Desk 那段寫成樂團路數；Summer Walker 〈Playing Games〉寫化用。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 8 張 11 處，改動檔 `review-rw-161.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Steven Wilson《Hand. Cannot. Erase.》 | 「死在倫敦的公寓」→「死在自己的公寓」 | 研究稿沒有倫敦 |
+| sugar plant《after after hours》 | 「常被視為日本夢幻流行的先驅」→「也被看作」；刪「和取樣」；「常被拿來和 Mazzy Star…相比」→「被拿來…」 | 先驅只有 ototoy 一家；研究稿無取樣；比較只有一篇評論 |
+| Sum 41《All Killer No Filler》 | 「常被列為必聽的 pop punk 專輯」→「被列入必聽的 pop punk 專輯名單」 | 只有 Rock Sound 一份清單 |
+| Summer Walker《Over It》 | 「大部分由 London on da Track 製作。」→「那位男友就是製作人 London on da Track。」 | 與鉤子重複，改成交代鉤子 |
+| Suicide 第二張 | 「這是 Suicide 1980 年的第二張專輯」→「《Suicide: Alan Vega and Martin Rev》是樂團 1980 年的第二張專輯」；刪「常被認為預告了 80 年代的 synth-pop」；「許多沒彈過的」→「沒彈過的」 | QA 無《》；補名後超字，synth-pop 一句只有部落格來源 |
+| Sunny Day Real Estate | 「這是 Sunny Day Real Estate 1998 年…」→「《How It Feels to Be Something On》是樂團 1998 年…」；刪「，還有管弦樂點綴」 | QA 無《》；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：無鋼琴與上低音對照、感情結束與 neo-funk／葛萊美、五個鉤子與 Capitol 約 15 天、農場一人包辦與 Prophet-5／Linn、Joyce Vincent 與男童合唱團、六則鬼故事與 Alan Parsons、Fleetwood Mac 只放兩三首與 Wachtel 不加回音、母親過世與 Synclavier、紐約面試爵士樂手與巴貝多七週、Ekman 離團與 Raskulinecz、替代調弦與爵士和弦、PA 模擬現場、Carter／Brough 雙吉他、通宵電影院與十一天、duur 旋律與 raga 唱腔、Folklore 與二胡 GarageBand、閣樓與 rumba 加嘻哈、祖父的信與 Dap-Kings、Paradise 戲院 1928–1956、名利幻象與三主唱、Nowell 身後兩個月與 Sleng Teng、東京一個月、YONCE 的反感與 scratch 薩克斯風、beat 小說與 microKORG、派對後的時段、Moroder 與 Ocasek、Iron Maiden 致敬與 Kerry King、男友製作與 Say My Name、Foo Fighters 與 9/4 拍、郵遞區號盤名。QA 0 問題，30 張前四字互異。
+
+### rw-161 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-161.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
