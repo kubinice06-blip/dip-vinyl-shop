@@ -3417,3 +3417,33 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
+
+## rw-163（30 張，經典度≥4：System of a Down、Sztywny Pal Azji、Tellier、Mendes & Brasil '66、T-Bone Walker、T. Rex、T.I. 2、T.S.O.L.、Ta-ku 2、Tabu Ley、Tacoma Radar、Tad、Dameron、Taking Back Sunday、Talib Kweli、Talulah Gosh、Tamam Shud、Tamikrest、Tammy Wynette 2、Tank、Tanzmuzik、Tappa Zukie 2、Taraf de Haïdouks、Tarnation、Tashi、Tatevik Oganesyan）— r82（claude/desc-rewrite-r82）
+
+- 研究：3 支 Sonnet，WebSearch 11＋14＋12＝37 次；none：Tashi sound、Tatevik sound（主線補回）。AllMusic、Pitchfork、Rolling Stone、Gramophone、Sterns、Milesago、NPR 403／503；Discogs API 401。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Tashi（The Tech 2009 Agarwala：成熟熱情、專注動機與細節、Alex Ross 推薦；維基：Serkin 依「聲音色彩」照原編制組團）→ sound thin；Tatevik《Day Dream》（MusicBrainz release 786adeb6：一面 Igor Bril 爵士樂團、另一面 Tiit Paulus 吉他／Mikael Zakarian 鋼琴加 Taavo Remmel 低音提琴）→ what ok、sound thin；Tanzmuzik（Newtone 商品頁聲音、OYE 再發行介紹、Sony Music Japan 目錄頁：1993 組成、關西即興 LIVE、Rising High 的 Caspar Pound）→ story ok。Sztywny Pal Azji、Dameron、Tammy 聲音補搜無新料。**薄寫上線**：Sztywny Pal Azji 故事與聲音、T.S.O.L. 聲音、Tabu Ley 故事、Tacoma Radar 故事、Dameron 故事、Tammy 2 張聲音（只寫 Sherrill 手法層級與標題曲樂手）、Tank、Tanzmuzik 聲音、Tappa Zukie in Dub、Tarnation 故事、Tashi 聲音、Tatevik。
+- 事實裁定：Tellier「家庭／政治／性」自述與「幾乎是 Guy-Man 做的」查無原話不寫；Mendes 舊稿 Nesuhi Ertegun 疑誤不寫；T.S.O.L.「只壓 1000 張」、SPA「榜上 28 週」無出處不寫；Toxicity 亞美尼亞元素只寫 Rubin 的民俗舞蹈節奏與〈Der Voghormia〉；The Slider Flo & Eddie 只取假聲和聲；Tacoma Radar 錄音在 Blantyre 不寫地點；Talib Kweli「班底全換」、TBS「定義長島 emo」、Talulah Gosh fuzz、Tank 自製三首不寫；Tappa Zukie in Dub 不寫 King Tubby 本人混音（混音 Philip Smart）、不寫年份；Taraf《Band of Gypsies》是與 Kočani Orkestar 同台的布加勒斯特現場錄音；Tarnation 重做曲數寫「數首」；Tatevik 舊稿外號與錄音年不寫。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 14 張 18 處，改動檔 `review-rw-163.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| T.S.O.L.《Dance with Me》 | 「常被認為替 Misfits 等團鋪了路」→「也被看作…」 | 只有 AllMusic 一家 |
+| Ta-ku《25 Nights for Nujabes》 | 刪「原版只出 CD，後來才正式發行數位與黑膠。」 | 版本雜項；黑膠無出處 |
+| Tad《8-Way Santa》 | 「常被視為 Tad 最傳統 grunge 的一張」→「是 Tad 作品中最接近傳統 grunge 的一張」 | 只有 PopMatters（搜尋摘要） |
+| Dameron《The Magic Touch》 | 「常被視為他最接近決定版的錄音」→「它被評為…」 | 只有 AllMusic 一家 |
+| Taking Back Sunday | 第二句「這是…常出現在 emo 名盤榜上」→「《Tell All Your Friends》是…」；刪「對打式的人聲旋律更近 Braid」 | 補盤名、壓字數 |
+| Tamam Shud | 第二句補《Goolutionites and the Real People》；「常被列為」→「被視為」 | 補盤名；只有 Ian McFarlane |
+| Tamikrest《Chatma》 | 「這是」→「《Chatma》是」；刪「歌詞寫女性的苦難與韌性」 | 補盤名；與鉤子重複 |
+| Tammy《Stand by Your Man》 | 鉤子「二十分鐘的休息」→「短暫休息」；第二句補盤名、刪單曲發行經過 | QA 鉤子雜項詞；補盤名 |
+| Tanzmuzik《Sinsekai》 | 鉤子「常被視為日本 techno 的基石之一」→「2025 年再發時被稱作…」；刪末句重發 | 出處是再發行商文案 |
+| Tappa Zukie《MPLA》 | 鉤子刪「十首」 | 曲數雜項 |
+| Tappa Zukie in Dub | 刪「它被視為牙買加最好的 dub 唱片之一」 | 只有唱片行搜尋摘要（403） |
+| Tashi | 刪「長期在版」；「常被視為後來許多錄音的出發點」→「後來成為這首曲子常被推薦的一版錄音」 | 搜尋摘要；原評論是「似乎」 |
+
+其餘逐張四問無改，研究稿逐條對過：Rubin 聽到民俗舞蹈節奏與 drop C／西塔琴、海濱步道彈唱與 Trójka 2014 票選、性感不低俗與 Guy-Man 製作、Lani Hall 疊錄與名人堂、波士頓詩人製作與 Dibango、三天十八首與 Hi-Watt、《ATL》原聲擴成專輯、候審寫歌與〈Paper Planes〉、左翼轉 B 級恐怖片、25 晚與 Seba Jun、每天一首與 Dilla 手法、奧林匹亞劇院 1970、兩年後才發與 Numero 重發、Vig 要 Doyle 開口唱、大編制重整舊曲與三支長笛、雙主唱接唱與 breakdown、Quality 藏著姓與 Savion Glover、Pastels 徽章、污染者與反污染者、姊妹與 Songlines Award、恨沒寫出標題曲與四天錄成、Pete Drake／Jerry Kennedy 前奏、家長警告與葛萊美提名、Rising High 與 Aphex Twin、conscious 題材與 steppers、Musical Intimidators 與 Philip Smart、Kočani 同台與不規則拍子、喬治亞教堂與 4AD、為一首曲子組團、兩面不同編制。Tashi 全文無《》（盤名是曲名）照前例。QA 0 問題；30 張前四字互異。
+
+### rw-163 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-163.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
