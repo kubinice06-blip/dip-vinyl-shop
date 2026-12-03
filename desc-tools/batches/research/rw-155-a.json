@@ -48,14 +48,29 @@
     "text": "樂團 1978 年 8 月 29 日於九段會館演出後暫停活動，現場專輯《Live Show》1979 年 1 月出版；高橋幸宏之後加入 YMO。",
     "src": "https://ja.wikipedia.org/wiki/サディスティックス",
     "block": "after"
+   },
+   {
+    "text": "【主線補查】Victor 復刻商品說明：1977 年 6 月 25 日發行的首張，邀 RAJI 擔任主唱，是以海盜為主題的概念專輯；與 RAJI 對唱的〈The Tokyo Taste〉是城市流行名曲，〈今頃君は…〉被歸為 free soul，〈香港戀歌〉是帶東方味的中板放克。",
+    "src": "https://www.neowing.co.jp/product/VICL-70212",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】唱片行介紹：A 面以海盜為概念串成組曲，B 面是 city pop 取向的歌。",
+    "src": "https://daieirecord.jp/sadistics-s%E3%83%BBt/",
+    "block": "sound"
+   },
+   {
+    "text": "【主線補查】樂團 1976 到 1978 年活動，由今井裕、後藤次利、高中正義、高橋幸宏四人組成，1978 年 8 月演出後停止活動。",
+    "src": "https://daieirecord.jp/sadistics-s%E3%83%BBt/",
+    "block": "what"
    }
   ],
   "coverage": {
    "what": "ok",
    "story": "thin",
-   "sound": "thin"
+   "sound": "ok"
   },
-  "notes": "日文維基（樂團頁與 Weblio 鏡像）、MusicBrainz、Last.fm、Tower（403）、AllMusic（403）、Discogs API（401 需 token）都試過；沒找到專輯樂評或商品頁的聲音描述。sound 只有『和洋折衷、異國情調、英式幽默、數位客座主唱』，具體樂器構成查不到——寫作層請薄寫，不要編樂器。舊稿三處待查：(1) 灰田勝彦客唱：日文維基客座名單（Tan Tan、Rajie、桑名晴子、Alex Easley）完全沒有他，在 Weblio 與維基任何地方也找不到，建議不要寫；(2)『海賊をテーマにしたコンセプトアルバム』官方定性逐字無法證實，只有維基『高橋幸宏原擬個人專輯的海賊意象』；(3) 1975 年 10 月替 Roxy Music 英國巡演開場是 Mika Band 時期的事，不屬這張。團員名單、1977/6/25、VIH-6003 屬實（品番不要寫）。主線可再做 extended 搜尋或查 disk union／HMV 紙ジャケ商品頁。"
+  "notes": "日文維基（樂團頁與 Weblio 鏡像）、MusicBrainz、Last.fm、Tower（403）、AllMusic（403）、Discogs API（401 需 token）都試過；沒找到專輯樂評或商品頁的聲音描述。sound 只有『和洋折衷、異國情調、英式幽默、數位客座主唱』，具體樂器構成查不到——寫作層請薄寫，不要編樂器。舊稿三處待查：(1) 灰田勝彦客唱：日文維基客座名單（Tan Tan、Rajie、桑名晴子、Alex Easley）完全沒有他，在 Weblio 與維基任何地方也找不到，建議不要寫；(2)『海賊をテーマにしたコンセプトアルバム』官方定性逐字無法證實，只有維基『高橋幸宏原擬個人專輯的海賊意象』；(3) 1975 年 10 月替 Roxy Music 英國巡演開場是 Mika Band 時期的事，不屬這張。團員名單、1977/6/25、VIH-6003 屬實（品番不要寫）。主線可再做 extended 搜尋或查 disk union／HMV 紙ジャケ商品頁。 【主線】主線：海盜概念有 Victor 官方商品說明為據，可寫；主唱寫 RAJI，灰田勝彥不寫。"
  },
  {
   "key": "sage francis|personal journals",
@@ -177,5 +192,391 @@
    "sound": "thin"
   },
   "notes": "查了：英文維基、Christgau、Rock the Bells（503/404）、Albumism（無內文）、Qobuz 摘要、Let's Talk About Sex 單曲維基。舊稿錯處：『Salt 獨立製作四首、Spinderella 一首』維基只列各人有製作首數但沒給數字，我未能證實；『前兩張都由經紀人主導』大致對（Hurby Luv Bug）。專輯性格的核心：從 Hurby 手下走向自己人製作＋新傑克搖擺／舞曲化。聲音具體描述偏少（沒有 New Jack Swing 的具名評論出處，勿寫）。〈You Showed Me〉原作者 Roger McGuinn/Gene Clark（The Byrds〈You Showed Me〉，維基只列詞曲人，寫翻唱要小心措辭）。Christgau 的『太穩、太接地』是 Christgau 具名意見。"
+ },
+ {
+  "key": "salt-n-pepa|hot, cool & vicious",
+  "artist": "Salt-N-Pepa",
+  "album": "Hot, Cool & Vicious",
+  "facts": [
+   {
+    "text": "出道專輯，1986 年 12 月 8 日由 Next Plateau 發行，1985 年 10 月至 1986 年 8 月錄於紐約；由經紀人 Hurby \"Luv Bug\" Azor 與 Stephen Keitt 製作。",
+    "src": "https://en.wikipedia.org/wiki/Hot,_Cool_%26_Vicious",
+    "block": "what"
+   },
+   {
+    "text": "〈The Showstopper〉是對 Doug E. Fresh 與 Slick Rick〈The Show〉的回敬曲，1985 年以團名 Super Nature（Salt-N-Pepa 的原名）發行，起初是社區大學的課堂作業。",
+    "src": "https://en.wikipedia.org/wiki/Hot,_Cool_%26_Vicious",
+    "block": "story"
+   },
+   {
+    "text": "uDiscover：Hurby 以『巧妙的取樣』與他對 go-go 的喜愛打造專輯，作法被形容為『有感染力、適合電台』。",
+    "src": "https://www.udiscovermusic.com/stories/salt-n-pepa-hot-cool-vicious-feature",
+    "block": "sound"
+   },
+   {
+    "text": "〈My Mic Sounds Nice〉與〈Tramp〉成為 R&B 熱門；〈Tramp〉向 Carla Thomas 致意，〈Chick on the Side〉點名 Pointer Sisters 的同名歌。",
+    "src": "https://www.udiscovermusic.com/stories/salt-n-pepa-hot-cool-vicious-feature",
+    "block": "sound"
+   },
+   {
+    "text": "詞曲掛名含 George Clinton、Bootsy Collins、Bernie Worrell、Pointer Sisters 與 Kool G Rap（維基只列出，沒解釋用法）。",
+    "src": "https://en.wikipedia.org/wiki/Hot,_Cool_%26_Vicious",
+    "block": "sound"
+   },
+   {
+    "text": "〈Push It〉不在原版專輯。她們巡演南方、見識邁阿密 bass 後，Kid 'n Play 的 Play 與 Dana Dane 向 Hurby 下戰帖，要他做出同樣能炸場的歌，Hurby 稱這是對他 go-go 路線的大轉彎。",
+    "src": "https://www.udiscovermusic.com/stories/salt-n-pepa-hot-cool-vicious-feature",
+    "block": "story"
+   },
+   {
+    "text": "〈Push It〉以 A 小調為基底：氣聲的『Push it』取自 Coal Kitchen 1977 年〈Keep on Pushin'〉，引了 The Kinks〈You Really Got Me〉一句（girl 改 boy）與 James Brown 兩首歌的句子；Melody Maker 的 Paul Oldfield 形容它是『機器人般的電子脈動』，合成器像 Devo，Mellotron 持續音像『低速檔掙扎的馬達』。",
+    "src": "https://en.wikipedia.org/wiki/Push_It_(Salt-N-Pepa_song)",
+    "block": "sound"
+   },
+   {
+    "text": "7 吋單曲含舊金山 DJ Cameron Paul 的〈Mixx-It〉混音，電台版成為她們第一支主流熱門；專輯因而重發，換入〈Push It〉並把〈Tramp〉與〈Chick on the Side〉換成混音版。",
+    "src": "https://en.wikipedia.org/wiki/Push_It_(Salt-N-Pepa_song)",
+    "block": "after"
+   },
+   {
+    "text": "Robert Christgau 給 A−，Steve Huey（AllMusic）3／5 星；NME 把它列入 1987 年最佳發行第 18 名。專輯被稱為第一張達到金唱片、再到白金的女子饒舌作品。",
+    "src": "https://en.wikipedia.org/wiki/Hot,_Cool_%26_Vicious",
+    "block": "what"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿『Cameron Paul 重混後…唱片公司改版重發，換上混音版並替換部分曲目』對，來源維基〈Push It〉。『Billboard Hot 100 前 20、UK 第 2、葛萊美提名、第一張全女子饒舌金唱片』沒逐項查，榜單類不必寫。Spinderella 在原錄音上是否為 Latoya Hanson 與後來的 DeeDee Roper 的關係，來源不明，不要寫。sound 雜牌取樣與 go-go 說法來自 uDiscover（具名媒體）與維基；『鼓機』描述僅 rockhall 摘要，沒直接抓到頁面，不採。查了：英文維基、uDiscover、Rock the Bells（404）、Christgau 摘要（維基）。"
+ },
+ {
+  "key": "salt-n-pepa|very necessary",
+  "artist": "Salt-N-Pepa",
+  "album": "Very Necessary",
+  "facts": [
+   {
+    "text": "第四張錄音室專輯，1993 年 10 月 12 日發行，1992–1993 年錄於紐約皇后區等五間錄音室；是經紀人兼主要製作人 Hurby Azor 最後一次為她們寫歌製作，其他製作含 Pepa、Salt、DJ Spinderella、Steve Azor 等。",
+    "src": "https://en.wikipedia.org/wiki/Very_Necessary",
+    "block": "what"
+   },
+   {
+    "text": "〈Shoop〉由 Pepa、Salt 與 Mark Sparks 製作，Hurby 既沒寫也沒做，廠方一度抗拒，Pepa 說它後來成了『無可否認的熱門』。",
+    "src": "https://en.wikipedia.org/wiki/Shoop",
+    "block": "story"
+   },
+   {
+    "text": "〈Shoop〉取樣 Sweet Inspirations 版的〈I'm Blue (The Gong-Gong Song)〉並引用 Cole Porter〈You Do Something to Me〉的一句；Billboard 的 Larry Flick 稱它是『funky 的中速曲』，Touré 形容貝斯線脈動，評論提到慵懶的搖擺節奏。",
+    "src": "https://en.wikipedia.org/wiki/Shoop",
+    "block": "sound"
+   },
+   {
+    "text": "〈Shoop〉的概念：Pepa 說來自主動向男生要電話號碼的故事，Salt 說目的是『把桌子翻過來』讓男人成為歌詞的客體；Billboard 注意到它反轉了嘻哈慣有的物化。",
+    "src": "https://en.wikipedia.org/wiki/Shoop",
+    "block": "story"
+   },
+   {
+    "text": "〈Whatta Man〉與 En Vogue 合作，取樣 Linda Lyndell〈What a Man〉；〈Heaven or Hell〉取用 20th Century Steel Band 與 Odell Brown & the Organ-izers；〈Shoop〉另有 Captain Sky 的影子。",
+    "src": "https://en.wikipedia.org/wiki/Very_Necessary",
+    "block": "sound"
+   },
+   {
+    "text": "曲題橫跨性自主、自信，也有談警察暴力與毒品的〈Heaven or Hell〉，結尾是與波士頓健康組織 WEATOC 合作的愛滋宣導短篇。",
+    "src": "https://www.udiscovermusic.com/stories/salt-n-pepa-very-necessary-album/",
+    "block": "story"
+   },
+   {
+    "text": "風格標為 hip hop／pop rap；Pitchfork（Claire Lobenfeld）8.5／10，AllMusic 4／5，Christgau 三星榮譽提及；Baltimore Sun（J. D. Considine）標題：Salt-N-Pepa 顯示饒舌不只有暴力與性別歧視。",
+    "src": "https://en.wikipedia.org/wiki/Very_Necessary",
+    "block": "what"
+   },
+   {
+    "text": "〈None of Your Business〉替她們拿下第一座葛萊美（1995，最佳饒舌二重唱／團體表演）；專輯美國五白金。",
+    "src": "https://en.wikipedia.org/wiki/Very_Necessary",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "舊稿『全球逾 700 萬、美國約 500 萬』來源有出入（uDiscover 說逾 700 萬；維基只寫五白金），不拿銷量當主體。『第一張葛萊美』：維基稱 None of Your Business 為其首座葛萊美，舊稿寫 1995 對。整張聲音描述很薄：只有取樣清單、Shoop 的單曲描述；找不到整張的聲音評論全文（Pitchfork、AllMusic 被擋）。主線可補查 Pitchfork 重評全文（Lobenfeld）。查了：英文維基、單曲維基、uDiscover、Rock the Bells（404）。"
+ },
+ {
+  "key": "salvatore accardo|paganini: violin concertos",
+  "artist": "Salvatore Accardo",
+  "album": "Paganini: Violin Concertos",
+  "facts": [
+   {
+    "text": "Accardo 被稱為第一位錄齊帕格尼尼六首小提琴協奏曲的小提琴家；他一生錄音近 50 張，以帕格尼尼演奏著稱，用 1727 年 Stradivari『Hart ex Francescatti』，1995 年另用 1742 年 Guarneri del Gesù『Il Cannone』錄過帕格尼尼專輯。",
+    "src": "https://en.wikipedia.org/wiki/Salvatore_Accardo",
+    "block": "what"
+   },
+   {
+    "text": "DG 這套是 Accardo 與 Charles Dutoit 指揮、倫敦愛樂（LPO）的 1970 年代中期錄音，後來進入 DG 平價 Collectors Edition 系列。",
+    "src": "https://www.classicstoday.com/?p=5884",
+    "block": "what"
+   },
+   {
+    "text": "ClassicsToday（2001）評他後來的 EMI 版時說，與 Dutoit 合作那套的 Accardo 正處技巧巔峰，並推薦 1975 年 DG 錄的第三號。",
+    "src": "https://www.classicstoday.com/?p=5884",
+    "block": "what"
+   },
+   {
+    "text": "Gramophone 稱 Dutoit 這套『對許多帕格尼尼愛好者仍是標竿』。",
+    "src": "https://www.good-music-guide.com/community/index.php?msg=621282",
+    "block": "what"
+   },
+   {
+    "text": "1975 年的樂評提到 Accardo 有『甜美歌唱的音色』且在技巧要求下仍保持，並稱讚他『驚人的炫技』『純淨音準』與風格感（Good Music Guide 論壇轉引舊評，原評出處未明）。",
+    "src": "https://www.good-music-guide.com/community/index.php?msg=621282",
+    "block": "sound"
+   },
+   {
+    "text": "同一組轉引評論說 Dutoit 讓 LPO 奏出音樂需要的『活力與火氣』，總奏是聽過最好的之一；1987 年評論則指數位重製後總奏略顯悶，樂團與獨奏『搭得好』。反對聲音：有樂迷覺得演奏乾淨但冷淡，是『米色的技術平整』。",
+    "src": "https://www.good-music-guide.com/community/index.php?msg=621282",
+    "block": "sound"
+   },
+   {
+    "text": "後來他在 1999 年以 Orchestra da Camera Italiana 另錄一套（Naxos／EMI 版），ClassicsToday 認為不如 DG 那套。",
+    "src": "https://www.classicstoday.com/?p=5884",
+    "block": "after"
+   },
+   {
+    "text": "【主線補查】ClassicsToday 稱 Accardo 與 Dutoit 1970 年代中期的這套全集是最好的完整錄音，讚其技巧無懈可擊、音樂想像力豐富，並說他後來的 Paganini 錄音少了這份銳氣。",
+    "src": "https://www.classicstoday.com/?p=5884",
+    "block": "what"
+   },
+   {
+    "text": "【主線補查】Gramophone 評為演奏極佳、協奏優美，DG 類比錄音的溫暖空間感一路襯托獨奏。",
+    "src": "https://gramophone.co.uk/review/paganini-violin-concertos-1",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "確認錄音是 DG／Dutoit／LPO，1970 年代中期（DG 官方頁面日期 1986/5/20 只是數位版日期，不是錄音）。舊稿細節（第六號 1974/1 月先錄、一至五號 1975/1 與 4 月、1976 年 5 張 LP 套裝、Hart ex Francescatti 為此套所用）我沒能查證——維基只說他擁有該琴，沒說此錄音用它，寫作層不要寫『用這把琴錄這套』。『大砲 1995 才獲准』也只證實 1995 年有帕格尼尼專輯用大砲。聲音描述全來自論壇轉引的舊評，原出處無法追到（Gramophone 403、AllMusic 403）。story 薄：找不到訪談或 liner notes。主線可補查 DG 原版 LP 的 liner notes 或 Gramophone 當年評。"
+ },
+ {
+  "key": "sam dees|the show must go on",
+  "artist": "Sam Dees",
+  "album": "The Show Must Go On",
+  "facts": [
+   {
+    "text": "Sam Dees 1945 年生於阿拉巴馬州伯明罕，1960 年代末起步，先在 Lolo 與 Chess 出過單曲；《The Show Must Go On》是 1975 年 Atlantic 的首張個人專輯，維基稱為其『里程碑專輯』。",
+    "src": "https://en.wikipedia.org/wiki/Sam_Dees",
+    "block": "what"
+   },
+   {
+    "text": "錄於伯明罕的 Sound of Birmingham 與 New London 錄音室，樂手以鼓手 Sherman \"Fats\" Carson 為首的小型樂團，Dees 自己唱、製作並彈鋼琴。",
+    "src": "https://dereksmusicblog.com/2014/05/30/sam-dees-the-show-must-go-on/",
+    "block": "story"
+   },
+   {
+    "text": "全輯十首原創歌，編曲者含 Randy Richards、Ronnie Harris、Skip Lane 與 Dees 本人，〈Claim Jumpin'〉的銅管由 Aaron Varnell 編。",
+    "src": "https://dereksmusicblog.com/2014/05/30/sam-dees-the-show-must-go-on/",
+    "block": "story"
+   },
+   {
+    "text": "Audiophile Audition（Robbie Gerson）給 4.5 星：Dees 嗓音絲滑、有柔順音域與假聲，偶有沙啞增添顆粒；混音均衡、人聲居中，編曲用吉他 hook、電鋼琴、長笛、弦樂與人聲上的錄音室效果，節奏組克制。",
+    "src": "https://www.audaud.com/sam-dees-the-show-must-go-on-atlantic-review-by-robbie-gerson/",
+    "block": "sound"
+   },
+   {
+    "text": "曲目性格：〈Child of the Streets〉是帶吉他 hook 的都會敘事，被比作 Curtis Mayfield；標題曲是 Philly 風格的慢板，開頭有說白與長笛；〈Come Back Strong〉是福音和聲的 funk；〈Claim Jumpin'〉是孟菲斯式的猛烈曲子；〈What's It Gonna Be〉被比作 Marvin Gaye。",
+    "src": "https://www.audaud.com/sam-dees-the-show-must-go-on-atlantic-review-by-robbie-gerson/",
+    "block": "sound"
+   },
+   {
+    "text": "Derek's Music Blog：情歌是專輯最強處，另一邊是談貧窮與毒癮的社會意識曲目；編曲有弦樂、銅管、和聲、Fender Rhodes、鋼琴、Hammond 管風琴與長笛。",
+    "src": "https://dereksmusicblog.com/2014/05/30/sam-dees-the-show-must-go-on/",
+    "block": "sound"
+   },
+   {
+    "text": "專輯商業失利，部落格歸因於 1975 年 disco 當道、靈魂樂專輯銷路差，後來被重新評價為南方靈魂樂經典；Loleatta Holloway 後來翻唱標題曲與〈Worn Out Broken Heart〉；2012 年與 2018 年（Pure Pleasure）都有重發。",
+    "src": "https://dereksmusicblog.com/2014/05/30/sam-dees-the-show-must-go-on/",
+    "block": "after"
+   },
+   {
+    "text": "此後 Dees 主要寫歌給他人，作品被 Atlantic Starr、Gladys Knight & the Pips 與 Whitney Houston 等唱。",
+    "src": "https://en.wikipedia.org/wiki/Sam_Dees",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿『詞曲幾乎全數自寫』：Derek 稱 Dees 自己只掛四首，其餘與人合寫，需寫成『十首原創』或『自寫與合寫』，勿寫『幾乎全數自寫』。『深靈魂樂迷奉為圭臬』無出處，不寫；改用『南方靈魂經典』（Derek 具名部落格，AllMusic 被擋）。『Larry Graham』沒查證；Whitney Houston、Gladys Knight 有維基與 Audaud 支持。Muscle Shoals 與本張無關（錄於伯明罕）。"
+ },
+ {
+  "key": "sam gopal|escalator",
+  "artist": "Sam Gopal",
+  "album": "Escalator",
+  "facts": [
+   {
+    "text": "Sam Gopal 生於馬來西亞，七歲起學 tabla，1962 年來英國學音樂；1966 年組團，經紀人是 Cream 的經紀人 Robert Stigwood。",
+    "src": "https://en.wikipedia.org/wiki/Escalator_(album)",
+    "block": "what"
+   },
+   {
+    "text": "《Escalator》是樂團唯一一張錄音室專輯，1969 年 1 月由小廠牌 Stable Records 發行（Trevor Walters 製作），1968 年 10 月至 11 月錄於 De Lane Lea 與 Morgan 錄音室。",
+    "src": "https://en.wikipedia.org/wiki/Escalator_(album)",
+    "block": "what"
+   },
+   {
+    "text": "Ian Kilmister（後來的 Lemmy）署名 Ian Willis，唱歌兼彈主奏與節奏吉他，是〈The Sky is Burning〉〈Grass〉〈Escalator〉等曲的詞曲作者；據 Lemmy 說大部分歌是一晚寫出來的。",
+    "src": "https://en.wikipedia.org/wiki/Escalator_(album)",
+    "block": "story"
+   },
+   {
+    "text": "吉他手 Roger D'Elia 彈主奏與節奏吉他，〈Yesterlove〉有原聲吉他；Phil Duke 彈貝斯；Gopal 打 tabla 與打擊樂，〈Season of the Witch〉與〈Midsummer Night's Dream〉也打鼓。",
+    "src": "https://en.wikipedia.org/wiki/Escalator_(album)",
+    "block": "sound"
+   },
+   {
+    "text": "除 Donovan〈Season of the Witch〉翻唱外，其餘多為團員原創。",
+    "src": "https://en.wikipedia.org/wiki/Escalator_(album)",
+    "block": "sound"
+   },
+   {
+    "text": "Get Ready to Rock 的評論：迷幻藍調加民族打擊樂，Lemmy 的『嘶吼主奏吉他』疊在 Gopal『劈啪的印度手鼓』（作者戲稱 stoner tabla）上，Lemmy 嗓音低沉戲劇化但略抖；開場〈Cold Embrace〉有威脅感，〈Grass〉是慢燒，〈Evergreen〉是原聲對比曲。評者也覺得 tabla 新鮮感會消退、錄音偏簡陋。",
+    "src": "https://getreadytorock.com/reviews2010/sam_gopal.htm",
+    "block": "sound"
+   },
+   {
+    "text": "Debaser 評論描述為迷幻與搖滾的混合，帶 Lemmy 的深沉嗓音與 fuzz 吉他。",
+    "src": "https://en.debaser.it/sam-gopal/escalator/review",
+    "block": "sound"
+   },
+   {
+    "text": "2010 年 CD 重發加入兩首只存於試聽版的曲子：〈Horse〉與 Willie Dixon〈Back Door Man〉翻唱；Julian Cope 在評論表中列名但無分數。",
+    "src": "https://en.wikipedia.org/wiki/Escalator_(album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "Stable Records 只發過兩張（另一張是 The Deviants《Disposable》，搜尋結果出處）。舊稿『1968 年重組陣容加入 Lemmy』『Ian Willis 署名』對。『Lemmy 一晚寫完大部分』在搜尋結果與舊稿都有但沒追到原話（Lemmy 自傳），寫作時用『據 Lemmy 說』已足。『Robert Stigwood 經紀』有搜尋結果支持。Hawkwind 無關，勿寫。Debaser 頁面本次只在搜尋摘要看到，沒抓內文。"
+ },
+ {
+  "key": "sam mangwana|sam mangwana et l'african all stars",
+  "artist": "Sam Mangwana",
+  "album": "Sam Mangwana et l'African All Stars",
+  "facts": [
+   {
+    "text": "African All Stars 1978 年成軍、1979 年解散，是流亡阿比讓的剛果樂手團：Mangwana、Lokassa ya Mbongo、Dizzy Mandjeku、Ringo Moya 都是 Tabu Ley 的 Afrisa 老將，再加布拉薩的 Théo Blaise Kounkou 與喀麥隆的 Roland M'vogo。",
+    "src": "https://rumbaontheriver.com/allstars.html",
+    "block": "what"
+   },
+   {
+    "text": "動機：他們擔心剛果在非洲流行樂的主導地位受威脅——國內壓片廠缺料停擺、音樂缺乏創新，而奈及利亞 Prince Nico Mbarga 的〈Sweet Mother〉以高樂生搭配剛果式吉他紅遍世界；All Stars 的回應是把倫巴加快，並多用法語與英語而非林加拉語。",
+    "src": "https://rumbaontheriver.com/allstars.html",
+    "block": "story"
+   },
+   {
+    "text": "1978 年年中在拉哥斯，與一位奈及利亞製作人合作，約 24 小時內錄出三張專輯的素材，其中就有《Sam Mangwana et l'African All Stars》；慵懶的倫巴〈Georgette Eckins〉成為這次錄音最大的熱門。",
+    "src": "https://rumbaontheriver.com/allstars.html",
+    "block": "story"
+   },
+   {
+    "text": "維基描述專輯為四首曲子，由 Adios Records 製作；〈Georgette Eckins〉近十分鐘，由 Ringo Moya 的 hi-hat、Roland Mvogo 的貝斯線與 Dizzy Mandjeku 和 Lokassa Ya Mbongo 交織的吉他帶動，維基把這種吉他類比為 Docteur Nico 的 merengue 式寫法，另有銅管增添質地。",
+    "src": "https://en.wikipedia.org/wiki/Sam_Mangwana",
+    "block": "sound"
+   },
+   {
+    "text": "音樂以 soukous 為底，混入 highlife、Afrobeat，特別是 biguine，形成非洲與安地列斯的交叉聲音；較快的『new beat』曲目對非洲流行樂影響更大。",
+    "src": "https://en.wikipedia.org/wiki/Sam_Mangwana",
+    "block": "sound"
+   },
+   {
+    "text": "Mangwana 在錄〈Suzana Coulibaly〉（1979 年初於迦納庫馬西）時提出『soukous sophistiqué』一詞；這首快節奏 new beat 是迦納錄音期的最大熱門。",
+    "src": "https://en.wikipedia.org/wiki/Sam_Mangwana",
+    "block": "after"
+   },
+   {
+    "text": "1979 年樂團遷往多哥洛美，錄完最後的《Matinda》後分裂，Mangwana 與 Mandjeku 都曾自稱 All Stars；1982 年四人重聚但來源說缺了原本的火氣與自發。",
+    "src": "https://rumbaontheriver.com/allstars.html",
+    "block": "after"
+   },
+   {
+    "text": "遺產：證明剛果倫巴也能在金夏沙與布拉薩之外開出藝術生命，成員後來成為巴黎剛果音樂製作的核心，『new beat』啟發了快節奏的巴黎 soukous 聲響。",
+    "src": "https://rumbaontheriver.com/allstars.html",
+    "block": "after"
+   },
+   {
+    "text": "【主線補查】Rumba on the River：為了回應〈Sweet Mother〉的高樂生與剛果吉他混合，All Stars 把剛果倫巴加快，少用林加拉語，多唱法語與英語；1978 年年中在奈及利亞製作人協助下到拉哥斯，約二十四小時錄出三張專輯的素材。",
+    "src": "https://rumbaontheriver.com/allstars.html",
+    "block": "sound"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "法文維基只給生平（Sam Mangwana 頁），African All Stars 獨立頁 404；AllMusic、Jazzmusicarchives 皆 403。舊稿錯處：(1) 舊稿稱 Dizzy Mandjeku 為團長，來源只列為團員，且他與 Mangwana 後來爭奪團名，不可寫團長；(2) 『出在 1978 年、四首』與維基『Georgette Eckins 為四首 LP』吻合，但資料同時出現 Lagos（Rumba on the River）與阿比讓（Concertzender 搜尋摘要）兩種錄音地說法，建議只寫『1978 年在拉哥斯的錄音』並以 Rumba on the River 為準；(3)〈Suzana Coulibaly〉是 1979 年迦納另一批錄音（非本張），舊稿『1979 年錄下、隨即解散』時間線對但不屬本張。維基整段 Georgette Eckins 描述其實出自 en.wikipedia 的 Sam Mangwana 條目所抓取頁面，措辭視為二手，有具名度低。法文原始來源（Radio France 或 Africultures）未查到，主線可補。"
+ },
+ {
+  "key": "sam rivers|paragon",
+  "artist": "Sam Rivers",
+  "album": "Paragon",
+  "facts": [
+   {
+    "text": "《Paragon》1977 年 4 月 18 日錄於巴黎 Davout 錄音室，由 Alain Wolfson 與 Christian Besnier 製作，以 Fluid Records（101 號）發行；陣容是 Rivers（次中音與高音薩克斯風、長笛、鋼琴）、Dave Holland（低音提琴）、Barry Altschul（鼓）。",
+    "src": "https://en.wikipedia.org/wiki/Paragon_(Sam_Rivers_album)",
+    "block": "what"
+   },
+   {
+    "text": "這個三重奏活躍於 1972–1978 年，是紐約 loft jazz 場景的重要團體，核心地點是 Rivers 夫婦開在 NoHo Bond Street 的 Studio Rivbea（1970 年開幕；John Litweiler 稱它是『最有名的 loft』）；儘管巡演多，唱片留存很少，這張是其中之一。",
+    "src": "https://en.wikipedia.org/wiki/Paragon_(Sam_Rivers_album)",
+    "block": "what"
+   },
+   {
+    "text": "五首皆 Rivers 所寫：〈Ecstasy〉〈Bliss〉〈Rapture〉〈Tingle〉與 12 分鐘的標題曲；一份目錄描述每首由 Rivers 換不同樂器——標題曲裡他輪流換樂器。",
+    "src": "https://ajbenjamin2beta.blogspot.com/2008/12/sam-rivers-paragon.html",
+    "block": "story"
+   },
+   {
+    "text": "Rob Ferrier（AllMusic，4／5）稱 Rivers 是『大思考者』，說三重奏是他音樂思維的核心，音樂『浩大、宏偉、肌肉感』，Holland 與 Altschul 與他的音樂貼合到像是延伸。",
+    "src": "https://en.wikipedia.org/wiki/Paragon_(Sam_Rivers_album)",
+    "block": "what"
+   },
+   {
+    "text": "部落格逐曲：〈Ecstasy〉是精力充沛的開場；〈Bliss〉Rivers 吹長笛、音樂安靜；〈Rapture〉回到薩克斯風加貝斯和鼓、速度快；〈Tingle〉由 Rivers 彈鋼琴；標題曲則在多種樂器間切換。",
+    "src": "https://ajbenjamin2beta.blogspot.com/2008/12/sam-rivers-paragon.html",
+    "block": "sound"
+   },
+   {
+    "text": "另一位部落客認為 Rivers 的鋼琴特別強、Holland 的貝斯是亮點，並稱讚錄音清晰有力道。",
+    "src": "https://fredrik-wellner.squarespace.com/blog/2025/2/8/paragon-by-the-sam-rivers-trio-on-fluid-101",
+    "block": "sound"
+   },
+   {
+    "text": "Fluid Records 是法國小廠牌，只發過四張，這是第一張。",
+    "src": "https://fredrik-wellner.squarespace.com/blog/2025/2/8/paragon-by-the-sam-rivers-trio-on-fluid-101",
+    "block": "what"
+   },
+   {
+    "text": "三重奏 2007 年重聚，現場錄音 2012 年以《Reunion: Live in New York》發行；本張 2015 年有 RivBea Music 的數位重發；NoBusiness 另挖出 1978 年現場《Ricochet》（2020）。",
+    "src": "https://en.wikipedia.org/wiki/Paragon_(Sam_Rivers_album)",
+    "block": "after"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "舊稿錯處：(1)『Blue Note 四張自己掛名』維基與搜尋都未驗；Rivers 在 Blue Note 錄了 Fuchsia Swing Song 等四張是常識，但本次沒查，寫作層別寫。(2) 『Holland 低音提琴、大提琴兩樣都拉』只有 jazzmusicarchives 與一個部落格這樣寫，維基與 AllMusic 只列低音提琴，不可寫成事實；(3) 發行年份：維基 1977，部落格 1979，建議寫『1977 年錄於巴黎、Fluid 發行』並避開發行年；(4) 舊稿『樂評說僵硬而不規則』我找不到出處（Ferrier 的原話是 sweeping, grand, muscular），不能再用『形狀僵硬』。NPR 頁 503 沒讀到。沒找到訪談或 liner notes，story 薄：為何在巴黎錄（巡演）、為何選法國小廠牌，查不到。AllMusic 被擋，只靠維基整理的評論。"
  }
 ]
