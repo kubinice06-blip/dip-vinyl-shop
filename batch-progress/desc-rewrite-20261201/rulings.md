@@ -3444,3 +3444,24 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 ### 上線（rw-155）
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-155.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 15 處。
+
+## rw-156（30 張，經典度≥4：Scorpions、Joplin《Treemonisha》、Scratch Acid、Screaming Trees、Sean Paul、Sebadoh、SEED Ensemble、Seefeel 2、Seke Molenga & Kalo Kawongolo、Semisonic、Sephiroth、Gainsbourg、Koussevitzky、Celibidache 2、Seringai、Severed Heads、Sezen Aksu、Shabaka and the Ancestors、Shai Maestro、Shakira、Shakkazombie、Shalamar、Sham 69、shame、Shamek Farrah、Shape of Despair、Shark Move、Sharon Jones）— r78
+
+- 研究：3 支 Sonnet，WebSearch 11＋11＋13＝35 次；none 只有 Shakkazombie sound（主線補回 thin）。Pitchfork、AllMusic、Rolling Stone、Tower、NPR、Quietus、Jazzwise 讀不到；Discogs API 401。
+- **主線補查**（WebSearch 1 次＋curl，facts 標【主線補查】）：Shakkazombie（Apple Music 編輯介紹：Tsutchie 音響空間感的 track 配兩位饒舌手直白的饒舌、〈虹〉〈共に行こう〉被評為九〇年代後半經典；ガジェット通信：流行與驚險兼具、開場帶恐怖片感）→ sound thin。**薄寫上線**：Shakkazombie、Seringai、Seke Molenga 聲音、Shalamar 與 Shai Maestro 聲音、Celibidache 兩張（聲音寫成他慕尼黑時期的整體風格）、Severed Heads／Scratch Acid／Screaming Trees 故事、Sebadoh 故事。
+- 事實裁定：Joplin 卡定為 2011 Rick Benjamin／Paragon Ragtime Orchestra 版（十一件樂器加鋼琴），不是 Schuller 1975，不寫 1915 Harlem 試唱；Seefeel《Sol.Hz》是 2026 Warp 版，不是 1996《(Ch-Vox)》，《Succour》「近 Aphex Twin」是 2017 追溯說法不寫；SEED 寫水星獎入圍、不寫 Langston Hughes；Seke Molenga 不寫 Boris Gardiner；Sebadoh 不寫 Albini 製作與 Tim O'Heir（早期在 Albini 家與 Bob Weston 錄、Fort Apache 完成）；Sean Paul 不寫〈Temperature〉冠軍與 Damian Marley；Screaming Trees 不寫 Pickerel 錄音期間離團（1991 已離團）；Gainsbourg《Bonnie and Clyde》寫成兩人各自曲目的彙編、標題曲唯一新歌（舊稿「合作單曲首度彙整」錯）；Koussevitzky 卡定為 1943《展覽會之畫》＋1944 Bartók 廣播錄音合輯（卡單 1944 對應 Bartók），寫兩部委託作，聲音照實寫音質差與刪節；Celibidache 不寫 EMI 1998 First Authorized Edition（查無），第 8 號錄音地寫 Herkulessaal（舊稿 Gasteig 屬第 4 號）；Seringai 樂迷稱號寫 Serigala Militia，不寫 Arian13 編輯、封面、廠牌、發行日；Sephiroth 不寫 1990 創立、Nightland、自包人聲；Severed Heads 製作是樂團與 Topsy Keevil，不寫 Ellard 一人包辦；Sezen Aksu 只寫 1991，不寫八首編曲、亞美尼亞裔、小麻雀、四千萬張；Shabaka 寫約翰尼斯堡、一天錄完；Shark Move 的 Bhagu Ramchand 是出資者；Shakira 鑽石是哥倫比亞銷售認證；Shamek Farrah 不寫〈Umoja Suite〉聲音（Norman Person 作曲）；Shakkazombie 不寫 Dabo、Macka-Chin、Suiken 客串。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 3 張 3 處，改動檔 `review-rw-156.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Screaming Trees《Sweet Oblivion》 | 刪「最後在美國賣出約 30 萬張」 | 銷量雜項 |
+| Shalamar《Friends》 | 刪「專輯拿下美國 R&B 榜冠軍、英國第 6 名」 | 榜位雜項，鉤子已交代英國大賣 |
+| Celibidache《Bruckner 4 (Munich 1988)》 | 刪「常被視為他慕尼黑錄音裡最出色的一場」（補句號） | 研究稿只有 MusicWeb 單篇說「很可能是皇冠上的寶石」，「常被視為」過度 |
+
+其餘逐張四問無改，研究稿逐條對過：Meine 聲帶手術與 Dokken 代唱、Benjamin 重做配器與散拍合唱、Cobain 日記與阿拉伯風吉他、Fleming 拿掉 wah-wah、牙買加錄音與更硬的舞廳節拍、Gaffney 離團與 Bob Fay、慶祝年輕黑人英國人與 Grenfell、太陽加電與啄木鳥老樹、無合成器與 ASR-10 取樣、剛果歌手到 Black Ark、六十多首與 Nick Launay 拼接、開羅冰島現場錄音與 dark ambient／industrial 起伏、Bonnie Parker 的詩與彙編、Ravel 配器委託與戰時廣播音質、唱片傳不出現場與極慢速度、檔案庫擱置近四十年與 Herkulessaal、樂迷以盤名自稱與 high octane rock、錄音帶循環配合成器流行、九〇年代土耳其流行起點與 kemençe／kanun、約翰尼斯堡一天錄完與 Mseleku、卡瓦菲〈伊薩卡〉、十萬美元預算與 Neruda、Tsutchie 空間感、body-popping 與 Leon Sylvers III、Oi! 大合唱與現場／錄音室兩半、南倫敦 post-punk、Pharoah Sanders 並列與 Q-Tip 取樣、長笛與無詞女聲、蘇哈托時代私壓與假聲、Daptone 全類比與福音靈魂。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-156）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-156.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success。首讀 0/30、約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 14 處。
+- 本工作階段（r78）WebSearch 合計 78 次（研究層 rw-155 35、rw-156 35，主線 8）。

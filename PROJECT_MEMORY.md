@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-155、rw-156 上線（60 張，r78）
+
+- **rw-155**（Sadistics、Sage Francis、Salt-N-Pepa 3、Accardo、Sam Dees、Sam Gopal、Sam Mangwana、Sam Rivers、Sam Smith、Samara Joy、Sampha、Sandra Wright、Brugnolini、Sandy Harless、Sara Bareilles、Sarah McCoy、Fabio、Sathima、Saul Williams 2、Saves the Day、SBB 2、SBTRKT、ScHoolboy Q、Scientist 2、Scolohofo）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 11 張（6 張補《盤名》並壓字數、曲數雜項 2、鉤子「軌」、無出處評價 1）；主線補查 Sadistics、Accardo、Mangwana、Samara Joy。
+- **rw-156**（Scorpions、Joplin《Treemonisha》、Scratch Acid、Screaming Trees、Sean Paul、Sebadoh、SEED、Seefeel 2、Seke Molenga、Semisonic、Sephiroth、Gainsbourg、Koussevitzky、Celibidache 2、Seringai、Severed Heads、Sezen Aksu、Shabaka、Shai Maestro、Shakira、Shakkazombie、Shalamar、Sham 69、shame、Shamek Farrah、Shape of Despair、Shark Move、Sharon Jones）：上線 30（回讀 30/30（約一分鐘後重讀）、前台 30/30，CURATED 0）；審稿改 3 張（銷量、榜位、Celibidache 過度評價）；主線補查 Shakkazombie。
+- 無留置；無待店主處理。WebSearch 本工作階段 78 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-15{5,6}.json,kv-before-rw-15{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-15{5,6}*`、onboarding manifest 29 處。
+- **驗證**：`rw.mjs qa` rw-155、rw-156 皆 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-129、rw-130 上線（60 張，r65）
 
 - **rw-129**（Lindisfarne、Linea Aspera、LINION、Linkin Park 2、LKJ、Loueke、Lionel Richie、Lip Cream、Litfiba、Lithics、Little Feat、Little Richard、Little Simz、Little Sonny、Live、Lizzo、LL Cool J、Llorca、Lloyd、Logan Richardson、Lokua Kanza、Lol Coxhill、Loleatta、Lombard、Lonnie Johnson、Lonnie Smith、Lord Kitchener、Lords of the Underground、Loreena McKennitt）：上線 30（回讀 30/30（約兩分鐘後重讀）、前台 30/30，CURATED 0）；審稿改 25 張（寫作層第二句漏《盤名》24 張補齊並壓字數、Lindisfarne 鋼琴歸屬、Llorca 刪無出處比較）；主線補查 LINION、Lindisfarne、Lokua Kanza、Lombard、Lloyd。
