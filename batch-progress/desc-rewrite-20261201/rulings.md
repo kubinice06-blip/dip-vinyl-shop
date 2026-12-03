@@ -3417,3 +3417,27 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
+
+## rw-165（30 張，經典度≥4：Alan Skidmore Quintet、Allman Brothers Band 2、Art of Noise、Association、Auteurs、Avett Brothers、B-52's、Bar-Kays 2、Beach Boys 4、The Beat、Birthday Party 2、Black Angels、Black Keys、Blackbyrds 2、THE BLUE HEARTS、Blue Nile、The Books 2、Breeders 2、Brothers Johnson 3）— r83（claude/desc-rewrite-r83）
+
+- 研究：3 支 Sonnet，WebSearch 9＋8＋8＝25 次；none 0。AllMusic、Pitchfork、jazzmusicarchives、Mojo、Jazzwise 403。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：Blackbyrds《Flying Start》（markscds 部落格整理的當年評論：Byrd 從 Mizell 兄弟手上接手單獨製作、團員自作比例變多、Ernie Watts 客串、Cash Box／Billboard 評語、榜位；Qobuz proto-disco）→ story ok、聲音仍薄；Alan Skidmore（alanskidmore.info：BBC Jazz Club 製作人 Roger Eames 邀他帶團去 Montreux、Deram；barabara sounds）無新聲音料。**薄寫上線**：Skidmore 聲音、Bar-Kays《Flying High》故事、Flying Start 聲音、Lemon of Pink／Light Up the Night／Right on Time 故事、Look Out for #1 聲音。
+- 事實裁定：Allman 首張裸照軼事、Art of Noise 團名取自 Russolo、Avett「人性水印」與 Townes Van Zandt、Auteurs「被搶」、Association BMI 次數、Beach Boys 舊稿序數與「逾一年」、Black Keys「瀕臨拆夥」「封面白字」、City Life 取樣次數與 Fender Rhodes、Last Splash「冬天進 Coast Recorders」、Blue Nile「猶豫九個月」、Right on Time「三天金唱片」皆查無出處不寫；Lemon of Pink「錄音更吃力」是 Anne Doerner 的話（舊稿誤植 Zammuto）；Junkyard 發行日兩說不寫；Bar-Kays《Soul Finger》不與 Art Blakey 同名盤混；Blue Nile 首作 1984 年發行（卡單 1983 為錄音年，不改 seed）。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 7 張 8 處，改動檔 `review-rw-165.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Allman Brothers Band 同名 | 「收在 The Allman Brothers Band 1969 年的同名首張專輯」→「收在樂團 1969 年的同名首張專輯《The Allman Brothers Band》」 | QA：全文無《》盤名 |
+| Beach Boys《Sunflower》 | 鉤子「跑去別人基本軌上加點子」→「到別人錄好的伴奏上加點子」 | QA：「軌」觸發鉤子雜項詞 |
+| Association《Insight Out》 | 刪「交給 洛杉磯」多餘空格；「常被視為六〇年代末流行的小經典」→「也被稱作……」 | 只有 Stylus 一家 |
+| The Beat | 「加入時已經 48 歲」→「加入時已年近五十」；「常被列為最重要的 2 Tone 專輯之一」→「被列為最重要的五張 2 Tone 專輯之一」 | 研究稿為「約 48 歲」；單一出處 Simon Reynolds 列五張 |
+| Blackbyrds《City Life》 | 「常被當成 jazz funk 教科書範例」→「被稱作……」 | 單一出處 BBC Daryl Easlea |
+| Books《The Lemon of Pink》 | 「常被形容為用原音樂器做成的環境具象音樂」→「曾被形容為……」 | 單一出處 Christgau |
+
+其餘逐張四問無改，研究稿逐條對過：Montreux 三獎與 Coltrane 影響、Idlewild 機場與〈Hoochie Coochie Man〉加速、暗錄音室重錄〈Dreams〉與 11/4 拍、Fairlight 與 Duane Eddy 葛萊美、Bones Howe 與外部作曲、Banbury 大提琴與 Mercury 入圍、Rubin 拆歌、Strickland 重召與 Woodstock、首張 RIAA 金唱片與三人號角組、童聲喊聲與墜機、紅盤藍盤式選曲、約四十八首與夢幻流行先聲、〈Surf's Up〉太長與倒轉殘響、休士頓班機與 Spector 班底、Saxa 與 Prince Buster、聽起來像垃圾與無中頻、不想當新浪潮流行樂團、Sardy 最迷幻、Keep It Hid 與節奏優先錄法、Howard 學生與爵士榜冠軍、集體寫歌與 ARP、真島打破套路與圓周率、Castlesound 五個月與車庫門撞擊、只演過一場與 Auden、Doerner 人聲、浴室錄音與縫紉機、Albini 兩週一週錄完、Temperton 與 Jackson 合寫、Billy Preston 與《Mellow Madness》、〈Q〉與 Tower of Power。QA 0 問題，30 張前四字互異。
+
+### rw-165 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-165.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、約數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 10 處。
