@@ -3418,6 +3418,54 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
 
+## rw-153（30 張，經典度≥4：Rob Zombie、Casadesus 2、Robert Glasper 2、Robert Hood、Flack & Hathaway、Roc Marciano 2、Rocío Dúrcal、Rodan、Woodward《Barraqué》、Rohff、Kühn 兄弟 2、Schulte & Feinberg《Babbitt》、Rome、Ron Miles、Ron Trent 3、Ronnie Foster、Rory Gallagher 2、Rosa Ponselle、Rosalyn Tureck、Rosanne Cash、Rose Royce 3）— r77（claude/desc-rewrite-r77）
+
+- 研究：3 支 Sonnet，WebSearch 12＋12＋15＝39 次；none 0。AllMusic、Pitchfork、Gramophone、Naxos、Presto、AllAboutJazz 等 403。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Rohff（Sefronia 2001 樂評：題材轉向嫉妒、冒險、當父親；Manu Key 全程監製、DJ Mehdi 等；電子與 DJ Maître 傳統兩路）→ story、sound ok；Casadesus 23 & 24（MusicWeb：K.488 約 1959 年 Columbia Symphony）；Rome（Debaser：轉向 Cohen／Cave 唱作人路線的起點）；Rosanne Cash（維基樂手：Steuart Smith 電吉他與尼龍弦吉他、O'Connor 曼多拉、Tench 鍵盤）→ sound ok；Tureck Partitas 聲音補查無可用來源（raygum 商品頁抓不到原文）。**薄寫上線**：Casadesus 23 & 24、Dúrcal 故事與聲音、Kühn 兩張、Rome、Tureck 聲音、Cash 聲音。
+- 事實裁定：Casadesus 17 & 23 是 1956 年米蘭 RAI／Previtali 廣播現場（非 Medici 科隆 Jochum 版），不寫叔叔 Marius；23 & 24 不寫確切年月、2001 合輯、K.365；Dúrcal 不寫一個月百萬、〈Fue un placer conocerte〉非首次合作；Ron Trent《Altered States》照實寫成 1990 年 Warehouse 十二吋〈The Afterlife〉的另一面曲子，不寫 Djax 再壓、Prescription 年份；Ponselle 寫 1928–29 Victor 錄音（卡單 1939 查無支持，未改 seed），不寫 Ponchielli／Spontini；Tureck 寫 1949–50 首錄，不寫 Gould 軼事；Car Wash 台灣通行片名查不到只用原名，單曲登頂不寫成專輯冠軍；Strikes Again 不寫 Gene Page、英國第 2、Big Break、LinnDrum；Irish Tour '74 不寫兩百萬張與錄音城市；Rohff 不寫科摩羅、Top 50、再壓；Rome 不寫 Karlsdorf、章名；Rodan 不寫成軍補人細節；Babbitt 曲名寫文字遊戲（Gann liner notes），不寫「覺得好笑」；Woodward 不寫目錄號與發行年（EMI 1973／Unicorn 1979 兩說）。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 9 張，改動檔 `review-rw-153.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Robert Hood《Internal Empire》 | 「常被視為第一張配得上 minimal 之名的 techno 專輯」→「常被視為他極簡主張最完整的呈現」 | 前者只有 RA 一家；後者 AllMusic、Jake Cole 兩家 |
+| Roc Marciano《Reloaded》 | 「像 1992 年的作品」→「像九〇年代初的作品」 | XXL 比喻性年份，避免讀成發行年 |
+| Kühn《Transfiguration》 | 刪「常被視為他們最好的唱片之一」 | 只有 Dusty Groove 一家 |
+| Rosanne Cash《King's Record Shop》 | 「常被視為女性主義的鄉村頌歌」→「被樂評形容為……」；刪「常被視為她最受評論肯定的作品」 | 各只有單一來源 |
+| Casadesus 2 張、Flack & Hathaway、Ron Trent《What Do the Stars Say to You》、Tureck | 第二句補《盤名》；為壓回 240 字刪「速度偏快」「斷奏聽得清楚」「慢板轉入升 F 小調」「〈Where Is the Love〉拿下葛萊美」「距上一張個人作十一年」「並親自混音」「本質上是手指技巧而非和弦式」等次要子句；「放棄取悅舞池，適合整張一次聽完」→「不為舞池而做」 | QA 無《》；字數 |
+
+其餘逐張四問無改，研究稿逐條對過：White Zombie 休團副業與 Clouser／Humphrey、廣播現場首發、一明一暗兩首協奏曲、主唱換人樂隊不換、同一晚兩個檔期與 Chris Dave、客廳錄音與窗外人群、俱樂部〈You've Got a Friend〉與 Wexler、拿掉鼓的兩小節循環、皮條客角色與 Knxwledge、西班牙歌手唱 ranchera、發酵分解的歌與 Bob Weston、作曲家在場與第二首奏鳴曲、暴力故事退場、圍牆與兄弟、六個鋼琴手勢、西班牙內戰與家族、父親病重與 Frisell／Moran、朋友臥室與 Depeche Mode 式弦樂、出道九年才出首張、疫情與 Ponty、DownBeat 的七〇年代 Blue Note 放克、找 Glover 離開硬搖滾形象、動亂中的貝爾法斯特、1892 後首度重演《Norma》、Town Hall 六週全巴哈、家暴題材與 Winwood 和聲、錄音早於開拍、〈Wishing on a Star〉與 quiet storm、男女主唱輪流。QA 殘留：Ron Trent〈Altered States〉無《》（實為十二吋上的曲子，照實用〈〉）。30 張前四字互異。
+
+### rw-153 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-153.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀前兩次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+
+## rw-154（30 張，經典度≥4：Rosemary Clooney、Roshan《Barsaat Ki Raat》、Rowland S. Howard、Roxette 2、Roy Hargrove、Roy Orbison、Royce da 5'9"、Rubinstein／Heifetz／Feuermann、Rubén González、Rudimentary Peni、Barshai《Op. 110a》、Rudolf Dašek、Kempe《Heldenleben》、Rudra、Rufus 2、Rufus Thomas、Ruhi Su、Run the Jewels 2、Run-D.M.C.、Ruth White、Ry Cooder、S.E. Rogie、S.L.A.C.K.、SAB、Sabine Meyer、Sabrina Carpenter、Sade）— r77
+
+- 研究：3 支 Sonnet，WebSearch 13＋13＋9＝35 次；none 只有 Dašek《Dialogy》sound（主線補回 thin）。AllMusic、Pitchfork、Gramophone、Metal Archives、Strad 403。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Dašek（magazinuni.cz：《Dialogy》總結他的雙人對話原則，搭檔 Stivín、Toto Blanke、Déczi、Růžička、Tony Scott、Günter Sommer、Velebný；1978《Rozhovory》）→ story ok、sound thin；Rags to Rufus（Soulfinger：陣容、Parker Jr. 節奏吉他、轟鳴貝斯與 clavinet 的〈Sideways〉、wah 吉他、Belfield 抒情歌）→ sound ok；S.L.A.C.K.（TROOP RECORDS 商品頁：第二張、更 RUFF、16Flip／仙人掌／Budamunky）→ story ok；Archduke（MusicWeb：百萬美元三重奏、Feuermann 1942 去世與 Piatigorsky 接替）。**薄寫上線**：Dašek 聲音、Archduke 聲音（只寫各自取向）、Barsaat Ki Raat 編制（dholak／拍手寫成 qawwali 慣例）、Mystery Girl 聲音、Ruhi Su、Rufus Featuring 故事、Sabine Meyer 故事。
+- 事實裁定：SAB 不是渡辺貞夫，是 1978 年大阪 Vanity Records 的十九歲樂手，大半獨力多軌疊錄（舊稿「一人包辦」不寫），「赴美後再無音訊」只出自廠牌文案、不寫；Barsaat Ki Raat 不寫「事前取得同意」、曲長；Mystery Girl 不寫行程擱置、不寫發行年（卡單 1988、實為 1989 發行，未改 seed）；Roxette 不寫 McCartney 訪談、首播與奪冠時間；Teenage Snuff Film 不寫廠牌（Reliant／Shock 兩說）、ARIA 榜位；Rubén González 錄於 1996 年 4 月（舊稿 3 月錯）；Barshai 是 DG／COE，不寫錄音地點月份；Kempe 是 1972 年 Lukaskirche、Peter Mirring 獨奏，不寫《Macbeth》；Rudra 不寫廠牌與曲數；Death Church 不寫折頁與筆尖；Rufus 不寫「10 月改掛名」與「掛名同字」；Ruhi Su 年份 1972／1973 兩說不寫，不寫 İmece 編號；RTJ4 全張 El-P 製作、Homme 只共同製作一首；RTJ3 不寫提前與原訂日、助選；Sabine Meyer 是 1990 EMI／Vonk／Staatskapelle Dresden，K.622 用 basset clarinet 重建版，不寫「七年後」「單簧管戰爭」；Sabrina Carpenter 不寫「首張前十」「蟬聯三週」；Sade 不寫〈Mermaid〉描述與 Pitchfork 分數。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 7 張，改動檔 `review-rw-154.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Run-D.M.C.《King of Rock》 | 鉤子「饒舌歌手自稱搖滾之王，在當年相當誇張。」→「一組紐約饒舌團體，把專輯取名為搖滾之王。」 | 「相當誇張」是評斷，無出處 |
+| S.L.A.C.K.《WHALABOUT?》 | 刪「限量作品 在」多餘空格 | 格式 |
+| SAB《Crystallization》 | 鉤子「錄完這張唯一的專輯，就去了美國，此後再無音訊」→「只留下這一張專輯」 | 赴美與失聯只出自 EM Records 文案，未獨立查證 |
+| Rowland S. Howard《Teenage Snuff Film》 | 「常被視為他的代表作」→「被視為」 | 只有 Bandcamp Daily 一家 |
+| Royce da 5'9"《Book of Ryan》 | 「常被視為他最私人的一張」→「他事前就說會是非常私人的作品」 | 「最私人」只有 DJBooth；改用 Vibe 訪談本人說法 |
+| Rudimentary Peni《Death Church》 | 「常被視為龐克史上影響最深的唱片之一」→「後來 Neurosis 等樂團都把他們列為影響來源」；刪「多是沉重中速」、「歌一首接一首」→「歌與歌之間」壓回 240 字 | 只有 Maximum Rocknroll 一家；改用 Guardian 訪談 |
+| Barshai《Op. 110a》 | 「常被視為此曲的參考錄音」→「也被稱為」 | 只有 ClassicsToday 一家 |
+
+其餘逐張四問無改，研究稿逐條對過：紐約伴奏與洛杉磯疊錄、Khayyam 不肯改編 qawwali 與 Fateh Ali Khan、Mick Harvey 與弦樂、拒絕搬去洛杉磯與斯德哥爾摩十一個月、甩掉現場樂團聲音與八個數位小鼓、取悅聽眾的硬咆勃與弱音器、車庫寫〈You Got It〉與 Wilburys 並行、兒子寫父親報告與 Glasper、百萬美元三重奏、錄音排程後還在彈與 descarga、鈸聲蓋進下一擊與 Blinko 吉他、墓誌銘與 DSCH、一次一位搭檔、德勒斯登起步與 Mirring、內心戰場與 911、問星座與 talk box、R&B 冠軍六週與 Maiden／Watson、孟德爾頌婚禮進行曲與 mod 族、歌劇男低音與入獄、警暴抗議與 El-P 鼓迴圈、友誼與崩塌、Larry Smith 與 Yellowman、自譯波特萊爾與去人性化人聲、Earl Hines 與 reggae 改編、palm-wine 與約德爾、PUNPEE 弟弟與鬆垮打擊、kosmische、basset clarinet 低音域、短戀標題與 Mellotron、錢買不到的奢侈品與程式鼓。QA 0 問題；30 張前四字互異。
+
+### rw-154 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-154.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀前三次 0/30、約一分半後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r77）WebSearch 合計 83 次（研究層 rw-153 39、rw-154 35，主線 9）。
 ## rw-151（30 張，經典度≥4：Rainbow、Ralph Peterson、Rammstein 2、Ramnad Krishnan、Ramsey Lewis、Rangers、Rank and File、Raphael Saadiq、Ras Kass、Rasmee Isan Soul、Raspberries、Ratt、Ravi Shankar 3、Raw Material、Ray Barretto 2、Ray Lema、Ray Lynch、RAYE、Reba McEntire、Rebecca Clarke《Viola Sonata》、RHCP、Red Velvet 2、Redbone、Redman 2）— r76（claude/desc-rewrite-r76）
 
 - 研究：3 支 Sonnet，WebSearch 13＋11＋9＝33 次；none 0。AllMusic、Discogs、Progarchives、Sputnik 多頁 403；Bangkok Post、Rolling Stone 付費牆或轉址。

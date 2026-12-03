@@ -197,8 +197,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-150 | 經典度≥4（Queen … Rahsaan Roland Kirk） | 30 | r75 | ✅ 上線 30（前台 30；無留置；主線補查 Sholay、Raekwon、Volunteered Slavery；Greatest Hits、1942 聲音，All Hail the Queen、Yaadon、Shalimar、Podger、Lupu、Má vlast 故事，Ferrell、Rae & Christian 薄寫；Burman 五部只用原片名；CURATED 0） |
 | rw-151 | 經典度≥4（Rainbow … Redman） | 30 | r76 | ✅ 上線 30（前台 30；無留置；主線補查 Sundown；V、Long Live Rock 'n' Roll、Sehnsucht、Sounds of India、Nangadeef、Reba 薄寫；Clarke《Viola Sonata》作品卡只寫作品；CURATED 0） |
 | rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | r76 | ✅ 上線 30（前台 30；無留置；主線補查 Ripple、Rita Marley、Trip；lust、Rheingold、Gurre-Lieder、Cherubini、Hoffmann、Ringo、Rivermaya 2 等聲音薄寫；Ripple 是 GRC 非 Salsoul；CURATED 0） |
-| rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | | |
-| rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | | |
+| rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | r77 | ✅ 上線 30（前台 30；無留置；主線補查 Rohff、Casadesus 23 & 24、Rome、King's Record Shop；Casadesus 23 & 24、Dúrcal、Kühn 2 張、Rome、Tureck 薄寫；Ron Trent〈Altered States〉實為十二吋上的曲子；Ponselle 卡單年 1939 實為 1928–29 錄音（未改 seed）；CURATED 0） |
+| rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | r77 | ✅ 上線 30（前台 30；無留置；主線補查 Dašek《Dialogy》、Rags to Rufus、WHALABOUT?、Archduke；Dašek、Archduke、Ruhi Su、Barsaat Ki Raat、Mystery Girl 薄寫；SAB 非渡辺貞夫；Mystery Girl 卡單年 1988 實為 1989 發行（未改 seed）；CURATED 0） |
 | rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | r78 | ✅ 上線 30（前台 30；無留置；主線補查 Sadistics、Accardo、Mangwana、Samara Joy；Sandy Harless 三塊、Blacks' Magic、Very Necessary 聲音、Accardo／Rivers／Samara Joy／Brugnolini／Fabio／SBB 2／Scolohofo 故事薄寫；Sadistics 不寫灰田勝彥、McCoy 是替 Jarvis Cocker 開場；CURATED 0） |
 | rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | r78 | ✅ 上線 30（前台 30；無留置；主線補查 Shakkazombie；Shakkazombie、Seringai、Seke Molenga、Shalamar、Shai Maestro 聲音、Celibidache 2 薄寫；Joplin 定為 2011 Benjamin 版、Koussevitzky 定為 1943／44 廣播合輯、Gainsbourg 是彙編；CURATED 0） |
 | rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | r79 | ✅ 上線 30（前台 30；無留置；主線補查 Cherkassky、Shironamhin、SIANspheric、Sheila on 7、Silent Scream；Silent Scream 薄寫 150、Shironamhin／SIANspheric／Victor Sessions／Silly Fools 3 張 聲音薄寫；CURATED 0） |
