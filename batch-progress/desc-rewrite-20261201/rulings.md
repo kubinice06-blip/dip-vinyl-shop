@@ -3417,3 +3417,30 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-144.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 30 秒後 14/30、再等約 20 秒 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r72）WebSearch 合計 80 次（研究層 rw-143 31、rw-144 37，主線 12）。
+
+## rw-155（30 張，經典度≥4：Sadistics、Sage Francis、Salt-N-Pepa 3、Accardo、Sam Dees、Sam Gopal、Sam Mangwana、Sam Rivers、Sam Smith、Samara Joy、Sampha、Sandra Wright、Brugnolini、Sandy Harless、Sara Bareilles、Sarah McCoy、Sarah Webster Fabio、Sathima Bea Benjamin、Saul Williams 2、Saves the Day、SBB 2、SBTRKT、ScHoolboy Q、Scientist 2、Scolohofo）— r78（claude/desc-rewrite-r78）
+
+- 研究：3 支 Sonnet，WebSearch 12＋13＋10＝35 次；none 0。AllMusic、Pitchfork、Tower、ProgArchives、Guardian、NME 403；Discogs API 401。
+- **主線補查**（WebSearch 7 次＋curl，facts 標【主線補查】）：Sadistics（Victor 復刻商品說明：RAJI 主唱、海盜主題概念盤、〈The Tokyo Taste〉〈香港戀歌〉；大映レコード：A 面海盜組曲、B 面 city pop）→ sound ok；Accardo（ClassicsToday：最好的完整錄音、後來的錄音少了銳氣；Gramophone：DG 類比錄音溫暖空間感）→ sound ok；Mangwana（Rumba on the River：加快倫巴、改唱法英語、拉哥斯約二十四小時錄三張）→ sound ok；Samara Joy（Stereophile：Paterson／Grasso 核心、McCallister 參與編曲；Sear Sound）→ sound ok。Blacks' Magic、Very Necessary、Sam Rivers 聲音評論查無新料。**薄寫上線**：Sandy Harless（三塊全薄，只用 Numero 文案）、Blacks' Magic 故事與聲音、Very Necessary 聲音、Accardo 故事、Sam Rivers 故事、Samara Joy 故事、Brugnolini 故事、Fabio 故事、SBB 2 與 Scolohofo 故事。
+- 事實裁定：Sadistics 海盜概念有 Victor 官方說明可寫，主唱寫 RAJI，灰田勝彥查無來源不寫，Roxy Music 開場屬 Mika Band 時期不寫；Accardo 不寫錄音月份、套裝片數、所用名琴；Sam Dees 十首原創但他只掛四首，不寫「全數自寫」；Mangwana 不寫 Mandjeku 團長，錄音地寫拉哥斯；Sam Rivers 不寫 Holland 拉大提琴（僅部落格）與發行年爭議、「形狀僵硬」無出處；Sandra Wright 錄音地只寫阿拉巴馬；Sampha 不寫評審時間、二度罹癌、榜位；Sarah McCoy 是替 Jarvis Cocker 開場、Gonzales 在台下（舊稿反）；Fabio 伴奏不寫「全是孩子」；Sathima 寫 1996 年出版；SBB《Welcome》不寫全唱英語、開場器樂、西德先發，《Pamięć》不寫「三年」；Scientist 錄音 Channel One、混音 King Tubby's，本名兩說不寫；SBTRKT 不寫藝名由來。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 11 張 26 處，改動檔 `review-rw-155.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Accardo《Paganini: Violin Concertos》 | 「這套是這位以帕格尼尼著稱的…」→「《Paganini: Violin Concertos》是這位…」；刪「對許多帕格尼尼愛好者仍是標竿」 | 補盤名（QA 無《》），壓字數 |
+| Mangwana《Sam Mangwana et l'African All Stars》 | 成軍與錄音兩句合併為「《…》是 Sam Mangwana 與阿比讓的 African All Stars 1978 年在拉哥斯錄下的專輯，樂手多是 Afrisa 老將，改多唱法語與英語」；鉤子「讓一群剛果樂手」→「讓剛果樂手」；「兩把交織的吉他」→「交織的吉他」；刪「約二十四小時錄出三張」（四步） | 補盤名，壓回 239 字 |
+| Sathima《A Morning in Paris》 | 補《A Morning in Paris》；刪「自己也唱了」「結果」「靠工程師私留的拷貝」 | 補盤名，壓字數 |
+| SBTRKT《SBTRKT》 | 「同名首張專輯」後補《SBTRKT》 | 補盤名 |
+| Scientist《Space Invaders》 | 「這是 King Tubby 的徒弟」→「《Scientist Meets the Space Invaders》是這位 King Tubby 的徒弟」；刪「這組聲音常被視為他那段時期最有辨識度的作品」；Wayne Wade 句縮短 | 補盤名；該評價研究稿無具名出處 |
+| Scientist《World Cup》 | 「這張 1982 年的 dub 專輯」→「《Scientist Wins the World Cup》是他 1982 年的 dub 專輯，」；刪「有時連貝斯也抽掉」「鋼琴與管風琴偶爾接過焦點」；「樂於想像擊敗前殖民宗主國」→「想像擊敗前宗主國」 | 補盤名、修語法、壓字數 |
+| Saul Williams《NiggyTardust!》 | 正文補盤名；刪「也嘲諷當代嘻哈」、Bowie 後的《Ziggy Stardust》、U2 翻唱一句、「願付者付 5 美元」 | 正文原本沒寫出盤名，補上後壓字數 |
+| Sam Rivers《Paragon》 | 「在五首曲子裡輪著換」→「在曲子之間輪著換」；「五首都是」→「曲子都是」 | 曲數雜項 |
+| Sam Smith《In the Lonely Hour》 | 鉤子「二十軌」→「二十層」 | QA 鉤子雜項詞「軌」 |
+| Fabio《Boss Soul》 | 「標題寫明是十二首詩配上…」→「副標寫明是配上…的詩」 | 曲數雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：海盜組曲與 city pop 兩面、十多位製作人配日記、自掌製作與穿插對話、課堂作業回敬 Doug E. Fresh 與〈Push It〉重發、男人被品頭論足與 Hurby 最後一次製作、首位錄齊六首與 Dutoit 總奏、disco 當道與 Rhodes 管風琴長笛、tabla 與 Lemmy fuzz、〈Sweet Mother〉與加快倫巴、三重奏輪換樂器與 loft jazz、二十層人聲與單戀、葛萊美雙獎與 Grasso 二重奏、母親病逝與 kora、Stax 擱置十五年、觀光局紀錄片配樂與 Carnini 管風琴、水族箱出資與 Numero、回嘴的〈Love Song〉與 Mellotron、Jarvis Cocker 暖場與 Gonzales 製作、Folkways 詩朗讀與康加、Ellington 的條件、父親講道錄音與 Rubin、Reznor 製作與免費下載、Weezer 與 Joni Mitchell 與十一天、Skrzek 包辦與 Minimoog、Roskilde 首支波蘭團與 Conny Plank、面具與 Sampha、蓋家庭錄音室與 Terrace Martin、Channel One／King Tubby's 兩段製程、世界盃想像。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-155）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-155.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 15 處。
