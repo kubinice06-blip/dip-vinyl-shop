@@ -199,16 +199,16 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-152 | 經典度≥4（Regina Spektor … Rivermaya） | 30 | | |
 | rw-153 | 經典度≥4（Rob Zombie … Rose Royce） | 30 | | |
 | rw-154 | 經典度≥4（Rosemary Clooney … Sade） | 30 | | |
-| rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | | |
-| rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | | |
-| rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | | |
-| rw-158 | 經典度≥4（Sinke Dûs … Sneaker Pimps） | 30 | | |
+| rw-155 | 經典度≥4（Sadistics … Scolohofo） | 30 | r78 | ✅ 上線 30（前台 30；無留置；主線補查 Sadistics、Accardo、Mangwana、Samara Joy；Sandy Harless 三塊、Blacks' Magic、Very Necessary 聲音、Accardo／Rivers／Samara Joy／Brugnolini／Fabio／SBB 2／Scolohofo 故事薄寫；Sadistics 不寫灰田勝彥、McCoy 是替 Jarvis Cocker 開場；CURATED 0） |
+| rw-156 | 經典度≥4（Scorpions … Sharon Jones & The Dap-Kings） | 30 | r78 | ✅ 上線 30（前台 30；無留置；主線補查 Shakkazombie；Shakkazombie、Seringai、Seke Molenga、Shalamar、Shai Maestro 聲音、Celibidache 2 薄寫；Joplin 定為 2011 Benjamin 版、Koussevitzky 定為 1943／44 廣播合輯、Gainsbourg 是彙編；CURATED 0） |
+| rw-157 | 經典度≥4（She & Him … Singers & Players） | 30 | r79 | ✅ 上線 30（前台 30；無留置；主線補查 Cherkassky、Shironamhin、SIANspheric、Sheila on 7、Silent Scream；Silent Scream 薄寫 150、Shironamhin／SIANspheric／Victor Sessions／Silly Fools 3 張 聲音薄寫；CURATED 0） |
+| rw-158 | 經典度≥4（Sinke Dûs … Sneaker Pimps） | 30 | r79 | ✅ 上線 30（前台 30；無留置；主線補查 Skepticism、Deep Frieze、Slot Machine《Cell》；Slam 薄寫 176、Sinke Dûs 聲音薄寫；CURATED 0） |
 | rw-159 | 經典度≥4（Snoh Aalegra … Spice Girls） | 30 | | |
 | rw-160 | 經典度≥4（Spin Doctors … Steve Lacy） | 30 | | |
-| rw-161 | 經典度≥4（Steve Lacy … Super Besse） | 30 | | |
-| rw-162 | 經典度≥4（Super Cat … Syrius） | 30 | | |
-| rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | | |
-| rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | | |
+| rw-161 | 經典度≥4（Steve Lacy … Super Besse） | 30 | r81 | ✅ 上線 30（前台 30；無留置；主線補查 Straight Horn、Joker、Gemini Rights、Melt、Styx 2、sugar plant、Super Besse、Substantial；Straight Horn 故事、Duur／Paradise Theatre／Substantial／Gin Diaries 聲音薄寫；CURATED 0） |
+| rw-162 | 經典度≥4（Super Cat … Syrius） | 30 | r81 | ✅ 上線 30（前台 30；無留置；主線補查 Sylvester、Cadogan；Pelarian、Synopsis 薄寫，Cadogan、Syleena 等聲音薄寫；寫作層 12 張漏《》主線補；CURATED 0） |
+| rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Tashi、Tatevik、Tanzmuzik；SPA、T.S.O.L.、Tammy 2、Tank、Tappa Zukie in Dub、Tatevik 等薄寫；CURATED 0） |
+| rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Eye in the Sky、The Adverts；Pendergrass 3 張故事、Testament 2 張聲音、Tete、Tha Blue Herb 薄寫；Adverts 製作人更正 John Leckie；CURATED 0） |
 | rw-165 | 經典度≥4（The Alan Skidmore Quintet … The Brothers Johnson） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Flying Start；Skidmore 聲音、Flying High／Lemon of Pink／Light Up the Night／Right on Time 故事、Look Out for #1 聲音薄寫；CURATED 0） |
 | rw-166 | 經典度≥4（The Budos Band … The Crusaders） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Budos、Candy-O、Carpenters、Party Music、Clovers；Budos／Carpenters／Charlottes／Surrender／A Lonely Man／CJQ／Crusaders 故事、Cadillacs 聲音、Clovers 薄寫；長盤名 3 張補《》壓字數；Caravans 卡單 genre 疑誤（rock→gospel，未改）；CURATED 0） |
 | rw-167 | 經典度≥4（The Crystals … The Everly Brothers） | 30 | | |

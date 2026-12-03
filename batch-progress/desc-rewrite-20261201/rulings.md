@@ -3473,3 +3473,210 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-166.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 16 處。
 - 本工作階段（r83）WebSearch 合計約 58 次（研究層 rw-165 25、rw-166 26，主線 7）。
+## rw-155（30 張，經典度≥4：Sadistics、Sage Francis、Salt-N-Pepa 3、Accardo、Sam Dees、Sam Gopal、Sam Mangwana、Sam Rivers、Sam Smith、Samara Joy、Sampha、Sandra Wright、Brugnolini、Sandy Harless、Sara Bareilles、Sarah McCoy、Sarah Webster Fabio、Sathima Bea Benjamin、Saul Williams 2、Saves the Day、SBB 2、SBTRKT、ScHoolboy Q、Scientist 2、Scolohofo）— r78（claude/desc-rewrite-r78）
+
+- 研究：3 支 Sonnet，WebSearch 12＋13＋10＝35 次；none 0。AllMusic、Pitchfork、Tower、ProgArchives、Guardian、NME 403；Discogs API 401。
+- **主線補查**（WebSearch 7 次＋curl，facts 標【主線補查】）：Sadistics（Victor 復刻商品說明：RAJI 主唱、海盜主題概念盤、〈The Tokyo Taste〉〈香港戀歌〉；大映レコード：A 面海盜組曲、B 面 city pop）→ sound ok；Accardo（ClassicsToday：最好的完整錄音、後來的錄音少了銳氣；Gramophone：DG 類比錄音溫暖空間感）→ sound ok；Mangwana（Rumba on the River：加快倫巴、改唱法英語、拉哥斯約二十四小時錄三張）→ sound ok；Samara Joy（Stereophile：Paterson／Grasso 核心、McCallister 參與編曲；Sear Sound）→ sound ok。Blacks' Magic、Very Necessary、Sam Rivers 聲音評論查無新料。**薄寫上線**：Sandy Harless（三塊全薄，只用 Numero 文案）、Blacks' Magic 故事與聲音、Very Necessary 聲音、Accardo 故事、Sam Rivers 故事、Samara Joy 故事、Brugnolini 故事、Fabio 故事、SBB 2 與 Scolohofo 故事。
+- 事實裁定：Sadistics 海盜概念有 Victor 官方說明可寫，主唱寫 RAJI，灰田勝彥查無來源不寫，Roxy Music 開場屬 Mika Band 時期不寫；Accardo 不寫錄音月份、套裝片數、所用名琴；Sam Dees 十首原創但他只掛四首，不寫「全數自寫」；Mangwana 不寫 Mandjeku 團長，錄音地寫拉哥斯；Sam Rivers 不寫 Holland 拉大提琴（僅部落格）與發行年爭議、「形狀僵硬」無出處；Sandra Wright 錄音地只寫阿拉巴馬；Sampha 不寫評審時間、二度罹癌、榜位；Sarah McCoy 是替 Jarvis Cocker 開場、Gonzales 在台下（舊稿反）；Fabio 伴奏不寫「全是孩子」；Sathima 寫 1996 年出版；SBB《Welcome》不寫全唱英語、開場器樂、西德先發，《Pamięć》不寫「三年」；Scientist 錄音 Channel One、混音 King Tubby's，本名兩說不寫；SBTRKT 不寫藝名由來。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 11 張 26 處，改動檔 `review-rw-155.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Accardo《Paganini: Violin Concertos》 | 「這套是這位以帕格尼尼著稱的…」→「《Paganini: Violin Concertos》是這位…」；刪「對許多帕格尼尼愛好者仍是標竿」 | 補盤名（QA 無《》），壓字數 |
+| Mangwana《Sam Mangwana et l'African All Stars》 | 成軍與錄音兩句合併為「《…》是 Sam Mangwana 與阿比讓的 African All Stars 1978 年在拉哥斯錄下的專輯，樂手多是 Afrisa 老將，改多唱法語與英語」；鉤子「讓一群剛果樂手」→「讓剛果樂手」；「兩把交織的吉他」→「交織的吉他」；刪「約二十四小時錄出三張」（四步） | 補盤名，壓回 239 字 |
+| Sathima《A Morning in Paris》 | 補《A Morning in Paris》；刪「自己也唱了」「結果」「靠工程師私留的拷貝」 | 補盤名，壓字數 |
+| SBTRKT《SBTRKT》 | 「同名首張專輯」後補《SBTRKT》 | 補盤名 |
+| Scientist《Space Invaders》 | 「這是 King Tubby 的徒弟」→「《Scientist Meets the Space Invaders》是這位 King Tubby 的徒弟」；刪「這組聲音常被視為他那段時期最有辨識度的作品」；Wayne Wade 句縮短 | 補盤名；該評價研究稿無具名出處 |
+| Scientist《World Cup》 | 「這張 1982 年的 dub 專輯」→「《Scientist Wins the World Cup》是他 1982 年的 dub 專輯，」；刪「有時連貝斯也抽掉」「鋼琴與管風琴偶爾接過焦點」；「樂於想像擊敗前殖民宗主國」→「想像擊敗前宗主國」 | 補盤名、修語法、壓字數 |
+| Saul Williams《NiggyTardust!》 | 正文補盤名；刪「也嘲諷當代嘻哈」、Bowie 後的《Ziggy Stardust》、U2 翻唱一句、「願付者付 5 美元」 | 正文原本沒寫出盤名，補上後壓字數 |
+| Sam Rivers《Paragon》 | 「在五首曲子裡輪著換」→「在曲子之間輪著換」；「五首都是」→「曲子都是」 | 曲數雜項 |
+| Sam Smith《In the Lonely Hour》 | 鉤子「二十軌」→「二十層」 | QA 鉤子雜項詞「軌」 |
+| Fabio《Boss Soul》 | 「標題寫明是十二首詩配上…」→「副標寫明是配上…的詩」 | 曲數雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：海盜組曲與 city pop 兩面、十多位製作人配日記、自掌製作與穿插對話、課堂作業回敬 Doug E. Fresh 與〈Push It〉重發、男人被品頭論足與 Hurby 最後一次製作、首位錄齊六首與 Dutoit 總奏、disco 當道與 Rhodes 管風琴長笛、tabla 與 Lemmy fuzz、〈Sweet Mother〉與加快倫巴、三重奏輪換樂器與 loft jazz、二十層人聲與單戀、葛萊美雙獎與 Grasso 二重奏、母親病逝與 kora、Stax 擱置十五年、觀光局紀錄片配樂與 Carnini 管風琴、水族箱出資與 Numero、回嘴的〈Love Song〉與 Mellotron、Jarvis Cocker 暖場與 Gonzales 製作、Folkways 詩朗讀與康加、Ellington 的條件、父親講道錄音與 Rubin、Reznor 製作與免費下載、Weezer 與 Joni Mitchell 與十一天、Skrzek 包辦與 Minimoog、Roskilde 首支波蘭團與 Conny Plank、面具與 Sampha、蓋家庭錄音室與 Terrace Martin、Channel One／King Tubby's 兩段製程、世界盃想像。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-155）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-155.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 15 處。
+
+## rw-156（30 張，經典度≥4：Scorpions、Joplin《Treemonisha》、Scratch Acid、Screaming Trees、Sean Paul、Sebadoh、SEED Ensemble、Seefeel 2、Seke Molenga & Kalo Kawongolo、Semisonic、Sephiroth、Gainsbourg、Koussevitzky、Celibidache 2、Seringai、Severed Heads、Sezen Aksu、Shabaka and the Ancestors、Shai Maestro、Shakira、Shakkazombie、Shalamar、Sham 69、shame、Shamek Farrah、Shape of Despair、Shark Move、Sharon Jones）— r78
+
+- 研究：3 支 Sonnet，WebSearch 11＋11＋13＝35 次；none 只有 Shakkazombie sound（主線補回 thin）。Pitchfork、AllMusic、Rolling Stone、Tower、NPR、Quietus、Jazzwise 讀不到；Discogs API 401。
+- **主線補查**（WebSearch 1 次＋curl，facts 標【主線補查】）：Shakkazombie（Apple Music 編輯介紹：Tsutchie 音響空間感的 track 配兩位饒舌手直白的饒舌、〈虹〉〈共に行こう〉被評為九〇年代後半經典；ガジェット通信：流行與驚險兼具、開場帶恐怖片感）→ sound thin。**薄寫上線**：Shakkazombie、Seringai、Seke Molenga 聲音、Shalamar 與 Shai Maestro 聲音、Celibidache 兩張（聲音寫成他慕尼黑時期的整體風格）、Severed Heads／Scratch Acid／Screaming Trees 故事、Sebadoh 故事。
+- 事實裁定：Joplin 卡定為 2011 Rick Benjamin／Paragon Ragtime Orchestra 版（十一件樂器加鋼琴），不是 Schuller 1975，不寫 1915 Harlem 試唱；Seefeel《Sol.Hz》是 2026 Warp 版，不是 1996《(Ch-Vox)》，《Succour》「近 Aphex Twin」是 2017 追溯說法不寫；SEED 寫水星獎入圍、不寫 Langston Hughes；Seke Molenga 不寫 Boris Gardiner；Sebadoh 不寫 Albini 製作與 Tim O'Heir（早期在 Albini 家與 Bob Weston 錄、Fort Apache 完成）；Sean Paul 不寫〈Temperature〉冠軍與 Damian Marley；Screaming Trees 不寫 Pickerel 錄音期間離團（1991 已離團）；Gainsbourg《Bonnie and Clyde》寫成兩人各自曲目的彙編、標題曲唯一新歌（舊稿「合作單曲首度彙整」錯）；Koussevitzky 卡定為 1943《展覽會之畫》＋1944 Bartók 廣播錄音合輯（卡單 1944 對應 Bartók），寫兩部委託作，聲音照實寫音質差與刪節；Celibidache 不寫 EMI 1998 First Authorized Edition（查無），第 8 號錄音地寫 Herkulessaal（舊稿 Gasteig 屬第 4 號）；Seringai 樂迷稱號寫 Serigala Militia，不寫 Arian13 編輯、封面、廠牌、發行日；Sephiroth 不寫 1990 創立、Nightland、自包人聲；Severed Heads 製作是樂團與 Topsy Keevil，不寫 Ellard 一人包辦；Sezen Aksu 只寫 1991，不寫八首編曲、亞美尼亞裔、小麻雀、四千萬張；Shabaka 寫約翰尼斯堡、一天錄完；Shark Move 的 Bhagu Ramchand 是出資者；Shakira 鑽石是哥倫比亞銷售認證；Shamek Farrah 不寫〈Umoja Suite〉聲音（Norman Person 作曲）；Shakkazombie 不寫 Dabo、Macka-Chin、Suiken 客串。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 3 張 3 處，改動檔 `review-rw-156.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Screaming Trees《Sweet Oblivion》 | 刪「最後在美國賣出約 30 萬張」 | 銷量雜項 |
+| Shalamar《Friends》 | 刪「專輯拿下美國 R&B 榜冠軍、英國第 6 名」 | 榜位雜項，鉤子已交代英國大賣 |
+| Celibidache《Bruckner 4 (Munich 1988)》 | 刪「常被視為他慕尼黑錄音裡最出色的一場」（補句號） | 研究稿只有 MusicWeb 單篇說「很可能是皇冠上的寶石」，「常被視為」過度 |
+
+其餘逐張四問無改，研究稿逐條對過：Meine 聲帶手術與 Dokken 代唱、Benjamin 重做配器與散拍合唱、Cobain 日記與阿拉伯風吉他、Fleming 拿掉 wah-wah、牙買加錄音與更硬的舞廳節拍、Gaffney 離團與 Bob Fay、慶祝年輕黑人英國人與 Grenfell、太陽加電與啄木鳥老樹、無合成器與 ASR-10 取樣、剛果歌手到 Black Ark、六十多首與 Nick Launay 拼接、開羅冰島現場錄音與 dark ambient／industrial 起伏、Bonnie Parker 的詩與彙編、Ravel 配器委託與戰時廣播音質、唱片傳不出現場與極慢速度、檔案庫擱置近四十年與 Herkulessaal、樂迷以盤名自稱與 high octane rock、錄音帶循環配合成器流行、九〇年代土耳其流行起點與 kemençe／kanun、約翰尼斯堡一天錄完與 Mseleku、卡瓦菲〈伊薩卡〉、十萬美元預算與 Neruda、Tsutchie 空間感、body-popping 與 Leon Sylvers III、Oi! 大合唱與現場／錄音室兩半、南倫敦 post-punk、Pharoah Sanders 並列與 Q-Tip 取樣、長笛與無詞女聲、蘇哈托時代私壓與假聲、Daptone 全類比與福音靈魂。QA 0 問題；30 張前四字互異。
+
+### 上線（rw-156）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-156.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success。首讀 0/30、約一分鐘後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。onboarding manifest 同步 14 處。
+- 本工作階段（r78）WebSearch 合計 78 次（研究層 rw-155 35、rw-156 35，主線 8）。
+
+## rw-163（30 張，經典度≥4：System of a Down、Sztywny Pal Azji、Tellier、Mendes & Brasil '66、T-Bone Walker、T. Rex、T.I. 2、T.S.O.L.、Ta-ku 2、Tabu Ley、Tacoma Radar、Tad、Dameron、Taking Back Sunday、Talib Kweli、Talulah Gosh、Tamam Shud、Tamikrest、Tammy Wynette 2、Tank、Tanzmuzik、Tappa Zukie 2、Taraf de Haïdouks、Tarnation、Tashi、Tatevik Oganesyan）— r82（claude/desc-rewrite-r82）
+
+- 研究：3 支 Sonnet，WebSearch 11＋14＋12＝37 次；none：Tashi sound、Tatevik sound（主線補回）。AllMusic、Pitchfork、Rolling Stone、Gramophone、Sterns、Milesago、NPR 403／503；Discogs API 401。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Tashi（The Tech 2009 Agarwala：成熟熱情、專注動機與細節、Alex Ross 推薦；維基：Serkin 依「聲音色彩」照原編制組團）→ sound thin；Tatevik《Day Dream》（MusicBrainz release 786adeb6：一面 Igor Bril 爵士樂團、另一面 Tiit Paulus 吉他／Mikael Zakarian 鋼琴加 Taavo Remmel 低音提琴）→ what ok、sound thin；Tanzmuzik（Newtone 商品頁聲音、OYE 再發行介紹、Sony Music Japan 目錄頁：1993 組成、關西即興 LIVE、Rising High 的 Caspar Pound）→ story ok。Sztywny Pal Azji、Dameron、Tammy 聲音補搜無新料。**薄寫上線**：Sztywny Pal Azji 故事與聲音、T.S.O.L. 聲音、Tabu Ley 故事、Tacoma Radar 故事、Dameron 故事、Tammy 2 張聲音（只寫 Sherrill 手法層級與標題曲樂手）、Tank、Tanzmuzik 聲音、Tappa Zukie in Dub、Tarnation 故事、Tashi 聲音、Tatevik。
+- 事實裁定：Tellier「家庭／政治／性」自述與「幾乎是 Guy-Man 做的」查無原話不寫；Mendes 舊稿 Nesuhi Ertegun 疑誤不寫；T.S.O.L.「只壓 1000 張」、SPA「榜上 28 週」無出處不寫；Toxicity 亞美尼亞元素只寫 Rubin 的民俗舞蹈節奏與〈Der Voghormia〉；The Slider Flo & Eddie 只取假聲和聲；Tacoma Radar 錄音在 Blantyre 不寫地點；Talib Kweli「班底全換」、TBS「定義長島 emo」、Talulah Gosh fuzz、Tank 自製三首不寫；Tappa Zukie in Dub 不寫 King Tubby 本人混音（混音 Philip Smart）、不寫年份；Taraf《Band of Gypsies》是與 Kočani Orkestar 同台的布加勒斯特現場錄音；Tarnation 重做曲數寫「數首」；Tatevik 舊稿外號與錄音年不寫。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 14 張 18 處，改動檔 `review-rw-163.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| T.S.O.L.《Dance with Me》 | 「常被認為替 Misfits 等團鋪了路」→「也被看作…」 | 只有 AllMusic 一家 |
+| Ta-ku《25 Nights for Nujabes》 | 刪「原版只出 CD，後來才正式發行數位與黑膠。」 | 版本雜項；黑膠無出處 |
+| Tad《8-Way Santa》 | 「常被視為 Tad 最傳統 grunge 的一張」→「是 Tad 作品中最接近傳統 grunge 的一張」 | 只有 PopMatters（搜尋摘要） |
+| Dameron《The Magic Touch》 | 「常被視為他最接近決定版的錄音」→「它被評為…」 | 只有 AllMusic 一家 |
+| Taking Back Sunday | 第二句「這是…常出現在 emo 名盤榜上」→「《Tell All Your Friends》是…」；刪「對打式的人聲旋律更近 Braid」 | 補盤名、壓字數 |
+| Tamam Shud | 第二句補《Goolutionites and the Real People》；「常被列為」→「被視為」 | 補盤名；只有 Ian McFarlane |
+| Tamikrest《Chatma》 | 「這是」→「《Chatma》是」；刪「歌詞寫女性的苦難與韌性」 | 補盤名；與鉤子重複 |
+| Tammy《Stand by Your Man》 | 鉤子「二十分鐘的休息」→「短暫休息」；第二句補盤名、刪單曲發行經過 | QA 鉤子雜項詞；補盤名 |
+| Tanzmuzik《Sinsekai》 | 鉤子「常被視為日本 techno 的基石之一」→「2025 年再發時被稱作…」；刪末句重發 | 出處是再發行商文案 |
+| Tappa Zukie《MPLA》 | 鉤子刪「十首」 | 曲數雜項 |
+| Tappa Zukie in Dub | 刪「它被視為牙買加最好的 dub 唱片之一」 | 只有唱片行搜尋摘要（403） |
+| Tashi | 刪「長期在版」；「常被視為後來許多錄音的出發點」→「後來成為這首曲子常被推薦的一版錄音」 | 搜尋摘要；原評論是「似乎」 |
+
+其餘逐張四問無改，研究稿逐條對過：Rubin 聽到民俗舞蹈節奏與 drop C／西塔琴、海濱步道彈唱與 Trójka 2014 票選、性感不低俗與 Guy-Man 製作、Lani Hall 疊錄與名人堂、波士頓詩人製作與 Dibango、三天十八首與 Hi-Watt、《ATL》原聲擴成專輯、候審寫歌與〈Paper Planes〉、左翼轉 B 級恐怖片、25 晚與 Seba Jun、每天一首與 Dilla 手法、奧林匹亞劇院 1970、兩年後才發與 Numero 重發、Vig 要 Doyle 開口唱、大編制重整舊曲與三支長笛、雙主唱接唱與 breakdown、Quality 藏著姓與 Savion Glover、Pastels 徽章、污染者與反污染者、姊妹與 Songlines Award、恨沒寫出標題曲與四天錄成、Pete Drake／Jerry Kennedy 前奏、家長警告與葛萊美提名、Rising High 與 Aphex Twin、conscious 題材與 steppers、Musical Intimidators 與 Philip Smart、Kočani 同台與不規則拍子、喬治亞教堂與 4AD、為一首曲子組團、兩面不同編制。Tashi 全文無《》（盤名是曲名）照前例。QA 0 問題；30 張前四字互異。
+
+### rw-163 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-163.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 19 處。
+
+## rw-164（30 張，經典度≥4：Tavares、Tears for Fears 2、Teddy Edwards、Teddy Pendergrass 4、Teddy Wilson、Teebs、Teena Marie、Teenage Fanclub、Telefon Tel Aviv、Television Personalities 2、Temple of the Dog、Blanchard《Requiem for Katrina》、Terence Trent D'Arby、Carrington & Social Science、Riley《Cadenza on the Night Plain》、Testament 2、Tete Montoliu、Tha Blue Herb、Thad Jones、Thad Jones & Mel Lewis、Thandi Ntuli、The Adverts、Alan Parsons Project 2）— r82
+
+- 研究：3 支 Sonnet，WebSearch 8＋11＋9＝28 次；none 0。AllMusic、Pitchfork、Penny Black、Tower 403／503。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：Eye in the Sky（Louder／Prog：Woolfson 在腦中寫完再上鋼琴、Walkman demo；〈Children of the Moon〉12 弦吉他改合成器、Chris Rainbow 層疊和聲；錄音室團體不巡演）→ story ok；The Adverts（維基：Abbey Road、John Leckie、Jane Suck 取盤名、陣容）→ story ok。其餘 thin（Tavares、Teddy Edwards、Pendergrass 3 張故事；TVP 2 張、TTD 故事；Testament 2 張、Tete、Tha Blue Herb 聲音；Thad Jones 故事）研究層已逐項查過必查清單，**薄寫上線**。
+- 事實裁定：《Teddy》泰迪熊與內衣、《Life》與 Isley Brothers 同台與發行日、Teebs 滑板意外與年齡、Teddy Wilson「1935 年十四面」、TFC Simtek 賽車封面、Telefon Tel Aviv 兒時臥室、TVP 唸 Syd Barrett 住址、TTD 葛萊美與「三天一百萬張」、Riley 題獻與〈G Song〉拍號、Testament「逼近金唱片」與 Headbangers Ball、Consummation「輸給 Bitches Brew」、Thandi「一半 2016 一半 2017」「89 分鐘」、Eye in the Sky 專輯榜位與公牛隊、I Robot 標題逗號／榜位／銷量／封面——查無出處不寫；《The Hurting》不套 Fairlight／LinnDrum（下一張的器材）；《TP》不寫 Gamble & Huff（兩說衝突）；The Adverts 製作人是 John Leckie（舊稿 Tom Newman 錯），〈Gary Gilmore's Eyes〉原版未收、寫成專輯外單曲；Riley 廠牌不寫（研究稿 Gramophone 疑 Gramavision 誤記）；I Robot vocoder 在〈The Naked Robot〉。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 10 張 13 處，改動檔 `review-rw-164.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Teddy Wilson | 「常被視為他狀態正好的錄音」→「他的狀態正在巔峰」 | 只有 AllMusic Yanow |
+| Teenage Fanclub《Grand Prix》 | 刪「十三首」 | 曲數雜項 |
+| TVP《And Don't the Kids Just Love It》 | 鉤子改「Creation Records 的起點，Alan McGee 說是……」 | 前四字與 Alan Parsons Project 撞 |
+| TVP《Mummy Your Not Watching Me》 | 「常被視為」→「被視為」 | 只有 McRobbie |
+| Temple of the Dog | 第二句補盤名；刪「一起紀念 1990 年過世的 Wood」 | 補盤名、與鉤子重複、壓字數 |
+| Carrington《Waiting Game》 | 第二句補盤名；「饒舌與念詞疊在 Aaron Parks 重複的鋼琴」→「饒舌疊在 Aaron Parks 的鋼琴」 | 補盤名、壓字數 |
+| Riley《Cadenza on the Night Plain》 | 第二句補盤名、刪錄音年；刪「分成十三段的」 | 補盤名；段數雜項 |
+| Thad Jones《The Magnificent》 | 「常被視為他生涯最佳」→「被認為是他生涯最好」；第二句補盤名；刪「樂團吸收 bebop 的結構，再把速度放慢」 | 只有 AllMusic Nastos；壓字數 |
+| Thad Jones & Mel Lewis《Consummation》 | 「常被列為」→「被認為是」 | 只有 Penguin Guide |
+
+其餘逐張四問無改，研究稿逐條對過：舞曲年代的靈魂樂團與 Gadson／Edwards、童年創傷概念與二對二拉鋸、厭倦序列器與 Oleta Adams、次中音音色與拍點自由、〈Close the Door〉唯一 R&B 冠軍、〈Love T.K.O.〉原寫給 David Oliver、只限女性演唱會與 Thom Bell〈Set Me Free〉、單飛首張白金與 D'Angelo 取樣、O'Neal 提議與 Tatum／Hines 系譜、父親病重與 SP404、〈Rapture〉與題獻 Lennon、吉他底噪消失與 The Manor、只期待賣 500 張、Creation 的起點、PiL《Metal Box》與 Joy Division 式陰鬱、藏著 Pearl Jam、紀錄片配樂擴寫與 tabla、Sam Cooke 榜樣與一人包辦〈Sign Your Name〉、2016 大選與 Spalding 暴風雪即興、稀疏樂譜與印度弦樂器式滑音、神秘學轉社會題材與現場式錄音、Chuck Billy 接任與十幾歲的 Skolnick、點字學琴與 Bud Powell 系譜、周遊世界與〈路上〉尼泊爾、Basie 時期與 Max Roach、Vanguard 週一駐演與 5/4 shuffle、最大的管樂陣容與流放母題、幾乎不會演奏到技術進步、Parsons 打賭與 Tropicana 監視系統、Asimov 版權與 Projectron。TTD 全文無《》（盤名過長）照前例。QA 0 問題；30 張前四字互異。
+
+### rw-164 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-164.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r82）WebSearch 合計 72 次（研究層 rw-163 37、rw-164 28，主線 7）。
+
+## rw-161（30 張，經典度≥4：Steve Lacy 2（同名異人）、Steve Miller Band、Winwood、Steven Wilson 2、Stevie Nicks、Sting 2、Stone Sour、STP 2、Straitjacket Fits、Stray Cats、Strings、Stromae 2、Sturgill Simpson、Styx 2、Sublime、Substantial、Suchmos、Suff Daddy、sugar plant、Suicide、Sum 41、Summer Walker、SDRE、Super Besse）— r81（claude/desc-rewrite-r81）
+
+- 研究：3 支 Sonnet，WebSearch 4＋9＋11＝24 次；none 1（Substantial sound）。AllMusic、Pitchfork、Discogs（API 401）、NPR、Rolling Stone 403／402。
+- **主線補查**（WebSearch 9 次＋curl，facts 標【主線補查】）：Straight Horn（MusicWeb：粗啞上低音對尖酸高音、無鋼琴）→ sound ok；The Joker（Yahoo／USA Today J50 專文：Miller 的「五個鉤子」——Space Cowboy 歌詞、滑音吉他、副歌、和聲、狼哨；Louder：Robert Johnson 原聲現場版）→ sound ok；Gemini Rights（Line of Best Fit、Crack：neo-funk、〈Mercury〉放克 bossa nova）→ sound ok；Melt（AudioCulture 一、二部：Airforce／Platinum、MacKillop「商量不是下令」、多製作效果）→ story ok；Grand Illusion（Louder 讀者評：三主唱、和聲、合成器排場）→ sound ok；Paradise Theatre（UCR：Shaw／Young 直接搖滾 vs DeYoung）；sugar plant（Worcester Phoenix 1997：派對後到日出的時段、刷弦與持續音吉他、慢拍、電子音色）→ 三塊 ok；Super Besse（The Arts Desk 評第二張時的樂團描述）→ sound ok；Substantial（Bandcamp 豪華版製作名單：多數 Nujabes、三首 Monorisick、自己 beatbox）。**薄寫上線**：Straight Horn 故事、Duur 聲音、Paradise Theatre 聲音、Substantial 聲音、Gin Diaries 聲音。
+- 事實裁定：兩個 Steve Lacy 不互提；Nicks 不寫 Petty 人聲被抹去（與維基共唱相左）；Winwood 不寫 Jennings「多數」作詞；Raven 不寫英國榜第 28；Core 不寫「把 Pearl Jam 撞進 Alice in Chains」，只寫「發行時常被指抄 Pearl Jam」；Purple 不寫「主體錄音三週半」；Sublime 不寫認證（RIAA 已 Diamond）；sugar plant 年份照卡 1996（日本首發，美版 1997），Worcester Phoenix 評分低不寫評價；Super Besse 人數兩說不寫、不寫 Korg，Arts Desk 那段寫成樂團路數；Summer Walker 〈Playing Games〉寫化用。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 8 張 11 處，改動檔 `review-rw-161.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Steven Wilson《Hand. Cannot. Erase.》 | 「死在倫敦的公寓」→「死在自己的公寓」 | 研究稿沒有倫敦 |
+| sugar plant《after after hours》 | 「常被視為日本夢幻流行的先驅」→「也被看作」；刪「和取樣」；「常被拿來和 Mazzy Star…相比」→「被拿來…」 | 先驅只有 ototoy 一家；研究稿無取樣；比較只有一篇評論 |
+| Sum 41《All Killer No Filler》 | 「常被列為必聽的 pop punk 專輯」→「被列入必聽的 pop punk 專輯名單」 | 只有 Rock Sound 一份清單 |
+| Summer Walker《Over It》 | 「大部分由 London on da Track 製作。」→「那位男友就是製作人 London on da Track。」 | 與鉤子重複，改成交代鉤子 |
+| Suicide 第二張 | 「這是 Suicide 1980 年的第二張專輯」→「《Suicide: Alan Vega and Martin Rev》是樂團 1980 年的第二張專輯」；刪「常被認為預告了 80 年代的 synth-pop」；「許多沒彈過的」→「沒彈過的」 | QA 無《》；補名後超字，synth-pop 一句只有部落格來源 |
+| Sunny Day Real Estate | 「這是 Sunny Day Real Estate 1998 年…」→「《How It Feels to Be Something On》是樂團 1998 年…」；刪「，還有管弦樂點綴」 | QA 無《》；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：無鋼琴與上低音對照、感情結束與 neo-funk／葛萊美、五個鉤子與 Capitol 約 15 天、農場一人包辦與 Prophet-5／Linn、Joyce Vincent 與男童合唱團、六則鬼故事與 Alan Parsons、Fleetwood Mac 只放兩三首與 Wachtel 不加回音、母親過世與 Synclavier、紐約面試爵士樂手與巴貝多七週、Ekman 離團與 Raskulinecz、替代調弦與爵士和弦、PA 模擬現場、Carter／Brough 雙吉他、通宵電影院與十一天、duur 旋律與 raga 唱腔、Folklore 與二胡 GarageBand、閣樓與 rumba 加嘻哈、祖父的信與 Dap-Kings、Paradise 戲院 1928–1956、名利幻象與三主唱、Nowell 身後兩個月與 Sleng Teng、東京一個月、YONCE 的反感與 scratch 薩克斯風、beat 小說與 microKORG、派對後的時段、Moroder 與 Ocasek、Iron Maiden 致敬與 Kerry King、男友製作與 Say My Name、Foo Fighters 與 9/4 拍、郵遞區號盤名。QA 0 問題，30 張前四字互異。
+
+### rw-161 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-161.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+
+## rw-162（30 張，經典度≥4：Super Cat、Superchunk、Supergrass 2、Superstar Quamallah、Supreme Beings of Leisure、Surgeon 2、Susan Cadogan、Susan Tedeschi、Susanne Sundfør、SUUNS、Suzanne Ciani 2、Suzanne Vega、Richter／Borodin 法朗克、Swamp Dogg、Sweat Band、Sweeney's Men、Sweet Charity 2、SWV、Syd Barrett、Syl Johnson 2、Syleena Johnson、Sylvester、Synopsis、Syreeta、Syrius）— r81
+
+- 研究：3 支 Sonnet，WebSearch 8＋10＋13＝31 次；none 1（Sweet Charity《Pelarian》story）。AllMusic、Pitchfork、Discogs（API 401）、Progarchives、Malay Mail 403。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Sylvester（PopMatters：同志俱樂部駐唱後被 Fuqua 看中、教會色彩嗓音；維基 1977 Fantasy Studios；Dusty Groove 守住靈魂樂本能）→ story、sound ok；Susan Cadogan（Sister Ray：單曲英國第 4、隔年同名專輯、Perry 製作；United Reggae：翻唱 Millie Jackson、Perry 製作與 Upsetters 器樂版）；Synopsis（Intakt 頁只有《Auf der Elbe…》資料，未補進）、Sweet Charity《Pelarian》（搜尋只有低可信度年表，未補進）。**薄寫上線**：Pelarian（180）、Synopsis（197）、Cadogan 聲音、Syleena Johnson、Supergrass《In It for the Money》、SUUNS、Seven Waves、Solitude Standing 聲音。
+- 事實裁定：Sweet Charity 是新加坡團（舊稿寫馬來西亞錯），不寫 WEA 新加坡分公司、連發六張、〈Anak〉借 Freddie Aguilar，〈Kamelia〉只說在下一張；Richter／Borodin 錄音年 1981／1986 兩說不寫，與 1958／66 錄音分開；Sweeney's Men 不寫 Terry Woods 進 The Pogues；Syl Johnson《Dresses Too Short》不用 Bobby Radcliff 同名專輯資料；Sylvester 舊稿生平（Cockettes、教會詩班、男裝封面）研究層未證實不寫；Cadogan 年份兩說（單曲 1975、專輯常記 1976），正文不寫發行年；Quamallah 不寫 Brick Records；SBOL 不寫 Katayama／好萊塢／Rick Torres；Surgeon 不寫駐場三年；I Should Coco 不寫全球銷量；Buchla Concerts 不寫教堂、別冊、NEA；SUUNS 不寫 Bambi 重錄、trap hi-hat、6/8；Sundfør 不寫認證（雙白金，舊稿白金錯）。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 17 張 31 處，改動檔 `review-rw-162.json`）
+
+寫作層 2 號有 12 張漏寫盤名《》（rw-023 前例），主線逐張補上並壓回 240 字內。
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Superchunk《Foolish》 | 鉤子「用三天錄了十七首歌」→「只花三天就錄完這批歌」 | 曲數屬雜項 |
+| Supreme Beings of Leisure | 「常被拿來和 Portishead 相比」→「被拿來…」；補《Supreme Beings of Leisure》 | 只有 A.V. Club；QA 無《》 |
+| Suzanne Ciani《Seven Waves》 | 「24 軌不夠，同一軌常在段落間輪流換樂器」→「音軌不夠用，不同樂器常在段落間輪流共用同一條」 | QA 軌數誤判，避開數字 |
+| Richter／Borodin《Franck: Piano Quintet》 | 補盤名；刪「鋼琴與弦樂平衡得當」；「1879 年的 F 小調五重奏」→「1879 年的作品」 | QA 無《》；壓字數 |
+| Swamp Dogg | 補《Total Destruction to Your Mind》；刪「標題曲呼應 Beatles」 | QA 無《》；壓字數 |
+| Sweat Band | 「改掛 Sweat Band 發行」→「改以《Sweat Band》發行」 | QA 無《》 |
+| Sweeney's Men 選輯 | 補盤名；「、水手歌與阿帕拉契歌曲」→「與水手歌」；鉤子「常被認為」→「被認為」 | QA 無《》；壓字數；研究稿只有「被認為」 |
+| Sweet Charity 同名 | 補《Sweet Charity》；刪「起初在婚宴、舞會與飯店夜總會演出」 | QA 無《》；壓字數 |
+| SWV《It's About Time》 | 補盤名；刪「在快節奏舞曲、浪漫慢歌與挑逗的曲子間轉換」 | QA 無《》；壓字數 |
+| Syd Barrett《The Madcap Laughs》 | 補盤名；刪「最後由兩位前團員倉促完成」（與鉤子重複）；「錄音在 Abbey Road 斷續」→「錄音斷續」 | 補名；壓字數 |
+| Syl Johnson《Is It Because I'm Black》 | 補盤名；「常被稱為第一張黑人概念專輯」→「有人稱它是…」；刪「暗示的是驕傲而非挫敗」「收尾的〈Right On〉轉成派對曲」 | 研究稿「部分來源」；壓字數 |
+| Syleena Johnson | 補《Chapter 2: The Voice》；「常被視為」→「被視為」 | 只有 AllMusic 一家 |
+| Sylvester | 補《Sylvester》；刪「沒把誇張的一面調大」 | QA 無《》；壓字數 |
+| Synopsis | 「常被視為東德自由爵士的先驅」→「被視為」；補《Synopsis》 | 只有部落格；QA 無《》 |
+| Syreeta | 補《Stevie Wonder Presents Syreeta》；刪「〈Come and Get This Stuff〉是辣的放克」 | 補名；壓字數 |
+| Syrius | 「專輯先在澳洲發行」→「《Devil's Masquerade》先在澳洲發行」 | QA 無《》 |
+
+其餘逐張四問無改，研究稿逐條對過：最早由美國大廠推出的 dancehall 與 Ninjaman、Ballance 分手與 Pachyderm、比 MV 便宜與考克尼俚語、只帶兩首歌進康瓦爾與半速吉他、Big John Patton 與 Ellison、虛擬網路巡迴與 25 萬張、硬與軟的平衡與美洲獅吼聲、Coil 曲名與鎖槽節奏、圖書館助理與 Boris Gardiner／Zap Pow、父親的藍調唱片與 Hambridge、2010 挪威最暢銷與 Horntveth、魁北克學生抗議與〈Edie's Dream〉、Buchla 公司與 Niblock 閣樓、海浪聲與兩年週末錄音、MP3 與〈Tom's Diner〉、Saint-Saëns 留譜離場與循環曲式、Swamp Dogg 化身與梅肯、Rubber Band 官司與 slap 貝斯、bouzouki 與兩碟、Ramli 沙啞嗓音與 rock kapak、Deep Purple 與 Santana、福音團體與〈Weak〉、Ummagumma 與倒放吉他、Riperton 笑聲與 Twinight、金恩遇刺與早於《What's Going On》、Syl Johnson 之女與 Hi-Tek、Fuqua 與 Martha Wash、Zentralquartett 前身、Syreeta 與 ARP 2600、雪梨錄音與雙薩克斯風。QA 0 問題，30 張前四字互異。
+
+### rw-162 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-162.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+- 本工作階段（r81）WebSearch 合計約 68 次（研究層 rw-161 24、rw-162 31，主線 13）。
+
+## rw-157（30 張，經典度≥4：She & Him、Shearwater、Sheila E.、Sheila on 7、Shemekia Copeland 2、Sheryl Crow、Shin Joong Hyun 選輯、SHINee 3、Shiner、Shirley Collins、Shironamhin、Showbiz & A.G.、Shuggie Otis、Cherkassky、Sia、Sial、SIANspheric、Sidney Bechet 2、Silent Scream、Silly Fools 3、Silver Convention、Silverchair、Simian Mobile Disco、Singers & Players）— r79
+
+- 研究：3 支 Sonnet，WebSearch 14＋12＋14＝40 次；none 只有 Silent Scream 的 story／sound（主線補回 sound）。AllMusic、Pitchfork、Sputnik、Discogs、NME 403；韓文維基 404。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Cherkassky（Baltimore Sun 1993/1/3：夏康舞曲尺度親密、交響練習曲音色豐潤重內聲部、夜曲慢將近一分鐘；Decca Gramophone Awards Collection 標 1993 器樂獎）→ sound ok；Shironamhin（英文維基：2003/12 Rabbit 錄音室、Zia 製作、都市生活主題）→ story ok、sound 仍薄；SIANspheric（AllMusic 摘要：dream pop 偏 ambient 端；Bandcamp 2016 黑膠重發）→ 薄寫；Sheila on 7（印尼維基：Eross 旋律性吉他、RS Indonesia 第 33）→ sound ok；Silent Scream（泰維基：post-grunge／modern rock、主唱 Ben、首支單曲〈สัญญา〉）→ 薄寫 150。
+- 事實裁定：Sial 是新加坡樂團（派工特注寫馬來西亞錯）；Sheila E. 不寫「六首全掛 Prince」；Shuggie Otis 不寫包辦鍵盤（George Duke 彈風琴、電鋼琴）；Cherkassky 寫「1993 年 Gramophone 器樂獎」不加年度；Bechet《The Fabulous》不寫〈Summertime〉（1939 錄音在 BLP 1201），寫 1951／1953 兩場合成、最後的 Blue Note 錄音；She & Him 不寫電影、Thompson 舊曲、Portland demo；Copeland 不寫九座獎、高中畢業；Sheryl Crow 不寫她說服 A&M；SHINee《Odd》不寫 Melon；Shiner 不寫黑膠促成重組；Silent Scream 不寫 Season Awards；Silly Fools《Mint》不寫百萬銷量；Silverchair 不寫銷量榜位、Festival Studios；SMD 不寫巡演散團。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 3 張 4 處，改動檔 `review-rw-157.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Sia《1000 Forms of Fear》 | 刪「〈Chandelier〉打進 Hot 100 第 8 名，是她首次以主唱身分上榜。」 | 單曲榜位雜項 |
+| Silent Scream《Lost and Found》 | 刪「吉他手 Winai 同時兼任製作人，」；「部分歌帶著金屬的重量」→「部分歌曲帶著一點金屬的重量」 | 研究稿只說 Winai 身兼製作人，未證是本張製作人；刪後 147 字補回 150 |
+| Bechet《The Victor Sessions》 | 鉤子「多軌疊錄」→「一人疊錄」 | QA 鉤子雜項詞「軌」 |
+
+其餘逐張四問無改，研究稿逐條對過：多軌疊錄成一人女團與 Spector 式鼓、Echo Lab 的貓頭鷹驢子土狼與 pastoral prog、Marvin Gaye 巡演後 Prince 牽線與 OB-8／LM-1、Djuhana 要求補歌與 Yogya 浪潮、捐血質問與藍調音樂獎、十歲 Cotton Club 與 Vivino 吉他、週二聚會與 Bottrell、拒寫朴正熙頌歌與 LITA 首度海外發行、Onew 首次作詞、Minho 擔心新風格與盤名、丹麥〈Show the World〉改編、J Robbins 旋律與不協和、Etchingham 與 flute organ、薩羅琴、Jack Bruce 取樣、Baltimore Sun 三段聲音、RCA 合約義務與 Kurstin 樂器、Noise Not Music／Quietus 聲音、Steve Reich 層疊、Hentoff 巴黎軼事、〈Sheik of Araby〉六件樂器、Seesan 獎項、session 歌手與反覆貝斯線、九天錄完與 Kevin Shirley、ADSR 與模組合成器、兩種唱法與 Nyahbinghi 彈跳。
+
+## rw-158（30 張，經典度≥4：Sinke Dûs、Siouxsie and the Banshees、Sippie Wallace、SIRUP、Sister Nancy、Sister Sledge、Skalpel、Skepticism、Skid Row、Skinny Puppy 5、Skream、Slam、Slayer、Sleater-Kinney、Sleep 2、Sleep Research Facility、Sleepy John Estes、Slipknot、Slot Machine、Slowdive 2、Smash Mouth、Smif-N-Wessun、Snarky Puppy、Sneaker Pimps）— r79
+
+- 研究：3 支 Sonnet，WebSearch 11＋8＋9＝28 次；none 0。AllMusic、Pitchfork、Sputnik、Spin、Discogs 403；Metal Archives、Chronicles of Chaos 擋或 503。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Skepticism（Metal Archives／RYM 摘要：管風琴的教堂感、吉他偏悶由風琴主導、與 EP《Ethere》相連）→ sound ok；Deep Frieze（Cold Spring 商品頁：南極座標、深淵式 drone；聽眾：風聲底層＋細微合成器＋glitch）→ sound ok；Slot Machine《Cell》（The Concert：半前衛、歌詞詩意；Pantip 樂迷長評：太空黑暗主題、泰式鑼聲開場、老派 hard rock 一首、人聲混得偏沉）→ sound ok；Sister Nancy（68to05、AOTY 查無具體聲音）→ 照研究稿。
+- 事實裁定：Sinke Dûs 是瑞典人 Marcus Lönebrink 的個人計畫（派工特注寫荷蘭錯）；Sippie Wallace 不寫「在 Storyville 錄下」與軌數（Storyville 是丹麥廠牌，錄音在哥本哈根）；Sister Nancy 不寫 Chinna Smith、音響起家；Skalpel 不寫 1958／1985 與附贈碟；Sister Sledge 不寫 Hot 100 與發行月；Skid Row 不寫婚禮軼事；Skinny Puppy《Bites》寫乾淨細緻的合成器流行；Skepticism 不寫發行年（1997／1998 兩說）；Slam 不寫 KRU 編曲；Sleater-Kinney 原版 Chainsaw（非 Kill Rock Stars）、刻意不用貝斯、錄音寫「數天」；Slayer 不寫 Phantom of the Opera；Sleep《The Sciences》不寫鼓更凶、Hammond；Iowa 不寫輪椅；Pygmalion 不寫 Eno；groundUP 不寫台下親友；Dah Shinin' 不寫近十年團名；Becoming X 不寫單曲重發名次與取樣；Deep Frieze 內頁標語當概念核心留一句。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 6 張 8 處，改動檔 `review-rw-158.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Siouxsie《A Kiss in the Dreamhouse》 | 刪「，常被視為樂團的創作高峰」 | 「創作高峰」只有 Uncut 一家 |
+| Sister Nancy《One, Two...》 | 「常被視為女性 deejay 崛起的標誌」→「在牙買加媒體筆下標誌了女性 deejay 的崛起」；刪「當天錄的」；「整張是 rub-a-dub 的 dancehall，她的念唱」→「整張是 rub-a-dub dancehall，念唱」 | 只有 Jamaica Observer 一家；壓回 237 字 |
+| Sippie Wallace《Women Be Wise》 | 鉤子「在哥本哈根重新開口」→「在哥本哈根錄音」 | 「重新開口」暗示中斷演唱，研究稿未證 |
+| Skream《Skream!》 | 「常被視為」→「被樂評稱為」 | 只有 Trench 一家 |
+| Slayer《Show No Mercy》 | 刪「它成了 Metal Blade 當時最暢銷的唱片。」 | 銷量雜項 |
+| Smash Mouth《Astro Lounge》 | 刪「專輯拿下美國三白金。」 | 銷量雜項 |
+
+其餘逐張四問無改，研究稿逐條對過：akrasia 主觀經驗與 Cyclic Law 文案、真弦樂之爭與磁帶迴圈、Paul Oliver「last link」與 Raitt 翻唱、陰陽個性與 trackmaker 先做節奏、Yellowman 錄音啟發與 Stalag、Atlantic 交給 Chic 與從沒進過俱樂部、翻波蘭爵士老唱片兩年、風琴為沮喪不為哥德、會議中心大廳的鼓與 Wagener、四張 Skinny Puppy 各自時期（Bites 合成器流行、Mind 的 Goettel／Mirage 與真電鋸、VIVIsectVI 動物實驗與 loop 聲牆、Too Dark Park 環境崩壞與 Chapman Stick、Last Rights 分開錄與 document of delusion）、Trench 曲風跨度、首張四萬張算失敗、毛巾悶鈸與自費、Chainsaw 與左右聲道、四年磨一首與客製擴大機、多年 riff 與水煙壺、南極氣象站紀錄片、Broonzy 寫過死訊、「We got into a war」與 blast beat、Pantip 泰式鑼聲、Aphex Twin 與一週解約、「比預期更流行」與 looper、兩天補寫〈All Star〉、Da Beatminerz boom bap 與牙買加腔、「會即興的無人聲流行樂團」與 Shapeshifter Lab、Corner demo 與 Dayton 條件。
+
+### 上線（rw-157、rw-158）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-15{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success×2；45 秒後回讀 **30/30 一致**×2；`front-check` **前台 30/30 新稿**×2（CURATED 0）。
+- onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
+- 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。
