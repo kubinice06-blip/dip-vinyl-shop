@@ -207,8 +207,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-160 | 經典度≥4（Spin Doctors … Steve Lacy） | 30 | r80 | ✅ 上線 30（前台 30；無留置；主線補查 Word Gets Around、True Colours；Spin Doctors、Spliff、Torossi、Transient 等薄寫；Sugar 卡單年 1971 實為 1970（未改 seed）；CURATED 0） |
 | rw-161 | 經典度≥4（Steve Lacy … Super Besse） | 30 | r81 | ✅ 上線 30（前台 30；無留置；主線補查 Straight Horn、Joker、Gemini Rights、Melt、Styx 2、sugar plant、Super Besse、Substantial；Straight Horn 故事、Duur／Paradise Theatre／Substantial／Gin Diaries 聲音薄寫；CURATED 0） |
 | rw-162 | 經典度≥4（Super Cat … Syrius） | 30 | r81 | ✅ 上線 30（前台 30；無留置；主線補查 Sylvester、Cadogan；Pelarian、Synopsis 薄寫，Cadogan、Syleena 等聲音薄寫；寫作層 12 張漏《》主線補；CURATED 0） |
-| rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | | |
-| rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | | |
+| rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Tashi、Tatevik、Tanzmuzik；SPA、T.S.O.L.、Tammy 2、Tank、Tappa Zukie in Dub、Tatevik 等薄寫；CURATED 0） |
+| rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Eye in the Sky、The Adverts；Pendergrass 3 張故事、Testament 2 張聲音、Tete、Tha Blue Herb 薄寫；Adverts 製作人更正 John Leckie；CURATED 0） |
 | rw-165 | 經典度≥4（The Alan Skidmore Quintet … The Brothers Johnson） | 30 | | |
 | rw-166 | 經典度≥4（The Budos Band … The Crusaders） | 30 | | |
 | rw-167 | 經典度≥4（The Crystals … The Everly Brothers） | 30 | | |
