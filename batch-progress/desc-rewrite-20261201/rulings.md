@@ -3447,3 +3447,31 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-163.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 19 處。
+
+## rw-164（30 張，經典度≥4：Tavares、Tears for Fears 2、Teddy Edwards、Teddy Pendergrass 4、Teddy Wilson、Teebs、Teena Marie、Teenage Fanclub、Telefon Tel Aviv、Television Personalities 2、Temple of the Dog、Blanchard《Requiem for Katrina》、Terence Trent D'Arby、Carrington & Social Science、Riley《Cadenza on the Night Plain》、Testament 2、Tete Montoliu、Tha Blue Herb、Thad Jones、Thad Jones & Mel Lewis、Thandi Ntuli、The Adverts、Alan Parsons Project 2）— r82
+
+- 研究：3 支 Sonnet，WebSearch 8＋11＋9＝28 次；none 0。AllMusic、Pitchfork、Penny Black、Tower 403／503。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：Eye in the Sky（Louder／Prog：Woolfson 在腦中寫完再上鋼琴、Walkman demo；〈Children of the Moon〉12 弦吉他改合成器、Chris Rainbow 層疊和聲；錄音室團體不巡演）→ story ok；The Adverts（維基：Abbey Road、John Leckie、Jane Suck 取盤名、陣容）→ story ok。其餘 thin（Tavares、Teddy Edwards、Pendergrass 3 張故事；TVP 2 張、TTD 故事；Testament 2 張、Tete、Tha Blue Herb 聲音；Thad Jones 故事）研究層已逐項查過必查清單，**薄寫上線**。
+- 事實裁定：《Teddy》泰迪熊與內衣、《Life》與 Isley Brothers 同台與發行日、Teebs 滑板意外與年齡、Teddy Wilson「1935 年十四面」、TFC Simtek 賽車封面、Telefon Tel Aviv 兒時臥室、TVP 唸 Syd Barrett 住址、TTD 葛萊美與「三天一百萬張」、Riley 題獻與〈G Song〉拍號、Testament「逼近金唱片」與 Headbangers Ball、Consummation「輸給 Bitches Brew」、Thandi「一半 2016 一半 2017」「89 分鐘」、Eye in the Sky 專輯榜位與公牛隊、I Robot 標題逗號／榜位／銷量／封面——查無出處不寫；《The Hurting》不套 Fairlight／LinnDrum（下一張的器材）；《TP》不寫 Gamble & Huff（兩說衝突）；The Adverts 製作人是 John Leckie（舊稿 Tom Newman 錯），〈Gary Gilmore's Eyes〉原版未收、寫成專輯外單曲；Riley 廠牌不寫（研究稿 Gramophone 疑 Gramavision 誤記）；I Robot vocoder 在〈The Naked Robot〉。
+
+### 主線審稿（2026-12-03，逐張 30 張，改 10 張 13 處，改動檔 `review-rw-164.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Teddy Wilson | 「常被視為他狀態正好的錄音」→「他的狀態正在巔峰」 | 只有 AllMusic Yanow |
+| Teenage Fanclub《Grand Prix》 | 刪「十三首」 | 曲數雜項 |
+| TVP《And Don't the Kids Just Love It》 | 鉤子改「Creation Records 的起點，Alan McGee 說是……」 | 前四字與 Alan Parsons Project 撞 |
+| TVP《Mummy Your Not Watching Me》 | 「常被視為」→「被視為」 | 只有 McRobbie |
+| Temple of the Dog | 第二句補盤名；刪「一起紀念 1990 年過世的 Wood」 | 補盤名、與鉤子重複、壓字數 |
+| Carrington《Waiting Game》 | 第二句補盤名；「饒舌與念詞疊在 Aaron Parks 重複的鋼琴」→「饒舌疊在 Aaron Parks 的鋼琴」 | 補盤名、壓字數 |
+| Riley《Cadenza on the Night Plain》 | 第二句補盤名、刪錄音年；刪「分成十三段的」 | 補盤名；段數雜項 |
+| Thad Jones《The Magnificent》 | 「常被視為他生涯最佳」→「被認為是他生涯最好」；第二句補盤名；刪「樂團吸收 bebop 的結構，再把速度放慢」 | 只有 AllMusic Nastos；壓字數 |
+| Thad Jones & Mel Lewis《Consummation》 | 「常被列為」→「被認為是」 | 只有 Penguin Guide |
+
+其餘逐張四問無改，研究稿逐條對過：舞曲年代的靈魂樂團與 Gadson／Edwards、童年創傷概念與二對二拉鋸、厭倦序列器與 Oleta Adams、次中音音色與拍點自由、〈Close the Door〉唯一 R&B 冠軍、〈Love T.K.O.〉原寫給 David Oliver、只限女性演唱會與 Thom Bell〈Set Me Free〉、單飛首張白金與 D'Angelo 取樣、O'Neal 提議與 Tatum／Hines 系譜、父親病重與 SP404、〈Rapture〉與題獻 Lennon、吉他底噪消失與 The Manor、只期待賣 500 張、Creation 的起點、PiL《Metal Box》與 Joy Division 式陰鬱、藏著 Pearl Jam、紀錄片配樂擴寫與 tabla、Sam Cooke 榜樣與一人包辦〈Sign Your Name〉、2016 大選與 Spalding 暴風雪即興、稀疏樂譜與印度弦樂器式滑音、神秘學轉社會題材與現場式錄音、Chuck Billy 接任與十幾歲的 Skolnick、點字學琴與 Bud Powell 系譜、周遊世界與〈路上〉尼泊爾、Basie 時期與 Max Roach、Vanguard 週一駐演與 5/4 shuffle、最大的管樂陣容與流放母題、幾乎不會演奏到技術進步、Parsons 打賭與 Tropicana 監視系統、Asimov 版權與 Projectron。TTD 全文無《》（盤名過長）照前例。QA 0 問題；30 張前四字互異。
+
+### rw-164 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-164.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30（傳播延遲），約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r82）WebSearch 合計 72 次（研究層 rw-163 37、rw-164 28，主線 7）。

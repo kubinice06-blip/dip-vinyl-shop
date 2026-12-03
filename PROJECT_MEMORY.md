@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-163、rw-164 上線（60 張，r82）
+
+- **rw-163**（System of a Down、Sztywny Pal Azji、Tellier、Mendes & Brasil '66、T-Bone Walker、T. Rex、T.I. 2、T.S.O.L.、Ta-ku 2、Tabu Ley、Tacoma Radar、Tad、Dameron、Taking Back Sunday、Talib Kweli、Talulah Gosh、Tamam Shud、Tamikrest、Tammy Wynette 2、Tank、Tanzmuzik、Tappa Zukie 2、Taraf、Tarnation、Tashi、Tatevik Oganesyan）：研究 3＋主線補查 3 張（Tashi、Tatevik、Tanzmuzik）→ 寫作 2 → 主線審改 14 張 18 處 → 上線 30。
+- **rw-164**（Tavares、Tears for Fears 2、Teddy Edwards、Pendergrass 4、Teddy Wilson、Teebs、Teena Marie、TFC、Telefon Tel Aviv、TVP 2、Temple of the Dog、Blanchard、TTD、Carrington、Riley、Testament 2、Montoliu、Tha Blue Herb、Thad Jones 2、Thandi Ntuli、The Adverts、APP 2）：主線補查 2 張 → 審改 10 張 13 處 → 上線 30。
+- 無留置；無待店主處理。WebSearch 本工作階段 72 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-16{3,4}.json,kv-before-rw-16{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-16{3,4}*`、onboarding manifest 32 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題（殘留無《》照前例）；`kv-token-check` exit 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-02｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-129、rw-130 上線（60 張，r65）
 
 - **rw-129**（Lindisfarne、Linea Aspera、LINION、Linkin Park 2、LKJ、Loueke、Lionel Richie、Lip Cream、Litfiba、Lithics、Little Feat、Little Richard、Little Simz、Little Sonny、Live、Lizzo、LL Cool J、Llorca、Lloyd、Logan Richardson、Lokua Kanza、Lol Coxhill、Loleatta、Lombard、Lonnie Johnson、Lonnie Smith、Lord Kitchener、Lords of the Underground、Loreena McKennitt）：上線 30（回讀 30/30（約兩分鐘後重讀）、前台 30/30，CURATED 0）；審稿改 25 張（寫作層第二句漏《盤名》24 張補齊並壓字數、Lindisfarne 鋼琴歸屬、Llorca 刪無出處比較）；主線補查 LINION、Lindisfarne、Lokua Kanza、Lombard、Lloyd。

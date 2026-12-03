@@ -207,8 +207,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-160 | 經典度≥4（Spin Doctors … Steve Lacy） | 30 | | |
 | rw-161 | 經典度≥4（Steve Lacy … Super Besse） | 30 | | |
 | rw-162 | 經典度≥4（Super Cat … Syrius） | 30 | | |
-| rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | | |
-| rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | | |
+| rw-163 | 經典度≥4（System of a Down … Tatevik Oganesyan） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Tashi、Tatevik、Tanzmuzik；SPA、T.S.O.L.、Tammy 2、Tank、Tappa Zukie in Dub、Tatevik 等薄寫；CURATED 0） |
+| rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Eye in the Sky、The Adverts；Pendergrass 3 張故事、Testament 2 張聲音、Tete、Tha Blue Herb 薄寫；Adverts 製作人更正 John Leckie；CURATED 0） |
 | rw-165 | 經典度≥4（The Alan Skidmore Quintet … The Brothers Johnson） | 30 | | |
 | rw-166 | 經典度≥4（The Budos Band … The Crusaders） | 30 | | |
 | rw-167 | 經典度≥4（The Crystals … The Everly Brothers） | 30 | | |
