@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-15{5,6}.json,kv-before-rw-15{5,6}.json}`、`desc-tools/batches/{cards,research,output}/rw-15{5,6}*`、onboarding manifest 29 處。
 - **驗證**：`rw.mjs qa` rw-155、rw-156 皆 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2。
 
+### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-163、rw-164 上線（60 張，r82）
+
+- **rw-163**（System of a Down、Sztywny Pal Azji、Tellier、Mendes & Brasil '66、T-Bone Walker、T. Rex、T.I. 2、T.S.O.L.、Ta-ku 2、Tabu Ley、Tacoma Radar、Tad、Dameron、Taking Back Sunday、Talib Kweli、Talulah Gosh、Tamam Shud、Tamikrest、Tammy Wynette 2、Tank、Tanzmuzik、Tappa Zukie 2、Taraf、Tarnation、Tashi、Tatevik Oganesyan）：研究 3＋主線補查 3 張（Tashi、Tatevik、Tanzmuzik）→ 寫作 2 → 主線審改 14 張 18 處 → 上線 30。
+- **rw-164**（Tavares、Tears for Fears 2、Teddy Edwards、Pendergrass 4、Teddy Wilson、Teebs、Teena Marie、TFC、Telefon Tel Aviv、TVP 2、Temple of the Dog、Blanchard、TTD、Carrington、Riley、Testament 2、Montoliu、Tha Blue Herb、Thad Jones 2、Thandi Ntuli、The Adverts、APP 2）：主線補查 2 張 → 審改 10 張 13 處 → 上線 30。
+- 無留置；無待店主處理。WebSearch 本工作階段 72 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-16{3,4}.json,kv-before-rw-16{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-16{3,4}*`、onboarding manifest 32 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題（殘留無《》照前例）；`kv-token-check` exit 0；KV 60 鍵 `wrangler@4 kv bulk put --remote` Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-161、rw-162 上線（60 張，r81）
 
 - **rw-161**（Steve Lacy 2（同名異人）、Steve Miller Band、Winwood、Steven Wilson 2、Stevie Nicks、Sting 2、Stone Sour、STP 2、Straitjacket Fits、Stray Cats、Strings、Stromae 2、Sturgill Simpson、Styx 2、Sublime、Substantial、Suchmos、Suff Daddy、sugar plant、Suicide、Sum 41、Summer Walker、SDRE、Super Besse）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 8 張（Wilson 刪無出處的倫敦、sugar plant／Sum 41 單一來源去「常」、Summer Walker 鉤子重複、Suicide／SDRE 補《》）；主線補查 Straight Horn、Joker、Gemini Rights、Melt、Styx 2、sugar plant、Super Besse、Substantial。
