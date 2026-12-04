@@ -1,5 +1,80 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-185、rw-186 上線（56 張，r103）＋經典度≥4 全線小結
+
+- 前一個工作階段中途停掉、未推上來，本工作階段從卡單重做。
+- **rw-185**（Francescatti 法朗克／德布西、Zion.T、Zior、Zircon Lounge、Zoot Sims、Zouk Machine、Zounds、Zoviet France、Mehta《Il trovatore》、Zucchero、Růžičková 巴哈、µ-Ziq、Piaf、Parisien、Daho、Étron Fou Leloublan、Arnalds、ØZI、Đặng Thái Sơn、Bajramović 2、希臘 rebetiko／éntechno 8、Вапиров）上線 30；**rw-186**（蘇聯／保加利亞 17、泰國 9）上線 26。KV desc2，前台 30/30、26/26，CURATED 0，無留置、無待店主處理。
+- **全線小結寫在 PLAN 頂端**：rw-001～186 全 ✅、上線 5576 張、薄寫約 740、CURATED 0；待店主處理為 seed 年份疑誤 15 張與重複卡 2 組；經典度≤3 尚未處理 4349 張（severe 30＋rewrite 4319）。
+- WebSearch 本工作階段約 93 次（研究層 38＋38、主線 17）。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-18{5,6}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-18{5,6}.json,kv-before-rw-18{5,6}.json}`、onboarding manifest。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30、26/26、front-check 30/30、26/26。
+
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-181、rw-182 上線（60 張，r101）
+
+- 前一個工作階段中途停掉、未推上來，本工作階段從卡單重做。
+- **rw-181**（Wayne Shorter、Weakling、Weather Report 2、Wendell Harrison、Wes Montgomery、Westside Gunn 2、Whiskeytown、White Lies、White Zombie、Whitehouse 2、Whitesnake、Wigwam、Wilco、Wild Nothing、Backhaus、Will Downing、Mengelberg、Basinski、William Bell 3、DeVaughn、Kapell、William Parker、Primrose、Colón & Lavoe、Willie Dixon）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 14 張（單一來源「常被視為」改寫、銷量榜位與唱片面數雜項刪除、6 張補《盤名》並壓字數）；主線補查 Willie Dixon。
+- **rw-182**（Willie Hutch、Willie Mae Ford Smith、Wilson Pickett 3、Windrunner、Windy & Carl、Wings (Malaysia) 2、Wink、Winston Jarrett、Wipers 2、Within Temptation、Wolf Alice 2、Wolf Parade、Wolfgang、WITTR、Woo、Woody Shaw、World Party、Wormrot 3、Worship、Wu-Tang、Wun Two 2、Wyclef Jean）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張（單一來源評價、榜位銷量曲數雜項、鉤子雜項詞、3 張補《盤名》）；主線補查 Wings《Belenggu Irama》（馬來文來源證實 RTM 拒播）、Wink。
+- 無留置；無待店主處理。WebSearch 本工作階段 74 次（研究 30＋38、主線 6）。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-18{1,2}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-18{1,2}.json,kv-before-rw-18{1,2}.json}`、onboarding manifest。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-183、rw-184 上線（60 張，r102）
+
+- **rw-183**（Wynton Kelly 2、Wynton Marsalis 2、X JAPAN、Xavier Wulf、Xeno & Oaklander、Xscape、Yabby You 2、Yancy Körössy 2、Nézet-Séguin《Florence Price》、Yano、Yazz Ahmed 2、Yeah Yeah Yeahs、Menuhin 2、Yello、Yellow Days、Yellow Swans、Yellowman 2、Yen Pox、Yerin Baek、Yes 3、Yiruma）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張（7 張補盤名《》、5 張壓回 240 字、Yen Pox 單一來源「常被視為」改具體事實、Yes Album 評斷鉤子改事實）；主線補查 Xavier Wulf、Yellowman《Nobody Move》、Yen Pox。
+- **rw-184**（Yo La Tengo 2、YOASOBI、Yogee New Waves、Yoko Ono 2、Avishai、Young Disciples、Young Dolph、Jeezy、Young Thug 3、高橋悠治、Yuna、Yung Lean 2、Bashmet、Yussef Dayes、Montand、Loriod、Z-Ro、Zabranjeno Pušenje、Zane Alexander、Zapp、Namysłowski、Zedd、Zero 7、Zero Kama、Zhané）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 5 張（Electr-O-Pura 曲長鉤子改迷幻定位、3 處單一來源「常被視為」、Young Dolph 語句）。
+- 無留置；無待店主處理。WebSearch 本工作階段 68 次（研究層 36＋29，主線 3）。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-18{3,4}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-18{3,4}.json,kv-before-rw-18{3,4}.json}`、onboarding manifest 30 處。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-179、rw-180 上線（60 張，r100）
+
+- **rw-179**（Van Morrison 2、Vangelis、Vanilla Fudge、Vansire、Vasant Desai、Venetian Snares 2、Verckys、Vermilion Sands、Handley、Vernon Wray、Vi Redd、Vibrasphere、Vicente Amigo 2、Vicente Fernández、de Sabata、de los Ángeles 2、Victoria Monét、Vienna Octet、Vijay Iyer 2、Ullmann、Viktor Vaughn、Vilayat Khan 2、Vince Gill、Guaraldi）與 **rw-180**（Visage … Wayne Jarrett）：前一個工作階段中途停掉未推，從卡單重做。研究 3＋寫作 2 子代理×2 批，主線補查 10 次、逐張審稿（rw-179 改 12 張 22 處、rw-180 改 14 張 19 處，多為單一來源的「常被視為」改寫、銷量雜項刪除、QA 補《》）。
+- 無留置；無待店主處理（Vi Redd seed 年份 1963 實為 1962 錄音，記在 PLAN，未改 seed）。WebSearch 本工作階段 83 次。
+- **主要檔案**：`desc-tools/batches/{cards,research,output}/rw-1{79,80}*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{79,80}.json,kv-before-rw-1{79,80}.json}`、onboarding manifest 37 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success×2、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-169、rw-170 上線（60 張，r95）
+
+- **rw-169**（Isley Brothers 9、Itals、J.B.'s 2、Jackson 5 3、Jacksons 2、The Jam 4、Jayhawks、Jazz Butcher、The Jerks、JAMC、Clarke-Boland、Kilimanjaro Darkjazz、Killers 2、Kingston Trio）：研究 3 支＋主線補查 3 張，審稿改 6 張 7 處。
+- **rw-170**（Klezmatics、La's、Left Banke、Lemonheads、Lemons 2、Libertines 2、Lightmen、Local Train、Long Ryders、Lovin' Spoonful、Manhattans、Marvelettes、Meditations、Melodians、Meters 3、Microphones、Mighty Diamonds、Miracles 2、Mission、Mob、Mohawks、Monkees、Silos《Chant》、Monochrome Set、Move）：研究 3 支＋主線補查 2 張，審稿改 14 張 31 處（13 張補《》後壓字數）。
+- 無留置；無待店主處理（3+3 卡單年 1972 實為 1973、Lightmen 1972／1973 兩說，記在 PLAN，未改 seed）。WebSearch 本工作階段約 67 次（研究 60、主線 7）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{69,70}.json,kv-before-rw-1{69,70}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{69,70}*`、onboarding manifest 23 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-177、rw-178 上線（60 張，r99）
+
+- 上一個工作階段中途停掉、沒推上來，本工作階段從卡單重做兩批。
+- **rw-177**（Traffic、Trans Am、Travis、Travis Scott、Reznor & Ross、Pinnock 2、Trick Daddy、Trifle、Trina、Trinity Roots、TSA、Tsutchie、Turid、Turk、Tuxedomoon、TV on the Radio、Tweet、Twinkie Clark、Twisted Sister、Tycho、Tyler Childers、Tyler, The Creator 2、Tyreek McDole、Tyrone Davis 2、Tyrone Washington、Téléphone 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 14 張 19 處（10 處單一來源或自述的評價改寫、5 處銷量／再發行／軌數雜項刪除、Tyrone Davis 兩個無出處鉤子重寫、Pinnock 補《》）。
+- **rw-178**（Téléphone、Télépopmusik、Kaljuste《Adam's Lament》、UFO、UGK、UK Subs、Schnauss、Ultramagnetic、Ultravox 2、Uncle Tupelo 2、UR、Underoath、underscores、Underworld、Units、UNKLE、Unsane、Up Dharma Down、Uriah Heep 2、Mohammad Omar、UTFO、Vampire Weekend 2、VdGG、Van Hunt、Van McCoy、Van Morrison）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張（3 個鉤子雜項詞、1 處補《》、1 處單一來源、1 處空格）。
+- 無留置；無待店主處理（Pinnock《Bach》卡單年 2002 為再發行，記在 PLAN，未改 seed）。WebSearch 本工作階段約 61 次（研究 52、主線 9）。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-17{7,8}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{7,8}.json,kv-before-rw-17{7,8}.json}`、onboarding manifest。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-175、rw-176 上線（60 張，r98）
+
+- **rw-175**（Tinariwen、Tindersticks、Tirzah、Titiek Puspa、Tlahoun Gèssèssè、TM NETWORK、Toadies、Toby Fox、Todd Rundgren、Tohru Aizawa Quartet、Tom Nehls、Tom Paxton、Tom Petty 5、Tom Rush、Tom Waits 4、Tomaga、Stańko、Tommy Flanagan 2、Tommy Smith、tomppabeats、Ton Koopman、Toni Braxton）：研究→主線補查（Doa Ibu、Arcade）→寫作→主線審稿改 11 張→KV desc2 30 鍵，回讀 30/30、前台 30/30。
+- **rw-176**（Toni Braxton、Tony Allen 2、Tony Bennett、Tony Oxley、Tony Trischka、Tony Williams 2、Tony! Toni! Toné!、Tool 5、Tori Amos、Tosca、秋吉敏子、Total、Toumani Diabaté 2、Tourist、TOWA TEI 2、Tower of Power 2、Townes Van Zandt 4、Tracey Thorn）：主線補查 Mandé Variations，審稿改 4 張，KV desc2 30 鍵，回讀 30/30、前台 30/30。
+- 無留置；無待店主處理（CURATED 0）。WebSearch 本工作階段 68 次。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-17{5,6}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{5,6}.json,kv-before-rw-17{5,6}.json}`、onboarding manifest 30 處。驗證：`rw.mjs qa` 0 問題、`verify` 30/30×2、`front-check` 30/30×2。
+
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-171、rw-172 上線（60 張，r96）
+
+- **rw-171**（The Move、Muddy Basin Ramblers、Muhal Richard Abrams、Murder Capital、The Names、The National 3、Natural Four、New Pornographers、O'Jays 3、Observatory 4、Oddfellows、Olivia Tremor Control、The Orb、Paradise Bangkok、Paragons、The Passage、Persuaders、Pictish Trail、the pillows、Platters、Promise Ring、The Quests、Raincoats）：研究 3 支＋主線補查 2 張（Questing、LITTLE BUSTERS），審稿改 10 張 13 處。
+- **rw-172**（Residents 2、RH Factor、Richman Toy、S.O.S. Band 2、Search Party、Selecter、Shins 2、Shirelles、Shop Assistants、SIGIT、Silvertones、Sisters of Mercy 2、Smithereens、Smiths 3、Soul Children、Specials、THE SQUARE 2、Stranglers、Strokes、Style Council、Sundays、Supremes 2）：研究 3 支＋主線補查 3 張（Silver Bullets、Genesis、Adventures），審稿改 1 處。
+- 上一個工作階段中途停掉未推，本次從卡單重做。無留置；無待店主處理（Platters genres 標 hiphop、Search Party 年份 1968／1969 記在 PLAN，未改 seed）。WebSearch 本工作階段 54 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{1,2}.json,kv-before-rw-17{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-17{1,2}*`、onboarding manifest 27 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-167、rw-168 上線（60 張，r94）
+
+- **rw-167**（Crystals、The Cure 6、The Damned 2、Brubeck 2、The Dawn、The dB's、Decemberists 2、Delfonics、The Deli、Derek Trucks Band、Descendants of Mike and Phoebe、Divine Comedy、Doobie Brothers、The Doors 2、Dramatics、Dubliners、Durutti Column 2、Edwin Hawkins Singers、Emotions、Everly Brothers）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 21 張 39 處（10 張補《盤名》並壓字數、7 處單一來源「常被視為」、刪銷量／單曲榜位／版本雜項、Wish「三把吉他」無據、Faith 鉤子點明是歌詞內容）；主線補查 Seventeen Seconds。
+- **rw-168**（Evpatoria Report、Field Mice、The fin.、Five Satins、Flaming Lips 3、Flatmates、Four Tops、Fratellis、Gabby Pahinui、The Game、Gap Band 2、Gaslight Anthem、Gladiators、Go-Go's、Great Jazz Trio、Guess Who、Head and the Heart、Heartbreakers、HIA、The Hives、Impressions 4、Incredible String Band、The Internet、Intruders）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 16 張 31 處（8 張補《盤名》、6 處單一來源「常被視為」、刪 Hives 銷量與〈Amen〉榜位、Guess Who 曲名〈8:15〉被判曲長改寫）；主線補查 The fin.（OTOTOY 訪談）、Gabby Pahinui。
+- 兩批是前一個工作階段中途停掉、沒推上來的重做。無留置。**待店主處理**：Four Tops《Reach Out》seed 年份 1971 疑為 1967、Great Jazz Trio《At the Village Vanguard》1978 疑為 1977（簡介照查證年份寫，seed 未改）。WebSearch 本工作階段 66 次。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-16{7,8}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-16{7,8}.json,kv-before-rw-16{7,8}.json}`、onboarding manifest 27 處。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-173、rw-174 上線（60 張，r97）
+
+- **rw-173**（The Supremes、Swan Silvertones、Tallis Scholars 2、Teardrop Explodes、Temptations 2、Thing With Five Eyes、Three Degrees、The Times、The Trees、UMC's、Upsetters、The Used、Vaselines、Velvet Underground 2、The Verve 3、Walker Brothers、Walkmen、Wallflowers、Waterboys、WCPAEB 2、Whispers 2、White Stripes 2）：上線 30，審稿改 13 張。
+- **rw-174**（Yardbirds、TMGE、Thee Sacred Souls、Thee Sinseers、Thelma Houston、Thievery Corporation、Thin White Rope、Third Eye Blind、This Mortal Coil、This Will Destroy You 2、Thom Yorke、Dorsey、de Pourquery、Three 6 Mafia 3、Thundercat、Ticket、Tiken Jah Fakoly、Tim Berne 2、Tim Buckley 2、Tim Hardin 2、Tim Hecker、Tim McGraw、Tina Brooks、Tinariwen）：上線 30，審稿改 4 張。
+- 無留置；無待店主處理。研究 c 組兩支代理共用暫存檔名互相覆蓋，主線依 key 歸位（寫作派工詞已加「不經共用暫存檔」）。WebSearch 本工作階段 66 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{3,4}.json,kv-before-rw-17{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-17{3,4}*`、onboarding manifest 24 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-153、rw-154 上線（60 張，r77）
 
 - **rw-153**（Rob Zombie、Casadesus 2、Robert Glasper 2、Robert Hood、Flack & Hathaway、Roc Marciano 2、Rocío Dúrcal、Rodan、Woodward《Barraqué》、Rohff、Kühn 兄弟 2、Babbitt、Rome、Ron Miles、Ron Trent 3、Ronnie Foster、Rory Gallagher 2、Ponselle、Tureck、Rosanne Cash、Rose Royce 3）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 9 張（單一來源的「常被視為」改寫或刪、6 張補《盤名》並壓字數）；主線補查 Rohff、Casadesus、Rome、King's Record Shop。

@@ -7,6 +7,17 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 做法完全照剛收尾的嚴重簡介線（`batch-progress/desc-severe-20261117/`，2963 張已上線）：研究 → 寫作（鉤子開頭）→ 主線審 → 上 KV。
 **規則以 `desc-tools/prompts/general-desc-base.md` 為準**（含 11-18「以專輯為主，不是廠牌」）；語氣、格式、審稿四問沿用 `apex-desc-base.md`；鉤子形式照 `hook-base.md`「對每張」第 2 點；原聲帶照 `writer-base.md` 原聲帶節。
 
+
+## 全線小結（2026-12-04 15:10 台北，r103 收尾）
+
+- **經典度≥4 全線完成**：rw-001～rw-186 共 186 批全部 ✅，**上線 5576 張**（前台抽驗 5576/5576 新稿；無留置）。
+- **薄寫**：約 740 張（依分批表各批「薄寫」註記粗計，含單塊薄寫與無聲音／故事段；逐批明細見 `rulings.md`）。
+- **CURATED 覆蓋**：0 張（186 批 front-check 都沒有被 CURATED_DESCS 蓋住的卡）。
+- **待店主處理**（全是 seed 欄位，本線不動 seed）：
+  - 年份疑誤 15 張：宮間《New Herd》1969→1974？（rw-010）、鈴木良雄《Touch of Rain》1985→1986？（rw-017）、陳小雲《舞女》1984→1985？（rw-018）、Chirping Crickets 1962→1957？（rw-026）、Kubišová《Songy a balady》1970→1969？（rw-048）、Summer Babe 1993 實為 1991 單曲（rw-053）、Mravinsky 蕭五 1992 是發行年／錄音 1983–84（rw-068）、Byron Janis《The Mercury Masters》1962 實為 2023 盒裝（rw-086）、Cecil Taylor《Olu Iwa》1994→1986／87？（rw-088）、de Peyer & Amadeus《Mozart: Clarinet Quintet》1968→1975／76？（rw-108）、Hank Williams《Hank Williams Sings》1952→1951？（rw-111）、Kim Jung Mi《Now》1968 實為 1973（rw-125）、Mazhar ve Fuat 1971→1973？（rw-135）、Four Tops《Reach Out》1971→1967？與 Great Jazz Trio《At the Village Vanguard》1978→1977？（rw-168）。
+  - 重複卡 2 組：Isaac Hayes《Shaft》＝《Shaft: Music From the Soundtrack》（rw-040）；《Dictionary of Soul》兩張（rw-053）。
+- **經典度≤3 尚未處理**：`retriage.json` 裡 severe／rewrite 且經典度≤3 的 **4349 張**（severe 30＋rewrite 4319；全部仍在 seed、無 tier），待店主決定是否開線。polish 3530 張另案未動。
+
 ## 和 severe 線的差別
 
 - 舊簡介**不是全錯**：已有的好鉤子、好句子與事實，研究層查到出處就可以沿用；研究重點補「**這張專輯是什麼**」與「**聽起來怎樣**」（sound 至少 3 條具體的）。
@@ -211,23 +222,23 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Eye in the Sky、The Adverts；Pendergrass 3 張故事、Testament 2 張聲音、Tete、Tha Blue Herb 薄寫；Adverts 製作人更正 John Leckie；CURATED 0） |
 | rw-165 | 經典度≥4（The Alan Skidmore Quintet … The Brothers Johnson） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Flying Start；Skidmore 聲音、Flying High／Lemon of Pink／Light Up the Night／Right on Time 故事、Look Out for #1 聲音薄寫；CURATED 0） |
 | rw-166 | 經典度≥4（The Budos Band … The Crusaders） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Budos、Candy-O、Carpenters、Party Music、Clovers；Budos／Carpenters／Charlottes／Surrender／A Lonely Man／CJQ／Crusaders 故事、Cadillacs 聲音、Clovers 薄寫；長盤名 3 張補《》壓字數；Caravans 卡單 genre 疑誤（rock→gospel，未改）；CURATED 0） |
-| rw-167 | 經典度≥4（The Crystals … The Everly Brothers） | 30 | | |
-| rw-168 | 經典度≥4（The Evpatoria Report … The Intruders） | 30 | | |
-| rw-169 | 經典度≥4（The Isley Brothers … The Kingston Trio） | 30 | | |
-| rw-170 | 經典度≥4（The Klezmatics … The Move） | 30 | | |
-| rw-171 | 經典度≥4（The Move … The Raincoats） | 30 | | |
-| rw-172 | 經典度≥4（The Residents … The Supremes） | 30 | | |
-| rw-173 | 經典度≥4（The Supremes … The White Stripes） | 30 | | |
-| rw-174 | 經典度≥4（The Yardbirds … Tinariwen） | 30 | | |
-| rw-175 | 經典度≥4（Tinariwen … Toni Braxton） | 30 | | |
-| rw-176 | 經典度≥4（Toni Braxton … Tracey Thorn） | 30 | | |
-| rw-177 | 經典度≥4（Traffic … Téléphone） | 30 | | |
-| rw-178 | 經典度≥4（Téléphone … Van Morrison） | 30 | | |
-| rw-179 | 經典度≥4（Van Morrison … Vince Guaraldi Trio） | 30 | | |
-| rw-180 | 經典度≥4（Visage … Wayne Jarrett） | 30 | | |
-| rw-181 | 經典度≥4（Wayne Shorter Quartet … Willie Dixon） | 30 | | |
-| rw-182 | 經典度≥4（Willie Hutch … Wyclef Jean） | 30 | | |
-| rw-183 | 經典度≥4（Wynton Kelly … Yiruma） | 30 | | |
-| rw-184 | 經典度≥4（Yo La Tengo … Zhané） | 30 | | |
+| rw-167 | 經典度≥4（The Crystals … The Everly Brothers） | 30 | r94 | ✅ 上線 30（前台 30；無留置；主線補查 Seventeen Seconds；MGE 故事、Dawn／Descendants／LC／Hawkins／Everly 聲音、Deli、Dramatics／Emotions 故事薄寫；CURATED 0） |
+| rw-168 | 經典度≥4（The Evpatoria Report … The Intruders） | 30 | r94 | ✅ 上線 30（前台 30；無留置；主線補查 The fin.、Gabby Pahinui；Great Jazz Trio、Intruders、Impressions 2、HIA、Internet、Five Satins 等薄寫；**待店主處理：Four Tops《Reach Out》seed 年份 1971 疑為 1967、Great Jazz Trio《At the Village Vanguard》1978 疑為 1977**；CURATED 0） |
+| rw-169 | 經典度≥4（The Isley Brothers … The Kingston Trio） | 30 | r95 | ✅ 上線 30（前台 30；無留置；主線補查 The Jerks、In the City、Itals；Jazz Butcher 聲音、Kingston Trio／Clarke-Boland 故事、Food for Thought／Diana Ross Presents／Third Album 聲音薄寫；3+3 卡單年 1972 實為 1973（未改 seed）；CURATED 0） |
+| rw-170 | 經典度≥4（The Klezmatics … The Move） | 30 | r95 | ✅ 上線 30（前台 30；無留置；主線補查 Meditations、Manhattans；Melodians、Fire on the Bayou、Marvelettes、Mob、Chant、Lemons 2、Local Train 聲音薄寫，Struttin'、Strange Boutique 故事薄寫；13 張補《》壓字數；Lightmen 年份 1972／1973 兩說（未改 seed）；CURATED 0） |
+| rw-171 | 經典度≥4（The Move … The Raincoats） | 30 | r96 | ✅ 上線 30（前台 30；無留置；主線補查 Questing、LITTLE BUSTERS；Hearinga 聲音、Names／Natural Four／So Full of Love／Family Reunion 故事、Observatory 2 張與 Oddfellows 聲音、Persuaders、the pillows 聲音、Platters 聲音 薄寫；Platters 卡單 genres 標 hiphop 疑誤（未改 seed）；CURATED 0） |
+| rw-172 | 經典度≥4（The Residents … The Supremes） | 30 | r96 | ✅ 上線 30（前台 30；無留置；主線補查 Silver Bullets、Genesis、Adventures；Richman Toy／SIGIT／Shirelles 聲音、S.O.S. 1980、Stranglers、Style Council、Supremes 2、TRUTH 故事薄寫；Search Party 卡單 1969、錄音 1968（未改 seed）；CURATED 0） |
+| rw-173 | 經典度≥4（The Supremes … The White Stripes） | 30 | r97 | ✅ 上線 30（前台 30；無留置；主線補查 UMC's、Whispers、The Times、Sing Smokey；Nite Flights 聲音、Swan Silvertones／WCPAEB 2 故事薄寫；研究 c 組暫存檔與 rw-174 交錯、依 key 歸位；CURATED 0） |
+| rw-174 | 經典度≥4（The Yardbirds … Tinariwen） | 30 | r97 | ✅ 上線 30（前台 30；無留置；主線補查 Tim Berne 2、Play Sun Ra；Berne 2、Play Sun Ra、Chapter 2、Precious Lord、Françafrique、Everywhere 薄寫；CURATED 0） |
+| rw-175 | 經典度≥4（Tinariwen … Toni Braxton） | 30 | r98 | ✅ 上線 30（前台 30；無留置；主線補查 Doa Ibu、tomppabeats；Doa Ibu、Arcade 薄寫，Paxton、Hard Promises、Flanagan 2 聲音薄寫；CURATED 0） |
+| rw-176 | 經典度≥4（Toni Braxton … Tracey Thorn） | 30 | r98 | ✅ 上線 30（前台 30；無留置；主線補查 The Mandé Variations；Tosca《Opera》、Mandé Variations 薄寫，Oxley、Bennett 聲音薄寫；CURATED 0） |
+| rw-177 | 經典度≥4（Traffic … Téléphone） | 30 | r99 | ✅ 上線 30（前台 30；無留置；主線補查 Tyler Childers、Dure Limite、Stay Hungry、Pinnock《Bach》、Trina；Trina、Turk、Tsutchie、TSA、Trick Daddy、Twinkie Clark、Tyrone Davis 2 張 薄寫；Pinnock《Bach》卡單年 2002 為再發行、錄音 1979–1981（未改 seed）；CURATED 0） |
+| rw-178 | 經典度≥4（Téléphone … Van Morrison） | 30 | r99 | ✅ 上線 30（前台 30；無留置；主線補查 Unsane、Disco Baby、Pärt 葛萊美；Disco Baby、UTFO、UFO、UK Subs、Still Feel Gone、Interstellar Fugitives 薄寫；CURATED 0） |
+| rw-179 | 經典度≥4（Van Morrison … Vince Guaraldi Trio） | 30 | r100 | ✅ 上線 30（前台 30；無留置；主線補查 Vermilion Sands、Blood Sutra、Volver Volver、Spanish Songs；Volver Volver 無聲音段、Spanish Songs 無故事段、Vilayat Khan 2、Blood Sutra、Making Orange Things 薄寫；Vi Redd 卡單年 1963 實為 1962 錄（未改 seed）；CURATED 0） |
+| rw-180 | 經典度≥4（Visage … Wayne Jarrett） | 30 | r100 | ✅ 上線 30（前台 30；無留置；主線補查 Inchpinchers、Wade Ward、Waveshaper、Washboard Sam、VST、Sanson；Washboard Sam 無故事段、VST、Amoureuse、Waldjinah、Way Out West 薄寫；CURATED 0） |
+| rw-181 | 經典度≥4（Wayne Shorter Quartet … Willie Dixon） | 30 | r101 | ✅ 上線 30（前台 30；無留置；前一工作階段未推、重做；主線補查 Willie Dixon；Primrose、Bell《Bound to Happen》、Whitehouse《Great White Death》聲音薄寫；CURATED 0） |
+| rw-182 | 經典度≥4（Willie Hutch … Wyclef Jean） | 30 | r101 | ✅ 上線 30（前台 30；無留置；前一工作階段未推、重做；主線補查 Wings《Belenggu Irama》、Wink；Wings 2、Wink、Smith、Jarrett、Wun Two 2、Worship 聲音薄寫；CURATED 0） |
+| rw-183 | 經典度≥4（Wynton Kelly … Yiruma） | 30 | r102 | ✅ 上線 30（前台 30；無留置；主線補查 Xavier Wulf、Yellowman《Nobody Move》、Yen Pox；Körössy 2、Yiruma 等薄寫；CURATED 0） |
+| rw-184 | 經典度≥4（Yo La Tengo … Zhané） | 30 | r102 | ✅ 上線 30（前台 30；無留置；Montand、Zane Alexander、Z-Ro 等薄寫；CURATED 0） |
 | rw-185 | 經典度≥4（Zino Francescatti … Анатолий Вапиров） | 30 | r103 | ✅ 上線 30（前台 30；無留置；主線補查 Θητεία、Lunatic Harness、Sfumato、Red Light、Zoot Sims、Ρεμπέτικο；Zouk Machine、Piaf、Růžičková、希臘 rebetiko 6 張 聲音薄寫，Zounds、Zoviet、Mehta 故事薄寫；CURATED 0） |
 | rw-186 | 經典度≥4（Архангельск … ไททศมิตร） | 26 | r103 | ✅ 上線 26（前台 26；無留置；主線補查 Архангельск、Чижик、Рыба-кит、ม็อบ、รุ้งกินน้ำ；Севиль、Бриль、Магомаев、СОЮЗ、Технология、Щурците、泰國 5 張 聲音薄寫；CURATED 0） |
