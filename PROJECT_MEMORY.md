@@ -6,6 +6,15 @@
 - **rw-184**（Yo La Tengo 2、YOASOBI、Yogee New Waves、Yoko Ono 2、Avishai、Young Disciples、Young Dolph、Jeezy、Young Thug 3、高橋悠治、Yuna、Yung Lean 2、Bashmet、Yussef Dayes、Montand、Loriod、Z-Ro、Zabranjeno Pušenje、Zane Alexander、Zapp、Namysłowski、Zedd、Zero 7、Zero Kama、Zhané）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 5 張（Electr-O-Pura 曲長鉤子改迷幻定位、3 處單一來源「常被視為」、Young Dolph 語句）。
 - 無留置；無待店主處理。WebSearch 本工作階段 68 次（研究層 36＋29，主線 3）。
 - 主要檔案：`desc-tools/batches/{cards,research,output}/rw-18{3,4}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-18{3,4}.json,kv-before-rw-18{3,4}.json}`、onboarding manifest 30 處。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-169、rw-170 上線（60 張，r95）
+
+- **rw-169**（Isley Brothers 9、Itals、J.B.'s 2、Jackson 5 3、Jacksons 2、The Jam 4、Jayhawks、Jazz Butcher、The Jerks、JAMC、Clarke-Boland、Kilimanjaro Darkjazz、Killers 2、Kingston Trio）：研究 3 支＋主線補查 3 張，審稿改 6 張 7 處。
+- **rw-170**（Klezmatics、La's、Left Banke、Lemonheads、Lemons 2、Libertines 2、Lightmen、Local Train、Long Ryders、Lovin' Spoonful、Manhattans、Marvelettes、Meditations、Melodians、Meters 3、Microphones、Mighty Diamonds、Miracles 2、Mission、Mob、Mohawks、Monkees、Silos《Chant》、Monochrome Set、Move）：研究 3 支＋主線補查 2 張，審稿改 14 張 31 處（13 張補《》後壓字數）。
+- 無留置；無待店主處理（3+3 卡單年 1972 實為 1973、Lightmen 1972／1973 兩說，記在 PLAN，未改 seed）。WebSearch 本工作階段約 67 次（研究 60、主線 7）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{69,70}.json,kv-before-rw-1{69,70}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{69,70}*`、onboarding manifest 23 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-177、rw-178 上線（60 張，r99）
 
 - 上一個工作階段中途停掉、沒推上來，本工作階段從卡單重做兩批。
@@ -13,12 +22,14 @@
 - **rw-178**（Téléphone、Télépopmusik、Kaljuste《Adam's Lament》、UFO、UGK、UK Subs、Schnauss、Ultramagnetic、Ultravox 2、Uncle Tupelo 2、UR、Underoath、underscores、Underworld、Units、UNKLE、Unsane、Up Dharma Down、Uriah Heep 2、Mohammad Omar、UTFO、Vampire Weekend 2、VdGG、Van Hunt、Van McCoy、Van Morrison）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張（3 個鉤子雜項詞、1 處補《》、1 處單一來源、1 處空格）。
 - 無留置；無待店主處理（Pinnock《Bach》卡單年 2002 為再發行，記在 PLAN，未改 seed）。WebSearch 本工作階段約 61 次（研究 52、主線 9）。
 - 主要檔案：`desc-tools/batches/{cards,research,output}/rw-17{7,8}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{7,8}.json,kv-before-rw-17{7,8}.json}`、onboarding manifest。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-175、rw-176 上線（60 張，r98）
 
 - **rw-175**（Tinariwen、Tindersticks、Tirzah、Titiek Puspa、Tlahoun Gèssèssè、TM NETWORK、Toadies、Toby Fox、Todd Rundgren、Tohru Aizawa Quartet、Tom Nehls、Tom Paxton、Tom Petty 5、Tom Rush、Tom Waits 4、Tomaga、Stańko、Tommy Flanagan 2、Tommy Smith、tomppabeats、Ton Koopman、Toni Braxton）：研究→主線補查（Doa Ibu、Arcade）→寫作→主線審稿改 11 張→KV desc2 30 鍵，回讀 30/30、前台 30/30。
 - **rw-176**（Toni Braxton、Tony Allen 2、Tony Bennett、Tony Oxley、Tony Trischka、Tony Williams 2、Tony! Toni! Toné!、Tool 5、Tori Amos、Tosca、秋吉敏子、Total、Toumani Diabaté 2、Tourist、TOWA TEI 2、Tower of Power 2、Townes Van Zandt 4、Tracey Thorn）：主線補查 Mandé Variations，審稿改 4 張，KV desc2 30 鍵，回讀 30/30、前台 30/30。
 - 無留置；無待店主處理（CURATED 0）。WebSearch 本工作階段 68 次。
 - 主要檔案：`desc-tools/batches/{cards,research,output}/rw-17{5,6}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{5,6}.json,kv-before-rw-17{5,6}.json}`、onboarding manifest 30 處。驗證：`rw.mjs qa` 0 問題、`verify` 30/30×2、`front-check` 30/30×2。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-171、rw-172 上線（60 張，r96）
 
 - **rw-171**（The Move、Muddy Basin Ramblers、Muhal Richard Abrams、Murder Capital、The Names、The National 3、Natural Four、New Pornographers、O'Jays 3、Observatory 4、Oddfellows、Olivia Tremor Control、The Orb、Paradise Bangkok、Paragons、The Passage、Persuaders、Pictish Trail、the pillows、Platters、Promise Ring、The Quests、Raincoats）：研究 3 支＋主線補查 2 張（Questing、LITTLE BUSTERS），審稿改 10 張 13 處。
