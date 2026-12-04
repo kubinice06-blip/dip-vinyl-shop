@@ -227,7 +227,7 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-180 | 經典度≥4（Visage … Wayne Jarrett） | 30 | r100 | ✅ 上線 30（前台 30；無留置；主線補查 Inchpinchers、Wade Ward、Waveshaper、Washboard Sam、VST、Sanson；Washboard Sam 無故事段、VST、Amoureuse、Waldjinah、Way Out West 薄寫；CURATED 0） |
 | rw-181 | 經典度≥4（Wayne Shorter Quartet … Willie Dixon） | 30 | | |
 | rw-182 | 經典度≥4（Willie Hutch … Wyclef Jean） | 30 | | |
-| rw-183 | 經典度≥4（Wynton Kelly … Yiruma） | 30 | | |
-| rw-184 | 經典度≥4（Yo La Tengo … Zhané） | 30 | | |
+| rw-183 | 經典度≥4（Wynton Kelly … Yiruma） | 30 | r102 | ✅ 上線 30（前台 30；無留置；主線補查 Xavier Wulf、Yellowman《Nobody Move》、Yen Pox；Körössy 2、Yiruma 等薄寫；CURATED 0） |
+| rw-184 | 經典度≥4（Yo La Tengo … Zhané） | 30 | r102 | ✅ 上線 30（前台 30；無留置；Montand、Zane Alexander、Z-Ro 等薄寫；CURATED 0） |
 | rw-185 | 經典度≥4（Zino Francescatti … Анатолий Вапиров） | 30 | | |
 | rw-186 | 經典度≥4（Архангельск … ไททศมิตร） | 26 | | |
