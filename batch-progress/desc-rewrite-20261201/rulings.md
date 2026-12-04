@@ -3923,6 +3923,56 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
 - 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。
 
+## rw-183（30 張，經典度≥4：Wynton Kelly 2、Wynton Marsalis 2、X JAPAN、Xavier Wulf、Xeno & Oaklander、Xscape、Yabby You 2、Yancy Körössy 2、Nézet-Séguin《Florence Price》、Yano、Yazz Ahmed 2、Yeah Yeah Yeahs、Menuhin 2、Yello、Yellow Days、Yellow Swans、Yellowman 2、Yen Pox、Yerin Baek、Yes 3、Yiruma）— r102（claude/desc-rewrite-r102）
+
+- 研究：3 支 Sonnet，WebSearch 11＋11＋14＝36 次；none 只有 Xavier Wulf《Project X》sound。AllMusic、Pitchfork、Discogs、Sputnik 403。
+- **主線補查**（WebSearch extended 3 次＋curl，facts 標【主線補查】）：Xavier Wulf（維基：首張完整長度、Raider Klan／Ethelwulf；Tumblr 樂迷長文：每首取樣《頭文字 D》對白、M.O.V.E.〈Noizy Tribe〉開場、〈Akina Speed Star〉以藤原拓海為分身）→ what／story ok、sound thin；Yellowman《Nobody Move》（維基：Volcano 1983 原版、Greensleeves 1984 改版、Roots Radics 在 Channel One 錄節奏、Sylvan Morris 在 Harry J 錄人聲混音、打開美國市場）→ story ok；Yen Pox（CrazyMinds：文明崩塌的概念、類比合成器、次低頻金屬嗡鳴、磁帶操作）→ sound ok。**薄寫上線**：Xavier Wulf 聲音、Körössy 兩張（只有和聲與即興概括）、Yano 聲音、Trumpet Concertos 聲音、Polyhymnia、Menuhin Bartók、Yellow Days、Yerin Baek、Yiruma 聲音。
+- 事實裁定：Kelly Blue 編制補 Benny Golson；Marsalis 首張不寫歲數（20／21 兩說）；Trumpet Concertos 不寫屆次、不寫「隔年重演」；X JAPAN 不寫 828000 張、4:1 投票、Taiji 最後一張；Xscape 錄音天數一週／兩週兩說，只寫「很快錄完」；Conquering Lion 首發廠牌（Prophet／Micron）與英國版年份不寫；Beware Dub 不寫十七歲住院；Körössy 錄音年 1969／1970 兩說，不寫錄音日、10 吋、Berindei；Price 不寫「2009 手稿帶回」（2008 已有學術版譜）；Yano 歌詞署名 Westdon Abay，不寫署名；Menuhin 貝多芬是 1953 Philharmonia（不是柏林愛樂），不寫 1946 平反與聽證會；Menuhin Bartók 不寫「首錄」；Yello 不寫行為藝術家、同步進榜；Polyhymnia 不寫全女性首演；Yen Pox 是 Hensley＋Hall 雙人，不寫西雅圖公寓、1998 完成；Yellow Swans 不寫盤名出處；Zungguzungguguzungguzeng 取樣只寫 2Pac、Junior M.A.F.I.A.、Sublime；Fragile 不寫張數；Yes Album 不寫發行日。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 13 張，改動檔 `review-rw-183.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kelly《Someday My Prince Will Come》 | 「這是 Wynton Kelly…」→「《Someday My Prince Will Come》是 Wynton Kelly…」；刪〈Autumn Leaves〉壓回 240 | QA 無《》；字數 |
+| Marsalis《Wynton Marsalis》 | 「這是 Wynton Marsalis…」→「《Wynton Marsalis》是他…」 | QA 無《》 |
+| Xscape《Hummin' Comin' at 'Cha》 | 補盤名；刪 Manuel Seal Jr.；「沿用已退潮的 New Jack Swing，又帶進」→「兼有 New Jack Swing 與」 | QA 無《》；壓回 240 |
+| Yabby You《Beware Dub》 | 補盤名；刪「（本名 Vivian Jackson）」 | QA 無《》；字數 |
+| Körössy《Seria Jazz Nr. 1》 | 「這張錄自」→「《Seria Jazz Nr. 1》錄自」 | QA 無《》 |
+| Nézet-Séguin《Florence Price》 | 補盤名；刪重複的「費城管弦樂團」、刪第三號木琴三重奏一句、兩處壓字 | QA 無《》；壓回 240 |
+| Menuhin《Beethoven: Violin Concerto》 | 補盤名；刪 Kingsway Hall、「獨奏與樂團緊密呼應」 | QA 無《》；壓回 240 |
+| Yen Pox《New Dark Age》 | 「常被視為最好的 dark drone 唱片之一」→「當年被 Vital Weekly 選為年度專輯」 | 只有 Vital Weekly 一家，改寫成具體事實 |
+| Yes《The Yes Album》 | 鉤子「Steve Howe 一加入，Yes 終於找到自己的身分。」→「Steve Howe 加入後，Yes 第一次整張只錄自己寫的歌。」 | 「找到身分」只是 Considine 一家評斷；改用研究稿「第一張全自創」 |
+
+其餘逐張四問無改，研究稿逐條對過：Kind of Blue 前後與藍調概念、迪士尼歌與存檔拼合、自寫華彩樂段、東京場次 Hancock／Carter／Williams、洛杉磯投票與團員各自寫歌、《頭文字 D》取樣、Wierd Records 與 cold wave、So So Def 首發、King Tubby／Prince Jammy 重混、fife 代替銅管、hora 主題、Electrecord 系列首號、費城第一座葛萊美與 Juba 舞曲、吉普尼念玫瑰經、四分音富魯格號、Polyhymnia 繆思與 Malala、婉拒大廠自費錄音、1943 委託與四分音改平均律、Meier 構思故事與 Fairlight、upbeat existential millennial crisis music、80–100 小時即興剪 18 個月、Channel One／Harry J、當場冒出的標題、19 到 22 歲的歌與大眾音樂獎、省成本的個人小品、shastra 註腳、黃色臥室。QA 0 問題；30 張前四字互異。
+
+### rw-183 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-183.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-184（30 張，經典度≥4：Yo La Tengo 2、YOASOBI、Yogee New Waves、Yoko Ono 2、Yonathan Avishai、Young Disciples、Young Dolph、Young Jeezy、Young Thug 3、高橋悠治《Xenakis／Messiaen》、Yuna、Yung Lean 2、Bashmet《Schnittke》、Yussef Dayes、Yves Montand、Loriod《Vingt Regards》、Z-Ro、Zabranjeno Pušenje、Zane Alexander、Zapp、Namysłowski《Lola》、Zedd、Zero 7、Zero Kama、Zhané）— r102
+
+- 研究：3 支 Sonnet，WebSearch 6＋12＋11＝29 次；無 none。AllMusic、Pitchfork、Sputnik、Discogs、natalie、tower.jp 403。
+- **主線補查**：未另做（研究層三組 thin 均屬可薄寫型態，寫作層已並行開跑）。**薄寫上線**：Yogee《PARAISO》聲音（只有影響源與「折衷、都會感」）、YOASOBI 聲音（藝人層級）、Electr-O-Pura 聲音、Yuna 故事、So Much Fun 故事、Montand（寫成 1962 年 11 月獨唱會的十三首選輯）、Zane Alexander（只有作者自述與 Bandcamp 標籤）、Z-Ro、Zabranjeno Pušenje 聲音、Zapp 聲音、Bashmet 定位。
+- 事實裁定：Fly 不寫 Regency 旅館與 Nagra；YOASOBI 不寫 Billboard 年間第一與曲序；Yogee 不寫小學玩伴；Young Disciples 不寫 16 分鐘與成團年；Jeezy 不寫「錄音當天歐巴馬剛拿下提名」；Avishai〈Tango〉編制兩說不寫；Barter 6 不寫向 Crips 劃界、金認證、Wayne 回擊；JEFFERY 寫「幾乎每首」以偶像命名（〈Pick Up the Phone〉例外）；So Much Fun 不寫 MGK（再發行版才加）；高橋悠治〈Herma〉首演只寫 1962 年（2/2、2/23 兩說），不寫錄音場地；Yuna 不寫 Myspace；Unknown Death 2002 錄音地兩說不寫；Bashmet 是 LSO／Rostropovich，不寫 Trio Sonata；Yussef Dayes 盤名由來兩說不寫；Montand《À l'Étoile》是 13 首單張選輯、不是完整現場，不寫 Castella 指揮、Piaf 發掘；Loriod 首演是 Loriod 彈、Messiaen 朗讀，錄音 1973 Erato；Zedd 的 Dioramic 是 metalcore、葛萊美歸單曲；Zero 7 不寫團名由來與白金；Zapp 不寫 1978 demo、EPMD；Zero Kama 不寫 C60 與 O／Z、不說用了 kangling；Namysłowski 不寫「波蘭人買不到」、Waschko；Zhané 不寫團名由來。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 5 張，改動檔 `review-rw-184.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Yo La Tengo《Electr-O-Pura》 | 鉤子「怕聽眾一看曲長就跳過長歌，Yo La Tengo 乾脆把曲長印成假的。」→「在納許維爾錄下的這張，Yo La Tengo 走進了屬於自己的迷幻。」；正文刪「錄於納許維爾」；「常被視為樂團走進迷幻的一張」→「聲響狂亂」 | 曲長不得當鉤子（QA 鉤子雜項）；DeRogatis「came into its psychedelic own」「frenetic」，單一來源不寫「常被視為」 |
+| Young Disciples《Road to Freedom》 | 「常被當成 trip-hop 的藍圖」→「被看成」 | 只有 Trouser Press 一家 |
+| Young Dolph《King of Memphis》 | 「這張被認為在音樂上給了漂亮的論據」→「樂評認為光就音樂，這張已替他說得過去」 | 語句不通；依 FACT 評語 |
+| Z-Ro《Let the Truth Be Told》 | 「常被視為」→「被視為」 | 只有 Houston Press 一家 |
+| Zhané《Pronounced Jah-Nay》 | 「常被視為」→「被視為」 | 只有 Grammy.com 一家 |
+
+其餘逐張四問無改，研究稿逐條對過：Painful 擺脫 VU 模仿者（Berman）與 MBV／shoegaze 回應（Christgau、Earles）、小說化歌曲與活頁夾實體、FUJI ROCK 與島三部作、Joel Nohnn 化名與 Elephant's Memory、跳舞面／聽的面（Ono 自述）、兒時友人曲子與 ECM、Weller 錄音室與 Maceo Parker、Gotti 爭議、Don Cannon 談鼓舞與 J.U.S.T.I.C.E. League、Carter→Barter 改名、模仿偶像聲線、首張冠軍、Bradshaw「史上最難」、日記頁與 Usher、霓虹淺藍與冰島、Sad Boys 與 Clams Casino、Baschmet 動機與中風、當父親與 Ivor Novello、Étoile 1964 關閉、「最大的怪異」與 Erato 1973、七個月錄音與游擊隊電影台詞、夜間開車與 Bandcamp、talk box 循環與 Clinton、高地音樂節奏與 Decca、敘事概念與 Dioramic、Sia 與 Philani Mothers、人骨樂器與 Crowley、「中性」方向。QA 0 問題；30 張前四字互異。
+
+### rw-184 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-184.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，但約五分鐘內回讀四次都是 0/30 舊值，重送同一份 bulk 檔後立即 **30/30 一致**（第一次寫入疑似未生效；rw-183 同時複驗仍 30/30）；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
 ## rw-169（30 張，經典度≥4：The Isley Brothers 9、The Itals、The J.B.'s 2、The Jackson 5 3、The Jacksons 2、The Jam 4、The Jayhawks、The Jazz Butcher、The Jerks、The Jesus and Mary Chain、Clarke-Boland Big Band、The Kilimanjaro Darkjazz Ensemble、The Killers 2、The Kingston Trio）— r95
 
 - 研究：3 支 Sonnet，WebSearch 15＋9＋11＝35 次；none 0。AllMusic、Pitchfork、Discogs 網頁 403；Discogs API 無 token。

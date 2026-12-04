@@ -8,6 +8,13 @@
 - 無留置；無待店主處理。WebSearch 本工作階段 74 次（研究 30＋38、主線 6）。
 - 主要檔案：`desc-tools/batches/{cards,research,output}/rw-18{1,2}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-18{1,2}.json,kv-before-rw-18{1,2}.json}`、onboarding manifest。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-183、rw-184 上線（60 張，r102）
+
+- **rw-183**（Wynton Kelly 2、Wynton Marsalis 2、X JAPAN、Xavier Wulf、Xeno & Oaklander、Xscape、Yabby You 2、Yancy Körössy 2、Nézet-Séguin《Florence Price》、Yano、Yazz Ahmed 2、Yeah Yeah Yeahs、Menuhin 2、Yello、Yellow Days、Yellow Swans、Yellowman 2、Yen Pox、Yerin Baek、Yes 3、Yiruma）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張（7 張補盤名《》、5 張壓回 240 字、Yen Pox 單一來源「常被視為」改具體事實、Yes Album 評斷鉤子改事實）；主線補查 Xavier Wulf、Yellowman《Nobody Move》、Yen Pox。
+- **rw-184**（Yo La Tengo 2、YOASOBI、Yogee New Waves、Yoko Ono 2、Avishai、Young Disciples、Young Dolph、Jeezy、Young Thug 3、高橋悠治、Yuna、Yung Lean 2、Bashmet、Yussef Dayes、Montand、Loriod、Z-Ro、Zabranjeno Pušenje、Zane Alexander、Zapp、Namysłowski、Zedd、Zero 7、Zero Kama、Zhané）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 5 張（Electr-O-Pura 曲長鉤子改迷幻定位、3 處單一來源「常被視為」、Young Dolph 語句）。
+- 無留置；無待店主處理。WebSearch 本工作階段 68 次（研究層 36＋29，主線 3）。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-18{3,4}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-18{3,4}.json,kv-before-rw-18{3,4}.json}`、onboarding manifest 30 處。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-179、rw-180 上線（60 張，r100）
 
 - **rw-179**（Van Morrison 2、Vangelis、Vanilla Fudge、Vansire、Vasant Desai、Venetian Snares 2、Verckys、Vermilion Sands、Handley、Vernon Wray、Vi Redd、Vibrasphere、Vicente Amigo 2、Vicente Fernández、de Sabata、de los Ángeles 2、Victoria Monét、Vienna Octet、Vijay Iyer 2、Ullmann、Viktor Vaughn、Vilayat Khan 2、Vince Gill、Guaraldi）與 **rw-180**（Visage … Wayne Jarrett）：前一個工作階段中途停掉未推，從卡單重做。研究 3＋寫作 2 子代理×2 批，主線補查 10 次、逐張審稿（rw-179 改 12 張 22 處、rw-180 改 14 張 19 處，多為單一來源的「常被視為」改寫、銷量雜項刪除、QA 補《》）。
