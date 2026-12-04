@@ -3922,3 +3922,27 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-15{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success×2；45 秒後回讀 **30/30 一致**×2；`front-check` **前台 30/30 新稿**×2（CURATED 0）。
 - onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
 - 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。
+
+## rw-169（30 張，經典度≥4：The Isley Brothers 9、The Itals、The J.B.'s 2、The Jackson 5 3、The Jacksons 2、The Jam 4、The Jayhawks、The Jazz Butcher、The Jerks、The Jesus and Mary Chain、Clarke-Boland Big Band、The Kilimanjaro Darkjazz Ensemble、The Killers 2、The Kingston Trio）— r95
+
+- 研究：3 支 Sonnet，WebSearch 15＋9＋11＝35 次；none 0。AllMusic、Pitchfork、Discogs 網頁 403；Discogs API 無 token。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：The Jerks（AllMusic 摘要：整體默契、〈Sayaw sa Bubog〉加勒比海風味、The Who 式和弦進行、抗議歌為主）→ sound ok；The Itals（Skank Productions 團史：首張把他們推上國際）→ story ok、聲音以 Christgau 為主；The Jam《In the City》（thejam.org.uk 轉載 1977 年 5 月 NME／Sounds 樂評：Townshend 式回授、疊吉他、Kinks／Who 旋律感、粗糙未修飾的嗓音）→ sound ok；Kingston Trio 搜 1 次無新料，照研究稿。
+- 事實裁定：3+3 寫 1973（卡單 1972 有誤，未改 seed）、不寫錄音地點；Pitchfork 分數都是 2015 盒裝評，不寫；Between the Sheets 不寫「重返榜首」；Go for Your Guns 寫搖滾比重提高，不寫 disco-funk 為主；Shout! 不寫 doo-wop；Twist & Shout 不寫發行日；Itals 不寫 Flabba／Shakespeare、Nighthawk「共三輯」與年份（1981／1982 兩說）；Food for Thought 不寫 Maceo；Diana Ross Presents 不寫 Funk Brothers；Third Album 是第三張（舊稿第二張錯）；Destiny 不寫「完全自製」；In the City 不寫 Wilko Johnson 影響（NME 原文是比較）；All Mod Cons 不寫 Chris Parry 角色；ABC／Triumph 不寫銷量；Hot Fuss 不寫門僮；Sam's Town 不寫 Boulder Highway 與 2016 回賭場；Clarke-Boland 不寫雙鼓與 1961 組團；Kingston Trio 不寫榜首週數；Sound Affects 不沿用舊稿〈That's Entertainment〉從未發行；The Jerks 盤名《The Jerks》（〈Haligi Ng Maynila〉是首曲，非盤名）。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 6 張 7 處，改動檔 `review-rw-169.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| The Jacksons《Destiny》 | 鉤子「離開 Motown 三年後，Jackson 兄弟才…」→「Jackson 兄弟離開 Motown 三年後，才…」；「常被視為」→「被視為」 | QA 前四字與《It’s Our Thing》撞；只有 AllMusic 一家 |
+| Jackson 5《ABC》 | 「常被視為」→「被視為」 | 只有 AllMusic 一家 |
+| Jackson 5《Third Album》 | 「常被視為」→「被視為」 | 只有維基一句 |
+| The Jam《In the City》 | 鉤子加「被稱為」 | 「第一支結合龐克與 mod 復興」只有 Punknews |
+| The Jayhawks | 「常被視為」→「被視為」 | 只有 The Second Disc |
+| Kingston Trio《At Large》 | 「常被認為」→「不少人認為」 | 研究稿是 Lankford 轉述「許多人認為」 |
+
+其餘逐張四問無改，研究稿逐條對過：六人首次同列與 Moog／clavinet、〈Sexual Healing〉回應與 Jasper 家中構想、全翻唱與〈Ohio〉／〈Machine Gun〉、Cecil／Margouleff 之後搬回東岸 Bearsville、〈Fight the Power〉投票與《What's Going On》序曲、T-Neck 首張與 16 歲 Ernie 貝斯、Uptown Theater 即興與 Hugo & Luigi 派對、一半放克一半慢歌、Berns 重錄與 King Curtis、Christgau 福音和聲與 Sly／Style、Fred Wesley 掛名與 Brown 管風琴、Soul Strut 範式說、The Corporation、Bobby Taylor、〈I'll Be There〉第四首冠軍、Hayvenhurst 兩個月、最後一次集體合作、Kinks 標竿、未完成的三個朋友概念、Off the Wall＋Revolver、Gram Parsons 福音式憂鬱與倒轉鼓點、cheap and cheerful、EDSA 後政治寫作、Drugstore 自製與首屆水星獎入圍、varicolored intricacy、不存在電影的配樂、《Is This It》後只留〈Mr. Brightside〉與 Echo Farm 人聲、heartland rock 與無琴格貝斯、葛萊美首個民謠類獎與 Guard 班鳩。Kingston Trio 鉤子「葛萊美第一次頒發民謠類獎項」：At Large 得的是第 2 屆（1959 年 11 月）新設的 Best Performance – Folk，首屆無民謠類，說法成立。
+
+### rw-169 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-169.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
