@@ -3922,3 +3922,30 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-15{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success×2；45 秒後回讀 **30/30 一致**×2；`front-check` **前台 30/30 新稿**×2（CURATED 0）。
 - onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
 - 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。
+
+## rw-171（30 張，經典度≥4：The Move、Muddy Basin Ramblers、Muhal Richard Abrams Orchestra、Murder Capital、The Names、The National 3、Natural Four、New Pornographers、O'Jays 3、The Observatory 4、Oddfellows、Olivia Tremor Control、The Orb、Paradise Bangkok Molam International Band、Paragons、The Passage、Persuaders、Pictish Trail、the pillows、Platters、Promise Ring、The Quests、Raincoats）— r96（claude/desc-rewrite-r96；上一個工作階段中途停掉未推，本階段從卡單重做）
+
+- 研究：3 支 Sonnet，WebSearch 11＋8＋9＝28 次；none 1（The Quests sound）。AllMusic、Pitchfork、ナタリー、Sputnik 403。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：The Quests《Questing》（oxymanus 樂團史長文：1966 年底 EMI、首張立體聲 LP、Vernon Cornelius 加入轉人聲為主、〈Instrumentally Western〉向器樂時期致意、〈You're Telling Lies〉疊錄雙人聲、爵士版〈My Favourite Things〉、重錄〈Shanty〉、馬來民謠改編）→ 三塊 ok；the pillows《LITTLE BUSTERS》（SPICE、Rock is：山中自述「黃金期」第三期開端、與美國另類場景共鳴、2017 整張重現巡演）→ story ok。**薄寫上線**：Hearinga Suite 聲音、Names／Natural Four／So Full of Love／Family Reunion 故事、Observatory《A Far Cry》《Catacombs》聲音、Oddfellows 聲音、Persuaders 故事與聲音、the pillows 聲音、Platters 聲音、Planet Lam／Pindrop 故事。
+- 事實裁定：The Names 不寫「三個布魯塞爾人」（另有鼓手 Luc Capelle）、不寫 FAC 品番；Alligator 不寫英國榜位、創意總監、銀唱片；Boxer 的〈Fake Empire〉競選影片不寫；Trouble Will Find Me 不寫「Aaron 持續寄草稿」；Natural Four 單曲是 R&B 第 10（舊稿前四十錯）、重組在 1971 年後；Twin Cinema 不寫「Newman 獨寫 10 首」（維基 14 首、多首共同署名）；Muddy Basin 不寫發行日；Murder Capital 不寫 Keats 詩名與年份；Ship Ahoy 外封是奴隸船艙插畫（舊稿「航行中的巨船」無據）；Family Reunion 11/25 是發行日不是錄音日；Observatory 不寫「勝過每一支本地團」「最具對抗性」「第六張」「盒裝」、Catacombs 不寫序數；U.F.Orb 不寫 39:58 單曲與 Top of the Pops 下棋；Black Foliage 夢境錄音收錄處來源不一，不當鉤子；Oddfellows 是新加坡團（非加拿大 Teenage Head）；Platters 不寫弦樂，卡單 genres 標 hiphop 疑誤（未改 seed）；Paragons 不寫 Ruddy Redwood dub 軼事；Pictish Trail 不寫 SAY Award；Promise Ring 書名鉤子不再用。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 10 張 13 處，改動檔 `review-rw-171.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Hearinga Suite | 「常被視為大樂團用於自由爵士的範例」→「被稱道在較自由的爵士形式裡運用大樂團」 | 研究稿只有 Yanow 稱讚用法，「範例」誇大 |
+| Swimming | 「常被視為 cold wave 藝術搖滾經典」→「被視為」 | 單一出處（Fact） |
+| Alligator | 「常被視為他們真正成為自己的第一張」→「被視為」 | 單一出處（Consequence） |
+| Trouble Will Find Me | 刪「Berninger 說」 | 出處不寫進簡介 |
+| Twin Cinema | 刪「Newman 說」；「常被視為最搖滾也最怪」→「被認為是」 | 出處不寫進簡介；單一出處（Blender） |
+| Catacombs | 鉤子補主詞「樂團自稱這是……也是他們最黑暗、最憤怒的作品」；刪重複自述改「聲音轉向更原始的 dark wave」；古籍年份改「十六、十七世紀」；「被列為最好的一張」→「曾被排為」 | 鉤子主詞不明；壓字數 240；單一出處（Bandwagon 2017） |
+| Black Foliage | 鉤子「歌迷寄來描述夢境的錄音，被拆開挪進了這張唱片」→「Will Cullen Hart 說，這批曲子讓他想到動畫影像」 | 夢境錄音收進哪張，維基與 Stereogum 不一致 |
+| Questing | 「器樂曲向 The Shadows 式的早期致意」→「開場器樂曲向樂團的器樂時期致意」 | 出處未提 Shadows |
+| The Raincoats | 「常被視為預示 riot grrrl 的作品」→「被視為預示了 riot grrrl」 | 單一出處（The Vinyl Factory） |
+
+其餘逐張四問無改，研究稿逐條對過：Wood 只帶一首新歌與 Wayne 挑翻唱、Amen Corner 重金屬化與 Bach／Tchaikovsky 引用；美國 medicine show 概念、1930 年代收音設備、jug／洗衣板／kazoo、〈望春風〉、包裝入圍葛萊美；AACM 與 McCall、18 人編制加顫音琴與大提琴；友人自殺、Keats、斷奏鼓與小提琴、愛爾蘭榜第 2；Hannett 水底殘響、Den Tandt 鋼琴與鋸齒吉他；Gowanus 老鼠閣樓、Dessner 雙吉他、〈Abel〉嘶吼；預算七成專輯不到一半、紙上鼓點、低柔男中音；停電燭光錄音、chamber-rock 留白、Sufjan 與 St. Vincent；Curtom 與 Hutson、〈Can This Be Real〉薩克斯風；把溫柔歌交給 Neko Case、EBow 與 mariachi 銅管、Polaris 短名單；中央航道概念與《Shaft in Africa》、MFSB 與浪聲鞭聲；情歌轉向與多組製作人、顫音琴邦加鼓、〈Brandy〉豎琴；幾乎無疊錄、Ray Aziz 爵士打法、Talk Talk；流離失所、Træen、17 歲鼓手；Zomia、MoE 合巡、Black Axis 現場錄、krautrock；八軌 demo、98.7FM 榜首；藍色房間 UFO 傳說、先混音再拼片段、dub 取樣；家庭主題與口白、〈I Love Music〉；Studio Lam 與 molam 不該僵化、寺廟鈸與 phin；〈The Tide Is High〉原版、Supersonics；Witts 一人與哈雷管弦、渾濁旋轉、《154》；繃帶住院、顫音琴；死亡與友誼終結、Eigg 島聲響；黃金期、fuzz、FLCL；Buck Ram 與 Williams 破音；重複歌詞、J. Robbins、切分三連音鼓；Cornelius 加入轉人聲；Mayo Thompson 與 John Cale 拉法、蘆笛感人聲、〈Lola〉。QA 0 問題，30 張前四字互異。
+
+### rw-171 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-171.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
