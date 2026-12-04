@@ -3922,3 +3922,132 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-15{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success×2；45 秒後回讀 **30/30 一致**×2；`front-check` **前台 30/30 新稿**×2（CURATED 0）。
 - onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
 - 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。
+
+## rw-167（30 張，經典度≥4：Crystals、The Cure 6、The Damned 2、Brubeck 2、The Dawn、The dB's、Decemberists 2、Delfonics、The Deli、Derek Trucks Band、Descendants of Mike and Phoebe、Divine Comedy、Doobie Brothers、The Doors 2、Dramatics、Dubliners、Durutti Column 2、Edwin Hawkins Singers、Emotions、Everly Brothers）— r94（claude/desc-rewrite-r94）
+
+- 前一個工作階段中途停掉、沒推上來，本工作階段從卡單重做。
+- 研究：3 支 Sonnet，WebSearch 6＋13＋6＝25 次；none 0。AllMusic、Pitchfork、Discogs API（401）、hifinews、BlackPast 擋。
+- **主線補查**（WebSearch 1 次＋curl 維基原文，facts 標【主線補查】）：Seventeen Seconds（維基＋〈A Forest〉條目：Banshees 式「只有貝斯線與鼓」、Hammond 風琴寫歌、七天 2000–3000 英鎊、鼓聲主導、Hartley 只准彈單音、Hedges 七台 flanger、Reynolds「半透明」）→ sound ok。Machine Gun Etiquette 查維基背景段無新故事，故事段薄寫。**薄寫上線**：MGE 故事、The Dawn 聲音、The Deli 故事與聲音、Descendants 聲音、LC 聲音、Hawkins 聲音（大半寫〈Oh Happy Day〉編曲）、Everly 聲音、Dramatics／Emotions 故事。
+- 事實裁定：Crystals 冠軍是單曲（專輯只到 131），不寫專輯登頂、不寫「八名樂手」；Faith 不寫多間錄音室與家人喪事；Wish 不寫月份與調性；Seventeen Seconds 不寫發行日（4/18、4/22 兩說）；Brubeck 不寫〈Blue Rondo〉；Crane Wife 不寫榜位與〈The Island〉長度；Divine Comedy 不寫序號（第三／第四計法不一）與英國榜位；Morrison Hotel 不寫溜進旅館拍封面；L.A. Woman 不寫「雞尾酒會音樂」（Rothchild 事後否認所指）；Durutti《Return》不寫「Reilly 獨奏作」（有貝斯與鼓）；LC 寫在家用錄音機做雛形（舊稿「五小時寫完、兩小時錄完」錯）；Dubliners 不寫 Joe Heaney 與銷量；Doobie 不寫〈China Grove〉虛構、驛馬車封面；Hawkins 不寫 Walter 在詩班；Emotions 不寫「Stax 倒了」因果；dB's 不寫 Mitch Easter。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 21 張 39 處，改動檔 `review-rw-167.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| the cure|faith | 「22 歲的 Robert Smith 走進教堂，發現自己在懷疑信仰。」→「〈The Holy Hour〉裡，22 歲的 Robert Smith 走進教堂，發現自己在懷疑信仰。」；「，〈Primary〉寫青春腐朽；」→「；」 | 研究稿：這是歌詞內容，不是傳記事實；鉤子點明出自〈The Holy Hour〉；壓字數 |
+| the cure|kiss me, kiss me, kiss me | 「這是樂團 1987 年的作品，第一張打進美國專輯榜前 40 名，常被視為最具代表性的一張。」→「《Kiss Me, Kiss Me, Kiss Me》是樂團 1987 年的作品，第一張打進美國專輯榜前 40 名，被視為最具代表性的一張。」；「，第一張打進美國專輯榜前 40 名，被視為」→「，被視為」 | QA 無《》；「代表性」只有 Pitchfork 一家；壓字數（榜位） |
+| the cure|seventeen seconds | 「常被拿來比 Eno《Another Green World》」→「有樂評拿來比 Eno《Another Green World》」 | 單一出處（Simon Reynolds） |
+| the cure|the head on the door | 「常被視為樂團最專注的流行專輯」→「被視為樂團最專注的流行專輯」 | 單一出處（Pitchfork） |
+| the cure|wish | 「三把吉他是主軸，」→「吉他是主軸，三位團員都彈吉他，」 | 研究稿只說三人都彈吉他 |
+| the damned|machine gun etiquette | 「The Damned 把龐克撐大成 Beach Boys 遇上 Motörhead 的樣子。這是樂團 1979 年的第三張專輯」→「The Damned 把龐克擴張成 Beach Boys 遇上 Motörhead 的樣子。《Machine Gun Etiquette》是樂團 1979 年的第三張專輯」；「，常被視為經典，也被看成 80 年代硬核龐克的先聲。創團吉他手離開，」→「，被看成 80 年代硬核龐克的先聲。創團吉他手離開，」；「貝斯由 The Saints 的 Algy Ward 補上。」→「貝斯由 Algy Ward 補上。」 | QA 無《》；「撐大」偏比喻；壓字數 |
+| the damned|the black album | 「這是樂團 1980 年的第四張專輯，常被視為他們迷幻哥德龐克的集大成之作，另附一段歌迷俱樂部現場。」→「《The Black Album》是樂團 1980 年的第四張專輯，被視為他們迷幻哥德龐克的集大成之作。」 | QA 無《》；「集大成」只有 Louder 一家；刪版本雜項（歌迷俱樂部現場） |
+| the dave brubeck quartet|jazz impressions of eurasia | 「這張 1958 年的專輯來自」→「1958 年的《Jazz Impressions of Eurasia》來自」；「，想用爵士語彙寫出各地的印象」→「」 | QA 無《》；壓字數 |
+| the delfonics|the delfonics | 「這張 1970 年的同名作是費城靈魂三人組的第三張專輯，由 Thom Bell 編曲製作，常被視為他們最完整的一張。」→「1970 年的《The Delfonics》是費城靈魂三人組的第三張專輯，由 Thom Bell 編曲製作，被認為是他們最完整的一張。」；「，有的歌鋪 Wurlitzer 電鋼琴，有的用長笛。」→「，有的歌鋪 Wurlitzer 電鋼琴。」；「全張都是原創，多數由 Hart 寫成。」→「全張原創，多數由 Hart 寫。」 | QA 無《》；「最完整」只有部落客一家；壓字數 |
+| the descendants of mike and phoebe|a spirit speaks | 「這是 Bill Lee 和手足組成的家族樂團唯一的專輯」→「《A Spirit Speaks》是 Bill Lee 和手足組成的家族樂團唯一的專輯」；「後來成了 Strata-East 最受收藏家追捧的唱片之一。」→「後來成了收藏家追捧的唱片。」 | QA 無《》；壓字數 |
+| the doors|l.a. woman | 「約六天用 8 軌機錄成，」→「約六天錄成，」 | QA：軌數雜項 |
+| the doors|morrison hotel | 「是第五張錄音室專輯，常被視為最連貫的一張。」→「是第五張錄音室專輯。」 | 研究稿查無「最連貫」出處 |
+| the doobie brothers|the captain and me | 「是第三張錄音室專輯，賣到美國二白金。」→「是第三張錄音室專輯。」 | 銷量雜項 |
+| the dramatics|whatcha see is whatcha get | 「那首〈In the Rain〉收在底特律靈魂團 The Dramatics 1971 年的首張專輯」→「那首〈In the Rain〉收在底特律靈魂團 The Dramatics 1971 年的首張專輯《Whatcha See Is Whatcha Get》」；「，由 Stax 旗下的 Volt 發行」→「」；「Johnny Allen 寫弦樂與銅管；放克曲銅管清亮，」→「Johnny Allen 寫弦樂與銅管，」 | QA 無《》；壓字數（廠牌）；壓字數 |
+| the dubliners|a drop of the hard stuff | 「卻靠海盜電台登上單曲榜冠軍」→「卻靠海盜電台登上愛爾蘭單曲榜冠軍」；「專輯 1967 年發行，登上英國專輯榜第 5 名、愛爾蘭專輯榜冠軍。」→「專輯 1967 年發行。」 | 研究稿：愛爾蘭榜冠軍，英國第 7；壓字數（榜位）；第二句改成接專輯 |
+| the durutti column|lc | 「向 Bill Nelson 買來的四軌機，讓 Vini Reilly 在家做出整張雛形。」→「向 Bill Nelson 買來的錄音機，讓 Vini Reilly 在家做出整張雛形。」 | QA：鉤子雜項詞「軌」 |
+| the durutti column|the return of the durutti column | 「這是 The Durutti Column 1980 年由 Factory 發行的首張專輯，常被視為該廠最獨特的唱片之一。」→「《The Return of the Durutti Column》是 1980 年由 Factory 發行的首張專輯，被認為可能是該廠最獨特的唱片。」；「，整體溫柔、陰鬱，帶點爵士味」→「，溫柔陰鬱，帶點爵士味」；「點綴環境音與錄音室做的打擊效果，」→「點綴環境音，」 | QA 無《》；單一出處 Record Collector 原話是 arguably；壓字數 |
+| the edwin hawkins singers|let us go into the house of the lord | 「這是 Edwin Hawkins 創立的北加州青年詩班的首張 LP」→「《Let Us Go into the House of the Lord》是 Edwin Hawkins 創立的北加州青年詩班的首張 LP」；「，在柏克萊的教堂現場錄成」→「」；「比賽回來後，舊金山電台播了〈Oh Happy Day〉，隨即走紅，1969 年由 Buddah 重發。」→「回來後舊金山電台播了〈Oh Happy Day〉，唱片隨即由 Buddah 重發。」；「，鋼琴前奏受 Sérgio Mendes 影響，領唱的即興帶 James Brown 的味道」→「，鋼琴前奏受 Sérgio Mendes 影響」 | QA 無《》；壓字數（鉤子已說教堂）；壓字數 |
+| the emotions|rejoice | 「Wanda Hutchinson 主唱；〈Best of My Love〉拿下 Hot 100 冠軍。」→「Wanda Hutchinson 主唱，〈Best of My Love〉是其中最紅的一首。」 | 單曲榜位雜項 |
+| the everly brothers|the everly brothers | 「1958 年的同名作是 Everly 兄弟的首張專輯」→「1958 年的《The Everly Brothers》是 Everly 兄弟的首張專輯」；「，再被引薦給 Bleyer」→「」；「，也翻唱 Ray Charles、Little Richard 唱過的歌」→「，也有翻唱」 | QA 無《》；壓字數 |
+| the divine comedy|casanova | 「常被當成概念專輯」→「有樂評視為概念專輯」 | 單一出處（Lollipop 的 Nik Rainey） |
+
+其餘逐張四問無改，研究稿逐條對過：Blossoms 搶錄與 Gold Star 的兩倍編制、送葬般聲音與 Bass VI、Bacharach 式雙專輯投票與 Miraval、雙親兄長之死與比《Disintegration》更暗、雜燴與 Kaleidoscope／Dare、Rockfield 與 Hans Zimmer、喀布爾野狗與 14 國、米羅《Calculation》與 7/4、Teddy Diaz 遇刺與〈Magtanim〉、Stamey／Holsapple 分工與 Trouser Press、Prescott Church 與安全帽抽籤、鶴妻與表現主義重述、Hart 假聲與電西塔琴、Pryor 祖父的爵士、Swamp Raga 與不再做吉他專輯、Mike 與 Phoebe 與〈Attica〉、Scott Walker 與 Abbey Road 管弦、Templeman 與火車主題、浴室門口錄人聲、Lonnie Mack 與 tack piano、雷雨與 Dennis Coffey 回音吉他、海盜電台與〈Limerick Rake〉、Bill Nelson 的錄音機與 Ian Curtis、Hannett 的鳥鳴、Doddridge 聖詩與 Sérgio Mendes、Maurice White 最愛與 EWF 班底、三度和聲與 Studio B。QA 0 問題，30 張前四字互異。
+
+### rw-167 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-167.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
+
+## rw-168（30 張，經典度≥4：Evpatoria Report、Field Mice、The fin.、Five Satins、Flaming Lips 3、Flatmates、Four Tops、Fratellis、Gabby Pahinui Hawaiian Band、The Game、Gap Band 2、Gaslight Anthem、Gladiators、Go-Go's、Great Jazz Trio、Guess Who、Head and the Heart、Heartbreakers、Higher Intelligence Agency、The Hives、Impressions 4、Incredible String Band、The Internet、Intruders）— r94
+
+- 前一個工作階段中途停掉、沒推上來，本工作階段從卡單重做。
+- 研究：3 支 Sonnet，WebSearch 11＋12＋13＝36 次；none 0。AllMusic、Pitchfork、Progarchives、Discogs API（401）擋。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：The fin.（OTOTOY 2014-12 渡辺裕也訪談：柔和合成器與 downtempo、印象派畫作到更有輪廓、母親車上的山下達郎與 a-ha、英法旅行與 Yuto 自混）→ story／sound ok；Gabby Pahinui（Apple Music：唯一國際發行專輯；Austin Chronicle：夏威夷復興；NPR：與 Cooder 兩張）→ what／story 補強；Intruders、Great Jazz Trio 再搜無新聲音描述。**薄寫上線**：Great Jazz Trio 故事與聲音、Intruders 故事與聲音（借同名曲描述）、Impressions 同名與《Keep On Pushing》聲音、HIA／Internet 故事、Five Satins 聲音、Evpatoria／Satellite Heart／Flatmates 故事、Gabby 聲音（slack key 一般描述）。
+- **年份待店主處理**：Four Tops《Reach Out》seed 年份 1971，維基與 MB 為 1967（英國版 11 月），簡介寫 1967；Great Jazz Trio《At the Village Vanguard》seed 1978，維基為 1977 年 2 月錄、同年 East Wind 發行，簡介寫 1977。seed 年份欄未改。
+- 事實裁定：Fratellis 團名來自《The Goonies》（舊稿「母親娘家」無出處）；Five Satins 不寫 Hot 100 年份與 Bill Baker、錄音月份；Flatmates 不寫 Ramones 掛名、三貝斯兩鼓手、家裡開廠，也不寫年份（1989／1990 兩說）；Field Mice 不寫鼓手結識經過；Gabby 不是 Gabby Band 頭一號作品（第三張），不寫錄音時地（1974 洛杉磯／1975 Kona 兩說）；Great Jazz Trio 不寫「Miles 節奏組重聚」（Hank Jones 非 Miles 團）；Gap Band IV 是第六張、III 是第五張，不寫海報誤印；Head and the Heart 銷售冠軍是 2010；Guess Who 不寫月份與錄音地；Gladiators 不寫 Tony Robinson 引薦；The Game 不寫 Black Wall Street；Go-Go's 不寫「首張自寫自彈全女團冠軍」；HIA 不寫 Handsworth 派對；Internet 不寫 SoundCloud 與 Martians 合成器；Intruders 不寫 Excel 沿革；Impressions 不採維基 Funk Brothers／Wrecking Crew 伴奏說。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 16 張 31 處，改動檔 `review-rw-168.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| the five satins|the 5 satins sing | 「，收進這首歌與〈To the Aisle〉兩支雙榜熱門等早年單曲與四首新歌」→「，收進這首歌與〈To the Aisle〉等早年單曲，另有新錄的歌」 | 刪曲數雜項 |
+| the gap band|gap band iv | 「常被視為樂團創意與商業的巔峰」→「被視為樂團創意與商業的巔峰」 | 單一出處（uDiscover） |
+| the gabby pahinui hawaiian band|the gabby pahinui hawaiian band, vol. 1 | 「這張 1975 年的唱片是他以 Gabby Band 名義錄的第三張，班底有他的兒子們與 Atta Isaacs 等人。」→「1975 年的《The Gabby Pahinui Hawaiian Band, Vol. 1》是他以 Gabby Band 名義錄的第三張，班底有他的兒子們與 Atta Isaacs。」；「，Pahinui 帶頭重拾 slack key 吉他，家裡夜夜有人聚著即興彈唱」→「，Pahinui 帶頭重拾 slack key 吉他」；「是他以 Gabby Band 名義錄的第三張，班底有他的兒子們與 Atta Isaacs。」→「是他以 Gabby Band 名義錄的第三張。」；「，拇指彈低音、其餘手指在高音弦撥奏，節奏鬆弛」→「，拇指彈低音，節奏鬆弛」 | QA 無《》；壓字數 |
+| the gladiators|trenchtown mix up | 「常被視為 roots reggae 經典」→「被視為 roots reggae 經典」 | 單一出處（AllMusic） |
+| the go-go's|beauty and the beat | 「常被視為新浪潮經典」→「被視為新浪潮經典」 | 單一出處（AllMusic Erlewine） |
+| the great jazz trio|at the village vanguard | 「這張 Great Jazz Trio 現場錄音 1977 年在紐約錄下」→「《At the Village Vanguard》是 Great Jazz Trio 1977 年在紐約的現場錄音」；「曲目從 比波普」→「曲目從比波普」；「，同年由日本 East Wind 發行，Ron Carter」→「，由日本 East Wind 發行，Ron Carter」；「Miles Davis 五重奏的貝斯手與鼓手，在 Village Vanguard 跟 Hank Jones 同台。」→「Miles Davis 五重奏的節奏組，在 Village Vanguard 跟 Hank Jones 同台。」；「，由日本 East Wind 發行，Ron Carter」→「，East Wind 發行，Ron Carter」；「，以搖擺為骨，穿插較自由的詮釋。」→「，以搖擺為骨，帶些較自由的詮釋。」；「，三人都像領袖。」→「。」 | QA 無《》；卡單年 1978，研究稿為 1977 錄音發行；多餘空格；壓字數 |
+| the guess who|american woman | 「這張 The Guess Who 1970 年的同名專輯」→「The Guess Who 1970 年的《American Woman》」；「；〈969〉轉入爵士長笛，〈8:15〉靠 Hammond 風琴帶出放克」→「；〈969〉轉入爵士長笛，另有 Hammond 風琴帶出的放克」 | QA 無《》；QA：曲名〈8:15〉被判曲長 |
+| the head and the heart|the head and the heart | 「The Head and the Heart 2009 年自費發行這張首作」→「The Head and the Heart 2009 年自費發行同名首作《The Head and the Heart》」 | QA 無《》 |
+| the higher intelligence agency|freefloater | 「常被視為最好的一張」→「被認為是最好的一張」 | 單一出處（AllMusic） |
+| the hives|veni vidi vicious | 「唯一慢下來的翻唱〈Find Another Girl〉改成森巴節奏。2002 年美國重發後賣出約 41.6 萬張。」→「唯一慢下來的翻唱〈Find Another Girl〉改成森巴節奏。」 | 銷量雜項 |
+| the impressions|keep on pushing | 「同名曲常被視為黑人自豪的宣示曲，〈Amen〉也打進 Pop 榜第 7 名。」→「同名曲常被視為黑人自豪的宣示曲。」 | 單曲榜位雜項 |
+| the impressions|the impressions | 「這張 1963 年的首作由 1961 到 1962 年的錄音集成」→「1963 年的首作《The Impressions》由 1961 到 1962 年的錄音集成」；「常被視為 1960 年代最好的靈魂樂首作之一」→「被認為是 1960 年代最好的靈魂樂首作之一」 | QA 無《》；單一出處（Qobuz） |
+| the impressions|this is my country | 「這是 The Impressions 1968 年在 Mayfield 自創 Curtom 的第一張」→「《This Is My Country》是 The Impressions 1968 年在 Mayfield 自創 Curtom 的第一張」；「，由他製作並寫了大半」→「」 | QA 無《》；壓字數 |
+| the incredible string band|wee tam and the big huge | 「這是蘇格蘭迷幻民謠團 The Incredible String Band 1968 年的雙唱片」→「《Wee Tam and the Big Huge》是蘇格蘭迷幻民謠團 The Incredible String Band 1968 年的雙唱片」；「，帶著寧靜、對宇宙樂觀的訊息」→「」 | QA 無《》；壓字數 |
+| the internet|feel good | 「〈Pupil / The Patience〉後半轉成極簡器樂」→「〈Pupil / The Patience〉後半轉成 krautrock 式的器樂」；「，聽得到 Roy Ayers 與 krautrock 的影子」→「，聽得到 Roy Ayers 的影子」 | 研究稿：後半是七〇年代 krautrock；壓字數；krautrock 留在後句 |
+| the intruders|cowboys to girls | 「這是費城靈魂團 The Intruders 1968 年的專輯」→「《Cowboys to Girls》是費城靈魂團 The Intruders 1968 年的專輯」；「常被視為費城靈魂的樣板」→「被視為後來費城靈魂的樣板」 | QA 無《》；單一出處（classicsongoftheday） |
+
+其餘逐張四問無改，研究稿逐條對過：Golevka 三座天文台與電波望遠鏡團名、Sarah Records 唯一長專輯與 Anne Mari Davies、站哨凌晨三點與教堂地下室、前 Tool 貝斯手與無調吉他、兩人離團兩人加入與〈She Don't Use Jelly〉、Yoshimi P-We 的空手道聲與程式化節拍、Subway Organisation 與〈Shimmer〉、HDH 的喊唱與短笛、Goonies 與 Sunset Sound、中槍與 Dre 團隊、炸彈哨音與 Farfisa、Teen Spirit 與 Minimoog 貝斯線、Otis Redding 與口述錄音機、政治暴力報導與 Sly Dunbar、Gottehrer 要放慢、卡帶學回 riff、開放麥克風夜與一萬張、Nolan 揚言退團與 doo-wop 底子、Akai 與 blip-hop、Randy Fitzsimmons、《Lilies of the Field》與〈Amen〉、Butler 單飛後不補人、Curtom 首張與 Lucky Scott、現場歡呼與〈Moonlight Shadows〉、巨犬陌生人與 gimbri、借來器材與 Roy Ayers、男孩轉變與顫音琴。QA 0 問題，30 張前四字互異。
+
+### rw-168 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-168.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+- 本工作階段（r94）WebSearch 合計 66 次（研究層 rw-167 25、rw-168 36，主線 5）。
+## rw-173（30 張，經典度≥4：The Supremes、Swan Silvertones、Tallis Scholars 2、Teardrop Explodes、Temptations 2、The Thing With Five Eyes、Three Degrees、The Times、The Trees、The UMC's、Upsetters、The Used、Vaselines、Velvet Underground 2、The Verve 3、Walker Brothers、Walkmen、Wallflowers、Waterboys、WCPAEB 2、Whispers 2、White Stripes 2）— r97
+
+- 研究：3 支 Sonnet，WebSearch 8＋7＋7＝22 次；none 0。AllMusic、Pitchfork、SoulTracks、Sputnik、Discogs 403。
+- **事故**：rw-173-c 與 rw-174-c 兩支研究代理共用 scratchpad 同名暫存檔，互相覆蓋，兩檔各混入對方的卡（rw-173-c 缺 Whispers ×2、White Stripes ×2，多了 Tim Buckley ×2、Tim Hardin ×2）。主線依 key 合併兩檔、重名者取 facts 較多者、按卡單歸位，兩批 30／30 齊全。教訓：派工詞加「直接寫自己的輸出檔，不經共用暫存檔」（寫作層已加）。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：UMC's（Albumism 35 週年專文：Haas G／RNS 早期放克、六〇年代末爵士循環、前衛搖滾取樣，Blue Mitchell、Delegation、Funkadelic 取樣，F.U.N. 盤名）→ story／sound ok；Whispers《Just Gets Better》（Reviews & Dunn：Reid／Babyface 與 Sylvers 分工、各曲速度）→ ok；Walker Brothers（部落格：Scott 四首與其餘不同範疇、Gary 成人抒情）→ sound 仍薄；The Times（Trouser Press：重現 1967 搖擺倫敦、低預算、媚俗曲）→ sound ok；Sing Smokey（uDiscover 摘要：豐厚層疊、風琴驅動收尾曲）。
+- 事實裁定：Three Degrees 不寫成軍年（1965，舊稿 1963 錯）；Swan Silvertones 不寫 Paul Simon 那句（出自 1959 Vee-Jay 錄音）；Josquin 不寫 Petrucci、「兩座」Diapason d'Or；Tenebrae 寫三晚各六首；Teardrop 不寫初版收單曲重製；White Blood Cells 不寫 Free Press；De Stijl 不寫三色定案；Walkmen 不寫「主要錄於 Marcata」；WCPAEB Part One 不寫 1965 認識、「西岸版 VU」；Loaded 的 1995 是《Peel Slowly and See》盒裝（正文不寫）；A Storm in Heaven 不寫「只能靠船」與原名；A Northern Soul 不寫草坪車傳聞。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 13 張 20 處，改動檔 `review-rw-173.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Swan Silvertones | 「這片 1991 年的 CD 把…併在一起」→「《Love Lifted Me / My Rock》把…併成一片 CD」；刪「團體 1938 年由當礦工的 Jeter 在西維吉尼亞組成。」 | QA 無《》；壓字數 |
+| Tallis《Josquin》 | 第二句改以《Josquin: L'homme armé Masses》起句；刪「，篇幅大到難以在音樂會演出」 | QA 無《》；壓字數 |
+| Tallis《Victoria》 | 「這是…錄的 Tomás Luis de Victoria 十八首」→「《Victoria: Tenebrae Responsories》是…錄的十八首」 | QA 無《》 |
+| Sing Smokey | 補盤名；「交響樂團加弦樂」→「另加弦樂」；「Robinson 看出 David Ruffin 是沉睡的巨人，把這首轉給他唱」→「Robinson 把這首交給 David Ruffin 唱」 | QA 無《》；壓字數 |
+| VU 同名 | 補盤名；刪「，只有〈The Murder Mystery〉偏前衛」 | QA 無《》；壓字數 |
+| A Northern Soul | 補盤名；刪「，錄音期衝突不斷」；「是第一首抒情曲」→「是樂團第一首抒情曲」；Funkadelic 補空格 | 研究稿：樂團第一首抒情曲，原句讀成專輯內第一首 |
+| Urban Hymns | 補盤名；「Richard Ashcroft 說」→「Ashcroft 說」 | QA 無《》；壓字數 |
+| Bringing Down the Horse | 補盤名；刪「歌全由 Dylan 寫，」「〈One Headlight〉拿下兩座葛萊美，」 | QA 無《》；壓字數 |
+| This Is the Sea | 補盤名；刪「，〈Old England〉批評柴契爾主義」 | QA 無《》；壓字數 |
+| Just Gets Better With Time | 補盤名；刪「被認為證明他們聽起來仍然現代、又不疏遠老歌迷」；鉤子「1963 年成軍的老牌人聲團，到了八〇年代中期找來」→「成軍二十多年的老牌人聲團，找來了」 | 評價只有 Derrick Dunn 部落格一家；壓字數 |
+| Whispers 同名 | 「這張 1979 年的同名專輯是…，也是跟著 Dick Griffey 轉投 SOLAR 之後所錄」→「1979 年的同名專輯《The Whispers》是…，錄於轉投 SOLAR 之後」 | QA 無《》；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：嫌 kiddie-ish 與跺腳節拍、Jeter 假聲與 Al Green、三十一首彌撒與 mensuration canon、蠟燭逐支熄滅與三晚各六首、Rockfield 一年與多組製作人、死命抵抗與三座葛萊美、Köhnen 研讀阿拉伯音階、MFSB 與 Supremes 味、Whaam! 與 Pop Art、校車朝聖與私壓、Cherokee 語朗讀、Feldmann 與嘶吼／旋律切換、Cobain 最愛詞曲作者、Atlantic 要單曲與 Tucker 懷孕、Cale 離團與雙吉他、六年感情與 Owen Morris、磨坊 jam 與 Leckie、24 位弦樂與 McCabe 重錄、"Heroes" 參考專輯與刑求政權情歌、〈The Rat〉重錄與 tremolo 吉他、Burnett demo 與 LeBlanc、12 弦吉他 wall of sound、羅斯福演說與 Hal Blaine、Minimoog 貝斯與 Hathaway、風格派與八軌、前夫妻與孟菲斯三天。QA 0 問題，30 張前四字互異。
+
+### rw-173 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-173.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+
+## rw-174（30 張，經典度≥4：The Yardbirds、TMGE、Thee Sacred Souls、Thee Sinseers、Thelma Houston、Thievery Corporation、Thin White Rope、Third Eye Blind、This Mortal Coil、This Will Destroy You 2、Thom Yorke、Thomas A. Dorsey、Thomas de Pourquery、Three 6 Mafia 3、Thundercat、Ticket、Tiken Jah Fakoly、Tim Berne 2、Tim Buckley 2、Tim Hardin 2、Tim Hecker、Tim McGraw、Tina Brooks、Tinariwen）— r97
+
+- 研究：3 支 Sonnet，WebSearch 12＋15＋9＝36 次；none 0。AllMusic、Pitchfork、All About Jazz、Jazz Music Archives、Sputnik、Tidal、Uncut 403。c 組暫存檔事故見 rw-173。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：Tim Berne《Mutant Variations》（Penguin Guide 轉貼：首張為參與樂手量身寫曲、Robertson 首度加入；米蘭 Barigozzi 錄音）→ story ok、sound 仍薄；《Sanctified Dreams》（Power Station、五重奏編制、Columbia 爭議、Chapin「tight and demanding」）→ 薄寫；Play Sun Ra（只查到 Victoires du Jazz 年度專輯）→ 薄寫。Chapter 2、Precious Lord、Françafrique、Everywhere 聲音薄寫。
+- 事實裁定：Sanctified Dreams 不寫 Tower Records／Gary Lucas（是前一張）、不寫銷量差解約；This Mortal Coil 不寫 Perry、Gerrard 唱並彈揚琴、〈Fyt〉不寫；Thelma Houston 不寫 Lovesmith 製作標題曲；Thee Sinseers 不寫牙醫診所；Thievery 不寫家具行夜店；Thin White Rope 不寫 Frontier、十首歌；This Will Destroy You 不寫克隆氏症、《Moneyball》；TMGE 不寫巡演場數；Dorsey 不寫「一生幾乎沒以主角身分發唱片」；Chapter 2 不寫銷量（維基自相矛盾）；Françafrique 只寫年份、不寫 kora；Drunk 不寫封面致敬與「最愛詞曲作者」；Goodbye and Hello 不寫 TTG；Everywhere 不寫銷量；Aman Iman 不寫「層次更密」、英國混音；Young Mountain 卡單標 EP、維基作首張專輯／demo，正文寫「作品」。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 4 張 6 處，改動檔 `review-rw-174.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Thee Sacred Souls | 「Thee Sacred Souls 是聖地牙哥三人組，這張 2022 年的同名首作由…」→「《Thee Sacred Souls》是聖地牙哥三人組 2022 年的同名首作，由…」 | QA 無《》 |
+| When the Smoke Clears | 補盤名；刪「延續前兩張的末日主題，」；「被讀作」→「像是」 | QA 無《》；壓字數 |
+| Starsailor | 鉤子「十多軌」→「十多層」 | QA 鉤子雜項詞「軌」 |
+| Tim Hardin 2 | 鉤子「兩百多個版本」→「兩百多次」 | QA 鉤子雜項詞「版本」 |
+
+其餘逐張四問無改，研究稿逐條對過：Beck 最後疊錄與五天趕錄、アベ riff 與合奏、Instagram demo 與錄到凌晨、Quiñones 從 ska 追回靈魂樂與類比磁帶、Diana Ross 與 Hal Davis 破音、dub 貝斯與 sitar、三個「太」與 krautrock 律動、輕快旋律唱自殺冰毒性侵、Ivo 翻唱計畫與 Fraser／Gerrard、click 節拍與 Congleton、Galindo 唱歌像 Radiohead 與 CD-R、旅館筆電與 David Kelly、Dorsey 監製與國家錄音登記簿、Super-Sonic Jazz 團名與 Victoires、全美鋪貨與 Lord Infamous、Willie Hutch 取樣與嘉年華風管風琴、大廠預算與 808、Kendrick 到 Loggins 與 yacht rock、威靈頓三天與 Hendrix 式獨奏、法軍基地與 Tuff Gong、量身寫曲與無和聲樂器、Columbia 爭議與五重奏、大鍵琴卡林巴與 Yester、Berio／Berberian 與不規則拍子、弦樂氣哭與 Mose Allison、Carpenter 與 Mainieri、Matisse 與管風琴失真、新傳統轉鄉村流行與 Faith Hill、擱置二十多年與 Mosaic、拍手節拍與巴馬科兩週。QA 0 問題，30 張前四字互異。
+
+### rw-174 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-174.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r97）WebSearch 合計 66 次（研究層 rw-173 22、rw-174 36，主線 8）。
