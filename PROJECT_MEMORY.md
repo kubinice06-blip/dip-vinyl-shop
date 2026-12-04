@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-179、rw-180 上線（60 張，r100）
+
+- **rw-179**（Van Morrison 2、Vangelis、Vanilla Fudge、Vansire、Vasant Desai、Venetian Snares 2、Verckys、Vermilion Sands、Handley、Vernon Wray、Vi Redd、Vibrasphere、Vicente Amigo 2、Vicente Fernández、de Sabata、de los Ángeles 2、Victoria Monét、Vienna Octet、Vijay Iyer 2、Ullmann、Viktor Vaughn、Vilayat Khan 2、Vince Gill、Guaraldi）與 **rw-180**（Visage … Wayne Jarrett）：前一個工作階段中途停掉未推，從卡單重做。研究 3＋寫作 2 子代理×2 批，主線補查 10 次、逐張審稿（rw-179 改 12 張 22 處、rw-180 改 14 張 19 處，多為單一來源的「常被視為」改寫、銷量雜項刪除、QA 補《》）。
+- 無留置；無待店主處理（Vi Redd seed 年份 1963 實為 1962 錄音，記在 PLAN，未改 seed）。WebSearch 本工作階段 83 次。
+- **主要檔案**：`desc-tools/batches/{cards,research,output}/rw-1{79,80}*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{79,80}.json,kv-before-rw-1{79,80}.json}`、onboarding manifest 37 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success×2、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-167、rw-168 上線（60 張，r94）
 
 - **rw-167**（Crystals、The Cure 6、The Damned 2、Brubeck 2、The Dawn、The dB's、Decemberists 2、Delfonics、The Deli、Derek Trucks Band、Descendants of Mike and Phoebe、Divine Comedy、Doobie Brothers、The Doors 2、Dramatics、Dubliners、Durutti Column 2、Edwin Hawkins Singers、Emotions、Everly Brothers）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 21 張 39 處（10 張補《盤名》並壓字數、7 處單一來源「常被視為」、刪銷量／單曲榜位／版本雜項、Wish「三把吉他」無據、Faith 鉤子點明是歌詞內容）；主線補查 Seventeen Seconds。
