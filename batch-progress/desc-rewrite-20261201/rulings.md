@@ -3949,3 +3949,26 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-183.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
+
+## rw-184（30 張，經典度≥4：Yo La Tengo 2、YOASOBI、Yogee New Waves、Yoko Ono 2、Yonathan Avishai、Young Disciples、Young Dolph、Young Jeezy、Young Thug 3、高橋悠治《Xenakis／Messiaen》、Yuna、Yung Lean 2、Bashmet《Schnittke》、Yussef Dayes、Yves Montand、Loriod《Vingt Regards》、Z-Ro、Zabranjeno Pušenje、Zane Alexander、Zapp、Namysłowski《Lola》、Zedd、Zero 7、Zero Kama、Zhané）— r102
+
+- 研究：3 支 Sonnet，WebSearch 6＋12＋11＝29 次；無 none。AllMusic、Pitchfork、Sputnik、Discogs、natalie、tower.jp 403。
+- **主線補查**：未另做（研究層三組 thin 均屬可薄寫型態，寫作層已並行開跑）。**薄寫上線**：Yogee《PARAISO》聲音（只有影響源與「折衷、都會感」）、YOASOBI 聲音（藝人層級）、Electr-O-Pura 聲音、Yuna 故事、So Much Fun 故事、Montand（寫成 1962 年 11 月獨唱會的十三首選輯）、Zane Alexander（只有作者自述與 Bandcamp 標籤）、Z-Ro、Zabranjeno Pušenje 聲音、Zapp 聲音、Bashmet 定位。
+- 事實裁定：Fly 不寫 Regency 旅館與 Nagra；YOASOBI 不寫 Billboard 年間第一與曲序；Yogee 不寫小學玩伴；Young Disciples 不寫 16 分鐘與成團年；Jeezy 不寫「錄音當天歐巴馬剛拿下提名」；Avishai〈Tango〉編制兩說不寫；Barter 6 不寫向 Crips 劃界、金認證、Wayne 回擊；JEFFERY 寫「幾乎每首」以偶像命名（〈Pick Up the Phone〉例外）；So Much Fun 不寫 MGK（再發行版才加）；高橋悠治〈Herma〉首演只寫 1962 年（2/2、2/23 兩說），不寫錄音場地；Yuna 不寫 Myspace；Unknown Death 2002 錄音地兩說不寫；Bashmet 是 LSO／Rostropovich，不寫 Trio Sonata；Yussef Dayes 盤名由來兩說不寫；Montand《À l'Étoile》是 13 首單張選輯、不是完整現場，不寫 Castella 指揮、Piaf 發掘；Loriod 首演是 Loriod 彈、Messiaen 朗讀，錄音 1973 Erato；Zedd 的 Dioramic 是 metalcore、葛萊美歸單曲；Zero 7 不寫團名由來與白金；Zapp 不寫 1978 demo、EPMD；Zero Kama 不寫 C60 與 O／Z、不說用了 kangling；Namysłowski 不寫「波蘭人買不到」、Waschko；Zhané 不寫團名由來。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 5 張，改動檔 `review-rw-184.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Yo La Tengo《Electr-O-Pura》 | 鉤子「怕聽眾一看曲長就跳過長歌，Yo La Tengo 乾脆把曲長印成假的。」→「在納許維爾錄下的這張，Yo La Tengo 走進了屬於自己的迷幻。」；正文刪「錄於納許維爾」；「常被視為樂團走進迷幻的一張」→「聲響狂亂」 | 曲長不得當鉤子（QA 鉤子雜項）；DeRogatis「came into its psychedelic own」「frenetic」，單一來源不寫「常被視為」 |
+| Young Disciples《Road to Freedom》 | 「常被當成 trip-hop 的藍圖」→「被看成」 | 只有 Trouser Press 一家 |
+| Young Dolph《King of Memphis》 | 「這張被認為在音樂上給了漂亮的論據」→「樂評認為光就音樂，這張已替他說得過去」 | 語句不通；依 FACT 評語 |
+| Z-Ro《Let the Truth Be Told》 | 「常被視為」→「被視為」 | 只有 Houston Press 一家 |
+| Zhané《Pronounced Jah-Nay》 | 「常被視為」→「被視為」 | 只有 Grammy.com 一家 |
+
+其餘逐張四問無改，研究稿逐條對過：Painful 擺脫 VU 模仿者（Berman）與 MBV／shoegaze 回應（Christgau、Earles）、小說化歌曲與活頁夾實體、FUJI ROCK 與島三部作、Joel Nohnn 化名與 Elephant's Memory、跳舞面／聽的面（Ono 自述）、兒時友人曲子與 ECM、Weller 錄音室與 Maceo Parker、Gotti 爭議、Don Cannon 談鼓舞與 J.U.S.T.I.C.E. League、Carter→Barter 改名、模仿偶像聲線、首張冠軍、Bradshaw「史上最難」、日記頁與 Usher、霓虹淺藍與冰島、Sad Boys 與 Clams Casino、Baschmet 動機與中風、當父親與 Ivor Novello、Étoile 1964 關閉、「最大的怪異」與 Erato 1973、七個月錄音與游擊隊電影台詞、夜間開車與 Bandcamp、talk box 循環與 Clinton、高地音樂節奏與 Decca、敘事概念與 Dioramic、Sia 與 Philani Mothers、人骨樂器與 Crowley、「中性」方向。QA 0 問題；30 張前四字互異。
+
+### rw-184 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-184.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success，但約五分鐘內回讀四次都是 0/30 舊值，重送同一份 bulk 檔後立即 **30/30 一致**（第一次寫入疑似未生效；rw-183 同時複驗仍 30/30）；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
