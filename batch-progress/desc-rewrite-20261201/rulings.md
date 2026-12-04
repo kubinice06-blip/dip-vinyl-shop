@@ -3946,3 +3946,31 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-169.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 9 處。
+
+## rw-170（30 張，經典度≥4：The Klezmatics、The La's、The Left Banke、The Lemonheads、The Lemons 2、The Libertines 2、The Lightmen、The Local Train、The Long Ryders、The Lovin' Spoonful、The Manhattans、The Marvelettes、The Meditations、The Melodians、The Meters 3、The Microphones、The Mighty Diamonds、The Miracles 2、The Mission、The Mob、The Mohawks、The Monkees、Monks of Silos、The Monochrome Set、The Move）— r95
+
+- 研究：3 支 Sonnet，WebSearch 9＋6＋10＝25 次；none 0。AllMusic、Qobuz、OffBeat 403 或逾時；Discogs API 無 token。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：The Meditations（Defend Vinyl 商品頁轉載 AllMusic Jo-Ann Greene 全文：兩年間多在 Harry J 錄、班底不變、Richards／Douglas 的 rockers 節奏、Billy Hall 吉他、曲風從 nyabinghi 到放克）→ story、sound ok；The Manhattans（維基：Bobby Martin 曾是 MFSB 成員、Sigma Sound 錄音、Lovett 作曲並念白）→ 補故事；Klezmatics 搜 1 次，研究稿已足。Melodians、Fire on the Bayou、Marvelettes、Mob、Chant 聲音薄寫；Struttin'、Strange Boutique 故事薄寫。
+- 事實裁定：The Lemons 是蒙古烏蘭巴托樂團，《III》不寫弦樂與四人編制；The Lightmen 年份 1972／1973 兩說不寫，不寫 Nashville Sound Studio；Left Banke 不寫手抖與等 Renée 離開；Libertines 不寫「解散」、保全寫「據稱」、不混 Camden／Bethnal Green 兩處 Albion Rooms；Lemonheads 不寫 Mojo 滿分（2008 重發評）；Local Train 不寫「懶惰之樹」象徵；Struttin' 更正〈Chicken Strut〉為器樂曲（舊稿說有主唱錯）；Daydream 不寫「錄了二十多次」；Manhattans 不寫弦樂華麗；Meditations 不寫 45000 張、不寫 Cridland 主導（評者推測）；Melodians 不寫廠牌（Trojan／Beverley's 矛盾）與 BLP 019；Native Sons 不寫錄音日期；Chant 寫 1970 至 80 年代初舊錄音、1994 年 EMI 重新包裝，不寫發行日、修士上電視；Mission 不寫發行日與「六週」；Monochrome Set 不寫「兩人來自 Adam and the Ants」；Monkees 不寫加拿大單曲；Mohawks 不寫作曲者與「數百首取樣」；Mighty Diamonds 不寫 Rolling Stone 評價；Move 的 Psychedelic Baby 評論針對重發版，加碼曲不寫。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 14 張 31 處，改動檔 `review-rw-170.json`）
+
+寫作層兩組在第二句多用「這是…的專輯」，13 張漏《》盤名；補名後 12 張超過 240，主線逐張刪次要細節壓回。
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Left Banke | 補《Walk Away Renée/Pretty Ballerina》；刪「，間奏是中音長笛」「專輯當年不暢銷，2011 年才重發。」 | QA 無《》；壓字數；銷量與重發雜項 |
+| Manhattans | 補《The Manhattans》；刪「〈Kiss and Say Goodbye〉登上 Hot 100 與靈魂單曲榜雙料冠軍。」 | QA 無《》；單曲榜位雜項 |
+| Marvelettes | 補《The Marvelettes》；刪〈The Hunter Gets Captured by the Game〉R&B 第 2 名 | QA 無《》；單曲榜位雜項 |
+| Meters《Cabbage Alley》 | 補名；刪「製作人 Allen Toussaint 這次只參與最後混音」 | QA 無《》；壓字數 |
+| Meters《Fire on the Bayou》 | 補名；刪「在紐奧良 Sea-Saint 錄成」「專輯卻賣得不如預期」 | QA 無《》；壓字數；銷量雜項 |
+| Microphones | 補名；刪 Olympia 錄音室一句只留類比磁帶與放下完美主義；刪〈The Gleam〉一句 | QA 無《》；壓字數 |
+| Miracles《City of Angels》 | 補名；刪〈Love Machine〉Hot 100 冠軍 | QA 無《》；榜位雜項 |
+| Miracles《Hi... We're the Miracles》 | 鉤子「錄音只有雙軌」→「錄音設備簡陋」；補名；刪「〈Shop Around〉成了 Motown 第一支百萬單曲」 | QA 鉤子雜項詞「軌」；無《》；銷量雜項 |
+| Mission | 補名；刪英國榜第 14 名、〈Garden of Delight〉一句 | QA 無《》；榜位雜項；壓字數 |
+| Mob | 補名；刪 Crass Records 單曲一句、「發行後樂團在 1983 年底解散。」 | QA 無《》；壓字數 |
+| Mohawks | 補《The Champ》；刪「也有銅管對答」「所以合唱喊的其實是 Tramp」 | QA 無《》；壓字數 |
+| Monochrome Set | 補名；刪〈The Etcetera Stroll〉一句 | QA 無《》；壓字數 |
+| Move | 補《Move》 | QA 無《》 |
+
+其餘逐張四問無改，研究稿逐條對過：Guthrie 未錄歌詞與 Nora 七年、斷了背脊的蛇與 Lillywhite 拼備份音軌、Lookofsky 父子與大鍵琴、雪梨流浪少年與《Rubber Soul》、Lemons 自製三年與 Roland Gaia、Playtime 音樂節與 440 Hertz、闖空門入獄與 Mick Jones 二度嘗試、Albion Rooms 游擊演出與 NME 2000 年代第 2、Bubbha Thomas 社運與 click 收尾、Hindie 與 MV、「真正的美國樂團」與奧運低租金、Supremes 巡演巴士與剪接吉他、Lovett 念白與 Sigma Sound、DSO 弦樂四首、Marley 找他們唱和聲與 rockers 節奏、詩篇 137 禁播與 Kong 抗辯、拆除的後巷與磁帶延遲、Cyril conga 與 Quezergue 銅管、首度開口唱與 Toussaint／Sehorn、自然三部曲與左右聲道吉他、Garvey 與 Sly & Robbie、小鎮男人追到洛杉磯、雙軌錄音（改寫為設備簡陋）、寫給舊團的歌與西塔琴音色、佔屋與 New Model Army、〈Tramp〉與 breakbeat、自己拿樂器與 Kirshner、村教堂關燈與 Solesmes、波卡與 cabaret、母帶被偷與雙簧管法國號。
