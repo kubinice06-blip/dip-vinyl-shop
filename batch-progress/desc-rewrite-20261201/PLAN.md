@@ -211,8 +211,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-164 | 經典度≥4（Tavares … The Alan Parsons Project） | 30 | r82 | ✅ 上線 30（前台 30；無留置；主線補查 Eye in the Sky、The Adverts；Pendergrass 3 張故事、Testament 2 張聲音、Tete、Tha Blue Herb 薄寫；Adverts 製作人更正 John Leckie；CURATED 0） |
 | rw-165 | 經典度≥4（The Alan Skidmore Quintet … The Brothers Johnson） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Flying Start；Skidmore 聲音、Flying High／Lemon of Pink／Light Up the Night／Right on Time 故事、Look Out for #1 聲音薄寫；CURATED 0） |
 | rw-166 | 經典度≥4（The Budos Band … The Crusaders） | 30 | r83 | ✅ 上線 30（前台 30；無留置；主線補查 Budos、Candy-O、Carpenters、Party Music、Clovers；Budos／Carpenters／Charlottes／Surrender／A Lonely Man／CJQ／Crusaders 故事、Cadillacs 聲音、Clovers 薄寫；長盤名 3 張補《》壓字數；Caravans 卡單 genre 疑誤（rock→gospel，未改）；CURATED 0） |
-| rw-167 | 經典度≥4（The Crystals … The Everly Brothers） | 30 | | |
-| rw-168 | 經典度≥4（The Evpatoria Report … The Intruders） | 30 | | |
+| rw-167 | 經典度≥4（The Crystals … The Everly Brothers） | 30 | r94 | ✅ 上線 30（前台 30；無留置；主線補查 Seventeen Seconds；MGE 故事、Dawn／Descendants／LC／Hawkins／Everly 聲音、Deli、Dramatics／Emotions 故事薄寫；CURATED 0） |
+| rw-168 | 經典度≥4（The Evpatoria Report … The Intruders） | 30 | r94 | ✅ 上線 30（前台 30；無留置；主線補查 The fin.、Gabby Pahinui；Great Jazz Trio、Intruders、Impressions 2、HIA、Internet、Five Satins 等薄寫；**待店主處理：Four Tops《Reach Out》seed 年份 1971 疑為 1967、Great Jazz Trio《At the Village Vanguard》1978 疑為 1977**；CURATED 0） |
 | rw-169 | 經典度≥4（The Isley Brothers … The Kingston Trio） | 30 | | |
 | rw-170 | 經典度≥4（The Klezmatics … The Move） | 30 | | |
 | rw-171 | 經典度≥4（The Move … The Raincoats） | 30 | r96 | ✅ 上線 30（前台 30；無留置；主線補查 Questing、LITTLE BUSTERS；Hearinga 聲音、Names／Natural Four／So Full of Love／Family Reunion 故事、Observatory 2 張與 Oddfellows 聲音、Persuaders、the pillows 聲音、Platters 聲音 薄寫；Platters 卡單 genres 標 hiphop 疑誤（未改 seed）；CURATED 0） |
