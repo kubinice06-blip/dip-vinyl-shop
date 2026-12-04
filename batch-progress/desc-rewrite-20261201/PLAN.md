@@ -223,8 +223,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-176 | 經典度≥4（Toni Braxton … Tracey Thorn） | 30 | r98 | ✅ 上線 30（前台 30；無留置；主線補查 The Mandé Variations；Tosca《Opera》、Mandé Variations 薄寫，Oxley、Bennett 聲音薄寫；CURATED 0） |
 | rw-177 | 經典度≥4（Traffic … Téléphone） | 30 | r99 | ✅ 上線 30（前台 30；無留置；主線補查 Tyler Childers、Dure Limite、Stay Hungry、Pinnock《Bach》、Trina；Trina、Turk、Tsutchie、TSA、Trick Daddy、Twinkie Clark、Tyrone Davis 2 張 薄寫；Pinnock《Bach》卡單年 2002 為再發行、錄音 1979–1981（未改 seed）；CURATED 0） |
 | rw-178 | 經典度≥4（Téléphone … Van Morrison） | 30 | r99 | ✅ 上線 30（前台 30；無留置；主線補查 Unsane、Disco Baby、Pärt 葛萊美；Disco Baby、UTFO、UFO、UK Subs、Still Feel Gone、Interstellar Fugitives 薄寫；CURATED 0） |
-| rw-179 | 經典度≥4（Van Morrison … Vince Guaraldi Trio） | 30 | | |
-| rw-180 | 經典度≥4（Visage … Wayne Jarrett） | 30 | | |
+| rw-179 | 經典度≥4（Van Morrison … Vince Guaraldi Trio） | 30 | r100 | ✅ 上線 30（前台 30；無留置；主線補查 Vermilion Sands、Blood Sutra、Volver Volver、Spanish Songs；Volver Volver 無聲音段、Spanish Songs 無故事段、Vilayat Khan 2、Blood Sutra、Making Orange Things 薄寫；Vi Redd 卡單年 1963 實為 1962 錄（未改 seed）；CURATED 0） |
+| rw-180 | 經典度≥4（Visage … Wayne Jarrett） | 30 | r100 | ✅ 上線 30（前台 30；無留置；主線補查 Inchpinchers、Wade Ward、Waveshaper、Washboard Sam、VST、Sanson；Washboard Sam 無故事段、VST、Amoureuse、Waldjinah、Way Out West 薄寫；CURATED 0） |
 | rw-181 | 經典度≥4（Wayne Shorter Quartet … Willie Dixon） | 30 | | |
 | rw-182 | 經典度≥4（Willie Hutch … Wyclef Jean） | 30 | | |
 | rw-183 | 經典度≥4（Wynton Kelly … Yiruma） | 30 | r102 | ✅ 上線 30（前台 30；無留置；主線補查 Xavier Wulf、Yellowman《Nobody Move》、Yen Pox；Körössy 2、Yiruma 等薄寫；CURATED 0） |

@@ -7,6 +7,13 @@
 - 無留置；無待店主處理。WebSearch 本工作階段 68 次（研究層 36＋29，主線 3）。
 - 主要檔案：`desc-tools/batches/{cards,research,output}/rw-18{3,4}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-18{3,4}.json,kv-before-rw-18{3,4}.json}`、onboarding manifest 30 處。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-179、rw-180 上線（60 張，r100）
+
+- **rw-179**（Van Morrison 2、Vangelis、Vanilla Fudge、Vansire、Vasant Desai、Venetian Snares 2、Verckys、Vermilion Sands、Handley、Vernon Wray、Vi Redd、Vibrasphere、Vicente Amigo 2、Vicente Fernández、de Sabata、de los Ángeles 2、Victoria Monét、Vienna Octet、Vijay Iyer 2、Ullmann、Viktor Vaughn、Vilayat Khan 2、Vince Gill、Guaraldi）與 **rw-180**（Visage … Wayne Jarrett）：前一個工作階段中途停掉未推，從卡單重做。研究 3＋寫作 2 子代理×2 批，主線補查 10 次、逐張審稿（rw-179 改 12 張 22 處、rw-180 改 14 張 19 處，多為單一來源的「常被視為」改寫、銷量雜項刪除、QA 補《》）。
+- 無留置；無待店主處理（Vi Redd seed 年份 1963 實為 1962 錄音，記在 PLAN，未改 seed）。WebSearch 本工作階段 83 次。
+- **主要檔案**：`desc-tools/batches/{cards,research,output}/rw-1{79,80}*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{79,80}.json,kv-before-rw-1{79,80}.json}`、onboarding manifest 37 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success×2、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-169、rw-170 上線（60 張，r95）
 
 - **rw-169**（Isley Brothers 9、Itals、J.B.'s 2、Jackson 5 3、Jacksons 2、The Jam 4、Jayhawks、Jazz Butcher、The Jerks、JAMC、Clarke-Boland、Kilimanjaro Darkjazz、Killers 2、Kingston Trio）：研究 3 支＋主線補查 3 張，審稿改 6 張 7 處。

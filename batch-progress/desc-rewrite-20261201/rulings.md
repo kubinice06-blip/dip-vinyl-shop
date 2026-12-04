@@ -4251,6 +4251,86 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - onboarding manifest 同步 13 處。
 - 本工作階段（r97）WebSearch 合計 66 次（研究層 rw-173 22、rw-174 36，主線 8）。
 
+
+## rw-179（30 張，經典度≥4：Van Morrison 2、Vangelis、Vanilla Fudge、Vansire、Vasant Desai、Venetian Snares 2、Verckys、Vermilion Sands、Handley《Bax》、Vernon Wray、Vi Redd、Vibrasphere、Vicente Amigo 2、Vicente Fernández、de Sabata、Victoria de los Ángeles 2、Victoria Monét、Vienna Octet、Vijay Iyer 2、Ullmann、Viktor Vaughn、Vilayat Khan 2、Vince Gill、Guaraldi）— r100
+
+- 前一個工作階段中途停掉、沒推上來，main 上無任何 rw-179／180 檔案，從卡單重做。
+- 研究：3 支 Sonnet，WebSearch 12＋14＋10＝36 次；none：Volver Volver 聲音、Spanish Songs 故事。AllMusic、AAJ、Gramophone、Discogs API（401）多擋。
+- **主線補查**（WebSearch 4 次，facts 標【主線補查】）：Vermilion Sands（extended：Progarchives 評論摘要，精緻 symphonic prog、Renaissance 式管弦、吉他較突出、鍵盤 80 年代感、Made In Japan Records）→ sound ok；Blood Sutra（查無樂器細節，維持 thin）；Volver Volver（extended：只有歌曲層級資料、專輯年份 1972／1973 兩說）→ 聲音段不寫；Spanish Songs（extended：只查到 Ars Musicae 其他錄音與後來合輯）→ 故事段不寫。
+- 事實裁定：Handley 樂團是 BBC Philharmonic（舊稿 Hallé 錯）；Vi Redd 錄於 1962（卡單 1963，正文只寫錄音年，seed 未改）；Vibrasphere 不寫 dub 聲景；Vernon Wray 不寫 Polydor、dobro；de Sabata 不寫 Walter Legge、寫「此後只再指揮兩次」；Ullmann 不寫年份與影射希特勒；Vienna Octet 不寫舊版年份；Vince Gill 不寫 MV 對嘴；Guaraldi 不寫金門大橋與電話；Far From Over 不寫政治回應；Vilayat Khan 不寫蒙兀兒；Vermilion Sands 寫「1980 年代後期」（1987／1989 兩說）；Verckys 自組樂團寫 1968。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 12 張 22 處，改動檔 `review-rw-179.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| van morrison|veedon fleece | 「後來常被視為他的集大成之作。」→「後來被重新評價，有樂評稱它是他的集大成。」 | 「集大成」只有 Rob Sheffield 一家 |
+| venetian snares|making orange things | 「後來常被當成 Funk 早期攻擊路線的代表。」→「這是 Funk 後來轉向細緻之前、只講攻擊性的早期作品。」 | 研究稿是 Exclaim! 把早期作品歸為只剩攻擊性，非「常被當成代表」 |
+| vibrasphere|lime structure | 「發行約半年後，Elster 因不斷巡演離團。」→「（刪）」 | 人員異動雜項，與專輯無關 |
+| vanilla fudge|vanilla fudge | 「慢到近乎 doom 的 Beatles 翻唱清空了舞池」→「據說慢到近乎 doom 的 Beatles 翻唱清空了舞池」 | 研究稿標「據說」 |
+| vicente amigo|de mi corazón al aire | 「常被視為讓他站穩個人聲音的一張，並拿下」→「讓他站穩了個人聲音，並拿下」 | 「站穩個人聲音」只有 My Flamenco Diary 一家，不寫「常被視為」 |
+| vienna octet|schubert: octet d. 803 | 「同一個團錄了不只一次舒伯特八重奏，長年被當成標準版本的是 1958 年這份。」→「Vienna Octet 錄過不只一次舒伯特八重奏，1958 年這份長年被列為標準版本之一。」 | 研究稿是「標準版本之一」，原句寫成唯一標準版 |
+| vienna octet|schubert: octet d. 803 | 「Vienna Octet 由維也納愛樂首席」→「樂團由維也納愛樂首席」 | 鉤子已點名，避免重複 |
+| viktor ullmann|der kaiser von atlantis | 「1994 年這份 Decca 錄音」→「這份 Decca 錄音」 | Decca 版錄音／發行年 1992／1993／1994 三說，正文不寫年 |
+| viktor vaughn|vaudeville villain | 「後來常被視為他被低估的作品。」→「後來被樂評稱為他被低估的作品。」 | 「被低估」只有 NME 一家 |
+| venetian snares|making orange things | 「這是 Funk 後來轉向細緻之前、只講攻擊性的早期作品。」→「這是 Funk 轉向細緻之前的早期作品。」 | 壓回 240 內 |
+| venetian snares|huge chrome cylinder box unfolding | 「這是 Venetian Snares 2004 年」→「《Huge Chrome Cylinder Box Unfolding》是 Venetian Snares 2004 年」 | QA 無《》 |
+| verckys et l'orchestre vévé|congolese funk, afrobeat & psychedelic rumba 1969-1978 | 「這張 2014 年的合輯收錄剛果薩克斯風手 Verckys 與 Orchestre Vévé 在 1969 至 1978 年間的錄音；他短暫待過 Franco 的 OK Jazz，1968 年自組樂團，想讓剛果音樂現代化。」→「2014 年的合輯《Congolese Funk, Afrobeat & Psychedelic Rumba 1969-1978》收錄剛果薩克斯風手 Verckys 與 Orchestre Vévé 的錄音；他 1968 年自組樂團，想讓剛果音樂現代化。」 | QA 無《》；刪 OK Jazz 經歷壓字數 |
+| vicente amigo|de mi corazón al aire | 「這是西班牙佛朗明哥吉他手的 1991 年首作」→「《De mi corazón al aire》是這位西班牙佛朗明哥吉他手 1991 年的首作」 | QA 無《》 |
+| victoria de los ángeles|spanish songs | 「這是西班牙女高音」→「《Spanish Songs》是西班牙女高音」 | QA 無《》 |
+| vilayat khan|raga jaijaivanti | 「這是西塔琴大師」→「《Raga Jaijaivanti》是西塔琴大師」 | QA 無《》 |
+| vienna octet|schubert: octet d. 803 | 「長年被列為標準版本之一」→「長年被列為標準錄音之一」 | QA 鉤子雜項詞「版本」 |
+| venetian snares|huge chrome cylinder box unfolding | 「，讓聲音從四周不同方位傳來。這張偏向老派 IDM」→「。這張偏向老派 IDM」 | 壓回 240 內 |
+| venetian snares|huge chrome cylinder box unfolding | 「整張刻意回望 1990 年代末 Aphex Twin 那一路的電子音樂。」→「整張刻意回望 1990 年代末的 Aphex Twin。」 | 壓回 240 內 |
+| verckys et l'orchestre vévé|congolese funk, afrobeat & psychedelic rumba 1969-1978 | 「；他 1968 年自組樂團，想讓剛果音樂現代化。」→「，他 1968 年自組樂團。」 | 壓回 240 內 |
+| vicente amigo|de mi corazón al aire | 「，〈Callejón de la luna〉是獻給 Juan Habichuela 的抒情曲。」→「。」 | 壓回 240 內 |
+| vilayat khan|raga jaijaivanti | 「由 India Archive Music 發行的錄音」→「的錄音」 | 壓回 240 內（廠牌雜項） |
+| venetian snares|huge chrome cylinder box unfolding | 「是 Venetian Snares 2004 年在 Planet Mu 發行的專輯」→「是 Venetian Snares 2004 年的專輯」 | 壓回 240 內（廠牌雜項） |
+
+其餘逐張四問無改，研究稿逐條對過：《Green》改名與教堂夢、愛爾蘭三週與 folk jazz 編制、〈Titles〉說服導演與 CS-80、舞池清空與不疊錄、寄音檔協作與 USB 麥克風、典獄長與 Lata、12.6 環繞與 drill & bass、ICQ 合作、Mr Dynamite 與倫巴管樂、Annie Haslam 與日語並唱、雜誌贈品 CD 與 Bax 50 週年、土桑八軌與 400 張、社工與 Herb Ellis、Ciudad 的 Khaled 與拉丁葛萊美、Volver 的 Maldonado 與葬禮、de Sabata 心臟病與慢速、El amor brujo 女中音改抒情女高音、Monét 現場樂器與葛萊美、八重奏 Sofiensaal 甜潤、血的多線對談與 Sorey 首錄、三管六重奏與〈Nope〉、死神罷工與 Suk 動機、時光機與 Sound-Ink、Jaijaivanti 雙音與 chikari、Genius 的 Ahir Bhairav／Khamaj、MCA 首張與 Reba 對唱、KQED 錄音與刷子。
+
+### 上線（rw-179）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-179.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；40 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 16 處。
+
+## rw-180（30 張，經典度≥4：Visage、Vitalic、Ashkenazy、Volker Kriegel、VST & Company、Vulfpeck 2、Luks《Zelenka》、Véronique Sanson、Víkingur Ólafsson、W.A.S.P.、Wackies、Wade Ward、Wailing Souls 3、Waldeck、Waldjinah、Wall of Voodoo、Walter Davis Jr.、Wanda Jackson、Wardell Gray、Wardruna、Warfaze、Warren G、Washboard Sam、Waveshaper、Waxahatchee、Way Out West、Wayne Jarrett）— r100
+
+- 研究：3 支 Sonnet，WebSearch 12＋14＋11＝37 次；none：Washboard Sam 故事、Waveshaper 故事（主線補後 thin）。
+- **主線補查**（WebSearch 6 次＋curl，facts 標【主線補查】）：VST、Sanson（查無聲音細評，維持 thin）；Inchpinchers（extended：Boomkat／AllMusic，Channel One 錄、Joe Gibbs 混，Radics 稀疏留白、貝斯突出、偏 dancehall）→ 三塊 ok；Wade Ward（Folkways 1973 紀念輯、1937–64 多位收集者錄音、clawhammer）；Waveshaper（curl NewRetroWave 原評：器樂、平滑明亮、像電影配樂、太空聲景、〈Our Time〉饒舌客席）→ sound ok；Washboard Sam（DAHR：同名曲 1942 Broonzy 吉他、Sykes 鋼琴）。
+- 事實裁定：Visage 發起人是 Ure 與 Egan（舊稿顛倒）；Vitalic 不寫 Aphex Twin DJ 箱、「白金」；Sanson 不寫二白金、雙金也刪；Ashkenazy 不寫流亡生平；Kriegel 不寫自繪封面；Luks 不寫創團宗旨與總譜還願字句、聲音只用評這版的一則；Inchpinchers 不寫年份（1982／1983）；Wild Suspense 不寫 Massive、Sly Dunbar；Waldeck 不寫法學博士；Wall of Voodoo 不寫五人；Wayne Jarrett 寫 King Tubby's 混音（舊稿 Channel One 錯）；Warren G 不寫 Dr. Dre 軼事；Way Out West 不寫副業；Warfaze 不寫合出；Waxahatchee 不寫〈365〉早期錄音；Waveshaper 不寫斯德哥爾摩、自行發行；Wackies 寫 1977 原版、1980 重發。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 14 張 19 處，改動檔 `review-rw-180.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| visage|visage | 「常被視為最能代表」→「被樂評視為最能代表」 | 只有 AllMusic 一家 |
+| vladimir ashkenazy|rachmaninoff: preludes | 「這套錄音至今仍被拿來當比較其他版本的基準。」→「這套前奏曲錄音，長年被樂評拿來當比較其他錄音的基準。」 | 只有 Classics Today 一家；QA 鉤子雜項詞「版本」 |
+| vladimir ashkenazy|rachmaninoff: preludes | 「常被視為他技術與詮釋的頂點」→「樂評認為它捕捉到他技術與詮釋的頂點」 | 只有 Jed Distler 一家 |
+| vulfpeck|thrill of the arts | 「常被視為對七〇、八〇年代放克與靈魂樂的致敬」→「被樂評視為對七〇、八〇年代放克與靈魂樂的致敬」 | 只有 WSJ 一家 |
+| václav luks|zelenka: missa votiva | 「2008 年發行，打進法國古典暢銷榜前十名。」→「2008 年發行。」 | 銷量榜雜項 |
+| véronique sanson|amoureuse | 「常被視為宣告法國 Yé-yé 時代結束的唱片」→「被同代歌手形容為宣告法國 Yé-yé 時代結束的唱片」 | 出自 Françoise Hardy 一人 |
+| véronique sanson|amoureuse | 「發行五個月內拿下法國雙金唱片。」→「（刪）」 | 銷量雜項 |
+| wackies rhythm force|african roots act 1 | 「素材錄於 1977 年，1980 年由 Wackies 發行，常被視為布朗克斯必備的 dub 唱片」→「原版 1977 年問世，1980 年由 Wackies 重發，被唱片行稱為布朗克斯必備的 dub 唱片」 | 研究稿是 1977 年 Five Arts 原版、非「錄於」；「必備」只有 Hardwax 一家 |
+| wailing souls|wild suspense | 「，常被視為把樂團成果推向新層次的一張」→「，把他們的成果推向國際」 | 「新層次」只有維基一處 |
+| walter davis jr.|davis cup | 「常被視為很棒的 hard bop 錄音」→「被樂評稱為很棒的 hard bop 錄音」 | 只有 AllMusic 一家 |
+| wanda jackson|rockin' with wanda | 「常被視為她 rockabilly 錄音的最佳合集」→「被樂評視為她 rockabilly 錄音的最佳合集」 | 只有 AllMusic 一家 |
+| warren g|regulate... g funk era | 「常被視為第一張有跨界魅力的幫派饒舌專輯」→「被樂評稱為第一張有跨界魅力的幫派饒舌專輯」 | 只有紐約時報一家 |
+| way out west|way out west | 「常被視為多樣而動人的首作」→「被樂評稱為多樣而動人的首作」 | 只有 AllMusic 一家 |
+| vladimir ashkenazy|rachmaninoff: preludes | 「為 Decca 錄下 Rachmaninoff 全部二十四首前奏曲，」→「為 Decca 錄下《Rachmaninoff: Preludes》，收齊全部二十四首前奏曲，」 | QA 無《》 |
+| véronique sanson|amoureuse | 「同名專輯是她」→「《Amoureuse》是她」 | QA 無《》 |
+| víkingur ólafsson|debussy / rameau | 「這是冰島鋼琴家」→「《Debussy / Rameau》是冰島鋼琴家」 | QA 無《》 |
+| waldjinah|walang kekek | 「同名專輯是 Waldjinah」→「《Walang Kekek》是 Waldjinah」 | QA 無《》 |
+| waveshaper|exploration 84 | 「十年之後，重發它的廠牌仍稱它是 synthwave 的基石之一。」→「整張聽起來像在替一部 1980 年代的太空電影配樂。」 | 鉤子用重發廠牌文案屬雜項；改取聲音（NewRetroWave：像替電影配樂、太空聲景；研究稿：受 1980 年代電影配樂影響） |
+| víkingur ólafsson|debussy / rameau | 「2020 年在 Deutsche Grammophon 的第三張個人專輯」→「2020 年的專輯」 | 壓回 240 內（廠牌、張序雜項） |
+
+其餘逐張四問無改，研究稿逐條對過：全合成樂器與龐克錄音室、Spectrum 唯一專輯與 Weber 劈掌、VST 迪斯可臨時編曲、Beautiful Game 客座與〈Dean Town〉、Funk Brothers 榜樣、Zelenka 長病與 Kyrie、清晨六點香榭麗舍、Rameau 未來主義者、52 個 Marshall、Bullwackie 低預算 lo-fi、51 年拍賣會、後 Marley 開端與 rub-a-dub、維也納聲音與 Joy Malcolm、Walang Kekek 全印尼與 keroncong 編制（寫成樂種通則）、配樂公司與 Morricone 吉他、六首自作與 McLean、Bufwack 野性低吼、三時期三編制、盧恩三部曲與 tagelharpe、孟加拉震撼、MPC 公寓與 McDonald 取樣、hokum 與 Broonzy、Lenderman 與 Phil Cook、清寒取樣與〈The Gift〉、過渡之作與 Horace Andy。
+
+### 上線（rw-180）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-180.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 40 秒 0/30（快取舊值，未重寫），再等 45 秒回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 21 處。
+- 本工作階段（r100）WebSearch 合計 83 次（研究層 rw-179 36、rw-180 37，主線 10）。
+
 ### rw-170 上線
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-170.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
