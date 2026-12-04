@@ -3922,3 +3922,36 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-15{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success×2；45 秒後回讀 **30/30 一致**×2；`front-check` **前台 30/30 新稿**×2（CURATED 0）。
 - onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
 - 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。
+
+## rw-177（30 張，經典度≥4：Traffic、Trans Am、Travis、Travis Scott、Reznor & Ross、Pinnock 2、Trick Daddy、Trifle、Trina、Trinity Roots、TSA、Tsutchie、Turid、Turk、Tuxedomoon、TV on the Radio、Tweet、Twinkie Clark、Twisted Sister、Tycho、Tyler Childers、Tyler, The Creator 2、Tyreek McDole、Tyrone Davis 2、Tyrone Washington、Téléphone 2）— r99
+
+- 上一個工作階段中途停掉、沒推上來，本工作階段從卡單重做。
+- 研究：3 支 Sonnet，WebSearch 9＋9＋12＝30 次；none 0。AllMusic、Pitchfork、Gramophone、NPR、Rolling Stone 403／503。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：Tyler Childers（American Songwriter：Stuart Duncan fiddle、Michael J. Henderson 電吉他、bluegrass 混鄉野 country）→ sound ok；Téléphone《Dure Limite》（英文維基：多倫多錄音、Ezrin；Trouser Press：法國突破之作）；Twisted Sister（Louder：Atlantic 推薦 Werman、首選 Ezrin；UCR：重錄爭執）；Pinnock《Bach》（BBC Music Magazine：同類比較首選、四位獨奏者；bach-cantatas：1979–1981 Archiv）；Trina（〈Da Baddest Bitch〉Miami bass、Trick Daddy 合唱成名）。Qobuz 403。
+- 事實裁定：Tyrone Davis《Turn Back》冠軍是單曲、專輯 R&B 第 9；《Can I Change My Mind》不寫「蟬聯三週」；《Flower Boy》性向只寫引發揣測；《IGOR》不寫葛萊美發言；Téléphone 不寫銷量、《Crache》不寫錄音地點；Tycho 不寫 Zac Brown 與三人編制；Childers 不寫〈Feathered Indians〉單曲；Twinkie Clark 不寫本張彈風琴；TVOTR 不寫「一手做完」；Traffic 不寫摩洛哥拍電影；Travis 不寫榜位白金；Trifle 不寫 Cuthell／Specials、康加邦哥、Cat Stevens；Pinnock《Haydn》不寫倫敦錄音年；Pinnock《Bach》卡片年 2002 是再發行，寫 1979–1981 錄音；Trina 不寫封面印法；Trinity Roots 不寫發行日、榜位、解散；Tsutchie 不寫 IGN 名次（整套原聲）；Tuxedomoon 不寫搬布魯塞爾因果。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 18 張 19 處，改動檔 `review-rw-177.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Trans Am《Futureworld》 | 「常被視為…宣言」→「曾被樂評稱為…宣言」 | 只有 Village Voice 一家 |
+| Travis《The Man Who》 | 「它常被說成 Britpop 宿醉後的原聲帶」→「團員自己形容它是…」 | 出處是貝斯手 Dougie Payne 自述 |
+| Pinnock《Bach》 | 「常被評為首選」→「在同類錄音的比較中曾被評為首選」；刪「，2002 年重發」；「這套是…」→「《Bach: Harpsichord Concertos》是…」；四位獨奏者名單→「他與 Kenneth Gilbert 等三位大鍵琴家」 | 只有 BBC 一家（Schwartz 排在 Leppard 後）；再發行雜項；QA 無《》；補名後超長 |
+| Pinnock《Haydn》 | 「常被視為…基準」→「曾被樂評當成…基準」 | 只有 MusicWeb 一家 |
+| Trinity Roots | 刪「幾乎沒有宣傳，它仍在國內賣到白金。」 | 銷量雜項 |
+| TSA | 「常被視為」→「被視為」 | 只有波蘭維基 |
+| Turid | 「常被稱作」→「被稱作」 | 兩家出處 |
+| TVOTR | 「常被視為《Return to Cookie Mountain》的粗稿」→「後來被看成…」 | 只有 Stereogum |
+| Twisted Sister | 刪「，美國銷量破三百萬」 | 銷量雜項 |
+| Tyler Childers | 刪「專輯後來拿到白金。」 | 銷量雜項 |
+| Tyler《Flower Boy》 | 「常被視為」→「被樂評稱為」 | 只有 Pitchfork |
+| Tyrone Davis《Can I Change My Mind》 | 鉤子「把 Marvin Gaye 擠下 R&B 榜首的，是…」→「一個做過 Freddie King 司機的芝加哥歌手，靠一首懇求的情歌登上 R&B 榜首。」；「常被稱為」→「被稱為」 | Marvin Gaye 無出處；只有 MTV |
+| Tyrone Davis《Turn Back》 | 鉤子「詞曲作者自己的感情問題，成了…第二支大熱門」→「詞曲作者之一的感情問題，被寫成一首想把時間倒轉的歌」；「常被視為在芝加哥靈魂史上」→「被認為在上城芝加哥靈魂史上」 | 「第二支」無出處、靈感來自合寫者 Moore；只有 AllMusic |
+| Tyrone Washington | 「六首全是次中音薩克斯風手寫的」→「曲子全是他自己寫的」 | 軌數雜項；243 字壓回 234 |
+
+其餘逐張四問無改，研究稿逐條對過：控訴音樂產業的同名曲與 Capaldi 改打擊、第一次加人聲而全用 vocoder、搭客運回格拉斯哥與 Godrich 稀疏製作、騎牛八秒與 Mike Dean 合成器、Fincher 一直在等與預置鋼琴、狂飆突進小調與 Pinnock 在大鍵琴前指揮、官網網址與 Liberty City、銅管骨架與雙鼓、房地產執照與〈Bad〉取樣、威靈頓自家錄音室與 Rhodes、Prévert 譯詩與 Jarocin、渡辺選嘻哈與 Tsutchie 一人製作、剛成立的 Silence 與 Håkansson 吉他、Hot Boys 黑羊與 Mannie Fresh、電子音樂課與 CB 無線電、Shortlist 與 doo-wop、Sugah 解散與 Timbaland、Clark Sisters 請假與 Marvin Winans、二十年後重錄、第一次麥克風錄原音吉他、Simpson 刻意退後、《Cherry Bomb》後更私人、三角戀與 Igor 反派、Sarah Vaughan 大賽與〈Wongolo Wale〉、Freddie King 司機、23 歲與〈Song of Peace〉、科幻短篇與 Rushent、多倫多 Ezrin 與 Mitterrand。QA 0 問題，前四字互異。
+
+### rw-177 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-177.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約三分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
