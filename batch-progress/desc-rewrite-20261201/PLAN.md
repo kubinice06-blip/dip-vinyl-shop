@@ -219,8 +219,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-172 | 經典度≥4（The Residents … The Supremes） | 30 | | |
 | rw-173 | 經典度≥4（The Supremes … The White Stripes） | 30 | | |
 | rw-174 | 經典度≥4（The Yardbirds … Tinariwen） | 30 | | |
-| rw-175 | 經典度≥4（Tinariwen … Toni Braxton） | 30 | | |
-| rw-176 | 經典度≥4（Toni Braxton … Tracey Thorn） | 30 | | |
+| rw-175 | 經典度≥4（Tinariwen … Toni Braxton） | 30 | r98 | ✅ 上線 30（前台 30；無留置；主線補查 Doa Ibu、tomppabeats；Doa Ibu、Arcade 薄寫，Paxton、Hard Promises、Flanagan 2 聲音薄寫；CURATED 0） |
+| rw-176 | 經典度≥4（Toni Braxton … Tracey Thorn） | 30 | r98 | ✅ 上線 30（前台 30；無留置；主線補查 The Mandé Variations；Tosca《Opera》、Mandé Variations 薄寫，Oxley、Bennett 聲音薄寫；CURATED 0） |
 | rw-177 | 經典度≥4（Traffic … Téléphone） | 30 | | |
 | rw-178 | 經典度≥4（Téléphone … Van Morrison） | 30 | | |
 | rw-179 | 經典度≥4（Van Morrison … Vince Guaraldi Trio） | 30 | | |

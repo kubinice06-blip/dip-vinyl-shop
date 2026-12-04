@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-175、rw-176 上線（60 張，r98）
+
+- **rw-175**（Tinariwen、Tindersticks、Tirzah、Titiek Puspa、Tlahoun Gèssèssè、TM NETWORK、Toadies、Toby Fox、Todd Rundgren、Tohru Aizawa Quartet、Tom Nehls、Tom Paxton、Tom Petty 5、Tom Rush、Tom Waits 4、Tomaga、Stańko、Tommy Flanagan 2、Tommy Smith、tomppabeats、Ton Koopman、Toni Braxton）：研究→主線補查（Doa Ibu、Arcade）→寫作→主線審稿改 11 張→KV desc2 30 鍵，回讀 30/30、前台 30/30。
+- **rw-176**（Toni Braxton、Tony Allen 2、Tony Bennett、Tony Oxley、Tony Trischka、Tony Williams 2、Tony! Toni! Toné!、Tool 5、Tori Amos、Tosca、秋吉敏子、Total、Toumani Diabaté 2、Tourist、TOWA TEI 2、Tower of Power 2、Townes Van Zandt 4、Tracey Thorn）：主線補查 Mandé Variations，審稿改 4 張，KV desc2 30 鍵，回讀 30/30、前台 30/30。
+- 無留置；無待店主處理（CURATED 0）。WebSearch 本工作階段 68 次。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-17{5,6}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{5,6}.json,kv-before-rw-17{5,6}.json}`、onboarding manifest 30 處。驗證：`rw.mjs qa` 0 問題、`verify` 30/30×2、`front-check` 30/30×2。
+
 ### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-153、rw-154 上線（60 張，r77）
 
 - **rw-153**（Rob Zombie、Casadesus 2、Robert Glasper 2、Robert Hood、Flack & Hathaway、Roc Marciano 2、Rocío Dúrcal、Rodan、Woodward《Barraqué》、Rohff、Kühn 兄弟 2、Babbitt、Rome、Ron Miles、Ron Trent 3、Ronnie Foster、Rory Gallagher 2、Ponselle、Tureck、Rosanne Cash、Rose Royce 3）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 9 張（單一來源的「常被視為」改寫或刪、6 張補《盤名》並壓字數）；主線補查 Rohff、Casadesus、Rome、King's Record Shop。

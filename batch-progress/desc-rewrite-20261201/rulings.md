@@ -3950,3 +3950,26 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-175.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 17 處。
+
+## rw-176（30 張，經典度≥4：Toni Braxton、Tony Allen 2、Tony Bennett、Tony Oxley、Tony Trischka、Tony Williams 2、Tony! Toni! Toné!、Tool 5、Tori Amos、Tosca、秋吉敏子、Total、Toumani Diabaté 2、Tourist、TOWA TEI 2、Tower of Power 2、Townes Van Zandt 4、Tracey Thorn）— r98
+
+- 研究：3 支 Sonnet，WebSearch 11＋14＋9＝34 次；none 0。AllMusic、Pitchfork、Guardian、Jazzwise、AllAboutJazz、Tower 401／403，NPR 503，Rolling Stone 402，The Quietus 503。
+- **主線補查**（WebSearch 1 次，facts 標【主線補查】）：Toumani《The Mandé Variations》（Jazz.com／Nonesuch：埃及式調弦；維基轉引 Pitchfork：繼《Kaira》後第二張獨奏；musicOMH：約兩小時錄完無疊錄；Uncut：只有 kora 與技巧）→ sound ok，薄寫 182。Tosca《Opera》照研究稿薄寫 178（不編取樣、爵士元素）。
+- 事實裁定：Toni Braxton 不寫 contralto、簽約與榜位；The Source 的參照唱片寫 Bowie、Mingus、Blakey、Gil Evans 四位；Allen & Mills 不寫巴黎 CBE、紐約混音與 909；Bennett 編曲寫多人（Sharon 只交譜）；Angel Street 不寫 Wallace Roney；Lateralus 不寫 987／費波那契數、不寫 tabla；Undertow 不寫獵槍；Ænima 不寫 Chancellor 加入月份與 Wal 貝斯；Fear Inoculum 不編拍號；10,000 Days 照研究稿留 tabla 與電子鼓（維基）；Toshiko 日本元素寫成樂團路線；Total 不寫〈Kissin' You〉製作人；Djelika 不寫錄音地點；Mandé Variations 不寫葛萊美；Tourist 不寫葛萊美；TOWA TEI 不寫離團、〈Call Me〉、字體；TVZ 同名不寫小提琴，《The Late Great》不寫 Clement 錄音室、弦樂只在〈Silver Ships of Andilar〉。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 4 張 4 處，改動檔 `review-rw-176.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Tony Williams《Angel Street》 | 「九首全由他寫」→「曲子全由他寫」 | 首數雜項 |
+| Toumani《Djelika》 | 刪「，他自己稱之為室內樂」 | 只來自 Quietus 搜尋摘要轉述，原頁 503 未讀到（主線想直接抓原頁，被環境擋下） |
+| TVZ 同名 | 「除了十首新作，也把首張的四首歌重錄」→「除了新作，也重錄了首張的幾首歌」 | 首數雜項 |
+| Tool《Fear Inoculum》 | 鉤子刪「與曲名」 | QA 鉤子雜項詞；正文已講曲名玩七 |
+
+其餘逐張四問無改，研究稿逐條對過：Anita Baker 對比（People、LA Times 兩家）與 Headhunters breakbeat、交換爵士唱片與類比錄音、Mills 即時操作鼓機、地方小歌與 Count Basie、結構溶進集體即興與 Incus、Coltrane／Zappa 進 bluegrass、個人化鼓機與兩三 take、Hancock 雙手各一指、三人各錄再拼與 40 人管弦、一萬天與 pipe bomb mic、白板拍數與管子呼吸、tom 調音換鼓皮與 Leslie、anima＋enema 與 Hicks、Taos 莊園與預置鋼琴、K&D 一半與 dub、Ellington 與舊滿洲、Bad Boy 第一個女團與 James Brown 取樣、Tony Vander 失真 ngoni（Quietus）、兩小時無疊錄、四年感情與人聲碎片、Technova 與 Marcos Valle、細野／Biz Markie／Kylie、曼菲斯與 Cropper 混音、Garibaldi 切分、Don Randi 與伴唱被嫌過甜、Tecumseh Valley 重錄與 Bergen White 弦樂、Eggers 想加鼓、Bradley's Barn 與西班牙風華爾滋、花園小屋與 138 英鎊（寄帶原樣發行沿用舊稿她的自述）。QA 0 問題，30 張前四字互異。
+
+### rw-176 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-176.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r98）WebSearch 合計 68 次（研究層 rw-175 31、rw-176 34，主線 3）。
