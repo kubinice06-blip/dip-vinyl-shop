@@ -8,6 +8,14 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{69,70}.json,kv-before-rw-1{69,70}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{69,70}*`、onboarding manifest 23 處。
 - **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-177、rw-178 上線（60 張，r99）
+
+- 上一個工作階段中途停掉、沒推上來，本工作階段從卡單重做兩批。
+- **rw-177**（Traffic、Trans Am、Travis、Travis Scott、Reznor & Ross、Pinnock 2、Trick Daddy、Trifle、Trina、Trinity Roots、TSA、Tsutchie、Turid、Turk、Tuxedomoon、TV on the Radio、Tweet、Twinkie Clark、Twisted Sister、Tycho、Tyler Childers、Tyler, The Creator 2、Tyreek McDole、Tyrone Davis 2、Tyrone Washington、Téléphone 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 14 張 19 處（10 處單一來源或自述的評價改寫、5 處銷量／再發行／軌數雜項刪除、Tyrone Davis 兩個無出處鉤子重寫、Pinnock 補《》）。
+- **rw-178**（Téléphone、Télépopmusik、Kaljuste《Adam's Lament》、UFO、UGK、UK Subs、Schnauss、Ultramagnetic、Ultravox 2、Uncle Tupelo 2、UR、Underoath、underscores、Underworld、Units、UNKLE、Unsane、Up Dharma Down、Uriah Heep 2、Mohammad Omar、UTFO、Vampire Weekend 2、VdGG、Van Hunt、Van McCoy、Van Morrison）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張（3 個鉤子雜項詞、1 處補《》、1 處單一來源、1 處空格）。
+- 無留置；無待店主處理（Pinnock《Bach》卡單年 2002 為再發行，記在 PLAN，未改 seed）。WebSearch 本工作階段約 61 次（研究 52、主線 9）。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-17{7,8}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{7,8}.json,kv-before-rw-17{7,8}.json}`、onboarding manifest。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-175、rw-176 上線（60 張，r98）
 
 - **rw-175**（Tinariwen、Tindersticks、Tirzah、Titiek Puspa、Tlahoun Gèssèssè、TM NETWORK、Toadies、Toby Fox、Todd Rundgren、Tohru Aizawa Quartet、Tom Nehls、Tom Paxton、Tom Petty 5、Tom Rush、Tom Waits 4、Tomaga、Stańko、Tommy Flanagan 2、Tommy Smith、tomppabeats、Ton Koopman、Toni Braxton）：研究→主線補查（Doa Ibu、Arcade）→寫作→主線審稿改 11 張→KV desc2 30 鍵，回讀 30/30、前台 30/30。

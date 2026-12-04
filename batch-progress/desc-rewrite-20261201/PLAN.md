@@ -221,8 +221,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-174 | 經典度≥4（The Yardbirds … Tinariwen） | 30 | r97 | ✅ 上線 30（前台 30；無留置；主線補查 Tim Berne 2、Play Sun Ra；Berne 2、Play Sun Ra、Chapter 2、Precious Lord、Françafrique、Everywhere 薄寫；CURATED 0） |
 | rw-175 | 經典度≥4（Tinariwen … Toni Braxton） | 30 | r98 | ✅ 上線 30（前台 30；無留置；主線補查 Doa Ibu、tomppabeats；Doa Ibu、Arcade 薄寫，Paxton、Hard Promises、Flanagan 2 聲音薄寫；CURATED 0） |
 | rw-176 | 經典度≥4（Toni Braxton … Tracey Thorn） | 30 | r98 | ✅ 上線 30（前台 30；無留置；主線補查 The Mandé Variations；Tosca《Opera》、Mandé Variations 薄寫，Oxley、Bennett 聲音薄寫；CURATED 0） |
-| rw-177 | 經典度≥4（Traffic … Téléphone） | 30 | | |
-| rw-178 | 經典度≥4（Téléphone … Van Morrison） | 30 | | |
+| rw-177 | 經典度≥4（Traffic … Téléphone） | 30 | r99 | ✅ 上線 30（前台 30；無留置；主線補查 Tyler Childers、Dure Limite、Stay Hungry、Pinnock《Bach》、Trina；Trina、Turk、Tsutchie、TSA、Trick Daddy、Twinkie Clark、Tyrone Davis 2 張 薄寫；Pinnock《Bach》卡單年 2002 為再發行、錄音 1979–1981（未改 seed）；CURATED 0） |
+| rw-178 | 經典度≥4（Téléphone … Van Morrison） | 30 | r99 | ✅ 上線 30（前台 30；無留置；主線補查 Unsane、Disco Baby、Pärt 葛萊美；Disco Baby、UTFO、UFO、UK Subs、Still Feel Gone、Interstellar Fugitives 薄寫；CURATED 0） |
 | rw-179 | 經典度≥4（Van Morrison … Vince Guaraldi Trio） | 30 | | |
 | rw-180 | 經典度≥4（Visage … Wayne Jarrett） | 30 | | |
 | rw-181 | 經典度≥4（Wayne Shorter Quartet … Willie Dixon） | 30 | | |
