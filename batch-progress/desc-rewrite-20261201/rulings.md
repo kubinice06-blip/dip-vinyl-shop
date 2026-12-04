@@ -3949,3 +3949,17 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-171.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
+
+## rw-172（30 張，經典度≥4：The Residents 2、RH Factor、The Richman Toy、S.O.S. Band 2、Search Party、Selecter、Shins 2、Shirelles、Shop Assistants、The SIGIT、Silvertones、Sisters of Mercy 2、Smithereens、Smiths 3、Soul Children、Specials、THE SQUARE 2、Stranglers、Strokes、Style Council、Sundays、Supremes 2）— r96
+
+- 研究：3 支 Sonnet，WebSearch 6＋7＋7＝20 次；none 0。AllMusic、Qobuz、Tower／HMV／CDJournal 讀不到。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Silvertones《Silver Bullets》（Louder Than War、Superior Viaduct：第一張在 Black Ark 錄伴奏的 LP、人聲在 King Tubby 一夜錄完、proto-roots reggae、濃密和聲回望 rocksteady）→ sound ok；Soul Children《Genesis》（AllMusic、RYM：開場曲的福音色彩、〈Hearsay〉Sam & Dave 式放克、男女應答從靈魂抒情唱到福音嘶喊）→ sound ok；THE SQUARE《Adventures》（信濃町錄音、伊藤八十八製作、概念專輯、Lyricon／吉他／鍵盤主旋律、〈NIGHT DREAMER〉fusion boogie、Suntory 廣告與 Oricon 第 8）→ sound ok。**薄寫上線**：Richman Toy／SIGIT／Shirelles 聲音、S.O.S.《S.O.S.》故事、Stranglers／Style Council／Supremes 2 張／TRUTH 故事。
+- 事實裁定：Third Reich 不寫「胡蘿蔔」與組曲長度；Just the Way You Like It 不寫「成名作」（Jam & Lewis 1983 年《On the Rise》已參與）；Selecter 不寫在榜週數；Chutes 不寫睡廂型車；Wincing 不寫 Sub Pop 最後一張、榜位、葛萊美；Search Party 寫 1968 年錄成（卡單 1969，年份來源不一，未改 seed）；Shop Assistants 不寫「兩名鼓手」；SIGIT 寫「首張完整專輯」、不寫車庫在誰家；Silvertones 不寫 Drifters 翻唱與盤號（年份 1973／1974 兩說，照卡單 1973）；Floodland 的 Steinman 只製作兩首；Hatful 不寫 John Porter；Meat Is Murder 不寫拉下 Born in the U.S.A.；Strangeways 不寫 Marr 8 月離團、「最好的一張」只寫 Morrissey 與 Marr；Soul Children 不寫 MG's／Bar-Kays 伴奏與 Howard Grimes；Adventures 不寫〈Night Dreamer〉遲到軼事；Stranglers 封面傳說不寫；Sundays 不寫銀唱片（維基為英國金唱片）；Room on Fire 寫 Godrich「嫌沒靈魂而解雇」不寫風格分歧、不寫銷量；Supremes 不寫登頂日期、擠下《Revolver》、「第六首冠軍」、錄音日期。TRUTH 的「十二年」為 F1 主題 1987–1998 換算，保留。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 1 張 1 處，改動檔 `review-rw-172.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Meat Is Murder | 「Morrissey 稱它陰暗而政治」→「整張陰暗而帶政治性」 | 出處不寫進簡介 |
+
+其餘逐張四問無改，研究稿逐條對過：模糊理論與《Duck Stab》走紅提前發行、心理劇轉概念；Top 40 半諧音重唱、箏與烏德琴、James Brown 銅管取樣；Hargrove 童年嘻哈、B3／clavinet／Rhodes、D'Angelo 與 Q-Tip；全員輪唱、Season Awards 雙獎、伊森民謠與無我；無銅管、TR-808 與 OB-8 七成五、鈸與風鈴疊錄；Maceo Parker 銅管與長笛、Fred Wesley 編曲、〈Take Your Time〉R&B 冠軍；神父帶四學生、禮拜堂與 600 張、彌撒配流行節奏；團名源自器樂曲、2 Tone、Hammond 與 Pauline Black；電腦失竊、Phil Ek、少鍵盤多吉他；失眠與 Sam Cooke、貓鋼琴與 bouzouki；第一支黑人女子團體冠軍單曲、baião；Keegan 的 noises 與 Mayo Thompson；萬隆中學死黨、Caveman! 澳洲暖場；Black Ark 首張 LP；Hussey 12 弦與 Doktor Avalanche；Eldritch 一人編程、漢堡水意象、Steinman 與約 40 人合唱；Dick Dale 樂句、Don Dixon 十天；BBC session 版差異與 46 週；BBC 音效唱片、滑棒與 rockabilly；刀柄刮 Telecaster、合成薩克斯風、Morrissey 彈鋼琴；接替 Sam & Dave、福音與低調 funk、J. Blackfoot；Muzak 與廉價電風琴；Lyricon 與 Oricon 第 8；F1 主題與深殘響；五個月續作、Hammond 與 Burnel 貝斯；Godrich 解雇與三個月、濾過的吉他；與 The Jam 切割、Talbot 的 Hammond；Wheeler 唱腔、Marr 影響；底特律交響樂團與 H-D-H；全女子團體首張冠軍、Jamerson 貝斯。QA 0 問題，30 張前四字互異。
