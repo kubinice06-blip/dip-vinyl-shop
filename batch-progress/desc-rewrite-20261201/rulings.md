@@ -3922,3 +3922,30 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-15{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success×2；45 秒後回讀 **30/30 一致**×2；`front-check` **前台 30/30 新稿**×2（CURATED 0）。
 - onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
 - 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。
+
+## rw-183（30 張，經典度≥4：Wynton Kelly 2、Wynton Marsalis 2、X JAPAN、Xavier Wulf、Xeno & Oaklander、Xscape、Yabby You 2、Yancy Körössy 2、Nézet-Séguin《Florence Price》、Yano、Yazz Ahmed 2、Yeah Yeah Yeahs、Menuhin 2、Yello、Yellow Days、Yellow Swans、Yellowman 2、Yen Pox、Yerin Baek、Yes 3、Yiruma）— r102（claude/desc-rewrite-r102）
+
+- 研究：3 支 Sonnet，WebSearch 11＋11＋14＝36 次；none 只有 Xavier Wulf《Project X》sound。AllMusic、Pitchfork、Discogs、Sputnik 403。
+- **主線補查**（WebSearch extended 3 次＋curl，facts 標【主線補查】）：Xavier Wulf（維基：首張完整長度、Raider Klan／Ethelwulf；Tumblr 樂迷長文：每首取樣《頭文字 D》對白、M.O.V.E.〈Noizy Tribe〉開場、〈Akina Speed Star〉以藤原拓海為分身）→ what／story ok、sound thin；Yellowman《Nobody Move》（維基：Volcano 1983 原版、Greensleeves 1984 改版、Roots Radics 在 Channel One 錄節奏、Sylvan Morris 在 Harry J 錄人聲混音、打開美國市場）→ story ok；Yen Pox（CrazyMinds：文明崩塌的概念、類比合成器、次低頻金屬嗡鳴、磁帶操作）→ sound ok。**薄寫上線**：Xavier Wulf 聲音、Körössy 兩張（只有和聲與即興概括）、Yano 聲音、Trumpet Concertos 聲音、Polyhymnia、Menuhin Bartók、Yellow Days、Yerin Baek、Yiruma 聲音。
+- 事實裁定：Kelly Blue 編制補 Benny Golson；Marsalis 首張不寫歲數（20／21 兩說）；Trumpet Concertos 不寫屆次、不寫「隔年重演」；X JAPAN 不寫 828000 張、4:1 投票、Taiji 最後一張；Xscape 錄音天數一週／兩週兩說，只寫「很快錄完」；Conquering Lion 首發廠牌（Prophet／Micron）與英國版年份不寫；Beware Dub 不寫十七歲住院；Körössy 錄音年 1969／1970 兩說，不寫錄音日、10 吋、Berindei；Price 不寫「2009 手稿帶回」（2008 已有學術版譜）；Yano 歌詞署名 Westdon Abay，不寫署名；Menuhin 貝多芬是 1953 Philharmonia（不是柏林愛樂），不寫 1946 平反與聽證會；Menuhin Bartók 不寫「首錄」；Yello 不寫行為藝術家、同步進榜；Polyhymnia 不寫全女性首演；Yen Pox 是 Hensley＋Hall 雙人，不寫西雅圖公寓、1998 完成；Yellow Swans 不寫盤名出處；Zungguzungguguzungguzeng 取樣只寫 2Pac、Junior M.A.F.I.A.、Sublime；Fragile 不寫張數；Yes Album 不寫發行日。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 13 張，改動檔 `review-rw-183.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Kelly《Someday My Prince Will Come》 | 「這是 Wynton Kelly…」→「《Someday My Prince Will Come》是 Wynton Kelly…」；刪〈Autumn Leaves〉壓回 240 | QA 無《》；字數 |
+| Marsalis《Wynton Marsalis》 | 「這是 Wynton Marsalis…」→「《Wynton Marsalis》是他…」 | QA 無《》 |
+| Xscape《Hummin' Comin' at 'Cha》 | 補盤名；刪 Manuel Seal Jr.；「沿用已退潮的 New Jack Swing，又帶進」→「兼有 New Jack Swing 與」 | QA 無《》；壓回 240 |
+| Yabby You《Beware Dub》 | 補盤名；刪「（本名 Vivian Jackson）」 | QA 無《》；字數 |
+| Körössy《Seria Jazz Nr. 1》 | 「這張錄自」→「《Seria Jazz Nr. 1》錄自」 | QA 無《》 |
+| Nézet-Séguin《Florence Price》 | 補盤名；刪重複的「費城管弦樂團」、刪第三號木琴三重奏一句、兩處壓字 | QA 無《》；壓回 240 |
+| Menuhin《Beethoven: Violin Concerto》 | 補盤名；刪 Kingsway Hall、「獨奏與樂團緊密呼應」 | QA 無《》；壓回 240 |
+| Yen Pox《New Dark Age》 | 「常被視為最好的 dark drone 唱片之一」→「當年被 Vital Weekly 選為年度專輯」 | 只有 Vital Weekly 一家，改寫成具體事實 |
+| Yes《The Yes Album》 | 鉤子「Steve Howe 一加入，Yes 終於找到自己的身分。」→「Steve Howe 加入後，Yes 第一次整張只錄自己寫的歌。」 | 「找到身分」只是 Considine 一家評斷；改用研究稿「第一張全自創」 |
+
+其餘逐張四問無改，研究稿逐條對過：Kind of Blue 前後與藍調概念、迪士尼歌與存檔拼合、自寫華彩樂段、東京場次 Hancock／Carter／Williams、洛杉磯投票與團員各自寫歌、《頭文字 D》取樣、Wierd Records 與 cold wave、So So Def 首發、King Tubby／Prince Jammy 重混、fife 代替銅管、hora 主題、Electrecord 系列首號、費城第一座葛萊美與 Juba 舞曲、吉普尼念玫瑰經、四分音富魯格號、Polyhymnia 繆思與 Malala、婉拒大廠自費錄音、1943 委託與四分音改平均律、Meier 構思故事與 Fairlight、upbeat existential millennial crisis music、80–100 小時即興剪 18 個月、Channel One／Harry J、當場冒出的標題、19 到 22 歲的歌與大眾音樂獎、省成本的個人小品、shastra 註腳、黃色臥室。QA 0 問題；30 張前四字互異。
+
+### rw-183 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-183.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀第一次 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
