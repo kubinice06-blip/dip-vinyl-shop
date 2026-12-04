@@ -3963,6 +3963,12 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 | Meat Is Murder | 「Morrissey 稱它陰暗而政治」→「整張陰暗而帶政治性」 | 出處不寫進簡介 |
 
 其餘逐張四問無改，研究稿逐條對過：模糊理論與《Duck Stab》走紅提前發行、心理劇轉概念；Top 40 半諧音重唱、箏與烏德琴、James Brown 銅管取樣；Hargrove 童年嘻哈、B3／clavinet／Rhodes、D'Angelo 與 Q-Tip；全員輪唱、Season Awards 雙獎、伊森民謠與無我；無銅管、TR-808 與 OB-8 七成五、鈸與風鈴疊錄；Maceo Parker 銅管與長笛、Fred Wesley 編曲、〈Take Your Time〉R&B 冠軍；神父帶四學生、禮拜堂與 600 張、彌撒配流行節奏；團名源自器樂曲、2 Tone、Hammond 與 Pauline Black；電腦失竊、Phil Ek、少鍵盤多吉他；失眠與 Sam Cooke、貓鋼琴與 bouzouki；第一支黑人女子團體冠軍單曲、baião；Keegan 的 noises 與 Mayo Thompson；萬隆中學死黨、Caveman! 澳洲暖場；Black Ark 首張 LP；Hussey 12 弦與 Doktor Avalanche；Eldritch 一人編程、漢堡水意象、Steinman 與約 40 人合唱；Dick Dale 樂句、Don Dixon 十天；BBC session 版差異與 46 週；BBC 音效唱片、滑棒與 rockabilly；刀柄刮 Telecaster、合成薩克斯風、Morrissey 彈鋼琴；接替 Sam & Dave、福音與低調 funk、J. Blackfoot；Muzak 與廉價電風琴；Lyricon 與 Oricon 第 8；F1 主題與深殘響；五個月續作、Hammond 與 Burnel 貝斯；Godrich 解雇與三個月、濾過的吉他；與 The Jam 切割、Talbot 的 Hammond；Wheeler 唱腔、Marr 影響；底特律交響樂團與 H-D-H；全女子團體首張冠軍、Jamerson 貝斯。QA 0 問題，30 張前四字互異。
+### rw-172 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-172.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
+- 本工作階段（r96）WebSearch 合計 54 次（研究層 rw-171 28、rw-172 20，主線 6）。
+
 ## rw-173（30 張，經典度≥4：The Supremes、Swan Silvertones、Tallis Scholars 2、Teardrop Explodes、Temptations 2、The Thing With Five Eyes、Three Degrees、The Times、The Trees、The UMC's、Upsetters、The Used、Vaselines、Velvet Underground 2、The Verve 3、Walker Brothers、Walkmen、Wallflowers、Waterboys、WCPAEB 2、Whispers 2、White Stripes 2）— r97
 
 - 研究：3 支 Sonnet，WebSearch 8＋7＋7＝22 次；none 0。AllMusic、Pitchfork、SoulTracks、Sputnik、Discogs 403。
