@@ -217,8 +217,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-170 | 經典度≥4（The Klezmatics … The Move） | 30 | | |
 | rw-171 | 經典度≥4（The Move … The Raincoats） | 30 | | |
 | rw-172 | 經典度≥4（The Residents … The Supremes） | 30 | | |
-| rw-173 | 經典度≥4（The Supremes … The White Stripes） | 30 | | |
-| rw-174 | 經典度≥4（The Yardbirds … Tinariwen） | 30 | | |
+| rw-173 | 經典度≥4（The Supremes … The White Stripes） | 30 | r97 | ✅ 上線 30（前台 30；無留置；主線補查 UMC's、Whispers、The Times、Sing Smokey；Nite Flights 聲音、Swan Silvertones／WCPAEB 2 故事薄寫；研究 c 組暫存檔與 rw-174 交錯、依 key 歸位；CURATED 0） |
+| rw-174 | 經典度≥4（The Yardbirds … Tinariwen） | 30 | r97 | ✅ 上線 30（前台 30；無留置；主線補查 Tim Berne 2、Play Sun Ra；Berne 2、Play Sun Ra、Chapter 2、Precious Lord、Françafrique、Everywhere 薄寫；CURATED 0） |
 | rw-175 | 經典度≥4（Tinariwen … Toni Braxton） | 30 | | |
 | rw-176 | 經典度≥4（Toni Braxton … Tracey Thorn） | 30 | | |
 | rw-177 | 經典度≥4（Traffic … Téléphone） | 30 | | |

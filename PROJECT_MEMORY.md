@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-173、rw-174 上線（60 張，r97）
+
+- **rw-173**（The Supremes、Swan Silvertones、Tallis Scholars 2、Teardrop Explodes、Temptations 2、Thing With Five Eyes、Three Degrees、The Times、The Trees、UMC's、Upsetters、The Used、Vaselines、Velvet Underground 2、The Verve 3、Walker Brothers、Walkmen、Wallflowers、Waterboys、WCPAEB 2、Whispers 2、White Stripes 2）：上線 30，審稿改 13 張。
+- **rw-174**（Yardbirds、TMGE、Thee Sacred Souls、Thee Sinseers、Thelma Houston、Thievery Corporation、Thin White Rope、Third Eye Blind、This Mortal Coil、This Will Destroy You 2、Thom Yorke、Dorsey、de Pourquery、Three 6 Mafia 3、Thundercat、Ticket、Tiken Jah Fakoly、Tim Berne 2、Tim Buckley 2、Tim Hardin 2、Tim Hecker、Tim McGraw、Tina Brooks、Tinariwen）：上線 30，審稿改 4 張。
+- 無留置；無待店主處理。研究 c 組兩支代理共用暫存檔名互相覆蓋，主線依 key 歸位（寫作派工詞已加「不經共用暫存檔」）。WebSearch 本工作階段 66 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{3,4}.json,kv-before-rw-17{3,4}.json}`、`desc-tools/batches/{cards,research,output}/rw-17{3,4}*`、onboarding manifest 24 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-153、rw-154 上線（60 張，r77）
 
 - **rw-153**（Rob Zombie、Casadesus 2、Robert Glasper 2、Robert Hood、Flack & Hathaway、Roc Marciano 2、Rocío Dúrcal、Rodan、Woodward《Barraqué》、Rohff、Kühn 兄弟 2、Babbitt、Rome、Ron Miles、Ron Trent 3、Ronnie Foster、Rory Gallagher 2、Ponselle、Tureck、Rosanne Cash、Rose Royce 3）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 9 張（單一來源的「常被視為」改寫或刪、6 張補《盤名》並壓字數）；主線補查 Rohff、Casadesus、Rome、King's Record Shop。
