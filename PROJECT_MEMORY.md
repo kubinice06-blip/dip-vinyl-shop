@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-169、rw-170 上線（60 張，r95）
+
+- **rw-169**（Isley Brothers 9、Itals、J.B.'s 2、Jackson 5 3、Jacksons 2、The Jam 4、Jayhawks、Jazz Butcher、The Jerks、JAMC、Clarke-Boland、Kilimanjaro Darkjazz、Killers 2、Kingston Trio）：研究 3 支＋主線補查 3 張，審稿改 6 張 7 處。
+- **rw-170**（Klezmatics、La's、Left Banke、Lemonheads、Lemons 2、Libertines 2、Lightmen、Local Train、Long Ryders、Lovin' Spoonful、Manhattans、Marvelettes、Meditations、Melodians、Meters 3、Microphones、Mighty Diamonds、Miracles 2、Mission、Mob、Mohawks、Monkees、Silos《Chant》、Monochrome Set、Move）：研究 3 支＋主線補查 2 張，審稿改 14 張 31 處（13 張補《》後壓字數）。
+- 無留置；無待店主處理（3+3 卡單年 1972 實為 1973、Lightmen 1972／1973 兩說，記在 PLAN，未改 seed）。WebSearch 本工作階段約 67 次（研究 60、主線 7）。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{69,70}.json,kv-before-rw-1{69,70}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{69,70}*`、onboarding manifest 23 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-167、rw-168 上線（60 張，r94）
 
 - **rw-167**（Crystals、The Cure 6、The Damned 2、Brubeck 2、The Dawn、The dB's、Decemberists 2、Delfonics、The Deli、Derek Trucks Band、Descendants of Mike and Phoebe、Divine Comedy、Doobie Brothers、The Doors 2、Dramatics、Dubliners、Durutti Column 2、Edwin Hawkins Singers、Emotions、Everly Brothers）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 21 張 39 處（10 張補《盤名》並壓字數、7 處單一來源「常被視為」、刪銷量／單曲榜位／版本雜項、Wish「三把吉他」無據、Faith 鉤子點明是歌詞內容）；主線補查 Seventeen Seconds。

@@ -4102,3 +4102,9 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-174.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
 - 本工作階段（r97）WebSearch 合計 66 次（研究層 rw-173 22、rw-174 36，主線 8）。
+
+### rw-170 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-170.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+- 本工作階段（r95）WebSearch 合計約 67 次（研究層 rw-169 35、rw-170 25，主線 7）。
