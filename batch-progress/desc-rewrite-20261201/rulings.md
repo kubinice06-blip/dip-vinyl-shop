@@ -3923,6 +3923,58 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
 - 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。
 
+## rw-169（30 張，經典度≥4：The Isley Brothers 9、The Itals、The J.B.'s 2、The Jackson 5 3、The Jacksons 2、The Jam 4、The Jayhawks、The Jazz Butcher、The Jerks、The Jesus and Mary Chain、Clarke-Boland Big Band、The Kilimanjaro Darkjazz Ensemble、The Killers 2、The Kingston Trio）— r95
+
+- 研究：3 支 Sonnet，WebSearch 15＋9＋11＝35 次；none 0。AllMusic、Pitchfork、Discogs 網頁 403；Discogs API 無 token。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：The Jerks（AllMusic 摘要：整體默契、〈Sayaw sa Bubog〉加勒比海風味、The Who 式和弦進行、抗議歌為主）→ sound ok；The Itals（Skank Productions 團史：首張把他們推上國際）→ story ok、聲音以 Christgau 為主；The Jam《In the City》（thejam.org.uk 轉載 1977 年 5 月 NME／Sounds 樂評：Townshend 式回授、疊吉他、Kinks／Who 旋律感、粗糙未修飾的嗓音）→ sound ok；Kingston Trio 搜 1 次無新料，照研究稿。
+- 事實裁定：3+3 寫 1973（卡單 1972 有誤，未改 seed）、不寫錄音地點；Pitchfork 分數都是 2015 盒裝評，不寫；Between the Sheets 不寫「重返榜首」；Go for Your Guns 寫搖滾比重提高，不寫 disco-funk 為主；Shout! 不寫 doo-wop；Twist & Shout 不寫發行日；Itals 不寫 Flabba／Shakespeare、Nighthawk「共三輯」與年份（1981／1982 兩說）；Food for Thought 不寫 Maceo；Diana Ross Presents 不寫 Funk Brothers；Third Album 是第三張（舊稿第二張錯）；Destiny 不寫「完全自製」；In the City 不寫 Wilko Johnson 影響（NME 原文是比較）；All Mod Cons 不寫 Chris Parry 角色；ABC／Triumph 不寫銷量；Hot Fuss 不寫門僮；Sam's Town 不寫 Boulder Highway 與 2016 回賭場；Clarke-Boland 不寫雙鼓與 1961 組團；Kingston Trio 不寫榜首週數；Sound Affects 不沿用舊稿〈That's Entertainment〉從未發行；The Jerks 盤名《The Jerks》（〈Haligi Ng Maynila〉是首曲，非盤名）。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 6 張 7 處，改動檔 `review-rw-169.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| The Jacksons《Destiny》 | 鉤子「離開 Motown 三年後，Jackson 兄弟才…」→「Jackson 兄弟離開 Motown 三年後，才…」；「常被視為」→「被視為」 | QA 前四字與《It’s Our Thing》撞；只有 AllMusic 一家 |
+| Jackson 5《ABC》 | 「常被視為」→「被視為」 | 只有 AllMusic 一家 |
+| Jackson 5《Third Album》 | 「常被視為」→「被視為」 | 只有維基一句 |
+| The Jam《In the City》 | 鉤子加「被稱為」 | 「第一支結合龐克與 mod 復興」只有 Punknews |
+| The Jayhawks | 「常被視為」→「被視為」 | 只有 The Second Disc |
+| Kingston Trio《At Large》 | 「常被認為」→「不少人認為」 | 研究稿是 Lankford 轉述「許多人認為」 |
+
+其餘逐張四問無改，研究稿逐條對過：六人首次同列與 Moog／clavinet、〈Sexual Healing〉回應與 Jasper 家中構想、全翻唱與〈Ohio〉／〈Machine Gun〉、Cecil／Margouleff 之後搬回東岸 Bearsville、〈Fight the Power〉投票與《What's Going On》序曲、T-Neck 首張與 16 歲 Ernie 貝斯、Uptown Theater 即興與 Hugo & Luigi 派對、一半放克一半慢歌、Berns 重錄與 King Curtis、Christgau 福音和聲與 Sly／Style、Fred Wesley 掛名與 Brown 管風琴、Soul Strut 範式說、The Corporation、Bobby Taylor、〈I'll Be There〉第四首冠軍、Hayvenhurst 兩個月、最後一次集體合作、Kinks 標竿、未完成的三個朋友概念、Off the Wall＋Revolver、Gram Parsons 福音式憂鬱與倒轉鼓點、cheap and cheerful、EDSA 後政治寫作、Drugstore 自製與首屆水星獎入圍、varicolored intricacy、不存在電影的配樂、《Is This It》後只留〈Mr. Brightside〉與 Echo Farm 人聲、heartland rock 與無琴格貝斯、葛萊美首個民謠類獎與 Guard 班鳩。Kingston Trio 鉤子「葛萊美第一次頒發民謠類獎項」：At Large 得的是第 2 屆（1959 年 11 月）新設的 Best Performance – Folk，首屆無民謠類，說法成立。
+
+### rw-169 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-169.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 9 處。
+
+## rw-170（30 張，經典度≥4：The Klezmatics、The La's、The Left Banke、The Lemonheads、The Lemons 2、The Libertines 2、The Lightmen、The Local Train、The Long Ryders、The Lovin' Spoonful、The Manhattans、The Marvelettes、The Meditations、The Melodians、The Meters 3、The Microphones、The Mighty Diamonds、The Miracles 2、The Mission、The Mob、The Mohawks、The Monkees、Monks of Silos、The Monochrome Set、The Move）— r95
+
+- 研究：3 支 Sonnet，WebSearch 9＋6＋10＝25 次；none 0。AllMusic、Qobuz、OffBeat 403 或逾時；Discogs API 無 token。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：The Meditations（Defend Vinyl 商品頁轉載 AllMusic Jo-Ann Greene 全文：兩年間多在 Harry J 錄、班底不變、Richards／Douglas 的 rockers 節奏、Billy Hall 吉他、曲風從 nyabinghi 到放克）→ story、sound ok；The Manhattans（維基：Bobby Martin 曾是 MFSB 成員、Sigma Sound 錄音、Lovett 作曲並念白）→ 補故事；Klezmatics 搜 1 次，研究稿已足。Melodians、Fire on the Bayou、Marvelettes、Mob、Chant 聲音薄寫；Struttin'、Strange Boutique 故事薄寫。
+- 事實裁定：The Lemons 是蒙古烏蘭巴托樂團，《III》不寫弦樂與四人編制；The Lightmen 年份 1972／1973 兩說不寫，不寫 Nashville Sound Studio；Left Banke 不寫手抖與等 Renée 離開；Libertines 不寫「解散」、保全寫「據稱」、不混 Camden／Bethnal Green 兩處 Albion Rooms；Lemonheads 不寫 Mojo 滿分（2008 重發評）；Local Train 不寫「懶惰之樹」象徵；Struttin' 更正〈Chicken Strut〉為器樂曲（舊稿說有主唱錯）；Daydream 不寫「錄了二十多次」；Manhattans 不寫弦樂華麗；Meditations 不寫 45000 張、不寫 Cridland 主導（評者推測）；Melodians 不寫廠牌（Trojan／Beverley's 矛盾）與 BLP 019；Native Sons 不寫錄音日期；Chant 寫 1970 至 80 年代初舊錄音、1994 年 EMI 重新包裝，不寫發行日、修士上電視；Mission 不寫發行日與「六週」；Monochrome Set 不寫「兩人來自 Adam and the Ants」；Monkees 不寫加拿大單曲；Mohawks 不寫作曲者與「數百首取樣」；Mighty Diamonds 不寫 Rolling Stone 評價；Move 的 Psychedelic Baby 評論針對重發版，加碼曲不寫。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 14 張 31 處，改動檔 `review-rw-170.json`）
+
+寫作層兩組在第二句多用「這是…的專輯」，13 張漏《》盤名；補名後 12 張超過 240，主線逐張刪次要細節壓回。
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Left Banke | 補《Walk Away Renée/Pretty Ballerina》；刪「，間奏是中音長笛」「專輯當年不暢銷，2011 年才重發。」 | QA 無《》；壓字數；銷量與重發雜項 |
+| Manhattans | 補《The Manhattans》；刪「〈Kiss and Say Goodbye〉登上 Hot 100 與靈魂單曲榜雙料冠軍。」 | QA 無《》；單曲榜位雜項 |
+| Marvelettes | 補《The Marvelettes》；刪〈The Hunter Gets Captured by the Game〉R&B 第 2 名 | QA 無《》；單曲榜位雜項 |
+| Meters《Cabbage Alley》 | 補名；刪「製作人 Allen Toussaint 這次只參與最後混音」 | QA 無《》；壓字數 |
+| Meters《Fire on the Bayou》 | 補名；刪「在紐奧良 Sea-Saint 錄成」「專輯卻賣得不如預期」 | QA 無《》；壓字數；銷量雜項 |
+| Microphones | 補名；刪 Olympia 錄音室一句只留類比磁帶與放下完美主義；刪〈The Gleam〉一句 | QA 無《》；壓字數 |
+| Miracles《City of Angels》 | 補名；刪〈Love Machine〉Hot 100 冠軍 | QA 無《》；榜位雜項 |
+| Miracles《Hi... We're the Miracles》 | 鉤子「錄音只有雙軌」→「錄音設備簡陋」；補名；刪「〈Shop Around〉成了 Motown 第一支百萬單曲」 | QA 鉤子雜項詞「軌」；無《》；銷量雜項 |
+| Mission | 補名；刪英國榜第 14 名、〈Garden of Delight〉一句 | QA 無《》；榜位雜項；壓字數 |
+| Mob | 補名；刪 Crass Records 單曲一句、「發行後樂團在 1983 年底解散。」 | QA 無《》；壓字數 |
+| Mohawks | 補《The Champ》；刪「也有銅管對答」「所以合唱喊的其實是 Tramp」 | QA 無《》；壓字數 |
+| Monochrome Set | 補名；刪〈The Etcetera Stroll〉一句 | QA 無《》；壓字數 |
+| Move | 補《Move》 | QA 無《》 |
+
+其餘逐張四問無改，研究稿逐條對過：Guthrie 未錄歌詞與 Nora 七年、斷了背脊的蛇與 Lillywhite 拼備份音軌、Lookofsky 父子與大鍵琴、雪梨流浪少年與《Rubber Soul》、Lemons 自製三年與 Roland Gaia、Playtime 音樂節與 440 Hertz、闖空門入獄與 Mick Jones 二度嘗試、Albion Rooms 游擊演出與 NME 2000 年代第 2、Bubbha Thomas 社運與 click 收尾、Hindie 與 MV、「真正的美國樂團」與奧運低租金、Supremes 巡演巴士與剪接吉他、Lovett 念白與 Sigma Sound、DSO 弦樂四首、Marley 找他們唱和聲與 rockers 節奏、詩篇 137 禁播與 Kong 抗辯、拆除的後巷與磁帶延遲、Cyril conga 與 Quezergue 銅管、首度開口唱與 Toussaint／Sehorn、自然三部曲與左右聲道吉他、Garvey 與 Sly & Robbie、小鎮男人追到洛杉磯、雙軌錄音（改寫為設備簡陋）、寫給舊團的歌與西塔琴音色、佔屋與 New Model Army、〈Tramp〉與 breakbeat、自己拿樂器與 Kirshner、村教堂關燈與 Solesmes、波卡與 cabaret、母帶被偷與雙簧管法國號。
+
 ## rw-175（30 張，經典度≥4：Tinariwen、Tindersticks、Tirzah、Titiek Puspa、Tlahoun Gèssèssè、TM NETWORK、Toadies、Toby Fox、Todd Rundgren、Tohru Aizawa Quartet、Tom Nehls、Tom Paxton、Tom Petty 5、Tom Rush、Tom Waits 4、Tomaga、Stańko、Tommy Flanagan 2、Tommy Smith、tomppabeats、Ton Koopman、Toni Braxton）— r98
 
 - 研究：3 支 Sonnet，WebSearch 11＋7＋13＝31 次；none 只有 tomppabeats 的 sound（主線補回 thin）。AllMusic、Discogs、BBC、NPR、Jakarta Post 擋；ethereal.press 連不上。
@@ -3973,6 +4025,7 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-176.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
 - 本工作階段（r98）WebSearch 合計 68 次（研究層 rw-175 31、rw-176 34，主線 3）。
+
 ## rw-171（30 張，經典度≥4：The Move、Muddy Basin Ramblers、Muhal Richard Abrams Orchestra、Murder Capital、The Names、The National 3、Natural Four、New Pornographers、O'Jays 3、The Observatory 4、Oddfellows、Olivia Tremor Control、The Orb、Paradise Bangkok Molam International Band、Paragons、The Passage、Persuaders、Pictish Trail、the pillows、Platters、Promise Ring、The Quests、Raincoats）— r96（claude/desc-rewrite-r96；上一個工作階段中途停掉未推，本階段從卡單重做）
 
 - 研究：3 支 Sonnet，WebSearch 11＋8＋9＝28 次；none 1（The Quests sound）。AllMusic、Pitchfork、ナタリー、Sputnik 403。
@@ -4147,6 +4200,13 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-174.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 13 處。
 - 本工作階段（r97）WebSearch 合計 66 次（研究層 rw-173 22、rw-174 36，主線 8）。
+
+### rw-170 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-170.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+- 本工作階段（r95）WebSearch 合計約 67 次（研究層 rw-169 35、rw-170 25，主線 7）。
+
 ## rw-177（30 張，經典度≥4：Traffic、Trans Am、Travis、Travis Scott、Reznor & Ross、Pinnock 2、Trick Daddy、Trifle、Trina、Trinity Roots、TSA、Tsutchie、Turid、Turk、Tuxedomoon、TV on the Radio、Tweet、Twinkie Clark、Twisted Sister、Tycho、Tyler Childers、Tyler, The Creator 2、Tyreek McDole、Tyrone Davis 2、Tyrone Washington、Téléphone 2）— r99
 
 - 上一個工作階段中途停掉、沒推上來，本工作階段從卡單重做。
@@ -4204,3 +4264,4 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-178.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約八分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - 本工作階段（r99）WebSearch 合計約 61 次（研究層 rw-177 30、rw-178 22，主線 9）。
+
