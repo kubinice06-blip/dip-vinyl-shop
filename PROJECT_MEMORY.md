@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-177、rw-178 上線（60 張，r99）
+
+- 上一個工作階段中途停掉、沒推上來，本工作階段從卡單重做兩批。
+- **rw-177**（Traffic、Trans Am、Travis、Travis Scott、Reznor & Ross、Pinnock 2、Trick Daddy、Trifle、Trina、Trinity Roots、TSA、Tsutchie、Turid、Turk、Tuxedomoon、TV on the Radio、Tweet、Twinkie Clark、Twisted Sister、Tycho、Tyler Childers、Tyler, The Creator 2、Tyreek McDole、Tyrone Davis 2、Tyrone Washington、Téléphone 2）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 14 張 19 處（10 處單一來源或自述的評價改寫、5 處銷量／再發行／軌數雜項刪除、Tyrone Davis 兩個無出處鉤子重寫、Pinnock 補《》）。
+- **rw-178**（Téléphone、Télépopmusik、Kaljuste《Adam's Lament》、UFO、UGK、UK Subs、Schnauss、Ultramagnetic、Ultravox 2、Uncle Tupelo 2、UR、Underoath、underscores、Underworld、Units、UNKLE、Unsane、Up Dharma Down、Uriah Heep 2、Mohammad Omar、UTFO、Vampire Weekend 2、VdGG、Van Hunt、Van McCoy、Van Morrison）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 6 張（3 個鉤子雜項詞、1 處補《》、1 處單一來源、1 處空格）。
+- 無留置；無待店主處理（Pinnock《Bach》卡單年 2002 為再發行，記在 PLAN，未改 seed）。WebSearch 本工作階段約 61 次（研究 52、主線 9）。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-17{7,8}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{7,8}.json,kv-before-rw-17{7,8}.json}`、onboarding manifest。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+
 ### 2026-12-03｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-153、rw-154 上線（60 張，r77）
 
 - **rw-153**（Rob Zombie、Casadesus 2、Robert Glasper 2、Robert Hood、Flack & Hathaway、Roc Marciano 2、Rocío Dúrcal、Rodan、Woodward《Barraqué》、Rohff、Kühn 兄弟 2、Babbitt、Rome、Ron Miles、Ron Trent 3、Ronnie Foster、Rory Gallagher 2、Ponselle、Tureck、Rosanne Cash、Rose Royce 3）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 9 張（單一來源的「常被視為」改寫或刪、6 張補《盤名》並壓字數）；主線補查 Rohff、Casadesus、Rome、King's Record Shop。
