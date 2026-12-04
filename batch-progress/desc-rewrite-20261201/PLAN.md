@@ -229,5 +229,5 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-182 | 經典度≥4（Willie Hutch … Wyclef Jean） | 30 | | |
 | rw-183 | 經典度≥4（Wynton Kelly … Yiruma） | 30 | | |
 | rw-184 | 經典度≥4（Yo La Tengo … Zhané） | 30 | | |
-| rw-185 | 經典度≥4（Zino Francescatti … Анатолий Вапиров） | 30 | | |
-| rw-186 | 經典度≥4（Архангельск … ไททศมิตร） | 26 | | |
+| rw-185 | 經典度≥4（Zino Francescatti … Анатолий Вапиров） | 30 | r103 | ✅ 上線 30（前台 30；無留置；主線補查 Θητεία、Lunatic Harness、Sfumato、Red Light、Zoot Sims、Ρεμπέτικο；Zouk Machine、Piaf、Růžičková、希臘 rebetiko 6 張 聲音薄寫，Zounds、Zoviet、Mehta 故事薄寫；CURATED 0） |
+| rw-186 | 經典度≥4（Архангельск … ไททศมิตร） | 26 | r103 | ✅ 上線 26（前台 26；無留置；主線補查 Архангельск、Чижик、Рыба-кит、ม็อบ、รุ้งกินน้ำ；Севиль、Бриль、Магомаев、СОЮЗ、Технология、Щурците、泰國 5 張 聲音薄寫；CURATED 0） |
