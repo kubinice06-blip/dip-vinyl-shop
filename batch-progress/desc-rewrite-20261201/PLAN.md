@@ -7,6 +7,17 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 做法完全照剛收尾的嚴重簡介線（`batch-progress/desc-severe-20261117/`，2963 張已上線）：研究 → 寫作（鉤子開頭）→ 主線審 → 上 KV。
 **規則以 `desc-tools/prompts/general-desc-base.md` 為準**（含 11-18「以專輯為主，不是廠牌」）；語氣、格式、審稿四問沿用 `apex-desc-base.md`；鉤子形式照 `hook-base.md`「對每張」第 2 點；原聲帶照 `writer-base.md` 原聲帶節。
 
+
+## 全線小結（2026-12-04 15:10 台北，r103 收尾）
+
+- **經典度≥4 全線完成**：rw-001～rw-186 共 186 批全部 ✅，**上線 5576 張**（前台抽驗 5576/5576 新稿；無留置）。
+- **薄寫**：約 740 張（依分批表各批「薄寫」註記粗計，含單塊薄寫與無聲音／故事段；逐批明細見 `rulings.md`）。
+- **CURATED 覆蓋**：0 張（186 批 front-check 都沒有被 CURATED_DESCS 蓋住的卡）。
+- **待店主處理**（全是 seed 欄位，本線不動 seed）：
+  - 年份疑誤 15 張：宮間《New Herd》1969→1974？（rw-010）、鈴木良雄《Touch of Rain》1985→1986？（rw-017）、陳小雲《舞女》1984→1985？（rw-018）、Chirping Crickets 1962→1957？（rw-026）、Kubišová《Songy a balady》1970→1969？（rw-048）、Summer Babe 1993 實為 1991 單曲（rw-053）、Mravinsky 蕭五 1992 是發行年／錄音 1983–84（rw-068）、Byron Janis《The Mercury Masters》1962 實為 2023 盒裝（rw-086）、Cecil Taylor《Olu Iwa》1994→1986／87？（rw-088）、de Peyer & Amadeus《Mozart: Clarinet Quintet》1968→1975／76？（rw-108）、Hank Williams《Hank Williams Sings》1952→1951？（rw-111）、Kim Jung Mi《Now》1968 實為 1973（rw-125）、Mazhar ve Fuat 1971→1973？（rw-135）、Four Tops《Reach Out》1971→1967？與 Great Jazz Trio《At the Village Vanguard》1978→1977？（rw-168）。
+  - 重複卡 2 組：Isaac Hayes《Shaft》＝《Shaft: Music From the Soundtrack》（rw-040）；《Dictionary of Soul》兩張（rw-053）。
+- **經典度≤3 尚未處理**：`retriage.json` 裡 severe／rewrite 且經典度≤3 的 **4349 張**（severe 30＋rewrite 4319；全部仍在 seed、無 tier），待店主決定是否開線。polish 3530 張另案未動。
+
 ## 和 severe 線的差別
 
 - 舊簡介**不是全錯**：已有的好鉤子、好句子與事實，研究層查到出處就可以沿用；研究重點補「**這張專輯是什麼**」與「**聽起來怎樣**」（sound 至少 3 條具體的）。
@@ -229,5 +240,5 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-182 | 經典度≥4（Willie Hutch … Wyclef Jean） | 30 | r101 | ✅ 上線 30（前台 30；無留置；前一工作階段未推、重做；主線補查 Wings《Belenggu Irama》、Wink；Wings 2、Wink、Smith、Jarrett、Wun Two 2、Worship 聲音薄寫；CURATED 0） |
 | rw-183 | 經典度≥4（Wynton Kelly … Yiruma） | 30 | r102 | ✅ 上線 30（前台 30；無留置；主線補查 Xavier Wulf、Yellowman《Nobody Move》、Yen Pox；Körössy 2、Yiruma 等薄寫；CURATED 0） |
 | rw-184 | 經典度≥4（Yo La Tengo … Zhané） | 30 | r102 | ✅ 上線 30（前台 30；無留置；Montand、Zane Alexander、Z-Ro 等薄寫；CURATED 0） |
-| rw-185 | 經典度≥4（Zino Francescatti … Анатолий Вапиров） | 30 | | |
-| rw-186 | 經典度≥4（Архангельск … ไททศมิตร） | 26 | | |
+| rw-185 | 經典度≥4（Zino Francescatti … Анатолий Вапиров） | 30 | r103 | ✅ 上線 30（前台 30；無留置；主線補查 Θητεία、Lunatic Harness、Sfumato、Red Light、Zoot Sims、Ρεμπέτικο；Zouk Machine、Piaf、Růžičková、希臘 rebetiko 6 張 聲音薄寫，Zounds、Zoviet、Mehta 故事薄寫；CURATED 0） |
+| rw-186 | 經典度≥4（Архангельск … ไททศมิตร） | 26 | r103 | ✅ 上線 26（前台 26；無留置；主線補查 Архангельск、Чижик、Рыба-кит、ม็อบ、รุ้งกินน้ำ；Севиль、Бриль、Магомаев、СОЮЗ、Технология、Щурците、泰國 5 張 聲音薄寫；CURATED 0） |

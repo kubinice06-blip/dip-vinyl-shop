@@ -4460,3 +4460,81 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-182.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；傳播後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - 本工作階段（r101）WebSearch 合計 74 次（研究層 rw-181 30、rw-182 38，主線 6）。
+## rw-185（30 張，經典度≥4：Francescatti 法朗克／德布西、Zion.T、Zior、Zircon Lounge、Zoot Sims、Zouk Machine、Zounds、Zoviet France、Mehta《Il trovatore》、Zucchero、Růžičková 巴哈、µ-Ziq、Piaf、Parisien、Daho、Étron Fou Leloublan、Arnalds、ØZI、Đặng Thái Sơn、Bajramović 2、Νταλγκάς、Μαρκόπουλος、Μούτσης、Μαμαγκάκης、Ξυλούρης、Εσκενάζυ、Ξαρχάκος、Μπέλλου、Вапиров）— r103（claude/desc-rewrite-r103）
+
+- 研究：3 支 Sonnet，WebSearch 12＋12＋14＝38 次；none 只有 Ξαρχάκος《Ρεμπέτικο》sound（主線補回 thin）。AllMusic、AllAboutJazz、Pitchfork、Progarchives 403；45worlds 不在允許清單；Discogs API 無 token 不能 search、已知 id 的 notes 為空。
+- **主線補查**（WebSearch 7 次＋curl，facts 標【主線補查】）：《Θητεία》（Diskovolos 2019：嬰兒哭聲到臨終喘息的一生、鋼琴為主軸加里拉琴／揚琴／單簧管／bouzouki／低音號）→ story、sound ok；µ-Ziq（Electronic Music Critic、RYM：近古典的合成器旋律、稚氣 hip-hop 節奏、失真小鼓、纖細弦樂）→ ok；Parisien《Sfumato》（London Jazz News、Citizen Jazz：Marciac carte blanche、暈塗法盤名、Kühn 自由段轉 bop 齊奏、Portal／Peirani 客座）→ ok；Zion.T（IZM、Rhythmer：慢半拍大鼓、琶音合成器、funk／復古 soul／電子流行／reggae）→ ok；Zoot Sims（英維人員、AllMusic／AAJ 摘要）→ sound ok；《Ρεμπέτικο》（英維電影條目：取材 Marika Ninou、柏林銀熊）→ story ok、sound 仍 thin；Piaf 聲音查無專評，維持 thin。
+- 事實裁定：Růžičková 是 Erato 1965–75 全集（非 Supraphon），不寫第五號英國組曲與憑記憶抄譜；µ-Ziq 唱片公司來源不一（Virgin／Planet Mu／Astralwerks）不寫；Piaf 卡單 genre 標 jazz 疑誤植，不寫爵士；Ξυλούρης《Ερωτόκριτος》編曲是 Χάλαρης，不掛 Μαρκόπουλος；Εσκενάζυ《Rembétissa》收 1933–36 錄音，舊稿 1947 錯；Μούτσης 不寫「電聲為主」（來源談的是另一張）；Bajramović《A Sunen Romalen》廠牌兩說（RTV Ljubljana／Helidon）不寫廠牌；Zounds 年份 1981／1982 兩說不寫年份；Mehta 樂團名兩說不寫。
+- 薄寫：Zouk Machine、Piaf、Růžičková 聲音；Zoot Sims、Zounds、Zoviet France、Mehta 故事；Bajramović《A Sunen Romalen》、Νταλγκάς、Μούτσης、Μαμαγκάκης、Ξυλούρης、Εσκενάζυ、Ξαρχάκος、Μπέλλου 聲音；ØZI、Đặng Thái Sơn 聲音偏薄。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 15 張 30 處，改動檔 `review-rw-185.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| zircon lounge|regal vigor | 「常被視為新加坡另類音樂的開端之一」→「被認為是新加坡另類音樂的開端之一」 | 研究稿只有「被認為」 |
+| zoot sims|zoot sims and the gershwin brothers | 「常被視為他最令人興奮的錄音之一」→「被樂評稱為他生涯最令人興奮的錄音之一」 | 只有 AllMusic 一家 |
+| µ-ziq|lunatic harness | 「常被視為那波風潮裡最漂亮的一張」→「被樂評稱為那波風潮裡最漂亮的一張」 | 只有 Apple Music 一家 |
+| zoviet france|mohnomishe | 「它常被認為影響了」→「它被認為影響了」 | 只有 Soundohm 一家 |
+| zubin mehta|verdi: il trovatore | 「常被列為此劇的首選版本之一」→「被樂評列為此劇的首選版本之一」 | 只有 MusicWeb 一家 |
+| zouk machine|maldòn (la musique dans la peau) | 「在法國榜首待了九週。」→「紅遍了法國。」 | 單曲榜位週數屬雜項，不當鉤子 |
+| zino francescatti|franck / debussy: violin sonatas | 「Zino Francescatti 與鋼琴家 Robert Casadesus 1946 年錄下 Debussy 的 G」→「《Franck / Debussy: Violin Sonatas》收 Zino Francescatti 與鋼琴家 R」 | QA 無《》，補盤名；刪樂章數壓字數 |
+| zior|zior | 「這張是 1971 年的首張專輯」→「同名的《Zior》是 1971 年的首張專輯」 | QA 無《》 |
+| zior|zior | 「樂評對它評價兩極。」→「樂評褒貶不一。」 | 研究稿有正反評價，用語平實 |
+| zircon lounge|regal vigor | 「這張 1983 年底的首作由 Dick Lee 共同製作」→「首作《Regal Vigor》1983 年底推出，Dick Lee 共同製作」 | QA 無《》 |
+| zircon lounge|regal vigor | 「錄音棚沒有合適的工程師，鼓聲發悶，樂團得自帶小鼓。」→「錄音棚沒有合適的工程師，樂團得自帶小鼓。」 | 補盤名後壓字數 |
+| zoot sims|zoot sims and the gershwin brothers | 「1975 年 Zoot Sims 在紐約為 Pablo 錄下這張曲集」→「《Zoot Sims and the Gershwin Brothers》是 Zoot Sims 1975 年在紐約錄下」 | QA 無《》 |
+| zoot sims|zoot sims and the gershwin brothers | 「編制只有 Sims 一支管樂，鋼琴與吉他兩件和聲樂器在旁，貝斯與鼓墊底；」→「Sims 是唯一的管樂，鋼琴與吉他在旁，貝斯與鼓墊底；」 | 補盤名後壓字數 |
+| zouk machine|maldòn (la musique dans la peau) | 「1989 年的這張是第三張專輯」→「1989 年的《Maldòn (La musique dans la peau)》是第三張專輯」 | QA 無《》 |
+| zouk machine|maldòn (la musique dans la peau) | 「，1986 年由 Guy Houllier 與 Yves Honoré 組成」→「」 | 補盤名後壓字數；組團人員雜項 |
+| zounds|the curse of zounds | 「這張首作由 Rough Trade 發行，錄音加混音只花五天」→「首作《The Curse of Zounds》錄音加混音只花五天」 | QA 無《》；廠牌刪 |
+| zucchero|oro, incenso & birra | 「這張 1989 年的專輯是他在感情出狀況」→「1989 年的《Oro, incenso & birra》是他在感情出狀況」 | QA 無《》 |
+| édith piaf|à l'olympia 1961 | 「這張即 1960 年底首演當晚的現場錄音」→「《À l'Olympia 1961》即 1960 年底首演當晚的現場錄音」 | QA 無《》 |
+| étienne daho|la notte, la notte... | 「那首〈Le Grand Sommeil〉也收進這張 1984 年的第二張專輯，錄了一年多，由 Franck Darcel」→「那首〈Le Grand Sommeil〉也收進 1984 年的第二張專輯《La Notte, la Notte...》，」 | QA 無《》；「錄了一年多」研究稿無據 |
+| zino francescatti|franck / debussy: violin sonatas | 「由一對合作多年的搭檔在戰後接連錄成」→「由一對老搭檔在戰後接連錄成」 | 補盤名後壓字數 |
+| zino francescatti|franck / debussy: violin sonatas | 「與鋼琴家 Robert」→「與 Robert」 | 壓字數 |
+| zino francescatti|franck / debussy: violin sonatas | 「，只有三個樂章」→「」 | 樂章數雜項，壓字數 |
+| zino francescatti|franck / debussy: violin sonatas | 「兩人合奏時間配合精準」→「兩人合奏精準」 | 壓字數 |
+| zircon lounge|regal vigor | 「是暗色的 coldwave」→「是 coldwave」 | 壓字數 |
+| zircon lounge|regal vigor | 「有次中音薩克斯風」→「有薩克斯風」 | 壓字數 |
+| zircon lounge|regal vigor | 「是他組的新浪潮樂團」→「是他的新浪潮樂團」 | 壓字數 |
+| zoot sims|zoot sims and the gershwin brothers | 「搭檔 Oscar Peterson、Joe Pass、George Mraz 與 Grady Tate，」→「搭檔 Oscar Peterson、Joe Pass 等人，」 | 補盤名後壓字數 |
+| zucchero|oro, incenso & birra | 「錄音前後跨了一年多，」→「」 | 錄音時程雜項，壓字數 |
+| étienne daho|la notte, la notte... | 「，尾段接薩克斯風獨奏」→「」 | 壓字數 |
+| étienne daho|la notte, la notte... | 「製作並合寫多首」→「製作」 | 壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：Caruso 四位歌手與 Moore 的卡司評語、聖經三禮諧音與 Clapton／Morricone／Jimmy Smith、博物館氣質與五具大鍵琴、Olympia 破產與 22 次謝幕、水牛運琴與紙板鍵盤、ØZI 凌晨調底鼓與第 30 屆金曲最佳新人、Arnalds 匈牙利電影日食與踏板輕響、Θητεία 九段非正式歌劇、Βάρναλης 去世同年、Εσκενάζυ 七種語言與 Taygetos、Вапиров 1981／1983 兩場與 Курёхин 預置鋼琴。
+
+### rw-185 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-185.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；約 50 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 23 處。
+
+## rw-186（26 張，經典度≥4：Архангельск、Ободзинский、ВИА Севиль、Высоцкий、ДДТ、Бриль、Чижик、Машина времени、Магомаев、Ротару、СОЮЗ、Телевизор、Технология、Чернавский/Матецкий、Щурците、Ким、Ялла、พงษ์สิทธิ์、พงษ์เทพ、ตาวัน、วูล์ฟแพ็ค、หิน เหล็ก ไฟ、อังคนางค์、อัสนี-วสันต์、เดอะ ซัน、ไททศมิตร）— r103
+
+- 研究：3 支 Sonnet，WebSearch 11＋12＋15＝38 次；none 為 Чижик story、Ким sound（主線都補回）。AAJ、JMA、doctorhead、azertag、Discogs、progarchives 403；45worlds 不在允許清單。
+- **主線補查**（WebSearch 8 次＋curl）：Архангельск（《Полный джаз》2001 Резицкий 訃聞：北俄民謠＋前衛爵士＋劇場、Мелодия 唯一一張、編制）→ story、sound ok；Чижик（Discogs／RYM：1980 莫斯科與列寧格勒現場、自創即興段＋美國標準曲；蘇聯第一位鋼琴獨奏即興）→ ok；Ким《Рыба-кит》（LiveJournal 引 Оренов 封套說明：堪察加捕鯨人與海盜、劇場角色獨白、只有兩把吉他）→ what／story ok、sound thin；ตาวัน《ม็อบ》（คมชัดลึก 2011「死前必聽」：製作期正逢五月事件但樂團否認、諷刺反話歌詞、五人四主唱）→ story ok；อัสนี-วสันต์《รุ้งกินน้ำ》（同專欄：長篇同名曲與招牌和聲、〈ลงเอย〉鍵盤仿銅管）→ sound ok；Бриль（Discogs：1977 年 8 月錄音、jazz-fusion／post-bop）→ 仍 thin。
+- 事實裁定：Высоцкий 1977 是法國 Polydor（非 Le Chant du Monde），小編制一兩把吉他，不寫整組樂隊與錄音月份；Машина времени 1987 只有 Мелодия（Sintez 是 1996 CD）；ДДТ 寫「1984 年錄」（黑膠 1991 ERIO）；Архангельск 是前衛爵士團，舊稿愛沙尼亞電台錄音無據；Ротару「Івасюк 三首」不準、伴奏團是愛樂為她成立；СОЮЗ 影響是 70 年代巴西 MPB，不是 80 年代電子流行；Ким 不寫十八首；ตาวัน 不寫 Seesan 第 5 屆、不寫成抗議專輯；ไททศมิตร 不寫 Season Awards 與「上市九天」；หิน เหล็ก ไฟ 不寫 Wrangler 贊助、不寫銷量。年份兩說（Бриль 1978／79、Чижик 1979／81、Ялла 1981／82）照卡單或不寫，不列待店主處理。
+- 薄寫：ВИА Севиль、Бриль、Магомаев（三塊皆薄）、СОЮЗ、Технология、Щурците、พงษ์สิทธิ์、วูล์ฟแพ็ค、หิน เหล็ก ไฟ、เดอะ ซัน、พงษ์เทพ 聲音。
+
+### 主線審稿（2026-12-04，逐張 26 張，改 7 張 10 處，改動檔 `review-rw-186.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| чернавский/матецкий проджект|банановые острова | 「兩台雙軌盤帶機、一千多個剪接點」→「兩台盤帶機、一千多個剪接點」 | QA 鉤子雜項詞「軌」；錄音經過保留 |
+| чернавский/матецкий проджект|банановые острова | 「它常被視為替蘇聯流行樂定調好幾年的唱片」→「樂評人認為它替蘇聯流行樂定調了好幾年」 | 只有 Кушнир 一家 |
+| леонид чижик|reminiscences | 「常被形容兼有」→「被樂史學者形容兼有」 | 只有 Starr 一家，英維標 clarification needed |
+| วงตาวัน|ม็อบ | 「這張常被認為最能代表樂團本色」→「這張被認為最能代表樂團本色」 | 只有 Thai PBS 一家 |
+| หิน เหล็ก ไฟ|หิน เหล็ก ไฟ | 「1993 年推出這張同名首張，據稱銷量逾一百萬卷，兩獎都出自 Seesan Awards。」→「1993 年推出同名首張《หิน เหล็ก ไฟ》，兩獎都出自 Seesan Awards。」 | QA 無《》；銷量雜項且只有泰文維基一家（缺出處標籤）；壓回 240 內 |
+| พงษ์เทพ กระโดนชำนาญ|เดี่ยว | 「首張個人專輯被唱片行拒絕代銷，第二張據稱賣了約四十萬套。」→「首張個人專輯被唱片行拒絕代銷，第二張讓他成了受矚目的獨立歌手。」 | 銷量當鉤子屬雜項，且只有泰文維基一家；改用研究稿「成為更受矚目的獨立歌手」 |
+| อังคนางค์ คุณไชย|แฟนจ๋าอย่าลืม | 「2016 年日本 EM Records」→「後來日本 EM Records」 | 研究稿沒有 2016 年 |
+| ไททศมิตร|เพื่อชีวิตกู | 「成了這位國家藝術家的最後作品」→「成了他生前最後的作品」 | 研究稿沒有「國家藝術家」 |
+| พงษ์เทพ กระโดนชำนาญ|เดี่ยว | 「1983 年的首張個人專輯幾乎沒人買，Carabao」→「1983 年的首張幾乎沒人買，Carabao」 | 改鉤子後 242 字，壓回 240 內 |
+| หิน เหล็ก ไฟ|หิน เหล็ก ไฟ | 「1991 年在曼谷成軍，由主唱 Pong 與吉他手 Pop 創立。」→「1991 年由主唱 Pong 與吉他手 Pop 在曼谷創立。」 | 補盤名後 242 字，壓回 240 內 |
+
+其餘逐張四問無改，研究稿逐條對過：Leo Feigin「俄羅斯紐奧良」、Карузо 綽號與 2014 年 50 張崇拜盤、Казански 說吉他做不到聽不見、КГБ 搜查銷毀母帶與 Korg Poly-61、河與橋之國與鼓機、Olympia 一年合約被文化部擋、四種語言與紅芸香、明斯克遷華沙、70 週年與半年禁演、皮夾克與 Биоконструктор 技術員、Учкудук 鈾礦城與 1983 元旦播出、保加利亞披頭四與 Totev、Caravan 伴奏與顫音、伊善 reggae、EM Records 再版與演歌影子、Waiphot 最後作品。
+
+### rw-186 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-186.json`；26 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **26/26 一致**；`front-check` **前台 26/26 新稿**（CURATED 0）。
+- onboarding manifest 同步 26 處。
+- 本工作階段（r103）WebSearch 合計約 93 次（研究層 rw-185 38、rw-186 38，主線 17）。

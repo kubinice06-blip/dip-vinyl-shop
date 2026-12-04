@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-185、rw-186 上線（56 張，r103）＋經典度≥4 全線小結
+
+- 前一個工作階段中途停掉、未推上來，本工作階段從卡單重做。
+- **rw-185**（Francescatti 法朗克／德布西、Zion.T、Zior、Zircon Lounge、Zoot Sims、Zouk Machine、Zounds、Zoviet France、Mehta《Il trovatore》、Zucchero、Růžičková 巴哈、µ-Ziq、Piaf、Parisien、Daho、Étron Fou Leloublan、Arnalds、ØZI、Đặng Thái Sơn、Bajramović 2、希臘 rebetiko／éntechno 8、Вапиров）上線 30；**rw-186**（蘇聯／保加利亞 17、泰國 9）上線 26。KV desc2，前台 30/30、26/26，CURATED 0，無留置、無待店主處理。
+- **全線小結寫在 PLAN 頂端**：rw-001～186 全 ✅、上線 5576 張、薄寫約 740、CURATED 0；待店主處理為 seed 年份疑誤 15 張與重複卡 2 組；經典度≤3 尚未處理 4349 張（severe 30＋rewrite 4319）。
+- WebSearch 本工作階段約 93 次（研究層 38＋38、主線 17）。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-18{5,6}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-18{5,6}.json,kv-before-rw-18{5,6}.json}`、onboarding manifest。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30、26/26、front-check 30/30、26/26。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-181、rw-182 上線（60 張，r101）
 
 - 前一個工作階段中途停掉、未推上來，本工作階段從卡單重做。
