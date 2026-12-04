@@ -4395,3 +4395,68 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-178.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約八分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - 本工作階段（r99）WebSearch 合計約 61 次（研究層 rw-177 30、rw-178 22，主線 9）。
 
+
+
+## rw-181（30 張，經典度≥4：Wayne Shorter Quartet、Weakling、Weather Report 2、Wendell Harrison、Wes Montgomery、Westside Gunn 2、Whiskeytown、White Lies、White Zombie、Whitehouse 2、Whitesnake、Wigwam、Wilco、Wild Nothing、Backhaus、Will Downing、Mengelberg、Basinski、William Bell 3、DeVaughn、Kapell、William Parker、Primrose、Colón & Lavoe、Willie Dixon）— r101
+
+- 前一個工作階段中途停掉、沒推上來，本工作階段從卡單重做。
+- 研究：3 支 Sonnet，WebSearch 11＋9＋10＝30 次；none 0。AllMusic、Pitchfork、Guardian、AAJ、Sputnik、Qobuz、Discogs 403。
+- **主線補查**（WebSearch 4 次＋curl，facts 標【主線補查】）：Dixon（AllMusic Cook 評、Q 雜誌 1992 四星、Debaser：無口琴由次中音補、乾淨無 Chess 殘響、近 lounge blues、低音提琴前混）→ sound ok；Primrose（查無 1951 Klemperer 現場的樂評）、Bell《Bound to Happen》（只有零售商介紹與 Qobuz 摘要）、Whitehouse《Great White Death》（Sputnik 讀者評論與 Soundohm）→ 照研究稿薄寫。
+- 事實裁定：Weather Report《Mysterious Traveller》不寫誰發起組團（維基明說有爭議）；Black Market 的 Pastorius 兩首是〈Cannon Ball〉〈Barbary Coast〉；Wendell Harrison 年份三說（1972／1973／1975）寫「1970 年代初」；White Lies 不寫合成器；White Zombie 不寫「分開進場各錄」；Weakling 不寫影響 WITTR／Fenriz；Whitesnake 不寫手術與「吉他全由 Sykes」；Wilco 錄音地不含 Memphis；Wild Nothing 不寫維吉尼亞理工在家錄；Backhaus 不寫確切錄音年與德文標題；Mengelberg 不寫「最早的錄音」，日期只寫 1939 年；Basinski 只寫第四卷與 2001 年磁帶剝落，不寫 2011 演出與 911；Kapell 不寫盤數；Bell《Soul of a Bell》不寫完整班底名單。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 14 張 20 處，改動檔 `review-rw-181.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Westside Gunn《FLYGOD》 | 「常被視為」→「被樂評視為」 | 只有 Albumism 一家 |
+| White Zombie《Astro-Creep: 2000》 | 刪「它是樂團最暢銷的專輯。」 | 銷量雜項 |
+| Weakling《Dead as Dreams》 | 「常被拿來和 Swans 相比」→「也被拿來和 Swans 相比」 | 只有 Spirit of Metal 一家 |
+| Wigwam《Fairyport》 | 「棚錄的歌只夠填三面，另一面收了…」→「另收一段赫爾辛基俱樂部的長篇現場。」 | 唱片面數雜項 |
+| Mengelberg 馬勒四號 | 「1939 年 11 月」→ 只寫年；「常被認為可能接近馬勒本人」→「有樂評認為…」；補盤名《》改寫第二句；壓字數兩處 | 日期只來自搜尋摘要；評價只有 MusicWeb 一家；QA 無《》 |
+| Colón & Lavoe《Lo Mato》 | 「常被視為這組搭檔的告別作」→「被樂評稱為這組搭檔的天鵝之歌」 | 只有 uDiscover 一家 |
+| William Parker《O'Neal's Porch》 | 「是Parker」補空格 | 中英間距 |
+| Willie Dixon《Willie's Blues》 | 「常被視為他最強的個人錄音」→「也被評為…」 | 只有 Rolling Stone Album Guide 一家 |
+| Backhaus 貝多芬 8、14、23 | 刪「約在 1969 至 70 年間發行」 | 發行年兩說、發行雜項 |
+| Wendell Harrison | 第二句補《An Evening with the Devil》並併 Tribe 說明；刪〈Mary Had an Abortion〉一句 | QA 無《》；壓字數 |
+| Whitesnake | 補《Whitesnake》；刪「專輯登上 Billboard 200 第 2 名。」 | QA 無《》；榜位雜項、壓字數 |
+| DeVaughn | 鉤子改「花 900 美元在費城錄音的 William DeVaughn，…」；第二句改「同名曲是他 1974 年專輯《Be Thankful for What You Got》的核心」 | QA 無《》；前四字與 Whitehouse《Erector》撞 |
+| Kapell | 「這套全集」→《The Complete Recordings》；刪「1953 年他從澳洲巡演返美時遇難。」 | QA 無《》；與鉤子重複、壓字數 |
+| Primrose | 「本片」→《Bartók: Viola Concerto》；刪「他交代 Bartók 不必在意這件樂器的技術限制，但」 | QA 無《》；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：隔 43 年回 Blue Note 與 Imani Winds、Rhodes／Oberheim／ARP 與雙鼓手、Vitouš 離團與拇指琴圖釘鋼琴、Tribe 五樂章組曲與 Black Messengers、Tsubo 拇指彈奏與八度、Daringer 暗沉 boom-bap 與槍聲 ad-lib、Abloh 秀與佳士得開場、Woodstock 教堂錄音室與低壓縮重混、五首 demo 與二十多人管弦、Clouser 程式與電影對白、次聲頻率與尖叫低語、Bennett 人聲為重心、全數位錄音與 Zeppelin 結構、Gustavson 風琴與 Pohjola 小提琴大鍵琴、單張價格雙專輯與同日錄混、Vernhes 錄音室與弦樂四重奏、珍珠般音色、轉向爵士與 War 翻唱、1904 連奏兩遍與 112 次及 portamento、氧化層剝落與殘響填空、Booker T. 疊錄、首位男性個人歌手與跳音吉他、76 歲回 Stax 與 Leventhal、900 美元與 MFSB、Khachaturian 基準與 Distler／Woolf 評、Drake／Parker 節奏組與 Lonely Woman 式悲歌、Serly 補完與蘇格蘭曲調、bomba 與雙長號、兩班飛機之間與兩支次中音。
+
+### 上線（rw-181）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-181.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；第一次回讀 0/30（尚未傳播），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 14 處。
+
+## rw-182（30 張，經典度≥4：Willie Hutch、Willie Mae Ford Smith、Wilson Pickett 3、Windrunner、Windy & Carl、Wings (Malaysia) 2、Wink、Winston Jarrett、Wipers 2、Within Temptation、Wolf Alice 2、Wolf Parade、Wolfgang、Wolves in the Throne Room、Woo、Woody Shaw、World Party、Wormrot 3、Worship、Wu-Tang Clan、Wun Two 2、Wyclef Jean）— r101
+
+- 前一個工作階段中途停掉、沒推上來，本工作階段從卡單重做。
+- 研究：3 支 Sonnet，WebSearch 15＋12＋11＝38 次；none 只有 Wings《Belenggu Irama》story／sound 與《Hukum Karma》sound。AllMusic、Pitchfork、Sputnik、Qobuz、Metal Archives、Discogs 403。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：Wings《Belenggu Irama》（馬來文部落格 Ady Saiful〈Perjalanan Wings〉、fragmenzainuri 2017：1985 成團、錄這張時補進 Eddie 與前 Babylon 鼓手 Black、M. Nasir／Bob Lokman／JS Kevin 支援、RTM 以歌詞與形象服裝過分為由拒播、樂迷照樣擁戴、2017 Istana Budaya 同名演唱會）→ what／story ok、sound 仍薄；Wink（英文維基摘要只補到翻唱名單，無日文樂評）→ 照研究稿薄寫。
+- 事實裁定：拒播有兩個馬來文來源與 Awie 英文維基，寫成 RTM 不讓上電台電視；銷量兩說（15 萬／18 萬）不寫；《Hukum Karma》獎項只寫入圍第四屆決賽、不寫名次；Wink 不寫前奏少兩拍與大魔神；Smith 不寫出生年（1904／1906）；Pickett《In Philadelphia》不寫 R&B 榜名次，《Exciting》不寫棉花田；Hutch 不寫 Jackson 5 那段；Windy & Carl 不寫第幾張；Jarrett 不寫 Scientist 混音；Wolf Alice《Blue Weekend》不寫「仍未得獎」；Wipers 不寫 Cobain、Peel、Moore；Within Temptation 不寫 Metropole 現場陣容；Woo 四軌機寫「1970 年代中」；Woody Shaw 十八歲寫標題曲；World Party 不寫非洲象；Wormrot《Hiss》不寫「18 歲」與錄音室名；Worship 不寫「獨自補錄」；Wu-Tang 不寫「率先」花栗鼠靈魂樂；Wun Two 不寫曲數與下載碼。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 13 張 14 處，改動檔 `review-rw-182.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Willie Hutch《The Mack》 | 「常被視為 1970 年代最好的配樂之一」→「被樂評稱為 1970 年代最偉大的電影配樂之一」 | 只有 AllMusic 一家 |
+| Pickett《In the Midnight Hour》 | 刪「這首歌拿下 R&B 榜冠軍。」 | 單曲榜位雜項 |
+| Pickett《The Exciting Wilson Pickett》 | 「常被視為」→「被視為…之一」 | 只有 Pitchfork 一家 |
+| Windy & Carl《Depths》 | 「常被視為」→「被樂評視為」；「整張常被讀成」→「有樂評把整張讀成」 | 高峰只有 Pitchfork、深海只有 Head Heritage |
+| Wipers《Youth of America》 | 刪「全張只有六首，」；鉤子「拉到十分鐘以上」→「寫成一首漫長的歌」 | 曲數雜項；QA 鉤子雜項詞「分鐘」 |
+| Wipers《Is This Real?》 | 鉤子「用四軌機錄完」→「自己錄完」 | QA 鉤子雜項詞「軌」 |
+| Wolfgang《Wolfgang》 | 刪「不到一年就達白金」；「常被視為」→「被樂評視為」 | 銷量雜項；只有 Rolling Stone Philippines 一家 |
+| Wormrot《Hiss》 | 「Arif 隨後為家庭離團」→「也是他為家庭離團前的最後一張」 | 與鉤子重複 |
+| Wu-Tang《Forever》 | 刪「首週登上 Billboard 200 冠軍」 | 榜位雜項 |
+| Woo | 「這張是」→《Whichever Way You Are Going, You Are Going Wrong》；刪「外界第一次聽到兩人在家錄的音樂」 | QA 無《》；壓字數 |
+| Smith《Going On With The Spirit》 | 「本作」→盤名 | QA 無《》 |
+| Wolf Parade | 第二句補《Apologies to the Queen Mary》 | QA 無《》 |
+
+其餘逐張四問無改，研究稿逐條對過：片頭曲說書人與 Sisters Love 經紀人推薦、新港 1972 與小講道、Sigma Sound 與 MFSB 班底、Wexler 跳舞重音落第二拍、Stax 不借錄音室轉 Fame、後末日與色調曲名、E-Bow 與貝斯打底、RTM 拒播與 rock kapak、J.S. Kevin 與 Bob Lokman 入圍第四屆、船山基紀與 Eurodisco、The Flames 與 Roy Cousins、團練室與不巡迴計畫、motorik 與鈸延遲、布拉格管弦與魯特琴、布魯塞爾三個月與 Owen Pallett、Meldal-Johnsen 與 Omnichord、降靈會與 Isaac Brock、thrash 精準與 Basti Artadi、森林生活與 Randall Dunn、夜裡壓低音量與三角鐵代鼓、和聲循環與 Larry Young《Unity》、地球擬人與 Q 年度、無貝斯三人與 Earache、外流後免費下載、聲帶受傷與 Myra Choo、Max Varnier 2001 過世與 2000 年素材、雙碟與門生節拍、Rhodes loop、虛構審判與 Celia Cruz。
+
+### 上線（rw-182）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-182.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；傳播後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- 本工作階段（r101）WebSearch 合計 74 次（研究層 rw-181 30、rw-182 38，主線 6）。

@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-181、rw-182 上線（60 張，r101）
+
+- 前一個工作階段中途停掉、未推上來，本工作階段從卡單重做。
+- **rw-181**（Wayne Shorter、Weakling、Weather Report 2、Wendell Harrison、Wes Montgomery、Westside Gunn 2、Whiskeytown、White Lies、White Zombie、Whitehouse 2、Whitesnake、Wigwam、Wilco、Wild Nothing、Backhaus、Will Downing、Mengelberg、Basinski、William Bell 3、DeVaughn、Kapell、William Parker、Primrose、Colón & Lavoe、Willie Dixon）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 14 張（單一來源「常被視為」改寫、銷量榜位與唱片面數雜項刪除、6 張補《盤名》並壓字數）；主線補查 Willie Dixon。
+- **rw-182**（Willie Hutch、Willie Mae Ford Smith、Wilson Pickett 3、Windrunner、Windy & Carl、Wings (Malaysia) 2、Wink、Winston Jarrett、Wipers 2、Within Temptation、Wolf Alice 2、Wolf Parade、Wolfgang、WITTR、Woo、Woody Shaw、World Party、Wormrot 3、Worship、Wu-Tang、Wun Two 2、Wyclef Jean）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張（單一來源評價、榜位銷量曲數雜項、鉤子雜項詞、3 張補《盤名》）；主線補查 Wings《Belenggu Irama》（馬來文來源證實 RTM 拒播）、Wink。
+- 無留置；無待店主處理。WebSearch 本工作階段 74 次（研究 30＋38、主線 6）。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-18{1,2}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-18{1,2}.json,kv-before-rw-18{1,2}.json}`、onboarding manifest。驗證：`rw.mjs qa` 0 問題×2、KV verify 30/30×2、front-check 30/30×2。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-183、rw-184 上線（60 張，r102）
 
 - **rw-183**（Wynton Kelly 2、Wynton Marsalis 2、X JAPAN、Xavier Wulf、Xeno & Oaklander、Xscape、Yabby You 2、Yancy Körössy 2、Nézet-Séguin《Florence Price》、Yano、Yazz Ahmed 2、Yeah Yeah Yeahs、Menuhin 2、Yello、Yellow Days、Yellow Swans、Yellowman 2、Yen Pox、Yerin Baek、Yes 3、Yiruma）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 13 張（7 張補盤名《》、5 張壓回 240 字、Yen Pox 單一來源「常被視為」改具體事實、Yes Album 評斷鉤子改事實）；主線補查 Xavier Wulf、Yellowman《Nobody Move》、Yen Pox。
