@@ -1,0 +1,236 @@
+[
+ {
+  "key": "the cure|faith",
+  "old": "22 歲的 Robert Smith 走進教堂，發現自己在懷疑信仰。",
+  "new": "〈The Holy Hour〉裡，22 歲的 Robert Smith 走進教堂，發現自己在懷疑信仰。",
+  "why": "研究稿：這是歌詞內容，不是傳記事實；鉤子點明出自〈The Holy Hour〉"
+ },
+ {
+  "key": "the cure|kiss me, kiss me, kiss me",
+  "old": "這是樂團 1987 年的作品，第一張打進美國專輯榜前 40 名，常被視為最具代表性的一張。",
+  "new": "《Kiss Me, Kiss Me, Kiss Me》是樂團 1987 年的作品，第一張打進美國專輯榜前 40 名，被視為最具代表性的一張。",
+  "why": "QA 無《》；「代表性」只有 Pitchfork 一家"
+ },
+ {
+  "key": "the cure|seventeen seconds",
+  "old": "常被拿來比 Eno《Another Green World》",
+  "new": "有樂評拿來比 Eno《Another Green World》",
+  "why": "單一出處（Simon Reynolds）"
+ },
+ {
+  "key": "the cure|the head on the door",
+  "old": "常被視為樂團最專注的流行專輯",
+  "new": "被視為樂團最專注的流行專輯",
+  "why": "單一出處（Pitchfork）"
+ },
+ {
+  "key": "the cure|wish",
+  "old": "三把吉他是主軸，",
+  "new": "吉他是主軸，三位團員都彈吉他，",
+  "why": "研究稿只說三人都彈吉他"
+ },
+ {
+  "key": "the damned|machine gun etiquette",
+  "old": "The Damned 把龐克撐大成 Beach Boys 遇上 Motörhead 的樣子。這是樂團 1979 年的第三張專輯",
+  "new": "The Damned 把龐克擴張成 Beach Boys 遇上 Motörhead 的樣子。《Machine Gun Etiquette》是樂團 1979 年的第三張專輯",
+  "why": "QA 無《》；「撐大」偏比喻"
+ },
+ {
+  "key": "the damned|the black album",
+  "old": "這是樂團 1980 年的第四張專輯，常被視為他們迷幻哥德龐克的集大成之作，另附一段歌迷俱樂部現場。",
+  "new": "《The Black Album》是樂團 1980 年的第四張專輯，被視為他們迷幻哥德龐克的集大成之作。",
+  "why": "QA 無《》；「集大成」只有 Louder 一家；刪版本雜項（歌迷俱樂部現場）"
+ },
+ {
+  "key": "the dave brubeck quartet|jazz impressions of eurasia",
+  "old": "這張 1958 年的專輯來自",
+  "new": "1958 年的《Jazz Impressions of Eurasia》來自",
+  "why": "QA 無《》"
+ },
+ {
+  "key": "the delfonics|the delfonics",
+  "old": "這張 1970 年的同名作是費城靈魂三人組的第三張專輯，由 Thom Bell 編曲製作，常被視為他們最完整的一張。",
+  "new": "1970 年的《The Delfonics》是費城靈魂三人組的第三張專輯，由 Thom Bell 編曲製作，被認為是他們最完整的一張。",
+  "why": "QA 無《》；「最完整」只有部落客一家"
+ },
+ {
+  "key": "the descendants of mike and phoebe|a spirit speaks",
+  "old": "這是 Bill Lee 和手足組成的家族樂團唯一的專輯",
+  "new": "《A Spirit Speaks》是 Bill Lee 和手足組成的家族樂團唯一的專輯",
+  "why": "QA 無《》"
+ },
+ {
+  "key": "the doors|l.a. woman",
+  "old": "約六天用 8 軌機錄成，",
+  "new": "約六天錄成，",
+  "why": "QA：軌數雜項"
+ },
+ {
+  "key": "the doors|morrison hotel",
+  "old": "是第五張錄音室專輯，常被視為最連貫的一張。",
+  "new": "是第五張錄音室專輯。",
+  "why": "研究稿查無「最連貫」出處"
+ },
+ {
+  "key": "the doobie brothers|the captain and me",
+  "old": "是第三張錄音室專輯，賣到美國二白金。",
+  "new": "是第三張錄音室專輯。",
+  "why": "銷量雜項"
+ },
+ {
+  "key": "the dramatics|whatcha see is whatcha get",
+  "old": "那首〈In the Rain〉收在底特律靈魂團 The Dramatics 1971 年的首張專輯",
+  "new": "那首〈In the Rain〉收在底特律靈魂團 The Dramatics 1971 年的首張專輯《Whatcha See Is Whatcha Get》",
+  "why": "QA 無《》"
+ },
+ {
+  "key": "the dubliners|a drop of the hard stuff",
+  "old": "卻靠海盜電台登上單曲榜冠軍",
+  "new": "卻靠海盜電台登上愛爾蘭單曲榜冠軍",
+  "why": "研究稿：愛爾蘭榜冠軍，英國第 7"
+ },
+ {
+  "key": "the durutti column|lc",
+  "old": "向 Bill Nelson 買來的四軌機，讓 Vini Reilly 在家做出整張雛形。",
+  "new": "向 Bill Nelson 買來的錄音機，讓 Vini Reilly 在家做出整張雛形。",
+  "why": "QA：鉤子雜項詞「軌」"
+ },
+ {
+  "key": "the durutti column|the return of the durutti column",
+  "old": "這是 The Durutti Column 1980 年由 Factory 發行的首張專輯，常被視為該廠最獨特的唱片之一。",
+  "new": "《The Return of the Durutti Column》是 1980 年由 Factory 發行的首張專輯，被認為可能是該廠最獨特的唱片。",
+  "why": "QA 無《》；單一出處 Record Collector 原話是 arguably"
+ },
+ {
+  "key": "the edwin hawkins singers|let us go into the house of the lord",
+  "old": "這是 Edwin Hawkins 創立的北加州青年詩班的首張 LP",
+  "new": "《Let Us Go into the House of the Lord》是 Edwin Hawkins 創立的北加州青年詩班的首張 LP",
+  "why": "QA 無《》"
+ },
+ {
+  "key": "the emotions|rejoice",
+  "old": "Wanda Hutchinson 主唱；〈Best of My Love〉拿下 Hot 100 冠軍。",
+  "new": "Wanda Hutchinson 主唱，〈Best of My Love〉是其中最紅的一首。",
+  "why": "單曲榜位雜項"
+ },
+ {
+  "key": "the everly brothers|the everly brothers",
+  "old": "1958 年的同名作是 Everly 兄弟的首張專輯",
+  "new": "1958 年的《The Everly Brothers》是 Everly 兄弟的首張專輯",
+  "why": "QA 無《》"
+ },
+ {
+  "key": "the cure|faith",
+  "old": "，〈Primary〉寫青春腐朽；",
+  "new": "；",
+  "why": "壓字數"
+ },
+ {
+  "key": "the cure|kiss me, kiss me, kiss me",
+  "old": "，第一張打進美國專輯榜前 40 名，被視為",
+  "new": "，被視為",
+  "why": "壓字數（榜位）"
+ },
+ {
+  "key": "the damned|machine gun etiquette",
+  "old": "，常被視為經典，也被看成 80 年代硬核龐克的先聲。創團吉他手離開，",
+  "new": "，被看成 80 年代硬核龐克的先聲。創團吉他手離開，",
+  "why": "壓字數"
+ },
+ {
+  "key": "the damned|machine gun etiquette",
+  "old": "貝斯由 The Saints 的 Algy Ward 補上。",
+  "new": "貝斯由 Algy Ward 補上。",
+  "why": "壓字數"
+ },
+ {
+  "key": "the dave brubeck quartet|jazz impressions of eurasia",
+  "old": "，想用爵士語彙寫出各地的印象",
+  "new": "",
+  "why": "壓字數"
+ },
+ {
+  "key": "the delfonics|the delfonics",
+  "old": "，有的歌鋪 Wurlitzer 電鋼琴，有的用長笛。",
+  "new": "，有的歌鋪 Wurlitzer 電鋼琴。",
+  "why": "壓字數"
+ },
+ {
+  "key": "the delfonics|the delfonics",
+  "old": "全張都是原創，多數由 Hart 寫成。",
+  "new": "全張原創，多數由 Hart 寫。",
+  "why": "壓字數"
+ },
+ {
+  "key": "the descendants of mike and phoebe|a spirit speaks",
+  "old": "後來成了 Strata-East 最受收藏家追捧的唱片之一。",
+  "new": "後來成了收藏家追捧的唱片。",
+  "why": "壓字數"
+ },
+ {
+  "key": "the dramatics|whatcha see is whatcha get",
+  "old": "，由 Stax 旗下的 Volt 發行",
+  "new": "",
+  "why": "壓字數（廠牌）"
+ },
+ {
+  "key": "the dramatics|whatcha see is whatcha get",
+  "old": "Johnny Allen 寫弦樂與銅管；放克曲銅管清亮，",
+  "new": "Johnny Allen 寫弦樂與銅管，",
+  "why": "壓字數"
+ },
+ {
+  "key": "the dubliners|a drop of the hard stuff",
+  "old": "專輯 1967 年發行，登上英國專輯榜第 5 名、愛爾蘭專輯榜冠軍。",
+  "new": "專輯 1967 年發行。",
+  "why": "壓字數（榜位）；第二句改成接專輯"
+ },
+ {
+  "key": "the durutti column|the return of the durutti column",
+  "old": "，整體溫柔、陰鬱，帶點爵士味",
+  "new": "，溫柔陰鬱，帶點爵士味",
+  "why": "壓字數"
+ },
+ {
+  "key": "the durutti column|the return of the durutti column",
+  "old": "點綴環境音與錄音室做的打擊效果，",
+  "new": "點綴環境音，",
+  "why": "壓字數"
+ },
+ {
+  "key": "the edwin hawkins singers|let us go into the house of the lord",
+  "old": "，在柏克萊的教堂現場錄成",
+  "new": "",
+  "why": "壓字數（鉤子已說教堂）"
+ },
+ {
+  "key": "the edwin hawkins singers|let us go into the house of the lord",
+  "old": "比賽回來後，舊金山電台播了〈Oh Happy Day〉，隨即走紅，1969 年由 Buddah 重發。",
+  "new": "回來後舊金山電台播了〈Oh Happy Day〉，唱片隨即由 Buddah 重發。",
+  "why": "壓字數"
+ },
+ {
+  "key": "the edwin hawkins singers|let us go into the house of the lord",
+  "old": "，鋼琴前奏受 Sérgio Mendes 影響，領唱的即興帶 James Brown 的味道",
+  "new": "，鋼琴前奏受 Sérgio Mendes 影響",
+  "why": "壓字數"
+ },
+ {
+  "key": "the everly brothers|the everly brothers",
+  "old": "，再被引薦給 Bleyer",
+  "new": "",
+  "why": "壓字數"
+ },
+ {
+  "key": "the everly brothers|the everly brothers",
+  "old": "，也翻唱 Ray Charles、Little Richard 唱過的歌",
+  "new": "，也有翻唱",
+  "why": "壓字數"
+ },
+ {
+  "key": "the divine comedy|casanova",
+  "old": "常被當成概念專輯",
+  "new": "有樂評視為概念專輯",
+  "why": "單一出處（Lollipop 的 Nik Rainey）"
+ }
+]
