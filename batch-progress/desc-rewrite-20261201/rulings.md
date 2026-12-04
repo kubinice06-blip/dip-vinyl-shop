@@ -3975,6 +3975,57 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 其餘逐張四問無改，研究稿逐條對過：Guthrie 未錄歌詞與 Nora 七年、斷了背脊的蛇與 Lillywhite 拼備份音軌、Lookofsky 父子與大鍵琴、雪梨流浪少年與《Rubber Soul》、Lemons 自製三年與 Roland Gaia、Playtime 音樂節與 440 Hertz、闖空門入獄與 Mick Jones 二度嘗試、Albion Rooms 游擊演出與 NME 2000 年代第 2、Bubbha Thomas 社運與 click 收尾、Hindie 與 MV、「真正的美國樂團」與奧運低租金、Supremes 巡演巴士與剪接吉他、Lovett 念白與 Sigma Sound、DSO 弦樂四首、Marley 找他們唱和聲與 rockers 節奏、詩篇 137 禁播與 Kong 抗辯、拆除的後巷與磁帶延遲、Cyril conga 與 Quezergue 銅管、首度開口唱與 Toussaint／Sehorn、自然三部曲與左右聲道吉他、Garvey 與 Sly & Robbie、小鎮男人追到洛杉磯、雙軌錄音（改寫為設備簡陋）、寫給舊團的歌與西塔琴音色、佔屋與 New Model Army、〈Tramp〉與 breakbeat、自己拿樂器與 Kirshner、村教堂關燈與 Solesmes、波卡與 cabaret、母帶被偷與雙簧管法國號。
 
+## rw-175（30 張，經典度≥4：Tinariwen、Tindersticks、Tirzah、Titiek Puspa、Tlahoun Gèssèssè、TM NETWORK、Toadies、Toby Fox、Todd Rundgren、Tohru Aizawa Quartet、Tom Nehls、Tom Paxton、Tom Petty 5、Tom Rush、Tom Waits 4、Tomaga、Stańko、Tommy Flanagan 2、Tommy Smith、tomppabeats、Ton Koopman、Toni Braxton）— r98
+
+- 研究：3 支 Sonnet，WebSearch 11＋7＋13＝31 次；none 只有 tomppabeats 的 sound（主線補回 thin）。AllMusic、Discogs、BBC、NPR、Jakarta Post 擋；ethereal.press 連不上。
+- **主線補查**（WebSearch 2 次，facts 標【主線補查】）：Titiek Puspa《Doa Ibu》（印尼文 extended：只查到 Irama 發行、11 首自作＋1 首 Mus Mualim、Jack Lesmana 在 Irama 任編曲但未證本張）→ 照研究稿薄寫 174；tomppabeats《Arcade》（Ruby Hornet、AOTY、RYM、Neon Pajamas：靈魂樂取樣翻玩、切碎的鼓、壓縮、boom bap 鍵盤、瑪利歐金幣音效）→ sound thin，薄寫 180。
+- 事實裁定：Doa Ibu 不寫年份（1964／1966 兩說）、榜名次、單聲道、首數；Tinariwen 不寫 tindé，錄音地 Bath＋巴馬科；Toby Fox 唯一客席 Laura Shigihara（舊稿 Lena Raine 錯）；Tohru Aizawa 出資者只寫「當地實業家」；Rundgren 不寫月份、「幾乎全部自己演奏」；Toadies 不寫釣魚小屋；Tom Nehls 不寫 Gudmundson、Twin/Tone；Full Moon Fever 不寫 Wilburys；Closing Time 不寫 Geffen 在 Troubadour；Mule Variations 不寫雞舍；Stańko 不寫獻給母親；Overseas 不寫 Metronome 先發；Tommy Smith 不寫 Lundvall 與支線；Koopman 卡是整套全集，寫 1995–2005、不寫音高；Secrets 不寫首週銷量。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 11 張 13 處，改動檔 `review-rw-175.json`＋直接改寫 4 張）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Damn the Torpedoes | 刪「第一張打進美國前十」；「製作人 Jimmy Iovine 對鼓聲」→「由 Jimmy Iovine 製作，他對鼓聲」 | 榜位雜項 |
+| Tom Paxton《Ramblin' Boy》 | 「常被視為新歌運動的開端」→「被視為」 | 只有 Dave Van Ronk 一家 |
+| Tom Waits《Blue Valentine》 | 「常被視為他最紮實的唱片之一」→「被樂評稱為」 | 只有 Rolling Stone 一家 |
+| Stańko《Leosia》 | 鉤子「在奧斯陸錄下比前作更深的一張」→「第二次一起進了奧斯陸的錄音室」 | 「更深」只有 ECM Reviews 一家，不當鉤子斷言 |
+| Flanagan《Overseas》 | 刪「九首裡六首是他的原創。」 | 軌數雜項 |
+| Tommy Smith《Step By Step》 | Garbarek 句補 Coltrane／Brecker 句法；鉤子刪「十六歲」；壓到 239 | 研究稿此評指整體風格，補齊同條；壓字數 |
+| tomppabeats《Arcade》 | 「聽眾常把整張讀成」→「有聽眾把整張讀成」 | 只有 Bandcamp 一則聽眾評論 |
+| Petty 同名首張 | 補《Tom Petty and the Heartbreakers》；刪「專輯約兩週錄完」、「Hammond」 | QA 無《》；壓字數 |
+| Flanagan《Sunset and the Mockingbird》 | 補盤名；「常被視為」→「被樂評稱為」 | QA 無《》；只有 Ben Ratliff 一家 |
+| Koopman《Bach: Complete Cantatas》 | 補盤名；Erato 中止句併入前句；「前一套用童聲合唱，他改用女高音」→「他改用女高音而非童聲」 | QA 無《》；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：反叛歌交給電吉他與〈Arawan〉拍手、開頭結尾無 Staples 嗓音與親友過世、滑鼠點擊與 Mica Levi 兩個聲音世界、女低音沙啞與 hiburan、三度御前演唱與 Mulatu 編曲、新歌精選與 Kurzweil 250／24 層和聲、平靜山中錄音與 ZZ Top boogie、2012 初版與〈Bonetrousle〉、樓上樓下重繞磁帶與錄音室隱士、無條件出資與 BBE 合輯、十七歲概念專輯與地下室淹水、每天一首歌、車庫錄音室與 Hall of Fame、44 歲中年與 Coral sitar、十五台音箱與五十到八十遍、偏離青少年情歌、AM 電台搖滾、戀情循環選曲、鋼琴換電吉他、Yester 推向民謠、〈Straight to the Top〉兩幕、垃圾箱比大鼓響與卡車油箱、母帶趕工與 Bachelard、斯拉夫黑暗色調、Elvin Jones 刷子、67 歲生日、Berklee 募款、第二套古樂器全集、Babyface／Foster／R. Kelly。QA 0 問題，30 張前四字互異。
+
+### rw-175 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-175.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
+
+## rw-176（30 張，經典度≥4：Toni Braxton、Tony Allen 2、Tony Bennett、Tony Oxley、Tony Trischka、Tony Williams 2、Tony! Toni! Toné!、Tool 5、Tori Amos、Tosca、秋吉敏子、Total、Toumani Diabaté 2、Tourist、TOWA TEI 2、Tower of Power 2、Townes Van Zandt 4、Tracey Thorn）— r98
+
+- 研究：3 支 Sonnet，WebSearch 11＋14＋9＝34 次；none 0。AllMusic、Pitchfork、Guardian、Jazzwise、AllAboutJazz、Tower 401／403，NPR 503，Rolling Stone 402，The Quietus 503。
+- **主線補查**（WebSearch 1 次，facts 標【主線補查】）：Toumani《The Mandé Variations》（Jazz.com／Nonesuch：埃及式調弦；維基轉引 Pitchfork：繼《Kaira》後第二張獨奏；musicOMH：約兩小時錄完無疊錄；Uncut：只有 kora 與技巧）→ sound ok，薄寫 182。Tosca《Opera》照研究稿薄寫 178（不編取樣、爵士元素）。
+- 事實裁定：Toni Braxton 不寫 contralto、簽約與榜位；The Source 的參照唱片寫 Bowie、Mingus、Blakey、Gil Evans 四位；Allen & Mills 不寫巴黎 CBE、紐約混音與 909；Bennett 編曲寫多人（Sharon 只交譜）；Angel Street 不寫 Wallace Roney；Lateralus 不寫 987／費波那契數、不寫 tabla；Undertow 不寫獵槍；Ænima 不寫 Chancellor 加入月份與 Wal 貝斯；Fear Inoculum 不編拍號；10,000 Days 照研究稿留 tabla 與電子鼓（維基）；Toshiko 日本元素寫成樂團路線；Total 不寫〈Kissin' You〉製作人；Djelika 不寫錄音地點；Mandé Variations 不寫葛萊美；Tourist 不寫葛萊美；TOWA TEI 不寫離團、〈Call Me〉、字體；TVZ 同名不寫小提琴，《The Late Great》不寫 Clement 錄音室、弦樂只在〈Silver Ships of Andilar〉。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 4 張 4 處，改動檔 `review-rw-176.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Tony Williams《Angel Street》 | 「九首全由他寫」→「曲子全由他寫」 | 首數雜項 |
+| Toumani《Djelika》 | 刪「，他自己稱之為室內樂」 | 只來自 Quietus 搜尋摘要轉述，原頁 503 未讀到（主線想直接抓原頁，被環境擋下） |
+| TVZ 同名 | 「除了十首新作，也把首張的四首歌重錄」→「除了新作，也重錄了首張的幾首歌」 | 首數雜項 |
+| Tool《Fear Inoculum》 | 鉤子刪「與曲名」 | QA 鉤子雜項詞；正文已講曲名玩七 |
+
+其餘逐張四問無改，研究稿逐條對過：Anita Baker 對比（People、LA Times 兩家）與 Headhunters breakbeat、交換爵士唱片與類比錄音、Mills 即時操作鼓機、地方小歌與 Count Basie、結構溶進集體即興與 Incus、Coltrane／Zappa 進 bluegrass、個人化鼓機與兩三 take、Hancock 雙手各一指、三人各錄再拼與 40 人管弦、一萬天與 pipe bomb mic、白板拍數與管子呼吸、tom 調音換鼓皮與 Leslie、anima＋enema 與 Hicks、Taos 莊園與預置鋼琴、K&D 一半與 dub、Ellington 與舊滿洲、Bad Boy 第一個女團與 James Brown 取樣、Tony Vander 失真 ngoni（Quietus）、兩小時無疊錄、四年感情與人聲碎片、Technova 與 Marcos Valle、細野／Biz Markie／Kylie、曼菲斯與 Cropper 混音、Garibaldi 切分、Don Randi 與伴唱被嫌過甜、Tecumseh Valley 重錄與 Bergen White 弦樂、Eggers 想加鼓、Bradley's Barn 與西班牙風華爾滋、花園小屋與 138 英鎊（寄帶原樣發行沿用舊稿她的自述）。QA 0 問題，30 張前四字互異。
+
+### rw-176 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-176.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r98）WebSearch 合計 68 次（研究層 rw-175 31、rw-176 34，主線 3）。
+
 ## rw-171（30 張，經典度≥4：The Move、Muddy Basin Ramblers、Muhal Richard Abrams Orchestra、Murder Capital、The Names、The National 3、Natural Four、New Pornographers、O'Jays 3、The Observatory 4、Oddfellows、Olivia Tremor Control、The Orb、Paradise Bangkok Molam International Band、Paragons、The Passage、Persuaders、Pictish Trail、the pillows、Platters、Promise Ring、The Quests、Raincoats）— r96（claude/desc-rewrite-r96；上一個工作階段中途停掉未推，本階段從卡單重做）
 
 - 研究：3 支 Sonnet，WebSearch 11＋8＋9＝28 次；none 1（The Quests sound）。AllMusic、Pitchfork、ナタリー、Sputnik 403。

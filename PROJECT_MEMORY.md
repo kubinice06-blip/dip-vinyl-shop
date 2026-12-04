@@ -8,6 +8,13 @@
 - **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-1{69,70}.json,kv-before-rw-1{69,70}.json}`、`desc-tools/batches/{cards,research,output}/rw-1{69,70}*`、onboarding manifest 23 處。
 - **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-175、rw-176 上線（60 張，r98）
+
+- **rw-175**（Tinariwen、Tindersticks、Tirzah、Titiek Puspa、Tlahoun Gèssèssè、TM NETWORK、Toadies、Toby Fox、Todd Rundgren、Tohru Aizawa Quartet、Tom Nehls、Tom Paxton、Tom Petty 5、Tom Rush、Tom Waits 4、Tomaga、Stańko、Tommy Flanagan 2、Tommy Smith、tomppabeats、Ton Koopman、Toni Braxton）：研究→主線補查（Doa Ibu、Arcade）→寫作→主線審稿改 11 張→KV desc2 30 鍵，回讀 30/30、前台 30/30。
+- **rw-176**（Toni Braxton、Tony Allen 2、Tony Bennett、Tony Oxley、Tony Trischka、Tony Williams 2、Tony! Toni! Toné!、Tool 5、Tori Amos、Tosca、秋吉敏子、Total、Toumani Diabaté 2、Tourist、TOWA TEI 2、Tower of Power 2、Townes Van Zandt 4、Tracey Thorn）：主線補查 Mandé Variations，審稿改 4 張，KV desc2 30 鍵，回讀 30/30、前台 30/30。
+- 無留置；無待店主處理（CURATED 0）。WebSearch 本工作階段 68 次。
+- 主要檔案：`desc-tools/batches/{cards,research,output}/rw-17{5,6}-*`、`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{5,6}.json,kv-before-rw-17{5,6}.json}`、onboarding manifest 30 處。驗證：`rw.mjs qa` 0 問題、`verify` 30/30×2、`front-check` 30/30×2。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-171、rw-172 上線（60 張，r96）
 
 - **rw-171**（The Move、Muddy Basin Ramblers、Muhal Richard Abrams、Murder Capital、The Names、The National 3、Natural Four、New Pornographers、O'Jays 3、Observatory 4、Oddfellows、Olivia Tremor Control、The Orb、Paradise Bangkok、Paragons、The Passage、Persuaders、Pictish Trail、the pillows、Platters、Promise Ring、The Quests、Raincoats）：研究 3 支＋主線補查 2 張（Questing、LITTLE BUSTERS），審稿改 10 張 13 處。
