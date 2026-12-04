@@ -225,8 +225,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-178 | 經典度≥4（Téléphone … Van Morrison） | 30 | | |
 | rw-179 | 經典度≥4（Van Morrison … Vince Guaraldi Trio） | 30 | | |
 | rw-180 | 經典度≥4（Visage … Wayne Jarrett） | 30 | | |
-| rw-181 | 經典度≥4（Wayne Shorter Quartet … Willie Dixon） | 30 | | |
-| rw-182 | 經典度≥4（Willie Hutch … Wyclef Jean） | 30 | | |
+| rw-181 | 經典度≥4（Wayne Shorter Quartet … Willie Dixon） | 30 | r101 | ✅ 上線 30（前台 30；無留置；前一工作階段未推、重做；主線補查 Willie Dixon；Primrose、Bell《Bound to Happen》、Whitehouse《Great White Death》聲音薄寫；CURATED 0） |
+| rw-182 | 經典度≥4（Willie Hutch … Wyclef Jean） | 30 | r101 | ✅ 上線 30（前台 30；無留置；前一工作階段未推、重做；主線補查 Wings《Belenggu Irama》、Wink；Wings 2、Wink、Smith、Jarrett、Wun Two 2、Worship 聲音薄寫；CURATED 0） |
 | rw-183 | 經典度≥4（Wynton Kelly … Yiruma） | 30 | | |
 | rw-184 | 經典度≥4（Yo La Tengo … Zhané） | 30 | | |
 | rw-185 | 經典度≥4（Zino Francescatti … Анатолий Вапиров） | 30 | | |

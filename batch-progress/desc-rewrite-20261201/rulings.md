@@ -3955,3 +3955,34 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-181.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；第一次回讀 0/30（尚未傳播），稍後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 14 處。
+
+## rw-182（30 張，經典度≥4：Willie Hutch、Willie Mae Ford Smith、Wilson Pickett 3、Windrunner、Windy & Carl、Wings (Malaysia) 2、Wink、Winston Jarrett、Wipers 2、Within Temptation、Wolf Alice 2、Wolf Parade、Wolfgang、Wolves in the Throne Room、Woo、Woody Shaw、World Party、Wormrot 3、Worship、Wu-Tang Clan、Wun Two 2、Wyclef Jean）— r101
+
+- 前一個工作階段中途停掉、沒推上來，本工作階段從卡單重做。
+- 研究：3 支 Sonnet，WebSearch 15＋12＋11＝38 次；none 只有 Wings《Belenggu Irama》story／sound 與《Hukum Karma》sound。AllMusic、Pitchfork、Sputnik、Qobuz、Metal Archives、Discogs 403。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：Wings《Belenggu Irama》（馬來文部落格 Ady Saiful〈Perjalanan Wings〉、fragmenzainuri 2017：1985 成團、錄這張時補進 Eddie 與前 Babylon 鼓手 Black、M. Nasir／Bob Lokman／JS Kevin 支援、RTM 以歌詞與形象服裝過分為由拒播、樂迷照樣擁戴、2017 Istana Budaya 同名演唱會）→ what／story ok、sound 仍薄；Wink（英文維基摘要只補到翻唱名單，無日文樂評）→ 照研究稿薄寫。
+- 事實裁定：拒播有兩個馬來文來源與 Awie 英文維基，寫成 RTM 不讓上電台電視；銷量兩說（15 萬／18 萬）不寫；《Hukum Karma》獎項只寫入圍第四屆決賽、不寫名次；Wink 不寫前奏少兩拍與大魔神；Smith 不寫出生年（1904／1906）；Pickett《In Philadelphia》不寫 R&B 榜名次，《Exciting》不寫棉花田；Hutch 不寫 Jackson 5 那段；Windy & Carl 不寫第幾張；Jarrett 不寫 Scientist 混音；Wolf Alice《Blue Weekend》不寫「仍未得獎」；Wipers 不寫 Cobain、Peel、Moore；Within Temptation 不寫 Metropole 現場陣容；Woo 四軌機寫「1970 年代中」；Woody Shaw 十八歲寫標題曲；World Party 不寫非洲象；Wormrot《Hiss》不寫「18 歲」與錄音室名；Worship 不寫「獨自補錄」；Wu-Tang 不寫「率先」花栗鼠靈魂樂；Wun Two 不寫曲數與下載碼。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 13 張 14 處，改動檔 `review-rw-182.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Willie Hutch《The Mack》 | 「常被視為 1970 年代最好的配樂之一」→「被樂評稱為 1970 年代最偉大的電影配樂之一」 | 只有 AllMusic 一家 |
+| Pickett《In the Midnight Hour》 | 刪「這首歌拿下 R&B 榜冠軍。」 | 單曲榜位雜項 |
+| Pickett《The Exciting Wilson Pickett》 | 「常被視為」→「被視為…之一」 | 只有 Pitchfork 一家 |
+| Windy & Carl《Depths》 | 「常被視為」→「被樂評視為」；「整張常被讀成」→「有樂評把整張讀成」 | 高峰只有 Pitchfork、深海只有 Head Heritage |
+| Wipers《Youth of America》 | 刪「全張只有六首，」；鉤子「拉到十分鐘以上」→「寫成一首漫長的歌」 | 曲數雜項；QA 鉤子雜項詞「分鐘」 |
+| Wipers《Is This Real?》 | 鉤子「用四軌機錄完」→「自己錄完」 | QA 鉤子雜項詞「軌」 |
+| Wolfgang《Wolfgang》 | 刪「不到一年就達白金」；「常被視為」→「被樂評視為」 | 銷量雜項；只有 Rolling Stone Philippines 一家 |
+| Wormrot《Hiss》 | 「Arif 隨後為家庭離團」→「也是他為家庭離團前的最後一張」 | 與鉤子重複 |
+| Wu-Tang《Forever》 | 刪「首週登上 Billboard 200 冠軍」 | 榜位雜項 |
+| Woo | 「這張是」→《Whichever Way You Are Going, You Are Going Wrong》；刪「外界第一次聽到兩人在家錄的音樂」 | QA 無《》；壓字數 |
+| Smith《Going On With The Spirit》 | 「本作」→盤名 | QA 無《》 |
+| Wolf Parade | 第二句補《Apologies to the Queen Mary》 | QA 無《》 |
+
+其餘逐張四問無改，研究稿逐條對過：片頭曲說書人與 Sisters Love 經紀人推薦、新港 1972 與小講道、Sigma Sound 與 MFSB 班底、Wexler 跳舞重音落第二拍、Stax 不借錄音室轉 Fame、後末日與色調曲名、E-Bow 與貝斯打底、RTM 拒播與 rock kapak、J.S. Kevin 與 Bob Lokman 入圍第四屆、船山基紀與 Eurodisco、The Flames 與 Roy Cousins、團練室與不巡迴計畫、motorik 與鈸延遲、布拉格管弦與魯特琴、布魯塞爾三個月與 Owen Pallett、Meldal-Johnsen 與 Omnichord、降靈會與 Isaac Brock、thrash 精準與 Basti Artadi、森林生活與 Randall Dunn、夜裡壓低音量與三角鐵代鼓、和聲循環與 Larry Young《Unity》、地球擬人與 Q 年度、無貝斯三人與 Earache、外流後免費下載、聲帶受傷與 Myra Choo、Max Varnier 2001 過世與 2000 年素材、雙碟與門生節拍、Rhodes loop、虛構審判與 Celia Cruz。
+
+### 上線（rw-182）
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-182.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；傳播後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- 本工作階段（r101）WebSearch 合計 74 次（研究層 rw-181 30、rw-182 38，主線 6）。
