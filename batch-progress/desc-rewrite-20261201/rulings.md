@@ -3974,6 +3974,53 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 | Move | 補《Move》 | QA 無《》 |
 
 其餘逐張四問無改，研究稿逐條對過：Guthrie 未錄歌詞與 Nora 七年、斷了背脊的蛇與 Lillywhite 拼備份音軌、Lookofsky 父子與大鍵琴、雪梨流浪少年與《Rubber Soul》、Lemons 自製三年與 Roland Gaia、Playtime 音樂節與 440 Hertz、闖空門入獄與 Mick Jones 二度嘗試、Albion Rooms 游擊演出與 NME 2000 年代第 2、Bubbha Thomas 社運與 click 收尾、Hindie 與 MV、「真正的美國樂團」與奧運低租金、Supremes 巡演巴士與剪接吉他、Lovett 念白與 Sigma Sound、DSO 弦樂四首、Marley 找他們唱和聲與 rockers 節奏、詩篇 137 禁播與 Kong 抗辯、拆除的後巷與磁帶延遲、Cyril conga 與 Quezergue 銅管、首度開口唱與 Toussaint／Sehorn、自然三部曲與左右聲道吉他、Garvey 與 Sly & Robbie、小鎮男人追到洛杉磯、雙軌錄音（改寫為設備簡陋）、寫給舊團的歌與西塔琴音色、佔屋與 New Model Army、〈Tramp〉與 breakbeat、自己拿樂器與 Kirshner、村教堂關燈與 Solesmes、波卡與 cabaret、母帶被偷與雙簧管法國號。
+
+## rw-171（30 張，經典度≥4：The Move、Muddy Basin Ramblers、Muhal Richard Abrams Orchestra、Murder Capital、The Names、The National 3、Natural Four、New Pornographers、O'Jays 3、The Observatory 4、Oddfellows、Olivia Tremor Control、The Orb、Paradise Bangkok Molam International Band、Paragons、The Passage、Persuaders、Pictish Trail、the pillows、Platters、Promise Ring、The Quests、Raincoats）— r96（claude/desc-rewrite-r96；上一個工作階段中途停掉未推，本階段從卡單重做）
+
+- 研究：3 支 Sonnet，WebSearch 11＋8＋9＝28 次；none 1（The Quests sound）。AllMusic、Pitchfork、ナタリー、Sputnik 403。
+- **主線補查**（WebSearch 2 次＋curl，facts 標【主線補查】）：The Quests《Questing》（oxymanus 樂團史長文：1966 年底 EMI、首張立體聲 LP、Vernon Cornelius 加入轉人聲為主、〈Instrumentally Western〉向器樂時期致意、〈You're Telling Lies〉疊錄雙人聲、爵士版〈My Favourite Things〉、重錄〈Shanty〉、馬來民謠改編）→ 三塊 ok；the pillows《LITTLE BUSTERS》（SPICE、Rock is：山中自述「黃金期」第三期開端、與美國另類場景共鳴、2017 整張重現巡演）→ story ok。**薄寫上線**：Hearinga Suite 聲音、Names／Natural Four／So Full of Love／Family Reunion 故事、Observatory《A Far Cry》《Catacombs》聲音、Oddfellows 聲音、Persuaders 故事與聲音、the pillows 聲音、Platters 聲音、Planet Lam／Pindrop 故事。
+- 事實裁定：The Names 不寫「三個布魯塞爾人」（另有鼓手 Luc Capelle）、不寫 FAC 品番；Alligator 不寫英國榜位、創意總監、銀唱片；Boxer 的〈Fake Empire〉競選影片不寫；Trouble Will Find Me 不寫「Aaron 持續寄草稿」；Natural Four 單曲是 R&B 第 10（舊稿前四十錯）、重組在 1971 年後；Twin Cinema 不寫「Newman 獨寫 10 首」（維基 14 首、多首共同署名）；Muddy Basin 不寫發行日；Murder Capital 不寫 Keats 詩名與年份；Ship Ahoy 外封是奴隸船艙插畫（舊稿「航行中的巨船」無據）；Family Reunion 11/25 是發行日不是錄音日；Observatory 不寫「勝過每一支本地團」「最具對抗性」「第六張」「盒裝」、Catacombs 不寫序數；U.F.Orb 不寫 39:58 單曲與 Top of the Pops 下棋；Black Foliage 夢境錄音收錄處來源不一，不當鉤子；Oddfellows 是新加坡團（非加拿大 Teenage Head）；Platters 不寫弦樂，卡單 genres 標 hiphop 疑誤（未改 seed）；Paragons 不寫 Ruddy Redwood dub 軼事；Pictish Trail 不寫 SAY Award；Promise Ring 書名鉤子不再用。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 10 張 13 處，改動檔 `review-rw-171.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Hearinga Suite | 「常被視為大樂團用於自由爵士的範例」→「被稱道在較自由的爵士形式裡運用大樂團」 | 研究稿只有 Yanow 稱讚用法，「範例」誇大 |
+| Swimming | 「常被視為 cold wave 藝術搖滾經典」→「被視為」 | 單一出處（Fact） |
+| Alligator | 「常被視為他們真正成為自己的第一張」→「被視為」 | 單一出處（Consequence） |
+| Trouble Will Find Me | 刪「Berninger 說」 | 出處不寫進簡介 |
+| Twin Cinema | 刪「Newman 說」；「常被視為最搖滾也最怪」→「被認為是」 | 出處不寫進簡介；單一出處（Blender） |
+| Catacombs | 鉤子補主詞「樂團自稱這是……也是他們最黑暗、最憤怒的作品」；刪重複自述改「聲音轉向更原始的 dark wave」；古籍年份改「十六、十七世紀」；「被列為最好的一張」→「曾被排為」 | 鉤子主詞不明；壓字數 240；單一出處（Bandwagon 2017） |
+| Black Foliage | 鉤子「歌迷寄來描述夢境的錄音，被拆開挪進了這張唱片」→「Will Cullen Hart 說，這批曲子讓他想到動畫影像」 | 夢境錄音收進哪張，維基與 Stereogum 不一致 |
+| Questing | 「器樂曲向 The Shadows 式的早期致意」→「開場器樂曲向樂團的器樂時期致意」 | 出處未提 Shadows |
+| The Raincoats | 「常被視為預示 riot grrrl 的作品」→「被視為預示了 riot grrrl」 | 單一出處（The Vinyl Factory） |
+
+其餘逐張四問無改，研究稿逐條對過：Wood 只帶一首新歌與 Wayne 挑翻唱、Amen Corner 重金屬化與 Bach／Tchaikovsky 引用；美國 medicine show 概念、1930 年代收音設備、jug／洗衣板／kazoo、〈望春風〉、包裝入圍葛萊美；AACM 與 McCall、18 人編制加顫音琴與大提琴；友人自殺、Keats、斷奏鼓與小提琴、愛爾蘭榜第 2；Hannett 水底殘響、Den Tandt 鋼琴與鋸齒吉他；Gowanus 老鼠閣樓、Dessner 雙吉他、〈Abel〉嘶吼；預算七成專輯不到一半、紙上鼓點、低柔男中音；停電燭光錄音、chamber-rock 留白、Sufjan 與 St. Vincent；Curtom 與 Hutson、〈Can This Be Real〉薩克斯風；把溫柔歌交給 Neko Case、EBow 與 mariachi 銅管、Polaris 短名單；中央航道概念與《Shaft in Africa》、MFSB 與浪聲鞭聲；情歌轉向與多組製作人、顫音琴邦加鼓、〈Brandy〉豎琴；幾乎無疊錄、Ray Aziz 爵士打法、Talk Talk；流離失所、Træen、17 歲鼓手；Zomia、MoE 合巡、Black Axis 現場錄、krautrock；八軌 demo、98.7FM 榜首；藍色房間 UFO 傳說、先混音再拼片段、dub 取樣；家庭主題與口白、〈I Love Music〉；Studio Lam 與 molam 不該僵化、寺廟鈸與 phin；〈The Tide Is High〉原版、Supersonics；Witts 一人與哈雷管弦、渾濁旋轉、《154》；繃帶住院、顫音琴；死亡與友誼終結、Eigg 島聲響；黃金期、fuzz、FLCL；Buck Ram 與 Williams 破音；重複歌詞、J. Robbins、切分三連音鼓；Cornelius 加入轉人聲；Mayo Thompson 與 John Cale 拉法、蘆笛感人聲、〈Lola〉。QA 0 問題，30 張前四字互異。
+
+### rw-171 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-171.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 15 處。
+
+## rw-172（30 張，經典度≥4：The Residents 2、RH Factor、The Richman Toy、S.O.S. Band 2、Search Party、Selecter、Shins 2、Shirelles、Shop Assistants、The SIGIT、Silvertones、Sisters of Mercy 2、Smithereens、Smiths 3、Soul Children、Specials、THE SQUARE 2、Stranglers、Strokes、Style Council、Sundays、Supremes 2）— r96
+
+- 研究：3 支 Sonnet，WebSearch 6＋7＋7＝20 次；none 0。AllMusic、Qobuz、Tower／HMV／CDJournal 讀不到。
+- **主線補查**（WebSearch 3 次＋curl，facts 標【主線補查】）：Silvertones《Silver Bullets》（Louder Than War、Superior Viaduct：第一張在 Black Ark 錄伴奏的 LP、人聲在 King Tubby 一夜錄完、proto-roots reggae、濃密和聲回望 rocksteady）→ sound ok；Soul Children《Genesis》（AllMusic、RYM：開場曲的福音色彩、〈Hearsay〉Sam & Dave 式放克、男女應答從靈魂抒情唱到福音嘶喊）→ sound ok；THE SQUARE《Adventures》（信濃町錄音、伊藤八十八製作、概念專輯、Lyricon／吉他／鍵盤主旋律、〈NIGHT DREAMER〉fusion boogie、Suntory 廣告與 Oricon 第 8）→ sound ok。**薄寫上線**：Richman Toy／SIGIT／Shirelles 聲音、S.O.S.《S.O.S.》故事、Stranglers／Style Council／Supremes 2 張／TRUTH 故事。
+- 事實裁定：Third Reich 不寫「胡蘿蔔」與組曲長度；Just the Way You Like It 不寫「成名作」（Jam & Lewis 1983 年《On the Rise》已參與）；Selecter 不寫在榜週數；Chutes 不寫睡廂型車；Wincing 不寫 Sub Pop 最後一張、榜位、葛萊美；Search Party 寫 1968 年錄成（卡單 1969，年份來源不一，未改 seed）；Shop Assistants 不寫「兩名鼓手」；SIGIT 寫「首張完整專輯」、不寫車庫在誰家；Silvertones 不寫 Drifters 翻唱與盤號（年份 1973／1974 兩說，照卡單 1973）；Floodland 的 Steinman 只製作兩首；Hatful 不寫 John Porter；Meat Is Murder 不寫拉下 Born in the U.S.A.；Strangeways 不寫 Marr 8 月離團、「最好的一張」只寫 Morrissey 與 Marr；Soul Children 不寫 MG's／Bar-Kays 伴奏與 Howard Grimes；Adventures 不寫〈Night Dreamer〉遲到軼事；Stranglers 封面傳說不寫；Sundays 不寫銀唱片（維基為英國金唱片）；Room on Fire 寫 Godrich「嫌沒靈魂而解雇」不寫風格分歧、不寫銷量；Supremes 不寫登頂日期、擠下《Revolver》、「第六首冠軍」、錄音日期。TRUTH 的「十二年」為 F1 主題 1987–1998 換算，保留。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 1 張 1 處，改動檔 `review-rw-172.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Meat Is Murder | 「Morrissey 稱它陰暗而政治」→「整張陰暗而帶政治性」 | 出處不寫進簡介 |
+
+其餘逐張四問無改，研究稿逐條對過：模糊理論與《Duck Stab》走紅提前發行、心理劇轉概念；Top 40 半諧音重唱、箏與烏德琴、James Brown 銅管取樣；Hargrove 童年嘻哈、B3／clavinet／Rhodes、D'Angelo 與 Q-Tip；全員輪唱、Season Awards 雙獎、伊森民謠與無我；無銅管、TR-808 與 OB-8 七成五、鈸與風鈴疊錄；Maceo Parker 銅管與長笛、Fred Wesley 編曲、〈Take Your Time〉R&B 冠軍；神父帶四學生、禮拜堂與 600 張、彌撒配流行節奏；團名源自器樂曲、2 Tone、Hammond 與 Pauline Black；電腦失竊、Phil Ek、少鍵盤多吉他；失眠與 Sam Cooke、貓鋼琴與 bouzouki；第一支黑人女子團體冠軍單曲、baião；Keegan 的 noises 與 Mayo Thompson；萬隆中學死黨、Caveman! 澳洲暖場；Black Ark 首張 LP；Hussey 12 弦與 Doktor Avalanche；Eldritch 一人編程、漢堡水意象、Steinman 與約 40 人合唱；Dick Dale 樂句、Don Dixon 十天；BBC session 版差異與 46 週；BBC 音效唱片、滑棒與 rockabilly；刀柄刮 Telecaster、合成薩克斯風、Morrissey 彈鋼琴；接替 Sam & Dave、福音與低調 funk、J. Blackfoot；Muzak 與廉價電風琴；Lyricon 與 Oricon 第 8；F1 主題與深殘響；五個月續作、Hammond 與 Burnel 貝斯；Godrich 解雇與三個月、濾過的吉他；與 The Jam 切割、Talbot 的 Hammond；Wheeler 唱腔、Marr 影響；底特律交響樂團與 H-D-H；全女子團體首張冠軍、Jamerson 貝斯。QA 0 問題，30 張前四字互異。
+### rw-172 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-172.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀首次 0/30、數分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 12 處。
+- 本工作階段（r96）WebSearch 合計 54 次（研究層 rw-171 28、rw-172 20，主線 6）。
+
 ## rw-167（30 張，經典度≥4：Crystals、The Cure 6、The Damned 2、Brubeck 2、The Dawn、The dB's、Decemberists 2、Delfonics、The Deli、Derek Trucks Band、Descendants of Mike and Phoebe、Divine Comedy、Doobie Brothers、The Doors 2、Dramatics、Dubliners、Durutti Column 2、Edwin Hawkins Singers、Emotions、Everly Brothers）— r94（claude/desc-rewrite-r94）
 
 - 前一個工作階段中途停掉、沒推上來，本工作階段從卡單重做。

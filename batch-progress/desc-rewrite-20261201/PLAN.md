@@ -215,8 +215,8 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 | rw-168 | 經典度≥4（The Evpatoria Report … The Intruders） | 30 | r94 | ✅ 上線 30（前台 30；無留置；主線補查 The fin.、Gabby Pahinui；Great Jazz Trio、Intruders、Impressions 2、HIA、Internet、Five Satins 等薄寫；**待店主處理：Four Tops《Reach Out》seed 年份 1971 疑為 1967、Great Jazz Trio《At the Village Vanguard》1978 疑為 1977**；CURATED 0） |
 | rw-169 | 經典度≥4（The Isley Brothers … The Kingston Trio） | 30 | r95 | ✅ 上線 30（前台 30；無留置；主線補查 The Jerks、In the City、Itals；Jazz Butcher 聲音、Kingston Trio／Clarke-Boland 故事、Food for Thought／Diana Ross Presents／Third Album 聲音薄寫；3+3 卡單年 1972 實為 1973（未改 seed）；CURATED 0） |
 | rw-170 | 經典度≥4（The Klezmatics … The Move） | 30 | r95 | ✅ 上線 30（前台 30；無留置；主線補查 Meditations、Manhattans；Melodians、Fire on the Bayou、Marvelettes、Mob、Chant、Lemons 2、Local Train 聲音薄寫，Struttin'、Strange Boutique 故事薄寫；13 張補《》壓字數；Lightmen 年份 1972／1973 兩說（未改 seed）；CURATED 0） |
-| rw-171 | 經典度≥4（The Move … The Raincoats） | 30 | | |
-| rw-172 | 經典度≥4（The Residents … The Supremes） | 30 | | |
+| rw-171 | 經典度≥4（The Move … The Raincoats） | 30 | r96 | ✅ 上線 30（前台 30；無留置；主線補查 Questing、LITTLE BUSTERS；Hearinga 聲音、Names／Natural Four／So Full of Love／Family Reunion 故事、Observatory 2 張與 Oddfellows 聲音、Persuaders、the pillows 聲音、Platters 聲音 薄寫；Platters 卡單 genres 標 hiphop 疑誤（未改 seed）；CURATED 0） |
+| rw-172 | 經典度≥4（The Residents … The Supremes） | 30 | r96 | ✅ 上線 30（前台 30；無留置；主線補查 Silver Bullets、Genesis、Adventures；Richman Toy／SIGIT／Shirelles 聲音、S.O.S. 1980、Stranglers、Style Council、Supremes 2、TRUTH 故事薄寫；Search Party 卡單 1969、錄音 1968（未改 seed）；CURATED 0） |
 | rw-173 | 經典度≥4（The Supremes … The White Stripes） | 30 | r97 | ✅ 上線 30（前台 30；無留置；主線補查 UMC's、Whispers、The Times、Sing Smokey；Nite Flights 聲音、Swan Silvertones／WCPAEB 2 故事薄寫；研究 c 組暫存檔與 rw-174 交錯、依 key 歸位；CURATED 0） |
 | rw-174 | 經典度≥4（The Yardbirds … Tinariwen） | 30 | r97 | ✅ 上線 30（前台 30；無留置；主線補查 Tim Berne 2、Play Sun Ra；Berne 2、Play Sun Ra、Chapter 2、Precious Lord、Françafrique、Everywhere 薄寫；CURATED 0） |
 | rw-175 | 經典度≥4（Tinariwen … Toni Braxton） | 30 | | |
