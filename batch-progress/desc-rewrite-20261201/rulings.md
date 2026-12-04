@@ -3922,3 +3922,31 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-15{7,8}.json`；各 30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success×2；45 秒後回讀 **30/30 一致**×2；`front-check` **前台 30/30 新稿**×2（CURATED 0）。
 - onboarding manifest 同步 rw-157 17 處、rw-158 13 處。
 - 本工作階段（r79）WebSearch 合計 77 次（研究層 rw-157 40、rw-158 28，主線 9）。
+
+## rw-175（30 張，經典度≥4：Tinariwen、Tindersticks、Tirzah、Titiek Puspa、Tlahoun Gèssèssè、TM NETWORK、Toadies、Toby Fox、Todd Rundgren、Tohru Aizawa Quartet、Tom Nehls、Tom Paxton、Tom Petty 5、Tom Rush、Tom Waits 4、Tomaga、Stańko、Tommy Flanagan 2、Tommy Smith、tomppabeats、Ton Koopman、Toni Braxton）— r98
+
+- 研究：3 支 Sonnet，WebSearch 11＋7＋13＝31 次；none 只有 tomppabeats 的 sound（主線補回 thin）。AllMusic、Discogs、BBC、NPR、Jakarta Post 擋；ethereal.press 連不上。
+- **主線補查**（WebSearch 2 次，facts 標【主線補查】）：Titiek Puspa《Doa Ibu》（印尼文 extended：只查到 Irama 發行、11 首自作＋1 首 Mus Mualim、Jack Lesmana 在 Irama 任編曲但未證本張）→ 照研究稿薄寫 174；tomppabeats《Arcade》（Ruby Hornet、AOTY、RYM、Neon Pajamas：靈魂樂取樣翻玩、切碎的鼓、壓縮、boom bap 鍵盤、瑪利歐金幣音效）→ sound thin，薄寫 180。
+- 事實裁定：Doa Ibu 不寫年份（1964／1966 兩說）、榜名次、單聲道、首數；Tinariwen 不寫 tindé，錄音地 Bath＋巴馬科；Toby Fox 唯一客席 Laura Shigihara（舊稿 Lena Raine 錯）；Tohru Aizawa 出資者只寫「當地實業家」；Rundgren 不寫月份、「幾乎全部自己演奏」；Toadies 不寫釣魚小屋；Tom Nehls 不寫 Gudmundson、Twin/Tone；Full Moon Fever 不寫 Wilburys；Closing Time 不寫 Geffen 在 Troubadour；Mule Variations 不寫雞舍；Stańko 不寫獻給母親；Overseas 不寫 Metronome 先發；Tommy Smith 不寫 Lundvall 與支線；Koopman 卡是整套全集，寫 1995–2005、不寫音高；Secrets 不寫首週銷量。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 11 張 13 處，改動檔 `review-rw-175.json`＋直接改寫 4 張）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Damn the Torpedoes | 刪「第一張打進美國前十」；「製作人 Jimmy Iovine 對鼓聲」→「由 Jimmy Iovine 製作，他對鼓聲」 | 榜位雜項 |
+| Tom Paxton《Ramblin' Boy》 | 「常被視為新歌運動的開端」→「被視為」 | 只有 Dave Van Ronk 一家 |
+| Tom Waits《Blue Valentine》 | 「常被視為他最紮實的唱片之一」→「被樂評稱為」 | 只有 Rolling Stone 一家 |
+| Stańko《Leosia》 | 鉤子「在奧斯陸錄下比前作更深的一張」→「第二次一起進了奧斯陸的錄音室」 | 「更深」只有 ECM Reviews 一家，不當鉤子斷言 |
+| Flanagan《Overseas》 | 刪「九首裡六首是他的原創。」 | 軌數雜項 |
+| Tommy Smith《Step By Step》 | Garbarek 句補 Coltrane／Brecker 句法；鉤子刪「十六歲」；壓到 239 | 研究稿此評指整體風格，補齊同條；壓字數 |
+| tomppabeats《Arcade》 | 「聽眾常把整張讀成」→「有聽眾把整張讀成」 | 只有 Bandcamp 一則聽眾評論 |
+| Petty 同名首張 | 補《Tom Petty and the Heartbreakers》；刪「專輯約兩週錄完」、「Hammond」 | QA 無《》；壓字數 |
+| Flanagan《Sunset and the Mockingbird》 | 補盤名；「常被視為」→「被樂評稱為」 | QA 無《》；只有 Ben Ratliff 一家 |
+| Koopman《Bach: Complete Cantatas》 | 補盤名；Erato 中止句併入前句；「前一套用童聲合唱，他改用女高音」→「他改用女高音而非童聲」 | QA 無《》；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：反叛歌交給電吉他與〈Arawan〉拍手、開頭結尾無 Staples 嗓音與親友過世、滑鼠點擊與 Mica Levi 兩個聲音世界、女低音沙啞與 hiburan、三度御前演唱與 Mulatu 編曲、新歌精選與 Kurzweil 250／24 層和聲、平靜山中錄音與 ZZ Top boogie、2012 初版與〈Bonetrousle〉、樓上樓下重繞磁帶與錄音室隱士、無條件出資與 BBE 合輯、十七歲概念專輯與地下室淹水、每天一首歌、車庫錄音室與 Hall of Fame、44 歲中年與 Coral sitar、十五台音箱與五十到八十遍、偏離青少年情歌、AM 電台搖滾、戀情循環選曲、鋼琴換電吉他、Yester 推向民謠、〈Straight to the Top〉兩幕、垃圾箱比大鼓響與卡車油箱、母帶趕工與 Bachelard、斯拉夫黑暗色調、Elvin Jones 刷子、67 歲生日、Berklee 募款、第二套古樂器全集、Babyface／Foster／R. Kelly。QA 0 問題，30 張前四字互異。
+
+### rw-175 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-175.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約一分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 17 處。
