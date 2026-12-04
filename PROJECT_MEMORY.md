@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-171、rw-172 上線（60 張，r96）
+
+- **rw-171**（The Move、Muddy Basin Ramblers、Muhal Richard Abrams、Murder Capital、The Names、The National 3、Natural Four、New Pornographers、O'Jays 3、Observatory 4、Oddfellows、Olivia Tremor Control、The Orb、Paradise Bangkok、Paragons、The Passage、Persuaders、Pictish Trail、the pillows、Platters、Promise Ring、The Quests、Raincoats）：研究 3 支＋主線補查 2 張（Questing、LITTLE BUSTERS），審稿改 10 張 13 處。
+- **rw-172**（Residents 2、RH Factor、Richman Toy、S.O.S. Band 2、Search Party、Selecter、Shins 2、Shirelles、Shop Assistants、SIGIT、Silvertones、Sisters of Mercy 2、Smithereens、Smiths 3、Soul Children、Specials、THE SQUARE 2、Stranglers、Strokes、Style Council、Sundays、Supremes 2）：研究 3 支＋主線補查 3 張（Silver Bullets、Genesis、Adventures），審稿改 1 處。
+- 上一個工作階段中途停掉未推，本次從卡單重做。無留置；無待店主處理（Platters genres 標 hiphop、Search Party 年份 1968／1969 記在 PLAN，未改 seed）。WebSearch 本工作階段 54 次。
+- **主要檔案**：`batch-progress/desc-rewrite-20261201/{PLAN.md,rulings.md,review-rw-17{1,2}.json,kv-before-rw-17{1,2}.json}`、`desc-tools/batches/{cards,research,output}/rw-17{1,2}*`、onboarding manifest 27 處。
+- **驗證**：`rw.mjs qa` 兩批 0 問題；`kv-token-check` exit 0；KV bulk put Success、`rw.mjs verify` 30/30×2、`front-check` 前台 30/30×2（CURATED 0）。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-167、rw-168 上線（60 張，r94）
 
 - **rw-167**（Crystals、The Cure 6、The Damned 2、Brubeck 2、The Dawn、The dB's、Decemberists 2、Delfonics、The Deli、Derek Trucks Band、Descendants of Mike and Phoebe、Divine Comedy、Doobie Brothers、The Doors 2、Dramatics、Dubliners、Durutti Column 2、Edwin Hawkins Singers、Emotions、Everly Brothers）：上線 30（回讀 30/30、前台 30/30，CURATED 0）；審稿改 21 張 39 處（10 張補《盤名》並壓字數、7 處單一來源「常被視為」、刪銷量／單曲榜位／版本雜項、Wish「三把吉他」無據、Faith 鉤子點明是歌詞內容）；主線補查 Seventeen Seconds。
