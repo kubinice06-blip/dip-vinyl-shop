@@ -3999,3 +3999,55 @@ QA 首跑 24 張「無《》」——兩支寫作層都把第二句寫成「這�
 - KV：`kv-token-check` exit 0；舊值 `kv-before-rw-168.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
 - onboarding manifest 同步 15 處。
 - 本工作階段（r94）WebSearch 合計 66 次（研究層 rw-167 25、rw-168 36，主線 5）。
+## rw-173（30 張，經典度≥4：The Supremes、Swan Silvertones、Tallis Scholars 2、Teardrop Explodes、Temptations 2、The Thing With Five Eyes、Three Degrees、The Times、The Trees、The UMC's、Upsetters、The Used、Vaselines、Velvet Underground 2、The Verve 3、Walker Brothers、Walkmen、Wallflowers、Waterboys、WCPAEB 2、Whispers 2、White Stripes 2）— r97
+
+- 研究：3 支 Sonnet，WebSearch 8＋7＋7＝22 次；none 0。AllMusic、Pitchfork、SoulTracks、Sputnik、Discogs 403。
+- **事故**：rw-173-c 與 rw-174-c 兩支研究代理共用 scratchpad 同名暫存檔，互相覆蓋，兩檔各混入對方的卡（rw-173-c 缺 Whispers ×2、White Stripes ×2，多了 Tim Buckley ×2、Tim Hardin ×2）。主線依 key 合併兩檔、重名者取 facts 較多者、按卡單歸位，兩批 30／30 齊全。教訓：派工詞加「直接寫自己的輸出檔，不經共用暫存檔」（寫作層已加）。
+- **主線補查**（WebSearch 5 次＋curl，facts 標【主線補查】）：UMC's（Albumism 35 週年專文：Haas G／RNS 早期放克、六〇年代末爵士循環、前衛搖滾取樣，Blue Mitchell、Delegation、Funkadelic 取樣，F.U.N. 盤名）→ story／sound ok；Whispers《Just Gets Better》（Reviews & Dunn：Reid／Babyface 與 Sylvers 分工、各曲速度）→ ok；Walker Brothers（部落格：Scott 四首與其餘不同範疇、Gary 成人抒情）→ sound 仍薄；The Times（Trouser Press：重現 1967 搖擺倫敦、低預算、媚俗曲）→ sound ok；Sing Smokey（uDiscover 摘要：豐厚層疊、風琴驅動收尾曲）。
+- 事實裁定：Three Degrees 不寫成軍年（1965，舊稿 1963 錯）；Swan Silvertones 不寫 Paul Simon 那句（出自 1959 Vee-Jay 錄音）；Josquin 不寫 Petrucci、「兩座」Diapason d'Or；Tenebrae 寫三晚各六首；Teardrop 不寫初版收單曲重製；White Blood Cells 不寫 Free Press；De Stijl 不寫三色定案；Walkmen 不寫「主要錄於 Marcata」；WCPAEB Part One 不寫 1965 認識、「西岸版 VU」；Loaded 的 1995 是《Peel Slowly and See》盒裝（正文不寫）；A Storm in Heaven 不寫「只能靠船」與原名；A Northern Soul 不寫草坪車傳聞。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 13 張 20 處，改動檔 `review-rw-173.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Swan Silvertones | 「這片 1991 年的 CD 把…併在一起」→「《Love Lifted Me / My Rock》把…併成一片 CD」；刪「團體 1938 年由當礦工的 Jeter 在西維吉尼亞組成。」 | QA 無《》；壓字數 |
+| Tallis《Josquin》 | 第二句改以《Josquin: L'homme armé Masses》起句；刪「，篇幅大到難以在音樂會演出」 | QA 無《》；壓字數 |
+| Tallis《Victoria》 | 「這是…錄的 Tomás Luis de Victoria 十八首」→「《Victoria: Tenebrae Responsories》是…錄的十八首」 | QA 無《》 |
+| Sing Smokey | 補盤名；「交響樂團加弦樂」→「另加弦樂」；「Robinson 看出 David Ruffin 是沉睡的巨人，把這首轉給他唱」→「Robinson 把這首交給 David Ruffin 唱」 | QA 無《》；壓字數 |
+| VU 同名 | 補盤名；刪「，只有〈The Murder Mystery〉偏前衛」 | QA 無《》；壓字數 |
+| A Northern Soul | 補盤名；刪「，錄音期衝突不斷」；「是第一首抒情曲」→「是樂團第一首抒情曲」；Funkadelic 補空格 | 研究稿：樂團第一首抒情曲，原句讀成專輯內第一首 |
+| Urban Hymns | 補盤名；「Richard Ashcroft 說」→「Ashcroft 說」 | QA 無《》；壓字數 |
+| Bringing Down the Horse | 補盤名；刪「歌全由 Dylan 寫，」「〈One Headlight〉拿下兩座葛萊美，」 | QA 無《》；壓字數 |
+| This Is the Sea | 補盤名；刪「，〈Old England〉批評柴契爾主義」 | QA 無《》；壓字數 |
+| Just Gets Better With Time | 補盤名；刪「被認為證明他們聽起來仍然現代、又不疏遠老歌迷」；鉤子「1963 年成軍的老牌人聲團，到了八〇年代中期找來」→「成軍二十多年的老牌人聲團，找來了」 | 評價只有 Derrick Dunn 部落格一家；壓字數 |
+| Whispers 同名 | 「這張 1979 年的同名專輯是…，也是跟著 Dick Griffey 轉投 SOLAR 之後所錄」→「1979 年的同名專輯《The Whispers》是…，錄於轉投 SOLAR 之後」 | QA 無《》；壓字數 |
+
+其餘逐張四問無改，研究稿逐條對過：嫌 kiddie-ish 與跺腳節拍、Jeter 假聲與 Al Green、三十一首彌撒與 mensuration canon、蠟燭逐支熄滅與三晚各六首、Rockfield 一年與多組製作人、死命抵抗與三座葛萊美、Köhnen 研讀阿拉伯音階、MFSB 與 Supremes 味、Whaam! 與 Pop Art、校車朝聖與私壓、Cherokee 語朗讀、Feldmann 與嘶吼／旋律切換、Cobain 最愛詞曲作者、Atlantic 要單曲與 Tucker 懷孕、Cale 離團與雙吉他、六年感情與 Owen Morris、磨坊 jam 與 Leckie、24 位弦樂與 McCabe 重錄、"Heroes" 參考專輯與刑求政權情歌、〈The Rat〉重錄與 tremolo 吉他、Burnett demo 與 LeBlanc、12 弦吉他 wall of sound、羅斯福演說與 Hal Blaine、Minimoog 貝斯與 Hathaway、風格派與八軌、前夫妻與孟菲斯三天。QA 0 問題，30 張前四字互異。
+
+### rw-173 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-173.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；首讀 0/30、約兩分鐘後 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 11 處。
+
+## rw-174（30 張，經典度≥4：The Yardbirds、TMGE、Thee Sacred Souls、Thee Sinseers、Thelma Houston、Thievery Corporation、Thin White Rope、Third Eye Blind、This Mortal Coil、This Will Destroy You 2、Thom Yorke、Thomas A. Dorsey、Thomas de Pourquery、Three 6 Mafia 3、Thundercat、Ticket、Tiken Jah Fakoly、Tim Berne 2、Tim Buckley 2、Tim Hardin 2、Tim Hecker、Tim McGraw、Tina Brooks、Tinariwen）— r97
+
+- 研究：3 支 Sonnet，WebSearch 12＋15＋9＝36 次；none 0。AllMusic、Pitchfork、All About Jazz、Jazz Music Archives、Sputnik、Tidal、Uncut 403。c 組暫存檔事故見 rw-173。
+- **主線補查**（WebSearch 3 次，facts 標【主線補查】）：Tim Berne《Mutant Variations》（Penguin Guide 轉貼：首張為參與樂手量身寫曲、Robertson 首度加入；米蘭 Barigozzi 錄音）→ story ok、sound 仍薄；《Sanctified Dreams》（Power Station、五重奏編制、Columbia 爭議、Chapin「tight and demanding」）→ 薄寫；Play Sun Ra（只查到 Victoires du Jazz 年度專輯）→ 薄寫。Chapter 2、Precious Lord、Françafrique、Everywhere 聲音薄寫。
+- 事實裁定：Sanctified Dreams 不寫 Tower Records／Gary Lucas（是前一張）、不寫銷量差解約；This Mortal Coil 不寫 Perry、Gerrard 唱並彈揚琴、〈Fyt〉不寫；Thelma Houston 不寫 Lovesmith 製作標題曲；Thee Sinseers 不寫牙醫診所；Thievery 不寫家具行夜店；Thin White Rope 不寫 Frontier、十首歌；This Will Destroy You 不寫克隆氏症、《Moneyball》；TMGE 不寫巡演場數；Dorsey 不寫「一生幾乎沒以主角身分發唱片」；Chapter 2 不寫銷量（維基自相矛盾）；Françafrique 只寫年份、不寫 kora；Drunk 不寫封面致敬與「最愛詞曲作者」；Goodbye and Hello 不寫 TTG；Everywhere 不寫銷量；Aman Iman 不寫「層次更密」、英國混音；Young Mountain 卡單標 EP、維基作首張專輯／demo，正文寫「作品」。
+
+### 主線審稿（2026-12-04，逐張 30 張，改 4 張 6 處，改動檔 `review-rw-174.json`）
+
+| key | 改動 | 依據 |
+|---|---|---|
+| Thee Sacred Souls | 「Thee Sacred Souls 是聖地牙哥三人組，這張 2022 年的同名首作由…」→「《Thee Sacred Souls》是聖地牙哥三人組 2022 年的同名首作，由…」 | QA 無《》 |
+| When the Smoke Clears | 補盤名；刪「延續前兩張的末日主題，」；「被讀作」→「像是」 | QA 無《》；壓字數 |
+| Starsailor | 鉤子「十多軌」→「十多層」 | QA 鉤子雜項詞「軌」 |
+| Tim Hardin 2 | 鉤子「兩百多個版本」→「兩百多次」 | QA 鉤子雜項詞「版本」 |
+
+其餘逐張四問無改，研究稿逐條對過：Beck 最後疊錄與五天趕錄、アベ riff 與合奏、Instagram demo 與錄到凌晨、Quiñones 從 ska 追回靈魂樂與類比磁帶、Diana Ross 與 Hal Davis 破音、dub 貝斯與 sitar、三個「太」與 krautrock 律動、輕快旋律唱自殺冰毒性侵、Ivo 翻唱計畫與 Fraser／Gerrard、click 節拍與 Congleton、Galindo 唱歌像 Radiohead 與 CD-R、旅館筆電與 David Kelly、Dorsey 監製與國家錄音登記簿、Super-Sonic Jazz 團名與 Victoires、全美鋪貨與 Lord Infamous、Willie Hutch 取樣與嘉年華風管風琴、大廠預算與 808、Kendrick 到 Loggins 與 yacht rock、威靈頓三天與 Hendrix 式獨奏、法軍基地與 Tuff Gong、量身寫曲與無和聲樂器、Columbia 爭議與五重奏、大鍵琴卡林巴與 Yester、Berio／Berberian 與不規則拍子、弦樂氣哭與 Mose Allison、Carpenter 與 Mainieri、Matisse 與管風琴失真、新傳統轉鄉村流行與 Faith Hill、擱置二十多年與 Mosaic、拍手節拍與巴馬科兩週。QA 0 問題，30 張前四字互異。
+
+### rw-174 上線
+
+- KV：`kv-token-check` exit 0；舊值 `kv-before-rw-174.json`；30 鍵（desc2）`wrangler@4 kv bulk put --remote` Success；45 秒後回讀 **30/30 一致**；`front-check` **前台 30/30 新稿**（CURATED 0）。
+- onboarding manifest 同步 13 處。
+- 本工作階段（r97）WebSearch 合計 66 次（研究層 rw-173 22、rw-174 36，主線 8）。
