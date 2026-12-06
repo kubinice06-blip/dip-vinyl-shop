@@ -7661,5 +7661,188 @@ section('44 v7 A3 客人牌偏科、照身分配色（SPEC §2 A3；content C.v7
     ok(EN.bagScore(K, r0.bag.concat([id]), r0) === raw || J(r0.bag) !== J(r.bag), 'A3 沒開：bagScore 不看 kept（逐字舊算法）'); }
 });
 
+section('45 v7 A2 手上有才出得了（SPEC §2 A2；content C.v7.held.fb 兩種都驗）：計畫色只在手上有的顏色裡挑、實際出的顏色一定在手上、出 back＝那色的牌裡星最高的、讀你／唬人要去的顏色手上沒有（other 換另一種唬法還是沒有就照實／honest 直接照實）、唬人讀你不出王牌、王牌算它自己那一軸、封色封到唯一那色＝出別的軸（不是 undefined）、招牌、半指的第二色優先放手上有的、每手照樣 8 次亂數（亂數流跟沒開一樣）、整趟每手都守規則', () => {
+  EN.setCtx(null);
+  const K = V7K, J = x => JSON.stringify(x), B = EN.BEATS, CO = EN.COUNTER_OF;
+  const mk = (id, c, o, h, back, tier) => ({ id, artist: id, album: id, c, o, h, tier: tier || null, genres: [], region: 'xx', back });
+  const pDef = () => EN.playerDef(K, { bag: K.gifts.hall.slice(), ace: 'hall', hp: 14, maxHp: 14 }, {});
+  const third = (a, b) => ATTRS.find(x => x !== a && x !== b);
+  // 一手：把他的手牌、參數直接擺好再叫 beginHand（第 n 手；亂數種子 seed）。o：{fb, a2:false＝舊規則, q, rho, beta, rel（你上一手怎麼應付：counter／mirror／third）, seal, half, sig, w, nz, n, seed, hkey}
+  const hand = (cards, o) => {
+    o = o || {};
+    const { duel } = EN.startDuel(pDef(), EN.enemyDef(K, 'copycat', {}), { seed: 7, hintTable: EN.hintTableOf(K), v7: o.a2 === false ? null : { rules: { a2: true }, held: { fb: o.fb || 'honest' } } });
+    const E = duel.e;
+    E.hand = cards.map(c => Object.assign({}, c)); E.pile = []; E.thrown = []; duel.n = (o.n || 2) - 1; duel.rng = (o.seed == null ? 99 : o.seed) >>> 0; duel.log = [];
+    E.coef = { w: o.w == null ? 1 : o.w, nz: o.nz == null ? 0 : o.nz, mercy: false }; E.q = o.q == null ? 1 : o.q; E.qMercy = 0; delete E.mercyP; delete E.main; delete E.mainBias;
+    E.hkey = (o.hkey == null ? 4242 : o.hkey) >>> 0; delete E.rho; delete E.beta; delete E.half; delete E.none; delete E.seal; delete E.sig;
+    if (o.rho > 0) { E.rho = o.rho; E.rhoMul = 1; E.rhoCap = 1; E.rMercy = 0; }
+    if (o.beta != null) E.beta = o.beta;
+    if (o.half > 0) E.half = o.half;
+    if (o.seal) { E.seal = o.seal; E.sealFrom = 1; }
+    if (o.sig) E.sig = o.sig;
+    duel.last = null;
+    if (o.rel) { const X = o.relHint || 'c'; duel.last = { hint: { attr: X, kind: 'one', line: 'x' }, pAttr: o.rel === 'counter' ? CO[X] : o.rel === 'mirror' ? X : B[X] }; }
+    const rng0 = duel.rng; EN.beginHand(duel, []);
+    return { duel, plan: duel.plan, rng0, rng1: duel.rng, card: duel.e.hand[duel.plan.idx] };
+  };
+  const backsOf = cards => [...new Set(cards.map(c => EN.backOf(c)))];
+  const C5 = mk('t-c5', 5, 2, 2, 'c'), C4 = mk('t-c4', 4, 3, 1, 'c'), O5 = mk('t-o5', 2, 5, 2, 'o'), O4 = mk('t-o4', 3, 4, 1, 'o'), O3 = mk('t-o3', 1, 3, 2, 'o'), H5 = mk('t-h5', 2, 2, 5, 'h'), H4 = mk('t-h4', 1, 3, 4, 'h');
+  const ACE = Object.assign({}, K.cards[K.aces.heresy], { back: 'h' });   // 王牌（硬蕊那一軸）
+
+  // ---- 他手上一色：不管照實／唬人／讀你，出的一定是那一色、那色最大的那張；要去的顏色沒有＝照實（兩種 fb 都一樣：沒有別的顏色可以換）----
+  { let n = 0, bad = 0, fbB = 0, fbR = 0;
+    for (const fb of ['honest', 'other']) for (const q of [1, 0]) for (const beta of [1, 0]) for (const rel of [null, 'counter', 'mirror', 'third']) for (let s = 0; s < 6; s++) {
+      const x = hand([O4, O5, O3], { fb, q, beta, rho: rel ? 1 : 0, rel, relHint: 'o', seed: 100 + s, hkey: 7 * s + 1 }), p = x.plan; n++;
+      if (p.attr !== 'o' || p.hint.attr !== 'o' || p.idx !== 1 || p.bluff !== false || !['honest', 'readHonest'].includes(p.why)) bad++;
+      if (p.fb === 'bluff') fbB++; if (p.fb === 'read') fbR++;
+    }
+    ok(n === 192 && bad === 0 && fbB > 0 && fbR > 0, '一色：一律照實出那一色最大的那張（唬人／讀你要去的顏色手上沒有＝照實，記 plan.fb）', { n, bad, fbB, fbR }); }
+
+  // ---- 他手上兩色（計畫色 X＝星最高那色、另一色 Y、手上沒有的 Z）：唬人／讀你要去 Y＝照去；要去 Z＝other 改去 Y（還是唬）／honest 照實 ----
+  { let n = 0, bad = 0; const seen = {};
+    for (const [cards, X, Y] of [[[C5, O4, O3], 'c', 'o'], [[O5, H4, O3], 'o', 'h'], [[H5, C4, H4], 'h', 'c'], [[C5, H4, C4], 'c', 'h'], [[O5, C4, O4], 'o', 'c']]) {
+      const Z = third(X, Y), bestOf = a => { let bi = -1; cards.forEach((c, i) => { if (c.back === a && (bi < 0 || c[a] > cards[bi][a])) bi = i; }); return bi; };
+      for (const fb of ['honest', 'other']) for (let s = 0; s < 5; s++) {
+        // 唬人：beta 1＝去 BEATS[X]、beta 0＝去 COUNTER_OF[X]
+        for (const beta of [1, 0]) {
+          const t = beta ? B[X] : CO[X], x = hand(cards, { fb, q: 0, beta, seed: 300 + s, hkey: 11 * s + 3 }), p = x.plan; n++;
+          const want = t === Y ? { attr: Y, why: 'bluff', fb: undefined } : fb === 'other' ? { attr: Y, why: 'bluff', fb: 'bluff' } : { attr: X, why: 'honest', fb: 'bluff' };
+          seen[(t === Y ? 'held' : 'gone') + '|' + fb + '|bluff'] = 1;
+          if (p.hint.attr !== X || p.attr !== want.attr || p.why !== want.why || p.fb !== want.fb || p.idx !== bestOf(want.attr) || p.bluff !== (want.attr !== X)) { bad++; if (bad < 4) console.log('     two/bluff', J([cards.map(c => c.id), fb, beta, p, want])); }
+        }
+        // 讀你：counter＝去 BEATS[X]、mirror＝去 COUNTER_OF[X]、third＝正好是計畫色（readHonest）
+        for (const rel of ['counter', 'mirror', 'third']) {
+          const t = rel === 'counter' ? B[X] : rel === 'mirror' ? CO[X] : X, x = hand(cards, { fb, q: 1, rho: 1, rel, relHint: 'c', seed: 400 + s, hkey: 13 * s + 5 }), p = x.plan; n++;
+          const want = t === X ? { attr: X, why: 'readHonest', fb: undefined } : t === Y ? { attr: Y, why: 'read', fb: undefined } : fb === 'other' ? { attr: Y, why: 'bluff', fb: 'read' } : { attr: X, why: 'honest', fb: 'read' };
+          seen[(t === X ? 'same' : t === Y ? 'held' : 'gone') + '|' + fb + '|read'] = 1;
+          if (p.hint.attr !== X || p.attr !== want.attr || p.why !== want.why || p.fb !== want.fb || p.idx !== bestOf(want.attr) || p.rel !== rel) { bad++; if (bad < 4) console.log('     two/read', J([cards.map(c => c.id), fb, rel, p, want])); }
+        }
+      }
+    }
+    ok(n === 250 && bad === 0 && Object.keys(seen).length === 10, '兩色：要去的顏色手上有＝照去；沒有＝other 換另一種唬法（去手上另一色，why bluff）／honest 直接照實；讀你正好是計畫色＝readHonest', { n, bad, seen: Object.keys(seen).sort() }); }
+
+  // ---- 他手上三色（每張只有 back 那軸高）：A2 開跟沒開一模一樣（顏色、哪一張、why、提示）----
+  { let n = 0, diff = 0, kinds = {};
+    for (let s = 0; s < 240; s++) {
+      const o = { q: [1, 0.5, 0][s % 3], beta: [1, 0.5, 0][(s >> 1) % 3], rho: s % 4 ? 0.6 : 0, rel: [null, 'counter', 'mirror', 'third'][s % 4], seed: 900 + s, hkey: 31 * s + 7, nz: 2, w: 1, half: s % 5 === 0 ? 0.5 : 0 };
+      const cards = [[C5, O4, H4], [C4, O5, H5], [H5, C5, O5]][s % 3];
+      const a = hand(cards, Object.assign({ fb: s % 2 ? 'other' : 'honest' }, o)), b = hand(cards, Object.assign({ a2: false }, o)); n++;
+      kinds[a.plan.why] = 1;
+      if (J(a.plan) !== J(b.plan) || a.rng1 !== b.rng1 || a.plan.fb) diff++;
+    }
+    ok(n === 240 && diff === 0 && kinds.honest && kinds.bluff && kinds.read && kinds.readHonest, '三色都有：A2 開著＝沒開（計畫、實際顏色、哪一張、提示、亂數流一字不差；沒有退路）', { n, diff, kinds }); }
+
+  // ---- 亂數：每手照樣 8 次——A2 開／關從同一個狀態出發，beginHand 之後 duel.rng 一樣（一色、兩色、封色、王牌、退路都算） ----
+  { let n = 0, diff = 0, fbs = 0, not8 = 0; const rngOf = s => lcg(s);
+    for (let s = 0; s < 400; s++) {
+      const R = rngOf(5000 + s), pool = [C5, C4, O5, O4, O3, H5, H4, ACE], cards = []; const k = 1 + Math.floor(R() * 3);
+      while (cards.length < k) { const c = pool[Math.floor(R() * pool.length)]; if (!cards.some(x => x.id === c.id)) cards.push(c); }
+      const o = { q: R(), beta: R(), rho: R() < 0.5 ? R() : 0, rel: [null, 'counter', 'mirror', 'third'][Math.floor(R() * 4)], seal: R() < 0.25 ? ATTRS[Math.floor(R() * 3)] : null, half: R() < 0.3 ? 0.5 : 0, seed: 7000 + s, hkey: 17 * s + 9, nz: 3 * R(), w: 1 };
+      const a = hand(cards, Object.assign({ fb: s % 2 ? 'other' : 'honest' }, o)), b = hand(cards, Object.assign({ a2: false }, o)); n++;
+      if (a.plan.fb) fbs++;
+      if (a.rng0 !== b.rng0 || a.rng1 !== b.rng1 || a.rng1 === a.rng0) diff++;
+      const st8 = { rng: a.rng0 }; for (let i = 0; i < 8; i++) EN.rng(st8);                      // 8 次：同一顆亂數自己走 8 步＝beginHand 之後的 duel.rng
+      if (st8.rng !== a.rng1) not8++;
+    }
+    ok(n === 400 && diff === 0 && not8 === 0 && fbs > 20, 'A2 不多取亂數：每手正好 8 次；同一個狀態開／關，beginHand 之後的 duel.rng 相同（含退路、封色、王牌的手）', { n, diff, not8, fbs }); }
+
+  // ---- 王牌算它自己那一軸；唬人／讀你絕不出王牌（那色只有王牌＝當作手上沒有）----
+  { ok(J(EN.v7Colors(EN.v7Backs([ACE, C4, O4]))) === J(['c', 'o', 'h']), '王牌算它自己的主打色（S 裡有那一色）');
+    const a = hand([C4, ACE, O4], { q: 0, beta: 1 });                         // 計畫＝硬蕊（王牌 7 星最大）→ 照實出王牌，不唬
+    ok(a.plan.why === 'ace' && a.plan.attr === 'h' && a.plan.idx === 1 && a.plan.hint.attr === 'h' && !a.plan.fb, '計畫色那色最大的是王牌＝照實出王牌', a.plan);
+    let n = 0, bad = 0, toAce = 0, other = 0, honest = 0;
+    for (const fb of ['honest', 'other']) for (let s = 0; s < 80; s++) {
+      const x = hand([C4, ACE, O4], { fb, q: 0, beta: s % 2, rho: s % 4 === 0 ? 1 : 0, rel: ['counter', 'mirror'][s % 2], seed: 1200 + s, hkey: 19 * s + 1, w: 0, nz: 1 }), p = x.plan; n++;
+      if (p.why !== 'ace' && (x.card.tier || p.attr === 'h')) bad++;
+      if (!['c', 'o', 'h'].includes(p.attr) || EN.backOf(x.card) !== p.attr) bad++;
+      if (p.fb) { toAce++; if (fb === 'other') { if (p.attr !== p.hint.attr && p.why === 'bluff') other++; else if (p.why !== 'honest') bad++; } else { if (p.attr === p.hint.attr && p.why === 'honest') honest++; else bad++; } }
+    }
+    ok(n === 160 && bad === 0 && toAce > 10 && other > 0 && honest > 0, '唬人／讀你要去的那色只有王牌＝當作沒有（other 去另一色、honest 照實）；王牌只在照實那手出', { n, bad, toAce, other, honest });
+    const only = hand([ACE], { q: 0, beta: 1 }), sealed = hand([ACE], { q: 0, seal: 'h' });
+    ok(only.plan.why === 'ace' && only.plan.attr === 'h' && only.plan.idx === 0 && sealed.plan.idx === 0 && sealed.plan.attr === 'h' && sealed.plan.hint.attr === 'h', '手上只剩王牌（就算那一軸被封）＝照實出王牌，不會出 undefined', [only.plan, sealed.plan]); }
+
+  // ---- 封色：封的那色從 S 拿掉；只剩那一色＝拿手上的牌出別的軸（星數照那張牌那軸），不是 undefined ----
+  { let n = 0, bad = 0;
+    for (const fb of ['honest', 'other']) for (const q of [1, 0]) for (const rel of [null, 'counter', 'mirror']) for (let s = 0; s < 5; s++) {
+      const x = hand([O4, O5, O3], { fb, q, beta: s % 2, rho: rel ? 1 : 0, rel, seal: 'o', seed: 1500 + s, hkey: 23 * s + 2 }), p = x.plan; n++;
+      // O4＝3/4/1、O5＝2/5/2、O3＝1/3/2：別的軸最高＝O4 的經典 3 星
+      if (p.attr !== 'c' || p.hint.attr !== 'c' || p.idx !== 0 || p.why !== 'honest' || p.fb !== 'seal' || p.bluff !== false || x.card[p.attr] !== 3) { bad++; if (bad < 3) console.log('     seal', J(p)); }
+      const v = EN.view(x.duel), acts = EN.legalActions(x.duel), pv = EN.preview(x.duel, acts[0], { i: p.idx, attr: p.attr });
+      if (!v.hint || v.hint.attr !== 'c' || !pv || !Number.isInteger(pv.toE) || !Number.isInteger(pv.toP)) bad++;
+      const ev = EN.resolveTurn(x.duel, acts[0]); const cl = ev.find(e => e.t === 'clash');
+      if (!cl || !ATTRS.includes(x.duel.last.eAttr) || x.duel.last.eAttr !== 'c') bad++;
+    }
+    ok(n === 60 && bad === 0, '封色封到他唯一那色：出手上的牌的別的軸（那張那軸的星數）、照實講、plan.fb seal；preview／resolveTurn 照常', { n, bad });
+    let m = 0, bad2 = 0, fbN = 0;
+    for (const fb of ['honest', 'other']) for (let s = 0; s < 40; s++) {
+      const x = hand([C5, O4, O3], { fb, q: 0, beta: s % 2, rho: s % 3 === 0 ? 1 : 0, rel: 'counter', seal: 'o', seed: 1700 + s, hkey: 29 * s + 4, nz: 2 }), p = x.plan; m++;
+      if (p.hint.attr !== 'c' || p.attr !== 'c' || p.idx !== 0 || p.why === 'bluff' || p.why === 'read') bad2++;     // 手上只有經典、冷門；冷門被封＝只剩經典：一律出經典
+      if (p.fb) fbN++;
+    }
+    ok(m === 80 && bad2 === 0 && fbN > 0, '兩色、其中一色被封：計畫色與實際都只剩另一色（要去被封那色＝當作手上沒有）', { m, bad2, fbN });
+    let k = 0, bad3 = 0;
+    for (const fb of ['honest', 'other']) for (let s = 0; s < 40; s++) {
+      const x = hand([C5, O4, H4], { fb, q: 0, beta: s % 2, seal: 'h', seed: 1900 + s, hkey: 37 * s + 6, nz: 3 }), p = x.plan; k++;
+      if (p.attr === 'h' || p.hint.attr === 'h' || EN.backOf(x.card) !== p.attr) bad3++;
+      if (fb === 'honest' && p.fb && p.attr !== p.hint.attr) bad3++;
+    }
+    ok(k === 80 && bad3 === 0, '三色、封一色：計畫與實際都不落在被封那色、出的牌 back＝實際顏色', { k, bad3 }); }
+
+  // ---- 出哪張：back＝實際顏色的牌裡星最高的（別張那一軸更高也不出：色背說了算）----
+  { const WIDE = mk('t-wide', 5, 5, 3, 'c'), x = hand([WIDE, O4, H4], { q: 1, w: 0, nz: 1, seed: 77 }), y = hand([WIDE, O4, H4], { a2: false, q: 1, w: 0, nz: 1, seed: 77 });
+    let n = 0, bad = 0, differs = 0;
+    for (let s = 0; s < 60; s++) {
+      const a = hand([WIDE, O4, H4], { q: 0.5, beta: 0.5, w: 0, nz: 1, seed: 2100 + s, hkey: 41 * s + 8 }), b = hand([WIDE, O4, H4], { a2: false, q: 0.5, beta: 0.5, w: 0, nz: 1, seed: 2100 + s, hkey: 41 * s + 8 }); n++;
+      if (EN.backOf(a.card) !== a.plan.attr) bad++;
+      if (a.plan.attr === 'o' && a.card.id !== 't-o4') bad++;
+      if (a.plan.idx !== b.plan.idx) differs++;
+    }
+    ok(n === 60 && bad === 0 && differs > 0 && x && y, '出的牌 back＝實際顏色（冷門那手出冷門色背的那張，不出經典色背、冷門也 5 星的那張；舊規則會出後者）', { n, bad, differs }); }
+
+  // ---- 招牌（sig）：那張在手上＝照實出它的 back；那色被封＝這手不簽 ----
+  { const TIE = mk('t-tie', 4, 4, 2, 'o');                                    // 最高軸並列：back 寫冷門，舊規則 topAttr＝經典
+    const a = hand([C4, TIE, H4], { q: 0, n: 2, sig: { id: 't-tie', n: 2 } }), b = hand([C4, TIE, H4], { a2: false, q: 0, n: 2, sig: { id: 't-tie', n: 2 } });
+    ok(a.plan.attr === 'o' && a.plan.hint.attr === 'o' && a.plan.idx === 1 && a.plan.why === 'honest' && b.plan.attr === 'c' && b.plan.idx === 1, '招牌：A2＝照實出它的 back（一定在 S 裡）；沒開＝照舊出 topAttr', [a.plan, b.plan]);
+    const c = hand([C4, TIE, H4], { q: 1, n: 2, sig: { id: 't-tie', n: 2 }, seal: 'o' });
+    ok(c.plan.attr !== 'o' && c.plan.idx !== 1 && EN.backOf(c.card) === c.plan.attr, '招牌要去的顏色被封＝這手不簽（照一般的手出）', c.plan); }
+
+  // ---- 半指的第二色優先放手上有的：另外兩色只有一色在手上＝排除手上沒有的那色；兩色都有／都沒有＝照舊用雜湊（兩種都會出現） ----
+  { let n = 0, bad = 0; const two = { }, three = {}, one = {};
+    for (let s = 0; s < 60; s++) {
+      const x = hand([C5, O4, O3], { q: 1, half: 1, seed: 2500 + s, hkey: 43 * s + 11 }), p = x.plan, v = EN.view(x.duel); n++;
+      if (p.hint.kind !== 'half' || p.hint.attr !== 'c' || p.hint.not !== 'h' || J(v.hint.set) !== J(['c', 'o']) || v.hint.attr !== null) bad++;
+      two[p.hint.not] = 1;
+      const y = hand([C5, O4, H4], { q: 1, half: 1, seed: 2500 + s, hkey: 43 * s + 11 }); if (y.plan.hint.kind === 'half') three[y.plan.hint.not] = 1;
+      const z = hand([C5, C4], { q: 1, half: 1, seed: 2500 + s, hkey: 43 * s + 11 }); if (z.plan.hint.kind === 'half') one[z.plan.hint.not] = 1;
+      const off = hand([C5, O4, O3], { a2: false, q: 1, half: 1, seed: 2500 + s, hkey: 43 * s + 11 }), y0 = hand([C5, O4, H4], { a2: false, q: 1, half: 1, seed: 2500 + s, hkey: 43 * s + 11 });
+      if (J(y.plan) !== J(y0.plan) || off.plan.hint.kind !== 'half') bad++;
+    }
+    ok(n === 60 && bad === 0 && J(Object.keys(two)) === J(['h']) && Object.keys(three).length === 2 && Object.keys(one).length === 2, '半指：兩色（計畫色＋另一色）＝一律排除手上沒有的那色，提示的兩色都是他出得了的；三色／一色＝照舊雜湊（兩種都出現）', { n, bad, two, three, one }); }
+
+  // ---- 整趟每手都守規則（a2＋a3、a1＋a2＋a3；fb 兩種）：實際顏色在 S 裡、出的牌 back＝實際顏色而且是那色最大的、唬人讀你不出王牌、honest 的退路一律照實 ----
+  { const KO = Object.assign({}, V7K, { v7: Object.assign({}, V7K.v7, { held: { fb: 'other' } }) });
+    const tot = { hands: 0, bad: 0, fb: { honest: {}, other: {} }, colors: [0, 0, 0, 0], illegal: 0, bluff: 0, read: 0 };
+    for (const [fb, Kx] of [['honest', V7K], ['other', KO]]) for (const v7 of ['a2,a3', 'a1,a2,a3']) for (let s = 0; s < (QUICK ? 2 : 5); s++) {
+      const res = v7Play('a2-run-' + s, v7, 22, s % 2 ? 'novice' : 'thoughtful', { hand: duel => {
+        const p = duel.plan, E = duel.e, hc = E.hand.filter(Boolean), S = backsOf(hc), c = E.hand[p.idx]; tot.hands++; tot.colors[S.length]++;
+        if (duel.v7.held.fb !== fb) tot.bad++;
+        if (!c || !ATTRS.includes(p.attr)) { tot.bad++; return; }
+        if (p.fb === 'seal') { if (EN.backOf(c) === p.attr || c.tier) tot.bad++; }
+        else {
+          if (!S.includes(p.attr) || EN.backOf(c) !== p.attr) tot.bad++;
+          const mx = Math.max(...hc.filter(x => EN.backOf(x) === p.attr && (p.why === 'ace' || !x.tier)).map(x => (x.tier ? 7 : x[p.attr])));
+          if ((c.tier ? 7 : c[p.attr]) !== mx) tot.bad++;
+          if ((p.why === 'bluff' || p.why === 'read') && c.tier) tot.bad++;
+          if (p.why !== 'script' && !S.includes(p.hint.attr)) tot.bad++;                       // 計畫色也在 S 裡
+        }
+        if (p.fb) { tot.fb[fb][p.fb] = (tot.fb[fb][p.fb] | 0) + 1; if (fb === 'honest' && p.fb !== 'seal' && (p.attr !== p.hint.attr || p.why !== 'honest')) tot.bad++; if (fb === 'other' && p.fb !== 'seal' && p.attr !== p.hint.attr && p.why !== 'bluff') tot.bad++; }
+        if (p.why === 'bluff') tot.bluff++; if (p.why === 'read') tot.read++;
+      } }, Kx);
+      tot.illegal += res.bad;
+    }
+    console.log('     a2 runs: ' + J(tot));
+    ok(tot.hands > 300 && tot.bad === 0 && tot.illegal === 0 && tot.bluff > 0 && (tot.fb.honest.bluff | 0) > 0 && (tot.fb.other.bluff | 0) > 0, '整趟（兩種 fb × 有沒有色背）：每手實際顏色都在手上、出那色最大的那張、唬人讀你不出王牌、退路照 fb', tot); }
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }
