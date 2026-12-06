@@ -3485,9 +3485,12 @@
   //   各條的數字（先放規格的起點值；調數字記在 dev/v7/build/TUNING.md）——
   //     a1 backs：色背。max＝他手上露幾張（暗手上限）。讀：engine view().eBacks（畫面與策略）、組牌時寫在牌上的 back。
   //     a2 held：手上有才出得了。fb＝讀你／唬人要去的顏色手上沒有時怎麼辦：'other' 換另一種唬法、還是沒有就照實；'honest' 直接照實。讀：engine beginHand。
-  //     a3 decks：客人牌偏科、照身分配色。star＝主打軸目標星（[到第幾位, 最低, 最高]；0＝之後）、off＝其他軸最多幾星、
-  //       shapes＝每個身分 7 張的配色（[主打色, 第二色, 第三色] 幾張；同一輪至少三種形狀）、boss＝藏家那 6 張（三色各 2；另外帶的那張王牌算它自己的主打色）、
+  //     a3 decks：客人牌偏科、照身分配色。main＝主打軸目標星（[到第幾位, 最低, 最高]；0＝之後）、mix＝最低與最高不同的那一段，一副牌有幾成拿最高（主打色的先拿）、
+  //       off＝其他軸最多幾星、shapes＝每個身分 7 張的配色（[主打色, 第二色, 第三色] 幾張；同一輪至少三種形狀）、
+  //       boss＝藏家那 6 張（三色各 2；另外帶的那張王牌算它自己的主打色）、ownTo＝到第幾位為止他自己原本的唱片先留（顏色對得上的；0＝一律從卡池挑）、
   //       floor false＝不走 C.trial.curve.deck 的總星下限那條成長線、lootKeep＝戰利品保留壓過的星數。讀：engine trialDeck／guestDef、戰利品列。
+  //       形狀照身分（理由見 dev/v7/build/NOTES.md S1a）：文青同好、地下樂團吉他手 5+1+1（一路聽到底）；社團學長、音響發燒友、主理人 4+2+1（主打之外有一門副修）；
+  //       二手店老闆、前衛樂迷、樂評 3+3+1（兩門都熟）；藏家三色各 2（什麼都收）。
   //     a4 flip：翻面（現成機制，只改設定；C.assist.encore、C.encore.byFamily 不動）。lv1 true＝輔助牌 Lv1 就會翻面、give＝出貨六張各給什麼
   //       （'again' 再發動一次｜'hit' 下一手剋中多扣 hit）、lvHit＝養成 Lv1／Lv2／Lv3 下一手剋中再多扣幾、readCaught＝他想抓你上一手而你剋中也算、
   //       readHit＝被唬到多扣幾（蓋 C.trial.curve.read.hit.n；0＝拿掉）。讀：engine playerDef／encWhen／trialGuest。
@@ -3507,10 +3510,12 @@
     backs: { max: 3 },
     held: { fb: 'honest' },
     decks: {
-      star: [[5, 4, 5], [15, 5, 5], [0, 5, 6]],
+      main: [[5, 4, 5], [15, 5, 5], [0, 5, 6]],
+      mix: 0.5,
       off: 3,
       shapes: { copycat: [5, 1, 1], broke: [5, 1, 1], already: [4, 2, 1], needle: [4, 2, 1], skip: [3, 3, 1], buyer: [3, 3, 1], label: [4, 2, 1], critic: [3, 3, 1] },
       boss: [2, 2, 2],
+      ownTo: 5,
       floor: false, lootKeep: true
     },
     flip: {

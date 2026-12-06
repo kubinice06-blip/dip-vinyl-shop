@@ -1699,7 +1699,11 @@ export function v7Problems(C, E) {
   const D = V.decks;
   if (ok(obj(D), 'v7.decks 要是物件')) {
     ok(int(D.off, 1, 3), 'v7.decks.off 要是 1–3');
-    if (steps(D.star, 'v7.decks.star', 3)) for (const r of D.star) ok(int(r[1], 3, 6) && int(r[2], 3, 6) && r[1] <= r[2] && r[1] > D.off, 'v7.decks.star：主打星 3–6、最低 ≤ 最高、要比 off 高：' + JSON.stringify(r));
+    const dk = ['main', 'mix', 'off', 'shapes', 'boss', 'ownTo', 'floor', 'lootKeep'];
+    for (const k of Object.keys(D)) ok(dk.includes(k), 'v7.decks：不認得的鍵 ' + k + '（只准 ' + dk.join(' ') + '）');
+    if (steps(D.main, 'v7.decks.main', 3)) for (const r of D.main) ok(int(r[1], 3, 6) && int(r[2], 3, 6) && r[1] <= r[2] && r[1] > D.off, 'v7.decks.main：主打星 3–6、最低 ≤ 最高、要比 off 高：' + JSON.stringify(r));
+    ok(typeof D.mix === 'number' && D.mix >= 0 && D.mix <= 1, 'v7.decks.mix 要是 0–1 的數字（最低與最高不同的那一段，一副牌有幾成拿最高）');
+    ok(int(D.ownTo, 0, 999), 'v7.decks.ownTo 要是 ≥0 的整數（到第幾位為止他自己的唱片先留；0＝一律從卡池挑）');
     for (const k of ['floor', 'lootKeep']) ok(typeof D[k] === 'boolean', 'v7.decks.' + k + ' 要是布林');
     const EN = C.enemies || {}, man = C.prologueEnemy, ids = Object.keys(EN).filter(id => id !== man);
     const normals = ids.filter(id => !EN[id].elite && !EN[id].boss), elites = ids.filter(id => EN[id].elite), boss = ids.filter(id => EN[id].boss);
