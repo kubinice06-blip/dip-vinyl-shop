@@ -297,6 +297,11 @@
 //            只有 oracle 讀 duel.plan／e.hand／e.pile；其他只看 view(duel)＋content。thoughtful 照 curve harness：讀實際（加星後）的公開牌單、
 //            用放水後的 qNow、溢出傷害不算（打到 0 為止）、同分先取那軸星高的再取總星小的（tieHigh）
 //            runPolicy 的升級照 harness MIX（A D A H D A X D A H；X＝引擎沒有「不加」，改拿聲望上限）
+//            v7 骨架（dev/v7/SPEC.md §3）：v7readerH · v7reader · v7safe · v7back（看 view().eBacks；沒有色背＝humanRead／thoughtful／novice／formula，逐手相同）
+// v7        「讓對決更好玩」（dev/v7/SPEC.md r2；進度 dev/v7/build/NOTES.md）。開關與數字在 content C.v7；只有 v7Of(content, o) 讀它。
+//            newRun(content, {v7}) 快照 run.v7＝{rules:{a2:true…}, <開著那幾條的數字節>}（序章那一趟不寫；o.v7＝v7Parse 吃的值：false／'0' 全關、'all'、'a1,a2' 清單、沒給＝照 content）；
+//            fightSetup → startDuel(pDef, eDef, {v7}) 快照 duel.v7（只留 V7_DUEL 那幾條；序章那場、有劇本、切磋不寫）。沒有快照＝舊規則，run／duel／view 不多欄位。
+//            V7_RULES · V7_SEC · V7_DUEL · v7Parse · v7Of · v7Duel · v7On(run｜duel, id) · backOf(card) · v7Backs(hand) · v7Colors(backs) · v7Safe(S)
 // ============================================================================================================================
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -422,6 +427,73 @@
   const isAce = c => !!(c && c.tier);
   const isAcePlay = (c, a) => isAce(c) && aceAxis(c) === a;                 // 王牌只在自己那軸算王牌
   const eStarOf = (c, a) => isAcePlay(c, a) ? CFG.aceStar : star(c, a);
+
+  // ============================================================================================================================
+  // v7「讓對決更好玩」（dev/v7/SPEC.md r2；進度與裁定 dev/v7/build/NOTES.md）：開關、快照、色背的純函式。
+  //   這裡只管「這一趟／這一場生效哪幾條、數字多少」；每條規則的本體由 S1 各棒接在自己的入口（讀 v7On(run 或 duel, 'a2') 與快照裡那一節的數字）。
+  //   單一入口 v7Of(content, o)：只有它讀 content.v7。newRun 把結果快照進 run.v7（序章那一趟不寫）；fightSetup → startDuel 把對決層那幾條快照進 duel.v7（序章那場、切磋不寫）。
+  //   之後一律讀快照，不回頭讀 content：沒有快照＝舊規則，run／duel／view 一個欄位都不多（dev/v7/build/t8.sh：全關時 sim JSON 與改版前逐位元相同）。
+  //   亂數：v7 多出來的隨機一律 hash01(tag#hkey#n)，不取 duel.rng／run.rng（beginHand 每手固定 8 次不變）。
+  // ============================================================================================================================
+  const V7_RULES = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'c1', 'c2', 'c3', 'c4'];
+  // 每條規則帶哪幾節數字進快照（content C.v7 的鍵）
+  const V7_SEC = { a1: ['backs'], a2: ['held'], a3: ['decks'], a4: ['flip'], b1: ['arc'], b2: ['rest', 'wearBack'], b3: ['lineupFrom'], c1: ['major'], c2: ['counter'], c3: ['carry'], c4: ['relics'] };
+  // 對決層讀的那幾條（startDuel 只快照這幾條；其他是 run 層：組牌、聲望、上場、配件，開打前就算進 pDef／eDef 了）
+  const V7_DUEL = ['a1', 'a2', 'a4', 'b2'];
+  // v7Parse(x) -> undefined（沒指定＝照 content.v7.rules）｜false（全關）｜'all'（全開）｜[規則…]（只開列出的；不認得的丟掉、照 V7_RULES 的順序、不重複）。
+  //   網址 ?v7=、sim --v7、newRun 的 o.v7 都走這裡：'0'／'off'／false＝全關；'all'；'a1,a2'／['a1','a2']／{a1:true,a2:true}＝清單；''／'1'／true／沒給＝照 content
+  function v7Parse(x) {
+    if (x == null || x === true) return undefined;
+    if (x === false || x === 0) return false;
+    if (Array.isArray(x)) { const a = x.map(k => String(k).trim().toLowerCase()); return V7_RULES.filter(k => a.includes(k)); }
+    if (typeof x === 'object') return V7_RULES.filter(k => x[k] === true);
+    const t = String(x).trim().toLowerCase();
+    if (t === '' || t === '1' || t === 'on' || t === 'true') return undefined;
+    if (t === '0' || t === 'off' || t === 'none' || t === 'false') return false;
+    if (t === 'all') return 'all';
+    return v7Parse(t.split(','));
+  }
+  // 快照的形狀：{ rules: {a2: true…}（只列開著的）, <開著那幾條的數字節，深拷貝> }；一條都沒開＝null
+  function v7Snap(V, on) {
+    if (!on.length) return null;
+    const out = { rules: {} };
+    for (const k of on) out.rules[k] = true;
+    for (const k of on) for (const sec of V7_SEC[k]) if (V[sec] !== undefined) out[sec] = clone(V[sec]);
+    return out;
+  }
+  // v7Of(content, o) -> null（舊規則）｜快照。o＝newRun 的參數物件（讀 o.v7）或直接給 v7Parse 吃的值。
+  //   content.v7.on 不是 true＝null（總開關：o.v7 也開不了）；o.v7 沒給＝照 content.v7.rules、false＝null、'all'＝全開、清單＝只開列出的
+  function v7Of(content, o) {
+    const V = content && content.v7;
+    if (!V || typeof V !== 'object' || V.on !== true) return null;
+    const want = v7Parse(o && typeof o === 'object' && !Array.isArray(o) ? o.v7 : o);
+    if (want === false) return null;
+    const R = V.rules || {};
+    return v7Snap(V, want === 'all' ? V7_RULES.slice() : Array.isArray(want) ? want : V7_RULES.filter(k => R[k] === true));
+  }
+  // v7Duel(V) -> null｜對決層那幾條的快照（V＝run.v7、v7Of 的結果、或已經切過的；startDuel 寫進 duel.v7）
+  function v7Duel(V) {
+    if (!V || typeof V !== 'object' || !V.rules) return null;
+    return v7Snap(V, V7_DUEL.filter(k => V.rules[k] === true));
+  }
+  // v7On(x, id)：x＝run 或 duel（讀 x.v7）；那條規則在不在快照裡。沒有快照＝false＝舊規則
+  const v7On = (x, id) => !!(x && x.v7 && x.v7.rules && x.v7.rules[id] === true);
+  // 色背（A1）：一張牌的主打色。王牌＝它自己那一軸；牌上寫了 back（A3 組牌時寫）照寫的；否則最高軸，並列用牌的雜湊定（'back#'+id；不取亂數）
+  function backOf(c) {
+    if (!c) return null;
+    if (isAce(c)) return aceAxis(c);
+    if (ATTRS.includes(c.back)) return c.back;
+    const t = topAxes(c);
+    return t.length === 1 ? t[0] : t[Math.floor(hash01('back#' + c.id) * t.length)];
+  }
+  // 一手牌的色背 [{a, ace}]：照 經典→冷門→硬蕊 排（同色王牌排後面），不照手牌位置（不洩漏他出哪一格）。A1 的 view().eBacks、策略、sim 手型統計共用
+  function v7Backs(hand) {
+    return (hand || []).filter(Boolean).map(c => ({ a: backOf(c), ace: isAce(c) })).sort((x, y) => (ATTRS.indexOf(x.a) - ATTRS.indexOf(y.a)) || ((x.ace ? 1 : 0) - (y.ace ? 1 : 0)));
+  }
+  // 他出得了的顏色 S（A2）＝色背上有的顏色（照 ATTRS 的順序）
+  const v7Colors = backs => ATTRS.filter(a => (backs || []).some(b => b && b.a === a));
+  // 不會被剋的顏色：S 裡沒有任何一色剋得到它（S 一色＝兩種、兩色＝一種〔兩色裡剋另一色的那個〕、三色＝沒有）
+  const v7Safe = S => ATTRS.filter(y => !(S || []).some(x => BEATS[x] === y));
 
   // ---------- 三相剋＋門檻：一手的結算（§2.1.3） ----------
   function clash(p, e, opts) {
@@ -1366,6 +1438,8 @@
     // 第 I 波 I-2：opts.wear＝這場算耐聽（主線、上場制那幾輪、這一位第一場）→ 出牌次數記在 p.plays；opts.lineup＝上場制（手牌＝上場那幾張；畫面不播滑入）。沒有就不加欄位
     if (opts.wear) { st.p.plays = {}; st.wearOn = true; }
     if (opts.lineup) st.lineup = true;
+    // v7（dev/v7/SPEC.md §1）：對決層那幾條的快照（opts.v7＝fightSetup 照 run.v7 給；有劇本的那場〔序章教學〕不寫）。沒有＝舊規則、狀態一個欄位都不多
+    if (opts.v7 && !sc) { const V7 = v7Duel(opts.v7); if (V7) st.v7 = V7; }
     // 第 I 波 I-3b 高粱：每場第一次被剋多扣 drinkPen（outcome ⑪′；drinkHit＝這場已經扣過）；熱美式／高粱的品味／底氣已經加在 pDef.atk／def。沒有＝不加欄位
     if (pDef.drinkPen > 0) { st.p.drinkPen = pDef.drinkPen | 0; st.p.drinkHit = false; st.drinkNote = pDef.drinkText || ''; }
     if (pDef.drink) st.p.drink = pDef.drink;
@@ -2435,6 +2509,9 @@
       run.pending = { type: 'draft', k: D.k, m: D.m, ck: 0, cm: 0, offer: null };
       run.pending.offer = draftOffer(run, content);
     }
+    // v7（dev/v7/SPEC.md §1）：這一趟生效的規則與數字快照進 run.v7（v7Of；o.v7＝網址 ?v7=／sim --v7，沒給＝照 content.v7）。沒有快照＝舊規則、run 一個欄位都不多。
+    //   序章那一趟不寫（照舊規則）。o.v7Prologue＝只給 sim 量測用：sim 的標準流程每一趟都先打序章那一場，量 v7 時這一趟照樣要快照（那一場本身 fightSetup 不傳＝照舊）；畫面不給
+    if (!prologue || o.v7Prologue === true) { const V7 = v7Of(content, o); if (V7) run.v7 = V7; }
     const others = TIERS.filter(t => t !== ace);
     run.bossAce = others.includes(o.bossAce) ? o.bossAce : pickOne(others, run);   // ＝bossAceFor(seedKey, runNo, ace)（run.rng 的第一個亂數；解鎖制照樣抽，run.rng 序列不變）
     if (run.unlock) run.bossCard = bossCardFor(run, content);    // 這一輪藏家帶的頂點卡（被剋鏈／試做卡／照舊）
@@ -2859,6 +2936,8 @@
     const lu = !prologue && lineupOn(run) && luRound(run), wr = !prologue && wearOn(run);
     if (wr && o.wear) opts.wear = true;
     if (lu) opts.lineup = true;
+    // v7：對決層那幾條照 run.v7 的快照傳進 startDuel（序章那場不傳；o.v7 false＝切磋 encStart：不傳）。沒傳＝這場照舊規則
+    if (!prologue && o.v7 !== false && run.v7) { const V7 = v7Duel(run.v7); if (V7) opts.v7 = V7; }
     // v6（店主 12-01「未來有些天賦或特殊能力能讓玩家多拿牌」）：run.handPlus＝這一趟手牌多幾張（0–3；現在只有試玩面板會給，之後天賦／特殊能力接這裡）
     if (!prologue && Number.isInteger(run.handPlus) && run.handPlus > 0) opts.handSize = CFG.handSize + Math.min(3, run.handPlus);
     const po = apex || fac || enc || wr ? Object.assign(apex ? { apex: true } : {}, fac ? { fac: true } : {}, enc ? { encore: true } : {}, wr ? { wear: true } : {}) : undefined;
@@ -5311,7 +5390,7 @@
     const r = clone(run), X = sparCfg(content);
     const eDef = encDef(r, content, S.who), hp = Math.max(1, ceil6(X.short * (Number.isInteger(r.maxHp) && r.maxHp > 0 ? r.maxHp : CFG.playerHp)));
     const seed = fnv1a32(r.seedKey + '#' + r.runNo + '#enc#' + S.pos + '#' + S.who) || 1;
-    const F = fightSetup(r, view, { eDef, seed, apex: o && o.apex != null ? !!o.apex : undefined, encore: false, hp });   // v6 第 3 段：沒給 o.apex＝照 content.assist（跟主線 startFight 一樣；assist 關＝7 星，逐字）
+    const F = fightSetup(r, view, { eDef, seed, apex: o && o.apex != null ? !!o.apex : undefined, encore: false, hp, v7: false });   // v6 第 3 段：沒給 o.apex＝照 content.assist（跟主線 startFight 一樣；assist 關＝7 星，逐字）
     const d = startDuel(F.pDef, F.eDef, F.opts);
     d.duel.spar = { round: S.round, pos: S.pos, who: S.who };
     return { duel: d.duel, events: d.events, enemyId: S.who, view };
@@ -6482,9 +6561,35 @@
     }
     return withApex(f(st, R, mem, content));
   }
+  // ---- v7 新策略骨架（dev/v7/SPEC.md §3；S0）：四支都只看公開資訊 view().eBacks（色背；A1 接上才有）。沒有色背＝退回既有策略，舊規則下逐手跟退回的那支一樣 ----
+  //   v7readerH（人做得到：看色背、算牌、記他丟過什麼、規劃休息；不讀隱藏真值）：S1a 接上，現在＝一般玩家 humanRead
+  //   v7reader（讀真值的上限）：S1a 接上，現在＝會讀的 thoughtful（頂點卡分支也照 thoughtful：APEX_AS；S1a 換成自己的分支）
+  //   v7safe（永遠出不會被剋的那色，沒有就照提示剋）：有色背＝出「他出得了的顏色都剋不到」的那色（可選兩色時先取剋得到他的、再取你那軸星高的）；沒有色背或他三色都有＝新手 novice
+  //   v7back（三行新口訣）：他手上一色＝剋它；兩色＝出兩色裡剋另一色的那個；三色（或沒有色背）＝照舊兩步口訣 formula
+  const APEX_AS = { v7reader: 'thoughtful' };
+  {
+    const raw = Object.assign({}, policyFns);                              // 還沒包頂點卡分支的原函式
+    const heldOf = v => (Array.isArray(v.eBacks) && v.eBacks.length ? v7Colors(v.eBacks) : null);
+    policyFns.v7readerH = (st, R, mem, content) => raw.humanRead(st, R, mem, content);
+    policyFns.v7reader = (st, R, mem, content) => raw.thoughtful(st, R, mem, content);
+    policyFns.v7safe = (st, R, mem, content) => {
+      const v = view(st), os = pubOpts(v); if (!os.length) return null;
+      const S = heldOf(v), F = S ? v7Safe(S) : [];
+      let best = null;
+      for (const a of F) { const o = onAxis(os, a); if (!o) continue; const win = S.some(x => BEATS[a] === x) ? 1 : 0; if (!best || win > best.win || (win === best.win && o.star > best.o.star)) best = { o, win }; }
+      return best ? best.o.act : raw.novice(st, R, mem, content);
+    };
+    policyFns.v7back = (st, R, mem, content) => {
+      const v = view(st), os = pubOpts(v); if (!os.length) return null;
+      const S = heldOf(v);
+      if (!S || S.length >= 3) return raw.formula(st, R, mem, content);
+      const a = S.length === 1 ? COUNTER_OF[S[0]] : S.find(x => S.includes(BEATS[x])), o = a ? onAxis(os, a) : null;
+      return o ? o.act : raw.formula(st, R, mem, content);
+    };
+  }
   for (const k of Object.keys(policyFns)) {
-    const f = policyFns[k];
-    policyFns[k] = (st, R, mem, content) => (st && st.apexMode && canApex(st)) ? apexPolicy(k, f, st, R, mem, content) : f(st, R, mem, content);
+    const f = policyFns[k], nm = APEX_AS[k] || k;
+    policyFns[k] = (st, R, mem, content) => (st && st.apexMode && canApex(st)) ? apexPolicy(nm, f, st, R, mem, content) : f(st, R, mem, content);
   }
   const policies = policyFns;
   // ---- 第 I 波安可：會湊條件的策略（只給 sim 量上界，SPEC-I §1.7、AN6；畫面、預設策略不用）。encorePolicy(name) → 包一層 policies[name] ----
@@ -6539,7 +6644,8 @@
     LINEUP, WEAR, luCfg, wearCfg, lineupOn, wearOn, luRound, wearRound, teaOf, teaWashPick, benchN, wornCard, wearLayers, lineupOf, lineupPolicy, lineupQuiet, lineupPrep, luMains, luScoreOf, fixLineup,
     luNewRound,   // v6 第 2 段：試玩面板「換輪回耐聽」照換輪那一步算（ui.js tryBack；遊戲本身照舊只在 advance 裡叫）
     isSlotRelic, relicN, relicFull,
-    g2On, g2List, fixGear2, rackView, wcRelics };   // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
+    g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
+    V7_RULES, V7_SEC, V7_DUEL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe };   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;
 });

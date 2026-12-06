@@ -3474,6 +3474,79 @@
   C.factionsTag = '新';
 
   // ===================================================================
+  // v7「讓對決更好玩」（規格 dev/v7/SPEC.md r2；進度與裁定 dev/v7/build/NOTES.md）。這一節只放 v7 的開關與數字：既有的鍵（C.lineup、C.trial、C.relicShop、
+  //   C.assist、C.encore、engine CFG…）一個都不動，v7 開著時由這裡的數字去蓋。
+  //   誰讀：只有 engine.v7Of(content, opts) 讀這一節（單一入口）；它把「這一趟生效的規則與數字」算好，newRun 快照進 run.v7（序章那一趟不寫）、
+  //     fightSetup→startDuel 把對決層那幾條快照進 duel.v7（序章那場、切磋不寫）。之後引擎與畫面一律讀快照，不回頭讀 C.v7：
+  //     沒有快照＝舊規則（進行中的一趟、打到一半的對決不會半路換規則）。
+  //   退回：on:false＝整節沒有任何程式讀（sim JSON 跟改版前逐位元相同，dev/v7/build/t8.sh 驗）；rules.<鍵>:false＝只退那一條。
+  //     網址 ?v7=0 全關、?v7=a1,a2 只開列出的（試玩與除錯用）；sim.mjs --v7 off|all|a2,a3。
+  //   rules：每條規則一個子開關（鍵＝規格 §2 的代號小寫）。還沒實作的先關著，實作那一棒量過再打開；開著的那幾條，下面對應的數字才會進快照。
+  //   各條的數字（先放規格的起點值；調數字記在 dev/v7/build/TUNING.md）——
+  //     a1 backs：色背。max＝他手上露幾張（暗手上限）。讀：engine view().eBacks（畫面與策略）、組牌時寫在牌上的 back。
+  //     a2 held：手上有才出得了。fb＝讀你／唬人要去的顏色手上沒有時怎麼辦：'other' 換另一種唬法、還是沒有就照實；'honest' 直接照實。讀：engine beginHand。
+  //     a3 decks：客人牌偏科、照身分配色。star＝主打軸目標星（[到第幾位, 最低, 最高]；0＝之後）、off＝其他軸最多幾星、
+  //       shapes＝每個身分 7 張的配色（[主打色, 第二色, 第三色] 幾張；同一輪至少三種形狀）、boss＝藏家那 6 張（三色各 2；另外帶的那張王牌算它自己的主打色）、
+  //       floor false＝不走 C.trial.curve.deck 的總星下限那條成長線、lootKeep＝戰利品保留壓過的星數。讀：engine trialDeck／guestDef、戰利品列。
+  //     a4 flip：翻面（現成機制，只改設定；C.assist.encore、C.encore.byFamily 不動）。lv1 true＝輔助牌 Lv1 就會翻面、give＝出貨六張各給什麼
+  //       （'again' 再發動一次｜'hit' 下一手剋中多扣 hit）、lvHit＝養成 Lv1／Lv2／Lv3 下一手剋中再多扣幾、readCaught＝他想抓你上一手而你剋中也算、
+  //       readHit＝被唬到多扣幾（蓋 C.trial.curve.read.hit.n；0＝拿掉）。讀：engine playerDef／encWhen／trialGuest。
+  //     b1 arc：一場三下。hp＝客人聲望（normal／boss 各一張 [到第幾位, 聲望] 表，0＝之後；菁英比照一般）、atk＝他的品味封頂（到第 capTo 位封頂 cap，之後每 every 位 +1；
+  //       只套基本曲線，藏家與試煉階級的加成在後）、heal＝打贏回幾。讀：engine trialGuest／finishFight。
+  //     b2 rest：放過休息。n＝上場五張的場，放過的那張休息幾手。wearBack＝v7 開著時上場中的牌換輪也回幾格耐聽。讀：engine resolveTurn／pull、換輪那一步。
+  //     b3 lineupFrom：上場五張從第幾位那一輪起（首趟也是）；newRun 寫 run.lineupFrom 時蓋過 C.lineup.from／firstRunFrom。
+  //     c1 major：主修色。max＝「出那色 +1 星」的配件同時最多帶幾件。讀：engine relicGive（所有發配件的入口）。
+  //     c2 counter：櫃檯每輪 n 件，從 pool 用雜湊挑（'all'＝整個配件池）、skip＝不上櫃檯的。價錢不動。讀：engine restock。
+  //     c3 carry：新的一趟從上一趟的配件挑幾件帶。讀：畫面 createRun（sim --returning prev）。
+  //     c4 relics：配件數字。fx＝{配件 id: 開打時快照進那件配件的效果}（沒列的照舊）。讀：engine relicObj／outcome（沒有才退回 CFG 常數）。
+  //       兩件改效果的（碳纖維刷、唱片袋側袋）過不了量測就從這張表拿掉＝留原樣。說明與生效句另一組字在畫面那一棒補（關掉時字與數字一起退）。
+  // ===================================================================
+  C.v7 = {
+    on: true,
+    rules: { a1: false, a2: false, a3: false, a4: false, b1: false, b2: false, b3: false, c1: false, c2: false, c3: false, c4: false },
+    backs: { max: 3 },
+    held: { fb: 'honest' },
+    decks: {
+      star: [[5, 4, 5], [15, 5, 5], [0, 5, 6]],
+      off: 3,
+      shapes: { copycat: [5, 1, 1], broke: [5, 1, 1], already: [4, 2, 1], needle: [4, 2, 1], skip: [3, 3, 1], buyer: [3, 3, 1], label: [4, 2, 1], critic: [3, 3, 1] },
+      boss: [2, 2, 2],
+      floor: false, lootKeep: true
+    },
+    flip: {
+      lv1: true,
+      give: {
+        "radiohead|ok computer": 'again', "bob marley & the wailers|exodus": 'again', "les rallizes dénudés|'77 live": 'again',
+        "barney wilen|zodiac": 'hit', "高柳昌行|eclipse-侵蝕": 'hit', "einstürzende neubauten|kollaps": 'hit'
+      },
+      hit: 2, lvHit: [0, 1, 2], readCaught: true, readHit: 0
+    },
+    arc: {
+      hp: { normal: [[5, 12], [15, 16], [25, 19], [0, 20]], boss: [[5, 14], [10, 15], [15, 17], [20, 19], [0, 20]] },
+      atk: { cap: 3, capTo: 15, every: 10 },
+      heal: { normal: 1, elite: 3, boss: 2 }
+    },
+    rest: { n: 2 },
+    wearBack: 3,
+    lineupFrom: 6,
+    major: { max: 1 },
+    counter: { n: 3, pool: 'all', skip: [] },
+    carry: 1,
+    relics: {
+      fx: {
+        cleaner: { sameHit: 3 },
+        monitor: { bluffHit: 2, caughtHit: 2 },
+        preamp: { combo: 1, combo3: 2 },
+        mat: { backHit: 3 },
+        obi: { colorHit: 2 }, testpress: { colorHit: 2 }, stylus: { colorHit: 2 },
+        dustcover: { guard: 2 },
+        brush: { cut: 1, cutMode: 'rand' },
+        sleeve: { handPlus: 1 }
+      }
+    }
+  };
+
+  // ===================================================================
   // 新玩家沒有 DipChar 時的名字與造型（roguelike.html RANDOM_NAMES 去掉敵人用掉的 8 個）
   // ===================================================================
   C.names = [
