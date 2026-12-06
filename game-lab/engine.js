@@ -442,7 +442,7 @@
   const V7_DUEL = ['a1', 'a2', 'a4', 'b2'];
   // 已經接上引擎的規則：S1 各棒做完一條、在這裡加一條。沒列的＝快照裡有那條、但引擎還沒有任何地方讀它（開了等於沒開）。
   //   content 的 C.v7.rules 只准打開列在這裡的（check-content v7Problems）；sim 把它寫進 report.v7.impl，量尺腳本 dev/v7/build/rulers.mjs 用它判斷哪幾列還量不到
-  const V7_IMPL = [];
+  const V7_IMPL = ['a1', 'a2', 'a3'];   // S1a：A1（引擎側 view().eBacks）、A2（beginHand）、A3（trialDeck＋戰利品）
   // v7Parse(x) -> undefined（沒指定＝照 content.v7.rules）｜false（全關）｜'all'（全開）｜[規則…]（只開列出的；不認得的丟掉、照 V7_RULES 的順序、不重複）。
   //   網址 ?v7=、sim --v7、newRun 的 o.v7 都走這裡：'0'／'off'／false＝全關；'all'；'a1,a2'／['a1','a2']／{a1:true,a2:true}＝清單；''／'1'／true／沒給＝照 content
   function v7Parse(x) {
@@ -6622,9 +6622,88 @@
     humanRead: () => ({ q: 0.7, rho: 0.4, beta: 0.7, wMain: 0.7 }),
     oldReader: (st, v) => ({ q: v.honesty.qNow != null ? v.honesty.qNow : v.honesty.q, rho: 0, beta: 1, wMain: wMainOf(st) }),
   };
+  // ---- v7 的客人模型（S1a；A2 開著而且看得到色背〔A1〕才用：v7ModelOn）----
+  //   舊模型（guestDist／estStars）不知道「手上有才出得了」：三色都算得到機率、星數用整副牌估。評審量到會讀的不知道這條時深度從 33 掉到 18。
+  //   v7Dist(st, v, prm) -> {D: 三色機率, A: 其中出王牌的那一份}：照 beginHand 的 A2 分支算——計畫色只在色背上有的顏色裡（封住的不算）；那色有王牌＝照實出王牌；
+  //     讀你／唬人要去的顏色手上沒有（要有不是王牌的那色）＝照 held.fb（規則，不是隱藏真值）：other 改去剩下那一色、還是沒有就照實；honest 直接照實。
+  //   v7StarDist(v, content) -> {色: [[星, 機率]…]}：他那色會出幾星＝「公開牌單扣掉丟過／被拿掉的、back 是那色、不是王牌」裡抽 n 張（n＝色背上那色幾張）的最大值（不放回抽樣的分布）；
+  //     那色的牌全在他手上＝確定值。色背上沒有那色（只有封色角落會出：別的軸）＝估成 ≤3。
+  //   v7Sides(Dx, X, SD)：把三色機率攤成 evPick 吃的 [{p, side}]（王牌那一份＝王牌星數；其餘照星數分布）
+  const v7ModelOn = (st, v) => v7On(st, 'a2') && Array.isArray(v.eBacks) && v.eBacks.length > 0;
+  function v7Dist(st, v, prm) {
+    const backs = v.eBacks, seal = v.eSeal || null, fb = isPlain(st.v7.held) && st.v7.held.fb === 'other' ? 'other' : 'honest';
+    const h = v.hint || {}, rel = v.honesty ? v.honesty.rel : null, main = v.eMain;
+    const S = v7Colors(backs).filter(a => a !== seal), can = a => a !== seal && backs.some(b => b && b.a === a && !b.ace), hasAce = a => backs.some(b => b && b.a === a && b.ace);
+    const D = { c: 0, o: 0, h: 0 }, A = { c: 0, o: 0, h: 0 };
+    let set = (h.set || (ATTRS.includes(h.attr) ? [h.attr] : ATTRS)).filter(a => S.includes(a));
+    if (!set.length) {                                              // 明指的那色他手上沒有（封色角落：出別的軸、照實講）＝就是那色；半指／不露＝手上有的顏色平分
+      if (ATTRS.includes(h.attr)) { D[h.attr] = 1; return { D, A }; }
+      set = S.length ? S : ATTRS.filter(a => a !== seal);
+    }
+    const w = {}; let tot = 0;
+    for (const a of set) { const p0 = main ? (a === main ? prm.wMain : (1 - prm.wMain) / 2) : 1; w[a] = p0; tot += p0; }
+    for (const X of set) {
+      const wa = tot > 0 ? w[X] / tot : 1 / set.length;
+      if (hasAce(X)) { D[X] += wa; A[X] += wa; continue; }             // 計畫色那色最大的是王牌＝照實出王牌（不唬、不讀）
+      const go = (t, p) => { if (!(p > 0)) return; if (t === X || can(t)) { D[t] += p; return; } const o2 = ATTRS.find(a => a !== X && a !== t); D[fb === 'other' && can(o2) ? o2 : X] += p; };
+      const rho = rel ? prm.rho || 0 : 0, q = prm.q, b = prm.beta != null ? prm.beta : 1;
+      if (rel) go(COUNTER_OF[rel === 'counter' ? COUNTER_OF[X] : rel === 'mirror' ? X : BEATS[X]], wa * rho);
+      D[X] += wa * (1 - rho) * q; go(BEATS[X], wa * (1 - rho) * (1 - q) * b); go(COUNTER_OF[X], wa * (1 - rho) * (1 - q) * (1 - b));
+    }
+    return { D, A };
+  }
+  function v7StarDist(v, content) {
+    const left = v.eDeckIds.slice();
+    for (const id of v.eThrownIds.concat(v.eCutIds || [])) { const k = left.indexOf(id); if (k >= 0) left.splice(k, 1); }
+    const pub = {}; for (const x of v.eDeck || []) pub[x.id] = x;
+    const cards = left.map(id => pub[id] || (content && content.cards && content.cards[id])).filter(c => c && !c.tier);
+    const est = estStars(v, content), out = {};
+    for (const a of ATTRS) {
+      const n = v.eBacks.filter(b => b && b.a === a && !b.ace).length;
+      const vals = cards.filter(c => backOf(c) === a).map(c => star(c, a)).sort((x, y) => x - y), N = vals.length;
+      if (!n || N < n) { out[a] = [[n ? est[a] : Math.min(est[a], 3), 1]]; continue; }
+      const all = comb(N, n), d = []; let prev = 0;
+      for (const s of vals.filter((x, i) => i === 0 || x !== vals[i - 1])) { const cum = comb(vals.filter(x => x <= s).length, n) / all; if (cum - prev > 1e-12) d.push([s, cum - prev]); prev = cum; }
+      out[a] = d.length ? d : [[est[a], 1]];
+    }
+    return out;
+  }
+  function v7Sides(Dx, X, SD) {
+    const out = [];
+    for (const a of ATTRS) {
+      const p = Dx[a]; if (!(p > 0)) continue;
+      const fa = X.D[a] > 0 ? Math.min(1, X.A[a] / X.D[a]) : 0;
+      if (fa > 0) out.push({ p: p * fa, side: { attr: a, star: CFG.aceStar, ace: true } });
+      if (fa < 1) for (const [s, ps] of SD[a]) out.push({ p: p * (1 - fa) * ps, side: { attr: a, star: s, ace: false } });
+    }
+    return out;
+  }
+  // 人做得到的那一支（v7readerH）心裡的數字：不讀 qNow／rho／beta（隱藏真值），起點＝一般玩家的抓大概（照實 .7、讀心 .4、剋你剋法 .7、常出 .7）；
+  //   記這位客人：這一場到目前為止，他「有得選」（明指、手上有計畫色以外不是王牌的顏色、計畫色那色沒有王牌）的那幾手照實了幾次 → 照實率往看到的修（起點算 4 手的份量）。
+  //   每手把「這手他有沒有得選」記在 mem（色背是當下才看得到的）；他出了什麼讀 st.log 的公開欄位（提示、他出的顏色）。不改狀態、不取亂數
+  function v7HumanPrm(st, v, mem) {
+    const prm = PRM.humanRead();
+    if (!v7ModelOn(st, v) || !mem || typeof mem !== 'object') return prm;
+    let M = mem.v7h; if (!isPlain(M) || v.n <= 1 || M.id !== st.e.id || M.at > v.n) M = mem.v7h = { id: st.e.id, at: 0, free: {} };
+    const backs = v.eBacks, seal = v.eSeal || null, X = v.hint && v.hint.kind === 'one' ? v.hint.attr : null;
+    M.at = v.n;
+    M.free[v.n] = !!X && !backs.some(b => b && b.a === X && b.ace) && backs.some(b => b && b.a !== X && b.a !== seal && !b.ace);
+    let honest = 0, lies = 0;
+    for (const l of st.log || []) { if (!l || !M.free[l.n] || (l.hk && l.hk !== 'one')) continue; if (l.eAttr === l.hint) honest++; else lies++; }
+    prm.q = (prm.q * 4 + honest) / (4 + honest + lies);
+    return prm;
+  }
+  // 策略心裡的客人模型 → {D: 三色機率, sides(Dx): evPick 吃的分布}。name＝PRM 的鍵或 'v7readerH'。舊規則（沒有色背或 A2 沒開）＝逐字舊算法（guestDist＋estStars）
+  function guestModel(name, st, v, content, mem) {
+    const prm = name === 'v7readerH' ? v7HumanPrm(st, v, mem) : PRM[name](st, v);
+    if (v7ModelOn(st, v)) { const X = v7Dist(st, v, prm), SD = v7StarDist(v, content); return { D: X.D, sides: Dx => v7Sides(Dx, X, SD) }; }
+    const est = estStars(v, content), D = guestDist(v, prm);
+    return { D, sides: Dx => distSides(Dx, est) };
+  }
   const reader = name => (st, R, mem, content) => {
     const v = view(st), os = pubOpts(v); if (!os.length) return null;
     if (!v.hint) return pickMax(os).act;
+    if (v7ModelOn(st, v)) { const G = guestModel(name, st, v, content, mem); return evPick(st, v, os, G.sides(G.D), 2).act; }   // v7：既有的三支會讀的也知道 A2（看得到色背才知道）
     return evPick(st, v, os, distSides(guestDist(v, PRM[name](st, v)), estStars(v, content)), 2).act;
   };
   // 新手怎麼看提示：明指＝那色；半指＝常出在裡面就常出、否則兩色挑一個；不露＝常出（沒有常出＝看不懂）
@@ -6696,14 +6775,16 @@
     }
     if (name === 'random') { const RR = R || fallbackR(st), act = f(st, RR, mem, content); return RR() < 1 / 6 ? withApex(act) : act; }
     const reveal = apexHas(A, 'reveal');
-    if (name === 'thoughtful' || name === 'oracle') {
+    // v7（S1a）：v7reader＝會讀的那一支（同一個分支、同一個模型）；v7readerH 在 v7 的模型開著時走這個分支、用它自己的數字（舊規則下＝humanRead＝下面「第 1 手就發動」那一支）
+    const rd = name === 'v7reader' ? 'thoughtful' : name === 'v7readerH' ? (v7ModelOn(st, view(st)) ? 'v7readerH' : null) : name === 'thoughtful' ? 'thoughtful' : null;
+    if (rd || name === 'oracle') {
       const v = view(st), os = pubOpts(v);
       if (!os.length || !v.hint) return f(st, R, mem, content);
-      let dist, D = null, est = null;
+      let dist, D = null, sidesOf = null;
       if (name === 'oracle') dist = [{ p: 1, side: { i: st.plan.idx, attr: st.plan.attr } }];
-      else {                                                             // 11-17：三色分布（guestDist；半指／不露沒有提示那色）
-        est = estStars(v, content); D = guestDist(v, PRM.thoughtful(st, v));
-        dist = distSides(D, est);
+      else {                                                             // 11-17：三色分布（guestDist；半指／不露沒有提示那色）。v7：guestModel（看得到色背而且 A2 開著＝v7Dist）
+        const G = guestModel(rd, st, v, content, mem); D = G.D; sidesOf = G.sides;
+        dist = sidesOf(D);
       }
       const b0 = evPick(st, v, os, dist, 2);
       let gain, act1;
@@ -6714,7 +6795,7 @@
         const J = { honest: part(false), bluff: part(true) };
         const sum = o => o.c + o.o + o.h, pH = sum(J.honest), pB = sum(J.bluff);
         const norm = (o, t) => ({ c: t > 0 ? o.c / t : 0, o: t > 0 ? o.o / t : 0, h: t > 0 ? o.h / t : 0 });
-        const dh = distSides(norm(J.honest, pH), est), db = distSides(norm(J.bluff, pB), est);
+        const dh = sidesOf(norm(J.honest, pH)), db = sidesOf(norm(J.bluff, pB));
         const bh = evPick(st, v, os, dh, 2), bb = evPick(st, v, os, db, 2);
         gain = pH > 1e-9 && pB > 1e-9 ? pH * (apexEv(st, v, bh.act, dh) - apexEv(st, v, b0.act, dh)) + pB * (apexEv(st, v, bb.act, db) - apexEv(st, v, b0.act, db)) : 0;   // 一邊是 0（不露）＝章沒有資訊
         act1 = withApex(feintOf(st, st.plan.attr) ? bb.act : bh.act);    // 發動就知道這手是真是假（＝activateApex 的章）
@@ -6733,16 +6814,22 @@
     }
     return withApex(f(st, R, mem, content));
   }
-  // ---- v7 新策略骨架（dev/v7/SPEC.md §3；S0）：四支都只看公開資訊 view().eBacks（色背；A1 接上才有）。沒有色背＝退回既有策略，舊規則下逐手跟退回的那支一樣 ----
-  //   v7readerH（人做得到：看色背、算牌、記他丟過什麼、規劃休息；不讀隱藏真值）：S1a 接上，現在＝一般玩家 humanRead
-  //   v7reader（讀真值的上限）：S1a 接上，現在＝會讀的 thoughtful（頂點卡分支也照 thoughtful：APEX_AS；S1a 換成自己的分支）
+  // ---- v7 新策略（dev/v7/SPEC.md §3；S0 骨架、S1a 接上色背）：四支都只看公開資訊（view().eBacks 色背、公開牌單、丟過的牌）。沒有色背＝退回既有策略，舊規則下逐手跟退回的那支一樣 ----
+  //   v7readerH（人做得到）：看色背知道他出得了哪幾色、照公開牌單與丟過的牌算每色他會出幾星、記這位客人有得選的時候照實幾次；不讀 qNow／rho／beta（v7HumanPrm）。
+  //     還沒做：規劃休息（B2 那一棒）。沒有色背或 A2 沒開＝一般玩家 humanRead
+  //   v7reader（讀真值的上限）：同一個模型（v7Dist／v7StarDist），數字讀真的（qNow、rhoNow、beta）＝既有的會讀的 thoughtful（它在 v7 的模型開著時也走 v7Dist，兩支逐手相同）
   //   v7safe（永遠出不會被剋的那色，沒有就照提示剋）：有色背＝出「他出得了的顏色都剋不到」的那色（可選兩色時先取剋得到他的、再取你那軸星高的）；沒有色背或他三色都有＝新手 novice
   //   v7back（三行新口訣）：他手上一色＝剋它；兩色＝出兩色裡剋另一色的那個；三色（或沒有色背）＝照舊兩步口訣 formula
-  const APEX_AS = { v7reader: 'thoughtful' };
+  //   「他出得了的顏色」＝色背上有的、沒被封的（view().eSeal）
   {
     const raw = Object.assign({}, policyFns);                              // 還沒包頂點卡分支的原函式
-    const heldOf = v => (Array.isArray(v.eBacks) && v.eBacks.length ? v7Colors(v.eBacks) : null);
-    policyFns.v7readerH = (st, R, mem, content) => raw.humanRead(st, R, mem, content);
+    const heldOf = v => { if (!Array.isArray(v.eBacks) || !v.eBacks.length) return null; const S = v7Colors(v.eBacks).filter(a => a !== v.eSeal); return S.length ? S : null; };
+    policyFns.v7readerH = (st, R, mem, content) => {
+      const v = view(st), os = pubOpts(v); if (!os.length) return null;
+      if (!v.hint || !v7ModelOn(st, v)) return raw.humanRead(st, R, mem, content);
+      const G = guestModel('v7readerH', st, v, content, mem);
+      return evPick(st, v, os, G.sides(G.D), 2).act;
+    };
     policyFns.v7reader = (st, R, mem, content) => raw.thoughtful(st, R, mem, content);
     policyFns.v7safe = (st, R, mem, content) => {
       const v = view(st), os = pubOpts(v); if (!os.length) return null;
@@ -6760,8 +6847,8 @@
     };
   }
   for (const k of Object.keys(policyFns)) {
-    const f = policyFns[k], nm = APEX_AS[k] || k;
-    policyFns[k] = (st, R, mem, content) => (st && st.apexMode && canApex(st)) ? apexPolicy(nm, f, st, R, mem, content) : f(st, R, mem, content);
+    const f = policyFns[k];
+    policyFns[k] = (st, R, mem, content) => (st && st.apexMode && canApex(st)) ? apexPolicy(k, f, st, R, mem, content) : f(st, R, mem, content);
   }
   const policies = policyFns;
   // ---- 第 I 波安可：會湊條件的策略（只給 sim 量上界，SPEC-I §1.7、AN6；畫面、預設策略不用）。encorePolicy(name) → 包一層 policies[name] ----
@@ -6817,7 +6904,7 @@
     luNewRound,   // v6 第 2 段：試玩面板「換輪回耐聽」照換輪那一步算（ui.js tryBack；遊戲本身照舊只在 advance 裡叫）
     isSlotRelic, relicN, relicFull,
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
-    V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card };   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
+    V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm };   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;
 });

@@ -3506,7 +3506,7 @@
   // ===================================================================
   C.v7 = {
     on: true,
-    rules: { a1: false, a2: false, a3: false, a4: false, b1: false, b2: false, b3: false, c1: false, c2: false, c3: false, c4: false },
+    rules: { a1: true, a2: true, a3: true, a4: false, b1: false, b2: false, b3: false, c1: false, c2: false, c3: false, c4: false },   // S1a 打開 a1／a2／a3（engine V7_IMPL）
     backs: { max: 3 },
     held: { fb: 'honest' },
     decks: {
