@@ -38,7 +38,9 @@
 //   T7  單件配件讓最佳出法改變的手（v7h.t7，預設策略 v7reader）：每一件（帶著它的手 ≥200）都要 ≥8%。
 //   T8  全關＝與 main 逐位元相同（t8.sh）。
 //   T9  上場五張裡「兩軸以上 ≥4 星」的張數，平均 ≤2（v7readerH 那一格、上場制那幾輪）。
-//   T10 拿掉一條牆時 v7safe 的第 6–15 位同場勝率（--wall；記錄）。
+//   T10 拿掉一條牆時 v7safe 與 v7readerH 的第 6–15 位同場勝率（--wall；記錄）。
+//   耐聽（S1b；SPEC §2 B2「到第 25 位上場五張同時聽膩 ≤2 張」）：v7readerH 那一格、上場制那幾輪每位第一場開打時，上場那幾張裡聽膩的張數；
+//       判定＝第 6–25 位裡同時聽膩 ≥3 張的位數 ≤5%（95% 的位數守得住 ≤2 張）；另列第一次聽膩在第幾位（v7h.wear）。
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -206,11 +208,27 @@ const old = miss => (miss.length ? '〔舊規則下〕' : '');
 // ---------------- T10 ----------------
 {
   const miss = need('a3', 'b2'), list = [];
-  const sv = j => { const c = ((j.runs || {})[FLOW]) || {}, p = c.v7readerH && c.v7readerH.v7h ? c.v7readerH : Object.values(c).find(x => x.v7h), S = p ? band(p, B615) : null, y = S && S.same && S.same.v7safe; return y && y.fights ? pc(y.wins, y.fights) : null; };
-  const here = main ? sv(main) : null;
+  // 回 {safe, read, diff, fights}：v7readerH 那一格走到的第 6–15 位同場，v7safe 與 v7readerH 各自的勝率（S1b：兩支都列）
+  const sv = j => { const c = ((j.runs || {})[FLOW]) || {}, p = c.v7readerH && c.v7readerH.v7h ? c.v7readerH : Object.values(c).find(x => x.v7h), S = p ? band(p, B615) : null, sm = S && S.same;
+    const w = k => (sm && sm[k] && sm[k].fights ? pc(sm[k].wins, sm[k].fights) : null), a = w('v7safe'), b = w('v7readerH');
+    return { safe: a, read: b, diff: a != null && b != null ? b - a : null, fights: sm && sm.v7readerH ? sm.v7readerH.fights : 0 }; };
+  const here = cells.v7readerH || PRIME ? sv({ runs: { [FLOW]: cells } }) : null;
   for (const [name, f] of walls) list.push([name, sv(readJ(f))]);
   out.T10 = { all: here, walls: Object.fromEntries(list) };
-  row('T10', '牆的回歸：拿掉一條牆時「只出不會被剋的」第 6–15 位同場勝率', list.length ? old(miss) + list.map(([k, v]) => k + ' ' + P(v)).join('、') + '（牆都在 ' + P(here) + '）' : '—', '記錄', list.length ? (miss.length ? verdict(miss, null) : '記錄') : '待 S1（要另跑拿掉 a3、拿掉 b2 的 JSON，用 --wall 給）');
+  const show = x => (x ? '只出不會被剋的 ' + P(x.safe) + '／看色背的 ' + P(x.read) + '（差 ' + (x.diff == null ? '—' : (x.diff >= 0 ? '+' : '') + f1(x.diff)) + ' 點）' : '—');
+  row('T10', '牆的回歸：拿掉一條牆時第 6–15 位同場勝率（只出不會被剋的／看色背的）', list.length ? old(miss) + list.map(([k, v]) => k + '：' + show(v)).join('；') + '；牆都在：' + show(here) : '—', '記錄', list.length ? (miss.length ? verdict(miss, null) : '記錄') : '待 S1（要另跑拿掉 a3、拿掉 b2 的 JSON，用 --wall 給）');
+}
+// ---------------- 耐聽 v7 版（S1b；SPEC §2 B2：目標到第 25 位上場五張同時聽膩 ≤2 張）----------------
+{
+  const miss = need('b2', 'b3'), S = prime ? band(prime, ['6-10', '11-15', '16-25']) : null, L = S && S.lu, W = prime && prime.v7h ? prime.v7h.wear : null;
+  const ge3 = L && L.n && L.wHist ? pc(L.wHist.slice(3).reduce((s, x) => s + x, 0), L.n) : null, avg = L && L.n && L.wHist ? L.worn / L.n : null;
+  const mx = L && L.wHist ? L.wHist.reduce((m, x, k) => (x > 0 ? k : m), 0) : null;
+  out.wear = { cell: PRIME, first: W || null, lineups: L ? L.n : 0, avg, ge3, max: mx, hist: L ? L.wHist || null : null,
+    byBand: prime && prime.v7h ? Object.fromEntries(['6-10', '11-15', '16-25', '26+'].map(k => { const l = prime.v7h.by[k] && prime.v7h.by[k].lu; return [k, l && l.n && l.wHist ? { n: l.n, avg: l.worn / l.n, ge3: pc(l.wHist.slice(3).reduce((s, x) => s + x, 0), l.n) } : null]; })) : null };
+  row('耐聽', '第一次聽膩在第幾位（中位）／第 6–25 位上場五張同時聽膩（平均；≥3 張的位數）', avg == null ? '—' : old(miss) + '第 ' + (W && W.median != null ? W.median : '—') + ' 位／' + f2(avg) + ' 張；≥3 張 ' + P(ge3) + '（最多 ' + mx + ' 張）', '同時聽膩 ≤2 張（≥3 張的位數 ≤5%）',
+    verdict(miss, ge3 == null ? null : ge3 <= 5 + 1e-9, '這一格沒有走到上場制那幾輪或 JSON 沒有 wHist'));
+  if (out.wear.byBand) detail.push('耐聽分段（' + (LABEL[PRIME] || PRIME) + '）' + primeNote + '：' + Object.entries(out.wear.byBand).filter(([, v]) => v).map(([k, v]) => '第 ' + k + ' 位 平均 ' + f2(v.avg) + ' 張、≥3 張 ' + P(v.ge3) + '（' + v.n + ' 位）').join('；')
+    + (W ? '；第一次聽膩：' + W.worn + '／' + W.runs + ' 趟有聽膩過，第 ' + W.p25 + '／' + W.median + '／' + W.p75 + ' 位（25／50／75 分位），到第 10 位以前 ' + P(pc(W.by10, W.runs)) + '、到第 25 位以前 ' + P(pc(W.by25, W.runs)) : ''));
 }
 
 // ---------------- 印表 ----------------

@@ -3506,7 +3506,7 @@
   // ===================================================================
   C.v7 = {
     on: true,
-    rules: { a1: true, a2: true, a3: true, a4: false, b1: false, b2: false, b3: false, c1: false, c2: false, c3: false, c4: false },   // S1a 打開 a1／a2／a3（engine V7_IMPL）
+    rules: { a1: true, a2: true, a3: true, a4: false, b1: true, b2: true, b3: true, c1: false, c2: false, c3: false, c4: false },   // S1a 打開 a1／a2／a3、S1b 打開 b1／b2／b3（engine V7_IMPL）
     backs: { max: 3 },
     held: { fb: 'honest' },
     decks: {
@@ -3537,6 +3537,17 @@
     major: { max: 1 },
     counter: { n: 3, pool: 'all', skip: [] },
     carry: 1,
+    // 畫面字的 v7 版（S1b 先備好、畫面那一棒接；不進快照：畫面照 run.v7.rules 決定用哪一組，規則關掉＝用原本那句）。
+    //   luRule＝C.lineup.ui.rule 的 v7 版（b3：第 2 輪起）、wearRule＝C.wear.ui.rule 的 v7 版（b2：每一輪換輪都回格）、rest／restRule＝放過休息（b2）的手牌記號與一句規則、
+    //   handsLu／backSub＝試玩面板那兩句（C.tryKit.ui 的 handsLu／backSub）的 v7 版。數字要跟上面的 lineupFrom／rest.n／wearBack 對得上（check-content v7Problems）
+    ui: {
+      luRule: '第 2 輪起挑五張上場。',
+      wearRule: '出 5 次聽膩 −1 星，換輪回 3 格；',
+      rest: '休息 {n} 手',
+      restRule: '上場五張：放過的那張休息 2 手。',
+      handsLu: '第 2 輪起只上場五張，回第 1 輪再按',
+      backSub: '換輪每張回 3 格、整輪沒出的回滿'
+    },
     relics: {
       fx: {
         cleaner: { sameHit: 3 },
@@ -3550,6 +3561,8 @@
       }
     }
   };
+
+  C.v7Tag = '新';
 
   // ===================================================================
   // 新玩家沒有 DipChar 時的名字與造型（roguelike.html RANDOM_NAMES 去掉敵人用掉的 8 個）

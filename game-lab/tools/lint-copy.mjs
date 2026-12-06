@@ -708,6 +708,17 @@ if (C.lineup && C.lineup.ui) {
   for (const [k, v] of Object.entries(C.lineup.ui)) one('lineup.ui.' + k, v, '上場・畫面字（上場面板、來客畫面上場列、包包、戰利品列、吐司、規則卡；{n}{album} 由畫面代入）', k === 'first' ? '老闆' : null);
   for (const [k, v] of Object.entries((C.wear && C.wear.ui) || {})) one('wear.ui.' + k, v, '耐聽・畫面字（耐聽點的讀屏字、手牌記號、休息中、領獎小字、規則卡）', k === 'first' ? '老闆' : null);
 }
+// v7「讓對決更好玩」畫面字的 v7 版（C.v7.ui；v7Tag；dev/v7/SPEC.md §2 B2、B3）：≤30（不算 {x}）、不准「刮傷」。LINES-REVIEW 節「v7・畫面字」
+if (C.v7 && C.v7.ui) {
+  for (const [k, v] of Object.entries(C.v7.ui)) {
+    const where = 'v7.ui.' + k;
+    if (typeof v !== 'string' || !v) { err(where, '不是字串'); continue; }
+    if (!TAG_OK(C.v7Tag)) err(where, '沒有 tag（v7Tag）');
+    if (len(v.replace(/\$?\{\w+\}/g, '')) > 30) err(where, '超過 30 字（不算 {x}）：' + v);
+    if (/刮傷/.test(v)) err(where, '上場／耐聽的字不准有「刮傷」→ ' + v);
+    add({ scene: 'v7・畫面字（上場第 2 輪起、換輪回格、放過休息；規則關掉＝用原本那句）', where, who: '（畫面字）', key: k, text: v, tag: C.v7Tag });
+  }
+}
 {
   const walkC = (o, p, depth) => {
     if (depth > 8 || o == null) return;

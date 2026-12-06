@@ -1663,6 +1663,7 @@ export function gear2Problems(C, E) {
 //   flip：lv1／readCaught 布林、give 的鍵＝出貨六張（C.assist.list）值 'again'｜'hit'、hit 1–3、lvHit 三個 0–3 的整數不遞減、readHit 0–2；
 //   arc：hp.normal／hp.boss 分段表（[到第幾位, 聲望]；位數嚴格遞增、最後一段 0、聲望 10–40 不遞減）、atk {cap 1–9、capTo ≥1、every ≥1}、heal {normal, elite, boss} 0–10 整數；
 //   rest.n 1–3；wearBack 0–5；lineupFrom＝某一輪的第一位（1、6、11…）；major.max 1–3；counter {n 1–6、pool 'all'｜配件 id 陣列、skip 配件 id 陣列}；carry 0–3；
+//   ui（畫面字的 v7 版，不進快照）：luRule／wearRule／rest／restRule／handsLu／backSub，≤30 字、數字跟 lineupFrom／C.wear.grooves／wearBack／rest.n 對得上；
 //   relics.fx：鍵是 C.relics 的配件、值是物件、效果鍵白名單（V7_FX）與範圍；
 //   engine：v7Of 照 on／rules（總開關關掉的拷貝＝null；沒指定＝rules 開著的那幾條；'all'＝每條都在、每一節都帶到；false＝null）
 // ================================================================================================
@@ -1677,7 +1678,7 @@ export function v7Problems(C, E) {
   if (!ok(RULES.length && Object.keys(SEC).length, 'engine 沒有 V7_RULES／V7_SEC（v7 骨架）')) return bad;
   const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
   const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
-  const secs = [...new Set(RULES.flatMap(k => SEC[k] || []))], top = ['on', 'rules'].concat(secs);
+  const secs = [...new Set(RULES.flatMap(k => SEC[k] || []))], top = ['on', 'rules', 'ui'].concat(secs);   // ui＝畫面字的 v7 版（不進快照）
   for (const k of Object.keys(V)) ok(top.includes(k), 'v7：不認得的鍵 ' + k + '（只准 ' + top.join(' ') + '）');
   for (const k of secs) ok(V[k] !== undefined, 'v7.' + k + '：沒有這一節（關著的規則也要有數字）');
   ok(typeof V.on === 'boolean', 'v7.on 要是布林');
@@ -1694,6 +1695,7 @@ export function v7Problems(C, E) {
     for (let i = 0; i < T.length - 1; i++) ok(T[i][0] >= 1 && (i === 0 || T[i][0] > T[i - 1][0]), where + '：位數要嚴格遞增（最後一段 0 除外）');
     return true;
   };
+  const per = ((C.trial || {}).classes || []).length || 5;
   if (ok(obj(V.backs), 'v7.backs 要是物件')) ok(int(V.backs.max, 1, 5), 'v7.backs.max 要是 1–5');
   if (ok(obj(V.held), 'v7.held 要是物件')) ok(['other', 'honest'].includes(V.held.fb), "v7.held.fb 要是 'other'｜'honest'");
   const D = V.decks;
@@ -1744,7 +1746,6 @@ export function v7Problems(C, E) {
   }
   if (ok(obj(V.rest), 'v7.rest 要是物件')) ok(int(V.rest.n, 1, 3), 'v7.rest.n 要是 1–3');
   ok(int(V.wearBack, 0, 5), 'v7.wearBack 要是 0–5');
-  const per = ((C.trial || {}).classes || []).length || 5;
   ok(int(V.lineupFrom, 1, 999) && (V.lineupFrom - 1) % per === 0, 'v7.lineupFrom 要是某一輪的第一位（1、' + (per + 1) + '、' + (2 * per + 1) + '…）：' + V.lineupFrom);
   if (ok(obj(V.major), 'v7.major 要是物件')) ok(int(V.major.max, 1, 3), 'v7.major.max 要是 1–3');
   const RL = C.relics || {}, relicList = (a, where) => ok(Array.isArray(a) && a.every(id => RL[id]) && new Set(a).size === a.length, where + ' 要是配件 id 陣列（不重複）');
@@ -1754,6 +1755,16 @@ export function v7Problems(C, E) {
     relicList(V.counter.skip, 'v7.counter.skip');
   }
   ok(int(V.carry, 0, 3), 'v7.carry 要是 0–3');
+  // 畫面字的 v7 版（S1b）：鍵白名單、非空字串 ≤30 字（不算 {x}）、數字跟上面的設定對得上（lineupFrom 第幾輪、耐聽幾格、換輪回幾格、休息幾手）
+  if (V.ui !== undefined && ok(obj(V.ui), 'v7.ui 要是物件')) {
+    const UK = ['luRule', 'wearRule', 'rest', 'restRule', 'handsLu', 'backSub'];
+    for (const k of Object.keys(V.ui)) ok(UK.includes(k), 'v7.ui：不認得的鍵 ' + k + '（只准 ' + UK.join(' ') + '）');
+    for (const k of UK) ok(typeof V.ui[k] === 'string' && V.ui[k] && [...V.ui[k].replace(/\$?\{\w+\}/g, '')].length <= 30, 'v7.ui.' + k + ' 要是 ≤30 字的字串（不算 {x}）');
+    const str = k => (typeof V.ui[k] === 'string' ? V.ui[k] : ''), rd = Math.floor((V.lineupFrom - 1) / per) + 1, G = (C.wear || {}).grooves;
+    ok(str('luRule').includes('第 ' + rd + ' 輪') && str('handsLu').includes('第 ' + rd + ' 輪'), 'v7.ui.luRule／handsLu 要寫「第 ' + rd + ' 輪」（v7.lineupFrom ' + V.lineupFrom + '）');
+    ok(str('wearRule').includes('出 ' + G + ' 次') && str('wearRule').includes('回 ' + V.wearBack + ' 格') && str('backSub').includes('回 ' + V.wearBack + ' 格'), 'v7.ui.wearRule／backSub 要寫「出 ' + G + ' 次」「回 ' + V.wearBack + ' 格」（C.wear.grooves、v7.wearBack）');
+    ok(str('rest').includes('{n}') && obj(V.rest) && str('restRule').includes('休息 ' + V.rest.n + ' 手'), 'v7.ui.rest 要有 {n}、restRule 要寫「休息 ' + (obj(V.rest) ? V.rest.n : '?') + ' 手」（v7.rest.n）');
+  }
   if (ok(obj(V.relics) && obj(V.relics.fx), 'v7.relics.fx 要是物件')) for (const [id, f] of Object.entries(V.relics.fx)) {
     const w = 'v7.relics.fx.' + id;
     if (!ok(RL[id], w + '：沒有這件配件') || !ok(obj(f) && Object.keys(f).length >= 1, w + ' 要是非空物件')) continue;

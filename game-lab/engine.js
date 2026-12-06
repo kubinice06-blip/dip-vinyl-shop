@@ -442,7 +442,7 @@
   const V7_DUEL = ['a1', 'a2', 'a4', 'b2'];
   // 已經接上引擎的規則：S1 各棒做完一條、在這裡加一條。沒列的＝快照裡有那條、但引擎還沒有任何地方讀它（開了等於沒開）。
   //   content 的 C.v7.rules 只准打開列在這裡的（check-content v7Problems）；sim 把它寫進 report.v7.impl，量尺腳本 dev/v7/build/rulers.mjs 用它判斷哪幾列還量不到
-  const V7_IMPL = ['a1', 'a2', 'a3'];   // S1a：A1（引擎側 view().eBacks）、A2（beginHand）、A3（trialDeck＋戰利品）
+  const V7_IMPL = ['a1', 'a2', 'a3', 'b1', 'b2', 'b3'];   // S1a：A1（引擎側 view().eBacks）、A2（beginHand）、A3（trialDeck＋戰利品）；S1b：B1（trialGuest／finishFight）、B2（resolveTurn 休息＋換輪回格）、B3（newRun lineupFrom）
   // v7Parse(x) -> undefined（沒指定＝照 content.v7.rules）｜false（全關）｜'all'（全開）｜[規則…]（只開列出的；不認得的丟掉、照 V7_RULES 的順序、不重複）。
   //   網址 ?v7=、sim --v7、newRun 的 o.v7 都走這裡：'0'／'off'／false＝全關；'all'；'a1,a2'／['a1','a2']／{a1:true,a2:true}＝清單；''／'1'／true／沒給＝照 content
   function v7Parse(x) {
@@ -1320,7 +1320,7 @@
     const H = HT[hk] || HONESTY[hk];
     const pos = !E.prologue && Number.isInteger(o.pos) && o.pos > 0 ? o.pos : null;
     const cls = pos ? (POS_CLASSES.includes(o.cls) ? o.cls : classAt(pos)) : null;
-    const g = pos ? trialGuest(content, pos, cls, o.tier) : null;
+    const g = pos ? trialGuest(content, pos, cls, o.tier, o.v7 || null) : null;   // v7 B1：o.v7＝run.v7（guestDef 給）
     let planner = o.planner || (g ? g.planner : E.prologue ? 'easy' : E.boss ? 'hard' : 'normal');
     const PL = content.planners || PLANNERS;
     const co = PL[planner] || PLANNERS[planner] || PLANNERS.normal;
@@ -1484,6 +1484,9 @@
     const HSz = Number.isInteger(opts.handSize) && opts.handSize >= 1 && opts.handSize <= 9 && opts.handSize !== CFG.handSize ? opts.handSize : 0;
     if (HSz) P.hs = HSz;                                          // v6：這場手牌上限（天賦多拿牌；沒給＝CFG.handSize，不多鍵）
     for (let i = 0; i < (P.hs || CFG.handSize); i++) P.hand.push(pull(st).card);
+    // v7 B2 放過休息（dev/v7/SPEC.md §2 B2）：上場制那幾輪（opts.lineup）、上場那幾張全在手上（牌堆空）才有。P.rest[i]＝手牌第 i 格還要休息幾手（0＝可以出；空格也是 0）。
+    //   放過的那張留在原位（resolveTurn 不進棄牌堆、不補牌）；view().rest 給畫面。前五位（從包包抽）沒有這個欄位＝照舊丟了補
+    if (st.lineup && v7On(st, 'b2') && !P.draw.length && !P.disc.length) P.rest = P.hand.map(() => 0);
     const events = [];
     beginHand(st, events);
     return { duel: st, events };
@@ -1713,7 +1716,7 @@
   function legalActions(st) {
     if (st.over) return [];
     const out = [];
-    st.p.hand.forEach((c, i) => { if (c) for (const a of ATTRS) out.push({ i, attr: a }); });
+    st.p.hand.forEach((c, i) => { if (c && !restOf(st, i)) for (const a of ATTRS) out.push({ i, attr: a }); });   // v7 B2：休息中的那張不能出
     if (st.p.ace && !st.p.aceUsed && !st.apexMode) out.push({ ace: true, attr: aceAxis(st.p.ace) });   // 頂點卡試做：王牌不能當唱片丟
     return out;
   }
@@ -1721,7 +1724,21 @@
     if (!st || st.over || !act) return false;
     if (act.ace) return !st.apexMode && !!st.p.ace && !st.p.aceUsed && (!act.attr || act.attr === aceAxis(st.p.ace));
     if (act.apex && !canApex(st)) return false;                       // {i, attr, apex:true}＝這手先發動王牌
-    return Number.isInteger(act.i) && act.i >= 0 && act.i < st.p.hand.length && !!st.p.hand[act.i] && ATTRS.includes(act.attr);
+    return Number.isInteger(act.i) && act.i >= 0 && act.i < st.p.hand.length && !!st.p.hand[act.i] && !restOf(st, act.i) && ATTRS.includes(act.attr);
+  }
+  // v7 B2：手牌第 i 格還要休息幾手（沒有 P.rest＝0＝舊規則）
+  function restOf(st, i) { const R = st && st.p && st.p.rest; return Array.isArray(R) ? Math.max(0, R[i] | 0) : 0; }
+  // v7 B2：這手出完（act＝剛出的那一步）之後的休息表（純函式；resolveTurn 寫回 P.rest、策略往後看一手用）。回 { rest, back:[回來的格子] }
+  //   每過一手，休息中的各少 1；剛放過的那格＝n（王牌不在手牌裡＝只有別張少 1）。防呆：手上還有牌、卻一張都出不了（上場不到 n＋1 張）＝最快回來的那張提前回來（同手數取最左）
+  function restStep(rest, hand, i, n) {
+    const out = rest.map(x => Math.max(0, (x | 0) - 1)), back = [];
+    rest.forEach((x, k) => { if ((x | 0) > 0 && out[k] === 0) back.push(k); });
+    if (Number.isInteger(i) && i >= 0 && i < out.length) out[i] = Math.max(0, n | 0);
+    if (hand.some(Boolean) && !hand.some((c, k) => c && !out[k])) {
+      let b = -1; hand.forEach((c, k) => { if (c && (b < 0 || out[k] < out[b])) b = k; });
+      if (b >= 0) { out[b] = 0; back.push(b); }
+    }
+    return { rest: out, back };
   }
   function actPlay(st, act) {
     if (act.ace) { const a = aceAxis(st.p.ace); return { card: st.p.ace, attr: a, star: pAceStar(st), ace: true }; }   // 第 I 波：安可回來的那張＝6 星
@@ -1744,6 +1761,33 @@
     if (st.apexMode) { out.heal = r.heal | 0; out.apex = r.apex || null; }
     if (st.p.fac) { out.heal = r.heal | 0; out.fac = r.fac || {}; }   // 第 D 波棒二：回聲望（吸血／拆穿）、這手觸發了哪些派別效果（＝clash 事件的 heal、fac）
     return out;
+  }
+
+  // v7 hitFloor(st, act, e, o) -> 保底傷害（整數）｜null（剋不動）。純函式，畫面與策略共用（dev/v7/build/NOTES.md S1b）。
+  //   act＝你這一步（{i, attr}｜{ace:true}｜{i, attr, apex:true}；要是合法的一步）；e＝他那張：{attr（或 a）＝他出的顏色, star?, ace?}。
+  //   有 star＝「某色某星」：你這一步剋得到、剋得動＝這手一定扣他的數（星數＋確定生效的配件＋品味，過他的底氣＝preview 的 toE）；剋不到（顏色不對）或剋不動（差 2 星擋下）＝null。
+  //   沒 star＝「他某張色背」：他公開牌單裡還沒丟、還沒被拿掉、色背是那色的每一張都算一次（ace 有給＝只算王牌／只算非王牌），回「剋得動的那幾張裡最少扣多少」；一張都剋不動＝null。
+  //     o.detail＝回 {n, sure（那色每一張都剋得動）, of（算了幾張）, hit（剋得動幾張）}（n＝null 時照樣回物件）。牌單沒有色背（a1／a2 沒開）＝退回「那一軸還沒丟的每一張」。
+  //   不變式（engine.test #48）：他真的出那色那張時，resolveTurn 的 clash.toE ≥ hitFloor（同一個 outcome，不另外算一套）。
+  function hitFloor(st, act, e, o) {
+    const det = !!(o && o.detail), none = det ? { n: null, sure: false, of: 0, hit: 0 } : null;
+    if (!st || st.over || !isLegal(st, act) || !e) return none;
+    const a = ATTRS.includes(e.attr) ? e.attr : ATTRS.includes(e.a) ? e.a : null; if (!a) return none;
+    const one = (z, ace) => { const r = preview(st, act, { attr: a, star: z, ace: !!ace }); return r && r.kind === 'counter' && !r.blocked ? r.toE : null; };
+    if (Number.isInteger(e.star)) { const n = one(e.star, e.ace); return det ? { n, sure: n != null, of: 1, hit: n != null ? 1 : 0 } : n; }
+    const E = st.e, gone = E.thrown.map(c => c.id).concat(E.cut || []), left = [];
+    for (const x of E.deckPub || []) { const k = gone.indexOf(x.id); if (k >= 0) { gone.splice(k, 1); continue; } left.push(x); }
+    const withBack = left.some(x => x.back);
+    let n = null, hit = 0, of = 0;
+    for (const x of left) {
+      const ace = !!x.tier && (TIER_AXIS[x.tier] || topAttr(x)) === a;
+      if (withBack ? x.back !== a : (x.tier && !ace)) continue;
+      if (e.ace != null && !!e.ace !== ace) continue;
+      of++;
+      const v = one(ace ? CFG.aceStar : star(x, a), ace);
+      if (v != null) { hit++; if (n == null || v < n) n = v; }
+    }
+    return det ? { n, sure: of > 0 && hit === of, of, hit } : n;
   }
 
   function resolveTurn(st, act, opts) {
@@ -1792,9 +1836,17 @@
     if (act.ace) P.aceUsed = true;
     else {
       if (st.wearOn && P.plays && pPlay.card) P.plays[pPlay.card.id] = (P.plays[pPlay.card.id] | 0) + 1;   // 第 I 波耐聽：非王牌出一次＝1 格
-      P.disc.push(P.hand[act.i]);
-      const d = pull(st); P.hand[act.i] = d.card;
-      events.push({ t: 'draw', i: act.i, card: d.card, reshuffled: d.reshuffled });
+      if (!Array.isArray(P.rest)) {
+        P.disc.push(P.hand[act.i]);
+        const d = pull(st); P.hand[act.i] = d.card;
+        events.push({ t: 'draw', i: act.i, card: d.card, reshuffled: d.reshuffled });
+      }
+    }
+    // v7 B2 放過休息：放過的那張留在原位休息 rest.n 手（不進棄牌堆、不補牌、不取亂數）；丟王牌那手別張照樣少 1。事件 {t:'rest', i（剛放過的那格；王牌＝null）, n, back:[這手回來的格子], rest:[每格還剩幾手]}
+    if (Array.isArray(P.rest)) {
+      const n = Math.max(1, (isPlain(st.v7 && st.v7.rest) ? st.v7.rest.n | 0 : 0) || 2), x = restStep(P.rest, P.hand, act.ace ? null : act.i, n);
+      P.rest = x.rest;
+      events.push({ t: 'rest', i: act.ace ? null : act.i, n: act.ace ? 0 : n, back: x.back, rest: x.rest.slice() });
     }
     // 第 I 波安可：放在 aceUsed＝true 之後（不然會被蓋回去）、finish 之前（最後一手成立也算＝留到下一場）；hint＝上面的區域變數（st.plan 已清成 null）
     if (P.enc) encoreStep(st, r, pPlay, ePlay, hint, events, opts.debugOutcome || null, hl);
@@ -1872,6 +1924,7 @@
       out.hand = P.hand.map(c => c && c.worn != null ? Object.assign({}, c, { ear: st.wearOn && P.plays ? Math.max(0, (c.ear | 0) - (P.plays[c.id] | 0)) : null }) : c);
     }
     if (st.lineup) out.lineup = true;                     // 第 I 波上場制：手牌＝上場那幾張（畫面不播滑入、不出洗牌字）
+    if (Array.isArray(P.rest)) { out.rest = P.hand.map((c, i) => (c ? restOf(st, i) : 0)); out.restN = Math.max(1, (isPlain(st.v7 && st.v7.rest) ? st.v7.rest.n | 0 : 0) || 2); }   // v7 B2：手牌每格還要休息幾手（0＝可以出）、放過一張休息幾手
     if (P.drink) out.drink = { kind: P.drink, pen: P.drinkPen > 0 && !P.drinkHit ? P.drinkPen | 0 : 0 };   // 第 I 波 I-3b：這場喝著哪杯（熱美式／高粱；pen＝高粱那一下還沒扣）
     if (st.apexMode) {                                    // 頂點卡試做：王牌不能當唱片丟（ace＝null；aceCard 照舊），多能力欄
       const A = P.ability, AX = pl ? apexNow(st, false) : null;
@@ -1912,7 +1965,7 @@
   function bestChip(st, attr, o) {
     let best = null, bs = -1;
     if (o && o.ace && !st.apexMode && st.p.ace && !st.p.aceUsed && aceAxis(st.p.ace) === attr) { best = { ace: true, attr }; bs = pAceStar(st); }
-    st.p.hand.forEach((c, i) => { if (c && star(c, attr) > bs) { bs = star(c, attr); best = { i, attr }; } });
+    st.p.hand.forEach((c, i) => { if (c && !restOf(st, i) && star(c, attr) > bs) { bs = star(c, attr); best = { i, attr }; } });
     return best;
   }
   // 手牌裡用 attr 出、對上「他這手的提示屬性、他手牌該軸最大星」會被 blocked:'gap' 的那張（最左）；沒有 → null（教學第 5 手的手指）
@@ -1922,7 +1975,7 @@
     if (bi < 0) return null;
     const c = st.e.hand[bi], e = { attr: h, star: eStarOf(c, h), ace: isAcePlay(c, h) };
     for (let i = 0; i < st.p.hand.length; i++) {
-      if (!st.p.hand[i]) continue;
+      if (!st.p.hand[i] || restOf(st, i)) continue;
       if (outcome(st, actPlay(st, { i, attr }), e, false).blocked === 'gap') return { i, attr };
     }
     return null;
@@ -2004,13 +2057,19 @@
   const classAt = pos => POS_CLASSES[((Math.max(1, pos | 0) - 1) % PER_ROUND)];
   const roundOf = pos => Math.ceil(Math.max(1, pos | 0) / PER_ROUND);
   // 客人曲線 V3（../curve/curves.cjs：atkV3f、defV3f、oldQ、oldDiff；聲望固定 12、藏家 14）＋11-16 前期加難（第 1–4 位，見 TRIAL）
-  function trialGuest(content, pos, cls, tier) {
+  //   v7 B1 一場三下（dev/v7/SPEC.md §2 B1；第 5 個參數 v7＝run.v7 的快照，enemyDef 照 o.v7 給；沒給＝逐字現況）：
+  //     聲望：基本值（C.trial.guestHp[類別] 的第 0 階值）換成 v7.arc.hp 那張分段表（菁英比照一般）；試煉階級加的（guestHp {add}）與第 31 位起的補償（guestHpSteps）照舊加在後面。
+  //     品味：基本曲線（min(cap, …)＋每 slopeEvery 位 +1）到第 capTo 位封頂 v7.arc.atk.cap，之後每 every 位 +1（第 capTo＋1 位就 +1）；藏家、菁英、試煉階級的加成照舊加在後面。
+  function trialGuest(content, pos, cls, tier, v7) {
     const T = trialCfg(content, tier), K = T.curve, d = Math.max(1, pos | 0);
+    const ARC = v7 && v7.rules && v7.rules.b1 === true && isPlain(v7.arc) ? v7.arc : null;
     cls = POS_CLASSES.includes(cls) ? cls : classAt(d);
     const boss = cls === 'boss', P = K.planner, Q = K.q, A = K.atk, D = K.def;
     const planner = d <= P.easyTo ? 'easy' : d <= P.normalTo ? 'normal' : 'hard';
     const q = planner === 'easy' ? Q.easy : planner === 'normal' ? Q.normal : 1 - Math.min(Q.feintMax, Q.feintBase + Q.feintStep * Math.max(0, d - Q.feintFrom));
-    const atk = Math.min(A.cap, Math.round(A.rate * Math.max(0, d - A.lateFrom))) + Math.floor(Math.max(0, d - A.slopeFrom) / A.slopeEvery) + (boss ? A.boss : 0) + (A.add | 0)
+    let atk0 = Math.min(A.cap, Math.round(A.rate * Math.max(0, d - A.lateFrom))) + Math.floor(Math.max(0, d - A.slopeFrom) / A.slopeEvery);
+    if (ARC && isPlain(ARC.atk)) { const c = ARC.atk.cap | 0, to = Math.max(1, ARC.atk.capTo | 0), ev = Math.max(1, ARC.atk.every | 0); atk0 = d <= to ? Math.min(c, atk0) : c + Math.ceil((d - to) / ev); }
+    const atk = atk0 + (boss ? A.boss : 0) + (A.add | 0)
       + (cls === 'elite' && A.elite ? A.elite | 0 : 0);   // 第 D 波棒三試煉「挑剔」：curve.atk.elite（菁英另加；TRIAL 沒這個鍵＝0）
     const def = Math.min(D.cap, Math.round(D.rate * Math.max(0, d - D.lateFrom))) + (boss ? D.boss : 0) + (D.add | 0);
     // 11-17 讀牌加難（C.trial.curve.read／hintMix；from 0 或沒給＝關）：hard（第 normalTo＋1 位起）照 hard＋step×(位−hardFrom) 封頂 max，之前 normal
@@ -2024,7 +2083,9 @@
     const r6 = x => Math.round(x * 1e6) / 1e6;
     // 第 C 波客人補償（SPEC-C §5.5；C.trial.guestHpSteps＝[[第幾位起, +n], …]，可多段；沒給或 []＝關）：第 31 位起一般／菁英 12→13、藏家 14→15，之後不再長
     const hpAdd = (Array.isArray(T.guestHpSteps) ? T.guestHpSteps : []).reduce((t, x) => t + (Array.isArray(x) && d >= (x[0] | 0) ? (x[1] | 0) : 0), 0);
-    return { hp: T.guestHp[cls] + hpAdd, atk: Math.max(0, atk), def: Math.max(0, def), planner, q: r6(q),
+    let hp0 = T.guestHp[cls];
+    if (ARC && isPlain(ARC.hp)) { const r = v7Step(ARC.hp[boss ? 'boss' : 'normal'], d); if (r) hp0 = (r[1] | 0) + (T.guestHp[cls] - trialCfg(content, 0).guestHp[cls]); }
+    return { hp: hp0 + hpAdd, atk: Math.max(0, atk), def: Math.max(0, def), planner, q: r6(q),
       rho: r6(Math.max(0, Math.min(1, rho))), rhoMul: R.streakMul > 0 ? +R.streakMul : 1, rhoCap: R.cap != null ? +R.cap : 0.9, rMercy: R.mercy != null ? +R.mercy : 0.7,
       beta: r6(beta), half: r6(Math.max(0, half)), none: r6(Math.max(0, none)), hit };
   }
@@ -2591,9 +2652,13 @@
     for (const k of ['marketTiles', 'fortuneFree', 'digN']) if (Number.isInteger(o[k]) && o[k] > 0) run[k] = o[k];
     // 第 I 波 I-2 上場＋耐聽（o.lineup／o.wear；沒給＝content 的 on，兩個一起開關）：關著＝一個欄位都不多（逐字現況）。lineupFrom：o.lineupFrom（sim）＞新帳號第一趟（o.firstRun）11＞6
     const LU = o.lineup != null ? !!o.lineup : !!luCfg(content).on, WR = o.wear != null ? !!o.wear : !!wearCfg(content).on;
+    // v7：這一趟的快照先算好（下面上場制要讀 b3；寫進 run.v7 在後面那一段，鍵的順序不變）。序章那一趟＝null（照舊規則；o.v7Prologue＝sim 量測用）
+    const V7 = !prologue || o.v7Prologue === true ? v7Of(content, o) : null;
     if (LU || WR) {
       const L = luCfg(content);
-      run.lineupFrom = Number.isInteger(o.lineupFrom) && o.lineupFrom > 0 ? o.lineupFrom : (o.firstRun ? L.firstRunFrom | 0 : L.from | 0) || LINEUP.from;
+      // v7 B3（dev/v7/SPEC.md §2 B3）：上場五張從第 v7.lineupFrom 位那一輪起（首趟也是；蓋過 C.lineup.from／firstRunFrom，那兩個鍵不動）。o.lineupFrom（sim 明給）還是最優先
+      const b3 = V7 && V7.rules.b3 === true && Number.isInteger(V7.lineupFrom) && V7.lineupFrom > 0 ? V7.lineupFrom : 0;
+      run.lineupFrom = Number.isInteger(o.lineupFrom) && o.lineupFrom > 0 ? o.lineupFrom : b3 || (o.firstRun ? L.firstRunFrom | 0 : L.from | 0) || LINEUP.from;
       if (LU) { Object.assign(run, { lineup: null, bench: [], lineupFresh: [], lineupDue: false }); if ((o.lineupBonus | 0) > 0) run.lineupBonus = o.lineupBonus | 0; }
       if (WR) run.wear = {};
       if (WR) {                                                  // v6 第 2 段：耐聽可以比上場制早開（content C.wear.start／startFirstRun；o.wearFrom＝sim）；沒給或跟 lineupFrom 一樣＝不多鍵（逐字現況）
@@ -2620,7 +2685,7 @@
     }
     // v7（dev/v7/SPEC.md §1）：這一趟生效的規則與數字快照進 run.v7（v7Of；o.v7＝網址 ?v7=／sim --v7，沒給＝照 content.v7）。沒有快照＝舊規則、run 一個欄位都不多。
     //   序章那一趟不寫（照舊規則）。o.v7Prologue＝只給 sim 量測用：sim 的標準流程每一趟都先打序章那一場，量 v7 時這一趟照樣要快照（那一場本身 fightSetup 不傳＝照舊）；畫面不給
-    if (!prologue || o.v7Prologue === true) { const V7 = v7Of(content, o); if (V7) run.v7 = V7; }
+    if (V7) run.v7 = V7;
     const others = TIERS.filter(t => t !== ace);
     run.bossAce = others.includes(o.bossAce) ? o.bossAce : pickOne(others, run);   // ＝bossAceFor(seedKey, runNo, ace)（run.rng 的第一個亂數；解鎖制照樣抽，run.rng 序列不變）
     if (run.unlock) run.bossCard = bossCardFor(run, content);    // 這一輪藏家帶的頂點卡（被剋鏈／試做卡／照舊）
@@ -3140,6 +3205,7 @@
         const AW0 = assistCfg(content) ? assistCfg(content).winHeal : apexCfg(content) ? apexCfg(content).winHeal : null;   // v6 第 3 段：assist 開著照 assist.winHeal（null＝照 C.trial，不另外蓋；{normal, elite, boss}＝分級）
         const AW = AW0 && typeof AW0 === 'object' ? AW0[cls] : AW0;
         let winHeal = duel.apexMode && Number.isInteger(AW) ? AW : cls === 'normal' && Number.isInteger(T.healNormal) && T.healNormal >= 0 ? T.healNormal : T.heal;   // 頂點卡試做：回 winHeal；v6 第 2 段 healNormal＝打贏一般客人回幾（沒給＝heal）
+        if (v7On(run, 'b1') && isPlain(run.v7.arc) && isPlain(run.v7.arc.heal) && Number.isInteger(run.v7.arc.heal[cls])) winHeal = Math.max(0, run.v7.arc.heal[cls]);   // v7 B1：打贏回幾照 v7.arc.heal（試煉階級少回的照舊扣在後面）
         if (T.healAdd || (T.healAddNormal && cls === 'normal')) winHeal = Math.max(0, winHeal + (T.healAdd | 0) + (cls === 'normal' ? T.healAddNormal | 0 : 0));   // 第 D 波棒三試煉階級「小氣」（add:{healAdd:−1}；§14-5 備案 healAddNormal＝只有一般客人）：兩種模式都少回（SPEC-D §5.2、CRITIQUE 2.2）
         if (duel.p.fac && duel.p.fx && duel.p.fx.lowHeal > 0 && duel.p.hp * 2 < duel.p.max) { lowHeal = duel.p.fx.lowHeal | 0; winHeal += lowHeal; }   // 第 D 波棒二 冷門「熟客」：聲望不到一半時打贏多回
         if (duel.p.fac && duel.p.fx && duel.p.fx.lowHealQ > 0 && duel.p.hp * 3 < duel.p.max) { lowHeal += duel.p.fx.lowHealQ | 0; winHeal += duel.p.fx.lowHealQ | 0; }   // 棒三審查派樹「撐住」：聲望不到三分之一時打贏多回（跟熟客疊）
@@ -5162,7 +5228,9 @@
     const act = luRound(run);
     if (wearOn(run) && !(o && o.noRest)) {
       const W = wearCfg(content), rest = Array.isArray(run.rested) ? run.rested : [], preLu = luRoundStart(run) - PER_ROUND < luFrom(run);   // 剛結束那一輪還不是上場制（整包上場）
-      const back = Math.max(0, (preLu && W.backPre != null ? W.backPre : W.back) | 0);   // v6 第 2 段 backPre＝整包上場那幾輪結束時回幾格（沒給＝back）
+      // v7 B2 耐聽連動（dev/v7/SPEC.md §2 B2）：v7 開著時上場中的牌換輪也回 v7.wearBack 格（上場制那幾輪；整包上場那幾輪照舊 backPre）
+      const v7b = !preLu && v7On(run, 'b2') && Number.isInteger(run.v7.wearBack) ? Math.max(0, run.v7.wearBack) : null;
+      const back = v7b != null ? v7b : Math.max(0, (preLu && W.backPre != null ? W.backPre : W.back) | 0);   // v6 第 2 段 backPre＝整包上場那幾輪結束時回幾格（沒給＝back）
       for (const id of Object.keys(run.wear)) {
         const w = run.wear[id];
         if (!run.bag.includes(id) || !w || typeof w !== 'object') { delete run.wear[id]; continue; }
@@ -6554,7 +6622,7 @@
   // ============================================================================================================================
   function pubOpts(v) {
     const os = [];
-    v.hand.forEach((c, i) => { if (c) for (const a of ATTRS) os.push({ act: { i, attr: a }, card: c, attr: a, star: star(c, a), ace: false }); });
+    v.hand.forEach((c, i) => { if (c && !(v.rest && v.rest[i] > 0)) for (const a of ATTRS) os.push({ act: { i, attr: a }, card: c, attr: a, star: star(c, a), ace: false }); });   // v7 B2：休息中的那張不算
     if (v.ace) os.push({ act: { ace: true }, card: v.ace, attr: v.aceAxis, star: v.aceStar != null ? v.aceStar : CFG.aceStar, ace: true });   // 第 I 波：安可回來的 6 星
     return os;
   }
@@ -6904,7 +6972,8 @@
     luNewRound,   // v6 第 2 段：試玩面板「換輪回耐聽」照換輪那一步算（ui.js tryBack；遊戲本身照舊只在 advance 裡叫）
     isSlotRelic, relicN, relicFull,
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
-    V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm };   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
+    V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
+    hitFloor, restOf, restStep };   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;
 });

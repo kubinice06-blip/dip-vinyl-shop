@@ -121,7 +121,8 @@
 //       每場：fights／wins／fHands 手數和／hHist[k] 打 k 手的場／r6 打滿／bar 比聲望條結束／ko 你打倒他／koCounter 打倒他的場裡你剋中幾下（和）／eHp 他開場聲望和／
 //         cHit、cDmg 你剋中的手數與扣他的和／pHit、pDmg 你被剋的手數與被扣的和；
 //       same[策略]{fights, wins, hands, bar}＝同場對照（T1）：每一場開打的那個局面拷貝一份，給每支對照策略各打完一次（同一位客人、同一副牌、同一個種子、你同樣的聲望與配件）；
-//       lu＝上場制那幾輪每位第一場：n 場、cards 上場張數和、two4「兩軸以上 ≥4 星」張數和、hist[k]（T9）；
+//       lu＝上場制那幾輪每位第一場：n 場、cards 上場張數和、two4「兩軸以上 ≥4 星」張數和、hist[k]（T9）；worn 上場那幾張裡聽膩的張數和、wHist[k] 同時聽膩 k 張的位數、layers 聽膩層數和（S1b 耐聽 v7 版）；
+//       wear＝{runs 趟數, worn 有聽膩過的趟數, p25／median／p75 第一次聽膩在第幾位（開打時包包裡第一次有聽膩的牌）, by10／by25 到第 10／25 位以前就聽膩過的趟數}；
 //       t7＝{pol, any／none{hands, changed}, by:{配件:{hands, changed}}}：帶著配件的手，拿掉那一件（any＝任一件；none＝全拿掉）之後 --v7t7 那支策略出的顏色變了幾手（在拷貝上算）
 //     新策略（engine policies）：v7readerH／v7reader／v7safe／v7back（--policies 點名才跑；不在預設清單裡）
 //   --hpx            v6 第 2 段：JSON 每格多 hpx（首戰開打時聲望滿的比例／平均剩幾成〔分段〕、打贏回多少、冬瓜茶每杯實回／洗唱片、耐聽分段、第一次聽膩在第幾位）；scratchpad v6/s2/design.md
@@ -485,8 +486,8 @@ const v7hBand = () => ({ hands: 0, eN: zN(5), eCol: zN(4), eAce: 0, safe: 0, saf
     diff: Object.fromEntries(V7_PAIRS.map(([a, b]) => [a + '|' + b, { attr: 0, act: 0 }])) },
   fights: 0, wins: 0, fHands: 0, hHist: zN(7), r6: 0, bar: 0, ko: 0, koCounter: 0, eHp: 0, cHit: 0, cDmg: 0, pHit: 0, pDmg: 0,
   same: Object.fromEntries(V7_PROBES.map(k => [k, { fights: 0, wins: 0, hands: 0, bar: 0 }])),
-  lu: { n: 0, cards: 0, two4: 0, hist: zN(7) } });
-const v7hZero = () => ({ b: V7_BANDS.map(v7hBand), t7: { pol: V7_T7POL, any: { hands: 0, changed: 0 }, none: { hands: 0, changed: 0 }, by: {} } });
+  lu: { n: 0, cards: 0, two4: 0, hist: zN(7), worn: 0, wHist: zN(8), layers: 0 } });
+const v7hZero = () => ({ b: V7_BANDS.map(v7hBand), t7: { pol: V7_T7POL, any: { hands: 0, changed: 0 }, none: { hands: 0, changed: 0 }, by: {} }, wear: { runs: 0, fw: [] } });
 const v7ActKey = a => (!a ? '-' : a.ace ? 'A' : a.i + a.attr);
 // HS＝{ H: 這一格的 v7h 累計, d: 第幾位, mem: {對照策略: 它自己的 mem} }
 function v7HandRec(HS, duel, act, K) {
@@ -551,8 +552,18 @@ function v7LuRec(H, d, run) {
   const L = H.b[b].lu, ids = EN.lineupOf(run, C);
   const two = ids.filter(id => { const c = EN.pressCopy(C.cards[id], EN.plusOf(run, id), 5); return !!c && ATTRS.filter(a => EN.star(c, a) >= 4).length >= 2; }).length;
   L.n++; L.cards += ids.length; L.two4 += two; L.hist[Math.min(6, two)]++;
+  // S1b 耐聽 v7 版的量尺：這一位開打時，上場那幾張裡聽膩（≥1 層）的有幾張（同時聽膩）、層數和
+  const lay = ids.map(id => EN.wearLayers(run, C, id)), wn = lay.filter(x => x > 0).length;
+  L.worn += wn; L.wHist[Math.min(7, wn)]++; L.layers += lay.reduce((s, x) => s + x, 0);
 }
-const v7hOut = H => ({ bands: V7_BKEY, probes: V7_PROBES, by: Object.fromEntries(V7_BKEY.map((k, i) => [k, H.b[i]])), t7: Object.assign({}, H.t7, { by: Object.fromEntries(Object.keys(H.t7.by).sort().map(k => [k, H.t7.by[k]])) }) });
+// S1b：第一次聽膩在第幾位（這一趟第一次「開打時包包裡有聽膩的牌」的那一位＝上一位打完聽膩的；每趟只記一次；HS.fw＝這一趟記過了沒）
+function v7WearRec(HS, d, run) {
+  if (HS.fw || !EN.wearOn(run)) return;
+  if ((run.bag || []).some(id => EN.wearLayers(run, C, id) > 0)) { HS.fw = true; HS.H.wear.fw.push(d); }
+}
+const v7q = (a, q) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+const v7hOut = H => ({ bands: V7_BKEY, probes: V7_PROBES, by: Object.fromEntries(V7_BKEY.map((k, i) => [k, H.b[i]])), t7: Object.assign({}, H.t7, { by: Object.fromEntries(Object.keys(H.t7.by).sort().map(k => [k, H.t7.by[k]])) }),
+  wear: { runs: H.wear.runs, worn: H.wear.fw.length, p25: v7q(H.wear.fw, 0.25), median: v7q(H.wear.fw, 0.5), p75: v7q(H.wear.fw, 0.75), by10: H.wear.fw.filter(x => x <= 10).length, by25: H.wear.fw.filter(x => x <= 25).length } });
 const bagPower = run => run.bag.reduce((s, id) => s + EN.power(C.cards[id]), 0) / Math.max(1, run.bag.length);
 // 收音機（smart 流程）：每輪一次。轉哪格＝抽卡池裡「剋下一位主屬性（換牌、加星後的牌單＋他帶的王牌）那軸」平均星最高的那格（抽到哪張不偷看；壓力測試：比隨便轉更強）；
 //   轉到就看買不買得起（engine.bargainPriceIn＝原價）：包包有空位、錢夠就買；包包滿＝賣掉能賣的最弱那張（不是送的、不是種子）換，電台那張要比它強、錢加賣回的要夠
@@ -679,7 +690,8 @@ function runOnce(pol, flow, i, A, X) {
   const EP = A.ep;                                                      // 客人出牌三色、提示三色、出主屬性那色的手、放水、交還老闆（第 A 波）
   const LU = A.lu ? { snap: null, add: false, newOn: false, b30: false, prev: null } : null;   // 第 I 波 I-2：W1（第 16 位時的包包、之後到第 30 位收了沒）、上一輪的上場
   const NSX = NS_ON ? { s30: null, df: { coffee: 0, sorghum: 0 }, pen: 0 } : null;
-  const V7H = A.v7h ? { H: A.v7h, d: 0, mem: {} } : null;               // v7 手型統計（對照策略各自的 mem 跟著這一趟）
+  const V7H = A.v7h ? { H: A.v7h, d: 0, mem: {}, fw: false } : null;    // v7 手型統計（對照策略各自的 mem 跟著這一趟）
+  if (V7H) A.v7h.wear.runs++;
   const HX = A.hx || null; let hxFirstWorn = null;                     // v6 第 2 段 --hpx   // 第 I 波 I-3b：第 30 位上場五張的主打軸星（M2）、喝著飲料打的場、高粱多扣幾次
   for (let guard = 0; ; guard++) {
     if (guard > 40 * CAP + 400) throw new Error('runaway run ' + seedKey + ' ' + pol + ' ' + flow);
@@ -767,7 +779,7 @@ function runOnce(pol, flow, i, A, X) {
     const f = EN.startFight(run, C, APEX ? { apex: true } : APEX0 ? { apex: false } : {});
     if (TR && f) TR.push(['f', d, f.duel.e.hkey >>> 0]);
     if (!f) throw new Error('startFight null at ' + d);
-    if (V7H && !prologue) { V7H.d = d; if (att === 0) v7LuRec(V7H.H, d, run); v7SameRec(V7H, f.duel, C); }
+    if (V7H && !prologue) { V7H.d = d; if (att === 0) { v7LuRec(V7H.H, d, run); v7WearRec(V7H, d, run); } v7SameRec(V7H, f.duel, C); }
     const duel = play(f.duel, pol, R, mem, undefined, V7H && !prologue ? V7H : undefined), hands = duel.stats.hands, by = duel.over.by;
     if (V7H && !prologue) v7FightRec(V7H.H, d, duel);
     if (NSX && duel.p.drink && NSX.df[duel.p.drink] != null) { NSX.df[duel.p.drink]++; NSX.pen += duel.stats.drinkPen | 0; }   // 第 I 波 I-3b
