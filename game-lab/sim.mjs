@@ -108,7 +108,8 @@
 //   v7「讓對決更好玩」（dev/v7/SPEC.md r2；進度 dev/v7/build/NOTES.md；量尺表 dev/v7/build/rulers.mjs、T8 dev/v7/build/t8.sh）：
 //     --v7 off|all|a2,a3,…   這一趟生效哪幾條 v7 規則（engine v7Of；--patch 之後套）：off＝全關（JSON 跟沒有 v7 之前逐位元相同＝T8）、all＝全開、清單＝只開列出的；
 //                            沒給＝照 content C.v7.rules。開著時 newRun 多給 v7Prologue（sim 每一趟都先打序章那一場；那一場本身照舊規則，之後的客人照 v7）。
-//                            開著（有任何一條生效）時 report 多 v7（生效的規則與數字快照）、每格多 v7h（手型統計）；一條都沒生效＝JSON 不多任何欄位
+//                            開著（有任何一條生效）時 report 多 v7（arg、rules 生效的規則、impl 其中引擎已經接上的〔engine V7_IMPL〕、cfg 數字快照）、每格多 v7h（手型統計）；
+//                            一條都沒生效＝JSON 不多任何欄位
 //     --v7stats              舊規則下也記手型統計（每格多 v7h、report 多 v7stats；量「現況」用）。不給、而且 v7 沒有任何一條生效＝不記
 //     --v7t7 <策略>          T7 用哪支策略當「最佳出法」（預設 v7reader）
 //     v7h＝{ bands（位數段 1-5／6-10／11-15／16-25／26+）, by:{段:{…}}, t7 }，都是原始次數（rulers.mjs 換成百分比）。只記主線客人場（序章那場、切磋不記），每手出牌前照這支策略走到的局面記：
@@ -119,6 +120,7 @@
 //       probe＝同一個局面拿對照策略（V7_PROBES）各出一次（不取亂數、不改狀態）：n、allSame 全部同色、inSafe[策略]、vsAct[策略]{attr 顏色跟實際不同, act 牌或顏色不同}、diff['甲|乙']{attr, act} 兩兩不同的手；
 //       每場：fights／wins／fHands 手數和／hHist[k] 打 k 手的場／r6 打滿／bar 比聲望條結束／ko 你打倒他／koCounter 打倒他的場裡你剋中幾下（和）／eHp 他開場聲望和／
 //         cHit、cDmg 你剋中的手數與扣他的和／pHit、pDmg 你被剋的手數與被扣的和；
+//       same[策略]{fights, wins, hands, bar}＝同場對照（T1）：每一場開打的那個局面拷貝一份，給每支對照策略各打完一次（同一位客人、同一副牌、同一個種子、你同樣的聲望與配件）；
 //       lu＝上場制那幾輪每位第一場：n 場、cards 上場張數和、two4「兩軸以上 ≥4 星」張數和、hist[k]（T9）；
 //       t7＝{pol, any／none{hands, changed}, by:{配件:{hands, changed}}}：帶著配件的手，拿掉那一件（any＝任一件；none＝全拿掉）之後 --v7t7 那支策略出的顏色變了幾手（在拷貝上算）
 //     新策略（engine policies）：v7readerH／v7reader／v7safe／v7back（--policies 點名才跑；不在預設清單裡）
@@ -482,6 +484,7 @@ const v7hBand = () => ({ hands: 0, eN: zN(5), eCol: zN(4), eAce: 0, safe: 0, saf
   probe: { n: 0, allSame: 0, inSafe: Object.fromEntries(V7_PROBES.map(k => [k, 0])), vsAct: Object.fromEntries(V7_PROBES.map(k => [k, { attr: 0, act: 0 }])),
     diff: Object.fromEntries(V7_PAIRS.map(([a, b]) => [a + '|' + b, { attr: 0, act: 0 }])) },
   fights: 0, wins: 0, fHands: 0, hHist: zN(7), r6: 0, bar: 0, ko: 0, koCounter: 0, eHp: 0, cHit: 0, cDmg: 0, pHit: 0, pDmg: 0,
+  same: Object.fromEntries(V7_PROBES.map(k => [k, { fights: 0, wins: 0, hands: 0, bar: 0 }])),
   lu: { n: 0, cards: 0, two4: 0, hist: zN(7) } });
 const v7hZero = () => ({ b: V7_BANDS.map(v7hBand), t7: { pol: V7_T7POL, any: { hands: 0, changed: 0 }, none: { hands: 0, changed: 0 }, by: {} } });
 const v7ActKey = a => (!a ? '-' : a.ace ? 'A' : a.i + a.attr);
@@ -530,6 +533,16 @@ function v7FightRec(H, d, duel) {
   if (by === 'rounds') B.bar++; else if (by === 'hp' && win) { B.ko++; B.koCounter += duel.stats.counter | 0; }
   B.eHp += duel.e.max | 0;
   for (const l of duel.log) { if (l.kind === 'counter') { B.cHit++; B.cDmg += l.toE; } else if (l.kind === 'countered') { B.pHit++; B.pDmg += l.toP; } }
+}
+// T1 同場對照：這一場開打的那個局面，拷貝一份給每支對照策略各打完一次（同一位客人、同一副牌、同一個對決種子、你同樣的聲望與配件）；不動真的那一場、不取亂數
+function v7SameRec(HS, duel, K) {
+  const b = v7Band(HS.d); if (b < 0) return;
+  const S = HS.H.b[b].same;
+  for (const k of V7_PROBES) {
+    const d2 = EN.clone(duel), fn = EN.policies[k], mem = {}; let g = 0;
+    while (!d2.over) { if (++g > 20) throw new Error('runaway probe duel ' + k); const a = fn(d2, null, mem, K); if (!EN.isLegal(d2, a)) throw new Error('illegal act from probe ' + k + ': ' + JSON.stringify(a)); EN.resolveTurn(d2, a); }
+    const Y = S[k]; Y.fights++; if (d2.over.win) Y.wins++; Y.hands += d2.stats.hands; if (d2.over.by === 'rounds') Y.bar++;
+  }
 }
 // T9：上場制那幾輪，這一位上場那幾張裡「兩軸以上 ≥4 星」幾張（原卡＋重壓的加星；不算聽膩）
 function v7LuRec(H, d, run) {
@@ -754,7 +767,7 @@ function runOnce(pol, flow, i, A, X) {
     const f = EN.startFight(run, C, APEX ? { apex: true } : APEX0 ? { apex: false } : {});
     if (TR && f) TR.push(['f', d, f.duel.e.hkey >>> 0]);
     if (!f) throw new Error('startFight null at ' + d);
-    if (V7H && !prologue) { V7H.d = d; if (att === 0) v7LuRec(V7H.H, d, run); }
+    if (V7H && !prologue) { V7H.d = d; if (att === 0) v7LuRec(V7H.H, d, run); v7SameRec(V7H, f.duel, C); }
     const duel = play(f.duel, pol, R, mem, undefined, V7H && !prologue ? V7H : undefined), hands = duel.stats.hands, by = duel.over.by;
     if (V7H && !prologue) v7FightRec(V7H.H, d, duel);
     if (NSX && duel.p.drink && NSX.df[duel.p.drink] != null) { NSX.df[duel.p.drink]++; NSX.pen += duel.stats.drinkPen | 0; }   // 第 I 波 I-3b
@@ -1410,7 +1423,7 @@ if (FROM) report.from = { n: FROM, relics: FROM_RELICS };
 if (RET_REP) report.returning = RET_REP;
 if (RET_RELICS) console.log('\n老玩家（--returning）：不打序章、帶 ' + RET_RELICS.join('、') + ' 開局');
 if (RET_PREV) console.log('\n老玩家（--returning prev）：每一趟先照新帳號打一趟（不記），再開第二趟（不打序章）、從上一趟的配件挑 ' + RET_K + ' 件帶；下面是第二趟的數字');
-if (V7_EFF) report.v7 = { arg: V7_ARG, rules: Object.keys(V7_EFF.rules), cfg: V7_EFF };   // v7：有規則生效才多這個鍵（--v7 off＝JSON 跟沒有 v7 之前逐位元相同）
+if (V7_EFF) report.v7 = { arg: V7_ARG, rules: Object.keys(V7_EFF.rules), impl: EN.V7_IMPL.filter(k => V7_EFF.rules[k]), cfg: V7_EFF };   // v7：有規則生效才多這個鍵（--v7 off＝JSON 跟沒有 v7 之前逐位元相同）
 if (V7_STATS) report.v7stats = { bands: V7_BKEY, probes: V7_PROBES, t7: V7_T7POL };
 if (V7_EFF) console.log('\nv7（--v7 ' + (V7_ARG || '照 content') + '）：生效 ' + Object.keys(V7_EFF.rules).join('、') + '；序章那一場照舊規則');
 if (V7_STATS) console.log((V7_EFF ? '' : '\n') + 'v7 手型統計寫進 JSON 每格的 v7h（量尺表：node game-lab/dev/v7/build/rulers.mjs <json>）');

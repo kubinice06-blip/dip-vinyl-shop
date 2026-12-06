@@ -12,11 +12,15 @@ import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems, assistProblems, gear2Problems } from '../tools/check-content.mjs';
+import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems, assistProblems, gear2Problems, v7Problems } from '../tools/check-content.mjs';
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EN = require(path.join(HERE, '../engine.js'));
-const C0X = require(path.join(HERE, '../content.js'));   // 出貨 content（v6 第 3 段 C.assist.on true＝王牌是輔助牌；v6 第 4 段 C.gear2.on true＝新發燒配件 11 件）
+const C0V7 = require(path.join(HERE, '../content.js'));   // 出貨 content（v7 的 C.v7.on true；v7 的段落 #43 起用它）
+// v7（dev/v7/SPEC.md；content C.v7 出貨總開關 on，子開關由各棒量過再打開）：#1–#42 一律用 v7 總開關關掉的拷貝（V7OFF）＝engine v7Of 回 null＝沒有快照＝舊規則
+//   （黃金與斷言一條都不改；sim --v7 off 的 JSON 跟 origin/main 逐位元相同＝dev/v7/build/t8.sh）。v7 的規則在 #43 起用 C0V7 驗
+const V7OFF = c => Object.assign({}, c, c && c.v7 && typeof c.v7 === 'object' ? { v7: Object.assign({}, c.v7, { on: false }) } : {});
+const C0X = V7OFF(C0V7);   // 第 4 段出貨（v6 第 3 段 C.assist.on true＝王牌是輔助牌；v6 第 4 段 C.gear2.on true＝新發燒配件 11 件；v7 關）
 // v6 第 3 段（content C.assist 出貨 on：正式遊戲預設王牌＝輔助牌、開局 5 張、打贏回 1／3／藏家 2、王牌養成）：舊段落（#1–#40）一律用 assist 關的拷貝（ASOFF）
 //   ＝HEAD a605b245b 的行為（沒給 o.apex＝7 星、送的四張、C.apexTrial 15 張；黃金與斷言照舊；sim n60 JSON 跟 HEAD 逐字）；出貨規則在 #41 用 C0S 驗
 const ASOFF = c => Object.assign({}, c, c && c.assist && typeof c.assist === 'object' ? { assist: Object.assign({}, c.assist, { on: false }) } : {});
@@ -7225,6 +7229,203 @@ section('42 v6 第 4 段 發燒配件 gear2（content C.gear2 on；舊段落用 
       got += r.stats.relicsGot.concat(r.stats.relicsBought).filter(id => R[id] && R[id].g2).length;
     }
     ok(bad === 0 && fights > 50 && got > 0, 'smart runs with ship content (gear2 on): legal; new relics show up', { bad, fights, got }); }
+});
+
+// ============================================================================================================================
+// 43 v7 骨架（dev/v7/SPEC.md §1；dev/v7/build/NOTES.md S0）。之後各棒的 v7 規則接著往下加（#44 起），這一節只驗開關與快照。
+// ============================================================================================================================
+section('43 v7 骨架（content C.v7；舊段落用 V7OFF）：check-content、v7Parse 清單解析、v7Of 單一入口與總開關、newRun 快照（序章那一趟不寫）、對決快照（只留對決層；序章那場、有劇本、切磋不寫）、沒有快照＝舊規則逐字、不多取亂數、色背純函式、新策略舊規則下＝退回的那支', () => {
+  EN.setCtx(null);
+  const KV = Object.assign({}, C0V7, { cards: CARDS, bins: BINS });        // 出貨（v7 總開關開）
+  const KO = Object.assign({}, C0X, { cards: CARDS, bins: BINS });         // v7 總開關關掉的拷貝（＝舊段落的出貨）
+  const V = C0V7.v7, RULES = EN.V7_RULES, SEC = EN.V7_SEC, J = x => JSON.stringify(x);
+  const secsOf = list => [...new Set(list.flatMap(k => SEC[k]))];
+  const newA = (sk, K, o) => { const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})); const bp = EN.bargainPolicy(r, K); if (bp) EN.choose(r, K, bp); return r; };
+  // 照策略把一趟打到第 maxPos 位：回 {r, h（每場打完的對決 JSON 串起來的雜湊）, fights, bad}；onDuel(duel, run, 是不是序章那場)＝開打那一刻
+  const playRun = (sk, K, o, maxPos, pol, onDuel) => {
+    const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})), RG = lcg(EN.fnv1a32(sk)), mem = {};
+    let h = 1, fights = 0, bad = 0;
+    for (let g = 0; g < 3000 && !r.over && r.pos <= maxPos; g++) {
+      if (EN.canBargainPick(r) && !r.pending) { EN.choose(r, K, EN.bargainPolicy(r, K)); continue; }
+      if (r.pending) { const st = EN.nextStep(r), x = EN.choose(r, K, st === 'level' || st === 'retry' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {})); if (!x || !x.ok) { bad++; break; } continue; }
+      for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch);
+      if (r.lineupDue && EN.runPolicy(r, K)) { EN.choose(r, K, EN.runPolicy(r, K)); continue; }
+      if (EN.canShop(r)) for (const ch of EN.shopPolicy(r, K, 'smart')) EN.choose(r, K, ch);
+      const pro = r.prologue === 'pending', f = EN.startFight(r, K, {});
+      if (!f) { bad++; break; }
+      if (onDuel) onDuel(f.duel, r, pro);
+      let k = 0; while (!f.duel.over && k++ < 20) { const a = EN.policies[pol](f.duel, RG, mem, K); if (!EN.isLegal(f.duel, a)) { bad++; break; } EN.resolveTurn(f.duel, a); }
+      h = EN.fnv1a32(h + '|' + J(f.duel)); fights++; EN.finishFight(r, K);
+    }
+    return { r, h, fights, bad };
+  };
+
+  // ---- content 形狀（check-content v7Problems）----
+  ok(V && V.on === true, 'ship content: C.v7.on true（總開關開）');
+  eq(Object.keys(V.rules), RULES, 'C.v7.rules 的鍵＝engine V7_RULES（順序也一樣）');
+  eq(Object.keys(V).sort(), ['on', 'rules'].concat(secsOf(RULES)).sort(), 'C.v7 的鍵＝on／rules＋V7_SEC 的每一節');
+  ok(EN.V7_DUEL.every(k => RULES.includes(k)) && RULES.every(k => Array.isArray(SEC[k]) && SEC[k].length >= 1), 'V7_DUEL ⊂ V7_RULES；每條規則至少帶一節數字');
+  ok(Array.isArray(EN.V7_IMPL) && EN.V7_IMPL.every(k => RULES.includes(k)) && RULES.every(k => V.rules[k] !== true || EN.V7_IMPL.includes(k)), 'V7_IMPL ⊂ V7_RULES；出貨打開的規則都已經接上引擎（還沒接的先關著）', { impl: EN.V7_IMPL, on: RULES.filter(k => V.rules[k] === true) });
+  { ok(v7Problems(C0V7, EN).length === 0, 'v7Problems: ship content passes', v7Problems(C0V7, EN));
+    ok(v7Problems(C0X, EN).length === 0, 'v7Problems: V7OFF 拷貝也過（只差 on）', v7Problems(C0X, EN));
+    ok(v7Problems(Object.assign({}, C0V7, { v7: undefined }), EN).length === 0, 'v7Problems: C.v7 拿掉＝不檢查');
+    const bad = f => { const x = JSON.parse(J(V)); f(x); return v7Problems(Object.assign({}, C0V7, { v7: x }), EN).length; };
+    const n = { on: bad(x => { x.on = 'yes'; }), rule: bad(x => { delete x.rules.a1; }), ruleX: bad(x => { x.rules.d1 = false; }), key: bad(x => { x.extra = 1; }), sec: bad(x => { delete x.rest; }),
+      backs: bad(x => { x.backs.max = 0; }), fb: bad(x => { x.held.fb = 'lie'; }), star: bad(x => { x.decks.star = [[5, 4, 5], [3, 5, 5], [0, 5, 6]]; }), starEnd: bad(x => { x.decks.star = [[5, 4, 5]]; }),
+      off: bad(x => { x.decks.off = 4; }), shapeSum: bad(x => { x.decks.shapes.copycat = [5, 2, 1]; }), shapeZero: bad(x => { x.decks.shapes.copycat = [5, 2, 0]; }), shapeWho: bad(x => { x.decks.shapes.man = [4, 1, 1]; }),
+      shapes3: bad(x => { for (const k of Object.keys(x.decks.shapes)) x.decks.shapes[k] = [4, 2, 1]; }),   // 全部同形狀＋藏家＝一輪只有兩種：要擋
+      boss: bad(x => { x.decks.boss = [3, 2, 2]; }), give: bad(x => { delete x.flip.give[Object.keys(x.flip.give)[0]]; }), giveV: bad(x => { x.flip.give[Object.keys(x.flip.give)[0]] = 'heal'; }),
+      lvHit: bad(x => { x.flip.lvHit = [2, 1, 0]; }), hp: bad(x => { x.arc.hp.normal = [[5, 12], [15, 11], [0, 20]]; }), hpK: bad(x => { x.arc.hp.elite = [[0, 12]]; }), atk: bad(x => { x.arc.atk.every = 0; }),
+      heal: bad(x => { delete x.arc.heal.elite; }), rest: bad(x => { x.rest.n = 0; }), from: bad(x => { x.lineupFrom = 7; }), major: bad(x => { x.major.max = 0; }), pool: bad(x => { x.counter.pool = ['nope']; }),
+      notImpl: EN.V7_IMPL.length === RULES.length ? 1 : bad(x => { x.rules[RULES.find(k => !EN.V7_IMPL.includes(k))] = true; }),
+      carry: bad(x => { x.carry = 4; }), fxWho: bad(x => { x.relics.fx.nope = { guard: 1 }; }), fxKey: bad(x => { x.relics.fx.mat.eHp = -1; }), fxRange: bad(x => { x.relics.fx.cleaner.sameHit = 9; }) };
+    ok(Object.values(n).every(x => x > 0), 'v7Problems catches broken fields', n); }
+
+  // ---- v7Parse：網址 ?v7=、sim --v7、newRun o.v7 的清單解析 ----
+  { const T = [[undefined, undefined], [null, undefined], [true, undefined], ['', undefined], ['1', undefined], ['on', undefined],
+      [false, false], [0, false], ['0', false], ['off', false], ['OFF', false], ['none', false],
+      ['all', 'all'], ['ALL', 'all'],
+      ['a1,a2', ['a1', 'a2']], ['a2,a1', ['a1', 'a2']], [' B2 , a1 ,zz,,a1', ['a1', 'b2']], ['c4', ['c4']], ['zz', []], [',', []],
+      [['c4', 'A1'], ['a1', 'c4']], [[], []], [{ a2: true, b1: false, zz: true }, ['a2']], [RULES.join(','), RULES]];
+    let bad = 0; const worst = [];
+    for (const [x, want] of T) { const got = EN.v7Parse(x); if (J(got) !== J(want) || (got === undefined) !== (want === undefined)) { bad++; worst.push([x, got]); } }
+    ok(bad === 0, 'v7Parse: 全關／全開／清單／照 content（不認得的丟掉、照 V7_RULES 排、不重複）', worst); }
+
+  // ---- v7Of：單一入口 ----
+  { const onByDefault = RULES.filter(k => V.rules[k] === true), d = EN.v7Of(KV);
+    ok(onByDefault.length ? !!d && J(Object.keys(d.rules)) === J(onByDefault) : d === null, 'v7Of(content)：沒指定＝照 C.v7.rules（一條都沒開＝null）', d);
+    eq(EN.v7Of(KV, {}), d, 'v7Of(content, {})＝沒指定'); eq(EN.v7Of(KV, { v7: '' }), d, "v7Of：''＝沒指定");
+    const a = EN.v7Of(KV, { v7: 'a2,b3' });
+    eq(a, { rules: { a2: true, b3: true }, held: V.held, lineupFrom: V.lineupFrom }, "v7Of 'a2,b3'：只開列出的、只帶那幾節數字");
+    a.held.fb = 'x'; ok(V.held.fb !== 'x', 'v7Of：數字節是深拷貝（改快照不動 content）');
+    const all = EN.v7Of(KV, { v7: 'all' });
+    ok(!!all && J(Object.keys(all.rules)) === J(RULES) && Object.values(all.rules).every(x => x === true), "v7Of 'all'：每條都開");
+    ok(!!all && secsOf(RULES).every(k => J(all[k]) === J(V[k])) && J(Object.keys(all).sort()) === J(['rules'].concat(secsOf(RULES)).sort()), "v7Of 'all'：每一節數字都帶到、沒有多的鍵");
+    eq(EN.v7Of(KV, 'a1'), { rules: { a1: true }, backs: V.backs }, 'v7Of(content, 字串)＝直接給清單'); eq(EN.v7Of(KV, ['b2']), { rules: { b2: true }, rest: V.rest, wearBack: V.wearBack }, 'v7Of(content, 陣列)；b2 帶 rest＋wearBack');
+    ok([false, 0, '0', 'off'].every(x => EN.v7Of(KV, { v7: x }) === null) && EN.v7Of(KV, false) === null, 'v7Of：false／0／\'0\'／\'off\'＝null（全關）');
+    ok(EN.v7Of(KV, { v7: 'zz' }) === null && EN.v7Of(KV, { v7: [] }) === null, 'v7Of：清單裡一條認得的都沒有＝null');
+    ok(EN.v7Of(KO) === null && EN.v7Of(KO, { v7: 'all' }) === null && EN.v7Of(KO, 'a1,a2') === null, 'v7Of：總開關關掉的拷貝＝null（o.v7 也開不了）');
+    ok(EN.v7Of({}, { v7: 'all' }) === null && EN.v7Of(null) === null && EN.v7Of(Object.assign({}, KV, { v7: undefined }), 'all') === null, 'v7Of：content 沒有 v7＝null');
+    eq(EN.v7Duel(all), Object.assign({ rules: Object.fromEntries(EN.V7_DUEL.map(k => [k, true])) }, Object.fromEntries(EN.V7_DUEL.flatMap(k => SEC[k]).map(k => [k, V[k]]))), 'v7Duel：只留對決層那幾條與它們的數字');
+    eq(EN.v7Duel(EN.v7Duel(all)), EN.v7Duel(all), 'v7Duel：切過再切一樣'); ok(EN.v7Duel(EN.v7Of(KV, 'b1,c2')) === null && EN.v7Duel(null) === null && EN.v7Duel({}) === null, 'v7Duel：沒有對決層的規則＝null');
+    ok(EN.v7On({ v7: a }, 'a2') && !EN.v7On({ v7: a }, 'a1') && !EN.v7On({}, 'a2') && !EN.v7On(null, 'a2') && !EN.v7On({ v7: null }, 'a2'), 'v7On：讀 run／duel 的快照；沒有快照＝false'); }
+
+  // ---- newRun 快照：有寫、序章那一趟不寫、全關不寫、不多取亂數 ----
+  { const r = newA('v7-run', KV, { v7: 'a1,a2,b1' });
+    eq(r.v7, EN.v7Of(KV, 'a1,a2,b1'), 'newRun {v7: 清單}：run.v7＝v7Of 的快照'); eq(JSON.parse(J(r)).v7, r.v7, 'run.v7 存檔來回不變');
+    r.v7.held.fb = 'x'; ok(V.held.fb !== 'x', 'run.v7 是拷貝（改 run 不動 content）');
+    ok(J(newA('v7-run', KV, { v7: 'all' }).v7) === J(EN.v7Of(KV, 'all')), "newRun {v7:'all'}：全開");
+    const noKey = (K, o) => !('v7' in EN.newRun(K, Object.assign({ seedKey: 'v7-run', ace: 'hall' }, o)));
+    ok(noKey(KV, { runNo: 1, v7: 'all' }) && noKey(KV, { runNo: 2, prologue: true, v7: 'all' }), '序章那一趟（runNo 1／prologue true）：不寫快照，o.v7 給了也一樣');
+    ok(!noKey(KV, { runNo: 1, v7: 'all', v7Prologue: true }) && noKey(KV, { runNo: 1, v7Prologue: true, v7: false }) && noKey(KO, { runNo: 1, v7: 'all', v7Prologue: true }), 'o.v7Prologue（只給 sim）：序章那一趟也寫快照；全關／總開關關掉照樣不寫');
+    ok(noKey(KV, { runNo: 2, prologue: false, v7: false }) && noKey(KV, { runNo: 2, prologue: false, v7: '0' }) && noKey(KV, { runNo: 2, prologue: false, v7: 'zz' }), "newRun {v7:false／'0'／沒有認得的}：不寫快照（run 沒有 v7 這個鍵）");
+    ok(noKey(KO, { runNo: 2, prologue: false, v7: 'all' }) && noKey(KO, { runNo: 2, prologue: false }), '總開關關掉的拷貝：怎麼給都不寫快照');
+    ok(EN.v7Of(KV) === null ? noKey(KV, { runNo: 2, prologue: false }) : !noKey(KV, { runNo: 2, prologue: false }), 'newRun 沒給 o.v7＝照 content（一條都沒開＝不寫）');
+    const fromN = EN.trialCfg(KV, 0).checkpoints[0], rf = EN.newRun(KV, { seedKey: 'v7-from', runNo: 3, ace: 'pearl', from: fromN, v7: 'b1' });
+    ok(rf.cpFrom === fromN && J(rf.v7) === J(EN.v7Of(KV, 'b1')), '中繼點開局（不打序章）：照樣快照');
+    // 沒有快照＝舊規則：全關的 run 跟總開關關掉的拷貝開出來的 run 逐字相同；快照不多取 run.rng
+    let same = 0, rngSame = 0, n = 0;
+    for (let s = 0; s < 12; s++) for (const o of [{ runNo: 2, prologue: false }, { runNo: 1 }, { runNo: 4, prologue: false, relics: ['dustcover', 'boost_c'] }]) {
+      const base = Object.assign({ seedKey: 'v7-old-' + s, ace: TIERS[s % 3] }, o), a = EN.newRun(KV, Object.assign({ v7: false }, base)), b = EN.newRun(KO, base), c = EN.newRun(KV, Object.assign({ v7: 'all' }, base));
+      n++; if (J(a) === J(b)) same++; if (c.rng === b.rng && c.bossAce === b.bossAce) rngSame++;
+    }
+    ok(same === n, 'newRun {v7:false}＝總開關關掉的拷貝（run JSON 逐字相同）', { same, n });
+    ok(rngSame === n, '快照不多取 run.rng（全開與全關：newRun 之後 run.rng、藏家帶的那派一樣）', { rngSame, n }); }
+
+  // ---- 沒有快照＝舊規則（整趟逐字）：出貨 content 給 v7:false ＝ 總開關關掉的拷貝；每場打完的對決、最後的 run 都一樣 ----
+  { let bad = 0, fights = 0, noV7 = 0, legalBad = 0;
+    for (let s = 0; s < (QUICK ? 4 : 10); s++) {
+      const o = { ace: TIERS[s % 3], relics: s % 2 ? ['stylus', 'cleaner'] : [] }, pol = s % 2 ? 'novice' : 'thoughtful';
+      const a = playRun('v7-same-' + s, KV, Object.assign({ v7: false }, o), 12, pol, d => { if ('v7' in d) noV7++; }), b = playRun('v7-same-' + s, KO, o, 12, pol);
+      fights += a.fights; legalBad += a.bad + b.bad;
+      if (a.h !== b.h || a.fights !== b.fights || J(a.r) !== J(b.r)) bad++;
+      if (EN.v7Of(KV) === null) { const c = playRun('v7-same-' + s, KV, o, 12, pol); if (c.h !== b.h || J(c.r) !== J(b.r)) bad++; }   // 出貨一條都沒開的時候：沒給 o.v7 也逐字
+    }
+    ok(bad === 0 && legalBad === 0 && noV7 === 0 && fights > 60, '全關的整趟（到第 12 位）＝總開關關掉的拷貝：每場對決與 run 逐字相同、對決沒有 v7 這個鍵', { bad, legalBad, noV7, fights }); }
+
+  // ---- 對決快照：只留對決層；序章那場、有劇本、切磋不寫；沒有對決層的規則＝不寫 ----
+  { const DUELR = EN.V7_DUEL, want = EN.v7Duel(EN.v7Of(KV, 'all'));
+    const r = newA('v7-duel', KV, { v7: 'all' }), f = EN.startFight(r, KV, {});
+    eq(f.duel.v7, want, "主線客人場：duel.v7＝對決層那幾條（run.v7 全開）"); eq(Object.keys(f.duel.v7.rules), DUELR, 'duel.v7.rules 的鍵＝V7_DUEL');
+    ok(EN.v7On(f.duel, DUELR[0]) && !EN.v7On(f.duel, 'b1') && EN.v7On(r, 'b1'), 'v7On：run 層的規則在 run 上、不在 duel 上');
+    eq(JSON.parse(J(r)).duel.v7, want, '打到一半存檔來回：duel.v7 不變');
+    f.duel.v7.backs.max = 9; ok(r.v7.backs.max === V.backs.max, 'duel.v7 是拷貝（改對決不動 run）');
+    const r2 = newA('v7-duel', KV, { v7: 'b1,c2,a3' }), f2 = EN.startFight(r2, KV, {});
+    ok(!!r2.v7 && !('v7' in f2.duel), '只開 run 層的規則：對決沒有 v7 這個鍵');
+    const r3 = newA('v7-duel', KV, { v7: 'a2,b1' }), f3 = EN.startFight(r3, KV, {});
+    eq(f3.duel.v7, { rules: { a2: true }, held: V.held }, '混著開：對決只留對決層那幾條');
+    // fightSetup：o.v7 false（切磋）、序章那場不傳
+    const eDef = EN.guestDef(r, KV, EN.current(r, KV), r.pos), rr = newA('v7-duel-b', KV, { v7: 'all' });
+    ok(J(EN.fightSetup(rr, KV, { eDef, seed: 7 }).opts.v7) === J(want) && !('v7' in EN.fightSetup(rr, KV, { eDef, seed: 7, v7: false }).opts) && !('v7' in EN.fightSetup(rr, KV, { eDef, seed: 7, prologue: true }).opts),
+      'fightSetup：照 run.v7 給 opts.v7；o.v7 false／序章那場不給');
+    ok(!('v7' in EN.fightSetup(newA('v7-duel-b', KV, { v7: false }), KV, { eDef, seed: 7 }).opts), 'fightSetup：run 沒有快照＝不給');
+    // 直接 startDuel：opts.v7 給整份快照也只留對決層；有劇本不寫；不多取 duel.rng（beginHand 每手固定 8 次）
+    const F = EN.fightSetup(rr, KV, { eDef, seed: 99 }), mk = v7 => EN.startDuel(F.pDef, F.eDef, Object.assign({}, F.opts, v7 === undefined ? {} : { v7 })).duel;
+    const dAll = mk(EN.v7Of(KV, 'all')), dOff = (() => { const o = Object.assign({}, F.opts); delete o.v7; return EN.startDuel(F.pDef, F.eDef, o).duel; })();
+    eq(dAll.v7, want, 'startDuel {v7: 整份快照}：只留對決層'); ok(!('v7' in dOff) && !('v7' in mk(null)) && !('v7' in mk(EN.v7Of(KV, 'b1'))), 'startDuel 沒給／null／只有 run 層＝不寫');
+    ok(dAll.rng === dOff.rng && dAll.n === dOff.n, '對決快照不多取 duel.rng（開打後的亂數狀態一樣）', [dAll.rng, dOff.rng]);
+    const sc = KV.tutorial.script.hall, mAn = EN.enemyDef(KV, KV.prologueEnemy, { tutorial: true }), pd = EN.playerDef(KV, { bag: KV.gifts.hall.concat(KV.bargain.pool.slice(0, 3)), ace: 'hall', relics: [] });
+    ok(!('v7' in EN.startDuel(pd, mAn, { seed: 5, script: sc, hintTable: EN.hintTableOf(KV), v7: EN.v7Of(KV, 'all') }).duel), 'startDuel 有劇本（序章教學）：不寫快照');
+    // 序章那一趟用 o.v7Prologue 快照（sim）：序章那場照舊、之後的客人才有
+    { let pro = 0, proV7 = 0, main = 0, mainV7 = 0;
+      const x = playRun('v7-pro', KV, { runNo: 1, prologue: true, v7: 'all', v7Prologue: true }, 3, 'thoughtful', (d, run, isPro) => { if (isPro) { pro++; if ('v7' in d) proV7++; } else { main++; if (J(d.v7) === J(want)) mainV7++; } });
+      ok(x.bad === 0 && pro >= 1 && proV7 === 0 && main >= 1 && mainV7 === main, 'v7Prologue 的那一趟：序章那場沒有快照、之後每場都有', { pro, proV7, main, mainV7, bad: x.bad }); }
+    // 切磋（encStart）：run 有快照，切磋那場沒有；主線那場照樣有
+    { const KE = Object.assign({}, KV, { encounter: Object.assign({}, C0V7.encounter, { on: true }) });
+      const fake = (sk, pos) => ({ seedKey: sk, runNo: 2, pos, prologue: 'done', pending: null, over: null, duel: null, dare: null });
+      let sr = null;
+      for (let s = 0; s < 300 && !sr; s++) for (let p = 6; p <= 20 && !sr; p++) {
+        if (EN.classAt(p) !== 'normal' || !EN.encOffer(fake('v7-enc-' + s, p), KE)) continue;
+        const x = newA('v7-enc-' + s, KE, { v7: 'all' }); EN.jumpTo(x, KE, p);
+        if (EN.nextStep(x) === 'fight' && EN.encOffer(x, KE)) sr = x;
+      }
+      if (ok(!!sr, '找得到一位有切磋邀請的')) {
+        const a = EN.choose(sr, KE, { type: 'encOpen' }), b = EN.choose(sr, KE, { type: 'encAccept' }), st = EN.encStart(sr, KE, {});
+        ok(a.ok && b.ok && !!st && !!st.duel && !('v7' in st.duel) && !!sr.v7, '切磋那場：沒有快照（照舊規則），run.v7 還在', { a: a.ok, b: b.ok, st: !!st });
+        let g = 0; while (st && !st.duel.over && g++ < 20) EN.resolveTurn(st.duel, EN.policies.novice(st.duel, null, {}, st.view));
+        if (st) EN.encFinish(sr, KE, st.duel, {});
+        while (sr.spar && sr.spar.state === 'loot' && g++ < 40) { const x = EN.choose(sr, KE, { type: 'encSkip' }); if (!x.ok) break; }
+        const fm = EN.nextStep(sr) === 'fight' ? EN.startFight(sr, KE, {}) : null;
+        ok(!!fm && J(fm.duel.v7) === J(want), '切磋打完，主線那一位照樣有快照', { step: EN.nextStep(sr), spar: sr.spar && sr.spar.state });
+      } } }
+
+  // ---- 色背的純函式 ----
+  { const ace = CARDS[C0V7.aces.pearl];
+    eq(EN.backOf(ace), EN.aceAxis(ace), '王牌的色背＝它那一軸'); ok(EN.backOf(null) === null, 'backOf(null)＝null');
+    eq(['c', 'o', 'h'].map(a => EN.backOf({ id: 'x', c: a === 'c' ? 5 : 2, o: a === 'o' ? 5 : 3, h: a === 'h' ? 5 : 1 })), ['c', 'o', 'h'], '最高軸唯一＝那一軸');
+    eq(EN.backOf({ id: 'x', c: 5, o: 2, h: 2, back: 'h' }), 'h', '牌上寫了 back 照寫的（A3 組牌時寫）'); eq(EN.backOf({ id: 'x', c: 5, o: 2, h: 2, back: 'zz' }), 'c', 'back 不是三色之一＝照最高軸');
+    let tieOk = 0, both = new Set(), n = 0;
+    for (const id of Object.keys(CARDS)) { const c = CARDS[id], t = EN.topAxes(c); if (c.tier || t.length < 2) continue; n++; const b = EN.backOf(c); if (t.includes(b) && b === EN.backOf(JSON.parse(J(c)))) tieOk++; both.add(t.indexOf(b)); if (n >= 400) break; }
+    ok(n > 50 && tieOk === n && both.size >= 2, '最高軸並列：色背在並列的軸裡、同一張牌永遠同一色（雜湊）、整體不偏一邊', { n, tieOk, both: [...both] });
+    const hand = [{ id: 'a', c: 1, o: 2, h: 5 }, ace, { id: 'b', c: 5, o: 1, h: 1 }, null, { id: 'd', c: 1, o: 5, h: 1 }, { id: 'e', c: 2, o: 5, h: 2 }];
+    const B = EN.v7Backs(hand);
+    ok(B.length === 5 && J(B.map(x => x.a)) === J(B.map(x => x.a).slice().sort((x, y) => ATTRS.indexOf(x) - ATTRS.indexOf(y))) && B.filter(x => x.ace).length === 1 && B.every(x => Object.keys(x).length === 2),
+      'v7Backs：照 經典→冷門→硬蕊 排、不照手牌位置、空格不算、只給 {a, ace}', B);
+    eq(EN.v7Backs(hand.slice().reverse()), B, 'v7Backs：手牌位置換了，色背排法不變（不洩漏他出哪一格）');
+    eq(EN.v7Colors(B), ATTRS, 'v7Colors：三色都有'); eq(EN.v7Colors([{ a: 'h' }, { a: 'c' }, { a: 'h' }]), ['c', 'h'], 'v7Colors：照 ATTRS 順序、不重複'); eq(EN.v7Colors([]), [], 'v7Colors：空手');
+    let safeOk = 0;
+    for (const x of ATTRS) { const one = EN.v7Safe([x]); if (one.length === 2 && !one.includes(BEATS[x]) && one.includes(x) && one.includes(COUNTER_OF[x])) safeOk++;
+      const y = BEATS[x], two = EN.v7Safe([x, y]); if (two.length === 1 && two[0] === x) safeOk++; }   // x 剋 y：兩色裡剋另一色的那個＝x
+    ok(safeOk === 6 && EN.v7Safe(ATTRS).length === 0 && EN.v7Safe([]).length === 3, 'v7Safe：一色＝同色與剋它的那色、兩色＝兩色裡剋另一色的那個、三色＝沒有', safeOk); }
+
+  // ---- 新策略骨架：舊規則下（沒有色背）逐手＝退回的那支；有快照也出得了合法的手 ----
+  { const PAIR = { v7readerH: 'humanRead', v7reader: 'thoughtful', v7safe: 'novice', v7back: 'formula' };
+    ok(Object.keys(PAIR).every(k => typeof EN.policies[k] === 'function'), 'policies 有 v7readerH／v7reader／v7safe／v7back');
+    let hands = 0, diff = 0, illegal = 0, apexHands = 0; const worst = [];
+    const chk = (d, K) => { hands++; if (d.apexMode && EN.canApex(d)) apexHands++;
+      for (const k of Object.keys(PAIR)) { const a = EN.policies[k](d, null, {}, K), b = EN.policies[PAIR[k]](d, null, {}, K); if (!EN.isLegal(d, a)) illegal++; if (J(a) !== J(b)) { diff++; if (worst.length < 3) worst.push([k, a, b]); } } };
+    for (let s = 0; s < (QUICK ? 3 : 8); s++) for (const [K, o] of [[KO, {}], [KV, { v7: false }], [C, {}]]) {    // 輔助牌（出貨）與 7 星王牌（舊段落的 C）都驗
+      const r = newA('v7-pol-' + s, K, Object.assign({ ace: TIERS[s % 3] }, o));
+      for (let g = 0; g < 400 && !r.over && r.pos <= 8; g++) {
+        if (r.pending) { const st = EN.nextStep(r); if (!EN.choose(r, K, st === 'level' || st === 'retry' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {})).ok) break; continue; }
+        const f = EN.startFight(r, K, {}); let k = 0;
+        while (!f.duel.over && k++ < 20) { chk(f.duel, K); EN.resolveTurn(f.duel, EN.policies[s % 2 ? 'novice' : 'thoughtful'](f.duel, null, {}, K)); }
+        EN.finishFight(r, K);
+      }
+    }
+    ok(hands > 300 && apexHands > 30 && diff === 0 && illegal === 0, '舊規則下四支新策略逐手＝humanRead／thoughtful／novice／formula（含輔助牌發動的那幾手）', { hands, apexHands, diff, illegal, worst });
+    const x = playRun('v7-pol-all', KV, { v7: 'all' }, 8, 'v7readerH'), y = playRun('v7-pol-all', KV, { v7: 'all' }, 8, 'v7safe'), z = playRun('v7-pol-all', KV, { v7: 'all' }, 8, 'v7back'), w = playRun('v7-pol-all', KV, { v7: 'all' }, 8, 'v7reader');
+    ok([x, y, z, w].every(q => q.bad === 0 && q.fights >= 3), '有快照的一趟：四支新策略每手都合法', [x, y, z, w].map(q => [q.fights, q.bad])); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

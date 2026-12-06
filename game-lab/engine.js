@@ -301,7 +301,7 @@
 // v7        「讓對決更好玩」（dev/v7/SPEC.md r2；進度 dev/v7/build/NOTES.md）。開關與數字在 content C.v7；只有 v7Of(content, o) 讀它。
 //            newRun(content, {v7}) 快照 run.v7＝{rules:{a2:true…}, <開著那幾條的數字節>}（序章那一趟不寫；o.v7＝v7Parse 吃的值：false／'0' 全關、'all'、'a1,a2' 清單、沒給＝照 content）；
 //            fightSetup → startDuel(pDef, eDef, {v7}) 快照 duel.v7（只留 V7_DUEL 那幾條；序章那場、有劇本、切磋不寫）。沒有快照＝舊規則，run／duel／view 不多欄位。
-//            V7_RULES · V7_SEC · V7_DUEL · v7Parse · v7Of · v7Duel · v7On(run｜duel, id) · backOf(card) · v7Backs(hand) · v7Colors(backs) · v7Safe(S)
+//            V7_RULES · V7_SEC · V7_DUEL · V7_IMPL（已經接上引擎的規則；做完一條加一條）· v7Parse · v7Of · v7Duel · v7On(run｜duel, id) · backOf(card) · v7Backs(hand) · v7Colors(backs) · v7Safe(S)
 // ============================================================================================================================
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -440,6 +440,9 @@
   const V7_SEC = { a1: ['backs'], a2: ['held'], a3: ['decks'], a4: ['flip'], b1: ['arc'], b2: ['rest', 'wearBack'], b3: ['lineupFrom'], c1: ['major'], c2: ['counter'], c3: ['carry'], c4: ['relics'] };
   // 對決層讀的那幾條（startDuel 只快照這幾條；其他是 run 層：組牌、聲望、上場、配件，開打前就算進 pDef／eDef 了）
   const V7_DUEL = ['a1', 'a2', 'a4', 'b2'];
+  // 已經接上引擎的規則：S1 各棒做完一條、在這裡加一條。沒列的＝快照裡有那條、但引擎還沒有任何地方讀它（開了等於沒開）。
+  //   content 的 C.v7.rules 只准打開列在這裡的（check-content v7Problems）；sim 把它寫進 report.v7.impl，量尺腳本 dev/v7/build/rulers.mjs 用它判斷哪幾列還量不到
+  const V7_IMPL = [];
   // v7Parse(x) -> undefined（沒指定＝照 content.v7.rules）｜false（全關）｜'all'（全開）｜[規則…]（只開列出的；不認得的丟掉、照 V7_RULES 的順序、不重複）。
   //   網址 ?v7=、sim --v7、newRun 的 o.v7 都走這裡：'0'／'off'／false＝全關；'all'；'a1,a2'／['a1','a2']／{a1:true,a2:true}＝清單；''／'1'／true／沒給＝照 content
   function v7Parse(x) {
@@ -6645,7 +6648,7 @@
     luNewRound,   // v6 第 2 段：試玩面板「換輪回耐聽」照換輪那一步算（ui.js tryBack；遊戲本身照舊只在 advance 裡叫）
     isSlotRelic, relicN, relicFull,
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
-    V7_RULES, V7_SEC, V7_DUEL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe };   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
+    V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe };   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;
 });
