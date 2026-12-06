@@ -301,6 +301,10 @@ const V7_EFF = EN.v7Of(C, { v7: V7_WANT });                             // 這�
 if (V7_ARG != null && V7_ARG !== 'off' && !V7_EFF) { console.error('--v7 ' + V7_ARG + '：content 的 C.v7.on 關著（或沒有 C.v7），開不了'); process.exit(2); }
 const V7_STATS = !!V7_EFF || argv.includes('--v7stats');
 const V7_T7POL = arg('v7t7', 'v7reader');
+// --v7pol lu=0,bag=0,shop=0（量測用的對照：把 v7 的上場整組挑／包包強度／買唱片門檻各自退回舊算法；沒給＝不動；engine _v7Pol）、--v7look k,g（規劃休息的兩個係數；engine _v7Look）
+const V7_POLARG = arg('v7pol', null), V7_LOOKARG = arg('v7look', null);
+if (V7_POLARG) for (const kv of V7_POLARG.split(',')) { const [k, x] = kv.split('='); if (!EN._v7Pol || !(k in EN._v7Pol)) { console.error('--v7pol lu=0|1,bag=0|1,shop=0|1'); process.exit(2); } EN._v7Pol[k] = x !== '0'; }
+if (V7_LOOKARG) { const [k, g] = V7_LOOKARG.split(',').map(Number); if (!(k >= 0)) { console.error('--v7look k[,g]'); process.exit(2); } EN._v7Look.k = k; if (g >= 0) EN._v7Look.g = g; }
 if (!EN.policies[V7_T7POL]) { console.error('--v7t7：沒有策略 ' + V7_T7POL); process.exit(2); }
 // 第 D 波棒二（見檔頭）：--fac 三流派、--nofacpick 本派選項不出、--facfx 疊進被動 fx（--patch 之後套）
 const FAC = argv.includes('--fac');
@@ -1437,6 +1441,7 @@ if (RET_RELICS) console.log('\n老玩家（--returning）：不打序章、帶 '
 if (RET_PREV) console.log('\n老玩家（--returning prev）：每一趟先照新帳號打一趟（不記），再開第二趟（不打序章）、從上一趟的配件挑 ' + RET_K + ' 件帶；下面是第二趟的數字');
 if (V7_EFF) report.v7 = { arg: V7_ARG, rules: Object.keys(V7_EFF.rules), impl: EN.V7_IMPL.filter(k => V7_EFF.rules[k]), cfg: V7_EFF };   // v7：有規則生效才多這個鍵（--v7 off＝JSON 跟沒有 v7 之前逐位元相同）
 if (V7_STATS) report.v7stats = { bands: V7_BKEY, probes: V7_PROBES, t7: V7_T7POL };
+if (V7_POLARG || V7_LOOKARG) report.v7pol = { pol: Object.assign({}, EN._v7Pol), look: Object.assign({}, EN._v7Look) };
 if (V7_EFF) console.log('\nv7（--v7 ' + (V7_ARG || '照 content') + '）：生效 ' + Object.keys(V7_EFF.rules).join('、') + '；序章那一場照舊規則');
 if (V7_STATS) console.log((V7_EFF ? '' : '\n') + 'v7 手型統計寫進 JSON 每格的 v7h（量尺表：node game-lab/dev/v7/build/rulers.mjs <json>）');
 if (TALENT || LADDER) console.log('\n樂歷（第 D 波）：' + (TALENT ? '主幹 ' + Object.entries(TALENT).map(([k, v]) => k + ' ' + v).join('、') + '（每一趟都帶）' : '') + (TALENT && LADDER ? '；' : '') + (LADDER ? '階梯 ' + JSON.stringify(LADDER) : ''));

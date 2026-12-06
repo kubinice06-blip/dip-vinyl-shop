@@ -5205,7 +5205,9 @@
   //     休息 n 手＝同一軸要 n＋1 張輪著出：前三張的權重 0.45／0.3／0.25（一場約四手，第一張出兩次）；b2 沒開＝放過的馬上回來＝只看最大那張。
   //     一張的價值＝它那一軸的星數（聽膩後的；重壓、保留星數照算），但他那色的牌比你大 2 星以上＝剋不動＝0（他的星數照 v7.decks.main 那一位的目標星；a3 沒開＝不擋）。
   //   挑法：貪心補滿（每次補讓整組分數漲最多的那張）再兩兩對調到不能再好。一輪中途補空格＝原本上場的留著、只補空格。純函式、不取亂數；v7 沒開＝逐字舊算法。
-  const luV7On = run => v7On(run, 'a3') || v7On(run, 'b2');
+  const V7_POL = { lu: true, bag: true, shop: true };             // 量測用的對照開關（sim --v7pol；出貨不動）：上場整組挑／包包強度 v7 版／買唱片的門檻，各自可以退回舊算法
+  const luV7On = run => V7_POL.lu && (v7On(run, 'a3') || v7On(run, 'b2'));
+  const bagV7On = run => V7_POL.bag && (v7On(run, 'a3') || v7On(run, 'b2'));
   const LU_V7_W = { 0: [1], 1: [0.55, 0.45], 2: [0.45, 0.3, 0.25], 3: [0.4, 0.25, 0.2, 0.15] };
   // 他那一位的牌多大：[[星, 機率]…]（v7.decks.main 那一段的最低／最高，mix 成拿最高）；a3 沒開＝null（不擋）
   function luV7Stars(run, pos) {
@@ -6562,7 +6564,7 @@
     const A3K = !!run && v7On(run, 'a3');
     const cs = (ids || []).map(id => ownCard(content, run, id)).filter(Boolean), N = cs.length;
     if (!N) return 0;
-    if (run && luScore(run) && luV7On(run)) {                    // v7（S1b）：上場制＝這個包包挑得出來最好的那一組上場的分數（luV7Score；不看這一輪是誰＝三色平均）×3＋替手
+    if (run && luScore(run) && bagV7On(run)) {                    // v7（S1b）：上場制＝這個包包挑得出來最好的那一組上場的分數（luV7Score；不看這一輪是誰＝三色平均）×3＋替手
       const L = luCfg(content), n = luN(content), ctx = luV7Ctx(run, content, { generic: true });
       const byId = {}; for (const c of cs) byId[c.id] = wearOn(run) && (run.bag || []).includes(c.id) ? wornCard(content, run, c.id) : c;
       const n4 = cs.filter(c => peak(c) >= 4).length;
@@ -6585,7 +6587,7 @@
   //   v7 上場制（luV7On＋luScore）：先挑出現在最好的那一組上場，候選只試「換進那一組的每一格」取最好（不整組重挑：夠準、快很多），再加替手那一項；其他＝bagScore 相減（逐字舊算法）
   function bagGainer(run, content) {
     const bag = (run && run.bag) || [];
-    if (!(run && luScore(run) && luV7On(run))) { const base = bagScore(content, bag, run); return id => bagScore(content, bag.concat([id]), run) - base; }
+    if (!(run && luScore(run) && bagV7On(run))) { const base = bagScore(content, bag, run); return id => bagScore(content, bag.concat([id]), run) - base; }
     const L = luCfg(content), n = luN(content), ctx = luV7Ctx(run, content, { generic: true }), cs = {};
     for (const id of bag) { const c = ownCard(content, run, id); if (c) cs[id] = wearOn(run) ? wornCard(content, run, id) : c; }
     const B = luV7Best(cs, n, null, ctx), n4 = bag.filter(id => cs[id] && peak(ownCard(content, run, id)) >= 4).length;
@@ -6685,7 +6687,7 @@
       const cands = [];
       for (const key of Object.keys(r.shop.bins)) for (const cid of r.shop.bins[key]) {
         const c = cardOf(content, cid);
-        if (c && star(c, T) >= 4 && (star(c, T) > bagBest || (luV7On(r) && luScore(r) && v7On(r, 'b2')))) cands.push({ key, cid, c, price: priceOf(content, c) });   // v7 b2（S1b）：放過要休息，那一軸第二、第三張也有用（要不要買看下面的 bagScore 有沒有漲）
+        if (c && star(c, T) >= 4 && (star(c, T) > bagBest || (V7_POL.shop && bagV7On(r) && luScore(r) && v7On(r, 'b2')))) cands.push({ key, cid, c, price: priceOf(content, c) });   // v7 b2（S1b）：放過要休息，那一軸第二、第三張也有用（要不要買看下面的 bagScore 有沒有漲）
       }
       cands.sort((a, b) => star(b.c, T) - star(a.c, T) || power(b.c) - power(a.c) || a.price - b.price);
       let bought = false;
@@ -7139,7 +7141,7 @@
     isSlotRelic, relicN, relicFull,
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
     V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
-    hitFloor, restOf, restStep, luV7On, luV7Ctx, luV7Score, luV7Best, bagGainer, v7RestLook, _v7Look: V7_LOOK };   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
+    hitFloor, restOf, restStep, luV7On, luV7Ctx, luV7Score, luV7Best, bagGainer, v7RestLook, _v7Look: V7_LOOK, _v7Pol: V7_POL };   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;
 });

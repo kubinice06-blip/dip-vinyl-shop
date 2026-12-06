@@ -422,7 +422,7 @@ node game-lab/dev/v7/build/rulers.mjs $B/out/s1a/other/v7-a1-a2-a3-fbother-n200.
 - [x] 6. `lineupPolicy` 重寫、`v7readerH` 規劃休息、v7 開著時的 `shopPolicy`／獎勵策略（`engine.test` #49）
 - [ ] 7. 五條牆一起量（n≥200）＋T10
 - [ ] 8. 第一輪調整（`TUNING.md`）＋最好的一組設成預設
-- [ ] 9. 給畫面的接口清單（本節最後）
+- [x] 9. 給畫面的接口清單（本節「給畫面的接口」）
 
 ### 裁定（S1b）
 
@@ -459,3 +459,51 @@ node game-lab/dev/v7/build/rulers.mjs $B/out/s1a/other/v7-a1-a2-a3-fbother-n200.
     - `v7reader`（讀真值的上限）在有休息表的場也加同一個 look（不然上限會比人做得到的那支少一項）；沒有休息表的場照舊＝`thoughtful`（#46 逐手驗）。王牌輔助的分支（`apexPolicy`）對這兩支也傳 look。
     - `E._v7Look`＝那兩個係數的同一個物件（量測腳本調著掃用；出貨不動、測試會還原）。
 22. **`C.v7.held` 多兩個選配的蓋值鍵 `q`、`rho`（調整用；出貨沒給＝逐字現況）。** 任務說這一輪可以試「v7 的照實率與唬人率蓋值」，但既有的 `C.trial.curve` 不能動，所以放 `C.v7.held`（a2 開著才讀，`V7_SEC.a2` 本來就帶 `held` 進快照）：`held.q`＝`C.trial.curve.q` 的鍵（`easy`／`normal`／`feintBase`／`feintStep`／`feintFrom`／`feintMax`）、`held.rho`＝`curve.read.rho` 的鍵（`normal`／`hard`／`step`／`max`／`boss`）。給了哪個鍵就蓋哪個；試煉階級加的差額（第 k 階的值 − 第 0 階的值）照舊疊在蓋值上。`check-content` 只准這幾個鍵與範圍。
+
+### 給畫面的接口（S1b；S2 那一棒照這張接）
+
+全部是引擎側已經有、測試釘住的東西。畫面只讀不算。沒有 v7 快照的場（序章那一趟、切磋、`?v7` 沒開）這些欄位一個都不會出現，畫面照舊畫。
+
+**對決（`E.view(duel)`）**
+
+| 欄位 | 什麼時候有 | 內容 |
+|---|---|---|
+| `view.eBacks` | a1 開著 | 他手上那幾張的色背 `[{a:'c'｜'o'｜'h', ace?}]`，照 經典→冷門→硬蕊 排（不照他的手牌位置）；打完＝`[]`。S1a 的欄位，沒動 |
+| `view.rest` | 上場五張的場＋b2（`duel.p.rest` 存在） | 跟 `view.hand` 等長的陣列：每格還要休息幾手，0＝可以出。空格＝0 |
+| `view.restN` | 同上 | 放過一張要休息幾手（＝`C.v7.rest.n`，現在 2）。規則句用 `C.v7.ui.rest` 的 `{n}` |
+| `view.eDeck[i].back` | a1 或 a2 開著 | 公開牌單每張的色背（S1a） |
+
+- **手牌位置不動**：上場五張的場，放過的那張留在 `hand` 原格（`hand[i]` 還是那張牌），只是 `rest[i] > 0`。`legalActions`／`isLegal` 已經擋掉休息中的格子（點了＝不合法的一步）。畫面：休息中的牌變暗＋蓋「休息 n 手」（`C.v7.ui.rest`），不要收起來。
+- **事件**（`resolveTurn` 回的陣列）：休息的場每手多一個 `{t:'rest', i, n, back, rest}`（`i`＝剛放過的那格、王牌那手＝`null`；`n`＝它要休息幾手；`back`＝這一手回來的格子們；`rest`＝打完之後的整張休息表），而且**沒有 `draw` 事件**（手牌沒有換、不要播抽牌動畫）。前五位與沒開 b2 的場照舊是 `draw`。
+- **存讀檔**：休息表在 `duel.p.rest`（對決狀態的一部分，跟著 `JSON.stringify(duel)` 走）；讀回來 `view.rest` 一樣。舊存檔的對決沒有這個鍵＝照舊規則打完。
+- `E.restOf(duel, i)`＝第 i 格還要休息幾手（沒有休息表＝0）。`E.restStep(rest, hand, i, n)`＝純函式，算「這一手放過第 i 格之後的休息表」（畫面要預告「這張放過之後下一手剩哪幾張」可以直接叫；回 `{rest, back}`）。
+
+**保底傷害**
+
+- `E.hitFloor(duel, act, e, o)`（匯出函式，不在 `view()` 裡；理由見裁定 12）。
+  - `act`＝你這一步 `{i, attr}`（或 `{ace:true}`）。`e`＝他那張：`{attr 或 a: 他那色, star?, ace?}`。
+  - 有 `star`＝某色某星：回這手一定扣他多少（＝`preview` 的 `toE`）；剋不到、剋不動、不合法＝`null`。
+  - 沒 `star`＝他某張色背：回「那色還沒丟的每一張裡，剋得動的最少扣多少」；一張都剋不動＝`null`。`o.detail`＝`{n, sure, of, hit}`（`sure`＝那色每一張都剋得動；畫面可以用 `sure` 決定寫「至少 −n」還是「剋得動的話 −n」）。
+  - 不變式（#48）：他真的出那色那張時，實際結算 ≥ 保底。休息中的格子＝`null`。
+
+**整趟**
+
+- `run.lineupFrom`：上場五張從第幾位起（b3 開著＝6；序章那一趟沒有快照＝照舊 16）。畫面既有的 `E.luRound(run)`／`E.lineupOn(run)` 不用改，它們讀的就是這個欄位。
+- `E.lineupPolicy(run, content)`（「幫我挑」）：同一個函式，v7 開著自動走整組挑的版本，回的形狀不變 `{ids, bench}`。
+- 來客條（`E.roundGuests`）走 `guestDef`，聲望與品味已經是 v7 的數字（B1）。直接叫 `E.trialGuest(content, pos, cls, tier)` 的地方要多傳第 5 個參數 `run.v7` 才是 v7 的數字（沒傳＝舊數字）。
+- 打贏回幾：`finishFight` 已經照 `C.v7.arc.heal` 算，畫面讀事件裡的數字就好。
+- 耐聽：換輪回幾格的算法在 `E.luNewRound`（試玩面板 `tryBack` 既有的入口），v7 開著上場中的牌也回 `C.v7.wearBack` 格，畫面不用另外算。
+
+**規則字（`C.v7.ui`；lint-copy 已掃、標「新」；v7 快照有 b2／b3 時用這幾句換掉原句）**
+
+| 鍵 | 字 | 換掉哪一句 |
+|---|---|---|
+| `luRule` | 第 2 輪起挑五張上場。 | `C.lineup.ui.rule`（第 4 輪起…） |
+| `wearRule` | 出 5 次聽膩 −1 星，換輪回 3 格； | `C.wear.ui.rule`（…前三輪…） |
+| `rest` | 休息 {n} 手 | 新（休息中的牌上蓋的字；`{n}`＝`view.rest[i]`） |
+| `restRule` | 上場五張：放過的那張休息 2 手。 | 新（規則卡／說明用；規則卡六行是店主鎖的字，這句放哪裡由畫面那一棒定、要店主點頭） |
+| `handsLu` | 第 2 輪起只上場五張，回第 1 輪再按 | `C.tryKit.ui` 試玩面板那一句 |
+| `backSub` | 換輪每張回 3 格、整輪沒出的回滿 | 試玩面板「換輪回耐聽」的副標 |
+
+`check-content`（`v7Problems`）會對這幾句裡的數字跟 `lineupFrom`、`C.wear.grooves`、`wearBack`、`rest.n` 對不對得上；改數字要一起改字。
+
