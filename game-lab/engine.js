@@ -2063,8 +2063,12 @@
   function trialGuest(content, pos, cls, tier, v7) {
     const T = trialCfg(content, tier), K = T.curve, d = Math.max(1, pos | 0);
     const ARC = v7 && v7.rules && v7.rules.b1 === true && isPlain(v7.arc) ? v7.arc : null;
+    // v7 S1b 調整用的蓋值（a2 的 held.q／held.rho；沒給＝逐字現況）：照實率曲線（C.trial.curve.q 的鍵）與讀你（curve.read.rho 的鍵）的 v7 值；試煉階級加的差額照舊疊在後面
+    const HELD = v7 && v7.rules && v7.rules.a2 === true && isPlain(v7.held) ? v7.held : null;
+    const over = (cur, ov, base) => { if (!isPlain(ov)) return cur; const o = Object.assign({}, cur); for (const k of Object.keys(ov)) if (typeof ov[k] === 'number') o[k] = round6(ov[k] + ((+cur[k] || 0) - (+(base || {})[k] || 0))); return o; };
+    const K0 = HELD && (isPlain(HELD.q) || isPlain(HELD.rho)) ? trialCfg(content, 0).curve : null;
     cls = POS_CLASSES.includes(cls) ? cls : classAt(d);
-    const boss = cls === 'boss', P = K.planner, Q = K.q, A = K.atk, D = K.def;
+    const boss = cls === 'boss', P = K.planner, Q = K0 ? over(K.q, HELD.q, K0.q) : K.q, A = K.atk, D = K.def;
     const planner = d <= P.easyTo ? 'easy' : d <= P.normalTo ? 'normal' : 'hard';
     const q = planner === 'easy' ? Q.easy : planner === 'normal' ? Q.normal : 1 - Math.min(Q.feintMax, Q.feintBase + Q.feintStep * Math.max(0, d - Q.feintFrom));
     let atk0 = Math.min(A.cap, Math.round(A.rate * Math.max(0, d - A.lateFrom))) + Math.floor(Math.max(0, d - A.slopeFrom) / A.slopeEvery);
@@ -2073,7 +2077,7 @@
       + (cls === 'elite' && A.elite ? A.elite | 0 : 0);   // 第 D 波棒三試煉「挑剔」：curve.atk.elite（菁英另加；TRIAL 沒這個鍵＝0）
     const def = Math.min(D.cap, Math.round(D.rate * Math.max(0, d - D.lateFrom))) + (boss ? D.boss : 0) + (D.add | 0);
     // 11-17 讀牌加難（C.trial.curve.read／hintMix；from 0 或沒給＝關）：hard（第 normalTo＋1 位起）照 hard＋step×(位−hardFrom) 封頂 max，之前 normal
-    const R = K.read || {}, RH = R.rho || {}, M = K.hintMix || {}, HF = M.half || {}, NO = M.none || {}, hard0 = (P.normalTo | 0) + 1;
+    const R = K.read || {}, RH = K0 ? over(R.rho || {}, HELD.rho, (K0.read || {}).rho) : R.rho || {}, M = K.hintMix || {}, HF = M.half || {}, NO = M.none || {}, hard0 = (P.normalTo | 0) + 1;
     const on = R.from > 0 && d >= R.from, hardOf = (o, base) => planner === 'hard' ? Math.min(+o.max || 0, (+o.hard || 0) + (+o.step || 0) * Math.max(0, d - hard0)) : base;
     const rho = on ? hardOf(RH, +RH.normal || 0) + (boss ? +RH.boss || 0 : 0) : 0;
     const beta = on && R.beta != null ? Math.max(0, Math.min(1, +R.beta)) : 1;
@@ -5195,8 +5199,91 @@
   }
   // lineupPolicy(run, content) -> {ids, bench} | null（上場制關＝null）：畫面「幫我挑」與 sim 同一個函式。
   //   一輪中途空一格（上場那張賣掉）＝留著上場的那幾張、只補空格；替補＝剩下分數最高的 benchN 張。同分照包包順序
+  // ---- v7 上場策略（S1b；dev/v7/SPEC.md §2 B2「lineupPolicy 重寫：知道偏科、休息、這一輪客人主打色」；裁定見 dev/v7/build/NOTES.md S1b）----
+  //   舊算法每張各算各的分數取前五，看不到「五張合起來」：同一軸擠五張、另一軸沒人，或者放過一張之後那一軸就沒牌可出。v7（a3 或 b2 開著）改成整組一起算：
+  //   這一輪剩下每一位客人 × 他會出的每一色 X（偏科：照身分的配色形狀，主打色 a 張、另外兩色平分；讀到籤的照籤）× 你剋 X 那一軸（COUNTER_OF[X]）「輪得到的前幾張」。
+  //     休息 n 手＝同一軸要 n＋1 張輪著出：前三張的權重 0.45／0.3／0.25（一場約四手，第一張出兩次）；b2 沒開＝放過的馬上回來＝只看最大那張。
+  //     一張的價值＝它那一軸的星數（聽膩後的；重壓、保留星數照算），但他那色的牌比你大 2 星以上＝剋不動＝0（他的星數照 v7.decks.main 那一位的目標星；a3 沒開＝不擋）。
+  //   挑法：貪心補滿（每次補讓整組分數漲最多的那張）再兩兩對調到不能再好。一輪中途補空格＝原本上場的留著、只補空格。純函式、不取亂數；v7 沒開＝逐字舊算法。
+  const luV7On = run => v7On(run, 'a3') || v7On(run, 'b2');
+  const LU_V7_W = { 0: [1], 1: [0.55, 0.45], 2: [0.45, 0.3, 0.25], 3: [0.4, 0.25, 0.2, 0.15] };
+  // 他那一位的牌多大：[[星, 機率]…]（v7.decks.main 那一段的最低／最高，mix 成拿最高）；a3 沒開＝null（不擋）
+  function luV7Stars(run, pos) {
+    const D = v7On(run, 'a3') && isPlain(run.v7.decks) ? run.v7.decks : null, r = D ? v7Step(D.main, Math.max(1, pos | 0)) : null;
+    if (!r) return null;
+    const lo = r[1] | 0, hi = r[2] | 0, mix = lo === hi ? 1 : Math.max(0, Math.min(1, +D.mix || 0));
+    return lo === hi ? [[lo, 1]] : [[lo, 1 - mix], [hi, mix]];
+  }
+  // 這一輪剩下的客人（o.generic＝不看這一輪是誰：三色平均的一位，bagScore 用）：[{w:{c,o,h} 他出哪色的比例, st: 他的牌多大}]
+  function luV7Ctx(run, content, o) {
+    const rest = v7On(run, 'b2') && isPlain(run.v7.rest) ? Math.max(1, Math.min(3, run.v7.rest.n | 0)) : 0, W = LU_V7_W[rest];
+    if (o && o.generic) return { W, guests: [{ w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st: luV7Stars(run, run.pos) }] };
+    const first = luRoundStart(run), from = Math.max(first, run.pos | 0), mains = luMainsX(run, content), D = v7On(run, 'a3') && isPlain(run.v7.decks) ? run.v7.decks : null;
+    const guests = mains.map((m, k) => {
+      const pos = from + k, st = luV7Stars(run, pos);
+      if (isPlain(m)) return { w: { c: +m.c || 0, o: +m.o || 0, h: +m.h || 0 }, st };          // 讀到籤的那幾位（luMainsX 的權重）
+      if (!ATTRS.includes(m)) return { w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st };
+      const id = Array.isArray(run.order) ? run.order[pos - first] : null;
+      const sh = D ? (classAt(pos) === 'boss' ? D.boss : isPlain(D.shapes) ? D.shapes[id] : null) : null;
+      const tot = Array.isArray(sh) ? sh.reduce((s, x) => s + (x | 0), 0) : 0, share = tot > 0 ? (sh[0] | 0) / tot : 0.7;   // 沒有形狀（a3 沒開、不認得的客人）＝現行 mainShare 0.7
+      const w = {}; for (const a of ATTRS) w[a] = a === m ? share : (1 - share) / 2;
+      return { w, st };
+    });
+    return { W, guests: guests.length ? guests : [{ w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st: luV7Stars(run, run.pos) }] };
+  }
+  // 一組上場的分數（cards＝卡的拷貝，星數已經是這一趟的樣子）
+  function luV7Score(cards, ctx) {
+    const by = {}; for (const a of ATTRS) by[a] = cards.map(c => star(c, a)).sort((x, y) => y - x);
+    let s = 0;
+    for (const g of ctx.guests) for (const X of ATTRS) {
+      const p = g.w[X]; if (!(p > 0)) continue;
+      const v = by[COUNTER_OF[X]];
+      for (let k = 0; k < ctx.W.length && k < v.length; k++) {
+        const z = v[k]; let val = z;
+        if (g.st) { val = 0; for (const [hs, ps] of g.st) if (hs - z < CFG.threshold) val += ps * z; }
+        s += p * ctx.W[k] * val;
+      }
+    }
+    return s / Math.max(1, ctx.guests.length);
+  }
+  // 這一趟這張牌現在的樣子（聽膩後的；重壓、保留星數照算）
+  const luV7Card = (run, content, id) => (wearOn(run) ? wornCard(content, run, id) : ownCard(content, run, id));
+  // 從 ids 裡挑 n 張（keep＝一定要留著的）：貪心補滿＋兩兩對調。回 [ids]（keep 在前、照挑進來的順序）
+  function luV7Pick(run, content, ids, n, keep, ctx) {
+    const cs = {}; for (const id of ids) cs[id] = luV7Card(run, content, id);
+    return luV7Best(cs, n, keep, ctx).ids;
+  }
+  // cs＝{id: 卡的拷貝}。回 {ids, score}（score＝整組分數＋總星的小尾數：同分取總星大的）
+  function luV7Best(cs, n, keep, ctx) {
+    const pool = Object.keys(cs).filter(id => cs[id]), sc = L => luV7Score(L.map(id => cs[id]), ctx) + 1e-4 * L.reduce((s, id) => s + power(cs[id]), 0);
+    const out = (keep || []).filter(id => pool.includes(id)).slice(0, n), fixed = out.length;
+    while (out.length < Math.min(n, pool.length)) {
+      let b = null, bv = -Infinity;
+      for (const id of pool) { if (out.includes(id)) continue; const v = sc(out.concat([id])); if (v > bv + 1e-9) { bv = v; b = id; } }
+      if (b == null) break; out.push(b);
+    }
+    for (let pass = 0; pass < 12; pass++) {
+      let cur = sc(out), bi = -1, bj = null;
+      for (let i = fixed; i < out.length; i++) for (const id of pool) {
+        if (out.includes(id)) continue;
+        const L = out.slice(); L[i] = id; const v = sc(L);
+        if (v > cur + 1e-9) { cur = v; bi = i; bj = id; }
+      }
+      if (bi < 0) break; out[bi] = bj;
+    }
+    return { ids: out, score: sc(out) };
+  }
   function lineupPolicy(run, content) {
     if (!lineupOn(run)) return null;
+    if (luV7On(run)) {                                             // v7：整組一起挑（上面那一段）
+      const n = luN(content), bag = (run.bag || []).filter(id => cardOf(content, id)), ctx = luV7Ctx(run, content);
+      const keep = Array.isArray(run.lineup) && luRound(run) ? run.lineup.filter((id, k, a) => bag.includes(id) && a.indexOf(id) === k).slice(0, n) : [];
+      const ids = luV7Pick(run, content, bag, n, keep, ctx);
+      const mains = luMainsX(run, content), sc = {}; for (const id of bag) sc[id] = luScoreOf(run, content, id, mains);
+      const bench = [], bn = benchN(run, content);
+      for (const id of bag.slice().sort((a, b) => sc[b] - sc[a] || bag.indexOf(a) - bag.indexOf(b))) { if (bench.length >= bn) break; if (!ids.includes(id)) bench.push(id); }
+      return { ids, bench };
+    }
     const n = luN(content), bag = (run.bag || []).filter(id => cardOf(content, id)), mains = luMainsX(run, content), sc = {};
     for (const id of bag) sc[id] = luScoreOf(run, content, id, mains);
     const order = bag.slice().sort((a, b) => sc[b] - sc[a] || bag.indexOf(a) - bag.indexOf(b));
@@ -5365,6 +5452,17 @@
     const go = ch => { const x = luChoose(r, content, ch); if (x && x.ok) out.push(ch); return !!(x && x.ok); };
     if (r.lineupDue) { const P0 = lineupPolicy(r, content); go({ type: 'lineup', ids: P0.ids, bench: P0.bench }); }
     if (!Array.isArray(r.lineup)) return out;
+    if (luV7On(r)) {                                               // v7：新拿到的換上去整組分數有漲才換（一次一張、挑漲最多的那一組對調；空格先補）
+      for (let g = 0; g < 8; g++) {
+        const ctx = luV7Ctx(r, content), cs = id => luV7Card(r, content, id), S = L => luV7Score(L.map(cs).filter(Boolean), ctx);
+        const cands = r.lineupFresh.filter(id => bag.includes(id) && !r.lineup.includes(id) && cardOf(content, id));
+        if (!cands.length) break;
+        if (r.lineup.length < Math.min(n, bag.length)) { const b = cands.slice().sort((a, z) => S(r.lineup.concat([z])) - S(r.lineup.concat([a])) || (a < z ? -1 : a > z ? 1 : 0))[0]; if (!go({ type: 'lineupSwap', inId: b, outId: null })) break; continue; }
+        const cur = S(r.lineup); let best = null, bv = cur + 1e-9;
+        for (const c of cands) for (let i = 0; i < r.lineup.length; i++) { const L = r.lineup.slice(); L[i] = c; const v = S(L); if (v > bv) { bv = v; best = { inId: c, outId: r.lineup[i] }; } }
+        if (!best || !go({ type: 'lineupSwap', inId: best.inId, outId: best.outId })) break;
+      }
+    } else
     for (let g = 0; g < 8; g++) {
       const mains = luMainsX(r, content), sc = id => luScoreOf(r, content, id, mains);
       const cand = r.lineupFresh.filter(id => bag.includes(id) && !r.lineup.includes(id)).sort((a, b) => sc(b) - sc(a) || (a < b ? -1 : a > b ? 1 : 0))[0];
@@ -6464,6 +6562,12 @@
     const A3K = !!run && v7On(run, 'a3');
     const cs = (ids || []).map(id => ownCard(content, run, id)).filter(Boolean), N = cs.length;
     if (!N) return 0;
+    if (run && luScore(run) && luV7On(run)) {                    // v7（S1b）：上場制＝這個包包挑得出來最好的那一組上場的分數（luV7Score；不看這一輪是誰＝三色平均）×3＋替手
+      const L = luCfg(content), n = luN(content), ctx = luV7Ctx(run, content, { generic: true });
+      const byId = {}; for (const c of cs) byId[c.id] = wearOn(run) && (run.bag || []).includes(c.id) ? wornCard(content, run, c.id) : c;
+      const n4 = cs.filter(c => peak(c) >= 4).length;
+      return 3 * luV7Best(byId, n, null, ctx).score + (+L.depth || 0) * Math.min(Math.max(0, n4 - n), Math.max(0, (L.deadAt | 0) - n));
+    }
     if (run && luScore(run)) {
       const L = luCfg(content), n = luN(content), wr = wearOn(run);
       let sc = 0;
@@ -6476,6 +6580,23 @@
     let sum = 0;
     for (const a of ATTRS) sum += handMaxEv(cs.map(c => star(c, a)), h);
     return sum;
+  }
+  // bagGainer(run, content) -> id => 收這張包包強度漲多少（runPolicy 領獎、shopPolicy 買唱片用；同一個包包連問好幾張，底只算一次）。
+  //   v7 上場制（luV7On＋luScore）：先挑出現在最好的那一組上場，候選只試「換進那一組的每一格」取最好（不整組重挑：夠準、快很多），再加替手那一項；其他＝bagScore 相減（逐字舊算法）
+  function bagGainer(run, content) {
+    const bag = (run && run.bag) || [];
+    if (!(run && luScore(run) && luV7On(run))) { const base = bagScore(content, bag, run); return id => bagScore(content, bag.concat([id]), run) - base; }
+    const L = luCfg(content), n = luN(content), ctx = luV7Ctx(run, content, { generic: true }), cs = {};
+    for (const id of bag) { const c = ownCard(content, run, id); if (c) cs[id] = wearOn(run) ? wornCard(content, run, id) : c; }
+    const B = luV7Best(cs, n, null, ctx), n4 = bag.filter(id => cs[id] && peak(ownCard(content, run, id)) >= 4).length;
+    const dep = k => (+L.depth || 0) * Math.min(Math.max(0, k - n), Math.max(0, (L.deadAt | 0) - n));
+    const sc = Lx => luV7Score(Lx, ctx) + 1e-4 * Lx.reduce((s, c) => s + power(c), 0), cur = B.ids.map(id => cs[id]);
+    return id => {
+      const c = ownCard(content, run, id); if (!c || bag.includes(id)) return 0;
+      let best = cur.length < n ? sc(cur.concat([c])) : B.score;
+      if (cur.length >= n) for (let i = 0; i < cur.length; i++) { const Lx = cur.slice(); Lx[i] = c; const v = sc(Lx); if (v > best) best = v; }
+      return 3 * (best - B.score) + dep(n4 + (peak(c) >= 4 ? 1 : 0)) - dep(n4);
+    };
   }
   // 收這張（或買這張）包包強度漲多少（負的＝稀釋）；drop＝同時拿掉／賣掉的那張
   function bagGain(run, content, id, drop) {
@@ -6517,9 +6638,9 @@
       const order = p.cards.slice().sort((a, b) => peak(cOf(b)) - peak(cOf(a)) || power(cOf(b)) - power(cOf(a)));
       // 包包不限（預設）：挑讓包包強度（bagScore：5 張手牌每軸最大星的期望值加總）漲最多的那張，漲不到 BAG_EPS 就不拿（牌組變大會稀釋）
       if (!bagLimited()) {
-        const base = bagScore(content, run.bag, run);
+        const gainOf = bagGainer(run, content);
         let pick = null, gain = BAG_EPS;
-        for (const id of order) { if (run.bag.includes(id)) continue; const g = bagScore(content, run.bag.concat([id]), run) - base; if (g > gain) { gain = g; pick = id; } }
+        for (const id of order) { if (run.bag.includes(id)) continue; const g = gainOf(id); if (g > gain) { gain = g; pick = id; } }
         return pick ? { type: 'take', cardId: pick } : { type: 'skip' };
       }
       // 有上限（--set bagMax=8 對照）：舊規則一字不差——沒滿拿峰值最大的；滿了換掉總星最少那張（不比它強就不拿）
@@ -6564,14 +6685,14 @@
       const cands = [];
       for (const key of Object.keys(r.shop.bins)) for (const cid of r.shop.bins[key]) {
         const c = cardOf(content, cid);
-        if (c && star(c, T) >= 4 && star(c, T) > bagBest) cands.push({ key, cid, c, price: priceOf(content, c) });
+        if (c && star(c, T) >= 4 && (star(c, T) > bagBest || (luV7On(r) && luScore(r) && v7On(r, 'b2')))) cands.push({ key, cid, c, price: priceOf(content, c) });   // v7 b2（S1b）：放過要休息，那一軸第二、第三張也有用（要不要買看下面的 bagScore 有沒有漲）
       }
       cands.sort((a, b) => star(b.c, T) - star(a.c, T) || power(b.c) - power(a.c) || a.price - b.price);
       let bought = false;
-      const base = unl ? bagScore(content, r.bag, r) : 0;
+      const gainOf = unl ? bagGainer(r, content) : null;
       for (const x of cands) {
         const ch = { type: 'buy', key: x.key, cardId: x.cid };
-        if (unl && bagScore(content, r.bag.concat([x.cid]), r) - base <= BAG_EPS) continue;
+        if (unl && gainOf(x.cid) <= BAG_EPS) continue;
         if (bagFull(r)) {                                       // 有上限而且滿了才要賣（bagMax null／0／負數＝不限，跟 Infinity 一樣不賣）
           ch.sellId = r.bag.filter(x => !isGift(r, content, x) && !isSeed(r, content, x)).sort((a, b) => power(cardOf(content, a)) - power(cardOf(content, b)) || peak(cardOf(content, a)) - peak(cardOf(content, b)))[0];   // 老闆送的不能賣
           if (ch.sellId == null) continue;
@@ -6651,13 +6772,15 @@
     return val;
   }
   // 期望值一步最佳；同分先取出的那軸星高的（harness tieHigh：都能 KO 時不挑最弱、被 6 星剋不動的那張），再取總星小的（省大牌）
-  function evPick(st, v, os, dist, aceCost) {
+  //   look（v7 S1b 規劃休息；v7RestLook 給、沒給＝逐字舊算法）：(這一步, 這手打完還沒分勝負的機率) → 之後幾手的加分
+  function evPick(st, v, os, dist, aceCost, look) {
     const terminal = v.n >= v.maxRounds || (v.eHandN + v.pile) <= 1;
     let best = null, bv = -Infinity, bp = Infinity, bs = -Infinity;
     for (const o of os) {
-      let ev = 0;
-      for (const d of dist) { if (!d.p) continue; const r = preview(st, o.act, d.side); if (r) ev += d.p * valueOf(v, r, terminal); }
+      let ev = 0, pc = 0;
+      for (const d of dist) { if (!d.p) continue; const r = preview(st, o.act, d.side); if (r) { ev += d.p * valueOf(v, r, terminal); if (look && v.pHp - r.toP > 0 && v.eHp - r.toE > 0) pc += d.p; } }
       if (o.ace && !terminal) ev -= aceCost;
+      if (look && !terminal) ev += look(o, pc);
       const pw = power(o.card), ps = o.star;
       if (ev > bv + 1e-9 || (Math.abs(ev - bv) <= 1e-9 && (ps > bs || (ps === bs && pw < bp)))) { best = o; bv = ev; bp = pw; bs = ps; }
     }
@@ -6698,6 +6821,42 @@
   //     那色的牌全在他手上＝確定值。色背上沒有那色（只有封色角落會出：別的軸）＝估成 ≤3。
   //   v7Sides(Dx, X, SD)：把三色機率攤成 evPick 吃的 [{p, side}]（王牌那一份＝王牌星數；其餘照星數分布）
   const v7ModelOn = (st, v) => v7On(st, 'a2') && Array.isArray(v.eBacks) && v.eBacks.length > 0;
+  // v7 S1b 規劃休息（dev/v7/SPEC.md §3：v7readerH「規劃休息」；v7reader 同一套）。上場五張的場（view().rest）才有；回 evPick 的 look，沒有休息表＝null。
+  //   想法：現在放過這張，它接下來 rest.n 手都不能出——那幾手「對他每一色，我還出得了的牌裡剋中最多扣多少」會掉多少。
+  //   只用公開資訊：他公開牌單裡還沒丟、沒被拿掉的牌（每色幾張、幾星）、你的手牌與休息表；不看他這手真正要出什麼、不看照實率。不取亂數、不改狀態。
+  //     他之後出 X 色的機率＝剩下的牌裡色背是 X 的比例；pot[i][X]＝手牌第 i 張用剋 X 那一軸出、對他那色每一張的平均剋中傷害（outcome 的 toE；剋不動＝0；不超過他現在的聲望）。
+  //     V(休息表)＝Σ_X P(X)×（沒在休息的牌裡 pot 最大的）；加分＝k×（這手打完還沒分勝負的機率）×（下一手的 V＋g×再下一手的 V）。k、g 見 V7_LOOK（S1b 用同場對照掃過）
+  const V7_LOOK = { k: 0.8, g: 0.6 };
+  function v7RestLook(st, v, content) {
+    if (!Array.isArray(v.rest) || !Array.isArray(v.eBacks) || !(V7_LOOK.k > 0)) return null;
+    const n = Math.max(1, v.restN | 0), hand = v.hand, gone = v.eThrownIds.concat(v.eCutIds || []), col = { c: {}, o: {}, h: {} }, cnt = { c: 0, o: 0, h: 0 };
+    let tot = 0;
+    for (const x of v.eDeck || []) {
+      const k = gone.indexOf(x.id); if (k >= 0) { gone.splice(k, 1); continue; }
+      const ax = x.tier ? TIER_AXIS[x.tier] || topAttr(x) : null, a = ATTRS.includes(x.back) ? x.back : ax || topAttr(x), ace = !!x.tier && ax === a, key = (ace ? 'A' : '') + (ace ? CFG.aceStar : star(x, a));
+      col[a][key] = (col[a][key] | 0) + 1; cnt[a]++; tot++;
+    }
+    if (tot <= 1) return null;                                      // 他只剩這一張＝沒有下一手
+    const cap = Math.max(1, v.eHp | 0);
+    const pot = hand.map(c => {
+      if (!c) return null; const o = {};
+      for (const X of ATTRS) {
+        let s = 0;
+        if (cnt[X]) for (const key of Object.keys(col[X])) {
+          const ace = key[0] === 'A', z = +(ace ? key.slice(1) : key), r = outcome(st, { card: c, attr: COUNTER_OF[X], star: star(c, COUNTER_OF[X]), ace: false }, { card: null, attr: X, star: z, ace }, false);
+          if (r.kind === 'counter' && !r.blocked) s += col[X][key] * Math.min(cap, r.toE);
+        }
+        o[X] = cnt[X] ? s / cnt[X] : 0;
+      }
+      return o;
+    });
+    const Vof = rest => { let s = 0; for (const X of ATTRS) { if (!cnt[X]) continue; let m = 0; for (let i = 0; i < hand.length; i++) if (pot[i] && !(rest[i] > 0) && pot[i][X] > m) m = pot[i][X]; s += cnt[X] / tot * m; } return s; };
+    return (o, pc) => {
+      if (!(pc > 0)) return 0;
+      const r1 = restStep(v.rest, hand, o.ace ? null : o.act.i, n).rest, r2 = restStep(r1, hand, null, n).rest;
+      return V7_LOOK.k * pc * (Vof(r1) + V7_LOOK.g * Vof(r2));
+    };
+  }
   function v7Dist(st, v, prm) {
     const backs = v.eBacks, seal = v.eSeal || null, fb = isPlain(st.v7.held) && st.v7.held.fb === 'other' ? 'other' : 'honest';
     const h = v.hint || {}, rel = v.honesty ? v.honesty.rel : null, main = v.eMain;
@@ -6854,7 +7013,8 @@
         const G = guestModel(rd, st, v, content, mem); D = G.D; sidesOf = G.sides;
         dist = sidesOf(D);
       }
-      const b0 = evPick(st, v, os, dist, 2);
+      const look = name === 'v7readerH' || name === 'v7reader' ? v7RestLook(st, v, content) : null;   // v7 S1b：這兩支在上場五張的場規劃休息（其他＝null＝逐字舊算法）
+      const b0 = evPick(st, v, os, dist, 2, look);
       let gain, act1;
       if (reveal) {
         if (!D) return b0.act;
@@ -6864,11 +7024,11 @@
         const sum = o => o.c + o.o + o.h, pH = sum(J.honest), pB = sum(J.bluff);
         const norm = (o, t) => ({ c: t > 0 ? o.c / t : 0, o: t > 0 ? o.o / t : 0, h: t > 0 ? o.h / t : 0 });
         const dh = sidesOf(norm(J.honest, pH)), db = sidesOf(norm(J.bluff, pB));
-        const bh = evPick(st, v, os, dh, 2), bb = evPick(st, v, os, db, 2);
+        const bh = evPick(st, v, os, dh, 2, look), bb = evPick(st, v, os, db, 2, look);
         gain = pH > 1e-9 && pB > 1e-9 ? pH * (apexEv(st, v, bh.act, dh) - apexEv(st, v, b0.act, dh)) + pB * (apexEv(st, v, bb.act, db) - apexEv(st, v, b0.act, db)) : 0;   // 一邊是 0（不露）＝章沒有資訊
         act1 = withApex(feintOf(st, st.plan.attr) ? bb.act : bh.act);    // 發動就知道這手是真是假（＝activateApex 的章）
       } else {
-        const b1 = evPick(st, v, os.map(o => Object.assign({}, o, { act: withApex(o.act) })), dist, 2);
+        const b1 = evPick(st, v, os.map(o => Object.assign({}, o, { act: withApex(o.act) })), dist, 2, look);
         act1 = b1.act; gain = apexEv(st, v, act1, dist) - apexEv(st, v, b0.act, dist);
       }
       if (A.timing === 'duel') return act1;                              // 整場型：第 1 手就開（FRAME 量測同口徑）
@@ -6896,9 +7056,15 @@
       const v = view(st), os = pubOpts(v); if (!os.length) return null;
       if (!v.hint || !v7ModelOn(st, v)) return raw.humanRead(st, R, mem, content);
       const G = guestModel('v7readerH', st, v, content, mem);
-      return evPick(st, v, os, G.sides(G.D), 2).act;
+      return evPick(st, v, os, G.sides(G.D), 2, v7RestLook(st, v, content)).act;   // S1b：上場五張的場會規劃休息（v7RestLook；沒有休息表＝null＝逐字 S1a）
     };
-    policyFns.v7reader = (st, R, mem, content) => raw.thoughtful(st, R, mem, content);
+    policyFns.v7reader = (st, R, mem, content) => {
+      const v = view(st);
+      if (!Array.isArray(v.rest) || !v.hint || !v7ModelOn(st, v)) return raw.thoughtful(st, R, mem, content);   // 沒有休息表＝會讀的 thoughtful（逐手相同）
+      const os = pubOpts(v); if (!os.length) return null;
+      const G = guestModel('thoughtful', st, v, content, mem);
+      return evPick(st, v, os, G.sides(G.D), 2, v7RestLook(st, v, content)).act;   // S1b：讀真值的上限也規劃休息（同一套）
+    };
     policyFns.v7safe = (st, R, mem, content) => {
       const v = view(st), os = pubOpts(v); if (!os.length) return null;
       const S = heldOf(v), F = S ? v7Safe(S) : [];
@@ -6973,7 +7139,7 @@
     isSlotRelic, relicN, relicFull,
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
     V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
-    hitFloor, restOf, restStep };   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
+    hitFloor, restOf, restStep, luV7On, luV7Ctx, luV7Score, luV7Best, bagGainer, v7RestLook, _v7Look: V7_LOOK };   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;
 });

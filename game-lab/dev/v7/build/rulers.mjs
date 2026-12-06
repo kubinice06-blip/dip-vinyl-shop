@@ -13,7 +13,8 @@
 //      --json <檔>     把算出來的數字也寫成 JSON（貼 TUNING.md 用）
 //
 //   2. 直接叫 sim 跑一份再印表：
-//        node game-lab/dev/v7/build/rulers.mjs --run [--v7 all|a1,a2,…] [--n 200] [--cap 300] [--policies …] [--out <資料夾>] [--base …] [--wall …] [--t8]
+//        node game-lab/dev/v7/build/rulers.mjs --run [--v7 all|a1,a2,…] [--n 200] [--cap 300] [--policies …] [--patch '<json>'] [--tag <名字>] [--out <資料夾>] [--base …] [--wall …] [--t8]
+//      --patch＝原樣轉給 sim（deep-merge 進 content；S1b 調 C.v7 的數字用，例：--patch '{"v7":{"rest":{"n":1}}}'）；--tag＝輸出檔名的名字（沒給＝照 --v7）
 //      等於先跑
 //        node game-lab/sim.mjs --n <N> --cap <CAP> --mode runs --flows smart --policies v7readerH,v7reader,v7safe,v7back,formula,novice --v7 <…> --json <out>/v7-<規則>-n<N>.json
 //      再照用法 1 印表。--v7 沒給＝照 content C.v7（一條都沒開時自動加 --v7stats，量到的是舊規則的手型）。
@@ -50,7 +51,7 @@ import { spawnSync } from 'child_process';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LAB = path.resolve(HERE, '../../..');
 const argv = process.argv.slice(2);
-const FLAGS1 = ['base', 'json', 'v7', 'n', 'cap', 'policies', 'out', 'flow'];   // 帶一個值的旗標
+const FLAGS1 = ['base', 'json', 'v7', 'n', 'cap', 'policies', 'out', 'patch', 'tag', 'flow'];   // 帶一個值的旗標
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] != null ? argv[i + 1] : d; };
 const has = k => argv.includes('--' + k);
 const walls = [], files = [];
@@ -72,11 +73,13 @@ if (has('run')) {
   const n = +opt('n', 200), cap = opt('cap', null), v7 = opt('v7', null), pols = opt('policies', 'v7readerH,v7reader,v7safe,v7back,formula,novice');
   const out = opt('out', path.join(os.tmpdir(), 'dip-v7-rulers'));
   fs.mkdirSync(out, { recursive: true });
-  const tag = (v7 || 'content').replace(/[^a-z0-9]+/gi, '-'), jf = path.join(out, 'v7-' + tag + '-n' + n + (cap ? '-cap' + cap : '') + '.json');
+  const patch = opt('patch', null);
+  const tag = (opt('tag', null) || v7 || 'content').replace(/[^a-z0-9]+/gi, '-'), jf = path.join(out, 'v7-' + tag + '-n' + n + (cap ? '-cap' + cap : '') + '.json');
   const E = (await import('module')).createRequire(import.meta.url)(path.join(LAB, 'engine.js')), C = (await import('module')).createRequire(import.meta.url)(path.join(LAB, 'content.js'));
   const eff = E.v7Of(C, { v7: v7 == null ? undefined : E.v7Parse(v7) });
   const args = [path.join(LAB, 'sim.mjs'), '--n', String(n), '--mode', 'runs', '--flows', FLOW, '--gate', FLOW, '--policies', pols, '--json', jf];
   if (cap) args.push('--cap', cap);
+  if (patch) args.push('--patch', patch);
   if (v7 != null) args.push('--v7', v7);
   if (!eff) args.push('--v7stats');
   console.error('跑 sim：node ' + args.map(a => (/[ ,]/.test(a) && !a.startsWith('/') ? JSON.stringify(a) : a)).join(' '));
