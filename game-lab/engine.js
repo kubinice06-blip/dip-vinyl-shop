@@ -4464,8 +4464,28 @@
     const c = cardOf(content, id); if (!c || !run) return c;
     const pl = plusOf(run, id), inBag = Array.isArray(run.bag) && run.bag.includes(id);
     if (inBag) return pl ? pressCopy(c, pl, pressCap(content)) : c;
-    const k = run.pending && isPlain(run.pending.kept) && isPlain(run.pending.kept[id]) ? run.pending.kept[id] : null;
+    const k = run.pending && isPlain(run.pending.kept) && isPlain(run.pending.kept[id]) ? run.pending.kept[id] : v7ShopKept(run, content, id);
     return k ? Object.assign({}, c, { c: Math.max(1, k.c | 0), o: Math.max(1, k.o | 0), h: Math.max(1, k.h | 0), kept: true }) : c;
+  }
+  // v7 A3（E3；decks.shopKeep）：櫃檯箱子裡的唱片照「這一輪客人的主打星」壓成同樣的偏科版本（跟客人牌同一個壓法：主打軸＝目標星、其他軸 min(原星, off)），
+  //   買到的就是架上那個版本（choose buy 寫進 run.plus 的 keep 項＝戰利品保留星數那個機制，不新造存檔格式）。價錢不動（priceOf 照卡池原卡）。
+  //   shopKeep＝{on, from}：on false 或沒給＝櫃檯照卡池原星（E3 之前的樣子）；from＝從第幾位那一輪起（之前的輪照原星：第 1 輪目標星 4–5，壓了反而比原卡弱）。
+  //   主打色＝那張的最高軸（並列照牌的雜湊，backOf）；目標星＝decks.main 這一輪第一位那一段 [最低, 最高]，最低＜最高時 hash01(seedKey#runNo#v7shop#輪#卡)＜mix 的拿最高（不取亂數）。
+  //   只管箱子（run.shop.bins，含店長推薦那一箱）：特價箱、收音機那張照舊是原卡。回 {c,o,h}（架上有這張、而且壓過跟原卡不一樣）或 null。純函式、不改 run
+  function v7ShopKept(run, content, id) {
+    const D = v7DecksOf(run && run.v7), K = D && isPlain(D.shopKeep) && D.shopKeep.on === true ? D.shopKeep : null;
+    if (!K || !run.shop || !isPlain(run.shop.bins)) return null;
+    const rd = roundOf(run.pos), p0 = (rd - 1) * PER_ROUND + 1;
+    if (p0 < (K.from | 0)) return null;
+    let on = false;
+    for (const key of Object.keys(run.shop.bins)) if (Array.isArray(run.shop.bins[key]) && run.shop.bins[key].includes(id)) { on = true; break; }
+    const c = on ? cardOf(content, id) : null;
+    if (!c || c.tier) return null;
+    const row = v7Step(D.main, p0) || [0, 5, 5], lo = row[1] | 0, hi = Math.max(lo, row[2] | 0), m = backOf(c);
+    const t = hi > lo && hash01(String(run.seedKey) + '#' + (run.runNo | 0) + '#v7shop#' + rd + '#' + id) < (+D.mix || 0) ? hi : lo;
+    const k = {}; let any = false;
+    for (const a of ATTRS) { k[a] = a === m ? t : Math.min(star(c, a), Math.max(1, D.off | 0)); if (k[a] !== star(c, a)) any = true; }
+    return any ? k : null;
   }
   const ownCard = (content, run, id) => (run && v7On(run, 'a3') ? v7Card(content, run, id) : cardOf(content, id));   // 策略看的牌：A3 開著＝壓過的樣子；否則原卡（逐字舊算法）
   // 包包裡沒有的 keep 項清掉（賣掉、交還之後再拿到同一張＝那時候的版本）；醫生壓的（沒有 keep）照舊不清
@@ -6325,8 +6345,17 @@
         const earn = sell ? sellValue(content, cardOf(content, sell)) : 0;
         if (run.money + earn < price) return fail('noMoney');
         if (sell) { run.bag.splice(run.bag.indexOf(sell), 1); run.money += earn; S.earned += earn; S.sold.push(sell); effects.push({ loseCard: sell, earn }); }
+        const kvS = v7On(run, 'a3') ? v7ShopKept(run, content, ch.cardId) : null;   // v7 A3（E3 decks.shopKeep）：架上那個版本（還在架上時先算好）
         run.money -= price; S.spent += price;
         run.bag.push(ch.cardId); stock.splice(stock.indexOf(ch.cardId), 1); S.bought.push(ch.cardId); run.taken++; enter(ch.cardId);
+        if (kvS) {                                                // 買到的是架上那個版本 → run.plus 的 keep 項（同一張以前留下的 keep 項先清；醫生壓過的不蓋）
+          const c0 = cardOf(content, ch.cardId), old = plusOf(run, ch.cardId);
+          if (old && old.keep) delete run.plus[ch.cardId];
+          if (c0 && !plusOf(run, ch.cardId)) {
+            const pl = { c: 0, o: 0, h: 0, keep: 1 }; for (const a of ATTRS) pl[a] = Math.max(1, kvS[a] | 0) - star(c0, a);
+            if (!isPlain(run.plus)) run.plus = {}; run.plus[ch.cardId] = pl; effects.push({ keepCard: ch.cardId, c: kvS.c | 0, o: kvS.o | 0, h: kvS.h | 0 });
+          }
+        }
         if (SH.lot && Array.isArray(SH.lot.gone) && !SH.lot.gone.includes(ch.cardId)) SH.lot.gone.push(ch.cardId);   // 一檔貨：架上買走的這一檔不再上架（D10）
         effects.push({ gainCard: ch.cardId, spend: price });
         return { ok: true, effects };
@@ -6943,8 +6972,8 @@
       const bagBest = r.bag.reduce((m, x) => Math.max(m, star(ownCard(content, r, x), T)), 0);
       const cands = [];
       for (const key of Object.keys(r.shop.bins)) for (const cid of r.shop.bins[key]) {
-        const c = cardOf(content, cid);
-        if (c && star(c, T) >= 4 && (star(c, T) > bagBest || (V7_POL.shop && bagV7On(r) && luScore(r) && v7On(r, 'b2')))) cands.push({ key, cid, c, price: priceOf(content, c) });   // v7 b2（S1b）：放過要休息，那一軸第二、第三張也有用（要不要買看下面的 bagScore 有沒有漲）
+        const c0 = cardOf(content, cid), c = c0 && ownCard(content, r, cid);   // v7 A3（E3 decks.shopKeep）：看架上那個版本的星數；價錢照原卡
+        if (c && star(c, T) >= 4 && (star(c, T) > bagBest || (V7_POL.shop && bagV7On(r) && luScore(r) && v7On(r, 'b2')))) cands.push({ key, cid, c, price: priceOf(content, c0) });   // v7 b2（S1b）：放過要休息，那一軸第二、第三張也有用（要不要買看下面的 bagScore 有沒有漲）
       }
       cands.sort((a, b) => star(b.c, T) - star(a.c, T) || power(b.c) - power(a.c) || a.price - b.price);
       let bought = false;
@@ -7415,7 +7444,7 @@
     isMajor, majorsOf, relicClash, relicFree, relicNeed, relicGive, carryBase, v7ForRun, relicStart, carryOffer, counterPool, counterPick,   // v7 C1／C2／C3
     v7RelicCfg, v7RelicFx, relicV7, relicInfo, handPlusOf,   // v7 C4
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
-    V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
+    V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ShopKept, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
     v7FlipCfg, v7Flip, v7AbilityOf,
     hitFloor, restOf, restStep, luV7On, luV7Ctx, luV7Score, luV7Best, bagGainer, v7RestLook, _v7Look: V7_LOOK, _v7Pol: V7_POL };   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）

@@ -3489,6 +3489,8 @@
   //       off＝其他軸最多幾星、shapes＝每個身分 7 張的配色（[主打色, 第二色, 第三色] 幾張；同一輪至少三種形狀）、
   //       boss＝藏家那 6 張（三色各 2；另外帶的那張王牌算它自己的主打色）、ownTo＝到第幾位為止他自己原本的唱片先留（顏色對得上的；0＝一律從卡池挑）、
   //       floor false＝不走 C.trial.curve.deck 的總星下限那條成長線、lootKeep＝戰利品保留壓過的星數。讀：engine trialDeck／guestDef、戰利品列。
+//       shopKeep {on, from}（E3）＝櫃檯箱子裡的唱片也照這一輪客人的主打星壓成同樣的偏科版本（主打軸＝目標星、其他軸 ≤off；買到的就是架上那個版本，沿用戰利品保留星數的機制；
+//         價錢不動；特價箱、收音機照舊）。from＝從第幾位那一輪起（之前照卡池原星）。on false＝櫃檯照卡池原星。讀：engine v7ShopKept（v7Card／choose buy／shopPolicy）。
   //       形狀照身分（理由見 dev/v7/build/NOTES.md S1a）：文青同好、地下樂團吉他手 5+1+1（一路聽到底）；社團學長、音響發燒友、主理人 4+2+1（主打之外有一門副修）；
   //       二手店老闆、前衛樂迷、樂評 3+3+1（兩門都熟）；藏家三色各 2（什麼都收）。
   //     a4 flip：翻面（現成機制，只改設定；C.assist.encore、C.encore.byFamily 不動）。lv1 true＝輔助牌 Lv1 就會翻面、when＝條件（出貨六張一律 caught 看穿他一次；
@@ -3527,7 +3529,8 @@
       shapes: { copycat: [4, 2, 1], broke: [4, 2, 1], already: [3, 2, 2], needle: [3, 2, 2], skip: [3, 3, 1], buyer: [3, 3, 1], label: [3, 2, 2], critic: [3, 3, 1] },
       boss: [2, 2, 2],
       ownTo: 5,
-      floor: false, lootKeep: true
+      floor: false, lootKeep: true,
+      shopKeep: { on: false, from: 6 }                                // E3（T12）：櫃檯箱子的唱片照這一輪客人的主打星壓成偏科版本（engine v7ShopKept；量測見 TUNING「第二輪」）
     },
     flip: {
       lv1: true,

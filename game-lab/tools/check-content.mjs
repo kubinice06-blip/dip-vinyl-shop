@@ -1659,7 +1659,7 @@ export function gear2Problems(C, E) {
 //   backs.max 1–5；held.fb 'other'｜'honest'、held.q／held.rho（可以不給；照實率曲線與讀你的 v7 蓋值，鍵＝C.trial.curve.q／read.rho 的鍵）；
 //   decks：star 分段表（[到第幾位, 最低, 最高]；位數嚴格遞增、最後一段 0＝之後；星 3–6、最低 ≤ 最高、主打星要比 off 高）、off 1–3、
 //     shapes＝一般與菁英客人每位一個（[主打色, 第二色, 第三色] 三個非負整數、不遞增、加起來＝那位的牌組張數、第 1 位起就三色＝每色 ≥1）、
-//     同一輪（3 位一般＋1 位菁英＋藏家）怎麼排都至少三種形狀、boss 三個正整數加起來＝藏家牌組張數、floor／lootKeep 布林；
+//     同一輪（3 位一般＋1 位菁英＋藏家）怎麼排都至少三種形狀、boss 三個正整數加起來＝藏家牌組張數、floor／lootKeep 布林；shopKeep（可以不給）{on 布林, from 某一輪的第一位}；
 //   flip：lv1／readCaught 布林、give 的鍵＝出貨六張（C.assist.list）值 'again'｜'hit'、hit 1–3、lvHit 三個 0–3 的整數不遞減、readHit 0–2；
 //   arc：hp.normal／hp.boss 分段表（[到第幾位, 聲望]；位數嚴格遞增、最後一段 0、聲望 10–40 不遞減）、atk {cap 1–9、capTo ≥1、every ≥1}、heal {normal, elite, boss} 0–10 整數；
 //   rest.n 1–3；wearBack 0–5；lineupFrom＝某一輪的第一位（1、6、11…）；major.max 1–3；counter {n 1–6、pool 'all'｜配件 id 陣列、skip 配件 id 陣列}；carry 0–3；
@@ -1708,12 +1708,18 @@ export function v7Problems(C, E) {
   const D = V.decks;
   if (ok(obj(D), 'v7.decks 要是物件')) {
     ok(int(D.off, 1, 3), 'v7.decks.off 要是 1–3');
-    const dk = ['main', 'mix', 'off', 'shapes', 'boss', 'ownTo', 'floor', 'lootKeep'];
+    const dk = ['main', 'mix', 'off', 'shapes', 'boss', 'ownTo', 'floor', 'lootKeep', 'shopKeep'];
     for (const k of Object.keys(D)) ok(dk.includes(k), 'v7.decks：不認得的鍵 ' + k + '（只准 ' + dk.join(' ') + '）');
     if (steps(D.main, 'v7.decks.main', 3)) for (const r of D.main) ok(int(r[1], 3, 6) && int(r[2], 3, 6) && r[1] <= r[2] && r[1] > D.off, 'v7.decks.main：主打星 3–6、最低 ≤ 最高、要比 off 高：' + JSON.stringify(r));
     ok(typeof D.mix === 'number' && D.mix >= 0 && D.mix <= 1, 'v7.decks.mix 要是 0–1 的數字（最低與最高不同的那一段，一副牌有幾成拿最高）');
     ok(int(D.ownTo, 0, 999), 'v7.decks.ownTo 要是 ≥0 的整數（到第幾位為止他自己的唱片先留；0＝一律從卡池挑）');
     for (const k of ['floor', 'lootKeep']) ok(typeof D[k] === 'boolean', 'v7.decks.' + k + ' 要是布林');
+    // E3：櫃檯箱子的唱片照這一輪的主打星壓（可以不給＝關）：{on 布林, from＝某一輪的第一位}
+    if (D.shopKeep !== undefined && ok(obj(D.shopKeep), 'v7.decks.shopKeep 要是物件')) {
+      for (const k of Object.keys(D.shopKeep)) ok(['on', 'from'].includes(k), 'v7.decks.shopKeep：不認得的鍵 ' + k + '（只准 on from）');
+      ok(typeof D.shopKeep.on === 'boolean', 'v7.decks.shopKeep.on 要是布林');
+      ok(int(D.shopKeep.from, 1, 999) && (D.shopKeep.from - 1) % per === 0, 'v7.decks.shopKeep.from 要是某一輪的第一位（1、' + (per + 1) + '、' + (2 * per + 1) + '…）：' + D.shopKeep.from);
+    }
     const EN = C.enemies || {}, man = C.prologueEnemy, ids = Object.keys(EN).filter(id => id !== man);
     const normals = ids.filter(id => !EN[id].elite && !EN[id].boss), elites = ids.filter(id => EN[id].elite), boss = ids.filter(id => EN[id].boss);
     const shape = (a, n, where, min) => ok(Array.isArray(a) && a.length === 3 && a.every(x => Number.isInteger(x) && x >= min) && a[0] >= a[1] && a[1] >= a[2] && a[0] + a[1] + a[2] === n,

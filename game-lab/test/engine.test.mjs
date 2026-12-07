@@ -8914,5 +8914,89 @@ section('54 v7 C4 配件數字與字（SPEC §2 C4；content C.v7.relics）：�
     ok(out.every(o => o[1] === 0 && o[2] >= 3), '全部規則開著：四支策略整趟合法', out); }
 });
 
+// 55 v7 E3：櫃檯箱子的唱片照這一輪客人的主打星壓成偏科版本（content C.v7.decks.shopKeep；engine v7ShopKept）。開關用 content 的拷貝指定，不看出貨值開著還是關著。
+section('55 v7 E3 櫃檯箱子照這一輪的主打星壓（C.v7.decks.shopKeep）：關著＝卡池原星、開著＝主打軸＝這一輪的目標星／其他軸 ≤off、from 之前的輪不壓、只管箱子（特價箱不壓）、買到的＝架上那個版本（run.plus 的 keep 項）、價錢照原卡、賣掉就清、不取亂數不改 run、a3 沒開不壓、check-content 擋壞形狀、整趟合法', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x));
+  const withSK = sk => Object.assign({}, V7K, { v7: Object.assign({}, V7K.v7, { decks: Object.assign({}, V7K.v7.decks, sk === undefined ? {} : { shopKeep: sk }) }) });
+  const KON = withSK({ on: true, from: 6 }), KOFF = withSK({ on: false, from: 6 }), KNONE = (() => { const k = withSK(); k.v7.decks = Object.assign({}, k.v7.decks); delete k.v7.decks.shopKeep; return k; })(), K1 = withSK({ on: true, from: 1 });
+  const ALL = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'c1', 'c2', 'c3', 'c4'];
+  // 打到第 maxPos 位打完、走到下一位開打前（可以逛櫃檯的那一刻）
+  const upTo = (sk, K, maxPos, v7) => {
+    const x = v7Play(sk, v7 || ALL, maxPos, 'v7readerH', null, K), r = x.r;
+    for (let g = 0; g < 40 && !r.over && r.pending; g++) { const st = EN.nextStep(r), ch = st === 'level' || st === 'retry' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {}); if (!EN.choose(r, K, ch).ok) break; }
+    for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch);
+    if (r.lineupDue && EN.runPolicy(r, K)) EN.choose(r, K, EN.runPolicy(r, K));
+    return r;
+  };
+  const shelf = r => Object.keys(r.shop.bins).flatMap(k => r.shop.bins[k].map(id => [k, id]));
+  const D = KON.v7.decks, rowAt = p => D.main.find(x => !x[0] || p <= x[0]);
+  let n = 0, shapeBad = 0, mainBad = 0, hiN = 0, loN = 0, same = 0, pure = 0, offNull = 0, noneNull = 0, runs = 0, first = null;
+  for (let s = 0; s < (QUICK ? 6 : 16); s++) for (const mp of [5, 10, 15]) {
+    const r = upTo('e3-sk-' + s, KON, mp); if (r.over || r.pos !== mp + 1 || !EN.canShop(r)) continue;
+    runs++; const row = rowAt(r.pos), before = J(r), rng0 = J(r.rng);
+    const rOff = Object.assign(cl(r), { v7: EN.v7Of(KOFF, { v7: ALL }) }), rNone = Object.assign(cl(r), { v7: EN.v7Of(KNONE, { v7: ALL }) });
+    for (const [, id] of shelf(r)) {
+      const c = KON.cards[id], k = EN.v7ShopKept(r, KON, id), m = EN.backOf(c), v = EN.v7Card(KON, r, id);
+      n++;
+      const want = a => (a === m ? null : Math.min(c[a], D.off));
+      const eff = k || { c: c.c, o: c.o, h: c.h };
+      if (ATTRS.some(a => a !== m && eff[a] !== want(a))) { shapeBad++; first = first || { id, c: [c.c, c.o, c.h], k, m }; }
+      if (!(eff[m] === row[1] || eff[m] === row[2])) { mainBad++; first = first || { id, k, row }; }
+      if (eff[m] === row[2] && row[2] > row[1]) hiN++; else if (row[2] > row[1]) loN++;
+      if (J(EN.v7ShopKept(r, KON, id)) === J(k) && ATTRS.every(a => v[a] === eff[a]) && (!k || v.kept === true)) same++;
+      if (EN.v7ShopKept(rOff, KOFF, id) === null && J(EN.v7Card(KOFF, rOff, id)) === J(c)) offNull++;   // 讀的是這一趟的快照（run.v7），所以換快照、不是換 content
+      if (EN.v7ShopKept(rNone, KNONE, id) === null) noneNull++;
+    }
+    if (J(r) === before && J(r.rng) === rng0) pure++;
+  }
+  ok(runs >= 12 && n >= 300 && shapeBad === 0 && mainBad === 0, '開著：架上每一張＝主打軸（最高軸，並列照牌的雜湊）壓到這一輪的目標星、其他軸 min(原星, off)', first || { runs, n });
+  ok(hiN > 0 && loN > 0, '目標星最低＜最高的那幾輪：兩種都有（照雜湊分）', { hiN, loN });
+  ok(same === n && pure === runs, '純函式：同一張問兩次一樣、v7Card＝那個版本、不改 run、不取亂數', { same, n, pure, runs });
+  ok(offNull === n && noneNull === n, 'on false／沒有這個鍵＝null（櫃檯照卡池原星）', { offNull, noneNull, n });
+  // ---- from：第 1 輪不壓（from 6）；from 1＝第 1 輪就壓 ----
+  { const r = v7Run('e3-sk-r1', ALL, undefined); EN.choose(r, KON, EN.bargainPolicy(r, KON));
+    const r6 = Object.assign(cl(r), { v7: EN.v7Of(KON, { v7: ALL }) }), r1 = Object.assign(cl(r), { v7: EN.v7Of(K1, { v7: ALL }) }), ids = shelf(r).map(x => x[1]);
+    ok(r.pos === 1 && ids.length >= 10 && ids.every(id => EN.v7ShopKept(r6, KON, id) === null), 'from 6：第 1 輪的架上照卡池原星');
+    ok(ids.filter(id => EN.v7ShopKept(r1, K1, id)).length >= ids.length / 2 && ids.every(id => { const k = EN.v7ShopKept(r1, K1, id), c = K1.cards[id], m = EN.backOf(c); return !k || (k[m] >= D.main[0][1] && k[m] <= D.main[0][2]); }), 'from 1：第 1 輪就壓（目標星照第 1–5 位那一段）');
+    const bg = (r.shop.bargain || []).filter(id => KON.cards[id]);
+    ok(bg.length >= 1 && bg.every(id => EN.v7ShopKept(r1, K1, id) === null), '特價箱不壓（只管箱子）', bg.length);
+    const rNo = Object.assign(cl(r), { v7: EN.v7Of(K1, { v7: ALL.filter(x => x !== 'a3') }) });
+    ok(ids.every(id => EN.v7ShopKept(rNo, K1, id) === null && EN.v7ShopKept(Object.assign(cl(r), { v7: undefined }), K1, id) === null), 'a3 沒開、沒有快照＝不壓'); }
+  // ---- 買：買到的＝架上那個版本（run.plus keep）、價錢照原卡、對決裡的星數對、賣掉就清；關著買＝不寫 ----
+  { let buys = 0, okKeep = 0, okPrice = 0, okDuel = 0, okSold = 0, offBuys = 0, offClean = 0;
+    for (let s = 0; s < (QUICK ? 8 : 24); s++) for (const [K, on] of [[KON, true], [KOFF, false]]) {
+      const r = upTo('e3-buy-' + s, K, 5); if (r.over || !EN.canShop(r)) continue;
+      r.money = 99999;
+      const pick = shelf(r).find(([, id]) => !r.bag.includes(id) && (!on || EN.v7ShopKept(r, K, id))); if (!pick) continue;
+      const [key, id] = pick, k = on ? EN.v7ShopKept(r, K, id) : null, m0 = r.money, c = K.cards[id];
+      const x = EN.choose(r, K, { type: 'buy', key, cardId: id }); if (!x.ok) continue;
+      if (!on) { offBuys++; if (!EN.plusOf(r, id) && !x.effects.some(e => e.keepCard)) offClean++; continue; }
+      buys++;
+      const pl = EN.plusOf(r, id), v = EN.v7Card(K, r, id);
+      if (pl && pl.keep === 1 && ATTRS.every(a => c[a] + pl[a] === k[a] && v[a] === k[a]) && x.effects.some(e => e.keepCard === id && e.c === k.c && e.o === k.o && e.h === k.h)) okKeep++;
+      if (m0 - r.money === EN.priceOf(K, id)) okPrice++;
+      const pd = EN.playerDef(K, r), inBag = (pd.bag || []).find(y => y && y.id === id) || null;
+      if (inBag && ATTRS.every(a => EN.star(inBag, a) === k[a])) okDuel++;
+      const j = cl(r); if (J(EN.v7Card(K, j, id)) === J(v)) { const sv = EN.choose(r, K, { type: 'sell', cardId: id }); if (sv.ok && !EN.plusOf(r, id)) okSold++; else if (!sv.ok) okSold++; }
+    }
+    ok(buys >= 6 && okKeep === buys, '買到的＝架上那個版本：run.plus 的 keep 項、事件 keepCard、v7Card 一樣', { buys, okKeep });
+    ok(okPrice === buys, '價錢照卡池原卡（priceOf）', { buys, okPrice });
+    ok(okDuel === buys && okSold === buys, '對決裡拿到的就是那個版本；存讀檔一樣；賣掉那筆 keep 清掉', { buys, okDuel, okSold });
+    ok(offBuys >= 6 && offClean === offBuys, '關著：買了不寫 run.plus、沒有 keepCard 事件', { offBuys, offClean }); }
+  // ---- 關著＝整趟逐手跟「沒有這個鍵」一樣；開著整趟合法、真的買到壓過的 ----
+  { const a = v7Play('e3-sk-eq', ALL, 12, 'v7readerH', null, KOFF), b = v7Play('e3-sk-eq', ALL, 12, 'v7readerH', null, KNONE);
+    const strip = r => { const j = cl(r); delete j.v7.decks.shopKeep; return J(j); };
+    ok(a.bad === 0 && a.fights === b.fights && strip(a.r) === strip(b.r), 'on false＝沒有這個鍵（整趟逐欄相同，只差快照裡那個鍵）', { a: a.fights, b: b.fights });
+    let kept = 0, fights = 0, bad = 0;
+    for (let s = 0; s < (QUICK ? 3 : 8); s++) for (const p of ['v7readerH', 'novice']) { const x = v7Play('e3-sk-run-' + s, ALL, 20, p, null, KON); bad += x.bad; fights += x.fights; kept += x.r.stats.bought.filter(id => x.r.bag.includes(id) && EN.plusOf(x.r, id) && EN.plusOf(x.r, id).keep).length; }
+    ok(bad === 0 && fights >= 60 && kept >= 1, '開著：整趟每一步都合法，包包裡有櫃檯買來壓過的牌', { bad, fights, kept }); }
+  // ---- check-content ----
+  { const base = v7Problems(KON, EN).length;
+    const bads = [{ on: 1, from: 6 }, { on: true, from: 7 }, { on: true, from: 0 }, { on: true }, { on: true, from: 6, x: 1 }, true];
+    ok(base === 0 && v7Problems(KOFF, EN).length === 0 && v7Problems(KNONE, EN).length === 0, 'check-content：開、關、沒給都過', base);
+    ok(bads.every(b => v7Problems(withSK(b), EN).length >= 1), 'check-content：壞形狀都擋（on 不是布林、from 不是某一輪第一位、少鍵、多鍵、不是物件）', bads.map(b => v7Problems(withSK(b), EN).length)); }
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }

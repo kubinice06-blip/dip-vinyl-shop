@@ -124,6 +124,11 @@
 //       lu＝上場制那幾輪每位第一場：n 場、cards 上場張數和、two4「兩軸以上 ≥4 星」張數和、hist[k]（T9）；worn 上場那幾張裡聽膩的張數和、wHist[k] 同時聽膩 k 張的位數、layers 聽膩層數和（S1b 耐聽 v7 版）；
 //       wear＝{runs 趟數, worn 有聽膩過的趟數, p25／median／p75 第一次聽膩在第幾位（開打時包包裡第一次有聽膩的牌）, by10／by25 到第 10／25 位以前就聽膩過的趟數}；
 //       t7＝{pol, any／none{hands, changed}, by:{配件:{hands, changed}}}：帶著配件的手，拿掉那一件（any＝任一件；none＝全拿掉）之後 --v7t7 那支策略出的顏色變了幾手（在拷貝上算）
+//       E3（T12 買唱片還有沒有用）：每段多 posN（首戰到過幾位）、play{來源: 幾手}＝出的那張是哪來的、lu.src{來源: 幾張}＝上場那幾張是哪來的、
+//         buy{shop 櫃檯箱子買幾張, shopSpent 花多少, radio／radioSpent 收音機, loot 領獎拿幾張, other 攤位等, sold 賣掉幾張}（照買的那時在第幾位分段）。
+//         來源（report.v7stats.src）：start 開局牌（第 1 位開打前就在包包裡的）／shop 櫃檯箱子買的／radio 收音機／loot 領獎拿的／other 其他
+//     --v7lite               手型統計照記、但不跑對照策略（每手六支對照、T7、每場同場對打）：快很多；T1／T3 第三格／T4／T7 量不到（rulers 那幾列印「—」），深度、T2、T9、耐聽、T11、T12 照量。
+//                            每一趟的結果跟不加這個旗標逐手相同（那幾樣只在拷貝上算）。report.v7stats.lite＝true
 //     新策略（engine policies）：v7readerH／v7reader／v7safe／v7back（--policies 點名才跑；不在預設清單裡）
 //   --hpx            v6 第 2 段：JSON 每格多 hpx（首戰開打時聲望滿的比例／平均剩幾成〔分段〕、打贏回多少、冬瓜茶每杯實回／洗唱片、耐聽分段、第一次聽膩在第幾位）；scratchpad v6/s2/design.md
 //   --lineupFrom k   上場制從第 k 位那一輪起（newRun lineupFrom；沒給＝content 的 from 11，--safety＝新帳號第一趟 firstRunFrom 11）　--bench n＝每趟替補格（newRun lineupBonus＝樂歷 Lv3；配件側袋另 +1）
@@ -301,6 +306,9 @@ const V7_EFF = EN.v7Of(C, { v7: V7_WANT });                             // 這�
 if (V7_ARG != null && V7_ARG !== 'off' && !V7_EFF) { console.error('--v7 ' + V7_ARG + '：content 的 C.v7.on 關著（或沒有 C.v7），開不了'); process.exit(2); }
 const V7_STATS = !!V7_EFF || argv.includes('--v7stats');
 const V7_T7POL = arg('v7t7', 'v7reader');
+// --v7lite（E3）：手型統計照記，但不跑對照策略（每手六支對照、T7 拿掉配件、每場同場對打）＝快很多；T1／T3 第三格／T4／T7 那幾列量不到，深度、T2、T9、耐聽、T12 照量。
+//   不取亂數、不改狀態（那幾樣本來就只在拷貝上算），所以每一趟的結果跟不加這個旗標逐手相同
+const V7_LITE = argv.includes('--v7lite');
 // --v7pol lu=0,bag=0,shop=0（量測用的對照：把 v7 的上場整組挑／包包強度／買唱片門檻各自退回舊算法；沒給＝不動；engine _v7Pol）、--v7look k,g（規劃休息的兩個係數；engine _v7Look）
 const V7_POLARG = arg('v7pol', null), V7_LOOKARG = arg('v7look', null);
 if (V7_POLARG) for (const kv of V7_POLARG.split(',')) { const [k, x] = kv.split('='); if (!EN._v7Pol || !(k in EN._v7Pol)) { console.error('--v7pol lu=0|1,bag=0|1,shop=0|1'); process.exit(2); } EN._v7Pol[k] = x !== '0'; }
@@ -483,6 +491,10 @@ const v7Band = d => V7_BANDS.findIndex(([a, b]) => d >= a && d <= b);
 const V7_PROBES = ['v7readerH', 'v7reader', 'v7safe', 'v7back', 'formula', 'novice'];
 const V7_PAIRS = []; for (let i = 0; i < V7_PROBES.length; i++) for (let j = i + 1; j < V7_PROBES.length; j++) V7_PAIRS.push([V7_PROBES[i], V7_PROBES[j]]);
 const zN = n => new Array(n).fill(0), ATTRS = EN.ATTRS;
+// T12（E3；買唱片還有沒有用）：每張牌的來源。start＝開局牌（老闆送的、特價箱挑的、序章男子那張：第 1 位開打前就在包包裡的）、shop＝櫃檯箱子買的、
+//   radio＝收音機那張、loot＝領獎拿的（戰利品列、藏家寶箱）、other＝其他（攤位、選秀、切磋）。離開包包（賣掉、交還）就忘記，再拿到照那時的來源算
+const V7_SRC = ['start', 'shop', 'radio', 'loot', 'other'];
+const v7SrcZero = () => Object.fromEntries(V7_SRC.map(k => [k, 0]));
 const v7hBand = () => ({ hands: 0, eN: zN(5), eCol: zN(4), eAce: 0, safe: 0, safe4: 0, safeWin4: 0,
   pCol: { 3: zN(4), 4: zN(4), 5: zN(4) }, pBack: zN(4), pCards: zN(7), pAce: 0, rest: 0,
   act: { c: 0, o: 0, h: 0, ace: 0, apex: 0, inSafe: 0, back: 0 },
@@ -490,7 +502,8 @@ const v7hBand = () => ({ hands: 0, eN: zN(5), eCol: zN(4), eAce: 0, safe: 0, saf
     diff: Object.fromEntries(V7_PAIRS.map(([a, b]) => [a + '|' + b, { attr: 0, act: 0 }])) },
   fights: 0, wins: 0, fHands: 0, hHist: zN(7), r6: 0, bar: 0, ko: 0, koCounter: 0, eHp: 0, cHit: 0, cDmg: 0, pHit: 0, pDmg: 0,
   same: Object.fromEntries(V7_PROBES.map(k => [k, { fights: 0, wins: 0, hands: 0, bar: 0 }])),
-  lu: { n: 0, cards: 0, two4: 0, hist: zN(7), worn: 0, wHist: zN(8), layers: 0 } });
+  lu: { n: 0, cards: 0, two4: 0, hist: zN(7), worn: 0, wHist: zN(8), layers: 0, src: v7SrcZero() },
+  posN: 0, play: v7SrcZero(), buy: { shop: 0, shopSpent: 0, radio: 0, radioSpent: 0, loot: 0, other: 0, sold: 0 } });
 const v7hZero = () => ({ b: V7_BANDS.map(v7hBand), t7: { pol: V7_T7POL, any: { hands: 0, changed: 0 }, none: { hands: 0, changed: 0 }, by: {} }, wear: { runs: 0, fw: [] } });
 const v7ActKey = a => (!a ? '-' : a.ace ? 'A' : a.i + a.attr);
 // HS＝{ H: 這一格的 v7h 累計, d: 第幾位, mem: {對照策略: 它自己的 mem} }
@@ -514,6 +527,8 @@ function v7HandRec(HS, duel, act, K) {
   if (act.ace) B.act.ace++; if (act.apex) B.act.apex++; if (ax) B.act[ax]++;
   if (ax && F.includes(ax)) B.act.inSafe++;
   if (!act.ace && hand[act.i] && EN.backOf(hand[act.i]) === ax) B.act.back++;
+  if (HS.src && !act.ace && hand[act.i]) { const k = HS.src.get(hand[act.i].id); B.play[k || 'other']++; }   // T12：這一手出的那張是哪來的
+  if (V7_LITE) return;
   // 對照策略：同一個局面各出什麼
   const P = B.probe, got = {};
   for (const k of V7_PROBES) { const a = EN.policies[k](duel, null, HS.mem[k] || (HS.mem[k] = {}), K); got[k] = { attr: axisOf(a), key: v7ActKey(a) }; }
@@ -541,6 +556,7 @@ function v7FightRec(H, d, duel) {
 }
 // T1 同場對照：這一場開打的那個局面，拷貝一份給每支對照策略各打完一次（同一位客人、同一副牌、同一個對決種子、你同樣的聲望與配件）；不動真的那一場、不取亂數
 function v7SameRec(HS, duel, K) {
+  if (V7_LITE) return;
   const b = v7Band(HS.d); if (b < 0) return;
   const S = HS.H.b[b].same;
   for (const k of V7_PROBES) {
@@ -550,10 +566,11 @@ function v7SameRec(HS, duel, K) {
   }
 }
 // T9：上場制那幾輪，這一位上場那幾張裡「兩軸以上 ≥4 星」幾張（原卡＋重壓的加星；不算聽膩）
-function v7LuRec(H, d, run) {
+function v7LuRec(H, d, run, SRC) {
   if (!(EN.lineupOn(run) && EN.luRound(run))) return;
   const b = v7Band(d); if (b < 0) return;
   const L = H.b[b].lu, ids = EN.lineupOf(run, C);
+  if (SRC) for (const id of ids) L.src[SRC.get(id) || 'other']++;   // T12：上場那幾張各是哪來的
   const two = ids.filter(id => { const c = EN.pressCopy(C.cards[id], EN.plusOf(run, id), 5); return !!c && ATTRS.filter(a => EN.star(c, a) >= 4).length >= 2; }).length;
   L.n++; L.cards += ids.length; L.two4 += two; L.hist[Math.min(6, two)]++;
   // S1b 耐聽 v7 版的量尺：這一位開打時，上場那幾張裡聽膩（≥1 層）的有幾張（同時聽膩）、層數和
@@ -696,6 +713,11 @@ function runOnce(pol, flow, i, A, X) {
   const NSX = NS_ON ? { s30: null, df: { coffee: 0, sorghum: 0 }, pen: 0 } : null;
   const V7H = A.v7h ? { H: A.v7h, d: 0, mem: {}, fw: false } : null;    // v7 手型統計（對照策略各自的 mem 跟著這一趟）
   if (V7H) A.v7h.wear.runs++;
+  // T12（E3）：每張牌的來源（V7_SRC）。srcTag(k)＝包包裡還沒記過的牌記成 k、離開包包的忘掉；回這次新記了幾張。只記不改狀態、不取亂數
+  const SRC = V7H ? new Map() : null;
+  const srcTag = k => { if (!SRC) return 0; const bag = new Set(run.bag); let n = 0; for (const id of [...SRC.keys()]) if (!bag.has(id)) SRC.delete(id); for (const id of run.bag) if (!SRC.has(id)) { SRC.set(id, k); n++; } return n; };
+  const srcBuy = () => { const b = V7H ? v7Band(run.pos) : -1; return b >= 0 ? V7H.H.b[b].buy : null; };
+  if (V7H) { V7H.src = SRC; srcTag('start'); }
   const HX = A.hx || null; let hxFirstWorn = null;                     // v6 第 2 段 --hpx   // 第 I 波 I-3b：第 30 位上場五張的主打軸星（M2）、喝著飲料打的場、高粱多扣幾次
   for (let guard = 0; ; guard++) {
     if (guard > 40 * CAP + 400) throw new Error('runaway run ' + seedKey + ' ' + pol + ' ' + flow);
@@ -706,6 +728,7 @@ function runOnce(pol, flow, i, A, X) {
     if (EN.canBargainPick(run) && !run.pending) {
       const ch = EN.bargainPolicy(run, C); ok(EN.choose(run, C, ch), 'bargainPick', ch);
       if (flow === 'bare') { const drop = C.enemies[MAN].drop; if (drop && !run.bag.includes(drop)) run.bag.push(drop); }   // bare：包包＝禮物 4＋特價 3＋男子那張
+      srcTag('start');
       continue;
     }
     const step = EN.nextStep(run);
@@ -714,6 +737,7 @@ function runOnce(pol, flow, i, A, X) {
       const hx0 = HX && ch && ch.type === 'stallAct' && ch.act === 'drink' ? { hp: run.hp, mx: run.maxHp, w: run.wear ? JSON.stringify(run.wear) : '' } : null;
       ok(EN.choose(run, C, ch), 'cPolicy ' + step, ch);
       if (hx0) { const k = ch.kind || 'tea', D = HX.dr[k] || (HX.dr[k] = { n: 0, hp: 0, zero: 0, full: 0, wear: 0 }); D.n++; D.hp += run.hp - hx0.hp; if (run.hp === hx0.hp) D.zero++; if (hx0.hp >= hx0.mx) D.full++; if ((run.wear ? JSON.stringify(run.wear) : '') !== hx0.w) D.wear++; }
+      { const B = srcBuy(), n = srcTag('other'); if (B) B.other += n; }
       continue;
     }
     if (step === 'reward') {
@@ -723,7 +747,9 @@ function runOnce(pol, flow, i, A, X) {
       if (flow === 'cards' && ch.type === 'relic') ch = { type: 'skip' };
       if (flow === 'relics' && ch.type === 'take') ch = p.need === 'cardOrRelic' && !p.relicDone ? (EN.runPolicy(run, C, { preferRelic: true })) : { type: 'skip' };
       if (flow === 'relics' && ch.type === 'take') ch = { type: 'skip' };
-      ok(EN.choose(run, C, ch), 'runPolicy', ch); continue;
+      ok(EN.choose(run, C, ch), 'runPolicy', ch);
+      { const B = srcBuy(), n = srcTag(lastReached < 1 ? 'start' : 'loot'); if (B && lastReached >= 1) B.loot += n; }   // 第 1 位開打前拿到的（序章男子那張）算開局牌
+      continue;
     }
     if (step === 'level' || step === 'retry') {
       if (step === 'retry' && run.pending.free && manTries >= 30) { lostMan = true; break; }
@@ -760,12 +786,16 @@ function runOnce(pol, flow, i, A, X) {
     }
     if (LU && step === 'fight') luPrep(run, A.lu, LU);                  // 第 I 波 I-2：lineupDue（沒攤位、中繼點）先挑上場（切磋也用這一輪上場那幾張）
     if (SPX && step === 'fight' && flow !== 'bare') sparStep(run, pol, A.sp, SPX);   // 切磋（--enc on）：主線客人推門之前；bare＝V3 對照不打
+    if (SRC) { const B = srcBuy(), n = srcTag(lastReached < 1 ? 'start' : 'other'); if (B && lastReached >= 1) B.other += n; }
     if (flow === 'smart' && EN.canShop(run)) for (const ch of EN.shopPolicy(BROWSE < 16 ? browseView(run) : run, C, 'smart', NO_THIN ? { thin: false } : undefined)) {
-      const r = EN.choose(run, C, ch); ok(r, 'shopPolicy', ch);
+      const m0 = run.money, r = EN.choose(run, C, ch); ok(r, 'shopPolicy', ch);
+      if (SRC) { const B = srcBuy(), n = srcTag('shop'); if (B) { if (ch.type === 'buy') { B.shop += n; B.shopSpent += m0 - run.money; } else if (ch.type === 'sell') B.sold++; } }
       for (const e of r.effects) if (e.reclaim) EP.reclaim[e.reclaim]++;
       if (ch.type === 'buy') { if (LS) { LS.buy++; if (ch.key === 'feature') LS.buyF++; } if (WS && wantSet.has(ch.cardId)) WS.bought++; }
     }
-    if (flow === 'smart' && EN.canShop(run)) radioSmart(run, RADIO);
+    { const rb0 = RADIO.bought, rs0 = RADIO.spent;
+      if (flow === 'smart' && EN.canShop(run)) radioSmart(run, RADIO);
+      if (SRC) { const B = srcBuy(); srcTag('radio'); if (B && RADIO.bought > rb0) { B.radio += RADIO.bought - rb0; B.radioSpent += RADIO.spent - rs0; } } }
     if (LU && step === 'fight') luPrep(run, A.lu, LU);                  // 第 I 波 I-2：新拿到的換上場、替補照這一位主屬性換
     if (NSX && step === 'fight' && run.pos === 30 && !NSX.s30) {        // 第 I 波 I-3b M2：第 30 位開打前，上場那幾張的主打軸星數（原卡／重壓後／再算聽膩）
       const L = EN.lineupOf(run, C), top = c => c ? EN.star(c, EN.topAttr(c)) : 0, av = f => L.length ? L.reduce((t, id) => t + f(id), 0) / L.length : 0;
@@ -783,7 +813,7 @@ function runOnce(pol, flow, i, A, X) {
     const f = EN.startFight(run, C, APEX ? { apex: true } : APEX0 ? { apex: false } : {});
     if (TR && f) TR.push(['f', d, f.duel.e.hkey >>> 0]);
     if (!f) throw new Error('startFight null at ' + d);
-    if (V7H && !prologue) { V7H.d = d; if (att === 0) { v7LuRec(V7H.H, d, run); v7WearRec(V7H, d, run); } v7SameRec(V7H, f.duel, C); }
+    if (V7H && !prologue) { V7H.d = d; if (att === 0) { srcTag(lastReached <= 1 && d === 1 ? 'start' : 'other'); const b7 = v7Band(d); if (b7 >= 0) V7H.H.b[b7].posN++; v7LuRec(V7H.H, d, run, SRC); v7WearRec(V7H, d, run); } v7SameRec(V7H, f.duel, C); }
     const duel = play(f.duel, pol, R, mem, undefined, V7H && !prologue ? V7H : undefined), hands = duel.stats.hands, by = duel.over.by;
     if (V7H && !prologue) v7FightRec(V7H.H, d, duel);
     if (NSX && duel.p.drink && NSX.df[duel.p.drink] != null) { NSX.df[duel.p.drink]++; NSX.pen += duel.stats.drinkPen | 0; }   // 第 I 波 I-3b
@@ -1446,7 +1476,7 @@ if (RET_REP) report.returning = RET_REP;
 if (RET_RELICS) console.log('\n老玩家（--returning）：不打序章、帶 ' + RET_RELICS.join('、') + ' 開局');
 if (RET_PREV) console.log('\n老玩家（--returning prev）：每一趟先照新帳號打一趟（不記），再開第二趟（不打序章）、從上一趟的配件挑 ' + RET_K + ' 件帶；下面是第二趟的數字');
 if (V7_EFF) report.v7 = { arg: V7_ARG, rules: Object.keys(V7_EFF.rules), impl: EN.V7_IMPL.filter(k => V7_EFF.rules[k]), cfg: V7_EFF };   // v7：有規則生效才多這個鍵（--v7 off＝JSON 跟沒有 v7 之前逐位元相同）
-if (V7_STATS) report.v7stats = { bands: V7_BKEY, probes: V7_PROBES, t7: V7_T7POL };
+if (V7_STATS) report.v7stats = Object.assign({ bands: V7_BKEY, probes: V7_PROBES, t7: V7_T7POL, src: V7_SRC }, V7_LITE ? { lite: true } : {});
 if (V7_POLARG || V7_LOOKARG) report.v7pol = { pol: Object.assign({}, EN._v7Pol), look: Object.assign({}, EN._v7Look) };
 if (V7_EFF) console.log('\nv7（--v7 ' + (V7_ARG || '照 content') + '）：生效 ' + Object.keys(V7_EFF.rules).join('、') + '；序章那一場照舊規則');
 if (V7_STATS) console.log((V7_EFF ? '' : '\n') + 'v7 手型統計寫進 JSON 每格的 v7h（量尺表：node game-lab/dev/v7/build/rulers.mjs <json>）');

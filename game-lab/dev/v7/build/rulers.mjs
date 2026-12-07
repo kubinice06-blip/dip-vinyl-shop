@@ -40,6 +40,10 @@
 //   T8  全關＝與 main 逐位元相同（t8.sh）。
 //   T9  上場五張裡「兩軸以上 ≥4 星」的張數，平均 ≤2（v7readerH 那一格、上場制那幾輪）。
 //   T10 拿掉一條牆時 v7safe 與 v7readerH 的第 6–15 位同場勝率（--wall；記錄）。
+//   T11（E3；深度）  v7readerH 整趟深度：中位落在第 30–42 位、走到第 50 位 ≤25%、走到第 100 位 ≤2%（要跑到 --cap ≥101 才判）；另列各策略深度中位。
+//   T12（E3；買唱片還有沒有用）  v7readerH 那一格：上場那幾張與實際出的牌各是哪來的（開局牌／櫃檯買的／收音機／戰利品／其他），第 6–15 位、第 16–25 位各佔幾成；
+//       一趟在櫃檯箱子買幾張、花多少。判定：第 16–25 位櫃檯買的佔上場 ≥10%，而且（有給 --off）買唱片次數 ≥ 現況的一半。
+//       --off <json>＝現況那把尺（sim --v7 off --v7stats [--v7lite] 的 JSON；拿「會讀的」thoughtful 那一格，沒有就 v7readerH 那一格）
 //   耐聽（S1b；SPEC §2 B2「到第 25 位上場五張同時聽膩 ≤2 張」）：v7readerH 那一格、上場制那幾輪每位第一場開打時，上場那幾張裡聽膩的張數；
 //       判定＝第 6–25 位裡同時聽膩 ≥3 張的位數 ≤5%（95% 的位數守得住 ≤2 張）；另列第一次聽膩在第幾位（v7h.wear）。
 import fs from 'fs';
@@ -51,14 +55,14 @@ import { spawnSync } from 'child_process';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LAB = path.resolve(HERE, '../../..');
 const argv = process.argv.slice(2);
-const FLAGS1 = ['base', 'json', 'v7', 'n', 'cap', 'policies', 'out', 'patch', 'tag', 'flow'];   // 帶一個值的旗標
+const FLAGS1 = ['base', 'json', 'v7', 'n', 'cap', 'policies', 'out', 'patch', 'tag', 'flow', 'i0', 'v7look', 'off'];   // 帶一個值的旗標
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] != null ? argv[i + 1] : d; };
 const has = k => argv.includes('--' + k);
 const walls = [], files = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === '--wall') { const v = argv[++i] || '', k = v.indexOf('='); if (k <= 0) { console.error('--wall 名字=json'); process.exit(2); } walls.push([v.slice(0, k), v.slice(k + 1)]); }
-  else if (a.startsWith('--')) { if (FLAGS1.includes(a.slice(2))) i++; else if (!['run', 't8', 'help'].includes(a.slice(2))) { console.error('不認得的旗標 ' + a + '（用法見檔頭）'); process.exit(2); } }
+  else if (a.startsWith('--')) { if (FLAGS1.includes(a.slice(2))) i++; else if (!['run', 't8', 'help', 'lite'].includes(a.slice(2))) { console.error('不認得的旗標 ' + a + '（用法見檔頭）'); process.exit(2); } }
   else files.push(a);
 }
 if (has('help') || (!files.length && !has('run') && !opt('base', null))) {
@@ -74,13 +78,16 @@ if (has('run')) {
   const out = opt('out', path.join(os.tmpdir(), 'dip-v7-rulers'));
   fs.mkdirSync(out, { recursive: true });
   const patch = opt('patch', null);
-  const tag = (opt('tag', null) || v7 || 'content').replace(/[^a-z0-9]+/gi, '-'), jf = path.join(out, 'v7-' + tag + '-n' + n + (cap ? '-cap' + cap : '') + '.json');
+  const tag = (opt('tag', null) || v7 || 'content').replace(/[^a-z0-9]+/gi, '-'), jf = path.join(out, 'v7-' + tag + '-n' + n + (cap ? '-cap' + cap : '') + (opt('i0', null) ? '-i' + opt('i0') : '') + '.json');
   const E = (await import('module')).createRequire(import.meta.url)(path.join(LAB, 'engine.js')), C = (await import('module')).createRequire(import.meta.url)(path.join(LAB, 'content.js'));
   const eff = E.v7Of(C, { v7: v7 == null ? undefined : E.v7Parse(v7) });
   const args = [path.join(LAB, 'sim.mjs'), '--n', String(n), '--mode', 'runs', '--flows', FLOW, '--gate', FLOW, '--policies', pols, '--json', jf];
   if (cap) args.push('--cap', cap);
   if (patch) args.push('--patch', patch);
   if (v7 != null) args.push('--v7', v7);
+  if (opt('i0', null)) args.push('--i0', opt('i0'));                       // E3：換一批種子（sim5-<i0>…）
+  if (opt('v7look', null)) args.push('--v7look', opt('v7look'));           // E3：規劃休息的兩個係數
+  if (has('lite')) args.push('--v7lite');                                  // E3：不跑對照策略（只量深度、T2、T9、耐聽、T11、T12）
   if (!eff) args.push('--v7stats');
   console.error('跑 sim：node ' + args.map(a => (/[ ,]/.test(a) && !a.startsWith('/') ? JSON.stringify(a) : a)).join(' '));
   try { fs.unlinkSync(jf); } catch (_) {}
@@ -232,6 +239,40 @@ const old = miss => (miss.length ? '〔舊規則下〕' : '');
     verdict(miss, ge3 == null ? null : ge3 <= 5 + 1e-9, '這一格沒有走到上場制那幾輪或 JSON 沒有 wHist'));
   if (out.wear.byBand) detail.push('耐聽分段（' + (LABEL[PRIME] || PRIME) + '）' + primeNote + '：' + Object.entries(out.wear.byBand).filter(([, v]) => v).map(([k, v]) => '第 ' + k + ' 位 平均 ' + f2(v.avg) + ' 張、≥3 張 ' + P(v.ge3) + '（' + v.n + ' 位）').join('；')
     + (W ? '；第一次聽膩：' + W.worn + '／' + W.runs + ' 趟有聽膩過，第 ' + W.p25 + '／' + W.median + '／' + W.p75 + ' 位（25／50／75 分位），到第 10 位以前 ' + P(pc(W.by10, W.runs)) + '、到第 25 位以前 ' + P(pc(W.by25, W.runs)) : ''));
+}
+
+// ---------------- T11 深度（E3）----------------
+{
+  const a = cells.v7readerH, capN = main ? main.CAP | 0 : 0;
+  const med = a ? a.median : null, r50 = a ? 100 * a.reach[3] : null, r100 = a ? 100 * a.reach[4] : null;
+  out.T11 = { median: med, reach50: r50, reach100: r100, cap: capN, others: Object.fromEntries(Object.keys(cells).map(p => [p, { median: cells[p].median, mean: cells[p].mean, reach: cells[p].reach }])) };
+  const okv = a == null || capN < 101 ? null : med >= 30 && med <= 42 && r50 <= 25 + 1e-9 && r100 <= 2 + 1e-9;
+  row('T11', '看色背的整趟深度：中位／走到第 50 位／走到第 100 位', a ? '第 ' + med + ' 位／' + P(r50) + '／' + P(r100) : '—', '第 30–42 位／≤25%／≤2%', a ? (okv == null ? '量不到（--cap ' + capN + ' 不到 101）' : okv ? '過' : '不過') : '待 S1（沒有 v7readerH 的格子）');
+}
+// ---------------- T12 買唱片還有沒有用（E3）----------------
+{
+  const SRCK = ['start', 'shop', 'radio', 'loot', 'other'], SRCN = { start: '開局牌', shop: '櫃檯買的', radio: '收音機', loot: '戰利品', other: '其他' };
+  const OFFJ = opt('off', null) ? readJ(opt('off')) : null, offCells = OFFJ ? ((OFFJ.runs || {})[FLOW]) || {} : null;
+  const offCell = offCells ? (offCells.thoughtful && offCells.thoughtful.v7h ? offCells.thoughtful : offCells.v7readerH && offCells.v7readerH.v7h ? offCells.v7readerH : Object.values(offCells).find(c => c.v7h)) || null : null;
+  const offName = offCell ? Object.keys(offCells).find(k => offCells[k] === offCell) : null;
+  const shareOf = o => { const t = o ? SRCK.reduce((s, k) => s + (o[k] || 0), 0) : 0; return t ? Object.fromEntries(SRCK.map(k => [k, 100 * (o[k] || 0) / t])) : null; };
+  const t12 = cell => {
+    if (!cell || !cell.v7h || !cell.v7h.by['1-5'] || !cell.v7h.by['1-5'].buy) return null;
+    const runs = cell.v7h.wear ? cell.v7h.wear.runs : cell.n, B = ks => band(cell, ks), all = B(), a = B(B615), b = B(['16-25']), c = B(['26+']);
+    const per = (S, k) => (S && S.posN ? S.buy[k] / S.posN : null);
+    return { runs, lu615: shareOf(a && a.lu.src), lu1625: shareOf(b && b.lu.src), lu26: shareOf(c && c.lu.src), play615: shareOf(a && a.play), play1625: shareOf(b && b.play), play26: shareOf(c && c.play),
+      shopPerRun: all.buy.shop / runs, spentPerRun: all.buy.shopSpent / runs, radioPerRun: all.buy.radio / runs, radioSpentPerRun: all.buy.radioSpent / runs, lootPerRun: all.buy.loot / runs, otherPerRun: all.buy.other / runs, soldPerRun: all.buy.sold / runs,
+      shopPerPos: { '1-5': per(B(['1-5']), 'shop'), '6-15': per(a, 'shop'), '16-25': per(b, 'shop'), '26+': per(c, 'shop') }, median: cell.median };
+  };
+  const me = t12(prime), off = t12(offCell);
+  out.T12 = { cell: PRIME, v7: me, off, offCell: offName };
+  const sh = (x, k) => (x && x[k] ? P(x[k].shop) : '—');
+  const okv = me && me.lu1625 ? me.lu1625.shop >= 10 - 1e-9 && (off ? me.shopPerRun >= off.shopPerRun / 2 - 1e-9 : true) : null;
+  row('T12', '櫃檯買的唱片佔上場五張：第 6–15 位／第 16–25 位；一趟在櫃檯買幾張／花多少', me ? sh(me, 'lu615') + '／' + sh(me, 'lu1625') + '；' + f2(me.shopPerRun) + ' 張／$' + Math.round(me.spentPerRun) + (off ? '（現況 ' + f2(off.shopPerRun) + ' 張／$' + Math.round(off.spentPerRun) + '）' : '（沒給 --off）') : '—',
+    '第 16–25 位 ≥10%；買的次數 ≥ 現況一半', me ? (okv == null ? '量不到（沒走到第 16–25 位）' : okv ? '過' : '不過') : '待（JSON 沒有來源統計；sim 要 E3 之後的版本）');
+  const line = (name, x) => { if (!x) return null; const f = o => (o ? SRCK.map(k => SRCN[k] + ' ' + P(o[k])).join('、') : '—');
+    return 'T12 ' + name + '（深度中位第 ' + x.median + ' 位、' + x.runs + ' 趟）：上場那幾張 第 6–15 位〔' + f(x.lu615) + '〕、第 16–25 位〔' + f(x.lu1625) + '〕、第 26 位起〔' + f(x.lu26) + '〕；實際出的牌 第 6–15 位〔' + f(x.play615) + '〕、第 16–25 位〔' + f(x.play1625) + '〕、第 26 位起〔' + f(x.play26) + '〕；一趟：櫃檯箱子買 ' + f2(x.shopPerRun) + ' 張（$' + Math.round(x.spentPerRun) + '）、收音機 ' + f2(x.radioPerRun) + ' 張（$' + Math.round(x.radioSpentPerRun) + '）、領獎拿 ' + f2(x.lootPerRun) + ' 張、其他 ' + f2(x.otherPerRun) + ' 張、賣掉 ' + f2(x.soldPerRun) + ' 張；每位在櫃檯買幾張 第 1–5／6–15／16–25／26 位起 ' + ['1-5', '6-15', '16-25', '26+'].map(k => f2(x.shopPerPos[k])).join('／'); };
+  for (const l of [line((LABEL[PRIME] || PRIME || '') + ' v7', me), line('現況（--v7 off；' + (LABEL[offName] || offName || '') + '）', off)]) if (l) detail.push(l);
 }
 
 // ---------------- 印表 ----------------
