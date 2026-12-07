@@ -3563,9 +3563,29 @@
       luRule: '第 2 輪起挑五張上場。',
       wearRule: '出 5 次聽膩 −1 星，換輪回 3 格；',
       rest: '休息 {n} 手',
-      restRule: '上場五張：放過的那張休息 3 手。',
+      restRule: '放過的唱片休息 {n} 手。',
       handsLu: '第 2 輪起只上場五張，回第 1 輪再按',
-      backSub: '換輪每張回 3 格、整輪沒出的回滿'
+      backSub: '換輪每張回 3 格、整輪沒出的回滿',
+      // ↓ S2 畫面第一段（dev/v7/ui/PLAN.md §0-2、RULINGS.md）：他那格的色背（a1 的場才用）。backs3／2／1＝「他・」後面那幾個字；backAce＝色背上的王牌籤；
+      //   backHit…backSameLose＝打開一張牌時每張色背底下的詞（顏色看結果：engine backLook）；backSeal＝封色那一手被封的那一欄；backCut＝碳纖維刷拿掉的那一欄；
+      //   backsAria＝他那格的讀屏字（{list}＝「經典、王牌冷門（封住）、硬蕊」）；eTaste／eGrit＝點他名字跳的小框
+      backs3: '手上三張',
+      backs2: '手上兩張',
+      backs1: '最後一張',
+      backAce: '王牌',
+      backHit: '剋 −{n}',
+      backMiss: '剋不動',
+      backMaybe: '不一定',
+      backLose: '被剋',
+      backHold: '擋得住',
+      backSame: '同色',
+      backSameWin: '同色贏',
+      backSameLose: '同色輸',
+      backSeal: '封住',
+      backCut: '拿掉',
+      backsAria: '他手上：{list}',
+      eTaste: '品味 {n}：他扣到你就多扣 {n}',
+      eGrit: '底氣 {n}：他被扣時少扣 {n}'
     },
     relics: {
       fx: {
@@ -3590,7 +3610,7 @@
         brush:     { desc: '每位客人的牌組少一張。', note: '碳纖維刷：他 −1 張' },
         sleeve:    { desc: '手牌多一張。', note: '側袋：手牌 +1' }
       },
-      swap: { brush: true, sleeve: true }
+      swap: { brush: true, sleeve: false }   // S2 畫面主線裁定 1（dev/v7/ui/RULINGS.md）：側袋這一版不改效果（退回「多一張替補」）；上場五張的場拿不到第六張，「上場 5＋N 張」列下一版
     }
   };
 

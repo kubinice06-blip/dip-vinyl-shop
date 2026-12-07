@@ -1664,7 +1664,7 @@ export function gear2Problems(C, E) {
 //   arc：hp.normal／hp.boss 分段表（[到第幾位, 聲望]；位數嚴格遞增、最後一段 0、聲望 10–40 不遞減）、atk {cap 1–9、capTo ≥1、every ≥1}、heal {normal, elite, boss} 0–10 整數；
 //     late（E3，可以不給）{from 某一輪的第一位而且在聲望表最後一段, hpAdd／hpEvery, atkAdd／atkEvery, feintStep／feintMax, rhoStep／rhoMax}；
 //   rest.n 1–3；wearBack 0–5；lineupFrom＝某一輪的第一位（1、6、11…）；major.max 1–3；counter {n 1–6、pool 'all'｜配件 id 陣列、skip 配件 id 陣列}；carry 0–3；
-//   ui（畫面字的 v7 版，不進快照）：luRule／wearRule／rest／restRule／handsLu／backSub，≤30 字、數字跟 lineupFrom／C.wear.grooves／wearBack／rest.n 對得上；
+//   ui（畫面字的 v7 版，不進快照）：luRule／wearRule／rest／restRule／handsLu／backSub＋S2 畫面的鍵（白名單 UK），≤30 字、數字跟 lineupFrom／C.wear.grooves／wearBack 對得上；restRule 是 {n} 樣板（畫面套 rest.n）；
 //   relics.fx：鍵是 C.relics 的配件、值是物件、效果鍵白名單（V7_FX）與範圍；
 //   engine：v7Of 照 on／rules（總開關關掉的拷貝＝null；沒指定＝rules 開著的那幾條；'all'＝每條都在、每一節都帶到；false＝null）
 // ================================================================================================
@@ -1790,13 +1790,19 @@ export function v7Problems(C, E) {
   ok(int(V.carry, 0, 3), 'v7.carry 要是 0–3');
   // 畫面字的 v7 版（S1b）：鍵白名單、非空字串 ≤30 字（不算 {x}）、數字跟上面的設定對得上（lineupFrom 第幾輪、耐聽幾格、換輪回幾格、休息幾手）
   if (V.ui !== undefined && ok(obj(V.ui), 'v7.ui 要是物件')) {
-    const UK = ['luRule', 'wearRule', 'rest', 'restRule', 'handsLu', 'backSub'];
+    const UK = ['luRule', 'wearRule', 'rest', 'restRule', 'handsLu', 'backSub',
+      // S2 畫面第一段（dev/v7/ui/PLAN.md §0-2）：色背、色背底下的詞、點他名字的小框
+      'backs3', 'backs2', 'backs1', 'backAce', 'backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal', 'backCut', 'backsAria', 'eTaste', 'eGrit'];
     for (const k of Object.keys(V.ui)) ok(UK.includes(k), 'v7.ui：不認得的鍵 ' + k + '（只准 ' + UK.join(' ') + '）');
     for (const k of UK) ok(typeof V.ui[k] === 'string' && V.ui[k] && [...V.ui[k].replace(/\$?\{\w+\}/g, '')].length <= 30, 'v7.ui.' + k + ' 要是 ≤30 字的字串（不算 {x}）');
     const str = k => (typeof V.ui[k] === 'string' ? V.ui[k] : ''), rd = Math.floor((V.lineupFrom - 1) / per) + 1, G = (C.wear || {}).grooves;
     ok(str('luRule').includes('第 ' + rd + ' 輪') && str('handsLu').includes('第 ' + rd + ' 輪'), 'v7.ui.luRule／handsLu 要寫「第 ' + rd + ' 輪」（v7.lineupFrom ' + V.lineupFrom + '）');
     ok(str('wearRule').includes('出 ' + G + ' 次') && str('wearRule').includes('回 ' + V.wearBack + ' 格') && str('backSub').includes('回 ' + V.wearBack + ' 格'), 'v7.ui.wearRule／backSub 要寫「出 ' + G + ' 次」「回 ' + V.wearBack + ' 格」（C.wear.grooves、v7.wearBack）');
-    ok(str('rest').includes('{n}') && obj(V.rest) && str('restRule').includes('休息 ' + V.rest.n + ' 手'), 'v7.ui.rest 要有 {n}、restRule 要寫「休息 ' + (obj(V.rest) ? V.rest.n : '?') + ' 手」（v7.rest.n）');
+    ok(str('rest').includes('{n}') && obj(V.rest) && str('restRule').includes('休息 {n} 手') && !/\d/.test(str('restRule')), 'v7.ui.rest 要有 {n}、restRule 要寫「休息 {n} 手」而且不寫死數字（畫面套 v7.rest.n；RULINGS 3）');
+    ok(str('backHit').includes('{n}') && str('backsAria').includes('{list}') && str('eTaste').includes('{n}') && str('eGrit').includes('{n}'), 'v7.ui.backHit／eTaste／eGrit 要有 {n}、backsAria 要有 {list}');
+    { const W = ['backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal'].map(k => str(k));   // 色背底下的詞：不只靠顏色，九個詞的字要都不一樣；最窄 34px 的欄放得下（≤3 個字，「剋 −{n}」另算）
+      ok(new Set(W).size === W.length, 'v7.ui 色背底下的九個詞不能有兩個一樣');
+      ok(W.every((t, i) => i === 0 || [...t].length <= 3), 'v7.ui 色背底下的詞 ≤3 個字（最窄的欄 34px）'); }
   }
   if (ok(obj(V.relics) && obj(V.relics.fx), 'v7.relics.fx 要是物件')) for (const [id, f] of Object.entries(V.relics.fx)) {
     const w = 'v7.relics.fx.' + id;

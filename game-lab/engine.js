@@ -1972,6 +1972,38 @@
     return det ? { n, sure: of > 0 && hit === of, of, hit } : n;
   }
 
+  // v7 backLook(st, act, back) -> 你這一步對他某張色背的結果範圍。純函式，給畫面決定色背底下寫哪個詞、上什麼色（dev/v7/ui/RULINGS.md 第 2 條）。
+  //   act＝你這一步（要是合法的一步）；back＝view().eBacks 的一格 {a: 他那色, ace?}（ace 有給＝只算王牌／只算非王牌：王牌跟一般牌同色時要分開算）。
+  //   對公開牌單裡那一色還沒丟、沒被拿掉的每一張（跟 hitFloor 同一圈）各套一次 preview（同一個 outcome，不另外算一套）：
+  //     toE > toP＝你佔便宜（good）、toP > toE＝你吃虧（bad）、相等＝even。
+  //   回 { of 算了幾張, good, bad, even, minE（佔便宜的那幾張裡最少扣他多少；沒有＝null）, maxP（吃虧的那幾張裡最多扣你多少；沒有＝0）,
+  //        best／worst＝對你最好／最壞的那一張的結果 {kind, toE, toP, blocked}（照 toE − toP 排；of 0＝null）, rel＝'beat'（你剋他）｜'lose'（他剋你）｜'same' }。
+  //   不合法的一步、打完了、沒給顏色＝of 0。只看公開資訊（牌單、丟過的、被拿掉的、提示）：不取亂數、不改狀態、不看他這手真正出哪張（engine.test #57）。
+  function backLook(st, act, back) {
+    const out = { of: 0, good: 0, bad: 0, even: 0, minE: null, maxP: 0, best: null, worst: null, rel: null };
+    if (!st || st.over || !back || !isLegal(st, act)) return out;
+    const a = ATTRS.includes(back.a) ? back.a : ATTRS.includes(back.attr) ? back.attr : null; if (!a) return out;
+    const x0 = actPlay(st, act).attr;
+    out.rel = BEATS[x0] === a ? 'beat' : BEATS[a] === x0 ? 'lose' : 'same';
+    const E = st.e, gone = E.thrown.map(c => c.id).concat(E.cut || []), left = [];
+    for (const x of E.deckPub || []) { const k = gone.indexOf(x.id); if (k >= 0) { gone.splice(k, 1); continue; } left.push(x); }
+    const withBack = left.some(x => x.back);
+    for (const x of left) {
+      const ace = !!x.tier && (TIER_AXIS[x.tier] || topAttr(x)) === a;
+      if (withBack ? x.back !== a : (x.tier && !ace)) continue;
+      if (back.ace != null && !!back.ace !== ace) continue;
+      const r = preview(st, act, { attr: a, star: ace ? CFG.aceStar : star(x, a), ace }); if (!r) continue;
+      const e = r.toE | 0, q = r.toP | 0, one = { kind: r.kind, toE: e, toP: q, blocked: r.blocked || null };
+      out.of++;
+      if (e > q) { out.good++; if (out.minE == null || e < out.minE) out.minE = e; }
+      else if (q > e) { out.bad++; if (q > out.maxP) out.maxP = q; }
+      else out.even++;
+      if (!out.best || e - q > out.best.toE - out.best.toP || (e - q === out.best.toE - out.best.toP && e > out.best.toE)) out.best = one;
+      if (!out.worst || e - q < out.worst.toE - out.worst.toP || (e - q === out.worst.toE - out.worst.toP && q > out.worst.toP)) out.worst = one;
+    }
+    return out;
+  }
+
   function resolveTurn(st, act, opts) {
     opts = opts || {};
     if (!isLegal(st, act) || !st.plan) return [];
@@ -7455,7 +7487,7 @@
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
     V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ShopKept, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
     v7FlipCfg, v7Flip, v7AbilityOf,
-    hitFloor, restOf, restStep, luV7On, luV7Ctx, luV7Score, luV7Best, bagGainer, v7RestLook, _v7Look: V7_LOOK, _v7Pol: V7_POL };   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
+    hitFloor, backLook, restOf, restStep, luV7On, luV7Ctx, luV7Score, luV7Best, bagGainer, v7RestLook, _v7Look: V7_LOOK, _v7Pol: V7_POL };   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;
 });
