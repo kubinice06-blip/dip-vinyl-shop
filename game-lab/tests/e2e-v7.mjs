@@ -1133,6 +1133,8 @@ async function runSize(browser, w, h) {
       }
       if (want('V13c')) {
         const none1 = a1.pos === 1 && !a1.ct, none6 = a6.pos === 6 && !a6.ct;
+        // 第 1 位（第 1 輪：沒有上場列、主打籤照有）也放得下
+        const fit1 = a1.nc.length === 5 && a1.nc.every(n => n.m && /^主打/.test(n.m.tx)) && !a1.row && a1.go.b <= a1.bar.y + 0.05 && a1.bar.b <= a1.vh + 0.05;
         const c = a7.ct, chip = dOk && a7.pos === 7 && !!c && c.tx === U.counterNew && c.aria === U.counterNewAria && c.box.w >= 40 && c.box.h >= 40 && c.box.x >= 0 && c.box.y >= 0 && c.box.r <= a7.vw + 0.05 && c.box.b <= a7.vh + 0.05 && c.own && c.fs >= 11 && /v7new/.test(a7.barCls) &&
           (!a7.rl || a7.rl.r <= c.box.x + 0.5) && (!a7.bagB || a7.bagB.r <= c.box.x + 0.5);
         await tapAt(page, '.lb-bagline .v7ct');
@@ -1154,8 +1156,8 @@ async function runSize(browser, w, h) {
         await start(page, { seed: { pos: 11, hp: 60, maxHp: 60, atk: 9 } });
         const a11 = await nightLook(page);
         const at11 = a11.pos === 11 && a11.idx === 0 && !!a11.ct && a11.ct.tx === U.counterNew && a11.go.b <= a11.bar.y + 0.05 && a11.bar.b <= a11.vh + 0.05 && a11.ct.box.b <= a11.vh + 0.05;
-        record('V13c', size, none1 && none6 && chip && drawer && gone && at11 && !errs(page).length,
-          `第 1 位沒有 ${none1}、第 6 位（第 2 輪第一位）沒有 ${none6}；打完第 6 位到第 7 位 → 「${c && c.tx}」在（讀屏「${c && c.aria}」、框 ${J(c && [c.box.x, c.box.y, c.box.w, c.box.h])} ≥40×40、整個在畫面裡、點得到自己 ${c && c.own}、字級 ${c && c.fs}px、不壓到包包與配件那兩格）${chip}；` +
+        record('V13c', size, none1 && fit1 && none6 && chip && drawer && gone && at11 && !errs(page).length,
+          `第 1 位沒有 ${none1}（第 1 輪沒有上場列、主打籤五顆、一格 ${a1.nc[0].box.w}×${a1.nc[0].box.h}、「下一位」下緣 ${a1.go.b} ≤ 底欄上緣 ${a1.bar.y} ${fit1}）、第 6 位（第 2 輪第一位）沒有 ${none6}；打完第 6 位到第 7 位 → 「${c && c.tx}」在（讀屏「${c && c.aria}」、框 ${J(c && [c.box.x, c.box.y, c.box.w, c.box.h])} ≥40×40、整個在畫面裡、點得到自己 ${c && c.own}、字級 ${c && c.fs}px、不壓到包包與配件那兩格）${chip}；` +
           `點它 → 櫃檯抽屜開 ${open}、裡面 ${dr.got.length} 件＝run.shop.relics（名字與說明＝E.relicInfo：${J(dr.got.map(s => s.split('｜')[0]))}）${drawer}；關掉回來不在了（seen.counterAt＝${key}）、回標題重進也不亮 ${gone}；第 11 位（第 3 輪第一位）一進來就在 ${at11}；${errTxt(page)}`);
       }
     } catch (e) { for (const n of ['V13c', 'V13e']) if (want(n) && !results.some(r => r.n === n && r.size === size)) record(n, size, false, 'exception ' + e.message); }
