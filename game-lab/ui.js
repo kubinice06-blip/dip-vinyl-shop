@@ -3364,7 +3364,7 @@
     return n;
   }
   function createRun(o) {
-    var k = seedKey();
+    var k = o.seedKey || seedKey();                     // o.seedKey、o.runNo：試玩面板「v7」那一段指定這一趟的種子與第幾趟（色背與全關對照要同一位客人、翻面那一顆要換種子找局面）；平常沒給＝今天的、往下數
     // 種子（第二趟起；序章那一趟不挑）：只收擁有、不是頂點卡的（引擎再擋一次）；主站帶來的那張（save.bring）不用擁有，這一趟可以當種子
     var brought = o.prologue ? null : bringNow();
     var seeds = o.prologue ? [] : (o.seeds || []).filter(function (id) { return (isOwned(id) || id === brought) && E.canSeed(C, id); });
@@ -3375,7 +3375,7 @@
     //   有解鎖的派、卻挑了鎖著的（介面該擋；保險）→ 改用上次那派／第一個解鎖的派
     var un = unlockedNow(), first = !un.length;
     if (!first && un.indexOf(o.ace) < 0) o.ace = un.indexOf(save.lastAce) >= 0 ? save.lastAce : un[0];
-    var nro = { seedKey: k, runNo: nextRunNo(k), ace: o.ace, prologue: !!o.prologue, relics: o.prologue ? [] : (save.relics || []).slice(0, 3), seeds: seeds,
+    var nro = { seedKey: k, runNo: o.runNo > 0 ? o.runNo | 0 : nextRunNo(k), ace: o.ace, prologue: !!o.prologue, relics: o.prologue ? [] : (save.relics || []).slice(0, 3), seeds: seeds,
       want: (save.want || []).slice(-200) };       // 想要清單快照（SPEC-B §5.2）
     // 第 C 波（SPEC-C §3.4、§4.7、§4.8）：最遠紀錄（攤位解鎖）、寶箱保底（跨趟）、新手保底（上一趟沒到第 10 位；含新帳號第一趟；中繼點開局不給）、中繼點開局
     var from = !o.prologue && posInt(o.from) && o.from > 1 ? o.from : 0, lastRun = save.runs.length ? save.runs[save.runs.length - 1] : null;
@@ -3385,7 +3385,7 @@
     if (!from && !lastRun) nro.firstRun = true;        // 第 I 波 I-2（CONTRACT §0）：新帳號第一趟＝沒有上一趟（上場制 firstRunFrom 起；開關關著引擎不看）
     if (UI.apex && !o.prologue && lastAceIdFor(o.ace)) nro.aceId = lastAceIdFor(o.ace);   // 頂點卡試做：沿用上次挑的那張（旗標關時不加這欄）
     if (growOn() && E.aceLvsOf) { var lvs = E.aceLvsOf(C, save.aceXp || {}); if (Object.keys(lvs).length) nro.aceLvs = lvs; }   // v6 第 3 段王牌養成：這一趟開局的等級（只給 Lv2 起；沒立功過不加這欄）
-    if (V7Q != null) nro.v7 = V7Q;                     // v7（?v7=…；沒帶不加這欄＝照 C.v7）：engine newRun 快照進 run.v7，序章那一趟引擎自己不寫
+    if (o.v7 != null) nro.v7 = o.v7; else if (V7Q != null) nro.v7 = V7Q;                     // v7（?v7=…；沒帶不加這欄＝照 C.v7）：engine newRun 快照進 run.v7，序章那一趟引擎自己不寫
     if (UI.fac) nro.fac = true;                        // 第 D 波棒二（?fac=1；CONTRACT §1）：存進 run.fac（序章那場引擎自己不給；之後續玩照 run，不看網址）。旗標關時不加這欄
     // 第 D 波棒三（build3/CONTRACT §3）：派樹（?fac=1 才給；關樂歷＝{}）。沒點過樹＝{}（＝棒二的 ?fac=1）
     if (UI.fac && E.treeArgs && careerOk()) { try { nro.facTal = E.treeArgs(C, save.career, o.ace) || {}; } catch (e) { console.error(e); } }
@@ -6840,7 +6840,12 @@
   //   全走現有的除錯鉤子（__lab.jump、__lab.crowd.enc、__lab.bgm、engine jumpTo／stallSession、stalls station），不另寫遊戲邏輯。
   //   正在演序章、開頭旁白、劇情、對決的時候＝改好存檔重新整理（那些流程的計時器換畫面停不掉）；sessionStorage 記著重新整理後接著做哪一件
   var TRY_SS = 'dipGameLab_try';
-  function TK(k, o) { var U = (C && C.tryKit && C.tryKit.ui) || {}; return fill(U[k] || '', o); }
+  //   v7 的一趟（PLAN 裁定 40；N8）：舊的兩句先讀 C.v7.ui（handsLu＝b3 的一趟「第 2 輪起只上場五張…」、backSub＝b2 的一趟「換輪每張回 3 格…」），讀不到才退回 C.tryKit.ui
+  function TK(k, o) {
+    var U = (C && C.tryKit && C.tryKit.ui) || {}, V = (C && C.v7 && C.v7.ui) || null, r = save && save.run;
+    if (V && V[k] && r && r.v7 && ((k === 'handsLu' && v7r(r, 'b3')) || (k === 'backSub' && v7r(r, 'b2')))) return fill(V[k], o);
+    return fill(U[k] || '', o);
+  }
   function tryReload(act) { try { W.sessionStorage.setItem(TRY_SS, act); } catch (_) {} persist(); W.location.reload(); }
   // 試玩鈕的輪流計數（熟客講冷知識輪誰、三種來源、三件組合）＋這次按過講過的冷知識：記在 sessionStorage（從對決裡按會先重新整理，放記憶體會歸零＝一直是第一組；試玩棒實測）
   function tryMem() { var o = null; try { o = JSON.parse(W.sessionStorage.getItem(TRY_SS + '.k') || 'null'); } catch (_) { o = null; } return o && typeof o === 'object' ? o : (UI.tryMemX || {}); }
@@ -7319,6 +7324,127 @@
       nextGuest();
     });
   }
+  // ---- v7「讓對決更好玩」（畫面第四段 l；PLAN §1-l）：面板最上面一段六顆。C.v7 沒有或十一條全關＝這一段不畫。
+  //   色背直接開打（新開一趟 v7 → 第 3 位）／第 6 位挑五張上場／帶配件開打（存檔放三件 → 新的一趟 → 帶一件面板）／翻面直接看一次／v7 全關對照（同一個種子、舊規則）／休息 3 手↔2 手。
+  //   每一顆都開新的一趟（規則是開這一趟時拍進快照的；試玩：原本那一趟丟掉、不記成一趟），設狀態只走 engine（newRun、bargainPolicy、jumpTo、lineupPolicy、startFight、resolveTurn）。
+  //   正在演序章、劇情、對決＝新的一趟先開好存檔、再重新整理接著做（v7go:<哪一顆>）。
+  //   休息手數只改記憶體裡的 content（重新整理回到出貨值）：換成 2 手時連 TUNING.md §5c 那一組鍵一起換（rest.n 2、decks.main、decks.off 2、arc.late），規則卡那句的數字跟著快照走。
+  var TRY_V7_R2 = { main: [[5, 4, 5], [0, 6, 6]], off: 2, late: { from: 26, atkAdd: 3, atkEvery: 5, feintStep: 0.04, feintMax: 0.4 } };
+  var TRY_V7_RELICS = ['boost_c', 'dustcover', 'monitor'];
+  function tryV7Has() { var R = C && C.v7 && C.v7.rules; return !!(R && typeof E.v7On === 'function' && Object.keys(R).some(function (k) { return R[k] === true; })); }
+  function tryV7RestN() { var V = C.v7; return (V && V.rest && V.rest.n) | 0; }
+  // 按了換成幾手：出貨值（3）↔ 2 手那一組；出貨值本來就是 2＝只換 rest.n（2↔3，其他鍵不動）
+  function tryV7RestAlt() { var d = UI.v7Def ? UI.v7Def.n : tryV7RestN(), n = tryV7RestN(); return n === d ? (d === 2 ? 3 : 2) : d; }
+  function tryV7Rest() {
+    var V = C.v7, cp = function (x) { return x == null ? x : JSON.parse(JSON.stringify(x)); };
+    if (!V || !V.rest || !V.decks || !V.arc) return;
+    if (!UI.v7Def) UI.v7Def = { n: V.rest.n | 0, main: cp(V.decks.main), off: V.decks.off, late: cp(V.arc.late) };
+    var D0 = UI.v7Def, to = tryV7RestAlt(), X = to === D0.n ? D0 : D0.n === 2 ? { n: 3, main: D0.main, off: D0.off, late: D0.late } : { n: 2, main: TRY_V7_R2.main, off: TRY_V7_R2.off, late: TRY_V7_R2.late };
+    V.rest.n = X.n; V.decks.main = cp(X.main); V.decks.off = X.off;
+    if (X.late == null) delete V.arc.late; else V.arc.late = cp(X.late);
+    tryPanel(true);                                                      // 面板重開：鈕上的字跟著換
+  }
+  // 新開一趟（o.v7：'1'＝照 C.v7、'0'＝全關；o.relics＝先放進存檔的配件；o.carry＝留著帶一件面板；o.seedKey 沒給＝今天的種子＋'~v7'、一律第 1 趟）。特價箱照「幫我挑」先挑好（跟 skipStart 一樣）
+  function tryV7Run(o) {
+    o = o || {};
+    trySeenPick();
+    leaveDuel(); UI.ending = null; UI.force = null; UI.nextPlay = null; UI.auto = null; closeModal();
+    var tier = tryNewbie();
+    save.run = null;
+    if (o.relics) save.relics = o.relics.slice(0, 3);
+    var r = createRun({ ace: tier, prologue: false, seeds: [], v7: o.v7, seedKey: o.seedKey || (seedKey() + '~v7'), runNo: 1 });   // 種子與趟數固定：色背那一顆與全關對照＝同一批客人
+    if (!o.carry) delete r.carryAsk;
+    if (E.canBargainPick(r)) {
+      var ch = E.bargainPolicy ? E.bargainPolicy(r, C) : null, ids = (ch && Array.isArray(ch.ids)) ? ch.ids : r.shop.bargain.slice(0, E.CFG.bargainPick || 3);
+      var res = E.choose(r, C, { type: 'bargainPick', ids: ids.slice() });
+      if (res && res.ok) res.effects.forEach(function (x) { if (x.gainCard) gotCard(r, x.gainCard); });
+    }
+    save.prologueDone = true;
+    return r;
+  }
+  // 翻面那一顆：這一手（d）丟哪一步會翻面（拷貝一份各丟一次，看有沒有 encore 事件）→ {i, attr} | null
+  function tryV7FlipAct(d) {
+    var acts = [];
+    try { acts = E.legalActions(d).filter(function (a) { return !a.ace && !a.apex; }); } catch (_) { acts = []; }
+    for (var k = 0; k < acts.length; k++) {
+      var d2 = JSON.parse(JSON.stringify(d)), evs = [];
+      try { evs = E.resolveTurn(d2, { i: acts[k].i, attr: acts[k].attr }, {}) || []; } catch (_) { evs = []; }
+      if (evs.some(function (e) { return e && e.t === 'encore'; })) return { i: acts[k].i, attr: acts[k].attr };
+    }
+    return null;
+  }
+  // 翻面那一顆：找一場「第 1 手發動王牌、第 2 手他想抓你（plan.why 'read'）、剋中就翻面」的局面。
+  //   換種子開一趟（最多 30 個）→ 王牌換成「看穿他一次」那一張 → 拷貝一份跳到第 2 輪的幾位、照「幫我挑」送上場、聲望先少 2（王牌回聲望要沒滿才發動得了）→
+  //   第 1 手每一步各試一次。找到＝真的那一趟照同樣的步驟走到第 2 手（對決存進這一趟，畫面照「打到一半回來」接）。找不到＝null（留著最後開的那一趟）
+  function tryV7Flip() {
+    var base = seedKey(), fo = { tutorial: false, apex: !!UI.apex }, cp = function (x) { return JSON.parse(JSON.stringify(x)); };
+    var setUp = function (r, pos) {
+      E.jumpTo(r, C, pos);
+      if (r.lineupDue && E.lineupPolicy) { var P = E.lineupPolicy(r, C); if (P) E.choose(r, C, { type: 'lineup', ids: P.ids, bench: P.bench }); }
+      r.hp = Math.max(1, (r.maxHp | 0) - 2);
+      E.startFight(r, C, fo);
+      return r.duel || null;
+    };
+    for (var i = 0; i < 30; i++) {
+      var r = tryV7Run({ v7: '1', seedKey: base + '~f' + i });
+      if (!r || !r.v7 || !v7r(r, 'a4') || !UI.apex || typeof E.v7AbilityOf !== 'function') return null;
+      var fid = TIERS.map(function (t) { return C.aces[t]; }).filter(function (id) { var A = null; try { A = E.v7AbilityOf(C, id, 1, r.v7); } catch (_) {} return !!(A && A.encore && A.encore.when === 'caught'); })[0];
+      if (!fid) return null;
+      if (aceIdOf(r) !== fid && !tryAceAs(r, fid)) return null;
+      var from = (C.v7.lineupFrom | 0) || 6, list = [from + 1, from + 3, from, from + 2];
+      for (var p = 0; p < list.length; p++) {
+        var pos = list[p]; if (E.classAt(pos) === 'boss') continue;
+        var rc = cp(r), d0 = null;
+        try { d0 = setUp(rc, pos); } catch (e) { console.error(e); d0 = null; }
+        if (!d0 || !E.canApex(d0)) continue;
+        var acts = E.legalActions(d0).filter(function (a) { return !a.ace && !a.apex; });
+        for (var k = 0; k < acts.length; k++) {
+          var a1 = { i: acts[k].i, attr: acts[k].attr, apex: true }, d1 = cp(d0);
+          try { E.resolveTurn(d1, a1, {}); } catch (_) { continue; }
+          if (d1.over || !d1.plan || d1.plan.why !== 'read' || !tryV7FlipAct(d1)) continue;
+          var d = setUp(r, pos);                                         // 真的那一趟照同樣的步驟走
+          if (!d) return null;
+          E.resolveTurn(d, a1, {});
+          tlog('v7', 'tryFlip', { seed: r.seedKey, pos: pos, n: i });
+          return r;
+        }
+      }
+    }
+    return null;
+  }
+  function tryV7(kind) {
+    if (kind === 'rest') return tryV7Rest();
+    if (!tryV7Has()) return;
+    var reload = !!(UI.intro || UI.screen === 'scene' || UI.screen === 'duel' || !UI.stage || !UI.stallsOk), r = null;
+    if (kind === 'flip') {
+      r = tryV7Flip();
+      if (!r) { kind = 'flipNone'; r = save.run; if (r && !r.over && !r.duel) E.jumpTo(r, C, 3); }
+    } else {
+      r = tryV7Run({ v7: kind === 'off' ? '0' : '1', relics: kind === 'relic' ? TRY_V7_RELICS.filter(relicOf) : null, carry: kind === 'relic' });
+      var pos = kind === 'lu' ? Math.max(1, (C.v7.lineupFrom | 0) || 6) : kind === 'relic' ? 1 : 3;
+      if (r && pos > 1) E.jumpTo(r, C, pos);
+    }
+    if (!r) return;
+    persist();
+    if (reload) { tryReload('v7go:' + kind); return; }
+    tryV7Go(kind);
+  }
+  // 新的一趟開好了（存檔裡）：色背／全關對照＝來客畫面站穩就開打；第 6 位、帶配件＝停在來客畫面（帶一件面板自己出來）；翻面＝直接接第 2 手、吐司寫這一手丟哪一張
+  function tryV7Go(kind) {
+    var r = save.run; if (!r || r.over) return;
+    UI.ending = null;
+    if (kind === 'flip' && r.duel) {
+      resumeRun();
+      var a2 = tryV7FlipAct(r.duel), v = null;
+      try { v = E.view(r.duel); } catch (_) { v = null; }
+      var c2 = a2 && v && v.hand ? v.hand[a2.i] : null, cd = c2 ? card(c2.id) : null;
+      if (cd) setTimeout(function () { if (UI.screen === 'duel' && save.run === r) toast(V7U('tryFlipGo', { album: '《' + cd.album + '》', attr: ZH[a2.attr] }), 'long'); }, 900);
+      return;
+    }
+    go('night');
+    if (kind === 'flipNone') toast(V7U('tryFlipNone'), 'long');
+    if (kind === 'backs' || kind === 'off' || kind === 'flipNone') tryOnNight(function () { if (UI.screen === 'night' && save.run === r) nextGuest(); });
+  }
   // ④ 背景音樂狀態（__lab.bgm 的重點＋fx 現在的音量）：面板開著每秒更新
   function tryBgmLines() {
     var b = W.__lab.bgm(), f = FX(), g = null;
@@ -7350,8 +7476,12 @@
     var g2Btn = function (id) { var R = relicOf(id) || {}; return '<button type="button" class="lb-btn two wide" data-t="g2:' + esc(id) + '">' + esc(TK('gear', { name: R.name || id })) + '<span class="sub">' + esc(TK('gearSub', { desc: R.desc || '' })) + '</span></button>'; };
     var s4 = !tvOn() && !g2On() ? '' : '<p class="sec">' + esc(TK('sec4')) + '</p>' + (tvOn() ? ['tv', 'tvFirst', 'tvSrc'].map(btn).join('') : '') +
       (g2On() ? tryG2Ids().map(g2Btn).join('') + ['combo', 'box', 'rew'].map(btn).join('') : '');
+    // v7（畫面第四段 l）：排最上面。字在 C.v7.ui（tryBacks／tryBacksSub…；休息那一顆的 {n}＝現在幾手、{m}＝按了換成幾手）
+    var v7Btn = function (k) { var K = 'try' + k.charAt(0).toUpperCase() + k.slice(1), o = { n: tryV7RestN(), m: tryV7RestAlt() };
+      return '<button type="button" class="lb-btn two wide" data-t="v7_' + k + '">' + esc(V7U(K, o)) + '<span class="sub">' + esc(V7U(K + 'Sub', o)) + '</span></button>'; };
+    var s7 = !tryV7Has() ? '' : '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].map(v7Btn).join('');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
-      '<div class="bg" hidden aria-live="polite"></div>' + s4 + s3 +
+      '<div class="bg" hidden aria-live="polite"></div>' + s7 + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec0')) + '</p>' + ['hands'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec1')) + '</p>' + ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(btn).join('') +
@@ -7365,7 +7495,8 @@
       var b = e.target.closest && e.target.closest('[data-t]'); if (!b) return;
       var t = b.getAttribute('data-t');
       tryPanel(false);
-      if (t === 'skip') tryFresh(); else if (t === 'dig') tryDig(); else if (t === 'spar') trySparGo();
+      if (/^v7_/.test(t)) tryV7(t.slice(3));
+      else if (t === 'skip') tryFresh(); else if (t === 'dig') tryDig(); else if (t === 'spar') trySparGo();
       else if (t === 'bgm') tryBgm(); else if (t === 'duel') tryDuel(); else if (t === 'hint') tryHint();
       else if (t === 'wear') tryWear(); else if (t === 'drink') tryDrink(); else if (t === 'hp') tryHp(); else if (t === 'back') tryBack(); else if (t === 'rules') tryRules();
       else if (t === 'hands') tryHands(); else if (t === 'acePick') tryAcePick();
@@ -7388,6 +7519,7 @@
   function tryResume(act, n) {
     if (UI.screen !== 'title' || !UI.stage || !UI.stallsOk) { if (n < 60) setTimeout(function () { tryResume(act, n + 1); }, 200); return; }
     if (act === 'fresh') toast(TK('skipOk'));
+    else if (/^v7go:/.test(act)) tryV7Go(act.slice(5));
     else if (act === 'dig') tryDig();
     else if (act === 'bgm') tryBgm();
     else if (act === 'spar') trySparGo();

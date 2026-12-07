@@ -1799,7 +1799,7 @@ export function v7Problems(C, E) {
       'nightMain', 'guestMain', 'luRow', 'luSwap', 'luSwapAria', 'luLocked', 'luLockedAria', 'counterNew', 'counterNewAria', 'majorSwap', 'relicMajorNote',
       // S2 畫面第四段（PLAN §1-j、k、l）：開局帶一件的面板、老闆講色背那一句、規則卡補的那一句、試玩面板「v7」一段
       'relicCarryAsk', 'carryNote', 'carryGo', 'ownerBacks', 'ruleBacks',
-      'trySec', 'tryBacks', 'tryBacksSub', 'tryLu', 'tryLuSub', 'tryRelic', 'tryRelicSub', 'tryFlip', 'tryFlipSub', 'tryOff', 'tryOffSub', 'tryRest', 'tryRestSub'];
+      'trySec', 'tryBacks', 'tryBacksSub', 'tryLu', 'tryLuSub', 'tryRelic', 'tryRelicSub', 'tryFlip', 'tryFlipSub', 'tryFlipGo', 'tryFlipNone', 'tryOff', 'tryOffSub', 'tryRest', 'tryRestSub'];
     for (const k of Object.keys(V.ui)) ok(UK.includes(k), 'v7.ui：不認得的鍵 ' + k + '（只准 ' + UK.join(' ') + '）');
     for (const k of UK) ok(typeof V.ui[k] === 'string' && V.ui[k] && [...V.ui[k].replace(/\$?\{\w+\}/g, '')].length <= 30, 'v7.ui.' + k + ' 要是 ≤30 字的字串（不算 {x}）');
     const str = k => (typeof V.ui[k] === 'string' ? V.ui[k] : ''), rd = Math.floor((V.lineupFrom - 1) / per) + 1, G = (C.wear || {}).grooves;
@@ -1822,6 +1822,7 @@ export function v7Problems(C, E) {
     ok(str('relicCarryAsk').includes('配件') && !/留在|先留|留著給|寄放/.test(str('carryNote')) && [...str('carryGo')].length <= 6, 'v7.ui.relicCarryAsk 要寫「配件」、carryNote 不能寫沒挑的會留在店裡（存檔不留）、carryGo ≤6 個字');
     ok(str('tryLu').includes('第 ' + V.lineupFrom + ' 位') && str('tryLuSub').includes('第 ' + rd + ' 輪'), 'v7.ui.tryLu 要寫「第 ' + V.lineupFrom + ' 位」、tryLuSub 要寫「第 ' + rd + ' 輪」（v7.lineupFrom）');
     ok(str('tryRest').includes('{n}') && str('tryRest').includes('{m}') && !/\d/.test(str('tryRest')) && !/\d/.test(str('tryRestSub')), 'v7.ui.tryRest 要有 {n} 與 {m}、tryRest／tryRestSub 不寫死數字（試玩面板切換休息手數）');
+    ok(str('tryFlipGo').includes('{album}') && str('tryFlipGo').includes('{attr}') && str('tryFlipGo').includes('翻面'), 'v7.ui.tryFlipGo 要有 {album}、{attr} 與「翻面」（試玩翻面那一顆到第 2 手的吐司）');
     ok(/^v7/.test(str('trySec')) && ['tryBacks', 'tryLu', 'tryRelic', 'tryFlip', 'tryOff', 'tryRest'].every(k => [...str(k).replace(/\{\w+\}/g, '0')].length <= 16 && [...str(k + 'Sub')].length <= 20), 'v7.ui 試玩鈕：大字 ≤16 個字、小字 ≤20 個字（280px 寬的鈕各一行：14px 與 11px）');
     { const W = ['backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal'].map(k => str(k));   // 色背底下的詞：不只靠顏色，九個詞的字要都不一樣；最窄 34px 的欄放得下（≤3 個字，「剋 −{n}」另算）
       ok(new Set(W).size === W.length, 'v7.ui 色背底下的九個詞不能有兩個一樣');

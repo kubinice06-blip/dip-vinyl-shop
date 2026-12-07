@@ -1510,6 +1510,101 @@ async function runSize(browser, w, h) {
         `序章那一場：${pro.err ? 'exception ' + pro.err : `.dl「${pro.cls}」、.v7s ${pro.say}、金框 ${pro.pt}、seen ${pro.seen}`} ${pro.ok}；${errTxt(page)}`);
     } catch (e) { record('V16', size, false, 'exception ' + e.message); await ctx.close().catch(() => {}); }
   }
+
+  // ---------------------------------------------------------------- V17 試玩面板「v7」那一段（畫面第四段 l；只有預覽站／?try=1 有）
+  if (want('V17')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const q = Q('&fast=1&try=1');
+      const openTry = async () => { if (!(await page.$('.lb-try'))) await jsClick(page, '.lb-try-chip'); await page.waitForSelector('.lb-try [data-t]', { timeout: 5000 }).catch(() => {}); await sleep(200); };
+      const tryLook = () => C(page, () => { const P = document.querySelector('.lb-try'), U = window.DipLabContent.v7.ui, T = window.DipLabContent.tryKit.ui;
+        const bs = [...document.querySelectorAll('.lb-try [data-t^="v7_"]')].map(b => { const r = b.getBoundingClientRect(), sub = b.querySelector('.sub'); return { t: b.dataset.t, h: Math.round(r.height * 10) / 10, w: Math.round(r.width * 10) / 10, fs: parseFloat(getComputedStyle(b).fontSize), sfs: sub ? parseFloat(getComputedStyle(sub).fontSize) : 0, big: b.firstChild.textContent, sub: sub ? sub.textContent : '', ow: b.scrollWidth > b.clientWidth + 1 }; });
+        const first = P ? P.querySelector('.sec') : null, back = P ? P.querySelector('[data-t=back] .sub') : null, r = window.__lab.run;
+        return { bs, sec: first ? first.textContent : null, secWant: U.trySec, firstBtn: P && P.querySelector('[data-t]:not(.x)') ? [...P.querySelectorAll('[data-t]')].filter(b => !b.classList.contains('x'))[0].dataset.t : null, backSub: back ? back.textContent : null, v7Back: U.backSub, oldBack: T.backSub, v7Hands: U.handsLu, oldHands: T.handsLu,
+          restN: window.DipLabContent.v7.rest.n, main: JSON.stringify(window.DipLabContent.v7.decks.main), off: window.DipLabContent.v7.decks.off, late: JSON.stringify(window.DipLabContent.v7.arc.late), run: r ? { v7: !!r.v7, pos: r.pos, rest: r.v7 && r.v7.rest ? r.v7.rest.n : null, main: r.v7 && r.v7.decks ? JSON.stringify(r.v7.decks.main) : null, off: r.v7 && r.v7.decks ? r.v7.decks.off : null, late: r.v7 && r.v7.arc ? JSON.stringify(r.v7.arc.late) : null, seed: r.seedKey } : null }; });
+      const duelLook = () => C(page, () => { const dl = document.querySelector('.dl'), se = document.querySelector('.dl .slot.e'), r = window.__lab.run, v = window.DipLabDuel.api().view();
+        return { cls: dl ? dl.className : null, slotE: se ? se.innerText.replace(/\s+/g, ' ').trim() : '', backs: document.querySelectorAll('.dl .v7bk .bk[data-a]').length, pos: r.pos, v7: !!r.v7, foe: r.duelEnemy, seed: r.seedKey, n: v.n, restN: v.restN || null, rest: v.rest || null }; });
+      // 沒帶 ?try=1：沒有試玩小鈕
+      await openTitle(page, Q('&fast=1'));
+      const noChip = await C(page, () => document.querySelectorAll('.lb-try-chip').length);
+      await openTitle(page, q);
+      await page.waitForSelector('.lb-try-chip', { timeout: 8000 }).catch(() => {});
+      await openTry();
+      const p0 = await tryLook();
+      const KEYS = ['v7_backs', 'v7_lu', 'v7_relic', 'v7_flip', 'v7_off', 'v7_rest'];
+      const U = await C(page, () => window.DipLabContent.v7.ui);
+      const panelOk = J(p0.bs.map(b => b.t)) === J(KEYS) && p0.bs.every(b => b.h >= 44 && b.fs >= 11 && b.sfs >= 11 && !b.ow && b.big && b.sub) && p0.sec === p0.secWant && p0.firstBtn === 'v7_backs' && /休息 3 手/.test(p0.bs[5].big) && p0.bs[0].big === U.tryBacks && p0.bs[0].sub === U.tryBacksSub && p0.restN === 3;
+      // 色背直接開打（新帳號、標題畫面：不用重新整理）
+      await jsClick(page, '.lb-try [data-t=v7_backs]');
+      const d1ok = await duelReady(page, 40000); await sleep(700);
+      const d1 = await duelLook();
+      const backsOk = d1ok && /(^|\s)v7(\s|$)/.test(d1.cls) && d1.v7 && d1.pos === 3 && d1.backs >= 1;
+      // v7 全關對照（對決中按＝先開好新的一趟再重新整理）：同一個種子、同一位客人、舊畫面
+      await openTry(); await jsClick(page, '.lb-try [data-t=v7_off]');
+      await page.waitForFunction(() => window.__lab && window.__lab.screen() === 'duel' && window.__lab.run && !window.__lab.run.v7 && window.DipLabDuel && window.DipLabDuel.api() && document.querySelector('.dl .slot.e'), null, { timeout: 40000 }).catch(() => {});
+      await duelReady(page, 20000); await sleep(700);
+      const d2 = await duelLook();
+      await openTry(); const p2 = await tryLook();
+      const offOk = d2.cls != null && !/(^|\s)v7r?(\s|$)/.test(d2.cls) && !d2.v7 && /[?？]/.test(d2.slotE) && d2.backs === 0 && d2.pos === 3 && d2.foe === d1.foe && d2.seed === d1.seed && p2.backSub === p2.oldBack;
+      // 休息 3 手 → 2 手（面板重開、字跟著換；TUNING §5c 那一組鍵一起換）
+      await jsClick(page, '.lb-try [data-t=v7_rest]'); await sleep(300);
+      const p3 = await tryLook();
+      const restOk = /休息 2 手/.test((p3.bs[5] || {}).big || '') && /換 3 手/.test((p3.bs[5] || {}).big || '') && p3.restN === 2 && p3.main === '[[5,4,5],[0,6,6]]' && p3.off === 2 && /"atkAdd":3/.test(p3.late) && /"feintStep":0.04/.test(p3.late);
+      // 第 6 位：挑五張上場（對決中按＝重新整理）→ 這一趟的快照是休息 2 手那一組；重新整理後面板回到 3 手
+      await jsClick(page, '.lb-try [data-t=v7_lu]');
+      await page.waitForFunction(() => window.__lab && window.__lab.screen() === 'night' && window.__lab.run && window.__lab.run.v7 && window.__lab.run.pos === 6 && document.querySelector('.lb-lurow.v7'), null, { timeout: 40000 }).catch(() => {});
+      await sleep(900);
+      await openTry(); const p4 = await tryLook();
+      const lu = await C(page, () => { const row = document.querySelector('.lb-lurow.v7'); return { row: !!row, n: row ? row.querySelectorAll('.lb-ct, .cv, img').length : 0, sw: !!document.querySelector('.lb-lurow.v7[data-a=luSwap]'), sheet: !!document.querySelector('#panel > .lb-sheet') }; });
+      const luOk = lu.row && lu.sw && !lu.sheet && p4.run && p4.run.v7 && p4.run.pos === 6 && p4.run.rest === 2 && p4.run.main === '[[5,4,5],[0,6,6]]' && p4.run.off === 2 && /"atkAdd":3/.test(p4.run.late || '') && p4.restN === 3 && /休息 3 手/.test(p4.bs[5].big) && p4.backSub === p4.v7Back;
+      // v7 的一趟（b3、第 2 輪）：舊的「手牌張數」那一顆出的那句＝C.v7.ui.handsLu
+      await jsClick(page, '.lb-try [data-t=hands]');
+      const hToast = await page.waitForFunction(t => [...document.querySelectorAll('.lb-toast')].some(e => e.textContent.includes(t)), p4.v7Hands, { timeout: 8000 }).then(() => true, () => false);
+      await sleep(400);
+      // 開打：這一場休息 2 手；規則卡那句也是 2 手
+      await page.waitForFunction(() => !document.querySelector('.lb-toast:not(.out)'), null, { timeout: 8000 }).catch(() => {});
+      await tapReady(page, '.lb-night [data-a=go]');
+      const d3ok = await duelReady(page, 40000); await sleep(600);
+      const d3 = await duelLook();
+      await jsClick(page, '#top [data-a=help]'); await page.waitForSelector('.lb-rules .rlu', { timeout: 5000 }).catch(() => {}); await sleep(300);
+      const rlu = await C(page, () => { const e = document.querySelector('.lb-rules .rlu'); return e ? e.textContent : ''; });
+      await C(page, () => { const b = document.querySelector('.lb-help [data-a=close], .lb-modal [data-a=close], .lb-help .x'); if (b) b.click(); }); await sleep(300);
+      const rest2Ok = d3ok && d3.restN === 2 && /(^|\s)v7(\s|$)/.test(d3.cls) && /休息 2 手/.test(rlu);
+      // 帶配件開打（對決中按＝重新整理）→ 第 1 位、帶一件面板三列
+      await page.keyboard.press('Escape').catch(() => {});
+      await openTry(); await jsClick(page, '.lb-try [data-t=v7_relic]');
+      const carry = await page.waitForSelector('#panel > .lb-sheet.v7carry [data-r]', { timeout: 40000 }).then(() => true, () => false);
+      await sleep(500);
+      const cr = await C(page, () => { const r = window.__lab.run; return { rows: [...document.querySelectorAll('.lb-sheet.v7carry [data-r]')].map(b => b.dataset.r), pos: r.pos, relics: r.relics.slice(), ask: (r.carryAsk || []).slice(), restRun: r.v7 && r.v7.rest ? r.v7.rest.n : null }; });
+      await jsClick(page, '.lb-sheet.v7carry [data-r]:nth-of-type(3)'); await sleep(200);
+      await jsClick(page, '.lb-sheet.v7carry [data-a=ok]');
+      await page.waitForFunction(() => !document.querySelector('.lb-sheet.v7carry') && window.__lab.run && !window.__lab.run.carryAsk, null, { timeout: 8000 }).catch(() => {});
+      await sleep(700);
+      const cr2 = await C(page, () => window.__lab.run.relics.slice());
+      const relicOk = carry && cr.rows.length === 3 && cr.pos === 1 && cr.relics.length === 1 && J(cr.ask) === J(cr.rows) && cr2.length === 1 && cr2[0] === cr.rows[2] && cr.restRun === 3;
+      // 翻面直接看一次（來客畫面按＝不用重新整理）→ 第 2 手、吐司寫這一手丟哪一張；照著丟＝翻面成立
+      await openTry(); await jsClick(page, '.lb-try [data-t=v7_flip]');
+      await page.waitForFunction(() => window.__lab && window.__lab.screen() === 'duel' && window.DipLabDuel && window.DipLabDuel.api() && (window.DipLabDuel.api().view() || {}).n === 2, null, { timeout: 40000 }).catch(() => {});
+      await duelReady(page, 20000);
+      const fToast = await page.waitForFunction(() => [...document.querySelectorAll('.lb-toast')].some(e => /翻面/.test(e.textContent)), null, { timeout: 8000 }).then(() => true, () => false);
+      const f1 = await C(page, () => { const E = window.DipLabEngine, d = window.__lab.rawDuel(), v = window.DipLabDuel.api().view(), t = [...document.querySelectorAll('.lb-toast')].map(e => e.textContent).find(x => /翻面/.test(x)) || '';
+        let act = null; for (const a of E.legalActions(d).filter(x => !x.ace && !x.apex)) { const d2 = JSON.parse(JSON.stringify(d)); const evs = E.resolveTurn(d2, { i: a.i, attr: a.attr }, {}) || []; if (evs.some(e => e.t === 'encore')) { act = { i: a.i, attr: a.attr }; break; } }
+        const c = act ? window.DipLabContent.cards[v.hand[act.i].id] : null;
+        return { n: v.n, why: d.plan ? d.plan.why : null, enc: d.p.enc ? d.p.enc.state : null, used: !!d.p.aceUsed, act, toast: t, album: c ? c.album : null, attr: act ? { c: '經典', o: '冷門', h: '硬蕊' }[act.attr] : null, cls: document.querySelector('.dl').className, pos: window.__lab.run.pos, hp: [d.p.hp, d.p.max] }; });
+      let f2 = null;
+      if (f1.act) { await playHand(page, f1.act); f2 = await C(page, () => { const d = window.__lab.rawDuel(); return { enc: d.p.enc ? d.p.enc.state : null, used: !!d.p.aceUsed, log: (d.log || []).map(x => x.enc ? x.enc.src : null) }; }); }
+      const flipOk = f1.n === 2 && f1.why === 'read' && f1.enc === 'wait' && f1.used && !!f1.act && fToast && f1.toast.includes('《' + f1.album + '》') && f1.toast.includes(f1.attr) && /(^|\s)v7(\s|$)/.test(f1.cls) && !!f2 && f2.enc === 'hit' && !f2.used;
+      record('V17', size, noChip === 0 && panelOk && backsOk && offOk && restOk && luOk && hToast && rest2Ok && relicOk && flipOk && !errs(page).length,
+        `不帶 ?try=1：試玩小鈕 ${noChip} 個；面板最上面一段「${p0.sec}」六顆 ${J(p0.bs.map(b => b.t))}：高 ${J(p0.bs.map(b => b.h))}（≥44）、寬 ${p0.bs[0] && p0.bs[0].w}、字 ${J(p0.bs.map(b => b.fs))}／小字 ${J(p0.bs.map(b => b.sfs))}（≥11）、沒有超出 ${p0.bs.every(b => !b.ow)}、休息那一顆「${p0.bs[5] && p0.bs[5].big}」 ${panelOk}；` +
+        `色背直接開打：第 ${d1.pos} 位、.dl「${d1.cls}」、色背 ${d1.backs} 張 ${backsOk}；v7 全關對照（對決中按、重新整理後接著做）：第 ${d2.pos} 位、同一位客人 ${d2.foe === d1.foe}（${d2.foe}）、.dl「${d2.cls}」、他那格「${d2.slotE.slice(0, 8)}」、舊的一趟面板「換輪回耐聽」小字＝C.tryKit.ui ${p2.backSub === p2.oldBack} ${offOk}；` +
+        `按休息那一顆：「${p3.bs[5] && p3.bs[5].big}」、content rest.n ${p3.restN}、decks.main ${p3.main}、decks.off ${p3.off}、arc.late ${p3.late} ${restOk}；` +
+        `第 6 位挑五張上場（重新整理後）：上場列 ${lu.row}（「換」${lu.sw}、沒自己跳面板 ${!lu.sheet}）、這一趟的快照 rest ${p4.run && p4.run.rest}／main ${p4.run && p4.run.main}／off ${p4.run && p4.run.off}、面板回到「${p4.bs[5] && p4.bs[5].big}」（content ${p4.restN}）、「換輪回耐聽」小字＝C.v7.ui.backSub ${p4.backSub === p4.v7Back} ${luOk}；` +
+        `「手牌張數」那一顆出的那句＝C.v7.ui.handsLu「${p4.v7Hands}」 ${hToast}；開打：view().restN ${d3.restN}、規則卡「${rlu.slice(-12)}」 ${rest2Ok}；` +
+        `帶配件開打（重新整理後）：第 ${cr.pos} 位帶一件面板 ${carry}、三列 ${J(cr.rows)}＝run.carryAsk ${J(cr.ask) === J(cr.rows)}、先帶 ${J(cr.relics)}、挑第三列 → ${J(cr2)}、這一趟休息 ${cr.restRun} 手（重新整理回出貨值） ${relicOk}；` +
+        `翻面直接看一次：第 ${f1.pos} 位第 ${f1.n} 手、他這一手 ${f1.why}、王牌用過 ${f1.used}（翻面在等 ${f1.enc}）、聲望 ${J(f1.hp)}、吐司「${f1.toast}」寫的＝會翻面的那一步（${f1.album}／${f1.attr}） ${fToast}；照著丟 → 翻面 ${f2 && f2.enc}、王牌又能用 ${f2 && !f2.used} ${flipOk}；${errTxt(page)}`);
+    } catch (e) { record('V17', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
 }
 
 const browser = await launch();

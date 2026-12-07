@@ -3630,6 +3630,8 @@
       tryRelicSub: '先挑一件上一趟的配件，再打第 1 位',
       tryFlip: '翻面：直接看一次',
       tryFlipSub: '這一手他想抓你，剋中就翻面',
+      tryFlipGo: '第 1 手幫你丟了，王牌也用過了。這一手丟{album}的{attr}，剋中就翻面。',   // 翻面那一顆到了第 2 手出的吐司（{album}＝《專輯》、{attr}＝屬性全名）
+      tryFlipNone: '這次沒找到那種局面，先照一般的打。',
       tryOff: 'v7 全關對照',
       tryOffSub: '同一位客人，照舊規則打一場',
       tryRest: '休息 {n} 手：按一下換 {m} 手',
