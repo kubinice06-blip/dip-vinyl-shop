@@ -19,6 +19,7 @@ export const CSS = `
 .dl .slot.e.v7b .who .z{color:#444}
 /* 收：他那一列的稱號籤、品底小籤；提示框的頻率圓點；相剋說明那行 */
 .dl.v7 .dl-e .ttl,.dl.v7 .dl-e .st,.dl.v7 .dl-t .hint .tn,.dl.v7 .dl-t .trileg{display:none !important}
+.dl.v7 .dl-e .pile small{font-size:11px}   /* 現行 10px；v7 收掉稱號與品底之後這幾個字會一直在，放大到 11 */
 .dl.v7 .dl-e .nm::after{content:'▾';font:400 11px/1 var(--dl-zh);color:#8a8a8a;margin-left:2px;vertical-align:2px}
 /* ---- 手牌小標：主打色全名＋星數（跟著露出的那一側）；聽膩 −n、快聽膩的黃點併在同一顆 ---- */
 .dl .tile .v7c{position:absolute;left:0;top:0;z-index:2;width:24px;pointer-events:none;text-align:center;box-shadow:0 0 0 1px #fff}
@@ -69,6 +70,18 @@ export const CSS = `
 .lb-sheet.v7carry .note{margin-top:10px}
 /* ---- 規則卡補充 ---- */
 .lb-rules .rrel.rv7{margin:5px 0 3px;text-align:left;color:#111;font-weight:700}
+
+/* ---- 色背的另一種排法（對照用，不是主案）：三條橫的，字在右邊 ---- */
+.dl .slot.e.v7b.rows{display:block;background:#1c1a18}
+.dl .slot.e.v7b.rows .v7bk{flex-direction:column;gap:3px;height:100%;padding:3px;box-sizing:border-box}
+.dl .slot.e.v7b.rows .bk{width:auto;flex:1 1 0;display:flex;align-items:center;background:var(--bc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);padding:0 6px 0 8px;min-height:0}
+.dl .slot.e.v7b.rows .bk.ace{box-shadow:inset 0 0 0 2px #f0c75e}
+.dl .slot.e.v7b.rows .bk .sq{all:unset;display:flex;align-items:center;gap:5px}
+.dl .slot.e.v7b.rows .bk .nm{position:static;font:700 var(--bkf,14px)/1 var(--dl-zh);color:#fff}
+.dl .slot.e.v7b.rows .bk .at{position:static;order:2;font:700 11px/15px var(--dl-zh)}
+.dl .slot.e.v7b.rows .bk .wd{margin:0 0 0 auto;height:auto;padding:0 5px;font:700 var(--bwf,13px)/20px var(--dl-zh);background:#fff;color:#444}
+.dl .slot.e.v7b.rows .bk .wd:empty{display:none}
+.dl .slot.e.v7b.rows .bk .wd.g{color:#1b7a3a}.dl .slot.e.v7b.rows .bk .wd.r{color:#c11628}
 `;
 
 export function install(css) {
@@ -110,14 +123,15 @@ export function install(css) {
     const v = view(), list = o.list || v.eBacks || [], sel = o.sel === undefined ? openSel() : o.sel;
     const scv = el.getBoundingClientRect().width, cols = Math.max(3, list.length + (o.cut ? 1 : 0)), gap = 3, pad = 3;
     const s = Math.floor((scv - pad * 2 - gap * (cols - 1)) / cols);
-    el.className = 'slot e pre v7b';
+    el.className = 'slot e pre v7b' + (o.layout === 'rows' ? ' rows' : '');
     const one = (b, k) => {
       const w = o.words ? (o.words[k] ? { t: o.words[k][0], k: o.words[k][1] || 'z' } : null) : wordOf(sel, b);
       return `<span class="bk${b.ace ? ' ace' : ''}" data-a="${b.a}" style="--bc:${COL[b.a]}"><span class="sq">${b.ace ? `<span class="at">${UI7.aceTag}</span>` : ''}<span class="nm">${ZH[b.a]}</span></span><span class="wd ${w ? w.k : ''}">${w ? esc(w.t) : ''}</span></span>`;
     };
     const cut = o.cut ? `<span class="bk cut" data-a="${o.cut.a}"><span class="sq"><span class="nm">${ZH[o.cut.a]}</span></span><span class="wd">${UI7.cut}</span></span>` : '';
     const lab = UI7.backs[list.length] || '';
-    el.innerHTML = `<span class="v7bk" role="group" aria-label="他${lab}" style="--bks:${s}px;--bkg:${gap}px;--bkf:${s >= 44 ? 13 : s >= 34 ? 12 : 11}px;--bwf:${s >= 44 ? 13 : s >= 34 ? 12 : 11}px">${list.map(one).join('')}${cut}</span>`
+    const fz = o.layout === 'rows' ? [scv >= 150 ? 16 : 14, scv >= 150 ? 14 : 13] : [s >= 50 ? 14 : s >= 44 ? 13 : s >= 34 ? 12 : 11, s >= 44 ? 13 : s >= 34 ? 12 : 11];
+    el.innerHTML = `<span class="v7bk" role="group" aria-label="他${lab}" style="--bks:${s}px;--bkg:${gap}px;--bkf:${fz[0]}px;--bwf:${fz[1]}px">${list.map(one).join('')}${cut}</span>`
       + (o.stamp ? `<span class="v7st">${esc(o.stamp)}</span>` : '')
       + `<div class="who">他・<span class="z">${lab}</span></div>`;
     return { s, n: list.length };
@@ -262,5 +276,32 @@ export function install(css) {
     p.scrollTop = 0;
     return true;
   }
-  window.V7M = { night, luHeads, carry, grabIcons, rules, tryV7, bigTag, backs, strip, chips, namePop, callout, say, aceBox, pile, starsFix, openSel, wordOf, UI7, ZH, COL };
+
+  // 自我檢查：注入的每個東西——字級小於 11px、字被切、跑出畫面、被別的東西蓋住、文字比自己那一欄寬；可以點的東西小於 40px
+  function audit() {
+    const out = [], vw = innerWidth, vh = innerHeight;
+    const SEL = '.v7bk .nm, .v7bk .wd, .v7bk .at, .v7c .a, .v7c .n, .v7c .pz, .v7c.one, .v7r .a, .v7r .n, .v7m, .v7sw, .v7ct span, .v7np, .v7big, .v7st, .lb-sheet.v7carry h3, .lb-sheet.v7carry .nm, .lb-sheet.v7carry .ds, .lb-sheet.v7carry .note, .lb-sheet.v7carry .lb-btn, .rv7, .lb-try [data-t^=v7_], .lb-try [data-t^=v7_] .sub, .lb-try .v7s, .dl-e .pile small, .dl-t .slot.e .who';
+    const tw = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+    document.querySelectorAll(SEL).forEach(e => {
+      const cs = getComputedStyle(e), b = e.getBoundingClientRect(), t = (e.textContent || '').trim(); if (!b.width || !b.height || cs.display === 'none') return;
+      const id = (e.className && String(e.className).split(' ')[0] || e.tagName) + '「' + t.slice(0, 10) + '」', fs = parseFloat(cs.fontSize);
+      if (t && fs < 11) out.push(id + ' 字級 ' + fs);
+      if (b.left < -0.5 || b.right > vw + 0.5 || b.top < -0.5 || b.bottom > vh + 0.5) out.push(id + ' 跑出畫面 ' + [b.left, b.top, b.right, b.bottom].map(Math.round).join(','));
+      if (t) { const r = tw(e); if (r.width > b.width + 1.5) out.push(id + ' 字比框寬 ' + Math.round(r.width) + '>' + Math.round(b.width)); if (r.height > b.height + 3 && cs.overflow !== 'visible') out.push(id + ' 字比框高'); }
+      if (t && b.top >= 0 && b.bottom <= vh) {   // 被蓋住：那個位置最上面的東西要是它自己（手牌上的記號不收點擊，改看最上面那張牌是不是它那張）
+        const top = document.elementFromPoint(Math.min(vw - 1, Math.max(0, b.left + b.width / 2)), Math.min(vh - 1, Math.max(0, b.top + b.height / 2)));
+        const tile = e.closest('.tile');
+        const ok = !top || e === top || e.contains(top) || top.contains(e) || (tile ? top.closest('.tile') === tile : false) || !!top.closest('.v7big, .v7np, .v7st');
+        if (!ok) out.push(id + ' 被蓋住（' + (String(top.className || top.tagName)).slice(0, 20) + '）');
+      }
+    });
+    // 色背底下的詞彼此不能碰到
+    const ws = [...document.querySelectorAll('.slot.e.v7b:not(.rows) .v7bk .wd')].filter(e => e.textContent.trim()).map(e => tw(e));
+    for (let k = 1; k < ws.length; k++) if (ws[k].left < ws[k - 1].right + 2) out.push('色背的詞相鄰不到 2px：' + Math.round(ws[k].left - ws[k - 1].right));
+    // 點擊區
+    const taps = { '「換」那一列': '.lb-lurow.v7', '櫃檯換貨': '.lb-bagline .v7ct', '帶配件的一列': '.lb-sheet.v7carry .lb-relic', '就帶這件': '.lb-sheet.v7carry .lb-btn', '試玩鈕': '.lb-try [data-t^=v7_]' }, tp = {};
+    for (const k in taps) document.querySelectorAll(taps[k]).forEach(e => { const b = e.getBoundingClientRect(); if (!b.width) return; tp[k] = [Math.round(b.width), Math.round(b.height)]; if (Math.min(b.width, b.height) < 40) out.push(k + ' 點擊區 ' + Math.round(b.width) + '×' + Math.round(b.height)); });
+    return { issues: out, taps: tp };
+  }
+  window.V7M = { audit, night, luHeads, carry, grabIcons, rules, tryV7, bigTag, backs, strip, chips, namePop, callout, say, aceBox, pile, starsFix, openSel, wordOf, UI7, ZH, COL };
 }

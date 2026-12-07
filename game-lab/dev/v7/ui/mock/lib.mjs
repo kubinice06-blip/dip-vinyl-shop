@@ -25,6 +25,7 @@ export async function seedV7(page, o = {}) {
     if (o.pos != null) E.jumpTo(r, C, o.pos);
     for (const k of ['maxHp', 'hp', 'atk', 'def', 'level', 'money']) if (o[k] != null) r[k] = o[k];
     if (o.handPlus) r.handPlus = o.handPlus;
+    if (o.forceRelics) r.relics = o.forceRelics.slice();   // v7 的一趟開局只帶一件（C3）；要拍「身上三件」時直接寫進這一趟
     const at = r.seedKey + '#1';
     const s = { v: 6, seen: o.seen || {}, learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext === true }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: (o.saveRelics || r.relics || []).slice(0, 3), tutorialDone: true, prologueDone: true, lastAce: nro.ace, lastBargain: null };
