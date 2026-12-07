@@ -3499,6 +3499,8 @@
   //       readHit＝被唬到多扣幾（蓋 C.trial.curve.read.hit.n；0＝拿掉）。讀：engine fightSetup→playerDef（v7Flip）／encWhen／trialGuest；序章、切磋、?fac=1 不套。
   //     b1 arc：一場三下。hp＝客人聲望（normal／boss 各一張 [到第幾位, 聲望] 表，0＝之後；菁英比照一般）、atk＝他的品味封頂（到第 capTo 位封頂 cap，之後每 every 位 +1；
   //       只套基本曲線，藏家與試煉階級的加成在後）、heal＝打贏回幾。讀：engine trialGuest／finishFight。
+  //       late（E3）＝第 from 位起再開一段變難（第 from 位以前一個數字都不動；from 要是某一輪的第一位、而且在 hp 表最後一段裡）：hpAdd／hpEvery＝聲望每 hpEvery 位再 +hpAdd（第 from 位就加）、
+  //         atkAdd／atkEvery＝品味同上、feintStep／feintMax＝唬人上限每位再 +feintStep 封頂 feintMax、rhoStep／rhoMax＝讀你同上。沒給的那一項＝不動；整個不給＝第 26 位以後不再變難（E2）。
   //     b2 rest：放過休息。n＝上場五張的場，放過的那張休息幾手。wearBack＝v7 開著時上場中的牌換輪也回幾格耐聽。讀：engine resolveTurn／pull、換輪那一步。
   //     b3 lineupFrom：上場五張從第幾位那一輪起（首趟也是）；newRun 寫 run.lineupFrom 時蓋過 C.lineup.from／firstRunFrom。
   //     c1 major：主修色。max＝「出那色 +1 星」的配件（C.relics[id].boost）同時最多帶幾件。讀：engine relicGive（所有發配件的入口）／relicClash／relicFree（清單不再出另外兩件）／
@@ -3543,7 +3545,8 @@
     arc: {
       hp: { normal: [[5, 14], [15, 19], [25, 23], [0, 26]], boss: [[5, 16], [10, 18], [15, 20], [20, 23], [0, 26]] },   // E3：每段 +1（T2；TUNING「第二輪」第 2 小節）
       atk: { cap: 3, capTo: 15, every: 10 },
-      heal: { normal: 1, elite: 3, boss: 2 }
+      heal: { normal: 1, elite: 3, boss: 2 },
+      late: { from: 26, atkAdd: 2, atkEvery: 5, feintStep: 0.02, feintMax: 0.4 }   // E3（T11 深度）：第 26 位起再變難——品味每 5 位再 +2（第 26 位就 +2）、唬人上限每位 +0.02 到 0.4
     },
     rest: { n: 3 },
     wearBack: 3,

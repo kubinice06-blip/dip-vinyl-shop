@@ -8124,7 +8124,8 @@ section('47 v7 B3 上場五張從第 6 位（newRun 蓋過 lineupFrom、首趟�
     eq([5, 10, 15, 20, 25, 30, 35].map(p => G(p, 'boss').hp), [16, 18, 20, 23, 26, 26, 27], '藏家聲望：16／18／20／23／26（E3 每段 +1；規格起點 14／15／17／19／20）');
     { const VS0 = cl(VS); VS0.arc.hp = { normal: [[5, 12], [15, 16], [25, 19], [0, 20]], boss: [[5, 14], [10, 15], [15, 17], [20, 19], [0, 20]] };   // 表換回規格起點：讀的是快照裡那張表
       eq([[1, 'normal'], [6, 'normal'], [16, 'normal'], [26, 'normal'], [31, 'normal'], [5, 'boss'], [10, 'boss'], [25, 'boss']].map(([p, c]) => EN.trialGuest(K, p, c, 0, VS0).hp), [12, 16, 19, 20, 21, 14, 15, 20], '聲望表讀快照（換一張表＝換一組數字）'); }
-    eq([1, 2, 3, 6, 10, 11, 15, 16, 20, 21, 25, 26, 35, 36].map(p => G(p, 'normal').atk), [0, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6], '一般客人品味：到第 15 位封頂 3、之後每 10 位 +1（現行每 5 位 +1）');
+    eq([1, 2, 3, 6, 10, 11, 15, 16, 20, 21, 25, 26, 35, 36].map(p => G(p, 'normal').atk), [0, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 7, 9, 12], '一般客人品味：到第 15 位封頂 3、之後每 10 位 +1（現行每 5 位 +1）；第 26 位起 arc.late 每 5 位再 +2（E3：第 26 位 5+2、第 35 位 5+4、第 36 位 6+6）');
+    { const VL = cl(VS); delete VL.arc.late; eq([26, 35, 36].map(p => EN.trialGuest(K, p, 'normal', 0, VL).atk), [5, 5, 6], '拿掉 arc.late：第 26 位以後照 arc.atk 的斜率（E2 的數字）'); }
     eq([1, 2, 3, 6, 10, 11, 15, 16, 20, 21, 25, 26].map(p => G0(p, 'normal').atk), [0, 1, 2, 2, 2, 3, 3, 4, 4, 5, 5, 6], '沒給 v7：現行曲線（每 5 位 +1）');
     eq([5, 10, 15, 20, 30].map(p => G(p, 'boss').atk - G(p - 1, 'normal').atk), [1, 1, 1, 1, 1], '藏家品味 +1（加在封頂之後）');
     eq([G(9, 'elite', 4).hp, G(10, 'boss', 5).hp, G(19, 'elite', 10).hp, G(20, 'boss', 10).hp], [22, 21, 29, 29], '試煉階級加的聲望在表之後（菁英第 4 階 +3、藏家第 5 階 +3、第 10 階再 +3）');
@@ -8325,6 +8326,7 @@ section('49 v7 S1b 策略：上場整組一起挑（luV7Score／luV7Best／lineu
     ok(lookDiff > 0, '規劃休息真的會改幾手的出法', { lookDiff, restHands }); }
   // ---- held.q／held.rho 蓋值 ----
   { const VS = EN.v7Of(K, { v7: S1B }), V = cl(VS), V2 = cl(VS), V3 = cl(VS); V.held = { fb: VS.held.fb }; V2.held.q = { feintMax: 0.2 }; V2.held.rho = { max: 0.3, hard: 0.2 }; V3.rules.a2 = false; V3.held.q = { feintMax: 0.2 };
+    for (const x of [V, V2, V3]) delete x.arc.late;                                   // E3：出貨值多了 arc.late（第 26 位起唬人上限再升；#56 驗），這一段只看 held 的蓋值
     eq(VS.held.q, { feintMax: 0.2 }, '出貨值：held.q 唬人上限 0.2（E3 第二輪調整，S1b 是 0.3；TUNING.md）');
     eq([6, 8, 12, 25].map(p => [EN.trialGuest(K, p, 'normal', 0, V).q, EN.trialGuest(K, p, 'normal', 0, VS).q]), [[0.7, 0.8], [0.6, 0.8], [0.6, 0.8], [0.6, 0.8]], '出貨值的照實率：第 6 位 0.7→0.8、第 8 位起 0.6→0.8（第 26 位以後另有 arc.late，#56 驗）');
     let same = 0, n = 0, qUp = 0, rhoDown = 0, tierOk = 0, a2Off = 0;
@@ -9043,6 +9045,11 @@ section('56 v7 E3 後段再變難（C.v7.arc.late）：沒給／from 0／那一�
     const bads = [{ from: 27 }, { from: 21 }, { from: 26, hpAdd: 1 }, { from: 26, hpAdd: 9, hpEvery: 5 }, { from: 26, feintStep: 0.5, feintMax: 0.5 }, { from: 26, rhoStep: 0.01 }, { from: 26, x: 1 }, 5];
     const KB = L => Object.assign({}, V7K, { v7: Object.assign({}, V7K.v7, { arc: Object.assign({}, V7K.v7.arc, { late: L }) }) });
     ok(bads.every(L => v7Problems(KB(L), EN).length >= 1), 'check-content：壞形狀都擋（from 不是某一輪第一位／落在前面幾段、Add 沒配 Every、超出範圍、Step 沒配 Max、多鍵、不是物件）', bads.map(L => v7Problems(KB(L), EN).length)); }
+  // 出貨值（E3 定案；TUNING「第二輪」第 4c 小節）：品味每 5 位 +2、唬人上限每位 +0.02 到 0.4；聲望、讀你不動
+  { eq(V0.arc.late, { from: 26, atkAdd: 2, atkEvery: 5, feintStep: 0.02, feintMax: 0.4 }, '出貨值的 arc.late 進快照');
+    eq([25, 26, 29, 31, 36, 41, 46].map(d => [G(d, V0, 0, 'normal').atk, G(d, base, 0, 'normal').atk]), [[4, 4], [7, 5], [7, 5], [9, 5], [12, 6], [14, 6], [17, 7]], '出貨值：一般客人的品味第 26 位起 7／9／12／14／17（沒有 late 是 5／5／6／6／7）');
+    eq([25, 26, 30, 35, 36, 60].map(d => [G(d, V0, 0, 'normal').q, G(d, base, 0, 'normal').q]), [[0.8, 0.8], [0.78, 0.8], [0.7, 0.8], [0.6, 0.8], [0.6, 0.8], [0.6, 0.8]], '出貨值：照實率第 26 位起每位 −0.02、第 35 位到 0.6 為止（沒有 late 一路 0.8）');
+    ok([26, 31, 40, 60].every(d => G(d, V0, 0).hp === G(d, base, 0).hp && G(d, V0, 0).rho === G(d, base, 0).rho), '出貨值：聲望、讀你不動'); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
