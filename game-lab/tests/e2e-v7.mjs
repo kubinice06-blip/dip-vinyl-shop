@@ -37,10 +37,21 @@
 //   V13f 資料卡：「主打：○○」（v7 全關＝照舊「常出：」）；規則卡上場那一段＝wearRule＋luRule＋restRule（v7 全關＝原本那兩句）
 //   V13g 配件：配件面板的名字與說明＝E.relicInfo；撞主修（加星的配件一次一件）＝櫃檯與領獎都出「換主修」的單子、那句剛好一次；v7 全關＝兩件都帶、不出單子
 //   V13h 攤位的配件：市集小物攤（買）與老闆的倉庫（免費）的名字與說明＝E.relicInfo；撞主修一樣出單子；錢要靠賣主修才夠時買鈕能按
+// 第四段（開局、規則卡、試玩）：
+//   V14  開局帶一件：存檔三件 → 挑王牌面板關掉之後才出帶一件面板（三列、第一列選著、列高 ≥56、名字與說明＝E.relicInfo、小字＝carryNote、沒有關閉鈕、放得下不捲）；
+//        點第二列、「就帶這件」→ run.relics／save.relics 只剩那一件、櫃檯配件跟著重算、底欄配件出來；打完第 1 位回到來客畫面再讀存檔＝還是那一件
+//   V14b 存檔一件、沒有：不問（一件＝直接帶、沒有＝空的）
+//   V14c v7 全關（&v7=0）、存檔三件：不問、三件都帶、整頁沒有 v7 開頭的 class
+//   V15  規則卡：六行逐字不動（跟 v7 全關那一趟一樣）、正下方 .rv7＝ruleBacks、上場那一段「第 2 輪起…休息 {n} 手」、375×548 放得下不捲；v7 全關＝沒有 .rv7、原本那兩句
+//   V15b 王牌的翻面三處（a4 的一趟 Lv1 就有）：規則卡翻面那一段、挑王牌面板（.apx-lv 不寫「學會翻面」、.apx-enc 看得到）、包包點王牌的資訊；v7 全關同樣 Lv1＝照舊（沒有、寫「下一級：學會翻面」）
+//   V16  老闆第一次講色背那句：客人開場白之後出、字＝ownerBacks、.v7s（z 7，名牌蓋不到）、色背金框（2px、閃三下、不吃點擊）；打開一張都還在；減少動態＝框照有不閃；
+//        丟第一手＝一起收、記 save.seen.v7backs；下一場不再說；舊規則的一趟、序章那一場不說（切磋在 V13d 一起量）
+//   V17  試玩面板「v7」那一段：沒帶 ?try=1 沒有小鈕；六顆（高 ≥44、字 ≥11）；色背開打（.dl.v7）；全關對照（同一位客人、舊畫面）；休息 3↔2 手（鈕上的字、content 那一組鍵、
+//        開好的那一趟的快照與 view().restN、規則卡那句、重新整理回 3）；第 6 位上場列；舊的兩句在 v7 的一趟讀 C.v7.ui；帶配件開打（帶一件面板三列）；翻面（第 2 手、吐司寫的那一步真的會翻面）
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot, marketOpen, prologueToDuel } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot, marketOpen, prologueToDuel, answerBargain } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.V7_ONLY || '').split(',').filter(Boolean);
@@ -103,6 +114,34 @@ async function toDuel(page, o = {}) {
   const ok = await duelReady(page, 30000);
   await sleep(o.settle || 500);
   return ok;
+}
+// ---- 第四段：照玩家的路開新的一趟（標題「再挑戰一趟」→ 種子 → 特價箱 → 挑王牌面板 → 帶一件面板）----
+// o.relics＝上一趟留在存檔的配件；o.q＝網址（v7 全關＝加 &v7=0：畫面的 createRun 照網址）；o.acePanel＝挑王牌面板要出來（seen.apexPick 不記）；o.onAce(page)＝面板開著時量東西
+// 走到「帶一件面板出來」或「來客畫面站穩、沒有面板」為止 → { carry, order（依序看到的面板）, ms }
+async function newRunFlow(page, o = {}) {
+  const q = o.q || Q('&fast=1');
+  await openTitle(page, q);
+  await seedRun(page, Object.assign({ v7: '1', seen: seenAll(Object.assign({ apexPick: !o.acePanel }, o.seen || {})) }, MAIN, { pos: 1 }));
+  await C(page, rel => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.run = null; s.relics = rel; s.prologueDone = true;
+    s.runs = [{ seedKey: 'e2e', runNo: 1, ace: 'hall', result: 'lose', reached: 12, bestStreak: 3, taken: 5, wins: 11 }]; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }, o.relics || []);
+  await openTitle(page, q);
+  await jsClick(page, '[data-a=push]');
+  const t0 = Date.now(), order = []; let carry = false, calm = 0, aceDone = false;
+  while (Date.now() - t0 < 60000) {
+    const st = await C(page, () => ({ scr: window.__lab.screen(), sheet: [...document.querySelectorAll('#panel > .lb-sheet')].map(x => x.className).join('|'), ec: !!document.querySelector('.ec-drawer'), run: !!window.__lab.run,
+      picked: !!(window.__lab.run && window.__lab.run.shop && window.__lab.run.shop.bargainPicked), busy: !!document.querySelector('.lb-toast:not(.out), .ds-say.owner') }));
+    const kind = /v7carry/.test(st.sheet) ? 'v7carry' : /apxpick/.test(st.sheet) ? 'apxpick' : /seeds/.test(st.sheet) ? 'seeds' : (st.ec || /bargain/.test(st.sheet)) ? 'bargain' : st.sheet ? 'other' : '';
+    if (kind && order[order.length - 1] !== kind) order.push(kind);
+    if (kind === 'v7carry') { carry = true; break; }
+    if (kind === 'seeds') await jsClick(page, '.lb-sheet.seeds [data-a=ok]');
+    else if (kind === 'apxpick') { if (!aceDone) { aceDone = true; await sleep(500); if (o.onAce) await o.onAce(page); } await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(300); }
+    else if (kind === 'bargain') await answerBargain(page);
+    else if (st.scr === 'night' && st.run && st.picked && !st.busy) { if (++calm >= 8) break; }
+    else { calm = 0; if (st.scr !== 'night') await page.mouse.click(page.viewportSize().width / 2, 120).catch(() => {}); }
+    await sleep(350);
+  }
+  await sleep(700);
+  return { carry, order, ms: Date.now() - t0 };
 }
 const waitTip = async page => { await page.waitForFunction(() => { const b = document.querySelector('#tutTip .tut-tip'); return !b || b.hidden; }, null, { timeout: 9000 }).catch(() => {}); await sleep(250); };
 // 整頁有沒有 class 以 v7 開頭的元素（回前幾個的 class）
@@ -1422,6 +1461,137 @@ async function runSize(browser, w, h) {
         `戰利品（第 17 位，${lt.lt ? '戰利品列' : '舊面板'}）：實心格 ${lt.s6} 顆＝pending.kept 裡 6 星的 ${lt.want6} 張、三張畫的星＝E.v7Card ${lt.cards.every(c => c.got && J(c.got) === J(c.want))}（${J(lt.cards.map(c => c.got))}）；收 ${take} → 包包裡 ${J(b2.stars)}、實心格 ${b2.s6}、沒有「壓」${b2.ptag === 0} ${lootOk}；` +
         `櫃檯箱子（第 6 位「${pickBin.best.k}」${shelf.length} 張、壓過跟原卡不同的 ${shelf.filter(x => J(x.want) !== J(x.orig)).length} 張）：架上每張的星＝E.v7Card ${shelf.every(x => J(x.got) === J(x.want))}、實心格對得上 ${shelf.every(x => x.s6 === x.six)}；買 ${buy >= 0 ? shelf[buy].id : '（沒有能買的）'}（架上 ${buy >= 0 ? J(shelf[buy].want) : ''}、原卡 ${buy >= 0 ? J(shelf[buy].orig) : ''}）→ 包包裡 ${J(b3 && b3.stars)} ${binOk}；${errTxt(page)}`);
     } catch (e) { record('V12b', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V14 開局帶一件（畫面第四段 j）：三件 → 面板；一件、沒有 → 不問；v7 全關 → 不問、三件都帶
+  if (want('V14')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const REL = ['monitor', 'boost_c', 'tube'];
+      let ace = null;
+      const fl = await newRunFlow(page, { relics: REL, acePanel: true, onAce: async pg => { ace = await C(pg, () => ({ carry: !!document.querySelector('.lb-sheet.v7carry'), ask: (window.__lab.run.carryAsk || []).slice(), hold: !!document.querySelector('.lb-bagline .rl.v7hold') })); } });
+      const look = () => C(page, () => { const R = e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, b: Math.round(r.bottom * 10) / 10, r: Math.round(r.right * 10) / 10 }; };
+        const s = document.querySelector('#panel > .lb-sheet.v7carry'), r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent, U = Ct.v7.ui; if (!s) return null;
+        const rows = [...s.querySelectorAll('[data-r]')].map(b => { const x = E.relicInfo(Ct, b.dataset.r, r.v7), ck = b.querySelector('.ck'), hit = document.elementFromPoint(R(b).x + R(b).w / 2, R(b).y + R(b).h / 2);
+          return { id: b.dataset.r, box: R(b), sel: b.classList.contains('sel'), nm: b.querySelector('.nm').textContent, ds: b.querySelector('.ds').textContent, wn: x.name, wd: x.desc, ck: ck ? getComputedStyle(ck).display : null, own: !!hit && b.contains(hit), fs: [parseFloat(getComputedStyle(b.querySelector('.nm')).fontSize), parseFloat(getComputedStyle(b.querySelector('.ds')).fontSize)], aria: b.getAttribute('aria-selected') }; });
+        const ok = s.querySelector('[data-a=ok]'), note = s.querySelector('.note'), sc = [s, ...s.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)).length, rl = document.querySelector('.lb-bagline .rl');
+        return { sheet: R(s), vh: innerHeight, vw: innerWidth, h3: s.querySelector('h3').textContent, ask: U.relicCarryAsk, rows, note: note ? note.textContent : null, noteWant: U.carryNote, btn: ok ? ok.textContent.trim() : null, btnWant: U.carryGo, btnBox: ok ? R(ok) : null, sc, x: !!s.querySelector('[data-a=close], .x'),
+          rlVis: rl ? getComputedStyle(rl).visibility : null, run: r.relics.slice(), counter: (r.shop.relics || []).slice(), save: JSON.parse(localStorage.getItem('dipGameLab_v1')).relics, c3: E.v7On(r, 'c3') }; });
+      const a = await look();
+      await page.touchscreen.tap(a.rows[1].box.x + a.rows[1].box.w / 2, a.rows[1].box.y + a.rows[1].box.h / 2); await sleep(300);
+      const b = await look();
+      await tapReady(page, '.lb-sheet.v7carry [data-a=ok]');
+      await page.waitForFunction(() => !document.querySelector('.lb-sheet.v7carry') && window.__lab.run && !window.__lab.run.carryAsk, null, { timeout: 8000 }).catch(() => {});
+      await sleep(900);
+      const c = await C(page, () => { const r = window.__lab.run, rl = document.querySelector('.lb-bagline .rl'); return { scr: window.__lab.screen(), run: r.relics.slice(), counter: (r.shop.relics || []).slice(), save: JSON.parse(localStorage.getItem('dipGameLab_v1')).relics, ask: r.carryAsk || null, sheet: !!document.querySelector('#panel > .lb-sheet'),
+        rl: rl ? { vis: getComputedStyle(rl).visibility, hold: rl.classList.contains('v7hold'), n: rl.querySelectorAll('svg, canvas, img, .pix, i').length, html: rl.innerHTML.length, aria: rl.getAttribute('aria-hidden') } : null, pos: r.pos,
+        fresh: (() => { const E = window.DipLabEngine, Ct = window.DipLabContent; try { const x = E.carryOffer(Ct, ['monitor', 'boost_c', 'tube'], { v7: undefined }); return x ? x.n : null; } catch (_) { return null; } })() }; });
+      // 打完第 1 位、回到來客畫面再讀存檔
+      await tapReady(page, '.lb-night [data-a=go]');
+      const dOk = await duelReady(page, 30000); await sleep(300);
+      const mid = await C(page, () => window.__lab.run.relics.slice());
+      await C(page, () => window.__lab.forceWin());
+      await passLoot(page, {});
+      await waitScreen(page, 'night', 20000); await sleep(900);
+      const e = await C(page, () => ({ pos: window.__lab.run.pos, run: window.__lab.run.relics.slice(), save: JSON.parse(localStorage.getItem('dipGameLab_v1')).relics, sheet: !!document.querySelector('#panel > .lb-sheet.v7carry') }));
+      const orderOk = fl.carry && fl.order.indexOf('apxpick') >= 0 && fl.order.indexOf('apxpick') < fl.order.indexOf('v7carry') && !!ace && !ace.carry && J(ace.ask) === J(REL);
+      const panelOk = !!a && a.c3 && a.rows.length === 3 && J(a.rows.map(r => r.id)) === J(REL) && a.rows[0].sel && !a.rows[1].sel && !a.rows[2].sel && a.rows.every(r => r.box.h >= 56 && r.nm === r.wn && r.ds === r.wd && r.own && r.fs[0] >= 11 && r.fs[1] >= 11) && a.rows[0].ck !== 'none' && a.rows[1].ck === 'none' &&
+        a.h3.includes(a.ask) && a.note === a.noteWant && a.btn === a.btnWant && a.btnBox.h >= 44 && a.sheet.b <= a.vh + 0.05 && a.sheet.y >= 0 && a.sc === 0 && !a.x && a.rlVis === 'hidden' && J(a.run) === J([REL[0]]);
+      const pickOk = !!b && b.rows[1].sel && !b.rows[0].sel && b.rows[1].ck !== 'none' && J(b.run) === J([REL[0]]);
+      const setOk = c.scr === 'night' && J(c.run) === J([REL[1]]) && J(c.save) === J([REL[1]]) && !c.ask && !c.sheet && !!c.rl && c.rl.vis === 'visible' && !c.rl.hold && c.pos === 1;
+      const keepOk = dOk && J(mid) === J([REL[1]]) && e.pos === 2 && J(e.run) === J([REL[1]]) && J(e.save) === J([REL[1]]) && !e.sheet;
+      record('V14', size, orderOk && panelOk && pickOk && setOk && keepOk && !errs(page).length,
+        `存檔三件 ${J(REL)}、開新的一趟：面板依序 ${J(fl.order)}（挑王牌面板開著時還沒有帶一件面板 ${!!ace && !ace.carry}、run.carryAsk ${J(ace && ace.ask)}） ${orderOk}；帶一件面板 ${a && J([a.sheet.x, a.sheet.y, a.sheet.w, a.sheet.h])}（下緣 ${a && a.sheet.b} ≤ ${a && a.vh}、會捲的 ${a && a.sc} 個、沒有關閉鈕 ${a && !a.x}）「${a && a.h3}」、三列高 ${J(a && a.rows.map(r => r.box.h))}（≥56）、第一列選著、名字與說明＝E.relicInfo ${a && a.rows.every(r => r.nm === r.wn && r.ds === r.wd)}、小字「${a && a.note}」＝carryNote、鈕「${a && a.btn}」${a && J([a.btnBox.w, a.btnBox.h])}、底欄配件先藏著 ${a && a.rlVis}、這時先帶 ${J(a && a.run)} ${panelOk}；` +
+        `點第二列 → 選的那一列換過去 ${pickOk}；「${a && a.btn}」→ run.relics ${J(c.run)}、save.relics ${J(c.save)}、櫃檯配件 ${J(a && a.counter)} → ${J(c.counter)}、底欄配件 ${c.rl && c.rl.vis} ${setOk}；` +
+        `開打時 ${J(mid)}、打完第 1 位回到第 ${e.pos} 位的來客畫面：run.relics ${J(e.run)}、save.relics ${J(e.save)}（沒挑的不留）、面板沒有再出來 ${!e.sheet} ${keepOk}；${errTxt(page)}`);
+    } catch (e) { record('V14', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  if (want('V14b')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const out = [];
+      for (const rel of [['tube'], []]) {
+        await C(page, () => { window.__c7 = 0; }).catch(() => {});
+        const fl = await newRunFlow(page, { relics: rel });
+        out.push(Object.assign({ rel, carry: fl.carry, order: fl.order }, await C(page, () => { const r = window.__lab.run; return { scr: window.__lab.screen(), run: r.relics.slice(), ask: r.carryAsk || null, v7: !!r.v7, sheet: !!document.querySelector('#panel > .lb-sheet'), hold: !!document.querySelector('.lb-bagline .rl.v7hold'), save: JSON.parse(localStorage.getItem('dipGameLab_v1')).relics }; })));
+      }
+      const ok = out.every(x => !x.carry && x.order.indexOf('v7carry') < 0 && x.scr === 'night' && x.v7 && !x.ask && !x.sheet && !x.hold && J(x.run) === J(x.rel));
+      record('V14b', size, ok && !errs(page).length, out.map(x => `存檔 ${J(x.rel)}：面板 ${J(x.order)}、帶一件面板 ${x.carry}、run.relics ${J(x.run)}、run.carryAsk ${J(x.ask)}`).join('；') + ` ${ok}；${errTxt(page)}`);
+    } catch (e) { record('V14b', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  if (want('V14c')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const REL = ['monitor', 'boost_c', 'tube'];
+      const fl = await newRunFlow(page, { relics: REL, q: Q('&fast=1&v7=0') });
+      const x = await C(page, () => { const r = window.__lab.run; return { scr: window.__lab.screen(), run: r.relics.slice(), ask: r.carryAsk || null, v7: !!r.v7, sheet: !!document.querySelector('#panel > .lb-sheet'), hold: !!document.querySelector('.lb-bagline .rl.v7hold') }; });
+      const v7c = await v7Classes(page);
+      const ok = !fl.carry && fl.order.indexOf('v7carry') < 0 && x.scr === 'night' && !x.v7 && !x.ask && !x.sheet && J(x.run) === J(REL) && !v7c.length;
+      record('V14c', size, ok && !errs(page).length, `v7 全關（&v7=0）、存檔三件：面板 ${J(fl.order)}、帶一件面板 ${fl.carry}、這一趟沒有 v7 快照 ${!x.v7}、三件都帶 ${J(x.run)}、整頁 v7 開頭的 class ${v7c.length} 個 ${ok}；${errTxt(page)}`);
+    } catch (e) { record('V14c', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V15 規則卡（畫面第四段 k）：六行不動、補色背那一句、上場那一段、翻面那一段；V15b 王牌的翻面三處
+  if (want('V15') || want('V15b')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const rules = async () => {
+        await jsClick(page, '#top [data-a=help]'); await page.waitForSelector('.lb-help .lb-rules', { timeout: 5000 }).catch(() => {}); await sleep(400);
+        const out = await C(page, () => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, b: Math.round(r.bottom * 10) / 10 }; };
+          const m = document.querySelector('.lb-help'), r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent; if (!m) return null;
+          const sc = [m, ...m.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)).length, q = k => m.querySelector(k), tx = k => (q(k) ? q(k).textContent : null);
+          const aid = E.apexAceId ? E.apexAceId(r, Ct) : Ct.aces[r.ace]; let enc = null, line = null;
+          try { enc = r.v7 ? (E.v7AbilityOf(Ct, aid, 1, r.v7) || {}).encore || null : null; line = enc ? E.encoreLine(Ct, enc) : null; } catch (_) {}
+          return { help: R(m), vh: innerHeight, li: [...m.querySelectorAll('ol.rl li div')].map(x => x.textContent), lines: (Ct.rules.lines || []).slice(), rv7: tx('.rv7'), rv7Box: R(q('.rv7')), rv7Fs: q('.rv7') ? parseFloat(getComputedStyle(q('.rv7')).fontSize) : null, want: Ct.v7.ui.ruleBacks, rlu: tx('.rlu'), renc: tx('.renc'), sc, n: r.v7 && r.v7.rest ? r.v7.rest.n : null, from: r.v7 ? r.v7.lineupFrom : null, aid, line, lvs: r.aceLvs || null,
+            order: [...m.querySelectorAll('ol.rl, .rv7, .renc, .rlu')].map(e => e.className.split(' ').pop()) }; });
+        await C(page, () => { const b = document.querySelector('.lb-help [data-a=close], .lb-help .x, .lb-modal [data-a=close]'); if (b) b.click(); }); await sleep(350);
+        if (await page.$('.lb-help')) { await page.keyboard.press('Escape').catch(() => {}); await sleep(300); }
+        return out;
+      };
+      await start(page, { seed: { pos: 7 } });
+      const on = await rules();
+      // 王牌資訊（包包裡點王牌）
+      const info = async () => { await jsClick(page, '.lb-bagline [data-a=bag]'); await page.waitForSelector('.lb-sheet.bag', { timeout: 5000 }).catch(() => {}); await sleep(500);
+        const aid = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine; return E.apexAceId ? E.apexAceId(r, window.DipLabContent) : window.DipLabContent.aces[r.ace]; });
+        const sel = `.lb-sheet.bag .lb-ct[data-cid="${aid.replace(/"/g, '\\"')}"]`;
+        const pt = await C(page, s0 => { const e = document.querySelector(s0 + ' .cv') || document.querySelector(s0); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
+        if (pt) await page.touchscreen.tap(pt.x, pt.y);
+        const open = await page.waitForSelector('#cardInfoMask', { timeout: 5000 }).then(() => true, () => false); await sleep(400);
+        const t = await C(page, () => { const e = document.querySelector('#cardInfoMask [data-tut=info-enc]'), g = document.querySelector('#cardInfoMask'); return { enc: e ? e.textContent : null, all: g ? g.innerText.replace(/\s+/g, ' ').slice(0, 400) : '' }; });
+        await C(page, () => { const b = document.getElementById('ciClose'); if (b) b.click(); }); await sleep(350);
+        await C(page, () => { const x = document.querySelector('.lb-sheet.bag [data-a=close]'); if (x) x.click(); }); await sleep(400);
+        return Object.assign({ open, tile: !!pt }, t); };
+      const ciOn = want('V15b') ? await info() : null;
+      await start(page, { q: Q('&fast=1&v7=0'), seed: { v7: '0', pos: 7 } });
+      const off = await rules();
+      const ciOff = want('V15b') ? await info() : null;
+      if (want('V15')) {
+        const six = on.li.length === 6 && J(on.li) === J(off.li) && on.li.slice(0, 5).every((t, i) => t === on.lines[i]) && (on.li[5] === on.lines[5] || on.li[5].length > 0);
+        const rv7 = on.rv7 === on.want && on.rv7Fs >= 11 && on.order.indexOf('rl') === 0 && on.order.indexOf('rv7') === 1 && off.rv7 === null;
+        const rlu = !!on.rlu && on.rlu.includes('第 2 輪起挑五張上場') && on.rlu.includes(`休息 ${on.n} 手`) && on.n === 3 && !!off.rlu && !/休息/.test(off.rlu) && off.rlu.includes('第 4 輪起挑五張上場');
+        const fit = on.help.b <= on.vh + 0.05 && on.help.y >= 0 && on.sc === 0 && off.sc === 0 && off.help.b <= off.vh + 0.05;
+        record('V15', size, six && rv7 && rlu && fit && !errs(page).length,
+          `v7 的一趟第 7 位的規則卡：六行 ${on.li.length} 行、前五行逐字＝C.rules.lines ${on.li.slice(0, 5).every((t, i) => t === on.lines[i])}、六行跟 v7 全關那一趟逐字相同 ${J(on.li) === J(off.li)} ${six}；六行正下方 .rv7「${on.rv7}」＝ruleBacks ${on.rv7 === on.want}（${on.rv7Fs}px、順序 ${J(on.order)}）、v7 全關沒有 ${off.rv7 === null} ${rv7}；` +
+          `上場那一段「${on.rlu}」（休息 ${on.n} 手＝run.v7.rest.n）、v7 全關「${off.rlu}」 ${rlu}；規則卡 ${J([on.help.x, on.help.y, on.help.w, on.help.h])}（下緣 ${on.help.b} ≤ ${on.vh}）、會捲的元素 ${on.sc} 個；v7 全關 ${J([off.help.w, off.help.h])}、會捲的 ${off.sc} 個 ${fit}；${errTxt(page)}`);
+      }
+      if (want('V15b')) {
+        // 挑王牌面板（v7 的一趟與 v7 全關各開一次新的一趟）
+        const aceLook = async q => { let a = null; await newRunFlow(page, { relics: [], acePanel: true, q, onAce: async pg => { a = await C(pg, () => ({ lv: (document.querySelector('.lb-sheet.apxpick .apx-lv') || {}).textContent || null, enc: (document.querySelector('.lb-sheet.apxpick .apx-enc') || {}).textContent || null, encVis: !!(document.querySelector('.lb-sheet.apxpick .apx-enc') && document.querySelector('.lb-sheet.apxpick .apx-enc').offsetParent && !document.querySelector('.lb-sheet.apxpick .apx-enc').hidden), v7: !!window.__lab.run.v7, lvs: window.__lab.run.aceLvs || null })); } }); return a; };
+        const aOn = await aceLook(Q('&fast=1')), aOff = await aceLook(Q('&fast=1&v7=0'));
+        const core = on.line ? on.line.slice(on.line.indexOf('：') + 1) : null;
+        const rOk = !!core && !!on.renc && on.renc.includes(core) && off.renc === null && !on.lvs;
+        const pOk = !!aOn && aOn.v7 && !!aOn.lv && !/學會翻面/.test(aOn.lv) && aOn.encVis && !!aOn.enc && aOn.enc.includes(core) && !!aOff && !aOff.v7 && !!aOff.lv && /下一級：學會翻面/.test(aOff.lv) && !(aOff.encVis && aOff.enc && aOff.enc.includes(core));
+        const iOk = !!ciOn && ciOn.open && !!ciOn.enc && ciOn.enc.includes(core) && !!ciOff && ciOff.open && !ciOff.enc;
+        record('V15b', size, rOk && pOk && iOk && !errs(page).length,
+          `v7 的一趟（a4）、王牌 ${on.aid} Lv1：E.encoreLine(v7AbilityOf(…, 1).encore)＝「${on.line}」；規則卡翻面那一段「${on.renc}」含那一句 ${!!core && !!on.renc && on.renc.includes(core)}、v7 全關同樣 Lv1 沒有那一段 ${off.renc === null} ${rOk}；` +
+          `挑王牌面板：v7「${aOn && aOn.lv}」（沒有「學會翻面」）、翻面那行「${aOn && aOn.enc}」看得到 ${aOn && aOn.encVis}；v7 全關「${aOff && aOff.lv}」、翻面那行「${aOff && aOff.enc}」 ${pOk}；` +
+          `王牌資訊（包包點王牌）：v7「${ciOn && ciOn.enc}」、v7 全關 ${ciOff && (ciOff.enc === null ? '沒有翻面那一行' : '「' + ciOff.enc + '」')}（開得起來 ${ciOn && ciOn.open}／${ciOff && ciOff.open}） ${iOk}；${errTxt(page)}`);
+      }
+    } catch (e) { for (const n of ['V15', 'V15b']) if (want(n) && !results.some(r => r.n === n && r.size === size)) record(n, size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 
