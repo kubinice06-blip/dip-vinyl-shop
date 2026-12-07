@@ -26,6 +26,8 @@
 //   V8   大場面的章：他唬人你看穿的一手一顆「看穿」、不蓋字、不擋點擊、停住等點、點了一起收；最擠的字（打穿王牌＋14 個字的第三行）不相交；收尾那一手不蓋小章
 //   V9   結果框放得下：三句補充句＋翻面＋新句，矮盤面先壓成一行（.v7x1）、紀錄裡是全文
 import fs from 'fs';
+import { execFileSync } from 'child_process';
+import { fileURLToPath } from 'url';
 import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
@@ -263,6 +265,58 @@ async function wordRows(page) {
   }
   return rows;
 }
+
+// ---- 第二段：結果句、大場面的章、結果框放不下 ----
+// origin/main 的 duel.js（V7「不帶 o 逐字照舊」的對照；沒有 git 或沒有這個分支＝null，那一小項照實寫略過）
+let OLD_DUEL = null;
+try { OLD_DUEL = execFileSync('git', ['show', 'origin/main:game-lab/duel.js'], { cwd: fileURLToPath(new URL('.', import.meta.url)), encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { OLD_DUEL = null; }
+// 造一手「你剋中」：他照 setNext 出第 j 張的 Y 色（Y 不是提示那一色＝他唬人），你出剋 Y 的 X 色裡星數差最大的那張。
+//   o.kind＝這一手的提示改成明指 one／不露 none；o.why＝他這一手的理由（read＝想抓你上一手）；o.Y＝指定他出哪一色；o.pHp／o.eHp／o.eMax／o.eDef＝直接改聲望與底氣
+const rigCounter = (page, o = {}) => C(page, o => {
+  const E = window.DipLabEngine, d = window.__lab.rawDuel(), CO = { c: 'o', o: 'h', h: 'c' };
+  if (o.why) d.plan.why = o.why;
+  if (o.kind) { d.plan.hint.kind = o.kind; d.plan.hint.not = null; }
+  if (o.Y && d.plan.hint.attr === o.Y) d.plan.hint.attr = CO[o.Y];
+  for (const [k, f] of [['pHp', () => { d.p.hp = o.pHp; }], ['eHp', () => { d.e.hp = o.eHp; }], ['eMax', () => { d.e.max = o.eMax; }], ['eDef', () => { d.e.def = o.eDef; }]]) if (o[k] != null) f();
+  const hintA = d.plan.hint.attr, acts = E.legalActions(d).filter(a => !a.ace && !a.apex);
+  let best = null;
+  d.e.hand.forEach((c, j) => { if (!c || Math.max(c.c, c.o, c.h) >= 7) return;   // 他的王牌不拿來造
+    for (const Y of ['c', 'o', 'h']) { if (Y === hintA || (o.Y && Y !== o.Y)) continue; const X = CO[Y];
+      for (const a of acts) { if (a.attr !== X) continue; const gap = d.p.hand[a.i][X] - c[Y]; if (!best || gap > best.gap) best = { j, Y, i: a.i, X, gap }; } } });
+  if (best) window.__lab.duelLab.setNext({ i: best.j, attr: best.Y });
+  window.DipLabDuel.api().rerender();
+  return best;
+}, o);
+// 丟一手、等到揭曉停住；回結果框亮起來的那一格畫面章在不在（不延遲＝跟結果框同一格出現）
+async function throwBig(page, act) {
+  C(page, a => { window.DipLabDuel.api().play(a); }, act).catch(() => {});
+  const first = await page.waitForFunction(() => { const c = document.querySelector('.dl .callout.on'); return c ? { big: document.querySelectorAll('.dl-t .v7big').length } : false; }, null, { timeout: 15000, polling: 'raf' }).then(x => x.jsonValue(), () => null);
+  const held = await page.waitForFunction(() => { const D = window.DipLabDuel; return D && D.api() && (D.api().waiting() || !!D.debug().endTx); }, null, { timeout: 15000 }).then(() => true, () => false);
+  await sleep(700);
+  return { first, held };
+}
+// 結果框與章現在的樣子：章的框跟框裡每一行字的範圍（Range）相交幾處、離「你」那一列多遠、補充句那一行
+const callLook = page => C(page, () => {
+  const D = window.DipLabDuel, c = document.querySelector('.dl .callout'), tb = document.querySelector('.dl-t'), bs = [...document.querySelectorAll('.dl-t .v7big')], b = bs[0], R = e => e.getBoundingClientRect(), r1 = n => Math.round(n * 10) / 10;
+  const tw = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+  const shown = e => !!e && !e.hidden && e.offsetParent !== null && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden';
+  const br = b && R(b), cr = R(c), hit = [];
+  if (b) c.querySelectorAll('.l1, .l2 .v, .l2 .nt .ns, .l3, .l4').forEach(e => { if (!(e.textContent || '').trim() || !shown(e)) return; const r = tw(e), ox = Math.min(br.right, r.right) - Math.max(br.left, r.left), oy = Math.min(br.bottom, r.bottom) - Math.max(br.top, r.top); if (ox > 0.5 && oy > 0.5) hit.push(e.className.split(' ')[0] + ' ' + r1(ox) + '×' + r1(oy)); });
+  const you = document.querySelector('.dl-p .nmrow'), youTop = you ? Math.min(...[...you.children].map(R).filter(r => r.width && r.height).map(r => r.top)) : null, you1 = you && you.firstElementChild ? R(you.firstElementChild).top : null;
+  const nt = c.querySelector('.l2 .nt'), ns = nt ? [...nt.querySelectorAll('.ns:not(.enc)')] : [], enc = c.querySelector('.l2 .nt .enc'), l3 = c.querySelector('.l3'), inBox = e => { const r = R(e); return r.width > 0 && r.height > 0 && r.left >= cr.left - 1 && r.right <= cr.right + 1 && r.top >= cr.top - 1 && r.bottom <= cr.bottom + 1; };
+  const hd = D.debug().hands.slice(-1)[0], cl = hd && hd.evs.find(e => e.t === 'clash');
+  return { on: c.classList.contains('on'), cls: c.className, x1: c.classList.contains('v7x1'), x: c.classList.contains('v7x'), box: [r1(cr.left), r1(cr.top), r1(cr.width), r1(cr.height)], over: r1(cr.bottom - R(tb).bottom), youGap: youTop == null ? null : r1(youTop - cr.bottom),
+    n: bs.length, tx: b ? b.textContent : '', small: !!(b && b.classList.contains('s')), fs: b ? getComputedStyle(b).fontSize : '', pe: b ? getComputedStyle(b).pointerEvents : '', big: br ? [r1(br.left), r1(br.top), r1(br.width), r1(br.height)] : null, hit, rowGap: br && you1 != null ? r1(you1 - br.bottom) : null, rowGapAll: br && youTop != null ? r1(youTop - br.bottom) : null,
+    sr: (c.querySelector('.v7sr') || {}).textContent || '', l1: (c.querySelector('.l1') || {}).textContent || '', l3: l3 && shown(l3) ? l3.textContent : '', l3in: !!(l3 && shown(l3) && inBox(l3)), l4: shown(c.querySelector('.l4')),
+    nt: nt && shown(nt) ? { tops: [...new Set(ns.filter(shown).map(e => r1(R(e).top)))], shown: ns.filter(shown).length, lineH: enc && shown(enc) ? r1(R(enc).top - R(nt).top) : r1(R(nt).height), cut: nt.scrollWidth > nt.clientWidth + 1, in: inBox(nt), first: ns[0] && shown(ns[0]) ? r1(R(ns[0]).left - cr.left) : null, tx: ns.map(e => e.textContent).join('') } : null,
+    enc: enc && shown(enc) ? { tx: enc.textContent, in: inBox(enc) } : null,
+    cl: cl ? { n: cl.n, kind: cl.kind, why: cl.why, bluff: !!cl.bluff, hk: cl.hint && cl.hint.kind, eAce: !!cl.eAce, toE: cl.toE, toP: cl.toP, blocked: cl.blocked || null, notes: (cl.notes || []).map(x => (x && x.stat) || (x && x.relic) || 'x') } : null,
+    ct: hd && hd.ct ? { l1: hd.ct.l1, l3: hd.ct.l3, saw: !!hd.ct.saw, caught: !!hd.ct.caught, big: hd.ct.big || '', notes: hd.ct.notes, encLine: hd.ct.encLine || '' } : null,
+    waiting: D.api().waiting(), phase: D.debug().phase, bigLog: D.debug().log.filter(x => /^big:/.test(x)), hintLog: D.debug().log.filter(x => /^hint:/.test(x)), endTx: D.debug().endTx || null, vn: (D.api().view() || {}).n };
+});
+// 章擺對了沒：一顆、14px、高 ≥16、不擋點擊、不壓字、下緣不超過「你」那一列
+const bigOk = (m, text) => !!m && m.n === 1 && m.tx === text && m.fs === '14px' && m.big[3] >= 16 && m.pe === 'none' && !m.hit.length && m.rowGap >= 0 && m.rowGapAll >= 0;
+const bigTxt = m => (m ? `「${m.tx}」×${m.n} ${m.fs} ${J(m.big)}${m.small ? '（不轉的那一版）' : ''}、壓到字 ${J(m.hit)}、離「你」那一列 ${m.rowGap}` : '沒量到');
 
 async function runSize(browser, w, h) {
   const size = `${w}x${h}`;
@@ -711,6 +765,207 @@ async function runSize(browser, w, h) {
       record('V5d', size, okD && !errs(page).length, `v7 'b2,b3'（快照 ${J(rules)}）第 7 位：.dl「${a.cls}」有 .v7r 沒有 .v7；揭曉停住時丟的那張 .v7out、其餘不動；點繼續後休息籤看得到 ${t0 && t0.tag && t0.tag.vis}「${t0 && t0.tag && t0.tag.tx}」${J(t0 && t0.tag && t0.tag.box)} 字 ${J(t0 && t0.tag && t0.tag.fs)}px、封面壓暗 ${t0 && /brightness/.test(t0.filter)}；` +
         `沒有小標（${x.chips}）、沒有色背（${x.bk}）、他那格照舊蓋著 ${x.q}；聽膩的那張照現行畫斜紋 ${x.worn && x.worn.sk} 與「${x.worn && x.worn.wnTx}」${x.worn && x.worn.wn}；${errTxt(page)}`);
     } catch (e) { record('V5d', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V7 結果句（直接餵 clashText）
+  if (want('V7')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      await openTitle(page, Q('&fast=1'));
+      const r = await C(page, src => {
+        const Cn = window.DipLabContent, D = window.DipLabDuel, T = D._fmt.text(Cn), U = Cn.v7.ui, DT = Cn.duelText;
+        const base = { n: 2, pAttr: 'c', eAttr: 'h', pStar: 5, eStar: 5, kind: 'counter', toE: 6, toP: 0, blocked: null, notes: [] };
+        const G = [
+          ['1 沒線索', Object.assign({}, base, { bluff: false, why: 'honest', hint: { attr: 'h', line: 'x', kind: 'none', not: null } })],
+          ['2 明指照實', Object.assign({}, base, { bluff: false, why: 'honest', hint: { attr: 'h', line: 'x', kind: 'one', not: null } })],
+          ['3 readHonest', Object.assign({}, base, { bluff: false, why: 'readHonest', rel: 'counter', hint: { attr: 'h', line: 'x', kind: 'one', not: null } })],
+          ['4 read＋明指唬人', Object.assign({}, base, { bluff: true, why: 'read', rel: 'counter', hint: { attr: 'o', line: 'x', kind: 'one', not: null } })],
+          ['5 read＋不露', Object.assign({}, base, { bluff: true, why: 'read', rel: 'counter', hint: { attr: 'o', line: 'x', kind: 'none', not: null } })],
+          ['6 半指', Object.assign({}, base, { bluff: false, why: 'honest', hint: { attr: 'h', line: 'x', kind: 'half', not: 'o' } })],
+          ['7 他讀到你', Object.assign({}, base, { pAttr: 'o', eAttr: 'h', kind: 'countered', toE: 0, toP: 5, bluff: true, why: 'read', rel: 'mirror', hint: { attr: 'c', line: 'x', kind: 'one', not: null } })],
+          ['8 看穿但剋不動', Object.assign({}, base, { kind: 'tie', toE: 0, blocked: 'gap', by: 'p', eStar: 7, bluff: true, why: 'read', rel: 'counter', hint: { attr: 'o', line: 'x', kind: 'one', not: null } })]
+        ];
+        let old = null, oldErr = '';
+        if (src) { const cur = window.DipLabDuel; try { (0, eval)(src); old = window.DipLabDuel._fmt.clashText; } catch (e) { oldErr = e.message; } window.DipLabDuel = cur; }
+        const cnt = t => (String(t).match(/看穿/g) || []).length;
+        return { U: { readWhy: U.readWhy, readDodge: U.readDodge }, readRight: DT.readRight, honest: DT.honestPlain, saw: T('seeThroughPlain', { e: '硬蕊' }), oldErr, hasOld: !!old,
+          rows: G.map(([name, cl]) => { const a = D._fmt.clashText(cl, T, Cn.hints, undefined, { v7: true }), a2 = D._fmt.clashText(cl, T, Cn.hints, undefined, { v7: true, ui: U }), b = D._fmt.clashText(cl, T, Cn.hints), o = old ? old(cl, T, Cn.hints) : null;
+            const noC = Object.assign({}, a); delete noC.caught;
+            return { name, l1: a.l1, l3: a.l3, caught: a.caught, n: cnt(a.l1 + a.l3), same2: JSON.stringify(a) === JSON.stringify(a2), b1: b.l1, b3: b.l3, bKey: 'caught' in b, vsOld: o ? JSON.stringify(b) === JSON.stringify(o) : null, asOld: JSON.stringify(noC) === JSON.stringify(b) }; }) };
+      }, OLD_DUEL);
+      const [g1, g2, g3, g4, g5, g6, g7, g8] = r.rows, RR = r.readRight;
+      const okNew = !g1.l1.includes(RR) && g1.l3 === '' && g1.caught === false &&
+        g2.l1.startsWith(RR) && g2.l3 === r.honest &&
+        g3.l1.startsWith(RR) && g3.l3 === r.honest && g3.n === 0 && g3.caught === false &&
+        g4.l1 === r.saw && g4.l3 === r.U.readWhy && g4.n === 1 && g4.caught === true &&
+        !g5.l1.includes(RR) && g5.l3 === r.U.readDodge && g5.n === 1 && g5.caught === true &&
+        g6.l1.startsWith(RR) && g7.asOld && g8.asOld && r.rows.every(x => x.same2);
+      // 不帶 o＝舊算法：剋中一律加「讀對了。」、沒有新句、回傳值沒有 caught 這把鍵；有 origin/main 的檔就整個回傳值逐字比
+      const okOld = g1.b1.startsWith(RR) && g5.b1.startsWith(RR) && g4.b3 === '' && g5.b3 === '' && r.rows.every(x => !x.bKey) && (r.hasOld ? r.rows.every(x => x.vsOld === true) : true);
+      const words = [r.U.readWhy, r.U.readDodge].every(t => !/閃掉|櫃台|——|—/.test(t)) && [...r.U.readDodge].length === 14;
+      record('V7', size, okNew && okOld && words && !errs(page).length, `帶 {v7:true}：(1) 提示沒指顏色、你剋中「${g1.l1}」不加「${RR}」；(2) 明指照實「${g2.l1}」／「${g2.l3}」；(3) readHonest「${g3.l3}」、看穿 ${g3.n} 次；(4) read＋明指唬人「${g4.l1}」／「${g4.l3}」＝readWhy ${g4.l3 === r.U.readWhy}、看穿 ${g4.n} 次；` +
+        `(5) read＋不露「${g5.l1}」／「${g5.l3}」＝readDodge ${g5.l3 === r.U.readDodge}（${[...r.U.readDodge].length} 字）、看穿 ${g5.n} 次；(6) 半指也算有線索 ${g6.l1.startsWith(RR)}；(7) 他讀到你、(8) 看穿但剋不動＝跟舊算法一樣 ${g7.asOld && g8.asOld}；ui 給不給都一樣 ${r.rows.every(x => x.same2)}。` +
+        `不帶 o：(1)(5) 照舊加「${RR}」${g1.b1.startsWith(RR) && g5.b1.startsWith(RR)}、(4)(5) 沒有新句 ${g4.b3 === '' && g5.b3 === ''}、沒有 caught 鍵 ${r.rows.every(x => !x.bKey)}；` +
+        (r.hasOld ? `八組整個回傳值跟 origin/main 的 duel.js 逐字相同 ${r.rows.every(x => x.vsOld === true)}` : `（origin/main 的 duel.js 讀不到${r.oldErr ? '：' + r.oldErr : ''}，逐字比略過）`) + `；${errTxt(page)}`);
+    } catch (e) { record('V7', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V8 大場面的章
+  if (want('V8')) {
+    const out = [], oks = [];
+    const feedCl = { n: 2, pAttr: 'c', eAttr: 'h', pStar: 5, eStar: 5, kind: 'counter', toE: 6, toP: 0, why: 'read', bluff: true, hint: { attr: 'o', line: 'x', kind: 'none', not: null }, notes: [] };
+    // ---- (a) 真的一手「他唬人、你看穿」→ (b) 最擠的字直接餵 → (c) 翻盤那一手 → (d) 收尾那一手
+    {
+      const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+      try {
+        const ok = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 40, maxHp: 40 } });
+        await waitTip(page);
+        const U = await C(page, () => window.DipLabContent.v7.ui), DT = await C(page, () => window.DipLabContent.duelText);
+        const p1 = await rigCounter(page, { kind: 'one' });
+        const f1 = await throwBig(page, { i: p1.i, attr: p1.X });
+        const a = await callLook(page);
+        await sleep(3000);
+        const a3 = await callLook(page);
+        await tapGo(page);
+        const aGone = await callLook(page);
+        const okA = ok && !!p1 && a.cl.kind === 'counter' && a.cl.bluff && a.ct.saw && bigOk(a, U.bigSaw) && f1.first && f1.first.big === 1 && a.waiting && a.l4 && a.sr === U.bigSaw && a3.waiting && bigOk(a3, U.bigSaw) && J(a3.big) === J(a.big) && aGone.n === 0 && aGone.phase === 'choose' && aGone.vn === 2 && J(a.bigLog) === J(['big:' + U.bigSaw]);
+        oks.push(okA);
+        out.push(`(a) 第 1 手他唬人你看穿（他出第 ${p1 && p1.j} 張的${ZH[p1 && p1.Y]}、你出${ZH[p1 && p1.X]}；${a.cl.kind}、唬人 ${a.cl.bluff}）「${a.l1}」：章 ${bigTxt(a)}；結果框亮的那一格章就在 ${!!(f1.first && f1.first.big === 1)}；停住等點 ${a.waiting}、過 3 秒還在 ${bigOk(a3, U.bigSaw)}、仍等點 ${a3.waiting}；讀屏字接「${a.sr}」；點一下 → 第 ${aGone.vn} 手選牌、章 ${aGone.n} 顆`);
+        // (b) 最擠的字：「打穿王牌」＋14 個字的第三行（第 2 手：上一手小列在、盤面最小）
+        const feed = async o => { const ct = await C(page, ([cl, o]) => { const t = window.DipLabDuel.api()._callout(cl, o); return { l3: t.l3 }; }, [feedCl, o]); await sleep(700); const m = await callLook(page); await C(page, () => { window.DipLabDuel.api()._callout(null); }); await sleep(400); return Object.assign(m, { l3fed: ct.l3 }); };
+        const b1 = await feed({ wait: true, big: U.bigAce }), b2 = await feed({ big: U.bigAce }), b3 = await callLook(page);
+        const okB = [b1, b2].every(m => bigOk(m, U.bigAce) && [...m.l3fed].length === 14 && m.l3 === U.readDodge) && b1.l4 && !b2.l4 && b3.n === 0;
+        oks.push(okB);
+        out.push(`(b) 直接餵「${U.bigAce}」＋第三行「${b1.l3fed}」（${[...b1.l3fed].length} 字）：有「點一下繼續」那一行 ${bigTxt(b1)}；沒有那一行 ${bigTxt(b2)}；收掉後章 ${b3.n} 顆`);
+        // (c) 翻盤：你落後（20/40 對 10/19）→ 這一手剋中之後領先；同一手也是看穿＝只蓋「翻盤」一顆
+        const p2 = await rigCounter(page, { kind: 'one', pHp: 20, eHp: 10 });
+        const f2 = await throwBig(page, { i: p2.i, attr: p2.X });
+        const c = await callLook(page);
+        await tapGo(page);
+        const okC = !!p2 && c.cl.kind === 'counter' && c.ct.saw && c.cl.toE > 0 && c.cl.toP === 0 && bigOk(c, U.bigTurn) && f2.first && f2.first.big === 1 && c.bigLog.length === b3.bigLog.length + 1 && c.bigLog[c.bigLog.length - 1] === 'big:' + U.bigTurn;
+        oks.push(okC);
+        out.push(`(c) 第 2 手落後變領先（你 20/40、他 10/19，剋中扣他 ${c.cl.toE}）而且也是看穿 ${c.ct.saw}：只蓋一顆 ${bigTxt(c)}`);
+        // (d) 收尾那一手（他剩 1、你看穿而且剋中）：不蓋小章，收尾的大章照舊
+        const p3 = await rigCounter(page, { kind: 'one', eHp: 1 });
+        C(page, a => { window.DipLabDuel.api().play(a); }, { i: p3.i, attr: p3.X }).catch(() => {});
+        let seenBig = 0;
+        for (let k = 0; k < 60; k++) { const x = await C(page, () => ({ big: document.querySelectorAll('.dl-t .v7big').length, end: !!window.DipLabDuel.debug().endTx, wait: window.DipLabDuel.api().waiting() })); seenBig = Math.max(seenBig, x.big); if (x.end) break; if (x.wait) { await sleep(600); await tapGo(page); } else await sleep(150); }
+        await sleep(500);
+        const d = await callLook(page);
+        const okD = !!p3 && d.cl.kind === 'counter' && d.ct.saw && d.ct.big === '' && seenBig === 0 && d.n === 0 && J(d.bigLog) === J(c.bigLog) && d.endTx && d.endTx.title === DT.koWin;
+        oks.push(okD && !errs(page).length);
+        out.push(`(d) 第 3 手把他打到 0（${d.cl.kind}、看穿 ${d.ct.saw}）：小章 ${seenBig} 顆、紀錄沒多 ${J(d.bigLog) === J(c.bigLog)}、收尾大章「${d.endTx && d.endTx.title}」＝koWin ${!!(d.endTx && d.endTx.title === DT.koWin)}；${errTxt(page)}`);
+      } catch (e) { oks.push(false); out.push('(a–d) exception ' + e.message); }
+      await ctx.close();
+    }
+    // ---- (e) 打穿王牌（真的一手：他照實丟王牌、你剋中）→ (f) v7 的場不送 tip_hit
+    {
+      const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+      try {
+        const ok = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 40, maxHp: 40, relics: ['boost_c'] }, seen: { tip_hit: false } });
+        await waitTip(page);
+        const U = await C(page, () => window.DipLabContent.v7.ui);
+        const pl = await C(page, () => { const E = window.DipLabEngine, d = window.__lab.rawDuel(), CO = { c: 'o', o: 'h', h: 'c' }, X = CO[d.plan.attr];
+          const a = E.legalActions(d).filter(x => !x.ace && !x.apex && x.attr === X).sort((x, y) => d.p.hand[y.i][X] - d.p.hand[x.i][X])[0]; return { why: d.plan.why, attr: d.plan.attr, hint: d.plan.hint.attr, hk: d.plan.hint.kind, i: a.i, X }; });
+        const f = await throwBig(page, { i: pl.i, attr: pl.X });
+        const e = await callLook(page);
+        await tapGo(page);
+        const okE = ok && pl.why === 'ace' && e.cl.eAce && e.cl.kind === 'counter' && !e.ct.saw && !e.ct.caught && bigOk(e, U.bigAce) && f.first && f.first.big === 1;
+        oks.push(okE);
+        out.push(`(e) 第 1 手他照實丟王牌（${ZH[pl.attr]}，提示${ZH[pl.hint]}）、你出${ZH[pl.X]}剋中（${e.cl.kind}、eAce ${e.cl.eAce}、扣他 ${e.cl.toE}）：章 ${bigTxt(e)}`);
+        // (f) 被唬到多扣那句小字硬塞進來（v7 的場本來是 0）：他唬人而且剋中你 → 小字在、對決不送 tip_hit
+        const pf = await C(page, () => { const E = window.DipLabEngine, d = window.__lab.rawDuel(), CO = { c: 'o', o: 'h', h: 'c' };
+          d.e.hit = 2; d.plan.hint.kind = 'one'; d.plan.hint.not = null; d.p.hp = 40;
+          const hintA = d.plan.hint.attr, acts = E.legalActions(d).filter(a => !a.ace && !a.apex); let best = null;
+          d.e.hand.forEach((c, j) => { if (!c || Math.max(c.c, c.o, c.h) >= 7) return; for (const a of acts) { const Y = CO[a.attr]; if (Y === hintA) continue; const gap = c[Y] - d.p.hand[a.i][a.attr]; if (!best || gap > best.gap) best = { j, Y, i: a.i, X: a.attr, gap }; } });
+          window.__lab.duelLab.setNext({ i: best.j, attr: best.Y }); window.DipLabDuel.api().rerender(); return best; });
+        await throwBig(page, { i: pf.i, attr: pf.X });
+        const g = await callLook(page), tip = await C(page, () => { const b = document.querySelector('#tutTip .tut-tip'); return b && !b.hidden ? b.getAttribute('data-tip') : null; });
+        const okF = g.cl.kind === 'countered' && g.cl.notes.includes('feint') && !g.hintLog.includes('hint:tip_hit') && tip !== 'tip_hit' && g.n === 0;
+        oks.push(okF && !errs(page).length);
+        out.push(`(f) v7 的場第 2 手被唬到（${g.cl.kind}、小字 ${J(g.cl.notes)}，feint 是測試硬塞的）：對決送出的提示 ${J(g.hintLog)} 沒有 tip_hit ${!g.hintLog.includes('hint:tip_hit')}、這一手也沒有章 ${g.n === 0}；${errTxt(page)}`);
+      } catch (e) { oks.push(false); out.push('(e–f) exception ' + e.message); }
+      await ctx.close();
+    }
+    // ---- (g) 對照：舊規則的場同樣的一手照舊送 tip_hit、沒有章
+    {
+      const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+      try {
+        await toDuel(page, { q: Q('&v7=0'), seed: { v7: '0', autoNext: false, hp: 40, maxHp: 40 }, seen: { tip_hit: false } });
+        await waitTip(page);
+        const pf = await C(page, () => { const E = window.DipLabEngine, d = window.__lab.rawDuel(), CO = { c: 'o', o: 'h', h: 'c' };
+          d.e.hit = 2; d.plan.hint.kind = 'one'; d.plan.hint.not = null;
+          const hintA = d.plan.hint.attr, acts = E.legalActions(d).filter(a => !a.ace && !a.apex); let best = null;
+          d.e.hand.forEach((c, j) => { if (!c || Math.max(c.c, c.o, c.h) >= 7) return; for (const a of acts) { const Y = CO[a.attr]; if (Y === hintA) continue; const gap = c[Y] - d.p.hand[a.i][a.attr]; if (!best || gap > best.gap) best = { j, Y, i: a.i, X: a.attr, gap }; } });
+          window.__lab.duelLab.setNext({ i: best.j, attr: best.Y }); window.DipLabDuel.api().rerender(); return best; });
+        await throwBig(page, { i: pf.i, attr: pf.X });
+        const g = await callLook(page), cls = await v7Classes(page);
+        const okG = g.cl.kind === 'countered' && g.cl.notes.includes('feint') && g.hintLog.includes('hint:tip_hit') && g.n === 0 && !cls.length && !('caught' in (await C(page, () => window.DipLabDuel.debug().hands.slice(-1)[0].ct)));
+        oks.push(okG && !errs(page).length);
+        out.push(`(g) 對照，舊規則的場同樣被唬到（小字 ${J(g.cl.notes)}）：照舊送 ${J(g.hintLog.filter(x => /tip_hit/.test(x)))}、沒有章 ${g.n === 0}、整頁沒有 v7 開頭的 class ${!cls.length}；${errTxt(page)}`);
+      } catch (e) { oks.push(false); out.push('(g) exception ' + e.message); }
+      await ctx.close();
+    }
+    // ---- (h) 六手打完比聲望條贏的那一場：收尾大章的標題照舊（RULINGS 18：不改）
+    {
+      const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+      try {
+        await toDuel(page, { seed: { hp: 40, maxHp: 40 } });
+        const DT = await C(page, () => window.DipLabContent.duelText);
+        // 打完對決馬上會收掉（加速檔）：收尾大章一出來就先記下來
+        await C(page, () => { window.__end = null; const t = setInterval(() => { const D = window.DipLabDuel, g = D && D.debug && D.debug(); if (!g || !g.endTx || !D.api()) return; const v = D.api().view() || {};
+          window.__end = { endTx: g.endTx, n: v.n, over: v.over || null, big: document.querySelectorAll('.dl-t .v7big').length }; clearInterval(t); }, 25); });
+        for (let k = 0; k < 6; k++) {
+          await C(page, k => { const d = window.__lab.rawDuel(); d.p.hp = d.p.max; d.e.max = 300; d.e.hp = k === 5 ? 150 : 300; window.DipLabDuel.api().rerender(); }, k);
+          const act = await anyAct(page);
+          if (k < 5) await playHand(page, act); else C(page, a => { window.DipLabDuel.api().play(a); }, act).catch(() => {});
+        }
+        await page.waitForFunction(() => !!window.__end, null, { timeout: 20000 }).catch(() => {});
+        const x = (await C(page, () => window.__end)) || {};
+        const okH = !!x.endTx && x.over && x.over.by === 'rounds' && x.over.win === true && x.endTx.title === DT.roundsOut && x.endTx.title !== DT.koWin && !x.big;
+        oks.push(okH && !errs(page).length);
+        out.push(`(h) 六手打完比聲望條贏（${J(x.over)}）：大章標題「${x.endTx && x.endTx.title}」＝現行的 roundsOut ${!!(x.endTx && x.endTx.title === DT.roundsOut)}（RULINGS 18：不改）、副標「${x.endTx && x.endTx.sub}」、沒有小章 ${!x.big}；${errTxt(page)}`);
+      } catch (e) { oks.push(false); out.push('(h) exception ' + e.message); }
+      await ctx.close();
+    }
+    record('V8', size, oks.length === 8 && oks.every(Boolean), out.join('\n      ／') + (oks.every(Boolean) ? '' : `\n      小項 ${J(oks)}`));
+  }
+
+  // ---------------------------------------------------------------- V9 結果框放得下（三句補充句＋翻面＋新句）
+  if (want('V9')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const ok = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 30, maxHp: 40, relics: ['boost_c'] } });
+      await waitTip(page);
+      const U = await C(page, () => window.DipLabContent.v7.ui);
+      // 第 1 手：先發動王牌（之後才等得到翻面），隨便出一張
+      await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; window.DipLabDuel.api().rerender(); window.DipLabDuel.api().apex(true); });
+      await sleep(450);
+      const fired = await C(page, () => window.DipLabDuel.api().fireApex());
+      await sleep(500);
+      await throwHold(page, await anyAct(page));
+      await tapGo(page);
+      // 第 2 手：他想抓你上一手（why read）、提示不露、出硬蕊；你出經典剋中（重量盤 +1 星、品味多扣、他的底氣少扣）→ 翻面成立
+      const p2 = await rigCounter(page, { why: 'read', kind: 'none', Y: 'h', eDef: 1 });
+      await throwBig(page, { i: p2.i, attr: p2.X });
+      const m = await callLook(page);
+      const shot = process.env.V7_SHOT ? await page.screenshot({ path: `${process.env.V7_SHOT}/v9-${size}.png` }).then(() => true, () => false) : false;
+      await tapGo(page);
+      // 本場紀錄裡那一手：補充句是全文
+      const rc = await C(page, n => { const D = window.DipLabDuel; D.recap('hand', n); const el = document.querySelector('.dl .dl-rc'); const li = el ? [...el.querySelectorAll('.rc-res .nts li')].map(x => x.textContent) : null, cut = el ? [...el.querySelectorAll('.rc-res .nts li')].some(x => x.scrollWidth > x.clientWidth + 1) : null, v3 = el ? (el.querySelector('.rc-res .v3') || {}).textContent || '' : ''; const row = D.api().recapRows().find(r => r.n === n); D.recap(false); return { li, cut, v3, row: row && row.ct ? row.ct.notes : null }; }, m.cl ? m.cl.n : 2);
+      const real = ok && fired && !!p2 && m.cl.kind === 'counter' && m.cl.why === 'read' && m.cl.hk === 'none' && J(m.cl.notes) === J(['boost_c', 'atk', 'eDef']) && m.ct.notes.length === 4 && !!m.ct.encLine && m.ct.l3 === U.readDodge && m.ct.caught;
+      const fits = m.over <= 4 && m.youGap >= 0 && !!m.enc && m.enc.in && m.enc.tx === m.ct.encLine && m.l3 === U.readDodge && m.l3in && m.l4 && m.waiting && !m.x;
+      const small = h <= 548;
+      const line = small
+        ? m.x1 && m.nt && m.nt.shown === 3 && m.nt.tops.length === 1 && m.nt.lineH <= 13 && m.nt.in && m.nt.cut && m.nt.first != null && m.nt.first >= 0
+        : !m.x1 && m.nt && m.nt.shown === 3 && m.nt.in && !m.nt.cut;
+      const full = rc.li && J(rc.li) === J(m.ct.notes) && rc.cut === false && J(rc.row) === J(m.ct.notes) && rc.v3 === U.readDodge;
+      record('V9', size, real && fits && line && full && bigOk(m, U.bigSaw) && !errs(page).length, `第 2 手真的打出三句補充句＋翻面＋新句（${J(m.cl.notes)}、「${m.ct.encLine}」、「${m.ct.l3}」）：結果框「${m.cls}」${J(m.box)}、超出牌桌 ${m.over}px（≤4）、離「你」那一列 ${m.youGap}px；` +
+        (small ? `壓成一行 .v7x1 ${m.x1}（沒有整行收 ${!m.x}）：補充句三句同一行 ${m.nt && m.nt.tops.length === 1}、行高 ${m.nt && m.nt.lineH}px（≤13）、尾端省略 ${m.nt && m.nt.cut}、在框裡 ${m.nt && m.nt.in}` : `不需要壓（沒有 .v7x1 ${!m.x1}、.v7x ${!m.x}）：補充句三句都在、沒被切 ${m.nt && !m.nt.cut}`) +
+        `；翻面金字「${m.enc && m.enc.tx}」與第三行都在框裡 ${!!(m.enc && m.enc.in && m.l3in)}；章 ${bigTxt(m)}；紀錄第 ${m.cl.n} 手的補充句 ${J(rc.li)}＝全文 ${!!full}、第三行「${rc.v3}」；${errTxt(page)}`);
+    } catch (e) { record('V9', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 }

@@ -3954,8 +3954,10 @@
         if (c.localCover) cards[id].localCover = c.localCover; if (c.coverUrl) cards[id].coverUrl = c.coverUrl;
       });
     });
-    return { eid: d.e.id || null, name: d.e.name || '', log: JSON.parse(JSON.stringify(d.log)), pMax: d.p.max, eMax: d.e.max, maxRounds: (E.CFG && E.CFG.maxRounds) || 6,
+    var out = { eid: d.e.id || null, name: d.e.name || '', log: JSON.parse(JSON.stringify(d.log)), pMax: d.p.max, eMax: d.e.max, maxRounds: (E.CFG && E.CFG.maxRounds) || 6,
       over: d.over ? { win: !!d.over.win, by: d.over.by || null } : null, apex: !!d.apexMode, cards: cards };
+    if (d.v7 && d.v7.rules) out.v7 = true;   // v7 的場：打完之後看紀錄，結果句跟當時結果框同一套（clashText 的第五個參數；沒有快照的場不多這個鍵）
+    return out;
   }
   function rcLinks() {
     var r = save.run, F = r && r.lastFight;
@@ -3967,7 +3969,7 @@
     if (!F || !RC || !Dl || !Dl._fmt) return null;
     var T = Dl._fmt.text(C);
     var cardOf = function (id) { return card(id) || (F.cards && F.cards[id]) || null; };
-    var rows = RC.rowsOf(F.log, { T: T, hints: C.hints, hintLines: C.hintLines, cardOf: cardOf, pMax: F.pMax, eMax: F.eMax, U: F.apex ? ((C.apexTrial && C.apexTrial.ui) || {}) : undefined });
+    var rows = RC.rowsOf(F.log, { T: T, hints: C.hints, hintLines: C.hintLines, cardOf: cardOf, pMax: F.pMax, eMax: F.eMax, U: F.apex ? ((C.apexTrial && C.apexTrial.ui) || {}) : undefined, o: F.v7 ? { v7: true } : undefined });
     var m = modal('lb-recap', '', null, { foot: false });
     var pane = qs('.pane', m);
     pane.setAttribute('aria-label', T('rcListDone'));

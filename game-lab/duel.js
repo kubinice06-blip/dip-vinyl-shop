@@ -236,8 +236,15 @@
     return g ? fillU(U.lit, { give: g }) : '';
   }
   const fillU = (t, o) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : m));
-  function clashText(c, T, hints, U) {
+  // v7 畫面第二段（dev/v7/ui/PLAN.md §1-e、裁定 23；BUILD.md 第二段裁定）：第五個參數 o＝{ v7: true, ui?: C.v7.ui }，由這一場有沒有 v7 快照決定（createDuel 的 SNAP；recap.js 經 ctx.o 帶進來）。
+  //   沒給＝逐字舊算法。給了改兩件事：
+  //   (1) 有線索才加「讀對了。」：提示有指顏色（hint.kind 不是 none）而且你剋中；提示沒指顏色、或這一手是下面 (2) 那種，不加
+  //   (2) 他想抓你上一手而唬人（why 'read'；readHonest 不算）被你剋中＝翻面成立的那一手（engine enc.via 'read' 同一個條件）：第三行換成
+  //       readDodge「他想抓你上一手，被你看穿了。」；第一行已經是現成的看穿句（「你看穿了！…」）時用 readWhy「他想抓你上一手。」——同一個框裡「看穿」只講一次
+  const v7UIOf = () => { const Cn = (typeof window !== 'undefined' && window.DipLabContent) || null; return (Cn && Cn.v7 && Cn.v7.ui) || {}; };
+  function clashText(c, T, hints, U, o) {
     T = T || T0;
+    const v7 = !!(o && o.v7), U7 = v7 ? (o.ui || v7UIOf()) : null;
     const rule = ruleText(c, T);
     const apx = !!c && 'apex' in c;                    // 頂點卡試做的對決（clash 事件才有 apex 鍵；旗標關時沒有 → 下面三種情形都不會發生，一字不改）
     if (apx && !U) U = apexUIOf();
@@ -259,7 +266,8 @@
     const read = c.kind === 'counter', saw = lie && (read || (c.blocked === 'gap' && BEATS_OF[c.pAttr] === c.eAttr));
     // 他讀到你（11-17）：他照你上一手的應付方式出（why read／readHonest）而且剋中你 → l1「他讀到你了！」、l3 講你上一手（rel）
     const gotRead = !!h && (c.why === 'read' || c.why === 'readHonest') && c.kind === 'countered';
-    if (read && !saw && T('readRight')) l1 = T('readRight') + l1;
+    const caught = v7 && read && c.why === 'read';     // v7：他想抓你上一手、唬人、被你剋中
+    if (read && !saw && T('readRight') && (!v7 || (!!h && hk !== 'none' && !caught))) l1 = T('readRight') + l1;
     if (h && c.script) {                               // 教學那場（有劇本）：照舊念關鍵字「『key』是 X」
       const x = hintOf(hints, h), key = x && x.key ? x.key : null, hz = ZH[h.attr], e = ZH[c.eAttr];
       if (c.bluff) {
@@ -278,12 +286,15 @@
         if (c.blocked) l3 = rule.replace(/[，,]\s*$/, '。');
       } else if (hk !== 'none') l3 = T('honestPlain');
     }
+    if (caught) { const t3 = saw ? U7.readWhy : U7.readDodge; if (t3) l3 = t3; }
     const notes = (c.notes || []).map(n => (typeof n === 'string' ? n : n && n.text) || '').filter(Boolean);
     if (apx && c.eAce && U && U.eAceNote) notes.push(U.eAceNote);   // 旗標下你的王牌不比星，他帶的照舊 7 星：丟出來那手寫明（審查 11-16）
     const encLine = c.enc ? encLitText(c.enc) : '';                // 第 I 波翻面：成立那手多一行（結果框金字、上一手那行、紀錄都看得到）
     if (encLine) notes.push(encLine);
     const cost = (c.notes || []).filter(n => n && typeof n === 'object' && n.cost && n.text).map(n => n.text);   // v6 第 4 段 gear2：代價那下（鑽石唱針被剋多扣）＝紅字
-    return { l1, l2, l3, cls, rule, notes, bluff: (c.script ? !!c.bluff : lie || gotRead) && !saw, read, saw, gotRead, encLine, cost };
+    const out = { l1, l2, l3, cls, rule, notes, bluff: (c.script ? !!c.bluff : lie || gotRead) && !saw, read, saw, gotRead, encLine, cost };
+    if (v7) out.caught = caught;                       // v7 才多這個鍵（沒給 o 的回傳值一個鍵都不多）
+    return out;
   }
 
   // ------------------------------------------------------------------ module state
@@ -320,6 +331,8 @@
     const REST = !!(duel && Array.isArray(view().rest));
     const SNAP = !!(duel && duel.v7 && duel.v7.rules);
     const UR = ((REST || SNAP) && content.v7 && content.v7.ui) || {};
+    const CT_O = SNAP ? { v7: true, ui: UR } : undefined;   // clashText 的第五個參數（結果框、上一手那行、這場紀錄同一套）
+    const A4 = !!(duel && typeof E.v7On === 'function' && E.v7On(duel, 'a4'));   // v7 翻面：這種場沒有「被唬多扣 1」，不送 tip_hit
     const S = {
       v: view(), phase: 'choose', sel: null, busy: false, destroyed: false, speed: 1,
       anims: new Set(), timers: new Set(), infoOpen: 0, held: 0, table: null, flash: null, triForce: null,
@@ -329,6 +342,7 @@
       readRun: 0, sounds: [],
       lpd: null, lpOn: false, lpFade: false,   // 上一手小列：放的那一手（{e,p,n} 快照）、有沒有長出來（第一次換手起）、揭曉中變淡
       np: null,   // v7：點他名字跳的小框（掛在 body）
+      big: null,  // v7：大場面的章（掛在牌桌；跟結果框一起收）
       hold: null, shown: 0, rc: null, rcInfo: false,   // 11-17：停住（{at, done, tap}）、紀錄列到第幾手（揭曉那一刻才算；續玩＝log 有幾手）、上一手詳情／這場紀錄面板、面板裡開了唱片資訊
     };
     S.shown = ((duel && duel.log) || []).length;
@@ -483,7 +497,7 @@
     function recapRows() {
       const RC = window.DipLabRecap;
       if (!RC || !duel) return [];
-      return RC.rowsOf(duel.log, { T, hints, hintLines: content.hintLines, cardOf: rcCard, pMax: duel.p.max, eMax: duel.e.max, shown: S.shown, U: apexMode() ? apxUI() : undefined });
+      return RC.rowsOf(duel.log, { T, hints, hintLines: content.hintLines, cardOf: rcCard, pMax: duel.p.max, eMax: duel.e.max, shown: S.shown, U: apexMode() ? apxUI() : undefined, o: CT_O });
     }
     // view：'hand'（k＝第幾手）｜'list'
     function openRecap(view, k) {
@@ -1784,23 +1798,95 @@
       els.table.classList.add('res');
       // 補充句（配件、品味、底氣）跟數字同一行放不下：自己另起一行、可以折行（一句不拆開；審查 #9）
       if (f1 || f2 || l2.scrollWidth > l2.clientWidth + 1) l2.classList.add('wrap');
+      if (SNAP) bigMake(ct.big || '');   // v7 大場面的章（先建好，placeCallout 一起擺）
       placeCallout();
       if (rm()) A(c, [{ opacity: 0 }, { opacity: 1 }], { duration: 150, fill: 'both' });
       else A(c, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: .6 }, { transform: 'scale(1)', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.18,.9,.32,1.25)', fill: 'both' });
+      if (SNAP && S.big) bigIn();
+    }
+    // ---------------- v7 大場面的章（PLAN §1-e、裁定 25；只在有快照的場） ----------------
+    //   一手最多一個，順序：翻盤＞看穿＞打穿王牌。「品味勝出」是收尾那張大章（現成的 koWin）：這一場結束的那一手不另外蓋小章（收尾的大章就是那一手的章）。
+    //   翻盤＝這一手之前你的聲望比例落後、之後領先；看穿＝他唬人被你剋中（看得出來的唬 ct.saw，或他想抓你上一手那種 ct.caught）；打穿王牌＝他丟王牌而你剋中
+    function bigOf(cl, ct, v0, v1, over) {
+      if (!SNAP || over || !cl) return '';
+      const lead = v => (v.pHp | 0) * (v.eMax | 0) - (v.eHp | 0) * (v.pMax | 0);
+      if (lead(v0) < 0 && lead(v1) > 0) return UR.bigTurn || '';
+      if (cl.kind === 'counter' && (ct.saw || ct.caught)) return UR.bigSaw || '';
+      if (cl.kind === 'counter' && cl.eAce) return UR.bigAce || '';
+      return '';
+    }
+    // 章掛在牌桌那一層（不掛在結果框裡：框的層級比封面下那行字低）；讀屏的字接在結果框（aria-live）最後面
+    function bigMake(text) {
+      if (S.big) { try { S.big.remove(); } catch (_) {} S.big = null; }
+      const c = els.call; let sr = c.querySelector('.v7sr');
+      if (!text) { if (sr) sr.remove(); return; }
+      if (!sr) { sr = document.createElement('span'); sr.className = 'v7sr'; c.appendChild(sr); }
+      sr.textContent = text;
+      const b = document.createElement('span'); b.className = 'v7big'; b.setAttribute('aria-hidden', 'true'); b.textContent = text;
+      els.table.appendChild(b); S.big = b;
+      log('big:' + text);
+    }
+    // 出現：fx.js 蓋章開頭那一下（2.4 倍縮到 1 倍、300 ms）＋閃一下，演完停住、不自己消失；減少動態＝直接出現
+    function bigIn() {
+      const b = S.big, f = Fx(); if (!b || rm()) return;
+      const base = b.classList.contains('s') ? '' : 'rotate(-2deg)';
+      try { if (f && f.stampIn) f.stampIn(b, base); else A(b, [{ transform: `${base} scale(2.4)`, opacity: 0 }, { transform: `${base} scale(.92)`, opacity: 1, offset: .7 }, { transform: `${base} scale(1)`, opacity: 1 }], { duration: 300, easing: 'ease-out' }); } catch (_) {}
+      try { if (f && f.flash) f.flash('#fff', 120); } catch (_) {}
+    }
+    // 位置三段（裁定 25）：(1) 結果框裡左下角（左 +5、下緣離框底 2），跟「點一下繼續」同一行；(2) 會壓到框裡的字＝往下滑到章的上緣貼著那行字的下緣（壓在框的下框線上、往外掛幾 px）；
+    //   (3) 滑下去會碰到「你」那一列＝章改成不轉、行高 14（.s），再照 (1)(2) 擺一次。
+    //   量法不受結果框進場動畫（縮放）影響：框用 offset 那一組；字的範圍用 Range 量完除回縮放比例。轉 −2°（中心點）的章，上下各多算半個寬 × sin 2°
+    function placeBig() {
+      const b = S.big, c = els.call; if (!b || !c.classList.contains('on')) return;
+      const cr = c.getBoundingClientRect(), sc = c.offsetWidth && cr.width ? cr.width / c.offsetWidth : 1;
+      const tr = els.table.getBoundingClientRect(), ty = tr.top + els.table.clientTop;
+      const lines = [...c.querySelectorAll('.l1, .l2 .v, .l2 .nt .ns, .l3, .l4')].map(e => {
+        if (!(e.textContent || '').trim() || e.hidden || !e.offsetParent) return null;
+        const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); if (!r.width || !r.height) return null;
+        return { l: c.offsetLeft + (r.left - cr.left) / sc, r: c.offsetLeft + (r.right - cr.left) / sc, t: c.offsetTop + (r.top - cr.top) / sc, b: c.offsetTop + (r.bottom - cr.top) / sc };
+      }).filter(Boolean);
+      const row = [...els.p.querySelectorAll('.nmrow > b, .nmrow .relics > *, .nmrow .st > *, .nmrow .hpn')].map(e => e.getBoundingClientRect()).filter(r => r.width && r.height);
+      const rowTop = row.length ? Math.min(...row.map(r => r.top)) - ty : Infinity;
+      const left = c.offsetLeft + 5;
+      b.style.left = left + 'px';
+      const put = () => {
+        const bw = b.offsetWidth, bh = b.offsetHeight, tilt = b.classList.contains('s') ? 0 : Math.ceil(bw / 2 * Math.sin(2 * Math.PI / 180) * 10) / 10;
+        let top = c.offsetTop + c.offsetHeight - bh - 2 - tilt;
+        for (let k = 0; k < 4; k++) {   // 壓到哪一行就滑到那一行下面（滑下去又壓到別行＝再滑；最多四次）
+          const hit = lines.filter(x => x.r > left - .5 && x.l < left + bw + .5 && x.b > top - tilt + .25 && x.t < top + bh + tilt - .25);
+          if (!hit.length) break;
+          top = Math.max(...hit.map(x => x.b)) + tilt;
+        }
+        b.style.top = (Math.round(top * 10) / 10) + 'px';
+        return top + bh + tilt > rowTop;
+      };
+      b.classList.remove('s');
+      if (put()) { b.classList.add('s'); if (put()) b.style.top = (Math.round((rowTop - b.offsetHeight - 1) * 10) / 10) + 'px'; }   // 還是太低（沒量到過）：貼著「你」那一列上面
     }
     // 結果框長在字帶裡（上緣＝字帶上緣）；四行（唬你＋剋不動）在矮螢幕放不下時整個往上挪，不蓋到牌桌下的黑線與「你／聲望」那列（RH-3）；
     //   最多挪到封面下緣（蓋到封面下那行字，不蓋封面）
     //   挪到底還放不下（唬你＋剋不動兩句都換行）：行距收緊一點（.tight）
+    //   v7（有快照的場；裁定 24）：挪到底、收了行距還超出牌桌 4 px 以上＝先把補充句壓成一行、尾端省略（.v7x1），還超過才整行收（.v7x）；翻面的金字與第三行都留著，紀錄裡照寫全文
     function placeCallout() {
+      const c = els.call;
+      if (!SNAP) { placeCall0(); return; }
+      c.classList.remove('v7x1', 'v7x');
+      if (placeCall0() > 4) { c.classList.add('v7x1'); if (placeCall0() > 4) { c.classList.remove('v7x1'); c.classList.add('v7x'); placeCall0(); } }
+      placeBig();
+    }
+    // 回還超出牌桌幾 px（往上挪到底之後；0＝放得下）
+    function placeCall0() {
       const c = els.call;
       c.style.marginTop = ''; c.classList.remove('tight');
       const avail = els.table.clientHeight - 2 - c.offsetTop, up = (parseFloat(getComputedStyle(els.table).getPropertyValue('--lab')) || 19) + 4;
       let h = c.offsetHeight;
       if (h - avail > up) { c.classList.add('tight'); h = c.offsetHeight; }
       if (h > avail) c.style.marginTop = -Math.min(h - avail, up) + 'px';
+      return Math.max(0, h - avail - up);
     }
     function hideCallout() {
       const c = els.call; if (!c.classList.contains('on')) return;
+      if (S.big) { const b = S.big; S.big = null; const a0 = A(b, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }), rmv = () => { try { b.remove(); } catch (_) {} }; if (a0) a0.finished.then(rmv, rmv); else rmv(); }   // v7 大場面的章跟結果框一起收
       const a = A(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
       const done = () => { c.classList.remove('on'); els.table.classList.remove('res'); S.anims.forEach(x => { try { if (x.effect && x.effect.target === c) x.cancel(); } catch (_) {} }); };
       if (a) a.finished.then(done, done); else done();
@@ -1883,7 +1969,7 @@
     function oneTimeTips(cl, ct) {
       if (ct ? ct.bluff && !ct.gotRead : cl.bluff) hint('tip_bluff', ['result']);   // 11-17：看得出來的唬才算（半指出另一色、不露都不算）
       if (ct && ct.gotRead) hint('tip_read', ['result']);                           // 11-17：第一次被他讀到
-      if ((cl.notes || []).some(n => n && n.stat === 'feint')) hint('tip_hit', ['result']);
+      if (!A4 && (cl.notes || []).some(n => n && n.stat === 'feint')) hint('tip_hit', ['result']);   // v7 翻面（a4）的場沒有「被唬多扣」：不送
       if (cl.blocked === 'gap') hint('tip_block', ['result']);
       if (cl.ace) hint('tip_ace', ['result']);          // 第一次丟王牌（FIXLIST 2；hint 一場只送一次）
       if (cl.pAttr === cl.eAttr) hint('tip_mirror', ['result']);
@@ -1912,7 +1998,8 @@
       const t0 = performance.now();
       // 第 I 波翻面：這手成立（或上一場留下來的這手生效）＝{t:'encore'}；結果句吃 enc（clashText 多一行）
       const ee = evs.find(e => e.t === 'encore') || null;
-      const ct = clashText(ee ? Object.assign({}, cl, { enc: { give: ee.give, mode: ee.mode, src: ee.src, heal: ee.heal, carry: !!ee.carry } }) : cl, T, hints, apexMode() ? apxUI() : undefined);
+      const ct = clashText(ee ? Object.assign({}, cl, { enc: { give: ee.give, mode: ee.mode, src: ee.src, heal: ee.heal, carry: !!ee.carry } }) : cl, T, hints, apexMode() ? apxUI() : undefined, CT_O);
+      if (SNAP) { const big = bigOf(cl, ct, v0, v1, over); if (big) ct.big = big; }   // v7 大場面的章（一手最多一個；跟結果框同時出現，不多等）
       // v6 第 4 段 gear2：開場 debuff 寫在第 1 手的結果行最前面（「碳纖維刷：他 −1 張」「真空管：他 −1」），之後不再寫
       if ((cl.n | 0) === 1 && S.g2Notes && S.g2Notes.length) { ct.notes = S.g2Notes.concat(ct.notes); S.g2Notes = null; }
       // 第 D 波棒二（?fac=1）：這一派第一次觸發被動或代價那手，結果框補一句（ui.js 決定、記 save.seen.facFirst；只顯示，不改結算）
@@ -2102,7 +2189,7 @@
     function initialTable() {   // 續玩：從 view().last 還原「上一手」兩張（放進上一手小列）
       const l = S.v.last;
       if (!l || S.v.over) return;
-      S.lastCt = clashText(l, T, hints, l && 'apex' in l ? apxUI() : undefined);
+      S.lastCt = clashText(l, T, hints, l && 'apex' in l ? apxUI() : undefined, CT_O);
       S.table = { e: { card: l.eCard, attr: l.eAttr, star: l.eStar, ace: !!l.eAce }, p: { card: l.pCard, attr: l.pAttr, star: l.pStar, ace: !!l.ace }, dim: true };
       S.lpd = { e: lpSnap(S.table.e), p: lpSnap(S.table.p), n: l.n }; S.lpOn = !!(S.lpd.e && S.lpd.p);   // 上一手小列一開始就在
     }
@@ -2279,7 +2366,20 @@
         hold: S.hold ? (S.hold.tap ? 'tap' : 'read') : null, holdOn: holdOn(), shown: S.shown | 0, recap: S.rc ? { view: S.rc.view(), k: S.rc.k() } : null, stamp: { text: txt(els.kost.querySelector('b')), sub: txt(els.kost.querySelector('small')), chip: txt(els.kost.querySelector('.chip')), cls: els.kost.className },
       }),
     };
-    if (qs.get('debug') === '1') window.__dl = api;
+    // ?debug=1（e2e-v7 V8、V9）：直接餵一筆 clash 給真的結果框（真的 clashText、showCallout、placeCallout；不結算、不動對決狀態）。
+    //   _callout(clash, { big?: 章的字, wait?: true＝連「點一下繼續」那一行一起出 }) → 回 ct；_callout(null)＝收掉
+    if (qs.get('debug') === '1') {
+      window.__dl = api;
+      api._callout = (clash, o) => {
+        const c = els.call;
+        if (!clash) { c.classList.remove('wait', 'hold'); hideCallout(); return null; }
+        const ct = clashText(clash, T, hints, apexMode() ? apxUI() : undefined, CT_O);
+        if (o && o.big) ct.big = String(o.big);
+        showCallout(ct);
+        if (o && o.wait) { const l4 = c.querySelector('.l4'); if (l4) l4.innerHTML = `${esc(T('tapOn'))} <i aria-hidden="true">▼</i>`; c.classList.add('wait', 'hold'); placeCallout(); }
+        return ct;
+      };
+    }
     return { api, destroy };
   }
 

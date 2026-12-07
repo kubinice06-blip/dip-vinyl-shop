@@ -553,3 +553,11 @@
 /* 這張露出來的那一條（看不到；第一次休息的小提示圈它） */
 .dl.v7r .tile .v7rz{position:absolute;left:0;top:0;bottom:0;width:100%;pointer-events:none}
 .dl.v7r .tile .v7rz.r{left:auto;right:0}
+/* ---- 結果框放不下（裁定 24；duel.js placeCallout，只在有 v7 快照的場加這兩個 class）：先把補充句壓成一行、尾端省略；還放不下才整行收。翻面的金字（.enc）與第三行都留著 ---- */
+.dl .callout.v7x1 .l2.wrap .nt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}
+.dl .callout.v7x1 .l2.wrap .nt .ns:not(.enc){display:inline}
+.dl .callout.v7x .l2 .nt .ns:not(.enc){display:none}
+/* ---- 大場面的章（裁定 25）：紅字紅框白底（#c11628 在白底上對比 6.2），14px 粗體、行高 17＋1.5px 框＝20px 高，轉 −2°；.s＝放不下時不轉、行高 14（17px 高）。掛在牌桌，不擋點擊 ---- */
+.dl .dl-t .v7big{position:absolute;z-index:8;font:900 14px/17px var(--dl-zh);letter-spacing:.1em;color:#c11628;background:#fff;border:1.5px solid #c11628;padding:0 3px 0 5px;white-space:nowrap;pointer-events:none;transform:rotate(-2deg);transform-origin:50% 50%}
+.dl .dl-t .v7big.s{line-height:14px;transform:none}
+.dl .callout .v7sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* 章的字給讀屏（接在結果框的 aria-live 後面） */
