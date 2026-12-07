@@ -25,6 +25,11 @@ export async function seedV7(page, o = {}) {
     if (o.pos != null) E.jumpTo(r, C, o.pos);
     for (const k of ['maxHp', 'hp', 'atk', 'def', 'level', 'money']) if (o[k] != null) r[k] = o[k];
     if (o.handPlus) r.handPlus = o.handPlus;
+    if (o.mixBag) {   // 包包換兩張別色的（預設那一包五張主打都是經典，看不出冷門／硬蕊的小標長什麼樣）：第 2 張換主打冷門、第 4 張換主打硬蕊，都是卡池裡真的牌
+      const ids = Object.keys(C.cards), eff = id => (E.v7Card ? E.v7Card(C, r, id) : null) || C.cards[id];
+      const pick = a => ids.find(id => { if (r.bag.includes(id) || !C.cards[id].coverUrl) return false; const c = eff(id), m = Math.max(c.c, c.o, c.h); return E.topAttr(c) === a && m >= 4 && m <= 5; });
+      [[1, 'o'], [3, 'h']].forEach(([k, a]) => { const id = pick(a), old = r.bag[k]; if (!id || !old) return; r.bag[k] = id; if (Array.isArray(r.lineup)) r.lineup = r.lineup.map(x => (x === old ? id : x)); });
+    }
     if (o.forceRelics) r.relics = o.forceRelics.slice();   // v7 的一趟開局只帶一件（C3）；要拍「身上三件」時直接寫進這一趟
     const at = r.seedKey + '#1';
     const s = { v: 6, seen: o.seen || {}, learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext === true }, player: null, run: r, runs: [],
