@@ -385,7 +385,7 @@ e2e 建議開新檔 `tests/e2e-v7.mjs`（寫法照 `e2e-lineup.mjs`：`record(�
 | 第 2 手起 | 12／45／79／112／146／179（露 33.5px） | 12／42／71／101／130／160（露 29.5px） |
 | 打開第 3 張（第 1 手） | 小標 x 12／41／70（浮起）／172／201／230 | 12／40／67／179／206／234 |
 
-他開場少一張（碳纖維刷）：色背照樣三張，最右邊多一條 26px 寬的虛線框（裁定 4），裡面刪除線的全名（被拿掉的是哪一色）、底下「拿掉」。實測 375×548：三張 34×34 在 x 42／79／116、虛線框 26×34 在 x 153（y 197）；390×664：45×45 在 x 17／65／113、虛線框 26×45 在 x 161（y 256.5）。上面「他還有 6 張」的格子條，被拿掉的那一格照現成的做法標紅。虛線框只有第 1 手有，第 2 手起不畫。
+他開場少一張（碳纖維刷）：色背照樣三張，最右邊多一條 26px 寬的虛線框（裁定 4），裡面刪除線的全名（被拿掉的是哪一色）、底下「拿掉」。實測 375×548：三張 34×34 在 x 42／79／116、虛線框 26×34 在 x 153（y 197）；390×664：45×45 在 x 17／65／113、虛線框 26×45 在 x 161（y 256.5）。上面「他還有 6 張」的格子條，被拿掉的那一格現成的演出會紅一下（約 0.9 秒，截圖剛好拍到）。虛線框只有第 1 手有，第 2 手起不畫。
 
 **（b）接口**
 
@@ -426,3 +426,175 @@ e2e 建議開新檔 `tests/e2e-v7.mjs`（寫法照 `e2e-lineup.mjs`：`record(�
 **（e）要動的**：`ui.js` `starsHTML`（1249；星數 ≥6 加 `.s6`，只在呼叫端傳 `o.v7` 時）、`luStarsHTML`（5020；底牌改 `E.v7Card`）、`bagSheet`（5489）；`loot.js` 星數那一行（`H.luStars(id) || H.starsHTML(c)` 改吃 kept 的版本）；`duel.js` `tileHTML`（`.n.s6`）；`style.css` `.stars b.s6`、`duel.css` `.v7c .n.s6`。
 
 **（f）e2e**：`V12 六星`：`run.plus[id]={c:1,keep:1}`（原星經典 5）→ 包包那張的 `.stars b.s6` 一顆、字「經6」、沒有「壓」；開打後那張的小標 `.n.s6` 字「6」；打贏到戰利品 → `.lt-c .stars b.s6` 的數量＝`Object.values(run.pending.kept).filter(k => max(k.c,k.o,k.h) >= 6).length`；收進包包再開包包，那張仍是 6。
+
+### i. 來客畫面
+
+**（a）放哪裡、長什麼樣**
+
+三樣東西，都在現成的 `.lb-night` 與底欄 `.lb-bagline` 裡：
+
+```html
+<button class="nc" …>
+  <span class="ps">第 6 位</span><span class="hd">頭像</span><span class="tl">社團學長級</span>
+  <span class="v7m" style="--bc:var(--c)">主打經典</span>
+  <span class="nm">音響發燒友</span>
+</button>
+…
+<button class="lb-lurow v7" data-a="lineup" aria-label="這一輪上場：Low、Ambient 1…，點了可以換">
+  <span class="lk">這一輪上場</span><span class="cs">五張 .lu-mini（30×30，現成）</span><span class="v7sw" aria-hidden="true">換</span>
+</button>
+…
+<div class="lb-bagline v7new">聲望、錢、包包、配件圖示（現成）
+  <button class="v7ct" data-a="counter" aria-label="櫃檯換貨了，去看看"><span>櫃檯換貨</span></button>
+</div>
+```
+
+- `.v7m`「主打○○」：`display:inline-block; font:700 11px/15px; color:#fff; background:屬性色; padding:0 5px`，接在稱號籤 `.tl` 下面（稱號籤照留，它疊在頭像下緣）。沒有稱號籤的（傳說藏家）上緣多 2px。打完的客人（`.nc.done`）`opacity:.45`。
+- 上場列：整列是一顆鈕（現成的 `.lb-lurow`，44px 高）。左「這一輪上場」11px、中間五張小封面、右端 `.v7sw`「換」（44×34 的框、13px 粗體，`margin-left:auto`）。換輪那一刻不自己跳面板（裁定 17）。
+- 「櫃檯換貨」：底欄最右，`margin-left:auto`，鈕本身透明、44px 高，裡面一顆金底（`#f0c75e`）黑字 11px／18px 的籤。亮著時配件那格只留圖示（`.lb-bagline.v7new .rl .rn{display:none}`）。
+
+按「換」開的是現成的上場面板（`.lb-sheet.lineup`），只改頂排：客人頭像下的 8px 色點換成全名小籤（同一顆 `.v7m`，字是「經典／硬蕊…」不加「主打」），星數照這一趟手上的版本、6 星照 h 的畫法（`i-…-lineup-panel-after-swap`）。
+
+實測（第 6 位，第 2 輪剛開始）：
+
+| | 375×548 | 390×664 |
+|---|---|---|
+| 舞台 | 0,32 375×260（鏡頭已經縮到底，不再讓） | 0,32 390×341（v7 關著是 359，讓了 18px） |
+| 來客一格 `.nc` | 67.8×81.2，y 323.5（v7 關著 64.2 高） | 70.8×98.2，y 404.5（關著 81.2） |
+| 稱號籤（現成） | 55×14，10px，y 357.5 | y 455.5 |
+| 主打籤 | 16.5,372.5 54.9×15，11px | 18,470.5 54.9×15 |
+| 上場列 | 10,408.7 355×44（關著時 y 391.7） | 10,510.7 370×44 |
+| 小封面 | 30×30，x 79.2 起每 33px | 同左 |
+| 「換」 | 314,413.7 44×34，13px | 329,515.7 |
+| 「下一位」鈕 | 10,456.7 355×46（下緣 502.7） | 10,560.7 370×52（下緣 612.7） |
+| 底欄 | 0,504 375×44（下緣 548，剛好到底） | 0,620 390×44 |
+| 「櫃檯換貨」 | 點擊區 307.2,504.5 61.8×44；籤 57.8×18，11px | 322.2,620.5 61.8×44 |
+| 上場面板頂排的全名 | 32.5×15，11px，y 177 | y 267 |
+
+375×548 的帳：v7 關著時「下一位」鈕下緣（485.7）到底欄（504）有 18.3px 空白；主打那一行吃掉 17px，剩 1.3px。所以這個畫面在 375×548 已經沒有餘裕（裁定 16）。
+
+**（b）接口**
+
+- 主打色：`E.roundGuests(run, C)[k].main`（`'c'|'o'|'h'`）。
+- 上場列預設的五張：還沒挑（`run.lineupDue`）＝`E.lineupPolicy(run, C).ids`；挑過＝`run.lineup`。送出＝現成的 `doChoose({type:'lineup', ids, bench})`（按「下一位」時如果 `lineupDue` 還在，就先照列上那五張送出，再開打）。
+- 一輪中途（`lineupDue` false）上場是鎖的：列上不畫「換」，點了照舊開包包（現行行為）。
+- 櫃檯：`run.shop.relics`（c2 開著＝每輪三件）、`E.canShop(run)`。「這一輪看過了沒」引擎沒有欄位，畫面自己記在存檔的畫面狀態（`save.seen.counterAt = seedKey#runNo#round`，開過櫃檯抽屜就寫）。
+- 手牌張數的預告（側袋）：`E.handPlusOf(run, C)`；這一棒沒有畫，來客畫面不加字（沒有位置，見裁定 16）。
+
+**（c）新字**：`nightMain`、`luRow`、`luSwap`、`counterNew`、`counterNewAria`。
+
+**（d）v7 關掉**：a3 沒開 → 不建 `.v7m`（上場面板頂排照舊是色點）；b3 沒開 → `luRowHTML` 走原本那條（字是「上場」、沒有「換」、第 16 位那一輪起換輪自己跳面板）；c2 沒開 → 沒有 `.v7ct`、不加 `.v7new`。
+
+**（e）要動的**
+
+- `ui.js`：`SCREENS.night`（5219；來客一格加 `.v7m`；5294 `if (luDue) luPanel(r,'due')` 在 b3 的一趟改成不跳）；`luRowHTML`（5031；v7 的字與「換」，`lineupDue` 時用 `lineupPolicy` 的五張）；「下一位」的處理（先送上場）；`luPanel`／`luPanelHTML`（5044；頂排 `.dt` → `.v7m`）；`luStarsHTML`（5020）；另外三個會強制開面板的地方（4588 切磋、4632 接踢館帖、5462 小面板關掉之後）在 b3 的一趟改成照列上那五張直接送；`bagLineInner`（4940；`.v7ct`）；開櫃檯的地方寫 `save.seen.counterAt`。
+- `style.css`：`.v7m`、`.lb-lurow.v7 .v7sw`、`.lb-bagline .v7ct`。
+
+**（f）e2e**
+
+- `V13 來客畫面`：種在第 6 位（`lineupDue`）→ 沒有 `.lb-sheet.lineup`（不自己跳）；`.nc .v7m` 五顆、字依序＝「主打」＋`ZH[roundGuests[k].main]`；`.lb-lurow.v7 .lk`＝「這一輪上場」、`.lu-mini` 五張、有 `.v7sw`；`[data-a=go]` 的下緣 ≤ `.lb-bagline` 的上緣；`.lb-bagline` 的下緣 ≤ 視窗高（375×548 與 390×664 都要過）；`.v7ct` 的框 ≥40×40 而且整個在畫面裡。
+- `V13b 換與不換`：點上場列 → `.lb-sheet.lineup` 開、頂排 `.v7m` 的數量＝這一輪還沒打的客人數；換一張、按「就這五張」→ 面板關、列上是新的五張、`run.lineup` 對得上。重種一次、不開面板直接按「下一位」→ 進對決、`run.lineup`＝先前 `E.lineupPolicy(run,C).ids`。
+- `V13c 櫃檯換貨`：第 2 輪剛開始 `.v7ct` 在；點它 → 櫃檯抽屜（`.ec-drawer`）開、裡面三件＝`run.shop.relics`；關掉回來 → `.v7ct` 不在了；打完這一輪進下一輪 → 又在。
+
+### j. 開局帶一件配件
+
+**（a）放哪裡、長什麼樣**
+
+沿用挑王牌面板的殼（`#panel > .lb-sheet.apxpick.ship`，多一個 class `.v7carry`），接在挑王牌面板關掉之後（這一趟沒有跳挑王牌面板時，第 1 位的來客畫面一進來就開）：
+
+```html
+<div class="lb-sheet apxpick ship v7carry">
+  <div class="hd"><h3>「上一趟的配件，挑一件帶著。」</h3></div>
+  <div class="lb-opts" role="listbox">
+    <button class="lb-relic static sel" role="option" aria-selected="true">
+      <span class="pix">圖示</span><span class="tx"><span class="nm">監聽喇叭</span><span class="ds">第一次唬人扣 2，看穿多扣 2。</span></span><span class="ck">✓</span>
+    </button>
+    …（上一趟帶的，最多三件）
+  </div>
+  <p class="note">沒挑的先留在店裡。</p>
+  <div class="foot"><button class="lb-btn pri big wide key">就帶這件</button></div>
+</div>
+```
+
+- 每列＝現成的 `.lb-relic`（圖示 32px、名字 14px、說明 11px），列高 56px；選中的那列金框（1.5px `#b8860b`）＋奶油底＋右端「✓」。預設選第一件。
+- 底欄的配件那格在挑之前先空著（不預告）。
+
+實測：375×548 面板 0,195 375×353；三列 12,237／12,301／12,365 各 351×56；小字 12,431 12px；鈕 12,492 351×46。390×664 面板 0,281 390×383；三列 y 323／387／451 各 366×56；鈕 12,602 366×52。面板下面還有空白（375：小字到鈕之間 42px），三件放得下、不用捲。
+
+**（b）接口**
+
+- `E.carryOffer(C, save.relics, 開局參數)` → `{n, list, ask}`；`ask` 才開面板。名字與說明：`E.relicInfo(C, id, run.v7)`（c4 的一趟是 v7 的數字，例：監聽喇叭「第一次唬人扣 2，看穿多扣 2。」）。
+- 送出：`E.newRun(C, {…開局參數, relics: save.relics, carry: [挑的]})`。
+- **順序的問題（等引擎，§5-4）**：規格寫「接在挑王牌面板」，但現在這一趟是在挑王牌之前就建好的（挑王牌面板出現在第 1 位的來客畫面，配件在 `newRun` 那一刻就定了），引擎沒有「開打前換帶哪一件」的函式。兩條路：
+  1. 請引擎補 `E.carrySet(run, C, relics, id)`：只在 `E.canSwitchAce(run)`（第 1 位開打前）可以叫，重算 `run.relics` 與第 1 輪的櫃檯。`createRun` 先帶清單第一件，面板確認時叫它。**建議這條**，畫面跟規格一致。
+  2. 引擎不補：面板改在建這一趟之前問（標題按「新的一趟」之後、進店之前），順序變成先配件、後王牌。面板長相不變。
+
+**（c）新字**：`carryAsk`、`carryNote`、`carryGo`；撞主修時的 `majorSwap`、`majorNote`（C1 的「先賣一件」單子，沒有出圖：沿用現成那張單子，只在撞主修的那一件後面加一顆「換主修」小標、底下一行小字）。
+
+**（d）v7 關掉**：`carryOffer` 回 `null` → 不開面板，`createRun` 照現在的呼叫（三件都帶）。
+
+**（e）要動的**：`ui.js` `createRun`（3287；傳 `carry`）、新增 `carryPanel(r, offer)`（照 `apexPickPanel` 2559 的殼）、第 1 位來客畫面排隊的地方（`SCREENS.night` 的那串 `Q.push`，排在挑王牌之後）；領獎、攤位、櫃檯拿配件的地方改問 `E.relicNeed`（取代 `E.relicFull`）；所有顯示配件名字與說明的地方改 `E.relicInfo`（`relicSheet` 5523、櫃檯抽屜、攤位、領獎、試玩面板的配件鈕）；`style.css` `.lb-sheet.v7carry`。
+
+**（f）e2e**
+
+- `V14 帶一件`：存檔 `save.relics` 三件、開新的一趟 → 挑王牌面板關掉後 `.lb-sheet.v7carry` 出現、三列、第一列 `.sel`；每列高 ≥56；每列的說明＝`E.relicInfo(C,id,run.v7).desc`；點第二列 → `.sel` 換過去；按「就帶這件」→ `run.relics` 只有那一件、`save.relics` 還是三件；底欄出現那一件的圖示。
+- `V14b 不問`：`save.relics` 只有一件 → 不開面板、`run.relics`＝那一件。沒有配件 → 不開面板。
+- `V14c v7 全關`：`v7:'0'`、`save.relics` 三件 → 不開面板、`run.relics` 三件都在。
+
+### k. 規則卡補充、老闆那一句
+
+**（a）放哪裡、長什麼樣**
+
+規則卡（`.lb-help > .lb-rules`）：標題、三角圖、六行（`ol.rl`）一字不動。改兩處：
+
+1. 六行正下方多一句 `<p class="rrel rv7">他只出得了手上封套寫的那幾種，唬人也一樣。</p>`：靠左、粗體 11px、黑字（其他小字是灰的置中，這句是規則，跟六行同一邊）。
+2. 原本講上場的那一段（`p.rrel.rlu`）換成現成的三句接起來：「出 5 次聽膩 −1 星，換輪回 3 格；第 2 輪起挑五張上場。上場五張：放過的那張休息 3 手。」（`wearRule＋luRule＋restRule`；數字跟著這一趟的 `rest.n`）。
+
+實測：375×548 規則卡從 y 8 到 473.6（v7 關著到 440；多 33.6px＝封套那句一行＋上場那段多折一行），底下「重看教學／關閉」兩顆鈕照舊，整張不用捲（視窗 548）；封套那句 16,253.9 343×16.5、上場那段 16,326.3 343×30.8（兩行），都是 11px。390×664：y 8 到 549.4；封套那句 16,319.9 358×16.5；上場那段 16,399.8 358×30.8。休息 2 手的版本只差一個數字，行數一樣（`k-…-rules-v7-rest2`）。
+
+老闆那一句「封套寫什麼，他才出得了什麼。」：舞台橫條上老闆頭上的泡泡（現成的 `.ds-say.owner`，奶油底金框 12px，單行）。
+
+- 什麼時候：第一次進到有色背的對決（`save.seen.v7backs` 還沒記），客人的開場白講完之後；這時先收掉客人的泡泡（`stg('say','f',null)`），老闆的泡泡出現、不自己消失。
+- 停到什麼時候：丟出第一手的那一刻收掉，同時記 `save.seen.v7backs = true`（還沒丟就離開，下次還會再說）。打開牌、看色背底下的詞的時候它一直在（`k-…-owner-line-card-open`）。
+- 實測：375×548 泡泡 91.8,36.4 191.5×23.6；390×664 99.3,45.5 191.5×23.6。泡泡在舞台橫條裡，不佔牌桌。
+- 要順手修的：`shop.css` 的 `.ds-say` 層級是 5、名牌 `.ds-tag` 是 6，375 寬時泡泡右端會被「你」的名牌蓋掉兩個字；`.ds-say.owner` 提到 7（裁定 22）。
+
+**（b）接口**：規則卡各句照快照的規則決定出不出（§0-1）；數字讀 `run.v7.rest.n`（建議把 `C.v7.ui.restRule` 改成 `{n}` 樣板，`check-content` 改檢查有 `{n}`，試玩面板切換休息手數時規則卡才不會寫錯）。老闆那句不吃引擎，只看 `E.v7On(duel,'a1')` 與 `save.seen`。
+
+**（c）新字**：`ruleBacks`、`ownerBacks`。規格 §5 第 2 題的另一句「放過的唱片休息兩手。」沒有另外加鍵：現成的 `restRule` 講的是同一件事（裁定 21；兩種說法請店主擇一，§5-3）。
+
+**（d）v7 關掉**：`rulesHTML` 不加 `.rv7`、`luRuleHTML` 回原本那兩句；老闆那句不排。序章那一趟與切磋永遠不說。
+
+**（e）要動的**：`ui.js` `rulesHTML`（1352）、`luRuleHTML`（5213）、對決開場排老闆那句的地方（跟 2396 翻面第一次那句同一種寫法：等到選牌階段、沒有別的提示在講）、`duel.js` 的 `hooks.onEvent`／`play` 開頭通知外殼「丟出第一手了」；`shop.css` `.ds-say.owner{z-index:7}`；`style.css` `.lb-rules .rv7`。
+
+**（f）e2e**
+
+- `V15 規則卡`：v7 的一趟開規則卡 → `ol.rl li` 六行的字跟 `C.rules` 逐字相同；`.rv7` 的字＝`C.v7.ui.ruleBacks`；`.rlu` 含「第 2 輪起挑五張上場」與「休息 ${run.v7.rest.n} 手」；375×548 上 `.lb-help` 下緣 ≤548、裡面沒有可捲的元素。`v7:'0'` → 沒有 `.rv7`、`.rlu` 是原本的字。
+- `V16 老闆那句`：`save.seen.v7backs` 沒記、第 7 位開打 → 客人開場白之後出現 `.ds-say.owner`、字＝`C.v7.ui.ownerBacks`、右緣沒被 `.ds-tag` 蓋住（中心點 `elementFromPoint` 是它自己）；打開一張牌 → 還在；丟出去 → 不在了、`save.seen.v7backs === true`；下一場 → 不出現。序章的對決、切磋 → 不出現。
+
+### l. 試玩面板「v7」一段
+
+**（a）長什麼樣**
+
+現成的試玩面板（`.lb-try`，只有預覽站 `?try=1` 才有左上那顆「試玩」），最上面多一段：段名 `<p class="sec">v7：讓對決更好玩</p>`，下面六顆現成樣式的鈕（`button.lb-btn.two.wide[data-t]`，大字 14px＋小字 `.sub` 11px）：
+
+| `data-t` | 大字／小字 | 按了做什麼 |
+|---|---|---|
+| `v7_backs` | 色背：直接開打／他那格三張封套，寫他手上有哪幾種 | 新的一趟（v7 開）跳到第 3 位直接開打（現成 `tryDuel` 的路） |
+| `v7_lu` | 第 6 位：挑五張上場／上場五張提前到第 2 輪，放過的休息 | 新的一趟跳到第 6 位的來客畫面（上場列＋「換」） |
+| `v7_carry` | 帶配件開打／先挑一件上一趟的配件，再打第 1 位 | 先在存檔放三件配件，新的一趟 → 帶一件的面板 |
+| `v7_flip` | 翻面：直接看一次／這一手他想抓你，剋中就翻面 | 掃種子找一場第 2 手 `plan.why==='read'` 的，第 1 手自動出，停在第 2 手 |
+| `v7_off` | v7 全關對照／同一位客人，照舊規則打一場 | 同一個種子、`v7:'0'` 開一趟直接開打 |
+| `v7_rest` | 休息 3 手：按一下換 2 手／放過的唱片休息幾手，換了再開打 | 在 3 與 2 之間切（改記憶體裡的 `C.v7.rest.n`，下一場開打時快照），鈕上的字跟著換 |
+
+實測：面板 8,62 300×476（375×548）／300×592（390×664）；段名 18,110 11px；六顆鈕 280×48.5，y 130.5／185／239.5／294／348.4／402.9；小字 11px。375×548 一屏看得到六顆 v7 的鈕＋下一段的第一顆，其他照舊往下捲。
+
+**（b）接口**：`E.newRun(C,{…, v7:'0'})`（全關）；`E.jumpTo`；`E.carryOffer`；翻面示範用 `E.startFight`＋`E.resolveTurn` 在丟棄用的一趟上試種子（不動存檔），找到再用同一個種子真的開；`C.v7.rest.n`。都不需要新的引擎函式。
+
+**（c）新字**：`trySec`、`tryBacks`／`tryBacksSub`、`tryLu`／`tryLuSub`、`tryCarry`／`tryCarrySub`、`tryFlip`／`tryFlipSub`、`tryOff`／`tryOffSub`、`tryRest`／`tryRestSub`。
+
+**（d）v7 關掉**：`C.v7` 不存在或整組規則都關 → 這一段不畫。正式站（沒有 `?try=1`）本來就沒有面板。
+
+**（e）要動的**：`ui.js` `tryPanel`（7129；多一段與六個分支）、新增 `tryV7(kind)`；`createRun` 收 `o.v7`（S0-4 已經有網址的入口，同一條路）。
+
+**（f）e2e**：`V17 試玩面板`：`?try=1` 開面板 → `[data-t^=v7_]` 六顆、每顆高 ≥44、字級 ≥11；按 `v7_backs` → 進對決、有 `.dl.v7`；按 `v7_off` → 進對決、沒有 `.dl.v7`、`.slot.e` 有「？」；按 `v7_rest` → 鈕上的字從「休息 3 手」變「休息 2 手」，接著開打 `view().restN === 2`；不帶 `?try=1` → 沒有 `.lb-try-chip`。
