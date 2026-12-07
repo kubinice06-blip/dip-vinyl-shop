@@ -171,6 +171,11 @@ for (const [w, h] of SIZES) {
     await v7(page, 'backs', B); await v7(page, 'chips', {});
     M[sz].g_open = await measure(page);
     await snap(page, `g-${sz}-hand6-cut1-open`);
+    // 最擠的情形：三張底下都是三個字的詞（真的這一手是「剋 N／被剋／被剋」；這張把詞蓋成最長的，量相鄰的間距）
+    await v7(page, 'backs', Object.assign({ words: [['剋不動', 'z'], ['剋不動', 'z'], ['不一定', 'z']] }, B));
+    M[sz].g_longest = await measure(page);
+    await snap(page, `g-${sz}-hand6-cut1-open-longest-words`);
+    await v7(page, 'backs', B);
     await page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(350);
     await play(page, 'soft'); await next(page);
     await v7(page, 'strip'); await v7(page, 'backs', {}); await v7(page, 'chips', { rest: [0, 3, 0, 0, 0, 0] });
