@@ -573,12 +573,13 @@ node game-lab/dev/v7/build/rulers.mjs $B/out/s1a/other/v7-a1-a2-a3-fbother-n200.
 進度（容器重啟後照這張接續，不要從頭重做）：
 
 - [x] A4 翻面（`544190baa`；測試 #50）
-- [ ] C1 主修一件、`relicGive` 單一入口（測試 #51）
-- [ ] C2 櫃檯每輪 3 件、全池輪替（測試 #52）
-- [ ] C3 帶一件開局、`--returning` 對照（測試 #53）
-- [ ] C4 配件數字與字、少一張／多一張（測試 #54）
-- [ ] 全開量一輪（n=200、到第 300 位、六支策略）＋T7 逐件
-- [ ] 接口、未完事項、必跑驗證
+- [x] C1 主修一件、`relicGive` 單一入口（`7db2ec1b7`；測試 #51）
+- [x] C2 櫃檯每輪 3 件、全池輪替（`7db2ec1b7`；測試 #52）
+- [x] C3 帶一件開局（`7db2ec1b7`；測試 #53）；`--returning` 對照的數字見下面「量到的數字」
+- [x] C4 配件數字與字、少一張／多一張（`7db2ec1b7`；測試 #54）
+- [ ] 全開量一輪（n=200、到第 300 位、六支策略）＋T7 逐件（輸出放暫存 `…/scratchpad/v7/e2/out/all/`，跑完把表貼到 TUNING.md「E2 接上之後」）
+- [ ] 少一張／多一張留不留（`…/e2/out/sw/`：both／none／brush／sleeve 四組，`--cap 30` 三支策略）
+- [ ] 未完事項、必跑驗證
 
 ### 裁定（E2）
 
@@ -605,3 +606,73 @@ node game-lab/dev/v7/build/rulers.mjs $B/out/s1a/other/v7-a1-a2-a3-fbother-n200.
 | `choose` 類型 `buyRelic`（櫃檯；~6247–6257） | 有 `sellRelicId` 先賣掉，再 push |
 
 引擎外：`ui.js` 存檔（`save.relics = r.relics.slice(0,3)`）、開局（`relics: save.relics.slice(0,3)`）、試玩面板直接寫 `r.relics`（開發工具，不走規則）；`sim.mjs` 的 `o0.relics` 與 `--returning`；`career.mjs`。清單來源：獎勵池（`rewards.relicPool ∪ g2List('reward')`）、櫃檯進貨（`relicShop.pool`）、路邊攤 `wcRelics`。
+
+（C1 接上之後這張表的每一個寫入點都改走 `relicGive`；測試 #51 直接數原始碼：`run.relics` 的 push／splice 各只剩一處。）
+
+**C1 主修色**
+
+9. **「出那色 +1 星」＝`C.relics[id].boost` 有值的那三件**（180g 重量盤／絕版編號標／內圈刻字）。上限放 `C.v7.major.max`（出貨 1）。
+10. **單一入口 `relicGive(run, content, id, drop)`**：只做「檢查身上有沒有／要丟的在不在身上／撞不撞主修 → 先拿掉 drop 再放 id」。配件格滿不滿、錢夠不夠、側袋不能丟，這些各入口原本的檢查與錯誤碼一個都沒動（關著要逐位元相同）。多一個錯誤碼 `'major'`。
+11. **清單怎麼辦——兩種都做，分時機**：
+    - 清單「產生的那一刻」已經有主修：櫃檯進貨、領獎的配件池、攤位配件池（器材行／老闆的倉庫／市集器材／抽抽樂共用 `wcRelics`）都用 `relicFree` 濾掉另外兩件＝**不出**。
+    - 清單擺出來之後才拿到主修（同一輪櫃檯還擺著另一件、同一攤兩件都是主修）：那一件還在清單上，要拿就得**換主修**——沿用「先賣一件」那張單子，但能丟／賣的只有身上那件主修（`relicNeed(run, content, id)` 回 `{full, major, drop}`；`major` 有值＝畫面標「換主修」、單子只列 `drop`）。丟別件或沒指定＝`'major'`。
+    - 理由：清單上每一格都該是「拿得了的東西」，所以新產生的不出；但已經擺出來的不憑空消失（買一件、另外兩件當場不見會像是被收走）。
+12. **開局**（`relicStart`）：舊存檔帶兩三件加成的，新的一趟主修只留第一件（照存檔裡的順序），一般配件照帶；傳進來的陣列不改（`save.relics` 本身不動）。序章那一趟、沒有快照的進行中一趟照舊規則（三件可以一起帶到那一趟結束）。
+13. **自動遊玩**（sim 的 `shopPolicy`／`cPolicy`／領獎）：要換主修的那幾件一律不碰。`shopPolicy` 在 c1 開著時不再「照下一位客人的顏色一件一件收」，改成挑「包包裡那一色 4 星以上最多」的那件當主修（並列＝剋下一位那色的優先），已有主修就不買。c1 沒開＝逐字舊算法。
+
+**C2 櫃檯每輪三件**
+
+14. **池子 `'all'`＝`C.relics` 裡上架中的全部**（20 件：舊五件、三件主修、gear2 十一件、側袋；監聽耳機 `v4:false` 不算）。側袋只在上場制的一趟才進池子（跟攤位配件池同一個條件）。`skip` 出貨是空的。
+15. **怎麼挑**：池子扣掉身上的、撞主修的，照 `hash01(seedKey#runNo#v7counter#輪#id)` 排，取前 `n` 件。不取任何亂數。挑出來的照舊 `shuffle` 一次、照舊抽一次「2–3 件」的件數（抽了不用）——這一輪 `#shop#` 亂數的取用次數跟原本擺三件時一樣，所以**同一把種子開關 c2，箱子、特價箱、一檔貨、`run.rng` 逐字相同**（測試 #52 驗 40 個種子）。
+16. **不保證每輪有主修**：20 件挑 3 件，沒有主修時這一輪看得到至少一件主修的機會約 40%。原本櫃檯只賣主修；現在主修要碰。這是規格的直接結果，對深度的影響在量測裡看。
+17. **自動遊玩**：c2 開著，這一輪沒買主修就再挑分數最高的一件買（`relicScorer`＝原本 `relicPref` 的那張分數表；0 分的不買；側袋另算）。一輪最多一件。
+
+**C3 帶一件開局**
+
+18. **流程**：畫面開新的一趟之前先問 `carryOffer(content, save.relics, 開局參數)`。回 `null`＝這一趟不走 C3（v7 關、c3 沒開、序章那一趟）→ 照舊全帶；回 `{n, list, ask}`：`ask` true 才跳挑選（`list` 比 `n` 多），false＝沒得挑（0 件或剛好 `n` 件）不問。挑完把 `save.relics` 整份照舊傳 `relics`、挑的放 `carry`：`newRun(content, {…, relics: save.relics, carry: [id]})`。
+19. **沒給 `o.carry`＝帶清單的第一件**（畫面還沒接上時的退路，不會壞）；`carry: []`＝從零；不在清單裡的不認；超過 `C.v7.carry` 件只認前面的。
+20. **跟 C1 一起**：先照 `o.carry` 留，再做主修只留第一件（`carry` 1 時不會撞）。
+21. **`v7ForRun(content, o)`**：「用這組參數開的那一趟會不會有 v7 快照」的單一判斷（跟 `newRun` 同一條式子；測試 #53 逐組比對）。`carryOffer` 靠它知道序章那一趟不問。
+
+**C4 配件數字與字**
+
+22. **`C.v7.relics.fx` 是「整個換掉」不是疊上去**：唱盤墊原本的 `blockHit`、碳纖維刷原本的 `cls` 在 v7 那一組裡沒有。開打時（`fightSetup`→`playerDef`→`relicV7`）把 fx 與字疊到「對決裡你身上的配件」，之後 `outcome` 只讀那份快照；打到一半的對決照開打時的數字打完。
+23. **舊五件**（防塵套、洗碟水、三件單色）原本沒有 fx、數字在 `CFG` 常數：`outcome` 先看那件的 `fx.colorHit／guard／sameHit`，沒有才退回 `CFG.colorRelicBonus／dustcoverCut／cleanerTie`。三件主修的 `CFG.boostStar` 不在 C4 的表裡，沒動。
+24. **洗碟水「同色沒輸」**＝真的同色（`pPlay.attr === ePlay.attr`）而且比星贏或平手。「他剋不動你之後的比星贏」不算（那不是同色；REVIEW-impl 的提醒）。
+25. **防塵套「被剋 −2」**＝照舊是每場第一次被剋，數字 1→2（REVIEW-theory §7 量的就是「第一次被剋 −2」）。不是每次。
+26. **監聽喇叭**：`bluffHit 2`（他第一次唬人就扣，不看你有沒有剋中，一場一次，照舊）＋`caughtHit 2`（每次看穿多扣，不限次數）。**這裡的「看穿」＝他的提示看得出來在唬（`feintOf`）而且你剋中**，不含 A4 的「被讀到」：`outcome` 同時是預覽（玩家與策略拿它算「這一步會怎樣」），而「他這一手是不是來抓你」是出牌前看不到的隱藏資訊，放進去預覽就會跟結算對不上。第一次看穿那一手兩個一起算（+4）。兩種生效句分開（`text.monitor.note`「唬人 −2」、`notes.caughtHit`「看穿 −2」）。
+27. **唱頭放大器「第三手起 +2」**：對決狀態 `P.g2prev` 多一欄 `k`（連剋到這一手是第幾手；沒剋中歸零）。只有配件帶 `combo3` 才記這一欄，舊規則的對決狀態不多鍵。平手、放過都算斷（照原本「上一手要是剋中」的判斷）。
+28. **軟木唱盤墊**：`backHit 3`＝你被剋（含「他剋不動你」那種），而且你那張星數（加完主修、翻面的星之後，真正拿去比的那個數字）不比他低 → 反扣他 3；你該被扣的照扣。原本「他剋不動你扣 2」被這條蓋掉（差 2 星以上一定符合「不比他低」）。
+29. **碳纖維刷**：拿掉 `cls` ＝每位客人開場牌堆隨機少一張（不拿王牌；雜湊、不取亂數；原本的 `g2Start`）。色背開著（a1）時，開場事件多 `backs`（被拿掉那張的主打色），畫面可以在色背那一排演「少一張」。
+30. **唱片袋側袋**：`handPlus 1`。**不寫進 `run.handPlus`，改成開打時現算**（`handPlusOf(run, content)`＝`run.handPlus`＋身上配件的 `fx.handPlus`，最多 3；`fightSetup` 走的還是原本 `run.handPlus` 那一條 `opts.handSize`）。理由：配件可以被賣掉／換掉／由試玩面板直接改 `run.relics`，現算不會留下對不上的殘值。c4 的一趟它**不再是替補格**（`benchN` 不算它），**照舊不佔配件格**（`type:'slot'` 沒動；不然 `isSlotRelic` 的十幾個呼叫點都要改成看 run）。切磋（`o.v7:false`）不算。
+31. **兩件改效果的各自一個開關**：`C.v7.relics.swap.{brush, sleeve}`，false＝那一件留原樣（fx 與字都不套）。留不留看量測（下面）。
+32. **字**放 `C.v7.relics.text`（跟 fx 同一節、一起進快照、c4 關掉一起退）：`desc` 說明 ≤16 字、`note` 生效句 ≤12 字、`notes.{效果鍵}` 同一件的第二種生效句 ≤12 字。名字、圖示不動。`check-content` 擋字數、擋「說明裡的數字跟 fx 對不上」；`lint-copy` 掃禁用字與字數、列進 `LINES-REVIEW.md`「v7・發燒配件」。
+
+### 給畫面的接口（E2）
+
+**翻面（A4）**
+
+- 這張牌的翻面長什麼樣：`E.v7AbilityOf(C, cardId, lv, run.v7).encore` → `{when:'caught', give:'again'|'hit', n?（hit：下一手剋中多扣幾）, plus?（again：再發動之外下一手剋中多扣幾）, read:true}`。養成畫面：`E.aceGrowView(C, cardId, xp, run.v7)`（第四個參數是新的；`nextKind 'encN'` 的 `nextN`＝下一級的數字）。
+- 字：`E.encoreLine(C, enc)`／`E.encoreTag(C, enc)` 已經會處理 `plus`（「再發動一次，下一手剋中多扣 n」）。
+- 對決：`view().enc` 在 a4 的場多 `n`、`plus`、`nextPlus`（這一手剋中會多扣的那個數字）、`read`、`via`（`'read'`＝這次是被讀到而翻的）。事件 `{t:'encore', give, via?, plus?}`；結束時 `over.encCarry.plus`（留到下一位）。
+- 「被唬多扣 1」在 a4 的場是 0：clash 的 notes 不會再有 `stat:'feint'`，`tip_hit` 不會跳，畫面不用改。
+
+**配件清單與主修（C1、C2）**
+
+- 拿／買之前一律先問 `E.relicNeed(run, C, id)` → `{full, major, drop}`（取代現在的 `E.relicFull`）：`full || major` 就開「先賣一件」那張單子、只列 `drop`；`major` 有值＝標「換主修」（那句字還沒寫，畫面那一棒補）。然後照舊帶 `dropRelicId`（領獎、攤位）或 `sellRelicId`（櫃檯）。
+- 現在的畫面沒接這一步：同一輪櫃檯還擺著另一件主修時按下去，引擎回 `error:'major'`、什麼都不扣（不會壞檔）。
+- 身上的主修：`E.majorsOf(run, C)`；是不是主修：`E.isMajor(C, id)`。
+- 櫃檯：照舊讀 `run.shop.relics`（c2 開著＝每輪 3 件、什麼配件都可能有）；價錢照舊 `E.relicPrice`。
+
+**帶一件開局（C3）**
+
+- `const offer = E.carryOffer(C, save.relics, 開局參數)`；`offer && offer.ask` → 讓玩家從 `offer.list` 挑 `offer.n` 件；`E.newRun(C, {…開局參數, relics: save.relics, carry: 挑的})`。`offer` 是 `null` 或 `ask` false＝照現在的呼叫，不用多傳。
+- 存檔那邊不用動：`save.relics` 照舊是「上一趟結束時身上的三件」。
+
+**配件的字與數字（C4）**
+
+- 任何要顯示配件名字／說明／生效句的地方：`E.relicInfo(C, id, run.v7)`（回的形狀跟 `C.relics[id]` 一樣：`name／icon／desc／note／note2／fx／g2／tag`，c4 的一趟是 v7 那一組；沒有快照＝原物件）。對決裡的 `view().relics[]` 已經是疊好的（`line`＝說明、`note`、`notes`）。
+- 現在的畫面在櫃檯、攤位、說明框直接讀 `C.relics[id].desc`：c4 的一趟會顯示舊字、但打的是新數字。**這一點要畫面那一棒接上才對得起來。**
+- 生效句：clash 的 `notes[]` 照舊 `{relic, text}`；監聽喇叭看穿那一手會有兩筆（唬人、看穿），唱頭放大器第三手起的字不一樣。
+- 手牌多一張：`E.handPlusOf(run, C)`（0–3）；開打時 `duel.p.hand.length`＝5＋它。來客畫面要預告手牌張數就用它。側袋在 c4 的一趟不給替補格（`E.benchN` 已經反映）。
+- 碳纖維刷：`view().g2Start` 的那筆 `{relic:'brush', cut:[id], backs:['c'|'o'|'h']}`（`backs` 只在 a1 的場有）；`view().eCutIds` 照舊。
