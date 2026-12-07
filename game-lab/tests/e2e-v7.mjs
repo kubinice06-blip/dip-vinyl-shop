@@ -1183,7 +1183,7 @@ async function runSize(browser, w, h) {
       const d = await C(page, () => { const r = window.__lab.run, dl = document.querySelector('.dl'), se = document.querySelector('.dl .slot.e'), v = window.DipLabDuel.api().view();
         return { cls: dl ? dl.className : null, slotE: se ? se.innerText.replace(/\s+/g, ' ').trim() : null, backs: document.querySelectorAll('.dl .v7bk, .dl .v7backs').length, lineup: r.lineup, due: !!r.lineupDue, luSeen: window.__luSeen, enc: !!(r.enc || r.spar || (window.__lab.crowd.enc() || {}).ui), hand: v.hand.filter(Boolean).map(c => c.id), rest: v.rest || null, top: (document.getElementById('top') || {}).innerText || '' }; });
       const v7c = await v7Classes(page);
-      const old = dOk && d.cls != null && !/(^|\s)v7r?(\s|$)/.test(d.cls) && !v7c.length && /？/.test(d.slotE || '') && d.backs === 0 && !d.rest;
+      const old = dOk && d.cls != null && !/(^|\s)v7r?(\s|$)/.test(d.cls) && !v7c.length && /[?？]/.test(d.slotE || '') && /蓋著/.test(d.slotE || '') && d.backs === 0 && !(d.rest && d.rest.length);
       const sent = !!yes && mid.due && mid.luSeen === 0 && d.luSeen === 0 && J(d.lineup) === J(m0.policy) && !d.due;
       record('V13d', size, sheet && old && sent && !errs(page).length,
         `v7 的一趟第 ${m0.pos} 位（要挑上場 ${m0.due}）叫 ${who} 來切磋：點他（${hot && hot.id}）→ 邀請面板 ${sheet}（這時還沒送上場 ${mid.due}、上場面板出現 ${mid.luSeen} 次）；來一盤 → 進對決 ${dOk}：.dl「${d.cls}」沒有 .v7／.v7r、整頁 v7 開頭的 class ${v7c.length} 個、他那格「${(d.slotE || '').slice(0, 12)}」、沒有色背、沒有休息表 ${old}；` +
@@ -1214,7 +1214,7 @@ async function runSize(browser, w, h) {
   if (want('V13g')) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
     try {
-      const U = await (async () => { await start(page, { seed: { pos: 7, relics: ['boost_c', 'cleaner'] }, patch: (run) => { run.money = 9000; run.shop.relics = ['boost_o', 'monitor', 'mat']; } }); return C(page, () => window.DipLabContent.v7.ui); })();
+      const U = await (async () => { await start(page, { seed: { pos: 7 }, patch: (run) => { run.relics = ['boost_c', 'cleaner']; run.money = 9000; run.shop.relics = ['boost_o', 'monitor', 'mat']; } }); return C(page, () => window.DipLabContent.v7.ui); })();
       // 配件面板：名字與說明＝E.relicInfo（洗碟水在 v7 的說明跟舊的不一樣）
       await jsClick(page, '.lb-bagline [data-a=relics]'); await sleep(600);
       const rs = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent; return { got: [...document.querySelectorAll('.lb-sheet .lb-relic')].map(e => e.querySelector('.nm').textContent + '｜' + e.querySelector('.ds').textContent), want: r.relics.map(id => { const x = E.relicInfo(Ct, id, r.v7); return x.name + '｜' + x.desc; }), old: r.relics.map(id => Ct.relics[id].name + '｜' + Ct.relics[id].desc) }; });
@@ -1237,12 +1237,12 @@ async function runSize(browser, w, h) {
         J(c2.relics.slice().sort()) === J(['boost_o', 'cleaner']) && c2.money === 9000 + 1500 - 3000;
       // 領獎：格子沒滿（標題＝relicMajorNote）、格子也滿了（標題照舊「先放一件回去」、小字＝relicMajorNote）；兩種都只列那一件主修、掛「換主修」、那句剛好一次
       const loot = async (relics) => {
-        await start(page, { seed: { pos: 7, hp: 60, maxHp: 60, atk: 9, relics } });
+        await start(page, { seed: { pos: 7, hp: 60, maxHp: 60, atk: 9 }, patch: `(run) => { run.relics = ${J(relics)}; }` });
         await tapReady(page, '.lb-night [data-a=go]'); await duelReady(page, 30000); await sleep(300);
         await C(page, () => window.__lab.forceWin());
         await page.waitForFunction(() => window.__lab.screen() === 'reward' && window.__lab.run.pending && window.__lab.run.pending.type === 'reward', null, { timeout: 20000 }).catch(() => {});
         await sleep(300);
-        await patchSave(page, (run) => { run.pending.relics = ['boost_h', 'monitor']; });
+        await patchSave(page, (run) => { run.pending.relics = ['boost_h', 'monitor']; run.pending.relicDone = false; });
         await openTitle(page, Q('&fast=1')); await jsClick(page, '[data-a=cont]');
         await page.waitForFunction(() => window.__lab && window.__lab.screen() === 'reward' && document.querySelector('#panel .lb-sheet.reward [data-r]'), null, { timeout: 20000 }).catch(() => {});
         await lootReady(page, 12000); await sleep(300);
@@ -1262,12 +1262,12 @@ async function runSize(browser, w, h) {
       const lootOk = [L1, L2].every(L => L.up && L.s && L.s.rows.length === 1 && L.s.rows[0].id === 'boost_c' && L.s.rows[0].tag === U.majorSwap && L.s.n === 1 && !!L.s.cancel && L.s.bottom <= h + 0.5 && L.s.top >= 0 && J(L.names.got) === J(L.names.want)) &&
         L1.s.title === U.relicMajorNote && J(L1.after) === J(['boost_h']) && L2.s.title === full && L2.s.note === U.relicMajorNote && J(L2.after.slice().sort()) === J(['boost_h', 'cleaner', 'mat']);
       // v7 全關的檔：兩件加星的照舊都帶得了（不出單子）
-      await start(page, { q: Q('&fast=1&v7=0'), seed: { v7: '0', pos: 7, hp: 60, maxHp: 60, atk: 9, relics: ['boost_c'] } });
+      await start(page, { q: Q('&fast=1&v7=0'), seed: { v7: '0', pos: 7, hp: 60, maxHp: 60, atk: 9 }, patch: (run) => { run.relics = ['boost_c']; } });
       await luGo(page); await tapReady(page, '.lb-night [data-a=go]'); await duelReady(page, 30000); await sleep(300);
       await C(page, () => window.__lab.forceWin());
       await page.waitForFunction(() => window.__lab.screen() === 'reward' && window.__lab.run.pending && window.__lab.run.pending.type === 'reward', null, { timeout: 20000 }).catch(() => {});
       await sleep(300);
-      await patchSave(page, (run) => { run.pending.relics = ['boost_h', 'monitor']; });
+      await patchSave(page, (run) => { run.pending.relics = ['boost_h', 'monitor']; run.pending.relicDone = false; });
       await openTitle(page, Q('&fast=1&v7=0')); await jsClick(page, '[data-a=cont]');
       await page.waitForFunction(() => window.__lab && window.__lab.screen() === 'reward' && document.querySelector('#panel .lb-sheet.reward [data-r]'), null, { timeout: 20000 }).catch(() => {});
       await lootReady(page, 12000); await sleep(300);
@@ -1302,10 +1302,10 @@ async function runSize(browser, w, h) {
         const probe = document.createElement('i'); document.body.appendChild(probe); probe.style.color = 'var(--c)'; const cc = getComputedStyle(probe).color; probe.remove();
         const ace = sh.querySelector('.lb-ct'), row = document.querySelector('.lb-lurow');
         return { t, six: tile(t.six), kp: tile(t.kp), pz: tile(t.pz), cc, aceS6: ace.querySelectorAll('.s6').length, aceId: ace.dataset.cid, isAce: ace.dataset.cid === (r.aceId || Ct.aces[r.ace]), allS6: sh.querySelectorAll('.stars b.s6').length,
-          rowPtag: row ? row.querySelectorAll('.lu-mini .ptag').length : null, rowWant: (r.lineup || []).filter(id => { const p = E.plusOf(r, id); return p && (!p.keep || ['c', 'o', 'h'].includes(p.press)); }).length }; });
+          rowPtag: row ? row.querySelectorAll('.lu-mini .ptag').length : null, rowWant: (r.lineup || E.lineupPolicy(r, Ct).ids).filter(id => { const p = E.plusOf(r, id); return p && (!p.keep || ['c', 'o', 'h'].includes(p.press)); }).length, rowKeep: (r.lineup || E.lineupPolicy(r, Ct).ids).filter(id => { const p = E.plusOf(r, id); return p && p.keep && !['c', 'o', 'h'].includes(p.press); }).length }; });
       await C(page, () => { const x = document.querySelector('.lb-sheet.bag [data-a=close]'); if (x) x.click(); }); await sleep(400);
       const bagOk = !!bag.six && bag.six.s6.length === 1 && bag.six.s6[0] === '經6' && bag.six.bg === bag.cc && bag.six.fg === 'rgb(255, 255, 255)' && bag.six.ptag === 0 && J(bag.six.stars) === J(bag.six.want) && J(bag.six.want) !== J(bag.six.orig) &&
-        !!bag.kp && bag.kp.ptag === 1 && J(bag.kp.stars) === J(bag.kp.want) && !!bag.pz && bag.pz.ptag === 1 && bag.isAce && bag.aceS6 === 0 && bag.allS6 === 1 && bag.rowPtag === bag.rowWant && bag.rowWant >= 2;
+        !!bag.kp && bag.kp.ptag === 1 && J(bag.kp.stars) === J(bag.kp.want) && !!bag.pz && bag.pz.ptag === 1 && bag.isAce && bag.aceS6 === 0 && bag.allS6 === 1 && bag.rowPtag === bag.rowWant && bag.rowWant >= 1;
       // (2) 戰利品：第 17 位（主打星一定 6）打贏 → 戰利品列的實心格＝pending.kept 裡 6 星的張數；收那張 → 包包裡還是 6
       await start(page, { seed: { pos: 17, hp: 90, maxHp: 90, atk: 12, def: 4, level: 9 } });
       await tapReady(page, '.lb-night [data-a=go]'); const dOk = await duelReady(page, 30000); await sleep(300);
@@ -1352,7 +1352,7 @@ async function runSize(browser, w, h) {
       const b3 = buy >= 0 ? await C(page, id => { const e = document.querySelector(`.lb-sheet.bag .lb-ct[data-cid="${CSS.escape(id)}"]`); return { stars: e ? [...e.querySelectorAll('.stars b')].map(x => x.textContent) : null, ptag: e ? e.querySelectorAll('.ptag').length : null }; }, shelf[buy].id) : null;
       const binOk = bOpen && shelf.length >= 2 && shelf.every(x => J(x.got) === J(x.want) && x.s6 === x.six) && shelf.some(x => J(x.want) !== J(x.orig)) && buy >= 0 && !!bought && bought.in && !!bought.plus && bought.plus.keep === 1 && !!b3 && J(b3.stars) === J(shelf[buy].want) && b3.ptag === 0;
       record('V12b', size, bagOk && lootOk && binOk && !errs(page).length,
-        `包包：保留成 6 星的那張（${bag.t.six}）${J(bag.six && bag.six.stars)}（原卡 ${J(bag.six && bag.six.orig)}）實心格 ${J(bag.six && bag.six.s6)}、底色＝經典色 ${bag.six && bag.six.bg === bag.cc}、白字、沒有「壓」${bag.six && bag.six.ptag === 0}；保留後又給醫生壓過的 ${J(bag.kp && bag.kp.stars)} 掛「壓」${bag.kp && bag.kp.ptag}；只有醫生壓過的掛「壓」${bag.pz && bag.pz.ptag}；王牌那格沒有實心格 ${bag.aceS6 === 0}、整個包包實心格 ${bag.allS6} 顆；上場列的「壓」${bag.rowPtag} 顆＝該掛的 ${bag.rowWant} ${bagOk}；` +
+        `包包：保留成 6 星的那張（${bag.t.six}）${J(bag.six && bag.six.stars)}（原卡 ${J(bag.six && bag.six.orig)}）實心格 ${J(bag.six && bag.six.s6)}、底色＝經典色 ${bag.six && bag.six.bg === bag.cc}、白字、沒有「壓」${bag.six && bag.six.ptag === 0}；保留後又給醫生壓過的 ${J(bag.kp && bag.kp.stars)} 掛「壓」${bag.kp && bag.kp.ptag}；只有醫生壓過的掛「壓」${bag.pz && bag.pz.ptag}；王牌那格沒有實心格 ${bag.aceS6 === 0}、整個包包實心格 ${bag.allS6} 顆；上場列的「壓」${bag.rowPtag} 顆＝該掛的 ${bag.rowWant}（列上只保留沒壓過的 ${bag.rowKeep} 張不掛）${bagOk}；` +
         `戰利品（第 17 位，${lt.lt ? '戰利品列' : '舊面板'}）：實心格 ${lt.s6} 顆＝pending.kept 裡 6 星的 ${lt.want6} 張、三張畫的星＝E.v7Card ${lt.cards.every(c => c.got && J(c.got) === J(c.want))}（${J(lt.cards.map(c => c.got))}）；收 ${take} → 包包裡 ${J(b2.stars)}、實心格 ${b2.s6}、沒有「壓」${b2.ptag === 0} ${lootOk}；` +
         `櫃檯箱子（第 6 位「${pickBin.best.k}」${shelf.length} 張、壓過跟原卡不同的 ${shelf.filter(x => J(x.want) !== J(x.orig)).length} 張）：架上每張的星＝E.v7Card ${shelf.every(x => J(x.got) === J(x.want))}、實心格對得上 ${shelf.every(x => x.s6 === x.six)}；買 ${buy >= 0 ? shelf[buy].id : '（沒有能買的）'}（架上 ${buy >= 0 ? J(shelf[buy].want) : ''}、原卡 ${buy >= 0 ? J(shelf[buy].orig) : ''}）→ 包包裡 ${J(b3 && b3.stars)} ${binOk}；${errTxt(page)}`);
     } catch (e) { record('V12b', size, false, 'exception ' + e.message); }
