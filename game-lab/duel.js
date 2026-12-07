@@ -1162,11 +1162,12 @@
       const rn = REST && !isAce ? restAt(v, i) : 0;
       const ra = rn > 0 ? '，' + fillT(UR.rest || '', { n: rn }) : '';
       return `<div class="tile${isAce ? ' ace' + encCls(v) : ''}${wm.cls}${rn > 0 ? ' v7rest' : ''}" data-tut="${isAce ? 'hand-ace' : 'hand-' + i}" data-card="${esc(c.id)}" data-i="${i}">`
-        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '王牌：' : '') + title(c) + ea + wm.aria + ra)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${V7 && !isAce ? chipHTML(c, pzT) : ''}${rn > 0 ? restTagHTML(rn) : ''}</div>`;
+        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '王牌：' : '') + title(c) + ea + wm.aria + ra)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${V7 && !isAce ? chipHTML(c, pzT) : ''}${rn > 0 ? restTagHTML(rn, i) : ''}</div>`;
     }
     // v7 休息籤（裁定 11）：「休息」＋還要休息幾手。兩種樣子由 layoutHand 照每張露出的寬決定（≥36＝貼封面下緣的橫籤 .h；不到＝左下兩行小籤）；讀屏字在封面那顆鈕
     const restAt = (v, i) => { const R = v && v.rest; return Array.isArray(R) ? Math.max(0, R[i] | 0) : 0; };
-    function restTagHTML(n) { return `<span class="v7r" aria-hidden="true"><i class="a">${esc(UR.restTag || '')}</i><b class="n">${n}</b></span>`; }
+    //   .v7rz＝這張露出來的那一條（看不到、不收點擊；寬由 layoutHand 給）：第一次休息的小提示圈的是它，不是整張封面（整張的框會圈到隔壁兩張）
+    function restTagHTML(n, i) { return `<span class="v7r" aria-hidden="true"><i class="a">${esc(UR.restTag || '')}</i><b class="n">${n}</b></span><i class="v7rz" data-tut="rest-${i}" aria-hidden="true"></i>`; }
     // v7 手牌小標（PLAN §1-a、h、m；裁定 8、10、14）：每張非王牌的牌一顆，貼封面左上角（打開一張後右邊那疊露的是右緣＝換到右上，layoutHand 給 .r）。
     //   兩行：上＝主打色全名（屬性色底白字）、下＝那一軸的星數（白底黑字；6 星＝整格屬性色實心，不用金色）。
     //   聽膩＝星數旁紅字「−n」（主打軸被扣的那張才寫：星數已經是扣過的）；再出一次就膩＝一顆黃點；唱片醫生壓過＝下面多掛一格「壓」。讀屏字在封面那顆鈕的 aria-label，小標 aria-hidden
@@ -1387,7 +1388,12 @@
           //   露出的寬照真的排出來的位置量（相鄰兩張的 x 差裡最小的那個；g.dx 是四捨五入過的，375 寬五張時 41.75 → 位置差有 41 也有 42）
           let strip = g.F; for (let k = 0; k + 1 < n; k++) strip = Math.min(strip, pos[k + 1].x - pos[k].x);
           strip = Math.max(0, Math.floor(strip)); const wide = strip >= REST_WIDE;
-          tiles.forEach((t, k) => { const rt = t.querySelector('.v7r'); if (!rt) return; rt.classList.toggle('h', wide); rt.style.width = wide ? strip + 'px' : ''; rt.classList.toggle('r', flip && k > openIdx && k < m); });
+          tiles.forEach((t, k) => {
+            const rt = t.querySelector('.v7r'); if (!rt) return;
+            const right = flip && k > openIdx && k < m, full = !right && (k + 1 >= n || pos[k + 1].x - pos[k].x >= g.F);   // 右邊沒有牌壓著（左邊那組最右那張）＝整張露出來
+            rt.classList.toggle('h', wide); rt.style.width = wide ? strip + 'px' : ''; rt.classList.toggle('r', right);
+            const rz = t.querySelector('.v7rz'); if (rz) { rz.style.width = (full ? g.F : strip) + 'px'; rz.classList.toggle('r', right); }
+          });
         }
       }
       // 屬性鈕：打開那張正上方（往上蓋到「你」那一列——.dl.hopen 讓你那一塊疊在牌桌上面；讓開或藏起那一列的東西見 placeChips）
@@ -2022,8 +2028,8 @@
       holdSleeve('p', null);
       if ((v.n | 0) >= (v.maxRounds || 6)) hint('tip_rounds', ['rounds']);
       if (lpHas() && !els.lp.hidden) hint('tip_lastplay', ['lastplay']);   // 一次性：上一手兩張留在上面、點得開（教學中不出，由 tutorial.js queueTip 擋）
-      // v7 第一次有牌休息＝老闆一次性小提示（裁定 31；字由 ui.js 把 C.v7.ui.tipRest 代入這一場休息幾手、併進 C.coachTips.tip_rest），指著剛休息的那張（還要休息最久的那格）
-      if (REST && !v.over && Array.isArray(v.rest)) { let bi = -1; v.rest.forEach((x, i) => { if ((x | 0) > 0 && (bi < 0 || (x | 0) > (v.rest[bi] | 0))) bi = i; }); if (bi >= 0) hint('tip_rest', ['card-' + bi]); }
+      // v7 第一次有牌休息＝老闆一次性小提示（裁定 31；字由 ui.js 把 C.v7.ui.tipRest 代入這一場休息幾手、併進 C.coachTips.tip_rest），圈住剛休息的那張露出來的那一條（還要休息最久的那格）
+      if (REST && !v.over && Array.isArray(v.rest)) { let bi = -1; v.rest.forEach((x, i) => { if ((x | 0) > 0 && (bi < 0 || (x | 0) > (v.rest[bi] | 0))) bi = i; }); if (bi >= 0) hint('tip_rest', ['rest-' + bi]); }
       const hk = v.hint && !v.over ? v.hint.kind : null;                       // 11-17 提示分級：第一次半指／不露
       if (hk === 'half') hint('tip_half', ['e-hint']); else if (hk === 'none') hint('tip_none', ['e-hint']);
       // v6 第 3 段輔助牌：第一次帶拿牌型／封色型王牌開打＝老闆一次性小提示（越早發動越划算／下一手他就出不了）

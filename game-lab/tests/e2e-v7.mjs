@@ -16,6 +16,15 @@
 //   V10  他剩兩張、一張：空位從最右邊開始、三欄 x 不動、「手上兩張」「最後一張」、讀屏只念還在的
 //   V11  手牌六張＋碳纖維刷拿掉的那張：六張都有小標而且點得到、拿掉那一欄（全名、顏色、沒有刪除線、「拿掉」）、詞不相碰、第 2 手起不畫
 //   V12  六星（手牌那一半）：戰利品保留壓到 6 星的那張，小標星數格實心、不掛「壓」
+// 第二段（對決：休息與結果）：
+//   V5   休息：揭曉停住時丟出去那張 .v7out（不是 .gone）、其餘的牌 x 不動、休息表還沒套；點繼續＝原地變成休息（壓暗、休息籤的數字＝view().rest、讀屏字、小標不變淡）；
+//        點休息中的那張＝抖一下不打開；每手數字 −1、到 0 恢復；第 4 手可出的張數、籤與小標都點得到自己那張、橫籤 ≥36×16；休息 3 手與 2 手各跑一遍；第 3 位不休息、照舊補牌
+//   V5b  第一次休息的小提示：字＝tipRest 代入這一場休息幾手、不擋點擊、同一時間最多一則提示、看過就不再出現
+//   V5c  打到一半回標題重進：休息表、休息籤、他手上兩張色背＋一個空位都照舊
+//   V5d  只開一部分規則（v7 'b2,b3'）：有 .v7r 沒有 .v7；休息籤與壓暗都有樣式；沒有小標與色背；聽膩的牌照現行畫斜紋與「−1」
+//   V7   結果句（直接餵 clashText 五組）：沒線索不加「讀對了。」、有線索照舊、readHonest 照舊「他照實出。」、read＋唬人兩種第三行；不帶 o 逐字照舊
+//   V8   大場面的章：他唬人你看穿的一手一顆「看穿」、不蓋字、不擋點擊、停住等點、點了一起收；最擠的字（打穿王牌＋14 個字的第三行）不相交；收尾那一手不蓋小章
+//   V9   結果框放得下：三句補充句＋翻面＋新句，矮盤面先壓成一行（.v7x1）、紀錄裡是全文
 import fs from 'fs';
 import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady } from './e2e-lib.mjs';
 
@@ -37,6 +46,7 @@ const MAIN = { runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 7, seedKey: '20261
 async function start(page, o = {}) {
   const q = o.q || Q('&fast=1');
   await openTitle(page, q);
+  if (o.restN) await C(page, n => { window.DipLabContent.v7.rest.n = n; }, o.restN);   // 休息幾手是開這一趟時拍進快照的：種檔前先改 content（重新整理之後 content 回到出貨值，這一趟照快照）
   await seedRun(page, Object.assign({ v7: '1', seen: seenAll(o.seen) }, MAIN, o.seed || {}));
   if (o.patch) await C(page, src => {
     const s = JSON.parse(localStorage.getItem('dipGameLab_v1'));
@@ -82,6 +92,120 @@ async function playHand(page, act) {
   await page.waitForFunction(() => { const D = window.DipLabDuel; return D && D.api() && !D.api().busy() && (D.debug().phase === 'choose' || (D.api().view() || {}).over); }, null, { timeout: 15000 }).catch(() => {});
   await sleep(350);
   return ok;
+}
+// ---- 第二段：停住等點的檔（autoNext:false、不加速）----
+// 丟一手、等到揭曉停住（「點一下繼續」）
+async function throwHold(page, act) {
+  C(page, a => { window.DipLabDuel.api().play(a); }, act).catch(() => {});
+  const ok = await page.waitForFunction(() => { const D = window.DipLabDuel; return D && D.api() && D.api().waiting(); }, null, { timeout: 15000 }).then(() => true, () => false);
+  await sleep(700);   // 停住後 500 ms 內的點擊不算（HOLD_GUARD）
+  return ok;
+}
+// 點一下繼續、等到下一手可以選牌（或這一場打完）
+async function tapGo(page) {
+  const r = await C(page, () => { const b = document.querySelector('.dl .dl-t').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height * 0.3 }; });
+  await page.touchscreen.tap(r.x, r.y);
+  await page.waitForFunction(() => { const D = window.DipLabDuel; return D && D.api() && !D.api().waiting() && ((!D.api().busy() && D.debug().phase === 'choose') || (D.api().view() || {}).over || D.debug().phase === 'over'); }, null, { timeout: 15000 }).catch(() => {});
+  await sleep(600);
+}
+// 手牌現在的樣子（每張的 x、是不是休息／留空位、休息籤、小標、封面的 filter、讀屏字）＋引擎那邊真的休息表
+const handLook = page => C(page, () => {
+  const D = window.DipLabDuel, v = D.api().view(), raw = window.__lab.rawDuel(), R = e => e.getBoundingClientRect(), r1 = n => Math.round(n * 10) / 10;
+  const own = (t, e) => { if (!e) return null; const r = R(e), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!(hit && t.contains(hit)); };
+  return { n: v.n, rest: Array.isArray(v.rest) ? v.rest.slice() : null, restN: v.restN || null, raw: raw && raw.p && Array.isArray(raw.p.rest) ? raw.p.rest.slice() : null, cls: document.querySelector('.dl').className, waiting: D.api().waiting(), open: D.debug().open, pop: !!document.querySelector('.dl-p .pop .ab'), over: !!v.over,
+    tiles: [...document.querySelectorAll('.dl-p .tiles .tile')].map(t => { const tg = t.querySelector('.v7r'), ch = t.querySelector('.v7c'), cv = t.querySelector('.cv'), b = t.querySelector('.cvw'), tr = tg && R(tg), sk = t.querySelector('.sk');
+      return { i: t.dataset.i, x: r1(R(t).left), rest: t.classList.contains('v7rest'), out: t.classList.contains('v7out'), gone: t.classList.contains('gone'), shk: t.classList.contains('v7shk'), vis: getComputedStyle(t).visibility,
+        tag: tg ? { h: tg.classList.contains('h'), r: tg.classList.contains('r'), n: tg.querySelector('.n').textContent, tx: tg.textContent, box: [r1(tr.left), r1(tr.top), r1(tr.width), r1(tr.height)], bottom: r1(tr.bottom), fs: [...tg.children].map(e => parseFloat(getComputedStyle(e).fontSize)), own: own(t, tg), vis: !!tg.offsetParent } : null,
+        chip: ch ? { op: getComputedStyle(ch).opacity, own: own(t, ch) } : null, filter: cv ? getComputedStyle(cv).filter : '', aria: b.getAttribute('aria-label'), dis: b.getAttribute('aria-disabled'), sk: !!(sk && sk.offsetParent), wn: !!(t.querySelector('.cvw .wn') && t.querySelector('.cvw .wn').offsetParent) }; }) };
+});
+const near = (a, b) => Math.abs(a - b) <= 0.5;
+// 休息的一整輪（V5）：第 7 位、停住等點、打四手。回 { ok, msg }
+async function restPass(browser, w, h, restN) {
+  const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+  let out;
+  try {
+    const ok = await toDuel(page, { q: Q(''), restN, seed: { autoNext: false, hp: 40, maxHp: 40 } });
+    await waitTip(page);
+    await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; window.DipLabDuel.api().rerender(); }); await sleep(300);
+    const U = await C(page, () => window.DipLabContent.v7.ui);
+    const S = [await handLook(page)], H = [], bad = [];
+    let tap = null, open4 = null, vh = null;
+    for (let k = 1; k <= 4; k++) {
+      const act = await anyAct(page);
+      const held = await throwHold(page, act);
+      const hk = await handLook(page); hk.act = act; hk.held = held; H.push(hk);
+      await tapGo(page);
+      await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = Math.max(d.e.hp, 60); d.p.hp = Math.max(d.p.hp, 30); });
+      S.push(await handLook(page));
+      if (k === 1) {   // 第 2 手：點休息中的那張
+        const before = S[1], n0 = before.n;
+        await tapAt(page, '.dl-p .tile.v7rest .cvw'); await sleep(90);
+        const a = await handLook(page);
+        tap = { shk: a.tiles.some(t => t.rest && t.shk), pop: a.pop, open: a.open, n: a.n === n0 };
+        await sleep(520);
+        tap.off = !(await handLook(page)).tiles.some(t => t.shk);
+        // 另一張可以出的牌打開著，再點休息中的那張：打開的那張照樣開著
+        const free = before.tiles.find(t => t.i !== 'ace' && !t.rest);
+        await tapAt(page, `.dl-p .tile[data-i="${free.i}"] .cvw`); await sleep(350);
+        await tapAt(page, '.dl-p .tile.v7rest .cvw'); await sleep(200);
+        const b = await handLook(page); tap.keep = b.open === +free.i;
+        await C(page, () => window.DipLabDuel.api().select(null)); await sleep(650);
+      }
+      if (k === 3) {   // 第 4 手（最擠）：打開一張可出的牌，右邊那疊的籤與小標換到右側，仍然點得到自己那張
+        const free = S[3].tiles.find(t => t.i !== 'ace' && !t.rest);
+        await C(page, i => window.DipLabDuel.api().select(i), +free.i); await sleep(350);
+        const o = await handLook(page);
+        open4 = { i: free.i, tags: o.tiles.filter(t => t.tag).map(t => [t.i, t.tag.r, t.tag.own]), chips: o.tiles.filter(t => t.chip && t.i !== free.i).map(t => t.chip.own) };
+        await C(page, () => window.DipLabDuel.api().select(null)); await sleep(350);
+        vh = await C(page, () => innerHeight);
+      }
+    }
+    // ---- 揭曉停住（四次）：丟的那張 .v7out 不是 .gone；其餘每張 x 跟這一手開始時一樣；休息表還沒套（畫面上的休息＝這一手開始時的）而引擎那邊已經算完
+    H.forEach((hk, k) => {
+      const s0 = S[k], t = hk.tiles.find(x => x.i === String(hk.act.i));
+      if (!hk.held || !hk.waiting) bad.push(`第 ${k + 1} 手沒停住`);
+      if (!t || !t.out || t.gone || t.vis !== 'hidden') bad.push(`第 ${k + 1} 手丟的那張不是 .v7out（${J(t && [t.out, t.gone, t.vis])}）`);
+      if (hk.tiles.length !== s0.tiles.length || !hk.tiles.every((x, j) => near(x.x, s0.tiles[j].x))) bad.push(`第 ${k + 1} 手揭曉停住時牌動了 ${J(s0.tiles.map(x => x.x))} → ${J(hk.tiles.map(x => x.x))}`);
+      if (J(hk.tiles.map(x => x.rest)) !== J(s0.tiles.map(x => x.rest))) bad.push(`第 ${k + 1} 手休息表在點繼續之前就套了`);
+      if (!hk.raw || !(hk.raw[hk.act.i] > 0)) bad.push(`第 ${k + 1} 手引擎那邊沒有休息 ${J(hk.raw)}`);
+    });
+    // ---- 每一手開始：休息中的格子＝view().rest > 0 的格子，籤的數字、讀屏字、壓暗、小標不變淡、張數不變
+    S.forEach((sk, k) => {
+      const non = sk.tiles.filter(t => t.i !== 'ace');
+      if (non.length !== 5) bad.push(`第 ${k + 1} 手手牌 ${non.length} 張`);
+      non.forEach(t => { const r = sk.rest[+t.i] | 0;
+        if (t.rest !== (r > 0)) bad.push(`第 ${k + 1} 手第 ${t.i} 格 .v7rest ${t.rest}、rest ${r}`);
+        if (r > 0) { const want = U.rest.replace('{n}', r);
+          if (!t.tag || t.tag.n !== String(r) || !t.tag.tx.includes(U.restTag)) bad.push(`第 ${k + 1} 手第 ${t.i} 格籤「${t.tag && t.tag.tx}」要 ${r}`);
+          if (!t.aria.includes(want) || t.dis !== 'true') bad.push(`第 ${k + 1} 手第 ${t.i} 格讀屏「${t.aria}」`);
+          if (!/brightness/.test(t.filter) || !/grayscale/.test(t.filter)) bad.push(`第 ${k + 1} 手第 ${t.i} 格沒壓暗 ${t.filter}`);
+          if (!t.chip || t.chip.op !== '1') bad.push(`第 ${k + 1} 手第 ${t.i} 格小標 opacity ${t.chip && t.chip.op}`);
+          if (r > sk.restN) bad.push(`籤 ${r} 超過 ${sk.restN}`);
+          if (t.sk) bad.push(`休息中的牌還畫斜紋`);
+        } else if (t.tag || t.dis || /brightness/.test(t.filter)) bad.push(`第 ${k + 1} 手第 ${t.i} 格沒在休息卻有籤或壓暗`);
+      });
+      if (k >= 1) { const p = S[k - 1].rest, a = H[k - 1].act.i; sk.rest.forEach((r, i) => { const want = i === a ? sk.restN : Math.max(0, (p[i] | 0) - 1); if (r !== want) bad.push(`第 ${k + 1} 手第 ${i} 格 ${r}（上一手 ${p[i]}、丟的是 ${a}）`); }); }
+      if (k >= 2 && !sk.tiles.every((x, j) => near(x.x, S[1].tiles[j].x))) bad.push(`第 ${k + 1} 手牌的位置跟第 2 手不一樣 ${J(sk.tiles.map(x => x.x))}`);
+    });
+    // 第 1 手換第 2 手：上一手小列第一次長出來、整個盤面縮一號（現成的行為，舊規則也一樣）：x 會變，但順序不變、丟的那張還在原來那一格
+    const order = S[1].tiles.map(t => t.i).join() === S[0].tiles.map(t => t.i).join() && S[1].tiles.every((t, j) => j === 0 || t.x > S[1].tiles[j - 1].x);
+    // ---- 第 4 手（最擠）：可出的張數、籤與小標的中心點都落在自己那張、橫籤 ≥36×16、最下面一顆籤在畫面裡
+    const s4 = S[3], non4 = s4.tiles.filter(t => t.i !== 'ace'), rest4 = non4.filter(t => t.rest), free4 = non4.filter(t => !t.rest);
+    const wantRest4 = Math.min(3, restN);
+    const d4 = rest4.length === wantRest4 && free4.length === 5 - wantRest4 && free4.length >= 1 && rest4.every(t => t.tag.own && t.tag.h && t.tag.box[2] >= 36 && t.tag.box[3] === 16 && t.tag.fs.every(f => f >= 11) && t.tag.bottom <= vh) && non4.every(t => t.chip.own) &&
+      !!open4 && open4.tags.every(x => x[2]) && open4.chips.every(Boolean) && open4.tags.some(x => x[1]) === open4.tags.some(x => +x[0] > +open4.i);
+    // ---- 到 0 恢復：休息 3 手＝第 1 手丟的那格在第 5 手回來；2 手＝第 4 手就回來
+    const first = H[0].act.i, backAt = S.findIndex((sk, k) => k >= 1 && (sk.rest[first] | 0) === 0), backOk = backAt === restN + 1 && !S[backAt].tiles.find(t => t.i === String(first)).rest;
+    const maxTag = Math.max(...S.flatMap(sk => sk.tiles.filter(t => t.tag).map(t => +t.tag.n)));
+    const tapOk = !!tap && tap.shk && !tap.pop && tap.open == null && tap.n && tap.off && tap.keep;
+    const okAll = ok && !bad.length && order && d4 && backOk && maxTag === restN && tapOk && S[0].restN === restN && /\bv7r\b/.test(S[0].cls) && !errs(page).length;
+    out = { ok: okAll, msg: `休息 ${restN} 手（restN ${S[0].restN}、.dl「${S[0].cls}」）：四次揭曉停住都 .v7out、其餘牌不動、休息表點繼續才套 ${!bad.length}${bad.length ? '（' + bad.slice(0, 3).join('；') + '）' : ''}；` +
+      `x 第 1 手 ${J(S[0].tiles.map(t => t.x))} → 第 2 手起 ${J(S[1].tiles.map(t => t.x))}（盤面縮一號那一次，順序不變 ${order}）；休息表 ${S.map(sk => J(sk.rest)).join(' → ')}；` +
+      `點休息中的牌：抖 ${tap && tap.shk}（收掉 ${tap && tap.off}）、沒有屬性鈕 ${tap && !tap.pop}、沒打開 ${tap && tap.open == null}、手數沒變 ${tap && tap.n}、別張開著時點它照樣開著 ${tap && tap.keep}；` +
+      `第 4 手可出 ${free4.length} 張、休息 ${rest4.length} 張，橫籤 ${J(rest4.map(t => t.tag.box))}（字 ${J(rest4[0] && rest4[0].tag.fs)}px）、籤與小標都點得到自己那張 ${d4}、打開第 ${open4 && open4.i} 張後 ${J(open4 && open4.tags)}；第 1 手丟的那格第 ${backAt + 1} 手回來 ${backOk}；籤最大 ${maxTag}；${errTxt(page)}` };
+  } catch (e) { out = { ok: false, msg: 'exception ' + e.message }; }
+  await ctx.close();
+  return out;
 }
 // 王牌能力框打開時量到的東西（V6、V6b）：框、色背右緣、他的聲望條下緣、提示框、精簡版（.v7s）、註腳看不看得到、框裡的字
 const apxLook = page => C(page, () => { const bx = document.querySelector('.dl .apx-box'), R = e => e.getBoundingClientRect(); if (!bx || bx.hidden) return null;
@@ -480,6 +604,113 @@ async function runSize(browser, w, h) {
       const okA = ok && !!a.id && a.card && a.card.c === 6 && a.n === '6' && a.s6 && a.bg === a.nameBg && a.fg === 'rgb(255, 255, 255)' && !a.pz && a.others.every(o => !o[1] && o[2] === 'rgb(255, 255, 255)') && !a.aceS6;
       record('V12', size, okA && !errs(page).length, `戰利品保留壓到 6 星的那張（${a.id}；view ${J(a.card)}）：小標星數「${a.n}」.s6 ${a.s6}、底色 ${a.bg}＝屬性色 ${a.bg === a.nameBg}、白字 ${a.fg === 'rgb(255, 255, 255)'}、沒有「壓」${!a.pz}；其他張照舊白底 ${a.others.every(o => !o[1])}；（包包、戰利品、櫃檯箱子在第三段）；${errTxt(page)}`);
     } catch (e) { record('V12', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V5 休息（休息 3 手、2 手各一遍；第 3 位不休息）
+  if (want('V5')) {
+    const a3 = await restPass(browser, w, h, 3), a2 = await restPass(browser, w, h, 2);
+    let c3 = { ok: false, msg: '' };
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const ok = await toDuel(page, { seed: { pos: 3, hp: 40, maxHp: 40 } });
+      const a = await handLook(page);
+      await playHand(page, await anyAct(page)); const b = await handLook(page);
+      await playHand(page, await anyAct(page)); const c = await handLook(page);
+      const ev = await C(page, () => window.DipLabDuel.debug().hands.map(x => x.evs.map(e => e.t)));
+      const none = [a, b, c].every(x => x.rest === null && !/\bv7r\b/.test(x.cls) && /\bv7\b/.test(x.cls) && x.tiles.every(t => !t.rest && !t.out && !t.tag));
+      const cls = await C(page, () => document.querySelectorAll('.v7rest, .v7out, .dl .tile .v7r').length);
+      c3 = { ok: ok && none && !cls && ev.length === 2 && ev.every(e => e.includes('draw') && !e.includes('rest')) && !errs(page).length, msg: `第 3 位（不是上場五張的場）：.dl「${a.cls}」、view 沒有 rest ${a.rest === null}、兩手都沒有 .v7rest／.v7out／休息籤 ${none && !cls}、照舊補牌（事件 ${J(ev.map(e => e.filter(t => t === 'draw' || t === 'rest')))}）；${errTxt(page)}` };
+    } catch (e) { c3 = { ok: false, msg: 'exception ' + e.message }; }
+    await ctx.close();
+    record('V5', size, a3.ok && a2.ok && c3.ok, `${a3.msg}\n      ／${a2.msg}\n      ／${c3.msg}`);
+  }
+
+  // ---------------------------------------------------------------- V5b 第一次休息的小提示
+  if (want('V5b')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const ok = await toDuel(page, { q: Q(''), seed: { pos: 6, autoNext: false, hp: 40, maxHp: 40 }, seen: { tip_rest: false } });
+      await sleep(600);
+      const tipNow = () => C(page, () => { const b = document.querySelector('#tutTip .tut-tip'), vis = e => !!e && !e.hidden && e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0.05;
+        const ring = document.querySelector('#tutTip .tip-ring'), rr = ring && !ring.hidden ? ring.getBoundingClientRect() : null;
+        return { on: vis(b), id: b ? b.getAttribute('data-tip') : null, tx: b ? b.querySelector('.tx').textContent : '', pe: b ? getComputedStyle(b).pointerEvents : '', ring: rr ? [Math.round(rr.left), Math.round(rr.top), Math.round(rr.width), Math.round(rr.height)] : null,
+          owner: [...document.querySelectorAll('.ds-say.owner')].filter(vis).length, enc: [...document.querySelectorAll('.lb-toast.enc')].filter(vis).length, seen: !!(JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {}).tip_rest, log: window.DipLabDuel.debug().log.filter(x => /^hint:/.test(x)) }; });
+      const t0 = await tipNow();
+      const act = await anyAct(page);
+      await throwHold(page, act);
+      const tHeld = await tipNow();
+      await tapGo(page);
+      await page.waitForFunction(() => { const b = document.querySelector('#tutTip .tut-tip'); return b && !b.hidden && b.getAttribute('data-tip') === 'tip_rest'; }, null, { timeout: 6000 }).catch(() => {});
+      await sleep(300);
+      const t1 = await tipNow(), v = await handLook(page);
+      const want = await C(page, () => window.DipLabContent.v7.ui.tipRest.replace('{n}', window.DipLabDuel.api().view().restN));
+      // 不擋點擊：提示還在的時候直接點另一張可以出的牌，打得開
+      const free = v.tiles.find(t => t.i !== 'ace' && !t.rest);
+      await tapAt(page, `.dl-p .tile[data-i="${free.i}"] .cvw`); await sleep(350);
+      const opened = await C(page, () => window.DipLabDuel.debug().open);
+      const t2 = await tipNow();
+      await C(page, () => window.DipLabDuel.api().select(null));
+      await sleep(1500);   // 至少看 1.2 秒才算看過
+      const t3 = await tipNow();
+      // 再進一次對決（回標題重進同一場，休息中的牌還在）：不再出現
+      await openTitle(page, Q('')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'duel', 20000); await duelReady(page, 20000); await sleep(1800);
+      const t4 = await tipNow(), v4 = await handLook(page);
+      const restI = v.tiles.find(t => t.rest), cover = await C(page, i => { const e = document.querySelector(`.dl-p .tile[data-i="${i}"]`); return e ? e.getBoundingClientRect().left : null; }, restI ? restI.i : '0');
+      const one = x => (x.on ? 1 : 0) + x.owner + x.enc <= 1;
+      const okB = ok && !t0.on && !tHeld.on && t1.on && t1.id === 'tip_rest' && t1.tx === want && [...want].length <= 20 && !/\{/.test(want) && opened === +free.i && [t0, tHeld, t1, t2].every(one) && t3.seen && !t4.on && t4.log.includes('hint:tip_rest') && v4.tiles.some(t => t.rest) && !!t1.ring;
+      record('V5b', size, okB && !errs(page).length, `第 6 位、seen.tip_rest 沒記：開場沒有提示 ${!t0.on}、揭曉停住時沒有 ${!tHeld.on}、點繼續之後出現 ${t1.on}（${t1.id}）「${t1.tx}」＝tipRest 代入 ${v.restN} ${t1.tx === want}（${[...want].length} 字）、圈住休息中的那張 ${J(t1.ring)}（那張 x ${cover == null ? '?' : Math.round(cover)}）；` +
+        `不擋點擊：提示在的時候點第 ${free.i} 張打得開 ${opened === +free.i}；同一時間提示數（小提示＋老闆泡泡＋翻面吐司）${J([t0, tHeld, t1, t2].map(x => (x.on ? 1 : 0) + x.owner + x.enc))} 都 ≤1；看過記進存檔 ${t3.seen}；重進同一場（休息中的牌還在 ${v4.tiles.some(t => t.rest)}、對決有送 ${t4.log.includes('hint:tip_rest')}）不再出現 ${!t4.on}；${errTxt(page)}`);
+    } catch (e) { record('V5b', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V5c 打到一半回標題重進
+  if (want('V5c')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const ok = await toDuel(page, { seed: { hp: 40, maxHp: 40 } });
+      await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; });
+      await playHand(page, await anyAct(page));
+      // 他的牌堆清空（搬進丟過的那一疊）：再打一手之後他手上只剩兩張
+      await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = 90; d.e.thrown.push(...d.e.pile.splice(0)); window.DipLabDuel.api().rerender(); }); await sleep(250);
+      await playHand(page, await anyAct(page));
+      const look = async () => Object.assign(await handLook(page), await C(page, () => { const bk = document.querySelector('.v7bk'), all = bk ? [...bk.children].filter(e => e.classList.contains('bk')) : []; return { cols: all.map(e => (e.classList.contains('none') ? 'none' : 'bk')), who: (document.querySelector('.slot.e .who') || {}).textContent, backs: (window.DipLabDuel.api().view().eBacks || []).length }; }));
+      const a = await look();
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await openTitle(page, Q('&fast=1')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'duel', 20000); await duelReady(page, 20000); await sleep(700);
+      const b = await look();
+      const U = await C(page, () => window.DipLabContent.v7.ui);
+      const tg = x => x.tiles.filter(t => t.tag).map(t => [t.i, t.tag.n, t.tag.h]);
+      const okC = ok && a.n === 3 && b.n === 3 && J(a.rest) === J(b.rest) && a.rest.filter(n => n > 0).length === 2 && J(tg(a)) === J(tg(b)) && tg(b).length === 2 && tg(b).every(x => x[1] === String(b.rest[+x[0]])) && b.tiles.filter(t => t.rest).length === 2 &&
+        J(b.cols) === J(['bk', 'bk', 'none']) && b.who === '他・' + U.backs2 && /\bv7\b/.test(b.cls) && /\bv7r\b/.test(b.cls) && b.tiles.every((t, j) => near(t.x, a.tiles[j].x)) && b.tiles.every(t => !t.out && !t.gone);
+      record('V5c', size, okC && !errs(page).length, `第 7 位打完兩手（第 ${a.n} 手）休息表 ${J(a.rest)}、籤 ${J(tg(a))}、色背 ${J(a.cols)}「${a.who}」→ 重新整理、回標題重進 → 第 ${b.n} 手休息表 ${J(b.rest)}、籤 ${J(tg(b))}、色背 ${J(b.cols)}「${b.who}」、.dl「${b.cls}」、牌的位置一樣 ${b.tiles.every((t, j) => near(t.x, a.tiles[j].x))}；${errTxt(page)}`);
+    } catch (e) { record('V5c', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V5d 只開一部分規則（v7 'b2,b3'：有休息、沒有色背與小標）
+  if (want('V5d')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      // 上場五張裡第 2 張記成聽膩一層（舊記號：封面斜紋＋「−1」）
+      const patch = (run, s, C) => { const A = run.lineup[1]; run.wear = run.wear || {}; run.wear[A] = { n: 1, g: 0 }; s.__worn = A; };
+      const ok = await toDuel(page, { q: Q(''), seed: { v7: 'b2,b3', autoNext: false, hp: 40, maxHp: 40 }, patch2: patch });
+      await waitTip(page);
+      const a = await handLook(page);
+      const rules = await C(page, () => Object.keys((window.__lab.run.v7 || {}).rules || {}));   // 這一趟的快照（對決那一份只留對決層的 b2）
+      await throwHold(page, { i: 0, attr: await C(page, () => { const c = window.DipLabDuel.api().view().hand[0]; return ['c', 'o', 'h'].sort((x, y) => c[y] - c[x])[0]; }) });
+      const hd = await handLook(page);
+      await tapGo(page);
+      const b = await handLook(page);
+      const x = await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')), t = document.querySelector(`.dl-p .tile[data-card="${CSS.escape(s.__worn)}"]`), vis = e => !!(e && e.offsetParent), se = document.querySelector('.dl .slot.e');
+        return { chips: document.querySelectorAll('.dl .v7c').length, bk: document.querySelectorAll('.dl .v7bk').length, q: !!se.querySelector('.esl .q') || /蓋著/.test(se.textContent), worn: t ? { sk: vis(t.querySelector('.cvw .sk')), wn: vis(t.querySelector('.cvw .wn')), wnTx: (t.querySelector('.cvw .wn') || {}).textContent || '', rest: t.classList.contains('v7rest') } : null }; });
+      const t0 = b.tiles.find(t => t.i === '0');
+      const okD = ok && /\bv7r\b/.test(a.cls) && !/\bv7\b/.test(a.cls) && J(rules.sort()) === J(['b2', 'b3']) && hd.tiles.find(t => t.i === '0').out && !hd.tiles.find(t => t.i === '0').gone && hd.tiles.every((t, j) => near(t.x, a.tiles[j].x)) &&
+        t0 && t0.rest && t0.tag && t0.tag.vis && t0.tag.fs.every(f => f >= 11) && t0.tag.n === String(b.rest[0]) && /brightness/.test(t0.filter) && !x.chips && !x.bk && x.q && x.worn && x.worn.sk && x.worn.wn && x.worn.wnTx === '−1' && !x.worn.rest;
+      record('V5d', size, okD && !errs(page).length, `v7 'b2,b3'（快照 ${J(rules)}）第 7 位：.dl「${a.cls}」有 .v7r 沒有 .v7；揭曉停住時丟的那張 .v7out、其餘不動；點繼續後休息籤看得到 ${t0 && t0.tag && t0.tag.vis}「${t0 && t0.tag && t0.tag.tx}」${J(t0 && t0.tag && t0.tag.box)} 字 ${J(t0 && t0.tag && t0.tag.fs)}px、封面壓暗 ${t0 && /brightness/.test(t0.filter)}；` +
+        `沒有小標（${x.chips}）、沒有色背（${x.bk}）、他那格照舊蓋著 ${x.q}；聽膩的那張照現行畫斜紋 ${x.worn && x.worn.sk} 與「${x.worn && x.worn.wnTx}」${x.worn && x.worn.wn}；${errTxt(page)}`);
+    } catch (e) { record('V5d', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 }

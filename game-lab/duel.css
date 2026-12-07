@@ -550,3 +550,6 @@
 .dl.v7r .tile .v7r.h{box-shadow:none;background:#3d3d3d;color:#fff;height:16px;white-space:nowrap;overflow:hidden;letter-spacing:.02em}
 .dl.v7r .tile .v7r.h .a{display:inline;background:none;font:700 11px/16px var(--dl-zh)}
 .dl.v7r .tile .v7r.h .n{display:inline;height:auto;background:none;color:#fff;font:900 12px/16px var(--dl-mono);margin-left:3px}
+/* 這張露出來的那一條（看不到；第一次休息的小提示圈它） */
+.dl.v7r .tile .v7rz{position:absolute;left:0;top:0;bottom:0;width:100%;pointer-events:none}
+.dl.v7r .tile .v7rz.r{left:auto;right:0}
