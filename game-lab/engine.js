@@ -2255,6 +2255,7 @@
   //   v7 B1 一場三下（dev/v7/SPEC.md §2 B1；第 5 個參數 v7＝run.v7 的快照，enemyDef 照 o.v7 給；沒給＝逐字現況）：
   //     聲望：基本值（C.trial.guestHp[類別] 的第 0 階值）換成 v7.arc.hp 那張分段表（菁英比照一般）；試煉階級加的（guestHp {add}）與第 31 位起的補償（guestHpSteps）照舊加在後面。
   //     品味：基本曲線（min(cap, …)＋每 slopeEvery 位 +1）到第 capTo 位封頂 v7.arc.atk.cap，之後每 every 位 +1（第 capTo＋1 位就 +1）；藏家、菁英、試煉階級的加成照舊加在後面。
+  //     後段（E3；v7.arc.late，可以不給）：第 late.from 位起聲望／品味每幾位再加、唬人上限與讀你每位再升（各自封頂）；第 from 位以前逐字不動。
   function trialGuest(content, pos, cls, tier, v7) {
     const T = trialCfg(content, tier), K = T.curve, d = Math.max(1, pos | 0);
     const ARC = v7 && v7.rules && v7.rules.b1 === true && isPlain(v7.arc) ? v7.arc : null;
@@ -2265,16 +2266,23 @@
     cls = POS_CLASSES.includes(cls) ? cls : classAt(d);
     const boss = cls === 'boss', P = K.planner, Q = K0 ? over(K.q, HELD.q, K0.q) : K.q, A = K.atk, D = K.def;
     const planner = d <= P.easyTo ? 'easy' : d <= P.normalTo ? 'normal' : 'hard';
-    const q = planner === 'easy' ? Q.easy : planner === 'normal' ? Q.normal : 1 - Math.min(Q.feintMax, Q.feintBase + Q.feintStep * Math.max(0, d - Q.feintFrom));
+    // v7 E3 後段再變難（arc.late；T11 深度）：第 from 位起（lk＝位−from，0 起算）——hp：聲望每 hpEvery 位 +hpAdd（第 from 位就 +hpAdd）；atk：品味每 atkEvery 位 +atkAdd（同上）；
+    //   feint：唬人上限每位 +feintStep、封頂 feintMax；rho：讀你每位 +rhoStep、封頂 rhoMax。沒給 late、from 0、那一項的 Add／Step 是 0＝那一項不動（＝E3 之前逐字）。第 from 位以前一個數字都不動
+    const LATE = ARC && isPlain(ARC.late) && (ARC.late.from | 0) > 0 && d >= (ARC.late.from | 0) ? ARC.late : null, lk = LATE ? d - (LATE.from | 0) : 0;
+    const lateN = (add, every) => (LATE && (add | 0) > 0 ? (add | 0) * (1 + Math.floor(lk / Math.max(1, every | 0))) : 0);
+    const fMax = LATE && +LATE.feintStep > 0 ? Math.max(Q.feintMax, Math.min(+LATE.feintMax || 0, Q.feintMax + (+LATE.feintStep) * (lk + 1))) : Q.feintMax;
+    const q = planner === 'easy' ? Q.easy : planner === 'normal' ? Q.normal : 1 - Math.min(fMax, Q.feintBase + Q.feintStep * Math.max(0, d - Q.feintFrom));
     let atk0 = Math.min(A.cap, Math.round(A.rate * Math.max(0, d - A.lateFrom))) + Math.floor(Math.max(0, d - A.slopeFrom) / A.slopeEvery);
     if (ARC && isPlain(ARC.atk)) { const c = ARC.atk.cap | 0, to = Math.max(1, ARC.atk.capTo | 0), ev = Math.max(1, ARC.atk.every | 0); atk0 = d <= to ? Math.min(c, atk0) : c + Math.ceil((d - to) / ev); }
+    if (LATE) atk0 += lateN(LATE.atkAdd, LATE.atkEvery);
     const atk = atk0 + (boss ? A.boss : 0) + (A.add | 0)
       + (cls === 'elite' && A.elite ? A.elite | 0 : 0);   // 第 D 波棒三試煉「挑剔」：curve.atk.elite（菁英另加；TRIAL 沒這個鍵＝0）
     const def = Math.min(D.cap, Math.round(D.rate * Math.max(0, d - D.lateFrom))) + (boss ? D.boss : 0) + (D.add | 0);
     // 11-17 讀牌加難（C.trial.curve.read／hintMix；from 0 或沒給＝關）：hard（第 normalTo＋1 位起）照 hard＋step×(位−hardFrom) 封頂 max，之前 normal
     const R = K.read || {}, RH = K0 ? over(R.rho || {}, HELD.rho, (K0.read || {}).rho) : R.rho || {}, M = K.hintMix || {}, HF = M.half || {}, NO = M.none || {}, hard0 = (P.normalTo | 0) + 1;
     const on = R.from > 0 && d >= R.from, hardOf = (o, base) => planner === 'hard' ? Math.min(+o.max || 0, (+o.hard || 0) + (+o.step || 0) * Math.max(0, d - hard0)) : base;
-    const rho = on ? hardOf(RH, +RH.normal || 0) + (boss ? +RH.boss || 0 : 0) : 0;
+    const rho0 = on ? hardOf(RH, +RH.normal || 0) : 0;
+    const rho = on ? (LATE && +LATE.rhoStep > 0 ? Math.max(rho0, Math.min(+LATE.rhoMax || 0, rho0 + (+LATE.rhoStep) * (lk + 1))) : rho0) + (boss ? +RH.boss || 0 : 0) : 0;
     const beta = on && R.beta != null ? Math.max(0, Math.min(1, +R.beta)) : 1;
     const FLIP = v7 && v7.rules && v7.rules.a4 === true && isPlain(v7.flip) && Number.isInteger(v7.flip.readHit) ? v7.flip : null;   // v7 A4：被唬到多扣幾的 v7 值（0＝拿掉；結果句的 feint 小字、老闆 tip_hit 跟著不出）
     const hit = R.from > 0 && R.hit && R.hit.from > 0 && d >= R.hit.from ? Math.max(0, (FLIP ? FLIP.readHit : R.hit.n) | 0) : 0;   // read.from 0＝整條關（含被唬到多扣）
@@ -2285,6 +2293,7 @@
     const hpAdd = (Array.isArray(T.guestHpSteps) ? T.guestHpSteps : []).reduce((t, x) => t + (Array.isArray(x) && d >= (x[0] | 0) ? (x[1] | 0) : 0), 0);
     let hp0 = T.guestHp[cls];
     if (ARC && isPlain(ARC.hp)) { const r = v7Step(ARC.hp[boss ? 'boss' : 'normal'], d); if (r) hp0 = (r[1] | 0) + (T.guestHp[cls] - trialCfg(content, 0).guestHp[cls]); }
+    if (LATE) hp0 += lateN(LATE.hpAdd, LATE.hpEvery);
     return { hp: hp0 + hpAdd, atk: Math.max(0, atk), def: Math.max(0, def), planner, q: r6(q),
       rho: r6(Math.max(0, Math.min(1, rho))), rhoMul: R.streakMul > 0 ? +R.streakMul : 1, rhoCap: R.cap != null ? +R.cap : 0.9, rMercy: R.mercy != null ? +R.mercy : 0.7,
       beta: r6(beta), half: r6(Math.max(0, half)), none: r6(Math.max(0, none)), hit };

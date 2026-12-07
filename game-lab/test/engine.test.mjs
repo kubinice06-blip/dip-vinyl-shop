@@ -8998,5 +8998,52 @@ section('55 v7 E3 櫃檯箱子照這一輪的主打星壓（C.v7.decks.shopKeep�
     ok(bads.every(b => v7Problems(withSK(b), EN).length >= 1), 'check-content：壞形狀都擋（on 不是布林、from 不是某一輪第一位、少鍵、多鍵、不是物件）', bads.map(b => v7Problems(withSK(b), EN).length)); }
 });
 
+// 56 v7 E3：第 26 位以後再變難（content C.v7.arc.late；engine trialGuest）。數字用快照的拷貝指定，不看出貨值給了哪幾項。
+section('56 v7 E3 後段再變難（C.v7.arc.late）：沒給／from 0／那一項是 0＝逐字不動、第 from 位以前一個數字都不動、聲望與品味每幾位再加、唬人上限與讀你每位再升到封頂、藏家與試煉階級的加成照舊疊在後面、b1 沒開不讀、check-content 擋壞形狀', () => {
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x));
+  const V0 = EN.v7Of(V7K, { v7: 'all' }), base = cl(V0); delete base.arc.late;
+  const withLate = L => { const v = cl(base); if (L !== undefined) v.arc.late = L; return v; };
+  const G = (d, V, tier, cls) => EN.trialGuest(V7K, d, cls, tier | 0, V);
+  const FULL = { from: 26, hpAdd: 2, hpEvery: 5, atkAdd: 1, atkEvery: 10, feintStep: 0.02, feintMax: 0.5, rhoStep: 0.01, rhoMax: 0.7 };
+  // 沒給、from 0、每一項都是 0＝跟沒有 late 逐位相同
+  { let n = 0, same = 0;
+    for (const L of [undefined, { from: 0, hpAdd: 3, hpEvery: 1 }, { from: 26 }, { from: 26, hpAdd: 0, hpEvery: 5, atkAdd: 0, atkEvery: 5, feintStep: 0, feintMax: 0.9, rhoStep: 0, rhoMax: 0.9 }])
+      for (let d = 1; d <= 120; d++) for (const t of [0, 3]) { n++; if (J(G(d, withLate(L), t)) === J(G(d, base, t))) same++; }
+    ok(n === same, 'late 沒給／from 0／每一項 0＝逐位相同（第 1–120 位、第 0／3 階）', { n, same }); }
+  // 第 from 位以前一個數字都不動
+  { let n = 0, same = 0;
+    for (let d = 1; d < FULL.from; d++) for (const t of [0, 2, 5]) for (const cls of [undefined, 'elite', 'boss']) { n++; if (J(G(d, withLate(FULL), t, cls)) === J(G(d, base, t, cls))) same++; }
+    ok(n === same, '第 from 位以前（第 1–25 位、每個類別、三種階級）逐位相同', { n, same }); }
+  // 第 from 位起：每一項照式子
+  { let n = 0, hp = 0, atk = 0, q = 0, rho = 0, mono = 0, first = null, prev = null;
+    const V = withLate(FULL), r6 = x => Math.round(x * 1e6) / 1e6;
+    for (let d = FULL.from; d <= 140; d++) for (const t of [0, 4]) {
+      const a = G(d, base, t), b = G(d, V, t), k = d - FULL.from, boss = EN.classAt(d) === 'boss'; n++;
+      if (b.hp === a.hp + FULL.hpAdd * (1 + Math.floor(k / FULL.hpEvery))) hp++; else first = first || { d, t, a: a.hp, b: b.hp };
+      if (b.atk === a.atk + FULL.atkAdd * (1 + Math.floor(k / FULL.atkEvery))) atk++; else first = first || { d, t, a: a.atk, b: b.atk };
+      const fm = Math.min(FULL.feintMax, (1 - a.q) + FULL.feintStep * (k + 1));       // 第 26 位起基本曲線早就封在唬人上限（1 − a.q）
+      if (Math.abs(b.q - r6(1 - fm)) < 1e-6) q++; else first = first || { d, t, aq: a.q, bq: b.q, fm };
+      const bossAdd = boss ? +(((EN.trialCfg(V7K, t).curve.read || {}).rho || {}).boss) || 0 : 0;
+      const want = Math.min(1, Math.max(a.rho - bossAdd, Math.min(FULL.rhoMax, a.rho - bossAdd + FULL.rhoStep * (k + 1))) + bossAdd);
+      if (Math.abs(b.rho - r6(want)) < 1e-6) rho++; else first = first || { d, t, ar: a.rho, br: b.rho, want };
+      if (t === 0) { if (!prev || (b.q <= prev.q + 1e-9 && b.rho >= prev.rho - 1e-9)) mono++; prev = b; }
+      if (J(Object.assign({}, a, { hp: 0, atk: 0, q: 0, rho: 0 })) !== J(Object.assign({}, b, { hp: 0, atk: 0, q: 0, rho: 0 }))) first = first || { d, t, other: true };
+    }
+    ok(hp === n && atk === n, '聲望每 hpEvery 位 +hpAdd、品味每 atkEvery 位 +atkAdd（第 from 位就加一次；藏家、階級的加成照舊在後面）', first || { n, hp, atk });
+    ok(q === n && rho === n && mono >= n / 2 - 1, '唬人上限每位 +feintStep 到 feintMax、讀你每位 +rhoStep 到 rhoMax（只升不降）；其他欄位不動', first || { n, q, rho, mono }); }
+  // b1 沒開＝不讀 late；沒有快照＝現行
+  { const V = withLate(FULL); V.rules = Object.assign({}, V.rules, { b1: false });
+    const VB = cl(base); VB.rules = Object.assign({}, VB.rules, { b1: false });
+    ok([26, 40, 80].every(d => J(G(d, V, 0)) === J(G(d, VB, 0))), 'b1 沒開＝late 不讀'); }
+  // 整趟：帶 late 的 content 打到第 40 位，每一步合法；來客條的數字＝trialGuest
+  { const KL = Object.assign({}, V7K, { v7: Object.assign({}, V7K.v7, { arc: Object.assign({}, V7K.v7.arc, { late: FULL }) }) });
+    const xs = [0, 1, 2, 3].map(i => v7Play('e3-late-run-' + i, 'all', 40, 'v7readerH', null, KL)), x = xs.slice().sort((p, q) => q.r.pos - p.r.pos)[0];
+    ok(xs.every(y => y.bad === 0) && x.r.pos >= 27 && J(x.r.v7.arc.late) === J(FULL), '整趟合法（四個種子，最遠的走過第 26 位）、late 進了快照', xs.map(y => [y.bad, y.fights, y.r.pos]));
+    ok(v7Problems(KL, EN).length === 0, 'check-content：這一組 late 過', v7Problems(KL, EN));
+    const bads = [{ from: 27 }, { from: 21 }, { from: 26, hpAdd: 1 }, { from: 26, hpAdd: 9, hpEvery: 5 }, { from: 26, feintStep: 0.5, feintMax: 0.5 }, { from: 26, rhoStep: 0.01 }, { from: 26, x: 1 }, 5];
+    const KB = L => Object.assign({}, V7K, { v7: Object.assign({}, V7K.v7, { arc: Object.assign({}, V7K.v7.arc, { late: L }) }) });
+    ok(bads.every(L => v7Problems(KB(L), EN).length >= 1), 'check-content：壞形狀都擋（from 不是某一輪第一位／落在前面幾段、Add 沒配 Every、超出範圍、Step 沒配 Max、多鍵、不是物件）', bads.map(L => v7Problems(KB(L), EN).length)); }
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }

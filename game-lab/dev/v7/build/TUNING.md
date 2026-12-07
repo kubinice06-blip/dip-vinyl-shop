@@ -387,3 +387,30 @@ T2 分段（看色背的；手／下）：
 - T7 的其他量法（整場拿掉、看勝率差）。
 - `C.v7.major.max` 2、`C.v7.counter.n` 2 或 4、`C.v7.counter.skip`、`C.v7.carry` 0 或 2：都維持規格的起點。
 - `--returning` 只跑了新手那一支；會讀的帶一件對不帶沒跑。
+
+---
+
+## 第二輪（E3，2026-12-07）：十一條全開之後再調
+
+### 怎麼量
+
+- 種子、來客、流程照舊（n=200、`sim5-0…199`、`--flows smart`）；「換一批種子」＝`--i0 200`（`sim5-200…399`）。現況對照 `$B/out/base-n200.json`；T12 的現況那把尺另跑一份 `--v7 off --v7stats --v7lite`（`$S/out/t12/v7-off0-n200.json`）。
+- 三種跑法：
+  - **整張表**：`--cap 300`、六支策略、不帶 `--v7lite`（一組 20 分鐘上下）。
+  - **調整組**：`--cap 30`、三支策略（`v7readerH,v7safe,novice`）、不帶 `--v7lite`：T1–T5、T9、耐聽看這個（T6 截在第 30 位、T2 是第 1–30 位的平均）。
+  - **深度組**：`--v7lite`、`--cap 300`（不跑對照策略；T11、T12、T2、T9、耐聽看這個）。
+- 輸出在暫存（不進 repo）：`S=/tmp/claude-0/s/913273823859/scratchpad/v7/e3`。
+
+```bash
+# 調整組
+node game-lab/dev/v7/build/rulers.mjs --run --n 200 --cap 30 --policies v7readerH,v7safe,novice --patch '<json>' --tag <名字> --out $S/out/p1 --base $B/out/base-n200.json --off $S/out/t12/v7-off0-n200.json
+# 深度組
+node game-lab/dev/v7/build/rulers.mjs --run --lite --n 200 --policies v7readerH,v7back,v7safe,novice --patch '<json>' --tag <名字> --out $S/out/p3 --base $B/out/base-n200.json --off $S/out/t12/v7-off0-n200.json
+# 現況那把尺（T12）
+node game-lab/dev/v7/build/rulers.mjs --run --lite --v7 off --n 200 --policies thoughtful,v7readerH,novice --tag off0 --out $S/out/t12 --base $B/out/base-n200.json
+```
+
+新的兩把尺（定義與量法在 `NOTES.md` E3 裁定 2–4）：
+
+- **T11 深度**：`v7readerH` 深度中位第 30–42 位、走到第 50 位 ≤25%、走到第 100 位 ≤2%。
+- **T12 買唱片還有沒有用**：第 16–25 位櫃檯買的牌佔上場五張 ≥10%，而且一趟在櫃檯箱子買的張數 ≥ 現況的一半。

@@ -1662,6 +1662,7 @@ export function gear2Problems(C, E) {
 //     同一輪（3 位一般＋1 位菁英＋藏家）怎麼排都至少三種形狀、boss 三個正整數加起來＝藏家牌組張數、floor／lootKeep 布林；shopKeep（可以不給）{on 布林, from 某一輪的第一位}；
 //   flip：lv1／readCaught 布林、give 的鍵＝出貨六張（C.assist.list）值 'again'｜'hit'、hit 1–3、lvHit 三個 0–3 的整數不遞減、readHit 0–2；
 //   arc：hp.normal／hp.boss 分段表（[到第幾位, 聲望]；位數嚴格遞增、最後一段 0、聲望 10–40 不遞減）、atk {cap 1–9、capTo ≥1、every ≥1}、heal {normal, elite, boss} 0–10 整數；
+//     late（E3，可以不給）{from 某一輪的第一位而且在聲望表最後一段, hpAdd／hpEvery, atkAdd／atkEvery, feintStep／feintMax, rhoStep／rhoMax}；
 //   rest.n 1–3；wearBack 0–5；lineupFrom＝某一輪的第一位（1、6、11…）；major.max 1–3；counter {n 1–6、pool 'all'｜配件 id 陣列、skip 配件 id 陣列}；carry 0–3；
 //   ui（畫面字的 v7 版，不進快照）：luRule／wearRule／rest／restRule／handsLu／backSub，≤30 字、數字跟 lineupFrom／C.wear.grooves／wearBack／rest.n 對得上；
 //   relics.fx：鍵是 C.relics 的配件、值是物件、效果鍵白名單（V7_FX）與範圍；
@@ -1759,6 +1760,16 @@ export function v7Problems(C, E) {
     if (obj(A.hp)) for (const k of Object.keys(A.hp)) ok(['normal', 'boss'].includes(k), 'v7.arc.hp：只准 normal／boss（菁英比照一般）');
     ok(obj(A.atk) && int(A.atk.cap, 1, 9) && int(A.atk.capTo, 1, 999) && int(A.atk.every, 1, 999), 'v7.arc.atk 要是 {cap 1–9, capTo ≥1, every ≥1}');
     ok(obj(A.heal) && ['normal', 'elite', 'boss'].every(k => int(A.heal[k], 0, 10)) && Object.keys(A.heal).length === 3, 'v7.arc.heal 要是 {normal, elite, boss} 0–10 的整數');
+    for (const k of Object.keys(A)) ok(['hp', 'atk', 'heal', 'late'].includes(k), 'v7.arc：不認得的鍵 ' + k + '（只准 hp atk heal late）');
+    // E3 後段再變難（可以不給＝沒有）：from＝某一輪的第一位而且在聲望表最後一段裡（不動前面定好的尺）；hpAdd／atkAdd 0–5 整數配 hpEvery／atkEvery ≥1；feintStep／rhoStep 0–0.1 配 feintMax／rhoMax 0–1
+    if (A.late !== undefined && ok(obj(A.late), 'v7.arc.late 要是物件')) {
+      const L = A.late, LK = ['from', 'hpAdd', 'hpEvery', 'atkAdd', 'atkEvery', 'feintStep', 'feintMax', 'rhoStep', 'rhoMax'], num = (x, a, b) => typeof x === 'number' && x >= a && x <= b;
+      for (const k of Object.keys(L)) ok(LK.includes(k), 'v7.arc.late：不認得的鍵 ' + k + '（只准 ' + LK.join(' ') + '）');
+      const lastTo = obj(A.hp) && Array.isArray(A.hp.normal) && A.hp.normal.length >= 2 ? A.hp.normal[A.hp.normal.length - 2][0] : 0;
+      ok(int(L.from, 1, 999) && (L.from - 1) % per === 0 && L.from > lastTo, 'v7.arc.late.from 要是某一輪的第一位、而且在聲望表最後一段（第 ' + (lastTo + 1) + ' 位起）：' + L.from);
+      for (const k of ['hp', 'atk']) if (L[k + 'Add'] !== undefined || L[k + 'Every'] !== undefined) ok(int(L[k + 'Add'], 0, 5) && int(L[k + 'Every'], 1, 999), 'v7.arc.late.' + k + 'Add 0–5、' + k + 'Every ≥1（要一起給）');
+      for (const k of ['feint', 'rho']) if (L[k + 'Step'] !== undefined || L[k + 'Max'] !== undefined) ok(num(L[k + 'Step'], 0, 0.1) && num(L[k + 'Max'], 0, 1), 'v7.arc.late.' + k + 'Step 0–0.1、' + k + 'Max 0–1（要一起給）');
+    }
   }
   if (ok(obj(V.rest), 'v7.rest 要是物件')) ok(int(V.rest.n, 1, 3), 'v7.rest.n 要是 1–3');
   ok(int(V.wearBack, 0, 5), 'v7.wearBack 要是 0–5');
