@@ -27,7 +27,11 @@ export const CSS = `
 .dl .tile .v7c .n{display:flex;align-items:center;justify-content:center;height:15px;background:#fff;color:#111;font:900 14px/15px var(--dl-mono)}
 .dl .tile .v7c .n .w{font:700 11px/15px var(--dl-mono);color:#c11628;margin-left:1px;letter-spacing:-.04em}
 .dl .tile .v7c .n .al{width:6px;height:6px;border-radius:50%;background:#f2c200;box-shadow:0 0 0 1px #6b5600;margin-left:3px}
-.dl .tile .v7c .n.s6{background:#111;color:#f0c75e}
+.dl .tile .v7c .n.s6{background:var(--bc);color:#fff}   /* 6 星：整顆實心（5 星以下白底黑字）；不用金色（金＝王牌、翻面） */
+/* 星數那一排（包包、戰利品、上場面板共用的 .stars）：6 星那一軸實心 */
+.stars b.s6{color:#fff !important;padding:0 3px;margin:0 -1px}
+.stars b.s6.c{background:#1f5fae}.stars b.s6.o{background:#6a3fa0}.stars b.s6.h{background:#c11628}
+.stars b.s6 i{color:#fff !important}
 .dl .tile .v7c .pz{display:block;font:700 11px/13px var(--dl-zh);background:#f0c75e;color:#111}
 .dl .tile .v7c.one{width:auto;padding:0 3px;background:var(--bc);color:#fff;font:700 12px/16px var(--dl-zh)}
 .dl .tile .v7c.one b{font:900 13px/16px var(--dl-mono);margin-left:2px}
@@ -45,8 +49,26 @@ export const CSS = `
 .dl .v7np{position:absolute;z-index:9;left:10px;max-width:calc(100% - 20px);background:#111;color:#fff;font:700 12px/18px var(--dl-zh);padding:6px 9px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .dl .v7np b{color:#f0c75e;font-weight:700}
 .dl .v7np::before{content:'';position:absolute;left:18px;top:-5px;border:5px solid transparent;border-top:0;border-bottom-color:#111}
+/* ---- 大場面的章（一手最多一個）：疊在停住的結果框右上角，不擋「點一下繼續」 ---- */
+.dl .callout .v7big{position:absolute;right:-8px;top:-13px;z-index:2;font:900 16px/24px var(--dl-zh);padding:0 7px;color:#c11628;border:2.5px solid currentColor;background:#fff;transform:rotate(6deg);white-space:nowrap;letter-spacing:.08em}
 /* ---- 開場少一張的章（碳纖維刷 v7；沿用監聽喇叭「唬」那顆章的樣子） ---- */
 .dl .slot.e.v7b .v7st{position:absolute;right:-6px;top:-8px;z-index:6;font:900 13px/19px var(--dl-zh);padding:0 5px;color:#c11628;border:2px solid currentColor;background:#fff;transform:rotate(-6deg);white-space:nowrap}
+
+/* ---- 來客畫面：頭像下的主打色（全名、色底白字）；上場列；櫃檯換貨小籤 ---- */
+.lb-night .nc .v7m,.lb-sheet.lineup .v7m{display:inline-block;font:700 11px/15px inherit;color:#fff;background:var(--bc);padding:0 4px;letter-spacing:.02em;white-space:nowrap;margin:1px 0 0}
+.lb-night .nc.done .v7m{opacity:.45}
+.lb-lurow.v7 .lk{white-space:nowrap}
+.lb-lurow.v7 .v7sw{flex:none;margin-left:auto;min-width:44px;height:36px;display:grid;place-items:center;border:1.5px solid #111;background:#fff;font:700 13px/1 inherit;letter-spacing:.1em;color:#111}
+.lb-bagline .v7ct{flex:none;align-self:center;height:44px;margin-left:auto;padding:0 2px;border:0;background:none;display:flex;align-items:center}
+.lb-bagline .v7ct span{font:700 11px/18px inherit;color:#111;background:#f0c75e;padding:0 6px;letter-spacing:.04em;white-space:nowrap}
+/* ---- 開局帶一件配件（接在挑王牌面板後；同一種面板） ---- */
+.lb-sheet.v7carry .lb-opts{margin-top:10px}
+.lb-sheet.v7carry .lb-relic{min-height:56px;width:100%;background:#fff;cursor:pointer}
+.lb-sheet.v7carry .lb-relic.sel{border:2px solid #b8860b;padding:7px 11px;background:#fffbe9}
+.lb-sheet.v7carry .lb-relic .ck{margin-left:auto;flex:none;font:700 13px/1 inherit;color:#b8860b}
+.lb-sheet.v7carry .note{margin-top:10px}
+/* ---- 規則卡補充 ---- */
+.lb-rules .rrel.rv7{margin:5px 0 3px;text-align:left;color:#111;font-weight:700}
 `;
 
 export function install(css) {
@@ -141,6 +163,34 @@ export function install(css) {
     p.style.top = (b.bottom - rr.top + 9) + 'px';
     r.appendChild(p);
   }
+  // 王牌能力框（輔助牌）：左緣對齊你那格、不蓋他那格的色背（現行 230 寬會蓋掉右邊兩張）
+  function aceBox() {
+    const b = document.querySelector('.dl .apx-box'), sp = document.querySelector('.dl-t .slot.p'), r = root(); if (!b || !sp || !r) return null;
+    const rr = r.getBoundingClientRect(), ps = sp.getBoundingClientRect(), bot = b.getBoundingClientRect().bottom;
+    b.style.left = (ps.left - rr.left) + 'px'; b.style.right = 'auto'; b.style.width = (rr.right - 12 - ps.left) + 'px'; b.style.maxWidth = 'none';
+    const h = b.getBoundingClientRect().height; b.style.top = (bot - rr.top - h) + 'px';   // 下緣不動（貼著王牌格上方）、往上長
+    const nb = b.getBoundingClientRect(); return { x: nb.left, y: nb.top, w: nb.width, h: nb.height };
+  }
+  // 他還有 n 張（條與字）：total 格、亮 n 格
+  function pile(a) {
+    const n = a[0], total = a[1];
+    const b = document.querySelector('.dl-e .pile .bars'), t = document.querySelector('.dl-e .pile small'); if (!b) return;
+    b.innerHTML = Array.from({ length: total }, (_, k) => `<i${k < n ? '' : ' class="x"'}></i>`).join('');
+    if (t) t.textContent = `他還有 ${n} 張`;
+  }
+  // 星數那一排改成「這一趟你手上那個版本」（真的 E.v7Card：包包裡的＝run.plus 的 keep 項；獎勵候選＝run.pending.kept）；6 星那軸實心
+  function starsFix(sel) {
+    const r = window.__lab.run, out = [];
+    document.querySelectorAll((sel || '') + ' [data-cid]').forEach(el => {
+      const box = el.classList.contains('lb-ct') || el.classList.contains('lt-c') ? el : el.closest('.lb-ct, .lt-c'); if (!box) return;
+      const st = box.querySelector('.stars'); if (!st || st.dataset.v7) return;
+      const id = box.dataset.cid || el.dataset.cid, c = E.v7Card(C, r, id); if (!c || c.tier) return;
+      st.dataset.v7 = '1';
+      st.querySelectorAll('b').forEach(b => { const a = ATTRS.find(x => b.classList.contains(x)); if (!a) return; const i = b.querySelector('i'); b.textContent = ''; if (i) b.appendChild(i); b.appendChild(document.createTextNode(c[a])); b.classList.toggle('s6', c[a] >= 6); });
+      if (ATTRS.some(a => c[a] >= 6)) out.push(id);
+    });
+    return out;
+  }
   // 結果框改字（真的結果框、真的數字；只換句子）。o.l1＝第一行的句段陣列、o.l3、o.enc＝翻面那行金字
   function callout(o) {
     const c = document.querySelector('.dl-t .callout'); if (!c) return false;
@@ -150,7 +200,67 @@ export function install(css) {
     if (o.enc) { const l2 = c.querySelector('.l2'); let nt = l2.querySelector('.nt'); if (!nt) { nt = document.createElement('span'); nt.className = 'nt'; l2.appendChild(nt); } nt.insertAdjacentHTML('beforeend', `<span class="ns f1 enc">${esc(o.enc)}</span>`); l2.classList.add('wrap'); }
     return true;
   }
+  function bigTag(t) { const c = document.querySelector('.dl-t .callout'); if (!c) return; c.querySelectorAll('.v7big').forEach(e => e.remove()); const b = document.createElement('span'); b.className = 'v7big'; b.textContent = t; c.appendChild(b); }
   // 老闆那句（舞台橫條的泡泡；真的 .ds-say）
-  function say(text) { const s = document.querySelector('.ds-say'); if (!s) return false; const tx = s.querySelector('.tx') || s; tx.textContent = text; s.hidden = false; s.style.display = ''; return true; }
-  window.V7M = { backs, strip, chips, namePop, callout, say, openSel, wordOf, UI7, ZH, COL };
+  function say(text) {   // 老闆那句：真的舞台泡泡（stage.say('o')＝.ds-say.owner，奶油底金框；位置、寬度照現成的算）。客人自己的開場白先收掉（實作時排在它後面）
+    const st = window.__lab.stage; if (!st || !st.say) return false;
+    document.querySelectorAll('.ds-say:not(.owner)').forEach(e => { e.style.display = 'none'; });
+    st.say('o', text, { tone: 'owner', ms: 60000 });
+    return true;
+  }
+  // ---------- 來客畫面 ----------
+  // 頭像下寫主打色（真的 E.roundGuests(run, C)[k].main）；上場列改成「這一輪上場」＋五張＋「換」；底欄「櫃檯換貨」小籤
+  function night(o) {
+    o = o || {};
+    const r = window.__lab.run, gs = E.roundGuests(r, C), out = { main: [] };
+    document.querySelectorAll('.lb-night .nc').forEach((nc, k) => {
+      const g = gs[k]; if (!g || !g.main || nc.querySelector('.v7m')) return;
+      const m = document.createElement('span'); m.className = 'v7m'; m.style.setProperty('--bc', COL[g.main]); m.textContent = '主打' + ZH[g.main];
+      (nc.querySelector('.tl') || nc.querySelector('.hd')).insertAdjacentElement('afterend', m); out.main.push(g.main);   // 稱號籤照留（疊在頭像下緣）、主打色接在它下面
+    });
+    const row = document.querySelector('.lb-lurow');
+    if (row && !row.classList.contains('v7')) { row.classList.add('v7'); row.querySelector('.lk').textContent = '這一輪上場'; row.insertAdjacentHTML('beforeend', '<span class="v7sw">換</span>'); }
+    if (o.counter !== false) { const bl = document.querySelector('.lb-bagline'); if (bl && !bl.querySelector('.v7ct')) bl.insertAdjacentHTML('beforeend', '<button type="button" class="v7ct" aria-label="櫃檯換貨了，去看看"><span>櫃檯換貨</span></button>'); }
+    return out;
+  }
+  // 上場面板頂排：客人頭像下的 8px 色點換成主打色全名
+  function luHeads() {
+    const r = window.__lab.run, gs = E.roundGuests(r, C).filter(g => !g.done);
+    const dots = [...document.querySelectorAll('.lb-sheet.lineup .dt')]; let n = 0;
+    dots.forEach((d, k) => { const g = gs[k]; if (!g || !g.main) return; const m = document.createElement('span'); m.className = 'v7m'; m.style.setProperty('--bc', COL[g.main]); m.textContent = ZH[g.main]; d.replaceWith(m); n++; });
+    return n;
+  }
+  // 開局帶一件配件：把挑王牌那張面板換成這一張（ids＝上一趟的配件；圖示從底欄現成的拿）
+  function carry(a) {
+    const ids = a.ids; window.__v7icons = a.icons || [];
+    const sh = document.querySelector('#panel > .lb-sheet'); if (!sh) return false;
+    const icons = window.__v7icons || [];
+    const R = C.relics || {};
+    sh.className = 'lb-sheet apxpick ship v7carry';
+    sh.innerHTML = `<div class="hd"><h3>「上一趟的配件，挑一件帶著。」</h3></div><div class="lb-opts" role="listbox">`
+      + ids.map((id, k) => `<button type="button" class="lb-relic static${k === 0 ? ' sel' : ''}" role="option" aria-selected="${k === 0}"><span class="pix">${icons[k] || ''}</span><span class="tx"><span class="nm">${esc((R[id] || {}).name || id)}</span><span class="ds">${esc((R[id] || {}).desc || '')}</span></span>${k === 0 ? '<span class="ck">✓</span>' : ''}</button>`).join('')
+      + `</div><p class="note">沒挑的先留在店裡。</p><div class="foot"><button type="button" class="lb-btn pri big wide key">就帶這件</button></div>`;
+    const rl = document.querySelector('.lb-bagline .rl'); if (rl) rl.style.visibility = 'hidden';   // 還沒挑：底欄先不畫配件
+    return true;
+  }
+  // 配件圖示：從現成的配件面板抄（開著的時候叫）
+  function grabIcons() { window.__v7icons = [...document.querySelectorAll('.lb-sheet.relics .lb-relic .pix')].map(e => e.innerHTML); return window.__v7icons.length; }
+  // 規則卡補充（六行一字不動）：六行下面多一句色背的規則；上場那段換成 v7 的字＋休息那句
+  function rules(n) {
+    const R = document.querySelector('.lb-rules'); if (!R) return false;
+    const ol = R.querySelector('.rl');
+    ol.insertAdjacentHTML('afterend', '<p class="rrel rv7">他只出得了手上封套寫的那幾種，唬人也一樣。</p>');
+    const lu = R.querySelector('.rrel.rlu'); if (lu) lu.textContent = `出 5 次聽膩 −1 星，換輪回 3 格；第 2 輪起挑五張上場。放過的唱片休息 ${n} 手。`;
+    return true;
+  }
+  // 試玩面板最上面多一段「v7」
+  function tryV7(restN) {
+    const p = document.querySelector('.lb-try'); if (!p) return false;
+    const B = [['色背：直接開打', '他那格三張封套，寫他手上有哪幾種'], ['第 6 位：挑五張上場', '上場五張提前到第 2 輪，放過的休息'], ['帶配件開打', '先挑一件上一趟的配件，再打第 1 位'], ['翻面：直接看一次', '這一手他想抓你，剋中就翻面'], ['v7 全關對照', '同一位客人，照舊規則打一場'], [`休息 ${restN} 手：按一下換 ${restN === 3 ? 2 : 3} 手`, '放過的唱片休息幾手，換了再開打']];
+    const h = '<p class="sec v7s">v7：讓對決更好玩</p>' + B.map((b, k) => `<button type="button" class="lb-btn two wide" data-t="v7_${k}">${esc(b[0])}<span class="sub">${esc(b[1])}</span></button>`).join('');
+    (p.querySelector('.bg') || p.querySelector('.hd')).insertAdjacentHTML('afterend', h);
+    p.scrollTop = 0;
+    return true;
+  }
+  window.V7M = { night, luHeads, carry, grabIcons, rules, tryV7, bigTag, backs, strip, chips, namePop, callout, say, aceBox, pile, starsFix, openSel, wordOf, UI7, ZH, COL };
 }

@@ -5,7 +5,7 @@
 process.env.LAB_BASE = process.env.LAB_BASE || 'http://localhost:8790';
 import fs from 'fs';
 const L = await import(new URL('../../../../tests/e2e-lib.mjs', import.meta.url).href);
-export const { launch, newPage, openTitle, Q, sleep, jsClick, waitScreen, duelReady, seedRun, seededContinue, tapAt, hitPoint, screen, resolveHands } = L;
+export const { launch, newPage, openTitle, Q, sleep, jsClick, waitScreen, duelReady, seedRun, seededContinue, tapAt, hitPoint, screen, resolveHands, advanceUntil } = L;
 export const SHOTS = process.env.V7_SHOTS || '/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots';
 export const SIZES = [[375, 548], [390, 664]];
 fs.mkdirSync(SHOTS, { recursive: true });
