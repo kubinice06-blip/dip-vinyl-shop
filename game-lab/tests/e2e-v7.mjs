@@ -322,8 +322,14 @@ async function runSize(browser, w, h) {
   const size = `${w}x${h}`;
 
   // ---------------------------------------------------------------- V0 v7 全關＝舊畫面
+  // 逐像素那一小項偶爾會差一千多個像素（375×548 固定 1214／1584、390×664 固定 1455／1837），差的全是字的邊緣：同一份 DOM、同樣的字型載入狀態，
+  //   整頁的字有時候描得粗一點（原因沒查到底；不是外站字型沒抓到：那樣會差 5869）。畫面動工前的程式也一樣（BUILD.md 第二段裁定 19：567c9259f 跑 32 次中 3 次）。
+  //   所以沒對上就重開一頁再拍，最多三次；有一次兩張都差 0＝畫面真的沒變（真的改到畫面會三次都差）。第幾次才對上照實寫
   if (want('V0')) {
+   const missed = [];
+   for (let attempt = 1; attempt <= 3; attempt++) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    let again = false;
     try {
       // 跟底圖同一份種法（dev/v7/ui/mock/lib.mjs toDuel：種子 20261106、第 7 位、三件配件、不加速、停住等點）
       const ok = await toDuel(page, { q: Q('&v7=0'), seed: { v7: '0', seedKey: '20261106', relics: ['boost_c', 'dustcover', 'monitor'], hp: 9, autoNext: false }, settle: 700 });
@@ -332,8 +338,14 @@ async function runSize(browser, w, h) {
       const a = await C(page, () => { const dl = document.querySelector('.dl'), se = dl.querySelector('.slot.e'), v = window.DipLabDuel.api().view(), vis = e => !!(e && e.offsetParent);
         return { dl: dl.className, q: !!se.querySelector('.esl .q'), who: se.querySelector('.who').textContent, hasBacks: 'eBacks' in v, title: v.eTitle, ttl: vis(dl.querySelector('.dl-e .ttl')), st: dl.querySelectorAll('.dl-e .st > span').length, atk: v.eAtk, def: v.eDef,
           tn: !!dl.querySelector('.hint .tn'), tune: !!(window.DipLabContent.tunes && window.DipLabContent.tunes.colors), chips: dl.querySelectorAll('.v7c').length, nb: !!dl.querySelector('.v7nb'), pile: getComputedStyle(dl.querySelector('.pile small')).fontSize, top: Math.round(dl.getBoundingClientRect().top) }; });
+      // 字型是外站的（Google Fonts，display=swap，用到哪一塊才抓哪一塊）：哪一塊晚到，那幾個字就先用替代字型畫、整頁的字邊緣跟底圖差一千多個像素。
+      //   所以拍之前等字型都抓完（沒有任何一塊還在抓）、再多等一格重畫。等不到（8 秒）就照拍，差多少照實寫
+      const fontsDone = async () => { const ok = await page.waitForFunction(() => document.fonts.status === 'loaded' && [...document.fonts].every(f => f.status !== 'loading'), null, { timeout: 8000 }).then(() => true, () => false); await sleep(200); return ok; };
+      const fr1 = await fontsDone();
       const shot1 = (await page.screenshot()).toString('base64');
       await tapAt(page, 'dt:card-1'); await sleep(500);
+      const fr2 = await fontsDone();
+      const fonts = await C(page, () => { const c = { all: 0, loaded: 0, error: 0, loading: 0 }; for (const f of document.fonts) { c.all++; if (c[f.status] != null) c[f.status]++; } return c; });
       const b = await C(page, () => { const dl = document.querySelector('.dl'), leg = dl.querySelector('.trileg'); return { leg: !leg.hidden && !!leg.offsetParent, legTx: leg.textContent, wd: dl.querySelectorAll('.wd').length }; });
       const shot2 = (await page.screenshot()).toString('base64');
       const cls1 = await v7Classes(page);
@@ -343,13 +355,17 @@ async function runSize(browser, w, h) {
       const f1 = `${BASE_DIR}/base-${size}-duel-1-closed.png`, f2 = `${BASE_DIR}/base-${size}-duel-2-open.png`;
       if (fs.existsSync(f1) && fs.existsSync(f2)) {
         const d1 = await pngDiff(page, fs.readFileSync(f1).toString('base64'), shot1, a.top), d2 = await pngDiff(page, fs.readFileSync(f2).toString('base64'), shot2, a.top);
-        pxOk = d1.n === 0 && d2.n === 0; px = `逐像素（y ≥ ${a.top}）沒開牌差 ${d1.n}、打開一張差 ${d2.n}${pxOk ? '' : ' ' + J([d1, d2])}`;
+        pxOk = d1.n === 0 && d2.n === 0; px = `逐像素（y ≥ ${a.top}）沒開牌差 ${d1.n}、打開一張差 ${d2.n}${pxOk ? '' : ' ' + J([d1, d2]) + `（字型抓完了 ${fr1}／${fr2}）`}；字型 ${J(fonts)}`;
+        if (!pxOk && process.env.V7_SHOT) { fs.writeFileSync(`${process.env.V7_SHOT}/v0-fail-${size}-1.png`, Buffer.from(shot1, 'base64')); fs.writeFileSync(`${process.env.V7_SHOT}/v0-fail-${size}-2.png`, Buffer.from(shot2, 'base64')); }   // 沒過時把這次拍到的存下來看（V7_SHOT＝資料夾）
       }
+      if (!pxOk && attempt < 3) { missed.push(px.replace(/^逐像素（[^）]*）/, '').replace(/ \[.*$/, '')); again = true; }
       const okS = ok && !cls0.length && !cls1.length && !/\bv7/.test(a.dl) && a.q && a.who === '他・蓋著' && !a.hasBacks && (!a.title || a.ttl) && a.st === (a.atk > 0 ? 1 : 0) + (a.def > 0 ? 1 : 0) && a.tn === a.tune && !a.chips && !a.nb && a.pile === '10px' && b.leg && /剋/.test(b.legTx) && !b.wd;
-      record('V0', size, okS && pxOk && !errs(page).length, `v7 全關：v7 開頭的 class ${cls0.length + cls1.length} 個、.dl「${a.dl}」、他那格「？」${a.q}／「${a.who}」、view 沒有 eBacks ${!a.hasBacks}、稱號籤 ${a.ttl}（${a.title}）、品底小籤 ${a.st} 顆（品 ${a.atk} 底 ${a.def}）、頻率圓點 ${a.tn}、` +
-        `「他還有 N 張」${a.pile}、打開牌相剋說明「${b.legTx}」${b.leg}；${px}；${errTxt(page)}`);
+      if (!again) record('V0', size, okS && pxOk && !errs(page).length, `v7 全關：v7 開頭的 class ${cls0.length + cls1.length} 個、.dl「${a.dl}」、他那格「？」${a.q}／「${a.who}」、view 沒有 eBacks ${!a.hasBacks}、稱號籤 ${a.ttl}（${a.title}）、品底小籤 ${a.st} 顆（品 ${a.atk} 底 ${a.def}）、頻率圓點 ${a.tn}、` +
+        `「他還有 N 張」${a.pile}、打開牌相剋說明「${b.legTx}」${b.leg}；${px}${missed.length ? `（第 ${attempt} 次拍；前 ${missed.length} 次${missed.join('／')}，差在字的邊緣）` : ''}；${errTxt(page)}`);
     } catch (e) { record('V0', size, false, 'exception ' + e.message); }
     await ctx.close();
+    if (!again) break;
+   }
   }
 
   // ---------------------------------------------------------------- V0b v7 全關的其他畫面
