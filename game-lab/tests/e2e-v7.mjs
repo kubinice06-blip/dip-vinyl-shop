@@ -97,6 +97,39 @@ async function pngDiff(page, a64, b64, y0) {
   }, [a64, b64, y0]);
 }
 
+// 逐張打開手牌：每張色背底下的詞（字、顏色）跟測試自己算的對照（V2 用；兩個種子共用）
+async function wordRows(page) {
+  const rows = [];
+  const n = await C(page, () => window.DipLabDuel.api().view().hand.length);
+  for (let i = 0; i < n; i++) {
+    const sel = await C(page, i => { const v = window.DipLabDuel.api().view(); if (!v.hand[i]) return false; return window.DipLabDuel.api().select(i); }, i);
+    if (!sel) continue;
+    await sleep(260);
+    rows.push(await C(page, i => {
+      const E = window.DipLabEngine, U = window.DipLabContent.v7.ui, d = window.__lab.rawDuel(), v = window.DipLabDuel.api().view(), se = document.querySelector('.dl .slot.e');
+      const x = document.querySelector('.dl-p .pop .ab.top').dataset.a, act = { i, attr: x };
+      // 測試自己照 PLAN 裁定 34 算（只用公開的 view 欄位＋E.preview；不叫 E.backLook）
+      const gone = (v.eThrownIds || []).concat(v.eCutIds || []), left = []; for (const c of v.eDeck) { const k = gone.indexOf(c.id); if (k >= 0) { gone.splice(k, 1); continue; } left.push(c); }
+      const want = v.eBacks.map(b => {
+        if (v.eSeal === b.a) return [U.backSeal, ''];
+        const ms = left.filter(c => c.back === b.a && !!c.tier === !!b.ace).map(c => { const r = E.preview(d, act, { attr: b.a, star: b.ace ? E.CFG.aceStar : c[b.a], ace: !!b.ace }); return { e: r.toE, p: r.toP }; });
+        const g = ms.filter(m => m.e > m.p).length, bd = ms.filter(m => m.p > m.e).length, allG = g === ms.length, allB = bd === ms.length;
+        if (E.BEATS[x] === b.a) return allG ? [U.backHit.replace('{n}', Math.min(...ms.map(m => m.e))), 'g'] : allB ? [U.backMiss, 'r'] : [U.backMaybe, ''];
+        if (E.BEATS[b.a] === x) return bd > 0 ? [U.backLose, 'r'] : [U.backHold, allG ? 'g' : ''];
+        return allG ? [U.backSameWin, 'g'] : allB ? [U.backSameLose, 'r'] : [U.backSame, ''];
+      });
+      const cols = [...se.querySelectorAll('.v7bk .bk[data-k]')], got = cols.map(c => { const wd = c.querySelector('.wd'); return [wd.textContent, wd.classList.contains('g') ? 'g' : wd.classList.contains('r') ? 'r' : '']; });
+      const floor = v.eBacks.map((b, k) => (!b.ace && E.BEATS[x] === b.a && want[k][1] === 'g' ? [want[k][0], U.backHit.replace('{n}', E.hitFloor(d, act, { a: b.a, ace: false }, { detail: true }).n)] : null)).filter(Boolean);
+      // 詞的字（不是欄）彼此的水平距離、有沒有超出他那格
+      const sr = se.getBoundingClientRect(), tr = cols.map(c => { const t = c.querySelector('.wd').firstChild; if (!t) return null; const rg = document.createRange(); rg.selectNodeContents(t); return rg.getBoundingClientRect(); }).filter(Boolean);
+      let gap = 99; for (let k = 0; k + 1 < tr.length; k++) gap = Math.min(gap, tr[k + 1].left - tr[k].right);
+      const colors = cols.map(c => getComputedStyle(c.querySelector('.wd')).color);
+      return { i, x, got, want, floor, gap: Math.round(gap * 10) / 10, inside: tr.every(r => r.left >= sr.left && r.right <= sr.right && r.bottom <= sr.bottom), fs: cols.map(c => parseFloat(getComputedStyle(c.querySelector('.wd')).fontSize)), colors, backs: v.eBacks };
+    }, i));
+  }
+  return rows;
+}
+
 async function runSize(browser, w, h) {
   const size = `${w}x${h}`;
 
@@ -249,34 +282,7 @@ async function runSize(browser, w, h) {
     try {
       const ok = await toDuel(page, { q: Q('') });
       await waitTip(page);
-      const rows = [];
-      const n = await C(page, () => window.DipLabDuel.api().view().hand.length);
-      for (let i = 0; i < n; i++) {
-        const sel = await C(page, i => { const v = window.DipLabDuel.api().view(); if (!v.hand[i]) return false; return window.DipLabDuel.api().select(i); }, i);
-        if (!sel) continue;
-        await sleep(260);
-        rows.push(await C(page, i => {
-          const E = window.DipLabEngine, U = window.DipLabContent.v7.ui, d = window.__lab.rawDuel(), v = window.DipLabDuel.api().view(), se = document.querySelector('.dl .slot.e');
-          const x = document.querySelector('.dl-p .pop .ab.top').dataset.a, act = { i, attr: x };
-          // 測試自己照 PLAN 裁定 34 算（只用公開的 view 欄位＋E.preview；不叫 E.backLook）
-          const gone = (v.eThrownIds || []).concat(v.eCutIds || []), left = []; for (const c of v.eDeck) { const k = gone.indexOf(c.id); if (k >= 0) { gone.splice(k, 1); continue; } left.push(c); }
-          const want = v.eBacks.map(b => {
-            if (v.eSeal === b.a) return [U.backSeal, ''];
-            const ms = left.filter(c => c.back === b.a && !!c.tier === !!b.ace).map(c => { const r = E.preview(d, act, { attr: b.a, star: b.ace ? E.CFG.aceStar : c[b.a], ace: !!b.ace }); return { e: r.toE, p: r.toP }; });
-            const g = ms.filter(m => m.e > m.p).length, bd = ms.filter(m => m.p > m.e).length, allG = g === ms.length, allB = bd === ms.length;
-            if (E.BEATS[x] === b.a) return allG ? [U.backHit.replace('{n}', Math.min(...ms.map(m => m.e))), 'g'] : allB ? [U.backMiss, 'r'] : [U.backMaybe, ''];
-            if (E.BEATS[b.a] === x) return bd > 0 ? [U.backLose, 'r'] : [U.backHold, allG ? 'g' : ''];
-            return allG ? [U.backSameWin, 'g'] : allB ? [U.backSameLose, 'r'] : [U.backSame, ''];
-          });
-          const cols = [...se.querySelectorAll('.v7bk .bk[data-k]')], got = cols.map(c => { const wd = c.querySelector('.wd'); return [wd.textContent, wd.classList.contains('g') ? 'g' : wd.classList.contains('r') ? 'r' : '']; });
-          const floor = v.eBacks.map((b, k) => (!b.ace && E.BEATS[x] === b.a && want[k][1] === 'g' ? [want[k][0], U.backHit.replace('{n}', E.hitFloor(d, act, { a: b.a, ace: false }, { detail: true }).n)] : null)).filter(Boolean);
-          // 詞的字（不是欄）彼此的水平距離、有沒有超出他那格
-          const sr = se.getBoundingClientRect(), tr = cols.map(c => { const t = c.querySelector('.wd').firstChild; if (!t) return null; const rg = document.createRange(); rg.selectNodeContents(t); return rg.getBoundingClientRect(); }).filter(Boolean);
-          let gap = 99; for (let k = 0; k + 1 < tr.length; k++) gap = Math.min(gap, tr[k + 1].left - tr[k].right);
-          const colors = cols.map(c => getComputedStyle(c.querySelector('.wd')).color);
-          return { i, x, got, want, floor, gap: Math.round(gap * 10) / 10, inside: tr.every(r => r.left >= sr.left && r.right <= sr.right && r.bottom <= sr.bottom), fs: cols.map(c => parseFloat(getComputedStyle(c.querySelector('.wd')).fontSize)), colors, backs: v.eBacks };
-        }, i));
-      }
+      const rows = await wordRows(page);
       await C(page, () => window.DipLabDuel.api().select(null)); await sleep(250);
       const cleared = await C(page, () => [...document.querySelectorAll('.v7bk .bk[data-k] .wd')].every(e => e.textContent === ''));
       // 王牌那一欄跟同色的一般欄不一樣（這個種子：冷門／硬蕊／王牌硬蕊，開經典 4 → 被剋／剋 −6／剋不動）
@@ -288,9 +294,14 @@ async function runSize(browser, w, h) {
       await tapAt(page, 'dt:' + sub);
       const thrown = await page.waitForFunction(() => window.DipLabDuel.api().busy() || window.DipLabDuel.api().waiting() || window.DipLabDuel.debug().n > 1, null, { timeout: 4000 }).then(() => true, () => false);
       const modal = await C(page, () => !!document.querySelector('.lb-modal'));
-      const okR = ok && rows.length >= 5 && rows.every(r => J(r.got) === J(r.want) && r.floor.every(f => f[0] === f[1]) && r.gap >= 2 && r.inside && r.fs.every(f => f >= 11)) && cleared && split && thrown && !modal;
+      // 第二個種子（另一派、手牌不只一色）：同一套對照，多看幾種詞
+      const ok2 = await toDuel(page, { q: Q(''), seed: { ace: 'pearl', ownAces: ['pearl'], seedKey: '20261106', pos: 9 } });
+      await waitTip(page);
+      const rows2 = await wordRows(page);
+      rows.push(...rows2);
+      const okR = ok && ok2 && rows2.length >= 4 && rows.length >= 9 && rows.every(r => J(r.got) === J(r.want) && r.floor.every(f => f[0] === f[1]) && r.gap >= 2 && r.inside && r.fs.every(f => f >= 11)) && cleared && split && thrown && !modal;
       const kinds = [...new Set(rows.flatMap(r => r.got.map(g => g[0].replace(/\d+/, 'N') + (g[1] ? '(' + g[1] + ')' : ''))))];
-      record('V2', size, okR && !errs(page).length, `逐張打開 ${rows.length} 張：字與顏色＝測試自己用 E.preview 算的 ${rows.every(r => J(r.got) === J(r.want))}（${rows.map(r => ZH[r.x] + '→' + r.got.map(g => g[0]).join('／')).join('；')}）；出現過 ${kinds.join(' ')}；` +
+      record('V2', size, okR && !errs(page).length, `兩個種子逐張打開 ${rows.length} 張：字與顏色＝測試自己用 E.preview 算的 ${rows.every(r => J(r.got) === J(r.want))}（${rows.map(r => ZH[r.x] + '→' + r.got.map(g => g[0]).join('／')).join('；')}）；出現過 ${kinds.join(' ')}；` +
         `「剋 −N」＝hitFloor ${rows.every(r => r.floor.every(f => f[0] === f[1]))}（${rows.reduce((s, r) => s + r.floor.length, 0)} 格）；王牌欄跟同色的一般欄不一樣 ${split}；相鄰的詞最近 ${Math.min(...rows.map(r => r.gap))}px、都在他那格裡 ${rows.every(r => r.inside)}、字級 ${J(rows[0] && rows[0].fs)}；收回＝清空 ${cleared}；點副色直接丟 ${thrown}（沒有確認框 ${!modal}）；${errTxt(page)}`
         + (okR ? '' : ' ' + J(rows.filter(r => J(r.got) !== J(r.want)).slice(0, 2))));
     } catch (e) { record('V2', size, false, 'exception ' + e.message); }
