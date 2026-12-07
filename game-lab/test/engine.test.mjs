@@ -8558,10 +8558,11 @@ section('51 v7 C1 主修色（SPEC §2 C1；content C.v7.major）：「出那色
   ok(v7Problems(C0V7, EN).length === 0 && EN.V7_IMPL.includes('c1') && C0V7.v7.rules.c1 === true && C0V7.v7.major.max === 1, '出貨 content：c1 開著、major.max 1、check-content 過', v7Problems(C0V7, EN));
   ok(v7Problems(Object.assign({}, C0V7, { v7: Object.assign({}, C0V7.v7, { major: { max: 1, x: 1 } }) }), EN).some(s => s.includes('major')), 'check-content：major 多的鍵擋');
   eq(Object.keys(K.relics).filter(id => EN.isMajor(K, id)), M, 'isMajor＝帶 boost 的那三件（重量盤／編號標／內圈刻字）');
-  // ---- 單一入口：engine.js 裡動 run.relics 的只有 relicGive（放、拿掉）＋newRun 的 relicStart、fixGear2 的下架濾除 ----
+  // ---- 單一入口：engine.js 裡動 run.relics 的只有 relicGive（放、拿掉）＋newRun 與 carrySet 的 relicStart、fixGear2 的下架濾除 ----
   { const src = fs.readFileSync(path.join(HERE, '../engine.js'), 'utf8');
     eq([(src.match(/\.relics\.push\(/g) || []).length, (src.match(/run\.relics\.splice\(/g) || []).length], [1, 1], 'engine.js：run.relics 的 push／splice 各只有一處（relicGive）');
-    eq((src.match(/\brun\.relics = /g) || []).length, 3, 'engine.js：整份改寫 run.relics 的只有三處（relicGive 補空陣列、newRun→relicStart、fixGear2 下架濾除）'); }
+    eq((src.match(/\brun\.relics = /g) || []).length, 4, 'engine.js：整份改寫 run.relics 的只有四處（relicGive 補空陣列、newRun→relicStart、carrySet→relicStart〔畫面第四段：第 1 位開打前改帶別件，#58〕、fixGear2 下架濾除）');
+    ok(/run\.relics = next;/.test(src) && /const next = relicStart\(content, V, relics, pick\)/.test(src), 'carrySet 改寫的那一處＝relicStart 算出來的（跟 newRun 同一支，主修只留一件的規則一起套）'); }
   // ---- relicGive／relicClash／relicNeed ----
   { const r = fresh('c1-give', ['c1']);
     eq(r.relics, [], '新的一趟身上沒有配件');
