@@ -572,10 +572,24 @@
   function buyRelic(id) {
     var r = run(), max = (E().CFG && E().CFG.relicMax) || 3;
     var go = S && S.mk ? mkAct : act;                          // 第 I 波 I-3a：市集模式走 mkAct
+    var need = E().v7On && E().v7On(r, 'c1') && E().relicNeed ? E().relicNeed(r, C(), id) : null;
+    if (need && need.major) return buyRelicMajor(id, need, go);
     if (!(E().relicFull ? E().relicFull(r, C(), id) : r.relics.length >= max)) return go({ type: 'stallAct', act: 'buyRelic', relicId: id });   // 側袋不佔格（修正棒 11-22）
     var cur = S.cur;
     S.busy = true;
     H.relicPanel(r.relics.filter(function (x) { return !(E().isSlotRelic && E().isSlotRelic(C(), x)); }), { prompt: U('relicFull'), cancel: (C().shopUi && C().shopUi.sellNo) || '算了' }).then(function (drop) {
+      if (!S) return; S.busy = false; S.sheet = null;
+      var pc = P(); if (!pc || pc.cur !== cur) return;
+      if (drop) go({ type: 'stallAct', act: 'buyRelic', relicId: id, dropRelicId: drop });
+      else if (S.mk) mkRenderStation(true); else renderStation(true);
+    });
+  }
+  // v7 C1（c1 的一趟：加星的配件＝主修，一次只能帶一件；engine relicNeed）：撞主修＝同一張「先賣一件」的單子，只列換得掉的那一件、標「換主修」；
+  //   「加星的配件一次只能帶一件。」在單子上剛好一次（格子也滿了＝標題照舊、小字換成它；沒滿＝標題就是它）
+  function buyRelicMajor(id, need, go) {
+    var cur = S.cur, V = (C().v7 && C().v7.ui) || {};
+    S.busy = true;
+    H.relicPanel(need.drop, { prompt: need.full ? U('relicFull') : V.relicMajorNote || '', note: need.full ? V.relicMajorNote || '' : '', major: need.major, cancel: (C().shopUi && C().shopUi.sellNo) || '算了' }).then(function (drop) {
       if (!S) return; S.busy = false; S.sheet = null;
       var pc = P(); if (!pc || pc.cur !== cur) return;
       if (drop) go({ type: 'stallAct', act: 'buyRelic', relicId: id, dropRelicId: drop });
@@ -1150,7 +1164,10 @@
   }
   function ZHA(a) { return (E().ZH || {})[a] || a; }
   function noMoney() { return ((C().shopUi || {}).noMoney) || '錢不夠'; }
-  function plusOf(id) { var r = run(); try { return r && E().plusOf ? E().plusOf(r, id) : null; } catch (_) { return null; } }
+  // 醫生壓過的那一筆（run.plus[id]）。v7 A3 戰利品保留星數的那一筆（keep）不是醫生壓的：還沒讓醫生壓過（沒有 press）＝當成沒壓過（不掛「壓」、醫生照樣可以壓一次；engine pressFree 同一個判斷）
+  function plusOf(id) { var r = run(); try { var pl = r && E().plusOf ? E().plusOf(r, id) : null; return pl && pl.keep && ['c', 'o', 'h'].indexOf(pl.press) < 0 ? null : pl; } catch (_) { return null; } }
+  // v7 a3 的一趟：這一趟手上的星數（保留星數的那張＝壓過的版本，不算聽膩；engine v7Card）。重壓選軸那一列「幾星 → 幾星」照它寫（engine press 也照它算）；其他的一趟＝null
+  function keptOf(id) { var r = run(); try { return r && E().v7On && E().v7On(r, 'a3') && E().v7Card ? E().v7Card(C(), r, id) : null; } catch (_) { return null; } }
   function effOf(id) { var r = run(); try { return (r && E().effCard && E().effCard(C(), r, id)) || card(id); } catch (_) { return card(id); } }
   function pressTagHTML() { return '<span class="st-ptag" aria-hidden="true">' + esc(U('mkPressTag')) + '</span>'; }
   // 做完攤子自動關（醫生做滿、轉蛋轉滿）停住那一下的鈕：還有別的攤＝回攤位；什麼都不能逛了＝收攤回店（少按一下）
@@ -1188,7 +1205,7 @@
     var e = effOf(id) || c, pl = plusOf(id), fresh = (cur.fresh || []).indexOf(id) >= 0;
     var st = [wearTx(id), pl ? U('mkPressDone') : fresh ? U('mkDocFresh') : ''].filter(Boolean).join('・');
     return '<div class="st-mat"><span class="cvw">' + H.coverHTML(c, { badge: false }) + (pl ? pressTagHTML() : '') + '</span><div class="tx"><b>' + esc(c.album) + '</b>' +
-      H.starsHTML(e, { cls: 'st-dst', worn: e.wornAxis, pressed: e.pressed }) + (st ? '<small>' + esc(st) + '</small>' : '') + '</div></div>';
+      H.starsHTML(e, { cls: 'st-dst', worn: e.wornAxis, pressed: e.pressed, v7: !!keptOf(id) }) + (st ? '<small>' + esc(st) + '</small>' : '') + '</div></div>';
   }
   function dbtn(a, label, sub, o) { o = o || {}; return '<button type="button" class="lb-btn st-dbtn' + (o.pri ? ' pri' : '') + '" data-a="' + a + '"' + (o.disabled ? ' disabled' : '') + '><b>' + esc(label) + '</b><small>' + esc(sub) + '</small></button>'; }
   function doctorBody(cur, hold) {
@@ -1203,7 +1220,7 @@
     if (S.docAx === sel) {                                           // 重壓：先選軸（那軸已經 cap 星＝灰）
       var cap = D.cap || 5, k = D.star || 1;
       return matHTML(cur, sel) + '<p class="st-dq">' + esc(U('mkPressAxis')) + '</p><div class="lb-opts st-dax">' +
-        ['c', 'o', 'h'].map(function (a) { var s0 = c[a] | 0; return btn('data-ax="' + a + '"', U('mkPressTo', { attr: ZHA(a), a: s0, b: Math.min(cap, s0 + k) }), { cls: 'ax-' + a, disabled: s0 >= cap }); }).join('') + '</div>' +
+        ['c', 'o', 'h'].map(function (a) { var s0 = (keptOf(sel) || c)[a] | 0; return btn('data-ax="' + a + '"', U('mkPressTo', { attr: ZHA(a), a: s0, b: Math.min(cap, s0 + k) }), { cls: 'ax-' + a, disabled: s0 >= cap }); }).join('') + '</div>' +
         footHTML([btn('data-a="axNo"', (C().shopUi || {}).sellNo || '算了'), backBtn()]);
     }
     var inW = (cur.worn || []).indexOf(sel) >= 0, inF = (cur.fresh || []).indexOf(sel) >= 0, pl = plusOf(sel);

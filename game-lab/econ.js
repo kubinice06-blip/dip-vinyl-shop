@@ -74,7 +74,20 @@
   function app() { try { return (CFG.app && CFG.app()) || D.getElementById('app') || D.body; } catch (_) { return D.getElementById('app') || D.body; } }
   function ui(k) { var u = C().shopUi || {}; return u[k] != null ? u[k] : FALLBACK[k] != null ? FALLBACK[k] : ''; }
   function card(id) { var K = C().cards || {}; return K[id] || null; }
-  function relicOf(id) { return (C().relics || {})[id] || null; }
+  // v7 畫面第三段（dev/v7/ui/PLAN.md §0-1：一律照這一趟的快照 run.v7.rules；沒有快照＝下面每一支都回原本的東西，櫃檯一字不變）
+  //   relicOf：c4 的一趟名字與說明拿 v7 那一組（engine relicInfo；c4 沒開＝原本的 C.relics[id]）
+  //   v7run(id)＝這一趟有沒有開這一條 · v7txt(k)＝C.v7.ui 的字 · binCard(c)＝櫃檯箱子裡這張要畫的星數（a3 的一趟：engine v7Card＝這一輪壓過的版本／包包裡那張現在的星；沒壓過＝原卡）
+  function v7run(id) { var r = null; try { r = CFG && CFG.run ? CFG.run() : null; } catch (_) {} return r && E().v7On && E().v7On(r, id) ? r : null; }
+  function v7txt(k) { var u = (C().v7 && C().v7.ui) || {}; return u[k] || ''; }
+  function relicOf(id) {
+    var d = (C().relics || {})[id] || null, r = null;
+    if (!d || !E().relicInfo) return d;
+    try { r = CFG && CFG.run ? CFG.run() : null; } catch (_) {}
+    return r && r.v7 ? (E().relicInfo(C(), id, r.v7) || d) : d;
+  }
+  function binCard(c) { var r = c && E().v7Card ? v7run('a3') : null; return r ? (E().v7Card(C(), r, c.id) || c) : c; }
+  // c1 的一趟（加星的那幾件＝主修，一次只能帶一件）：買這件得先換掉的那件主修｜null（engine relicNeed；NOTES E2「給畫面的接口」）
+  function majorNeed(id) { var r = E().relicNeed ? v7run('c1') : null, n = r ? E().relicNeed(r, C(), id) : null; return n && n.major ? n : null; }
   function sfx(n, o) { if (CFG && typeof CFG.sfx === 'function') try { CFG.sfx(n, o); } catch (e) { console.error(e); } }
   // 千分位（engine.moneyText；FIXLIST 8：畫面一律寫 $1,200）
   function mt(n) { var e = CFG && CFG.engine; if (e && typeof e.moneyText === 'function') return e.moneyText(n); return String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
@@ -150,7 +163,7 @@
     o = o || {};
     var pk = o.peak ? peakOf(c) : -1;
     return '<span class="ec-stars' + (o.col ? ' col' : '') + '">' + ATTRS.map(function (a) {
-      return '<b class="' + a + ((c[a] || 0) === pk ? ' pk' : '') + (o.worn === a ? ' wn' : '') + '"><i>' + ZH1[a] + '</i>' + (c[a] || 0) + '</b>';   // wn＝聽膩扣過的那軸（第 I 波 I-2）
+      return '<b class="' + a + ((c[a] || 0) === pk ? ' pk' : '') + (o.worn === a ? ' wn' : '') + (o.v7 && (c[a] | 0) === 6 && !c.tier ? ' s6' : '') + '"><i>' + ZH1[a] + '</i>' + (c[a] || 0) + '</b>';   // wn＝聽膩扣過的那軸（第 I 波 I-2）；s6＝v7 的一趟剛好 6 星、不是王牌的那一軸實心
     }).join('') + '</span>';
   }
   // 錢不夠：鈕停用，字寫「錢不夠」，底下小字標價（看得到差多少）
@@ -194,7 +207,7 @@
   function luTagHTML(id) { var t = ''; try { t = CFG.luTag ? CFG.luTag(id) || '' : ''; } catch (_) {} return t ? '<span class="ec-lu">' + esc(t) + '</span>' : ''; }
   function earHTML(id) { try { return CFG.earDots ? CFG.earDots(id) || '' : ''; } catch (_) { return ''; } }
   //   聽膩的那張：星照扣過的畫（configure 的 luCard(id)＝聽膩後的拷貝；沒膩／上場制關＝null 照原卡）
-  function luStarsHTML(c, o) { var w = null; try { w = CFG.luCard ? CFG.luCard(c.id) : null; } catch (_) {} return w ? starsHTML(w, Object.assign({}, o, { worn: w.wornAxis })) : starsHTML(c, o); }
+  function luStarsHTML(c, o) { var w = null; try { w = CFG.luCard ? CFG.luCard(c.id) : null; } catch (_) {} if (v7run('a3')) o = Object.assign({}, o, { v7: true }); return w ? starsHTML(w, Object.assign({}, o, { worn: w.wornAxis })) : starsHTML(c, o); }
   function quote(r, id) { try { return E().sellQuote ? E().sellQuote(r, C(), id) : { ok: false, error: 'badSell' }; } catch (_) { return { ok: false, error: 'badSell' }; } }
   // 錢不夠時要不要寫「去櫃檯賣唱片」：包包至少留 5 張，最多能賣（張數 − 5）張；挑最值錢的那幾張賣掉，錢加起來夠買這一張（price）才寫——
   //   賣光也不夠就只寫「錢不夠」，不引你去白賣牌（審查 A-10：開局 $1,000、7 張裡 4 張送的，最多湊 $300，原本 FEATURE $3,000 也叫你去賣）
@@ -447,7 +460,7 @@
           '<button type="button" class="ec-cv' + (rk ? ' r-' + rk : '') + '" data-a="info" data-cid="' + esc(c.id) + '" aria-label="' + esc(c.artist + '《' + c.album + '》' + (wt ? '・' + ui('wantTag') : '') + '：' + ui('infoAria')) + '">' + coverImg(c) +
             '<span class="ec-play" aria-hidden="true"></span><span class="ec-pos">' + (S.idx + 1) + '／' + n + '</span>' + (feat ? rarHTML(c, 'ec-rbig') : '') + '</button>' +
           '<div class="ec-meta"><div class="ec-ar">' + esc(c.artist) + '</div><div class="ec-al">' + esc(c.album) + '</div><div class="ec-yr">' + esc(c.year || '') + (feat ? '' : rarHTML(c)) + wt + '</div>' +
-            starsHTML(c, { peak: S.mode === 'buy' }) + btn + '</div>' +
+            starsHTML(binCard(c), { peak: S.mode === 'buy', v7: !!v7run('a3') }) + btn + '</div>' +   // v7 a3 的一趟：架上那張畫這一輪壓過的星數（買到的就是這個版本；價錢照舊看原卡）
         '</div>' +
         '<div class="ec-strip">' +
           '<button type="button" class="ec-nav" data-a="prev" aria-label="' + esc(ui('prev')) + '"' + (n < 2 ? ' disabled' : '') + '>‹</button>' +
@@ -501,22 +514,25 @@
       var x = relicOf(id); if (!x) return '';
       var price = E().relicPrice(C(), id), short = price != null && r.money < price;
       var can = S.mode === 'buy' && price != null && r.money + (full || short ? maxSell : 0) >= price;   // 滿 3 件、或錢不夠：要先賣一件
+      var mj = majorNeed(id);                                       // v7 c1：撞主修＝一定先賣那件主修（賣了它夠不夠買）；鈕照樣寫價格、底下小字「換主修」
+      if (mj) can = S.mode === 'buy' && price != null && r.money + E().sellValue(C(), mj.major) >= price;
       return '<div class="ec-row"><span class="ec-pix">' + relicIconHTML(id, 30) + '</span><span class="ec-tx"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + '</small></span>' +
         (S.mode === 'buy' ? '<button type="button" class="lb-btn pri ec-rbuy" data-a="rbuy" data-r="' + esc(id) + '"' + (can ? '' : ' disabled') + '>' +
-          (!can ? poorHTML(price) : short && !full ? sellFirstHTML(price, 'relicSellFirst') : esc(fill(ui('buy'), { n: mt(price) }))) + '</button>' : '') + '</div>';
+          (!can ? poorHTML(price) : mj ? '<span class="ec-poor ec-sf v7mj">' + esc(fill(ui('buy'), { n: mt(price) })) + '<small>' + esc(v7txt('majorSwap')) + '</small></span>' : short && !full ? sellFirstHTML(price, 'relicSellFirst') : esc(fill(ui('buy'), { n: mt(price) }))) + '</button>' : '') + '</div>';
     }).join('') + '</div>';
   }
   // 先賣（唱片：錢不夠、賣一張就夠；配件：滿 3 件、或錢不夠）
   function sellHTML() {
     var r = liveRun(), sub = S.sub;
     if (sub.kind === 'relic') {
-      var sellable = r.relics.filter(function (id) { return sub.why !== 'full' || !slotRelic(id); });   // 滿了要先賣：側袋賣了騰不出格，不列
+      var sellable = sub.major ? sub.drop.slice() : r.relics.filter(function (id) { return sub.why !== 'full' || !slotRelic(id); });   // 滿了要先賣：側袋賣了騰不出格，不列。v7 撞主修：只列換得掉的那一件（engine relicNeed 的 drop）
       var vals = sellable.map(function (id) { return E().sellValue(C(), id); });
-      return headHTML(S.label) + '<p class="ec-msg">' + esc(fill(ui(sub.why === 'money' ? 'relicMoneyShort' : 'relicFull'), { n: range(vals) })) + '</p>' +
+      // v7 撞主修（PLAN §1-j（c））：沿用這張單子，那一件名字後面掛「換主修」、說明那一行換成「加星的配件一次只能帶一件。」（格子沒滿時「配件最多三件」那句不是真的）
+      return headHTML(S.label) + '<p class="ec-msg' + (sub.major ? ' v7mjn' : '') + '">' + esc(sub.major ? v7txt('relicMajorNote') : fill(ui(sub.why === 'money' ? 'relicMoneyShort' : 'relicFull'), { n: range(vals) })) + '</p>' +
         '<div class="ec-rows">' + sellable.map(function (id) {
           var x = relicOf(id) || { name: id, desc: '' }, on = sub.picks.indexOf(id) >= 0, poor = r.money + E().sellValue(C(), id) < sub.price;
           return '<button type="button" class="ec-row ec-spick' + (on ? ' sel' : '') + (poor ? ' poor' : '') + '" data-a="spick" data-r="' + esc(id) + '" aria-pressed="' + on + '"' + (poor ? ' disabled' : '') + '><span class="ec-pix">' + relicIconHTML(id, 30) + '</span>' +
-            '<span class="ec-tx"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + '</small></span><span class="ec-sv">+' + esc(money(E().sellValue(C(), id))) + '</span></button>';
+            '<span class="ec-tx"><b>' + esc(x.name) + (sub.major === id ? '<span class="v7mj">' + esc(v7txt('majorSwap')) + '</span>' : '') + '</b><small>' + esc(x.desc) + '</small></span><span class="ec-sv">+' + esc(money(E().sellValue(C(), id))) + '</span></button>';
         }).join('') + '</div>' +
         '<div class="ec-foot two"><button type="button" class="lb-btn" data-a="back">' + esc(ui('close')) + '</button>' +
         '<button type="button" class="lb-btn pri col ec-sellb" data-a="sell"' + (sellReady() ? '' : ' disabled') + '><span>' + esc(ui('relicSell')) + '</span>' + tgtHTML(sub) + '</button></div>';
@@ -740,6 +756,11 @@
   function buyRelic(id) {
     var r = liveRun(); if (!r) return;
     var price = E().relicPrice(C(), id), full = relicCount(r) >= relicMax() && !slotRelic(id);
+    var mj = majorNeed(id);
+    if (mj) {   // v7 c1 撞主修：先賣那件主修（同一張「先賣一件」的單子，只列它、先幫你選好）；engine buyRelic 帶 sellRelicId
+      S.sub = { kind: 'relic', why: 'major', major: mj.major, drop: mj.drop.slice(), need: 1, picks: price != null && r.money + E().sellValue(C(), mj.major) >= price ? [mj.major] : [], price: price, tgt: '「' + ((relicOf(id) || {}).name || '') + '」', done: function (picks) { done(choose({ type: 'buyRelic', relicId: id, sellRelicId: picks[0] })); } };
+      sfx('tick'); render(); return;
+    }
     if (full || (price != null && r.money < price)) {   // 滿 3 件、或錢不夠：先賣一件
       S.sub = { kind: 'relic', why: full ? 'full' : 'money', need: 1, picks: [], price: price, tgt: '「' + ((relicOf(id) || {}).name || '') + '」', done: function (picks) { done(choose({ type: 'buyRelic', relicId: id, sellRelicId: picks[0] })); } };
       sfx('tick'); render(); return;

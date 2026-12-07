@@ -72,6 +72,10 @@
   function TU(k, o) { var U = (C && C.trial && C.trial.ui) || {}; return fill(U[k] || '', o); }
   // 第 C 波畫面字（C.waveC.ui）：{n} 是錢就先 moneyText（${n} 的 $ 是字面錢號）
   function WU(k, o) { var U = (C && C.waveC && C.waveC.ui) || {}; return fill(U[k] || '', o); }
+  // v7 畫面第三段（dev/v7/ui/PLAN.md §0-1）：一律照這一趟的快照（run.v7.rules），不照 content 的開關。序章那一趟、舊存檔、?v7=0＝沒有快照＝每一條都是 false＝舊畫面一行不改。
+  //   v7r(r, 'a3')＝這一趟有沒有開這一條；V7U＝C.v7.ui 的字
+  function v7r(r, id) { return !!(r && E && typeof E.v7On === 'function' && E.v7On(r, id)); }
+  function V7U(k, o) { var U = (C && C.v7 && C.v7.ui) || {}; return fill(U[k] || '', o); }
   // 客人稱號的寫法（第 A 波 3；審查 A-6）：「○○級」（C.trial.ui.titleFmt）——稱號多半就是別的客人的名字，照原字掛會看成兩個人名；null＝不顯示
   function titleTx(t) { return t ? (TU('titleFmt', { t: t }) || t) : ''; }
   // 來客條的說情（SPEC-D §2.8-7）：有樂歷的備用說情＝「說情剩 1・備用 1」（這一輪的用完也照出）；沒有＝照舊「老闆說情 剩 1 次」
@@ -1140,7 +1144,12 @@
     washer: ['............', '..w...w.....', '.w.w.w.w.w..', '..w...w.w.w.', '.kkkkkkkkkk.', '.kwwwkwwwwk.', '.kw.wkw.wwk.', '.kwwwkwwwwk.', '.kkkkkkkkkk.', '.kddddddddk.', '.kkkkkkkkkk.', '............']
   };
   function pix(rows, size, cls) { return (typeof W.pixArtHTML === 'function' && rows) ? W.pixArtHTML(rows, size, cls) : ''; }
-  function relicOf(id) { return (C && C.relics && C.relics[id]) || null; }
+  // v7 C4（PLAN §5-9）：這一趟的快照改過字與數字的配件＝拿 v7 那一組（engine relicInfo；c4 沒開、沒有進行中的一趟＝原本的 C.relics[id]，同一個物件）。
+  //   配件面板、領獎、攤位（stalls.js 經 host.relicOf）、試玩面板、吐司都從這裡拿；櫃檯抽屜在 econ.js 同一套
+  function relicOf(id) {
+    var d = (C && C.relics && C.relics[id]) || null, V = d && save && save.run && save.run.v7;
+    return V && typeof E.relicInfo === 'function' ? (E.relicInfo(C, id, V) || d) : d;
+  }
   function lockIcon(size, open) { return pix(LAB_ICONS[open ? 'unlock' : 'lock'], size || 14, 'lk') || '<span class="lk-tx" aria-hidden="true">' + (open ? '開' : '鎖') + '</span>'; }
   function relicIcon(id, size) {
     var r = relicOf(id); var rows = r && LAB_ICONS[r.icon];
@@ -1250,7 +1259,7 @@
     o = o || {};
     if (!c) return '';
     return '<span class="stars' + (o.cls ? ' ' + o.cls : '') + '">' + ATTRS.map(function (a) {
-      return '<b class="' + a + (o.mark === a ? ' mk' : '') + (o.worn === a ? ' wn' : '') + (o.pressed === a ? ' pz' : '') + '"><i>' + ZH1[a] + '</i>' + (c[a] || 0) + '</b>';   // wn＝聽膩扣過的那軸（第 I 波 I-2；星數已經扣好）；pz＝重壓加過的那軸（I-3b）
+      return '<b class="' + a + (o.mark === a ? ' mk' : '') + (o.worn === a ? ' wn' : '') + (o.pressed === a ? ' pz' : '') + (o.v7 && (c[a] | 0) === 6 && !c.tier ? ' s6' : '') + '"><i>' + ZH1[a] + '</i>' + (c[a] || 0) + '</b>';   // wn＝聽膩扣過的那軸（第 I 波 I-2；星數已經扣好）；pz＝重壓加過的那軸（I-3b）；s6＝v7 的一趟（呼叫端傳 o.v7）剛好 6 星、不是王牌的那一軸整格實心（PLAN §1-h）
     }).join('') + '</span>';
   }
   function tileHTML(c, o) {
@@ -1260,7 +1269,7 @@
     if (o.starCard && o.starCard.pressed && o.pressed == null) o = Object.assign({}, o, { pressed: true });   // 第 I 波 I-3b：重壓過的封面角落「壓」
     return '<div class="' + cls + '" data-cid="' + esc(c.id) + '"' + (o.data ? ' ' + o.data : '') + '>' + coverHTML(c, o) +
       (o.text === false ? '' : '<div class="ar">' + esc(c.artist) + '</div><div class="al">' + esc(c.album) + '</div>') +
-      (o.stars === false ? '' : o.starCard ? starsHTML(o.starCard, { worn: o.starCard.wornAxis, pressed: o.starCard.pressed }) : starsHTML(c)) + (o.extra || '') +
+      (o.stars === false ? '' : o.starCard ? starsHTML(o.starCard, { worn: o.starCard.wornAxis, pressed: o.starCard.pressed, v7: o.v7 }) : starsHTML(c, o.v7 ? { v7: true } : undefined)) + (o.extra || '') +
       (o.pick ? '<button type="button" class="lb-pickb key" data-pick="' + esc(c.id) + '"' + (o.disabled ? ' disabled' : '') + '>' + esc(o.pick) + '</button>' : '') + '</div>';
   }
   function info(c, o) {
@@ -2814,13 +2823,14 @@
   // 發燒配件挑一件（序章收尾三選一；也用在「配件滿了，先放一件回去」）
   // o.cell（第 D 波 SPEC-D §2.8-6：樂歷 Lv10 菁英／藏家配件三選一）：一列三格的小格（圖示＋名字兩行＋效果三行，放不下的看 title 全文）
   function relicButtonsHTML(ids, attr, o) {
-    var cell = !!(o && o.cell);
+    var cell = !!(o && o.cell), mj = (o && o.major) || null;       // o.major（v7 撞主修的那張單子）：那一件名字後面掛「換主修」小標
     return ids.map(function (id) {
       var r = relicOf(id); if (!r) return '';
+      var mjt = mj === id ? '<span class="v7mj">' + esc(V7U('majorSwap')) + '</span>' : '';
       // v6 第 4 段 gear2：削弱類右上角小紅點；說明多一行灰字（削弱對手／有代價；格子版只放 title）
       var dot = g2Dot(id), tg = g2Tag(id);
       if (cell) return '<button type="button" class="lb-btn lb-relic cell' + (r.g2 ? ' g2' : '') + '" ' + attr + '="' + esc(id) + '" title="' + esc(r.name + '：' + r.desc + (tg ? '（' + tg + '）' : '')) + '"><span class="pix">' + relicIcon(id, 24) + dot + '</span><span class="nm key">' + esc(r.name) + '</span><span class="ds">' + esc(r.desc) + '</span></button>';
-      return '<button type="button" class="lb-btn big lb-relic' + (tg ? ' g2' : '') + '" ' + attr + '="' + esc(id) + '"><span class="pix">' + relicIcon(id, 30) + dot + '</span><span class="tx"><span class="nm key">' + esc(r.name) + '</span><span class="ds">' + esc(r.desc) + '</span>' + (tg ? '<span class="g2t">' + esc(tg) + '</span>' : '') + '</span></button>';
+      return '<button type="button" class="lb-btn big lb-relic' + (tg ? ' g2' : '') + '" ' + attr + '="' + esc(id) + '"><span class="pix">' + relicIcon(id, 30) + dot + '</span><span class="tx"><span class="nm key">' + esc(r.name) + mjt + '</span><span class="ds">' + esc(r.desc) + '</span>' + (tg ? '<span class="g2t">' + esc(tg) + '</span>' : '') + '</span></button>';
     }).join('');
   }
   // v6 第 4 段 gear2（C.gear2 開著才有）：說明框灰字（削弱對手／有代價）、削弱類小紅點、唱片架進度（再贏 n 位（已加 k／max））
@@ -2836,8 +2846,8 @@
     opts = opts || {};
     return new Promise(function (res) {
       var html = '<div class="hd"><h3>' + esc(opts.prompt || '挑一件發燒配件') + '</h3></div>' +
-        '<p class="note">' + esc((C.rules && C.rules.relics) || '自動生效，最多帶三件。') + '</p>' +
-        '<div class="lb-opts">' + relicButtonsHTML(choices, 'data-r') + '</div>' +
+        '<p class="note' + (opts.note ? ' v7mjn' : '') + '">' + esc(opts.note || (C.rules && C.rules.relics) || '自動生效，最多帶三件。') + '</p>' +   // opts.note（v7 撞主修）：小字換成「加星的配件一次只能帶一件。」
+        '<div class="lb-opts">' + relicButtonsHTML(choices, 'data-r', opts.major ? { major: opts.major } : null) + '</div>' +
         (opts.cancel ? '<div class="foot"><button type="button" class="lb-btn wide" data-a="cancel">' + esc(opts.cancel) + '</button></div>' : '');
       var s = sheet(html, 'relics');
       roomForSheet(s);                       // 三件配件＋「算了」：舞台讓出放得下的高（V02）
@@ -2982,6 +2992,15 @@
   }
   function takeRelic(relicId, autoDrop) {
     var r = save.run;
+    // v7 C1（c1 的一趟：加星的配件＝主修，一次只能帶一件；NOTES E2「給畫面的接口」）：拿之前改問 E.relicNeed。撞主修（major 有值）＝沿用「先放一件回去」那張單子、
+    //   只列換得掉的那一件（drop）、標「換主修」；小字 relicMajorNote 在單子上剛好出現一次（格子也滿了＝標題照舊、小字換成它；沒滿＝標題就是它）。
+    //   沒撞主修＝照下面原本那條路（relicNeed 的 full／drop 跟 relicFull 那條一模一樣）
+    var need = v7r(r, 'c1') && typeof E.relicNeed === 'function' ? E.relicNeed(r, C, relicId) : null;
+    if (need && need.major) {
+      var fullTx = (C.lines.owner && C.lines.owner.relicFull) || '配件最多帶三件。先放一件回去。';
+      return relicPanel(need.drop, { prompt: need.full ? fullTx : V7U('relicMajorNote'), note: need.full ? V7U('relicMajorNote') : '', major: need.major, cancel: '算了，不換了', autoId: need.drop.indexOf(autoDrop) >= 0 ? autoDrop : need.major })
+        .then(function (dropId) { return dropId ? doChoose({ type: 'relic', relicId: relicId, dropRelicId: dropId }) : null; });
+    }
     // 第 I 波 I-2 修正棒：唱片袋側袋（type slot）不佔配件格——E.relicFull 只算一般配件；要丟的那件也不列側袋（丟它騰不出格）
     if (!(E.relicFull ? E.relicFull(r, C, relicId) : r.relics.length >= E.CFG.relicMax)) return Promise.resolve(doChoose({ type: 'relic', relicId: relicId }));
     // 老闆那句就是面板標題；不再另外在舞台上冒同一句（泡泡貼在舞台右緣會被切掉）
@@ -4236,7 +4255,7 @@
       // 有唱片又有配件：配件放進底下那條、跟「都不要」並排，矮螢幕也不用捲才看得到（RT-3）
       var footRelic = cards.length && relics.length;
       var html = '<div class="hd"><h3>' + (cards.length ? '他丟過的唱片：挑一張收進包包' : '他沒有能收的唱片') + '</h3><span class="sub">' + esc(bagLine) + '</span></div>' +
-        (cards.length ? '<div class="lb-rgrid' + (cards.length > 4 ? ' rows2' : '') + '">' + cards.map(function (c) { return tileHTML(c, { pick: '收這張', isNew: isNewOnShelf(c.id) }); }).join('') + '</div>' +
+        (cards.length ? '<div class="lb-rgrid' + (cards.length > 4 ? ' rows2' : '') + '">' + cards.map(function (c) { var k7 = v7r(save.run, 'a3') && E.v7Card ? E.v7Card(C, save.run, c.id) : null; return tileHTML(c, { pick: '收這張', isNew: isNewOnShelf(c.id), starCard: k7 && k7.kept ? k7 : undefined, v7: !!k7 }); }).join('') + '</div>' +
           '<p class="note">' + esc(SU('rewardNote')) + '</p>' : '') +      // 沒收的只算「認識」，不是「我的收藏」（審查 #5）
         (relics.length && !footRelic ? '<div class="lb-h3">挑一件發燒配件</div><div class="lb-opts">' + relicButtonsHTML(relics, 'data-r') + '</div>' : '') +
         (footRelic && relics.length > 1 ? '<div class="lt-rel3"><span class="cap">或改拿一件發燒配件</span><div class="row3">' + relicButtonsHTML(relics, 'data-r', { cell: true }) + '</div></div>' +
@@ -4596,7 +4615,7 @@
     if (!r || !E0 || E0.phase !== 'roam' || E0.who !== who || UI.screen !== 'night' || UI.going || E.encPending(r) !== 'offer' || !sparOk(r)) return null;
     later(function () {
       if (UI.enc !== E0 || E0.phase !== 'roam' || UI.screen !== 'night' || UI.going || save.run !== r || E.encPending(r) !== 'offer' || qs('.lb-sheet.float.enc', app())) return;
-      if (luDueNow(r)) { luPanel(r, 'due'); return; }                    // 第 I 波 I-2：還沒挑上場＝先挑（切磋用這一輪上場那幾張）
+      if (luDueNow(r) && !v7r(r, 'b3')) { luPanel(r, 'due'); return; }   // 第 I 波 I-2：還沒挑上場＝先挑（切磋用這一輪上場那幾張）。v7 b3 的一趟不跳面板：邀請照開，按「來一盤」才照列上那五張送（sparAccept）
       sparSheet(r);
     }, 0);
     if (E0.dare) return null;
@@ -4640,7 +4659,7 @@
   //   到了才 encAccept → 先存檔 → 清對戰區 → encStart → go('duel', {enc, view})。走過去的這一段引擎還是 offer（重新整理＝回到逛店，不算作廢）
   function sparAccept() {
     var r = save.run; if (!r || UI.going || !UI.enc || UI.enc.phase !== 'roam' || E.encPending(r) !== 'offer') return;
-    if (luDueNow(r)) { qsa('.lb-sheet.float.enc', app()).forEach(function (s) { s.remove(); }); syncFloat(); luPanel(r, 'due'); return; }   // 第 I 波 I-2（合併後修正）：先挑上場（engine encAccept 也擋）
+    if (luDueNow(r) && !lu7Send(r)) { qsa('.lb-sheet.float.enc', app()).forEach(function (s) { s.remove(); }); syncFloat(); luPanel(r, 'due'); return; }   // 第 I 波 I-2（合併後修正）：先挑上場（engine encAccept 也擋）。v7 b3 的一趟＝照列上那五張直接送（lu7Send），不跳面板
     var E0 = UI.enc, key = sparKey(r), who = E0.who, R = C.regulars[who];
     if (!R) return sparFail(r);
     UI.going = true; UI.sellNudge = null;
@@ -4948,13 +4967,30 @@
     return { key: runTag(r) + '#mk#' + p.after, cells: cells, slips: slips, pour: po, doc: doc, gacha: gm, cups: cups };
   }
   // 錢、包包、配件那一條（來客畫面、今天的攤位共用）
+  // v7 c2 的一趟（PLAN §1-i、裁定 19、33；CRITIQUE N2、N9）：底欄最右一顆「櫃檯到貨」小籤，點了直接開櫃檯抽屜。
+  //   什麼時候亮：每一趟第 1 輪不亮（開店的貨）；第 2 輪從這一輪打過一位之後才亮（第 6 位那一頁讓給上場列與「換」）；第 3 輪起每輪第一次進來客畫面就亮；
+  //   這一輪開過櫃檯就收。「看過了沒」引擎沒有欄位，畫面自己記在 save.seen.counterAt（＝這一趟#第幾輪；RULINGS 19）
+  function counterKey7(r) { return runTag(r) + '#' + (r.round | 0); }
+  function counterNew7(r) {
+    if (!v7r(r, 'c2') || !E.canShop(r) || !(r.shop && Array.isArray(r.shop.relics) && r.shop.relics.length)) return false;
+    var rd = r.round | 0;
+    return rd >= 2 && !(rd === 2 && !((r.idx | 0) > 0)) && !(save.seen && save.seen.counterAt === counterKey7(r));
+  }
+  function counterSeen7(r) {
+    if (!v7r(r, 'c2') || !save.seen || (r.round | 0) < 2 || save.seen.counterAt === counterKey7(r)) return;
+    save.seen.counterAt = counterKey7(r); persist();
+    qsa('.lb-bagline.v7new', app()).forEach(function (b) { b.classList.remove('v7new'); qsa('.v7ct', b).forEach(function (x) { x.remove(); }); });
+  }
   function bagLineInner(r) {
+    return bagLineInner0(r) + (counterNew7(r) ? '<button type="button" class="v7ct" data-a="counter" aria-label="' + esc(V7U('counterNewAria')) + '"><span>' + esc(V7U('counterNew')) + '</span></button>' : '');
+  }
+  function bagLineInner0(r) {
     return '<button type="button" class="me' + hpLackCls(r) + '" data-a="me" data-tut="hp"' + hpLackStyle(r) + '>' + hpChipHTML(r) + '</button>' +
       '<span class="money" data-tut="money">' + moneyHTML(r.money) + '</span><button type="button" class="bag" data-a="bag">' + bagBtnHTML(r.bag.length) + '</button>' +
       // 發燒配件：有配件只放圖示（一件才加名字，放不下就省略號）；沒有才寫「發燒配件（還沒有）」（審查 #10：聲望那顆加進來以後，窄螢幕放不下）
       '<button type="button" class="rl" data-a="relics" aria-label="發燒配件">' + (r.relics.length ? r.relics.map(function (id) { return '<span class="ri">' + relicIcon(id, 16) + '</span>'; }).join('') + (r.relics.length === 1 ? '<span class="rn">' + esc(relicOf(r.relics[0]).name) + '</span>' : '') : '<span class="k">發燒配件</span><span class="rn">（還沒有）</span>') + '</button>';
   }
-  function bagLineHTML(r) { return '<div class="lb-bagline">' + bagLineInner(r) + '</div>'; }
+  function bagLineHTML(r) { return '<div class="lb-bagline' + (counterNew7(r) ? ' v7new' : '') + '">' + bagLineInner(r) + '</div>'; }   // .v7new＝「櫃檯到貨」亮著：配件那格只留圖示（名字收掉，375 寬放不下）
   // ---- 今天的攤位（第 C 波 SPEC-C §4.3；pending stall）：來客畫面照畫（頂欄、舞台、錢與包包那條），「第 n 輪」底下那塊換成攤位面板（stalls.js；「下一位」不畫）。
   //   這一輪的客人還在門外排隊（第 1 位等攤位逛完才推門走到對戰台）；f 給站主用（同業老闆、算命阿姨、遞帖的）
   function stallNight(r) {
@@ -5022,13 +5058,15 @@
     var w = wrOn(r) ? wearOf(r, id) : null, mk = '';
     if (w && w.n > 0) mk = '<b class="lu-wn">' + esc('−' + w.n) + '</b>';
     else if (w && w.left === 1 && w.n < w.max) mk = '<i class="lu-al" aria-hidden="true"></i>';
-    var pz = E.plusOf && E.plusOf(r, id) ? '<span class="ptag" aria-hidden="true">' + esc(WU('mkPressTag')) + '</span>' : '';   // 第 I 波 I-3b：重壓過的「壓」
+    var pl = E.plusOf ? E.plusOf(r, id) : null;
+    var pz = pl && (!pl.keep || ATTRS.indexOf(pl.press) >= 0) ? '<span class="ptag" aria-hidden="true">' + esc(WU('mkPressTag')) + '</span>' : '';   // 第 I 波 I-3b：重壓過的「壓」。v7 A3 戰利品保留星數（keep）不是醫生壓的＝不掛；之後讓醫生壓過（press）才掛
     return '<span class="lu-mini' + (w && w.n ? ' worn' : '') + '">' + coverHTML(c, { info: false, badge: false }) + mk + pz + '</span>';
   }
   // 星數照聽膩後的（扣過的那軸紅字＝duel.js 屬性鈕「經 4 −1」同一個意思；修正棒 11-22，審查「−1 兩種意思」）：包包、上場面板、換上場、戰利品列、櫃檯賣給老闆
   //   第 I 波 I-3b：重壓過的（run.plus）也回拷貝（pressed＝壓的那軸；星照加過的）
-  function luCardOf(r, id) { var w = E.wornCard && card(id) && (wrOn(r) || (E.plusOf && E.plusOf(r, id))) ? E.wornCard(C, r, id) : null; return w && (w.worn > 0 || w.pressed) ? w : null; }
-  function luStarsHTML(r, id, o) { var w = luCardOf(r, id); return w ? starsHTML(w, Object.assign({}, o, { worn: w.wornAxis, pressed: w.pressed })) : starsHTML(card(id), o); }
+  //   v7 A3（a3 的一趟；PLAN §1-h、§5-10）：戰利品保留星數的那張（run.plus 的 keep 項；wornCard 回的拷貝 kept:true）也回拷貝＝包包、上場面板、櫃檯賣給老闆畫這一趟手上的星數（原本只認聽膩與醫生壓過的，保留成 6 星的還寫 5）
+  function luCardOf(r, id) { var w = E.wornCard && card(id) && (wrOn(r) || (E.plusOf && E.plusOf(r, id))) ? E.wornCard(C, r, id) : null; return w && (w.worn > 0 || w.pressed || (w.kept && v7r(r, 'a3'))) ? w : null; }
+  function luStarsHTML(r, id, o) { var w = luCardOf(r, id), v7 = v7r(r, 'a3') ? { v7: true } : null; return w ? starsHTML(w, Object.assign({}, o, { worn: w.wornAxis, pressed: w.pressed }, v7)) : starsHTML(card(id), v7 ? Object.assign({}, o, v7) : o); }
   // 開打前替補自動頂上了（lu0＝開打前的上場）：吐司「《換下的》聽膩了，替補《頂上的》頂上」（keep：換到對決畫面照留）
   function luBenchToast(r, lu0) {
     var L = Array.isArray(r.lineup) ? r.lineup : [], ins = L.filter(function (id) { return lu0.indexOf(id) < 0; }), outs = lu0.filter(function (id) { return L.indexOf(id) < 0; });
@@ -5040,6 +5078,7 @@
   function luDueNow(r) { return luOn(r) && r.lineupDue === true && luLive(r) && !r.pending && !r.duel && !r.over && E.nextStep(r) === 'fight'; }
   // 來客畫面的上場列（來客條與開打鈕之間）：上場那幾張＋替補格；點了開包包（新拿到的在那裡換上場）
   function luRowHTML(r) {
+    if (v7r(r, 'b3')) return luRowV7(r);
     if (!luLive(r) || !Array.isArray(r.lineup)) return '';
     var n = luN(), bn = E.benchN ? E.benchN(r, C) : 0, L = r.lineup.filter(function (id) { return r.bag.indexOf(id) >= 0; }), B = (r.bench || []).filter(function (id) { return r.bag.indexOf(id) >= 0; });
     var cells = '', bench = '', names = [];
@@ -5049,6 +5088,31 @@
       '<span class="lk">' + esc(LU('slot')) + '</span><span class="cs">' + cells + '</span>' +
       (bn ? '<span class="lk bn">' + esc(LU('bench')) + '</span><span class="cs bn" aria-label="' + esc(LU(luMode() === 'swap' ? 'benchHintSwap' : 'benchHint')) + '">' + bench + '</span>' : '') + '</button>' +
       (bn ? '<p class="lu-bh">' + esc(LU(luMode() === 'swap' ? 'benchHintSwap' : 'benchHint')) + '</p>' : '');
+  }
+  // v7 畫面第三段（b3 的一趟；PLAN §1-i、裁定 17；CRITIQUE M10）：「這一輪上場」＋五張小封面＋右端一個 44×34 的框。
+  //   換輪那一刻（還沒挑，lineupDue）＝列上先擺 E.lineupPolicy 挑的那五張、右端「換」（點整列開上場面板；面板不自己跳，直接按「下一位」＝照列上這五張送出）；
+  //   一輪中途（挑過了，上場是鎖的）＝列上是 run.lineup、同一個位置畫虛線灰框「已定」（點整列照舊開包包看牌）
+  function luRowV7(r) {
+    if (!luLive(r)) return '';
+    var due = luDueNow(r), P = due ? (E.lineupPolicy(r, C) || { ids: [], bench: [] }) : null;
+    if (!due && !Array.isArray(r.lineup)) return '';
+    var inBag = function (id) { return r.bag.indexOf(id) >= 0; };
+    var n = luN(), bn = E.benchN ? E.benchN(r, C) : 0, L = (due ? P.ids : r.lineup).filter(inBag), B = (due ? P.bench || [] : r.bench || []).filter(inBag);
+    var cells = '', bench = '', names = [];
+    for (var i = 0; i < n; i++) { cells += luMini(r, L[i], { empty: LU('empty') }); if (L[i]) names.push((card(L[i]) || {}).album || ''); }
+    for (var j = 0; j < bn; j++) bench += luMini(r, B[j]);
+    return '<button type="button" class="lb-lurow v7' + (bn ? ' hasb' : '') + '" data-a="' + (due ? 'luSwap' : 'lineup') + '" data-tut="lineup-row" aria-label="' + esc(V7U('luRow') + '：' + names.join('、') + '，' + V7U(due ? 'luSwapAria' : 'luLockedAria')) + '">' +
+      '<span class="lk">' + esc(V7U('luRow')) + '</span><span class="cs">' + cells + '</span>' +
+      (bn ? '<span class="lk bn">' + esc(LU('bench')) + '</span><span class="cs bn" aria-label="' + esc(LU(luMode() === 'swap' ? 'benchHintSwap' : 'benchHint')) + '">' + bench + '</span>' : '') +
+      '<span class="v7sw' + (due ? '' : ' lk0') + '" aria-hidden="true">' + esc(V7U(due ? 'luSwap' : 'luLocked')) + '</span></button>' +
+      (bn ? '<p class="lu-bh">' + esc(LU(luMode() === 'swap' ? 'benchHintSwap' : 'benchHint')) + '</p>' : '');
+  }
+  // b3 的一趟要挑上場時不跳面板：照列上那五張（E.lineupPolicy，跟 luRowV7 畫的同一份）直接送，不吐司。回 true＝送出去了；
+  //   不是 b3 的一趟＝false（呼叫的地方照舊開面板）；送不出去（引擎不收）也回 false＝退回開面板
+  function lu7Send(r) {
+    if (!v7r(r, 'b3')) return false;
+    var P = E.lineupPolicy(r, C), res = P ? doChoose({ type: 'lineup', ids: P.ids, bench: P.bench }) : null;
+    return !!(res && res.ok);
   }
   // ---- 上場面板（SPEC-I §5.4）：頂＝這一輪還沒打的客人（主屬性色點、算命／踢館帖的記號）；中＝n 格（＋替補虛線格）；下＝包包格（自己捲）；底＝幫我挑／就這五張
   var LP = null;
@@ -5074,11 +5138,13 @@
   function luAt(k) { return k < LP.n ? LP.ids[k] : LP.bench[k - LP.n]; }
   function luLocked(k) { return k < LP.n && LP.keep.indexOf(LP.ids[k]) >= 0; }
   function luPanelHTML() {
-    var r = LP.r, n = LP.n;
+    var r = LP.r, n = LP.n, a3 = v7r(r, 'a3');
     var gs = E.roundGuests(r, C).filter(function (g) { return !g.done; }).map(function (g) {
       var en = C.enemies[g.id] || {};
-      return '<span class="lu-g' + (g.cls === 'elite' ? ' elite' : g.cls === 'boss' ? ' boss' : '') + '" aria-label="' + esc(TU('pos', { n: g.pos }) + ' ' + (en.name || '') + (g.main && E.ZH ? ' ' + TU('mainAttr', { attr: E.ZH[g.main] }) : '')) + '">' +
-        '<span class="hd">' + headHTML(enemySpr(en), 22) + stallMarks(g) + '</span>' + (g.main ? '<i class="dt ' + esc(g.main) + '" aria-hidden="true"></i>' : '') + '</span>';
+      // v7 a3 的一趟（PLAN 裁定 18）：頭像下的 8px 色點換成主打色全名小籤（跟來客頭像下同一顆 .v7m，不寫「主打」兩字）；讀屏字跟著用「主打：」
+      var m7 = a3 && g.main && E.ZH && E.ZH[g.main];
+      return '<span class="lu-g' + (g.cls === 'elite' ? ' elite' : g.cls === 'boss' ? ' boss' : '') + '" aria-label="' + esc(TU('pos', { n: g.pos }) + ' ' + (en.name || '') + (g.main && E.ZH ? ' ' + (m7 ? V7U('guestMain', { attr: E.ZH[g.main] }) : TU('mainAttr', { attr: E.ZH[g.main] })) : '')) + '">' +
+        '<span class="hd">' + headHTML(enemySpr(en), 22) + stallMarks(g) + '</span>' + (m7 ? '<span class="v7m" style="--bc:var(--' + esc(g.main) + ')" aria-hidden="true">' + esc(E.ZH[g.main]) + '</span>' : g.main ? '<i class="dt ' + esc(g.main) + '" aria-hidden="true"></i>' : '') + '</span>';
     }).join('');
     var wk = LP.sel == null ? luWorst() : null;            // 沒選格子：點包包會換掉的那格描虛線（修正棒 11-22）
     var slot = function (k) {
@@ -5221,8 +5287,16 @@
   }
   // 規則卡那一段（上場制開著才有；跟翻面那段一樣併在配件那段後面，規則卡不捲）
   //   v6 第 2 段（C.repWear）：耐聽比上場制早開（wearCfg start ＜ 上場制 from）＝耐聽句在前、上場句接後面；HEAD 上場句在前
+  //   v7 畫面第三段（PLAN §2-3；NOTES S1b「規則字」）：照這一趟的快照——b2＝耐聽句換 wearRule、多一句 restRule（{n}＝這一趟休息幾手 run.v7.rest.n）；b3＝上場句換 luRule。
+  //     三句的順序＝耐聽、上場、休息（「出 5 次聽膩 −1 星，換輪回 3 格；第 2 輪起挑五張上場。放過的唱片休息 3 手。」）。沒有快照的一趟、兩條都沒開＝照下面原本那一段
   function luRuleHTML() {
     if (!(C.lineup && C.lineup.on && LU('rule'))) return '';
+    var r7 = save && save.run, b2 = v7r(r7, 'b2'), b3 = v7r(r7, 'b3');
+    if (b2 || b3) {
+      var wr7 = C.wear && C.wear.on ? (b2 && V7U('wearRule') ? V7U('wearRule') : WR('rule')) : '', lu7 = b3 && V7U('luRule') ? V7U('luRule') : LU('rule');
+      var rn = r7.v7 && r7.v7.rest && (r7.v7.rest.n | 0), rs7 = b2 && rn > 0 && V7U('restRule') ? V7U('restRule', { n: rn }) : '';
+      return esc(wr7 + lu7 + rs7);
+    }
     var wr = C.wear && C.wear.on ? WR('rule') : '', W0 = (E.wearCfg ? E.wearCfg(C) : C.wear) || {}, L0 = (E.luCfg ? E.luCfg(C) : C.lineup) || {};
     return esc((W0.start | 0) > 0 && (W0.start | 0) < (L0.from | 0) ? wr + LU('rule') : LU('rule') + wr);
   }
@@ -5236,7 +5310,8 @@
     if (nstep === 'stall' && UI.stallsOk) return stallNight(r);
     if (nstep !== 'fight') return resumeRun();
     // 第 I 波 I-2：換輪沒攤位／中繼點選秀完（lineupDue、還沒挑）＋前期省一下＝直接用「幫我挑」（上場列照新的畫）
-    if (luDueNow(r) && !Array.isArray(r.lineup) && E.lineupQuiet && E.lineupQuiet(r, C)) { var P0 = E.lineupPolicy(r, C); if (P0) luQuiet(r, { type: 'lineup', ids: P0.ids, bench: P0.bench }); }
+    //   v7 b3 的一趟不走這一條：列上先擺 lineupPolicy 那五張＋「換」，按「下一位」才送（luRowV7／lu7Send）
+    if (luDueNow(r) && !Array.isArray(r.lineup) && !v7r(r, 'b3') && E.lineupQuiet && E.lineupQuiet(r, C)) { var P0 = E.lineupPolicy(r, C); if (P0) luQuiet(r, { type: 'lineup', ids: P0.ids, bench: P0.bench }); }
     setTop(posLabel(r), { help: true, pause: true });
     // 走到中繼點（SPEC §0「走到就記」）：到了這一位的來客畫面出一次吐司、記進 save.best（重新整理回來沒看過也補一次）
     if (r.checkpoints.indexOf(r.pos) >= 0 && r.cpShown !== r.pos) { r.cpShown = r.pos; noteCheckpoint(r.pos); persist(); toastAfter(TU('checkpoint', { n: r.pos }), 'gold'); }
@@ -5252,7 +5327,8 @@
     // 第 I 波 I-2（合併後修正）：要挑上場（換輪、中繼點開局、上場那張賣掉）＝先挑：這一位的切磋邀請等挑完（go('night') 再來）才開、主線客人也先在門外——
     //   切磋用這一輪上場那幾張（SPEC-I §5.6；engine encAccept 也擋 lineupDue），30 秒沒理他不會在挑上場時偷跑
     //   （一輪中途賣掉上場那張時主線客人已經在對戰台＝照舊站著：luHold 只擋還沒走過去的）
-    var luDue = luDueNow(r), luHold = luDue && UI.atTable !== tableKey(r);
+    //   v7 b3 的一趟（PLAN 裁定 17）：換輪不跳面板，所以也不用先擋——主線客人照常走到對戰台、切磋邀請照常開（接受時照列上那五張送出：sparAccept 的 lu7Send）
+    var luDue = luDueNow(r), lu7 = luDue && v7r(r, 'b3'), luHold = luDue && !lu7 && UI.atTable !== tableKey(r);
     // 切磋（SPEC-H §7.3）：熟客佔著對戰台（邀請、打完回來、作廢那句）＝這一位主線客人先在門外等（q1＝他，同藏家那條）
     var sp = waits && !luHold ? sparNight(r) : null;
     var q = waits && !sp && !luHold ? [r.order[r.idx + 1], r.order[r.idx + 2]] : [nx, r.order[r.idx + 1]];
@@ -5260,18 +5336,22 @@
     if (q[0]) { place('q1', 'q1', enemySpr(C.enemies[q[0]])); stg('sil', 'q1', true); } else hideActor('q1');
     if (q[1]) { place('q2', 'q2', enemySpr(C.enemies[q[1]])); stg('sil', 'q2', true); } else hideActor('q2');
     var dFirst = -1;                                               // 第 I 波 I-3b：杯子旁寫「還剩幾位」的那一位（熱美式／高粱罩到的第一位）
+    var a3 = v7r(r, 'a3');                                         // v7 畫面第三段：頭像下多一行「主打○○」（PLAN §1-i、裁定 15）
     var row = E.roundGuests(r, C).map(function (g, i) {
       if (g.drink && !g.done && dFirst < 0) dFirst = i;
       var en = C.enemies[g.id] || {}, pl = TU('pos', { n: g.pos });
       // 稱號（第 A 波 3；engine guestTitle：每 2 位換一次、藏家／跟名字一樣＝null）：頭像下緣一塊小名牌（壓在頭像上，不多佔一行：375×548 店景不再縮）
       //   「○○級」（titleTx）；放不下的用短寫（C.trial.titlesShort：地下廠牌主理人 → 廠牌主理人；aria-label 照全名）；6 字以上的名牌收一號（.lg），其他 10 px
       var tt = titleTx(g.title), ts = titleTx(g.title && ((C.trial || {}).titlesShort || {})[g.title] || g.title);
-      return '<button type="button" class="nc' + (g.done ? ' done' : '') + (g.skip ? ' skip' : '') + (g.cur ? ' cur' : '') + (g.cls === 'elite' ? ' elite' : '') + (g.cls === 'boss' ? ' boss' : '') + '" data-i="' + i + '" data-tut="night-' + i + '" aria-label="' + esc(pl + ' ' + en.name + (tt ? ' ' + tt : '') + (g.fortunes ? ' ' + (((C.waveC || {}).fairStations || {}).fortune || '') + (g.omen ? ' ' + WU('mkOmenTag') : '') : g.fortune ? ' ' + ((C.waveC || {}).stations || {}).fortune : '') + (g.dare ? ' ' + ((C.waveC || {}).stations || {}).dare : '') + drinkAria(g, r)) + '">' +
+      // v7 a3 的一趟：稱號籤照留，下面接主打色（屬性色底白字、全名；沒有稱號籤的＝傳說藏家，上緣多 2px .solo）；讀屏字接在名字後面
+      var mz = a3 && g.main && E.ZH && E.ZH[g.main] ? V7U('nightMain', { a: E.ZH[g.main] }) : '';
+      var m7 = mz ? '<span class="v7m' + (ts ? '' : ' solo') + '" style="--bc:var(--' + esc(g.main) + ')" aria-hidden="true">' + esc(mz) + '</span>' : '';
+      return '<button type="button" class="nc' + (g.done ? ' done' : '') + (g.skip ? ' skip' : '') + (g.cur ? ' cur' : '') + (g.cls === 'elite' ? ' elite' : '') + (g.cls === 'boss' ? ' boss' : '') + '" data-i="' + i + '" data-tut="night-' + i + '" aria-label="' + esc(pl + ' ' + en.name + (tt ? ' ' + tt : '') + (mz ? ' ' + mz : '') + (g.fortunes ? ' ' + (((C.waveC || {}).fairStations || {}).fortune || '') + (g.omen ? ' ' + WU('mkOmenTag') : '') : g.fortune ? ' ' + ((C.waveC || {}).stations || {}).fortune : '') + (g.dare ? ' ' + ((C.waveC || {}).stations || {}).dare : '') + drinkAria(g, r)) + '">' +
         '<span class="ps">' + esc(pl) + '</span><span class="hd">' + headHTML(enemySpr(en), 30) + (g.done ? '<span class="ok" aria-hidden="true">✓</span>' : '') + stallMarks(g) + drinkMark(g, r, dFirst === i) + '</span>' +
-        (ts ? '<span class="tl' + (ts.length >= 6 ? ' lg' : '') + '">' + esc(ts) + '</span>' : '') + '<span class="nm">' + esc(en.name || '') + '</span></button>';     // 名字一律寫身分（FIXLIST 6；COPY-15）：菁英／藏家用頭像的框分
+        (ts ? '<span class="tl' + (ts.length >= 6 ? ' lg' : '') + '">' + esc(ts) + '</span>' : '') + m7 + '<span class="nm">' + esc(en.name || '') + '</span></button>';     // 名字一律寫身分（FIXLIST 6；COPY-15）：菁英／藏家用頭像的框分
     }).join('');
     var nen = C.enemies[nx] || {}, toCp = E.toCheckpoint(r, C), luRow = luRowHTML(r);   // 第 I 波 I-2：上場列（上場制那幾輪；關著＝空字串）
-    var h = '<div class="lb-night' + (luRow ? ' lu' : '') + '" data-tut="night-box"><div class="nh"><b>' + esc(TU('round', { r: r.round })) + '</b>' + tierTagHTML(r) + '<span class="sub">' +
+    var h = '<div class="lb-night' + (luRow ? ' lu' : '') + (a3 ? ' v7a' : '') + '" data-tut="night-box"><div class="nh"><b>' + esc(TU('round', { r: r.round })) + '</b>' + tierTagHTML(r) + '<span class="sub">' +
         esc([toCp != null ? TU('toCheckpoint', { n: toCp }) : '', pleaText(r)].filter(Boolean).join('・')) + '</span></div>' +
       '<div class="nrow" data-tut="night">' + row + '</div>' + luRow +
       '<button type="button" class="lb-btn pri big wide key" data-a="go" data-tut="night-next">' + esc(TU('next', { n: r.pos, name: nen.name || '' })) + '</button></div>' +
@@ -5289,6 +5369,8 @@
       else if (a === 'me') meSheet(r);
       else if (a === 'bag' || a === 'lineup') bagSheet(r);
       else if (a === 'relics') relicSheet(r);
+      else if (a === 'luSwap') { sfx('tick'); if (luDueNow(r)) luPanel(r, 'due'); else bagSheet(r); }   // v7 b3：上場列右端「換」＝開現成的上場面板（只有還沒挑的時候才有這顆）
+      else if (a === 'counter') { sfx('tick'); if (E.canShop(r) && econ() && econ().openRelicShop) econCall('openRelicShop'); }   // v7 c2：底欄「櫃檯到貨」＝直接開櫃檯抽屜（配件那一頁）
     });
     // 再挑戰一趟挑到一半（重新整理、關掉）：特價區還沒挑 → 先挑完才叫得了第 1 位客人（§2.5.2；只在第 1 位之前，裁定 4）
     if (E.canBargainPick(r)) {
@@ -5302,7 +5384,9 @@
     // 頂點卡試做（?apex=1）：這份存檔第一次開旗標、第 1 位開打前＝老闆說一句、跳挑王牌面板（apexIntroOnNight；旗標關時不走）
     //   沒得挑（只收到一張）＝老闆只說那句：下面的提示都晚 sayMs 再出（不跟老闆那句疊）
     // 第 I 波 I-2：要挑上場（換輪沒攤位、中繼點選秀完、上場那張賣掉）＝來客畫面一進來就開上場面板（蓋住來客那塊；其他提示等下一次來客畫面）
-    if (luDue) { luPanel(r, 'due'); return; }
+    //   v7 b3 的一趟（PLAN 裁定 17、§2-2）：不自己跳。上場列先擺 lineupPolicy 那五張＋「換」；老闆那句（save.seen.lineup）從「面板第一次跳出來時說」改成「這一列第一次出現時說」
+    if (luDue && !lu7) { luPanel(r, 'due'); return; }
+    if (lu7 && !save.seen.lineup && !UI.auto) { save.seen.lineup = true; persist(); later(function () { if (UI.screen !== 'night' || save.run !== r) return; if (UI.camName === 'strip') toast(LU('first'), 'keep long'); else stageSay('o', LU('first'), 'owner', 4200); }, 450); }
     var intro = apexIntroOnNight(r);
     if (intro === 'panel') return;
     var sayMs = intro === 'said' ? 2600 : 0;
@@ -5433,7 +5517,7 @@
       (g.atk ? '<div class="bl st"><b>' + esc(TU('atk', { n: g.atk })) + '</b>' + esc(TU('eAtkHelp', { n: g.atk })) + '</div>' : '') +
       (g.def ? '<div class="bl st"><b>' + esc(TU('def', { n: g.def })) + '</b>' + esc(TU('defHelp', { n: g.def })) + '</div>' : '') +
       // 常出哪一色（第 A 波 6：客人主屬性，engine roundGuests[i].main）：「常出：冷門」，屬性字上三軸色
-      (g.main && E.ZH && E.ZH[g.main] ? '<div class="bl ma" data-main="' + esc(g.main) + '">' + colorZh(TU('mainAttr', { attr: E.ZH[g.main] })) + '</div>' : '') + guestTuneHTML(en);
+      (g.main && E.ZH && E.ZH[g.main] ? '<div class="bl ma" data-main="' + esc(g.main) + '">' + colorZh(v7r(r, 'a3') ? V7U('guestMain', { attr: E.ZH[g.main] }) : TU('mainAttr', { attr: E.ZH[g.main] })) + '</div>' : '') + guestTuneHTML(en);
     // 解鎖制（店主 11-16）：傳說藏家帶哪張（run.bossCard，每輪可以不同）、打倒他會解鎖哪一派／收到這張（舊的 run 沒有 run.unlock：不寫，照舊）
     var bc = g.cls === 'boss' && r.unlock && r.bossCard ? card(r.bossCard) : null;
     if (bc) {
@@ -5470,7 +5554,8 @@
   // 下一位推門進來：門 swing、他走進來說一句（推門那句），接著無縫推近成對決
   function nextGuest() {
     var r = save.run;
-    if (!UI.going && r && luDueNow(r) && UI.screen === 'night') { sfx('tick'); luPanel(r, 'due'); return; }   // 第 I 波 I-2：還沒挑上場（面板被別的小面板蓋掉了）＝先挑
+    //   v7 b3 的一趟（PLAN 裁定 17）：不跳面板，照列上那五張直接送（lu7Send；不吐司），接著照常開打
+    if (!UI.going && r && luDueNow(r) && UI.screen === 'night' && !lu7Send(r)) { sfx('tick'); luPanel(r, 'due'); return; }   // 第 I 波 I-2：還沒挑上場（面板被別的小面板蓋掉了）＝先挑
     if (UI.going || !r || E.nextStep(r) !== 'fight') return;
     if (encLootPending(r)) return go('night');     // 切磋打贏還沒收／沒拿錢（§7.3-8）：「下一位」被擋、重開戰利品列
     UI.going = true; UI.sellNudge = null;          // 開打：櫃檯那個「點了直接開賣給老闆」只在提示出過的那一次來客畫面
@@ -5503,7 +5588,7 @@
     var tiles = tileHTML(card(aceIdOf(r)), { text: false }) + r.bag.map(function (id) {
       var c = card(id); if (!c) return '';
       var sd = E.isSeed(r, C, id), gf = shop && !sd && E.isGift(r, C, id);   // 從唱片櫃帶來的（種子）：小籤「櫃裡帶來」；老闆送的：逛店時標「老闆送的」
-      return tileHTML(c, { text: false, store: isStore(id), starCard: luCardOf(r, id), cls: (sd ? 'seed' : gf ? 'gift' : '') + luBagCls(r, id), extra: luBagTag(r, id) + (sd ? tag('', SHU('seedTag')) : gf ? tag('gf', SHU('giftTag')) : '') + luBagExtra(r, id) });
+      return tileHTML(c, { text: false, store: isStore(id), starCard: luCardOf(r, id), v7: v7r(r, 'a3'), cls: (sd ? 'seed' : gf ? 'gift' : '') + luBagCls(r, id), extra: luBagTag(r, id) + (sd ? tag('', SHU('seedTag')) : gf ? tag('gf', SHU('giftTag')) : '') + luBagExtra(r, id) });
     }).join('');
     var note = shop ? '<p class="sub bgnote">' + esc(SHU('bagNote')) + '</p>' : '';
     var html = '<div class="hd"><h3>' + esc(bagText(r.bag.length)) + '</h3>' + (shop ? '<span class="bgmoney">' + moneyHTML(r.money) + '</span>' : '') +
@@ -5741,6 +5826,7 @@
     var X = econ();
     if (!X || typeof X[m] !== 'function') { console.warn('[ui] DipLabEcon.' + m + ' 不在'); return Promise.resolve(); }
     var T = TUT(); if (T && T.dismissSoft) try { T.dismissSoft(); } catch (_) {}     // 抽屜開了：來客的老闆小提示收掉，不蓋抽屜的標題、錢、✕（RT-11）
+    if ((m === 'openRelicShop' || m === 'openCounterSell') && save.run) counterSeen7(save.run);   // v7 c2：開過櫃檯＝這一輪的「櫃檯到貨」收掉
     UI.econBusy = true; fitFloor();                    // 來客接的木地板先收掉：抽屜的對焦照原本的舞台高（V5-play-4）
     var done = function () { UI.econBusy = false; };
     // 抽屜／櫃檯關掉才 resolve：重畫來客的錢與包包；你的人物留在箱子／櫃檯前（notes-B3 請求 4：不要走回 browse）
@@ -7311,7 +7397,8 @@
         swapOk: function () { var r = save.run; return luLive(r) && Array.isArray(r.lineup) && (r.idx | 0) < 4 && UI.screen === 'reward'; },   // 這一輪最後一位（藏家）收完就換輪（重挑上場）：不給
         swapIn: function (id) { return luSwapSheet(id); },
         earDots: function (id) { var r = save.run; return r && r.bag.indexOf(id) >= 0 ? earDotsHTML(r, id) : ''; },   // 戰利品列：只畫包包裡已經有的那張（新的一定 7 顆全亮；修正棒 11-22）
-        luStars: function (id) { return luCardOf(save.run, id) ? luStarsHTML(save.run, id) : ''; }
+        // v7 a3 的一趟（PLAN §1-h）：戰利品候選裡保留星數的那幾張（run.pending.kept）畫他打出來的那個版本（E.v7Card；剛好 6 星的那一軸實心）
+        luStars: function (id) { var r = save.run; if (luCardOf(r, id)) return luStarsHTML(r, id); if (v7r(r, 'a3') && E.v7Card) { var k = E.v7Card(C, r, id); if (k && k.kept) return starsHTML(k, { v7: true }); } return ''; }
       });
       UI.lootOk = true;
     } catch (e) { console.error(e); }
