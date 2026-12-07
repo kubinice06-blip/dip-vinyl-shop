@@ -89,7 +89,7 @@ export const CSS = `
 /* r2（N10）：放不下時先把補充句壓成一行、尾端省略；還是放不下才整行收（.v7x） */
 .dl .callout.v7x1 .l2.wrap .nt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}
 .dl .callout.v7x1 .l2.wrap .nt .ns:not(.enc){display:inline}
-.lb-lurow.v7 .v7sw.lk0{border:1.5px dashed #9a9a9a;color:#8a8a8a;font-weight:700;letter-spacing:.06em}   /* r2（M10）：一輪中途同一個框寫「已定」 */
+.lb-lurow.v7 .v7sw.lk0{border:1.5px dashed #9a9a9a;color:#6b6b6b;font-weight:700;letter-spacing:.06em}   /* r2（M10）：一輪中途同一個框寫「已定」 */
 .dl .apx-box.v7n{padding:6px 10px 8px}
 .dl .apx-box.v7n .tx,.dl .apx-box.v7n .enc{line-height:1.38}
 .dl .apx-box.v7n .ft{flex-direction:column;align-items:stretch;gap:3px;margin-top:4px}

@@ -181,27 +181,34 @@ e2e 建議開新檔 `tests/e2e-v7.mjs`（寫法照 `e2e-lineup.mjs`：`record(�
 
 **（a）放哪裡、長什麼樣**
 
-他那格（`.slot.e`）還沒揭曉時，原本是一張黑封套＋「？」＋「蓋著」。v7：同一格、同樣深色底（`#1c1a18`），裡面橫排三張實心屬性色方塊。
+他那格（`.slot.e`）還沒揭曉時，原本是一張黑封套＋「？」＋「蓋著」。v7：同一格、同樣深色底（`#1c1a18`），裡面三欄直立的封套填滿整格（r2；裁定 3、4）。
 
 ```html
-<div class="slot e v7b" role="group" aria-label="他手上：王牌冷門、硬蕊、硬蕊">
-  <div class="v7bk" style="--bks:44px;--bkf:13px">
-    <span class="bk ace"><span class="sq" style="--bc:#6a3fa0"><i class="at">王牌</i><b class="nm">冷門</b></span><em class="wd"></em></span>
-    <span class="bk"><span class="sq" style="--bc:#c11628"><b class="nm">硬蕊</b></span><em class="wd"></em></span>
-    <span class="bk"><span class="sq" …><b class="nm">硬蕊</b></span><em class="wd"></em></span>
-  </div>
-  <span class="who">他・手上三張</span>
+<div class="slot e pre v7b">
+  <span class="v7bk" role="group" aria-label="他手上：王牌冷門、硬蕊、硬蕊"
+        style="--bks:44px;--bkh:132px;--bkg:3px;--bkf:13px;--bwf:13px">
+    <span class="bk ace" data-a="o" style="--bc:#6a3fa0">
+      <span class="sq"><span class="at">王牌</span><span class="nm">冷門</span></span><span class="wd"></span></span>
+    <span class="bk" data-a="h" style="--bc:#c11628"><span class="sq"><span class="nm">硬蕊</span></span><span class="wd"></span></span>
+    <span class="bk" data-a="h" …>…</span>
+    <!-- 手上不到三張：從最右邊開始補 <span class="bk none" aria-hidden="true"></span> -->
+  </span>
+  <div class="who">他・<span class="z">手上三張</span></div>
 </div>
 ```
 
-- `.v7bk`：`display:flex; gap:3px; justify-content:center; align-items:flex-start`，在格子裡垂直置中（方塊＋底下 20px 的詞一起算）。
-- 方塊邊長 `s = floor((格寬 − 2×3 − (欄數−1)×3 − 拿掉那一條) / 欄數)`，欄數＝`max(3, 張數)`（兩張、一張時仍用三欄的邊長，整組置中）；「拿掉那一條」＝有被拿掉的牌時 26＋3，沒有＝0。
-- `.sq`：`s×s`，底色＝屬性色（經典 `#1f5fae`、冷門 `#6a3fa0`、硬蕊 `#c11628`，就是現成的 `--c／--o／--h`），內緣 1px 淡白線，右上角一塊深一點的圓弧（封套的唱片開口，純裝飾）；`.nm` 白字粗體、置中偏下，字級照裁定 5。
-- 王牌：`.bk.ace .sq` 多一圈 2px 亮金框（`#f0c75e`）；`.at`「王牌」貼方塊左上角，亮金底黑字 11px／14px 高。
-- `.wd`：方塊正下方（上緣留 3px、行高 17px，合計 20px），置中，平常空著（打開牌才有字，見 b）。
+- `.v7bk`：`display:flex; gap:3px; justify-content:center`，三欄固定。
+- 欄寬 `s = floor((格寬 − 2×3 − 2×3 − 拿掉那一條) / 3)`，欄高＝格高 −12；「拿掉那一條」＝有被拿掉的牌時 26＋3，沒有＝0。張數變少時 `s` 與每一欄的 x 都不變。
+- `.bk`（一張封套）：`s × 欄高`，底 `#2a2724`、1px `rgba(255,255,255,.12)` 內框、中段一圈 1px 的淡圓（盤痕，純裝飾）。
+- `.sq`（封套最上面的色塊）：`s × s`，底色＝屬性色（經典 `#1f5fae`、冷門 `#6a3fa0`、硬蕊 `#c11628`，就是現成的 `--c／--o／--h`），內緣 1px 淡白線，右上角一塊深一點的圓弧；`.nm` 白字粗體、置中偏下，字級照裁定 5。
+- 王牌：`.bk.ace` 整張封套 1px 金內框、`.sq` 多一圈 2px 亮金框（`#f0c75e`）；`.at`「王牌」貼色塊左上角，亮金底黑字 11px／14px 高。
+- `.wd`：封套最下面（`bottom:2px`、高 17px），置中，平常空著（打開牌才有字，見 b；封色那一欄例外，見下）。
+- `.bk.none`：空位，`border:1px dashed #6a655d`、沒有底色（照現成 `.aceslot` 的畫法）。
 - `.who`：格子正下方原本寫「他・蓋著」的那一行，改成「他・手上三張」。
 
-同時收掉（`.dl.v7` 底下 `display:none`）：他名字旁的稱號籤 `.dl-e .ttl`、品底小籤 `.dl-e .st`、提示框裡的頻率圓點 `.hint .tn`、三角圖下面的相剋說明 `.trileg`。名字後面多一個「▾」（`.dl.v7 .dl-e .nm::after`），表示點得開（小框見下）。`他還有 N 張` 10→11px。
+封色那一手（裁定 35）：`view().eSeal` 有值時，那一色的欄加 `.bk.seal`：色塊 `opacity:.35`、上面一條白色斜線（`<span class="sl">`），`.wd` 一律寫「封住」（灰），沒開牌時也寫。提示框角上現成的「封：冷門」章照留。
+
+同時收掉（`.dl.v7` 底下 `display:none`）：他名字旁的稱號籤 `.dl-e .ttl`、品底小籤 `.dl-e .st`、提示框裡的頻率圓點 `.hint .tn`、三角圖下面的相剋說明 `.trileg`。名字後面多一個「▾」（`.dl.v7 .dl-e .nm::after`；12px、跟名字同色、左邊留 4px；r2，N4），表示點得開（小框見下）。`他還有 N 張` 10→11px。
 
 手牌小標（每張非王牌的牌一顆，`.tile > .v7c`）：
 
@@ -209,165 +216,230 @@ e2e 建議開新檔 `tests/e2e-v7.mjs`（寫法照 `e2e-lineup.mjs`：`record(�
 <span class="v7c" aria-hidden="true"><b class="a" style="--bc:#1f5fbf">經典</b><b class="n">5</b></span>
 ```
 
-- 24×29px，貼封面左上角（`position:absolute; left:0; top:0; z-index:3; pointer-events:none`）。上：全名 11px／14px 高、屬性色底白字；下：星數 14px／15px 高、白底黑字、等寬字。
+- 24×29px，貼封面左上角（`position:absolute; left:0; top:0; z-index:2; pointer-events:none`）。上：全名 11px／14px 高、屬性色底白字；下：星數 14px／15px 高、白底黑字、等寬字。
 - 讀屏字放在 `.tile` 的 `aria-label`（現成的那句照留，例：「Low，經典 5、冷門 2、硬蕊 3」），小標本身 `aria-hidden`。
 - 王牌那格不掛小標（它是輔助牌，現成的「王牌」籤與翻面籤照留）。
+- 聽膩、快膩、壓過怎麼併進小標見 §1-m。
 
 實測：
 
 | | 375×548 | 390×664 |
 |---|---|---|
-| 色背（第 1 手，三張） | 44×44；x 41.5／88.5／135.5，y 192；字 13px | 54×54；x 18／75／132，y 252；字 14px |
-| 色背（第 2 手起，三張） | 38×38；x 59.5／100.5／141.5，y 217；字 12px | 47×47；x 39／89／139，y 280；字 13px |
+| 他那格（第 1 手／第 2 手起） | 38.5,152 144×144／56.5,183 126×126 | 14,201 176×176／35,236 155×155 |
+| 封套三欄（第 1 手） | 各 44×132；x 41.5／88.5／135.5，y 158；全名 13px | 各 54×164；x 18／75／132，y 207；全名 14px |
+| 封套三欄（第 2 手起） | 各 38×114；x 59.5／100.5／141.5，y 189；全名 12px | 各 47×143；x 39／89／139，y 242；全名 13px |
+| 封套佔他那格的面積（三張／兩張／一張） | 84.0%／54.6%／27.3%（空位另外 0／27.3%／54.6%） | 85.8%／56.0%／28.0%（0／28.0%／56.0%） |
+| 其中屬性色塊（三張／兩張／一張） | 28.0%／18.2%／9.1%（跟 r1 一樣大） | 28.2%／18.4%／9.2% |
 | 「王牌」籤 | 28.9×14，11px | 同左 |
+| 詞那一行 | 封套下緣往上 2px、高 17px（第 1 手 y 271） | y 352 |
 | 「他・手上三張」 | 38.5,298 74.3×15，12px | 14,380 80.3×16，13px |
-| `他還有 8 張` | 145,117 57.8×12，11px | 145,161，11px |
+| `他還有 8 張` | 147.5,117 57.8×12，11px | 147.5,161，11px |
 | 手牌（第 1 手，五張）封面左緣 | 12／48／85／121／157，王牌 266；每張露 36px | 12／47／81／116／150，王牌 270；每張露 34.5px |
 | 手牌（第 2 手起，五張）封面左緣 | 12／54／96／137／179，王牌 277；每張露 42px | 12／49／86／123／160，王牌 275；每張露 37px |
 | 小標 | 24×29，貼各張左上（y 440／第 2 手起 452） | 24×29（y 540／549） |
 
-點他名字的小框（`.v7np`，裁定 26）：`position:absolute; left:10px; top:名字列下緣+9px`，黑底白字 12px／17px 行高、內距 4×9、左上一個小三角指著名字；兩行，375×548 實測 10,145.5 308×42（下緣 187.5，第 1 手色背上緣 192，不蓋）；390×664 實測 10,188.5 308×42（色背上緣 252）。點擊區＝透明鈕 `.v7nb` 蓋在 `.dl-e` 左半：375 是 0,108 190×40（`.dl-e` 只有 37px 高，往上多吃舞台橫條最下面 3px 的地板，那裡沒有可點的東西）；390 是 0,152 190×43。
+點他名字的小框（`.v7np`，裁定 26）：r2 改成往上開。`position:fixed`、掛在 `body`，下緣＝名字列上緣 −7px，箭頭在框的左下指著名字；黑底白字 12px／17px 行高、內距 4×9；兩行。375×548 實測 10,65 308×42（下緣 107，名字列上緣 114，色背上緣 158）；390×664 實測 10,108 308×42（名字列 157，色背 207）。蓋住的是舞台橫條最下面 42px 的地板與角色的腳，那裡沒有字也沒有可點的東西。點擊區＝透明鈕 `.v7nb` 蓋在 `.dl-e` 左半：375 是 0,108 190×40（`.dl-e` 只有 37px 高，往上多吃舞台橫條最下面 3px）；390 是 0,152 190×43。
 
 **（b）吃引擎哪個接口**
 
 - 色背：`view().eBacks`（`[{a:'c'|'o'|'h', ace?}]`，已照 經典→冷門→硬蕊 排，不洩漏位置）。張數＝`eBacks.length`（上限 3）。打完＝`[]`（這時格子裡是揭曉的牌，照舊）。
-- 小標：現成的 `view().hand[i]`（已經是這一趟手上的版本：聽膩、壓過、戰利品保留都算好了）；主打色＝`E.topAttr(card)`；星數＝那一軸的值。
+- 封色：`view().eSeal`（`'c'|'o'|'h'|null`；這一手他出不了的那一色）。`eBacks` 照樣會有那一色，畫面要自己標（評審實測五場都是）。
+- 小標：現成的 `view().hand[i]`（已經是這一趟手上的版本：聽膩 `worn`、快膩 `ear===1`、壓過 `pressed`、戰利品保留 `kept` 都算好了）；主打色＝`E.topAttr(card)`；星數＝那一軸的值。
 - 小框：現成的 `view().eTitle`、`view().eAtk`、`view().eDef`。
 
-**（c）新字**：`backs3`、`backs2`、`backs1`、`backAce`、`backsAria`、`eTaste`、`eGrit`（全文見 §0-2）。
+**（c）新字**：`backs3`、`backs2`、`backs1`、`backAce`、`backSeal`、`backsAria`、`eTaste`、`eGrit`（全文見 §0-2）。
 
-**（d）v7 關掉**：`E.v7On(duel,'a1')` 為 false → `renderSlot` 走原本那條（黑封套、「？」、「蓋著」），不加 `.v7b`、不建 `.v7bk`；根節點不加 `.v7` → 稱號籤、品底小籤、頻率圓點、相剋說明照舊顯示；`tileHTML` 不產生 `.v7c`，斜紋與黃點照舊；名字不可點。
+**（d）v7 關掉**：`E.v7On(duel,'a1')` 為 false → `renderSlot` 走原本那條（黑封套、「？」、「蓋著」），不加 `.v7b`、不建 `.v7bk`；根節點不加 `.v7` → 稱號籤、品底小籤、頻率圓點、相剋說明照舊顯示；`tileHTML` 不產生 `.v7c`，封面上的「−1」、黃點、「壓」照舊；名字不可點。
 
 **（e）要動的**
 
-- `duel.js`：`mount`（根節點加 `.v7`）；`renderSlot`（657，side `e` 還沒揭曉那一支：改畫 `.v7bk`）；新增 `backsHTML(v, sel)`；`renderE`（617：v7 時不填稱號籤與品底小籤、掛 `.v7nb` 的點擊）；新增 `namePop()`／`closeNamePop()`；`tuneDot`（327）與 `renderLeg`（710）v7 時回空字串；`tileHTML`（1014：加 `.v7c`）；`wearMark`（1007：v7 時不畫斜紋與「−1」）。
-- `duel.css`：新增 `.dl.v7` 一段（約 60 行；`mock/inject.mjs` 的 `CSS` 可直接搬）。
+- `duel.js`：`mount`（根節點加 `.v7`；`.v7r` 另外看 `view().rest`）；`renderSlot`（657，side `e` 還沒揭曉那一支：改畫 `.v7bk`）；新增 `backsHTML(v, sel)`（三欄固定、空位、封色）；`renderE`（617：v7 時不填稱號籤與品底小籤、掛 `.v7nb` 的點擊）；新增 `namePop()`／`closeNamePop()`（往上開、掛 `body`、離開對決時要收）；`tuneDot`（327）與 `renderLeg`（710）v7 時回空字串；`tileHTML`（1014：加 `.v7c`）；`wearMark`（1007：v7 時不畫 `.wn`、`.al`、`.pz`，斜紋 `.sk` 照畫）。
+- `duel.css`：新增 `.dl.v7` 一段（約 70 行；`mock/inject.mjs` 的 `CSS` 可直接搬）。
 - `content.js`：`C.v7.ui` 加鍵；`tools/check-content.mjs` 的 `UK` 白名單同步。
 
 **（f）e2e**
 
-- `V1 色背開場`：第 7 位開打 → `.dl.v7` 存在；`.slot.e .v7bk .bk` 的數量＝`view().eBacks.length`；每個 `.nm` 的字依序＝`ZH[eBacks[k].a]`；`.bk.ace` 的數量＝`eBacks.filter(b=>b.ace).length` 而且裡面有「王牌」；`.who` ＝「他・手上三張」；`.slot.e` 裡沒有 `img`、沒有 `data-card`、沒有「？」「蓋著」；`.dl-e .ttl`、`.dl-e .st`、`.hint .tn`、`.trileg` 的 `offsetParent` 都是 null；每個 `.bk` 的框都在 `.slot.e` 的框裡；全部字級 ≥11px。
-- `V3 點名字小框`：點 `.v7nb` → `.v7np` 出現、有稱號與兩個數字、整個在畫面裡、下緣 ≤ 第一張色背上緣；`.v7nb` 的框 ≥40×40；點別處 → 消失。
-- `V4 手牌小標`：每張非王牌 `.tile .v7c .a` ＝`ZH[E.topAttr(view().hand[i])]`、`.n` ＝那一軸的星數；小標中心點 `elementFromPoint` 落在同一張 `.tile`（沒被隔壁蓋住）；沒有 `.sk`；字級 ≥11px。
-- `V0 v7 全關`：同一個種子、`v7:'0'` → 頁面上沒有任何 class 以 `v7` 開頭的元素、`.dl` 沒有 `.v7`、`.slot.e` 有「？」與「蓋著」；跟 `base-*` 底圖逐像素相同（舞台橫條有動畫，只比 y ≥ 舞台下緣的區域）。
+- `V1 色背開場`：第 7 位開打 → `.dl.v7` 存在；`.slot.e .v7bk .bk:not(.none):not(.cut)` 的數量＝`view().eBacks.length`，加上 `.bk.none` 一共三欄；每個 `.nm` 的字依序＝`ZH[eBacks[k].a]`；`.bk.ace` 的數量＝`eBacks.filter(b=>b.ace).length` 而且裡面有「王牌」；`.who` ＝「他・手上三張」；`.v7bk` 的 `aria-label`＝`backsAria` 套出來的字（T12）；`.slot.e` 裡沒有 `img`、沒有 `data-card`、沒有「？」「蓋著」；`.dl-e .ttl`、`.dl-e .st`、`.hint .tn`、`.trileg` 的 `offsetParent` 都是 null；每個 `.bk` 的框都在 `.slot.e` 的框裡；三欄封套的面積 ≥ 他那格的 80%（B3）；全部字級 ≥11px。
+- `V3 點名字小框`：點 `.v7nb` → `.v7np` 出現、有稱號與兩個數字、整個在畫面裡、下緣 ≤ 名字列上緣（往上開，不蓋色背）；`.v7nb` 的框 ≥40×40；「▾」字級 ≥12px；點別處 → 消失；離開對決（`unmount`）後 `body` 底下沒有 `.v7np`。
+- `V4 手牌小標`：每張非王牌 `.tile .v7c .a` ＝`ZH[E.topAttr(view().hand[i])]`、`.n` ＝那一軸的星數；小標中心點 `elementFromPoint` 落在同一張 `.tile`（沒被隔壁蓋住）；字級 ≥11px。
+- `V0 v7 全關`：同一個種子、`v7:'0'` → 頁面上沒有任何 class 以 `v7` 開頭的元素、`.dl` 沒有 `.v7`／`.v7r`、`.slot.e` 有「？」與「蓋著」；跟 `base-*` 底圖逐像素相同（舞台橫條有動畫，只比 y ≥ 舞台下緣的區域）。
+- `V0b v7 全關的其他畫面`（T9）：同一個檔 → 來客畫面、包包、戰利品、挑王牌面板四個畫面都沒有任何 `v7` 開頭的 class；來客一格 `.nc` 的高度跟底圖 `base-…-night-pos7` 一樣；舞台上沒有 `.ds-say.v7s`。
+- `V13d v7 的一趟裡去切磋`（T10）：`v7:'1'` 的檔進切磋 → `.dl` 沒有 `.v7`／`.v7r`、`.slot.e` 是「？」；`ui.js` 三個原本會強制開上場面板的地方（4588、4632、5462）照列上五張送出、不跳面板。
 
 ### b. 打開一張牌：色背底下的詞
 
 **（a）放哪裡、長什麼樣**
 
-打開手上一張牌（`.tile.sel`，屬性鈕跳出來）時，每張色背正下方的 `.wd` 填一個詞；關掉就清空。只跟著打開那張的主打色（最上面那顆屬性鈕 `.ab.top`），點副色照舊直接丟、不加確認。
+打開手上一張牌（`.tile.sel`，屬性鈕跳出來）時，每張封套最下面的 `.wd` 填一個詞；關掉就清空。只跟著打開那張的主打色（最上面那顆屬性鈕 `.ab.top`），點副色照舊直接丟、不加確認。
 
-| 詞 | 什麼時候 | 顏色 |
+顏色只代表「這張出下去對你的結果」，字講原因（r2；裁定 6、7、34）：
+
+| 情形（他那一色還沒丟的每一張） | 詞 | 顏色 |
 |---|---|---|
-| 剋 N | 你的主打色剋他那色，而且那色還沒丟的每一張都剋得動（`sure`）；N＝保底扣多少 | 綠 `#74e08d`（`.wd.g`） |
-| 不一定 | 你剋他那色，但有的剋得動、有的剋不動 | 灰 `#c9c9c9` |
-| 剋不動 | 你剋他那色，但一張都剋不動（他高你 2 星以上） | 灰 |
-| 被剋 | 他那色剋你的主打色 | 紅 `#ff9087`（`.wd.r`） |
-| 同色 | 同一色（比星數） | 灰 |
+| 你剋他，都剋得動 | 剋 −N（N＝最少扣他多少） | 綠 `#74e08d`（`.wd.g`） |
+| 你剋他，有的剋不動 | 不一定 | 灰 `#c9c9c9` |
+| 你剋他，都剋不動（他高你 2 星以上，你會被扣） | 剋不動 | 紅 `#ff9087`（`.wd.r`） |
+| 他剋你，至少一張剋得動你 | 被剋 | 紅 |
+| 他剋你，都剋不動你（你高他 2 星以上） | 擋得住 | 綠 |
+| 同色，都比你小 | 同色贏 | 綠 |
+| 同色，都比你大 | 同色輸 | 紅 |
+| 同色，有大有小或一樣大 | 同色 | 灰 |
+| 封色那一手被封的那一色（不管開哪張、沒開也寫） | 封住 | 灰 |
 
-字級照裁定 5（13／12／11px），`.wd` 寬＝方塊寬、不換行。最擠的情形＝375×548 第 1 手、碳纖維刷拿掉一張、三張底下都是三個字的灰詞（`g-375x548-hand6-cut1-open-longest-words`）：方塊 34px、詞 11px 字距 0＝33px 寬、相鄰兩個詞之間 4px，看得出是三個詞。
+- 字級照裁定 5（13／12／11px），`.wd` 寬＝欄寬、不換行。最擠的情形＝375×548 第 1 手、碳纖維刷拿掉一張、三欄底下是「剋 −10／擋得住／同色輸」（`g-375x548-hand6-cut1-open-longest-words`）：欄寬 34px、詞 11px 字距 0，相鄰兩個詞都隔 2px 以上（自我檢查有這一條）。
+- 三色在封套底色 `#2a2724` 上的對比（算的）：綠 9.0、紅 6.8、灰 9.0（都過 4.5）。
+- 詞的位置試過放在色塊正下方（`.v7bk.wt`，對照用，沒有出圖）：封套中段會被字塞滿、最下面空著；放最下面時三個詞排成一條線，跟旁邊「他・手上三張」那一行靠得近，眼睛從自己那張牌往左掃就看得到。主案放最下面。
+
+實拍的例子（都是真的資料）：
+
+| 圖 | 色背 | 打開的牌 | 詞 |
+|---|---|---|---|
+| `b-…-card1-open` | 王牌冷門／硬蕊／硬蕊 | 經典 5 | 被剋（紅）／剋 −7（綠）／剋 −7（綠） |
+| `b-…-card3-open` | 同上 | 硬蕊 5 | 剋不動（紅）／同色輸（紅）／同色輸（紅）：r1 這張是三個灰詞，看不出這張不能丟 |
+| `b-…-ace-same-color-open` | 冷門／硬蕊／王牌硬蕊（種子 20261107 第 7 位） | 經典 4 | 被剋／剋 −6／剋不動：同色的王牌與一般牌分開算（裁定 34） |
+| `b-…-seal-open` | 經典／王牌冷門（封住）／硬蕊 | 經典 5 | 同色贏／封住／剋 −7 |
+| `d-…-rest3-hand4-open` | 經典／冷門／硬蕊 | 經典 5 | 同色贏／被剋／剋 −7 |
 
 王牌是輔助牌（不比屬性）：打開它不寫詞，跳的是能力框。現行能力框 230px 寬會蓋掉右邊兩張色背（`b-…-ace-open-now`）；v7 時框加 class `.v7n`：左緣對齊你那格、右緣＝畫面右邊 −12，下緣不動往上長，註腳自己一行、「發動」鈕整寬（裁定 13）。實測 375×548：192.5,151.5 170.5×174；390×664：200,233.5 178×174；都不碰色背（色背右緣 179.5／186），上緣在他的聲望條（下緣 143／188）下面。
 
 小標在打開牌時：被打開的那張往上浮 6px、整張露出，小標照舊在左上；它右邊那一疊改露右緣，小標跟著換到右上（`.v7c.r`：`left:auto; right:0`）。
 
-實測（打開第 2 張）：375×548 小標 x 12／48（打開，y 434）／158／194／230；390×664 x 12／47（y 534）／165／200／234。詞：375 第 1 手「被剋／剋 7／剋 7」13px；第 2 手起 12px。
+實測（打開第 2 張）：375×548 小標 x 12／48（打開，y 434）／158／194／230；390×664 x 12／47（y 534）／165／200／234。詞：375 第 1 手 13px；第 2 手起 12px。
 
 **（b）接口**
 
-- `E.hitFloor(duel, {i, attr}, {a: 他那色}, {detail:true})` → `{n, sure, of, hit}`（`duel.js` 閉包裡有 `duel`，直接叫；不要自己算）。`sure` → 「剋 n」；`!sure && hit>0` → 「不一定」；`hit===0`（或回 `null` 而你的色剋他的色）→「剋不動」。
-- 誰剋誰用現成的 `BEATS_OF`。你的主打色＝打開那張的 `E.topAttr`（＝`.ab.top` 的 `data-a`）。
-- 「被剋」那一側現在只看顏色（裁定 7；等引擎補接口再細分，§5-2）。
+- 每一欄的詞：照裁定 34 的算法。`b = view().eBacks[k]`；他那一色還沒丟的公開牌＝`view().eDeck`（每張有 `back`）扣掉 `view().eThrownIds`、`view().eCutIds`，再照 `b.ace` 分王牌／非王牌；每張套 `E.preview(duel, act, {attr: b.a, star, ace: !!b.ace})` 讀 `toE`／`toP`。`act`＝`{i, attr}`（打開的那張與它的主打色）。
+- 請引擎補 `E.backLook(duel, act, back)` → `{of, good, bad, even, minE, maxP}`（§5-2；等引擎）。沒補之前 `duel.js` 自己算，寫成一個函式 `backLook`，日後換成引擎那支只改一行。
+- 只要保底數字時：`E.hitFloor(duel, act, {a: b.a, ace: !!b.ace}, {detail:true})` → `{n, sure, of, hit}`。**一定要帶 `ace`**（r2；M2。r1 這裡寫的是 `{a: 他那色}`，少了 `ace`）。
+- 誰剋誰用現成的 `E.BEATS`（`duel.js` 裡叫 `BEATS_OF`）。你的主打色＝打開那張的 `E.topAttr`（＝`.ab.top` 的 `data-a`）。
+- 封色：`view().eSeal === b.a` → 直接寫「封住」，不算。
 - 打開的是休息中的牌：不會發生（點不開）。打開的是王牌：不寫詞。
 
-**（c）新字**：`backHit`、`backMiss`、`backMaybe`、`backLose`、`backSame`。
+**（c）新字**：`backHit`、`backMiss`、`backMaybe`、`backLose`、`backHold`、`backSame`、`backSameWin`、`backSameLose`、`backSeal`。
 
 **（d）v7 關掉**：沒有 `.v7bk` 就沒有 `.wd`；`handTap`／`popHTML` 不呼叫 `renderBackWords`。能力框不加 `.v7n`（照舊 230 寬）。
 
 **（e）要動的**
 
-- `duel.js`：新增 `backWord(sel, back)`、`renderBackWords()`；在選牌改變的三個地方叫它：`handTap`（打開／換一張／關掉）、`api.select`、`renderAll`；`layoutHand`（1198：算出每張露左緣還是右緣，給 `.v7c.r`／`.v7r.r`）；`openApex`（872：v7 時加 `.v7n`、改算 left／width）。
-- `duel.css`：`.wd`、`.v7c.r`、`.apx-box.v7n`。
+- `duel.js`：新增 `backLook(act, back)`、`backWord(sel, back, seal)`、`renderBackWords()`；在選牌改變的三個地方叫它：`handTap`（打開／換一張／關掉）、`api.select`、`renderAll`；`layoutHand`（1198：算出每張露左緣還是右緣，給 `.v7c.r`／`.v7r.r`）；`openApex`（872：v7 時加 `.v7n`、改算 left／width）。
+- `duel.css`：`.wd`、`.wd.g`、`.wd.r`、`.bk.seal`、`.v7c.r`、`.apx-box.v7n`。
 
 **（f）e2e**
 
-- `V2 色背底下的詞`：逐張打開手牌 → 每個 `.wd` 的字＝用 `E.hitFloor`＋`BEATS_OF` 算出來的那個詞（測試自己算一遍比對）；「剋 N」的 N＝`hitFloor(…).n`；`select(null)` 之後每個 `.wd` 是空字串；相鄰 `.wd` 的框水平間距 ≥2px、都在 `.slot.e` 裡；點副色的屬性鈕 → 直接進揭曉（`api.waiting()`），中間沒有確認框。
-- `V6 王牌能力框`：打開王牌 → `.apx-box.v7n` 的左緣 ≥ `.v7bk` 的右緣（不重疊）、上緣 ≥ `.dl-e` 下緣、「發動」鈕高 ≥44；所有 `.wd` 是空的。
+- `V2 色背底下的詞`：固定種子 20261107 第 7 位（色背有一張王牌跟一張一般牌同色，T4）。逐張打開手牌 → 每個 `.wd` 的字與 class（`g`／`r`／沒有）＝測試自己照裁定 34 用 `E.preview` 算出來的那一個；「剋 −N」的 N 在王牌以外的欄要等於 `E.hitFloor(duel, act, {a, ace:false}, {detail:true}).n`；王牌那一欄與同色的一般欄的詞不一樣（這個種子是「剋不動」與「剋 −6」）；`select(null)` 之後每個 `.wd` 是空字串；相鄰 `.wd` 的框水平間距 ≥2px、都在 `.slot.e` 裡；點副色的屬性鈕 → 直接進揭曉（`api.waiting()`），中間沒有確認框。
+- `V2b 封色那一手`（T3）：王牌 Exodus（`aceId:'bob marley & the wailers|exodus'`），第 1 手發動調暗燈光、丟一張 → 第 2 手 `view().eSeal` 有值 → 那一色的欄有 `.bk.seal`、`.wd` ＝「封住」（沒開牌時就有）；逐張打開手牌，那一欄永遠是「封住」；`aria-label` 含「（封住）」；再下一手 `eSeal` 是 null → 沒有 `.bk.seal`。
+- `V6 王牌能力框`：打開王牌 → `.apx-box.v7n` 的左緣 ≥ `.v7bk` 的右緣（不重疊）、上緣 ≥ `.dl-e` 下緣、「發動」鈕高 ≥44；所有沒被封的 `.wd` 是空的。
 
 ### c. 第二手起：休息中的牌
 
 **（a）放哪裡、長什麼樣**
 
-上場五張的場（第 6 位起），丟出去的那張在「點一下繼續」之後回到手牌原位（位置不動、不補牌），變淡、掛籤。
+上場五張的場（第 6 位起），丟出去的那張在「點一下繼續」之後回到手牌原位（位置不動、不補牌），壓暗、掛籤（r2；裁定 11、12、36）。
 
 ```html
-<button class="tile v7rest" data-i="1" aria-disabled="true" aria-label="Ambient 1，休息 3 手">
+<button class="tile v7rest" data-i="4" aria-disabled="true" aria-label="Cookin'，休息 3 手">
   <span class="cvw"><span class="cv">…封面…</span></span>
   <span class="v7c" aria-hidden="true">…</span>
-  <span class="v7r" aria-hidden="true"><b class="a">休息</b><b class="n">3</b></span>
+  <span class="v7r h" aria-hidden="true">休息<b>3</b></span>
 </button>
 ```
 
-- `.tile.v7rest .cv`：`opacity:.4; filter:grayscale(.75)`，底下墊白；`.v7c` `opacity:.6`。
-- `.v7r`：24×29px，貼封面**左下**角（露右緣的那一疊貼右下，`.v7r.r`）；上「休息」灰底（`#555`）白字 11px／14px，下數字白底黑字 14px／15px。數字＝還要休息幾手，每手 −1，到 0 整張恢復。
-- 點它：不打開、不出屬性鈕，整張左右抖一下（現成的 `DipLabFx.shake(el, 2, 160)`；減少動態時改成籤閃一下）。按住看唱片資訊照舊可以。
+- `.dl.v7r .tile.v7rest .cv`：`filter:grayscale(1) brightness(.5)`（不墊白、不調透明度；淺色封面也會明顯變暗）。小標 `.v7c` 不變淡。休息中的牌不畫斜紋（`.sk` `display:none`）。
+- 休息籤，看每張露出的寬（`layoutHand` 算出來的間距 `dx`）：
+  - `dx ≥ 36`（五張手牌）：橫籤 `.v7r.h`，貼著封面下緣、寬＝`floor(dx)`、高 16px，底 `#3d3d3d`（白字對比 10.9）、「休息」11px＋數字 12px 等寬。露右緣的那一疊貼右下（`.v7r.h.r`）。
+  - `dx < 36`（六張手牌）：兩行小籤 `.v7r`，24×29，貼封面左下：上「休息」灰底白字 11px／14px，下數字白底 14px／15px。
+  - 數字＝還要休息幾手，每手 −1，到 0 整張恢復。
+- 揭曉停住的那一段（丟出去、還沒點繼續）：那張加 `.v7out`（`visibility:hidden`），**不加 `.gone`**，`layoutHand` 照樣把它算進張數，其餘的牌一張都不動；點繼續後它在原地變成 `.v7rest`。
+- 點休息中的牌：不打開、不出屬性鈕，整張左右抖一下（現成的 `DipLabFx.shake(el, 2, 160)`；減少動態時改成籤閃一下）。按住看唱片資訊照舊可以。
 - 排法不變：休息中的牌照樣佔一格、照樣疊在原來的順序裡（店主規則：位置固定）。
 
-實測（第 2 手、第 5 張在休息）：375×548 籤 179,509 24×29；390×664 160,623 24×29。第 3 手兩張在休息、第 4 手三張在休息見 d。休息 2 手的版本（`rest.n=2`）同一套畫法，只是數字最大 2，第 4 手只有兩張在休息（`c-…-rest2-*`、`d-…-rest2-*`）。
+實測：
+
+| | 375×548（封面 86，每張露 42px） | 390×664（封面 103，每張露 37px） |
+|---|---|---|
+| 第 2 手、第 5 張在休息 | 橫籤 179,522 41×16 | 160,636 37×16 |
+| 第 4 手三張在休息（休息 3 手） | 橫籤 x 54／96／179，y 522，各 41×16 | x 49／86／160，y 636，各 37×16 |
+| 揭曉停住時其餘四張的 x（丟第 1 張） | 現行算法 12／54／96／137（各往左一格）→ r2 54／96／137／179（沒動） | 現行 12／49／86／123 → r2 49／86／123／160 |
+| 六張手牌、一張在休息 | 兩行小籤 45,509 24×29（每張露 33.5px） | 42,623 24×29（露 29.5px） |
+
+休息 2 手的版本（`rest.n=2`）同一套畫法，只是數字最大 2，第 4 手只有兩張在休息（`c-…-rest2-*`、`d-…-rest2-*`）。主線裁定先維持 3 手，兩種都拍了。
 
 **（b）接口**
 
 - `view().rest`（跟 `hand` 等長；0＝可以出）與 `view().restN`。沒有這個欄位＝這一場不休息（前五位、b2 沒開）。
 - 事件 `{t:'rest', i, n, back, rest}`：`play()` 收到它時不播抽牌動畫（這種場沒有 `draw` 事件）；休息表在「點一下繼續」之後才套到手牌上（裁定 12）。
 - `E.isLegal` 已經擋掉休息中的格子；畫面另外在 `handTap` 先擋（抖一下），不要等引擎回不合法。
+- 打到一半重新整理：`view().rest`、`view().eBacks` 都是從存下來的對決狀態算的，重新掛上畫面時照 `view()` 重畫就對（e2e `V5c`）。
 
-**（c）新字**：`restTag`（籤上的「休息」）；讀屏用現成的 `C.v7.ui.rest`「休息 {n} 手」。第一次有牌休息時老闆的一次性小提示 `tipRest`「放過的唱片休息 {n} 手，到了就回來。」（裁定 31；{n}＝`view().restN`），指著那張變淡的牌，5 秒、不擋點擊。
+**（c）新字**：`restTag`（籤上的「休息」）；讀屏用現成的 `C.v7.ui.rest`「休息 {n} 手」。第一次有牌休息時老闆的一次性小提示 `tipRest`「丟過的唱片休息 {n} 手，到了就回來。」（裁定 31；{n}＝`view().restN`），指著那張壓暗的牌，5 秒、不擋點擊。
 
-**（d）v7 關掉**：`view().rest` 不是陣列 → 不加 `.v7rest`、不建 `.v7r`，`play()` 照舊等 `draw` 事件補牌。
+**（d）v7 關掉**：`view().rest` 不是陣列 → 根節點不加 `.v7r`、不加 `.v7rest`／`.v7out`、不建 `.v7r`，丟出去的那張照舊 `.gone`、`play()` 照舊等 `draw` 事件補牌。
 
 **（e）要動的**
 
-- `duel.js`：`tileHTML`（`rest[i] > 0` → `.v7rest`＋`.v7r`＋`aria-disabled`）；`handTap`（休息中 → `shakeTile(i)`、return）；`play`（1708：處理 `rest` 事件、不等 `draw`）；`handStart`（1836：換手時重畫休息數）；`layoutHand`（給 `.v7r.r`）；自動出牌 `autoplay` 不用改（走 `E.legalActions`）；`handStart` 換手後第一次有 `rest[i] > 0` 就送 `hint('tip_rest', ['card-' + i])`（照 `oneTimeTips` 的寫法，`save.seen.tip_rest`）。
+- `duel.js`：`mount`／`renderAll`（`Array.isArray(view().rest)` → 根節點 `.v7r`）；`tileHTML`（`rest[i] > 0` → `.v7rest`＋休息籤＋`aria-disabled`；`aria-label` 接「，休息 n 手」）；`handTap`（休息中 → `shakeTile(i)`、return）；`play`（1708：`.v7r` 的場丟出去的那張加 `.v7out` 不加 `.gone`；處理 `rest` 事件、不等 `draw`）；`layoutHand`（1198，約 1201 那一行濾 `.gone`：`.v7out` 不濾；算出 `dx` 決定橫籤或兩行、給 `.r`）；`handStart`（1836：換手時把 `.v7out` 換成 `.v7rest`、重畫休息數）；自動出牌 `autoplay` 不用改（走 `E.legalActions`）；`handStart` 換手後第一次有 `rest[i] > 0` 就送 `hint('tip_rest', ['card-' + i])`（照 `oneTimeTips` 的寫法，`save.seen.tip_rest`；同一時間只留一則提示，見 f 的 `V5b`）。
 - `ui.js`：開對決前把 `C.v7.ui.tipRest`（代入 n）併進 `C.coachTips.tip_rest`（2497 `tip_gearDebuff` 的先例；`check-content` 鎖的是 content 檔裡那十把，執行時併進去的不受影響）。
-- `duel.css`：`.tile.v7rest`、`.v7r`。
+- `duel.css`：`.dl.v7r .tile.v7rest`、`.v7r`、`.v7r.h`、`.tile.v7out`（全部掛 `.dl.v7r` 底下，不掛 `.dl.v7`）。
 
 **（f）e2e**
 
-- `V5 休息`：第 7 位開打，記下每張 `.tile` 的 x；丟一手、點繼續 → `.tile.v7rest` 的數量＝`view().rest.filter(n=>n>0).length`，而且就是剛丟的那一格；`.v7r .n` 的字＝`String(view().rest[i])`；每張 `.tile` 的 x 跟開場時差 ≤0.5px（位置沒動）；手牌張數沒變；點休息中的那張 → 沒有 `.pop .ab`、`view().n` 沒變、那張有抖的 class；再打兩手，每手數字 −1，到 0 那張的 `.v7rest` 拿掉。`C.v7.rest.n=2` 再跑一遍：數字最大 2。第 3 位（不是上場五張的場）：整場沒有 `.v7rest`，照舊補牌。
-- `V5b 第一次休息的小提示`：`seen.tip_rest` 沒記、第 6 位開打、丟第一手、點繼續 → `#tutTip .tut-tip` 的字＝`C.v7.ui.tipRest` 代入 `restN`、不擋點擊（這時直接點另一張牌打得開）；再開一場 → 不再出現。
+- `V5 休息`：第 7 位開打，記下每張 `.tile` 的 x；丟一手 → **揭曉停住時**（`api.waiting()` 是 true）每張沒丟的 `.tile` 的 x 跟開場差 ≤0.5px、丟的那張是 `.v7out` 不是 `.gone`（T1，M7）；點繼續 → `.tile.v7rest` 的數量＝`view().rest.filter(n=>n>0).length`，而且就是剛丟的那一格；籤上的數字＝`String(view().rest[i])`；那張 `.tile` 的 `aria-label` 含 `C.v7.ui.rest` 代入 n 的字（T12）；每張 `.tile` 的 x 跟開場時差 ≤0.5px；手牌張數沒變；`.tile.v7rest .cv` 的 `filter` 含 `brightness`、`.tile.v7rest .v7c` 的 `opacity` 是 1；點休息中的那張 → 沒有 `.pop .ab`、`view().n` 沒變、那張有抖的 class；再打兩手，每手數字 −1，到 0 那張的 `.v7rest` 拿掉。`C.v7.rest.n=2` 再跑一遍：數字最大 2。第 3 位（不是上場五張的場）：整場沒有 `.v7rest`、`.dl` 沒有 `.v7r`，照舊補牌。
+- `V5b 第一次休息的小提示`：`seen.tip_rest` 沒記、第 6 位開打、丟第一手、點繼續 → `#tutTip .tut-tip` 的字＝`C.v7.ui.tipRest` 代入 `restN`、不擋點擊（這時直接點另一張牌打得開）；這時畫面上最多一則提示：老闆的舞台泡泡（`.ds-say.owner`）、翻面第一次那句的吐司、`#tutTip` 三樣同時可見的數量 ≤1（T11）；再開一場 → 不再出現。
+- `V5c 打到一半重新整理`（T2）：第 7 位打完兩手（兩張在休息、他剩兩張色背）→ `page.reload()` → 回到同一場：`view().rest` 跟重新整理前一樣、`.tile.v7rest` 與籤上的數字照舊、`.v7bk .bk:not(.none)` 是兩欄＋一個空位、`.who` ＝「他・手上兩張」、`.dl` 有 `.v7` 與 `.v7r`。
+- `V5d 只開一部分規則`（N11）：種檔 `v7:'b2,b3'`、第 7 位 → `.dl` 有 `.v7r` 沒有 `.v7`；丟一手、點繼續 → 休息籤看得到（`offsetParent` 不是 null、字級 ≥11px）、封面有壓暗；沒有 `.v7c`、沒有 `.v7bk`；聽膩的牌照現行畫斜紋與「−1」。
 
 ### d. 第四手：最擠的時候
 
 **（a）長什麼樣**
 
-休息 3 手時，第 4 手是最擠的：五張裡三張在休息（籤 1、2、3 各一），只剩兩張可出＋王牌。實測 375×548（封面 86，每張露 42px）：可出的兩張是全彩＋小標，休息的三張是淡的＋小標變淡＋左下籤；籤 x 54／96／179（y 509），三顆籤之間隔著可出的牌，不會連成一片。打開一張可出的牌時（`d-…-hand4-open`）：右邊那疊的小標與籤一起換到右側（x 116／158／241），打開的那張完整、屬性鈕照舊在上面。
+休息 3 手時，第 4 手是最擠的：五張裡三張在休息（籤 1、2、3 各一），只剩兩張可出＋王牌。r2 的畫法（裁定 11）：休息的三張壓暗（灰階、亮度一半）＋小標照常亮著＋下緣橫籤「休息 2」「休息 3」「休息 1」；可出的兩張全彩。假畫面刻意排成最壞情況：最右邊整張露出來、畫面上最大的那張是白底封面的 Cookin'（在休息），旁邊淺色的 Ambient 1 可以出；r1 的刷白在這兩張上幾乎一樣淡，r2 白底封面壓成中灰、線條還在，跟旁邊亮的那張分得出來（`d-…-rest3-hand4`）。打開一張可出的牌時（`d-…-rest3-hand4-open`）：右邊那疊的小標與籤一起換到右側，打開的那張完整、屬性鈕照舊在上面。
 
-看得懂的依據：可出／不可出靠三樣東西同時區分（全彩 vs 變淡、有沒有灰籤、點了有沒有反應），不是只靠顏色。
+看得懂的依據：可出／不可出靠三樣東西同時區分（亮 vs 壓暗、有沒有「休息 n」的籤、點了有沒有反應），前兩樣不用點就看得到。
+
+橫籤跟兩行小籤的對照拍在 `d-…-rest3-hand4-tag-two-lines`（同一手、強制用兩行）：兩行小籤在 86px 高的封面上只佔左下 24×29，三顆散在三張牌的角落；橫籤是一整條、三條連成一排，一眼看得出哪三張在休息。主案用橫籤。
 
 休息 2 手時第 4 手只有兩張在休息、三張可出（`d-…-rest2-hand4`），比較鬆。這也是「休息幾手」這題給店主看圖時最直接的差別。
 
 **（b）–（e）** 同 c。
 
-**（f）e2e**：`V5` 裡加一段：打到第 4 手 → 可出的 `.tile:not(.v7rest):not(.ace)` 數量＝`5 − 休息中的數量`、至少 1；每顆 `.v7r` 與每顆 `.v7c` 的中心點 `elementFromPoint` 都落在自己那張 `.tile`（沒有被隔壁蓋住）；375×548 上最下面一顆籤的下緣 ≤548。
+**（f）e2e**：`V5` 裡加一段：打到第 4 手 → 可出的 `.tile:not(.v7rest):not(.ace)` 數量＝`5 − 休息中的數量`、至少 1；每顆休息籤與每顆 `.v7c` 的中心點 `elementFromPoint` 都落在自己那張 `.tile`（沒有被隔壁蓋住）；五張手牌時休息籤是 `.v7r.h`、寬 ≥36px、高 16px；375×548 上最下面一顆籤的下緣 ≤548。
 
 ### e. 揭曉後的結果句
 
 **（a）放哪裡、長什麼樣**
 
-結果框 `.callout` 的結構不動（`.l1` 一句話、`.l2` 數字＋補充句 `.nt`、`.l3` 第三行、`.l4`「點一下繼續 ▼」），只改裡面寫什麼：
+結果框 `.callout` 的結構不動（`.l1` 一句話、`.l2` 數字＋補充句 `.nt`、`.l3` 第三行、`.l4`「點一下繼續 ▼」），只改裡面寫什麼（r2；裁定 23）：
 
 | 情形 | 第一行 `.l1` | 第三行 `.l3` | 截圖 |
 |---|---|---|---|
 | 提示有指顏色、他照實出、你剋中 | 讀對了。經典剋硬蕊，命中！ | 他照實出。 | `e-…-result-read-right` |
 | 提示沒指顏色（不露口風），你剋中 | 經典剋硬蕊，命中！（不加「讀對了。」） | （沒有） | `e-…-result-no-clue` |
-| 他照你上一手的應付方式出，你剋中（通常同時翻面） | 經典剋硬蕊，命中！ | 他想抓你上一手，被你閃掉了。 | `e-…-result-dodge-flip` |
-| 上一列＋大場面 | 同上 | 同上，框裡左下多一顆章「看穿」 | `e-…-result-big-moment` |
+| 他照你上一手的應付方式出但老實出（`why:'readHonest'`），你剋中 | 照上兩列（有線索才加「讀對了。」） | 他照實出。（照舊，不出新句、不翻面） | 同第一列 |
+| 他想抓你上一手而唬人（`why:'read'`），你剋中；提示沒明指（約兩成） | 經典剋硬蕊，命中！ | 他想抓你上一手，被你看穿了。（`readDodge`） | `e-…-result-caught-flip` |
+| 同上；提示明指、第一行是現成的看穿句（約八成） | 你看穿了！他出的是硬蕊。 | 他想抓你上一手。（`readWhy`） | `e-…-result-caught-flip-saw` |
+| 上一列＋大場面 | 同上 | 同上，框的左下角多一顆章「看穿」 | `e-…-result-big-moment` |
+
+後三列一定同時有翻面的金字（條件相同）。兩成／八成＝評審實測 800 場：`read` 而你剋中 183 手，全部 `bluff:true`，其中 146 手第一行是現成的看穿句。
 
 翻面發動：沿用現成的（結果框第二行的金字「翻面！再發動一次」、王牌格下面的籤亮起來、第一次成立時老闆那句、吐司），一個字、一個元素都不加。
 
-大場面的章 `.v7big`（裁定 25）：`<span class="v7big" aria-hidden="true">看穿</span>` 掛在 `.dl-t`（不是掛在結果框裡：框的層級比封面下那行字低），`position:absolute; z-index:8; pointer-events:none`，紅字紅框白底 12px／15px 高，位置＝結果框內左下角、跟「點一下繼續」同一行（那一行左半本來是空的）。跟結果框同時出現、同時收。讀屏：把字接在結果框現成的 `aria-live` 那句後面。
+大場面的章 `.v7big`（裁定 25）：`<span class="v7big" aria-hidden="true">看穿</span>` 掛在 `.dl-t`（不是掛在結果框裡：框的層級比封面下那行字低），`position:absolute; z-index:8; pointer-events:none`，紅字（`#c11628`，白底上對比 6.2）紅框 1.5px 白底，**14px 粗體、行高 17、合計 20px 高**，轉 −2°。出現：演現成 `Fx.stamp` 開頭那 300ms（2.4 倍 → .92 → 1 倍）＋`Fx.flash` 一次，演完停住；減少動態時直接出現。跟結果框同時收。讀屏：把字接在結果框現成的 `aria-live` 那句後面。
 
-結果框放不下（裁定 24）：照現成的 `placeCallout` 算完（先往上挪到封面下緣、再收行距）還超出牌桌 >4px 時，結果框加 class `.v7x`，補充句（配件、品味、底氣那一行）`display:none`，翻面的金字與第三行留著。
+位置（r2 量出來的三段，裁定 25）：
+
+1. 預設：結果框內左下角（左 +5px、下緣離框底 2px），跟「點一下繼續」同一行。
+2. 會壓到第三行的字（章的框跟第三行文字實際的範圍相交）：往下滑到章的上緣貼著第三行的下緣。章壓在結果框的下框線上、往外掛幾 px。
+3. 滑下去以後下緣會低於「你」那一列的上緣：章改成不轉、行高 14（`.v7big.s`，17px 高），再照 1、2 擺一次。
+
+實測（章的框；「蓋到字」＝章跟結果框每一行文字範圍相交的面積）：
+
+| 章 × 第三行 | 375×548 | 390×664 |
+|---|---|---|
+| 「看穿」×「他想抓你上一手。」（8 個字） | 第 1 段：124.9,383.9 41.5×20.4；蓋到字 0；離「你」那一列 3.6px | 第 1 段：107.4,473.1 41.5×20.4；0；9.5px |
+| 「打穿王牌」×「他想抓你上一手，被你看穿了。」（14 個字，最擠） | 留在框裡會蓋到第三行 57×11px → 第 3 段：125.5,389.9 71.6×16；蓋到字 0；超出框底 1px；離「你」那一列 2.1px | 留在框裡會蓋 37×11px → 第 2 段：107.4,479.1 72.2×21.5；0；超出框底 6.5px；離「你」那一列 2.4px |
+| 「翻盤」× 同一句 | 第 3 段：125.5,389.9 40.8×16；0；2.1px | 第 2 段：107.4,479.1 41.5×20.4；0；3.5px |
+
+結果框放不下（裁定 24）：照現成的 `placeCallout` 算完（先往上挪到封面下緣、再收行距）還超出牌桌 >4px 時，先加 `.v7x1`（補充句 `.nt` 不折行、`text-overflow:ellipsis`），量過 ≤4px 就停；還超過才換成 `.v7x`（補充句 `display:none`）。翻面的金字與第三行都留著。
 
 實測：
 
@@ -375,33 +447,35 @@ e2e 建議開新檔 `tests/e2e-v7.mjs`（寫法照 `e2e-lineup.mjs`：`record(�
 |---|---|---|
 | 讀對了＋他照實出 | 框 120.5,311 198×92.9（收行距後超 2px，跟現行一樣）；l1 12px、數字 19px、l3 11px | 103,393 252×101.3，沒超 |
 | 沒線索 | 高 88，沒超 | 高 84 |
-| 新句＋翻面 | 補充句折兩行時高 106、超 15px → `.v7x` 之後 120.5,312 198×89.8，沒超；新句 127.5,368.8 184×14 11px | 103,397 252×97.1（收行距就放得下，補充句照留）；新句 12px |
-| 章 | 126.5,381.8 36.4×17，12px | 109,475.1 36.4×17 |
+| 新句＋翻面（三句補充句） | 補充句折兩行時超 15px → `.v7x1` 之後 120.5,311 198×93.9，超 3px（用這個）；補充句一行「重量盤：+1 星・品味：多扣 2・他的底…」；新句 127.5,374.9 184×14 11px | 103,397 252×97.1（收行距就放得下，補充句兩行照留）；新句 12px |
+| 同上、整行收（對照） | `.v7x`：高 90，超 0 | 不需要 |
 
 現行就有的小字（不是這一棒加的）：補充句 `.nt` 與翻面金字 10px、「點一下繼續」10px。見 §4。
 
 **（b）接口**
 
-- `clashText(c, T, hints, U)`（`duel.js` 238；`DipLabDuel._fmt.clashText` 有匯出）吃的 clash 事件欄位都是現成的：`c.kind`（`counter`＝你剋中）、`c.why`（`read`／`readHonest`＝他照你上一手的應付方式出）、`c.hint.kind`（`one` 明指／`half` 半指／`none` 不露）、`c.bluff`、`c.enc`（翻面，a4 的場多 `via`、`plus`）。
+- `clashText(c, T, hints, U)`（`duel.js` 238；`DipLabDuel._fmt.clashText` 有匯出）吃的 clash 事件欄位都是現成的：`c.kind`（`counter`＝你剋中）、`c.why`（`read`＝他想抓你上一手而唬人；`readHonest`＝同一個念頭但老實出）、`c.hint.kind`（`one` 明指／`half` 半指／`none` 不露）、`c.bluff`、`c.enc`（翻面，a4 的場多 `via`、`plus`）。
 - 有線索＝`c.hint` 存在而且 `kind !== 'none'`。
+- 新句：`c.why === 'read' && c.kind === 'counter'`（只有這一個條件；`readHonest` 不算）。第一行是不是看穿句＝`clashText` 自己知道（它剛組完 `l1`，用的是 `seeThroughPlain` 那一支就是）。
 - 大場面：`ct.saw`（看穿，現成）；翻盤＝這一手之前 `pHp/pMax < eHp/eMax`、之後 `>`（`view()` 前後兩份都在 `play()` 手上）；打穿王牌＝`c.eAce && c.kind === 'counter'`；品味勝出＝`over` 而且贏。
 - 六手比聲望條贏的收尾：現成的大章已經會出（`result.by === 'rounds'`，標題 `roundsOut`）；v7 的場改成贏的時候標題用 `koWin`「品味勝出」、副標照舊寫比數（兩句都是現成的字）。打到 0 的那一手只出現成的大章，不另外蓋小章（一手最多一個）。
 
-**（c）新字**：`readDodge`、`bigTurn`、`bigSaw`、`bigAce`。
+**（c）新字**：`readDodge`、`readWhy`、`bigTurn`、`bigSaw`、`bigAce`。
 
-**（d）v7 關掉**：`clashText` 多一個參數 `o`（`{v7:true}` 由 `duel.v7` 決定），沒給＝逐字舊算法（剋中一律加「讀對了。」、沒有新句）；不建 `.v7big`；`placeCallout` 不加 `.v7x`。
+**（d）v7 關掉**：`clashText` 多一個參數 `o`（`{v7:true}` 由 `duel.v7` 決定），沒給＝逐字舊算法（剋中一律加「讀對了。」、沒有新句）；不建 `.v7big`；`placeCallout` 不加 `.v7x1`／`.v7x`。
 
 **（e）要動的**
 
-- `duel.js`：`clashText`（238；`readRight` 那一行加「有線索」條件、加 `readDodge` 那一支）；`showCallout`（1583；傳 `o`、蓋章）；`placeCallout`（1607；`.v7x`）；`hideCallout`（收章）；`play`（算大場面；1883 那一段的標題）；`oneTimeTips` 不用動（`tip_hit` 在 a4 的場自己不會跳）。
-- `duel.css`：`.v7big`、`.callout.v7x .l2 .nt .ns:not(.enc){display:none}`。
-- `recap.js`（本場紀錄）：新句照 `clashText` 回的 `l3` 寫，不另外改。
+- `duel.js`：`clashText`（238；`readRight` 那一行加「有線索」條件、加新句那一支：`o.v7 && c.kind==='counter' && c.why==='read'` → 第一行是看穿句用 `readWhy`，否則 `readDodge`）；`showCallout`（1583；傳 `o`、蓋章、照三段擺）；`placeCallout`（1607；`.v7x1` → `.v7x`）；`hideCallout`（收章）；`play`（算大場面；1883 那一段的標題）；`oneTimeTips` 不用動（`tip_hit` 在 a4 的場自己不會跳）。
+- `fx.js`：`stamp` 開頭那 300ms 的關鍵影格抽成一支可以套在現成元素上的小函式（例 `Fx.stampIn(el)`，回 Promise、看 `reducedMotion()`），`stamp` 自己也改叫它，數字只留一份。
+- `duel.css`：`.v7big`、`.v7big.s`、`.callout.v7x1 .l2 .nt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}`、`.callout.v7x .l2 .nt .ns:not(.enc){display:none}`。
+- `recap.js`（本場紀錄）：新句照 `clashText` 回的 `l3` 寫、補充句寫全文，不另外改。
 
 **（f）e2e**
 
-- `V7 結果句`（用 `DipLabDuel._fmt.clashText` 直接餵 clash 物件，三組）：`{kind:'counter', hint:{attr,kind:'none'}}`＋`{v7:true}` → `l1` 不含「讀對了。」；`{kind:'counter', hint:{attr,kind:'one'}, bluff:false}`＋`{v7:true}` → `l1` 以「讀對了。」開頭、`l3`＝「他照實出。」；`{kind:'counter', why:'read', hint:{…}}`＋`{v7:true}` → `l3`＝`C.v7.ui.readDodge`；三組不帶 `o` → 跟現在的輸出逐字相同。
-- `V8 大場面`：把對決帶到「他唬人、你看穿」的一手 → `.dl-t .v7big` 一顆、字＝「看穿」、框在 `.callout` 的框裡、不蓋到 `.l4`（兩個框不相交）；`api.waiting()` 仍是 true；點一下 → 回到選牌、`.v7big` 不在了。
-- `V9 結果框放得下`：375×548，一手同時有三句補充句＋翻面＋新句 → `.callout` 下緣 ≤ `.dl-t` 下緣＋4；`.callout .enc` 與 `.l3` 看得到；`.callout` 不蓋到 `.dl-p .nmrow`。
+- `V7 結果句`（用 `DipLabDuel._fmt.clashText` 直接餵 clash 物件，五組；T5）：(1) `{kind:'counter', hint:{attr,kind:'none'}}`＋`{v7:true}` → `l1` 不含「讀對了。」；(2) `{kind:'counter', hint:{attr,kind:'one'}, bluff:false}`＋`{v7:true}` → `l1` 以「讀對了。」開頭、`l3`＝「他照實出。」；(3) `{kind:'counter', why:'readHonest', bluff:false, hint:{…}}`＋`{v7:true}` → `l3` 仍是「他照實出。」，不含「看穿」；(4) `{kind:'counter', why:'read', bluff:true, hint:{attr,kind:'one'}}`＋`{v7:true}` → `l1` 是現成的看穿句、`l3`＝`C.v7.ui.readWhy`；(5) `{kind:'counter', why:'read', bluff:true, hint:{attr,kind:'none'}}`＋`{v7:true}` → `l3`＝`C.v7.ui.readDodge`；(4)(5) 的 `l1＋l3` 裡「看穿」各出現一次。五組不帶 `o` → 跟現在的輸出逐字相同。
+- `V8 大場面`：把對決帶到「他唬人、你看穿」的一手 → `.dl-t .v7big` 一顆、字＝「看穿」、`font-size` 14px、高 ≥16px；章的框跟 `.callout` 裡每一行文字的範圍（`Range.getBoundingClientRect`）都不相交、下緣 ≤「你」那一列第一個元素的上緣；`api.waiting()` 仍是 true，過 3 秒章還在；點一下 → 回到選牌、`.v7big` 不在了。375×548 另外直接叫 `showCallout` 餵「打穿王牌」＋14 個字的第三行 → 同樣不相交（M4）。六手比聲望條贏的那一場：收尾大章的標題＝`duelText.koWin`（T12）。
+- `V9 結果框放得下`：375×548，一手同時有三句補充句＋翻面＋新句 → `.callout` 有 `.v7x1`、`.nt` 只有一行（高 ≤13px）而且看得到、`.callout` 下緣 ≤ `.dl-t` 下緣＋4；`.callout .enc` 與 `.l3` 看得到；`.callout` 不蓋到 `.dl-p .nmrow`；本場紀錄裡那一手的補充句是全文。
 
 ### f. 他只剩兩張、一張
 
