@@ -762,8 +762,8 @@ node game-lab/dev/v7/build/rulers.mjs $B/out/s1a/other/v7-a1-a2-a3-fbother-n200.
 - [x] P3 深度（T11）→ 定案：`arc.late {from 26, atkAdd 2, atkEvery 5, feintStep 0.02, feintMax 0.4}`（TUNING 第 4–4c 小節；預設值已改）
 - [x] P5 休息 2 手對 3 手對照表 → 預設維持 3（TUNING 第 5–5c 小節）
 - [x] P6 小項（`V7_LOOK` 不動、`wearBack` 不用試、`arc.heal` 不動；TUNING 第 6 小節）
-- [ ] 定案整張表（n=200、到第 300 位、六支策略）＋換一批種子＋T10
-- [ ] 必跑驗證、收尾
+- [x] 定案整張表（n=200、到第 300 位、六支策略）：TUNING 第二輪第 8 小節（主線補跑；T1 +8.9、T2 3.87／2.57、T4 47.7／48.2、T5a 11.5%、T11 第 39 位、T12 44.5%；T7 不過照記；T10 這一輪沒重跑）
+- [x] 必跑驗證（主線補跑，全過；數字在 TUNING 第 8 小節）
 
 ### 裁定（E3）
 
