@@ -430,7 +430,7 @@ export function install(css) {
     const XU = (C.assist && C.assist.ui) || {}, G = E.aceGrowView(C, id, 0, r.v7), A = E.v7AbilityOf(C, id, 1, r.v7);
     const lv = sh.querySelector('.apx-lv'), enc = sh.querySelector('.apx-enc'), before = { lv: lv && lv.textContent, enc: enc && enc.textContent };
     const t = G.max ? XU.lvMax : String(XU.lvLine || '').replace('{xp}', G.xp).replace('{next}', G.next).replace('{text}', G.nextKind === 'encN' ? String(XU.lvEncN || '').replace('{n}', G.nextN) : G.nextKind === 'encore' ? XU.lvEnc : (G.nextText || ''));
-    if (lv) { const pre = (lv.textContent || '').split('立功')[0]; lv.textContent = pre + t; }
+    if (lv) { const tn = [...lv.childNodes].reverse().find(n => n.nodeType === 3 && /立功|滿級/.test(n.nodeValue)); if (tn) tn.nodeValue = tn.nodeValue.replace(/(\s*)(立功|已滿級)[\s\S]*$/, '$1' + t); else { const pre = (lv.textContent || '').split('立功')[0]; lv.textContent = pre + t; } }   // 只換後半句，前面「王牌 Lv1」的粗體與間距照現成的
     if (enc && A && A.encore) { enc.textContent = E.encoreLine(C, A.encore); enc.hidden = false; }
     return { before, after: { lv: lv && lv.textContent, enc: enc && enc.textContent }, nextKind: G.nextKind };
   }
