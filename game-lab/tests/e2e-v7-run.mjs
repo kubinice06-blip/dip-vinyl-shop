@@ -12,9 +12,10 @@
 //   揭曉後停住等點（不點就不換手）；畫面上沒有 undefined／NaN／[object Object]；v7 的東西沒有跑出畫面、字沒有被切或比自己那一格寬（抄 dev/v7/ui/mock/inject.mjs 的 audit）。
 // 全程 console error 與 pageerror 有一條就算失敗。
 //
+//   R3（每個尺寸一趟；V7RUN_DIE=0 不跑）：v7 的新局用亂打的策略打到陣亡（中間會遇到說情重打）→ 結算畫面：沒有壞字、沒有錯誤。
 //   R0n（每個尺寸一趟；V7RUN_FRESH=0 不跑）：新帳號（沒有存檔、不帶 &v7=0）＝序章那一趟：序章那一場真的點完、再走完第 2 位。整趟沒有 v7 的東西、run 沒有 v7 快照。
 //   R0s（有給 V7RUN_SAVE 才跑）：改版前的程式存下來的檔（對決打到一半；{ seed, pos, n, json }）塞進 localStorage，不帶 &v7=0，標題按「繼續」→ 同一場同一手、打完再打兩位，一樣沒有 v7 的東西。
-// 環境變數：V7RUN_N（每個尺寸走幾趟 v7，預設 2）、V7RUN_TO（v7 打到第幾位，預設 8）、V7RUN_OLD_TO（舊規則走到第幾位，預設 6）、V7RUN_ONLY=v7｜old｜fresh｜save、
+// 環境變數：V7RUN_N（每個尺寸走幾趟 v7，預設 2）、V7RUN_TO（v7 打到第幾位，預設 8）、V7RUN_OLD_TO（舊規則走到第幾位，預設 6）、V7RUN_ONLY=v7｜old｜fresh｜save｜die、
 //   V7RUN_SEEDS（逗號分開，v7 那幾趟依序用；陣亡就換下一個）、V7RUN_SHOT=<資料夾>（每個站點存一張圖）、V7RUN_SIG／V7RUN_REF（見上）、V7RUN_SAVE=<檔>（見 R0s）、V7RUN_POL（出牌用哪支策略，預設 v7reader；舊規則固定 thoughtful）
 import fs from 'fs';
 import path from 'path';
@@ -27,6 +28,7 @@ const SEEDS = (process.env.V7RUN_SEEDS || '20261207,20261220,20261233,20261210,2
 const SHOT = process.env.V7RUN_SHOT || '', SIG_OUT = process.env.V7RUN_SIG || '', SIG_REF = process.env.V7RUN_REF || '';
 const POL = process.env.V7RUN_POL || 'v7reader';
 const SAVE = process.env.V7RUN_SAVE || '';
+const DIE = process.env.V7RUN_DIE !== '0';
 const FRESH = process.env.V7RUN_FRESH !== '0', FRESH_TO = +(process.env.V7RUN_FRESH_TO || 2);
 const C = (page, f, a) => page.evaluate(f, a);
 const J = x => JSON.stringify(x);
@@ -87,7 +89,7 @@ const AUDIT = () => {
 };
 // DOM 結構簽章：#app 與 #panel 底下「標籤.class…」的樹（不含字、不含行內樣式；拿掉過場用的 class）。回 { n, h, s }
 const SIGN = () => {
-  const DROP = /^(arming|in|out|show|hide|on|off|fx-|anim|enter|leave|busy|pulse|pop|bump|flash|shake|hl|lit|cur|sel|open|closing|opening|is-|t-|ready|done|new|hot|dim|glow|tap|pressed|active|focus|wait|stage-wait)/;
+  const DROP = /^(arming|in|out|show|hide|on|off|fx-|anim|enter|leave|busy|pulse|pop|bump|flash|shake|hl|lit|cur|sel|open|closing|opening|is-|t-|ready|done|new|hot|dim|glow|tap|pressed|active|focus|wait|stage-wait|ec-nudge|nudge|turn|up|down)/;   // 過場用的 class（ec-nudge＝特價箱「收下」鈕提醒的那一下；turn／up／down＝戰利品翻牌）
   const walk = (e, d) => {
     if (d > 14) return '';
     const cl = [...e.classList].filter(c => !DROP.test(c)).sort().join('.');
@@ -211,7 +213,16 @@ async function walk(browser, o) {
           sheet: [...document.querySelectorAll('#panel > .lb-sheet')].map(x => x.className).join('|'), arming: !!document.querySelector('#panel > .lb-sheet.arming'), row: (document.querySelector('.lb-lurow') || {}).className || '', rowA: (document.querySelector('.lb-lurow') || { dataset: {} }).dataset.a || '',
           ct: !!document.querySelector('.lb-bagline .v7ct'), go: !!document.querySelector('.lb-night [data-a=go]'), dq: !!document.querySelector('.lb-dq'), menu: document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt').length, nx: !!document.querySelector('.lb-dq .nx.on'),
           canShop: !!E.canShop(r), drawer: !!document.querySelector('.ec-drawer'), info: !!document.querySelector('#cardInfoMask'), rs: !!document.querySelector('#panel .lb-sheet.reward, #panel .lb-sheet.level [data-lv]'), busy: !!document.querySelector('.lb-toast:not(.out), .ds-say.owner'), ask: !!r.carryAsk, luFrom: r.lineupFrom }; });
-      if (st.none || st.scr === 'end' || st.scr === 'title' || st.over) { R.died = true; R.why = '這一趟結束了（' + st.scr + '，走到第 ' + R.maxPos + ' 位）'; break; }
+      if (st.none || st.scr === 'end' || st.scr === 'title' || st.over) {
+        R.died = true; R.why = '這一趟結束了（' + st.scr + '，走到第 ' + R.maxPos + ' 位）';
+        if (!st.none) {                                                   // 陣亡：等結算畫面出來，照樣掃壞字、（舊規則）v7 的 class
+          await page.waitForFunction(() => window.__lab.screen() === 'end', null, { timeout: 25000 }).catch(() => {});
+          await sleep(1500);
+          R.endScr = await screen(page);
+          await station('結算', { sig: false });
+        }
+        break;
+      }
       R.maxPos = Math.max(R.maxPos, st.pos); R.last = st;
       if (st.pos > o.to && st.scr === 'night' && !st.pend) { R.ok = true; break; }
       if (st.arming) { await sleep(150); continue; }
@@ -255,7 +266,7 @@ async function walk(browser, o) {
         if (!/v7/.test(st.row) || st.rowA !== 'luSwap') issue('第 ' + st.pos + ' 位', '要挑上場但上場列不是「換」（' + st.row + '／' + st.rowA + '）');
         if (st.pos !== 6 && st.pos !== 11) issue('第 ' + st.pos + ' 位', '這一位不該要挑上場');
         if (o.luPanel && !swapTried) { swapTried = true; await tapReady(page, '.lb-lurow.v7'); await page.waitForSelector('#panel > .lb-sheet.lineup [data-a=luGo]', { timeout: 5000 }).catch(() => issue('第 ' + st.pos + ' 位', '點「換」沒有開上場面板')); await sleep(400); continue; }
-        R.lu.push({ pos: st.pos, how: 'go' });
+        if (!R.lu.some(x => x.pos === st.pos)) R.lu.push({ pos: st.pos, how: 'go' });
       }
       if (!o.v7 && st.due) issue('第 ' + st.pos + ' 位', '舊規則第 ' + st.pos + ' 位不該要挑上場（lineupFrom ' + st.luFrom + '）');
       // 櫃檯到貨（第 2 輪起）：買一件配件
@@ -405,9 +416,10 @@ async function walk(browser, o) {
           R.holds++;
           await sleep(1300);                                            // 不點：1.3 秒後還停在同一手
           const h = await C(page, () => { const D = window.DipLabDuel, c = document.querySelector('.dl .callout'); return { w: D.api().waiting(), n: (D.api().view() || {}).n, out: document.querySelectorAll('.dl-p .tiles .tile.v7out').length, call: !!document.querySelector('.dl [data-tut=result]'),
-            x: c ? (c.classList.contains('v7x') ? 'v7x' : c.classList.contains('v7x1') ? 'v7x1' : '') : '', notes: c ? c.querySelectorAll('.l2 .note, .l2 .nt, .l2 small').length : 0 }; });
+            x: c ? (c.classList.contains('v7x') ? 'v7x' : c.classList.contains('v7x1') ? 'v7x1' : '') : '', notes: c ? c.querySelectorAll('.l2 .nt .ns:not(.enc)').length : 0 }; });
           if (!h.w) issue(W, '揭曉後沒有停住等點（1.3 秒後自己換手了）');
-          if (h.x) R.cx[h.x] = (R.cx[h.x] || 0) + 1;                      // 結果框壓成一行（.v7x1）／補充句整行收掉（.v7x）的手數
+          if (h.notes) R.cx['有補充句的手'] = (R.cx['有補充句的手'] || 0) + 1;
+          if (h.x) { const k = h.x === 'v7x' ? (h.notes ? '補充句整行收掉' : '放不下但沒有補充句可收') : '補充句壓成一行'; R.cx[k] = (R.cx[k] || 0) + 1; }   // 結果框 .v7x1／.v7x 的手數
           await station('揭曉停住');
           const pt = await C(page, () => { const b = document.querySelector('.dl .dl-t').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height * 0.3 }; });
           await page.touchscreen.tap(pt.x, pt.y);
@@ -455,7 +467,7 @@ const SIGS = {};
 let seedAt = 0;
 for (const [w, h] of SIZES) {
   const size = `${w}x${h}`;
-  if (ONLY !== 'old' && ONLY !== 'save' && ONLY !== 'fresh') for (let k = 0; k < N; k++) {
+  if (ONLY !== 'old' && ONLY !== 'save' && ONLY !== 'fresh' && ONLY !== 'die') for (let k = 0; k < N; k++) {
     const tag = 'R' + (k + 1);
     let R = null, tries = 0, seed = null;
     for (; tries < 3; tries++) {                                        // 陣亡（策略沒打贏）＝換下一個種子再走，最多三次；陣亡以外的問題照樣算
@@ -467,7 +479,12 @@ for (const [w, h] of SIZES) {
     const need = R.ok && R.maxPos > TO && R.carry && R.lu.some(x => x.pos === 6) && R.restSeen > 0 && R.restTaps > 0 && R.bought.some(b => b.what === 'relic' && b.has) && R.loot.length >= TO - 1 && R.holds >= R.hands - R.duels - 2;
     record(tag, size, !!need && !R.issues.length && !R.errN, `v7 新局（種子 ${seed}${tries ? '，第 ' + (tries + 1) + ' 次' : ''}；${k % 2 === 0 ? '加速、提示只留 v7 的' : '不加速、提示全部沒看過'}；上場列${k % 2 === 0 ? '點「換」開面板' : '直接按下一位'}）：` + sumTxt(R));
   }
-  if (ONLY !== 'v7') {
+  if (ONLY === 'die' || (!ONLY && DIE)) {                               // R3：v7 的新局亂打到陣亡 → 結算畫面（壞字、錯誤、排版）
+    const R = await walk(browser, { tag: 'R3', size, w, h, seed: SEEDS[0], v7: true, fast: true, seen: SEEN_MOST, to: 40, luPanel: false, pol: 'random' });
+    record('R3', size, R.died && R.endScr === 'end' && !R.issues.length && !R.errN && R.duels > 0 && !!R.carry,
+      `v7 新局亂打（random）到陣亡：結算畫面 ${R.endScr || '沒到'}；` + sumTxt(R));
+  }
+  if (ONLY !== 'v7' && ONLY !== 'die') {
     const seed = SEEDS[0];
     if (ONLY !== 'save' && ONLY !== 'fresh') {
     const R = await walk(browser, { tag: 'R0', size, w, h, seed, v7: false, fast: true, seen: SEEN_MOST, to: OLD_TO, luPanel: false, pol: 'thoughtful' });
