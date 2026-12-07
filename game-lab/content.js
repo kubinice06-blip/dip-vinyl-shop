@@ -3585,7 +3585,18 @@
       backCut: '拿掉',
       backsAria: '他手上：{list}',
       eTaste: '品味 {n}：他扣到你就多扣 {n}',
-      eGrit: '底氣 {n}：他被扣時少扣 {n}'
+      eGrit: '底氣 {n}：他被扣時少扣 {n}',
+      // ↓ S2 畫面第二段（PLAN §1-c、d、e）：休息與結果。restTag＝休息中的牌上那顆籤（後面接還要休息幾手；讀屏用上面的 rest）；
+      //   tipRest＝第一次有牌休息時老闆的一次性小提示（{n}＝這一場休息幾手；畫面併進 C.coachTips.tip_rest，≤20 字）；
+      //   readDodge／readWhy＝他想抓你上一手而唬人、被你剋中（翻面成立的那一手）結果框第三行：第一行不是看穿句用 readDodge，已經是「你看穿了！…」用 readWhy（同一個框不講兩次看穿）；
+      //   bigTurn／bigSaw／bigAce＝大場面的章（一手最多一個；「品味勝出」是收尾那張大章，用 duelText.koWin）
+      restTag: '休息',
+      tipRest: '丟過的唱片休息 {n} 手，到了就回來。',
+      readDodge: '他想抓你上一手，被你看穿了。',
+      readWhy: '他想抓你上一手。',
+      bigTurn: '翻盤',
+      bigSaw: '看穿',
+      bigAce: '打穿王牌'
     },
     relics: {
       fx: {

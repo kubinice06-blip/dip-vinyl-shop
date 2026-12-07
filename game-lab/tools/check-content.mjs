@@ -1792,7 +1792,9 @@ export function v7Problems(C, E) {
   if (V.ui !== undefined && ok(obj(V.ui), 'v7.ui 要是物件')) {
     const UK = ['luRule', 'wearRule', 'rest', 'restRule', 'handsLu', 'backSub',
       // S2 畫面第一段（dev/v7/ui/PLAN.md §0-2）：色背、色背底下的詞、點他名字的小框
-      'backs3', 'backs2', 'backs1', 'backAce', 'backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal', 'backCut', 'backsAria', 'eTaste', 'eGrit'];
+      'backs3', 'backs2', 'backs1', 'backAce', 'backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal', 'backCut', 'backsAria', 'eTaste', 'eGrit',
+      // S2 畫面第二段（PLAN §1-c、d、e）：休息籤、第一次休息的小提示、結果框第三行兩句、大場面的章
+      'restTag', 'tipRest', 'readDodge', 'readWhy', 'bigTurn', 'bigSaw', 'bigAce'];
     for (const k of Object.keys(V.ui)) ok(UK.includes(k), 'v7.ui：不認得的鍵 ' + k + '（只准 ' + UK.join(' ') + '）');
     for (const k of UK) ok(typeof V.ui[k] === 'string' && V.ui[k] && [...V.ui[k].replace(/\$?\{\w+\}/g, '')].length <= 30, 'v7.ui.' + k + ' 要是 ≤30 字的字串（不算 {x}）');
     const str = k => (typeof V.ui[k] === 'string' ? V.ui[k] : ''), rd = Math.floor((V.lineupFrom - 1) / per) + 1, G = (C.wear || {}).grooves;
@@ -1800,6 +1802,10 @@ export function v7Problems(C, E) {
     ok(str('wearRule').includes('出 ' + G + ' 次') && str('wearRule').includes('回 ' + V.wearBack + ' 格') && str('backSub').includes('回 ' + V.wearBack + ' 格'), 'v7.ui.wearRule／backSub 要寫「出 ' + G + ' 次」「回 ' + V.wearBack + ' 格」（C.wear.grooves、v7.wearBack）');
     ok(str('rest').includes('{n}') && obj(V.rest) && str('restRule').includes('休息 {n} 手') && !/\d/.test(str('restRule')), 'v7.ui.rest 要有 {n}、restRule 要寫「休息 {n} 手」而且不寫死數字（畫面套 v7.rest.n；RULINGS 3）');
     ok(str('backHit').includes('{n}') && str('backsAria').includes('{list}') && str('eTaste').includes('{n}') && str('eGrit').includes('{n}'), 'v7.ui.backHit／eTaste／eGrit 要有 {n}、backsAria 要有 {list}');
+    // 第二段：tipRest 是 {n} 樣板（不寫死數字）、代入之後 ≤20 字（一次性小提示的上限）；結果框兩句一定各有一次「看穿」的只有 readDodge（readWhy 接在現成的看穿句後面，不能再講一次）；章的字 ≤4 個字
+    ok(str('tipRest').includes('{n}') && !/\d/.test(str('tipRest')) && [...str('tipRest').replace('{n}', '3')].length <= 20, 'v7.ui.tipRest 要有 {n}、不寫死數字、代入後 ≤20 字');
+    ok(str('readDodge').includes('看穿') && !str('readWhy').includes('看穿'), 'v7.ui.readDodge 要有「看穿」、readWhy 不能有（它接在「你看穿了！」後面）');
+    ok(['bigTurn', 'bigSaw', 'bigAce'].every(k => [...str(k)].length >= 2 && [...str(k)].length <= 4) && [...str('restTag')].length <= 2, 'v7.ui.bigTurn／bigSaw／bigAce 要 2–4 個字、restTag ≤2 個字');
     { const W = ['backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal'].map(k => str(k));   // 色背底下的詞：不只靠顏色，九個詞的字要都不一樣；最窄 34px 的欄放得下（≤3 個字，「剋 −{n}」另算）
       ok(new Set(W).size === W.length, 'v7.ui 色背底下的九個詞不能有兩個一樣');
       ok(W.every((t, i) => i === 0 || [...t].length <= 3), 'v7.ui 色背底下的詞 ≤3 個字（最窄的欄 34px）'); }

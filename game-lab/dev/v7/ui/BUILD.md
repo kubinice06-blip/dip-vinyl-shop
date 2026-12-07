@@ -37,7 +37,27 @@
 
 ### 第二段　對決：休息與結果（PLAN §1 c、d、e）
 
-（還沒開始）
+前置：
+
+- [x] 第二段的新字 7 把進 `C.v7.ui`（`restTag`、`tipRest`、`readDodge`、`readWhy`、`bigTurn`、`bigSaw`、`bigAce`）、`check-content` 白名單同步＋三條檢查（`tipRest` 是 `{n}` 樣板而且代入後 ≤20 字、`readDodge` 有「看穿」而 `readWhy` 沒有、章 2–4 個字）
+
+畫面（c、d　休息）：
+
+- [ ] 根 class `.dl.v7r`（`Array.isArray(view().rest)`；跟 `.dl.v7` 分開）
+- [ ] 休息中的牌：壓暗、休息籤（橫籤／兩行小籤）、`aria-disabled`、讀屏字、不畫斜紋
+- [ ] 點休息中的牌：抖一下、不打開、不出屬性鈕
+- [ ] 揭曉停住時丟出去那張 `.v7out` 留空位、其餘不動；點繼續之後才變成休息
+- [ ] 第一次休息的小提示 `tip_rest`（`ui.js` 併字）
+- [ ] e2e：`V5`（含第四手、`rest.n` 3 與 2、第 3 位不休息）、`V5b`、`V5c`、`V5d`
+
+畫面（e　結果）：
+
+- [ ] `clashText` 第五個參數 `o`（有線索才「讀對了。」、`readDodge`／`readWhy`）；本場紀錄（`recap.js`）同一套
+- [ ] 大場面的章 `.v7big`（一手最多一個、三段位置、`Fx.stampIn`）
+- [ ] 結果框放不下：`.v7x1` → `.v7x`
+- [ ] a4 的場不送 `tip_hit`
+- [ ] e2e：`V7`、`V8`、`V9`
+- [ ] 收尾：必跑驗證全過、真畫面截圖
 
 ### 第三段　來客畫面與包包（PLAN §1 i、h 其餘）
 
