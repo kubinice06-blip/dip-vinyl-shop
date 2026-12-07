@@ -34,7 +34,7 @@
 //   V13c 櫃檯到貨（裁定 33）：第 1 位、第 6 位沒有；打完第 6 位到第 7 位 → 在（字、讀屏字、≥40×40、整個在畫面裡）；點它 → 櫃檯抽屜（配件＝run.shop.relics，名字與說明＝E.relicInfo）；關掉就不亮、重進也不亮；第 11 位一進來就在
 //   V13d v7 的一趟裡去切磋：舊畫面（.dl 沒有 .v7／.v7r、他那格「？」）；要挑上場時照列上五張送出、不跳面板
 //   V13e 一輪中途（第 7 位）：右端「已定」（.lk0）跟第 6 位的「換」同一個位置；讀屏字；點整列＝開包包
-//   V13f 資料卡：「主打：○○」（v7 全關＝照舊「常出：」）
+//   V13f 資料卡：「主打：○○」（v7 全關＝照舊「常出：」）；規則卡上場那一段＝wearRule＋luRule＋restRule（v7 全關＝原本那兩句）
 //   V13g 配件：配件面板的名字與說明＝E.relicInfo；撞主修（加星的配件一次一件）＝櫃檯與領獎都出「換主修」的單子、那句剛好一次；v7 全關＝兩件都帶、不出單子
 import fs from 'fs';
 import { execFileSync } from 'child_process';
@@ -81,7 +81,14 @@ const patchSave = (page, fn) => C(page, src => {
 // o.patch2＝上場五張挑好（存檔裡有 run.lineup）之後再蓋存檔，回標題重進（要指定上場哪一張的測項用）
 async function toDuel(page, o = {}) {
   await start(page, o);
-  await luGo(page);
+  const went = await luGo(page);
+  // 第三段起（b3 的一趟）：要挑上場時不自己跳面板（按「下一位」照列上那五張送）。要先把上場定下來再蓋存檔的測項（patch2）＝照玩家的路：點上場列的「換」→ 就這五張
+  if (o.patch2 && !went && (await page.$('.lb-lurow.v7[data-a=luSwap]'))) {
+    await jsClick(page, '.lb-lurow.v7');
+    await page.waitForSelector('#panel > .lb-sheet.lineup [data-a=luGo]', { timeout: 5000 }).catch(() => {});
+    await sleep(400);
+    await luGo(page);
+  }
   if (o.patch2) {
     const q = o.q || Q('&fast=1');
     await patchSave(page, o.patch2);
@@ -1197,15 +1204,28 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
     try {
       const card = async () => { await tapAt(page, '.lb-night .nc.cur'); await sleep(700); return C(page, () => { const e = document.querySelector('.lb-sheet .bl.ma'), r = window.__lab.run, g = window.DipLabEngine.roundGuests(r, window.DipLabContent).find(x => x.cur); return { tx: e ? e.textContent : null, main: g && g.main, data: e && e.dataset.main, col: e && e.querySelector('b, span, i') ? getComputedStyle(e.querySelector('b, span, i')).color : null, all: (document.querySelector('.lb-sheet') || {}).innerText || '' }; }); };
+      // 規則卡的上場那一段（.rlu）：v7 的一趟＝wearRule＋luRule＋restRule（{n}＝這一趟休息幾手）；v7 全關＝原本那兩句
+      const rule = async () => {
+        await C(page, () => { const x = document.querySelector('.lb-sheet [data-a=close], .lb-sheet .x'); if (x) x.click(); }); await sleep(350);
+        await C(page, () => window.__lab.rules()); await sleep(500);
+        const r = await C(page, () => { const m = document.querySelector('.lb-modal .lb-help'), e = m && m.querySelector('.rlu'), Ct = window.DipLabContent, U = Ct.v7.ui, V = window.__lab.run.v7;
+          return { tx: e ? e.textContent : null, v7: U.wearRule + U.luRule + U.restRule.replace('{n}', V && V.rest ? V.rest.n : '?'), old: [Ct.lineup.ui.rule, Ct.wear.ui.rule], sc: m ? m.scrollHeight - m.clientHeight : null, bottom: m ? Math.round(m.getBoundingClientRect().bottom * 10) / 10 : null }; });
+        await C(page, () => { const m = document.querySelector('.lb-modal'), x = m && m.querySelector('[data-a=close], .x'); if (x) x.click(); else if (m) m.click(); }); await sleep(300);
+        return r;
+      };
       await start(page, { seed: { pos: 7 } });
       const U = await C(page, () => window.DipLabContent.v7.ui);
       const a = await card();
+      const ra = await rule();
       await start(page, { q: Q('&fast=1&v7=0'), seed: { v7: '0', pos: 7 } });
       const b = await card();
+      const rb = await rule();
       const v7c = await v7Classes(page);
+      const ruleOk = ra.tx === ra.v7 && /休息 \d 手/.test(ra.tx) && rb.tx !== rb.v7 && rb.tx.includes(rb.old[0]) && rb.tx.includes(rb.old[1]) && rb.tx.length === rb.old[0].length + rb.old[1].length;
       const okA = a.tx === U.guestMain.replace('{attr}', ZH[a.main]) && !/常出/.test(a.all) && a.data === a.main;
       const okB = b.tx === '常出：' + ZH[b.main] && !/主打：/.test(b.all) && !v7c.length;
-      record('V13f', size, okA && okB && !errs(page).length, `v7 的一趟點來客一格：資料卡那一行「${a.tx}」＝guestMain 代入全名 ${okA}（整張卡沒有「常出」${!/常出/.test(a.all)}）；v7 全關的檔：「${b.tx}」照舊、沒有 v7 開頭的 class ${okB}；${errTxt(page)}`);
+      record('V13f', size, okA && okB && ruleOk && !errs(page).length, `v7 的一趟點來客一格：資料卡那一行「${a.tx}」＝guestMain 代入全名 ${okA}（整張卡沒有「常出」${!/常出/.test(a.all)}）；v7 全關的檔：「${b.tx}」照舊、沒有 v7 開頭的 class ${okB}；` +
+        `規則卡上場那一段：v7 的一趟「${ra.tx}」＝wearRule＋luRule＋restRule（規則卡下緣 ${ra.bottom}、可捲 ${ra.sc}px）、v7 全關「${rb.tx}」＝原本那兩句 ${ruleOk}；${errTxt(page)}`);
     } catch (e) { record('V13f', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
