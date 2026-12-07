@@ -3521,7 +3521,7 @@
     backs: { max: 3 },
     // ↓ S1b 第一輪調整定的值（dev/v7/build/TUNING.md「R7」；量尺 T1–T6、T9 在這一組全過）：held.q（唬人上限 0.4→0.3）、decks.main（第 6–15 位 5→5–6 星、第 16 位起 6 星）、
     //   decks.shapes（一色偏到底的 5+1+1 改 4+2+1、4+2+1 改 3+2+2）、arc.hp（一般 13／18／22／25、藏家 15／17／19／22／25）、rest.n（2→3）
-    held: { fb: 'honest', q: { feintMax: 0.3 } },
+    held: { fb: 'honest', q: { feintMax: 0.2 } },   // E3：唬人上限 0.3→0.2（T1、T4 的餘裕；TUNING「第二輪」第 2b 小節）
     decks: {
       main: [[5, 4, 5], [15, 5, 6], [0, 6, 6]],
       mix: 0.5,
