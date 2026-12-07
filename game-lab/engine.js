@@ -306,6 +306,12 @@
 //              Lv1 就有（flip.lv1）、when 一律 flip.when（caught）、give 照 flip.give（'again' 再發動一次｜'hit' 下一手剋中多扣 flip.hit）、Lv2／Lv3 再多扣 flip.lvHit（'hit'＝加進 enc.n；'again'＝enc.plus）、
 //              flip.readCaught＝他想抓你上一手（why 'read'）而你剋中也算看穿（{t:'encore', via:'read'}）。trialGuest 的被唬到多扣＝flip.readHit（0＝拿掉）。
 //              v7FlipCfg(V, cardId) · v7Flip(ability, F, lv) · v7AbilityOf(content, cardId, lv, V) · aceGrowView(content, cardId, xp, V) · view().enc 多 n／plus／nextPlus／read／via
+//            配件線（E2）：C1 主修一件——isMajor · majorsOf(run, content) · relicClash(run, content, id, drop) · relicFree（清單不出另外兩件）· relicNeed(run, content, id) -> {full, major, drop}（畫面：換主修）·
+//              relicGive(run, content, id, drop) -> {ok, drop}｜{ok:false, error:'owned'|'badDrop'|'major'}（所有發配件的地方都走它；choose 的 relic／buyRelic／stallAct 多一個錯誤碼 'major'）
+//              C2 櫃檯每輪 n 件——restock → counterPick(run, content, run.v7.counter)（整個配件池用雜湊挑、不取亂數）· counterPool
+//              C3 帶一件開局——carryOffer(content, relics, o) -> null｜{n, list, ask}（畫面開局前問）· newRun 的 o.carry（挑的那幾件）→ relicStart · v7ForRun(content, o)
+//              C4 配件數字與字——fightSetup → playerDef(…, {rfx}) → relicV7（把 run.v7.relics 的 fx 與字疊到對決裡你身上的配件；序章、切磋不疊）· relicInfo(content, id, run.v7)（畫面拿字）·
+//                outcome：舊五件先看 fx（colorHit／guard／sameHit）、沒有才退回 CFG；新鍵 backHit／combo3（P.g2prev.k）／caughtHit · handPlusOf(run, content)（側袋：手牌多一張；benchN 不再算它）· g2Start 事件多 backs（a1 的場）
 // ============================================================================================================================
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
