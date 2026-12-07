@@ -9149,5 +9149,85 @@ section('57 v7 backLook：你這一步對他某張色背的結果範圍（那色
     ok(blind >= 300 && blindBad === 0, '不讀隱藏真值：他這手真正出哪張換掉、手牌與牌堆換順序對調，每張色背的結果不變', { blind, blindBad }); }
 });
 
+section('58 v7 carrySet：開局先帶第一件、挑完王牌才改帶別件（S2 畫面第四段；RULINGS 4）——只在第 1 位開打前、重算身上的配件與這一輪櫃檯、不取對決亂數；包包沒動＝跟一開始就那樣開逐位元相同；叫第二次、存讀檔、開打後拒絕', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x)), K = V7K;
+  const ALL = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'c1', 'c2', 'c3', 'c4'];
+  const o = (v7, x) => Object.assign({ seedKey: 'cs', runNo: 2, ace: 'hall', prologue: false, v7 }, x || {});
+  const L3 = ['dustcover', 'boost_c', 'tube'], LM = ['boost_c', 'boost_o', 'tube'];
+  ok(typeof EN.carrySet === 'function' && typeof EN.counterNow === 'function', 'carrySet／counterNow 有匯出');
+  // 1. 包包沒動過：carrySet 之後＝一開始就 newRun(o.carry:[那一件])，整個 run 逐位元相同（含 run.rng、櫃檯、箱子、特價箱、一檔貨）
+  { let n = 0, bad = [];
+    for (const v7 of [['c3'], ['c1', 'c3'], ['c2', 'c3'], ['c1', 'c2', 'c3', 'b3'], ALL, undefined]) for (const list of [L3, LM]) for (const sk of ['cs', 'cs-b']) {
+      const base = EN.newRun(K, o(v7, { seedKey: sk, relics: list })), rng0 = base.rng;
+      eq(base.shop.relics, EN.counterNow(base, K), 'counterNow＝newRun 當下 restock 擺的那幾件（' + J(v7) + '）');
+      for (const id of list) {
+        const want = EN.newRun(K, o(v7, { seedKey: sk, relics: list, carry: [id] })), r = cl(base), x = EN.carrySet(r, K, list, id); n++;
+        // c2 沒開的一趟：櫃檯的池子扣掉身上的那件之後長度會變（#shop# 亂數多取或少取一次），一開始就那樣開的話特價箱會跟著不同；carrySet 不重擺特價箱（開局那三張可能已經挑了）＝那一格不比
+        const c2 = !Array.isArray(v7) || v7.includes('c2'), strip = y => { const z = cl(y); if (!c2) delete z.shop.bargain; return J(z); };
+        if (!c2 && J(r.shop.bargain) !== J(base.shop.bargain)) bad.push({ v7, list, id, bargain: 'moved' });
+        if (!(x && x.ok && J(x.relics) === J(want.relics) && J(x.from) === J(base.relics) && strip(r) === strip(want) && r.rng === rng0)) bad.push({ v7, list, id, x, got: r.relics, want: want.relics, shop: [r.shop.relics, want.shop.relics] });
+      }
+    }
+    ok(n === 72 && bad.length === 0, '每一組規則 × 兩份清單 × 兩個種子 × 每一件：carrySet 之後整個 run＝newRun(o.carry)（c2 沒開的只差特價箱那一格：不重擺）；run.rng 沒動', bad.slice(0, 2)); }
+  // 2. 叫第二次：換過去再換回來＝原樣；同一件再叫一次＝不變；陣列也收
+  { const base = EN.newRun(K, o(ALL, { relics: L3 })), r = cl(base);
+    ok(EN.carrySet(r, K, L3, 'tube').ok && J(r.relics) === J(['tube']) && !r.shop.relics.includes('tube'), '改帶真空管擴大機：身上只有它、櫃檯不擺它', [r.relics, r.shop.relics]);
+    const mid = J(r);
+    ok(EN.carrySet(r, K, L3, 'tube').ok && J(r) === mid, '同一件再叫一次：一個位元都不變');
+    ok(EN.carrySet(r, K, L3, ['boost_c']).ok && J(r.relics) === J(['boost_c']) && !r.shop.relics.some(id => EN.isMajor(K, id)), '第二次改帶主修（陣列也收）：櫃檯不擺另外兩件主修', r.shop.relics);
+    ok(EN.carrySet(r, K, L3, 'dustcover').ok && J(r) === J(base), '換回第一件＝跟沒叫過逐位元相同'); }
+  // 3. 存讀檔：讀回來再叫＝一樣；叫完存讀檔＝一樣，而且補貨、開打都跟一開始就那樣開的一趟相同
+  { const base = EN.newRun(K, o(ALL, { relics: L3 })), want = EN.newRun(K, o(ALL, { relics: L3, carry: ['tube'] }));
+    const a = cl(base), b = cl(cl(base)); EN.carrySet(a, K, L3, 'tube'); EN.carrySet(b, K, L3, 'tube');
+    eq(J(b), J(a), '讀檔回來再叫＝沒讀檔叫的');
+    const c = cl(a), w = cl(want);
+    EN.choose(c, K, EN.bargainPolicy(c, K)); EN.choose(w, K, EN.bargainPolicy(w, K));
+    const fc = EN.startFight(c, K, {}), fw = EN.startFight(w, K, {});
+    ok(!!fc && !!fw && J(fc.duel) === J(fw.duel) && J(c) === J(w), '叫完存讀檔、挑特價箱、開打：對決（含亂數種子、你身上的配件）跟一開始就帶那一件的一趟逐位元相同');
+    const c2 = cl(a); EN.restock(c2, K); const w2 = cl(want); EN.restock(w2, K);
+    eq(J(c2.shop), J(w2.shop), '叫完存讀檔之後補貨一樣'); }
+  // 4. 包包動過（先挑了特價箱、換了王牌）才叫：照樣收；櫃檯那幾件（c2＝雜湊挑的）跟一開始就那樣開的同一組；箱子、特價箱、一檔貨、run.rng、包包不動
+  { const base = EN.newRun(K, o(ALL, { relics: L3 })), want = EN.newRun(K, o(ALL, { relics: L3, carry: ['tube'] })), r = cl(base);
+    EN.choose(r, K, EN.bargainPolicy(r, K));
+    const sw = EN.switchAce(r, K, 'pearl', {});
+    const keep = x => J([x.rng, x.bag, x.shop.bins, x.shop.bargain, x.shop.lot, x.shop.bargainPicked, x.ace, x.money, x.hp]), k0 = keep(r);
+    const x = EN.carrySet(r, K, L3, 'tube');
+    ok(sw.ok && x.ok && J(r.relics) === J(['tube']) && keep(r) === k0, '挑完特價箱、換完王牌才叫：只動身上的配件與櫃檯的配件', x);
+    eq(r.shop.relics.slice().sort(), want.shop.relics.slice().sort(), 'c2 的櫃檯：同一組三件（雜湊挑的，跟包包無關；順序照這時候的 #shop# 亂數位置）');
+    eq(r.shop.relics, EN.counterNow(r, K), '而且＝counterNow（同一份 run 再算一次一樣：存讀檔不會變）');
+    eq(cl(r).shop.relics, EN.counterNow(cl(r), K), '讀檔回來再算也一樣'); }
+  // 5. 拒絕：v7 關、c3 沒開、序章那一趟、不在清單裡、空的、太多件、身上被動過、開打後、打完第 1 位之後——失敗＝run 一個位元都不改
+  { const no = (r, relics, id, err, m) => { const b = J(r), x = EN.carrySet(r, K, relics, id); ok(x && x.ok === false && x.error === err && J(r) === b, m, x); };
+    no(EN.newRun(K, o(false, { relics: L3 })), L3, 'tube', 'off', 'v7 關的一趟：off');
+    no(EN.newRun(K, o(['c1', 'c2'], { relics: L3 })), L3, 'tube', 'off', 'c3 沒開的一趟：off');
+    no(EN.newRun(V7OFF(K), o(ALL, { relics: L3 })), L3, 'tube', 'off', '總開關關掉：off');
+    no(EN.newRun(K, { seedKey: 'cs', runNo: 1, ace: 'hall', relics: L3 }), L3, 'tube', 'off', '序章那一趟（沒有快照）：off');
+    ok(EN.carrySet(null, K, L3, 'tube').error === 'badRun' && EN.carrySet({}, K, L3, 'tube').error === 'badRun', '沒有 run：badRun');
+    const base = EN.newRun(K, o(ALL, { relics: L3 }));
+    no(cl(base), L3, 'obi', 'badId', '不在上一趟的配件裡：badId');
+    no(cl(base), L3, [], 'badId', '空的：badId');
+    no(cl(base), L3, ['tube', 'boost_c'], 'badId', 'carry 1 卻給兩件：badId');
+    no(cl(base), L3, undefined, 'badId', '沒給：badId');
+    no(cl(base), ['tube'], 'dustcover', 'badId', '清單換了一份（挑的不在裡面）：badId');
+    { const r = cl(base); r.relics.push('obi'); no(r, L3, 'tube', 'changed', '身上多了一件清單外的（買過、拿過）：changed'); }
+    { const r = cl(base); r.relics = []; no(r, L3, 'tube', 'changed', '身上那件賣掉了：changed'); }
+    { const r = cl(base); r.relics = ['dustcover', 'tube']; no(r, L3, 'tube', 'changed', '身上比 carry 多：changed'); }
+    { const r = cl(base); EN.choose(r, K, EN.bargainPolicy(r, K)); const f = EN.startFight(r, K, {}); ok(!!f && !!r.duel, '（開打了）'); no(r, L3, 'tube', 'notNow', '開打之後：notNow');
+      let k = 0, RG = lcg(7), mem = {}; while (!f.duel.over && k++ < 40) EN.resolveTurn(f.duel, EN.policies.v7readerH(f.duel, RG, mem, K)); EN.finishFight(r, K);
+      no(r, L3, 'tube', 'notNow', '打完第 1 位（領獎中）：notNow');
+      for (let g = 0; g < 40 && r.pending && !r.over; g++) { const st = EN.nextStep(r); EN.choose(r, K, st === 'level' || st === 'retry' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {})); }
+      if (!r.over && !r.pending) no(r, L3, r.relics[0] === 'tube' ? 'dustcover' : 'tube', 'notNow', '回到來客畫面（第 2 位之前）：notNow'); }
+    { const r = EN.newRun(K, o(ALL, { relics: L3, from: 10 })); ok(!!r.pending, '（中繼點開局：選秀中）'); no(r, L3, 'tube', 'notNow', '選秀還沒做完：notNow'); } }
+  // 6. 側袋（多一格替補）換掉了：替補跟著收
+  { const SL = ['sleeve', 'tube'], v7 = ['b3', 'c3'], r = EN.newRun(K, o(v7, { relics: SL }));
+    if (EN.lineupOn(r) && EN.benchN(r, K) === 1) {
+      r.bench = [r.bag[r.bag.length - 1]];
+      ok(EN.carrySet(r, K, SL, 'tube').ok && J(r.bench) === '[]' && EN.benchN(r, K) === 0, '帶側袋開局、改帶別件：替補格沒了，替補清掉', r.bench);
+      const r2 = EN.newRun(K, o(v7, { relics: SL, carry: ['tube'] })); r2.bench = [];
+      ok(EN.carrySet(r2, K, SL, 'sleeve').ok && EN.benchN(r2, K) === 1 && J(r2.bench) === '[]', '反過來改帶側袋：多一格替補（空著，等上場面板挑）');
+    } else ok(J(r.relics) === J(['sleeve']) || !EN.lineupOn(r), '（這一組規則側袋不給替補格：略過）', { on: EN.lineupOn(r), bn: EN.benchN(r, K), relics: r.relics }); }
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }

@@ -310,6 +310,7 @@
 //              relicGive(run, content, id, drop) -> {ok, drop}｜{ok:false, error:'owned'|'badDrop'|'major'}（所有發配件的地方都走它；choose 的 relic／buyRelic／stallAct 多一個錯誤碼 'major'）
 //              C2 櫃檯每輪 n 件——restock → counterPick(run, content, run.v7.counter)（整個配件池用雜湊挑、不取亂數）· counterPool
 //              C3 帶一件開局——carryOffer(content, relics, o) -> null｜{n, list, ask}（畫面開局前問）· newRun 的 o.carry（挑的那幾件）→ relicStart · v7ForRun(content, o)
+//                carrySet(run, content, relics, id) -> {ok, relics, from}｜{ok:false, error}（畫面第四段：挑完王牌才問帶哪一件；只在第 1 位開打前；重算 run.relics 與這一輪櫃檯的配件 counterNow，不取對決亂數）
 //              C4 配件數字與字——fightSetup → playerDef(…, {rfx}) → relicV7（把 run.v7.relics 的 fx 與字疊到對決裡你身上的配件；序章、切磋不疊）· relicInfo(content, id, run.v7)（畫面拿字）·
 //                outcome：舊五件先看 fx（colorHit／guard／sameHit）、沒有才退回 CFG；新鍵 backHit／combo3（P.g2prev.k）／caughtHit · handPlusOf(run, content)（側袋：手牌多一張；benchN 不再算它）· g2Start 事件多 backs（a1 的場）
 // ============================================================================================================================
@@ -2970,6 +2971,40 @@
     if (LT.on) { SH.lot = drawLot(run, content, LT); shelve(run, content); }
     else if (SH.lot) delete SH.lot;                    // lot 關（sim --lot off、緊急關閉）：沒有檔
     return SH;
+  }
+  // v7 C3 畫面接口（S2 畫面第四段；dev/v7/ui/RULINGS.md 4）：開局先帶清單第一件、挑完王牌才問要帶哪一件 → 第 1 位開打前改帶別件。
+  //   counterNow(run, content)＝這一輪櫃檯照現在身上的配件會擺哪幾件：restock 配件那一段的同一套算法（同一個 #shop# 種子，先讓 stockBins 把亂數取到同一個位置；
+  //     不碰 run.rng、不改 run）。restock 那四行要改時這裡跟著改（engine.test #58 釘「carrySet 之後＝一開始就那樣開」）
+  //   carrySet(run, content, relics, id)：relics＝上一趟的配件（開這一趟時給 newRun 的 o.relics；carryOffer 的 list 也可以）、id＝要帶的那一件（carry 2 件以上＝陣列）。
+  //     只在 c3 的一趟、第 1 位開打前（canSwitchAce）、身上還是開局帶的那一份（至少一件、每件都在清單裡、沒超過 carry 件；賣掉了、買過或拿過別的＝'changed'）才收。
+  //     做兩件事：run.relics＝relicStart(…, 挑的)（跟 newRun 的 o.carry 同一支：只認清單裡的、最多 carry 件、主修只留一件）；這一輪櫃檯的配件照新的身上重擺（counterNow）。
+  //     替補格跟著配件少了就收（側袋；跟 luBagSync 同一行）。不取對決亂數、不動箱子／特價箱／一檔貨；包包沒動過＝跟一開始就 newRun(o.carry) 逐位元相同
+  //     （c2 沒開的一趟只差特價箱那一格：櫃檯的池子長度跟著身上的變、#shop# 亂數多取少取一次，一開始就那樣開的話特價箱會不同；這裡不重擺，開局那三張可能已經挑了）。
+  //     回 {ok:true, relics, from}（from＝原本帶的）｜{ok:false, error:'badRun'|'off'|'notNow'|'badId'|'changed'}（失敗＝什麼都不改）
+  function counterNow(run, content) {
+    const EC = econ(content), st = { rng: fnv1a32(run.seedKey + '#' + run.runNo + '#shop#' + (run.round || 1)) || 1 };
+    const span = (lohi, fallback) => { const lo = (lohi && lohi[0]) | 0 || fallback[0], hi = (lohi && lohi[1]) | 0 || fallback[1]; return lo + Math.floor(rng(st) * (Math.max(hi, lo) - lo + 1)); };
+    stockBins(run, content, st);
+    const CT = v7On(run, 'c2') && isPlain(run.v7.counter) ? run.v7.counter : null;
+    const rp = CT ? counterPick(run, content, CT) : (((content.relicShop || {}).pool) || []).filter(id => relicFree(run, content, id));
+    shuffle(rp, st);
+    const rk = span(EC.relicStock, ECON.relicStock);
+    return rp.slice(0, CT ? rp.length : Math.min(rk, rp.length));
+  }
+  function carrySet(run, content, relics, id) {
+    const fail = error => ({ ok: false, error });
+    if (!run || !Array.isArray(run.relics) || !run.shop) return fail('badRun');
+    const V = run.v7;
+    if (!V || !V.rules || V.rules.c3 !== true) return fail('off');
+    if (!canSwitchAce(run, content)) return fail('notNow');
+    const list = carryBase(content, relics), n = Math.min(carryN(V), list.length), pick = (Array.isArray(id) ? id : [id]).filter((x, k, a) => a.indexOf(x) === k);
+    if (!pick.length || pick.length > n || !pick.every(x => typeof x === 'string' && list.includes(x))) return fail('badId');
+    const next = relicStart(content, V, relics, pick), from = run.relics.slice();
+    if (!from.length || JSON.stringify(relicStart(content, V, relics, from)) !== JSON.stringify(from)) return fail('changed');   // 身上不是「從清單挑的那一份」（空了、多了、有清單外的）
+    run.relics = next;
+    run.shop.relics = counterNow(run, content);
+    if (lineupOn(run) && Array.isArray(run.bench)) { const bn = benchN(run, content); if (run.bench.length > bn) run.bench = run.bench.slice(0, bn); }
+    return { ok: true, relics: next.slice(), from };
   }
   // 今天的箱子迴圈（restock 拆出來，一行不改；定稿 E2）：每一區從 bins.js 的 pool 抽 FEATURE 2–3／其他 4–6 張、全店不重複。回 {key: [ids]}
   function stockBins(run, content, st) {
@@ -7482,7 +7517,7 @@
     LINEUP, WEAR, luCfg, wearCfg, lineupOn, wearOn, luRound, wearRound, teaOf, teaWashPick, benchN, wornCard, wearLayers, lineupOf, lineupPolicy, lineupQuiet, lineupPrep, luMains, luScoreOf, fixLineup,
     luNewRound,   // v6 第 2 段：試玩面板「換輪回耐聽」照換輪那一步算（ui.js tryBack；遊戲本身照舊只在 advance 裡叫）
     isSlotRelic, relicN, relicFull,
-    isMajor, majorsOf, relicClash, relicFree, relicNeed, relicGive, carryBase, v7ForRun, relicStart, carryOffer, counterPool, counterPick,   // v7 C1／C2／C3
+    isMajor, majorsOf, relicClash, relicFree, relicNeed, relicGive, carryBase, v7ForRun, relicStart, carryOffer, carrySet, counterNow, counterPool, counterPick,   // v7 C1／C2／C3
     v7RelicCfg, v7RelicFx, relicV7, relicInfo, handPlusOf,   // v7 C4
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
     V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ShopKept, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
