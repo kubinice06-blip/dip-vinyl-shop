@@ -772,3 +772,221 @@ e2e 建議開新檔 `tests/e2e-v7.mjs`（寫法照 `e2e-lineup.mjs`：`record(�
 18. **六手比聲望條贏的大章標題**（主線）：建議 v7 的場贏的時候標題用現成的 `koWin`「品味勝出」、副標照舊寫比數（§1-e（b））。不改也不影響其他東西。
 19. **「櫃檯看過了沒」畫面自己記**（實作）：引擎沒有欄位，記在 `save.seen.counterAt`（`seedKey#runNo#round`）。換裝置或清存檔會再亮一次，無害。
 20. **`tipRest` 是規格沒列的新句**（店主）：「放過的唱片休息 {n} 手，到了就回來。」（裁定 31）。不要的話第一次休息就只有籤，沒有任何說明。
+
+## 6. 截圖清單
+
+截圖不進 repo，放在這個工作階段的暫存目錄（容器重啟或清理後會不見）。重拍：repo 根目錄開靜態伺服器在 8790 埠，然後 `node game-lab/dev/v7/ui/mock/base.mjs`（底圖）、`node game-lab/dev/v7/ui/mock/shots.mjs`（十二個狀態；可以只跑幾個：`shots.mjs a,b 375`）。要換輸出目錄設環境變數 `V7_SHOTS`。量到的數字與自我檢查結果在同一個目錄的 `measure.json`：
+
+`/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/measure.json`
+
+每個狀態兩個尺寸各一張（375×548、390×664；deviceScaleFactor 1），共 114 張：十二個狀態 92 張、底圖 22 張。
+
+### a. 對決開場
+
+- 開場第 1 手：他那格三張色背（王牌冷門、硬蕊、硬蕊）＋「他・手上三張」；手牌每張左上兩行小標（屬性全名＋星數）；稱號籤與品底小籤收掉，名字後面多「▾」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/a-375x548-open-hand1.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/a-390x664-open-hand1.png`
+- 點他的名字跳出的小框（稱號＋品味、底氣的白話），兩行，不蓋色背。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/a-375x548-name-pop.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/a-390x664-name-pop.png`
+- 對照（不建議）：色背排成三條橫的。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/a-375x548-alt-rows.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/a-390x664-alt-rows.png`
+
+### b. 打開一張牌
+
+- 打開第 2 張（經典 5）：色背底下出現「被剋／剋 7／剋 7」，三角圖亮你這一色的兩條邊。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-375x548-card1-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-390x664-card1-open.png`
+- 打開第 4 張（硬蕊 5）：詞換成「剋不動／同色／同色」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-375x548-card3-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-390x664-card3-open.png`
+- 打開王牌：能力框縮窄之後三張色背都看得到，註腳自己一行、「發動」整寬。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-375x548-ace-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-390x664-ace-open.png`
+- 對照（現行的問題）：能力框照現在的 230px 寬，蓋掉右邊兩張色背。自我檢查唯一留著的一條。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-375x548-ace-open-now.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-390x664-ace-open-now.png`
+- 對照（不建議）：橫排色背打開牌的樣子，詞在每條右端。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-375x548-alt-rows-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-390x664-alt-rows-open.png`
+- 對照（請店主看圖）：手牌小標寫成單行「經 5」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-375x548-card1-open-chip-oneline.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/b-390x664-card1-open-chip-oneline.png`
+
+### c. 休息中的牌
+
+- 休息 3 手、第 2 手：剛丟的那張回到原位、變淡，掛「休息／3」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-375x548-rest3-hand2.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-390x664-rest3-hand2.png`
+- 休息 3 手、第 3 手：兩張在休息（數字 3 與 2）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-375x548-rest3-hand3.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-390x664-rest3-hand3.png`
+- 同上，打開一張還能出的牌：休息的牌位置不動、照樣疊著。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-375x548-rest3-hand3-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-390x664-rest3-hand3-open.png`
+- 休息 2 手的版本、第 2 手：籤上是「休息／2」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-375x548-rest2-hand2.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-390x664-rest2-hand2.png`
+- 休息 2 手的版本、第 3 手：兩張在休息（數字 2 與 1）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-375x548-rest2-hand3.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-390x664-rest2-hand3.png`
+- 同上，打開一張還能出的牌。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-375x548-rest2-hand3-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/c-390x664-rest2-hand3-open.png`
+
+### d. 第四手最擠
+
+- 休息 3 手、第 4 手：三張在休息，只剩兩張能出。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/d-375x548-rest3-hand4.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/d-390x664-rest3-hand4.png`
+- 同上，打開能出的其中一張。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/d-375x548-rest3-hand4-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/d-390x664-rest3-hand4-open.png`
+- 休息 2 手的版本、第 4 手：兩張在休息、三張能出。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/d-375x548-rest2-hand4.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/d-390x664-rest2-hand4.png`
+- 同上，打開一張。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/d-375x548-rest2-hand4-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/d-390x664-rest2-hand4-open.png`
+
+### e. 揭曉後的結果句
+
+- 有線索、他照實出、你剋中：第一行「讀對了。」開頭，第三行「他照實出。」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/e-375x548-result-read-right.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/e-390x664-result-read-right.png`
+- 提示沒指顏色時剋中：不加「讀對了。」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/e-375x548-result-no-clue.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/e-390x664-result-no-clue.png`
+- 新句「他想抓你上一手，被你閃掉了。」＋翻面的金字；375×548 補充句先收掉。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/e-375x548-result-dodge-flip.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/e-390x664-result-dodge-flip.png`
+- 同上再加大場面的章「看穿」，收在結果框左下角。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/e-375x548-result-big-moment.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/e-390x664-result-big-moment.png`
+
+### f. 他只剩兩張、一張
+
+- 兩張色背（經典、王牌冷門）置中，底下「他・手上兩張」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/f-375x548-two-backs.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/f-390x664-two-backs.png`
+- 同上打開一張牌：詞「同色／被剋」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/f-375x548-two-backs-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/f-390x664-two-backs-open.png`
+- 一張色背（硬蕊），底下「他・最後一張」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/f-375x548-one-back.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/f-390x664-one-back.png`
+- 同上打開一張牌：詞「剋 7」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/f-375x548-one-back-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/f-390x664-one-back-open.png`
+
+### g. 手牌六張、他開場少一張
+
+- 手牌六張（唱片袋側袋）；他被碳纖維刷拿掉一張，最右邊 26px 虛線框寫刪除線的「冷門」與「拿掉」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-375x548-hand6-cut1.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-390x664-hand6-cut1.png`
+- 同上打開一張牌：「剋 6／被剋／被剋／拿掉」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-375x548-hand6-cut1-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-390x664-hand6-cut1-open.png`
+- 同上，把詞蓋成最長的（剋不動、剋不動、不一定），量最擠時詞與詞的間距。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-375x548-hand6-cut1-open-longest-words.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-390x664-hand6-cut1-open-longest-words.png`
+- 六張手牌的第 2 手，一張在休息（休息數是蓋的，見 §4-6）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-375x548-hand6-hand2-rest.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-390x664-hand6-hand2-rest.png`
+- 同上，打開最左邊那張。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-375x548-hand6-hand2-rest-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/g-390x664-hand6-hand2-rest-open.png`
+
+### h. 六星的牌
+
+- 手牌裡有一張 6 星：小標的星數格整格屬性色、白字。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/h-375x548-hand-6star.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/h-390x664-hand-6star.png`
+- 打開那張 6 星：屬性鈕與色背的詞都照 6 星算。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/h-375x548-hand-6star-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/h-390x664-hand-6star-open.png`
+- 包包面板：6 星那一軸屬性色實心；醫生壓過的那張掛「壓」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/h-375x548-bag-6star.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/h-390x664-bag-6star.png`
+- 戰利品畫面：候選牌的 6 星同一個畫法。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/h-375x548-loot-6star.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/h-390x664-loot-6star.png`
+
+### i. 來客畫面
+
+- 第 6 位（第 2 輪剛開始）：頭像下「主打○○」、「這一輪上場」＋五張小封面＋「換」、底欄「櫃檯換貨」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/i-375x548-night-round-start.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/i-390x664-night-round-start.png`
+- 按「換」開的上場面板：頂排的色點換成主打色全名，星數照這一趟手上的版本。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/i-375x548-lineup-panel-after-swap.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/i-390x664-lineup-panel-after-swap.png`
+
+### j. 開局帶一件配件
+
+- 現成的挑王牌面板（帶一件接在它後面）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/j-375x548-1-ace-pick.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/j-390x664-1-ace-pick.png`
+- 帶一件面板：老闆口吻的標題、三件配件、預設選第一件、「就帶這件」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/j-375x548-2-carry-pick.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/j-390x664-2-carry-pick.png`
+
+### k. 規則卡補充、老闆那一句
+
+- 對照：現行的規則卡。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-375x548-rules-now.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-390x664-rules-now.png`
+- v7 的規則卡：六行不動，下面多色背那一句，上場那段換成 v7 三句（休息 3 手）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-375x548-rules-v7-rest3.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-390x664-rules-v7-rest3.png`
+- 同上，休息 2 手的版本。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-375x548-rules-v7-rest2.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-390x664-rules-v7-rest2.png`
+- 第一次看到色背：老闆的舞台泡泡「封套寫什麼，他才出得了什麼。」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-375x548-owner-line-first-backs.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-390x664-owner-line-first-backs.png`
+- 同上，泡泡還在的時候打開一張牌（不擋選牌，丟出第一手才收）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-375x548-owner-line-card-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/k-390x664-owner-line-card-open.png`
+
+### l. 試玩面板
+
+- 試玩面板最上面「v7：讓對決更好玩」一段，六顆鈕。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/l-375x548-try-panel-v7.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/l-390x664-try-panel-v7.png`
+
+### 底圖（現行畫面，舊規則的一趟；`mock/base.mjs`）
+
+- 現行對決開場：他那格是「？」。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-duel-1-closed.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-duel-1-closed.png`
+- 現行打開一張牌。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-duel-2-open.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-duel-2-open.png`
+- 現行結果框停住等點。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-duel-3-result.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-duel-3-result.png`
+- 現行第 2 手（補牌、上一手那一列）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-duel-4-hand2.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-duel-4-hand2.png`
+- 現行王牌能力框（230px 寬）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-duel-5-acebox.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-duel-5-acebox.png`
+- 現行來客畫面（第 7 位）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-night-pos7.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-night-pos7.png`
+- 現行配件面板（一趟帶三件）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-relics-sheet.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-relics-sheet.png`
+- 現行上場面板（第 16 位，換輪自己跳出來）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-lineup-panel.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-lineup-panel.png`
+- 現行來客畫面的上場列（第 16 位）。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-night-pos16-lurow.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-night-pos16-lurow.png`
+- 現行第 1 位開打前的挑王牌面板。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-acepick.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-acepick.png`
+- 現行櫃檯抽屜。
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-375x548-counter.png`
+  - `/tmp/claude-0/s/913273823859/scratchpad/v7/ui/shots/base-390x664-counter.png`
