@@ -25,10 +25,21 @@
 //   V7   結果句（直接餵 clashText 五組）：沒線索不加「讀對了。」、有線索照舊、readHonest 照舊「他照實出。」、read＋唬人兩種第三行；不帶 o 逐字照舊
 //   V8   大場面的章：他唬人你看穿的一手一顆「看穿」、不蓋字、不擋點擊、停住等點、點了一起收；最擠的字（打穿王牌＋14 個字的第三行）不相交；收尾那一手不蓋小章
 //   V9   結果框放得下：三句補充句＋翻面＋新句，矮盤面先壓成一行（.v7x1）、紀錄裡是全文
+// 第三段（來客畫面與包包）：
+//   V12b 六星與這一趟的星數（V12 的另一半）：包包裡保留成 6 星的那張實心格、不掛「壓」（保留後又給醫生壓過的才掛）、王牌那格沒有；戰利品列的實心格＝pending.kept 裡 6 星的張數、收了以後包包裡還是 6；
+//        櫃檯箱子架上每一張畫的星＝E.v7Card、買一張 → 包包裡那張跟架上一樣
+//   V13  來客畫面（第 6 位）：不自己跳上場面板；頭像下「主打○○」五顆（全名、屬性色底）；「這一輪上場」＋五張＝E.lineupPolicy＋「換」；「下一位」下緣 ≤ 底欄上緣、底欄下緣 ≤ 視窗高；沒有「櫃檯到貨」；
+//        沒看過上場面板的人＝老闆說那一句、不跳面板
+//   V13b 換與不換：點列 → 上場面板、頂排主打籤＝還沒打的客人；換一張、就這五張 → 列上是新的五張、右端「已定」；重種不開面板直接「下一位」→ run.lineup＝E.lineupPolicy 的五張
+//   V13c 櫃檯到貨（裁定 33）：第 1 位、第 6 位沒有；打完第 6 位到第 7 位 → 在（字、讀屏字、≥40×40、整個在畫面裡）；點它 → 櫃檯抽屜（配件＝run.shop.relics，名字與說明＝E.relicInfo）；關掉就不亮、重進也不亮；第 11 位一進來就在
+//   V13d v7 的一趟裡去切磋：舊畫面（.dl 沒有 .v7／.v7r、他那格「？」）；要挑上場時照列上五張送出、不跳面板
+//   V13e 一輪中途（第 7 位）：右端「已定」（.lk0）跟第 6 位的「換」同一個位置；讀屏字；點整列＝開包包
+//   V13f 資料卡：「主打：○○」（v7 全關＝照舊「常出：」）
+//   V13g 配件：配件面板的名字與說明＝E.relicInfo；撞主修（加星的配件一次一件）＝櫃檯與領獎都出「換主修」的單子、那句剛好一次；v7 全關＝兩件都帶、不出單子
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.V7_ONLY || '').split(',').filter(Boolean);
@@ -318,6 +329,32 @@ const callLook = page => C(page, () => {
 const bigOk = (m, text) => !!m && m.n === 1 && m.tx === text && m.fs === '14px' && m.big[3] >= 16 && m.pe === 'none' && !m.hit.length && m.rowGap >= 0 && m.rowGapAll >= 0;
 const bigTxt = m => (m ? `「${m.tx}」×${m.n} ${m.fs} ${J(m.big)}${m.small ? '（不轉的那一版）' : ''}、壓到字 ${J(m.hit)}、離「你」那一列 ${m.rowGap}` : '沒量到');
 
+
+// ---- 第三段：來客畫面現在的樣子（主打籤、上場列、「下一位」、底欄、櫃檯到貨；框＝{x,y,w,h,b（下緣）,r（右緣）}）----
+const nightLook = page => C(page, () => {
+  const f = n => Math.round(n * 10) / 10, R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: f(r.left), y: f(r.top), w: f(r.width), h: f(r.height), b: f(r.bottom), r: f(r.right) }; };
+  const Ct = window.DipLabContent, E = window.DipLabEngine, r = window.__lab.run, q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
+  const gs = E.roundGuests(r, Ct), P = r.lineupDue ? E.lineupPolicy(r, Ct) : null;
+  const probe = document.createElement('i'); document.body.appendChild(probe);
+  const col = a => { probe.style.color = `var(--${a})`; return getComputedStyle(probe).color; };
+  const cols = { c: col('c'), o: col('o'), h: col('h') }; probe.remove();
+  const own = e => { if (!e) return null; const b = e.getBoundingClientRect(), t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!(t && (t === e || e.contains(t))); };
+  const lab = id => { const c = Ct.cards[id]; return c ? c.artist + '《' + c.album + '》' : null; };
+  const row = q('.lb-lurow'), sw = q('.lb-lurow .v7sw'), ct = q('.lb-bagline .v7ct'), go = q('.lb-night [data-a=go]'), lk = row && row.querySelector('.lk');
+  const minis = row ? [...row.querySelectorAll('.cs:not(.bn) .lu-mini:not(.empty) .lb-cv')].map(e => e.getAttribute('aria-label')) : [];
+  return {
+    pos: r.pos, round: r.round, idx: r.idx, due: !!r.lineupDue, lineup: Array.isArray(r.lineup) ? r.lineup.slice() : null, policy: P ? P.ids.slice() : null,
+    mains: gs.map(g => g.main), done: gs.map(g => !!g.done), sheets: qa('.lb-sheet').map(e => e.className), cols, vh: innerHeight, vw: innerWidth,
+    nc: qa('.lb-night .nc').map(e => { const m = e.querySelector('.v7m'), nm = e.querySelector('.nm'), cs = m && getComputedStyle(m);
+      return { box: R(e), aria: e.getAttribute('aria-label') || '', m: m && { tx: m.textContent, fs: parseFloat(cs.fontSize), bg: cs.backgroundColor, fg: cs.color, box: R(m) }, dt: !!e.querySelector('.dt'), nmH: nm ? f(nm.getBoundingClientRect().height) : 0, nmLH: nm ? parseFloat(getComputedStyle(nm).lineHeight) || 0 : 0 }; }),
+    row: row && { cls: row.className, a: row.dataset.a, aria: row.getAttribute('aria-label') || '', box: R(row), lk: lk ? lk.textContent : null, lkFs: lk ? parseFloat(getComputedStyle(lk).fontSize) : null, minis: minis.length, ids: minis.map(lb => r.bag.find(id => lab(id) === lb) || null), own: own(row) },
+    sw: sw && { tx: sw.textContent, cls: sw.className, box: R(sw), fs: parseFloat(getComputedStyle(sw).fontSize), border: getComputedStyle(sw).borderTopStyle },
+    go: R(go), goOwn: own(go), bar: R(q('.lb-bagline')), barCls: (q('.lb-bagline') || {}).className || '',
+    ct: ct && { tx: ct.textContent, aria: ct.getAttribute('aria-label'), box: R(ct), own: own(ct), fs: parseFloat(getComputedStyle(ct.querySelector('span')).fontSize) },
+    rl: R(q('.lb-bagline .rl')), bagB: R(q('.lb-bagline .bag')),
+    scroll: { app: (q('#app') || {}).scrollTop || 0, over: document.documentElement.scrollHeight - innerHeight }
+  };
+});
 async function runSize(browser, w, h) {
   const size = `${w}x${h}`;
 
@@ -982,6 +1019,343 @@ async function runSize(browser, w, h) {
         (small ? `壓成一行 .v7x1 ${m.x1}（沒有整行收 ${!m.x}）：補充句三句同一行 ${m.nt && m.nt.tops.length === 1}、行高 ${m.nt && m.nt.lineH}px（≤13）、尾端省略 ${m.nt && m.nt.cut}、在框裡 ${m.nt && m.nt.in}` : `不需要壓（沒有 .v7x1 ${!m.x1}、.v7x ${!m.x}）：補充句三句都在、沒被切 ${m.nt && !m.nt.cut}`) +
         `；翻面金字「${m.enc && m.enc.tx}」與第三行都在框裡 ${!!(m.enc && m.enc.in && m.l3in)}；章 ${bigTxt(m)}；紀錄第 ${m.cl.n} 手的補充句 ${J(rc.li)}＝全文 ${!!full}、第三行「${rc.v3}」；${errTxt(page)}`);
     } catch (e) { record('V9', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ================================================================ 第三段：來客畫面與包包（PLAN §1-h、§1-i、§1-j（c）；BUILD「第三段」）
+  // ---------------------------------------------------------------- V13 來客畫面（第 6 位＝第 2 輪第一位，要挑上場）
+  if (want('V13')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      await start(page, { seed: { pos: 6 } });
+      const m = await nightLook(page);
+      const U = await C(page, () => window.DipLabContent.v7.ui);
+      const noPanel = !m.sheets.some(s => /lineup/.test(s));
+      const tags = m.nc.length === 5 && m.nc.every((n, k) => n.m && n.m.tx === '主打' + ZH[m.mains[k]] && n.m.fs >= 11 && n.m.bg === m.cols[m.mains[k]] && n.m.fg === 'rgb(255, 255, 255)' && !n.dt && n.aria.includes('主打' + ZH[m.mains[k]]) && n.m.box.x >= n.box.x - 0.5 && n.m.box.r <= n.box.r + 0.5);
+      const rowOk = !!m.row && /\bv7\b/.test(m.row.cls) && m.row.a === 'luSwap' && m.row.lk === U.luRow && m.row.lkFs >= 11 && m.row.minis === 5 && J(m.row.ids) === J(m.policy) && m.row.aria.startsWith(U.luRow + '：') && m.row.aria.endsWith(U.luSwapAria) && m.row.own && m.row.box.h >= 44 && m.row.box.r <= m.vw + 0.5;
+      const swOk = !!m.sw && m.sw.tx === U.luSwap && !/lk0/.test(m.sw.cls) && m.sw.fs >= 11 && m.sw.box.r <= m.row.box.r + 0.5 && m.sw.box.y >= m.row.box.y - 0.5 && m.sw.box.b <= m.row.box.b + 0.5;
+      const fit = !!m.go && !!m.bar && m.go.h >= 44 && m.go.b <= m.bar.y + 0.05 && m.bar.b <= m.vh + 0.05 && m.goOwn && m.row.box.b <= m.go.y + 0.05 && m.scroll.over <= 1 && m.scroll.app <= 1;
+      const two = m.nc.filter(n => n.nmH > n.nmLH * 1.5).length;
+      const noCt = !m.ct && !/v7new/.test(m.barCls);
+      // 老闆那一句：沒看過上場面板的人（seen.lineup 沒記）第一次看到這一列時說；不跳面板
+      await start(page, { q: Q(''), seed: { pos: 6 }, seen: { lineup: false }, fastWait: 200 });   // 不加速：泡泡照真的停 4.2 秒
+      const first = await C(page, () => window.DipLabContent.lineup.ui.first || null);
+      const sayNow = () => C(page, () => [...document.querySelectorAll('.ds-say, .lb-toast:not(.out)')].map(e => (e.textContent || '').trim()).filter(Boolean));
+      let said = null;
+      for (let k = 0; k < 40 && !said; k++) { const b = await sayNow(); if (b.some(t => t.includes(first))) said = b; else await sleep(120); }
+      await sleep(1800);                                  // 講到一半不被別句（今天幫你留了一張…、客人的開場白）蓋掉
+      const still = (await sayNow()).some(t => t.includes(first));
+      const m2 = await nightLook(page);
+      const seenNow = await C(page, () => JSON.parse(localStorage.getItem('dipGameLab_v1')).seen.lineup === true);
+      const firstOk = !m2.sheets.some(s => /lineup/.test(s)) && seenNow && !!first && !!said && still;
+      record('V13', size, noPanel && tags && rowOk && swOk && fit && noCt && firstOk && !errs(page).length,
+        `第 ${m.pos} 位（第 ${m.round} 輪第 ${m.idx + 1} 位、要挑上場 ${m.due}）：沒有自己跳上場面板 ${noPanel}；主打籤 ${J(m.nc.map(n => n.m && n.m.tx))}＝「主打」＋roundGuests 的 main ${tags}（字級 ${m.nc[0].m && m.nc[0].m.fs}px、底色＝屬性色、白字、舊的色點沒有）；` +
+        `上場列「${m.row && m.row.lk}」${J(m.row && [m.row.box.x, m.row.box.y, m.row.box.w, m.row.box.h])}、小封面 ${m.row && m.row.minis} 張＝E.lineupPolicy 的五張 ${m.row && J(m.row.ids) === J(m.policy)}、「${m.sw && m.sw.tx}」${J(m.sw && [m.sw.box.x, m.sw.box.y, m.sw.box.w, m.sw.box.h])}、讀屏「${m.row && m.row.aria.slice(-8)}」${rowOk && swOk}；` +
+        `一格 ${m.nc[0].box.w}×${m.nc[0].box.h}（名字折成兩行的 ${two} 位）；「下一位」${J([m.go.x, m.go.y, m.go.w, m.go.h])} 下緣 ${m.go.b} ≤ 底欄上緣 ${m.bar.y}（餘 ${Math.round((m.bar.y - m.go.b) * 10) / 10}px）、底欄下緣 ${m.bar.b} ≤ 視窗 ${m.vh} ${fit}；這一位沒有「櫃檯到貨」${noCt}；` +
+        `沒看過上場面板的人：老闆說「${said ? said.join(' / ').slice(0, 40) : '（沒說）'}」、1.8 秒後還在（沒被別句蓋掉）${still}、不跳面板、記成看過 ${firstOk}；${errTxt(page)}`);
+    } catch (e) { record('V13', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V13b 換與不換
+  if (want('V13b')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      await start(page, { seed: { pos: 6 } });
+      const m0 = await nightLook(page);
+      await tapAt(page, '.lb-lurow.v7');
+      const opened = await page.waitForSelector('#panel > .lb-sheet.lineup [data-a=luGo]', { timeout: 5000 }).then(() => true, () => false);
+      await sleep(500);
+      const p = await C(page, () => { const s = document.querySelector('.lb-sheet.lineup'), g = [...s.querySelectorAll('.lu-gs .lu-g')];
+        return { g: g.length, m: g.map(e => { const x = e.querySelector('.v7m'); return x ? { tx: x.textContent, fs: parseFloat(getComputedStyle(x).fontSize), bg: getComputedStyle(x).backgroundColor } : null; }), dt: s.querySelectorAll('.lu-gs .dt').length, aria: g.map(e => e.getAttribute('aria-label')),
+          slots: [...s.querySelectorAll('.lu-slot:not(.bn)')].length, off: [...s.querySelectorAll('.lu-bag .lu-bt:not(.on):not(.onb)')].map(e => e.dataset.id) }; });
+      const left = m0.done.filter(d => !d).length;
+      const topOk = opened && p.g === left && p.m.every((x, k) => x && x.tx === ZH[m0.mains.filter((_, i) => !m0.done[i])[k]] && x.fs >= 11 && x.bg === m0.cols[m0.mains.filter((_, i) => !m0.done[i])[k]]) && p.dt === 0 && p.aria.every(a => /主打：/.test(a) && !/常出/.test(a));
+      // 換一張（點包包裡一張沒上場的）→ 就這五張
+      const pick = p.off[0];
+      if (pick) { await tapAt(page, `.lb-sheet.lineup .lu-bt[data-id="${pick}"]`); await sleep(350); }
+      await tapReady(page, '#panel > .lb-sheet.lineup [data-a=luGo]');
+      await page.waitForFunction(() => !document.querySelector('#panel > .lb-sheet.lineup'), null, { timeout: 5000 }).catch(() => {});
+      await sleep(600);
+      const m1 = await nightLook(page);
+      const swapped = !!pick && !m1.sheets.some(s => /lineup/.test(s)) && !m1.due && Array.isArray(m1.lineup) && m1.lineup.includes(pick) && J(m1.lineup) !== J(m0.policy) && m1.lineup.filter(id => !m0.policy.includes(id)).length === 1 &&
+        J(m1.row.ids) === J(m1.lineup) && m1.row.a === 'lineup' && !!m1.sw && /lk0/.test(m1.sw.cls) && m1.sw.tx === '已定';
+      // 重種一次：不開面板、直接按「下一位」
+      await start(page, { seed: { pos: 6 } });
+      const m2 = await nightLook(page);
+      await C(page, () => { window.__luSeen = 0; new MutationObserver(() => { if (document.querySelector('.lb-sheet.lineup')) window.__luSeen++; }).observe(document.getElementById('app') || document.body, { childList: true, subtree: true }); });
+      await tapReady(page, '.lb-night [data-a=go]');
+      const dOk = await duelReady(page, 30000); await sleep(400);
+      const d = await C(page, () => { const r = window.__lab.run, v = window.DipLabDuel.api().view(); return { lineup: r.lineup, due: !!r.lineupDue, luSeen: window.__luSeen, hand: v.hand.filter(Boolean).map(c => c.id), toast: [...document.querySelectorAll('.lb-toast')].map(e => e.textContent) }; });
+      const direct = dOk && m2.due && J(d.lineup) === J(m2.policy) && !d.due && d.luSeen === 0 && d.hand.every(id => d.lineup.includes(id));
+      record('V13b', size, topOk && swapped && direct && !errs(page).length,
+        `點上場列 → 上場面板開 ${opened}；頂排主打籤 ${J(p.m.map(x => x && x.tx))}＝還沒打的 ${left} 位（全名、不寫「主打」、字級 ${p.m[0] && p.m[0].fs}px、沒有舊色點 ${p.dt === 0}、讀屏用「主打：」）${topOk}；` +
+        `換一張（${pick}）→ 就這五張：面板關、列上＝run.lineup ${m1.row && J(m1.row.ids) === J(m1.lineup)}、跟預設差一張 ${Array.isArray(m1.lineup) && m1.lineup.filter(id => !m0.policy.includes(id)).length === 1}、右端「${m1.sw && m1.sw.tx}」${swapped}；` +
+        `重種、不開面板直接「下一位」→ 進對決 ${dOk}、run.lineup＝先前 E.lineupPolicy 的五張 ${J(d.lineup) === J(m2.policy)}、上場面板出現 ${d.luSeen} 次、手牌都在上場五張裡 ${d.hand.every(id => (d.lineup || []).includes(id))} ${direct}；${errTxt(page)}`);
+    } catch (e) { record('V13b', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V13c 櫃檯到貨（裁定 33）；V13e 一輪中途「已定」（同一趟：第 6 位打完到第 7 位）
+  if (want('V13c') || want('V13e')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const U = await (async () => { await start(page, { seed: { pos: 1, hp: 14, maxHp: 14, atk: 0, def: 0, level: 1 } }); return C(page, () => window.DipLabContent.v7.ui); })();
+      const a1 = await nightLook(page);
+      await start(page, { seed: { pos: 6, hp: 60, maxHp: 60, atk: 9 } });
+      const a6 = await nightLook(page);
+      // 真的打完第 6 位（forceWin＝直接結算）→ 戰利品不收 → 第 7 位的來客畫面
+      await tapReady(page, '.lb-night [data-a=go]');
+      const dOk = await duelReady(page, 30000); await sleep(300);
+      await C(page, () => window.__lab.forceWin());
+      const lt = await passLoot(page, {});
+      await waitScreen(page, 'night', 20000); await sleep(900);
+      const a7 = await nightLook(page);
+      if (want('V13e')) {
+        const same = !!a6.sw && !!a7.sw && Math.abs(a6.sw.box.x - a7.sw.box.x) <= 0.5 && Math.abs(a6.sw.box.y - a7.sw.box.y) <= 0.5 && a6.sw.box.w === a7.sw.box.w && a6.sw.box.h === a7.sw.box.h;
+        const lk = dOk && a7.pos === 7 && !a7.due && !!a7.row && a7.row.a === 'lineup' && !!a7.sw && /lk0/.test(a7.sw.cls) && a7.sw.tx === U.luLocked && a7.sw.border === 'dashed' && a7.row.aria.endsWith(U.luLockedAria) && J(a7.row.ids) === J(a7.lineup) && a7.row.lk === U.luRow;
+        const n0 = await C(page, () => document.querySelectorAll('.lb-lurow .v7sw').length);
+        await tapAt(page, '.lb-lurow.v7'); await sleep(700);
+        const op = await C(page, () => ({ bag: !!document.querySelector('.lb-sheet.bag'), lu: !!document.querySelector('.lb-sheet.lineup') }));
+        await C(page, () => { const x = document.querySelector('.lb-sheet.bag [data-a=close]'); if (x) x.click(); }); await sleep(400);
+        const fit7 = a7.go.b <= a7.bar.y + 0.05 && a7.bar.b <= a7.vh + 0.05;
+        record('V13e', size, !!lk && same && n0 === 1 && op.bag && !op.lu && fit7 && !errs(page).length,
+          `打完第 6 位到第 ${a7.pos} 位（要挑上場 ${a7.due}）：右端「${a7.sw && a7.sw.tx}」（.lk0、虛線框 ${a7.sw && a7.sw.border}）一顆 ${n0 === 1}、框 ${J(a7.sw && [a7.sw.box.x, a7.sw.box.y, a7.sw.box.w, a7.sw.box.h])} 跟第 6 位的「換」${J(a6.sw && [a6.sw.box.x, a6.sw.box.y, a6.sw.box.w, a6.sw.box.h])} 同一個位置 ${same}；` +
+          `列上＝run.lineup ${a7.row && J(a7.row.ids) === J(a7.lineup)}、讀屏結尾「${a7.row && a7.row.aria.slice(-9)}」；點整列 → 開的是包包 ${op.bag}、不是上場面板 ${!op.lu}；「下一位」下緣 ${a7.go.b} ≤ 底欄上緣 ${a7.bar.y}、底欄下緣 ${a7.bar.b} ≤ ${a7.vh} ${fit7}；${errTxt(page)}`);
+      }
+      if (want('V13c')) {
+        const none1 = a1.pos === 1 && !a1.ct, none6 = a6.pos === 6 && !a6.ct;
+        const c = a7.ct, chip = dOk && a7.pos === 7 && !!c && c.tx === U.counterNew && c.aria === U.counterNewAria && c.box.w >= 40 && c.box.h >= 40 && c.box.x >= 0 && c.box.y >= 0 && c.box.r <= a7.vw + 0.05 && c.box.b <= a7.vh + 0.05 && c.own && c.fs >= 11 && /v7new/.test(a7.barCls) &&
+          (!a7.rl || a7.rl.r <= c.box.x + 0.5) && (!a7.bagB || a7.bagB.r <= c.box.x + 0.5);
+        await tapAt(page, '.lb-bagline .v7ct');
+        const open = await page.waitForFunction(() => window.DipLabEcon.debug().open && document.querySelector('.ec-drawer .ec-row'), null, { timeout: 12000 }).then(() => true, () => false);
+        await sleep(450);
+        const dr = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent; const rows = [...document.querySelectorAll('.ec-drawer .ec-rows .ec-row')];
+          return { want: (r.shop.relics || []).map(id => { const x = E.relicInfo(Ct, id, r.v7); return x.name + '｜' + x.desc; }), got: rows.map(e => e.querySelector('.ec-tx b').firstChild.textContent + '｜' + e.querySelector('.ec-tx small').textContent), ids: rows.map(e => (e.querySelector('[data-r]') || {}).dataset ? e.querySelector('[data-r]').dataset.r : null), shop: (r.shop.relics || []).slice() }; });
+        const drawer = open && dr.got.length === dr.shop.length && dr.shop.length >= 1 && J(dr.got) === J(dr.want) && J(dr.ids) === J(dr.shop);
+        await jsClick(page, '.ec-drawer [data-a=close]');
+        await page.waitForFunction(() => !window.DipLabEcon.isOpen() && !document.querySelector('.ec-drawer'), null, { timeout: 8000 }).catch(() => {});
+        await sleep(700);
+        const b7 = await nightLook(page);
+        const key = await C(page, () => JSON.parse(localStorage.getItem('dipGameLab_v1')).seen.counterAt || null);
+        // 回標題重進：這一輪看過了，不再亮
+        await openTitle(page, Q('&fast=1')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000); await sleep(700);
+        const c7 = await nightLook(page);
+        const gone = !b7.ct && !/v7new/.test(b7.barCls) && !!key && !c7.ct;
+        // 第 11 位（第 3 輪第一位）：一進來就亮
+        await start(page, { seed: { pos: 11, hp: 60, maxHp: 60, atk: 9 } });
+        const a11 = await nightLook(page);
+        const at11 = a11.pos === 11 && a11.idx === 0 && !!a11.ct && a11.ct.tx === U.counterNew && a11.go.b <= a11.bar.y + 0.05 && a11.bar.b <= a11.vh + 0.05 && a11.ct.box.b <= a11.vh + 0.05;
+        record('V13c', size, none1 && none6 && chip && drawer && gone && at11 && !errs(page).length,
+          `第 1 位沒有 ${none1}、第 6 位（第 2 輪第一位）沒有 ${none6}；打完第 6 位到第 7 位 → 「${c && c.tx}」在（讀屏「${c && c.aria}」、框 ${J(c && [c.box.x, c.box.y, c.box.w, c.box.h])} ≥40×40、整個在畫面裡、點得到自己 ${c && c.own}、字級 ${c && c.fs}px、不壓到包包與配件那兩格）${chip}；` +
+          `點它 → 櫃檯抽屜開 ${open}、裡面 ${dr.got.length} 件＝run.shop.relics（名字與說明＝E.relicInfo：${J(dr.got.map(s => s.split('｜')[0]))}）${drawer}；關掉回來不在了（seen.counterAt＝${key}）、回標題重進也不亮 ${gone}；第 11 位（第 3 輪第一位）一進來就在 ${at11}；${errTxt(page)}`);
+      }
+    } catch (e) { for (const n of ['V13c', 'V13e']) if (want(n) && !results.some(r => r.n === n && r.size === size)) record(n, size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V13d v7 的一趟裡去切磋（舊規則、舊畫面；照列上五張送出、不跳上場面板）
+  if (want('V13d')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const who = 'akai';
+      await start(page, { q: Q('&fast=1&crowd=1'), seed: { pos: 6, hp: 60, maxHp: 60, atk: 9 }, seen: { crowdIntro: true, expertIntro: true }, fastWait: 2500 });
+      const m0 = await nightLook(page);
+      await C(page, () => { window.__luSeen = 0; new MutationObserver(() => { if (document.querySelector('.lb-sheet.lineup')) window.__luSeen++; }).observe(document.getElementById('app') || document.body, { childList: true, subtree: true }); });
+      await C(page, a => { const c = window.__lab.crowd; c.close(); c.freezeAt([]); c.spawn(a, 'c-elec', { ms: 120000 }); }, who); await sleep(600);
+      await C(page, a => window.__lab.crowd.enc(a), who);
+      // 等他站在某一格 → 點他 → 邀請面板
+      let sheet = false, hot = null;
+      for (let k = 0; k < 4 && !sheet; k++) {
+        let slot = null; const t0 = Date.now();
+        while (Date.now() - t0 < 20000 && !slot) {
+          slot = await C(page, a => { const s = window.__lab.crowd.enc(); if (!(s && s.ui && s.ui.phase === 'roam' && s.ui.who === a)) return null; const x = window.__lab.crowd.state().slots.find(x => x.on && x.who === a && !x.hidden && x.phase === 'stay' && !x.walking && x.y >= 150); return x ? x.slot : null; }, who);
+          if (!slot) await sleep(150);
+        }
+        if (!slot) break;
+        hot = await tapHot(page, `h => h.id === 'cw-${slot}'`);
+        sheet = await page.waitForSelector('.lb-sheet.float.enc', { timeout: 3000 }).then(() => true, () => false);
+      }
+      await sleep(500);
+      const mid = await C(page, () => ({ due: !!window.__lab.run.lineupDue, luSeen: window.__luSeen, lineup: window.__lab.run.lineup }));
+      const yes = sheet && await tapReady(page, '.lb-sheet.float.enc [data-a=encYes]');
+      const dOk = await duelReady(page, 40000); await sleep(900);
+      const d = await C(page, () => { const r = window.__lab.run, dl = document.querySelector('.dl'), se = document.querySelector('.dl .slot.e'), v = window.DipLabDuel.api().view();
+        return { cls: dl ? dl.className : null, slotE: se ? se.innerText.replace(/\s+/g, ' ').trim() : null, backs: document.querySelectorAll('.dl .v7bk, .dl .v7backs').length, lineup: r.lineup, due: !!r.lineupDue, luSeen: window.__luSeen, enc: !!(r.enc || r.spar || (window.__lab.crowd.enc() || {}).ui), hand: v.hand.filter(Boolean).map(c => c.id), rest: v.rest || null, top: (document.getElementById('top') || {}).innerText || '' }; });
+      const v7c = await v7Classes(page);
+      const old = dOk && d.cls != null && !/(^|\s)v7r?(\s|$)/.test(d.cls) && !v7c.length && /？/.test(d.slotE || '') && d.backs === 0 && !d.rest;
+      const sent = !!yes && mid.due && mid.luSeen === 0 && d.luSeen === 0 && J(d.lineup) === J(m0.policy) && !d.due;
+      record('V13d', size, sheet && old && sent && !errs(page).length,
+        `v7 的一趟第 ${m0.pos} 位（要挑上場 ${m0.due}）叫 ${who} 來切磋：點他（${hot && hot.id}）→ 邀請面板 ${sheet}（這時還沒送上場 ${mid.due}、上場面板出現 ${mid.luSeen} 次）；來一盤 → 進對決 ${dOk}：.dl「${d.cls}」沒有 .v7／.v7r、整頁 v7 開頭的 class ${v7c.length} 個、他那格「${(d.slotE || '').slice(0, 12)}」、沒有色背、沒有休息表 ${old}；` +
+        `上場面板全程出現 ${d.luSeen} 次、run.lineup＝列上那五張（E.lineupPolicy）${J(d.lineup) === J(m0.policy)} ${sent}；${errTxt(page)}`);
+    } catch (e) { record('V13d', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V13f 資料卡「主打：」（v7 全關＝照舊「常出：」）
+  if (want('V13f')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const card = async () => { await tapAt(page, '.lb-night .nc.cur'); await sleep(700); return C(page, () => { const e = document.querySelector('.lb-sheet .bl.ma'), r = window.__lab.run, g = window.DipLabEngine.roundGuests(r, window.DipLabContent).find(x => x.cur); return { tx: e ? e.textContent : null, main: g && g.main, data: e && e.dataset.main, col: e && e.querySelector('b, span, i') ? getComputedStyle(e.querySelector('b, span, i')).color : null, all: (document.querySelector('.lb-sheet') || {}).innerText || '' }; }); };
+      await start(page, { seed: { pos: 7 } });
+      const U = await C(page, () => window.DipLabContent.v7.ui);
+      const a = await card();
+      await start(page, { q: Q('&fast=1&v7=0'), seed: { v7: '0', pos: 7 } });
+      const b = await card();
+      const v7c = await v7Classes(page);
+      const okA = a.tx === U.guestMain.replace('{attr}', ZH[a.main]) && !/常出/.test(a.all) && a.data === a.main;
+      const okB = b.tx === '常出：' + ZH[b.main] && !/主打：/.test(b.all) && !v7c.length;
+      record('V13f', size, okA && okB && !errs(page).length, `v7 的一趟點來客一格：資料卡那一行「${a.tx}」＝guestMain 代入全名 ${okA}（整張卡沒有「常出」${!/常出/.test(a.all)}）；v7 全關的檔：「${b.tx}」照舊、沒有 v7 開頭的 class ${okB}；${errTxt(page)}`);
+    } catch (e) { record('V13f', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V13g 配件：名字與說明讀 E.relicInfo；撞主修出「換主修」（領獎、櫃檯）；v7 全關照舊
+  if (want('V13g')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const U = await (async () => { await start(page, { seed: { pos: 7, relics: ['boost_c', 'cleaner'] }, patch: (run) => { run.money = 9000; run.shop.relics = ['boost_o', 'monitor', 'mat']; } }); return C(page, () => window.DipLabContent.v7.ui); })();
+      // 配件面板：名字與說明＝E.relicInfo（洗碟水在 v7 的說明跟舊的不一樣）
+      await jsClick(page, '.lb-bagline [data-a=relics]'); await sleep(600);
+      const rs = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent; return { got: [...document.querySelectorAll('.lb-sheet .lb-relic')].map(e => e.querySelector('.nm').textContent + '｜' + e.querySelector('.ds').textContent), want: r.relics.map(id => { const x = E.relicInfo(Ct, id, r.v7); return x.name + '｜' + x.desc; }), old: r.relics.map(id => Ct.relics[id].name + '｜' + Ct.relics[id].desc) }; });
+      await C(page, () => { const x = document.querySelector('.lb-sheet [data-a=close]'); if (x) x.click(); }); await sleep(400);
+      const sheetOk = rs.got.length === 2 && J(rs.got) === J(rs.want) && J(rs.want) !== J(rs.old);
+      // 櫃檯：買另一件主修 → 鈕底下小字「換主修」→ 單子只列身上那件主修、掛「換主修」、說明＝relicMajorNote → 賣了再買
+      C(page, () => { window.DipLabEcon.openRelicShop(); }).catch(() => {});
+      await page.waitForFunction(() => window.DipLabEcon.debug().open && document.querySelector('.ec-drawer .ec-row'), null, { timeout: 12000 }).catch(() => {});
+      await sleep(450);
+      const c0 = await C(page, () => { const b = document.querySelector('.ec-drawer [data-a=rbuy][data-r=boost_o]'), o = document.querySelector('.ec-drawer [data-a=rbuy][data-r=monitor]'); return { tx: b ? b.innerText.replace(/\s+/g, ' ').trim() : null, small: b && b.querySelector('small') ? b.querySelector('small').textContent : null, dis: b ? b.disabled : null, other: o ? o.innerText.replace(/\s+/g, ' ').trim() : null, otherMj: !!(o && o.querySelector('.v7mj')) }; });
+      await jsClick(page, '.ec-drawer [data-a=rbuy][data-r=boost_o]'); await sleep(500);
+      const c1 = await C(page, () => { const d = document.querySelector('.ec-drawer'), rows = [...d.querySelectorAll('.ec-spick')]; return { msg: (d.querySelector('.ec-msg') || {}).textContent || null, rows: rows.map(e => ({ id: e.dataset.r, tag: (e.querySelector('.v7mj') || {}).textContent || null, sel: e.classList.contains('sel') })), note: (d.innerText.match(/加星的配件一次只能帶一件。/g) || []).length, btns: [...d.querySelectorAll('.ec-foot button')].map(b => ({ a: b.dataset.a, tx: b.innerText.replace(/\s+/g, ' ').trim(), dis: b.disabled })) }; });
+      const okBtn = c1.btns.find(b => b.a !== 'back');
+      if (okBtn) await jsClick(page, `.ec-drawer .ec-foot [data-a=${okBtn.a}]`);
+      await sleep(700);
+      const c2 = await C(page, () => ({ relics: window.__lab.run.relics.slice(), money: window.__lab.run.money }));
+      await jsClick(page, '.ec-drawer [data-a=close]');
+      await page.waitForFunction(() => !window.DipLabEcon.isOpen() && !document.querySelector('.ec-drawer'), null, { timeout: 8000 }).catch(() => {});
+      const counter = c0.small === U.majorSwap && c0.dis === false && /3,?000/.test(c0.tx) && !c0.otherMj && c1.msg === U.relicMajorNote && c1.note === 1 && c1.rows.length === 1 && c1.rows[0].id === 'boost_c' && c1.rows[0].tag === U.majorSwap && c1.rows[0].sel &&
+        J(c2.relics.slice().sort()) === J(['boost_o', 'cleaner']) && c2.money === 9000 + 1500 - 3000;
+      // 領獎：格子沒滿（標題＝relicMajorNote）、格子也滿了（標題照舊「先放一件回去」、小字＝relicMajorNote）；兩種都只列那一件主修、掛「換主修」、那句剛好一次
+      const loot = async (relics) => {
+        await start(page, { seed: { pos: 7, hp: 60, maxHp: 60, atk: 9, relics } });
+        await tapReady(page, '.lb-night [data-a=go]'); await duelReady(page, 30000); await sleep(300);
+        await C(page, () => window.__lab.forceWin());
+        await page.waitForFunction(() => window.__lab.screen() === 'reward' && window.__lab.run.pending && window.__lab.run.pending.type === 'reward', null, { timeout: 20000 }).catch(() => {});
+        await sleep(300);
+        await patchSave(page, (run) => { run.pending.relics = ['boost_h', 'monitor']; });
+        await openTitle(page, Q('&fast=1')); await jsClick(page, '[data-a=cont]');
+        await page.waitForFunction(() => window.__lab && window.__lab.screen() === 'reward' && document.querySelector('#panel .lb-sheet.reward [data-r]'), null, { timeout: 20000 }).catch(() => {});
+        await lootReady(page, 12000); await sleep(300);
+        const names = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent; return { got: [...document.querySelectorAll('#panel .lb-sheet.reward [data-r]')].map(e => e.dataset.r + '｜' + (e.querySelector('.nm') ? e.querySelector('.nm').textContent : '') + '｜' + (e.querySelector('.ds') ? e.querySelector('.ds').textContent : '')), want: ['boost_h', 'monitor'].map(id => { const x = E.relicInfo(Ct, id, r.v7); return id + '｜' + x.name + '｜' + x.desc; }) }; });
+        await tapReady(page, '#panel .lb-sheet.reward [data-r=boost_h]');
+        const up = await page.waitForSelector('.lb-sheet.relics [data-r]', { timeout: 6000 }).then(() => true, () => false);
+        await sleep(500);
+        const s = up ? await C(page, () => { const d = document.querySelector('.lb-sheet.relics'); return { title: d.querySelector('h3').textContent, note: d.querySelector('.note').textContent, noteCls: d.querySelector('.note').className, rows: [...d.querySelectorAll('[data-r]')].map(e => ({ id: e.dataset.r, tag: (e.querySelector('.v7mj') || {}).textContent || null })), n: (d.innerText.match(/加星的配件一次只能帶一件。/g) || []).length, cancel: (d.querySelector('[data-a=cancel]') || {}).textContent || null, bottom: Math.round(d.getBoundingClientRect().bottom * 10) / 10, top: Math.round(d.getBoundingClientRect().top * 10) / 10 }; }) : null;
+        if (up) await tapReady(page, '.lb-sheet.relics [data-r=boost_c]');
+        await sleep(900);
+        const after = await C(page, () => window.__lab.run.relics.slice());
+        return { names, up, s, after };
+      };
+      const L1 = await loot(['boost_c']);
+      const L2 = await loot(['boost_c', 'cleaner', 'mat']);
+      const full = await C(page, () => (window.DipLabContent.lines.owner || {}).relicFull || null);
+      const lootOk = [L1, L2].every(L => L.up && L.s && L.s.rows.length === 1 && L.s.rows[0].id === 'boost_c' && L.s.rows[0].tag === U.majorSwap && L.s.n === 1 && !!L.s.cancel && L.s.bottom <= h + 0.5 && L.s.top >= 0 && J(L.names.got) === J(L.names.want)) &&
+        L1.s.title === U.relicMajorNote && J(L1.after) === J(['boost_h']) && L2.s.title === full && L2.s.note === U.relicMajorNote && J(L2.after.slice().sort()) === J(['boost_h', 'cleaner', 'mat']);
+      // v7 全關的檔：兩件加星的照舊都帶得了（不出單子）
+      await start(page, { q: Q('&fast=1&v7=0'), seed: { v7: '0', pos: 7, hp: 60, maxHp: 60, atk: 9, relics: ['boost_c'] } });
+      await luGo(page); await tapReady(page, '.lb-night [data-a=go]'); await duelReady(page, 30000); await sleep(300);
+      await C(page, () => window.__lab.forceWin());
+      await page.waitForFunction(() => window.__lab.screen() === 'reward' && window.__lab.run.pending && window.__lab.run.pending.type === 'reward', null, { timeout: 20000 }).catch(() => {});
+      await sleep(300);
+      await patchSave(page, (run) => { run.pending.relics = ['boost_h', 'monitor']; });
+      await openTitle(page, Q('&fast=1&v7=0')); await jsClick(page, '[data-a=cont]');
+      await page.waitForFunction(() => window.__lab && window.__lab.screen() === 'reward' && document.querySelector('#panel .lb-sheet.reward [data-r]'), null, { timeout: 20000 }).catch(() => {});
+      await lootReady(page, 12000); await sleep(300);
+      await tapReady(page, '#panel .lb-sheet.reward [data-r=boost_h]'); await sleep(1200);
+      const off = await C(page, () => ({ relics: window.__lab.run.relics.slice(), sheet: !!document.querySelector('.lb-sheet.relics') }));
+      const v7c = await v7Classes(page);
+      const offOk = J(off.relics) === J(['boost_c', 'boost_h']) && !off.sheet && !v7c.length;
+      record('V13g', size, sheetOk && counter && lootOk && offOk && !errs(page).length,
+        `配件面板的名字與說明＝E.relicInfo（${J(rs.got)}，跟卡池原文不同 ${J(rs.want) !== J(rs.old)}）${sheetOk}；櫃檯買另一件主修：鈕「${c0.tx}」小字「${c0.small}」、單子說明「${c1.msg}」只列 ${J(c1.rows)}、那句出現 ${c1.note} 次 → 賣了再買：身上 ${J(c2.relics)}、錢 ${c2.money}（9000＋1500−3000）${counter}；` +
+        `領獎拿另一件主修：格子沒滿＝標題「${L1.s && L1.s.title}」只列 ${J(L1.s && L1.s.rows)}、那句 ${L1.s && L1.s.n} 次 → ${J(L1.after)}；格子也滿＝標題「${L2.s && L2.s.title}」小字「${L2.s && L2.s.note}」只列 ${J(L2.s && L2.s.rows)}、那句 ${L2.s && L2.s.n} 次、面板 ${L2.s && L2.s.top}–${L2.s && L2.s.bottom} 在畫面裡 → ${J(L2.after)} ${lootOk}；v7 全關：兩件加星的都帶 ${J(off.relics)}、不出單子 ${offOk}；${errTxt(page)}`);
+    } catch (e) { record('V13g', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V12b 六星與這一趟的星數（包包、上場列、戰利品、櫃檯箱子那一半；手牌那一半在 V12）
+  if (want('V12b')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      // (1) 包包：經典 5 星的那張記成戰利品保留＋經典 +1（＝6 星實心、不掛「壓」）；另一張保留之後再讓醫生壓過（掛「壓」）；再一張只有醫生壓過（照舊掛「壓」）
+      const patch = (run, s, C, E) => { const orig = id => C.cards[id], L = run.lineup || E.lineupPolicy(run, C).ids;
+        const six = run.bag.find(id => orig(id).c === 5 && orig(id).o < 5 && orig(id).h < 5), kp = L.find(id => id !== six && orig(id).o <= 4), pz = L.find(id => id !== six && id !== kp && orig(id).h <= 4);
+        run.plus = run.plus || {};
+        if (six) run.plus[six] = { c: 1, o: 0, h: 0, keep: 1 };
+        if (kp) run.plus[kp] = { c: 0, o: 1, h: 0, keep: 1, press: 'o' };
+        if (pz) run.plus[pz] = { c: 0, o: 0, h: 1 };
+        s.__t = { six: six || null, kp: kp || null, pz: pz || null }; };
+      await start(page, { seed: { pos: 7 }, patch });
+      await jsClick(page, '.lb-bagline [data-a=bag]'); await sleep(700);
+      const bag = await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')), t = s.__t, r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent, sh = document.querySelector('.lb-sheet.bag');
+        const tile = id => { const e = id && sh.querySelector(`.lb-ct[data-cid="${CSS.escape(id)}"]`); if (!e) return null; const b = [...e.querySelectorAll('.stars b')], s6 = e.querySelectorAll('.stars b.s6'); const x = s6[0], cs = x && getComputedStyle(x);
+          return { stars: b.map(x => x.textContent), s6: [...s6].map(x => x.textContent), bg: cs && cs.backgroundColor, fg: cs && cs.color, ptag: e.querySelectorAll('.ptag').length, pz: [...e.querySelectorAll('.stars b.pz')].map(x => x.textContent), want: (c => ['經' + c.c, '冷' + c.o, '硬' + c.h])(E.v7Card(Ct, r, id)), orig: (c => ['經' + c.c, '冷' + c.o, '硬' + c.h])(Ct.cards[id]) }; };
+        const probe = document.createElement('i'); document.body.appendChild(probe); probe.style.color = 'var(--c)'; const cc = getComputedStyle(probe).color; probe.remove();
+        const ace = sh.querySelector('.lb-ct'), row = document.querySelector('.lb-lurow');
+        return { t, six: tile(t.six), kp: tile(t.kp), pz: tile(t.pz), cc, aceS6: ace.querySelectorAll('.s6').length, aceId: ace.dataset.cid, isAce: ace.dataset.cid === (r.aceId || Ct.aces[r.ace]), allS6: sh.querySelectorAll('.stars b.s6').length,
+          rowPtag: row ? row.querySelectorAll('.lu-mini .ptag').length : null, rowWant: (r.lineup || []).filter(id => { const p = E.plusOf(r, id); return p && (!p.keep || ['c', 'o', 'h'].includes(p.press)); }).length }; });
+      await C(page, () => { const x = document.querySelector('.lb-sheet.bag [data-a=close]'); if (x) x.click(); }); await sleep(400);
+      const bagOk = !!bag.six && bag.six.s6.length === 1 && bag.six.s6[0] === '經6' && bag.six.bg === bag.cc && bag.six.fg === 'rgb(255, 255, 255)' && bag.six.ptag === 0 && J(bag.six.stars) === J(bag.six.want) && J(bag.six.want) !== J(bag.six.orig) &&
+        !!bag.kp && bag.kp.ptag === 1 && J(bag.kp.stars) === J(bag.kp.want) && !!bag.pz && bag.pz.ptag === 1 && bag.isAce && bag.aceS6 === 0 && bag.allS6 === 1 && bag.rowPtag === bag.rowWant && bag.rowWant >= 2;
+      // (2) 戰利品：第 17 位（主打星一定 6）打贏 → 戰利品列的實心格＝pending.kept 裡 6 星的張數；收那張 → 包包裡還是 6
+      await start(page, { seed: { pos: 17, hp: 90, maxHp: 90, atk: 12, def: 4, level: 9 } });
+      await tapReady(page, '.lb-night [data-a=go]'); const dOk = await duelReady(page, 30000); await sleep(300);
+      await C(page, () => window.__lab.forceWin());
+      await page.waitForFunction(() => window.__lab.screen() === 'reward' && !!document.querySelector('#panel .lb-sheet.reward'), null, { timeout: 20000 }).catch(() => {});
+      await lootReady(page, 12000); await sleep(400);
+      const lt = await C(page, () => { const r = window.__lab.run, p = r.pending, E = window.DipLabEngine, Ct = window.DipLabContent, mx = k => Math.max(k.c | 0, k.o | 0, k.h | 0);
+        const cards = (p.cards || []).map(id => { const e = document.querySelector(`#panel .lb-sheet.reward [data-pick="${CSS.escape(id)}"]`), box = e && (e.closest('.lt-c') || e.closest('.lb-ct')), k = E.v7Card(Ct, r, id); return { id, kept: !!k.kept, want: ['經' + k.c, '冷' + k.o, '硬' + k.h], got: box ? [...box.querySelectorAll('.stars b')].map(x => x.textContent) : null, s6: box ? box.querySelectorAll('.stars b.s6').length : null }; });
+        return { type: p.type, lt: !!document.querySelector('#panel .lb-sheet.reward.lt-sheet'), kept: p.kept || null, want6: Object.values(p.kept || {}).filter(k => mx(k) >= 6).length, s6: document.querySelectorAll('#panel .lb-sheet.reward .stars b.s6').length, ltc: document.querySelectorAll('#panel .lb-sheet.reward .lt-c .stars b.s6').length, cards }; });
+      const take = (lt.cards.find(c => c.kept && c.want.some(s => /6$/.test(s))) || {}).id || null;
+      const lr = take ? await passLoot(page, { take: true, cardId: take }) : { ok: false };
+      await waitScreen(page, 'night', 20000); await sleep(800);
+      await jsClick(page, '.lb-bagline [data-a=bag]'); await sleep(700);
+      const b2 = await C(page, id => { const e = id && document.querySelector(`.lb-sheet.bag .lb-ct[data-cid="${CSS.escape(id)}"]`), r = window.__lab.run; return { in: r.bag.includes(id), plus: (r.plus || {})[id] || null, stars: e ? [...e.querySelectorAll('.stars b')].map(x => x.textContent) : null, s6: e ? e.querySelectorAll('.stars b.s6').length : null, ptag: e ? e.querySelectorAll('.ptag').length : null }; }, take);
+      await C(page, () => { const x = document.querySelector('.lb-sheet.bag [data-a=close]'); if (x) x.click(); }); await sleep(400);
+      const tk = lt.cards.find(c => c.id === take);
+      const lootOk = dOk && lt.type === 'reward' && lt.want6 >= 1 && lt.s6 === lt.want6 && (!lt.lt || lt.ltc === lt.want6) && lt.cards.every(c => c.got && J(c.got) === J(c.want)) && !!take && b2.in && !!b2.plus && b2.plus.keep === 1 && J(b2.stars) === J(tk.want) && b2.s6 >= 1 && b2.ptag === 0;
+      // (3) 櫃檯箱子（第 6 位、shopKeep 開著）：架上每一張畫的星＝E.v7Card；買一張壓過的 → 包包裡那張跟架上一樣
+      await start(page, { seed: { pos: 6 }, patch: (run) => { run.money = 99999; } });
+      const pickBin = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent, bins = r.shop.bins, out = [];
+        for (const k of Object.keys(bins)) { const ids = (bins[k] || []).filter(id => Ct.cards[id] && !r.bag.includes(id)); const diff = ids.filter(id => { const a = E.v7Card(Ct, r, id), b = Ct.cards[id]; return a.kept && (a.c !== b.c || a.o !== b.o || a.h !== b.h); }); out.push({ k, n: ids.length, diff: diff.length }); }
+        out.sort((a, b) => b.diff - a.diff); return { best: out[0], keep: (r.v7.decks || {}).shopKeep || null, total: out.reduce((s, x) => s + x.diff, 0) }; });
+      C(page, k => { window.DipLabEcon.openBin(k); }, pickBin.best.k).catch(() => {});
+      const bOpen = await page.waitForFunction(() => window.DipLabEcon.debug().open && document.querySelector('.ec-drawer .ec-meta .ec-stars'), null, { timeout: 15000 }).then(() => true, () => false);
+      await sleep(500);
+      const nTh = await C(page, () => document.querySelectorAll('.ec-drawer .ec-th').length);
+      const shelf = [];
+      for (let i = 0; i < nTh; i++) {
+        await jsClick(page, `.ec-drawer .ec-th[data-i="${i}"]`); await sleep(260);
+        shelf.push(await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent, id = document.querySelector('.ec-drawer .ec-cv').dataset.cid, k = E.v7Card(Ct, r, id), o = Ct.cards[id];
+          return { id, got: [...document.querySelectorAll('.ec-drawer .ec-meta .ec-stars b')].map(x => x.textContent), want: ['經' + k.c, '冷' + k.o, '硬' + k.h], orig: ['經' + o.c, '冷' + o.o, '硬' + o.h], kept: !!k.kept, s6: document.querySelectorAll('.ec-drawer .ec-meta .ec-stars b.s6').length, six: [k.c, k.o, k.h].filter(n => n === 6).length, can: !!document.querySelector('.ec-drawer [data-a=buy]:not([disabled])') }; }));
+      }
+      const buy = shelf.findIndex(x => x.kept && J(x.want) !== J(x.orig) && x.can);
+      let bought = null;
+      if (buy >= 0) {
+        await jsClick(page, `.ec-drawer .ec-th[data-i="${buy}"]`); await sleep(260);
+        await jsClick(page, '.ec-drawer [data-a=buy]'); await sleep(900);
+        bought = await C(page, id => ({ in: window.__lab.run.bag.includes(id), plus: (window.__lab.run.plus || {})[id] || null }), shelf[buy].id);
+      }
+      await jsClick(page, '.ec-drawer [data-a=close]');
+      await page.waitForFunction(() => !window.DipLabEcon.isOpen() && !document.querySelector('.ec-drawer'), null, { timeout: 8000 }).catch(() => {});
+      await sleep(500);
+      await jsClick(page, '.lb-bagline [data-a=bag]'); await sleep(700);
+      const b3 = buy >= 0 ? await C(page, id => { const e = document.querySelector(`.lb-sheet.bag .lb-ct[data-cid="${CSS.escape(id)}"]`); return { stars: e ? [...e.querySelectorAll('.stars b')].map(x => x.textContent) : null, ptag: e ? e.querySelectorAll('.ptag').length : null }; }, shelf[buy].id) : null;
+      const binOk = bOpen && shelf.length >= 2 && shelf.every(x => J(x.got) === J(x.want) && x.s6 === x.six) && shelf.some(x => J(x.want) !== J(x.orig)) && buy >= 0 && !!bought && bought.in && !!bought.plus && bought.plus.keep === 1 && !!b3 && J(b3.stars) === J(shelf[buy].want) && b3.ptag === 0;
+      record('V12b', size, bagOk && lootOk && binOk && !errs(page).length,
+        `包包：保留成 6 星的那張（${bag.t.six}）${J(bag.six && bag.six.stars)}（原卡 ${J(bag.six && bag.six.orig)}）實心格 ${J(bag.six && bag.six.s6)}、底色＝經典色 ${bag.six && bag.six.bg === bag.cc}、白字、沒有「壓」${bag.six && bag.six.ptag === 0}；保留後又給醫生壓過的 ${J(bag.kp && bag.kp.stars)} 掛「壓」${bag.kp && bag.kp.ptag}；只有醫生壓過的掛「壓」${bag.pz && bag.pz.ptag}；王牌那格沒有實心格 ${bag.aceS6 === 0}、整個包包實心格 ${bag.allS6} 顆；上場列的「壓」${bag.rowPtag} 顆＝該掛的 ${bag.rowWant} ${bagOk}；` +
+        `戰利品（第 17 位，${lt.lt ? '戰利品列' : '舊面板'}）：實心格 ${lt.s6} 顆＝pending.kept 裡 6 星的 ${lt.want6} 張、三張畫的星＝E.v7Card ${lt.cards.every(c => c.got && J(c.got) === J(c.want))}（${J(lt.cards.map(c => c.got))}）；收 ${take} → 包包裡 ${J(b2.stars)}、實心格 ${b2.s6}、沒有「壓」${b2.ptag === 0} ${lootOk}；` +
+        `櫃檯箱子（第 6 位「${pickBin.best.k}」${shelf.length} 張、壓過跟原卡不同的 ${shelf.filter(x => J(x.want) !== J(x.orig)).length} 張）：架上每張的星＝E.v7Card ${shelf.every(x => J(x.got) === J(x.want))}、實心格對得上 ${shelf.every(x => x.s6 === x.six)}；買 ${buy >= 0 ? shelf[buy].id : '（沒有能買的）'}（架上 ${buy >= 0 ? J(shelf[buy].want) : ''}、原卡 ${buy >= 0 ? J(shelf[buy].orig) : ''}）→ 包包裡 ${J(b3 && b3.stars)} ${binOk}；${errTxt(page)}`);
+    } catch (e) { record('V12b', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 }
