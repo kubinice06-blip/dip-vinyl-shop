@@ -1799,6 +1799,9 @@
       c.classList.add('on');
       els.table.classList.add('res');
       // 補充句（配件、品味、底氣）跟數字同一行放不下：自己另起一行、可以折行（一句不拆開；審查 #9）
+      //   v7：上一手留下來的 .v7x（補充句整行收掉）／.v7x1 要先拿掉再量——不拿掉的話這一手的補充句是 display:none、量不到「放不下」，
+      //   等 placeCallout 把 .v7x 拿掉，補充句就整串擠在數字後面、被框切掉（獨立驗證：375×548 藏家場上一手三行字、這一手四句補充句）
+      if (SNAP) c.classList.remove('v7x1', 'v7x');
       if (f1 || f2 || l2.scrollWidth > l2.clientWidth + 1) l2.classList.add('wrap');
       if (SNAP) bigMake(ct.big || '');   // v7 大場面的章（先建好，placeCallout 一起擺）
       placeCallout();

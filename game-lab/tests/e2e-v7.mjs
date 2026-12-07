@@ -48,6 +48,7 @@
 //        丟第一手＝一起收、記 save.seen.v7backs；下一場不再說；舊規則的一趟、序章那一場不說（切磋在 V13d 一起量）
 //   V17  試玩面板「v7」那一段：沒帶 ?try=1 沒有小鈕；六顆（高 ≥44、字 ≥11）；色背開打（.dl.v7）；全關對照（同一位客人、舊畫面）；休息 3↔2 手（鈕上的字、content 那一組鍵、
 //        開好的那一趟的快照與 view().restN、規則卡那句、重新整理回 3）；第 6 位上場列；舊的兩句在 v7 的一趟讀 C.v7.ui；帶配件開打（帶一件面板三列）；翻面（第 2 手、吐司寫的那一步真的會翻面）
+//   V9b  結果框（獨立驗證補）：上一手留下 .v7x／.v7x1 時，這一手四句補充句照樣另起一行（.l2.wrap）、看得到的每一句都在框裡；跟框上沒有留 class 時一模一樣
 //   V18  正式站保護（獨立驗證補）：把 hostname 換成 dipvinyl.tw／www.dipvinyl.tw（請求由本機伺服器回，程式同一份）＝帶 ?try=1 也沒有試玩小鈕、沒有試玩面板、沒有「v7」那一段的鈕、
 //        沒有 __lab；sessionStorage 預先塞好試玩的接續指令（v7go:backs）也不會被執行（還在標題、沒有開出一趟、指令原封不動）。對照：<任何>.pages.dev 不帶 ?try 就有小鈕、點開有 v7 六顆
 import fs from 'fs';
@@ -1036,6 +1037,39 @@ async function runSize(browser, w, h) {
   }
 
   // ---------------------------------------------------------------- V9 結果框放得下（三句補充句＋翻面＋新句）
+  // ---------------------------------------------------------------- V9b 結果框：上一手留下 .v7x／.v7x1，這一手的補充句照樣量得到「放不下」（獨立驗證補）
+  if (want('V9b')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const ok = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 30, maxHp: 40 } });
+      await waitTip(page);
+      await throwHold(page, await anyAct(page)); await tapGo(page); await waitTip(page);          // 到第 2 手：上一手小列在、盤面最小
+      const NOTES = ['內圈刻字：+1 星', '品味：多扣 2', '他的底氣：少扣 2', '王牌：回 2 聲望'];   // 藏家場真的打出來過的四句（整趟自動走第 5 位）
+      const base = { n: 2, pAttr: 'h', eAttr: 'o', pStar: 4, eStar: 4, kind: 'counter', toE: 4, toP: 0, why: 'honest', bluff: false, hint: { attr: 'o', line: 'x', kind: 'one', not: null } };
+      const look = () => C(page, () => { const c = document.querySelector('.dl .callout'), l2 = c.querySelector('.l2'), R = e => e.getBoundingClientRect(), cb = R(c), tb = R(document.querySelector('.dl .dl-t'));
+        const shown = e => e.offsetParent !== null && getComputedStyle(e).display !== 'none';
+        const ns = [...c.querySelectorAll('.l2 .nt .ns')].filter(shown).map(e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); return { t: e.textContent, l: Math.round(r.left * 10) / 10, r: Math.round(r.right * 10) / 10, b: Math.round(r.bottom * 10) / 10 }; });
+        return { cls: c.className, l2: l2.className, ns, box: [Math.round(cb.left * 10) / 10, Math.round(cb.right * 10) / 10, Math.round(cb.bottom * 10) / 10], tableB: Math.round(tb.bottom * 10) / 10,
+          out: ns.filter(x => x.r > cb.right - 1 || x.l < cb.left + 1).map(x => x.t), dots: getComputedStyle(c.querySelector('.l2 .nt')).textOverflow === 'ellipsis' }; });
+      const feed = async (stale, notes) => {
+        await C(page, () => { window.DipLabDuel.api()._callout(null); }); await sleep(350);
+        await C(page, ([cl, st]) => { const c = document.querySelector('.dl .callout'); c.classList.remove('v7x', 'v7x1'); if (st) c.classList.add(st); window.DipLabDuel.api()._callout(cl, { wait: true }); }, [Object.assign({}, base, { notes }), stale]);
+        await sleep(700); return look();
+      };
+      const clean = await feed('', NOTES), afterX = await feed('v7x', NOTES), afterX1 = await feed('v7x1', NOTES), one = await feed('v7x', NOTES.slice(0, 1));
+      await C(page, () => { window.DipLabDuel.api()._callout(null); });
+      // 四句：一定要另起一行（.l2.wrap）；照規矩收（折行／.v7x1 省略號／.v7x 整行收掉）之後，看得到的每一句都在框裡，或那一行是省略號收尾；上一手留什麼 class 都跟乾淨的時候一樣
+      const good = m => /\bwrap\b/.test(m.l2) && (m.out.length === 0 || (/\bv7x1\b/.test(m.cls) && m.dots));
+      const same = (a, b) => a.cls.replace(/\s+/g, ' ') === b.cls.replace(/\s+/g, ' ') && a.l2 === b.l2 && J(a.ns) === J(b.ns) && J(a.box) === J(b.box);
+      const okAll = ok && good(clean) && good(afterX) && good(afterX1) && same(clean, afterX) && same(clean, afterX1) && one.out.length === 0 && one.ns.length === 1;
+      record('V9b', size, okAll && !errs(page).length,
+        `第 2 手餵四句補充句（${NOTES.join('・')}）：乾淨的框「${clean.cls}」.l2「${clean.l2}」、看得到 ${clean.ns.length} 句、跑出框 ${J(clean.out)}；` +
+        `上一手留著 .v7x：「${afterX.cls}」.l2「${afterX.l2}」、看得到 ${afterX.ns.length} 句、跑出框 ${J(afterX.out)}、跟乾淨的一樣 ${same(clean, afterX)}；留著 .v7x1：.l2「${afterX1.l2}」、跑出框 ${J(afterX1.out)}、一樣 ${same(clean, afterX1)}；` +
+        `留著 .v7x 餵一句：看得到 ${one.ns.length} 句、跑出框 ${J(one.out)}；框 x ${clean.box[0]}–${clean.box[1]}、下緣 ${clean.box[2]}（牌桌下緣 ${clean.tableB}）；${errTxt(page)}`);
+    } catch (e) { record('V9b', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
   if (want('V9')) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
     try {
