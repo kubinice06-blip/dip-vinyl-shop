@@ -12,11 +12,13 @@
 //   揭曉後停住等點（不點就不換手）；畫面上沒有 undefined／NaN／[object Object]；v7 的東西沒有跑出畫面、字沒有被切或比自己那一格寬（抄 dev/v7/ui/mock/inject.mjs 的 audit）。
 // 全程 console error 與 pageerror 有一條就算失敗。
 //
-// 環境變數：V7RUN_N（每個尺寸走幾趟 v7，預設 2）、V7RUN_TO（v7 打到第幾位，預設 8）、V7RUN_OLD_TO（舊規則走到第幾位，預設 6）、V7RUN_ONLY=v7｜old、
-//   V7RUN_SEEDS（逗號分開，v7 那幾趟依序用；陣亡就換下一個）、V7RUN_SHOT=<資料夾>（每個站點存一張圖）、V7RUN_SIG／V7RUN_REF（見上）、V7RUN_POL（出牌用哪支策略，預設 v7reader；舊規則固定 thoughtful）
+//   R0n（每個尺寸一趟；V7RUN_FRESH=0 不跑）：新帳號（沒有存檔、不帶 &v7=0）＝序章那一趟：序章那一場真的點完、再走完第 2 位。整趟沒有 v7 的東西、run 沒有 v7 快照。
+//   R0s（有給 V7RUN_SAVE 才跑）：改版前的程式存下來的檔（對決打到一半；{ seed, pos, n, json }）塞進 localStorage，不帶 &v7=0，標題按「繼續」→ 同一場同一手、打完再打兩位，一樣沒有 v7 的東西。
+// 環境變數：V7RUN_N（每個尺寸走幾趟 v7，預設 2）、V7RUN_TO（v7 打到第幾位，預設 8）、V7RUN_OLD_TO（舊規則走到第幾位，預設 6）、V7RUN_ONLY=v7｜old｜fresh｜save、
+//   V7RUN_SEEDS（逗號分開，v7 那幾趟依序用；陣亡就換下一個）、V7RUN_SHOT=<資料夾>（每個站點存一張圖）、V7RUN_SIG／V7RUN_REF（見上）、V7RUN_SAVE=<檔>（見 R0s）、V7RUN_POL（出牌用哪支策略，預設 v7reader；舊規則固定 thoughtful）
 import fs from 'fs';
 import path from 'path';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, seedRun, openTitle, tapAt, passLoot, lootReady, tapReady, tapHot, clearStall, screen } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, seedRun, openTitle, tapAt, passLoot, lootReady, tapReady, tapHot, clearStall, screen, prologueToDuel } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const N = Math.max(0, +(process.env.V7RUN_N || 2)), TO = +(process.env.V7RUN_TO || 8), OLD_TO = +(process.env.V7RUN_OLD_TO || 6);
@@ -24,6 +26,8 @@ const ONLY = process.env.V7RUN_ONLY || '';
 const SEEDS = (process.env.V7RUN_SEEDS || '20261207,20261220,20261233,20261210,20261235,20261211').split(',').filter(Boolean);   // 用引擎照這支腳本的打法模擬過：這幾個種子比較走得到第 9 位（陣亡照樣換下一個）
 const SHOT = process.env.V7RUN_SHOT || '', SIG_OUT = process.env.V7RUN_SIG || '', SIG_REF = process.env.V7RUN_REF || '';
 const POL = process.env.V7RUN_POL || 'v7reader';
+const SAVE = process.env.V7RUN_SAVE || '';
+const FRESH = process.env.V7RUN_FRESH !== '0', FRESH_TO = +(process.env.V7RUN_FRESH_TO || 2);
 const C = (page, f, a) => page.evaluate(f, a);
 const J = x => JSON.stringify(x);
 const REL = ['boost_c', 'dustcover', 'monitor'];                       // 上一趟留下的三件（帶一件面板要問）
@@ -103,7 +107,7 @@ const V7CLS = () => [...document.querySelectorAll('*')].filter(e => e.classList 
 // o：{ tag, size, w, h, seed, v7（true＝v7 的新局；false＝舊規則 ?v7=0）, fast, seen, to, luPanel（上場列走「換」面板）, pol }
 async function walk(browser, o) {
   const { ctx, page } = await newPage(browser, o.w, o.h);
-  const q = Q(o.v7 ? '' : '&v7=0', o.seed);                          // 不帶 ?fast=1：它會強制「揭曉後自動換手」；要快用存檔的 fastAnim（o.fast）
+  const q = Q(o.v7 || o.save || o.fresh ? '' : '&v7=0', o.seed);                // 不帶 ?fast=1：它會強制「揭曉後自動換手」；要快用存檔的 fastAnim（o.fast）。o.save（改版前存下的檔）＝連 &v7=0 都不帶
   const R = { ok: false, why: '', issues: [], sigs: [], hands: 0, duels: 0, holds: 0, restTaps: 0, restSeen: 0, backsChecked: 0, order: [], carry: null, lu: [], bought: [], loot: [], maxPos: 0, shots: 0, tips: 0, ace: 0, wordsSeen: {}, died: false, v7cls: 0, t0: Date.now() };
   const issue = (where, what) => { if (R.issues.length < 40) R.issues.push(where + '：' + what); };
   const where = async () => C(page, () => { const r = window.__lab && window.__lab.run, d = window.__lab && window.__lab.rawDuel && window.__lab.rawDuel(); return '第 ' + (r ? r.pos : '?') + ' 位' + (d && !d.over ? '第 ' + d.n + ' 手' : ''); }).catch(() => '?');
@@ -125,6 +129,24 @@ async function walk(browser, o) {
     await sleep(250);
   };
   try {
+    if (o.fresh) {
+      // ---- 新帳號（沒有存檔）：推門 → 猜歌、挑王牌、收下、特價箱（這一段用 e2e-lib 的 prologueToDuel，「直接開打」）→ 序章那一場；之後照常真的點 ----
+      await openTitle(page, q);
+      await station('標題', { sig: false });
+      if (!(await tapReady(page, '[data-a=push]', 8000))) throw new Error('標題的推門點不到');
+      if (!(await prologueToDuel(page, 'direct'))) throw new Error('序章沒有進到對決');
+      R.resumed = await C(page, () => { const r = window.__lab.run, d = window.__lab.rawDuel && window.__lab.rawDuel(); return r ? { scr: window.__lab.screen(), pos: r.pos, prologue: !!r.prologue, v7: !!r.v7, dv7: !!(d && d.v7), runNo: r.runNo } : null; });
+      if (!R.resumed || R.resumed.v7 || R.resumed.dv7) issue('序章', '新帳號的第一趟不該有 v7 快照：' + J(R.resumed));
+    } else if (o.save) {
+      // ---- 改版前存下的檔（對決打到一半）：塞進 localStorage、標題按「繼續」----
+      await openTitle(page, q);
+      await C(page, ([json, fast]) => { const s = JSON.parse(json); s.settings = Object.assign({}, s.settings, { fastAnim: !!fast, autoNext: false, sound: false }); localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }, [o.save, !!o.fast]);
+      await openTitle(page, q);
+      await station('標題', { sig: false });
+      if (!(await tapReady(page, '[data-a=cont]', 8000))) throw new Error('標題的「繼續」點不到');
+      await page.waitForFunction(() => { const s = window.__lab && window.__lab.screen(); return s === 'duel' || s === 'night'; }, null, { timeout: 20000 }).catch(() => {});
+      R.resumed = await C(page, () => { const r = window.__lab.run, d = window.__lab.rawDuel && window.__lab.rawDuel(); return r ? { scr: window.__lab.screen(), pos: r.pos, n: d && !d.over ? d.n : null, v7: !!r.v7, dv7: !!(d && d.v7), relics: r.relics.slice(), from: r.lineupFrom } : null; });
+    } else {
     // ---- 種檔：上一趟留下三件配件、沒有進行中的一趟 ----
     await openTitle(page, q);
     await seedRun(page, { v7: '1', runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 1, seedKey: o.seed, autoNext: false, seen: o.seen });
@@ -173,11 +195,13 @@ async function walk(browser, o) {
       if (c < 0) issue('開局', '帶一件面板沒有出來（面板順序 ' + J(R.order) + '）');
       else if (a < 0 || a > c) issue('開局', '挑王牌面板沒有排在帶一件前面（' + J(R.order) + '）');
     } else if (R.order.indexOf('v7carry') >= 0) issue('開局', '舊規則出現帶一件面板');
+    }
     const runV7 = await C(page, () => { const r = window.__lab.run; return r ? { v7: !!r.v7, rules: r.v7 ? Object.keys(r.v7.rules).filter(k => r.v7.rules[k]).length : 0, relics: r.relics.slice(), from: r.lineupFrom } : null; });
     if (!runV7) throw new Error('沒有開出一趟（面板順序 ' + J(R.order) + '）');
     if (o.v7 && runV7.rules !== 11) issue('開局', 'run.v7 的規則不是十一條：' + runV7.rules);
     if (!o.v7 && runV7.v7) issue('開局', '?v7=0 開的一趟有 v7 快照');
-    if (!o.v7 && J(runV7.relics) !== J(REL)) issue('開局', '舊規則應該帶回三件配件：' + J(runV7.relics));
+    if (!o.v7 && !o.save && !o.fresh && J(runV7.relics) !== J(REL)) issue('開局', '舊規則應該帶回三件配件：' + J(runV7.relics));
+    if (o.save && (!R.resumed || R.resumed.v7 || R.resumed.dv7)) issue('讀檔', '改版前的存檔讀回來不該有 v7 快照：' + J(R.resumed));
 
     // ---- 來客畫面 ↔ 對決 ----
     let boughtRelic = false, boughtCard = false, swapTried = false, lootK = 0, counterAt = 0, cardAt = 0, cardTries = 0, chipTaps = 0;
@@ -199,8 +223,8 @@ async function walk(browser, o) {
         await sleep(300); continue;
       }
       if (st.rs) {
-        await station('領獎');
         await lootReady(page, 10000); await sleep(200);
+        await station('領獎');                                           // 等牌翻完再記（翻到一半的 class 每次不一樣）
         const has = await C(page, () => ({ r: !!document.querySelector('.lb-sheet.reward [data-r]'), c: !!document.querySelector('.lb-sheet.reward [data-pick]'), lv: !!document.querySelector('.lb-sheet.level [data-lv]') }));
         const wantM = ['take', 'relic', 'take', 'skip'][lootK % 4]; lootK++;
         const mode = has.lv && !has.r && !has.c ? 'level' : has.r && st.relics.length < 3 && !R.loot.some(l => l.mode === 'relic' && l.picked) ? 'relic' : wantM !== 'skip' && has.c ? 'take' : 'skip';   // 有配件可拿就拿一次（一趟一次），其餘四次裡收三次唱片、一次不收
@@ -210,6 +234,9 @@ async function walk(browser, o) {
         // 配件滿了／撞主修的單子：照第一列換
         if (await page.$('#panel > .lb-sheet.relics [data-r], #panel > .lb-sheet [data-drop]')) { await station('換配件的單子'); await tapReady(page, '#panel > .lb-sheet.relics [data-r], #panel > .lb-sheet [data-drop]'); await sleep(500); }
         continue;
+      }
+      if (st.scr !== 'night' && /(^| )relics( |$)/.test(st.sheet)) {         // 場景裡的配件三選一（序章打贏之後）：點第一件
+        await station('配件三選一'); await tapReady(page, '#panel > .lb-sheet.relics [data-r]', 4000); await sleep(600); continue;
       }
       if (st.scr !== 'night') { await sleep(250); continue; }
       if (st.pend === 'stall') { await station('市集'); const cs = await clearStall(page, { keepLineup: true }); if (!cs.ok) issue('第 ' + st.pos + ' 位市集', '收攤沒成功 ' + J(cs).slice(0, 160)); await sleep(500); continue; }
@@ -426,7 +453,7 @@ const SIGS = {};
 let seedAt = 0;
 for (const [w, h] of SIZES) {
   const size = `${w}x${h}`;
-  if (ONLY !== 'old') for (let k = 0; k < N; k++) {
+  if (ONLY !== 'old' && ONLY !== 'save' && ONLY !== 'fresh') for (let k = 0; k < N; k++) {
     const tag = 'R' + (k + 1);
     let R = null, tries = 0, seed = null;
     for (; tries < 3; tries++) {                                        // 陣亡（策略沒打贏）＝換下一個種子再走，最多三次；陣亡以外的問題照樣算
@@ -440,6 +467,7 @@ for (const [w, h] of SIZES) {
   }
   if (ONLY !== 'v7') {
     const seed = SEEDS[0];
+    if (ONLY !== 'save' && ONLY !== 'fresh') {
     const R = await walk(browser, { tag: 'R0', size, w, h, seed, v7: false, fast: true, seen: SEEN_MOST, to: OLD_TO, luPanel: false, pol: 'thoughtful' });
     SIGS[size] = R.sigs;
     let refTxt = '';
@@ -459,6 +487,19 @@ for (const [w, h] of SIZES) {
       refTxt = `；跟改版前的程式照站名比 DOM 結構：${same} 站相同、${diff} 站不同、${lone} 站改版前那一趟沒有同名的（改版前 ${ref.length} 站、現在 ${R.sigs.length} 站）${firstDiff ? '，第一個不同 ' + J(firstDiff) : ''}`;
     }
     record('R0', size, R.ok && !R.issues.length && !R.errN && R.v7cls === 0 && refOk, `舊規則 ?v7=0（種子 ${seed}）走到第 ${OLD_TO} 位：v7 的 class 出現 ${R.v7cls} 次、${R.sigs.length} 個站點` + refTxt + '；' + sumTxt(R));
+    }
+    if (ONLY === 'fresh' || (!ONLY && FRESH)) {                         // R0n：新帳號的第一趟（序章那一趟）＝舊規則、舊畫面
+      const Rn = await walk(browser, { tag: 'R0n', size, w, h, seed, v7: false, fresh: true, fast: false, seen: null, to: FRESH_TO, luPanel: false, pol: 'thoughtful' });
+      record('R0n', size, Rn.ok && !Rn.issues.length && !Rn.errN && Rn.v7cls === 0 && !!Rn.resumed && Rn.resumed.prologue,
+        `新帳號（沒有存檔、不帶 &v7=0）：序章那一場＋走完第 ${FRESH_TO} 位：開打時 ${J(Rn.resumed)}；v7 的 class 出現 ${Rn.v7cls} 次、${Rn.sigs.length} 個站點；` + sumTxt(Rn));
+    }
+    if (SAVE && fs.existsSync(SAVE)) {                                  // R0s：改版前的程式存下的檔（對決打到一半），不帶 &v7=0 在現在的程式接著走
+      const sv = JSON.parse(fs.readFileSync(SAVE, 'utf8'));
+      const Rs = await walk(browser, { tag: 'R0s', size, w, h, seed: sv.seed || SEEDS[0], v7: false, save: sv.json, fast: true, seen: SEEN_MOST, to: sv.pos + 2, luPanel: false, pol: 'thoughtful' });   // 接著打完這一位、再打兩位（新程式在舊的一趟裡開的對決）
+      const rs = Rs.resumed || {};
+      record('R0s', size, Rs.ok && !Rs.issues.length && !Rs.errN && Rs.v7cls === 0 && rs.scr === 'duel' && rs.pos === sv.pos && rs.n === sv.n,
+        `改版前存下的檔（第 ${sv.pos} 位打到第 ${sv.n} 手；不帶 &v7=0）接著走完第 ${sv.pos + 2} 位：讀回來 ${J(rs)}；v7 的 class 出現 ${Rs.v7cls} 次、${Rs.sigs.length} 個站點；` + sumTxt(Rs));
+    }
   }
 }
 await browser.close();
