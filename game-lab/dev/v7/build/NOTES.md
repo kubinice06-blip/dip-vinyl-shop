@@ -565,3 +565,43 @@ node game-lab/dev/v7/build/rulers.mjs $B/out/s1a/other/v7-a1-a2-a3-fbother-n200.
 
 `check-content`（`v7Problems`）會對這幾句裡的數字跟 `lineupFrom`、`C.wear.grooves`、`wearBack`、`rest.n` 對不對得上；改數字要一起改字。
 
+
+---
+
+## E2 A4 翻面＋配件線 C1–C4（2026-12-07）
+
+進度（容器重啟後照這張接續，不要從頭重做）：
+
+- [x] A4 翻面（`544190baa`；測試 #50）
+- [ ] C1 主修一件、`relicGive` 單一入口（測試 #51）
+- [ ] C2 櫃檯每輪 3 件、全池輪替（測試 #52）
+- [ ] C3 帶一件開局、`--returning` 對照（測試 #53）
+- [ ] C4 配件數字與字、少一張／多一張（測試 #54）
+- [ ] 全開量一輪（n=200、到第 300 位、六支策略）＋T7 逐件
+- [ ] 接口、未完事項、必跑驗證
+
+### 裁定（E2）
+
+**A4 翻面**
+
+1. **機制不另寫**：沿用 `C.encore`／`C.assist` 那一套（`P.enc` 狀態機、`encoreStep`、`encBonus`、帶到下一位）。v7 只在「這張牌的翻面設定」上蓋一層：`v7Flip(ability, C.v7.flip, lv)`。原本的 `C.encore`、`C.assist` 一個鍵都沒動；A4 關掉或沒快照就是原樣（Lv1 不翻、Kollaps 看同色沒輸、被唬多扣 1）。
+2. **條件一律「看穿」**（`C.v7.flip.when: 'caught'`，新鍵）：規格表六張都寫「被你抓到」，Kollaps 原本依家族是 `sameWin`，v7 底下也改看穿。
+3. **「被抓到」包含被讀到**（`flip.readCaught: true`）：他這一手的出牌理由是 `read`（離開原本打算的顏色、來抓你上一手）而你剋中他，也算看穿。`readHonest`（本來就打算出那色）不算——那一手他沒有為了抓你改主意，玩家也沒有「反抓」到什麼。明指的提示底下這條跟原本的「提示說謊」重疊（照舊走原路）；半指／不露（A2）底下才是新路。事件、view、紀錄都帶 `via: 'read'`。
+4. **給什麼**照規格表：安全氣囊／調暗燈光／看穿＝`again`；黃道借星／侵蝕／一拆就塌＝`hit`，`n = flip.hit(2) + flip.lvHit[lv-1]`（Lv1／2／3＝2／3／4）。
+5. **再發動的那三張 Lv2／Lv3 的「再多 +1／+2」**：規格只寫「再多 +1／+2」，沒寫加在哪。定為「再發動之外，下一手剋中多扣 1／2」（`enc.plus`；翻面那一手記 `Q.px = {at: 下一手, n}`，那一手剋中才加，沒剋中就過期）。理由：跟另外三張同一個單位（剋中多扣），畫面只要一種字。
+6. **帶到下一位**：`over.encCarry`／`run.encCarry` 多帶 `plus`；帶過去的再發動不重新給一次 plus（不然一次看穿拿兩份）。
+7. **「被唬多扣 1」拿掉**：`C.v7.flip.readHit: 0`，A4 開時 `trialGuest` 的 `hit` 用它（`C.read.hit.n` 本身不動）。沒有多扣就沒有 `feint` 註記，`duel.js` 的 `tip_hit` 只在 clash 註記有 `feint` 時才跳，所以畫面不用改就不會再出現。
+8. **不進 v7 翻面的**：序章那一趟、切磋、`?fac=1` 的派系牌（那套有自己的能力表）。
+
+### run.relics 的寫入點（C1 開工前 grep；行號是 `544190baa` 的 engine.js）
+
+| 位置 | 做什麼 |
+|---|---|
+| `newRun` | `o.relics` 過濾（`relicOk`、去重）後取前 `CFG.relicMax` 件 |
+| `fixGear2`（~2494） | 讀檔時把已下架的 gear2 濾掉 |
+| 路邊攤拿／買（~4235–4239） | 滿了先 splice 掉 `dropRelicId`，再 push |
+| 抽抽樂（~4558） | push |
+| `choose` 類型 `relic`（獎勵；~6104–6109） | 滿了先 splice 掉 `dropRelicId`，再 push |
+| `choose` 類型 `buyRelic`（櫃檯；~6247–6257） | 有 `sellRelicId` 先賣掉，再 push |
+
+引擎外：`ui.js` 存檔（`save.relics = r.relics.slice(0,3)`）、開局（`relics: save.relics.slice(0,3)`）、試玩面板直接寫 `r.relics`（開發工具，不走規則）；`sim.mjs` 的 `o0.relics` 與 `--returning`；`career.mjs`。清單來源：獎勵池（`rewards.relicPool ∪ g2List('reward')`）、櫃檯進貨（`relicShop.pool`）、路邊攤 `wcRelics`。
