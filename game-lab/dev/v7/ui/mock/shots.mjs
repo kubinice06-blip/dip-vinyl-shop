@@ -123,7 +123,7 @@ for (const [w, h] of SIZES) {
     await page.evaluate(() => { const t = document.querySelector('.dl-p .tile.ace .enctag'); if (t) t.classList.add('lit'); });
     M[sz].e3 = await rects(page, { box: '.dl-t .callout', l1: '.dl-t .callout .l1', l2: '.dl-t .callout .l2', l3: '.dl-t .callout .l3', l4: '.dl-t .callout .l4', enc: '.dl-t .callout .enc' });
     await snap(page, `e-${sz}-result-dodge-flip`);
-    // e4 大場面（一手最多一個）：章疊在停住的結果框右上角，「點一下繼續」照樣在
+    // e4 大場面（一手最多一個）：章收在停住的結果框左下角（「點一下繼續」那一行的左半），「點一下繼續」照樣在
     await v7(page, 'bigTag', '看穿');
     M[sz].e4 = await rects(page, { tag: '.dl-t .v7big', l4: '.dl-t .callout .l4', who: '.dl-t .slot.p .who' });
     await snap(page, `e-${sz}-result-big-moment`);
