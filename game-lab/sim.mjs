@@ -115,7 +115,7 @@
 //     v7h＝{ bands（位數段 1-5／6-10／11-15／16-25／26+）, by:{段:{…}}, t7 }，都是原始次數（rulers.mjs 換成百分比）。只記主線客人場（序章那場、切磋不記），每手出牌前照這支策略走到的局面記：
 //       hands 手數；eN[k] 他手上 k 張；eCol[k] 他手上 k 色（色背 engine backOf；讀真值）；eAce 他手上有王牌；
 //       safe 有「他出得了的顏色都剋不到」的顏色（engine v7Safe）；safe4＝而且你那色出得了 ≥4 星；safeWin4＝而且那色剋得到他手上某一色（不會輸又有得賺）；
-//       pCol[t][k]＝你能打的顏色有 k 色（那色這手出得了的最高星 ≥t；t＝3／4／5；王牌能丟算它那一軸）；pBack[k] 你可出的牌主打色有 k 色；pCards[k] 你這手可出 k 張（不含王牌）；pAce 王牌可丟；rest 休息中的張數；
+//       pCol[t][k]＝你能打的顏色有 k 色（那色這手出得了的最高星 ≥t；t＝3／4／5；王牌能丟算它那一軸）；pBack[k] 你可出的牌主打色有 k 色；pCards[k] 你這手可出 k 張（不含王牌）；hands4／pCards4[k]＝同上、只算第 4 手起（E3）；pAce 王牌可丟；rest 休息中的張數；
 //       act＝這支策略實際出的：c／o／h 各幾手、ace、apex（這手發動輔助牌）、inSafe（出的是不會被剋的顏色）、back（出的是那張的主打色）；
 //       probe＝同一個局面拿對照策略（V7_PROBES）各出一次（不取亂數、不改狀態）：n、allSame 全部同色、inSafe[策略]、vsAct[策略]{attr 顏色跟實際不同, act 牌或顏色不同}、diff['甲|乙']{attr, act} 兩兩不同的手；
 //       每場：fights／wins／fHands 手數和／hHist[k] 打 k 手的場／r6 打滿／bar 比聲望條結束／ko 你打倒他／koCounter 打倒他的場裡你剋中幾下（和）／eHp 他開場聲望和／
@@ -496,7 +496,7 @@ const zN = n => new Array(n).fill(0), ATTRS = EN.ATTRS;
 const V7_SRC = ['start', 'shop', 'radio', 'loot', 'other'];
 const v7SrcZero = () => Object.fromEntries(V7_SRC.map(k => [k, 0]));
 const v7hBand = () => ({ hands: 0, eN: zN(5), eCol: zN(4), eAce: 0, safe: 0, safe4: 0, safeWin4: 0,
-  pCol: { 3: zN(4), 4: zN(4), 5: zN(4) }, pBack: zN(4), pCards: zN(7), pAce: 0, rest: 0,
+  pCol: { 3: zN(4), 4: zN(4), 5: zN(4) }, pBack: zN(4), pCards: zN(7), hands4: 0, pCards4: zN(7), pAce: 0, rest: 0,
   act: { c: 0, o: 0, h: 0, ace: 0, apex: 0, inSafe: 0, back: 0 },
   probe: { n: 0, allSame: 0, inSafe: Object.fromEntries(V7_PROBES.map(k => [k, 0])), vsAct: Object.fromEntries(V7_PROBES.map(k => [k, { attr: 0, act: 0 }])),
     diff: Object.fromEntries(V7_PAIRS.map(([a, b]) => [a + '|' + b, { attr: 0, act: 0 }])) },
@@ -520,6 +520,7 @@ function v7HandRec(HS, duel, act, K) {
   for (const t of [3, 4, 5]) B.pCol[t][ATTRS.filter(a => top[a] >= t).length]++;
   B.pBack[new Set(idx.map(i => EN.backOf(hand[i]))).size]++;
   B.pCards[Math.min(6, idx.length)]++; if (aceOk) B.pAce++;
+  if ((duel.n | 0) >= 4) { B.hands4++; B.pCards4[Math.min(6, idx.length)]++; }   // E3：第 4 手起手上可出幾張（休息 2／3 手對照表用）
   B.rest += hand.filter(Boolean).length - idx.length;
   if (F.length) { B.safe++; const F4 = F.filter(a => top[a] >= 4); if (F4.length) B.safe4++; if (F4.some(a => S.some(x => EN.BEATS[a] === x))) B.safeWin4++; }
   // 這支策略實際出的

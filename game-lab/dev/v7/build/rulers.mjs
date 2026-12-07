@@ -160,6 +160,10 @@ const old = miss => (miss.length ? '〔舊規則下〕' : '');
   const e1 = S && S.hands ? pc(S.eCol[0] + S.eCol[1], S.hands) : null, p1 = S && S.hands ? pc(S.pCol['4'][0] + S.pCol['4'][1], S.hands) : null;
   const dk = S && S.probe && S.probe.diff['v7readerH|v7safe'], df = dk && S.probe.n ? pc(dk.attr, S.probe.n) : null;
   out.T3 = { cell: PRIME, hands: S ? S.hands : 0, eOne: e1, pOne: p1, diff: df, eCol: S ? S.eCol : null, pCol4: S ? S.pCol['4'] : null };
+  // E3：第 4 手起手上可出幾張（上場制那幾輪＝第 6–25 位；休息 2／3 手對照表用）
+  { const S4 = prime ? band(prime, ['6-10', '11-15', '16-25']) : null;
+    if (S4 && S4.hands4) { out.T3.hands4 = S4.hands4; out.T3.pCards4 = S4.pCards4.map(x => pc(x, S4.hands4)); out.T3.pCardsAll = S4.pCards.map(x => pc(x, S4.hands));
+      detail.push('T3 參考：第 4 手起手上可出幾張（第 6–25 位，' + S4.hands4 + ' 手）' + primeNote + '：' + [0, 1, 2, 3, 4, 5, 6].map(k => k + ' 張 ' + P(out.T3.pCards4[k])).join('、') + '；平均 ' + f2(S4.pCards4.reduce((t, x, k) => t + x * k, 0) / S4.hands4) + ' 張'); } }
   const okv = e1 == null || p1 == null || df == null ? null : e1 <= 15 + 1e-9 && p1 <= 20 + 1e-9 && df >= 25 - 1e-9;
   row('T3', '第 6–15 位手型：他只剩一色／你只剩一色以下能打／看色背的與只出不會被剋的出不一樣', e1 == null ? '—' : old(miss) + P(e1) + '／' + P(p1) + '／' + P(df), '≤15%／≤20%／≥25%', verdict(miss, okv, '沒有 v7h'));
   if (S && S.hands) detail.push('T3 細目（第 6–15 位，' + S.hands + ' 手）' + primeNote + '：他手上 1／2／3 色 ' + [1, 2, 3].map(k => P(pc(S.eCol[k], S.hands))).join('／') + '；你能打（≥4 星）0／1／2／3 色 ' + S.pCol['4'].map(x => P(pc(x, S.hands))).join('／')
