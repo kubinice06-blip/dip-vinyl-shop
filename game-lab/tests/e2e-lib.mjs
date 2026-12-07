@@ -187,10 +187,17 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
 }
 // 頁面裡直接做一份 v5 存檔（engine.newRun；非序章的 run 先挑好特價箱，不然來客一進去就先開特價區），重新整理後從標題「繼續試煉」
 //   o.idx：第 1 輪的第幾位（0 起；pos＝idx＋1）；o.pos：直接跳到第 pos 位（engine.jumpTo：那一輪的面孔、商店補貨）；o.hp／maxHp／atk／def／level：帶著走的數字
+//   o.v7（dev/v7；engine v7Parse）：沒給＝'0'＝這一趟沒有 v7 快照＝舊規則、舊畫面。這裡直接叫 E.newRun、不經過畫面的 createRun，網址的 ?v7=0 管不到它；
+//     既有的 e2e 都是照舊規則寫的（上場五張從第 16 位、沒有休息、舊的對決畫面…），所以預設種舊規則的一趟，v7 的一趟要明說：
+//     '1'／true＝照 content C.v7；'all'；'a1,b2'＝只開列出的。v7 的畫面在 tests/e2e-v7.mjs 測。
+//   o.runNo（預設 1）、o.aceId（指定帶哪一張王牌，例：調暗燈光那張）：v7 的測項用
 export async function seedRun(page, o = {}) {
   await page.evaluate(o => {
     const E = window.DipLabEngine, C = window.DipLabContent;
-    const r = E.newRun(C, { seedKey: o.seedKey || '20261106', runNo: 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] });
+    const nro = { seedKey: o.seedKey || '20261106', runNo: o.runNo || 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] };
+    nro.v7 = o.v7 == null || o.v7 === '0' || o.v7 === 0 ? false : (o.v7 === '1' || o.v7 === 1 ? true : o.v7);
+    const r = E.newRun(C, nro);
+    if (o.aceId) r.aceId = o.aceId;
     r.tut = o.tut == null ? false : o.tut;
     if (o.bargain !== false) { const ch = E.bargainPolicy(r, C); if (ch) E.choose(r, C, ch); }
     if (o.pos != null) E.jumpTo(r, C, o.pos);
