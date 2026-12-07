@@ -3611,7 +3611,29 @@
       counterNew: '櫃檯到貨',
       counterNewAria: '櫃檯到新貨了，去看看',
       majorSwap: '換主修',
-      relicMajorNote: '加星的配件一次只能帶一件。'
+      relicMajorNote: '加星的配件一次只能帶一件。',
+      // ↓ S2 畫面第四段（PLAN §1-j、k、l）：開局、規則卡、試玩。relicCarryAsk／carryNote／carryGo＝開局帶一件的面板（c3 的一趟、上一趟留下兩件以上才問；標題畫面加「」當老闆的話；
+      //   小字照實寫：沒挑的那幾件這一趟不帶、存檔也不留，CRITIQUE B2）；ownerBacks＝第一次看到色背時老闆在舞台上說的那一句（a1 的場；一輩子一次，save.seen.v7backs）；
+      //   ruleBacks＝規則卡六行下面補的那一句（a2 的一趟；六行本身是店主鎖的，不動）；
+      //   trySec…tryRestSub＝試玩面板（只有預覽站有）「v7」那一段的段名與六顆鈕（大字／小字；tryLu 的位數要跟 lineupFrom 對得上、tryRest 的 {n}＝現在休息幾手、{m}＝按了換成幾手）
+      relicCarryAsk: '上一趟的配件，挑一件帶著。',
+      carryNote: '沒挑的不會留著。',
+      carryGo: '就帶這件',
+      ownerBacks: '封套寫什麼，他才出得了什麼。',
+      ruleBacks: '他只出得了手上封套寫的那幾種，唬人也一樣。',
+      trySec: 'v7：讓對決更好玩',
+      tryBacks: '色背：直接開打',
+      tryBacksSub: '他那格三張封套，寫他手上有哪幾種',
+      tryLu: '第 6 位：挑五張上場',
+      tryLuSub: '上場五張提前到第 2 輪，丟過的休息',
+      tryRelic: '帶配件開打',
+      tryRelicSub: '先挑一件上一趟的配件，再打第 1 位',
+      tryFlip: '翻面：直接看一次',
+      tryFlipSub: '這一手他想抓你，剋中就翻面',
+      tryOff: 'v7 全關對照',
+      tryOffSub: '同一位客人，照舊規則打一場',
+      tryRest: '休息 {n} 手：按一下換 {m} 手',
+      tryRestSub: '丟過的唱片休息幾手，換了再開打'
     },
     relics: {
       fx: {
