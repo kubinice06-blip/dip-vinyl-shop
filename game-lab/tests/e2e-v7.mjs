@@ -36,10 +36,11 @@
 //   V13e 一輪中途（第 7 位）：右端「已定」（.lk0）跟第 6 位的「換」同一個位置；讀屏字；點整列＝開包包
 //   V13f 資料卡：「主打：○○」（v7 全關＝照舊「常出：」）；規則卡上場那一段＝wearRule＋luRule＋restRule（v7 全關＝原本那兩句）
 //   V13g 配件：配件面板的名字與說明＝E.relicInfo；撞主修（加星的配件一次一件）＝櫃檯與領獎都出「換主修」的單子、那句剛好一次；v7 全關＝兩件都帶、不出單子
+//   V13h 攤位的配件：市集小物攤（買）與老闆的倉庫（免費）的名字與說明＝E.relicInfo；撞主修一樣出單子；錢要靠賣主修才夠時買鈕能按
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot, marketOpen } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.V7_ONLY || '').split(',').filter(Boolean);
@@ -1299,6 +1300,49 @@ async function runSize(browser, w, h) {
         `配件面板的名字與說明＝E.relicInfo（${J(rs.got)}，跟卡池原文不同 ${J(rs.want) !== J(rs.old)}）${sheetOk}；櫃檯買另一件主修：鈕「${c0.tx}」小字「${c0.small}」、單子說明「${c1.msg}」只列 ${J(c1.rows)}、那句出現 ${c1.note} 次 → 賣了再買：身上 ${J(c2.relics)}、錢 ${c2.money}（9000＋1500−3000）${counter}；` +
         `領獎拿另一件主修：格子沒滿＝標題「${L1.s && L1.s.title}」只列 ${J(L1.s && L1.s.rows)}、那句 ${L1.s && L1.s.n} 次 → ${J(L1.after)}；格子也滿＝標題「${L2.s && L2.s.title}」小字「${L2.s && L2.s.note}」只列 ${J(L2.s && L2.s.rows)}、那句 ${L2.s && L2.s.n} 次、面板 ${L2.s && L2.s.top}–${L2.s && L2.s.bottom} 在畫面裡 → ${J(L2.after)} ${lootOk}；v7 全關：兩件加星的都帶 ${J(off.relics)}、不出單子 ${offOk}；${errTxt(page)}`);
     } catch (e) { record('V13g', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V13h 攤位的配件（市集的小物攤＝買、老闆的倉庫＝免費）：名字與說明讀 E.relicInfo；撞主修一樣出「換主修」的單子
+  if (want('V13h')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      await start(page, { seed: { pos: 7, hp: 60, maxHp: 60, atk: 9 } });
+      const U = await C(page, () => window.DipLabContent.v7.ui);
+      const reopen = async sel => { await openTitle(page, Q('&fast=1')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000); return page.waitForFunction(s => { const e = document.querySelector(s); return !!e && !e.closest('.arming'); }, sel, { timeout: 15000 }).then(() => true, () => false); };
+      const panel = async () => { const up = await page.waitForSelector('.lb-sheet.relics [data-r]', { timeout: 6000 }).then(() => true, () => false); await sleep(500);
+        return up ? C(page, () => { const d = document.querySelector('.lb-sheet.relics'), b = d.getBoundingClientRect(); return { title: d.querySelector('h3').textContent, rows: [...d.querySelectorAll('[data-r]')].map(e => ({ id: e.dataset.r, tag: (e.querySelector('.v7mj') || {}).textContent || null })), n: (d.innerText.match(/加星的配件一次只能帶一件。/g) || []).length, cancel: !!d.querySelector('[data-a=cancel]'), top: Math.round(b.top * 10) / 10, bottom: Math.round(b.bottom * 10) / 10 }; }) : null; };
+      // 市集：小物攤、老闆的倉庫各一攤；身上先帶一件主修
+      await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Cn = window.DipLabContent; E.jumpTo(r, Cn, 11); E.stallSession(r, Cn); const p = r.pending; p.free = []; p.tiles = ['gear', 'warehouse', 'snack', 'dig', 'home']; r.stats.c.leave = 1; r.relics = ['boost_c']; window.__lab.money(20000); window.__lab.go('night'); });
+      await sleep(1200);
+      const g0 = await marketOpen(page, 'gear');
+      await C(page, () => { window.__lab.run.pending.cur.relics = ['boost_o', 'monitor']; window.__lab.money(2000); });   // 錢 2000：要靠賣掉身上那件主修（+1500）才夠 3000（格子沒滿）
+      const g1 = await reopen('.lb-sheet.stall.st-k-gear [data-relic=boost_o]'); await sleep(700);
+      const short = g1 ? await C(page, () => ({ mj: document.querySelector('.lb-sheet.stall.st-k-gear [data-relic=boost_o]').disabled, other: document.querySelector('.lb-sheet.stall.st-k-gear [data-relic=monitor]').disabled })) : null;
+      const shortOk = !!short && short.mj === false && short.other === true;
+      const gear = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Cn = window.DipLabContent; return { got: [...document.querySelectorAll('.lb-sheet.stall.st-k-gear .st-rrow')].map(e => e.querySelector('.nm').textContent + '｜' + e.querySelector('.ds').textContent), want: r.pending.cur.relics.map(id => { const x = E.relicInfo(Cn, id, r.v7); return x.name + '｜' + x.desc; }) }; });
+      await tapReady(page, '.lb-sheet.stall.st-k-gear [data-relic=boost_o]');
+      const p1 = await panel();
+      if (p1) await tapReady(page, '.lb-sheet.relics [data-r=boost_c]');
+      await sleep(900);
+      const a1 = await C(page, () => ({ relics: window.__lab.run.relics.slice(), money: window.__lab.run.money, cur: window.__lab.run.pending && window.__lab.run.pending.cur ? window.__lab.run.pending.cur.kind : null, phase: (window.DipLabStalls.state() || {}).phase }));
+      const gearOk = g0 && g1 && J(gear.got) === J(gear.want) && !!p1 && p1.title === U.relicMajorNote && p1.n === 1 && p1.rows.length === 1 && p1.rows[0].id === 'boost_c' && p1.rows[0].tag === U.majorSwap && p1.cancel && p1.top >= 0 && p1.bottom <= h + 0.5 && J(a1.relics) === J(['boost_o']) && a1.money === 2000 + 1500 - 3000;
+      // 老闆的倉庫（免費）：撞主修＝先出單子、直接換、不算錢
+      if (await page.$('.lb-sheet.stall.st-mk [data-a=back]')) { await tapReady(page, '.lb-sheet.stall.st-mk [data-a=back]'); await sleep(600); }
+      const w0 = await marketOpen(page, 'warehouse');
+      await C(page, () => { const r = window.__lab.run, c = r.pending.cur; if (c && c.kind === 'warehouse') { c.relics = ['boost_c', 'mat']; c.cards = []; } window.__lab.money(500); });
+      const w1 = await reopen('.lb-sheet.stall.st-k-warehouse [data-wrelic=boost_c]'); await sleep(700);
+      await tapReady(page, '.lb-sheet.stall.st-k-warehouse [data-wrelic=boost_c]');
+      const p2 = await panel();
+      if (p2) await tapReady(page, `.lb-sheet.relics [data-r=${p2.rows[0] ? p2.rows[0].id : 'x'}]`);
+      await sleep(900);
+      const a2 = await C(page, () => ({ relics: window.__lab.run.relics.slice(), money: window.__lab.run.money }));
+      const held = a1.relics.find(id => /^boost_/.test(id));
+      const wareOk = w0 && w1 && !!p2 && p2.title === U.relicMajorNote && p2.n === 1 && p2.rows.length === 1 && p2.rows[0].id === held && p2.rows[0].tag === U.majorSwap && J(a2.relics) === J(['boost_c']) && a2.money === 500;
+      record('V13h', size, gearOk && shortOk && wareOk && !errs(page).length,
+        `市集小物攤（v7 的一趟、身上一件主修）：兩件的名字與說明＝E.relicInfo ${J(gear.got) === J(gear.want)}；買另一件主修 → 單子標題「${p1 && p1.title}」只列 ${J(p1 && p1.rows)}、那句 ${p1 && p1.n} 次、面板 ${p1 && p1.top}–${p1 && p1.bottom} 在畫面裡 → 身上 ${J(a1.relics)}、錢 ${a1.money}（2000＋1500−3000）${gearOk}；` +
+        `錢 2000（賣主修 1500 才夠 3000）：撞主修那件的買鈕能按 ${short && !short.mj}、另一件（不撞）照舊不能按 ${short && short.other} ${shortOk}；老闆的倉庫（免費）拿另一件主修 → 單子「${p2 && p2.title}」只列 ${J(p2 && p2.rows)} → 身上 ${J(a2.relics)}、錢沒動 ${a2.money} ${wareOk}；${errTxt(page)}`);
+    } catch (e) { record('V13h', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 

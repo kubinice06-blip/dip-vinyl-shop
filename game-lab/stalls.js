@@ -400,8 +400,11 @@
     var r = run(), slot = function (x) { return !!(E().isSlotRelic && E().isSlotRelic(C(), x)); }, full = r.relics.filter(function (x) { return !slot(x); }).length >= ((E().CFG && E().CFG.relicMax) || 3), back = 0;
     if (full) r.relics.forEach(function (x) { var v = !slot(x) && E().sellValue ? E().sellValue(C(), x) : 0; if (v > back) back = v; });
     var lbl = fill((C().shopUi && C().shopUi.buy) || '買 ${n}', { n: mt(price) });
+    // v7 c1 的一趟：撞主修＝一定先賣身上那件主修（engine relicNeed），錢夠不夠照賣它算（格子沒滿也可以先賣它；格子滿了也只能賣它，不是賣最貴的那件）
+    var mjOf = function (id) { var n = E().v7On && E().v7On(r, 'c1') && E().relicNeed ? E().relicNeed(r, C(), id) : null; return n && n.major ? n.major : null; };
     return '<div class="st-rrows">' + ids.map(function (id) {
-      var can = r.money + (full && !slot(id) ? back : 0) >= price;
+      var mj = mjOf(id);
+      var can = r.money + (mj ? (E().sellValue ? E().sellValue(C(), mj) : 0) : full && !slot(id) ? back : 0) >= price;
       var x = null; try { x = H.relicOf(id); } catch (_) {} if (!x) return '';
       var ic = '', more = [], dot = ''; try { ic = H.relicIcon(id, 30); } catch (_) {}
       try { more = H.relicMore ? H.relicMore(id) || [] : []; dot = H.relicDot ? H.relicDot(id) || '' : ''; } catch (_) {}   // v6 第 4 段 gear2：削弱類小紅點、灰字（削弱對手／有代價、唱片架進度）
@@ -555,7 +558,7 @@
     if (t.hasAttribute('data-consign')) return act(X({ act: 'consign', cardId: t.getAttribute('data-consign') }));
     if (t.hasAttribute('data-home')) return act(X({ act: 'ok', cardId: t.getAttribute('data-home') }));
     if (t.hasAttribute('data-dare')) return act(X({ act: 'accept', mode: t.getAttribute('data-dare') }));
-    if (t.hasAttribute('data-wrelic')) return act(X({ act: 'relic', relicId: t.getAttribute('data-wrelic') }));
+    if (t.hasAttribute('data-wrelic')) return freeRelic(t.getAttribute('data-wrelic'), act);
     if (t.hasAttribute('data-relic')) return buyRelic(t.getAttribute('data-relic'));
     if (a === 'gigBuy') return act(X({ act: 'tickets', n: Math.max(1, S.gigN || 1) }));
     if (a === 'gigKeep') return act(X({ act: 'tickets', n: E().gigKeepN(run(), C()) }));
@@ -581,6 +584,20 @@
       if (!S) return; S.busy = false; S.sheet = null;
       var pc = P(); if (!pc || pc.cur !== cur) return;
       if (drop) go({ type: 'stallAct', act: 'buyRelic', relicId: id, dropRelicId: drop });
+      else if (S.mk) mkRenderStation(true); else renderStation(true);
+    });
+  }
+  // 老闆的倉庫（免費的配件；engine stallRelic paid=false：滿了／撞主修要指定換掉哪件，直接換、不算錢）。
+  //   舊的一趟照舊直接送（滿了引擎不收，原本就這樣）；v7 c1 的一趟改問 E.relicNeed：滿了或撞主修＝先出「放一件回去」那張單子（字用老闆那句，這裡不是賣）
+  function freeRelic(id, go) {
+    var r = run(), need = E().v7On && E().v7On(r, 'c1') && E().relicNeed ? E().relicNeed(r, C(), id) : null;
+    if (!need || !(need.full || need.major) || !(need.drop || []).length) return go({ type: 'stallAct', act: 'relic', relicId: id });
+    var cur = S.cur, V = (C().v7 && C().v7.ui) || {}, fullTx = ((C().lines || {}).owner || {}).relicFull || U('relicFull');
+    S.busy = true;
+    H.relicPanel(need.drop, { prompt: need.major && !need.full ? V.relicMajorNote || '' : fullTx, note: need.major && need.full ? V.relicMajorNote || '' : '', major: need.major || null, cancel: (C().shopUi && C().shopUi.sellNo) || '算了' }).then(function (drop) {
+      if (!S) return; S.busy = false; S.sheet = null;
+      var pc = P(); if (!pc || pc.cur !== cur) return;
+      if (drop) go({ type: 'stallAct', act: 'relic', relicId: id, dropRelicId: drop });
       else if (S.mk) mkRenderStation(true); else renderStation(true);
     });
   }
@@ -1083,7 +1100,7 @@
     if (t.hasAttribute('data-consign')) return mkAct(X({ act: 'consign', cardId: t.getAttribute('data-consign') }));
     if (t.hasAttribute('data-home')) return mkAct(X({ act: 'ok', cardId: t.getAttribute('data-home') }));
     if (t.hasAttribute('data-dare')) return mkAct(X({ act: 'accept', mode: t.getAttribute('data-dare') }));
-    if (t.hasAttribute('data-wrelic')) return mkAct(X({ act: 'relic', relicId: t.getAttribute('data-wrelic') }));
+    if (t.hasAttribute('data-wrelic')) return freeRelic(t.getAttribute('data-wrelic'), mkAct);
     if (t.hasAttribute('data-relic')) return buyRelic(t.getAttribute('data-relic'));
     if (t.hasAttribute('data-drink')) return mkAct(X({ act: 'drink', kind: t.getAttribute('data-drink') }));
     if (t.hasAttribute('data-node')) return mkAct(X({ act: 'record', node: t.getAttribute('data-node') }));
