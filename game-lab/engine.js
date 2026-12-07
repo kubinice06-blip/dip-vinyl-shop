@@ -446,7 +446,7 @@
   const V7_DUEL = ['a1', 'a2', 'a4', 'b2'];
   // 已經接上引擎的規則：S1 各棒做完一條、在這裡加一條。沒列的＝快照裡有那條、但引擎還沒有任何地方讀它（開了等於沒開）。
   //   content 的 C.v7.rules 只准打開列在這裡的（check-content v7Problems）；sim 把它寫進 report.v7.impl，量尺腳本 dev/v7/build/rulers.mjs 用它判斷哪幾列還量不到
-  const V7_IMPL = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3'];   // S1a：A1（引擎側 view().eBacks）、A2（beginHand）、A3（trialDeck＋戰利品）；S1b：B1（trialGuest／finishFight）、B2（resolveTurn 休息＋換輪回格）、B3（newRun lineupFrom）；E2：A4（翻面：playerDef→v7Flip、encWhen、trialGuest readHit）
+  const V7_IMPL = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'c1', 'c2', 'c3', 'c4'];   // S1a：A1（引擎側 view().eBacks）、A2（beginHand）、A3（trialDeck＋戰利品）；S1b：B1（trialGuest／finishFight）、B2（resolveTurn 休息＋換輪回格）、B3（newRun lineupFrom）；E2：A4（翻面：playerDef→v7Flip、encWhen、trialGuest readHit）；C1（relicGive／relicClash／relicFree／relicStart）、C2（restock→counterPick）、C3（newRun o.carry→relicStart；畫面先問 carryOffer）、C4（fightSetup→playerDef 的 relicV7、outcome 舊五件讀 fx＋backHit／combo3／caughtHit、handPlusOf、benchN）
   // v7Parse(x) -> undefined（沒指定＝照 content.v7.rules）｜false（全關）｜'all'（全開）｜[規則…]（只開列出的；不認得的丟掉、照 V7_RULES 的順序、不重複）。
   //   網址 ?v7=、sim --v7、newRun 的 o.v7 都走這裡：'0'／'off'／false＝全關；'all'；'a1,a2'／['a1','a2']／{a1:true,a2:true}＝清單；''／'1'／true／沒給＝照 content
   function v7Parse(x) {
@@ -537,14 +537,114 @@
     if (d.fx && typeof d.fx === 'object') o.fx = clone(d.fx);   // v6 第 4 段 gear2：新配件的效果（content C.relics[id].fx；舊配件沒有＝不加鍵）
     if (d.g2) o.g2 = d.g2;                                // gear2 類別 'debuff'|'cond'|'grow'|'cost'（畫面：說明框灰字、獎勵框小紅點）
     if (d.note2) o.note2 = d.note2;                       // gear2 代價那下的結果句（鑽石唱針被剋多扣）
+    if (d.notes && typeof d.notes === 'object') o.notes = clone(d.notes);   // v7 C4：同一件配件第二種生效句（{效果鍵: 字}；監聽喇叭看穿那手、唱頭放大器第三手起）。原本的配件沒有＝不加鍵
     return o;
   }
   const hasRelic = (st, id) => st.p.relics.some(r => r.id === id);
+  // ---------- v7 C4 配件數字與字（dev/v7/SPEC.md §2 C4；content C.v7.relics）----------
+  //   C.v7.relics＝{ fx: {配件: 效果}, text: {配件: {desc, note, note2?, notes?}}, swap: {brush, sleeve} }；c4 開著的一趟整節快照在 run.v7.relics。
+  //   fx 是「整個換掉」不是疊上去（唱盤墊原本的 blockHit、碳纖維刷原本的 cls 都沒有了）；舊五件（防塵套／洗碟水／三件單色）原本沒有 fx，數字在 CFG 常數：
+  //     outcome 先看那件配件開打時快照的 fx（colorHit／guard／sameHit），沒有才退回 CFG。進行中的對決照開打時的快照打完。
+  //   swap[id] false＝那一件「改效果」不套（fx 與字都留原樣；碳纖維刷、唱片袋側袋各自一個開關：過不了量測就關）。
+  //   v7RelicCfg(run)＝run.v7.relics｜null（c4 沒開）· v7RelicFx(RV, id)＝那件的 v7 效果｜null · relicV7(content, id, RV)＝content.relics[id] 疊上 v7 的 fx 與字（沒有要疊的＝原物件）
+  //   relicInfo(content, id, V)＝畫面用（V＝run.v7）：說明框、櫃檯、攤位、領獎的名字／說明／生效句一律拿這個（c4 沒開＝原本的 C.relics[id]）
+  //   handPlusOf(run, content, off)＝這一趟手牌多幾張：run.handPlus（試玩面板、之後的天賦）＋身上配件的 fx.handPlus（唱片袋側袋），最多 3；off＝不算 v7 的（切磋）
+  const v7RelicCfg = run => (v7On(run, 'c4') && isPlain(run.v7.relics) ? run.v7.relics : null);
+  const v7RelicFx = (RV, id) => (RV && isPlain(RV.fx) && isPlain(RV.fx[id]) && !(isPlain(RV.swap) && RV.swap[id] === false) ? RV.fx[id] : null);
+  function relicV7(content, id, RV) {
+    const d = (content && content.relics && content.relics[id]) || null;
+    if (!d || !RV || (isPlain(RV.swap) && RV.swap[id] === false)) return d;
+    const f = v7RelicFx(RV, id), t = isPlain(RV.text) && isPlain(RV.text[id]) ? RV.text[id] : null;
+    if (!f && !t) return d;
+    const o = Object.assign({}, d);
+    if (f) o.fx = clone(f);
+    if (t) { for (const k of ['desc', 'note', 'note2']) if (typeof t[k] === 'string' && t[k]) o[k] = t[k]; if (isPlain(t.notes)) o.notes = clone(t.notes); }
+    return o;
+  }
+  const relicInfo = (content, id, V) => relicV7(content, id, V && V.rules && V.rules.c4 === true && isPlain(V.relics) ? V.relics : null);
+  function handPlusOf(run, content, off) {
+    let n = Number.isInteger(run.handPlus) && run.handPlus > 0 ? run.handPlus : 0;
+    const RV = off ? null : v7RelicCfg(run);
+    if (RV) for (const id of run.relics || []) { const f = v7RelicFx(RV, id); if (f && f.handPlus > 0 && relicOk(content, id)) n += f.handPlus | 0; }
+    return Math.min(3, n);
+  }
+  const relicNote = (g, key) => ({ relic: g.id, text: (g.notes && g.notes[key]) || g.note || g.id });
   // 第 I 波 I-2 修正棒（11-22）：type 'slot' 的配件（唱片袋側袋＝替補格）不佔配件格——relicMax 只算一般配件（原本佔一格＝花 $3,000 換一個陷阱，審查 #5）。
   //   isSlotRelic(content, id)、relicN(run, content)＝一般配件幾件、relicFull(run, content, id)＝要放進 id 得先丟一件。上場制關著（沒有側袋）＝跟 run.relics.length 一模一樣
   const isSlotRelic = (content, id) => !!(content && content.relics && content.relics[id] && content.relics[id].type === 'slot');
   const relicN = (run, content) => (run.relics || []).filter(id => !isSlotRelic(content, id)).length;
   const relicFull = (run, content, id) => !isSlotRelic(content, id) && relicN(run, content) >= CFG.relicMax;
+  // ---------- v7 C1 主修色＋發配件的單一入口（dev/v7/SPEC.md §2 C1；content C.v7.major）----------
+  //   主修＝「出那色 +1 星」的配件（content C.relics[id].boost）。v7 c1 開著的一趟（run.v7.rules.c1）同時最多帶 run.v7.major.max 件（出貨 1）。
+  //   isMajor(content, id) · majorsOf(run, content)＝身上的主修（照拿到的順序）
+  //   relicClash(run, content, id, drop)＝要放進 id 得先拿掉的那件主修｜null（drop＝這次一起丟／賣的那件；c1 沒開、id 不是主修＝null）
+  //   relicFree(run, content, id)＝清單能不能出這件（上架中、身上沒有、不撞主修）：櫃檯進貨、獎勵池、攤位配件池、抽抽樂都用它＝已有主修時清單不再出另外兩件
+  //   relicNeed(run, content, id)＝畫面用：{ full＝配件格滿了要先丟一件, major＝得先換掉的那件主修｜null, drop＝這次可以丟／賣的清單 }。
+  //     清單擺出來之後才拿到主修（同一輪櫃檯還擺著另外兩件）＝major 有值：畫面標「換主修」、沿用「先賣一件」那張單子（只列 drop 裡的）
+  //   relicGive(run, content, id, drop)＝所有發配件的地方都走這裡（領獎、櫃檯、器材行／老闆的倉庫／市集器材、抽抽樂）：檢查身上有沒有、drop 在不在身上、撞不撞主修，
+  //     才動 run.relics（先拿掉 drop 再放 id）。回 { ok:true, drop } 或 { ok:false, error:'owned'|'badDrop'|'major', major? }。
+  //     配件格滿不滿、錢夠不夠、側袋不能丟＝各入口原本的檢查照舊（錯誤碼不變）；這裡只多擋主修。c1 沒開＝跟原本直接 push 一模一樣
+  const isMajor = (content, id) => !!(content && content.relics && content.relics[id] && content.relics[id].boost);
+  const majorsOf = (run, content) => ((run && run.relics) || []).filter(id => isMajor(content, id));
+  const majorMax = V => (V && V.rules && V.rules.c1 === true ? (V.major && Number.isInteger(V.major.max) && V.major.max > 0 ? V.major.max : 1) : Infinity);
+  function relicClash(run, content, id, drop) {
+    if (!v7On(run, 'c1') || !isMajor(content, id)) return null;
+    const held = majorsOf(run, content).filter(x => x !== id && x !== drop);
+    return held.length >= majorMax(run.v7) ? held[0] : null;
+  }
+  const relicFree = (run, content, id) => relicOk(content, id) && !run.relics.includes(id) && !relicClash(run, content, id, null);
+  function relicNeed(run, content, id) {
+    const full = relicFull(run, content, id), major = relicClash(run, content, id, null);
+    return { full, major, drop: major ? majorsOf(run, content).filter(x => x !== id) : full ? (run.relics || []).filter(x => !isSlotRelic(content, x)) : [] };
+  }
+  function relicGive(run, content, id, drop) {
+    if (!Array.isArray(run.relics)) run.relics = [];
+    if (!id || run.relics.includes(id)) return { ok: false, error: 'owned' };
+    if (drop != null && !run.relics.includes(drop)) return { ok: false, error: 'badDrop' };
+    const major = relicClash(run, content, id, drop);
+    if (major) return { ok: false, error: 'major', major };
+    if (drop != null) run.relics.splice(run.relics.indexOf(drop), 1);
+    run.relics.push(id);
+    return { ok: true, drop: drop != null ? drop : null };
+  }
+  // ---------- v7 C3 帶一件開局（dev/v7/SPEC.md §2 C3；content C.v7.carry）＋開局配件 ----------
+  //   carryBase(content, relics)＝上一趟的配件裡帶得了的（上架中、不重複、最多 relicMax 件；＝newRun 原本那一行）
+  //   v7ForRun(content, o)＝用 o 開的那一趟會拿到的 v7 快照｜null（序章那一趟＝null；跟 newRun 同一個判斷）
+  //   carryOffer(content, relics, o)＝畫面 createRun 開局前問：null（這一趟不走 C3＝照舊全帶，不問）｜{ n＝帶幾件, list＝可以挑的, ask＝要不要問（list 比 n 多才問；沒得挑就不問） }
+  //   relicStart(content, V, relics, pick)＝newRun 實際帶的：c3＝pick（o.carry；只認 list 裡的）取前 carry 件，沒給 pick＝list 的前 carry 件；c1＝主修只留前 max 件。
+  //     兩條都沒開＝carryBase（照舊）。只算新的一趟要帶的，不改傳進來的陣列（save.relics 本身不動）
+  const carryBase = (content, relics) => (Array.isArray(relics) ? relics : []).filter((id, k, a) => relicOk(content, id) && a.indexOf(id) === k).slice(0, CFG.relicMax);
+  function v7ForRun(content, o) {
+    o = o || {};
+    const runNo = o.runNo || o.nightNo || 1, from = Number.isInteger(o.from) && o.from > 1 ? o.from : null;
+    const prologue = from ? false : o.prologue != null ? !!o.prologue : runNo === 1;
+    return !prologue || o.v7Prologue === true ? v7Of(content, o) : null;
+  }
+  const carryN = V => (V && V.rules && V.rules.c3 === true ? Math.max(0, Math.min(CFG.relicMax, V.carry | 0)) : CFG.relicMax);
+  function relicStart(content, V, relics, pick) {
+    let L = carryBase(content, relics);
+    if (V && V.rules && V.rules.c3 === true) L = (Array.isArray(pick) ? pick.filter((id, k, a) => L.includes(id) && a.indexOf(id) === k) : L).slice(0, carryN(V));
+    if (V && V.rules && V.rules.c1 === true) { const max = majorMax(V); let m = 0; L = L.filter(id => !isMajor(content, id) || ++m <= max); }
+    return L;
+  }
+  function carryOffer(content, relics, o) {
+    const V = v7ForRun(content, o);
+    if (!V || V.rules.c3 !== true) return null;
+    const list = carryBase(content, relics), n = Math.min(carryN(V), list.length);
+    return { n, list, ask: n > 0 && list.length > n };
+  }
+  // ---------- v7 C2 櫃檯每輪 n 件、全池輪替（dev/v7/SPEC.md §2 C2；content C.v7.counter）----------
+  //   counterPool(run, content, CT)＝櫃檯會出的池子：pool 'all'＝整個配件池（上架中的；側袋只在上場制的一趟）、陣列＝照列的；扣掉 skip
+  //   counterPick(run, content, CT)＝這一輪擺哪 n 件：池子扣掉身上的、撞主修的，照雜湊（seedKey#runNo#v7counter#輪#id）排、取前 n 件。不取亂數
+  function counterPool(run, content, CT) {
+    const all = Array.isArray(CT.pool) ? CT.pool : Object.keys((content && content.relics) || {}), skip = Array.isArray(CT.skip) ? CT.skip : [];
+    return all.filter((id, k, a) => a.indexOf(id) === k && relicOk(content, id) && !skip.includes(id) && (!isSlotRelic(content, id) || lineupOn(run)));
+  }
+  function counterPick(run, content, CT) {
+    const n = Number.isInteger(CT.n) && CT.n > 0 ? CT.n : 3, key = run.seedKey + '#' + run.runNo + '#v7counter#' + (run.round || 1);
+    return counterPool(run, content, CT).filter(id => relicFree(run, content, id))
+      .map(id => ({ id, s: hash01(key + '#' + id) })).sort((a, b) => a.s - b.s || (a.id < b.id ? -1 : 1)).map(x => x.id).slice(0, n);
+  }
   const noteOf = (st, id) => { const r = st.p.relics.find(x => x.id === id); return { relic: id, text: (r && r.note) || id }; };
   // 監聽耳機：v4 新效果（第一手他不唬人）只在 relic.v4 打開時生效（〔補〕⚠規則，預設不上架）
   const headphoneOn = st => st.p.relics.some(r => r.id === 'headphone' && r.v4 === true);
@@ -1219,21 +1319,29 @@
     if (FX && FX.mirrorWinFull && same && r0 === 'mirrorWin' && r.kind === 'mirrorWin' && ps - es >= (FX.fullMin | 0)) {   // ④ 經典：同色比星大 fullMin 以上＝扣整張（＋初版）；跟頂點卡比星多算取大
       r.toE = Math.max(r.toE, ps + (FX.fullPlus | 0)); fk.full = 1;
     }
-    if (r.kind === 'counter' && hasRelic(st, COLOR_RELIC[pPlay.attr])) { r.toE += CFG.colorRelicBonus; notes.push(noteOf(st, COLOR_RELIC[pPlay.attr])); }
+    // 舊五件：數字先看那件配件開打時快照的 fx（v7 C4：colorHit／guard／sameHit），沒有才退回 CFG 常數（＝逐字現況）
+    const fxN = (id, k, d) => { const g = st.p.relics.find(x => x.id === id), v = g && g.fx ? g.fx[k] | 0 : 0; return v > 0 ? v : d; };
+    if (r.kind === 'counter' && hasRelic(st, COLOR_RELIC[pPlay.attr])) { r.toE += fxN(COLOR_RELIC[pPlay.attr], 'colorHit', CFG.colorRelicBonus); notes.push(noteOf(st, COLOR_RELIC[pPlay.attr])); }
     if (r.kind === 'countered' && !st.p.dustUsed && hasRelic(st, 'dustcover')) {
-      r.toP = Math.max(0, r.toP - CFG.dustcoverCut); notes.push(noteOf(st, 'dustcover'));
+      r.toP = Math.max(0, r.toP - fxN('dustcover', 'guard', CFG.dustcoverCut)); notes.push(noteOf(st, 'dustcover'));
       if (commit) st.p.dustUsed = true;
     }
-    if (r.kind === 'tie' && hasRelic(st, 'cleaner')) { r.toE += CFG.cleanerTie; notes.push(noteOf(st, 'cleaner')); }
+    { const sh = hasRelic(st, 'cleaner') ? fxN('cleaner', 'sameHit', 0) : 0;   // v7 C4 洗碟水：同色沒輸（比星贏或平手；只認真的同色，剋不動之後的比星不算）多扣 sameHit。沒有 fx＝照舊只管同星
+      if (sh ? same && (r.kind === 'tie' || r.kind === 'mirrorWin') : r.kind === 'tie' && hasRelic(st, 'cleaner')) { r.toE += sh || CFG.cleanerTie; notes.push(noteOf(st, 'cleaner')); } }
     for (const g of st.p.relics) {                                             // v6 第 4 段 gear2：新配件（顏色配件之後、品味／底氣之前；fx 沒有＝舊配件，跳過）
       const f = g.fx; if (!f) continue;
       if (f.blockHit && r.blocked === 'gap' && r.by === 'e') { r.toE += f.blockHit; notes.push(noteOf(st, g.id)); }   // 軟木唱盤墊：他剋不動你（差 2 星擋下）扣他 n
-      if (f.combo && r.kind === 'counter' && st.p.g2prev && st.p.g2prev.n === st.n - 1 && st.p.g2prev.kind === 'counter') { r.toE += f.combo; notes.push(noteOf(st, g.id)); }   // 唱頭放大器：連剋兩手，第二手多扣 n
+      if (f.backHit && ps >= es && (r.kind === 'countered' || (r.blocked === 'gap' && r.by === 'e'))) { r.toE += f.backHit; notes.push(noteOf(st, g.id)); }   // v7 C4 軟木唱盤墊：你被剋（含他剋不動你）、但你那張星數不比他低＝反扣他 n（比的是加完星的那兩個數字）
+      if (f.combo && r.kind === 'counter' && st.p.g2prev && st.p.g2prev.n === st.n - 1 && st.p.g2prev.kind === 'counter') {   // 唱頭放大器：連剋兩手，第二手多扣 n；v7 C4 combo3＝第三手起改多扣 combo3（g2prev.k＝連剋到上一手是第幾手）
+        const big = f.combo3 > 0 && (st.p.g2prev.k | 0) >= 2;
+        r.toE += big ? f.combo3 : f.combo; notes.push(big ? relicNote(g, 'combo3') : noteOf(st, g.id));
+      }
       if (f.fullHit && r.kind === 'counter' && st.p.relics.filter(x => !x.slot).length >= (f.need || 3)) { r.toE += f.fullHit; notes.push(noteOf(st, g.id)); }   // 音響櫃：配件帶滿 need 件，剋中多扣 n
       if (f.hit && r.kind === 'counter') { r.toE += f.hit; notes.push(noteOf(st, g.id)); }   // 鑽石唱針：剋中多扣 n
       if (f.hurt && r.kind === 'countered') { r.toP += f.hurt; notes.push({ relic: g.id, text: g.note2 || g.note || g.id, cost: true }); }   // 鑽石唱針的代價：被剋多扣 n（結果句 note2、cost＝畫面紅字）
       if (f.wornHit && r.kind === 'counter' && pPlay.card && pPlay.card.worn > 0) { r.toE += f.wornHit; notes.push(noteOf(st, g.id)); }   // 超音波洗碟機：聽膩的那張剋中多扣 n
       if (f.bluffHit && !st.e.g2bluff && feintOf(st, ePlay.attr)) { r.toE += f.bluffHit; notes.push(noteOf(st, g.id)); if (commit) st.e.g2bluff = true; }   // 監聽喇叭：他第一次唬人（feintOf＝看得出來的唬）扣他 n，一場一次（不給情報）
+      if (f.caughtHit && r.kind === 'counter' && r.toE > 0 && feintOf(st, ePlay.attr)) { r.toE += f.caughtHit; notes.push(relicNote(g, 'caughtHit')); }   // v7 C4 監聽喇叭：每次看穿（他看得出來的唬、被你剋中）多扣 n；不限次數、跟第一次唬人那 n 可以同一手
     }
     // 品味／底氣（無限試煉；逐字照 harness core.cjs modded＋TAKEN.half）：配件算完才加減
     const P = st.p, E = st.e, pA = P.atk | 0, pD = P.def | 0, eA = E.atk | 0, eD = E.def | 0;
@@ -1421,7 +1529,7 @@
     const apex = !!(o && o.apex) && !!src.ace && !!apexCfg(content);
     const d = { hp, maxHp, atk: src.atk | 0, def: src.def | 0, noteText: (((content || {}).trial || {}).notes) || null,
       bag: (src.bag || []).map(x => ((o && o.wear) || plusOf(src, x) ? wornCard(content, src, x) : null) || cardFrom(content, x)), ace: src.ace ? cardFrom(content, apex ? apexAceId(src, content) : content.aces[src.ace]) : null,
-      relics: (src.relics || []).map(r => relicObj(r, content)).filter(r => r && !r.slot && !(r.g2 && !g2On(content))) };   // 側袋（slot）對決裡沒有效果、也不佔對決的配件格；gear2 關著＝新配件不生效（退回開關）
+      relics: (src.relics || []).map(r => relicObj(o && o.rfx && typeof r === 'string' ? relicV7(content, r, o.rfx) || r : r, content)).filter(r => r && !r.slot && !(r.g2 && !g2On(content))) };   // 側袋（slot）對決裡沒有效果、也不佔對決的配件格；gear2 關著＝新配件不生效（退回開關）
     // 第 I 波 I-3b：重壓（src.plus：wornCard 先加星再算聽膩）、熱美式（底氣 +def）／高粱（品味 +atk、每場第一次被剋多扣 pen：drinkPen）。src 沒有這些鍵＝逐字現況
     const DK = src.drink ? drinkOf(src, content) : null;
     if (DK) { d.atk += DK.atk; d.def += DK.def; if (DK.pen > 0) { d.drinkPen = DK.pen; d.drinkText = String(((((content || {}).waveC || {}).ui || {}).mkPenNote) || ''); } d.drink = DK.kind; }
@@ -1568,8 +1676,9 @@
       const f = r.fx;
       if (f.cls && !f.cls.some(k => k === 'normal' ? !E.elite && !E.boss : k === 'elite' ? !!E.elite : k === 'boss' ? !!E.boss : false)) continue;   // 只對哪一類客人
       if (f.cut > 0 && f.cutMode === 'rand') {                    // 隨機拿掉 n 張（非王牌；雜湊，不取亂數）
-        const out = []; for (let i = 0; i < (f.cut | 0); i++) { const c = E.pile.filter(x => x && !isAce(x)); if (!c.length) break; const x = c[Math.floor(hk('cut' + i) * c.length)]; E.pile = E.pile.filter(y => y !== x); out.push(x.id); }
-        if (out.length) { E.cut = (E.cut || []).concat(out); st.g2.start.push({ relic: r.id, cut: out }); }
+        const out = [], bk = v7On(st, 'a1') ? [] : null;                // v7 A1 開著：事件多 backs＝被拿掉那幾張的色背（畫面在色背那一排演「少一張」）
+        for (let i = 0; i < (f.cut | 0); i++) { const c = E.pile.filter(x => x && !isAce(x)); if (!c.length) break; const x = c[Math.floor(hk('cut' + i) * c.length)]; E.pile = E.pile.filter(y => y !== x); out.push(x.id); if (bk) bk.push(backOf(x)); }
+        if (out.length) { E.cut = (E.cut || []).concat(out); st.g2.start.push(Object.assign({ relic: r.id, cut: out }, bk ? { backs: bk } : {})); }
       }
       if (f.eHp) { const h0 = E.hp; E.hp = Math.max(1, E.hp + (f.eHp | 0)); if (E.hp !== h0) st.g2.start.push({ relic: r.id, eHp: E.hp - h0 }); }
     }
@@ -1870,7 +1979,10 @@
       const d = opts.debugOutcome;
       r = { kind: d.kind, toE: d.toE | 0, toP: d.toP | 0, blocked: d.blocked || null, by: d.by || null, notes: [], pStar: pPlay.star };
     } else r = outcome(st, pPlay, ePlay, true);
-    if (P.relics.some(g => g.fx && g.fx.combo)) P.g2prev = { n: st.n, kind: r.kind };   // v6 第 4 段 gear2 唱頭放大器：記上一手（有這件才記）
+    { const cg = P.relics.find(g => g.fx && g.fx.combo);                       // v6 第 4 段 gear2 唱頭放大器：記上一手（有這件才記）
+      if (cg) { const pv = P.g2prev, nx = { n: st.n, kind: r.kind };
+        if (cg.fx.combo3 > 0) nx.k = r.kind === 'counter' ? (pv && pv.n === st.n - 1 && pv.kind === 'counter' ? (pv.k | 0) + 1 : 1) : 0;   // v7 C4：連剋到這一手是第幾手（有 combo3 才記這一欄）
+        P.g2prev = nx; } }
     E.hp -= r.toE; P.hp -= r.toP;
     if (r.heal) P.hp = Math.min(P.max, P.hp + r.heal);                // 頂點卡試做：拆穿回血（扣完聲望後）
     const hint = { attr: plan.hint.attr, line: plan.hint.line, kind: plan.hint.kind || 'one', not: plan.hint.not || null }, bluff = ePlay.attr !== hint.attr;
@@ -2768,6 +2880,8 @@
     // v7（dev/v7/SPEC.md §1）：這一趟生效的規則與數字快照進 run.v7（v7Of；o.v7＝網址 ?v7=／sim --v7，沒給＝照 content.v7）。沒有快照＝舊規則、run 一個欄位都不多。
     //   序章那一趟不寫（照舊規則）。o.v7Prologue＝只給 sim 量測用：sim 的標準流程每一趟都先打序章那一場，量 v7 時這一趟照樣要快照（那一場本身 fightSetup 不傳＝照舊）；畫面不給
     if (V7) run.v7 = V7;
+    // v7 C1／C3：開局帶的配件（relicStart）。c3＝只帶 o.carry 挑的那幾件（沒給＝前 carry 件）；c1＝主修只留第一件（舊存檔帶兩三件加成的）。o.relics（＝畫面的 save.relics）本身不改
+    if (V7 && (V7.rules.c1 === true || V7.rules.c3 === true)) run.relics = relicStart(content, V7, o.relics, o.carry);
     const others = TIERS.filter(t => t !== ace);
     run.bossAce = others.includes(o.bossAce) ? o.bossAce : pickOne(others, run);   // ＝bossAceFor(seedKey, runNo, ace)（run.rng 的第一個亂數；解鎖制照樣抽，run.rng 序列不變）
     if (run.unlock) run.bossCard = bossCardFor(run, content);    // 這一輪藏家帶的頂點卡（被剋鏈／試做卡／照舊）
@@ -2791,9 +2905,13 @@
     const LT = lotCfg(content);
     const bins = stockBins(run, content, st);
     if (!LT.on) SH.bins = bins;                        // lot 關：今天的補貨（每輪一次、從 pool 抽）
-    const rp = (((content.relicShop || {}).pool) || []).filter(id => relicOk(content, id) && !run.relics.includes(id));
+    // v7 C2（dev/v7/SPEC.md §2 C2）：櫃檯每輪 n 件，從整個配件池用雜湊挑（counterPick；不取亂數），再照舊把挑出來的洗一次、照舊抽一次件數（＝這一輪 #shop# 亂數的取用次數跟原本擺三件時一樣，後面的特價箱不跟著動）。
+    //   v7 C1：已有主修＝另外兩件不上櫃檯（relicFree）。兩條都沒開＝原本那三行
+    const CT = v7On(run, 'c2') && isPlain(run.v7.counter) ? run.v7.counter : null;
+    const rp = CT ? counterPick(run, content, CT) : (((content.relicShop || {}).pool) || []).filter(id => relicFree(run, content, id));
     shuffle(rp, st);
-    SH.relics = rp.slice(0, Math.min(span(EC.relicStock, ECON.relicStock), rp.length));
+    const rk = span(EC.relicStock, ECON.relicStock);
+    SH.relics = rp.slice(0, CT ? rp.length : Math.min(rk, rp.length));
     const bp = (((content.bargain || {}).pool) || []).filter(id => cardOf(content, id) && !run.bag.includes(id));
     shuffle(bp, st);
     // 每色 2 張；「色」＝bargainLane（峰值那軸、並列取後面那軸；店主 11-16 換牌）。舊 9 張沒有並列 → 跟舊的 topAttr 分堆逐張相同
@@ -3197,8 +3315,11 @@
     // v7：對決層那幾條照 run.v7 的快照傳進 startDuel（序章那場不傳；o.v7 false＝切磋 encStart：不傳）。沒傳＝這場照舊規則
     if (!prologue && o.v7 !== false && run.v7) { const V7 = v7Duel(run.v7); if (V7) opts.v7 = V7; }
     // v6（店主 12-01「未來有些天賦或特殊能力能讓玩家多拿牌」）：run.handPlus＝這一趟手牌多幾張（0–3；現在只有試玩面板會給，之後天賦／特殊能力接這裡）
-    if (!prologue && Number.isInteger(run.handPlus) && run.handPlus > 0) opts.handSize = CFG.handSize + Math.min(3, run.handPlus);
-    const po = apex || fac || enc || wr ? Object.assign(apex ? { apex: true } : {}, fac ? { fac: true } : {}, enc ? { encore: true } : {}, wr ? { wear: true } : {}, flip ? { flip } : {}) : undefined;
+    //   v7 C4：身上配件的 fx.handPlus（唱片袋側袋改成手牌多一張）也算（handPlusOf；切磋 o.v7 false 不算）
+    { const hp = prologue ? 0 : handPlusOf(run, content, o.v7 === false); if (hp > 0) opts.handSize = CFG.handSize + hp; }
+    // v7 C4 配件數字與字：開打時把 run.v7.relics 疊到你身上的配件（playerDef → relicV7；序章那場、切磋不疊＝照舊）
+    const rfx = !prologue && o.v7 !== false ? v7RelicCfg(run) : null;
+    const po = apex || fac || enc || wr || rfx ? Object.assign(apex ? { apex: true } : {}, fac ? { fac: true } : {}, enc ? { encore: true } : {}, wr ? { wear: true } : {}, flip ? { flip } : {}, rfx ? { rfx } : {}) : undefined;
     let src = Number.isInteger(o.hp) && o.hp > 0 ? Object.assign({}, run, { hp: o.hp, maxHp: o.hp }) : run;
     if (lu) src = Object.assign({}, src, { bag: lineupOf(run, content) });
     // v6 第 3 段開局 5 張：序章教學劇本只排老闆原本那四張（script.hand）＝劇本外的送的（第 5 張）排到牌堆最後，教學第 1–6 手抽到的牌跟以前一樣
@@ -3332,7 +3453,7 @@
         for (const id of cards) if (!run.drops.includes(id)) run.drops.push(id);
         let relics = [];
         if (cls === 'elite' || cls === 'boss') {
-          const pool = uniq([].concat((((content.rewards || {}).relicPool) || Object.keys(content.relics || {})), g2List(content, 'reward'))).filter(id => relicOk(content, id) && !run.relics.includes(id));
+          const pool = uniq([].concat((((content.rewards || {}).relicPool) || Object.keys(content.relics || {})), g2List(content, 'reward'))).filter(id => relicFree(run, content, id));   // v7 C1：已有主修＝不出另外兩件（relicFree；c1 沒開＝照舊）
           // 第 D 波樂歷 Lv10（run.relicPick 3）：三選一＝照 run.rng 依序抽不重複的幾件；1 件時跟原本同一個亂數、同一件
           if (pool.length) { const left = pool.slice(), n = Math.min(left.length, run.relicPick > 1 ? run.relicPick | 0 : 1); for (let i = 0; i < n; i++) { const x = pickOne(left, run); relics.push(x); left.splice(left.indexOf(x), 1); } }
           if (g2On(content) && content.gear2.rewardTwo && relics.length && !relics.some(id => content.relics[id].g2)) {   // v6 第 4 段 gear2 rewardTwo：獎勵框保證有一件新配件（雜湊挑、不取 run.rng＝其他照舊）
@@ -3981,7 +4102,7 @@
   function wcRelics(run, content, key, n, minusShop) {
     const shop = minusShop ? (shopOf(run).relics || []) : [];
     const rp = uniq([].concat(((content.rewards || {}).relicPool) || [], ((content.relicShop || {}).pool) || [], lineupOn(run) ? [luCfg(content).slotRelic] : [], g2List(content, 'gear')))   // 第 I 波 I-2：上場制的一趟多一件唱片袋側袋
-      .filter(id => relicOk(content, id) && !run.relics.includes(id) && !shop.includes(id));
+      .filter(id => relicFree(run, content, id) && !shop.includes(id));   // v7 C1：已有主修＝不出另外兩件
     return rp.map(id => ({ id, s: hash01(key + '#r#' + id) })).sort((a, b) => a.s - b.s || (a.id < b.id ? -1 : 1)).map(x => x.id).slice(0, n);
   }
   const digNameOf = (ST, id) => (ST.digNames || []).find(x => x && x.id === id) || null;
@@ -4232,11 +4353,14 @@
     if (!(cur.relics || []).includes(ch.relicId) || run.relics.includes(ch.relicId) || !relicOk(content, ch.relicId)) return 'notOffered';
     const pr = paid ? wcCfg(content).stall.gearPrice : 0;
     let earn = 0, drop = null;
-    if (relicFull(run, content, ch.relicId)) { if (!ch.dropRelicId || !run.relics.includes(ch.dropRelicId) || isSlotRelic(content, ch.dropRelicId)) return 'relicsFull'; drop = ch.dropRelicId; earn = paid ? sellValue(content, drop) : 0; }
+    const full = relicFull(run, content, ch.relicId), mj = relicClash(run, content, ch.relicId, null);   // v7 C1 換主修＝跟配件滿了一樣要指定丟哪件（而且得是身上那件主修；錯誤碼 'major'）
+    if (full || mj) { if (!ch.dropRelicId || !run.relics.includes(ch.dropRelicId) || isSlotRelic(content, ch.dropRelicId)) return full ? 'relicsFull' : 'major'; drop = ch.dropRelicId; earn = paid ? sellValue(content, drop) : 0; }
+    if (relicClash(run, content, ch.relicId, drop)) return 'major';
     if (run.money + earn < pr) return 'money';
-    if (drop) { run.relics.splice(run.relics.indexOf(drop), 1); run.stats.relicsSold.push(drop); wcEarn(run, 'sell', earn); effects.push({ loseRelic: drop, earn }); }
+    if (!relicGive(run, content, ch.relicId, drop).ok) return 'notOffered';      // 發配件的單一入口（先拿掉 drop 再放進去）
+    if (drop) { run.stats.relicsSold.push(drop); wcEarn(run, 'sell', earn); effects.push({ loseRelic: drop, earn }); }
     if (pr) { wcSpend(run, 'gear', pr); run.stats.relicsBought.push(ch.relicId); }
-    run.relics.push(ch.relicId); run.stats.relicsGot.push(ch.relicId); effects.push(pr ? { gainRelic: ch.relicId, spend: pr } : { gainRelic: ch.relicId });
+    run.stats.relicsGot.push(ch.relicId); effects.push(pr ? { gainRelic: ch.relicId, spend: pr } : { gainRelic: ch.relicId });
     cur.relics = cur.relics.filter(x => x !== ch.relicId);
     return null;
   }
@@ -4555,7 +4679,7 @@
           else if (cell === 'heal') { const h0 = run.hp; run.hp = run.maxHp; out.hp = run.hp - h0; }
           else if (cell === 'relic') {                               // 配件一件（配件格滿＝改給 relicCash）
             const rid = relicN(run, content) < CFG.relicMax ? wcRelics(run, content, cur.key + '#gacha#' + i, Infinity, true).filter(id => !(cur.relics || []).includes(id))[0] || null : null;   // 先扣攤上那兩件再取第一件（測試棒 15c2：先取 1 件再扣＝取到攤上那件就變成錢）
-            if (rid) { run.relics.push(rid); run.stats.relicsGot.push(rid); out.relic = rid; NS.relic++; }
+            if (rid && relicGive(run, content, rid, null).ok) { run.stats.relicsGot.push(rid); out.relic = rid; NS.relic++; }   // 發配件的單一入口（wcRelics 已經濾過撞主修的）
             else { const n = Math.max(0, G.relicCash | 0); wcEarn(run, 'gacha', n); out.cash = n; }
           } else if (cell === 'bump') {                              // 這一輪下一位客人品味 +n（「他也來轉了一顆」；記在 run.fortune 一筆 omen、src 'gacha'＝guestDef 加、來客條頭像標）
             const r0 = (run.round - 1) * PER_ROUND, j = run.pos - r0 - 1, id = (run.order || [])[j];
@@ -5209,7 +5333,9 @@
   // 替補格：配件 slotRelic（1）＋樂歷 Lv3（run.lineupBonus），上場＋替補最多 max
   function benchN(run, content) {
     if (!lineupOn(run)) return 0;
-    const L = luCfg(content), k = ((run.relics || []).includes(L.slotRelic) ? 1 : 0) + Math.max(0, run.lineupBonus | 0);
+    // v7 C4：唱片袋側袋改成「手牌多一張」的一趟（run.v7.relics.fx[側袋].handPlus），它不再是替補格
+    const L = luCfg(content), slotHand = !!(v7RelicFx(v7RelicCfg(run), L.slotRelic) || {}).handPlus;
+    const k = ((run.relics || []).includes(L.slotRelic) && !slotHand ? 1 : 0) + Math.max(0, run.lineupBonus | 0);
     return Math.max(0, Math.min(k, (L.max | 0) - luN(content)));
   }
   function wearLayers(run, content, id) {
@@ -5995,14 +6121,16 @@
         return act('done');
       }
       case 'gear': {
-        if (relicN(run, content) < CFG.relicMax && (cur.relics || []).length && run.money - ST.gearPrice >= 0) return act('buyRelic', { relicId: cur.relics[0] });
+        const gr = (cur.relics || []).filter(id => !relicClash(run, content, id, null));   // v7 C1：要換主修的那幾件，自動遊玩不碰（c1 沒開＝整張清單）
+        if (relicN(run, content) < CFG.relicMax && gr.length && run.money - ST.gearPrice >= 0) return act('buyRelic', { relicId: gr[0] });
         // 第 I 波 I-2 修正棒：側袋不佔配件格＝配件滿了看到也買（上場制開著才有這件）
         const sl = lineupOn(run) ? (cur.relics || []).find(id => isSlotRelic(content, id) && !run.relics.includes(id)) : null;
         if (sl && run.money - ST.gearPrice >= 0) return act('buyRelic', { relicId: sl });
         return act('done');
       }
       case 'warehouse': {
-        if ((cur.relics || []).length && relicN(run, content) < CFG.relicMax) return act('relic', { relicId: (o.boostFirst && cur.relics.find(x => /^boost_/.test(x))) || cur.relics[0] });
+        const wr = (cur.relics || []).filter(id => !relicClash(run, content, id, null));   // v7 C1：同上
+        if (wr.length && relicN(run, content) < CFG.relicMax) return act('relic', { relicId: (o.boostFirst && wr.find(x => /^boost_/.test(x))) || wr[0] });
         const b = bestOf(cur.cards); return b ? act('take', { cardId: b }) : act('skip');
       }
       case 'gig': return act('tickets', { n: ticketsFor(run, content, reserve) });
@@ -6102,11 +6230,16 @@
         if (!rew || rew.relicDone) return fail('noRelicOffer');
         if (!rew.relics.includes(ch.relicId)) return fail('notOffered');
         if (run.relics.includes(ch.relicId)) return fail('owned');
-        if (relicFull(run, content, ch.relicId)) {
-          if (!ch.dropRelicId || !run.relics.includes(ch.dropRelicId) || isSlotRelic(content, ch.dropRelicId)) return fail('relicsFull');
-          run.relics.splice(run.relics.indexOf(ch.dropRelicId), 1); effects.push({ loseRelic: ch.dropRelicId });
+        const rFull = relicFull(run, content, ch.relicId), rMj = relicClash(run, content, ch.relicId, null);   // v7 C1 換主修＝跟配件滿了一樣要指定丟哪件（得是身上那件主修；錯誤碼 'major'）
+        let rDrop = null;
+        if (rFull || rMj) {
+          if (!ch.dropRelicId || !run.relics.includes(ch.dropRelicId) || isSlotRelic(content, ch.dropRelicId)) return fail(rFull ? 'relicsFull' : 'major');
+          rDrop = ch.dropRelicId;
         }
-        run.relics.push(ch.relicId); S.relicsGot.push(ch.relicId); effects.push({ gainRelic: ch.relicId });
+        if (relicClash(run, content, ch.relicId, rDrop)) return fail('major');
+        if (!relicGive(run, content, ch.relicId, rDrop).ok) return fail('notOffered');   // 發配件的單一入口
+        if (rDrop) effects.push({ loseRelic: rDrop });
+        S.relicsGot.push(ch.relicId); effects.push({ gainRelic: ch.relicId });
         if (rew.kind) wcStats(run)[rew.kind === 'loot' ? 'lootRelic' : 'chestRelic']++;
         rew.relicDone = true; if (rew.need === 'cardOrRelic') rew.cardDone = true;
         settle(run, content); return { ok: true, effects };
@@ -6250,11 +6383,13 @@
         let sell = null;
         if (ch.sellRelicId != null) { if (!run.relics.includes(ch.sellRelicId) || (isSlotRelic(content, ch.sellRelicId) && relicFull(run, content, ch.relicId))) return fail('badSell'); sell = ch.sellRelicId; }
         else if (relicFull(run, content, ch.relicId)) return fail('relicsFull');
+        if (relicClash(run, content, ch.relicId, sell)) return fail('major');   // v7 C1 換主修：要賣的那件得是身上的主修（畫面沿用「先賣一件」那張單子；relicNeed）
         const earn = sell ? sellValue(content, sell) : 0;
         if (run.money + earn < price) return fail('noMoney');
-        if (sell) { run.relics.splice(run.relics.indexOf(sell), 1); run.money += earn; S.earned += earn; S.relicsSold.push(sell); effects.push({ loseRelic: sell, earn }); }
+        if (!relicGive(run, content, ch.relicId, sell).ok) return fail('notInStock');   // 發配件的單一入口（先拿掉賣的那件再放進去）
+        if (sell) { run.money += earn; S.earned += earn; S.relicsSold.push(sell); effects.push({ loseRelic: sell, earn }); }
         run.money -= price; S.spent += price;
-        run.relics.push(ch.relicId); SH.relics.splice(SH.relics.indexOf(ch.relicId), 1); S.relicsBought.push(ch.relicId);
+        SH.relics.splice(SH.relics.indexOf(ch.relicId), 1); S.relicsBought.push(ch.relicId);
         effects.push({ gainRelic: ch.relicId, spend: price });
         return { ok: true, effects };
       }
@@ -6648,11 +6783,14 @@
     return out;
   }
   // 策略（runPolicy）：配件不只一件可挑（樂歷 Lv10 菁英／藏家三選一）時挑哪件——顏色配件看包包那軸 ≥4 星幾張、防塵套 3、洗碟水 1，同分照給的順序
-  function relicPref(run, content, ids) {
+  function relicScorer(run, content) {
     const axis = {}; for (const a of ATTRS) axis[COLOR_RELIC[a]] = a;
     const bag = (run.bag || []).map(id => cardOf(content, id)).filter(Boolean);
     const gp = g2On(content) && content.gear2.pref ? content.gear2.pref : {};
-    const score = id => axis[id] ? bag.filter(c => star(c, axis[id]) >= 4).length : id === 'dustcover' ? 3 : id === 'cleaner' ? 1 : gp[id] != null ? gp[id] : 0;
+    return id => axis[id] ? bag.filter(c => star(c, axis[id]) >= 4).length : id === 'dustcover' ? 3 : id === 'cleaner' ? 1 : gp[id] != null ? gp[id] : 0;
+  }
+  function relicPref(run, content, ids) {
+    const score = relicScorer(run, content);
     let best = ids[0], bs = score(best);
     for (const id of ids.slice(1)) { const s = score(id); if (s > bs) { best = id; bs = s; } }
     return best;
@@ -6744,7 +6882,7 @@
     }
     const cOf = id => (v7On(run, 'a3') ? v7Card(content, run, id) : content.cards[id]);   // v7 A3：獎勵候選看他打出來那個版本（run.pending.kept）
     const pickRelic = () => {
-      const left = p.relics.filter(id => !run.relics.includes(id));
+      const left = p.relics.filter(id => !run.relics.includes(id) && !relicClash(run, content, id, null));   // v7 C1：要換主修的不拿
       if (!left.length || relicN(run, content) >= CFG.relicMax) return null;
       return { type: 'relic', relicId: p.prologue ? left[fnv1a32(run.seedKey + '#relic#' + run.runNo) % left.length] : left.length > 1 ? relicPref(run, content, left) : left[0] };
     };
@@ -6816,10 +6954,26 @@
       }
       if (!bought) break;
     }
-    const rid = 'boost_' + T;
-    if (r.shop.relics.includes(rid) && relicN(r, content) < CFG.relicMax) {
+    // v7 C1（主修只能一件）：不再照下一位客人的顏色一件一件收，改挑「包包裡那一色 4 星以上最多」的那件當主修（並列＝剋下一位那色的優先）；已有主修＝不買。c1 沒開＝照舊買剋下一位的那件
+    const ridT = 'boost_' + T;
+    let rid = ridT;
+    if (v7On(r, 'c1')) {
+      const bagC = r.bag.map(x => ownCard(content, r, x)).filter(Boolean), cnt = id => bagC.filter(c => star(c, content.relics[id].boost) >= 4).length;
+      const ms = majorsOf(r, content).length ? [] : r.shop.relics.filter(id => isMajor(content, id));
+      rid = ms.length ? ms.slice().sort((a, b) => cnt(b) - cnt(a) || (b === ridT) - (a === ridT) || (a < b ? -1 : 1))[0] : null;
+    }
+    if (rid && r.shop.relics.includes(rid) && relicN(r, content) < CFG.relicMax) {
       const ch = { type: 'buyRelic', relicId: rid };
       if (choose(r, content, ch).ok) out.push(ch);
+    }
+    // v7 C2（櫃檯從整個配件池挑）：這一輪沒買到主修＝再看其他的，挑分數最高的一件（relicScorer；0 分的不買、側袋另算）。一輪最多買一件
+    if (v7On(r, 'c2') && !out.some(x => x.type === 'buyRelic')) {
+      const sc = relicScorer(r, content), price = id => relicPrice(content, id);
+      const left = r.shop.relics.filter(id => !isMajor(content, id) && price(id) != null && price(id) <= r.money && (isSlotRelic(content, id) ? lineupOn(r) : relicN(r, content) < CFG.relicMax && sc(id) > 0));
+      if (left.length) {
+        const ch = { type: 'buyRelic', relicId: left.slice().sort((a, b) => sc(b) - sc(a) || (a < b ? -1 : 1))[0] };
+        if (choose(r, content, ch).ok) out.push(ch);
+      }
     }
     if (unl && thin) for (const ch of thinPolicy(r, content)) if (choose(r, content, ch).ok) out.push(ch);
     return out;
@@ -7252,6 +7406,8 @@
     LINEUP, WEAR, luCfg, wearCfg, lineupOn, wearOn, luRound, wearRound, teaOf, teaWashPick, benchN, wornCard, wearLayers, lineupOf, lineupPolicy, lineupQuiet, lineupPrep, luMains, luScoreOf, fixLineup,
     luNewRound,   // v6 第 2 段：試玩面板「換輪回耐聽」照換輪那一步算（ui.js tryBack；遊戲本身照舊只在 advance 裡叫）
     isSlotRelic, relicN, relicFull,
+    isMajor, majorsOf, relicClash, relicFree, relicNeed, relicGive, carryBase, v7ForRun, relicStart, carryOffer, counterPool, counterPick,   // v7 C1／C2／C3
+    v7RelicCfg, v7RelicFx, relicV7, relicInfo, handPlusOf,   // v7 C4
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
     V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
     v7FlipCfg, v7Flip, v7AbilityOf,

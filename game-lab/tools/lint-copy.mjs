@@ -719,6 +719,21 @@ if (C.v7 && C.v7.ui) {
     add({ scene: 'v7・畫面字（上場第 2 輪起、換輪回格、放過休息；規則關掉＝用原本那句）', where, who: '（畫面字）', key: k, text: v, tag: C.v7Tag });
   }
 }
+// v7 C4 發燒配件的 v7 版字（C.v7.relics.text；v7Tag；dev/v7/SPEC.md §2 C4）：說明 ≤16、生效句 ≤12（跟上面配件那條同一把尺）。LINES-REVIEW 節「v7・發燒配件」
+//   禁用字照掃 content.js（上面第 1 條整份 content 的字串都掃）；這裡補字數、來源標記、列進審閱清單
+if (C.v7 && C.v7.relics && C.v7.relics.text) {
+  for (const [id, t] of Object.entries(C.v7.relics.text)) {
+    const where = 'v7.relics.text.' + id, R0 = (C.relics || {})[id];
+    if (!R0) { err(where, '沒有這件配件'); continue; }
+    if (!TAG_OK(C.v7Tag)) err(where, '沒有 tag（v7Tag）');
+    if (typeof t.desc !== 'string' || !t.desc) err(where + '.desc', '不是字串'); else if (len(t.desc) > 16) err(where + '.desc', '超過 16 字：' + t.desc);
+    if (typeof t.note !== 'string' || !t.note) err(where + '.note', '不是字串'); else if (len(t.note) > 12) err(where + '.note', '超過 12 字：' + t.note);
+    const more = Object.entries(t.notes || {}).concat(t.note2 ? [['note2', t.note2]] : []);
+    for (const [k, v] of more) { if (typeof v !== 'string' || !v) err(where + '.' + k, '不是字串'); else if (len(v) > 12) err(where + '.' + k, '超過 12 字：' + v); }
+    for (const v of [t.desc, t.note].concat(more.map(x => x[1]))) if (typeof v === 'string' && /[—–]|--/.test(v)) err(where, '破折號 → ' + v);
+    add({ scene: 'v7・發燒配件（C4 改過數字的那幾件：點圖示看的說明／生效那手結果行補的一句；c4 關掉＝用原本那一組）', where, who: R0.name, text: [t.desc, t.note].concat(more.map(x => x[1])).join('｜'), tag: C.v7Tag });
+  }
+}
 {
   const walkC = (o, p, depth) => {
     if (depth > 8 || o == null) return;

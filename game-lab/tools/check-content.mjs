@@ -1757,12 +1757,18 @@ export function v7Problems(C, E) {
   if (ok(obj(V.rest), 'v7.rest 要是物件')) ok(int(V.rest.n, 1, 3), 'v7.rest.n 要是 1–3');
   ok(int(V.wearBack, 0, 5), 'v7.wearBack 要是 0–5');
   ok(int(V.lineupFrom, 1, 999) && (V.lineupFrom - 1) % per === 0, 'v7.lineupFrom 要是某一輪的第一位（1、' + (per + 1) + '、' + (2 * per + 1) + '…）：' + V.lineupFrom);
-  if (ok(obj(V.major), 'v7.major 要是物件')) ok(int(V.major.max, 1, 3), 'v7.major.max 要是 1–3');
+  if (ok(obj(V.major), 'v7.major 要是物件')) { ok(int(V.major.max, 1, 3), 'v7.major.max 要是 1–3'); for (const k of Object.keys(V.major)) ok(k === 'max', 'v7.major：不認得的鍵 ' + k + '（只准 max）'); }
   const RL = C.relics || {}, relicList = (a, where) => ok(Array.isArray(a) && a.every(id => RL[id]) && new Set(a).size === a.length, where + ' 要是配件 id 陣列（不重複）');
   if (ok(obj(V.counter), 'v7.counter 要是物件')) {
     ok(int(V.counter.n, 1, 6), 'v7.counter.n 要是 1–6');
     if (V.counter.pool !== 'all') relicList(V.counter.pool, "v7.counter.pool（或 'all'）");
     relicList(V.counter.skip, 'v7.counter.skip');
+    for (const k of Object.keys(V.counter)) ok(['n', 'pool', 'skip'].includes(k), 'v7.counter：不認得的鍵 ' + k + '（只准 n pool skip）');
+    // 櫃檯擺得滿：池子（上架中的、扣 skip、不算側袋）扣掉身上帶滿的 relicMax 件與另外兩件主修，還要夠 n 件
+    if (E && typeof E.counterPool === 'function' && int(V.counter.n, 1, 6) && Array.isArray(V.counter.skip)) {
+      const pool = E.counterPool({ lineupFresh: null }, C, V.counter).filter(id => !(RL[id] && RL[id].type === 'slot')), mj = pool.filter(id => RL[id].boost).length;
+      ok(pool.length - (C.relicMax || 3) - Math.max(0, mj - 1) >= V.counter.n, 'v7.counter：池子太小，身上帶滿時櫃檯擺不滿 ' + V.counter.n + ' 件（池子 ' + pool.length + ' 件、主修 ' + mj + ' 件）');
+    }
   }
   ok(int(V.carry, 0, 3), 'v7.carry 要是 0–3');
   // 畫面字的 v7 版（S1b）：鍵白名單、非空字串 ≤30 字（不算 {x}）、數字跟上面的設定對得上（lineupFrom 第幾輪、耐聽幾格、換輪回幾格、休息幾手）
@@ -1785,6 +1791,37 @@ export function v7Problems(C, E) {
       else ok(Number.isInteger(v) && v >= rg[0] && v <= rg[1], w + '.' + k + ' 要是 ' + rg[0] + '–' + rg[1] + ' 的整數：' + v);
     }
     ok(('cut' in f) === ('cutMode' in f), w + '：cut 與 cutMode 要一起');
+    ok(!('combo3' in f) || 'combo' in f, w + '：combo3 要跟 combo 一起');
+  }
+  // C4 的字與開關（E2）：text＝{配件: {desc ≤16, note ≤12, note2? ≤12, notes?: {效果鍵: ≤12}}}（鍵要是有 fx 的那幾件；notes 的鍵要是那件 fx 裡的效果）、swap＝{brush, sleeve} 布林
+  if (obj(V.relics)) {
+    for (const k of Object.keys(V.relics)) ok(['fx', 'text', 'swap'].includes(k), 'v7.relics：不認得的鍵 ' + k + '（只准 fx text swap）');
+    const FXT = obj(V.relics.fx) ? V.relics.fx : {}, n = s => [...String(s)].length;
+    if (ok(obj(V.relics.text), 'v7.relics.text 要是物件')) {
+      for (const id of Object.keys(FXT)) ok(obj(V.relics.text[id]), 'v7.relics.text.' + id + '：數字改了的配件都要有 v7 的字');
+      for (const [id, t] of Object.entries(V.relics.text)) {
+        const w = 'v7.relics.text.' + id;
+        if (!ok(RL[id] && obj(FXT[id]), w + '：要是 v7.relics.fx 裡有的配件') || !ok(obj(t), w + ' 要是物件')) continue;
+        for (const k of Object.keys(t)) ok(['desc', 'note', 'note2', 'notes'].includes(k), w + '：不認得的鍵 ' + k + '（只准 desc note note2 notes）');
+        ok(typeof t.desc === 'string' && t.desc && n(t.desc) <= 16, w + '.desc 要是 ≤16 字的字串：' + t.desc);
+        ok(typeof t.note === 'string' && t.note && n(t.note) <= 12, w + '.note 要是 ≤12 字的字串：' + t.note);
+        if (t.note2 !== undefined) ok(typeof t.note2 === 'string' && t.note2 && n(t.note2) <= 12, w + '.note2 要是 ≤12 字的字串');
+        if (t.notes !== undefined && ok(obj(t.notes), w + '.notes 要是物件')) for (const [k, v] of Object.entries(t.notes))
+          ok(k in FXT[id] && typeof v === 'string' && v && n(v) <= 12, w + '.notes.' + k + '：鍵要是那件 fx 裡的效果、字 ≤12：' + v);
+        const nums = Object.values(FXT[id]).filter(Number.isInteger);
+        const zh = { 1: '一', 2: '兩', 3: '三' };
+        const dg = typeof t.desc === 'string' ? (t.desc.match(/\d+/g) || []).map(Number) : [];
+        for (const x of nums) ok(dg.includes(x) || (zh[x] && typeof t.desc === 'string' && t.desc.includes(zh[x] + '張')), w + '.desc：說明要寫得到 fx 的數字 ' + x + '（' + t.desc + '）');
+        for (const x of dg) ok(nums.includes(x), w + '.desc：說明裡的數字 ' + x + ' 不在 fx 裡（' + t.desc + '）');
+        for (const v of [t.note].concat(Object.values(obj(t.notes) ? t.notes : {}))) for (const x of (String(v).match(/\d+/g) || []).map(Number)) ok(nums.includes(x), w + '：生效句裡的數字 ' + x + ' 不在 fx 裡（' + v + '）');
+      }
+    }
+    const SW = ['brush', 'sleeve'];
+    if (ok(obj(V.relics.swap), 'v7.relics.swap 要是物件')) {
+      for (const k of Object.keys(V.relics.swap)) ok(SW.includes(k) && typeof V.relics.swap[k] === 'boolean', 'v7.relics.swap：只准 ' + SW.join(' ') + '、值要是布林（' + k + '）');
+      for (const k of SW) ok(typeof V.relics.swap[k] === 'boolean' && obj(FXT[k]), 'v7.relics.swap.' + k + ' 要有（布林），而且 v7.relics.fx.' + k + ' 要在');
+    }
+    ok(!obj(FXT.sleeve) || (FXT.sleeve.handPlus > 0 && RL.sleeve && RL.sleeve.type === 'slot'), 'v7.relics.fx.sleeve：側袋改的是 handPlus');
   }
   if (E && typeof E.v7Of === 'function') {
     const OFF = Object.assign({}, C, { v7: Object.assign({}, V, { on: false }) }), ON = Object.assign({}, C, { v7: Object.assign({}, V, { on: true }) });

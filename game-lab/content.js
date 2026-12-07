@@ -3499,15 +3499,23 @@
   //       只套基本曲線，藏家與試煉階級的加成在後）、heal＝打贏回幾。讀：engine trialGuest／finishFight。
   //     b2 rest：放過休息。n＝上場五張的場，放過的那張休息幾手。wearBack＝v7 開著時上場中的牌換輪也回幾格耐聽。讀：engine resolveTurn／pull、換輪那一步。
   //     b3 lineupFrom：上場五張從第幾位那一輪起（首趟也是）；newRun 寫 run.lineupFrom 時蓋過 C.lineup.from／firstRunFrom。
-  //     c1 major：主修色。max＝「出那色 +1 星」的配件同時最多帶幾件。讀：engine relicGive（所有發配件的入口）。
-  //     c2 counter：櫃檯每輪 n 件，從 pool 用雜湊挑（'all'＝整個配件池）、skip＝不上櫃檯的。價錢不動。讀：engine restock。
-  //     c3 carry：新的一趟從上一趟的配件挑幾件帶。讀：畫面 createRun（sim --returning prev）。
-  //     c4 relics：配件數字。fx＝{配件 id: 開打時快照進那件配件的效果}（沒列的照舊）。讀：engine relicObj／outcome（沒有才退回 CFG 常數）。
-  //       兩件改效果的（碳纖維刷、唱片袋側袋）過不了量測就從這張表拿掉＝留原樣。說明與生效句另一組字在畫面那一棒補（關掉時字與數字一起退）。
+  //     c1 major：主修色。max＝「出那色 +1 星」的配件（C.relics[id].boost）同時最多帶幾件。讀：engine relicGive（所有發配件的入口）／relicClash／relicFree（清單不再出另外兩件）／
+  //       relicNeed（畫面：清單擺出來之後才拿到主修的那幾件標「換主修」、沿用「先賣一件」那張單子）／relicStart（開局：舊存檔帶兩三件加成的只留第一件）。
+  //     c2 counter：櫃檯每輪 n 件，從 pool 用雜湊挑（'all'＝整個配件池；側袋只在上場制的一趟）、skip＝不上櫃檯的。價錢不動（C.economy.relicPrice）。讀：engine restock→counterPick。
+  //     c3 carry：新的一趟從上一趟的配件挑幾件帶（沒得挑就不問）。讀：engine carryOffer（畫面 createRun 開局前問）／newRun 的 o.carry→relicStart；sim --returning prev。
+  //     c4 relics：配件數字與字。fx＝{配件 id: 開打時快照進那件配件的效果}（整個換掉、不是疊上去；沒列的照舊）。
+  //       鍵（check-content V7_FX）：sameHit n＝同色沒輸（比星贏或平手）多扣 n　bluffHit n＝他第一次唬人扣 n（一場一次，照舊）　caughtHit n＝你每次看穿多扣 n
+  //         combo n／combo3 m＝連剋第二手多扣 n、第三手起多扣 m　backHit n＝你被剋（含他剋不動你）但你那張星數不比他低，反扣他 n　colorHit n＝那色剋中多扣 n
+  //         guard n＝每場第一次被剋少扣 n　cut n＋cutMode 'rand'＝每位客人開場牌組少 n 張（沒有 cls＝不分一般／菁英／藏家）　handPlus n＝手牌多 n 張
+  //       text＝{配件 id: {desc 說明 ≤16 字, note 生效那手結果行補的一句 ≤12 字, note2?, notes?: {效果鍵: 同一件第二種生效句 ≤12 字}}}：v7 的那一組字（名字不動）。
+  //         關掉 c4＝字與數字一起退回 C.relics 原本那一組。lint-copy 掃這一段（禁用字、字數）。
+  //       swap＝改效果的兩件（碳纖維刷：每位客人少一張；唱片袋側袋：手牌多一張、不再是替補格）各自一個開關：false＝那一件留原樣（fx 與字都不套）。量測結果見 dev/v7/build/TUNING.md。
+  //       讀：engine fightSetup→playerDef（relicV7：疊到對決裡你身上的配件）／outcome（舊五件的數字先看 fx、沒有才退回 CFG 常數）／g2Start／handPlusOf／benchN；
+  //         畫面拿字一律走 engine.relicInfo(content, id, run.v7)。序章那場、切磋不疊（照舊）。
   // ===================================================================
   C.v7 = {
     on: true,
-    rules: { a1: true, a2: true, a3: true, a4: true, b1: true, b2: true, b3: true, c1: false, c2: false, c3: false, c4: false },   // S1a 打開 a1／a2／a3、S1b 打開 b1／b2／b3、E2 打開 a4（engine V7_IMPL）
+    rules: { a1: true, a2: true, a3: true, a4: true, b1: true, b2: true, b3: true, c1: true, c2: true, c3: true, c4: true },   // S1a 打開 a1／a2／a3、S1b 打開 b1／b2／b3、E2 打開 a4、c1–c4（engine V7_IMPL）
     backs: { max: 3 },
     // ↓ S1b 第一輪調整定的值（dev/v7/build/TUNING.md「R7」；量尺 T1–T6、T9 在這一組全過）：held.q（唬人上限 0.4→0.3）、decks.main（第 6–15 位 5→5–6 星、第 16 位起 6 星）、
     //   decks.shapes（一色偏到底的 5+1+1 改 4+2+1、4+2+1 改 3+2+2）、arc.hp（一般 13／18／22／25、藏家 15／17／19／22／25）、rest.n（2→3）
@@ -3561,7 +3569,20 @@
         dustcover: { guard: 2 },
         brush: { cut: 1, cutMode: 'rand' },
         sleeve: { handPlus: 1 }
-      }
+      },
+      text: {
+        cleaner:   { desc: '同色沒輸，多扣他 3。', note: '洗碟水：他 −3' },
+        monitor:   { desc: '第一次唬人扣 2，看穿多扣 2。', note: '監聽喇叭：唬人 −2', notes: { caughtHit: '監聽喇叭：看穿 −2' } },
+        preamp:    { desc: '連剋第二手多扣 1、之後 2。', note: '放大器：多扣 1', notes: { combo3: '放大器：多扣 2' } },
+        mat:       { desc: '被剋但星數沒輸，反扣他 3。', note: '唱盤墊：反扣 3' },
+        obi:       { desc: '經典剋中多扣 2。', note: '原版側標：多扣 2' },
+        testpress: { desc: '冷門剋中多扣 2。', note: '神秘見本盤：多扣 2' },
+        stylus:    { desc: '硬蕊剋中多扣 2。', note: '黑膠唱針：多扣 2' },
+        dustcover: { desc: '每場第一次被剋少扣 2。', note: '防塵套：少扣 2' },
+        brush:     { desc: '每位客人的牌組少一張。', note: '碳纖維刷：他 −1 張' },
+        sleeve:    { desc: '手牌多一張。', note: '側袋：手牌 +1' }
+      },
+      swap: { brush: true, sleeve: true }
     }
   };
 

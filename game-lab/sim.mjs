@@ -864,7 +864,13 @@ function runOnce(pol, flow, i, A, X) {
 function runReturning(pol, flow, i, A) {
   const prev = runOnce(pol, flow, i, accZero(flow), { keep: true }).run, left = (prev.relics || []).slice(), carry = [];
   while (carry.length < RET_K && left.length) { const id = left.length > 1 ? EN.relicPref(prev, C, left) : left[0]; carry.push(id); left.splice(left.indexOf(id), 1); }
-  return runOnce(pol, flow, i, A, { o: { runNo: 2, prologue: false, relics: carry } });
+  // v7 C3 接上之後（engine carryOffer／newRun 的 o.carry）：c3 開著＝照畫面的流程走——把上一趟的配件整份交給 newRun、挑的那幾件放 o.carry（引擎自己只留 C.v7.carry 件；prev:0＝o.carry 空＝從零）。
+  //   c3 沒開（--v7 off 或清單裡沒有 c3）＝照舊：直接帶挑出來的 k 件（k 沒給＝3＝現行「最多帶三件」）
+  const o2 = { runNo: 2, prologue: false };
+  const offer = EN.carryOffer(C, prev.relics, Object.assign({}, o2, V7_WANT !== undefined ? { v7: V7_WANT } : {}));
+  if (offer) { const L = offer.list.slice(), pick = []; while (pick.length < Math.min(RET_K, offer.n) && L.length) { const id = L.length > 1 ? EN.relicPref(prev, C, L) : L[0]; pick.push(id); L.splice(L.indexOf(id), 1); } Object.assign(o2, { relics: (prev.relics || []).slice(), carry: pick }); }
+  else o2.relics = carry;
+  return runOnce(pol, flow, i, A, { o: o2 });
 }
 // v6 第 4 段 gear2：這一趟拿到的新配件（獎勵＋攤位、買的；--give 帶的不算）、結束時還帶著的
 function g2Of(run) {
