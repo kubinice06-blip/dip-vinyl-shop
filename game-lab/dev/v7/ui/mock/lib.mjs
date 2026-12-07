@@ -30,11 +30,12 @@ export async function seedV7(page, o = {}) {
       const pick = a => ids.find(id => { if (r.bag.includes(id) || !C.cards[id].coverUrl) return false; const c = eff(id), m = Math.max(c.c, c.o, c.h); return E.topAttr(c) === a && m >= 4 && m <= 5; });
       [[1, 'o'], [3, 'h']].forEach(([k, a]) => { const id = pick(a), old = r.bag[k]; if (!id || !old) return; r.bag[k] = id; if (Array.isArray(r.lineup)) r.lineup = r.lineup.map(x => (x === old ? id : x)); });
     }
+    if (o.aceId) r.aceId = o.aceId;                         // 指定帶哪一張王牌（例：Exodus＝調暗燈光，拍封色那一手）
     if (o.forceRelics) r.relics = o.forceRelics.slice();   // v7 的一趟開局只帶一件（C3）；要拍「身上三件」時直接寫進這一趟
     const at = r.seedKey + '#1';
     const s = { v: 6, seen: o.seen || {}, learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext === true }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: (o.saveRelics || r.relics || []).slice(0, 3), tutorialDone: true, prologueDone: true, lastAce: nro.ace, lastBargain: null };
-    [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at, seen: true, own: true, src: 'gift' }; });
+    [C.aces[r.ace]].concat(o.aceId ? [o.aceId] : []).concat(r.bag).forEach(id => { s.shelf[id] = { at, seen: true, own: true, src: 'gift' }; });
     localStorage.setItem('dipGameLab_v1', JSON.stringify(s));
   }, o);
 }

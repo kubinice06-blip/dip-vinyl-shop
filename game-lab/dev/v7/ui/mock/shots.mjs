@@ -1,4 +1,4 @@
-// v7 畫面設計稿：十二個狀態的假畫面（375×548、390×664 各一張）。
+// v7 畫面設計稿：十三個狀態的假畫面（375×548、390×664 各一張）。r2＝照 CRITIQUE.md 修訂後的版本。
 //   node game-lab/dev/v7/ui/mock/shots.mjs            全部
 //   node game-lab/dev/v7/ui/mock/shots.mjs a,b 375     只跑幾個狀態／只跑一個寬
 import { launch, toNight, toDuel, luGo, shot as shot0, sleep, jsClick, tapAt, waitTip, throwTop, tapGo, rects, duelReady, screen, resolveHands, advanceUntil, SIZES, SHOTS } from './lib.mjs';
@@ -14,7 +14,7 @@ const v7 = (page, fn, arg) => page.evaluate(([f, a]) => window.V7M[f](a), [fn, a
 // 這一手挑「兩邊都扣最少」或「扣他最多」的一步（照他真的計畫預覽；只為了把對決帶到想拍的那一手）
 const pickAct = (page, mode) => page.evaluate(mode => {
   const E = window.DipLabEngine, st = window.__lab.rawDuel(), v = window.DipLabDuel.api().view(), out = [];
-  v.hand.forEach((c, i) => { if (v.rest && v.rest[i] > 0) return; ['c', 'o', 'h'].forEach(a => { const act = { i, attr: a }; if (!E.isLegal || E.isLegal(st, act)) { const r = E.preview(st, act, { i: st.plan.idx, attr: st.plan.attr }); if (r) out.push({ i, a, toE: r.toE | 0, toP: r.toP | 0, kind: r.kind }); } }); });
+  v.hand.forEach((c, i) => { if (!c || (v.rest && v.rest[i] > 0)) return; ['c', 'o', 'h'].forEach(a => { const act = { i, attr: a }; if (!E.isLegal || E.isLegal(st, act)) { const r = E.preview(st, act, { i: st.plan.idx, attr: st.plan.attr }); if (r) out.push({ i, a, toE: r.toE | 0, toP: r.toP | 0, kind: r.kind }); } }); });
   // soft＝兩邊都活最久（打完誰剩最少的那個數越大越好）；hit＝扣他最多；lose＝你被扣最多
   const sc = x => mode === 'hit' ? -x.toE * 10 + x.toP : mode === 'lose' ? -x.toP * 10 + x.toE : -Math.min(v.pHp - x.toP, v.eHp - x.toE) * 10 + x.toE + x.toP;
   out.sort((x, y) => sc(x) - sc(y));
@@ -23,7 +23,10 @@ const pickAct = (page, mode) => page.evaluate(mode => {
 const play = async (page, mode) => { const a = await pickAct(page, mode || 'soft'); if (!a) return null; await throwTop(page, a.i, a.a); return a; };
 const next = async page => { await tapGo(page); await waitTip(page); await page.waitForFunction(() => { const t = document.querySelector('.dl-t .hint .tx'); return !t || (t.textContent || '').trim().length > 0; }, null, { timeout: 2500 }).catch(() => {}); };   // 提示句是換手之後才補上的：等它有字再拍（390×664 拍過一張空的）
 const dress = async (page, o) => { await v7(page, 'strip'); const b = await v7(page, 'backs', (o && o.backs) || {}); await v7(page, 'chips', (o && o.chips) || {}); return b; };
-const measure = (page) => rects(page, { backs: '.v7bk .bk .sq', backName: '.v7bk .bk .nm', backWord: '.v7bk .bk .wd', aceTag: '.v7bk .bk .at', who: '.dl-t .slot.e .who', chip: '.dl-p .tile .v7c', chipA: '.dl-p .tile .v7c .a', chipN: '.dl-p .tile .v7c .n', restTag: '.dl-p .tile .v7r', tiles: '.dl-p .tiles .tile', slotE: '.dl-t .slot.e', pile: '.dl-e .pile small' });
+const measure = (page) => rects(page, { cols: '.v7bk .bk', backs: '.v7bk .bk .sq', backName: '.v7bk .bk .nm', backWord: '.v7bk .bk .wd', aceTag: '.v7bk .bk .at', who: '.dl-t .slot.e .who', chip: '.dl-p .tile .v7c', chipA: '.dl-p .tile .v7c .a', chipN: '.dl-p .tile .v7c .n', restTag: '.dl-p .tile .v7r', tiles: '.dl-p .tiles .tile', slotE: '.dl-t .slot.e', pile: '.dl-e .pile small', caret: '.dl-e .nm' });
+const closeSel = async page => { await page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(350); };
+const tileXs = page => page.evaluate(() => [...document.querySelectorAll('.dl-p .tiles .tile')].filter(t => t.dataset.i !== 'ace').map(t => ({ i: t.dataset.i, x: Math.round(t.getBoundingClientRect().left * 10) / 10, gone: t.classList.contains('gone') })));
+const EXODUS = 'bob marley & the wailers|exodus';   // 王牌「調暗燈光」：發動後下一手封一色（view().eSeal）
 
 const browser = await launch();
 for (const [w, h] of SIZES) {
@@ -35,34 +38,30 @@ for (const [w, h] of SIZES) {
     await waitTip(page); await inj(page);
     await dress(page);
     M[sz].a = await measure(page);
+    M[sz].a_area = await v7(page, 'backArea');
     if (on('a')) await snap(page, `a-${sz}-open-hand1`);
     if (on('a')) {
-      await v7(page, 'namePop', ['<b>資深樂評級</b>', '品味 2：他扣到你就多扣 2・底氣 1：他被扣時少扣 1']);   // 兩行（375×548 第 1 手：小框下緣 190，色背上緣 192，不蓋色背）
-      M[sz].a_pop = await rects(page, { pop: '.dl .v7np', nm: '.dl-e .nm', backs: '.v7bk .bk' });
+      await v7(page, 'namePop', ['<b>資深樂評級</b>', '品味 2：他扣到你就多扣 2・底氣 1：他被扣時少扣 1']);   // 兩行；r2 往上開（蓋在舞台橫條下半），不蓋色背
+      M[sz].a_pop = await rects(page, { pop: '.v7np', nm: '.dl-e .nm', backs: '.v7bk .bk', stage: '#stage', say: '.ds-say' });
       await snap(page, `a-${sz}-name-pop`);
       await page.evaluate(() => document.querySelector('.v7np').remove());
     }
     if (on('b')) {
       for (const i of [1, 3]) {
         await tapAt(page, 'dt:card-' + i); await sleep(500);
-        await dress(page);
+        const b = await dress(page);
+        console.log(sz, 'b words', i, JSON.stringify(b.words));
         if (i === 1) M[sz].b = await measure(page);
+        M[sz]['b_words' + i] = b.words;
         await snap(page, `b-${sz}-card${i}-open`);
-        await page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(350);
+        await closeSel(page);
       }
       await tapAt(page, 'dt:card-ace'); await sleep(600);
       await dress(page);
       await snap(page, `b-${sz}-ace-open-now`);            // 現行的框（230 寬）：蓋掉右邊兩張色背
       M[sz].aceBox = await v7(page, 'aceBox');
       await snap(page, `b-${sz}-ace-open`);
-      await page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(350);
-      await tapAt(page, 'dt:card-1'); await sleep(500);
-      // 對照：色背排成三條橫的（字在右邊）
-      await dress(page, { backs: { layout: 'rows' } });
-      await snap(page, `b-${sz}-alt-rows-open`);
-      await page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(350);
-      await dress(page, { backs: { layout: 'rows' } });
-      await snap(page, `a-${sz}-alt-rows`);
+      await closeSel(page);
       // 對照：小標寫成單行「經 5」（規格字面「寫法跟屬性鈕一致」）
       await tapAt(page, 'dt:card-1'); await sleep(500);
       await dress(page, { chips: { style: 'one' } });
@@ -70,6 +69,42 @@ for (const [w, h] of SIZES) {
     }
     console.log(sz, 'a/b', page._errors.slice(0, 2));
     await ctx.close();
+    if (on('b')) {
+      // M2：他的王牌跟另一張色背同色（種子 20261107 第 7 位：冷門／硬蕊／王牌硬蕊）。打開經典 4：一般那張「剋 −n」、王牌那張「剋不動」。
+      const s2 = await toDuel(browser, w, h, { seed: { seedKey: '20261107' } });
+      await waitTip(s2.page); await inj(s2.page);
+      await dress(s2.page);
+      const hand = await s2.page.evaluate(() => { const E = window.DipLabEngine; return window.DipLabDuel.api().view().hand.map(c => c && (E.topAttr(c) + c[E.topAttr(c)])); });
+      const i4 = hand.findIndex(x => x === 'c4');
+      console.log(sz, 'b ace-same', JSON.stringify(hand), i4, JSON.stringify(await s2.page.evaluate(() => window.DipLabDuel.api().view().eBacks)));
+      await tapAt(s2.page, 'dt:card-' + (i4 < 0 ? 0 : i4)); await sleep(500);
+      const b2 = await dress(s2.page);
+      M[sz].b_aceSame = { words: b2.words, floor: await s2.page.evaluate(i => { const E = window.DipLabEngine, d = window.__lab.rawDuel(), v = window.DipLabDuel.api().view(), a = E.topAttr(v.hand[i]); return v.eBacks.map(b => ({ b, withAce: E.hitFloor(d, { i, attr: a }, { a: b.a, ace: !!b.ace }, { detail: true }), noAce: E.hitFloor(d, { i, attr: a }, { a: b.a }, { detail: true }) })); }, i4 < 0 ? 0 : i4) };
+      console.log(sz, 'b ace-same words', JSON.stringify(M[sz].b_aceSame));
+      await snap(s2.page, `b-${sz}-ace-same-color-open`);
+      await s2.ctx.close();
+      // M1：封色那一手（王牌 Exodus「調暗燈光」：第 1 手發動、第 2 手封一色）。被封的那一色變淡＋斜線，底下固定寫「封住」。
+      const s3 = await toDuel(browser, w, h, { seed: { aceId: EXODUS, hp: 13 } });
+      await waitTip(s3.page); await inj(s3.page);
+      const ap = await s3.page.evaluate(() => { const v = window.DipLabDuel.api().view(); return v.apex ? { name: v.apex.name, can: v.apex.can } : null; });
+      await tapAt(s3.page, 'dt:card-ace'); await sleep(450); await tapAt(s3.page, '.dl .apx-box .go'); await sleep(500);
+      await play(s3.page, 'soft'); await next(s3.page);
+      let seal = await s3.page.evaluate(() => { const v = window.DipLabDuel.api().view(); return { eSeal: v.eSeal || null, next: v.eSealNext || null, eBacks: v.eBacks, n: v.n }; });
+      console.log(sz, 'b seal', JSON.stringify(ap), JSON.stringify(seal));
+      const fake = !seal.eSeal || !seal.eBacks.some(b => b.a === seal.eSeal);
+      const so = fake ? { seal: (seal.eBacks[seal.eBacks.length - 1] || {}).a } : {};
+      if (fake) console.log(sz, 'b seal：這一手沒有真的封到色背上的顏色，改用蓋的', JSON.stringify(so));
+      const bs = await dress(s3.page, { backs: so });
+      M[sz].b_seal = { real: !fake, seal, aria: bs.aria, m: await measure(s3.page) };
+      await snap(s3.page, `b-${sz}-seal-closed`);
+      const free = await s3.page.evaluate(() => { const v = window.DipLabDuel.api().view(); return v.hand.findIndex((c, i) => c && !(v.rest && v.rest[i] > 0)); });
+      await tapAt(s3.page, 'dt:card-' + free); await sleep(500);
+      const bs2 = await dress(s3.page, { backs: so });
+      M[sz].b_seal.words = bs2.words;
+      console.log(sz, 'b seal words', JSON.stringify(bs2.words.map(x => x && x.t)));
+      await snap(s3.page, `b-${sz}-seal-open`);
+      await s3.ctx.close();
+    }
   }
   // ---------- c. 第二手起有牌在休息 ／ d. 第四手只剩兩張 ----------
   for (const rn of [3, 2]) {
@@ -89,13 +124,16 @@ for (const [w, h] of SIZES) {
       if (n === 2 && rn === 3) M[sz].c = await measure(page);
       if (on('c') && n <= 3) await snap(page, `c-${sz}-rest${rn}-hand${n}`);
       if (on('d') && n === 4) await snap(page, `d-${sz}-rest${rn}-hand4`);
+      if (on('d') && n === 4 && rn === 3) {   // 對照：六張手牌才用的兩行小籤，畫在五張手牌上（看得出為什麼五張時改橫籤）
+        await v7(page, 'chips', { restTag: 'two' }); await snap(page, `d-${sz}-rest3-hand4-tag-two-lines`); await v7(page, 'chips', {});
+      }
       if ((on('c') && n === 3) || (on('d') && n === 4)) {
         const free = vv.rest.findIndex(x => !x);
         await tapAt(page, 'dt:card-' + free); await sleep(500);
         await dress(page);
         if (n === 4) M[sz]['d_open_rest' + rn] = await measure(page);
         await snap(page, `${n === 4 ? 'd' : 'c'}-${sz}-rest${rn}-hand${n}-open`);
-        await page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(350);
+        await closeSel(page);
       }
     }
     await ctx.close();
@@ -106,27 +144,55 @@ for (const [w, h] of SIZES) {
     await waitTip(page); await inj(page);
     await play(page, 'soft'); await next(page);
     const rest0 = await page.evaluate(() => window.DipLabDuel.api().view().rest);
+    await dress(page);
+    const x0 = await tileXs(page);
+    await v7(page, 'handSnap');                                // M7：這一手還沒打開牌時每張的位置
     await play(page, 'hit');                                   // 第 2 手：真的剋中（數字、配件小字都是真的）
-    await v7(page, 'strip'); await v7(page, 'chips', { rest: rest0 });   // 揭曉停住時手牌還是丟出去之前的樣子（丟的那張在牌桌上）
-    const real = await page.evaluate(() => { const c = document.querySelector('.dl-t .callout'); return { l1: [...c.querySelectorAll('.l1 .sg')].map(x => x.textContent), l3: c.querySelector('.l3').textContent }; });
+    const xNow = await tileXs(page);                           // 現行（layoutHand 濾掉丟出去的那張）：四張往左靠
+    const out = await v7(page, 'handHold'); await sleep(250);  // v7：丟出去的那張原地留位，其他不動
+    await v7(page, 'strip'); await v7(page, 'chips', { rest: rest0 });   // 揭曉停住時手牌的休息數還是丟出去之前的（丟的那張在牌桌上）
+    const x1 = await tileXs(page);
+    M[sz].e_hand = { before: x0, now: xNow, held: x1, out };
+    console.log(sz, 'e hand x', JSON.stringify(M[sz].e_hand));
+    const real = await page.evaluate(() => { const c = document.querySelector('.dl-t .callout'); return { l1: [...c.querySelectorAll('.l1 .sg')].map(x => x.textContent), l3: c.querySelector('.l3').textContent, nt: [...c.querySelectorAll('.l2 .nt .ns')].map(x => x.textContent) }; });
     console.log(sz, 'e real', JSON.stringify(real));
     const rule = real.l1.filter(x => x !== '讀對了。');
+    const box = { box: '.dl-t .callout', l1: '.dl-t .callout .l1', l2: '.dl-t .callout .l2', nt: '.dl-t .callout .l2 .nt', l3: '.dl-t .callout .l3', l4: '.dl-t .callout .l4', enc: '.dl-t .callout .enc' };
     // e1 有線索（提示指了顏色、他照實出）才說「讀對了。」
-    console.log(sz, 'e place', JSON.stringify(await v7(page, 'callout', { l1: ['讀對了。'].concat(rule), l3: '他照實出。' })));
-    M[sz].e1 = await rects(page, { box: '.dl-t .callout', l1: '.dl-t .callout .l1', l2: '.dl-t .callout .l2', l3: '.dl-t .callout .l3', l4: '.dl-t .callout .l4' });
+    M[sz].e1_place = await v7(page, 'callout', { l1: ['讀對了。'].concat(rule), l3: '他照實出。' });
+    M[sz].e1 = await rects(page, box);
     await snap(page, `e-${sz}-result-read-right`);
     // e2 沒線索（提示沒指顏色）剋中：不說「讀對了。」
-    console.log(sz, 'e place', JSON.stringify(await v7(page, 'callout', { l1: rule, l3: '' })));
+    M[sz].e2_place = await v7(page, 'callout', { l1: rule, l3: '' });
     await snap(page, `e-${sz}-result-no-clue`);
-    // e3 新句＋翻面發動（他想抓你上一手而你剋中＝算看穿一次；翻面的金字、王牌格的籤都是現成的）
-    console.log(sz, 'e place', JSON.stringify(await v7(page, 'callout', { l1: rule, l3: '他想抓你上一手，被你閃掉了。', enc: '翻面！再發動一次' })));
+    // e3 他想抓你上一手（why read）而你剋中、提示看不出來他在唬（半指／不露）：第一行是相剋那句，第三行新句；同一手翻面發動（via read）
+    M[sz].e3_place = await v7(page, 'callout', { l1: rule, l3: '他想抓你上一手，被你看穿了。', enc: '翻面！再發動一次' });
     await page.evaluate(() => { const t = document.querySelector('.dl-p .tile.ace .enctag'); if (t) t.classList.add('lit'); });
-    M[sz].e3 = await rects(page, { box: '.dl-t .callout', l1: '.dl-t .callout .l1', l2: '.dl-t .callout .l2', l3: '.dl-t .callout .l3', l4: '.dl-t .callout .l4', enc: '.dl-t .callout .enc' });
-    await snap(page, `e-${sz}-result-dodge-flip`);
-    // e4 大場面（一手最多一個）：章收在停住的結果框左下角（「點一下繼續」那一行的左半），「點一下繼續」照樣在
-    await v7(page, 'bigTag', '看穿');
-    M[sz].e4 = await rects(page, { tag: '.dl-t .v7big', l4: '.dl-t .callout .l4', who: '.dl-t .slot.p .who' });
+    M[sz].e3 = await rects(page, box);
+    console.log(sz, 'e3 place', JSON.stringify(M[sz].e3_place));
+    await snap(page, `e-${sz}-result-caught-flip`);
+    // 同一手、補充句整行收掉的樣子（N10 的對照：先試壓成一行，量不過才用這個）
+    M[sz].e3x_place = await v7(page, 'callout', { l1: rule, l3: '他想抓你上一手，被你看穿了。', forceCut: true });
+    await snap(page, `e-${sz}-result-caught-flip-notes-cut`);
+    // e4 同一種手、提示是明指（八成是這種）：第一行已經是現成的「你看穿了！他出的是○○。」，第三行只補原因；大場面的章「看穿」
+    const eZH = await page.evaluate(() => ({ c: '經典', o: '冷門', h: '硬蕊' })[window.DipLabDuel.api().view().last.eAttr]);
+    M[sz].e4_place = await v7(page, 'callout', { l1: ['你看穿了！', `他出的是${eZH}。`], l3: '他想抓你上一手。' });
+    await snap(page, `e-${sz}-result-caught-flip-saw`);
+    const p4 = await v7(page, 'bigTag', '看穿');
+    M[sz].e4 = Object.assign({ put: p4 }, await rects(page, { tag: '.dl-t .v7big', l4: '.dl-t .callout .l4', l3: '.dl-t .callout .l3', who: '.dl-t .slot.p .who', box: '.dl-t .callout' }), { check: await v7(page, 'tagCheck') });
+    console.log(sz, 'e4 tag', JSON.stringify(M[sz].e4.put), JSON.stringify(M[sz].e4.check));
     await snap(page, `e-${sz}-result-big-moment`);
+    // e5 最長的章「打穿王牌」（四個字）＋第三行最長的那句：量章會不會碰到字
+    await v7(page, 'callout', { l1: rule, l3: '他想抓你上一手，被你看穿了。' });
+    const p5 = await v7(page, 'bigTag', '打穿王牌');
+    M[sz].e5 = { put: p5, check: await v7(page, 'tagCheck') };
+    console.log(sz, 'e5 tag', JSON.stringify(M[sz].e5));
+    await snap(page, `e-${sz}-result-big-moment-longest`);
+    // e6 兩個字的章「翻盤」＋第三行最長的那句
+    const p6 = await v7(page, 'bigTag', '翻盤');
+    M[sz].e6 = { put: p6, check: await v7(page, 'tagCheck') };
+    console.log(sz, 'e6 tag', JSON.stringify(M[sz].e6));
+    await snap(page, `e-${sz}-result-big-moment-2char-long-l3`);
     await ctx.close();
   }
   // ---------- f. 他只剩兩張、一張色背 ----------
@@ -137,18 +203,18 @@ for (const [w, h] of SIZES) {
     const free = await page.evaluate(() => window.DipLabDuel.api().view().rest.findIndex(x => !x));
     await v7(page, 'strip'); await v7(page, 'pile', [2, 8]);
     await v7(page, 'backs', { list: [{ a: 'c' }, { a: 'o', ace: true }] }); await v7(page, 'chips', {});
-    M[sz].f2 = await measure(page);
+    M[sz].f2 = await measure(page); M[sz].f2_area = await v7(page, 'backArea');
     await snap(page, `f-${sz}-two-backs`);
     await tapAt(page, 'dt:card-' + free); await sleep(500);
-    await v7(page, 'backs', { list: [{ a: 'c' }, { a: 'o', ace: true }], words: [['同色'], ['被剋', 'r']] }); await v7(page, 'chips', {});
+    await v7(page, 'backs', { list: [{ a: 'c' }, { a: 'o', ace: true }], words: [['同色輸', 'r'], ['被剋', 'r']] }); await v7(page, 'chips', {});
     await snap(page, `f-${sz}-two-backs-open`);
-    await page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(350);
+    await closeSel(page);
     await v7(page, 'pile', [1, 8]);
     await v7(page, 'backs', { list: [{ a: 'h' }] }); await v7(page, 'chips', {});
-    M[sz].f1 = await measure(page);
+    M[sz].f1 = await measure(page); M[sz].f1_area = await v7(page, 'backArea');
     await snap(page, `f-${sz}-one-back`);
     await tapAt(page, 'dt:card-' + free); await sleep(500);
-    await v7(page, 'backs', { list: [{ a: 'h' }], words: [['剋 7', 'g']] }); await v7(page, 'chips', {});
+    await v7(page, 'backs', { list: [{ a: 'h' }], words: [['剋 −7', 'g']] }); await v7(page, 'chips', {});
     await snap(page, `f-${sz}-one-back-open`);
     await ctx.close();
   }
@@ -168,15 +234,16 @@ for (const [w, h] of SIZES) {
     M[sz].g = await measure(page);
     await snap(page, `g-${sz}-hand6-cut1`);
     await tapAt(page, 'dt:card-2'); await sleep(500);
-    await v7(page, 'backs', B); await v7(page, 'chips', {});
+    const gb = await v7(page, 'backs', B); await v7(page, 'chips', {});
+    console.log(sz, 'g words', JSON.stringify(gb.words.map(x => x && x.t)));
     M[sz].g_open = await measure(page);
     await snap(page, `g-${sz}-hand6-cut1-open`);
-    // 最擠的情形：三張底下都是三個字的詞（真的這一手是「剋 N／被剋／被剋」；這張把詞蓋成最長的，量相鄰的間距）
-    await v7(page, 'backs', Object.assign({ words: [['剋不動', 'z'], ['剋不動', 'z'], ['不一定', 'z']] }, B));
+    // 最擠的情形：三張底下都是最寬的詞（兩位數的「剋 −10」與三個字的詞；這張把詞蓋成最長的，量相鄰的間距）
+    await v7(page, 'backs', Object.assign({ words: [['剋 −10', 'g'], ['擋得住', 'g'], ['同色輸', 'r']] }, B));
     M[sz].g_longest = await measure(page);
     await snap(page, `g-${sz}-hand6-cut1-open-longest-words`);
     await v7(page, 'backs', B);
-    await page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(350);
+    await closeSel(page);
     await play(page, 'soft'); await next(page);
     await v7(page, 'strip'); await v7(page, 'backs', {}); await v7(page, 'chips', { rest: [0, 3, 0, 0, 0, 0] });
     M[sz].g2 = await measure(page);
@@ -202,7 +269,7 @@ for (const [w, h] of SIZES) {
     const i6 = await a.page.evaluate(() => window.DipLabDuel.api().view().hand.findIndex(c => c.id === 'david bowie|low'));
     console.log(sz, 'h hand idx', i6, await a.page.evaluate(() => window.DipLabDuel.api().view().hand.map(c => c.c + '/' + c.o + '/' + c.h).join(' ')));
     await snap(a.page, `h-${sz}-hand-6star`);
-    if (i6 >= 0) { await tapAt(a.page, 'dt:card-' + i6); await sleep(500); await v7(a.page, 'backs', {}); await v7(a.page, 'chips', {}); M[sz].h_hand = await measure(a.page); await snap(a.page, `h-${sz}-hand-6star-open`); await a.page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(350); }
+    if (i6 >= 0) { await tapAt(a.page, 'dt:card-' + i6); await sleep(500); await v7(a.page, 'backs', {}); await v7(a.page, 'chips', {}); M[sz].h_hand = await measure(a.page); await snap(a.page, `h-${sz}-hand-6star-open`); await closeSel(a.page); }
     // 打贏 → 戰利品畫面（獎勵候選的星數＝他打出來那個版本：run.pending.kept）
     await resolveHands(a.page, 1, 'thoughtful'); await sleep(300);
     await a.page.evaluate(() => window.__lab.forceWin());
@@ -218,23 +285,25 @@ for (const [w, h] of SIZES) {
   }
   // ---------- i. 來客畫面 ----------
   if (on('i')) {
-    const { ctx, page } = await toNight(browser, w, h, { seed: { pos: 6, hp: 13, money: 4000 } });
-    await luGo(page); await sleep(500); await inj(page);
-    console.log(sz, 'i', JSON.stringify(await v7(page, 'night', {})));
-    console.log(sz, 'i refit', await v7(page, 'refit')); await sleep(700);
-    M[sz].i_stage = await rects(page, { stage: '#stage', panel: '.lb-panel.night' });
-    M[sz].i = await rects(page, { nc: '.lb-night .nc', main: '.lb-night .nc .v7m', tl: '.lb-night .nc .tl', nm: '.lb-night .nc .nm', lurow: '.lb-lurow', lk: '.lb-lurow .lk', mini: '.lb-lurow .lu-mini', sw: '.lb-lurow .v7sw', go: '[data-a=go]', bagline: '.lb-bagline', ct: '.lb-bagline .v7ct', ctTag: '.lb-bagline .v7ct span', night: '.lb-night' });
-    await snap(page, `i-${sz}-night-round-start`);
-    // 「換」點了開的面板（現成的上場面板）：頂排色點換成主打色全名、星數照這一趟手上的版本
-    await page.evaluate(() => { const r = window.__lab.run; r.plus = r.plus || {}; r.plus['david bowie|low'] = { c: 1, o: 0, h: 0, keep: 1 }; });
-    const hasLu = await page.$('[data-a=lineup]');
-    if (hasLu) {
-      const opened = await page.evaluate(() => { try { const b = document.querySelector('.lb-lurow'); b.click(); return true; } catch (e) { return String(e); } });
-      await sleep(800);
-      const cls = await page.evaluate(() => [...document.querySelectorAll('.lb-sheet')].map(e => e.className).join(' | '));
-      console.log(sz, 'i panel', opened, cls);
+    const NIGHT = { nc: '.lb-night .nc', main: '.lb-night .nc .v7m', tl: '.lb-night .nc .tl', nm: '.lb-night .nc .nm', lurow: '.lb-lurow', lk: '.lb-lurow .lk', mini: '.lb-lurow .lu-mini', sw: '.lb-lurow .v7sw', go: '[data-a=go]', bagline: '.lb-bagline', ct: '.lb-bagline .v7ct', ctTag: '.lb-bagline .v7ct span', night: '.lb-night' };
+    // 三個時刻：第 6 位＝第 2 輪剛開始（「換」；櫃檯小籤一趟裡第一次亮延到第 7 位，N9）；第 7 位＝一輪中途（「已定」＋櫃檯到貨）；第 11 位＝第 3 輪剛開始（「換」＋櫃檯到貨）
+    for (const [pos, name, o] of [[6, 'night-round-start', { counter: false }], [7, 'night-mid-round', { swap: 'locked' }], [11, 'night-round3-start', {}]]) {
+      const { ctx, page } = await toNight(browser, w, h, { seed: { pos, hp: 13, money: 4000 } });
+      await luGo(page); await sleep(500); await inj(page);
+      console.log(sz, 'i', pos, JSON.stringify(await v7(page, 'night', o)));
+      console.log(sz, 'i refit', await v7(page, 'refit')); await sleep(700);
+      M[sz]['i_stage' + pos] = await rects(page, { stage: '#stage', panel: '.lb-panel.night' });
+      M[sz]['i' + pos] = await rects(page, NIGHT);
+      await snap(page, `i-${sz}-${name}`);
+      if (pos === 7) {   // 來客資料卡（N3）：「常出：○○」那一行在 a3 的一趟改讀 v7 的字「主打：○○」
+        await page.evaluate(() => { const nc = [...document.querySelectorAll('.lb-night .nc')].find(x => !x.classList.contains('done')); if (nc) nc.click(); }); await sleep(700);
+        const n = await v7(page, 'guestCard');
+        console.log(sz, 'i guest card', n, JSON.stringify(await page.evaluate(() => { const e = document.querySelector('.bl.ma'); return e ? e.textContent : null; })));
+        M[sz].i_card = await rects(page, { ma: '.bl.ma' });
+        await snap(page, `i-${sz}-guest-card`);
+      }
+      await ctx.close();
     }
-    await ctx.close();
     // 上場面板（現行是換輪自己跳出來的那一張；v7 改成按「換」才開）
     const b = await toNight(browser, w, h, { seed: { pos: 6, hp: 13, money: 4000 } });
     await sleep(500); await inj(b.page);
@@ -255,34 +324,39 @@ for (const [w, h] of SIZES) {
     const { ctx, page } = await toNight(browser, w, h, { seed: { pos: 1, relics: [], hp: 14, maxHp: 14, atk: 0, def: 0, level: 1 }, seen: { apexPick: false } });
     await page.waitForSelector('#panel > .lb-sheet.apxpick', { timeout: 12000 }).catch(() => {}); await sleep(900);
     await inj(page);
-    await snap(page, `j-${sz}-1-ace-pick`);                  // 現成：挑王牌（按「就帶這張」之後接下一張）
+    await snap(page, `j-${sz}-1-ace-pick-now`);              // 現成的畫面（叫的是不帶 run.v7 的查法）：寫「下一級：學會翻面」，跟對決裡 Lv1 就會翻面打架（M5）
+    M[sz].j_ace = await v7(page, 'acePick');
+    console.log(sz, 'j ace pick', JSON.stringify(M[sz].j_ace));
+    M[sz].j_ace_r = await rects(page, { lv: '#panel > .lb-sheet .apx-lv', enc: '#panel > .lb-sheet .apx-enc', sheet: '#panel > .lb-sheet' });
+    await snap(page, `j-${sz}-1-ace-pick`);                  // 改成帶 run.v7 的查法之後（按「就帶這張」之後接下一張）
     await v7(page, 'carry', { ids: CARRY, icons });
     M[sz].j = await rects(page, { sheet: '#panel > .lb-sheet', h3: '#panel > .lb-sheet h3', row: '#panel > .lb-sheet .lb-relic', nm: '#panel > .lb-sheet .lb-relic .nm', ds: '#panel > .lb-sheet .lb-relic .ds', note: '#panel > .lb-sheet .note', go: '#panel > .lb-sheet .foot .lb-btn' });
     console.log(sz, 'j icons', icons.length);
     await snap(page, `j-${sz}-2-carry-pick`);
     await ctx.close();
   }
-  // ---------- k. 規則卡補充兩句 ／ 老闆那句 ----------
+  // ---------- k. 規則卡補充 ／ 老闆那句 ----------
   if (on('k')) {
-    for (const rn of [3, 2]) {
+    for (const [rn, name, o] of [[3, 'rules-v7-rest3', {}], [2, 'rules-v7-rest2', {}], [3, 'rules-v7-alt-wording', { back: 'alt', rest: '放過' }]]) {
       const { ctx, page } = await toNight(browser, w, h, { seed: { pos: 7, hp: 13 } });
       await luGo(page); await sleep(300); await inj(page);
       await jsClick(page, '[data-a=help]'); await sleep(700);
-      if (rn === 3) await snap(page, `k-${sz}-rules-now`);
-      await v7(page, 'rules', rn);
+      if (name === 'rules-v7-rest3') await snap(page, `k-${sz}-rules-now`);
+      const rr = await v7(page, 'rules', Object.assign({ n: rn }, o));
+      if (name === 'rules-v7-rest3') console.log(sz, 'k rules', JSON.stringify(rr));
       const m = await page.evaluate(() => { const b = document.querySelector('.lb-help'), r = b.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, vh: innerHeight, scroll: [...document.querySelectorAll('.lb-help, .lb-help *')].filter(e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)).length }; });
-      M[sz]['k_rules' + rn] = Object.assign(m, await rects(page, { rv7: '.lb-rules .rv7', rlu: '.lb-rules .rlu' }));
-      await snap(page, `k-${sz}-rules-v7-rest${rn}`);
+      M[sz]['k_' + name] = Object.assign(m, await rects(page, { rv7: '.lb-rules .rv7', rlu: '.lb-rules .rlu', renc: '.lb-rules .renc', wenc: '.lb-rules .wenc' }));
+      await snap(page, `k-${sz}-${name}`);
       await ctx.close();
     }
     const d = await toDuel(browser, w, h, { seed: { hp: 13 } });
     await waitTip(d.page); await inj(d.page);
-    await dress(d.page);
+    await dress(d.page, { backs: { point: true } });
     await v7(d.page, 'say', '封套寫什麼，他才出得了什麼。'); await sleep(700);
-    M[sz].k_say = await rects(d.page, { say: '.ds-say.owner', slotE: '.dl-t .slot.e', nm: '.dl-e .nmrow' });
+    M[sz].k_say = await rects(d.page, { say: '.ds-say.owner', slotE: '.dl-t .slot.e', nm: '.dl-e .nmrow', bk: '.v7bk' });
     await snap(d.page, `k-${sz}-owner-line-first-backs`);
     await tapAt(d.page, 'dt:card-1'); await sleep(500);
-    await dress(d.page);
+    await dress(d.page, { backs: { point: true } });
     await snap(d.page, `k-${sz}-owner-line-card-open`);       // 打開牌、還沒丟：那句還在
     await d.ctx.close();
   }
@@ -296,6 +370,45 @@ for (const [w, h] of SIZES) {
     await snap(page, `l-${sz}-try-panel-v7`);
     await ctx.close();
   }
+  // ---------- m. 聽膩、快膩、壓過併進小標（M9） ----------
+  //   真的資料：開打前把這一趟的耐聽寫成「第 1 張聽膩一層、第 2 張只剩一格（再一次就膩）、第 3 張壓過＋聽膩一層」，view().hand 就會帶 worn／ear／pressed。
+  if (on('m')) {
+    const { ctx, page } = await toNight(browser, w, h, { seed: { hp: 13 } });
+    await luGo(page);
+    const set = await page.evaluate(() => {
+      const r = window.__lab.run, L = (r.lineup || r.bag).slice(0, 5); r.wear = r.wear || {}; r.plus = r.plus || {};
+      r.wear[L[0]] = { n: 1, g: 0 }; r.wear[L[1]] = { n: 0, g: 4 }; r.wear[L[2]] = { n: 1, g: 0 };
+      r.plus[L[2]] = { c: 1, o: 0, h: 0 };   // 重壓過經典一次（pressCopy：pressed＝'c'）
+      return L;
+    });
+    await jsClick(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(700); await waitTip(page);
+    const hv = await page.evaluate(() => window.DipLabDuel.api().view().hand.map(c => c && ({ id: c.id, c: c.c, o: c.o, h: c.h, worn: c.worn, ear: c.ear, pressed: c.pressed || null })));
+    console.log(sz, 'm hand', JSON.stringify(set), JSON.stringify(hv));
+    M[sz].m_view = hv;
+    await page.screenshot({ path: `${SHOTS}/m-${sz}-wear-base.png` });   // 現成的記號（斜紋、左上「−1」、黃點、右上「壓」），沒有注入：店主看過的樣子
+    await inj(page);
+    await dress(page);
+    M[sz].m = await rects(page, { chip: '.dl-p .tile .v7c', n: '.dl-p .tile .v7c .n', w: '.dl-p .tile .v7c .n .w', al: '.dl-p .tile .v7c .n .al', pz: '.dl-p .tile .v7c .pz', sk: '.dl-p .tile .sk' });
+    await snap(page, `m-${sz}-wear-hand1`);
+    const iP = hv.findIndex(c => c && c.pressed);
+    await tapAt(page, 'dt:card-' + (iP < 0 ? 2 : iP)); await sleep(500);
+    await dress(page);
+    await snap(page, `m-${sz}-wear-hand1-open`);
+    // 把壓過＋聽膩的那張丟出去 → 第 2 手它在休息：同一張牌上有小標（星數、−1、壓）＋休息籤
+    const top = await page.evaluate(() => document.querySelector('.dl-p .pop .ab.top').dataset.a);
+    await closeSel(page);
+    await throwTop(page, iP < 0 ? 2 : iP, top); await next(page);
+    await dress(page);
+    M[sz].m2 = await rects(page, { chip: '.dl-p .tile .v7c', pz: '.dl-p .tile .v7c .pz', restTag: '.dl-p .tile .v7r', tiles: '.dl-p .tiles .tile', sk: '.dl-p .tile .sk' });
+    M[sz].m2_view = await page.evaluate(() => { const v = window.DipLabDuel.api().view(); return { rest: v.rest, hand: v.hand.map(c => c && ({ worn: c.worn, ear: c.ear, pressed: c.pressed || null })) }; });
+    console.log(sz, 'm hand2', JSON.stringify(M[sz].m2_view));
+    await snap(page, `m-${sz}-wear-hand2-rest`);
+    const free = M[sz].m2_view.rest.findIndex(x => !x);
+    await tapAt(page, 'dt:card-' + free); await sleep(500);
+    await dress(page);
+    await snap(page, `m-${sz}-wear-hand2-rest-open`);
+    await ctx.close();
+  }
 }
 await browser.close();
 // 量到的數字併進舊的（只跑幾個狀態／一個寬時不蓋掉其他的）
@@ -303,4 +416,6 @@ let old = {}; try { old = JSON.parse(fs.readFileSync(`${SHOTS}/measure.json`, 'u
 for (const sz in M) old[sz] = Object.assign(old[sz] || {}, M[sz]);
 old.audit = Object.assign(old.audit || {}, AUD);
 fs.writeFileSync(`${SHOTS}/measure.json`, JSON.stringify(old, null, 1));
+// r1 的圖裡 r2 不再有的（改名或拿掉的對照）：刪掉，免得清單對不上
+for (const f of fs.readdirSync(SHOTS)) if (/-alt-rows(-open)?\.png$|-result-dodge-flip\.png$/.test(f)) fs.unlinkSync(`${SHOTS}/${f}`);
 console.log('done');
