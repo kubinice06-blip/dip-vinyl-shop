@@ -21,7 +21,7 @@ const pickAct = (page, mode) => page.evaluate(mode => {
   return out[0] || null;
 }, mode);
 const play = async (page, mode) => { const a = await pickAct(page, mode || 'soft'); if (!a) return null; await throwTop(page, a.i, a.a); return a; };
-const next = async page => { await tapGo(page); await waitTip(page); };
+const next = async page => { await tapGo(page); await waitTip(page); await page.waitForFunction(() => { const t = document.querySelector('.dl-t .hint .tx'); return !t || (t.textContent || '').trim().length > 0; }, null, { timeout: 2500 }).catch(() => {}); };   // 提示句是換手之後才補上的：等它有字再拍（390×664 拍過一張空的）
 const dress = async (page, o) => { await v7(page, 'strip'); const b = await v7(page, 'backs', (o && o.backs) || {}); await v7(page, 'chips', (o && o.chips) || {}); return b; };
 const measure = (page) => rects(page, { backs: '.v7bk .bk .sq', backName: '.v7bk .bk .nm', backWord: '.v7bk .bk .wd', aceTag: '.v7bk .bk .at', who: '.dl-t .slot.e .who', chip: '.dl-p .tile .v7c', chipA: '.dl-p .tile .v7c .a', chipN: '.dl-p .tile .v7c .n', restTag: '.dl-p .tile .v7r', tiles: '.dl-p .tiles .tile', slotE: '.dl-t .slot.e', pile: '.dl-e .pile small' });
 
@@ -233,6 +233,7 @@ for (const [w, h] of SIZES) {
     // 上場面板（現行是換輪自己跳出來的那一張；v7 改成按「換」才開）
     const b = await toNight(browser, w, h, { seed: { pos: 6, hp: 13, money: 4000 } });
     await sleep(500); await inj(b.page);
+    await b.page.evaluate(() => { const r = window.__lab.run; r.plus = r.plus || {}; r.plus['david bowie|low'] = { c: 1, o: 0, h: 0, keep: 1 }; });   // 面板上那張 6 星也照這一趟手上的版本寫
     console.log(sz, 'i lu heads', await v7(b.page, 'luHeads'), JSON.stringify(await v7(b.page, 'starsFix', '.lb-sheet.lineup')));
     M[sz].i_panel = await rects(b.page, { heads: '.lb-sheet.lineup .v7m', sheet: '.lb-sheet.lineup' });
     await snap(b.page, `i-${sz}-lineup-panel-after-swap`);

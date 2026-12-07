@@ -51,13 +51,13 @@ export const CSS = `
 .dl .v7np b{color:#f0c75e;font-weight:700}
 .dl .v7np::before{content:'';position:absolute;left:18px;top:-5px;border:5px solid transparent;border-top:0;border-bottom-color:#111}
 /* ---- 大場面的章（一手最多一個）：疊在停住的結果框右上角，不擋「點一下繼續」 ---- */
-.dl .dl-t .v7big{position:absolute;z-index:8;font:900 14px/20px var(--dl-zh);letter-spacing:.12em;color:#c11628;background:#fff;border:2px solid #c11628;padding:0 4px 0 6px;transform:rotate(-4deg);transform-origin:0 100%;white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.dl .dl-t .v7big{position:absolute;z-index:8;font:900 12px/15px var(--dl-zh);letter-spacing:.1em;color:#c11628;background:#fff;border:1.5px solid #c11628;padding:0 3px 0 5px;white-space:nowrap;pointer-events:none}
 /* ---- 開場少一張的章（碳纖維刷 v7；沿用監聽喇叭「唬」那顆章的樣子） ---- */
 .dl .slot.e.v7b .v7st{position:absolute;right:-6px;top:-8px;z-index:6;font:900 13px/19px var(--dl-zh);padding:0 5px;color:#c11628;border:2px solid currentColor;background:#fff;transform:rotate(-6deg);white-space:nowrap}
 
 /* ---- 來客畫面：頭像下的主打色（全名、色底白字）；上場列；櫃檯換貨小籤 ---- */
-.lb-night .nc .v7m,.lb-sheet.lineup .v7m{display:inline-block;font:700 11px/16px var(--zh);color:#fff;background:var(--bc);padding:0 5px;letter-spacing:.02em;white-space:nowrap;margin:2px 0 0}
-.lb-night .nc .v7m.solo{margin-top:4px}
+.lb-night .nc .v7m,.lb-sheet.lineup .v7m{display:inline-block;font:700 11px/15px var(--zh);color:#fff;background:var(--bc);padding:0 5px;letter-spacing:.02em;white-space:nowrap;margin:0}
+.lb-night .nc .v7m.solo{margin-top:2px}
 .lb-night .nc.done .v7m{opacity:.45}
 .lb-lurow.v7 .lk{white-space:nowrap}
 .lb-lurow.v7 .v7sw{flex:none;margin-left:auto;min-width:44px;height:34px;display:grid;place-items:center;border:1.5px solid #111;background:#fff;font:700 13px/1 var(--zh);letter-spacing:.1em;color:#111}
@@ -242,7 +242,8 @@ export function install(css) {
     tb.querySelectorAll('.v7big').forEach(e => e.remove());
     const b = document.createElement('span'); b.className = 'v7big'; b.textContent = t; tb.appendChild(b);
     const cr = c.getBoundingClientRect(), tr = tb.getBoundingClientRect();
-    b.style.left = (cr.left - tr.left - 5) + 'px'; b.style.top = (cr.bottom - tr.top - b.offsetHeight + 1) + 'px';   // 框的左下角：「點一下繼續」那一行左半是空的，不蓋封面、不蓋字
+    const l4 = c.querySelector('.l4').getBoundingClientRect();
+    b.style.left = (cr.left - tr.left + 6) + 'px'; b.style.top = Math.min(l4.top - tr.top - 2, cr.bottom - tr.top - b.offsetHeight - 2) + 'px';   // 框裡左下角：「點一下繼續」那一行左半是空的，不蓋封面、不蓋字、不出框
   }
   // 老闆那句（舞台橫條的泡泡；真的 .ds-say）
   function say(text) {   // 老闆那句：真的舞台泡泡（stage.say('o')＝.ds-say.owner，奶油底金框；位置、寬度照現成的算）。客人自己的開場白先收掉（實作時排在它後面）
