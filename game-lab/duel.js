@@ -240,7 +240,7 @@
   //   沒給＝逐字舊算法。給了改兩件事：
   //   (1) 有線索才加「讀對了。」：提示有指顏色（hint.kind 不是 none）而且你剋中；提示沒指顏色、或這一手是下面 (2) 那種，不加
   //   (2) 他想抓你上一手而唬人（why 'read'；readHonest 不算）被你剋中＝翻面成立的那一手（engine enc.via 'read' 同一個條件）：第三行換成
-  //       readDodge「他想抓你上一手，被你看穿了。」；第一行已經是現成的看穿句（「你看穿了！…」）時用 readWhy「他想抓你上一手。」——同一個框裡「看穿」只講一次
+  //       readDodge「他想抓你上一手，被你看穿了。」；第一行已經是現成的看穿句（「你看穿了！…」）時用 readWhy「他想抓你上一手。」，同一個框裡「看穿」只講一次
   const v7UIOf = () => { const Cn = (typeof window !== 'undefined' && window.DipLabContent) || null; return (Cn && Cn.v7 && Cn.v7.ui) || {}; };
   function clashText(c, T, hints, U, o) {
     T = T || T0;
