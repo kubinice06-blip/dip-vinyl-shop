@@ -11,7 +11,8 @@
 //   V3   點名字小框：往上開、不蓋色背、整個在畫面裡、點擊區 ≥40×40、「▾」≥12px、點別處關、離開對決不留
 //   V4   手牌小標：全名＝主打色、數字＝那一軸的星、點得到自己那張、字級 ≥11；打開一張後右邊那疊換到右上
 //   V4b  聽膩、快膩、壓過併進小標：−1、黃點、「壓」；斜紋留在封面；封面上沒有舊的三個記號；v7 全關＝照舊
-//   V6   王牌能力框：不蓋色背、不超出他那一列、「發動」≥44 高、打開王牌不寫詞
+//   V6   王牌能力框：不蓋色背、不蓋他的聲望條、不蓋提示框（發動前要看得到提示那句）、「發動」≥44 高、打開王牌不寫詞
+//   V6b  能力五行字的王牌（黃道借星，框更高）：一樣不蓋色背／聲望條／提示框；矮盤面收成精簡版（.v7s：註腳收掉，字與「發動」都在）
 //   V10  他剩兩張、一張：空位從最右邊開始、三欄 x 不動、「手上兩張」「最後一張」、讀屏只念還在的
 //   V11  手牌六張＋碳纖維刷拿掉的那張：六張都有小標而且點得到、拿掉那一欄（全名、顏色、沒有刪除線、「拿掉」）、詞不相碰、第 2 手起不畫
 //   V12  六星（手牌那一半）：戰利品保留壓到 6 星的那張，小標星數格實心、不掛「壓」
@@ -82,6 +83,15 @@ async function playHand(page, act) {
   await sleep(350);
   return ok;
 }
+// 王牌能力框打開時量到的東西（V6、V6b）：框、色背右緣、他的聲望條下緣、提示框、精簡版（.v7s）、註腳看不看得到、框裡的字
+const apxLook = page => C(page, () => { const bx = document.querySelector('.dl .apx-box'), R = e => e.getBoundingClientRect(); if (!bx || bx.hidden) return null;
+  const r1 = n => Math.round(n * 10) / 10, b = R(bx), bk = R(document.querySelector('.v7bk')), e = R(document.querySelector('.dl-e')), hp = R(document.querySelector('.dl-e .hp')), hint = R(document.querySelector('.dl .hint')), go = bx.querySelector('.go'), sp = R(document.querySelector('.slot.p')), rr = R(document.querySelector('.dl')), v = window.DipLabDuel.api().view();
+  const sm = [...bx.querySelectorAll('.ft small')];
+  return { v7n: bx.classList.contains('v7n'), v7s: bx.classList.contains('v7s'), box: [b.left, b.top, b.width, b.height].map(r1), bottom: r1(b.bottom), bkRight: r1(bk.right), eBottom: r1(e.bottom), hpBottom: r1(hp.bottom), hintTop: r1(hint.top), hintH: r1(hint.height),
+    go: go ? Math.round(R(go).height) : null, goW: go ? Math.round(R(go).width) : null, goIn: go ? R(go).bottom <= b.bottom + .5 && R(go).top >= b.top - .5 : false, goOff: go ? go.disabled : null,
+    left: r1(b.left - sp.left), right: r1(rr.right - b.right), small: sm.filter(x => x.offsetParent).map(x => parseFloat(getComputedStyle(x).fontSize)), note: sm.map(x => [x.textContent, !!x.offsetParent, x.classList.contains('full')]),
+    tx: (bx.querySelector('.tx') || {}).textContent || '', enc: (bx.querySelector('.enc') || {}).textContent || '',
+    wd: [...document.querySelectorAll('.v7bk .bk[data-k]')].filter(k => !k.classList.contains('seal')).map(k => k.querySelector('.wd').textContent), seal: v.eSeal || null }; });
 // 這一手隨便一個合法的出法（第一張可以出的牌的主打色）
 const anyAct = page => C(page, () => { const E = window.DipLabEngine, d = window.__lab.rawDuel(); const a = E.legalActions(d).find(x => !x.ace && !x.apex); return a ? { i: a.i, attr: a.attr } : null; });
 // 兩張 PNG（base64）在 y ≥ y0 的區域差幾個像素（在頁面裡用 canvas 比；尺寸不同＝-1）
@@ -259,20 +269,38 @@ async function runSize(browser, w, h) {
       }
       if (want('V6')) {
         await tapAt(page, 'dt:card-ace'); await sleep(450);
-        const x = await C(page, () => { const bx = document.querySelector('.dl .apx-box'), R = e => e.getBoundingClientRect(); if (!bx || bx.hidden) return null;
-          const b = R(bx), bk = R(document.querySelector('.v7bk')), e = R(document.querySelector('.dl-e')), go = bx.querySelector('.go'), sp = R(document.querySelector('.slot.p')), rr = R(document.querySelector('.dl')), v = window.DipLabDuel.api().view();
-          return { v7n: bx.classList.contains('v7n'), box: [b.left, b.top, b.width, b.height].map(x => Math.round(x * 10) / 10), bkRight: Math.round(bk.right * 10) / 10, eBottom: Math.round(e.bottom * 10) / 10, go: go ? Math.round(R(go).height) : null, goW: go ? Math.round(R(go).width) : null, inner: Math.round(b.width - 2 - 20),
-            left: Math.round((b.left - sp.left) * 10) / 10, right: Math.round((rr.right - b.right) * 10) / 10, small: [...bx.querySelectorAll('.ft small')].map(s => parseFloat(getComputedStyle(s).fontSize)),
-            wd: [...document.querySelectorAll('.v7bk .bk[data-k]')].filter(k => !k.classList.contains('seal')).map(k => k.querySelector('.wd').textContent), seal: v.eSeal || null, sel: window.DipLabDuel.debug().open }; });
+        const x = await apxLook(page);
         await C(page, () => window.DipLabDuel.api().apex(false)); await sleep(200);
         // 開著小框離開對決：body 底下不留（V3 的最後一條）
         let left = null;
         if (want('V3')) { await tapAt(page, '.dl .v7nb'); await sleep(200); const had = await C(page, () => !!document.querySelector('.v7np')); await C(page, () => window.DipLabDuel.unmount()); left = { had, gone: await C(page, () => !document.querySelector('.v7np')) }; }
-        const okX = !!x && x.v7n && x.box[0] >= x.bkRight && x.box[1] >= x.eBottom && x.go >= 44 && Math.abs(x.left) <= 1 && Math.abs(x.right - 12) <= 1 && x.small.every(f => f >= 11) && x.wd.every(t => t === '') && (!left || (left.had && left.gone));
-        record('V6', size, okX && !errs(page).length, `能力框 .v7n ${x && x.v7n} ${J(x && x.box)}：左緣 ${x && x.box[0]} ≥ 色背右緣 ${x && x.bkRight}、上緣 ${x && x.box[1]} ≥ 他那一列下緣 ${x && x.eBottom}、左緣對齊你那格（差 ${x && x.left}）、右邊留 ${x && x.right}、「發動」${x && x.goW}×${x && x.go}、註腳 ${J(x && x.small)}px；` +
+        const okX = !!x && x.v7n && x.box[0] >= x.bkRight && x.box[1] >= x.hpBottom && x.hintH > 0 && x.bottom <= x.hintTop && x.go >= 44 && x.goIn && Math.abs(x.left) <= 1 && Math.abs(x.right - 12) <= 1 && x.small.every(f => f >= 11) && x.wd.every(t => t === '') && (!left || (left.had && left.gone));
+        record('V6', size, okX && !errs(page).length, `能力框 .v7n ${x && x.v7n} ${J(x && x.box)}：左緣 ${x && x.box[0]} ≥ 色背右緣 ${x && x.bkRight}、上緣 ${x && x.box[1]} ≥ 他的聲望條下緣 ${x && x.hpBottom}（他那一列下緣 ${x && x.eBottom}）、下緣 ${x && x.bottom} ≤ 提示框上緣 ${x && x.hintTop}（不蓋提示）、精簡版 ${x && x.v7s}、左緣對齊你那格（差 ${x && x.left}）、右邊留 ${x && x.right}、「發動」${x && x.goW}×${x && x.go}、註腳 ${J(x && x.small)}px；` +
           `打開王牌時色背底下沒有詞 ${x && x.wd.every(t => t === '')}${left ? `；開著名字小框離開對決：body 不留 ${left.gone}` : ''}；${errTxt(page)}`);
       }
     } catch (e) { for (const n of ['V1', 'V3', 'V4', 'V6']) if (want(n) && !results.some(r => r.n === n && r.size === size)) record(n, size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V6b 能力五行字的王牌（黃道借星）：框更高，矮盤面的第 1 手也不能蓋住提示框
+  if (want('V6b')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      // 另一派的預設王牌（黃道借星：說明 25 個字，170 寬的框裡三行＋翻面兩行＝五行）；V2 第二個種子的同一場
+      await toDuel(page, { q: Q(''), seed: { ace: 'pearl', ownAces: ['pearl'], seedKey: '20261106', pos: 9 } });
+      await waitTip(page);
+      const rows = [];
+      for (let hand = 1; hand <= 2; hand++) {
+        await tapAt(page, 'dt:card-ace'); await sleep(450);
+        rows.push(await apxLook(page));
+        await C(page, () => window.DipLabDuel.api().apex(false)); await sleep(200);
+        if (hand === 1) await playHand(page, await anyAct(page));
+      }
+      const fit = x => !!x && x.v7n && x.box[0] >= x.bkRight && x.box[1] >= x.hpBottom && x.hintH > 0 && x.bottom <= x.hintTop && x.go >= 44 && x.goIn && x.goOff === false && Math.abs(x.left) <= 1 && Math.abs(x.right - 12) <= 1 &&
+        x.tx.length > 0 && x.enc.length > 0 && x.small.every(f => f >= 11) && (x.v7s ? x.note.every(n => n[2] || !n[1]) : x.note.some(n => n[1]));
+      const okB = rows.length === 2 && rows.every(fit) && rows[0].tx.length > 20;
+      record('V6b', size, okB && !errs(page).length, `王牌「${rows[0] && rows[0].tx}｜${rows[0] && rows[0].enc}」（說明 ${rows[0] && rows[0].tx.length} 個字）：` + rows.map((x, k) => x ? `第 ${k + 1} 手 框 ${J(x.box)}、上緣 ${x.box[1]} ≥ 聲望條下緣 ${x.hpBottom}、下緣 ${x.bottom} ≤ 提示框上緣 ${x.hintTop}、不蓋色背 ${x.box[0] >= x.bkRight}、精簡版 ${x.v7s}（註腳 ${J(x.note.map(n => n[1]))}）、「發動」${x.goW}×${x.go} 在框裡 ${x.goIn}` : `第 ${k + 1} 手 沒開`).join('；') + `；${errTxt(page)}`);
+    } catch (e) { record('V6b', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 

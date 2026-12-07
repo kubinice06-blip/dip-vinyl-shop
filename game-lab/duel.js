@@ -973,13 +973,24 @@
       const tl = apexTileEl(); if (!tl) return;
       // v7：左緣對齊你那格、右緣＝盤面右邊 −12（先定寬再量高：下緣照舊貼提示框上面，往上長）
       const v7x = V7 && els.sp ? Math.round(els.sp.getBoundingClientRect().left - root.getBoundingClientRect().left) : null;
-      if (v7x != null) { els.apx.style.maxWidth = 'none'; els.apx.style.width = Math.max(150, Math.round(root.getBoundingClientRect().width - 12 - v7x)) + 'px'; }
+      if (v7x != null) { els.apx.classList.remove('v7s'); els.apx.style.maxWidth = 'none'; els.apx.style.width = Math.max(150, Math.round(root.getBoundingClientRect().width - 12 - v7x)) + 'px'; }
       const tr = tl.getBoundingClientRect(), rr = root.getBoundingClientRect(), bw = els.apx.offsetWidth, bh = els.apx.offsetHeight;
       const hr = els.hint.getBoundingClientRect(), tb = els.table.getBoundingClientRect();
       const left = v7x != null ? v7x : Math.max(16, Math.min(rr.width - 16 - bw, tr.right - rr.left - bw));
       const overHint = hr.height ? hr.top - rr.top - bh - 8 : -1, floor = tb.top - rr.top + 2;
       els.apx.style.left = Math.round(left) + 'px';
+      if (v7x != null) { els.apx.style.top = Math.round(apexTop7(bh, tr, rr, hr, tb)) + 'px'; return; }
       els.apx.style.top = Math.round(overHint >= floor ? overHint : Math.max(4, tr.top - rr.top - bh - 6)) + 'px';
+    }
+    // v7：框縮窄以後變高（375 寬：四行字 174px、五行字 190px；舊的 230 寬只有 110px），矮盤面的第 1 手放不進「牌桌上緣到提示框」之間，會掉到王牌格正上方、蓋住提示那句。
+    //   要發動之前要看得到提示，所以：(1) 上緣最高到他的聲望條下面 2px（不是牌桌上緣）；(2) 跟提示框的縫 8px，不夠就縮，最少 3px；
+    //   (3) 還放不下＝精簡版 .v7s（註腳「王牌不比星。」收掉、內距縮小；「聲望是滿的」那句是不能發動的原因，不收）再量一次；(4) 再不行才照舊放王牌格正上方
+    function apexTop7(bh, tr, rr, hr, tb) {
+      const hp = els.ehp ? els.ehp.getBoundingClientRect() : null, fl = (hp && hp.height ? hp.bottom : tb.top) - rr.top + 2;
+      const room = h => (hr.height ? hr.top - rr.top - h - fl : -1);
+      if (room(bh) < 3) { els.apx.classList.add('v7s'); const h2 = els.apx.offsetHeight; if (room(h2) >= 3) bh = h2; else els.apx.classList.remove('v7s'); }
+      const r = room(bh);
+      return r >= 3 ? hr.top - rr.top - bh - Math.min(8, r) : Math.max(4, tr.top - rr.top - bh - 6);
     }
     function openApex() {
       const v = S.v, X = v && v.apex; if (!X || !canAct()) return false;

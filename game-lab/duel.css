@@ -527,3 +527,6 @@
 .dl .apx-box.v7n .ft{flex-direction:column;align-items:stretch;gap:3px;margin-top:4px}
 .dl .apx-box.v7n .ft small{font-size:11px;line-height:1.25}
 .dl .apx-box.v7n .go{width:100%}
+/* 矮盤面放不進他的聲望條到提示框之間時的精簡版（duel.js apexTop7）：註腳「王牌不比星。」收掉、內距縮小；不能發動的原因（.full）不收 */
+.dl .apx-box.v7n.v7s{padding:4px 10px 6px}
+.dl .apx-box.v7n.v7s .ft small:not(.full){display:none}
