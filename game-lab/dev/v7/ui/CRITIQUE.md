@@ -6,8 +6,8 @@
 ## 進度（容器重啟後照這張接續）
 
 - [x] 功課：SPEC、NOTES 接口（S1b、E2）、OWNER-HISTORY、REVIEW-owner、PLAN 全文
-- [ ] 看圖：a b c(375 rest3、390 rest3) d e f(375) g(375) h(375 全、390 包包戰利品) i j k l 已看；剩 c-rest2、d-390-rest2、f-390、g-390、h-390 手牌、j-390-1、k-390 其餘、base 其餘
-- [ ] 對程式核對接口（engine.js view 欄位、hitFloor、relicNeed、carryOffer…）
+- [x] 看圖：114 張都用 Read 開過（a–l 兩個尺寸＋底圖 22 張）
+- [ ] 對程式核對接口（已做：view 欄位、hitFloor 帶不帶 ace、剋不動誰扣、clash 欄位、休息表、lint 實跑；還沒：rulesHTML、save.relics、封色、牌單、aceGrowView、shop.css 層級）
 - [ ] 量測（色背佔他那格多少、揭曉時手牌位置有沒有動…）
 - [ ] 問題清單定稿
 
@@ -29,3 +29,11 @@
 - 規則卡「你開局 14 聲望…打贏回 1；菁英 3、藏家 2。」在 v7 的一趟對不對（待核 `C.v7.arc.heal`）。
 - 碳纖維刷拿掉的那張：26px 框裡刪除線的 11px 字看不出是哪兩個字。
 - 包包裡王牌寫「經7」是普通色字，6 星反而是實心；PLAN 寫「≥6 加 .s6」跟圖不一致。
+
+## 實測紀錄（第一批；腳本在 `/tmp/claude-0/s/913273823859/scratchpad/v7/crit/`）
+
+- `probe1.cjs`（真引擎，第 7 位）：你經典 5 剋他硬蕊 7 → `kind mirrorLose／blocked gap／toE 0／toP 4`。**「剋不動」＝你被扣 4**，不是沒事。
+- `probe1.cjs`：`E.hitFloor(d, act, {a})`（PLAN §1-b（b）的寫法，沒帶 `ace`）對王牌那張色背回 `{n:4,sure:false,of:4,hit:3}`（會寫成「不一定」），帶 `ace:true` 才是 `{n:null,hit:0}`（剋不動）；同色的一般色背不帶 `ace:false` 也會被王牌拖成「不一定」。假畫面 `inject.mjs:127` 有帶，PLAN 文字漏了。三個種子都重現。
+- `probe2.cjs`：休息 3 手的表＝丟完 [3,0,0,0,0] → [2,3,0,0,0] → [1,2,3,0,0] → [0,1,2,3,0]；第 4 手可出 2 張、第 5、6 手也是 2 張。clash 事件的鍵：`t n pCard pAttr pStar pBase ace eCard eAttr eStar eAce kind toE toP blocked by hint bluff notes why rel apex pHp eHp`。
+- lint 實跑（scratch 拷貝，把 PLAN §0-2 的鍵全加進 `C.v7.ui`）：`lint-copy` 多 4 條錯，都是「『配件』只准出現在發燒配件的介面（這一行原始碼沒提到 relic）」：`carryAsk`、`majorNote`、`tryCarry`、`tryCarrySub`。禁用字與 ≤30 字都過。
+- measure.json：色背面積佔他那格 28.0%（375 第 1 手）／27.3%（第 2 手起）／18.2%（兩張）／9.1%（一張）。
