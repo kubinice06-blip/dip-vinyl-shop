@@ -65,8 +65,10 @@ export const CSS = `
 .lb-bagline.v7new .rl .rn{display:none}
 .ds-say.owner{z-index:7 !important}
 .dl .callout.v7x .l2 .nt .ns:not(.enc){display:none}
-.dl .apx-box.v7n .ft{flex-direction:column;align-items:stretch;gap:5px}
-.dl .apx-box.v7n .ft small{font-size:11px;line-height:1.35}
+.dl .apx-box.v7n{padding:6px 10px 8px}
+.dl .apx-box.v7n .tx,.dl .apx-box.v7n .enc{line-height:1.38}
+.dl .apx-box.v7n .ft{flex-direction:column;align-items:stretch;gap:3px;margin-top:4px}
+.dl .apx-box.v7n .ft small{font-size:11px;line-height:1.25}
 .dl .apx-box.v7n .go{width:100%}
 .lb-bagline .v7ct span{font:700 11px/18px var(--zh);color:#111;background:#f0c75e;padding:0 6px;letter-spacing:.04em;white-space:nowrap}
 /* ---- 開局帶一件配件（接在挑王牌面板後；同一種面板） ---- */
