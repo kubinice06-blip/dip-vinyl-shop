@@ -49,6 +49,7 @@
 //   V17  試玩面板「v7」那一段：沒帶 ?try=1 沒有小鈕；六顆（高 ≥44、字 ≥11）；色背開打（.dl.v7）；全關對照（同一位客人、舊畫面）；休息 3↔2 手（鈕上的字、content 那一組鍵、
 //        開好的那一趟的快照與 view().restN、規則卡那句、重新整理回 3）；第 6 位上場列；舊的兩句在 v7 的一趟讀 C.v7.ui；帶配件開打（帶一件面板三列）；翻面（第 2 手、吐司寫的那一步真的會翻面）
 //   V9b  結果框（獨立驗證補）：上一手留下 .v7x／.v7x1 時，這一手四句補充句照樣另起一行（.l2.wrap）、看得到的每一句都在框裡；跟框上沒有留 class 時一模一樣
+//   V9c  結果框（獨立驗證補）：補充句跟數字同一行、收掉也不會變矮的那一手（「剋不動」三行字＋一句補充句），不掛 .v7x，補充句看得到、在框裡
 //   V18  正式站保護（獨立驗證補）：把 hostname 換成 dipvinyl.tw／www.dipvinyl.tw（請求由本機伺服器回，程式同一份）＝帶 ?try=1 也沒有試玩小鈕、沒有試玩面板、沒有「v7」那一段的鈕、
 //        沒有 __lab；sessionStorage 預先塞好試玩的接續指令（v7go:backs）也不會被執行（還在標題、沒有開出一趟、指令原封不動）。對照：<任何>.pages.dev 不帶 ?try 就有小鈕、點開有 v7 六顆
 import fs from 'fs';
@@ -1067,6 +1068,34 @@ async function runSize(browser, w, h) {
         `上一手留著 .v7x：「${afterX.cls}」.l2「${afterX.l2}」、看得到 ${afterX.ns.length} 句、跑出框 ${J(afterX.out)}、跟乾淨的一樣 ${same(clean, afterX)}；留著 .v7x1：.l2「${afterX1.l2}」、跑出框 ${J(afterX1.out)}、一樣 ${same(clean, afterX1)}；` +
         `留著 .v7x 餵一句：看得到 ${one.ns.length} 句、跑出框 ${J(one.out)}；框 x ${clean.box[0]}–${clean.box[1]}、下緣 ${clean.box[2]}（牌桌下緣 ${clean.tableB}）；${errTxt(page)}`);
     } catch (e) { record('V9b', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V9c 結果框：收掉也不會變矮的補充句不收（獨立驗證補）
+  if (want('V9c')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const ok = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 30, maxHp: 40 } });
+      await waitTip(page);
+      await throwHold(page, await anyAct(page)); await tapGo(page); await waitTip(page);          // 到第 2 手：上一手小列在、盤面最小
+      // 真的打出來過的一手（375×548 第 4 位第 4 手）：你出冷門 1 星、他出經典 5 星，「剋不動」那一句折成三行；補充句只有一句，跟數字同一行
+      const cl = { n: 2, pAttr: 'o', eAttr: 'c', pStar: 1, eStar: 5, kind: 'mirrorLose', toE: 0, toP: 6, blocked: 'gap', by: 'p', why: 'honest', bluff: false, rel: 'third', hint: { attr: 'c', line: 'x', kind: 'half', not: 'h' }, notes: [{ stat: 'eAtk', n: 2, text: '他的品味：多扣 2' }] };
+      await C(page, () => { window.DipLabDuel.api()._callout(null); }); await sleep(350);
+      const ct = await C(page, c => window.DipLabDuel.api()._callout(c, { wait: true }), cl);
+      await sleep(700);
+      const m = await C(page, () => { const c = document.querySelector('.dl .callout'), R = e => e.getBoundingClientRect(), cb = R(c), tb = R(document.querySelector('.dl .dl-t'));
+        const ns = [...c.querySelectorAll('.l2 .nt .ns')].filter(e => e.offsetParent !== null && getComputedStyle(e).display !== 'none').map(e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); return { t: e.textContent, in: r.left >= cb.left - 0.5 && r.right <= cb.right + 0.5 && r.top >= cb.top - 0.5 && r.bottom <= cb.bottom + 0.5 }; });
+        const cls = c.className, had = ['v7x', 'v7x1'].filter(x => c.classList.contains(x)), h = c.offsetHeight;
+        had.forEach(x => c.classList.remove(x)); const hOpen = c.offsetHeight; c.classList.add('v7x'); const hShut = c.offsetHeight; c.classList.remove('v7x'); had.forEach(x => c.classList.add(x));
+        return { cls, l2: c.querySelector('.l2').className, ns, h, hOpen, hShut, over: Math.round((cb.bottom - tb.bottom) * 10) / 10 }; });
+      await C(page, () => { window.DipLabDuel.api()._callout(null); });
+      // 這一手收掉補充句並不會變矮（hShut＝hOpen）：不能掛 .v7x，補充句要看得到、在框裡。通則：掛著 .v7x 就一定要比不收矮
+      const x = /(^|\s)v7x(\s|$)/.test(m.cls);
+      const good = ok && ct && ct.notes.length === 1 && m.hShut >= m.hOpen - 0.5 && !x && m.ns.length === 1 && m.ns[0].t.includes('他的品味：多扣 2') && m.ns[0].in && (!x || m.h < m.hOpen - 0.5);
+      record('V9c', size, good && !errs(page).length,
+        `第 2 手餵「${ct && ct.l1}／${ct && ct.l2}／${ct && ct.l3}」＋一句補充句：框「${m.cls}」.l2「${m.l2}」高 ${m.h}（不收 ${m.hOpen}、整行收掉 ${m.hShut}：收了沒有變矮 ${m.hShut >= m.hOpen - 0.5}）、超出牌桌 ${m.over}px；` +
+        `沒有掛 .v7x ${!x}、補充句看得到 ${J(m.ns.map(n => n.t))}、在框裡 ${m.ns.every(n => n.in)}；${errTxt(page)}`);
+    } catch (e) { record('V9c', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 

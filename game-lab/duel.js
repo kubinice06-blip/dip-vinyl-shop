@@ -1876,7 +1876,16 @@
       const c = els.call;
       if (!SNAP) { placeCall0(); return; }
       c.classList.remove('v7x1', 'v7x');
-      if (placeCall0() > 4) { c.classList.add('v7x1'); if (placeCall0() > 4) { c.classList.remove('v7x1'); c.classList.add('v7x'); placeCall0(); } }
+      //   獨立驗證補：整行收掉了還是放不下、也沒有比不收（或壓成一行）更放得下＝不收。補充句跟數字同一行時收掉並不會變矮
+      //   （375×548「剋不動」三行字＋一句補充句：框一樣高 101、一樣超出 7.9 px，補充句卻不見了；同一手舊規則的畫面是看得到的）
+      const o0 = placeCall0();
+      if (o0 > 4) {
+        c.classList.add('v7x1'); const o1 = placeCall0();
+        if (o1 > 4) {
+          c.classList.remove('v7x1'); c.classList.add('v7x'); const o2 = placeCall0();
+          if (o2 > 4 && o2 > Math.min(o0, o1) - 0.5) { c.classList.remove('v7x'); if (o1 < o0 - 0.5) c.classList.add('v7x1'); placeCall0(); }
+        }
+      }
       placeBig();
     }
     // 回還超出牌桌幾 px（往上挪到底之後；0＝放得下）
