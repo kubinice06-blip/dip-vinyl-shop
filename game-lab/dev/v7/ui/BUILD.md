@@ -134,8 +134,9 @@
 | 同上 | `tutorial.test`、`check-content`、`lint-copy`、T8 | 505169 passed 0 failed、過、過（`LINES-REVIEW.md` 沒有變）、過（sha256 53bc66ec…） |
 | 同上 | `engine.test` | 沒重跑：`engine.js`／`content.js` 跟 `781346330` 一模一樣，沿用上面那一次（3078001 passed, 0 failed） |
 
-這一段沒動來客畫面與開局，所以沒跑 `e2e-loot`／`e2e-gear`／`e2e-market`／`e2e-stall`／`e2e-apex`／`e2e-prologue`／`e2e-intro`
-（`seedRun` 預設改成 `v7:false` 會影響到它們種出來的那一趟：以前是「v7 的引擎＋舊畫面」，現在是舊規則；第三、四段開工前先各跑一遍當底）。
+這一段沒動來客畫面與開局，但 `seedRun` 的預設改成 `v7:false` 會影響到別的 e2e 種出來的那一趟（以前是「v7 的引擎＋舊畫面」，現在是舊規則），
+所以接手複驗時各跑一遍當底（提交 `bff5997b7`，兩個尺寸 390×664、375×548）：
+`e2e-loot` 14/14、`e2e-gear` 28/28、`e2e-market` 51/51、`e2e-stall` 14/14、`e2e-apex` 45/45、`e2e-prologue` 56/56、`e2e-intro` 25/25，都過。第三、四段開工不用再跑底。
 
 ## 第一段的真畫面截圖
 
