@@ -756,8 +756,8 @@ node game-lab/dev/v7/build/rulers.mjs $B/out/s1a/other/v7-a1-a2-a3-fbother-n200.
 
 - [x] 量具：`sim.mjs --v7lite`、T12 來源統計、`rulers.mjs` 多 T11／T12 兩列與 `--i0`／`--lite`／`--off`（`ee947ced7`）
 - [x] 新鍵 `C.v7.decks.shopKeep`（櫃檯箱子照這一輪主打星壓；引擎 `v7ShopKept`；測試 #55）——預設先關，量過再定
-- [ ] 新鍵 `C.v7.arc.late`（第 26 位以後再變難；引擎 `trialGuest`；測試 #56）
-- [ ] P4 買唱片還有沒有用（T12 前後對照）→ 裁定
+- [x] 新鍵 `C.v7.arc.late`（第 26 位以後再變難；引擎 `trialGuest`；測試 #56；`b7a66895c`）——預設先不給，P3 量過再定
+- [x] P4 買唱片還有沒有用（T12 前後對照）→ 裁定開（TUNING 第二輪第 1 小節；`58fe92c73`）。`content.js` 的預設值等 P1 一起改
 - [ ] P1 門檻（聲望表、唬人上限…）→ 定案
 - [ ] P3 深度（T11）→ 定案
 - [ ] P5 休息 2 手對 3 手對照表 → 預設值
