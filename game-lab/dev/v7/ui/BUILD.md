@@ -128,6 +128,11 @@
 | 第一段收尾 | `node game-lab/test/tutorial.test.mjs` | 505169 passed, 0 failed |
 | 第一段收尾 | `node game-lab/tools/check-content.mjs`、`node game-lab/tools/lint-copy.mjs` | 都過（句子 2688、新句 2572；`LINES-REVIEW.md` 沒有變） |
 | 第一段收尾 | `bash game-lab/dev/v7/build/t8.sh` | 過（n=60，基準 6ea4269af1f4，sha256 53bc66ec…） |
+| 接手複驗（提交 `781346330`，動手改之前） | `e2e-v7`（兩個尺寸）、`e2e-duel`、`e2e-lineup`、`engine.test`（全部 57 節）、`tutorial.test`、`check-content`、`lint-copy`、T8 | 24/24、121/121、28/28、3078001 passed 0 failed、505169 passed 0 failed、過、過、過 |
+| 能力框不蓋提示框之後（提交 `f7aa9ea52`；只動 `duel.js`／`duel.css`／`e2e-v7.mjs`） | `LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-v7.mjs`（多 `V6b`） | 26/26 通過；V0 逐像素兩個尺寸沒開牌差 0、打開一張差 0 |
+| 同上 | `e2e-duel.mjs`、`e2e-lineup.mjs`（兩個尺寸） | 121/121 PASS、28/28 通過 |
+| 同上 | `tutorial.test`、`check-content`、`lint-copy`、T8 | 505169 passed 0 failed、過、過（`LINES-REVIEW.md` 沒有變）、過（sha256 53bc66ec…） |
+| 同上 | `engine.test` | 沒重跑：`engine.js`／`content.js` 跟 `781346330` 一模一樣，沿用上面那一次（3078001 passed, 0 failed） |
 
 這一段沒動來客畫面與開局，所以沒跑 `e2e-loot`／`e2e-gear`／`e2e-market`／`e2e-stall`／`e2e-apex`／`e2e-prologue`／`e2e-intro`
 （`seedRun` 預設改成 `v7:false` 會影響到它們種出來的那一趟：以前是「v7 的引擎＋舊畫面」，現在是舊規則；第三、四段開工前先各跑一遍當底）。
