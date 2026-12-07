@@ -1589,3 +1589,16 @@ body.lb-tune-open{overflow:hidden;}
 .lb-bagline .rl.v7hold{visibility:hidden;}
 /* 規則卡：六行（店主鎖的）正下方補一句色背的規則。靠左、粗體、黑字（其他小字置中灰字；這句是規則，跟六行同一邊） */
 .lb-rules .rrel.rv7{margin:5px 0 3px;text-align:left;color:var(--ink);font-weight:700;}
+/* 矮螢幕（375×548）的 v7 規則卡：上場那一段多一行（.rlu.v7l：b2／b3 的一趟）、再多色背那一句與 Lv1 就有的翻面那一段（.rv7）——學會六張小卡也不捲。
+   六行與各段的字級不動，只收行距與間距；v7 全關的一趟沒有這兩個 class，一個像素都不動 */
+@media (max-height:600px){
+  .lb-modal:has(.lb-help .rv7,.lb-help .v7l){padding-top:4px;}
+  .lb-help:has(.rv7,.v7l) .lb-rules h1{line-height:1.25;}
+  .lb-help:has(.rv7,.v7l) .lb-rules .rl li{padding:0;line-height:1.3;}
+  .lb-help:has(.rv7,.v7l) .lb-rules .rrel.rv7{margin:2px 0 1px;}
+  .lb-help:has(.rv7,.v7l) .lb-rules .rrel,.lb-help:has(.rv7,.v7l) .lb-rules .rwhy,.lb-help:has(.rv7,.v7l) .lb-rules .rfoot{line-height:1.3;}
+  .lb-help:has(.rv7,.v7l) .lb-h3{margin:2px 0 1px;line-height:1.2;}
+  .lb-help:has(.rv7,.v7l) .lb-learned{gap:3px 4px;}
+  .lb-help:has(.rv7,.v7l) .lb-learned span{padding:0 6px;}
+  .lb-help:has(.rv7,.v7l) .mfoot{margin-top:4px;padding-top:4px;padding-bottom:4px;}
+}

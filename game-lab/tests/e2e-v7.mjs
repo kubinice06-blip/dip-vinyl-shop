@@ -42,7 +42,7 @@
 //        點第二列、「就帶這件」→ run.relics／save.relics 只剩那一件、櫃檯配件跟著重算、底欄配件出來；打完第 1 位回到來客畫面再讀存檔＝還是那一件
 //   V14b 存檔一件、沒有：不問（一件＝直接帶、沒有＝空的）
 //   V14c v7 全關（&v7=0）、存檔三件：不問、三件都帶、整頁沒有 v7 開頭的 class
-//   V15  規則卡：六行逐字不動（跟 v7 全關那一趟一樣）、正下方 .rv7＝ruleBacks、上場那一段「第 2 輪起…休息 {n} 手」、375×548 放得下不捲；v7 全關＝沒有 .rv7、原本那兩句
+//   V15  規則卡：六行逐字不動（跟 v7 全關那一趟一樣）、正下方 .rv7＝ruleBacks、上場那一段「第 2 輪起…休息 {n} 手」、375×548 放得下不捲（沒學小卡與學會的小卡全亮兩種都量）；v7 全關＝沒有 .rv7、原本那兩句
 //   V15b 王牌的翻面三處（a4 的一趟 Lv1 就有）：規則卡翻面那一段、挑王牌面板（.apx-lv 不寫「學會翻面」、.apx-enc 看得到）、包包點王牌的資訊；v7 全關同樣 Lv1＝照舊（沒有、寫「下一級：學會翻面」）
 //   V16  老闆第一次講色背那句：客人開場白之後出、字＝ownerBacks、.v7s（z 7，名牌蓋不到）、色背金框（2px、閃三下、不吃點擊）；打開一張都還在；減少動態＝框照有不閃；
 //        丟第一手＝一起收、記 save.seen.v7backs；下一場不再說；舊規則的一趟、序章那一場不說（切磋在 V13d 一起量）
@@ -1539,21 +1539,25 @@ async function runSize(browser, w, h) {
   if (want('V15') || want('V15b')) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
     try {
-      const rules = async () => {
+      // all＝先把教學的小卡全部標成學會（玩過序章的玩家都是這樣；規則卡最長的樣子），量完還原
+      const rules = async all => {
+        const prev = all ? await C(page, () => { const s = window.__lab.save, p = JSON.stringify(s.learned || {}), L = {}; Object.keys((window.DipLabContent.tutorial || {}).learned || {}).forEach(k => { L[k] = true; }); s.learned = L; return p; }) : null;
         await jsClick(page, '#top [data-a=help]'); await page.waitForSelector('.lb-help .lb-rules', { timeout: 5000 }).catch(() => {}); await sleep(400);
         const out = await C(page, () => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, b: Math.round(r.bottom * 10) / 10 }; };
           const m = document.querySelector('.lb-help'), r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent; if (!m) return null;
           const sc = [m, ...m.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)).length, q = k => m.querySelector(k), tx = k => (q(k) ? q(k).textContent : null);
           const aid = E.apexAceId ? E.apexAceId(r, Ct) : Ct.aces[r.ace]; let enc = null, line = null;
           try { enc = r.v7 ? (E.v7AbilityOf(Ct, aid, 1, r.v7) || {}).encore || null : null; line = enc ? E.encoreLine(Ct, enc) : null; } catch (_) {}
-          return { help: R(m), vh: innerHeight, li: [...m.querySelectorAll('ol.rl li div')].map(x => x.textContent), lines: (Ct.rules.lines || []).slice(), rv7: tx('.rv7'), rv7Box: R(q('.rv7')), rv7Fs: q('.rv7') ? parseFloat(getComputedStyle(q('.rv7')).fontSize) : null, want: Ct.v7.ui.ruleBacks, rlu: tx('.rlu'), renc: tx('.renc'), sc, n: r.v7 && r.v7.rest ? r.v7.rest.n : null, from: r.v7 ? r.v7.lineupFrom : null, aid, line, lvs: r.aceLvs || null,
+          const mo = m.closest('.lb-modal');
+          return { help: R(m), vh: innerHeight, msc: mo ? mo.scrollHeight - mo.clientHeight : 0, learned: m.querySelectorAll('.lb-learned span').length, li: [...m.querySelectorAll('ol.rl li div')].map(x => x.textContent), lines: (Ct.rules.lines || []).slice(), rv7: tx('.rv7'), rv7Box: R(q('.rv7')), rv7Fs: q('.rv7') ? parseFloat(getComputedStyle(q('.rv7')).fontSize) : null, want: Ct.v7.ui.ruleBacks, rlu: tx('.rlu'), renc: tx('.renc'), sc, n: r.v7 && r.v7.rest ? r.v7.rest.n : null, from: r.v7 ? r.v7.lineupFrom : null, aid, line, lvs: r.aceLvs || null,
             order: [...m.querySelectorAll('ol.rl, .rv7, .renc, .rlu')].map(e => e.className.split(' ').pop()) }; });
         await C(page, () => { const b = document.querySelector('.lb-help [data-a=close], .lb-help .x, .lb-modal [data-a=close]'); if (b) b.click(); }); await sleep(350);
         if (await page.$('.lb-help')) { await page.keyboard.press('Escape').catch(() => {}); await sleep(300); }
+        if (prev != null) await C(page, p0 => { window.__lab.save.learned = JSON.parse(p0); }, prev);
         return out;
       };
       await start(page, { seed: { pos: 7 } });
-      const on = await rules();
+      const on = await rules(), onL = await rules(true);
       // 王牌資訊（包包裡點王牌）
       const info = async () => { await jsClick(page, '.lb-bagline [data-a=bag]'); await page.waitForSelector('.lb-sheet.bag', { timeout: 5000 }).catch(() => {}); await sleep(500);
         const aid = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine; return E.apexAceId ? E.apexAceId(r, window.DipLabContent) : window.DipLabContent.aces[r.ace]; });
@@ -1567,16 +1571,18 @@ async function runSize(browser, w, h) {
         return Object.assign({ open, tile: !!pt }, t); };
       const ciOn = want('V15b') ? await info() : null;
       await start(page, { q: Q('&fast=1&v7=0'), seed: { v7: '0', pos: 7 } });
-      const off = await rules();
+      const off = await rules(), offL = await rules(true);
       const ciOff = want('V15b') ? await info() : null;
       if (want('V15')) {
         const six = on.li.length === 6 && J(on.li) === J(off.li) && on.li.slice(0, 5).every((t, i) => t === on.lines[i]) && (on.li[5] === on.lines[5] || on.li[5].length > 0);
         const rv7 = on.rv7 === on.want && on.rv7Fs >= 11 && on.order.indexOf('rl') === 0 && on.order.indexOf('rv7') === 1 && off.rv7 === null;
         const rlu = !!on.rlu && on.rlu.includes('第 2 輪起挑五張上場') && on.rlu.includes(`休息 ${on.n} 手`) && on.n === 3 && !!off.rlu && !/休息/.test(off.rlu) && off.rlu.includes('第 4 輪起挑五張上場');
-        const fit = on.help.b <= on.vh + 0.05 && on.help.y >= 0 && on.sc === 0 && off.sc === 0 && off.help.b <= off.vh + 0.05;
+        const fits = x => !!x && x.help.b <= x.vh + 0.05 && x.help.y >= 0 && x.sc === 0 && x.msc <= 0;
+        const fit = fits(on) && fits(off) && fits(onL) && fits(offL) && onL.learned >= 6 && offL.learned === onL.learned && onL.rv7 === on.rv7 && onL.rlu === on.rlu && J(onL.li) === J(on.li);
         record('V15', size, six && rv7 && rlu && fit && !errs(page).length,
           `v7 的一趟第 7 位的規則卡：六行 ${on.li.length} 行、前五行逐字＝C.rules.lines ${on.li.slice(0, 5).every((t, i) => t === on.lines[i])}、六行跟 v7 全關那一趟逐字相同 ${J(on.li) === J(off.li)} ${six}；六行正下方 .rv7「${on.rv7}」＝ruleBacks ${on.rv7 === on.want}（${on.rv7Fs}px、順序 ${J(on.order)}）、v7 全關沒有 ${off.rv7 === null} ${rv7}；` +
-          `上場那一段「${on.rlu}」（休息 ${on.n} 手＝run.v7.rest.n）、v7 全關「${off.rlu}」 ${rlu}；規則卡 ${J([on.help.x, on.help.y, on.help.w, on.help.h])}（下緣 ${on.help.b} ≤ ${on.vh}）、會捲的元素 ${on.sc} 個；v7 全關 ${J([off.help.w, off.help.h])}、會捲的 ${off.sc} 個 ${fit}；${errTxt(page)}`);
+          `上場那一段「${on.rlu}」（休息 ${on.n} 手＝run.v7.rest.n）、v7 全關「${off.rlu}」 ${rlu}；規則卡 ${J([on.help.x, on.help.y, on.help.w, on.help.h])}（下緣 ${on.help.b} ≤ ${on.vh}）、會捲的元素 ${on.sc} 個、整張多出 ${on.msc}px；` +
+          `最長的樣子（學會的小卡 ${onL.learned} 張全亮）${J([onL.help.w, onL.help.h])}（下緣 ${onL.help.b} ≤ ${onL.vh}）、會捲的 ${onL.sc} 個、整張多出 ${onL.msc}px；v7 全關 ${J([off.help.w, off.help.h])}、會捲的 ${off.sc} 個，最長 ${J([offL.help.w, offL.help.h])}（下緣 ${offL.help.b}、小卡 ${offL.learned} 張、整張多出 ${offL.msc}px） ${fit}；${errTxt(page)}`);
       }
       if (want('V15b')) {
         // 挑王牌面板（v7 的一趟與 v7 全關各開一次新的一趟）
