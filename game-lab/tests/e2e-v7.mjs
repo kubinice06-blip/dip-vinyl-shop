@@ -48,10 +48,12 @@
 //        丟第一手＝一起收、記 save.seen.v7backs；下一場不再說；舊規則的一趟、序章那一場不說（切磋在 V13d 一起量）
 //   V17  試玩面板「v7」那一段：沒帶 ?try=1 沒有小鈕；六顆（高 ≥44、字 ≥11）；色背開打（.dl.v7）；全關對照（同一位客人、舊畫面）；休息 3↔2 手（鈕上的字、content 那一組鍵、
 //        開好的那一趟的快照與 view().restN、規則卡那句、重新整理回 3）；第 6 位上場列；舊的兩句在 v7 的一趟讀 C.v7.ui；帶配件開打（帶一件面板三列）；翻面（第 2 手、吐司寫的那一步真的會翻面）
+//   V18  正式站保護（獨立驗證補）：把 hostname 換成 dipvinyl.tw／www.dipvinyl.tw（請求由本機伺服器回，程式同一份）＝帶 ?try=1 也沒有試玩小鈕、沒有試玩面板、沒有「v7」那一段的鈕、
+//        沒有 __lab；sessionStorage 預先塞好試玩的接續指令（v7go:backs）也不會被執行（還在標題、沒有開出一趟、指令原封不動）。對照：<任何>.pages.dev 不帶 ?try 就有小鈕、點開有 v7 六顆
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot, marketOpen, prologueToDuel, answerBargain } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot, marketOpen, prologueToDuel, answerBargain, URL0 } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.V7_ONLY || '').split(',').filter(Boolean);
@@ -1780,6 +1782,49 @@ async function runSize(browser, w, h) {
         `翻面直接看一次：第 ${f1.pos} 位第 ${f1.n} 手、他這一手 ${f1.why}、王牌用過 ${f1.used}（翻面在等 ${f1.enc}）、聲望 ${J(f1.hp)}、吐司「${f1.toast}」寫的＝會翻面的那一步（${f1.album}／${f1.attr}） ${fToast}；照著丟 → 翻面 ${f2 && f2.enc}、王牌又能用 ${f2 && !f2.used} ${flipOk}；${errTxt(page)}`);
     } catch (e) { record('V17', size, false, 'exception ' + e.message); }
     await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V18 正式站保護：hostname 是 dipvinyl.tw 時試玩面板與「v7」那一段不會出現
+  if (want('V18')) {
+    try {
+      const local = new URL(URL0).origin, pathQ = new URL(URL0).pathname;
+      // 開一頁、把 host 的請求改由本機伺服器回（只換 hostname，程式是同一份）；pre＝頁面程式跑之前先在那個網域塞 sessionStorage
+      const probe = async (host, qs, o = {}) => {
+        const { ctx, page } = await newPage(browser, w, h);
+        await ctx.route(u => u.hostname === host, async route => {
+          const u = new URL(route.request().url());
+          try { const r = await ctx.request.get(local + u.pathname + u.search); await route.fulfill({ status: r.status(), headers: r.headers(), body: await r.body() }); } catch (_) { await route.abort().catch(() => {}); }
+        });
+        if (o.ss) await page.addInitScript(v => { try { if (!sessionStorage.getItem('__v18')) { sessionStorage.setItem('__v18', '1'); sessionStorage.setItem('dipGameLab_try', v); } } catch (_) {} }, o.ss);
+        let out = null;
+        try {
+          await page.goto(`https://${host}${pathQ}${qs}`, { waitUntil: 'domcontentloaded' });
+          await page.waitForSelector('[data-a=push],[data-a=cont]', { state: 'visible', timeout: 15000 });
+          await page.waitForFunction(() => !document.body.classList.contains('stage-wait'), null, { timeout: 8000 }).catch(() => {});
+          await sleep(o.wait || 2500);
+          if (o.open && (await page.$('.lb-try-chip'))) { await jsClick(page, '.lb-try-chip'); await page.waitForSelector('.lb-try [data-t]', { timeout: 5000 }).catch(() => {}); await sleep(200); }
+          out = await C(page, () => { const U = window.DipLabContent.v7.ui; return { host: location.hostname, chip: document.querySelectorAll('.lb-try-chip').length, panel: document.querySelectorAll('.lb-try').length, v7btn: document.querySelectorAll('[data-t^="v7_"]').length,
+            lab: typeof window.__lab, ss: (() => { try { return sessionStorage.getItem('dipGameLab_try'); } catch (_) { return 'x'; } })(), run: !!JSON.parse(localStorage.getItem('dipGameLab_v1') || '{}').run,
+            title: !!document.querySelector('[data-a=push],[data-a=cont]'), duel: !!document.querySelector('.dl'), sec: (document.body.innerText || '').includes(U.trySec), v7cls: [...document.querySelectorAll('*')].filter(e => e.classList && [...e.classList].some(c => /^v7/.test(c))).length }; });
+          out.errs = errs(page).length;
+        } catch (e) { out = { err: e.message }; }
+        await ctx.close();
+        return out;
+      };
+      const clean = x => !!x && !x.err && x.chip === 0 && x.panel === 0 && x.v7btn === 0 && !x.sec && x.title && !x.duel && !x.run && x.v7cls === 0 && x.errs === 0;
+      const a = await probe('dipvinyl.tw', '?try=1');                                           // 正式站帶 ?try=1
+      const b = await probe('www.dipvinyl.tw', '?try=1');                                       // www 也一樣
+      const c = await probe('dipvinyl.tw', '?try=1', { ss: 'v7go:backs', wait: 6000 });         // 預先塞好試玩的接續指令：不會被執行
+      const d = await probe('dipvinyl.tw', '');                                                 // 什麼都不帶
+      const e = await probe('v7-fun.dip-vinyl-shop.pages.dev', '', { open: true });             // 對照：預覽站不帶 ?try 就有小鈕、點開有 v7 六顆
+      const prodOk = clean(a) && a.host === 'dipvinyl.tw' && a.lab === 'undefined' && clean(b) && b.host === 'www.dipvinyl.tw' && b.lab === 'undefined' && clean(d) && d.lab === 'undefined';
+      const ssOk = clean(c) && c.ss === 'v7go:backs' && c.lab === 'undefined';
+      const ctlOk = !!e && !e.err && e.chip === 1 && e.panel === 1 && e.v7btn === 6 && e.sec && e.lab === 'object';
+      record('V18', size, prodOk && ssOk && ctlOk,
+        `dipvinyl.tw?try=1：小鈕 ${a && a.chip}、面板 ${a && a.panel}、v7 的鈕 ${a && a.v7btn}、__lab ${a && a.lab}、v7 的 class ${a && a.v7cls}、錯誤 ${a && a.errs}${a && a.err ? '（' + a.err + '）' : ''}；www.dipvinyl.tw?try=1：小鈕 ${b && b.chip}、v7 的鈕 ${b && b.v7btn}、__lab ${b && b.lab}；` +
+        `不帶參數：小鈕 ${d && d.chip}、__lab ${d && d.lab} ${prodOk}；預先塞 sessionStorage「v7go:backs」再開（等 6 秒）：還在標題 ${c && c.title}、沒進對決 ${c && !c.duel}、沒開出一趟 ${c && !c.run}、指令原封不動「${c && c.ss}」 ${ssOk}；` +
+        `對照 ${e && e.host}（不帶 ?try）：小鈕 ${e && e.chip}、點開面板 ${e && e.panel}、v7 的鈕 ${e && e.v7btn}、段名看得到 ${e && e.sec}、__lab ${e && e.lab} ${ctlOk}${e && e.err ? '（' + e.err + '）' : ''}`);
+    } catch (e) { record('V18', size, false, 'exception ' + e.message); }
   }
 }
 
