@@ -8202,19 +8202,21 @@ section('49 v7 S1b 策略：上場整組一起挑（luV7Score／luV7Best／lineu
   const mk = (id, c, o, h, back, tier) => ({ id, artist: id, album: id, c, o, h, tier: tier || null, genres: [], region: 'xx', back });
   const near = (a, b) => Math.abs(a - b) < 1e-9;
   // ---- luV7Score：整組一起算 ----
-  { const W2 = [0.45, 0.3, 0.25], gen = (W, st) => ({ W, guests: [{ w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st: st || null }] });
+  { const gen = (rest, st) => ({ rest, guests: [{ w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st: st || null }] });
     const five = ['a', 'b', 'c', 'd', 'e'].map(x => mk(x, 5, 1, 1)), spread = [mk('a', 5, 1, 1), mk('b', 5, 1, 1), mk('c', 1, 5, 1), mk('d', 1, 5, 1), mk('e', 1, 1, 5)];
-    ok(near(EN.luV7Score(five, gen(W2)), 7 / 3) && near(EN.luV7Score(spread, gen(W2)), (4 + 4 + 2.8) / 3), '休息 2 手的權重 0.45／0.3／0.25：同一軸五張 5 星＝7/3、三軸攤開＝3.6', [EN.luV7Score(five, gen(W2)), EN.luV7Score(spread, gen(W2))]);
-    ok(near(EN.luV7Score(five, gen([1])), 7 / 3) && near(EN.luV7Score(spread, gen([1])), 5), 'b2 沒開（放過馬上回來）＝每一軸只看最大那張');
+    const gens = ['a', 'b', 'c', 'd', 'e'].map(x => mk(x, 5, 5, 5));
+    ok(near(EN.luV7Score(five, gen(2)), 7 / 3) && near(EN.luV7Score(spread, gen(2)), 5 - 40 / 81) && near(EN.luV7Score(gens, gen(2)), 5), '休息 2 手、他連出三手的 27 種順序：同一軸五張 5 星＝7/3、三軸攤開（2＋2＋1）＝5−40/81、五張全能＝5（全能的牌不會三軸各算一次）', [EN.luV7Score(five, gen(2)), EN.luV7Score(spread, gen(2))]);
+    ok(near(EN.luV7Score(five, gen(0)), 7 / 3) && near(EN.luV7Score(spread, gen(0)), 5), 'b2 沒開（放過馬上回來）＝每一軸只看最大那張');
+    ok(EN.luV7Score(spread, gen(1)) > EN.luV7Score(spread, gen(2)) && EN.luV7Score(spread, gen(0)) > EN.luV7Score(spread, gen(1)), '休息越久，同一批牌分數越低');
     // 這一輪客人主打色：只出經典的客人＝只看你剋經典那一軸的前三張
     const X = [mk('a', 5, 2, 1), mk('b', 1, 4, 3), mk('c', 2, 3, 6), mk('d', 4, 1, 2), mk('e', 3, 5, 4)], ax = CO.c, top = X.map(c => c[ax]).sort((p, q) => q - p);
-    ok(near(EN.luV7Score(X, { W: W2, guests: [{ w: { c: 1, o: 0, h: 0 }, st: null }] }), 0.45 * top[0] + 0.3 * top[1] + 0.25 * top[2]), '只出經典的客人：分數＝你剋經典那一軸前三張 × 權重', { ax, top });
+    ok(near(EN.luV7Score(X, { rest: 2, guests: [{ w: { c: 1, o: 0, h: 0 }, st: null }] }), (top[0] + top[1] + top[2]) / 3), '只出經典的客人、休息 2 手：分數＝你剋經典那一軸前三張的平均（輪著出）', { ax, top });
     // 偏科：他那色的牌比你大 2 星以上＝剋不動＝不算
     const one = [mk('a', 4, 4, 4)];
-    eq([EN.luV7Score(one, gen([1], [[6, 1]])), EN.luV7Score(one, gen([1], [[5, 1]])), EN.luV7Score(one, gen([1], [[4, 0.5], [6, 0.5]]))].map(x => Math.round(x * 1e6) / 1e6), [0, 4, 2], '他 6 星你 4 星＝剋不動 0 分；他 5 星＝照算；一半 4 星一半 6 星＝一半');
-    ok(near(EN.luV7Score([], gen(W2)), 0), '空的一組＝0'); }
+    eq([EN.luV7Score(one, gen(0, [[6, 1]])), EN.luV7Score(one, gen(0, [[5, 1]])), EN.luV7Score(one, gen(0, [[4, 0.5], [6, 0.5]]))].map(x => Math.round(x * 1e6) / 1e6), [0, 4, 2], '他 6 星你 4 星＝剋不動 0 分；他 5 星＝照算；一半 4 星一半 6 星＝一半');
+    ok(near(EN.luV7Score([], gen(2)), 0), '空的一組＝0'); }
   // ---- luV7Best：貪心補滿＋兩兩對調；keep 留著；跟窮舉比 ----
-  { const R = lcg(4949), ctxOf = st => ({ W: [0.45, 0.3, 0.25], guests: [{ w: { c: 0.6, o: 0.25, h: 0.15 }, st }, { w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st }, { w: { c: 0.1, o: 0.2, h: 0.7 }, st }] });
+  { const R = lcg(4949), ctxOf = st => ({ rest: 2, guests: [{ w: { c: 0.6, o: 0.25, h: 0.15 }, st }, { w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st }, { w: { c: 0.1, o: 0.2, h: 0.7 }, st }] });
     let n = 0, exact = 0, worst = 1, bad = 0;
     const comb = (a, k) => k === 0 ? [[]] : a.length < k ? [] : comb(a.slice(1), k - 1).map(x => [a[0]].concat(x)).concat(comb(a.slice(1), k));
     for (let t = 0; t < (QUICK ? 30 : 120); t++) {
@@ -8246,7 +8248,7 @@ section('49 v7 S1b 策略：上場整組一起挑（luV7Score／luV7Best／lineu
       const x = cl(r); delete x.v7; const old = EN.lineupPolicy(x, K);           // 同一個包包照舊算法挑的五張
       if (sc(P.ids) >= sc(old.ids) - 1e-9) better++; if (J(P.ids.slice().sort()) !== J(old.ids.slice().sort())) differ++;
       // 這一輪的客人：剩下五位、每位三色加起來 1、主打色那一份＝配色形狀（藏家＝平均）
-      if (ctx.guests.length !== 5 || ctx.W.length !== 3) bad++;
+      if (ctx.guests.length !== 5 || ctx.rest !== 2) bad++;
       ctx.guests.forEach((g, k) => { const pos = 6 + k, m = EN.mainAt(r, K, pos), sh = EN.classAt(pos) === 'boss' ? K.v7.decks.boss : K.v7.decks.shapes[r.order[k]], t = sh[0] + sh[1] + sh[2];
         if (!near(g.w.c + g.w.o + g.w.h, 1) || !near(g.w[m], sh[0] / t) || !Array.isArray(g.st)) bad++; });
       // 一輪中途空一格：原本上場的留著（順序不變）、只補一張
@@ -8262,8 +8264,8 @@ section('49 v7 S1b 策略：上場整組一起挑（luV7Score／luV7Best／lineu
     // 休息深度：同一軸只有一張強的 → 挑第二、第三張時會補同一軸能剋的（b2 開著的權重），不是只看最大那張
     const cs = { c6: mk('c6', 6, 1, 1), c5: mk('c5', 5, 1, 1), c4: mk('c4', 4, 1, 1), o6: mk('o6', 1, 6, 1), h6: mk('h6', 1, 1, 6), m4: mk('m4', 3, 5, 5), m3: mk('m3', 3, 3, 3) };
     const g1 = { w: { c: 0, o: 0, h: 0 }, st: null }; g1.w[Object.keys(CO).find(x => CO[x] === 'c')] = 1;             // 只出「經典剋得到」那一色的客人
-    eq(EN.luV7Best(cs, 3, null, { W: [0.45, 0.3, 0.25], guests: [g1] }).ids.slice().sort(), ['c4', 'c5', 'c6'], '只出一色的客人、休息 2 手：三張都挑剋那色的軸（輪著出）');
-    eq(EN.luV7Best(cs, 3, null, { W: [1], guests: [g1] }).ids[0], 'c6', 'b2 沒開：第一張還是最大那張'); }
+    eq(EN.luV7Best(cs, 3, null, { rest: 2, guests: [g1] }).ids.slice().sort(), ['c4', 'c5', 'c6'], '只出一色的客人、休息 2 手：三張都挑剋那色的軸（輪著出）');
+    eq(EN.luV7Best(cs, 3, null, { rest: 0, guests: [g1] }).ids[0], 'c6', 'b2 沒開：第一張還是最大那張'); }
   // ---- bagGainer ----
   { const POOL = Object.keys(CARDS).filter(id => !CARDS[id].tier).slice(80, 92);
     let offSame = 0, offN = 0, onN = 0, neg = 0, pos = 0;

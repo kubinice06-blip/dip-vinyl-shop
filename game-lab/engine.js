@@ -5201,14 +5201,15 @@
   //   一輪中途空一格（上場那張賣掉）＝留著上場的那幾張、只補空格；替補＝剩下分數最高的 benchN 張。同分照包包順序
   // ---- v7 上場策略（S1b；dev/v7/SPEC.md §2 B2「lineupPolicy 重寫：知道偏科、休息、這一輪客人主打色」；裁定見 dev/v7/build/NOTES.md S1b）----
   //   舊算法每張各算各的分數取前五，看不到「五張合起來」：同一軸擠五張、另一軸沒人，或者放過一張之後那一軸就沒牌可出。v7（a3 或 b2 開著）改成整組一起算：
-  //   這一輪剩下每一位客人 × 他會出的每一色 X（偏科：照身分的配色形狀，主打色 a 張、另外兩色平分；讀到籤的照籤）× 你剋 X 那一軸（COUNTER_OF[X]）「輪得到的前幾張」。
-  //     休息 n 手＝同一軸要 n＋1 張輪著出：前三張的權重 0.45／0.3／0.25（一場約四手，第一張出兩次）；b2 沒開＝放過的馬上回來＝只看最大那張。
+  //   這一輪剩下每一位客人，照他會出的顏色（偏科：照身分的配色形狀，主打色 a 張、另外兩色平分；讀到籤的照籤）連出三手的每一種順序（27 種）各打一遍：
+  //     每手你出「沒在休息的牌裡，剋他那色的那一軸最大的那張」（同分留比較全能的那張），出完休息 rest 手（b2 沒開＝0＝馬上回來）。一張牌一手只能出一軸，全能的牌不會三軸各算一次。
   //     一張的價值＝它那一軸的星數（聽膩後的；重壓、保留星數照算），但他那色的牌比你大 2 星以上＝剋不動＝0（他的星數照 v7.decks.main 那一位的目標星；a3 沒開＝不擋）。
+  //     分數＝三手平均（單位＝星）再對客人平均。
   //   挑法：貪心補滿（每次補讓整組分數漲最多的那張）再兩兩對調到不能再好。一輪中途補空格＝原本上場的留著、只補空格。純函式、不取亂數；v7 沒開＝逐字舊算法。
   const V7_POL = { lu: true, bag: true, shop: true };             // 量測用的對照開關（sim --v7pol；出貨不動）：上場整組挑／包包強度 v7 版／買唱片的門檻，各自可以退回舊算法
   const luV7On = run => V7_POL.lu && (v7On(run, 'a3') || v7On(run, 'b2'));
   const bagV7On = run => V7_POL.bag && (v7On(run, 'a3') || v7On(run, 'b2'));
-  const LU_V7_W = { 0: [1], 1: [0.55, 0.45], 2: [0.45, 0.3, 0.25], 3: [0.4, 0.25, 0.2, 0.15] };
+  const LU_V7_SEQ = (() => { const o = []; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let c = 0; c < 3; c++) o.push([a, b, c]); return o; })();   // 他連出三手的 27 種順序（ATTRS 的索引）
   // 他那一位的牌多大：[[星, 機率]…]（v7.decks.main 那一段的最低／最高，mix 成拿最高）；a3 沒開＝null（不擋）
   function luV7Stars(run, pos) {
     const D = v7On(run, 'a3') && isPlain(run.v7.decks) ? run.v7.decks : null, r = D ? v7Step(D.main, Math.max(1, pos | 0)) : null;
@@ -5218,8 +5219,8 @@
   }
   // 這一輪剩下的客人（o.generic＝不看這一輪是誰：三色平均的一位，bagScore 用）：[{w:{c,o,h} 他出哪色的比例, st: 他的牌多大}]
   function luV7Ctx(run, content, o) {
-    const rest = v7On(run, 'b2') && isPlain(run.v7.rest) ? Math.max(1, Math.min(3, run.v7.rest.n | 0)) : 0, W = LU_V7_W[rest];
-    if (o && o.generic) return { W, guests: [{ w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st: luV7Stars(run, run.pos) }] };
+    const rest = v7On(run, 'b2') && isPlain(run.v7.rest) ? Math.max(1, Math.min(3, run.v7.rest.n | 0)) : 0;
+    if (o && o.generic) return { rest, guests: [{ w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st: luV7Stars(run, run.pos) }] };
     const first = luRoundStart(run), from = Math.max(first, run.pos | 0), mains = luMainsX(run, content), D = v7On(run, 'a3') && isPlain(run.v7.decks) ? run.v7.decks : null;
     const guests = mains.map((m, k) => {
       const pos = from + k, st = luV7Stars(run, pos);
@@ -5231,20 +5232,45 @@
       const w = {}; for (const a of ATTRS) w[a] = a === m ? share : (1 - share) / 2;
       return { w, st };
     });
-    return { W, guests: guests.length ? guests : [{ w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st: luV7Stars(run, run.pos) }] };
+    return { rest, guests: guests.length ? guests : [{ w: { c: 1 / 3, o: 1 / 3, h: 1 / 3 }, st: luV7Stars(run, run.pos) }] };
   }
-  // 一組上場的分數（cards＝卡的拷貝，星數已經是這一趟的樣子）
+  // 一組上場的分數（cards＝卡的拷貝，星數已經是這一趟的樣子；ctx＝{rest: 放過休息幾手, guests:[{w, st}]}）。同一組牌不管怎麼排分數都一樣。
+  //   ctx._m＝這一次決定的快取（牌 → 對每一種「他的牌多大」的三色價值）；同一個 ctx 期間牌的拷貝不能改
+  function luV7Val(c, g, ctx) {
+    const M = ctx._m || (ctx._m = new Map()); let by = M.get(c); if (!by) M.set(c, by = {});
+    const k = g.k !== undefined ? g.k : (g.k = g.st ? JSON.stringify(g.st) : '');
+    let v = by[k];
+    if (!v) {
+      v = by[k] = [0, 0, 0, 0];
+      for (let x = 0; x < 3; x++) { const z = star(c, COUNTER_OF[ATTRS[x]]); let y = z; if (g.st) { y = 0; for (const [hs, ps] of g.st) if (hs - z < CFG.threshold) y += ps * z; } v[x] = y; v[3] += y; }
+    }
+    return v;
+  }
   function luV7Score(cards, ctx) {
-    const by = {}; for (const a of ATTRS) by[a] = cards.map(c => star(c, a)).sort((x, y) => y - x);
+    const n = cards.length; if (!n) return 0;
+    const rest = Math.max(0, ctx.rest | 0), memo = {}, r = new Array(n);
     let s = 0;
-    for (const g of ctx.guests) for (const X of ATTRS) {
-      const p = g.w[X]; if (!(p > 0)) continue;
-      const v = by[COUNTER_OF[X]];
-      for (let k = 0; k < ctx.W.length && k < v.length; k++) {
-        const z = v[k]; let val = z;
-        if (g.st) { val = 0; for (const [hs, ps] of g.st) if (hs - z < CFG.threshold) val += ps * z; }
-        s += p * ctx.W[k] * val;
+    for (const g of ctx.guests) {
+      const key = g.k !== undefined ? g.k : (g.k = g.st ? JSON.stringify(g.st) : '');
+      let S = memo[key];
+      if (!S) {                                                      // 同一張「他的牌多大」的客人共用：27 種順序各打一遍
+        const val = cards.map(c => luV7Val(c, g, ctx));
+        S = memo[key] = LU_V7_SEQ.map(seq => {
+          r.fill(0); let tot = 0;
+          for (let t = 0; t < 3; t++) {
+            const X = seq[t]; let bi = -1, bv = null;
+            for (let i = 0; i < n; i++) {
+              if (r[i]) continue; const v = val[i];
+              if (bi < 0 || v[X] > bv[X] + 1e-9 || (v[X] > bv[X] - 1e-9 && (v[3] < bv[3] - 1e-9 || (v[3] < bv[3] + 1e-9 && (v[0] < bv[0] - 1e-9 || (v[0] < bv[0] + 1e-9 && v[1] < bv[1] - 1e-9)))))) { bi = i; bv = v; }   // 同分留比較全能的那張（總值小的先出；再同分照三色的值排，跟牌的順序無關）
+            }
+            for (let i = 0; i < n; i++) if (r[i] > 0) r[i]--;
+            if (bi >= 0) { tot += bv[X]; r[bi] = rest; }
+          }
+          return tot / 3;
+        });
       }
+      const w = [+g.w.c || 0, +g.w.o || 0, +g.w.h || 0];
+      for (let k = 0; k < 27; k++) { const q = LU_V7_SEQ[k], p = w[q[0]] * w[q[1]] * w[q[2]]; if (p > 0) s += p * S[k]; }
     }
     return s / Math.max(1, ctx.guests.length);
   }
@@ -5257,8 +5283,15 @@
   }
   // cs＝{id: 卡的拷貝}。回 {ids, score}（score＝整組分數＋總星的小尾數：同分取總星大的）
   function luV7Best(cs, n, keep, ctx) {
-    const pool = Object.keys(cs).filter(id => cs[id]), sc = L => luV7Score(L.map(id => cs[id]), ctx) + 1e-4 * L.reduce((s, id) => s + power(cs[id]), 0);
-    const out = (keep || []).filter(id => pool.includes(id)).slice(0, n), fixed = out.length;
+    const all = Object.keys(cs).filter(id => cs[id]), sc = L => luV7Score(L.map(id => cs[id]), ctx) + 1e-4 * L.reduce((s, id) => s + power(cs[id]), 0);
+    const out = (keep || []).filter(id => all.includes(id)).slice(0, n), fixed = out.length;
+    // 候選先縮小（包包幾十張時每張都試太慢）：每一軸星數前 n 名＋總星前 n 名＋keep；其他的不可能擠進五張
+    let pool = all;
+    if (all.length > 4 * n) {
+      const S = new Set(out), top = f => all.slice().sort((a, b) => f(cs[b]) - f(cs[a]) || all.indexOf(a) - all.indexOf(b)).slice(0, n).forEach(id => S.add(id));
+      for (const a of ATTRS) top(c => star(c, a)); top(power);
+      pool = all.filter(id => S.has(id));
+    }
     while (out.length < Math.min(n, pool.length)) {
       let b = null, bv = -Infinity;
       for (const id of pool) { if (out.includes(id)) continue; const v = sc(out.concat([id])); if (v > bv + 1e-9) { bv = v; b = id; } }
