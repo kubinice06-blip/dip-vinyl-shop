@@ -1870,7 +1870,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・luRule | 第 2 輪起挑五張上場。 | 本規格新寫 | `v7.ui.luRule` |
 | （畫面字）・wearRule | 出 5 次聽膩 −1 星，換輪回 3 格； | 本規格新寫 | `v7.ui.wearRule` |
 | （畫面字）・rest | 休息 {n} 手 | 本規格新寫 | `v7.ui.rest` |
-| （畫面字）・restRule | 放過的唱片休息 {n} 手。 | 本規格新寫 | `v7.ui.restRule` |
+| （畫面字）・restRule | 丟過的唱片休息 {n} 手。 | 本規格新寫 | `v7.ui.restRule` |
 | （畫面字）・handsLu | 第 2 輪起只上場五張，回第 1 輪再按 | 本規格新寫 | `v7.ui.handsLu` |
 | （畫面字）・backSub | 換輪每張回 3 格、整輪沒出的回滿 | 本規格新寫 | `v7.ui.backSub` |
 | （畫面字）・backs3 | 手上三張 | 本規格新寫 | `v7.ui.backs3` |

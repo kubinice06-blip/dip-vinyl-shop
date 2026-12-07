@@ -3563,7 +3563,7 @@
       luRule: '第 2 輪起挑五張上場。',
       wearRule: '出 5 次聽膩 −1 星，換輪回 3 格；',
       rest: '休息 {n} 手',
-      restRule: '放過的唱片休息 {n} 手。',
+      restRule: '丟過的唱片休息 {n} 手。',
       handsLu: '第 2 輪起只上場五張，回第 1 輪再按',
       backSub: '換輪每張回 3 格、整輪沒出的回滿',
       // ↓ S2 畫面第一段（dev/v7/ui/PLAN.md §0-2、RULINGS.md）：他那格的色背（a1 的場才用）。backs3／2／1＝「他・」後面那幾個字；backAce＝色背上的王牌籤；
