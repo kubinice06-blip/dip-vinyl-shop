@@ -693,3 +693,15 @@ node game-lab/dev/v7/build/rulers.mjs --run --lite --v7 off --n 200 --policies t
 - 所以照條件不退回 2。差多少：T1 少 1–2.6 點、T4 第 6–10 位高 1.0 點、後段要再加一級。
 
 店主要休息 2 手的話，要一起改的鍵（都量過，上表那一欄）：`rest.n: 2`、`decks.main: [[5,4,5],[0,6,6]]`、`decks.off: 2`、`arc.late: {from: 26, atkAdd: 3, atkEvery: 5, feintStep: 0.04, feintMax: 0.4}`、`ui.restRule`（「休息 2 手」）、測試 #47 的休息手數。T4 第 6–10 位會貼著 50%。
+
+### 7. 定案表（第二輪；寫進 `content.js` 的 `C.v7`）
+
+| 鍵 | 起點（E2 出貨值） | 定案 | 為了哪一把尺 |
+|---|---|---|---|
+| `decks.shopKeep`（新鍵） | 沒有（櫃檯賣卡池原星） | **`{on: true, from: 6}`** | T12：第 16–25 位櫃檯買的佔上場 1.3% → 44% |
+| `arc.hp.normal` | 13／18／22／25 | **13／19／23／26**（第 6 位起每段 +1） | T2：`shopKeep` 開了之後 2.46 下 → 2.57–2.59 |
+| `arc.hp.boss` | 15／17／19／22／25 | **15／18／20／23／26**（第 10 位起每段 +1） | 同上；第 1–5 位不加是為了 T5a |
+| `held.q.feintMax`（唬人上限） | 0.3 | **0.2** | T1 +8.3 → +9.7、T4 49.0／48.9 → 47.9／48.4 |
+| `arc.late`（新鍵） | 沒有（第 26 位以後不再變難） | **`{from: 26, atkAdd: 2, atkEvery: 5, feintStep: 0.02, feintMax: 0.4}`** | T11：深度中位第 64 位 → 第 38–39 位 |
+| `rest.n` | 3 | 3（不動；休息 2 手的對照在第 5c 小節） | |
+| `decks.main`、`decks.off`、`decks.mix`、`decks.shapes`、`arc.atk`、`arc.heal`、`wearBack`、`lineupFrom`、`relics.fx`、引擎的 `V7_LOOK` | | 不動（各自試過的組在第 2b、3–3c、5–6 小節） | |
