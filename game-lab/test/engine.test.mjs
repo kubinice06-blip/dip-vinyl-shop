@@ -8325,8 +8325,8 @@ section('49 v7 S1b 策略：上場整組一起挑（luV7Score／luV7Best／lineu
     ok(lookDiff > 0, '規劃休息真的會改幾手的出法', { lookDiff, restHands }); }
   // ---- held.q／held.rho 蓋值 ----
   { const VS = EN.v7Of(K, { v7: S1B }), V = cl(VS), V2 = cl(VS), V3 = cl(VS); V.held = { fb: VS.held.fb }; V2.held.q = { feintMax: 0.2 }; V2.held.rho = { max: 0.3, hard: 0.2 }; V3.rules.a2 = false; V3.held.q = { feintMax: 0.2 };
-    eq(VS.held.q, { feintMax: 0.3 }, '出貨值：held.q 唬人上限 0.3（S1b 第一輪調整；TUNING.md）');
-    eq([6, 8, 12, 30].map(p => [EN.trialGuest(K, p, 'normal', 0, V).q, EN.trialGuest(K, p, 'normal', 0, VS).q]), [[0.7, 0.7], [0.6, 0.7], [0.6, 0.7], [0.6, 0.7]], '出貨值的照實率：第 6 位 0.7 不變、第 8 位起 0.6→0.7');
+    eq(VS.held.q, { feintMax: 0.2 }, '出貨值：held.q 唬人上限 0.2（E3 第二輪調整，S1b 是 0.3；TUNING.md）');
+    eq([6, 8, 12, 25].map(p => [EN.trialGuest(K, p, 'normal', 0, V).q, EN.trialGuest(K, p, 'normal', 0, VS).q]), [[0.7, 0.8], [0.6, 0.8], [0.6, 0.8], [0.6, 0.8]], '出貨值的照實率：第 6 位 0.7→0.8、第 8 位起 0.6→0.8（第 26 位以後另有 arc.late，#56 驗）');
     let same = 0, n = 0, qUp = 0, rhoDown = 0, tierOk = 0, a2Off = 0;
     for (const pos of [1, 3, 6, 8, 12, 15, 21, 30]) for (const cls of ['normal', 'elite', 'boss']) {
       const g0 = EN.trialGuest(K, pos, cls, 0, null), g1 = EN.trialGuest(K, pos, cls, 0, V), g2 = EN.trialGuest(K, pos, cls, 0, V2), g1t = EN.trialGuest(K, pos, cls, 6, V), g2t = EN.trialGuest(K, pos, cls, 6, V2);
