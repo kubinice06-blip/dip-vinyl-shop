@@ -3530,7 +3530,7 @@
       boss: [2, 2, 2],
       ownTo: 5,
       floor: false, lootKeep: true,
-      shopKeep: { on: false, from: 6 }                                // E3（T12）：櫃檯箱子的唱片照這一輪客人的主打星壓成偏科版本（engine v7ShopKept；量測見 TUNING「第二輪」）
+      shopKeep: { on: true, from: 6 }                                 // E3（T12）：櫃檯箱子的唱片照這一輪客人的主打星壓成偏科版本（engine v7ShopKept；量測見 TUNING「第二輪」）
     },
     flip: {
       lv1: true,
@@ -3541,7 +3541,7 @@
       when: 'caught', hit: 2, lvHit: [0, 1, 2], readCaught: true, readHit: 0
     },
     arc: {
-      hp: { normal: [[5, 13], [15, 18], [25, 22], [0, 25]], boss: [[5, 15], [10, 17], [15, 19], [20, 22], [0, 25]] },
+      hp: { normal: [[5, 14], [15, 19], [25, 23], [0, 26]], boss: [[5, 16], [10, 18], [15, 20], [20, 23], [0, 26]] },   // E3：每段 +1（T2；TUNING「第二輪」第 2 小節）
       atk: { cap: 3, capTo: 15, every: 10 },
       heal: { normal: 1, elite: 3, boss: 2 }
     },

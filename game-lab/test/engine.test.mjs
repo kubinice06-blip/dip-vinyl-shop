@@ -8119,15 +8119,15 @@ section('47 v7 B3 上場五張從第 6 位（newRun 蓋過 lineupFrom、首趟�
 
   // ---- B1：聲望表、品味、試煉階級、打贏回幾 ----
   { const R = v7Run('b1-a', S1B), VS = R.v7, G = (pos, cls, tier) => EN.trialGuest(K, pos, cls || EN.classAt(pos), tier || 0, VS), G0 = (pos, cls, tier) => EN.trialGuest(K, pos, cls || EN.classAt(pos), tier || 0);
-    eq([1, 3, 5, 6, 13, 15, 16, 23, 25, 26, 28, 31, 51].map(p => G(p, 'normal').hp), [13, 13, 13, 18, 18, 18, 22, 22, 22, 25, 25, 26, 27], '一般客人聲望：13／18／22／25（第 1–5／6–15／16–25／26 起；S1b 調過，規格起點 12／16／19／20），第 31 位起的補償照舊加在後面');
-    eq([4, 9, 14, 19, 24, 29].map(p => G(p, 'elite').hp), [13, 18, 18, 22, 22, 25], '菁英比照一般');
-    eq([5, 10, 15, 20, 25, 30, 35].map(p => G(p, 'boss').hp), [15, 17, 19, 22, 25, 25, 26], '藏家聲望：15／17／19／22／25（規格起點 14／15／17／19／20）');
+    eq([1, 3, 5, 6, 13, 15, 16, 23, 25, 26, 28, 31, 51].map(p => G(p, 'normal').hp), [14, 14, 14, 19, 19, 19, 23, 23, 23, 26, 26, 27, 28], '一般客人聲望：14／19／23／26（第 1–5／6–15／16–25／26 起；E3 每段 +1，S1b 是 13／18／22／25、規格起點 12／16／19／20），第 31 位起的補償照舊加在後面');
+    eq([4, 9, 14, 19, 24, 29].map(p => G(p, 'elite').hp), [14, 19, 19, 23, 23, 26], '菁英比照一般');
+    eq([5, 10, 15, 20, 25, 30, 35].map(p => G(p, 'boss').hp), [16, 18, 20, 23, 26, 26, 27], '藏家聲望：16／18／20／23／26（E3 每段 +1；規格起點 14／15／17／19／20）');
     { const VS0 = cl(VS); VS0.arc.hp = { normal: [[5, 12], [15, 16], [25, 19], [0, 20]], boss: [[5, 14], [10, 15], [15, 17], [20, 19], [0, 20]] };   // 表換回規格起點：讀的是快照裡那張表
       eq([[1, 'normal'], [6, 'normal'], [16, 'normal'], [26, 'normal'], [31, 'normal'], [5, 'boss'], [10, 'boss'], [25, 'boss']].map(([p, c]) => EN.trialGuest(K, p, c, 0, VS0).hp), [12, 16, 19, 20, 21, 14, 15, 20], '聲望表讀快照（換一張表＝換一組數字）'); }
     eq([1, 2, 3, 6, 10, 11, 15, 16, 20, 21, 25, 26, 35, 36].map(p => G(p, 'normal').atk), [0, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6], '一般客人品味：到第 15 位封頂 3、之後每 10 位 +1（現行每 5 位 +1）');
     eq([1, 2, 3, 6, 10, 11, 15, 16, 20, 21, 25, 26].map(p => G0(p, 'normal').atk), [0, 1, 2, 2, 2, 3, 3, 4, 4, 5, 5, 6], '沒給 v7：現行曲線（每 5 位 +1）');
     eq([5, 10, 15, 20, 30].map(p => G(p, 'boss').atk - G(p - 1, 'normal').atk), [1, 1, 1, 1, 1], '藏家品味 +1（加在封頂之後）');
-    eq([G(9, 'elite', 4).hp, G(10, 'boss', 5).hp, G(19, 'elite', 10).hp, G(20, 'boss', 10).hp], [21, 20, 28, 28], '試煉階級加的聲望在表之後（菁英第 4 階 +3、藏家第 5 階 +3、第 10 階再 +3）');
+    eq([G(9, 'elite', 4).hp, G(10, 'boss', 5).hp, G(19, 'elite', 10).hp, G(20, 'boss', 10).hp], [22, 21, 29, 29], '試煉階級加的聲望在表之後（菁英第 4 階 +3、藏家第 5 階 +3、第 10 階再 +3）');
     eq([G(19, 'elite', 9).atk - G(19, 'elite', 8).atk, G(18, 'normal', 11).atk - G(18, 'normal', 0).atk, G(20, 'boss', 9).atk - G(20, 'boss', 8).atk], [1, 1, 1], '試煉階級加的品味在封頂之後');
     const VNQ = cl(VS); VNQ.held = { fb: VS.held.fb };                                  // 出貨值帶 held.q 的蓋值（a2 的；#49 驗），這裡拿掉它只看 B1
     let same = 0, n = 0; for (let p = 1; p <= 60; p++) for (const t of [0, 3, 13]) { const a = EN.trialGuest(K, p, EN.classAt(p), t, VNQ), b = G0(p, null, t); n++; if (['def', 'planner', 'q', 'rho', 'beta', 'half', 'none', 'hit'].every(k => a[k] === b[k])) same++; }
@@ -8135,7 +8135,7 @@ section('47 v7 B3 上場五張從第 6 位（newRun 蓋過 lineupFrom、首趟�
     const noB1 = cl(v7Run('b1-off', 'a1,a2,a3,b2,b3').v7); noB1.held = { fb: noB1.held.fb }; let eqOld = 0; for (let p = 1; p <= 40; p++) if (J(EN.trialGuest(K, p, EN.classAt(p), 0, noB1)) === J(G0(p))) eqOld++;
     eq(eqOld, 40, 'b1 沒開的快照（不帶 held.q 蓋值）：逐位＝現行');
     const rg = EN.roundGuests(R, K); ok(rg.length === 5 && rg.every(x => { const g = G(x.pos, x.cls); return x.hp === g.hp && x.atk === g.atk; }), '來客條（roundGuests）＝v7 的數字');
-    const r2 = v7Run('b1-g', S1B); EN.jumpTo(r2, K, 8); const f = EN.startFight(r2, K, {}); eq([f.duel.e.hp, f.duel.e.max, f.duel.e.atk], [18, 18, 2], '第 8 位開打：他的聲望 18、品味 2');
+    const r2 = v7Run('b1-g', S1B); EN.jumpTo(r2, K, 8); const f = EN.startFight(r2, K, {}); eq([f.duel.e.hp, f.duel.e.max, f.duel.e.atk], [19, 19, 2], '第 8 位開打：他的聲望 19、品味 2');
     // 打贏回幾：照 v7.arc.heal（把一般客人改成 4 來驗；出貨值跟現行一樣 1／3／2）
     const heal = (Kx, v7, pos) => { const r = EN.newRun(Kx, { seedKey: 'b1-heal', runNo: 2, ace: 'hall', prologue: false, v7 }); EN.jumpTo(r, Kx, pos); for (const ch of EN.lineupPrep(r, Kx)) EN.choose(r, Kx, ch);
       r.maxHp = 40; r.hp = 20; const f = EN.startFight(r, Kx, {}); f.duel.p.hp = 9; f.duel.over = { win: true, by: 'hp' }; EN.finishFight(r, Kx); return r.hp - 9; };
