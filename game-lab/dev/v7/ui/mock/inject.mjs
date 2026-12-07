@@ -13,7 +13,10 @@ export const CSS = `
 .dl .v7bk .bk .at{position:absolute;left:0;top:0;background:#f0c75e;color:#111;font:700 11px/14px var(--dl-zh);padding:0 3px;letter-spacing:.04em}
 .dl .v7bk .bk .wd{display:block;height:17px;margin-top:3px;font:700 var(--bwf,12px)/17px var(--dl-zh);white-space:nowrap;color:#c9c9c9}
 .dl .v7bk .bk .wd.g{color:#74e08d}.dl .v7bk .bk .wd.r{color:#ff9087}
-.dl .v7bk .bk.cut .sq{background:none;box-shadow:none;border:1px dashed #9a9a9a}
+.dl .v7bk.tight .bk .wd{letter-spacing:0}
+.dl .v7bk .bk.cut{width:26px}
+.dl .v7bk .bk.cut .sq{width:26px;background:none;box-shadow:none;border:1px dashed #9a9a9a}
+.dl .v7bk .bk.cut .nm,.dl .v7bk .bk.cut .wd{font-size:11px;letter-spacing:0}
 .dl .v7bk .bk.cut .sq::before{display:none}
 .dl .v7bk .bk.cut .nm{color:#b5b5b5;text-decoration:line-through}
 .dl .slot.e.v7b .who .z{color:#444}
@@ -131,8 +134,9 @@ export function install(css) {
     o = o || {};
     const el = document.querySelector('.dl-t .slot.e'); if (!el) return null;
     const v = view(), list = o.list || v.eBacks || [], sel = o.sel === undefined ? openSel() : o.sel;
-    const scv = el.getBoundingClientRect().width, cols = Math.max(3, list.length + (o.cut ? 1 : 0)), gap = 3, pad = 3;
-    const s = Math.floor((scv - pad * 2 - gap * (cols - 1)) / cols);
+    // 被拿掉的那張（碳纖維刷）不佔一整欄：固定 26px 寬的虛線框，三張真的色背照舊平分剩下的寬（375×548：35px；不然四欄各 32px，底下三個字的詞會黏在一起）
+    const scv = el.getBoundingClientRect().width, cols = Math.max(3, list.length), gap = 3, pad = 3, cutW = o.cut ? 26 : 0;
+    const s = Math.floor((scv - pad * 2 - gap * (cols - 1) - (cutW ? cutW + gap : 0)) / cols);
     el.className = 'slot e pre v7b' + (o.layout === 'rows' ? ' rows' : '');
     const one = (b, k) => {
       const w = o.words ? (o.words[k] ? { t: o.words[k][0], k: o.words[k][1] || 'z' } : null) : wordOf(sel, b);
@@ -140,8 +144,8 @@ export function install(css) {
     };
     const cut = o.cut ? `<span class="bk cut" data-a="${o.cut.a}"><span class="sq"><span class="nm">${ZH[o.cut.a]}</span></span><span class="wd">${UI7.cut}</span></span>` : '';
     const lab = UI7.backs[list.length] || '';
-    const fz = o.layout === 'rows' ? [scv >= 150 ? 16 : 14, scv >= 150 ? 14 : 13] : [s >= 50 ? 14 : s >= 44 ? 13 : s >= 34 ? 12 : 11, s >= 44 ? 13 : s >= 34 ? 12 : 11];
-    el.innerHTML = `<span class="v7bk" role="group" aria-label="他${lab}" style="--bks:${s}px;--bkg:${gap}px;--bkf:${fz[0]}px;--bwf:${fz[1]}px">${list.map(one).join('')}${cut}</span>`
+    const fz = o.layout === 'rows' ? [scv >= 150 ? 16 : 14, scv >= 150 ? 14 : 13] : [s >= 50 ? 14 : s >= 44 ? 13 : s >= 34 ? 12 : 11, s >= 44 ? 13 : s >= 38 ? 12 : 11];
+    el.innerHTML = `<span class="v7bk${s < 38 ? ' tight' : ''}" role="group" aria-label="他${lab}" style="--bks:${s}px;--bkg:${gap}px;--bkf:${fz[0]}px;--bwf:${fz[1]}px">${list.map(one).join('')}${cut}</span>`
       + (o.stamp ? `<span class="v7st">${esc(o.stamp)}</span>` : '')
       + `<div class="who">他・<span class="z">${lab}</span></div>`;
     return { s, n: list.length };
