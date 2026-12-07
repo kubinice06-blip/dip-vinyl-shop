@@ -108,7 +108,7 @@ const V7CLS = () => [...document.querySelectorAll('*')].filter(e => e.classList 
 async function walk(browser, o) {
   const { ctx, page } = await newPage(browser, o.w, o.h);
   const q = Q(o.v7 || o.save || o.fresh ? '' : '&v7=0', o.seed);                // 不帶 ?fast=1：它會強制「揭曉後自動換手」；要快用存檔的 fastAnim（o.fast）。o.save（改版前存下的檔）＝連 &v7=0 都不帶
-  const R = { ok: false, why: '', issues: [], sigs: [], hands: 0, duels: 0, holds: 0, restTaps: 0, restSeen: 0, backsChecked: 0, order: [], carry: null, lu: [], bought: [], loot: [], maxPos: 0, shots: 0, tips: 0, ace: 0, wordsSeen: {}, died: false, v7cls: 0, t0: Date.now() };
+  const R = { ok: false, why: '', issues: [], sigs: [], cx: {}, hands: 0, duels: 0, holds: 0, restTaps: 0, restSeen: 0, backsChecked: 0, order: [], carry: null, lu: [], bought: [], loot: [], maxPos: 0, shots: 0, tips: 0, ace: 0, wordsSeen: {}, died: false, v7cls: 0, t0: Date.now() };
   const issue = (where, what) => { if (R.issues.length < 40) R.issues.push(where + '：' + what); };
   const where = async () => C(page, () => { const r = window.__lab && window.__lab.run, d = window.__lab && window.__lab.rawDuel && window.__lab.rawDuel(); return '第 ' + (r ? r.pos : '?') + ' 位' + (d && !d.over ? '第 ' + d.n + ' 手' : ''); }).catch(() => '?');
   // 每個站點：壞字、audit、（舊規則）v7 的 class、簽章、截圖
@@ -404,8 +404,10 @@ async function walk(browser, o) {
         if (res === 'hold') {
           R.holds++;
           await sleep(1300);                                            // 不點：1.3 秒後還停在同一手
-          const h = await C(page, () => { const D = window.DipLabDuel; return { w: D.api().waiting(), n: (D.api().view() || {}).n, out: document.querySelectorAll('.dl-p .tiles .tile.v7out').length, call: !!document.querySelector('.dl [data-tut=result]') }; });
+          const h = await C(page, () => { const D = window.DipLabDuel, c = document.querySelector('.dl .callout'); return { w: D.api().waiting(), n: (D.api().view() || {}).n, out: document.querySelectorAll('.dl-p .tiles .tile.v7out').length, call: !!document.querySelector('.dl [data-tut=result]'),
+            x: c ? (c.classList.contains('v7x') ? 'v7x' : c.classList.contains('v7x1') ? 'v7x1' : '') : '', notes: c ? c.querySelectorAll('.l2 .note, .l2 .nt, .l2 small').length : 0 }; });
           if (!h.w) issue(W, '揭曉後沒有停住等點（1.3 秒後自己換手了）');
+          if (h.x) R.cx[h.x] = (R.cx[h.x] || 0) + 1;                      // 結果框壓成一行（.v7x1）／補充句整行收掉（.v7x）的手數
           await station('揭曉停住');
           const pt = await C(page, () => { const b = document.querySelector('.dl .dl-t').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height * 0.3 }; });
           await page.touchscreen.tap(pt.x, pt.y);
@@ -445,7 +447,7 @@ async function walk(browser, o) {
 
 const sumTxt = R => `走到第 ${R.maxPos} 位、${R.duels} 場 ${R.hands} 手、揭曉停住 ${R.holds} 次、色背逐手檢查 ${R.backsChecked} 次、有牌休息的手 ${R.restSeen}（真的點休息中的牌 ${R.restTaps} 次）、王牌發動 ${R.ace} 次、小提示 ${R.tips} 次；`
   + `開局面板 ${J(R.order)}；帶一件 ${R.carry ? R.carry.pick + '（三選一 ' + J(R.carry.rows) + '；身上 ' + J(R.carry.run) + '）' : '沒有'}；上場 ${J(R.lu)}；買 ${J(R.bought)}；領獎 ${J(R.loot.map(l => l.pos + ':' + l.mode + (l.picked ? '✓' : '')))}；`
-  + `色背的詞 ${J(R.wordsSeen)}；console／pageerror ${R.errN}${R.errN ? ' ' + J(R.errs) : ''}；問題 ${R.issues.length}${R.issues.length ? '：' + R.issues.slice(0, 8).join('｜') : ''}；${Math.round(R.ms / 1000)} 秒${R.why ? '；' + R.why : ''}`;
+  + `色背的詞 ${J(R.wordsSeen)}；結果框壓縮 ${J(R.cx)}；console／pageerror ${R.errN}${R.errN ? ' ' + J(R.errs) : ''}；問題 ${R.issues.length}${R.issues.length ? '：' + R.issues.slice(0, 8).join('｜') : ''}；${Math.round(R.ms / 1000)} 秒${R.why ? '；' + R.why : ''}`;
 
 const browser = await launch();
 if (SHOT) fs.mkdirSync(SHOT, { recursive: true });
