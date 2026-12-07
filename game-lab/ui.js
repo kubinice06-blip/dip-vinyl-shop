@@ -3649,13 +3649,22 @@
     if (enter) ghostPanel({ hold: !!o.prewalked });
     go('duel', { res: res, enemyId: res.enemyId, enter: enter, quick: !!o.quick && !res.resumed, tutorial: tutOn, prewalked: !!o.prewalked && !res.resumed });
   }
+  // v7 畫面第二段：第一次有牌休息的老闆小提示（duel.js 只在有休息表的場送 tip_rest）。字＝C.v7.ui.tipRest 代入這一場休息幾手（view().restN：照這一場的快照，不照 content 現在的數字），
+  //   併進 C.coachTips.tip_rest（tutorial.js 照 C.coachTips 找字；tip_gearDebuff 的先例）。沒有休息表的場不會走到這裡
+  function v7TipRest(p) {
+    var d = p && p.res && p.res.duel, v = null, t = C.v7 && C.v7.ui && C.v7.ui.tipRest;
+    try { v = d ? E.view(d) : null; } catch (_) { v = null; }
+    if (!t || !v || !Array.isArray(v.rest)) return;
+    if (!C.coachTips) C.coachTips = {};
+    C.coachTips.tip_rest = fill(t, { n: v.restN });
+  }
   function duelHooks(p) {
     var T = TUT(), tut = null;
     if (p.tutorial && canTutorial()) { try { tut = T.duelHooks(); } catch (e) { console.error(e); tut = null; } }
     return {
       stage: UI.stage,
       cardInfo: function (c, o) { return info(c, o); },
-      hint: function (id, targets) { if (UI.tutReplay || !T || !T.hintHook) return; try { T.hintHook(id, targets); } catch (e) { console.error(e); } },
+      hint: function (id, targets) { if (UI.tutReplay || !T || !T.hintHook) return; if (id === 'tip_rest') v7TipRest(p); try { T.hintHook(id, targets); } catch (e) { console.error(e); } },
       // autoNext（11-17）：false＝揭曉後停住等點（真玩家預設）；?fast=1、__lab.duelLab 的測試對決（沒給 start({hold:true})）照現行時序
       settings: function () { var lab = UI.duelLab && p.res && UI.duelLab.duel === p.res.duel && !UI.duelLab.hold; return { fastAnim: !!save.settings.fastAnim || FAST, autoNext: !!save.settings.autoNext || FAST || !!lab }; },
       onEvent: function () {},

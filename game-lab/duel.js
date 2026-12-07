@@ -101,6 +101,7 @@
   const STACK_DX = 0.3;   // 疊著（店主 17:1x：不要扇形，水平直線像舊版新接龍）：同一條線上每張往右錯開 3 成寬，不轉角、不成弧形
   const OPEN_MIN = 0.22;   // 打開一張時寬度不夠：其他疊著的牌露出來的那一條先收窄（3 成 → 最窄 22%），還不夠才把所有封面一起縮小（sizeBoard）
   const OPEN_GAP = 4;      // 打開那張跟右邊那疊之間留的縫
+  const REST_WIDE = 36;    // v7 休息籤：每張露出的寬 ≥36 px＝橫籤「休息 n」，不到＝兩行小籤（dev/v7/ui/PLAN.md 裁定 11）
   const ACE_GAP = 12;      // v6（店主 11-30「王牌移到右側獨立位子，其他牌平均放在剩下的空位」）：王牌一格固定在手牌區最右、跟左邊那組隔開這麼寬
   const MIN_STRIP = 24;     // v6 多拿牌：疊著每張至少露出這麼寬（點得到）；放不下才縮封面
   const LIFT = 6, POP_GAP = 4;   // 打開那張浮起 6 px；屬性鈕在它上面 4 px（屬性鈕往上蓋「你」那一列，不能再高：390／375 會蓋到相剋圖例的「硬」）
@@ -312,6 +313,13 @@
     //   點他名字的小框、王牌能力框縮窄。序章那一場、切磋、?v7=0＝沒有快照＝false：下面每一處都走原本那條路，一個元素都不建、一個 class 都不加
     const V7 = !!(duel && typeof E.v7On === 'function' && E.v7On(duel, 'a1'));
     const U7 = (V7 && content.v7 && content.v7.ui) || {};
+    // v7 畫面第二段（PLAN §1-c、d、e；裁定 36）：兩個判斷跟 V7（a1）分開，?v7=b2,b3 這種只開一部分的場也要對。
+    //   REST＝這一場有休息表（上場五張＋b2：view().rest 是陣列）：休息中的牌壓暗＋休息籤、點了抖一下、揭曉時丟出去那張留空位（.v7out）、不補牌。根節點 .dl.v7r
+    //   SNAP＝這一場有 v7 快照：結果句（有線索才「讀對了。」、他想抓你上一手那兩句）、大場面的章、結果框放不下先壓一行再收補充句
+    //   沒有快照的場（序章、切磋、?v7=0）兩個都是 false：下面每一處都走原本那條路
+    const REST = !!(duel && Array.isArray(view().rest));
+    const SNAP = !!(duel && duel.v7 && duel.v7.rules);
+    const UR = ((REST || SNAP) && content.v7 && content.v7.ui) || {};
     const S = {
       v: view(), phase: 'choose', sel: null, busy: false, destroyed: false, speed: 1,
       anims: new Set(), timers: new Set(), infoOpen: 0, held: 0, table: null, flash: null, triForce: null,
@@ -507,6 +515,7 @@
     const root = document.createElement('div');
     root.className = 'dl';
     if (V7) root.classList.add('v7');
+    if (REST) root.classList.add('v7r');
     root.dataset.phase = 'choose';
     root.setAttribute('role', 'application');
     root.setAttribute('aria-label', '品味對決');
@@ -1149,9 +1158,15 @@
       // 第 I 波 I-3b：唱片醫生重壓過的（view.hand 那張帶 pressed＝壓的那軸）＝封面右上角小「壓」
       const pzT = !isAce && c.pressed ? String((((content.waveC || {}).ui) || {}).mkPressTag || '') : '';
       if (pzT) { if (!V7) wm.html += `<span class="pz" aria-hidden="true">${esc(pzT)}</span>`; wm.aria += '・' + pzT; }   // v7：「壓」掛在小標下面（chipHTML）
-      return `<div class="tile${isAce ? ' ace' + encCls(v) : ''}${wm.cls}" data-tut="${isAce ? 'hand-ace' : 'hand-' + i}" data-card="${esc(c.id)}" data-i="${i}">`
-        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick" aria-label="${esc((isAce ? '王牌：' : '') + title(c) + ea + wm.aria)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${V7 && !isAce ? chipHTML(c, pzT) : ''}</div>`;
+      // v7 休息（REST）：這一格還要休息幾手（0＝可以出）。休息中＝.v7rest（封面壓暗、不畫斜紋）＋休息籤＋aria-disabled，讀屏字接「，休息 n 手」；位置不動、不收起來
+      const rn = REST && !isAce ? restAt(v, i) : 0;
+      const ra = rn > 0 ? '，' + fillT(UR.rest || '', { n: rn }) : '';
+      return `<div class="tile${isAce ? ' ace' + encCls(v) : ''}${wm.cls}${rn > 0 ? ' v7rest' : ''}" data-tut="${isAce ? 'hand-ace' : 'hand-' + i}" data-card="${esc(c.id)}" data-i="${i}">`
+        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '王牌：' : '') + title(c) + ea + wm.aria + ra)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${V7 && !isAce ? chipHTML(c, pzT) : ''}${rn > 0 ? restTagHTML(rn) : ''}</div>`;
     }
+    // v7 休息籤（裁定 11）：「休息」＋還要休息幾手。兩種樣子由 layoutHand 照每張露出的寬決定（≥36＝貼封面下緣的橫籤 .h；不到＝左下兩行小籤）；讀屏字在封面那顆鈕
+    const restAt = (v, i) => { const R = v && v.rest; return Array.isArray(R) ? Math.max(0, R[i] | 0) : 0; };
+    function restTagHTML(n) { return `<span class="v7r" aria-hidden="true"><i class="a">${esc(UR.restTag || '')}</i><b class="n">${n}</b></span>`; }
     // v7 手牌小標（PLAN §1-a、h、m；裁定 8、10、14）：每張非王牌的牌一顆，貼封面左上角（打開一張後右邊那疊露的是右緣＝換到右上，layoutHand 給 .r）。
     //   兩行：上＝主打色全名（屬性色底白字）、下＝那一軸的星數（白底黑字；6 星＝整格屬性色實心，不用金色）。
     //   聽膩＝星數旁紅字「−n」（主打軸被扣的那張才寫：星數已經是扣過的）；再出一次就膩＝一顆黃點；唱片醫生壓過＝下面多掛一格「壓」。讀屏字在封面那顆鈕的 aria-label，小標 aria-hidden
@@ -1365,9 +1380,15 @@
         t.style.zIndex = String(p.z);
         t.classList.toggle('up', !!p.up);
       });
-      if (V7) {   // v7 小標跟著露出的那一側（裁定 9）：王牌獨立一格的排法，打開第 k 張之後它右邊那幾張改成露右緣（slotGeom 的疊放順序）＝小標換到右上
+      if (V7 || REST) {   // v7 小標跟著露出的那一側（裁定 9）：王牌獨立一格的排法，打開第 k 張之後它右邊那幾張改成露右緣（slotGeom 的疊放順序）＝小標換到右上
         const m = hasAce ? n - 1 : n, flip = aceSlotOn() && open && openIdx < m;
-        tiles.forEach((t, k) => { const ch = t.querySelector('.v7c'); if (ch) ch.classList.toggle('r', flip && k > openIdx && k < m); });
+        if (V7) tiles.forEach((t, k) => { const ch = t.querySelector('.v7c'); if (ch) ch.classList.toggle('r', flip && k > openIdx && k < m); });
+        if (REST) {   // 休息籤（裁定 11）：每張露出的寬 ≥36＝橫籤（寬＝露出的那一條）；不到 36（六張手牌）＝兩行小籤。露右緣的那一疊跟小標一樣換到右邊
+          //   露出的寬照真的排出來的位置量（相鄰兩張的 x 差裡最小的那個；g.dx 是四捨五入過的，375 寬五張時 41.75 → 位置差有 41 也有 42）
+          let strip = g.F; for (let k = 0; k + 1 < n; k++) strip = Math.min(strip, pos[k + 1].x - pos[k].x);
+          strip = Math.max(0, Math.floor(strip)); const wide = strip >= REST_WIDE;
+          tiles.forEach((t, k) => { const rt = t.querySelector('.v7r'); if (!rt) return; rt.classList.toggle('h', wide); rt.style.width = wide ? strip + 'px' : ''; rt.classList.toggle('r', flip && k > openIdx && k < m); });
+        }
       }
       // 屬性鈕：打開那張正上方（往上蓋到「你」那一列——.dl.hopen 讓你那一塊疊在牌桌上面；讓開或藏起那一列的東西見 placeChips）
       if (open && !els.abpop.hidden) placeChips(pos[openIdx], W);
@@ -1524,6 +1545,7 @@
       const i = idxOfTile(tl);
       if (i === 'ace' && apexMode()) { if (!apexTap()) bumpEl(cv); return; }   // 頂點卡試做：輔助卡格＝開／收能力框（不跳屬性鈕、不能拿來比星）
       if (i === 'ace' && encGhost(S.v)) { if (S.sel) closeHand(true); encTip(tl); bumpEl(cv); return; }   // 第 I 波翻面：丟出去在等條件的王牌格＝說明那句（不能丟）
+      if (REST && i !== 'ace' && restAt(S.v, i) > 0) { restShake(tl); return; }   // v7 休息中的牌：不打開、不出屬性鈕，整張抖一下（不等引擎回不合法；打開著的別張照樣開著）
       if (S.sel && S.sel.i === i) {
         const o = S.openTap;      // 雙擊的第二下（同一點 320 ms 內）：剛打開就又收回不算（RV11-5 的同一件事）
         if (o && o.i === i && ev && ev.detail && performance.now() - o.t < DBL_MS && Math.hypot(ev.clientX - o.x, ev.clientY - o.y) < DBL_PX) return;
@@ -1533,6 +1555,17 @@
       const at = ev && ev.detail ? { x: ev.clientX, y: ev.clientY } : null;
       if (!liftCard(i, at)) { if (!(tut && typeof tut.quiet === 'function' && tut.quiet())) bumpEl(cv); return; }   // 教學說「當沒點到」的那一下不抖（V5 F2）
       S.openTap = at ? { i, x: at.x, y: at.y, t: performance.now() } : null;
+    }
+    // v7 休息中的牌被點：整張左右抖一下（fx.js shake；牌本身的 transform 是位置，所以抖的是裡面每一塊：封面、小標、休息籤）。減少動態＝籤閃一下。
+    //   .v7shk 掛 420 ms（e2e 認這個 class）
+    function restShake(tl) {
+      if (!tl) return;
+      const f = Fx(), tag = tl.querySelector('.v7r');
+      tl.classList.add('v7shk'); clearTimeout(tl._shk); tl._shk = later(() => tl.classList.remove('v7shk'), 420);
+      if (rm()) { if (tag) A(tag, [{ opacity: 1 }, { opacity: .25 }, { opacity: 1 }], { duration: 260 }); }
+      else if (f && f.shake) [...tl.children].forEach(el => { try { f.shake(el, 2, 160); } catch (_) {} });
+      else bumpEl(tl.querySelector('.cvw'));
+      log('rest:tap:' + tl.dataset.i);
     }
     // 屬性鈕之間的縫：觸控校正會把 click 吸到最近那顆（座標也跟著改），pointerdown 的座標是手指真正的位置。
     //   那一下按在兩顆中間的縫裡＝不做事（RV11-2）。縫本身不掛 click 監聽：掛了它就變成校正的候選，鈕的內緣 2–6 px 反而被它吸走（V5 F5）
@@ -1889,7 +1922,9 @@
       S.table = { e: { card: cl.eCard, attr: cl.eAttr, star: cl.eStar, ace: !!cl.eAce, hidden: true }, p: { card: cl.pCard, attr: cl.pAttr, star: cl.pStar, ace: !!cl.ace }, dim: false };
       S.lpFade = true;                                   // 上一手小列變淡、籤藏起：牌桌兩格才是這一手
       renderTable(v0);
-      if (tileEl) tileEl.classList.add('gone');
+      // v7 休息的場（REST）：丟出去的那張留在原格（.v7out：看不到、照樣算一張），其餘的牌揭曉停住時一張都不動（裁定 12）；
+      //   休息表在「點一下繼續」之後才套（這一手結束 renderHand(v1) 時它在原地變成休息）。王牌不休息，照舊 .gone
+      if (tileEl) tileEl.classList.add(REST && sel.i !== 'ace' ? 'v7out' : 'gone');
       renderPop(); layoutHand(true);
       renderRec(v0, 1);
       fly(els.sp.querySelector('.cv'), srcP, 260); fadeIn(els.sp.querySelector('.who'), 260);
@@ -1987,6 +2022,8 @@
       holdSleeve('p', null);
       if ((v.n | 0) >= (v.maxRounds || 6)) hint('tip_rounds', ['rounds']);
       if (lpHas() && !els.lp.hidden) hint('tip_lastplay', ['lastplay']);   // 一次性：上一手兩張留在上面、點得開（教學中不出，由 tutorial.js queueTip 擋）
+      // v7 第一次有牌休息＝老闆一次性小提示（裁定 31；字由 ui.js 把 C.v7.ui.tipRest 代入這一場休息幾手、併進 C.coachTips.tip_rest），指著剛休息的那張（還要休息最久的那格）
+      if (REST && !v.over && Array.isArray(v.rest)) { let bi = -1; v.rest.forEach((x, i) => { if ((x | 0) > 0 && (bi < 0 || (x | 0) > (v.rest[bi] | 0))) bi = i; }); if (bi >= 0) hint('tip_rest', ['card-' + bi]); }
       const hk = v.hint && !v.over ? v.hint.kind : null;                       // 11-17 提示分級：第一次半指／不露
       if (hk === 'half') hint('tip_half', ['e-hint']); else if (hk === 'none') hint('tip_none', ['e-hint']);
       // v6 第 3 段輔助牌：第一次帶拿牌型／封色型王牌開打＝老闆一次性小提示（越早發動越划算／下一手他就出不了）

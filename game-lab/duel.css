@@ -530,3 +530,23 @@
 /* 矮盤面放不進他的聲望條到提示框之間時的精簡版（duel.js apexTop7）：註腳「王牌不比星。」收掉、內距縮小；不能發動的原因（.full）不收 */
 .dl .apx-box.v7n.v7s{padding:4px 10px 6px}
 .dl .apx-box.v7n.v7s .ft small:not(.full){display:none}
+
+/* ==================================================================================================================
+   v7 畫面第二段（dev/v7/ui/PLAN.md §1-c、d、e；BUILD.md）：休息與結果。
+   休息的樣式全部掛 .dl.v7r（duel.js 的 REST＝view().rest 是陣列），不掛 .dl.v7：只開一部分規則（?v7=b2,b3）的場也有樣式（裁定 36）。
+   ================================================================================================================== */
+/* ---- 揭曉停住時丟出去的那張：留在原格、看不到（其餘的牌一張都不動；裁定 12） ---- */
+.dl.v7r .tile.v7out{visibility:hidden}
+/* ---- 休息中的牌（裁定 11）：封面壓暗（灰階＋亮度一半；不墊白、不調透明度，淺色封面也看得出來）；小標不變淡；斜紋不畫（壓暗＋斜紋會糊成一片） ---- */
+.dl.v7r .tile.v7rest .cv{-webkit-filter:grayscale(1) brightness(.5);filter:grayscale(1) brightness(.5)}
+.dl.v7r .tile.v7rest .sk{display:none!important}
+.dl.v7r .tile.v7rest .cvw{cursor:default}
+/* ---- 休息籤：預設＝兩行小籤（24×29，貼封面左下；六張手牌每張露不到 36px 時）；.h＝橫籤（貼封面下緣一整條，寬由 duel.js layoutHand 給；#3d3d3d 上白字對比 10.9）；.r＝露右緣的那一疊換到右邊 ---- */
+.dl.v7r .tile .v7r{position:absolute;left:0;bottom:0;z-index:2;width:24px;pointer-events:none;text-align:center;box-shadow:0 0 0 1px #fff}
+.dl.v7r .tile .v7r.r{left:auto;right:0}
+.dl.v7r .tile .v7r i,.dl.v7r .tile .v7r b{font-style:normal}
+.dl.v7r .tile .v7r .a{display:block;font:700 11px/14px var(--dl-zh);color:#fff;background:#5c5c5c}
+.dl.v7r .tile .v7r .n{display:block;height:15px;background:#fff;color:#444;font:900 14px/15px var(--dl-mono)}
+.dl.v7r .tile .v7r.h{box-shadow:none;background:#3d3d3d;color:#fff;height:16px;white-space:nowrap;overflow:hidden;letter-spacing:.02em}
+.dl.v7r .tile .v7r.h .a{display:inline;background:none;font:700 11px/16px var(--dl-zh)}
+.dl.v7r .tile .v7r.h .n{display:inline;height:auto;background:none;color:#fff;font:900 12px/16px var(--dl-mono);margin-left:3px}
