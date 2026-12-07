@@ -26,7 +26,7 @@
 - [x] g 碳纖維刷拿掉的那張
 - [x] a／h／m 手牌小標（兩行全名＋星、6 星實心、聽膩／快膩／壓過併進小標、斜紋留著）
 - [x] e2e：`V0`、`V0b`、`V1`、`V2`、`V2b`、`V3`、`V4`、`V4b`、`V6`、`V10`、`V11`、`V12`（手牌那一半）
-- [ ] 收尾：必跑驗證全過、真畫面截圖
+- [x] 收尾：必跑驗證全過、真畫面截圖（紀錄在最下面「驗證紀錄」與「第一段的真畫面截圖」）
 
 第一段沒做、留給後面的：
 
@@ -108,3 +108,27 @@
 | 引擎小補後 | `node game-lab/test/tutorial.test.mjs` | 505169 passed, 0 failed |
 | 引擎小補後 | `node game-lab/tools/check-content.mjs`、`node game-lab/tools/lint-copy.mjs` | 都過（新句 2572） |
 | 引擎小補後 | `bash game-lab/dev/v7/build/t8.sh` | 過（n=60，sha256 53bc66ec…） |
+| 第一段收尾（提交 `2445cd81b`；`duel.js`／`duel.css`／`engine.js`／`content.js` 跟 `c53da3aaf` 相同） | `LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-v7.mjs`（V0、V0b、V1、V2、V2b、V3、V4、V4b、V6、V10、V11、V12 × 兩個尺寸） | 24/24 通過；V0 逐像素有底圖、兩個尺寸沒開牌差 0、打開一張差 0；V2 兩個種子共 10 張 |
+| 第一段收尾 | `e2e-duel.mjs`（兩個尺寸） | 121/121 PASS |
+| 第一段收尾 | `e2e-lineup.mjs`（兩個尺寸） | 28/28 通過 |
+| 第一段收尾 | `node game-lab/test/engine.test.mjs`（全部 57 節） | 3078001 passed, 0 failed |
+| 第一段收尾 | `node game-lab/test/tutorial.test.mjs` | 505169 passed, 0 failed |
+| 第一段收尾 | `node game-lab/tools/check-content.mjs`、`node game-lab/tools/lint-copy.mjs` | 都過（句子 2688、新句 2572；`LINES-REVIEW.md` 沒有變） |
+| 第一段收尾 | `bash game-lab/dev/v7/build/t8.sh` | 過（n=60，基準 6ea4269af1f4，sha256 53bc66ec…） |
+
+這一段沒動來客畫面與開局，所以沒跑 `e2e-loot`／`e2e-gear`／`e2e-market`／`e2e-stall`／`e2e-apex`／`e2e-prologue`／`e2e-intro`
+（`seedRun` 預設改成 `v7:false` 會影響到它們種出來的那一趟：以前是「v7 的引擎＋舊畫面」，現在是舊規則；第三、四段開工前先各跑一遍當底）。
+
+## 第一段的真畫面截圖
+
+真的畫面（不是注入的假畫面）、Chromium、deviceScaleFactor 1。在暫存目錄、不進 repo；容器重啟就沒了，要重拍照 `e2e-v7.mjs` 的 `toDuel` 進場再截。
+`/tmp/claude-0/s/913273823859/scratchpad/v7/ui/real/`，兩個尺寸各六張（`real-375x548-*.png`、`real-390x664-*.png`）：
+
+| 檔名尾 | 畫面 | 看過的結果 |
+|---|---|---|
+| `-1-backs` | 第 7 位開場：三欄色背（冷門／硬蕊／王牌硬蕊）、「他・手上三張」、手牌小標兩行 | 收掉的四樣都不在；名字後面有「▾」 |
+| `-2-open` | 打開經典 5：被剋（紅）／剋 −6（綠）／剋不動（紅） | 詞不相碰、都在他那格裡 |
+| `-3-acebox` | 打開王牌：能力框縮窄 | 不蓋色背、「發動」整顆在框裡 |
+| `-4-namepop` | 點名字的小框 | 往上開、不蓋色背 |
+| `-5-six-cut` | 手牌六張＋碳纖維刷拿掉的那張（虛線框、「拿掉」） | 六張小標都看得到；三欄跟著縮 |
+| `-6-wear-six` | 快膩黃點、聽膩「−1」＋「壓」、6 星實心 | 併進小標、封面上沒有舊記號 |
