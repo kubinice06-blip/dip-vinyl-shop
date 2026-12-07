@@ -3596,7 +3596,22 @@
       readWhy: '他想抓你上一手。',
       bigTurn: '翻盤',
       bigSaw: '看穿',
-      bigAce: '打穿王牌'
+      bigAce: '打穿王牌',
+      // ↓ S2 畫面第三段（PLAN §1-i、§1-j（c））：來客畫面與包包。nightMain＝來客頭像下的主打色（{a}＝經典／冷門／硬蕊；a3 的一趟）、guestMain＝來客資料卡那一行（取代原本的「常出：」）；
+      //   luRow／luSwap／luLocked＝來客畫面「這一輪上場」那一列（b3 的一趟：換輪那一刻右端「換」、一輪中途同一個位置「已定」）、luSwapAria／luLockedAria＝整列讀屏字的後半；
+      //   counterNew／counterNewAria＝底欄「櫃檯到貨」小籤（c2 的一趟；第 2 輪起這一輪還沒開過櫃檯才亮）；
+      //   majorSwap／relicMajorNote＝「先賣一件」那張單子撞主修時的小標與小字（c1 的一趟：加星的那幾件一次只能帶一件；relic 的字，鍵名帶 relic 是 lint-copy 的規定）
+      nightMain: '主打{a}',
+      guestMain: '主打：{attr}',
+      luRow: '這一輪上場',
+      luSwap: '換',
+      luSwapAria: '點了可以換',
+      luLocked: '已定',
+      luLockedAria: '這一輪已經定了',
+      counterNew: '櫃檯到貨',
+      counterNewAria: '櫃檯到新貨了，去看看',
+      majorSwap: '換主修',
+      relicMajorNote: '加星的配件一次只能帶一件。'
     },
     relics: {
       fx: {

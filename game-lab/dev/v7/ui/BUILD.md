@@ -66,9 +66,34 @@
 - `tipRest` 寫「丟過的唱片」、`restRule`（RULINGS 3）寫「放過的唱片」，兩句動詞不一樣。兩句都照裁定的原文沒動，要不要統一給主線定。
 - `index.html` 的 `?v=` 照舊沒跳號（同第一段）。
 
-### 第三段　來客畫面與包包（PLAN §1 i、h 其餘）
+### 第三段　來客畫面與包包（PLAN §1 i、h 其餘；§5 的 9、10）
 
-（還沒開始）
+前置：
+
+- [x] 第三段的新字 11 把進 `C.v7.ui`（`nightMain`、`guestMain`、`luRow`、`luSwap`、`luSwapAria`、`luLocked`、`luLockedAria`、`counterNew`、`counterNewAria`、`majorSwap`、`relicMajorNote`）、`check-content` 白名單同步＋三條檢查
+
+畫面（i　來客畫面）：
+
+- [ ] 來客頭像下「主打○○」（`.v7m`；a3）、來客資料卡「主打：」（`guestMain`）
+- [ ] 上場列 `.lb-lurow.v7`：「這一輪上場」＋五張＋「換」／「已定」（b3）；換輪不自己跳面板、按「下一位」照列上送出；另外三個強制開面板的地方照列上送
+- [ ] 上場面板頂排的全名小籤（`.v7m`）
+- [ ] 「櫃檯到貨」小籤（c2；亮的時機照 PLAN 裁定 33；`save.seen.counterAt`）
+- [ ] 規則句用 v7 版（`luRule`、`wearRule`、`restRule`）
+
+畫面（h　包包、戰利品、櫃檯箱子）：
+
+- [ ] 星數改讀 `E.v7Card`（包包、上場面板、戰利品、櫃檯箱子）＋ 6 星實心 `.s6`
+- [ ] 「壓」只在 `press` 才掛（`keep` 不掛）
+
+配件：
+
+- [ ] 名字與說明全面改讀 `E.relicInfo(C, id, run.v7)`（配件面板、櫃檯抽屜、攤位、領獎、試玩面板）
+- [ ] 拿配件改問 `E.relicNeed`（撞主修＝「換主修」）
+
+測試與收尾：
+
+- [ ] e2e：`V12`（包包、戰利品、櫃檯箱子那一半）、`V13`、`V13b`、`V13c`、`V13d`、`V13e`、`V13f`
+- [ ] 收尾：必跑驗證全過、真畫面截圖
 
 ### 第四段　開局、規則卡、試玩（PLAN §1 j、k、l）
 
