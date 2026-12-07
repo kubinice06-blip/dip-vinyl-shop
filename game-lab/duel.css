@@ -561,3 +561,7 @@
 .dl .dl-t .v7big{position:absolute;z-index:8;font:900 14px/17px var(--dl-zh);letter-spacing:.1em;color:#c11628;background:#fff;border:1.5px solid #c11628;padding:0 3px 0 5px;white-space:nowrap;pointer-events:none;transform:rotate(-2deg);transform-origin:50% 50%}
 .dl .dl-t .v7big.s{line-height:14px;transform:none}
 .dl .callout .v7sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* 章的字給讀屏（接在結果框的 aria-live 後面） */
+/* ---- 老闆第一次講色背那句（畫面第四段 k；裁定 22）：他那格三張封套外面一圈 2px 金框（#f0c75e），閃三下（每下 1.2 s、不透明 1→.35→1）後留著，丟第一手才收。
+   框畫在 .v7bk 的 ::before（往外 3px；不吃點擊、不動版面）；重畫時 --ptd 是負的 delay（接著閃，不從頭來）。減少動態＝不閃，框照有 ---- */
+.dl .slot.e.v7b .v7bk.pt::before{content:'';position:absolute;left:-3px;right:-3px;top:-3px;bottom:-3px;border:2px solid #f0c75e;pointer-events:none;z-index:2;-webkit-animation:dlBlink 1.2s ease-in-out var(--ptd,0ms) 3;animation:dlBlink 1.2s ease-in-out var(--ptd,0ms) 3}
+@media (prefers-reduced-motion:reduce){.dl .slot.e.v7b .v7bk.pt::before{-webkit-animation:none;animation:none}}

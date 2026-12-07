@@ -40,7 +40,7 @@
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot, marketOpen } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot, marketOpen, prologueToDuel } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.V7_ONLY || '').split(',').filter(Boolean);
@@ -54,7 +54,7 @@ const ZH = { c: '經典', o: '冷門', h: '硬蕊' };
 
 // 一次性老闆小提示全部記成看過（不要蓋住要量的東西）
 const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest'];
-const seenAll = extra => Object.assign({ night: true, apexPick: true, lineup: true, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, encore: true }, Object.fromEntries(TIPS.map(k => [k, true])), extra || {});
+const seenAll = extra => Object.assign({ night: true, apexPick: true, lineup: true, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, encore: true, v7backs: true }, Object.fromEntries(TIPS.map(k => [k, true])), extra || {});
 // 種一趟（v7 的一趟：v7 '1'；舊規則：'0'）→ 標題「繼續試煉」→ 來客畫面。o.seed＝seedRun 的參數；o.patch＝種好之後直接蓋進存檔的 run（函式字串在頁面裡跑：(run, save, C, E) => {…}）
 const MAIN = { runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 7, seedKey: '20261107', hp: 13, maxHp: 13, atk: 2, def: 1, level: 4 };
 async function start(page, o = {}) {
@@ -1169,7 +1169,7 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
     try {
       const who = 'akai';
-      await start(page, { q: Q('&fast=1&crowd=1'), seed: { pos: 6, hp: 60, maxHp: 60, atk: 9 }, seen: { crowdIntro: true, expertIntro: true }, fastWait: 2500 });
+      await start(page, { q: Q('&fast=1&crowd=1'), seed: { pos: 6, hp: 60, maxHp: 60, atk: 9 }, seen: { crowdIntro: true, expertIntro: true, v7backs: false }, fastWait: 2500 });
       const m0 = await nightLook(page);
       await C(page, () => { window.__luSeen = 0; new MutationObserver(() => { if (document.querySelector('.lb-sheet.lineup')) window.__luSeen++; }).observe(document.getElementById('app') || document.body, { childList: true, subtree: true }); });
       await C(page, a => { const c = window.__lab.crowd; c.close(); c.freezeAt([]); c.spawn(a, 'c-elec', { ms: 120000 }); }, who); await sleep(600);
@@ -1189,14 +1189,14 @@ async function runSize(browser, w, h) {
       await sleep(500);
       const mid = await C(page, () => ({ due: !!window.__lab.run.lineupDue, luSeen: window.__luSeen, lineup: window.__lab.run.lineup }));
       const yes = sheet && await tapReady(page, '.lb-sheet.float.enc [data-a=encYes]');
-      const dOk = await duelReady(page, 40000); await sleep(900);
+      const dOk = await duelReady(page, 40000); await sleep(2600);   // 2.6 秒：老闆講色背那句（V16）在有色背的場這時早就出來了；切磋是舊規則＝不該出
       const d = await C(page, () => { const r = window.__lab.run, dl = document.querySelector('.dl'), se = document.querySelector('.dl .slot.e'), v = window.DipLabDuel.api().view();
-        return { cls: dl ? dl.className : null, slotE: se ? se.innerText.replace(/\s+/g, ' ').trim() : null, backs: document.querySelectorAll('.dl .v7bk, .dl .v7backs').length, lineup: r.lineup, due: !!r.lineupDue, luSeen: window.__luSeen, enc: !!(r.enc || r.spar || (window.__lab.crowd.enc() || {}).ui), hand: v.hand.filter(Boolean).map(c => c.id), rest: v.rest || null, top: (document.getElementById('top') || {}).innerText || '' }; });
+        return { cls: dl ? dl.className : null, slotE: se ? se.innerText.replace(/\s+/g, ' ').trim() : null, backs: document.querySelectorAll('.dl .v7bk, .dl .v7backs').length, lineup: r.lineup, due: !!r.lineupDue, luSeen: window.__luSeen, enc: !!(r.enc || r.spar || (window.__lab.crowd.enc() || {}).ui), hand: v.hand.filter(Boolean).map(c => c.id), rest: v.rest || null, top: (document.getElementById('top') || {}).innerText || '', say7: document.querySelectorAll('.ds-say.v7s, .v7bk.pt').length, seenB: !!(JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {}).v7backs }; });
       const v7c = await v7Classes(page);
-      const old = dOk && d.cls != null && !/(^|\s)v7r?(\s|$)/.test(d.cls) && !v7c.length && /[?？]/.test(d.slotE || '') && /蓋著/.test(d.slotE || '') && d.backs === 0 && !(d.rest && d.rest.length);
+      const old = dOk && d.cls != null && !/(^|\s)v7r?(\s|$)/.test(d.cls) && !v7c.length && d.say7 === 0 && !d.seenB && /[?？]/.test(d.slotE || '') && /蓋著/.test(d.slotE || '') && d.backs === 0 && !(d.rest && d.rest.length);
       const sent = !!yes && mid.due && mid.luSeen === 0 && d.luSeen === 0 && J(d.lineup) === J(m0.policy) && !d.due;
       record('V13d', size, sheet && old && sent && !errs(page).length,
-        `v7 的一趟第 ${m0.pos} 位（要挑上場 ${m0.due}）叫 ${who} 來切磋：點他（${hot && hot.id}）→ 邀請面板 ${sheet}（這時還沒送上場 ${mid.due}、上場面板出現 ${mid.luSeen} 次）；來一盤 → 進對決 ${dOk}：.dl「${d.cls}」沒有 .v7／.v7r、整頁 v7 開頭的 class ${v7c.length} 個、他那格「${(d.slotE || '').slice(0, 12)}」、沒有色背、沒有休息表 ${old}；` +
+        `v7 的一趟第 ${m0.pos} 位（要挑上場 ${m0.due}）叫 ${who} 來切磋：點他（${hot && hot.id}）→ 邀請面板 ${sheet}（這時還沒送上場 ${mid.due}、上場面板出現 ${mid.luSeen} 次）；來一盤 → 進對決 ${dOk}：.dl「${d.cls}」沒有 .v7／.v7r、整頁 v7 開頭的 class ${v7c.length} 個、他那格「${(d.slotE || '').slice(0, 12)}」、沒有色背、沒有休息表、老闆不講色背那句（還沒聽過的人；.v7s／金框 ${d.say7} 個、seen.v7backs ${d.seenB}） ${old}；` +
         `上場面板全程出現 ${d.luSeen} 次、run.lineup＝列上那五張（E.lineupPolicy）${J(d.lineup) === J(m0.policy)} ${sent}；${errTxt(page)}`);
     } catch (e) { record('V13d', size, false, 'exception ' + e.message); }
     await ctx.close();
@@ -1423,6 +1423,92 @@ async function runSize(browser, w, h) {
         `櫃檯箱子（第 6 位「${pickBin.best.k}」${shelf.length} 張、壓過跟原卡不同的 ${shelf.filter(x => J(x.want) !== J(x.orig)).length} 張）：架上每張的星＝E.v7Card ${shelf.every(x => J(x.got) === J(x.want))}、實心格對得上 ${shelf.every(x => x.s6 === x.six)}；買 ${buy >= 0 ? shelf[buy].id : '（沒有能買的）'}（架上 ${buy >= 0 ? J(shelf[buy].want) : ''}、原卡 ${buy >= 0 ? J(shelf[buy].orig) : ''}）→ 包包裡 ${J(b3 && b3.stars)} ${binOk}；${errTxt(page)}`);
     } catch (e) { record('V12b', size, false, 'exception ' + e.message); }
     await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V16 老闆第一次講色背那句（畫面第四段 k；一輩子一次）
+  if (want('V16')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const ok = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 40, maxHp: 40 }, seen: { v7backs: false } });
+      const sayOn = await page.waitForSelector('.ds-say.owner.v7s', { timeout: 9000 }).then(() => true, () => false);
+      await sleep(400);
+      const look = () => C(page, () => {
+        const R = e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, r: Math.round(r.right * 10) / 10, b: Math.round(r.bottom * 10) / 10 }; };
+        const say = document.querySelector('.ds-say.owner.v7s'), bk = document.querySelector('.dl .v7bk'), pt = document.querySelector('.dl .v7bk.pt');
+        const all = [...document.querySelectorAll('.ds-say, .ds-tag')]; all.forEach(e => { e.style.pointerEvents = 'auto'; });
+        const sr = say && say.getBoundingClientRect();
+        const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!(e && say && (e === say || say.contains(e))); };
+        const own = say ? { mid: hit(sr.left + sr.width / 2, sr.top + sr.height / 2), right: hit(sr.right - 3, sr.top + sr.height / 2), left: hit(sr.left + 3, sr.top + sr.height / 2) } : null;
+        all.forEach(e => { e.style.pointerEvents = ''; });
+        const bf = pt ? getComputedStyle(pt, '::before') : null, br = bk && bk.getBoundingClientRect(), slot = document.querySelector('.dl .slot.e'), sl = slot && slot.getBoundingClientRect();
+        const tip = document.querySelector('#tutTip .tut-tip');
+        return { say: say ? { tx: say.textContent, cls: say.className, z: getComputedStyle(say).zIndex, box: R(say), fs: parseFloat(getComputedStyle(say).fontSize), vw: innerWidth } : null, own,
+          others: [...document.querySelectorAll('.ds-say:not(.v7s)')].map(e => e.textContent), tags: [...document.querySelectorAll('.ds-tag')].map(e => ({ z: getComputedStyle(e).zIndex, box: R(e) })),
+          tip: !!(tip && !tip.hidden), pt: !!pt, bf: bf ? { c: bf.content, bw: bf.borderTopWidth, bc: bf.borderTopColor, an: bf.animationName, it: bf.animationIterationCount, du: bf.animationDuration, pe: bf.pointerEvents, l: bf.left, t: bf.top } : null,
+          bk: br ? R(bk) : null, slot: sl ? R(slot) : null, slotOv: slot ? getComputedStyle(slot).overflow : null, open: window.DipLabDuel.debug().open, n: window.DipLabDuel.api().view().n,
+          seen: !!(JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {}).v7backs, want: window.DipLabContent.v7.ui.ownerBacks };
+      });
+      const a = await look();
+      await sleep(4200);                                  // 閃完三下（3.6 秒）還在
+      const a2 = await look();
+      // 打開一張 → 泡泡與框都還在
+      const act = await anyAct(page);
+      await tapAt(page, `.dl-p .tiles .tile[data-i="${act.i}"] .cvw`); await sleep(500);
+      const b = await look();
+      // 減少動態：框照有、不閃
+      await page.emulateMedia({ reducedMotion: 'reduce' }); await sleep(120);
+      const rm = await look();
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      // 丟第一手 → 泡泡收掉、框收掉、記成看過
+      await throwHold(page, act);
+      const c = await look();
+      await tapGo(page);
+      const c2 = await look();
+      // 下一場（打完這位 → 戰利品不收 → 下一位）：不再說
+      await C(page, () => window.__lab.forceWin());
+      await passLoot(page, {});
+      await waitScreen(page, 'night', 20000); await sleep(900);
+      await luGo(page);
+      await tapReady(page, '.lb-night [data-a=go]');
+      const d2ok = await duelReady(page, 30000);
+      await sleep(5200);
+      const d2 = await look();
+      const pos2 = await C(page, () => window.__lab.run.idx + 1 + ((window.__lab.run.round || 1) - 1) * 5);
+      const sayOk = ok && sayOn && !!a.say && a.say.tx === a.want && /(^|\s)owner(\s|$)/.test(a.say.cls) && a.say.z === '7' && a.own.mid && a.own.right && a.own.left && a.say.box.x >= 0 && a.say.box.r <= a.say.vw + 0.05 && a.say.box.y >= 0 && a.say.fs >= 11 && !a.others.length && !a.tip && a.tags.every(t => +t.z < 7);
+      const ptOk = a.pt && !!a.bf && a.bf.bw === '2px' && a.bf.bc === 'rgb(240, 199, 94)' && a.bf.an === 'dlBlink' && a.bf.it === '3' && a.bf.du === '1.2s' && a.bf.pe === 'none' && a2.pt && !!a2.say && !a2.seen;
+      const openOk = b.open != null && !!b.say && b.pt && !b.seen;
+      const rmOk = rm.pt && !!rm.bf && rm.bf.an === 'none' && rm.bf.bw === '2px' && !!rm.say;
+      const thrownOk = !c.say && !c.pt && c.seen && !c2.say && !c2.pt;
+      const nextOk = d2ok && !d2.say && !d2.pt && d2.seen && !!d2.bk;
+      // 舊規則的一趟（v7 全關）、序章那一場：不說，老闆泡泡的 z-index 照舊
+      const off = await (async () => {
+        await toDuel(page, { q: Q('&v7=0'), seed: { v7: '0', autoNext: false, hp: 40, maxHp: 40 }, seen: { v7backs: false } });
+        await sleep(5200);
+        return C(page, () => { const host = document.querySelector('.ds-say, .ds-tag'), box = host ? host.parentNode : document.body, t = document.createElement('div'); t.className = 'ds-say owner'; t.textContent = 'x'; box.appendChild(t);
+          const z = getComputedStyle(t).zIndex; t.className = 'ds-say owner v7s'; const z7 = getComputedStyle(t).zIndex; t.remove();
+          return { say: document.querySelectorAll('.ds-say.v7s').length, pt: document.querySelectorAll('.v7bk.pt').length, cls: document.querySelector('.dl').className, z, z7, seen: !!(JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {}).v7backs }; });
+      })();
+      const offOk = off.say === 0 && off.pt === 0 && !/(^|\s)v7r?(\s|$)/.test(off.cls) && off.z === '5' && off.z7 === '7' && !off.seen;
+      await ctx.close();
+      const p2 = await newPage(browser, w, h, { dpr: 1 });
+      let pro = null;
+      try {
+        await openTitle(p2.page, Q('&fast=1'));
+        await jsClick(p2.page, '[data-a=push]');
+        const pd = await prologueToDuel(p2.page, 'direct');
+        await duelReady(p2.page, 30000); await sleep(5200);
+        pro = await C(p2.page, () => ({ say: document.querySelectorAll('.ds-say.v7s').length, pt: document.querySelectorAll('.v7bk.pt').length, cls: (document.querySelector('.dl') || {}).className || null, v7: !!(window.__lab.run && window.__lab.run.v7), pro: !!(window.__lab.run && window.__lab.run.prologue), seen: !!((JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {}).v7backs) }));
+        pro.ok = !!pd && pro.cls != null && pro.say === 0 && pro.pt === 0 && !/(^|\s)v7r?(\s|$)/.test(pro.cls) && !pro.seen;
+      } catch (e) { pro = { ok: false, err: e.message }; }
+      const perr = errs(p2.page).length;
+      await p2.ctx.close();
+      record('V16', size, sayOk && ptOk && openOk && rmOk && thrownOk && nextOk && offOk && pro.ok && !errs(page).length && !perr,
+        `第 7 位（還沒聽過）：客人開場白之後老闆泡泡 ${sayOn}「${a.say && a.say.tx}」＝ownerBacks ${!!a.say && a.say.tx === a.want}、class「${a.say && a.say.cls}」z ${a.say && a.say.z}（名牌 z ${J(a.tags.map(t => t.z))}）、${a.say && J([a.say.box.x, a.say.box.y, a.say.box.w, a.say.box.h])}、${a.say && a.say.fs}px、中心／左緣／右緣點到的是它自己 ${J(a.own)}、這時沒有別的泡泡與小提示 ${!a.others.length && !a.tip} ${sayOk}；` +
+        `色背金框 .v7bk.pt ${a.pt}：::before 框 ${a.bf && a.bf.bw} ${a.bf && a.bf.bc}、${a.bf && a.bf.an} ${a.bf && a.bf.du}×${a.bf && a.bf.it}、不吃點擊 ${a.bf && a.bf.pe}；色背 ${a.bk && J([a.bk.x, a.bk.y, a.bk.w, a.bk.h])}（他那格 ${a.slot && J([a.slot.x, a.slot.y, a.slot.w, a.slot.h])} overflow ${a.slotOv}）；4.2 秒後泡泡與框都還在、還沒記 seen ${a2.pt && !!a2.say && !a2.seen} ${ptOk}；` +
+        `打開一張（${b.open}）→ 泡泡與框都在 ${openOk}；減少動態 → 框照有（${rm.bf && rm.bf.bw}）、不閃（${rm.bf && rm.bf.an}） ${rmOk}；丟第一手 → 泡泡 ${!!c.say}、框 ${c.pt}、save.seen.v7backs ${c.seen}（點繼續之後一樣沒有 ${!c2.say && !c2.pt}） ${thrownOk}；` +
+        `下一場（第 ${pos2} 位、有色背 ${!!d2.bk}）等 5.2 秒：泡泡 ${!!d2.say}、框 ${d2.pt} ${nextOk}；舊規則的一趟（v7 全關、還沒聽過）：.v7s ${off.say}、金框 ${off.pt}、seen ${off.seen}、老闆泡泡的 z-index ${off.z}（加 .v7s 才是 ${off.z7}） ${offOk}；` +
+        `序章那一場：${pro.err ? 'exception ' + pro.err : `.dl「${pro.cls}」、.v7s ${pro.say}、金框 ${pro.pt}、seen ${pro.seen}`} ${pro.ok}；${errTxt(page)}`);
+    } catch (e) { record('V16', size, false, 'exception ' + e.message); await ctx.close().catch(() => {}); }
   }
 }
 

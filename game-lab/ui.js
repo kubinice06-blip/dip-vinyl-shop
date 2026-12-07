@@ -3741,6 +3741,48 @@
     if (!C.coachTips) C.coachTips = {};
     C.coachTips.tip_rest = fill(t, { n: v.restN });
   }
+  // 老闆第一次講色背那句（v7 畫面第四段 k；PLAN §1-k、裁定 22）：「封套寫什麼，他才出得了什麼。」
+  //   只在有色背的場（對決快照 a1）、這輩子第一次（save.seen.v7backs）。客人的開場白講完（或等了 2.6 秒）才出；泡泡不自己收、色背外面一圈金框閃三下，
+  //   停到你丟第一手（duelHooks.onEvent 收到那一手）才一起收、才記 seen（還沒說出口就丟了＝下一場再說）。同一時間只有一則：小提示出來時泡泡先讓位。
+  //   序章那場、切磋（對決沒有 v7 快照）、教學與重看、自動打、測試對決都不說。
+  function v7BacksSay(p) {
+    var d = p && p.res && p.res.duel, tx = V7U('ownerBacks');
+    if (!d || !tx || !v7r(d, 'a1') || p.fakeRun || p.tutorial || p.replay || UI.tutReplay || UI.auto || (UI.duelLab && UI.duelLab.duel === d)) return null;
+    if (!save.seen) save.seen = {};
+    if (save.seen.v7backs) return null;
+    var st = { done: false, said: false, up: false }, t0 = 0, quietAt = 0;
+    var alive = function () { return !st.done && UI.screen === 'duel' && save.run && save.run.duel === d; };
+    var dbg = function () { try { var X = DUEL(), g = X && X.debug && X.debug(); return g || null; } catch (_) { return null; } };
+    var point = function (on) { try { var X = DUEL(), a = X && X.api && X.api(); if (a && a.pointBacks) a.pointBacks(on); } catch (e) { console.error(e); } };
+    var tipOn = function () { var b = D.querySelector('#tutTip .tut-tip'); return !!(b && !b.hidden); };
+    var guestOn = function () { return !!qs('.ds-say:not(.owner)', UI.stageHost || D); };
+    var show = function (on) {
+      if (on === st.up) return;
+      st.up = on;
+      stg('say', 'o', on ? tx : null, on ? { tone: 'owner v7s', ms: 0 } : null);
+      if (on) { UI.oSayTill = 0; st.said = true; point(true); }
+    };
+    var tick = function () {
+      if (!alive()) return;
+      var g = dbg(), now = Date.now(), v = g && g.view;
+      if (!g || !v || (v.n | 0) > 1 || v.last) { st.done = true; return; }                       // 不是第 1 手了（續玩回來）＝這場不說
+      if (g.phase !== 'choose' || !g.enterDone) { UI.timers.push(setTimeout(tick, 150)); return; }
+      if (!t0) t0 = now;
+      if (tipOn()) { quietAt = 0; show(false); } else if (!quietAt) quietAt = now;
+      if (!st.up && quietAt && now - quietAt >= 600 && (!guestOn() || now - t0 > 2600)) { stg('say', 'f', null); show(true); }
+      UI.timers.push(setTimeout(tick, 200));
+    };
+    UI.timers.push(setTimeout(tick, 200));
+    return {
+      thrown: function () {
+        if (st.done) return;
+        st.done = true;
+        if (st.up) { st.up = false; stg('say', 'o', null); }
+        point(false);
+        if (st.said && save.seen && !save.seen.v7backs) { save.seen.v7backs = true; persist(); }
+      }
+    };
+  }
   function duelHooks(p) {
     var T = TUT(), tut = null;
     if (p.tutorial && canTutorial()) { try { tut = T.duelHooks(); } catch (e) { console.error(e); tut = null; } }
@@ -3750,7 +3792,7 @@
       hint: function (id, targets) { if (UI.tutReplay || !T || !T.hintHook) return; if (id === 'tip_rest') v7TipRest(p); try { T.hintHook(id, targets); } catch (e) { console.error(e); } },
       // autoNext（11-17）：false＝揭曉後停住等點（真玩家預設）；?fast=1、__lab.duelLab 的測試對決（沒給 start({hold:true})）照現行時序
       settings: function () { var lab = UI.duelLab && p.res && UI.duelLab.duel === p.res.duel && !UI.duelLab.hold; return { fastAnim: !!save.settings.fastAnim || FAST, autoNext: !!save.settings.autoNext || FAST || !!lab }; },
-      onEvent: function () {},
+      onEvent: function (ev) { if (ev && ev.t === 'clash' && UI.v7b) { var b7 = UI.v7b; UI.v7b = null; b7.thrown(); } },
       player: { name: '你', avatar: playerAv() },
       relicIcon: function (id, size) { return relicIcon(id, size); },
       relicMore: function (id) { return g2More(id); },   // v6 第 4 段 gear2：對決配件說明框多的灰字、唱片架進度
@@ -3876,6 +3918,7 @@
       else stubDuel(wrap, opts);
       if (Dl && Dl.on) { rcSync(); UI.offs.push(Dl.on('resolved', function () { later(rcSync, 0); })); }
       if (p.tutorial && opts.hooks.tut) startLesson(r.ace, !!p.replay);
+      UI.v7b = v7BacksSay(p);                                       // v7：老闆第一次講色背那句（一輩子一次；不是 a1 的場回 null）
       if (boss) duelHold(true);                                   // 藏家登場卡收掉之前，盤面不能出牌（B-boss-intro-passthrough）
       if (UI.auto) later(autoDuel, 400);
     };

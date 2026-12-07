@@ -713,7 +713,9 @@
           + `${sealed ? '<span class="sl" aria-hidden="true"></span>' : ''}<span class="wd"></span></span>`;
       };
       const aria = fillU(U7.backsAria || '{list}', { list: list.map(b => (b.ace ? (U7.backAce || '') : '') + ZH[b.a] + (seal && b.a === seal ? '（' + (U7.backSeal || '') + '）' : '')).join('、') });
-      return `<span class="v7bk" data-tut="e-sleeve" role="group" aria-label="${esc(aria)}" data-cut="${cuts.length}">` + list.map(one).join('')
+      // 老闆第一次講色背那句（畫面第四段 k；ui.js v7BacksSay）：金框閃三下後留著，丟第一手才收。重畫時用負的 delay 接著閃，不從頭來
+      const pt = S.ptBacks ? ` pt" style="--ptd:-${Math.max(0, Math.round(performance.now() - S.ptBacks))}ms` : '';
+      return `<span class="v7bk${pt}" data-tut="e-sleeve" role="group" aria-label="${esc(aria)}" data-cut="${cuts.length}">` + list.map(one).join('')
         + '<span class="bk none" aria-hidden="true"></span>'.repeat(Math.max(0, 3 - list.length))
         + cuts.map(a => `<span class="bk cut" data-a="${a}"><span class="nm">${ZH[a]}</span><span class="wd">${esc(U7.backCut || '')}</span></span>`).join('') + '</span>';
     }
@@ -2352,6 +2354,13 @@
       recapRows: () => recapRows().map(r => ({ n: r.n, ct: r.ct, hint: r.hint, hp: r.hp,
         e: { id: r.e.card ? r.e.card.id : null, attr: r.e.attr, star: r.e.star, ace: r.e.ace }, p: { id: r.p.card ? r.p.card.id : null, attr: r.p.attr, star: r.p.star, ace: r.p.ace } })),
       waiting: () => !!(S.hold && S.hold.tap),
+      // pointBacks(on)：他那格色背外面加一圈金框（.v7bk.pt；只有 a1 的場有色背）。ui.js 在老闆第一次講色背那句時開、丟第一手時關
+      pointBacks: on => {
+        S.ptBacks = on && V7 ? performance.now() : 0;
+        const b = els.se && els.se.querySelector('.v7bk');
+        if (b) { b.classList.toggle('pt', !!S.ptBacks); if (S.ptBacks) b.style.setProperty('--ptd', '0ms'); else b.style.removeProperty('--ptd'); }
+        return !!S.ptBacks;
+      },
       apex: open => (open === false ? closeApex() : open === true ? (S.apxOpen || openApex()) : apexTap()),   // 頂點卡試做：開／收能力框
       fireApex: () => fireApex(),
       tri: lit => { S.triForce = lit == null ? null : [].concat(lit); renderTri(); },
