@@ -39,8 +39,10 @@ export async function toNight(browser, w, h, o = {}) {
   if (o.v7 != null) seed.v7 = o.v7;
   const q = Q((o.q == null ? '' : o.q) + (o.v7 != null ? '&v7=' + o.v7 : ''));
   await openTitle(page, q);
+  if (o.restN) await page.evaluate(n => { window.DipLabContent.v7.rest.n = n; }, o.restN);
   await seedV7(page, seed);
   await openTitle(page, q);
+  if (o.restN) await page.evaluate(n => { window.DipLabContent.v7.rest.n = n; }, o.restN);   // 重新載入後 content 回到預設，再蓋一次（對決開打時快照）
   await jsClick(page, '[data-a=cont]');
   await waitScreen(page, 'night', 20000); await sleep(900);
   return { ctx, page };
