@@ -1577,3 +1577,15 @@ body.lb-tune-open{overflow:hidden;}
   .lb-night.lu.v7a .lb-lurow{margin-bottom:3px;}
   .lb-night.lu.v7a > .lb-btn.big{min-height:44px;}
 }
+
+/* ---- v7 畫面第四段（dev/v7/ui/PLAN.md §1-j、§1-k、§1-l）：開局帶一件、規則卡補充。只有 v7 的一趟才會出現這幾個 class（v7 全關＝一個都不建，e2e-v7 V0b／V14c／V15）---- */
+/* 開局帶一件配件：挑王牌面板的殼（.apxpick.ship）＋每列一件（56px 高）；選中的那列金框＋奶油底＋右端「✓」。底欄的配件那格在挑之前先空著（.rl.v7hold） */
+.lb-sheet.v7carry .lb-opts{margin-top:10px;}
+.lb-sheet.v7carry .lb-relic{min-height:56px;width:100%;background:#fff;cursor:pointer;color:var(--ink);}
+.lb-sheet.v7carry .lb-relic.sel{border:2px solid #b8860b;padding:7px 11px;background:#fffbe9;}
+.lb-sheet.v7carry .lb-relic .ck{display:none;margin-left:auto;flex:none;font:700 13px/1 var(--zh);color:#b8860b;}
+.lb-sheet.v7carry .lb-relic.sel .ck{display:block;}
+.lb-sheet.v7carry .note{margin-top:10px;flex:none;}
+.lb-bagline .rl.v7hold{visibility:hidden;}
+/* 規則卡：六行（店主鎖的）正下方補一句色背的規則。靠左、粗體、黑字（其他小字置中灰字；這句是規則，跟六行同一邊） */
+.lb-rules .rrel.rv7{margin:5px 0 3px;text-align:left;color:var(--ink);font-weight:700;}
