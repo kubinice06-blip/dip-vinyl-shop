@@ -7604,8 +7604,9 @@ section('44 v7 A3 客人牌偏科、照身分配色（SPEC §2 A3；content C.v7
 
   // ---- 存讀檔接著打：存檔那一刻拷貝一份，兩邊照同樣的選擇走到下一場，對決 JSON 相同 ----
   { let n = 0, diff = 0;
-    for (let s = 0; s < 3; s++) {
+    for (let s = 0; n < 3 && s < 12; s++) {
       const a = v7Play('a3-save-' + s, 'a3', 4, 'thoughtful', { reward: r => { const p = r.pending, id = !p.cardDone && p.kept ? p.cards.find(x => p.kept[x] && !r.bag.includes(x)) : null; return id ? { type: 'take', cardId: id } : null; } }).r;
+      if (a.over) continue;                                                              // 前四位就輸掉的那一趟沒有下一場可以比（S1b 調過數字之後前五位比較兇）
       const b = cl(a); EN.fixMarket(b, K);
       const step = r => { for (let g = 0; g < 40 && !r.duel; g++) { if (r.pending) { EN.choose(r, K, EN.nextStep(r) === 'level' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {})); continue; } for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch); if (r.lineupDue && EN.runPolicy(r, K)) { EN.choose(r, K, EN.runPolicy(r, K)); continue; } return EN.startFight(r, K, {}); } return null; };
       const fa = step(a), fb = step(b); n++;
@@ -8007,7 +8008,8 @@ section('47 v7 B3 上場五張從第 6 位（newRun 蓋過 lineupFrom、首趟�
     eq([at(a, 5), at(a, 6), at(a, 11), at(c, 6), at(c, 15), at(c, 16)], [false, true, true, false, false, true], 'luRound：b3 開＝第 6 位那一輪起、沒開＝第 16 位');
     ok(J(Object.keys(a)) !== '' && !('lineupFrom' in EN.newRun(K, { seedKey: 'b3-off', runNo: 2, prologue: false, lineup: false, wear: false, v7: S1B })), '上場制與耐聽都關著：不寫 lineupFrom');
     const U = V.ui;
-    ok(U && /第 2 輪起/.test(U.luRule) && /換輪回 3 格/.test(U.wearRule) && !/前三輪/.test(U.wearRule) && U.rest.includes('{n}') && /休息 2 手/.test(U.restRule), 'C.v7.ui：規則句的 v7 版（第 2 輪起、換輪回 3 格、休息 2 手）', U);
+    eq([V.rest.n, V.wearBack], [3, 3], 'C.v7.rest.n 3（S1b 第一輪調整：2→3；TUNING.md）、wearBack 3');
+    ok(U && /第 2 輪起/.test(U.luRule) && /換輪回 3 格/.test(U.wearRule) && !/前三輪/.test(U.wearRule) && U.rest.includes('{n}') && U.restRule.includes('休息 ' + V.rest.n + ' 手'), 'C.v7.ui：規則句的 v7 版（第 2 輪起、換輪回 3 格、休息 ' + V.rest.n + ' 手）', U);
     ok(/第 4 輪起/.test(C0V7.lineup.ui.rule) && /前三輪/.test(C0V7.wear.ui.rule), '原本那兩句不動'); }
 
   // 第 pos 位、上場制那一輪、挑好上場的一趟；extra＝多塞幾張進包包（上場還是 5 張）
@@ -8022,10 +8024,11 @@ section('47 v7 B3 上場五張從第 6 位（newRun 蓋過 lineupFrom、首趟�
   const avail = d => d.p.hand.filter((c, i) => c && !EN.restOf(d, i)).length;
   const firstCard = d => EN.legalActions(d).find(a => !a.ace);
 
-  // ---- B2：形狀、5→4→3→3→3→3、留在原位 ----
+  // ---- B2：形狀、5→4→3→…（休息 RN 手＝C.v7.rest.n；RN 2＝5→4→3→3→3→3、RN 3＝5→4→3→2→2→2）、留在原位 ----
+  const RN = V.rest.n;
   { const r = luRun('b2-a', S1B, 6, POOL), f = EN.startFight(r, K, {}), d = f.duel;
     ok(r.bag.length > 5 && d.lineup === true && J(d.p.rest) === J([0, 0, 0, 0, 0]) && d.p.hand.every(Boolean) && !d.p.draw.length && !d.p.disc.length, '上場五張的場：p.rest 五格都 0、上場五張全在手上、牌堆與棄牌堆空', { rest: d.p.rest, bag: r.bag.length });
-    const v0 = EN.view(d); eq([v0.rest, v0.restN, v0.lineup], [[0, 0, 0, 0, 0], 2, true], 'view()：rest（每格還剩幾手）、restN（放過一張休息幾手）');
+    const v0 = EN.view(d); eq([v0.rest, v0.restN, v0.lineup], [[0, 0, 0, 0, 0], RN, true], 'view()：rest（每格還剩幾手）、restN（放過一張休息幾手）');
     const hand0 = d.p.hand.map(c => c.id), seen = [avail(d)], evs = [];
     d.e.hp = 99; d.e.max = 99; d.p.hp = 99; d.p.max = 99;                            // 打滿六手
     let badLegal = 0, restEv = 0, drawEv = 0, backOk = 0, played = [];
@@ -8036,16 +8039,16 @@ section('47 v7 B3 上場五張從第 6 位（newRun 蓋過 lineupFrom、首趟�
       if (blocked >= 0) { const before = J(d); if (EN.resolveTurn(d, { i: blocked, attr: 'c' }).length !== 0 || J(d) !== before) badLegal++; if (EN.preview(d, { i: blocked, attr: 'c' }, { attr: 'c', star: 3 }) !== null) badLegal++; }
       const act = firstCard(d); played.push(act.i);
       const ev = EN.resolveTurn(d, act); evs.push(ev);
-      const re = ev.find(e => e.t === 'rest'); if (re) { restEv++; if (re.i === act.i && re.n === 2 && J(re.rest) === J(d.p.rest)) backOk++; } if (ev.some(e => e.t === 'draw')) drawEv++;
+      const re = ev.find(e => e.t === 'rest'); if (re) { restEv++; if (re.i === act.i && re.n === RN && J(re.rest) === J(d.p.rest)) backOk++; } if (ev.some(e => e.t === 'draw')) drawEv++;
       if (!d.over) seen.push(avail(d));
     }
-    eq(seen, [5, 4, 3, 3, 3, 3], '可以出的張數 5→4→3→3→3→3');
+    eq(seen, [0, 1, 2, 3, 4, 5].map(t => Math.max(5 - t, 5 - RN)), '可以出的張數（休息 ' + RN + ' 手）：5→4→3→…，最少 ' + (5 - RN) + ' 張');
     ok(badLegal === 0, '休息中的那張：legalActions 不列、isLegal false、resolveTurn 不動狀態、preview null', badLegal);
     ok(restEv === 6 && drawEv === 0 && backOk === 6, '每手一個 rest 事件（i、n、rest＝打完的休息表），沒有 draw 事件', { restEv, drawEv, backOk });
     eq(d.p.hand.map(c => c.id), hand0, '放過的留在原位：六手打完手牌五張的位置一張都沒動');
     ok(!d.p.disc.length && !d.p.draw.length, '不進棄牌堆、不補牌');
-    ok(played[3] === played[0] || !EN.restOf(d, played[0]), '第 1 手放過的那張第 4 手回來（休息第 2、3 手）');
-    const b4 = evs[2].find(e => e.t === 'rest'); eq(b4.back, [played[0]], '第 3 手的 rest 事件 back＝第 1 手那張回來了'); }
+    ok(played[RN + 1] === played[0] && played.slice(1, RN + 1).every(i => i !== played[0]), '第 1 手放過的那張休息 ' + RN + ' 手、第 ' + (RN + 2) + ' 手回來', played);
+    const b4 = evs[RN].find(e => e.t === 'rest'); eq(b4.back, [played[0]], '第 ' + (RN + 1) + ' 手的 rest 事件 back＝第 1 手那張回來了'); }
 
   // ---- B2：不取亂數（每手照樣 8 次）、存讀檔、策略整趟合法 ----
   { const r = luRun('b2-rng', S1B, 7, POOL), f = EN.startFight(r, K, {}), d = f.duel;
@@ -8116,20 +8119,23 @@ section('47 v7 B3 上場五張從第 6 位（newRun 蓋過 lineupFrom、首趟�
 
   // ---- B1：聲望表、品味、試煉階級、打贏回幾 ----
   { const R = v7Run('b1-a', S1B), VS = R.v7, G = (pos, cls, tier) => EN.trialGuest(K, pos, cls || EN.classAt(pos), tier || 0, VS), G0 = (pos, cls, tier) => EN.trialGuest(K, pos, cls || EN.classAt(pos), tier || 0);
-    eq([1, 3, 5, 6, 13, 15, 16, 23, 25, 26, 28, 31, 51].map(p => G(p, 'normal').hp), [12, 12, 12, 16, 16, 16, 19, 19, 19, 20, 20, 21, 22], '一般客人聲望：12／16／19／20（第 1–5／6–15／16–25／26 起），第 31 位起的補償照舊加在後面');
-    eq([4, 9, 14, 19, 24, 29].map(p => G(p, 'elite').hp), [12, 16, 16, 19, 19, 20], '菁英比照一般');
-    eq([5, 10, 15, 20, 25, 30, 35].map(p => G(p, 'boss').hp), [14, 15, 17, 19, 20, 20, 21], '藏家聲望：14／15／17／19／20');
+    eq([1, 3, 5, 6, 13, 15, 16, 23, 25, 26, 28, 31, 51].map(p => G(p, 'normal').hp), [13, 13, 13, 18, 18, 18, 22, 22, 22, 25, 25, 26, 27], '一般客人聲望：13／18／22／25（第 1–5／6–15／16–25／26 起；S1b 調過，規格起點 12／16／19／20），第 31 位起的補償照舊加在後面');
+    eq([4, 9, 14, 19, 24, 29].map(p => G(p, 'elite').hp), [13, 18, 18, 22, 22, 25], '菁英比照一般');
+    eq([5, 10, 15, 20, 25, 30, 35].map(p => G(p, 'boss').hp), [15, 17, 19, 22, 25, 25, 26], '藏家聲望：15／17／19／22／25（規格起點 14／15／17／19／20）');
+    { const VS0 = cl(VS); VS0.arc.hp = { normal: [[5, 12], [15, 16], [25, 19], [0, 20]], boss: [[5, 14], [10, 15], [15, 17], [20, 19], [0, 20]] };   // 表換回規格起點：讀的是快照裡那張表
+      eq([[1, 'normal'], [6, 'normal'], [16, 'normal'], [26, 'normal'], [31, 'normal'], [5, 'boss'], [10, 'boss'], [25, 'boss']].map(([p, c]) => EN.trialGuest(K, p, c, 0, VS0).hp), [12, 16, 19, 20, 21, 14, 15, 20], '聲望表讀快照（換一張表＝換一組數字）'); }
     eq([1, 2, 3, 6, 10, 11, 15, 16, 20, 21, 25, 26, 35, 36].map(p => G(p, 'normal').atk), [0, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6], '一般客人品味：到第 15 位封頂 3、之後每 10 位 +1（現行每 5 位 +1）');
     eq([1, 2, 3, 6, 10, 11, 15, 16, 20, 21, 25, 26].map(p => G0(p, 'normal').atk), [0, 1, 2, 2, 2, 3, 3, 4, 4, 5, 5, 6], '沒給 v7：現行曲線（每 5 位 +1）');
     eq([5, 10, 15, 20, 30].map(p => G(p, 'boss').atk - G(p - 1, 'normal').atk), [1, 1, 1, 1, 1], '藏家品味 +1（加在封頂之後）');
-    eq([G(9, 'elite', 4).hp, G(10, 'boss', 5).hp, G(19, 'elite', 10).hp, G(20, 'boss', 10).hp], [19, 18, 25, 25], '試煉階級加的聲望在表之後（菁英第 4 階 +3、藏家第 5 階 +3、第 10 階再 +3）');
+    eq([G(9, 'elite', 4).hp, G(10, 'boss', 5).hp, G(19, 'elite', 10).hp, G(20, 'boss', 10).hp], [21, 20, 28, 28], '試煉階級加的聲望在表之後（菁英第 4 階 +3、藏家第 5 階 +3、第 10 階再 +3）');
     eq([G(19, 'elite', 9).atk - G(19, 'elite', 8).atk, G(18, 'normal', 11).atk - G(18, 'normal', 0).atk, G(20, 'boss', 9).atk - G(20, 'boss', 8).atk], [1, 1, 1], '試煉階級加的品味在封頂之後');
-    let same = 0, n = 0; for (let p = 1; p <= 60; p++) for (const t of [0, 3, 13]) { const a = G(p, null, t), b = G0(p, null, t); n++; if (['def', 'planner', 'q', 'rho', 'beta', 'half', 'none', 'hit'].every(k => a[k] === b[k])) same++; }
+    const VNQ = cl(VS); VNQ.held = { fb: VS.held.fb };                                  // 出貨值帶 held.q 的蓋值（a2 的；#49 驗），這裡拿掉它只看 B1
+    let same = 0, n = 0; for (let p = 1; p <= 60; p++) for (const t of [0, 3, 13]) { const a = EN.trialGuest(K, p, EN.classAt(p), t, VNQ), b = G0(p, null, t); n++; if (['def', 'planner', 'q', 'rho', 'beta', 'half', 'none', 'hit'].every(k => a[k] === b[k])) same++; }
     ok(same === n, 'B1 只動聲望與品味：底氣、出招難度、照實率、讀你、提示分級一個都不變', { same, n });
-    const noB1 = v7Run('b1-off', 'a1,a2,a3,b2,b3').v7; let eqOld = 0; for (let p = 1; p <= 40; p++) if (J(EN.trialGuest(K, p, EN.classAt(p), 0, noB1)) === J(G0(p))) eqOld++;
-    eq(eqOld, 40, 'b1 沒開的快照：逐位＝現行');
+    const noB1 = cl(v7Run('b1-off', 'a1,a2,a3,b2,b3').v7); noB1.held = { fb: noB1.held.fb }; let eqOld = 0; for (let p = 1; p <= 40; p++) if (J(EN.trialGuest(K, p, EN.classAt(p), 0, noB1)) === J(G0(p))) eqOld++;
+    eq(eqOld, 40, 'b1 沒開的快照（不帶 held.q 蓋值）：逐位＝現行');
     const rg = EN.roundGuests(R, K); ok(rg.length === 5 && rg.every(x => { const g = G(x.pos, x.cls); return x.hp === g.hp && x.atk === g.atk; }), '來客條（roundGuests）＝v7 的數字');
-    const r2 = v7Run('b1-g', S1B); EN.jumpTo(r2, K, 8); const f = EN.startFight(r2, K, {}); eq([f.duel.e.hp, f.duel.e.max, f.duel.e.atk], [16, 16, 2], '第 8 位開打：他的聲望 16、品味 2');
+    const r2 = v7Run('b1-g', S1B); EN.jumpTo(r2, K, 8); const f = EN.startFight(r2, K, {}); eq([f.duel.e.hp, f.duel.e.max, f.duel.e.atk], [18, 18, 2], '第 8 位開打：他的聲望 18、品味 2');
     // 打贏回幾：照 v7.arc.heal（把一般客人改成 4 來驗；出貨值跟現行一樣 1／3／2）
     const heal = (Kx, v7, pos) => { const r = EN.newRun(Kx, { seedKey: 'b1-heal', runNo: 2, ace: 'hall', prologue: false, v7 }); EN.jumpTo(r, Kx, pos); for (const ch of EN.lineupPrep(r, Kx)) EN.choose(r, Kx, ch);
       r.maxHp = 40; r.hp = 20; const f = EN.startFight(r, Kx, {}); f.duel.p.hp = 9; f.duel.over = { win: true, by: 'hp' }; EN.finishFight(r, Kx); return r.hp - 9; };
@@ -8193,7 +8199,7 @@ section('48 v7 hitFloor：某色某星＝preview 的剋中傷害（剋不到、�
         if (Array.isArray(duel.p.rest)) duel.p.rest.forEach((z, i) => { if (z > 0) { restSkip++; if (EN.hitFloor(duel, { i, attr: 'c' }, { a: ea }) !== null) bad++; } });
       } });
     }
-    ok(hands > 150 && counters > 300 && bad === 0 && exact === counters && colorOk > 200, '整趟逐手 × 每個合法的一步：某色某星的保底＝實際結算；某張色背的保底 ≤ 實際結算；沒剋中＝null；休息中的牌＝null', { hands, counters, exact, colorOk, off, restSkip, bad, worst }); }
+    ok(hands > 150 && counters > 200 && bad === 0 && exact === counters && colorOk > 200, '整趟逐手 × 每個合法的一步：某色某星的保底＝實際結算；某張色背的保底 ≤ 實際結算；沒剋中＝null；休息中的牌＝null', { hands, counters, exact, colorOk, off, restSkip, bad, worst }); }
 });
 
 section('49 v7 S1b 策略：上場整組一起挑（luV7Score／luV7Best／lineupPolicy：偏科、休息、這一輪客人主打色；一輪中途只補空格；a3、b2 都沒開＝舊算法）、bagGainer（關著＝bagScore 相減、開著認得缺哪一軸）、規劃休息（v7RestLook：沒有休息表＝null、放過唯一剋得動的那張扣比較多、不改狀態；v7readerH 在上場五張的場不讀隱藏真值）、held.q／held.rho 蓋值（沒給＝逐字、試煉階級的差額照疊）、整趟合法', () => {
@@ -8248,7 +8254,7 @@ section('49 v7 S1b 策略：上場整組一起挑（luV7Score／luV7Best／lineu
       const x = cl(r); delete x.v7; const old = EN.lineupPolicy(x, K);           // 同一個包包照舊算法挑的五張
       if (sc(P.ids) >= sc(old.ids) - 1e-9) better++; if (J(P.ids.slice().sort()) !== J(old.ids.slice().sort())) differ++;
       // 這一輪的客人：剩下五位、每位三色加起來 1、主打色那一份＝配色形狀（藏家＝平均）
-      if (ctx.guests.length !== 5 || ctx.rest !== 2) bad++;
+      if (ctx.guests.length !== 5 || ctx.rest !== K.v7.rest.n) bad++;
       ctx.guests.forEach((g, k) => { const pos = 6 + k, m = EN.mainAt(r, K, pos), sh = EN.classAt(pos) === 'boss' ? K.v7.decks.boss : K.v7.decks.shapes[r.order[k]], t = sh[0] + sh[1] + sh[2];
         if (!near(g.w.c + g.w.o + g.w.h, 1) || !near(g.w[m], sh[0] / t) || !Array.isArray(g.st)) bad++; });
       // 一輪中途空一格：原本上場的留著（順序不變）、只補一張
@@ -8318,7 +8324,9 @@ section('49 v7 S1b 策略：上場整組一起挑（luV7Score／luV7Best／lineu
     ok(hands > 100 && restHands > 60 && illegal === 0 && hDiff === 0 && preDiff === 0, 'v7readerH：上場五張的場每一步合法、不讀隱藏真值；沒有休息表的場＝關掉規劃休息的自己', { hands, restHands, illegal, hDiff, preDiff, lookDiff });
     ok(lookDiff > 0, '規劃休息真的會改幾手的出法', { lookDiff, restHands }); }
   // ---- held.q／held.rho 蓋值 ----
-  { const V = EN.v7Of(K, { v7: S1B }), V2 = cl(V), V3 = cl(V); V2.held.q = { feintMax: 0.2 }; V2.held.rho = { max: 0.3, hard: 0.2 }; V3.rules.a2 = false; V3.held.q = { feintMax: 0.2 };
+  { const VS = EN.v7Of(K, { v7: S1B }), V = cl(VS), V2 = cl(VS), V3 = cl(VS); V.held = { fb: VS.held.fb }; V2.held.q = { feintMax: 0.2 }; V2.held.rho = { max: 0.3, hard: 0.2 }; V3.rules.a2 = false; V3.held.q = { feintMax: 0.2 };
+    eq(VS.held.q, { feintMax: 0.3 }, '出貨值：held.q 唬人上限 0.3（S1b 第一輪調整；TUNING.md）');
+    eq([6, 8, 12, 30].map(p => [EN.trialGuest(K, p, 'normal', 0, V).q, EN.trialGuest(K, p, 'normal', 0, VS).q]), [[0.7, 0.7], [0.6, 0.7], [0.6, 0.7], [0.6, 0.7]], '出貨值的照實率：第 6 位 0.7 不變、第 8 位起 0.6→0.7');
     let same = 0, n = 0, qUp = 0, rhoDown = 0, tierOk = 0, a2Off = 0;
     for (const pos of [1, 3, 6, 8, 12, 15, 21, 30]) for (const cls of ['normal', 'elite', 'boss']) {
       const g0 = EN.trialGuest(K, pos, cls, 0, null), g1 = EN.trialGuest(K, pos, cls, 0, V), g2 = EN.trialGuest(K, pos, cls, 0, V2), g1t = EN.trialGuest(K, pos, cls, 6, V), g2t = EN.trialGuest(K, pos, cls, 6, V2);

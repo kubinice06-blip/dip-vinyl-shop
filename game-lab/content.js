@@ -3508,12 +3508,14 @@
     on: true,
     rules: { a1: true, a2: true, a3: true, a4: false, b1: true, b2: true, b3: true, c1: false, c2: false, c3: false, c4: false },   // S1a 打開 a1／a2／a3、S1b 打開 b1／b2／b3（engine V7_IMPL）
     backs: { max: 3 },
-    held: { fb: 'honest' },
+    // ↓ S1b 第一輪調整定的值（dev/v7/build/TUNING.md「R7」；量尺 T1–T6、T9 在這一組全過）：held.q（唬人上限 0.4→0.3）、decks.main（第 6–15 位 5→5–6 星、第 16 位起 6 星）、
+    //   decks.shapes（一色偏到底的 5+1+1 改 4+2+1、4+2+1 改 3+2+2）、arc.hp（一般 13／18／22／25、藏家 15／17／19／22／25）、rest.n（2→3）
+    held: { fb: 'honest', q: { feintMax: 0.3 } },
     decks: {
-      main: [[5, 4, 5], [15, 5, 5], [0, 5, 6]],
+      main: [[5, 4, 5], [15, 5, 6], [0, 6, 6]],
       mix: 0.5,
       off: 3,
-      shapes: { copycat: [5, 1, 1], broke: [5, 1, 1], already: [4, 2, 1], needle: [4, 2, 1], skip: [3, 3, 1], buyer: [3, 3, 1], label: [4, 2, 1], critic: [3, 3, 1] },
+      shapes: { copycat: [4, 2, 1], broke: [4, 2, 1], already: [3, 2, 2], needle: [3, 2, 2], skip: [3, 3, 1], buyer: [3, 3, 1], label: [3, 2, 2], critic: [3, 3, 1] },
       boss: [2, 2, 2],
       ownTo: 5,
       floor: false, lootKeep: true
@@ -3527,11 +3529,11 @@
       hit: 2, lvHit: [0, 1, 2], readCaught: true, readHit: 0
     },
     arc: {
-      hp: { normal: [[5, 12], [15, 16], [25, 19], [0, 20]], boss: [[5, 14], [10, 15], [15, 17], [20, 19], [0, 20]] },
+      hp: { normal: [[5, 13], [15, 18], [25, 22], [0, 25]], boss: [[5, 15], [10, 17], [15, 19], [20, 22], [0, 25]] },
       atk: { cap: 3, capTo: 15, every: 10 },
       heal: { normal: 1, elite: 3, boss: 2 }
     },
-    rest: { n: 2 },
+    rest: { n: 3 },
     wearBack: 3,
     lineupFrom: 6,
     major: { max: 1 },
@@ -3544,7 +3546,7 @@
       luRule: '第 2 輪起挑五張上場。',
       wearRule: '出 5 次聽膩 −1 星，換輪回 3 格；',
       rest: '休息 {n} 手',
-      restRule: '上場五張：放過的那張休息 2 手。',
+      restRule: '上場五張：放過的那張休息 3 手。',
       handsLu: '第 2 輪起只上場五張，回第 1 輪再按',
       backSub: '換輪每張回 3 格、整輪沒出的回滿'
     },
