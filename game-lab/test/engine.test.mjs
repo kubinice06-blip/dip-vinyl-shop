@@ -8349,5 +8349,206 @@ section('49 v7 S1b 策略：上場整組一起挑（luV7Score／luV7Best／lineu
     ok(bad === 0 && fights > 40 && restFights > 20, '六支策略 × A1–A3＋B1–B3：整趟每一步合法（領獎、買唱片、上場、對決）', { fights, restFights, bad }); }
 });
 
+section('50 v7 A4 翻面（SPEC §2 A4；content C.v7.flip；現成的翻面機制改設定）：六張出貨輔助牌 Lv1 就翻面、條件一律看穿（含他想抓你上一手而你剋中）、給什麼照表（三張再發動、三張下一手剋中多扣 2）、Lv2／Lv3 再多扣 1／2、發動那手不算、一場一次、留到下一位、被唬多扣在 v7＝0、原本的 C.encore／C.assist 鍵不動、a4 沒開＝逐字舊行為（序章、切磋、?fac=1 不套）、aceGrowView／encoreLine 的 v7 版、preview＝resolve、存讀檔、整趟合法', () => {
+  EN.setCtx(null);
+  const K = V7K, J = x => JSON.stringify(x), cl = x => JSON.parse(J(x)), F = K.v7.flip, L = K.assist.list, IDS = TIERS.flatMap(t => L[t]);
+  const tierOf = id => TIERS.find(t => L[t].includes(id));
+  const AGAIN = IDS.filter(id => F.give[id] === 'again'), HIT = IDS.filter(id => F.give[id] === 'hit');
+  const NIL = { kind: 'tie', toE: 0, toP: 0 }, CAUGHT = { kind: 'counter', toE: 1, toP: 0, caught: true }, MISS = { kind: 'counter', toE: 1, toP: 0, caught: false };
+  const newA = (sk, id, v7, o) => { const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: tierOf(id), aceId: id, prologue: false, v7 }, o || {})); const bp = EN.bargainPolicy(r, K); if (bp) EN.choose(r, K, bp); return r; };
+  const duelOf = (sk, id, v7, o) => { const r = newA(sk, id, v7, o), f = EN.startFight(r, K, {}); f.duel.e.def = 0; return { r, d: f.duel }; };
+  const a0 = d => EN.legalActions(d)[0], fire = (d, dbg) => EN.resolveTurn(d, Object.assign({}, a0(d), { apex: true }), { debugOutcome: dbg }), step = (d, dbg) => EN.resolveTurn(d, a0(d), { debugOutcome: dbg });
+  const encEv = ev => ev.find(e => e.t === 'encore') || null;
+  // 這一手「他出 X、你剋中」的一組（真的結算，不用 debugOutcome）：回 {act, i, X}
+  const counterPick = (d, okX) => { for (let i = 0; i < d.e.hand.length; i++) for (const X of ATTRS) { if (okX && !okX(X)) continue; for (const act of EN.legalActions(d)) { const pv = EN.preview(d, act, { i, attr: X }); if (pv && pv.kind === 'counter' && pv.toE > 0) return { act, i, X }; } } return null; };
+  const advance = r => { for (let g = 0; g < 60 && r.pending && !r.over; g++) { const st = EN.nextStep(r); EN.choose(r, K, st === 'level' || st === 'retry' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {})); } for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch); if (r.lineupDue && EN.runPolicy(r, K)) EN.choose(r, K, EN.runPolicy(r, K)); };
+
+  // ---- content：開關、數字；原本的鍵不動 ----
+  ok(K.v7.rules.a4 === true && EN.V7_IMPL.includes('a4') && EN.V7_DUEL.includes('a4'), 'C.v7.rules.a4 開著、engine V7_IMPL 登記了、對決層讀得到');
+  eq([F.lv1, F.when, F.hit, F.lvHit, F.readCaught, F.readHit], [true, 'caught', 2, [0, 1, 2], true, 0], 'C.v7.flip：Lv1 就翻面、條件看穿、下一手剋中多扣 2、Lv2／Lv3 再 +1／+2、被讀到也算、被唬多扣 0');
+  eq([AGAIN, HIT], [["radiohead|ok computer", "bob marley & the wailers|exodus", "les rallizes dénudés|'77 live"], ["barney wilen|zodiac", "高柳昌行|eclipse-侵蝕", "einstürzende neubauten|kollaps"]], '給什麼照規格的表：安全氣囊／調暗燈光／看穿＝再發動一次；黃道借星／侵蝕／一拆就塌＝下一手剋中多扣');
+  ok(K.assist.encore === false && K.encore.on === true && K.encore.hit === 1 && K.encore.byFamily['deckCut:hand'].heresy === 'sameWin' && J(K.assist.grow.cards[IDS[0]]) === J([{ encore: true }, { encore: true, encN: 2 }]) && K.trial.curve.read.hit.n === 1,
+    '原本的鍵不動：C.assist.encore false、C.encore.hit 1、byFamily、C.assist.grow.cards、C.trial.curve.read.hit.n 1');
+  { const bad = f => { const x = cl(K.v7); f(x); return v7Problems(Object.assign({}, C0V7, { v7: x }), EN).length; };
+    ok(bad(x => { x.flip.when = 'lowhp'; }) > 0 && bad(x => { x.flip.when = 'nope'; }) > 0 && bad(x => { x.flip.zz = 1; }) > 0 && bad(x => { x.flip.hit = 0; }) > 0 && bad(x => { x.flip.readHit = 3; }) > 0 && bad(x => { x.flip.when = 'sameWin'; }) === 0, 'check-content：flip 的鍵白名單、when 要是翻面的條件（不准背水）、數字範圍'); }
+
+  // ---- 純函式：v7AbilityOf／v7Flip（每張 × Lv1–3）；沒給快照＝abilityOf 逐字 ----
+  { const V = EN.v7Of(K, 'a4'), want = (id, lv) => F.give[id] === 'hit' ? { when: 'caught', give: 'hit', n: F.hit + F.lvHit[lv - 1], read: true } : Object.assign({ when: 'caught', give: 'again' }, F.lvHit[lv - 1] > 0 ? { plus: F.lvHit[lv - 1] } : {}, { read: true });
+    let bad = 0, same = 0, n = 0;
+    for (const id of IDS) for (const lv of [1, 2, 3]) {
+      n++; const ab = EN.v7AbilityOf(K, id, lv, V), old = EN.abilityOf(K, id, lv);
+      if (J(ab.encore) !== J(want(id, lv))) bad++;
+      const rest = Object.assign({}, ab); delete rest.encore; const rest0 = Object.assign({}, old); delete rest0.encore;
+      if (J(rest) === J(rest0) && J(EN.v7AbilityOf(K, id, lv, null)) === J(old) && J(EN.v7AbilityOf(K, id, lv, EN.v7Of(K, 'a1,a2,a3,b1,b2,b3'))) === J(old)) same++;
+    }
+    ok(bad === 0 && same === n, 'v7AbilityOf：六張 × Lv1–3 的翻面＝表上的（hit 2／3／4；again、again＋1、again＋2）；其他欄位不動；沒有快照或 a4 沒開＝abilityOf 逐字', { bad, same, n });
+    ok(IDS.every(id => !EN.abilityOf(K, id, 1).encore) && EN.abilityOf(K, "einstürzende neubauten|kollaps", 2).encore.when === 'sameWin' && EN.abilityOf(K, IDS[0], 3).encore.n === 2, '舊規則照舊：Lv1 不翻面、Lv2 照家族（一拆就塌＝同色比贏）、Lv3 encN 2');
+    const V2 = cl(V); V2.flip.lv1 = false;
+    ok(IDS.every(id => !EN.v7AbilityOf(K, id, 1, V2).encore && EN.v7AbilityOf(K, id, 2, V2).encore.give === F.give[id]), 'flip.lv1 false＝Lv1 沒有翻面、Lv2 起照 v7 的表');
+    const V3 = cl(V); V3.flip.readCaught = false; V3.flip.when = 'sameWin'; V3.flip.hit = 3;
+    eq(EN.v7AbilityOf(K, HIT[0], 2, V3).encore, { when: 'sameWin', give: 'hit', n: 4 }, '數字與條件都從快照讀（改快照就跟著變）');
+    const trial = Object.assign({}, K, { assist: Object.assign({}, K.assist, { trial: true }) }), other = EN.apexList(trial, 'hall').map(e => e.card).find(id => !IDS.includes(id));
+    ok(other && J(EN.v7AbilityOf(trial, other, 1, V)) === J(EN.abilityOf(trial, other, 1)) && EN.v7FlipCfg(V, other) === null, '?apex=1 試做的其他卡不在表上＝一個字都不動（byFamily 照舊）'); }
+
+  // ---- 對決：a4 開著 Lv1 就有翻面；沒開＝沒有（逐字舊行為）----
+  { let on = 0, off = 0, offAll = 0, snap = 0;
+    for (const id of IDS) {
+      const A = duelOf('a4-on-' + id, id, 'a4').d, B = duelOf('a4-on-' + id, id, 'a1,a2,a3,b1,b2,b3').d, C = duelOf('a4-on-' + id, id, false).d;
+      if (A.p.enc && A.p.enc.when === 'caught' && A.p.enc.give === F.give[id] && A.p.enc.read === true && A.p.enc.state === 'idle' && !('plus' in A.p.enc) && A.encNum.hit === (F.give[id] === 'hit' ? F.hit : K.encore.hit)) on++;
+      if (!B.p.enc && !B.p.ability.encore) off++;
+      if (!C.p.enc && !C.v7 && C.e.hit === undefined === (EN.trialGuest(K, 1, 'normal', 0, null).hit === 0)) offAll++;
+      if (A.v7 && A.v7.rules.a4 === true && J(A.v7.flip) === J(F)) snap++;
+    }
+    eq([on, off, offAll, snap], [6, 6, 6, 6], '六張：a4 開著開打就有翻面（條件看穿、給什麼照表、被讀到也算）；a4 沒開、v7 全關＝Lv1 沒有翻面'); }
+
+  // ---- 條件：發動那手不算、下一手起看穿就翻面、一場一次 ----
+  for (const id of IDS) {
+    const give = F.give[id], { d } = duelOf('a4-lit-' + id, id, 'a4'); d.p.hp = Math.max(1, d.p.max - 6);
+    const e0 = step(d, CAUGHT);                                  // 還沒發動：看穿也不算
+    const e1 = fire(d, CAUGHT);                                  // 發動那手：不算
+    const e2 = step(d, MISS);                                    // 剋中但他沒唬：不算
+    const st3 = d.p.enc.state, e3 = step(d, CAUGHT), ev = encEv(e3);
+    ok(!encEv(e0) && !encEv(e1) && !encEv(e2) && st3 === 'wait' && !!ev && ev.give === give && ev.src === 'hit' && ev.when === 'caught' && !ev.via, id + '：沒發動不算、發動那手不算、沒看穿不算；發動之後看穿他一次＝翻面', { e3: e3.map(e => e.t), st3 });
+    if (give === 'again') {
+      const A = d.p.ability, v = EN.view(d);
+      ok(d.p.enc.state === 'hit' && !d.p.aceUsed && v.apex.can === true && !d.p.enc.px && !v.enc.plus, id + '：再發動一次（Lv1 沒有另外多扣）');
+      const hp0 = d.p.hp, ap = fire(d, NIL).find(e => e.t === 'apex');
+      ok(!!ap && d.p.enc.state === 'done' && d.p.aceUsed && (A.op !== 'heal' || (ap.heal === A.params.n && d.p.hp === hp0 + A.params.n)) && (A.op !== 'seal' || (!!ap.seal && d.e.sealFrom === ap.n + 1 && d.e.sealTo === ap.n + 1)) && (A.op !== 'reveal' || ['honest', 'bluff'].includes(ap.reveal)),
+        id + '：第二次發動照樣生效（' + A.op + '）', ap);
+      ok(!d.over ? !encEv(step(d, CAUGHT)) && !EN.canApex(d) : true, id + '：一場一次（再看穿不會再翻、不能發動第三次）');
+    } else {
+      const v = EN.view(d), pk = counterPick(d);
+      ok(d.p.enc.state === 'next' && d.p.enc.at === d.n && v.enc.next === 'hit' && v.enc.n === F.hit && d.encNum.hit === F.hit, id + '：下一手剋中多扣 ' + F.hit, v.enc);
+      if (ok(!!pk, id + '：找得到一手剋得中的')) {
+        const d0 = cl(d); d0.p.enc.state = 'done';
+        const p1 = EN.preview(d, pk.act, { i: pk.i, attr: pk.X }), p0 = EN.preview(d0, pk.act, { i: pk.i, attr: pk.X });
+        const cmp = ATTRS.map(X => EN.legalActions(d).map(act => { const a = EN.preview(d, act, { i: 0, attr: X }), b = EN.preview(d0, act, { i: 0, attr: X }); return a.kind === 'counter' && a.toE > 0 ? a.toE - b.toE === F.hit : a.toE === b.toE && a.toP === b.toP; }).every(Boolean)).every(Boolean);
+        ok(p1.toE - p0.toE === F.hit && p1.notes.some(x => x.enc === 'hit' && x.n === F.hit) && cmp, id + '：那一手剋中才多扣 ' + F.hit + '（沒剋中的結果不變；結果句小字）', { p1: p1.toE, p0: p0.toE });
+        const cv = EN.resolveTurn(d, pk.act, { forcedPlay: { i: pk.i, attr: pk.X } }).find(e => e.t === 'clash');
+        ok(cv.toE === p1.toE && d.p.enc.state === 'done' && d.log[d.log.length - 1].encBonus === 'hit', id + '：preview＝resolve；吃掉就沒了');
+      }
+    }
+  }
+
+  // ---- 看穿的兩條路（真的結算）：看得出來的唬、他想抓你上一手（半指／不露時沒說謊）；readHonest、唬到另一色（不露）不算；readCaught false＝只認唬 ----
+  { const mk = (sk, mut) => { const id = AGAIN[0], r = newA(sk, id, 'a4'); if (mut) mut(r.v7.flip); const d = EN.startFight(r, K, {}).duel; d.e.def = 0; d.p.hp = d.p.max - 4; fire(d, NIL); return d; };
+    const setPlan = (d, why, kind, pk) => { d.plan.why = why; d.plan.hint.kind = kind; d.plan.hint.not = null; d.plan.attr = pk.X; d.plan.idx = pk.i; d.plan.bluff = pk.X !== d.plan.hint.attr; };
+    const run1 = (sk, why, kind, lie, mut) => { for (let t = 0; t < 30; t++) { const d = mk(sk + '-' + t, mut), pk = counterPick(d, X => (X !== d.plan.hint.attr) === lie); if (!pk) continue; setPlan(d, why, kind, pk); const ev = encEv(EN.resolveTurn(d, pk.act)); return ev ? (ev.via || 'lie') : null; } return 'nopick'; };
+    const R = { lie: run1('a4-w1', 'bluff', 'one', true), readOne: run1('a4-w2', 'read', 'one', true), readNone: run1('a4-w3', 'read', 'none', true), readHalf: run1('a4-w4', 'read', 'half', true),
+      bluffNone: run1('a4-w5', 'bluff', 'none', true), readHonest: run1('a4-w6', 'readHonest', 'none', false), honest: run1('a4-w7', 'honest', 'one', false),
+      offLie: run1('a4-w8', 'bluff', 'one', true, f => { f.readCaught = false; }), offRead: run1('a4-w9', 'read', 'none', true, f => { f.readCaught = false; }) };
+    eq(R, { lie: 'lie', readOne: 'lie', readNone: 'read', readHalf: 'read', bluffNone: null, readHonest: null, honest: null, offLie: 'lie', offRead: null },
+      '明指的唬＝看穿；他想抓你上一手（why read）明指＝本來就算、半指／不露＝靠新的一條算（via read）；不露時的唬、讀你正好等於計畫色、照實＝不算；readCaught false＝只認看得出來的唬');
+    const d = mk('a4-w10'), pk = counterPick(d, X => X !== d.plan.hint.attr); setPlan(d, 'read', 'none', pk);
+    const ev = encEv(EN.resolveTurn(d, pk.act)), v = EN.view(d);
+    ok(ev.via === 'read' && v.enc.via === 'read' && v.enc.read === true && d.log[d.log.length - 1].enc.via === 'read', '靠被讀到成立的：事件、view().enc、本場紀錄都帶 via read'); }
+
+  // ---- 養成：Lv2／Lv3 再多扣 1／2（hit＝3／4；again＝再發動＋下一手 1／2，只管那一手）----
+  for (const lv of [2, 3]) {
+    const ex = F.lvHit[lv - 1];
+    { const id = HIT[lv - 2], { d } = duelOf('a4-lv-h' + lv, id, 'a4', { aceLvs: { [id]: lv } }); fire(d, NIL); step(d, CAUGHT);
+      const pk = counterPick(d), d0 = cl(d); d0.p.enc.state = 'done';
+      ok(d.p.ability.lv === lv && d.encNum.hit === F.hit + ex && EN.view(d).enc.n === F.hit + ex && !!pk && EN.preview(d, pk.act, { i: pk.i, attr: pk.X }).toE - EN.preview(d0, pk.act, { i: pk.i, attr: pk.X }).toE === F.hit + ex, 'Lv' + lv + ' 下一手剋中多扣那幾張：' + (F.hit + ex)); }
+    { const id = AGAIN[lv - 2], { d } = duelOf('a4-lv-a' + lv, id, 'a4', { aceLvs: { [id]: lv } }); d.p.hp = d.p.max - 6; fire(d, NIL);
+      const ev = encEv(step(d, CAUGHT)), v = EN.view(d), pk = counterPick(d), d0 = cl(d); delete d0.p.enc.px;
+      ok(ev && ev.give === 'again' && ev.plus === ex && d.p.enc.plus === ex && J(d.p.enc.px) === J({ at: d.n, n: ex }) && v.enc.plus === ex && v.enc.nextPlus === ex && v.apex.can === true, 'Lv' + lv + ' 再發動那幾張：翻面＝再發動一次＋下一手剋中多扣 ' + ex, { ev, enc: d.p.enc });
+      if (ok(!!pk, 'Lv' + lv + '：找得到一手剋得中的')) {
+        const p1 = EN.preview(d, pk.act, { i: pk.i, attr: pk.X }), p0 = EN.preview(d0, pk.act, { i: pk.i, attr: pk.X });
+        ok(p1.toE - p0.toE === ex && p1.notes.some(x => x.enc === 'hit' && x.n === ex), 'Lv' + lv + '：那一手剋中多扣 ' + ex);
+        const cv = EN.resolveTurn(d, Object.assign({}, pk.act, { apex: true }), { forcedPlay: { i: pk.i, attr: pk.X } }).find(e => e.t === 'clash');
+        ok(cv.toE >= p1.toE && !d.p.enc.px && d.log[d.log.length - 1].encPlus === ex && d.p.enc.state === 'done' && (d.over || !EN.view(d).enc.nextPlus), 'Lv' + lv + '：同一手可以一邊再發動一邊吃多扣；多扣只管那一手');
+      } }
+  }
+
+  // ---- 留到下一位：最後一手才翻面＝整份留（again＋多扣一起留；只留一場）----
+  { const KILL = { kind: 'counter', toE: 99, toP: 0, caught: true };
+    const carry = (id, lv) => { const r = newA('a4-cy-' + id + lv, id, 'a4', lv > 1 ? { aceLvs: { [id]: lv } } : {}), d = EN.startFight(r, K, {}).duel; d.p.hp = d.p.max - 3; fire(d, NIL); const ev = step(d, KILL); const out = EN.finishFight(r, K); advance(r); const d2 = EN.startFight(r, K, {}).duel; return { r, d, ev, out, d2 }; };
+    const a = carry(AGAIN[1], 3), h = carry(HIT[0], 2), a1 = carry(AGAIN[0], 1);
+    ok(a.d.over.win && J(a.d.over.encCarry) === J({ give: 'again', plus: 2 }) && J(a.out.encCarry) === J({ give: 'again', plus: 2 }) && encEv(a.ev).carry === true, '再發動＋多扣 2 的那張：最後一手翻面＝兩樣一起留到下一位', a.d.over);
+    ok(a.d2.p.enc.state === 'carry' && J(a.d2.p.enc.px) === J({ at: 1, n: 2 }) && EN.view(a.d2).enc.nextPlus === 2 && a.r.encCarry === null, '下一場：能力發動完會再回來一次、第一手剋中多扣 2；run.encCarry 吃掉了');
+    { const d = a.d2; d.e.def = 0; const pk = counterPick(d), d0 = cl(d); delete d0.p.enc.px;
+      ok(!!pk && EN.preview(d, pk.act, { i: pk.i, attr: pk.X }).toE - EN.preview(d0, pk.act, { i: pk.i, attr: pk.X }).toE === 2, '留下來的多扣：第一手剋中 +2');
+      const ev = fire(d, NIL), back = encEv(ev);
+      ok(back && back.src === 'carry' && !back.plus && !d.p.enc.px && EN.canApex(d) === !d.over, '留下來的再發動：這手打完能力回來（不再多給一次多扣）'); }
+    ok(J(h.d.over.encCarry) === J({ give: 'hit' }) && h.d2.p.enc.state === 'next' && h.d2.p.enc.at === 1 && h.d2.encNum.hit === F.hit + 1, '下一手多扣的那張：留到下一場第一手（Lv2＝3）');
+    ok(J(a1.d.over.encCarry) === J({ give: 'again' }) && a1.d2.p.enc.state === 'carry' && !a1.d2.p.enc.px, 'Lv1 再發動的那張：只留再發動（沒有多扣）'); }
+
+  // ---- 被唬到多扣：v7（a4）＝0；沒開＝照舊 ----
+  { const V = EN.v7Of(K, 'a4'), VB = EN.v7Of(K, 'a1,a2,a3,b1,b2,b3'), RH = K.trial.curve.read.hit;
+    let zero = 0, old = 0, n = 0;
+    for (const pos of [1, 5, 8, 11, 16, 26, 60]) for (const cls of ['normal', 'elite', 'boss']) { n++; const want = pos >= RH.from ? RH.n : 0;
+      if (EN.trialGuest(K, pos, cls, 0, V).hit === 0) zero++;
+      if (EN.trialGuest(K, pos, cls, 0, VB).hit === want && EN.trialGuest(K, pos, cls, 0, null).hit === want) old++;
+      const g1 = EN.trialGuest(K, pos, cls, 0, V), g0 = EN.trialGuest(K, pos, cls, 0, null); g1.hit = g0.hit; if (J(g1) !== J(g0)) old = -99; }
+    ok(zero === n && old === n && RH.n === 1, 'trialGuest：a4 開著被唬到多扣＝0（每一位）；沒開＝C.trial.curve.read.hit；其他欄位一個都不動', { zero, old, n });
+    const V1 = cl(V); V1.flip.readHit = 2; ok(EN.trialGuest(K, 30, 'normal', 0, V1).hit === 2 && EN.trialGuest(K, 1, 'normal', 0, V1).hit === (1 >= RH.from ? 2 : 0), 'readHit 從快照讀（起算的位數照舊）');
+    const cnt = v7 => { let feint = 0, hitOn = 0, fights = 0; const res = v7Play('a4-feint', v7, 30, 'novice', { duel: d => { fights++; if (d.e.hit > 0) hitOn++; }, hand: d => { if (d.last && d.last.notes.some(x => x.stat === 'feint')) feint++; } }); return { feint, hitOn, fights, bad: res.bad }; };
+    const on = cnt('a1,a2,a3,a4,b1,b2,b3'), off = cnt('a1,a2,a3,b1,b2,b3');
+    ok(on.bad === 0 && on.feint === 0 && on.hitOn === 0 && on.fights > 5 && off.hitOn > 0, '整趟：a4 開著沒有任何一場帶被唬多扣、結果句沒有那行小字（老闆 tip_hit 就不會出）；沒開＝照舊有', { on, off }); }
+
+  // ---- a4 沒開＝逐字舊行為：flip 那一節亂改也不影響（沒有任何地方讀）；序章那一趟、切磋、?fac=1 不套 ----
+  { const hashRun = (K2, v7, id) => { const r = EN.newRun(K2, { seedKey: 'a4-off', runNo: 2, ace: tierOf(id), aceId: id, prologue: false, v7, aceLvs: { [id]: 2 } }), RG = lcg(77), mem = {}; let h = 1, fights = 0;
+      for (let g = 0; g < 2000 && !r.over && r.pos <= 12; g++) {
+        if (EN.canBargainPick(r) && !r.pending) { EN.choose(r, K2, EN.bargainPolicy(r, K2)); continue; }
+        if (r.pending) { const st = EN.nextStep(r); EN.choose(r, K2, st === 'level' || st === 'retry' ? EN.runPolicy(r, K2) : EN.cPolicy(r, K2, {})); continue; }
+        for (const ch of EN.lineupPrep(r, K2)) EN.choose(r, K2, ch);
+        if (r.lineupDue && EN.runPolicy(r, K2)) { EN.choose(r, K2, EN.runPolicy(r, K2)); continue; }
+        const f = EN.startFight(r, K2, {}); let k = 0; while (!f.duel.over && k++ < 20) EN.resolveTurn(f.duel, EN.policies.thoughtful(f.duel, RG, mem, K2));
+        h = EN.fnv1a32(h + '|' + J(f.duel)); fights++; EN.finishFight(r, K2);
+      } return { h, fights }; };
+    const KX = Object.assign({}, K, { v7: Object.assign({}, K.v7, { flip: { lv1: false, when: 'combo2', give: Object.fromEntries(IDS.map(id => [id, 'hit'])), hit: 3, lvHit: [3, 3, 3], readCaught: false, readHit: 2 } }) });
+    const S = 'a1,a2,a3,b1,b2,b3', x = hashRun(K, S, IDS[1]), y = hashRun(KX, S, IDS[1]), z = hashRun(K, S + ',a4', IDS[1]);
+    ok(x.fights > 8 && x.h === y.h && x.h !== z.h, 'a4 沒開：C.v7.flip 怎麼改，整趟逐手都一樣（Lv2 的翻面照 C.encore 的家族）；開了才不一樣', { x, y, z });
+    const rp = EN.newRun(K, { seedKey: 'a4-pro', runNo: 1, ace: 'hall' }); ok(!rp.v7 && rp.prologue === 'pending', '序章那一趟沒有快照（照舊規則）');
+    const rf = EN.newRun(K, { seedKey: 'a4-fac', runNo: 2, ace: 'hall', aceId: IDS[0], prologue: false, v7: 'a4', fac: true }), bp = EN.bargainPolicy(rf, K); if (bp) EN.choose(rf, K, bp);
+    const df = EN.startFight(rf, K, {}).duel; ok(!!rf.fac && !df.p.enc && !df.p.ability.encore, '?fac=1 那一趟不套 v7 的翻面');
+    const fake = (sk, pos) => ({ seedKey: sk, runNo: 2, pos, prologue: 'done', pending: null, over: null, duel: null, dare: null });
+    let r = null;
+    for (let s = 0; s < 300 && !r; s++) for (let p = 6; p <= 20 && !r; p++) { if (EN.classAt(p) !== 'normal' || !EN.encOffer(fake('a4-spar' + s, p), K)) continue; const x2 = newA('a4-spar' + s, IDS[0], 'a4'); EN.jumpTo(x2, K, p); if (EN.nextStep(x2) === 'fight' && EN.encOffer(x2, K)) r = x2; }
+    if (ok(!!r, '切磋：找得到一位')) { for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch); if (r.lineupDue && EN.runPolicy(r, K)) EN.choose(r, K, EN.runPolicy(r, K));
+      EN.choose(r, K, { type: 'encOpen' }); EN.choose(r, K, { type: 'encAccept' }); const s1 = EN.encStart(r, K, {});
+      ok(!!s1 && !s1.duel.v7 && !s1.duel.p.enc && !s1.duel.p.ability.encore, '切磋那場：沒有快照、沒有翻面（照舊）'); } }
+
+  // ---- 給畫面：aceGrowView 的 v7 版、encoreLine／encoreTag 接得起來 ----
+  { const V = EN.v7Of(K, 'a4'), N = K.assist.grow.need, U = K.encore.ui;
+    const g = (id, xp, v) => { const x = EN.aceGrowView(K, id, xp, v); return [x.lv, x.nextKind, x.nextN, !!(x.ability && x.ability.encore), x.max]; };
+    eq([g(HIT[0], 0, V), g(HIT[0], N[0], V), g(HIT[0], N[1], V), g(AGAIN[0], 0, V), g(AGAIN[0], N[0], V), g(AGAIN[0], N[1], V)],
+      [[1, 'encN', 3, true, false], [2, 'encN', 4, true, false], [3, null, null, true, true], [1, 'encN', 1, true, false], [2, 'encN', 2, true, false], [3, null, null, true, true]],
+      'aceGrowView（v7）：Lv1 就有翻面；下一級＝翻面加成變成 3／4（多扣那幾張）、1／2（再發動那幾張）');
+    eq([g(HIT[0], 0), g(HIT[0], N[0]), g(AGAIN[0], 0, EN.v7Of(K, 'a1,a2'))], [[1, 'encore', null, false, false], [2, 'encN', 2, true, false], [1, 'encore', null, false, false]], 'aceGrowView 沒給快照或 a4 沒開＝逐字舊行為（Lv2 學會翻面、Lv3 加成 2）');
+    const line = (id, lv) => EN.encoreLine(K, EN.v7AbilityOf(K, id, lv, V).encore), tag = (id, lv) => EN.encoreTag(K, EN.v7AbilityOf(K, id, lv, V).encore);
+    eq([line(AGAIN[0], 1), line(AGAIN[0], 3), line(HIT[0], 1), line(HIT[0], 2)],
+      ['翻面：看穿他一次，再發動一次。', '翻面：看穿他一次，再發動一次，下一手剋中多扣 2。', '翻面：看穿他一次，下一手剋中多扣 2。', '翻面：看穿他一次，下一手剋中多扣 3。'], 'encoreLine：說明句照 v7 的翻面（全是現成的字接起來）');
+    eq([tag(AGAIN[0], 1), tag(AGAIN[0], 2), tag(HIT[0], 3)], ['看穿→再一次', '看穿→再一次＋多扣 1', '看穿→多扣 4'], 'encoreTag：籤');
+    ok(U.give.again === '再發動一次' && U.give.hit === '下一手剋中多扣 {n}' && U.tpl === '翻面：{when}，{give}。', 'C.encore.ui 原字不動'); }
+
+  // ---- 整趟：六張 × 策略，每一手 preview＝resolve、合法、存讀檔逐手相同；真的會翻面、會再發動、會吃到多扣 ----
+  { let hands = 0, bad = 0, pvBad = 0, lit = 0, via = 0, again2 = 0, bonus = 0, plus = 0, saveBad = 0, fights = 0, carried = 0;
+    const pols = QUICK ? ['thoughtful'] : ['thoughtful', 'v7readerH', 'novice'];
+    IDS.forEach((id, ix) => { for (const pol of pols) {
+      const r = newA('a4-run-' + ix + pol, id, 'a1,a2,a3,a4,b1,b2,b3', { aceLvs: { [id]: 1 + (ix % 3) } }), RG = lcg(500 + ix), mem = {};
+      for (let g = 0; g < 3000 && !r.over && r.pos <= (QUICK ? 12 : 24); g++) {
+        if (r.pending) { const st = EN.nextStep(r), x = EN.choose(r, K, st === 'level' || st === 'retry' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {})); if (!x || !x.ok) { bad++; break; } continue; }
+        for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch);
+        if (r.lineupDue && EN.runPolicy(r, K)) { EN.choose(r, K, EN.runPolicy(r, K)); continue; }
+        if (EN.canShop(r)) for (const ch of EN.shopPolicy(r, K, 'smart')) EN.choose(r, K, ch);
+        const f = EN.startFight(r, K, {}); if (!f) { bad++; break; }
+        let d = f.duel, k = 0; fights++; if (d.p.enc && d.p.enc.src === 'carry') carried++;
+        while (!d.over && k++ < 20) {
+          const a = EN.policies[pol](d, RG, mem, K); if (!EN.isLegal(d, a)) { bad++; break; }
+          const pv = EN.preview(d, a, { i: d.plan.idx, attr: d.plan.attr }), twin = cl(d), ev = EN.resolveTurn(d, a), cv = ev.find(e => e.t === 'clash'), ev2 = EN.resolveTurn(twin, a);
+          hands++; if (!cv || cv.toE !== pv.toE || cv.toP !== pv.toP) pvBad++;
+          if (J(ev) !== J(ev2) || J(d) !== J(twin)) saveBad++;
+          const en = encEv(ev); if (en && en.src === 'hit') { lit++; if (en.via === 'read') via++; }
+          if (d.stats.apexAt2 === d.n && ev.some(e => e.t === 'apex')) again2++;
+          const LG = d.log[d.log.length - 1]; if (LG.encBonus === 'hit' && cv.kind === 'counter') bonus++; if (LG.encPlus > 0) plus++;
+        }
+        r.duel = d; EN.finishFight(r, K);
+      } } });
+    console.log('     a4 runs: ' + J({ fights, hands, lit, via, again2, bonus, plus, carried }));
+    ok(bad === 0 && pvBad === 0 && saveBad === 0 && hands > 300, 'A1–A4＋B1–B3 整趟：每一步合法、preview＝resolve、對決存讀檔後逐手相同', { bad, pvBad, saveBad, hands });
+    ok(lit > 10 && again2 > 0 && bonus > 0, '真的會發生：翻面成立、再發動、吃到下一手多扣', { lit, via, again2, bonus, plus }); }
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }

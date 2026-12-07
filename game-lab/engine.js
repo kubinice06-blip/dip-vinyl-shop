@@ -302,6 +302,10 @@
 //            newRun(content, {v7}) 快照 run.v7＝{rules:{a2:true…}, <開著那幾條的數字節>}（序章那一趟不寫；o.v7＝v7Parse 吃的值：false／'0' 全關、'all'、'a1,a2' 清單、沒給＝照 content）；
 //            fightSetup → startDuel(pDef, eDef, {v7}) 快照 duel.v7（只留 V7_DUEL 那幾條；序章那場、有劇本、切磋不寫）。沒有快照＝舊規則，run／duel／view 不多欄位。
 //            V7_RULES · V7_SEC · V7_DUEL · V7_IMPL（已經接上引擎的規則；做完一條加一條）· v7Parse · v7Of · v7Duel · v7On(run｜duel, id) · backOf(card) · v7Backs(hand) · v7Colors(backs) · v7Safe(S)
+//            A4 翻面（E2；現成的 Encore 機制改設定）：fightSetup 把 run.v7.flip 交給 playerDef（序章、切磋、?fac=1 不給）→ v7Flip 蓋掉出貨六張的 ability.encore：
+//              Lv1 就有（flip.lv1）、when 一律 flip.when（caught）、give 照 flip.give（'again' 再發動一次｜'hit' 下一手剋中多扣 flip.hit）、Lv2／Lv3 再多扣 flip.lvHit（'hit'＝加進 enc.n；'again'＝enc.plus）、
+//              flip.readCaught＝他想抓你上一手（why 'read'）而你剋中也算看穿（{t:'encore', via:'read'}）。trialGuest 的被唬到多扣＝flip.readHit（0＝拿掉）。
+//              v7FlipCfg(V, cardId) · v7Flip(ability, F, lv) · v7AbilityOf(content, cardId, lv, V) · aceGrowView(content, cardId, xp, V) · view().enc 多 n／plus／nextPlus／read／via
 // ============================================================================================================================
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -442,7 +446,7 @@
   const V7_DUEL = ['a1', 'a2', 'a4', 'b2'];
   // 已經接上引擎的規則：S1 各棒做完一條、在這裡加一條。沒列的＝快照裡有那條、但引擎還沒有任何地方讀它（開了等於沒開）。
   //   content 的 C.v7.rules 只准打開列在這裡的（check-content v7Problems）；sim 把它寫進 report.v7.impl，量尺腳本 dev/v7/build/rulers.mjs 用它判斷哪幾列還量不到
-  const V7_IMPL = ['a1', 'a2', 'a3', 'b1', 'b2', 'b3'];   // S1a：A1（引擎側 view().eBacks）、A2（beginHand）、A3（trialDeck＋戰利品）；S1b：B1（trialGuest／finishFight）、B2（resolveTurn 休息＋換輪回格）、B3（newRun lineupFrom）
+  const V7_IMPL = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3'];   // S1a：A1（引擎側 view().eBacks）、A2（beginHand）、A3（trialDeck＋戰利品）；S1b：B1（trialGuest／finishFight）、B2（resolveTurn 休息＋換輪回格）、B3（newRun lineupFrom）；E2：A4（翻面：playerDef→v7Flip、encWhen、trialGuest readHit）
   // v7Parse(x) -> undefined（沒指定＝照 content.v7.rules）｜false（全關）｜'all'（全開）｜[規則…]（只開列出的；不認得的丟掉、照 V7_RULES 的順序、不重複）。
   //   網址 ?v7=、sim --v7、newRun 的 o.v7 都走這裡：'0'／'off'／false＝全關；'all'；'a1,a2'／['a1','a2']／{a1:true,a2:true}＝清單；''／'1'／true／沒給＝照 content
   function v7Parse(x) {
@@ -625,14 +629,56 @@
     const L = G.cards && G.cards[cardId]; if (!Array.isArray(L)) return null;
     const k = Math.min(lv, L.length + 1); const x = L[k - 2]; return x ? Object.assign({ lv: k }, clone(x)) : null;
   }
-  function aceGrowView(content, cardId, xp) {
+  //   v7 A4（第 4 個參數 V＝run.v7 或 v7Of 的快照；沒給、a4 沒開、這張不在 flip.give＝逐字舊行為）：能力照 v7AbilityOf（Lv1 就有翻面）；
+  //     下一級＝翻面加成的數字變了才寫 nextKind 'encN'、nextN＝下一級的數字（'hit' 那幾張＝下一手剋中多扣幾；'again' 那幾張＝再發動之外下一手剋中多扣幾）
+  function aceGrowView(content, cardId, xp, V) {
     const G = growCfg(content); if (!G) return null;
     const lv = aceLvOf(content, xp), need = Array.isArray(G.need) ? G.need : [], next = need[lv - 1];
     const g = next != null ? growAt(content, cardId, lv + 1) : null;   // 最高級＝沒有下一級
     const cur = growAt(content, cardId, lv), had = !!(cur && cur.encore);
-    return { lv, xp: xp | 0, next: next != null ? next : null, left: next != null ? Math.max(0, next - (xp | 0)) : null, nextText: g ? g.text || null : null,
+    const out = { lv, xp: xp | 0, next: next != null ? next : null, left: next != null ? Math.max(0, next - (xp | 0)) : null, nextText: g ? g.text || null : null,
       nextKind: !g ? null : g.encN > 0 ? 'encN' : g.encore && !had ? 'encore' : 'num', nextN: g && g.encN > 0 ? g.encN : null,   // 畫面照 nextKind 寫：學會翻面／翻面加成變 n／新說明
       max: next == null, ability: abilityOf(content, cardId, lv), nextAbility: g ? abilityOf(content, cardId, lv + 1) : null };   // 現在這級、下一級的能力（複本；跟對決裡那份同一個函式算）
+    const F = v7FlipCfg(V, cardId);
+    if (F) {
+      const numOf = e => !e ? 0 : e.give === 'again' ? e.plus | 0 : e.n | 0;
+      out.ability = v7Flip(out.ability, F, lv);
+      if (g) {
+        out.nextAbility = v7Flip(out.nextAbility, F, lv + 1);
+        const e0 = out.ability && out.ability.encore, e1 = out.nextAbility && out.nextAbility.encore;
+        if (e1 && !e0) { out.nextKind = 'encore'; out.nextN = null; }
+        else if (e1 && numOf(e1) !== numOf(e0)) { out.nextKind = 'encN'; out.nextN = numOf(e1); }
+        else if (e1) { out.nextKind = g.op || g.params || g.text ? 'num' : null; out.nextN = null; }
+      }
+    }
+    return out;
+  }
+  // v7 A4 翻面（dev/v7/SPEC.md §2 A4；content C.v7.flip → run.v7.flip；現成的翻面機制只改設定）：
+  //   v7FlipCfg(V, cardId)＝V（run.v7／快照）有 a4、flip.give 列了這張 → 那一節；否則 null（?apex=1 試做的其他卡、沒有快照＝一個字都不動）。
+  //   v7Flip(ability, F, lv)：把 abilityOf 那份複本的 encore 換成 v7 的（就地改、回同一份）。lv＝這張王牌幾級（1–3）。
+  //     有沒有翻面：這一級本來就有（養成那一格）或 F.lv1 === true（Lv1 就有）；沒有＝encore 拿掉。
+  //     when＝F.when（沒給＝caught 看穿他一次）；give＝F.give[卡]：'hit'＝下一手剋中多扣 F.hit＋F.lvHit[lv−1]（enc.n）、
+  //       'again'＝再發動一次，另外下一手剋中多扣 F.lvHit[lv−1]（enc.plus；0＝不加這個鍵）；F.readCaught＝「他想抓你上一手（why read）而你剋中」也算看穿（enc.read）
+  //   v7AbilityOf(content, cardId, lv, V)＝abilityOf＋v7Flip（畫面的挑王牌面板、唱片資訊用；V 沒給或這張不在表上＝abilityOf）
+  function v7FlipCfg(V, cardId) {
+    const F = V && V.rules && V.rules.a4 === true && isPlain(V.flip) ? V.flip : null;
+    return F && isPlain(F.give) && ENC_GIVE.includes(F.give[cardId]) ? F : null;
+  }
+  function v7Flip(ab, F, lv) {
+    if (!ab || !F) return ab;
+    const give = F.give[ab.card], had = encOk(ab.encore);
+    if (!had && F.lv1 !== true) { delete ab.encore; return ab; }
+    const L = Array.isArray(F.lvHit) ? Math.max(0, F.lvHit[Math.max(0, Math.min(F.lvHit.length, lv | 0 || 1) - 1)] | 0) : 0;
+    const e = { when: ENC_WHEN.includes(F.when) ? F.when : 'caught', give };
+    if (give === 'hit') e.n = Math.max(1, (F.hit | 0) || 2) + L;
+    else if (give === 'again' && L > 0) e.plus = L;
+    if (F.readCaught === true && e.when === 'caught') e.read = true;
+    ab.encore = e;
+    return ab;
+  }
+  function v7AbilityOf(content, cardId, lv, V) {
+    const ab = abilityOf(content, cardId, lv), F = v7FlipCfg(V, cardId);
+    return F && ab && encCfg(content) ? v7Flip(ab, F, lv > 1 ? lv : 1) : ab;
   }
   // 存檔的立功表 save.aceXp {卡 id: 次數}（畫面存、engine 不碰存檔）：
   //   fixAceXp(content, xp) -> 乾淨的複本（只留頂點卡、非負整數；壞的整欄＝{}）· aceLvsOf(content, xp) -> {卡 id: 2|3}（newRun 的 o.aceLvs；只給 ≥2 的）
@@ -825,17 +871,20 @@
   // 說明句：「安可：看穿他一次，再發動一次。」；o.ace＝7 星王牌那句（「安可：丟出之後看穿他一次，王牌回到手上（6 星）。」）
   //   enc.n（正整數）＝這張自己的加成數字（v6 第 3 段王牌養成 Lv3 encN：abilityOf 的 encore.n、畫面照對決的 encNum 給）；沒給＝照 content（只是說明句，不影響結算）
   const encN = (enc, N) => Number.isInteger(enc && enc.n) && enc.n > 0 ? enc.n : N[enc.give];
+  //   v7 A4：enc.plus（正整數；'again' 那幾張 Lv2 起）＝再發動之外，下一手剋中再多扣幾：加成句接成「再發動一次，下一手剋中多扣 {n}」（兩段都是現成的字）
   function encoreLine(content, enc, o) {
     const X = encCfg(content); if (!X || !encOk(enc)) return '';
     const U = X.ui || {}, N = encNumOf(content), ace = !!(o && o.ace), G = U.give || {};
-    const give = encFill(ace && enc.give === 'again' ? G.ace : G[enc.give], { n: encN(enc, N), star: N.aceStar });
+    let give = encFill(ace && enc.give === 'again' ? G.ace : G[enc.give], { n: encN(enc, N), star: N.aceStar });
+    if (enc.give === 'again' && enc.plus > 0 && G.hit) give += '，' + encFill(G.hit, { n: enc.plus | 0 });
     return encFill(ace ? U.aceTpl : U.tpl, { when: (U.when || {})[enc.when] || enc.when, give });
   }
   // 王牌格下方的籤：「看穿→再丟」「連剋→再一次」「同色贏→+1 星」
   function encoreTag(content, enc, o) {
     const X = encCfg(content); if (!X || !encOk(enc)) return '';
     const U = X.ui || {}, N = encNumOf(content), G = U.tagGive || {};
-    const give = encFill(o && o.ace && enc.give === 'again' ? G.ace : G[enc.give], { n: encN(enc, N), star: N.aceStar });
+    let give = encFill(o && o.ace && enc.give === 'again' ? G.ace : G[enc.give], { n: encN(enc, N), star: N.aceStar });
+    if (enc.give === 'again' && enc.plus > 0 && G.hit) give += '＋' + encFill(G.hit, { n: enc.plus | 0 });   // v7 A4：「再一次＋多扣 1」
     return encFill(U.tag || '{when}→{give}', { when: (U.tagWhen || {})[enc.when] || enc.when, give });
   }
   // 7 星王牌這次丟出去是幾星：安可回來的那張＝aceStar（6），其他＝CFG.aceStar（客人那邊 eStarOf 不動）
@@ -847,6 +896,11 @@
     return { give: Q.give, n: (st.encNum || ENC_NUM)[Q.give] | 0 };
   }
   function encNote(st, give, n) { const t = ((st.encText || {}).note || {})[give]; return { enc: give, n, text: t ? encFill(t, { n }) : '' }; }
+  // v7 A4：'again' 那幾張 Lv2 起「再發動之外，下一手剋中再多扣」的那一份（Q.px＝{at, n}；翻面成立那手寫、at 那手吃、過了就清）。沒有＝0
+  function encPlus(st) {
+    const Q = st && st.p && st.p.enc, x = Q && Q.px;
+    return x && x.at === st.n && !st.over ? Math.max(0, x.n | 0) : 0;
+  }
   // 王牌丟出去／頂點卡發動那一刻（resolveTurn act.ace、activateApex）：idle → 開始等（7 星王牌那手就算、頂點卡下一手起）；carry → 這手打完回來；hit → 安可那次用掉
   function encFire(st, how) {
     const Q = st.p.enc; if (!Q) return;
@@ -858,7 +912,12 @@
   function encWhen(st, Q, r, pPlay, ePlay, hint, dbg) {
     const P = st.p;
     switch (Q.when) {
-      case 'caught': return r.kind === 'counter' && r.toE > 0 && (dbg && typeof dbg.caught === 'boolean' ? dbg.caught : lieOf(hint, ePlay.attr));
+      case 'caught': {                                                 // v7 A4（Q.read）：他想抓你上一手（why 'read'：離開計畫色去剋你照舊那招）而你剋中，也算；回 'read'＝靠這一條成立的（半指／不露時他沒說謊）
+        if (!(r.kind === 'counter' && r.toE > 0)) return false;
+        if (dbg && typeof dbg.caught === 'boolean') return dbg.caught;
+        if (lieOf(hint, ePlay.attr)) return true;
+        return Q.read === true && !!st.last && st.last.n === st.n && st.last.why === 'read' ? 'read' : false;
+      }
       case 'combo2': { const pv = P.encPrev; return r.kind === 'counter' && !!pv && pv.kind === 'counter' && pv.n === st.n - 1 && pv.n >= Q.start; }
       case 'sameWin': return pPlay.attr === ePlay.attr && r.kind === 'mirrorWin';
       case 'lowhp': return P.hp > 0 && P.hp * 100 <= P.max * ((st.encNum || ENC_NUM).lowPct | 0);
@@ -870,18 +929,21 @@
   function encoreStep(st, r, pPlay, ePlay, hint, events, dbg, healed) {
     const P = st.p, Q = P.enc; if (!Q) return;
     const n = st.n, S = st.stats.enc, L = st.log[st.log.length - 1];
-    let src = null;
+    let src = null, via = null;
+    if (Q.px && Q.px.at <= n) { if (Q.px.at === n && L && r.kind === 'counter' && r.toE > 0) L.encPlus = Q.px.n | 0; delete Q.px; }   // v7 A4：「下一手剋中再多扣」那一份只管那一手
     if (Q.state === 'next' && Q.at === n) { Q.state = 'done'; S.used = 1; if (L) L.encBonus = Q.give; }
     else if (Q.state === 'carry' && Q.go === n) src = 'carry';
-    else if (Q.state === 'wait' && Q.from != null && n >= Q.from && encWhen(st, Q, r, pPlay, ePlay, hint, dbg)) { src = 'hit'; Q.lit = n; S.lit = 1; }
+    else if (Q.state === 'wait' && Q.from != null && n >= Q.from) { const w = encWhen(st, Q, r, pPlay, ePlay, hint, dbg); if (w) { src = 'hit'; Q.lit = n; S.lit = 1; if (w === 'read') via = 'read'; } }
     P.encPrev = { n, kind: r.kind };
     delete Q.go;
     if (!src) return;
     const ev = { t: 'encore', n, when: Q.when, give: Q.give, mode: Q.mode, src };
+    if (via) { ev.via = via; Q.via = via; }                           // v7 A4：靠「他想抓你上一手」成立的（結果句寫那一句；沒有這個鍵＝看得出來的唬）
     if (Q.give === 'again') {
       if (Q.mode === 'apex') { if (P.apexOn) P.apexHist.push(clone(P.apexOn)); P.apexOn = null; }
       else P.encAce = true;
       P.aceUsed = false; Q.state = 'hit';
+      if (src === 'hit' && Q.plus > 0) { Q.px = { at: n + 1, n: Q.plus | 0 }; ev.plus = Q.plus | 0; }   // v7 A4：再發動之外，下一手剋中再多扣（留下來的那份另外在 startDuel 接）
     } else if (Q.give === 'star' || Q.give === 'hit') { Q.state = 'next'; Q.at = n + 1; }
     else {                                                             // heal：當場回、跟同一手其他回聲望取大（不相加）；這場結束也照回
       const N = st.encNum || ENC_NUM, h = P.hp > 0 ? Math.max(0, Math.min((N.heal | 0) - Math.max(0, healed | 0), P.max - P.hp)) : 0;
@@ -889,7 +951,7 @@
       if (L) { L.pHp = P.hp; if (h > 0) L.heal = (L.heal | 0) + h; }
     }
     ev.pHp = P.hp;
-    if (L) L.enc = Object.assign({ when: Q.when, give: Q.give, src }, ev.heal != null ? { heal: ev.heal } : {});
+    if (L) L.enc = Object.assign({ when: Q.when, give: Q.give, src }, ev.heal != null ? { heal: ev.heal } : {}, via ? { via } : {});
     events.push(ev);
   }
 
@@ -1197,6 +1259,7 @@
       if (M.crit > 1 && caught) r.toE *= M.crit;
     }
     if (EB && EB.give === 'hit' && EB.n > 0 && r.kind === 'counter' && r.toE > 0) { r.toE += EB.n; notes.push(encNote(st, 'hit', EB.n)); }   // 安可多扣：倍數之後、他的底氣之前（SPEC-I §1.1-8）
+    { const EP = encPlus(st); if (EP > 0 && r.kind === 'counter' && r.toE > 0) { r.toE += EP; notes.push(encNote(st, 'hit', EP)); } }   // v7 A4：'again' 那幾張 Lv2 起，翻面的下一手剋中再多扣（同一步）
     if (M) {
       if (M.bounce && (r.kind === 'countered' || (M.bounceLose && r.kind === 'mirrorLose')) && r.toP > 0) {   // 他這手要扣你的（他品味前）一半捨去改扣他
         const k = Math.floor(r.toP / 2); r.toE += k; r.toP -= k; r.bounced = k;
@@ -1367,6 +1430,7 @@
       const lv = src.aceLvs && Number.isInteger(src.aceLvs[d.ace.id]) && src.aceLvs[d.ace.id] > 1 ? src.aceLvs[d.ace.id] : 0;   // v6 第 3 段王牌養成（run.aceLvs；沒有＝Lv1）
       d.ability = fac ? apexAbilityOf(content, d.ace.id, src) : abilityOf(content, d.ace.id, lv);
       const A = apexCfg(content), S = assistCfg(content);
+      if (!fac && o.flip && o.encore && encCfg(content)) { const F = v7FlipCfg({ rules: { a4: true }, flip: o.flip }, d.ace.id); if (F) v7Flip(d.ability, F, lv || 1); }   // v7 A4：出貨六張的翻面照 run.v7.flip（fightSetup 給；序章、切磋、?fac=1 不給＝照舊）
       d.apexText = { notes: clone(A.notes || {}), holdNotes: clone(A.holdNotes || {}) };
       if (S && S.notes) Object.assign(d.apexText.notes, clone(S.notes));   // v6 第 3 段 debuff 的結果句（{x}＝拿掉的專輯／封住那色）
       if (fac) { const S = facCfg(content).apexSwap; if (S && S.notes) Object.assign(d.apexText.notes, clone(S.notes)); }
@@ -1426,10 +1490,13 @@
         if (st.apexMode) P0.apexHist = []; else P0.encAce = false;
         st.encNum = Object.assign({}, pDef.encNum); st.encText = clone(pDef.encText || { note: {} });
         if (Number.isInteger(ec.n) && ec.n > 0) st.encNum[ec.give] = ec.n;   // v6 第 3 段王牌養成：這張的翻面加成另外給數字（Lv3 下一手剋中多扣 2）
+        if (ec.give === 'again' && Number.isInteger(ec.plus) && ec.plus > 0) P0.enc.plus = ec.plus;   // v7 A4：再發動之外，下一手剋中再多扣（沒有＝不多這個鍵）
+        if (ec.read === true) P0.enc.read = true;                             // v7 A4：他想抓你上一手而你剋中也算看穿
         st.stats.enc = { lit: 0, carryIn: 0, carryOut: 0, used: 0, heal: 0 };
         if (cy && typeof cy === 'object' && cy.give === ec.give && ec.give !== 'heal') {
           P0.enc.src = 'carry'; st.stats.enc.carryIn = 1;
-          if (ec.give === 'again') P0.enc.state = 'carry'; else { P0.enc.state = 'next'; P0.enc.at = 1; }
+          if (ec.give === 'again') { P0.enc.state = 'carry'; if (P0.enc.plus > 0 && cy.plus > 0) P0.enc.px = { at: 1, n: Math.min(P0.enc.plus, cy.plus | 0) }; }   // v7 A4：上一場最後一手才翻面＝「下一手多扣」那一份也留到這場第一手
+          else { P0.enc.state = 'next'; P0.enc.at = 1; }
         }
       }
     }
@@ -1884,6 +1951,7 @@
     const Q = P.enc;
     if (Q && Q.src !== 'carry' && (Q.state === 'hit' || Q.state === 'next') && (!st.encNum || st.encNum.carry !== false)) {
       st.over.encCarry = { give: Q.give }; ov.encCarry = { give: Q.give }; st.stats.enc.carryOut = 1;
+      if (Q.px && Q.px.at > st.n && Q.px.n > 0) { st.over.encCarry.plus = Q.px.n | 0; ov.encCarry.plus = Q.px.n | 0; }   // v7 A4：最後一手才翻面，「下一手剋中再多扣」還沒吃到＝一起留
       // 修正輪：條件就成立在這最後一手＝這手的 {t:'encore'} 事件與 log 那手多 carry:true（結果句寫「翻面！留到下一位」，不寫「王牌回到手上」）
       if (Q.lit === st.n) { const L = st.log[st.log.length - 1]; if (L && L.enc) L.enc.carry = true; for (const e of events) if (e && e.t === 'encore' && e.n === st.n) e.carry = true; }
     }
@@ -1948,6 +2016,15 @@
       out.enc = { when: Q.when, give: Q.give, mode: Q.mode, state: Q.state, from: Q.from, at: Q.at, carry: Q.src === 'carry', lit: Q.lit,
         next: !st.over && Q.state === 'next' && Q.at === st.n ? Q.give : null, aceStar: pAceStar(st) };
       out.aceStar = pAceStar(st);
+      // v7 A4（有才給）：n＝這張「下一手剋中多扣」的數字（'hit' 那幾張）、plus＝再發動之外下一手剋中再多扣幾（'again' 那幾張 Lv2 起）、nextPlus＝這一手正吃著那一份、
+      //   read＝他想抓你上一手而你剋中也算、via 'read'＝這場的翻面是靠那一條成立的
+      if (v7On(st, 'a4')) {
+        if (Q.give === 'hit' || Q.give === 'star') out.enc.n = (st.encNum || ENC_NUM)[Q.give] | 0;
+        if (Q.plus > 0) out.enc.plus = Q.plus | 0;
+        if (encPlus(st) > 0) out.enc.nextPlus = encPlus(st);
+        if (Q.read) out.enc.read = true;
+        if (Q.via) out.enc.via = Q.via;
+      }
     }
     if (P.fac && P.fx) {                                  // 第 D 波棒二三流派：頂欄一字圖示、本派說明（被動＋代價＋這場第二招還剩幾）
       const fx = P.fx, N = P.facN || {};
@@ -2081,7 +2158,8 @@
     const on = R.from > 0 && d >= R.from, hardOf = (o, base) => planner === 'hard' ? Math.min(+o.max || 0, (+o.hard || 0) + (+o.step || 0) * Math.max(0, d - hard0)) : base;
     const rho = on ? hardOf(RH, +RH.normal || 0) + (boss ? +RH.boss || 0 : 0) : 0;
     const beta = on && R.beta != null ? Math.max(0, Math.min(1, +R.beta)) : 1;
-    const hit = R.from > 0 && R.hit && R.hit.from > 0 && d >= R.hit.from ? Math.max(0, R.hit.n | 0) : 0;   // read.from 0＝整條關（含被唬到多扣）
+    const FLIP = v7 && v7.rules && v7.rules.a4 === true && isPlain(v7.flip) && Number.isInteger(v7.flip.readHit) ? v7.flip : null;   // v7 A4：被唬到多扣幾的 v7 值（0＝拿掉；結果句的 feint 小字、老闆 tip_hit 跟著不出）
+    const hit = R.from > 0 && R.hit && R.hit.from > 0 && d >= R.hit.from ? Math.max(0, (FLIP ? FLIP.readHit : R.hit.n) | 0) : 0;   // read.from 0＝整條關（含被唬到多扣）
     const half = HF.from > 0 && d >= HF.from ? hardOf(HF, +HF.normal || 0) : 0;
     const none = NO.from > 0 && d >= NO.from ? Math.min(+NO.max || 0, (+NO.base || 0) + (+NO.step || 0) * (d - NO.from)) : 0;
     const r6 = x => Math.round(x * 1e6) / 1e6;
@@ -3108,7 +3186,9 @@
     const fac = !!run.fac && !prologue && !!facCfg(content);   // 第 D 波棒二三流派：照 run.fac（不看網址，R-F9）；序章那場沒有，第 1 位客人起生效
     // 第 I 波翻面：主線對決自動有（序章、o.encore false＝切磋沒有；content.encore.on false＝沒有）
     const enc = !prologue && o.encore !== false && !!encCfg(content);
-    if (enc) { opts.encore = true; if (o.encCarry && typeof o.encCarry === 'object') opts.encCarry = { give: o.encCarry.give }; }
+    if (enc) { opts.encore = true; if (o.encCarry && typeof o.encCarry === 'object') { opts.encCarry = { give: o.encCarry.give }; if (o.encCarry.plus > 0) opts.encCarry.plus = o.encCarry.plus | 0; } }
+    // v7 A4 翻面：出貨六張輔助牌的翻面照 run.v7.flip（Lv1 就有、給什麼照表；playerDef → v7Flip）。序章那場、切磋（o.v7 false）、這場沒有翻面＝不給＝照舊
+    const flip = enc && o.v7 !== false && v7On(run, 'a4') && isPlain(run.v7.flip) ? run.v7.flip : null;
     // 第 I 波 I-2：上場制那幾輪＝包包換成這一輪上場那幾張（lineupOf）；耐聽開著＝唱片換成聽膩後的拷貝（wornCard；主線、切磋、說情重打都吃）；
     //   o.wear＝這場要記出牌次數（startFight 決定：上場制那幾輪、這一位第一場；切磋不給＝不耗耐聽）
     const lu = !prologue && lineupOn(run) && luRound(run), wr = !prologue && wearOn(run);
@@ -3118,7 +3198,7 @@
     if (!prologue && o.v7 !== false && run.v7) { const V7 = v7Duel(run.v7); if (V7) opts.v7 = V7; }
     // v6（店主 12-01「未來有些天賦或特殊能力能讓玩家多拿牌」）：run.handPlus＝這一趟手牌多幾張（0–3；現在只有試玩面板會給，之後天賦／特殊能力接這裡）
     if (!prologue && Number.isInteger(run.handPlus) && run.handPlus > 0) opts.handSize = CFG.handSize + Math.min(3, run.handPlus);
-    const po = apex || fac || enc || wr ? Object.assign(apex ? { apex: true } : {}, fac ? { fac: true } : {}, enc ? { encore: true } : {}, wr ? { wear: true } : {}) : undefined;
+    const po = apex || fac || enc || wr ? Object.assign(apex ? { apex: true } : {}, fac ? { fac: true } : {}, enc ? { encore: true } : {}, wr ? { wear: true } : {}, flip ? { flip } : {}) : undefined;
     let src = Number.isInteger(o.hp) && o.hp > 0 ? Object.assign({}, run, { hp: o.hp, maxHp: o.hp }) : run;
     if (lu) src = Object.assign({}, src, { bag: lineupOf(run, content) });
     // v6 第 3 段開局 5 張：序章教學劇本只排老闆原本那四張（script.hand）＝劇本外的送的（第 5 張）排到牌堆最後，教學第 1–6 手抽到的牌跟以前一樣
@@ -3143,7 +3223,7 @@
     if (!prologue) run.fought = true;                          // 跟客人開打過：之後這一趟不能再換王牌（canSwitchAce）
     // 第 I 波翻面：吃掉上一場留下來的 run.encCarry（說情重打也算下一場）；這場沒有翻面（序章、o.encore false、關掉）就不讀不清
     const enc = !prologue && o.encore !== false && !!encCfg(content);
-    const carry = enc && run.encCarry && typeof run.encCarry === 'object' ? { give: run.encCarry.give } : null;
+    const carry = enc && run.encCarry && typeof run.encCarry === 'object' ? Object.assign({ give: run.encCarry.give }, run.encCarry.plus > 0 ? { plus: run.encCarry.plus | 0 } : {}) : null;
     if (enc && 'encCarry' in run) run.encCarry = null;
     // 第 I 波 I-2 耐聽：上場制那幾輪、這一位第一場（run.wearPos 記著；說情重打＝同一位第二場不算）才記出牌次數；這一輪上場打過的移出 rested（坐板凳＝整輪沒上場）
     let wearNow = false;
@@ -3292,7 +3372,7 @@
     }
     let encCarry = null;
     if (duel.p.enc) {                                         // 第 I 波安可：這場留下來的（只有打過有安可的對決才寫 run.encCarry；一趟結束清掉）＋一趟的計數（sim 讀）
-      encCarry = !prologue && !run.over && duel.over.encCarry && ENC_GIVE.includes(duel.over.encCarry.give) ? { give: duel.over.encCarry.give } : null;
+      encCarry = !prologue && !run.over && duel.over.encCarry && ENC_GIVE.includes(duel.over.encCarry.give) ? Object.assign({ give: duel.over.encCarry.give }, duel.over.encCarry.plus > 0 ? { plus: duel.over.encCarry.plus | 0 } : {}) : null;
       run.encCarry = encCarry;
       const SE = S.enc && typeof S.enc === 'object' ? S.enc : (S.enc = { fights: 0, lit: 0, carryIn: 0, carryOut: 0, used: 0 }), de = duel.stats.enc || {};
       SE.fights++; for (const k of ['lit', 'carryIn', 'carryOut', 'used']) SE[k] = (SE[k] | 0) + (de[k] | 0);
@@ -7174,6 +7254,7 @@
     isSlotRelic, relicN, relicFull,
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
     V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
+    v7FlipCfg, v7Flip, v7AbilityOf,
     hitFloor, restOf, restStep, luV7On, luV7Ctx, luV7Score, luV7Best, bagGainer, v7RestLook, _v7Look: V7_LOOK, _v7Pol: V7_POL };   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;

@@ -1731,7 +1731,10 @@ export function v7Problems(C, E) {
   }
   const F = V.flip;
   if (ok(obj(F), 'v7.flip 要是物件')) {
+    const fk = ['lv1', 'when', 'give', 'hit', 'lvHit', 'readCaught', 'readHit'];
+    for (const k of Object.keys(F)) ok(fk.includes(k), 'v7.flip：不認得的鍵 ' + k + '（只准 ' + fk.join(' ') + '）');
     for (const k of ['lv1', 'readCaught']) ok(typeof F[k] === 'boolean', 'v7.flip.' + k + ' 要是布林');
+    ok(((E && E.ENC_WHEN) || ['caught']).includes(F.when) && F.when !== 'lowhp', 'v7.flip.when 要是翻面的條件（caught｜combo2｜sameWin；出貨 caught）：' + F.when);
     ok(int(F.hit, 1, 3), 'v7.flip.hit 要是 1–3');
     ok(int(F.readHit, 0, 2), 'v7.flip.readHit 要是 0–2');
     ok(Array.isArray(F.lvHit) && F.lvHit.length === 3 && F.lvHit.every(x => int(x, 0, 3)) && F.lvHit[0] <= F.lvHit[1] && F.lvHit[1] <= F.lvHit[2], 'v7.flip.lvHit 要是三個 0–3 的整數、不遞減（Lv1／Lv2／Lv3）');

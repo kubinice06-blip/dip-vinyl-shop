@@ -3491,9 +3491,10 @@
   //       floor false＝不走 C.trial.curve.deck 的總星下限那條成長線、lootKeep＝戰利品保留壓過的星數。讀：engine trialDeck／guestDef、戰利品列。
   //       形狀照身分（理由見 dev/v7/build/NOTES.md S1a）：文青同好、地下樂團吉他手 5+1+1（一路聽到底）；社團學長、音響發燒友、主理人 4+2+1（主打之外有一門副修）；
   //       二手店老闆、前衛樂迷、樂評 3+3+1（兩門都熟）；藏家三色各 2（什麼都收）。
-  //     a4 flip：翻面（現成機制，只改設定；C.assist.encore、C.encore.byFamily 不動）。lv1 true＝輔助牌 Lv1 就會翻面、give＝出貨六張各給什麼
-  //       （'again' 再發動一次｜'hit' 下一手剋中多扣 hit）、lvHit＝養成 Lv1／Lv2／Lv3 下一手剋中再多扣幾、readCaught＝他想抓你上一手而你剋中也算、
-  //       readHit＝被唬到多扣幾（蓋 C.trial.curve.read.hit.n；0＝拿掉）。讀：engine playerDef／encWhen／trialGuest。
+  //     a4 flip：翻面（現成機制，只改設定；C.assist.encore、C.encore.byFamily 不動）。lv1 true＝輔助牌 Lv1 就會翻面、when＝條件（出貨六張一律 caught 看穿他一次；
+  //       一拆就塌照家族原本是同色比贏，v7 下也改看穿）、give＝出貨六張各給什麼（'again' 再發動一次｜'hit' 下一手剋中多扣 hit）、
+  //       lvHit＝養成 Lv1／Lv2／Lv3 下一手剋中再多扣幾（'hit' 那幾張加在 hit 上；'again' 那幾張＝再發動之外另外多扣）、readCaught＝他想抓你上一手而你剋中也算、
+  //       readHit＝被唬到多扣幾（蓋 C.trial.curve.read.hit.n；0＝拿掉）。讀：engine fightSetup→playerDef（v7Flip）／encWhen／trialGuest；序章、切磋、?fac=1 不套。
   //     b1 arc：一場三下。hp＝客人聲望（normal／boss 各一張 [到第幾位, 聲望] 表，0＝之後；菁英比照一般）、atk＝他的品味封頂（到第 capTo 位封頂 cap，之後每 every 位 +1；
   //       只套基本曲線，藏家與試煉階級的加成在後）、heal＝打贏回幾。讀：engine trialGuest／finishFight。
   //     b2 rest：放過休息。n＝上場五張的場，放過的那張休息幾手。wearBack＝v7 開著時上場中的牌換輪也回幾格耐聽。讀：engine resolveTurn／pull、換輪那一步。
@@ -3506,7 +3507,7 @@
   // ===================================================================
   C.v7 = {
     on: true,
-    rules: { a1: true, a2: true, a3: true, a4: false, b1: true, b2: true, b3: true, c1: false, c2: false, c3: false, c4: false },   // S1a 打開 a1／a2／a3、S1b 打開 b1／b2／b3（engine V7_IMPL）
+    rules: { a1: true, a2: true, a3: true, a4: true, b1: true, b2: true, b3: true, c1: false, c2: false, c3: false, c4: false },   // S1a 打開 a1／a2／a3、S1b 打開 b1／b2／b3、E2 打開 a4（engine V7_IMPL）
     backs: { max: 3 },
     // ↓ S1b 第一輪調整定的值（dev/v7/build/TUNING.md「R7」；量尺 T1–T6、T9 在這一組全過）：held.q（唬人上限 0.4→0.3）、decks.main（第 6–15 位 5→5–6 星、第 16 位起 6 星）、
     //   decks.shapes（一色偏到底的 5+1+1 改 4+2+1、4+2+1 改 3+2+2）、arc.hp（一般 13／18／22／25、藏家 15／17／19／22／25）、rest.n（2→3）
@@ -3526,7 +3527,7 @@
         "radiohead|ok computer": 'again', "bob marley & the wailers|exodus": 'again', "les rallizes dénudés|'77 live": 'again',
         "barney wilen|zodiac": 'hit', "高柳昌行|eclipse-侵蝕": 'hit', "einstürzende neubauten|kollaps": 'hit'
       },
-      hit: 2, lvHit: [0, 1, 2], readCaught: true, readHit: 0
+      when: 'caught', hit: 2, lvHit: [0, 1, 2], readCaught: true, readHit: 0
     },
     arc: {
       hp: { normal: [[5, 13], [15, 18], [25, 22], [0, 25]], boss: [[5, 15], [10, 17], [15, 19], [20, 22], [0, 25]] },
