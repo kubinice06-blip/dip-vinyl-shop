@@ -3791,6 +3791,17 @@
     if (!C.coachTips) C.coachTips = {};
     C.coachTips.tip_rest = fill(t, { n: v.restN });
   }
+  // v7 第一次遇到色背，老闆分句帶過（店主 12-10「看不懂這個機制到底是怎樣？」；RULINGS 裁定 42）：duel.js 在有色背的場送 tip_v7*（第 1 手一開始三則、第一次打開一張牌兩則），
+  //   字＝C.v7.ui.tipHand…tipTone，併進 C.coachTips（tip_rest 的先例；tutorial.js 照 C.coachTips 找字、一輩子各一次、各自等點、同一時間只有一則）。
+  //   只在真的一趟：跟 v7BacksSay 同一組條件（序章那場、切磋、教學與重看、自動打、測試對決都不出）。回 false＝這一則不送
+  var V7_TIPS = { tip_v7hand: 'tipHand', tip_v7hid: 'tipHid', tip_v7color: 'tipColor', tip_v7hint: 'tipHint', tip_v7look: 'tipLook', tip_v7tone: 'tipTone' };
+  function v7TipWalk(p, id) {
+    var d = p && p.res && p.res.duel, t = V7U(V7_TIPS[id] || '');
+    if (!d || !t || !v7r(d, 'a1') || p.fakeRun || p.tutorial || p.replay || UI.tutReplay || UI.auto || (UI.duelLab && UI.duelLab.duel === d)) return false;
+    if (!C.coachTips) C.coachTips = {};
+    C.coachTips[id] = t;
+    return true;
+  }
   // 老闆第一次講色背那句（v7 畫面第四段 k；PLAN §1-k、裁定 22）：「封套寫什麼，他才出得了什麼。」
   //   只在有色背的場（對決快照 a1）、這輩子第一次（save.seen.v7backs）。客人的開場白收掉才出（12-10 回饋六：真玩家＝你點掉它；?fast=1＝講完或等了 2.6 秒）；泡泡不自己收、色背外面一圈金框閃三下，
   //   停到你丟第一手（duelHooks.onEvent 收到那一手）才一起收、才記 seen（還沒說出口就丟了＝下一場再說）。同一時間只有一則：小提示出來時泡泡先讓位。
@@ -3841,7 +3852,7 @@
     return {
       stage: UI.stage,
       cardInfo: function (c, o) { return info(c, o); },
-      hint: function (id, targets) { if (UI.tutReplay || !T || !T.hintHook) return; if (id === 'tip_rest') v7TipRest(p); try { T.hintHook(id, targets); } catch (e) { console.error(e); } },
+      hint: function (id, targets) { if (UI.tutReplay || !T || !T.hintHook) return; if (id === 'tip_rest') v7TipRest(p); if (V7_TIPS[id] && !v7TipWalk(p, id)) return; try { T.hintHook(id, targets); } catch (e) { console.error(e); } },
       // autoNext（11-17）：false＝揭曉後停住等點（真玩家預設）；?fast=1、__lab.duelLab 的測試對決（沒給 start({hold:true})）照現行時序
       settings: function () { var lab = UI.duelLab && p.res && UI.duelLab.duel === p.res.duel && !UI.duelLab.hold; return { fastAnim: !!save.settings.fastAnim || FAST, autoNext: !!save.settings.autoNext || FAST || !!lab }; },
       onEvent: function (ev) { if (ev && ev.t === 'clash' && UI.v7b) { var b7 = UI.v7b; UI.v7b = null; b7.thrown(); } },

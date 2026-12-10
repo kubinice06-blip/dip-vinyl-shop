@@ -734,7 +734,8 @@
       const pt = S.ptBacks ? ` pt" style="--ptd:-${Math.max(0, Math.round(performance.now() - S.ptBacks))}ms` : '';
       return `<span class="v7bk${pt}" data-tut="e-sleeve" role="group" aria-label="${esc(aria)}" data-cut="${cuts.length}">` + list.map(one).join('')
         + '<span class="bk none" aria-hidden="true"></span>'.repeat(Math.max(0, 3 - list.length))
-        + cuts.map(a => `<span class="bk cut" data-a="${a}"><span class="nm">${ZH[a]}</span><span class="wd">${esc(U7.backCut || '')}</span></span>`).join('') + '</span>';
+        + cuts.map(a => `<span class="bk cut" data-a="${a}"><span class="nm">${ZH[a]}</span><span class="wd">${esc(U7.backCut || '')}</span></span>`).join('')
+        + (U7.backCap ? `<span class="cap" aria-hidden="true">${esc(U7.backCap)}</span>` : '') + '</span>';   // 說明字「他出這張，你會」：打開一張牌、底下有詞時才亮（renderBackWords 加 .look）
     }
     // 欄寬＝floor((格寬 − 2×3 − 2×3 − 拿掉那幾條) / 3)、欄高＝格高 − 12；字級跟著欄寬走（裁定 5；最小 11px）。牌桌封面的邊長換了（第 2 手起小列長出來）就重算
     function sizeBacks() {
@@ -766,12 +767,17 @@
     }
     function renderBackWords() {
       const v = S.v; if (!V7 || !v || !Array.isArray(v.eBacks)) return;
+      let look = false;                                  // 打開了一張牌、色背底下有結果的詞（只有「封住」不算）：上面多一行說明字「他出這張，你會」
       els.se.querySelectorAll('.v7bk .bk[data-k]').forEach(el => {
         const b = v.eBacks[+el.dataset.k], wd = el.querySelector('.wd'); if (!b || !wd) return;
         const w = backWord(b, v), t = w ? String(w.t || '') : '';
         if (wd.textContent !== t) wd.textContent = t;
         wd.className = 'wd' + (w && w.k ? ' ' + w.k : '');
+        if (t && S.sel && !S.busy && t !== (U7.backSeal || '')) look = true;
       });
+      const bk7 = els.se.querySelector('.v7bk');
+      if (bk7) bk7.classList.toggle('look', look && !!U7.backCap);
+      if (look) { hint('tip_v7look', ['e-sleeve']); hint('tip_v7tone', ['e-sleeve']); }   // 第一次看到那一行詞：老闆講它在說什麼、紅綠是什麼（一次性）
     }
     // 打完了（v.over）：引擎不再給提示 → 留著最後一手那句、變淡（不留一個空框）
     function renderHint(v) {
@@ -2163,6 +2169,13 @@
       holdSleeve('p', null);
       if ((v.n | 0) >= (v.maxRounds || 6)) hint('tip_rounds', ['rounds']);
       if (lpHas() && !els.lp.hidden) hint('tip_lastplay', ['lastplay']);   // 一次性：上一手兩張留在上面、點得開（教學中不出，由 tutorial.js queueTip 擋）
+      // v7 第一次遇到色背（店主 12-10「看不懂這個機制到底是怎樣？」）：老闆分三句帶過（他手上就這三張 → 封套顏色／「？」蓋著 → 提示在暗示出哪張），各自等點；
+      //   第四、五句等第一次打開一張牌（renderBackWords）。字與「只在真的一趟」由 ui.js v7TipWalk 管
+      if (V7 && !v.over && Array.isArray(v.eBacks) && v.eBacks.length) {
+        hint('tip_v7hand', ['e-sleeve']);
+        hint(v.eBacks.some(b => b && b.hid) ? 'tip_v7hid' : 'tip_v7color', ['e-sleeve']);
+        hint('tip_v7hint', ['e-hint']);
+      }
       // v7 第一次有牌休息＝老闆一次性小提示（裁定 31；字由 ui.js 把 C.v7.ui.tipRest 代入這一場休息幾手、併進 C.coachTips.tip_rest），圈住剛休息的那張露出來的那一條（還要休息最久的那格）
       if (REST && !v.over && Array.isArray(v.rest)) { let bi = -1; v.rest.forEach((x, i) => { if ((x | 0) > 0 && (bi < 0 || (x | 0) > (v.rest[bi] | 0))) bi = i; }); if (bi >= 0) hint('tip_rest', ['rest-' + bi]); }
       const hk = v.hint && !v.over ? v.hint.kind : null;                       // 11-17 提示分級：第一次半指／不露

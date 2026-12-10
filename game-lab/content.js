@@ -3616,6 +3616,16 @@
       //   bigTurn／bigSaw／bigAce＝大場面的章（一手最多一個；「品味勝出」是收尾那張大章，用 duelText.koWin）
       restTag: '休息',
       tipRest: '丟過的唱片休息 {n} 手，到了就回來。',
+      // 店主 12-10「看不懂這個機制到底是怎樣？」：第一次遇到色背，老闆分句帶過（一次性小提示，一輩子各一次、各自等點；duel.js handStart／renderBackWords 送 tip_v7*，
+      //   ui.js v7TipWalk 把字併進 C.coachTips；只在真的一趟，測試對決／切磋／自動打不出）。tipHand → tipHid（蓋一張的場）｜tipColor（三張全亮的場）→ tipHint＝第 1 手一開始；
+      //   tipLook → tipTone＝第一次打開一張牌、色背底下有詞的時候。backCap＝那一行詞上面的說明字（打開一張牌才有；每次都在）
+      tipHand: '這幾張是他手上的牌，這一手出其中一張。',
+      tipHid: '封套寫的是那張的屬性，「？」還蓋著。',
+      tipColor: '封套寫的就是那張的屬性。',
+      tipHint: '他這句話在暗示要出哪一張，偶爾唬人。',
+      tipLook: '下面的字：他出那張的話，你會怎樣。',
+      tipTone: '綠字你賺，紅字你虧。換一張牌看看。',
+      backCap: '他出這張，你會',
       readDodge: '他想抓你上一手，被你看穿了。',
       readWhy: '他想抓你上一手。',
       bigTurn: '翻盤',

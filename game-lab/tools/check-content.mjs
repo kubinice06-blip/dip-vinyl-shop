@@ -1828,7 +1828,9 @@ export function v7Problems(C, E) {
       'nightMain', 'guestMain', 'luRow', 'luSwap', 'luSwapAria', 'luLocked', 'luLockedAria', 'counterNew', 'counterNewAria', 'majorSwap', 'relicMajorNote',
       // S2 畫面第四段（PLAN §1-j、k、l）：開局帶一件的面板、老闆講色背那一句、規則卡補的那一句、試玩面板「v7」一段
       'relicCarryAsk', 'carryNote', 'carryGo', 'ownerBacks', 'ruleBacks', 'ownerBacksHide', 'ruleBacksHide',
-      'trySec', 'tryBacks', 'tryBacksSub', 'tryLu', 'tryLuSub', 'tryRelic', 'tryRelicSub', 'tryFlip', 'tryFlipSub', 'tryFlipGo', 'tryFlipNone', 'tryOff', 'tryOffSub', 'tryRest', 'tryRestSub', 'tryHide', 'tryHideOn', 'tryHideOff', 'tryHideSub'];
+      'trySec', 'tryBacks', 'tryBacksSub', 'tryLu', 'tryLuSub', 'tryRelic', 'tryRelicSub', 'tryFlip', 'tryFlipSub', 'tryFlipGo', 'tryFlipNone', 'tryOff', 'tryOffSub', 'tryRest', 'tryRestSub', 'tryHide', 'tryHideOn', 'tryHideOff', 'tryHideSub',
+      // 店主 12-10「看不懂這個機制到底是怎樣？」（RULINGS 裁定 42）：老闆分句帶過的六句小提示、色背那行詞上面的說明字
+      'tipHand', 'tipHid', 'tipColor', 'tipHint', 'tipLook', 'tipTone', 'backCap'];
     for (const k of Object.keys(V.ui)) ok(UK.includes(k), 'v7.ui：不認得的鍵 ' + k + '（只准 ' + UK.join(' ') + '）');
     for (const k of UK) ok(typeof V.ui[k] === 'string' && V.ui[k] && [...V.ui[k].replace(/\$?\{\w+\}/g, '')].length <= 30, 'v7.ui.' + k + ' 要是 ≤30 字的字串（不算 {x}）');
     const str = k => (typeof V.ui[k] === 'string' ? V.ui[k] : ''), rd = Math.floor((V.lineupFrom - 1) / per) + 1, G = (C.wear || {}).grooves;
@@ -1838,6 +1840,9 @@ export function v7Problems(C, E) {
     ok(str('backHit').includes('{n}') && str('backsAria').includes('{list}') && str('eTaste').includes('{n}') && str('eGrit').includes('{n}'), 'v7.ui.backHit／eTaste／eGrit 要有 {n}、backsAria 要有 {list}');
     // 第二段：tipRest 是 {n} 樣板（不寫死數字）、代入之後 ≤20 字（一次性小提示的上限）；結果框兩句一定各有一次「看穿」的只有 readDodge（readWhy 接在現成的看穿句後面，不能再講一次）；章的字 ≤4 個字
     ok(str('tipRest').includes('{n}') && !/\d/.test(str('tipRest')) && [...str('tipRest').replace('{n}', '3')].length <= 20, 'v7.ui.tipRest 要有 {n}、不寫死數字、代入後 ≤20 字');
+    // 裁定 42：六句小提示各 ≤20 字（一次性小提示的上限）、不寫死數字（蓋幾張、手上幾張都會變）；說明字 ≤8 個字（色背框 375 寬時只有 130 px 上下）、要講得出「他出」跟「你」（那行詞是「他出這張的話你會怎樣」）
+    ok(['tipHand', 'tipHid', 'tipColor', 'tipHint', 'tipLook', 'tipTone'].every(k => [...str(k)].length <= 20 && !/\d/.test(str(k))), 'v7.ui.tipHand／tipHid／tipColor／tipHint／tipLook／tipTone 各 ≤20 字、不寫死數字');
+    ok([...str('backCap')].length <= 8 && str('backCap').includes('他出') && str('backCap').includes('你'), 'v7.ui.backCap ≤8 個字、要有「他出」跟「你」');
     ok(str('readDodge').includes('看穿') && !str('readWhy').includes('看穿'), 'v7.ui.readDodge 要有「看穿」、readWhy 不能有（它接在「你看穿了！」後面）');
     ok(['bigTurn', 'bigSaw', 'bigAce'].every(k => [...str(k)].length >= 2 && [...str(k)].length <= 4) && [...str('restTag')].length <= 2, 'v7.ui.bigTurn／bigSaw／bigAce 要 2–4 個字、restTag ≤2 個字');
     // 第三段：主打色兩句是樣板（{a}／{attr}＝屬性全名，畫面代入）、兩句用同一個詞「主打」（頭像下與資料卡不能兩種說法；CRITIQUE N3）；右端那一格 44px 寬＝「換」一個字、「已定」兩個字；

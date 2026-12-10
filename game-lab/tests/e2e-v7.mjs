@@ -56,6 +56,9 @@
 //        猜中＝「眼光真不錯」後面多一句「猜中的有賞。」＋吐司「猜中 +$500」各一次、run.money＝開局＋C.guessBonus.money、run.guess；猜錯（另一頁）＝都沒有、run 沒有 guess 這一欄；
 //        打完領獎（這時已經是 v7）：掉的那張收進包包（pending 沒有 kept）、老闆送的配件名字與說明＝E.relicInfo、拿一件；第 1 位＝.dl.v7、他那格三張色背、老闆那句＝ownerBacks、丟第一手收掉；第 2 位色背照有、那句不再說（整趟一次）
 // 第五段（蓋一張：店主 12-10 試玩回饋七；C.v7.backs.hide，預設 1。dev/v7/ui/BUILD-2.md C 段）：
+//   V19w 老闆分句帶過、色背那行詞上面的說明字（店主 12-10「看不懂這個機制到底是怎樣？」；RULINGS 裁定 42；不帶 ?fast=1＝小提示等點）：
+//        第 1 手三則照順序（這幾張是他手上的牌 → 封套寫的是屬性、「？」還蓋著 → 他這句話在暗示）、各自等點、圈著東西；點完才出舞台上那一句；
+//        打開一張牌：說明字「他出這張，你會」亮在那行詞上面、再兩則；點提示牌不收；收回手牌說明字收；五則記成看過。hide 0 的一趟第二則換句；舊規則的一趟都沒有
 //   V20  蓋著的那張：每一手他有拿牌就剛好一格 .bk.hid（深色、只寫「？」、沒有 data-a／屬性色的 class／屬性名）、沒拿牌的尾盤沒有；整個對決的 DOM（含 class、aria、data-*、style）跟蓋著那張是什麼顏色無關
 //        （把蓋著那張換成別色的牌重畫、逐張打開手牌：outerHTML 逐字相同；E.view／E.backLook 也一樣）；打開一張牌時它底下寫「？」；「他・手上三張」那行照舊
 //   V20b 翻面的時機：揭曉停住時還沒翻；下一手才翻（那一欄 .flip＋「？」那一面 .fq、動畫 dlBkOut／dlBkIn 360 ms、顏色＝上一手蓋著那張的主打色）；他把蓋著那張丟出去＝沒有翻面；演完重畫不重播；減少動態＝直接換
@@ -79,7 +82,7 @@ const errTxt = page => `錯誤 ${errs(page).length}${errs(page).length ? '：' +
 const ZH = { c: '經典', o: '冷門', h: '硬蕊' };
 
 // 一次性老闆小提示全部記成看過（不要蓋住要量的東西）
-const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest'];
+const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest', 'tip_v7hand', 'tip_v7hid', 'tip_v7color', 'tip_v7hint', 'tip_v7look', 'tip_v7tone'];
 const seenAll = extra => Object.assign({ night: true, apexPick: true, lineup: true, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, encore: true, v7backs: true }, Object.fromEntries(TIPS.map(k => [k, true])), extra || {});
 // 種一趟（v7 的一趟：v7 '1'；舊規則：'0'）→ 標題「繼續試煉」→ 來客畫面。o.seed＝seedRun 的參數；o.patch＝種好之後直接蓋進存檔的 run（函式字串在頁面裡跑：(run, save, C, E) => {…}）
 const MAIN = { runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 7, seedKey: '20261107', hp: 13, maxHp: 13, atk: 2, def: 1, level: 4 };
@@ -2034,7 +2037,8 @@ async function runSize(browser, w, h) {
       // ---- 第 1 位：色背、老闆那一句 ----
       await tapReady(page, '.lb-night [data-a=go]');
       const d1 = await duelReady(page, 30000);
-      const sayOn = await page.waitForSelector('.ds-say.owner.v7s', { timeout: 12000 }).then(() => true, () => false);
+      // 裁定 42：這支帶 ?fast=1，老闆分句帶過的三則小提示是計時的（各 5 秒、不吃點擊），舞台上那一句等它們走完才出來 → 等久一點。等點的版本在 V19w 量
+      const sayOn = await page.waitForSelector('.ds-say.owner.v7s', { timeout: 30000 }).then(() => true, () => false);
       await sleep(500);
       const look = () => C(page, () => { const dl = document.querySelector('.dl'), r = window.__lab.run, A = window.DipLabDuel.api(), v = (A && A.view()) || {}, say = document.querySelector('.ds-say.owner.v7s'), bks = [...document.querySelectorAll('.dl .slot.e .v7bk .bk[data-k]')];
         return { dl: dl ? dl.className : null, bk: bks.length, bkTx: bks.map(e => (e.querySelector('.nm') || e).textContent.trim()), q: !!document.querySelector('.dl .slot.e .esl .q'), dv7: !!(r.duel && r.duel.v7), eBacks: (v.eBacks || []).length, say: say ? say.textContent : null, backs: window.__g.backs,
@@ -2217,6 +2221,63 @@ async function runSize(browser, w, h) {
         `老闆那句「${say}」＝ownerBacks（舊句） ${say === U.ownerBacks}、規則卡那句「${rule0}」＝ruleBacks（舊句） ${rule0 === U.ruleBacks} ${oldOk}；快照沒有 hide 那一欄的一趟（backs ${b1.snap}）：色背 ${J([b1, b2].map(x => x.lit))}、蓋著的 ${J([b1, b2].map(x => x.hidN))} 格、規則卡「${rule1}」 ${preOk}；${errTxt(page)}`);
     } catch (e) { record('V20c', size, false, 'exception ' + e.message); }
     await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V19w 老闆分句帶過、色背那行詞上面的說明字（店主 12-10「看不懂這個機制到底是怎樣？」；RULINGS 裁定 42）
+  // 不帶 ?fast=1（真玩家：小提示等點）。種一趟 v7、六則 tip_v7* 與 seen.v7backs 都沒看過：第 1 手三則照順序、各自等點、圈著該圈的東西；點完才輪到舞台上那一句；
+  //   打開一張牌 → 說明字亮、再兩則；點提示不會把牌收回去；收回手牌說明字收；五則都記成看過。hide 0 的一趟第二則換成 tip_v7color；舊規則的一趟一則都沒有、沒有說明字
+  if (want('V19w')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const NEWTIP = { tip_v7hand: false, tip_v7hid: false, tip_v7color: false, tip_v7hint: false, tip_v7look: false, tip_v7tone: false, v7backs: false };
+      const enter = async o => { await start(page, Object.assign({ q: Q(''), seen: NEWTIP }, o || {})); await luGo(page); await jsClick(page, '[data-a=go]'); const ok = await duelReady(page, 30000); return ok; };
+      const d1 = await enter();
+      const tipAt = () => C(page, () => { const b = document.querySelector('#tutTip .tut-tip'); if (!b || b.hidden) return null; const r = b.getBoundingClientRect(), ring = document.querySelector('#tutTip .tip-ring');
+        return { id: b.getAttribute('data-tip'), tx: (b.querySelector('.tx') || {}).textContent || '', tap: b.classList.contains('tap'), ring: !!ring && !ring.hidden, x: r.left + r.width / 2, y: r.top + r.height / 2, fit: r.left >= -0.5 && r.right <= innerWidth + 0.5 }; });
+      const tapTips = async (max, first) => { const out = [];
+        for (let k = 0; k < max; k++) {
+          const on = await page.waitForFunction(() => { const b = document.querySelector('#tutTip .tut-tip'); return b && !b.hidden; }, null, { timeout: k ? 3000 : first }).then(() => true, () => false);
+          if (!on) break;
+          await sleep(450);
+          const t = await tipAt(); if (!t) break;
+          out.push(t);
+          await page.touchscreen.tap(t.x, t.y);
+          await page.waitForFunction(id => { const b = document.querySelector('#tutTip .tut-tip'); return !b || b.hidden || b.getAttribute('data-tip') !== id; }, t.id, { timeout: 3000 }).catch(() => {});
+        }
+        return out; };
+      const U7c = await C(page, () => { const U = window.DipLabContent.v7.ui; return { hand: U.tipHand, hid: U.tipHid, hint: U.tipHint, look: U.tipLook, tone: U.tipTone, cap: U.backCap }; });
+      const walk = await tapTips(4, 12000);
+      const walkOk = J(walk.map(t => [t.id, t.tx])) === J([['tip_v7hand', U7c.hand], ['tip_v7hid', U7c.hid], ['tip_v7hint', U7c.hint]]) && walk.every(t => t.tap && t.fit && t.ring);
+      const sayTx = await page.waitForSelector('.ds-say.owner.v7s', { timeout: 8000 }).then(() => C(page, () => (document.querySelector('.ds-say.owner.v7s') || {}).textContent || ''), () => null);
+      const U7s = await C(page, () => { const U = window.DipLabContent.v7.ui; return { hide: U.ownerBacksHide, color: U.tipColor }; });
+      const capAt = () => C(page, () => { const bk = document.querySelector('.dl .slot.e .v7bk'), cap = bk && bk.querySelector('.cap'); if (!cap) return null; const r = cap.getBoundingClientRect(), br = bk.getBoundingClientRect(), wd = [...bk.querySelectorAll('.bk[data-k] .wd')];
+        return { on: getComputedStyle(cap).display !== 'none', tx: cap.textContent, in: r.left >= br.left - 0.5 && r.right <= br.right + 0.5, fit: cap.scrollWidth <= cap.clientWidth + 0.5, above: wd.every(e => r.bottom <= e.getBoundingClientRect().top + 0.5), words: wd.map(e => e.textContent) }; });
+      const cap0 = await capAt();
+      await C(page, () => { const A = window.DipLabDuel.api(), E = window.DipLabEngine, d = window.__lab.rawDuel(), a = E.legalActions(d).find(x => !x.ace && !x.apex); A.select(a.i, a.attr); });
+      await sleep(350);
+      const cap1 = await capAt();
+      const walk2 = await tapTips(3, 6000);
+      const selOn = await C(page, () => window.DipLabDuel.debug().sel != null);
+      await C(page, () => window.DipLabDuel.api().select(null)); await sleep(250);
+      const cap2 = await capAt();
+      const lookOk = !!cap0 && !cap0.on && !!cap1 && cap1.on && cap1.tx === U7c.cap && cap1.in && cap1.fit && cap1.above && cap1.words.some(Boolean) && !!cap2 && !cap2.on &&
+        J(walk2.map(t => [t.id, t.tx])) === J([['tip_v7look', U7c.look], ['tip_v7tone', U7c.tone]]) && walk2.every(t => t.tap && t.fit);
+      const seen5 = await C(page, () => { const s = (JSON.parse(localStorage.getItem('dipGameLab_v1')).seen) || {}; return ['tip_v7hand', 'tip_v7hid', 'tip_v7hint', 'tip_v7look', 'tip_v7tone'].filter(k => s[k]).length; });
+      // hide 0 的一趟：第二則換成「封套寫的就是那張的屬性。」
+      await enter({ hide: 0 });
+      const walkC = await tapTips(4, 12000);
+      const colorOk = J(walkC.map(t => [t.id, t.tx])) === J([['tip_v7hand', U7c.hand], ['tip_v7color', U7s.color], ['tip_v7hint', U7c.hint]]);
+      // 舊規則的一趟：一則都沒有、沒有說明字
+      await enter({ seed: { v7: '0' } });
+      await sleep(2500);
+      const old = await C(page, () => { const b = document.querySelector('#tutTip .tut-tip'); return { tip: b && !b.hidden ? b.getAttribute('data-tip') : null, cap: document.querySelectorAll('.dl .cap').length, bk: document.querySelectorAll('.dl .v7bk').length }; });
+      const oldOk = !/^tip_v7/.test(old.tip || '') && old.cap === 0 && old.bk === 0;
+      record('V19w', size, d1 && walkOk && sayTx === U7s.hide && lookOk && selOn && seen5 === 5 && colorOk && oldOk && !errs(page).length,
+        `第 1 手老闆分句帶過：${walk.map(t => t.id + '「' + t.tx + '」' + (t.ring ? '（圈）' : '')).join(' → ') || '（沒有）'}＝三則照順序、等點、不出框 ${walkOk}；沒開牌沒有說明字 ${!!cap0 && !cap0.on}；打開一張牌：說明字「${cap1 && cap1.tx}」亮 ${!!cap1 && cap1.on}、在色背框裡 ${!!cap1 && cap1.in}、沒被切 ${!!cap1 && cap1.fit}、在那行詞上面 ${!!cap1 && cap1.above}、詞 ${J(cap1 && cap1.words)}；` +
+        `老闆再講 ${walk2.map(t => t.id + '「' + t.tx + '」').join(' → ') || '（沒有）'}；點提示牌還開著 ${selOn}、收回手牌說明字收 ${!!cap2 && !cap2.on}；五則都記成看過 ${seen5}/5；點完才出舞台上那一句「${sayTx}」；` +
+        `hide 0 的一趟：${walkC.map(t => t.id).join(' → ')} ${colorOk}；舊規則的一趟：小提示 ${old.tip}、說明字 ${old.cap}、色背 ${old.bk} ${oldOk}；${errTxt(page)}`);
+    } catch (e) { record('V19w', size, false, '例外：' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e)); }
+    finally { await ctx.close(); }
   }
 
   // ---------------------------------------------------------------- V20d 試玩面板第七顆「色背：剛拿的蓋著／全亮」（預覽站才有：正式站沒有任何 v7 的鈕＝V18）
