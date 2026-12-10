@@ -78,6 +78,7 @@ const MAIN = { runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 7, seedKey: '20261
 async function start(page, o = {}) {
   const q = o.q || Q('&fast=1');
   await openTitle(page, q);
+  if (o.gifts) await C(page, g => { Object.assign(window.DipLabContent.gifts, g); }, o.gifts);   // 老闆送的四張是開這一趟時放進包包的：種檔前先換 content（重新整理之後 content 回到出貨值，包包照存檔）。V0 的底圖用
   if (o.restN) await C(page, n => { window.DipLabContent.v7.rest.n = n; }, o.restN);   // 休息幾手是開這一趟時拍進快照的：種檔前先改 content（重新整理之後 content 回到出貨值，這一趟照快照）
   await seedRun(page, Object.assign({ v7: '1', seen: seenAll(o.seen) }, MAIN, o.seed || {}));
   if (o.patch) await C(page, src => {
@@ -423,7 +424,10 @@ async function runSize(browser, w, h) {
     let again = false;
     try {
       // 跟底圖同一份種法（dev/v7/ui/mock/lib.mjs toDuel：種子 20261106、第 7 位、三件配件、不加速、停住等點）
-      const ok = await toDuel(page, { q: Q('&v7=0'), seed: { v7: '0', seedKey: '20261106', relics: ['boost_c', 'dustcover', 'monitor'], hp: 9, autoNext: false }, settle: 700 });
+      //   底圖是 12-10 以前拍的：那時經典流老闆送的四張是 Low、RAM、Miles Davis《Cookin'》、Brian Eno《Ambient 1》（店主 12-10 回饋二換掉後兩張）。
+      //   這一項比的是「v7 全關的畫面一個像素都沒變」，不是禮物是哪四張，所以種這一趟時把禮物換回底圖那四張（那兩張還在卡池裡）
+      const ok = await toDuel(page, { q: Q('&v7=0'), gifts: { hall: ['david bowie|low', 'daft punk|random access memories', "miles davis|cookin' with the miles davis quintet", 'brian eno|ambient 1: music for airports'] },
+        seed: { v7: '0', seedKey: '20261106', relics: ['boost_c', 'dustcover', 'monitor'], hp: 9, autoNext: false }, settle: 700 });
       await waitTip(page);
       const cls0 = await v7Classes(page);
       const a = await C(page, () => { const dl = document.querySelector('.dl'), se = dl.querySelector('.slot.e'), v = window.DipLabDuel.api().view(), vis = e => !!(e && e.offsetParent);
