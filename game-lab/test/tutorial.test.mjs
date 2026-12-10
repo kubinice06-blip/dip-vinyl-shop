@@ -416,21 +416,36 @@ section('跳過、放手、輸了：狀態、gate 全放行', () => {
 });
 
 // ---------------------------------------------------------------------------
+// 店主 12-10（v7 試玩回饋二）：「牌除非數值都一樣很高不然主要是看數據最高的」
+section('教學每一手出最高軸：他的六手、你的第 1–4 手（老闆四張）出的屬性＝那張最高的那一軸（並列最高才可以挑）；第 6 手王牌', () => {
+  const top = c => Math.max(c.c, c.o, c.h);
+  C.tutorial.plays.forEach((p, k) => { const c = C.cards[p.id]; ok(c && c[p.attr] === top(c), '他第 ' + (k + 1) + ' 手 ' + p.id + ' 出 ' + p.attr + '＝最高軸', c && { c: c.c, o: c.o, h: c.h }); });
+  for (const t of ['hall', 'pearl', 'heresy']) {
+    const S = C.tutorial.script[t];
+    S.pick.slice(0, 4).forEach((p, k) => { const c = C.cards[p.id]; ok(c && c[p.attr] === top(c), t + ' 你第 ' + (k + 1) + ' 手 ' + p.id + ' 出 ' + p.attr + '＝最高軸', c && { c: c.c, o: c.o, h: c.h }); });
+    eq(S.pick.slice(0, 4).map(p => p.attr), ['c', 'o', 'c', 'h'], t + ' 前四手的屬性照課表（比星數、冷剋經、經剋硬、硬剋冷）');
+    const A = C.cards[C.aces[t]]; ok(A[E.TIER_AXIS[t]] === 7 && top(A) === 7, t + ' 王牌那軸 7 星');
+    const four = C.tutorial.expect[t].slice(0, 4).reduce((a, x) => a + x.toE, 0);
+    eq(four, 16, t + ' 前四手他扣 16（< ' + C.tutorial.hp + '，第 6 手王牌才倒）');
+  }
+});
+
+// ---------------------------------------------------------------------------
 section('matches／chipOk：點那張認 id／blocked／ace；點屬性（丟）要是那張那色', () => {
   const { duel } = tutDuel('hall');
   const R = TUT.createRunner(C, 'hall', duel, { engine: E });
   const ctx = R.context();
   const S = TUT.stepsFor(C, 'hall');
   const k1 = S.find(s => s.id === 'k1'), k2 = S.find(s => s.id === 'k2'), m2 = S.find(s => s.id === 'm2'), m3 = S.find(s => s.id === 'm3');
-  const kf = "miles davis|cookin' with the miles davis quintet", low = "daft punk|random access memories";   // 店主 11-13：殿堂那組換成有名的（第 1 手 Random Access Memories、第 2 手 Cookin）
+  const kf = "陳建年|大地", low = "daft punk|random access memories";   // 店主 11-13：殿堂那組換成有名的（第 1 手 Random Access Memories）；店主 12-10：第 2 手換成冷門最高的《大地》（教學每一手出最高軸）
   const iKF = idxOf(duel, kf), iLow = idxOf(duel, low);
   ok(TUT.matches(m2, cardAct(duel, iLow), ctx), 'm2 點 Random Access Memories 的封面：放行');
   ok(!TUT.matches(m2, cardAct(duel, iKF), ctx), 'm2 點別張：擋');
   ok(!TUT.matches(m2, shotAct(duel, iLow, 'c'), ctx), 'm2 還沒浮起就丟：擋');
-  eq(E.topAttr(C.cards[kf]), 'c', 'Cookin 的 topAttr 是經典');
-  ok(TUT.matches(k1, cardAct(duel, iKF), ctx), 'k1 點 Cookin 的封面（不管 topAttr）：放行');
-  ok(TUT.matches(k2, shotAct(duel, iKF, 'o'), ctx), 'k2 點 Cookin 的冷門：放行');
-  ok(!TUT.matches(k2, shotAct(duel, iKF, 'c'), ctx), 'k2 點 Cookin 的經典（topAttr）：擋');
+  eq(E.topAttr(C.cards[kf]), 'o', '《大地》的 topAttr 是冷門（第 2 手出的就是最高軸）');
+  ok(TUT.matches(k1, cardAct(duel, iKF), ctx), 'k1 點《大地》的封面：放行');
+  ok(TUT.matches(k2, shotAct(duel, iKF, 'o'), ctx), 'k2 點《大地》的冷門：放行');
+  ok(!TUT.matches(k2, shotAct(duel, iKF, 'c'), ctx), 'k2 點《大地》的經典（不是手指指的那一顆）：擋');
   ok(!TUT.matches(m3, shotAct(duel, iKF, 'c'), ctx), 'm3 丟別張：擋');
   ok(TUT.matches(m3, shotAct(duel, iLow, 'c'), ctx), 'm3 丟 Random Access Memories 的經典：放行');
   ok(TUT.matches({ allow: { ace: true } }, { kind: 'card', i: 'ace', attr: 'c', id: C.aces.hall }, ctx), 'allow.ace：點王牌封面');

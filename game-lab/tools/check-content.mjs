@@ -84,9 +84,11 @@ export function shapeProblems(C, E) {
     if (cs.length === 4) {
       // 店主 11-13：經典那組要有名一點（有名的經典本來就不冷門、也不硬）→ 殿堂不套「三色都要 ≥4」與 D §5「至少一張冷門 ≥4」；
       //   改成：三色都至少 2 星（第 2 手冷剋經剋得動：他經典 3、你冷門 ≥2）、硬蕊至少 3 星（第 4 手硬剋冷：他冷門 4、你硬蕊 ≥3 才剋得動）
+      // 店主 12-10（v7 試玩回饋二）：三組都要「每一色都有一張以它為最高軸的卡」（教學第 1–4 手各拿一張的最高軸出：經典兩張、冷門一張、硬蕊一張）
       if (t === 'hall') {
         for (const x of ATTRS) ok(cs.some(c => c[x] >= (x === 'h' ? 3 : 2)), 'gifts.hall：' + ZH[x] + '要有 ≥' + (x === 'h' ? 3 : 2) + ' 星的卡（教學第 2／4 手剋得動）');
       } else for (const x of ATTRS) ok(cs.some(c => c[x] >= 4), 'gifts.' + t + '：' + ZH[x] + '要有 ≥4 星的卡（§4.2）');
+      for (const x of ATTRS) ok(cs.some(c => c[x] === peak(c)), 'gifts.' + t + '：要有一張最高軸是' + ZH[x] + '的卡（教學每一手出最高軸，店主 12-10）');
       ok(cs.filter(c => c[E.TIER_AXIS[t]] >= 4).length >= 2, 'gifts.' + t + '：王牌那軸 ≥4 的至少 2 張');
       cs.forEach(c => ok(!c.tier && peak(c) <= 5, 'gifts.' + t + ': ' + c.id + ' 是王牌／頂點卡'));
     }
@@ -300,6 +302,7 @@ export function shapeProblems(C, E) {
   const manDeck = ((C.enemies || {}).man || {}).deck || [];
   ok(Array.isArray(T.plays) && T.plays.length === 6 && T.plays.every(p => manDeck.includes(p.id) && ATTRS.includes(p.attr)), 'tutorial.plays：6 手、卡都在男子牌單');
   if (Array.isArray(T.plays)) ok(new Set(T.plays.map(p => p.id)).size === T.plays.length, 'tutorial.plays 不重複');
+  if (Array.isArray(T.plays)) T.plays.forEach((p, k) => { const c = p && CARDS[p.id]; if (c && ATTRS.includes(p.attr)) ok(c[p.attr] === peak(c), 'tutorial.plays[' + k + ']：' + p.id + ' 出' + ZH[p.attr] + ' ' + c[p.attr] + '，但它最高的是 ' + peak(c) + ' 星；教學每一手要出最高軸（店主 12-10）'); });
   ok(Array.isArray(T.hints) && T.hints.length === 6 && T.hints.every(id => hintIds.has(id)), 'tutorial.hints：6 句、id 都在 C.hints');
   if (Array.isArray(T.hints) && Array.isArray(T.plays)) T.hints.forEach((id, k) => ok(id && T.plays[k] && id[0] === T.plays[k].attr, 'tutorial 第 ' + (k + 1) + ' 手：提示句的色要＝他出的色'));
   ok(JSON.stringify(T.lessons) === JSON.stringify(['mirror', 'oc', 'ch', 'ho', 'block', 'ace']), 'tutorial.lessons 六課');
@@ -313,6 +316,9 @@ export function shapeProblems(C, E) {
     if (Array.isArray(s.pick)) ok(JSON.stringify(s.pick.slice(0, 4).map(p => p && p.id)) === JSON.stringify([...s.hand, ...s.draw]), w + '：四張照出牌順序排（pick[0..3] 的 id）');
     ok(Array.isArray(s.pick) && s.pick.length === 6 && s.pick[4] === 'blocked:o' && s.pick[5] === 'ace', w + '：pick 6 手，第 5 手 blocked:o、第 6 手 ace');
     if (Array.isArray(s.pick)) s.pick.slice(0, 4).forEach((p, k) => ok(p && ((C.gifts || {})[t] || []).includes(p.id) && ATTRS.includes(p.attr), w + '.pick[' + k + ']：老闆四張之一＋屬性'));
+    // 店主 12-10（v7 試玩回饋二）：「牌除非數值都一樣很高不然主要是看數據最高的」→ 教學每一手出的屬性一定是那張最高的那一軸（並列最高才可以挑）。
+    //   你的第 1–4 手（老闆四張）逐手驗；第 5 手是特價箱挑的那張（哪一張不一定，照舊）、第 6 手王牌只有 7 星那一軸。他的六手在下面（T.plays）驗
+    if (Array.isArray(s.pick)) s.pick.slice(0, 4).forEach((p, k) => { const c = p && CARDS[p.id]; if (c && ATTRS.includes(p.attr)) ok(c[p.attr] === peak(c), w + '.pick[' + k + ']：' + p.id + ' 出' + ZH[p.attr] + ' ' + c[p.attr] + '，但它最高的是 ' + peak(c) + ' 星（' + ATTRS.filter(x => c[x] === peak(c)).map(x => ZH[x]).join('／') + '）；教學每一手要出最高軸'); });
     const ex = (T.expect || {})[t];
     if (!ok(Array.isArray(ex) && ex.length === 6, 'tutorial.expect.' + t + ' 要 6 手')) continue;
     ok(ex[4].kind === 'mirrorLose' && ex[4].blocked === 'gap', 'tutorial.expect.' + t + '[4]：剋不動');

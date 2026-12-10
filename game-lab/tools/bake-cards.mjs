@@ -10,12 +10,13 @@
 //   - 另外寫 bins.js（UMD：window.DipLabBins／module.exports）：bin_<key> → shops.dip.<key>＝{ key, label, zh, rule, pool, front }
 //     （FIXLIST 4／5，X／Y 契約：十大類＋tw＋new＋門口牆 feature／picks；label／zh／rule 在 deck-lists.json 的 _bins；
 //     front＝shops/dip.json 那一區看得到的封面，照道具順序，由 check-covers.mjs 的 sectionFronts 讀）；
-//     每張卡都要符合該區 rule（check-covers.mjs 的 ruleMisses，同一份）、front ⊂ pool、各區不重複、也不跟牌組／禮物／特價箱／王牌／掉牌重複，否則整份不寫。
+//     每張卡都要符合該區 rule（check-covers.mjs 的 ruleMisses，同一份）、front ⊂ pool、各區不重複、也不跟牌組／特價箱／王牌／掉牌重複，否則整份不寫
+//     （禮物 gift_* 可以同時在一個箱子裡：2026-12-10，見 buildBins）。
 //
 //   node game-lab/tools/bake-cards.mjs              # 解析 seed＋Apple 試聽索引＋Firestore 封面，驗證後寫 cards.js
 //   node game-lab/tools/bake-cards.mjs --no-verify  # 不逐一驗證封面／試聽網址（只在離線時用）
 //   node game-lab/tools/bake-cards.mjs --links-only # v2：只補四平台連結（appleUrl／spotifyUrl／bandcampUrl），其他欄位原封不動
-//   node game-lab/tools/bake-cards.mjs --covers-only # v2 fix：只套 LOCAL_COVER_SKIP（本機封面是錯的那幾張改用遠端 coverUrl）＋tools/cover-overrides.json＋重算 subs、tune，不打 Firestore、不重抓連結
+//   node game-lab/tools/bake-cards.mjs --covers-only # v2 fix：只套 LOCAL_COVER_SKIP（本機封面是錯的那幾張改用遠端 coverUrl）＋tools/cover-overrides.json＋重算 subs、tune、bin，重套 pitches.json 的推薦語，不打 Firestore、不重抓連結
 //     （--covers-only --no-verify＝完全不打網路；主站重建 data/mood/card-moods.json 之後用這條更新頻率）
 //   node game-lab/tools/bake-cards.mjs --pool-only   # 第 B 波：只烘精選新卡 cards-pool.js＋cards-media.json（不打網路、不碰 cards.js／bins.js；完整烘焙最後也跑這段）
 //
@@ -199,11 +200,13 @@ function buildBins() {
   const uses = {};         // id -> [{g, cat}]（只看「排他」組：牌組、禮物、特價箱、王牌、掉牌、箱子）
   for (const [g, arr] of Object.entries(lists)) {
     if (g.startsWith('_') || NOT_EXCLUSIVE.has(g)) continue;
-    const cat = BIN_GROUP(g) ? 'bin' : 'deck';
+    const cat = BIN_GROUP(g) ? 'bin' : /^gift_/.test(g) ? 'gift' : 'deck';
     for (const s of arr) { const id = idOf(s); if (id) (uses[id] = uses[id] || []).push({ g, cat }); }
   }
-  // 箱子的卡不准出現在別處（各區之間、牌組、禮物、特價箱、王牌、掉牌）；牌組之間的重複歸 check-content 管
-  for (const [id, u] of Object.entries(uses)) if (u.length > 1 && u.some(x => x.cat === 'bin')) probs.push('BIN-OVERLAP ' + id + ' [' + u.map(x => x.g).join(', ') + ']');
+  // 箱子的卡不准出現在別處（各區之間、牌組、特價箱、王牌、掉牌）；牌組之間的重複歸 check-content 管。
+  //   禮物（gift_*）可以同時在一個箱子裡（2026-12-10，v7 試玩回饋二：教學每一手出最高軸，冷門／硬蕊最高的核心卡都在箱子裡；
+  //   engine drawLot 本來就不上包包裡的，拿那一派開局的那一趟架上不會出現自己的禮物；別派照買）
+  for (const [id, u] of Object.entries(uses)) if (u.some(x => x.cat === 'bin') && u.filter(x => x.cat !== 'gift').length > 1) probs.push('BIN-OVERLAP ' + id + ' [' + u.map(x => x.g).join(', ') + ']');
   const fronts = sectionFronts(SHOP);
   for (const [g, arr] of Object.entries(lists)) {
     if (g.startsWith('_')) continue;
@@ -422,7 +425,7 @@ async function pool(items, n, fn) {
 }
 
 if (REUSE) {
-  // 只補連結／只修本機封面：拿現有的 cards.js（試聽、推薦語都不動；封面只重跑縮圖 rewrite）
+  // 只補連結／只修本機封面：拿現有的 cards.js（試聽不動；封面只重跑縮圖 rewrite；推薦語照 pitches.json 重套，見這一段最後）
   const { createRequire } = await import('module');
   const existing = createRequire(import.meta.url)(path.join(LAB, 'cards.js'));
   for (const k of Object.keys(cards)) delete cards[k];
@@ -435,6 +438,9 @@ if (REUSE) {
     cards[id] = Object.assign({}, v, { id, coverUrl, subs: subsOf(v.artist, v.album), tune: tuneOf(v.artist, v.album) });
   }
   for (const [k, v] of Object.entries(cards)) if (!v.tune) problems.push('NO-TUNE ' + k + '（data/mood/card-moods.json 查不到；catalogId=' + catalogId(v.artist, v.album) + '）');
+  // 推薦語照 tools/pitches.json 重套（2026-12-10：換老闆四張時不用打網路整份重烘；pitches.json 沒有的那張照舊不動）、該有的組（王牌、禮物、特價箱、金邊）沒有就擋
+  for (const [id, p] of Object.entries(pitches)) { if (id.startsWith('_')) continue; if (!cards[id]) { problems.push('PITCH-FOR-UNKNOWN-CARD ' + id); continue; } cards[id].pitch = p.text; }
+  for (const id of Object.keys(cards)) if ((groupsOf[id] || []).some(needPitch) && !cards[id].pitch) problems.push('NO-PITCH ' + id);
 }
 const ids = Object.keys(cards);
 // 箱子 bin（第 B 波 SPEC-B §1.4）：在 bin_<key> 組的卡＝那個 key（各區不重疊歸 buildBins 的 BIN-OVERLAP 擋）；不在箱子的不寫

@@ -110,6 +110,7 @@
 //                            沒給＝照 content C.v7.rules。開著時 newRun 多給 v7Prologue（sim 每一趟都先打序章那一場；那一場本身照舊規則，之後的客人照 v7）。
 //                            開著（有任何一條生效）時 report 多 v7（arg、rules 生效的規則、impl 其中引擎已經接上的〔engine V7_IMPL〕、cfg 數字快照）、每格多 v7h（手型統計）；
 //                            一條都沒生效＝JSON 不多任何欄位
+//     --t8base <json>        只給 T8 用：C.gifts 與 C.tutorial 換成基準那一份再跑（見下面 args 那一段的註解；t8.sh 自己會給）
 //     --v7stats              舊規則下也記手型統計（每格多 v7h、report 多 v7stats；量「現況」用）。不給、而且 v7 沒有任何一條生效＝不記
 //     --v7t7 <策略>          T7 用哪支策略當「最佳出法」（預設 v7reader）
 //     v7h＝{ bands（位數段 1-5／6-10／11-15／16-25／26+）, by:{段:{…}}, t7 }，都是原始次數（rulers.mjs 換成百分比）。只記主線客人場（序章那場、切磋不記），每手出牌前照這支策略走到的局面記：
@@ -223,6 +224,16 @@ const { CFG, TIERS } = EN;
 // ---------------- args ----------------
 const argv = process.argv.slice(2);
 const arg = (name, def) => { const i = argv.indexOf('--' + name); return i >= 0 && argv[i + 1] != null ? argv[i + 1] : def; };
+// --t8base <json 檔>：只給量尺 T8 用（dev/v7/build/t8.sh）。把老闆送的四張（C.gifts）與序章教學課表（C.tutorial）換成檔裡那一份（{gifts, tutorial}；t8.sh 從基準那份 content.js 抽）。
+//   2026-12-10（v7 試玩回饋二）教學改成每一手出最高軸、禮物換了三張 → --v7 off 的 JSON 一定跟基準不一樣，那是內容改動不是規則改動；
+//   T8 要比的是「引擎與 sim 沒變」，所以量的時候把這兩塊換回基準。不寫進 report（JSON 才比得出逐位元相同）；其他量測不要用。
+const T8BASE = arg('t8base', null);
+if (T8BASE) {
+  const J = JSON.parse(fs.readFileSync(path.resolve(T8BASE), 'utf8'));
+  if (!J || !J.gifts || !J.tutorial || !J.tutorial.script) { console.error('--t8base：檔裡要有 gifts 與 tutorial（含 script）'); process.exit(2); }
+  for (const id of Object.values(J.gifts).flat()) if (!C.cards[id]) { console.error('--t8base：現在的卡池沒有 ' + id); process.exit(2); }
+  C.gifts = J.gifts; C.tutorial = Object.assign({}, C.tutorial, J.tutorial);
+}
 const N = +arg('n', 2000);
 const MODE = arg('mode', 'all');
 const CAP = +arg('cap', 300);

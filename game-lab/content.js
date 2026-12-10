@@ -165,9 +165,14 @@
   C.aceAxis = { hall: 'c', pearl: 'o', heresy: 'h' };                    // 7 星那軸（王牌只能丟這一軸）
   C.gifts = {
     // 店主 11-13：經典那組要有名一點（原本除了 Bowie 都偏冷門）→ Daft Punk、Miles Davis 第一代經典五重奏《Cookin'》、Brian Eno；Bowie 留著
-    hall:   ["david bowie|low", "daft punk|random access memories", "miles davis|cookin' with the miles davis quintet", "brian eno|ambient 1: music for airports"],
-    pearl:  ["charles brackeen|rhythm x", "bark psychosis|hex", "黃小楨|賞味期限", "傷心欲絕|我愛您"],
-    heresy: ["the velvet underground|white light-white heat", "melt-banana|speak squeak creak", "pharoah sanders|tauhid", "magma|mëkanïk dëstruktïw kömmandöh"]
+    // 店主 12-10（v7 試玩回饋二）：「牌除非數值都一樣很高不然主要是看數據最高的」→ 教學每一手都拿那張最高的屬性出（並列最高才可以挑）。
+    //   每組＝兩張經典最高＋一張冷門最高＋一張硬蕊最高：殿堂換下 Miles Davis（冷門只有 2）、Brian Eno（硬蕊只有 3），
+    //   換上陳建年《大地》（c3 o4 h2）、Ornette Coleman《This Is Our Music》（c3 o2 h4）；流亡換上 Ryoji Ikeda《1000 Fragments》（c3 o4 h4），
+    //   傷心欲絕《我愛您》（c3 o4 h3）搬到異端、換下 Magma。換下的三張留在卡池（tools/deck-lists.json keep_pool）。
+    //   新的三張同時也在箱子裡（tw／jazz／elec）：engine drawLot 不上包包裡的（dev/v7/ui/BUILD-2.md A 段裁定 A1）
+    hall:   ["david bowie|low", "daft punk|random access memories", "陳建年|大地", "ornette coleman|this is our music"],
+    pearl:  ["charles brackeen|rhythm x", "bark psychosis|hex", "黃小楨|賞味期限", "ryoji ikeda|1000 fragments"],
+    heresy: ["the velvet underground|white light-white heat", "melt-banana|speak squeak creak", "pharoah sanders|tauhid", "傷心欲絕|我愛您"]
   };
   // 特價箱（店主 11-16：「三張特價，星星最高三，加起來不高於五」）：12 張，每張最高星 ≤3、三軸加起來 ≤5（check-content 驗）。
   //   「色」＝engine.bargainLane：峰值那軸，並列時取後面那軸（硬→冷→經）。全卡池符合的 402 張照 topAttr 分只有冷 1、硬 3（經 398），
@@ -1520,7 +1525,7 @@
   //     - 第 5 手手牌＝[特價箱第 2 張, 第 3 張, 洗回的禮物, 洗回的禮物, 特價箱第 1 張]：engine.blockedChoice 找最左那張＝特價箱的（冷門 ≤3，對他的經典 5 剋不動）；
   //     - 第 6 手王牌 KO。挑哪三張、洗回哪兩張都一樣（tutorial.test：三王牌 × 84 種 × 四種點法）。
   //   pick：每手手指指哪張、用哪個屬性（{id, attr}｜'blocked:o'＝engine.blockedChoice(duel,'o')｜'ace'）
-  //   expect：每手結果（第 5 手 toP＝5−那張的冷門星，只寫 kind 與 blocked）。前四手他扣 16／14／16 < 18 ≤ 加上第 6 手
+  //   expect：每手結果（第 5 手 toP＝5−那張的冷門星，只寫 kind 與 blocked）。前四手他扣 16／16／16 < 18 ≤ 加上第 6 手（12-10 改：每一手出最高軸）
   // ===================================================================
   var TUT_PLAYS = [
     { id: "coldplay|mylo xyloto", attr: 'c' }, { id: "imagine dragons|night visions", attr: 'c' }, { id: "limp bizkit|results may vary", attr: 'h' },
@@ -1528,21 +1533,24 @@
   ];
   var TUT_HINTS = ['c5', 'c2', 'h2', 'o2', 'c4', 'c2'];
   var TUT_HANDS = {
+    // 店主 12-10（v7 試玩回饋二）：每一手都拿那張「最高的屬性」出（並列最高才可以挑；check-content 逐手驗）。三組前四手都是 3＋4＋…＝16 < 18，第 6 手王牌才倒。
     hall: {
-      // 店主 11-13 換成有名的：第 1 手 Random Access Memories 經典 5（比星數 −3）、第 2 手 Cookin' 冷門 2（冷剋經 −2）、第 3 手 Low 經典 5（經剋硬 −5）、
-      //   第 4 手 Music for Airports 硬蕊 3（硬剋冷 −3；他的冷門 4 沒高 2 星，剋得動）；前四手 13、第 6 手王牌 −5，剛好 18 KO
-      hand: ["daft punk|random access memories", "miles davis|cookin' with the miles davis quintet", "david bowie|low", "brian eno|ambient 1: music for airports"], draw: [],
-      pick: [{ id: "daft punk|random access memories", attr: 'c' }, { id: "miles davis|cookin' with the miles davis quintet", attr: 'o' }, { id: "david bowie|low", attr: 'c' },
-        { id: "brian eno|ambient 1: music for airports", attr: 'h' }, 'blocked:o', 'ace']
+      // 第 1 手 Random Access Memories 經典 5（比星數 −3）、第 2 手 陳建年《大地》冷門 4（冷剋經 −4）、第 3 手 Low 經典 5（經剋硬 −5）、
+      //   第 4 手 This Is Our Music 硬蕊 4（硬剋冷 −4；他的冷門 4 沒高 2 星，剋得動）；前四手 16、第 6 手王牌 −5 → 21
+      hand: ["daft punk|random access memories", "陳建年|大地", "david bowie|low", "ornette coleman|this is our music"], draw: [],
+      pick: [{ id: "daft punk|random access memories", attr: 'c' }, { id: "陳建年|大地", attr: 'o' }, { id: "david bowie|low", attr: 'c' },
+        { id: "ornette coleman|this is our music", attr: 'h' }, 'blocked:o', 'ace']
     },
     pearl: {
-      hand: ["bark psychosis|hex", "黃小楨|賞味期限", "charles brackeen|rhythm x", "傷心欲絕|我愛您"], draw: [],
-      pick: [{ id: "bark psychosis|hex", attr: 'c' }, { id: "黃小楨|賞味期限", attr: 'o' }, { id: "charles brackeen|rhythm x", attr: 'c' },
-        { id: "傷心欲絕|我愛您", attr: 'h' }, 'blocked:o', 'ace']
+      // 第 1 手 Hex 經典 5（−3）、第 2 手 Rhythm X 冷門 5（−5）、第 3 手 賞味期限 經典 4（經典冷門並列 4；−4）、第 4 手 1000 Fragments 硬蕊 4（冷門硬蕊並列 4；−4）；前四手 16、王牌 −7 → 23
+      hand: ["bark psychosis|hex", "charles brackeen|rhythm x", "黃小楨|賞味期限", "ryoji ikeda|1000 fragments"], draw: [],
+      pick: [{ id: "bark psychosis|hex", attr: 'c' }, { id: "charles brackeen|rhythm x", attr: 'o' }, { id: "黃小楨|賞味期限", attr: 'c' },
+        { id: "ryoji ikeda|1000 fragments", attr: 'h' }, 'blocked:o', 'ace']
     },
     heresy: {
-      hand: ["the velvet underground|white light-white heat", "magma|mëkanïk dëstruktïw kömmandöh", "pharoah sanders|tauhid", "melt-banana|speak squeak creak"], draw: [],
-      pick: [{ id: "the velvet underground|white light-white heat", attr: 'c' }, { id: "magma|mëkanïk dëstruktïw kömmandöh", attr: 'o' }, { id: "pharoah sanders|tauhid", attr: 'c' },
+      // 第 1 手 White Light/White Heat 經典 5（−3）、第 2 手 我愛您 冷門 4（−4）、第 3 手 Tauhid 經典 4（經典硬蕊並列 4；−4）、第 4 手 Speak Squeak Creak 硬蕊 5（−5）；前四手 16、王牌 −5 → 21
+      hand: ["the velvet underground|white light-white heat", "傷心欲絕|我愛您", "pharoah sanders|tauhid", "melt-banana|speak squeak creak"], draw: [],
+      pick: [{ id: "the velvet underground|white light-white heat", attr: 'c' }, { id: "傷心欲絕|我愛您", attr: 'o' }, { id: "pharoah sanders|tauhid", attr: 'c' },
         { id: "melt-banana|speak squeak creak", attr: 'h' }, 'blocked:o', 'ace']
     }
   };
@@ -1554,10 +1562,10 @@
     lessons: ['mirror', 'oc', 'ch', 'ho', 'block', 'ace'],
     script: {},
     expect: {
-      hall: [{ kind: 'mirrorWin', toE: 3, toP: 0 }, { kind: 'counter', toE: 2, toP: 0 }, { kind: 'counter', toE: 5, toP: 0 },
-        { kind: 'counter', toE: 3, toP: 0 }, GAP5, { kind: 'mirrorWin', toE: 5, toP: 0 }],
-      pearl: [{ kind: 'mirrorWin', toE: 3, toP: 0 }, { kind: 'counter', toE: 4, toP: 0 }, { kind: 'counter', toE: 4, toP: 0 },
-        { kind: 'counter', toE: 3, toP: 0 }, GAP5, { kind: 'counter', toE: 7, toP: 0 }],
+      hall: [{ kind: 'mirrorWin', toE: 3, toP: 0 }, { kind: 'counter', toE: 4, toP: 0 }, { kind: 'counter', toE: 5, toP: 0 },
+        { kind: 'counter', toE: 4, toP: 0 }, GAP5, { kind: 'mirrorWin', toE: 5, toP: 0 }],
+      pearl: [{ kind: 'mirrorWin', toE: 3, toP: 0 }, { kind: 'counter', toE: 5, toP: 0 }, { kind: 'counter', toE: 4, toP: 0 },
+        { kind: 'counter', toE: 4, toP: 0 }, GAP5, { kind: 'counter', toE: 7, toP: 0 }],
       heresy: [{ kind: 'mirrorWin', toE: 3, toP: 0 }, { kind: 'counter', toE: 4, toP: 0 }, { kind: 'counter', toE: 4, toP: 0 },
         { kind: 'counter', toE: 5, toP: 0 }, GAP5, { kind: 'mirrorWin', toE: 5, toP: 0, blocked: 'gap' }]
     },
