@@ -575,6 +575,11 @@ for (const [k, v] of Object.entries(C.daily || {})) {
     add({ scene: '流派・第一次挑派的新手推薦標', where: 'aceNewbie.' + k, who: '（畫面字）', key: k, text: v, tag: C.aceNewbieTag });
   }
 }
+// 序章猜唱片猜中的吐司（店主 12-10；C.guessBonus.toast、guessBonusTag。老闆那一句在 script.prologue O8g，跟其他劇本句一起掃）
+if (C.guessBonus && typeof C.guessBonus.toast === 'string') {
+  if (!TAG_OK(C.guessBonusTag)) err('guessBonus.toast', '沒有 tag（guessBonusTag）');
+  add({ scene: '序章・猜唱片猜中的獎勵', where: 'guessBonus.toast', who: '（畫面字）', key: 'toast', text: C.guessBonus.toast, tag: C.guessBonusTag });
+}
 for (const [k, v] of Object.entries(C.summary || {})) {
   if (!TAG_OK(C.summaryTag)) err('summary.' + k, '沒有 tag（summaryTag）');
   add({ scene: '無限試煉・結算與標題的紀錄', where: 'summary.' + k, who: '（畫面字）', key: k, text: v, tag: C.summaryTag });

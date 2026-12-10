@@ -74,11 +74,13 @@
   function WU(k, o) { var U = (C && C.waveC && C.waveC.ui) || {}; return fill(U[k] || '', o); }
   // v7 畫面第三段（dev/v7/ui/PLAN.md §0-1）：一律照這一趟的快照（run.v7.rules），不照 content 的開關。序章那一趟、舊存檔、?v7=0＝沒有快照＝每一條都是 false＝舊畫面一行不改。
   //   v7r(r, 'a3')＝這一趟有沒有開這一條；V7U＝C.v7.ui 的字
-  function v7r(r, id) { return !!(r && E && typeof E.v7On === 'function' && E.v7On(r, id)); }
+  //   店主 12-10（FEEDBACK-1 一）：新帳號序章那一趟也有快照了（createRun 給 v7Prologue：序章打完同一趟接著打第 1 位，那裡起就是 v7）；
+  //   序章那一場進行中（run.prologue 'pending'：挑特價箱、教學那一場、它的規則卡）一律舊畫面 → 這裡回 false。打完（'done'）＝照快照
+  function v7r(r, id) { return !!(r && r.prologue !== 'pending' && E && typeof E.v7On === 'function' && E.v7On(r, id)); }
   function V7U(k, o) { var U = (C && C.v7 && C.v7.ui) || {}; return fill(U[k] || '', o); }
   // v7 a4 的一趟（PLAN 裁定 37；CRITIQUE M5）：王牌的翻面與養成那幾行改讀 v7 的查法（Lv1 就會翻面）。回這一趟的快照｜null（沒有進行中的 v7 的一趟、a4 沒開、帶派別的一趟＝照舊查法）
   //   正在打的這一場沒有快照（v7 的一趟裡去切磋：那一場照舊規則，王牌 Lv1 不翻面）＝也照舊查法，規則卡與王牌說明才跟那一場對得上（PLAN §2-3）
-  function v7RuleRun() { var r = save && save.run, d = r && r.duel; return r && r.v7 && !(d && !d.v7) ? r : null; }
+  function v7RuleRun() { var r = save && save.run, d = r && r.duel; return r && r.v7 && r.prologue !== 'pending' && !(d && !d.v7) ? r : null; }   // 序章那一場進行中＝舊規則卡（v7r 同一條）
   function v7a4() { var r = v7RuleRun(); return r && !r.fac && v7r(r, 'a4') && typeof E.v7AbilityOf === 'function' ? r.v7 : null; }
   function aceAbOf(id, lv) { var V = v7a4(); return (V ? E.v7AbilityOf(C, id, lv, V) : E.abilityOf(C, id, lv)) || null; }
   // 客人稱號的寫法（第 A 波 3；審查 A-6）：「○○級」（C.trial.ui.titleFmt）——稱號多半就是別的客人的名字，照原字掛會看成兩個人名；null＝不顯示
@@ -1152,7 +1154,7 @@
   // v7 C4（PLAN §5-9）：這一趟的快照改過字與數字的配件＝拿 v7 那一組（engine relicInfo；c4 沒開、沒有進行中的一趟＝原本的 C.relics[id]，同一個物件）。
   //   配件面板、領獎、攤位（stalls.js 經 host.relicOf）、試玩面板、吐司都從這裡拿；櫃檯抽屜在 econ.js 同一套
   function relicOf(id) {
-    var d = (C && C.relics && C.relics[id]) || null, V = d && save && save.run && save.run.v7;
+    var d = (C && C.relics && C.relics[id]) || null, V = d && save && save.run && save.run.prologue !== 'pending' && save.run.v7;
     return V && typeof E.relicInfo === 'function' ? (E.relicInfo(C, id, V) || d) : d;
   }
   function lockIcon(size, open) { return pix(LAB_ICONS[open ? 'unlock' : 'lock'], size || 14, 'lk') || '<span class="lk-tx" aria-hidden="true">' + (open ? '開' : '鎖') + '</span>'; }
@@ -1964,6 +1966,7 @@
           var b = beats[i++];
           if (b.if && !ctx.flags[b.if]) return next();
           if (ctx.skipBeat && ctx.skipBeat(b)) return next();
+          if (typeof ctx.onBeat === 'function') { try { ctx.onBeat(b); } catch (e) { console.error(e); } }   // 這一句要開口了（序章猜中有賞那一句的吐司；ctx.onBeat 沒給＝不叫）
           return runBeat(b, onUi).then(next);
         };
         return next();
@@ -2087,6 +2090,14 @@
     var iv = setInterval(upd, 1500); UI.offs.push(function () { clearInterval(iv); });
   }
 
+  // 猜中有賞（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五）：給多少＝engine guessBonusOf(C)（content C.guessBonus.money；沒設＝0＝整件事不發生）。
+  //   老闆那一句（script.prologue O8g，bonus 'guess'）開口時出吐司；錢不在這裡加：acePickAndCreate → createRun({ guessRight }) → engine newRun 開局多這筆（run.guess）
+  function guessBonusNow() { return E && typeof E.guessBonusOf === 'function' ? E.guessBonusOf(C) | 0 : 0; }
+  function guessBonusBeat(b, ctx) {
+    if (!b || b.bonus !== 'guess' || !(ctx && ctx.flags && ctx.flags.guessBonus)) return;
+    var n = guessBonusNow(), tx = n > 0 && C.guessBonus && C.guessBonus.toast ? fill(C.guessBonus.toast, { n: E.moneyText(n) }) : '';
+    if (tx) { sfx('coin'); toast(tx, 'keep'); }
+  }
   // 猜歌（O7；只亮封面、藝人、專輯，不亮星數）：封面＝唱片資訊、「是這張」＝作答；音樂不換。選完 900 ms 亮對錯
   function guessPanel(sc, ctx, beat) {
     return new Promise(function (res) {
@@ -2103,6 +2114,7 @@
         qsa('.lb-ct', s).forEach(function (x) { var xid = x.getAttribute('data-cid'); x.classList.toggle('right', xid === ctx.tonightId); x.classList.toggle('wrong', xid !== ctx.tonightId && xid === id); });
         sfx(right ? 'readHit' : 'tick');
         ctx.flags.guessRight = right; ctx.flags.guessWrong = !right; ctx.guessed = tierOfCard(id);
+        ctx.flags.guessBonus = right && guessBonusNow() > 0;       // 店主 12-10：猜中有賞（O8g 那一句只在這個旗標亮時播；錢在挑完王牌建 run 時由 engine 加，createRun 的 guessRight）
         setTimeout(function () { closeSheet(s); res(right); }, 900 / speed());
       });
       autoAct(function () { var b = UI.auto && UI.auto.guess ? qs('.lb-ct[data-cid="' + cssEsc(UI.auto.guess === 'right' ? ctx.tonightId : ids.filter(function (x) { return x !== ctx.tonightId; })[0]) + '"] [data-pick]', s) : qs('[data-pick]', s); if (b) b.click(); });
@@ -3378,6 +3390,10 @@
     if (!first && un.indexOf(o.ace) < 0) o.ace = un.indexOf(save.lastAce) >= 0 ? save.lastAce : un[0];
     var nro = { seedKey: k, runNo: o.runNo > 0 ? o.runNo | 0 : nextRunNo(k), ace: o.ace, prologue: !!o.prologue, relics: o.prologue ? [] : (save.relics || []).slice(0, 3), seeds: seeds,
       want: (save.want || []).slice(-200) };       // 想要清單快照（SPEC-B §5.2）
+    // 店主 12-10（FEEDBACK-1 一：「我點開沒有新東西還是長一樣」）：序章那一趟也要 v7 快照。序章打完是同一趟接著打第 1 位，沒有快照＝新玩家整個第一趟都是舊規則。
+    //   engine newRun 本來就有這個參數（sim 量測一直這樣跑）；序章那一場本身照舊規則、舊畫面（fightSetup 在 prologue 不傳 v7；畫面 v7r 在 'pending' 回 false）
+    if (o.prologue) nro.v7Prologue = true;
+    if (o.prologue && o.guessRight) nro.guessRight = true;   // 店主 12-10：序章猜唱片猜中＝這一趟開局多 C.guessBonus.money（engine newRun 加、記 run.guess；沒猜中不加這欄）
     // 第 C 波（SPEC-C §3.4、§4.7、§4.8）：最遠紀錄（攤位解鎖）、寶箱保底（跨趟）、新手保底（上一趟沒到第 10 位；含新帳號第一趟；中繼點開局不給）、中繼點開局
     var from = !o.prologue && posInt(o.from) && o.from > 1 ? o.from : 0, lastRun = save.runs.length ? save.runs[save.runs.length - 1] : null;
     nro.bestFar = save.best.far | 0; nro.chestDry = save.chestDry | 0;
@@ -3386,7 +3402,7 @@
     if (!from && !lastRun) nro.firstRun = true;        // 第 I 波 I-2（CONTRACT §0）：新帳號第一趟＝沒有上一趟（上場制 firstRunFrom 起；開關關著引擎不看）
     if (UI.apex && !o.prologue && lastAceIdFor(o.ace)) nro.aceId = lastAceIdFor(o.ace);   // 頂點卡試做：沿用上次挑的那張（旗標關時不加這欄）
     if (growOn() && E.aceLvsOf) { var lvs = E.aceLvsOf(C, save.aceXp || {}); if (Object.keys(lvs).length) nro.aceLvs = lvs; }   // v6 第 3 段王牌養成：這一趟開局的等級（只給 Lv2 起；沒立功過不加這欄）
-    if (o.v7 != null) nro.v7 = o.v7; else if (V7Q != null) nro.v7 = V7Q;                     // v7（?v7=…；沒帶不加這欄＝照 C.v7）：engine newRun 快照進 run.v7，序章那一趟引擎自己不寫
+    if (o.v7 != null) nro.v7 = o.v7; else if (V7Q != null) nro.v7 = V7Q;                     // v7（?v7=…；沒帶不加這欄＝照 C.v7）：engine newRun 快照進 run.v7（序章那一趟靠上面的 v7Prologue 才寫）
     if (UI.fac) nro.fac = true;                        // 第 D 波棒二（?fac=1；CONTRACT §1）：存進 run.fac（序章那場引擎自己不給；之後續玩照 run，不看網址）。旗標關時不加這欄
     // 第 D 波棒三（build3/CONTRACT §3）：派樹（?fac=1 才給；關樂歷＝{}）。沒點過樹＝{}（＝棒二的 ?fac=1）
     if (UI.fac && E.treeArgs && careerOk()) { try { nro.facTal = E.treeArgs(C, save.career, o.ace) || {}; } catch (e) { console.error(e); } }
@@ -3428,6 +3444,7 @@
     o = o || {};
     var tonight = tonightId();
     var ctx = { flags: {}, quiet: !soundOn(), tonightId: tonight, tonightTier: tierOfCard(tonight), defaultTier: tierOfCard(tonight), quietDoor: !!o.fromIntro };
+    ctx.onBeat = function (b) { guessBonusBeat(b, ctx); };          // 店主 12-10：猜中有賞那一句的吐司
     abandonRun(save.run); save.run = null; persist();
     go('scene', { p: 'door', f: 'hide', o: 'counter', noCrowd: true, stripState: { ace: null, bag: [] }, start: function (sc) {
       var dlg = Dialogue(sc, ctx);
@@ -3439,7 +3456,7 @@
   //   解鎖制（店主 11-16）：新玩家三派都能挑（第一次挑＝初始流派）；已經有解鎖的派（序章中途放棄又重來）＝只能挑解鎖的
   function acePickAndCreate(sc, ctx, b, prologue) {
     var un = unlockedNow(); ctx.open = un.length ? un : null;
-    return acePickPanel(sc, ctx, b).then(function (tier) { createRun({ ace: tier, prologue: prologue }); return tier; });
+    return acePickPanel(sc, ctx, b).then(function (tier) { createRun({ ace: tier, prologue: prologue, guessRight: !!(prologue && ctx.flags && ctx.flags.guessBonus) }); return tier; });   // guessRight：序章猜中有賞（店主 12-10）
   }
   function resumePrologueAfterBargain() {
     var tonight = tonightId();

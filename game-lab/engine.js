@@ -177,6 +177,7 @@
 //            topAxes(card) 峰值那幾軸（並列都算）· bargainLane(card) 特價箱的色（峰值那軸，並列取後面那軸）· priceOf(content, card|id)：特價箱的卡（bargain.pool＋retired 換下的舊特價箱）＝bargainPriceOf；其他＝economy.price[rarity]（800／1000／1200／3000／4000；頂點 8000 先備好、不上架）
 //            bargainPriceOf(content, card|id)：economy.bargain[最高星 1–3] ＝ 100／200／300 · relicPrice(content, id)：relics[id].price ?? economy.relicPrice（3000）
 //            sellValue(content, card|relicId) ＝ floor(價 × sellRate 0.5) · moneyText(n) ＝ 千分位字串（1200 → '1,200'；C.shopUi 的字串自己帶 '$'）
+//            guessBonusOf(content) ＝ 序章猜唱片猜中給多少（content.guessBonus.money；沒設＝0）。newRun(content, { prologue: true, guessRight: true })＝開局多這筆、記 run.guess（店主 12-10）
 //            isGift(run, content, id)：老闆送的（這一趟王牌那組的四張＋王牌本身）。第 A 波起櫃檯 sell 收（老闆收回 $0）；舊規則路 buy sellId／buyBargain sellIds 照舊 'giftNoSell'。
 //              客人丟的、買的、特價箱的照舊半價。take 的 dropId（拿掉一張）只剩 --set bagMax=8 舊規則那條路（包包滿才要）
 //            run.shop（restock：newRun 與每輪開頭；種子＝seedKey#runNo#shop#輪，不碰 run.rng；架上唱片 lot 開時見下面 Lot）：
@@ -2843,6 +2844,8 @@
     else if (old || !run.bossCard) run.bossCard = run.duel ? bossWonCard(run, content, run.duel) : (p.aceWon || aces[run.bossAce] || null);
     return JSON.stringify([run.unlock, run.acesWon, run.bossCard, run.aceId]) !== before;
   }
+  // 序章猜唱片猜中給多少（content.guessBonus.money；沒設、不是正整數＝0＝不給）。newRun 的 o.guessRight 用它；畫面的吐司也讀這裡
+  function guessBonusOf(content) { const g = content && content.guessBonus, n = g && typeof g === 'object' ? g.money : 0; return Number.isInteger(n) && n > 0 ? n : 0; }
   function newRun(content, o) {
     o = o || {};
     const seedKey = String(o.seedKey || 'lab'), runNo = o.runNo || o.nightNo || 1;
@@ -2930,6 +2933,9 @@
     if (V7) run.v7 = V7;
     // v7 C1／C3：開局帶的配件（relicStart）。c3＝只帶 o.carry 挑的那幾件（沒給＝前 carry 件）；c1＝主修只留第一件（舊存檔帶兩三件加成的）。o.relics（＝畫面的 save.relics）本身不改
     if (V7 && (V7.rules.c1 === true || V7.rules.c3 === true)) run.relics = relicStart(content, V7, o.relics, o.carry);
+    // 序章猜唱片猜中的獎勵（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五）：o.guessRight＝開場老闆放的那張猜中了 → 這一趟開局多 content.guessBonus.money（guessBonusOf；沒設＝0＝不給）。
+    //   只有序章那一趟（newRun 的 prologue）、只在開局給這一次；給了多少記在 run.guess（畫面查得到）。沒給 o.guessRight（sim、不是序章的一趟）＝run 一個欄位都不多、錢照舊
+    if (prologue && o.guessRight === true) { const g = guessBonusOf(content); if (g > 0) { run.money += g; run.guess = g; } }
     const others = TIERS.filter(t => t !== ace);
     run.bossAce = others.includes(o.bossAce) ? o.bossAce : pickOne(others, run);   // ＝bossAceFor(seedKey, runNo, ace)（run.rng 的第一個亂數；解鎖制照樣抽，run.rng 序列不變）
     if (run.unlock) run.bossCard = bossCardFor(run, content);    // 這一輪藏家帶的頂點卡（被剋鏈／試做卡／照舊）
@@ -7494,7 +7500,7 @@
     newRun, current, nextStep, startFight, finishFight, choose, canShop, canBargainPick,
     trialCfg, classAt, roundOf, trialGuest, trialDeck, roundGuests, levelOffer, mercyPAt, titleAt, guestTitle, roundMains, mainAt, guestDef, legacyView, oldDeckIds, pinOldDeck, sellQuote, nextCheckpoint, toCheckpoint, runSummary, restock, fixBins, fixBargain, fixMain, jumpTo, half, hintTableOf,
     relOf, streakOf, guestDist, hintTableFor,
-    rarity, rarityScore, categoryOf, GENRE_BIN, pctPair, priceOf, bargainPriceOf, bargainPriceIn, relicPrice, sellValue, isGift, moneyText,
+    rarity, rarityScore, categoryOf, GENRE_BIN, pctPair, priceOf, bargainPriceOf, bargainPriceIn, relicPrice, sellValue, isGift, moneyText, guessBonusOf,
     radioPool, canRadio,
     LOT, lotCfg, lotQuota, lotWarn, stockBins, drawLot, shelve, lotOk, fixLot, lotLeft, mapIds, dailyPick, dailyReward,
     bagCap, bagLimited, bagFull, bagScore, bagGain, topAxes, bargainLane,

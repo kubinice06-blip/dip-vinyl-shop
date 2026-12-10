@@ -163,6 +163,10 @@
   C.aceGloss = { hall: '大家都聽過的名盤', pearl: '沒幾個人聽過', heresy: '難入耳，越前衛越高' };   // 三軸 7 星的白話（挑王牌那行括號、唱盤前三張的小字；店主 11-12）
   C.aceGlossTag = '新';
   C.aceAxis = { hall: 'c', pearl: 'o', heresy: 'h' };                    // 7 星那軸（王牌只能丟這一軸）
+  // 序章猜唱片猜中的獎勵（店主 12-10，v7 試玩回饋五）：這一趟開局多 money（跟樂歷「開局錢」一級一樣大；engine guessBonusOf／newRun o.guessRight，只有序章那一趟、只給一次）。
+  //   toast＝老闆說「猜中的有賞。」（script.prologue O8g）那一刻的吐司，{n}＝千分位的錢。money 設 0＝不給、那一句也不播
+  C.guessBonus = { money: 500, toast: '猜中 +${n}' };
+  C.guessBonusTag = '新';
   C.gifts = {
     // 店主 11-13：經典那組要有名一點（原本除了 Bowie 都偏冷門）→ Daft Punk、Miles Davis 第一代經典五重奏《Cookin'》、Brian Eno；Bowie 留著
     // 店主 12-10（v7 試玩回饋二）：「牌除非數值都一樣很高不然主要是看數據最高的」→ 教學每一手都拿那張最高的屬性出（並列最高才可以挑）。
@@ -909,6 +913,9 @@
       { id: 'O7', who: '老闆', text: '「這三張，是我這裡最貴的三張。」他沒抬頭。「你覺得，現在播的是哪張？」', tag: '店主',
         ui: 'guess', prompt: '你覺得，現在播的是哪張？' },
       { id: 'O8r', who: '老闆', text: '「……你眼光真不錯。」老闆終於抬起頭來，看著你。', tag: '原句', if: 'guessRight', set: { pose: { o: null } } },
+      // 店主 12-10（v7 試玩回饋五：「一開始猜唱片那邊 猜對給獎勵」）：猜中有賞＝這一趟開局多 C.guessBonus.money（engine newRun o.guessRight）。
+      //   這一句只在猜中、而且有設獎勵時播（flags.guessBonus，畫面 guessPanel 設）；bonus:'guess'＝這一句開口時畫面出吐司 C.guessBonus.toast
+      { id: 'O8g', who: '老闆', text: '「猜中的有賞。」', tag: '新', if: 'guessBonus', bonus: 'guess' },
       { id: 'O8w', who: '老闆', text: '「可惜啊。」老闆終於抬起頭來，看著你。', tag: '店主', if: 'guessWrong', set: { pose: { o: null } } },
       { id: 'O9', who: '老闆', text: '「跟你很有緣，挑一張送你。」', tag: '店主', ui: 'acePick', prompt: '（挑一張。）' },
       // 音樂播到這句說完（D：私人收藏那句「之後」才停）

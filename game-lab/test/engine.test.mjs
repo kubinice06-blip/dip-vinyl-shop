@@ -28,7 +28,30 @@ const ASOFF = c => Object.assign({}, c, c && c.assist && typeof c.assist === 'ob
 //   sim n60 JSON 跟 HEAD 逐字）；#41 的「出貨」＝第 3 段出貨（assist 開、gear2 關＝C0S）；gear2 出貨規則在 #42 用 C0X 驗
 const G2OFF = c => Object.assign({}, c, c && c.gear2 && typeof c.gear2 === 'object' ? { gear2: Object.assign({}, c.gear2, { on: false }) } : {});
 const C0S = G2OFF(C0X);
-const C0 = ASOFF(C0S);
+// v7 試玩回饋二（店主 2026-12-10：「牌…主要是看數據最高的」→ 教學每一手出最高軸）換了老闆四張裡的三張與序章課表（內容改動、不是規則改動）。
+//   #1–#40 的黃金（整趟 run JSON 的 fnv、決策序列、打到第幾位）是照換之前那四張錄的 → 舊段落一律用禮物與課表換回去的拷貝（GIFT0＝origin/main 6ea4269af 的
+//   C.gifts／C.tutorial.script／expect；跟 dev/v7/build/t8.sh 的 --t8base 同一個做法），黃金與斷言一條都不改。
+//   出貨的禮物與課表在 #14（content 形狀）、#41 起（C0S／C0X／C0V7）與 test/tutorial.test.mjs 驗
+const GIFT0_HANDS = {
+  hall: [["daft punk|random access memories", 'c', 3], ["miles davis|cookin' with the miles davis quintet", 'o', 2], ["david bowie|low", 'c', 5], ["brian eno|ambient 1: music for airports", 'h', 3]],
+  pearl: [["bark psychosis|hex", 'c', 3], ["黃小楨|賞味期限", 'o', 4], ["charles brackeen|rhythm x", 'c', 4], ["傷心欲絕|我愛您", 'h', 3]],
+  heresy: [["the velvet underground|white light-white heat", 'c', 3], ["magma|mëkanïk dëstruktïw kömmandöh", 'o', 4], ["pharoah sanders|tauhid", 'c', 4], ["melt-banana|speak squeak creak", 'h', 5]]
+};
+const GIFT0_GIFTS = {
+  hall: ["david bowie|low", "daft punk|random access memories", "miles davis|cookin' with the miles davis quintet", "brian eno|ambient 1: music for airports"],
+  pearl: ["charles brackeen|rhythm x", "bark psychosis|hex", "黃小楨|賞味期限", "傷心欲絕|我愛您"],
+  heresy: ["the velvet underground|white light-white heat", "melt-banana|speak squeak creak", "pharoah sanders|tauhid", "magma|mëkanïk dëstruktïw kömmandöh"]
+};
+const GIFT0 = c => {
+  const T = c.tutorial, script = {}, expect = {};
+  for (const t of Object.keys(GIFT0_HANDS)) {
+    const H = GIFT0_HANDS[t];
+    script[t] = Object.assign({}, T.script[t], { hand: H.map(p => p[0]), draw: [], pick: H.map(p => ({ id: p[0], attr: p[1] })).concat(['blocked:o', 'ace']) });
+    expect[t] = T.expect[t].map((x, k) => k < 4 ? Object.assign({}, x, { toE: H[k][2] }) : x);
+  }
+  return Object.assign({}, c, { gifts: GIFT0_GIFTS, tutorial: Object.assign({}, T, { script, expect }) });
+};
+const C0 = GIFT0(ASOFF(C0S));
 const { ATTRS, BEATS, COUNTER_OF, CFG, TIERS } = EN;
 const QUICK = process.argv.includes('--quick');
 // 第 I 波安可（content.encore.on）關掉的 content 複本：改版前的黃金（run JSON／決策序列）都是沒有安可的引擎跑的，比對時用這份（安可的逐字現況另在 #32 驗）
@@ -1085,8 +1108,12 @@ section('13 教學：3 王牌 × 特價箱 C(n,3) 種挑法（店主 11-16 換�
 });
 
 section('14 content 形狀（§4 牌組限制、§4.2 禮物、§4.3 特價箱、提示、誠實度、經濟、配件、教學資料）', () => {
-  const probs = shapeProblems(C, EN);
+  const J14 = x => JSON.stringify(x);
+  const probs = shapeProblems(Object.assign({}, C, { gifts: C0S.gifts, tutorial: C0S.tutorial }), EN);   // 形狀檢查看出貨的禮物與課表（教學每一手出最高軸；C 是 GIFT0 換回去的那一份）
   ok(probs.length === 0, 'shapeProblems empty', probs.slice(0, 12));
+  { const old = shapeProblems(C, EN);   // 換回去的那一份（12-10 以前的四張）＝只會被「教學每一手出最高軸」那幾條擋
+    ok(old.length > 0 && old.every(m => /最高軸|最高的是/.test(m)), 'GIFT0（12-10 以前的老闆四張與課表）只違反「每一手出最高軸」', old.slice(0, 8)); }
+  ok(J14(C0S.gifts) !== J14(C0.gifts) && TIERS.every(t => C0S.tutorial.script[t].pick.slice(0, 4).every(p => { const c = C0S.cards[p.id]; return c[p.attr] === Math.max(c.c, c.o, c.h); })), '出貨的課表：你的第 1–4 手都出那張最高的那一軸');
   // STUB 跟真卡一致（A3 烘好之後）
   let real = 0;
   for (const [id, s] of Object.entries(STUB)) if (C0.cards[id]) { real++; eq([C0.cards[id].c, C0.cards[id].o, C0.cards[id].h], s, 'stub stars = baked ' + id); }
@@ -6793,7 +6820,7 @@ section('41 v6 第 3 段 王牌＝輔助牌出貨（content C.assist on；舊段
 
   // ---- 開關：出貨開、舊段落關；關著＝送四張、15 張試做名單、沒給 o.apex＝7 星 ----
   ok(C0S.assist && C0S.assist.on === true && C0.assist.on === false, 'C.assist ships on; old sections pinned off (ASOFF)');
-  ok(TIERS.every(t => J(EN.giftsOf(KS, t)) === J(C0S.gifts[t]) && EN.apexList(KS, t).length === 15 && EN.apexAceId({ ace: t }, KS) === C0S.aces[t]), 'off: 4 gifts, 15-card trial list, default = C.aces');
+  ok(TIERS.every(t => J(EN.giftsOf(KS, t)) === J(C0.gifts[t]) && EN.apexList(KS, t).length === 15 && EN.apexAceId({ ace: t }, KS) === C0S.aces[t]), 'off: 4 gifts, 15-card trial list, default = C.aces');
   { const r = newA('as-off', KS); ok(!EN.startFight(r, KS, {}).duel.apexMode && r.gifts.length === 4 && !('aceXp' in fwin(newA('as-off2', KS), KS)), 'off: 7-star without o.apex; 4 gifts; no aceXp'); }
 
   // ---- 名單、abil、abilLab、翻面、擁有 ----
@@ -8009,7 +8036,7 @@ section('47 v7 B3 上場五張從第 6 位（newRun 蓋過 lineupFrom、首趟�
     ok(J(Object.keys(a)) !== '' && !('lineupFrom' in EN.newRun(K, { seedKey: 'b3-off', runNo: 2, prologue: false, lineup: false, wear: false, v7: S1B })), '上場制與耐聽都關著：不寫 lineupFrom');
     const U = V.ui;
     eq([V.rest.n, V.wearBack], [3, 3], 'C.v7.rest.n 3（S1b 第一輪調整：2→3；TUNING.md）、wearBack 3');
-    ok(U && /第 2 輪起/.test(U.luRule) && /換輪回 3 格/.test(U.wearRule) && !/前三輪/.test(U.wearRule) && U.rest.includes('{n}') && U.restRule === '放過的唱片休息 {n} 手。' && V.rest.n === 3, 'C.v7.ui：規則句的 v7 版（第 2 輪起、換輪回 3 格、休息句是 {n} 樣板，畫面套 rest.n；S2 畫面主線裁定 3）', U);
+    ok(U && /第 2 輪起/.test(U.luRule) && /換輪回 3 格/.test(U.wearRule) && !/前三輪/.test(U.wearRule) && U.rest.includes('{n}') && U.restRule === '丟過的唱片休息 {n} 手。' && V.rest.n === 3, 'C.v7.ui：規則句的 v7 版（第 2 輪起、換輪回 3 格、休息句是 {n} 樣板，畫面套 rest.n；S2 畫面主線裁定 3）', U);
     ok(/第 4 輪起/.test(C0V7.lineup.ui.rule) && /前三輪/.test(C0V7.wear.ui.rule), '原本那兩句不動'); }
 
   // 第 pos 位、上場制那一輪、挑好上場的一趟；extra＝多塞幾張進包包（上場還是 5 張）
@@ -9228,6 +9255,54 @@ section('58 v7 carrySet：開局先帶第一件、挑完王牌才改帶別件（
       const r2 = EN.newRun(K, o(v7, { relics: SL, carry: ['tube'] })); r2.bench = [];
       ok(EN.carrySet(r2, K, SL, 'sleeve').ok && EN.benchN(r2, K) === 1 && J(r2.bench) === '[]', '反過來改帶側袋：多一格替補（空著，等上場面板挑）');
     } else ok(J(r.relics) === J(['sleeve']) || !EN.lineupOn(r), '（這一組規則側袋不給替補格：略過）', { on: EN.lineupOn(r), bn: EN.benchN(r, K), relics: r.relics }); }
+});
+
+// ------------------------------------------------------------------------------------------------
+section('59 序章猜唱片猜中的獎勵（店主 12-10；content C.guessBonus、engine guessBonusOf／newRun o.guessRight）：只有序章那一趟、只在開局給一次、沒給＝run 逐字不變、不取亂數；序章那一趟的 v7 快照（o.v7Prologue）', () => {
+  const J = x => JSON.stringify(x), K = C0V7, START = EN.econ ? EN.econ(K).start : K.economy.start;
+  eq([K.guessBonus.money, EN.guessBonusOf(K)], [500, 500], '出貨：猜中 +$500（跟樂歷「開局錢」一級一樣大）'); eq(K.career.talentFx.money, K.guessBonus.money, '＝C.career.talentFx.money');
+  eq([EN.guessBonusOf(null), EN.guessBonusOf({}), EN.guessBonusOf({ guessBonus: null }), EN.guessBonusOf({ guessBonus: { money: 0 } }), EN.guessBonusOf({ guessBonus: { money: -5 } }), EN.guessBonusOf({ guessBonus: { money: 2.5 } }), EN.guessBonusOf({ guessBonus: { money: '500' } })],
+    [0, 0, 0, 0, 0, 0, 0], 'guessBonusOf：沒設、0、負的、不是整數＝0');
+  for (const ace of TIERS) for (const v7p of [false, true]) {
+    const o = { seedKey: 'guess', runNo: 1, ace, prologue: true }; if (v7p) o.v7Prologue = true;
+    const base = EN.newRun(K, o), hit = EN.newRun(K, Object.assign({ guessRight: true }, o)), miss = EN.newRun(K, Object.assign({ guessRight: false }, o));
+    const tag = ace + (v7p ? '（有 v7 快照）' : '');
+    eq([base.money, 'guess' in base], [START, false], tag + ' 沒給 guessRight：開局的錢照舊、沒有 run.guess');
+    eq(J(miss), J(base), tag + ' guessRight false＝逐字不變');
+    eq([hit.money, hit.guess], [START + 500, 500], tag + ' 猜中：開局多 $500、記在 run.guess');
+    const strip = r => { const x = JSON.parse(J(r)); delete x.guess; x.money = START; return J(x); };
+    eq(strip(hit), J(base), tag + ' 猜中的那一趟：除了錢與 run.guess，其他一個欄位都不變（亂數、順序、進貨、包包）');
+    eq(hit.rng, base.rng, tag + ' 不取這一趟的亂數');
+    eq([!!base.v7, !!hit.v7, base.prologue], [v7p, v7p, 'pending'], tag + ' 快照：o.v7Prologue 才寫（序章那一趟）');
+  }
+  // 不是序章的一趟：給了也不加
+  { const o = { seedKey: 'guess', runNo: 2, ace: 'pearl', prologue: false };
+    eq(J(EN.newRun(K, Object.assign({ guessRight: true }, o))), J(EN.newRun(K, o)), '不是序章的一趟：guessRight 給了也逐字不變'); }
+  // 中繼點開局（from）＝不打序章：一樣不給
+  { const o = { seedKey: 'guess', runNo: 3, ace: 'hall', from: 6 };
+    eq(J(EN.newRun(K, Object.assign({ guessRight: true }, o))), J(EN.newRun(K, o)), '中繼點開局：不給'); }
+  // content 沒設／設 0：猜中也不給、run 一個欄位都不多
+  for (const gb of [undefined, null, { money: 0 }]) {
+    const K0 = Object.assign({}, K, { guessBonus: gb }), o = { seedKey: 'guess', runNo: 1, ace: 'pearl', prologue: true };
+    eq(J(EN.newRun(K0, Object.assign({ guessRight: true }, o))), J(EN.newRun(K0, o)), 'content.guessBonus ' + J(gb) + '：猜中也逐字不變');
+  }
+  // 數字照 content（換一個數字）
+  { const K2 = Object.assign({}, K, { guessBonus: { money: 300 } }), r = EN.newRun(K2, { seedKey: 'guess', runNo: 1, ace: 'pearl', prologue: true, guessRight: true });
+    eq([r.money, r.guess], [START + 300, 300], '數字照 content.guessBonus.money'); }
+  // 猜中的那一趟照樣打得完序章、領得到獎、進第 1 位；序章那一場沒有 v7（有快照也一樣），打完之後 v7On 才算數
+  { const r = EN.newRun(K, { seedKey: 'guess', runNo: 1, ace: 'pearl', prologue: true, guessRight: true, v7Prologue: true });
+    EN.choose(r, K, EN.bargainPolicy(r, K));
+    const f = EN.startFight(r, K, { tutorial: true });
+    ok(!!r.duel && !r.duel.v7, '序章那一場（教學）：duel 沒有 v7 快照＝舊規則', r.duel && Object.keys(r.duel.v7 || {}));
+    ok(!!r.v7 && r.prologue === 'pending', '這一趟有快照、序章還沒打完');
+    let guard = 0; while (!r.duel.over && guard++ < 12) EN.resolveTurn(r.duel, EN.legalActions(r.duel)[0], { debugOutcome: { kind: 'counter', toE: 99, toP: 0 } });
+    ok(!!r.duel.over && r.duel.over.win, '序章那一場打得完', guard);
+    if (r.duel.over && r.duel.over.win) {
+      EN.finishFight(r, K);
+      ok(r.prologue === 'done' && r.pending && r.pending.type === 'reward' && r.pending.prologue === true, '打贏：序章結束、領獎（掉的那張＋配件）', r.pending);
+      ok(r.money >= START + 500, '猜中的 $500 還在（特價箱不花錢、序章打贏不給錢）', r.money);
+    }
+  }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

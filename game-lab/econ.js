@@ -77,13 +77,13 @@
   // v7 畫面第三段（dev/v7/ui/PLAN.md §0-1：一律照這一趟的快照 run.v7.rules；沒有快照＝下面每一支都回原本的東西，櫃檯一字不變）
   //   relicOf：c4 的一趟名字與說明拿 v7 那一組（engine relicInfo；c4 沒開＝原本的 C.relics[id]）
   //   v7run(id)＝這一趟有沒有開這一條 · v7txt(k)＝C.v7.ui 的字 · binCard(c)＝櫃檯箱子裡這張要畫的星數（a3 的一趟：engine v7Card＝這一輪壓過的版本／包包裡那張現在的星；沒壓過＝原卡）
-  function v7run(id) { var r = null; try { r = CFG && CFG.run ? CFG.run() : null; } catch (_) {} return r && E().v7On && E().v7On(r, id) ? r : null; }
+  function v7run(id) { var r = null; try { r = CFG && CFG.run ? CFG.run() : null; } catch (_) {} return r && r.prologue !== 'pending' && E().v7On && E().v7On(r, id) ? r : null; }   // 序章那一場進行中（挑特價箱）＝舊畫面（ui.js v7r 同一條；12-10 起序章那一趟也有快照）
   function v7txt(k) { var u = (C().v7 && C().v7.ui) || {}; return u[k] || ''; }
   function relicOf(id) {
     var d = (C().relics || {})[id] || null, r = null;
     if (!d || !E().relicInfo) return d;
     try { r = CFG && CFG.run ? CFG.run() : null; } catch (_) {}
-    return r && r.v7 ? (E().relicInfo(C(), id, r.v7) || d) : d;
+    return r && r.v7 && r.prologue !== 'pending' ? (E().relicInfo(C(), id, r.v7) || d) : d;
   }
   function binCard(c) { var r = c && E().v7Card ? v7run('a3') : null; return r ? (E().v7Card(C(), r, c.id) || c) : c; }
   // c1 的一趟（加星的那幾件＝主修，一次只能帶一件）：買這件得先換掉的那件主修｜null（engine relicNeed；NOTES E2「給畫面的接口」）

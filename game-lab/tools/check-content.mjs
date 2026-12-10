@@ -1150,7 +1150,7 @@ export function scriptProblems(C, L) {
   }
   const P = S.prologue || [], Ep = S.epilogueWin || [];
   const ids = P.map(b => b.id).join(' ');
-  ok(ids === 'O2 O3 O4 O5a O5b O6 O7 O8r O8w O9 O10 O11 O12 O13 O14 O15 O16 O17 O18 O19 O20 O21', 'script.prologue 的 id 與順序（O1 拿掉、內容在開頭旁白 C.intro；店主 11-10）：' + ids);
+  ok(ids === 'O2 O3 O4 O5a O5b O6 O7 O8r O8g O8w O9 O10 O11 O12 O13 O14 O15 O16 O17 O18 O19 O20 O21', 'script.prologue 的 id 與順序（O1 拿掉、內容在開頭旁白 C.intro；店主 11-10。O8g＝猜中有賞那一句，店主 12-10）：' + ids);
   // 開頭旁白＋玻璃倒影捏人（店主 11-10 定稿，逐字）
   const IN = C.intro || {}, INL = IN.lines || [];
   ok(INL.map(x => x.id).join(' ') === 'I1 I2' && INL[0].text === '雨下個不停。巷子深處，有人輕輕推開那扇半掩的門，門上的鈴鐺清脆一響，隨即被雨聲吞沒。' && INL[1].text === '玻璃門晃了晃，映出推門的人。' && INL.every(x => x.tag === '店主'), 'C.intro.lines：I1、I2 逐字（店主）');
@@ -1169,6 +1169,13 @@ export function scriptProblems(C, L) {
   for (const [id, t] of Object.entries(D2)) ok(by(id).text === t, id + ' 要逐字是「' + t + '」');
   ok(by('O7').ui === 'guess' && by('O9').ui === 'acePick' && by('O12').ui === 'recs' && by('O13').ui === 'bargain' && by('O21').ui === 'duel', '序章的面板：O7 猜歌、O9 挑王牌、O12 四張、O13 特價區、O21 接受對決');
   ok(by('O8r').if === 'guessRight' && by('O8w').if === 'guessWrong', 'O8r／O8w：猜中／猜錯');
+  // 猜中有賞（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五）：O8g 緊跟在 O8r 後面、只在 flags.guessBonus 播、bonus 'guess'（畫面那一刻出吐司）；
+  //   C.guessBonus＝{ money 正整數（≤ 開局的錢，不讓它比開局還大）, toast 有 {n} }；engine 讀同一個數字（guessBonusOf）
+  { const g = by('O8g'), GB = C.guessBonus || {};
+    ok(g.who === '老闆' && g.text === '「猜中的有賞。」' && g.tag === '新' && g.if === 'guessBonus' && g.bonus === 'guess' && !g.ui && !g.set, 'O8g：老闆「猜中的有賞。」只在猜中而且有獎勵時播（if guessBonus、bonus guess）');
+    ok(Number.isInteger(GB.money) && GB.money > 0 && GB.money <= ((C.economy || {}).start | 0), 'guessBonus.money：正整數、不超過開局的錢，現在 ' + GB.money);
+    ok(typeof GB.toast === 'string' && GB.toast.includes('{n}') && !/[—–]/.test(GB.toast) && C.guessBonusTag === '新', 'guessBonus.toast：有 {n}、有 guessBonusTag');
+    ok(Object.keys(GB).sort().join(',') === 'money,toast', 'guessBonus 只有 money／toast 兩個鍵：' + Object.keys(GB).join(',')); }
   ok(by('O9').prompt === '（挑一張。）' && by('O12').prompt === '（老闆把四張盤遞給你。）' && by('O12').button === '收下這四張', 'O9／O12 的面板字（原句）');
   ok(JSON.stringify(by('O21').prompts) === JSON.stringify(['▶ 接受對決（看向老闆）', '▶ 接受對決（手伸進袋子，準備出招）']), 'O21：兩顆接受對決（D §2，沒有轉身離開）');
   ok(by('E10').who === '？？？' && by('E11').ui === 'map' && by('E4').ui === 'stake' && by('E7').ui === 'relic', 'E4 撿起面板、E7 配件、E10 ？？？、E11 今晚來客');
