@@ -5,7 +5,8 @@
 // 三輪：
 //   C「點一下／⏩」：O11 老闆走去 dig1 的途中點一下 → 50 ms 內那一步到終點、下一步（翻箱）才開始；⏩ 依序快轉、停在 O12（P5）
 //   A「一直點」：有聲音、每 100 ms 點一下對話框、猜中；推門 → O21 選單 ≤35 秒（P10）、音樂（P12）
-//   B「完全不點」：安靜推門、只在選擇的 ▼ 亮時點一下打開面板、猜錯；位移不瞬移（P7）
+//   B「讀完才點」（12-10 店主試玩回饋六之前叫「完全不點」：對白那時會自己走；現在不點不往下）：安靜推門、每一句等 ▼ 亮了再過 0.45 秒才點一下、
+//     選擇的 ▼ 亮時點一下打開面板、猜錯；位移不瞬移（P7）
 //   K「活店開著」（SPEC-H §2.4）：?crowd=1&fast=1 照 A 的點法跑到今晚來客：標題、序章、收尾、第一趟第 1 位 w1–w3 全藏；打完第 1 位、第 2 位來客 10 秒內有熟客（P11）
 // A、B 都：每 40 ms 取樣（對話框字數、▼、三人位置、.lb-fly、包包條格數、門、遇敵特效、老闆姿勢）＋逐句執行器的 UI.timeline＋舞台呼叫紀錄；
 //   打到男子那場就 __lab.forceWin()，接著演收尾 E1–E11，到今晚來客為止。斷言 P1–P4、P6–P9、P11、P13（§5.4 表）、P14（猜中有賞：run.guess）。LAB_RUNS 選輪（預設 C,A,B,K）。
@@ -160,8 +161,13 @@ function driver(o) {
     if (o.tapEvery) {
       if (Date.now() - (D.lastTap || 0) >= o.tapEvery) { D.lastTap = Date.now(); D.tapped++; q('.lb-dq') && q('.lb-dq').click(); }
     } else if (nx && nx.classList.contains('on') && nx.classList.contains('choice')) {
+      clear('read');
       if (after('choice', o.answerMs)) { clear('choice'); D.tapped++; click('.lb-dq', 'open ui'); }
-    } else clear('choice');
+    } else if (o.readMs && nx && nx.classList.contains('on')) {
+      // 12-10 店主試玩回饋六：對白不自己走。B 那一輪＝每一句等 ▼ 亮了（字打完、人走到）再過 readMs 才點一下；不搶拍、不快轉
+      clear('choice');
+      if (after('read', o.readMs)) { clear('read'); D.reads = (D.reads || 0) + 1; q('.lb-dq').click(); }
+    } else { clear('choice'); clear('read'); }
   }, 20);
 }
 
@@ -192,9 +198,9 @@ function expectedTexts(guess) {
 // ---------------------------------------------------------------------------------------------- 一輪 A／B
 async function fullRun(browser, mode) {
   const tap = mode === 'A';
-  const label = tap ? 'A 一直點' : 'B 完全不點';
+  const label = tap ? 'A 一直點' : 'B 讀完才點';
   const { ctx, page } = await openPage(browser);
-  const opt = { tapEvery: tap ? 100 : 0, answerMs: 350, guess: tap ? 'right' : 'wrong', tonight: TONIGHT, duelBtn: 1 };
+  const opt = { tapEvery: tap ? 100 : 0, readMs: tap ? 0 : 450, answerMs: 350, guess: tap ? 'right' : 'wrong', tonight: TONIGHT, duelBtn: 1 };
   await page.evaluate(driver, opt);
   const t0 = Date.now();
   await page.click(tap ? '[data-a=push]' : '[data-a=quiet]');
@@ -203,7 +209,7 @@ async function fullRun(browser, mode) {
   const data = await page.evaluate(() => ({ S: window.__S, log: window.__log, tl: window.__lab.timeline(), txt: window.__txt, music: window.__music, drv: window.__drv, run: window.__lab.run && { bag: window.__lab.run.bag.length, inside: window.__lab.run.shop.firstGuestInside, guess: 'guess' in window.__lab.run ? window.__lab.run.guess : null } }));
   const errs = errorsOf(page);
   await ctx.close();
-  console.log('--- ' + label + '：' + (ok ? '跑到今晚來客' : '沒跑完') + '（' + Math.round((Date.now() - t0) / 1000) + ' 秒；取樣 ' + data.S.length + '、時間軸 ' + data.tl.length + '、舞台呼叫 ' + data.log.length + '、點了 ' + data.drv.tapped + ' 下）');
+  console.log('--- ' + label + '：' + (ok ? '跑到今晚來客' : '沒跑完') + '（' + Math.round((Date.now() - t0) / 1000) + ' 秒；取樣 ' + data.S.length + '、時間軸 ' + data.tl.length + '、舞台呼叫 ' + data.log.length + '、點了 ' + data.drv.tapped + ' 下' + (data.drv.reads ? '、▼ 亮了才點的 ' + data.drv.reads + ' 下' : '') + '）');
   check(label + ' 跑完', ok, '推門 → 序章 → 男子 → 收尾 → 今晚來客');
   check(label + ' 主控台', !errs.length, errs.length ? errs.slice(0, 5).join(' | ') : '0 錯誤（含 [shop] no route；?strict=1）');
   if (!ok) return;
@@ -218,7 +224,7 @@ async function fullRun(browser, mode) {
   // P2：第一張封面起飛時老闆離 counter ≤4、你離 pay ≤4；最後一張落位前 ▼ 不亮
   const fly0 = S.find(s => s.fly > 0);
   if (fly0) check('P2 ' + label + ' 起飛位置', dist(fly0.o, SP.counter) <= 4 && dist(fly0.p, SP.pay) <= 4, '老闆離 counter ' + dist(fly0.o, SP.counter).toFixed(1) + '、你離 pay ' + dist(fly0.p, SP.pay).toFixed(1));
-  else check('P2 ' + label + ' 起飛位置', tap, tap ? '一直點：封面飛的那一下就被點到終點（取樣沒抓到飛行中，改看 ▼）' : '完全不點卻沒看到任何 .lb-fly');
+  else check('P2 ' + label + ' 起飛位置', tap, tap ? '一直點：封面飛的那一下就被點到終點（取樣沒抓到飛行中，改看 ▼）' : '讀完才點卻沒看到任何 .lb-fly');
   const o14 = S.filter(s => s.beat === 'O14');
   const badNext = o14.filter(s => s.nx && s.strip < STRIP_N);
   check('P2 ' + label + ' ▼', o14.length && !badNext.length, 'O14 的 ▼ 只在 ' + STRIP_N + ' 格都落位後才亮（違反 ' + badNext.length + '）');
@@ -245,7 +251,7 @@ async function fullRun(browser, mode) {
   const enc0 = S.find(s => s.enc);
   check('P6 ' + label, enc0 && dist(enc0.p, SP.duelP) <= 1 && dist(enc0.f, SP.duelE) <= 1 && dist(enc0.o, SP.ref) <= 1,
     enc0 ? '特效出現時：你離 duelP ' + dist(enc0.p, SP.duelP).toFixed(1) + '、他離 duelE ' + dist(enc0.f, SP.duelE).toFixed(1) + '、老闆離 ref ' + dist(enc0.o, SP.ref).toFixed(1) : '沒看到遇敵特效');
-  // P7：位置不在家具腳下範圍內；完全不點時，相鄰取樣位移 ≤ 速度×dt＋1（put 那一刻除外）
+  // P7：位置不在家具腳下範圍內；讀完才點（不快轉）時，相鄰取樣位移 ≤ 速度×dt＋1（put 那一刻除外）
   const inFurn = await (async () => {
     const b = await launch(); const { ctx: c2, page: p2 } = await newPage(b, 200, 200);
     await p2.goto(URL0.replace(/index\.html.*$/, 'mock.html')).catch(() => {});
