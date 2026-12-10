@@ -23,6 +23,7 @@
 //     禁區字（不會被剋、必中、免疫、無視）；winHeal 整數；notes 每個用到的 op 都有一句（≤25 字）；C.apexTrialOnly＝名單扣 C.aces；
 //     名單裡的新卡（C.apexTrialOnly）可以沒有試聽（主站沒有固定試聽＝「無來源」，烘成 previewUrl ''）。
 //   v6 第 3 段王牌＝輔助牌出貨（匯出 assistProblems(C, E)）：C.assist 的 list／abil／abilLab／notes／gift5／winHeal／grow／ui／tips 範圍（見函式前註解）。
+//   v7「讓對決更好玩」（dev/v7/SPEC.md；匯出 v7Problems(C, E)）：C.v7 的 on／rules（＝engine V7_RULES 每條一個布林）、每一節數字的形狀與範圍（見函式前註解）、engine v7Of 照開關。
 //   v6 第 4 段熟客冷知識（匯出 triviaCfgProblems(C)）：C.trivia 的開關與數字範圍、srcW／firstSrc／site／srcFmt、C.triviaLines 每位熟客每個來源 ≥2 句（至少一句不帶 {album}）、收尾 ≥2、triviaTag。
 //   v6 第 4 段發燒配件 gear2（匯出 gear2Problems(C, E)）：新配件 11 件的 g2 類別、fx 鍵白名單與範圍、desc／note／note2 長度、C.gear2 的 on／rewardTwo／reward／gear／pref／ui（見函式前註解）。
 //   活店（SPEC-H；匯出 crowdProblems(C, E)、crowdNotes(C)）：LD1 熟客名冊與 C.crowd／C.encounter／C.crowdUi、LD2 撞造型（帽子分族）、LD3 台詞 C.chat／C.ownerChat（形狀、防編造、句數）、
@@ -83,9 +84,11 @@ export function shapeProblems(C, E) {
     if (cs.length === 4) {
       // 店主 11-13：經典那組要有名一點（有名的經典本來就不冷門、也不硬）→ 殿堂不套「三色都要 ≥4」與 D §5「至少一張冷門 ≥4」；
       //   改成：三色都至少 2 星（第 2 手冷剋經剋得動：他經典 3、你冷門 ≥2）、硬蕊至少 3 星（第 4 手硬剋冷：他冷門 4、你硬蕊 ≥3 才剋得動）
+      // 店主 12-10（v7 試玩回饋二）：三組都要「每一色都有一張以它為最高軸的卡」（教學第 1–4 手各拿一張的最高軸出：經典兩張、冷門一張、硬蕊一張）
       if (t === 'hall') {
         for (const x of ATTRS) ok(cs.some(c => c[x] >= (x === 'h' ? 3 : 2)), 'gifts.hall：' + ZH[x] + '要有 ≥' + (x === 'h' ? 3 : 2) + ' 星的卡（教學第 2／4 手剋得動）');
       } else for (const x of ATTRS) ok(cs.some(c => c[x] >= 4), 'gifts.' + t + '：' + ZH[x] + '要有 ≥4 星的卡（§4.2）');
+      for (const x of ATTRS) ok(cs.some(c => c[x] === peak(c)), 'gifts.' + t + '：要有一張最高軸是' + ZH[x] + '的卡（教學每一手出最高軸，店主 12-10）');
       ok(cs.filter(c => c[E.TIER_AXIS[t]] >= 4).length >= 2, 'gifts.' + t + '：王牌那軸 ≥4 的至少 2 張');
       cs.forEach(c => ok(!c.tier && peak(c) <= 5, 'gifts.' + t + ': ' + c.id + ' 是王牌／頂點卡'));
     }
@@ -108,8 +111,16 @@ export function shapeProblems(C, E) {
   if (bcs.length === BP.length) for (let k = 0; k < 60; k++) {
     const r = E.newRun(C, { seedKey: 'cc-bargain-' + k, runNo: 1 + (k % 3), ace: TIERS[k % 3], prologue: k % 2 === 0 });
     const lanes = r.shop.bargain.map(id => E.bargainLane(CARDS[id]));
-    const cover = ATTRS.every(a => lanes.filter(l => l === a).length === 2);
-    if (!ok(r.shop.bargain.length === 6 && cover, '特價箱每輪擺 6 張、每色 ≥2（種子 cc-bargain-' + k + '）：' + r.shop.bargain.join(','))) break;
+    // 店主 12-10（v7 試玩回饋二，主線驗收補）：序章那一箱＝教學第 5 手那一色 4 張＋另外兩色各 1 張（劇本帶 top）；其他照舊每色 2 張
+    const TS5 = r.prologue === 'pending' ? (((C.tutorial || {}).script || {})[r.ace] || null) : null;
+    const L5 = TS5 && TS5.top && Array.isArray(TS5.pick) ? String(TS5.pick[4] || '').replace(/^blocked:/, '') : null;
+    const cover = ATTRS.every(a => lanes.filter(l => l === a).length === (L5 ? (a === L5 ? 4 : 1) : 2));
+    if (!ok(r.shop.bargain.length === 6 && cover, '特價箱每輪擺 6 張、每色 2 張（序章那一箱＝第 5 手那一色 4 張、另外兩色各 1 張；種子 cc-bargain-' + k + '）：' + r.shop.bargain.join(','))) break;
+    if (L5) {
+      // 任挑三張一定挑得到一張「那一色是最高軸（並列也算）」的：不是那種的最多 2 張
+      const notTop = r.shop.bargain.filter(id => !E.topAxes(CARDS[id]).includes(L5)).length;
+      if (!ok(notTop <= 2, '序章那一箱任挑三張都要有一張' + ZH[L5] + '最高的（教學第 5 手出最高軸，店主 12-10）；種子 cc-bargain-' + k + ' 有 ' + notTop + ' 張不是')) break;
+    }
   }
   const RET = (C.bargain && C.bargain.retired) || [];
   for (const id of RET) {
@@ -299,6 +310,7 @@ export function shapeProblems(C, E) {
   const manDeck = ((C.enemies || {}).man || {}).deck || [];
   ok(Array.isArray(T.plays) && T.plays.length === 6 && T.plays.every(p => manDeck.includes(p.id) && ATTRS.includes(p.attr)), 'tutorial.plays：6 手、卡都在男子牌單');
   if (Array.isArray(T.plays)) ok(new Set(T.plays.map(p => p.id)).size === T.plays.length, 'tutorial.plays 不重複');
+  if (Array.isArray(T.plays)) T.plays.forEach((p, k) => { const c = p && CARDS[p.id]; if (c && ATTRS.includes(p.attr)) ok(c[p.attr] === peak(c), 'tutorial.plays[' + k + ']：' + p.id + ' 出' + ZH[p.attr] + ' ' + c[p.attr] + '，但它最高的是 ' + peak(c) + ' 星；教學每一手要出最高軸（店主 12-10）'); });
   ok(Array.isArray(T.hints) && T.hints.length === 6 && T.hints.every(id => hintIds.has(id)), 'tutorial.hints：6 句、id 都在 C.hints');
   if (Array.isArray(T.hints) && Array.isArray(T.plays)) T.hints.forEach((id, k) => ok(id && T.plays[k] && id[0] === T.plays[k].attr, 'tutorial 第 ' + (k + 1) + ' 手：提示句的色要＝他出的色'));
   ok(JSON.stringify(T.lessons) === JSON.stringify(['mirror', 'oc', 'ch', 'ho', 'block', 'ace']), 'tutorial.lessons 六課');
@@ -311,7 +323,14 @@ export function shapeProblems(C, E) {
     ok(s.hand.length + s.draw.length === E.CFG.handSize - 1, w + '：劇本四張＝手牌 ' + E.CFG.handSize + ' 張少一張（第 5 張留給特價箱挑的第 1 張）');
     if (Array.isArray(s.pick)) ok(JSON.stringify(s.pick.slice(0, 4).map(p => p && p.id)) === JSON.stringify([...s.hand, ...s.draw]), w + '：四張照出牌順序排（pick[0..3] 的 id）');
     ok(Array.isArray(s.pick) && s.pick.length === 6 && s.pick[4] === 'blocked:o' && s.pick[5] === 'ace', w + '：pick 6 手，第 5 手 blocked:o、第 6 手 ace');
+    // 店主 12-10（主線驗收補）：第 5 手也出最高軸 → 劇本帶 top（engine blockedChoice 先找冷門最高的那張、序章那一箱冷門色擺 4 張）；特價箱冷門色要 ≥4 張而且每張冷門都是最高軸
+    ok(s.top === true, w + '：要帶 top:true（第 5 手拿特價箱那張的最高軸出；店主 12-10）');
+    { const lane5 = ((C.bargain || {}).pool || []).map(id => CARDS[id]).filter(c => c && E.bargainLane(c) === 'o');
+      ok(lane5.length >= 4 && lane5.every(c => E.topAxes(c).includes('o')), w + '：特價箱冷門色要 ≥4 張、每張冷門都是最高軸（序章那一箱擺 4 張）；現在 ' + lane5.length + ' 張'); }
     if (Array.isArray(s.pick)) s.pick.slice(0, 4).forEach((p, k) => ok(p && ((C.gifts || {})[t] || []).includes(p.id) && ATTRS.includes(p.attr), w + '.pick[' + k + ']：老闆四張之一＋屬性'));
+    // 店主 12-10（v7 試玩回饋二）：「牌除非數值都一樣很高不然主要是看數據最高的」→ 教學每一手出的屬性一定是那張最高的那一軸（並列最高才可以挑）。
+    //   你的第 1–4 手（老闆四張）逐手驗；第 5 手是特價箱挑的那張（top:true：冷門是最高軸的那張，上面兩條驗）、第 6 手王牌只有 7 星那一軸。他的六手在下面（T.plays）驗
+    if (Array.isArray(s.pick)) s.pick.slice(0, 4).forEach((p, k) => { const c = p && CARDS[p.id]; if (c && ATTRS.includes(p.attr)) ok(c[p.attr] === peak(c), w + '.pick[' + k + ']：' + p.id + ' 出' + ZH[p.attr] + ' ' + c[p.attr] + '，但它最高的是 ' + peak(c) + ' 星（' + ATTRS.filter(x => c[x] === peak(c)).map(x => ZH[x]).join('／') + '）；教學每一手要出最高軸'); });
     const ex = (T.expect || {})[t];
     if (!ok(Array.isArray(ex) && ex.length === 6, 'tutorial.expect.' + t + ' 要 6 手')) continue;
     ok(ex[4].kind === 'mirrorLose' && ex[4].blocked === 'gap', 'tutorial.expect.' + t + '[4]：剋不動');
@@ -468,6 +487,7 @@ export function contentProblems(C, E) {
   bad.push(...apexProblems(C, E));
   bad.push(...assistProblems(C, E));   // v6 第 3 段 王牌＝輔助牌出貨
   bad.push(...gear2Problems(C, E));    // v6 第 4 段 發燒配件 gear2
+  bad.push(...v7Problems(C, E));       // v7 讓對決更好玩（C.v7 的開關與數字）
   bad.push(...triviaCfgProblems(C));   // v6 第 4 段 熟客講唱片冷知識（C.trivia／C.triviaLines；trivia.json 本身由 build-trivia --check、lint-copy 擋）
   bad.push(...encoreProblems(C, E));
   bad.push(...lineupProblems(C, E));  // 第 I 波 I-2 上場＋耐聽
@@ -1142,7 +1162,7 @@ export function scriptProblems(C, L) {
   }
   const P = S.prologue || [], Ep = S.epilogueWin || [];
   const ids = P.map(b => b.id).join(' ');
-  ok(ids === 'O2 O3 O4 O5a O5b O6 O7 O8r O8w O9 O10 O11 O12 O13 O14 O15 O16 O17 O18 O19 O20 O21', 'script.prologue 的 id 與順序（O1 拿掉、內容在開頭旁白 C.intro；店主 11-10）：' + ids);
+  ok(ids === 'O2 O3 O4 O5a O5b O6 O7 O8r O8g O8w O9 O10 O11 O12 O13 O14 O15 O16 O17 O18 O19 O20 O21', 'script.prologue 的 id 與順序（O1 拿掉、內容在開頭旁白 C.intro；店主 11-10。O8g＝猜中有賞那一句，店主 12-10）：' + ids);
   // 開頭旁白＋玻璃倒影捏人（店主 11-10 定稿，逐字）
   const IN = C.intro || {}, INL = IN.lines || [];
   ok(INL.map(x => x.id).join(' ') === 'I1 I2' && INL[0].text === '雨下個不停。巷子深處，有人輕輕推開那扇半掩的門，門上的鈴鐺清脆一響，隨即被雨聲吞沒。' && INL[1].text === '玻璃門晃了晃，映出推門的人。' && INL.every(x => x.tag === '店主'), 'C.intro.lines：I1、I2 逐字（店主）');
@@ -1161,6 +1181,13 @@ export function scriptProblems(C, L) {
   for (const [id, t] of Object.entries(D2)) ok(by(id).text === t, id + ' 要逐字是「' + t + '」');
   ok(by('O7').ui === 'guess' && by('O9').ui === 'acePick' && by('O12').ui === 'recs' && by('O13').ui === 'bargain' && by('O21').ui === 'duel', '序章的面板：O7 猜歌、O9 挑王牌、O12 四張、O13 特價區、O21 接受對決');
   ok(by('O8r').if === 'guessRight' && by('O8w').if === 'guessWrong', 'O8r／O8w：猜中／猜錯');
+  // 猜中有賞（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五）：O8g 緊跟在 O8r 後面、只在 flags.guessBonus 播、bonus 'guess'（畫面那一刻出吐司）；
+  //   C.guessBonus＝{ money 正整數（≤ 開局的錢，不讓它比開局還大）, toast 有 {n} }；engine 讀同一個數字（guessBonusOf）
+  { const g = by('O8g'), GB = C.guessBonus || {};
+    ok(g.who === '老闆' && g.text === '「猜中的有賞。」' && g.tag === '新' && g.if === 'guessBonus' && g.bonus === 'guess' && !g.ui && !g.set, 'O8g：老闆「猜中的有賞。」只在猜中而且有獎勵時播（if guessBonus、bonus guess）');
+    ok(Number.isInteger(GB.money) && GB.money > 0 && GB.money <= ((C.economy || {}).start | 0), 'guessBonus.money：正整數、不超過開局的錢，現在 ' + GB.money);
+    ok(typeof GB.toast === 'string' && GB.toast.includes('{n}') && !/[—–]/.test(GB.toast) && C.guessBonusTag === '新', 'guessBonus.toast：有 {n}、有 guessBonusTag');
+    ok(Object.keys(GB).sort().join(',') === 'money,toast', 'guessBonus 只有 money／toast 兩個鍵：' + Object.keys(GB).join(',')); }
   ok(by('O9').prompt === '（挑一張。）' && by('O12').prompt === '（老闆把四張盤遞給你。）' && by('O12').button === '收下這四張', 'O9／O12 的面板字（原句）');
   ok(JSON.stringify(by('O21').prompts) === JSON.stringify(['▶ 接受對決（看向老闆）', '▶ 接受對決（手伸進袋子，準備出招）']), 'O21：兩顆接受對決（D §2，沒有轉身離開）');
   ok(by('E10').who === '？？？' && by('E11').ui === 'map' && by('E4').ui === 'stake' && by('E7').ui === 'relic', 'E4 撿起面板、E7 配件、E10 ？？？、E11 今晚來客');
@@ -1648,6 +1675,246 @@ export function gear2Problems(C, E) {
     ok(JSON.stringify(E.g2List(ON, 'reward')) === JSON.stringify(G.reward) && E.g2List(OFF, 'reward').length === 0 && E.g2List(OFF, 'gear').length === 0, 'engine g2List：開著＝C.gear2 的池子、關著＝空');
     if (typeof E.relicPrice === 'function') for (const id of g2ids) ok(E.relicPrice(C, id) === (C.economy || {}).relicPrice, 'relics.' + id + '：relicPrice＝economy.relicPrice');
   } else bad.push('engine 沒有 g2On／g2List（v6 第 4 段 gear2）');
+  return bad;
+}
+
+// v7「讓對決更好玩」（C.v7；匯出 v7Problems(C, E)；規格 dev/v7/SPEC.md §1、§2；進度 dev/v7/build/NOTES.md）：
+//   C.v7 拿掉＝不檢查（engine v7Of＝null＝舊規則）；頂層鍵＝on／rules＋engine V7_SEC 的每一節（不准多、不准少：關著的規則也要有數字，打開才不會讀到 undefined）；
+//   on 布林；rules＝engine V7_RULES 每條一個布林（不多不少）；打開的只准是引擎已經接上的（engine V7_IMPL）；
+//   backs.max 1–5、backs.hide 0｜1（剛拿的那張蓋著）；held.fb 'other'｜'honest'、held.q／held.rho（可以不給；照實率曲線與讀你的 v7 蓋值，鍵＝C.trial.curve.q／read.rho 的鍵）；
+//   decks：star 分段表（[到第幾位, 最低, 最高]；位數嚴格遞增、最後一段 0＝之後；星 3–6、最低 ≤ 最高、主打星要比 off 高）、off 1–3、
+//     shapes＝一般與菁英客人每位一個（[主打色, 第二色, 第三色] 三個非負整數、不遞增、加起來＝那位的牌組張數、第 1 位起就三色＝每色 ≥1）、
+//     同一輪（3 位一般＋1 位菁英＋藏家）怎麼排都至少三種形狀、boss 三個正整數加起來＝藏家牌組張數、floor／lootKeep 布林；shopKeep（可以不給）{on 布林, from 某一輪的第一位}；
+//   flip：lv1／readCaught 布林、give 的鍵＝出貨六張（C.assist.list）值 'again'｜'hit'、hit 1–3、lvHit 三個 0–3 的整數不遞減、readHit 0–2；
+//   arc：hp.normal／hp.boss 分段表（[到第幾位, 聲望]；位數嚴格遞增、最後一段 0、聲望 10–40 不遞減）、atk {cap 1–9、capTo ≥1、every ≥1}、heal {normal, elite, boss} 0–10 整數；
+//     late（E3，可以不給）{from 某一輪的第一位而且在聲望表最後一段, hpAdd／hpEvery, atkAdd／atkEvery, feintStep／feintMax, rhoStep／rhoMax}；
+//   rest.n 1–3；wearBack 0–5；lineupFrom＝某一輪的第一位（1、6、11…）；major.max 1–3；counter {n 1–6、pool 'all'｜配件 id 陣列、skip 配件 id 陣列}；carry 0–3；
+//   ui（畫面字的 v7 版，不進快照）：luRule／wearRule／rest／restRule／handsLu／backSub＋S2 畫面的鍵（白名單 UK），≤30 字、數字跟 lineupFrom／C.wear.grooves／wearBack 對得上；restRule 是 {n} 樣板（畫面套 rest.n）；
+//   relics.fx：鍵是 C.relics 的配件、值是物件、效果鍵白名單（V7_FX）與範圍；
+//   engine：v7Of 照 on／rules（總開關關掉的拷貝＝null；沒指定＝rules 開著的那幾條；'all'＝每條都在、每一節都帶到；false＝null）
+// ================================================================================================
+const V7_FX = { sameHit: [1, 5], bluffHit: [1, 5], caughtHit: [1, 5], combo: [1, 5], combo3: [1, 5], backHit: [1, 5], colorHit: [1, 5], guard: [1, 5], cut: [1, 2], cutMode: ['rand'], handPlus: [1, 3] };
+export function v7Problems(C, E) {
+  const bad = [];
+  const ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
+  const V = C.v7;
+  if (V == null) return bad;
+  if (!ok(V && typeof V === 'object' && !Array.isArray(V), 'v7 要是物件')) return bad;
+  const RULES = (E && E.V7_RULES) || [], SEC = (E && E.V7_SEC) || {};
+  if (!ok(RULES.length && Object.keys(SEC).length, 'engine 沒有 V7_RULES／V7_SEC（v7 骨架）')) return bad;
+  const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+  const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const secs = [...new Set(RULES.flatMap(k => SEC[k] || []))], top = ['on', 'rules', 'ui'].concat(secs);   // ui＝畫面字的 v7 版（不進快照）
+  for (const k of Object.keys(V)) ok(top.includes(k), 'v7：不認得的鍵 ' + k + '（只准 ' + top.join(' ') + '）');
+  for (const k of secs) ok(V[k] !== undefined, 'v7.' + k + '：沒有這一節（關著的規則也要有數字）');
+  ok(typeof V.on === 'boolean', 'v7.on 要是布林');
+  if (ok(obj(V.rules), 'v7.rules 要是物件')) {
+    for (const k of RULES) ok(typeof V.rules[k] === 'boolean', 'v7.rules.' + k + ' 要是布林');
+    for (const k of Object.keys(V.rules)) ok(RULES.includes(k), 'v7.rules：不認得的規則 ' + k + '（engine V7_RULES：' + RULES.join(' ') + '）');
+    const IMPL = (E && E.V7_IMPL) || [];
+    for (const k of RULES) if (V.rules[k] === true) ok(IMPL.includes(k), 'v7.rules.' + k + '：引擎還沒接上這條（engine V7_IMPL：' + (IMPL.join(' ') || '空') + '），先關著');
+  }
+  // 分段表：[到第幾位, …值]，位數嚴格遞增、最後一段 0＝之後
+  const steps = (T, where, w) => {
+    if (!ok(Array.isArray(T) && T.length >= 1 && T.every(r => Array.isArray(r) && r.length === w && r.every(Number.isInteger)), where + ' 要是 [到第幾位, …] 的分段表（每段 ' + w + ' 個整數）')) return false;
+    ok(T[T.length - 1][0] === 0, where + '：最後一段的位數要是 0（＝之後）');
+    for (let i = 0; i < T.length - 1; i++) ok(T[i][0] >= 1 && (i === 0 || T[i][0] > T[i - 1][0]), where + '：位數要嚴格遞增（最後一段 0 除外）');
+    return true;
+  };
+  const per = ((C.trial || {}).classes || []).length || 5;
+  if (ok(obj(V.backs), 'v7.backs 要是物件')) {
+    ok(int(V.backs.max, 1, 5), 'v7.backs.max 要是 1–5');
+    ok(V.backs.hide === 0 || V.backs.hide === 1, 'v7.backs.hide 要是 0（三張全亮）或 1（剛拿的那張蓋著）');   // 店主 12-10 試玩回饋七
+    ok(Object.keys(V.backs).every(k => k === 'max' || k === 'hide'), 'v7.backs 有不認得的鍵（只認 max、hide）');
+  }
+  if (ok(obj(V.held), 'v7.held 要是物件')) {
+    ok(['other', 'honest'].includes(V.held.fb), "v7.held.fb 要是 'other'｜'honest'");
+    // S1b 調整用的蓋值（可以不給）：q＝C.trial.curve.q 的鍵（照實率曲線的 v7 值）、rho＝C.trial.curve.read.rho 的鍵（讀你的 v7 值）
+    const HK = { q: { easy: [0, 1], normal: [0, 1], feintBase: [0, 1], feintStep: [0, 0.2], feintFrom: [1, 99], feintMax: [0, 1] }, rho: { normal: [0, 1], hard: [0, 1], step: [0, 0.2], max: [0, 1], boss: [0, 1] } };
+    for (const k of Object.keys(V.held)) ok(k === 'fb' || HK[k], 'v7.held：不認得的鍵 ' + k + '（只准 fb q rho）');
+    for (const s of Object.keys(HK)) if (V.held[s] !== undefined && ok(obj(V.held[s]), 'v7.held.' + s + ' 要是物件'))
+      for (const [k, x] of Object.entries(V.held[s])) ok(HK[s][k] && typeof x === 'number' && x >= HK[s][k][0] && x <= HK[s][k][1], 'v7.held.' + s + '.' + k + '：不認得的鍵或超出範圍（' + Object.keys(HK[s]).join(' ') + '）');
+  }
+  const D = V.decks;
+  if (ok(obj(D), 'v7.decks 要是物件')) {
+    ok(int(D.off, 1, 3), 'v7.decks.off 要是 1–3');
+    const dk = ['main', 'mix', 'off', 'shapes', 'boss', 'ownTo', 'floor', 'lootKeep', 'shopKeep'];
+    for (const k of Object.keys(D)) ok(dk.includes(k), 'v7.decks：不認得的鍵 ' + k + '（只准 ' + dk.join(' ') + '）');
+    if (steps(D.main, 'v7.decks.main', 3)) for (const r of D.main) ok(int(r[1], 3, 6) && int(r[2], 3, 6) && r[1] <= r[2] && r[1] > D.off, 'v7.decks.main：主打星 3–6、最低 ≤ 最高、要比 off 高：' + JSON.stringify(r));
+    ok(typeof D.mix === 'number' && D.mix >= 0 && D.mix <= 1, 'v7.decks.mix 要是 0–1 的數字（最低與最高不同的那一段，一副牌有幾成拿最高）');
+    ok(int(D.ownTo, 0, 999), 'v7.decks.ownTo 要是 ≥0 的整數（到第幾位為止他自己的唱片先留；0＝一律從卡池挑）');
+    for (const k of ['floor', 'lootKeep']) ok(typeof D[k] === 'boolean', 'v7.decks.' + k + ' 要是布林');
+    // E3：櫃檯箱子的唱片照這一輪的主打星壓（可以不給＝關）：{on 布林, from＝某一輪的第一位}
+    if (D.shopKeep !== undefined && ok(obj(D.shopKeep), 'v7.decks.shopKeep 要是物件')) {
+      for (const k of Object.keys(D.shopKeep)) ok(['on', 'from'].includes(k), 'v7.decks.shopKeep：不認得的鍵 ' + k + '（只准 on from）');
+      ok(typeof D.shopKeep.on === 'boolean', 'v7.decks.shopKeep.on 要是布林');
+      ok(int(D.shopKeep.from, 1, 999) && (D.shopKeep.from - 1) % per === 0, 'v7.decks.shopKeep.from 要是某一輪的第一位（1、' + (per + 1) + '、' + (2 * per + 1) + '…）：' + D.shopKeep.from);
+    }
+    const EN = C.enemies || {}, man = C.prologueEnemy, ids = Object.keys(EN).filter(id => id !== man);
+    const normals = ids.filter(id => !EN[id].elite && !EN[id].boss), elites = ids.filter(id => EN[id].elite), boss = ids.filter(id => EN[id].boss);
+    const shape = (a, n, where, min) => ok(Array.isArray(a) && a.length === 3 && a.every(x => Number.isInteger(x) && x >= min) && a[0] >= a[1] && a[1] >= a[2] && a[0] + a[1] + a[2] === n,
+      where + ' 要是三個 ≥' + min + ' 的整數、不遞增、加起來 ' + n + '：' + JSON.stringify(a));
+    if (ok(obj(D.shapes), 'v7.decks.shapes 要是物件')) {
+      for (const id of normals.concat(elites)) shape(D.shapes[id], (EN[id].deck || []).length, 'v7.decks.shapes.' + id, 1);
+      for (const id of Object.keys(D.shapes)) ok(normals.includes(id) || elites.includes(id), 'v7.decks.shapes：' + id + ' 不是一般／菁英客人');
+      const key = a => JSON.stringify(a || null), bk = key(D.boss);
+      let worst = 9;
+      for (let i = 0; i < normals.length; i++) for (let j = i + 1; j < normals.length; j++) for (let k = j + 1; k < normals.length; k++) for (const e of elites)
+        worst = Math.min(worst, new Set([normals[i], normals[j], normals[k], e].map(id => key(D.shapes[id])).concat(bk)).size);
+      ok(worst >= 3, 'v7.decks.shapes：同一輪（3 位一般＋1 位菁英＋藏家）至少三種形狀，最少的排法只有 ' + worst + ' 種');
+    }
+    for (const id of boss) shape(D.boss, (EN[id].deck || []).length, 'v7.decks.boss', 1);
+  }
+  const F = V.flip;
+  if (ok(obj(F), 'v7.flip 要是物件')) {
+    const fk = ['lv1', 'when', 'give', 'hit', 'lvHit', 'readCaught', 'readHit'];
+    for (const k of Object.keys(F)) ok(fk.includes(k), 'v7.flip：不認得的鍵 ' + k + '（只准 ' + fk.join(' ') + '）');
+    for (const k of ['lv1', 'readCaught']) ok(typeof F[k] === 'boolean', 'v7.flip.' + k + ' 要是布林');
+    ok(((E && E.ENC_WHEN) || ['caught']).includes(F.when) && F.when !== 'lowhp', 'v7.flip.when 要是翻面的條件（caught｜combo2｜sameWin；出貨 caught）：' + F.when);
+    ok(int(F.hit, 1, 3), 'v7.flip.hit 要是 1–3');
+    ok(int(F.readHit, 0, 2), 'v7.flip.readHit 要是 0–2');
+    ok(Array.isArray(F.lvHit) && F.lvHit.length === 3 && F.lvHit.every(x => int(x, 0, 3)) && F.lvHit[0] <= F.lvHit[1] && F.lvHit[1] <= F.lvHit[2], 'v7.flip.lvHit 要是三個 0–3 的整數、不遞減（Lv1／Lv2／Lv3）');
+    const ship = Object.values((C.assist || {}).list || {}).flat();
+    if (ok(obj(F.give), 'v7.flip.give 要是物件')) {
+      ok(JSON.stringify(Object.keys(F.give).sort()) === JSON.stringify(ship.slice().sort()), 'v7.flip.give 的鍵要＝出貨的輔助牌（C.assist.list）：' + ship.join('、'));
+      for (const [id, g] of Object.entries(F.give)) ok(['again', 'hit'].includes(g), 'v7.flip.give.' + id + " 要是 'again'｜'hit'");
+    }
+  }
+  const A = V.arc;
+  if (ok(obj(A), 'v7.arc 要是物件')) {
+    if (ok(obj(A.hp), 'v7.arc.hp 要是物件')) for (const k of ['normal', 'boss']) {
+      if (!steps(A.hp[k], 'v7.arc.hp.' + k, 2)) continue;
+      A.hp[k].forEach((r, i) => ok(int(r[1], 10, 40) && (i === 0 || r[1] >= A.hp[k][i - 1][1]), 'v7.arc.hp.' + k + '：聲望 10–40、不遞減：' + JSON.stringify(r)));
+    }
+    if (obj(A.hp)) for (const k of Object.keys(A.hp)) ok(['normal', 'boss'].includes(k), 'v7.arc.hp：只准 normal／boss（菁英比照一般）');
+    ok(obj(A.atk) && int(A.atk.cap, 1, 9) && int(A.atk.capTo, 1, 999) && int(A.atk.every, 1, 999), 'v7.arc.atk 要是 {cap 1–9, capTo ≥1, every ≥1}');
+    ok(obj(A.heal) && ['normal', 'elite', 'boss'].every(k => int(A.heal[k], 0, 10)) && Object.keys(A.heal).length === 3, 'v7.arc.heal 要是 {normal, elite, boss} 0–10 的整數');
+    for (const k of Object.keys(A)) ok(['hp', 'atk', 'heal', 'late'].includes(k), 'v7.arc：不認得的鍵 ' + k + '（只准 hp atk heal late）');
+    // E3 後段再變難（可以不給＝沒有）：from＝某一輪的第一位而且在聲望表最後一段裡（不動前面定好的尺）；hpAdd／atkAdd 0–5 整數配 hpEvery／atkEvery ≥1；feintStep／rhoStep 0–0.1 配 feintMax／rhoMax 0–1
+    if (A.late !== undefined && ok(obj(A.late), 'v7.arc.late 要是物件')) {
+      const L = A.late, LK = ['from', 'hpAdd', 'hpEvery', 'atkAdd', 'atkEvery', 'feintStep', 'feintMax', 'rhoStep', 'rhoMax'], num = (x, a, b) => typeof x === 'number' && x >= a && x <= b;
+      for (const k of Object.keys(L)) ok(LK.includes(k), 'v7.arc.late：不認得的鍵 ' + k + '（只准 ' + LK.join(' ') + '）');
+      const lastTo = obj(A.hp) && Array.isArray(A.hp.normal) && A.hp.normal.length >= 2 ? A.hp.normal[A.hp.normal.length - 2][0] : 0;
+      ok(int(L.from, 1, 999) && (L.from - 1) % per === 0 && L.from > lastTo, 'v7.arc.late.from 要是某一輪的第一位、而且在聲望表最後一段（第 ' + (lastTo + 1) + ' 位起）：' + L.from);
+      for (const k of ['hp', 'atk']) if (L[k + 'Add'] !== undefined || L[k + 'Every'] !== undefined) ok(int(L[k + 'Add'], 0, 5) && int(L[k + 'Every'], 1, 999), 'v7.arc.late.' + k + 'Add 0–5、' + k + 'Every ≥1（要一起給）');
+      for (const k of ['feint', 'rho']) if (L[k + 'Step'] !== undefined || L[k + 'Max'] !== undefined) ok(num(L[k + 'Step'], 0, 0.1) && num(L[k + 'Max'], 0, 1), 'v7.arc.late.' + k + 'Step 0–0.1、' + k + 'Max 0–1（要一起給）');
+    }
+  }
+  if (ok(obj(V.rest), 'v7.rest 要是物件')) ok(int(V.rest.n, 1, 3), 'v7.rest.n 要是 1–3');
+  ok(int(V.wearBack, 0, 5), 'v7.wearBack 要是 0–5');
+  ok(int(V.lineupFrom, 1, 999) && (V.lineupFrom - 1) % per === 0, 'v7.lineupFrom 要是某一輪的第一位（1、' + (per + 1) + '、' + (2 * per + 1) + '…）：' + V.lineupFrom);
+  if (ok(obj(V.major), 'v7.major 要是物件')) { ok(int(V.major.max, 1, 3), 'v7.major.max 要是 1–3'); for (const k of Object.keys(V.major)) ok(k === 'max', 'v7.major：不認得的鍵 ' + k + '（只准 max）'); }
+  const RL = C.relics || {}, relicList = (a, where) => ok(Array.isArray(a) && a.every(id => RL[id]) && new Set(a).size === a.length, where + ' 要是配件 id 陣列（不重複）');
+  if (ok(obj(V.counter), 'v7.counter 要是物件')) {
+    ok(int(V.counter.n, 1, 6), 'v7.counter.n 要是 1–6');
+    if (V.counter.pool !== 'all') relicList(V.counter.pool, "v7.counter.pool（或 'all'）");
+    relicList(V.counter.skip, 'v7.counter.skip');
+    for (const k of Object.keys(V.counter)) ok(['n', 'pool', 'skip'].includes(k), 'v7.counter：不認得的鍵 ' + k + '（只准 n pool skip）');
+    // 櫃檯擺得滿：池子（上架中的、扣 skip、不算側袋）扣掉身上帶滿的 relicMax 件與另外兩件主修，還要夠 n 件
+    if (E && typeof E.counterPool === 'function' && int(V.counter.n, 1, 6) && Array.isArray(V.counter.skip)) {
+      const pool = E.counterPool({ lineupFresh: null }, C, V.counter).filter(id => !(RL[id] && RL[id].type === 'slot')), mj = pool.filter(id => RL[id].boost).length;
+      ok(pool.length - (C.relicMax || 3) - Math.max(0, mj - 1) >= V.counter.n, 'v7.counter：池子太小，身上帶滿時櫃檯擺不滿 ' + V.counter.n + ' 件（池子 ' + pool.length + ' 件、主修 ' + mj + ' 件）');
+    }
+  }
+  ok(int(V.carry, 0, 3), 'v7.carry 要是 0–3');
+  // 畫面字的 v7 版（S1b）：鍵白名單、非空字串 ≤30 字（不算 {x}）、數字跟上面的設定對得上（lineupFrom 第幾輪、耐聽幾格、換輪回幾格、休息幾手）
+  if (V.ui !== undefined && ok(obj(V.ui), 'v7.ui 要是物件')) {
+    const UK = ['luRule', 'wearRule', 'rest', 'restRule', 'handsLu', 'backSub',
+      // S2 畫面第一段（dev/v7/ui/PLAN.md §0-2）：色背、色背底下的詞、點他名字的小框
+      'backs3', 'backs2', 'backs1', 'backAce', 'backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal', 'backCut', 'backsAria', 'backHid', 'backHidMark', 'eTaste', 'eGrit',
+      // S2 畫面第二段（PLAN §1-c、d、e）：休息籤、第一次休息的小提示、結果框第三行兩句、大場面的章
+      'restTag', 'tipRest', 'readDodge', 'readWhy', 'bigTurn', 'bigSaw', 'bigAce',
+      // S2 畫面第三段（PLAN §1-i、§1-j（c））：來客畫面的主打色、上場列、櫃檯到貨、撞主修
+      'nightMain', 'guestMain', 'luRow', 'luSwap', 'luSwapAria', 'luLocked', 'luLockedAria', 'counterNew', 'counterNewAria', 'majorSwap', 'relicMajorNote',
+      // S2 畫面第四段（PLAN §1-j、k、l）：開局帶一件的面板、老闆講色背那一句、規則卡補的那一句、試玩面板「v7」一段
+      'relicCarryAsk', 'carryNote', 'carryGo', 'ownerBacks', 'ruleBacks', 'ownerBacksHide', 'ruleBacksHide',
+      'trySec', 'tryBacks', 'tryBacksSub', 'tryLu', 'tryLuSub', 'tryRelic', 'tryRelicSub', 'tryFlip', 'tryFlipSub', 'tryFlipGo', 'tryFlipNone', 'tryOff', 'tryOffSub', 'tryRest', 'tryRestSub', 'tryHide', 'tryHideOn', 'tryHideOff', 'tryHideSub'];
+    for (const k of Object.keys(V.ui)) ok(UK.includes(k), 'v7.ui：不認得的鍵 ' + k + '（只准 ' + UK.join(' ') + '）');
+    for (const k of UK) ok(typeof V.ui[k] === 'string' && V.ui[k] && [...V.ui[k].replace(/\$?\{\w+\}/g, '')].length <= 30, 'v7.ui.' + k + ' 要是 ≤30 字的字串（不算 {x}）');
+    const str = k => (typeof V.ui[k] === 'string' ? V.ui[k] : ''), rd = Math.floor((V.lineupFrom - 1) / per) + 1, G = (C.wear || {}).grooves;
+    ok(str('luRule').includes('第 ' + rd + ' 輪') && str('handsLu').includes('第 ' + rd + ' 輪'), 'v7.ui.luRule／handsLu 要寫「第 ' + rd + ' 輪」（v7.lineupFrom ' + V.lineupFrom + '）');
+    ok(str('wearRule').includes('出 ' + G + ' 次') && str('wearRule').includes('回 ' + V.wearBack + ' 格') && str('backSub').includes('回 ' + V.wearBack + ' 格'), 'v7.ui.wearRule／backSub 要寫「出 ' + G + ' 次」「回 ' + V.wearBack + ' 格」（C.wear.grooves、v7.wearBack）');
+    ok(str('rest').includes('{n}') && obj(V.rest) && str('restRule').includes('休息 {n} 手') && !/\d/.test(str('restRule')), 'v7.ui.rest 要有 {n}、restRule 要寫「休息 {n} 手」而且不寫死數字（畫面套 v7.rest.n；RULINGS 3）');
+    ok(str('backHit').includes('{n}') && str('backsAria').includes('{list}') && str('eTaste').includes('{n}') && str('eGrit').includes('{n}'), 'v7.ui.backHit／eTaste／eGrit 要有 {n}、backsAria 要有 {list}');
+    // 第二段：tipRest 是 {n} 樣板（不寫死數字）、代入之後 ≤20 字（一次性小提示的上限）；結果框兩句一定各有一次「看穿」的只有 readDodge（readWhy 接在現成的看穿句後面，不能再講一次）；章的字 ≤4 個字
+    ok(str('tipRest').includes('{n}') && !/\d/.test(str('tipRest')) && [...str('tipRest').replace('{n}', '3')].length <= 20, 'v7.ui.tipRest 要有 {n}、不寫死數字、代入後 ≤20 字');
+    ok(str('readDodge').includes('看穿') && !str('readWhy').includes('看穿'), 'v7.ui.readDodge 要有「看穿」、readWhy 不能有（它接在「你看穿了！」後面）');
+    ok(['bigTurn', 'bigSaw', 'bigAce'].every(k => [...str(k)].length >= 2 && [...str(k)].length <= 4) && [...str('restTag')].length <= 2, 'v7.ui.bigTurn／bigSaw／bigAce 要 2–4 個字、restTag ≤2 個字');
+    // 第三段：主打色兩句是樣板（{a}／{attr}＝屬性全名，畫面代入）、兩句用同一個詞「主打」（頭像下與資料卡不能兩種說法；CRITIQUE N3）；右端那一格 44px 寬＝「換」一個字、「已定」兩個字；
+    //   底欄小籤 ≤4 個字（375 寬的底欄只放得下這麼多）；「櫃檯」不寫成另一個「台」字
+    ok(str('nightMain').includes('{a}') && str('guestMain').includes('{attr}') && str('nightMain').startsWith('主打') && str('guestMain').startsWith('主打') && !str('guestMain').includes('常出'), 'v7.ui.nightMain 要有 {a}、guestMain 要有 {attr}，兩句都用「主打」');
+    ok([...str('luSwap')].length === 1 && [...str('luLocked')].length <= 2 && [...str('counterNew')].length <= 4 && [...str('majorSwap')].length <= 4, 'v7.ui.luSwap 一個字、luLocked ≤2 個字、counterNew／majorSwap ≤4 個字');
+    ok(str('counterNew').includes('櫃檯') && str('counterNewAria').includes('櫃檯'), 'v7.ui.counterNew／counterNewAria 要寫「櫃檯」');
+    // 第四段：老闆那句與規則卡那句講的是同一件事、用同一個詞（封套）；老闆那句是舞台泡泡一行（≤16 個字）；規則卡那句要補上「唬人也一樣」；
+    //   帶一件的小字不能寫「留」在店裡這種引擎沒做到的事（CRITIQUE B2：沒挑的存檔不留）；試玩鈕：tryLu 的位數＝lineupFrom、tryLuSub 的輪數同 luRule、tryRest 是 {n}／{m} 樣板而且不寫死數字
+    ok(str('ownerBacks').includes('封套') && str('ruleBacks').includes('封套') && str('ruleBacks').includes('唬人') && [...str('ownerBacks')].length <= 16, 'v7.ui.ownerBacks／ruleBacks 都要寫「封套」、ruleBacks 要講到唬人、ownerBacks ≤16 個字（舞台泡泡一行）');
+    // 蓋一張（店主 12-10 試玩回饋七；backs.hide 1 的一趟換上的兩句）：同樣寫「封套」、講到蓋著的那張；老闆那句一樣 ≤16 個字、規則卡那句照樣補「唬人」；蓋著那格的讀屏字與記號不能是空的、
+    //   記號一個字（最窄 34px 的欄）；試玩面板的切換鈕：樣板要有 {now}／{to}、兩種狀態各代進去都 ≤16 個字
+    ok(str('ownerBacksHide').includes('封套') && str('ownerBacksHide').includes('蓋著') && [...str('ownerBacksHide')].length <= 16, 'v7.ui.ownerBacksHide 要寫「封套」與「蓋著」、≤16 個字（舞台泡泡一行）');
+    ok(str('ruleBacksHide').includes('封套') && str('ruleBacksHide').includes('唬人') && str('ruleBacksHide').includes('蓋著'), 'v7.ui.ruleBacksHide 要寫「封套」「唬人」「蓋著」');
+    ok(str('backHid').length > 0 && [...str('backHidMark')].length === 1, 'v7.ui.backHid 不能是空的、backHidMark 要剛好一個字');
+    ok(str('tryHide').includes('{now}') && str('tryHide').includes('{to}') && str('tryHideOn') !== str('tryHideOff') && [['tryHideOn', 'tryHideOff'], ['tryHideOff', 'tryHideOn']].every(([a, b]) => [...str('tryHide').replace('{now}', str(a)).replace('{to}', str(b))].length <= 16) && [...str('tryHideSub')].length <= 20,
+      'v7.ui.tryHide 要有 {now} 與 {to}、兩種狀態代進去都 ≤16 個字、tryHideSub ≤20 個字（試玩面板切換蓋一張）');
+    ok(str('relicCarryAsk').includes('配件') && !/留在|先留|留著給|寄放/.test(str('carryNote')) && [...str('carryGo')].length <= 6, 'v7.ui.relicCarryAsk 要寫「配件」、carryNote 不能寫沒挑的會留在店裡（存檔不留）、carryGo ≤6 個字');
+    ok(str('tryLu').includes('第 ' + V.lineupFrom + ' 位') && str('tryLuSub').includes('第 ' + rd + ' 輪'), 'v7.ui.tryLu 要寫「第 ' + V.lineupFrom + ' 位」、tryLuSub 要寫「第 ' + rd + ' 輪」（v7.lineupFrom）');
+    ok(str('tryRest').includes('{n}') && str('tryRest').includes('{m}') && !/\d/.test(str('tryRest')) && !/\d/.test(str('tryRestSub')), 'v7.ui.tryRest 要有 {n} 與 {m}、tryRest／tryRestSub 不寫死數字（試玩面板切換休息手數）');
+    ok(str('tryFlipGo').includes('{album}') && str('tryFlipGo').includes('{attr}') && str('tryFlipGo').includes('翻面'), 'v7.ui.tryFlipGo 要有 {album}、{attr} 與「翻面」（試玩翻面那一顆到第 2 手的吐司）');
+    ok(/^v7/.test(str('trySec')) && ['tryBacks', 'tryLu', 'tryRelic', 'tryFlip', 'tryOff', 'tryRest'].every(k => [...str(k).replace(/\{\w+\}/g, '0')].length <= 16 && [...str(k + 'Sub')].length <= 20), 'v7.ui 試玩鈕：大字 ≤16 個字、小字 ≤20 個字（280px 寬的鈕各一行：14px 與 11px）');
+    { const W = ['backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal'].map(k => str(k));   // 色背底下的詞：不只靠顏色，九個詞的字要都不一樣；最窄 34px 的欄放得下（≤3 個字，「剋 −{n}」另算）
+      ok(new Set(W).size === W.length, 'v7.ui 色背底下的九個詞不能有兩個一樣');
+      ok(W.every((t, i) => i === 0 || [...t].length <= 3), 'v7.ui 色背底下的詞 ≤3 個字（最窄的欄 34px）'); }
+  }
+  if (ok(obj(V.relics) && obj(V.relics.fx), 'v7.relics.fx 要是物件')) for (const [id, f] of Object.entries(V.relics.fx)) {
+    const w = 'v7.relics.fx.' + id;
+    if (!ok(RL[id], w + '：沒有這件配件') || !ok(obj(f) && Object.keys(f).length >= 1, w + ' 要是非空物件')) continue;
+    for (const [k, v] of Object.entries(f)) {
+      const rg = V7_FX[k];
+      if (!ok(rg, w + '：不認得的鍵 ' + k + '（白名單 ' + Object.keys(V7_FX).join(' ') + '）')) continue;
+      if (typeof rg[0] === 'string') ok(rg.includes(v), w + '.' + k + ' 要是 ' + rg.join('／'));
+      else ok(Number.isInteger(v) && v >= rg[0] && v <= rg[1], w + '.' + k + ' 要是 ' + rg[0] + '–' + rg[1] + ' 的整數：' + v);
+    }
+    ok(('cut' in f) === ('cutMode' in f), w + '：cut 與 cutMode 要一起');
+    ok(!('combo3' in f) || 'combo' in f, w + '：combo3 要跟 combo 一起');
+  }
+  // C4 的字與開關（E2）：text＝{配件: {desc ≤16, note ≤12, note2? ≤12, notes?: {效果鍵: ≤12}}}（鍵要是有 fx 的那幾件；notes 的鍵要是那件 fx 裡的效果）、swap＝{brush, sleeve} 布林
+  if (obj(V.relics)) {
+    for (const k of Object.keys(V.relics)) ok(['fx', 'text', 'swap'].includes(k), 'v7.relics：不認得的鍵 ' + k + '（只准 fx text swap）');
+    const FXT = obj(V.relics.fx) ? V.relics.fx : {}, n = s => [...String(s)].length;
+    if (ok(obj(V.relics.text), 'v7.relics.text 要是物件')) {
+      for (const id of Object.keys(FXT)) ok(obj(V.relics.text[id]), 'v7.relics.text.' + id + '：數字改了的配件都要有 v7 的字');
+      for (const [id, t] of Object.entries(V.relics.text)) {
+        const w = 'v7.relics.text.' + id;
+        if (!ok(RL[id] && obj(FXT[id]), w + '：要是 v7.relics.fx 裡有的配件') || !ok(obj(t), w + ' 要是物件')) continue;
+        for (const k of Object.keys(t)) ok(['desc', 'note', 'note2', 'notes'].includes(k), w + '：不認得的鍵 ' + k + '（只准 desc note note2 notes）');
+        ok(typeof t.desc === 'string' && t.desc && n(t.desc) <= 16, w + '.desc 要是 ≤16 字的字串：' + t.desc);
+        ok(typeof t.note === 'string' && t.note && n(t.note) <= 12, w + '.note 要是 ≤12 字的字串：' + t.note);
+        if (t.note2 !== undefined) ok(typeof t.note2 === 'string' && t.note2 && n(t.note2) <= 12, w + '.note2 要是 ≤12 字的字串');
+        if (t.notes !== undefined && ok(obj(t.notes), w + '.notes 要是物件')) for (const [k, v] of Object.entries(t.notes))
+          ok(k in FXT[id] && typeof v === 'string' && v && n(v) <= 12, w + '.notes.' + k + '：鍵要是那件 fx 裡的效果、字 ≤12：' + v);
+        const nums = Object.values(FXT[id]).filter(Number.isInteger);
+        const zh = { 1: '一', 2: '兩', 3: '三' };
+        const dg = typeof t.desc === 'string' ? (t.desc.match(/\d+/g) || []).map(Number) : [];
+        for (const x of nums) ok(dg.includes(x) || (zh[x] && typeof t.desc === 'string' && t.desc.includes(zh[x] + '張')), w + '.desc：說明要寫得到 fx 的數字 ' + x + '（' + t.desc + '）');
+        for (const x of dg) ok(nums.includes(x), w + '.desc：說明裡的數字 ' + x + ' 不在 fx 裡（' + t.desc + '）');
+        for (const v of [t.note].concat(Object.values(obj(t.notes) ? t.notes : {}))) for (const x of (String(v).match(/\d+/g) || []).map(Number)) ok(nums.includes(x), w + '：生效句裡的數字 ' + x + ' 不在 fx 裡（' + v + '）');
+      }
+    }
+    const SW = ['brush', 'sleeve'];
+    if (ok(obj(V.relics.swap), 'v7.relics.swap 要是物件')) {
+      for (const k of Object.keys(V.relics.swap)) ok(SW.includes(k) && typeof V.relics.swap[k] === 'boolean', 'v7.relics.swap：只准 ' + SW.join(' ') + '、值要是布林（' + k + '）');
+      for (const k of SW) ok(typeof V.relics.swap[k] === 'boolean' && obj(FXT[k]), 'v7.relics.swap.' + k + ' 要有（布林），而且 v7.relics.fx.' + k + ' 要在');
+    }
+    ok(!obj(FXT.sleeve) || (FXT.sleeve.handPlus > 0 && RL.sleeve && RL.sleeve.type === 'slot'), 'v7.relics.fx.sleeve：側袋改的是 handPlus');
+  }
+  if (E && typeof E.v7Of === 'function') {
+    const OFF = Object.assign({}, C, { v7: Object.assign({}, V, { on: false }) }), ON = Object.assign({}, C, { v7: Object.assign({}, V, { on: true }) });
+    const want = RULES.filter(k => V.rules && V.rules[k] === true), got = E.v7Of(ON);
+    ok(E.v7Of(OFF) === null && E.v7Of(OFF, { v7: 'all' }) === null, 'engine v7Of：總開關關掉＝null（o.v7 也開不了）');
+    ok(want.length ? !!got && JSON.stringify(Object.keys(got.rules)) === JSON.stringify(want) : got === null, 'engine v7Of：沒指定＝rules 開著的那幾條（一條都沒開＝null）');
+    const all = E.v7Of(ON, { v7: 'all' });
+    ok(!!all && JSON.stringify(Object.keys(all.rules)) === JSON.stringify(RULES) && secs.every(k => JSON.stringify(all[k]) === JSON.stringify(V[k])), "engine v7Of：'all'＝每條都在、每一節都帶到");
+    ok(E.v7Of(ON, { v7: false }) === null && E.v7Of(ON, { v7: '0' }) === null, 'engine v7Of：false／\'0\'＝null');
+  } else bad.push('engine 沒有 v7Of（v7 骨架）');
   return bad;
 }
 

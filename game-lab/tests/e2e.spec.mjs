@@ -275,7 +275,7 @@ async function run() {
               const ok1 = await jsClick(page, s); opened[k] = ok1 ? await infoOpen(page) : 'missing'; if (opened[k] === true) await closeInfo(page);
             }
             // 上一手小列（店主 11-16）：第 2 手開始時牌桌最上面那列＝第 1 手兩張；長按他那張開唱片資訊（where＝last-e）；
-            //   11-17 起點一下＝上一手詳情（.dl-rc），詳情裡真點兩張封面開唱片資訊（where＝recap-e／recap-p）；放開手指 400 ms 後還開著
+            //   12-10 起點一下也是唱片資訊（where＝last-e／last-p；11-17～12-09 是上一手詳情）；放開手指 400 ms 後還開著
             const n2 = await duelReady(page, 15000) && await page.evaluate(() => { const x = window.DipLabDuel.debug(); return x.n === 2 && !x.view.over; });
             if (!n2) opened.last = 'no hand 2';
             else {
@@ -284,14 +284,7 @@ async function run() {
                 const sel = `.dl .lastplay .lp.${side}`;
                 let where = 'last-' + side, panel = null;
                 if (how === 'long') await longPress(page, ctx, sel);
-                else {
-                  const r0 = await hitPoint(page, sel); if (r0) await page.touchscreen.tap(r0.x, r0.y);
-                  panel = await page.waitForSelector('.dl .dl-rc', { timeout: 2500 }).then(() => true, () => false);
-                  await sleep(250);
-                  const r1 = panel ? await hitPoint(page, `.dl .dl-rc [data-rc-card="${side}"]`) : null;
-                  if (r1) await page.touchscreen.tap(r1.x, r1.y);
-                  where = 'recap-' + side;
-                }
+                else { const r0 = await hitPoint(page, sel); if (r0) await page.touchscreen.tap(r0.x, r0.y); }   // 12-10 店主試玩回饋三：點一下＝那張的唱片資訊（不再開上一手詳情）
                 const open0 = await infoOpen(page, 2500);
                 await sleep(400);
                 const mask = !!(await page.$('#cardInfoMask'));

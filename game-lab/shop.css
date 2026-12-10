@@ -22,6 +22,13 @@
 .ds-say{font-weight:700;max-width:260px;white-space:normal;word-break:normal;line-break:strict;width:max-content}
 .ds-say.owner{background:#fffbe9;color:#5a4a10;border-color:#b8860b}
 .ds-say.owner::after{border-color:#b8860b}
+.ds-say.owner.v7s{z-index:7}   /* v7 畫面第四段 k：老闆第一次講色背那句（停到丟第一手）＝疊在名牌（.ds-tag z 6）上面，右緣不被蓋 */
+/* 等點的泡泡（12-10 店主試玩回饋六）：不計時，點一下才收。▼ 畫在右下角（::before，不進 textContent）；泡泡自己吃點擊 */
+.ds-overlay .ds-say.wait{pointer-events:auto;cursor:pointer;padding-right:17px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ds-say.wait::before{content:'▼';position:absolute;right:4px;bottom:3px;font-size:9px;line-height:1;color:inherit;-webkit-animation:dsNx 1s steps(1,end) infinite;animation:dsNx 1s steps(1,end) infinite}
+.ds-say.wait:focus{outline:none}
+.ds-say.wait:focus-visible{outline:2px solid #f0c75e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ .ds-say.wait::before{-webkit-animation:none;animation:none} }
 /* 頭頂放不下時放在身體旁邊（例：對決橫條裡櫃檯後的老闆） */
 .ds-say.side.sr{-webkit-transform:translate(0,-50%);transform:translate(0,-50%)}
 .ds-say.side.sl{-webkit-transform:translate(-100%,-50%);transform:translate(-100%,-50%)}

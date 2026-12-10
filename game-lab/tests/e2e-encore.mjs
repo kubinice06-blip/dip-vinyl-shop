@@ -501,6 +501,7 @@ async function runSize(browser, w, h) {
       if (!plan) fails.push('找不到他唬你、你剋中的那手');
       else {
         await C(page, p => window.__lab.duelLab.setNext({ i: p.j, attr: p.Y }), plan);
+        await handStill(page);   // 上一手丟完手牌還在補位：不等它停，375 會點到隔壁那張（跟 throwCard 同一個理由）
         await tapAt(page, `dt:card-${plan.i}`); await sleep(220);
         await tapAt(page, `.dl [data-tut="chip-${plan.i}-${plan.X}"]`);
         await settle(page);

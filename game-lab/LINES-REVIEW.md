@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 2539（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 2623（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -22,7 +22,8 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
-| （畫面字） | （挑三張。） | 本規格新寫 | `script.prologue[13].prompt` |
+| 老闆・O8g | 「猜中的有賞。」 | 本規格新寫 | `script.prologue[8]` |
+| （畫面字） | （挑三張。） | 本規格新寫 | `script.prologue[14].prompt` |
 
 ## 傳說藏家進門（每輪第 5 位）
 
@@ -473,7 +474,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 老闆・第一次剋不動（你或他） | 差 2 星以上，剋不動。 | 本規格新寫 | `coachTips.tip_block` |
 | 老闆・第一次丟王牌 | 王牌 7 星，一場用一次。 | 本規格新寫 | `coachTips.tip_ace` |
 | 老闆・第一次打到第 6 手 | 六手沒分勝負，比聲望條剩幾成。 | 本規格新寫 | `coachTips.tip_rounds` |
-| 老闆・第一次出現上一手小列（第 2 手；點開＝上一手詳情） | 上一手留在上面，點開看細節。 | 本規格新寫 | `coachTips.tip_lastplay` |
+| 老闆・第一次出現上一手小列（第 2 手；點開＝那張的唱片資訊） | 上一手留在上面，點一下看那張唱片。 | 本規格新寫 | `coachTips.tip_lastplay` |
 | 老闆・第一次被他讀到（他照你上一手的應付方式剋你） | 他會記得你上一手怎麼出。 | 本規格新寫 | `coachTips.tip_read` |
 | 老闆・第一次看到半指的提示（只說他不出哪一種） | 這句只說他不出哪一種。 | 本規格新寫 | `coachTips.tip_half` |
 | 老闆・第一次看到不露的提示（這手沒給提示） | 這手他不露口風。 | 本規格新寫 | `coachTips.tip_none` |
@@ -691,9 +692,9 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | 老闆・T1 | 「這三張，各據一座山頭。」 | 本規格新寫 | `tutorial.intro.T1` |
 | 老闆・T2 | 「其實每張唱片三種都有，只是有高有低。」 | 本規格新寫 | `tutorial.intro.T2` |
-| 老闆・T3 | 「大家都聽過的，碰上沒人聽過的，就不稀奇了。」 | 本規格新寫 | `tutorial.intro.T3` |
-| 老闆・T4 | 「再難入耳，也比不過時間淬煉的名盤。」 | 本規格新寫 | `tutorial.intro.T4` |
-| 老闆・T5 | 「再冷門，碰上真正硬的也得甘拜下風。」 | 本規格新寫 | `tutorial.intro.T5` |
+| 老闆・T3 | 「冷門剋經典：大家都聽過的，碰上沒幾個人聽過的，就輸了。」 | 本規格新寫 | `tutorial.intro.T3` |
+| 老闆・T4 | 「經典剋硬蕊：再難入耳，也贏不了大家都聽過的名盤。」 | 本規格新寫 | `tutorial.intro.T4` |
+| 老闆・T5 | 「硬蕊剋冷門：只是沒幾個人聽過，碰上真正難入耳的，就輸了。」 | 本規格新寫 | `tutorial.intro.T5` |
 | 老闆・T6 | 「他炫哪一種，你就拿剋它的那種回他。」 | 本規格新寫 | `tutorial.intro.T6` |
 
 ## 序章引導教學・學會的小卡（飛進「?」）
@@ -1283,6 +1284,12 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・pearl | 新手推薦 | 本規格新寫 | `aceNewbie.pearl` |
 | （畫面字）・hall | 前期較難 | 本規格新寫 | `aceNewbie.hall` |
 
+## 序章・猜唱片猜中的獎勵
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・toast | 猜中 +${n} | 本規格新寫 | `guessBonus.toast` |
+
 ## 無限試煉・結算與標題的紀錄
 
 | 說話者 | 句子 | 出處 | 位置 |
@@ -1862,6 +1869,95 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・gotShort | 《{album}》聽膩了（−{n}） | 本規格新寫 | `wear.ui.gotShort` |
 | 老闆・first | 這張你最近很常放，有點聽膩了。去市集喝杯冬瓜茶就好。 | 本規格新寫 | `wear.ui.first` |
 | （畫面字）・rule | 出 5 次聽膩 −1 星，前三輪換輪回 3 格； | 本規格新寫 | `wear.ui.rule` |
+
+## v7・畫面字（上場第 2 輪起、換輪回格、放過休息；規則關掉＝用原本那句）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・luRule | 第 2 輪起挑五張上場。 | 本規格新寫 | `v7.ui.luRule` |
+| （畫面字）・wearRule | 出 5 次聽膩 −1 星，換輪回 3 格； | 本規格新寫 | `v7.ui.wearRule` |
+| （畫面字）・rest | 休息 {n} 手 | 本規格新寫 | `v7.ui.rest` |
+| （畫面字）・restRule | 丟過的唱片休息 {n} 手。 | 本規格新寫 | `v7.ui.restRule` |
+| （畫面字）・handsLu | 第 2 輪起只上場五張，回第 1 輪再按 | 本規格新寫 | `v7.ui.handsLu` |
+| （畫面字）・backSub | 換輪每張回 3 格、整輪沒出的回滿 | 本規格新寫 | `v7.ui.backSub` |
+| （畫面字）・backs3 | 手上三張 | 本規格新寫 | `v7.ui.backs3` |
+| （畫面字）・backs2 | 手上兩張 | 本規格新寫 | `v7.ui.backs2` |
+| （畫面字）・backs1 | 最後一張 | 本規格新寫 | `v7.ui.backs1` |
+| （畫面字）・backAce | 王牌 | 本規格新寫 | `v7.ui.backAce` |
+| （畫面字）・backHit | 剋 −{n} | 本規格新寫 | `v7.ui.backHit` |
+| （畫面字）・backMiss | 剋不動 | 本規格新寫 | `v7.ui.backMiss` |
+| （畫面字）・backMaybe | 不一定 | 本規格新寫 | `v7.ui.backMaybe` |
+| （畫面字）・backLose | 被剋 | 本規格新寫 | `v7.ui.backLose` |
+| （畫面字）・backHold | 擋得住 | 本規格新寫 | `v7.ui.backHold` |
+| （畫面字）・backSame | 同色 | 本規格新寫 | `v7.ui.backSame` |
+| （畫面字）・backSameWin | 同色贏 | 本規格新寫 | `v7.ui.backSameWin` |
+| （畫面字）・backSameLose | 同色輸 | 本規格新寫 | `v7.ui.backSameLose` |
+| （畫面字）・backSeal | 封住 | 本規格新寫 | `v7.ui.backSeal` |
+| （畫面字）・backCut | 拿掉 | 本規格新寫 | `v7.ui.backCut` |
+| （畫面字）・backsAria | 他手上：{list} | 本規格新寫 | `v7.ui.backsAria` |
+| （畫面字）・backHid | 蓋著 | 本規格新寫 | `v7.ui.backHid` |
+| （畫面字）・backHidMark | ？ | 本規格新寫 | `v7.ui.backHidMark` |
+| （畫面字）・eTaste | 品味 {n}：他扣到你就多扣 {n} | 本規格新寫 | `v7.ui.eTaste` |
+| （畫面字）・eGrit | 底氣 {n}：他被扣時少扣 {n} | 本規格新寫 | `v7.ui.eGrit` |
+| （畫面字）・restTag | 休息 | 本規格新寫 | `v7.ui.restTag` |
+| （畫面字）・tipRest | 丟過的唱片休息 {n} 手，到了就回來。 | 本規格新寫 | `v7.ui.tipRest` |
+| （畫面字）・readDodge | 他想抓你上一手，被你看穿了。 | 本規格新寫 | `v7.ui.readDodge` |
+| （畫面字）・readWhy | 他想抓你上一手。 | 本規格新寫 | `v7.ui.readWhy` |
+| （畫面字）・bigTurn | 翻盤 | 本規格新寫 | `v7.ui.bigTurn` |
+| （畫面字）・bigSaw | 看穿 | 本規格新寫 | `v7.ui.bigSaw` |
+| （畫面字）・bigAce | 打穿王牌 | 本規格新寫 | `v7.ui.bigAce` |
+| （畫面字）・nightMain | 主打{a} | 本規格新寫 | `v7.ui.nightMain` |
+| （畫面字）・guestMain | 主打：{attr} | 本規格新寫 | `v7.ui.guestMain` |
+| （畫面字）・luRow | 這一輪上場 | 本規格新寫 | `v7.ui.luRow` |
+| （畫面字）・luSwap | 換 | 本規格新寫 | `v7.ui.luSwap` |
+| （畫面字）・luSwapAria | 點了可以換 | 本規格新寫 | `v7.ui.luSwapAria` |
+| （畫面字）・luLocked | 已定 | 本規格新寫 | `v7.ui.luLocked` |
+| （畫面字）・luLockedAria | 這一輪已經定了 | 本規格新寫 | `v7.ui.luLockedAria` |
+| （畫面字）・counterNew | 櫃檯到貨 | 本規格新寫 | `v7.ui.counterNew` |
+| （畫面字）・counterNewAria | 櫃檯到新貨了，去看看 | 本規格新寫 | `v7.ui.counterNewAria` |
+| （畫面字）・majorSwap | 換主修 | 本規格新寫 | `v7.ui.majorSwap` |
+| （畫面字）・relicMajorNote | 加星的配件一次只能帶一件。 | 本規格新寫 | `v7.ui.relicMajorNote` |
+| （畫面字）・relicCarryAsk | 上一趟的配件，挑一件帶著。 | 本規格新寫 | `v7.ui.relicCarryAsk` |
+| （畫面字）・carryNote | 沒挑的不會留著。 | 本規格新寫 | `v7.ui.carryNote` |
+| （畫面字）・carryGo | 就帶這件 | 本規格新寫 | `v7.ui.carryGo` |
+| （畫面字）・ownerBacks | 封套寫什麼，他才出得了什麼。 | 本規格新寫 | `v7.ui.ownerBacks` |
+| （畫面字）・ruleBacks | 他只出得了手上封套寫的那幾種，唬人也一樣。 | 本規格新寫 | `v7.ui.ruleBacks` |
+| （畫面字）・ownerBacksHide | 封套寫的他才出得了，蓋著的要猜。 | 本規格新寫 | `v7.ui.ownerBacksHide` |
+| （畫面字）・ruleBacksHide | 他只出得了手上封套的顏色，唬人也一樣。剛拿的那張蓋著。 | 本規格新寫 | `v7.ui.ruleBacksHide` |
+| （畫面字）・trySec | v7：讓對決更好玩 | 本規格新寫 | `v7.ui.trySec` |
+| （畫面字）・tryBacks | 色背：直接開打 | 本規格新寫 | `v7.ui.tryBacks` |
+| （畫面字）・tryBacksSub | 他那格三張封套，寫他手上有哪幾種 | 本規格新寫 | `v7.ui.tryBacksSub` |
+| （畫面字）・tryLu | 第 6 位：挑五張上場 | 本規格新寫 | `v7.ui.tryLu` |
+| （畫面字）・tryLuSub | 上場五張提前到第 2 輪，丟過的休息 | 本規格新寫 | `v7.ui.tryLuSub` |
+| （畫面字）・tryRelic | 帶配件開打 | 本規格新寫 | `v7.ui.tryRelic` |
+| （畫面字）・tryRelicSub | 先挑一件上一趟的配件，再打第 1 位 | 本規格新寫 | `v7.ui.tryRelicSub` |
+| （畫面字）・tryFlip | 翻面：直接看一次 | 本規格新寫 | `v7.ui.tryFlip` |
+| （畫面字）・tryFlipSub | 這一手他想抓你，剋中就翻面 | 本規格新寫 | `v7.ui.tryFlipSub` |
+| （畫面字）・tryFlipGo | 第 1 手幫你丟了，王牌也用過了。這一手丟{album}的{attr}，剋中就翻面。 | 本規格新寫 | `v7.ui.tryFlipGo` |
+| （畫面字）・tryFlipNone | 這次沒找到那種局面，先照一般的打。 | 本規格新寫 | `v7.ui.tryFlipNone` |
+| （畫面字）・tryOff | v7 全關對照 | 本規格新寫 | `v7.ui.tryOff` |
+| （畫面字）・tryOffSub | 同一位客人，照舊規則打一場 | 本規格新寫 | `v7.ui.tryOffSub` |
+| （畫面字）・tryRest | 休息 {n} 手：按一下換 {m} 手 | 本規格新寫 | `v7.ui.tryRest` |
+| （畫面字）・tryRestSub | 丟過的唱片休息幾手，換了再開打 | 本規格新寫 | `v7.ui.tryRestSub` |
+| （畫面字）・tryHide | 色背：{now}，按一下換{to} | 本規格新寫 | `v7.ui.tryHide` |
+| （畫面字）・tryHideOn | 剛拿的蓋著 | 本規格新寫 | `v7.ui.tryHideOn` |
+| （畫面字）・tryHideOff | 全亮 | 本規格新寫 | `v7.ui.tryHideOff` |
+| （畫面字）・tryHideSub | 換了要開新的一趟才算數 | 本規格新寫 | `v7.ui.tryHideSub` |
+
+## v7・發燒配件（C4 改過數字的那幾件：點圖示看的說明／生效那手結果行補的一句；c4 關掉＝用原本那一組）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 洗碟水 | 同色沒輸，多扣他 3。｜洗碟水：他 −3 | 本規格新寫 | `v7.relics.text.cleaner` |
+| 監聽喇叭 | 第一次唬人扣 2，看穿多扣 2。｜監聽喇叭：唬人 −2｜監聽喇叭：看穿 −2 | 本規格新寫 | `v7.relics.text.monitor` |
+| 唱頭放大器 | 連剋第二手多扣 1、之後 2。｜放大器：多扣 1｜放大器：多扣 2 | 本規格新寫 | `v7.relics.text.preamp` |
+| 軟木唱盤墊 | 被剋但星數沒輸，反扣他 3。｜唱盤墊：反扣 3 | 本規格新寫 | `v7.relics.text.mat` |
+| 原版側標 | 經典剋中多扣 2。｜原版側標：多扣 2 | 本規格新寫 | `v7.relics.text.obi` |
+| 神秘見本盤 | 冷門剋中多扣 2。｜神秘見本盤：多扣 2 | 本規格新寫 | `v7.relics.text.testpress` |
+| 黑膠唱針 | 硬蕊剋中多扣 2。｜黑膠唱針：多扣 2 | 本規格新寫 | `v7.relics.text.stylus` |
+| 防塵套 | 每場第一次被剋少扣 2。｜防塵套：少扣 2 | 本規格新寫 | `v7.relics.text.dustcover` |
+| 碳纖維刷 | 每位客人的牌組少一張。｜碳纖維刷：他 −1 張 | 本規格新寫 | `v7.relics.text.brush` |
+| 唱片袋側袋 | 手牌多一張。｜側袋：手牌 +1 | 本規格新寫 | `v7.relics.text.sleeve` |
 
 ## 活店・小魚・打招呼（第一次見面，一輩子一次）
 
@@ -3511,8 +3607,8 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | Beverly Glenn-Copeland《...Keyboard Fantasies...》 | 「八六年他自己出的卡帶。快三十年後，京都一家唱片行寫信來問還有沒有貨。」 | 本規格新寫 | `pitch#beverly glenn-copeland|...keyboard fantasies...` |
 | Daft Punk《Random Access Memories》 | 「兩個機器人這次找真的樂手進錄音室。〈Get Lucky〉那年走到哪都聽得到。」 | 本規格新寫 | `pitch#daft punk|random access memories` |
-| Miles Davis《Cookin' with the Miles Davis Quintet》 | 「第一代五重奏：Coltrane、Red Garland、Paul Chambers、Philly Joe Jones。第一首〈My Funny Valentine〉，小號輕得像在耳邊說話。」 | 本規格新寫 | `pitch#miles davis|cookin' with the miles davis quintet` |
-| Brian Eno《Ambient 1: Music for Airports》 | 「他在機場等飛機時想到的。幾段長短不一的錄音帶一直繞，越聽越安靜。」 | 本規格新寫 | `pitch#brian eno|ambient 1: music for airports` |
+| 陳建年《大地》 | 「那時候他白天當警察，下了班才寫歌。第一張就拿了金曲歌王，這是第二張。」 | 本規格新寫 | `pitch#陳建年|大地` |
+| Ornette Coleman《This Is Our Music》 | 「封面四個人直直盯著你，唱片名字就是回答：這是我們的音樂。整張只有一首不是他寫的。」 | 本規格新寫 | `pitch#ornette coleman|this is our music` |
 
 ## 推薦語・老闆四張・流亡
 
@@ -3520,14 +3616,20 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | Charles Brackeen《Rhythm X》 | 「Ornette 的老班底幾乎都來了，主角卻是一個沒什麼人知道的薩克斯風手。」 | 本規格新寫 | `pitch#charles brackeen|rhythm x` |
 | 黃小楨《賞味期限》 | 「九〇年代末的台北，有人這樣唱過。」 | 本規格新寫 | `pitch#黃小楨|賞味期限` |
-| 傷心欲絕《我愛您》 | 「錄音很粗，心很細。」 | 本規格新寫 | `pitch#傷心欲絕|我愛您` |
+| Ryoji Ikeda《1000 Fragments》 | 「他的第一張。聲音切得很碎，拼不回一首歌，他就是要你聽那些碎片。」 | 本規格新寫 | `pitch#ryoji ikeda|1000 fragments` |
 
 ## 推薦語・老闆四張・異端
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
+| 傷心欲絕《我愛您》 | 「錄音很粗，心很細。」 | 本規格新寫 | `pitch#傷心欲絕|我愛您` |
 | Melt-Banana《Speak Squeak Creak》 | 「東京的地下室，三分鐘裡塞了十首歌。」 | 本規格新寫 | `pitch#melt-banana|speak squeak creak` |
 | Pharoah Sanders《Tauhid》 | 「前面很安靜。後面不要被嚇到。」 | 本規格新寫 | `pitch#pharoah sanders|tauhid` |
+
+## 推薦語・老闆四張・異端（2026-12-10 換下）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
 | Magma《Mëkanïk Dëstruktïw Kömmandöh》 | 「法國的鼓手自創了一種語言，整張都用它來唱。」 | 本規格新寫 | `pitch#magma|mëkanïk dëstruktïw kömmandöh` |
 
 ## 推薦語・舊特價箱（2026-11-16 換下，只剩舊存檔）
@@ -3571,6 +3673,13 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
 | John Zorn《Cobra》 | 「照一套遊戲規則即興出來的。跟你們今晚在做的事，差不多。」 | 本規格新寫 | `pitch#john zorn|cobra` |
+
+## 推薦語・老闆四張・殿堂（2026-12-10 換下）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| Miles Davis《Cookin' with the Miles Davis Quintet》 | 「第一代五重奏：Coltrane、Red Garland、Paul Chambers、Philly Joe Jones。第一首〈My Funny Valentine〉，小號輕得像在耳邊說話。」 | 本規格新寫 | `pitch#miles davis|cookin' with the miles davis quintet` |
+| Brian Eno《Ambient 1: Music for Airports》 | 「他在機場等飛機時想到的。幾段長短不一的錄音帶一直繞，越聽越安靜。」 | 本規格新寫 | `pitch#brian eno|ambient 1: music for airports` |
 
 ## 活店・周姐的藝人介紹摘句（抽樣 30 句；原文照抄主站已審的藝人介紹，不逐句審）
 
@@ -3626,26 +3735,26 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 店主 | 你覺得，現在播的是哪張？ | `script.prologue[6].prompt` |
 | 店主 | 「這三張，是我這裡最貴的三張。」他沒抬頭。「你覺得，現在播的是哪張？」 | `script.prologue[6]` |
 | 原句 | 「……你眼光真不錯。」老闆終於抬起頭來，看著你。 | `script.prologue[7]` |
-| 店主 | 「可惜啊。」老闆終於抬起頭來，看著你。 | `script.prologue[8]` |
-| 原句 | （挑一張。） | `script.prologue[9].prompt` |
-| 店主 | 「跟你很有緣，挑一張送你。」 | `script.prologue[9]` |
-| 原句 | 「這張是我的私人收藏。今天讓給你。」 | `script.prologue[10]` |
-| 原句 | 老闆不發一語，走出櫃檯，在那張長桌上的木箱裡翻翻找找。 | `script.prologue[11]` |
-| 原句 | （老闆把四張盤遞給你。） | `script.prologue[12].prompt` |
-| 原句 | 收下這四張 | `script.prologue[12].button` |
-| 店主 | 「這四張也很適合你。收下吧。」 | `script.prologue[12]` |
-| 店主 | 「特價區那邊，隨便挑三張。」 | `script.prologue[13]` |
-| 店主 | 你把八張唱片放到櫃檯上。老闆一張一張看過，替你收進紙袋。 | `script.prologue[14]` |
-| 原句 | 你抱著紙袋，心滿意足，往門口走去。 | `script.prologue[15]` |
-| 原句 | 這時，門開了。 | `script.prologue[16]` |
-| 原句 | 一名男子走進來。他的視線，落在你手上的那幾張專輯上。 | `script.prologue[17]` |
-| 原句 | 「……這品味，也敢出來丟臉？」 | `script.prologue[18]` |
-| 原句 | 你的憤怒表露無遺。 | `script.prologue[19]` |
-| 原句 | 老闆不發一語，緩步走出櫃檯，站在兩人之間。 | `script.prologue[20]` |
-| 店主 | ▶ 接受對決（看向老闆） | `script.prologue[21].prompts[0]` |
-| 店主 | ▶ 接受對決（手伸進袋子，準備出招） | `script.prologue[21].prompts[1]` |
-| 原句 | 跳過教學 | `script.prologue[21].promptSubs[1]` |
-| 原句 | 「既然雙方都不服氣，不如來一場品味對決如何？」 | `script.prologue[21]` |
+| 店主 | 「可惜啊。」老闆終於抬起頭來，看著你。 | `script.prologue[9]` |
+| 原句 | （挑一張。） | `script.prologue[10].prompt` |
+| 店主 | 「跟你很有緣，挑一張送你。」 | `script.prologue[10]` |
+| 原句 | 「這張是我的私人收藏。今天讓給你。」 | `script.prologue[11]` |
+| 原句 | 老闆不發一語，走出櫃檯，在那張長桌上的木箱裡翻翻找找。 | `script.prologue[12]` |
+| 原句 | （老闆把四張盤遞給你。） | `script.prologue[13].prompt` |
+| 原句 | 收下這四張 | `script.prologue[13].button` |
+| 店主 | 「這四張也很適合你。收下吧。」 | `script.prologue[13]` |
+| 店主 | 「特價區那邊，隨便挑三張。」 | `script.prologue[14]` |
+| 店主 | 你把八張唱片放到櫃檯上。老闆一張一張看過，替你收進紙袋。 | `script.prologue[15]` |
+| 原句 | 你抱著紙袋，心滿意足，往門口走去。 | `script.prologue[16]` |
+| 原句 | 這時，門開了。 | `script.prologue[17]` |
+| 原句 | 一名男子走進來。他的視線，落在你手上的那幾張專輯上。 | `script.prologue[18]` |
+| 原句 | 「……這品味，也敢出來丟臉？」 | `script.prologue[19]` |
+| 原句 | 你的憤怒表露無遺。 | `script.prologue[20]` |
+| 原句 | 老闆不發一語，緩步走出櫃檯，站在兩人之間。 | `script.prologue[21]` |
+| 店主 | ▶ 接受對決（看向老闆） | `script.prologue[22].prompts[0]` |
+| 店主 | ▶ 接受對決（手伸進袋子，準備出招） | `script.prologue[22].prompts[1]` |
+| 原句 | 跳過教學 | `script.prologue[22].promptSubs[1]` |
+| 原句 | 「既然雙方都不服氣，不如來一場品味對決如何？」 | `script.prologue[22]` |
 | 原句 | 對決結束。店裡安靜了幾秒。 | `script.epilogueWin[0]` |
 | 原句 | 「……哼。」他把自己的唱片塞回袋子裡，看都不看你一眼。 | `script.epilogueWin[1]` |
 | 原句 | 「搵休督欸丟！」 | `script.epilogueWin[2]` |

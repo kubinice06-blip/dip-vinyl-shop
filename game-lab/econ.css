@@ -191,3 +191,10 @@
 .ec-sv.ec-found{display:flex;flex-direction:column;align-items:center;line-height:1.15;}
 .ec-sv.ec-found small{font:700 9px var(--zh,'Noto Sans TC','PingFang TC',sans-serif);color:var(--gold-ink,#8a6508);letter-spacing:.02em;}
 .ec-sellb.ec-fgo{font-size:12px;letter-spacing:0;padding-left:6px;padding-right:6px;}   /* 「賣給老闆 $400（撿來的）」390 寬排一行 */
+
+/* v7 畫面第三段（dev/v7/ui/PLAN.md §1-h）：櫃檯箱子裡壓過的那張剛好 6 星的那一軸實心（只有 v7 a3 的一趟才有 .s6）；撞主修的那一顆鈕底下小字 */
+.ec-stars b.s6{color:#fff;padding:0 4px;margin:0 -1px 0 -4px;}
+.ec-stars b.s6:first-child{margin-left:0;}
+.ec-stars b.s6.c{background:var(--c,#1f5fae);} .ec-stars b.s6.o{background:var(--o,#6a3fa0);} .ec-stars b.s6.h{background:var(--h,#c11628);}
+.ec-stars b.s6.pk{text-decoration:none;}
+.ec-sf.v7mj small{font-weight:700;}

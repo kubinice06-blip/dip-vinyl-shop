@@ -705,6 +705,19 @@
     ], { duration: dur + 300, easing: 'ease-out', fill: 'forwards' });
     return fin(a, dur + 300).then(() => { liveFloats.delete(rec); d.remove(); });
   }
+  // 蓋章開頭那一下的數字（2.4 倍 → .92 → 1 倍，300 ms，七成的地方到 .92）：stamp() 與 stampIn() 共用這一份
+  const STAMP_IN = { ms: 300, from: 2.4, dip: 0.92, at: 0.7 };
+  // stampIn(el, base)：把「蓋下去那一下」演在現成的元素上（base＝元素自己平常的 transform，例 'rotate(-2deg)'）；演完停在元素自己的樣子、不淡出、不移除。減少動態＝不演
+  function stampIn(el, base) {
+    if (!el || reducedMotion()) return Promise.resolve();
+    const b = base ? base + ' ' : '';
+    const a = anim(el, [
+      { transform: `${b}scale(${STAMP_IN.from})`, opacity: 0 },
+      { transform: `${b}scale(${STAMP_IN.dip})`, opacity: 1, offset: STAMP_IN.at },
+      { transform: `${b}scale(1)`, opacity: 1 },
+    ], { duration: STAMP_IN.ms, easing: 'ease-out' });
+    return fin(a, STAMP_IN.ms);
+  }
   // 蓋章：300 ms 彈出，停 ms（預設 900）後淡出。sub＝章下屬性色小字（技能名），subCls 'c'|'o'|'h'
   function stamp(anchorEl, text, cls, ms, sub, subCls) {
     const p = anchorPt(anchorEl);
@@ -718,9 +731,9 @@
     let a;
     if (reducedMotion()) a = anim(d, [{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 300 + hold + 200, fill: 'forwards' });
     else a = anim(d, [
-      { transform: 'translate(-50%,-50%) rotate(-6deg) scale(2.4)', opacity: 0 },
-      { transform: 'translate(-50%,-50%) rotate(-6deg) scale(.92)', opacity: 1, offset: 300 / (500 + hold) * 0.7 },
-      { transform: 'translate(-50%,-50%) rotate(-6deg) scale(1)', opacity: 1, offset: 300 / (500 + hold) },
+      { transform: `translate(-50%,-50%) rotate(-6deg) scale(${STAMP_IN.from})`, opacity: 0 },
+      { transform: `translate(-50%,-50%) rotate(-6deg) scale(${STAMP_IN.dip})`, opacity: 1, offset: STAMP_IN.ms / (500 + hold) * STAMP_IN.at },
+      { transform: 'translate(-50%,-50%) rotate(-6deg) scale(1)', opacity: 1, offset: STAMP_IN.ms / (500 + hold) },
       { transform: 'translate(-50%,-50%) rotate(-6deg) scale(1)', opacity: 1, offset: (300 + hold) / (500 + hold) },
       { transform: 'translate(-50%,-50%) rotate(-6deg) scale(.5)', opacity: 0 },
     ], { duration: 500 + hold, easing: 'ease-out', fill: 'forwards' });
@@ -863,7 +876,7 @@
     init, unlockFromGesture, soundOn, soundState, sessionPlayback, mountToggle, onSound, sfx, sfxNames: () => Object.keys(SFX), blip, rainStart, rainStop, music,
     // 自己的 AudioContext（v5 第六項第三期：聆聽室的控制台載主站 dip-tune.js，它的轉台音效借這個，不另開一個）
     audioContext() { try { return ctx(); } catch (_) { return null; } },
-    shake, hitStop, flash, floatText, stamp, sparks, encounter, encounter2, bossIntro, reducedMotion, setSpeed, vibrate, setSound,
+    shake, hitStop, flash, floatText, stamp, stampIn, sparks, encounter, encounter2, bossIntro, reducedMotion, setSpeed, vibrate, setSound,
     get speed() { return S.speed; },
     _state: S,
   };

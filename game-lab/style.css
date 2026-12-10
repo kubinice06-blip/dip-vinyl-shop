@@ -148,6 +148,9 @@ small{font-size:inherit;}
 .lb-sheet.tutintro .say .nm{position:absolute;left:10px;top:-2px;transform:translateY(-50%);background:#111;color:#fff;border:2px solid #fff;font-size:12px;font-weight:700;padding:0 9px;line-height:20px;letter-spacing:.1em;}
 .lb-sheet.tutintro .say .tx{display:block;min-height:3.2em;word-break:normal;line-break:strict;}
 .lb-sheet.tutintro .say .sg{display:inline-block;}   /* 一段（到標點為止）不拆開，只在標點後面換行 */   /* 先留兩行的高：面板照第一句量，後面兩行的句子才不會撐出捲軸 */
+/* 句子裡的「冷門」「經典」「硬蕊」上屬性色（12-10 店主試玩回饋四）：黑底用亮一階的三色（＝對決色背的 --bc2），跟三張底下的小標同一個色相 */
+.lb-sheet.tutintro .say .tx b{font-weight:900;}
+.lb-sheet.tutintro .say .tx b.c{color:#7fb0ee;} .lb-sheet.tutintro .say .tx b.o{color:#b99be0;} .lb-sheet.tutintro .say .tx b.h{color:#ff8a94;}
 .lb-sheet.tutintro .say .nx{position:absolute;right:8px;bottom:2px;font-size:11px;animation:lbBlink 1s steps(1,end) infinite;}
 @keyframes lbBlink{0%,100%{opacity:1;}50%{opacity:0;}}
 /* 包包條（點一格＝唱片資訊：B06） */
@@ -374,6 +377,10 @@ small{font-size:inherit;}
 .lb-toast{position:absolute;left:50%;top:40px;z-index:40;-webkit-transform:translateX(-50%);transform:translateX(-50%);width:max-content;max-width:92%;background:#fff;border:1px solid var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);
   padding:6px 12px;font:700 13px/1.5 var(--zh);text-align:center;pointer-events:none;animation:lbSheetIn .2s ease-out;}
 .lb-toast.out{opacity:0;transition:opacity .35s;}
+/* 12-10 回饋六：老闆的一句話改用吐司出的那一顆（.say）真人玩等玩家點才收（.tapx）：只有這一顆吃點擊，右下一個 ▼ */
+.lb-toast.tapx{pointer-events:auto;cursor:pointer;padding-right:22px;}
+.lb-toast.tapx::after{content:'▼';position:absolute;right:7px;bottom:5px;font-size:8px;line-height:1;color:var(--gold,#b8860b);animation:lbBlink 1s steps(1,end) infinite;}
+@media (prefers-reduced-motion:reduce){.lb-toast.tapx::after{animation:none;}}
 
 /* ---------- 矮螢幕（Safari 可視高 <600：iPhone SE 375×548） ---------- */
 @media (max-height:600px){
@@ -1542,3 +1549,63 @@ body.lb-tune-open{overflow:hidden;}
 .st-rrow .pix .g2dot{position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--red,#c11628);border:1.5px solid #fff;box-sizing:content-box}
 .st-rrow .g2t{display:block;font-size:10px;font-weight:400;color:var(--gray2);line-height:1.35}
 .lb-relic.cell.g2 .ds{text-wrap:balance}   /* 試玩棒：三選一格子窄，新配件說明（≤16 字）會剩一兩個字掉到下一行（「牌組少一／張。」）→ 兩行拉平；只套新配件（關 gear2＝舊配件換行照舊） */
+
+/* ---- v7 畫面第三段（dev/v7/ui/PLAN.md §1-h、§1-i、§1-j（c））：來客畫面與包包。只有 v7 的一趟才會出現這幾個 class（v7 全關＝一個都不建，e2e-v7 V0b） ---- */
+/* 6 星（戰利品保留壓到 6 星的那一軸；不是王牌）：整格屬性色實心白字。不用金色（金色＝王牌、翻面）。左邊吃回 3px、右邊少 3px＝整排寬度跟原本一樣，不擠到旁邊 */
+.stars b.s6{color:#fff;padding:0 3px;margin:0 2px 0 -3px;}
+.stars b.s6:first-child{margin-left:0;}
+.stars b.s6.c{background:var(--c);} .stars b.s6.o{background:var(--o);} .stars b.s6.h{background:var(--h);}
+.stars b.s6 i{color:#fff;}
+.stars.sm b.s6{padding:0 2px;margin-left:-2px;}
+.stars.sm b.s6:first-child{margin-left:0;}
+/* 來客頭像下的主打色（屬性色底白字、全名；稱號籤照留、接在它下面）；上場面板頂排同一顆（不寫「主打」兩字） */
+.lb-night .nc .v7m,.lb-sheet.lineup .v7m{display:inline-block;flex:none;font:700 11px/15px var(--zh);color:#fff;background:var(--bc);padding:0 5px;letter-spacing:.02em;white-space:nowrap;margin:0;}
+.lb-night .nc .v7m.solo{margin-top:2px;}   /* 沒有稱號籤的（傳說藏家）：上緣對齊 */
+.lb-night .nc.done .v7m{opacity:.45;}
+/* 上場列（b3 的一趟）：「這一輪上場」＋五張小封面＋右端 44×34 的框：換輪那一刻「換」、一輪中途同一個位置虛線灰框「已定」 */
+.lb-lurow.v7 .lk{white-space:nowrap;}
+.lb-lurow.v7 .v7sw{flex:none;margin-left:auto;min-width:44px;height:34px;display:grid;place-items:center;border:1.5px solid #111;background:#fff;font:700 13px/1 var(--zh);letter-spacing:.1em;color:#111;}
+.lb-lurow.v7 .v7sw.lk0{border:1.5px dashed #9a9a9a;background:none;color:#6b6b6b;letter-spacing:.06em;}
+/* 底欄「櫃檯到貨」（c2 的一趟；金底黑字 11px，點擊區 62×42：底欄扣掉上框線只有 43px 高，44 會被切掉半個像素）：亮著時配件那格只留圖示（名字收掉，375 寬放不下） */
+.lb-bagline .v7ct{flex:none;align-self:center;min-height:42px;height:42px;margin-left:auto;padding:0 2px;border:0;background:none;display:flex;align-items:center;}
+.lb-bagline .v7ct span{font:700 11px/18px var(--zh);color:#111;background:#f0c75e;padding:0 6px;letter-spacing:.04em;white-space:nowrap;}
+.lb-bagline.v7new .rl .rn{display:none;}
+/* 撞主修（c1 的一趟）：「先放一件回去／先賣一件」那張單子上，那一件名字後面的小標「換主修」；小字「加星的配件一次只能帶一件。」 */
+.lb-relic .nm .v7mj,.ec-tx b .v7mj{display:inline-block;margin-left:6px;padding:0 4px;font:700 11px/16px var(--zh);letter-spacing:.04em;color:#111;background:#f0c75e;vertical-align:1px;white-space:nowrap;}
+.lb-sheet .note.v7mjn{color:var(--ink);font-weight:700;}
+/* 矮螢幕（375×548）的 v7 來客畫面：鏡頭已經縮到底（舞台 260px 不再讓），多出來的「主打○○」那一行（17px）放不下——名字折兩行的那幾輪「下一位」會把底欄擠出畫面 11.9px。
+   只在 v7 a3 的一趟（.v7a）＋有上場列（.lu）＋矮螢幕從間距收回來 15px：面板上緣 8→4、「第 n 輪」下面 4→2、來客一格內距與間距各收 1px、兩列下面各 4→3、「下一位」46→44（點擊區照樣 ≥44）。
+   頭像、稱號籤、主打籤、名字的大小都不動。實測（BUILD.md 第三段）：名字兩行時「下一位」下緣離底欄上緣 3.1px、名字一行時 16.3px */
+@media (max-height:600px){
+  .lb-night.lu.v7a{padding-top:4px;}
+  .lb-night.lu.v7a .nh{margin-bottom:2px;}
+  .lb-night.lu.v7a .nc{gap:1px;padding:1px 0;}
+  .lb-night.lu.v7a .nrow{margin-bottom:3px;}
+  .lb-night.lu.v7a .lb-lurow{margin-bottom:3px;}
+  .lb-night.lu.v7a > .lb-btn.big{min-height:44px;}
+}
+
+/* ---- v7 畫面第四段（dev/v7/ui/PLAN.md §1-j、§1-k、§1-l）：開局帶一件、規則卡補充。只有 v7 的一趟才會出現這幾個 class（v7 全關＝一個都不建，e2e-v7 V0b／V14c／V15）---- */
+/* 開局帶一件配件：挑王牌面板的殼（.apxpick.ship）＋每列一件（56px 高）；選中的那列金框＋奶油底＋右端「✓」。底欄的配件那格在挑之前先空著（.rl.v7hold） */
+.lb-sheet.v7carry .lb-opts{margin-top:10px;}
+.lb-sheet.v7carry .lb-relic{min-height:56px;width:100%;background:#fff;cursor:pointer;color:var(--ink);}
+.lb-sheet.v7carry .lb-relic.sel{border:2px solid #b8860b;padding:7px 11px;background:#fffbe9;}
+.lb-sheet.v7carry .lb-relic .ck{display:none;margin-left:auto;flex:none;font:700 13px/1 var(--zh);color:#b8860b;}
+.lb-sheet.v7carry .lb-relic.sel .ck{display:block;}
+.lb-sheet.v7carry .note{margin-top:10px;flex:none;}
+.lb-bagline .rl.v7hold{visibility:hidden;}
+/* 規則卡：六行（店主鎖的）正下方補一句色背的規則。靠左、粗體、黑字（其他小字置中灰字；這句是規則，跟六行同一邊） */
+.lb-rules .rrel.rv7{margin:5px 0 3px;text-align:left;color:var(--ink);font-weight:700;}
+/* 矮螢幕（375×548）的 v7 規則卡：上場那一段多一行（.rlu.v7l：b2／b3 的一趟）、再多色背那一句與 Lv1 就有的翻面那一段（.rv7）——學會六張小卡也不捲。
+   六行與各段的字級不動，只收行距與間距；v7 全關的一趟沒有這兩個 class，一個像素都不動 */
+@media (max-height:600px){
+  .lb-modal:has(.lb-help .rv7,.lb-help .v7l){padding-top:4px;}
+  .lb-help:has(.rv7,.v7l) .lb-rules h1{line-height:1.25;}
+  .lb-help:has(.rv7,.v7l) .lb-rules .rl li{padding:0;line-height:1.3;}
+  .lb-help:has(.rv7,.v7l) .lb-rules .rrel.rv7{margin:2px 0 1px;}
+  .lb-help:has(.rv7,.v7l) .lb-rules .rrel,.lb-help:has(.rv7,.v7l) .lb-rules .rwhy,.lb-help:has(.rv7,.v7l) .lb-rules .rfoot{line-height:1.3;}
+  .lb-help:has(.rv7,.v7l) .lb-h3{margin:2px 0 1px;line-height:1.2;}
+  .lb-help:has(.rv7,.v7l) .lb-learned{gap:3px 4px;}
+  .lb-help:has(.rv7,.v7l) .lb-learned span{padding:0 6px;}
+  .lb-help:has(.rv7,.v7l) .mfoot{margin-top:4px;padding-top:4px;padding-bottom:4px;}
+}

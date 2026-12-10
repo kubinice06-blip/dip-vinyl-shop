@@ -92,6 +92,8 @@
       var run = CFG.run ? CFG.run() : null;          // 第 D 波棒二（?fac=1&apex=1）：帶派別的 run＝換一格之後的能力（engine.apexAbilityOf；沒有 run.fac＝跟 abilityOf 一樣）
       if (run && run.fac && E && E.apexAbilityOf && C && C.apexTrial) return E.apexAbilityOf(C, o.id, run);
       var G = CFG.grow ? CFG.grow(o.id) : null;        // v6 第 3 段王牌養成：照等級（Lv2 起有翻面）
+      // v7 a4 的一趟（dev/v7/ui/PLAN.md 裁定 37）：照這一趟的快照查（Lv1 就會翻面；跟對決裡王牌框、規則卡、挑王牌面板同一句）。沒有快照、或正在打的這一場沒有快照（切磋）＝下面那一行照舊
+      if (run && run.v7 && run.prologue !== 'pending' && !(run.duel && !run.duel.v7) && E && typeof E.v7On === 'function' && E.v7On(run, 'a4') && typeof E.v7AbilityOf === 'function' && C && C.apexTrial) return E.v7AbilityOf(C, o.id, G && G.lv > 1 ? G.lv : 1, run.v7);
       return E && E.abilityOf && C && C.apexTrial ? E.abilityOf(C, o.id, G && G.lv > 1 ? G.lv : undefined) : null;
     } catch (_) { return null; }
   }

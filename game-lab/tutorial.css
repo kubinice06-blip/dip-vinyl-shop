@@ -2,7 +2,7 @@
  * #tut：body 層、z 50（在 .lb-modal 70 底下：⏸、?、唱片資訊隨時蓋得過來）、本身不吃點擊。
  *   會吃點擊的只有：遮罩（操作步：洞外＝點錯）、說明步的整片接點層、「跳過教學」。頂欄永遠只壓暗、不擋。
  *   洞＝SVG evenodd 路徑挖掉（不用 <mask>，iOS 最穩）；洞裡的點擊直接打到底下的目標。
- * #tutTip：一次性老闆小提示（同色比星、沒照脾氣、看穿、急了、盯手）：不壓暗、完全不吃點擊、5 秒。
+ * #tutTip：一次性老闆小提示（同色比星、沒照脾氣、看穿、急了、盯手）：不壓暗。12-10 起不計時：點泡泡才收（.tap：只有泡泡吃點擊），或這一手打完按了繼續；自動遊玩與 ?fast=1 照舊 5 秒、完全不吃點擊。
  * 不靠 backface-visibility、不用 100vh；長按目標 -webkit-touch-callout:none；touch-action:manipulation。 */
 #tut,#tutTip{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;pointer-events:none;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
@@ -56,6 +56,11 @@
 /* 一次性小提示：同一顆泡泡，金邊、稍微透一點，表示「不用理它也可以」 */
 #tutTip .tut-tip{border-color:var(--gold,#b8860b);min-height:48px;padding-top:6px;padding-bottom:7px;background:rgba(255,255,255,.97)}
 #tutTip .tut-tip .tx{font-size:14px;line-height:20px}
+/* 等點的小提示（12-10 店主試玩回饋六）：不計時，點泡泡才收（或這一手打完按了繼續）；只有泡泡自己吃點擊，旁邊照樣點得到牌。▼ 只有等點時亮 */
+#tutTip .tut-tip .nx{display:none;position:absolute;right:8px;bottom:5px;font-size:11px;line-height:1;color:var(--gold,#b8860b);-webkit-animation:tutBlink 1s steps(2,start) infinite;animation:tutBlink 1s steps(2,start) infinite}
+#tutTip .tut-tip.tap{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tutTip .tut-tip.tap .nx{display:block}
+@media (prefers-reduced-motion:reduce){ #tutTip .tut-tip .nx{-webkit-animation:none;animation:none} }
 #tutTip .tip-ring{border-width:2px}
 
 /* 像素手指：HAND 9×9 ×3＝27px，0.9 s 點兩下循環 */

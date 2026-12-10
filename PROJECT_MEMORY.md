@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-08｜dip-vinyl-shop｜game-lab「品味對決」v7：讓遊戲更好玩（預覽分支 `claude/v7-fun`，PR #657 草稿，**還沒合正式站，等店主試玩**）
+
+- 起因：店主「我目前為止遊戲系統不夠好玩，讓他變得更好玩」。流程：診斷 → 規格（`game-lab/dev/v7/SPEC.md` r2，五位評審一輪）→ 引擎 → 調數值兩輪 → 畫面四段 → 獨立驗證。
+- **全部包在 `C.v7` 開關裡**（十一條：a1 色背、a2 手上有才出得了、a3 客人牌偏科＋戰利品保留星數、a4 王牌 Lv1 就翻面、b1 一場三下、b2 丟過的唱片休息、b3 第 6 位起上場五張、c1 主修只帶一件、c2 櫃檯每輪三件、c3 開局帶一件、c4 配件數字）。`?v7=0` 整個退回舊規則；v7 全關時 sim JSON 與 `origin/main`（6ea4269af）逐位元相同（`dev/v7/build/t8.sh`）。序章那一趟與切磋照舊規則。
+- **定案數字**（n=200、六支策略；`dev/v7/build/TUNING.md` §8）：會讀比無腦出多贏 8.9 點（門檻 ≥5）；一場 3.87 手、剋中 2.57 下才倒；「有一色穩賺」的手 47.7%／48.2%；新手前三位死亡 11.5%；會讀的人一趟中位第 39 位；櫃檯買的唱片佔上場 44.5%。**沒過的一把尺**：配件會改變出法 0／19 件（門檻每件 ≥8%），數值調不出來，留下一版。
+- 畫面（`dev/v7/ui/PLAN.md`、`RULINGS.md`、`BUILD.md`）：他那格三張色背並排＋打開一張牌時色背下面寫結果（同色／剋 −N／不一定…）、手牌兩行全名小標、休息中的牌壓暗掛「休息 N」、結果句「讀對了。」與大場面的章、來客頭像下「主打○○」、「這一輪上場」列＋換／已定、櫃檯到貨小籤、6 星實心格、配件改讀 `E.relicInfo`、撞主修出換主修的單子、開局帶一件面板、規則卡六行下面補一句、老闆講一次色背、試玩面板「v7」一段（只在預覽站；可切休息 2／3 手）。新字都在 `C.v7.ui`；店主鎖定的句子沒動（`lint-copy` 逐字比對過）。
+- 主要檔案：`game-lab/{engine.js,content.js,sim.mjs,ui.js,duel.js,duel.css,style.css,shop.css,econ.js,econ.css,stalls.js,fx.js,recap.js,cardinfo.js,index.html}`（`?v=` 111 → 116）、`game-lab/test/engine.test.mjs`（#43–#58）、`game-lab/tests/{e2e-v7.mjs,e2e-v7-run.mjs,e2e-lib.mjs}`、`game-lab/tools/{check-content.mjs,lint-copy.mjs}`、`game-lab/LINES-REVIEW.md`、`game-lab/dev/v7/**`。
+- 驗證（`dev/v7/ui/VERIFY.md`）：engine.test 3,078,060 過／0、tutorial 505,169／0、chars／crowd／hit／shop 全過、check-content、lint-copy、T8（n=60 與 n=200）；e2e 兩個尺寸（390×664、375×548）共 25 支全綠（e2e-v7 78／78）；整趟自動走（真的點擊）12／12、142 手色背全對、console 錯誤 0；引擎抽查 2,008 場（他出的顏色不在色背上的只有封色角落 51 手 0.63%）；正式站保護（dipvinyl.tw 沒有試玩面板）。驗證抓到並修掉兩條 375×548 結果框的錯。主線驗收再修兩處（休息那句動詞統一、唱片資訊星數跟包包同版本）並抽查「主打色」1,800 場無偏差。
+- **照實記**：SPEC 寫的四方對抗審查因額度沒跑，改機械式抽查。等店主定的事：SPEC §5 五題、休息 2 或 3 手、碳纖維刷與櫃檯的改法、新句；下一版候選：接歌、王牌 B 面、上場 5＋N 張（側袋）、切磋開 v7、封色角落補一句。
+- 預覽：https://claude-v7-fun.dip-vinyl-shop.pages.dev/game-lab/ 。合正式站前要先 merge `origin/main`；main 若動到 game-lab，T8 的基準要重釘。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-185、rw-186 上線（56 張，r103）＋經典度≥4 全線小結
 
 - 前一個工作階段中途停掉、未推上來，本工作階段從卡單重做。

@@ -144,7 +144,7 @@
     var chk = function () {
       if (moved || !b || !b.isConnected) return;
       var r = b.getBoundingClientRect(), st = null; try { st = H.stageRect(); } catch (_) {}
-      if (st && (r.left < st.left - 1 || r.right > st.right + 1 || r.top < st.top - 1)) { moved = true; try { H.unsay('o'); H.toast(text, 'keep long'); } catch (e) { console.error(e); } }
+      if (st && (r.left < st.left - 1 || r.right > st.right + 1 || r.top < st.top - 1)) { moved = true; try { H.unsay('o'); H.toast(text, 'keep long say'); } catch (e) { console.error(e); } }
     };
     if (W.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(chk); }); else setTimeout(chk, 32);
     [250, 700, 1400].forEach(function (t) { setTimeout(chk, t); });

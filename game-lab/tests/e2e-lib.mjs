@@ -151,6 +151,7 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
       s: window.__lab && window.__lab.screen(), sheet: (document.querySelector('#panel > .lb-sheet') || {}).className || '',
       arming: !!document.querySelector('#panel > .lb-sheet.arming, .lb-dq .menu.arming'),
       menu: document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt').length, choice: !!document.querySelector('.lb-dq .nx.on.choice'),
+      next: !/[?&]fast=1/.test(location.search) && !!document.querySelector('.lb-dq .nx.on:not(.choice)'),   // 12-10 店主試玩回饋六：不加速＝對白不自己走，▼ 亮了要點（?fast=1 照舊自己走，不點）
       ec: !!document.querySelector('.ec-drawer [data-a=tog]'), run: !!(window.__lab && window.__lab.run),
       picked: !!(window.__lab && window.__lab.run && window.__lab.run.shop && window.__lab.run.shop.bargainPicked)
     }));
@@ -181,16 +182,24 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
       await jsClick(page, `.lb-dq .lb-dqopt[data-i="${pick}"]`); page._clicks++; await sleep(250); continue;
     }
     if (st.choice && st.s === 'scene') { await jsClick(page, '.lb-dq'); page._clicks++; await sleep(150); continue; }
+    if (st.next && st.s === 'scene') { await jsClick(page, '.lb-dq'); await sleep(120); continue; }
     await sleep(80);
   }
   return false;
 }
 // 頁面裡直接做一份 v5 存檔（engine.newRun；非序章的 run 先挑好特價箱，不然來客一進去就先開特價區），重新整理後從標題「繼續試煉」
 //   o.idx：第 1 輪的第幾位（0 起；pos＝idx＋1）；o.pos：直接跳到第 pos 位（engine.jumpTo：那一輪的面孔、商店補貨）；o.hp／maxHp／atk／def／level：帶著走的數字
+//   o.v7（dev/v7；engine v7Parse）：沒給＝'0'＝這一趟沒有 v7 快照＝舊規則、舊畫面。這裡直接叫 E.newRun、不經過畫面的 createRun，網址的 ?v7=0 管不到它；
+//     既有的 e2e 都是照舊規則寫的（上場五張從第 16 位、沒有休息、舊的對決畫面…），所以預設種舊規則的一趟，v7 的一趟要明說：
+//     '1'／true＝照 content C.v7；'all'；'a1,b2'＝只開列出的。v7 的畫面在 tests/e2e-v7.mjs 測。
+//   o.runNo（預設 1）、o.aceId（指定帶哪一張王牌，例：調暗燈光那張）：v7 的測項用
 export async function seedRun(page, o = {}) {
   await page.evaluate(o => {
     const E = window.DipLabEngine, C = window.DipLabContent;
-    const r = E.newRun(C, { seedKey: o.seedKey || '20261106', runNo: 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] });
+    const nro = { seedKey: o.seedKey || '20261106', runNo: o.runNo || 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] };
+    nro.v7 = o.v7 == null || o.v7 === '0' || o.v7 === 0 ? false : (o.v7 === '1' || o.v7 === 1 ? true : o.v7);
+    const r = E.newRun(C, nro);
+    if (o.aceId) r.aceId = o.aceId;
     r.tut = o.tut == null ? false : o.tut;
     if (o.bargain !== false) { const ch = E.bargainPolicy(r, C); if (ch) E.choose(r, C, ch); }
     if (o.pos != null) E.jumpTo(r, C, o.pos);
@@ -239,6 +248,34 @@ export async function advanceUntil(page, fn, arg, ms = 30000) {
     await sleep(150);
   }
   return false;
+}
+// 打完的大章停住等點（12-10 店主試玩回饋六；duel.js stampHold）：章出來、停住了（.kost.on.wait）就點盤面一下；險勝章後老闆補一句＝再停一次、再點一下。
+//   沒停住（自動換手開著、?fast=1、自動打）＝不用點，回 0。回傳點了幾下
+export async function passStamp(page, ms = 6000) {
+  let n = 0;
+  for (let k = 0; k < 3; k++) {
+    const on = await page.waitForFunction(() => !!document.querySelector('.dl .kost.on.wait'), null, { timeout: k ? 900 : ms }).then(() => true, () => false);
+    if (!on) break;
+    await sleep(650);                                   // 停住後 500 ms 內的點不算（HOLD_GUARD）
+    const p = await hitPoint(page, '.dl .dl-e .nmrow');
+    if (p) await page.touchscreen.tap(p.x, p.y); else await page.keyboard.press('Enter');
+    n++;
+    await sleep(250);
+  }
+  return n;
+}
+// 舞台上等玩家點的泡泡（12-10 回饋六；真人玩才有 .ds-say.wait，?fast=1 與自動遊玩照舊計時收）：等它出來、過了防誤觸的 600 ms、點它一下。
+// 回傳有沒有點到（沒出來＝false，不算錯：fast 的那幾條路本來就沒有）
+export async function tapSay(page, sel = '.ds-say.wait', ms = 6000) {
+  const on = await page.waitForFunction(s => !!document.querySelector(s), sel, { timeout: ms }).then(() => true, () => false);
+  if (!on) return false;
+  await sleep(700);
+  const p = await page.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, cls: e.className, tx: e.textContent.slice(0, 20), w: r.width, h: r.height, top: (document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) || {}).className }; }, sel);
+  if (!p) return false;
+  if (process.env.LAB_DEBUG_SAY) console.log('  tapSay', JSON.stringify(p));
+  await page.touchscreen.tap(p.x, p.y);
+  await sleep(200);
+  return true;
 }
 // 引擎直接結算 n 手（v4 策略的簽名是 (duel, R, mem, content)）
 export async function resolveHands(page, n, policy = 'thoughtful') {

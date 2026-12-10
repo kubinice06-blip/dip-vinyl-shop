@@ -71,7 +71,7 @@
     if (!F) return [];
     const cardOf = typeof ctx.cardOf === 'function' ? ctx.cardOf : () => null;
     return (Array.isArray(log) ? log : []).filter(L => L && typeof L === 'object' && L.pAttr && L.eAttr && (ctx.shown == null || L.n <= ctx.shown)).map(L => {
-      const c = clashOf(L, ctx.hintLines), ct = F.clashText(c, ctx.T, ctx.hints, 'apex' in c ? ctx.U : undefined);
+      const c = clashOf(L, ctx.hintLines), ct = F.clashText(c, ctx.T, ctx.hints, 'apex' in c ? ctx.U : undefined, ctx.o);   // ctx.o＝v7 的場 { v7: true }（結果框的字同一套；沒給＝舊算法）
       const hx = c.hint ? F.hintOf(ctx.hints, c.hint, ctx.hintLines) : null;
       return { n: L.n, L, ct, hint: hx && hx.text ? hx.text : '',
         e: { card: L.eId ? cardOf(L.eId) : null, attr: L.eAttr, star: L.eStar, ace: !!L.eAce },
