@@ -423,8 +423,14 @@
       ms = Math.max(ms || 1500, readMs(text)) * baseSpeed();
       const tagOff = id === 'f' && S.tagged;
       if (tagOff) stg('untag', 'f');
-      stg('say', id, text, { ms, lift: 7 });
-      if (tagOff && !keepOff) later(() => { if (S.tagged) stg('tag', 'f', enemy.name || '他', 'e', 'L'); }, ms + 80);
+      // 12-10 店主試玩回饋六：真玩家＝泡泡等點（外殼 stage.tapSay → .ds-say.wait，不計時）。名牌等泡泡不見了（被點掉、被換掉）才掛回去；計時的泡泡照舊到時掛回去
+      //   掛回去之前先看他是不是又在講下一句（上一句被點掉的同一下、或被下一句換掉時，名牌不能蓋到新的泡泡上）
+      const retag = () => { if (S.tagged && !S.destroyed && !(S.fSayEl && S.fSayEl.isConnected)) stg('tag', 'f', enemy.name || '他', 'e', 'L'); };
+      let waits = false;
+      const el = stg('say', id, text, { ms, lift: 7, onClose: () => { if (waits && tagOff && !keepOff) later(retag, 80); } });
+      waits = !!(el && el.classList && el.classList.contains('wait'));
+      if (id === 'f') S.fSayEl = waits ? el : null;
+      if (tagOff && !keepOff && !waits) later(retag, ms + 80);
     }
     function pickLine(keys) {
       for (const key of keys) {
@@ -948,7 +954,10 @@
     const encLineOf = v => v && v.enc && typeof E.encoreLine === 'function' ? E.encoreLine(content, Object.assign({}, v.enc, { n: encNum(v.enc.give) }), { ace: v.enc.mode === 'ace' }) : '';
     // 7 星王牌這次丟出去是幾星（翻面回來的＝view.aceStar 6；沒有翻面＝封面那軸的星）
     const aceStarOf = (v, c, a) => v && v.aceStar != null && a === aceAx(v) ? v.aceStar : starOf(c, a);
-    // 變淡的王牌格點一下：上面一行說明（跟按住發燒配件同一個小框；2.6 秒收）
+    // 小說明框（發燒配件、屬性幾星、變淡的王牌格）幾時收（12-10 回饋六）：真人玩＝不計時，留到下一次點畫面（onClick 那一行本來就會收）；
+    // ?fast=1 與自動遊玩照舊計時收（沒有人會去點）
+    const popHold = ms => { clearTimeout(S.popT); S.popT = 0; if (S.auto || FAST) S.popT = later(() => { els.pop.hidden = true; }, ms); };
+    // 變淡的王牌格點一下：上面一行說明（跟按住發燒配件同一個小框；真人玩留到下一次點）
     function encTip(tl) {
       const t = encLineOf(S.v); if (!t || !tl) return false;
       els.pop.innerHTML = esc(t);
@@ -956,7 +965,7 @@
       const br = tl.getBoundingClientRect(), rr = root.getBoundingClientRect();
       els.pop.style.left = Math.max(8, Math.min(rr.width - els.pop.offsetWidth - 8, br.left - rr.left + br.width / 2 - els.pop.offsetWidth / 2)) + 'px';
       els.pop.style.top = Math.max(4, br.top - rr.top - els.pop.offsetHeight - 6) + 'px';
-      clearTimeout(S.popT); S.popT = later(() => { els.pop.hidden = true; }, 2600);
+      popHold(2600);
       emit('encTip', t);
       return true;
     }
@@ -1611,7 +1620,7 @@
       const br = btn.getBoundingClientRect(), rr = root.getBoundingClientRect();
       els.pop.style.left = Math.max(8, Math.min(rr.width - els.pop.offsetWidth - 8, br.left - rr.left + br.width / 2 - els.pop.offsetWidth / 2)) + 'px';
       els.pop.style.top = Math.max(4, br.top - rr.top - els.pop.offsetHeight - 6) + 'px';
-      clearTimeout(S.popT); S.popT = later(() => { els.pop.hidden = true; }, 1600);
+      popHold(1600);
       return true;
     }
     // 牌桌小抄（店主 11-12）：點相剋圖打開、再點一下（哪裡都行）收起；別處那一下照常有作用（點手牌照樣打開那張）
@@ -1637,7 +1646,7 @@
       const br = btn.getBoundingClientRect(), rr = root.getBoundingClientRect();
       els.pop.style.left = Math.max(8, Math.min(rr.width - 230, br.left - rr.left - 8)) + 'px';
       els.pop.style.top = Math.max(4, br.top - rr.top - els.pop.offsetHeight - 6) + 'px';
-      clearTimeout(S.popT); S.popT = later(() => { els.pop.hidden = true; }, 2600);
+      popHold(2600);
     }
     // 唱片資訊：手牌封面長按（疊著、打開都可以）；牌桌上兩張（揭曉後）點一下（停住等點時＝繼續，要按住）；上一手小列點一下或長按（12-10 回饋三；11-17～12-09 點一下是上一手詳情）；他蓋著的封套不給看
     //   小列：開這顆按鈕畫出來時的那一手（lpData），不是當下的 S.lpd——長按跨過 t=2060 換手時，x 已是被重建掉的舊按鈕，開的仍是手指按下去那張
@@ -1932,6 +1941,20 @@
         emit('waitTap', true);
       });
     }
+    // 打完的大章停住等點（12-10 店主試玩回饋六）：他打完說的那一句、大章上的字不用讀秒收掉——跟揭曉後停住同一種等法（S.hold.tap：點盤面、點舞台、Enter 都算；HOLD_GUARD 內的點不算）。
+    //   大章底下多一行「點一下繼續 ▼」（.kost.wait .tap）。只有 holdOn()（真玩家、自動換手關著）才停
+    function stampHold() {
+      return new Promise(res => {
+        if (S.destroyed) return res();
+        const k = els.kost;
+        if (!k.querySelector('.tap')) { const tp = document.createElement('p'); tp.className = 'tap'; tp.innerHTML = `${esc(T('tapOn'))} <i aria-hidden="true">▼</i>`; k.appendChild(tp); }
+        k.classList.add('wait');
+        const h = { at: performance.now(), tap: true, end: true, done: null };
+        h.done = () => { if (S.hold !== h) return; S.hold = null; k.classList.remove('wait'); log('hold:endgo'); res(); };
+        S.hold = h;
+        log('hold:end');
+      });
+    }
     function bigStamp(text, cls, sub, chip) {
       const k = els.kost;
       k.className = 'kost on ' + (cls || '');
@@ -2187,7 +2210,15 @@
       // 比聲望條的大章有兩行要看：至少 3 秒（R-05c）；他打完說的那句也要看得完（真實時間）
       const endMs = result.by === 'rounds' || result.by === 'pile' ? 3000 : 1500;
       // tx.holdMs（第 A 波 4：險勝章後老闆補一句）：大章至少停這麼久（照速度縮）
-      await wait(Math.max(endMs, (endLine && !FAST && !S.auto) ? (readMs(endLine) - 300) * S.speed : 0, (tx && tx.holdMs) | 0));
+      // tx.after（險勝章後老闆補一句；ui.js endStamp）：讀秒時在 tx.afterAt 毫秒說；停住等點時＝點了第一下才換老闆說、再點一下才走（他那一句不會被計時器換掉）
+      const after = () => { if (S.destroyed || !tx || typeof tx.after !== 'function') return; try { tx.after(); } catch (e) { console.error(e); } };
+      if (holdOn()) {
+        await stampHold();
+        if (!S.destroyed && tx && typeof tx.after === 'function') { after(); await stampHold(); }
+      } else {
+        if (tx && typeof tx.after === 'function') later(after, (tx.afterAt | 0) / (S.speed || 1));
+        await wait(Math.max(endMs, (endLine && !FAST && !S.auto) ? (readMs(endLine) - 300) * S.speed : 0, (tx && tx.holdMs) | 0));
+      }
       if (S.destroyed) return;
       if (typeof hooks.beforeEnd === 'function') { try { await hooks.beforeEnd(result); } catch (e) { console.error(e); } }
       if (S.destroyed) return;

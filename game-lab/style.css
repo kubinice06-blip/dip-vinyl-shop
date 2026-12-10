@@ -148,6 +148,9 @@ small{font-size:inherit;}
 .lb-sheet.tutintro .say .nm{position:absolute;left:10px;top:-2px;transform:translateY(-50%);background:#111;color:#fff;border:2px solid #fff;font-size:12px;font-weight:700;padding:0 9px;line-height:20px;letter-spacing:.1em;}
 .lb-sheet.tutintro .say .tx{display:block;min-height:3.2em;word-break:normal;line-break:strict;}
 .lb-sheet.tutintro .say .sg{display:inline-block;}   /* 一段（到標點為止）不拆開，只在標點後面換行 */   /* 先留兩行的高：面板照第一句量，後面兩行的句子才不會撐出捲軸 */
+/* 句子裡的「冷門」「經典」「硬蕊」上屬性色（12-10 店主試玩回饋四）：黑底用亮一階的三色（＝對決色背的 --bc2），跟三張底下的小標同一個色相 */
+.lb-sheet.tutintro .say .tx b{font-weight:900;}
+.lb-sheet.tutintro .say .tx b.c{color:#7fb0ee;} .lb-sheet.tutintro .say .tx b.o{color:#b99be0;} .lb-sheet.tutintro .say .tx b.h{color:#ff8a94;}
 .lb-sheet.tutintro .say .nx{position:absolute;right:8px;bottom:2px;font-size:11px;animation:lbBlink 1s steps(1,end) infinite;}
 @keyframes lbBlink{0%,100%{opacity:1;}50%{opacity:0;}}
 /* 包包條（點一格＝唱片資訊：B06） */

@@ -12,6 +12,7 @@
  *       full／reward 有矮螢幕規則（從牆頂往下裁到 minH，再不夠才降倍率）；prefers-reduced-motion＝150 ms 淡入淡出
  *   Stage.put(id, spot | [x,y,outside], sprite?) ; walk(id, spots[], speed?) → Promise ; hide(id,on) ; sil(id,on) ; sprite(id,spr)
  *   Stage.say(id, text, { tone:'owner'|null, ms = 2600 })   ms 0＝不自動收；text 空＝收掉
+ *   Stage.tapSay = fn(id, text, o) → true＝這一句不計時、等玩家點才收（.ds-say.wait；12-10 店主試玩回饋六；ui.js 給：真玩家＝true，自動遊玩與 ?fast=1＝false）
  *   Stage.pose(id, 'atk'|'hurt'|'ko'|'warn'|'dig'|'busy'|'sit'|null, ms?)
  *   Stage.emote(id, 'anger'|'record'|'note'|'excl'|'sweat'|'tea'|null, ms?)   頭上像素小圖示（不用 emoji）
  *   Stage.door('open'|'swing'|'close') ; Stage.play(on) ; Stage.setNow(cardId|null) ; nowKey()（第 I 波：櫃檯唱盤封面＝正在放的那張） ; Stage.flash(color='#fff', ms=160)（只閃舞台；減少動態不閃） ; Stage.dim(k)
@@ -814,7 +815,15 @@
       sprite: function (id, spr) { shop.sprite(id, spr); return stage; },
       has: function (id) { return shop.has(id); },
       pos: function (id) { return shop.pos(id); },
-      say: function (id, text, o) { return shop.say(id, text, o); },
+      // 12-10 店主試玩回饋六：外殼給 stage.tapSay（回 true＝這一句要等玩家點才收）時，計時的台詞泡泡（不是聊天泡泡、ms 不是 0）改成等點（shop.js o.wait）。
+      //   沒給 tapSay（測試頁、模型頁）＝照舊計時
+      say: function (id, text, o) {
+        if (text && !(o && (o.chat || o.wait || o.ms === 0)) && typeof stage.tapSay === 'function') {
+          var w = false; try { w = !!stage.tapSay(id, text, o || {}); } catch (e) { console.error(e); }
+          if (w) o = Object.assign({}, o || {}, { wait: true });
+        }
+        return shop.say(id, text, o);
+      },
       pose: function (id, name, ms) {
         if (ms == null && (name === 'atk' || name === 'hurt')) ms = 200;
         shop.pose(id, name, ms);

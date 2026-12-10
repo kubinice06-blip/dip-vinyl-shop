@@ -151,6 +151,7 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
       s: window.__lab && window.__lab.screen(), sheet: (document.querySelector('#panel > .lb-sheet') || {}).className || '',
       arming: !!document.querySelector('#panel > .lb-sheet.arming, .lb-dq .menu.arming'),
       menu: document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt').length, choice: !!document.querySelector('.lb-dq .nx.on.choice'),
+      next: !/[?&]fast=1/.test(location.search) && !!document.querySelector('.lb-dq .nx.on:not(.choice)'),   // 12-10 店主試玩回饋六：不加速＝對白不自己走，▼ 亮了要點（?fast=1 照舊自己走，不點）
       ec: !!document.querySelector('.ec-drawer [data-a=tog]'), run: !!(window.__lab && window.__lab.run),
       picked: !!(window.__lab && window.__lab.run && window.__lab.run.shop && window.__lab.run.shop.bargainPicked)
     }));
@@ -181,6 +182,7 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
       await jsClick(page, `.lb-dq .lb-dqopt[data-i="${pick}"]`); page._clicks++; await sleep(250); continue;
     }
     if (st.choice && st.s === 'scene') { await jsClick(page, '.lb-dq'); page._clicks++; await sleep(150); continue; }
+    if (st.next && st.s === 'scene') { await jsClick(page, '.lb-dq'); await sleep(120); continue; }
     await sleep(80);
   }
   return false;
@@ -246,6 +248,33 @@ export async function advanceUntil(page, fn, arg, ms = 30000) {
     await sleep(150);
   }
   return false;
+}
+// 打完的大章停住等點（12-10 店主試玩回饋六；duel.js stampHold）：章出來、停住了（.kost.on.wait）就點盤面一下；險勝章後老闆補一句＝再停一次、再點一下。
+//   沒停住（自動換手開著、?fast=1、自動打）＝不用點，回 0。回傳點了幾下
+export async function passStamp(page, ms = 6000) {
+  let n = 0;
+  for (let k = 0; k < 3; k++) {
+    const on = await page.waitForFunction(() => !!document.querySelector('.dl .kost.on.wait'), null, { timeout: k ? 900 : ms }).then(() => true, () => false);
+    if (!on) break;
+    await sleep(650);                                   // 停住後 500 ms 內的點不算（HOLD_GUARD）
+    const p = await hitPoint(page, '.dl .dl-e .nmrow');
+    if (p) await page.touchscreen.tap(p.x, p.y); else await page.keyboard.press('Enter');
+    n++;
+    await sleep(250);
+  }
+  return n;
+}
+// 舞台上等玩家點的泡泡（12-10 回饋六；真人玩才有 .ds-say.wait，?fast=1 與自動遊玩照舊計時收）：等它出來、過了防誤觸的 600 ms、點它一下。
+// 回傳有沒有點到（沒出來＝false，不算錯：fast 的那幾條路本來就沒有）
+export async function tapSay(page, sel = '.ds-say.wait', ms = 6000) {
+  const on = await page.waitForFunction(s => !!document.querySelector(s), sel, { timeout: ms }).then(() => true, () => false);
+  if (!on) return false;
+  await sleep(700);
+  const p = await page.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
+  if (!p) return false;
+  await page.touchscreen.tap(p.x, p.y);
+  await sleep(200);
+  return true;
 }
 // 引擎直接結算 n 手（v4 策略的簽名是 (duel, R, mem, content)）
 export async function resolveHands(page, n, policy = 'thoughtful') {

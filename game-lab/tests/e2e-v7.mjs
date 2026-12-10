@@ -58,7 +58,7 @@
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot, marketOpen, prologueToDuel, answerBargain, URL0 } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, lootReady, passLoot, tapReady, tapHot, marketOpen, prologueToDuel, answerBargain, tapSay, passStamp, URL0 } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.V7_ONLY || '').split(',').filter(Boolean);
@@ -1682,6 +1682,11 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
     try {
       const ok = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 40, maxHp: 40 }, seen: { v7backs: false } });
+      // 12-10 回饋六：客人開場白等玩家點了才收，老闆這一句排在它後面（真人玩不再 2.6 秒蓋過去）→ 先確認它還沒出、點掉客人那一句
+      const gOn = await page.waitForSelector('.ds-say.wait:not(.owner)', { timeout: 9000 }).then(() => true, () => false);
+      await sleep(3000);
+      const early = await C(page, () => document.querySelectorAll('.ds-say.owner.v7s').length);
+      const gTap = gOn && await tapSay(page, '.ds-say.wait:not(.owner)', 2000);
       const sayOn = await page.waitForSelector('.ds-say.owner.v7s', { timeout: 9000 }).then(() => true, () => false);
       await sleep(400);
       const look = () => C(page, () => {
@@ -1726,7 +1731,7 @@ async function runSize(browser, w, h) {
       await sleep(5200);
       const d2 = await look();
       const pos2 = await C(page, () => window.__lab.run.idx + 1 + ((window.__lab.run.round || 1) - 1) * 5);
-      const sayOk = ok && sayOn && !!a.say && a.say.tx === a.want && /(^|\s)owner(\s|$)/.test(a.say.cls) && a.say.z === '7' && a.own.mid && a.own.right && a.own.left && a.say.box.x >= 0 && a.say.box.r <= a.say.vw + 0.05 && a.say.box.y >= 0 && a.say.fs >= 11 && !a.others.length && !a.tip && a.tags.every(t => +t.z < 7);
+      const sayOk = ok && gOn && early === 0 && gTap && sayOn && !!a.say && a.say.tx === a.want && /(^|\s)owner(\s|$)/.test(a.say.cls) && a.say.z === '7' && a.own.mid && a.own.right && a.own.left && a.say.box.x >= 0 && a.say.box.r <= a.say.vw + 0.05 && a.say.box.y >= 0 && a.say.fs >= 11 && !a.others.length && !a.tip && a.tags.every(t => +t.z < 7);
       const ptOk = a.pt && !!a.bf && a.bf.bw === '2px' && a.bf.bc === 'rgb(240, 199, 94)' && a.bf.an === 'dlBlink' && a.bf.it === '3' && a.bf.du === '1.2s' && a.bf.pe === 'none' && a2.pt && !!a2.say && !a2.seen;
       const openOk = b.open != null && !!b.say && b.pt && !b.seen;
       const rmOk = rm.pt && !!rm.bf && rm.bf.an === 'none' && rm.bf.bw === '2px' && !!rm.say;
@@ -1755,7 +1760,7 @@ async function runSize(browser, w, h) {
       const perr = errs(p2.page).length;
       await p2.ctx.close();
       record('V16', size, sayOk && ptOk && openOk && rmOk && thrownOk && nextOk && offOk && pro.ok && !errs(page).length && !perr,
-        `第 7 位（還沒聽過）：客人開場白之後老闆泡泡 ${sayOn}「${a.say && a.say.tx}」＝ownerBacks ${!!a.say && a.say.tx === a.want}、class「${a.say && a.say.cls}」z ${a.say && a.say.z}（名牌 z ${J(a.tags.map(t => t.z))}）、${a.say && J([a.say.box.x, a.say.box.y, a.say.box.w, a.say.box.h])}、${a.say && a.say.fs}px、中心／左緣／右緣點到的是它自己 ${J(a.own)}、這時沒有別的泡泡與小提示 ${!a.others.length && !a.tip} ${sayOk}；` +
+        `第 7 位（還沒聽過）：客人開場白等點 ${gOn}（3 秒不點、老闆那句 ${early} 個）、點掉 ${gTap} 之後老闆泡泡 ${sayOn}「${a.say && a.say.tx}」＝ownerBacks ${!!a.say && a.say.tx === a.want}、class「${a.say && a.say.cls}」z ${a.say && a.say.z}（名牌 z ${J(a.tags.map(t => t.z))}）、${a.say && J([a.say.box.x, a.say.box.y, a.say.box.w, a.say.box.h])}、${a.say && a.say.fs}px、中心／左緣／右緣點到的是它自己 ${J(a.own)}、這時沒有別的泡泡與小提示 ${!a.others.length && !a.tip} ${sayOk}；` +
         `色背金框 .v7bk.pt ${a.pt}：::before 框 ${a.bf && a.bf.bw} ${a.bf && a.bf.bc}、${a.bf && a.bf.an} ${a.bf && a.bf.du}×${a.bf && a.bf.it}、不吃點擊 ${a.bf && a.bf.pe}；色背 ${a.bk && J([a.bk.x, a.bk.y, a.bk.w, a.bk.h])}（他那格 ${a.slot && J([a.slot.x, a.slot.y, a.slot.w, a.slot.h])} overflow ${a.slotOv}）；4.2 秒後泡泡與框都還在、還沒記 seen ${a2.pt && !!a2.say && !a2.seen} ${ptOk}；` +
         `打開一張（${b.open}）→ 泡泡與框都在 ${openOk}；減少動態 → 框照有（${rm.bf && rm.bf.bw}）、不閃（${rm.bf && rm.bf.an}） ${rmOk}；丟第一手 → 泡泡 ${!!c.say}、框 ${c.pt}、save.seen.v7backs ${c.seen}（點繼續之後一樣沒有 ${!c2.say && !c2.pt}） ${thrownOk}；` +
         `下一場（第 ${pos2} 位、有色背 ${!!d2.bk}）等 5.2 秒：泡泡 ${!!d2.say}、框 ${d2.pt} ${nextOk}；舊規則的一趟（v7 全關、還沒聽過）：.v7s ${off.say}、金框 ${off.pt}、seen ${off.seen}、老闆泡泡的 z-index ${off.z}（加 .v7s 才是 ${off.z7}） ${offOk}；` +

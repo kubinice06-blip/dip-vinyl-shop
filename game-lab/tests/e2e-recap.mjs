@@ -12,7 +12,7 @@
 //      ✕ 關掉、Esc 關掉；打開的手牌照樣打開
 //   R8 這場紀錄：頂欄「紀錄」第 1 手揭曉前沒有、揭曉後才有；列數＝已揭曉手數；揭曉前（出牌後 150 ms）打開不含這一手；每列扣分＝log toE／toP；點一列＝那手詳情
 //   R10 版面：詳情、紀錄不捲（.rc-bd 不溢出）、面板在畫面裡、列 ≥44 高、按鈕命中區 ≥40；頂欄名字不被「紀錄」擠到截斷；⏸ 選單不捲
-//   R5 最後一手也停：KO 那手停住時沒有大章、'over' 沒發；點了才出大章、duelLab.ended 有值
+//   R5 最後一手也停：KO 那手停住時沒有大章、'over' 沒發；點了才出大章；大章也停住等點（12-10 店主試玩回饋六），再點一下 duelLab.ended 才有值
 //   R3 ⏸「揭曉後自動換手」：預設關、點了變開、存進存檔（localStorage）；開＝一般手約 2 秒自己換手、不停；停住中打開＝關選單就放行；關回去又會停
 //   R4 相容：?fast=1、autoplay、duelLab 預設（沒給 hold）都不停
 //   R9 結算（真的一趟：種存檔 autoNext:false）：對決中停住、紀錄 2 列；R11 第 3 手重新整理：小列＝第 2 手、紀錄 2 列跟重整前一字不差；
@@ -21,7 +21,7 @@
 // 只跑一次（390x664）：R7 不洩漏（半指、不露那手：面板只有 clashText 的字，不露那手沒有「唬」「照實」「看穿」、沒有籤；不寫他藏起來的計畫色）
 // 每一項印 PASS／FAIL；任何 FAIL → exit 1。LAB_SHOTS＝目錄 → 另存截圖（deviceScaleFactor 2）：揭曉後停住、上一手詳情、這場紀錄、結算畫面的紀錄
 import fs from 'fs';
-import { launch, newPage, record, results, sleep, hitPoint, openTitle, seededContinue, waitScreen, duelReady, jsClick, advanceUntil, longPress, URL0 } from './e2e-lib.mjs';
+import { launch, newPage, record, results, sleep, hitPoint, openTitle, seededContinue, waitScreen, duelReady, jsClick, advanceUntil, longPress, passStamp, URL0 } from './e2e-lib.mjs';
 
 const SIZES = (process.env.LAB_SIZES || '390x664,375x548').split(',').filter(Boolean).map(s => s.split('x').map(Number));
 const SHOTS = process.env.LAB_SHOTS ? process.env.LAB_SHOTS.replace(/\/+$/, '') + '/' : null;
@@ -360,9 +360,13 @@ async function runSize(browser, w, h) {
       await tapSel(page, '.dl .dl-e .nmrow');
       const okK = await page.waitForFunction(() => !!document.querySelector('.dl .kost.on'), null, { timeout: 4000 }).then(() => true, () => false);
       const ms = Date.now() - t0;
+      // 12-10 店主試玩回饋六：大章也停住等點（他打完那一句不用讀秒收掉）——2 秒後還沒打完；再點一下才往下
+      await sleep(2000);
+      const S2 = await page.evaluate(() => ({ wait: !!document.querySelector('.dl .kost.on.wait'), ended: !!window.__lab.duelLab.ended, over: window.__ev.filter(e => e[0] === 'over').length }));
+      const taps = await passStamp(page);
       const okE = await page.waitForFunction(() => !!window.__lab.duelLab.ended, null, { timeout: 15000 }).then(() => true, () => false);
-      const ok = okW && !S.kost && S.over === 0 && !S.ended && S.hold === 'tap' && okK && okE;
-      record('R5', size, ok, `KO 那手停住 ${okW}：2 秒後大章 ${S.kost}、over ${S.over}、ended ${!!S.ended}；點了 ${ms} ms 出大章 ${okK}、打完 ${okE}`);
+      const ok = okW && !S.kost && S.over === 0 && !S.ended && S.hold === 'tap' && okK && S2.wait && !S2.ended && S2.over === 1 && taps === 1 && okE;
+      record('R5', size, ok, `KO 那手停住 ${okW}：2 秒後大章 ${S.kost}、over ${S.over}、ended ${!!S.ended}；點了 ${ms} ms 出大章 ${okK}；大章停住 ${S2.wait}（2 秒後 over ${S2.over}、ended ${S2.ended}）；再點 ${taps} 下 → 打完 ${okE}`);
     } catch (e) { record('R5', size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -524,6 +528,7 @@ async function runReal(browser, w, h) {
       await sleep(800);
       const kost0 = await page.evaluate(() => !!document.querySelector('.dl .kost.on'));
       await tapSel(page, '.dl .dl-e .nmrow');
+      await passStamp(page);                              // 大章也停住等點（12-10 回饋六）
       const okSc = await waitScreen(page, 'scene', 20000);
       await sleep(600);
       const scLink = await page.evaluate(() => !!document.querySelector('#top [data-a=recap]'));

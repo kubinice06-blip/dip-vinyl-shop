@@ -25,6 +25,8 @@
  *   活店（SPEC-H §5、§11.3，斜俯視才有）：
  *     shop.addHot({ id, follow, rel, action, label, pri, noSparkle, minY, noLabel }) / removeHot(id)：執行期加跟著人走的熱點（不進 layout.hotspots）；
  *       minY＝那個人的腳底 y < minY 時 gone；noLabel＝點到、滑過、reveal 都不浮名牌；hotspots()／hotPoints()／pick()／tap() 照樣看得到
+ *     shop.say(id, text, { wait:true, onTap, onClose })：等點的泡泡（.ds-say.wait；12-10 店主試玩回饋六）——不計時，玩家點一下才收（點泡泡＝收、點別處＝收而且照樣點到底下）；
+ *       onTap(el)＝被玩家點掉；onClose(el)＝這個泡泡不見了（被點掉、被下一句換掉、say(id, null)）。
  *     shop.say(id, text, { chat:true, who, more, quote, src, ms, onTap, onClose })：聊天泡泡（.ds-say.chat）。第一行小字＝who；
  *       只有 more（還有下一句，右下角 ▼）的泡泡吃點擊（點＝onTap；Enter／空白鍵在它有焦點時也是），其他 pointer-events:none（點下去落到底下的封面）；
  *       舞台寬 ≤400 CSS px 時 max-width 150（quote 220），否則 260；quote＝字外加「」、下緣一行 src；夾在舞台框內；
@@ -274,6 +276,37 @@
   function hook(name, fn) { HOOKS[name] = fn; }
 
   // ===================================================================== 掛載（格子版：地下室、台北地圖；本店 dip 走下面的斜俯視版）
+  // 等點的泡泡（12-10 店主試玩回饋六「不要自動跳對話」）：say(id, text, { wait:true })＝不計時（ms 不看），停到玩家點一下才收。
+  //   點泡泡本身＝收掉（那一下不算點舞台）；點別的地方＝也收掉、那一下照樣點到底下的東西（不擋操作；跟來客畫面的老闆提示同一套，店主 11-30）。
+  //   泡泡出現後 WAIT_GUARD 內的點不算（叫出這一句的那一下、手指已經在半路上的那一下不會把它收掉）。▼ 用 ::before 畫，不進 textContent。
+  //   drop()＝把這個泡泡拿掉（各版面自己的 dropMarks；被下一句換掉、say(id, null) 也會走 off 把監聽拿掉）。o.onTap(el)＝被玩家點掉的那一刻
+  var WAIT_GUARD = 600;
+  function waitBubble(m, o, drop) {
+    var el = m.el, t0 = now(), gone = false;
+    el.classList.add('wait'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+    var doc = el.ownerDocument || document;
+    var off = function () { doc.removeEventListener('pointerdown', away, true); doc.removeEventListener('click', away, true); };
+    var close = function () {
+      if (gone) return; gone = true; off(); drop();
+      if (typeof o.onTap === 'function') { try { o.onTap(el); } catch (e) { console.error(e); } }
+    };
+    function away(ev) {
+      if (gone) return off();
+      if (!el.isConnected) { gone = true; return off(); }
+      if (now() - t0 < WAIT_GUARD || (ev && ev.target && el.contains(ev.target))) return;
+      close();
+    }
+    var fire = function (ev) {
+      if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+      if (now() - t0 < WAIT_GUARD) return;
+      close();
+    };
+    el.addEventListener('click', fire);
+    el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') fire(ev); });
+    el.addEventListener('pointerdown', function (ev) { if (ev.stopPropagation) ev.stopPropagation(); });   // 外殼看不到這一下（點泡泡＝收掉，不是點舞台）
+    setTimeout(function () { if (!gone && el.isConnected) { doc.addEventListener('pointerdown', away, true); doc.addEventListener('click', away, true); } }, 0);
+    m.offWait = function () { gone = true; off(); };
+  }
   function mount(host, layout, opts) {
     return (layout && layout.projection === 'oblique34') ? mountOblique(host, layout, opts) : mountGrid(host, layout, opts);
   }
@@ -732,7 +765,7 @@
     // ---------------- DOM 疊層（文字一律 DOM：中文在 5 px 字裡不可能好看）
     var marks = [];   // { el, place(), until?, kind, id? }
     function addMark(m) { marks.push(m); overlay.appendChild(m.el); m.place(); return m; }
-    function dropMarks(f) { marks = marks.filter(function (m) { if (f(m)) { m.el.remove(); return false; } return true; }); }
+    function dropMarks(f) { marks = marks.filter(function (m) { if (f(m)) { m.el.remove(); if (m.offWait) m.offWait(); if (m.onDrop) { try { m.onDrop(m.el); } catch (e) { console.error(e); } } return false; } return true; }); }
     function layoutOverlay() { marks.forEach(function (m) { try { m.place(); } catch (_) {} }); }
     function sideShift(el, px) {
       var w = el.offsetWidth, ow = overlay.clientWidth || vw * scale, left = px - w / 2;
@@ -872,7 +905,9 @@
         if (!text) return null;
         var m = bubbleFor(id, text, o);
         var ms = o.ms == null ? 2600 : o.ms;
-        if (ms) setTimeout(function () { dropMarks(function (x) { return x === m; }); }, ms / spd());
+        if (typeof o.onClose === 'function') m.onDrop = o.onClose;
+        if (o.wait) waitBubble(m, o, function () { dropMarks(function (x) { return x === m; }); });   // 12-10 回饋六：等點、不計時
+        else if (ms) setTimeout(function () { dropMarks(function (x) { return x === m; }); }, ms / spd());
         return m.el;
       },
       tag: function (id, text, side, lr) {
@@ -2112,7 +2147,7 @@
     // m.onDrop：收掉時通知（聊天泡泡的 onClose）；等整個清單換好才叫，回呼裡再 say() 不會被吃掉
     function dropMarks(f) {
       var gone = [];
-      marks = marks.filter(function (m) { if (f(m)) { m.el.remove(); if (m.onDrop) gone.push(m); return false; } return true; });
+      marks = marks.filter(function (m) { if (f(m)) { m.el.remove(); if (m.offWait) m.offWait(); if (m.onDrop) gone.push(m); return false; } return true; });
       gone.forEach(function (m) { try { m.onDrop(m.el); } catch (e) { console.error(e); } });
     }
     function layoutOverlay() { marks.forEach(function (m) { try { m.place(); } catch (_) {} }); }
@@ -2424,7 +2459,8 @@
         if (!text) return null;
         var m = bubbleFor(id, text, o), ms = o.ms == null ? (o.chat ? 0 : 2600) : o.ms;
         if (typeof o.onClose === 'function') m.onDrop = o.onClose;
-        if (ms) setTimeout(function () { dropMarks(function (x) { return x === m; }); }, o.chat ? ms : ms / spd());
+        if (o.wait && !o.chat) waitBubble(m, o, function () { dropMarks(function (x) { return x === m; }); });   // 12-10 回饋六：等點、不計時（聊天泡泡照舊）
+        else if (ms) setTimeout(function () { dropMarks(function (x) { return x === m; }); }, o.chat ? ms : ms / spd());
         return m.el;
       },
       tag: function (id, text, side, lr) {

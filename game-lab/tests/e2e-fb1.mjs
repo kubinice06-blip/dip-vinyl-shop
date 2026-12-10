@@ -13,7 +13,7 @@
 //     F6x 相容：?fast=1 與自動遊玩照舊自己走（旁白、對白框、唱盤前那六句不點也會往下）
 // 每一項印 PASS／FAIL；任何 FAIL → exit 1。
 import fs from 'fs';
-import { launch, newPage, record, results, sleep, hitPoint, jsClick, URL0 } from './e2e-lib.mjs';
+import { launch, newPage, record, results, sleep, hitPoint, jsClick, openTitle, prologueToDuel, waitScreen, seedRun, duelReady, URL0 } from './e2e-lib.mjs';
 
 const SIZES = (process.env.LAB_SIZES || '390x664,375x548').split(',').filter(Boolean).map(s => s.split('x').map(Number));
 const SHOTS = process.env.LAB_SHOTS ? process.env.LAB_SHOTS.replace(/\/+$/, '') + '/' : null;
@@ -29,7 +29,7 @@ const ready = (page, ms = 30000) => page.waitForFunction(() => { const D = windo
 const waiting = (page, ms = 8000) => page.waitForFunction(() => window.DipLabDuel.api().waiting(), null, { timeout: ms }).then(() => true, () => false);
 const playOne = (page, seed = 99) => page.evaluate(s => { const E = window.DipLabEngine, C = window.DipLabContent, d = window.__lab.rawDuel() || window.__lab.duelLab.duel; window.DipLabDuel.api().play(E.policies.thoughtful(d, E.makeRng(s), {}, C)); }, seed);
 async function tapSel(page, sel) { const p = await hitPoint(page, sel); if (!p) return false; await page.touchscreen.tap(p.x, p.y); return true; }
-const dbg = page => page.evaluate(() => { const d = window.DipLabDuel.debug(); return { n: d.n, phase: d.phase, hold: d.hold, busy: d.busy, shown: d.shown, recap: d.recap, open: d.open }; });
+const dbg = page => page.evaluate(() => { const d = window.DipLabDuel.debug(); return { n: d.n, phase: d.phase, hold: d.hold, busy: d.busy, shown: d.shown, recap: d.recap, open: d.open, sel: d.sel ? d.sel.i : null }; });
 const infoOpen = (page, ms = 3000) => page.waitForSelector('#cardInfoMask', { timeout: ms }).then(() => true, () => false);
 const infoCard = page => page.evaluate(() => { const m = document.querySelector('#cardInfoMask'), c = m && m.querySelector('.drawcard'); return m ? { from: m.getAttribute('data-from'), card: c ? c.getAttribute('data-card') : null } : null; });
 async function closeInfo(page) { await page.evaluate(() => { const b = document.querySelector('#ciClose'); if (b) b.click(); }); await page.waitForSelector('#cardInfoMask', { state: 'detached', timeout: 2000 }).catch(() => {}); await sleep(200); }
@@ -70,7 +70,7 @@ async function runF3(browser, w, h) {
         const ok = await infoOpen(page);
         const I = await infoCard(page);
         const panel = !!(await page.$('.dl .dl-rc'));
-        if (ok && side === 'e' && w === 375) await shot(page, 'lastplay-tap-info.png');
+        if (ok && side === 'e' && w === 375) { await sleep(600); await shot(page, 'lastplay-tap-info.png'); }
         if (ok) await closeInfo(page);
         const d1 = await dbg(page), ev = await page.evaluate(() => window.__ev.map(e => e[0] + (e[1] != null ? ':' + e[1] : '')));
         const log1 = await logOf(page);
@@ -133,11 +133,312 @@ async function runF3(browser, w, h) {
   await ctx.close();
 }
 
+// ================================================================== 四＋六（序章那一段：對白框 F6b、唱盤前那六句 F6c、上色 F4）
+const QUIET = 8000;   // 「等 8 秒不點」
+const beatNow = page => page.evaluate(() => ({ s: window.__lab.screen(), beat: window.__lab.beat || null, nx: !!document.querySelector('.lb-dq .nx.on'), choice: !!document.querySelector('.lb-dq .nx.on.choice'), tx: (document.querySelector('.lb-dq .tx') || {}).textContent || '' }));
+const introNow = page => page.evaluate(() => {
+  const s = document.querySelector('.lb-sheet.tutintro'); if (!s) return null;
+  const say = s.querySelector('.say'), tx = say.querySelector('.tx'), nx = say.querySelector('.nx'), R = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+  const sg = [...tx.querySelectorAll('.sg')].map(R), tops = [...new Set(sg.map(r => Math.round(r.t)))], nr = R(nx), sr = R(say);
+  const hit = sg.some(r => r.l < nr.r - 0.5 && r.r > nr.l + 0.5 && r.t < nr.b - 0.5 && r.b > nr.t + 0.5);
+  return { id: s.getAttribute('data-line'), text: tx.textContent, lines: tops.length, hitNx: hit, inBox: sg.every(r => r.l >= sr.l - 0.5 && r.r <= sr.r + 0.5 && r.b <= sr.b + 0.5),
+    words: [...tx.querySelectorAll('b')].map(b => [b.textContent, b.className, getComputedStyle(b).color]), base: getComputedStyle(tx).color,
+    scroll: [s.scrollHeight, s.clientHeight], bottom: Math.round(s.getBoundingClientRect().bottom), vh: innerHeight, sayW: Math.round(sr.r - sr.l) };
+});
+// 黑底（#111）上的對比
+const lum = c => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c) || [0, 0, 0, 0]; const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(+m[1]) + 0.7152 * f(+m[2]) + 0.0722 * f(+m[3]); };
+const contrast = c => (lum(c) + 0.05) / (lum('rgb(17,17,17)') + 0.05);
+async function runPrologue(browser, w, h) {
+  const size = `${w}x${h}`;
+  const { ctx, page } = await newPage(browser, w, h);
+  try {
+    await openTitle(page, QQ(''));
+    await page.click('[data-a=push]');
+    await waitScreen(page, 'scene', 15000);
+    // ---- F6b 劇本對白框：第一句的 ▼ 亮了之後 8 秒不點＝還是同一句；點一下才下一句
+    if (want('F6b')) {
+      await page.waitForFunction(() => !!document.querySelector('.lb-dq .nx.on:not(.choice)'), null, { timeout: 20000 }).catch(() => {});
+      const b0 = await beatNow(page);
+      await sleep(QUIET);
+      const b1 = await beatNow(page);
+      await jsClick(page, '.lb-dq');
+      await page.waitForFunction(id => window.__lab.beat !== id, b0.beat, { timeout: 4000 }).catch(() => {});
+      const b2 = await beatNow(page);
+      const ok = !!b0.beat && b0.nx && !b0.choice && b0.tx.length > 0 && b1.beat === b0.beat && b1.nx && b1.tx === b0.tx && b2.beat !== b0.beat;
+      record('F6b', size, ok, `對白框 ${b0.beat}「${b0.tx.slice(0, 18)}…」▼ ${b0.nx}；${QUIET / 1000} 秒不點 → 還是 ${b1.beat}（▼ ${b1.nx}）；點一下 → ${b2.beat}`);
+    }
+    const okI = await prologueToDuel(page, 'tut', 'hall', { until: 'tutintro' });
+    await sleep(500);
+    // ---- F6c 唱盤前老闆那六句：T1 8 秒不點＝還是 T1；點一下 → T2
+    const I0 = await introNow(page);
+    if (want('F6c')) {
+      await sleep(QUIET);
+      const I1 = await introNow(page);
+      await jsClick(page, '.lb-sheet.tutintro .say'); await sleep(350);
+      const I2 = await introNow(page);
+      const ok = okI && I0 && I0.id === 'T1' && I1 && I1.id === 'T1' && I1.text === I0.text && I2 && I2.id === 'T2';
+      record('F6c', size, ok, `唱盤前 ${I0 && I0.id}「${I0 && I0.text.slice(0, 14)}…」；${QUIET / 1000} 秒不點 → 還是 ${I1 && I1.id}；點一下 → ${I2 && I2.id}`);
+    }
+    // ---- F4 T3–T5 的屬性色、兩行、不擠到 ▼
+    if (want('F4')) {
+      const WANT = { T3: [['冷門', 'o'], ['經典', 'c']], T4: [['經典', 'c'], ['硬蕊', 'h']], T5: [['硬蕊', 'h'], ['冷門', 'o']] };
+      const RGB = { c: 'rgb(127, 176, 238)', o: 'rgb(185, 155, 224)', h: 'rgb(255, 138, 148)' };
+      const w4 = [], seen = [];
+      for (let k = 0; k < 8; k++) {
+        const I = await introNow(page); if (!I) break;
+        if (WANT[I.id]) {
+          if (I.id === 'T3' && w === 375) await shot(page, 'intro-T3-color.png');
+          const got = I.words.map(x => [x[0], x[1]]);
+          if (JSON.stringify(got) !== JSON.stringify(WANT[I.id])) w4.push(`${I.id} 上色 ${short(got)}`);
+          for (const [t, cls, col] of I.words) { if (col !== RGB[cls]) w4.push(`${I.id}「${t}」顏色 ${col}`); if (contrast(col) < 4.5) w4.push(`${I.id}「${t}」對比 ${contrast(col).toFixed(1)}`); if (col === I.base) w4.push(`${I.id}「${t}」跟內文同色`); }
+          if (I.lines > 2) w4.push(`${I.id} 排了 ${I.lines} 行`);
+          if (I.hitNx) w4.push(`${I.id} 擠到 ▼`);
+          if (!I.inBox) w4.push(`${I.id} 字跑出對白框`);
+          if (I.scroll[0] > I.scroll[1] + 1 || I.bottom > I.vh + 1) w4.push(`${I.id} 面板捲動／出畫面 ${short([I.scroll, I.bottom, I.vh])}`);
+          seen.push(`${I.id} ${I.lines} 行（${I.words.map(x => x[0] + '＝' + x[1]).join('、')}；對比 ${I.words.map(x => contrast(x[2]).toFixed(1)).join('／')}）`);
+        }
+        if (I.id === 'T6') break;
+        await sleep(320); await jsClick(page, '.lb-sheet.tutintro .say'); await sleep(250);
+      }
+      if (seen.length !== 3) w4.push('沒走到 T3–T5（' + seen.length + '）');
+      record('F4', size, !w4.length, `${w4.join('；') || 'ok'}；${seen.join('；')}；對白框寬 ${I0 && I0.sayW}`);
+    }
+    if (page._errors.length) record('序章 console', size, false, page._errors.slice(0, 3).join(' | '));
+  } catch (e) { record('F4／F6b／F6c', size, false, 'error ' + (e && e.message)); }
+  await ctx.close();
+}
+
+// ================================================================== 六：開頭旁白 F6a、?fast=1 照舊 F6x
+const veilNow = page => page.evaluate(() => { const v = document.querySelector('.lb-intro'); return v ? { id: v.getAttribute('data-line'), nx: !!v.querySelector('.nx.on'), edit: v.classList.contains('edit') } : null; });
+async function runVeil(browser, w, h) {
+  const size = `${w}x${h}`;
+  if (want('F6a')) {
+    const { ctx, page } = await newPage(browser, w, h);
+    try {
+      await openTitle(page, QQ('&intro=1'));
+      await page.click('[data-a=push]');
+      await page.waitForFunction(() => { const v = document.querySelector('.lb-intro'); return v && v.getAttribute('data-line') === 'I1' && v.querySelector('.nx.on'); }, null, { timeout: 6000 }).catch(() => {});
+      const v0 = await veilNow(page);
+      await sleep(QUIET);
+      const v1 = await veilNow(page);
+      await page.click('.lb-intro');
+      await page.waitForFunction(() => { const v = document.querySelector('.lb-intro'); return !v || v.getAttribute('data-line') !== 'I1' || v.classList.contains('edit'); }, null, { timeout: 4000 }).catch(() => {});
+      const v2 = await veilNow(page);
+      const ok = v0 && v0.id === 'I1' && v0.nx && v1 && v1.id === 'I1' && v1.nx && (!v2 || v2.id !== 'I1' || v2.edit);
+      record('F6a', size, ok, `開頭旁白 ${v0 && v0.id}（▼ ${v0 && v0.nx}）；${QUIET / 1000} 秒不點 → 還是 ${v1 && v1.id}；點一下 → ${v2 ? (v2.edit ? '捏人' : v2.id) : '進店'}`);
+      if (page._errors.length) record('F6a console', size, false, page._errors.slice(0, 3).join(' | '));
+    } catch (e) { record('F6a', size, false, 'error ' + (e && e.message)); }
+    await ctx.close();
+  }
+  if (want('F6x')) {
+    const { ctx, page } = await newPage(browser, w, h);
+    try {
+      // ?fast=1：旁白不點也會往下（照舊）；序章的對白框也自己走（prologueToDuel 在 ?fast=1 不點沒有選項的 ▼，走得到唱盤前＝自己走了）
+      await openTitle(page, QQ('&intro=1&fast=1'));
+      await page.click('[data-a=push]');
+      await page.waitForFunction(() => { const v = document.querySelector('.lb-intro'); return v && v.getAttribute('data-line') === 'I1'; }, null, { timeout: 6000 }).catch(() => {});
+      const t0 = Date.now();
+      const moved = await page.waitForFunction(() => { const v = document.querySelector('.lb-intro'); return !v || v.getAttribute('data-line') !== 'I1' || v.classList.contains('edit'); }, null, { timeout: 6000 }).then(() => true, () => false);
+      const ms1 = Date.now() - t0;
+      await openTitle(page, QQ('&fast=1'));
+      await page.click('[data-a=push]');
+      await waitScreen(page, 'scene', 15000);
+      const b0 = await beatNow(page);
+      const t1 = Date.now();
+      const okI = await prologueToDuel(page, 'tut', 'hall', { until: 'tutintro' });
+      const I0 = await introNow(page);
+      const auto = await page.waitForFunction(() => { const s = document.querySelector('.lb-sheet.tutintro'); return !s || s.getAttribute('data-line') !== 'T1'; }, null, { timeout: 6000 }).then(() => true, () => false);
+      record('F6x', size, moved && okI && !!I0 && auto, `?fast=1：旁白 I1 不點 ${ms1} ms 後自己往下 ${moved}；序章對白（從 ${b0.beat}）不點沒有選項的 ▼ 走到唱盤前 ${okI}（${Date.now() - t1} ms）；唱盤前 T1 不點自己往下 ${auto}`);
+    } catch (e) { record('F6x', size, false, 'error ' + (e && e.message)); }
+    await ctx.close();
+  }
+}
+
+// ================================================================== 六：老闆小提示 F6d、打完的大章 F6f（測試對決，hold:true＝真玩家的停住）
+const tipNow = page => page.evaluate(() => {
+  const b = document.querySelector('#tutTip .tut-tip'); if (!b || b.hidden) return null;
+  const r = b.getBoundingClientRect(), nx = b.querySelector('.nx');
+  return { id: b.getAttribute('data-tip'), tx: (b.querySelector('.tx') || {}).textContent || '', tap: b.classList.contains('tap'), pe: getComputedStyle(b).pointerEvents, nx: !!nx && getComputedStyle(nx).display !== 'none',
+    x: r.left + r.width / 2, y: r.top + r.height / 2, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] };
+});
+const waitTipOn = (page, ms = 5000) => page.waitForFunction(() => { const b = document.querySelector('#tutTip .tut-tip'); return b && !b.hidden; }, null, { timeout: ms }).then(() => true, () => false);
+async function runTips(browser, w, h) {
+  const size = `${w}x${h}`;
+  const { ctx, page } = await newPage(browser, w, h);
+  try {
+    await bootLab(page, { enemy: 'copycat', seed: 11, pos: 9, hold: true });
+    await playOne(page);
+    await waiting(page); await sleep(650);
+    await tapSel(page, '.dl .dl-e .nmrow');
+    await ready(page, 4000);
+    const w6 = [];
+    // 第 2 手：第一則小提示出來
+    const on = await waitTipOn(page, 6000);
+    await sleep(400);
+    const A0 = await tipNow(page);
+    if (A0 && w === 375 && SHOTS) { await page.addStyleTag({ content: '#tutTip .tut-tip .nx{animation:none!important;-webkit-animation:none!important}' }); await sleep(100); await shot(page, 'tip-wait.png'); }   // 截圖時 ▼ 不閃（不然有一半機率拍到暗的那半拍）
+    await sleep(QUIET);
+    const A1 = await tipNow(page);
+    if (!on || !A0) w6.push('第 2 手沒有小提示');
+    else {
+      if (!A0.tap || A0.pe !== 'auto' || !A0.nx) w6.push(`不是等點的樣子（tap ${A0.tap}、pointer-events ${A0.pe}、▼ ${A0.nx}）`);
+      if (!A1 || A1.id !== A0.id) w6.push(`${QUIET / 1000} 秒後不見了（${A1 && A1.id}）`);
+    }
+    // 不擋操作：提示還在的時候點一張手牌，打得開；提示還在
+    await tapSel(page, '.dl-p .tile:not(.gone) .cvw'); await sleep(350);
+    const open1 = (await dbg(page)).sel, A2 = await tipNow(page);
+    if (open1 == null) w6.push('提示在的時候手牌打不開');
+    if (!A2 || !A0 || A2.id !== A0.id) w6.push('點手牌把提示收掉了');
+    await page.evaluate(() => window.DipLabDuel.api().select(null)); await sleep(200);
+    // 點提示＝收掉（那一下不丟牌、不換手），算看過
+    if (A2) await page.touchscreen.tap(A2.x, A2.y);
+    await sleep(500);
+    const A3 = await tipNow(page), d3 = await dbg(page);
+    const seenA = await page.evaluate(id => { try { return !!(JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {})[id]; } catch (_) { return null; } }, A0 && A0.id);
+    if (A3 && A0 && A3.id === A0.id) w6.push('點了提示沒收');
+    if (d3.n !== 2 || d3.phase !== 'choose') w6.push('點提示動到對決 ' + short(d3));
+    // 下一則（排著的那一則）：不點它，丟這一手 → 揭曉停住時還在 → 按了繼續（下一手開始）才收
+    const onB = await waitTipOn(page, 4000);
+    await sleep(300);
+    const B0 = await tipNow(page);
+    let B1 = null, B2 = null, d5 = null;
+    if (onB && B0) {
+      await playOne(page, 7);
+      await waiting(page); await sleep(700);
+      B1 = await tipNow(page);
+      await sleep(3000);
+      const B1b = await tipNow(page);
+      if (!B1 || B1.id !== B0.id || !B1b || B1b.id !== B0.id) w6.push(`丟出去之後、還沒按繼續，第二則就不見了（${B1 && B1.id}／${B1b && B1b.id}）`);
+      await tapSel(page, '.dl .dl-e .nmrow');
+      await ready(page, 4000); await sleep(600);
+      B2 = await tipNow(page); d5 = await dbg(page);
+      if (B2 && B2.id === B0.id) w6.push('按了繼續、下一手開始了第二則還在');
+      if (!d5 || d5.n !== 3) w6.push('沒換到第 3 手 ' + short(d5));
+    } else w6.push('沒有第二則小提示可以量（這個種子本來有兩則）');
+    record('F6d', size, !w6.length, `${w6.join('；') || 'ok'}；第一則 ${A0 && A0.id}「${A0 && A0.tx}」等點（▼ ${A0 && A0.nx}）；${QUIET / 1000} 秒後還在 ${!!A1}；提示在時手牌打得開 ${open1 != null}；點提示 → 收掉 ${!A3 || (A0 && A3.id !== A0.id)}、記看過 ${seenA}；第二則 ${B0 && B0.id}：丟出去停住時還在 ${!!B1}、按繼續後收掉 ${!B2 || (B0 && B2.id !== B0.id)}`);
+    if (page._errors.length) record('F6d console', size, false, page._errors.slice(0, 3).join(' | '));
+  } catch (e) { record('F6d', size, false, 'error ' + (e && e.message)); }
+  await ctx.close();
+}
+const sayNow = (page, sel = '.ds-say') => page.evaluate(sel => [...document.querySelectorAll(sel)].filter(e => e.offsetParent !== null || e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return { tx: e.textContent, cls: e.className, wait: e.classList.contains('wait'), x: r.left + r.width / 2, y: r.top + r.height / 2 }; }), sel);
+async function runStamp(browser, w, h) {
+  const size = `${w}x${h}`;
+  const { ctx, page } = await newPage(browser, w, h);
+  try {
+    await bootLab(page, { enemy: 'copycat', seed: 3, pos: 4, hold: true });
+    await page.evaluate(() => window.__lab.force({ kind: 'counter', toE: 99, toP: 0, by: 'p' }));
+    await playOne(page);
+    await waiting(page); await sleep(650);
+    await page.evaluate(() => window.__lab.force(null));
+    await tapSel(page, '.dl .dl-e .nmrow');                       // 最後一手：點了才出大章
+    const okK = await page.waitForFunction(() => !!document.querySelector('.dl .kost.on'), null, { timeout: 4000 }).then(() => true, () => false);
+    await sleep(900);
+    const K = () => page.evaluate(() => { const k = document.querySelector('.dl .kost'), t = k && k.querySelector('.tap'); return { on: !!k && k.classList.contains('on'), wait: !!k && k.classList.contains('wait'), tap: t ? t.textContent.replace(/\s+/g, ' ').trim() : null, tapVis: !!t && getComputedStyle(t).display !== 'none',
+      ended: !!window.__lab.duelLab.ended, hold: window.DipLabDuel.debug().hold, waiting: window.DipLabDuel.api().waiting(), over: window.__ev.filter(e => e[0] === 'over').length }; });
+    const k0 = await K(), s0 = await sayNow(page, '.ds-say:not(.owner):not(.chat)');
+    if (w === 375) await shot(page, 'stamp-wait.png');
+    await sleep(QUIET);
+    const k1 = await K(), s1 = await sayNow(page, '.ds-say:not(.owner):not(.chat)');
+    await tapSel(page, '.dl .dl-e .nmrow');
+    const okE = await page.waitForFunction(() => !!window.__lab.duelLab.ended, null, { timeout: 15000 }).then(() => true, () => false);
+    const w6 = [];
+    if (!okK || !k0.on || !k0.wait || !k0.tapVis || k0.tap !== '點一下繼續 ▼' || k0.hold !== 'tap' || !k0.waiting) w6.push('大章沒停住等點 ' + short(k0));
+    if (k0.over !== 1) w6.push('over 事件 ' + k0.over);
+    if (!k1.on || !k1.wait || k1.ended) w6.push(`${QUIET / 1000} 秒後自己走了 ` + short(k1));
+    if (s0.length && (!s0[0].wait || !s1.length || s1[0].tx !== s0[0].tx)) w6.push('他打完那一句沒留著 ' + short([s0, s1]));
+    if (!okE) w6.push('點了之後沒往下');
+    record('F6f', size, !w6.length, `${w6.join('；') || 'ok'}；大章「${k0.tap}」停住 ${k0.wait}；他那一句「${s0[0] ? s0[0].tx : '（這位沒有）'}」等點 ${s0[0] ? s0[0].wait : '—'}；${QUIET / 1000} 秒後還在（章 ${k1.on}、句 ${s1.length}、ended ${k1.ended}）；點一下 → 打完 ${okE}`);
+    if (page._errors.length) record('F6f console', size, false, page._errors.slice(0, 3).join(' | '));
+  } catch (e) { record('F6f', size, false, 'error ' + (e && e.message)); }
+  await ctx.close();
+}
+
+// ================================================================== 六：舞台上老闆／客人的泡泡 F6e（真的一趟、v7、第一次看到色背）
+const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest'];
+async function runSay(browser, w, h) {
+  const size = `${w}x${h}`;
+  const { ctx, page } = await newPage(browser, w, h);
+  try {
+    const q = QQ('');
+    await openTitle(page, q);
+    await seedRun(page, { v7: '1', runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 7, seedKey: '20261107', hp: 13, maxHp: 13, atk: 2, def: 1, level: 4, autoNext: false,
+      seen: Object.assign({ night: true, apexPick: true, lineup: true, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, encore: true, v7backs: false }, Object.fromEntries(TIPS.map(k => [k, true]))) });
+    await openTitle(page, q);
+    await jsClick(page, '[data-a=cont]');
+    await waitScreen(page, 'night', 20000);
+    await sleep(1500);
+    const w6 = [];
+    // ---- 來客畫面：老闆說一句（走舞台同一條路：計時的句子在真玩家＝等點）
+    await page.evaluate(() => { window.__lab.stage.say('o', '要什麼自己翻。', { tone: 'owner', ms: 2600 }); });
+    await sleep(400);
+    const o0 = await sayNow(page, '.ds-say.owner');
+    await sleep(QUIET);
+    const o1 = await sayNow(page, '.ds-say.owner');
+    // 點別的地方（頂欄的標題：沒有作用的地方）＝收掉
+    const tb = await page.evaluate(() => { const t = document.querySelector('#top'); const r = t.getBoundingClientRect(); return { x: r.left + 40, y: r.top + r.height / 2 }; });
+    await page.touchscreen.tap(tb.x, tb.y); await sleep(300);
+    const o2 = await sayNow(page, '.ds-say.owner');
+    // 再說一句：點泡泡本身＝收掉，而且不算點到底下的舞台（不會叫出別的東西）
+    await page.evaluate(() => { window.__taps6 = 0; const st = window.__lab.stage, f = st.onAction; window.__onAct = f; st.onAction = function () { window.__taps6++; return f.apply(this, arguments); }; window.__lab.stage.say('o', '打完再翻。', { tone: 'owner', ms: 1600 }); });
+    await sleep(900);
+    const o3 = await sayNow(page, '.ds-say.owner');
+    if (o3[0]) await page.touchscreen.tap(o3[0].x, o3[0].y);
+    await sleep(300);
+    const o4 = await sayNow(page, '.ds-say.owner'), acts = await page.evaluate(() => { const n = window.__taps6; window.__lab.stage.onAction = window.__onAct; return n; });
+    if (!o0.length || !o0[0].wait) w6.push('老闆那句不是等點的泡泡 ' + short(o0));
+    if (!o1.length || o1[0].tx !== (o0[0] || {}).tx) w6.push(`老闆那句 ${QUIET / 1000} 秒後不見了`);
+    if (o2.length) w6.push('點別的地方沒收');
+    if (!o3.length || o4.length) w6.push('點泡泡沒收 ' + short([o3, o4]));
+    if (acts) w6.push('點泡泡那一下點到舞台了（' + acts + '）');
+    const nightTxt = `來客畫面老闆「${(o0[0] || {}).tx}」等點 ${!!(o0[0] && o0[0].wait)}、${QUIET / 1000} 秒後還在 ${o1.length === 1}、點別處收 ${!o2.length}；第二句點泡泡收 ${o3.length === 1 && !o4.length}（舞台動作 ${acts}）`;
+    // ---- 進對決：客人的開場白等點；8 秒不點＝還在、老闆那句色背還沒出來；點客人的泡泡 → 換老闆說；老闆那句 8 秒還在；丟第一手才收
+    if (await page.$('.lb-sheet.lineup [data-a=luGo]')) { await jsClick(page, '.lb-sheet.lineup [data-a=luGo]'); await sleep(600); }
+    await jsClick(page, '[data-a=go]');
+    const okD = await duelReady(page, 30000);
+    await page.waitForFunction(() => !!document.querySelector('.ds-say:not(.owner):not(.chat)'), null, { timeout: 6000 }).catch(() => {});
+    await sleep(300);
+    const g0 = await sayNow(page, '.ds-say:not(.owner):not(.chat)');
+    await sleep(QUIET);
+    const g1 = await sayNow(page, '.ds-say:not(.owner):not(.chat)'), v1 = await sayNow(page, '.ds-say.owner.v7s');
+    if (g1[0]) await page.touchscreen.tap(g1[0].x, g1[0].y);
+    await sleep(300);
+    const g2 = await sayNow(page, '.ds-say:not(.owner):not(.chat)'), d2 = await dbg(page);
+    const okV = await page.waitForFunction(() => !!document.querySelector('.ds-say.owner.v7s'), null, { timeout: 4000 }).then(() => true, () => false);
+    const v2 = await sayNow(page, '.ds-say.owner.v7s');
+    await sleep(QUIET);
+    const v3 = await sayNow(page, '.ds-say.owner.v7s');
+    // 打開一張、丟出去
+    await tapSel(page, '.dl-p .tile:not(.gone):not(.rest) .cvw'); await sleep(400);
+    const v4 = await sayNow(page, '.ds-say.owner.v7s');
+    await tapSel(page, '.dl .pop .ab.top'); await sleep(600);
+    const v5 = await sayNow(page, '.ds-say.owner.v7s');
+    const seenV = await page.evaluate(() => !!(JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {}).v7backs);
+    if (!okD) w6.push('沒進對決');
+    if (!g0.length || !g0[0].wait) w6.push('客人的開場白不是等點的泡泡 ' + short(g0));
+    if (!g1.length || g1[0].tx !== (g0[0] || {}).tx) w6.push(`客人的開場白 ${QUIET / 1000} 秒後不見了`);
+    if (v1.length) w6.push('客人那句還沒點掉，老闆就蓋過去了');
+    if (g2.length) w6.push('點客人的泡泡沒收');
+    if (d2.n !== 1 || d2.sel != null || d2.phase !== 'choose') w6.push('點泡泡動到盤面 ' + short(d2));
+    if (!okV || !v2.length) w6.push('客人那句點掉之後老闆沒說色背那句');
+    if (!v3.length) w6.push(`老闆那句色背 ${QUIET / 1000} 秒後不見了`);
+    if (!v4.length) w6.push('打開一張牌，老闆那句就收了');
+    if (v5.length || !seenV) w6.push(`丟第一手之後 老闆那句還在 ${v5.length}、記看過 ${seenV}`);
+    record('F6e', size, !w6.length, `${w6.join('；') || 'ok'}；${nightTxt}；對決開場客人「${(g0[0] || {}).tx}」等點 ${!!(g0[0] && g0[0].wait)}、${QUIET / 1000} 秒後還在 ${g1.length === 1}、這時老闆還沒開口 ${!v1.length}；點掉 → 老闆「${(v2[0] || {}).tx}」、${QUIET / 1000} 秒後還在 ${v3.length === 1}、開一張牌還在 ${v4.length === 1}、丟第一手收掉 ${!v5.length}`);
+    if (page._errors.length) record('F6e console', size, false, page._errors.slice(0, 3).join(' | '));
+  } catch (e) { record('F6e', size, false, 'error ' + (e && e.message)); }
+  await ctx.close();
+}
+
 // ================================================================== main
 const browser = await launch();
 try {
   for (const [w, h] of SIZES) {
     if (want('F3')) await runF3(browser, w, h);
+    if (want('F4') || want('F6b') || want('F6c')) await runPrologue(browser, w, h);
+    if (want('F6a') || want('F6x')) await runVeil(browser, w, h);
+    if (want('F6d')) await runTips(browser, w, h);
+    if (want('F6e')) await runSay(browser, w, h);
+    if (want('F6f')) await runStamp(browser, w, h);
   }
 } finally { await browser.close(); }
 const bad = results.filter(r => !r.ok);

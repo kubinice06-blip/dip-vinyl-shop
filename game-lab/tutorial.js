@@ -285,7 +285,7 @@
   var SWALLOW_MS = 350;      // 換步之後這麼短的時間內點錯＝上一步的連點，不罵、不震，只是不放行（B-duel-doubletap）
   var TIP_MS = 5000;         // 一次性小提示停多久（SPEC-v3 §6）
   var READ_MS = 1200;        // 至少要在畫面上這麼久才算看過（NP-05）
-  var CFG = { stage: null, save: null, persist: null, content: null, onEnd: null };
+  var CFG = { stage: null, save: null, persist: null, content: null, onEnd: null, selfGo: null };   // selfGo()＝true：小提示照舊 5 秒自己收（自動遊玩、?fast=1；ui.js 給）
   var S = {
     root: null, tipRoot: null, lesson: null, runner: null, armed: 0, show: null, raf: 0, sig: '',
     softQ: [], soft: null, softCut: {}, tipQ: [], tip: null, replayDuel: null, memSeen: {}, learnBusy: Promise.resolve(), learnedAll: [], lastStepAt: 0
@@ -505,7 +505,13 @@
     // 對決以外的提示（今晚來客）：它指的東西不見了（換畫面了）就收掉，不帶進對決（B-map-hint-leak）
     if (S.soft && S.soft.kind !== 'duel' && !S.lesson && softTargetsGone(S.soft)) { dismissSoft('gone'); return; }
     if (S.tip && !duelApi()) hideTip('gone');
-    else if (S.tip && duelPhase() && duelPhase() !== 'choose') hideTip('next');     // 你丟出去了：下一手的演出不要被泡泡蓋住（R-01）
+    else if (S.tip) {
+      var tph = duelPhase();
+      if (tph && tph !== 'choose') {
+        if (S.tip.timed || tph === 'over') hideTip('next');     // 計時的那種：你丟出去了就收（R-01）；打完了也收
+        else S.tip.thrown = true;                               // 等點的那種（12-10 回饋六）：這一手丟出去了還留著，等這一手打完、按了繼續（下一手開始）才收
+      } else if (S.tip.thrown) hideTip('next');
+    }
     if (anyShow) layout(false);
     if (S.tip) layoutTip(false);
     if ((S.show && S.show.mode !== 'hide') || S.tip) S.raf = requestAnimationFrame(tick);
@@ -1035,14 +1041,21 @@
     });
   }
 
-  // ---------------------------------------------------------------- 一次性老闆小提示（SPEC-v3 §6）：不壓暗、不擋點擊、5 秒，每種一輩子一次
+  // ---------------------------------------------------------------- 一次性老闆小提示（SPEC-v3 §6）：不壓暗、不擋點擊，每種一輩子一次
+  //   12-10 店主試玩回饋六「不要自動跳對話 還沒看清楚對話就跳走了」：不再 5 秒自己收。留到玩家點它（泡泡自己吃點擊、右下角 ▼），
+  //   或這一手打完按了繼續（下一手開始）才收；泡泡以外照樣點得到底下的牌。自動遊玩與 ?fast=1（CFG.selfGo）照舊 5 秒、丟出去就收
+  function tipTimed() { try { return !!(CFG.selfGo && CFG.selfGo()); } catch (_) { return false; } }
   function tipText(id) { var C = Cn(); return (C.coachTips && C.coachTips[id]) || (C.hints && C.hints[id]) || ''; }
   function ensureTipRoot() {
     var r = document.getElementById('tutTip');
     if (!r) {
       r = document.createElement('div'); r.id = 'tutTip'; r.setAttribute('aria-live', 'polite'); r.setAttribute('role', 'status');
-      r.innerHTML = '<div class="tut-ring tip-ring" hidden></div><div class="tut-bub tut-tip" hidden><span class="av"></span><span class="who"></span><span class="tx"></span></div>';
+      r.innerHTML = '<div class="tut-ring tip-ring" hidden></div><div class="tut-bub tut-tip" hidden><span class="av"></span><span class="who"></span><span class="tx"></span><span class="nx" aria-hidden="true">▼</span></div>';
       document.body.appendChild(r);
+      // 點泡泡＝看完了、收掉（只有等點的那種 .tap 才吃得到點擊；那一下不往下傳：不算點舞台、不算「點一下繼續」）
+      var tb = r.querySelector('.tut-tip');
+      tb.addEventListener('click', function (e) { if (e && e.stopPropagation) e.stopPropagation(); if (S.tip && !S.tip.timed && now() - S.tip.at > 280) hideTip('tap'); });
+      tb.addEventListener('pointerdown', function (e) { if (e && e.stopPropagation) e.stopPropagation(); });
       r._ = { ring: r.querySelector('.tip-ring'), bub: r.querySelector('.tut-tip'), tx: r.querySelector('.tut-tip .tx'), who: r.querySelector('.tut-tip .who'), av: r.querySelector('.tut-tip .av') };
       r._.av.innerHTML = ownerHead();
     }
@@ -1068,22 +1081,23 @@
     var t = S.tipQ.shift();
     if (seen(t.id)) { setTimeout(pumpTips, 0); return; }
     var r = ensureTipRoot();
-    var cur = S.tip = { id: t.id, targets: t.targets, text: t.text, at: now(), pos: null };
+    var cur = S.tip = { id: t.id, targets: t.targets, text: t.text, at: now(), pos: null, timed: tipTimed(), thrown: false };
     r._.who.textContent = UI().who || '老闆';
     r._.tx.innerHTML = colorize(t.text, false);
     r._.bub.hidden = false;
     r._.bub.setAttribute('data-tip', t.id);
+    r._.bub.classList.toggle('tap', !cur.timed);       // 等點的：泡泡吃點擊、▼ 亮著
     if (!rm()) A(r._.bub, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' });
     sfx('tick');
     layoutTip(true);
     startLoop();
     cur.seenT = setTimeout(function () { if (S.tip === cur && duelApi()) markSeen(cur.id); }, READ_MS);
-    cur.hideT = setTimeout(function () { if (S.tip === cur) hideTip('time'); }, TIP_MS);
+    if (cur.timed) cur.hideT = setTimeout(function () { if (S.tip === cur) hideTip('time'); }, TIP_MS);
   }
   function hideTip(why) {
     var cur = S.tip; if (!cur) return;
     clearTimeout(cur.seenT); clearTimeout(cur.hideT);
-    if (why === 'next' && now() - cur.at >= 800) markSeen(cur.id);     // 看了一會兒才丟出去：算看過
+    if ((why === 'next' && now() - cur.at >= 800) || why === 'tap') markSeen(cur.id);     // 看了一會兒才丟出去、或自己點掉：算看過
     S.tip = null;
     var r = S.tipRoot;
     if (r) {
@@ -1194,7 +1208,7 @@
 
   // ---------------------------------------------------------------- 公開
   var api = {
-    configure: function (o) { o = o || {}; ['stage', 'save', 'persist', 'content', 'onEnd'].forEach(function (k) { if (o[k] !== undefined) CFG[k] = o[k]; }); return api; },
+    configure: function (o) { o = o || {}; ['stage', 'save', 'persist', 'content', 'onEnd', 'selfGo'].forEach(function (k) { if (o[k] !== undefined) CFG[k] = o[k]; }); return api; },
     duelHooks: duelHooks,
     startDuelLesson: startDuelLesson,
     step: step,

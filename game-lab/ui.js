@@ -55,6 +55,9 @@
   function qsa(sel, root) { return Array.prototype.slice.call((root || D).querySelectorAll(sel)); }
   function now() { return Date.now(); }
   function speed() { return FAST ? 4 : (save && save.settings && save.settings.fastAnim ? 2 : 1); }
+  // 對話不自動跳（12-10 店主試玩回饋六）：老闆、客人說的字與旁白，真玩家一律等點（▼），不用計時器收掉或換下一句。
+  //   selfGo()＝照舊自己走的兩種情況：自動遊玩（__lab.autoplay／UI.auto：自己點掉）、?fast=1（測試用的加速；跟「揭曉後停住等點」同一個例外）
+  function selfGo() { return !!UI.auto || FAST; }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, Math.max(0, ms / speed())); }); }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function pickR(a) { return a[rnd(a.length)]; }
@@ -1216,12 +1219,24 @@
   }
   function anchorOf(id) { return stg('anchor', id); }
   // 老闆講話：記下他那句什麼時候收（UI.oSayTill；泡泡照速度縮）——客人走到對戰台（arriveTable）碰到老闆還在講，等他講完才說開場那句（合併審查 11-16）
+  //   12-10 回饋六：真玩家＝泡泡不計時、等點（stage.tapSay → shop.js .ds-say.wait）。這時「講到什麼時候」＝還沒被點掉（SAY_OPEN：一個很遠的時間），
+  //   泡泡不見了（被點掉、被同一個人的下一句換掉、換畫面收掉）才歸零——排在後面的那些句子（客人到對戰台的開場白、店內通知、第一次升級那句、店裡的閒聊）就等到那時候
+  var SAY_OPEN = 864e5;
   function stageSay(id, text, tone, ms) {
-    if (!text) return;
+    if (!text) return null;
     ms = ms == null ? 2600 : ms;
-    stg('say', id, text, { tone: tone || (id === 'o' ? 'owner' : null), ms: ms });
-    if (id === 'o') UI.oSayTill = ms ? Date.now() + ms / speed() : 0;
+    var k = id === 'o' ? 'oSayEl' : id === 'f' ? 'fSayEl' : null;
+    var el = stg('say', id, text, { tone: tone || (id === 'o' ? 'owner' : null), ms: ms, onClose: function (x) {
+      if (!k || UI[k] !== x) return;                    // 這個泡泡不見了（被點掉、被換掉、被收掉）：講完了
+      UI[k] = null; if (id === 'o') UI.oSayTill = 0; else UI.fSayOpen = 0;
+    } });
+    var waits = !!(el && el.classList && el.classList.contains('wait'));
+    if (k) UI[k] = waits ? el : null;
+    if (id === 'o') UI.oSayTill = waits ? Date.now() + SAY_OPEN : ms ? Date.now() + ms / speed() : 0;
+    if (id === 'f') UI.fSayOpen = waits ? Date.now() + SAY_OPEN : 0;
+    return el;
   }
+  function fSayTill() { return Math.max(UI.fSayTill || 0, UI.fSayOpen || 0); }
   // 一句話要停多久（＝duel.js readMs：1.4 秒＋每字 0.14 秒，最多 6.5 秒）
   function sayMs(t) { return Math.min(6500, 1400 + 140 * String(t || '').length); }
   function place(id, spot, spr) {
@@ -1229,7 +1244,7 @@
     stg('put', id, spot, spr); stg('hide', id, false); stg('sil', id, false);
   }
   function hideActor(id) { if (UI.stage && stg('has', id)) stg('hide', id, true); }
-  function resetPoses() { ['p', 'f', 'o'].forEach(function (id) { stg('pose', id, null); stg('emote', id, null); stg('say', id, null); }); stg('untag'); UI.oSayTill = 0; }
+  function resetPoses() { ['p', 'f', 'o'].forEach(function (id) { stg('pose', id, null); stg('emote', id, null); stg('say', id, null); }); stg('untag'); UI.oSayTill = 0; UI.fSayOpen = 0; UI.oSayEl = UI.fSayEl = null; }
 
   // ======================================================================= 封面、三軸、卡片
   function coverSrc(c) { return c ? (c.localCover || c.coverUrl || '') : ''; }
@@ -1901,8 +1916,9 @@
           });
         }
         showNext(true, false); tlog(st.beat, 'next');
-        // NP-11：自動前進給足閱讀時間（約每秒 6–7 字）；點一下就走。⏩ 快轉中不停
-        var ms = st.ff ? 0 : UI.auto ? 120 : b.ms > 0 ? b.ms : Math.min(6500, 1400 + 140 * text.length);   // b.ms：劇本指定（再挑戰一趟不等太久）
+        // 12-10 店主試玩回饋六「不要自動跳對話 還沒看清楚對話就跳走了」：有字的句子等點（▼），不點不往下；⏩ 快轉中不停。
+        //   照舊自己走的：自動遊玩、?fast=1（selfGo；NP-11 的閱讀時間，b.ms＝劇本指定）、沒有字的走位拍（沒有東西要讀）
+        var ms = st.ff ? 0 : UI.auto ? 120 : (FAST || !text) ? (b.ms > 0 ? b.ms : Math.min(6500, 1400 + 140 * text.length)) : null;
         return waitTap(ms).then(function () { showNext(false); });
       });
     }
@@ -2121,7 +2137,8 @@
     });
   }
   // 唱盤前（教學那條路；C.tutorial.intro）：老闆攤開猜歌那三張（三軸各 7 星），一句一句講，一句亮一條箭頭（相剋圖＝盤面那張，DipLabDuel.triSVG）。
-  //   點面板任何地方＝下一句（每句出現 280 ms 內的點不算，防連點跳句）；不點也會照對白框的閱讀時間往下走。講完把最後一句留在對白框，接著遇敵
+  //   點面板任何地方＝下一句（每句出現 280 ms 內的點不算，防連點跳句）；不點就停在這一句（12-10 店主試玩回饋六；自動遊玩與 ?fast=1 照舊照閱讀時間往下走）。講完把最後一句留在對白框，接著遇敵
+  //   句子裡的「冷門」「經典」「硬蕊」上屬性色（回饋四；colorZh，跟教學結果句同一個做法；黑底用亮一階的那三色＝對決色背的 --bc2）
   function tutIntroPanel(sc) {
     var I = C.tutorial && C.tutorial.intro, lines = (I && I.lines) || [];
     if (!lines.length) return Promise.resolve();
@@ -2140,14 +2157,15 @@
       var tri = qs('.tri3', s), tx = qs('.say .tx', s), k = -1, at = 0, timer = 0, done = false;
       function show() {
         var L = lines[k], on = [].concat(L.tri || []);
-        tx.innerHTML = (String(L.text || '').match(/[^，。！？]+[，。！？」]*/g) || []).map(function (g) { return '<span class="sg">' + esc(g) + '</span>'; }).join('');   // 只在標點後面換行
+        tx.innerHTML = (String(L.text || '').match(/[^，。！？]+[，。！？」]*/g) || []).map(function (g) { return '<span class="sg">' + colorZh(g) + '</span>'; }).join('');   // 只在標點後面換行
         if (tri) tri.innerHTML = DU && DU.triSVG ? DU.triSVG(on, 'lbti') : '';
         // 亮哪幾張：lit 'all'＝三張各亮自己那一色；一條箭頭＝那兩張亮、第三張淡
         var lit = L.lit === 'all' || on.length !== 1 ? ATTRS.slice() : [on[0][0], on[0][1]];
         qsa('.lb-ct', s).forEach(function (x) { var ax = C.aceAxis[x.getAttribute('data-tier')]; x.classList.toggle('lit', lit.indexOf(ax) >= 0); x.classList.toggle('dim', lit.indexOf(ax) < 0); });
         at = now();
         clearTimeout(timer);
-        timer = setTimeout(next, Math.min(6500, 1400 + 140 * (L.text || '').length) / speed());
+        if (selfGo()) timer = setTimeout(next, Math.min(6500, 1400 + 140 * (L.text || '').length) / speed());
+        s.setAttribute('data-line', L.id || '');
         autoAct(next, 160);
       }
       function next() {
@@ -3313,7 +3331,7 @@
       tlog('intro', 'line', { id: lines[i].id });
       if (i === 0) after(function () { sfx('bell'); }, 900);          // 「門上的鈴鐺清脆一響」（O2 的門晃不再響第二次，ctx.quietDoor）
       after(function () { armed = true; nx.classList.add('on'); }, UI.auto ? 0 : 700);
-      tm = after(next, UI.auto ? 120 : Math.min(6500, 1400 + 140 * lines[i].text.length));   // 跟對白一樣：給足閱讀時間自己走，點一下就走
+      if (selfGo()) tm = after(next, UI.auto ? 120 : Math.min(6500, 1400 + 140 * lines[i].text.length));   // 12-10 回饋六：真玩家等點（▼）才換句；自動遊玩與 ?fast=1 照舊給足閱讀時間自己走
     }
     veil.addEventListener('click', function () { if (armed && !veil.classList.contains('edit')) next(); });
     veil.addEventListener('keydown', function (e) {
@@ -3760,7 +3778,7 @@
     C.coachTips.tip_rest = fill(t, { n: v.restN });
   }
   // 老闆第一次講色背那句（v7 畫面第四段 k；PLAN §1-k、裁定 22）：「封套寫什麼，他才出得了什麼。」
-  //   只在有色背的場（對決快照 a1）、這輩子第一次（save.seen.v7backs）。客人的開場白講完（或等了 2.6 秒）才出；泡泡不自己收、色背外面一圈金框閃三下，
+  //   只在有色背的場（對決快照 a1）、這輩子第一次（save.seen.v7backs）。客人的開場白收掉才出（12-10 回饋六：真玩家＝你點掉它；?fast=1＝講完或等了 2.6 秒）；泡泡不自己收、色背外面一圈金框閃三下，
   //   停到你丟第一手（duelHooks.onEvent 收到那一手）才一起收、才記 seen（還沒說出口就丟了＝下一場再說）。同一時間只有一則：小提示出來時泡泡先讓位。
   //   序章那場、切磋（對決沒有 v7 快照）、教學與重看、自動打、測試對決都不說。
   function v7BacksSay(p) {
@@ -3787,7 +3805,8 @@
       if (g.phase !== 'choose' || !g.enterDone) { UI.timers.push(setTimeout(tick, 150)); return; }
       if (!t0) t0 = now;
       if (tipOn()) { quietAt = 0; show(false); } else if (!quietAt) quietAt = now;
-      if (!st.up && quietAt && now - quietAt >= 600 && (!guestOn() || now - t0 > 2600)) { stg('say', 'f', null); show(true); }
+      // 12-10 回饋六：真玩家＝客人那句開場白等你點掉（點哪裡都算）才換老闆說，不再等 2.6 秒就蓋過去；?fast=1 照舊
+      if (!st.up && quietAt && now - quietAt >= 600 && (!guestOn() || (selfGo() && now - t0 > 2600))) { stg('say', 'f', null); show(true); }
       UI.timers.push(setTimeout(tick, 200));
     };
     UI.timers.push(setTimeout(tick, 200));
@@ -3847,7 +3866,10 @@
       var boss = !!(C.enemies[duel && duel.e && duel.e.id] || {}).boss;
       var at = boss ? 380 : 1850;
       // 他那句收掉才換老闆（泡泡不疊）；兩邊頭上的名牌（他的名字、「你」）先收掉：375×548 的店景條只有約 80 px，老闆的泡泡跟名牌同一高度、會被蓋住（審查 A-7）
-      later(function () { if (UI.screen !== 'duel') return; if (!boss) stg('say', 'f', null); stg('untag'); stageSay('o', line('closeWin'), 'owner', 2200); }, at);
+      // 12-10 回饋六：這一句交給 duel.js 叫（tx.after）——讀秒的路（自動換手開著、?fast=1、自動打）照舊在 afterAt 毫秒說；
+      //   真玩家＝大章停住等點，點了第一下才換老闆說、再點一下才走（他那一句不再被計時器換掉）
+      out.after = function () { if (UI.screen !== 'duel') return; if (!boss) stg('say', 'f', null); stg('untag'); stageSay('o', line('closeWin'), 'owner', 2200); };
+      out.afterAt = at;
       out.holdMs = at + 1500;                          // 大章停到老闆那句看得到（duel.js 照速度縮）
     }
     var st = (r.streak | 0) + 1;                       // 引擎 finishFight 之後才 +1：這一場打贏後的連勝
@@ -4486,7 +4508,7 @@
     (function tick() {
       if (!s || !s.isConnected || (open && !open()) || save.seen.lv1) return;
       var busy = sayTill() > Date.now() || qsa('.lb-toast:not(.out)', app()).length > 0;
-      if (busy && Date.now() - t0 < cap) { later(tick, 250); return; }
+      if ((busy && Date.now() - t0 < cap) || UI.oSayEl) { later(tick, 250); return; }   // 老闆上一句還在等點（12-10 回饋六）：不搶，等玩家點掉
       save.seen.lv1 = true; persist(); stageSay('o', text, 'owner', sayMs(text));
     })();
   }
@@ -4615,7 +4637,7 @@
     if (!intro || qs('.ec-drawer', app())) return;
     var wait = sayTill() - Date.now();                          // 活店（SPEC-H §5.2）：老闆或店裡有人正在跟你聊，等他講完
     var chatW = (+crowdCall('chatTill') || 0) - Date.now();    // 聊天（有 ▼ 的泡泡點了才換）可能提早收：每秒再看一次，不白等 20 秒
-    if (wait > 0) { later(function () { tableIntro(key, id); }, ((chatW > (UI.oSayTill || 0) - Date.now() ? Math.min(wait, 1000) : wait) + 250) * speed()); return; }
+    if (wait > 0) { later(function () { tableIntro(key, id); }, ((chatW > (UI.oSayTill || 0) - Date.now() || UI.oSayEl ? Math.min(wait, 1000) : wait) + 250) * speed()); return; }   // 老闆那句在等點（回饋六）：每秒再看一次
     stageSay('f', [].concat(intro)[0], null, 1800);
     UI.fSayTill = Date.now() + 1800 / speed();                 // 挑戰者開場那句講到什麼時候（shopNotes 等他講完：審查修正 p2b，切磋收完老闆跟主線客人同時開口）
   }
@@ -5591,7 +5613,7 @@
       if (UI.screen !== 'night' || save.run !== r) return clearInterval(iv);
       var tt = D.getElementById('tut'), ci = CI(), X = econ();
       if (--wait > 0 || UI.going || UI.modal || UI.page || (tt && /\bon\b/.test(tt.className)) || (ci && ci.isOpen()) || (X && X.isOpen && X.isOpen()) ||
-        qs('.lb-sheet', app()) || qs('.lb-toast:not(.out)', app()) || (+crowdCall('chatTill') || 0) > Date.now() || (UI.fSayTill || 0) > Date.now()) return;   // 活店：店裡有人正在跟你聊、挑戰者正在講開場那句，等他講完
+        qs('.lb-sheet', app()) || qs('.lb-toast:not(.out)', app()) || (+crowdCall('chatTill') || 0) > Date.now() || fSayTill() > Date.now() || (UI.oSayEl && (UI.oSayTill || 0) > Date.now())) return;   // 活店：店裡有人正在跟你聊、挑戰者正在講開場那句，等他講完；12-10 回饋六：老闆上一句還沒被點掉也等
       while (Q.length) if (Q.shift()()) { wait = Math.ceil(3000 / speed() / 300); return; }
       clearInterval(iv);
     }, 300);
@@ -7608,7 +7630,7 @@
     return W.DipLabStage.mount(UI.stageHost, {
       shop: 'dip', cards: C.cards, coverBase: './', sprites: labSpr(), player: function () { return save && save.player ? playerAv() : { head: 'neat' }; },
       camera: 'full', screen: 'title', speed: speed, onAction: onStageAction
-    }).then(function (st) { UI.stage = st; st.onAction = onStageAction; configTut(); configEcon(); configLoot(); configStalls(); configCrowd(); return st; }, function (e) { console.error(e); UI.stageHost.classList.add('nostage'); configEcon(); configLoot(); configStalls(); return null; });
+    }).then(function (st) { UI.stage = st; st.onAction = onStageAction; st.tapSay = function () { return !selfGo(); }; configTut(); configEcon(); configLoot(); configStalls(); configCrowd(); return st; }, function (e) { console.error(e); UI.stageHost.classList.add('nostage'); configEcon(); configLoot(); configStalls(); return null; });
   }
   // 戰利品列＋寶箱（loot.js，第 C 波 SPEC-C §4.1、§4.2）：交易一律走 doChoose（take／relic／skip），面板、鏡頭、錢跳數字用這裡的
   function configLoot() {
@@ -8142,7 +8164,7 @@
   function configTut() {
     var T = TUT(); if (!T || typeof T.configure !== 'function') return;
     try {
-      T.configure({ stage: UI.stage, content: C, save: function () { return UI.tutReplay ? (UI.replaySave || (UI.replaySave = { seen: {}, learned: {} })) : save; }, persist: persist,
+      T.configure({ stage: UI.stage, content: C, save: function () { return UI.tutReplay ? (UI.replaySave || (UI.replaySave = { seen: {}, learned: {} })) : save; }, persist: persist, selfGo: selfGo,
         onEnd: function (how) { if ((how === 'done' || how === 'skipped' || how === 'released') && !UI.tutReplay) { save.tutorialDone = true; if (save.run) save.run.tut = false; persist(); } } });
     } catch (e) { console.error(e); }
   }
