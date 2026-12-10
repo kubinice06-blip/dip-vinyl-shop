@@ -302,7 +302,7 @@
 // v7        「讓對決更好玩」（dev/v7/SPEC.md r2；進度 dev/v7/build/NOTES.md）。開關與數字在 content C.v7；只有 v7Of(content, o) 讀它。
 //            newRun(content, {v7}) 快照 run.v7＝{rules:{a2:true…}, <開著那幾條的數字節>}（序章那一趟不寫；o.v7＝v7Parse 吃的值：false／'0' 全關、'all'、'a1,a2' 清單、沒給＝照 content）；
 //            fightSetup → startDuel(pDef, eDef, {v7}) 快照 duel.v7（只留 V7_DUEL 那幾條；序章那場、有劇本、切磋不寫）。沒有快照＝舊規則，run／duel／view 不多欄位。
-//            V7_RULES · V7_SEC · V7_DUEL · V7_IMPL（已經接上引擎的規則；做完一條加一條）· v7Parse · v7Of · v7Duel · v7On(run｜duel, id) · backOf(card) · v7Backs(hand) · v7Colors(backs) · v7Safe(S)
+//            V7_RULES · V7_SEC · V7_DUEL · V7_IMPL（已經接上引擎的規則；做完一條加一條）· v7Parse · v7Of · v7Duel · v7On(run｜duel, id) · backOf(card) · v7Backs(hand) · v7Colors(backs) · v7Safe(S) · v7Hide(duel)（蓋一張開著沒）· v7HidDist(view)（蓋著那張可能是什麼）· v7Held(view)（他可能出得了的顏色）
 //            A4 翻面（E2；現成的 Encore 機制改設定）：fightSetup 把 run.v7.flip 交給 playerDef（序章、切磋、?fac=1 不給）→ v7Flip 蓋掉出貨六張的 ability.encore：
 //              Lv1 就有（flip.lv1）、when 一律 flip.when（caught）、give 照 flip.give（'again' 再發動一次｜'hit' 下一手剋中多扣 flip.hit）、Lv2／Lv3 再多扣 flip.lvHit（'hit'＝加進 enc.n；'again'＝enc.plus）、
 //              flip.readCaught＝他想抓你上一手（why 'read'）而你剋中也算看穿（{t:'encore', via:'read'}）。trialGuest 的被唬到多扣＝flip.readHit（0＝拿掉）。
@@ -509,6 +509,54 @@
   const v7Colors = backs => ATTRS.filter(a => (backs || []).some(b => b && b.a === a));
   // 不會被剋的顏色：S 裡沒有任何一色剋得到它（S 一色＝兩種、兩色＝一種〔兩色裡剋另一色的那個〕、三色＝沒有）
   const v7Safe = S => ATTRS.filter(y => !(S || []).some(x => BEATS[x] === y));
+  // v7 蓋一張（店主 2026-12-10 試玩回饋七；content C.v7.backs.hide 0｜1，跟著 a1 進快照）：他手上「剛拿的那一張」封套蓋著，view().eBacks 那一格只有 {hid:true}（沒有顏色、沒有是不是王牌）。
+  //   哪一張（beginHand 補完牌那一刻定；記在 duel.e.hid＝他手牌的格子；不取 duel.rng）：第一手＝照 hash01('hide#'+hkey+'#1') 從剛補的那幾張挑一張；之後＝這一手最後補進來的那張；
+  //     這一手沒補牌（牌堆空了、或被「少一張可挑」卡住）＝沒有蓋著的。上一張蓋著的還在手上＝這一手翻開（duel.e.rev＝那一格，view 那一格多 rev:true，只留這一手）。
+  //   蓋著的那張他照樣出得了（beginHand 的 A2 一行不改）。快照沒有 hide（改版前開打的對決、hide 0）＝照舊全亮：duel／view／事件一個鍵都不多。
+  const v7Hide = st => v7On(st, 'a1') && isPlain(st.v7.backs) && st.v7.backs.hide === 1;
+  // 蓋著那張可能是什麼（只吃 view 的公開欄位）：公開牌單扣掉丟過的、被拿掉的＝還沒亮過的牌（在他手上或牌堆裡）；再扣掉手上亮著的那幾張（同色、同是不是王牌各扣一張）＝候選。
+  //   提示也是線索（規則本身：A2 的計畫色一定是他手上有的顏色〔沒被封〕；半指的第二色優先放手上有的，見 beginHand）：每一種假設乘上「手上是這樣時，會講出這個提示的機率」——
+  //     明指 X＝他打算出 X 的機率（亮著的沒有 X＝蓋著的一定是 X）；半指「不是 Y」＝打算出的不是 Y，而且另外兩色只有一色在手上時被排除的一定是手上沒有的那一色；不露＝沒有線索。
+  //     「打算出哪一色」的先驗：wMain 有給＝常出那色 wMain、其他平分（跟 v7Dist 同一組）；沒給＝手上有的顏色平分。封色那一手被封的那色不算手上有（一色都不剩＝這一種假設不調）。
+  //   回 null（沒有蓋著的）｜[{a, ace, p}]（照 經典→冷門→硬蕊、同色王牌排後面；p 加起來 1；p 0 的拿掉）。候選是空的、或每一種都跟提示對不上（不該發生）＝退回只照牌單算／三色平分
+  function v7HidDist(v, wMain) {
+    const backs = v && v.eBacks; if (!Array.isArray(backs) || !backs.some(b => b && b.hid)) return null;
+    const gone = (v.eThrownIds || []).concat(v.eCutIds || []), cnt = {};
+    for (const x of v.eDeck || []) {
+      const k = gone.indexOf(x.id); if (k >= 0) { gone.splice(k, 1); continue; }
+      const ax = x.tier ? TIER_AXIS[x.tier] || topAttr(x) : null, a = ATTRS.includes(x.back) ? x.back : ax || topAttr(x), key = a + (x.tier && ax === a ? 'A' : '');
+      cnt[key] = (cnt[key] | 0) + 1;
+    }
+    for (const b of backs) if (b && !b.hid && ATTRS.includes(b.a)) { const key = b.a + (b.ace ? 'A' : ''); if (cnt[key] > 0) cnt[key]--; }
+    const out = []; let tot = 0;
+    for (const a of ATTRS) for (const ace of [false, true]) { const n = cnt[a + (ace ? 'A' : '')] | 0; if (n > 0) { out.push({ a, ace, p: n }); tot += n; } }
+    if (!tot) return ATTRS.map(a => ({ a, ace: false, p: 1 / ATTRS.length }));
+    for (const x of out) x.p /= tot;
+    const h = v.hint, kind = h ? h.kind || 'one' : null;
+    if (h && (kind === 'one' ? ATTRS.includes(h.attr) : kind === 'half' && Array.isArray(h.set) && h.set.length === 2)) {
+      const lit = v7Colors(backs), seal = v.eSeal || null, main = v.eMain, Y = kind === 'half' ? ATTRS.find(a => !h.set.includes(a)) : null;
+      const w = a => (main && wMain != null ? (a === main ? wMain : (1 - wMain) / 2) : 1), like = out.map(x => {
+        const S = ATTRS.filter(a => a !== seal && (lit.includes(a) || a === x.a)); if (!S.length) return 1;
+        let all = 0, L = 0;
+        for (const a of S) {
+          let pr;
+          if (kind === 'one') pr = a === h.attr ? 1 : 0;
+          else if (a === Y) pr = 0;
+          else { const two = ATTRS.filter(b => b !== a), held = two.filter(b => S.includes(b)); pr = held.length === 1 ? (two.find(b => b !== held[0]) === Y ? 1 : 0) : 0.5; }
+          all += w(a); L += w(a) * pr;
+        }
+        return all > 0 ? L / all : 1;
+      });
+      const t2 = out.reduce((t, x, i) => t + x.p * like[i], 0);
+      if (t2 > 0) return out.map((x, i) => ({ a: x.a, ace: x.ace, p: x.p * like[i] / t2 })).filter(x => x.p > 0);
+    }
+    return out;
+  }
+  // 他可能出得了的顏色（公開資訊）：亮著的色背＋蓋著那張可能的顏色（他那副牌還沒亮過的牌裡已經沒有某一色＝那一色不算）。沒有蓋著的＝v7Colors(view.eBacks)
+  function v7Held(v) {
+    const S = v7Colors(v && v.eBacks), H = v7HidDist(v);
+    return H ? ATTRS.filter(a => S.includes(a) || H.some(h => h.a === a && h.p > 0)) : S;
+  }
 
   // ---------- 三相剋＋門檻：一手的結算（§2.1.3） ----------
   function clash(p, e, opts) {
@@ -913,6 +961,10 @@
     return [ev];
   }
 
+  // v7 蓋一張：他手牌第 k 格被拿走（出掉、被抽牌拿掉）之後，蓋著的那格（e.hid）與這手翻開的那格（e.rev）跟著挪。沒有這兩欄＝什麼都不做
+  function v7HidCut(E, k) {
+    for (const f of ['hid', 'rev']) { if (!Number.isInteger(E[f])) continue; if (E[f] === k) delete E[f]; else if (E[f] > k) E[f]--; }
+  }
   // v6 第 3 段 抽牌（deckCut）：他還沒出的牌＝牌堆＋暗手（扣掉這手要出的那張 plan.idx），拿掉最大星（peak；他的王牌 ace＝true 才算，照 7 星）最高的 n 張；
   //   並列：牌堆先（暗手後）、總星高的先、再照 id。暗手被拿掉的格子在 plan.idx 前面＝plan.idx 往前挪。回拿掉的 id（e.cut 累計，view.eCutIds）
   function deckCutDo(st, n, withAce, handFirst) {
@@ -924,7 +976,7 @@
     cand.sort((x, y) => wk(x.where) - wk(y.where) || pkOf(y.c) - pkOf(x.c) || (x.where === y.where ? 0 : x.where === 'pile' ? -1 : 1) || power(y.c) - power(x.c) || (x.c.id < y.c.id ? -1 : x.c.id > y.c.id ? 1 : 0));
     const pick = cand.slice(0, Math.max(0, n)), out = pick.map(x => x.c.id);
     const hk = pick.filter(x => x.where === 'hand').map(x => x.k).sort((a, b) => b - a);
-    for (const k of hk) { E.hand.splice(k, 1); if (st.plan && k < st.plan.idx) st.plan.idx--; }
+    for (const k of hk) { E.hand.splice(k, 1); if (st.plan && k < st.plan.idx) st.plan.idx--; v7HidCut(E, k); }
     E.pile = E.pile.filter(c => !pick.some(x => x.where === 'pile' && x.c === c));
     E.cut = (E.cut || []).concat(out);
     return out;
@@ -1794,7 +1846,14 @@
     const E = st.e, P = st.p;
     st.n++;
     const hcap = E.handCap > 0 && st.n >= (E.capFrom | 0) ? Math.min(CFG.enemyHand, E.handCap) : CFG.enemyHand;   // v6 第 3 段 少一張可挑（eHandCap）
+    const h0 = E.hand.length;
     while (E.hand.length < hcap && E.pile.length) E.hand.push(E.pile.shift());
+    if (v7Hide(st)) {                                               // v7 蓋一張（v7Hide 的註解）：這一手有補牌＝蓋最新那張（第一手照雜湊挑）；沒補＝沒有蓋著的。上一張蓋著的還在＝這一手翻開
+      const was = Number.isInteger(E.hid) && E.hid < h0 ? E.hid : -1;
+      delete E.hid; delete E.rev;
+      if (E.hand.length > h0) E.hid = st.n === 1 ? h0 + Math.floor(hash01('hide#' + (E.hkey >>> 0) + '#' + st.n) * (E.hand.length - h0)) : E.hand.length - 1;
+      if (was >= 0) E.rev = was;
+    }
     const seal = E.seal && st.n >= (E.sealFrom | 0) && !(E.sealTo > 0 && st.n > E.sealTo) ? E.seal : null;   // v6 第 3 段 封色：這色出不了（計畫跳過、唬人／讀你換另一色；亂數照樣抽完）
     // v7 A2 手上有才出得了（dev/v7/SPEC.md §2 A2；duel.v7 有 a2 才走，有劇本的那場沒有快照）：S＝他這手手上牌的 back（王牌算它自己那一軸）。
     //   每色的「最強」只看 back 是那色的牌（ownIdx）→ 計畫色只在 S 裡挑（封住的那色照舊跳過）；實際出的顏色一定在 S 裡、出 back＝那色的牌裡星最高的。
@@ -1980,9 +2039,10 @@
   //     toE > toP＝你佔便宜（good）、toP > toE＝你吃虧（bad）、相等＝even。
   //   回 { of 算了幾張, good, bad, even, minE（佔便宜的那幾張裡最少扣他多少；沒有＝null）, maxP（吃虧的那幾張裡最多扣你多少；沒有＝0）,
   //        best／worst＝對你最好／最壞的那一張的結果 {kind, toE, toP, blocked}（照 toE − toP 排；of 0＝null）, rel＝'beat'（你剋他）｜'lose'（他剋你）｜'same' }。
-  //   不合法的一步、打完了、沒給顏色＝of 0。只看公開資訊（牌單、丟過的、被拿掉的、提示）：不取亂數、不改狀態、不看他這手真正出哪張（engine.test #57）。
+  //   不合法的一步、打完了、沒給顏色＝of 0。蓋著的那格（back.hid；C.v7.backs.hide）＝of 0＋hid:true（不知道）。只看公開資訊（牌單、丟過的、被拿掉的、提示）：不取亂數、不改狀態、不看他這手真正出哪張（engine.test #57）。
   function backLook(st, act, back) {
     const out = { of: 0, good: 0, bad: 0, even: 0, minE: null, maxP: 0, best: null, worst: null, rel: null };
+    if (back && back.hid) { out.hid = true; return out; }             // v7 蓋一張：蓋著的那格＝不知道（of 0、rel null、多 hid:true；不看他手上那張是什麼）
     if (!st || st.over || !back || !isLegal(st, act)) return out;
     const a = ATTRS.includes(back.a) ? back.a : ATTRS.includes(back.attr) ? back.attr : null; if (!a) return out;
     const x0 = actPlay(st, act).attr;
@@ -2052,6 +2112,7 @@
     events.push(Object.assign({ t: 'clash' }, sum, { pHp: P.hp, eHp: E.hp }));
     P.last = pPlay.attr; E.last = ePlay.attr;
     E.thrown.push(eCard); E.hand.splice(eSide.i, 1); st.plan = null;
+    v7HidCut(E, eSide.i);                                              // v7 蓋一張：蓋著的那格跟著挪（出掉的就是它＝沒有了；沒有這一欄＝什麼都不做）
     if (act.ace) P.aceUsed = true;
     else {
       if (st.wearOn && P.plays && pPlay.card) P.plays[pPlay.card.id] = (P.plays[pPlay.card.id] | 0) + 1;   // 第 I 波耐聽：非王牌出一次＝1 格
@@ -2187,7 +2248,18 @@
     }
     // v7 A1 色背（dev/v7/SPEC.md §2 A1）：他這手手上的牌的主打色 [{a, ace}]，照 經典→冷門→硬蕊 排（同色王牌排後面）、不照手牌位置（不洩漏他出哪一格）；
     //   剩 2 張、1 張照實給（最多 backs.max 張＝暗手上限）；打完＝[]。A2 開著（a1 沒開）不給：策略與畫面只在 a1 開著時看得到色背。沒有快照＝不多這個鍵
-    if (v7On(st, 'a1')) out.eBacks = st.over ? [] : v7Backs(E.hand).slice(0, Math.max(1, (isPlain(st.v7.backs) ? st.v7.backs.max | 0 : 0) || CFG.enemyHand));
+    //   蓋一張（backs.hide 1；v7Hide 的註解）：蓋著的那張＝最後一格 {hid:true}（沒有 a、沒有 ace：顏色不出引擎）；其餘照舊排。這一手剛翻開的那格多 rev:true（上一手蓋著的那張；公開資訊）
+    if (v7On(st, 'a1')) {
+      const mx = Math.max(1, (isPlain(st.v7.backs) ? st.v7.backs.max | 0 : 0) || CFG.enemyHand);
+      if (st.over) out.eBacks = [];
+      else if (!v7Hide(st)) out.eBacks = v7Backs(E.hand).slice(0, mx);
+      else {
+        const hid = Number.isInteger(E.hid) && E.hand[E.hid] ? E.hid : -1, rev = Number.isInteger(E.rev) && E.rev !== hid && E.hand[E.rev] ? E.rev : -1, open = [];
+        E.hand.forEach((c, i) => { if (!c || i === hid) return; const b = { a: backOf(c), ace: isAce(c) }; if (i === rev) b.rev = true; open.push(b); });
+        open.sort((x, y) => (ATTRS.indexOf(x.a) - ATTRS.indexOf(y.a)) || ((x.ace ? 1 : 0) - (y.ace ? 1 : 0)) || ((x.rev ? 1 : 0) - (y.rev ? 1 : 0)));
+        out.eBacks = hid >= 0 ? open.slice(0, Math.max(0, mx - 1)).concat([{ hid: true }]) : open.slice(0, mx);
+      }
+    }
     return out;
   }
 
@@ -7243,8 +7315,18 @@
       return V7_LOOK.k * pc * (Vof(r1) + V7_LOOK.g * Vof(r2));
     };
   }
-  function v7Dist(st, v, prm) {
-    const backs = v.eBacks, seal = v.eSeal || null, fb = isPlain(st.v7.held) && st.v7.held.fb === 'other' ? 'other' : 'honest';
+  //   蓋一張（C.v7.backs.hide；view.eBacks 有 {hid:true} 那一格）：蓋著那張照 v7HidDist（公開牌單裡還沒亮過的配色）一種一種假設、照機率加起來；不讀他手上那張真正是什麼。
+  //     bk＝指定色背（假設用；給了就不再攤）。v7StarDist 同：沒給 bk 而有蓋著的＝各假設裡「那色有牌」的那幾種照機率合起來
+  function v7Dist(st, v, prm, bk) {
+    if (!bk) {
+      const H = v7HidDist(v, prm.wMain);
+      if (H) {
+        const open = v.eBacks.filter(b => b && !b.hid), D = { c: 0, o: 0, h: 0 }, A = { c: 0, o: 0, h: 0 };
+        for (const x of H) { const X = v7Dist(st, v, prm, open.concat([{ a: x.a, ace: x.ace }])); for (const a of ATTRS) { D[a] += x.p * X.D[a]; A[a] += x.p * X.A[a]; } }
+        return { D, A };
+      }
+    }
+    const backs = bk || v.eBacks, seal = v.eSeal || null, fb = isPlain(st.v7.held) && st.v7.held.fb === 'other' ? 'other' : 'honest';
     const h = v.hint || {}, rel = v.honesty ? v.honesty.rel : null, main = v.eMain;
     const S = v7Colors(backs).filter(a => a !== seal), can = a => a !== seal && backs.some(b => b && b.a === a && !b.ace), hasAce = a => backs.some(b => b && b.a === a && b.ace);
     const D = { c: 0, o: 0, h: 0 }, A = { c: 0, o: 0, h: 0 };
@@ -7265,14 +7347,26 @@
     }
     return { D, A };
   }
-  function v7StarDist(v, content) {
-    const left = v.eDeckIds.slice();
+  function v7StarDist(v, content, bk) {
+    if (!bk) {
+      const H = v7HidDist(v);
+      if (H) {
+        const open = v.eBacks.filter(b => b && !b.hid), per = H.map(x => { const b2 = open.concat([{ a: x.a, ace: x.ace }]); return { p: x.p, b2, SD: v7StarDist(v, content, b2) }; }), out = {};
+        for (const a of ATTRS) {
+          const has = per.filter(x => x.b2.some(b => b.a === a && !b.ace)), use = has.length ? has : per, tot = use.reduce((t, x) => t + x.p, 0), m = new Map();
+          for (const x of use) for (const [z, pz] of x.SD[a]) m.set(z, (m.get(z) || 0) + (tot > 0 ? x.p / tot : 1 / use.length) * pz);
+          out[a] = [...m.entries()].sort((x, y) => x[0] - y[0]);
+        }
+        return out;
+      }
+    }
+    const backs = bk || v.eBacks, left = v.eDeckIds.slice();
     for (const id of v.eThrownIds.concat(v.eCutIds || [])) { const k = left.indexOf(id); if (k >= 0) left.splice(k, 1); }
     const pub = {}; for (const x of v.eDeck || []) pub[x.id] = x;
     const cards = left.map(id => pub[id] || (content && content.cards && content.cards[id])).filter(c => c && !c.tier);
     const est = estStars(v, content), out = {};
     for (const a of ATTRS) {
-      const n = v.eBacks.filter(b => b && b.a === a && !b.ace).length;
+      const n = backs.filter(b => b && b.a === a && !b.ace).length;
       const vals = cards.filter(c => backOf(c) === a).map(c => star(c, a)).sort((x, y) => x - y), N = vals.length;
       if (!n || N < n) { out[a] = [[n ? est[a] : Math.min(est[a], 3), 1]]; continue; }
       const all = comb(N, n), d = []; let prev = 0;
@@ -7298,9 +7392,16 @@
     const prm = PRM.humanRead();
     if (!v7ModelOn(st, v) || !mem || typeof mem !== 'object') return prm;
     let M = mem.v7h; if (!isPlain(M) || v.n <= 1 || M.id !== st.e.id || M.at > v.n) M = mem.v7h = { id: st.e.id, at: 0, free: {} };
-    const backs = v.eBacks, seal = v.eSeal || null, X = v.hint && v.hint.kind === 'one' ? v.hint.attr : null;
+    const backs = v.eBacks.filter(b => b && !b.hid), seal = v.eSeal || null, X = v.hint && v.hint.kind === 'one' ? v.hint.attr : null;
+    const freeOf = (bs, x, sl) => !!x && !bs.some(b => b && b.a === x && b.ace) && bs.some(b => b && b.a !== x && b.a !== sl && !b.ace);
+    // v7 蓋一張：上一手蓋著的那張現在知道了（這一手翻開的那格 rev；沒有翻開的＝他上一手出的就是它，顏色在 st.log）→ 補記上一手他有沒有得選。都是畫面看得到的
+    if (isPlain(M.wait) && M.wait.n === v.n - 1) {
+      const r = v.eBacks.find(b => b && b.rev), l = (st.log || []).find(x => x && x.n === v.n - 1), hb = r ? { a: r.a, ace: !!r.ace } : l ? { a: l.eAttr, ace: !!l.eAce } : null;
+      if (hb) M.free[v.n - 1] = freeOf(M.wait.open.concat([hb]), M.wait.X, M.wait.seal);
+    }
+    if (backs.length !== v.eBacks.length) M.wait = { n: v.n, open: backs, X, seal }; else if (M.wait) delete M.wait;
     M.at = v.n;
-    M.free[v.n] = !!X && !backs.some(b => b && b.a === X && b.ace) && backs.some(b => b && b.a !== X && b.a !== seal && !b.ace);
+    M.free[v.n] = freeOf(backs, X, seal);
     let honest = 0, lies = 0;
     for (const l of st.log || []) { if (!l || !M.free[l.n] || (l.hk && l.hk !== 'one')) continue; if (l.eAttr === l.hint) honest++; else lies++; }
     prm.q = (prm.q * 4 + honest) / (4 + honest + lies);
@@ -7309,7 +7410,20 @@
   // 策略心裡的客人模型 → {D: 三色機率, sides(Dx): evPick 吃的分布}。name＝PRM 的鍵或 'v7readerH'。舊規則（沒有色背或 A2 沒開）＝逐字舊算法（guestDist＋estStars）
   function guestModel(name, st, v, content, mem) {
     const prm = name === 'v7readerH' ? v7HumanPrm(st, v, mem) : PRM[name](st, v);
-    if (v7ModelOn(st, v)) { const X = v7Dist(st, v, prm), SD = v7StarDist(v, content); return { D: X.D, sides: Dx => v7Sides(Dx, X, SD) }; }
+    if (v7ModelOn(st, v)) {
+      const H = v7HidDist(v, prm.wMain);
+      if (H) {                                                       // v7 蓋一張：蓋著那張一種一種假設（v7HidDist），每種各算「他出哪色、那色幾星」，照機率合成一份（同色同星同是不是王牌的併在一起）
+        const open = v.eBacks.filter(b => b && !b.hid), D = { c: 0, o: 0, h: 0 }, M = new Map();
+        for (const x of H) {
+          const b2 = open.concat([{ a: x.a, ace: x.ace }]), X = v7Dist(st, v, prm, b2), SD = v7StarDist(v, content, b2);
+          for (const a of ATTRS) D[a] += x.p * X.D[a];
+          for (const s of v7Sides(X.D, X, SD)) { const key = s.side.attr + (s.side.ace ? 'A' : '') + s.side.star, m = M.get(key); if (m) m.p += x.p * s.p; else M.set(key, { p: x.p * s.p, side: s.side }); }
+        }
+        const mix = [...M.values()];
+        return { D, sides: Dx => mix.map(s => ({ p: D[s.side.attr] > 0 ? s.p * (Dx[s.side.attr] || 0) / D[s.side.attr] : 0, side: s.side })).filter(s => s.p > 0) };
+      }
+      const X = v7Dist(st, v, prm), SD = v7StarDist(v, content); return { D: X.D, sides: Dx => v7Sides(Dx, X, SD) };
+    }
     const est = estStars(v, content), D = guestDist(v, prm);
     return { D, sides: Dx => distSides(Dx, est) };
   }
@@ -7437,7 +7551,7 @@
   //   「他出得了的顏色」＝色背上有的、沒被封的（view().eSeal）
   {
     const raw = Object.assign({}, policyFns);                              // 還沒包頂點卡分支的原函式
-    const heldOf = v => { if (!Array.isArray(v.eBacks) || !v.eBacks.length) return null; const S = v7Colors(v.eBacks).filter(a => a !== v.eSeal); return S.length ? S : null; };
+    const heldOf = v => { if (!Array.isArray(v.eBacks) || !v.eBacks.length) return null; const S = v7Held(v).filter(a => a !== v.eSeal); return S.length ? S : null; };   // 蓋一張：蓋著那張可能的顏色都算他出得了（v7Held；公開資訊）
     policyFns.v7readerH = (st, R, mem, content) => {
       const v = view(st), os = pubOpts(v); if (!os.length) return null;
       if (!v.hint || !v7ModelOn(st, v)) return raw.humanRead(st, R, mem, content);
@@ -7526,7 +7640,7 @@
     isMajor, majorsOf, relicClash, relicFree, relicNeed, relicGive, carryBase, v7ForRun, relicStart, carryOffer, carrySet, counterNow, counterPool, counterPick,   // v7 C1／C2／C3
     v7RelicCfg, v7RelicFx, relicV7, relicInfo, handPlusOf,   // v7 C4
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
-    V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Card, v7ShopKept, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
+    V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Hide, v7HidDist, v7Held, v7Card, v7ShopKept, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
     v7FlipCfg, v7Flip, v7AbilityOf,
     hitFloor, backLook, restOf, restStep, luV7On, luV7Ctx, luV7Score, luV7Best, bagGainer, v7RestLook, _v7Look: V7_LOOK, _v7Pol: V7_POL };   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）

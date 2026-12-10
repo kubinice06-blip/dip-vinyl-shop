@@ -3499,6 +3499,8 @@
   //   rules：每條規則一個子開關（鍵＝規格 §2 的代號小寫）。還沒實作的先關著，實作那一棒量過再打開；開著的那幾條，下面對應的數字才會進快照。
   //   各條的數字（先放規格的起點值；調數字記在 dev/v7/build/TUNING.md）——
   //     a1 backs：色背。max＝他手上露幾張（暗手上限）。讀：engine view().eBacks（畫面與策略）、組牌時寫在牌上的 back。
+  //       hide（店主 2026-12-10 試玩回饋七「還有猜牌的樂趣嗎」）＝1：他手上剛拿的那一張封套蓋著（view().eBacks 那一格只有 {hid:true}，顏色不出引擎；下一手翻開；第一手照雜湊蓋一張；
+  //         這一手沒補牌＝沒有蓋著的）；0＝三張全亮。沒有這個鍵的快照（改版前開打的一趟）＝全亮。讀：engine beginHand／view／backLook、策略（v7HidDist／v7Held）。
   //     a2 held：手上有才出得了。fb＝讀你／唬人要去的顏色手上沒有時怎麼辦：'other' 換另一種唬法、還是沒有就照實；'honest' 直接照實。讀：engine beginHand。
   //     a3 decks：客人牌偏科、照身分配色。main＝主打軸目標星（[到第幾位, 最低, 最高]；0＝之後）、mix＝最低與最高不同的那一段，一副牌有幾成拿最高（主打色的先拿）、
   //       off＝其他軸最多幾星、shapes＝每個身分 7 張的配色（[主打色, 第二色, 第三色] 幾張；同一輪至少三種形狀）、
@@ -3535,7 +3537,7 @@
   C.v7 = {
     on: true,
     rules: { a1: true, a2: true, a3: true, a4: true, b1: true, b2: true, b3: true, c1: true, c2: true, c3: true, c4: true },   // S1a 打開 a1／a2／a3、S1b 打開 b1／b2／b3、E2 打開 a4、c1–c4（engine V7_IMPL）
-    backs: { max: 3 },
+    backs: { max: 3, hide: 1 },                                         // hide（店主 12-10 試玩回饋七）：1＝他剛拿的那張封套蓋著、0＝三張全亮（dev/v7/build/TUNING.md §9）
     // ↓ S1b 第一輪調整定的值（dev/v7/build/TUNING.md「R7」；量尺 T1–T6、T9 在這一組全過）：held.q（唬人上限 0.4→0.3）、decks.main（第 6–15 位 5→5–6 星、第 16 位起 6 星）、
     //   decks.shapes（一色偏到底的 5+1+1 改 4+2+1、4+2+1 改 3+2+2）、arc.hp（一般 13／18／22／25、藏家 15／17／19／22／25）、rest.n（2→3）
     // ↓ E3 第二輪調整（TUNING.md「第二輪」；n=200 三批種子）：decks.shopKeep 開（櫃檯箱子照這一輪的主打星壓；T12）、arc.hp 第 6 位起每段 +1（一般 13／19／23／26、藏家 15／18／20／23／26；T2）、

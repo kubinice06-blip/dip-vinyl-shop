@@ -1669,7 +1669,7 @@ export function gear2Problems(C, E) {
 // v7「讓對決更好玩」（C.v7；匯出 v7Problems(C, E)；規格 dev/v7/SPEC.md §1、§2；進度 dev/v7/build/NOTES.md）：
 //   C.v7 拿掉＝不檢查（engine v7Of＝null＝舊規則）；頂層鍵＝on／rules＋engine V7_SEC 的每一節（不准多、不准少：關著的規則也要有數字，打開才不會讀到 undefined）；
 //   on 布林；rules＝engine V7_RULES 每條一個布林（不多不少）；打開的只准是引擎已經接上的（engine V7_IMPL）；
-//   backs.max 1–5；held.fb 'other'｜'honest'、held.q／held.rho（可以不給；照實率曲線與讀你的 v7 蓋值，鍵＝C.trial.curve.q／read.rho 的鍵）；
+//   backs.max 1–5、backs.hide 0｜1（剛拿的那張蓋著）；held.fb 'other'｜'honest'、held.q／held.rho（可以不給；照實率曲線與讀你的 v7 蓋值，鍵＝C.trial.curve.q／read.rho 的鍵）；
 //   decks：star 分段表（[到第幾位, 最低, 最高]；位數嚴格遞增、最後一段 0＝之後；星 3–6、最低 ≤ 最高、主打星要比 off 高）、off 1–3、
 //     shapes＝一般與菁英客人每位一個（[主打色, 第二色, 第三色] 三個非負整數、不遞增、加起來＝那位的牌組張數、第 1 位起就三色＝每色 ≥1）、
 //     同一輪（3 位一般＋1 位菁英＋藏家）怎麼排都至少三種形狀、boss 三個正整數加起來＝藏家牌組張數、floor／lootKeep 布林；shopKeep（可以不給）{on 布林, from 某一輪的第一位}；
@@ -1710,7 +1710,11 @@ export function v7Problems(C, E) {
     return true;
   };
   const per = ((C.trial || {}).classes || []).length || 5;
-  if (ok(obj(V.backs), 'v7.backs 要是物件')) ok(int(V.backs.max, 1, 5), 'v7.backs.max 要是 1–5');
+  if (ok(obj(V.backs), 'v7.backs 要是物件')) {
+    ok(int(V.backs.max, 1, 5), 'v7.backs.max 要是 1–5');
+    ok(V.backs.hide === 0 || V.backs.hide === 1, 'v7.backs.hide 要是 0（三張全亮）或 1（剛拿的那張蓋著）');   // 店主 12-10 試玩回饋七
+    ok(Object.keys(V.backs).every(k => k === 'max' || k === 'hide'), 'v7.backs 有不認得的鍵（只認 max、hide）');
+  }
   if (ok(obj(V.held), 'v7.held 要是物件')) {
     ok(['other', 'honest'].includes(V.held.fb), "v7.held.fb 要是 'other'｜'honest'");
     // S1b 調整用的蓋值（可以不給）：q＝C.trial.curve.q 的鍵（照實率曲線的 v7 值）、rho＝C.trial.curve.read.rho 的鍵（讀你的 v7 值）

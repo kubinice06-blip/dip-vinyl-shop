@@ -116,6 +116,8 @@
 //     v7h＝{ bands（位數段 1-5／6-10／11-15／16-25／26+）, by:{段:{…}}, t7 }，都是原始次數（rulers.mjs 換成百分比）。只記主線客人場（序章那場、切磋不記），每手出牌前照這支策略走到的局面記：
 //       hands 手數；eN[k] 他手上 k 張；eCol[k] 他手上 k 色（色背 engine backOf；讀真值）；eAce 他手上有王牌；
 //       safe 有「他出得了的顏色都剋不到」的顏色（engine v7Safe）；safe4＝而且你那色出得了 ≥4 星；safeWin4＝而且那色剋得到他手上某一色（不會輸又有得賺）；
+//       蓋一張（C.v7.backs.hide 1 的對決）：safe／safe4／safeWin4／act.inSafe／probe.inSafe 照玩家看得到的算（蓋著那張可能的顏色都算他出得了：engine v7Held；「剋得到他」只看亮著的），
+//         另外多 hide＝{hands 手數, hid 有一張蓋著的手, col[k] 蓋著那張可能是 k 色, safeT 讀真值（＝全亮的話）有不會被剋的顏色的手, inSafeT[策略] 對照策略出在讀真值的不會被剋的顏色上}；eN／eCol／eAce 照舊讀真值
 //       pCol[t][k]＝你能打的顏色有 k 色（那色這手出得了的最高星 ≥t；t＝3／4／5；王牌能丟算它那一軸）；pBack[k] 你可出的牌主打色有 k 色；pCards[k] 你這手可出 k 張（不含王牌）；hands4／pCards4[k]＝同上、只算第 4 手起（E3）；pAce 王牌可丟；rest 休息中的張數；
 //       act＝這支策略實際出的：c／o／h 各幾手、ace、apex（這手發動輔助牌）、inSafe（出的是不會被剋的顏色）、back（出的是那張的主打色）；
 //       probe＝同一個局面拿對照策略（V7_PROBES）各出一次（不取亂數、不改狀態）：n、allSame 全部同色、inSafe[策略]、vsAct[策略]{attr 顏色跟實際不同, act 牌或顏色不同}、diff['甲|乙']{attr, act} 兩兩不同的手；
@@ -521,7 +523,11 @@ const v7ActKey = a => (!a ? '-' : a.ace ? 'A' : a.i + a.attr);
 function v7HandRec(HS, duel, act, K) {
   const b = v7Band(HS.d); if (b < 0) return;
   const B = HS.H.b[b], v = EN.view(duel), axisOf = a => (a ? (a.ace ? v.aceAxis || a.attr : a.attr) : null);
-  const eHand = (duel.e.hand || []).filter(Boolean), backs = EN.v7Backs(eHand), S = EN.v7Colors(backs), F = EN.v7Safe(S);
+  const eHand = (duel.e.hand || []).filter(Boolean), backs = EN.v7Backs(eHand), S = EN.v7Colors(backs);
+  // 蓋一張（C.v7.backs.hide 1；店主 12-10 試玩回饋七）：「不會被剋的顏色」改照玩家看得到的算——亮著的色背＋蓋著那張可能的顏色（engine v7Held；公開資訊）。沒有蓋著的＝跟讀真值同一份
+  const hideOn = EN.v7Hide(duel), hidden = hideOn && (v.eBacks || []).some(x => x && x.hid), lit = hidden ? EN.v7Colors(v.eBacks) : S, F = EN.v7Safe(hidden ? EN.v7Held(v) : S);
+  const Hd = hideOn ? B.hide || (B.hide = { hands: 0, hid: 0, col: zN(4), safeT: 0, inSafeT: Object.fromEntries(V7_PROBES.map(k => [k, 0])) }) : null, FT = hideOn ? EN.v7Safe(S) : null;
+  if (Hd) { Hd.hands++; if (hidden) { Hd.hid++; Hd.col[new Set((EN.v7HidDist(v) || []).map(x => x.a)).size]++; } if (FT.length) Hd.safeT++; }
   B.hands++; B.eN[Math.min(4, eHand.length)]++; B.eCol[S.length]++; if (backs.some(x => x.ace)) B.eAce++;
   // 你這手：每色出得了的最高星（王牌能丟＝算它那一軸）、可出幾張、主打色幾色、休息幾張
   const legal = EN.legalActions(duel), hand = duel.p.hand || [], idx = [...new Set(legal.filter(a => !a.ace).map(a => a.i))], aceOk = legal.some(a => a.ace);
@@ -533,7 +539,7 @@ function v7HandRec(HS, duel, act, K) {
   B.pCards[Math.min(6, idx.length)]++; if (aceOk) B.pAce++;
   if ((duel.n | 0) >= 4) { B.hands4++; B.pCards4[Math.min(6, idx.length)]++; }   // E3：第 4 手起手上可出幾張（休息 2／3 手對照表用）
   B.rest += hand.filter(Boolean).length - idx.length;
-  if (F.length) { B.safe++; const F4 = F.filter(a => top[a] >= 4); if (F4.length) B.safe4++; if (F4.some(a => S.some(x => EN.BEATS[a] === x))) B.safeWin4++; }
+  if (F.length) { B.safe++; const F4 = F.filter(a => top[a] >= 4); if (F4.length) B.safe4++; if (F4.some(a => lit.some(x => EN.BEATS[a] === x))) B.safeWin4++; }
   // 這支策略實際出的
   const ax = axisOf(act), ak = v7ActKey(act);
   if (act.ace) B.act.ace++; if (act.apex) B.act.apex++; if (ax) B.act[ax]++;
@@ -545,7 +551,7 @@ function v7HandRec(HS, duel, act, K) {
   const P = B.probe, got = {};
   for (const k of V7_PROBES) { const a = EN.policies[k](duel, null, HS.mem[k] || (HS.mem[k] = {}), K); got[k] = { attr: axisOf(a), key: v7ActKey(a) }; }
   P.n++; if (V7_PROBES.every(k => got[k].attr === got[V7_PROBES[0]].attr)) P.allSame++;
-  for (const k of V7_PROBES) { if (F.includes(got[k].attr)) P.inSafe[k]++; if (got[k].attr !== ax) P.vsAct[k].attr++; if (got[k].key !== ak) P.vsAct[k].act++; }
+  for (const k of V7_PROBES) { if (F.includes(got[k].attr)) P.inSafe[k]++; if (Hd && FT.includes(got[k].attr)) Hd.inSafeT[k]++; if (got[k].attr !== ax) P.vsAct[k].attr++; if (got[k].key !== ak) P.vsAct[k].act++; }
   for (const [x, y] of V7_PAIRS) { const D = P.diff[x + '|' + y]; if (got[x].attr !== got[y].attr) D.attr++; if (got[x].key !== got[y].key) D.act++; }
   // T7：拿掉配件，--v7t7 那支策略出的顏色變不變
   const rel = (duel.p.relics || []).map(r => r && r.id).filter(Boolean);

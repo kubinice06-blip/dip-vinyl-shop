@@ -7458,6 +7458,10 @@ section('43 v7 骨架（content C.v7；舊段落用 V7OFF）：check-content、v
 
 // ---------------- v7 S1a 共用（#44 起；出貨 content＝C.v7.on true，規則用 newRun 的 o.v7 清單指定，不看 C.v7.rules 開了哪幾條）----------------
 const V7K = Object.assign({}, C0V7, { cards: CARDS, bins: BINS });
+// 蓋一張（店主 2026-12-10 試玩回饋七；content C.v7.backs.hide 出貨 1）：#46、#57 裡「整趟每手的 eBacks＝他手牌的色背」「他出的那張一定在色背上」這兩條是全亮的規則，
+//   用 hide 0 的拷貝（V7K0）驗；蓋一張的規則在 #60
+const HIDE0 = c => Object.assign({}, c, { v7: Object.assign({}, c.v7, { backs: Object.assign({}, c.v7.backs, { hide: 0 }) }) });
+const V7K0 = HIDE0(V7K);
 const v7Run = (sk, v7, o) => EN.newRun(V7K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false, v7 }, o || {}));
 // 這一位客人的牌（直接叫 trialDeck；V＝要給的 v7 快照，沒給＝run.v7）
 const v7Deck = (r, id, pos, V, extra) => EN.trialDeck(V7K, id, pos, Object.assign({ seedKey: r.seedKey, runNo: r.runNo, playerAce: r.ace, bossAce: r.bossAce, bossCard: r.bossCard, tier: r.tier,
@@ -7926,7 +7930,7 @@ section('46 v7 A1 色背（引擎側 view().eBacks）＋策略接上色背：a1 
   // ---- 整趟：a1 開著每手都有 eBacks＝他真正手牌的色背（排序後）；a2,a3（沒開 a1）整趟都沒有 ----
   { let hands = 0, bad = 0, none = 0;
     v7Play('a1-run', 'a1,a2,a3', 12, 'v7readerH', { hand: duel => { const v = EN.view(duel); hands++; if (J(v.eBacks) !== J(EN.v7Backs(duel.e.hand)) || v.eBacks.length !== duel.e.hand.filter(Boolean).length || v.eBacks.length > 3) bad++;
-      for (let i = 1; i < v.eBacks.length; i++) if (ATTRS.indexOf(v.eBacks[i].a) < ATTRS.indexOf(v.eBacks[i - 1].a)) bad++; } });
+      for (let i = 1; i < v.eBacks.length; i++) if (ATTRS.indexOf(v.eBacks[i].a) < ATTRS.indexOf(v.eBacks[i - 1].a)) bad++; } }, V7K0);
     v7Play('a1-run', 'a2,a3', 6, 'thoughtful', { hand: duel => { if ('eBacks' in EN.view(duel)) none++; } });
     ok(hands > 30 && bad === 0 && none === 0, '整趟：a1 開著每手的 eBacks＝他手牌的色背（排序後、最多 3 張）；a1 沒開整趟不給', { hands, bad, none }); }
 
@@ -9171,7 +9175,7 @@ section('57 v7 backLook：你這一步對他某張色背的結果範圍（那色
           for (const act of EN.legalActions(duel)) for (const b of backs.concat([{ a: 'c' }, { a: 'o' }, { a: 'h' }])) if (J(EN.backLook(y, act, b)) !== J(EN.backLook(duel, act, b))) blindBad++;
         }
         if (Array.isArray(duel.p.rest)) duel.p.rest.forEach((z, i) => { if (z > 0) { restSkip++; if (EN.backLook(duel, { i, attr: 'c' }, { a: ea }).of !== 0) bad++; } });
-      } });
+      } }, V7K0);
     }
     ok(hands >= 300 && acts > 3000 && bad === 0 && off === 0 && allGood > 100 && allBad > 100 && mixed > 100 && exact1 > 50, '逐手 × 每個合法的一步：實際結算落在 backLook 的範圍裡（都佔便宜＝真的佔便宜而且扣他 ≥ minE、都吃虧＝真的吃虧而且扣你 ≤ maxP、只有一張＝一模一樣）；休息中的牌＝of 0', { hands, acts, off, allGood, allBad, mixed, exact1, restSkip, bad, worst });
     ok(blind >= 300 && blindBad === 0, '不讀隱藏真值：他這手真正出哪張換掉、手牌與牌堆換順序對調，每張色背的結果不變', { blind, blindBad }); }
@@ -9303,6 +9307,187 @@ section('59 序章猜唱片猜中的獎勵（店主 12-10；content C.guessBonus
       ok(r.money >= START + 500, '猜中的 $500 還在（特價箱不花錢、序章打贏不給錢）', r.money);
     }
   }
+});
+
+// #60 v7 蓋一張（店主 2026-12-10 試玩回饋七「還有猜牌的樂趣嗎」；dev/v7/ui/FEEDBACK-1.md 七；content C.v7.backs.hide）
+section('60 v7 蓋一張（C.v7.backs.hide；店主 12-10 試玩回饋七）：check-content、進快照、蓋的是哪張（第一手照雜湊、之後＝最新補進來的、沒補牌＝沒有）、下一手翻開（rev）、view 不洩漏（蓋著那張換成別色／別張，view、backLook、每支策略的出法一字不差）、他照樣出得了蓋著的那張、v7HidDist／v7Held（牌單＋提示）、策略的模型＝各假設照機率合起來、發動抽牌拿走蓋著的那張、hide 0＝沒有這個鍵的快照逐位元相同、存讀檔', () => {
+  EN.setCtx(null);
+  const K = V7K, J = x => JSON.stringify(x), cl = x => JSON.parse(J(x)), B = EN.BEATS;
+  const noKey = c => Object.assign({}, c, { v7: Object.assign({}, c.v7, { backs: { max: c.v7.backs.max } }) });   // 改版前的 content（backs 沒有 hide）
+  // ---- content 與快照 ----
+  { const bad = f => { const x = cl(C0V7.v7); f(x); return v7Problems(Object.assign({}, C0V7, { v7: x }), EN).filter(m => /backs/.test(m)).length; };
+    ok(C0V7.v7.backs.hide === 1 && v7Problems(C0V7, EN).length === 0 && v7Problems(HIDE0(C0V7), EN).length === 0, '出貨 content：backs.hide 1；0 也合法', v7Problems(C0V7, EN));
+    ok(bad(x => { x.backs.hide = 2; }) > 0 && bad(x => { delete x.backs.hide; }) > 0 && bad(x => { x.backs.hide = true; }) > 0 && bad(x => { x.backs.peek = 1; }) > 0, 'check-content：hide 只認 0｜1、不能不給、backs 多的鍵擋');
+    const r1 = v7Run('hide-snap', 'all'), r0 = EN.newRun(V7K0, { seedKey: 'hide-snap', runNo: 2, ace: 'hall', prologue: false, v7: 'all' }), rn = EN.newRun(noKey(K), { seedKey: 'hide-snap', runNo: 2, ace: 'hall', prologue: false, v7: 'all' });
+    eq([r1.v7.backs, r0.v7.backs, rn.v7.backs], [{ max: 3, hide: 1 }, { max: 3, hide: 0 }, { max: 3 }], 'run.v7.backs：hide 跟著 a1 進快照（沒有這個鍵的 content＝快照也沒有）');
+    const f1 = EN.startFight(r1, K, {}), f0 = EN.startFight(r0, V7K0, {}), fn = EN.startFight(rn, noKey(K), {});
+    eq([f1.duel.v7.backs, f0.duel.v7.backs, fn.duel.v7.backs], [{ max: 3, hide: 1 }, { max: 3, hide: 0 }, { max: 3 }], 'duel.v7.backs：對決快照也帶 hide');
+    ok(EN.v7Hide(f1.duel) && !EN.v7Hide(f0.duel) && !EN.v7Hide(fn.duel) && !EN.v7Hide({}) && !EN.v7Hide({ v7: { rules: { a2: true }, backs: { max: 3, hide: 1 } } }), 'v7Hide：hide 1 而且 a1 開著才算（hide 0、沒有這個鍵、沒有快照、a1 沒開＝false）');
+    ok(Number.isInteger(f1.duel.e.hid) && !('hid' in f0.duel.e) && !('rev' in f0.duel.e) && !('hid' in fn.duel.e) && !('rev' in fn.duel.e), 'hide 0／沒有這個鍵：duel.e 不多 hid、rev');
+    eq([EN.view(f1.duel).eBacks.length, EN.view(f1.duel).eBacks.filter(b => b.hid).length, EN.view(f0.duel).eBacks.filter(b => b.hid).length, EN.view(fn.duel).eBacks.filter(b => b.hid).length], [3, 1, 0, 0], '第一手：hide 1＝三格裡一格蓋著；hide 0／沒有這個鍵＝三格全亮');
+    const a2only = EN.newRun(K, { seedKey: 'hide-snap', runNo: 2, ace: 'hall', prologue: false, v7: 'a2,a3' }), fa = EN.startFight(a2only, K, {});
+    ok(!('backs' in a2only.v7) && !('hid' in fa.duel.e) && !('eBacks' in EN.view(fa.duel)), 'a1 沒開：快照沒有 backs、對決沒有 hid、view 沒有 eBacks'); }
+
+  // ---- 整趟逐手：蓋的是哪張、翻開的時機、view 的形狀、不洩漏、策略不偷看 ----
+  { const POLS = ['v7readerH', 'v7reader', 'v7safe', 'v7back', 'thoughtful', 'humanRead', 'oldReader', 'formula', 'novice'];
+    const st = { hands: 0, hid: 0, none: 0, first: 0, firstBad: 0, firstIdx: [0, 0, 0], newest: 0, bad: 0, rev: 0, revBad: 0, shape: 0, leak: 0, leakN: 0, look: 0, pol: 0, polN: 0, playHid: 0, twice: 0, tail: 0, worst: [] };
+    const note = (k, x) => { st[k]++; if (st.worst.length < 4) st.worst.push([k, x]); };
+    for (const [pol, sd, mx, ace] of [['v7readerH', 'hd-a', 12, 'hall'], ['novice', 'hd-b', 10, 'hall'], ['v7safe', 'hd-c', 10, 'pearl'], ['v7reader', 'hd-d', 14, 'heresy'], ['v7back', 'hd-e', 10, 'hall'], ['v7readerH', 'hd-f', 16, 'pearl']]) {
+      if (QUICK && (sd === 'hd-d' || sd === 'hd-f')) continue;
+      let prev = null;                                               // 上一手：{duel 身分, n, hidCard, pile}
+      v7Play(sd, 'all', mx, pol, { duel: () => { prev = null; }, hand: duel => {
+        const E = duel.e, v = EN.view(duel), hand = E.hand, n = duel.n; st.hands++;
+        const hid = Number.isInteger(E.hid) ? E.hid : -1, drew = prev ? prev.pile - E.pile.length : hand.length;
+        // 蓋的是哪張
+        if (n === 1) { st.first++; const want = Math.floor(EN.hash01('hide#' + (E.hkey >>> 0) + '#1') * hand.length); if (hid !== want || prev) note('firstBad', { hid, want }); else st.firstIdx[hid]++; }
+        else if (drew > 0) { st.newest++; if (hid !== hand.length - 1) note('bad', { n, hid, len: hand.length, drew }); }
+        else { st.tail++; if (hid !== -1 || E.pile.length) note('bad', { n, hid, pile: E.pile.length, tail: 1 }); }
+        if (hid >= 0) { st.hid++; if (!hand[hid]) note('bad', 'hid 指到空格'); } else st.none++;
+        // 翻開：上一手蓋著的那張還在手上＝這一手 rev 指著它、而且不是這一手蓋著的；不在了（他出掉了）＝沒有 rev
+        const pc = prev ? prev.hidCard : null, at = pc ? hand.indexOf(pc) : -1;
+        if (at >= 0) { st.rev++; if (E.rev !== at || at === hid) note('revBad', { n, rev: E.rev, at, hid }); if (hid === at) st.twice++; }
+        else if ('rev' in E) note('revBad', { n, rev: E.rev, stale: 1 });
+        // view 的形狀：張數＝手牌張數；蓋著的那格在最後、只有 {hid:true}；其餘＝亮著那幾張的色背照舊排；rev 剛好標在翻開那張的顏色上
+        const open = hand.filter((c, i) => c && i !== hid), want = EN.v7Backs(open), got = v.eBacks.filter(b => !b.hid).map(b => ({ a: b.a, ace: b.ace }));
+        const nHid = v.eBacks.filter(b => b.hid).length, revs = v.eBacks.filter(b => b.rev);
+        if (v.eBacks.length !== hand.length || nHid !== (hid >= 0 ? 1 : 0) || (hid >= 0 && J(v.eBacks[v.eBacks.length - 1]) !== '{"hid":true}') || J(got) !== J(want)
+          || revs.length !== (at >= 0 ? 1 : 0) || (at >= 0 && (revs[0].a !== EN.backOf(hand[at]) || revs[0].hid))) note('shape', { n, eBacks: v.eBacks, want, hid, at });
+        // 他照樣出得了蓋著的那張（A2 不變：plan 指到蓋著那格的手數 > 0）
+        if (hid >= 0 && duel.plan && duel.plan.idx === hid) st.playHid++;
+        if (hid >= 0) {
+          // 不洩漏：蓋著那張換成別色的牌（卡池裡另一張、色背不同；連 id、星數都換）→ view、backLook、每支策略的出法一字不差
+          const cur = hand[hid], cb = EN.backOf(cur), y = cl(duel), base = J(v);
+          for (const a2 of ATTRS.filter(a => a !== cb)) {
+            y.e.hand[hid] = { id: 'zz-swap-' + a2, artist: 'zz', album: 'zz', c: a2 === 'c' ? 6 : 1, o: a2 === 'o' ? 6 : 1, h: a2 === 'h' ? 6 : 1, tier: null, genres: [], region: 'xx', back: a2 };
+            st.leakN++; if (J(EN.view(y)) !== base) note('leak', { n, a2 });
+            for (const act of EN.legalActions(duel)) for (const b of v.eBacks.concat([{ hid: true }])) if (J(EN.backLook(y, act, b)) !== J(EN.backLook(duel, act, b))) note('look', { n, act, b });
+            for (const p of POLS) { st.polN++; if (J(EN.policies[p](y, null, {}, K)) !== J(EN.policies[p](duel, null, {}, K))) note('pol', { n, p, a2 }); }
+          }
+          const L = EN.backLook(duel, EN.legalActions(duel)[0], v.eBacks[v.eBacks.length - 1]);
+          if (!(L.hid === true && L.of === 0 && L.rel === null && L.best === null)) note('look', L);
+          if (base.includes(J(cur.id)) && !(v.eDeckIds || []).includes(cur.id)) note('leak', 'view 有蓋著那張的 id');
+        }
+        prev = { n, hidCard: hid >= 0 ? hand[hid] : null, pile: E.pile.length };
+      } }, K, { ace });
+    }
+    ok(st.hands > (QUICK ? 100 : 180) && st.first > 30 && st.firstBad === 0 && st.firstIdx.every(x => x > 0), '第一手：照 hash01(hide#hkey#1) 從剛補的那幾張挑一張蓋（三個位置都抽得到；不取對決亂數）', st);
+    ok(st.newest > (QUICK ? 60 : 120) && st.bad === 0, '之後每一手：有補牌＝蓋最新補進來的那張（他手牌最後一格）', st);
+    ok(st.tail > 0 && st.none === st.tail && st.hid === st.first + st.newest, '這一手沒補牌（牌堆空了）＝沒有蓋著的；其餘每一手剛好一張', st);
+    ok(st.rev > 40 && st.revBad === 0 && st.twice === 0, '翻開的時機：上一手蓋著的那張還在手上＝這一手翻開（rev），同一張不會連蓋兩手；他出掉了＝沒有 rev', st);
+    ok(st.shape === 0, 'view().eBacks：張數照舊、蓋著那格排最後只有 {hid:true}、其餘照 經典→冷門→硬蕊 排、rev 只標剛翻開的那一格', st.worst);
+    ok(st.leakN > 200 && st.leak === 0 && st.look === 0, '不洩漏：蓋著那張換成別色的牌，view() 與 backLook 一字不差；backLook 對蓋著的那格＝{of 0, hid true}', st.worst);
+    ok(st.polN > 1800 && st.pol === 0, '策略不偷看：蓋著那張換成別色，九支策略（看色背的四支＋會讀的三支＋口訣、新手）的出法不變', st.worst);
+    ok(st.playHid > 20, '他照樣出得了蓋著的那張（plan 指到蓋著那格）', st.playHid);
+    console.log('     hide runs: ' + J({ hands: st.hands, hid: st.hid, tail: st.tail, rev: st.rev, playHid: st.playHid, firstIdx: st.firstIdx })); }
+
+  // ---- v7HidDist／v7Held：公開牌單扣掉丟過的、被拿掉的、亮著的＝候選；提示也是線索 ----
+  { const D7 = [['c1', 'c'], ['c2', 'c'], ['c3', 'c'], ['o1', 'o'], ['o2', 'o'], ['h1', 'h'], ['h2', 'h']].map(([id, back]) => ({ id, c: back === 'c' ? 5 : 2, o: back === 'o' ? 5 : 2, h: back === 'h' ? 5 : 2, tier: null, back }));
+    const V = (o) => Object.assign({ eDeck: D7, eDeckIds: D7.map(x => x.id), eThrownIds: [], eCutIds: [], eBacks: [{ a: 'o', ace: false }, { a: 'h', ace: false }, { hid: true }], hint: { attr: null, kind: 'none', set: ATTRS.slice() }, eMain: null }, o || {});
+    const P = (v, w) => { const H = EN.v7HidDist(v, w), o = { c: 0, o: 0, h: 0 }; if (!H) return null; for (const x of H) o[x.a] += x.p; return [o.c, o.o, o.h].map(x => Math.round(x * 1e6) / 1e6); };
+    eq(EN.v7HidDist(V({ eBacks: [{ a: 'o', ace: false }, { a: 'h', ace: false }, { a: 'c', ace: false }] })), null, '沒有蓋著的＝null');
+    eq(P(V()), [0.6, 0.2, 0.2], '不露：只照牌單（7 張扣掉亮著的冷門、硬蕊各一＝經典 3、冷門 1、硬蕊 1）');
+    eq(P(V({ eThrownIds: ['c1', 'c2'], eCutIds: ['h2'] })), [0.5, 0.5, 0], '丟過的、被拿掉的不算（經典剩 1、冷門 1、硬蕊 0）');
+    eq(P(V({ hint: { attr: 'c', kind: 'one', set: ['c'] } })), [1, 0, 0], '明指經典、亮著的沒有經典＝蓋著的一定是經典');
+    eq(P(V({ hint: { attr: 'o', kind: 'one', set: ['o'] } })), [0.5, 0.25, 0.25], '明指冷門（亮著的有）：手上顏色越少越可能打算出冷門（三色 1/3、兩色 1/2）');
+    eq(P(V({ hint: { attr: 'o', kind: 'one', set: ['o'] }, eMain: 'o' }), 0.8), [Math.round(0.6 * 0.8 / (0.6 * 0.8 + 0.4 * (0.8 / 0.9)) * 1e6) / 1e6, Math.round(0.2 * (0.8 / 0.9) / (0.6 * 0.8 + 0.4 * (0.8 / 0.9)) * 1e6) / 1e6, Math.round(0.2 * (0.8 / 0.9) / (0.6 * 0.8 + 0.4 * (0.8 / 0.9)) * 1e6) / 1e6], '有常出那色的先驗（wMain）：跟 v7Dist 同一組權重');
+    eq(P(V({ hint: { attr: null, kind: 'half', not: 'c', set: ['o', 'h'] } })), [0.333333, 0.333333, 0.333333], '半指「不是經典」：三色都有時一半機率這樣講、只有冷門硬蕊時一定這樣講');
+    eq(P(V({ hint: { attr: null, kind: 'half', not: 'o', set: ['c', 'h'] } })), [1, 0, 0], '半指「不是冷門」而冷門亮著：手上只有兩色的話被排除的一定是沒有的那色＝蓋著的是經典');
+    eq([EN.v7Held(V()), EN.v7Held(V({ eThrownIds: ['c1', 'c2', 'c3'] })), EN.v7Held(V({ eBacks: [{ a: 'o', ace: false }, { hid: true }], eThrownIds: ['c1', 'c2', 'c3', 'h1', 'h2'] })), EN.v7Held(V({ eBacks: [{ a: 'o', ace: false }, { a: 'h', ace: false }] }))],
+      [['c', 'o', 'h'], ['o', 'h'], ['o'], ['o', 'h']], 'v7Held：亮著的＋蓋著那張可能的顏色（牌單裡已經沒有經典＝經典不算）；沒有蓋著的＝亮著的');
+    eq(EN.v7Held(V({ eBacks: [{ a: 'o', ace: false }, { a: 'o', ace: false }, { hid: true }], hint: { attr: 'h', kind: 'one', set: ['h'] } })), ['o', 'h'], 'v7Held：明指硬蕊、亮著兩張冷門＝蓋著的是硬蕊（經典不算）');
+    // 王牌：牌單裡的王牌算它那一軸的「王牌」候選；亮著的王牌扣掉
+    const DA = D7.slice(0, 6).concat([{ id: 'ace', c: 2, o: 2, h: 5, tier: 'heresy', back: 'h' }]);
+    const ha = EN.v7HidDist(V({ eDeck: DA, eDeckIds: DA.map(x => x.id) }));
+    ok(ha.some(x => x.a === 'h' && x.ace) && !ha.some(x => x.a === 'h' && !x.ace) && Math.abs(ha.reduce((t, x) => t + x.p, 0) - 1) < 1e-9, '候選裡有王牌（硬蕊那一軸、ace:true）；機率加起來 1', ha);
+    eq(EN.v7HidDist(V({ eDeck: DA, eDeckIds: DA.map(x => x.id), eBacks: [{ a: 'o', ace: false }, { a: 'h', ace: true }, { hid: true }] })).filter(x => x.ace), [], '王牌亮著＝候選裡沒有王牌');
+    eq(P(V({ eThrownIds: D7.map(x => x.id) })), [0.333333, 0.333333, 0.333333], '候選是空的（不該發生）＝三色平分');
+    eq(P(V({ eBacks: [{ a: 'o', ace: false }, { a: 'h', ace: false }, { hid: true }], eThrownIds: ['c1', 'c2', 'c3'], hint: { attr: 'c', kind: 'one', set: ['c'] } })), [0, 0.5, 0.5], '提示跟每一種都對不上（不該發生）＝退回只照牌單'); }
+
+  // ---- 策略的模型：v7Dist／guestModel＝蓋著那張一種一種假設、照機率合起來；v7safe／v7back 照 v7Held ----
+  { const r = v7Run('hide-model', 'all'); let n = 0, bad = 0, sum = 0, safeN = 0, safeBad = 0, det = 0;
+    for (let pos = 0; pos < 6 && !r.over; pos++) {
+      const f = EN.startFight(r, K, {}); if (!f) break; const d = f.duel, mem = {};
+      for (let g = 0; g < 12 && !d.over; g++) {
+        const v = EN.view(d), H = EN.v7HidDist(v, 0.7);
+        if (H) {
+          const prm = { q: 0.7, rho: 0.4, beta: 0.7, wMain: 0.7 }, X = EN.v7Dist(d, v, prm), open = v.eBacks.filter(b => !b.hid), M = { c: 0, o: 0, h: 0 };
+          for (const x of H) { const Y = EN.v7Dist(d, v, prm, open.concat([{ a: x.a, ace: x.ace }])); for (const a of ATTRS) M[a] += x.p * Y.D[a]; }
+          n++; sum += Math.abs(X.D.c + X.D.o + X.D.h - 1);
+          if (ATTRS.some(a => Math.abs(X.D[a] - M[a]) > 1e-12)) bad++;
+          if (H.length === 1) det++;
+          const S = EN.v7Held(v).filter(a => a !== v.eSeal), F = EN.v7Safe(S), a1 = EN.policies.v7safe(d, null, {}, K), ax = a1.ace ? v.aceAxis : a1.attr;
+          if (F.length && EN.legalActions(d).some(a => !a.ace && F.includes(a.attr))) { safeN++; if (!F.includes(ax)) safeBad++; }
+          const SD = EN.v7StarDist(v, K); if (!ATTRS.every(a => Array.isArray(SD[a]) && SD[a].length && Math.abs(SD[a].reduce((t, z) => t + z[1], 0) - 1) < 1e-9)) bad++;
+        }
+        EN.resolveTurn(d, EN.policies.v7readerH(d, null, mem, K));
+      }
+      EN.finishFight(r, K); while (r.pending && !r.over) { const ch = EN.runPolicy(r, K) || EN.cPolicy(r, K, {}); if (!ch || !EN.choose(r, K, ch).ok) break; }
+    }
+    ok(n >= 12 && bad === 0 && sum < 1e-9, 'v7Dist（有蓋著的）＝每一種假設的 v7Dist 照 v7HidDist 的機率合起來；三色機率加起來 1；v7StarDist 每色的星數分布加起來 1', { n, bad, sum });
+    ok(safeN === 0 || safeBad === 0, 'v7safe：照 v7Held 算不會被剋的顏色（有就出在裡面）', { safeN, safeBad });
+    // 擺好的局面：亮著兩張冷門、蓋著那張照牌單只可能是冷門＝他只出得了冷門 → v7safe／v7back 出剋冷門的硬蕊（或同色的冷門）；牌單裡還有經典＝經典也算，沒有穩賺的顏色
+    const mk = (id, c, o, h, back) => ({ id, artist: id, album: id, c, o, h, tier: null, genres: [], region: 'xx', back });
+    const deckOf = bs => bs.map((b, i) => mk('hm-' + b + i, b === 'c' ? 5 : 2, b === 'o' ? 5 : 2, b === 'h' ? 5 : 2, b));
+    const mkD = (bs) => { const eDef = Object.assign(EN.enemyDef(K, 'copycat', {}), { deck: deckOf(bs) }), pd = EN.playerDef(K, { bag: K.gifts.hall.slice(), ace: 'hall', hp: 14, maxHp: 14 }, {});
+      const d = EN.startDuel(pd, eDef, { seed: 11, hintTable: EN.hintTableOf(K), v7: { rules: { a1: true, a2: true }, backs: { max: 3, hide: 1 }, held: { fb: 'honest' } } }).duel; delete d.e.half; delete d.e.none; return d; };
+    const dO = mkD(['o', 'o', 'o', 'o', 'o']), vO = EN.view(dO);
+    eq([vO.eBacks.filter(b => b.hid).length, EN.v7Held(vO), EN.v7Safe(EN.v7Held(vO))], [1, ['o'], ATTRS.filter(y => B.o !== y)], '整副都是冷門：蓋著那張只可能是冷門＝他只出得了冷門');
+    const aS = EN.policies.v7safe(dO, null, {}, K), aB = EN.policies.v7back(dO, null, {}, K);
+    ok(aS && aS.attr === EN.COUNTER_OF.o && aB && aB.attr === EN.COUNTER_OF.o, 'v7safe／v7back：他只出得了冷門＝出剋冷門的那一色', [aS, aB]);
+    // 混色的牌單：亮著的兩張同色也不能當成「他只有一色」
+    let seen = 0, wrong = 0;
+    for (let sd = 1; sd <= 40; sd++) { const eDef = Object.assign(EN.enemyDef(K, 'copycat', {}), { deck: deckOf(['o', 'o', 'o', 'o', 'c', 'c', 'h']) }), pd = EN.playerDef(K, { bag: K.gifts.hall.slice(), ace: 'hall', hp: 14, maxHp: 14 }, {});
+      const d = EN.startDuel(pd, eDef, { seed: sd, hintTable: EN.hintTableOf(K), v7: { rules: { a1: true, a2: true }, backs: { max: 3, hide: 1 }, held: { fb: 'honest' } } }).duel, v = EN.view(d), lit = EN.v7Colors(v.eBacks);
+      if (lit.length !== 1) continue; seen++;
+      const truth = EN.v7Colors(EN.v7Backs(d.e.hand)), held = EN.v7Held(v);
+      if (!truth.every(a => held.includes(a))) wrong++;            // 真正手上有的顏色一定在 v7Held 裡（不會把他出得了的顏色算成出不了）
+    }
+    ok(seen > 3 && wrong === 0, 'v7Held 一定包住他真正出得了的顏色（亮著的同色、蓋著的是別色的局面）', { seen, wrong }); }
+  // v7Held ⊇ 真正手上的顏色（整趟逐手；提示的推論不會把真的顏色排除掉）
+  { let n = 0, miss = 0, sure = 0, sureBad = 0;
+    for (const sd of ['hh-a', 'hh-b', 'hh-c']) v7Play(sd, 'all', 14, 'v7readerH', { hand: duel => { const v = EN.view(duel); if (!v.eBacks.some(b => b.hid)) return; n++;
+      const cur = duel.e.hand[duel.e.hid], cb = EN.backOf(cur), H = EN.v7HidDist(v, 0.7), H0 = EN.v7HidDist(v);
+      if (!H.some(x => x.a === cb && x.p > 0) || !H0.some(x => x.a === cb && x.p > 0) || !EN.v7Held(v).includes(cb)) miss++;
+      if (H0.length === 1) { sure++; if (H0[0].a !== cb) sureBad++; } } });
+    ok(n > 120 && miss === 0 && sure > 20 && sureBad === 0, '整趟逐手：蓋著那張真正的顏色一定在 v7HidDist 的候選裡（機率 > 0）；候選只剩一種時就是它', { n, miss, sure, sureBad }); }
+
+  // ---- 發動抽牌（一拆就塌：少最大兩張，會拿到暗手）：蓋著的那格跟著挪；被拿走的就是它＝沒有蓋著的 ----
+  { let n = 0, bad = 0, gone = 0, kept = 0;
+    for (const sd of ['hc-a', 'hc-b', 'hc-c', 'hc-d']) v7Play(sd, 'all', 12, 'novice', { hand: duel => {
+      if (!EN.canApex(duel) || !Number.isInteger(duel.e.hid)) return;
+      const y = cl(duel), id = y.e.hand[y.e.hid].id, rid = Number.isInteger(y.e.rev) ? y.e.hand[y.e.rev].id : null; EN.activateApex(y); n++;
+      const cut = y.e.cut || [], v = EN.view(y);
+      if (cut.includes(id) && !y.e.hand.some(c => c.id === id)) { gone++; if ('hid' in y.e || v.eBacks.some(b => b.hid)) bad++; }
+      else { kept++; if (!Number.isInteger(y.e.hid) || y.e.hand[y.e.hid].id !== id || v.eBacks.filter(b => b.hid).length !== 1) bad++; }
+      if (rid && y.e.hand.some(c => c.id === rid) && (!Number.isInteger(y.e.rev) || y.e.hand[y.e.rev].id !== rid)) bad++;
+      if (v.eBacks.length !== y.e.hand.length) bad++;
+    } }, K, { ace: 'heresy' });
+    ok(n > 10 && bad === 0 && kept > 0, '發動抽牌之後：蓋著的那格還指著同一張；被拿走的就是它＝這一手沒有蓋著的（view 張數對得上）', { n, bad, gone, kept }); }
+
+  // ---- hide 0＝沒有這個鍵的快照：整趟逐手 view、事件、對決狀態、run 逐位元相同（只差快照裡那個鍵）----
+  { const strip = s => s.split('"backs":{"max":3,"hide":0}').join('"backs":{"max":3}');
+    for (const [pol, sd] of [['v7readerH', 'h0-a'], ['v7safe', 'h0-b'], ['thoughtful', 'h0-c']]) {
+      const A = [], Bq = [];
+      const a = v7Play(sd, 'all', 10, pol, { hand: duel => { A.push(J(EN.view(duel)), strip(J(duel))); } }, V7K0);
+      const b = v7Play(sd, 'all', 10, pol, { hand: duel => { Bq.push(J(EN.view(duel)), J(duel)); } }, noKey(K));
+      ok(A.length > 60 && A.length === Bq.length && A.every((x, i) => x === Bq[i]) && strip(J(a.r)) === J(b.r) && !J(a.r).includes('"hid"') && !A.some(x => x.includes('"rev"')), 'hide 0 與沒有這個鍵（改版前的快照）：' + pol + ' 整趟逐手 view／對決狀態／run 一字不差', { n: A.length, m: Bq.length });
+    } }
+  // ---- 改版前開打、打到一半的對決（快照沒有 hide）：照舊三張全亮打完；hide 1 的對決存讀檔後接著打，事件一樣 ----
+  { const rn = EN.newRun(noKey(K), { seedKey: 'hide-save', runNo: 2, ace: 'hall', prologue: false, v7: 'all' }), fn = EN.startFight(rn, noKey(K), {});
+    EN.resolveTurn(fn.duel, EN.legalActions(fn.duel)[0]);
+    const mid = cl(fn.duel); let lit = 0, n = 0;
+    while (!mid.over && n++ < 8) { const v = EN.view(mid); if (v.eBacks.every(b => !b.hid && !b.rev && ATTRS.includes(b.a)) && J(v.eBacks) === J(EN.v7Backs(mid.e.hand))) lit++; EN.resolveTurn(mid, EN.policies.v7readerH(mid, null, {}, K)); }
+    ok(n > 0 && lit === n && !('hid' in mid.e), '舊存檔的對決（快照沒有 hide）用新引擎接著打：每一手三張全亮', { n, lit });
+    const r1 = v7Run('hide-save', 'all'), f1 = EN.startFight(r1, K, {}); let same = 0, k = 0;
+    const d1 = f1.duel; let d2 = cl(d1);
+    while (!d1.over && k++ < 8) { const act = EN.policies.v7readerH(d1, null, {}, K); const e1 = EN.resolveTurn(d1, act), e2 = EN.resolveTurn(d2, act); if (J(e1) === J(e2) && J(EN.view(d1)) === J(EN.view(d2)) && J(d1) === J(d2)) same++; d2 = cl(d2); }
+    ok(k > 1 && same === k, 'hide 1 的對決每一手存讀檔（JSON）後接著打：事件、view、狀態一樣（hid／rev 跟著存）', { k, same });
+    const r2 = cl(r1); ok(J(r2.v7.backs) === '{"max":3,"hide":1}', 'run 存讀檔：快照的 hide 還在'); }
+  // ---- 亂數：hide 1 與 hide 0 的對決亂數流一樣（蓋哪張用雜湊；每手照樣 8 次）、他每一手出的牌也一樣（客人怎麼出牌一行不改）----
+  { const r1 = v7Run('hide-rng', 'all'), r0 = EN.newRun(V7K0, { seedKey: 'hide-rng', runNo: 2, ace: 'hall', prologue: false, v7: 'all' });
+    const d1 = EN.startFight(r1, K, {}).duel, d0 = EN.startFight(r0, V7K0, {}).duel; let n = 0, same = 0;
+    while (!d1.over && !d0.over && n++ < 8) { if (d1.rng === d0.rng && J(d1.plan) === J(d0.plan) && J(d1.e.hand) === J(d0.e.hand) && J(d1.e.pile) === J(d0.e.pile)) same++; const act = EN.legalActions(d1)[0]; EN.resolveTurn(d1, act); EN.resolveTurn(d0, act); }
+    ok(n > 1 && same === n && d1.rng === d0.rng, '同一場、你出一樣的牌：hide 1 與 hide 0 他的手牌、牌堆、計畫、對決亂數逐手相同（只差哪一張蓋著）', { n, same }); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

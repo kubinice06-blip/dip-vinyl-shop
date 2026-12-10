@@ -33,6 +33,8 @@
 //   T2  平均手數 3.8–4.6／剋中幾下倒 2.5–2.9（他開場聲望 ÷ 你剋中一下平均扣多少；REVIEW-theory §4 的定義）／六手比聲望條結束 ≤15%。v7readerH 那一格、全部位數；細目列分段。
 //   T3  第 6–15 位手型（v7readerH 那一格）：他只剩一色（色背 ≤1 色）≤15%；你只剩一色以下能打（那色出得了 ≥4 星的顏色 ≤1 種）≤20%；v7readerH 與 v7safe 出不一樣顏色的手 ≥25%。
 //   T4  「有不會輸又最賺的顏色」的手＝讀真值的最佳出法（v7reader）落在不會被剋的顏色上；第 6–10 位、第 11–25 位各 ≤50%。
+//   T4s 每一手有沒有一色穩賺（記錄；店主 12-10 試玩回饋七）：有「他出得了的顏色都剋不到」的顏色的手（v7h 的 safe）。蓋一張（C.v7.backs.hide 1）的一趟照玩家看得到的算
+//       （亮著的色背＋蓋著那張可能的顏色），細目另列「全亮的話」（v7h.hide.safeT）、有一張蓋著的手佔幾成、蓋著那張可能是幾色。T4 主列在蓋一張的一趟也是照玩家看得到的算。
 //   T5a 新手（novice 那一格）第 1–3 位死亡 8–15%。
 //   T5b 新手走到第 10 位不高於現況 +5 點（要 --base）；深度中位 ≥5。
 //   T6  整趟深度中位：v7readerH − v7safe ≥5 位（另列對 v7back、formula 的差，只供參考）。
@@ -176,6 +178,14 @@ const old = miss => (miss.length ? '〔舊規則下〕' : '');
   out.T4 = { cell: PRIME, b610: x, b1125: y, safeWin4: [a, b].map(S => (S && S.hands ? pc(S.safeWin4, S.hands) : null)) };
   row('T4', '有不會輸又最賺的顏色的手：第 6–10 位／第 11–25 位', x == null && y == null ? '—' : old(miss) + P(x) + '／' + P(y), '各 ≤50%', verdict(miss, x == null || y == null ? null : x <= 50 + 1e-9 && y <= 50 + 1e-9, y == null ? '第 11–25 位沒有樣本' : '沒有 v7h'));
   if (a || b) detail.push('T4 參考' + primeNote + '：手上有「不會被剋、剋得到他、你又出得了 ≥4 星」的顏色的手：第 6–10 位 ' + P(out.T4.safeWin4[0]) + '、第 11–25 位 ' + P(out.T4.safeWin4[1]) + '（主列＝讀真值的最佳出法落在不會被剋的顏色上）');
+  // 每一手有沒有一色穩賺（店主 12-10 試玩回饋七；TUNING §9）：有「他出得了的顏色都剋不到」的顏色的手。全亮＝照他手上三張算；蓋一張（v7h 有 hide）＝照玩家看得到的算
+  //   （亮著的色背＋蓋著那張可能的顏色：公開牌單扣掉丟過的、亮著的，還剩哪幾色），另列同一批手「全亮的話」是多少、有一張蓋著的手佔幾成、蓋著那張可能是幾色
+  { const sf = S => (S && S.hands ? pc(S.safe, S.hands) : null), hd = S => (S && S.hide && S.hide.hands ? S.hide : null), ha = hd(a), hb = hd(b);
+    out.T4s = { cell: PRIME, hide: !!(ha || hb), safe: [sf(a), sf(b)], safeT: [ha ? pc(ha.safeT, ha.hands) : null, hb ? pc(hb.safeT, hb.hands) : null], hid: [ha ? pc(ha.hid, ha.hands) : null, hb ? pc(hb.hid, hb.hands) : null],
+      col: [ha, hb].map(h => (h && h.hid ? h.col.map(x => pc(x, h.hid)) : null)), inSafeT: [a, b].map((S, i) => { const h = i ? hb : ha; return h && S.probe && S.probe.n ? pc(h.inSafeT.v7reader, S.probe.n) : null; }) };
+    row('T4s', '每一手有沒有一色穩賺（有他出得了的顏色都剋不到的顏色）：第 6–10 位／第 11–25 位' + (out.T4s.hide ? '〔蓋一張：照玩家看得到的算〕' : ''), out.T4s.safe[0] == null && out.T4s.safe[1] == null ? '—' : old(miss) + P(out.T4s.safe[0]) + '／' + P(out.T4s.safe[1]), '記錄', a || b ? '記錄' : '待 S1（沒有 v7h）');
+    if (out.T4s.hide) detail.push('T4s 蓋一張細目' + primeNote + '：同一批手如果三張全亮，有一色穩賺的手 第 6–10 位 ' + P(out.T4s.safeT[0]) + '、第 11–25 位 ' + P(out.T4s.safeT[1]) + '；讀真值的最佳出法落在「全亮的話不會被剋」的顏色上 ' + P(out.T4s.inSafeT[0]) + '／' + P(out.T4s.inSafeT[1])
+      + '；有一張蓋著的手 ' + P(out.T4s.hid[0]) + '／' + P(out.T4s.hid[1]) + '；蓋著那張照公開牌單可能是 1／2／3 色：第 6–10 位 ' + (out.T4s.col[0] ? [1, 2, 3].map(k => P(out.T4s.col[0][k])).join('／') : '—') + '、第 11–25 位 ' + (out.T4s.col[1] ? [1, 2, 3].map(k => P(out.T4s.col[1][k])).join('／') : '—')); }
 }
 // ---------------- T5a／T5b ----------------
 {
