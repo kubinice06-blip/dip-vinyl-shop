@@ -225,7 +225,13 @@ async function walk(browser, o) {
       if (st.none || st.scr === 'end' || st.scr === 'title' || st.over) {
         R.died = true; R.why = '這一趟結束了（' + st.scr + '，走到第 ' + R.maxPos + ' 位）';
         if (!st.none) {                                                   // 陣亡：等結算畫面出來，照樣掃壞字、（舊規則）v7 的 class
-          await page.waitForFunction(() => window.__lab.screen() === 'end', null, { timeout: 25000 }).catch(() => {});
+          // 12-10 回饋六：陣亡後老闆那幾句不再自己走，▼ 亮了點對白框，走到結算畫面（選項不碰，跟以前一樣）
+          for (const t1 = Date.now(); Date.now() - t1 < 40000;) {
+            const e = await C(page, () => ({ scr: window.__lab.screen(), menu: document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt').length, nx: !!document.querySelector('.lb-dq .nx.on') }));
+            if (e.scr === 'end') break;
+            if (e.nx && !e.menu) { await tapReady(page, '.lb-dq', 3000); R.dqTaps = (R.dqTaps || 0) + 1; }
+            await sleep(300);
+          }
           await sleep(1500);
           R.endScr = await screen(page);
           await station('結算', { sig: false });
