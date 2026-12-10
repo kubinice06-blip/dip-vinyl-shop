@@ -5,7 +5,7 @@
 // 第一段（對決：色背與手牌）：
 //   V0   v7 全關＝舊畫面：整頁沒有 v7 開頭的 class、他那格是「？」＋「蓋著」、稱號籤／品底小籤／頻率圓點／相剋說明那行照舊、封面上的 −1 與「壓」照舊；有底圖就逐像素比（舞台以下）
 //   V0b  v7 全關的其他畫面：來客、包包、配件、戰利品、挑王牌面板都沒有 v7 開頭的 class
-//   V1   色背開場：三欄、全名、王牌籤、「他・手上三張」、讀屏字、沒有封面與卡片 id、收掉的四樣、面積 ≥80%、字級 ≥11
+//   V1   色背開場：三欄（亮著的全名、蓋著的那一格「？」排最後、只有 class 與 data-k）、王牌籤、「他・手上三張」、讀屏字、沒有封面與卡片 id、收掉的四樣、面積 ≥80%、字級 ≥11
 //   V2   色背底下的詞：逐張打開，字與顏色＝測試自己用 E.preview 算的；「剋 −N」＝hitFloor；王牌跟同色的一般牌分開；收回＝清空；詞不相碰；點副色直接丟
 //   V2b  封色那一手：那一色的欄 .seal、沒開牌就寫「封住」、開哪張都是、讀屏字（封住）、下一手收掉
 //   V3   點名字小框：往上開、不蓋色背、整個在畫面裡、點擊區 ≥40×40、「▾」≥12px、點別處關、離開對決不留
@@ -42,16 +42,16 @@
 //        點第二列、「就帶這件」→ run.relics／save.relics 只剩那一件、櫃檯配件跟著重算、底欄配件出來；打完第 1 位回到來客畫面再讀存檔＝還是那一件
 //   V14b 存檔一件、沒有：不問（一件＝直接帶、沒有＝空的）
 //   V14c v7 全關（&v7=0）、存檔三件：不問、三件都帶、整頁沒有 v7 開頭的 class
-//   V15  規則卡：六行逐字不動（跟 v7 全關那一趟一樣）、正下方 .rv7＝ruleBacks、上場那一段「第 2 輪起…休息 {n} 手」、375×548 放得下不捲（沒學小卡與學會的小卡全亮兩種都量）；v7 全關＝沒有 .rv7、原本那兩句
+//   V15  規則卡：六行逐字不動（跟 v7 全關那一趟一樣）、正下方 .rv7＝ruleBacksHide（出貨值＝蓋一張的一趟、一行；hide 0 的一趟＝ruleBacks，在 V20c）、上場那一段「第 2 輪起…休息 {n} 手」、375×548 放得下不捲（沒學小卡與學會的小卡全亮兩種都量）；v7 全關＝沒有 .rv7、原本那兩句
 //   V15b 王牌的翻面三處（a4 的一趟 Lv1 就有）：規則卡翻面那一段、挑王牌面板（.apx-lv 不寫「學會翻面」、.apx-enc 看得到）、包包點王牌的資訊；v7 全關同樣 Lv1＝照舊（沒有、寫「下一級：學會翻面」）
-//   V16  老闆第一次講色背那句：客人開場白之後出、字＝ownerBacks、.v7s（z 7，名牌蓋不到）、色背金框（2px、閃三下、不吃點擊）；打開一張都還在；減少動態＝框照有不閃；
+//   V16  老闆第一次講色背那句：客人開場白之後出、字＝ownerBacksHide（出貨值＝蓋一張的一趟；hide 0 的一趟＝ownerBacks，在 V20c）、.v7s（z 7，名牌蓋不到）、色背金框（2px、閃三下、不吃點擊）；打開一張都還在；減少動態＝框照有不閃；
 //        丟第一手＝一起收、記 save.seen.v7backs；下一場不再說；舊規則的一趟、序章那一場不說（切磋在 V13d 一起量）
-//   V17  試玩面板「v7」那一段：沒帶 ?try=1 沒有小鈕；六顆（高 ≥44、字 ≥11）；色背開打（.dl.v7）；全關對照（同一位客人、舊畫面）；休息 3↔2 手（鈕上的字、content 那一組鍵、
+//   V17  試玩面板「v7」那一段：沒帶 ?try=1 沒有小鈕；七顆（高 ≥44、字 ≥11）；色背開打（.dl.v7）；全關對照（同一位客人、舊畫面）；休息 3↔2 手（鈕上的字、content 那一組鍵、
 //        開好的那一趟的快照與 view().restN、規則卡那句、重新整理回 3）；第 6 位上場列；舊的兩句在 v7 的一趟讀 C.v7.ui；帶配件開打（帶一件面板三列）；翻面（第 2 手、吐司寫的那一步真的會翻面）
 //   V9b  結果框（獨立驗證補）：上一手留下 .v7x／.v7x1 時，這一手四句補充句照樣另起一行（.l2.wrap）、看得到的每一句都在框裡；跟框上沒有留 class 時一模一樣
 //   V9c  結果框（獨立驗證補）：補充句跟數字同一行、收掉也不會變矮的那一手（「剋不動」三行字＋一句補充句），不掛 .v7x，補充句看得到、在框裡
 //   V18  正式站保護（獨立驗證補）：把 hostname 換成 dipvinyl.tw／www.dipvinyl.tw（請求由本機伺服器回，程式同一份）＝帶 ?try=1 也沒有試玩小鈕、沒有試玩面板、沒有「v7」那一段的鈕、
-//        沒有 __lab；sessionStorage 預先塞好試玩的接續指令（v7go:backs）也不會被執行（還在標題、沒有開出一趟、指令原封不動）。對照：<任何>.pages.dev 不帶 ?try 就有小鈕、點開有 v7 六顆
+//        沒有 __lab；sessionStorage 預先塞好試玩的接續指令（v7go:backs）也不會被執行（還在標題、沒有開出一趟、指令原封不動）。對照：<任何>.pages.dev 不帶 ?try 就有小鈕、點開有 v7 七顆
 //   V19  新帳號真的走完序章（店主 12-10 試玩回饋一、五）：沒有存檔、不帶 &v7=0 → 這一趟開局就有 v7 快照（十一條）；序章那一場照舊（.dl 沒有 v7、他那格「？」、對決沒有快照、老闆不講色背）；
 //        猜中＝「眼光真不錯」後面多一句「猜中的有賞。」＋吐司「猜中 +$500」各一次、run.money＝開局＋C.guessBonus.money、run.guess；猜錯（另一頁）＝都沒有、run 沒有 guess 這一欄；
 //        打完領獎（這時已經是 v7）：掉的那張收進包包（pending 沒有 kept）、老闆送的配件名字與說明＝E.relicInfo、拿一件；第 1 位＝.dl.v7、他那格三張色背、老闆那句＝ownerBacks、丟第一手收掉；第 2 位色背照有、那句不再說（整趟一次）
@@ -1799,7 +1799,7 @@ async function runSize(browser, w, h) {
       const perr = errs(p2.page).length;
       await p2.ctx.close();
       record('V16', size, sayOk && ptOk && openOk && rmOk && thrownOk && nextOk && offOk && pro.ok && !errs(page).length && !perr,
-        `第 7 位（還沒聽過）：客人開場白等點 ${gOn}（3 秒不點、老闆那句 ${early} 個）、點掉 ${gTap} 之後老闆泡泡 ${sayOn}「${a.say && a.say.tx}」＝ownerBacks ${!!a.say && a.say.tx === a.want}、class「${a.say && a.say.cls}」z ${a.say && a.say.z}（名牌 z ${J(a.tags.map(t => t.z))}）、${a.say && J([a.say.box.x, a.say.box.y, a.say.box.w, a.say.box.h])}、${a.say && a.say.fs}px、中心／左緣／右緣點到的是它自己 ${J(a.own)}、這時沒有別的泡泡與小提示 ${!a.others.length && !a.tip} ${sayOk}；` +
+        `第 7 位（還沒聽過）：客人開場白等點 ${gOn}（3 秒不點、老闆那句 ${early} 個）、點掉 ${gTap} 之後老闆泡泡 ${sayOn}「${a.say && a.say.tx}」＝ownerBacksHide（蓋一張的一趟） ${!!a.say && a.say.tx === a.want}、class「${a.say && a.say.cls}」z ${a.say && a.say.z}（名牌 z ${J(a.tags.map(t => t.z))}）、${a.say && J([a.say.box.x, a.say.box.y, a.say.box.w, a.say.box.h])}、${a.say && a.say.fs}px、中心／左緣／右緣點到的是它自己 ${J(a.own)}、這時沒有別的泡泡與小提示 ${!a.others.length && !a.tip} ${sayOk}；` +
         `色背金框 .v7bk.pt ${a.pt}：::before 框 ${a.bf && a.bf.bw} ${a.bf && a.bf.bc}、${a.bf && a.bf.an} ${a.bf && a.bf.du}×${a.bf && a.bf.it}、不吃點擊 ${a.bf && a.bf.pe}；色背 ${a.bk && J([a.bk.x, a.bk.y, a.bk.w, a.bk.h])}（他那格 ${a.slot && J([a.slot.x, a.slot.y, a.slot.w, a.slot.h])} overflow ${a.slotOv}）；4.2 秒後泡泡與框都還在、還沒記 seen ${a2.pt && !!a2.say && !a2.seen} ${ptOk}；` +
         `打開一張（${b.open}）→ 泡泡與框都在 ${openOk}；減少動態 → 框照有（${rm.bf && rm.bf.bw}）、不閃（${rm.bf && rm.bf.an}） ${rmOk}；丟第一手 → 泡泡 ${!!c.say}、框 ${c.pt}、save.seen.v7backs ${c.seen}（點繼續之後一樣沒有 ${!c2.say && !c2.pt}） ${thrownOk}；` +
         `下一場（第 ${pos2} 位、有色背 ${!!d2.bk}）等 5.2 秒：泡泡 ${!!d2.say}、框 ${d2.pt} ${nextOk}；舊規則的一趟（v7 全關、還沒聽過）：.v7s ${off.say}、金框 ${off.pt}、seen ${off.seen}、老闆泡泡的 z-index ${off.z}（加 .v7s 才是 ${off.z7}） ${offOk}；` +
@@ -1934,7 +1934,7 @@ async function runSize(browser, w, h) {
       const b = await probe('www.dipvinyl.tw', '?try=1');                                       // www 也一樣
       const c = await probe('dipvinyl.tw', '?try=1', { ss: 'v7go:backs', wait: 6000 });         // 預先塞好試玩的接續指令：不會被執行
       const d = await probe('dipvinyl.tw', '');                                                 // 什麼都不帶
-      const e = await probe('v7-fun.dip-vinyl-shop.pages.dev', '', { open: true });             // 對照：預覽站不帶 ?try 就有小鈕、點開有 v7 六顆
+      const e = await probe('v7-fun.dip-vinyl-shop.pages.dev', '', { open: true });             // 對照：預覽站不帶 ?try 就有小鈕、點開有 v7 七顆
       const prodOk = clean(a) && a.host === 'dipvinyl.tw' && a.lab === 'undefined' && clean(b) && b.host === 'www.dipvinyl.tw' && b.lab === 'undefined' && clean(d) && d.lab === 'undefined';
       const ssOk = clean(c) && c.ss === 'v7go:backs' && c.lab === 'undefined';
       const ctlOk = !!e && !e.err && e.chip === 1 && e.panel === 1 && e.v7btn === 7 && e.sec && e.lab === 'object';
@@ -2060,7 +2060,7 @@ async function runSize(browser, w, h) {
         `序章那一場（開打 ${!!d0}、站穩 ${dr0}、scr ${P.scr}）：.dl「${P.dl}」、v7 開頭的 class ${cls0.length}、他那格「？」${P.q}、色背 ${P.bk}、對決有快照 ${P.dv7}、view 有 eBacks ${P.hasBacks}、老闆講色背 ${P.backs} 次 ${proOk}；` +
         `打完領獎：掉的那張 ${drop && drop.id}（pending.kept ${drop && drop.kept}、這時 prologue＝${drop && drop.pro}）收進包包 ${!!drop && N.bag.includes(drop.id)}；老闆送配件 ${RP && J(RP.ids)}＝pending.relics ${RP && J(RP.ids) === J(RP.pend)}、名字與說明＝E.relicInfo ${RP && J(RP.got) === J(RP.want)}（跟舊的說明${RP && J(RP.want) === J(RP.old) ? '一樣' : '不一樣'}）、` +
         `拿第一件 → run.relics ${J(N.relics)}（加星的 ${N.major} 件）；到第 ${N.pos} 位、聲望 ${N.hp}/${N.maxHp}、存檔裡有快照 ${N.saved}；開打前挑王牌面板 ${ap}（按「就帶這張」）、只有一件配件不跳帶一件面板 ${!!AP && !AP.carry && !sheetAfter} ${rewardOk}；` +
-        `第 1 位：.dl「${F.dl}」、他那格色背 ${F.bk} 張 ${J(F.bkTx)}（沒有「？」${!F.q}）、對決有快照 ${F.dv7}、老闆泡泡「${F.say}」＝ownerBacks ${F.say === K.ownerBacks}、金框 ${F.pt}；丟第一手 → 泡泡收掉 ${!F2.say}、seen.v7backs ${F2.seen} ${firstOk}；` +
+        `第 1 位：.dl「${F.dl}」、他那格色背 ${F.bk} 張 ${J(F.bkTx)}（沒有「？」${!F.q}）、對決有快照 ${F.dv7}、老闆泡泡「${F.say}」＝ownerBacksHide ${F.say === K.ownerBacks}、金框 ${F.pt}；丟第一手 → 泡泡收掉 ${!F2.say}、seen.v7backs ${F2.seen} ${firstOk}；` +
         `第 2 位：色背 ${G.bk} 張、等 4 秒泡泡 ${!!G.say}、整趟老闆講色背 ${G.backs} 次 ${secondOk}；${errTxt(page)}${perr ? '；猜錯那一頁錯誤 ' + perr : ''}`);
     } catch (e) { record('V19', size, false, 'exception ' + e.message); await p2.ctx.close().catch(() => {}); }
     await ctx.close().catch(() => {});
