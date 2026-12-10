@@ -21,7 +21,7 @@
 //   V7RUN_SEEDS（逗號分開，v7 那幾趟依序用；陣亡就換下一個）、V7RUN_SHOT=<資料夾>（每個站點存一張圖）、V7RUN_SIG／V7RUN_REF（見上）、V7RUN_SAVE=<檔>（見 R0s）、V7RUN_POL（出牌用哪支策略，預設 v7reader；舊規則固定 thoughtful）
 import fs from 'fs';
 import path from 'path';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, seedRun, openTitle, tapAt, passLoot, lootReady, tapReady, tapHot, clearStall, screen, prologueToDuel } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, seedRun, openTitle, tapAt, passLoot, lootReady, tapReady, tapHot, clearStall, screen, prologueToDuel, tapSay } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const N = Math.max(0, +(process.env.V7RUN_N || 2)), TO = +(process.env.V7RUN_TO || 8), OLD_TO = +(process.env.V7RUN_OLD_TO || 6);
@@ -29,6 +29,7 @@ const ONLY = process.env.V7RUN_ONLY || '';
 const SEEDS = (process.env.V7RUN_SEEDS || '20261207,20261220,20261233,20261210,20261235,20261211').split(',').filter(Boolean);   // 用引擎照這支腳本的打法模擬過：這幾個種子比較走得到第 9 位（陣亡照樣換下一個）
 const SHOT = process.env.V7RUN_SHOT || '', SIG_OUT = process.env.V7RUN_SIG || '', SIG_REF = process.env.V7RUN_REF || '';
 const POL = process.env.V7RUN_POL || 'v7reader';
+const SAYWAIT = '.ds-say.owner.wait, .lb-toast.tapx';   // 老闆等玩家點的那一句（12-10 回饋六）
 const SAVE = process.env.V7RUN_SAVE || '';
 const DIE = process.env.V7RUN_DIE !== '0';
 const FRESH = process.env.V7RUN_FRESH !== '0', FRESH_TO = +(process.env.V7RUN_FRESH_TO || 2);
@@ -129,7 +130,11 @@ async function walk(browser, o) {
     const on = await C(page, () => { const b = document.querySelector('#tutTip .tut-tip'); return !!b && !b.hidden; }).catch(() => false);
     if (!on) return;
     R.tips++;
-    await page.waitForFunction(() => { const b = document.querySelector('#tutTip .tut-tip'); return !b || b.hidden; }, null, { timeout: 9000 }).catch(() => {});
+    // 12-10 店主試玩回饋六：小提示不再自己收（.tap＝等玩家點）。像真玩家：看 0.7 秒、點它一下；計時的那種（加速、自動遊玩）照舊等它收
+    const tp = await C(page, () => { const b = document.querySelector('#tutTip .tut-tip'); if (!b || b.hidden || !b.classList.contains('tap')) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }).catch(() => null);
+    if (tp) { await sleep(700); await page.touchscreen.tap(tp.x, tp.y); R.tipTaps = (R.tipTaps || 0) + 1; }
+    const shut = await page.waitForFunction(() => { const b = document.querySelector('#tutTip .tut-tip'); return !b || b.hidden; }, null, { timeout: tp ? 2500 : 9000 }).then(() => true, () => false);
+    if (tp && !shut) issue('小提示', '點了小提示 2.5 秒還沒收');
     await sleep(250);
   };
   try {
@@ -167,7 +172,7 @@ async function walk(browser, o) {
         tog: document.querySelectorAll('.ec-drawer [data-a=tog]').length, sel: document.querySelectorAll('.ec-drawer [data-a=tog].sel').length, run: !!window.__lab.run,
         picked: !!(window.__lab.run && window.__lab.run.shop && window.__lab.run.shop.bargainPicked), ask: window.__lab.run && window.__lab.run.carryAsk ? window.__lab.run.carryAsk.slice() : null,
         busy: !!document.querySelector('.lb-toast:not(.out), .ds-say.owner'), stall: !!(window.__lab.run && window.__lab.run.pending && window.__lab.run.pending.type === 'stall'),
-        info: !!document.querySelector('#cardInfoMask'), drawer: !!document.querySelector('.ec-drawer') }));
+        info: !!document.querySelector('#cardInfoMask'), drawer: !!document.querySelector('.ec-drawer'), dqNx: !!document.querySelector('.lb-dq .nx.on:not(.choice)') }));
       if (st.info) { await tapReady(page, '#ciClose', 3000); await sleep(300); continue; }   // 唱片資訊被點開了（抽屜滑進來時點到封面）：關掉
       const kind = /v7carry/.test(st.sheet) ? 'v7carry' : /apxpick/.test(st.sheet) ? 'apxpick' : /seeds/.test(st.sheet) ? 'seeds' : (st.tog || /bargain/.test(st.sheet)) ? 'bargain' : st.sheet ? 'other:' + st.sheet.slice(0, 30) : '';
       if (kind && R.order[R.order.length - 1] !== kind) { R.order.push(kind); if (!st.arming) await station('開局 ' + kind); }
@@ -191,7 +196,8 @@ async function walk(browser, o) {
         if (J(cr.run) !== J([pickId])) issue('帶一件', '身上不是挑的那一件 ' + J(cr.run) + ' ≠ ' + pickId);
       } else if (st.scr === 'night' && st.run && st.picked && !st.busy && !st.ask) { if (++calm >= 5) break; }
       else if (st.scr === 'night' && st.stall) break;
-      else { calm = 0; if (st.scr !== 'night' && !st.drawer) await page.touchscreen.tap(o.w / 2, 120).catch(() => {}); }   // 抽屜在的時候不亂點（390×664 會點到特價箱的封面，開出唱片資訊）
+      else if (st.scr === 'scene' && st.dqNx) { calm = 0; await tapReady(page, '.lb-dq', 3000); R.dqTaps = (R.dqTaps || 0) + 1; }   // 12-10 回饋六：開場老闆那兩句不再自己走，▼ 亮了點對白框
+      else { calm = 0; if (st.scr === 'night') { if (await tapSay(page, SAYWAIT, 50)) R.sayTaps = (R.sayTaps || 0) + 1; } else if (!st.drawer) await page.touchscreen.tap(o.w / 2, 120).catch(() => {}); }   // 抽屜在的時候不亂點（390×664 會點到特價箱的封面，開出唱片資訊）
       await sleep(300);
     }
     // 開局順序：v7＝挑王牌在帶一件前面、帶一件有出來；舊規則＝沒有帶一件
@@ -267,7 +273,7 @@ async function walk(browser, o) {
       }
       if (/v7carry/.test(st.sheet)) { issue('第 ' + st.pos + ' 位', '帶一件面板在來客畫面又跳出來'); await tapReady(page, '.lb-sheet.v7carry [data-a=ok]'); await sleep(400); continue; }
       if (st.sheet) { await station('面板 ' + st.sheet.slice(0, 24)); const cl = await page.$('#panel > .lb-sheet [data-a=close], #panel > .lb-sheet [data-a=ok], #panel > .lb-sheet [data-a=x]'); if (cl) { await cl.tap().catch(() => {}); } else await page.touchscreen.tap(o.w / 2, 20); await sleep(400); continue; }
-      if (st.busy) { await sleep(300); if (guard % 20 !== 19) continue; }
+      if (st.busy) { if (await tapSay(page, SAYWAIT, 50)) { R.sayTaps = (R.sayTaps || 0) + 1; continue; } await sleep(300); if (guard % 20 !== 19) continue; }   // 12-10 回饋六：老闆等點的那一句（泡泡或吐司）像真玩家點掉；計時的照舊等它收
       await station('來客');
       // 上場列：該挑的時候
       if (st.due && o.v7) {
@@ -465,7 +471,7 @@ async function walk(browser, o) {
   return R;
 }
 
-const sumTxt = R => `走到第 ${R.maxPos} 位、${R.duels} 場 ${R.hands} 手、揭曉停住 ${R.holds} 次、色背逐手檢查 ${R.backsChecked} 次、有牌休息的手 ${R.restSeen}（真的點休息中的牌 ${R.restTaps} 次）、王牌發動 ${R.ace} 次、小提示 ${R.tips} 次；`
+const sumTxt = R => `走到第 ${R.maxPos} 位、${R.duels} 場 ${R.hands} 手、揭曉停住 ${R.holds} 次、色背逐手檢查 ${R.backsChecked} 次、有牌休息的手 ${R.restSeen}（真的點休息中的牌 ${R.restTaps} 次）、王牌發動 ${R.ace} 次、小提示 ${R.tips} 次（點掉 ${R.tipTaps || 0}）、老闆等點的句子點掉 ${R.sayTaps || 0} 次、開場對白點 ${R.dqTaps || 0} 下；`
   + `開局面板 ${J(R.order)}；帶一件 ${R.carry ? R.carry.pick + '（三選一 ' + J(R.carry.rows) + '；身上 ' + J(R.carry.run) + '）' : '沒有'}；上場 ${J(R.lu)}；買 ${J(R.bought)}；領獎 ${J(R.loot.map(l => l.pos + ':' + l.mode + (l.picked ? '✓' : '')))}；`
   + `色背的詞 ${J(R.wordsSeen)}；結果框壓縮 ${J(R.cx)}；console／pageerror ${R.errN}${R.errN ? ' ' + J(R.errs) : ''}；問題 ${R.issues.length}${R.issues.length ? '：' + R.issues.slice(0, 8).join('｜') : ''}；${Math.round(R.ms / 1000)} 秒${R.why ? '；' + R.why : ''}`;
 
