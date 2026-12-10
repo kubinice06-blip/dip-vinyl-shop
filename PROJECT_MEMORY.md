@@ -1,5 +1,18 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-10｜dip-vinyl-shop｜game-lab「品味對決」v7：店主第一次試玩回饋七點（預覽分支 `claude/v7-fun`，PR #657 草稿，**還沒合正式站，等店主再試**）
+
+- 起因：店主用新帳號試預覽後回七點。原話、原因、裁定在 `game-lab/dev/v7/ui/FEEDBACK-1.md`；四支代理依序做（引擎與教學 → 畫面 → 蓋一張 → 獨立驗證；`BUILD-2.md`、`VERIFY-2.md`），主線驗收裁定 29–41 在 `RULINGS.md`。
+- 一「點開沒有新東西」：**新帳號序章那一趟原本不帶 v7 快照，整個第一趟都是舊規則**（上一筆說「新開的一趟才是 v7」對新帳號不成立）。改成 `createRun` 給 `v7Prologue`：序章那一場照舊、打完進第 1 位就是 v7。進行中的舊存檔照舊規則到那一趟結束。
+- 二「教學拿低星屬性出牌」：**常設規則「一張牌拿它最高的屬性出，並列最高才可以挑」**，教學與任何寫死的示範都照這條，`check-content` 逐手擋。老闆四張換三張（陳建年《大地》冷門 4、Ornette Coleman《This Is Our Music》硬蕊 4、Ryoji Ikeda《1000 Fragments》硬蕊 4；換下 Miles Davis、Brian Eno、Magma；傷心欲絕搬到異端），三組課表重排。第 5 手（特價箱那張）主線驗收才補：劇本帶 `top:true`，`engine.blockedChoice` 先找冷門最高的那張、序章那一箱特價區擺冷門色 4 張（平常每色 2 張）。
+- 三：上一手小列點一下＝那張的唱片資訊（上一手詳情留在「紀錄」）。四：開場三句相剋改成直接講誰剋誰、屬性名上色。五：猜唱片猜中開局 +$500（`C.guessBonus`）、老闆多一句「猜中的有賞。」。六：老闆／客人的話、旁白、小提示全部等玩家點才走（吐司與店內閒聊照舊；`?fast=1` 與自動遊玩照舊計時）。
+- 七「還有猜牌的樂趣嗎」：`C.v7.backs.hide`（預設 1，進快照）＝他剛拿的那張封套蓋著、下一手才翻開；另外兩張照樣看得到相剋結果。試玩面板可切回全亮。
+- 數字（n=200、六支策略；`dev/v7/build/TUNING.md` §9、§9b）：「每一手有一色穩賺」72% → 31%；會讀比無腦多贏 8.6 點（全亮 8.9）；看色背的人整趟中位第 40 → 33 位。**新手前三位陣亡 6.8%（三批 600 趟），低於門檻 8–15%**（序章那一箱改了之後掉的），照停損規則沒調。
+- 另修：櫃檯不列身上已經有的配件（只在 v7 的一趟）；三句新的老闆介紹句主線查證過（陳建年那句改過去式）；小提示改成「上一手留在上面，點一下看那張唱片。」。
+- 主要檔案：`game-lab/{engine.js,content.js,ui.js,duel.js,duel.css,style.css,shop.css,shop.js,stage.js,loot.js,econ.js,cardinfo.js,tutorial.js,tutorial.css,sim.mjs,cards.js,index.html}`（`?v=` 116 → 121）、`tools/{pitches.json,deck-lists.json,check-content.mjs,check-covers.mjs,bake-cards.mjs,lint-copy.mjs}`、`test/{engine,tutorial}.test.mjs`、`tests/{e2e-v7,e2e-v7-run,e2e-fb1（新）,e2e-prologue,e2e-duel,e2e-recap,e2e.spec,e2e-lib}.mjs`、`dev/v7/ui/{FEEDBACK-1,BUILD-2,VERIFY-2,RULINGS}.md`、`dev/v7/build/{TUNING,NOTES}.md`、`t8.sh`、`rulers.mjs`。
+- 驗證：engine.test 3,078,159 過／0、tutorial.test 509,837／0、check-content、check-covers、lint-copy、T8 n=60／n=200（禮物與課表換回基準後跟 main `6ea4269af` 逐位元相同）；e2e 兩個尺寸 27 支（e2e-v7 90／90、e2e-fb1 26／26、e2e-prologue 58／58 兩個尺寸）＋整趟自動走全過。**沒過的**：`e2e-crowd` LC4［390×664］（改版前就偶發，這次連兩次都中，沒查）；`e2e-market` #15e 偶發一次、重跑過。
+- 等店主：蓋一張當不當預設、$500、換上的三張禮物、這一輪的新字；上一筆列的那幾項也還沒定。預覽：https://claude-v7-fun.dip-vinyl-shop.pages.dev/game-lab/ （手機上留著舊的一趟要先「放棄這一趟」或用無痕視窗）。
+
 ### 2026-12-08｜dip-vinyl-shop｜game-lab「品味對決」v7：讓遊戲更好玩（預覽分支 `claude/v7-fun`，PR #657 草稿，**還沒合正式站，等店主試玩**）
 
 - 起因：店主「我目前為止遊戲系統不夠好玩，讓他變得更好玩」。流程：診斷 → 規格（`game-lab/dev/v7/SPEC.md` r2，五位評審一輪）→ 引擎 → 調數值兩輪 → 畫面四段 → 獨立驗證。
