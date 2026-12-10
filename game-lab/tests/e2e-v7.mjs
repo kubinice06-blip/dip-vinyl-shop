@@ -55,6 +55,12 @@
 //   V19  新帳號真的走完序章（店主 12-10 試玩回饋一、五）：沒有存檔、不帶 &v7=0 → 這一趟開局就有 v7 快照（十一條）；序章那一場照舊（.dl 沒有 v7、他那格「？」、對決沒有快照、老闆不講色背）；
 //        猜中＝「眼光真不錯」後面多一句「猜中的有賞。」＋吐司「猜中 +$500」各一次、run.money＝開局＋C.guessBonus.money、run.guess；猜錯（另一頁）＝都沒有、run 沒有 guess 這一欄；
 //        打完領獎（這時已經是 v7）：掉的那張收進包包（pending 沒有 kept）、老闆送的配件名字與說明＝E.relicInfo、拿一件；第 1 位＝.dl.v7、他那格三張色背、老闆那句＝ownerBacks、丟第一手收掉；第 2 位色背照有、那句不再說（整趟一次）
+// 第五段（蓋一張：店主 12-10 試玩回饋七；C.v7.backs.hide，預設 1。dev/v7/ui/BUILD-2.md C 段）：
+//   V20  蓋著的那張：每一手他有拿牌就剛好一格 .bk.hid（深色、只寫「？」、沒有 data-a／屬性色的 class／屬性名）、沒拿牌的尾盤沒有；整個對決的 DOM（含 class、aria、data-*、style）跟蓋著那張是什麼顏色無關
+//        （把蓋著那張換成別色的牌重畫、逐張打開手牌：outerHTML 逐字相同；E.view／E.backLook 也一樣）；打開一張牌時它底下寫「？」；「他・手上三張」那行照舊
+//   V20b 翻面的時機：揭曉停住時還沒翻；下一手才翻（那一欄 .flip＋「？」那一面 .fq、動畫 dlBkOut／dlBkIn 360 ms、顏色＝上一手蓋著那張的主打色）；他把蓋著那張丟出去＝沒有翻面；演完重畫不重播；減少動態＝直接換
+//   V20c hide 0 的一趟＝照舊：三張都亮、沒有 .hid／.flip／「？」、詞三欄都算、規則卡與老闆那句是舊句；快照沒有 hide 那一欄（改版前開的一趟）也一樣
+//   V20d 試玩面板第七顆「色背：剛拿的蓋著／全亮」：鈕上的字、小字、按了只換 content（已經開好的一趟不變）、之後新開的一趟照新的、重新整理回出貨值
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
@@ -79,6 +85,7 @@ async function start(page, o = {}) {
   const q = o.q || Q('&fast=1');
   await openTitle(page, q);
   if (o.gifts) await C(page, g => { Object.assign(window.DipLabContent.gifts, g); }, o.gifts);   // 老闆送的四張是開這一趟時放進包包的：種檔前先換 content（重新整理之後 content 回到出貨值，包包照存檔）。V0 的底圖用
+  if (o.hide != null) await C(page, hd => { window.DipLabContent.v7.backs.hide = hd; }, o.hide);   // 蓋不蓋一張也是開這一趟時拍進快照的（重新整理之後 content 回到出貨值 1，這一趟照快照）
   if (o.restN) await C(page, n => { window.DipLabContent.v7.rest.n = n; }, o.restN);   // 休息幾手是開這一趟時拍進快照的：種檔前先改 content（重新整理之後 content 回到出貨值，這一趟照快照）
   await seedRun(page, Object.assign({ v7: '1', seen: seenAll(o.seen) }, MAIN, o.seed || {}));
   if (o.patch) await C(page, src => {
@@ -300,6 +307,31 @@ async function pngDiff(page, a64, b64, y0) {
 }
 
 // 逐張打開手牌：每張色背底下的詞（字、顏色）跟測試自己算的對照（V2 用；兩個種子共用）
+// 蓋著的那張（V20）：他那格現在的樣子＋「換成別種牌畫面變不變」。換法＝蓋著那張換成他這副牌裡不同種（顏色或是不是王牌）的牌：牌堆裡有就兩張互換（整副牌的組成、張數都不變），
+//   牌堆裡沒有那一種就拿他丟過的／手上亮著的那張頂替（只為了量畫面跟不跟著它變）。重畫後比整個對決的 outerHTML（class 的順序排過：重畫會把 .dl 上的 class 重掛、順序會變）與 view()，再換回來
+const hidProbe = page => C(page, () => {
+  const A = window.DipLabDuel.api(), d = window.__lab.rawDuel(), U = window.DipLabContent.v7.ui, ZH = { c: '經典', o: '冷門', h: '硬蕊' }, dl = document.querySelector('.dl'), se = dl.querySelector('.slot.e'), bk = se.querySelector('.v7bk');
+  const v = A.view(), ent = c => v.eDeck.find(x => x.id === c.id) || {}, kind = c => ent(c).back + (ent(c).tier ? 'A' : ''), name = c => ZH[ent(c).back] + (ent(c).tier ? '（王牌）' : '');
+  const hi = Number.isInteger(d.e.hid) ? d.e.hid : -1, hidEls = bk ? [...bk.querySelectorAll('.bk.hid')] : [], el = hidEls[0] || null, cols = bk ? [...bk.querySelectorAll('.bk[data-k]')] : [], aria = bk ? bk.getAttribute('aria-label') : '';
+  const out = { n: v.n, pile: d.e.pile.length, hand: d.e.hand.filter(Boolean).length, hi, hidN: hidEls.length, hidV: (v.eBacks || []).filter(b => b.hid).length, lit: bk ? bk.querySelectorAll('.bk[data-a]:not(.cut)').length : 0, none: bk ? bk.querySelectorAll('.bk.none').length : 0,
+    who: se.querySelector('.who').textContent, whoWant: '他・' + U['backs' + v.eBacks.length], aria, ariaLast: aria.split('：').pop().split('、').pop(), ariaN: aria.split('：').pop().split('、').length, q: (se.textContent.match(/[?？]/g) || []).length, open: window.DipLabDuel.debug().open,
+    litWd: bk ? [...bk.querySelectorAll('.bk[data-a]:not(.cut) .wd')].map(e => e.textContent) : [], swaps: [] };
+  if (hi < 0 || !el) return out;
+  const truth = d.e.hand[hi], sq = el.querySelector('.sq'), qe = el.querySelector('.q'), wd = el.querySelector('.wd');
+  out.truth = name(truth);
+  out.attrs = [el, ...el.querySelectorAll('*')].map(e => e.tagName.toLowerCase() + '[' + [...e.attributes].map(x => x.name + '=' + x.value).join(' ') + ']').join('|');
+  out.tx = el.textContent; out.wd = [wd.textContent, wd.className]; out.last = el === cols[cols.length - 1];
+  out.look = [getComputedStyle(el).backgroundColor, getComputedStyle(sq).backgroundColor, getComputedStyle(qe).color].join(' '); out.qFs = parseFloat(getComputedStyle(qe).fontSize);
+  const html = () => dl.outerHTML.replace(/class="([^"]*)"/g, (m, c) => 'class="' + c.split(/\s+/).filter(Boolean).sort().join(' ') + '"'), vj = () => JSON.stringify(A.view()), done = {};
+  A.rerender(); const h0 = html(), v0 = vj();
+  const cands = d.e.pile.map((c, j) => ({ c, j })).concat((d.e.thrown || []).map(c => ({ c })), d.e.hand.filter((c, i) => c && i !== hi).map(c => ({ c })));
+  cands.forEach(({ c, j }) => { const k = kind(c); if (!ent(c).back || k === kind(truth) || done[k]) return; done[k] = 1;
+    const put = () => { d.e.hand[hi] = c; if (j != null) d.e.pile[j] = truth; }, undo = () => { d.e.hand[hi] = truth; if (j != null) d.e.pile[j] = c; };
+    put(); A.rerender(); const h1 = html(), v1 = vj(); undo(); A.rerender(); const h2 = html();
+    let at = -1; if (h1 !== h0) { at = 0; while (at < h0.length && h0[at] === h1[at]) at++; }
+    out.swaps.push({ to: name(c) + (j != null ? '' : '〔頂替〕'), same: h1 === h0, view: v1 === v0, back: h2 === h0, diff: at < 0 ? null : [h0.slice(Math.max(0, at - 60), at + 60), h1.slice(Math.max(0, at - 60), at + 60)] }); });
+  return out;
+});
 async function wordRows(page) {
   const rows = [];
   const n = await C(page, () => window.DipLabDuel.api().view().hand.length);
@@ -313,6 +345,7 @@ async function wordRows(page) {
       // 測試自己照 PLAN 裁定 34 算（只用公開的 view 欄位＋E.preview；不叫 E.backLook）
       const gone = (v.eThrownIds || []).concat(v.eCutIds || []), left = []; for (const c of v.eDeck) { const k = gone.indexOf(c.id); if (k >= 0) { gone.splice(k, 1); continue; } left.push(c); }
       const want = v.eBacks.map(b => {
+        if (b.hid) return [U.backHidMark, ''];                                                     // 蓋著的那一格：不知道 →「？」（灰）
         if (v.eSeal === b.a) return [U.backSeal, ''];
         const ms = left.filter(c => c.back === b.a && !!c.tier === !!b.ace).map(c => { const r = E.preview(d, act, { attr: b.a, star: b.ace ? E.CFG.aceStar : c[b.a], ace: !!b.ace }); return { e: r.toE, p: r.toP }; });
         const g = ms.filter(m => m.e > m.p).length, bd = ms.filter(m => m.p > m.e).length, allG = g === ms.length, allB = bd === ms.length;
@@ -321,7 +354,7 @@ async function wordRows(page) {
         return allG ? [U.backSameWin, 'g'] : allB ? [U.backSameLose, 'r'] : [U.backSame, ''];
       });
       const cols = [...se.querySelectorAll('.v7bk .bk[data-k]')], got = cols.map(c => { const wd = c.querySelector('.wd'); return [wd.textContent, wd.classList.contains('g') ? 'g' : wd.classList.contains('r') ? 'r' : '']; });
-      const floor = v.eBacks.map((b, k) => (!b.ace && E.BEATS[x] === b.a && want[k][1] === 'g' ? [want[k][0], U.backHit.replace('{n}', E.hitFloor(d, act, { a: b.a, ace: false }, { detail: true }).n)] : null)).filter(Boolean);
+      const floor = v.eBacks.map((b, k) => (!b.hid && !b.ace && E.BEATS[x] === b.a && want[k][1] === 'g' ? [want[k][0], U.backHit.replace('{n}', E.hitFloor(d, act, { a: b.a, ace: false }, { detail: true }).n)] : null)).filter(Boolean);
       // 詞的字（不是欄）彼此的水平距離、有沒有超出他那格
       const sr = se.getBoundingClientRect(), tr = cols.map(c => { const t = c.querySelector('.wd').firstChild; if (!t) return null; const rg = document.createRange(); rg.selectNodeContents(t); return rg.getBoundingClientRect(); }).filter(Boolean);
       let gap = 99; for (let k = 0; k + 1 < tr.length; k++) gap = Math.min(gap, tr[k + 1].left - tr[k].right);
@@ -510,9 +543,11 @@ async function runSize(browser, w, h) {
           const cols = [...bk.querySelectorAll('.bk:not(.none):not(.cut)')], none = [...bk.querySelectorAll('.bk.none')];
           const inside = [...bk.querySelectorAll('.bk')].every(e => { const r = R(e); return r.left >= sr.left - .5 && r.right <= sr.right + .5 && r.top >= sr.top - .5 && r.bottom <= sr.bottom + .5; });
           const area = cols.reduce((s, e) => s + R(e).width * R(e).height, 0) / (sr.width * sr.height);
-          const fonts = [...se.querySelectorAll('.nm, .at, .wd, .who, .who .z')].concat([dl.querySelector('.pile small')]).map(e => parseFloat(getComputedStyle(e).fontSize));
-          const aria = U.backsAria.replace('{list}', v.eBacks.map(b => (b.ace ? U.backAce : '') + ZH[b.a] + (v.eSeal === b.a ? '（' + U.backSeal + '）' : '')).join('、'));
-          return { dl: dl.className, n: cols.length, none: none.length, backs: v.eBacks, names: cols.map(e => e.querySelector('.nm').textContent), want: v.eBacks.map(b => ZH[b.a]), aces: cols.filter(e => e.classList.contains('ace')).map(e => (e.querySelector('.at') || {}).textContent),
+          const fonts = [...se.querySelectorAll('.nm, .at, .wd, .who, .who .z, .bk.hid .q')].concat([dl.querySelector('.pile small')]).map(e => parseFloat(getComputedStyle(e).fontSize));
+          const aria = U.backsAria.replace('{list}', v.eBacks.map(b => (b.hid ? U.backHid : (b.ace ? U.backAce : '') + ZH[b.a] + (v.eSeal === b.a ? '（' + U.backSeal + '）' : ''))).join('、'));
+          const hid = cols.filter(e => e.classList.contains('hid'));
+          return { dl: dl.className, n: cols.length, none: none.length, backs: v.eBacks, names: cols.map(e => (e.querySelector('.nm') || e.querySelector('.q')).textContent), want: v.eBacks.map(b => (b.hid ? U.backHidMark : ZH[b.a])), hidN: hid.length, hidWant: v.eBacks.filter(b => b.hid).length, hidLast: hid.every(e => e === cols[cols.length - 1]),
+            hidAttr: hid.map(e => [...e.attributes].map(x => x.name).sort().join(',')), qN: (se.textContent.match(/[?？]/g) || []).length, aces: cols.filter(e => e.classList.contains('ace')).map(e => (e.querySelector('.at') || {}).textContent),
             who: se.querySelector('.who').textContent, whoWant: '他・' + U['backs' + v.eBacks.length], aria: bk.getAttribute('aria-label'), ariaWant: aria, img: se.querySelectorAll('img').length, card: se.dataset.card || null, tx: se.textContent,
             gone: ['.dl-e .ttl', '.dl-e .st', '.hint .tn', '.trileg'].map(s => vis(dl.querySelector(s))), inside, area: Math.round(area * 1000) / 10, minFont: Math.min(...fonts), pile: getComputedStyle(dl.querySelector('.pile small')).fontSize,
             col: cols.map(e => { const r = R(e); return [r.left, r.top, r.width, r.height].map(x => Math.round(x * 10) / 10); }), slot: [sr.left, sr.top, sr.width, sr.height].map(x => Math.round(x * 10) / 10) };
@@ -521,8 +556,9 @@ async function runSize(browser, w, h) {
         const leg = await C(page, () => { const l = document.querySelector('.dl .trileg'); return !!(l && l.offsetParent); });
         await C(page, () => window.DipLabDuel.api().select(null)); await sleep(250);
         const okA = ok && /\bv7\b/.test(a.dl) && a.n === a.backs.length && a.n + a.none === 3 && J(a.names) === J(a.want) && a.aces.length === a.backs.filter(b => b.ace).length && a.aces.every(t => t === '王牌') && a.who === a.whoWant && a.aria === a.ariaWant &&
-          a.img === 0 && !a.card && !/[?？]|蓋著/.test(a.tx) && a.gone.every(x => !x) && !leg && a.inside && a.area >= 80 && a.minFont >= 11 && a.pile === '11px';
-        record('V1', size, okA && !errs(page).length, `色背 ${a.n} 欄＋空位 ${a.none}（view ${J(a.backs)}）、全名 ${J(a.names)}、王牌籤 ${J(a.aces)}、「${a.who}」、讀屏「${a.aria}」${a.aria === a.ariaWant}、他那格沒有封面／卡片 id／「？」「蓋著」 ${a.img === 0 && !a.card && !/[?？]|蓋著/.test(a.tx)}、` +
+          a.img === 0 && !a.card && !/蓋著/.test(a.tx) && a.hidN === 1 && a.hidWant === 1 && a.hidLast && a.qN === 1 && a.hidAttr.every(t => t === 'class,data-k') && a.gone.every(x => !x) && !leg && a.inside && a.area >= 80 && a.minFont >= 11 && a.pile === '11px';
+        record('V1', size, okA && !errs(page).length, `色背 ${a.n} 欄＋空位 ${a.none}（view ${J(a.backs)}）、全名 ${J(a.names)}、王牌籤 ${J(a.aces)}、「${a.who}」、讀屏「${a.aria}」${a.aria === a.ariaWant}、他那格沒有封面／卡片 id／畫面上的「蓋著」 ${a.img === 0 && !a.card && !/蓋著/.test(a.tx)}、` +
+          `蓋著的 ${a.hidN} 格（view ${a.hidWant}；排在最後 ${a.hidLast}、屬性只有 ${J(a.hidAttr)}、他那格的「？」${a.qN} 個）、` +
           `收掉的四樣看不到 ${a.gone.every(x => !x)}（打開牌也沒有相剋說明 ${!leg}）、都在格子裡 ${a.inside}、封套佔他那格 ${a.area}%、最小字 ${a.minFont}px、「他還有 N 張」${a.pile}；他那格 ${J(a.slot)}、三欄 ${J(a.col)}；${errTxt(page)}`);
       }
       if (want('V4')) {
@@ -597,7 +633,8 @@ async function runSize(browser, w, h) {
   if (want('V2')) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
     try {
-      const ok = await toDuel(page, { q: Q('') });
+      // 第一個種子用 hide 0 的一趟（三張都亮：王牌欄跟同色的一般欄要分開看；蓋一張時那張一般牌正好是蓋著的）；第二個種子照出貨值（蓋一張：那一格的詞＝「？」）
+      const ok = await toDuel(page, { q: Q(''), hide: 0 });
       await waitTip(page);
       const rows = await wordRows(page);
       await C(page, () => window.DipLabDuel.api().select(null)); await sleep(250);
@@ -616,10 +653,11 @@ async function runSize(browser, w, h) {
       await waitTip(page);
       const rows2 = await wordRows(page);
       rows.push(...rows2);
-      const okR = ok && ok2 && rows2.length >= 4 && rows.length >= 9 && rows.every(r => J(r.got) === J(r.want) && r.floor.every(f => f[0] === f[1]) && r.gap >= 2 && r.inside && r.fs.every(f => f >= 11)) && cleared && split && thrown && !modal;
+      const hidRows = rows2.filter(r => r.backs.some(b => b.hid)), hidOk = hidRows.length === rows2.length && hidRows.every(r => r.got.filter(g => g[0] === '？').length === 1 && r.got[r.got.length - 1][0] === '？' && r.got[r.got.length - 1][1] === '') && rows.slice(0, rows.length - rows2.length).every(r => r.got.every(g => g[0] !== '？'));
+      const okR = ok && ok2 && hidOk && rows2.length >= 4 && rows.length >= 9 && rows.every(r => J(r.got) === J(r.want) && r.floor.every(f => f[0] === f[1]) && r.gap >= 2 && r.inside && r.fs.every(f => f >= 11)) && cleared && split && thrown && !modal;
       const kinds = [...new Set(rows.flatMap(r => r.got.map(g => g[0].replace(/\d+/, 'N') + (g[1] ? '(' + g[1] + ')' : ''))))];
       record('V2', size, okR && !errs(page).length, `兩個種子逐張打開 ${rows.length} 張：字與顏色＝測試自己用 E.preview 算的 ${rows.every(r => J(r.got) === J(r.want))}（${rows.map(r => ZH[r.x] + '→' + r.got.map(g => g[0]).join('／')).join('；')}）；出現過 ${kinds.join(' ')}；` +
-        `「剋 −N」＝hitFloor ${rows.every(r => r.floor.every(f => f[0] === f[1]))}（${rows.reduce((s, r) => s + r.floor.length, 0)} 格）；王牌欄跟同色的一般欄不一樣 ${split}；相鄰的詞最近 ${Math.min(...rows.map(r => r.gap))}px、都在他那格裡 ${rows.every(r => r.inside)}、字級 ${J(rows[0] && rows[0].fs)}；收回＝清空 ${cleared}；點副色直接丟 ${thrown}（沒有確認框 ${!modal}）；${errTxt(page)}`
+        `「剋 −N」＝hitFloor ${rows.every(r => r.floor.every(f => f[0] === f[1]))}（${rows.reduce((s, r) => s + r.floor.length, 0)} 格）；王牌欄跟同色的一般欄不一樣 ${split}；相鄰的詞最近 ${Math.min(...rows.map(r => r.gap))}px、都在他那格裡 ${rows.every(r => r.inside)}、字級 ${J(rows[0] && rows[0].fs)}；收回＝清空 ${cleared}；點副色直接丟 ${thrown}（沒有確認框 ${!modal}）；第一個種子 hide 0（三欄都算）、第二個種子蓋一張：每一張打開都剛好一格「？」（最後一欄、灰） ${hidOk}；${errTxt(page)}`
         + (okR ? '' : ' ' + J(rows.filter(r => J(r.got) !== J(r.want)).slice(0, 2))));
     } catch (e) { record('V2', size, false, 'exception ' + e.message); }
     await ctx.close();
@@ -697,7 +735,7 @@ async function runSize(browser, w, h) {
       const snap = () => C(page, () => { const v = window.DipLabDuel.api().view(), U = window.DipLabContent.v7.ui, bk = document.querySelector('.v7bk'); if (!bk) return { none: true, n: v.n, over: !!v.over };
         const all = [...bk.children].filter(e => e.classList.contains('bk')), X = e => Math.round(e.getBoundingClientRect().left * 10) / 10;
         return { n: v.n, backs: v.eBacks.length, cols: all.map(e => (e.classList.contains('none') ? 'none' : e.classList.contains('cut') ? 'cut' : 'bk')), x: all.map(X), w: Math.round(all[0].getBoundingClientRect().width * 10) / 10, who: document.querySelector('.slot.e .who').textContent, want: '他・' + U['backs' + v.eBacks.length],
-          aria: bk.getAttribute('aria-label'), hid: all.filter(e => e.classList.contains('none')).every(e => e.getAttribute('aria-hidden') === 'true'), pile: v.pile, hand: v.eHandN }; });
+          aria: bk.getAttribute('aria-label'), hid: all.filter(e => e.classList.contains('none')).every(e => e.getAttribute('aria-hidden') === 'true'), pile: v.pile, hand: v.eHandN, hidN: bk.querySelectorAll('.bk.hid').length, hidV: v.eBacks.filter(b => b.hid).length }; });
       await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; d.p.hp = d.p.max = 90; });
       await playHand(page, await anyAct(page));
       // 第 2 手：他的牌堆清空（搬進丟過的那一疊）→ 手上三張不再補
@@ -713,9 +751,10 @@ async function runSize(browser, w, h) {
       const s1 = await snap();
       const near = (a, b) => Math.abs(a - b) <= 0.5;
       const okT = ok && s3.backs === 3 && J(s3.cols) === J(['bk', 'bk', 'bk']) && s2.backs === 2 && J(s2.cols) === J(['bk', 'bk', 'none']) && s2.who === s2.want && /手上兩張/.test(s2.who) && s2.x.every((x, k) => near(x, s3.x[k])) && s2.w === s3.w && s2.hid &&
-        s1.backs === 1 && J(s1.cols) === J(['bk', 'none', 'none']) && /最後一張/.test(s1.who) && s1.x.every((x, k) => near(x, s3.x[k])) && s1.hid && s2.aria.split('、').length === 2 && s1.aria.split('、').length === 1 && w2.length === 2 && w2.every(t => t !== '');
+        s1.backs === 1 && J(s1.cols) === J(['bk', 'none', 'none']) && /最後一張/.test(s1.who) && s1.x.every((x, k) => near(x, s3.x[k])) && s1.hid && s2.aria.split('、').length === 2 && s1.aria.split('、').length === 1 && w2.length === 2 && w2.every(t => t !== '' && t !== '？') &&
+        s3.hidN === 1 && s3.hidV === 1 && s2.hidN === 0 && s2.hidV === 0 && s1.hidN === 0 && s1.hidV === 0 && !/蓋著/.test(s2.aria + s1.aria);   // 蓋一張：第 2 手他還有拿牌＝一格蓋著；牌堆空了之後沒拿牌＝都亮
       record('V10', size, okT && !errs(page).length, `第 ${s3.n} 手三張 ${J(s3.cols)} x ${J(s3.x)}（每欄 ${s3.w}）；第 ${s2.n} 手 ${s2.backs} 張 ${J(s2.cols)} x ${J(s2.x)}「${s2.who}」讀屏「${s2.aria}」、打開牌（${J(sel2)}）兩欄都有詞 ${J(w2)}；第 ${s1.n} 手 ${s1.backs} 張 ${J(s1.cols)} x ${J(s1.x)}「${s1.who}」讀屏「${s1.aria}」；` +
-        `留下的欄 x 不動 ${s2.x.every((x, k) => near(x, s3.x[k])) && s1.x.every((x, k) => near(x, s3.x[k]))}、空位都 aria-hidden ${s2.hid && s1.hid}；${errTxt(page)}`);
+        `留下的欄 x 不動 ${s2.x.every((x, k) => near(x, s3.x[k])) && s1.x.every((x, k) => near(x, s3.x[k]))}、空位都 aria-hidden ${s2.hid && s1.hid}；蓋著的格數 第 ${s3.n} 手 ${s3.hidN}（還有拿牌）／第 ${s2.n} 手 ${s2.hidN}／第 ${s1.n} 手 ${s1.hidN}（沒拿牌＝都亮）；${errTxt(page)}`);
     } catch (e) { record('V10', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
@@ -1625,7 +1664,7 @@ async function runSize(browser, w, h) {
           const aid = E.apexAceId ? E.apexAceId(r, Ct) : Ct.aces[r.ace]; let enc = null, line = null;
           try { enc = r.v7 ? (E.v7AbilityOf(Ct, aid, 1, r.v7) || {}).encore || null : null; line = enc ? E.encoreLine(Ct, enc) : null; } catch (_) {}
           const mo = m.closest('.lb-modal');
-          return { help: R(m), vh: innerHeight, msc: mo ? mo.scrollHeight - mo.clientHeight : 0, learned: m.querySelectorAll('.lb-learned span').length, li: [...m.querySelectorAll('ol.rl li div')].map(x => x.textContent), lines: (Ct.rules.lines || []).slice(), rv7: tx('.rv7'), rv7Box: R(q('.rv7')), rv7Fs: q('.rv7') ? parseFloat(getComputedStyle(q('.rv7')).fontSize) : null, want: Ct.v7.ui.ruleBacks, rlu: tx('.rlu'), renc: tx('.renc'), sc, n: r.v7 && r.v7.rest ? r.v7.rest.n : null, from: r.v7 ? r.v7.lineupFrom : null, aid, line, lvs: r.aceLvs || null,
+          return { help: R(m), vh: innerHeight, msc: mo ? mo.scrollHeight - mo.clientHeight : 0, learned: m.querySelectorAll('.lb-learned span').length, li: [...m.querySelectorAll('ol.rl li div')].map(x => x.textContent), lines: (Ct.rules.lines || []).slice(), rv7: tx('.rv7'), rv7Box: R(q('.rv7')), rv7Fs: q('.rv7') ? parseFloat(getComputedStyle(q('.rv7')).fontSize) : null, want: r.v7 && r.v7.backs && r.v7.backs.hide === 1 ? Ct.v7.ui.ruleBacksHide : Ct.v7.ui.ruleBacks, hide: r.v7 && r.v7.backs ? r.v7.backs.hide : null, rv7Lines: q('.rv7') ? Math.round(q('.rv7').getBoundingClientRect().height / parseFloat(getComputedStyle(q('.rv7')).lineHeight)) : 0, rlu: tx('.rlu'), renc: tx('.renc'), sc, n: r.v7 && r.v7.rest ? r.v7.rest.n : null, from: r.v7 ? r.v7.lineupFrom : null, aid, line, lvs: r.aceLvs || null,
             order: [...m.querySelectorAll('ol.rl, .rv7, .renc, .rlu')].map(e => e.className.split(' ').pop()) }; });
         await C(page, () => { const b = document.querySelector('.lb-help [data-a=close], .lb-help .x, .lb-modal [data-a=close]'); if (b) b.click(); }); await sleep(350);
         if (await page.$('.lb-help')) { await page.keyboard.press('Escape').catch(() => {}); await sleep(300); }
@@ -1651,14 +1690,14 @@ async function runSize(browser, w, h) {
       const ciOff = want('V15b') ? await info() : null;
       if (want('V15')) {
         const six = on.li.length === 6 && J(on.li) === J(off.li) && on.li.slice(0, 5).every((t, i) => t === on.lines[i]) && (on.li[5] === on.lines[5] || on.li[5].length > 0);
-        const rv7 = on.rv7 === on.want && on.rv7Fs >= 11 && on.order.indexOf('rl') === 0 && on.order.indexOf('rv7') === 1 && off.rv7 === null;
+        const rv7 = on.rv7 === on.want && on.hide === 1 && /蓋著/.test(on.rv7) && on.rv7Lines === 1 && on.rv7Fs >= 11 && on.order.indexOf('rl') === 0 && on.order.indexOf('rv7') === 1 && off.rv7 === null;
         const rlu = !!on.rlu && on.rlu.includes('第 2 輪起挑五張上場') && on.rlu.includes(`休息 ${on.n} 手`) && on.n === 3 && !!off.rlu && !/休息/.test(off.rlu) && off.rlu.includes('第 4 輪起挑五張上場');
         const fits = x => !!x && x.help.b <= x.vh + 0.05 && x.help.y >= 0 && x.sc === 0 && x.msc <= 0;
         const fit = fits(on) && fits(off) && fits(onL) && fits(offL) && onL.learned >= 6 && offL.learned === onL.learned && onL.rv7 === on.rv7 && onL.rlu === on.rlu && J(onL.li) === J(on.li);
         record('V15', size, six && rv7 && rlu && fit && !errs(page).length,
-          `v7 的一趟第 7 位的規則卡：六行 ${on.li.length} 行、前五行逐字＝C.rules.lines ${on.li.slice(0, 5).every((t, i) => t === on.lines[i])}、六行跟 v7 全關那一趟逐字相同 ${J(on.li) === J(off.li)} ${six}；六行正下方 .rv7「${on.rv7}」＝ruleBacks ${on.rv7 === on.want}（${on.rv7Fs}px、順序 ${J(on.order)}）、v7 全關沒有 ${off.rv7 === null} ${rv7}；` +
+          `v7 的一趟第 7 位的規則卡：六行 ${on.li.length} 行、前五行逐字＝C.rules.lines ${on.li.slice(0, 5).every((t, i) => t === on.lines[i])}、六行跟 v7 全關那一趟逐字相同 ${J(on.li) === J(off.li)} ${six}；六行正下方 .rv7「${on.rv7}」＝ruleBacksHide（這一趟的快照 backs.hide ${on.hide}） ${on.rv7 === on.want}（${on.rv7Fs}px、${on.rv7Lines} 行、順序 ${J(on.order)}）、v7 全關沒有 ${off.rv7 === null} ${rv7}；` +
           `上場那一段「${on.rlu}」（休息 ${on.n} 手＝run.v7.rest.n）、v7 全關「${off.rlu}」 ${rlu}；規則卡 ${J([on.help.x, on.help.y, on.help.w, on.help.h])}（下緣 ${on.help.b} ≤ ${on.vh}）、會捲的元素 ${on.sc} 個、整張多出 ${on.msc}px；` +
-          `最長的樣子（學會的小卡 ${onL.learned} 張全亮）${J([onL.help.w, onL.help.h])}（下緣 ${onL.help.b} ≤ ${onL.vh}）、會捲的 ${onL.sc} 個、整張多出 ${onL.msc}px；v7 全關 ${J([off.help.w, off.help.h])}、會捲的 ${off.sc} 個，最長 ${J([offL.help.w, offL.help.h])}（下緣 ${offL.help.b}、小卡 ${offL.learned} 張、整張多出 ${offL.msc}px） ${fit}；${errTxt(page)}`);
+          `最長的樣子（學會的小卡 ${onL.learned} 張全亮）${J([onL.help.w, onL.help.h])}（下緣 ${onL.help.b} ≤ ${onL.vh}、還剩 ${Math.round((onL.vh - onL.help.b) * 10) / 10}px）、會捲的 ${onL.sc} 個、整張多出 ${onL.msc}px；v7 全關 ${J([off.help.w, off.help.h])}、會捲的 ${off.sc} 個，最長 ${J([offL.help.w, offL.help.h])}（下緣 ${offL.help.b}、小卡 ${offL.learned} 張、整張多出 ${offL.msc}px） ${fit}；${errTxt(page)}`);
       }
       if (want('V15b')) {
         // 挑王牌面板（v7 的一趟與 v7 全關各開一次新的一趟）
@@ -1703,7 +1742,7 @@ async function runSize(browser, w, h) {
           others: [...document.querySelectorAll('.ds-say:not(.v7s)')].map(e => e.textContent), tags: [...document.querySelectorAll('.ds-tag')].map(e => ({ z: getComputedStyle(e).zIndex, box: R(e) })),
           tip: !!(tip && !tip.hidden), pt: !!pt, bf: bf ? { c: bf.content, bw: bf.borderTopWidth, bc: bf.borderTopColor, an: bf.animationName, it: bf.animationIterationCount, du: bf.animationDuration, pe: bf.pointerEvents, l: bf.left, t: bf.top } : null,
           bk: br ? R(bk) : null, slot: sl ? R(slot) : null, slotOv: slot ? getComputedStyle(slot).overflow : null, open: window.DipLabDuel.debug().open, n: window.DipLabDuel.api().view().n,
-          seen: !!(JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {}).v7backs, want: window.DipLabContent.v7.ui.ownerBacks };
+          seen: !!(JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {}).v7backs, want: window.DipLabContent.v7.ui.ownerBacksHide };   // 出貨值＝蓋一張的一趟：講「…蓋著的要猜。」（hide 0 的一趟照舊句：V20c）
       });
       const a = await look();
       await sleep(4200);                                  // 閃完三下（3.6 秒）還在
@@ -1788,7 +1827,7 @@ async function runSize(browser, w, h) {
       await page.waitForSelector('.lb-try-chip', { timeout: 8000 }).catch(() => {});
       await openTry();
       const p0 = await tryLook();
-      const KEYS = ['v7_backs', 'v7_lu', 'v7_relic', 'v7_flip', 'v7_off', 'v7_rest'];
+      const KEYS = ['v7_backs', 'v7_lu', 'v7_relic', 'v7_flip', 'v7_off', 'v7_rest', 'v7_hide'];   // 第七顆「色背：剛拿的蓋著／全亮」（12-10 回饋七；細節在 V20d）
       const U = await C(page, () => window.DipLabContent.v7.ui);
       const panelOk = J(p0.bs.map(b => b.t)) === J(KEYS) && p0.bs.every(b => b.h >= 44 && b.fs >= 11 && b.sfs >= 11 && !b.ow && b.big && b.sub) && p0.sec === p0.secWant && p0.firstBtn === 'v7_backs' && /休息 3 手/.test(p0.bs[5].big) && p0.bs[0].big === U.tryBacks && p0.bs[0].sub === U.tryBacksSub && p0.restN === 3;
       // 色背直接開打（新帳號、標題畫面：不用重新整理）
@@ -1852,7 +1891,7 @@ async function runSize(browser, w, h) {
       if (f1.act) { await playHand(page, f1.act); f2 = await C(page, () => { const d = window.__lab.rawDuel(); return { enc: d.p.enc ? d.p.enc.state : null, used: !!d.p.aceUsed, log: (d.log || []).map(x => x.enc ? x.enc.src : null) }; }); }
       const flipOk = f1.n === 2 && f1.why === 'read' && f1.enc === 'wait' && f1.used && !!f1.act && fToast && f1.toast.includes('《' + f1.album + '》') && f1.toast.includes(f1.attr) && /(^|\s)v7(\s|$)/.test(f1.cls) && !!f2 && f2.enc === 'hit' && !f2.used;
       record('V17', size, noChip === 0 && panelOk && backsOk && offOk && restOk && luOk && hToast && rest2Ok && relicOk && flipOk && !errs(page).length,
-        `不帶 ?try=1：試玩小鈕 ${noChip} 個；面板最上面一段「${p0.sec}」六顆 ${J(p0.bs.map(b => b.t))}：高 ${J(p0.bs.map(b => b.h))}（≥44）、寬 ${p0.bs[0] && p0.bs[0].w}、字 ${J(p0.bs.map(b => b.fs))}／小字 ${J(p0.bs.map(b => b.sfs))}（≥11）、沒有超出 ${p0.bs.every(b => !b.ow)}、休息那一顆「${p0.bs[5] && p0.bs[5].big}」 ${panelOk}；` +
+        `不帶 ?try=1：試玩小鈕 ${noChip} 個；面板最上面一段「${p0.sec}」七顆 ${J(p0.bs.map(b => b.t))}：高 ${J(p0.bs.map(b => b.h))}（≥44）、寬 ${p0.bs[0] && p0.bs[0].w}、字 ${J(p0.bs.map(b => b.fs))}／小字 ${J(p0.bs.map(b => b.sfs))}（≥11）、沒有超出 ${p0.bs.every(b => !b.ow)}、休息那一顆「${p0.bs[5] && p0.bs[5].big}」 ${panelOk}；` +
         `色背直接開打：第 ${d1.pos} 位、.dl「${d1.cls}」、色背 ${d1.backs} 張 ${backsOk}；v7 全關對照（對決中按、重新整理後接著做）：第 ${d2.pos} 位、同一位客人 ${d2.foe === d1.foe}（${d2.foe}）、.dl「${d2.cls}」、他那格「${d2.slotE.slice(0, 8)}」、舊的一趟面板「換輪回耐聽」小字＝C.tryKit.ui ${p2.backSub === p2.oldBack} ${offOk}；` +
         `按休息那一顆：「${p3.bs[5] && p3.bs[5].big}」、content rest.n ${p3.restN}、decks.main ${p3.main}、decks.off ${p3.off}、arc.late ${p3.late} ${restOk}；` +
         `第 6 位挑五張上場（重新整理後）：上場列 ${lu.row}（「換」${lu.sw}、沒自己跳面板 ${!lu.sheet}）、這一趟的快照 rest ${p4.run && p4.run.rest}／main ${p4.run && p4.run.main}／off ${p4.run && p4.run.off}、面板回到「${p4.bs[5] && p4.bs[5].big}」（content ${p4.restN}）、「換輪回耐聽」小字＝C.v7.ui.backSub ${p4.backSub === p4.v7Back} ${luOk}；` +
@@ -1898,7 +1937,7 @@ async function runSize(browser, w, h) {
       const e = await probe('v7-fun.dip-vinyl-shop.pages.dev', '', { open: true });             // 對照：預覽站不帶 ?try 就有小鈕、點開有 v7 六顆
       const prodOk = clean(a) && a.host === 'dipvinyl.tw' && a.lab === 'undefined' && clean(b) && b.host === 'www.dipvinyl.tw' && b.lab === 'undefined' && clean(d) && d.lab === 'undefined';
       const ssOk = clean(c) && c.ss === 'v7go:backs' && c.lab === 'undefined';
-      const ctlOk = !!e && !e.err && e.chip === 1 && e.panel === 1 && e.v7btn === 6 && e.sec && e.lab === 'object';
+      const ctlOk = !!e && !e.err && e.chip === 1 && e.panel === 1 && e.v7btn === 7 && e.sec && e.lab === 'object';
       record('V18', size, prodOk && ssOk && ctlOk,
         `dipvinyl.tw?try=1：小鈕 ${a && a.chip}、面板 ${a && a.panel}、v7 的鈕 ${a && a.v7btn}、__lab ${a && a.lab}、v7 的 class ${a && a.v7cls}、錯誤 ${a && a.errs}${a && a.err ? '（' + a.err + '）' : ''}；www.dipvinyl.tw?try=1：小鈕 ${b && b.chip}、v7 的鈕 ${b && b.v7btn}、__lab ${b && b.lab}；` +
         `不帶參數：小鈕 ${d && d.chip}、__lab ${d && d.lab} ${prodOk}；預先塞 sessionStorage「v7go:backs」再開（等 6 秒）：還在標題 ${c && c.title}、沒進對決 ${c && !c.duel}、沒開出一趟 ${c && !c.run}、指令原封不動「${c && c.ss}」 ${ssOk}；` +
@@ -1924,7 +1963,7 @@ async function runSize(browser, w, h) {
           if (s) { const L = g.lines, last = L[L.length - 1]; if (last != null && s.startsWith(last)) L[L.length - 1] = s; else if (last == null || !last.startsWith(s)) L.push(s); }
         }).observe(document.body, { childList: true, subtree: true, characterData: true });
         const tier = T[E.fnv1a32(seed + '#tonight') % 3], n = E.guessBonusOf(K);
-        return { tier, wrong: T.find(t => t !== tier), start: K.economy.start, bonus: n, line: (K.script.prologue.find(b => b.id === 'O8g') || {}).text, toast: K.guessBonus.toast.replace('{n}', E.moneyText(n)), ownerBacks: K.v7.ui.ownerBacks,
+        return { tier, wrong: T.find(t => t !== tier), start: K.economy.start, bonus: n, line: (K.script.prologue.find(b => b.id === 'O8g') || {}).text, toast: K.guessBonus.toast.replace('{n}', E.moneyText(n)), ownerBacks: K.v7.ui.ownerBacksHide,                                    // 出貨值＝蓋一張的一趟：老闆講「…蓋著的要猜。」
           rulesOn: Object.keys(K.v7.rules).filter(k => K.v7.rules[k] === true).length, save: !!JSON.parse(localStorage.getItem('dipGameLab_v1') || '{}').run };
       });
       const runLook = pg => C(pg, () => { const r = window.__lab.run, g = window.__g; return r ? { money: r.money, guess: 'guess' in r ? r.guess : null, pro: r.prologue, v7: !!r.v7, rules: r.v7 ? Object.keys(r.v7.rules).filter(k => r.v7.rules[k]).length : 0,
@@ -2003,7 +2042,7 @@ async function runSize(browser, w, h) {
       await throwHold(page, act);
       const F2 = await look();
       await tapGo(page);
-      const firstOk = d1 && sayOn && /(^|\s)v7(\s|$)/.test(F.dl || '') && F.bk === 3 && F.eBacks === 3 && !F.q && F.dv7 && F.say === K.ownerBacks && F.backs === 1 && F.pt >= 1 && !F.seen && F.pos === 1 && F.bkTx.every(t => /經典|冷門|硬蕊/.test(t)) && !F2.say && F2.seen;
+      const firstOk = d1 && sayOn && /(^|\s)v7(\s|$)/.test(F.dl || '') && F.bk === 3 && F.eBacks === 3 && !F.q && F.dv7 && F.say === K.ownerBacks && F.backs === 1 && F.pt >= 1 && !F.seen && F.pos === 1 && F.bkTx.filter(t => /經典|冷門|硬蕊/.test(t)).length === 2 && F.bkTx.filter(t => t === '？').length === 1 && !F2.say && F2.seen;
       // ---- 第 2 位：色背照有、老闆那句不再說（整趟剛好一次）----
       await C(page, () => window.__lab.forceWin());
       await passLoot(page, {});
@@ -2025,6 +2064,195 @@ async function runSize(browser, w, h) {
         `第 2 位：色背 ${G.bk} 張、等 4 秒泡泡 ${!!G.say}、整趟老闆講色背 ${G.backs} 次 ${secondOk}；${errTxt(page)}${perr ? '；猜錯那一頁錯誤 ' + perr : ''}`);
     } catch (e) { record('V19', size, false, 'exception ' + e.message); await p2.ctx.close().catch(() => {}); }
     await ctx.close().catch(() => {});
+  }
+
+  // ---------------------------------------------------------------- V20 蓋著的那張（店主 12-10 試玩回饋七；C.v7.backs.hide 1＝出貨值）
+  //   每一手：打開前量一次、打開兩張手牌各量一次。「拿不到顏色」的量法＝把蓋著那張跟牌堆裡別色（或王牌）的牌對調、重畫，整個對決的 outerHTML 與 view() 逐字不變（對調回來也一樣）
+  if (want('V20')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const ok = await toDuel(page, { q: Q(''), seed: { hp: 40, maxHp: 40 } });
+      await waitTip(page);
+      const U = await C(page, () => window.DipLabContent.v7.ui);
+      const rows = [];
+      for (let k = 0; k < 5; k++) {
+        await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; d.p.hp = d.p.max = 90; window.DipLabDuel.api().rerender(); });
+        await sleep(750);                                  // 翻面（360 ms）演完再量：之後重畫不再帶 .flip
+        const closed = await hidProbe(page);
+        const act = await anyAct(page);
+        const idx = await C(page, () => window.DipLabDuel.api().view().hand.map((c, i) => (c ? i : -1)).filter(i => i >= 0));
+        const opens = [];
+        for (const i of [act.i].concat(idx.slice().reverse().filter(i => i !== act.i))) {
+          if (opens.length >= 2) break;
+          const sel = await C(page, i => window.DipLabDuel.api().select(i), i); if (!sel) continue;
+          await sleep(380); opens.push(await hidProbe(page));
+        }
+        await C(page, () => window.DipLabDuel.api().select(null)); await sleep(250);
+        rows.push({ closed, opens });
+        if (k === 2) await C(page, () => { const d = window.__lab.rawDuel(); d.e.thrown.push(...d.e.pile.splice(0)); });   // 第 3 手量完：他的牌堆清空（搬進丟過的那一疊）→ 第 4 手起沒拿牌
+        await playHand(page, act);
+        if (await C(page, () => { const A = window.DipLabDuel && window.DipLabDuel.api(); return !A || !!(A.view() || {}).over; })) break;   // 他的牌丟完＝這一場打完（對決收掉）
+      }
+      const all = rows.flatMap(r => [r.closed].concat(r.opens)), hidRows = rows.filter(r => r.closed.hi >= 0), tail = rows.filter(r => r.closed.hi < 0);
+      const want4 = /^span\[class=bk hid data-k=\d\]\|span\[class=sq\]\|b\[class=q aria-hidden=true\]\|span\[class=wd\]$/;
+      const perHand = rows.length >= 4 && rows.every((r, k) => (k <= 2 ? r.closed.hi >= 0 : r.closed.hi < 0)) && all.every(x => x.hidN === (x.hi >= 0 ? 1 : 0) && x.hidV === x.hidN && x.lit === x.hand - x.hidN && x.lit + x.hidN + x.none === 3);
+      const shape = hidRows.length >= 3 && hidRows.every(r => want4.test(r.closed.attrs) && r.closed.tx === '？' && r.closed.wd[0] === '' && r.closed.q === 1 && r.closed.ariaLast === U.backHid && r.closed.ariaN === r.closed.hand && r.closed.last &&
+        r.opens.length === 2 && r.opens.every(o => want4.test(o.attrs) && o.tx === '？？' && o.wd[0] === U.backHidMark && o.wd[1] === 'wd' && o.litWd.every(t => t !== '' && t !== '？') && o.open != null)) && new Set(hidRows.map(r => r.closed.look)).size === 1 && hidRows.every(r => r.closed.qFs >= 11);
+      const swaps = all.flatMap(x => x.swaps), leak = swaps.filter(s => !(s.same && s.view && s.back));
+      const noLeak = swaps.length >= 9 && leak.length === 0 && new Set(swaps.map(s => s.to.replace('〔頂替〕', ''))).size >= 3;   // 三種別的牌都換過（別的兩色＋王牌／一般牌）
+      const whoOk = all.every(x => x.who === x.whoWant) && /手上三張/.test(rows[0].closed.who);
+      const tailOk = tail.length >= 1 && tail.every(r => [r.closed].concat(r.opens).every(x => x.hidN === 0 && x.q === 0 && !/蓋著/.test(x.aria)));
+      record('V20', size, ok && perHand && shape && noLeak && whoOk && tailOk && !errs(page).length,
+        `打 ${rows.length} 手（第 3 手量完把他的牌堆清空）：每手蓋著的格數 ${J(rows.map(r => r.closed.hidN))}＝view ${J(rows.map(r => r.closed.hidV))}（前三手他有拿牌＝各一格、之後沒拿牌＝沒有） ${perHand}；` +
+        `蓋著那一格的屬性「${hidRows[0] && hidRows[0].closed.attrs}」（沒有 data-a、沒有屬性色的 class）、字「${hidRows[0] && hidRows[0].closed.tx}」、樣子每一手都一樣 ${new Set(hidRows.map(r => r.closed.look)).size === 1}（${hidRows[0] && hidRows[0].closed.look}、「？」${hidRows[0] && hidRows[0].closed.qFs}px）、` +
+        `讀屏最後一項「${hidRows[0] && hidRows[0].closed.ariaLast}」（整句「${hidRows[0] && hidRows[0].closed.aria}」）、排在最後一欄 ${hidRows.every(r => r.closed.last)}；打開一張牌：它底下「${hidRows[0] && hidRows[0].opens[0] && hidRows[0].opens[0].wd[0]}」（灰）、亮著的欄照寫 ${J(hidRows[0] && hidRows[0].opens[0] && hidRows[0].opens[0].litWd)} ${shape}；` +
+        `真的是 ${J(hidRows.map(r => r.closed.truth))}，跟牌堆裡別種牌對調重畫 ${swaps.length} 次（換成 ${J([...new Set(swaps.map(s => s.to))])}；沒開牌與打開兩張各做）：整個對決的 outerHTML 逐字相同 ${swaps.every(s => s.same)}、view() 逐字相同 ${swaps.every(s => s.view)}、換回來也相同 ${swaps.every(s => s.back)} ${noLeak}${leak.length ? ' ' + J(leak.slice(0, 2)) : ''}；` +
+        `「${rows[0].closed.who}」那行照舊 ${whoOk}；沒拿牌的 ${tail.length} 手：沒有蓋著的格、他那格沒有「？」、讀屏沒有「蓋著」（「${tail[0] && tail[0].closed.aria}」） ${tailOk}；${errTxt(page)}`);
+    } catch (e) { record('V20', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V20b 翻面的時機（停住等點的檔；同一個種子、同樣的走法跑兩遍：一般、減少動態）
+  if (want('V20b')) {
+    // force＝第 2 手把他的打算改成「丟蓋著的那張」（照它的主打色出）：下一手不該有翻面（它已經在牌桌上亮過了）
+    const pass = async (reduce, force) => {
+      const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+      const T = []; let err = null, ok = false;
+      try {
+        if (reduce) await page.emulateMedia({ reducedMotion: 'reduce' });
+        ok = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 40, maxHp: 40 } });
+        await waitTip(page);
+        // 盯著整個對決：只要畫面上出現 .bk.flip 就記一筆（哪一手、哪一色、動畫）
+        await C(page, () => { window.__fl = []; const dl = document.querySelector('.dl');
+          const see = () => { const els = [...dl.querySelectorAll('.v7bk .bk.flip')]; if (!els.length) return; const n = (window.DipLabDuel.api().view() || {}).n;
+            els.forEach(el => { const sq = el.querySelector('.sq'), fq = el.querySelector('.fq'), cs = sq && getComputedStyle(sq), cf = fq && getComputedStyle(fq);
+              window.__fl.push({ n, cnt: els.length, a: el.dataset.a, ace: el.classList.contains('ace'), fq: !!fq, fqTx: fq ? fq.textContent : null, fqHid: fq ? fq.getAttribute('aria-hidden') : null, an: cs ? cs.animationName : null, du: cs ? cs.animationDuration : null, fan: cf ? cf.animationName : null, fdu: cf ? cf.animationDuration : null }); }); };
+          new MutationObserver(see).observe(dl, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); });
+        for (let k = 0; k < 5; k++) {
+          await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; d.p.hp = d.p.max = 90; });
+          const before = await C(page, () => { const d = window.__lab.rawDuel(), v = window.DipLabDuel.api().view(), hi = Number.isInteger(d.e.hid) ? d.e.hid : -1, c = hi >= 0 ? d.e.hand[hi] : null, ent = c ? v.eDeck.find(x => x.id === c.id) || {} : {};
+            return { n: v.n, id: c ? c.id : null, a: ent.back || null, ace: !!ent.tier, hidN: document.querySelectorAll('.dl .v7bk .bk.hid').length }; });
+          const act = await anyAct(page);
+          if (force && k === 1) await C(page, () => { const d = window.__lab.rawDuel(), v = window.DipLabDuel.api().view(), c = d.e.hand[d.e.hid]; d.plan.idx = d.e.hid; d.plan.attr = (v.eDeck.find(x => x.id === c.id) || {}).back; });
+          const held = await throwHold(page, act);
+          const hold = await C(page, () => ({ flip: document.querySelectorAll('.dl .v7bk .bk.flip').length, fl: window.__fl.length, bk: document.querySelectorAll('.dl .v7bk').length }));
+          await tapGo(page);
+          const after = await C(page, b => { const d = window.__lab.rawDuel(), v = window.DipLabDuel.api().view() || {}, rev = (v.eBacks || []).find(x => x.rev) || null;
+            return { n: v.n, over: !!v.over, kept: !!b.id && d.e.hand.some(c => c && c.id === b.id), rev, fl: window.__fl.slice(), lit: [...document.querySelectorAll('.dl .v7bk .bk[data-a]:not(.cut)')].map(e => e.dataset.a + (e.classList.contains('ace') ? 'A' : '')), hidN: document.querySelectorAll('.dl .v7bk .bk.hid').length }; }, before);
+          const re = after.over ? 0 : await C(page, () => { window.DipLabDuel.api().rerender(); return document.querySelectorAll('.dl .v7bk .bk.flip').length; });   // 演完（tapGo 等了 600 ms）之後重畫：不重播
+          await C(page, () => { window.__fl = []; });
+          T.push({ before, held, hold, after, re });
+          if (after.over || (force && k === 1)) break;
+        }
+      } catch (e) { err = e.message; }
+      const perr = errs(page).length;
+      await ctx.close();
+      return { T, err, ok, perr };
+    };
+    try {
+      const N = await pass(false), R = await pass(true), F = await pass(false, true);
+      const tr = x => x.T.filter(t => t.before.id && !t.after.over);
+      const kept = tr(N).filter(t => t.after.kept), gone = tr(N).filter(t => !t.after.kept);
+      const holdOk = N.T.length >= 3 && N.T.every(t => t.held && t.hold.flip === 0 && t.hold.fl === 0);
+      const flipOk = kept.length >= 1 && kept.every(t => !!t.after.rev && t.after.rev.a === t.before.a && !!t.after.rev.ace === t.before.ace && t.after.fl.length >= 1 &&
+        t.after.fl.every(f => f.n === t.after.n && f.cnt === 1 && f.a === t.before.a && f.ace === t.before.ace && f.fq && f.fqTx === '？' && f.fqHid === 'true' && f.an === 'dlBkIn' && f.du === '0.36s' && f.fan === 'dlBkOut' && f.fdu === '0.36s') && t.re === 0);
+      const fT = F.T[1] || null;
+      const goneOk = gone.every(t => !t.after.rev && t.after.fl.length === 0) && F.ok && !F.err && !F.perr && !!fT && !!fT.before.id && !fT.after.kept && !fT.after.rev && fT.after.fl.length === 0 && fT.hold.flip === 0 && (fT.after.over || fT.after.hidN === 1);
+      const sameWalk = J(N.T.map(t => [t.before.id, t.after.kept, t.after.n])) === J(R.T.map(t => [t.before.id, t.after.kept, t.after.n]));
+      const rmOk = sameWalk && R.T.every(t => t.after.fl.length === 0 && t.hold.flip === 0 && t.re === 0) && tr(R).filter(t => t.after.kept).every(t => !!t.after.rev && t.after.rev.a === t.before.a && t.after.lit.includes(t.before.a + (t.before.ace ? 'A' : '')));
+      const each = N.T.every(t => t.after.over || t.after.hidN === 1) && N.T.every(t => t.before.hidN === 1);
+      record('V20b', size, N.ok && R.ok && !N.err && !R.err && holdOk && flipOk && goneOk && rmOk && each && !N.perr && !R.perr,
+        `停住等點、打 ${N.T.length} 手：揭曉停住時沒有 .flip ${holdOk}；蓋著那張他留著的 ${kept.length} 次（${J(kept.map(t => `第 ${t.before.n} 手蓋著 ${ZH[t.before.a]}${t.before.ace ? '王牌' : ''} → 第 ${t.after.n} 手翻面 ${t.after.fl.length} 筆`))}）：下一手那一色的欄 .flip＋「？」那一面（.fq、aria-hidden）、` +
+        `動畫 ${kept[0] && kept[0].after.fl[0] ? kept[0].after.fl[0].an + ' ' + kept[0].after.fl[0].du + '／' + kept[0].after.fl[0].fan + ' ' + kept[0].after.fl[0].fdu : '—'}、view 那一格 rev、演完重畫不重播 ${flipOk}；他把蓋著那張丟出去的 ${gone.length} 次＋另開一場第 2 手硬改成丟蓋著那張（${fT ? ZH[fT.before.a] + (fT.before.ace ? '王牌' : '') + '、留著 ' + fT.after.kept + '、翻面 ' + fT.after.fl.length + ' 筆、view 的 rev ' + J(fT.after.rev) : '沒跑到'}）：沒有翻面、view 沒有 rev ${goneOk}；每一手都剛好一格蓋著 ${each}；` +
+        `減少動態（同一個種子同樣走法 ${sameWalk}）：.flip 出現 ${R.T.reduce((s, t) => s + t.after.fl.length, 0)} 筆、留著的 ${tr(R).filter(t => t.after.kept).length} 次都直接是亮的那一色 ${rmOk}；錯誤 ${N.perr + R.perr}${N.err || R.err ? '（' + (N.err || R.err) + '）' : ''}`);
+    } catch (e) { record('V20b', size, false, 'exception ' + e.message); }
+  }
+
+  // ---------------------------------------------------------------- V20c hide 0 的一趟＝照舊（三張都亮、舊句）；快照沒有 hide 那一欄（改版前開的一趟）也一樣
+  if (want('V20c')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const litLook = () => C(page, () => { const d = window.__lab.rawDuel(), v = window.DipLabDuel.api().view(), se = document.querySelector('.dl .slot.e'), bk = se.querySelector('.v7bk'), ZH = { c: '經典', o: '冷門', h: '硬蕊' };
+        return { snap: d.v7 && d.v7.backs ? JSON.stringify(d.v7.backs) : null, run: JSON.stringify(window.__lab.run.v7.backs), hid: 'hid' in d.e, rev: 'rev' in d.e, n: v.n, eBacks: JSON.stringify(v.eBacks), keys: [...new Set(v.eBacks.flatMap(b => Object.keys(b)))].sort().join(','), hidN: bk.querySelectorAll('.bk.hid').length, flipN: bk.querySelectorAll('.bk.flip, .fq').length,
+          lit: [...bk.querySelectorAll('.bk[data-a]:not(.cut)')].map(e => e.querySelector('.nm').textContent), want: d.e.hand.filter(Boolean).map(c => (v.eDeck.find(x => x.id === c.id) || {}).back).sort((a, b) => 'coh'.indexOf(a) - 'coh'.indexOf(b)).map(a => ZH[a]), q: (se.textContent.match(/[?？]/g) || []).length, aria: bk.getAttribute('aria-label'),
+          wd: [...bk.querySelectorAll('.bk[data-k] .wd')].map(e => e.textContent) }; });
+      const ruleLook = async () => { await jsClick(page, '#top [data-a=help]'); await page.waitForSelector('.lb-help .lb-rules', { timeout: 5000 }).catch(() => {}); await sleep(350);
+        const t = await C(page, () => { const e = document.querySelector('.lb-help .rv7'); return e ? e.textContent : null; });
+        await C(page, () => { const b = document.querySelector('.lb-help [data-a=close], .lb-help .x, .lb-modal [data-a=close]'); if (b) b.click(); }); await sleep(350);
+        if (await page.$('.lb-help')) { await page.keyboard.press('Escape').catch(() => {}); await sleep(300); }
+        return t; };
+      // (1) content hide 0 開的一趟；老闆還沒講過色背那一句
+      const ok = await toDuel(page, { q: Q(''), hide: 0, seed: { autoNext: false, hp: 40, maxHp: 40 }, seen: { v7backs: false } });
+      const U = await C(page, () => window.DipLabContent.v7.ui);
+      const gOn = await page.waitForSelector('.ds-say.wait:not(.owner)', { timeout: 9000 }).then(() => true, () => false);
+      if (gOn) await tapSay(page, '.ds-say.wait:not(.owner)', 2000);
+      const sayOn = await page.waitForSelector('.ds-say.owner.v7s', { timeout: 9000 }).then(() => true, () => false);
+      await sleep(400);
+      const say = await C(page, () => { const e = document.querySelector('.ds-say.owner.v7s'); return e ? e.textContent : null; });
+      await waitTip(page);
+      await C(page, () => { window.__fl = 0; const dl = document.querySelector('.dl'); new MutationObserver(() => { if (dl.querySelector('.v7bk .bk.flip, .v7bk .fq, .v7bk .bk.hid')) window.__fl++; }).observe(dl, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); });
+      const a1 = await litLook();
+      const act = await anyAct(page);
+      await C(page, i => window.DipLabDuel.api().select(i), act.i); await sleep(380);
+      const a1o = await litLook();
+      await C(page, () => window.DipLabDuel.api().select(null)); await sleep(200);
+      await throwHold(page, act); await tapGo(page);
+      const a2 = await litLook();
+      await throwHold(page, await anyAct(page)); await tapGo(page);
+      const a3 = await litLook(), fl = await C(page, () => window.__fl);
+      const rule0 = await ruleLook();
+      const lit3 = [a1, a1o, a2, a3].every(x => x.hidN === 0 && x.flipN === 0 && x.q === 0 && !/蓋著/.test(x.aria) && J(x.lit) === J(x.want) && x.lit.length === 3 && x.keys === 'a,ace' && !x.hid && !x.rev) && a1.snap === '{"max":3,"hide":0}' && fl === 0 && a1o.wd.length === 3 && a1o.wd.every(t => t !== '' && t !== '？');
+      const oldOk = sayOn && say === U.ownerBacks && rule0 === U.ruleBacks && say !== U.ownerBacksHide && rule0 !== U.ruleBacksHide;
+      // (2) 改版前開的一趟：快照沒有 hide 那一欄
+      const ok2 = await toDuel(page, { q: Q(''), seed: { hp: 40, maxHp: 40 }, patch: run => { delete run.v7.backs.hide; } });
+      await waitTip(page);
+      const b1 = await litLook();
+      await playHand(page, await anyAct(page));
+      const b2 = await litLook(), rule1 = await ruleLook();
+      const preOk = ok2 && b1.snap === '{"max":3}' && [b1, b2].every(x => x.hidN === 0 && x.flipN === 0 && x.q === 0 && J(x.lit) === J(x.want) && x.keys === 'a,ace' && !x.hid && !x.rev) && rule1 === U.ruleBacks;
+      record('V20c', size, ok && lit3 && oldOk && preOk && !errs(page).length,
+        `content hide 0 開的一趟（對決快照 backs ${a1.snap}）：三手的色背 ${J([a1, a2, a3].map(x => x.lit))}＝他手上真的那幾張 ${[a1, a2, a3].every(x => J(x.lit) === J(x.want))}、蓋著的 ${J([a1, a2, a3].map(x => x.hidN))} 格、翻面 ${fl} 次、他那格的「？」${a1.q} 個、view 每格只有 ${a1.keys}、打開一張三欄都有詞 ${J(a1o.wd)}、讀屏「${a1.aria}」 ${lit3}；` +
+        `老闆那句「${say}」＝ownerBacks（舊句） ${say === U.ownerBacks}、規則卡那句「${rule0}」＝ruleBacks（舊句） ${rule0 === U.ruleBacks} ${oldOk}；快照沒有 hide 那一欄的一趟（backs ${b1.snap}）：色背 ${J([b1, b2].map(x => x.lit))}、蓋著的 ${J([b1, b2].map(x => x.hidN))} 格、規則卡「${rule1}」 ${preOk}；${errTxt(page)}`);
+    } catch (e) { record('V20c', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  // ---------------------------------------------------------------- V20d 試玩面板第七顆「色背：剛拿的蓋著／全亮」（預覽站才有：正式站沒有任何 v7 的鈕＝V18）
+  if (want('V20d')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const q = Q('&fast=1&try=1');
+      const openTry = async () => { if (!(await page.$('.lb-try'))) await jsClick(page, '.lb-try-chip'); await page.waitForSelector('.lb-try [data-t]', { timeout: 5000 }).catch(() => {}); await sleep(200); };
+      const btn = () => C(page, () => { const b = document.querySelector('.lb-try [data-t=v7_hide]'), U = window.DipLabContent.v7.ui, r = window.__lab.run, d = window.__lab.rawDuel && window.__lab.rawDuel(); if (!b) return null; const rc = b.getBoundingClientRect(), sub = b.querySelector('.sub');
+        const fill = (now, to) => U.tryHide.replace('{now}', U[now]).replace('{to}', U[to]);
+        return { big: b.firstChild.textContent, sub: sub ? sub.textContent : '', on: fill('tryHideOn', 'tryHideOff'), off: fill('tryHideOff', 'tryHideOn'), subWant: U.tryHideSub, h: Math.round(rc.height * 10) / 10, fs: parseFloat(getComputedStyle(b).fontSize), sfs: sub ? parseFloat(getComputedStyle(sub).fontSize) : 0, ow: b.scrollWidth > b.clientWidth + 1,
+          last: [...document.querySelectorAll('.lb-try [data-t^="v7_"]')].pop() === b, n: document.querySelectorAll('.lb-try [data-t^="v7_"]').length, content: window.DipLabContent.v7.backs.hide, run: r && r.v7 && r.v7.backs ? r.v7.backs.hide : null, duel: d && d.v7 && d.v7.backs ? d.v7.backs.hide : null,
+          scr: window.__lab.screen(), hidN: document.querySelectorAll('.dl .v7bk .bk.hid').length, lit: document.querySelectorAll('.dl .v7bk .bk[data-a]:not(.cut)').length }; });
+      await openTitle(page, q);
+      await page.waitForSelector('.lb-try-chip', { timeout: 8000 }).catch(() => {});
+      await openTry();
+      const p0 = await btn();
+      // 先照出貨值開一趟（色背開打：新帳號在標題畫面＝不用重新整理）→ 蓋一張
+      await jsClick(page, '.lb-try [data-t=v7_backs]');
+      const d1ok = await duelReady(page, 40000); await sleep(700);
+      await openTry(); const p1 = await btn();
+      // 對決中按切換：只換 content、面板的字跟著換；這一趟（已經開好的）不變、不重新整理
+      await jsClick(page, '.lb-try [data-t=v7_hide]'); await sleep(350);
+      await openTry(); const p2 = await btn();
+      // 再按「色背開打」（對決中按＝先照現在的 content 開好新的一趟再重新整理）→ 新的一趟三張都亮；重新整理之後 content 回到出貨值
+      await jsClick(page, '.lb-try [data-t=v7_backs]');
+      for (let i = 0; i < 80; i++) { const st = await C(page, () => !!(window.__lab && window.__lab.screen() === 'duel' && window.__lab.run && window.__lab.run.v7 && window.__lab.run.v7.backs.hide === 0 && window.DipLabDuel && window.DipLabDuel.api() && document.querySelector('.dl .v7bk'))).catch(() => false); if (st) break; await sleep(500); }
+      const d2ok = await duelReady(page, 20000); await sleep(700);
+      await openTry(); const p3 = await btn();
+      const btnOk = !!p0 && p0.n === 7 && p0.last && p0.big === p0.on && p0.sub === p0.subWant && p0.content === 1 && p0.h >= 44 && p0.fs >= 11 && p0.sfs >= 11 && !p0.ow && [...p0.on].length <= 16 && [...p0.off].length <= 16;
+      const runOk = d1ok && !!p1 && p1.run === 1 && p1.duel === 1 && p1.hidN === 1 && p1.lit === 2 && p1.scr === 'duel';
+      const togOk = !!p2 && p2.big === p2.off && p2.content === 0 && p2.run === 1 && p2.duel === 1 && p2.hidN === 1 && p2.scr === 'duel' && !p2.ow;
+      const newOk = d2ok && !!p3 && p3.run === 0 && p3.duel === 0 && p3.hidN === 0 && p3.lit === 3 && p3.content === 1 && p3.big === p3.on;
+      record('V20d', size, btnOk && runOk && togOk && newOk && !errs(page).length,
+        `試玩面板 v7 那一段 ${p0 && p0.n} 顆、最後一顆「${p0 && p0.big}」小字「${p0 && p0.sub}」（高 ${p0 && p0.h}、字 ${p0 && p0.fs}／${p0 && p0.sfs}px、沒有超出 ${p0 && !p0.ow}、content hide ${p0 && p0.content}） ${btnOk}；色背開打：這一趟快照 hide ${p1 && p1.run}、蓋著 ${p1 && p1.hidN} 格＋亮 ${p1 && p1.lit} 格 ${runOk}；` +
+        `對決中按那一顆 →「${p2 && p2.big}」、content hide ${p2 && p2.content}、這一趟照舊（快照 ${p2 && p2.run}、蓋著 ${p2 && p2.hidN} 格、還在對決 ${p2 && p2.scr === 'duel'}） ${togOk}；再按色背開打 → 新的一趟快照 hide ${p3 && p3.run}、蓋著 ${p3 && p3.hidN} 格、亮 ${p3 && p3.lit} 格；重新整理之後 content 回到 ${p3 && p3.content}、鈕回到「${p3 && p3.big}」 ${newOk}；${errTxt(page)}`);
+    } catch (e) { record('V20d', size, false, 'exception ' + e.message); }
+    await ctx.close();
   }
 }
 
