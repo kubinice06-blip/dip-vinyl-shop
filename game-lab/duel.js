@@ -712,14 +712,24 @@
       (Array.isArray(v.g2Start) ? v.g2Start : []).forEach(x => { if (x && Array.isArray(x.backs)) x.backs.forEach(a => { if (ZH[a]) out.push(a); }); });
       return out.slice(0, 2);
     }
+    // 蓋一張（店主 12-10 試玩回饋七；C.v7.backs.hide）：他剛拿的那張＝view().eBacks 最後一格 {hid:true}（引擎不給顏色）→ 深色封套＋「？」，整格沒有 data-a、沒有屬性色的 class、讀屏只念「蓋著」。
+    //   下一手它翻開（那一格多 rev）：那一欄演一次短的翻面（FLIP_MS；先是深色那一面轉走、再轉出顏色）。減少動態＝直接換。同一手重畫用負的 delay 接著演，演完就不再加
+    const FLIP_MS = 360;
+    function flipOf(v) {
+      if (!v.eBacks.some(b => b && b.rev) || rm()) return null;
+      if (!S.flip || S.flip.n !== v.n) S.flip = { n: v.n, t: performance.now() };
+      const dt = Math.max(0, Math.round(performance.now() - S.flip.t));
+      return dt < FLIP_MS ? dt : null;
+    }
     function backsHTML(v) {
-      const list = v.eBacks.slice(0, 3), seal = v.eSeal || null, cuts = cutBacksOf(v);
+      const list = v.eBacks.slice(0, 3), seal = v.eSeal || null, cuts = cutBacksOf(v), fl = flipOf(v), qm = esc(U7.backHidMark || '');
       const one = (b, k) => {
-        const sealed = !!seal && b.a === seal;
-        return `<span class="bk${b.ace ? ' ace' : ''}${sealed ? ' seal' : ''}" data-a="${b.a}" data-k="${k}"><span class="sq">${b.ace ? `<span class="at">${esc(U7.backAce || '')}</span>` : ''}<span class="nm">${ZH[b.a]}</span></span>`
-          + `${sealed ? '<span class="sl" aria-hidden="true"></span>' : ''}<span class="wd"></span></span>`;
+        if (b.hid) return `<span class="bk hid" data-k="${k}"><span class="sq"><b class="q" aria-hidden="true">${qm}</b></span><span class="wd"></span></span>`;
+        const sealed = !!seal && b.a === seal, flip = !!b.rev && fl != null;
+        return `<span class="bk${b.ace ? ' ace' : ''}${sealed ? ' seal' : ''}${flip ? ' flip' : ''}" data-a="${b.a}" data-k="${k}"${flip ? ` style="--fd:-${fl}ms"` : ''}><span class="sq">${b.ace ? `<span class="at">${esc(U7.backAce || '')}</span>` : ''}<span class="nm">${ZH[b.a]}</span></span>`
+          + `${flip ? `<span class="fq" aria-hidden="true"><b class="q">${qm}</b></span>` : ''}${sealed ? '<span class="sl" aria-hidden="true"></span>' : ''}<span class="wd"></span></span>`;
       };
-      const aria = fillU(U7.backsAria || '{list}', { list: list.map(b => (b.ace ? (U7.backAce || '') : '') + ZH[b.a] + (seal && b.a === seal ? '（' + (U7.backSeal || '') + '）' : '')).join('、') });
+      const aria = fillU(U7.backsAria || '{list}', { list: list.map(b => (b.hid ? (U7.backHid || '') : (b.ace ? (U7.backAce || '') : '') + ZH[b.a] + (seal && b.a === seal ? '（' + (U7.backSeal || '') + '）' : ''))).join('、') });
       // 老闆第一次講色背那句（畫面第四段 k；ui.js v7BacksSay）：金框閃三下後留著，丟第一手才收。重畫時用負的 delay 接著閃，不從頭來
       const pt = S.ptBacks ? ` pt" style="--ptd:-${Math.max(0, Math.round(performance.now() - S.ptBacks))}ms` : '';
       return `<span class="v7bk${pt}" data-tut="e-sleeve" role="group" aria-label="${esc(aria)}" data-cut="${cuts.length}">` + list.map(one).join('')
@@ -739,13 +749,15 @@
     // 每張色背底下的詞（打開一張牌才有；只跟著那張的主打色＝最大那顆屬性鈕）。顏色只代表「這張出下去對你的結果」：g 綠＝他被扣、r 紅＝你被扣、沒有＝灰（還不一定或平手）；字講原因。
     //   算法＝engine.backLook（那一色還沒丟、沒被拿掉的每一張各套一次 preview；王牌與一般牌分開）。封色那一手被封的那一色：不管開哪張、沒開也寫「封住」。
     //   王牌是輔助牌（不比星）：打開它不寫詞
+    //   蓋著的那一格（b.hid）：打開一張牌時寫「？」（灰；engine.backLook 回 hid＝不知道），沒開牌不寫
     function backWord(b, v) {
-      if (v.eSeal && b.a === v.eSeal) return { t: U7.backSeal || '', k: '' };
+      if (!b.hid && v.eSeal && b.a === v.eSeal) return { t: U7.backSeal || '', k: '' };
       const sel = S.sel; if (!sel || S.busy) return null;
       if (sel.i === 'ace' && v.apex) return null;
       const c = cardOf(v, sel.i); if (!c) return null;
       const act = sel.i === 'ace' ? { ace: true } : { i: sel.i, attr: topOf(c) };
-      let L = null; try { L = E.backLook(duel, act, { a: b.a, ace: !!b.ace }); } catch (e) { console.error(e); }
+      let L = null; try { L = E.backLook(duel, act, b.hid ? { hid: true } : { a: b.a, ace: !!b.ace }); } catch (e) { console.error(e); }
+      if (L && L.hid) return { t: U7.backHidMark || '', k: '' };
       if (!L || !L.of) return null;
       const allG = L.good === L.of, allB = L.bad === L.of;
       if (L.rel === 'beat') return allG ? { t: fillU(U7.backHit, { n: L.minE }), k: 'g' } : allB ? { t: U7.backMiss, k: 'r' } : { t: U7.backMaybe, k: '' };

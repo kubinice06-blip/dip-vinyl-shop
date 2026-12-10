@@ -81,6 +81,8 @@
   //   序章那一場進行中（run.prologue 'pending'：挑特價箱、教學那一場、它的規則卡）一律舊畫面 → 這裡回 false。打完（'done'）＝照快照
   function v7r(r, id) { return !!(r && r.prologue !== 'pending' && E && typeof E.v7On === 'function' && E.v7On(r, id)); }
   function V7U(k, o) { var U = (C && C.v7 && C.v7.ui) || {}; return fill(U[k] || '', o); }
+  // 蓋一張（12-10 回饋七）：這一趟／這一場的快照有沒有 backs.hide 1（引擎的 E.v7Hide 同一條；沒有快照、舊快照＝沒有）
+  function v7Hide(x) { return !!(x && E && typeof E.v7Hide === 'function' && E.v7Hide(x)); }
   // v7 a4 的一趟（PLAN 裁定 37；CRITIQUE M5）：王牌的翻面與養成那幾行改讀 v7 的查法（Lv1 就會翻面）。回這一趟的快照｜null（沒有進行中的 v7 的一趟、a4 沒開、帶派別的一趟＝照舊查法）
   //   正在打的這一場沒有快照（v7 的一趟裡去切磋：那一場照舊規則，王牌 Lv1 不翻面）＝也照舊查法，規則卡與王牌說明才跟那一場對得上（PLAN §2-3）
   function v7RuleRun() { var r = save && save.run, d = r && r.duel; return r && r.v7 && r.prologue !== 'pending' && !(d && !d.v7) ? r : null; }   // 序章那一場進行中＝舊規則卡（v7r 同一條）
@@ -1394,7 +1396,8 @@
     return '<div class="lb-rules"><h1>' + esc(R.title || '品味對決・規則') + '</h1>' + triSVG() +
       '<ol class="rl">' + lines + '</ol>' +
       // v7（PLAN §1-k、裁定 21）：六行（店主鎖的）一字不動，正下方補一句色背的規則。有色背（a1）而且他只出得了手上的（a2）的一趟才寫；切磋、序章那一場＝不寫
-      (v7r(v7RuleRun(), 'a1') && v7r(v7RuleRun(), 'a2') && V7U('ruleBacks') ? '<p class="rrel rv7">' + esc(V7U('ruleBacks')) + '</p>' : '') +
+      //   蓋一張（12-10 回饋七；快照 backs.hide 1 的一趟）：換成 ruleBacksHide（多講「剛拿的那張蓋著」）；hide 0／改版前開的一趟照舊句
+      (v7r(v7RuleRun(), 'a1') && v7r(v7RuleRun(), 'a2') && V7U(v7Hide(v7RuleRun()) ? 'ruleBacksHide' : 'ruleBacks') ? '<p class="rrel rv7">' + esc(V7U(v7Hide(v7RuleRun()) ? 'ruleBacksHide' : 'ruleBacks')) + '</p>' : '') +
       (R.why ? '<p class="rwhy">' + whyHTML(R.why) + '</p>' : '') +      // 六行下面另起一段「為什麼這樣剋」（店主 11-12；六行一字不動）
       relEncHTML(R.relics) +   // 發燒配件一句＋第 I 波翻面（修正輪：併成同一段接著寫，規則卡四個尺寸不捲；「翻面」兩字加粗）
       (luRuleHTML() ? '<p class="rrel rlu' + (v7r(save && save.run, 'b2') || v7r(save && save.run, 'b3') ? ' v7l' : '') + '">' + luRuleHTML() + '</p>' : '') +   // 第 I 波 I-2：上場＋耐聽一段（開關開著才有）
@@ -3792,8 +3795,9 @@
   //   只在有色背的場（對決快照 a1）、這輩子第一次（save.seen.v7backs）。客人的開場白收掉才出（12-10 回饋六：真玩家＝你點掉它；?fast=1＝講完或等了 2.6 秒）；泡泡不自己收、色背外面一圈金框閃三下，
   //   停到你丟第一手（duelHooks.onEvent 收到那一手）才一起收、才記 seen（還沒說出口就丟了＝下一場再說）。同一時間只有一則：小提示出來時泡泡先讓位。
   //   序章那場、切磋（對決沒有 v7 快照）、教學與重看、自動打、測試對決都不說。
+  //   蓋一張（12-10 回饋七；對決快照 backs.hide 1）：換成 ownerBacksHide（「…蓋著的要猜。」）；hide 0 的場照舊句
   function v7BacksSay(p) {
-    var d = p && p.res && p.res.duel, tx = V7U('ownerBacks');
+    var d = p && p.res && p.res.duel, tx = V7U(v7Hide(d) ? 'ownerBacksHide' : 'ownerBacks');
     if (!d || !tx || !v7r(d, 'a1') || p.fakeRun || p.tutorial || p.replay || UI.tutReplay || UI.auto || (UI.duelLab && UI.duelLab.duel === d)) return null;
     if (!save.seen) save.seen = {};
     if (save.seen.v7backs) return null;
@@ -7386,6 +7390,13 @@
   function tryV7RestN() { var V = C.v7; return (V && V.rest && V.rest.n) | 0; }
   // 按了換成幾手：出貨值（3）↔ 2 手那一組；出貨值本來就是 2＝只換 rest.n（2↔3，其他鍵不動）
   function tryV7RestAlt() { var d = UI.v7Def ? UI.v7Def.n : tryV7RestN(), n = tryV7RestN(); return n === d ? (d === 2 ? 3 : 2) : d; }
+  // 色背：剛拿的蓋著 ↔ 全亮（12-10 回饋七；C.v7.backs.hide 1／0）。只改記憶體裡的 content（重新整理回到出貨值）；規則是開一趟時拍進快照的，所以換了之後新開的一趟（上面那幾顆）才照新的
+  function tryV7HideOn() { var V = C.v7; return !!(V && V.backs && V.backs.hide === 1); }
+  function tryV7Hide() {
+    var V = C.v7; if (!V || !V.backs) return;
+    V.backs.hide = tryV7HideOn() ? 0 : 1;
+    tryPanel(true);                                                      // 面板重開：鈕上的字跟著換
+  }
   function tryV7Rest() {
     var V = C.v7, cp = function (x) { return x == null ? x : JSON.parse(JSON.stringify(x)); };
     if (!V || !V.rest || !V.decks || !V.arc) return;
@@ -7465,6 +7476,7 @@
   }
   function tryV7(kind) {
     if (kind === 'rest') return tryV7Rest();
+    if (kind === 'hide') return tryV7Hide();
     if (!tryV7Has()) return;
     var reload = !!(UI.intro || UI.screen === 'scene' || UI.screen === 'duel' || !UI.stage || !UI.stallsOk), r = null;
     if (kind === 'flip') {
@@ -7528,9 +7540,9 @@
     var s4 = !tvOn() && !g2On() ? '' : '<p class="sec">' + esc(TK('sec4')) + '</p>' + (tvOn() ? ['tv', 'tvFirst', 'tvSrc'].map(btn).join('') : '') +
       (g2On() ? tryG2Ids().map(g2Btn).join('') + ['combo', 'box', 'rew'].map(btn).join('') : '');
     // v7（畫面第四段 l）：排最上面。字在 C.v7.ui（tryBacks／tryBacksSub…；休息那一顆的 {n}＝現在幾手、{m}＝按了換成幾手）
-    var v7Btn = function (k) { var K = 'try' + k.charAt(0).toUpperCase() + k.slice(1), o = { n: tryV7RestN(), m: tryV7RestAlt() };
+    var v7Btn = function (k) { var K = 'try' + k.charAt(0).toUpperCase() + k.slice(1), hd = tryV7HideOn(), o = { n: tryV7RestN(), m: tryV7RestAlt(), now: V7U(hd ? 'tryHideOn' : 'tryHideOff'), to: V7U(hd ? 'tryHideOff' : 'tryHideOn') };
       return '<button type="button" class="lb-btn two wide" data-t="v7_' + k + '">' + esc(V7U(K, o)) + '<span class="sub">' + esc(V7U(K + 'Sub', o)) + '</span></button>'; };
-    var s7 = !tryV7Has() ? '' : '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].map(v7Btn).join('');
+    var s7 = !tryV7Has() ? '' : '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].concat(C.v7.rules && C.v7.rules.a1 === true && C.v7.backs ? ['hide'] : []).map(v7Btn).join('');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
       '<div class="bg" hidden aria-live="polite"></div>' + s7 + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].map(btn).join('') +

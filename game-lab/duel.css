@@ -505,6 +505,19 @@
 .dl .v7bk .bk.cut::after{display:none}
 .dl .v7bk .bk.cut .nm{position:absolute;left:0;right:0;top:calc(var(--bks) * .5 - 7px);bottom:auto;font:700 11px/14px var(--dl-zh);letter-spacing:0;color:var(--bc2)}
 .dl .v7bk .bk.cut .wd{font-size:11px;letter-spacing:0;color:#c9c9c9}
+/* 蓋著的那張（店主 12-10 試玩回饋七；C.v7.backs.hide）：深色封套＋「？」。沒有 data-a、沒有屬性色（引擎不給顏色）；底下的詞打開一張牌才寫「？」（灰）。
+   「？」在 #100e0c 上的對比 14.6。下一手翻開的那一欄（.flip）：深色那一面（.fq）先轉走、顏色那一面（.sq）再轉出來，共 .36s；--fd 是負的 delay（同一手重畫接著演）。減少動態＝不演（duel.js 不加 .flip） */
+.dl .v7bk .bk.hid{background:#1f1c19;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.dl .v7bk .bk.hid .sq,.dl .v7bk .bk .fq{background:#100e0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.dl .v7bk .bk.hid .sq::before{background:rgba(255,255,255,.05)}
+.dl .v7bk .bk .q{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);font:700 calc(var(--bks) * .5)/1 var(--dl-zh);color:#f1e9d8}
+.dl .v7bk .bk .fq{position:absolute;left:0;top:0;width:var(--bks);height:var(--bks);z-index:2;pointer-events:none;-webkit-animation:dlBkOut .36s linear var(--fd,0ms) both;animation:dlBkOut .36s linear var(--fd,0ms) both}
+.dl .v7bk .bk.flip .sq{-webkit-animation:dlBkIn .36s linear var(--fd,0ms) both;animation:dlBkIn .36s linear var(--fd,0ms) both}
+@-webkit-keyframes dlBkOut{0%{-webkit-transform:scaleX(1);opacity:1}49%{-webkit-transform:scaleX(.04);opacity:1}50%,100%{-webkit-transform:scaleX(.04);opacity:0}}
+@keyframes dlBkOut{0%{transform:scaleX(1);opacity:1}49%{transform:scaleX(.04);opacity:1}50%,100%{transform:scaleX(.04);opacity:0}}
+@-webkit-keyframes dlBkIn{0%,49%{-webkit-transform:scaleX(.04)}100%{-webkit-transform:scaleX(1)}}
+@keyframes dlBkIn{0%,49%{transform:scaleX(.04)}100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.dl .v7bk .bk .fq{display:none}.dl .v7bk .bk.flip .sq{-webkit-animation:none;animation:none}}
 .dl .slot.e.v7b .who .z{color:#444}
 /* ---- 收掉的東西：他名字旁的稱號籤、品底小籤（收進點名字的小框）、提示框的頻率圓點、相剋說明那一行 ---- */
 .dl.v7 .dl-e .ttl,.dl.v7 .dl-e .st,.dl.v7 .dl-t .hint .tn,.dl.v7 .dl-t .trileg{display:none!important}

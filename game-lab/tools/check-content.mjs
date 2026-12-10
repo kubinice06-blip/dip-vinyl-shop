@@ -1809,14 +1809,14 @@ export function v7Problems(C, E) {
   if (V.ui !== undefined && ok(obj(V.ui), 'v7.ui 要是物件')) {
     const UK = ['luRule', 'wearRule', 'rest', 'restRule', 'handsLu', 'backSub',
       // S2 畫面第一段（dev/v7/ui/PLAN.md §0-2）：色背、色背底下的詞、點他名字的小框
-      'backs3', 'backs2', 'backs1', 'backAce', 'backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal', 'backCut', 'backsAria', 'eTaste', 'eGrit',
+      'backs3', 'backs2', 'backs1', 'backAce', 'backHit', 'backMiss', 'backMaybe', 'backLose', 'backHold', 'backSame', 'backSameWin', 'backSameLose', 'backSeal', 'backCut', 'backsAria', 'backHid', 'backHidMark', 'eTaste', 'eGrit',
       // S2 畫面第二段（PLAN §1-c、d、e）：休息籤、第一次休息的小提示、結果框第三行兩句、大場面的章
       'restTag', 'tipRest', 'readDodge', 'readWhy', 'bigTurn', 'bigSaw', 'bigAce',
       // S2 畫面第三段（PLAN §1-i、§1-j（c））：來客畫面的主打色、上場列、櫃檯到貨、撞主修
       'nightMain', 'guestMain', 'luRow', 'luSwap', 'luSwapAria', 'luLocked', 'luLockedAria', 'counterNew', 'counterNewAria', 'majorSwap', 'relicMajorNote',
       // S2 畫面第四段（PLAN §1-j、k、l）：開局帶一件的面板、老闆講色背那一句、規則卡補的那一句、試玩面板「v7」一段
-      'relicCarryAsk', 'carryNote', 'carryGo', 'ownerBacks', 'ruleBacks',
-      'trySec', 'tryBacks', 'tryBacksSub', 'tryLu', 'tryLuSub', 'tryRelic', 'tryRelicSub', 'tryFlip', 'tryFlipSub', 'tryFlipGo', 'tryFlipNone', 'tryOff', 'tryOffSub', 'tryRest', 'tryRestSub'];
+      'relicCarryAsk', 'carryNote', 'carryGo', 'ownerBacks', 'ruleBacks', 'ownerBacksHide', 'ruleBacksHide',
+      'trySec', 'tryBacks', 'tryBacksSub', 'tryLu', 'tryLuSub', 'tryRelic', 'tryRelicSub', 'tryFlip', 'tryFlipSub', 'tryFlipGo', 'tryFlipNone', 'tryOff', 'tryOffSub', 'tryRest', 'tryRestSub', 'tryHide', 'tryHideOn', 'tryHideOff', 'tryHideSub'];
     for (const k of Object.keys(V.ui)) ok(UK.includes(k), 'v7.ui：不認得的鍵 ' + k + '（只准 ' + UK.join(' ') + '）');
     for (const k of UK) ok(typeof V.ui[k] === 'string' && V.ui[k] && [...V.ui[k].replace(/\$?\{\w+\}/g, '')].length <= 30, 'v7.ui.' + k + ' 要是 ≤30 字的字串（不算 {x}）');
     const str = k => (typeof V.ui[k] === 'string' ? V.ui[k] : ''), rd = Math.floor((V.lineupFrom - 1) / per) + 1, G = (C.wear || {}).grooves;
@@ -1836,6 +1836,13 @@ export function v7Problems(C, E) {
     // 第四段：老闆那句與規則卡那句講的是同一件事、用同一個詞（封套）；老闆那句是舞台泡泡一行（≤16 個字）；規則卡那句要補上「唬人也一樣」；
     //   帶一件的小字不能寫「留」在店裡這種引擎沒做到的事（CRITIQUE B2：沒挑的存檔不留）；試玩鈕：tryLu 的位數＝lineupFrom、tryLuSub 的輪數同 luRule、tryRest 是 {n}／{m} 樣板而且不寫死數字
     ok(str('ownerBacks').includes('封套') && str('ruleBacks').includes('封套') && str('ruleBacks').includes('唬人') && [...str('ownerBacks')].length <= 16, 'v7.ui.ownerBacks／ruleBacks 都要寫「封套」、ruleBacks 要講到唬人、ownerBacks ≤16 個字（舞台泡泡一行）');
+    // 蓋一張（店主 12-10 試玩回饋七；backs.hide 1 的一趟換上的兩句）：同樣寫「封套」、講到蓋著的那張；老闆那句一樣 ≤16 個字、規則卡那句照樣補「唬人」；蓋著那格的讀屏字與記號不能是空的、
+    //   記號一個字（最窄 34px 的欄）；試玩面板的切換鈕：樣板要有 {now}／{to}、兩種狀態各代進去都 ≤16 個字
+    ok(str('ownerBacksHide').includes('封套') && str('ownerBacksHide').includes('蓋著') && [...str('ownerBacksHide')].length <= 16, 'v7.ui.ownerBacksHide 要寫「封套」與「蓋著」、≤16 個字（舞台泡泡一行）');
+    ok(str('ruleBacksHide').includes('封套') && str('ruleBacksHide').includes('唬人') && str('ruleBacksHide').includes('蓋著'), 'v7.ui.ruleBacksHide 要寫「封套」「唬人」「蓋著」');
+    ok(str('backHid').length > 0 && [...str('backHidMark')].length === 1, 'v7.ui.backHid 不能是空的、backHidMark 要剛好一個字');
+    ok(str('tryHide').includes('{now}') && str('tryHide').includes('{to}') && str('tryHideOn') !== str('tryHideOff') && [['tryHideOn', 'tryHideOff'], ['tryHideOff', 'tryHideOn']].every(([a, b]) => [...str('tryHide').replace('{now}', str(a)).replace('{to}', str(b))].length <= 16) && [...str('tryHideSub')].length <= 20,
+      'v7.ui.tryHide 要有 {now} 與 {to}、兩種狀態代進去都 ≤16 個字、tryHideSub ≤20 個字（試玩面板切換蓋一張）');
     ok(str('relicCarryAsk').includes('配件') && !/留在|先留|留著給|寄放/.test(str('carryNote')) && [...str('carryGo')].length <= 6, 'v7.ui.relicCarryAsk 要寫「配件」、carryNote 不能寫沒挑的會留在店裡（存檔不留）、carryGo ≤6 個字');
     ok(str('tryLu').includes('第 ' + V.lineupFrom + ' 位') && str('tryLuSub').includes('第 ' + rd + ' 輪'), 'v7.ui.tryLu 要寫「第 ' + V.lineupFrom + ' 位」、tryLuSub 要寫「第 ' + rd + ' 輪」（v7.lineupFrom）');
     ok(str('tryRest').includes('{n}') && str('tryRest').includes('{m}') && !/\d/.test(str('tryRest')) && !/\d/.test(str('tryRestSub')), 'v7.ui.tryRest 要有 {n} 與 {m}、tryRest／tryRestSub 不寫死數字（試玩面板切換休息手數）');
