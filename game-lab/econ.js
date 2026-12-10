@@ -507,6 +507,9 @@
   function relicHTML() {
     var r = liveRun();
     var ids = (r && r.shop && r.shop.relics) || [];
+    // 12-10 獨立驗證（dev/v7/ui/VERIFY-2.md）：身上已經有的那一件不列。櫃檯是這一輪開頭擺的，之後領獎（序章老闆送的三選一、戰利品）拿到同一件，
+    //   引擎不賣第二件（choose buyRelic 回 owned），鈕卻亮著、按了沒反應。只在 v7 的一趟收（舊規則那條路的畫面不動）
+    if (r && r.v7 && r.prologue !== 'pending') ids = ids.filter(function (id) { return (r.relics || []).indexOf(id) < 0; });
     if (!ids.length) return headHTML(S.label) + '<p class="ec-empty">' + esc(ui('relicEmpty')) + '</p>';
     var full = relicCount(r) >= relicMax();
     var maxSell = maxOf(r.relics.filter(function (id) { return !full || !slotRelic(id); }).map(function (id) { return E().sellValue(C(), id); }));

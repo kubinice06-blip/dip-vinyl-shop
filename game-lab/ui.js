@@ -5134,7 +5134,7 @@
   //   這一輪開過櫃檯就收。「看過了沒」引擎沒有欄位，畫面自己記在 save.seen.counterAt（＝這一趟#第幾輪；RULINGS 19）
   function counterKey7(r) { return runTag(r) + '#' + (r.round | 0); }
   function counterNew7(r) {
-    if (!v7r(r, 'c2') || !E.canShop(r) || !(r.shop && Array.isArray(r.shop.relics) && r.shop.relics.length)) return false;
+    if (!v7r(r, 'c2') || !E.canShop(r) || !(r.shop && Array.isArray(r.shop.relics) && r.shop.relics.some(function (id) { return (r.relics || []).indexOf(id) < 0; }))) return false;   // 12-10 獨立驗證：只剩身上已經有的＝沒有東西可買，不亮（econ.js relicHTML 同一條）
     var rd = r.round | 0;
     return rd >= 2 && !(rd === 2 && !((r.idx | 0) > 0)) && !(save.seen && save.seen.counterAt === counterKey7(r));
   }

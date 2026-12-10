@@ -59,6 +59,8 @@
 //   V20  蓋著的那張：每一手他有拿牌就剛好一格 .bk.hid（深色、只寫「？」、沒有 data-a／屬性色的 class／屬性名）、沒拿牌的尾盤沒有；整個對決的 DOM（含 class、aria、data-*、style）跟蓋著那張是什麼顏色無關
 //        （把蓋著那張換成別色的牌重畫、逐張打開手牌：outerHTML 逐字相同；E.view／E.backLook 也一樣）；打開一張牌時它底下寫「？」；「他・手上三張」那行照舊
 //   V20b 翻面的時機：揭曉停住時還沒翻；下一手才翻（那一欄 .flip＋「？」那一面 .fq、動畫 dlBkOut／dlBkIn 360 ms、顏色＝上一手蓋著那張的主打色）；他把蓋著那張丟出去＝沒有翻面；演完重畫不重播；減少動態＝直接換
+//   V21  櫃檯不列身上已經有的配件（獨立驗證二補；dev/v7/ui/VERIFY-2.md）：櫃檯是這一輪開頭擺的，之後領獎拿到同一件（新帳號序章老闆送的三選一最常見），
+//        引擎不賣第二件。v7 的一趟：那一件不列、別件照買；只剩那一件＝「櫃檯的配件賣完了…」、底欄「櫃檯到貨」不亮。舊規則的一趟照舊列著（那條路的畫面不動）
 //   V20c hide 0 的一趟＝照舊：三張都亮、沒有 .hid／.flip／「？」、詞三欄都算、規則卡與老闆那句是舊句；快照沒有 hide 那一欄（改版前開的一趟）也一樣
 //   V20d 試玩面板第七顆「色背：剛拿的蓋著／全亮」：鈕上的字、小字、按了只換 content（已經開好的一趟不變）、之後新開的一趟照新的、重新整理回出貨值
 import fs from 'fs';
@@ -2252,6 +2254,41 @@ async function runSize(browser, w, h) {
         `試玩面板 v7 那一段 ${p0 && p0.n} 顆、最後一顆「${p0 && p0.big}」小字「${p0 && p0.sub}」（高 ${p0 && p0.h}、字 ${p0 && p0.fs}／${p0 && p0.sfs}px、沒有超出 ${p0 && !p0.ow}、content hide ${p0 && p0.content}） ${btnOk}；色背開打：這一趟快照 hide ${p1 && p1.run}、蓋著 ${p1 && p1.hidN} 格＋亮 ${p1 && p1.lit} 格 ${runOk}；` +
         `對決中按那一顆 →「${p2 && p2.big}」、content hide ${p2 && p2.content}、這一趟照舊（快照 ${p2 && p2.run}、蓋著 ${p2 && p2.hidN} 格、還在對決 ${p2 && p2.scr === 'duel'}） ${togOk}；再按色背開打 → 新的一趟快照 hide ${p3 && p3.run}、蓋著 ${p3 && p3.hidN} 格、亮 ${p3 && p3.lit} 格；重新整理之後 content 回到 ${p3 && p3.content}、鈕回到「${p3 && p3.big}」 ${newOk}；${errTxt(page)}`);
     } catch (e) { record('V20d', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  // ---------------------------------------------------------------- V21 櫃檯不列身上已經有的配件（獨立驗證二補；v7 的一趟才收，舊規則照舊）
+  if (want('V21')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      const openCounter = async () => { C(page, () => { window.DipLabEcon.openRelicShop(); }).catch(() => {}); await page.waitForFunction(() => window.DipLabEcon.debug().open && document.querySelector('.ec-drawer .ec-row, .ec-drawer .ec-empty'), null, { timeout: 12000 }).catch(() => {}); await sleep(450); };
+      const look = () => C(page, () => { const r = window.__lab.run, d = document.querySelector('.ec-drawer'); return { rows: d ? [...d.querySelectorAll('[data-a=rbuy]')].map(b => b.dataset.r + (b.disabled ? '(x)' : '')) : null, empty: d ? (d.querySelector('.ec-empty') || {}).textContent || '' : null,
+        chip: !!document.querySelector('.lb-bagline .v7ct'), relics: r.relics.slice(), shop: r.shop.relics.slice(), money: r.money, emptyWant: window.DipLabContent.econUI ? window.DipLabContent.econUI.relicEmpty : null, v7: !!r.v7 }; });
+      const closeCounter = async () => { await jsClick(page, '.ec-drawer [data-a=close]'); await page.waitForFunction(() => !document.querySelector('.ec-drawer'), null, { timeout: 4000 }).catch(() => {}); await sleep(300); };
+      // (a) v7 的一趟：身上有防塵套、櫃檯擺著防塵套＋黑膠唱針 → 只列黑膠唱針、買得到；底欄「櫃檯到貨」亮著
+      await start(page, { seed: { pos: 7 }, patch: (run) => { run.relics = ['dustcover']; run.money = 9000; run.shop.relics = ['dustcover', 'stylus']; } });
+      const a0 = await look();
+      await openCounter();
+      const a1 = await look();
+      await jsClick(page, '.ec-drawer [data-a=rbuy][data-r=stylus]'); await sleep(700);
+      const a2 = await look();
+      await closeCounter();
+      const aOk = a0.v7 && a0.chip && J(a1.rows) === J(['stylus']) && a2.relics.includes('stylus') && a2.money < a1.money;
+      // (b) v7 的一趟：櫃檯只剩身上有的那一件 → 「賣完了」那一句、沒有買的鈕；底欄「櫃檯到貨」不亮
+      await start(page, { seed: { pos: 7 }, patch: (run) => { run.relics = ['dustcover']; run.money = 9000; run.shop.relics = ['dustcover']; } });
+      const b0 = await look();
+      await openCounter();
+      const b1 = await look();
+      await closeCounter();
+      const bOk = b0.v7 && !b0.chip && J(b1.rows) === '[]' && b1.empty.length > 0 && J(b1.shop) === J(['dustcover']);
+      // (c) 舊規則的一趟（沒有快照）：照舊列著（那條路的畫面一行不動）
+      await start(page, { seed: { pos: 7, v7: '0' }, patch: (run) => { run.relics = ['dustcover']; run.money = 9000; run.shop.relics = ['dustcover', 'stylus']; } });
+      await openCounter();
+      const c1 = await look();
+      await closeCounter();
+      const cOk = !c1.v7 && J(c1.rows) === J(['dustcover', 'stylus']);
+      record('V21', size, aOk && bOk && cOk && !errs(page).length,
+        `櫃檯不列身上已經有的：(a) 身上 ${J(a0.relics)}、櫃檯擺 ${J(a0.shop)} → 列 ${J(a1.rows)}、買黑膠唱針之後身上 ${J(a2.relics)}（錢 ${a1.money}→${a2.money}）、「櫃檯到貨」${a0.chip ? '亮' : '不亮'}；(b) 只剩身上有的 → 列 ${J(b1.rows)}、「${b1.empty}」、「櫃檯到貨」${b0.chip ? '亮' : '不亮'}；(c) 舊規則照舊列 ${J(c1.rows)}；console ${errs(page).length}`);
+    } catch (e) { record('V21', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 }
