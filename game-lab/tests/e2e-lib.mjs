@@ -270,8 +270,9 @@ export async function tapSay(page, sel = '.ds-say.wait', ms = 6000) {
   const on = await page.waitForFunction(s => !!document.querySelector(s), sel, { timeout: ms }).then(() => true, () => false);
   if (!on) return false;
   await sleep(700);
-  const p = await page.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
+  const p = await page.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, cls: e.className, tx: e.textContent.slice(0, 20), w: r.width, h: r.height, top: (document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) || {}).className }; }, sel);
   if (!p) return false;
+  if (process.env.LAB_DEBUG_SAY) console.log('  tapSay', JSON.stringify(p));
   await page.touchscreen.tap(p.x, p.y);
   await sleep(200);
   return true;

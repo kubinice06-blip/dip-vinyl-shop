@@ -343,7 +343,13 @@ async function walk(browser, o) {
         continue;
       }
       if (!st.go) { await sleep(300); continue; }
-      if (!(await tapReady(page, '.lb-night [data-a=go]', 6000))) { issue('第 ' + st.pos + ' 位', '「下一位」點不到'); await sleep(500); continue; }
+      // 「下一位」的位置停下來才點（375×548：面板關掉後舞台與來客列還在重排的那一下去點，會點到上面的來客卡、開出他的小面板。
+      //   以前老闆那句泡泡還在＝busy，剛好多等了那一段；12-10 回饋六之後泡泡被點掉就不等了，所以自己等位置穩定）
+      await page.waitForFunction(() => { const g = document.querySelector('.lb-night [data-a=go]'); if (!g) return true; const r = g.getBoundingClientRect(), k = Math.round(r.top) + ',' + Math.round(r.height), w = window; if (w.__goK !== k) { w.__goK = k; w.__goAt = performance.now(); return false; } return performance.now() - w.__goAt > 350; }, null, { timeout: 4000, polling: 60 }).catch(() => {});
+      if (!(await tapReady(page, '.lb-night [data-a=go]', 6000))) {
+        if (await page.$('.lb-sheet.float [data-a=close]')) { await tapReady(page, '.lb-sheet.float [data-a=close]', 2000); await sleep(400); continue; }   // 誤開的小面板（來客卡）：關掉再來
+        issue('第 ' + st.pos + ' 位', '「下一位」點不到'); await sleep(500); continue;
+      }
       const inDuel = await page.waitForFunction(() => window.__lab.screen() !== 'night' || !!document.querySelector('#panel > .lb-sheet'), null, { timeout: 20000 }).then(() => true, () => false);
       if (!inDuel) issue('第 ' + st.pos + ' 位', '按「下一位」之後沒有進對決');
       await sleep(300);
