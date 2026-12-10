@@ -377,6 +377,10 @@ small{font-size:inherit;}
 .lb-toast{position:absolute;left:50%;top:40px;z-index:40;-webkit-transform:translateX(-50%);transform:translateX(-50%);width:max-content;max-width:92%;background:#fff;border:1px solid var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);
   padding:6px 12px;font:700 13px/1.5 var(--zh);text-align:center;pointer-events:none;animation:lbSheetIn .2s ease-out;}
 .lb-toast.out{opacity:0;transition:opacity .35s;}
+/* 12-10 回饋六：老闆的一句話改用吐司出的那一顆（.say）真人玩等玩家點才收（.tapx）：只有這一顆吃點擊，右下一個 ▼ */
+.lb-toast.tapx{pointer-events:auto;cursor:pointer;padding-right:22px;}
+.lb-toast.tapx::after{content:'▼';position:absolute;right:7px;bottom:5px;font-size:8px;line-height:1;color:var(--gold,#b8860b);animation:lbBlink 1s steps(1,end) infinite;}
+@media (prefers-reduced-motion:reduce){.lb-toast.tapx::after{animation:none;}}
 
 /* ---------- 矮螢幕（Safari 可視高 <600：iPhone SE 375×548） ---------- */
 @media (max-height:600px){

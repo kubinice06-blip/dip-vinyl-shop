@@ -10,6 +10,8 @@
 //   六　對話不自動跳（每一類：等 8 秒不點＝還在；點了才收／才下一句）
 //     F6a 開頭旁白（黑幕 I1）　F6b 劇本對白框（序章 O2）　F6c 唱盤前老闆那六句（T1）　F6d 老闆小提示（tip_lastplay：不擋操作、點它才收；另一則留到這一手打完按了繼續）
 //     F6e 舞台上老闆／客人的泡泡（對決開場客人那一句、v7 老闆講色背那一句、來客畫面點老闆那一句）　F6f 打完的大章與他那一句（停住等點）
+//     F6g 老闆的一句話改用吐司出的那一顆（戰利品列第一次那句；375 寬＝吐司、390 寬＝泡泡）：一樣等點
+//     F6h 對決裡的小說明框（按發燒配件）：不自己消失、不吃點擊，點別處才收而且那一下照常作用
 //     F6x 相容：?fast=1 與自動遊玩照舊自己走（旁白、對白框、唱盤前那六句不點也會往下）
 // 每一項印 PASS／FAIL；任何 FAIL → exit 1。
 import fs from 'fs';
@@ -429,6 +431,89 @@ async function runSay(browser, w, h) {
   await ctx.close();
 }
 
+// ================================================================== 六：老闆的一句話改用吐司出的那一顆 F6g（戰利品列第一次那句；375 寬放不進泡泡＝吐司、390 寬＝泡泡；都等點）
+async function runLoot(browser, w, h) {
+  const size = `${w}x${h}`;
+  const { ctx, page } = await newPage(browser, w, h);
+  try {
+    const q = QQ('');
+    await openTitle(page, q);
+    await seedRun(page, { v7: '1', runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 2, seedKey: '20261107', hp: 30, maxHp: 30, atk: 2, def: 1, level: 2, autoNext: true,
+      seen: Object.assign({ night: true, apexPick: true, lineup: true, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, encore: true, v7backs: true, firstLoot: false }, Object.fromEntries(TIPS.map(k => [k, true]))) });
+    await openTitle(page, q);
+    await jsClick(page, '[data-a=cont]');
+    await waitScreen(page, 'night', 20000);
+    await sleep(1200);
+    if (await page.$('.lb-sheet.lineup [data-a=luGo]')) { await jsClick(page, '.lb-sheet.lineup [data-a=luGo]'); await sleep(600); }
+    await jsClick(page, '[data-a=go]');
+    const okD = await duelReady(page, 30000);
+    await page.evaluate(() => window.__lab.forceWin());
+    const okR = await waitScreen(page, 'reward', 20000).then(() => true, () => false);
+    const said = await page.waitForFunction(() => window.__lab.save.seen.firstLoot, null, { timeout: 12000 }).then(() => true, () => false);
+    // 那一句的字：上場制開著的一趟換成另一句（content 裡兩句 firstLoot）；比到第一個要代入的地方，兩句都認
+    const want6 = await page.evaluate(() => { const out = []; const walk = o => { if (!o || typeof o !== 'object') return; for (const k in o) { if (k === 'firstLoot' && typeof o[k] === 'string') out.push(o[k].split('$')[0].split('{')[0]); else walk(o[k]); } }; walk(window.DipLabContent); return out; });
+    const L = () => page.evaluate(t => {
+      const vis = e => e.getClientRects().length > 0;
+      const pick = e => { const r = e.getBoundingClientRect(), af = getComputedStyle(e, e.classList.contains('lb-toast') ? '::after' : '::before'); return { tx: e.textContent.slice(0, 16), cls: e.className, x: r.left + r.width / 2, y: r.top + r.height / 2, nx: af.content, pe: getComputedStyle(e).pointerEvents, l: Math.round(r.left), r: Math.round(r.right), vw: innerWidth }; };
+      const hit = e => t.some(x => e.textContent.indexOf(x) === 0);
+      const toast = [...document.querySelectorAll('.lb-toast:not(.out)')].filter(e => vis(e) && hit(e)).map(pick);
+      const bub = [...document.querySelectorAll('.ds-say.owner')].filter(e => vis(e) && hit(e)).map(pick);
+      return { toast, bub, screen: window.__lab.screen(), sheet: !!document.querySelector('.lb-sheet.reward') };
+    }, want6);
+    await sleep(1700);                                   // 泡泡放不進去 → 最慢 1.4 秒那一次量才改成吐司
+    const a = await L();
+    await sleep(QUIET);
+    const b = await L();
+    const it = (b.toast[0] || b.bub[0]);
+    if (SHOTS && w === 375) { await page.addStyleTag({ content: '.lb-toast.tapx::after,.ds-say.wait::before{animation:none!important;opacity:1!important}' }); await sleep(120); await shot(page, 'loot-say-wait.png'); }
+    if (it) await page.touchscreen.tap(it.x, it.y);
+    await sleep(700);
+    const c = await L();
+    const w6 = [];
+    if (!okD || !okR) w6.push(`沒到戰利品列（對決 ${okD}、reward ${okR}）`);
+    if (!said) w6.push('老闆第一次那句沒說');
+    if (a.toast.length + a.bub.length !== 1) w6.push('那一句不是剛好一顆 ' + short(a));
+    const a0 = a.toast[0] || a.bub[0];
+    if (a0 && !/(^|\s)(tapx|wait)(\s|$)/.test(a0.cls)) w6.push('那一句不是等點的 ' + short(a0));
+    if (a0 && (a0.pe !== 'auto' || !/▼/.test(a0.nx))) w6.push('那一句點不到或沒有 ▼ ' + short(a0));
+    if (a0 && (a0.l < 0 || a0.r > a0.vw)) w6.push('那一句超出畫面 ' + short(a0));
+    if (b.toast.length + b.bub.length !== 1) w6.push(`${QUIET / 1000} 秒後不見了 ` + short(b));
+    if (c.toast.length + c.bub.length !== 0) w6.push('點了沒收 ' + short(c));
+    if (c.screen !== 'reward' || !c.sheet) w6.push('點那一句動到戰利品列 ' + short({ screen: c.screen, sheet: c.sheet }));
+    record('F6g', size, !w6.length, `${w6.join('；') || 'ok'}；戰利品列老闆第一次那句「${a0 && a0.tx}…」用${a.toast.length ? '吐司' : '泡泡'}（${a0 && a0.cls}）、▼ ${a0 && a0.nx}、${QUIET / 1000} 秒不點還在 ${b.toast.length + b.bub.length === 1}、點它 → 收 ${c.toast.length + c.bub.length === 0}、戰利品列還在 ${c.sheet}`);
+    if (page._errors.length) record('F6g console', size, false, page._errors.slice(0, 3).join(' | '));
+  } catch (e) { record('F6g', size, false, 'error ' + (e && e.message)); }
+  await ctx.close();
+}
+
+// ================================================================== 六：對決裡的小說明框 F6h（按發燒配件；不自己消失、不擋操作、點別處才收）
+async function runPop(browser, w, h) {
+  const size = `${w}x${h}`;
+  const { ctx, page } = await newPage(browser, w, h);
+  try {
+    await bootLab(page, { ace: 'hall', enemy: 'copycat', seed: 2, relics: ['monitor', 'diamond', 'rack'] });
+    const P = () => page.evaluate(() => { const p = document.querySelector('.dl .dl-pop'); return { on: !!p && !p.hidden, tx: p && !p.hidden ? p.textContent.slice(0, 24) : '', pe: p ? getComputedStyle(p).pointerEvents : null }; });
+    const okT = await tapSel(page, '.dl .relics .rl[data-relic="monitor"]');
+    await sleep(300);
+    const a = await P();
+    await sleep(QUIET);
+    const b = await P(), d0 = await dbg(page);
+    await tapSel(page, '.dl-p .tiles .tile .cvw');                 // 點一張手牌：說明框收掉，那張也照常打開
+    await sleep(400);
+    const c = await P(), d1 = await dbg(page);
+    const w6 = [];
+    if (!okT || !a.on || !a.tx) w6.push('按發燒配件沒有說明框 ' + short(a));
+    if (a.pe !== 'none') w6.push('說明框會吃點擊（' + a.pe + '）');
+    if (!b.on || b.tx !== a.tx) w6.push(`${QUIET / 1000} 秒後說明框不見了 ` + short(b));
+    if (c.on) w6.push('點別處沒收');
+    if (d1.sel == null) w6.push('點手牌那一下只收了說明框、牌沒打開 ' + short(d1));
+    if (d1.n !== d0.n || d1.phase !== 'choose') w6.push('點那一下動到盤面 ' + short([d0, d1]));
+    record('F6h', size, !w6.length, `${w6.join('；') || 'ok'}；按發燒配件 → 說明框「${a.tx}…」（pointer-events ${a.pe}）、${QUIET / 1000} 秒不點還在 ${b.on}；點一張手牌 → 說明框收 ${!c.on}、那張照常打開（第 ${d1.sel} 格）`);
+    if (page._errors.length) record('F6h console', size, false, page._errors.slice(0, 3).join(' | '));
+  } catch (e) { record('F6h', size, false, 'error ' + (e && e.message)); }
+  await ctx.close();
+}
+
 // ================================================================== main
 const browser = await launch();
 try {
@@ -439,6 +524,8 @@ try {
     if (want('F6d')) await runTips(browser, w, h);
     if (want('F6e')) await runSay(browser, w, h);
     if (want('F6f')) await runStamp(browser, w, h);
+    if (want('F6g')) await runLoot(browser, w, h);
+    if (want('F6h')) await runPop(browser, w, h);
   }
 } finally { await browser.close(); }
 const bad = results.filter(r => !r.ok);

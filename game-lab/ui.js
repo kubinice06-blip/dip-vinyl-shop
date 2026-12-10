@@ -2963,11 +2963,22 @@
     //   主站帶來的那張（標題吐司）：「在櫃檯等你：」「先跟老闆走一趟，」「下一趟（開局可以）帶來」各自不拆（審查：360／375 寬斷成「下一／趟帶…」；第 I 波 §A-3：種子說「帶來」、「上場」只指這一輪挑的那幾張）
     var html = esc(text).replace(/[−+-]\$[\d,]+/g, function (m) { return '<span class="nw">' + m + '</span>'; })
       .replace(/(進包包|賣掉|拿出來了|放回去了|在櫃檯等你：|先跟老闆走一趟，|下一趟(?:開局可以)?帶來|那一箱。)/g, '<span class="nw">$1</span>');
-    var t = el('div', 'lb-toast' + (cls ? ' ' + cls : ''), html);
+    // say：這顆吐司是老闆的一句話（戰利品列那句在 375 寬放不進泡泡、改用吐司）→ 12-10 回饋六：真人玩不計時，等玩家點（點它或點別的地方都收，
+    //   跟舞台上等點的泡泡同一條規則；剛出來 600 ms 內的點不算）。?fast=1 與自動遊玩照舊計時。其他吐司（系統通知）照舊計時
+    var hold = /(^| )say( |$)/.test(cls || '') && !selfGo();
+    var t = el('div', 'lb-toast' + (cls ? ' ' + cls : '') + (hold ? ' tapx' : ''), html);
     // 同時好幾個（贏錢＋聲望 +3、中繼點）：往下疊，不蓋在同一個位置
     var prev = qsa('.lb-toast:not(.out)', app());
     app().appendChild(t);
     if (prev.length) { var ar = app().getBoundingClientRect(), y = 0; prev.forEach(function (x) { y = Math.max(y, x.getBoundingClientRect().bottom - ar.top); }); t.style.top = Math.round(y + 6) + 'px'; }
+    if (hold) {
+      var at0 = Date.now(), gone = false;
+      var away = function () { if (Date.now() - at0 < 600) return; shut(); };
+      var shut = function () { if (gone) return; gone = true; document.removeEventListener('pointerdown', away, true); document.removeEventListener('click', away, true); t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); };
+      t.addEventListener('click', function (ev) { if (Date.now() - at0 < 600) return; ev.stopPropagation(); shut(); });
+      setTimeout(function () { if (gone) return; if (!t.isConnected) { gone = true; return; } document.addEventListener('pointerdown', away, true); document.addEventListener('click', away, true); }, 0);
+      return;
+    }
     setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, (/(^| )long( |$)/.test(cls || '') ? 3800 : 1900) / speed());   // long：句子長的（主站帶來的那張）多留一下
   }
   function flushToasts() { var q = toastQ; toastQ = []; q.forEach(function (x, i) { setTimeout(function () { toast(x[0], x[1]); }, i * 300); }); }

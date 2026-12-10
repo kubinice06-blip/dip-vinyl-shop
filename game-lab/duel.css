@@ -208,6 +208,8 @@
 /* 發燒配件說明（點圖示） */
 .dl .dl-pop{position:absolute;z-index:30;max-width:230px;background:#fff;border:1px solid var(--gold,#b8860b);box-shadow:0 4px 14px rgba(0,0,0,.18);padding:5px 8px;font-size:12px;line-height:1.5;white-space:normal}
 .dl .dl-pop b{display:block;font-size:12px;color:var(--cream-ink,#5a4a10)}
+/* 12-10 回饋六：小說明框真人玩不再計時收（留到下一次點畫面）→ 不吃點擊，蓋到的東西照常點得到（那一下同時把它收掉） */
+.dl .dl-pop{pointer-events:none}
 
 /* 結束大章（整個盤面上） */
 .dl .kost{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-4deg);z-index:25;display:none;pointer-events:none;text-align:center;padding:10px 18px 9px;border:3px solid currentColor;background:rgba(255,255,255,.96);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.18)}
