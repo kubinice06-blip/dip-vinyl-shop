@@ -104,7 +104,14 @@ function route(tier, bargain, variant = 'plain', o = {}) {
     if (!al.throw) {
       eq(duel.p.hand.filter(Boolean).length, E.CFG.handSize, tag + ' ' + s.id + ' 第 ' + duel.n + ' 手：手上 ' + E.CFG.handSize + ' 張');
       eq(duel.e.hand.length, Math.min(3, T.plays.length - duel.n + 1), tag + ' ' + s.id + ' 男子的暗手 3 張（牌單剩不到 3 張時＝剩下的）');
-      if (s.pick === 'blocked:o' && bargainOf) ok(want && want.i === 0 && duel.p.hand[0].id === bargainOf[1], tag + ' 第 5 手手指＝最左＝特價箱挑的第 2 張', { want, hand: duel.p.hand.map(c => c.id) });
+      if (s.pick === 'blocked:o' && bargainOf) {
+        // 店主 12-10（主線驗收補）：第 5 手也出最高軸。手牌＝[特價箱第 2 張, 第 3 張, 禮物, 禮物, 特價箱第 1 張]：手指＝照這個順序第一張「冷門是最高軸」的；
+        //   三張都不是（序章那一箱挑不出這種組合，這裡照樣走）＝退回最左那張
+        const order5 = [bargainOf[1], bargainOf[2], bargainOf[0]];
+        const want5 = order5.find(id => E.topAxes(C.cards[id]).includes('o')) || order5[0];
+        ok(duel.p.hand[0].id === bargainOf[1] && want && duel.p.hand[want.i].id === want5, tag + ' 第 5 手手指＝特價箱裡冷門最高的那張（最左；沒有才是最左那張）', { want, want5, hand: duel.p.hand.map(c => c.id) });
+        if (order5.some(id => E.topAxes(C.cards[id]).includes('o'))) ok(want && E.topAxes(duel.p.hand[want.i]).includes('o'), tag + ' 第 5 手出的冷門是那張的最高軸');
+      }
     }
     if (!want) break;
     // 點手牌外面（收回）：教學中不放行、不算點錯、不前進
@@ -349,8 +356,8 @@ section('擋錯招（e2e #20 的純邏輯版）：第 1 手點別張／王牌、
     eq(R.gate({ kind: 'collapse' }), false, t + ' 等結算時收回手牌：擋');
     eq(R.gate({ kind: 'info', where: 'slot-e' }), true, t + ' 等結算時看唱片資訊：放行');
   }
-  // 第 5 手：手牌三張特價箱都冷 ≤3（都會剋不動），手指只指 blockedChoice 那張（最左）
-  const { duel } = tutDuel('pearl', [POOL[0], POOL[3], POOL[6]]);
+  // 第 5 手：手牌三張特價箱都冷 ≤3（都會剋不動），手指只指 blockedChoice 那張（最左；這裡挑三張經典色的＝沒有冷門最高的，退回最左那張。有冷門最高的那條在下面）
+  const { duel } = tutDuel('pearl', [POOL[0], POOL[3], POOL[1]]);
   for (let h = 0; h < 4; h++) { const p = target(duel, T.script.pearl.pick[h]); E.resolveTurn(duel, actOf(p), {}); }
   eq(duel.n, 5, '第 5 手');
   const R5 = TUT.createRunner(C, 'pearl', duel, { engine: E });
@@ -367,6 +374,46 @@ section('擋錯招（e2e #20 的純邏輯版）：第 1 手點別張／王牌、
   eq(R5.gate(shotAct(duel, 0, 'c')), false, 'b2 那張的經典：擋');
   eq(R5.gate(shotAct(duel, 1, 'o')), false, 'b2 別張的冷門：擋');
   eq(R5.gate(shotAct(duel, 0, 'o')), true, 'b2 那張的冷門：放行（丟）');
+});
+
+// ---------------------------------------------------------------------------
+section('第 5 手也出最高軸（店主 12-10「牌主要是看數據最高的」）：手指跳過冷門不是最高的、指冷門最高的那張；序章那一箱任挑三張都挑得到', () => {
+  // 挑 [Oasis（經典 3）、The Strokes（經典 2）、Megadeth《Risk》（經典 2＝冷門 2）]：第 5 手手牌＝[Strokes, Risk, 禮物, 禮物, Oasis] → 手指指第 2 格的 Risk
+  const isTopO = id => E.topAxes(C.cards[id]).includes('o');
+  const pick3 = [POOL.find(id => !isTopO(id)), POOL.filter(id => !isTopO(id))[1], POOL.find(id => isTopO(id) && E.topAxes(C.cards[id]).length > 1)];
+  ok(pick3.every(Boolean), '特價箱找得到兩張冷門不是最高的、一張冷門並列最高的', pick3);
+  for (const t of TIERS) {
+    ok(T.script[t].top === true, t + ' 劇本帶 top');
+    const { duel } = tutDuel(t, pick3);
+    ok(duel.script && duel.script.top === true, t + ' 對決的劇本帶 top');
+    for (let h = 0; h < 4; h++) E.resolveTurn(duel, actOf(target(duel, T.script[t].pick[h])), {});
+    eq(duel.n, 5, t + ' 第 5 手');
+    const b = E.blockedChoice(duel, 'o');
+    ok(b && b.i === 1 && duel.p.hand[1].id === pick3[2], t + ' 手指＝第 2 格那張冷門並列最高的（最左那張冷門只有 1，跳過）', { b, hand: duel.p.hand.map(c => c && c.id) });
+    const R5 = TUT.createRunner(C, t, duel, { engine: E });
+    R5.begin(); R5.done(); R5.begin();
+    eq(R5.cur().id, 'b1', t + ' 到 b1');
+    eq(R5.gate(cardAct(duel, 0)), false, t + ' b1 點最左那張（冷門不是最高）：擋');
+    eq(R5.gate(cardAct(duel, 1)), true, t + ' b1 點冷門最高的那張：放行');
+    const evs5 = E.resolveTurn(duel, { i: 1, attr: 'o' }, {});
+    const cl = (Array.isArray(evs5) ? evs5 : (evs5 && evs5.events) || []).find(e => e.t === 'clash');
+    ok(cl && cl.blocked === 'gap' && cl.toP === 5 - C.cards[pick3[2]].o && cl.toE === 0, t + ' 剋不動：你扣 5−冷門星', cl && { blocked: cl.blocked, toP: cl.toP, toE: cl.toE });
+  }
+  // 劇本沒帶 top（基準那份）＝照舊最左那張
+  { const { duel } = tutDuel('hall', pick3); delete duel.script.top;
+    for (let h = 0; h < 4; h++) E.resolveTurn(duel, actOf(target(duel, T.script.hall.pick[h])), {});
+    const b = E.blockedChoice(duel, 'o'); ok(b && b.i === 0, '劇本沒帶 top：照舊最左那張', b); }
+  // 序章那一箱：冷門色 4 張＋另外兩色各 1 張 → 20 種挑法每一種都有一張冷門最高的；不是序章的一趟照舊每色 2 張
+  let nBin = 0;
+  for (const t of TIERS) for (let k = 0; k < 40; k++) {
+    const run = E.newRun(C, { seedKey: 'tut-bin-' + k, runNo: 1, ace: t, prologue: true });
+    const bin = run.shop.bargain;
+    eq([bin.length, bin.filter(isTopO).length >= 4, bin.map(id => E.bargainLane(C.cards[id])).sort().join('')], [6, true, 'choooo'], t + ' 序章那一箱＝冷門色 4＋經典 1＋硬蕊 1（種子 ' + k + '）');
+    for (let a = 0; a < 6; a++) for (let b2 = a + 1; b2 < 6; b2++) for (let c = b2 + 1; c < 6; c++) { nBin++; ok([bin[a], bin[b2], bin[c]].some(isTopO), t + ' 種子 ' + k + ' 挑 ' + a + b2 + c + '：有一張冷門最高的'); }
+    const again = E.newRun(C, { seedKey: 'tut-bin-' + k, runNo: 2, ace: t, prologue: false });
+    eq(again.shop.bargain.map(id => E.bargainLane(C.cards[id])).sort().join(''), 'cchhoo', t + ' 再挑戰一趟照舊每色 2 張（種子 ' + k + '）');
+  }
+  eq(nBin, 3 * 40 * 20, '序章那一箱 20 種挑法 × 120 箱都驗過');
 });
 
 // ---------------------------------------------------------------------------

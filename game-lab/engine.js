@@ -1617,7 +1617,9 @@
   }
   function normScript(sc) {
     if (!sc || !Array.isArray(sc.plays)) return null;
-    return { plays: sc.plays.map(p => ({ id: p.id, attr: p.attr })), hints: (sc.hints || []).slice(), hand: (sc.hand || []).slice(), draw: (sc.draw || []).slice() };
+    const out = { plays: sc.plays.map(p => ({ id: p.id, attr: p.attr })), hints: (sc.hints || []).slice(), hand: (sc.hand || []).slice(), draw: (sc.draw || []).slice() };
+    if (sc.top) out.top = true;   // 店主 12-10：教學每一手出最高軸 → blockedChoice 先找「那一軸是最高軸」的那張（沒帶＝照舊，物件長得跟以前一樣）
+    return out;
   }
 
   function startDuel(pDef, eDef, opts) {
@@ -2270,16 +2272,21 @@
     return best;
   }
   // 手牌裡用 attr 出、對上「他這手的提示屬性、他手牌該軸最大星」會被 blocked:'gap' 的那張（最左）；沒有 → null（教學第 5 手的手指）
+  //   劇本帶 top（店主 12-10「牌主要是看數據最高的」）：先找 attr 是那張最高軸（並列也算）的最左那張，都沒有才退回最左那張
   function blockedChoice(st, attr) {
     if (!st || st.over || !st.plan || !ATTRS.includes(attr)) return null;
     const h = st.plan.hint.attr, bi = bestIdx(st.e.hand, h, false);
     if (bi < 0) return null;
     const c = st.e.hand[bi], e = { attr: h, star: eStarOf(c, h), ace: isAcePlay(c, h) };
+    const top = !!(st.script && st.script.top);
+    let fb = null;
     for (let i = 0; i < st.p.hand.length; i++) {
       if (!st.p.hand[i] || restOf(st, i)) continue;
-      if (outcome(st, actPlay(st, { i, attr }), e, false).blocked === 'gap') return { i, attr };
+      if (outcome(st, actPlay(st, { i, attr }), e, false).blocked !== 'gap') continue;
+      if (!top || topAxes(st.p.hand[i]).includes(attr)) return { i, attr };
+      if (!fb) fb = { i, attr };
     }
-    return null;
+    return fb;
   }
 
   // ============================================================================================================================
@@ -3045,6 +3052,15 @@
     for (const id of bp) by[bargainLane(cardOf(content, id))].push(id);
     const out = [];
     for (let k = 0; k < 2; k++) for (const a of ATTRS) if (by[a][k]) out.push(by[a][k]);
+    // 序章那一箱（店主 12-10「牌主要是看數據最高的」；教學劇本帶 top）：教學第 5 手要拿一張「冷門是最高軸」的特價箱唱片出 →
+    //   那一色擺 4 張、另外兩色各 1 張（照舊 6 張、不多取亂數）：任挑三張一定挑得到一張。劇本沒帶 top、不是序章＝照舊每色 2 張
+    const TS = run.prologue === 'pending' && content.tutorial && content.tutorial.script ? content.tutorial.script[run.ace] : null;
+    const TL = TS && TS.top && Array.isArray(TS.pick) ? String(TS.pick[4] || '').replace(/^blocked:/, '') : null;
+    if (TL && ATTRS.includes(TL) && by[TL].length >= 4) {
+      out.length = 0;
+      for (const a of ATTRS) if (by[a][0]) out.push(by[a][0]);
+      for (let k = 1; k < 4; k++) out.push(by[TL][k]);
+    }
     SH.bargain = out;
     if (LT.on) { SH.lot = drawLot(run, content, LT); shelve(run, content); }
     else if (SH.lot) delete SH.lot;                    // lot 關（sim --lot off、緊急關閉）：沒有檔

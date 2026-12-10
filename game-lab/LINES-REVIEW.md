@@ -474,7 +474,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 老闆・第一次剋不動（你或他） | 差 2 星以上，剋不動。 | 本規格新寫 | `coachTips.tip_block` |
 | 老闆・第一次丟王牌 | 王牌 7 星，一場用一次。 | 本規格新寫 | `coachTips.tip_ace` |
 | 老闆・第一次打到第 6 手 | 六手沒分勝負，比聲望條剩幾成。 | 本規格新寫 | `coachTips.tip_rounds` |
-| 老闆・第一次出現上一手小列（第 2 手；點開＝那張的唱片資訊） | 上一手留在上面，點開看細節。 | 本規格新寫 | `coachTips.tip_lastplay` |
+| 老闆・第一次出現上一手小列（第 2 手；點開＝那張的唱片資訊） | 上一手留在上面，點一下看那張唱片。 | 本規格新寫 | `coachTips.tip_lastplay` |
 | 老闆・第一次被他讀到（他照你上一手的應付方式剋你） | 他會記得你上一手怎麼出。 | 本規格新寫 | `coachTips.tip_read` |
 | 老闆・第一次看到半指的提示（只說他不出哪一種） | 這句只說他不出哪一種。 | 本規格新寫 | `coachTips.tip_half` |
 | 老闆・第一次看到不露的提示（這手沒給提示） | 這手他不露口風。 | 本規格新寫 | `coachTips.tip_none` |
@@ -3607,7 +3607,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | Beverly Glenn-Copeland《...Keyboard Fantasies...》 | 「八六年他自己出的卡帶。快三十年後，京都一家唱片行寫信來問還有沒有貨。」 | 本規格新寫 | `pitch#beverly glenn-copeland|...keyboard fantasies...` |
 | Daft Punk《Random Access Memories》 | 「兩個機器人這次找真的樂手進錄音室。〈Get Lucky〉那年走到哪都聽得到。」 | 本規格新寫 | `pitch#daft punk|random access memories` |
-| 陳建年《大地》 | 「他白天是警察，下了班才寫歌。第一張就拿了金曲歌王，這是第二張。」 | 本規格新寫 | `pitch#陳建年|大地` |
+| 陳建年《大地》 | 「那時候他白天當警察，下了班才寫歌。第一張就拿了金曲歌王，這是第二張。」 | 本規格新寫 | `pitch#陳建年|大地` |
 | Ornette Coleman《This Is Our Music》 | 「封面四個人直直盯著你，唱片名字就是回答：這是我們的音樂。整張只有一首不是他寫的。」 | 本規格新寫 | `pitch#ornette coleman|this is our music` |
 
 ## 推薦語・老闆四張・流亡

@@ -111,8 +111,16 @@ export function shapeProblems(C, E) {
   if (bcs.length === BP.length) for (let k = 0; k < 60; k++) {
     const r = E.newRun(C, { seedKey: 'cc-bargain-' + k, runNo: 1 + (k % 3), ace: TIERS[k % 3], prologue: k % 2 === 0 });
     const lanes = r.shop.bargain.map(id => E.bargainLane(CARDS[id]));
-    const cover = ATTRS.every(a => lanes.filter(l => l === a).length === 2);
-    if (!ok(r.shop.bargain.length === 6 && cover, '特價箱每輪擺 6 張、每色 ≥2（種子 cc-bargain-' + k + '）：' + r.shop.bargain.join(','))) break;
+    // 店主 12-10（v7 試玩回饋二，主線驗收補）：序章那一箱＝教學第 5 手那一色 4 張＋另外兩色各 1 張（劇本帶 top）；其他照舊每色 2 張
+    const TS5 = r.prologue === 'pending' ? (((C.tutorial || {}).script || {})[r.ace] || null) : null;
+    const L5 = TS5 && TS5.top && Array.isArray(TS5.pick) ? String(TS5.pick[4] || '').replace(/^blocked:/, '') : null;
+    const cover = ATTRS.every(a => lanes.filter(l => l === a).length === (L5 ? (a === L5 ? 4 : 1) : 2));
+    if (!ok(r.shop.bargain.length === 6 && cover, '特價箱每輪擺 6 張、每色 2 張（序章那一箱＝第 5 手那一色 4 張、另外兩色各 1 張；種子 cc-bargain-' + k + '）：' + r.shop.bargain.join(','))) break;
+    if (L5) {
+      // 任挑三張一定挑得到一張「那一色是最高軸（並列也算）」的：不是那種的最多 2 張
+      const notTop = r.shop.bargain.filter(id => !E.topAxes(CARDS[id]).includes(L5)).length;
+      if (!ok(notTop <= 2, '序章那一箱任挑三張都要有一張' + ZH[L5] + '最高的（教學第 5 手出最高軸，店主 12-10）；種子 cc-bargain-' + k + ' 有 ' + notTop + ' 張不是')) break;
+    }
   }
   const RET = (C.bargain && C.bargain.retired) || [];
   for (const id of RET) {
@@ -315,9 +323,13 @@ export function shapeProblems(C, E) {
     ok(s.hand.length + s.draw.length === E.CFG.handSize - 1, w + '：劇本四張＝手牌 ' + E.CFG.handSize + ' 張少一張（第 5 張留給特價箱挑的第 1 張）');
     if (Array.isArray(s.pick)) ok(JSON.stringify(s.pick.slice(0, 4).map(p => p && p.id)) === JSON.stringify([...s.hand, ...s.draw]), w + '：四張照出牌順序排（pick[0..3] 的 id）');
     ok(Array.isArray(s.pick) && s.pick.length === 6 && s.pick[4] === 'blocked:o' && s.pick[5] === 'ace', w + '：pick 6 手，第 5 手 blocked:o、第 6 手 ace');
+    // 店主 12-10（主線驗收補）：第 5 手也出最高軸 → 劇本帶 top（engine blockedChoice 先找冷門最高的那張、序章那一箱冷門色擺 4 張）；特價箱冷門色要 ≥4 張而且每張冷門都是最高軸
+    ok(s.top === true, w + '：要帶 top:true（第 5 手拿特價箱那張的最高軸出；店主 12-10）');
+    { const lane5 = ((C.bargain || {}).pool || []).map(id => CARDS[id]).filter(c => c && E.bargainLane(c) === 'o');
+      ok(lane5.length >= 4 && lane5.every(c => E.topAxes(c).includes('o')), w + '：特價箱冷門色要 ≥4 張、每張冷門都是最高軸（序章那一箱擺 4 張）；現在 ' + lane5.length + ' 張'); }
     if (Array.isArray(s.pick)) s.pick.slice(0, 4).forEach((p, k) => ok(p && ((C.gifts || {})[t] || []).includes(p.id) && ATTRS.includes(p.attr), w + '.pick[' + k + ']：老闆四張之一＋屬性'));
     // 店主 12-10（v7 試玩回饋二）：「牌除非數值都一樣很高不然主要是看數據最高的」→ 教學每一手出的屬性一定是那張最高的那一軸（並列最高才可以挑）。
-    //   你的第 1–4 手（老闆四張）逐手驗；第 5 手是特價箱挑的那張（哪一張不一定，照舊）、第 6 手王牌只有 7 星那一軸。他的六手在下面（T.plays）驗
+    //   你的第 1–4 手（老闆四張）逐手驗；第 5 手是特價箱挑的那張（top:true：冷門是最高軸的那張，上面兩條驗）、第 6 手王牌只有 7 星那一軸。他的六手在下面（T.plays）驗
     if (Array.isArray(s.pick)) s.pick.slice(0, 4).forEach((p, k) => { const c = p && CARDS[p.id]; if (c && ATTRS.includes(p.attr)) ok(c[p.attr] === peak(c), w + '.pick[' + k + ']：' + p.id + ' 出' + ZH[p.attr] + ' ' + c[p.attr] + '，但它最高的是 ' + peak(c) + ' 星（' + ATTRS.filter(x => c[x] === peak(c)).map(x => ZH[x]).join('／') + '）；教學每一手要出最高軸'); });
     const ex = (T.expect || {})[t];
     if (!ok(Array.isArray(ex) && ex.length === 6, 'tutorial.expect.' + t + ' 要 6 手')) continue;

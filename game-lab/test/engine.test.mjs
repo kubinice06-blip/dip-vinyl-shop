@@ -46,7 +46,8 @@ const GIFT0 = c => {
   const T = c.tutorial, script = {}, expect = {};
   for (const t of Object.keys(GIFT0_HANDS)) {
     const H = GIFT0_HANDS[t];
-    script[t] = Object.assign({}, T.script[t], { hand: H.map(p => p[0]), draw: [], pick: H.map(p => ({ id: p[0], attr: p[1] })).concat(['blocked:o', 'ace']) });
+    // top:false＝12-10 主線驗收補的「第 5 手也出最高軸」（blockedChoice 先找冷門最高的、序章那一箱冷門色 4 張）也換回去：基準沒有這個旗標
+    script[t] = Object.assign({}, T.script[t], { hand: H.map(p => p[0]), draw: [], top: false, pick: H.map(p => ({ id: p[0], attr: p[1] })).concat(['blocked:o', 'ace']) });
     expect[t] = T.expect[t].map((x, k) => k < 4 ? Object.assign({}, x, { toE: H[k][2] }) : x);
   }
   return Object.assign({}, c, { gifts: GIFT0_GIFTS, tutorial: Object.assign({}, T, { script, expect }) });

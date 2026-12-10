@@ -182,6 +182,7 @@
   //   「色」＝engine.bargainLane：峰值那軸，並列時取後面那軸（硬→冷→經）。全卡池符合的 402 張照 topAttr 分只有冷 1、硬 3（經 398），
   //   所以冷、硬兩條用並列的牌補（經 2＝冷 2 的 2/2/1 算冷、經 2＝硬 2 的 2/1/2 算硬；特價箱價籤兩軸都亮）。經／冷／硬各 4 張，
   //   每條第一張是 topAttr 純色（重看教學、對決試玩照 topAttr 找三色）。每輪擺 6 張＝每色 2 張（engine restock：各色洗牌取前兩張、池子扣掉包包裡的）；冷門都 ≤3（教學第 5 手剋不動）
+  //   序章那一箱（教學劇本 top:true）＝冷門色 4 張＋經典、硬蕊各 1 張：第 5 手一定有一張「冷門是最高軸」的可以出（店主 12-10）
   //   retired＝換下來的舊特價箱（v4 那 9 張扣掉留下的 2 張）：舊存檔的包包、這一輪的特價箱可能還有 → 照特價算價（priceOf／賣回半價）、不上架、收音機不抽
   C.bargain = {
     label: '特價',
@@ -1430,7 +1431,7 @@
     tip_block: '差 2 星以上，剋不動。',
     tip_ace: '王牌 7 星，一場用一次。',
     tip_rounds: '六手沒分勝負，比聲望條剩幾成。',
-    tip_lastplay: '上一手留在上面，點開看細節。',   // 店主 11-16「打完要把上一手的專輯留在檯面上」；12-10 回饋三：點一下＝那張的唱片資訊（11-17～12-09 是上一手詳情，現在只從「紀錄」進）
+    tip_lastplay: '上一手留在上面，點一下看那張唱片。',   // 店主 11-16「打完要把上一手的專輯留在檯面上」；12-10 回饋三：點一下＝那張的唱片資訊（11-17～12-09 是上一手詳情，現在只從「紀錄」進）
     // 11-17 讀牌加難（DESIGN §2.3）：客人會讀你上一手、提示分級、被唬到多扣
     tip_read: '他會記得你上一手怎麼出。',
     tip_half: '這句只說他不出哪一種。',
@@ -1529,7 +1530,10 @@
   //     起手第 5 張＝特價箱挑的第 1 張（有 script 不洗牌：包包照挑的順序接在四張後面）。每手出掉的那格補牌：第 1 手後補特價箱第 2 張（第 1 格）、
   //     第 2 手後補第 3 張（第 2 格）、之後牌堆空了把丟過的禮物洗回來補第 3、4 格。所以：
   //     - 第 1–4 手要教的那張都還在手上（第 k 格到第 k 手才出、才被換掉）；
-  //     - 第 5 手手牌＝[特價箱第 2 張, 第 3 張, 洗回的禮物, 洗回的禮物, 特價箱第 1 張]：engine.blockedChoice 找最左那張＝特價箱的（冷門 ≤3，對他的經典 5 剋不動）；
+  //     - 第 5 手手牌＝[特價箱第 2 張, 第 3 張, 洗回的禮物, 洗回的禮物, 特價箱第 1 張]：engine.blockedChoice 找特價箱的（冷門 ≤3，對他的經典 5 剋不動）。
+  //       店主 12-10（v7 試玩回饋二，主線驗收補）：第 5 手也要「拿那張最高的屬性出」→ 劇本帶 top:true：
+  //         (a) blockedChoice 先找「冷門是最高軸（並列也算）」的那張（最左），沒有才退回最左那張；
+  //         (b) 序章那一箱特價區改擺 冷門色 4 張＋經典、硬蕊各 1 張（engine restock；平常每色 2 張）→ 任挑三張一定挑得到一張冷門最高的（check-content 驗）；
   //     - 第 6 手王牌 KO。挑哪三張、洗回哪兩張都一樣（tutorial.test：三王牌 × 84 種 × 四種點法）。
   //   pick：每手手指指哪張、用哪個屬性（{id, attr}｜'blocked:o'＝engine.blockedChoice(duel,'o')｜'ace'）
   //   expect：每手結果（第 5 手 toP＝5−那張的冷門星，只寫 kind 與 blocked）。前四手他扣 16／16／16 < 18 ≤ 加上第 6 手（12-10 改：每一手出最高軸）
@@ -1544,19 +1548,19 @@
     hall: {
       // 第 1 手 Random Access Memories 經典 5（比星數 −3）、第 2 手 陳建年《大地》冷門 4（冷剋經 −4）、第 3 手 Low 經典 5（經剋硬 −5）、
       //   第 4 手 This Is Our Music 硬蕊 4（硬剋冷 −4；他的冷門 4 沒高 2 星，剋得動）；前四手 16、第 6 手王牌 −5 → 21
-      hand: ["daft punk|random access memories", "陳建年|大地", "david bowie|low", "ornette coleman|this is our music"], draw: [],
+      hand: ["daft punk|random access memories", "陳建年|大地", "david bowie|low", "ornette coleman|this is our music"], draw: [], top: true,
       pick: [{ id: "daft punk|random access memories", attr: 'c' }, { id: "陳建年|大地", attr: 'o' }, { id: "david bowie|low", attr: 'c' },
         { id: "ornette coleman|this is our music", attr: 'h' }, 'blocked:o', 'ace']
     },
     pearl: {
       // 第 1 手 Hex 經典 5（−3）、第 2 手 Rhythm X 冷門 5（−5）、第 3 手 賞味期限 經典 4（經典冷門並列 4；−4）、第 4 手 1000 Fragments 硬蕊 4（冷門硬蕊並列 4；−4）；前四手 16、王牌 −7 → 23
-      hand: ["bark psychosis|hex", "charles brackeen|rhythm x", "黃小楨|賞味期限", "ryoji ikeda|1000 fragments"], draw: [],
+      hand: ["bark psychosis|hex", "charles brackeen|rhythm x", "黃小楨|賞味期限", "ryoji ikeda|1000 fragments"], draw: [], top: true,
       pick: [{ id: "bark psychosis|hex", attr: 'c' }, { id: "charles brackeen|rhythm x", attr: 'o' }, { id: "黃小楨|賞味期限", attr: 'c' },
         { id: "ryoji ikeda|1000 fragments", attr: 'h' }, 'blocked:o', 'ace']
     },
     heresy: {
       // 第 1 手 White Light/White Heat 經典 5（−3）、第 2 手 我愛您 冷門 4（−4）、第 3 手 Tauhid 經典 4（經典硬蕊並列 4；−4）、第 4 手 Speak Squeak Creak 硬蕊 5（−5）；前四手 16、王牌 −5 → 21
-      hand: ["the velvet underground|white light-white heat", "傷心欲絕|我愛您", "pharoah sanders|tauhid", "melt-banana|speak squeak creak"], draw: [],
+      hand: ["the velvet underground|white light-white heat", "傷心欲絕|我愛您", "pharoah sanders|tauhid", "melt-banana|speak squeak creak"], draw: [], top: true,
       pick: [{ id: "the velvet underground|white light-white heat", attr: 'c' }, { id: "傷心欲絕|我愛您", attr: 'o' }, { id: "pharoah sanders|tauhid", attr: 'c' },
         { id: "melt-banana|speak squeak creak", attr: 'h' }, 'blocked:o', 'ace']
     }
@@ -1635,7 +1639,7 @@
     var H = TUT_HANDS[t];
     C.tutorial.script[t] = {
       plays: TUT_PLAYS.map(function (p) { return { id: p.id, attr: p.attr }; }), hints: TUT_HINTS.slice(),
-      hand: H.hand.slice(), draw: H.draw.slice(),
+      hand: H.hand.slice(), draw: H.draw.slice(), top: !!H.top,
       pick: H.pick.map(function (p) { return typeof p === 'string' ? p : { id: p.id, attr: p.attr }; })
     };
   });
