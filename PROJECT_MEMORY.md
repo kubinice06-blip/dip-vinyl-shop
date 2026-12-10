@@ -8,7 +8,7 @@
 - 引擎、數值、模擬都沒動（只動畫面與字）。
 - 主要檔案：`game-lab/{content.js,ui.js,duel.js,duel.css,index.html}`（`?v=` 121 → 122）、`tools/check-content.mjs`（v7.ui 白名單＋七句的長度規則）、`tests/{e2e-v7（新測項 V19w）,e2e-fb1,e2e-v7-run}.mjs`、`LINES-REVIEW.md`、`dev/v7/ui/RULINGS.md`。
 - 驗證：check-content、lint-copy 過；tutorial.test 509,837／0；`e2e-v7` `V19w` 兩個尺寸過（三則照順序等點、點完才出舞台那句、說明字位置、再兩則、全亮換句、舊規則的一趟沒有）；兩個尺寸截圖主線看過。整套回歸見下一行。
-- 整套回歸：（跑完補）
+- 整套回歸（全部 EXIT 0）：engine.test 3,078,159／0、check-covers OK、T8 過；e2e（390×664、375×548）apex 45、bgm 86、career 48、checkpoint 8、duel 121、econ 54、encore 30、fac 22、fb1 26、gear 28、intro 25、lineup 28、loot 14、pool 84、recap 25、room 21、stall 14、taps 14、trial 14、trivia 14、unlock 12、v7 92／92、market 51／0、crowd 73／0（上一輪的 LC4 這次過）、e2e.spec 82／0、prologue 390×664 58／0、375×548 58／0、v7-run 兩個尺寸各 5／5。
 
 ### 2026-12-10｜dip-vinyl-shop｜game-lab「品味對決」v7：店主第一次試玩回饋七點（預覽分支 `claude/v7-fun`，PR #657 草稿，**還沒合正式站，等店主再試**）
 
