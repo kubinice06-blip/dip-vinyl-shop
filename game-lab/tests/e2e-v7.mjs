@@ -52,6 +52,9 @@
 //   V9c  結果框（獨立驗證補）：補充句跟數字同一行、收掉也不會變矮的那一手（「剋不動」三行字＋一句補充句），不掛 .v7x，補充句看得到、在框裡
 //   V18  正式站保護（獨立驗證補）：把 hostname 換成 dipvinyl.tw／www.dipvinyl.tw（請求由本機伺服器回，程式同一份）＝帶 ?try=1 也沒有試玩小鈕、沒有試玩面板、沒有「v7」那一段的鈕、
 //        沒有 __lab；sessionStorage 預先塞好試玩的接續指令（v7go:backs）也不會被執行（還在標題、沒有開出一趟、指令原封不動）。對照：<任何>.pages.dev 不帶 ?try 就有小鈕、點開有 v7 六顆
+//   V19  新帳號真的走完序章（店主 12-10 試玩回饋一、五）：沒有存檔、不帶 &v7=0 → 這一趟開局就有 v7 快照（十一條）；序章那一場照舊（.dl 沒有 v7、他那格「？」、對決沒有快照、老闆不講色背）；
+//        猜中＝「眼光真不錯」後面多一句「猜中的有賞。」＋吐司「猜中 +$500」各一次、run.money＝開局＋C.guessBonus.money、run.guess；猜錯（另一頁）＝都沒有、run 沒有 guess 這一欄；
+//        打完領獎（這時已經是 v7）：掉的那張收進包包（pending 沒有 kept）、老闆送的配件名字與說明＝E.relicInfo、拿一件；第 1 位＝.dl.v7、他那格三張色背、老闆那句＝ownerBacks、丟第一手收掉；第 2 位色背照有、那句不再說（整趟一次）
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
@@ -1892,6 +1895,127 @@ async function runSize(browser, w, h) {
         `不帶參數：小鈕 ${d && d.chip}、__lab ${d && d.lab} ${prodOk}；預先塞 sessionStorage「v7go:backs」再開（等 6 秒）：還在標題 ${c && c.title}、沒進對決 ${c && !c.duel}、沒開出一趟 ${c && !c.run}、指令原封不動「${c && c.ss}」 ${ssOk}；` +
         `對照 ${e && e.host}（不帶 ?try）：小鈕 ${e && e.chip}、點開面板 ${e && e.panel}、v7 的鈕 ${e && e.v7btn}、段名看得到 ${e && e.sec}、__lab ${e && e.lab} ${ctlOk}${e && e.err ? '（' + e.err + '）' : ''}`);
     } catch (e) { record('V18', size, false, 'exception ' + e.message); }
+  }
+
+  // ---------------------------------------------------------------- V19 新帳號真的走完序章（店主 12-10 試玩回饋一、五；dev/v7/ui/FEEDBACK-1.md）
+  //   一：序章那一趟開局就有 v7 快照；序章那一場照舊（對決沒有快照、舊畫面）；打完領獎（掉的那張、老闆送的配件＝E.relicInfo）；第 1 位＝色背、老闆那句剛好一次
+  //   五：猜中＝老闆多一句＋吐司、這一趟開局多 C.guessBonus.money；猜錯＝什麼都沒有
+  if (want('V19')) {
+    const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
+    const p2 = await newPage(browser, w, h, { dpr: 1 });
+    try {
+      // 收集器：對白框念過的每一句（逐句最後的樣子）、出現過的吐司、老闆講色背那個泡泡出現幾次
+      const collect = pg => C(pg, () => {
+        const E = window.DipLabEngine, K = window.DipLabContent, T = ['hall', 'pearl', 'heresy'], seed = new URLSearchParams(location.search).get('seed');
+        const g = window.__g = { lines: [], toasts: [], backs: 0 }, seenT = new Set(), seenB = new Set();
+        new MutationObserver(() => {
+          document.querySelectorAll('.lb-toast').forEach(t => { if (!seenT.has(t)) { seenT.add(t); g.toasts.push(t.textContent); } });
+          document.querySelectorAll('.ds-say.owner.v7s').forEach(t => { if (!seenB.has(t)) { seenB.add(t); g.backs++; } });
+          const tx = document.querySelector('.lb-dq .tx'), s = tx ? tx.textContent : '';
+          if (s) { const L = g.lines, last = L[L.length - 1]; if (last != null && s.startsWith(last)) L[L.length - 1] = s; else if (last == null || !last.startsWith(s)) L.push(s); }
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+        const tier = T[E.fnv1a32(seed + '#tonight') % 3], n = E.guessBonusOf(K);
+        return { tier, wrong: T.find(t => t !== tier), start: K.economy.start, bonus: n, line: (K.script.prologue.find(b => b.id === 'O8g') || {}).text, toast: K.guessBonus.toast.replace('{n}', E.moneyText(n)), ownerBacks: K.v7.ui.ownerBacks,
+          rulesOn: Object.keys(K.v7.rules).filter(k => K.v7.rules[k] === true).length, save: !!JSON.parse(localStorage.getItem('dipGameLab_v1') || '{}').run };
+      });
+      const runLook = pg => C(pg, () => { const r = window.__lab.run, g = window.__g; return r ? { money: r.money, guess: 'guess' in r ? r.guess : null, pro: r.prologue, v7: !!r.v7, rules: r.v7 ? Object.keys(r.v7.rules).filter(k => r.v7.rules[k]).length : 0,
+        lines: g.lines.slice(), toasts: g.toasts.slice() } : null; });
+      // ---- 猜錯的那一位（另一頁；到挑完王牌為止）----
+      await openTitle(p2.page, Q('&fast=1'));
+      const K2 = await collect(p2.page);
+      await jsClick(p2.page, '[data-a=push]');
+      const w0 = await prologueToDuel(p2.page, 'direct', K2.wrong, { until: 'acePicked' });
+      await sleep(400);
+      const W = await runLook(p2.page);
+      const wrongOk = !!w0 && !!W && W.money === K2.start && W.guess === null && !W.lines.some(s => s === K2.line) && !W.toasts.some(s => s === K2.toast) && W.v7 && W.pro === 'pending';
+      const perr = errs(p2.page).length;
+      await p2.ctx.close();
+      // ---- 猜中的那一位：新帳號（沒有存檔、不帶 &v7=0）----
+      await openTitle(page, Q('&fast=1'));
+      const K = await collect(page);
+      await jsClick(page, '[data-a=push]');
+      const a0 = await prologueToDuel(page, 'direct', K.tier, { until: 'acePicked' });
+      await sleep(400);
+      const A = await runLook(page);
+      const nLine = A ? A.lines.filter(s => s === K.line).length : -1, nToast = A ? A.toasts.filter(s => s === K.toast).length : -1;
+      const iR = A ? A.lines.findIndex(s => /眼光真不錯/.test(s)) : -1, iG = A ? A.lines.indexOf(K.line) : -1;
+      const guessOk = !!a0 && !!A && K.bonus === 500 && K.line === '「猜中的有賞。」' && K.toast === '猜中 +$500' && nLine === 1 && nToast === 1 && iR >= 0 && iG === iR + 1 && A.money === K.start + K.bonus && A.guess === K.bonus;
+      const snapOk = !K.save && !!A && A.v7 && A.rules === K.rulesOn && A.rules === 11 && A.pro === 'pending';
+      // ---- 序章那一場：舊規則、舊畫面 ----
+      const d0 = await prologueToDuel(page, 'direct', K.tier);
+      const dr0 = await duelReady(page, 30000); await sleep(1500);
+      const cls0 = await v7Classes(page);
+      const P = await C(page, () => { const dl = document.querySelector('.dl'), se = dl && dl.querySelector('.slot.e'), r = window.__lab.run, A = window.DipLabDuel.api(), v = (A && A.view()) || {};
+        return { dl: dl ? dl.className : null, q: !!(se && se.querySelector('.esl .q')), bk: document.querySelectorAll('.dl .v7bk').length, dv7: !!(r.duel && r.duel.v7), hasBacks: 'eBacks' in v, pro: r.prologue, money: r.money, backs: window.__g.backs, scr: window.__lab.screen() }; });
+      const proOk = !!d0 && dr0 && P.dl != null && !/(^|\s)v7r?(\s|$)/.test(P.dl) && !cls0.length && P.q && P.bk === 0 && !P.dv7 && !P.hasBacks && P.pro === 'pending' && P.backs === 0 && P.money === K.start + K.bonus;
+      // ---- 打完：他走了、撿那張、老闆送配件（這時這一趟已經是 v7：配件的名字與說明＝E.relicInfo）----
+      await C(page, () => window.__lab.forceWin());
+      let RP = null, drop = null, night = false;
+      for (let g = 0, t0 = Date.now(); g < 600 && Date.now() - t0 < 120000; g++) {
+        const st = await C(page, () => ({ scr: window.__lab.screen(), sheet: [...document.querySelectorAll('#panel > .lb-sheet')].map(x => x.className).join('|'), arming: !!document.querySelector('#panel > .lb-sheet.arming, .lb-dq .menu.arming'),
+          menu: document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt').length, nx: !!document.querySelector('.lb-dq .nx.on'), go: !!document.querySelector('.lb-night [data-a=go]'), pend: (window.__lab.run && window.__lab.run.pending && window.__lab.run.pending.type) || null }));
+        if (st.scr === 'night' && st.go && !st.pend && !st.sheet) { night = true; break; }
+        if (st.arming) { await sleep(120); continue; }
+        if (/(^| )one( |$)/.test(st.sheet)) {
+          if (!drop) drop = await C(page, () => { const r = window.__lab.run, p = r.pending || {}; return { id: (p.cards || [])[0] || null, kept: 'kept' in p, pro: r.prologue, bag0: r.bag.length, cls: [...document.querySelectorAll('#panel *')].filter(e => e.classList && [...e.classList].some(c => /^v7/.test(c))).length }; });
+          await sleep(300); await tapReady(page, '#panel > .lb-sheet.one [data-i="0"]', 4000); await sleep(500); continue;
+        }
+        if (/(^| )relics( |$)/.test(st.sheet)) {
+          if (!RP) RP = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent, ids = [...document.querySelectorAll('#panel > .lb-sheet.relics [data-r]')].map(b => b.dataset.r);
+            return { ids, pend: ((r.pending || {}).relics || []).slice(), got: [...document.querySelectorAll('#panel > .lb-sheet.relics .lb-relic')].map(e => e.querySelector('.nm').firstChild.textContent + '｜' + e.querySelector('.ds').textContent),
+              want: ids.map(id => { const x = E.relicInfo(Ct, id, r.v7); return x.name + '｜' + x.desc; }), old: ids.map(id => Ct.relics[id].name + '｜' + Ct.relics[id].desc), pro: r.prologue, have: r.relics.slice() }; });
+          await sleep(300); await tapReady(page, '#panel > .lb-sheet.relics [data-r]', 4000); await sleep(600); continue;
+        }
+        if (st.menu) { await tapReady(page, '.lb-dq .lb-dqopt[data-i="0"]', 3000); await sleep(300); continue; }
+        if (st.nx && st.scr !== 'night') { await jsClick(page, '.lb-dq'); await sleep(200); continue; }
+        await sleep(200);
+      }
+      // 第 1 位開打前：老闆那句＋挑王牌面板（每份存檔一次；v6 第 3 段既有的）→ 照真玩家按「就帶這張」；只有一件配件＝不跳帶一件面板
+      const ap = await page.waitForSelector('#panel > .lb-sheet.apxpick [data-a=ok]', { timeout: 10000 }).then(() => true, () => false);
+      await sleep(500);
+      const AP = ap ? await C(page, () => { const s = document.querySelector('#panel > .lb-sheet.apxpick'); return { cls: s.className, carry: /v7carry/.test(s.className) }; }) : null;
+      if (ap) { await tapReady(page, '#panel > .lb-sheet.apxpick [data-a=ok]'); await page.waitForFunction(() => !document.querySelector('#panel > .lb-sheet.apxpick'), null, { timeout: 6000 }).catch(() => {}); }
+      await sleep(1200);
+      const sheetAfter = await C(page, () => [...document.querySelectorAll('#panel > .lb-sheet')].map(x => x.className).join('|'));
+      const N = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Ct = window.DipLabContent, S = JSON.parse(localStorage.getItem('dipGameLab_v1'));
+        return { pos: r.pos, pro: r.prologue, bag: r.bag.slice(), relics: r.relics.slice(), major: r.relics.filter(id => E.relicInfo(Ct, id, r.v7) && /^boost_/.test(id)).length, seen: !!(S.seen || {}).v7backs, saved: !!(S.run && S.run.v7), hp: r.hp, maxHp: r.maxHp }; });
+      const rewardOk = night && !!drop && !!drop.id && !drop.kept && drop.pro === 'done' && N.bag.includes(drop.id) && N.bag.length === drop.bag0 + 1 &&
+        !!RP && RP.ids.length > 0 && J(RP.ids) === J(RP.pend) && J(RP.got) === J(RP.want) && RP.pro === 'done' && !RP.have.length && N.relics.length === 1 && N.relics[0] === RP.ids[0] && N.major <= 1 && N.pos === 1 && N.pro === 'done' && N.saved && N.hp === N.maxHp && ap && !!AP && !AP.carry && !sheetAfter;
+      // ---- 第 1 位：色背、老闆那一句 ----
+      await tapReady(page, '.lb-night [data-a=go]');
+      const d1 = await duelReady(page, 30000);
+      const sayOn = await page.waitForSelector('.ds-say.owner.v7s', { timeout: 12000 }).then(() => true, () => false);
+      await sleep(500);
+      const look = () => C(page, () => { const dl = document.querySelector('.dl'), r = window.__lab.run, A = window.DipLabDuel.api(), v = (A && A.view()) || {}, say = document.querySelector('.ds-say.owner.v7s'), bks = [...document.querySelectorAll('.dl .slot.e .v7bk .bk[data-k]')];
+        return { dl: dl ? dl.className : null, bk: bks.length, bkTx: bks.map(e => (e.querySelector('.nm') || e).textContent.trim()), q: !!document.querySelector('.dl .slot.e .esl .q'), dv7: !!(r.duel && r.duel.v7), eBacks: (v.eBacks || []).length, say: say ? say.textContent : null, backs: window.__g.backs,
+          pt: document.querySelectorAll('.dl .v7bk.pt').length, pos: r.pos, n: v.n, seen: !!((JSON.parse(localStorage.getItem('dipGameLab_v1')).seen || {}).v7backs) }; });
+      const F = await look();
+      const act = await anyAct(page);
+      await throwHold(page, act);
+      const F2 = await look();
+      await tapGo(page);
+      const firstOk = d1 && sayOn && /(^|\s)v7(\s|$)/.test(F.dl || '') && F.bk === 3 && F.eBacks === 3 && !F.q && F.dv7 && F.say === K.ownerBacks && F.backs === 1 && F.pt >= 1 && !F.seen && F.pos === 1 && F.bkTx.every(t => /經典|冷門|硬蕊/.test(t)) && !F2.say && F2.seen;
+      // ---- 第 2 位：色背照有、老闆那句不再說（整趟剛好一次）----
+      await C(page, () => window.__lab.forceWin());
+      await passLoot(page, {});
+      await waitScreen(page, 'night', 20000); await sleep(900);
+      await luGo(page);
+      await tapReady(page, '.lb-night [data-a=go]');
+      const d2 = await duelReady(page, 30000);
+      await sleep(4000);
+      const G = await look();
+      const secondOk = d2 && G.pos === 2 && /(^|\s)v7(\s|$)/.test(G.dl || '') && G.bk === 3 && !G.say && G.backs === 1 && G.pt === 0;
+      record('V19', size, guessOk && wrongOk && snapOk && proOk && rewardOk && firstOk && secondOk && !errs(page).length && !perr,
+        `新帳號（沒有存檔 ${!K.save}、不帶 &v7=0）猜中（今晚＝${K.tier}）：念過「${K.line}」${nLine} 次（緊接在「眼光真不錯」那句後面 ${iG === iR + 1}）、吐司「${K.toast}」${nToast} 次、挑完王牌 run.money ${A && A.money}＝${K.start}＋${K.bonus}、run.guess ${A && A.guess} ${guessOk}；` +
+        `猜錯（另一頁、猜 ${K2.wrong}）：那一句 ${W ? W.lines.filter(s => s === K2.line).length : '?'} 次、吐司 ${W ? W.toasts.filter(s => s === K2.toast).length : '?'} 次、run.money ${W && W.money}、run 沒有 guess 這一欄 ${W && W.guess === null} ${wrongOk}；` +
+        `這一趟開局就有 v7 快照 ${A && A.v7}（${A && A.rules} 條＝content 開著的 ${K.rulesOn} 條）、prologue ${A && A.pro} ${snapOk}；` +
+        `序章那一場（開打 ${!!d0}、站穩 ${dr0}、scr ${P.scr}）：.dl「${P.dl}」、v7 開頭的 class ${cls0.length}、他那格「？」${P.q}、色背 ${P.bk}、對決有快照 ${P.dv7}、view 有 eBacks ${P.hasBacks}、老闆講色背 ${P.backs} 次 ${proOk}；` +
+        `打完領獎：掉的那張 ${drop && drop.id}（pending.kept ${drop && drop.kept}、這時 prologue＝${drop && drop.pro}）收進包包 ${!!drop && N.bag.includes(drop.id)}；老闆送配件 ${RP && J(RP.ids)}＝pending.relics ${RP && J(RP.ids) === J(RP.pend)}、名字與說明＝E.relicInfo ${RP && J(RP.got) === J(RP.want)}（跟舊的說明${RP && J(RP.want) === J(RP.old) ? '一樣' : '不一樣'}）、` +
+        `拿第一件 → run.relics ${J(N.relics)}（加星的 ${N.major} 件）；到第 ${N.pos} 位、聲望 ${N.hp}/${N.maxHp}、存檔裡有快照 ${N.saved}；開打前挑王牌面板 ${ap}（按「就帶這張」）、只有一件配件不跳帶一件面板 ${!!AP && !AP.carry && !sheetAfter} ${rewardOk}；` +
+        `第 1 位：.dl「${F.dl}」、他那格色背 ${F.bk} 張 ${J(F.bkTx)}（沒有「？」${!F.q}）、對決有快照 ${F.dv7}、老闆泡泡「${F.say}」＝ownerBacks ${F.say === K.ownerBacks}、金框 ${F.pt}；丟第一手 → 泡泡收掉 ${!F2.say}、seen.v7backs ${F2.seen} ${firstOk}；` +
+        `第 2 位：色背 ${G.bk} 張、等 4 秒泡泡 ${!!G.say}、整趟老闆講色背 ${G.backs} 次 ${secondOk}；${errTxt(page)}${perr ? '；猜錯那一頁錯誤 ' + perr : ''}`);
+    } catch (e) { record('V19', size, false, 'exception ' + e.message); await p2.ctx.close().catch(() => {}); }
+    await ctx.close().catch(() => {});
   }
 }
 
