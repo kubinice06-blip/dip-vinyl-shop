@@ -29,8 +29,9 @@
 // gate（hooks.tut.gate(action) 回 false 就擋）：{kind:'card',i,attr,id}（點一張封面＝在那張打開、浮起，attr＝topAttr）
 //   {kind:'throw',i,attr,id}（點屬性鈕＝出手，唯一的出手方式） {kind:'collapse'}（再點打開的那張、或點手牌外面＝收回疊好）
 //   {kind:'chip',i,attr,id}（只有 API select(i, attr) 送：換預覽的屬性，不出手） {kind:'info',where} {kind:'close'}；i＝0..handSize−1 或 'ace'
-// 11-17 上一手細節（scratchpad v5/recap）：hooks.settings().autoNext === false＝揭曉後停住等點（'waitTap' true／false）；點上一手小列＝上一手詳情（recap.js 面板 .dl-rc，
-//   蓋住整個盤面；'recap'({open,view,k})／'recapClosed'）、按住＝唱片資訊；api.recap／recapRows／recapReady／recapOpen／waiting；info 的 where 多 recap-e／recap-p（面板裡點封面）
+// 11-17 上一手細節（scratchpad v5/recap）：hooks.settings().autoNext === false＝揭曉後停住等點（'waitTap' true／false）；上一手詳情＝recap.js 面板 .dl-rc
+//   （蓋住整個盤面；'recap'({open,view,k})／'recapClosed'）；api.recap／recapRows／recapReady／recapOpen／waiting；info 的 where 多 recap-e／recap-p（面板裡點封面）
+//   12-10 店主試玩回饋三：點上一手小列＝那一邊那張的唱片資訊（last-e／last-p；任何時候，停住等點時也不算「繼續」）；上一手詳情只從頂欄「紀錄」的列表進（教學那一場照舊）
 // 事件：'phase'(choose|resolve|over) 'selected'({i,attr}|null：打開哪張／收回) 'resolved'(evs：560 ms 浮框剛出現時，同步) 'settled'(evs：1460 浮框收成一行)
 //       'handStart'(view) 'over'(result) 'info'(where) 'infoClosed'(where) 'relic'(id) 'apex'({open}|{t:'apex',…}：頂點卡試做的能力框開關／發動)
 //       info 的 where：hand｜hand-ace｜slot-e｜slot-p｜last-e｜last-p（上一手小列；cardinfo 收到的 from＝'duel:' + where）
@@ -877,7 +878,7 @@
     // 每顆按鈕畫出來時放的那一手：長按跨過換手（innerHTML 整列重建、S.lpd 換成新的一手）時，開的仍是手指按下去那張（審查 11-16）
     const lpData = new WeakMap();
     function lpItem(side, d) {
-      const c = d.card, lab = T(recapOn() ? 'lpAria' : 'lpAriaInfo', { who: side === 'e' ? '他' : '你', t: title(c) });
+      const c = d.card, lab = T('lpAriaInfo', { who: side === 'e' ? '他' : '你', t: title(c) });   // 12-10 回饋三：點一下一律是唱片資訊（lpAria「點一下看這手細節」那句不再用）
       return `<button type="button" class="lp ${side}${d.ace ? ' ace' : ''}" data-side="${side}" data-card="${esc(c.id)}" data-tut="lp-${side}" aria-label="${esc(lab)}">`
         + `<span class="lpc">${img(c)}</span><span class="lpt"><span class="lpw"><span class="lpk">${esc(T('lastPrefix'))}</span>${esc(T(side === 'e' ? 'he' : 'you'))}<span class="lpa">${ZH[d.attr]} <span class="num">${d.star}</span></span></span>`
         + `<span class="lpn">${esc(c.album || '')}</span></span></button>`;
@@ -1638,7 +1639,7 @@
       els.pop.style.top = Math.max(4, br.top - rr.top - els.pop.offsetHeight - 6) + 'px';
       clearTimeout(S.popT); S.popT = later(() => { els.pop.hidden = true; }, 2600);
     }
-    // 唱片資訊：手牌封面長按（疊著、打開都可以）；牌桌上兩張（揭曉後）點一下（停住等點時＝繼續，要按住）；上一手小列長按（11-17 起點一下＝上一手詳情；教學那場點一下照舊）；他蓋著的封套不給看
+    // 唱片資訊：手牌封面長按（疊著、打開都可以）；牌桌上兩張（揭曉後）點一下（停住等點時＝繼續，要按住）；上一手小列點一下或長按（12-10 回饋三；11-17～12-09 點一下是上一手詳情）；他蓋著的封套不給看
     //   小列：開這顆按鈕畫出來時的那一手（lpData），不是當下的 S.lpd——長按跨過 t=2060 換手時，x 已是被重建掉的舊按鈕，開的仍是手指按下去那張
     function infoOfLast(x) {
       const side = x.dataset.side, d = lpData.get(x);
@@ -1670,12 +1671,10 @@
       else if (t.closest('.tri') && !S.busy) { setCheat(true); return; }
       let x;
       if (V7 && !S.busy && t.closest('.v7nb')) { namePop(); return; }   // v7：點他的名字＝開／收稱號與品味底氣的小框（手牌開著也不收回）
-      // 上一手小列（11-17）：選牌時點一下＝上一手詳情（教學那場照舊＝唱片資訊）；手牌開著也不收回。按住＝唱片資訊（onDown）。
-      //   揭曉中（小列淡掉）點它＝跟點牌桌一樣（停住時＝繼續、結算中＝這手 4 倍速）
-      if ((x = t.closest('.lastplay .lp')) && !S.busy) {
-        if (recapOn()) { const d = lpData.get(x); openRecap('hand', (d && d.n) || (S.lpd && S.lpd.n)); } else infoOfLast(x);
-        return;
-      }
+      // 上一手小列（12-10 店主試玩回饋三「上面有上一手的資訊 點一下就可以看專輯資訊」）：點一下＝那一邊那張的唱片資訊（左＝他那張 last-e、右＝你那張 last-p）；
+      //   選牌時、揭曉中（小列淡掉）、停住等點、打完都一樣——停住時點它不算「繼續」、結算中點它不算 4 倍速（開著時盤面停住，關掉接著走）。手牌開著也不收回。
+      //   上一手詳情（11-17 那個面板）留在頂欄「紀錄」（列表裡點那一手）。教學那一場照舊：選牌時點一下＝唱片資訊、揭曉中點它＝跟點牌桌一樣（不打斷教學的步驟）
+      if ((x = t.closest('.lastplay .lp')) && (!S.busy || !tut)) { infoOfLast(x); return; }
       // 牌桌兩張（揭曉後）點一下＝唱片資訊；停住等點時例外（審查 11-17：「點一下繼續」最自然點的就是畫面正中那兩張封面）＝跟點牌桌一樣放行，
       //   唱片資訊改按住（onDown），或放行後點上一手小列在詳情裡點封面
       if ((x = t.closest('.slot[data-card]')) && !(S.hold && S.hold.tap)) { infoOfSlot(x); return; }
