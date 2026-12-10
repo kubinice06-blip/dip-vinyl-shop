@@ -13,28 +13,35 @@
 // 全程 console error 與 pageerror 有一條就算失敗。
 //
 //   R3（每個尺寸一趟；V7RUN_DIE=0 不跑）：v7 的新局用亂打的策略打到陣亡（中間會遇到說情重打）→ 結算畫面：沒有壞字、沒有錯誤。
-//   R0n（每個尺寸一趟；V7RUN_FRESH=0 不跑）：新帳號（沒有存檔、不帶 &v7=0）＝序章那一趟：序章那一場真的點完、再走完第 2 位。
+//   R0n（每個尺寸一趟；V7RUN_FRESH=0 不跑）：新帳號（沒有存檔、不帶 &v7=0）＝序章那一趟，照店主的走法（12-10 獨立驗證二，dev/v7/ui/VERIFY-2.md）：
+//        開頭旁白（&intro=1；每一句不點就不走）→ 捏人「先隨便」→ 猜今晚那一張（猜中：錢多 $500、「猜中的有賞。」只說一次、浮字一次）→ 看向老闆
+//        → 相剋三句（T3–T5 的字與兩個上色的詞照 content）→ 教學六手（每一手的結果＝C.tutorial.expect、你出的＝老闆送的那四張的最高屬性）→ 序章打完 → 一路打到第 9 位。
+//        V7RUN_FRESH_MODE=direct＝舊的走法（直接開打、不看教學）；V7RUN_FRESH_TO＝走到第幾位（預設 9）；V7RUN_FRESH_SEEDS＝這一趟的種子（陣亡換下一個，最多三個）。
 //        店主 12-10（dev/v7/ui/FEEDBACK-1.md 一）起：這一趟開局就有 v7 快照（十一條）；序章那一場照舊規則、舊畫面（對決沒有快照、整頁沒有 v7 開頭的 class）；
 //        序章打完（run.prologue 不再是 pending）＝同一趟接著就是 v7：第 1 位起每一場都有 .dl.v7 與色背，照 v7 那幾趟同一套檢查（色背數、詞、休息、audit）。
 //   R0s（有給 V7RUN_SAVE 才跑）：改版前的程式存下來的檔（對決打到一半；{ seed, pos, n, json }）塞進 localStorage，不帶 &v7=0，標題按「繼續」→ 同一場同一手、打完再打兩位，一樣沒有 v7 的東西。
-// 環境變數：V7RUN_N（每個尺寸走幾趟 v7，預設 2）、V7RUN_TO（v7 打到第幾位，預設 8）、V7RUN_OLD_TO（舊規則走到第幾位，預設 6）、V7RUN_ONLY=v7｜old｜fresh｜save｜die、
+// 環境變數：V7RUN_N（每個尺寸走幾趟 v7，預設 2）、V7RUN_TO（v7 打到第幾位，預設 8）、V7RUN_OLD_TO（舊規則走到第幾位，預設 6）、V7RUN_ONLY=v7｜old｜fresh｜save｜die｜R1｜R2（只走那一趟）、V7RUN_LOG=1（走到哪印到哪）、
 //   V7RUN_SEEDS（逗號分開，v7 那幾趟依序用；陣亡就換下一個）、V7RUN_SHOT=<資料夾>（每個站點存一張圖）、V7RUN_SIG／V7RUN_REF（見上）、V7RUN_SAVE=<檔>（見 R0s）、V7RUN_POL（出牌用哪支策略，預設 v7reader；舊規則固定 thoughtful）
 import fs from 'fs';
 import path from 'path';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, seedRun, openTitle, tapAt, passLoot, lootReady, tapReady, tapHot, clearStall, screen, prologueToDuel, tapSay } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, seedRun, openTitle, tapAt, passLoot, lootReady, tapReady, tapHot, clearStall, screen, prologueToDuel, tapSay, walkTutorial } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const N = Math.max(0, +(process.env.V7RUN_N || 2)), TO = +(process.env.V7RUN_TO || 8), OLD_TO = +(process.env.V7RUN_OLD_TO || 6);
 const ONLY = process.env.V7RUN_ONLY || '';
-const SEEDS = (process.env.V7RUN_SEEDS || '20261207,20261220,20261233,20261210,20261235,20261211').split(',').filter(Boolean);   // 用引擎照這支腳本的打法模擬過：這幾個種子比較走得到第 9 位（陣亡照樣換下一個）
+const SEEDS = (process.env.V7RUN_SEEDS || '20261207,20261298,20261327,20261295,20261305,20261309').split(',').filter(Boolean);   // 用引擎照這支腳本的打法模擬過、再真的走過：這幾個種子走得到第 9 位（陣亡照樣換下一個）。12-10 重挑：老闆送的四張換了、他剛拿的那張蓋著之後，原本後面那幾個都在第 6–8 位陣亡。每個尺寸都從第 1 個種子起（兩個尺寸走同一趟，好比對）
 const SHOT = process.env.V7RUN_SHOT || '', SIG_OUT = process.env.V7RUN_SIG || '', SIG_REF = process.env.V7RUN_REF || '';
 const POL = process.env.V7RUN_POL || 'v7reader';
 const SAYWAIT = '.ds-say.owner.wait, .lb-toast.tapx';   // 老闆等玩家點的那一句（12-10 回饋六）
 const SAVE = process.env.V7RUN_SAVE || '';
 const DIE = process.env.V7RUN_DIE !== '0';
-const FRESH = process.env.V7RUN_FRESH !== '0', FRESH_TO = +(process.env.V7RUN_FRESH_TO || 2);
+const FRESH = process.env.V7RUN_FRESH !== '0', FRESH_TO = +(process.env.V7RUN_FRESH_TO || 9);
+const FRESH_TUT = process.env.V7RUN_FRESH_MODE !== 'direct';          // 12-10 驗證二：新帳號那一趟照店主的走法＝開頭旁白 → 猜中 → 看向老闆（教學）；'direct'＝舊的「直接開打」
+// 新帳號那一趟的種子（今晚放哪一派照種子：hall、pearl、heresy、hall…）：用引擎照這支腳本的打法模擬過、前兩個真的走過（390×664 用 20261233＝hall、375×548 用 20261210＝pearl，都走到第 10 位）。390 從第 1 個起、375 從第 2 個起（兩個尺寸走不同派的教學）
+const FRESH_SEEDS = (process.env.V7RUN_FRESH_SEEDS || '20261233,20261210,20261271,20261243,20261295,20261305').split(',').filter(Boolean);
 const C = (page, f, a) => page.evaluate(f, a);
 const J = x => JSON.stringify(x);
+const dbg = (...a) => { if (process.env.V7RUN_LOG) console.log('      ·', new Date().toISOString().slice(11, 19), ...a); };   // V7RUN_LOG=1：走到哪印到哪（卡住時看）
 const REL = ['boost_c', 'dustcover', 'monitor'];                       // 上一趟留下的三件（帶一件面板要問）
 const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest'];
 const SEEN_MOST = Object.assign({ night: true, apexPick: false, lineup: false, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, encore: true, v7backs: false },
@@ -112,7 +119,7 @@ const V7CLS = () => [...document.querySelectorAll('*')].filter(e => e.classList 
 // o：{ tag, size, w, h, seed, v7（true＝v7 的新局；false＝舊規則 ?v7=0）, fast, seen, to, luPanel（上場列走「換」面板）, pol }
 async function walk(browser, o) {
   const { ctx, page } = await newPage(browser, o.w, o.h);
-  const q = Q(o.v7 || o.save || o.fresh ? '' : '&v7=0', o.seed);                // 不帶 ?fast=1：它會強制「揭曉後自動換手」；要快用存檔的 fastAnim（o.fast）。o.save（改版前存下的檔）＝連 &v7=0 都不帶
+  const q = Q(o.fresh ? (FRESH_TUT ? '&intro=1' : '') : o.v7 || o.save ? '' : '&v7=0', o.seed);                // 不帶 ?fast=1：它會強制「揭曉後自動換手」；要快用存檔的 fastAnim（o.fast）。o.save（改版前存下的檔）＝連 &v7=0 都不帶
   const R = { ok: false, why: '', issues: [], sigs: [], cx: {}, hands: 0, duels: 0, holds: 0, restTaps: 0, restSeen: 0, backsChecked: 0, order: [], carry: null, lu: [], bought: [], loot: [], maxPos: 0, shots: 0, tips: 0, ace: 0, wordsSeen: {}, died: false, v7cls: 0, t0: Date.now() };
   const issue = (where, what) => { if (R.issues.length < 40) R.issues.push(where + '：' + what); };
   const where = async () => C(page, () => { const r = window.__lab && window.__lab.run, d = window.__lab && window.__lab.rawDuel && window.__lab.rawDuel(); return '第 ' + (r ? r.pos : '?') + ' 位' + (d && !d.over ? '第 ' + d.n + ' 手' : ''); }).catch(() => '?');
@@ -141,12 +148,98 @@ async function walk(browser, o) {
     if (o.fresh) {
       // ---- 新帳號（沒有存檔）：推門 → 猜歌、挑王牌、收下、特價箱（這一段用 e2e-lib 的 prologueToDuel，「直接開打」）→ 序章那一場；之後照常真的點 ----
       await openTitle(page, q);
+      // 收集器（抄 e2e-v7 V19）：對白框念過的每一句（逐句最後的樣子）、出現過的吐司
+      const K = await C(page, () => {
+        const E = window.DipLabEngine, Kc = window.DipLabContent, T = ['hall', 'pearl', 'heresy'], seed = new URLSearchParams(location.search).get('seed');
+        const g = window.__g = { lines: [], toasts: [] }, seenT = new Set();
+        new MutationObserver(() => {
+          document.querySelectorAll('.lb-toast').forEach(t => { if (!seenT.has(t)) { seenT.add(t); g.toasts.push(t.textContent); } });
+          const tx = document.querySelector('.lb-dq .tx'), s = tx ? tx.textContent : '';
+          if (s) { const L = g.lines, last = L[L.length - 1]; if (last != null && s.startsWith(last)) L[L.length - 1] = s; else if (last == null || !last.startsWith(s)) L.push(s); }
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+        const n = E.guessBonusOf(Kc);
+        return { tier: T[E.fnv1a32(seed + '#tonight') % 3], start: Kc.economy.start, bonus: n, line: (Kc.script.prologue.find(b => b.id === 'O8g') || {}).text || '', toast: Kc.guessBonus ? Kc.guessBonus.toast.replace('{n}', E.moneyText(n)) : '',
+          T3: ((Kc.tutorial.intro && Kc.tutorial.intro.lines) || []).filter(l => /^T[345]$/.test(l.id)).map(l => [l.id, l.text]), gifts: Kc.gifts, expect: Kc.tutorial.expect };
+      });
       await station('標題', { sig: false });
       if (!(await tapReady(page, '[data-a=push]', 8000))) throw new Error('標題的推門點不到');
+      if (FRESH_TUT) {
+        const T = R.tut = { tier: K.tier, intro: [], held: {}, lines: [] };
+        // (a) 開頭黑幕旁白（&intro=1）：▼ 亮了不點＝4 秒後還是同一句；點一下才下一句；捏人按「先隨便」
+        for (const t0 = Date.now(); Date.now() - t0 < 60000;) {
+          const v = await C(page, () => { const v = document.querySelector('.lb-intro'); return v ? { id: v.getAttribute('data-line'), on: !!v.querySelector('.nx.on'), edit: v.classList.contains('edit'), skip: !!document.querySelector('.lb-intro .ce-skip') } : null; });
+          if (!v) { if (T.intro.length || Date.now() - t0 > 8000) break; await sleep(150); continue; }
+          if (v.edit) { if (v.skip && !T.skip) { await sleep(900); if (await tapReady(page, '.lb-intro .ce-skip', 3000)) T.skip = true; } await sleep(300); continue; }
+          if (v.on && !T.intro.includes(v.id)) {
+            if (!T.intro.length) { await sleep(4000); const v2 = await C(page, () => { const v = document.querySelector('.lb-intro'); return v ? { id: v.getAttribute('data-line'), on: !!v.querySelector('.nx.on') } : null; }); T.held.intro = !!v2 && v2.id === v.id && v2.on; await station('開頭旁白', { sig: false }); }
+            T.intro.push(v.id); await page.touchscreen.tap(o.w / 2, o.h * 0.75);
+          }
+          await sleep(200);
+        }
+        dbg(o.tag, o.size, '開頭旁白', J(T.intro), T.skip, J(T.held));
+        if (!T.intro.length) issue('開頭旁白', '新帳號帶 &intro=1 沒有演開頭旁白');
+        else if (!T.held.intro) issue('開頭旁白', '▼ 亮了不點，4 秒後自己換句了（店主：不要自動跳對話）');
+        // (b) 劇本對白框：第一句 ▼ 亮了不點＝4 秒後還是同一句
+        const dq0 = await page.waitForFunction(() => { const n = document.querySelector('.lb-dq .nx.on:not(.choice)'); return n && window.__lab.screen() === 'scene' ? (document.querySelector('.lb-dq .tx') || {}).textContent || '' : false; }, null, { timeout: 25000 }).then(h => h.jsonValue(), () => null);
+        if (dq0) { await sleep(4000); const dq1 = await C(page, () => ({ tx: (document.querySelector('.lb-dq .tx') || {}).textContent || '', on: !!document.querySelector('.lb-dq .nx.on:not(.choice)') })); T.held.dq = dq1.tx === dq0 && dq1.on; if (!T.held.dq) issue('序章對白', '▼ 亮了不點，4 秒後自己換句了：「' + dq0.slice(0, 16) + '」→「' + dq1.tx.slice(0, 16) + '」'); }
+        else issue('序章對白', '等不到第一句的 ▼');
+        dbg(o.tag, '對白第一句', dq0 && dq0.slice(0, 20), J(T.held));
+        // (c) 猜中今晚那一張、看向老闆（教學）→ 唱盤前老闆那六句：逐句記字與上色；T3 不點 3 秒還在
+        if (!(await prologueToDuel(page, 'tut', K.tier, { until: 'tutintro' }))) throw new Error('序章沒有走到唱盤前（教學那條路）');
+        dbg(o.tag, '到唱盤前');
+        const introNow = () => C(page, () => { const s = document.querySelector('.lb-sheet.tutintro'); if (!s) return null; const tx = s.querySelector('.say .tx'); return { id: s.getAttribute('data-line'), text: tx.textContent, on: !!s.querySelector('.say .nx.on, .say.on .nx') || true, words: [...tx.querySelectorAll('b')].map(b => [b.textContent, b.className]) }; });
+        for (let k = 0, lastId = null; k < 40; k++) {
+          await sleep(400);
+          const I = await introNow(); if (!I) break;
+          if (I.id !== lastId) {
+            lastId = I.id; T.lines.push([I.id, I.text, I.words.map(x => x.join('＝')).join('、')]);
+            if (I.id === 'T3') { await sleep(3000); const I2 = await introNow(); T.held.T3 = !!I2 && I2.id === 'T3' && I2.text === I.text; if (!T.held.T3) issue('唱盤前', 'T3 不點 3 秒就換句了'); await station('唱盤前 T3', { sig: false }); }
+          }
+          await C(page, () => { const b = document.querySelector('.lb-sheet.tutintro .say'); if (b) b.click(); });
+        }
+        for (const [id, text] of K.T3) { const got = T.lines.find(l => l[0] === id); if (!got || got[1] !== text) issue('唱盤前', id + ' 的字不是 content 那一句：' + J(got)); else if (got[2].split('、').length !== 2) issue('唱盤前', id + ' 沒有兩個上色的屬性詞：' + got[2]); }
+        if (!(await prologueToDuel(page, 'tut', K.tier))) throw new Error('序章沒有進到對決（教學那條路）');
+        dbg(o.tag, '進教學那一場', J(T.lines.map(l => l[0])));
+        // (d) 猜中有賞：那一句緊接在「……你眼光真不錯。」後面念一次、吐司一次、這一趟開局多 bonus
+        const G = await C(page, () => { const r = window.__lab.run, g = window.__g; return { money: r.money, guess: 'guess' in r ? r.guess : null, lines: g.lines.slice(), toasts: g.toasts.slice(), ace: r.ace }; });
+        const iR = G.lines.findIndex(x => /眼光真不錯/.test(x)), iG = G.lines.indexOf(K.line);
+        T.guess = { money: G.money, guess: G.guess, line: G.lines.filter(x => x === K.line).length, toast: G.toasts.filter(x => x === K.toast).length, after: iR >= 0 && iG === iR + 1 };
+        if (!(K.bonus > 0 && G.money === K.start + K.bonus && G.guess === K.bonus && T.guess.line === 1 && T.guess.toast === 1 && T.guess.after)) issue('猜中有賞', J(T.guess) + '（要：開局 ' + (K.start + K.bonus) + '、「' + K.line + '」緊接在眼光真不錯後面一次、吐司「' + K.toast + '」一次）');
+        if (G.ace !== K.tier) issue('序章', '王牌不是今晚那一派 ' + G.ace + ' ≠ ' + K.tier);
+      } else
       if (!(await prologueToDuel(page, 'direct'))) throw new Error('序章沒有進到對決');
       R.resumed = await C(page, () => { const r = window.__lab.run, d = window.__lab.rawDuel && window.__lab.rawDuel(); return r ? { scr: window.__lab.screen(), pos: r.pos, prologue: r.prologue, v7: !!r.v7, rules: r.v7 ? Object.keys(r.v7.rules).filter(k => r.v7.rules[k]).length : 0, dv7: !!(d && d.v7), cls: (document.querySelector('.dl') || {}).className || '', runNo: r.runNo } : null; });
       if (!R.resumed || !R.resumed.v7 || R.resumed.rules !== 11) issue('序章', '新帳號的第一趟開局就要有 v7 快照（十一條）：' + J(R.resumed));
       if (R.resumed && (R.resumed.dv7 || /(^|\s)v7r?(\s|$)/.test(R.resumed.cls || ''))) issue('序章', '序章那一場要是舊規則、舊畫面（對決不該有快照、.dl 不該有 v7）：' + J(R.resumed));
+      if (FRESH_TUT) {
+        // (e) 教學那一場照手指走完六手（e2e-lib walkTutorial）：每一手＝C.tutorial.expect、丟的那張是老闆送的四張而且出的是它最高的屬性（可並列；店主 12-10 回饋二）、整場沒有 v7 的 class
+        await station('序章 教學開場');
+        await C(page, () => { window.__tutRows = []; window.__tutIv = setInterval(() => { try { const x = window.DipLabDuel.debug(); if (!x || !x.hands || x.hands.length < window.__tutRows.length) return;
+          window.__tutRows = x.hands.map(h => h.evs.find(e => e.t === 'clash')).filter(Boolean).map(c => ({ n: c.n, pId: c.pCard && c.pCard.id, pAttr: c.pAttr, ace: !!c.ace, ps: c.pCard ? [c.pCard.c, c.pCard.o, c.pCard.h] : [], eId: c.eCard && c.eCard.id, eAttr: c.eAttr, es: c.eCard ? [c.eCard.c, c.eCard.o, c.eCard.h] : [], kind: c.kind, toE: c.toE, toP: c.toP })); } catch (e) {} }, 150); });
+        const W = await walkTutorial(page, o.w, o.h, 'plain');
+        R.duels++;
+        dbg(o.tag, '教學走完', J(W.hands && W.hands.map(x => x.kind)), W.learned && W.learned.length);
+        const T = R.tut, ex = K.expect[K.tier] || [], gifts = K.gifts[K.tier] || [];
+        await sleep(400);
+        const rows = await C(page, () => { clearInterval(window.__tutIv); return window.__tutRows || []; }).catch(() => []);
+        const ix = { c: 0, o: 1, h: 2 };
+        T.hands = (W.hands || []).map(x => x.kind + (x.toE ? ' −' + x.toE : '') + (x.blocked ? '（' + x.blocked + '）' : ''));
+        T.plays = rows.map(r => (r.ace ? '王牌' : r.pId) + '＝' + r.pAttr + (r.ace ? '' : r.ps[ix[r.pAttr]]) + (r.ace ? '' : '／' + r.ps.join('')));
+        T.learned = (W.learned || []).length;
+        if ((W.hands || []).length !== 6) issue('教學', '沒有打滿六手：' + J(W.hands));
+        (W.hands || []).forEach((x, i) => { const e = ex[i] || {}; if (x.kind !== e.kind || (e.toE != null && x.toE !== e.toE) || (e.blocked && x.blocked !== e.blocked)) issue('教學第 ' + (i + 1) + ' 手', '結果 ' + J(x) + ' ≠ expect ' + J(e)); });
+        rows.forEach(r => {
+          if (r.es.some(v => v == null) || r.es[ix[r.eAttr]] !== Math.max(...r.es)) issue('教學第 ' + r.n + ' 手', '他出的不是那張最高的屬性：' + r.eId + ' ' + r.eAttr + ' ' + J(r.es));
+          if (r.ace) return;
+          if (r.n === 5) { T.h5 = r.pId + '＝' + r.pAttr + r.ps[ix[r.pAttr]] + '／' + r.ps.join('') + (r.ps[ix[r.pAttr]] === Math.max(...r.ps) ? '' : '（不是最高）'); return; }                                   // 第 5 手（剋不動）照舊拿特價箱那張的冷門；第 6 手是王牌
+          if (!gifts.includes(r.pId)) issue('教學第 ' + r.n + ' 手', '丟的不是老闆送的四張：' + r.pId);
+          if (r.ps.some(v => v == null) || r.ps[ix[r.pAttr]] !== Math.max(...r.ps)) issue('教學第 ' + r.n + ' 手', '出的不是那張最高的屬性：' + r.pId + ' ' + r.pAttr + ' ' + J(r.ps));
+        });
+        if (rows.length !== 6) issue('教學', '這一場的紀錄不是六手（' + rows.length + ' 手）');
+        if (W.log && W.log.length) issue('教學', '手指的位置不對：' + J(W.log).slice(0, 200));
+        if (T.learned < 6) issue('教學', '學會的規則只有 ' + T.learned + ' 條');
+        await afterDuel(0);
+      }
     } else if (o.save) {
       // ---- 改版前存下的檔（對決打到一半）：塞進 localStorage、標題按「繼續」----
       await openTitle(page, q);
@@ -243,6 +336,7 @@ async function walk(browser, o) {
         const pv = await C(page, () => { const r = window.__lab.run; return r ? { pro: r.prologue, v7: !!r.v7 } : null; }).catch(() => null);
         if (pv && pv.v7 && pv.pro !== 'pending') { o.v7 = true; R.flip = { pos: st.pos, scr: st.scr, duels: R.duels, v7cls: R.v7cls }; }
       }
+      if (st.pos !== R.maxPos || st.scr !== (R.last || {}).scr) dbg(o.tag, o.size, '第', st.pos, '位', st.scr, st.pend || '', st.sheet.slice(0, 30), 'hp', st.hp, '問題', R.issues.length);
       R.maxPos = Math.max(R.maxPos, st.pos); R.last = st;
       if (st.pos > o.to && st.scr === 'night' && !st.pend) { R.ok = true; break; }
       if (st.arming) { await sleep(150); continue; }
@@ -376,6 +470,8 @@ async function walk(browser, o) {
           window.__vr = window.__vr && window.__vr.d === d ? window.__vr : { d, R: E.makeRng(E.fnv1a32('v7run|' + d.e.hkey)), mem: {} };
           const act = (E.policies[pol] || E.policies.thoughtful)(d, window.__vr.R, window.__vr.mem, Ct);
           return { n: v.n, a1: !!(d.v7 && d.v7.rules && d.v7.rules.a1), hasV7: !!d.v7, cls: root.className, eHand: d.e.hand.filter(Boolean).length, eBacks: Array.isArray(v.eBacks) ? v.eBacks.length : null,
+            hideOn: !!(d.v7 && d.v7.backs && d.v7.backs.hide === 1), hidView: Array.isArray(v.eBacks) ? v.eBacks.filter(b => b && b.hid).length : 0, hidKeys: Array.isArray(v.eBacks) ? v.eBacks.filter(b => b && b.hid).map(b => Object.keys(b).join(',')).join('|') : '',
+            hidDom: [...document.querySelectorAll('.dl .slot.e .v7bk .bk.hid')].map(e => ({ a: e.dataset.a || '', cls: e.className, tx: e.textContent.trim() })),
             bk: document.querySelectorAll('.dl .slot.e .v7bk .bk[data-k]').length, none: document.querySelectorAll('.dl .slot.e .v7bk .bk.none').length, bkEl: !!document.querySelector('.dl .v7bk'),
             rest: Array.isArray(v.rest) ? v.rest.slice() : null, restN: v.restN || null, tiles, legal, act, handIds: d.p.hand.map(c => (c ? c.id : null)), logN: d.log.length, hp: [d.p.hp, d.e.hp], seal: v.eSeal || null, canApex: !!(E.canApex && E.canApex(d)), aceUsed: !!d.p.aceUsed, pile: (document.querySelector('.dl-e .pile small') || {}).textContent || '' };
         }, o.v7 ? o.pol : 'thoughtful');
@@ -390,6 +486,14 @@ async function walk(browser, o) {
           const want = Math.min(3, pre.eHand);
           if (pre.bk !== want || pre.eBacks !== want || pre.none !== 3 - want) issue(W, `色背 ${pre.bk} 張（空位 ${pre.none}、view ${pre.eBacks}）≠ 他手上 ${pre.eHand} 張`);
           R.backsChecked++;
+          // 蓋一張（12-10 回饋七）：畫面蓋著的格數＝view 的（0 或 1）；那一格只有 {hid:true}、DOM 上沒有屬性（data-a、屬性色的 class、屬性名）；每一場第 1 手一定有一張蓋著
+          if (pre.hideOn) {
+            if (pre.hidDom.length !== pre.hidView || pre.hidView > 1) issue(W, `蓋著的色背 畫面 ${pre.hidDom.length} 格 ≠ view ${pre.hidView} 格`);
+            if (pre.hidView && pre.hidKeys !== 'hid') issue(W, 'view 蓋著那一格多了別的鍵：' + pre.hidKeys);
+            for (const x of pre.hidDom) if (x.a || /(^|\s)(c|o|h|ace|seal)(\s|$)/.test(x.cls) || /經典|冷門|硬蕊|王牌/.test(x.tx)) issue(W, '蓋著那一格看得出顏色：' + J(x));
+            if (pre.n === 1 && pre.hidView !== 1) issue(W, '第 1 手沒有蓋著的那一張');
+            if (pre.hidView) R.hidSeen = (R.hidSeen || 0) + 1; else R.hidNone = (R.hidNone || 0) + 1;
+          } else if (pre.hidDom.length || pre.hidView) issue(W, '這一趟沒有開蓋一張，卻有蓋著的色背');
           if (pos >= 6 && !pre.rest) issue(W, '第 6 位起應該有休息表');
           if (pos <= 5 && pre.rest) issue(W, '第 1–5 位不該有休息表');
         } else {
@@ -428,8 +532,9 @@ async function walk(browser, o) {
         if (!opened) { issue(W, '點第 ' + key + ' 格沒有打開'); await sleep(500); await tapAt(page, 'dt:card-' + key).catch(() => {}); await sleep(600); }
         await sleep(350);
         if (o.v7) {                                                     // 打開一張牌：每張色背底下都有詞（沒被封、不是空位）
-          const wd = await C(page, () => [...document.querySelectorAll('.dl .slot.e .v7bk .bk[data-k]')].map(e => ({ a: e.dataset.a, seal: e.classList.contains('seal'), w: (e.querySelector('.wd') || {}).textContent || '', cls: (e.querySelector('.wd') || {}).className || '' })));
-          for (const x of wd) { if (!x.w.trim()) issue(W, '打開一張牌，色背「' + x.a + '」底下沒有詞'); else R.wordsSeen[x.w.replace(/\d+/g, 'N')] = (R.wordsSeen[x.w.replace(/\d+/g, 'N')] || 0) + 1; }
+          const wd = await C(page, () => [...document.querySelectorAll('.dl .slot.e .v7bk .bk[data-k]')].map(e => ({ a: e.dataset.a, hid: e.classList.contains('hid'), seal: e.classList.contains('seal'), w: (e.querySelector('.wd') || {}).textContent || '', cls: (e.querySelector('.wd') || {}).className || '' })));
+          for (const x of wd) { if (x.hid && x.w.trim() !== '？') issue(W, '打開一張牌，蓋著那一欄底下不是「？」：「' + x.w + '」'); if (!x.hid && x.w.trim() === '？') issue(W, '亮著的色背「' + x.a + '」底下寫「？」');
+            if (!x.w.trim()) issue(W, '打開一張牌，色背「' + x.a + '」底下沒有詞'); else R.wordsSeen[x.w.replace(/\d+/g, 'N')] = (R.wordsSeen[x.w.replace(/\d+/g, 'N')] || 0) + 1; }
         }
         await station('打開一張牌');
         // 丟：點那個屬性
@@ -463,7 +568,10 @@ async function walk(browser, o) {
         const done = await C(page, () => { const d = window.__lab.rawDuel(); return !d || !!d.over || window.__lab.screen() !== 'duel'; });
         if (done) break;
       }
-      // 打完：大章 → 領獎（或陣亡）
+      await afterDuel(pos);
+    }
+    // 打完：大章 → 領獎（或陣亡）
+    async function afterDuel(pos) {
       await station('對決 結束', { noAudit: true });
       for (const t0 = Date.now(); Date.now() - t0 < 40000;) {              // 大章 →（會升級）升級章停住等點 → 領獎／陣亡
         const s2 = await C(page, () => ({ scr: window.__lab.screen(), lv: !!document.querySelector('.lb-lvch:not(.out)'), wait: !!(window.DipLabDuel && window.DipLabDuel.api() && window.DipLabDuel.api().waiting()) }));
@@ -483,7 +591,7 @@ async function walk(browser, o) {
   return R;
 }
 
-const sumTxt = R => `走到第 ${R.maxPos} 位、${R.duels} 場 ${R.hands} 手、揭曉停住 ${R.holds} 次、色背逐手檢查 ${R.backsChecked} 次、有牌休息的手 ${R.restSeen}（真的點休息中的牌 ${R.restTaps} 次）、王牌發動 ${R.ace} 次、小提示 ${R.tips} 次（點掉 ${R.tipTaps || 0}）、老闆等點的句子點掉 ${R.sayTaps || 0} 次、開場對白點 ${R.dqTaps || 0} 下；`
+const sumTxt = R => `走到第 ${R.maxPos} 位、${R.duels} 場 ${R.hands} 手、揭曉停住 ${R.holds} 次、色背逐手檢查 ${R.backsChecked} 次（有一張蓋著 ${R.hidSeen || 0} 手、沒有蓋著的 ${R.hidNone || 0} 手）、有牌休息的手 ${R.restSeen}（真的點休息中的牌 ${R.restTaps} 次）、王牌發動 ${R.ace} 次、小提示 ${R.tips} 次（點掉 ${R.tipTaps || 0}）、老闆等點的句子點掉 ${R.sayTaps || 0} 次、開場對白點 ${R.dqTaps || 0} 下；`
   + `開局面板 ${J(R.order)}；帶一件 ${R.carry ? R.carry.pick + '（三選一 ' + J(R.carry.rows) + '；身上 ' + J(R.carry.run) + '）' : '沒有'}；上場 ${J(R.lu)}；買 ${J(R.bought)}；領獎 ${J(R.loot.map(l => l.pos + ':' + l.mode + (l.picked ? '✓' : '')))}；`
   + `色背的詞 ${J(R.wordsSeen)}；結果框壓縮 ${J(R.cx)}；console／pageerror ${R.errN}${R.errN ? ' ' + J(R.errs) : ''}；問題 ${R.issues.length}${R.issues.length ? '：' + R.issues.slice(0, 8).join('｜') : ''}；${Math.round(R.ms / 1000)} 秒${R.why ? '；' + R.why : ''}`;
 
@@ -493,8 +601,10 @@ const SIGS = {};
 let seedAt = 0;
 for (const [w, h] of SIZES) {
   const size = `${w}x${h}`;
+  seedAt = 0;
   if (ONLY !== 'old' && ONLY !== 'save' && ONLY !== 'fresh' && ONLY !== 'die') for (let k = 0; k < N; k++) {
     const tag = 'R' + (k + 1);
+    if (/^R\d$/.test(ONLY) && ONLY !== tag) { seedAt++; continue; }           // V7RUN_ONLY=R2＝只走那一趟（種子的順位照舊）
     let R = null, tries = 0, seed = null;
     for (; tries < 3; tries++) {                                        // 陣亡（策略沒打贏）＝換下一個種子再走，最多三次；陣亡以外的問題照樣算
       seed = SEEDS[seedAt++ % SEEDS.length];
@@ -502,7 +612,7 @@ for (const [w, h] of SIZES) {
       if (!R.died || R.issues.length || R.errN) break;
       console.log(`      （${tag} [${size}] 種子 ${seed} 在第 ${R.maxPos} 位陣亡，換種子重走）`);
     }
-    const need = R.ok && R.maxPos > TO && R.carry && R.lu.some(x => x.pos === 6) && R.restSeen > 0 && R.restTaps > 0 && R.bought.some(b => b.what === 'relic' && b.has) && R.loot.length >= TO - 1 && R.holds >= R.hands - R.duels - 2;
+    const need = R.ok && R.maxPos > TO && R.carry && R.lu.some(x => x.pos === 6) && R.restSeen > 0 && R.restTaps > 0 && R.bought.some(b => b.what === 'relic' && b.has) && R.loot.length >= TO - 1 && R.holds >= R.hands - R.duels - 2 && R.hidSeen > 0;
     record(tag, size, !!need && !R.issues.length && !R.errN, `v7 新局（種子 ${seed}${tries ? '，第 ' + (tries + 1) + ' 次' : ''}；${k % 2 === 0 ? '加速、提示只留 v7 的' : '不加速、提示全部沒看過'}；上場列${k % 2 === 0 ? '點「換」開面板' : '直接按下一位'}）：` + sumTxt(R));
   }
   if (ONLY === 'die' || (!ONLY && DIE)) {                               // R3：v7 的新局亂打到陣亡 → 結算畫面（壞字、錯誤、排版）
@@ -510,7 +620,7 @@ for (const [w, h] of SIZES) {
     record('R3', size, R.died && R.endScr === 'end' && !R.issues.length && !R.errN && R.duels > 0 && !!R.carry,
       `v7 新局亂打（random）到陣亡：結算畫面 ${R.endScr || '沒到'}；` + sumTxt(R));
   }
-  if (ONLY !== 'v7' && ONLY !== 'die') {
+  if (ONLY !== 'v7' && ONLY !== 'die' && !/^R\d$/.test(ONLY)) {
     const seed = SEEDS[0];
     if (ONLY !== 'save' && ONLY !== 'fresh') {
     const R = await walk(browser, { tag: 'R0', size, w, h, seed, v7: false, fast: true, seen: SEEN_MOST, to: OLD_TO, luPanel: false, pol: 'thoughtful' });
@@ -534,11 +644,20 @@ for (const [w, h] of SIZES) {
     record('R0', size, R.ok && !R.issues.length && !R.errN && R.v7cls === 0 && refOk, `舊規則 ?v7=0（種子 ${seed}）走到第 ${OLD_TO} 位：v7 的 class 出現 ${R.v7cls} 次、${R.sigs.length} 個站點` + refTxt + '；' + sumTxt(R));
     }
     if (ONLY === 'fresh' || (!ONLY && FRESH)) {                         // R0n：新帳號的第一趟（序章那一趟）＝序章那一場舊規則、舊畫面；打完進第 1 位就是 v7（店主 12-10）
-      const Rn = await walk(browser, { tag: 'R0n', size, w, h, seed, v7: false, fresh: true, fast: false, seen: null, to: FRESH_TO, luPanel: false, pol: 'thoughtful' });
-      const rr = Rn.resumed || {}, fl = Rn.flip || null;
-      // 序章那一場：run 有快照（十一條）、對決沒有、.dl 沒有 v7；換成 v7 的那一刻＝序章那一場打完之後（已經打了 1 場）、之前一個 v7 的 class 都沒出現過；之後至少再打一場 v7 的（第 1 位）
-      record('R0n', size, Rn.ok && !Rn.issues.length && !Rn.errN && Rn.v7cls === 0 && rr.prologue === 'pending' && rr.v7 === true && rr.rules === 11 && !rr.dv7 && !!fl && fl.duels === 1 && fl.v7cls === 0 && Rn.duels >= 2 && Rn.backsChecked > 0,
-        `新帳號（沒有存檔、不帶 &v7=0）：序章那一場＋走完第 ${FRESH_TO} 位：序章開打時 ${J(rr)}（這一趟有快照、那一場沒有）；序章那一場打完才換成 v7 的檢查 ${J(fl)}；序章那一段 v7 的 class 出現 ${Rn.v7cls} 次；之後色背對了 ${Rn.backsChecked} 手；` + sumTxt(Rn));
+      // 12-10 驗證二：照店主的走法＝開頭旁白 → 猜中今晚那一張 → 看向老闆（教學，老闆送的新四張）→ 序章打完 → 第 1 位就是 v7（有一張蓋著）→ 一路打到第 FRESH_TO 位。陣亡＝換下一個種子，最多三次
+      let Rn = null, fseed = null, ftries = 0;
+      for (let at = SIZES.findIndex(x => x[0] === w && x[1] === h); ftries < 3; ftries++, at++) {
+        fseed = FRESH_TUT ? FRESH_SEEDS[at % FRESH_SEEDS.length] : seed;
+        Rn = await walk(browser, { tag: 'R0n', size, w, h, seed: fseed, v7: false, fresh: true, fast: false, seen: null, to: FRESH_TO, luPanel: false, pol: POL });
+        if (!Rn.died || Rn.issues.length || Rn.errN) break;
+        console.log(`      （R0n [${size}] 種子 ${fseed} 在第 ${Rn.maxPos} 位陣亡，換種子重走）`);
+      }
+      const rr = Rn.resumed || {}, fl = Rn.flip || null, tt = Rn.tut || null;
+      const tutOk = !FRESH_TUT || (!!tt && tt.intro.length >= 1 && tt.held.intro && tt.held.dq && tt.held.T3 && tt.lines.length === 6 && (tt.hands || []).length === 6 && tt.learned >= 6 && !!tt.guess && tt.guess.line === 1 && tt.guess.toast === 1);
+      // 序章那一場：run 有快照（十一條）、對決沒有、.dl 沒有 v7；換成 v7 的那一刻＝序章那一場打完之後（已經打了 1 場）、之前一個 v7 的 class 都沒出現過；之後一路打到第 FRESH_TO 位、每一場第 1 手都有一張蓋著
+      record('R0n', size, Rn.ok && !Rn.issues.length && !Rn.errN && Rn.v7cls === 0 && rr.prologue === 'pending' && rr.v7 === true && rr.rules === 11 && !rr.dv7 && !!fl && fl.duels === 1 && fl.v7cls === 0 && Rn.duels >= 2 && Rn.backsChecked > 0 && Rn.maxPos > FRESH_TO && Rn.hidSeen > 0 && tutOk,
+        `新帳號（沒有存檔、不帶 &v7=0；種子 ${fseed}${ftries ? '，第 ' + (ftries + 1) + ' 次' : ''}）：${FRESH_TUT ? '開頭旁白 → 猜中 → 教學' : '直接開打'}＋走完第 ${FRESH_TO} 位：序章開打時 ${J(rr)}（這一趟有快照、那一場沒有）；序章那一場打完才換成 v7 的檢查 ${J(fl)}；序章那一段 v7 的 class 出現 ${Rn.v7cls} 次；之後色背對了 ${Rn.backsChecked} 手；`
+        + (tt ? `今晚 ${tt.tier}；開頭旁白 ${J(tt.intro)}${tt.skip ? '＋先隨便' : ''}；不點就不走 ${J(tt.held)}；唱盤前 ${J(tt.lines.filter(l => /^T[345]$/.test(l[0])))}；猜中 ${J(tt.guess)}；教學六手 ${J(tt.hands)}、出的牌 ${J(tt.plays)}、第 5 手 ${tt.h5 || '?'}、學會 ${tt.learned} 條；` : '') + sumTxt(Rn));
     }
     if (SAVE && fs.existsSync(SAVE)) {                                  // R0s：改版前的程式存下的檔（對決打到一半），不帶 &v7=0 在現在的程式接著走
       const sv = JSON.parse(fs.readFileSync(SAVE, 'utf8'));
