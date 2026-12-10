@@ -10,9 +10,9 @@
 - [x] 二-1　`C.gifts`／`TUT_HANDS`／`C.tutorial.expect` 改成每一手出最高軸；`check-content` 加規則；三張新禮物補老闆介紹句（`pitches.json` → `cards.js`）
 - [x] 二-2　新的 T8（`sim.mjs --t8base`＋`t8.sh`）；`build/NOTES.md` 最後一節
 - [x] 二-3　`tutorial.test`（505,196 過）、`check-content`、`check-covers`、`lint-copy` 過
-- [ ] 二-4　`engine.test`
-- [ ] 一　新帳號序章那一趟帶 v7 快照（`createRun` 給 `v7Prologue`、`v7r` 在序章進行中回 false）；`V19`、`R0n`
-- [ ] 五　猜中 +$500（`C.guessBonus`、引擎入口、老闆那一句、吐司、測試）
+- [x] 二-4　`engine.test`（3,078,115 過、0 沒過）
+- [x] 一　新帳號序章那一趟帶 v7 快照（`createRun` 給 `v7Prologue`、`v7r` 在序章進行中回 false）；`V19`、`R0n`（兩個尺寸都過）
+- [x] 五　猜中 +$500（`C.guessBonus`、引擎入口、老闆那一句、吐司、測試）
 - [ ] 全部既有 e2e 兩個尺寸
 - [ ] 截圖
 
@@ -42,6 +42,25 @@ FEEDBACK 定的三張新卡各撞到一條既有的檢查：
 
 **A6　T8 換回去的只有 `C.gifts` 與 `C.tutorial`**（`sim.mjs --t8base`，不寫進 report）。驗過不是空轉：不給 `--t8base` 時 JSON 跟基準不同，給了相同（n=60、n=200）。
 
+**A7　「序章那一場進行中當成沒有快照」不只 `v7r`。** 畫面上讀快照的還有四個地方，一起加同一個判斷（`run.prologue !== 'pending'`）：`ui.js` 的 `v7RuleRun`（規則卡）、`relicOf`（配件名字與說明）、`econ.js` 的 `v7run`／`relicOf`、`cardinfo.js` 查王牌翻面那一段。不加的話序章那一場的規則卡會多出 v7 的那幾行、王牌資訊會寫翻面。引擎不用動：`fightSetup` 在序章不傳 v7，那一場的對決沒有快照。
+
+**A8　序章打完的領獎走 v7 的路，畫面與引擎一致（實測，`V19`）。** 打贏那一刻引擎就把 `run.prologue` 改成 `'done'`，所以領獎已經是 v7：
+- 掉的那張（Eminem）：`pending` 沒有 `kept`（戰利品保留星數只記非序章的場），收進包包是卡池原星。
+- 老闆送的三件（防塵套、黑膠唱針、洗碟水）：面板上的名字與說明＝`E.relicInfo(C, id, run.v7)`（洗碟水是 v7 的說明「同色沒輸，多扣他 3。」），跟引擎這一趟用的同一份。三件裡沒有加星的配件，主修只帶一件那條碰不到。
+- 第 1 位開打前的挑王牌面板照舊跳（v6 既有的，每份存檔一次）；身上只有一件配件，不跳帶一件面板。
+- 第 1 位：`.dl.v7`、他那格三張色背、老闆那句「封套寫什麼，他才出得了什麼。」出現一次，丟第一手收掉；第 2 位不再說。
+
+**A9　猜中有賞怎麼接的。**
+- 數字：`content.js` `C.guessBonus = { money: 500, toast: '猜中 +${n}' }`（`money` 設 0＝整件事不發生，那一句也不播）。
+- 引擎入口：`E.guessBonusOf(content)`、`E.newRun(content, { prologue: true, guessRight: true })` → `run.money += 500`、記 `run.guess = 500`。只有序章那一趟、只在開局加一次；沒猜中不加這一欄（run 逐字不變）；不取亂數。畫面不直接改 `run.money`。
+- 為什麼在開局加、不在老闆開口那一刻加：猜歌的時候這一趟還沒建（挑完王牌才 `createRun`）。老闆說那一句時出吐司，錢在幾句之後挑完王牌的那一刻進帳。
+- 劇本：`script.prologue` 在 `O8r` 後面加一步 `O8g`（`if: 'guessBonus'`、`bonus: 'guess'`）。旗標 `guessBonus`＝猜中而且 `money > 0`。吐司掛在逐句執行器新加的 `ctx.onBeat`（每一句開始前叫一次；只有序章用）。`O8r` 原句一個字沒動。
+- sim 不猜歌（不給 `guessRight`），v7 全關的 sim 不變（T8 過）。
+
+**A10　`engine.test` 的舊段落釘在 12-10 以前的禮物與課表**（`GIFT0`，跟 `ASOFF`／`V7OFF` 同一個做法）：#29–#35 的黃金雜湊是照舊禮物算的，重算等於丟掉對照。出貨的禮物另外在 #14 查（`check-content` 的新規則）。另外兩處跟著現況改：#47 的字（「丟過的唱片休息 {n} 手。」，RULINGS 22 改過字、測試沒跟上，開工前就是紅的）、#41 比的禮物改成那一段自己用的那一份。新增 #59（猜中有賞＋序章那一趟的快照）。
+
+**A11　既有 e2e 怎麼處理新帳號那一趟變成 v7。** 見下面「實測」的 e2e 那一段（哪幾支要改、改了什麼）。
+
 ### 新字（給店主看）
 
 | 鍵 | 句子 |
@@ -49,6 +68,8 @@ FEEDBACK 定的三張新卡各撞到一條既有的檢查：
 | `cards.js` 陳建年《大地》`pitch` | 「他白天是警察，下了班才寫歌。第一張就拿了金曲歌王，這是第二張。」 |
 | `cards.js` Ornette Coleman《This Is Our Music》`pitch` | 「封面四個人直直盯著你，唱片名字就是回答：這是我們的音樂。整張只有一首不是他寫的。」 |
 | `cards.js` Ryoji Ikeda《1000 Fragments》`pitch` | 「他的第一張。聲音切得很碎，拼不回一首歌，他就是要你聽那些碎片。」 |
+| `content.js` `C.script.prologue` `O8g`（老闆，只在猜中時，接在「……你眼光真不錯。」後面） | 「猜中的有賞。」 |
+| `content.js` `C.guessBonus.toast`（吐司） | 猜中 +${n}（畫面上是「猜中 +$500」） |
 
 ### 實測
 
