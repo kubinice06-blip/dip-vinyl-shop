@@ -758,9 +758,14 @@ async function lc10(browser, w, h, size) {
   }
   // (c) 她第一次進門：老闆說一次 expertIntro、她頭上閃星
   {
-    const { ctx, page } = await openNight(browser, w, h, { seed: { seen: { crowdIntro: true, expertIntro: false } }, settle: 2500 });
+    // v8.2 S3（dev/v8/build/MAIN.md 第三輪；NOTES-U6）：一位只講一則「第一次」的話（v8 的一趟）。這一項驗周姐那句本身：店內那幾則一般提示先記看過；
+    //   開店那一位「今天幫你留了一張」（一次開遊戲一次）先講了的話她那句會順延＝等它講完（沒有今日推薦就不等）、跳到下一位再讓她進門。順延本身由 e2e-v8 U30／U34 驗
+    const { ctx, page } = await openNight(browser, w, h, { seed: { seen: { crowdIntro: true, expertIntro: false, lotHint: true, lotAll: true, counterSell: true, aceSwap: true, unlockHint: true } }, settle: 2500 });
     try {
       await C(page, () => { const s = window.__lab.save.seen; delete s.expertIntro; });
+      const dn = await C(page, () => window.DipLabContent.shopLines.dailyNew);
+      for (let t = Date.now(); Date.now() - t < 6000;) { if (await C(page, d => [...document.querySelectorAll('.ds-say')].some(e => e.textContent.includes(d)), dn)) break; await sleep(200); }
+      await C(page, () => window.__lab.jump(window.__lab.run.pos + 1)); await waitScreen(page, 'night', 20000); await sleep(1200);
       await quiet(page);
       await C(page, () => window.__lab.crowd.spawn('zhoujie', 'c-world', { ms: 120000 }));
       let said = null, spark = false; const t0 = Date.now();

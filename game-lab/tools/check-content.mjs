@@ -1935,20 +1935,21 @@ export function v7Problems(C, E) {
 //   doc {mint 布林, max 1–3, price＝C.waveC.stall.fair.doctor.press（沿用重壓的價、不新增價格）}；
 //   ui：tag 三種籤名 2–3 字、fx 三句效果（代入數字後 ≤14 字、數字要跟 tag 對得上）、提示句 ≤20 字、其他字 ≤30 字；
 //     v8.1（NOTES-E3）：signNone／signDone（簽名那一行的另外兩種，engine v8TagInfo）≤14 字、不准寫數字；fx.sign 不准再寫「算看穿」（R5：四種翻面條件都吃）；
-//     委託（ask 打開時一定要有）：共用字 askMore／askBar（{dec}{bin}）／askGive／askKeep／askPick（{tag}）／askSwap（{from}{tag}）／askDone（{album}{tag}）／ownerAsk 的空格對得上；
-//     askBy 每位熟客七句 open／hint（{dec}{bin}）／ini（{ini}）／got（可 {name}）／thanks（{tag}）／kept／lapse，字數不算 {x}；
+//     委託（ask 打開時一定要有）：共用字 askMore／askBar（{dec}{bin}）／askBar0（{dec}；v8.2 S1）／askGive／askKeep／askPick（{tag}）／askSwap（{from}{tag}）／askDone（{album}{tag}{fx}；v8.2 S4）／ownerAsk 的空格對得上；
+//     askBy 每位熟客八句 open（{dec}）／openMute（{dec}，不准有「聽」）／hint（{bin}）／ini（{ini}）／got（可 {name}）／thanks（{tag}）／kept／lapse，字數不算 {x}（v8.2 S1：線索由寬到窄）；
 //   engine：v8Of 照 on／rules（總開關關掉的拷貝＝null；沒指定＝rules 開著的那幾條；'all'＝每條都在、每一節都帶到；false＝null）
 // ================================================================================================
-const V8_UI = { chip: 30, signLine: 14, signNone: 14, signDone: 14, tipTag: 20, infoLine: 30, blind: 6, blindBuy: 8, blindDec: 10, blindPop: 6, ownerBlind: 30, docMint: 6, docMintSub: 14,
-  askMore: 8, askBar: 20, askGive: 8, askKeep: 8, askPick: 14, askSwap: 24, askSwapGo: 8, askDone: 24, ownerAsk: 20,
+const V8_UI = { chip: 30, signLine: 14, signNone: 14, signDone: 14, tipTag: 20, infoLine: 30, blind: 6, blindBuy: 8, blindDec: 10, blindPop: 6, blindNext: 8, blindOr: 6, blindBack: 20, tagGot: 30, ownerBlind: 30, docMint: 6, docLine: 14, docMintSub: 14,
+  askMore: 8, askBar: 20, askBar0: 20, askGive: 8, askKeep: 8, askPick: 14, askSwap: 24, askSwapGo: 8, askDone: 24, ownerAsk: 20,
   docMintBtn: 10, docMintHas: 14, docMintAce: 14, docMintMax: 14, docMinted: 14, docMintDone: 30 };   // v8.1 R1 唱片醫生整新（NOTES-U4）：鈕、灰的原因三種、面板那行、吐司
 // v8.1 R1（NOTES-U4）：整新那幾句一定要帶的空格／准用的空格（stalls.js doctorBody／mkEffects 代入）
 const V8_DOC_HOLES = { docMintBtn: { need: ['n'], may: [] }, docMintSub: { need: [], may: ['tag'] }, docMintHas: { need: [], may: ['tag'] }, docMintAce: { need: [], may: [] },
   docMintMax: { need: ['n'], may: [] }, docMinted: { need: [], may: ['tag'] }, docMintDone: { need: ['album', 'fx'], may: ['tag'] } };
 // 委託（第 2 棒；NOTES-E2）：共用字一定要帶的空格、准用的空格；每位熟客自己的講法 askBy[熟客 id] 七句（字數不算 {x}；每句准用的空格、一定要帶的空格）
-const V8_UI_HOLES = { askBar: { need: ['dec', 'bin'] }, askPick: { need: ['tag'] }, askSwap: { need: ['from', 'tag'] }, askSwapGo: { need: ['tag'] }, askDone: { need: ['album', 'tag'] },
+const V8_UI_HOLES = { askBar: { need: ['dec', 'bin'] }, askBar0: { need: ['dec'] }, askPick: { need: ['tag'] }, askSwap: { need: ['from', 'tag'] }, askSwapGo: { need: ['tag'] }, askDone: { need: ['album', 'tag', 'fx'] },
   askMore: { need: [] }, askGive: { need: [] }, askKeep: { need: [] }, ownerAsk: { need: [] } };
-const V8_ASKBY = { open: { max: 20, need: [], may: [] }, hint: { max: 24, need: ['dec', 'bin'], may: [] }, ini: { max: 24, need: ['ini'], may: [] },
+// v8.2 S1（NOTES-E4）：三段由寬到窄＝open 試聽＋年代（{dec}）、openMute 靜音時只有年代（{dec}；不准提「聽」）、hint 哪一箱（{bin}；不再帶年代）、ini 名字開頭
+const V8_ASKBY = { open: { max: 24, need: ['dec'], may: [] }, openMute: { max: 24, need: ['dec'], may: [] }, hint: { max: 24, need: ['bin'], may: [] }, ini: { max: 24, need: ['ini'], may: [] },
   got: { max: 24, need: [], may: ['name'] }, thanks: { max: 24, need: ['tag'], may: [] }, kept: { max: 20, need: [], may: [] }, lapse: { max: 24, need: [], may: [] } };
 export function v8Problems(C, E) {
   const bad = [];
@@ -2003,8 +2004,11 @@ export function v8Problems(C, E) {
     }
   }
   if (ok(obj(V.doc), 'v8.doc 要是物件')) {
-    keys(V.doc, ['mint', 'max', 'price'], 'v8.doc');
+    keys(V.doc, ['mint', 'max', 'price', 'first'], 'v8.doc');
     ok(typeof V.doc.mint === 'boolean' && int(V.doc.max, 1, 3), 'v8.doc 要是 {mint 布林, max 1–3, price}');
+    // v8.2 S5（NOTES-E4）：first（可省）＝第一個市集固定組裡換成唱片醫生的那一格：要在 C.waveC.stall.fair.first 裡、不能是飲料攤（聲望回復）、固定組不能本來就有醫生
+    const FF = (((C.waveC || {}).stall || {}).fair || {}).first;
+    if (V.doc.first !== undefined) ok(typeof V.doc.first === 'string' && Array.isArray(FF) && FF.includes(V.doc.first) && V.doc.first !== 'snack' && !FF.includes('doctor'), 'v8.doc.first 要是第一個市集固定組（' + (FF || []).join(' ') + '）裡的一格、不能是 snack：' + V.doc.first);
     const press = ((((C.waveC || {}).stall || {}).fair || {}).doctor || {}).press;
     ok(Number.isInteger(V.doc.price) && (press == null || V.doc.price === press), 'v8.doc.price 要沿用唱片醫生重壓的價（C.waveC.stall.fair.doctor.press＝' + press + '）：' + V.doc.price);
   }
@@ -2034,6 +2038,10 @@ export function v8Problems(C, E) {
     if (obj(U.fx) && typeof U.fx.sign === 'string') ok(!/看穿/.test(U.fx.sign), 'v8.ui.fx.sign：v8.1 R5 簽名剋中＝四種翻面條件都直接成立，不准再寫「看穿」：' + U.fx.sign);
     for (const k of ['chip', 'signLine', 'infoLine', 'blind', 'blindBuy', 'blindDec', 'docMint', 'docMintSub', 'tipTag', 'ownerBlind']) ok(typeof U[k] === 'string' && U[k], 'v8.ui.' + k + '：第 1 棒的畫面字要有');
     if (typeof U.blindDec === 'string') ok(U.blindDec.includes('{n}'), 'v8.ui.blindDec 要有 {n}（年代的數字）');
+    // v8.2 S2／S4（NOTES-U5）：盲選兩包中間那個字、收回那句吐司不准空格；戰利品收下帶籤那張的吐司要有 {album}{line}（line＝engine v8TagInfo 的唱片資訊那一行）
+    for (const k of ['blindOr', 'blindBack']) if (typeof U[k] === 'string') ok(!/\{/.test(U[k]), 'v8.ui.' + k + '：不准有 {樣板}：' + U[k]);
+    if (typeof U.tagGot === 'string') ok(U.tagGot.includes('{album}') && U.tagGot.includes('{line}') && !/\{(?!album\}|line\})/.test(U.tagGot), 'v8.ui.tagGot 要有 {album}{line}、不准別的空格：' + U.tagGot);
+    if (typeof U.blindNext === 'string') ok(U.blindNext.includes('{attr}') && !/\{(?!attr\})/.test(U.blindNext), 'v8.ui.blindNext 要有 {attr}（第二高那一色的全名；v8.2 S2）、不准別的空格：' + U.blindNext);
     // v8.1 R1 整新（NOTES-U4）：doc 打開時那幾句都要有、空格對得上
     for (const [k, H] of Object.entries(V8_DOC_HOLES)) {
       if (U[k] === undefined && !(R.doc === true && obj(V.doc) && V.doc.mint === true)) continue;
@@ -2068,6 +2076,7 @@ export function v8Problems(C, E) {
             for (const h of X.need) ok(hs.includes(h), where + ' 要有 {' + h + '}：' + v);
             for (const h of hs) ok(X.need.includes(h) || X.may.includes(h), where + '：不認得的空格 {' + h + '}（准 ' + X.need.concat(X.may).join(' ') + '）');
           }
+          if (typeof L.openMute === 'string') ok(!/聽/.test(L.openMute), 'v8.ui.askBy.' + w + '.openMute：靜音時的第一段不准提「聽」（只講年代；v8.2 S1）：' + L.openMute);
         }
       }
     }

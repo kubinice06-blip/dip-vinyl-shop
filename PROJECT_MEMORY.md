@@ -1,5 +1,18 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-11｜dip-vinyl-shop｜game-lab v8.2：委託有謎、盲選兩包挑一、一位一則第一次的話、籤當下有感、整新早一點（主線裁定 S1–S6；預覽分支 `claude/v7-fun`，還沒合正式站）
+
+- 裁定全文 `game-lab/dev/v8/build/MAIN.md`「第三輪」。工作流：引擎 E4 → 畫面 U5 ∥ U6 → 獨立驗證 VERIFY3 ∥ 程式審查（rev3）；筆記 `dev/v8/build/NOTES-{E4,U5,U6}.md`、`VERIFY3.md`、`TUNING.md` §5。
+- **S1 委託**：目標插在那一箱中間（hash 定，不取補貨 rng）；線索「試聽＋年代 → 哪一箱 → 名字開頭」，靜音走 openMute；細條沒聽到箱子前寫 bar0。
+- **S2 盲選兩包挑一**：同價 $1,500、紙上三個詞至少兩個不同；買一包＝另一包老闆收回（吐司）；舊存檔一包照讀。策略挑主力缺的那一色。
+- **S3 一位最多一則第一次的話**（ui.js F1_PRI／f1Can／f1Take；只在有 v8 快照時；字一句沒改）。
+- **S4 籤當下有感**：盲選拆開、委託換籤、戰利品收下的吐司都接效果句（engine v8TagInfo）；籤權重改 4:3:3（W1／W2／W4 過，W5 19.4% 只報告）。
+- **S5 整新早一點**：第一次市集店裡唱盤換成唱片醫生；整新候選＝上場五張＋聽膩＋新到；醫生那句接「要上場的也能整新。」。
+- **S6 收尾**：簽名那行只在真的翻面那手出（tag.flip）、看穿的章不給簽名；v8SignState 在包包時讀 encCarry；醫生預設那張要能按（含 VERIFY3 修的 B8：帶 keep 的新到那張）；stalls.js `var ms` 改名。
+- 主線收件：rev3 B1（盲選拆到一半關掉，吐司少效果句）econ.js close() 改走 blindToast；index.html `?v=125→126`。
+- 驗證：engine.test 3,078,487／0、tutorial.test 509,837／0、check-content／check-covers／lint-copy／t8.sh 過；e2e 28 支第一次 1,450／1,453（三格都是測項時機或寫法，單獨重跑或查明）；e2e-v8 四尺寸 180／180；主線收件後 ENGINE_ONLY=6 107,288／0、e2e-v8 U27–U29@390 5／5、e2e-fb1@390 13／13。
+- 待店主：盲選 $1,500、每趟第一次戰利品保底籤（近全新／首版）。VERIFY3 第 4、5 段的 Q1–Q6 與好玩度五件交下一輪（v8.3）。
+
 ### 2026-12-11｜dip-vinyl-shop｜game-lab v8.1：v8 做出來的東西玩家真的看得到、做得到（主線裁定 R1–R8；預覽分支 `claude/v7-fun`，還沒合正式站）
 
 - 裁定全文 `game-lab/dev/v8/build/MAIN.md`「第二輪」。工作流三棒建造（引擎 E3 → 店內 U4；戰利品 U3 並行）＋獨立驗證＋程式審查，筆記 `dev/v8/build/NOTES-{E3,U3,U4}.md`、`VERIFY2.md`、`TUNING.md §4`。

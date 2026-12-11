@@ -823,7 +823,8 @@
   function mkHint() {
     if (S.hinted) return;
     S.hinted = true;
-    after(function () { try { H.say('o', U('mkHint'), 2600); } catch (e) { console.error(e); } }, 350);
+    //   v8.2 S3（NOTES-U6）：一位一則「第一次」的話，市集那句問 host.first（v8 關、舊的 host＝一律講）；輪不到＝這一位不講
+    after(function () { try { if (typeof H.first === 'function' && !H.first('mkHint')) return; H.say('o', U('mkHint'), 2600); } catch (e) { console.error(e); } }, 350);
   }
   // 小人只走一次到島台（browse）；走路途中照樣可以點攤位格。活店：browse 上的客人先讓開
   function mkWalkIn() {
@@ -882,8 +883,10 @@
     // 標題列：攤名（挖寶攤名）＋錢＋月亮；站主一句另一行（矮螢幕收掉：面板 ≤55%，鈕與數字優先）
     return '<div class="hd st-shd"><h3>' + icon(kind, 18) + '<span>' + esc(NM(kind)) + '</span>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h3>' +
       '<span class="mn">' + esc(money(r.money - (S.moneyHide | 0))) + '</span>' + (p ? moonsHTML(p) : '') + '</div>' +
-      (LN(kind) ? '<p class="st-line st-mq"><span>「' + esc(LN(kind)) + '」</span></p>' : '');
+      (LN(kind) ? '<p class="st-line st-mq"><span>「' + esc(LN(kind) + docLineV8(cur)) + '」</span></p>' : '');
   }
+  // v8.2 S5（dev/v8/build/MAIN.md 第三輪；NOTES-U6）：v8 整新開著（cur.mint 在）＝醫生那句後面接半句「要上場的也能整新。」（C.v8.ui.docLine；原句不動）。其他攤、v8 關＝空字串
+  function docLineV8(cur) { return cur && cur.kind === 'doctor' && mintOn(cur) ? V8('docLine') : ''; }
   // 算命攤翻籤（SPEC-I §6.3）：三張封套（一列一張）；翻開的照實寫籤、停住；下一張＝封套＋「翻下一張（$n）」；第 3 張先寫「可能是凶籤」
   function slipHTML(sl, fresh) {
     var vis = '', tx = '', ex = '', omen = sl.slip === 'omen';
@@ -1114,9 +1117,10 @@
     if (a === 'press') { sfx('tick'); S.docAx = docSel(cur); S.docMsg = null; mkRenderStation(); return; }
     if (a === 'axNo') { sfx('tick'); S.docAx = null; mkRenderStation(); return; }
     // v8.1 R1 整新：這張是首版／簽名＝先問（E.mintQuote from）；其他直接做（引擎擋的錯照 mkAct：錢不夠吐司）
-    if (a === 'mint') { var mq = null, ms = docSel(cur); try { mq = E().mintQuote ? E().mintQuote(run(), C(), ms) : null; } catch (_) { mq = null; }
-      if (mq && mq.ok && mq.from) { sfx('tick'); S.docAsk = ms; S.docAx = null; S.docMsg = null; mkRenderStation(); return; }
-      return mkAct(X({ act: 'mint', cardId: ms })); }
+    //   v8.2 S6（BUGS L；NOTES-U6）：那張的 id 叫 mid（原本叫 ms，var 提升會蓋掉模組的 ms() 計時函式）
+    if (a === 'mint') { var mq = null, mid = docSel(cur); try { mq = E().mintQuote ? E().mintQuote(run(), C(), mid) : null; } catch (_) { mq = null; }
+      if (mq && mq.ok && mq.from) { sfx('tick'); S.docAsk = mid; S.docAx = null; S.docMsg = null; mkRenderStation(); return; }
+      return mkAct(X({ act: 'mint', cardId: mid })); }
     if (a === 'mintNo') { sfx('tick'); S.docAsk = null; mkRenderStation(); return; }
     if (a === 'mintGo') { var mg = S.docAsk || docSel(cur); S.docAsk = null; return mkAct(X({ act: 'mint', cardId: mg })); }
     if (t.hasAttribute('data-ax')) return mkAct(X({ act: 'press', cardId: S.docAx || docSel(cur), attr: t.getAttribute('data-ax') }));

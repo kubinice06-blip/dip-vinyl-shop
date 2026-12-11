@@ -408,7 +408,9 @@ async function P5(w, h, size) {
   const r0 = newRun({ seedKey: 'p5-' + size, runNo: 1, ace: 'pearl' });
   const { ctx, page } = await fresh(w, h);
   try {
-    await seedLS(page, BASE7({ run: r0 }));
+    //   v8.2 S3（dev/v8/build/MAIN.md 第三輪；NOTES-U6）：一位只講一則「第一次」的話，盲選（第 2 位起）排在 lotHint 前；
+    //   這一項量的是 lotHint，所以盲選、委託先記成看過（順延本身 e2e-v8 U30／U34 量）
+    await seedLS(page, BASE7({ run: r0, seen: { night: true, apexPick: true, aceSwap: true, counterSell: true, unlockHint: true, v8blind: true, v8ask: true } }));
     await openTitle(page, Q());
     await contNight(page);
     await sleep(3500);

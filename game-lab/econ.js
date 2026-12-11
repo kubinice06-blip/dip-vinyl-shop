@@ -135,10 +135,10 @@
   function relicCount(r) { return r.relics.filter(function (id) { return !slotRelic(id); }).length; }
   function pickN() { return (E().CFG && E().CFG.bargainPick) || 3; }
   function reduced() { try { return !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { return false; } }
-  function toast(text) {
+  function toast(text, cls) {   // cls：ui.js toast 的 class（'long'＝多留一下；v8.2 帶籤效果句那幾句用）
     if (!text) return;
-    if (CFG && typeof CFG.toast === 'function') { try { CFG.toast(text); } catch (e) { console.error(e); } return; }
-    var t = D.createElement('div'); t.className = 'lb-toast ec-toast'; t.textContent = text; app().appendChild(t);
+    if (CFG && typeof CFG.toast === 'function') { try { CFG.toast(text, cls); } catch (e) { console.error(e); } return; }
+    var t = D.createElement('div'); t.className = 'lb-toast ec-toast' + (cls ? ' ' + cls : ''); t.textContent = text; app().appendChild(t);
     setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, 1900);
   }
   function info(c) {
@@ -213,13 +213,27 @@
   // v8 盲選（dev/v8/SPEC.md §3、§6-3；施工筆記 dev/v8/build/NOTES-U2.md）：新進那箱抽屜的第一格＝那一包（binIds 前面多一個 BLIND）。
   //   拆開前：牛皮紙（三個手寫詞＝年代、原本那一箱、最高那一色）、價錢、「買下拆開」；買下＝拆紙演出（UNWRAP_MS 內演完；點抽屜任何地方＝略過；減少動態＝直接換成翻開那張）
   //   → 那一格之後就是翻開那張（封面左下角的籤）；「《…》進包包」的吐司等拆完才出（不然字先爆雷）。v8 關／沒有快照＝沒有這一格
+  //   v8.2 S2（dev/v8/build/MAIN.md 第三輪；NOTES-U5）：每個空檔兩包、只能挑一包。抽屜前兩格＝'#blind0'、'#blind1'（engine blindView.packs 的索引）；
+  //   在這兩格任一格，大封面那一區畫「兩包並排」（.ec-two：左右兩張牛皮紙、各自三個詞＋紙上價錢、各一顆「買下拆開」，中間直寫 C.v8.ui.blindOr「二選一」；這一格那包描框）。
+  //   買一包（engine choose blindBuy which）＝列上只剩買的那一格（'#blind'＋索引＝翻開那張），另一包老闆收回（effects blindBack＝一句吐司 blindBack）。舊存檔一包（n 1）＝照舊單包畫法
   var BLIND = '#blind', UNWRAP_MS = 1100;
   function v8u(k) { var U = (C().v8 && C().v8.ui) || {}; return U[k] == null ? '' : U[k]; }
+  function isBlind(id) { return typeof id === 'string' && id.indexOf(BLIND) === 0; }
+  function packOf(id) { var i = parseInt(String(id).slice(BLIND.length), 10); return i > 0 ? i : 0; }
   function blindOf(r) {
     var X = E(); if (!r || r.prologue === 'pending' || !X.v8On || !X.v8On(r, 'blind') || typeof X.blindView !== 'function') return null;
     try { var v = X.blindView(r, C()); return v && (!v.bought || card(v.id)) ? v : null; } catch (e) { console.error(e); return null; }
   }
   function blindHere(r) { return S.kind === 'bin' && S.key === 'new' ? blindOf(r) : null; }
+  // 抽屜前面那幾格：還沒買＝每包一格；買了＝只剩買的那一格（另一包老闆收回）
+  function blindSlots(v) { return !v ? [] : v.bought ? [BLIND + (v.boughtI | 0)] : (v.packs || []).map(function (P, i) { return BLIND + i; }); }
+  // 唱片籤的效果句（v8.2 S4：拆開、換籤、戰利品收下的吐司）：ui.js 給的 v8Info（engine v8TagInfo；簽名照 v8SignState、王牌旗標照開打帶的）｜沒給就直接問引擎。{k, name, fx, line}｜null
+  function v8Info(k) {
+    try {
+      if (CFG && typeof CFG.v8Info === 'function') return CFG.v8Info(k) || null;
+      var r = liveRun(); return r && E().v8TagInfo ? E().v8TagInfo(r, C(), k) : null;
+    } catch (e) { console.error(e); return null; }
+  }
   // 一個手寫詞在紙上佔幾個字寬（中日韓字 1、其他 0.55）：寫字的那塊（.ec-pkw 寬 64%）一行放得下約 4.6 字，再長就縮字（「店長推薦精選」不壓到直的那條繩子）
   function kraftEm(w) { var n = 0; String(w || '').replace(/[\s\S]/g, function (ch) { n += /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(ch) ? 1 : 0.55; return ch; }); return n; }
   function kraftHTML(words) {
@@ -350,7 +364,7 @@
 
   function close() {
     var was = S.open || S.walking;
-    if (S.unw) { var u0 = S.unw; S.unw = null; clearTimeout(u0.t); effectsToast(u0.res); }   // v8 盲選拆紙中關掉：吐司照出
+    if (S.unw) { var u0 = S.unw; S.unw = null; clearTimeout(u0.t); blindToast(u0.res); }   // v8 盲選拆紙中關掉：吐司照出（帶籤＝接效果句，同 unwrapDone；rev3 B1）
     S.token++;
     var st = ST();
     if (S.el) { S.el.remove(); S.el = null; }
@@ -443,7 +457,7 @@
   // ------------------------------------------------------------------ 每一種抽屜的內容
   function binIds() {
     var r = liveRun();
-    if (S.kind === 'bin') { var ids0 = S.mode === 'buy' ? ((r && r.shop.bins[S.key]) || []).filter(card) : (S.items || []); return blindHere(r) ? [BLIND].concat(ids0) : ids0; }   // v8 盲選：新進那箱第一格
+    if (S.kind === 'bin') { var ids0 = S.mode === 'buy' ? ((r && r.shop.bins[S.key]) || []).filter(card) : (S.items || []); return blindSlots(blindHere(r)).concat(ids0); }   // v8 盲選：新進那箱前兩格（v8.2 S2 兩包）
     if (S.kind === 'bargain' || S.kind === 'pick') return (S.mode === 'view' ? (S.items || []) : ((r && r.shop.bargain) || [])).filter(card);
     return [];
   }
@@ -470,17 +484,17 @@
     if (!ids.length) return headHTML(S.label) + '<p class="ec-empty">' + esc(emptyText(r, S.key)) + '</p>';
     if (S.idx >= ids.length) S.idx = ids.length - 1;
     if (S.idx < 0) S.idx = 0;
-    var bv = ids[S.idx] === BLIND ? blindHere(r) : null;   // v8 盲選那一格：還沒買＝牛皮紙；買了＝翻開那張（拆紙中蓋著紙）
+    var bv = isBlind(ids[S.idx]) ? blindHere(r) : null;   // v8 盲選那一格：還沒買＝牛皮紙（兩包＝並排）；買了＝翻開那張（拆紙中蓋著紙）
     var n = ids.length;
     return headHTML(S.label) +
       '<div class="ec-flip">' +
-        (bv && !bv.bought ? blindOneHTML(bv, r, n) : cardOneHTML(card(bv ? bv.id : ids[S.idx]), r, n, bv)) +
+        (bv && !bv.bought ? ((bv.packs || []).length > 1 ? blindTwoHTML(bv, r, n) : blindOneHTML(bv, r, n)) : cardOneHTML(card(bv ? bv.id : ids[S.idx]), r, n, bv)) +
         '<div class="ec-strip">' +
           '<button type="button" class="ec-nav" data-a="prev" aria-label="' + esc(ui('prev')) + '"' + (n < 2 ? ' disabled' : '') + '>‹</button>' +
           '<div class="ec-ths">' + ids.map(function (id, i) {
-            if (id === BLIND) {
-              var b2 = blindHere(r), k2 = b2 && b2.bought && !S.unw ? card(b2.id) : null;
-              if (!k2) return '<button type="button" class="ec-th ec-thpk' + (i === S.idx ? ' on' : '') + '" data-a="go" data-i="' + i + '" aria-label="' + esc(v8u('blind')) + '"><span class="ec-thc"><span class="ec-pkp"><b class="ec-pkv"></b><b class="ec-pkh"></b></span></span></button>';
+            if (isBlind(id)) {
+              var b2 = blindHere(r), k2 = b2 && b2.bought && !S.unw ? card(b2.id) : null, P2 = b2 && !b2.bought ? (b2.packs || [])[packOf(id)] : null;
+              if (!k2) return '<button type="button" class="ec-th ec-thpk' + (i === S.idx ? ' on' : '') + '" data-a="go" data-i="' + i + '" aria-label="' + esc(v8u('blind') + (P2 ? '：' + (P2.words || []).join('、') : '')) + '"><span class="ec-thc"><span class="ec-pkp"><b class="ec-pkv"></b><b class="ec-pkh"></b></span></span></button>';
               id = k2.id;
             }
             var k = card(id);
@@ -524,6 +538,23 @@
           '<span class="ec-pos">' + (S.idx + 1) + '／' + n + '</span></div>' +
         '<div class="ec-meta"><div class="ec-al">' + esc(v8u('blind')) + '</div><div class="ec-pv ec-bpv">' + esc(money(price)) + '</div>' + btn + '</div>' +
       '</div>';
+  }
+  // v8.2 S2：兩包並排（還沒買；抽屜前兩格任一格都畫這個）。每包一欄：牛皮紙（三個手寫詞、左上幾／幾、右上價錢貼紙；點紙＝選它）＋「買下拆開」（data-w＝哪一包）；
+  //   中間直寫「二選一」。這一格那包描框（.on）。錢不夠＝兩顆都是一般唱片那種停用樣子；只看（現在還不能買）＝沒有鈕
+  function blindTwoHTML(v, r, n) {
+    var ids = binIds(), cur = packOf(ids[S.idx]);
+    var col = function (P) {
+      var price = P.price | 0, btn = '', i = ids.indexOf(BLIND + P.i);
+      if (S.mode === 'buy' && r) btn = '<button type="button" class="ec-buy lb-btn pri ec-bbl" data-a="blind" data-w="' + P.i + '"' + (v.can ? '' : ' disabled') + '>' +
+        (v.why === 'noMoney' ? poorHTML(price, canRaise(r, price)) : esc(v8u('blindBuy'))) + '</button>';
+      return '<div class="ec-pc' + (P.i === cur ? ' on' : '') + '">' +
+          '<button type="button" class="ec-cv ec-pk ec-pk2" data-a="go" data-i="' + i + '" aria-label="' + esc(v8u('blind') + '：' + (P.words || []).join('、') + '・' + money(price)) + '">' + kraftHTML(P.words) +
+            '<span class="ec-pos">' + (i + 1) + '／' + n + '</span><span class="ec-pkpr" aria-hidden="true">' + esc(money(price)) + '</span></button>' +
+          btn + '</div>';
+    };
+    var P = v.packs || [];
+    return '<div class="ec-one ec-blind ec-two" role="group" aria-label="' + esc(v8u('blind') + v8u('blindOr')) + '">' + col(P[0]) +
+        '<span class="ec-or" aria-hidden="true"><i>' + esc(v8u('blindOr')) + '</i></span>' + col(P[1]) + '</div>';
   }
   // 特價箱（挑三張免費／之後每張 $100–300、最多三張／只看）：六格；每格封面下標那張的特價（序章挑三張那次劃掉＝免費）
   function gridHTML() {
@@ -688,7 +719,12 @@
     if (flip) {
       var cv = Math.round(Math.min(short ? 132 : 172, (w - 24) * 0.44));
       el.style.setProperty('--ec-cv', cv + 'px');
-      while (over() && cv > 72) { cv -= 6; el.style.setProperty('--ec-cv', cv + 'px'); }
+      var two = el.querySelector('.ec-two'), pc = two && two.querySelector('.ec-pc');
+      if (two && pc) {   // v8.2 S2 兩包並排：紙寬＝那一欄寬、紙高從 0.8 倍寬（矮螢幕最多 112、其他最多 150）往下縮到放得下（最矮 64）
+        var pw = Math.floor(pc.getBoundingClientRect().width), ph = Math.round(Math.min(short ? 112 : 150, pw * 0.8));
+        el.style.setProperty('--ec-pkw', pw + 'px'); el.style.setProperty('--ec-pkh', ph + 'px');
+        while (over() && ph > 64) { ph -= 4; el.style.setProperty('--ec-pkh', ph + 'px'); }
+      } else while (over() && cv > 72) { cv -= 6; el.style.setProperty('--ec-cv', cv + 'px'); }
     }
     el.classList.remove('ec-tight', 'ec-scroll');
     if (over() && el.querySelector('.ec-rows')) el.classList.add('ec-tight');   // 矮螢幕：配件列收成一行（說明藏起來）
@@ -710,11 +746,16 @@
   // ------------------------------------------------------------------ 點擊
   function flip(d) {
     if (S.unw) unwrapDone();
-    var n = binIds().length; if (n < 2) return;
+    var ids = binIds(), n = ids.length; if (n < 2) return;
+    var i0 = S.idx;
     S.idx = (S.idx + d + n) % n; sfx('tick');
     render();
+    slideIn(ids, i0, d);
+  }
+  // 翻到下一格的那一下（大封面滑進來）；兩包並排裡換一包＝同一個畫面、只換描框，不滑（v8.2 S2）
+  function slideIn(ids, i0, d) {
     var cv = S.el && S.el.querySelector('.ec-one');
-    if (cv && !reduced()) { cv.classList.add(d < 0 ? 'ec-fl' : 'ec-fr'); }
+    if (cv && !reduced() && !(isBlind(ids[i0]) && isBlind(ids[S.idx]) && cv.classList.contains('ec-two'))) cv.classList.add(d < 0 ? 'ec-fl' : 'ec-fr');
   }
   function onClick(e) {
     if (S.lpFired) {   // 長按放開後的那個 click：在這裡開唱片資訊（先開的話，這個 click 會落在資訊遮罩上把它關掉）
@@ -733,7 +774,7 @@
     if (a === 'info') { info(card(b.getAttribute('data-cid'))); return; }
     if (a === 'prev') { flip(-1); return; }
     if (a === 'next') { flip(1); return; }
-    if (a === 'go') { var i = +b.getAttribute('data-i'); if (i !== S.idx) { var d = i < S.idx ? -1 : 1; S.idx = i; sfx('tick'); render(); var o1 = S.el.querySelector('.ec-one'); if (o1 && !reduced()) o1.classList.add(d < 0 ? 'ec-fl' : 'ec-fr'); } return; }
+    if (a === 'go') { var i = +b.getAttribute('data-i'); if (i >= 0 && i !== S.idx) { var d = i < S.idx ? -1 : 1, i0 = S.idx, ids1 = binIds(); S.idx = i; sfx('tick'); render(); slideIn(ids1, i0, d); } return; }
     if (a === 'tog') { toggle(b.getAttribute('data-cid')); return; }
     if (a === 'take') { takeThree(); return; }
     if (a === 'buy') { buyCard(b.getAttribute('data-cid')); return; }
@@ -746,7 +787,7 @@
     if (a === 'cgo') { sellToOwner(S.spick); return; }
     if (a === 'back') { S.sub = null; sfx('tick'); render(); return; }
     if (a === 'sell') { var sub = S.sub; if (sub && sellReady()) sub.done(sub.picks.slice()); return; }
-    if (a === 'blind') { buyBlind(); return; }
+    if (a === 'blind') { buyBlind(+b.getAttribute('data-w') || 0); return; }   // v8.2 S2：data-w＝哪一包
     if (a === 'askKeep') { askKeep(); return; }
     if (a === 'askGive') { var A0 = askOf(liveRun()); if (A0 && A0.state === 'got' && (A0.swap || []).length) { S.sub = { kind: 'askSwap', pick: null }; sfx('tick'); render(); } else askGive(null); return; }
     if (a === 'apick') { var aid = b.getAttribute('data-cid'); if (v8Tag(liveRun(), aid)) { S.sub.pick = S.sub.pick === aid ? null : aid; sfx(S.sub.pick ? 'select' : 'tick'); render(); } else askGive(aid); return; }
@@ -884,14 +925,18 @@
   }
 
   // v8 盲選：買下拆開（engine choose blindBuy）→ 拆紙演出（減少動態＝直接換）→ 吐司
-  function buyBlind() {
+  //   v8.2 S2：which＝哪一包；買了另一包老闆收回（effects blindBack）＝當下一句吐司 blindBack（不爆雷，不用等拆完）；列上只剩買的那一格（S.idx 0）
+  //   v8.2 S4：拆完那句吐司＝「《…》進包包，−$…」＋帶籤的話接唱片資訊那一行（「首版：剋中多扣 2，被剋多扣 1。」；沒籤＝只有進包包那句）
+  function buyBlind(which) {
     var r = liveRun(), v = blindHere(r); if (!r || !v || v.bought) return;
     if (!v.can) { if (v.why === 'noMoney') toast(ui('goCounter')); return; }
-    var res = choose({ type: 'blindBuy' });
+    var w = which > 0 && which < (v.packs || []).length ? which | 0 : 0;
+    var res = choose({ type: 'blindBuy', which: w });
     if (!res) { render(); return; }
     var f = (res.effects || []).filter(function (x) { return x.gainCard; })[0];
     S.lockUntil = Date.now() + LOCK_MS; S.idx = 0;
-    if (reduced() || !f) { sfx('readHit'); effectsToast(res); render(); return; }
+    if ((res.effects || []).some(function (x) { return x.blindBack != null; })) toast(v8u('blindBack'));
+    if (reduced() || !f) { sfx('readHit'); blindToast(res); render(); return; }
     sfx('select');
     S.unw = { id: f.gainCard, res: res, t0: Date.now(), t: setTimeout(unwrapDone, UNWRAP_MS) };
     render();
@@ -899,17 +944,24 @@
   function unwrapDone() {
     var u = S.unw; if (!u) return;
     S.unw = null; clearTimeout(u.t);
-    sfx('readHit'); effectsToast(u.res);
+    sfx('readHit'); blindToast(u.res);
     if (S.el) render();
   }
-  // v8 委託：交給老闆（cardId＝包包裡換籤的那張；包包沒有能換的＝不給）→ 吐司「《…》換成…了。」；留著＝進包包、吐司他那句
+  function blindToast(res) {
+    var f = (res.effects || []).filter(function (x) { return x.gainCard; })[0], t = (res.effects || []).filter(function (x) { return x.tagCard; })[0];
+    if (!f) { effectsToast(res); return; }
+    var s = fill(ui('bought'), { album: (card(f.gainCard) || {}).album || '', n: mt(f.spend || 0) }), ti = t ? v8Info(t.k) : null;
+    if (ti && ti.line) toast(s + '・' + ti.line, 'long v8got'); else toast(s);
+  }
+  // v8 委託：交給老闆（cardId＝包包裡換籤的那張；包包沒有能換的＝不給）→ 吐司「《…》換成{籤}：{效果}。」（v8.2 S4）；留著＝進包包、吐司他那句
   function askGive(id) {
     var r = liveRun(), A = askOf(r); if (!A || A.state !== 'got') { S.sub = null; render(); return; }
     var res = choose(id ? { type: 'askGive', cardId: id } : { type: 'askGive' });
     if (!res) { render(); return; }
     S.sub = null; S.lockUntil = Date.now() + LOCK_MS; sfx('readHit');
     var t = (res.effects || []).filter(function (x) { return x.tagCard; })[0];
-    if (t) toast(fill(v8u('askDone'), { album: (card(t.tagCard) || {}).album || '', tag: v8TagName(t.k) }));
+    if (t) { var ti = v8Info(t.k);   // v8.2 S4：換好的吐司帶那種籤的效果句（跟整新同一種寫法；字＝engine v8TagInfo）
+      toast(fill(v8u('askDone'), { album: (card(t.tagCard) || {}).album || '', tag: v8TagName(t.k), fx: ti && ti.fx ? ti.fx : '' }).replace(/：。$/, '。'), 'long v8got'); }
     if (CFG && typeof CFG.onAsk === 'function') try { CFG.onAsk('give', A, res); } catch (e) { console.error(e); }
     render();
   }

@@ -248,6 +248,21 @@
 @keyframes ecUnwIn{0%{opacity:0;transform:translateY(4px);}100%{opacity:1;transform:none;}}
 @keyframes ecUnwPop{0%{opacity:0;transform:scale(.6);transform-origin:left bottom;}100%{opacity:1;transform:none;}}
 @media (prefers-reduced-motion:reduce){.ec-unwing .ec-unw{display:none;}.ec-unwing .ec-meta,.ec-unwing .ec-cv .v8t{animation:none;}}
+/* v8.2 S2（NOTES-U5）兩包並排：.ec-two＝[一欄][二選一][一欄]；一欄＝牛皮紙（寬＝欄寬 --ec-pkw、高 --ec-pkh，econ.js fit() 縮到放得下）＋「買下拆開」。
+ * 紙上三個手寫詞（字級照紙的高與寬取小的那個）、左上幾／幾、右上白底價錢貼紙；這一格那包描金框。中間「二選一」直寫、對齊紙的正中 */
+.ec-one.ec-two{min-height:0;gap:4px;align-items:flex-start;}
+.ec-two .ec-pc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;}
+.ec-two .ec-pk2{width:100%;height:var(--ec-pkh,110px);}
+.ec-two .ec-pk2 .ec-pkw{top:25%;text-align:left;font-size:min(calc(var(--ec-pkh,110px) * .12),calc(var(--ec-pkw,150px) * .105));}   /* 往下讓出右上的價錢貼紙、靠左寫（第一個詞的尾巴不鑽到貼紙底下）；三行收在橫的那條繩子上面 */
+.ec-two .ec-pc.on .ec-pk2{outline:2px solid var(--gold,#b8860b);outline-offset:2px;}
+.ec-two .ec-pc:not(.on) .ec-pk2{filter:saturate(.85);}
+.ec-pkpr{position:absolute;right:5%;top:5%;z-index:3;padding:1px 5px;font:700 max(10px,calc(var(--ec-pkh,110px) * .09))/1.35 var(--mono,'Space Mono',monospace);color:var(--ink,#111);
+  background:#fffdf6;border:1px solid #5a3b1e;transform:rotate(4deg);box-shadow:1px 1px 0 rgba(0,0,0,.18);white-space:nowrap;}
+.ec-two .ec-buy{width:100%;min-width:0;margin-top:0;padding-left:4px;padding-right:4px;}
+.ec-or{flex:none;align-self:flex-start;height:var(--ec-pkh,110px);display:flex;align-items:center;justify-content:center;width:18px;}
+.ec-or i{font-style:normal;writing-mode:vertical-rl;text-orientation:upright;font:700 13px/1 var(--zh,'Noto Sans TC','PingFang TC',sans-serif);letter-spacing:.18em;color:var(--gold-ink,#8a6508);}
+/* v8.2 S4：帶籤效果句那幾則吐司（拆開、換籤、戰利品收下）：字斷在詞上、兩行平分（同 stalls.css .v8mint） */
+.lb-toast.v8got{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;}
 
 /* ---------- v8 委託（dev/v8/SPEC.md §4.3、§6-4）：買到目標的確認（封面＋那句＋先留著／交給老闆）、換籤面板（說謝謝那句＋包包格子＝賣給老闆那頁的樣子） */
 .ec-ask{flex:none;display:flex;gap:12px;align-items:flex-start;padding-top:10px;}

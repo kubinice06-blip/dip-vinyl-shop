@@ -3733,7 +3733,8 @@
     on: true,
     rules: { tag: true, blind: true, ask: true, doc: true, loot: true },
     // 第 2 棒調過（TUNING.md 第 1、2 輪）：近全新 cut 2→3、pen 1→2（變成真的取捨：被剋少扣 3、剋中也少扣 2＝讀得準的手不出它；W5）；種類 4:3:3→3:5:2（首版少一點；W2）
-    tag: { first: { hit: 2, pen: 1 }, mint: { cut: 3, pen: 2, min: 1 }, sign: {}, w: { first: 3, mint: 5, sign: 2 } },
+    //   v8.2 S4（dev/v8/build/MAIN.md 第三輪；TUNING.md §5）：S1、S2、S5 做完重量，種類換回規格預設 4:3:3（W1、W2、W4 三條都過才換；W2 +2.8、手數 3.82）
+    tag: { first: { hit: 2, pen: 1 }, mint: { cut: 3, pen: 2, min: 1 }, sign: {}, w: { first: 4, mint: 3, sign: 3 } },
     // 第 2 輪（W1 沒過，照 SPEC §7 回退）：保底以外的戰利品／寶箱籤第 6 位（第 2 輪）起才擲（起點＝第 1 位起）；保底那一張固定近全新（起點＝照 w 抽；量到保底那張是首版時新手第 1–3 位最好打）
     loot: { p: 0.2, first: true, from: 6, firstK: 'mint' },
     chest: { p: 0.4 },
@@ -3742,7 +3743,9 @@
     //   大頭在酒吧放歌常碰到樂手、周姐以前顧唱片行認識的人多＝簽名）。perRound 只能是 1（一輪一件；check-content 擋）。
     //   from：第 2 輪一度回退到 8，主線驗收挪回 3（第一件在第 3、4 位之間；TUNING §3 量過）
     ask: { from: 3, perRound: 1, by: { xiaoyu: 'mint', akai: 'first', datou: 'sign', afang: 'mint', laochen: 'first', zhoujie: 'sign' } },
-    doc: { mint: true, max: 1, price: 2000 },         // 整新沿用唱片醫生「重壓」的 $2,000（C.waveC.stall.fair.doctor.press）
+    // first：v8.2 S5（dev/v8/build/MAIN.md 第三輪；NOTES-E4）＝第一個市集固定組（C.waveC.stall.fair.first）裡換成唱片醫生的那一格（店裡唱盤：樂歷在錄音室那格照拿、在這一趟不加戰力，
+    //   讓位最不傷；飲料攤要回聲望、倉庫是第一件免費配件、挖寶與算命是第一個市集的互動，都不換）。拿掉＝第一個市集照舊
+    doc: { mint: true, max: 1, price: 2000, first: 'home' },   // 整新沿用唱片醫生「重壓」的 $2,000（C.waveC.stall.fair.doctor.press）
     ui: {
       tag: { first: '首版', mint: '近全新', sign: '簽名' },
       // v8.1 R5（NOTES-E3）：簽名剋中＝王牌的翻面條件（看穿／連剋兩手／同色比贏／聲望低）直接成立一次，照實寫（原句「剋中算看穿一次」只對看穿那種王牌對）。
@@ -3751,15 +3754,23 @@
       signNone: '你的王牌不會翻面，沒有作用',
       signDone: '這場王牌翻過了，剋中不再翻',
       chip: '{name} {d}',
-      signLine: '簽名：算你看穿',
+      // v8.2 S6（NOTES-E4）：結果框／這場紀錄那一行只在那手真的因簽名翻面時出（engine 在那手 log 的 tag、st.last.tag 記 flip）；原句「簽名：算你看穿」只對看穿那種王牌對
+      signLine: '簽名：王牌翻面',
       tipTag: '封面角落的小字，是這一張的來歷。',
       infoLine: '{name}：{fx}。',
       blind: '盲選',
       blindBuy: '買下拆開',
       blindDec: '{n} 年代',
       blindPop: '流行',                                      // v8.1 R3（NOTES-E3）：盲選第二個詞找不到曲風箱（只標流行、沒有對得上的箱子）時寫的詞；不寫店長推薦那類策展箱
-      ownerBlind: '新進那箱有一包盲選，拆了才知道是哪張。',
+      blindNext: '{attr}其次',                               // v8.2 S2（NOTES-E4）：兩包第三個詞（最高那一色）一樣時，兩包都改寫成第二高那一色（{attr}＝屬性全名）；engine blindView 代入
+      // v8.2 S2／S4（dev/v8/build/MAIN.md 第三輪；NOTES-U5）：新進那箱抽屜兩包並排，中間直寫 blindOr；買一包＝另一包老闆收回（blindBack 吐司）。
+      //   拆開帶籤＝「進包包」那句後面接唱片資訊那一行（infoLine，engine v8TagInfo 給）；戰利品收下帶籤那張＝tagGot（{line}＝同一行）
+      blindOr: '二選一',
+      blindBack: '另一包老闆收回了。',
+      tagGot: '《{album}》進包包・{line}',
+      ownerBlind: '新進那箱有兩包盲選，挑一包，拆了才知道是哪張。',
       docMint: '整新',
+      docLine: '要上場的也能整新。',                          // v8.2 S5（NOTES-E4）：v8 整新開著時，醫生開場那句（C.waveC.fairLines.doctor，原句不改）後面多這半句
       // v8.1 R1（dev/v8/build/MAIN.md 第二輪；NOTES-U4）：唱片醫生第三顆鈕「整新」＝清潔墊上那張變近全新（stalls.js doctorBody／mkEffects 代入；{tag}＝籤名、{n}＝錢、{fx}＝近全新的效果句照快照）。
       //   docMintSub＝鈕下那行（亮的時候）；docMintHas／docMintAce／docMintMax＝灰的原因（已經是近全新／王牌／這一攤整新過）；docMinted＝面板那行；docMintDone＝整新完那句吐司。
       //   換掉首版／簽名先問：沿用委託換籤那兩句 askSwap／askSwapGo
@@ -3771,28 +3782,31 @@
       docMinted: '整新好了：{tag}',
       docMintDone: '《{album}》變成{tag}：{fx}。',
       // 委託（第 2 棒；SPEC §4、§6.4）。{dec}＝年代那個詞（blindDec 代入，例「70 年代」）、{bin}＝箱子中文全名、{ini}＝藝人名第一個字／第一個字母（大寫）、
-      //   {name}＝熟客名字、{tag}／{from}＝籤名、{album}＝專輯名。engine askView 代好給畫面（lines）。每位熟客自己的講法在 askBy（check-content：hint 要有 {dec}{bin}、ini 要有 {ini}）
+      //   {name}＝熟客名字、{tag}／{from}＝籤名、{album}＝專輯名。engine askView 代好給畫面（lines）。每位熟客自己的講法在 askBy（check-content：open／openMute 要有 {dec}、hint 要有 {bin}、ini 要有 {ini}；v8.2 S1）
       askMore: '還有呢？',                                   // 聊天面板第二段之後的鈕（再點一次＝講名字開頭）
       askBar: '委託：{dec}的{bin}',                          // 來客畫面「下一位」上面那條細條
+      askBar0: '委託：{dec}的唱片',                          // v8.2 S1（NOTES-E4）：細條還沒聽到第二段（哪一箱）時的寫法（只有年代；engine lines.bar0）。聽過第二段＝askBar
       askGive: '交給老闆',                                   // 買到時的確認：交
       askKeep: '先留著',                                     // 買到時的確認：留著
       askPick: '挑一張換成{tag}',                            // 換籤面板標題
       askSwap: '這張已經是{from}，要換成{tag}嗎？',          // 換籤：挑到已經有籤的那張先問
       askSwapGo: '換成{tag}',                                // 換籤：先問的那一下，確定的鈕（第 4 棒畫面二）
-      askDone: '《{album}》換成{tag}了。',                    // 換好的吐司
+      askDone: '《{album}》換成{tag}：{fx}。',                // 換好的吐司（v8.2 S4：帶那種籤的效果句，跟整新 docMintDone 同一種寫法；{fx}＝engine v8TagInfo）
       ownerAsk: '熟客有事找你，點他看看。',                  // 第一次有委託：舞台上老闆那句泡泡
+      // v8.2 S1（dev/v8/build/MAIN.md 第三輪；NOTES-E4）：三段線索由寬到窄＝open 試聽＋年代（▶ 跟著這一句）→ hint 哪一箱 → ini 樂手名字開頭。
+      //   openMute＝靜音或沒有試聽時的第一段（只講年代、不提「聽」）。只用 year、bin、artist 三個欄位（熟客知識只講查得到的）
       askBy: {
-        xiaoyu: { open: '我一直在找這張，你聽聽看。', hint: '好像是 {dec}的，應該在{bin}那箱。', ini: '我只記得樂手名字是「{ini}」開頭。',
+        xiaoyu: { open: '我一直在找這張，你聽聽看，好像是 {dec}的。', openMute: '我一直在找一張 {dec}的唱片。', hint: '應該是放在{bin}那箱吧。', ini: '我只記得樂手名字是「{ini}」開頭。',
           got: '這張就是{name}在找的。交給老闆轉給她？', thanks: '謝謝你！你挑一張，我拿{tag}的跟你換。', kept: '你也喜歡喔？那你先留著聽！', lapse: '那張沒找到也沒關係啦，我下次自己再來翻。' },
-        akai: { open: '幫我找一張，你先聽聽看。', hint: '{dec}的，在{bin}那箱，這個我記得很清楚。', ini: '樂手名字是「{ini}」開頭，這個我確定。',
+        akai: { open: '幫我找一張，你先聽聽看，{dec}的。', openMute: '幫我找一張 {dec}的唱片。', hint: '在{bin}那箱，這個我記得很清楚。', ini: '樂手名字是「{ini}」開頭，這個我確定。',
           got: '這張就是{name}在找的。交給老闆轉給他？', thanks: '謝啦。你那張……我拿{tag}的跟你換。', kept: '你要留著喔？好啦，算你識貨。', lapse: '算了，那張我自己再找。' },
-        datou: { open: '有一張我一直找不到，你聽一下。', hint: '{dec}的東西，應該是放在{bin}那箱。', ini: '樂手名字……「{ini}」開頭，對，就是這個。',
+        datou: { open: '有一張我一直找不到，你聽一下，{dec}的東西。', openMute: '有一張我一直找不到，{dec}的東西。', hint: '我記得是放在{bin}那箱。', ini: '樂手名字……「{ini}」開頭，對，就是這個。',
           got: '這張就是{name}在找的。交給老闆轉給他？', thanks: '太好了！你挑一張，我拿{tag}的跟你換。', kept: '你也要喔？那下次借我放一下。', lapse: '那張先不用了，我再問問別人。' },
-        afang: { open: '店裡想放這張，你幫我聽聽看。', hint: '應該是 {dec}的，大概在{bin}那箱。', ini: '樂手的名字，好像是「{ini}」開頭。',
+        afang: { open: '店裡想放這張，你幫我聽聽看，應該是 {dec}的。', openMute: '店裡想放一張 {dec}的唱片。', hint: '大概在{bin}那箱。', ini: '樂手的名字，好像是「{ini}」開頭。',
           got: '這張就是{name}在找的。交給老闆轉給她？', thanks: '謝謝你。挑一張吧，我拿{tag}的跟你換。', kept: '你也喜歡？那你留著，我再找找。', lapse: '沒關係，店裡先放別的。' },
-        laochen: { open: '這張我找了好多年，你聽聽看。', hint: '我記得是 {dec}的，該在{bin}那箱。', ini: '樂手名字是「{ini}」開頭，我只記得這個。',
+        laochen: { open: '這張我找了好多年，你聽聽看，是 {dec}的。', openMute: '有張 {dec}的唱片，我找了好多年。', hint: '照理說該在{bin}那箱。', ini: '樂手名字是「{ini}」開頭，我只記得這個。',
           got: '這張就是{name}在找的。交給老闆轉給他？', thanks: '真是謝謝你。挑一張，我拿{tag}的跟你換。', kept: '你留著也好，好唱片有人聽就好。', lapse: '不急，我慢慢找就好。' },
-        zhoujie: { open: '幫我留意一張，你先聽聽看。', hint: '{dec}的，照理會放在{bin}那箱。', ini: '樂手名字「{ini}」開頭，其他就看你了。',
+        zhoujie: { open: '幫我留意一張，你先聽聽看，{dec}的。', openMute: '幫我留意一張 {dec}的唱片。', hint: '照理會放在{bin}那箱。', ini: '樂手名字「{ini}」開頭，其他就看你了。',
           got: '這張就是{name}在找的。交給老闆轉給她？', thanks: '謝了。挑一張，我拿{tag}的跟你換。', kept: '你要留著？眼光不錯。', lapse: '找不到就算了，下次有緣再說。' }
       }
     }

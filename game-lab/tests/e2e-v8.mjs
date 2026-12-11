@@ -24,8 +24,10 @@
 //   U9  委託（活店 &crowd=1、有聲音〔假播放器〕、冷知識保證段講過了）：熟客頭上「！」→ 點他 → 三段（每段等點；▶ 放的是目標那張、按 ▶ 不換句）→ 提示那句出現＝「！」收掉
 //       → 點那一箱（翻箱子不算）→ 買 → 確認（先留著／交給老闆）→ 換籤面板（只有 swap 裡的能點）→ 點一張＝換好籤、退錢、吐司；整件 ≤6 下；關抽屜＝細條、「！」都不在
 //   U10 這份存檔第一次點熟客：冷知識保證段照舊先講，委託三段接在後面（那一句他把手上那張放下、▶ 是目標那張）
-//   U11 細條（活店關）：在「下一位」正上方、不捲動；點它＝小泡泡三段（每段等點、▶）；聽過再點＝提示＋名字；點外面收。買到還沒決定＝細條變色、按「下一位」先回到確認；先留著＝進包包、細條不在
-//   U12 第一次的老闆泡泡：委託那句先（不計時、不擋操作：點包包照開、泡泡收掉、記成看過）→ 下一次來客畫面盲選那句 → 之後不再出；靜音時細條第一段直接是提示
+//   U11 細條（活店關）：在「下一位」正上方、不捲動；點它＝小泡泡三段（每段等點、▶）；聽過再點＝照樣三段（v8.2 S1：試聽＋年代 → 哪一箱 → 名字開頭；細條聽到哪一箱才換成有箱子那句）；點外面收。
+//       買到還沒決定＝細條變色、按「下一位」先回到確認；先留著＝進包包、細條不在
+//   U12 第一次的老闆泡泡：盲選那句先（v8.2 S3：盲選只擺這一位、委託整輪都在；不計時、不擋操作：點包包照開、泡泡收掉、記成看過）→ 下一次來客畫面委託那句 → 之後不再出；
+//       靜音時細條第一段只講年代（openMute，沒有 ▶）
 //   U12b 委託過期（這一輪打完沒交）：下一次來客畫面一則吐司「名字：那句」、細條不在、一件只講一次
 //   U13 ?v8=0（沒有快照的一趟）＝畫面跟改版前（HEAD 往回第一個沒有 C.v8 的提交的 game-lab，另開一個本機伺服器）逐像素一樣：來客畫面、新進那箱的抽屜；假時鐘＋固定亂數，
 //       店裡的人那幾框不比（眨眼、呼吸照店景時間走）；HEAD 連拍三張（選中框的虛線一明一暗）對到哪一張都算；沒對上整個重拍、最多三次（同 e2e-v7 V0）；第一個尺寸另外拍 v8 開著的一張當對照（一定要差）
@@ -269,18 +271,21 @@ async function runSize(browser, w, h) {
           if (i < 0) { res.push({ k, ok: false, d: `手上沒有${U.tag[k]}` }); continue; }
           const rig = await rigTag(page, { i, mode });
           if (!rig) { res.push({ k, ok: false, d: `${U.tag[k]}那張造不出${mode}` }); continue; }
+          // v8.2 S6：簽名那手他照實出（提示明指他出的那一色）＝不是「看得出來的唬」：這手的「看穿」章只可能來自簽名（現在不該有）
+          if (k === 'sign') await C(page, Y => { const p = window.__lab.rawDuel().plan; p.hint.attr = Y; p.hint.kind = 'one'; p.hint.not = null; }, rig.Y);
           await throwHold(page, { i, attr: rig.X });
           const m = await callLook(page);
           await shot(page, k, w, h);
           let ok1;
           const wantChip = m.tag && m.tag.n ? U.chip.replace('{name}', U.tag[k]).replace('{d}', (m.tag.n > 0 ? '+' : '−') + Math.abs(m.tag.n)) : null;
-          if (k === 'sign') ok1 = !!m.tag && m.tag.k === 'sign' && !m.chip && !!m.sign && m.sign.tx === U.signLine && m.sign.in && m.sign.fs >= 10 && m.big.includes(await C(page, () => window.DipLabContent.v7.ui.bigSaw));
+          // v8.2 S6（BUGS C）：王牌還沒丟（Q idle）的簽名剋中＝沒有翻面（tag 沒 flip）→ 不出簽名那一行、不蓋「看穿」的章、沒有小籤
+          if (k === 'sign') ok1 = !!m.tag && m.tag.k === 'sign' && !m.tag.flip && !m.chip && !m.sign && !m.big.includes(await C(page, () => window.DipLabContent.v7.ui.bigSaw));
           else ok1 = !!m.tag && m.tag.k === k && m.tag.to === (mode === 'hit' ? 'e' : 'p') && !!m.chip && m.chip.tx === wantChip && m.chip.k.includes(k) && m.chip.in && !m.chip.overV && m.chip.fs >= 10 && !m.sign && !!m.tagEv && m.tagEv.n === m.tag.n;
           // 下一手：上一手那行與上一手小列
           await tapGo(page);
           const n2 = await callLook(page);
           const ok2 = !!n2.lp && !!n2.lp.tag && n2.lp.tag.k === k && n2.lp.tag.tx === U.tag[k] && n2.lp.tag.in && !n2.lp.eTag &&
-            (!n2.last || (k === 'sign' ? n2.last.sign === U.signLine : n2.last.chip === wantChip));
+            (!n2.last || (k === 'sign' ? !n2.last.sign : n2.last.chip === wantChip));   // v8.2 S6：沒翻面的簽名，上一手那行也不寫
           await shot(page, k + '-next', w, h);
           // U3：上一手小列點你那張＝唱片資訊有那一行；他那張沒有
           let ok3 = true, d3 = '';
@@ -292,7 +297,7 @@ async function runSize(browser, w, h) {
             d3 = `；唱片資訊：上一手你那張「${lpP && lpP.tx}」（要「${wl}」）、他那張 ${lpE ? '有' : '沒有'}`;
           }
           res.push({ k, ok: ok1 && ok2 && ok3, d: `${U.tag[k]}（第 ${i} 張出${rig.X}、他第 ${rig.j} 張出${rig.Y}、差 ${rig.gap}${rig.adj != null ? "→調成 " + rig.adj : ""}）：${m.kind} 扣他 ${m.toE}／扣你 ${m.toP}、事件 ${J(m.tag)}；` +
-            (k === 'sign' ? `那一行「${m.sign && m.sign.tx}」在框裡 ${m.sign && m.sign.in}、章 ${J(m.big)}` : `小籤「${m.chip && m.chip.tx}」（要「${wantChip}」）在框裡 ${m.chip && m.chip.in}、蓋數字 ${m.chip && m.chip.overV}`) +
+            (k === 'sign' ? `沒翻面（flip ${!!(m.tag && m.tag.flip)}）：那一行 ${m.sign ? '「' + m.sign.tx + '」' : '沒有'}、章 ${J(m.big)}` : `小籤「${m.chip && m.chip.tx}」（要「${wantChip}」）在框裡 ${m.chip && m.chip.in}、蓋數字 ${m.chip && m.chip.overV}`) +
             `；下一手：小列你那張「${n2.lp && n2.lp.tag && n2.lp.tag.tx}」他那張有籤 ${n2.lp && n2.lp.eTag}、上一手那行 ${n2.last ? `「${n2.last.chip || n2.last.sign}」` : '（沒顯示）'}${d3}` });
           await setHandTags(page, ['first', 'mint', 'sign', null, null, null]); await sleep(300);
         }
@@ -319,7 +324,8 @@ async function runSize(browser, w, h) {
                 return { s: s ? s.textContent : null, e: e ? e.textContent : null, sIn: !!s && inB(s), eIn: !!e && inB(e), order: !!(s && e) && R(s).top < R(e).top }; });
               await shot(page, 'sign-enc', w, h);
               await tapGo(page);
-              okE = !!ev && ev.via === 'sign' && ln.s === U.signLine && !!ln.e && ln.sIn && ln.eIn && ln.order && m.big.length >= 1;
+              // v8.2 S6：真的因簽名翻面（tag.flip）＝那一行「簽名：王牌翻面」＋翻面那行；簽名不再蓋「看穿」的章（他照實出＝也不是看穿）
+              okE = !!ev && ev.via === 'sign' && !!m.tag && m.tag.flip === true && ln.s === U.signLine && !!ln.e && ln.sIn && ln.eIn && ln.order && !m.big.includes(await C(page, () => window.DipLabContent.v7.ui.bigSaw));
               dE = `王牌出過之後簽名剋中（他照實出）：翻面 ${J(ev)}、結果框「${ln.s}」＋「${ln.e}」都在框裡 ${ln.sIn && ln.eIn}、簽名那句在上 ${ln.order}、章 ${J(m.big)}`;
             } else dE = '簽名那張造不出剋中' + J(await C(page, () => { const d = window.__lab.rawDuel(); return { over: d.over, n: d.n }; }));
           } else { okE = false; dE = `這一場王牌沒有「看穿」翻面：${J(enc0)}`; }
@@ -677,7 +683,8 @@ async function runSize2(browser, w, h, first) {
       await sleep(1500);
       const d0 = await ecDbg(page);
       const look = await C(page, () => {
-        const one = document.querySelector('.ec-drawer .ec-one'), pk = one && one.querySelector('.ec-pk'), wd = pk && pk.querySelector('.ec-pkw'), bt = one && one.querySelector('[data-a=blind]'), pv = one && one.querySelector('.ec-bpv'), th = document.querySelector('.ec-drawer .ec-th[data-i="0"]');
+        // v8.2 S2：兩包並排（.ec-two）；這裡量第一包（紙上價錢貼紙 .ec-pkpr；舊的單包是 .ec-bpv）
+        const one = document.querySelector('.ec-drawer .ec-one'), pk = one && one.querySelector('.ec-pk'), wd = pk && pk.querySelector('.ec-pkw'), bt = one && one.querySelector('[data-a=blind]'), pv = one && one.querySelector('.ec-pkpr, .ec-bpv'), th = document.querySelector('.ec-drawer .ec-th[data-i="0"]');
         const R = e => e.getBoundingClientRect(), inside = (a, b) => a.left >= b.left - .5 && a.right <= b.right + .5 && a.top >= b.top - .5 && a.bottom <= b.bottom + .5;
         return { pk: !!pk, words: wd ? [...wd.children].map(e => e.textContent) : [], wordsTx: wd ? wd.textContent : '', wIn: !!(pk && wd && inside(R(wd), R(pk))), bt: bt ? bt.textContent : '', pv: pv ? pv.textContent : '', thpk: !!(th && th.classList.contains('ec-thpk')), cover: !!(one && one.querySelector('.ec-cv img, img.ec-cvimg')) };
       });
@@ -692,15 +699,16 @@ async function runSize2(browser, w, h, first) {
       await until(page, () => !window.DipLabEcon.debug().unw, null, 4000);
       const ms = Date.now() - t0;
       await sleep(500);
-      const fin = await C(page, () => { const r = window.__lab.run, B = r.shop.blind, one = document.querySelector('.ec-drawer .ec-one'), g = one && one.querySelector('.v8t');
-        return { id: B && B.id, bought: !!(B && B.bought), tag: B && B.tag || null, bag: r.bag.includes(B && B.id), rtag: (r.tag || {})[B && B.id] || null, chip: g ? g.textContent : null, chipK: g ? g.dataset.v8t || g.className : null,
+      // v8.2 S2：存的是兩包的形狀 {pos, packs:[…], bought: 索引}（第一顆鈕＝第一包）
+      const fin = await C(page, () => { const r = window.__lab.run, B0 = r.shop.blind, B = B0 && Array.isArray(B0.packs) ? B0.packs[B0.bought] : B0, one = document.querySelector('.ec-drawer .ec-one'), g = one && one.querySelector('.v8t');
+        return { id: B && B.id, bought: !!(B0 && B0.bought === 0), tag: B && B.tag || null, bag: r.bag.includes(B && B.id), rtag: (r.tag || {})[B && B.id] || null, chip: g ? g.textContent : null, chipK: g ? g.dataset.v8t || g.className : null,
           album: B && window.DipLabContent.cards[B.id] ? window.DipLabContent.cards[B.id].album : '', toast: [...document.querySelectorAll('.lb-toast')].map(e => e.textContent).join('|'), pk: !!document.querySelector('.ec-drawer .ec-one .ec-pk') }; });
       await opaque(page, '.lb-toast'); await shot2(page, 'blind-open', w, h);
       await tapBox(page, '.ec-drawer [data-a=close]');
       await until(page, () => !document.querySelector('.ec-drawer'), null, 5000); await sleep(800);
       const bs1 = await C(page, () => window.__lab.stage.blindState());
       const wOk = bv && look.words.length === 3 && bv.words.every((x, i) => look.words[i] === x);
-      const ok = !!bv && !!bs0 && bs0.bin === 'new' && !!hot && d0.ids[0] === '#blind' && d0.idx === 0 && look.pk && wOk && look.wIn && look.bt === U.blindBuy && /1,500/.test(look.pv) && look.thpk && drawerOk(sc0) &&
+      const ok = !!bv && !!bs0 && bs0.bin === 'new' && !!hot && d0.ids[0] === '#blind0' && d0.ids[1] === '#blind1' && d0.idx === 0 && look.pk && wOk && look.wIn && look.bt === U.blindBuy && /1,500/.test(look.pv) && look.thpk && drawerOk(sc0) &&
         mid.unw && mid.layer && !mid.toast.includes(fin.album) && ms <= 1300 && fin.bought && fin.bag && !fin.pk && fin.toast.includes('《' + fin.album + '》') &&
         (fin.tag ? fin.rtag === fin.tag && fin.chip === U.tag[fin.tag] : !fin.rtag && !fin.chip) && bs1 === null && !errs(page).length;
       record('U8', size, ok, `舞台小包 ${J(bs0)}；真點箱子 ${hot ? hot.id : '沒點到'} → 抽屜第一格 ${d0.ids[0]}（idx ${d0.idx}）：牛皮紙 ${look.pk}、手寫詞 ${J(look.words)}（要 ${J(bv && bv.words)}、在紙上 ${look.wIn}）、` +
@@ -730,7 +738,7 @@ async function runSize2(browser, w, h, first) {
         const on = (await page.screenshot({ clip })).toString('base64');
         await C(page, () => { window.__lab.stage.blind(null); }); await sleep(400);
         const off = (await page.screenshot({ clip })).toString('base64');
-        await C(page, () => { window.__lab.stage.blind(function () { var r = window.__lab.run, v = r && window.DipLabEngine.blindView(r, window.DipLabContent); return window.__lab.screen() === 'night' && v && !v.bought && v.why !== 'notNow' ? { bin: 'new' } : null; }); });
+        await C(page, () => { window.__lab.stage.blind(function () { var r = window.__lab.run, v = r && window.DipLabEngine.blindView(r, window.DipLabContent); return window.__lab.screen() === 'night' && v && !v.bought && v.why !== 'notNow' ? { bin: 'new', n: (v.packs || []).length || 1 } : null; }); });
         const dd = await pxDiff(browser, on, off);
         px = { rect, n: dd.n, area: rect.w * rect.h };
       }
@@ -745,7 +753,7 @@ async function runSize2(browser, w, h, first) {
       await until(page, () => !window.DipLabEcon.debug().unw, null, 2000);
       const ms = Date.now() - t0;
       await sleep(200);
-      const fin = await C(page, () => { const r = window.__lab.run, B = r.shop.blind, c = B && window.DipLabContent.cards[B.id]; return { bag: r.bag.includes(B && B.id), album: c ? c.album : '', toast: [...document.querySelectorAll('.lb-toast')].map(e => e.textContent).join('|') }; });
+      const fin = await C(page, () => { const r = window.__lab.run, B0 = r.shop.blind, B = B0 && Array.isArray(B0.packs) ? B0.packs[B0.bought] : B0, c = B && window.DipLabContent.cards[B.id]; return { bag: r.bag.includes(B && B.id), album: c ? c.album : '', toast: [...document.querySelectorAll('.lb-toast')].map(e => e.textContent).join('|') }; });
       await opaque(page, '.lb-toast'); await shot2(page, 'blind-skip', w, h);
       const ok = !!px && px.n >= px.area * 0.25 && u1 && ms <= 300 && fin.bag && fin.toast.includes('《' + fin.album + '》') && !errs(page).length;
       record('U8b', size, ok, `舞台小包那一塊 ${J(px && px.rect)}：畫／不畫差 ${px ? px.n : '?'} 點（面積 ${px ? px.area : '?'}）；拆紙中 ${u1} → 點一下 ${ms} ms 就翻開、進包包 ${fin.bag}、吐司「${fin.toast}」；${errTxt(page)}`);
@@ -764,7 +772,7 @@ async function runSize2(browser, w, h, first) {
       await sleep(1200);
       await tapBox(page, '.ec-drawer .ec-one [data-a=blind]');
       await sleep(100);
-      const r = await C(page, () => { const run = window.__lab.run, B = run.shop.blind, c = B && window.DipLabContent.cards[B.id];
+      const r = await C(page, () => { const run = window.__lab.run, B0 = run.shop.blind, B = B0 && Array.isArray(B0.packs) ? B0.packs[B0.bought] : B0, c = B && window.DipLabContent.cards[B.id];
         return { unw: window.DipLabEcon.debug().unw, layer: !!document.querySelector('.ec-unw'), pk: !!document.querySelector('.ec-drawer .ec-one .ec-pk'), bag: run.bag.includes(B && B.id), album: c ? c.album : '', toast: [...document.querySelectorAll('.lb-toast')].map(e => e.textContent).join('|') }; });
       const ok = !!bs && bs.rm && !r.unw && !r.layer && !r.pk && r.bag && r.toast.includes('《' + r.album + '》') && !errs(page).length;
       record('U8c', size, ok, `減少動態：小包 ${J(bs)}（rm＝不晃）；買了 0.1 秒：拆紙中 ${r.unw}、那一層 ${r.layer}、還是牛皮紙 ${r.pk}、進包包 ${r.bag}、吐司「${r.toast}」；${errTxt(page)}`);
@@ -842,6 +850,9 @@ async function runSize2(browser, w, h, first) {
       const done = await C(page, () => { const r = window.__lab.run; return { tag: r.tag || {}, money: r.money, toast: [...document.querySelectorAll('.lb-toast')].map(e => e.textContent).join('|'), sub: window.DipLabEcon.debug().sub }; });
       const pickId = pick && (pick.id || null);
       const album = await C(page, id => { const c = id && window.DipLabContent.cards[id]; return c ? c.album : ''; }, pickId);
+      // v8.2 S4：換好的吐司帶籤效果句（askDone 有 {fx}；字從 v8TagInfo 拿）
+      const fxA = await C(page, k => { const i = window.DipLabEngine.v8TagInfo(window.__lab.run, window.DipLabContent, k); return i && i.fx ? i.fx : ''; }, A.k);
+      const doneTx = U.askDone.replace('{album}', album).replace('{tag}', U.tag[A.k]).replace('{fx}', fxA).replace(/：。$/, '。');
       await shot2(page, 'ask-done', w, h);
       await tapBox(page, '.ec-drawer [data-a=close]');
       await until(page, () => !document.querySelector('.ec-drawer') && window.__lab.screen() === 'night', null, 5000); await sleep(900);
@@ -852,7 +863,7 @@ async function runSize2(browser, w, h, first) {
         s2 && s2.text === L.hint && nx2 && nx2.includes(L.more) && mk2 === 0 && sv.v8 && sv.v8.told && s3 && s3.text === L.ini && !s3.more && !!bh && ti >= 0 &&
         got.sub && got.sub.kind === 'askGot' && got.q === L.got && got.keep === L.keep && got.give === L.give && got.money === m0 - A.price && !got.inBag && got.state === 'got' && drawerOk(scG) &&
         sw.askt.includes(A.name) && sw.askt.includes(L.thanks) && sw.hd.includes(L.pick) && swapOk && sw.all > 0 && drawerOk(scS) &&
-        !!pickId && done.tag[pickId] === A.k && done.money === m0 && done.toast.includes(U.askDone.replace('{album}', album).replace('{tag}', U.tag[A.k])) && !done.sub &&
+        !!pickId && done.tag[pickId] === A.k && done.money === m0 && !!fxA && done.toast.includes(doneTx) && !done.sub &&
         !after.bar && after.mk === 0 && !after.ask && clicks <= 6 && !errs(page).length;
       record('U9', size, ok, `${A.name}（${A.who}）找《${A.id}》（${A.binZh}、${A.price}）：進門停下 ${!!reg}、頭上「！」${mkN} 個（在他頭上 ${markOk}）→ 點他 → 「${s1 && s1.text}」（▶ ${s1 && s1.play}、等點 ${s1 && s1.wait}；3 秒後還在 ${s1b && s1b.i === s1.i}；` +
         `按 ▶ 放了 ${J(au)}、鈕亮 ${plOn}、沒換句 ${s1c && s1c.i === s1.i}）→「${s2 && s2.text}」（鈕「${nx2}」、「！」剩 ${mk2}、記成聽過 ${!!(sv.v8 && sv.v8.told)}）→「${s3 && s3.text}」→ 點${A.binZh}那箱、翻到第 ${ti} 張 → 買：` +
@@ -917,11 +928,12 @@ async function runSize2(browser, w, h, first) {
       await tapBox(page, '.v8pop', 12, 8); await sleep(300);
       const p2 = await popTx();
       const sv = await saveV8(page);
+      const bar2 = await C(page, () => { const b = document.querySelector('.v8ask'); return b ? { tx: (b.querySelector('.tx') || b).textContent, aria: b.getAttribute('aria-label') || '' } : null; });   // v8.2 S1：聽到哪一箱＝細條當下換成有箱子的那句
       await tapBox(page, '.v8pop', 12, 8); await sleep(300);
       const p3 = await popTx();
       await tapBox(page, '.v8pop', 12, 8); await sleep(300);
       const p4 = await popTx();
-      // 聽過再點＝提示（▶）＋名字；點外面收
+      // 聽過再點：v8.2 S1 年代在第一段，照樣三段（第一段帶 ▶）；點外面收
       await tapBox(page, '.v8ask'); await sleep(300);
       const q1 = await popTx();
       await tapBox(page, '.lb-night .nh'); await sleep(300);
@@ -945,12 +957,12 @@ async function runSize2(browser, w, h, first) {
       await tapBox(page, '.ec-drawer [data-a=close]');
       await until(page, () => !document.querySelector('.ec-drawer') && window.__lab.screen() === 'night', null, 5000); await sleep(800);
       const gone = await C(page, () => !document.querySelector('.v8ask'));
-      const barOk = cmp ? !!bar && !!go && cmp.row && Math.abs(bar.y - go.y) <= 1 && Math.abs(bar.h - go.h) <= 1 && bar.r <= go.x && go.x - bar.r <= 8 && bar.w <= 60 && barTx.includes(A.name) && cmp.aria.includes(L.bar) && cmp.aria.includes(A.name)
-        : !!bar && !!go && bar.b <= go.y + .5 && go.y - bar.b <= 12 && bar.h <= 32 && barTx.includes(L.bar) && barTx.includes(A.name);
+      const barOk = cmp ? !!bar && !!go && cmp.row && Math.abs(bar.y - go.y) <= 1 && Math.abs(bar.h - go.h) <= 1 && bar.r <= go.x && go.x - bar.r <= 8 && bar.w <= 60 && barTx.includes(A.name) && cmp.aria.includes(L.bar0) && cmp.aria.includes(A.name)
+        : !!bar && !!go && bar.b <= go.y + .5 && go.y - bar.b <= 12 && bar.h <= 32 && barTx.includes(L.bar0) && barTx.includes(A.name);   // v8.2 S1：還沒聽到哪一箱＝bar0（只有年代）
       const ok = barOk && (h < 600 || !cmp) && scrollOk(sc) &&
-        p1 && p1.tx === L.open && p1.pl && au.includes(A.id) && p1b && p1b.tx === L.open && p2 && p2.tx === L.hint && p2.nx.includes(L.more) && sv.v8 && sv.v8.told && p3 && p3.tx === L.ini && !p4 &&
-        q1 && q1.tx === L.hint && q1.pl && !q2 && g1.got && g1.st === 'got' && g2.scr === 'night' && g2.sub === 'askGot' && k.st === 'kept' && k.bag && k.toast.includes(A.name + '：' + L.kept) && gone && !errs(page).length;
-      record('U11', size, ok, `${cmp ? '矮螢幕收成一格「' + barTx + '」（aria「' + cmp.aria + '」）' + J(bar && { x: Math.round(bar.x), y: Math.round(bar.y), w: Math.round(bar.w), h: Math.round(bar.h) }) + '、「下一位」' + J(go && { x: Math.round(go.x), y: Math.round(go.y), h: Math.round(go.h) }) : '細條「' + barTx + '」' + J(bar && { y: Math.round(bar.y), h: Math.round(bar.h) }) + '、「下一位」上緣 ' + (go && Math.round(go.y)) + '（間距 ' + (bar && go ? Math.round(go.y - bar.b) : '?') + '）'}、捲動 ${J(sc)}；點它：「${p1 && p1.tx}」▶ ${p1 && p1.pl}（放了 ${J(au)}、3 秒後還在 ${p1b && p1b.tx === L.open}）→「${p2 && p2.tx}」［${p2 && p2.nx}］→「${p3 && p3.tx}」→ 收 ${!p4}；` +
+        p1 && p1.tx === L.open && p1.pl && p1.nx.includes(L.more) && au.includes(A.id) && p1b && p1b.tx === L.open && p2 && p2.tx === L.hint && p2.nx.includes(L.more) && sv.v8 && sv.v8.told && bar2 && bar2.tx === L.bar && bar2.aria.includes(L.bar) && p3 && p3.tx === L.ini && !p4 &&
+        q1 && q1.tx === L.open && q1.pl && !q2 && g1.got && g1.st === 'got' && g2.scr === 'night' && g2.sub === 'askGot' && k.st === 'kept' && k.bag && k.toast.includes(A.name + '：' + L.kept) && gone && !errs(page).length;
+      record('U11', size, ok, `${cmp ? '矮螢幕收成一格「' + barTx + '」（aria「' + cmp.aria + '」）' + J(bar && { x: Math.round(bar.x), y: Math.round(bar.y), w: Math.round(bar.w), h: Math.round(bar.h) }) + '、「下一位」' + J(go && { x: Math.round(go.x), y: Math.round(go.y), h: Math.round(go.h) }) : '細條「' + barTx + '」' + J(bar && { y: Math.round(bar.y), h: Math.round(bar.h) }) + '、「下一位」上緣 ' + (go && Math.round(go.y)) + '（間距 ' + (bar && go ? Math.round(go.y - bar.b) : '?') + '）'}、捲動 ${J(sc)}；點它：「${p1 && p1.tx}」▶ ${p1 && p1.pl}（放了 ${J(au)}、3 秒後還在 ${p1b && p1b.tx === L.open}）［${p1 && p1.nx}］→「${p2 && p2.tx}」［${p2 && p2.nx}］（細條換成「${bar2 && bar2.tx}」）→「${p3 && p3.tx}」→ 收 ${!p4}；` +
         `聽過再點「${q1 && q1.tx}」▶ ${q1 && q1.pl}、點外面收 ${!q2}；買到沒決定：細條變色 ${g1.got}（${g1.st}）→ 按「下一位」＝${g2.scr} 畫面、抽屜 ${g2.sub} → 先留著：${k.st}、進包包 ${k.bag}、吐司「${k.toast}」→ 細條不在 ${gone}；${errTxt(page)}`);
     } catch (e) { record('U11', size, false, 'exception ' + e.stack); }
     await ctx.close();
@@ -967,7 +979,7 @@ async function runSize2(browser, w, h, first) {
       const waitSay = async ms => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const v = await v8say(); if (v.length) return v; const ow = await box(page, '.ds-say.wait:not(.v8s)'); if (ow) { await sleep(700); await page.touchscreen.tap(ow.cx, ow.cy); } await sleep(300); } return []; };
       const a1 = await waitSay(15000);
       const sv1 = await saveV8(page);
-      await opaque(page, '.ds-say.v8s'); await shot2(page, 'first-ask', w, h);
+      await opaque(page, '.ds-say.v8s'); await shot2(page, 'first-blind', w, h);   // v8.2 S3（NOTES-U6）：盲選先（盲選只擺這一位、委託整輪都在）
       await sleep(3000);
       const a2 = await v8say();
       // 不擋操作：點包包照開、泡泡收掉
@@ -975,11 +987,11 @@ async function runSize2(browser, w, h, first) {
       const bagOpen = await until(page, () => !!document.querySelector('.lb-sheet.float.bag'), null, 4000);
       const a3 = await v8say();
       await jsClick(page, '.lb-sheet.float.bag [data-a=close]'); await sleep(500);
-      // 盲選那句：同一個來客畫面不出第二則；下一次來客畫面（重新整理、繼續）才說
+      // 委託那句：同一個來客畫面不出第二則；下一次來客畫面（重新整理、繼續）才說
       let b1 = await waitSay(4000), via = 'same';
       if (!b1.length) { await openTitle(page, Q('')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000); b1 = await waitSay(15000); via = 'reload'; }
       const sv2 = await saveV8(page);
-      await opaque(page, '.ds-say.v8s'); await shot2(page, 'first-blind', w, h);
+      await opaque(page, '.ds-say.v8s'); await shot2(page, 'first-ask', w, h);
       await page.touchscreen.tap(Math.round(w / 2), 50); await sleep(400);
       await openTitle(page, Q('')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000);
       const c1 = await waitSay(6000);
@@ -987,10 +999,10 @@ async function runSize2(browser, w, h, first) {
       await tapBox(page, '.v8ask'); await sleep(300);
       const p1 = await C(page, () => { const e = document.querySelector('.v8pop'); return e ? { tx: (e.querySelector('.tx') || {}).textContent || '', pl: !!e.querySelector('.pl') } : null; });
       const A = await askV(page);
-      const ok = a1.length === 1 && a1[0] === U.ownerAsk && sv1.seen.v8ask && !sv1.seen.v8blind && a2.length === 1 && bagOpen && !a3.length && b1.length === 1 && b1[0] === U.ownerBlind && sv2.seen.v8blind && !c1.length &&
-        p1 && p1.tx === A.lines.hint && !p1.pl && !errs(page).length;
-      record('U12', size, ok, `委託第一次：「${a1.join('｜')}」（記成看過 ${sv1.seen.v8ask}、盲選還沒 ${!sv1.seen.v8blind}）、3 秒後還在 ${a2.length === 1}；點包包照開 ${bagOpen}、泡泡收掉 ${!a3.length}；` +
-        `盲選第一次（${via === 'same' ? '關包包重畫來客畫面' : '下一次來客畫面'}）：「${b1.join('｜')}」（記成看過 ${sv2.seen.v8blind}）；再進來：${c1.length ? '又出 ' + c1.join('｜') : '不再出'}；靜音的細條第一段「${p1 && p1.tx}」▶ ${p1 && p1.pl}；${errTxt(page)}`);
+      const ok = a1.length === 1 && a1[0] === U.ownerBlind && sv1.seen.v8blind && !sv1.seen.v8ask && a2.length === 1 && bagOpen && !a3.length && b1.length === 1 && b1[0] === U.ownerAsk && sv2.seen.v8ask && !c1.length &&
+        p1 && p1.tx === A.lines.openMute && !p1.pl && !errs(page).length;   // v8.2 S1：靜音＝第一段只剩年代（openMute，沒有 ▶）
+      record('U12', size, ok, `盲選第一次：「${a1.join('｜')}」（記成看過 ${sv1.seen.v8blind}、委託還沒 ${!sv1.seen.v8ask}）、3 秒後還在 ${a2.length === 1}；點包包照開 ${bagOpen}、泡泡收掉 ${!a3.length}；` +
+        `委託第一次（${via === 'same' ? '關包包重畫來客畫面' : '下一次來客畫面'}）：「${b1.join('｜')}」（記成看過 ${sv2.seen.v8ask}）；再進來：${c1.length ? '又出 ' + c1.join('｜') : '不再出'}；靜音的細條第一段「${p1 && p1.tx}」▶ ${p1 && p1.pl}；${errTxt(page)}`);
     } catch (e) { record('U12', size, false, 'exception ' + e.stack); }
     await ctx.close();
   }
@@ -1408,15 +1420,18 @@ async function runSize3(browser, w, h) {
       await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 60; });
       await setHandTags(page, ['first', 'mint', 'sign', null, null, null]); await sleep(400);
       const hs = [];
-      for (const [k, mode] of [['first', 'hit'], ['mint', 'hurt'], ['sign', 'hit']]) {
+      // v8.2 S6：簽名兩手＝第一手王牌在等翻面（Q wait）＝真的因簽名翻面（tag.flip）；第二手這場已經翻過＝沒翻（列表沒有那顆、詳情沒有那一行）。簽名那兩手他照實出（不是看穿）
+      for (const [k, mode, fl] of [['first', 'hit'], ['mint', 'hurt'], ['sign', 'hit', 'flip'], ['sign', 'hit', 'again']]) {
         const v = await C(page, () => window.DipLabDuel.api().view());
         const i = (v.tags || []).findIndex(x => x === k);
+        if (fl === 'flip') await C(page, () => { const Q = window.__lab.rawDuel().p.enc; if (Q) { Q.state = 'wait'; Q.start = Q.from = 0; } });
         const rig = i >= 0 ? await rigTag(page, { i, mode }) : null;
-        if (!rig) { hs.push({ k, n: null, why: `${U.tag[k]}造不出${mode}` }); continue; }
+        if (!rig) { hs.push({ k, fl, n: null, why: `${U.tag[k]}造不出${mode}` }); continue; }
+        if (k === 'sign') await C(page, Y => { const p = window.__lab.rawDuel().plan; p.hint.attr = Y; p.hint.kind = 'one'; p.hint.not = null; }, rig.Y);
         await throwHold(page, { i, attr: rig.X });
         const m = await callLook(page);
         const n = await C(page, () => { const d = window.__lab.rawDuel(); return d.log[d.log.length - 1].n; });
-        hs.push({ k, n, chip: m.chip, sign: m.sign, tag: m.tag });
+        hs.push({ k, fl, n, chip: m.chip, sign: m.sign, tag: m.tag });
         await tapGo(page);
         await setHandTags(page, ['first', 'mint', 'sign', null, null, null]); await sleep(300);
       }
@@ -1433,17 +1448,21 @@ async function runSize3(browser, w, h) {
         await C(page, n => window.DipLabDuel.recap('hand', n), x.n); await sleep(350);
         const d = await C(page, src => { const chipOf = (0, eval)('(' + src + ')'), el = document.querySelector('.dl .dl-rc'), bd = el && el.querySelector('.rc-bd'), s = el && el.querySelector('.rc-res .nts li.v8s');
           return el ? { view: el.dataset.view, n: +el.dataset.n, chip: chipOf(el.querySelector('.rc-res .v2 .v8c'), el), sign: s ? { tx: s.textContent, in: chipOf(s, el).in, color: getComputedStyle(s).color } : null, sw: bd ? bd.scrollWidth - bd.clientWidth : 0 } : null; }, String(chipOf));
-        if (x.k !== 'mint') await shot3(page, 'recap-' + x.k, w, h);
-        det.push(Object.assign({ k: x.k }, d || {}));
+        if (x.k !== 'mint') await shot3(page, 'recap-' + x.k + (x.fl ? '-' + x.fl : ''), w, h);
+        det.push(Object.assign({ k: x.k, fl: x.fl }, d || {}));
       }
       await C(page, () => window.DipLabDuel.recap(false)); await sleep(200);
       const want1 = x => (x.k === 'sign' ? U.tag.sign : x.chip && x.chip.tx);
-      const okRows = !!rows && hs.every(x => { if (!x.n) return false; const r = rows.find(y => y.n === x.n); return !!r && !!r.chip && r.chip.tx === want1(x) && r.chip.k.includes(x.k) && r.chip.in && r.chip.color === RGB[x.k] && r.chip.bg === 'rgb(255, 255, 255)' && r.chip.fs >= 10 && r.sw <= 1; });
-      const okDet = det.length === 3 && det.every(d => { const x = hs.find(y => y.k === d.k); if (d.view !== 'hand' || d.n !== x.n || d.sw > 1) return false;
-        if (d.k === 'sign') return !d.chip && !!d.sign && d.sign.tx === U.signLine && d.sign.in && d.sign.color === RGB.sign && !!x.sign && x.sign.tx === U.signLine;
+      // v8.2 S6：簽名沒翻面那手（again）＝列表沒有那顆、詳情沒有那一行、結果框也沒有；翻面那手（flip）照舊有
+      const okRows = !!rows && hs.every(x => { if (!x.n) return false; const r = rows.find(y => y.n === x.n); if (!r || r.sw > 1) return false;
+        if (x.fl === 'again') return !r.chip && !!x.tag && !x.tag.flip && !x.sign;
+        return !!r.chip && r.chip.tx === want1(x) && r.chip.k.includes(x.k) && r.chip.in && r.chip.color === RGB[x.k] && r.chip.bg === 'rgb(255, 255, 255)' && r.chip.fs >= 10; });
+      const okDet = det.length === 4 && det.every(d => { const x = hs.find(y => y.k === d.k && y.fl === d.fl); if (d.view !== 'hand' || d.n !== x.n || d.sw > 1) return false;
+        if (d.fl === 'again') return !d.chip && !d.sign;
+        if (d.k === 'sign') return !d.chip && !!d.sign && d.sign.tx === U.signLine && d.sign.in && d.sign.color === RGB.sign && !!x.sign && x.sign.tx === U.signLine && !!x.tag && x.tag.flip === true;
         return !!d.chip && !!x.chip && d.chip.tx === x.chip.tx && d.chip.fs === x.chip.fs && d.chip.color === x.chip.color && d.chip.bg === 'rgb(255, 255, 255)' && d.chip.in && !d.sign; });
       record('U19', size, ok && okRows && okDet && !errs(page).length,
-        `三手：${hs.map(x => `第 ${x.n} 手 ${U.tag[x.k]}（結果框「${x.k === 'sign' ? x.sign && x.sign.tx : x.chip && x.chip.tx}」${x.chip ? ' ' + x.chip.fs + 'px' : ''}）`).join('、')}；` +
+        `四手：${hs.map(x => `第 ${x.n} 手 ${U.tag[x.k]}${x.fl === 'flip' ? '（翻面）' : x.fl === 'again' ? '（翻過了）' : ''}（結果框「${x.k === 'sign' ? x.sign && x.sign.tx : x.chip && x.chip.tx}」${x.chip ? ' ' + x.chip.fs + 'px' : ''}）`).join('、')}；` +
         `列表 ${rows ? rows.map(r => `${r.n}:${r.chip ? r.chip.tx : '—'}${r.sw > 1 ? '（溢出 ' + r.sw + '）' : ''}`).join('、') : '沒開'}；詳情 ${det.map(d => `${d.n}:${d.chip ? d.chip.tx + ' ' + d.chip.fs + 'px' : ''}${d.sign ? '「' + d.sign.tx + '」' : ''}`).join('、')}；${errTxt(page)}`);
     } catch (e) { record('U19', size, false, 'exception ' + e.stack); }
     await ctx.close();
@@ -1803,11 +1822,653 @@ async function runSizeU4(browser, w, h) {
   }
 }
 
+// ===================================================================================== 第五部分（v8.2 畫面棒 U5：MAIN.md 第三輪 S2、S4、S6；施工筆記 dev/v8/build/NOTES-U5.md；截圖 V8_SHOTS5，預設 scratchpad v8/u5/shots/e2e）
+//   U25  S6 唱片資訊（對決裡長按簽名那張）：還沒丟王牌＝fx.sign；這場王牌不翻面（p.enc 拿掉）＝signNone；王牌丟過等條件＝fx.sign；簽名剋中翻面（via 'sign'）之後＝signDone（v8SignState 一致）
+//   U25b S6 包包點簽名那張：上一場翻過留下來的（run.encCarry 對得上這張王牌）＝signDone；拿掉＝fx.sign
+//   U26  S2 新進那箱兩包並排：舞台兩個小包（blindState n 2、後面那包真的畫了）；抽屜前兩格 #blind0／#blind1、兩張牛皮紙並排（同高同寬、不相交）、各自三個詞＝blindView.packs[i].words（在紙上、
+//        不蓋價錢貼紙、字級 ≥10）、貼紙寫價錢、各自一顆「買下拆開」（≥44、字沒被截、在紙下面）、中間直寫「二選一」、縮圖列前兩格牛皮紙；不捲。點第二包的紙＝描框移過去；
+//        買第二包＝當下一句吐司 blindBack（還在拆紙、還沒爆雷）→ 拆完：只剩 #blind1 那格（翻開那張）、進包包、第一包沒進包包、錢扣對、進包包那句（帶籤＝接效果那一行）；關抽屜＝小包不在了
+//   U27  S4 拆開的吐司：帶籤那包（第一包改成簽名）＝「《專輯》進包包，−$1,500・簽名：…。」（唱片資訊那一行＝engine v8TagInfo；class long v8got；在畫面裡）；沒籤那包＝只有進包包那句
+//   U28  S4 戰利品收下帶籤那張：吐司 tagGot（「《專輯》進包包・…」；那一行＝星數下面那一行同一句；class keep v8got；只出一次）；包包帶籤
+//   U28b S4 委託換籤（換成簽名、上一場翻過留下來的）：吐司 askDone 的效果句＝v8TagInfo 的 fx（＝signDone，不寫死）
+//   U29  錢不夠：兩包照樣並排、兩顆鈕都灰、寫錢不夠（字沒被截）、不捲；點灰的那顆＝什麼都沒動。U29b 減少動態：買了直接翻開（沒有拆紙那一層）、兩句吐司同時出
+//   U29c 舊存檔（v8.1 一包、買過：{pos, id, price, tag, bought:true}）＝照舊單包畫法（翻開那張、封面帶籤、沒有買鈕、沒有兩包並排）；舞台沒有小包
+const SHOTS5 = process.env.V8_SHOTS5 || '/tmp/claude-0/s/913273823859/scratchpad/v8/u5/shots/e2e';
+try { fs.mkdirSync(SHOTS5, { recursive: true }); } catch (_) {}
+const shot5 = (page, name, w, h) => page.screenshot({ path: `${SHOTS5}/u5-${name}-${w}x${h}.png` }).catch(() => {});
+// 每一顆吐司出來的當下記下來（字、class）：計時收掉的也查得到
+const U5T = () => {
+  window.__u5t = [];
+  const go = () => new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType !== 1) continue; const L = n.classList.contains('lb-toast') ? [n] : [...n.querySelectorAll('.lb-toast')];
+    L.forEach(e => window.__u5t.push({ t: performance.now(), tx: e.textContent, cls: e.className })); } }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.documentElement) go(); else document.addEventListener('DOMContentLoaded', go);
+};
+async function page5(browser, w, h, o = {}) {
+  const { ctx, page } = await page8(browser, w, h);
+  if (o.rm) await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(U5T);
+  return { ctx, page };
+}
+const tlog = page => C(page, () => (window.__u5t || []).map(x => ({ tx: x.tx, cls: x.cls })));
+const mtx = n => String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+// 簽名那一行的三種字（字從 content 拿）：on＝fx.sign、done＝signDone、none＝signNone
+const signLines = page => C(page, () => { const U = window.DipLabContent.v8.ui, f = fx => U.infoLine.replace('{name}', U.tag.sign).replace('{fx}', fx); return { on: f(U.fx.sign), done: f(U.signDone), none: f(U.signNone) }; });
+// 新進那箱的兩包並排（.ec-two）現在的樣子：每一包的紙、三個詞、價錢貼紙、鈕；中間「二選一」；縮圖列前兩格
+const pairLook = page => C(page, () => {
+  const dr = document.querySelector('.ec-drawer'), two = dr && dr.querySelector('.ec-one.ec-two'); if (!two) return null;
+  const R = e => e.getBoundingClientRect(), A = r => [r.left, r.top, r.right, r.bottom].map(x => Math.round(x * 10) / 10);
+  const inside = (a, b) => a.left >= b.left - .5 && a.right <= b.right + .5 && a.top >= b.top - .5 && a.bottom <= b.bottom + .5;
+  const X = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+  const inV = r => r.left >= -0.5 && r.right <= innerWidth + 0.5 && r.top >= -0.5 && r.bottom <= innerHeight + 0.5;
+  const or = two.querySelector('.ec-or'), orR = or && R(or), orCs = or && getComputedStyle(or);
+  const pcs = [...two.querySelectorAll('.ec-pc')].map(pc => {
+    const pk = pc.querySelector('.ec-pk2'), wd = pk && pk.querySelector('.ec-pkw'), pr = pk && pk.querySelector('.ec-pkpr'), bt = pc.querySelector('[data-a=blind]');
+    // 詞的範圍量字本身（Range：<i> 是 block、比字寬；轉角度也算進去）
+    const pkR = pk && R(pk), prR = pr && R(pr), btR = bt && R(bt), ws = wd ? [...wd.children] : [], TR = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+    return { on: pc.classList.contains('on'), i: pk ? +pk.dataset.i : -1, words: ws.map(e => e.textContent), wIn: ws.length > 0 && ws.every(e => inside(TR(e), pkR)), wOver: !prR || ws.some(e => X(TR(e), prR)),
+      fs: ws[0] ? parseFloat(getComputedStyle(ws[0]).fontSize) : 0, pr: pr ? pr.textContent : '', prIn: !!prR && inside(prR, pkR), pk: pkR ? A(pkR) : null, pkIn: !!pkR && inV(pkR),
+      bt: bt ? bt.textContent : '', btW: bt ? +bt.dataset.w : -1, btDis: bt ? bt.disabled : null, btH: btR ? btR.height : 0, btIn: !!btR && inV(btR), poor: !!(bt && bt.querySelector('.ec-poor')),
+      btClip: !!bt && (bt.scrollWidth > bt.clientWidth + 1 || bt.scrollHeight > bt.clientHeight + 1), btUnder: !!(btR && pkR) && btR.top >= pkR.bottom - 0.5 };
+  });
+  return { pcs, or: or ? or.textContent : null, orVis: !!or && orCs.display !== 'none' && orCs.visibility !== 'hidden' && orR.width > 0 && orR.height > 0, orR: orR ? A(orR) : null,
+    bts: dr.querySelectorAll('[data-a=blind]').length, th: [...dr.querySelectorAll('.ec-th')].slice(0, 2).map(e => e.classList.contains('ec-thpk')) };
+});
+// 兩包並排的檢查（can＝買得起：鈕寫 blindBuy、能按；買不起：兩顆都灰、寫錢不夠）
+const pairOk = (p, bv, U, can = true) => !!p && !!bv && Array.isArray(bv.packs) && p.pcs.length === 2 && p.pcs.every((c, i) => c.i === i && J(c.words) === J(bv.packs[i].words) && c.wIn && !c.wOver && c.fs >= 10 &&
+    c.pr.includes(mtx(bv.packs[i].price)) && c.prIn && c.pkIn && c.btIn && c.btUnder && c.btH >= 44 && !c.btClip && c.btW === i && c.btDis === !can && (can ? c.bt === U.blindBuy : c.poor)) &&
+  p.pcs[0].pk[2] <= p.pcs[1].pk[0] + 0.5 && Math.abs(p.pcs[0].pk[1] - p.pcs[1].pk[1]) <= 1 && Math.abs((p.pcs[0].pk[2] - p.pcs[0].pk[0]) - (p.pcs[1].pk[2] - p.pcs[1].pk[0])) <= 1 &&
+  p.or === U.blindOr && p.orVis && p.orR[0] >= p.pcs[0].pk[2] - 0.5 && p.orR[2] <= p.pcs[1].pk[0] + 0.5 && p.th.length === 2 && p.th.every(Boolean) && p.bts === 2;
+const pairTx = p => p ? p.pcs.map((c, i) => `第 ${i + 1} 包 ${J(c.words)} ${c.fs}px「${c.pr}」［${c.bt}］${Math.round(c.btH)}px${c.on ? '（選中）' : ''}${c.wOver ? '✗詞蓋到價錢' : ''}${c.btClip ? '✗鈕字被截' : ''}`).join('／') + `；中間「${p.or}」` : '沒有兩包並排';
+// 舞台上兩個小包：後面那包（左邊 11 格只有它）畫兩包／一包的像素要差（場景格 → 畫面座標：同 U8b）
+async function backPackPx(browser, page) {
+  const rect = await C(page, () => {
+    const st = window.__lab.stage, sh = st.shop, hb = st.host.getBoundingClientRect(), B = st.blindState(); if (!B || !B.rect || B.n !== 2) return null;
+    const pts = sh.hotPoints(); let a = null, b = null;
+    for (const p of pts) for (const q of pts) if (Math.abs(p.art[0] - q.art[0]) > 30 && Math.abs(p.art[1] - q.art[1]) > 30) { a = p; b = q; break; }
+    if (!a) return null;
+    const sx = (b.x - a.x) / (b.art[0] - a.art[0]), sy = (b.y - a.y) / (b.art[1] - a.art[1]);
+    return { x: Math.round(hb.left + a.x + (B.rect[0] - a.art[0] - 0.5) * sx), y: Math.round(hb.top + a.y + (B.rect[1] - a.art[1] - 0.5) * sy), w: Math.round(11 * sx), h: Math.round(B.rect[3] * sy) };
+  });
+  if (!rect) return null;
+  const clip = { x: Math.max(0, rect.x), y: Math.max(0, rect.y), width: rect.w, height: rect.h };
+  const two = (await page.screenshot({ clip })).toString('base64');
+  await C(page, () => { window.__lab.stage.blind(() => ({ bin: 'new', n: 1 })); }); await sleep(400);
+  const one = (await page.screenshot({ clip })).toString('base64');
+  await C(page, () => { window.__lab.stage.blind(function () { var r = window.__lab.run, v = r && window.DipLabEngine.blindView(r, window.DipLabContent); return window.__lab.screen() === 'night' && v && !v.bought && v.why !== 'notNow' ? { bin: 'new', n: (v.packs || []).length || 1 } : null; }); });
+  await sleep(300);
+  const dd = await pxDiff(browser, two, one);
+  return { rect, n: dd.n, area: rect.w * rect.h };
+}
+// 種好的那一個空檔：第一包掛 k（null＝不掛）、第二包不掛（存成兩包的形狀；只動 run.shop.blind）
+const blindPatch = k => `(run, s, Ct, E) => { const B = E.blindCur(run, Ct); if (!B || !Array.isArray(B.packs)) return; run.shop = run.shop || {};
+  run.shop.blind = { pos: B.pos, packs: B.packs.map((p, i) => { const q = { id: p.id, price: p.price }; if (i === 0 && ${J(k)}) q.tag = ${J(k)}; return q; }), bought: null }; }`;
+// 進包包那句（shopUi.bought；錢照引擎 moneyText）＋帶籤時接唱片資訊那一行（engine v8TagInfo）
+const boughtTx = (page, id, price, k) => C(page, ([id, price, k]) => { const Ct = window.DipLabContent, E = window.DipLabEngine, c = Ct.cards[id], t = k ? E.v8TagInfo(window.__lab.run, Ct, k) : null;
+  const s = Ct.shopUi.bought.replace('{album}', c ? c.album : '').replace('{n}', E.moneyText(price)); return { s, line: t ? t.line : null, full: t ? s + '・' + t.line : s, album: c ? c.album : '' }; }, [id, price, k]);
+const openNew = async page => { await C(page, () => { window.DipLabEcon.openBin('new'); }); await page.waitForSelector('.ec-drawer .ec-one', { timeout: 8000 }).catch(() => {}); await sleep(1300); };
+
+async function runSizeU5(browser, w, h) {
+  const size = `${w}x${h}`;
+
+  // ---------------- U25：簽名那一行（S6）：唱片資訊照這場王牌翻過沒換字 ----------------
+  if (want('U25')) {
+    const { ctx, page } = await page5(browser, w, h);
+    try {
+      const okD = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 40, maxHp: 40 }, patch: TAG_ALL });
+      const U = await C(page, () => window.DipLabContent.v8.ui), SL = await signLines(page);
+      await C(page, () => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 60; });
+      const st = () => C(page, () => window.DipLabEngine.v8SignState(window.__lab.rawDuel(), window.DipLabContent));
+      const look = async (i, name) => { const lp = await longPress(page, ctx, `.dl-p .tile[data-i="${i}"] .cvw`); const o = await infoOpen(page); await sleep(350); const l = await infoLine(page); if (name) await shot5(page, name, w, h); await closeInfo(page); await sleep(250); return lp && o ? l : null; };
+      const enc0 = await C(page, () => { const Q = window.__lab.rawDuel().p.enc; return Q ? { when: Q.when, give: Q.give, state: Q.state } : null; });
+      // 掛簽名的那一張＝出得了最高那一軸的第一張（休息中、被封的那一色不算）
+      const si = await C(page, () => { const E = window.DipLabEngine, d = window.__lab.rawDuel(), L = E.legalActions(d);
+        return d.p.hand.findIndex((c, k) => c && L.some(x => x.i === k && x.attr === ['c', 'o', 'h'].reduce((m, a) => (c[a] > c[m] ? a : m), 'c'))); });
+      await setHandTags(page, Array.from({ length: 6 }, (_, k) => (k === si ? 'sign' : null))); await sleep(400);
+      const s1 = await st(), l1 = await look(si, 'sign-on');
+      // 這場王牌不翻面（p.enc 拿掉）＝signNone；量完放回去
+      await C(page, () => { const d = window.__lab.rawDuel(); window.__u5enc = d.p.enc; d.p.enc = null; window.DipLabDuel.api().rerender(); }); await sleep(300);
+      const s2 = await st(), l2 = await look(si, 'sign-none');
+      await C(page, () => { const d = window.__lab.rawDuel(); d.p.enc = window.__u5enc; window.DipLabDuel.api().rerender(); }); await sleep(300);
+      // 王牌丟過、等條件（wait）＝還沒翻＝照舊 fx.sign
+      await C(page, () => { const Q = window.__lab.rawDuel().p.enc; if (Q) { Q.state = 'wait'; Q.start = Q.from = 0; } });
+      const s3 = await st(), l3 = await look(si);
+      // 簽名剋中（他照實出：看穿只能是簽名給的）＝翻面 via 'sign' → 之後再看簽名那張＝signDone
+      const rig = si >= 0 && enc0 ? await rigTag(page, { i: si, mode: 'hit' }) : null;
+      let ev = null;
+      if (rig) {
+        await C(page, Y => { const p = window.__lab.rawDuel().plan; p.hint.attr = Y; p.hint.kind = 'one'; p.hint.not = null; }, rig.Y);
+        await throwHold(page, { i: si, attr: rig.X });
+        ev = await C(page, () => { const hd = window.DipLabDuel.debug().hands.slice(-1)[0], e = hd && hd.evs.find(x => x.t === 'encore'); return e ? { via: e.via || null, give: e.give } : null; });
+        await tapGo(page);
+      }
+      const j = await C(page, () => window.__lab.rawDuel().p.hand.findIndex(c => !!c));
+      await setHandTags(page, Array.from({ length: 6 }, (_, k) => (k === j ? 'sign' : null))); await sleep(400);
+      const s4 = await st(), l4 = await look(j, 'sign-done');
+      const lk = (l, want) => !!l && l.tx === want && l.b === U.tag.sign && l.k.includes('sign');
+      const ok = okD && !!enc0 && si >= 0 && s1 === 'on' && lk(l1, SL.on) && s2 === 'none' && lk(l2, SL.none) && s3 === 'on' && lk(l3, SL.on) && !!ev && ev.via === 'sign' && s4 === 'done' && lk(l4, SL.done) && !errs(page).length;
+      record('U25', size, ok, `王牌翻面 ${J(enc0)}；第 ${si} 張掛簽名：還沒丟王牌（${s1}）「${l1 && l1.tx}」／這場王牌不翻面（${s2}）「${l2 && l2.tx}」／王牌丟過等條件（${s3}）「${l3 && l3.tx}」` +
+        `→ 簽名剋中翻面 ${J(ev)} → 第 ${j} 張掛簽名（${s4}）「${l4 && l4.tx}」（要「${SL.done}」）；${errTxt(page)}`);
+    } catch (e) { record('U25', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+  // ---------------- U25b：包包裡的簽名那張：上一場翻過留下來的（run.encCarry）＝signDone；沒有＝fx.sign ----------------
+  if (want('U25b')) {
+    const { ctx, page } = await page5(browser, w, h);
+    try {
+      await start(page, { patch: (run, s, Ct, E) => {
+        let n = 0; for (const id of run.bag) { const r = E.tagSet(run, Ct, id, ['sign', 'first', 'mint'][n % 3]); if (r.ok) n++; }
+        for (const g of ['again', 'star', 'hit']) { run.encCarry = { give: g }; if (E.v8SignState(run, Ct) === 'done') return; }
+        run.encCarry = null;
+      } });
+      const U = await C(page, () => window.DipLabContent.v8.ui), SL = await signLines(page);
+      const cy = await C(page, () => window.__lab.run.encCarry || null);
+      await jsClick(page, '.lb-bagline [data-a=bag]');
+      await page.waitForSelector('.lb-sheet.float.bag', { timeout: 5000 }).catch(() => {}); await sleep(700);
+      const id = await C(page, () => { const r = window.__lab.run, s = document.querySelector('.lb-sheet.float.bag'), sr = s.getBoundingClientRect();
+        const t = [...s.querySelectorAll('.lb-ct[data-cid]')].find(t => (r.tag || {})[t.dataset.cid] === 'sign' && t.getBoundingClientRect().top >= sr.top && t.getBoundingClientRect().bottom <= innerHeight); return t ? t.dataset.cid : null; });
+      const tap = async name => { await jsClick(page, `.lb-sheet.float.bag .lb-ct[data-cid="${id}"] .lb-cv`); const o = await infoOpen(page); await sleep(350); const l = await infoLine(page); if (name) await shot5(page, name, w, h); await closeInfo(page); await sleep(300); return o ? l : null; };
+      const l1 = id ? await tap('bag-done') : null;
+      await C(page, () => { window.__lab.run.encCarry = null; });
+      const l2 = id ? await tap() : null;
+      const ok = !!cy && !!id && !!l1 && l1.tx === SL.done && l1.b === U.tag.sign && !!l2 && l2.tx === SL.on && !errs(page).length;
+      record('U25b', size, ok, `上一場留下來的翻面 ${J(cy)}；包包《${id}》簽名：「${l1 && l1.tx}」（要「${SL.done}」）→ 沒留下來「${l2 && l2.tx}」（要「${SL.on}」）；${errTxt(page)}`);
+    } catch (e) { record('U25b', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+
+  // ---------------- U26：新進那箱兩包並排（S2） ----------------
+  if (want('U26')) {
+    const { ctx, page } = await page5(browser, w, h);
+    try {
+      await start(page, { q: Q(''), seed: { pos: 9, money: 3000 }, seen: SEEN2 });
+      const U = await C(page, () => window.DipLabContent.v8.ui);
+      const bv = await C(page, () => window.DipLabEngine.blindView(window.__lab.run, window.DipLabContent));
+      const bs0 = await C(page, () => window.__lab.stage.blindState());
+      const px = await backPackPx(browser, page);
+      await shot5(page, 'stage', w, h);
+      const hot = await tapHot(page, `h => h.id === 'bin:new'`);
+      await page.waitForSelector('.ec-drawer .ec-two', { timeout: 8000 }).catch(() => {});
+      await sleep(1500);
+      const d0 = await ecDbg(page), p0 = await pairLook(page), sc0 = await drawerFit(page), m0 = await C(page, () => window.__lab.run.money);
+      await shot5(page, 'pair', w, h);
+      // 點第二包的紙＝選它（描框移過去；不翻走、還是兩包並排）
+      await tapBox(page, '.ec-drawer .ec-two .ec-pk2[data-i="1"]'); await sleep(600);
+      const d1 = await ecDbg(page), p1 = await pairLook(page);
+      // 買第二包
+      const n0 = (await tlog(page)).length;
+      await tapBox(page, '.ec-drawer .ec-two [data-a=blind][data-w="1"]');
+      await sleep(150);
+      const mid = await C(page, () => ({ unw: window.DipLabEcon.debug().unw, layer: !!document.querySelector('.ec-unw') }));
+      const tMid = (await tlog(page)).slice(n0);
+      await until(page, () => !window.DipLabEcon.debug().unw, null, 4000); await sleep(500);
+      const fin = await C(page, () => { const r = window.__lab.run, B = r.shop.blind, P = (B && B.packs) || [], d = window.DipLabEcon.debug(), g = document.querySelector('.ec-drawer .ec-one .v8t');
+        return { bought: B ? B.bought : null, p0: P[0] && P[0].id, p1: P[1] && P[1].id, tag1: (P[1] && P[1].tag) || null, price1: P[1] ? P[1].price : 0, bag0: r.bag.includes(P[0] && P[0].id), bag1: r.bag.includes(P[1] && P[1].id),
+          money: r.money, two: !!document.querySelector('.ec-drawer .ec-two'), ids: d.ids.slice(0, 3), idx: d.idx, chip: g ? g.textContent : null }; });
+      const want1 = await boughtTx(page, fin.p1, fin.price1, fin.tag1);
+      const tAll = (await tlog(page)).slice(n0), tx = tAll.map(t => t.tx);
+      await opaque(page, '.lb-toast'); await shot5(page, 'pair-bought', w, h);
+      const sc1 = await drawerFit(page);
+      await tapBox(page, '.ec-drawer [data-a=close]');
+      await until(page, () => !document.querySelector('.ec-drawer'), null, 5000); await sleep(800);
+      const bs1 = await C(page, () => window.__lab.stage.blindState());
+      const stOk = !!bs0 && bs0.bin === 'new' && bs0.n === 2 && !!bs0.rect && bs0.rect[2] > 14 && !!px && px.n >= px.area * 0.2;
+      const pickOk = d1.idx === 1 && !!p1 && pairOk(p1, bv, U) && !p1.pcs[0].on && p1.pcs[1].on && !!p0 && p0.pcs[0].on && !p0.pcs[1].on;
+      const backOk = tMid.some(t => t.tx === U.blindBack) && !tMid.some(t => t.tx.includes('《' + want1.album + '》')) && mid.unw && mid.layer;
+      const buyOk = fin.bought === 1 && fin.bag1 && !fin.bag0 && fin.money === m0 - fin.price1 && !fin.two && fin.ids[0] === '#blind1' && !fin.ids.includes('#blind0') && fin.idx === 0 &&
+        tx.includes(want1.full) && (fin.tag1 ? fin.chip === U.tag[fin.tag1] : !fin.chip && !tx.some(s => s.startsWith(want1.s + '・')));
+      const ok = stOk && !!hot && d0.ids[0] === '#blind0' && d0.ids[1] === '#blind1' && d0.idx === 0 && pairOk(p0, bv, U) && drawerOk(sc0) && pickOk && backOk && buyOk && drawerOk(sc1) && bs1 === null && !errs(page).length;
+      record('U26', size, ok, `舞台 ${J(bs0)}、後面那包畫／不畫差 ${px ? px.n : '?'} 點（面積 ${px ? px.area : '?'}）；真點箱子 → 抽屜前兩格 ${J(d0.ids.slice(0, 2))}：${pairTx(p0)}、捲動 ${J(sc0)}；` +
+        `點第二包的紙 → idx ${d1.idx}、描框在第 ${p1 ? p1.pcs.findIndex(c => c.on) + 1 : '?'} 包；買第二包 0.15 秒：拆紙中 ${mid.unw}、吐司 ${J(tMid.map(t => t.tx))}；拆完：bought ${fin.bought}、進包包 ${fin.bag1}（第一包 ${fin.bag0}）、` +
+        `錢 ${m0}→${fin.money}、列 ${J(fin.ids)}、籤 ${fin.tag1}（封面「${fin.chip}」）、吐司 ${J(tx)}（要「${want1.full}」）；關抽屜後小包 ${J(bs1)}；${errTxt(page)}`);
+    } catch (e) { record('U26', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+
+  // ---------------- U27：拆開的吐司（S4） ----------------
+  if (want('U27')) {
+    for (const v of [{ k: 'sign', buy: 0, nm: 'tag' }, { k: 'first', buy: 1, nm: 'plain' }]) {
+      const { ctx, page } = await page5(browser, w, h);
+      try {
+        await start(page, { q: Q(''), seed: { pos: 9, money: 3000 }, seen: SEEN2, patch: blindPatch(v.k) });
+        const U = await C(page, () => window.DipLabContent.v8.ui);
+        const B = await C(page, () => JSON.parse(JSON.stringify(window.__lab.run.shop.blind)));
+        await openNew(page);
+        const n0 = (await tlog(page)).length;
+        await tapBox(page, `.ec-drawer .ec-two [data-a=blind][data-w="${v.buy}"]`);
+        await until(page, () => !window.DipLabEcon.debug().unw, null, 4000); await sleep(600);
+        const P = B.packs[v.buy], tk = P.tag || null;
+        const wt = await boughtTx(page, P.id, P.price, tk);
+        const L = (await tlog(page)).slice(n0);
+        const got = L.find(t => t.tx.startsWith(wt.s));
+        const look = await C(page, s => { const e = [...document.querySelectorAll('.lb-toast')].find(x => x.textContent.startsWith(s)); if (!e) return null; const r = e.getBoundingClientRect();
+          return { fit: r.left >= -0.5 && r.right <= innerWidth + 0.5 && e.scrollWidth <= e.clientWidth + 1 }; }, wt.s);
+        const run = await C(page, id => ({ tag: (window.__lab.run.tag || {})[id] || null, bag: window.__lab.run.bag.includes(id) }), P.id);
+        await opaque(page, '.lb-toast'); await shot5(page, 'unwrap-' + v.nm, w, h);
+        const ok = !!got && L.some(t => t.tx === U.blindBack) && run.bag && (tk ? got.tx === wt.full && /(^| )v8got( |$)/.test(got.cls) && /(^| )long( |$)/.test(got.cls) && run.tag === tk && !!wt.line && wt.line.startsWith(U.tag[tk] + '：') : got.tx === wt.s && !run.tag) &&
+          !!look && look.fit && !errs(page).length;
+        record('U27', size, ok, `${tk ? U.tag[tk] + '那包' : '沒籤那包'}（第 ${v.buy + 1} 包）：吐司 ${J(L.map(t => t.tx))}（要「${wt.full}」、class ${got && got.cls}）、在畫面裡 ${look && look.fit}；包包 ${run.bag}、籤 ${run.tag}；${errTxt(page)}`);
+      } catch (e) { record('U27', size, false, 'exception ' + e.stack); }
+      await ctx.close();
+    }
+  }
+
+  // ---------------- U28：戰利品收下帶籤那張（S4） ----------------
+  if (want('U28')) {
+    const { ctx, page } = await page5(browser, w, h);
+    try {
+      const sc = await toLoot(page);
+      const U = await C(page, () => window.DipLabContent.v8.ui);
+      await lootUp(page); await sleep(500);
+      const rt = await rowTag(page);
+      const under = await C(page, ti => { const t = document.querySelector(`.lt-c[data-k="${ti}"] .lt-tx`); return t ? t.textContent : null; }, rt.ti);
+      const wt = await C(page, ([id, k]) => { const Ct = window.DipLabContent, E = window.DipLabEngine, c = Ct.cards[id], t = E.v8TagInfo(window.__lab.run, Ct, k), U = Ct.v8.ui;
+        return { album: c ? c.album : '', line: t ? t.line : '', full: U.tagGot.replace('{album}', c ? c.album : '').replace('{line}', t ? t.line : '') }; }, [rt.tid, rt.k]);
+      const n0 = (await tlog(page)).length;
+      await jsClick(page, `.lt-c [data-pick="${rt.tid}"]`); await sleep(500);
+      const L = (await tlog(page)).slice(n0), got = L.find(t => t.tx === wt.full);
+      await opaque(page, '.lb-toast.v8got'); await shot5(page, 'loot-got', w, h);
+      const look = await C(page, s => { const e = [...document.querySelectorAll('.lb-toast')].find(x => x.textContent === s); if (!e) return null; const r = e.getBoundingClientRect(); return { fit: r.left >= -0.5 && r.right <= innerWidth + 0.5 && r.top >= -0.5 && r.bottom <= innerHeight + 0.5 && e.scrollWidth <= e.clientWidth + 1 }; }, wt.full);
+      const kept = await C(page, id => ({ tag: (window.__lab.run.tag || {})[id] || null, bag: window.__lab.run.bag.includes(id) }), rt.tid);
+      // 換到來客畫面那句還在（.keep）；整段只有這一句講這張（不另外出一句「《…》進包包」）
+      const night = await waitScreen(page, 'night', 8000);
+      const stay = await C(page, s => [...document.querySelectorAll('.lb-toast')].some(x => x.textContent === s), wt.full);
+      const L2 = (await tlog(page)).slice(n0), plain = '《' + wt.album + '》進包包';
+      const ok = sc && !!rt.tid && !!got && /(^| )v8got( |$)/.test(got.cls) && /(^| )keep( |$)/.test(got.cls) && !!wt.line && under === wt.line && kept.bag && kept.tag === rt.k && !!look && look.fit &&
+        L2.filter(t => t.tx.includes(plain)).length === 1 && night && stay && !errs(page).length;
+      record('U28', size, ok, `戰利品列第 ${rt.ti} 張帶${U.tag[rt.k]}（星數下面「${under}」）→ 收下：吐司 ${J(L2.map(t => t.tx))}（要「${wt.full}」、只一句、class ${got && got.cls}）、在畫面裡 ${look && look.fit}；換到來客畫面還在 ${night && stay}；包包 ${kept.bag}、籤 ${kept.tag}；${errTxt(page)}`);
+    } catch (e) { record('U28', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+  // ---------------- U28b：委託換籤（S4）：換成簽名、上一場翻過留下來的＝吐司的效果句是 signDone ----------------
+  if (want('U28b')) {
+    const { ctx, page } = await page5(browser, w, h);
+    try {
+      await start(page, { q: Q(''), seed: { pos: 9, money: 6000 }, seen: SEEN2 });
+      const U = await C(page, () => window.DipLabContent.v8.ui);
+      const A0 = await askV(page);
+      // 這一件改成換簽名＋上一場留下來的翻面（v8SignState＝done）
+      const cy = await C(page, () => { const r = window.__lab.run, Ct = window.DipLabContent, E = window.DipLabEngine; if (!r.ask) return null; r.ask.k = 'sign';
+        for (const g of ['again', 'star', 'hit']) { r.encCarry = { give: g }; if (E.v8SignState(r, Ct) === 'done') return r.encCarry; } r.encCarry = null; return null; });
+      const A = await askV(page);
+      await C(page, b => { window.DipLabEcon.openBin(b); }, A.bin);
+      await drawerReady(page); await sleep(600);
+      const ti = await flipTo(page, A.id);
+      await tapBox(page, '.ec-drawer .ec-one [data-a=buy]');
+      // 買下之後抽屜擋連點 450 ms（econ LOCK_MS）：等過了再按
+      await until(page, () => { const d = window.DipLabEcon.debug(); return !!(d.sub && d.sub.kind === 'askGot'); }, null, 4000); await sleep(700);
+      await tapBox(page, '.ec-drawer [data-a=askGive]');
+      await until(page, () => { const d = window.DipLabEcon.debug(); return !!(d.sub && d.sub.kind === 'askSwap'); }, null, 4000); await sleep(500);
+      const pick = await C(page, () => { const b = [...document.querySelectorAll('.ec-drawer [data-a=apick]')].find(b => !b.disabled && !b.querySelector('.v8t')); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, id: b.dataset.cid || b.getAttribute('data-id') }; });
+      const n0 = (await tlog(page)).length;
+      if (pick) await page.touchscreen.tap(pick.x, pick.y);
+      await until(page, () => window.DipLabEngine.askView(window.__lab.run, window.DipLabContent).state === 'done', null, 4000); await sleep(500);
+      const wt = await C(page, id => { const Ct = window.DipLabContent, E = window.DipLabEngine, U = Ct.v8.ui, c = id && Ct.cards[id], t = E.v8TagInfo(window.__lab.run, Ct, 'sign');
+        return { fx: t ? t.fx : '', sign: t ? t.sign : null, full: U.askDone.replace('{album}', c ? c.album : '').replace('{tag}', U.tag.sign).replace('{fx}', t ? t.fx : '').replace(/：。$/, '。') }; }, pick && pick.id);
+      const L = (await tlog(page)).slice(n0), got = L.find(t => t.tx === wt.full);
+      await opaque(page, '.lb-toast.v8got'); await shot5(page, 'ask-sign', w, h);
+      const tg = await C(page, id => (window.__lab.run.tag || {})[id] || null, pick && pick.id);
+      const ok = !!A0 && A0.state === 'open' && !!cy && ti >= 0 && !!pick && tg === 'sign' && wt.sign === 'done' && wt.fx === U.signDone && !!got && /(^| )v8got( |$)/.test(got.cls) && !errs(page).length;
+      record('U28b', size, ok, `委託 ${A0 && A0.name}《${A0 && A0.id}》改換簽名、上一場留下來的 ${J(cy)}；翻到第 ${ti} 張、買、交給老闆、點《${pick && pick.id}》→ 籤 ${tg}；吐司 ${J(L.map(t => t.tx))}（要「${wt.full}」、v8SignState ${wt.sign}）；${errTxt(page)}`);
+    } catch (e) { record('U28b', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+
+  // ---------------- U29：錢不夠；U29b 減少動態；U29c 舊存檔（一包、買過） ----------------
+  if (want('U29')) {
+    const { ctx, page } = await page5(browser, w, h);
+    try {
+      await start(page, { q: Q(''), seed: { pos: 9, money: 500 }, seen: SEEN2 });
+      const U = await C(page, () => window.DipLabContent.v8.ui);
+      const bv = await C(page, () => window.DipLabEngine.blindView(window.__lab.run, window.DipLabContent));
+      await openNew(page);
+      const p = await pairLook(page), sc = await drawerFit(page);
+      await shot5(page, 'poor', w, h);
+      await tapBox(page, '.ec-drawer .ec-two [data-a=blind][data-w="0"]'); await sleep(500);
+      const after = await C(page, () => { const r = window.__lab.run, B = r.shop && r.shop.blind; return { money: r.money, bought: B ? B.bought : null }; });
+      const ok = !!bv && bv.why === 'noMoney' && pairOk(p, bv, U, false) && drawerOk(sc) && after.money === 500 && after.bought == null && !errs(page).length;
+      record('U29', size, ok, `錢 $500（${bv && bv.why}）：${pairTx(p)}、兩顆灰 ${!!p && p.pcs.every(c => c.btDis)}、捲動 ${J(sc)}；點灰的那顆：錢 ${after.money}、bought ${after.bought}；${errTxt(page)}`);
+    } catch (e) { record('U29', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+  if (want('U29b')) {
+    const { ctx, page } = await page5(browser, w, h, { rm: true });
+    try {
+      await start(page, { q: Q(''), seed: { pos: 9, money: 3000 }, seen: SEEN2, patch: blindPatch('mint') });
+      const U = await C(page, () => window.DipLabContent.v8.ui);
+      const B = await C(page, () => JSON.parse(JSON.stringify(window.__lab.run.shop.blind)));
+      await openNew(page);
+      const n0 = (await tlog(page)).length;
+      await tapBox(page, '.ec-drawer .ec-two [data-a=blind][data-w="0"]'); await sleep(120);
+      const m = await C(page, () => ({ unw: window.DipLabEcon.debug().unw, layer: !!document.querySelector('.ec-unw'), two: !!document.querySelector('.ec-drawer .ec-two'), chip: (document.querySelector('.ec-drawer .ec-one .v8t') || {}).textContent || null }));
+      const L = (await tlog(page)).slice(n0);
+      const wt = await boughtTx(page, B.packs[0].id, B.packs[0].price, 'mint');
+      await opaque(page, '.lb-toast.v8got'); await shot5(page, 'rm-bought', w, h);
+      const ok = !m.unw && !m.layer && !m.two && m.chip === U.tag.mint && L.some(t => t.tx === U.blindBack) && L.some(t => t.tx === wt.full) && !errs(page).length;
+      record('U29b', size, ok, `減少動態：買第一包 0.12 秒：拆紙 ${m.unw}／那一層 ${m.layer}、還是兩包 ${m.two}、封面籤「${m.chip}」；吐司 ${J(L.map(t => t.tx))}（要「${wt.full}」）；${errTxt(page)}`);
+    } catch (e) { record('U29b', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+  if (want('U29c')) {
+    const { ctx, page } = await page5(browser, w, h);
+    try {
+      // 舊存檔（v8.1 一包的形狀）：{pos, id, price, tag, bought:true}＋那張已經在包包
+      await start(page, { q: Q(''), seed: { pos: 9, money: 3000 }, seen: SEEN2, patch: `(run, s, Ct, E) => { const B = E.blindCur(run, Ct); if (!B) return; const id = B.packs[0].id; run.bag.push(id);
+        if (!E.tagSet(run, Ct, id, 'first').ok) { run.tag = run.tag || {}; run.tag[id] = 'first'; } run.shop = run.shop || {}; run.shop.blind = { pos: run.pos, id, price: 1500, tag: 'first', bought: true }; }` });
+      const U = await C(page, () => window.DipLabContent.v8.ui);
+      const bv = await C(page, () => window.DipLabEngine.blindView(window.__lab.run, window.DipLabContent));
+      const bs = await C(page, () => window.__lab.stage.blindState());
+      await openNew(page);
+      const d = await ecDbg(page), sc = await drawerFit(page);
+      const look = await C(page, () => { const one = document.querySelector('.ec-drawer .ec-one'), g = one && one.querySelector('.v8t'); return { two: !!document.querySelector('.ec-drawer .ec-two'), pk: !!(one && one.querySelector('.ec-pk')), chip: g ? g.textContent : null, img: !!(one && one.querySelector('img')), buy: !!(one && one.querySelector('[data-a=blind]')) }; });
+      await shot5(page, 'old-save', w, h);
+      const ok = !!bv && bv.bought && bs === null && d.ids[0] === '#blind0' && d.ids[1] !== '#blind1' && !look.two && !look.pk && look.chip === U.tag.first && look.img && !look.buy && drawerOk(sc) && !errs(page).length;
+      record('U29c', size, ok, `舊存檔一包買過：blindView bought ${bv && bv.bought}、舞台小包 ${J(bs)}；抽屜 ${J(d.ids.slice(0, 3))}：兩包並排 ${look.two}、牛皮紙 ${look.pk}、封面 ${look.img}、籤「${look.chip}」、還有買鈕 ${look.buy}、捲動 ${J(sc)}；${errTxt(page)}`);
+    } catch (e) { record('U29c', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+}
+
+// ===================================================================================== 第六部分（v8.2 畫面棒 U6：MAIN.md 第三輪 S1、S3、S5、S6；施工筆記 dev/v8/build/NOTES-U6.md；截圖 V8_SHOTS6，預設 scratchpad v8/u6/shots/e2e）
+//   U30 S3（新的一趟從第 1 位走到第 8 位；&crowd=1&fast=1、存檔像新帳號：第一晚、櫃檯、新貨、熟客介紹、盲選、委託都沒看過；對決直接判贏、不買東西）：
+//       每一位（來客畫面＋那一位之前的市集）「第一次」的話（第一晚教學、老闆盲選／委託那句、市集那句、上場那句、櫃檯／換王牌／流派鎖著／新貨吐司、熟客介紹、今天留的那張）≤1 則；
+//       每則一趟最多一次；有盲選的第一位講的是盲選那句；第一次市集那一位講的是市集那句；總共講了 ≥4 則（順延不是吃掉）
+//   U31 S5 第一次市集（第 5 位打完、?fast=1）：固定組那一格「店裡唱盤」換成唱片醫生（同一格）；畫面上有醫生、沒有店裡唱盤；進醫生：那一列＝引擎給的候選
+//       （聽膩＋新到＋cur.mint；cur.mint ⊆ 上場五張＋聽膩＋新到），不多不少；醫生那句後面接「要上場的也能整新。」（矮螢幕那一行本來就收掉）；面板、整頁不捲；
+//       ?v8 關（沒有快照）＝照舊店裡唱盤、沒有醫生
+//   U32 S6（BUGS F）：新到那張已經近全新、這一趟壓滿、沒有聽膩的、錢 $9,000 → 進醫生：清潔墊預設那張＝cur.pick（不是新到那張）、三顆裡有亮的；按亮的那顆做得了；做完不停在三顆全灰那頁
+//   U33 S1 委託：目標在那一箱不在第一格、也不在最後一格（引擎那一箱、抽屜那一列）；細條沒聽到哪一箱＝只有年代（bar0）；點細條三段＝試聽 ▶＋年代 → 哪一箱（細條當下換成 bar）→ 名字開頭，
+//       每段只多講一樣（第一段沒有箱子、第二段才有）；靜音＝第一段 openMute（只有年代、沒有 ▶）；不捲動
+//   U34 S3 同一位撞在一起（第 9 位：盲選、委託、櫃檯提示、新貨提示、今天留的那張都還沒講）：只講盲選那句，其他沒記成看過；?v8 關（沒有快照）＝照舊各講各的（櫃檯、新貨那兩則都出）
+const SHOTS6 = process.env.V8_SHOTS6 || '/tmp/claude-0/s/913273823859/scratchpad/v8/u6/shots/e2e';
+try { fs.mkdirSync(SHOTS6, { recursive: true }); } catch (_) {}
+const shot6 = (page, name, w, h) => page.screenshot({ path: `${SHOTS6}/u6-${name}-${w}x${h}.png` }).catch(() => {});
+// 頁面裡記每一則泡泡、吐司、教學泡泡（帶 run.pos 與畫面；同一個元素同一句只記一次）
+const U6REC = () => {
+  window.__f1 = []; const seen = new WeakMap();
+  const ctx = () => { const L = window.__lab, r = L && L.run; return { pos: r ? r.pos : 0, scr: L && L.screen ? L.screen() : '' }; };
+  const look = () => {
+    const push = (kind, el, tx) => { if (!tx || seen.get(el) === tx) return; seen.set(el, tx); window.__f1.push(Object.assign({ kind, tx }, ctx())); };
+    document.querySelectorAll('.ds-say').forEach(e => push('say', e, e.textContent.trim()));
+    document.querySelectorAll('.lb-toast').forEach(e => push('toast', e, e.textContent.trim()));
+    const t = document.getElementById('tut'), b = t && t.querySelector('.tut-bub'); if (t && t.classList.contains('on') && b && !b.hidden) push('tut', b, b.textContent.trim());
+  };
+  setInterval(look, 100);
+};
+// 「第一次」那幾則的字（content 現在的字；流派鎖著那則只比 { 之前）
+const f1Cat = page => C(page, () => {
+  const Cn = window.DipLabContent, V = (Cn.v8 || {}).ui || {}, SL = Cn.shopLines || {}, TR = (Cn.trial || {}).ui || {}, cut = s => String(s || '').split('{')[0];
+  return { night: (SL.nightIntro || []).slice(), mkHint: ((Cn.waveC || {}).ui || {}).mkHint, v8blind: V.ownerBlind, v8ask: V.ownerAsk, lineup: ((Cn.lineup || {}).ui || {}).first,
+    counterSell: (Cn.shopUi || {}).bagSellHint, aceSwap: TR.aceHint, unlockHint: cut(TR.lockHint), lotHint: SL.lotHint, lotAll: SL.lotAll,
+    crowdIntro: (Cn.crowdUi || {}).intro, expertIntro: (Cn.crowdUi || {}).expertIntro, dailyNew: SL.dailyNew };
+});
+const f1Key = (e, cat) => {
+  if (e.scr !== 'night') return null;
+  for (const k of Object.keys(cat)) { const t = cat[k]; if (Array.isArray(t) ? t.some(x => x && e.tx.includes(x.slice(0, 12))) : t && e.tx.includes(t.slice(0, 12))) return k; }
+  return null;
+};
+// 每一位講了哪幾則：{ pos: [k…] }
+const f1Per = (ev, cat) => { const per = {}; for (const e of ev) { const k = f1Key(e, cat); if (!k) continue; const a = per[e.pos] || (per[e.pos] = []); if (!a.includes(k)) a.push(k); } return per; };
+
+async function runSizeU6(browser, w, h) {
+  const size = `${w}x${h}`;
+  const { clearStall, lootReady } = await import('./e2e-lib.mjs');
+
+  // ---------------- U30：新的一趟走到第 8 位，每一位第一次的話 ≤1 則 ----------------
+  if (want('U30')) {
+    const { ctx, page } = await page8(browser, w, h);
+    try {
+      await page.addInitScript(U6REC);
+      const q = Q('&crowd=1&fast=1', '20261211');
+      await openTitle(page, q);
+      await seedRun(page, { v7: '1', runNo: 1, ace: 'pearl', pos: 1, seedKey: '20261211', money: 1000, seen: { night: false } });
+      await openTitle(page, q);
+      await jsClick(page, '[data-a=cont]');
+      await waitScreen(page, 'night', 20000);
+      const cat = await f1Cat(page);
+      const arr = {}, at = {}; let reached = 0, stuck = '';
+      const t0 = Date.now();
+      while (Date.now() - t0 < 240000) {
+        const s = await C(page, () => {
+          const L = window.__lab, r = L.run, q = s => document.querySelector(s), E = window.DipLabEngine, Cn = window.DipLabContent;
+          const tut = !!(q('#tut') && q('#tut').classList.contains('on'));
+          const B = r && E.blindView ? E.blindView(r, Cn) : null, A = r ? E.askView(r, Cn) : null, sv = L.save.seen || {};
+          return { scr: L.screen(), pos: r ? r.pos : 0, over: !!(r && r.over), pend: r && r.pending ? r.pending.type : null, mode: r && r.pending ? r.pending.mode || null : null, first: !!(r && r.pending && r.pending.first),
+            one: !!q('#panel > .lb-sheet.one [data-i]'), rel: !!q('.lb-sheet.relics [data-r]'), cx: !!q('.lb-sheet.cxcard'), lv: !!q('.lb-sheet.level [data-lv]'), nx: !!q('.lb-dq .nx.on'),
+            menu: document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt').length, lu: !!q('.lb-sheet.lineup [data-a=luGo]'), apx: !!q('.lb-sheet.apxpick [data-a=ok]'),
+            go: !!q('.lb-night [data-a=go]'), tut, ow: !!q('.ds-say.wait:not(.v8s)'), tx: !!q('.lb-toast.tapx:not(.out)'), reward: !!q('#panel .lb-sheet.reward'), sheet: (q('#panel > .lb-sheet') || {}).className || '',
+            info: !!q('#cardInfoMask'), drawer: !!q('.ec-drawer'),
+            quiet: !q('.ds-say:not(.chat):not(.v8s), .lb-toast:not(.out), .ds-say.chat.owner') && !tut,
+            blind: !!(B && !B.bought && B.why !== 'notNow'), ask: !!(A && A.state === 'open' && A.live), seenBlind: !!sv.v8blind, seenAsk: !!sv.v8ask };
+        });
+        if (s.over || s.scr === 'end' || s.scr === 'title') { stuck = 'over ' + s.pos; break; }
+        if (s.scr === 'night' && s.pos > 8 && !s.pend) { reached = s.pos; break; }
+        stuck = J(s).slice(0, 300);
+        if (s.info) { await jsClick(page, '#ciClose'); await sleep(300); continue; }
+        if (s.drawer) { await jsClick(page, '.ec-drawer [data-a=close]'); await sleep(400); continue; }
+        if (s.scr === 'duel') { await sleep(600); await C(page, () => window.__lab.forceWin()); await sleep(700); continue; }
+        if (s.tut) { await sleep(500); const b = await box(page, '#tut .tut-bub'); if (b) await page.touchscreen.tap(b.cx, b.cy); await sleep(300); continue; }
+        if (s.ow) { await sleep(500); const b = await box(page, '.ds-say.wait:not(.v8s)'); if (b) await page.touchscreen.tap(b.cx, b.cy); await sleep(250); continue; }
+        if (s.tx) { await sleep(500); const b = await box(page, '.lb-toast.tapx:not(.out)'); if (b) await page.touchscreen.tap(b.cx, b.cy); await sleep(250); continue; }
+        if (s.scr === 'reward' && s.reward) {
+          await lootReady(page, 10000); await sleep(900);
+          if (await page.$('.lb-sheet.reward [data-pick]')) await jsClick(page, '.lb-sheet.reward [data-pick]'); else if (await page.$('.lb-sheet.reward [data-a=skip]')) await jsClick(page, '.lb-sheet.reward [data-a=skip]');
+          await sleep(600); continue;
+        }
+        if (s.one) { await jsClick(page, '#panel > .lb-sheet.one [data-i="0"]'); await sleep(400); continue; }
+        if (s.rel) { await jsClick(page, '.lb-sheet.relics [data-r]'); await sleep(400); continue; }
+        if (s.cx) { await jsClick(page, '.lb-sheet.cxcard .lb-btn[data-a=next]'); await sleep(400); continue; }
+        if (s.lv) { await jsClick(page, '.lb-sheet.level [data-lv]'); await sleep(400); continue; }
+        if (s.lu) { await sleep(500); await jsClick(page, '.lb-sheet.lineup [data-a=luGo]'); await sleep(500); continue; }
+        if (s.apx) { await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(500); continue; }
+        if (s.menu) { await jsClick(page, '.lb-dq .lb-dqopt[data-i="0"]'); await sleep(300); continue; }
+        if (s.nx) { await jsClick(page, '.lb-dq'); await sleep(150); continue; }
+        // 市集（第一次市集＝那一位之前）：看一下（≥2.5 秒、安靜 1 秒，最多 12 秒）再收攤
+        if (s.scr === 'night' && s.pend === 'stall') {
+          const k = 'm' + s.pos; if (!at[k]) { at[k] = Date.now(); arr[s.pos] = Object.assign(arr[s.pos] || {}, { mk: s.mode === 'market', mkFirst: s.first }); }
+          if (!s.quiet) at[k + 'q'] = Date.now();
+          const el = Date.now() - at[k];
+          if (el > 12000 || (el > 2500 && Date.now() - (at[k + 'q'] || at[k]) > 1000)) { await clearStall(page, { keepLineup: true }); }
+          else await sleep(250);
+          continue;
+        }
+        // 來客畫面：看一下（≥3 秒、安靜 1.2 秒，最多 15 秒；老闆第一次那句〔不計時〕在不在都一樣）再按「下一位」
+        if (s.scr === 'night' && s.go) {
+          const k = 'n' + s.pos; if (!at[k]) { at[k] = Date.now(); arr[s.pos] = Object.assign(arr[s.pos] || {}, { blind: s.blind, ask: s.ask, seenBlind: s.seenBlind, seenAsk: s.seenAsk }); }
+          if (!s.quiet) at[k + 'q'] = Date.now();
+          const el = Date.now() - at[k];
+          if (el > 15000 || (el > 3000 && Date.now() - (at[k + 'q'] || at[k]) > 1200)) { if (s.pos === 2 || s.pos === 6) await shot6(page, 'walk-p' + s.pos, w, h); await jsClick(page, '.lb-night [data-a=go]'); await sleep(800); }
+          else await sleep(250);
+          continue;
+        }
+        if (/float/.test(s.sheet)) { const c = await page.$('#panel > .lb-sheet.float [data-a=close]'); if (c) { await jsClick(page, '#panel > .lb-sheet.float [data-a=close]'); await sleep(400); continue; } }
+        await sleep(250);
+      }
+      const ev = await C(page, () => window.__f1.slice());
+      const per = f1Per(ev, cat), ps = Object.keys(per).map(Number).sort((a, b) => a - b);
+      const over = ps.filter(p => per[p].length > 1), said = ps.flatMap(p => per[p]);
+      const once = new Set(said).size === said.length;
+      const mkPos = Object.keys(arr).map(Number).sort((a, b) => a - b).find(p => arr[p].mk && arr[p].mkFirst);
+      const blPos = Object.keys(arr).map(Number).sort((a, b) => a - b).find(p => p > 1 && arr[p].blind && !arr[p].seenBlind && p !== mkPos);
+      const mkOk = mkPos != null && J(per[mkPos]) === J(['mkHint']);
+      const blOk = blPos != null && J(per[blPos]) === J(['v8blind']);
+      const ok = reached > 8 && !over.length && once && said.length >= 4 && mkOk && blOk && !errs(page).length;
+      record('U30', size, ok, `走到第 ${reached} 位${reached ? '' : '（停在 ' + stuck + '）'}；每一位第一次的話 ${J(ps.map(p => p + ':' + per[p].join('+')))}（超過一則 ${J(over)}；每則一次 ${once}；共 ${said.length} 則）；` +
+        `第一次市集在第 ${mkPos} 位講「${(per[mkPos] || []).join('+')}」；有盲選的第一位＝第 ${blPos} 位講「${(per[blPos] || []).join('+')}」；各位擺了什麼 ${J(arr)}；${errTxt(page)}`);
+    } catch (e) { record('U30', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+
+  // ---------------- U31：第一次市集有唱片醫生、候選那一列、醫生那句接半句 ----------------
+  if (want('U31')) {
+    const firstMk = async (page, prep) => {
+      const out = await C(page, prep => {
+        const r = window.__lab.run, E = window.DipLabEngine, Cn = window.DipLabContent;
+        E.jumpTo(r, Cn, 6); E.stallSession(r, Cn);
+        const ids = r.bag.filter(id => !(E.tagAce && E.tagAce(r, Cn, id)));
+        if (prep) { r.wear = {}; r.tag = {}; r.wear[ids[0]] = { g: 2, n: 1 }; r.lineupFresh = [ids[1]]; }
+        const p = r.pending, F = (((Cn.waveC || {}).stall || {}).fair || {}).first || [];
+        window.__lab.money(9000); window.__lab.go('night');
+        return { first: !!(p && p.first), mode: p && p.mode, tiles: p && p.tiles ? p.tiles.filter(k => !(p.free || []).includes(k)) : null, free: (p && p.free || []).slice(), F: F.slice(), v8: !!r.v8, ids };   // tiles＝要錢的那幾格（免費的錄音室另外）
+      }, !!prep);
+      await until(page, () => { const s = window.DipLabStalls.state(); return !!s && s.mode === 'market' && s.phase === 'grid' && !!document.querySelector('.st-mk .st-mgrid') && !document.querySelector('.lb-sheet.stall'); }, null, 10000);
+      await settle4(page, '.st-mk .st-mgrid'); await sleep(300);
+      out.dom = await C(page, () => [...document.querySelectorAll('.st-mk .st-mt[data-k]')].map(e => e.getAttribute('data-k')));
+      return out;
+    };
+    const { ctx, page } = await page8(browser, w, h);
+    try {
+      await start(page, { q: Q(U4_Q), seed: { pos: 5, money: 9000 } });
+      const U = await C(page, () => window.DipLabContent.v8.ui);
+      const m = await firstMk(page, true);
+      await shot6(page, 'mk-first', w, h);
+      const hi = m.F.indexOf('home');
+      const tileOk = m.first && m.mode === 'market' && m.v8 && hi >= 0 && !!m.tiles && m.tiles.length === m.F.length && m.tiles[hi] === 'doctor' && !m.tiles.includes('home') && m.tiles.filter((k, i) => i !== hi).every((k, i) => k === m.F.filter((x, j) => j !== hi)[i]) &&
+        m.dom.includes('doctor') && !m.dom.includes('home');
+      const ent = await docEnter(page);
+      const s0 = await docSt(page), L0 = await docLay(page);
+      const eng = await C(page, () => {
+        const r = window.__lab.run, E = window.DipLabEngine, Cn = window.DipLabContent, cur = r.pending.cur;
+        return { lu: E.v8DocLineup(r, Cn), fresh0: (r.lineupFresh || []).slice(), worn: (cur.worn || []).slice(), fresh: (cur.fresh || []).slice(), mint: (cur.mint || []).slice(), left: (cur.mintN | 0) < (cur.mintMax | 0),
+          bag: r.bag.filter(id => !E.tagAce(r, Cn, id)).length, line: (((Cn.waveC || {}).fairLines) || {}).doctor || '' };
+      });
+      const hd = await C(page, () => { const e = document.querySelector('.lb-sheet.stall.st-k-doctor .st-mq'), sh = document.querySelector('.lb-sheet.stall.st-k-doctor'); if (!e) return null;
+        const r = e.getBoundingClientRect(), b = sh.getBoundingClientRect(); return { tx: e.textContent, show: getComputedStyle(e).display !== 'none', inSh: r.left >= b.left - 0.5 && r.right <= b.right + 0.5 && r.top >= b.top - 0.5 && r.bottom <= b.bottom + 0.5 }; });
+      await shot6(page, 'doc-first', w, h);
+      const cand = [...new Set([].concat(eng.worn, eng.fresh, eng.left ? eng.mint : []))], rowIds = s0.row.map(x => x.id);
+      const rowOk = rowIds.length === cand.length && cand.every(id => rowIds.includes(id));
+      const mintOk = eng.mint.every(id => eng.lu.includes(id) || eng.worn.includes(id) || eng.fresh0.includes(id)) && eng.mint.length < eng.bag;
+      const lineWant = '「' + eng.line + U.docLine + '」';
+      const lineOk = !!hd && hd.tx === lineWant && (!hd.show || hd.inSh);
+      // ?v8 關（沒有快照的一趟）：照舊店裡唱盤
+      const p2 = await page8(browser, w, h);
+      let off = null;
+      try { await start(p2.page, { q: Q(U4_Q), seed: { pos: 5, money: 9000 }, v8off: true }); off = await firstMk(p2.page, false); await shot6(p2.page, 'mk-first-v8off', w, h); }
+      catch (e) { off = { err: String(e) }; }
+      await p2.ctx.close();
+      const offOk = !!off && !off.v8 && off.first && !!off.tiles && J(off.tiles) === J(off.F) && off.dom.includes('home') && !off.dom.includes('doctor');
+      const ok = tileOk && ent && rowOk && mintOk && lineOk && layOk(L0) && offOk && !errs(page).length;
+      record('U31', size, ok, `第一次市集 ${m.first}：固定組 ${J(m.F)} → 引擎 ${J(m.tiles)}、畫面 ${J(m.dom)}（醫生在店裡唱盤那一格 ${tileOk}）；進醫生 ${ent}：一列 ${J(rowIds.length)} 張＝候選 ${cand.length} 張 ${rowOk}` +
+        `（聽膩 ${eng.worn.length}、新到 ${eng.fresh.length}、能整新 ${eng.mint.length}／包包 ${eng.bag}；都在上場五張＋聽膩＋新到裡 ${mintOk}）；那句「${hd && hd.tx}」${hd && hd.show ? '看得到、在面板裡 ' + hd.inSh : '（矮螢幕收掉）'}（${lineOk}）；` +
+        `版面 ${layTx(L0)}；v8 關：${J(off && off.tiles)}、畫面 ${J(off && off.dom)}（${offOk}）；${errTxt(page)}`);
+    } catch (e) { record('U31', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+
+  // ---------------- U32：BUGS F 預設那張有一顆亮的 ----------------
+  if (want('U32')) {
+    const { ctx, page } = await page8(browser, w, h);
+    try {
+      await start(page, { q: Q(U4_Q), seed: { pos: 9, money: 9000 } });
+      const m0 = await docMarket(page, { after: 20, prep: (r, Cn, E, ids) => { const D = E.fairCfg(Cn).doctor || {}, fr = ids.find(id => !E.plusOf(r, id)) || ids[1];
+        r.lineupFresh = [fr]; E.tagSet(r, Cn, fr, 'mint'); r.pressN = D.pressMax | 0; return { fr, pm: D.pressMax | 0 }; } });
+      const fr = m0.x && m0.x.fr;
+      const ent = await docEnter(page);
+      const s0 = await docSt(page), L0 = await docLay(page);
+      const g = await C(page, () => { const r = window.__lab.run, cur = r.pending.cur, c = cur && cur.pick ? window.DipLabContent.cards[cur.pick] : null; return { pick: cur && cur.pick, al: c ? c.album : '', can: window.DipLabEngine.doctorCan(r, cur), pressLeft: cur && cur.pressLeft }; });
+      await shot6(page, 'doc-bugsf', w, h);
+      const lit = ['wash', 'press', 'mint'].filter(k => s0[k] && !s0[k].dis);
+      const pickOk = !!g.pick && g.pick !== fr && s0.cur && s0.cur.fresh.includes(fr) && s0.cur.worn.length === 0 && g.pressLeft === 0 && !!s0.mat && s0.mat.al === g.al;
+      const litOk = s0.three && lit.length >= 1;
+      // 按亮的那顆（這個情境＝整新）：做得了；做完不停在三顆全灰那頁（還有事做＝有亮的；沒事做＝自動收攤，停住那頁只剩「回攤位」）
+      let s1 = null, done = false;
+      if (lit.length) {
+        await docTap(page, `[data-a=${lit[0]}]`);
+        done = await until(page, ([k, id]) => k === 'mint' ? (window.__lab.run.tag || {})[id] === 'mint' : true, [lit[0], g.pick], 4000);
+        await sleep(500);
+        s1 = await docSt(page);
+      }
+      const lit1 = s1 ? ['wash', 'press', 'mint'].filter(k => s1[k] && !s1[k].dis) : [];
+      const afterOk = !!s1 && done && !(s1.three && !lit1.length);
+      const ok = ent && !!fr && g.can && pickOk && litOk && afterOk && layOk(L0) && !errs(page).length;
+      record('U32', size, ok, `新到那張《${fr}》近全新、壓滿（還能壓 ${g.pressLeft}）、沒有聽膩的：進醫生 ${ent}；清潔墊預設＝${g.pick}（不是新到那張 ${g.pick !== fr}；墊上「${s0.mat && s0.mat.al}」）；` +
+        `三顆亮的 ${J(lit)}（${litOk}）；按「${lit[0]}」做得了 ${done}；做完 ${s1 ? (s1.three ? '三顆、亮的 ' + J(lit1) : '不是三顆那頁（' + s1.phase + (s1.hold ? '、收攤停住' : '') + '）') : '—'}（${afterOk}）；版面 ${layTx(L0)}；${errTxt(page)}`);
+    } catch (e) { record('U32', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+
+  // ---------------- U33：委託目標不在最後一格、三段由寬到窄 ----------------
+  if (want('U33')) {
+    const { ctx, page } = await page8(browser, w, h);
+    try {
+      await page.addInitScript(FAKE);
+      await start(page, { q: Q(''), seed: { pos: 9, money: 6000 }, seen: SEEN2, wait: 1200, patch: (run, s) => { s.settings.sound = true; } });
+      const A = await askV(page), L = A.lines;
+      const sl = await C(page, A => { const B = ((window.__lab.run.shop || {}).bins || {})[A.bin] || []; return { i: B.indexOf(A.id), n: B.length }; }, A);
+      const barTx = () => C(page, () => { const b = document.querySelector('.v8ask'); return b ? { tx: (b.querySelector('.tx') || b).textContent, aria: b.getAttribute('aria-label') || '' } : null; });
+      const popTx = () => C(page, () => { const e = document.querySelector('.v8pop'); return e ? { tx: (e.querySelector('.tx') || {}).textContent || '', pl: !!e.querySelector('.pl'), nx: (e.querySelector('.nx') || {}).textContent || '' } : null; });
+      const b0 = await barTx();
+      await tapBox(page, '.v8ask'); await sleep(350);
+      const p1 = await popTx(), sc1 = await noScroll(page);
+      await opaque(page, '.v8pop'); await shot6(page, 'ask-pop1', w, h);
+      await tapBox(page, '.v8pop', 12, 8); await sleep(350);
+      const p2 = await popTx(), b1 = await barTx();
+      await shot6(page, 'ask-pop2', w, h);
+      await tapBox(page, '.v8pop', 12, 8); await sleep(350);
+      const p3 = await popTx();
+      await shot6(page, 'ask-pop3', w, h);
+      await tapBox(page, '.v8pop', 12, 8); await sleep(350);
+      const p4 = await popTx();
+      // 抽屜那一列：目標不在第一格、也不在最後一格
+      await tapHot(page, `h => h.id === 'bin:${A.bin}'`);
+      await drawerReady(page); await sleep(500);
+      const d = await ecDbg(page), di = (d.ids || []).indexOf(A.id), dn = (d.ids || []).length;
+      await tapBox(page, '.ec-drawer [data-a=close]');
+      await until(page, () => !document.querySelector('.ec-drawer') && window.__lab.screen() === 'night', null, 5000); await sleep(600);
+      // 靜音：第一段只講年代（openMute，沒有 ▶）
+      await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.settings.sound = false; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); });
+      await openTitle(page, Q('')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000); await sleep(1200);
+      await tapBox(page, '.v8ask'); await sleep(350);
+      const m1 = await popTx(), bm = await barTx();
+      await shot6(page, 'ask-mute', w, h);
+      const ini = '「' + A.ini + '」';
+      const slotOk = sl.n >= 3 && sl.i >= 1 && sl.i <= sl.n - 2 && dn >= 3 && di >= 1 && di <= dn - 2;
+      const barOk = !!b0 && b0.tx === L.bar0 && b0.tx.includes(A.dec) && !b0.tx.includes(A.binZh) && !!b1 && b1.tx === L.bar && b1.tx.includes(A.binZh) && b1.aria.includes(L.bar) && !!bm && bm.tx === L.bar;
+      const segOk = !!p1 && p1.tx === L.open && p1.pl && p1.tx.includes(A.dec) && !p1.tx.includes(A.binZh) && !p1.tx.includes(ini) && p1.nx.includes(L.more) &&
+        !!p2 && p2.tx === L.hint && !p2.pl && p2.tx.includes(A.binZh) && !p2.tx.includes(ini) && p2.nx.includes(L.more) &&
+        !!p3 && p3.tx === L.ini && p3.tx.includes(ini) && !p3.nx.includes(L.more) && !p4;
+      const muteOk = !!m1 && m1.tx === L.openMute && !m1.pl && m1.tx.includes(A.dec) && !m1.tx.includes(A.binZh);
+      const ok = slotOk && barOk && segOk && muteOk && scrollOk(sc1) && !errs(page).length;
+      record('U33', size, ok, `${A.name} 找《${A.id}》：${A.binZh}那箱第 ${sl.i + 1}／${sl.n} 格、抽屜第 ${di + 1}／${dn} 格（不在頭尾 ${slotOk}）；細條「${b0 && b0.tx}」→ 聽到哪一箱換成「${b1 && b1.tx}」（${barOk}）；` +
+        `三段「${p1 && p1.tx}」▶ ${p1 && p1.pl}［${p1 && p1.nx}］→「${p2 && p2.tx}」［${p2 && p2.nx}］→「${p3 && p3.tx}」→ 收 ${!p4}（${segOk}）；靜音第一段「${m1 && m1.tx}」▶ ${m1 && m1.pl}（${muteOk}）；捲動 ${J(sc1)}；${errTxt(page)}`);
+    } catch (e) { record('U33', size, false, 'exception ' + e.stack); }
+    await ctx.close();
+  }
+
+  // ---------------- U34：同一位撞在一起＝只講一則（v8 關＝照舊） ----------------
+  if (want('U34')) {
+    const runOne = async off => {
+      const { ctx, page } = await page8(browser, w, h);
+      try {
+        await page.addInitScript(U6REC);
+        await start(page, { q: Q(''), seed: { pos: 9, money: 6000 }, seen: { counterSell: false, lotHint: false }, v8off: off, wait: 300,
+          patch: (run, s, Cn) => { const ex = Object.keys(Cn.cards).filter(id => !Cn.cards[id].tier && !Cn.cards[id].pool && run.bag.indexOf(id) < 0).slice(40, 60); while (run.bag.length < 12 && ex.length) run.bag.push(ex.shift()); } });
+        const cat = await f1Cat(page);
+        const t0 = Date.now();
+        while (Date.now() - t0 < 12000) {
+          const ow = await box(page, '.ds-say.wait:not(.v8s)'); if (ow) { await sleep(800); await page.touchscreen.tap(ow.cx, ow.cy); }
+          await sleep(300);
+        }
+        if (!off) { await opaque(page, '.ds-say.v8s', 500); await shot6(page, 'f1-pos9', w, h); }
+        const ev = await C(page, () => window.__f1.slice()), sv = await saveV8(page), v8 = await C(page, () => !!window.__lab.run.v8);
+        const per = f1Per(ev, cat), said = Object.values(per).flat();
+        return { said, sv: sv.seen, v8, err: errs(page).length, et: errTxt(page) };
+      } catch (e) { return { ex: e.stack }; } finally { await ctx.close(); }
+    };
+    const on = await runOne(false), off = await runOne(true);
+    const onOk = !on.ex && on.v8 && J(on.said) === J(['v8blind']) && on.sv.v8blind && !on.sv.v8ask && !on.sv.counterSell && !on.sv.lotHint && !on.err;
+    const offOk = !off.ex && !off.v8 && off.said.includes('counterSell') && off.said.includes('lotHint') && !off.said.includes('v8blind') && off.sv.counterSell && off.sv.lotHint && !off.err;
+    record('U34', size, onOk && offOk, `v8 開（第 9 位五件都還沒講）：講了 ${J(on.said)}（盲選記成看過 ${on.sv && on.sv.v8blind}；委託 ${on.sv && on.sv.v8ask}、櫃檯 ${on.sv && on.sv.counterSell}、新貨 ${on.sv && on.sv.lotHint} 沒記）${on.ex ? ' 例外 ' + on.ex : ''}；` +
+      `v8 關：講了 ${J(off.said)}（櫃檯 ${off.sv && off.sv.counterSell}、新貨 ${off.sv && off.sv.lotHint}）${off.ex ? ' 例外 ' + off.ex : ''}；${on.et || ''}／${off.et || ''}`);
+  }
+}
+
 const browser = await launch();
 for (const [w, h] of SIZES) await runSize(browser, w, h);
 for (let i = 0; i < SIZES.length; i++) await runSize2(browser, SIZES[i][0], SIZES[i][1], i === 0);
 for (const [w, h] of SIZES) await runSize3(browser, w, h);
 for (const [w, h] of SIZES) await runSizeU4(browser, w, h);
+for (const [w, h] of SIZES) await runSizeU5(browser, w, h);   // v8.2 畫面棒 U5（U25–U29）
+for (const [w, h] of SIZES) await runSizeU6(browser, w, h);   // v8.2 畫面棒 U6（U30–U34）
 await browser.close();
 if (HEAD_SRV) HEAD_SRV.srv.kill();
 const fail = results.filter(r => !r.ok);

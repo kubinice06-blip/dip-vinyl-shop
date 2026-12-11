@@ -20,7 +20,7 @@
  *   Stage.anchor(id) → HTMLElement (#anc-<id>) ; Stage.hotRect(hotId) → DOMRect
  *   Stage.highlight([{ ids:[hotId…], label }]) ; highlight([]) 清掉
  *   Stage.isle(src|null) ; isleState()   第 I 波 I-3a 市集：島台小道具（攤位圖示、去過的變暗、翻籤；src 每格讀一次，見 isleTick）
- *   Stage.blind(src|null) ; blindState()   v8 盲選：新進那箱上的牛皮紙小包（src 每格讀一次 → {bin}｜null；畫在 shop-props.js blindPack，見 blindTick）
+ *   Stage.blind(src|null) ; blindState()   v8 盲選：新進那箱上的牛皮紙小包（src 每格讀一次 → {bin, n}｜null，n＝幾包；畫在 shop-props.js blindPack，見 blindTick）
  *   Stage.hotspots() ; Stage.tap(hotId) ; Stage.reveal(ms) ; Stage.interact(mode) ; Stage.allow(fn|patterns|null)
  *   Stage.legacy(name) → spot ; Stage.destroy()
  *   Stage.duelIn({ foe, ms }) / duelOut({ screen }) → Promise   進出對決的走位＋鏡頭（選用的便利函式；shop.route 回 [] 時用直線距離估路長）
@@ -758,14 +758,14 @@
         cups: cu ? { prop: isleProp(cu.hot), hot: cu.hot, kinds: (cu.kinds || []).slice(0, 3) } : null };
     }
 
-    // ---------------- v8 盲選（dev/v8/SPEC.md §3、§6-3）：新進那箱上的牛皮紙小包。blind(src)：src()→{ bin }｜null（ui.js 給：來客畫面、這一位有一包、還沒買）；
+    // ---------------- v8 盲選（dev/v8/SPEC.md §3、§6-3）：新進那箱上的牛皮紙小包。blind(src)：src()→{ bin, n（v8.2 S2：幾包） }｜null（ui.js 給：來客畫面、這一位有盲選、還沒買）；
     //   每格讀一次填 shop.state.blind（rm＝減少動態：不晃）；畫在 shop-props.js blindPack（店裡沒有這個道具＝不畫）
     var BLD = { src: null };
     function blindTick() {
       if (!shop) return;
       var s = null;
       if (BLD.src) { try { s = BLD.src(); } catch (e) { console.error(e); } }
-      shop.state.blind = s ? { bin: s.bin || 'new', rm: reduced() } : null;
+      shop.state.blind = s ? { bin: s.bin || 'new', rm: reduced(), n: s.n > 1 ? 2 : 1 } : null;   // v8.2 S2（NOTES-U5）：n＝幾包（2＝畫兩個小包）
     }
 
     // ---------------- 公開 API
@@ -876,7 +876,9 @@
       blindState: function () {
         var B = shop && shop.state.blind; if (!B) return null;
         var o = (L.props || []).filter(function (p) { return p.type === 'blindPack' && (!p.crate || p.crate === B.bin); })[0] || null;
-        return { bin: B.bin, rm: !!B.rm, prop: o ? o.id || o.type : null, rect: o ? [o.x, o.top != null ? o.top : o.y - 12, 14, 12] : null };
+        //   v8.2 S2：兩包＝第二包畫在左後方（shop-props blindPack：x −11、低 1 格）→ rect 包住兩包
+        var two = B.n > 1, ty = o ? (o.top != null ? o.top : o.y - 12) : 0;
+        return { bin: B.bin, rm: !!B.rm, n: two ? 2 : 1, prop: o ? o.id || o.type : null, rect: o ? (two ? [o.x - 11, ty, 25, 13] : [o.x, ty, 14, 12]) : null };
       },
       isleState: function () {
         var I = shop && shop.state.isle; if (!I) return null;

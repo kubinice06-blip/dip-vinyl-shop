@@ -335,16 +335,19 @@
     const CT_O = SNAP ? { v7: true, ui: UR } : undefined;   // clashText 的第五個參數（結果框、上一手那行、這場紀錄同一套）
     const A4 = !!(duel && typeof E.v7On === 'function' && E.v7On(duel, 'a4'));   // v7 翻面：這種場沒有「被唬多扣 1」，不送 tip_hit
     // v8 唱片籤（dev/v8/SPEC.md §6-1、§6-2；NOTES-U1）：照這一場的快照（duel.v8 tag 開著、duel.pTag 有拍）。沒有快照的場（序章、切磋、?v8=0）＝false：一個元素都不建、一個鍵都不多。
-    //   手牌（view().tags 對齊 hand）、牌桌你那格、上一手小列你那張：封面左下角一行小字 .v8t；結果框數字那行後面一顆小籤「首版 +2」（.v8c）、簽名剋中多一行「簽名：算你看穿」（.v8s）
+    //   手牌（view().tags 對齊 hand）、牌桌你那格、上一手小列你那張：封面左下角一行小字 .v8t；結果框數字那行後面一顆小籤「首版 +2」（.v8c）、
+    //   簽名剋中而且那手真的因簽名翻面（v8.2 S6：tag.flip）多一行「簽名：王牌翻面」（.v8s）
     const V8T = !!(duel && duel.pTag && typeof E.v8On === 'function' && E.v8On(duel, 'tag'));
     const U8 = (V8T && content.v8 && content.v8.ui) || {};
     const tagK = id => (V8T && id && duel.pTag && typeof duel.pTag[id] === 'string' && duel.pTag[id]) || null;   // 你那張帶的籤（王牌不帶：引擎 startDuel 已經濾掉）
     const tagName = k => (U8.tag && U8.tag[k]) || '';
     // 結果框那顆小籤（clash 事件／log 的 tag＝{k, to, n}）：首版、近全新＝ct.v8.chip「首版 +2」「近全新 −2」（n＝實際加減，照扣的那一邊寫正負）；
-    //   簽名＝ct.v8.line「簽名：算你看穿」（另起一行；剋中時「看穿」的章照走：bigOf）。沒有 tag（或 v8 關）＝ct 一個鍵都不多
+    //   簽名＝ct.v8.line「簽名：王牌翻面」（另起一行）。v8.2 S6（dev/v8/build/MAIN.md 第三輪；BUGS C；NOTES-U5）：只在那手真的因簽名翻面（引擎在 clash 事件／log 的 tag 記 flip：
+    //   encore via 'sign'）才出；王牌還沒丟、這場已經翻過的簽名剋中＝什麼都不多（封面那顆籤照在）。簽名不再蓋「看穿」的章（bigOf），翻面本身的演出（翻面那一行、王牌那格）照走。
+    //   沒有 tag（或 v8 關）＝ct 一個鍵都不多
     function v8Ct(ct, c) {
       const t = V8T && c && c.tag; if (!ct || !t || !tagName(t.k)) return ct;
-      if (t.k === 'sign') { if (U8.signLine) ct.v8 = { k: 'sign', line: String(U8.signLine) }; return ct; }
+      if (t.k === 'sign') { if (t.flip === true && U8.signLine) ct.v8 = { k: 'sign', line: String(U8.signLine) }; return ct; }
       const n = t.n | 0; if (!n) return ct;
       ct.v8 = { k: t.k, chip: fillT(U8.chip || '{name} {d}', { name: tagName(t.k), d: (n > 0 ? '+' : '−') + Math.abs(n) }) };
       return ct;
@@ -1885,7 +1888,7 @@
       if (!SNAP || over || !cl) return '';
       const lead = v => (v.pHp | 0) * (v.eMax | 0) - (v.eHp | 0) * (v.pMax | 0);
       if (lead(v0) < 0 && lead(v1) > 0) return UR.bigTurn || '';
-      if (cl.kind === 'counter' && (ct.saw || ct.caught || (ct.v8 && ct.v8.k === 'sign'))) return UR.bigSaw || '';   // v8 簽名剋中＝算你看穿：「看穿」的章照走
+      if (cl.kind === 'counter' && (ct.saw || ct.caught)) return UR.bigSaw || '';   // v8.2 S6：簽名剋中不再蓋「看穿」的章（翻面本身的演出照走）
       if (cl.kind === 'counter' && cl.eAce) return UR.bigAce || '';
       return '';
     }
@@ -2096,7 +2099,7 @@
       // 第 I 波翻面：這手成立（或上一場留下來的這手生效）＝{t:'encore'}；結果句吃 enc（clashText 多一行）
       const ee = evs.find(e => e.t === 'encore') || null;
       const ct = clashText(ee ? Object.assign({}, cl, { enc: { give: ee.give, mode: ee.mode, src: ee.src, heal: ee.heal, carry: !!ee.carry } }) : cl, T, hints, apexMode() ? apxUI() : undefined, CT_O);
-      v8Ct(ct, cl);                                          // v8 唱片籤：結果框的小籤／簽名那一行（要在 bigOf 之前：簽名剋中算看穿）
+      v8Ct(ct, cl);                                          // v8 唱片籤：結果框的小籤／簽名那一行（v8.2 S6：簽名那行只在 tag.flip）
       if (SNAP) { const big = bigOf(cl, ct, v0, v1, over); if (big) ct.big = big; }   // v7 大場面的章（一手最多一個；跟結果框同時出現，不多等）
       // v6 第 4 段 gear2：開場 debuff 寫在第 1 手的結果行最前面（「碳纖維刷：他 −1 張」「真空管：他 −1」），之後不再寫
       if ((cl.n | 0) === 1 && S.g2Notes && S.g2Notes.length) { ct.notes = S.g2Notes.concat(ct.notes); S.g2Notes = null; }

@@ -8,7 +8,7 @@
 // DipLabRecap
 //   clashOf(L, hintLines) → clash 形狀（只放 clashText 看的欄；舊存檔沒有 by／not 的手：by 照三相剋推回、not 查句庫，見下）
 //   rowsOf(log, ctx) → [{ n, L, ct, hint, v8, e:{card,attr,star,ace}, p:{…}, hp:{p,e,pm,em} }]
-//     v8（v8.1 R8，dev/v8/build/NOTES-U3.md）：那手唱片籤生效了（log.tag）＝{ k, name, chip（首版、近全新「首版 +2」）｜line（簽名「簽名：算你看穿」）}；沒有＝null
+//     v8（v8.1 R8，dev/v8/build/NOTES-U3.md）：那手唱片籤生效了（log.tag）＝{ k, name, chip（首版、近全新「首版 +2」）｜line（簽名「簽名：王牌翻面」，v8.2 S6 只在 tag.flip）}；沒有＝null
 //     ctx：{ T(字), hints, hintLines, cardOf(id), pMax, eMax, shown（只列到第幾手：揭曉前那手不列）, U（頂點卡試做的畫面字，可省） }
 //   handHTML(row, o) · listHTML(rows, o)（o：{ T, max }）
 //   mount(host, o) → { el, view(), k(), set(view, k), update(rows), close() }
@@ -64,7 +64,7 @@
     if (L.script) c.script = true;
     if ('apex' in L) c.apex = L.apex;
     if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）
-    if (L.tag && typeof L.tag === 'object' && L.tag.k) c.tag = { k: L.tag.k, to: L.tag.to, n: L.tag.n | 0 };   // v8 唱片籤這手生效了（log.tag；v8.1 R8 這場紀錄接小籤）
+    if (L.tag && typeof L.tag === 'object' && L.tag.k) c.tag = Object.assign({ k: L.tag.k, to: L.tag.to, n: L.tag.n | 0 }, L.tag.flip === true ? { flip: true } : {});   // v8 唱片籤這手生效了（log.tag；v8.1 R8 這場紀錄接小籤；v8.2 S6 簽名那手真的翻面＝flip）
     return c;
   }
   // v8 唱片籤（dev/v8/SPEC.md §6-2；v8.1 R8，dev/v8/build/NOTES-U3.md）：那手的 log 有 tag（引擎只在這一場有 v8 快照、籤真的生效時才記）＝
@@ -74,7 +74,8 @@
     const Cn = window.DipLabContent, U = Cn && Cn.v8 && Cn.v8.ui;
     if (!t || !U || !U.tag || !U.tag[t.k]) return null;
     const name = String(U.tag[t.k]);
-    if (t.k === 'sign') return U.signLine ? { k: 'sign', name, line: String(U.signLine) } : null;
+    //   v8.2 S6（dev/v8/build/MAIN.md 第三輪；BUGS C；NOTES-U5）：簽名只在那手真的因簽名翻面（log.tag.flip）才算（列表那顆「簽名」、詳情那一行「簽名：王牌翻面」）；沒翻＝null（跟結果框同一條）
+    if (t.k === 'sign') return t.flip === true && U.signLine ? { k: 'sign', name, line: String(U.signLine) } : null;
     const n = t.n | 0; if (!n) return null;
     return { k: t.k, name, chip: fill(U.chip || '{name} {d}', { name, d: (n > 0 ? '+' : '−') + Math.abs(n) }) };
   }

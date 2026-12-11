@@ -1201,7 +1201,9 @@ async function runSize(browser, w, h) {
       const two = m.nc.filter(n => n.nmH > n.nmLH * 1.5).length;
       const noCt = !m.ct && !/v7new/.test(m.barCls);
       // 老闆那一句：沒看過上場面板的人（seen.lineup 沒記）第一次看到這一列時說；不跳面板
-      await start(page, { q: Q(''), seed: { pos: 6 }, seen: { lineup: false }, fastWait: 200 });   // 不加速：泡泡照真的停 4.2 秒
+      //   v8.2 S3（dev/v8/build/MAIN.md 第三輪；NOTES-U6）：一位只講一則「第一次」的話，盲選／委託排在上場前（有盲選的那位先講盲選）；
+      //   這一項量的是上場那句，所以盲選、委託先記成看過（順延本身 e2e-v8 U30／U34 量）。v8 關時這兩個 seen 沒人讀
+      await start(page, { q: Q(''), seed: { pos: 6 }, seen: { lineup: false, v8blind: true, v8ask: true }, fastWait: 200 });   // 不加速：泡泡照真的停 4.2 秒
       const first = await C(page, () => window.DipLabContent.lineup.ui.first || null);
       const sayNow = () => C(page, () => [...document.querySelectorAll('.ds-say, .lb-toast:not(.out)')].map(e => (e.textContent || '').trim()).filter(Boolean));
       let said = null;

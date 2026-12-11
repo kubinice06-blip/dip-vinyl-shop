@@ -1791,8 +1791,10 @@
     box: function (o) { return [o.x, o.y, 0, 0]; },
     draw: function (P, o, S) {
       var B = S && S.state && S.state.blind; if (!B || (o.crate && B.bin && B.bin !== o.crate)) return;
-      var rt = S.rt || 0, up = !B.rm && Math.floor(rt / 0.65) % 2 === 1 ? 1 : 0;
-      kraftPack(P, o.x, (o.top != null ? o.top : o.y - 12) - up);
+      var rt = S.rt || 0, up = !B.rm && Math.floor(rt / 0.65) % 2 === 1 ? 1 : 0, ty = o.top != null ? o.top : o.y - 12;
+      // v8.2 S2（NOTES-U5）：兩包（B.n 2）＝第二包在左後方、低一格，跟前面那包錯開晃（一眼看得出是兩包）
+      if (B.n > 1) kraftPack(P, o.x - 11, ty + 1 - (up ? 0 : !B.rm && Math.floor(rt / 0.65) % 4 === 0 ? 1 : 0));
+      kraftPack(P, o.x, ty - up);
     }
   });
   defO('duelfx', {

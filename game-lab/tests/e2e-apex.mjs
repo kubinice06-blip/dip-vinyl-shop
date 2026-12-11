@@ -554,14 +554,29 @@ async function runSize(browser, w, h) {
       const hintAfter = await C(page, () => ({ toasts: window.__toasts.slice(), seen: !!window.__lab.save.seen.unlockHint, panel: !!document.querySelector('.lb-sheet.apxpick') }));
       const lockHint = await C(page, t => { const Cn = window.DipLabContent, nx = window.DipLabEngine.TIER_BEATS[t];
         return Cn.trial.ui.lockHint.replace('{title}', Cn.aceTitle[nx]).replace('{axis}', { hall: '經典', pearl: '冷門', heresy: '硬蕊' }[nx]); }, tier);
+      // v8.2 S3（dev/v8/build/MAIN.md 第三輪；NOTES-U6 裁定 10）：一位只講一則「第一次」的話——第 1 位已經講了老闆四句（night），流派那則這一位輪不到、不記看過；
+      //   它只在第 1 位開打前成立＝下一次回到第 1 位開打前才出（這裡＝回標題再繼續，同一位重新進來）。這一趟沒有 v8 快照＝照舊：四句看完就出
+      const s3 = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine; return !!r && ['tag', 'blind', 'ask', 'doc', 'loot'].some(k => E.v8On(r, k)); });
+      let hintBack = null;
+      if (s3 && !hintAfter.toasts.includes(lockHint) && !hintAfter.seen) {
+        await openTitle(page, QA());
+        await page.evaluate(() => { window.__toasts = []; new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList && n.classList.contains('lb-toast')) window.__toasts.push(n.textContent); }))).observe(document.getElementById('app'), { childList: true }); });
+        await jsClick(page, '[data-a=cont]');
+        const back = await waitScreen(page, 'night', 15000);
+        const got = back && await page.waitForFunction(t => window.__toasts.includes(t), lockHint, { timeout: 8000 }).then(() => true, () => false);
+        hintBack = await C(page, () => ({ pos: window.__lab.run.pos, toasts: window.__toasts.slice(), seen: !!window.__lab.save.seen.unlockHint }));
+        hintBack.ok = !!got && hintBack.pos === 1 && hintBack.toasts.filter(t => t === lockHint).length === 1 && hintBack.seen;
+      }
+      const hintOk = s3 ? !hintAfter.toasts.includes(lockHint) && !hintAfter.seen && !!hintBack && hintBack.ok : hintAfter.toasts.includes(lockHint) && hintAfter.seen;
       const intro0 = await C(page, () => [].concat(window.DipLabContent.shopLines.nightIntro || [])[0] || '');
       const ok8 = ready && !pd.mode && !pd.hasApex && pd.ace && pd.star === 7 && pd.legal && pd.pick.includes(u.tutNote) && pd.pick.includes(await C(page, () => window.DipLabContent.trial.ui.firstPickNote)) && pd.toasts.some(t => t.includes(u.tutNote)) &&
         // 泡泡在老闆那句之後（700＋2600 ms，?fast=1 照速度 ÷4 ≈ 825 ms）才出、那時沒有吐司；送牌、配件那兩則（序章收尾）之後沒有別的吐司
         night && !!st1 && !st1.panel && st1.said.includes(u.intro.replace(/^「|」$/g, '')) && st1.at != null && st1.afterSay != null && st1.afterSay >= 700 && !st1.toastNow &&
         !st1.toasts.some(t => t === lockHint || t.startsWith(u.aceSwapped.split('{')[0])) && !!intro0 && st1.tx.includes(intro0.slice(0, 6)) &&
-        !st1.said.includes(u.aceKeep) && hintAfter.toasts.includes(lockHint) && hintAfter.seen && !hintAfter.panel;
+        !st1.said.includes(u.aceKeep) && hintOk && !hintAfter.panel;
       record(8, size, ok8 && !errs(page).length, `序章挑王牌那行「${pd.pick}」；序章對決 ${JSON.stringify({ mode: pd.mode, hasApex: pd.hasApex, star: pd.star, legal: pd.legal })} 吐司 ${JSON.stringify(pd.toasts)}；` +
-        `打完 → 來客 ${night}（${tier}）、${JSON.stringify(st1)}；泡泡看完 ${JSON.stringify(hintAfter)}（要「${lockHint}」）；錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
+        `打完 → 來客 ${night}（${tier}）、${JSON.stringify(st1)}；泡泡看完 ${JSON.stringify(hintAfter)}（要「${lockHint}」${s3 ? '；v8.2 S3：這一位講過四句＝不出、不記看過' : ''}）；` +
+        `${s3 ? `回標題再進第 1 位 ${JSON.stringify(hintBack)}（流派那則出一次、記看過）；` : ''}錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
     } catch (e) { record(8, size, false, 'error ' + e.message); }
     await ctx.close();
   }

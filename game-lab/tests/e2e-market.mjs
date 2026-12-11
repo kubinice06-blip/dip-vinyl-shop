@@ -1109,6 +1109,9 @@ async function runSize(browser, w, h) {
       await marketAt(page, 25, { money: 9000, leave: 1, tiles: ['doctor', 'snack', 'gear', 'fortune', 'dig'], free: [] });
       await C(page, k => { const r = window.__lab.run; r.pressN = 3; r.lineupFresh = [r.bag[3]]; r.wear = {}; window.__lab.money(9000); window.__lab.go('night'); }, ids[3]); await gridReady(page);
       await enter(page, 'doctor'); await sheetReady(page, 'doctor');
+      // v8.2 S6（BUGS F；NOTES-E4／NOTES-U6）：v8 整新開著時，清潔墊預設那張改成「有一顆亮的」（新到那張壓滿了＝預設換成能整新的那張）＝先點新到那張，再看它的重壓為什麼灰
+      const d3pick = await C(page, () => { const s = window.DipLabStalls.state(); return s.doc && s.doc.id; });
+      if (d3pick !== ids[3] && (await page.$(`.lb-sheet.stall [data-doc="${ids[3]}"]`))) { await tapSheet(page, `[data-doc="${ids[3]}"]`); await sleep(300); }
       const d3 = await C(page, () => { const pb = document.querySelector('.lb-sheet.stall [data-a=press]'); return { dis: !!(pb && pb.disabled), tx: pb ? pb.textContent : '' }; });
       // 第 4 張重壓被擋（引擎；在 run 的拷貝上試，畫面那顆鈕已經灰）：這一輪新到的那張照樣 pressMax、錢與 plus 不動
       const blk = await C(page, k => { const E = window.DipLabEngine, Cn = window.DipLabContent, r = JSON.parse(JSON.stringify(window.__lab.run)), m0 = r.money;
@@ -1488,7 +1491,10 @@ async function drawRules(browser) {
           const p = r.pending, paid = p.tiles.filter(k => !p.free.includes(k)), tag = seedKey + (six ? '/6' : '') + '#' + after;
           if (p.mode !== 'market') { bad.push(tag + ' mode ' + p.mode); continue; }
           if (p.first) {
-            if (after !== 5 || JSON.stringify(paid) !== JSON.stringify(F.first) || JSON.stringify(p.free) !== JSON.stringify(['studio']) || p.slots !== F.slots) bad.push(tag + ' first ' + JSON.stringify(p.tiles));
+            // v8.2 S5（dev/v8/build/MAIN.md 第三輪；NOTES-E4／NOTES-U6）：這一趟 v8 整新開著（doc＋tag、doc.mint、newStalls）＝固定組 doc.first 那一格（出貨 'home'）換成唱片醫生（同一格）；v8 關＝照 F.first
+            const sw = E.v8On && E.v8On(r, 'doc') && E.v8On(r, 'tag') && r.v8 && r.v8.doc && r.v8.doc.mint === true && E.fairCfg(Cn).newStalls ? r.v8.doc.first : null;
+            const first = F.first.map(k => (k === sw ? 'doctor' : k));
+            if (after !== 5 || JSON.stringify(paid) !== JSON.stringify(first) || JSON.stringify(p.free) !== JSON.stringify(['studio']) || p.slots !== F.slots) bad.push(tag + ' first ' + JSON.stringify(p.tiles));
             continue;
           }
           const core = p.cp ? paid.filter(k => k !== 'market') : paid;
