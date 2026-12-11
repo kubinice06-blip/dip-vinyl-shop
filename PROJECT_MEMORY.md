@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-11｜dip-vinyl-shop｜game-lab v8 第 4 棒收尾＋第 5 棒獨立驗證交件（預覽分支 `claude/v7-fun`，還沒合正式站）
+
+- 第 4 棒收尾：e2e-v8／e2e-crowd 配合盲選第 2 位、委託第 3 位起；U13（?v8=0 逐像素比）改拿「HEAD 往回第一個沒有 C.v8 的提交」當基準；牛皮紙小包手寫詞字寬判斷改跳脫碼範圍（同義）。
+- 第 5 棒獨立驗證（新帳號盲玩兩趟 390×664／375×548＋逐條核 SPEC §1–§8＋量尺重跑＋全套測試），修 **B1**：老闆第一次那句（盲選／委託）會在玩家已經聊完委託、買完盲選之後才講 → `ui.js` v8FirstSay 說之前再確認一次，做過就記成看過、不說。
+- 列給下一輪：**B3** 唱片醫生「整新」引擎有、畫面沒有（且 v8 開著、錢 ≥$2,000 時洗完／壓完醫生攤不自動收）；Q1 手快收戰利品＝唱片籤小提示延到下一場；Q2 盲選箱子詞會是「店長推薦（精選）」；Q3 客人等點那句擋住老闆第一次那句；Q4 王牌翻面條件是同手連贏類時簽名沒作用；Q5 375 寬老闆泡泡蓋住熟客「！」。全文 `game-lab/dev/v8/build/VERIFY.md`。
+- 主要檔案：`game-lab/ui.js`、`econ.js`、`index.html`（`?v=` 123 → 124）、`tests/e2e-{v8,crowd}.mjs`、`dev/v8/build/{NOTES-U2,VERIFY}.md`；提交 `b3e496039` 與本筆。
+- 驗證（B1 修後，第 5 棒跑）：engine.test 3,078,350／0、tutorial.test 509,837／0、check-content、check-covers（67 張）、lint-copy、T8 過；e2e-v8 四尺寸 71／72（U13 390×664 單跑重跑過＝不穩）；兩尺寸 apex 45、bgm 86、career 48、checkpoint 8、crowd 73、duel 121、econ 54、encore 30、fac 22、fb1 26、gear 28、intro 25、lineup 28、loot 14、pool 84、recap 25、room 21、stall 14、taps 14、trial 14、trivia 14、unlock 12、v7-run 10、v7 92、e2e.spec 82 全過；market 50／51（#15e 375×548 捲 16px，單跑重跑過）；e2e-prologue 四尺寸各 58／0。量尺 W1 兩組種子都過、W4 過、W5 20.0%／21.5%。
+
 ### 2026-12-11｜dip-vinyl-shop｜game-lab「品味對決」v8：唱片行本身要好玩（唱片籤、盲選、熟客委託）（店主「還是不夠好玩 再更好玩 不只對戰 整個唱片行體驗 都要更好玩」；預覽分支 `claude/v7-fun`，PR #657 草稿，**還沒合正式站**）
 
 - 規格 `game-lab/dev/v8/SPEC.md`（r2，反方評審後改）。五棒接力：引擎兩棒（籤＋戰利品＋盲選＋醫生整新；委託＋策略＋量尺）、畫面兩棒（籤到處都有＋對決演出；盲選小包＋委託＋提示＋e2e-v8）、獨立驗證一棒（還在跑）。施工筆記、裁定、量尺全在 `game-lab/dev/v8/build/`（NOTES-E1／E2／U1／U2、TUNING、MAIN）。
