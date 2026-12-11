@@ -20,6 +20,7 @@
  *   Stage.anchor(id) → HTMLElement (#anc-<id>) ; Stage.hotRect(hotId) → DOMRect
  *   Stage.highlight([{ ids:[hotId…], label }]) ; highlight([]) 清掉
  *   Stage.isle(src|null) ; isleState()   第 I 波 I-3a 市集：島台小道具（攤位圖示、去過的變暗、翻籤；src 每格讀一次，見 isleTick）
+ *   Stage.blind(src|null) ; blindState()   v8 盲選：新進那箱上的牛皮紙小包（src 每格讀一次 → {bin}｜null；畫在 shop-props.js blindPack，見 blindTick）
  *   Stage.hotspots() ; Stage.tap(hotId) ; Stage.reveal(ms) ; Stage.interact(mode) ; Stage.allow(fn|patterns|null)
  *   Stage.legacy(name) → spot ; Stage.destroy()
  *   Stage.duelIn({ foe, ms }) / duelOut({ screen }) → Promise   進出對決的走位＋鏡頭（選用的便利函式；shop.route 回 [] 時用直線距離估路長）
@@ -206,6 +207,7 @@
       shop.sprite('p', 'player');   // 你的小人（還沒 put 之前不畫）
       if (L.crowd && typeof shop.addHot === 'function') Object.keys(DYN).forEach(function (k) { shop.addHot(DYN[k]); });   // 活店：回到有 crowd 的店，補回執行期熱點
       ISL.reg = {}; ISL.seen = -1; shop.onTick(isleTick);   // 第 I 波 I-3a 市集：島台小道具（每格讀一次 ISL.src）
+      shop.onTick(blindTick);                              // v8 盲選：新進那箱上的牛皮紙小包（每格讀一次 BLD.src）
       applyInteract();
       return shop;
     }
@@ -756,6 +758,16 @@
         cups: cu ? { prop: isleProp(cu.hot), hot: cu.hot, kinds: (cu.kinds || []).slice(0, 3) } : null };
     }
 
+    // ---------------- v8 盲選（dev/v8/SPEC.md §3、§6-3）：新進那箱上的牛皮紙小包。blind(src)：src()→{ bin }｜null（ui.js 給：來客畫面、這一位有一包、還沒買）；
+    //   每格讀一次填 shop.state.blind（rm＝減少動態：不晃）；畫在 shop-props.js blindPack（店裡沒有這個道具＝不畫）
+    var BLD = { src: null };
+    function blindTick() {
+      if (!shop) return;
+      var s = null;
+      if (BLD.src) { try { s = BLD.src(); } catch (e) { console.error(e); } }
+      shop.state.blind = s ? { bin: s.bin || 'new', rm: reduced() } : null;
+    }
+
     // ---------------- 公開 API
     var WALK = {};   // id → { to, done }：最後一次 walk 的終點（finish 用）
     var stage = {
@@ -859,6 +871,13 @@
       highlight: function (list) { shop.highlight(list || []); return stage; },
       // 第 I 波 I-3a 市集：島台小道具的來源（見上面 isleTick）；null＝收掉。isleState()＝現在畫的（測試、截圖用；沒有＝null）
       isle: function (src) { ISL.src = typeof src === 'function' ? src : null; ISL.key = ''; if (shop && !ISL.src) shop.state.isle = null; return stage; },
+      // v8 盲選：牛皮紙小包的來源（見上面 blindTick）；null＝收掉。blindState()＝現在畫的（測試用；沒有＝null）
+      blind: function (src) { BLD.src = typeof src === 'function' ? src : null; if (shop && !BLD.src) shop.state.blind = null; return stage; },
+      blindState: function () {
+        var B = shop && shop.state.blind; if (!B) return null;
+        var o = (L.props || []).filter(function (p) { return p.type === 'blindPack' && (!p.crate || p.crate === B.bin); })[0] || null;
+        return { bin: B.bin, rm: !!B.rm, prop: o ? o.id || o.type : null, rect: o ? [o.x, o.top != null ? o.top : o.y - 12, 14, 12] : null };
+      },
       isleState: function () {
         var I = shop && shop.state.isle; if (!I) return null;
         return { cells: I.cells.map(function (c) { return { hot: c.hot, kind: c.kind, went: c.went, open: c.open, slip: c.slip, icon: !!c.rows, prop2: !!c.prop2 }; }),

@@ -82,7 +82,7 @@ const errTxt = page => `錯誤 ${errs(page).length}${errs(page).length ? '：' +
 const ZH = { c: '經典', o: '冷門', h: '硬蕊' };
 
 // 一次性老闆小提示全部記成看過（不要蓋住要量的東西）
-const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest', 'tip_v7hand', 'tip_v7hid', 'tip_v7color', 'tip_v7hint', 'tip_v7look', 'tip_v7tone'];
+const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest', 'tip_v7hand', 'tip_v7hid', 'tip_v7color', 'tip_v7hint', 'tip_v7look', 'tip_v7tone', 'tip_v8tag'];
 const seenAll = extra => Object.assign({ night: true, apexPick: true, lineup: true, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, encore: true, v7backs: true }, Object.fromEntries(TIPS.map(k => [k, true])), extra || {});
 // 種一趟（v7 的一趟：v7 '1'；舊規則：'0'）→ 標題「繼續試煉」→ 來客畫面。o.seed＝seedRun 的參數；o.patch＝種好之後直接蓋進存檔的 run（函式字串在頁面裡跑：(run, save, C, E) => {…}）
 const MAIN = { runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 7, seedKey: '20261107', hp: 13, maxHp: 13, atk: 2, def: 1, level: 4 };

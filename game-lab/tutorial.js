@@ -1158,25 +1158,28 @@
   // ---------------------------------------------------------------- 對決以外的一次性提示（今晚來客）：壓暗 40%、不擋，點一下換句
   function firstTime(id, targets, o) {
     if (!id) return;
-    if (/^tip_/.test(id) || (Cn().coachTips && Cn().coachTips[id])) return queueTip(id, targets);
+    // v8（dev/v8/SPEC.md §6-5）：o.soft＝對決外的一次性小提示也走這條 soft 佇列（queueTip 只在對決裡出）：字照 C.coachTips[id]（ui.js 執行時併進去的），看過記同一個 seen 鍵；
+    //   o.bubble＝泡泡固定放上面／下面（戰利品列：放上面，不蓋「收這張」那排鈕）
+    var soft = !!(o && o.soft);
+    if (!soft && (/^tip_/.test(id) || (Cn().coachTips && Cn().coachTips[id]))) return queueTip(id, targets);
     if (S.lesson) return;
     if (seen(id)) return;
     var C = Cn(), SL = C.shopLines || {};
-    var lines = (id === 'night' || id === 'map' || id === 'h_map') ? ((SL.nightIntro || SL.mapIntro || []).slice()) : (C.hints && C.hints[id] ? [C.hints[id]] : []);
+    var lines = (id === 'night' || id === 'map' || id === 'h_map') ? ((SL.nightIntro || SL.mapIntro || []).slice()) : (C.hints && C.hints[id] ? [C.hints[id]] : soft && C.coachTips && C.coachTips[id] ? [C.coachTips[id]] : []);
     if (!lines.length) return;
     if (S.softQ.some(function (x) { return x.id === id; }) || (S.soft && S.soft.id === id)) return;
-    S.softQ.push({ id: id, targets: (targets || []).slice(), lines: lines, keep: o && o.keep ? [].concat(o.keep) : null });
+    S.softQ.push({ id: id, targets: (targets || []).slice(), lines: lines, keep: o && o.keep ? [].concat(o.keep) : null, bubble: o && o.bubble ? String(o.bubble) : null });   // o.bubble：泡泡放哪（'above'｜'below'；沒給＝auto）
     setTimeout(pumpSoft, 0);
   }
   function pumpSoft() {
     if (S.soft || !S.softQ.length || S.lesson) return;
     var h = S.softQ.shift();
-    var cur = { id: h.id, kind: 'other', lines: h.lines, k: 0, targets: h.targets, keep: h.keep };
+    var cur = { id: h.id, kind: 'other', lines: h.lines, k: 0, targets: h.targets, keep: h.keep, bubble: h.bubble };
     S.soft = cur;
     showSoft(cur);
   }
   function showSoft(cur) {
-    setShow({ mode: 'soft', targets: cur.targets, text: cur.lines[cur.k], point: null, bubble: 'auto', keep: cur.keep || undefined });
+    setShow({ mode: 'soft', targets: cur.targets, text: cur.lines[cur.k], point: null, bubble: cur.bubble || 'auto', keep: cur.keep || undefined });
     cur.shownAt = cur.shownAt || now();
     cur.lineAt = now();                 // 這一句出現的時間（最後一句停滿 1.2 s 才點掉，才算讀過）
     var t0 = cur.lineAt;

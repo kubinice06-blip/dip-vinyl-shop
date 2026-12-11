@@ -588,3 +588,25 @@
    框畫在 .v7bk 的 ::before（往外 3px；不吃點擊、不動版面）；重畫時 --ptd 是負的 delay（接著閃，不從頭來）。減少動態＝不閃，框照有 ---- */
 .dl .slot.e.v7b .v7bk.pt::before{content:'';position:absolute;left:-3px;right:-3px;top:-3px;bottom:-3px;border:2px solid #f0c75e;pointer-events:none;z-index:2;-webkit-animation:dlBlink 1.2s ease-in-out var(--ptd,0ms) 3;animation:dlBlink 1.2s ease-in-out var(--ptd,0ms) 3}
 @media (prefers-reduced-motion:reduce){.dl .slot.e.v7b .v7bk.pt::before{-webkit-animation:none;animation:none}}
+
+/* ---- v8 唱片籤（dev/v8/SPEC.md §6-1、§6-2；NOTES-U1）：只有 duel.js V8T（這一場有 v8 快照、tag 開著、那張帶籤）才建這些元素；v8 關＝一個都沒有。
+   .v8t 的底（白底、三種字色、不用金色）在 style.css；這裡是手牌、牌桌、上一手小列、結果框的位置與大小 */
+.dl .tile .v8t{z-index:2;font-size:10px;line-height:13px;padding:0 2px}
+.dl .tile .v8t.r{left:auto;right:0}
+/* 疊著時露出來的那一條放不下一行字（layoutHand → layoutTags 量的）：直排，貼左緣往上長 */
+.dl .tile .v8t.v{writing-mode:vertical-rl;text-orientation:upright;padding:2px 0;width:13px;line-height:13px;letter-spacing:0}
+/* 休息中（v7 休息籤在左下）：疊在休息籤上面 */
+.dl.v7r .tile .v7r~.v8t{bottom:30px}
+.dl.v7r .tile .v7r.h~.v8t{bottom:17px}
+.dl .slot .cvw .v8t{z-index:2;font-size:11px;line-height:14px;padding:0 3px}
+.dl .lastplay .lpn .v8t.lp{position:static;display:inline-block;vertical-align:top;margin:1px 4px 0 0;font-size:10px;line-height:13px;padding:0 2px}
+/* 結果框：數字那行後面一顆小籤「首版 +2」（跟補充句同一個字級 10px）；簽名剋中另起一行「簽名：算你看穿」（藍黑） */
+.dl .callout .l2 .v8c{display:inline-block;margin-left:6px;vertical-align:4px;font:700 10px/13px var(--dl-zh);padding:0 3px;background:#fff;color:#a3171f;box-shadow:0 0 0 1px rgba(17,17,17,.28);white-space:nowrap;letter-spacing:0}
+.dl .callout .l2 .v8c.mint{color:#0a7d70}
+.dl .callout .l2.wrap .v8c{vertical-align:middle}
+.dl .callout .l2 .nt .ns.v8s{display:block;white-space:nowrap;margin-top:1px;color:#1c2b52}
+/* 結果框放不下（.v7x1 壓成一行／.v7x 整行收）：簽名那句跟翻面的金字一樣留著、自己一行（它說的是這一手為什麼算看穿；選擇器要比 .ns:not(.enc) 那兩條重） */
+.dl .callout.v7x .l2 .nt .ns.v8s:not(.enc),.dl .callout.v7x1 .l2.wrap .nt .ns.v8s:not(.enc){display:block}
+.dl .lastline .v8c{display:inline-block;margin-left:4px;font-size:10px;line-height:12px;padding:0 2px;background:#fff;color:#a3171f;box-shadow:0 0 0 1px rgba(17,17,17,.28);font-weight:700}
+.dl .lastline .v8c.mint{color:#0a7d70}
+.dl .lastline .nt .v8s{color:#1c2b52;font-weight:700}

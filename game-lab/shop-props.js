@@ -1766,6 +1766,35 @@
       if (kind === 'omen' && at != null && rt - at >= 0.21 && rt - at < 0.8) spark(P, x + 5, y + 7, 'ring', '#ff6a6a');
     }
   }
+  // ================================================================ v8 盲選：新進那箱上的牛皮紙小包（dev/v8/SPEC.md §3、§6-3；stage.js blindTick 每格填 S.state.blind）
+  // 道具 blindPack（shops/dip.json；站立層、每格畫，排在那一箱後面、站在箱前的人前面；block:false 不擋路；box 0 寬＝不擋熱點，點小包＝點那一箱）
+  //   o.x／o.top＝小包左上（14×12 格）；o.crate＝哪一箱（不叫 bin：layout 裡 o.bin 一律是箱子物件 {key,label,stand}，shop.test 照這個數箱子）。S.state.blind＝{ bin, rm（減少動態：不晃） }；沒有、或不是這一箱＝不畫（v8 關＝永遠沒有）
+  //   牛皮紙底、深褐外框、白棉繩十字＋蝴蝶結、左邊三條手寫墨線（年代、箱子、屬性三個詞的樣子）、右下一個小吊牌；每 1.3 秒輕輕晃一格
+  function kraftPack(P, x, y) {
+    P.a(0.45, function () { P.r(x + 1, y + 12, 14, 1, '#1b0e05'); P.r(x + 14, y + 2, 1, 10, '#1b0e05'); });
+    P.r(x + 1, y, 12, 12, '#1d1712'); P.r(x, y + 1, 14, 10, '#1d1712');
+    P.r(x + 1, y + 1, 12, 10, '#d2a466');
+    P.r(x + 1, y + 1, 12, 1, '#ecca93'); P.r(x + 1, y + 1, 1, 10, '#e2bc83');
+    P.r(x + 12, y + 2, 1, 9, '#a8793f'); P.r(x + 2, y + 10, 11, 1, '#a8793f');
+    P.p(x + 4, y + 6, '#bf8f53'); P.p(x + 11, y + 3, '#bf8f53'); P.p(x + 6, y + 9, '#bf8f53');
+    P.r(x + 2, y + 2, 4, 1, '#3a2414'); P.p(x + 6, y + 3, '#3a2414');
+    P.r(x + 2, y + 4, 5, 1, '#3a2414');
+    P.r(x + 2, y + 8, 3, 1, '#3a2414'); P.p(x + 5, y + 7, '#3a2414'); P.p(x + 6, y + 8, '#3a2414');
+    for (var j = 1; j <= 10; j++) P.p(x + 9, y + j, j % 2 ? '#f6efe0' : '#d6303c');      // 紅白棉繩（直）
+    for (var i = 1; i <= 12; i++) if (i !== 9) P.p(x + i, y + 6, i % 2 ? '#d6303c' : '#f6efe0');   // 紅白棉繩（橫）
+    P.p(x + 8, y + 5, '#d6303c'); P.p(x + 10, y + 5, '#d6303c'); P.p(x + 7, y + 4, '#f6efe0'); P.p(x + 11, y + 4, '#f6efe0'); P.p(x + 9, y + 6, '#a81f2a');   // 蝴蝶結
+    P.p(x + 10, y + 7, '#f6efe0'); P.r(x + 10, y + 8, 4, 3, '#1d1712'); P.r(x + 11, y + 8, 2, 2, '#f2c540'); P.p(x + 11, y + 8, '#fff3c4');   // 小吊牌
+  }
+  defO('blindPack', {
+    dyn: true,
+    foot: function (o) { return [o.x, o.y - 1, 1, 1]; },
+    box: function (o) { return [o.x, o.y, 0, 0]; },
+    draw: function (P, o, S) {
+      var B = S && S.state && S.state.blind; if (!B || (o.crate && B.bin && B.bin !== o.crate)) return;
+      var rt = S.rt || 0, up = !B.rm && Math.floor(rt / 0.65) % 2 === 1 ? 1 : 0;
+      kraftPack(P, o.x, (o.top != null ? o.top : o.y - 12) - up);
+    }
+  });
   defO('duelfx', {
     layer: 'fx',
     draw: function (P, o, S) {

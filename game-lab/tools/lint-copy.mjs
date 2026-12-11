@@ -739,6 +739,33 @@ if (C.v7 && C.v7.relics && C.v7.relics.text) {
     add({ scene: 'v7・發燒配件（C4 改過數字的那幾件：點圖示看的說明／生效那手結果行補的一句；c4 關掉＝用原本那一組）', where, who: R0.name, text: [t.desc, t.note].concat(more.map(x => x[1])).join('｜'), tag: C.v7Tag });
   }
 }
+// v8「唱片行本身要好玩」畫面字（C.v8.ui；v8Tag；dev/v8/SPEC.md §2、§3、§4、§6）：籤名 2–3 字、效果句 ≤14（代入數字後）、提示 ≤20、委託熟客句 ≤24、其他 ≤30（不算 {x}）；
+//   不准用「版本」當總稱（SPEC §2：近全新是品相不是版本）、不准破折號。LINES-REVIEW 節「v8・畫面字」
+if (C.v8 && C.v8.ui) {
+  const U8 = C.v8.ui, T8 = C.v8.tag || {};
+  const one = (where, v, max, who) => {
+    if (typeof v !== 'string' || !v) { err(where, '不是字串'); return; }
+    if (!TAG_OK(C.v8Tag)) err(where, '沒有 tag（v8Tag）');
+    if (len(v.replace(/\$?\{\w+\}/g, '')) > max) err(where, '超過 ' + max + ' 字（不算 {x}）：' + v);
+    if (/版本/.test(v)) err(where, '不准用「版本」（SPEC §2：唱片籤不用總稱）→ ' + v);
+    if (/[—–]|--/.test(v)) err(where, '破折號 → ' + v);
+    add({ scene: 'v8・畫面字（唱片籤、盲選、唱片醫生整新、熟客委託；{x} 由畫面代入）', where, who: who || '（畫面字）', key: where.split('.').pop(), text: v, tag: C.v8Tag });
+  };
+  for (const [k, v] of Object.entries(U8.tag || {})) { one('v8.ui.tag.' + k, v, 3); if (typeof v === 'string' && len(v) < 2) err('v8.ui.tag.' + k, '籤名要 2–3 字：' + v); }
+  for (const [k, v] of Object.entries(U8.fx || {})) {
+    const nums = k === 'first' ? T8.first || {} : k === 'mint' ? T8.mint || {} : {};
+    const filled = typeof v === 'string' ? v.replace(/\{(\w+)\}/g, (m, p) => String(nums[p])) : v;
+    one('v8.ui.fx.' + k, v, 14); if (typeof filled === 'string' && len(filled) > 14) err('v8.ui.fx.' + k, '代入數字後超過 14 字：' + filled);
+  }
+  const TIP8 = { tipTag: 20, ownerAsk: 20 };
+  for (const [k, v] of Object.entries(U8)) if (k !== 'tag' && k !== 'fx' && k !== 'askBy') one('v8.ui.' + k, v, TIP8[k] || 30, /^owner/.test(k) ? '老闆' : null);
+  // 委託（第 2 棒）：每位熟客自己的講法（askBy[熟客 id] 七句；≤24 字不算 {x}；who＝熟客名字）
+  if (U8.askBy && typeof U8.askBy === 'object') for (const [w, L] of Object.entries(U8.askBy)) {
+    const nm = (C.regulars && C.regulars[w] && C.regulars[w].name) || w;
+    if (!L || typeof L !== 'object') { err('v8.ui.askBy.' + w, '不是物件'); continue; }
+    for (const [k, v] of Object.entries(L)) one('v8.ui.askBy.' + w + '.' + k, v, 24, nm);
+  }
+}
 {
   const walkC = (o, p, depth) => {
     if (depth > 8 || o == null) return;

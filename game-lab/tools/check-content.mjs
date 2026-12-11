@@ -24,6 +24,7 @@
 //     名單裡的新卡（C.apexTrialOnly）可以沒有試聽（主站沒有固定試聽＝「無來源」，烘成 previewUrl ''）。
 //   v6 第 3 段王牌＝輔助牌出貨（匯出 assistProblems(C, E)）：C.assist 的 list／abil／abilLab／notes／gift5／winHeal／grow／ui／tips 範圍（見函式前註解）。
 //   v7「讓對決更好玩」（dev/v7/SPEC.md；匯出 v7Problems(C, E)）：C.v7 的 on／rules（＝engine V7_RULES 每條一個布林）、每一節數字的形狀與範圍（見函式前註解）、engine v7Of 照開關。
+//   v8「唱片行本身要好玩」（dev/v8/SPEC.md；匯出 v8Problems(C, E)）：C.v8 的鍵白名單、rules（＝engine V8_RULES；打開的要在 V8_IMPL）、數字範圍、畫面字長（籤名 2–3 字、效果句 ≤14、提示 ≤20、委託樣板）、熟客 ask.by、engine v8Of 照開關。
 //   v6 第 4 段熟客冷知識（匯出 triviaCfgProblems(C)）：C.trivia 的開關與數字範圍、srcW／firstSrc／site／srcFmt、C.triviaLines 每位熟客每個來源 ≥2 句（至少一句不帶 {album}）、收尾 ≥2、triviaTag。
 //   v6 第 4 段發燒配件 gear2（匯出 gear2Problems(C, E)）：新配件 11 件的 g2 類別、fx 鍵白名單與範圍、desc／note／note2 長度、C.gear2 的 on／rewardTwo／reward／gear／pref／ui（見函式前註解）。
 //   活店（SPEC-H；匯出 crowdProblems(C, E)、crowdNotes(C)）：LD1 熟客名冊與 C.crowd／C.encounter／C.crowdUi、LD2 撞造型（帽子分族）、LD3 台詞 C.chat／C.ownerChat（形狀、防編造、句數）、
@@ -488,6 +489,7 @@ export function contentProblems(C, E) {
   bad.push(...assistProblems(C, E));   // v6 第 3 段 王牌＝輔助牌出貨
   bad.push(...gear2Problems(C, E));    // v6 第 4 段 發燒配件 gear2
   bad.push(...v7Problems(C, E));       // v7 讓對決更好玩（C.v7 的開關與數字）
+  bad.push(...v8Problems(C, E));       // v8 唱片行本身要好玩（C.v8 的開關、數字、畫面字）
   bad.push(...triviaCfgProblems(C));   // v6 第 4 段 熟客講唱片冷知識（C.trivia／C.triviaLines；trivia.json 本身由 build-trivia --check、lint-copy 擋）
   bad.push(...encoreProblems(C, E));
   bad.push(...lineupProblems(C, E));  // 第 I 波 I-2 上場＋耐聽
@@ -1920,6 +1922,150 @@ export function v7Problems(C, E) {
     ok(!!all && JSON.stringify(Object.keys(all.rules)) === JSON.stringify(RULES) && secs.every(k => JSON.stringify(all[k]) === JSON.stringify(V[k])), "engine v7Of：'all'＝每條都在、每一節都帶到");
     ok(E.v7Of(ON, { v7: false }) === null && E.v7Of(ON, { v7: '0' }) === null, 'engine v7Of：false／\'0\'＝null');
   } else bad.push('engine 沒有 v7Of（v7 骨架）');
+  return bad;
+}
+
+// ================================================================================================
+// v8「唱片行本身要好玩」（C.v8；匯出 v8Problems(C, E)；規格 dev/v8/SPEC.md §1、§2、§3、§5、§8；施工筆記 dev/v8/build/NOTES-E1.md）：
+//   C.v8 拿掉＝不檢查（engine v8Of＝null＝沒有 v8）；頂層鍵＝on／rules／ui＋engine V8_SEC 的每一節（不准多、不准少：關著的規則也要有數字）；
+//   on 布林；rules＝engine V8_RULES 每條一個布林（不多不少）；打開的只准是引擎已經接上的（engine V8_IMPL；ask＝第 2 棒）；
+//   tag：first {hit 1–3, pen 0–3}、mint {cut 1–3, pen 0–3, min 1–2}、sign {}（沒有數字）、w {first, mint, sign} 非負整數、加起來 >0；
+//   loot {p 0–1, first 布林}、chest {p 0–1}；blind {from ≥1 整數, price 100 的倍數, p 0–1}；
+//   ask {from ≥1, perRound 1（一輪一件）, by {熟客 id: 籤}}（by 的鍵要是 C.regulars 的熟客、值是三種籤之一；ask 打開時每位熟客都要有）；
+//   doc {mint 布林, max 1–3, price＝C.waveC.stall.fair.doctor.press（沿用重壓的價、不新增價格）}；
+//   ui：tag 三種籤名 2–3 字、fx 三句效果（代入數字後 ≤14 字、數字要跟 tag 對得上）、提示句 ≤20 字、其他字 ≤30 字；
+//     委託（ask 打開時一定要有）：共用字 askMore／askBar（{dec}{bin}）／askGive／askKeep／askPick（{tag}）／askSwap（{from}{tag}）／askDone（{album}{tag}）／ownerAsk 的空格對得上；
+//     askBy 每位熟客七句 open／hint（{dec}{bin}）／ini（{ini}）／got（可 {name}）／thanks（{tag}）／kept／lapse，字數不算 {x}；
+//   engine：v8Of 照 on／rules（總開關關掉的拷貝＝null；沒指定＝rules 開著的那幾條；'all'＝每條都在、每一節都帶到；false＝null）
+// ================================================================================================
+const V8_UI = { chip: 30, signLine: 14, tipTag: 20, infoLine: 30, blind: 6, blindBuy: 8, blindDec: 10, ownerBlind: 30, docMint: 6, docMintSub: 14,
+  askMore: 8, askBar: 20, askGive: 8, askKeep: 8, askPick: 14, askSwap: 24, askSwapGo: 8, askDone: 24, ownerAsk: 20 };
+// 委託（第 2 棒；NOTES-E2）：共用字一定要帶的空格、准用的空格；每位熟客自己的講法 askBy[熟客 id] 七句（字數不算 {x}；每句准用的空格、一定要帶的空格）
+const V8_UI_HOLES = { askBar: { need: ['dec', 'bin'] }, askPick: { need: ['tag'] }, askSwap: { need: ['from', 'tag'] }, askSwapGo: { need: ['tag'] }, askDone: { need: ['album', 'tag'] },
+  askMore: { need: [] }, askGive: { need: [] }, askKeep: { need: [] }, ownerAsk: { need: [] } };
+const V8_ASKBY = { open: { max: 20, need: [], may: [] }, hint: { max: 24, need: ['dec', 'bin'], may: [] }, ini: { max: 24, need: ['ini'], may: [] },
+  got: { max: 24, need: [], may: ['name'] }, thanks: { max: 24, need: ['tag'], may: [] }, kept: { max: 20, need: [], may: [] }, lapse: { max: 24, need: [], may: [] } };
+export function v8Problems(C, E) {
+  const bad = [];
+  const ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
+  const V = C.v8;
+  if (V == null) return bad;
+  if (!ok(V && typeof V === 'object' && !Array.isArray(V), 'v8 要是物件')) return bad;
+  const RULES = (E && E.V8_RULES) || [], SEC = (E && E.V8_SEC) || {}, KINDS = (E && E.TAG_KINDS) || ['first', 'mint', 'sign'];
+  if (!ok(RULES.length && Object.keys(SEC).length, 'engine 沒有 V8_RULES／V8_SEC（v8 骨架）')) return bad;
+  const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+  const num = (x, a, b) => typeof x === 'number' && Number.isFinite(x) && x >= a && x <= b;
+  const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const keys = (x, allow, where) => { if (obj(x)) for (const k of Object.keys(x)) ok(allow.includes(k), where + '：不認得的鍵 ' + k + '（只准 ' + (allow.join(' ') || '空') + '）'); };
+  const secs = [...new Set(RULES.flatMap(k => SEC[k] || []))], top = ['on', 'rules', 'ui'].concat(secs);
+  keys(V, top, 'v8');
+  for (const k of secs) ok(V[k] !== undefined, 'v8.' + k + '：沒有這一節（關著的規則也要有數字）');
+  ok(typeof V.on === 'boolean', 'v8.on 要是布林');
+  const R = obj(V.rules) ? V.rules : {};
+  if (ok(obj(V.rules), 'v8.rules 要是物件')) {
+    for (const k of RULES) ok(typeof V.rules[k] === 'boolean', 'v8.rules.' + k + ' 要是布林');
+    for (const k of Object.keys(V.rules)) ok(RULES.includes(k), 'v8.rules：不認得的規則 ' + k + '（engine V8_RULES：' + RULES.join(' ') + '）');
+    const IMPL = (E && E.V8_IMPL) || [];
+    for (const k of RULES) if (V.rules[k] === true) ok(IMPL.includes(k), 'v8.rules.' + k + '：引擎還沒接上這條（engine V8_IMPL：' + (IMPL.join(' ') || '空') + '），先關著');
+  }
+  const T = V.tag;
+  if (ok(obj(T), 'v8.tag 要是物件')) {
+    keys(T, KINDS.concat(['w']), 'v8.tag');
+    if (ok(obj(T.first), 'v8.tag.first 要是物件')) { keys(T.first, ['hit', 'pen'], 'v8.tag.first'); ok(int(T.first.hit, 1, 3) && int(T.first.pen, 0, 3), 'v8.tag.first 要是 {hit 1–3, pen 0–3}'); }
+    if (ok(obj(T.mint), 'v8.tag.mint 要是物件')) { keys(T.mint, ['cut', 'pen', 'min'], 'v8.tag.mint'); ok(int(T.mint.cut, 1, 3) && int(T.mint.pen, 0, 3) && int(T.mint.min, 1, 2), 'v8.tag.mint 要是 {cut 1–3, pen 0–3, min 1–2}'); }
+    if (ok(obj(T.sign), 'v8.tag.sign 要是物件')) keys(T.sign, [], 'v8.tag.sign');
+    if (ok(obj(T.w), 'v8.tag.w 要是物件')) {
+      keys(T.w, KINDS, 'v8.tag.w');
+      ok(KINDS.every(k => int(T.w[k], 0, 99)) && KINDS.reduce((a, k) => a + (T.w[k] | 0), 0) > 0, 'v8.tag.w 要是三種籤的非負整數權重、加起來 >0');
+    }
+  }
+  if (ok(obj(V.loot), 'v8.loot 要是物件')) { keys(V.loot, ['p', 'first', 'from', 'firstK'], 'v8.loot'); ok(num(V.loot.p, 0, 1) && typeof V.loot.first === 'boolean' && (V.loot.from === undefined || int(V.loot.from, 1, 999)) && (V.loot.firstK === undefined || ['first', 'mint', 'sign'].includes(V.loot.firstK)), 'v8.loot 要是 {p 0–1, first 布林, from（可省；保底以外第幾位起才擲）≥1 的整數, firstK（可省；保底那張固定哪一種）first｜mint｜sign}'); }
+  if (ok(obj(V.chest), 'v8.chest 要是物件')) { keys(V.chest, ['p'], 'v8.chest'); ok(num(V.chest.p, 0, 1), 'v8.chest.p 要是 0–1'); }
+  if (ok(obj(V.blind), 'v8.blind 要是物件')) {
+    keys(V.blind, ['from', 'price', 'p'], 'v8.blind');
+    ok(int(V.blind.from, 1, 999), 'v8.blind.from 要是 ≥1 的整數（第幾位之前的空檔起）');
+    ok(int(V.blind.price, 100, 99900) && V.blind.price % 100 === 0, 'v8.blind.price 要是 100 的倍數（$100–$99,900）');
+    ok(num(V.blind.p, 0, 1), 'v8.blind.p 要是 0–1');
+  }
+  const REG = obj(C.regulars) ? Object.keys(C.regulars) : [];
+  if (ok(obj(V.ask), 'v8.ask 要是物件')) {
+    keys(V.ask, ['from', 'perRound', 'by'], 'v8.ask');
+    ok(int(V.ask.from, 1, 999), 'v8.ask.from 要是 ≥1 的整數');
+    ok(V.ask.perRound === 1, 'v8.ask.perRound 要是 1（一輪一件；engine 一輪只出一件）');
+    if (ok(obj(V.ask.by), 'v8.ask.by 要是物件（熟客 id → 籤）')) {
+      for (const [id, k] of Object.entries(V.ask.by)) ok(REG.includes(id) && KINDS.includes(k), 'v8.ask.by.' + id + '：鍵要是 C.regulars 的熟客（' + REG.join(' ') + '）、值要是 ' + KINDS.join('｜'));
+      if (R.ask === true) for (const id of REG) ok(KINDS.includes(V.ask.by[id]), 'v8.ask.by：委託開著，每位熟客都要有常帶的籤（缺 ' + id + '）');
+    }
+  }
+  if (ok(obj(V.doc), 'v8.doc 要是物件')) {
+    keys(V.doc, ['mint', 'max', 'price'], 'v8.doc');
+    ok(typeof V.doc.mint === 'boolean' && int(V.doc.max, 1, 3), 'v8.doc 要是 {mint 布林, max 1–3, price}');
+    const press = ((((C.waveC || {}).stall || {}).fair || {}).doctor || {}).press;
+    ok(Number.isInteger(V.doc.price) && (press == null || V.doc.price === press), 'v8.doc.price 要沿用唱片醫生重壓的價（C.waveC.stall.fair.doctor.press＝' + press + '）：' + V.doc.price);
+  }
+  const U = V.ui;
+  if (ok(obj(U), 'v8.ui 要是物件')) {
+    keys(U, ['tag', 'fx', 'askBy'].concat(Object.keys(V8_UI)), 'v8.ui');
+    if (ok(obj(U.tag), 'v8.ui.tag 要是物件（三種籤名）')) {
+      keys(U.tag, KINDS, 'v8.ui.tag');
+      for (const k of KINDS) ok(typeof U.tag[k] === 'string' && len(U.tag[k]) >= 2 && len(U.tag[k]) <= 3, 'v8.ui.tag.' + k + ' 要是 2–3 字：' + U.tag[k]);
+      ok(new Set(KINDS.map(k => U.tag[k])).size === KINDS.length, 'v8.ui.tag：三種籤名不能重複');
+    }
+    if (ok(obj(U.fx), 'v8.ui.fx 要是物件（三句效果）')) {
+      keys(U.fx, KINDS, 'v8.ui.fx');
+      const nums = { first: obj(T) && obj(T.first) ? { hit: T.first.hit, pen: T.first.pen } : {}, mint: obj(T) && obj(T.mint) ? { cut: T.mint.cut, pen: T.mint.pen } : {}, sign: {} };
+      for (const k of KINDS) {
+        const s = U.fx[k];
+        if (!ok(typeof s === 'string' && s, 'v8.ui.fx.' + k + ' 要是字串')) continue;
+        const ph = (s.match(/\{(\w+)\}/g) || []).map(x => x.slice(1, -1));
+        for (const p of ph) ok(Number.isInteger(nums[k][p]), 'v8.ui.fx.' + k + '：{' + p + '} 不是這種籤的數字（' + Object.keys(nums[k]).join(' ') + '）');
+        const filled = s.replace(/\{(\w+)\}/g, (m, p) => String(nums[k][p]));
+        ok(len(filled) <= 14, 'v8.ui.fx.' + k + '：代入數字後要 ≤14 字：' + filled);
+        for (const x of (s.match(/\d+/g) || [])) ok(false, 'v8.ui.fx.' + k + '：數字要用 {樣板}（不要寫死 ' + x + '）');
+      }
+    }
+    for (const k of Object.keys(V8_UI)) if (U[k] !== undefined) ok(typeof U[k] === 'string' && U[k] && len(U[k]) <= V8_UI[k], 'v8.ui.' + k + ' 要是 ≤' + V8_UI[k] + ' 字的字串：' + U[k]);
+    for (const k of ['chip', 'signLine', 'infoLine', 'blind', 'blindBuy', 'blindDec', 'docMint', 'docMintSub', 'tipTag', 'ownerBlind']) ok(typeof U[k] === 'string' && U[k], 'v8.ui.' + k + '：第 1 棒的畫面字要有');
+    if (typeof U.blindDec === 'string') ok(U.blindDec.includes('{n}'), 'v8.ui.blindDec 要有 {n}（年代的數字）');
+    if (typeof U.chip === 'string') ok(U.chip.includes('{name}') && U.chip.includes('{d}'), 'v8.ui.chip 要有 {name}（籤名）與 {d}（+2／−2）');
+    if (typeof U.infoLine === 'string') ok(U.infoLine.includes('{name}') && U.infoLine.includes('{fx}'), 'v8.ui.infoLine 要有 {name}、{fx}');
+    // 委託句樣板（第 2 棒）：共用字有給就要帶對的空格（ask 打開時一定要有）；每位熟客 askBy 七句（ask 打開時每位都要有；hint 要有 {dec}{bin}、ini 要有 {ini}、thanks 要有 {tag}）
+    const holes = x => (String(x).match(/\{(\w+)\}/g) || []).map(y => y.slice(1, -1)), bare = x => String(x).replace(/\{\w+\}/g, '');
+    for (const [k, H] of Object.entries(V8_UI_HOLES)) {
+      if (U[k] === undefined && R.ask !== true) continue;
+      if (!ok(typeof U[k] === 'string' && U[k], 'v8.ui.' + k + '：委託開著時一定要有')) continue;
+      const hs = holes(U[k]);
+      for (const h of H.need) ok(hs.includes(h), 'v8.ui.' + k + ' 要有 {' + h + '}：' + U[k]);
+      for (const h of hs) ok(H.need.includes(h), 'v8.ui.' + k + '：不認得的空格 {' + h + '}（只准 ' + (H.need.join(' ') || '沒有') + '）');
+    }
+    if (U.askBy !== undefined || R.ask === true) {
+      if (ok(obj(U.askBy), 'v8.ui.askBy 要是物件（熟客 id → 七句）')) {
+        for (const w of Object.keys(U.askBy)) ok(REG.includes(w), 'v8.ui.askBy：' + w + ' 不是 C.regulars 的熟客');
+        for (const w of REG) {
+          const L = U.askBy[w];
+          if (!ok(obj(L), 'v8.ui.askBy.' + w + '：委託開著，每位熟客都要有自己的講法')) continue;
+          keys(L, Object.keys(V8_ASKBY), 'v8.ui.askBy.' + w);
+          for (const [k, X] of Object.entries(V8_ASKBY)) {
+            const v = L[k], where = 'v8.ui.askBy.' + w + '.' + k;
+            if (!ok(typeof v === 'string' && v, where + ' 要是字串')) continue;
+            ok(len(bare(v)) <= X.max, where + '：不算 {x} 要 ≤' + X.max + ' 字：' + v);
+            const hs = holes(v);
+            for (const h of X.need) ok(hs.includes(h), where + ' 要有 {' + h + '}：' + v);
+            for (const h of hs) ok(X.need.includes(h) || X.may.includes(h), where + '：不認得的空格 {' + h + '}（准 ' + X.need.concat(X.may).join(' ') + '）');
+          }
+        }
+      }
+    }
+  }
+  if (E && typeof E.v8Of === 'function') {
+    const OFF = Object.assign({}, C, { v8: Object.assign({}, V, { on: false }) }), ON = Object.assign({}, C, { v8: Object.assign({}, V, { on: true }) });
+    const want = RULES.filter(k => V.rules && V.rules[k] === true), got = E.v8Of(ON);
+    ok(E.v8Of(OFF) === null && E.v8Of(OFF, { v8: 'all' }) === null, 'engine v8Of：總開關關掉＝null（o.v8 也開不了）');
+    ok(want.length ? !!got && JSON.stringify(Object.keys(got.rules)) === JSON.stringify(want) : got === null, 'engine v8Of：沒指定＝rules 開著的那幾條（一條都沒開＝null）');
+    const all = E.v8Of(ON, { v8: 'all' });
+    ok(!!all && JSON.stringify(Object.keys(all.rules)) === JSON.stringify(RULES) && secs.every(k => JSON.stringify(all[k]) === JSON.stringify(V[k])), "engine v8Of：'all'＝每條都在、每一節都帶到");
+    ok(E.v8Of(ON, { v8: false }) === null && E.v8Of(ON, { v8: '0' }) === null, "engine v8Of：false／'0'＝null");
+  } else bad.push('engine 沒有 v8Of（v8 骨架）');
   return bad;
 }
 

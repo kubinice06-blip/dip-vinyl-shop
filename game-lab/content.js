@@ -3709,6 +3709,83 @@
   C.v7Tag = '新';
 
   // ===================================================================
+  // v8「唱片行本身要好玩」（規格 dev/v8/SPEC.md r2；施工筆記 dev/v8/build/NOTES-*.md）。這一節只放 v8 的開關與數字，既有的鍵一個都不動。
+  //   誰讀：只有 engine.v8Of(content, opts) 讀這一節（單一入口）；newRun 把「這一趟生效的規則與數字」快照進 run.v8（序章那一趟也寫：序章那一場本身沒有 v8，
+  //     打完進第 1 位起才有）、fightSetup→startDuel 把對決層那一條（tag）快照進 duel.v8、這一場用得到的唱片籤拍進 duel.pTag（序章那場、切磋不寫）。
+  //     之後引擎一律讀快照，不回頭讀 C.v8：沒有快照＝沒有 v8（進行中的舊一趟不半路換規則）。
+  //   退回：on:false＝整節沒有任何程式讀（sim JSON 跟改版前逐位元相同，dev/v7/build/t8.sh 帶 --v8 off 驗）；rules.<鍵>:false＝只退那一條。
+  //     網址 ?v8=0 全關、?v8=tag,blind 只開列出的；sim.mjs --v8 off|all|tag,loot。v8 多出來的隨機一律 hash01（字串帶這一趟的 seedKey 與 runNo），不取對決亂數、不動補貨亂數。
+  //   rules（引擎還沒接上的先關著；engine V8_IMPL 登記表，check-content v8Problems 擋）：
+  //     tag 唱片籤（對決裡的效果；其他來源給的籤也要它開著才算數）、loot 戰利品列與藏家寶箱帶籤、blind 新進那箱的盲選、ask 熟客委託（要 tag 也開著：籤是報酬）、doc 唱片醫生「整新」。
+  //   各節數字（規格 §5 的起點值，第 2 棒照 §7 的尺調過兩輪：dev/v8/build/TUNING.md；起點值寫在各節後面的註解）：
+  //     tag：first 首版＝剋中多扣 hit、被剋多扣 pen；mint 近全新＝被剋少扣 cut、剋中少扣 pen（兩種減項都最少還是扣 min）；sign 簽名＝剋中算你看穿一次（觸發王牌翻面，跟現行看穿同一條、一場一次照舊）；
+  //       w＝來源抽種類的權重（首版：近全新：簽名）。疊加順序：現行全部算完（配件、品味、底氣、翻面、監聽喇叭…）最後才加減。王牌不帶籤。讀：engine outcome（tag 那一步）、encWhen（簽名）。
+  //     loot.p／chest.p＝戰利品列／藏家寶箱的三張裡有幾成機率其中一張帶籤；loot.first＝這一趟第一次戰利品（序章那一場的掉落不算）必有一張；
+  //       loot.from＝保底那一張以外，第幾位起才擲（列與寶箱都算）；loot.firstK＝保底那一張固定哪一種（沒給＝照 w 抽）。讀：engine finishFight→v8RowTag。
+  //     blind：from＝第幾位之前的空檔起（第 2 位＝第 1、2 位之間）、price＝一包多少錢（店主定；先用預設）、p＝帶籤機率。讀：engine v8BlindRoll／blindView／choose blindBuy。
+  //     ask：熟客委託（第 2 棒接；from＝第幾位打完之後起〔那一輪第 3、4 位之間那種空檔〕、perRound＝一輪幾件、by＝{熟客 id: 他常帶的籤}）。
+  //     doc：唱片醫生多一個「整新」（包包一張變近全新）；max＝一次市集最多幾張、price＝沿用醫生「重壓」的價（不新增價格；check-content 驗兩個一樣）。
+  //   ui＝畫面字（不進快照）：tag 籤名（2–3 字）、fx 效果句（{hit}{pen}{cut} 由畫面照快照代入、代入後 ≤14 字）、chip 結果框那個小籤（{name}{d}；d＝+2／−2）、
+  //     signLine 簽名剋中那一行、tipTag 第一次看到唱片籤的小提示（≤20 字）、infoLine 唱片資訊那一行；盲選：blind 包裝上的名字、blindBuy 鈕、blindDec 年代那個詞（{n}＝70／2000）、
+  //     ownerBlind 第一次有盲選時老闆在舞台上那句；docMint／docMintSub 唱片醫生那一格。lint-copy 掃這一節（禁用字、字數）。
+  // ===================================================================
+  C.v8 = {
+    on: true,
+    rules: { tag: true, blind: true, ask: true, doc: true, loot: true },
+    // 第 2 棒調過（TUNING.md 第 1、2 輪）：近全新 cut 2→3、pen 1→2（變成真的取捨：被剋少扣 3、剋中也少扣 2＝讀得準的手不出它；W5）；種類 4:3:3→3:5:2（首版少一點；W2）
+    tag: { first: { hit: 2, pen: 1 }, mint: { cut: 3, pen: 2, min: 1 }, sign: {}, w: { first: 3, mint: 5, sign: 2 } },
+    // 第 2 輪（W1 沒過，照 SPEC §7 回退）：保底以外的戰利品／寶箱籤第 6 位（第 2 輪）起才擲（起點＝第 1 位起）；保底那一張固定近全新（起點＝照 w 抽；量到保底那張是首版時新手第 1–3 位最好打）
+    loot: { p: 0.2, first: true, from: 6, firstK: 'mint' },
+    chest: { p: 0.4 },
+    blind: { from: 2, price: 1500, p: 0.5 },          // price：盲選一包的價錢，店主點頭前先用預設；from：第 2 輪一度回退到 6，主線驗收挪回 2（TUNING §3：W1 −0.5 照過）
+    // ask：熟客委託（第 2 棒；NOTES-E2）。by＝每位熟客常帶的籤（照 C.regulars 的設定配：小魚玩黑膠第一年、阿芳咖啡店天天放＝近全新；阿凱嘴硬愛比首版、老陳慢慢補當年買不起的＝首版；
+    //   大頭在酒吧放歌常碰到樂手、周姐以前顧唱片行認識的人多＝簽名）。perRound 只能是 1（一輪一件；check-content 擋）。
+    //   from：第 2 輪一度回退到 8，主線驗收挪回 3（第一件在第 3、4 位之間；TUNING §3 量過）
+    ask: { from: 3, perRound: 1, by: { xiaoyu: 'mint', akai: 'first', datou: 'sign', afang: 'mint', laochen: 'first', zhoujie: 'sign' } },
+    doc: { mint: true, max: 1, price: 2000 },         // 整新沿用唱片醫生「重壓」的 $2,000（C.waveC.stall.fair.doctor.press）
+    ui: {
+      tag: { first: '首版', mint: '近全新', sign: '簽名' },
+      fx: { first: '剋中多扣 {hit}，被剋多扣 {pen}', mint: '被剋少扣 {cut}，剋中少扣 {pen}', sign: '剋中算看穿一次' },
+      chip: '{name} {d}',
+      signLine: '簽名：算你看穿',
+      tipTag: '封面角落的小字，是這一張的來歷。',
+      infoLine: '{name}：{fx}。',
+      blind: '盲選',
+      blindBuy: '買下拆開',
+      blindDec: '{n} 年代',
+      ownerBlind: '新進那箱有一包盲選，拆了才知道是哪張。',
+      docMint: '整新',
+      docMintSub: '包包一張變近全新',
+      // 委託（第 2 棒；SPEC §4、§6.4）。{dec}＝年代那個詞（blindDec 代入，例「70 年代」）、{bin}＝箱子中文全名、{ini}＝藝人名第一個字／第一個字母（大寫）、
+      //   {name}＝熟客名字、{tag}／{from}＝籤名、{album}＝專輯名。engine askView 代好給畫面（lines）。每位熟客自己的講法在 askBy（check-content：hint 要有 {dec}{bin}、ini 要有 {ini}）
+      askMore: '還有呢？',                                   // 聊天面板第二段之後的鈕（再點一次＝講名字開頭）
+      askBar: '委託：{dec}的{bin}',                          // 來客畫面「下一位」上面那條細條
+      askGive: '交給老闆',                                   // 買到時的確認：交
+      askKeep: '先留著',                                     // 買到時的確認：留著
+      askPick: '挑一張換成{tag}',                            // 換籤面板標題
+      askSwap: '這張已經是{from}，要換成{tag}嗎？',          // 換籤：挑到已經有籤的那張先問
+      askSwapGo: '換成{tag}',                                // 換籤：先問的那一下，確定的鈕（第 4 棒畫面二）
+      askDone: '《{album}》換成{tag}了。',                    // 換好的吐司
+      ownerAsk: '熟客有事找你，點他看看。',                  // 第一次有委託：舞台上老闆那句泡泡
+      askBy: {
+        xiaoyu: { open: '我一直在找這張，你聽聽看。', hint: '好像是 {dec}的，應該在{bin}那箱。', ini: '我只記得樂手名字是「{ini}」開頭。',
+          got: '這張就是{name}在找的。交給老闆轉給她？', thanks: '謝謝你！你挑一張，我拿{tag}的跟你換。', kept: '你也喜歡喔？那你先留著聽！', lapse: '那張沒找到也沒關係啦，我下次自己再來翻。' },
+        akai: { open: '幫我找一張，你先聽聽看。', hint: '{dec}的，在{bin}那箱，這個我記得很清楚。', ini: '樂手名字是「{ini}」開頭，這個我確定。',
+          got: '這張就是{name}在找的。交給老闆轉給他？', thanks: '謝啦。你那張……我拿{tag}的跟你換。', kept: '你要留著喔？好啦，算你識貨。', lapse: '算了，那張我自己再找。' },
+        datou: { open: '有一張我一直找不到，你聽一下。', hint: '{dec}的東西，應該是放在{bin}那箱。', ini: '樂手名字……「{ini}」開頭，對，就是這個。',
+          got: '這張就是{name}在找的。交給老闆轉給他？', thanks: '太好了！你挑一張，我拿{tag}的跟你換。', kept: '你也要喔？那下次借我放一下。', lapse: '那張先不用了，我再問問別人。' },
+        afang: { open: '店裡想放這張，你幫我聽聽看。', hint: '應該是 {dec}的，大概在{bin}那箱。', ini: '樂手的名字，好像是「{ini}」開頭。',
+          got: '這張就是{name}在找的。交給老闆轉給她？', thanks: '謝謝你。挑一張吧，我拿{tag}的跟你換。', kept: '你也喜歡？那你留著，我再找找。', lapse: '沒關係，店裡先放別的。' },
+        laochen: { open: '這張我找了好多年，你聽聽看。', hint: '我記得是 {dec}的，該在{bin}那箱。', ini: '樂手名字是「{ini}」開頭，我只記得這個。',
+          got: '這張就是{name}在找的。交給老闆轉給他？', thanks: '真是謝謝你。挑一張，我拿{tag}的跟你換。', kept: '你留著也好，好唱片有人聽就好。', lapse: '不急，我慢慢找就好。' },
+        zhoujie: { open: '幫我留意一張，你先聽聽看。', hint: '{dec}的，照理會放在{bin}那箱。', ini: '樂手名字「{ini}」開頭，其他就看你了。',
+          got: '這張就是{name}在找的。交給老闆轉給她？', thanks: '謝了。挑一張，我拿{tag}的跟你換。', kept: '你要留著？眼光不錯。', lapse: '找不到就算了，下次有緣再說。' }
+      }
+    }
+  };
+  C.v8Tag = '新';
+
+  // ===================================================================
   // 新玩家沒有 DipChar 時的名字與造型（roguelike.html RANDOM_NAMES 去掉敵人用掉的 8 個）
   // ===================================================================
   C.names = [

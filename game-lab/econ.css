@@ -198,3 +198,62 @@
 .ec-stars b.s6.c{background:var(--c,#1f5fae);} .ec-stars b.s6.o{background:var(--o,#6a3fa0);} .ec-stars b.s6.h{background:var(--h,#c11628);}
 .ec-stars b.s6.pk{text-decoration:none;}
 .ec-sf.v7mj small{font-weight:700;}
+
+/* ---------- v8 盲選（dev/v8/SPEC.md §3、§6-3；施工筆記 dev/v8/build/NOTES-U2.md）：新進那箱抽屜第一格＝牛皮紙包（紅白棉繩十字＋蝴蝶結＋黃吊牌、三個手寫詞〔楷書〕）
+ * 買下拆開：先晃一下、繩子斷（.ec-pkv／.ec-pkh 淡掉），紙分左右兩半往外撕開（≤1.2 秒，econ.js UNWRAP_MS）；翻開那張的專輯名、籤稍後浮出。
+ * --ec-unw＝重畫時已經演了多久（負的延遲，封面晚到重畫不會從頭演）；減少動態＝econ.js 不演（直接換），這裡也全關 */
+.ec-pk{cursor:default;background:#cd9d5f;}
+.ec-pk:active{transform:none;}
+.ec-pkp{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background-color:#cd9d5f;
+  background-image:repeating-linear-gradient(83deg,rgba(255,255,255,.08) 0 1px,transparent 1px 5px),repeating-linear-gradient(-7deg,rgba(90,55,20,.09) 0 1px,transparent 1px 7px),linear-gradient(135deg,#dfb67e,#c08e51);}
+.ec-pkw{position:absolute;left:8%;top:17%;width:64%;display:flex;flex-direction:column;gap:.1em;color:#2e1b0d;
+  font:700 calc(var(--ec-cv,132px) * .13)/1.28 'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--zh,sans-serif);letter-spacing:.02em;}
+.ec-pkw i{font-style:normal;white-space:nowrap;display:block;}
+.ec-pkw i:nth-child(1){transform:rotate(-3deg);transform-origin:left center;}
+.ec-pkw i:nth-child(2){transform:rotate(1.5deg) translateX(5%);transform-origin:left center;}
+.ec-pkw i:nth-child(3){transform:rotate(-1.5deg);transform-origin:left center;}
+.ec-pkv{position:absolute;top:0;bottom:0;left:76%;width:4px;background:repeating-linear-gradient(180deg,#d6303c 0 4px,#f6efe0 4px 8px);}
+.ec-pkh{position:absolute;left:0;right:0;top:76%;height:4px;background:repeating-linear-gradient(90deg,#d6303c 0 4px,#f6efe0 4px 8px);}
+.ec-pkbow{position:absolute;left:calc(76% + 2px);top:calc(76% + 2px);width:0;height:0;}
+.ec-pkbow::before,.ec-pkbow::after{content:'';position:absolute;top:-8px;width:9px;height:7px;border:2px solid #d6303c;border-radius:50%;background:rgba(246,239,224,.35);}
+.ec-pkbow::before{left:-12px;transform:rotate(-18deg);}
+.ec-pkbow::after{left:1px;transform:rotate(18deg);}
+.ec-pktag{position:absolute;left:calc(76% + 9px);top:calc(76% + 9px);width:17px;height:11px;background:#f2c540;border:1px solid #5a3b1e;transform:rotate(14deg);}
+.ec-pktag::before{content:'';position:absolute;left:2px;top:3px;width:3px;height:3px;border-radius:50%;background:#5a3b1e;}
+.ec-pk .ec-pos{z-index:3;}
+.ec-blind .ec-al{font-size:17px;letter-spacing:.08em;}
+.ec-pv.ec-bpv{margin-top:4px;font-size:18px;}
+.ec-bbl{letter-spacing:.06em;}
+.ec-thpk .ec-thc{background:#cd9d5f;border-color:#8a6232;}
+.ec-thpk .ec-pkv{width:2px;background:repeating-linear-gradient(180deg,#d6303c 0 2px,#f6efe0 2px 4px);}
+.ec-thpk .ec-pkh{height:2px;background:repeating-linear-gradient(90deg,#d6303c 0 2px,#f6efe0 2px 4px);}
+.ec-unw{position:absolute;left:0;top:0;right:0;bottom:0;z-index:6;pointer-events:none;}
+.ec-unw>.l,.ec-unw>.r{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;}
+.ec-unw>.l{left:0;} .ec-unw>.r{right:0;}
+.ec-unw>.l>.ec-pkp,.ec-unw>.r>.ec-pkp{width:200%;}
+.ec-unw>.r>.ec-pkp{left:-100%;}
+.ec-unwing .ec-unw{animation:ecUnwShake .28s ease-in-out both;animation-delay:var(--ec-unw,0ms);}
+/* 拆紙中整格蓋一層透明的接點：「包包裡有了」那顆鈕是 disabled（disabled 的鈕不發 click），點在它上面也要算「點一下＝略過」（430×932 抽屜正中間就是那顆鈕） */
+.ec-one.ec-unwing{position:relative;}
+.ec-one.ec-unwing::after{content:"";position:absolute;inset:0;z-index:6;cursor:pointer;}
+.ec-unwing .ec-unw .ec-pkv,.ec-unwing .ec-unw .ec-pkh,.ec-unwing .ec-unw .ec-pkbow,.ec-unwing .ec-unw .ec-pktag{animation:ecUnwSnap .2s ease-out both;animation-delay:calc(180ms + var(--ec-unw,0ms));}
+.ec-unwing .ec-unw>.l{animation:ecUnwL .6s cubic-bezier(.35,.05,.6,1) both;animation-delay:calc(300ms + var(--ec-unw,0ms));}
+.ec-unwing .ec-unw>.r{animation:ecUnwR .6s cubic-bezier(.35,.05,.6,1) both;animation-delay:calc(300ms + var(--ec-unw,0ms));}
+.ec-unwing .ec-meta{animation:ecUnwIn .28s ease-out both;animation-delay:calc(720ms + var(--ec-unw,0ms));}
+.ec-unwing .ec-cv .v8t{animation:ecUnwPop .24s ease-out both;animation-delay:calc(860ms + var(--ec-unw,0ms));}
+@keyframes ecUnwShake{0%,100%{transform:none;}30%{transform:rotate(-2deg);}65%{transform:rotate(2deg);}}
+@keyframes ecUnwSnap{0%{opacity:1;}100%{opacity:0;transform:scale(1.15);}}
+@keyframes ecUnwL{0%{transform:none;opacity:1;}100%{transform:translateX(-75%) rotate(-16deg);opacity:0;}}
+@keyframes ecUnwR{0%{transform:none;opacity:1;}100%{transform:translateX(75%) rotate(16deg);opacity:0;}}
+@keyframes ecUnwIn{0%{opacity:0;transform:translateY(4px);}100%{opacity:1;transform:none;}}
+@keyframes ecUnwPop{0%{opacity:0;transform:scale(.6);transform-origin:left bottom;}100%{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){.ec-unwing .ec-unw{display:none;}.ec-unwing .ec-meta,.ec-unwing .ec-cv .v8t{animation:none;}}
+
+/* ---------- v8 委託（dev/v8/SPEC.md §4.3、§6-4）：買到目標的確認（封面＋那句＋先留著／交給老闆）、換籤面板（說謝謝那句＋包包格子＝賣給老闆那頁的樣子） */
+.ec-ask{flex:none;display:flex;gap:12px;align-items:flex-start;padding-top:10px;}
+.ec-ask .ec-tcv{width:76px;height:76px;box-shadow:3px 3px 0 rgba(0,0,0,.18);}
+.ec-askm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.ec-askq{margin:6px 0 0;font-size:14px;font-weight:700;line-height:1.5;color:var(--ink,#111);}
+.ec-msg.ec-askt{line-height:1.5;}
+.ec-msg.ec-askt b{margin-right:6px;color:var(--ink,#111);font-weight:700;}
+.ec-askl .tx{font-weight:700;color:var(--ink,#111);}

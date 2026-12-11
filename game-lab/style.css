@@ -1094,6 +1094,34 @@ body.lb-tune-open{overflow:hidden;}
 .ds-anc .cw-encmk{position:absolute;right:-11px;top:-17px;width:15px;height:13px;box-sizing:border-box;background:#fff6dc;border:1px solid #3a2a12;border-radius:3px;pointer-events:none;}
 .ds-anc .cw-encmk::before{content:"";position:absolute;left:3px;top:2px;width:7px;height:7px;border-radius:50%;background:#1b1410;box-shadow:inset 0 0 0 2px #1b1410,inset 0 0 0 3px #e0523a;}
 .ds-anc .cw-encmk::after{content:"";position:absolute;left:2px;bottom:-4px;width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #3a2a12;}
+/* v8 委託（dev/v8/SPEC.md §4.1、§6-4）：帶委託、還沒聽過的熟客頭上一個「！」（crowd.js askMark；靜態不閃、不吃點擊，點他聊天才講委託）。紅底白字、深框，跟切磋的唱片記號分得開 */
+.ds-anc .cw-askmk{position:absolute;right:-11px;top:-19px;width:13px;height:15px;box-sizing:border-box;background:#d6303c;border:1px solid #3a2a12;border-radius:3px;pointer-events:none;}
+.ds-anc .cw-askmk::before{content:"";position:absolute;left:4px;top:2px;width:3px;height:9px;background:linear-gradient(#fff 0,#fff 5px,transparent 5px,transparent 7px,#fff 7px,#fff 9px);}
+.ds-anc .cw-askmk::after{content:"";position:absolute;left:3px;bottom:-4px;width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #3a2a12;}
+/* v8 委託（第 4 棒畫面二；dev/v8/SPEC.md §6-4）：來客畫面「下一位」上面那條細條＋點了之後的小泡泡（每段等點，點外面收） */
+.lb-night .v8askw{position:relative;margin:-2px 0 6px;}
+.lb-night .v8ask{display:flex;align-items:center;gap:6px;width:100%;min-height:28px;padding:3px 8px 3px 5px;border:1px solid var(--ink,#111);background:#fff;font:700 12px/1.25 var(--zh);color:var(--ink,#111);text-align:left;letter-spacing:.03em;cursor:pointer;}
+.lb-night .v8ask::before{content:"!";flex:none;display:grid;place-items:center;width:15px;height:17px;border-radius:2px;background:#d6303c;color:#fff;font:900 12px/1 var(--zh);}
+.lb-night .v8ask .tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lb-night .v8ask .who{flex:none;font-size:11px;font-weight:400;color:var(--gray2,#555);}
+.lb-night .v8ask.got{background:#fff4cf;}
+.lb-night .v8ask:focus-visible{outline:2px solid #d6303c;outline-offset:1px;}
+/* 矮螢幕收成「下一位」左邊一格（ui.js askFit）：同一排、不多佔高度；小泡泡改以整排為底（.v8askw 不再當定位框） */
+.lb-night .v8gorow{position:relative;display:flex;align-items:stretch;gap:6px;}
+.lb-night .v8gorow > .lb-btn{flex:1 1 auto;width:auto;min-width:0;}
+.lb-night .v8askw.cmp{position:static;flex:none;display:flex;margin:0;}
+.lb-night .v8askw.cmp .v8ask{flex-direction:column;justify-content:center;gap:2px;width:52px;min-height:0;padding:3px 2px;}
+.lb-night .v8askw.cmp .v8ask .tx{display:none;}
+.lb-night .v8askw.cmp .v8ask .who{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;font-weight:700;color:var(--ink,#111);}
+@media (max-height:600px){ .lb-night.lu.v7a .v8gorow > .lb-btn.big{min-height:44px;} }
+.lb-night .v8pop{position:absolute;left:0;right:0;bottom:calc(100% + 7px);z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:7px 9px 5px;border:1.5px solid var(--ink,#111);background:#fff;box-shadow:2px 2px 0 var(--ink,#111);font:500 13px/1.5 var(--zh);color:var(--ink,#111);cursor:pointer;}
+.lb-night .v8pop::after{content:"";position:absolute;left:14px;bottom:-7px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--ink,#111);}
+.lb-night .v8pop .who{flex:0 0 100%;font-size:11px;font-weight:700;color:var(--gray2,#555);}
+.lb-night .v8pop .tx{flex:1 1 auto;min-width:0;}
+.lb-night .v8pop .pl{flex:none;position:relative;width:30px;height:24px;border:0;border-radius:3px;background:#111;cursor:pointer;}
+.lb-night .v8pop .pl::before{content:"";position:absolute;left:11px;top:6px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #fff;}
+.lb-night .v8pop .pl.on::before{left:10px;top:7px;width:10px;height:10px;border:0;background:#fff;}
+.lb-night .v8pop .nx{flex:0 0 100%;text-align:right;font-size:11px;color:var(--gray2,#555);min-height:14px;}
 /* ---------- 第 D 波棒二：三流派（?fac=1；ui.js 標題旗標章、facPickPanel、levelPanel 第 4 格、facInfo、頂欄一字圖示；旗標關時這些 class 都不出現） ---------- */
 /* 標題旗標章：只開 ?fac=1＝右上一顆「流派試做」；兩個旗標都開＝左上「流派試做」＋右上「頂點卡試做」並排；
    矮螢幕（≤600px 高；棒一 FINAL §3-3：375×548 標題區零餘裕）合成一顆「流派＋頂點卡試做」。章都是絕對定位，不佔標題牌、面板的高 */
@@ -1609,3 +1637,19 @@ body.lb-tune-open{overflow:hidden;}
   .lb-help:has(.rv7,.v7l) .lb-learned span{padding:0 6px;}
   .lb-help:has(.rv7,.v7l) .mfoot{margin-top:4px;padding-top:4px;padding-bottom:4px;}
 }
+
+/* ---- v8 唱片籤（dev/v8/SPEC.md §6-1；施工筆記 dev/v8/build/NOTES-U1.md）：封面左下角一行小字。白底，字色分三種：首版深紅、近全新青綠、簽名藍黑手寫感（楷書）。
+   不用金色（金色是王牌框與金邊盤的）。只有帶籤的那張才有這個元素（v8 關＝一個都不建）。各處的大小在各自的檔（duel.css 手牌、牌桌、上一手小列；這裡是面板與唱片資訊） */
+.v8t{position:absolute;left:0;bottom:0;z-index:4;display:block;max-width:100%;overflow:hidden;white-space:nowrap;pointer-events:none;
+  background:#fff;color:#a3171f;font:700 10px/13px var(--zh);padding:0 3px;letter-spacing:0;box-shadow:0 0 0 1px rgba(17,17,17,.28);}
+.v8t.mint{color:#0a7d70;}
+.v8t.sign{color:#1c2b52;font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--zh);font-weight:700;letter-spacing:.04em;}
+.lb-cv .v8t,.ec-tcv .v8t,.lu-mini .v8t{z-index:5;}
+.lb-cv .badge.store~.v8t,.lb-cv .badge.lexp~.v8t{bottom:14px;}   /* 「店內取得」那條貼著封面下緣：籤站到它上面，兩個都看得到 */
+.lu-mini .v8t{font-size:9px;line-height:11px;padding:0 2px;}
+/* 唱片資訊多一行（封面下、年份那一帶；字色照籤） */
+.drawcard .v8line{margin:4px auto 8px;max-width:300px;font:700 12px/1.45 var(--zh);color:#a3171f;}
+.drawcard .v8line.mint{color:#0a7d70;}
+.drawcard .v8line.sign{color:#1c2b52;}
+.drawcard .v8line b{display:inline-block;margin-right:4px;padding:0 4px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.28);font-weight:700;}
+.drawcard .v8line.sign b{font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--zh);}

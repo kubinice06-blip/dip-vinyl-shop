@@ -43,7 +43,7 @@ const C = (page, f, a) => page.evaluate(f, a);
 const J = x => JSON.stringify(x);
 const dbg = (...a) => { if (process.env.V7RUN_LOG) console.log('      ·', new Date().toISOString().slice(11, 19), ...a); };   // V7RUN_LOG=1：走到哪印到哪（卡住時看）
 const REL = ['boost_c', 'dustcover', 'monitor'];                       // 上一趟留下的三件（帶一件面板要問）
-const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest', 'tip_v7hand', 'tip_v7hid', 'tip_v7color', 'tip_v7hint', 'tip_v7look', 'tip_v7tone'];
+const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest', 'tip_v7hand', 'tip_v7hid', 'tip_v7color', 'tip_v7hint', 'tip_v7look', 'tip_v7tone', 'tip_v8tag'];
 const SEEN_MOST = Object.assign({ night: true, apexPick: false, lineup: false, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, encore: true, v7backs: false },
   Object.fromEntries(TIPS.map(k => [k, k !== 'tip_rest'])));
 const SEEN_NONE = { night: true, apexPick: false };

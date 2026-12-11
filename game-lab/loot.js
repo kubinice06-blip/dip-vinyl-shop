@@ -23,6 +23,7 @@
  *   shelfAdd(id), shelfHas(id), seen(k), markSeen(k), fly(c, fromEl, toRect) → Promise, wallRect(), bagRect(), topRect(),
  *   auto(fn, ms)（自動玩登記）, policy() → choice, anim() → { fast（動畫加速）, k（?fast=1 的倍率）, rm（減少動態） }, floor(card|null),
  *   log(k)（save.wcLog 計數；這裡只記 'ground'：這一列玩家自己點了蓋牌／木箱，一列最多算一次）
+ *   （v8 唱片籤，選填；dev/v8/SPEC.md §6-1、§6-5）coverHTML(c, {tag}) 畫封面左下角的籤（翻開才給：pending.tags）；v8Tip(el)＝第一次看到籤的等點小提示（ui.js 管只在真的一趟、一輩子一次）
  *
  * 時間線（SPEC-C §4.1；「動畫加速」開著：自己翻 1.5→0.6 秒、其他減半；?fast=1 再除 4）：
  *   0 秒 他轉身走（ui.js）、字幕「對方似乎掉落了什麼……」（C.script.drop G1，店主句；不用點、1.8 秒淡掉）
@@ -85,13 +86,16 @@
     // 一輪中途收新唱片＝可以順手換上場（收這張＋換掉上場的一張；H.swapOk：這一輪是上場制、挑過了、不是這一輪最後一位）
     var sw = false; try { sw = !S.enc && !have && !!H.swapOk && !!H.swapOk(); } catch (_) {}
     var ear = ''; try { ear = H.earDots ? H.earDots(id) || '' : ''; } catch (_) {}
-    return '<span class="lt-face">' + H.coverHTML(c) + up + '</span>' +
+    var tk = tagAt(id);                                    // v8 唱片籤（翻開才畫：蓋著的 tileDown 不給）
+    return '<span class="lt-face">' + H.coverHTML(c, tk ? { tag: tk } : undefined) + up + '</span>' +
       '<div class="ar">' + esc(c.artist) + '</div><div class="al">' + esc(c.album) + '</div>' + ((H.luStars && H.luStars(id)) || H.starsHTML(c)) + ear +   // luStars：包包裡那張聽膩了＝扣過的星（第 I 波 I-2；沒有＝''）
       (have ? '<button type="button" class="lb-pickb key" disabled>' + esc((C().shopUi && C().shopUi.owned) || '包包裡有了') + '</button>'
         : sw ? '<span class="lt-bb"><button type="button" class="lb-pickb key" data-pick="' + esc(id) + '">' + esc(U('take')) + '</button>' +
           '<button type="button" class="lb-pickb key lt-sw" data-swap="' + esc(id) + '">' + esc(((C().lineup || {}).ui || {}).swapIn || '') + '</button></span>'
         : '<button type="button" class="lb-pickb key" data-pick="' + esc(id) + '">' + esc(U('take')) + '</button>');
   }
+  // v8 唱片籤（dev/v8/SPEC.md §2.3、§6-1）：這一列哪張帶籤（engine finishFight 寫的 pending.tags；v8 關＝沒有這一欄）。切磋那列不帶
+  function tagAt(id) { var t = !S.enc && S.p && S.p.tags && typeof S.p.tags === 'object' ? S.p.tags[id] : null; return typeof t === 'string' && t ? t : null; }
   function tileUp(i) {
     var g = isGoldSrc(S.p.src && S.p.src[i]);
     return '<div class="lb-ct lt-c up' + (g ? ' gold' : '') + '" data-k="' + i + '" data-cid="' + esc(S.p.cards[i]) + '">' + tileUpInner(i) + '</div>';
@@ -127,14 +131,32 @@
   }
   // 全部翻開之後：第一次出戰利品列，老闆提醒一次（save.seen.firstLoot；真的說了才記）。
   //   錢、經驗那兩條（頂上，約 3 秒）收掉才說：泡泡在店景右上，會被錢那條蓋住
+  //   v8（NOTES-U1）：寶箱也走這裡（只為了唱片籤那則小提示；第一次那句照舊只有戰利品列講）
   function whenAllUp() {
-    if (!S || S.kind !== 'loot' || S.saidFirst || S.enc) return;   // 切磋那列不講第一次那句（那句講的是主線的「不收」）
+    if (!S || S.saidFirst || S.enc) return;   // 切磋那列不講第一次那句（那句講的是主線的「不收」）
     S.saidFirst = true;
     //   減少動態也一樣等（錢那條照樣在 1.35 秒出、停約 2 秒；而且一開始鏡頭還沒定，量泡泡出不出界會量錯）
-    var wait = S.out ? Math.max(0, (S.t0 || 0) + ms('fly') + Math.round(3000 / A().k) - Date.now()) : 0;
+    var wait = S.out && S.kind === 'loot' ? Math.max(0, (S.t0 || 0) + ms('fly') + Math.round(3000 / A().k) - Date.now()) : 0;
     after(function () {
-      try { if (!H.seen('firstLoot')) { var lf = H.luFirst ? H.luFirst() : null; H.markSeen('firstLoot'); ownerLine(lf ? fill(lf, { n: mt(S.p.skipCash || 400) }) : U('firstLoot', { n: mt(S.p.skipCash || 400) }), 3800); } } catch (e) { console.error(e); }   // 第 I 波 I-2：上場制的一趟換那句（包包多一張不會稀釋）
+      var said = false;
+      if (S.kind === 'loot') try { if (!H.seen('firstLoot')) { var lf = H.luFirst ? H.luFirst() : null; H.markSeen('firstLoot'); said = true; ownerLine(lf ? fill(lf, { n: mt(S.p.skipCash || 400) }) : U('firstLoot', { n: mt(S.p.skipCash || 400) }), 3800); } } catch (e) { console.error(e); }   // 第 I 波 I-2：上場制的一趟換那句（包包多一張不會稀釋）
+      tagTip(said ? FIRST_MS + 250 : 0);
     }, wait);
+  }
+  // v8 第一次看到唱片籤（SPEC §6-5）：等點的老闆小提示圈住翻開那張的籤（ui.js host.v8Tip 管「只在真的一趟、一輩子一次」）。
+  //   第一次那句（firstLoot，3.8 秒的泡泡）說完才出，同一時間只有一則；在那之前就收了這張＝這則改到對決裡手牌第一次有籤時出（duel.js）
+  //   第一次那句在 375 寬改成吐司（真人等點才收）：吐司還在就再等，等玩家點掉才出（同一時間只有一則等點的）；一直不點＝這一列不出，留給對決裡那一則
+  var FIRST_MS = 3800;
+  function tagTip(delay) {
+    if (!S || S.enc || !H.v8Tip || !S.p || !S.p.tags) return;
+    var me = S, n = 0;
+    var go = function () {
+      if (S !== me || S.busy) return;
+      var t = qs('.lt-c.up .v8t', S.el); if (!t) return;
+      if (D.querySelector('.lb-toast.say:not(.out)')) { if (++n < 75) after(go, 400); return; }
+      try { H.v8Tip(t); } catch (e) { console.error(e); }
+    };
+    after(go, delay | 0);
   }
   // 老闆說一句：店景泡泡；泡泡被舞台邊切掉（375 寬的領獎鏡頭，老闆在右上、泡泡只能往右放）就改成一顆吐司（整句看得到）。
   //   鏡頭可能還在動（重新整理回來、減少動態直接換鏡頭）：泡泡還在就多量幾次，哪一次出界就改吐司

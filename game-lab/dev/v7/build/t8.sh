@@ -16,7 +16,8 @@
 #   1. 基準：git archive <REF> game-lab 解到 $T8_DIR/base-<REF 前 12 碼>/，用「那一份」的 sim.mjs 跑
 #        node sim.mjs --n <N> --mode runs --flows smart --policies thoughtful,novice --json base-n<N>.json
 #      （已經有就不重跑；n=60／200 的 sha256 釘在下面，對不上＝基準壞了，直接失敗）。
-#   2. 現在的工作區：同一行指令多加 --v7 off --t8base $BASE/t8base.json（基準那份 content.js 的 C.gifts＋C.tutorial）。
+#   2. 現在的工作區：同一行指令多加 --v7 off --v8 off --t8base $BASE/t8base.json（基準那份 content.js 的 C.gifts＋C.tutorial）。
+#      （v8 起 C.v8.on 是 true：dev/v8/SPEC.md §1「--v8 off（以及 --v7 off）時 sim JSON 與基準逐位元相同」，所以也要給 --v8 off）
 #   3. cmp 兩份 JSON。不一樣＝印出前幾處差異、exit 1。
 #   sim 自己的門檻沒過會 exit 1（n=60 本來就有三條不過），這裡不看它的結束碼，只看 JSON 有沒有寫出來。
 set -u
@@ -57,11 +58,11 @@ fi
 
 WJ="$DIR/out/off-n$N.json"
 rm -f "$WJ"
-node "$LAB/sim.mjs" "${ARGS[@]}" --v7 off --t8base "$TB" --json "$WJ" > "$DIR/out/off-n$N.txt" 2>&1
+node "$LAB/sim.mjs" "${ARGS[@]}" --v7 off --v8 off --t8base "$TB" --json "$WJ" > "$DIR/out/off-n$N.txt" 2>&1
 [ -s "$WJ" ] || { echo "T8 沒過：現在的 sim（--v7 off）沒有寫出 JSON"; tail -5 "$DIR/out/off-n$N.txt"; exit 1; }
 
 if cmp -s "$BJ" "$WJ"; then
-  echo "T8 過：--v7 off、老闆四張與教學課表換回基準之後，sim JSON 與基準逐位元相同（會讀的＋新手、n=$N；基準 ${REF:0:12}；sha256 ${SUM:0:16}…）"
+  echo "T8 過：--v7 off、--v8 off、老闆四張與教學課表換回基準之後，sim JSON 與基準逐位元相同（會讀的＋新手、n=$N；基準 ${REF:0:12}；sha256 ${SUM:0:16}…）"
   exit 0
 fi
 echo "T8 沒過：--v7 off（老闆四張與教學課表已換回基準）的 sim JSON 與基準不同（n=$N；基準 $BJ、現在 $WJ）"

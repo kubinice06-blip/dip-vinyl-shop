@@ -1511,7 +1511,8 @@
       });
       if (!mains.length && ly !== 'wall' && ly !== 'bg') {
         var ob = propVisBox(o, PROPS, S);
-        out.push({ id: '~' + (o.id || (o.type + idx)), occluder: true, rect: ob, shape: [ob.slice()], depth: depth, prop: o, order: idx, enabled: false });
+        // 0 寬／0 高的框擋不到任何一格：不列（v8 盲選小包 box 刻意 0 寬＝點小包就是點那一箱，不當遮擋物）
+        if (ob[2] > 0 && ob[3] > 0) out.push({ id: '~' + (o.id || (o.type + idx)), occluder: true, rect: ob, shape: [ob.slice()], depth: depth, prop: o, order: idx, enabled: false });
       }
     });
     (L.hotspots || []).forEach(function (h0, i) {
@@ -2169,9 +2170,20 @@
       // 摘句外加「」；原句裡的「」改成『』（台灣排版：引號裡的引號用雙引號；build2 審查：30 句變成「…「…」…」）
       var tx = document.createElement('span'); tx.className = 'tx'; tx.textContent = o.quote ? '「' + String(text).replace(/「/g, '『').replace(/」/g, '』') + '」' : text; el.appendChild(tx);
       if (o.quote) { el.classList.add('quote'); if (o.src) { var sr = document.createElement('span'); sr.className = 'src'; sr.textContent = o.src; el.appendChild(sr); } }
-      if (!o.more) return;
-      el.classList.add('more'); el.setAttribute('tabindex', '0');
-      var nx = document.createElement('span'); nx.className = 'nx'; nx.setAttribute('aria-hidden', 'true'); nx.textContent = '▼'; el.appendChild(nx);
+      // v8 委託（crowd.js chatShow）：o.play(鈕)＝泡泡裡一顆 ▶（試聽；按了不換句，回 true＝在放）；o.moreText＝▼ 換成一行字鈕（「還有呢？」）；o.tapEnd＝最後一句也點了才收（等點）
+      if (typeof o.play === 'function') {
+        var pl = document.createElement('button'); pl.type = 'button'; pl.className = 'pl'; pl.setAttribute('aria-label', '播放試聽'); pl.setAttribute('aria-pressed', 'false');
+        pl.addEventListener('pointerdown', function (ev) { if (ev.stopPropagation) ev.stopPropagation(); });
+        pl.addEventListener('click', function (ev) {
+          if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+          var on = false; try { on = !!o.play(pl); } catch (e) { console.error(e); }
+          pl.classList.toggle('on', on); pl.setAttribute('aria-pressed', String(on)); pl.setAttribute('aria-label', on ? '停止試聽' : '播放試聽');
+        });
+        tx.appendChild(pl);
+      }
+      if (!o.more && !o.tapEnd) return;
+      el.classList.add(o.more ? 'more' : 'tapend'); el.setAttribute('tabindex', '0');
+      if (o.more) { var nx = document.createElement('span'); nx.className = 'nx' + (o.moreText ? ' tx2' : ''); nx.setAttribute('aria-hidden', 'true'); nx.textContent = o.moreText ? o.moreText + ' ▼' : '▼'; el.appendChild(nx); }
       var fire = function (ev) {
         if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
         if (typeof o.onTap === 'function') { try { o.onTap(); } catch (e) { console.error(e); } }

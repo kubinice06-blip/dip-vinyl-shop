@@ -18,6 +18,10 @@
  *   聊天：talk(who, hot)＝點人 ; ownerTalk(bubbles?)＝老闆講一段 ; chatClose() ; chatTill()→Date.now 基準 ; chatState() ; chatNext()
  *   第二階段（切磋，棒 4b）：handOff、takeBack、encActive、encDecline、encMark、encSay、encClear（§7.3；邀請、面板、記帳在 ui.js sparNight）
  *   v6 第 3 條（店主 11-28）：encWant、encSayAt；host.encHeld()→bool（邀請面板開著）、host.encGone(who)（他逛完出門）——想切磋的熟客跟大家一樣逛，點他聊天才有切磋
+ *   v8 委託（dev/v8/SPEC.md §4.1、§6-4；施工筆記 dev/v8/build/NOTES-U2.md）：askWant(who|null, key, {told, came})＝帶委託的熟客（不在店裡＝門空了推門進來，這一件只一次；
+ *     照常逛、照常出門，不延長、不改結帳）；還沒聽過＝頭上「！」（.cw-askmk）。host.askIn(key)＝他為這一件進門了／本來就在；host.askLive(who)＝這位的委託還能講（點幾次都講，不冒汗）
+ *   聊天泡泡多的欄位（host.chat 回的 bubbles[i]）：play（卡 id：泡泡裡一顆 ▶，按了叫 host.play(id, 鈕)，不換句）、moreText（▼ 換成一行字「還有呢？」）、
+ *     wait（等點：真玩家不計時、最後一句也點了才收；?fast=1 照舊計時）、onShow()（這一句出現了）、drop（講到這一句先把手上舉的那張放下）
  *
  * 規則（§10）：自己一個 setInterval 250 ms＋遊戲時鐘（真時間×speed()，暫停不走）；不用 UI.timers／later()（ui.js 換畫面會清掉）；不另開 rAF；
  *   document.hidden 時整個停；走動槽 w1 w2 w3（不准 p／o／f／q 開頭，stage spotName 會當別名組）；⏩ 不快轉走動槽（stage finishAll 只收 p o f q1 q2）。
@@ -57,7 +61,7 @@
     return { mode: 'off', t: 0, last: 0, iv: 0, slots: {}, k: 0, tag: '', door: { swing: -1e9, guestAt: -1e9 }, nextEntry: null, waitRoom: false,
       guarantee: null, screenAt: 0, left: {}, leftLook: {}, log: [], blocks: [], reserve: {}, blockXY: [], pDest: null, pLast: null, emoteUntil: 0,
       manualPause: false, kept: false, stopsCache: null, hideAt: 0, cut: null, warm: null, warmAt: 0, fresh: true,
-      navL: null, navObs: null, navNodes: null, rcache: {}, rcacheN: 0, last3: {}, moving: {}, enc: null, want: null, market: false };
+      navL: null, navObs: null, navNodes: null, rcache: {}, rcacheN: 0, last3: {}, moving: {}, enc: null, want: null, ask: null, market: false };
   }
 
   // ------------------------------------------------------------------ 小工具
@@ -548,7 +552,8 @@
     logDoor('in', sl);
     addHot(sl);
     goStop(sl, stop, { fromDoor: true, plan: plan });
-    if (o.who) { sl.plan = Math.max(sl.plan, WANT_PLAN); sl.pay = false; wantMark(); return true; }   // 切磋那位：這次來至少再換兩格（給你時間點他）；路人的推門空檔照舊
+    if (o.who && !o.ask) { sl.plan = Math.max(sl.plan, WANT_PLAN); sl.pay = false; wantMark(); return true; }   // 切磋那位：這次來至少再換兩格（給你時間點他）；路人的推門空檔照舊
+    if (o.ask) askMark();                                       // v8 委託那位：照常逛、照常出門（不延長、不改結帳）；頭上「！」
     S.nextEntry = S.t + range(cf('gap'), h01(S.tag + '#gap#' + k));
     return true;
   }
@@ -986,6 +991,7 @@
     }
     if (locked) return;
     if (wantFlow()) return;
+    if (askFlow()) return;                                     // v8 委託：帶委託的熟客不在店裡＝門空了推門進來（這一件只一次）
     if (S.nextEntry == null) S.nextEntry = S.t + range(cf('gap'), h01(S.tag + '#gap0'));
     if (S.t < S.nextEntry) return;
     if (count() >= room()) { S.waitRoom = true; return; }
@@ -1032,6 +1038,7 @@
     movingPOF();
     slotOn().forEach(faceFix);
     wantMark();
+    askMark();
     if (paused && S.chat) chatEnd(S.chat);     // 開抽屜、面板、頁面＝聊天收掉（§5.3）
     if (!paused) slotOn().forEach(function (sl) { if (sl.resumeAt != null && S.t >= sl.resumeAt) resumeTalk(sl); });   // 收泡泡 2 秒後回原本動作
     passCheck();
@@ -1175,7 +1182,7 @@
       return api;
     }
     clearAll();
-    S.market = false; S.want = null;
+    S.market = false; S.want = null; S.ask = null;
     S.mode = 'off'; S.blocks = []; S.blockXY = []; S.reserve = {}; S.guarantee = null; S.nextEntry = null; S.waitRoom = false; S.pDest = null;
     stopTimer();
     return api;
@@ -1184,7 +1191,7 @@
     SLOTS.forEach(function (id) { var sl = S.slots[id]; if (sl && sl.on) { hideSlot(sl); sl.on = false; } else { var t = st(); if (t && t.has && t.has(id)) t.hide(id, true); } });
     S.slots = {};
     S.enc = null;
-    wantMark();
+    wantMark(); askMark();
   }
 
   // ------------------------------------------------------------------ 聊天（SPEC-H §5）：點人＝一段（1–2 泡；行家 2–3 泡）；有下一句（▼）的泡泡點了才換，
@@ -1222,19 +1229,23 @@
   }
   function chatShow(c) {
     var t = st(); if (!t || S.chat !== c) return;
-    var b = c.bubbles[c.i], more = c.i < c.bubbles.length - 1;
-    var ms = more ? bubCf('holdMore') / fastK() : c.fixMs > 0 ? c.fixMs : lastMs(b);   // 有 ▼：不自己換句，20 秒沒點整段收；最後一句停 6–12 秒（切磋 encSay 可以指定）
-    c.more = more; c.until = Date.now() + ms; c.el = null;
+    var b = c.bubbles[c.i], more = c.i < c.bubbles.length - 1, wait = !!b.wait && fastK() <= 1;   // v8 委託：wait＝等點（真玩家不計時；?fast=1 照舊）
+    var ms = wait ? 0 : more ? bubCf('holdMore') / fastK() : c.fixMs > 0 ? c.fixMs : lastMs(b);   // 有 ▼：不自己換句，20 秒沒點整段收；最後一句停 6–12 秒（切磋 encSay 可以指定）
+    c.more = more; c.until = Date.now() + (ms || bubCf('holdMore')); c.el = null;
+    if (b.drop && c.hold && c.sl) { try { t.hold(c.sl.id, c.sl.holding ? { sleeve: c.sl.holding } : null); } catch (e) { console.error(e); } c.hold = null; }   // 冷知識講完、接委託：舉著的那張先放下
     var el = null;
     try {
-      el = t.say(c.id, String(b.text), { chat: true, who: c.name, more: more, quote: !!b.quote, src: b.src || '', tone: c.id === 'o' ? 'owner' : null, ms: Math.max(1, Math.round(ms)),
+      el = t.say(c.id, String(b.text), { chat: true, who: c.name, more: more, quote: !!b.quote, src: b.src || '', tone: c.id === 'o' ? 'owner' : null, ms: ms ? Math.max(1, Math.round(ms)) : 0,
         sideIfCover: c.sideIfCover != null ? c.sideIfCover : undefined,
+        moreText: more && b.moreText ? String(b.moreText) : '', tapEnd: !more && !!b.wait,
+        play: b.play && typeof H.play === 'function' ? function (btn) { try { return H.play(b.play, btn); } catch (e) { console.error(e); return false; } } : null,
         onTap: function () { if (S.chat === c && c.el === el) chatNext(c); },
         onClose: function (e) { if (S.chat === c && c.el === e) chatEnd(c, true); } });
     } catch (e) { console.error(e); }
     if (!el) { chatEnd(c); return; }
     c.el = el;
     blips(c.voice);
+    if (typeof b.onShow === 'function') { try { b.onShow(); } catch (e) { console.error(e); } }
   }
   function chatNext(c) {
     if (S.chat !== c || c.pending) return;
@@ -1311,7 +1322,8 @@
     }
     chatClose();
     var max = sl.kind === 'regular' ? talkCf('beatsPerVisit') : talkCf('passerBeats');
-    if ((sl.talkN | 0) >= max && !(S.want && sl.who === S.want.who)) {   // 想找你切磋的那位：點幾次都開邀請面板（不冒汗）
+    var askHere = !!(S.ask && sl.who === S.ask.who && typeof H.askLive === 'function' && H.askLive(sl.who));   // v8 委託那位：點幾次都講委託（不冒汗）
+    if ((sl.talkN | 0) >= max && !(S.want && sl.who === S.want.who) && !askHere) {   // 想找你切磋的那位：點幾次都開邀請面板（不冒汗）
       if (sl.kind === 'regular' && !sl.busySaid) { sl.busySaid = true; return chatRun(sl, { busy: true }); }   // 第 4 下：「我再翻一下，等等聊。」
       var t = st(); if (t) t.emote(sl.id, 'sweat', talkCf('busyMute') / speed());   // 再點只冒汗、不出字
       return false;
@@ -1360,7 +1372,9 @@
     var c = S.chat; if (!c) return null;
     return { id: c.id, who: c.who, name: c.name, i: c.i, n: c.bubbles.length, more: !!c.more, pending: !!c.pending, cat: c.cat || null,
       text: c.bubbles[c.i] ? String(c.bubbles[c.i].text) : null, quote: !!(c.bubbles[c.i] && c.bubbles[c.i].quote), until: c.until,
-      src: c.bubbles[c.i] && c.bubbles[c.i].src ? String(c.bubbles[c.i].src) : null, hold: c.hold || null };
+      src: c.bubbles[c.i] && c.bubbles[c.i].src ? String(c.bubbles[c.i].src) : null, hold: c.hold || null,
+      play: c.bubbles[c.i] && c.bubbles[c.i].play ? String(c.bubbles[c.i].play) : null, moreText: c.bubbles[c.i] && c.bubbles[c.i].moreText ? String(c.bubbles[c.i].moreText) : null,
+      wait: !!(c.bubbles[c.i] && c.bubbles[c.i].wait) };
   }
   // 鍵盤 Enter／空白鍵＝下一句（抽屜、面板開著不吃；焦點在按鈕、輸入框上照原本的行為）
   function onKey(ev) {
@@ -1448,6 +1462,46 @@
       }
     }
     var all = D.querySelectorAll ? D.querySelectorAll('.cw-encmk') : [];
+    for (var i = 0; i < all.length; i++) if (all[i] !== keep) all[i].remove();
+  }
+  // ------------------------------------------------------------------ v8 委託（dev/v8/SPEC.md §4.1、§6-4）：帶委託的熟客跟大家一樣逛（S.ask＝{ who, key, done, told, due }）。
+  //   他不在店裡：委託開了 1.5 秒（遊戲時間）後門一空就推門進來（這一件只一次：done）；本來就在＝照常（不延長停留、不改結帳）。還沒聽過（told false）＝頭上「！」
+  function askSlot() {
+    if (!S.ask) return null;
+    return slotOn().filter(function (o) { return o.who === S.ask.who && !o.hiddenDuel && o.phase !== 'gone'; })[0] || null;
+  }
+  function askIn(A) { try { if (typeof H.askIn === 'function') H.askIn(A.key); } catch (e) { console.error(e); } }
+  function askWant(who, key, o) {
+    o = o || {};
+    var R = C().regulars || {};
+    if (!who || !R[who]) { S.ask = null; askMark(); return api; }
+    if (!S.ask || S.ask.key !== key || S.ask.who !== who) S.ask = { who: who, key: key, done: !!o.came, told: !!o.told, due: null };
+    else { S.ask.told = !!o.told; if (o.came) S.ask.done = true; }
+    if (!S.ask.done && askSlot()) { S.ask.done = true; askIn(S.ask); }
+    askMark();
+    return api;
+  }
+  function askFlow() {
+    var A = S.ask; if (!A || A.done) return false;
+    if (askSlot()) { A.done = true; askIn(A); return false; }
+    if ((S.enc && S.enc.who === A.who) || (S.want && S.want.who === A.who)) return false;   // 他在對戰台／切磋那條路會帶他進來
+    if (A.due == null) A.due = S.t + WANT_IN;
+    if (S.t < A.due || count() >= room()) return false;
+    if (enter({ who: A.who, ask: true })) { A.done = true; askIn(A); return true; }
+    return false;
+  }
+  // 頭上的「！」（.cw-askmk，style.css；靜態、不擋點擊）：只標帶委託、還沒聽過的那位（走動槽裡、看得到的）
+  function askMark() {
+    var t = st(), sl = S.ask && !S.ask.told ? askSlot() : null, keep = null;
+    if (sl && S.enc && S.enc.who === sl.who) sl = null;
+    if (sl && t && t.anchor) {
+      var a = null; try { a = t.has && t.has(sl.id) ? t.anchor(sl.id) : null; } catch (_) { a = null; }
+      if (a && a.querySelector) {
+        keep = a.querySelector('.cw-askmk');
+        if (!keep) { keep = D.createElement('i'); keep.className = 'cw-askmk'; keep.setAttribute('aria-hidden', 'true'); a.appendChild(keep); }
+      }
+    }
+    var all = D.querySelectorAll ? D.querySelectorAll('.cw-askmk') : [];
     for (var i = 0; i < all.length; i++) if (all[i] !== keep) all[i].remove();
   }
   // 走動槽裡的他講一句（切磋：點他之後按「改天」）：同一套聊天泡泡（他停下、面向你）；o.ms＝停多久（真實毫秒×fastK；沒給＝聊天規則）、o.out＝講完直接出門
@@ -1598,6 +1652,7 @@
       guarantee: S.guarantee ? { done: !!S.guarantee.done, due: S.guarantee.due == null ? null : Math.round(S.guarantee.due - S.t) } : null,
       reserve: Object.keys(S.reserve), blocks: S.blocks.map(function (b) { return { who: b.who, door: b.door }; }), pDest: S.pDest ? S.pDest.xy : null,
       enc: S.enc ? { who: S.enc.who } : null, want: S.want ? { who: S.want.who, done: !!S.want.done } : null,
+      ask: S.ask ? { who: S.ask.who, key: S.ask.key, done: !!S.ask.done, told: !!S.ask.told } : null,
       slots: SLOTS.map(function (id) {
         var sl = S.slots[id]; if (!sl || !sl.on) return { slot: id, on: false };
         var p = t && t.pos(id);
@@ -1654,6 +1709,7 @@
     // v6 第 3 條（店主 11-28）：encWant(who|null)＝想找你切磋的那位（進門、記號、面板開著站著等）；encSayAt(who, text, {ms, out})＝走動槽裡的他講一句；host.encGone(who)＝他逛完出門
     encWant: encWant,
     encSayAt: encSayAt,
+    askWant: askWant,                                           // v8 委託（見檔頭）
     _S: function () { return S; }
   };
   W.DipLabCrowd = api;

@@ -23,6 +23,7 @@
 .ds-say.owner{background:#fffbe9;color:#5a4a10;border-color:#b8860b}
 .ds-say.owner::after{border-color:#b8860b}
 .ds-say.owner.v7s{z-index:7}   /* v7 畫面第四段 k：老闆第一次講色背那句（停到丟第一手）＝疊在名牌（.ds-tag z 6）上面，右緣不被蓋 */
+.ds-say.owner.v8s{z-index:7}   /* v8 盲選、委託的第一次：老闆那句（到你下一個動作才收）＝跟 v7s 同一層 */
 /* 等點的泡泡（12-10 店主試玩回饋六）：不計時，點一下才收。▼ 畫在右下角（::before，不進 textContent）；泡泡自己吃點擊 */
 .ds-overlay .ds-say.wait{pointer-events:auto;cursor:pointer;padding-right:17px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ds-say.wait::before{content:'▼';position:absolute;right:4px;bottom:3px;font-size:9px;line-height:1;color:inherit;-webkit-animation:dsNx 1s steps(1,end) infinite;animation:dsNx 1s steps(1,end) infinite}
@@ -49,6 +50,15 @@
 @-webkit-keyframes dsNx{0%{opacity:1}50%{opacity:.25}}
 @keyframes dsNx{0%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){ .ds-say.chat .nx{-webkit-animation:none;animation:none} }
+/* v8 委託（dev/v8/SPEC.md §4.2、§6-4；crowd.js chatShow）：泡泡裡一顆 ▶（試聽，按了不換句；在放＝■）、▼ 換成一行字鈕「還有呢？」、最後一句等點（.tapend：點了才收） */
+.ds-overlay .ds-say.chat.tapend{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ds-say.chat.tapend:focus{outline:none}
+.ds-say.chat.tapend:focus-visible{outline:2px solid #f0c75e;outline-offset:2px}
+.ds-overlay .ds-say.chat .pl{pointer-events:auto;position:relative;display:inline-block;vertical-align:-6px;width:28px;height:22px;margin:0 0 0 6px;padding:0;border:0;border-radius:0;background:#111;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
+.ds-say.chat .pl::after{content:"";position:absolute;left:11px;top:6px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}
+.ds-say.chat .pl.on::after{left:10px;top:7px;width:8px;height:8px;border:0;background:#fff}
+.ds-say.chat .pl:focus-visible{outline:2px solid #f0c75e;outline-offset:1px}
+.ds-say.chat .nx.tx2{position:static;display:block;margin:4px -10px 0 0;text-align:right;font:700 11px/1.3 'Noto Sans TC','PingFang TC','Heiti TC',sans-serif;color:#111;letter-spacing:.04em;-webkit-animation:none;animation:none}
 
 /* 對決名牌：白底＝他、黑底＝你，貼在身體外側 */
 .ds-tag{position:absolute;z-index:6;white-space:nowrap;font:700 11px/1 'Noto Sans TC','PingFang TC','Heiti TC',sans-serif;letter-spacing:.04em;

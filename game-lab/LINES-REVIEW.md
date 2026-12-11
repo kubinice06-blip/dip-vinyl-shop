@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 2630（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 2697（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -1966,6 +1966,78 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 碳纖維刷 | 每位客人的牌組少一張。｜碳纖維刷：他 −1 張 | 本規格新寫 | `v7.relics.text.brush` |
 | 唱片袋側袋 | 手牌多一張。｜側袋：手牌 +1 | 本規格新寫 | `v7.relics.text.sleeve` |
 
+## v8・畫面字（唱片籤、盲選、唱片醫生整新、熟客委託；{x} 由畫面代入）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・first | 首版 | 本規格新寫 | `v8.ui.tag.first` |
+| （畫面字）・mint | 近全新 | 本規格新寫 | `v8.ui.tag.mint` |
+| （畫面字）・sign | 簽名 | 本規格新寫 | `v8.ui.tag.sign` |
+| （畫面字）・first | 剋中多扣 {hit}，被剋多扣 {pen} | 本規格新寫 | `v8.ui.fx.first` |
+| （畫面字）・mint | 被剋少扣 {cut}，剋中少扣 {pen} | 本規格新寫 | `v8.ui.fx.mint` |
+| （畫面字）・sign | 剋中算看穿一次 | 本規格新寫 | `v8.ui.fx.sign` |
+| （畫面字）・chip | {name} {d} | 本規格新寫 | `v8.ui.chip` |
+| （畫面字）・signLine | 簽名：算你看穿 | 本規格新寫 | `v8.ui.signLine` |
+| （畫面字）・tipTag | 封面角落的小字，是這一張的來歷。 | 本規格新寫 | `v8.ui.tipTag` |
+| （畫面字）・infoLine | {name}：{fx}。 | 本規格新寫 | `v8.ui.infoLine` |
+| （畫面字）・blind | 盲選 | 本規格新寫 | `v8.ui.blind` |
+| （畫面字）・blindBuy | 買下拆開 | 本規格新寫 | `v8.ui.blindBuy` |
+| （畫面字）・blindDec | {n} 年代 | 本規格新寫 | `v8.ui.blindDec` |
+| 老闆・ownerBlind | 新進那箱有一包盲選，拆了才知道是哪張。 | 本規格新寫 | `v8.ui.ownerBlind` |
+| （畫面字）・docMint | 整新 | 本規格新寫 | `v8.ui.docMint` |
+| （畫面字）・docMintSub | 包包一張變近全新 | 本規格新寫 | `v8.ui.docMintSub` |
+| （畫面字）・askMore | 還有呢？ | 本規格新寫 | `v8.ui.askMore` |
+| （畫面字）・askBar | 委託：{dec}的{bin} | 本規格新寫 | `v8.ui.askBar` |
+| （畫面字）・askGive | 交給老闆 | 本規格新寫 | `v8.ui.askGive` |
+| （畫面字）・askKeep | 先留著 | 本規格新寫 | `v8.ui.askKeep` |
+| （畫面字）・askPick | 挑一張換成{tag} | 本規格新寫 | `v8.ui.askPick` |
+| （畫面字）・askSwap | 這張已經是{from}，要換成{tag}嗎？ | 本規格新寫 | `v8.ui.askSwap` |
+| （畫面字）・askSwapGo | 換成{tag} | 本規格新寫 | `v8.ui.askSwapGo` |
+| （畫面字）・askDone | 《{album}》換成{tag}了。 | 本規格新寫 | `v8.ui.askDone` |
+| 老闆・ownerAsk | 熟客有事找你，點他看看。 | 本規格新寫 | `v8.ui.ownerAsk` |
+| 小魚・open | 我一直在找這張，你聽聽看。 | 本規格新寫 | `v8.ui.askBy.xiaoyu.open` |
+| 小魚・hint | 好像是 {dec}的，應該在{bin}那箱。 | 本規格新寫 | `v8.ui.askBy.xiaoyu.hint` |
+| 小魚・ini | 我只記得樂手名字是「{ini}」開頭。 | 本規格新寫 | `v8.ui.askBy.xiaoyu.ini` |
+| 小魚・got | 這張就是{name}在找的。交給老闆轉給她？ | 本規格新寫 | `v8.ui.askBy.xiaoyu.got` |
+| 小魚・thanks | 謝謝你！你挑一張，我拿{tag}的跟你換。 | 本規格新寫 | `v8.ui.askBy.xiaoyu.thanks` |
+| 小魚・kept | 你也喜歡喔？那你先留著聽！ | 本規格新寫 | `v8.ui.askBy.xiaoyu.kept` |
+| 小魚・lapse | 那張沒找到也沒關係啦，我下次自己再來翻。 | 本規格新寫 | `v8.ui.askBy.xiaoyu.lapse` |
+| 阿凱・open | 幫我找一張，你先聽聽看。 | 本規格新寫 | `v8.ui.askBy.akai.open` |
+| 阿凱・hint | {dec}的，在{bin}那箱，這個我記得很清楚。 | 本規格新寫 | `v8.ui.askBy.akai.hint` |
+| 阿凱・ini | 樂手名字是「{ini}」開頭，這個我確定。 | 本規格新寫 | `v8.ui.askBy.akai.ini` |
+| 阿凱・got | 這張就是{name}在找的。交給老闆轉給他？ | 本規格新寫 | `v8.ui.askBy.akai.got` |
+| 阿凱・thanks | 謝啦。你那張……我拿{tag}的跟你換。 | 本規格新寫 | `v8.ui.askBy.akai.thanks` |
+| 阿凱・kept | 你要留著喔？好啦，算你識貨。 | 本規格新寫 | `v8.ui.askBy.akai.kept` |
+| 阿凱・lapse | 算了，那張我自己再找。 | 本規格新寫 | `v8.ui.askBy.akai.lapse` |
+| 大頭・open | 有一張我一直找不到，你聽一下。 | 本規格新寫 | `v8.ui.askBy.datou.open` |
+| 大頭・hint | {dec}的東西，應該是放在{bin}那箱。 | 本規格新寫 | `v8.ui.askBy.datou.hint` |
+| 大頭・ini | 樂手名字……「{ini}」開頭，對，就是這個。 | 本規格新寫 | `v8.ui.askBy.datou.ini` |
+| 大頭・got | 這張就是{name}在找的。交給老闆轉給他？ | 本規格新寫 | `v8.ui.askBy.datou.got` |
+| 大頭・thanks | 太好了！你挑一張，我拿{tag}的跟你換。 | 本規格新寫 | `v8.ui.askBy.datou.thanks` |
+| 大頭・kept | 你也要喔？那下次借我放一下。 | 本規格新寫 | `v8.ui.askBy.datou.kept` |
+| 大頭・lapse | 那張先不用了，我再問問別人。 | 本規格新寫 | `v8.ui.askBy.datou.lapse` |
+| 阿芳・open | 店裡想放這張，你幫我聽聽看。 | 本規格新寫 | `v8.ui.askBy.afang.open` |
+| 阿芳・hint | 應該是 {dec}的，大概在{bin}那箱。 | 本規格新寫 | `v8.ui.askBy.afang.hint` |
+| 阿芳・ini | 樂手的名字，好像是「{ini}」開頭。 | 本規格新寫 | `v8.ui.askBy.afang.ini` |
+| 阿芳・got | 這張就是{name}在找的。交給老闆轉給她？ | 本規格新寫 | `v8.ui.askBy.afang.got` |
+| 阿芳・thanks | 謝謝你。挑一張吧，我拿{tag}的跟你換。 | 本規格新寫 | `v8.ui.askBy.afang.thanks` |
+| 阿芳・kept | 你也喜歡？那你留著，我再找找。 | 本規格新寫 | `v8.ui.askBy.afang.kept` |
+| 阿芳・lapse | 沒關係，店裡先放別的。 | 本規格新寫 | `v8.ui.askBy.afang.lapse` |
+| 老陳・open | 這張我找了好多年，你聽聽看。 | 本規格新寫 | `v8.ui.askBy.laochen.open` |
+| 老陳・hint | 我記得是 {dec}的，該在{bin}那箱。 | 本規格新寫 | `v8.ui.askBy.laochen.hint` |
+| 老陳・ini | 樂手名字是「{ini}」開頭，我只記得這個。 | 本規格新寫 | `v8.ui.askBy.laochen.ini` |
+| 老陳・got | 這張就是{name}在找的。交給老闆轉給他？ | 本規格新寫 | `v8.ui.askBy.laochen.got` |
+| 老陳・thanks | 真是謝謝你。挑一張，我拿{tag}的跟你換。 | 本規格新寫 | `v8.ui.askBy.laochen.thanks` |
+| 老陳・kept | 你留著也好，好唱片有人聽就好。 | 本規格新寫 | `v8.ui.askBy.laochen.kept` |
+| 老陳・lapse | 不急，我慢慢找就好。 | 本規格新寫 | `v8.ui.askBy.laochen.lapse` |
+| 周姐・open | 幫我留意一張，你先聽聽看。 | 本規格新寫 | `v8.ui.askBy.zhoujie.open` |
+| 周姐・hint | {dec}的，照理會放在{bin}那箱。 | 本規格新寫 | `v8.ui.askBy.zhoujie.hint` |
+| 周姐・ini | 樂手名字「{ini}」開頭，其他就看你了。 | 本規格新寫 | `v8.ui.askBy.zhoujie.ini` |
+| 周姐・got | 這張就是{name}在找的。交給老闆轉給她？ | 本規格新寫 | `v8.ui.askBy.zhoujie.got` |
+| 周姐・thanks | 謝了。挑一張，我拿{tag}的跟你換。 | 本規格新寫 | `v8.ui.askBy.zhoujie.thanks` |
+| 周姐・kept | 你要留著？眼光不錯。 | 本規格新寫 | `v8.ui.askBy.zhoujie.kept` |
+| 周姐・lapse | 找不到就算了，下次有緣再說。 | 本規格新寫 | `v8.ui.askBy.zhoujie.lapse` |
+
 ## 活店・小魚・打招呼（第一次見面，一輩子一次）
 
 | 說話者 | 句子 | 出處 | 位置 |
@@ -3557,9 +3629,9 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字） | 台灣 | 本規格新寫 | `shops/dip.json.props[27].bin.label` |
 | （畫面字） | 試聽機 | 本規格新寫 | `shops/dip.json.props[28].hot.label` |
 | （畫面字） | 新進 | 本規格新寫 | `shops/dip.json.props[30].bin.label` |
-| （畫面字） | 特價區 | 本規格新寫 | `shops/dip.json.props[31].bin.label` |
-| （畫面字） | 櫃檯 | 本規格新寫 | `shops/dip.json.props[32].hot.label` |
-| （畫面字） | 對戰台 | 本規格新寫 | `shops/dip.json.props[34].hot.label` |
+| （畫面字） | 特價區 | 本規格新寫 | `shops/dip.json.props[32].bin.label` |
+| （畫面字） | 櫃檯 | 本規格新寫 | `shops/dip.json.props[33].hot.label` |
+| （畫面字） | 對戰台 | 本規格新寫 | `shops/dip.json.props[35].hot.label` |
 | （畫面字） | 公告 | 本規格新寫 | `shops/dip.json.hotspots[0].label` |
 | （畫面字） | 老闆 | 本規格新寫 | `shops/dip.json.hotspots[1].label` |
 
