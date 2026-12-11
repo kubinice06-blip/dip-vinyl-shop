@@ -3718,7 +3718,7 @@
   //   rules（引擎還沒接上的先關著；engine V8_IMPL 登記表，check-content v8Problems 擋）：
   //     tag 唱片籤（對決裡的效果；其他來源給的籤也要它開著才算數）、loot 戰利品列與藏家寶箱帶籤、blind 新進那箱的盲選、ask 熟客委託（要 tag 也開著：籤是報酬）、doc 唱片醫生「整新」。
   //   各節數字（規格 §5 的起點值，第 2 棒照 §7 的尺調過兩輪：dev/v8/build/TUNING.md；起點值寫在各節後面的註解）：
-  //     tag：first 首版＝剋中多扣 hit、被剋多扣 pen；mint 近全新＝被剋少扣 cut、剋中少扣 pen（兩種減項都最少還是扣 min）；sign 簽名＝剋中算你看穿一次（觸發王牌翻面，跟現行看穿同一條、一場一次照舊）；
+  //     tag：first 首版＝剋中多扣 hit、被剋多扣 pen；mint 近全新＝被剋少扣 cut、剋中少扣 pen（兩種減項都最少還是扣 min）；sign 簽名＝剋中直接讓這場王牌的翻面條件成立一次（v8.1 R5：看穿／連剋兩手／同色比贏／聲望低都算；一場一次照舊）；
   //       w＝來源抽種類的權重（首版：近全新：簽名）。疊加順序：現行全部算完（配件、品味、底氣、翻面、監聽喇叭…）最後才加減。王牌不帶籤。讀：engine outcome（tag 那一步）、encWhen（簽名）。
   //     loot.p／chest.p＝戰利品列／藏家寶箱的三張裡有幾成機率其中一張帶籤；loot.first＝這一趟第一次戰利品（序章那一場的掉落不算）必有一張；
   //       loot.from＝保底那一張以外，第幾位起才擲（列與寶箱都算）；loot.firstK＝保底那一張固定哪一種（沒給＝照 w 抽）。讀：engine finishFight→v8RowTag。
@@ -3726,7 +3726,7 @@
   //     ask：熟客委託（第 2 棒接；from＝第幾位打完之後起〔那一輪第 3、4 位之間那種空檔〕、perRound＝一輪幾件、by＝{熟客 id: 他常帶的籤}）。
   //     doc：唱片醫生多一個「整新」（包包一張變近全新）；max＝一次市集最多幾張、price＝沿用醫生「重壓」的價（不新增價格；check-content 驗兩個一樣）。
   //   ui＝畫面字（不進快照）：tag 籤名（2–3 字）、fx 效果句（{hit}{pen}{cut} 由畫面照快照代入、代入後 ≤14 字）、chip 結果框那個小籤（{name}{d}；d＝+2／−2）、
-  //     signLine 簽名剋中那一行、tipTag 第一次看到唱片籤的小提示（≤20 字）、infoLine 唱片資訊那一行；盲選：blind 包裝上的名字、blindBuy 鈕、blindDec 年代那個詞（{n}＝70／2000）、
+  //     signLine 簽名剋中那一行、signNone／signDone 簽名唱片資訊那一行的另外兩種（王牌不會翻面／這場已經翻過；≤14 字）、tipTag 第一次看到唱片籤的小提示（≤20 字）、infoLine 唱片資訊那一行；盲選：blind 包裝上的名字、blindBuy 鈕、blindDec 年代那個詞（{n}＝70／2000）、
   //     ownerBlind 第一次有盲選時老闆在舞台上那句；docMint／docMintSub 唱片醫生那一格。lint-copy 掃這一節（禁用字、字數）。
   // ===================================================================
   C.v8 = {
@@ -3745,7 +3745,11 @@
     doc: { mint: true, max: 1, price: 2000 },         // 整新沿用唱片醫生「重壓」的 $2,000（C.waveC.stall.fair.doctor.press）
     ui: {
       tag: { first: '首版', mint: '近全新', sign: '簽名' },
-      fx: { first: '剋中多扣 {hit}，被剋多扣 {pen}', mint: '被剋少扣 {cut}，剋中少扣 {pen}', sign: '剋中算看穿一次' },
+      // v8.1 R5（NOTES-E3）：簽名剋中＝王牌的翻面條件（看穿／連剋兩手／同色比贏／聲望低）直接成立一次，照實寫（原句「剋中算看穿一次」只對看穿那種王牌對）。
+      //   signNone／signDone＝唱片資訊那一行的另外兩種（engine v8TagInfo 照 v8SignState 換）：王牌不會翻面、這場王牌已經翻過（含上一場留下來的）
+      fx: { first: '剋中多扣 {hit}，被剋多扣 {pen}', mint: '被剋少扣 {cut}，剋中少扣 {pen}', sign: '剋中直接讓王牌翻面' },
+      signNone: '你的王牌不會翻面，沒有作用',
+      signDone: '這場王牌翻過了，剋中不再翻',
       chip: '{name} {d}',
       signLine: '簽名：算你看穿',
       tipTag: '封面角落的小字，是這一張的來歷。',
@@ -3753,9 +3757,19 @@
       blind: '盲選',
       blindBuy: '買下拆開',
       blindDec: '{n} 年代',
+      blindPop: '流行',                                      // v8.1 R3（NOTES-E3）：盲選第二個詞找不到曲風箱（只標流行、沒有對得上的箱子）時寫的詞；不寫店長推薦那類策展箱
       ownerBlind: '新進那箱有一包盲選，拆了才知道是哪張。',
       docMint: '整新',
-      docMintSub: '包包一張變近全新',
+      // v8.1 R1（dev/v8/build/MAIN.md 第二輪；NOTES-U4）：唱片醫生第三顆鈕「整新」＝清潔墊上那張變近全新（stalls.js doctorBody／mkEffects 代入；{tag}＝籤名、{n}＝錢、{fx}＝近全新的效果句照快照）。
+      //   docMintSub＝鈕下那行（亮的時候）；docMintHas／docMintAce／docMintMax＝灰的原因（已經是近全新／王牌／這一攤整新過）；docMinted＝面板那行；docMintDone＝整新完那句吐司。
+      //   換掉首版／簽名先問：沿用委託換籤那兩句 askSwap／askSwapGo
+      docMintSub: '這張變成{tag}',
+      docMintBtn: '整新（${n}）',
+      docMintHas: '已經是{tag}了',
+      docMintAce: '王牌不帶籤',
+      docMintMax: '這次只能整新 {n} 張',
+      docMinted: '整新好了：{tag}',
+      docMintDone: '《{album}》變成{tag}：{fx}。',
       // 委託（第 2 棒；SPEC §4、§6.4）。{dec}＝年代那個詞（blindDec 代入，例「70 年代」）、{bin}＝箱子中文全名、{ini}＝藝人名第一個字／第一個字母（大寫）、
       //   {name}＝熟客名字、{tag}／{from}＝籤名、{album}＝專輯名。engine askView 代好給畫面（lines）。每位熟客自己的講法在 askBy（check-content：hint 要有 {dec}{bin}、ini 要有 {ini}）
       askMore: '還有呢？',                                   // 聊天面板第二段之後的鈕（再點一次＝講名字開頭）

@@ -23,7 +23,9 @@
  *   shelfAdd(id), shelfHas(id), seen(k), markSeen(k), fly(c, fromEl, toRect) → Promise, wallRect(), bagRect(), topRect(),
  *   auto(fn, ms)（自動玩登記）, policy() → choice, anim() → { fast（動畫加速）, k（?fast=1 的倍率）, rm（減少動態） }, floor(card|null),
  *   log(k)（save.wcLog 計數；這裡只記 'ground'：這一列玩家自己點了蓋牌／木箱，一列最多算一次）
- *   （v8 唱片籤，選填；dev/v8/SPEC.md §6-1、§6-5）coverHTML(c, {tag}) 畫封面左下角的籤（翻開才給：pending.tags）；v8Tip(el)＝第一次看到籤的等點小提示（ui.js 管只在真的一趟、一輩子一次）
+ *   （v8 唱片籤，選填；dev/v8/SPEC.md §6-1、§6-5）coverHTML(c, {tag}) 畫封面左下角的籤（翻開才給：pending.tags）；v8Tip(el)＝第一次看到籤的等點小提示（ui.js 管只在真的一趟、一輩子一次；回 true＝送出去了）
+ *   （v8.1，dev/v8/build/NOTES-U3.md）v8TipOn()＝那則小提示還在（或排著）；v8Line(id) → {k, line}｜null＝帶籤那張星數下面那一行（＝唱片資訊同一句）
+ *   v8.1 R7：帶籤那張最後翻、前面多停一下（tagWait）、籤 pop 一下（減少動態不 pop）；R2：pop 完就出唱片籤小提示（等點），老闆第一次那句排在它後面；翻開後 300 ms 內點封面不開唱片資訊
  *
  * 時間線（SPEC-C §4.1；「動畫加速」開著：自己翻 1.5→0.6 秒、其他減半；?fast=1 再除 4）：
  *   0 秒 他轉身走（ui.js）、字幕「對方似乎掉落了什麼……」（C.script.drop G1，店主句；不用點、1.8 秒淡掉）
@@ -44,7 +46,9 @@
   var S = null;           // 這一列的狀態（同時只有一列）
 
   // 時間線（毫秒，正常速度）
-  var T0 = { cap: 1800, pop: 300, popGap: 110, arm: 900, fly: 1350, autoflip: 1500, flipGap: 150, lid: 1200, chestGap: 350, turn: 110 };
+  var T0 = { cap: 1800, pop: 300, popGap: 110, arm: 900, fly: 1350, autoflip: 1500, flipGap: 150, lid: 1200, chestGap: 350, turn: 110,
+    tagWait: 650, tagPop: 420 };   // v8.1 R7（NOTES-U3）：帶籤那張最後翻、前面多停一下（tagWait：上一張翻開到它翻開）；籤 pop 一下（tagPop）之後才出第一次的小提示
+  var GUARD = 300;                 // v8.1 R7：翻開之後這麼久（真的毫秒，不照速度）點封面不開唱片資訊（不跟自動翻牌搶同一下）
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
   function fill(s, o) { return String(s == null ? '' : s).replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? o[k] : m; }); }
@@ -70,8 +74,21 @@
     var g = isGoldSrc(S.p.src && S.p.src[i]);
     return '<div class="lb-ct lt-c down' + (g ? ' gold' : '') + '" data-k="' + i + '">' +
       '<button type="button" class="lt-face lt-back" data-flip="' + i + '" aria-label="' + esc(U('lootFlip')) + '"><i class="rec" aria-hidden="true"></i></button>' +
-      '<div class="ar">&nbsp;</div><div class="al">&nbsp;</div><span class="stars lt-st">&nbsp;</span>' +
+      '<div class="ar">&nbsp;</div><div class="al">&nbsp;</div><span class="stars lt-st">&nbsp;</span>' + fxHTML(i, true) +
       '<button type="button" class="lb-pickb key" disabled>' + esc(U('take')) + '</button></div>';
+  }
+  // v8.1 R7（NOTES-U3）：帶籤那張星數下面多一行效果（＝唱片資訊同一句：ui.js v8Line → v8InfoTag(...).line；字由 content／引擎決定，這裡不寫死）。
+  //   蓋著時那一行先佔好位置（visibility:hidden，翻開時面板不跳、鏡頭不重算）；這一列有籤＝每張多一個撐開的空格（.lt-sp），「收這張」對齊在底下
+  function fxOf(i) {
+    var id = S.p.cards[i], k = tagAt(id); if (!k || !H.v8Line) return null;
+    var x = null; try { x = H.v8Line(id); } catch (e) { console.error(e); }
+    return x && x.line ? x : null;
+  }
+  function fxRow() { if (S.fxRow == null) { S.fxRow = false; for (var i = 0; i < (S.p.cards || []).length; i++) if (fxOf(i)) { S.fxRow = true; break; } } return S.fxRow; }
+  function fxHTML(i, down) {
+    if (!fxRow()) return '';
+    var x = fxOf(i);
+    return (x ? '<div class="lt-tx ' + esc(x.k) + '"' + (down ? ' aria-hidden="true"' : '') + '>' + esc(x.line) + '</div>' : '') + '<i class="lt-sp" aria-hidden="true"></i>';
   }
   function tileUpInner(i) {
     var id = S.p.cards[i], c = card(id); if (!c) return '';
@@ -88,7 +105,7 @@
     var ear = ''; try { ear = H.earDots ? H.earDots(id) || '' : ''; } catch (_) {}
     var tk = tagAt(id);                                    // v8 唱片籤（翻開才畫：蓋著的 tileDown 不給）
     return '<span class="lt-face">' + H.coverHTML(c, tk ? { tag: tk } : undefined) + up + '</span>' +
-      '<div class="ar">' + esc(c.artist) + '</div><div class="al">' + esc(c.album) + '</div>' + ((H.luStars && H.luStars(id)) || H.starsHTML(c)) + ear +   // luStars：包包裡那張聽膩了＝扣過的星（第 I 波 I-2；沒有＝''）
+      '<div class="ar">' + esc(c.artist) + '</div><div class="al">' + esc(c.album) + '</div>' + ((H.luStars && H.luStars(id)) || H.starsHTML(c)) + ear + fxHTML(i, false) +   // luStars：包包裡那張聽膩了＝扣過的星（第 I 波 I-2；沒有＝''）；fxHTML：v8.1 帶籤那張的效果那一行
       (have ? '<button type="button" class="lb-pickb key" disabled>' + esc((C().shopUi && C().shopUi.owned) || '包包裡有了') + '</button>'
         : sw ? '<span class="lt-bb"><button type="button" class="lb-pickb key" data-pick="' + esc(id) + '">' + esc(U('take')) + '</button>' +
           '<button type="button" class="lb-pickb key lt-sw" data-swap="' + esc(id) + '">' + esc(((C().lineup || {}).ui || {}).swapIn || '') + '</button></span>'
@@ -106,13 +123,23 @@
     if (!S || S.flipped[i]) return;
     S.flipped[i] = true;
     var t = tileEl(i); if (!t) return;
-    var g = isGoldSrc(S.p.src && S.p.src[i]);
+    var g = isGoldSrc(S.p.src && S.p.src[i]), tk = tagAt(S.p.cards[i]);
+    // v8.1 R7（NOTES-U3）：翻牌中到翻開後 GUARD 毫秒內點封面不開唱片資訊（ui.js bindInfoTaps 看 .arming：吃掉那一下、什麼都不做）。
+    //   「點一下翻開」跟自動翻牌搶同一下時，那一下落在剛翻開的封面上＝不算
+    if (!quiet) t.classList.add('arming');
     var swap = function () {
       if (!t.isConnected) return;
       t.classList.remove('down', 'turn'); t.classList.add('up');
       t.setAttribute('data-cid', S.p.cards[i]);
       t.innerHTML = tileUpInner(i);
       if (g && !A().rm) { t.classList.add('spark'); after(function () { t.classList.remove('spark'); }, 900); }
+      if (!quiet) setTimeout(function () { t.classList.remove('arming'); }, GUARD);
+      // v8.1 R7：帶籤那張翻開＝籤 pop 一下（減少動態不 pop）；R2：pop 完出第一次的小提示（等點）
+      if (tk) {
+        var pop = !quiet && !A().rm;
+        if (pop) { t.style.setProperty('--tp', ms('tagPop') + 'ms'); t.classList.add('tagpop'); after(function () { t.classList.remove('tagpop'); }, ms('tagPop') + 40); }
+        tagTip(pop ? ms('tagPop') : 0);
+      }
     };
     if (!quiet) sfx(g ? 'ding' : 'flip');
     if (A().rm || quiet) return swap();
@@ -121,13 +148,18 @@
   }
   function flipAll(quiet) { if (!S) return; for (var i = 0; i < S.p.cards.length; i++) flip(i, quiet); }
   function allFlipped() { return !!S && S.flipped.every(Boolean); }
-  // 三張自己翻（每張隔 flipGap）
+  // 三張自己翻（每張隔 flipGap）。v8.1 R7：帶籤那張排最後、前面多停一下（上一張翻開到它翻開＝tagWait，比 gap 長）
   function autoFlip(gap) {
-    var k = 0;
+    var k = 0, last = [], at = 0;
     for (var i = 0; i < S.p.cards.length; i++) (function (j) {
       if (S.flipped[j]) return;
-      after(function () { flip(j); if (allFlipped()) whenAllUp(); }, k++ * gap);
+      if (tagAt(S.p.cards[j])) { last.push(j); return; }
+      at = k++ * gap;
+      after(function () { flip(j); if (allFlipped()) whenAllUp(); }, at);
     })(i);
+    last.forEach(function (j, n) {
+      after(function () { flip(j); if (allFlipped()) whenAllUp(); }, (k ? at + Math.max(gap, ms('tagWait')) : 0) + n * gap);
+    });
   }
   // 全部翻開之後：第一次出戰利品列，老闆提醒一次（save.seen.firstLoot；真的說了才記）。
   //   錢、經驗那兩條（頂上，約 3 秒）收掉才說：泡泡在店景右上，會被錢那條蓋住
@@ -135,29 +167,37 @@
   function whenAllUp() {
     if (!S || S.saidFirst || S.enc) return;   // 切磋那列不講第一次那句（那句講的是主線的「不收」）
     S.saidFirst = true;
+    // 帶籤那張一開始就翻開了（減少動態、重新整理回來）或早就被點開了：小提示現在出（翻牌那一下已經送過＝tagTip 自己不重送）；還在翻＝翻開那一刻 flip 送
+    if (S.el && qs('.lt-c.up .v8t', S.el)) tagTip(0);
     //   減少動態也一樣等（錢那條照樣在 1.35 秒出、停約 2 秒；而且一開始鏡頭還沒定，量泡泡出不出界會量錯）
     var wait = S.out && S.kind === 'loot' ? Math.max(0, (S.t0 || 0) + ms('fly') + Math.round(3000 / A().k) - Date.now()) : 0;
-    after(function () {
-      var said = false;
-      if (S.kind === 'loot') try { if (!H.seen('firstLoot')) { var lf = H.luFirst ? H.luFirst() : null; H.markSeen('firstLoot'); said = true; ownerLine(lf ? fill(lf, { n: mt(S.p.skipCash || 400) }) : U('firstLoot', { n: mt(S.p.skipCash || 400) }), 3800); } } catch (e) { console.error(e); }   // 第 I 波 I-2：上場制的一趟換那句（包包多一張不會稀釋）
-      tagTip(said ? FIRST_MS + 250 : 0);
-    }, wait);
+    if (S.kind === 'loot') after(sayFirst, wait);
+  }
+  // 第一次出戰利品列：老闆提醒一次（save.seen.firstLoot；真的說了才記）。
+  //   v8.1 R2（NOTES-U3）：唱片籤小提示排在前面：它還在（或正要出）＝等它被點掉才說（同一時間只有一則老闆的話）
+  function sayFirst() {
+    if (!S || S.kind !== 'loot') return;
+    if (S.tipPend || tipOn()) { after(sayFirst, 250); return; }
+    try { if (!H.seen('firstLoot')) { var lf = H.luFirst ? H.luFirst() : null; H.markSeen('firstLoot'); ownerLine(lf ? fill(lf, { n: mt(S.p.skipCash || 400) }) : U('firstLoot', { n: mt(S.p.skipCash || 400) }), 3800); } } catch (e) { console.error(e); }   // 第 I 波 I-2：上場制的一趟換那句（包包多一張不會稀釋）
   }
   // v8 第一次看到唱片籤（SPEC §6-5）：等點的老闆小提示圈住翻開那張的籤（ui.js host.v8Tip 管「只在真的一趟、一輩子一次」）。
-  //   第一次那句（firstLoot，3.8 秒的泡泡）說完才出，同一時間只有一則；在那之前就收了這張＝這則改到對決裡手牌第一次有籤時出（duel.js）
-  //   第一次那句在 375 寬改成吐司（真人等點才收）：吐司還在就再等，等玩家點掉才出（同一時間只有一則等點的）；一直不點＝這一列不出，留給對決裡那一則
-  var FIRST_MS = 3800;
+  //   v8.1 R2（NOTES-U3）：帶籤那張翻開的當下就出（籤 pop 完），不等錢條、不等老闆第一次那句（那句排在它後面）；真的等點（tutorial o.hold：出現後 READ_MS 內的點擊不算、它還在時收不走那張）。
+  //   一列只送一次；這一列沒送出去（例如自動玩、已經看過）＝對決裡手牌第一次有籤時那則備援照舊（duel.js；真的沒看到才出）
   function tagTip(delay) {
-    if (!S || S.enc || !H.v8Tip || !S.p || !S.p.tags) return;
+    if (!S || S.enc || S.tipAsked || !H.v8Tip || !S.p || !S.p.tags) return;
+    S.tipAsked = true; S.tipPend = true;
     var me = S, n = 0;
     var go = function () {
-      if (S !== me || S.busy) return;
-      var t = qs('.lt-c.up .v8t', S.el); if (!t) return;
-      if (D.querySelector('.lb-toast.say:not(.out)')) { if (++n < 75) after(go, 400); return; }
+      if (S !== me) return;
+      if (S.busy) { S.tipPend = false; return; }
+      var t = S.el && qs('.lt-c.up .v8t', S.el);
+      if (!t) { if (++n < 30) after(go, 100); else S.tipPend = false; return; }
       try { H.v8Tip(t); } catch (e) { console.error(e); }
+      S.tipPend = false;
     };
     after(go, delay | 0);
   }
+  function tipOn() { try { return !!(H.v8TipOn && H.v8TipOn()); } catch (_) { return false; } }
   // 老闆說一句：店景泡泡；泡泡被舞台邊切掉（375 寬的領獎鏡頭，老闆在右上、泡泡只能往右放）就改成一顆吐司（整句看得到）。
   //   鏡頭可能還在動（重新整理回來、減少動態直接換鏡頭）：泡泡還在就多量幾次，哪一次出界就改吐司
   function ownerLine(text, ms) {
@@ -176,7 +216,7 @@
   function gridHTML() {
     var n = S.p.cards.length, h = '';
     for (var i = 0; i < n; i++) h += S.flipped[i] ? tileUp(i) : tileDown(i);
-    return '<div class="lb-rgrid lt-row n' + Math.max(3, Math.min(4, n)) + (S.popped ? '' : ' hold') + '" role="group">' + h + '</div>';
+    return '<div class="lb-rgrid lt-row n' + Math.max(3, Math.min(4, n)) + (fxRow() ? ' v8fx' : '') + (S.popped ? '' : ' hold') + '" role="group">' + h + '</div>';   // v8fx：這一列有帶籤那張的效果那一行（v8.1 R7）
   }
   function footHTML() {
     var p = S.p, relics = (p.relics || []).filter(function (id) { return (C().relics || {})[id]; });
@@ -206,7 +246,8 @@
       footHTML();
   }
   function render() {
-    var s = H.sheet(sheetHTML(), 'reward lt-sheet ' + S.kind + (S.enc ? ' enc' : ''));
+    var html = sheetHTML();
+    var s = H.sheet(html, 'reward lt-sheet ' + S.kind + (S.enc ? ' enc' : '') + (fxRow() ? ' v8fx' : ''));   // v8fx：這一列有帶籤那張的效果那一行（v8.1 R7；矮螢幕收緊間距）
     S.el = s;
     s.addEventListener('click', onClick);
     H.fit(s);
@@ -403,6 +444,7 @@
     policyHook();
     if (instant) {
       if (out && out.dareCash > 0) { S.money[0].shown = true; H.toast(U('dareDone', { n: mt(out.dareCash) }), 'gold keep'); H.cashRise(S.money[0].from, S.money[0].to); }
+      whenAllUp();                                   // v8.1 R2：一開始就翻開（減少動態、重新整理回來）＝唱片籤小提示現在出
       return;
     }
     // 掀蓋前：保底（這箱一定有鎮店盤格）＝老闆驚嘆號＋泡泡；踢館帖撐完＝+$5,000

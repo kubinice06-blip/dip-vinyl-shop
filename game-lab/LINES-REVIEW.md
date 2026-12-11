@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 2697（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 2706（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -1975,7 +1975,9 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・sign | 簽名 | 本規格新寫 | `v8.ui.tag.sign` |
 | （畫面字）・first | 剋中多扣 {hit}，被剋多扣 {pen} | 本規格新寫 | `v8.ui.fx.first` |
 | （畫面字）・mint | 被剋少扣 {cut}，剋中少扣 {pen} | 本規格新寫 | `v8.ui.fx.mint` |
-| （畫面字）・sign | 剋中算看穿一次 | 本規格新寫 | `v8.ui.fx.sign` |
+| （畫面字）・sign | 剋中直接讓王牌翻面 | 本規格新寫 | `v8.ui.fx.sign` |
+| （畫面字）・signNone | 你的王牌不會翻面，沒有作用 | 本規格新寫 | `v8.ui.signNone` |
+| （畫面字）・signDone | 這場王牌翻過了，剋中不再翻 | 本規格新寫 | `v8.ui.signDone` |
 | （畫面字）・chip | {name} {d} | 本規格新寫 | `v8.ui.chip` |
 | （畫面字）・signLine | 簽名：算你看穿 | 本規格新寫 | `v8.ui.signLine` |
 | （畫面字）・tipTag | 封面角落的小字，是這一張的來歷。 | 本規格新寫 | `v8.ui.tipTag` |
@@ -1983,9 +1985,16 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・blind | 盲選 | 本規格新寫 | `v8.ui.blind` |
 | （畫面字）・blindBuy | 買下拆開 | 本規格新寫 | `v8.ui.blindBuy` |
 | （畫面字）・blindDec | {n} 年代 | 本規格新寫 | `v8.ui.blindDec` |
+| （畫面字）・blindPop | 流行 | 本規格新寫 | `v8.ui.blindPop` |
 | 老闆・ownerBlind | 新進那箱有一包盲選，拆了才知道是哪張。 | 本規格新寫 | `v8.ui.ownerBlind` |
 | （畫面字）・docMint | 整新 | 本規格新寫 | `v8.ui.docMint` |
-| （畫面字）・docMintSub | 包包一張變近全新 | 本規格新寫 | `v8.ui.docMintSub` |
+| （畫面字）・docMintSub | 這張變成{tag} | 本規格新寫 | `v8.ui.docMintSub` |
+| （畫面字）・docMintBtn | 整新（${n}） | 本規格新寫 | `v8.ui.docMintBtn` |
+| （畫面字）・docMintHas | 已經是{tag}了 | 本規格新寫 | `v8.ui.docMintHas` |
+| （畫面字）・docMintAce | 王牌不帶籤 | 本規格新寫 | `v8.ui.docMintAce` |
+| （畫面字）・docMintMax | 這次只能整新 {n} 張 | 本規格新寫 | `v8.ui.docMintMax` |
+| （畫面字）・docMinted | 整新好了：{tag} | 本規格新寫 | `v8.ui.docMinted` |
+| （畫面字）・docMintDone | 《{album}》變成{tag}：{fx}。 | 本規格新寫 | `v8.ui.docMintDone` |
 | （畫面字）・askMore | 還有呢？ | 本規格新寫 | `v8.ui.askMore` |
 | （畫面字）・askBar | 委託：{dec}的{bin} | 本規格新寫 | `v8.ui.askBar` |
 | （畫面字）・askGive | 交給老闆 | 本規格新寫 | `v8.ui.askGive` |

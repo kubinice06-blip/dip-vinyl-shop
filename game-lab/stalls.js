@@ -733,7 +733,7 @@
     if (S.mk) { o.mode = 'market'; o.hold = !!S.hold; if (S.hold) o.kind = S.hold.kind; o.pour = S.pour || null;
       // 第 I 波 I-3b：清潔墊上那張（doc）、轉蛋機（gacha）、算命心情題（ask：還沒進攤的那一題；moodQ：現在問的題目 id；mood：結果）
       var dc = S.hold && S.hold.kind === 'doctor' ? S.hold : S.cur && S.cur.kind === 'doctor' ? S.cur : null;
-      if (dc) o.doc = { id: S.hold ? (S.docLast || docSel(dc)) : docSel(dc), ax: S.docAx || null, msg: S.docMsg || null, fx: S.docFx || null };
+      if (dc) o.doc = { id: S.hold ? (S.docLast || docSel(dc)) : docSel(dc), ax: S.docAx || null, msg: S.docMsg || null, fx: S.docFx || null, ask: S.docAsk || null };   // ask：v8.1 R1 整新先問的那張
       var gc = S.hold && S.hold.kind === 'gear' ? S.hold : S.cur && S.cur.kind === 'gear' ? S.cur : null;
       if (gc && gc.gacha) { var gu = S.gacha && S.gacha.key === gc.key ? S.gacha : null; o.gacha = { phase: gu ? gu.phase : 'idle', cell: gu && gu.eff ? gu.eff.cell : null, n: gc.gacha.n | 0, fx: S.gFx || null }; }
       if (S.ask) { o.ask = true; o.kind = 'fortune'; }
@@ -867,7 +867,7 @@
     if (cur.kind === 'studio' && !(cur.nodes || []).length) return mkAct({ type: 'stallAct', act: 'ok' });   // 沒有試錄格＝C 波錄 demo（一行吐司，不出面板）
     if (S.curKey !== cur.key) {
       S.curKey = cur.key; S.sub = null; S.tab = 0; S.gigN = 1;
-      S.doc = null; S.docAx = null; S.docMsg = null; S.docLast = null; S.moodR = null; S.moodWait = false;   // 第 I 波 I-3b（醫生的清潔墊、心情結果：每一攤重來）
+      S.doc = null; S.docAx = null; S.docAsk = null; S.docMint = null; S.docMsg = null; S.docLast = null; S.moodR = null; S.moodWait = false;   // 第 I 波 I-3b（醫生的清潔墊、心情結果：每一攤重來；v8.1 R1 整新先問那一下）
       S.flipped = S.flipMem[cur.key] || (S.flipMem[cur.key] = (cur.cards || []).map(function () { return !!S.resumed; }));   // 挖寶不自己翻；重新整理回來＝直接翻開
     }
     lightUp([isleOf(cur.kind)].filter(Boolean));
@@ -1018,6 +1018,10 @@
       }
       if (f.wash) { S.docMsg = U('mkWashed'); S.docLast = f.wash; S.doc = null; S.docAx = null; S.docFx = { n: ((S.docFx || {}).n | 0) + 1, kind: 'wash', id: f.wash }; o.doc = true; sfx('pocket'); }   // 唱片醫生（停住：字留在面板上）
       if (f.press) { S.docMsg = U('mkPressed', { attr: ZHA(f.attr), n: f.n | 0 }); S.docLast = f.press; S.doc = f.press; S.docAx = null; S.docFx = { n: ((S.docFx || {}).n | 0) + 1, kind: 'press', id: f.press, attr: f.attr }; o.doc = true; sfx('ding'); }
+      // v8.1 R1 整新（effects {mint, from, spend}）：面板那行＋一句吐司（帶近全新的效果）；島台清潔墊照「洗」那一下演（泡泡掃過、亮一下）
+      if (f.mint) { var mc = card(f.mint); S.docMsg = V8('docMinted', { tag: v8tagName('mint') }); S.docLast = f.mint; S.doc = null; S.docMint = f.mint; S.docAx = null; S.docAsk = null;
+        S.docFx = { n: ((S.docFx || {}).n | 0) + 1, kind: 'wash', id: f.mint }; o.doc = true; sfx('ding');
+        if (mc) T(V8('docMintDone', { album: mc.album, tag: v8tagName('mint'), fx: mintFx() }), 'gold long v8mint'); }   // long：帶效果那半句，多留一下；v8mint：兩行平分（stalls.css）
       if (f.gainRelic) T(fill('拿到「{n}」', { n: H.relicName(f.gainRelic) }));
       if (f.nowPlaying) { try { if (H.bgmFront) H.bgmFront(f.nowPlaying); else H.play(card(f.nowPlaying)); } catch (e) { console.error(e); } }
       if (f.dare) T(f.dare === 'tough' ? U('dareToughOn', { n: ((ST().dare || {}).tough || {}).atk || 1 }) : U('dareTankOn', { n: ((ST().dare || {}).tank || {}).hp || 4 }), 'gold');
@@ -1045,7 +1049,7 @@
       else console.warn('[stalls] choose', er, ch);
       return;
     }
-    if (ch.act !== 'flip' && ch.act !== 'gacha' && ch.act !== 'wash' && ch.act !== 'press') sfx(ch.act === 'take' || ch.act === 'bagTake' ? 'pocket' : ch.act === 'back' ? 'tick' : 'select');
+    if (ch.act !== 'flip' && ch.act !== 'gacha' && ch.act !== 'wash' && ch.act !== 'press' && ch.act !== 'mint') sfx(ch.act === 'take' || ch.act === 'bagTake' ? 'pocket' : ch.act === 'back' ? 'tick' : 'select');
     var gx = (res.effects || []).filter(function (f) { return f && f.gacha != null; })[0], m1 = gx ? m0 - (gx.spend | 0) : r.money;   // 轉蛋：錢只跳扣的那一下（塞的錢等蛋打開）
     if (m1 !== m0) { try { H.cashRise(m0, m1); } catch (e) { console.error(e); } }
     var o = mkEffects(res.effects, cur0);
@@ -1105,10 +1109,16 @@
     if (t.hasAttribute('data-drink')) return mkAct(X({ act: 'drink', kind: t.getAttribute('data-drink') }));
     if (t.hasAttribute('data-node')) return mkAct(X({ act: 'record', node: t.getAttribute('data-node') }));
     // 第 I 波 I-3b：唱片醫生（換清潔墊上那張、洗、重壓先選軸）、轉蛋機（搖桿、蛋）、算命心情題（選一個＝翻那張）
-    if (t.hasAttribute('data-doc')) { sfx('tick'); S.doc = t.getAttribute('data-doc'); S.docAx = docPressOnly(cur, S.doc) ? S.doc : null; S.docMsg = null; mkRenderStation(); return; }   // 只能壓的那張（新到、沒聽膩、壓得了）＝點了直接挑軸（M5：少按「重壓」那一下）
+    if (t.hasAttribute('data-doc')) { sfx('tick'); S.doc = t.getAttribute('data-doc'); S.docAx = docPressOnly(cur, S.doc) ? S.doc : null; S.docAsk = null; S.docMsg = null; mkRenderStation(); return; }   // 只能壓的那張（新到、沒聽膩、壓得了）＝點了直接挑軸（M5：少按「重壓」那一下）
     if (a === 'wash') return mkAct(X({ act: 'wash', cardId: docSel(cur) }));
     if (a === 'press') { sfx('tick'); S.docAx = docSel(cur); S.docMsg = null; mkRenderStation(); return; }
     if (a === 'axNo') { sfx('tick'); S.docAx = null; mkRenderStation(); return; }
+    // v8.1 R1 整新：這張是首版／簽名＝先問（E.mintQuote from）；其他直接做（引擎擋的錯照 mkAct：錢不夠吐司）
+    if (a === 'mint') { var mq = null, ms = docSel(cur); try { mq = E().mintQuote ? E().mintQuote(run(), C(), ms) : null; } catch (_) { mq = null; }
+      if (mq && mq.ok && mq.from) { sfx('tick'); S.docAsk = ms; S.docAx = null; S.docMsg = null; mkRenderStation(); return; }
+      return mkAct(X({ act: 'mint', cardId: ms })); }
+    if (a === 'mintNo') { sfx('tick'); S.docAsk = null; mkRenderStation(); return; }
+    if (a === 'mintGo') { var mg = S.docAsk || docSel(cur); S.docAsk = null; return mkAct(X({ act: 'mint', cardId: mg })); }
     if (t.hasAttribute('data-ax')) return mkAct(X({ act: 'press', cardId: S.docAx || docSel(cur), attr: t.getAttribute('data-ax') }));
     if (a === 'gacha') return gachaSpin(cur);
     if (a === 'egg') return eggOpen();
@@ -1198,7 +1208,28 @@
   }
 
   // ---------------- 唱片醫生（清潔墊）：預設放最膩那張（cur.pick）；上方一列可換（聽膩／耐聽用過的＋這一輪新到的）；洗／重壓（重壓先選軸）；一次最多 cur.max 個動作
-  function docIds(cur) { var a = (cur.worn || []).filter(card); (cur.fresh || []).forEach(function (id) { if (a.indexOf(id) < 0 && card(id)) a.push(id); }); return a; }
+  //   v8.1 R1（dev/v8/build/MAIN.md 第二輪；施工筆記 dev/v8/build/NOTES-U4.md）：第三個動作「整新」＝清潔墊上那張變近全新（$＝cur.mintPrice＝重壓的價；一次市集 cur.mintMax 張）。
+  //     cur.mint（engine doctorGoods；這一趟 v8 doc＋tag 開著才有）＝包包裡能整新的（不是王牌、還不是近全新）：上方那一列接在聽膩／新到的後面（這一攤還能整新才接）。
+  //     換掉首版／簽名先問一句（E.mintQuote 的 from；字＝C.v8.ui.askSwap／askSwapGo）；整新完一句吐司（docMintDone，帶近全新的效果）、面板那行 docMinted。
+  //     鈕亮不亮＝E.mintCan（錢不夠、沒候選、這一攤整新過＝灰，寫原因）；做完之後還能不能留在攤上＝引擎 doctorCan（不能＝自動收攤、停住等點，照洗／壓）。
+  //     沒有 cur.mint（v8 關、舊存檔）＝這一段一個字都不畫＝I-3b 逐字
+  function V8(k, o) { var u = (C().v8 && C().v8.ui) || {}; return fill(u[k] == null ? '' : u[k], o); }
+  function mintOn(cur) { return !!cur && Array.isArray(cur.mint); }
+  function mintLeft(cur) { return mintOn(cur) && (cur.mintN | 0) < (cur.mintMax | 0); }
+  function mintCanNow(cur) { try { return !!(mintOn(cur) && E().mintCan && E().mintCan(run(), cur)); } catch (_) { return false; } }
+  // 包包那張的唱片籤（照這一趟的快照；沒有＝null：封面不畫籤）
+  function v8tag(id) { var r = run(); try { return r && r.prologue !== 'pending' && E().v8On && E().v8On(r, 'tag') && E().tagOf ? E().tagOf(r, id) || null : null; } catch (_) { return null; } }
+  function v8tagName(k) { var T = ((C().v8 || {}).ui || {}).tag || {}; return (k && T[k]) || ''; }
+  // 近全新的效果句（照這一趟快照的數字；C.v8.ui.fx.mint）
+  function mintFx() { var r = run(), T = (r && r.v8 && r.v8.tag && r.v8.tag.mint) || {}, F = ((C().v8 || {}).ui || {}).fx || {}; return fill(F.mint || '', { cut: T.cut | 0, pen: T.pen | 0 }); }
+  function docIds(cur) {
+    var a = (cur.worn || []).filter(card); (cur.fresh || []).forEach(function (id) { if (a.indexOf(id) < 0 && card(id)) a.push(id); });
+    if (mintLeft(cur)) cur.mint.forEach(function (id) { if (a.indexOf(id) < 0 && card(id)) a.push(id); });   // v8.1 R1：能整新的接在後面
+    //   剛整新的那張留在列上（封面那行「近全新」看得到）；清潔墊回到預設那張（還有事能做的：不停在三顆都灰的那頁），做滿收攤時停住那頁放它
+    if (mintOn(cur) && S && S.docMint && a.indexOf(S.docMint) < 0 && card(S.docMint) && (run().bag || []).indexOf(S.docMint) >= 0) a.push(S.docMint);
+    return a;
+  }
+  // 點新到那張直接挑軸（M5：每攤 ≤7 下）。v8.1 R1「不能吃掉整新」：那張也能整新的時候，挑軸那頁多一顆「整新」（doctorBody 的 mAx），一下就按得到、M5 不多一下
   function docPressOnly(cur, id) {
     var r = run(), full = (cur.n | 0) >= (cur.max | 0);
     return (cur.worn || []).indexOf(id) < 0 && (cur.fresh || []).indexOf(id) >= 0 && !plusOf(id) && (cur.pressLeft | 0) > 0 && !full && r.money >= (cur.press | 0);
@@ -1215,20 +1246,21 @@
     var c = card(id), r = run(), w = r.wear && r.wear[id], fresh = (cur.fresh || []).indexOf(id) >= 0;
     var tag = w && (w.n | 0) > 0 ? '<b class="wn">' + esc('−' + (w.n | 0)) + '</b>' : fresh ? '<b class="nw">' + esc(U('mkFreshTag')) + '</b>' : '';
     return '<button type="button" class="st-dmini' + (on ? ' on' : '') + '" data-doc="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(c.artist + '《' + c.album + '》') + '">' +
-      H.coverHTML(c, { info: false, badge: false }) + tag + (plusOf(id) ? pressTagHTML() : '') + '</button>';
+      H.coverHTML(c, { info: false, badge: false, tag: v8tag(id) }) + tag + (plusOf(id) ? pressTagHTML() : '') + '</button>';   // v8.1 R1：帶籤的封面左下角那行小字（首版／簽名要先問）
   }
   function matHTML(cur, id) {
     var c = card(id); if (!c) return '';
     var e = effOf(id) || c, pl = plusOf(id), fresh = (cur.fresh || []).indexOf(id) >= 0;
     var st = [wearTx(id), pl ? U('mkPressDone') : fresh ? U('mkDocFresh') : ''].filter(Boolean).join('・');
-    return '<div class="st-mat"><span class="cvw">' + H.coverHTML(c, { badge: false }) + (pl ? pressTagHTML() : '') + '</span><div class="tx"><b>' + esc(c.album) + '</b>' +
+    return '<div class="st-mat"><span class="cvw">' + H.coverHTML(c, { badge: false, tag: v8tag(id) }) + (pl ? pressTagHTML() : '') + '</span><div class="tx"><b>' + esc(c.album) + '</b>' +
       H.starsHTML(e, { cls: 'st-dst', worn: e.wornAxis, pressed: e.pressed, v7: !!keptOf(id) }) + (st ? '<small>' + esc(st) + '</small>' : '') + '</div></div>';
   }
   function dbtn(a, label, sub, o) { o = o || {}; return '<button type="button" class="lb-btn st-dbtn' + (o.pri ? ' pri' : '') + '" data-a="' + a + '"' + (o.disabled ? ' disabled' : '') + '><b>' + esc(label) + '</b><small>' + esc(sub) + '</small></button>'; }
   function doctorBody(cur, hold) {
     var r = run(), D = FAIR().doctor || {}, ids = docIds(cur), full0 = (cur.n | 0) >= (cur.max | 0);
     var lft = !hold && (cur.n | 0) > 0 && !full0 ? '<small>' + esc(U('mkDocLeft', { n: (cur.max | 0) - (cur.n | 0) })) + '</small>' : '';   // 這一次還能做幾件（跟在做完那句後面）
-    var msg = S.docMsg ? '<p class="st-dmsg">' + esc(S.docMsg) + lft + '</p>' : lft ? '<p class="st-dmsg">' + lft + '</p>' : '';
+    var mc3 = mintOn(cur) && !hold ? 'st-dmsg m3' : 'st-dmsg';   // v8.1 R1：三顆鈕那一版那行上緣收一點（375×548 面板上限）
+    var msg = S.docMsg ? '<p class="' + mc3 + '">' + esc(S.docMsg) + lft + '</p>' : lft ? '<p class="' + mc3 + '">' + lft + '</p>' : '';
     if (hold) { var last = S.docLast && card(S.docLast) ? S.docLast : docSel(cur); return msg + (last ? matHTML(cur, last) : '') + footHTML([holdBtn()]); }
     var sel = docSel(cur);
     if (!sel) return msg + '<p class="note">' + esc(U('mkDocNone')) + '</p>' + footHTML([backBtn(true)]);
@@ -1236,16 +1268,31 @@
     var full = (cur.n | 0) >= (cur.max | 0), c = card(sel);
     if (S.docAx === sel) {                                           // 重壓：先選軸（那軸已經 cap 星＝灰）
       var cap = D.cap || 5, k = D.star || 1;
-      return matHTML(cur, sel) + '<p class="st-dq">' + esc(U('mkPressAxis')) + '</p><div class="lb-opts st-dax">' +
-        ['c', 'o', 'h'].map(function (a) { var s0 = (keptOf(sel) || c)[a] | 0; return btn('data-ax="' + a + '"', U('mkPressTo', { attr: ZHA(a), a: s0, b: Math.min(cap, s0 + k) }), { cls: 'ax-' + a, disabled: s0 >= cap }); }).join('') + '</div>' +
+      // v8.1 R1：這張也能整新（cur.mint 裡、E.mintCan）＝軸下面多一列「整新」（點新到那張直接到這頁，整新不能被吃掉）；不能整新＝這一列不畫（I-3b 逐字）
+      var mAx = mintCanNow(cur) && cur.mint.indexOf(sel) >= 0 ? '<div class="st-dact one">' + dbtn('mint', V8('docMintBtn', { n: mt(cur.mintPrice | 0) }), V8('docMintSub', { tag: v8tagName('mint') })) + '</div>' : '';
+      return matHTML(cur, sel) + '<p class="st-dq' + (mAx ? ' m1' : '') + '">' + esc(U('mkPressAxis')) + '</p><div class="lb-opts st-dax">' +
+        ['c', 'o', 'h'].map(function (a) { var s0 = (keptOf(sel) || c)[a] | 0; return btn('data-ax="' + a + '"', U('mkPressTo', { attr: ZHA(a), a: s0, b: Math.min(cap, s0 + k) }), { cls: 'ax-' + a, disabled: s0 >= cap }); }).join('') + '</div>' + mAx +
         footHTML([btn('data-a="axNo"', (C().shopUi || {}).sellNo || '算了'), backBtn()]);
+    }
+    if (S.docAsk === sel) {                                          // v8.1 R1 整新：這張已經是首版／簽名＝先問一句（算了／換成近全新）
+      var q = null; try { q = E().mintQuote ? E().mintQuote(r, C(), sel) : null; } catch (_) { q = null; }
+      if (q && q.ok && q.from) return matHTML(cur, sel) + '<p class="st-dq st-dmq">' + esc(V8('askSwap', { from: v8tagName(q.from), tag: v8tagName('mint') })) + '</p><div class="st-dact">' +
+        btn('data-a="mintNo"', (C().shopUi || {}).sellNo || '算了', { cls: 'st-dbtn' }) + btn('data-a="mintGo"', V8('askSwapGo', { tag: v8tagName('mint') }), { pri: true, cls: 'st-dbtn' }) + '</div>' + footHTML([backBtn()]);
+      S.docAsk = null;                                               // 不用問了（別的地方換過、錢不夠…）：回到三顆鈕那頁
     }
     var inW = (cur.worn || []).indexOf(sel) >= 0, inF = (cur.fresh || []).indexOf(sel) >= 0, pl = plusOf(sel);
     var wOk = inW && !full && r.money >= (cur.wash | 0), pOk = !pl && inF && (cur.pressLeft | 0) > 0 && !full && r.money >= (cur.press | 0);
     var wWhy = !inW ? U('mkNotWorn') : r.money < (cur.wash | 0) ? noMoney() : U('mkWashHint');
     var pWhy = pl ? U('mkPressDone') : !inF ? U('mkPressOnlyNew') : !((cur.pressLeft | 0) > 0) ? U('mkPressMax', { n: D.pressMax | 0 || 3 }) : r.money < (cur.press | 0) ? noMoney() : U('mkPressHint', { k: D.star || 1 });
-    return msg + row + matHTML(cur, sel) + '<div class="st-dact">' + dbtn('wash', U('mkWash', { n: mt(cur.wash | 0) }), wWhy, { pri: inW, disabled: !wOk }) +
-      dbtn('press', U('mkPress', { n: mt(cur.press | 0) }), pWhy, { pri: !inW && inF, disabled: !pOk }) + '</div>' + footHTML([backBtn()]);
+    // v8.1 R1 第三顆「整新」：候選（cur.mint）裡、引擎 mintCan 說可以＝亮；灰的寫原因（已經是近全新／王牌／這一攤整新過／錢不夠）
+    var mOn = mintOn(cur), inM = mOn && cur.mint.indexOf(sel) >= 0, mOk = inM && mintCanNow(cur), mBtn = '';
+    if (mOn) {
+      var mWhy = !inM ? (v8tag(sel) === 'mint' ? V8('docMintHas', { tag: v8tagName('mint') }) : V8('docMintAce')) : !mintLeft(cur) ? V8('docMintMax', { n: cur.mintMax | 0 }) :
+        r.money < (cur.mintPrice | 0) ? noMoney() : V8('docMintSub', { tag: v8tagName('mint') });
+      mBtn = dbtn('mint', V8('docMintBtn', { n: mt(cur.mintPrice | 0) }), mWhy, { pri: !inW && !inF && inM, disabled: !mOk });
+    }
+    return msg + row + matHTML(cur, sel) + '<div class="st-dact' + (mOn ? ' three' : '') + '">' + dbtn('wash', U('mkWash', { n: mt(cur.wash | 0) }), wWhy, { pri: inW, disabled: !wOk }) +
+      dbtn('press', U('mkPress', { n: mt(cur.press | 0) }), pWhy, { pri: !inW && inF, disabled: !pOk }) + mBtn + '</div>' + footHTML([backBtn()]);
   }
 
   // ---------------- 飲料攤一排三杯（冬瓜茶免費回聲望；熱美式／高粱＝接下來幾位；同時只有一杯在作用，新點的換掉舊的）

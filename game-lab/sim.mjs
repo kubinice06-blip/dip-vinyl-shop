@@ -139,7 +139,7 @@
 //                            策略（第 2 棒；engine 的 v8 策略段）：委託買得起就做、盲選扣完留得下 4000 才買、戰利品同分拿帶籤的、醫生整新主力裡沒籤出最多次那張；出牌照舊（會讀的 preview 含籤、新手不看籤）
 //     --v8stats              v8 關著也記量尺統計（每格 v8x；量「關」那一組用）。不給、而且 v8 沒有任何一條生效＝不記（T8）
 //     --v8pol tie=…,blindKeep=…,mintV=…,signV=…   策略的數字（engine _v8Pol；量測用，出貨不動）
-//     v8x（量尺表 dev/v8/build/rulers.mjs）：每格 { bands, runs, by:{段: fights／wins／hands／ko／ko2（打倒他而且你只剋中 ≤2 下＝W2）／tagFx 籤生效幾手／w5／w5any}, money{10,15}（W6）, tagLu{11,16}（W4）, run（每趟 run.stats.v8 平均） }；
+//     v8x（量尺表 dev/v8/build/rulers.mjs）：每格 { bands, runs, by:{段: fights／wins／hands／ko／ko2（打倒他而且你只剋中 ≤2 下＝W2）／tagFx 籤生效幾手／signFlip 靠簽名翻面幾次／w5／w5any}, money{10,15}（W6）, tagLu{11,16}（W4）, run（每趟 run.stats.v8 平均） }；
 //       w5＝主打色相同、可出 ≥2 張、其中有籤的手：同一個局面兩份拷貝（帶籤／拿掉籤）各問一次同一支策略，出的那張不一樣＝changed（W5）；w5any＝有籤的可出、可出 ≥2 張就算
 //   --hpx            v6 第 2 段：JSON 每格多 hpx（首戰開打時聲望滿的比例／平均剩幾成〔分段〕、打贏回多少、冬瓜茶每杯實回／洗唱片、耐聽分段、第一次聽膩在第幾位）；scratchpad v6/s2/design.md
 //   --lineupFrom k   上場制從第 k 位那一輪起（newRun lineupFrom；沒給＝content 的 from 11，--safety＝新帳號第一趟 firstRunFrom 11）　--bench n＝每趟替補格（newRun lineupBonus＝樂歷 Lv3；配件側袋另 +1）
@@ -623,12 +623,12 @@ const v7hOut = H => ({ bands: V7_BKEY, probes: V7_PROBES, by: Object.fromEntries
   wear: { runs: H.wear.runs, worn: H.wear.fw.length, p25: v7q(H.wear.fw, 0.25), median: v7q(H.wear.fw, 0.5), p75: v7q(H.wear.fw, 0.75), by10: H.wear.fw.filter(x => x <= 10).length, by25: H.wear.fw.filter(x => x <= 25).length } });
 // ---------------- v8 量尺統計（dev/v8/SPEC.md §7 W1–W6；量尺表 dev/v8/build/rulers.mjs；--v8 有規則生效或 --v8stats 才記、JSON 每格才多 v8x）----------------
 //   不取亂數、不改狀態：W5 的對照在 EN.clone 的拷貝上算（策略拿 null 亂數、這手出牌前 mem 的拷貝）。位數段同 v7h（1-5／6-10／11-15／16-25／26+），只記主線客人場
-//   v8x＝{ bands, runs, by:{段:{fights, wins, hands, ko 你打倒他, ko2 打倒他而且你只剋中 ≤2 下（W2）, tagFx{first,mint,sign} 籤生效幾手,
+//   v8x＝{ bands, runs, by:{段:{fights, wins, hands, ko 你打倒他, ko2 打倒他而且你只剋中 ≤2 下（W2）, tagFx{first,mint,sign} 籤生效幾手, signFlip 靠簽名翻面幾次（log enc.via 'sign'；v8.1 E3）,
 //            w5{hands 同色（主打色 backOf）有兩張以上可出、其中有籤的手, changed 拿掉籤之後這支策略出的那張不一樣, attr 出的顏色不一樣, to{first,mint,sign,none} 有籤時改出的那張帶什麼籤},
 //            w5any{hands 有籤的牌可出、可出 ≥2 張的手, changed}}},
 //          money{10,15:{n, sum}}＝第 10／15 位首戰開打前身上的錢（W6）；tagLu{11,16:{n, sum 那一場牌堆裡帶籤幾張（duel.pTag）, lu 上場制那一輪的場, cards 牌堆張數和}}（W4）；
 //          run{…}＝每趟結束時 run.stats.v8 各欄的和（委託、盲選、整新、戰利品帶籤…；plays 不收） }
-const v8xBand = () => ({ fights: 0, wins: 0, hands: 0, ko: 0, ko2: 0, tagFx: { first: 0, mint: 0, sign: 0 },
+const v8xBand = () => ({ fights: 0, wins: 0, hands: 0, ko: 0, ko2: 0, tagFx: { first: 0, mint: 0, sign: 0 }, signFlip: 0,
   w5: { hands: 0, changed: 0, attr: 0, to: { first: 0, mint: 0, sign: 0, none: 0 } }, w5any: { hands: 0, changed: 0 } });
 const v8xZero = () => ({ runs: 0, b: V7_BANDS.map(v8xBand), money: { 10: { n: 0, sum: 0 }, 15: { n: 0, sum: 0 } },
   tagLu: { 11: { n: 0, sum: 0, lu: 0, cards: 0 }, 16: { n: 0, sum: 0, lu: 0, cards: 0 } }, run: {} });
@@ -654,7 +654,7 @@ function v8FightRec(X, d, duel) {
   const B = X.b[b], win = !!(duel.over && duel.over.win), by = duel.over && duel.over.by;
   B.fights++; if (win) B.wins++; B.hands += duel.stats.hands;
   if (by === 'hp' && win) { B.ko++; if ((duel.stats.counter | 0) <= 2) B.ko2++; }
-  for (const l of duel.log) if (l.tag && B.tagFx[l.tag.k] != null) B.tagFx[l.tag.k]++;
+  for (const l of duel.log) { if (l.tag && B.tagFx[l.tag.k] != null) B.tagFx[l.tag.k]++; if (l.enc && l.enc.via === 'sign') B.signFlip++; }
 }
 const v8xOut = (X, n) => ({ bands: V7_BKEY, runs: X.runs, by: Object.fromEntries(V7_BKEY.map((k, i) => [k, X.b[i]])), money: X.money, tagLu: X.tagLu,
   run: Object.fromEntries(Object.keys(X.run).sort().map(k => [k, X.run[k] / Math.max(1, n)])) });

@@ -1499,10 +1499,13 @@
       if (a && a.querySelector) {
         keep = a.querySelector('.cw-askmk');
         if (!keep) { keep = D.createElement('i'); keep.className = 'cw-askmk'; keep.setAttribute('aria-hidden', 'true'); a.appendChild(keep); }
+        // v8.1 R6（dev/v8/build/MAIN.md 第二輪；NOTES-U4）：「！」浮到泡泡上層：掛著它的那個錨點（.ds-anc z 1）升到泡泡（.ds-say z 5–7、老闆第一次那句 z 7）上面（style.css .ds-anc.cw-askon）。
+        //   他走到哪「！」都不被老闆那句蓋住（泡泡不用跟著他跳位置）；錨點本身透明、不吃點擊，泡泡照樣點得到
+        if (a.classList) a.classList.add('cw-askon');
       }
     }
     var all = D.querySelectorAll ? D.querySelectorAll('.cw-askmk') : [];
-    for (var i = 0; i < all.length; i++) if (all[i] !== keep) all[i].remove();
+    for (var i = 0; i < all.length; i++) if (all[i] !== keep) { var pa = all[i].parentNode; all[i].remove(); if (pa && pa.classList) pa.classList.remove('cw-askon'); }
   }
   // 走動槽裡的他講一句（切磋：點他之後按「改天」）：同一套聊天泡泡（他停下、面向你）；o.ms＝停多久（真實毫秒×fastK；沒給＝聊天規則）、o.out＝講完直接出門
   function encSayAt(who, text, o) {

@@ -9532,7 +9532,8 @@ section('61 v8 唱片籤／盲選／整新（SPEC §1、§2、§3、§5、§8；
       [x => { x.ui.fx.first = '剋中時多扣 {hit}，被剋時多被扣 {pen}'; }, '效果句超過 14 字'], [x => { x.ui.fx.first = '剋中多扣 2，被剋多扣 1'; }, '效果句把數字寫死'],
       [x => { x.ui.fx.mint = '剋中多扣 {hit}'; }, '效果句的樣板不是這種籤的數字'], [x => { x.extra = 1; }, '不認得的頂層鍵'], [x => { x.ask.by = { nobody: 'first' }; }, 'ask.by 不是熟客'],
       [x => { x.ui.askHint = '好像是 {dec} 的'; }, '委託樣板缺 {bin}'], [x => { x.ui.blindDec = '年代'; }, 'blindDec 缺 {n}'], [x => { x.ui.tipTag = '封面角落的小字，是這一張唱片的來歷，也是它的故事。'; }, '提示超過 20 字'],
-      [x => { delete x.chest; }, '少一節數字'], [x => { x.tag.sign = { hit: 1 }; }, '簽名沒有數字']];
+      [x => { delete x.chest; }, '少一節數字'], [x => { x.tag.sign = { hit: 1 }; }, '簽名沒有數字'],
+      [x => { x.ui.fx.sign = '剋中算看穿一次'; }, 'v8.1 R5：簽名效果句還寫「看穿」'], [x => { x.ui.signDone = '這場翻過 1 次了'; }, 'v8.1：signDone 寫數字'], [x => { x.ui.signNone = '你的王牌不會翻面，所以簽名沒有作用'; }, 'v8.1：signNone 超過 14 字'], [x => { x.ui.blindPop = '店長推薦流行區'; }, 'v8.1 R3：blindPop 超過 6 字']];
     for (const [f, why] of cases) ok(bad(f) > 0, 'v8Problems 擋：' + why); }
   eq([EN.v8Parse(undefined), EN.v8Parse('1'), EN.v8Parse(false), EN.v8Parse('0'), EN.v8Parse('off'), EN.v8Parse('all'), EN.v8Parse('blind, TAG,xx'), EN.v8Parse({ tag: true, doc: false }), EN.v8Parse(['loot'])],
     [undefined, undefined, false, false, false, 'all', ['tag', 'blind'], ['tag'], ['loot']], 'v8Parse：沒給／1＝照 content、0／off／false＝全關、all、清單（照 V8_RULES 的順序、不認得的丟掉）');
@@ -9697,6 +9698,57 @@ section('61 v8 唱片籤／盲選／整新（SPEC §1、§2、§3、§5、§8；
     ok(noTag === tried, '同一手沒有籤：不翻面（還在等）', { tried, noTag });
     ok(more > 0 && once === tried, '同一場再用簽名剋中：不再翻面（一場一次照舊）', { tried, once, more }); }
 
+  // ---- v8.1 R5（dev/v8/build/MAIN.md 第二輪；NOTES-E3）：簽名剋中＝這場王牌的翻面條件直接成立一次，不管條件是看穿／連剋兩手／同色比贏／聲望低；
+  //      條件本來就成立＝照舊（不記 via）；一場一次；王牌還沒丟出去／已經翻過＝不做事；唱片資訊那一行（v8TagInfo）照實寫 ----
+  { const honest = z => { const pl = z.plan; pl.hint = Object.assign({}, pl.hint, { attr: pl.attr, kind: 'one', not: null }); pl.why = 'honest'; };
+    const cAct = z => EN.legalActions(z).find(a => { if (a.ace || a.apex) return false; const p = EN.preview(z, a, { i: z.plan.idx, attr: z.plan.attr }); return p && p.kind === 'counter' && p.toE > 0 && z.e.hp - p.toE > 0; });
+    const U8 = K8.v8.ui, line = fx => U8.infoLine.replace('{name}', U8.tag.sign).replace('{fx}', fx);
+    let base = null;   // 一場可以用的局面（有翻面狀態、這一手有剋中的一步、他不會倒）
+    for (let s = 0; s < 40 && !base; s++) {
+      const r = newR('v8-sign4-' + s); r.bag.forEach(id => { if (!EN.tagAce(r, K8, id)) EN.tagSet(r, K8, id, 'sign'); });
+      const d = EN.startFight(r, K8, {}).duel; if (!d.p.enc) continue;
+      honest(d); if (cAct(d)) base = { r, d };
+    }
+    ok(!!base, '找得到一場有翻面、這一手能剋中的局面');
+    if (base) {
+      const W4 = ['caught', 'combo2', 'sameWin', 'lowhp'];
+      const prep = (W, st, o) => { const z = cl(base.d); const Q = z.p.enc; Q.when = W; Q.state = st || 'wait'; Q.from = 1; Q.start = 0; z.p.encPrev = null; z.p.hp = z.p.max; if (o) o(z); honest(z); return z; };
+      for (const W of W4) {
+        // 簽名剋中：成立（via sign）；同一手沒有籤：不成立（還在等）
+        const z = prep(W), z0 = cl(z); z0.pTag = {};
+        const a = cAct(z), e1 = EN.resolveTurn(z, a), e0 = EN.resolveTurn(z0, a), ev = e1.find(e => e.t === 'encore');
+        ok(!!ev && ev.via === 'sign' && ev.src === 'hit' && ev.when === W && z.p.enc.lit === ev.n && z.log[z.log.length - 1].enc && z.log[z.log.length - 1].enc.via === 'sign' && e1.some(e => e.t === 'tag' && e.k === 'sign') && z.p.enc.state !== 'wait',
+          '簽名剋中（條件 ' + W + '）：翻面直接成立一次（{t:encore, via:sign}、log 那手 enc.via）', { W, ev, st: z.p.enc.state });
+        ok(!e0.some(e => e.t === 'encore') && z0.p.enc.state === 'wait', '同一手沒有籤（條件 ' + W + '）：不成立、還在等', { W, st: z0.p.enc.state });
+        // 一場一次：之後再用簽名剋中，不再翻面
+        let again = 0, m = 0;
+        for (let g = 0; g < 6 && !z.over; g++) { honest(z); const b = cAct(z); if (!b) { EN.resolveTurn(z, EN.legalActions(z).find(x => !x.apex && !x.ace) || EN.legalActions(z)[0]); continue; } const e = EN.resolveTurn(z, b); m++; if (e.some(x => x.t === 'encore' && x.src === 'hit')) again++; }
+        ok(m > 0 && again === 0, '一場一次（條件 ' + W + '）：同一場再用簽名剋中不再翻面', { W, m, again });
+        // 王牌已經翻過（done／hit／next／carry）、還沒丟出去（idle）：簽名剋中什麼都不做
+        for (const S of ['done', 'hit', 'next', 'carry', 'idle']) {
+          const y = prep(W, S, S === 'next' ? q => { q.p.enc.at = 99; } : null), b = cAct(y), e = EN.resolveTurn(y, b);
+          ok(!e.some(x => x.t === 'encore' && x.src === 'hit') && e.some(x => x.t === 'tag' && x.k === 'sign') && y.p.enc.state === S, '王牌狀態 ' + S + '（條件 ' + W + '）：簽名剋中不翻面', { W, S, st: y.p.enc.state });
+        }
+      }
+      // 條件本來就成立＝照舊成立、不記 via（連剋兩手：上一手剋中；聲望低；看穿：看得出來的唬由 #61 上一格與 #32 驗）
+      { const z = prep('combo2', 'wait', q => { q.p.encPrev = { n: q.n - 1, kind: 'counter' }; }), e = EN.resolveTurn(z, cAct(z)), ev = e.find(x => x.t === 'encore');
+        ok(!!ev && ev.src === 'hit' && !('via' in ev), '連剋兩手本來就成立：照舊成立、不記 via', ev); }
+      { const z = prep('lowhp', 'wait', q => { q.p.hp = 1; }), e = EN.resolveTurn(z, cAct(z)), ev = e.find(x => x.t === 'encore');
+        ok(!!ev && ev.src === 'hit' && !('via' in ev), '聲望低本來就成立：照舊成立、不記 via', ev); }
+      // 唱片資訊那一行（v8SignState／v8TagInfo）：對決照 Q.state、沒有翻面＝none；包包（run）照開打時會怎麼建；純函式
+      { const st = S => { const z = cl(base.d); z.p.enc.state = S; return z; }, z0 = cl(base.d); z0.p.enc = null;
+        eq(['idle', 'wait', 'hit', 'next', 'carry', 'done'].map(S => EN.v8SignState(st(S), K8)).concat([EN.v8SignState(z0, K8)]), ['on', 'on', 'done', 'done', 'done', 'done', 'none'], 'v8SignState（對決）：idle／wait＝on、翻過（hit／next／carry／done）＝done、沒有翻面＝none');
+        eq([EN.v8TagInfo(st('wait'), K8, 'sign'), EN.v8TagInfo(st('done'), K8, 'sign').line, EN.v8TagInfo(z0, K8, 'sign').line],
+          [{ k: 'sign', name: U8.tag.sign, fx: U8.fx.sign, line: line(U8.fx.sign), sign: 'on' }, line(U8.signDone), line(U8.signNone)], 'v8TagInfo 簽名：on＝「簽名：剋中直接讓王牌翻面。」、done＝signDone、none＝signNone');
+        ok(line(U8.fx.sign) === '簽名：剋中直接讓王牌翻面。', '出貨字：「簽名：剋中直接讓王牌翻面。」', line(U8.fx.sign));
+        const T = base.d.v8.tag, fi = EN.v8TagInfo(base.d, K8, 'first'), mi = EN.v8TagInfo(base.d, K8, 'mint');
+        ok(fi.line === '首版：剋中多扣 ' + T.first.hit + '，被剋多扣 ' + T.first.pen + '。' && mi.line === '近全新：被剋少扣 ' + T.mint.cut + '，剋中少扣 ' + T.mint.pen + '。' && !('sign' in fi) && EN.v8TagInfo(base.d, K8, 'gold') === null,
+          'v8TagInfo 首版／近全新：數字照快照代入；不認得的籤＝null', { fi, mi });
+        const r = base.r, j0 = J(r), rd = cl(r); delete rd.duel;
+        ok(EN.v8SignState(rd, K8) === 'on' && EN.v8SignState(rd, K8, { apex: false }) === 'on' && EN.v8SignState(rd, noEnc(K8)) === 'none' && EN.v8SignState(r, K8) === EN.v8SignState(r.duel, K8) && J(r) === j0 && J(EN.v8SignState(null, K8)) === '"none"',
+          'v8SignState（run）：不在對決＝照開打會怎麼建（出貨王牌有翻面＝on；翻面關掉＝none）；run.duel 在＝照那一場；不改 run'); }
+    } }
+
   // ---- 王牌不帶籤；tagSet 的錯誤碼；換掉（from）；tagSync／換派 ----
   { const r = newR('v8-ace'), aceId = EN.apexAceId(r, K8), z = cl(r); z.bag.push(aceId);
     eq([EN.tagSet(z, K8, aceId, 'first').error, EN.tagSet(r, K8, r.bag[0], 'gold').error, EN.tagSet(r, K8, 'no-such', 'first').error, EN.tagSet(newR('v8-ace', { v8: 'blind' }), K8, r.bag[0], 'first').error],
@@ -9754,7 +9806,8 @@ section('61 v8 唱片籤／盲選／整新（SPEC §1、§2、§3、§5、§8；
       for (const pos of [2, 3, 5, 6, 9, 11, 16]) {
         const rng0 = r.rng; EN.jumpTo(r, K8, pos); const B = r.shop.blind, c = K8.cards[B.id], v = EN.blindView(r, K8); n++;
         const st = ATTRS.map(a => EN.star(c, a)), top = EN.topAttr(c), dec = c.year - c.year % 10, decS = dec >= 1950 && dec < 2000 ? String(dec % 100) : String(dec);
-        if (v.words.length === 3 && v.words[0] === U.blindDec.replace('{n}', decS) && v.words[1] === K8.bins[c.bin].zh && v.words[2] === Z[top] && v.bin === c.bin && v.attr === top && v.decade === dec && v.price === V.blind.price && B.pos === pos) okW++;
+        const W = EN.v8BinWord(K8, c);   // v8.1 R3：第二個詞＝曲風那一箱（策展箱的卡改寫它的曲風箱；下面「抽 2,000 包」那格驗）
+        if (W && v.words.length === 3 && v.words[0] === U.blindDec.replace('{n}', decS) && v.words[1] === W.zh && v.words[2] === Z[top] && v.bin === W.bin && v.binZh === W.zh && v.attr === top && v.decade === dec && v.price === V.blind.price && B.pos === pos) okW++;
         const SH = r.shop, shelf = [].concat(...Object.values(SH.bins).filter(Array.isArray), SH.bargain || []);
         if (!c.tier && !r.bag.includes(B.id) && !shelf.includes(B.id) && c.bin !== 'new' && st.filter(x => x === Math.max(...st)).length === 1 && EN.power(c) >= EN.wcTh(K8, pos, 'good', r.tier) && !EN.tagAce(r, K8, B.id)) okPool++;
         if (!('id' in v) && !('tag' in v) && v.bought === false && v.can === (r.money >= V.blind.price) && v.why === (v.can ? null : 'noMoney')) okHide++;
@@ -9762,7 +9815,7 @@ section('61 v8 唱片籤／盲選／整新（SPEC §1、§2、§3、§5、§8；
         if (J(again) === J(B) && J(r2.shop.blind) === J(B)) okHash++;
       }
     }
-    ok(okW === n, '三個詞＝那張的真資料：年代（1950–90 年代寫兩位）、原本那一箱的中文全名、最高那一色；價錢＝C.v8.blind.price', { n, okW });
+    ok(okW === n, '三個詞＝那張的真資料：年代（1950–90 年代寫兩位）、曲風那一箱的中文全名（v8BinWord）、最高那一色；價錢＝C.v8.blind.price', { n, okW });
     ok(okPool === n, '內容：好貨那一階、不重複包包與架上／特價箱、不是王牌、原本那一箱不是新進、最高那一色唯一', { n, okPool });
     ok(okHide === n && okHash === n, '拆開前 blindView 不給 id／tag；同一個種子同一位＝同一包（hash 定）', { n, okHide, okHash });
     // 自然走到第 2 位買下拆開
@@ -9784,6 +9837,36 @@ section('61 v8 唱片籤／盲選／整新（SPEC §1、§2、§3、§5、§8；
     let tg = 0, all = 0; for (let s = 0; s < 40; s++) { const q = newR('v8-blind-p-' + s); for (const pos of [2, 3, 4]) { EN.jumpTo(q, K8, pos); all++; if (q.shop.blind.tag) tg++; } }
     ok(tg > all * 0.3 && tg < all * 0.7, '盲選帶籤約 p＝0.5', { tg, all });
     const rb = newR('v8-blind-nt', { v8: 'blind' }); EN.jumpTo(rb, K8, 3); ok(rb.shop.blind && !('tag' in rb.shop.blind), 'tag 沒開：盲選照樣有、但不帶籤'); }
+
+  // ---- v8.1 R3（MAIN 第二輪；NOTES-E3）：盲選第二個詞永遠不是策展箱（新進、店長推薦、店長推薦精選）。原本在曲風箱＝照寫那一箱；策展箱的卡＝改寫它的曲風箱
+  //      （地區台灣＝台灣、否則曲風 genres／子曲風 subs 對得上那一箱的 rule）；找不到箱子＝「流行」（ui.blindPop）；拆開前仍不給 id ----
+  { const GEN = ['jazz', 'tw', 'rock', 'elec', 'soul', 'hiphop', 'citypop', 'classical', 'world', 'folk', 'indierock', 'indiepop', 'blues'].filter(b => K8.bins[b]), CUR = Object.keys(K8.bins).filter(b => !GEN.includes(b));
+    const curZh = new Set(CUR.map(b => K8.bins[b].zh)), gk = g => g === 'electronic' ? 'elec' : g;
+    const fits = (c, b) => { const R = K8.bins[b].rule || {}; if (R.sub) return (c.subs || []).some(x => R.sub.some(w => x === w || x.startsWith(w + '/'))); if (R.cat === 'tw') return c.region === 'tw'; return c.region !== 'tw' && (c.genres || []).map(gk).includes(R.cat) || (c.genres || []).slice(1).map(gk).includes(R.cat); };
+    ok(CUR.length >= 3 && ['new', 'picks', 'feature'].every(b => CUR.includes(b)) && GEN.length === 13, '箱子分兩種：曲風箱 13 個、策展箱（新進、店長推薦、店長推薦精選）', { CUR });
+    let n = 0, never = 0, hide = 0, own = 0, fromCur = 0, fitN = 0, pop = 0, wsame = 0; const bads = [], kinds = {};
+    for (let s = 0; s < 200 && n < 2000; s++) {
+      const r = newR('v8-bw-' + s);
+      for (let pos = 2; pos <= 21 && n < 2000; pos++) {
+        EN.jumpTo(r, K8, pos); const v = EN.blindView(r, K8); if (!v) continue; n++;
+        const c = K8.cards[r.shop.blind.id], w = v.words[1];
+        if (!curZh.has(w) && !CUR.includes(v.bin) && w) never++; else if (bads.length < 3) bads.push({ id: c.id, bin: c.bin, w, vb: v.bin });
+        if (!('id' in v) && !('tag' in v) && v.binZh === w) hide++;
+        if (GEN.includes(c.bin)) { if (w === K8.bins[c.bin].zh && v.bin === c.bin) own++; continue; }
+        fromCur++; kinds[c.bin + '>' + w] = (kinds[c.bin + '>' + w] | 0) + 1;
+        if (v.bin && GEN.includes(v.bin) && w === K8.bins[v.bin].zh && fits(c, v.bin)) fitN++;
+        else if (v.bin === null && w === K8.v8.ui.blindPop && (c.genres || []).includes('pop') && c.region !== 'tw') pop++;
+        if (J(EN.v8BinWord(K8, c)) === J({ bin: v.bin, zh: w })) wsame++;
+      }
+    }
+    ok(n === 2000 && never === n && hide === n, '抽 2,000 包：第二個詞永遠不是策展箱（也不給策展箱的 bin）；拆開前不給 id／tag', { n, never, hide, bads });
+    ok(own + fromCur === n && fromCur > 300 && fitN + pop === fromCur && wsame === fromCur, '原本在曲風箱的照寫那一箱；原本在策展箱的改寫它的曲風箱（對得上地區／曲風）或「流行」', { n, own, fromCur, fitN, pop, kinds });
+    // 單張：照順序（原本那一箱 → 子曲風箱 → 地區台灣／第一個曲風 → 其他曲風 → 流行 → null）
+    const bw = c => J(EN.v8BinWord(K8, c));
+    eq([bw({ bin: 'jazz', genres: ['rock'], region: 'xx' }), bw({ bin: 'picks', genres: ['rock'], region: 'xx', subs: ['rock/indie-alt/indie-rock'] }), bw({ bin: 'feature', genres: ['rock'], region: 'tw' }),
+      bw({ bin: 'feature', genres: ['electronic', 'rock'], region: 'xx' }), bw({ bin: 'picks', genres: ['pop', 'soul'], region: 'xx' }), bw({ bin: 'picks', genres: ['pop'], region: 'jp' }), bw({ bin: 'new', genres: [], region: 'xx' }), bw(null)],
+      [J({ bin: 'jazz', zh: K8.bins.jazz.zh }), J({ bin: 'indierock', zh: K8.bins.indierock.zh }), J({ bin: 'tw', zh: K8.bins.tw.zh }), J({ bin: 'elec', zh: K8.bins.elec.zh }), J({ bin: 'soul', zh: K8.bins.soul.zh }), J({ bin: null, zh: '流行' }), 'null', 'null'],
+      'v8BinWord：原本那一箱 → 子曲風箱 → 地區台灣／第一個曲風 → 其他曲風 → 「流行」 → null'); }
 
   // ---- 唱片醫生整新：包包一張變近全新、一次市集最多 1 張、沿用重壓的價、算醫生的一個動作；錯誤碼；v8 關＝沒有這個動作 ----
   { const toStall8 = (r, K, pos) => { for (let g = 0; g < 900 && !r.over; g++) { const st = EN.nextStep(r); if (st === 'stall' && r.pos >= pos) return r; if (!step(r, K)) break; } return r; };
@@ -9810,6 +9893,40 @@ section('61 v8 唱片籤／盲選／整新（SPEC §1、§2、§3、§5、§8；
       ok(!r.pending.cur || (r.pending.cur.n === n0 + 1 && r.pending.cur.mintN === 1 && !r.pending.cur.mint.includes(id)), '整新算醫生的一個動作（n＋1）；還開著的話 mintN 1、那張不再列');
       const ro = toStall8(newR('v8-doc', { v8: false }), K8, 6); force(ro, 'doctor'); ro.money = 99999; enter(ro, K8, 'doctor');
       ok(!('mint' in ro.pending.cur) && !('mintN' in ro.pending.cur) && act(ro, K8, 'mint', { cardId: ro.bag[0] }).error === 'badAct', 'v8 關：醫生沒有整新（貨沒有 mint 鍵、act mint＝badAct）');
+      ok(EN.mintQuote(ro, K8, ro.bag[0]).error === 'badAct' && !EN.mintCan(ro, ro.pending.cur), 'v8 關：mintQuote badAct、mintCan false');
+
+      // ---- v8.1 R1（MAIN 第二輪；NOTES-E3「給 U4」）：整新的候選＝包包裡非王牌、非近全新；mintQuote 先問（from）、跟 act 同一套錯誤碼、不改 run；
+      //      mintCan＝整新那顆鈕亮不亮；doctorCan 只在「錢夠而且有候選」時把整新算進去（錢不夠或沒候選＝洗／壓完照舊自動收攤，不停在全部灰鈕那頁） ----
+      const b0r = toStall8(newR('v8-doc'), K8, 6); force(b0r, 'doctor');
+      const ace = EN.apexAceId(b0r, K8), plain = b0r.bag.filter(x => !EN.tagAce(b0r, K8, x));
+      const prepD = (money, f) => { const z = cl(b0r); z.money = money; z.lineupFresh = []; z.wear = {}; z.tag = {}; if (f) f(z); ok(enter(z, K8, 'doctor').ok, '進唱片醫生（R1）'); return z; };
+      { const z = prepD(99999, q => { EN.tagSet(q, K8, plain[0], 'first'); EN.tagSet(q, K8, plain[1], 'sign'); EN.tagSet(q, K8, plain[2], 'mint'); }), cur = z.pending.cur;
+        eq(cur.mint.slice().sort(), z.bag.filter((x, k, A) => A.indexOf(x) === k && !EN.tagAce(z, K8, x) && EN.tagOf(z, x) !== 'mint').sort(), '候選＝包包裡非王牌、非近全新（有首版／簽名的也列：換掉要先問）');
+        const j0 = J(z), q = id => EN.mintQuote(z, K8, id);
+        eq([q(plain[3]), q(plain[0]), q(plain[1])], [{ ok: true, id: plain[3], from: null, price: V.doc.price }, { ok: true, id: plain[0], from: 'first', price: V.doc.price }, { ok: true, id: plain[1], from: 'sign', price: V.doc.price }],
+          'mintQuote：沒籤＝from null；首版／簽名＝from（畫面先問「換掉…？」）；price＝重壓的價');
+        const w = cl(z); w.bag.push(ace);
+        eq([q(plain[2]).error, q('no-such').error, EN.mintQuote(w, K8, ace).error], ['minted', 'notInBag', 'ace'], 'mintQuote 錯誤：已經近全新 minted、不在包包 notInBag、王牌 ace');
+        { const y = cl(z); y.money = 0; const m = cl(z); m.pending.cur.mintN = m.pending.cur.mintMax; const n = cl(z); n.pending.cur.n = n.pending.cur.max;
+          eq([EN.mintQuote(y, K8, plain[3]).error, EN.mintQuote(m, K8, plain[3]).error, EN.mintQuote(n, K8, plain[3]).error, EN.mintCan(y, y.pending.cur), EN.mintCan(m, m.pending.cur), EN.mintCan(n, n.pending.cur), EN.mintCan(z, cur)],
+            ['money', 'mintMax', 'doctorMax', false, false, false, true], 'mintQuote 錯誤 money／mintMax／doctorMax；mintCan 錢不夠／額度用完／醫生動作用完＝false，其他 true'); }
+        ok(J(z) === j0, 'mintQuote／mintCan 不改 run');
+        let same = 0, all = 0;
+        for (const id of z.bag.concat(['no-such'])) { const x = cl(z), a = EN.choose(x, K8, { type: 'stallAct', act: 'mint', cardId: id }), b = EN.mintQuote(z, K8, id); all++; if (a.ok === b.ok && (a.ok ? a.effects.find(e => 'mint' in e).from === b.from : a.error === b.error)) same++; }
+        { const y = cl(z); y.money = 0; all++; if (EN.mintQuote(y, K8, plain[3]).error === EN.choose(cl(y), K8, { type: 'stallAct', act: 'mint', cardId: plain[3] }).error) same++; }
+        ok(same === all, 'mintQuote 跟 choose stallAct mint 一致（成不成、from、錯誤碼）', { same, all }); }
+      // doctorCan：洗完之後還留不留在攤上（p.cur 還在＝STAY；null＝自動收攤）
+      { const z0 = prepD(0, q => { q.wear = { [plain[0]]: { n: 1, g: 0 } }; }), W0 = z0.pending.cur.wash | 0, P0 = V.doc.price;
+        if (ok(z0.pending.cur.worn.includes(plain[0]) && z0.pending.cur.fresh.length === 0, '醫生攤：清潔墊上有那張聽膩的、沒有新到的（R1 的局面）', z0.pending.cur)) {
+          const washThen = (money, f) => { const z = prepD(money, q => { q.wear = { [plain[0]]: { n: 1, g: 0 } }; if (f) f(q); }); const x = act(z, K8, 'wash', { cardId: plain[0] }); return { ok: x.ok, stay: !!z.pending.cur, z }; };
+          const A = washThen(W0 + P0), B = washThen(W0 + P0 - 1), Cc = washThen(99999, q => { for (const id of plain) EN.tagSet(q, K8, id, 'mint'); });
+          ok(A.ok && A.stay && EN.mintCan(A.z, A.z.pending.cur) && EN.doctorCan(A.z, A.z.pending.cur), '洗完：錢夠整新、有候選＝留在攤上（整新那顆亮）', { A: A.stay });
+          ok(B.ok && !B.stay, '洗完：錢不夠整新＝照舊自動收攤（不停在全部灰鈕那頁）', { B: B.stay });
+          ok(Cc.ok && !Cc.stay, '洗完：沒有能整新的（包包全是近全新／王牌）＝照舊自動收攤', { C: Cc.stay });
+          const D = prepD(99999, q => { q.wear = { [plain[0]]: { n: 1, g: 0 } }; }), d1 = act(D, K8, 'mint', { cardId: plain[1] }), stay1 = !!D.pending.cur, d2 = act(D, K8, 'wash', { cardId: plain[0] });
+          ok(d1.ok && stay1 && d2.ok && !D.pending.cur, '先整新：還能洗＝留著；再洗（醫生兩個動作用完）＝收攤', { d1: d1.ok, stay1, d2: d2.ok });
+          const E1 = prepD(99999), e1 = act(E1, K8, 'mint', { cardId: plain[1] });
+          ok(e1.ok && !E1.pending.cur, '只有整新可做：整新完（這一攤額度用完）＝收攤'); } }
     } }
 
   // ---- 讀檔修補（fixWaveC）：領獎那列的籤、包包的籤，不在卡池／不在那一列的拿掉 ----
@@ -10106,6 +10223,27 @@ section('63 v8 策略（SPEC §6 的精神；engine 的 v8 策略段；施工筆
     }
     EN._v8Pol.signV = sv0;
     ok(n >= 8 && diff > 0, '簽名：翻面還在等的時候，會讀的把「簽名剋中＝翻面」算進期望值（signV 0 對照有些手出的不一樣）', { n, diff }); }
+
+  // ---- v8.1 R5（NOTES-E3）：簽名估值跟著一般化：翻面條件是連剋兩手／同色比贏／聲望低也算（不再只看 caught）；王牌已經翻過（done）＝不算 ----
+  { const sv0 = EN._v8Pol.signV, W4 = ['caught', 'combo2', 'sameWin', 'lowhp'], n = {}, diff = {}; let dn = 0, ddiff = 0;
+    for (const W of W4) { n[W] = 0; diff[W] = 0; }
+    for (let s = 0; s < (QUICK ? 8 : 24); s++) {
+      const r = newR('v8-pol-sign-' + s); toFight(r, K8);
+      r.bag.filter(id => !EN.tagAce(r, K8, id)).forEach((id, i) => { if (i % 2 === 0) EN.tagSet(r, K8, id, 'sign'); });
+      const d0 = EN.startFight(r, K8, {}).duel; if (!d0.p.enc) continue;
+      for (const W of W4.concat(['done'])) {
+        const d = EN.clone(d0), Q = d.p.enc; Q.when = W === 'done' ? 'caught' : W; Q.state = W === 'done' ? 'done' : 'wait'; Q.from = 0; Q.start = 0; d.p.encPrev = null; d.p.hp = d.p.max;
+        for (let g = 0; g < 5 && !d.over; g++) {
+          EN._v8Pol.signV = 0; const a0 = EN.policies.v7readerH(EN.clone(d), null, {}, K8);
+          EN._v8Pol.signV = sv0; const a1 = EN.policies.v7readerH(EN.clone(d), null, {}, K8);
+          if (W === 'done') { dn++; if (J(a0) !== J(a1)) ddiff++; } else { n[W]++; if (J(a0) !== J(a1)) diff[W]++; }
+          EN.resolveTurn(d, a1);
+        }
+      }
+    }
+    EN._v8Pol.signV = sv0;
+    ok(W4.every(W => n[W] >= 8 && diff[W] > 0), '簽名估值：四種翻面條件（看穿／連剋兩手／同色比贏／聲望低）在等的時候都算進期望值', { n, diff });
+    ok(dn >= 8 && ddiff === 0, '簽名估值：王牌已經翻過（done）＝不算（signV 0 對照每一手都一樣）', { dn, ddiff }); }
 
   // ---- 出貨的數字（第 2 棒照 §7 調過；dev/v8/build/TUNING.md）：保底那張固定近全新、保底以外第 6 位起才擲、盲選第 6 位起、委託第 8、9 位之間起、近全新 3／2 ----
   { ok(V.loot.from === 6 && V.loot.firstK === 'mint' && V.blind.from === 2 && V.ask.from === 3 && V.tag.mint.cut === 3 && V.tag.mint.pen === 2 && J(V.tag.w) === J({ first: 3, mint: 5, sign: 2 }), '出貨數字＝TUNING.md 第 2 輪定案＋§3 主線挪回（盲選第 2 位、委託第 3 位起）');

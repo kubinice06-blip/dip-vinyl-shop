@@ -705,6 +705,12 @@ body.stage-wait .lb-panel.title .lb-btn{pointer-events:none;opacity:.55;}   /* �
 .lb-recs .rc .pt{margin:2px 0 0;font-size:12px;color:#333;line-height:1.45;}
 .lb-bagline .money{flex:none;font:700 13px 'Space Mono',monospace;padding:0 6px 0 4px;color:var(--ink);}
 .lb-sheet.one.notitle .lb-one{margin-top:4px;}
+/* 一張唱片攤開那塊的鈕（序章掉的那張「收進包包／不用了」、藏家送的「收進唱片櫃」）。v8.1 R8（dev/v8/build/NOTES-U3.md）查到：.btns 從匯入起就沒有排版規則，
+   .lb-btn 是 inline-flex、照字寬排＝兩顆鈕擠在左半邊（v8 之前就這樣）。改成整列平分、跟上面那塊隔一點 */
+.lb-sheet.one .btns{display:flex;gap:8px;margin-top:12px;flex:none;}
+.lb-sheet.one .btns .lb-btn{flex:1 1 0;min-width:0;}
+/* v8.1 驗證（VERIFY2 B7）：375×548 藏家送牌那塊（解鎖那行＋唱片＋鈕）上面那 12px 讓面板多出 3px 要捲（e2e-unlock #3 sc 3）；矮螢幕隔 6px */
+@media (max-height:600px){ .lb-sheet.one .btns{margin-top:6px;} }
 /* 高螢幕（430×932 這類，V03）：店景已經整面寬、不能再大，對白框不再撐滿剩下的高（一兩行字配 360px 黑框）——
    框照內容長（至少約 4 行）、字大一號，包包那條緊接在下面；來客的錢／包包那條也緊接在名單下面 */
 @media (min-height:800px){
@@ -1098,6 +1104,8 @@ body.lb-tune-open{overflow:hidden;}
 .ds-anc .cw-askmk{position:absolute;right:-11px;top:-19px;width:13px;height:15px;box-sizing:border-box;background:#d6303c;border:1px solid #3a2a12;border-radius:3px;pointer-events:none;}
 .ds-anc .cw-askmk::before{content:"";position:absolute;left:4px;top:2px;width:3px;height:9px;background:linear-gradient(#fff 0,#fff 5px,transparent 5px,transparent 7px,#fff 7px,#fff 9px);}
 .ds-anc .cw-askmk::after{content:"";position:absolute;left:3px;bottom:-4px;width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #3a2a12;}
+/* v8.1 R6（dev/v8/build/MAIN.md 第二輪；NOTES-U4）：掛著「！」的那個錨點浮到泡泡（.ds-say z 5–7）上面：老闆那句「熟客有事找你，點他看看。」不會蓋住要點的那個記號（375 寬實測會疊） */
+.ds-anc.cw-askon{z-index:8;}
 /* v8 委託（第 4 棒畫面二；dev/v8/SPEC.md §6-4）：來客畫面「下一位」上面那條細條＋點了之後的小泡泡（每段等點，點外面收） */
 .lb-night .v8askw{position:relative;margin:-2px 0 6px;}
 .lb-night .v8ask{display:flex;align-items:center;gap:6px;width:100%;min-height:28px;padding:3px 8px 3px 5px;border:1px solid var(--ink,#111);background:#fff;font:700 12px/1.25 var(--zh);color:var(--ink,#111);text-align:left;letter-spacing:.03em;cursor:pointer;}

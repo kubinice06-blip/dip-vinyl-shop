@@ -21,6 +21,8 @@
 //   skip(), abort(), active(), fastForward()
 //   hintHook(id, targets)   // ＝DipLabDuel hooks.hint：一次性老闆小提示；教學進行中不出、不記
 //   firstTime(id, targets, o?)  // 同一條佇列；另有 'night'（C.shopLines.nightIntro 四句，壓暗 40%、點一下換句）；o.keep＝泡泡要避開的目標（例 'shop:deck'）
+//                               //   o.soft＝coachTips 的 id 也走這條（對決外）；o.bubble＝泡泡放上面／下面；o.hold＝真的等點（READ_MS 內的點擊不算、它還在時點不到底下的東西；v8.1 R2）
+//   softOn(id)              // 這一則還在畫面上或排著隊
 //   dismissSoft(), step(def), replayDuel(C, tier, seed?, {bargain?}), learned(), learnedIds(), settled(), debug()
 // };
 // gate action（duel.js 送進來）：{kind:'card',i,attr,id}（點一張封面＝在那張打開）
@@ -1168,15 +1170,39 @@
     var lines = (id === 'night' || id === 'map' || id === 'h_map') ? ((SL.nightIntro || SL.mapIntro || []).slice()) : (C.hints && C.hints[id] ? [C.hints[id]] : soft && C.coachTips && C.coachTips[id] ? [C.coachTips[id]] : []);
     if (!lines.length) return;
     if (S.softQ.some(function (x) { return x.id === id; }) || (S.soft && S.soft.id === id)) return;
-    S.softQ.push({ id: id, targets: (targets || []).slice(), lines: lines, keep: o && o.keep ? [].concat(o.keep) : null, bubble: o && o.bubble ? String(o.bubble) : null });   // o.bubble：泡泡放哪（'above'｜'below'；沒給＝auto）
+    S.softQ.push({ id: id, targets: (targets || []).slice(), lines: lines, keep: o && o.keep ? [].concat(o.keep) : null, bubble: o && o.bubble ? String(o.bubble) : null,   // o.bubble：泡泡放哪（'above'｜'below'；沒給＝auto）
+      hold: !!(o && o.hold) });   // v8.1 R2（NOTES-U3）：o.hold＝真的等點：出現後 READ_MS 內的點擊不算；它還在時（含點掉它的那一下）點到底下的東西都不算（戰利品列：先點掉提示才收得走那張）
     setTimeout(pumpSoft, 0);
   }
+  // 這一則（id）還在畫面上或排著隊（戰利品列：老闆第一次那句排在唱片籤小提示之後）
+  function softOn(id) { return !!((S.soft && S.soft.id === id) || S.softQ.some(function (x) { return x.id === id; })); }
   function pumpSoft() {
     if (S.soft || !S.softQ.length || S.lesson) return;
     var h = S.softQ.shift();
-    var cur = { id: h.id, kind: 'other', lines: h.lines, k: 0, targets: h.targets, keep: h.keep, bubble: h.bubble };
+    var cur = { id: h.id, kind: 'other', lines: h.lines, k: 0, targets: h.targets, keep: h.keep, bubble: h.bubble, hold: !!h.hold };
     S.soft = cur;
+    if (cur.hold) holdClicks(cur);
     showSoft(cur);
+  }
+  // v8.1 R2（o.hold）：真人的點擊（isTrusted；自動玩、測試的 el.click() 不管）在這一則還在時一律吃掉，點掉它的那一下也吃掉（那一下不收牌、不開唱片資訊）；
+  //   鍵盤（Enter、空白鍵、Esc）跟點一下一樣：READ_MS 之後才收、收的那一下帶出來的 click 也吃掉
+  function holdClicks(cur) {
+    var eat = function (e) {
+      if (!e || !e.isTrusted) return;
+      if (S.soft === cur || now() < (cur.eatTill || 0)) { e.stopImmediatePropagation(); e.preventDefault(); if (S.soft !== cur) cur.eatTill = 0; }
+    };
+    var key = function (e) {
+      if (S.soft !== cur || !e || !/^(Enter| |Spacebar|Escape|Esc)$/.test(e.key)) return;
+      if (now() - cur.lineAt < READ_MS) return;
+      cur.eatTill = now() + 800;
+      dismissSoft('away');
+    };
+    W.addEventListener('click', eat, true);
+    document.addEventListener('keydown', key, true);
+    cur.unhold = function () {
+      document.removeEventListener('keydown', key, true);
+      setTimeout(function () { W.removeEventListener('click', eat, true); }, 900);   // 點掉它的那一下：click 跟在 pointerdown 後面才來
+    };
   }
   function showSoft(cur) {
     setShow({ mode: 'soft', targets: cur.targets, text: cur.lines[cur.k], point: null, bubble: cur.bubble || 'auto', keep: cur.keep || undefined });
@@ -1185,8 +1211,11 @@
     var t0 = cur.lineAt;
     var h = function (e) {
       if (e && e.timeStamp && e.timeStamp < t0 - 1) return;     // 叫出這則的那一下不算
+      // v8.1 R2（o.hold）：出現後 READ_MS 內的點擊不算（?fast=1 手快點牌那一下不會把它收掉、記成看過）；那一下帶出來的 click 由 holdClicks 吃掉
+      if (cur.hold && S.soft === cur && now() - cur.lineAt < READ_MS) return;
       document.removeEventListener('pointerdown', h, true);
       if (S.soft !== cur) return;
+      if (cur.hold) cur.eatTill = now() + 800;
       // v6（店主 11-30「我點任何地方都會跳老闆教學」）：只有點老闆的泡泡才換下一句；點別的地方＝整則收掉、算看過（那一下照樣點到底下的東西）
       var bub = S.root && S.root._ && S.root._.bub, onBub = false;
       try { onBub = !!(bub && e && e.target && bub.contains(e.target)); } catch (_) {}
@@ -1202,6 +1231,7 @@
   function dismissSoft(how) {
     var cur = S.soft; if (!cur) return;
     if (cur.off) cur.off();
+    if (cur.unhold) cur.unhold();
     S.soft = null;
     if (how === 'tap' || how === 'away') markSeen(cur.id);
     else if (how === 'ui' && cur.shownAt) { if (S.softCut[cur.id]) markSeen(cur.id); else S.softCut[cur.id] = true; }
@@ -1217,6 +1247,7 @@
     step: step,
     firstTime: firstTime,
     hintHook: function (id, targets) { firstTime(id, targets); return true; },
+    softOn: softOn,
     skip: function () { if (S.lesson) endLesson('skipped'); },
     abort: function () { if (S.lesson) endLesson('aborted'); },
     fastForward: function () {      // 頂欄 ⏩（若有）：說明步直接跳到下一個要操作的步驟

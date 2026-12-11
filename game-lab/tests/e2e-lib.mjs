@@ -208,7 +208,9 @@ export async function seedRun(page, o = {}) {
     if (o.money != null) r.money = o.money;
     // autoNext（11-17 揭曉後停住等點）：種好的存檔照舊自動換手（舊測項照現行時序）；o.autoNext === false＝照真玩家預設停住
     // v6 第 3 段（content C.assist.on）：種好的存檔＝老玩家，挑王牌那段（老闆那句＋挑王牌面板，save.seen.apexPick）也看過了（跟 night 一樣）；要測它的傳 seen: { apexPick: false }
-    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
+    // v8.1 R2（dev/v8/build/NOTES-U3.md）：唱片籤第一次的小提示（tip_v8tag）也算看過——它改成戰利品列帶籤那張翻開就出、真的等點（它還在時收不走那張），
+    //   種好的存檔每一趟第一次戰利品都有一張帶籤；要測它的傳 seen: { tip_v8tag: false }（e2e-v8 U4／U6／U15／U16）。新帳號那幾條（e2e-prologue、e2e-v8 U14）照真的走
+    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: o.tutorialDone !== false, prologueDone: !o.prologue,
       lastAce: o.ace || 'pearl', lastBargain: null };
     [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#1', seen: false }; });
@@ -426,6 +428,26 @@ export async function lootReady(page, ms = 10000) {
     const L = window.DipLabLoot && window.DipLabLoot.state(); return !!L && L.open && L.flipped.every(Boolean) && !L.busy;
   }, null, { timeout: ms }).then(() => true, () => false);
 }
+// v8.1 R2（dev/v8/build/NOTES-U3.md）：戰利品列唱片籤第一次的小提示（tip_v8tag）＝真的等點：出現後 1.2 秒內的點擊不算、它還在時點不到底下的東西。
+//   照真人：出來了看一下（停 1.4 秒）再點泡泡收掉；ms 內沒出＝馬上回 false
+export async function tipAway(page, ms = 1200) {
+  const on = () => page.evaluate(() => { const T = window.DipLabTut; return !!(T && T.softOn && T.softOn('tip_v8tag')); }).catch(() => false);
+  // 這一列沒有帶籤的、或已經看過＝不會出（不白等）
+  const may = await page.evaluate(() => { const L = window.__lab, r = L && L.run, p = r && r.pending; return !!(p && p.tags && Object.keys(p.tags).length && !(L.save.seen || {}).tip_v8tag); }).catch(() => false);
+  if (!may) return false;
+  const t0 = Date.now();
+  while (!(await on())) { if (Date.now() - t0 > ms) return false; await sleep(100); }
+  let b = null;
+  for (let g = 0; g < 30 && !b; g++) {
+    b = await page.evaluate(() => { const t = document.getElementById('tut'), e = t && t.classList.contains('on') && t.querySelector('.tut-bub'); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; });
+    if (!b) await sleep(100);
+  }
+  await sleep(1400);
+  if (b) await page.touchscreen.tap(b.x, b.y);
+  await page.waitForFunction(() => { const T = window.DipLabTut; return !(T && T.softOn && T.softOn('tip_v8tag')); }, null, { timeout: 3000 }).catch(() => {});
+  await sleep(150);
+  return true;
+}
 // 過一張戰利品列／寶箱（打完一位之後呼叫）：等面板 → （戰利品列）等三張翻完、（寶箱）等木箱掀開三張翻完 → 真點
 //   o.take：true＝收第一張（或 o.cardId 那張）；o.relic：true＝改拿第一件配件；都沒給＝「不收（+$400）」
 //   o.until：'night'（預設：升級面板照點第一顆，直到來客／結算；藏家後的攤位不管，交給 clearStall）｜'choice'（點完就回）
@@ -442,6 +464,7 @@ export async function passLoot(page, o = {}) {
       // 翻完才點（收這張翻開才能按；不收一開始就能按，這裡照真玩家等翻完）
       await page.waitForFunction(() => { const L = window.DipLabLoot.state(); return !!L && L.open && L.flipped.every(Boolean) && !L.busy; }, null, { timeout: 10000 }).catch(() => {});
       await sleep(120);
+      await tipAway(page);
     } else await sleep(400);
     const sel = o.take ? (o.cardId ? `.lb-sheet.reward [data-pick="${o.cardId.replace(/"/g, '\\"')}"]` : '.lb-sheet.reward [data-pick]')
       : o.relic ? '.lb-sheet.reward [data-r]' : '.lb-sheet.reward [data-a=skip]';

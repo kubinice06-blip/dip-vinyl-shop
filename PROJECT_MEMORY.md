@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-11｜dip-vinyl-shop｜game-lab v8.1：v8 做出來的東西玩家真的看得到、做得到（主線裁定 R1–R8；預覽分支 `claude/v7-fun`，還沒合正式站）
+
+- 裁定全文 `game-lab/dev/v8/build/MAIN.md`「第二輪」。工作流三棒建造（引擎 E3 → 店內 U4；戰利品 U3 並行）＋獨立驗證＋程式審查，筆記 `dev/v8/build/NOTES-{E3,U3,U4}.md`、`VERIFY2.md`、`TUNING.md §4`。
+- **R1 唱片醫生「整新」有畫面了**：清潔墊上方那一列接上包包裡能整新的、第三顆鈕「整新（$2,000）」、換掉首版／簽名先問、整新完吐司帶效果句；沒錢／沒候選＝灰鈕照舊自動收攤。
+- **R2 第一次唱片籤小提示**在戰利品列帶籤那張翻開當下出、真的等點（1.2 秒內的點擊不算，?fast=1 也一樣）；老闆那句排在後面。**R7** 帶籤那張最後翻、多停、籤 pop、星數下面一行效果；翻完 300 ms 內點封面不開資訊。**R8** 這場紀錄接小籤與簽名那句；序章戰利品兩顆鈕不再擠左邊（`.lb-sheet.one .btns`，矮螢幕收 margin）。
+- **R3 盲選箱子詞**不再出「店長推薦（精選）」：改寫那張的曲風箱（找不到＝「流行」）。**R5 簽名**剋中＝王牌翻面條件直接成立一次（四種條件都吃），唱片資訊那行照狀態寫（會翻／這場翻過／不會翻）。**R4／R6** 客人等點那句 1.5 秒後不擋老闆第一次那句；熟客「！」浮在老闆泡泡上層。
+- 程式審查（`scratchpad v8/rev2/BUGS.md`）：沒有高嚴重度；中 2 件（唱片資訊簽名那行沒接引擎、序章鈕規則讓藏家送牌那塊 375×548 捲 3px）驗證棒已修。剩低 4 件＋驗證設計疑問排進下一輪：簽名沒翻面也寫「算你看穿」、醫生預設那張三顆全灰、v8SignState 沒算上一場留下來的翻面、`stalls.js` 區域變數蓋掉 ms()。戰利品 300 ms 防誤點與序章鈕排版在 v8 關也生效（純防誤點／舊排版錯），記成例外。
+- 主要檔案：`game-lab/{engine.js,content.js,sim.mjs,ui.js,loot.js,loot.css,recap.js,stalls.js,stalls.css,crowd.js,tutorial.js,duel.css,style.css,index.html}`（`?v=` 124 → 125）、`test/engine.test.mjs`、`tools/check-content.mjs`、`tests/{e2e-lib,e2e-v8}.mjs`（U15–U24）、`dev/v8/build/rulers.mjs`。
+- 驗證（驗證棒修完後）：engine.test 3,078,420／0、tutorial.test 509,837／0、check-content、check-covers、lint-copy、T8 過；e2e 27 支一支一支跑 1,377／1,379，兩格＝crowd LC4 負載偶發（單跑過）＋unlock #3（真錯，已修，12／12）；e2e-v8 四尺寸 120／120、e2e.spec 82、e2e-prologue 四尺寸各 58。量尺 W1 −0.5、W2 +3.1、W4 1.07／1.91、W5 20.0%（跟 §3 相同）。主線收件：check-content、node --check、e2e-fb1 390×664 13／13。
+
 ### 2026-12-11｜dip-vinyl-shop｜game-lab v8 第 4 棒收尾＋第 5 棒獨立驗證交件（預覽分支 `claude/v7-fun`，還沒合正式站）
 
 - 第 4 棒收尾：e2e-v8／e2e-crowd 配合盲選第 2 位、委託第 3 位起；U13（?v8=0 逐像素比）改拿「HEAD 往回第一個沒有 C.v8 的提交」當基準；牛皮紙小包手寫詞字寬判斷改跳脫碼範圍（同義）。

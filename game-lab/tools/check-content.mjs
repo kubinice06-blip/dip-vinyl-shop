@@ -1934,12 +1934,17 @@ export function v7Problems(C, E) {
 //   ask {from ≥1, perRound 1（一輪一件）, by {熟客 id: 籤}}（by 的鍵要是 C.regulars 的熟客、值是三種籤之一；ask 打開時每位熟客都要有）；
 //   doc {mint 布林, max 1–3, price＝C.waveC.stall.fair.doctor.press（沿用重壓的價、不新增價格）}；
 //   ui：tag 三種籤名 2–3 字、fx 三句效果（代入數字後 ≤14 字、數字要跟 tag 對得上）、提示句 ≤20 字、其他字 ≤30 字；
+//     v8.1（NOTES-E3）：signNone／signDone（簽名那一行的另外兩種，engine v8TagInfo）≤14 字、不准寫數字；fx.sign 不准再寫「算看穿」（R5：四種翻面條件都吃）；
 //     委託（ask 打開時一定要有）：共用字 askMore／askBar（{dec}{bin}）／askGive／askKeep／askPick（{tag}）／askSwap（{from}{tag}）／askDone（{album}{tag}）／ownerAsk 的空格對得上；
 //     askBy 每位熟客七句 open／hint（{dec}{bin}）／ini（{ini}）／got（可 {name}）／thanks（{tag}）／kept／lapse，字數不算 {x}；
 //   engine：v8Of 照 on／rules（總開關關掉的拷貝＝null；沒指定＝rules 開著的那幾條；'all'＝每條都在、每一節都帶到；false＝null）
 // ================================================================================================
-const V8_UI = { chip: 30, signLine: 14, tipTag: 20, infoLine: 30, blind: 6, blindBuy: 8, blindDec: 10, ownerBlind: 30, docMint: 6, docMintSub: 14,
-  askMore: 8, askBar: 20, askGive: 8, askKeep: 8, askPick: 14, askSwap: 24, askSwapGo: 8, askDone: 24, ownerAsk: 20 };
+const V8_UI = { chip: 30, signLine: 14, signNone: 14, signDone: 14, tipTag: 20, infoLine: 30, blind: 6, blindBuy: 8, blindDec: 10, blindPop: 6, ownerBlind: 30, docMint: 6, docMintSub: 14,
+  askMore: 8, askBar: 20, askGive: 8, askKeep: 8, askPick: 14, askSwap: 24, askSwapGo: 8, askDone: 24, ownerAsk: 20,
+  docMintBtn: 10, docMintHas: 14, docMintAce: 14, docMintMax: 14, docMinted: 14, docMintDone: 30 };   // v8.1 R1 唱片醫生整新（NOTES-U4）：鈕、灰的原因三種、面板那行、吐司
+// v8.1 R1（NOTES-U4）：整新那幾句一定要帶的空格／准用的空格（stalls.js doctorBody／mkEffects 代入）
+const V8_DOC_HOLES = { docMintBtn: { need: ['n'], may: [] }, docMintSub: { need: [], may: ['tag'] }, docMintHas: { need: [], may: ['tag'] }, docMintAce: { need: [], may: [] },
+  docMintMax: { need: ['n'], may: [] }, docMinted: { need: [], may: ['tag'] }, docMintDone: { need: ['album', 'fx'], may: ['tag'] } };
 // 委託（第 2 棒；NOTES-E2）：共用字一定要帶的空格、准用的空格；每位熟客自己的講法 askBy[熟客 id] 七句（字數不算 {x}；每句准用的空格、一定要帶的空格）
 const V8_UI_HOLES = { askBar: { need: ['dec', 'bin'] }, askPick: { need: ['tag'] }, askSwap: { need: ['from', 'tag'] }, askSwapGo: { need: ['tag'] }, askDone: { need: ['album', 'tag'] },
   askMore: { need: [] }, askGive: { need: [] }, askKeep: { need: [] }, ownerAsk: { need: [] } };
@@ -2025,8 +2030,18 @@ export function v8Problems(C, E) {
       }
     }
     for (const k of Object.keys(V8_UI)) if (U[k] !== undefined) ok(typeof U[k] === 'string' && U[k] && len(U[k]) <= V8_UI[k], 'v8.ui.' + k + ' 要是 ≤' + V8_UI[k] + ' 字的字串：' + U[k]);
+    for (const k of ['signNone', 'signDone']) if (typeof U[k] === 'string') ok(!/\d|\{/.test(U[k]), 'v8.ui.' + k + '：不准有數字或 {樣板}（engine v8TagInfo 不代入）：' + U[k]);
+    if (obj(U.fx) && typeof U.fx.sign === 'string') ok(!/看穿/.test(U.fx.sign), 'v8.ui.fx.sign：v8.1 R5 簽名剋中＝四種翻面條件都直接成立，不准再寫「看穿」：' + U.fx.sign);
     for (const k of ['chip', 'signLine', 'infoLine', 'blind', 'blindBuy', 'blindDec', 'docMint', 'docMintSub', 'tipTag', 'ownerBlind']) ok(typeof U[k] === 'string' && U[k], 'v8.ui.' + k + '：第 1 棒的畫面字要有');
     if (typeof U.blindDec === 'string') ok(U.blindDec.includes('{n}'), 'v8.ui.blindDec 要有 {n}（年代的數字）');
+    // v8.1 R1 整新（NOTES-U4）：doc 打開時那幾句都要有、空格對得上
+    for (const [k, H] of Object.entries(V8_DOC_HOLES)) {
+      if (U[k] === undefined && !(R.doc === true && obj(V.doc) && V.doc.mint === true)) continue;
+      if (!ok(typeof U[k] === 'string' && U[k], 'v8.ui.' + k + '：唱片醫生整新開著時一定要有')) continue;
+      const hs = (U[k].match(/\{(\w+)\}/g) || []).map(y => y.slice(1, -1));
+      for (const h of H.need) ok(hs.includes(h), 'v8.ui.' + k + ' 要有 {' + h + '}：' + U[k]);
+      for (const h of hs) ok(H.need.includes(h) || H.may.includes(h), 'v8.ui.' + k + '：不認得的空格 {' + h + '}（准 ' + (H.need.concat(H.may).join(' ') || '沒有') + '）');
+    }
     if (typeof U.chip === 'string') ok(U.chip.includes('{name}') && U.chip.includes('{d}'), 'v8.ui.chip 要有 {name}（籤名）與 {d}（+2／−2）');
     if (typeof U.infoLine === 'string') ok(U.infoLine.includes('{name}') && U.infoLine.includes('{fx}'), 'v8.ui.infoLine 要有 {name}、{fx}');
     // 委託句樣板（第 2 棒）：共用字有給就要帶對的空格（ask 打開時一定要有）；每位熟客 askBy 七句（ask 打開時每位都要有；hint 要有 {dec}{bin}、ini 要有 {ini}、thanks 要有 {tag}）

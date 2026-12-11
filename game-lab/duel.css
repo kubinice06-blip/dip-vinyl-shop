@@ -452,6 +452,12 @@
 .dl .tile.apx.used.etag .cvw{opacity:1;-webkit-filter:none;filter:none}   /* 頂點卡用過、在等翻面：封面變淡、籤照樣看得清楚 */
 .dl .tile.apx.used.etag .cv{opacity:.42;-webkit-filter:grayscale(.7);filter:grayscale(.7)}
 .dl-rc .rc-row .tg.enc{background:var(--gold,#b8860b);color:#111}   /* 第 I 波翻面：成立那手的章 */
+/* v8.1 R8（dev/v8/build/NOTES-U3.md）：這場紀錄接唱片籤——小籤跟結果框同一種樣子（白底細框、10px、字色照籤：首版深紅、近全新青綠、簽名藍黑楷書）；簽名剋中那一行在補充句裡、藍黑字 */
+.dl-rc .v8c{display:inline-block;margin-left:6px;vertical-align:3px;font:700 10px/13px var(--dl-zh,var(--zh,'Noto Sans TC',sans-serif));padding:0 3px;background:#fff;color:#a3171f;box-shadow:0 0 0 1px rgba(17,17,17,.28);white-space:nowrap;letter-spacing:0}
+.dl-rc .v8c.mint{color:#0a7d70}
+.dl-rc .v8c.sign{color:#1c2b52;font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--dl-zh,var(--zh,'Noto Sans TC',sans-serif));letter-spacing:.04em}
+.dl-rc .rc-row .out .d .v8c{margin-left:4px;vertical-align:1px}
+.dl-rc .rc-res .nts li.v8s{color:#1c2b52}
 /* ===== v6 第 3 段「王牌＝輔助牌」出貨（content.assist）：用過留虛線框、Lv 角標、拿牌演出、封色章 ===== */
 .dl .tile.apx.used::before{content:'';position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border:1px dashed #b5b5b5;pointer-events:none;z-index:1}   /* 用掉了：淡掉的封面外圍一圈虛線（跟 7 星王牌丟出去後那格一樣的框） */
 .dl .tile.apx .lvb{position:absolute;right:0;top:0;z-index:3;font:700 9px/13px var(--dl-mono);padding:0 3px;color:#111;background:var(--gold,#b8860b);letter-spacing:.02em;pointer-events:none}

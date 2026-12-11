@@ -104,6 +104,9 @@
     }
     var nm = v8TagName(k), fx = V8U('fx'), T = (V && V.tag && V.tag[k]) || {};
     if (!nm || !fx || !fx[k]) return null;
+    // v8.1 R5（VERIFY2 B6）：簽名那一行照實寫：這場王牌已經翻過／王牌不會翻面就換句（engine v8TagInfo 照 v8SignState：content ui.signDone／signNone）。
+    //   對決裡（duel:）照那一場的 Q.state；其他（包包、戰利品列、盲選、委託）照這一趟開打時會怎麼建（apex 旗標＝開打帶的 UI.apex）。首版、近全新照舊
+    if (k === 'sign' && E.v8TagInfo) { var ti = null; try { ti = E.v8TagInfo(/^duel:/.test(from) ? d : r, C, k, { v8: V, apex: !!UI.apex }); } catch (e) { console.error(e); ti = null; } if (ti && ti.line) return { k: k, name: nm, line: ti.line }; }
     return { k: k, name: nm, line: fill(V8U('infoLine'), { name: nm, fx: fill(fx[k], { hit: T.hit | 0, pen: T.pen | 0, cut: T.cut | 0 }) }) };
   }
   function v8TagHTML(k) { var n = v8TagName(k); return n ? '<span class="v8t ' + esc(k) + '" data-v8t="' + esc(k) + '" aria-hidden="true">' + esc(n) + '</span>' : ''; }
@@ -3892,14 +3895,17 @@
     if (!d || !d.pTag || !(E.v8On && E.v8On(d, 'tag')) || p.fakeRun || p.tutorial || p.replay || p.enc || UI.tutReplay || UI.auto || (UI.duelLab && UI.duelLab.duel === d)) return false;
     return !!v8TipText(id);
   }
+  //   v8.1 R2（NOTES-U3）：戰利品列帶籤那張翻開的當下就出、真的等點（o.hold：出現後 READ_MS 內的點擊不算、它還在時收不走那張）；老闆第一次那句排在它後面（loot.js 看 v8TipOn）。回 true＝送出去了
   function v8TipSoft(el) {
     var r = save.run, T = TUT();
-    if (!el || !r || !v8r(r, 'tag') || UI.auto || UI.tutReplay || UI.screen !== 'reward' || !T || !T.firstTime) return;
-    if (save.seen && save.seen.tip_v8tag) return;
-    if (!v8TipText('tip_v8tag')) return;
+    if (!el || !r || !v8r(r, 'tag') || UI.auto || UI.tutReplay || UI.screen !== 'reward' || !T || !T.firstTime) return false;
+    if (save.seen && save.seen.tip_v8tag) return false;
+    if (!v8TipText('tip_v8tag')) return false;
     // 泡泡放上面：不蓋「收這張」那排鈕（375×548 寶箱那列的籤在畫面中線上方，auto 會放到下面）
-    try { T.firstTime('tip_v8tag', [el], { soft: true, bubble: 'above' }); } catch (e) { console.error(e); }
+    try { T.firstTime('tip_v8tag', [el], { soft: true, bubble: 'above', hold: true }); } catch (e) { console.error(e); return false; }
+    return v8TipOn();
   }
+  function v8TipOn() { var T = TUT(); try { return !!(T && T.softOn && T.softOn('tip_v8tag')); } catch (e) { return false; } }
   function duelHooks(p) {
     var T = TUT(), tut = null;
     if (p.tutorial && canTutorial()) { try { tut = T.duelHooks(); } catch (e) { console.error(e); tut = null; } }
@@ -5284,17 +5290,32 @@
   }
   // 盲選、委託的第一次（規格 §6-5；每種一輩子一次）：舞台上老闆那句泡泡（不擋操作；到你做下一個動作〔#app 任何一下〕才收、才記看過；同 v7BacksSay 的做法）。
   //   一次來客畫面最多一則（委託先）；老闆別的話、吐司、小提示、面板、抽屜、聊天在的時候先等（安靜 0.6 秒才說）。自動打、序章那場不出
+  var V8_WAIT_OK = 1500;   // v8.1 R4：客人／熟客等點的那句在畫面上滿這麼久（毫秒）就不擋老闆第一次那句
   function v8FirstSay(r) {
     if (UI.auto || !save.seen) return;
     var B = v8r(r, 'blind') && E.blindView ? E.blindView(r, C) : null, A = askNow();
     var k = askOpen(A) && !save.seen.v8ask ? 'v8ask' : B && !B.bought && B.why !== 'notNow' && !save.seen.v8blind ? 'v8blind' : null;
     var tx = k ? V8U(k === 'v8ask' ? 'ownerAsk' : 'ownerBlind') : ''; if (!tx) return;
     var quietAt = 0, st = { up: false, done: false };
+    // v8.1 R4（dev/v8/build/MAIN.md 第二輪；NOTES-U4）：客人／熟客等點的那句（.ds-say.wait、熟客聊天的等點泡泡）在畫面上滿 V8_WAIT_OK 毫秒＝不再擋這一句
+    //   （老闆那句出在他自己頭上，跟客人那句、熟客頭上的「！」不疊：shop.css／stage 的位置）。還不到＝照舊算忙。老闆自己別的話（等點的也是）照舊擋：同一個人，換掉就看不到了。
+    //   「在畫面上多久」從這裡第一次看到它算起（每 300 ms 看一次）；?fast=1、自動打本來就沒有等點的泡泡
+    var seenAt = function (key, el) { var now = Date.now(); if (el) { if (!el.__v8at) el.__v8at = now; return now - el.__v8at; } if (st.ck !== key) { st.ck = key; st.ckAt = now; } return now - st.ckAt; };
+    var guestWait = function () {   // 回 true＝還有一句「還不到時間」的客人／熟客等點泡泡
+      var now = Date.now(), young = false;
+      qsa('.ds-say.wait:not(.owner)', UI.stageHost || D).forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && seenAt(null, e) < V8_WAIT_OK) young = true; });
+      if ((UI.fSayOpen || 0) > now && !(UI.fSayEl && UI.fSayEl.isConnected && seenAt(null, UI.fSayEl) >= V8_WAIT_OK)) young = true;   // 客人那句還開著（fSayOpen）：那個泡泡要滿時間
+      var cs = crowdCall('chatState');
+      if (cs && (+crowdCall('chatTill') || 0) > now && !(cs.wait && cs.id !== 'o' && seenAt(cs.id + '#' + cs.i + '#' + cs.text) >= V8_WAIT_OK)) young = true;   // 熟客聊天：計時的照舊等它講完；等點的滿時間就不擋（老闆的不算）
+      return young;
+    };
     var busy = function () {
-      var tt = D.getElementById('tut'), ci = CI(), X = econ();
+      // v8.1 驗證（VERIFY2 B5）：guestWait 先量，客人那句「在畫面上多久」從它出現就開始算；放在後面會被吐司、面板那幾條短路掉，
+      //   吐司收掉之後才開始數 1.5 秒（實測第 2 位：吐司 3 秒收、客人那句 1.5 秒就在，老闆那句拖到 5.6 秒）
+      var gw = guestWait(), tt = D.getElementById('tut'), ci = CI(), X = econ();
       return UI.going || UI.modal || UI.page || (tt && /\bon\b/.test(tt.className)) || (ci && ci.isOpen()) || (X && X.isOpen && X.isOpen()) || qs('.lb-sheet', app()) || qs('.lb-toast:not(.out)', app()) ||
-        (+crowdCall('chatTill') || 0) > Date.now() || fSayTill() > Date.now() || (UI.oSayEl && (UI.oSayTill || 0) > Date.now()) || !!qs('.v8pop', app()) || askAway() ||
-        !!(UI.stageHost && qs('.ds-say.owner:not(.v8s), .ds-say.wait', UI.stageHost));   // 舞台上老闆別的話（不一定走 stageSay，例：測試直接 stage.say）、任何等點的泡泡還在＝先等，不要把它換掉
+        (UI.fSayTill || 0) > Date.now() || gw || (UI.oSayEl && (UI.oSayTill || 0) > Date.now()) || !!qs('.v8pop', app()) || askAway() ||
+        !!(UI.stageHost && qs('.ds-say.owner:not(.v8s)', UI.stageHost));   // 舞台上老闆別的話（不一定走 stageSay，例：測試直接 stage.say；等點的也是）還在＝先等，不要把它換掉
     };
     var askAway = function () { if (k !== 'v8ask') return false; var cs = crowdCall('state'); return !!(cs && cs.mode === 'live' && cs.ask && !cs.ask.done); };   // 「點他看看」：他推門進來了才說
     var down = function () { finish(); };
@@ -7927,7 +7948,9 @@
         earDots: function (id) { var r = save.run; return r && r.bag.indexOf(id) >= 0 ? earDotsHTML(r, id) : ''; },   // 戰利品列：只畫包包裡已經有的那張（新的一定 7 顆全亮；修正棒 11-22）
         // v7 a3 的一趟（PLAN §1-h）：戰利品候選裡保留星數的那幾張（run.pending.kept）畫他打出來的那個版本（E.v7Card；剛好 6 星的那一軸實心）
         luStars: function (id) { var r = save.run; if (luCardOf(r, id)) return luStarsHTML(r, id); if (v7r(r, 'a3') && E.v7Card) { var k = E.v7Card(C, r, id); if (k && k.kept) return starsHTML(k, { v7: true }); } return ''; },
-        v8Tip: function (el) { v8TipSoft(el); }   // v8：第一次看到唱片籤（翻開帶籤那張、第一次那句說完）＝等點的老闆小提示
+        v8Tip: function (el) { return v8TipSoft(el); },   // v8：第一次看到唱片籤（v8.1 R2：帶籤那張翻開的當下）＝等點的老闆小提示；回 true＝送出去了
+        v8TipOn: v8TipOn,                                  // v8.1 R2：那則還在（或排著）＝老闆第一次那句等它收掉才說
+        v8Line: function (id) { var t = v8InfoTag(id, { from: 'reward' }); return t && t.line ? { k: t.k, line: t.line } : null; }   // v8.1 R7：帶籤那張星數下面那一行（＝唱片資訊同一句）
       });
       UI.lootOk = true;
     } catch (e) { console.error(e); }
