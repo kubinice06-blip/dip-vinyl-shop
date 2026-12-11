@@ -5307,6 +5307,12 @@
       if (busy()) { quietAt = 0; return; }
       if (!quietAt) { quietAt = Date.now(); return; }
       if (Date.now() - quietAt < 600) return;
+      // 等安靜的時候玩家可能自己先做了（第 5 棒驗證 B1：聊完委託／買了盲選才說「點他看看」「有一包盲選」）：說之前再看一次。
+      //   自己做過了＝記成看過、不說；那件不在了（委託過期、這一包收回）＝這一次不說
+      //   這一趟早先已經買過盲選／買到過委託那張（上一位買完馬上按「下一位」，沒等到安靜）也算做過
+      var A2 = k === 'v8ask' ? askNow() : null, B2 = k === 'v8blind' && E.blindView ? E.blindView(r, C) : null, VS = (r.stats && r.stats.v8) || {};
+      var did = k === 'v8ask' ? !!(A2 && (askTold(A2) || (A2.state !== 'open' && A2.state !== 'gone'))) || (VS.askGot | 0) > 0 : !!(B2 && B2.bought) || (VS.blind | 0) > 0;
+      if (did || (k === 'v8ask' ? !askOpen(A2) : !B2 || B2.why === 'notNow')) { if (did) { save.seen[k] = true; persist(); } return finish(); }
       clearInterval(iv);
       st.el = stg('say', 'o', tx, { tone: 'owner v8s', ms: 0 }); st.up = true;
       UI.oSayEl = st.el; UI.oSayTill = Date.now() + SAY_OPEN;          // 別人的老闆話先等這一句

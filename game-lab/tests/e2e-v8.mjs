@@ -27,9 +27,10 @@
 //   U11 細條（活店關）：在「下一位」正上方、不捲動；點它＝小泡泡三段（每段等點、▶）；聽過再點＝提示＋名字；點外面收。買到還沒決定＝細條變色、按「下一位」先回到確認；先留著＝進包包、細條不在
 //   U12 第一次的老闆泡泡：委託那句先（不計時、不擋操作：點包包照開、泡泡收掉、記成看過）→ 下一次來客畫面盲選那句 → 之後不再出；靜音時細條第一段直接是提示
 //   U12b 委託過期（這一輪打完沒交）：下一次來客畫面一則吐司「名字：那句」、細條不在、一件只講一次
-//   U13 ?v8=0（沒有快照的一趟）＝畫面跟改版前（git HEAD 的 game-lab，另開一個本機伺服器）逐像素一樣：來客畫面、新進那箱的抽屜；假時鐘＋固定亂數，
+//   U13 ?v8=0（沒有快照的一趟）＝畫面跟改版前（HEAD 往回第一個沒有 C.v8 的提交的 game-lab，另開一個本機伺服器）逐像素一樣：來客畫面、新進那箱的抽屜；假時鐘＋固定亂數，
 //       店裡的人那幾框不比（眨眼、呼吸照店景時間走）；HEAD 連拍三張（選中框的虛線一明一暗）對到哪一張都算；沒對上整個重拍、最多三次（同 e2e-v7 V0）；第一個尺寸另外拍 v8 開著的一張當對照（一定要差）
-//   U14 新帳號（沒有存檔）真的走：序章 → 第 1 位打完的戰利品有籤 → 一路到第 4 位的來客畫面；第 1–3 位出現的 v8 等點小提示（唱片籤那則、老闆第一次那兩句）≤1 則
+//   U14 新帳號（沒有存檔）真的走：序章 → 第 1 位打完的戰利品有籤 → 一路到第 4 位的來客畫面（每個來客畫面先看一下店、最多 2.5 秒）；第 1–3 位出現的 v8 等點小提示（唱片籤那則）≤1 則；
+//       老闆第一次那兩句（舞台泡泡、不擋操作，規格 §6-5 另列，不算等點小提示）另外列：每句最多一次、第 1 位不出
 import fs from 'fs';
 import { spawn, execFileSync } from 'child_process';
 import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, SEED, jsClick, waitScreen, duelReady, seedRun, openTitle, resolveHands, longPress, infoOpen, closeInfo, tapHot, noScroll, scrollOk, prologueToDuel } from './e2e-lib.mjs';
@@ -544,17 +545,25 @@ const waitRegular = async (page, who, ms = 25000) => {
   return null;
 };
 
-// HEAD 的 game-lab（改版前）：git archive 到 scratchpad、其他頂層檔案用連結，另開一個本機伺服器（只關自己開的）
+// 改版前的 game-lab：git archive 到 scratchpad、其他頂層檔案用連結，另開一個本機伺服器（只關自己開的）
 let HEAD_SRV = null;
 async function headBase() {
   if (process.env.V8_HEAD) return process.env.V8_HEAD.replace(/\/+$/, '');
   if (HEAD_SRV) return HEAD_SRV.base;
   const root = new URL('../../', import.meta.url).pathname.replace(/\/+$/, '');
-  const sha = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD']).toString().trim().slice(0, 12);
+  // 改版前＝HEAD 往回第一個還沒有 C.v8 的提交（v8 提交之後 HEAD 本身就有 v8，不能拿來當基準）；V8_BASE_REV 可指定
+  const git = a => execFileSync('git', ['-C', root].concat(a)).toString();
+  let rev = process.env.V8_BASE_REV || null;
+  if (!rev) for (const c of git(['rev-list', '--first-parent', '--max-count=60', 'HEAD']).trim().split('\n')) {
+    let tx = ''; try { tx = git(['show', c + ':game-lab/content.js']); } catch (_) { continue; }
+    if (!/\bC\.v8 = \{/.test(tx)) { rev = c; break; }
+  }
+  if (!rev) throw new Error('找不到改版前的提交（V8_BASE_REV 指定）');
+  const sha = git(['rev-parse', rev]).trim().slice(0, 12);
   const dir = process.env.V8_HEAD_DIR || `/tmp/claude-0/s/913273823859/scratchpad/v8/head-${sha}`;
   if (!fs.existsSync(dir + '/game-lab/index.html')) {
     fs.mkdirSync(dir, { recursive: true });
-    execFileSync('bash', ['-c', `git -C "${root}" archive HEAD game-lab | tar -x -C "${dir}"`]);
+    execFileSync('bash', ['-c', `git -C "${root}" archive ${sha} game-lab | tar -x -C "${dir}"`]);
     for (const f of fs.readdirSync(root)) if (f !== 'game-lab' && f !== '.git' && !fs.existsSync(dir + '/' + f)) fs.symlinkSync(root + '/' + f, dir + '/' + f);
   }
   const srv = spawn('python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1', '--directory', dir], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -1009,7 +1018,7 @@ async function runSize2(browser, w, h, first) {
       let ctl = null;
       if (first) { const V = await v0Shots(browser, w, h, cur, { v8on: true }); ctl = { n: (await best(H1.night, V.night[0], H1.mN.concat(V.mN))).n, d: (await best(H1.drawer, V.drawer[0], H1.mD.concat(V.mD))).n, dom: V.dom1.v8 + V.dom2.v8 }; }
       const ok = dN.n === 0 && dD.n === 0 && W1.dom1.v8 === 0 && W1.dom1.blind === null && W1.dom2.v8 === 0 && W1.dom2.first !== '#blind' && (!ctl || (ctl.n > 0 && ctl.d > 0)) && !W1.errs.length && !H1.errs.length;
-      record('U13', size, ok, `HEAD ${HEAD_SRV ? HEAD_SRV.sha : '(V8_HEAD)'} vs 現在 ?v8=0（第 ${Math.min(att, 3)} 次拍${miss.length ? '；前面沒對上：' + miss.join('、') : ''}）：來客畫面差 ${dN.n} 點（人那幾框不比 ${dN.masked} 點、框 ${J(H1.mN)}）、新進那箱抽屜差 ${dD.n}（不比 ${dD.masked}）；假時鐘多推 ${H1.late + W1.late} 次；` +
+      record('U13', size, ok, `改版前 ${HEAD_SRV ? HEAD_SRV.sha : '(V8_HEAD)'} vs 現在 ?v8=0（第 ${Math.min(att, 3)} 次拍${miss.length ? '；前面沒對上：' + miss.join('、') : ''}）：來客畫面差 ${dN.n} 點（人那幾框不比 ${dN.masked} 點、框 ${J(H1.mN)}）、新進那箱抽屜差 ${dD.n}（不比 ${dD.masked}）；假時鐘多推 ${H1.late + W1.late} 次；` +
         `v8 的元素 ${W1.dom1.v8 + W1.dom2.v8} 個、舞台小包 ${J(W1.dom1.blind)}、抽屜第一格 ${W1.dom2.first}${ctl ? `；對照（v8 開著）來客畫面差 ${ctl.n}、抽屜差 ${ctl.d}、v8 元素 ${ctl.dom}` : ''}；錯誤 ${W1.errs.length + H1.errs.length}`);
     } catch (e) { record('U13', size, false, 'exception ' + e.stack); }
   }
@@ -1080,17 +1089,20 @@ async function runSize2(browser, w, h, first) {
         if (s.lu) { await jsClick(page, '.lb-sheet.lineup [data-a=luGo]'); await sleep(500); continue; }
         if (s.apx) { await sleep(400); await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(600); continue; }   // 帶一件／挑王牌面板：照預設
         if (s.nx) { await jsClick(page, '.lb-dq'); await sleep(150); continue; }
-        if (s.scr === 'night' && s.go) { await sleep(600); await jsClick(page, '.lb-night [data-a=go]'); await sleep(900); continue; }
+        // 來客畫面：像真人先看一下店（老闆第一次那句〔盲選、委託〕安靜 0.6 秒才說）：最多等 2.5 秒，出來了看一下再按「下一位」（按下去＝下一個動作，泡泡收）
+        if (s.scr === 'night' && s.go) { for (let k = 0; k < 10; k++) { await sleep(250); if (await page.$('.ds-say.v8s')) { await sleep(800); break; } } await jsClick(page, '.lb-night [data-a=go]'); await sleep(900); continue; }
         if (/float/.test(s.sheet)) { const c = await page.$('#panel > .lb-sheet.float [data-a=close]'); if (c) { await jsClick(page, '#panel > .lb-sheet.float [data-a=close]'); await sleep(400); continue; } }
         await sleep(250);
       }
       const tips = await C(page, () => window.__tips);
-      const v8re = new RegExp([U.tipTag, U.ownerAsk, U.ownerBlind].map(x => x.slice(0, 8).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + '|tip_v8tag');
-      const in13 = tips.filter(t => t.pos >= 1 && t.pos <= 3), v8n = in13.filter(t => v8re.test(t.x));
+      // 規格 §6-5：「等點小提示」v8 ≤1 則（唱片籤那則）；老闆第一次那兩句是舞台泡泡、不擋操作（不算等點小提示），另外列：每句一輩子最多一次、第 1 位不出（盲選第 2 位起、委託第 3 位起）
+      const v8re = new RegExp([U.tipTag].map(x => x.slice(0, 8).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + '|tip_v8tag');
+      const in13 = tips.filter(t => t.pos >= 1 && t.pos <= 3), v8n = in13.filter(t => !/^say:/.test(t.x) && v8re.test(t.x));
+      const says = tips.filter(t => /^say:/.test(t.x)), sayOk = says.every(t => t.pos >= 2 && [U.ownerAsk, U.ownerBlind].some(q => t.x.slice(4).startsWith(q.slice(0, 12)))) && new Set(says.map(t => t.x)).size === says.length;
       const lt = loot1 && loot1.tags ? Object.entries(loot1.tags) : [];
-      const ok = pro && reached >= 4 && lt.length >= 1 && lt.every(([, k]) => !!U.tag[k]) && loot1.chips.length >= 1 && v8n.length <= 1 && !errs(page).length;
+      const ok = pro && reached >= 4 && lt.length >= 1 && lt.every(([, k]) => !!U.tag[k]) && loot1.chips.length >= 1 && v8n.length <= 1 && sayOk && !errs(page).length;
       record('U14', size, ok, `新帳號：序章 ${pro} → 走到第 ${reached} 位${reached ? '' : '（停在 ' + stuck + '）'}；第 1 位的戰利品籤 ${J(loot1 && loot1.tags)}（封面 ${J(loot1 && loot1.chips)}）；第 1–3 位等點小提示 ${in13.length} 則，其中 v8 ${v8n.length} 則 ${J(v8n.map(t => t.pos + '@' + t.scr + ' ' + t.x.slice(0, 30)))}；` +
-        `全部 ${J(in13.map(t => t.pos + ' ' + t.x.slice(0, 18)))}；${errTxt(page)}`);
+        `全部 ${J(in13.map(t => t.pos + ' ' + t.x.slice(0, 18)))}；老闆第一次那句（舞台泡泡、不擋操作、不算等點） ${J(says.map(t => t.pos + ' ' + t.x.slice(4)))}（各一次、第 2 位起 ${sayOk}）；${errTxt(page)}`);
     } catch (e) { record('U14', size, false, 'exception ' + e.stack); }
     await ctx.close();
   }

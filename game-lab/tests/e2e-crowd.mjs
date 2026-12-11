@@ -197,7 +197,9 @@ async function openNight(browser, w, h, o = {}) {
   if (CPU > 1 && BROWSER === 'chromium') { const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }   // LAB_CPU：診斷用（CPU 滿載時門事件怎麼量）
   const q = Q((o.fast === false ? '' : '&fast=1') + (o.q != null ? o.q : '&crowd=1'));
   await openTitle(page, q);
-  await seedRun(page, Object.assign({ idx: 1, seen: Object.assign({ crowdIntro: true, expertIntro: true }, (o.seed || {}).seen || {}) }, o.seed || {}, { seen: Object.assign({ crowdIntro: true, expertIntro: true }, (o.seed || {}).seen || {}) }));
+  // v8（主線 12-11 把盲選挪回第 2 位起）：老闆第一次那句（盲選／委託）停到你下一個動作、其他老闆話先等它＝這支驗活店的舊行為，跟其他提示一樣先記看過（e2e-v8 U12 驗那兩句）
+  const seen0 = { crowdIntro: true, expertIntro: true, v8blind: true, v8ask: true };
+  await seedRun(page, Object.assign({ idx: 1, seen: Object.assign({}, seen0, (o.seed || {}).seen || {}) }, o.seed || {}, { seen: Object.assign({}, seen0, (o.seed || {}).seen || {}) }));
   if (o.regulars) await C(page, r => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.regulars = r; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }, o.regulars);
   await openTitle(page, q);
   await jsClick(page, '[data-a=cont]');

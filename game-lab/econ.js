@@ -221,7 +221,7 @@
   }
   function blindHere(r) { return S.kind === 'bin' && S.key === 'new' ? blindOf(r) : null; }
   // 一個手寫詞在紙上佔幾個字寬（中日韓字 1、其他 0.55）：寫字的那塊（.ec-pkw 寬 64%）一行放得下約 4.6 字，再長就縮字（「店長推薦精選」不壓到直的那條繩子）
-  function kraftEm(w) { var n = 0; String(w || '').replace(/[\s\S]/g, function (ch) { n += /[⺀-鿿豈-﫿＀-￯]/.test(ch) ? 1 : 0.55; return ch; }); return n; }
+  function kraftEm(w) { var n = 0; String(w || '').replace(/[\s\S]/g, function (ch) { n += /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(ch) ? 1 : 0.55; return ch; }); return n; }
   function kraftHTML(words) {
     return '<span class="ec-pkp" aria-hidden="true"><span class="ec-pkw">' + (words || []).map(function (w) { var n = kraftEm(w); return '<i' + (n > 4.6 ? ' style="font-size:' + (4.6 / n).toFixed(2) + 'em"' : '') + '>' + esc(w) + '</i>'; }).join('') + '</span>' +
       '<b class="ec-pkv"></b><b class="ec-pkh"></b><b class="ec-pkbow"></b><b class="ec-pktag"></b></span>';
