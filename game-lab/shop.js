@@ -2184,13 +2184,17 @@
       if (!o.more && !o.tapEnd) return;
       el.classList.add(o.more ? 'more' : 'tapend'); el.setAttribute('tabindex', '0');
       if (o.more) { var nx = document.createElement('span'); nx.className = 'nx' + (o.moreText ? ' tx2' : ''); nx.setAttribute('aria-hidden', 'true'); nx.textContent = o.moreText ? o.moreText + ' ▼' : '▼'; el.appendChild(nx); }
+      // VERIFY5 B1：點人那一下（畫布 pointerup 就開聊天）第一泡剛好出在手指底下＝同一下的 click 落在新泡泡上、直接換到第二泡（375x548 右排三格必中：委託第一段連同 ▶ 被跳過）。
+      //   泡泡出現 WAIT_GUARD 內、按下去的那一下不是按在這顆泡泡上（沒有它自己的 pointerdown）＝叫出它的那一下的尾巴，不算點泡泡。真的按在泡泡上（pointerdown 在它身上）照常換句；鍵盤、程式的 click() 不受影響
+      var born = now(), armed = false;
       var fire = function (ev) {
         if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+        if (ev && ev.type === 'click' && ev.isTrusted && !armed && now() - born < WAIT_GUARD) return;
         if (typeof o.onTap === 'function') { try { o.onTap(); } catch (e) { console.error(e); } }
       };
       el.addEventListener('click', fire);
       el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') fire(ev); });
-      el.addEventListener('pointerdown', function (ev) { if (ev.stopPropagation) ev.stopPropagation(); });   // 外殼看不到這一下（點▼泡泡＝下一句，不是點舞台）
+      el.addEventListener('pointerdown', function (ev) { armed = true; if (ev.stopPropagation) ev.stopPropagation(); });   // 外殼看不到這一下（點▼泡泡＝下一句，不是點舞台）
     }
     // 聊天泡泡會不會擋住能點的封面與箱子：r＝泡泡的 CSS 外框（疊層座標 [x, y, w, h]）
     //   → { frac：被蓋最多的那個熱點被蓋住的比例（0–1），n：被蓋過半的熱點有幾個，area：蓋到這些熱點的總面積（CSS px²） }

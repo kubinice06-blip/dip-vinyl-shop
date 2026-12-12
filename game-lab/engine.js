@@ -7204,7 +7204,7 @@
           }
         }
         if (SH.lot && Array.isArray(SH.lot.gone) && !SH.lot.gone.includes(ch.cardId)) SH.lot.gone.push(ch.cardId);   // 一檔貨：架上買走的這一檔不再上架（D10）
-        if (v8On(run, 'ask') && isPlain(run.ask) && Array.isArray(run.ask.like) && run.ask.like.includes(ch.cardId)) { const VS = v8Stats(run); VS.askLikeBuy = (VS.askLikeBuy | 0) + 1; }   // v8.3 T6：買走的是委託那一箱像的（普通貨；量尺看策略買不買它）
+        if (v8On(run, 'ask') && isPlain(run.ask) && run.ask.state === 'open' && run.ask.round === (run.round || roundOf(run.pos)) && Array.isArray(run.ask.like) && run.ask.like.includes(ch.cardId)) { const VS = v8Stats(run); VS.askLikeBuy = (VS.askLikeBuy | 0) + 1; }   // v8.3 T6：買走的是委託那一箱像的（普通貨；量尺看策略買不買它）。v8.4 V5（rev4 N1）：只算委託還開著、同一輪（跟上面 AK 同一組條件）
         effects.push({ gainCard: ch.cardId, spend: price });
         return { ok: true, effects };
       }

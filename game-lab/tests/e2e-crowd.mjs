@@ -15,7 +15,8 @@
 //   LC2  來客畫面 60 秒（200 ms 取樣、fast）：10 秒內（遊戲時間＝店景世界時鐘，見 doorFirst）有門事件、有人換站、有人推門離開；≤3 人；老闆以外沒有人在口袋裡；停著的兩兩、跟 p／f／o ≥38×44；
 //        走動的人 y≤250；主線客人與老闆走路的每一格沒有停著的人跟他身體框疊；平均人數 1.5–2.1。另：每畫面 8 秒就按下一位連 10 位，每個來客畫面 10 秒內都有門事件（WebKit 也跑這段）
 //   LC3  門：兩次晃門 ≥1.1 秒；主線客人走進來那段沒有路人用門；路人用門不響鈴
-//   LC4  點人：泡泡、名字、在舞台框內、不碰面板；fast=0：▼ 15 秒還在、最後一句 ≥5.9 秒；點 ▼＝下一句不開抽屜；最後一句時真點底下那張＝照常生效、泡泡收；點別的箱子＝泡泡收、照常走去翻
+//   LC4  點人：泡泡、名字、在舞台框內、不碰面板；fast=0：▼ 15 秒還在、最後一句（v8.4 V3 起）等點：過了原本的停留時間＋1.5 秒還在、.tapend、點它＝收、不穿到店裡；
+//        點 ▼＝下一句不開抽屜；最後一句時（fast=1＝照舊計時）真點底下那張＝照常生效、泡泡收；點別的箱子＝泡泡收、照常走去翻
 //   LC5  點走動中的人：停下、轉向、出泡泡、之後接著走；腳底 y<150 點下去不開聊天
 //   LC6  輪替：連點 3 段不同、第 4 下 busy、第 5 下只冒汗；save.regulars.n 累加；重新整理 seen 還在；同一趟第二次遇到不再講 again
 //   LC7  讓位（freezeAt c-soul 點 SOUL）與借過（freezeAt c-world 點 ROCK：往走道外側讓一步、你過去後走回原位，身體框不疊）
@@ -432,16 +433,32 @@ async function lc4(browser, w, h, size) {
     const first = await chatS(p2);
     await sleep(15000);
     const at15 = await chatS(p2), b15 = await bubble(p2);
-    let lastMs = null, last = null;
+    // v8.4 V3（dev/v8/build/MAIN.md 第五輪；NOTES-U9）：點人聊天的最後一句改成等點（原本 ≥5.9 秒、照字數計時自己收）：
+    //   過了原本的停留時間＋1.5 秒還在、.tapend（pointer-events auto、最上層是它）；點它＝收、onAction 沒多、抽屜沒開（不穿到店裡）
+    let last = null, stay = null, bl = null, closed = null, gone = false;
     if (b15 && b15.more) {
       await p2.touchscreen.tap((b15.rect[0] + b15.rect[2]) / 2, (b15.rect[1] + b15.rect[3]) / 2);
-      const t0 = Date.now(); await sleep(150); last = await chatS(p2);
-      while (Date.now() - t0 < 14000) { if (!(await p2.$('.ds-say.chat'))) { lastMs = Date.now() - t0; break; } await sleep(100); }
+      await sleep(150); last = await chatS(p2);
     }
     const n = last ? Array.from(last.text).length : 0, want0 = Math.min(12000, Math.max(6000, 3000 + 200 * n));
+    if (last) {
+      await sleep(want0 + 1500);
+      stay = await chatS(p2); bl = await bubble(p2);
+      const tapEnd = await C(p2, () => { const b = document.querySelector('.ds-say.chat'); return !!(b && b.classList.contains('tapend')); });
+      bl = bl && Object.assign(bl, { tapEnd });
+      if (bl) {
+        await C(p2, () => { window.__acts = []; });
+        await p2.touchscreen.tap((bl.rect[0] + bl.rect[2]) / 2, (bl.rect[1] + bl.rect[3]) / 2);
+        const t1 = Date.now(); while (Date.now() - t1 < 3000) { if (!(await p2.$('.ds-say.chat'))) { gone = true; break; } await sleep(100); }
+        await sleep(500);
+        closed = await C(p2, () => ({ acts: window.__acts.map(x => x.id), drawer: !!document.querySelector('.ec-drawer'), chat: !!window.__lab.crowd.talk() }));
+      }
+    }
     const e = errs(p2);
-    record('LC4 停多久', size, first && first.more && at15 && at15.i === first.i && at15.more && b15 && lastMs != null && lastMs >= 5900 && lastMs <= want0 + 800 && !e.length,
-      `fast=0：有 ▼ 的泡泡 15 秒後 ${at15 ? '還在（第 ' + (at15.i + 1) + ' 句）' : '不見了'}；點 ▼ 後最後一句（${n} 字）停 ${lastMs} ms（≥5900、規則 ${want0}）` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
+    const lastOk = !!last && !last.more && !!stay && stay.text === last.text && !!bl && bl.tapEnd && bl.pe === 'auto' && bl.topIsBubble && gone && !!closed && !closed.acts.length && !closed.drawer && !closed.chat;
+    record('LC4 停多久', size, first && first.more && at15 && at15.i === first.i && at15.more && b15 && lastOk && !e.length,
+      `fast=0：有 ▼ 的泡泡 15 秒後 ${at15 ? '還在（第 ' + (at15.i + 1) + ' 句）' : '不見了'}；點 ▼ 後最後一句（${n} 字、原本 ${want0} ms 自己收）過 ${want0 + 1500} ms ${stay && last && stay.text === last.text ? '還在' : '不見了'}、` +
+      `等點 ${bl && bl.tapEnd}／pointer-events ${bl && bl.pe}／最上層 ${bl && bl.topIsBubble}；點它＝收 ${gone}、${JSON.stringify(closed)}` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
   } catch (err) { record('LC4 停多久', size, false, 'error ' + err.message); }
   await c2x.close();
 }

@@ -641,7 +641,10 @@
     }
     var swap = A.swap || [], pick = sub.pick && swap.indexOf(sub.pick) >= 0 ? sub.pick : null;
     if (!pick) sub.pick = null;
-    var tiles = r.bag.map(function (id) {
+    // v8.4 V6（dev/v8/build/MAIN.md 第五輪；NOTES-U9）：這一輪上場的五張排最前面（格子標「上場」那幾張；包包順序），其餘照包包原順序。上場制沒開（第 1 輪、v6 關）＝照包包順序
+    var onLu = function (id) { return !!luTagHTML(id) && Array.isArray(r.lineup) && r.lineup.indexOf(id) >= 0; };
+    var order = r.bag.filter(onLu).concat(r.bag.filter(function (id) { return !onLu(id); }));
+    var tiles = order.map(function (id) {
       var k = card(id); if (!k) return '';
       var can = swap.indexOf(id) >= 0, on = pick === id, tg = v8Tag(r, id);
       return '<button type="button" class="ec-tile ec-spick ec-cs' + (on ? ' sel' : '') + '" data-a="apick" data-cid="' + esc(id) + '" aria-pressed="' + on + '"' + (can ? '' : ' disabled') +

@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-12｜dip-vinyl-shop｜game-lab v8.4：委託講過直接講保證段、認識熟客就不再介紹、聊天最後一泡等點、保證段沒聽到不進存檔、換籤面板上場五張在前（主線裁定 V1–V6；預覽分支 `claude/v7-fun`，還沒合正式站）
+
+- 裁定全文 `game-lab/dev/v8/build/MAIN.md`「第五輪」。工作流：畫面 U9 → 獨立驗證 VERIFY5 ∥ 程式審查（rev5）；筆記 `dev/v8/build/NOTES-U9.md`、`VERIFY5.md`。
+- **V1** 委託講過（told）、保證段還沒講＝點他只講保證段；委託三段只留細條（askTvUndo、UI.askTv 拿掉）。**V2** regulars.met 有人＝熟客介紹記成看過不講（周姐那則照舊）。**V3** 點人聊天（熟客、路人、「等等聊」）最後一泡等點（`.tapend`，點了才收、不點穿到店裡；?fast=1、自動遊玩照舊計時；全域，比照 S6 防誤點例外）。**V4** met／tv.first／said／tvTrip／tvGap／loreSaid 包成 commit，冷知識段第一泡出現（onShow）才寫。**V5** askLikeBuy 只算委託開著同一輪；lockHint 等抽屜收掉。**V6** 委託換籤面板上場那幾張排最前。
+- 驗證修：VERIFY5 B1（shop.js fillChat：泡泡出現 600 ms 內、pointerdown 不在泡泡上的 click 不算；原因是點熟客開聊那一下的 click 會落到新泡泡、直接跳到第二泡，375 右排三站必中）。主線收件修 rev5 A（中）：保證段第一泡出現就存檔（onShow 裡 commit＋crowdChatEnd），另加 visibilitychange hidden／pagehide 存一次。原因：V3 之後最後一泡不自己收，聽完直接重新整理＝沒存到、保證段整段重講；index.html `?v=127→128`。
+- 驗證：engine.test 3,078,518／0、tutorial.test 509,837／0、check-content／check-covers／lint-copy／t8.sh 過；e2e 34 支 1,525 項 0 失敗、不用重跑（e2e-v8 四尺寸 252／252）。主線收件後：審查探針 pA／pA2 重跑＝最後一泡時 localStorage 已有 first／said／met、重新整理後不重講；check-content、lint-copy、node --check、t8 過；e2e-v8 U9／U10／U37／U45–U49b@390 9／9、e2e-crowd@390 37／37、e2e-fb1@390 13／13。
+- 留給下一輪（rev5 B／C／D／E／H、VERIFY5 疑問 2–6）：等點最後一泡掛著時 chatTill 20 秒到期、老闆那句同時出；鍵盤收不掉等點最後一泡；V3 在 v8 關也生效要記例外；泡泡蓋收音機鈕／說話的人／委託那一箱；?fast=1 兩條保證段不一致；認識周姐還出周姐介紹；切磋邀請搶走「！」的委託；委託第二段就記講過；老闆「聊聊」最後一泡仍計時；`.tapend` 沒有可以點的記號。待店主：盲選 $1,500／錢不咬人（第 13 位 $9,700–11,600）、盲選每位都有、firstK 保底籤。
+
 ### 2026-12-12｜dip-vinyl-shop｜game-lab v8.3：委託那一箱放像的、店裡吐司寫通用效果句、點「！」先講委託、市集那句自己一格（主線裁定 T1–T7；預覽分支 `claude/v7-fun`，還沒合正式站）
 
 - 裁定全文 `game-lab/dev/v8/build/MAIN.md`「第四輪」。工作流：引擎 E5 → 畫面 U7 ∥ U8 → 獨立驗證 VERIFY4 ∥ 程式審查（rev4）；筆記 `dev/v8/build/NOTES-{E5,U7,U8}.md`、`VERIFY4.md`、`TUNING.md` §6。中途容器重啟一次，驗證棒照筆記續跑。
