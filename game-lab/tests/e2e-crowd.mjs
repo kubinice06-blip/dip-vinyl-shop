@@ -42,6 +42,8 @@
 //   TAPS e2e-taps #1／#4（?crowd=1＋freezeAt c-soul、c-hiphop）：停留點的人不搶點
 //   LC22 泡泡擺放（v8.5 X2；dev/v8/build/MAIN.md 第六輪、NOTES-U10）：第 8 位委託開著（seed 20261107、出貨數字），點不是委託那位的熟客，九個停留點、第一泡與最後一泡：
 //        不蓋 ♪（.np-ic 外框＋點擊區 ::before 上 4／右 12／下 5）＞不蓋委託那一箱（熱點中心或 >40%）＞不蓋說話的人（他的 cw- 熱點 >25%）；泡泡在畫面裡、不捲、0 錯
+//        （v8.6 Y2：♪ 是 .off 不用讓 → 開聲音〔假播放器 FAKE22〕量 ♪ 亮著的時候、每一格 ♪ 都要亮著；第一泡跟最後一泡同一側）
+//        （v8.6 U11b：最後一泡換了邊＝量「留在第一泡那一側」〔KEEP22〕：出泡泡層／蓋 ♪／蓋說話的人 >25%／蓋那一箱中心＝放不下，換邊才算對）
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -204,6 +206,7 @@ async function openNight(browser, w, h, o = {}) {
   const seen0 = { crowdIntro: true, expertIntro: true, v8blind: true, v8ask: true };
   await seedRun(page, Object.assign({ idx: 1, seen: Object.assign({}, seen0, (o.seed || {}).seen || {}) }, o.seed || {}, { seen: Object.assign({}, seen0, (o.seed || {}).seen || {}) }));
   if (o.regulars) await C(page, r => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.regulars = r; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }, o.regulars);
+  if (o.sound) await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.settings = Object.assign({}, s.settings, { sound: true }); localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); });   // LC22：開聲音（配 FAKE22 假播放器）
   await openTitle(page, q);
   await jsClick(page, '[data-a=cont]');
   const ok = await waitScreen(page, 'night', 20000);
@@ -1644,23 +1647,55 @@ async function shots(browser, w, h, size) {
 }
 
 // ===================================================================================== LC22 泡泡擺放（v8.5 X2）
+// 假播放器（e2e-v8 FAKE 那一套）：試聽網址只回 64 bytes、記下每一次 play（fx.js 讀 window.__dipFakeAudio）＝開聲音時 ♪ 亮著
+const FAKE22 = () => {
+  window.__dipFakeAudio = { calls: [] };
+  const of = window.fetch;
+  window.fetch = function (u) { const s = String((u && u.url) || u); if (/itunes-assets\//.test(s)) return Promise.resolve(new Response(new ArrayBuffer(64), { status: 200 })); return of.apply(this, arguments); };
+  try { Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' }, configurable: true }); } catch (_) {}
+};
 const MEAS22 = () => {
   const e = [...document.querySelectorAll('.ds-say.chat')].pop(); if (!e) return null;
   const r = e.getBoundingClientRect(), ov = q => Math.max(0, Math.min(r.right, q.r) - Math.max(r.left, q.l)) * Math.max(0, Math.min(r.bottom, q.b) - Math.max(r.top, q.t));
-  const ic = document.querySelector('.np-ic'); let np = 0;
-  if (ic && getComputedStyle(ic).display !== 'none') { const q = ic.getBoundingClientRect(); if (q.width > 0) np = ov({ l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 }); }
+  // v8.6 Y2：♪ 是 .off（聲音或背景音樂關：灰、點不了）＝不用讓，不算
+  const ic = document.querySelector('.np-ic'); let np = 0, npOn = false;
+  if (ic && getComputedStyle(ic).display !== 'none' && !ic.classList.contains('off')) { const q = ic.getBoundingClientRect(); if (q.width > 0) { npOn = true; np = ov({ l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 }); } }
   const st = window.__lab.stage, sh = st.shop, hs = st.hotspots() || [], A = window.DipLabEngine.askView(window.__lab.run, window.DipLabContent);
   const css = id => { const h0 = hs.find(x => x.id === id); if (!h0 || h0.gone) return null; const q = sh.hotRect(id); return q && q.width > 0 ? { l: q.left, t: q.top, r: q.right, b: q.bottom } : null; };
   let ask = null;
   if (A && A.live && A.state === 'open') { const q = css('bin:' + A.bin); if (q) { const cx = (q.l + q.r) / 2, cy = (q.t + q.b) / 2; ask = { frac: +(ov(q) / ((q.r - q.l) * (q.b - q.t))).toFixed(2), center: cx > r.left && cx < r.right && cy > r.top && cy < r.bottom }; } }
   const ch = window.__lab.crowd.talk(), q = ch ? css('cw-' + ch.id) : null, de = document.documentElement;
-  return { np: Math.round(np), ask, self: q ? +(ov(q) / ((q.r - q.l) * (q.b - q.t))).toFixed(2) : null, side: e.classList.contains('side') ? (e.classList.contains('sl') ? 'L' : 'R') : 'top',
-    inView: r.left >= -0.5 && r.top >= -0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5, scroll: Math.max(0, de.scrollHeight - innerHeight, de.scrollWidth - innerWidth) };
+  return { np: Math.round(np), npOn, ask, self: q ? +(ov(q) / ((q.r - q.l) * (q.b - q.t))).toFixed(2) : null, side: e.classList.contains('side') ? (e.classList.contains('sl') ? 'L' : 'R') : 'top',
+    inView: r.left >= -0.5 && r.top >= -0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5, scroll: Math.max(0, de.scrollHeight - innerHeight, de.scrollWidth - innerWidth),
+    box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] };
+};
+// v8.6 U11b（NOTES-U11b；同 e2e-v8 KEEP11B）：同一串最後一泡換了邊（Y2：第一泡那一側放不下、會蓋 ♪、會蓋說話的人或那一箱中心才准換）＝量「留在第一泡那一側」放不放得下：
+//   把最後一泡複製一顆（拿掉 side／窄寬，照 shop.js 聊天泡泡的寬：泡泡層寬 ≤400＝150、摘句 220，其他 260），擺在第一泡那一側（頭頂＝第一泡下緣往上、水平夾在泡泡層裡；
+//   身體右／左＝第一泡那一邊的外緣、垂直置中），出泡泡層（各留 2 px，同 shop.js）、蓋 ♪（含點擊區）、蓋說話的人 >25%、蓋那一箱中心＝放不下（換邊合理）；都沒有＝放得下（不該換）
+const KEEP22 = ([fb, fs]) => {
+  const e = [...document.querySelectorAll('.ds-say.chat')].pop(); if (!e || !fb) return null;
+  const ovl = e.closest('.ds-overlay') || e.parentNode, S = ovl.getBoundingClientRect(), t0 = window.__lab.crowd.talk();
+  const cw = ovl.clientWidth <= 400 ? (t0 && t0.quote ? 220 : 150) : 260;
+  const c = e.cloneNode(true); c.classList.remove('side', 'sl', 'sr'); c.style.maxWidth = cw + 'px'; c.style.left = '0px'; c.style.top = '0px'; c.style.visibility = 'hidden'; c.style.transform = 'none';
+  e.parentNode.appendChild(c); const cr = c.getBoundingClientRect(), w = cr.width, h = cr.height; c.remove();
+  const st = window.__lab.stage;
+  let b;
+  if (fs === 'top') { let l = (fb[0] + fb[2]) / 2 - w / 2; l = Math.max(S.left + 2, Math.min(l, S.right - 2 - w)); b = [l, fb[3] - h, l + w, fb[3]]; }
+  else { const cy = (fb[1] + fb[3]) / 2; b = fs === 'R' ? [fb[0], cy - h / 2, fb[0] + w, cy + h / 2] : [fb[2] - w, cy - h / 2, fb[2], cy + h / 2]; }
+  const ov = q => Math.max(0, Math.min(b[2], q.r) - Math.max(b[0], q.l)) * Math.max(0, Math.min(b[3], q.b) - Math.max(b[1], q.t));
+  const out = b[0] < S.left + 1.5 || b[2] > S.right - 1.5 || b[1] - 1 < S.top + 2 || b[3] > S.bottom - 1.5;
+  const ic = document.querySelector('.np-ic'); let np = 0;
+  if (ic && getComputedStyle(ic).display !== 'none' && !ic.classList.contains('off')) { const q = ic.getBoundingClientRect(); np = ov({ l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 }); }
+  const sh = st.shop, hs = st.hotspots() || [], A = window.DipLabEngine.askView(window.__lab.run, window.DipLabContent);
+  const css = id => { const h0 = hs.find(x => x.id === id); if (!h0 || h0.gone) return null; const q = sh.hotRect(id); return q && q.width > 0 ? { l: q.left, t: q.top, r: q.right, b: q.bottom } : null; };
+  const ch = window.__lab.crowd.talk(), q = ch ? css('cw-' + ch.id) : null, self = q ? ov(q) / ((q.r - q.l) * (q.b - q.t)) : 0;
+  let askC = false; if (A && A.live && A.state === 'open') { const k = css('bin:' + A.bin); if (k) { const cx = (k.l + k.r) / 2, cy = (k.t + k.b) / 2; askC = cx > b[0] && cx < b[2] && cy > b[1] && cy < b[3]; } }
+  return { b: b.map(Math.round), wh: [Math.round(w), Math.round(h)], out, np: Math.round(np), self: +self.toFixed(2), askC, fits: !out && !np && self <= 0.25 && !askC };
 };
 async function lc22(browser, w, h, size) {
   const seed = { v7: '1', runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 8, seedKey: '20261107', hp: 13, maxHp: 13, atk: 2, def: 1, level: 4, money: 6000, seen: TIPS_SEEN };
   const regulars = { v: 1, n: 3, met: { xiaoyu: { talks: 2, againAt: '', seen: {} } }, seen: { passer: [], owner: {} }, enc: { offered: 0, fought: 0, won: 0, lost: 0 }, tv: { first: true, said: [] } };
-  const { ctx, page } = await openNight(browser, w, h, { seed, regulars, settle: 1500 });
+  const { ctx, page } = await openNight(browser, w, h, { seed, regulars, settle: 1500, sound: true, route: p => p.addInitScript(FAKE22) });
   const rows = [];
   let A = null, who = null, n = 0;
   try {
@@ -1678,16 +1713,18 @@ async function lc22(browser, w, h, size) {
       const first = await C(page, MEAS22);
       for (let g = 0; g < 8; g++) { const s = await chatS(page); if (!s || !s.more) break; await C(page, () => window.__lab.crowd.next()); await sleep(200); }
       await sleep(350);
-      rows.push({ sp, first, last: await C(page, MEAS22) });
+      const last = await C(page, MEAS22), keep = first && last && first.side !== last.side ? await C(page, KEEP22, [first.box, first.side]) : null;   // v8.6 U11b：換邊了＝量留在原來那邊放不放得下
+      rows.push({ sp, first, last, keep });
       await C(page, () => window.__lab.crowd.close()); await sleep(200);
     }
   } catch (err) { rows.push({ ex: err.message }); }
   const e = errs(page);
   const bad = m => !m || m.np > 0 || !!(m.ask && (m.ask.center || m.ask.frac > 0.4)) || m.self == null || m.self > 0.25 || !m.inView || m.scroll > 1;
-  const badRows = rows.filter(r => r.ex || r.tap === false || bad(r.first) || bad(r.last));
-  const f = m => m ? `${m.side}${m.np ? ' ♪' + m.np : ''}${m.ask && (m.ask.center || m.ask.frac > 0.4) ? ' 箱' + m.ask.frac : ''}${m.self > 0.25 ? ' 人' + m.self : ''}${m.inView ? '' : ' 出畫面'}` : '無';
+  // v8.6 Y2：♪ 亮著、同一串同一側（v8.6 U11b：換邊只在留在原來那邊放不下時算對〔KEEP22〕；Y8 冷知識變多之後 375 c-citypop 那串最後一段摘句在頭頂會蓋 ♪）
+  const badRows = rows.filter(r => r.ex || r.tap === false || bad(r.first) || bad(r.last) || !r.first.npOn || (r.first.side !== r.last.side && !(r.keep && !r.keep.fits)));
+  const f = m => m ? `${m.side}${m.np ? ' ♪' + m.np : ''}${m.npOn ? '' : ' ♪沒亮'}${m.ask && (m.ask.center || m.ask.frac > 0.4) ? ' 箱' + m.ask.frac : ''}${m.self > 0.25 ? ' 人' + m.self : ''}${m.inView ? '' : ' 出畫面'}` : '無';
   record('LC22', size, !!A && A.state === 'open' && n === 9 && rows.length === 9 && !badRows.length && !e.length,
-    `委託 ${A && A.who}／${A && A.bin}（${A && A.state}）；${who} 九個停留點（第一泡／最後一泡）：${rows.map(r => r.ex ? '例外 ' + r.ex : r.tap === false ? r.sp + ' 點不到' : `${r.sp} ${f(r.first)}／${f(r.last)}`).join('、')}` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
+    `委託 ${A && A.who}／${A && A.bin}（${A && A.state}）；${who} 九個停留點（第一泡／最後一泡）：${rows.map(r => r.ex ? '例外 ' + r.ex : r.tap === false ? r.sp + ' 點不到' : `${r.sp} ${f(r.first)}／${f(r.last)}${r.keep ? `〔換邊：留在原邊 ${JSON.stringify(r.keep)}〕` : ''}`).join('、')}` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
   await ctx.close();
 }
 

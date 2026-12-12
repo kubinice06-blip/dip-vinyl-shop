@@ -15,7 +15,7 @@
  *   redraw() ; pause(on) ; yield([x,y]|spot) ; clearSpot([x,y]|spot, o?) ; clearRoute(points, o?) ; clearDuel() → Promise
  *   state() ; clear() ; doorLog()
  *   clearRoute 的 o：{ who:'f'|'o'|'p'（這個人走到路線終點前，這條路上不准有人停）, door:true（主線客人推門：門晃一下＋到站＋1.2 秒前門不給路人用）}
- *   聊天：talk(who, hot)＝點人 ; ownerTalk(bubbles?)＝老闆講一段 ; chatClose() ; chatTill()→Date.now 基準 ; chatState() ; chatNext()
+ *   聊天：talk(who, hot)＝點人 ; ownerTalk(bubbles?, {tap}?)＝老闆講一段（tap false＝聊聊最後一泡照舊計時；v8.6 Y4） ; chatClose() ; chatTill()→Date.now 基準 ; chatState() ; chatNext()
  *   第二階段（切磋，棒 4b）：handOff、takeBack、encActive、encDecline、encMark、encSay、encClear（§7.3；邀請、面板、記帳在 ui.js sparNight）
  *   v6 第 3 條（店主 11-28）：encWant、encSayAt；host.encHeld()→bool（邀請面板開著）、host.encGone(who)（他逛完出門）——想切磋的熟客跟大家一樣逛，點他聊天才有切磋
  *   v8 委託（dev/v8/SPEC.md §4.1、§6-4；施工筆記 dev/v8/build/NOTES-U2.md）：askWant(who|null, key, {told, came})＝帶委託的熟客（不在店裡＝門空了推門進來，這一件只一次；
@@ -1248,6 +1248,9 @@
       el = t.say(c.id, String(b.text), { chat: true, who: c.name, more: more, quote: !!b.quote, src: b.src || '', tone: c.id === 'o' ? 'owner' : null, ms: ms ? Math.max(1, Math.round(ms)) : 0,
         sideIfCover: c.sideIfCover != null ? c.sideIfCover : undefined,
         avoid: typeof H.bubAvoid === 'function' ? function () { return H.bubAvoid(c.who); } : null,   // v8.5 X2：泡泡不蓋 ♪、委託那一箱（ui.js 給；v8 關＝null 照現行）
+        // v8.6 Y2（dev/v8/build/MAIN.md 第七輪；NOTES-U11a）：同一串後面幾泡沿用第一泡那一側（'T' 頭頂／'R'／'L'；shop.js 放不下或會蓋 ♪ 才換）；只在 avoid 有值（v8 開著）時 shop.js 才看
+        keepSide: c.i > 0 && c.side ? c.side : null,
+        onSide: c.i === 0 ? function (sd) { if (S.chat === c && c.i === 0) c.side = sd; } : null,
         moreText: more && b.moreText ? String(b.moreText) : '', tapEnd: !more && (!!b.wait || tapLast),
         play: b.play && typeof H.play === 'function' ? function (btn) { try { return H.play(b.play, btn); } catch (e) { console.error(e); return false; } } : null,
         onTap: function () { if (S.chat === c && c.el === el) chatNext(c); },
@@ -1360,12 +1363,13 @@
     return true;
   }
   // 老闆講話（聊聊、第一次提示）：同一套泡泡；bubbles 沒給＝問 host.chat('owner') 挑一段
-  function ownerTalk(bubbles) {
+  function ownerTalk(bubbles, o) {
     var t = st(); if (!t || !H.on) return null;
     hook();
     chatClose();
     // v8.5 X9（NOTES-U9 留給主線；NOTES-U10）：點老闆「聊聊」（bubbles 沒給＝問 host.chat('owner')）＝老闆對你講話，最後一泡也等點（tap，同 V3）；老闆第一次的提示（帶 bubbles）照舊計時
-    var c = { id: 'o', sl: null, who: 'owner', name: nameOf('owner'), voice: voiceOf('owner'), bubbles: [], i: 0, pending: true, until: Date.now() + 2500, tap: !(bubbles && bubbles.length) };
+    //   v8.6 Y4（dev/v8/build/MAIN.md 第七輪；NOTES-U11b）：o.tap false＝照舊計時（ui.js 給：這一趟沒有 v8 快照＝false）；沒給 o＝照 X9
+    var c = { id: 'o', sl: null, who: 'owner', name: nameOf('owner'), voice: voiceOf('owner'), bubbles: [], i: 0, pending: true, until: Date.now() + 2500, tap: !(bubbles && bubbles.length) && !(o && o.tap === false) };
     S.chat = c;
     if (bubbles && bubbles.length) { c.pending = false; c.bubbles = bubbles; chatShow(c); return true; }
     if (typeof H.chat !== 'function') { S.chat = null; return null; }

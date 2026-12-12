@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-13｜dip-vinyl-shop｜game-lab v8.6：委託第一泡的 ▶ 自成一格不再吸走「下一句」、委託那位的泡泡不蓋他本人且同一串不換邊、細條第三段才算講過、v8 關時老闆聊聊與冷知識數值照舊、冷知識不講委託那張、老闆剛開口點熟客不再兩人同時講、委託沒講完重新整理他會再進店一次（主線裁定 Y1–Y10；預覽分支 `claude/v7-fun`，還沒合正式站）
+
+- 裁定全文 `game-lab/dev/v8/build/MAIN.md`「第七輪」與「第七輪收件」。工作流：U11a（Y1、Y2、Y10）→ U11b（Y3–Y9）→ 獨立驗證 VERIFY7 ∥ 程式審查（rev7）；筆記 `dev/v8/build/NOTES-U11a.md`、`NOTES-U11b.md`、`VERIFY7.md`、`TUNING.md` §8、量尺 `dev/v8/build/tv-pool.mjs --human`。
+- **Y1** shop.js fillChat：有 ▶ 的泡泡（`.haspl`）字包進 `.bd`、▶ 是 `.bd` 的兄弟（36×28 右上角）、`PL_AREA` 15000；Chrome 觸控校正吸到 ▶ 的點從 14.9–18.6% 降到 5.3–6.8%（只剩 ▶ 自己那格、中央 0）。**Y2** shop.js `ovOf`／`selfOf`／`avoidCost`＋上下錯開候選＋窄泡泡候選＋`keepSide`／`onSide`（crowd.js 傳）；♪ `.off` 不讓（ui.js crowdBubAvoid）。**Y3** askSegs 一份、細條也第三段記 told。**Y4** X9、冷知識新值只在 v8 開著（`v8Any`、`ownerTalk(b,{tap})`；`C.trivia` 回 gap 3／maxTrip 3，新值 `C.v8.ask.trivia` {w 30, wz 40, gap 2, maxTrip 5}，check-content 認得）。**Y5** `tvAskBan()`。**Y6** `UI.askHeard`。**Y7** `talkWho`＋`oWaitAt`（600 ms 內點熟客＝老闆那句先收、聊完重講）。**Y8** 權重 30／40（tv-pool 真人模式 4.42 則／趟、周姐摘句 2.61、連三趟重講 0）。**Y9** `askCame`／`askInMark`、存檔 `save.v8.re`。**Y10** 375x548 名牌壓 ♪ 約 1 秒、點得到，記下不改。
+- 驗證：VERIFY7 沒改遊戲檔；engine.test 3,078,518／0、tutorial 509,837／0、ENGINE_ONLY=6 107,319／0、check-content／check-covers／lint-copy／t8.sh 過；e2e-v8 四尺寸 312／312（U1–U64），其餘 25 支兩尺寸全過，prologue P7 與 market #10 各一格負載下失敗、單獨重跑過。盲玩 7 件委託＋3 次細條：▶ 之後點泡泡中間 1 下就換句（VERIFY6 是 4 件卡 3 件）。主線收件：index.html `?v=129→130`；node --check、check-content（5045 張）、lint-copy、check-covers、t8 過；e2e @390：e2e-v8（U9、U11、U13、U33、U51、U52、U54、U56–U64）16／16、e2e-fb1 13／13、e2e-trivia 8／8、e2e-crowd 38／38。v8.5 那筆欠的 @390：e2e-crowd 38／38、e2e-fb1 13／13（v8.5 收件時跑過）。
+- 已知、記下不修：VERIFY7 Y2 委託第一泡在 22 格（390／360 的 rock、elec 那箱，375 較多）蓋住那一箱中心（第一段還沒講是哪箱；修法見 MAIN「第七輪收件」(c)）；Y8 照真玩點法只 3.24 則／趟、周姐摘句 1.00；rev7 低：B1 鍵盤在 ▶ 按 Enter 被吃、B2 試聽放著時重開 ▶ 初值錯、W 他不在店裡老闆照講「點他看看」、S 架上那句／周姐樣板沒排委託那張。接力到此收線。
+- 待店主：盲選 $1,500 與錢不咬人（第 13 位 $9,900–12,400、每位都買盲選，包包 9→31 張）、firstK 保底籤（近全新或首版）、PR #657 合正式站。
+
 ### 2026-12-12｜dip-vinyl-shop｜game-lab v8.5：「！」一定先講委託、泡泡不蓋收音機鈕／委託那箱／說話的人、等點最後一泡 20 秒收＋■ 記號＋鍵盤收得掉、認識周姐不再介紹、委託第三段才算講過（主線裁定 X1–X11；預覽分支 `claude/v7-fun`，還沒合正式站）
 
 - 裁定全文 `game-lab/dev/v8/build/MAIN.md`「第六輪」。工作流：畫面 U10 → 獨立驗證 VERIFY6 ∥ 程式審查（rev6）；筆記 `dev/v8/build/NOTES-U10.md`、`VERIFY6.md`、`TUNING.md` §7、量尺 `dev/v8/build/tv-pool.mjs`。

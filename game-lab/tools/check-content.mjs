@@ -1995,7 +1995,13 @@ export function v8Problems(C, E) {
   }
   const REG = obj(C.regulars) ? Object.keys(C.regulars) : [];
   if (ok(obj(V.ask), 'v8.ask 要是物件')) {
-    keys(V.ask, ['from', 'perRound', 'by', 'like'], 'v8.ask');
+    keys(V.ask, ['from', 'perRound', 'by', 'like', 'trivia'], 'v8.ask');
+    // v8.6 Y4／Y8（dev/v8/build/MAIN.md 第七輪；NOTES-U11b）：ask.trivia＝委託開著的一趟（快照帶著）熟客冷知識改用的數字（ui.js TVV），範圍同 C.trivia；拿掉＝照 C.trivia
+    if (V.ask.trivia !== undefined && ok(obj(V.ask.trivia), 'v8.ask.trivia 要是物件')) {
+      const TR = { w: [0, 100], wz: [0, 100], againP: [0, 1], gap: [0, 20, 1], maxTrip: [1, 10, 1] };
+      keys(V.ask.trivia, Object.keys(TR), 'v8.ask.trivia');
+      for (const [k, [a, b, isInt]] of Object.entries(TR)) if (V.ask.trivia[k] !== undefined) ok(isInt ? int(V.ask.trivia[k], a, b) : num(V.ask.trivia[k], a, b), 'v8.ask.trivia.' + k + ' 要是 ' + a + '–' + b + (isInt ? ' 的整數' : ''));
+    }
     ok(int(V.ask.from, 1, 999), 'v8.ask.from 要是 ≥1 的整數');
     ok(V.ask.like === undefined || typeof V.ask.like === 'boolean', 'v8.ask.like 要是布林（v8.3 T6：委託那一箱放兩張像的；拿掉＝不放）');
     ok(V.ask.perRound === 1, 'v8.ask.perRound 要是 1（一輪一件；engine 一輪只出一件）');

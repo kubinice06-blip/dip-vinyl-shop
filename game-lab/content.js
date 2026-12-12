@@ -3274,8 +3274,8 @@
   //   on＝退回開關（false＝ui.js 一行都不走：不抓 trivia.json、權重表不加、hello 不改＝0907a571a 逐字）；w／wz＝冷知識的權重（周姐 wz）；againP＝again 那段換成冷知識的機率；
   //   gap＝全店兩段冷知識至少隔幾段；maxTrip＝一趟最多幾段；srcW＝三個來源（你包包／他停那箱架上／他自己帶的）的權重、firstSrc＝第一次見面保證段講哪個來源；
   //   outP＝講完接收尾句的機率；ring＝存檔記講過的條目上限；maxAlbum＝泡泡小字的專輯名超過幾字就截（截完補「…」）；timeout＝載 trivia.json 的逾時（ms）；site／srcFmt＝泡泡小字「《專輯》・站名」
-  //   v8.5 X11（主線第六輪）：maxTrip 3→5、gap 3→2（池量過夠用：60 人×150 趟模擬連三趟 0 重講、said 不到 400；dev/v8/build/tv-pool.mjs、TUNING.md）。sim／engine 不讀 C.trivia（t8 不受影響）
-  C.trivia = { on: true, w: 15, wz: 25, againP: 0.25, gap: 2, maxTrip: 5, srcW: { bag: 30, shelf: 40, own: 30 }, firstSrc: 'bag', outP: 0.5, ring: 400, maxAlbum: 12, timeout: 2500,
+  //   v8.5 X11（主線第六輪）改過 maxTrip 3→5、gap 3→2；v8.6 Y4（主線第七輪；NOTES-U11b）：這裡回到原值（v8 關照舊），v8 的數值搬到 C.v8.ask.trivia（ui.js TVV 讀這一趟的 v8 快照）
+  C.trivia = { on: true, w: 15, wz: 25, againP: 0.25, gap: 3, maxTrip: 3, srcW: { bag: 30, shelf: 40, own: 30 }, firstSrc: 'bag', outP: 0.5, ring: 400, maxAlbum: 12, timeout: 2500,
     site: { wikipedia: '維基百科', discogs: 'Discogs', allmusic: 'AllMusic', pitchfork: 'Pitchfork', bandcamp: 'Bandcamp', musicbrainz: 'MusicBrainz' }, srcFmt: '《{album}》・{site}' };
   C.triviaTag = '新';
   // C.triviaLines：冷知識段的開場（tvIn）與收尾（tvOut），熟客口吻（設計 A-2 表；tag 新）。另一個陣列、不併進 C.chat：C.trivia.on false 時 C.chat 一字不差（check-content LD3 句數、crowd.test 不動）。
@@ -3745,7 +3745,10 @@
     //   from：第 2 輪一度回退到 8，主線驗收挪回 3（第一件在第 3、4 位之間；TUNING §3 量過）
     //   like：v8.3 T6（dev/v8/build/MAIN.md 第四輪；NOTES-E5）＝委託那一箱另外放兩張「像的」（同一箱的真卡：一張同年代、不同開頭；一張同開頭、不同年代），
     //     只看年代或只看開頭都是兩選一，年代＋開頭或 ▶ 試聽才唯一。像的是普通貨（原價能買、不算委託）。拿掉／false＝照 v8.2（只插目標）
-    ask: { from: 3, perRound: 1, by: { xiaoyu: 'mint', akai: 'first', datou: 'sign', afang: 'mint', laochen: 'first', zhoujie: 'sign' }, like: true },
+    // ask.trivia：v8.6 Y4／Y8（dev/v8/build/MAIN.md 第七輪；NOTES-U11b；TUNING.md §8）＝委託開著的一趟（快照 run.v8.ask 帶著它）熟客冷知識改用的數字，有寫的鍵蓋過 C.trivia（ui.js TVV 讀這一趟的快照）：
+    //   gap／maxTrip（v8.5 X11 的 2／5 搬過來）、w／wz（冷知識的權重；卡住的是這個，不是一趟上限）。放在 ask 底下＝跟著委託那條規則進快照（C.v8 頂層只准 on／rules／ui＋V8_SEC 那幾節，engine 測試 9527）；
+    //   engine／sim 不讀它；v8 關（?v8=0、沒有快照）或委託關著＝C.trivia 原值
+    ask: { from: 3, perRound: 1, by: { xiaoyu: 'mint', akai: 'first', datou: 'sign', afang: 'mint', laochen: 'first', zhoujie: 'sign' }, like: true, trivia: { w: 30, wz: 40, gap: 2, maxTrip: 5 } },
     // first：v8.2 S5（dev/v8/build/MAIN.md 第三輪；NOTES-E4）＝第一個市集固定組（C.waveC.stall.fair.first）裡換成唱片醫生的那一格（店裡唱盤：樂歷在錄音室那格照拿、在這一趟不加戰力，
     //   讓位最不傷；飲料攤要回聲望、倉庫是第一件免費配件、挖寶與算命是第一個市集的互動，都不換）。拿掉＝第一個市集照舊
     doc: { mint: true, max: 1, price: 2000, first: 'home' },   // 整新沿用唱片醫生「重壓」的 $2,000（C.waveC.stall.fair.doctor.press）

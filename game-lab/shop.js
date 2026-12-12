@@ -2166,24 +2166,34 @@
     // 聊天泡泡（活店 SPEC-H §5.2）的內容：第一行小字＝誰在講；quote＝字外加「」、下緣一行出處；more＝右下角 ▼、整個泡泡吃點擊（點＝o.onTap）
     function fillChat(el, text, o) {
       el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
-      if (o.who) { var w = document.createElement('span'); w.className = 'who'; w.textContent = o.who; el.appendChild(w); }
-      // 摘句外加「」；原句裡的「」改成『』（台灣排版：引號裡的引號用雙引號；build2 審查：30 句變成「…「…」…」）
-      var tx = document.createElement('span'); tx.className = 'tx'; tx.textContent = o.quote ? '「' + String(text).replace(/「/g, '『').replace(/」/g, '』') + '」' : text; el.appendChild(tx);
-      if (o.quote) { el.classList.add('quote'); if (o.src) { var sr = document.createElement('span'); sr.className = 'src'; sr.textContent = o.src; el.appendChild(sr); } }
-      // v8 委託（crowd.js chatShow）：o.play(鈕)＝泡泡裡一顆 ▶（試聽；按了不換句，回 true＝在放）；o.moreText＝▼ 換成一行字鈕（「還有呢？」）；o.tapEnd＝最後一句也點了才收（等點）
+      // v8.6 Y1（VERIFY6 疑問 1；dev/v8/build/MAIN.md 第七輪；NOTES-U11a）：有 ▶ 的泡泡（委託第一段）＝▶ 移出字行、疊在泡泡右上自己一格（36×28，字的右邊讓出那一格），字放在 .bd 裡、蓋滿整顆泡泡（內距搬進 .bd）。
+      //   ▶ 在右上角（名字那行旁邊），離泡泡中央遠；
+      //   Chrome 觸控校正：可點的內層（▶）在可點的外層（泡泡）裡，外層整個不算候選＝▶ 旁邊 10–16 px 的點全吸到 ▶（VERIFY6：▶ 框 3.9%、吸走 15–19%、剛好在泡泡正中央）。
+      //   .bd 跟 ▶ 是兄弟、也吃點擊（空的 click，只為了讓它算「點得到」），按在 .bd 上就是 .bd 贏＝只剩 ▶ 自己那一格會放試聽；.bd 的點擊照樣冒泡到泡泡（下一句）
+      var pl = null, box = el;
       if (typeof o.play === 'function') {
-        var pl = document.createElement('button'); pl.type = 'button'; pl.className = 'pl'; pl.setAttribute('aria-label', '播放試聽'); pl.setAttribute('aria-pressed', 'false');
+        el.classList.add('haspl');
+        box = document.createElement('div'); box.className = 'bd'; box.addEventListener('click', function () {}); el.appendChild(box);
+      }
+      if (o.who) { var w = document.createElement('span'); w.className = 'who'; w.textContent = o.who; box.appendChild(w); }
+      // 摘句外加「」；原句裡的「」改成『』（台灣排版：引號裡的引號用雙引號；build2 審查：30 句變成「…「…」…」）
+      var tx = document.createElement('span'); tx.className = 'tx'; tx.textContent = o.quote ? '「' + String(text).replace(/「/g, '『').replace(/」/g, '』') + '」' : text; box.appendChild(tx);
+      if (o.quote) { el.classList.add('quote'); if (o.src) { var sr = document.createElement('span'); sr.className = 'src'; sr.textContent = o.src; box.appendChild(sr); } }
+      // v8 委託（crowd.js chatShow）：o.play(鈕)＝泡泡裡一顆 ▶（試聽；按了不換句，回 true＝在放）；o.moreText＝▼ 換成一行字鈕（「還有呢？」）；o.tapEnd＝最後一句也點了才收（等點）
+      if (box !== el) {
+        pl = document.createElement('button'); pl.type = 'button'; pl.className = 'pl'; pl.setAttribute('aria-label', '播放試聽'); pl.setAttribute('aria-pressed', 'false');
         pl.addEventListener('pointerdown', function (ev) { if (ev.stopPropagation) ev.stopPropagation(); });
         pl.addEventListener('click', function (ev) {
           if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
           var on = false; try { on = !!o.play(pl); } catch (e) { console.error(e); }
           pl.classList.toggle('on', on); pl.setAttribute('aria-pressed', String(on)); pl.setAttribute('aria-label', on ? '停止試聽' : '播放試聽');
         });
-        tx.appendChild(pl);
+        el.appendChild(pl);
+        var sp = document.createElement('span'); sp.className = 'plsp'; sp.setAttribute('aria-hidden', 'true'); box.insertBefore(sp, box.firstChild);   // 讓出 ▶ 那一格（浮在右上角，名字那行和字的第一行繞開；shop.css）
       }
       if (!o.more && !o.tapEnd) return;
       el.classList.add(o.more ? 'more' : 'tapend'); el.setAttribute('tabindex', '0');
-      if (o.more) { var nx = document.createElement('span'); nx.className = 'nx' + (o.moreText ? ' tx2' : ''); nx.setAttribute('aria-hidden', 'true'); nx.textContent = o.moreText ? o.moreText + ' ▼' : '▼'; el.appendChild(nx); }
+      if (o.more) { var nx = document.createElement('span'); nx.className = 'nx' + (o.moreText ? ' tx2' : ''); nx.setAttribute('aria-hidden', 'true'); nx.textContent = o.moreText ? o.moreText + ' ▼' : '▼'; box.appendChild(nx); }
       // VERIFY5 B1：點人那一下（畫布 pointerup 就開聊天）第一泡剛好出在手指底下＝同一下的 click 落在新泡泡上、直接換到第二泡（375x548 右排三格必中：委託第一段連同 ▶ 被跳過）。
       //   泡泡出現 WAIT_GUARD 內、按下去的那一下不是按在這顆泡泡上（沒有它自己的 pointerdown）＝叫出它的那一下的尾巴，不算點泡泡。真的按在泡泡上（pointerdown 在它身上）照常換句；鍵盤、程式的 click() 不受影響
       var born = now(), armed = false;
@@ -2228,22 +2238,47 @@
         }
       });
       var a = actors[id];
-      if (a && !a.hidden) { var s0 = toCss(a.x - 5 * KS, a.y - a.head), s1 = toCss(a.x + 5 * KS, a.y + 1); out.push({ r: [s0.x, s0.y, s1.x - s0.x, s1.y - s0.y], how: 'self' }); }
+      if (a && !a.hidden) {
+        // v8.6 Y2：說話的人＝身體框（腳底到頭頂、x±5 格）；他的點擊熱點（cw-，跟著他走的那個）也一起看（r2），兩個取蓋得多的
+        var s0 = toCss(a.x - 5 * KS, a.y - a.head), s1 = toCss(a.x + 5 * KS, a.y + 1), sv = { r: [s0.x, s0.y, s1.x - s0.x, s1.y - s0.y], how: 'self' };
+        syncFollow();
+        for (var i = 0; i < hots.length; i++) { var fh = hots[i]; if (fh.follow === id && !fh.gone && fh.rect) { var fq = fh.rect, f0 = toCss(fq[0], fq[1]); sv.r2 = [f0.x, f0.y, fq[2] * scale, fq[3] * scale]; break; } }
+        out.push(sv);
+      }
       return out;
     }
-    function avoidHit(b, v) {
-      var r = v.r, ix = Math.max(0, Math.min(b[0] + b[2], r[0] + r[2]) - Math.max(b[0], r[0])), iy = Math.max(0, Math.min(b[1] + b[3], r[1] + r[3]) - Math.max(b[1], r[1]));
-      if (v.how === 'any') return ix * iy > 0;
-      var f = ix * iy / Math.max(1, r[2] * r[3]);
-      if (v.how === 'self') return f > 0.25;
+    // 泡泡框 b 蓋到 r 多少：{ a：面積、f：佔 r 的比例、c：蓋到 r 的中心 }
+    function ovOf(b, r) {
+      var ix = Math.max(0, Math.min(b[0] + b[2], r[0] + r[2]) - Math.max(b[0], r[0])), iy = Math.max(0, Math.min(b[1] + b[3], r[1] + r[3]) - Math.max(b[1], r[1]));
       var cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
-      return f > 0.4 || (cx > b[0] && cx < b[0] + b[2] && cy > b[1] && cy < b[1] + b[3]);
+      return { a: ix * iy, f: ix * iy / Math.max(1, r[2] * r[3]), c: cx > b[0] && cx < b[0] + b[2] && cy > b[1] && cy < b[1] + b[3] };
     }
-    // 蓋到哪幾樣 → 一個數（越小越好；第一樣最重：蓋到 ♪ 一定比蓋到那一箱、說話的人糟）
-    function avoidScore(b, AV) { var s = 0; for (var i = 0; i < AV.length; i++) if (avoidHit(b, AV[i])) s += Math.pow(2, AV.length - 1 - i); return s; }
+    function selfOf(b, v) { return Math.max(ovOf(b, v.r).f, v.r2 ? ovOf(b, v.r2).f : 0); }
+    // v8.6 Y2（rev6 A；dev/v8/build/MAIN.md 第七輪；NOTES-U11a）：蓋到哪幾樣 → 一個數（越小越好）。照重到輕：
+    //   ♪（碰到就算）1000 ＞ 那一箱中心或過四成 100 ＞ 說話的人被蓋過半 20 ＞ 過四分之一 10 ＞ 那一箱一角（不到中心、不過四成）1。
+    //   ＝說話的人被蓋過半比蓋到那一箱一角糟（X2 原本說話的人最輕，貼框放會整個蓋住他）；♪ 仍最優先、那一箱中心仍比蓋人糟（X2 的順序）
+    function avoidCost(b, AV) {
+      var s = 0;
+      for (var i = 0; i < AV.length; i++) {
+        var v = AV[i];
+        if (v.how === 'any') { if (ovOf(b, v.r).a > 0) s += 1000; }
+        else if (v.how === 'hot') { var q = ovOf(b, v.r); s += q.f > 0.4 || q.c ? 100 : q.a > 0 ? 1 : 0; }
+        else if (v.how === 'self') { var g = selfOf(b, v); s += g > 0.5 ? 20 : g > 0.25 ? 10 : 0; }
+      }
+      return s;
+    }
+    // v8.6 Y1（NOTES-U11a）：有 ▶ 的泡泡最少多大（CSS px²）：▶ 36×28＝1008，佔 6.7% 以下（觸控吸到 ▶ 的點就是 ▶ 那一格；VERIFY6 plgrid 每 4 px 一點的量法，
+    //   格點剛好對齊 ▶ 邊緣時會多算一排，留到 ≤8%）。150 寬的泡泡＝至少 100 高（多的放在字跟「還有呢？」之間）
+    var PL_AREA = 15000;
     function bubbleFor(id, text, o) {
       var el = document.createElement('div'); el.className = 'ds-say' + (o.tone ? ' ' + o.tone : '') + (o.chat ? ' chat' : '');
       if (o.chat) fillChat(el, text, o); else el.textContent = text;
+      // 有 ▶ 的泡泡：寬給定之後（窄一點的候選也是）面積不夠 PL_AREA 就加高（字那一塊 .tx 的 min-height：多的高度在字跟「還有呢？」之間）
+      var ptx = el.classList.contains('haspl') ? el.querySelector('.tx') : null;
+      var plFit = function () {
+        if (!ptx) return; ptx.style.minHeight = '';
+        var bw0 = el.offsetWidth, bh0 = el.offsetHeight; if (bw0 > 0 && bw0 * bh0 < PL_AREA) ptx.style.minHeight = (ptx.offsetHeight + Math.ceil(PL_AREA / bw0) - bh0) + 'px';
+      };
       return addMark({ el: el, kind: 'say', id: id, chat: !!o.chat, place: function () {
         var a = actors[id]; if (!a) return;
         var head = a.y - a.head - (o.lift || 0) - (tagOn(id) ? 20 / scale : 0), p = toCss(a.x, head);
@@ -2258,7 +2293,7 @@
           var ow0 = ow, mid = ow0 / 2, ax0 = a.x * scale, ctr = Math.abs(ax0 - mid) < ow0 * 0.12, oh0 = 16 * scale;
           el.classList.remove('side', 'sl', 'sr');
           var mw0 = Math.floor(ctr ? ow0 * 0.62 : mid - oh0 - 10);
-          el.style.maxWidth = (chatW ? Math.min(chatW, mw0) : mw0) + 'px';
+          el.style.maxWidth = (chatW ? Math.min(chatW, mw0) : mw0) + 'px'; plFit();
           var w0 = el.offsetWidth, h0 = el.offsetHeight || 24;
           var lo = ctr ? 4 + w0 / 2 : (ax0 < mid ? 4 + w0 / 2 : mid + oh0 + 6 + w0 / 2), hi = ctr ? ow0 - 4 - w0 / 2 : (ax0 < mid ? mid - oh0 - 6 - w0 / 2 : ow0 - 4 - w0 / 2);
           var sh0 = clamp(p.x, lo, Math.max(lo, hi)) - p.x;
@@ -2266,7 +2301,7 @@
           el.style.setProperty('--shift', sh0 + 'px'); el.style.setProperty('--tail', (-sh0) + 'px');
           return;
         }
-        el.style.maxWidth = chatW ? chatW + 'px' : '';
+        el.style.maxWidth = chatW ? chatW + 'px' : ''; plFit();
         var bw = el.offsetWidth, bh2 = el.offsetHeight || 24, sh = 0;
         var side = p.y - bh2 - 8 < (o.chat ? 2 : 0);   // 頭頂放不下（聊天泡泡：上緣不出舞台框）→ 放在身體旁邊
         var right = toCss(a.x + 8 * KS, a.y - 10 * KS), left = toCss(a.x - 8 * KS, a.y - 10 * KS), w = bw;
@@ -2287,7 +2322,7 @@
         }
         if (side && o.chat && !fitR && !fitL && chatW > 150) {
           // 寬泡泡（行家摘句 220）兩邊都放不下：縮回一般聊天的 150 寬（變高）再放身體旁（build2 審查：375×548 周姐站上排，220 寬的摘句夾回舞台框後整個蓋住她）
-          el.style.maxWidth = '150px';
+          el.style.maxWidth = '150px'; plFit();
           bw = el.offsetWidth; bh2 = el.offsetHeight || 24; w = bw;
           top = clamp(right.y, bh2 / 2 + 2, oh - bh2 / 2 - 2);
           fitR = right.x + 6 + w <= ow - 2; fitL = left.x - 6 - w >= 2;
@@ -2296,7 +2331,7 @@
             pick = cR2 && (!cL2 || !lessCover(cL2, cR2)) ? 'R' : 'L';
           }
         }
-        var useRight = false, lx = 0;
+        var useRight = false, lx = 0, tyPx = null;
         if (side) {
           useRight = pick ? pick === 'R' : (fitR || !fitL);
           lx = useRight ? right.x + 6 : left.x - 6;
@@ -2307,41 +2342,105 @@
         if (o.chat) {
           // v8.5 X2：上面挑好的位置（現行）蓋到 ♪／委託那一箱／說話的人＝在頭頂（含左右滑開，尾巴還在泡泡裡）、身體右、身體左裡挑蓋到的最輕的那個；
           //   一樣輕的照 coverOf（擋箱子、封面少的先）；沒有比現行輕的＝照現行（都避不開）
+          // v8.6 Y2（rev6 A；dev/v8/build/MAIN.md 第七輪；NOTES-U11a）：
+          //   (1) 輕重改 avoidCost（說話的人被蓋過半比蓋到那一箱一角糟）；現行只蓋到那一箱一角＝照現行（不為了一角換位置）。
+          //   (2) 身體左右多「上下錯開」的位置（往上、往下挪到尾巴離泡泡上下緣 12 px，或剛好讓開 ♪／那一箱）；尾巴照樣指在他的胸口（--ty），尾巴落不到他身上（頭頂到腳底）的不要。
+          //   (3)「貼框放」只在真的差一點時收：貼完蓋他 ≤25%，或尾巴沒越過他的 x（不然會把他整個蓋住、尾巴指到另一邊）。
+          //   (4) 上面都還蓋到 ♪／那一箱中心／說話的人：身體左右再試「窄一點」的泡泡（剛好讓開 ♪／那一箱、或剛好放得下那一邊；最窄 100，有 ▶ 的 110），會變高、但不用蓋東西。
+          //   (5) o.keepSide（crowd.js：同一串第一泡那一側 'T'／'R'／'L'）：後面幾泡沿用；那一側（含窄一點的）放不下、會蓋 ♪、或比照常挑的多蓋到那一箱中心／說話的人才換。o.onSide(s)＝回報這一泡在哪一側
           var AV = avoidList(o, id);
           if (AV.length) {
-            var curB = side ? (useRight ? [lx, top - bh2 / 2, w, bh2] : [lx - w, top - bh2 / 2, w, bh2]) : [p.x + sh - bw / 2, p.y - 7 - bh2, bw, bh2];
-            var curS = avoidScore(curB, AV);
-            if (curS > 0) {
-              var cands = [], headOk = p.y - bh2 - 8 >= 2;
-              if (headOk) {
+            var chestY = right.y, headY = toCss(a.x, a.y - a.head).y, footY = toCss(a.x, a.y).y, selfV = null, W0 = w, H0 = bh2;
+            AV.forEach(function (v) { if (v.how === 'self') selfV = v; });
+            var mk = function (sd, rt, x0, cy, ty, s, cw, chh) {
+              return { side: sd, right: rt, lx: x0, top: cy, ty: ty, sh: s, w: cw, h: chh, b: sd ? [rt ? x0 : x0 - cw, cy - chh / 2, cw, chh] : [p.x + s - cw / 2, p.y - 7 - chh, cw, chh] };
+            };
+            var cur = side ? mk(true, useRight, lx, top, null, 0, w, bh2) : mk(false, false, 0, 0, null, sh, bw, bh2);
+            cur.cost = avoidCost(cur.b, AV);
+            // 身體右／左（X：{ rt, x, tight }）在 cw×chh 大小下、上下各種錯法的候選
+            var sides = function (X, cw, chh, out, nw) {
+              var lo = chh / 2 + 2, hi = oh - chh / 2 - 2, d = Math.max(0, chh / 2 - 12), seen = {};
+              if (hi < lo) return;
+              var cys = [clamp(chestY, lo, hi), chestY - d, chestY + d];
+              AV.forEach(function (v) { if (v.how !== 'self') cys.push(v.r[1] - 2 - chh / 2, v.r[1] + v.r[3] + 2 + chh / 2); });
+              cys.forEach(function (cy0, k) {
+                var cy = clamp(cy0, lo, hi), key = Math.round(cy); if (seen[key]) return; seen[key] = 1;
+                var ty = null;
+                if (k > 0 || nw) {   // 上下錯開的（或窄的）：尾巴照樣指他的胸口（夾在泡泡上下緣 12px 內），而且要落在他身上（頭頂到腳底）
+                  var tyY = chh < 24 ? cy : clamp(chestY, cy - chh / 2 + 12, cy + chh / 2 - 12);
+                  if (tyY < headY + 2 || tyY > footY - 2) return;
+                  ty = tyY - (cy - chh / 2);
+                }
+                var c = mk(true, X.rt, X.x, cy, ty, 0, cw, chh); c.nw = nw || 0;
+                if (X.tight && selfV) {
+                  var crossed = X.rt ? c.b[0] < p.x : c.b[0] + c.b[2] > p.x;
+                  if (crossed && selfOf(c.b, selfV) > 0.25) return;   // 貼框不是差一點（尾巴越過他、又蓋他超過四分之一）＝不收
+                }
+                c.cost = avoidCost(c.b, AV);
+                out.push(c);
+              });
+            };
+            var all = null, candsAll = function () {
+              if (all) return all;
+              all = [];
+              if (p.y - bh2 - 8 >= 2) {   // 頭頂（含左右滑開清掉那一樣，尾巴離泡泡邊 ≥14px）
                 var sh0 = sideShift(el, p.x), shs = [sh0], lim = Math.max(0, bw / 2 - 14);
                 AV.forEach(function (v) { shs.push(v.r[0] - 2 - (p.x + bw / 2), v.r[0] + v.r[2] + 2 - (p.x - bw / 2)); });
                 shs.forEach(function (s) {
                   if (Math.abs(s) > lim && s !== sh0) return;
                   var bx = p.x + s - bw / 2; if (bx < 2 - 0.5 || bx + bw > ow - 2 + 0.5) return;
-                  cands.push({ side: false, sh: s, b: [bx, p.y - 7 - bh2, bw, bh2] });
+                  var c = mk(false, false, 0, 0, null, s, bw, bh2); c.cost = avoidCost(c.b, AV); all.push(c);
                 });
               }
-              if (fitR) cands.push({ side: true, right: true, lx: right.x + 6, b: [right.x + 6, top - bh2 / 2, w, bh2] });
-              if (fitL) cands.push({ side: true, right: false, lx: left.x - 6, b: [left.x - 6 - w, top - bh2 / 2, w, bh2] });
-              // 那一邊差一點放不下：貼著舞台框放（會疊到他一點肩膀；疊太多＝「蓋到說話的人」，自己會輸給別的位置）
-              var lxR = Math.min(right.x + 6, ow - 2 - w), lxL = Math.max(left.x - 6, 2 + w);
-              if (!fitR && lxR >= 2) cands.push({ side: true, right: true, lx: lxR, b: [lxR, top - bh2 / 2, w, bh2] });
-              if (!fitL && lxL <= ow - 2) cands.push({ side: true, right: false, lx: lxL, b: [lxL - w, top - bh2 / 2, w, bh2] });
-              var cv = function (c) { return c.cv || (c.cv = coverOf(c.b)); };
-              var best = cands.filter(function (c) { c.s = avoidScore(c.b, AV); return c.s < curS; })
-                .sort(function (x, y) { return x.s - y.s || (lessCover(cv(x), cv(y)) ? -1 : lessCover(cv(y), cv(x)) ? 1 : 0); })[0] || null;
-              if (best) {
-                side = best.side;
-                if (side) { useRight = best.right; lx = best.lx; } else sh = best.sh;
-              }
+              // 身體右、身體左；那一邊差一點放不下＝貼著舞台框放（tight，sides 裡再看是不是真的差一點）
+              if (fitR) sides({ rt: true, x: right.x + 6 }, w, bh2, all); else { var lxR = Math.min(right.x + 6, ow - 2 - w); if (lxR >= 2) sides({ rt: true, x: lxR, tight: true }, w, bh2, all); }
+              if (fitL) sides({ rt: false, x: left.x - 6 }, w, bh2, all); else { var lxL = Math.max(left.x - 6, 2 + w); if (lxL <= ow - 2) sides({ rt: false, x: lxL, tight: true }, w, bh2, all); }
+              return all;
+            };
+            // 窄一點的（只放身體左右）：寬度＝剛好讓開每一樣（♪、那一箱）或剛好放得下那一邊；量一次高度（max-width 改了要重排）
+            var narrow = null, narrowAll = function () {
+              if (narrow) return narrow;
+              narrow = [];
+              var minW = el.classList.contains('haspl') ? 110 : 100, xR = right.x + 6, xL = left.x - 6, ws = {}, mw0 = el.style.maxWidth;
+              var add = function (v) { v = Math.floor(v); if (v >= minW && v <= W0 - 4) ws[v] = 1; };
+              add(ow - 2 - xR); add(xL - 2);
+              AV.forEach(function (v) { if (v.how === 'self') return; if (v.r[0] > xR) add(v.r[0] - 2 - xR); if (v.r[0] + v.r[2] < xL) add(xL - (v.r[0] + v.r[2]) - 2); });
+              Object.keys(ws).map(Number).sort(function (x, y) { return y - x; }).slice(0, 4).forEach(function (nw) {
+                el.style.maxWidth = nw + 'px'; plFit();
+                var cw = el.offsetWidth, chh = el.offsetHeight || 24;
+                if (xR + cw <= ow - 2) sides({ rt: true, x: xR }, cw, chh, narrow, nw);
+                if (xL - cw >= 2) sides({ rt: false, x: xL }, cw, chh, narrow, nw);
+              });
+              el.style.maxWidth = mw0; plFit();   // 量完放回原本的寬（挑中窄的才在下面改）
+              return narrow;
+            };
+            var cv = function (c) { return c.cv || (c.cv = coverOf(c.b)); };
+            var dist = function (c) { return Math.abs(c.b[0] - cur.b[0]) + Math.abs(c.b[1] - cur.b[1]); };
+            var bestOf = function (list) {
+              return list.slice().sort(function (x, y) { return x.cost - y.cost || (lessCover(cv(x), cv(y)) ? -1 : lessCover(cv(y), cv(x)) ? 1 : 0) || (y.nw || 1e4) - (x.nw || 1e4) || dist(x) - dist(y); })[0] || null;
+            };
+            var sideKey = function (c) { return c.side ? (c.right ? 'R' : 'L') : 'T'; };
+            var fin = cur;
+            if (cur.cost >= 5) { var bst = bestOf(candsAll().filter(function (c) { return c.cost < cur.cost; })); if (bst) fin = bst; }
+            var keep = o.keepSide === 'T' || o.keepSide === 'R' || o.keepSide === 'L' ? o.keepSide : null;
+            if (keep && sideKey(fin) !== keep) {
+              var okK = function (c) { return !!c && c.cost < 1000 && c.cost <= Math.max(fin.cost, 4); };
+              var kb = bestOf(candsAll().filter(function (c) { return sideKey(c) === keep; }));
+              if (!okK(kb) && keep !== 'T') kb = bestOf(narrowAll().filter(function (c) { return sideKey(c) === keep; }));
+              if (okK(kb)) fin = kb;
             }
+            if (fin.cost >= 5) { var nb = bestOf(narrowAll().filter(function (c) { return c.cost < fin.cost; })); if (nb) fin = nb; }
+            if (typeof o.onSide === 'function') { try { o.onSide(sideKey(fin)); } catch (e) { console.error(e); } }
+            if (fin.nw) { el.style.maxWidth = fin.nw + 'px'; plFit(); }
+            side = fin.side;
+            if (side) { useRight = fin.right; lx = fin.lx; top = fin.top; tyPx = fin.ty; } else sh = fin.sh;
           }
         }
         if (side) {
           el.classList.add('side'); el.classList.toggle('sl', !useRight); el.classList.toggle('sr', useRight);
           el.style.left = lx + 'px'; el.style.top = top + 'px';
           el.style.setProperty('--shift', '0px'); el.style.setProperty('--tail', '0px');
+          if (tyPx != null) el.style.setProperty('--ty', Math.round(tyPx - 2) + 'px'); else el.style.removeProperty('--ty');   // --ty 從內緣算（框 2px）
           return;
         }
         el.classList.remove('side', 'sl', 'sr');

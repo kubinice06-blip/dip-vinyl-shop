@@ -86,6 +86,8 @@
   // v8 唱片籤（dev/v8/SPEC.md §6-1；施工筆記 dev/v8/build/NOTES-U1.md）：一律照這一趟的快照（run.v8.rules.tag），不照 content 的開關；沒有快照（?v8=0、序章那一場進行中、舊存檔）＝一個籤都不畫。
   //   v8TagOf(r, id)＝包包裡那張帶的籤（'first'|'mint'|'sign'｜null）；v8TagHTML(k)＝封面左下角那一行小字（.v8t；aria-hidden，讀屏字由呼叫端接在 aria-label）
   function v8r(r, id) { return !!(r && r.prologue !== 'pending' && E && typeof E.v8On === 'function' && E.v8On(r, id)); }
+  // 這一趟有沒有 v8 快照（任何一條開著）：v8.6 Y4（dev/v8/build/MAIN.md 第七輪；NOTES-U11b）老闆「聊聊」等點、冷知識的 v8 數值只在這時候
+  function v8Any(r) { return !!r && ['tag', 'blind', 'ask', 'doc', 'loot'].some(function (k) { return v8r(r, k); }); }
   function V8U(k) { var U = (C && C.v8 && C.v8.ui) || {}; return U[k] == null ? '' : U[k]; }
   function v8TagName(k) { var T = V8U('tag'); return (T && typeof T === 'object' && T[k]) || ''; }
   function v8TagOf(r, id) { return v8r(r, 'tag') && E.tagOf ? E.tagOf(r, id) : null; }
@@ -1265,11 +1267,60 @@
     } });
     var waits = !!(el && el.classList && el.classList.contains('wait'));
     if (k) UI[k] = waits ? el : null;
+    if (id === 'o') UI.oSayArgs = waits ? { el: el, text: text, tone: tone || 'owner', ms: ms, at: Date.now() } : null;   // v8.6 Y7：老闆等點那句（重講用）
     if (id === 'o') UI.oSayTill = waits ? Date.now() + SAY_OPEN : ms ? Date.now() + ms / speed() : 0;
     if (id === 'f') UI.fSayOpen = waits ? Date.now() + SAY_OPEN : 0;
     return el;
   }
   function fSayTill() { return Math.max(UI.fSayTill || 0, UI.fSayOpen || 0); }
+  // v8.6 Y7（VERIFY6 疑問 3／rev6 U；dev/v8/build/MAIN.md 第七輪；NOTES-U11b）：老闆等點那句剛出來（shop.js WAIT_GUARD 600 ms 內）就點熟客＝那一下不算點掉老闆那句（防誤點），
+  //   熟客聊天照開＝兩個人同時講 20 秒。改成：熟客聊天真的開了，老闆那句（stageSay 講的、記得原句）先收起來，聊天收掉、店裡安靜了再講一次同一句
+  //   （直接 stageSay：不再走一位一則、看過的記號，不算看過）；換畫面、換位、換一趟＝不講了。記不得原句的（別的模組直接 stage.say 的）＝熟客聊天等那 600 ms 過了再開
+  //   （到時候老闆那句還在＝當成那一下點在外面：收掉，跟 600 ms 之後點熟客一樣）。只在這一趟有 v8 快照時（MAIN 第六輪 X6／第七輪 Y4 的例外表沒列 Y7＝v8 關照舊）
+  var O_GUARD = 600;
+  function oSayYoung() {
+    var el = UI.oSayEl, A = UI.oSayArgs, now = Date.now();
+    if (el && el.isConnected && el.classList && el.classList.contains('wait') && A && A.el === el && now - A.at < O_GUARD) return { re: A };
+    var any = UI.stageHost ? qs('.ds-say.owner.wait:not(.chat)', UI.stageHost) : null;
+    if (any && UI.oWaitAt && now - UI.oWaitAt < O_GUARD) return { ms: O_GUARD - (now - UI.oWaitAt) };
+    return null;
+  }
+  function oSayBusy() {
+    var tt = D.getElementById('tut'), ci = CI(), X = econ(), now = Date.now();
+    return UI.going || UI.modal || UI.page || (tt && /\bon\b/.test(tt.className)) || (ci && ci.isOpen()) || (X && X.isOpen && X.isOpen()) ||
+      !!qs('.lb-sheet', app()) || !!qs('.lb-toast:not(.out)', app()) || !!crowdCall('chatState') || (+crowdCall('chatTill') || 0) > now || fSayTill() > now ||
+      (UI.oSayEl && (UI.oSayTill || 0) > now) || !!(UI.stageHost && qs('.ds-say.owner', UI.stageHost));
+  }
+  function oSayHold(A) {
+    var r = save.run, B = { text: A.text, tone: A.tone, ms: A.ms, scr: UI.screen, pos: r ? r.pos | 0 : -1, tag: r ? runTag(r) : '' };
+    if (UI.oSayEl === A.el) { UI.oSayEl = null; UI.oSayTill = 0; }
+    UI.oSayArgs = null;
+    stg('say', 'o', null);
+    if (UI.oSayBackIv) clearInterval(UI.oSayBackIv);
+    UI.oSayBack = B;
+    UI.oSayBackIv = setInterval(function () {
+      var r2 = save.run;
+      if (UI.oSayBack !== B || UI.screen !== B.scr || (r2 ? r2.pos | 0 : -1) !== B.pos || (r2 ? runTag(r2) : '') !== B.tag) { if (UI.oSayBack === B) UI.oSayBack = null; clearInterval(UI.oSayBackIv); UI.oSayBackIv = 0; return; }
+      if (oSayBusy()) return;
+      UI.oSayBack = null; clearInterval(UI.oSayBackIv); UI.oSayBackIv = 0;
+      stageSay('o', B.text, B.tone, B.ms);
+    }, 300);
+  }
+  // 點熟客、路人（talk:<id>）
+  function talkWho(who, hot) {
+    var y = v8Any(save.run) ? oSayYoung() : null;
+    if (y && y.ms) {
+      var scr = UI.screen, r = save.run;
+      setTimeout(function () {
+        if (UI.screen !== scr || save.run !== r) return;
+        var ow = UI.stageHost ? qs('.ds-say.owner.wait:not(.chat)', UI.stageHost) : null; if (ow) stg('say', 'o', null);
+        crowdCall('talk', who, hot);
+      }, Math.ceil(y.ms) + 20);
+      return;
+    }
+    var ok = crowdCall('talk', who, hot);
+    if (ok && y && y.re && crowdCall('chatState')) oSayHold(y.re);
+  }
   // 一句話要停多久（＝duel.js readMs：1.4 秒＋每字 0.14 秒，最多 6.5 秒）
   function sayMs(t) { return Math.min(6500, 1400 + 140 * String(t || '').length); }
   function place(id, spot, spr) {
@@ -5215,7 +5266,7 @@
     return true;
   }
   function askCanPlay(A) { var c = A && card(A.id), f = FX(), st = 'off'; try { st = f && f.soundState ? f.soundState() : 'off'; } catch (_) {} return !!(c && c.previewUrl && st !== 'off'); }
-  // 聽過了（提示那句出現）：記著、「！」收掉
+  // 聽過了（第三段出現；v8.6 Y3 起細條也是）：記著、「！」收掉
   function askToldMark(A) {
     var k = askKey(A); if (!k || v8s().told === k) return;
     v8s().told = k; persist();
@@ -5225,13 +5276,16 @@
   // 三段（規格 §4.2；每段等點）：v8.2 之前＝「我一直在找這張，你聽聽看。」＋▶（靜音跳過）→ 年代＋箱子 → 名字開頭；聽過＝提示那句帶 ▶ → 名字開頭（v8.2 改法見下）
   //   v8.2 S1（dev/v8/build/MAIN.md 第三輪；NOTES-E4／NOTES-U6）：由寬到窄＝試聽 ▶＋年代（靜音、沒有試聽＝openMute 只講年代，年代不能丟）→ 哪一箱 → 名字開頭；
   //   前兩段的鈕都寫「還有呢？」。聽過（told）照樣三段（年代在第一段，不能跳過）；「聽過」照舊記在講出哪一箱那一句
-  //   v8.5 X8（VERIFY5 疑問 5；dev/v8/build/MAIN.md 第六輪；NOTES-U10）：點熟客聽的那一串（askChat，o.chat）＝第三段（最後一段線索）出現才記「講過了」：
-  //     第二段就走開、重新整理＝下次點他照樣講委託三段、「！」照掛。細條那顆泡泡（askBarTap）照舊記在第二段（講出哪一箱那一句；細條跟著換成有箱子的那句）
-  function askSegs(A, told, o) {
-    var L = A.lines || {}, play = askCanPlay(A) ? A.id : null, mark = function () { askToldMark(A); }, out = [], at = o && o.chat ? 2 : 1;
-    out.push({ text: play ? L.open : (L.openMute || L.open), play: play, wait: true, moreText: L.more });
-    out.push({ text: L.hint, wait: true, moreText: L.more, onShow: at === 1 ? mark : null });
-    out.push({ text: L.ini, wait: true, onShow: at === 2 ? mark : null });
+  //   v8.5 X8（VERIFY5 疑問 5；dev/v8/build/MAIN.md 第六輪；NOTES-U10）：點熟客聽的那一串（askChat）＝第三段（最後一段線索）出現才記「講過了」：
+  //     第二段就走開、重新整理＝下次點他照樣講委託三段、「！」照掛。
+  //   v8.6 Y3（rev6 K；dev/v8/build/MAIN.md 第七輪；NOTES-U11b）：細條那顆泡泡（askBarTap）也是第三段才記（原本第二段），細條換成有箱子那句的時機跟著到第三段（askToldMark 換字）
+  //   v8.6 Y6（rev6 V）：每一段出現都記「這一件聽到了」（UI.askHeard＝這一件的鍵，記憶體）：v8FirstSay 看到就不講「熟客有事找你，點他看看」
+  function askSegs(A) {
+    var L = A.lines || {}, play = askCanPlay(A) ? A.id : null, k = askKey(A), out = [];
+    var heard = function () { UI.askHeard = k; }, mark = function () { heard(); askToldMark(A); };
+    out.push({ text: play ? L.open : (L.openMute || L.open), play: play, wait: true, moreText: L.more, onShow: heard });
+    out.push({ text: L.hint, wait: true, moreText: L.more, onShow: heard });
+    out.push({ text: L.ini, wait: true, onShow: mark });
     return out;
   }
   // 活店聊天（crowd.js host.chat 之前）：點的是帶委託的那位、這一件還開著＝委託三段。
@@ -5253,7 +5307,7 @@
     //   講到第三段（X8 記 told）、保證段也講過了，下一下才輪到切磋那段（同一位想找你切磋＝回 null，crowdChatNow 照舊先 sparChat）
     var roam = function () { var E0 = UI.enc; return !!(told && E0 && E0.who === who && E0.phase === 'roam'); };
     if (roam() && !guarP) return null;
-    var segs = askSegs(A, told, { chat: true });
+    var segs = askSegs(A);
     var lastWait = function (bs) { var b = bs.slice(), k = b.length - 1; b[k] = Object.assign({}, b[k], { wait: true }); return b; };
     if (!guarP) return { bubbles: segs, cat: 'ask' };
     return Promise.resolve(UI.trivia ? null : loadTrivia()).then(function () { return crowdChatNow(who, info, { defer: true }); }).then(function (res) {
@@ -5269,10 +5323,23 @@
   }
   function R0(who) { return !!(C.regulars || {})[who]; }
   // 帶委託的熟客（crowd.js askWant）：來客畫面、這一件還開著＝他推門進來（這一件一次）、還沒聽過＝頭上「！」；其他＝收掉
+  //   v8.6 Y9（VERIFY6 疑問 5；dev/v8/build/MAIN.md 第七輪；NOTES-U11b）：「為這一件進來過」（save.v8.came）只在聽過了（told）、或這一次開頁面他已經進來過（UI.askIn）時才算；
+  //     委託開著、還沒 told、重新整理了＝這一位他可以再推門進來一次（save.v8.re＝鍵#第幾位：這一位重新整理後已經再進來過，再重新整理也不再推門），「！」不會掛在看不到的人頭上
+  function askCame(A) {
+    var k = askKey(A), V = v8s(), r = save.run; if (!k || V.came !== k) return false;
+    return askTold(A) || UI.askIn === k || V.re === k + '#' + (r ? r.pos | 0 : 0);
+  }
+  function askInMark(k) {
+    if (!k) return;
+    var V = v8s(), r = save.run, again = V.came === k && UI.askIn !== k;
+    UI.askIn = k;
+    if (V.came !== k) { V.came = k; persist(); return; }
+    if (again && r) { var re = k + '#' + (r.pos | 0); if (V.re !== re) { V.re = re; persist(); } }
+  }
   function askSync() {
     if (!UI.crowdOk || !W.DipLabCrowd) return;
     var A = UI.screen === 'night' ? askNow() : null;
-    if (askOpen(A)) crowdCall('askWant', A.who, askKey(A), { told: askTold(A), came: v8s().came === askKey(A) });
+    if (askOpen(A)) crowdCall('askWant', A.who, askKey(A), { told: askTold(A), came: askCame(A) });
     else crowdCall('askWant', null);
   }
   // 來客畫面「下一位」上面那條細條（委託開著或買到還沒決定＝一直在；從一進來就佔著高度，不中途插入）
@@ -5301,7 +5368,7 @@
     if (!askOpen(A)) return;
     var w = btn.parentNode; if (!w) return;
     var old = qs('.v8pop', w); if (old) { old.remove(); return; }
-    var segs = askSegs(A, askTold(A)), i = 0;
+    var segs = askSegs(A), i = 0;
     var pop = D.createElement('div'); pop.className = 'v8pop'; pop.setAttribute('role', 'status'); pop.setAttribute('aria-live', 'polite'); pop.tabIndex = 0;
     var off = function () { D.removeEventListener('pointerdown', outside, true); };
     var close = function () { off(); if (pop.parentNode) pop.remove(); };
@@ -5410,7 +5477,10 @@
       //   自己做過了＝記成看過、不說；那件不在了（委託過期、這一包收回）＝這一次不說
       //   這一趟早先已經買過盲選／買到過委託那張（上一位買完馬上按「下一位」，沒等到安靜）也算做過
       var A2 = k === 'v8ask' ? askNow() : null, B2 = k === 'v8blind' && E.blindView ? E.blindView(r, C) : null, VS = (r.stats && r.stats.v8) || {};
-      var did = k === 'v8ask' ? !!(A2 && (askTold(A2) || (A2.state !== 'open' && A2.state !== 'gone'))) || (VS.askGot | 0) > 0 : !!(B2 && B2.bought) || (VS.blind | 0) > 0;
+      //   v8.6 Y6（rev6 V；dev/v8/build/MAIN.md 第七輪；NOTES-U11b）：委託那一件已經聽到任何一段（UI.askHeard，記憶體）、或正在跟帶委託那位聊（聊天還沒出第一泡也算）＝做過了
+      //     （X8 把 told 延到第三段之後，聽第一、二段時老闆會冒「點他看看」；第一段那個既有情況一起收）
+      var cs2 = k === 'v8ask' && A2 ? crowdCall('chatState') : null;
+      var did = k === 'v8ask' ? !!(A2 && (askTold(A2) || UI.askHeard === askKey(A2) || (cs2 && cs2.who === A2.who) || (A2.state !== 'open' && A2.state !== 'gone'))) || (VS.askGot | 0) > 0 : !!(B2 && B2.bought) || (VS.blind | 0) > 0;
       if (did || (k === 'v8ask' ? !askOpen(A2) : !B2 || B2.why === 'notNow')) { if (did) { save.seen[k] = true; persist(); } return finish(); }
       if (!f1Take(r, k)) return finish();                         // v8.2 S3：同一位別則先講了（不記看過，下一位再說）
       clearInterval(iv);
@@ -6363,7 +6433,7 @@
     if (action === 'now') { var f = FX(), c = f && f.music && f.music.current && f.music.current(); if (c) info(c, { from: 'stage' }); return; }
     // 活店（SPEC-H §5.1）：點熟客、路人＝聊天（talk:<熟客 id>｜talk:passer；跟著人走的熱點只在來客、標題回訪、攤位點得到）
     if (action === 'talk:enc') { sparTap(); return; }                  // 切磋：點對戰台上的熟客＝邀請面板（§7.3-4）
-    if ((m = /^talk:(?!owner$)([a-z0-9]+)$/.exec(action))) { crowdCall('talk', m[1], hot); return; }
+    if ((m = /^talk:(?!owner$)([a-z0-9]+)$/.exec(action))) { talkWho(m[1], hot); return; }
     if (action === 'talk:owner' || action === 'owner') crowdCall('chatClose');   // 點老闆＝收掉客人的泡泡（同時只有一個人在講）
     // 今天的攤位（第 C 波 SPEC-C §4.3-6）：箱子、收音機、櫃檯、對戰台＝「先逛完今天的攤位。」；試聽機照開今日推薦、門口照看客人、老闆照聊
     if (scr === 'night' && save.run && E.nextStep(save.run) === 'stall' && /^(?:(?:crate|bin):.+|radio|counter|duel)$/.test(action)) {
@@ -7099,6 +7169,10 @@
         regulars: function () { return JSON.parse(JSON.stringify(save.regulars || null)); },
         // v8.5 X2：聊天泡泡要避開的東西（♪ 外框＋點擊區、委託開著時那一箱）；沒有 v8 快照＝null（泡泡照現行擺）
         bubAvoid: function () { return crowdBubAvoid(); },
+        // v8.6 Y4／Y8：冷知識這一趟實際用的數字（快照有 v8.ask.trivia＝它蓋過的；沒有＝C.trivia 原值）、Y5：委託開著時排掉的那幾張（目標＋像的；沒有＝null）
+        tvCfg: function () { return { w: +TVV('w', 15), wz: +TVV('wz', 25), gap: +TVV('gap', 3), maxTrip: +TVV('maxTrip', 3), againP: +TVV('againP', 0.25), v8: !!tvV8() }; },
+        tvBan: function () { var b = tvAskBan(); return b ? Object.keys(b) : null; },
+        tvSrc: function (who, bin) { return UI.trivia ? tvSources(who, { bin: bin || null }, tvReg().said.slice(), false) : null; },
         // 切磋（棒 4b；v6 第 3 條）：enc(who)＝這一位馬上開一個切磋邀請、指定誰（同一位開過的先清掉；他在店裡逛，主線客人照站）；enc()＝只看狀態
         //   回 { spar（run.spar 複本）, pending（encPending）, ui（UI.enc）, atTable, crowd（導演的 S.enc）, sheet（邀請面板開著）, mode（這次的獎勵模式） }；這一趟沒有切磋＝null
         enc: function (who) {
@@ -8006,7 +8080,7 @@
     return W.DipLabStage.mount(UI.stageHost, {
       shop: 'dip', cards: C.cards, coverBase: './', sprites: labSpr(), player: function () { return save && save.player ? playerAv() : { head: 'neat' }; },
       camera: 'full', screen: 'title', speed: speed, onAction: onStageAction
-    }).then(function (st) { UI.stage = st; st.onAction = onStageAction; st.tapSay = function () { return !selfGo(); }; configTut(); configEcon(); configLoot(); configStalls(); configCrowd(); return st; }, function (e) { console.error(e); UI.stageHost.classList.add('nostage'); configEcon(); configLoot(); configStalls(); return null; });
+    }).then(function (st) { UI.stage = st; st.onAction = onStageAction; st.tapSay = function (id) { var w = !selfGo(); if (w && id === 'o') UI.oWaitAt = Date.now(); return w; }; /* v8.6 Y7：老闆等點那句什麼時候出來的（oSayYoung） */ configTut(); configEcon(); configLoot(); configStalls(); configCrowd(); return st; }, function (e) { console.error(e); UI.stageHost.classList.add('nostage'); configEcon(); configLoot(); configStalls(); return null; });
   }
   // 戰利品列＋寶箱（loot.js，第 C 波 SPEC-C §4.1、§4.2）：交易一律走 doChoose（take／relic／skip），面板、鏡頭、錢跳數字用這裡的
   function configLoot() {
@@ -8151,7 +8225,7 @@
         chat: crowdChat, chatEnd: crowdChatEnd, fastK: function () { return FAST ? 4 : 1; }, hint: crowdHint, quiet: crowdQuiet,
         auto: function () { return !!UI.auto; },                    // v8.4 V3：自動遊玩＝點人聊天的最後一泡照舊計時（跟 ?fast=1 一樣）
         encHeld: sparHeld, encGone: sparGone,                        // v6 第 3 條：邀請面板開著＝他站著等；他逛完出門＝邀請收尾
-        play: askPlay, askIn: function (k) { if (k && v8s().came !== k) { v8s().came = k; persist(); } },   // v8 委託：▶ 用唱片資訊同一個播放器；他為這一件進門了（重畫不再推門）
+        play: askPlay, askIn: askInMark,   // v8 委託：▶ 用唱片資訊同一個播放器；他為這一件進門了（重畫不再推門；v8.6 Y9 重新整理後這一位可以再進來一次：askCame）
         askLive: function (w) { var A = askNow(); return askOpen(A) && A.who === w; },
         bubAvoid: crowdBubAvoid });                       // v6 第 3 條：邀請面板開著＝他站著等；他逛完出門＝邀請收尾
     } catch (e) { console.error(e); }
@@ -8299,6 +8373,10 @@
   //   講過的條目存 save.regulars.tv.said（'卡 id#k'，≤ring；全講完才從最舊那半重來）、同一張卡同一趟只講一次。
   function tvOn() { return !!(C && C.trivia && C.trivia.on); }
   function TVC(k, d) { var T = (C && C.trivia) || {}; return T[k] != null ? T[k] : d; }
+  // v8.6 Y4／Y8（dev/v8/build/MAIN.md 第七輪；NOTES-U11b；TUNING.md §8）：冷知識的權重、間隔、一趟上限讀這一趟的 v8 快照（run.v8.ask.trivia＝開趟時 C.v8.ask.trivia 的拷貝，有寫的那幾個鍵蓋過 C.trivia）；
+  //   v8 關（?v8=0、沒有快照）、委託那條關著、標題沒有進行中的一趟、快照裡沒有這一節（v8.6 之前開的一趟）＝C.trivia 原值（gap 3／maxTrip 3／w 15／wz 25）。engine／sim 不讀它
+  function tvV8() { var r = save && save.run, A = v8r(r, 'ask') && r.v8 && r.v8.ask, T = A && A.trivia; return T && typeof T === 'object' ? T : null; }
+  function TVV(k, d) { var V = tvV8(); return V && V[k] != null ? V[k] : TVC(k, d); }
   function loadTrivia() {
     if (UI.trivia) return Promise.resolve(UI.trivia);
     if (UI.triviaP) return UI.triviaP;
@@ -8336,8 +8414,16 @@
   }
   function tvFree(id, said) { var a = tvItems(id); if (!a) return -1; for (var k = 0; k < a.length; k++) if (said.indexOf(id + '#' + k) < 0) return k; return -1; }
   // 三個來源各有哪幾張（排掉這一趟講過的卡、存檔講過的條目）：bag＝你這一趟的輔助王牌＋包包（王牌排第一）；shelf＝他停那箱架上；own＝他口味的
+  //   v8.6 Y5（rev6 T；dev/v8/build/MAIN.md 第七輪；NOTES-U11b）：委託開著時，目標那張與像的兩張（A.id、A.like）不挑（別的熟客舉著它、小字寫專輯名＝直接給答案）；
+  //     交件、放棄、過期之後照舊可講。冷知識的字一個不動。v8 關／沒有快照＝askNow() null＝不排
+  function tvAskBan() {
+    var A = askNow(); if (!askOpen(A)) return null;
+    var out = {}; out[A.id] = true;
+    (A.like || []).forEach(function (x) { var id = x && typeof x === 'object' ? x.id : x; if (id) out[id] = true; });
+    return out;
+  }
   function tvSources(who, info, said, all) {
-    var r = save.run, trip = tvTrip(), ok = function (id) { return !!card(id) && (all || !trip.cards[id]) && tvFree(id, said) >= 0; };
+    var r = save.run, trip = tvTrip(), ban = tvAskBan() || {}, ok = function (id) { return !!card(id) && !ban[id] && (all || !trip.cards[id]) && tvFree(id, said) >= 0; };
     var bag = [];
     if (r) { var ace = aceIdOf(r); if (ace) bag.push(ace); (r.bag || []).forEach(function (id) { if (bag.indexOf(id) < 0) bag.push(id); }); }
     var bins = r && r.shop && r.shop.bins, shelf = info && info.bin && bins && Array.isArray(bins[info.bin]) ? bins[info.bin].slice() : [];
@@ -8383,8 +8469,8 @@
   }
   // 這一段能不能講冷知識（不是保證段、試玩鈕的時候）：這一趟 < maxTrip、全店間隔 ≥gap、這次來還沒講過
   function tvGate(info) {
-    if (tvTrip().n >= (+TVC('maxTrip', 3) || 0)) return false;
-    if ((UI.tvGap == null ? Infinity : UI.tvGap) < (+TVC('gap', 3) || 0)) return false;
+    if (tvTrip().n >= (+TVV('maxTrip', 3) || 0)) return false;
+    if ((UI.tvGap == null ? Infinity : UI.tvGap) < (+TVV('gap', 3) || 0)) return false;
     return (info.cats || []).indexOf('trivia') < 0;
   }
   function crowdChat(who, info) {
@@ -8425,10 +8511,10 @@
       if (tvx) {
         tvx.first = first && !force; tvx.force = !!force;
         tvLines = tvPool(who, tvx.id);
-        var T0 = Object.assign({}, K.DEF && K.DEF.talk, (C.crowd && C.crowd.talk) || {}), Tw = +TVC('w', 15) || 0, Tz = +TVC('wz', 25) || 0;
+        var T0 = Object.assign({}, K.DEF && K.DEF.talk, (C.crowd && C.crowd.talk) || {}), Tw = +TVV('w', 15) || 0, Tz = +TVV('wz', 25) || 0;
         T0.w = Object.assign({}, T0.w || {}, { trivia: Tw }); T0.expert = Object.assign({}, T0.expert || {}, { trivia: Tz });
         ctx.talk = T0;
-        ctx.trivia = { src: tvx.src, first: tvx.first, force: tvx.force, againP: +TVC('againP', 0.25), outP: +TVC('outP', 0.5) };
+        ctx.trivia = { src: tvx.src, first: tvx.first, force: tvx.force, againP: +TVV('againP', 0.25), outP: +TVC('outP', 0.5) };
       }
     }
     // 架上（shelf）：他停那箱架上的一張；只講那張的專輯名、藝人（不說稀有度、星數、剋誰；§5.6）
@@ -8483,7 +8569,7 @@
         UI.tvLast = { who: who, id: tvx.id, k: tvx.k, src: tvx.src, first: !!tvx.first, force: !!tvx.force, cat: res.cat };   // 測試、試玩面板用
         return fin({ bubbles: out, cat: res.cat === 'hello' ? 'hello' : 'trivia', hold: tvx.id, guar: !!tvx.first && !tvx.force }, !tvx.force || o.defer);   // guar＝這段是第一次點熟客的保證段
       }
-      if (R[who] && !info.busy && tvOn()) marks.push(function () { UI.tvGap = (UI.tvGap == null ? +TVC('gap', 3) : UI.tvGap) + 1; });   // 全店熟客聊過幾段（兩段冷知識之間的間隔）
+      if (R[who] && !info.busy && tvOn()) marks.push(function () { UI.tvGap = (UI.tvGap == null ? +TVV('gap', 3) : UI.tvGap) + 1; });   // 全店熟客聊過幾段（兩段冷知識之間的間隔）
       if (res.mode === 'lore' && kc && kc.quotes) {
         quote = { text: kc.quotes[Math.min(kc.quotes.length - 1, Math.floor(K.hash01(reg.n + '#zhoujie#q') * kc.quotes.length))], quote: true,
           src: chatFill((C.crowdUi && C.crowdUi.src) || '{artist}', { artist: kc.artist }) };
@@ -8532,7 +8618,8 @@
     var r = save && save.run;
     if (!r || !['tag', 'blind', 'ask', 'doc', 'loot'].some(function (k) { return v8r(r, k); })) return null;
     var out = [], ic = BGM.ic, q = null;
-    if (ic && ic.isConnected && ic.style.display !== 'none') { q = ic.getBoundingClientRect(); if (!(q.width > 0 && q.height > 0)) q = null; }
+    // v8.6 Y2（rev6 A 附帶；NOTES-U11a）：♪ 是 .off（聲音或背景音樂關：灰、點不了）＝不用讓它（那一項回 null），泡泡不必為了它改去別的位置
+    if (ic && ic.isConnected && ic.style.display !== 'none' && !ic.classList.contains('off')) { q = ic.getBoundingClientRect(); if (!(q.width > 0 && q.height > 0)) q = null; }
     out.push(q ? { box: { l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 } } : null);
     var A = UI.screen === 'night' ? askNow() : null;
     out.push(askOpen(A) && A.bin ? { hot: 'bin:' + A.bin } : null);
@@ -8550,7 +8637,9 @@
     var K = W.DipCrowdCore, tag = save.run && K ? K.seqTag(save.run) : '';
     if (!UI.ownerChatN || UI.ownerChatN.tag !== tag) UI.ownerChatN = { tag: tag, n: 0 };
     var max = (C.crowd && C.crowd.talk && C.crowd.talk.beatsPerVisit) || 3;
-    if (UI.ownerChatN.n < max && crowdChatOn() && crowdCall('ownerTalk')) { UI.ownerChatN.n++; return; }
+    // v8.6 Y4（rev6 D2；dev/v8/build/MAIN.md 第七輪；NOTES-U11b）：X9（最後一泡等點）只在這一趟有 v8 快照時；v8 關（?v8=0、沒有快照）照舊計時
+    //   （v8 關沒有 X2 的泡泡擺放，老闆等點那泡會蓋住 ♪、吃掉那一下）
+    if (UI.ownerChatN.n < max && crowdChatOn() && crowdCall('ownerTalk', null, { tap: v8Any(save.run) })) { UI.ownerChatN.n++; return; }
     stageSay('o', line('ownerHint', 'night'), 'owner', 2600);
   }
   // 存檔 save.regulars（§8；不升 SAVE_V）：不是物件 → 預設；數字不是非負整數 → 0；againAt 不是字串或超過 40 字 → ''；
