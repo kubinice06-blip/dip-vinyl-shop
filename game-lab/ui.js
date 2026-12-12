@@ -106,7 +106,9 @@
     if (!nm || !fx || !fx[k]) return null;
     // v8.1 R5（VERIFY2 B6）：簽名那一行照實寫：這場王牌已經翻過／王牌不會翻面就換句（engine v8TagInfo 照 v8SignState：content ui.signDone／signNone）。
     //   對決裡（duel:）照那一場的 Q.state；其他（包包、戰利品列、盲選、委託）照這一趟開打時會怎麼建（apex 旗標＝開打帶的 UI.apex）。首版、近全新照舊
-    if (k === 'sign' && E.v8TagInfo) { var ti = null; try { ti = E.v8TagInfo(/^duel:/.test(from) ? d : r, C, k, { v8: V, apex: !!UI.apex }); } catch (e) { console.error(e); ti = null; } if (ti && ti.line) return { k: k, name: nm, line: ti.line }; }
+    //   v8.3 T2（dev/v8/build/MAIN.md 第四輪；NOTES-U7）：o.plain＝店裡的吐司與戰利品列星數下面那一行（gotText、v8Line）＝通用效果句（engine v8TagInfo {plain:true}：簽名一律 fx.sign，不看王牌翻過沒）；
+    //     長按唱片資訊（cardinfo 不帶 plain）、對決照舊
+    if (k === 'sign' && E.v8TagInfo) { var ti = null; try { ti = E.v8TagInfo(/^duel:/.test(from) ? d : r, C, k, { v8: V, apex: !!UI.apex, plain: !!(o && o.plain === true) }); } catch (e) { console.error(e); ti = null; } if (ti && ti.line) return { k: k, name: nm, line: ti.line }; }
     return { k: k, name: nm, line: fill(V8U('infoLine'), { name: nm, fx: fill(fx[k], { hit: T.hit | 0, pen: T.pen | 0, cut: T.cut | 0 }) }) };
   }
   function v8TagHTML(k) { var n = v8TagName(k); return n ? '<span class="v8t ' + esc(k) + '" data-v8t="' + esc(k) + '" aria-hidden="true">' + esc(n) + '</span>' : ''; }
@@ -3089,11 +3091,12 @@
     return out.join('・');
   }
   // v8.2 S4（dev/v8/build/MAIN.md 第三輪；NOTES-U5）：戰利品收下帶籤那張（effects tagCard＝gainCard 那張）＝「《…》進包包」那一段換成 C.v8.ui.tagGot
-  //   （接唱片資訊那一行＝v8InfoTag，簽名照 v8SignState；字不寫死）。回 {tx, tag}；沒籤＝照舊 effectsText
+  //   （接唱片資訊那一行＝v8InfoTag；字不寫死）。回 {tx, tag}；沒籤＝照舊 effectsText
+  //   v8.3 T2（NOTES-U7）：店裡的吐司一律通用效果句（plain：簽名＝「剋中直接讓王牌翻面」，不接 signNone／signDone）
   function gotText(effects) {
     var fx = effects || [], tx = effectsText(fx), tg = null;
     fx.forEach(function (f) { if (f.tagCard && fx.some(function (g) { return g.gainCard === f.tagCard; })) tg = f; });
-    var s = tg ? V8U('tagGot') : '', t = s ? v8InfoTag(tg.tagCard, { from: 'reward' }) : null, c = tg && card(tg.tagCard);
+    var s = tg ? V8U('tagGot') : '', t = s ? v8InfoTag(tg.tagCard, { from: 'reward', plain: true }) : null, c = tg && card(tg.tagCard);
     if (!t || !t.line || !c) return { tx: tx, tag: false };
     var plain = '《' + (c.album || '') + '》進包包', got = fill(s, { album: c.album || '', line: t.line });
     return { tx: tx.indexOf(plain) >= 0 ? tx.replace(plain, function () { return got; }) : tx, tag: true };
@@ -5229,17 +5232,44 @@
     out.push({ text: L.ini, wait: true });
     return out;
   }
-  // 活店聊天（crowd.js host.chat 之前）：點的是帶委託的那位、這一件還開著＝委託三段。這份存檔第一次點熟客的冷知識保證段還沒講＝照舊先講那段，委託接在後面（第一句先把舉著的那張放下）
+  // 活店聊天（crowd.js host.chat 之前）：點的是帶委託的那位、這一件還開著＝委託三段。
+  //   v8.3 T5（dev/v8/build/MAIN.md 第四輪；NOTES-U7）：這份存檔第一次點熟客的冷知識保證段還沒講＝委託三段先講（玩家是看到「！」才點他），保證段（hello 第 1 泡＋開場＋冷知識）接在後面。
+  //     冷知識那張不在委託那幾句舉著（會被當成線索）：保證段第一泡（lift）才舉起來，chatEnd 照舊放下（crowd.js）。冷知識的字一個不動。
+  //     委託三段講完就走開（點箱子、點別人）＝保證段沒講到：crowdChatNow 先記的（tv.first／said、認識他、這一趟講過的那張）退回去（askTvUndo），下一次第一次點熟客照樣保證講
   function askChat(who, info) {
+    askTvUndo();
     var A = askNow();
     if (!askOpen(A) || A.who !== who || info.busy || UI.screen !== 'night') return null;
     var E0 = UI.enc; if (E0 && E0.who === who && E0.phase === 'roam') return null;   // 同一位想找你切磋：切磋那段先（委託點細條也聽得到）
     var segs = askSegs(A, askTold(A));
     if (!(tvOn() && R0(who) && save && !tvReg().first)) return { bubbles: segs, cat: 'ask' };
-    return Promise.resolve(UI.trivia ? null : loadTrivia()).then(function () { return crowdChatNow(who, info); }).then(function (res) {
-      if (res && res.hold && tvReg().first && res.bubbles && res.bubbles.length) { segs[0].drop = true; return { bubbles: res.bubbles.concat(segs), cat: res.cat, hold: res.hold }; }   // 保證段講出來了（記了 first）＝接在後面
+    return Promise.resolve(UI.trivia ? null : loadTrivia()).then(function () {
+      var reg = regsOf(), tv = tvReg(), tp = tvTrip(), m0 = reg.met[who];
+      var X = { who: who, tv: { first: !!tv.first, said: tv.said.slice() }, met: m0 ? JSON.parse(JSON.stringify(m0)) : null, trip: { tag: tp.tag, n: tp.n, cards: Object.assign({}, tp.cards) }, gap: UI.tvGap, shown: false };
+      var res = crowdChatNow(who, info);
+      return Promise.resolve(res).then(function (r2) { return { res: r2, X: X }; });
+    }).then(function (o) {
+      var res = o.res;
+      if (res && res.hold && tvReg().first && res.bubbles && res.bubbles.length) {   // 保證段（記了 first）＝接在委託三段後面
+        var X = o.X, b0 = Object.assign({}, res.bubbles[0], { lift: res.hold, onShow: function () { X.shown = true; if (UI.askTv === X) UI.askTv = null; } });
+        UI.askTv = X;
+        // VERIFY4 B1：這一串前面每泡都等點；最後一泡（冷知識）也等點（.tapend 吃掉那一下），不然計時泡泡不吃點擊、照前面的習慣點下去會點穿到店裡（開了後面那張的唱片資訊）
+        var all = segs.concat([b0], res.bubbles.slice(1)), k = all.length - 1;
+        all[k] = Object.assign({}, all[k], { wait: true });
+        return { bubbles: all, cat: res.cat };
+      }
+      UI.askTv = o.X; askTvUndo();   // 沒排出保證段（這位沒有冷知識那張等）＝他那幾句沒講，crowdChatNow 先記的照樣退回去
       return { bubbles: segs, cat: 'ask' };
     }, function (e) { console.error(e); return { bubbles: segs, cat: 'ask' }; });
+  }
+  // v8.3 T5：委託三段講完、保證段還沒講到就收了（chatEnd／下一次點熟客）＝crowdChatNow 先記的退回去（同一份存檔第一次點熟客的保證段不白白用掉）
+  function askTvUndo() {
+    var X = UI.askTv; UI.askTv = null; if (!X || X.shown || !save) return;
+    var reg = regsOf(), tv = tvReg();
+    tv.first = X.tv.first; tv.said = X.tv.said;
+    if (X.met) reg.met[X.who] = X.met; else delete reg.met[X.who];
+    var tp = tvTrip(); if (tp.tag === X.trip.tag) { tp.n = X.trip.n; tp.cards = X.trip.cards; }
+    UI.tvGap = X.gap; UI.chatDirty = true;
   }
   function R0(who) { return !!(C.regulars || {})[who]; }
   // 帶委託的熟客（crowd.js askWant）：來客畫面、這一件還開著＝他推門進來（這一件一次）、還沒聽過＝頭上「！」；其他＝收掉
@@ -5308,15 +5338,37 @@
   //   盲選、委託、上場列……；一般的教學與通知排後面）。盲選排在委託前面：盲選那兩包只擺這一位（下一位不一定有），委託整輪都在（MAIN S3「有盲選的那位先講盲選」）。講的話照舊等點（不動）。
   //   只在這一趟有 v8 快照時生效（?v8=0、沒有快照的舊一趟＝照舊：每一則各自的時機）；自動打本來就不出。
   //   挑王牌（第 1 位開打前那句＋面板，save.seen.apexPick）、帶一件（carryFlow）是要你做選擇的面板，不算在這裡；戰利品、升級、對決裡的第一次在別的畫面，也不算。
-  //   UI.f1＝{ key（這一趟#第幾位）, k（這一位排到的那則）, said（講出來了） }：同一位重畫（關抽屜、市集收攤回來）照同一份
-  var F1_PRI = ['night', 'mkHint', 'v8blind', 'v8ask', 'lineup', 'counterSell', 'aceSwap', 'unlockHint', 'lotHint', 'lotAll', 'crowdIntro', 'expertIntro', 'dailyNew'];
+  //   UI.f1＝{ key（這一趟#第幾位）, k（這一位排到的那則）, said（講出來了）, mk：市集畫面那一格（同樣的 {k, said}） }：同一位重畫（關抽屜、市集收攤回來）照同一份
+  //   v8.3（dev/v8/build/MAIN.md 第四輪 T3、T4、T7；施工筆記 dev/v8/build/NOTES-U8.md）：
+  //   T3 市集是另一個畫面：市集那句（mkHint）用自己的格（runTag#pos#mk），不佔同一位來客畫面那一格；上場那句（lineup）排在盲選、委託前面（第 2 輪的新規則在用到之前講：
+  //     換輪那一位來客畫面講它；新貨那則 lotAll 照優先序順延）。
+  //   T4 流派還鎖著那則（unlockHint）第 1 輪打倒傳說藏家之前任何空著的那一位都能講：排在櫃檯提示前面（它有期限、櫃檯提示沒有）；第 1 輪最後一位（傳說藏家那一位）＝最後一次機會，
+  //     只讓第一晚教學（新玩家第一趟一定聽得到）。
+  //   T7 講出來的那則存進存檔（save.v8.f1＝{ 格的鍵: 那則 }；只留這一位那兩格，別的位、舊的一趟一換位就清掉；舊存檔沒有＝空）：同一位重新整理不會再講另一則（同一則沒看完可以再講）
+  var F1_PRI = ['night', 'mkHint', 'lineup', 'v8blind', 'v8ask', 'unlockHint', 'counterSell', 'aceSwap', 'lotHint', 'lotAll', 'crowdIntro', 'expertIntro', 'dailyNew'];
   function f1On(r) { return !!r && r === save.run && !UI.auto && !UI.tutReplay && ['tag', 'blind', 'ask', 'doc', 'loot'].some(function (k) { return v8r(r, k); }); }
-  function f1Of(r) { var key = runTag(r) + '#' + (r.pos | 0); if (!UI.f1 || UI.f1.key !== key) UI.f1 = { key: key, k: null, said: false }; return UI.f1; }
+  function f1Rank(r, k) { return k === 'unlockHint' && r && r.round === 1 && r.idx === E.TRIAL.classes.length - 1 ? 0.5 : F1_PRI.indexOf(k); }   // T4：傳說藏家那一位＝流派那則只讓第一晚
+  function f1Mem() { var V = v8s(); if (!V.f1 || typeof V.f1 !== 'object' || Array.isArray(V.f1)) V.f1 = {}; return V.f1; }
+  function f1Of(r, k) {
+    var key = runTag(r) + '#' + (r.pos | 0);
+    if (!UI.f1 || UI.f1.key !== key) {
+      var M = f1Mem(), got = function (x) { var v = M[x]; return typeof v === 'string' && F1_PRI.indexOf(v) >= 0 ? v : null; }, g0 = got(key), gm = got(key + '#mk');
+      Object.keys(M).forEach(function (x) { if (x !== key && x !== key + '#mk') delete M[x]; });   // T7：只留這一位那兩格（舊的一趟、前面幾位一換位就清）
+      UI.f1 = { key: key, k: g0, said: !!g0, mk: { key: key + '#mk', k: gm, said: !!gm } };
+    }
+    return k === 'mkHint' ? UI.f1.mk : UI.f1;
+  }
   // 這一位想講 k（一進來客畫面／市集就報）：還沒講出任何一則時，優先序比較前面的佔位
-  function f1Want(r, k) { if (!f1On(r)) return; var F = f1Of(r); if (F.said) return; if (F.k == null || F1_PRI.indexOf(k) < F1_PRI.indexOf(F.k)) F.k = k; }
-  // 輪不輪得到 k：沒開＝一律可以；這一位還沒講、而且沒人佔位、就是佔位的那則、或比佔位的那則優先（沒事先報名的熟客介紹也排得過今天留的那張）＝可以。f1Take＝可以就記成這一位講了
-  function f1Can(r, k) { if (!f1On(r)) return true; var F = f1Of(r); return !F.said && (F.k == null || F.k === k || F1_PRI.indexOf(k) < F1_PRI.indexOf(F.k)); }
-  function f1Take(r, k) { if (!f1On(r)) return true; if (!f1Can(r, k)) return false; var F = f1Of(r); F.k = k; F.said = true; return true; }
+  function f1Want(r, k) { if (!f1On(r)) return; var F = f1Of(r, k); if (F.said) return; if (F.k == null || f1Rank(r, k) < f1Rank(r, F.k)) F.k = k; }
+  // 輪不輪得到 k：沒開＝一律可以；這一位還沒講、而且沒人佔位、就是佔位的那則、或比佔位的那則優先（沒事先報名的熟客介紹也排得過今天留的那張）＝可以；
+  //   這一格講過的就是 k（重新整理時那則還沒看完、沒記看過）＝可以再講（各則自己的看過記號擋重複）。f1Take＝可以就記成這一位講了（T7：存檔）
+  function f1Can(r, k) { if (!f1On(r)) return true; var F = f1Of(r, k); return F.k === k || (!F.said && (F.k == null || f1Rank(r, k) < f1Rank(r, F.k))); }
+  function f1Take(r, k) {
+    if (!f1On(r)) return true; if (!f1Can(r, k)) return false;
+    var F = f1Of(r, k), M = f1Mem(); F.k = k; F.said = true;
+    if (M[F.key] !== k) { M[F.key] = k; persist(); }
+    return true;
+  }
   // 盲選、委託的第一次（規格 §6-5；每種一輩子一次）：舞台上老闆那句泡泡（不擋操作；到你做下一個動作〔#app 任何一下〕才收、才記看過；同 v7BacksSay 的做法）。
   //   一次來客畫面最多一則（v8.2 S3 起盲選先：盲選只擺這一位、委託整輪都在；之前是委託先）；老闆別的話、吐司、小提示、面板、抽屜、聊天在的時候先等（安靜 0.6 秒才說）。自動打、序章那場不出
   var V8_WAIT_OK = 1500;   // v8.1 R4：客人／熟客等點的那句在畫面上滿這麼久（毫秒）就不擋老闆第一次那句
@@ -5823,7 +5875,19 @@
     var lu7Say = 0;
     // v8.2 S3（NOTES-U6）：一位一則。上場列這一輪第一次出現（還沒挑＝「換」），或這一位被別則排掉、下一位那一列已定時再講；輪到（f1Take）才講、才記看過
     var luF1 = f1On(r) && !save.seen.lineup && !UI.auto && (lu7 || (v7r(r, 'b3') && !!luRow));
-    if (luF1) { f1Want(r, 'lineup'); lu7Say = 4650; later(function () { if (UI.screen !== 'night' || save.run !== r || save.seen.lineup || !f1Take(r, 'lineup')) return; save.seen.lineup = true; persist(); if (UI.camName === 'strip') toast(LU('first'), 'keep long'); else stageSay('o', LU('first'), 'owner', 4200); }, 450); }
+    //   v8.3 T3（rev3 N1b；NOTES-U8）：這一位輪不到上場那句（第一晚教學先、或這一格已經講過別則）＝後面的提示不用讓 lu7Say（那句這一位不講）。第一晚那則先報名，輪不輪得到才算得準
+    if (luF1 && !save.seen.night && !UI.auto && !(UI.quietNight || !!sp)) f1Want(r, 'night');
+    //   v8.3 T3：換輪那一位現在就講（市集收攤回來）＝收攤的錢、demo 那幾顆吐司還在的話先等它們收掉（最多 4 秒；同 v8FirstSay／shopNotes 等安靜），不讓老闆那句被吐司蓋住
+    if (luF1) { f1Want(r, 'lineup'); lu7Say = f1Can(r, 'lineup') ? 4650 : 0; later(function () {
+      var luN0 = 0, luIv = setInterval(function () {
+        if (UI.screen !== 'night' || save.run !== r || save.seen.lineup) return clearInterval(luIv);
+        if (qs('.lb-toast:not(.out)', app()) && ++luN0 < 20) return;
+        clearInterval(luIv);
+        if (!f1Take(r, 'lineup')) return;
+        save.seen.lineup = true; persist(); if (UI.camName === 'strip') toast(LU('first'), 'keep long'); else stageSay('o', LU('first'), 'owner', 4200);
+      }, 200 / speed());
+      UI.offs.push(function () { clearInterval(luIv); });
+    }, 450); }
     else if (lu7 && !save.seen.lineup && !UI.auto) { save.seen.lineup = true; persist(); lu7Say = 4650; later(function () { if (UI.screen !== 'night' || save.run !== r) return; if (UI.camName === 'strip') toast(LU('first'), 'keep long'); else stageSay('o', LU('first'), 'owner', 4200); }, 450); }
     var intro = apexIntroOnNight(r);
     if (intro === 'panel') return;
@@ -5870,9 +5934,12 @@
     //   跟「想換王牌」那則不會同時成立；跟櫃檯提示見上面（櫃檯提示先，同一次出了就不疊）。第一晚（第一次來客的老闆四句還沒看過）＝等那幾句看完才出
     //   v6 第 3 段出貨：每派兩張＝一開始就換得了（canSwapAny），「想換王牌」那則先出；有鎖著的派＝下一次來客畫面輪到這則（同一次不疊）
     var lockOk = function () { return assistShip() || !canSwapAny(r); };
-    if (!aceHintNow && !quiet && !UI.auto && !save.seen.unlockHint && E.canSwitchAce(r, C) && lockOk()) {
+    //   v8.3 T4（NOTES-U8）：一位一則排程開著（v8 快照）＝第 1 輪打倒傳說藏家之前（第 1–5 位的來客畫面）都能講，不再只限第 1 位開打前；跟櫃檯提示誰先照 F1_PRI（流派那則有期限、排前面）。
+    //   排程沒開（?v8=0、沒有快照）＝照舊第 1 位開打前、櫃檯提示先
+    var lockWin = function () { return f1On(r) ? r.round === 1 && !r.over : E.canSwitchAce(r, C); };
+    if (!aceHintNow && !quiet && !UI.auto && !save.seen.unlockHint && lockWin() && lockOk()) {
       var lockHint = function () {      // 回 true＝不用再等（出了，或已經不適用）
-        if (UI.screen !== 'night' || save.run !== r || save.seen.unlockHint || sellHinted || !E.canSwitchAce(r, C) || !lockOk()) return true;
+        if (UI.screen !== 'night' || save.run !== r || save.seen.unlockHint || sellHinted || !lockWin() || !lockOk()) return true;
         var tt = D.getElementById('tut');
         if (!save.seen.night || UI.going || (tt && /\bon\b/.test(tt.className)) || qs(':scope > .lb-sheet', UI.panel) || qs('.lb-sheet.float', app())) return false;
         var nx = E.nextUnlock ? E.nextUnlock(unlockedNow()) : null; if (!nx) return true;
@@ -5882,8 +5949,11 @@
         toast(TU('lockHint', tierVars(nx)), 'long');
         return true;
       };
-      if (!sellHintNow && E.nextUnlock && E.nextUnlock(unlockedNow())) f1Want(r, 'unlockHint');   // v8.2 S3：一位一則（櫃檯提示排了＝這一則本來就不出）
-      if (save.seen.night) later(lockHint, 700 + sayMs + (sellHintNow ? 60 : 0));   // 櫃檯提示排在前面：同一個時間點先讓它出
+      if (E.nextUnlock && E.nextUnlock(unlockedNow())) f1Want(r, 'unlockHint');   // v8.2 S3：一位一則（v8.3 T4：櫃檯提示也排了＝照 F1_PRI 流派那則先；排程沒開 f1Want 不做事）
+      if (save.seen.night && !f1On(r)) later(lockHint, 700 + sayMs + (sellHintNow ? 60 : 0));   // 櫃檯提示排在前面：同一個時間點先讓它出
+      else if (save.seen.night) later(function () {                // v8.3 T4：佔了這一位就要講得出來：那一刻有面板、教學泡泡擋著＝等它們收掉再講（不是一次沒出就整位白佔）
+        if (lockHint()) return; var lhIv0 = setInterval(function () { if (lockHint()) clearInterval(lhIv0); }, 400); UI.offs.push(function () { clearInterval(lhIv0); });
+      }, 700 + sayMs + (sellHintNow ? 60 : 0));
       else { var lhIv = setInterval(function () { if (lockHint()) clearInterval(lhIv); }, 400); UI.offs.push(function () { clearInterval(lhIv); }); }
     }
     if (!quiet) shopNotes(r, 700 + sayMs);
@@ -7992,7 +8062,7 @@
         luStars: function (id) { var r = save.run; if (luCardOf(r, id)) return luStarsHTML(r, id); if (v7r(r, 'a3') && E.v7Card) { var k = E.v7Card(C, r, id); if (k && k.kept) return starsHTML(k, { v7: true }); } return ''; },
         v8Tip: function (el) { return v8TipSoft(el); },   // v8：第一次看到唱片籤（v8.1 R2：帶籤那張翻開的當下）＝等點的老闆小提示；回 true＝送出去了
         v8TipOn: v8TipOn,                                  // v8.1 R2：那則還在（或排著）＝老闆第一次那句等它收掉才說
-        v8Line: function (id) { var t = v8InfoTag(id, { from: 'reward' }); return t && t.line ? { k: t.k, line: t.line } : null; }   // v8.1 R7：帶籤那張星數下面那一行（＝唱片資訊同一句）
+        v8Line: function (id) { var t = v8InfoTag(id, { from: 'reward', plain: true }); return t && t.line ? { k: t.k, line: t.line } : null; }   // v8.1 R7：帶籤那張星數下面那一行；v8.3 T2：通用效果句（plain；簽名不看王牌翻過沒，長按唱片資訊才照實）
       });
       UI.lootOk = true;
     } catch (e) { console.error(e); }
@@ -8052,8 +8122,9 @@
         earDots: function (id) { return earDotsHTML(save.run, id); },
         luCard: function (id) { return luCardOf(save.run, id); },
         onAsk: function () { askSync(); },             // v8 委託：交了／留著＝「！」、推門那件收掉（細條等抽屜關掉、來客畫面重畫就不在了）
-        // v8.2 S4（NOTES-U5）：拆開、換籤的吐司帶那種籤的效果句＝engine v8TagInfo（這一趟的快照數字；簽名照 v8SignState、王牌旗標照開打帶的 UI.apex）
-        v8Info: function (k) { try { return E.v8TagInfo && save.run ? E.v8TagInfo(save.run, C, k, { apex: !!UI.apex }) : null; } catch (e) { console.error(e); return null; } } });
+        // v8.2 S4（NOTES-U5）：拆開、換籤的吐司帶那種籤的效果句＝engine v8TagInfo（這一趟的快照數字）。
+        //   v8.3 T2（NOTES-U7）：店裡的吐司一律通用效果句（plain：簽名＝fx.sign，不看這場／上一場王牌翻過沒）
+        v8Info: function (k) { try { return E.v8TagInfo && save.run ? E.v8TagInfo(save.run, C, k, { apex: !!UI.apex, plain: true }) : null; } catch (e) { console.error(e); return null; } } });
     } catch (e) { console.error(e); }
   }
   // ======================================================================= 活店（SPEC-H 棒 4：導演在 crowd.js；這裡只接開關、模式、暫停與幾個讓位點）
@@ -8317,7 +8388,7 @@
   }
   function crowdChat(who, info) {
     info = info || {};
-    var ask = who !== 'owner' && who !== 'passer' ? askChat(who, info) : null; if (ask) return ask;   // v8 委託：帶委託的那位＝委託三段（保證段沒講過＝先講）
+    var ask = who !== 'owner' && who !== 'passer' ? askChat(who, info) : null; if (ask) return ask;   // v8 委託：帶委託的那位＝委託三段（v8.3 T5：保證段沒講過＝接在委託後面）
     // 冷知識：保證段（第一次點熟客）、試玩鈕要 trivia.json：還沒載到就先載（2.5 秒逾時；失敗＝照舊講、不記 first）
     var rg = who !== 'owner' && who !== 'passer' && !!(C.regulars || {})[who];
     if (rg && tvOn() && !info.busy && !UI.trivia && save && (!tvReg().first || (UI.tvForce && UI.tvForce.who === who)))
@@ -8427,7 +8498,7 @@
     });
   }
   // 收泡泡、換畫面時才存（聊天計數只標 dirty；§8）
-  function crowdChatEnd() { if (UI.chatDirty) { UI.chatDirty = false; persist(); } }
+  function crowdChatEnd() { askTvUndo(); if (UI.chatDirty) { UI.chatDirty = false; persist(); } }   // v8.3 T5：委託三段後面的保證段沒講到＝退回去（askTvUndo）
   // 第一次的提示（§3.2）：dry＝只問要不要講；不然記 save.seen、存檔、回那句（老闆用聊天泡泡講）
   function crowdHint(kind, dry) {
     var key = kind === 'intro' ? 'crowdIntro' : kind === 'expertIntro' ? 'expertIntro' : null;

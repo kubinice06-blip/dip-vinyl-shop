@@ -554,8 +554,9 @@ async function runSize(browser, w, h) {
       const hintAfter = await C(page, () => ({ toasts: window.__toasts.slice(), seen: !!window.__lab.save.seen.unlockHint, panel: !!document.querySelector('.lb-sheet.apxpick') }));
       const lockHint = await C(page, t => { const Cn = window.DipLabContent, nx = window.DipLabEngine.TIER_BEATS[t];
         return Cn.trial.ui.lockHint.replace('{title}', Cn.aceTitle[nx]).replace('{axis}', { hall: '經典', pearl: '冷門', heresy: '硬蕊' }[nx]); }, tier);
-      // v8.2 S3（dev/v8/build/MAIN.md 第三輪；NOTES-U6 裁定 10）：一位只講一則「第一次」的話——第 1 位已經講了老闆四句（night），流派那則這一位輪不到、不記看過；
-      //   它只在第 1 位開打前成立＝下一次回到第 1 位開打前才出（這裡＝回標題再繼續，同一位重新進來）。這一趟沒有 v8 快照＝照舊：四句看完就出
+      // v8.2 S3（dev/v8/build/MAIN.md 第三輪；NOTES-U6 裁定 10）：一位只講一則「第一次」的話——第 1 位已經講了老闆四句（night），流派那則這一位輪不到、不記看過。這一趟沒有 v8 快照＝照舊：四句看完就出
+      //   v8.3 T4、T7（MAIN 第四輪；NOTES-U8）：講過的那則存進存檔＝回標題再進第 1 位也不出（同一位不再講另一則）；流派那則第 1 輪打倒傳說藏家之前任何空著的那一位都能講＝到第 2 位出一次、記看過
+      //   （第 2 位本來先講盲選那句：量的是流派那則的字與只出一次，先把盲選、委託那兩則記成看過〔同 NOTES-U6 裁定 11〕；排程本身 e2e-v8 U42 量）
       const s3 = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine; return !!r && ['tag', 'blind', 'ask', 'doc', 'loot'].some(k => E.v8On(r, k)); });
       let hintBack = null;
       if (s3 && !hintAfter.toasts.includes(lockHint) && !hintAfter.seen) {
@@ -563,9 +564,14 @@ async function runSize(browser, w, h) {
         await page.evaluate(() => { window.__toasts = []; new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList && n.classList.contains('lb-toast')) window.__toasts.push(n.textContent); }))).observe(document.getElementById('app'), { childList: true }); });
         await jsClick(page, '[data-a=cont]');
         const back = await waitScreen(page, 'night', 15000);
+        await sleep(4000);
+        const same = await C(page, () => ({ pos: window.__lab.run.pos, toasts: window.__toasts.slice(), seen: !!window.__lab.save.seen.unlockHint }));
+        await C(page, () => { const sv = window.__lab.save.seen; sv.v8blind = true; sv.v8ask = true; window.__toasts.length = 0; window.__lab.jump(2); });
         const got = back && await page.waitForFunction(t => window.__toasts.includes(t), lockHint, { timeout: 8000 }).then(() => true, () => false);
+        await sleep(600);
         hintBack = await C(page, () => ({ pos: window.__lab.run.pos, toasts: window.__toasts.slice(), seen: !!window.__lab.save.seen.unlockHint }));
-        hintBack.ok = !!got && hintBack.pos === 1 && hintBack.toasts.filter(t => t === lockHint).length === 1 && hintBack.seen;
+        hintBack.same = same;
+        hintBack.ok = !!back && same.pos === 1 && !same.toasts.includes(lockHint) && !same.seen && !!got && hintBack.pos === 2 && hintBack.toasts.filter(t => t === lockHint).length === 1 && hintBack.seen;
       }
       const hintOk = s3 ? !hintAfter.toasts.includes(lockHint) && !hintAfter.seen && !!hintBack && hintBack.ok : hintAfter.toasts.includes(lockHint) && hintAfter.seen;
       const intro0 = await C(page, () => [].concat(window.DipLabContent.shopLines.nightIntro || [])[0] || '');
@@ -576,7 +582,7 @@ async function runSize(browser, w, h) {
         !st1.said.includes(u.aceKeep) && hintOk && !hintAfter.panel;
       record(8, size, ok8 && !errs(page).length, `序章挑王牌那行「${pd.pick}」；序章對決 ${JSON.stringify({ mode: pd.mode, hasApex: pd.hasApex, star: pd.star, legal: pd.legal })} 吐司 ${JSON.stringify(pd.toasts)}；` +
         `打完 → 來客 ${night}（${tier}）、${JSON.stringify(st1)}；泡泡看完 ${JSON.stringify(hintAfter)}（要「${lockHint}」${s3 ? '；v8.2 S3：這一位講過四句＝不出、不記看過' : ''}）；` +
-        `${s3 ? `回標題再進第 1 位 ${JSON.stringify(hintBack)}（流派那則出一次、記看過）；` : ''}錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
+        `${s3 ? `回標題再進第 1 位不出、到第 2 位 ${JSON.stringify(hintBack)}（流派那則出一次、記看過）；` : ''}錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
     } catch (e) { record(8, size, false, 'error ' + e.message); }
     await ctx.close();
   }

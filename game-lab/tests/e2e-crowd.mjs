@@ -401,6 +401,9 @@ async function lc4(browser, w, h, size) {
     // 點別的箱子＝泡泡收掉、照常走去翻（抽屜打開）
     await C(page, () => { window.__lab.crowd.close(); window.__lab.crowd.freezeAt(['c-world']); });
     await sleep(400);
+    // v8.3 T7（VERIFY3 第 3 段）：第二次點小魚前等她停下（slot phase stay、沒在走）：freezeAt 只管新進門的，她可能正走向別的箱子，點下去落在她身後的試聽機（開了浮動面板、蓋住舞台）
+    await page.waitForFunction(() => { const s = window.__lab.crowd.state(), sl = s && (s.slots || []).find(x => x.slot === 'w1'); return !!(sl && sl.on && sl.phase === 'stay' && !sl.walking && !sl.hidden); }, null, { timeout: 15000 }).catch(() => {});
+    await sleep(200);
     await tapPerson(page, 'w1'); await sleep(500);
     const c3 = await chatS(page);
     await C(page, () => { window.__acts = []; });

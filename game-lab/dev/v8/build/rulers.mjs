@@ -29,6 +29,7 @@
 //   W5  會讀的第 1–15 位「主打色相同、可出的有兩張以上、其中有籤」的手裡，拿掉籤之後出的那張不一樣的比例 ≥20%（v8x w5）；新手另列（應該是 0）
 //   W6  會讀的第 10、15 位首戰開打前身上的錢：開比關少（v8x money）
 //   另列：每趟委託／盲選／整新／戰利品帶籤（v8x run）、籤每場生效幾手（tagFx）、靠簽名翻面每場幾次（signFlip；舊 JSON 沒有＝—）
+//         v8.3 T6（NOTES-E5）：委託那一箱像的 放了幾張／被買走幾張（run.stats.v8 askLike／askLikeBuy；ask.like 關或舊 JSON＝—）
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -203,11 +204,11 @@ for (const p of pols) {
 lines.push('');
 lines.push('每趟（v8 開；整趟）：');
 lines.push('');
-lines.push('| 策略 | 委託 出／買到／交／留著／過期 | 盲選 包／花／帶籤 | 整新 | 戰利品列帶籤／拿了帶籤的 | 籤每場生效（第 1–15 位）首版／近全新／簽名 | 靠簽名翻面（每場） |');
-lines.push('|---|---|---|---|---|---|---|');
+lines.push('| 策略 | 委託 出／買到／交／留著／過期 | 像的 放／買走 | 盲選 包／花／帶籤 | 整新 | 戰利品列帶籤／拿了帶籤的 | 籤每場生效（第 1–15 位）首版／近全新／簽名 | 靠簽名翻面（每場） |');
+lines.push('|---|---|---|---|---|---|---|---|');
 for (const p of pols) {
   const r = out.by[p].run || {}, t = out.by[p].tagFx || {};
-  lines.push('| ' + (LABEL[p] || p) + ' | ' + [r.ask, r.askGot, r.askDone, r.askKept, r.askGone].map(f2).join('／') + ' | ' + f2(r.blind) + '／$' + Math.round(r.blindSpend || 0) + '／' + f2(r.blindTag) +
+  lines.push('| ' + (LABEL[p] || p) + ' | ' + [r.ask, r.askGot, r.askDone, r.askKept, r.askGone].map(f2).join('／') + ' | ' + [r.askLike, r.askLikeBuy].map(f2).join('／') + ' | ' + f2(r.blind) + '／$' + Math.round(r.blindSpend || 0) + '／' + f2(r.blindTag) +
     ' | ' + f2(r.mint) + ' | ' + f2(r.rowTag) + '／' + f2(r.takeTag) + ' | ' + [t.first, t.mint, t.sign].map(f2).join('／') + ' | ' + (out.by[p].signFlip == null ? '—' : out.by[p].signFlip.toFixed(3)) + ' |');
 }
 console.log(lines.join('\n'));

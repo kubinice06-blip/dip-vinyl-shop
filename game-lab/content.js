@@ -3742,7 +3742,9 @@
     // ask：熟客委託（第 2 棒；NOTES-E2）。by＝每位熟客常帶的籤（照 C.regulars 的設定配：小魚玩黑膠第一年、阿芳咖啡店天天放＝近全新；阿凱嘴硬愛比首版、老陳慢慢補當年買不起的＝首版；
     //   大頭在酒吧放歌常碰到樂手、周姐以前顧唱片行認識的人多＝簽名）。perRound 只能是 1（一輪一件；check-content 擋）。
     //   from：第 2 輪一度回退到 8，主線驗收挪回 3（第一件在第 3、4 位之間；TUNING §3 量過）
-    ask: { from: 3, perRound: 1, by: { xiaoyu: 'mint', akai: 'first', datou: 'sign', afang: 'mint', laochen: 'first', zhoujie: 'sign' } },
+    //   like：v8.3 T6（dev/v8/build/MAIN.md 第四輪；NOTES-E5）＝委託那一箱另外放兩張「像的」（同一箱的真卡：一張同年代、不同開頭；一張同開頭、不同年代），
+    //     只看年代或只看開頭都是兩選一，年代＋開頭或 ▶ 試聽才唯一。像的是普通貨（原價能買、不算委託）。拿掉／false＝照 v8.2（只插目標）
+    ask: { from: 3, perRound: 1, by: { xiaoyu: 'mint', akai: 'first', datou: 'sign', afang: 'mint', laochen: 'first', zhoujie: 'sign' }, like: true },
     // first：v8.2 S5（dev/v8/build/MAIN.md 第三輪；NOTES-E4）＝第一個市集固定組（C.waveC.stall.fair.first）裡換成唱片醫生的那一格（店裡唱盤：樂歷在錄音室那格照拿、在這一趟不加戰力，
     //   讓位最不傷；飲料攤要回聲望、倉庫是第一件免費配件、挖寶與算命是第一個市集的互動，都不換）。拿掉＝第一個市集照舊
     doc: { mint: true, max: 1, price: 2000, first: 'home' },   // 整新沿用唱片醫生「重壓」的 $2,000（C.waveC.stall.fair.doctor.press）

@@ -227,11 +227,12 @@
   function blindHere(r) { return S.kind === 'bin' && S.key === 'new' ? blindOf(r) : null; }
   // 抽屜前面那幾格：還沒買＝每包一格；買了＝只剩買的那一格（另一包老闆收回）
   function blindSlots(v) { return !v ? [] : v.bought ? [BLIND + (v.boughtI | 0)] : (v.packs || []).map(function (P, i) { return BLIND + i; }); }
-  // 唱片籤的效果句（v8.2 S4：拆開、換籤、戰利品收下的吐司）：ui.js 給的 v8Info（engine v8TagInfo；簽名照 v8SignState、王牌旗標照開打帶的）｜沒給就直接問引擎。{k, name, fx, line}｜null
+  // 唱片籤的效果句（v8.2 S4：拆開、換籤、戰利品收下的吐司）：ui.js 給的 v8Info（engine v8TagInfo）｜沒給就直接問引擎。{k, name, fx, line}｜null
+  //   v8.3 T2（dev/v8/build/MAIN.md 第四輪；NOTES-U7）：店裡的吐司一律通用效果句（{plain:true}：簽名＝「剋中直接讓王牌翻面」，不接 signNone／signDone；那兩句只留給長按唱片資訊與對決裡）
   function v8Info(k) {
     try {
       if (CFG && typeof CFG.v8Info === 'function') return CFG.v8Info(k) || null;
-      var r = liveRun(); return r && E().v8TagInfo ? E().v8TagInfo(r, C(), k) : null;
+      var r = liveRun(); return r && E().v8TagInfo ? E().v8TagInfo(r, C(), k, { plain: true }) : null;
     } catch (e) { console.error(e); return null; }
   }
   // 一個手寫詞在紙上佔幾個字寬（中日韓字 1、其他 0.55）：寫字的那塊（.ec-pkw 寬 64%）一行放得下約 4.6 字，再長就縮字（「店長推薦精選」不壓到直的那條繩子）

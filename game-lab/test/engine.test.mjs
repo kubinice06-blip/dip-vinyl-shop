@@ -9592,7 +9592,8 @@ section('61 v8 唱片籤／盲選／整新（SPEC §1、§2、§3、§5、§8；
 
   // ---- 同一個種子 v8 開／關：架上清單、亂數、包包一樣（策略不看籤、不買盲選：step 的 cPolicy 帶 v8pol:false；fwin 不看籤）----
   //   第 2 棒：委託目標補在它那一箱（v8.2 S1 起插在中間某一格；規格 §8「委託目標那一格除外」）＝比架上之前先拿掉那一格；run.ask 也不算
-  { const noAsk = r => { const B = cl(r.shop.bins), A = r.ask; if (A && A.state === 'open') for (const k of Object.keys(B)) B[k] = B[k].filter(id => id !== A.id); return B; };
+  //   v8.3 T6（NOTES-E5）：那一箱另外插的兩張像的（ask.like）也一起拿掉
+  { const noAsk = r => { const B = cl(r.shop.bins), A = r.ask, X = A ? [A.id].concat(A.like || []) : []; if (A && A.state === 'open') for (const k of Object.keys(B)) B[k] = B[k].filter(id => !X.includes(id)); return B; };
     const core = r => { const x = cl(r); for (const k of ['v8', 'tag', 'tagLoot', 'stats', 'ask']) delete x[k]; if (x.shop) { delete x.shop.blind; x.shop.bins = noAsk(r); } return J(x); };
     let n = 0, same = 0, shelf = 0;
     const KP = V8NODF(K8);   // v8.2 S5：第一個市集換醫生另外驗（#64）
@@ -10011,7 +10012,7 @@ section('62 v8 委託（SPEC §4、§8；content C.v8.ask／ui.askBy；施工筆
               W.lines.bar === '委託：' + dec + '的' + W.binZh && W.lines.bar0 === '委託：' + dec + '的唱片' && W.lines.thanks.includes(V.ui.tag[A.k]) && W.price === EN.priceOf(K8, c) && !/\{\w+\}/.test(J(W.lines))) desc++;
             else bad.push(['desc', W]);
           } else if (per[A.round]) { stayN++; if (J(binsOf(a, A.id)) === J([A.bin])) stay++; }   // 同一輪後面幾位：還在那一箱
-          const B = cl(a.shop.bins); B[A.bin] = B[A.bin].filter(id => id !== A.id);
+          const B = cl(a.shop.bins); B[A.bin] = B[A.bin].filter(id => id !== A.id && !(A.like || []).includes(id));   // v8.3 T6：像的那兩張也是委託插的
           if (J(B) === J(b.shop.bins)) shelfSame++; else bad.push(['par', a.pos]);
         } else if (A && A.state === 'gone') { gone++; if (J(a.shop.bins) !== J(b.shop.bins)) bad.push(['parGone', a.pos]); }
         else if (J(a.shop.bins) !== J(b.shop.bins)) bad.push(['par0', a.pos]);
@@ -10024,7 +10025,7 @@ section('62 v8 委託（SPEC §4、§8；content C.v8.ask／ui.askBy；施工筆
     ok(r1 === (QUICK ? 6 : 20) && [...gaps].every(g => g >= 1 && g <= 3) && gaps.size >= 2, '時機：第 1 輪一律第 3、4 位之間（第 4 位前）；之後每輪在第 1–4 位之間的空檔（第 2–4 位前，hash 分散）', { r1, gaps: [...gaps] });
     ok(whos.size >= 4, '熟客：hash 照 weight 挑、會換人', [...whos]);
     ok(stayN > 0 && stay === stayN, '同一輪後面幾位：目標一直在它那一箱（每位上架之後補回去）', { stay, stayN });
-    ok(shelfSame > 0 && gone > 0, 'v8 開／關：架上清單只差委託目標那一格；換輪沒交＝gone、架上一樣；run.rng 一樣（不取亂數）', { shelfSame, gone }); }
+    ok(shelfSame > 0 && gone > 0, 'v8 開／關：架上清單只差委託目標那一格（v8.3 起＋像的那兩張）；換輪沒交＝gone、架上一樣；run.rng 一樣（不取亂數）', { shelfSame, gone }); }
 
   // ---- 買到＝got（不進包包）→ 交件：退實付、換籤；錯誤不改 run ----
   { const r = toAsk(newR('v8-ask-give'), K8); ok(!!r, '推得到委託那一位');
@@ -10491,6 +10492,165 @@ section('64 v8.2（dev/v8/build/MAIN.md 第三輪 S1／S2／S5／S6；施工筆�
       for (const cy of [null, { give: g }, { give: 'no-such' }]) { const q = with_(cy), s0 = EN.v8SignState(q, K8), d = EN.startFight(cl(q), K8, {}).duel; ok(s0 === EN.v8SignState(d, K8), 'v8SignState（run）＝開打之後那一場的狀態（carry ' + J(cy) + '）', { s0, st: d.p.enc && d.p.enc.state }); }
       ok(EN.v8TagInfo(with_({ give: g }), K8, 'sign').line === K8.v8.ui.infoLine.replace('{name}', K8.v8.ui.tag.sign).replace('{fx}', K8.v8.ui.signDone), 'v8TagInfo（包包）：吃得到上一場的翻面＝signDone 那一句');
     } }
+});
+
+section('65 v8.3（dev/v8/build/MAIN.md 第四輪 T2／T6；施工筆記 dev/v8/build/NOTES-E5.md）：v8TagInfo {plain:true}＝店裡吐司的通用效果句（不套 v8SignState；不帶照舊）、委託那一箱放像的（2,000 件：只看年代／只看開頭兩選一、年代＋開頭唯一；像的同一箱、不重複、不在包包／架上／這一檔、不是王牌；目標與像的都不在頭尾、小箱規則）、每位上架一起補回、像的是普通貨（原價買、不算委託、買走不再補）、交件後不補、like 關＝照 v8.2、舊存檔不補插、v8 關沒有、統計', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x));
+  const K8 = Object.assign({}, C0V8S, { cards: CARDS, bins: BINS }), KS = Object.assign({}, C0V8, { cards: CARDS, bins: BINS }), U = KS.v8.ui;
+  const newR = (sk, o, K) => { K = K || KS; const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})); const bp = EN.bargainPolicy(r, K); if (bp) EN.choose(r, K, bp); return r; };
+  const fwin8 = (run, K) => { const f = EN.startFight(run, K, {}); let g = 0; while (!f.duel.over && g++ < 12) EN.resolveTurn(f.duel, EN.legalActions(f.duel)[0], { debugOutcome: { kind: 'counter', toE: 99, toP: 0 } }); return EN.finishFight(run, K); };
+  const step = (r, K) => {
+    if (r.pending) { const st = EN.nextStep(r), ch = st === 'level' || st === 'retry' ? EN.runPolicy(r, K, { v8pol: false }) : EN.cPolicy(r, K, { v8pol: false }); return EN.choose(r, K, ch).ok; }
+    for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch);
+    if (r.lineupDue && EN.runPolicy(r, K)) { EN.choose(r, K, EN.runPolicy(r, K)); return true; }
+    fwin8(r, K); return true;
+  };
+  const toFight = (r, K) => { for (let g = 0; g < 300 && !r.over; g++) { if (!r.pending && !r.duel && !r.lineupDue) return r; if (!step(r, K)) break; } return r; };
+  const toAsk = (r, K) => { for (let g = 0; g < 60 && !r.over && r.pos <= 30; g++) { toFight(r, K); if (r.ask && r.ask.state === 'open' && r.ask.pos === r.pos) return r; fwin8(r, K); } return null; };
+  const dec = c => (c.year | 0) - ((c.year | 0) % 10), ini = c => EN.v8Ini(c.artist), card = id => KS.cards[id];
+  const where = (r, id) => { const SH = r.shop, out = []; for (const k of Object.keys(SH.bins)) for (const x of SH.bins[k]) if (x === id) out.push(k); if ((SH.bargain || []).includes(id)) out.push('#bargain'); if (EN.blindIds(SH.blind).includes(id)) out.push('#blind'); if (SH.radio && SH.radio.id === id) out.push('#radio'); return out; };
+  const inLot = (r, id) => !!(r.shop.lot && Object.values(r.shop.lot.bins).some(L => L.includes(id)));
+  // 一箱的檢查：目標＋像的都在 A.bin 那一箱、各一次、不在別處；箱子 ≥5 張＝三張都不在頭尾；年代＋開頭只有目標
+  const boxOk = (r, A, why) => {
+    const L = r.shop.bins[A.bin], T = card(A.id), all = [A.id].concat(A.like || []), bad = [];
+    for (const x of all) if (J(where(r, x)) !== J([A.bin])) bad.push(['where', x, where(r, x)]);
+    if (L.length >= 5) for (const x of all) { const j = L.indexOf(x); if (j === 0 || j === L.length - 1) bad.push(['ends', x, j, L.length]); }
+    if (L.filter(x => dec(card(x)) === dec(T) && ini(card(x)) === ini(T)).length !== 1) bad.push(['uniq', L]);
+    return bad;
+  };
+
+  // ==== T2 v8TagInfo {plain:true} ====
+  { const r = newR('v8x5-t2'), d0 = EN.startFight(cl(r), KS, {}).duel;
+    ok(!!(d0 && d0.p.enc), '出貨王牌（hall）有翻面（簽名的三種狀態都量得到）');
+    if (d0 && d0.p.enc) {
+      const g = d0.p.enc.give, st = s => { const z = cl(d0); z.p.enc.state = s; return z; }, rd = cl(r); delete rd.duel;
+      const runDone = Object.assign(cl(rd), { encCarry: { give: g } }), runNone = cl(rd);
+      const line = fx => U.infoLine.replace('{name}', U.tag.sign).replace('{fx}', fx);
+      const srcs = [[st('wait'), KS, 'on'], [st('done'), KS, 'done'], [runDone, KS, 'done'], [rd, KS, 'on'], [runNone, noEnc(KS), 'none']];
+      eq(srcs.map(([x, K]) => EN.v8SignState(x, K)), srcs.map(z => z[2]), '準備：對決 wait／done、包包吃得到上一場翻面、包包沒有、翻面關掉＝on／done／done／on／none');
+      const P = srcs.map(([x, K]) => EN.v8TagInfo(x, K, 'sign', { plain: true }));
+      ok(P.every(i => i && J(i) === J({ k: 'sign', name: U.tag.sign, fx: U.fx.sign, line: line(U.fx.sign) })), 'T2：{plain:true}＝不管這場／上一場翻過沒、王牌會不會翻，一律通用效果句「簽名：剋中直接讓王牌翻面。」（沒有 sign 鍵）', P);
+      eq(srcs.map(([x, K]) => EN.v8TagInfo(x, K, 'sign').fx), [U.fx.sign, U.signDone, U.signDone, U.fx.sign, U.signNone], 'T2：不帶選項＝照舊（長按唱片資訊、對決用 signNone／signDone）');
+      for (const k of ['first', 'mint']) for (const x of [d0, rd]) ok(J(EN.v8TagInfo(x, KS, k, { plain: true })) === J(EN.v8TagInfo(x, KS, k)) && /\d/.test(EN.v8TagInfo(x, KS, k, { plain: true }).fx), 'T2：首版／近全新 {plain:true}＝跟不帶一樣（數字照快照代：' + k + '）');
+      ok(EN.v8TagInfo(rd, KS, 'gold', { plain: true }) === null && EN.v8TagInfo(rd, KS, 'sign', { plain: false }).fx === U.fx.sign, 'T2：不認得的籤＝null；plain 不是 true＝照舊');
+      ok(EN.v8TagInfo(rd, KS, 'mint', { plain: true, v8: K8.v8 }).fx === U.fx.mint.replace('{cut}', K8.v8.tag.mint.cut).replace('{pen}', K8.v8.tag.mint.pen), 'T2：plain 跟 o.v8 一起給＝數字照 o.v8');
+    } }
+
+  // ==== T6 v8AskLay（插的位置）：小箱規則 ====
+  { const r = newR('v8x5-lay'); let bad = 0, cnt = 0; const cov = {};
+    for (let n = 0; n <= 6; n++) for (let m = 1; m <= 3; m++) for (let i = 0; i < 120; i++) {
+      r.pos = 3 + i; const B = Array.from({ length: n }, (_, j) => 'o' + j), ids = ['T', 'x', 'y'].slice(0, m), out = EN.v8AskLay(r, B, ids, 1 + (i % 4)), N = n + m; cnt++;
+      const t = out.indexOf('T'), orig = out.filter(x => x[0] === 'o');
+      const fine = out.length === N && new Set(out).size === N && ids.every(x => out.includes(x)) && J(orig) === J(B) && J(out) === J(EN.v8AskLay(r, B, ids, 1 + (i % 4))) &&
+        (N < 2 || t !== 0) && (N < 3 || n === 0 && m === 2 || (t > 0 && t < N - 1) || (n === 0 && m === 1)) && (n < 2 || ids.every(x => out.indexOf(x) > 0 && out.indexOf(x) < N - 1));
+      if (!fine) bad++;
+      if (n === 3 && m === 3) (cov.t = cov.t || new Set()).add(t);
+    }
+    ok(bad === 0 && cov.t.size === 4, 'v8AskLay：原本的貨照原順序補空格；那一箱 ≥2 張原本的貨＝目標與像的全在中間（頭尾是原本的貨）；有別張時目標永遠不在第一格；n＝1、0 的小箱：目標在中間，坐不下才最後一格；3＋3 張時目標四個中間格都會出現；hash 定', { cnt, bad, cov: cov.t && [...cov.t] }); }
+
+  // ==== T6 2,000 件委託（出貨 content；jumpTo 到出題那一位）====
+  { const NN = QUICK ? 500 : 2000; let n = 0, decN = 0, iniN = 0, uniq = 0, likeN = 0, both = 0, near = 0, size6 = 0, det = 0, detN = 0; const bad = [];
+    for (let s = 0; s < 2000 && n < NN; s++) {
+      const r = newR('v8x5-ask-' + s), z = s < 40 ? newR('v8x5-ask-' + s) : null;   // z＝同一個種子、同樣跳法（上一件是誰會影響下一件的熟客）
+      for (let round = 1; round <= 5 && n < NN; round++) {
+        const pos = EN.v8AskPos(r, round); if (!pos) continue;
+        EN.jumpTo(r, KS, pos); if (z) EN.jumpTo(z, KS, pos); const A = r.ask;
+        if (!A || A.state !== 'open' || A.pos !== r.pos || A.round !== round) continue;
+        n++;
+        const L = r.shop.bins[A.bin], T = card(A.id), cs = L.map(card), W = EN.askView(r, KS);
+        if (cs.filter(c => dec(c) === dec(T)).length >= 2) decN++;
+        if (cs.filter(c => ini(c) === ini(T)).length >= 2) iniN++;
+        if (cs.filter(c => dec(c) === dec(T) && ini(c) === ini(T)).length === 1) uniq++;
+        if (L.length === 6) size6++;
+        const lk = A.like || []; likeN += lk.length; if (lk.length === 2) both++;
+        if (!Array.isArray(A.like) || new Set(lk.concat(A.id)).size !== lk.length + 1) bad.push(['shape', s, round, A.like]);
+        for (const x of lk) {
+          const c = card(x);
+          if (!c || c.bin !== A.bin || r.bag.includes(x) || EN.tagAce(r, KS, x) || inLot(r, x) || !(typeof c.coverUrl === 'string' && c.coverUrl) || !EN.v8AskPool(KS, A.bin).some(y => y.id === x)) bad.push(['card', s, round, x]);
+        }
+        const wl = W.like || [];
+        if (J(wl.map(x => x.id)) !== J(lk) || !wl.every(x => x.onShelf === A.bin && (x.by === 'ini' ? ini(card(x.id)) === ini(T) && dec(card(x.id)) !== dec(T) : ini(card(x.id)) !== ini(T) && (x.by === 'dec' ? dec(card(x.id)) === dec(T) : x.by === 'near' && Math.abs(dec(card(x.id)) - dec(T)) === 10))) || wl.filter(x => x.by === 'ini').length > 1 || wl.filter(x => x.by !== 'ini').length > 1) bad.push(['view', s, round, wl]);
+        near += wl.filter(x => x.by === 'near').length;
+        bad.push(...boxOk(r, A).map(b => [s, round].concat(b)));
+        if (r.shop.blind && EN.blindIds(r.shop.blind).some(x => lk.includes(x) || x === A.id)) bad.push(['blind', s, round]);
+        if (z) { detN++; if (J(z.ask) === J(A) && J(z.shop.bins) === J(r.shop.bins)) det++; }
+      }
+    }
+    const P = x => Math.round(1000 * x / n) / 10;
+    console.log('    T6 2,000 件：只看年代候選 ≥2 ' + P(decN) + '%、只看開頭候選 ≥2 ' + P(iniN) + '%、年代＋開頭唯一 ' + P(uniq) + '%；兩張像的都有 ' + P(both) + '%（相鄰年代 ' + near + ' 張）、那一箱 6 張 ' + P(size6) + '%');
+    ok(n === NN && uniq === n, 'T6：' + NN + ' 件委託，年代＋開頭在那一箱都唯一（目標 100%）', { n, uniq });
+    ok(decN >= n * 0.98 && iniN >= n * 0.98, 'T6：只看年代、只看開頭都是兩選一以上（≥98%；實際見上一行）', { n, decN, iniN });
+    ok(bad.length === 0, 'T6：像的那兩張＝同一箱（v8AskPool 同一套條件、有封面）、不重複、不在包包／這一檔、不是王牌；目標＋像的各一次、只在那一箱、不在特價箱／盲選；三張都不在頭尾；askView.like 的 by 對得上（dec／near 不同開頭、ini 不同年代）', bad.slice(0, 5));
+    ok(detN > 0 && det === detN, 'T6：同一個種子同一位＝同一件、同兩張像的、同一個排法（hash 定）', { det, detN }); }
+
+  // ==== T6 真的一位一位走：每位上架後一起補回；像的是普通貨；交件後不補；v8 開關架上只差那三張 ====
+  { let walked = 0, kept = 0, bad = [], askN = 0;
+    for (let s = 0; s < (QUICK ? 4 : 10); s++) {
+      const a = newR('v8x5-walk-' + s, null, V8NODF(KS)), b = newR('v8x5-walk-' + s, { v8: false }, V8NODF(KS));
+      for (let k = 0; k < 16 && !a.over && !b.over; k++) {
+        toFight(a, V8NODF(KS)); toFight(b, V8NODF(KS));
+        const A = a.ask;
+        if (A && A.state === 'open' && A.round === a.round) {
+          walked++; if (A.pos === a.pos) askN++;
+          const lk = A.like || []; if (lk.length === 2) kept++;
+          bad.push(...boxOk(a, A).map(x => [s, a.pos].concat(x)));
+          const B = cl(a.shop.bins); B[A.bin] = B[A.bin].filter(id => id !== A.id && !lk.includes(id));
+          if (J(B) !== J(b.shop.bins)) bad.push(['par', s, a.pos]);
+        } else if (A && A.like && A.round === a.round && A.like.some(x => where(a, x).length)) bad.push(['after', s, a.pos, A.state]);   // 下一輪的一檔可能自然抽到它（普通貨）＝不算
+        if (a.rng !== b.rng) bad.push(['rng', s, a.pos]);
+        fwin8(a, V8NODF(KS)); fwin8(b, V8NODF(KS));
+      }
+    }
+    ok(askN >= (QUICK ? 4 : 12) && walked > askN && kept === walked && bad.length === 0, 'T6：同一輪後面幾位（每位重新上架）目標與兩張像的一起補回那一箱中間；年代＋開頭唯一；v8 開／關架上只差這三張、run.rng 一樣', { askN, walked, kept, bad: bad.slice(0, 5) }); }
+
+  // ==== T6 像的是普通貨：原價能買、不算委託；買走不再補（賣回老闆也不補）；交件之後不補 ====
+  { const r = toAsk(newR('v8x5-buy'), KS);
+    if (ok(!!r && (r.ask.like || []).length === 2, '推得到有兩張像的委託')) {
+      const A = r.ask, [x1, x2] = A.like, p1 = EN.priceOf(KS, x1); r.money += 20000; const m0 = r.money, VS = r.stats.v8;
+      ok(VS.askLike >= 2 && VS.askLikeBuy === 0, '統計：askLike＝放了幾張像的、askLikeBuy 0', { askLike: VS.askLike });
+      const e = EN.choose(r, KS, { type: 'buy', key: A.bin, cardId: x1 });
+      ok(e.ok && r.bag.includes(x1) && r.money === m0 - p1 && A.state === 'open' && r.stats.bought.includes(x1) && !e.effects.some(f => f.askGot) && e.effects.some(f => f.gainCard === x1 && f.spend === p1) && VS.askLikeBuy === 1 && r.shop.lot.gone.includes(x1),
+        '買像的：原價、進包包、算買的、委託照樣開著（不是 askGot）；askLikeBuy 1', e);
+      const sq = EN.choose(r, KS, { type: 'sell', cardId: x1 });
+      fwin8(r, KS); toFight(r, KS);
+      if (r.ask === A && A.state === 'open' && A.round === r.round) {
+        ok(!where(r, x1).length && J(where(r, x2)) === J([A.bin]) && J(where(r, A.id)) === J([A.bin]), '下一位：買走的那張不再補回（' + (sq.ok ? '賣回老闆了也一樣' : '還在包包') + '）；另一張像的與目標照樣補回', { sell: sq.ok, x1: where(r, x1), x2: where(r, x2) });
+        EN.choose(r, KS, { type: 'buy', key: A.bin, cardId: A.id });
+        const sw = EN.askView(r, KS).swap[0]; EN.choose(r, KS, { type: 'askGive', cardId: sw });
+        ok(A.state === 'done' && J(where(r, x2)) === J([A.bin]), '交件當下：像的照一般貨留在架上（不特別收回）', where(r, x2));
+        fwin8(r, KS); toFight(r, KS);
+        ok(!where(r, x2).length && !where(r, A.id).length, '交件之後下一位：像的照一般貨換掉、不再補（目標也不回來）', { x2: where(r, x2) });
+      } else ok(false, '推不到同一輪的下一位', { st: A.state, round: r.round }); } }
+
+  // ==== like 關＝照 v8.2；舊存檔（委託做到一半、沒有像的）照讀不壞、不補插；壞形狀讀檔修補；v8 關沒有 ====
+  { const KO = Object.assign({}, KS, { v8: Object.assign({}, KS.v8, { ask: Object.assign({}, KS.v8.ask, { like: false }) }) });
+    const r = toAsk(newR('v8x5-off', null, KO), KO);
+    if (ok(!!r, 'like 關：推得到委託那一位')) {
+      const A = r.ask, L = r.shop.bins[A.bin];
+      ok(!('like' in A) && !('like' in EN.askView(r, KO)) && L.filter(x => x !== A.id).length === L.length - 1 && !('askLike' in r.stats.v8), 'like 關：run.ask 沒有 like、askView 沒有 like、那一箱只多目標一張、統計沒有 askLike', { A, n: L.length }); }
+    const o = toAsk(newR('v8x5-old'), KS);
+    if (ok(!!o && (o.ask.like || []).length > 0, '舊存檔：推得到有像的委託')) {
+      const w = cl(o), A = w.ask, lk = A.like.slice(); delete A.like;
+      for (const k of Object.keys(w.shop.bins)) w.shop.bins[k] = w.shop.bins[k].filter(x => !lk.includes(x));   // v8.2 存的樣子：那一箱只有目標
+      const w2 = cl(w); EN.fixWaveC(w2, KS, {});
+      ok(J(w2.ask) === J(A) && J(w2.shop.bins) === J(w.shop.bins), '舊存檔讀檔：委託照讀、不補 like、架上不動');
+      fwin8(w2, KS); toFight(w2, KS);
+      if (w2.ask.state === 'open' && w2.ask.round === w2.round) {
+        const L = w2.shop.bins[A.bin];
+        ok(!('like' in w2.ask) && L.includes(A.id) && !lk.some(x => L.includes(x)) && J(where(w2, A.id)) === J([A.bin]) && !('like' in EN.askView(w2, KS)), '舊存檔下一位：目標照 v8.2 補回（不補插像的）', { L, lk });
+      }
+      for (const [bad0, want] of [['abc', undefined], [[lk[0], 'no-such', 7, A.id], [lk[0]]]]) {
+        const z = cl(o); z.ask.like = bad0; EN.fixWaveC(z, KS, {});
+        ok(J(z.ask.like) === J(want), '讀檔修補 like：' + J(bad0) + ' → ' + J(want === undefined ? '（拿掉）' : want), z.ask.like);
+      } }
+    const f = newR('v8x5-v8off', { v8: false }); let any = false;
+    for (let k = 0; k < 11 && !f.over; k++) { toFight(f, KS); if ('ask' in f || Object.values(f.shop.bins).some(L => L.length > 3)) any = true; fwin8(f, KS); }
+    ok(!any, 'v8 關：沒有委託、每一箱不多張（不插像的）'); }
+
+  // ==== check-content：ask.like 形狀 ====
+  { const bad = f => { const x = cl(KS.v8); f(x); return v8Problems(Object.assign({}, C0V8, { v8: x }), EN).length; };
+    ok(bad(() => {}) === 0 && bad(x => { delete x.ask.like; }) === 0 && bad(x => { x.ask.like = false; }) === 0 && bad(x => { x.ask.like = 'yes'; }) > 0 && bad(x => { x.ask.like = 2; }) > 0, 'v8Problems：ask.like 拿掉／布林都可以，不是布林擋'); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

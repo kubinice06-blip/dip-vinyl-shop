@@ -1931,7 +1931,7 @@ export function v7Problems(C, E) {
 //   on 布林；rules＝engine V8_RULES 每條一個布林（不多不少）；打開的只准是引擎已經接上的（engine V8_IMPL；ask＝第 2 棒）；
 //   tag：first {hit 1–3, pen 0–3}、mint {cut 1–3, pen 0–3, min 1–2}、sign {}（沒有數字）、w {first, mint, sign} 非負整數、加起來 >0；
 //   loot {p 0–1, first 布林}、chest {p 0–1}；blind {from ≥1 整數, price 100 的倍數, p 0–1}；
-//   ask {from ≥1, perRound 1（一輪一件）, by {熟客 id: 籤}}（by 的鍵要是 C.regulars 的熟客、值是三種籤之一；ask 打開時每位熟客都要有）；
+//   ask {from ≥1, perRound 1（一輪一件）, by {熟客 id: 籤}, like?（布林；v8.3 T6：委託那一箱放兩張像的）}（by 的鍵要是 C.regulars 的熟客、值是三種籤之一；ask 打開時每位熟客都要有）；
 //   doc {mint 布林, max 1–3, price＝C.waveC.stall.fair.doctor.press（沿用重壓的價、不新增價格）}；
 //   ui：tag 三種籤名 2–3 字、fx 三句效果（代入數字後 ≤14 字、數字要跟 tag 對得上）、提示句 ≤20 字、其他字 ≤30 字；
 //     v8.1（NOTES-E3）：signNone／signDone（簽名那一行的另外兩種，engine v8TagInfo）≤14 字、不准寫數字；fx.sign 不准再寫「算看穿」（R5：四種翻面條件都吃）；
@@ -1995,8 +1995,9 @@ export function v8Problems(C, E) {
   }
   const REG = obj(C.regulars) ? Object.keys(C.regulars) : [];
   if (ok(obj(V.ask), 'v8.ask 要是物件')) {
-    keys(V.ask, ['from', 'perRound', 'by'], 'v8.ask');
+    keys(V.ask, ['from', 'perRound', 'by', 'like'], 'v8.ask');
     ok(int(V.ask.from, 1, 999), 'v8.ask.from 要是 ≥1 的整數');
+    ok(V.ask.like === undefined || typeof V.ask.like === 'boolean', 'v8.ask.like 要是布林（v8.3 T6：委託那一箱放兩張像的；拿掉＝不放）');
     ok(V.ask.perRound === 1, 'v8.ask.perRound 要是 1（一輪一件；engine 一輪只出一件）');
     if (ok(obj(V.ask.by), 'v8.ask.by 要是物件（熟客 id → 籤）')) {
       for (const [id, k] of Object.entries(V.ask.by)) ok(REG.includes(id) && KINDS.includes(k), 'v8.ask.by.' + id + '：鍵要是 C.regulars 的熟客（' + REG.join(' ') + '）、值要是 ' + KINDS.join('｜'));

@@ -627,7 +627,7 @@ const v7hOut = H => ({ bands: V7_BKEY, probes: V7_PROBES, by: Object.fromEntries
 //            w5{hands 同色（主打色 backOf）有兩張以上可出、其中有籤的手, changed 拿掉籤之後這支策略出的那張不一樣, attr 出的顏色不一樣, to{first,mint,sign,none} 有籤時改出的那張帶什麼籤},
 //            w5any{hands 有籤的牌可出、可出 ≥2 張的手, changed}}},
 //          money{10,15:{n, sum}}＝第 10／15 位首戰開打前身上的錢（W6）；tagLu{11,16:{n, sum 那一場牌堆裡帶籤幾張（duel.pTag）, lu 上場制那一輪的場, cards 牌堆張數和}}（W4）；
-//          run{…}＝每趟結束時 run.stats.v8 各欄的和（委託、盲選、整新、戰利品帶籤…；plays 不收） }
+//          run{…}＝每趟結束時 run.stats.v8 各欄的和（委託、盲選、整新、戰利品帶籤…；plays 不收；v8.3 T6 多 askLike 像的放了幾張／askLikeBuy 被買走幾張〔ask.like 開著才有〕） }
 const v8xBand = () => ({ fights: 0, wins: 0, hands: 0, ko: 0, ko2: 0, tagFx: { first: 0, mint: 0, sign: 0 }, signFlip: 0,
   w5: { hands: 0, changed: 0, attr: 0, to: { first: 0, mint: 0, sign: 0, none: 0 } }, w5any: { hands: 0, changed: 0 } });
 const v8xZero = () => ({ runs: 0, b: V7_BANDS.map(v8xBand), money: { 10: { n: 0, sum: 0 }, 15: { n: 0, sum: 0 } },

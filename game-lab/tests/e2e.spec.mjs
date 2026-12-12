@@ -459,10 +459,13 @@ async function run() {
             if (!n2) { await answerBargain(page); await sleep(200); }
           }
           await sleep(500);
-          const rr = await page.evaluate(() => !window.__lab.run ? { noRun: true, s: window.__lab.screen(), beat: window.__lab.beat, trail: window.__lab.trail().slice(-5), sheet: (document.querySelector('#panel > .lb-sheet') || {}).className || null, calls: (window.__econCalls || []).map(c => c.m) } : ({ prologue: window.__lab.run.prologue, runNo: window.__lab.run.runNo, pos: window.__lab.run.pos, hp: window.__lab.run.hp, relics: window.__lab.run.relics, bag: window.__lab.run.bag.length, picked: window.__lab.run.shop.bargainPicked, ace: window.__lab.run.ace, lastAce: window.__lab.save.lastAce, trail: window.__lab.trail().slice(-4) }));
+          const rr = await page.evaluate(() => !window.__lab.run ? { noRun: true, s: window.__lab.screen(), beat: window.__lab.beat, trail: window.__lab.trail().slice(-5), sheet: (document.querySelector('#panel > .lb-sheet') || {}).className || null, calls: (window.__econCalls || []).map(c => c.m) } : ({ prologue: window.__lab.run.prologue, runNo: window.__lab.run.runNo, pos: window.__lab.run.pos, hp: window.__lab.run.hp, relics: window.__lab.run.relics, bag: window.__lab.run.bag.length, picked: window.__lab.run.shop.bargainPicked, ace: window.__lab.run.ace, lastAce: window.__lab.save.lastAce, carryAsk: window.__lab.run.carryAsk || null, v7c3: !!(window.DipLabEngine.v7On && window.DipLabEngine.v7On(window.__lab.run, 'c3')), trail: window.__lab.trail().slice(-4) }));
           const ms = Date.now() - t1;
-          record(13, size, !sawAce && a2 === last.want && rr.ace === last.tier && rr.lastAce === last.tier && sawSeeds === expSeeds && n2 && rr.prologue == null && rr.runNo === 2 && rr.pos === 1 && rr.hp === YOU_HP && rr.bag === GIFT_N + 3 && rr.picked && JSON.stringify(rr.relics) === JSON.stringify(r.relics),
-            `再挑戰一趟 → 挑王牌面板 ${sawAce}（不該有）→ 老闆「${a2}」（要「${last.want}」）→ 挑種子（先不挑）${sawSeeds}（該不該開 ${expSeeds}）→ night ${n2} (${ms} ms); 王牌 ${rr.ace}＝上一趟 ${last.tier}; ${JSON.stringify(rr)}; relics last run ${JSON.stringify(r.relics)}`);
+          // v7 C3 帶一件開局（VERIFY3 第 3 段；v8.3 T7）：上一趟留下兩件以上＝這一趟先帶第一件、r.carryAsk＝上一趟那幾件（第 1 位來客畫面開帶一件面板）；一件以下＝照帶
+          const c3 = !!rr.v7c3 && r.relics.length >= 2;
+          const relOk = c3 ? JSON.stringify(rr.relics) === JSON.stringify(r.relics.slice(0, 1)) && JSON.stringify(rr.carryAsk) === JSON.stringify(r.relics) : JSON.stringify(rr.relics) === JSON.stringify(r.relics);
+          record(13, size, !sawAce && a2 === last.want && rr.ace === last.tier && rr.lastAce === last.tier && sawSeeds === expSeeds && n2 && rr.prologue == null && rr.runNo === 2 && rr.pos === 1 && rr.hp === YOU_HP && rr.bag === GIFT_N + 3 && rr.picked && relOk,
+            `再挑戰一趟 → 挑王牌面板 ${sawAce}（不該有）→ 老闆「${a2}」（要「${last.want}」）→ 挑種子（先不挑）${sawSeeds}（該不該開 ${expSeeds}）→ night ${n2} (${ms} ms); 王牌 ${rr.ace}＝上一趟 ${last.tier}; ${JSON.stringify(rr)}; relics last run ${JSON.stringify(r.relics)}（${c3 ? '兩件以上：帶第一件、carryAsk＝上一趟那幾件' : '照帶'} ${relOk}）`);
         }
         if (want(11)) {
           const ks = await page.evaluate(() => ({ keys: [...new Set(window.__lsKeys)], v: JSON.parse(localStorage.getItem('dipGameLab_v1')).v }));

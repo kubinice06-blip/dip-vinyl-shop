@@ -960,8 +960,11 @@ async function runIndex(browser, w, h) {
       // (a) 包包 9 張：不提示
       await seedNight(page, 3000, 9, SEEN); await enter(); await sleep(1800);
       const a = { ts: await toastsNow(), seen: await page.evaluate(() => !!window.__lab.save.seen.counterSell) };
+      // v8.3（dev/v8/build/MAIN.md 第四輪 T4、T7；NOTES-U8）：這一趟有 v8 快照＝一位一則排程開著：流派那則（有期限）排在櫃檯提示前面、講過的那則存進存檔（同一位再進來不講另一則）。
+      //   (b)(c) 量的是櫃檯提示本身：先把排在它前面的流派那則記成看過（同 NOTES-U6 裁定 11）；兩則撞在一起那條改在 (g) 量。沒有快照＝照舊（(b) 同一次不疊、(c) 再進來輪到它）
+      const s3 = await page.evaluate(() => { const r = window.__lab.run, E = window.DipLabEngine; return !!r && ['tag', 'blind', 'ask', 'doc', 'loot'].some(k => E.v8On && E.v8On(r, k)); });
       // (b) 包包 12 張、兩位客人之間：老闆頭上「！」＋櫃檯描框＋吐司；記在存檔。存檔帶著舊版的 seen.bagSell＝true（舊提示出過／點開過包包）照樣要出（審查 A-2）
-      await seedNight(page, 3000, 12, Object.assign({ bagSell: true }, SEEN)); await enter();
+      await seedNight(page, 3000, 12, Object.assign({ bagSell: true }, SEEN, s3 ? { unlockHint: true } : {})); await enter();
       const b = await page.evaluate(hint => new Promise(done => { const t0 = performance.now(); const iv = setInterval(() => {
         const ts = [...document.querySelectorAll('.lb-toast')].map(t => t.textContent);
         if (ts.includes(hint) || performance.now() - t0 > 5000) { clearInterval(iv); done({ ts, at: Math.round(performance.now() - t0) }); } }, 30); }), U.hint);
@@ -992,6 +995,21 @@ async function runIndex(browser, w, h) {
       await page.evaluate(() => window.DipLabEcon.close()); await sleep(300);
       await enter(); await sleep(1800);
       const d = { seen: dSeen, ts: await toastsNow() };
+      // (g) v8.3（s3）：櫃檯提示跟流派那則同一位都成立（包包 12 張、第 1 位開打前、兩則都沒看過；盲選、委託那兩則記成看過）→ 這一位只講流派那則（T4：它有期限、排前面），
+      //   櫃檯提示不出、不記看過；同一份存檔再進來同一位＝兩則都不出（T7）；下一位（第 2 位）＝輪到櫃檯提示（不會被永遠擋掉）
+      let g = null;
+      if (s3) {
+        await seedNight(page, 3000, 12, { night: true, aceSwap: true, v8blind: true, v8ask: true }); await enter();
+        const g1lock = await page.waitForFunction(l => [...document.querySelectorAll('.lb-toast')].some(t => t.textContent.startsWith(l)), U.lock, { timeout: 6000 }).then(() => true, () => false);
+        await sleep(1200);
+        const g1 = { lock: g1lock, ts: await toastsNow(), nud: (await spied()).some(x => x[0] === 'hl' && /counter/.test(x[1])), sv: await page.evaluate(() => ({ lock: !!window.__lab.save.seen.unlockHint, sell: !!window.__lab.save.seen.counterSell })) };
+        await enter(); await sleep(2500);
+        const g2 = { ts: await toastsNow(), sv: await page.evaluate(() => ({ lock: !!window.__lab.save.seen.unlockHint, sell: !!window.__lab.save.seen.counterSell })) };
+        await page.evaluate(() => window.__lab.jump(2)); await waitScreen(page, 'night', 15000);
+        const g3hint = await page.waitForFunction(h => [...document.querySelectorAll('.lb-toast')].some(t => t.textContent === h), U.hint, { timeout: 6000 }).then(() => true, () => false);
+        const g3 = { hint: g3hint, sv: await page.evaluate(() => ({ pos: window.__lab.run.pos, sell: !!window.__lab.save.seen.counterSell })) };
+        g = { g1, g2, g3, ok: g1.lock && g1.sv.lock && !g1.ts.includes(U.hint) && !g1.nud && !g1.sv.sell && !g2.ts.some(t => t === U.hint || t.startsWith(U.lock)) && !g2.sv.sell && g3.hint && g3.sv.pos === 2 && g3.sv.sell };
+      }
       // (f) 第 1 位開打前、換王牌的提示還沒出過：那一次只出換王牌的（不疊），包包的不出、也不記看過
       //   解鎖制（店主 11-16）：有別派可換才出換王牌的提示＝存檔先放好殿堂那張
       await seedNight(page, 3000, 12, { night: true }, ['hall']); await enter(); await sleep(1800);
@@ -1012,14 +1030,16 @@ async function runIndex(browser, w, h) {
       const eAway = on && await page.evaluate(() => { const t = document.getElementById('tut'); return !(t && /\bon\b/.test(t.className)) && !!window.__lab.save.seen.night; });
       const errs = page._errors.slice();
       const okA = !a.ts.includes(U.hint) && !a.seen;
-      const okB = b.nud && b.at >= 300 && (b.ts.includes(U.hint) || b2.ts.includes(U.hint)) && b2.seen && b2.stored && /櫃檯/.test(U.hint) && /賣給老闆/.test(U.hint) && bTab === 'sell' && !b2.lock && !b2.lockSeen;
-      const okC = !c.ts.includes(U.hint) && !c.nud && c.lock && c.lockSeen;
+      const okB = b.nud && b.at >= 300 && (b.ts.includes(U.hint) || b2.ts.includes(U.hint)) && b2.seen && b2.stored && /櫃檯/.test(U.hint) && /賣給老闆/.test(U.hint) && bTab === 'sell' && !b2.lock && (s3 || !b2.lockSeen);
+      const okC = !c.ts.includes(U.hint) && !c.nud && (s3 || (c.lock && c.lockSeen));
+      const okG = !s3 || (!!g && g.ok);
       const okD = d.seen && !d.ts.includes(U.hint);
       const okF = f.ace && !f.seen && !f.ts.includes(U.hint);
       const okE = on && U.intro.length === 4 && lines.length === 4 && lines.every((t, k) => t === U.intro[k]) && /對戰台/.test(lines[0]) && /櫃檯/.test(lines[3]) && /半價/.test(lines[3]) && cover.every(x => x === false) && eAway;
-      record(31, size, okA && okB && okC && okD && okE && okF && !errs.length,
+      record(31, size, okA && okB && okC && okD && okE && okF && okG && !errs.length,
         `包包 9 張：不提示 ${okA}；包包 12 張（舊存檔 seen.bagSell）：${b.at} ms 老闆「！」＋櫃檯描框 ${b.nud}、吐司「${U.hint}」${b.ts.includes(U.hint) || b2.ts.includes(U.hint)}、存檔記下 ${b2.stored}、點櫃檯開 ${bTab}；` +
-        `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換王牌的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 4 句「${lines[3] || ''}」、蓋到對戰台 ${JSON.stringify(cover)}、點別處整則收掉＋看過 ${eAway} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
+        (s3 ? `流派還鎖著那則（v8.3 一位一則）：同一位只講它、櫃檯提示不出 ${g && JSON.stringify(g.g1)}、再進來同一位兩則都不出 ${g && JSON.stringify(g.g2)}、下一位輪到櫃檯提示 ${g && JSON.stringify(g.g3)}（${okG}）；`
+          : `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；`) + `再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換王牌的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 4 句「${lines[3] || ''}」、蓋到對戰台 ${JSON.stringify(cover)}、點別處整則收掉＋看過 ${eAway} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
     });
     return true;
   } finally {

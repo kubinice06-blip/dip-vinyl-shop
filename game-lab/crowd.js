@@ -21,7 +21,7 @@
  *   v8 委託（dev/v8/SPEC.md §4.1、§6-4；施工筆記 dev/v8/build/NOTES-U2.md）：askWant(who|null, key, {told, came})＝帶委託的熟客（不在店裡＝門空了推門進來，這一件只一次；
  *     照常逛、照常出門，不延長、不改結帳）；還沒聽過＝頭上「！」（.cw-askmk）。host.askIn(key)＝他為這一件進門了／本來就在；host.askLive(who)＝這位的委託還能講（點幾次都講，不冒汗）
  *   聊天泡泡多的欄位（host.chat 回的 bubbles[i]）：play（卡 id：泡泡裡一顆 ▶，按了叫 host.play(id, 鈕)，不換句）、moreText（▼ 換成一行字「還有呢？」）、
- *     wait（等點：真玩家不計時、最後一句也點了才收；?fast=1 照舊計時）、onShow()（這一句出現了）、drop（講到這一句先把手上舉的那張放下）
+ *     wait（等點：真玩家不計時、最後一句也點了才收；?fast=1 照舊計時）、onShow()（這一句出現了）、drop（講到這一句先把手上舉的那張放下）、lift（卡 id：講到這一句才把那張舉起來，chatEnd 照樣放下；v8.3 T5 委託三段講完接冷知識保證段）
  *
  * 規則（§10）：自己一個 setInterval 250 ms＋遊戲時鐘（真時間×speed()，暫停不走）；不用 UI.timers／later()（ui.js 換畫面會清掉）；不另開 rAF；
  *   document.hidden 時整個停；走動槽 w1 w2 w3（不准 p／o／f／q 開頭，stage spotName 會當別名組）；⏩ 不快轉走動槽（stage finishAll 只收 p o f q1 q2）。
@@ -1233,6 +1233,7 @@
     var ms = wait ? 0 : more ? bubCf('holdMore') / fastK() : c.fixMs > 0 ? c.fixMs : lastMs(b);   // 有 ▼：不自己換句，20 秒沒點整段收；最後一句停 6–12 秒（切磋 encSay 可以指定）
     c.more = more; c.until = Date.now() + (ms || bubCf('holdMore')); c.el = null;
     if (b.drop && c.hold && c.sl) { try { t.hold(c.sl.id, c.sl.holding ? { sleeve: c.sl.holding } : null); } catch (e) { console.error(e); } c.hold = null; }   // 冷知識講完、接委託：舉著的那張先放下
+    if (b.lift && c.sl && !c.hold) { try { t.hold(c.sl.id, { sleeve: String(b.lift) }); c.hold = String(b.lift); } catch (e) { console.error(e); } }   // v8.3 T5（NOTES-U7）：委託三段講完、接冷知識保證段：這一句才舉起那張（委託那幾句不舉，免得被當成線索）
     var el = null;
     try {
       el = t.say(c.id, String(b.text), { chat: true, who: c.name, more: more, quote: !!b.quote, src: b.src || '', tone: c.id === 'o' ? 'owner' : null, ms: ms ? Math.max(1, Math.round(ms)) : 0,

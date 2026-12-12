@@ -1224,8 +1224,12 @@
   // 包包那張的唱片籤（照這一趟的快照；沒有＝null：封面不畫籤）
   function v8tag(id) { var r = run(); try { return r && r.prologue !== 'pending' && E().v8On && E().v8On(r, 'tag') && E().tagOf ? E().tagOf(r, id) || null : null; } catch (_) { return null; } }
   function v8tagName(k) { var T = ((C().v8 || {}).ui || {}).tag || {}; return (k && T[k]) || ''; }
-  // 近全新的效果句（照這一趟快照的數字；C.v8.ui.fx.mint）
-  function mintFx() { var r = run(), T = (r && r.v8 && r.v8.tag && r.v8.tag.mint) || {}, F = ((C().v8 || {}).ui || {}).fx || {}; return fill(F.mint || '', { cut: T.cut | 0, pen: T.pen | 0 }); }
+  // 近全新的效果句（照這一趟快照的數字；C.v8.ui.fx.mint）。v8.3 T2（dev/v8/build/MAIN.md 第四輪；NOTES-U7）：店裡的吐司一律通用效果句＝engine v8TagInfo {plain:true}（跟盲選拆開、委託換籤、戰利品收下同一條）；
+  //   沒有引擎那條＝照舊自己代（近全新本來就沒有狀態，兩條字一樣）
+  function mintFx() {
+    var r = run(); try { var ti = r && E().v8TagInfo ? E().v8TagInfo(r, C(), 'mint', { plain: true }) : null; if (ti && ti.fx) return ti.fx; } catch (e) { console.error(e); }
+    var T = (r && r.v8 && r.v8.tag && r.v8.tag.mint) || {}, F = ((C().v8 || {}).ui || {}).fx || {}; return fill(F.mint || '', { cut: T.cut | 0, pen: T.pen | 0 });
+  }
   function docIds(cur) {
     var a = (cur.worn || []).filter(card); (cur.fresh || []).forEach(function (id) { if (a.indexOf(id) < 0 && card(id)) a.push(id); });
     if (mintLeft(cur)) cur.mint.forEach(function (id) { if (a.indexOf(id) < 0 && card(id)) a.push(id); });   // v8.1 R1：能整新的接在後面

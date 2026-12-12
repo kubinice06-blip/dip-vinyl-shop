@@ -24,7 +24,7 @@
  *   auto(fn, ms)（自動玩登記）, policy() → choice, anim() → { fast（動畫加速）, k（?fast=1 的倍率）, rm（減少動態） }, floor(card|null),
  *   log(k)（save.wcLog 計數；這裡只記 'ground'：這一列玩家自己點了蓋牌／木箱，一列最多算一次）
  *   （v8 唱片籤，選填；dev/v8/SPEC.md §6-1、§6-5）coverHTML(c, {tag}) 畫封面左下角的籤（翻開才給：pending.tags）；v8Tip(el)＝第一次看到籤的等點小提示（ui.js 管只在真的一趟、一輩子一次；回 true＝送出去了）
- *   （v8.1，dev/v8/build/NOTES-U3.md）v8TipOn()＝那則小提示還在（或排著）；v8Line(id) → {k, line}｜null＝帶籤那張星數下面那一行（＝唱片資訊同一句）
+ *   （v8.1，dev/v8/build/NOTES-U3.md）v8TipOn()＝那則小提示還在（或排著）；v8Line(id) → {k, line}｜null＝帶籤那張星數下面那一行（v8.3 T2：通用效果句；首版／近全新＝唱片資訊同一句，簽名不看王牌翻過沒）
  *   v8.1 R7：帶籤那張最後翻、前面多停一下（tagWait）、籤 pop 一下（減少動態不 pop）；R2：pop 完就出唱片籤小提示（等點），老闆第一次那句排在它後面；翻開後 300 ms 內點封面不開唱片資訊
  *
  * 時間線（SPEC-C §4.1；「動畫加速」開著：自己翻 1.5→0.6 秒、其他減半；?fast=1 再除 4）：
@@ -77,7 +77,8 @@
       '<div class="ar">&nbsp;</div><div class="al">&nbsp;</div><span class="stars lt-st">&nbsp;</span>' + fxHTML(i, true) +
       '<button type="button" class="lb-pickb key" disabled>' + esc(U('take')) + '</button></div>';
   }
-  // v8.1 R7（NOTES-U3）：帶籤那張星數下面多一行效果（＝唱片資訊同一句：ui.js v8Line → v8InfoTag(...).line；字由 content／引擎決定，這裡不寫死）。
+  // v8.1 R7（NOTES-U3）：帶籤那張星數下面多一行效果（ui.js v8Line → v8InfoTag(...).line；字由 content／引擎決定，這裡不寫死）。
+  //   v8.3 T2（dev/v8/build/MAIN.md 第四輪；NOTES-U7）：這一行＝通用效果句（plain；簽名不看王牌翻過沒），點封面的唱片資訊才照實寫（signNone／signDone）
   //   蓋著時那一行先佔好位置（visibility:hidden，翻開時面板不跳、鏡頭不重算）；這一列有籤＝每張多一個撐開的空格（.lt-sp），「收這張」對齊在底下
   function fxOf(i) {
     var id = S.p.cards[i], k = tagAt(id); if (!k || !H.v8Line) return null;
