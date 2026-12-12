@@ -2210,6 +2210,37 @@
       return { frac: worst, n: n, area: area };
     }
     function lessCover(a, b) { return a.n !== b.n ? a.n < b.n : a.area < b.area; }   // a 擋得比 b 少：先比蓋過半的個數（一張張封面），再比總面積
+    // v8.5 X2（dev/v8/build/MAIN.md 第六輪；NOTES-U10）：聊天泡泡擺放多看三樣，前面的優先＝o.avoid() 給的（外殼照順序：♪ 收音機鈕的點擊區＞委託開著時那一箱）＞說話的人。
+    //   o.avoid() 回 [ { box:{l,t,r,b}（螢幕座標，碰到就算）} | { hot:'bin:…'（蓋到中心或過四成才算）} | null, … ]；回 null＝不看（v8 關、沒有快照：照現行）。
+    //   說話的人＝他的身體框（跟 anchor 同一個框）蓋過四分之一才算。回 [{ r:[x,y,w,h]（疊層座標）, how }]，空陣列＝不用看
+    function avoidList(o, id) {
+      var A = null; try { A = typeof o.avoid === 'function' ? o.avoid() : null; } catch (e) { console.error(e); A = null; }
+      if (!Array.isArray(A)) return [];
+      var out = [], ob = null;
+      A.forEach(function (x) {
+        if (!x) return;
+        if (x.box && x.box.r > x.box.l && x.box.b > x.box.t) {
+          if (!ob) ob = overlay.getBoundingClientRect();
+          out.push({ r: [x.box.l - ob.left, x.box.t - ob.top, x.box.r - x.box.l, x.box.b - x.box.t], how: 'any' });
+        } else if (x.hot) {
+          var h = hotById(x.hot); if (!h || h.gone || !h.rect) return;
+          var q = h.rect, p0 = toCss(q[0], q[1]); out.push({ r: [p0.x, p0.y, q[2] * scale, q[3] * scale], how: 'hot' });
+        }
+      });
+      var a = actors[id];
+      if (a && !a.hidden) { var s0 = toCss(a.x - 5 * KS, a.y - a.head), s1 = toCss(a.x + 5 * KS, a.y + 1); out.push({ r: [s0.x, s0.y, s1.x - s0.x, s1.y - s0.y], how: 'self' }); }
+      return out;
+    }
+    function avoidHit(b, v) {
+      var r = v.r, ix = Math.max(0, Math.min(b[0] + b[2], r[0] + r[2]) - Math.max(b[0], r[0])), iy = Math.max(0, Math.min(b[1] + b[3], r[1] + r[3]) - Math.max(b[1], r[1]));
+      if (v.how === 'any') return ix * iy > 0;
+      var f = ix * iy / Math.max(1, r[2] * r[3]);
+      if (v.how === 'self') return f > 0.25;
+      var cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
+      return f > 0.4 || (cx > b[0] && cx < b[0] + b[2] && cy > b[1] && cy < b[1] + b[3]);
+    }
+    // 蓋到哪幾樣 → 一個數（越小越好；第一樣最重：蓋到 ♪ 一定比蓋到那一箱、說話的人糟）
+    function avoidScore(b, AV) { var s = 0; for (var i = 0; i < AV.length; i++) if (avoidHit(b, AV[i])) s += Math.pow(2, AV.length - 1 - i); return s; }
     function bubbleFor(id, text, o) {
       var el = document.createElement('div'); el.className = 'ds-say' + (o.tone ? ' ' + o.tone : '') + (o.chat ? ' chat' : '');
       if (o.chat) fillChat(el, text, o); else el.textContent = text;
@@ -2265,12 +2296,49 @@
             pick = cR2 && (!cL2 || !lessCover(cL2, cR2)) ? 'R' : 'L';
           }
         }
+        var useRight = false, lx = 0;
         if (side) {
-          var useRight = pick ? pick === 'R' : (fitR || !fitL);
-          var lx = useRight ? right.x + 6 : left.x - 6;
+          useRight = pick ? pick === 'R' : (fitR || !fitL);
+          lx = useRight ? right.x + 6 : left.x - 6;
           if (o.chat && !fitR && !fitL) {   // 兩邊都放不下（極窄）：夾在舞台框內，寧可蓋到自己的肩膀
             useRight = true; lx = clamp(right.x + 6, 2, Math.max(2, ow - 2 - w));
           }
+        }
+        if (o.chat) {
+          // v8.5 X2：上面挑好的位置（現行）蓋到 ♪／委託那一箱／說話的人＝在頭頂（含左右滑開，尾巴還在泡泡裡）、身體右、身體左裡挑蓋到的最輕的那個；
+          //   一樣輕的照 coverOf（擋箱子、封面少的先）；沒有比現行輕的＝照現行（都避不開）
+          var AV = avoidList(o, id);
+          if (AV.length) {
+            var curB = side ? (useRight ? [lx, top - bh2 / 2, w, bh2] : [lx - w, top - bh2 / 2, w, bh2]) : [p.x + sh - bw / 2, p.y - 7 - bh2, bw, bh2];
+            var curS = avoidScore(curB, AV);
+            if (curS > 0) {
+              var cands = [], headOk = p.y - bh2 - 8 >= 2;
+              if (headOk) {
+                var sh0 = sideShift(el, p.x), shs = [sh0], lim = Math.max(0, bw / 2 - 14);
+                AV.forEach(function (v) { shs.push(v.r[0] - 2 - (p.x + bw / 2), v.r[0] + v.r[2] + 2 - (p.x - bw / 2)); });
+                shs.forEach(function (s) {
+                  if (Math.abs(s) > lim && s !== sh0) return;
+                  var bx = p.x + s - bw / 2; if (bx < 2 - 0.5 || bx + bw > ow - 2 + 0.5) return;
+                  cands.push({ side: false, sh: s, b: [bx, p.y - 7 - bh2, bw, bh2] });
+                });
+              }
+              if (fitR) cands.push({ side: true, right: true, lx: right.x + 6, b: [right.x + 6, top - bh2 / 2, w, bh2] });
+              if (fitL) cands.push({ side: true, right: false, lx: left.x - 6, b: [left.x - 6 - w, top - bh2 / 2, w, bh2] });
+              // 那一邊差一點放不下：貼著舞台框放（會疊到他一點肩膀；疊太多＝「蓋到說話的人」，自己會輸給別的位置）
+              var lxR = Math.min(right.x + 6, ow - 2 - w), lxL = Math.max(left.x - 6, 2 + w);
+              if (!fitR && lxR >= 2) cands.push({ side: true, right: true, lx: lxR, b: [lxR, top - bh2 / 2, w, bh2] });
+              if (!fitL && lxL <= ow - 2) cands.push({ side: true, right: false, lx: lxL, b: [lxL - w, top - bh2 / 2, w, bh2] });
+              var cv = function (c) { return c.cv || (c.cv = coverOf(c.b)); };
+              var best = cands.filter(function (c) { c.s = avoidScore(c.b, AV); return c.s < curS; })
+                .sort(function (x, y) { return x.s - y.s || (lessCover(cv(x), cv(y)) ? -1 : lessCover(cv(y), cv(x)) ? 1 : 0); })[0] || null;
+              if (best) {
+                side = best.side;
+                if (side) { useRight = best.right; lx = best.lx; } else sh = best.sh;
+              }
+            }
+          }
+        }
+        if (side) {
           el.classList.add('side'); el.classList.toggle('sl', !useRight); el.classList.toggle('sr', useRight);
           el.style.left = lx + 'px'; el.style.top = top + 'px';
           el.style.setProperty('--shift', '0px'); el.style.setProperty('--tail', '0px');

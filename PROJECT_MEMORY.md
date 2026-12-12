@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-12｜dip-vinyl-shop｜game-lab v8.5：「！」一定先講委託、泡泡不蓋收音機鈕／委託那箱／說話的人、等點最後一泡 20 秒收＋■ 記號＋鍵盤收得掉、認識周姐不再介紹、委託第三段才算講過（主線裁定 X1–X11；預覽分支 `claude/v7-fun`，還沒合正式站）
+
+- 裁定全文 `game-lab/dev/v8/build/MAIN.md`「第六輪」。工作流：畫面 U10 → 獨立驗證 VERIFY6 ∥ 程式審查（rev6）；筆記 `dev/v8/build/NOTES-U10.md`、`VERIFY6.md`、`TUNING.md` §7、量尺 `dev/v8/build/tv-pool.mjs`。
+- **X1** 同一位帶委託又想切磋：委託（與保證段）先講，切磋邀請在下一下（askChat 用 crowdChatNow defer＝不叫 sparChat；engine encOffer 沒動）。**X2** 聊天泡泡擺放避開 ♪（含點擊區）＞委託開著時那一箱＞說話的人（shop.js avoidList／avoidHit／avoidScore；ui.js crowdBubAvoid，沒有 v8 快照＝null 照現行）：非委託熟客四尺寸 × 9 停留點 ♪ 24→0、那一箱 8→0、蓋人 2→0。**X3** 等點的最後一泡 20 秒沒點整段收，跟 chatTill 同時。**X4** Enter／空白鍵收得掉。**X5** ?fast=1 V1 那條最後一泡也 wait。**X7** 認識周姐＝周姐那則記成看過。**X8** 點熟客那串第三段才記 told。**X9** 老闆「聊聊」最後一泡等點。**X10** 等點最後一泡右下角 ■（.tapend::before）。**X11** C.trivia gap 3→2、maxTrip 3→5（池量過夠用）。
+- 驗證：VERIFY6 沒改遊戲檔；engine.test 3,078,518／0、tutorial.test 509,837／0、ENGINE_ONLY=6 107,319／0、check-content／check-covers／lint-copy／t8.sh 過；e2e 28 支 1,555 項，第一輪 3 格是負載下的計時（prologue P7 B 兩格、U52 一格），沒負載重跑都過。主線收件：index.html `?v=128→129`；check-content、lint-copy、check-covers、node --check、t8 過；e2e-v8 U50–U56＋U9＋U48 @390 9／9；e2e-crowd、e2e-fb1 @390 記在下一筆（v8.6）。
+- 已知、下一輪（v8.6，MAIN 第七輪 Y1–Y10）修：rev6 A（中）委託那位第一泡避開 ♪／那一箱後貼框放、整個蓋住他本人（375／360 較多）；VERIFY6 好玩度 1：委託第一泡的 ▶ 被 Chrome 觸控校正吸走泡泡中央 15–19% 的點，按過 ▶ 後點泡泡＝開關試聽、換不了句；rev6 K（細條第二段就記 told）、D2（X9／X11 在 v8 關也生效，v8 關時老闆等點那泡蓋 ♪）、T（別的熟客冷知識會挑到委託那張）、V（第一次委託聽第二段時老闆說「點他看看」）、U（e2e U52 跟每日留片那句賽跑）；X11 玩家沒感（卡在權重，一趟仍 3 則）。
+- 待店主：盲選 $1,500 與錢不咬人（第 13 位 $9,900–10,100、每位都買盲選）、firstK 保底籤（近全新或首版）、PR #657 合正式站。
+
 ### 2026-12-12｜dip-vinyl-shop｜game-lab v8.4：委託講過直接講保證段、認識熟客就不再介紹、聊天最後一泡等點、保證段沒聽到不進存檔、換籤面板上場五張在前（主線裁定 V1–V6；預覽分支 `claude/v7-fun`，還沒合正式站）
 
 - 裁定全文 `game-lab/dev/v8/build/MAIN.md`「第五輪」。工作流：畫面 U9 → 獨立驗證 VERIFY5 ∥ 程式審查（rev5）；筆記 `dev/v8/build/NOTES-U9.md`、`VERIFY5.md`。

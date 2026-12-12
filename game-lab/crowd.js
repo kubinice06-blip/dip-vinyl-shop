@@ -1195,7 +1195,7 @@
   }
 
   // ------------------------------------------------------------------ 聊天（SPEC-H §5）：點人＝一段（1–2 泡；行家 2–3 泡）；有下一句（▼）的泡泡點了才換，
-  //   最後一句不吃點擊、停 clamp(3000＋200×字數, 6000, 12000) ms（v8.4 V3：你點人開的聊天最後一句改成等點、吃掉那一下；?fast=1、自動遊玩照這條計時）；?fast=1 ÷4（動畫加速不吃）；一次來最多 3 段（路人 1），第 4 下 busy 一句、之後只冒汗。
+  //   最後一句不吃點擊、停 clamp(3000＋200×字數, 6000, 12000) ms（v8.4 V3：你點人開的聊天最後一句改成等點、吃掉那一下，v8.5 X3 起 20 秒沒點也收；?fast=1、自動遊玩照這條計時）；?fast=1 ÷4（動畫加速不吃）；一次來最多 3 段（路人 1），第 4 下 busy 一句、之後只冒汗。
   //   挑哪一句、記存檔在 ui.js（host.chat(who, info) → Promise<{ bubbles:[{text, quote?, src?}], cat }>）；這裡只管泡泡、時間、說話的人停下來。
   //   同時只有一個人在講：開新的聊天會收掉別人的（含老闆）；舞台任何一下點擊收掉聊天（點同一個人＝下一句或下一段），那一下照常生效。
   function talkCf(k) { var T = cfg().talk || {}; return num(T[k], DEF.talk[k]); }
@@ -1232,11 +1232,14 @@
     var t = st(); if (!t || S.chat !== c) return;
     var b = c.bubbles[c.i], more = c.i < c.bubbles.length - 1;
     // v8.4 V3（dev/v8/build/MAIN.md 第五輪；NOTES-U9）：點人聊天（chatRun：熟客、路人、「等等聊」那句）的最後一泡也等點（.tapend：點了才收、吃掉那一下，不會點穿到店裡）：
-    //   是他對你講話，不算「店內客人之間的閒聊」例外。老闆第一次的提示（ownerTalk）、切磋那句（encSay／encSayAt／takeBack）、店裡別的泡泡照舊計時；?fast=1、自動遊玩照舊計時
+    //   是他對你講話，不算「店內客人之間的閒聊」例外。老闆第一次的提示（ownerTalk 帶 bubbles）、切磋那句（encSay／encSayAt／takeBack）、店裡別的泡泡照舊計時；?fast=1、自動遊玩照舊計時。
+    //   v8.5 X9：點老闆「聊聊」（ownerTalk 沒帶 bubbles）也是 c.tap。v8.5 X3：等點的最後一泡 20 秒沒點整段收（下面 ms）
     var tapLast = !more && !!c.tap && !selfGo();
     var wait = (!!b.wait || tapLast) && !selfGo();   // v8 委託：wait＝等點（真玩家不計時；?fast=1、自動遊玩照舊）
     c.tw = tapLast;
-    var ms = wait ? 0 : more ? bubCf('holdMore') / fastK() : c.fixMs > 0 ? c.fixMs : lastMs(b);   // 有 ▼：不自己換句，20 秒沒點整段收；最後一句停 6–12 秒（切磋 encSay 可以指定）
+    // v8.5 X3（rev5 B；dev/v8/build/MAIN.md 第六輪；NOTES-U10）：等點的最後一泡（點人聊天的最後一泡、委託第三段、保證段最後一泡）跟 ▼ 一樣 20 秒（holdMore）沒點整段收：
+    //   泡泡跟 chatTill（c.until）同時結束，不會一直掛著、跟老闆那句兩個人同時講。委託線索中間那幾泡（b.wait、後面還有）照舊不計時
+    var ms = wait ? (more ? 0 : bubCf('holdMore')) : more ? bubCf('holdMore') / fastK() : c.fixMs > 0 ? c.fixMs : lastMs(b);   // 有 ▼：不自己換句，20 秒沒點整段收；最後一句停 6–12 秒（切磋 encSay 可以指定）
     c.more = more; c.until = Date.now() + (ms || bubCf('holdMore')); c.el = null;
     if (b.drop && c.hold && c.sl) { try { t.hold(c.sl.id, c.sl.holding ? { sleeve: c.sl.holding } : null); } catch (e) { console.error(e); } c.hold = null; }   // 冷知識講完、接委託：舉著的那張先放下
     if (b.lift && c.sl && !c.hold) { try { t.hold(c.sl.id, { sleeve: String(b.lift) }); c.hold = String(b.lift); } catch (e) { console.error(e); } }   // v8.3 T5（NOTES-U7）：委託三段講完、接冷知識保證段：這一句才舉起那張（委託那幾句不舉，免得被當成線索）
@@ -1244,6 +1247,7 @@
     try {
       el = t.say(c.id, String(b.text), { chat: true, who: c.name, more: more, quote: !!b.quote, src: b.src || '', tone: c.id === 'o' ? 'owner' : null, ms: ms ? Math.max(1, Math.round(ms)) : 0,
         sideIfCover: c.sideIfCover != null ? c.sideIfCover : undefined,
+        avoid: typeof H.bubAvoid === 'function' ? function () { return H.bubAvoid(c.who); } : null,   // v8.5 X2：泡泡不蓋 ♪、委託那一箱（ui.js 給；v8 關＝null 照現行）
         moreText: more && b.moreText ? String(b.moreText) : '', tapEnd: !more && (!!b.wait || tapLast),
         play: b.play && typeof H.play === 'function' ? function (btn) { try { return H.play(b.play, btn); } catch (e) { console.error(e); return false; } } : null,
         onTap: function () { if (S.chat === c && c.el === el) chatNext(c); },
@@ -1360,7 +1364,8 @@
     var t = st(); if (!t || !H.on) return null;
     hook();
     chatClose();
-    var c = { id: 'o', sl: null, who: 'owner', name: nameOf('owner'), voice: voiceOf('owner'), bubbles: [], i: 0, pending: true, until: Date.now() + 2500 };
+    // v8.5 X9（NOTES-U9 留給主線；NOTES-U10）：點老闆「聊聊」（bubbles 沒給＝問 host.chat('owner')）＝老闆對你講話，最後一泡也等點（tap，同 V3）；老闆第一次的提示（帶 bubbles）照舊計時
+    var c = { id: 'o', sl: null, who: 'owner', name: nameOf('owner'), voice: voiceOf('owner'), bubbles: [], i: 0, pending: true, until: Date.now() + 2500, tap: !(bubbles && bubbles.length) };
     S.chat = c;
     if (bubbles && bubbles.length) { c.pending = false; c.bubbles = bubbles; chatShow(c); return true; }
     if (typeof H.chat !== 'function') { S.chat = null; return null; }
@@ -1384,8 +1389,9 @@
       wait: !!(c.bubbles[c.i] && c.bubbles[c.i].wait) || !!c.tw };   // v8.4 V3：點人聊天的最後一泡（等點時）也算 wait
   }
   // 鍵盤 Enter／空白鍵＝下一句（抽屜、面板開著不吃；焦點在按鈕、輸入框上照原本的行為）
+  //   v8.5 X4（rev5 C；NOTES-U10）：等點的最後一泡（c.tw：點人聊天；b.wait：委託第三段、保證段最後一泡）也收得掉（chatNext 在最後一泡＝chatEnd）
   function onKey(ev) {
-    var c = S.chat; if (!c || !c.more || c.pending) return;
+    var c = S.chat; if (!c || c.pending || !(c.more || c.tw || (c.bubbles[c.i] || {}).wait)) return;
     if (ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
     if (hostPaused()) return;
     var tg = ev.target;

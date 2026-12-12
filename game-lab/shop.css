@@ -54,6 +54,11 @@
 .ds-overlay .ds-say.chat.tapend{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ds-say.chat.tapend:focus{outline:none}
 .ds-say.chat.tapend:focus-visible{outline:2px solid #f0c75e;outline-offset:2px}
+/* v8.5 X10（dev/v8/build/MAIN.md 第六輪；NOTES-U10）：等點的最後一泡＝▼ 的位置放一個小方塊 ■（「點一下收」的記號，不寫字；::before 畫，不進 textContent）。
+ * 跟 ▼ 一樣一閃一閃；減少動態時不閃。右邊留 14px 給它（▼ 那種泡泡留 16px），字不會壓到方塊 */
+.ds-say.chat.tapend{padding-right:14px}
+.ds-say.chat.tapend::before{content:'';position:absolute;right:5px;bottom:5px;width:5px;height:5px;background:#111;-webkit-animation:dsNx 1s steps(1,end) infinite;animation:dsNx 1s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){ .ds-say.chat.tapend::before{-webkit-animation:none;animation:none} }
 .ds-overlay .ds-say.chat .pl{pointer-events:auto;position:relative;display:inline-block;vertical-align:-6px;width:28px;height:22px;margin:0 0 0 6px;padding:0;border:0;border-radius:0;background:#111;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
 .ds-say.chat .pl::after{content:"";position:absolute;left:11px;top:6px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}
 .ds-say.chat .pl.on::after{left:10px;top:7px;width:8px;height:8px;border:0;background:#fff}

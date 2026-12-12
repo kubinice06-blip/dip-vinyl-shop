@@ -40,6 +40,8 @@
 //   LC19 第 3 位點老闆：小選單「聊聊」「賣給老闆」、沒有換王牌；聊聊＝C.ownerChat；點櫃檯＝直接賣
 //   LC20 結帳：c-pay [264,224]、背對、拿著一張、老闆 busy；點櫃檯右半＝跟他聊、左半＝櫃檯
 //   TAPS e2e-taps #1／#4（?crowd=1＋freezeAt c-soul、c-hiphop）：停留點的人不搶點
+//   LC22 泡泡擺放（v8.5 X2；dev/v8/build/MAIN.md 第六輪、NOTES-U10）：第 8 位委託開著（seed 20261107、出貨數字），點不是委託那位的熟客，九個停留點、第一泡與最後一泡：
+//        不蓋 ♪（.np-ic 外框＋點擊區 ::before 上 4／右 12／下 5）＞不蓋委託那一箱（熱點中心或 >40%）＞不蓋說話的人（他的 cw- 熱點 >25%）；泡泡在畫面裡、不捲、0 錯
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -1641,8 +1643,56 @@ async function shots(browser, w, h, size) {
   record('SHOTS', size, !made.some(x => /error/.test(x)), made.join('、') + ' → ' + SHOTS);
 }
 
+// ===================================================================================== LC22 泡泡擺放（v8.5 X2）
+const MEAS22 = () => {
+  const e = [...document.querySelectorAll('.ds-say.chat')].pop(); if (!e) return null;
+  const r = e.getBoundingClientRect(), ov = q => Math.max(0, Math.min(r.right, q.r) - Math.max(r.left, q.l)) * Math.max(0, Math.min(r.bottom, q.b) - Math.max(r.top, q.t));
+  const ic = document.querySelector('.np-ic'); let np = 0;
+  if (ic && getComputedStyle(ic).display !== 'none') { const q = ic.getBoundingClientRect(); if (q.width > 0) np = ov({ l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 }); }
+  const st = window.__lab.stage, sh = st.shop, hs = st.hotspots() || [], A = window.DipLabEngine.askView(window.__lab.run, window.DipLabContent);
+  const css = id => { const h0 = hs.find(x => x.id === id); if (!h0 || h0.gone) return null; const q = sh.hotRect(id); return q && q.width > 0 ? { l: q.left, t: q.top, r: q.right, b: q.bottom } : null; };
+  let ask = null;
+  if (A && A.live && A.state === 'open') { const q = css('bin:' + A.bin); if (q) { const cx = (q.l + q.r) / 2, cy = (q.t + q.b) / 2; ask = { frac: +(ov(q) / ((q.r - q.l) * (q.b - q.t))).toFixed(2), center: cx > r.left && cx < r.right && cy > r.top && cy < r.bottom }; } }
+  const ch = window.__lab.crowd.talk(), q = ch ? css('cw-' + ch.id) : null, de = document.documentElement;
+  return { np: Math.round(np), ask, self: q ? +(ov(q) / ((q.r - q.l) * (q.b - q.t))).toFixed(2) : null, side: e.classList.contains('side') ? (e.classList.contains('sl') ? 'L' : 'R') : 'top',
+    inView: r.left >= -0.5 && r.top >= -0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5, scroll: Math.max(0, de.scrollHeight - innerHeight, de.scrollWidth - innerWidth) };
+};
+async function lc22(browser, w, h, size) {
+  const seed = { v7: '1', runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 8, seedKey: '20261107', hp: 13, maxHp: 13, atk: 2, def: 1, level: 4, money: 6000, seen: TIPS_SEEN };
+  const regulars = { v: 1, n: 3, met: { xiaoyu: { talks: 2, againAt: '', seen: {} } }, seen: { passer: [], owner: {} }, enc: { offered: 0, fought: 0, won: 0, lost: 0 }, tv: { first: true, said: [] } };
+  const { ctx, page } = await openNight(browser, w, h, { seed, regulars, settle: 1500 });
+  const rows = [];
+  let A = null, who = null, n = 0;
+  try {
+    A = await C(page, () => window.DipLabEngine.askView(window.__lab.run, window.DipLabContent));
+    who = A && A.who === 'akai' ? 'datou' : 'akai';
+    const stops = await C(page, () => window.__lab.stage.crowdStops().map(s => s.id).filter(id => id !== 'c-pay'));
+    n = stops.length;
+    for (const sp of stops) {
+      await C(page, () => { const c = window.__lab.crowd; c.close(); c.freezeAt([]); c.clear(); }); await sleep(200);
+      const slot = await C(page, ([who, sp]) => window.__lab.crowd.spawn(who, sp, { freeze: true }), [who, sp]); await sleep(600);
+      const hit = slot ? await tapPerson(page, slot) : null;
+      if (!hit) { rows.push({ sp, tap: false }); continue; }
+      await page.waitForFunction(() => { const t = window.__lab.crowd.talk(); return !!(t && t.text && !t.pending); }, null, { timeout: 8000 }).catch(() => {});
+      await sleep(350);
+      const first = await C(page, MEAS22);
+      for (let g = 0; g < 8; g++) { const s = await chatS(page); if (!s || !s.more) break; await C(page, () => window.__lab.crowd.next()); await sleep(200); }
+      await sleep(350);
+      rows.push({ sp, first, last: await C(page, MEAS22) });
+      await C(page, () => window.__lab.crowd.close()); await sleep(200);
+    }
+  } catch (err) { rows.push({ ex: err.message }); }
+  const e = errs(page);
+  const bad = m => !m || m.np > 0 || !!(m.ask && (m.ask.center || m.ask.frac > 0.4)) || m.self == null || m.self > 0.25 || !m.inView || m.scroll > 1;
+  const badRows = rows.filter(r => r.ex || r.tap === false || bad(r.first) || bad(r.last));
+  const f = m => m ? `${m.side}${m.np ? ' ♪' + m.np : ''}${m.ask && (m.ask.center || m.ask.frac > 0.4) ? ' 箱' + m.ask.frac : ''}${m.self > 0.25 ? ' 人' + m.self : ''}${m.inView ? '' : ' 出畫面'}` : '無';
+  record('LC22', size, !!A && A.state === 'open' && n === 9 && rows.length === 9 && !badRows.length && !e.length,
+    `委託 ${A && A.who}／${A && A.bin}（${A && A.state}）；${who} 九個停留點（第一泡／最後一泡）：${rows.map(r => r.ex ? '例外 ' + r.ex : r.tap === false ? r.sp + ' 點不到' : `${r.sp} ${f(r.first)}／${f(r.last)}`).join('、')}` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
+  await ctx.close();
+}
+
 // ===================================================================================== 主程式
-const RUN = { 1: lc1, 2: lc2, 4: lc4, 5: lc5, 6: lc6, 7: lc7, 8: lc8, 9: lc9, 10: lc10, 11: lc11, 12: lc12, 13: lc13, 14: lc14, 15: lc15, 16: lc16, 17: lc17, 18: lc18, 19: lc19, 20: lc20, 21: lc21 };
+const RUN = { 1: lc1, 2: lc2, 4: lc4, 5: lc5, 6: lc6, 7: lc7, 8: lc8, 9: lc9, 10: lc10, 11: lc11, 12: lc12, 13: lc13, 14: lc14, 15: lc15, 16: lc16, 17: lc17, 18: lc18, 19: lc19, 20: lc20, 21: lc21, 22: lc22 };
 let browser;
 if (BROWSER === 'webkit') {
   let webkit; try { ({ webkit } = require('playwright')); } catch (_) { ({ webkit } = require('/opt/node-tools/node_modules/playwright')); }
@@ -1653,7 +1703,7 @@ try {
   for (const [w, h] of SIZES) {
     const size = `${w}x${h}`;
     if (BROWSER === 'webkit') { await lc2b(browser, w, h, size, '（WebKit）'); continue; }
-    for (const id of [1, 2, '2b', 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 'TAPS', 'SHOTS']) {
+    for (const id of [1, 2, '2b', 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 'TAPS', 'SHOTS']) {
       const key = id === '2b' ? 2 : id;
       if (!want(key, size) && !(ONLY && ONLY.has(id === '2b' ? '2B' : id === 2 ? '2A' : '-'))) continue;
       if (ONLY && !ONLY.has('2') && ((id === 2 && !ONLY.has('2A')) || (id === '2b' && !ONLY.has('2B')))) continue;

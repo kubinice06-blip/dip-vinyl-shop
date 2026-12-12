@@ -3274,7 +3274,8 @@
   //   on＝退回開關（false＝ui.js 一行都不走：不抓 trivia.json、權重表不加、hello 不改＝0907a571a 逐字）；w／wz＝冷知識的權重（周姐 wz）；againP＝again 那段換成冷知識的機率；
   //   gap＝全店兩段冷知識至少隔幾段；maxTrip＝一趟最多幾段；srcW＝三個來源（你包包／他停那箱架上／他自己帶的）的權重、firstSrc＝第一次見面保證段講哪個來源；
   //   outP＝講完接收尾句的機率；ring＝存檔記講過的條目上限；maxAlbum＝泡泡小字的專輯名超過幾字就截（截完補「…」）；timeout＝載 trivia.json 的逾時（ms）；site／srcFmt＝泡泡小字「《專輯》・站名」
-  C.trivia = { on: true, w: 15, wz: 25, againP: 0.25, gap: 3, maxTrip: 3, srcW: { bag: 30, shelf: 40, own: 30 }, firstSrc: 'bag', outP: 0.5, ring: 400, maxAlbum: 12, timeout: 2500,
+  //   v8.5 X11（主線第六輪）：maxTrip 3→5、gap 3→2（池量過夠用：60 人×150 趟模擬連三趟 0 重講、said 不到 400；dev/v8/build/tv-pool.mjs、TUNING.md）。sim／engine 不讀 C.trivia（t8 不受影響）
+  C.trivia = { on: true, w: 15, wz: 25, againP: 0.25, gap: 2, maxTrip: 5, srcW: { bag: 30, shelf: 40, own: 30 }, firstSrc: 'bag', outP: 0.5, ring: 400, maxAlbum: 12, timeout: 2500,
     site: { wikipedia: '維基百科', discogs: 'Discogs', allmusic: 'AllMusic', pitchfork: 'Pitchfork', bandcamp: 'Bandcamp', musicbrainz: 'MusicBrainz' }, srcFmt: '《{album}》・{site}' };
   C.triviaTag = '新';
   // C.triviaLines：冷知識段的開場（tvIn）與收尾（tvOut），熟客口吻（設計 A-2 表；tag 新）。另一個陣列、不併進 C.chat：C.trivia.on false 時 C.chat 一字不差（check-content LD3 句數、crowd.test 不動）。
