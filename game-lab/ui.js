@@ -8532,7 +8532,8 @@
     var r = save && save.run;
     if (!r || !['tag', 'blind', 'ask', 'doc', 'loot'].some(function (k) { return v8r(r, k); })) return null;
     var out = [], ic = BGM.ic, q = null;
-    if (ic && ic.isConnected && ic.style.display !== 'none') { q = ic.getBoundingClientRect(); if (!(q.width > 0 && q.height > 0)) q = null; }
+    // v8.6 Y2（rev6 A 附帶；NOTES-U11a）：♪ 是 .off（聲音或背景音樂關：灰、點不了）＝不用讓它（那一項回 null），泡泡不必為了它改去別的位置
+    if (ic && ic.isConnected && ic.style.display !== 'none' && !ic.classList.contains('off')) { q = ic.getBoundingClientRect(); if (!(q.width > 0 && q.height > 0)) q = null; }
     out.push(q ? { box: { l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 } } : null);
     var A = UI.screen === 'night' ? askNow() : null;
     out.push(askOpen(A) && A.bin ? { hot: 'bin:' + A.bin } : null);

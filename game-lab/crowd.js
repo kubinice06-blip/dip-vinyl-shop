@@ -1248,6 +1248,9 @@
       el = t.say(c.id, String(b.text), { chat: true, who: c.name, more: more, quote: !!b.quote, src: b.src || '', tone: c.id === 'o' ? 'owner' : null, ms: ms ? Math.max(1, Math.round(ms)) : 0,
         sideIfCover: c.sideIfCover != null ? c.sideIfCover : undefined,
         avoid: typeof H.bubAvoid === 'function' ? function () { return H.bubAvoid(c.who); } : null,   // v8.5 X2：泡泡不蓋 ♪、委託那一箱（ui.js 給；v8 關＝null 照現行）
+        // v8.6 Y2（dev/v8/build/MAIN.md 第七輪；NOTES-U11a）：同一串後面幾泡沿用第一泡那一側（'T' 頭頂／'R'／'L'；shop.js 放不下或會蓋 ♪ 才換）；只在 avoid 有值（v8 開著）時 shop.js 才看
+        keepSide: c.i > 0 && c.side ? c.side : null,
+        onSide: c.i === 0 ? function (sd) { if (S.chat === c && c.i === 0) c.side = sd; } : null,
         moreText: more && b.moreText ? String(b.moreText) : '', tapEnd: !more && (!!b.wait || tapLast),
         play: b.play && typeof H.play === 'function' ? function (btn) { try { return H.play(b.play, btn); } catch (e) { console.error(e); return false; } } : null,
         onTap: function () { if (S.chat === c && c.el === el) chatNext(c); },

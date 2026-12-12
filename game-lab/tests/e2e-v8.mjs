@@ -22,6 +22,7 @@
 //       買 → 拆紙（≤1.2 秒、拆的時候吐司還沒出）→ 那一格換成翻開那張（帶籤＝封面那顆籤）、進包包、吐司；關抽屜＝小包不在了。
 //   U8b 點一下略過拆紙（點了 0.3 秒內就翻開、吐司出）；小包真的畫在舞台上（開／關那一塊的像素不一樣）。U8c 減少動態：小包不晃、買了直接翻開（沒有拆紙那一層）
 //   U9  委託（活店 &crowd=1、有聲音〔假播放器〕、冷知識保證段講過了）：熟客頭上「！」→ 點他 → 三段（每段等點；▶ 放的是目標那張、按 ▶ 不換句）→ 第三段（名字開頭）出現＝「！」收掉、記成聽過
+//       （v8.6 Y1：▶ 自己一格 ≥36×28、不碰字、不在泡泡中央三分之一；按完 ▶ 點泡泡正中間＝下一句）
 //       （v8.5 X8：點熟客那一串改成第三段才記；第二段時「！」還在、存檔還沒有 told）
 //       → 點那一箱（翻箱子不算）→ 買 → 確認（先留著／交給老闆）→ 換籤面板（只有 swap 裡的能點）→ 點一張＝換好籤、退錢、吐司；整件 ≤6 下；關抽屜＝細條、「！」都不在
 //   U10 這份存檔第一次點熟客（v8.3 T5）：委託三段先講（第一句＝委託第一段、▶ 是目標那張、沒舉東西），冷知識保證段接在後面（第一泡起才舉著那張、有 quote 泡）；講完記成講過保證段
@@ -802,6 +803,7 @@ async function runSize2(browser, w, h, first) {
       await until(page, t => { const s = window.__lab.crowd.talk(); return !!(s && s.text === t); }, L.open, 8000);
       const s1 = await C(page, () => window.__lab.crowd.talk());
       const pl1 = await box(page, '.ds-say.chat .pl');
+      const plG = await C(page, PLGEO11);   // v8.6 Y1：▶ 自己一格（≥36×28）、不碰字、不在泡泡中央三分之一
       await opaque(page, '.ds-say.chat'); await shot2(page, 'ask-chat-1', w, h);
       await sleep(3000);
       const s1b = await C(page, () => window.__lab.crowd.talk());
@@ -812,8 +814,8 @@ async function runSize2(browser, w, h, first) {
       const au = await audioIds(page);
       const plOn = await C(page, () => !!document.querySelector('.ds-say.chat .pl.on'));
       const s1c = await C(page, () => window.__lab.crowd.talk());
-      // 第二段（提示＋「還有呢？」）
-      await tapBox(page, '.ds-say.chat', 10, 8); clicks++;
+      // 第二段（提示＋「還有呢？」）：v8.6 Y1 起點泡泡正中間＝下一句（▶ 在右上自己一格）
+      await tapBox(page, '.ds-say.chat'); clicks++;
       await until(page, t => { const s = window.__lab.crowd.talk(); return !!(s && s.text === t); }, L.hint, 4000);
       await sleep(300);
       const s2 = await C(page, () => window.__lab.crowd.talk());
@@ -862,14 +864,14 @@ async function runSize2(browser, w, h, first) {
       const after = await C(page, () => ({ bar: !!document.querySelector('.v8ask'), mk: document.querySelectorAll('.cw-askmk').length, ask: (window.__lab.crowd.state() || {}).ask || null }));
       const swapOk = sw.on.length === sw.swap.length && sw.on.every(id => sw.swap.includes(id));
       const markOk = mkN === 1 && !!mk && !!hp && Math.abs(mk.cx - hp.x) < 40 && mk.b < hp.y;
-      const ok = !!reg && markOk && !!p1 && s1 && s1.cat === 'ask' && s1.play === A.id && s1.wait && !!pl1 && s1b && s1b.i === s1.i && s1b.text === L.open && mk1 === 1 && au.includes(A.id) && plOn && s1c.i === s1.i &&
+      const ok = !!reg && markOk && !!p1 && s1 && s1.cat === 'ask' && s1.play === A.id && s1.wait && !!pl1 && plOk11(plG) && s1b && s1b.i === s1.i && s1b.text === L.open && mk1 === 1 && au.includes(A.id) && plOn && s1c.i === s1.i &&
         s2 && s2.text === L.hint && nx2 && nx2.includes(L.more) && mk2 === 1 && !(sv.v8 && sv.v8.told) && s3 && s3.text === L.ini && !s3.more && mk3 === 0 && sv3.v8 && sv3.v8.told && !!bh && ti >= 0 &&
         got.sub && got.sub.kind === 'askGot' && got.q === L.got && got.keep === L.keep && got.give === L.give && got.money === m0 - A.price && !got.inBag && got.state === 'got' && drawerOk(scG) &&
         sw.askt.includes(A.name) && sw.askt.includes(L.thanks) && sw.hd.includes(L.pick) && swapOk && sw.all > 0 && drawerOk(scS) &&
         !!pickId && done.tag[pickId] === A.k && done.money === m0 && !!fxA && done.toast.includes(doneTx) && !done.sub &&
         !after.bar && after.mk === 0 && !after.ask && clicks <= 6 && !errs(page).length;
       record('U9', size, ok, `${A.name}（${A.who}）找《${A.id}》（${A.binZh}、${A.price}）：進門停下 ${!!reg}、頭上「！」${mkN} 個（在他頭上 ${markOk}）→ 點他 → 「${s1 && s1.text}」（▶ ${s1 && s1.play}、等點 ${s1 && s1.wait}；3 秒後還在 ${s1b && s1b.i === s1.i}；` +
-        `按 ▶ 放了 ${J(au)}、鈕亮 ${plOn}、沒換句 ${s1c && s1c.i === s1.i}）→「${s2 && s2.text}」（鈕「${nx2}」、「！」還在 ${mk2}、記成聽過 ${!!(sv.v8 && sv.v8.told)}〔要 false〕）→「${s3 && s3.text}」（「！」剩 ${mk3}、記成聽過 ${!!(sv3.v8 && sv3.v8.told)}）→ 點${A.binZh}那箱、翻到第 ${ti} 張 → 買：` +
+        `▶ ${J(plG)}；按 ▶ 放了 ${J(au)}、鈕亮 ${plOn}、沒換句 ${s1c && s1c.i === s1.i}）→ 點泡泡正中間 →「${s2 && s2.text}」（鈕「${nx2}」、「！」還在 ${mk2}、記成聽過 ${!!(sv.v8 && sv.v8.told)}〔要 false〕）→「${s3 && s3.text}」（「！」剩 ${mk3}、記成聽過 ${!!(sv3.v8 && sv3.v8.told)}）→ 點${A.binZh}那箱、翻到第 ${ti} 張 → 買：` +
         `確認「${got.q}」［${got.keep}］［${got.give}］、錢 ${m0}→${got.money}、不在包包 ${!got.inBag}、捲動 ${J(scG)} → 交給老闆：換籤面板「${sw.askt}」、${sw.all} 格能點 ${sw.on.length}（swap ${sw.swap.length}、一致 ${swapOk}）、抽屜捲動 ${sw.scroll}／${J(scS)} → ` +
         `點《${album}》：籤 ${done.tag[pickId]}、錢回到 ${done.money}、吐司「${done.toast}」；關抽屜：細條 ${after.bar}、「！」${after.mk}、導演的委託 ${J(after.ask)}；點了 ${clicks} 下（≤6）；${errTxt(page)}`);
     } catch (e) { record('U9', size, false, 'exception ' + e.stack); }
@@ -3292,6 +3294,7 @@ async function runSizeU9(browser, w, h) {
 //       (b) 保證段講過了：委託三段（沒面板）→ 再點＝切磋；(c) 細條聽過（told）而保證段沒講：點他＝保證段（V1；沒有委託那幾句、沒面板）→ 再點＝切磋
 //   U51 X2 泡泡擺放（第 9 位委託開著、&crowd=1；點不是委託那位的熟客，九個停留點、第一泡與最後一泡）：不蓋 ♪（.np-ic 外框＋點擊區上 4／右 12／下 5）、不蓋委託那一箱（中心或 >40%）、
 //       不蓋說話的人（cw- 熱點 >25%）；在畫面裡、不捲、0.8 秒內不跳；__lab.crowd.bubAvoid() 回 ♪ 那一框＋委託那箱。v8 關（沒有快照）＝bubAvoid null（泡泡照現行擺）
+//       （v8.6 Y2：♪ 是 .off 不用讓 → 這項開聲音〔假播放器〕量 ♪ 亮著的時候、每一格 ♪ 都要亮著；第一泡跟最後一泡同一側）
 //   U52 X3（不加速）：點熟客聊天的最後一泡 20 秒（C.crowd.bubble.holdMore）沒點＝整段收，chatTill 跟著到；它在的時候沒有別的泡泡（老闆那句）、吐司；
 //       委託第一段（等點、後面還有）過了 holdMore 照在
 //   U53 X4：等點的最後一泡，Enter（焦點在頁面）、空白鍵（焦點在泡泡）都收得掉；收掉那一下沒點到店裡；v8 關也一樣（X6 防誤點例外）
@@ -3347,7 +3350,8 @@ const MEAS10 = () => {
   const e = [...document.querySelectorAll('.ds-say.chat')].pop(); if (!e) return null;
   const r = e.getBoundingClientRect(), ov = q => Math.max(0, Math.min(r.right, q.r) - Math.max(r.left, q.l)) * Math.max(0, Math.min(r.bottom, q.b) - Math.max(r.top, q.t));
   const ic = document.querySelector('.np-ic'); let np = 0, npOn = false;
-  if (ic && getComputedStyle(ic).display !== 'none') { const q = ic.getBoundingClientRect(); if (q.width > 0) { npOn = true; np = ov({ l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 }); } }
+  // v8.6 Y2：♪ 是 .off（聲音或背景音樂關：灰、點不了）＝不用讓，不算
+  if (ic && getComputedStyle(ic).display !== 'none' && !ic.classList.contains('off')) { const q = ic.getBoundingClientRect(); if (q.width > 0) { npOn = true; np = ov({ l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 }); } }
   const st = window.__lab.stage, sh = st.shop, hs = st.hotspots() || [], A = window.DipLabEngine.askView(window.__lab.run, window.DipLabContent);
   const css = id => { const h0 = hs.find(x => x.id === id); if (!h0 || h0.gone) return null; const q = sh.hotRect(id); return q && q.width > 0 ? { l: q.left, t: q.top, r: q.right, b: q.bottom } : null; };
   let ask = null;
@@ -3425,7 +3429,9 @@ async function runSizeU10(browser, w, h) {
     const rows = [];
     let av = null, stops = [], who = null, A = null;
     try {
-      await start(page, { q: Q('&crowd=1'), seed: { pos: 9, money: 6000 }, seen: SEEN2, wait: 1200, patch: REGS9(true, true) });
+      // v8.6 Y2：♪ 是 .off 不用讓＝開聲音（假播放器）量 ♪ 亮著的時候
+      await page.addInitScript(FAKE);
+      await start(page, { q: Q('&crowd=1'), seed: { pos: 9, money: 6000 }, seen: SEEN2, wait: 1200, patch: REGS11(true) });
       A = await askV(page); who = A && A.who === 'akai' ? 'datou' : 'akai';
       av = await C(page, () => window.__lab.crowd.bubAvoid());
       stops = await C(page, () => window.__lab.stage.crowdStops().map(s => s.id).filter(id => id !== 'c-pay'));
@@ -3460,9 +3466,9 @@ async function runSizeU10(browser, w, h) {
       } catch (e) { off = { ex: e.stack }; } finally { await c2.close(); }
     }
     const avOk = Array.isArray(av) && av.length === 2 && !!av[0] && !!av[0].box && av[0].box.r > av[0].box.l && !!av[1] && av[1].hot === 'bin:' + (A && A.bin);
-    const badRows = rows.filter(r => r.ex || r.tap === false || bad10(r.first) || bad10(r.last) || !r.still);
+    const badRows = rows.filter(r => r.ex || r.tap === false || bad10(r.first) || bad10(r.last) || !r.still || !r.first.npOn || r.first.side !== r.last.side);   // v8.6 Y2：♪ 亮著、同一串同一側
     const offOk = !!off && !off.ex && !off.v8 && off.av === null && off.hit && !!off.m && off.m.inView && !off.err;
-    const f = m => m ? `${m.side}${m.np ? ' ♪' + m.np : ''}${m.ask && (m.ask.center || m.ask.frac > 0.4) ? ' 箱' + m.ask.frac : ''}${m.self > 0.25 ? ' 人' + m.self : ''}${m.inView ? '' : ' 出畫面'}` : '無';
+    const f = m => m ? `${m.side}${m.np ? ' ♪' + m.np : ''}${m.npOn ? '' : ' ♪沒亮'}${m.ask && (m.ask.center || m.ask.frac > 0.4) ? ' 箱' + m.ask.frac : ''}${m.self > 0.25 ? ' 人' + m.self : ''}${m.inView ? '' : ' 出畫面'}` : '無';
     record('U51', size, stops.length === 9 && rows.length === 9 && !badRows.length && avOk && offOk && !e1,
       `${who}（委託那位 ${A && A.who}、那箱 ${A && A.bin}）九個停留點：${rows.map(r => r.ex ? '例外 ' + r.ex : r.tap === false ? r.sp + ' 點不到' : `${r.sp} ${f(r.first)}／${f(r.last)}${r.still ? '' : '〔跳〕'}`).join('、')}；` +
       `bubAvoid ${J(av)}；v8 關：${off && off.ex ? '例外 ' + off.ex : J(off && { v8: off.v8, av: off.av, np: off.m && off.m.np, side: off.m && off.m.side })}；${et}`);
@@ -3733,6 +3739,161 @@ async function runSizeU10(browser, w, h) {
   }
 }
 
+// ===================================================================================== 第十一部分（v8.6 施工棒 U11a：MAIN.md 第七輪 Y1、Y2；施工筆記 dev/v8/build/NOTES-U11a.md；截圖 V8_SHOTS11，預設 scratchpad v8/u11a/shots/e2e）
+//   U57 Y1 委託第一段的 ▶（第 9 位委託開著、&crowd=1、有聲音〔假播放器〕；點委託那位，c-rock、c-folk 兩個停留點）：▶ 自己一格（≥36×28、在泡泡裡、不碰字、不在泡泡中央三分之一、佔泡泡 ≤8%）；
+//       字照原句；CDP 觸控把整顆泡泡每 4 px 點一下（觸控半徑 1／6／12／18，c-folk 只量 1／18）：落在 ▶ 的 ≤8%、都在 ▶ 那一格裡、泡泡中央三分之一沒有；▶ 中心＋四角內 4 px 都落在 ▶；
+//       真點 ▶＝放那一張、不換句（c-rock）；真點泡泡正中間＝下一句；泡泡在畫面裡、不捲
+//   U58 Y2 委託那位講話不蓋他自己（第 9 位委託開著、&crowd=1、有聲音；點委託那位，九個停留點、整串每一泡）：
+//       (a) 保證段講過了（委託三段）：每一泡不蓋 ♪（外框＋點擊區）、不蓋委託那一箱（中心或 >40%）、不蓋他（cw- 熱點 >25%）、在畫面裡、不捲；
+//           每一泡每 100 ms 量一次、量 2 秒只有一個位置（不抖）；同一串每一泡同一側（頭頂／身體右／身體左）
+//       (b) 保證段沒講過（第一個停留點＝委託三段＋保證段，之後委託三段）：一樣，每一泡量 0.8 秒；(c) 聲音關（♪ 是 .off）＝bubAvoid 的 ♪ 那一項 null、委託那箱照在
+const SHOTS11 = process.env.V8_SHOTS11 || '/tmp/claude-0/s/913273823859/scratchpad/v8/u11a/shots/e2e';
+try { fs.mkdirSync(SHOTS11, { recursive: true }); } catch (_) {}
+const shot11 = (page, name, w, h) => page.screenshot({ path: `${SHOTS11}/u11-${name}-${w}x${h}.png` }).catch(() => {});
+// 有聲音＋save.regulars（REGS9）
+const REGS11 = (first, sound = true) => `(run, s) => { (${REGS9(true, first)})(run, s); s.settings = Object.assign({}, s.settings, { sound: ${!!sound} }); }`;
+// ▶ 的外形（U9、U57）：大小、在泡泡裡、碰不碰字（名字、字、出處、「還有呢？」）、碰不碰泡泡中央三分之一、佔泡泡多少
+const PLGEO11 = () => {
+  const e = [...document.querySelectorAll('.ds-say.chat')].pop(), p = e && e.querySelector('.pl'); if (!e || !p) return null;
+  const a = e.getBoundingClientRect(), b = p.getBoundingClientRect(), W = a.width, H = a.height;
+  const hit = (q, z) => q.l < z.r && q.r > z.l && q.t < z.b && q.b > z.t, pr = { l: b.left, t: b.top, r: b.right, b: b.bottom };
+  const mid = { l: a.left + W / 3, t: a.top + H / 3, r: a.left + 2 * W / 3, b: a.top + 2 * H / 3 };
+  let txt = 0;
+  e.querySelectorAll('.who, .tx, .src, .nx').forEach(n => { const rg = document.createRange(); rg.selectNodeContents(n); [...rg.getClientRects()].forEach(q => { if (q.width > 0 && q.height > 0 && hit({ l: q.left, t: q.top, r: q.right, b: q.bottom }, pr)) txt++; }); });
+  return { w: Math.round(b.width), h: Math.round(b.height), pl: [b.left, b.top, b.right, b.bottom].map(Math.round), bub: [a.left, a.top, a.right, a.bottom].map(Math.round),
+    inBub: b.left >= a.left - 0.5 && b.right <= a.right + 0.5 && b.top >= a.top - 0.5 && b.bottom <= a.bottom + 0.5, mid: hit(pr, mid), txt, pct: +(100 * b.width * b.height / (W * H)).toFixed(1) };
+};
+const plOk11 = g => !!g && g.w >= 36 && g.h >= 28 && g.inBub && !g.mid && !g.txt && g.pct <= 8;
+// CDP 觸控：攔下 pointerdown（記座標、落在不在 ▶），其他事件都擋掉（不換句、不放歌）
+const pdOn11 = page => C(page, () => { window.__pd11 = []; if (window.__pd11off) return; const st = e => { e.stopImmediatePropagation(); e.preventDefault(); };
+  const pd = e => { const t = e.target; window.__pd11.push({ x: e.clientX, y: e.clientY, pl: !!(t && t.closest && t.closest('button.pl')) }); st(e); };
+  const ts = ['pointerup', 'click', 'touchstart', 'touchend', 'mousedown', 'mouseup'];
+  window.addEventListener('pointerdown', pd, true); ts.forEach(t => window.addEventListener(t, st, true));
+  window.__pd11off = () => { window.removeEventListener('pointerdown', pd, true); ts.forEach(t => window.removeEventListener(t, st, true)); window.__pd11off = null; }; });
+const pdOff11 = page => C(page, () => { if (window.__pd11off) window.__pd11off(); });
+const touch11 = async (cdp, x, y, R) => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, radiusX: R, radiusY: R, force: 1 }] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); };
+// 委託那位在 sp 那一格、點他、等第一泡
+async function askAt11(page, who, sp) {
+  await clear9(page); await sleep(200);
+  const slot = await C(page, ([who, sp]) => window.__lab.crowd.spawn(who, sp, { freeze: true }), [who, sp]); await sleep(600);
+  const hit = slot ? await tapHot(page, `h => h.id === 'cw-${slot}'`) : null;
+  if (!hit) return null;
+  await talkNow(page); await sleep(300);
+  return slot;
+}
+
+async function runSizeU11a(browser, w, h) {
+  const size = `${w}x${h}`;
+
+  // ---------------- U57：Y1 ▶ 自己一格 ----------------
+  if (want('U57')) {
+    const { ctx, page } = await page8(browser, w, h);
+    const rows = [];
+    let A = null;
+    try {
+      await page.addInitScript(FAKE);
+      await start(page, { q: Q('&crowd=1'), seed: { pos: 9, money: 6000 }, seen: SEEN2, wait: 1200, patch: REGS11(true) });
+      A = await askV(page);
+      const cdp = await ctx.newCDPSession(page);
+      for (const sp of ['c-rock', 'c-folk']) {
+        const slot = await askAt11(page, A.who, sp);
+        if (!slot) { rows.push({ sp, tap: false }); continue; }
+        await sleep(600);
+        const s0 = await C(page, () => window.__lab.crowd.talk());
+        const g = await C(page, PLGEO11), tx = await C(page, () => { const e = [...document.querySelectorAll('.ds-say.chat')].pop(); return e ? (e.querySelector('.tx') || {}).textContent || '' : ''; });
+        const fit = await C(page, MEAS10);
+        if (sp === 'c-rock') { await opaque(page, '.ds-say.chat'); await shot11(page, 'y1-' + sp, w, h); }
+        if (!g) { rows.push({ sp, g: null }); continue; }
+        // 每 4 px 一點（半徑 1、18）
+        await pdOn11(page);
+        const [bx0, by0, bx1, by1] = g.bub, [px0, py0, px1, py1] = g.pl, grid = {};
+        const mid = { l: bx0 + (bx1 - bx0) / 3, r: bx0 + 2 * (bx1 - bx0) / 3, t: by0 + (by1 - by0) / 3, b: by0 + 2 * (by1 - by0) / 3 };
+        for (const R of sp === 'c-rock' ? [1, 6, 12, 18] : [1, 18]) {
+          await C(page, () => { window.__pd11 = []; });
+          for (let y = by0 + 2; y < by1 - 1; y += 4) for (let x = bx0 + 2; x < bx1 - 1; x += 4) await touch11(cdp, x, y, R);
+          const log = await C(page, () => window.__pd11), toPl = log.filter(q => q.pl);
+          grid['R' + R] = { n: log.length, pl: toPl.length, pct: +(100 * toPl.length / Math.max(1, log.length)).toFixed(1),
+            out: toPl.filter(q => q.x < px0 - 1 || q.x > px1 + 1 || q.y < py0 - 1 || q.y > py1 + 1).length, mid: toPl.filter(q => q.x > mid.l && q.x < mid.r && q.y > mid.t && q.y < mid.b).length };
+        }
+        await C(page, () => { window.__pd11 = []; });
+        for (const [x, y] of [[(px0 + px1) / 2, (py0 + py1) / 2], [px0 + 4, py0 + 4], [px1 - 4, py0 + 4], [px0 + 4, py1 - 4], [px1 - 4, py1 - 4]]) for (const R of [1, 18]) await touch11(cdp, x, y, R);
+        const cn = await C(page, () => window.__pd11.map(q => q.pl));
+        await pdOff11(page); await sleep(200);
+        // 真點 ▶＝放那一張、不換句（只在第一格點：第二格同一張已經在放，再按＝停）；真點泡泡正中間＝下一句
+        const au0 = (await audioIds(page)).length;
+        if (sp === 'c-rock') { await page.touchscreen.tap((px0 + px1) / 2, (py0 + py1) / 2); await until(page, n => (window.__dipFakeAudio.calls || []).length > n, au0, 4000); await sleep(300); }
+        const au = await audioIds(page), s1 = await C(page, () => window.__lab.crowd.talk());
+        await page.touchscreen.tap((bx0 + bx1) / 2, (by0 + by1) / 2);
+        await until(page, i => { const t = window.__lab.crowd.talk(); return !!(t && t.i > i); }, s0 && s0.i, 3000);
+        const s2 = await C(page, () => window.__lab.crowd.talk());
+        rows.push({ sp, g, tx, txOk: !!s0 && tx === s0.text && [A.lines.open, A.lines.openMute].includes(tx), fit: !!fit && fit.inView && fit.scroll <= 1, grid, cn,
+          play: (sp !== 'c-rock' || (au.length === au0 + 1 && au[au.length - 1] === A.id)) && !!s1 && !!s0 && s1.i === s0.i, next: !!s2 && !!s0 && s2.i === s0.i + 1 && s2.text === A.lines.hint });
+        await C(page, () => window.__lab.crowd.close()); await sleep(200);
+      }
+    } catch (e) { rows.push({ ex: e.stack }); }
+    const e1 = errs(page).length, et = errTxt(page);
+    await ctx.close();
+    const rOk = r => !r.ex && r.tap !== false && plOk11(r.g) && r.txOk && r.fit && (r.sp === 'c-rock' ? ['R1', 'R6', 'R12', 'R18'] : ['R1', 'R18']).every(k => r.grid[k] && r.grid[k].n > 100 && r.grid[k].pct <= 8 && !r.grid[k].out && !r.grid[k].mid) &&
+      r.cn && r.cn.length === 10 && r.cn.every(Boolean) && r.play && r.next;
+    record('U57', size, !!A && A.state === 'open' && rows.length === 2 && rows.every(rOk) && !e1,
+      `${A && A.name}（${A && A.who}）第一泡：${rows.map(r => r.ex ? '例外 ' + r.ex : r.tap === false ? r.sp + ' 點不到' : !r.g ? r.sp + ' 沒有 ▶' :
+        `${r.sp} 泡泡 ${J(r.g.bub)} ▶ ${r.g.w}×${r.g.h} ${J(r.g.pl)}（佔 ${r.g.pct}%、碰字 ${r.g.txt}、中央 ${r.g.mid}）字照原句 ${r.txOk}、在畫面裡 ${r.fit}；` +
+        `每 4 px 點：${Object.entries(r.grid).map(([k, v]) => `${k} 落 ▶ ${v.pl}/${v.n}＝${v.pct}%（▶ 框外 ${v.out}、中央 ${v.mid}）`).join('、')}；▶ 中心＋四角 ${r.cn.filter(Boolean).length}/10；` +
+        `${r.sp === 'c-rock' ? '真點 ▶＝放那張不換句' : '沒換句'} ${r.play}、點正中間＝下一句 ${r.next}`).join('｜')}；${et}`);
+  }
+
+  // ---------------- U58：Y2 委託那位不被自己的泡泡蓋住 ----------------
+  if (want('U58')) {
+    const one = async (first, ms) => {
+      const { ctx, page } = await page8(browser, w, h);
+      const rows = [];
+      let A = null;
+      try {
+        await page.addInitScript(FAKE);
+        await start(page, { q: Q('&crowd=1'), seed: { pos: 9, money: 6000 }, seen: SEEN2, wait: 1200, patch: REGS11(first) });
+        A = await askV(page);
+        const stops = await C(page, () => window.__lab.stage.crowdStops().map(s => s.id).filter(id => id !== 'c-pay'));
+        for (const sp of stops) {
+          const slot = await askAt11(page, A.who, sp);
+          if (!slot) { rows.push({ sp, tap: false }); continue; }
+          const bs = [];
+          for (let g = 0; g < 10; g++) {
+            const m = await C(page, MEAS10), seen = new Set();
+            for (let t = 0; t * 100 < ms; t++) { const x = await C(page, MEAS10); if (x) seen.add(x.box.join(',') + x.side); await sleep(100); }
+            bs.push(Object.assign({ pos: seen.size }, m));
+            if (first && sp === 'c-rock' && g === 0) { await opaque(page, '.ds-say.chat'); await shot11(page, 'y2-' + sp, w, h); }
+            const s = await C(page, () => window.__lab.crowd.talk()); if (!s || !s.more) break;
+            await C(page, () => window.__lab.crowd.next()); await sleep(300);
+          }
+          rows.push({ sp, bs, sides: bs.map(m => m ? m.side : '?').join(',') });
+          await C(page, () => window.__lab.crowd.close()); await sleep(200);
+        }
+      } catch (e) { rows.push({ ex: e.stack }); }
+      const r = { A, rows, err: errs(page).length, et: errTxt(page) };
+      await ctx.close();
+      return r;
+    };
+    const a = await one(true, 2000), b = await one(false, 800);
+    // (c) 聲音關：♪ 是 .off＝bubAvoid 的 ♪ 那一項 null
+    let c = null;
+    {
+      const { ctx, page } = await page8(browser, w, h);
+      try {
+        await start(page, { q: Q('&crowd=1'), seed: { pos: 9, money: 6000 }, seen: SEEN2, wait: 1500, patch: REGS11(true, false) });
+        const A = await askV(page);
+        c = { ic: await C(page, () => { const e = document.querySelector('.np-ic'); return e ? e.className + (getComputedStyle(e).display === 'none' ? ' 藏' : '') : null; }), av: await C(page, () => window.__lab.crowd.bubAvoid()), bin: A && A.bin, err: errs(page).length };
+      } catch (e) { c = { ex: e.stack }; } finally { await ctx.close(); }
+    }
+    const rowOk = (r, n) => !r.ex && r.tap !== false && r.bs.length >= n && r.bs.every(m => !bad10(m) && m.pos === 1) && new Set(r.bs.map(m => m.side)).size === 1;
+    // (b) 保證段只在第一個停留點講（講完就記成講過）：第一格 ≥4 泡、其他格委託三段
+    const runOk = (x, n0, n) => !!x.A && x.A.state === 'open' && x.rows.length === 9 && x.rows.every((r, i) => rowOk(r, i ? n : n0)) && !x.err;
+    const cOk = !!c && !c.ex && /\boff\b/.test(c.ic || '') && Array.isArray(c.av) && c.av[0] === null && !!c.av[1] && c.av[1].hot === 'bin:' + c.bin && !c.err;
+    const f = m => m ? `${m.side}${m.np ? ' ♪' + m.np : ''}${m.ask && (m.ask.center || m.ask.frac > 0.4) ? ' 箱' + m.ask.frac : ''}${m.self > 0.25 ? ' 人' + m.self : ''}${m.inView ? '' : ' 出畫面'}${m.scroll > 1 ? ' 捲' : ''}${m.pos > 1 ? ' 抖' + m.pos : ''}` : '無';
+    const sq = x => `${x.A && x.A.who}／${x.A && x.A.bin}：${x.rows.map(r => r.ex ? '例外 ' + r.ex : r.tap === false ? r.sp + ' 點不到' : `${r.sp} ${r.bs.map(f).join(' ')}`).join('、')}；${x.et}`;
+    record('U58', size, runOk(a, 3, 3) && runOk(b, 4, 3) && cOk, `(a) 委託三段：${sq(a)}｜(b) 委託三段＋保證段：${sq(b)}｜(c) 聲音關：♪ ${c && c.ex ? '例外 ' + c.ex : `${c && c.ic}、bubAvoid ${J(c && c.av)}`}`);
+  }
+}
+
 const browser = await launch();
 for (const [w, h] of SIZES) await runSize(browser, w, h);
 for (let i = 0; i < SIZES.length; i++) await runSize2(browser, SIZES[i][0], SIZES[i][1], i === 0);
@@ -3744,6 +3905,7 @@ for (const [w, h] of SIZES) await runSizeU7(browser, w, h);   // v8.3 畫面棒 
 for (const [w, h] of SIZES) await runSizeU8(browser, w, h);   // v8.3 畫面棒 U8（U40–U44）
 for (const [w, h] of SIZES) await runSizeU9(browser, w, h);   // v8.4 施工棒 U9（U45–U49）
 for (const [w, h] of SIZES) await runSizeU10(browser, w, h);   // v8.5 施工棒 U10（U50–U56）
+for (const [w, h] of SIZES) await runSizeU11a(browser, w, h);   // v8.6 施工棒 U11a（U57–U58）
 await browser.close();
 if (HEAD_SRV) HEAD_SRV.srv.kill();
 const fail = results.filter(r => !r.ok);

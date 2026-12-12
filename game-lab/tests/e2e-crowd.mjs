@@ -42,6 +42,7 @@
 //   TAPS e2e-taps #1／#4（?crowd=1＋freezeAt c-soul、c-hiphop）：停留點的人不搶點
 //   LC22 泡泡擺放（v8.5 X2；dev/v8/build/MAIN.md 第六輪、NOTES-U10）：第 8 位委託開著（seed 20261107、出貨數字），點不是委託那位的熟客，九個停留點、第一泡與最後一泡：
 //        不蓋 ♪（.np-ic 外框＋點擊區 ::before 上 4／右 12／下 5）＞不蓋委託那一箱（熱點中心或 >40%）＞不蓋說話的人（他的 cw- 熱點 >25%）；泡泡在畫面裡、不捲、0 錯
+//        （v8.6 Y2：♪ 是 .off 不用讓 → 開聲音〔假播放器 FAKE22〕量 ♪ 亮著的時候、每一格 ♪ 都要亮著；第一泡跟最後一泡同一側）
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -204,6 +205,7 @@ async function openNight(browser, w, h, o = {}) {
   const seen0 = { crowdIntro: true, expertIntro: true, v8blind: true, v8ask: true };
   await seedRun(page, Object.assign({ idx: 1, seen: Object.assign({}, seen0, (o.seed || {}).seen || {}) }, o.seed || {}, { seen: Object.assign({}, seen0, (o.seed || {}).seen || {}) }));
   if (o.regulars) await C(page, r => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.regulars = r; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }, o.regulars);
+  if (o.sound) await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.settings = Object.assign({}, s.settings, { sound: true }); localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); });   // LC22：開聲音（配 FAKE22 假播放器）
   await openTitle(page, q);
   await jsClick(page, '[data-a=cont]');
   const ok = await waitScreen(page, 'night', 20000);
@@ -1644,23 +1646,31 @@ async function shots(browser, w, h, size) {
 }
 
 // ===================================================================================== LC22 泡泡擺放（v8.5 X2）
+// 假播放器（e2e-v8 FAKE 那一套）：試聽網址只回 64 bytes、記下每一次 play（fx.js 讀 window.__dipFakeAudio）＝開聲音時 ♪ 亮著
+const FAKE22 = () => {
+  window.__dipFakeAudio = { calls: [] };
+  const of = window.fetch;
+  window.fetch = function (u) { const s = String((u && u.url) || u); if (/itunes-assets\//.test(s)) return Promise.resolve(new Response(new ArrayBuffer(64), { status: 200 })); return of.apply(this, arguments); };
+  try { Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' }, configurable: true }); } catch (_) {}
+};
 const MEAS22 = () => {
   const e = [...document.querySelectorAll('.ds-say.chat')].pop(); if (!e) return null;
   const r = e.getBoundingClientRect(), ov = q => Math.max(0, Math.min(r.right, q.r) - Math.max(r.left, q.l)) * Math.max(0, Math.min(r.bottom, q.b) - Math.max(r.top, q.t));
-  const ic = document.querySelector('.np-ic'); let np = 0;
-  if (ic && getComputedStyle(ic).display !== 'none') { const q = ic.getBoundingClientRect(); if (q.width > 0) np = ov({ l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 }); }
+  // v8.6 Y2：♪ 是 .off（聲音或背景音樂關：灰、點不了）＝不用讓，不算
+  const ic = document.querySelector('.np-ic'); let np = 0, npOn = false;
+  if (ic && getComputedStyle(ic).display !== 'none' && !ic.classList.contains('off')) { const q = ic.getBoundingClientRect(); if (q.width > 0) { npOn = true; np = ov({ l: q.left, t: q.top - 4, r: q.right + 12, b: q.bottom + 5 }); } }
   const st = window.__lab.stage, sh = st.shop, hs = st.hotspots() || [], A = window.DipLabEngine.askView(window.__lab.run, window.DipLabContent);
   const css = id => { const h0 = hs.find(x => x.id === id); if (!h0 || h0.gone) return null; const q = sh.hotRect(id); return q && q.width > 0 ? { l: q.left, t: q.top, r: q.right, b: q.bottom } : null; };
   let ask = null;
   if (A && A.live && A.state === 'open') { const q = css('bin:' + A.bin); if (q) { const cx = (q.l + q.r) / 2, cy = (q.t + q.b) / 2; ask = { frac: +(ov(q) / ((q.r - q.l) * (q.b - q.t))).toFixed(2), center: cx > r.left && cx < r.right && cy > r.top && cy < r.bottom }; } }
   const ch = window.__lab.crowd.talk(), q = ch ? css('cw-' + ch.id) : null, de = document.documentElement;
-  return { np: Math.round(np), ask, self: q ? +(ov(q) / ((q.r - q.l) * (q.b - q.t))).toFixed(2) : null, side: e.classList.contains('side') ? (e.classList.contains('sl') ? 'L' : 'R') : 'top',
+  return { np: Math.round(np), npOn, ask, self: q ? +(ov(q) / ((q.r - q.l) * (q.b - q.t))).toFixed(2) : null, side: e.classList.contains('side') ? (e.classList.contains('sl') ? 'L' : 'R') : 'top',
     inView: r.left >= -0.5 && r.top >= -0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5, scroll: Math.max(0, de.scrollHeight - innerHeight, de.scrollWidth - innerWidth) };
 };
 async function lc22(browser, w, h, size) {
   const seed = { v7: '1', runNo: 2, ace: 'hall', ownAces: ['hall'], pos: 8, seedKey: '20261107', hp: 13, maxHp: 13, atk: 2, def: 1, level: 4, money: 6000, seen: TIPS_SEEN };
   const regulars = { v: 1, n: 3, met: { xiaoyu: { talks: 2, againAt: '', seen: {} } }, seen: { passer: [], owner: {} }, enc: { offered: 0, fought: 0, won: 0, lost: 0 }, tv: { first: true, said: [] } };
-  const { ctx, page } = await openNight(browser, w, h, { seed, regulars, settle: 1500 });
+  const { ctx, page } = await openNight(browser, w, h, { seed, regulars, settle: 1500, sound: true, route: p => p.addInitScript(FAKE22) });
   const rows = [];
   let A = null, who = null, n = 0;
   try {
@@ -1684,8 +1694,8 @@ async function lc22(browser, w, h, size) {
   } catch (err) { rows.push({ ex: err.message }); }
   const e = errs(page);
   const bad = m => !m || m.np > 0 || !!(m.ask && (m.ask.center || m.ask.frac > 0.4)) || m.self == null || m.self > 0.25 || !m.inView || m.scroll > 1;
-  const badRows = rows.filter(r => r.ex || r.tap === false || bad(r.first) || bad(r.last));
-  const f = m => m ? `${m.side}${m.np ? ' ♪' + m.np : ''}${m.ask && (m.ask.center || m.ask.frac > 0.4) ? ' 箱' + m.ask.frac : ''}${m.self > 0.25 ? ' 人' + m.self : ''}${m.inView ? '' : ' 出畫面'}` : '無';
+  const badRows = rows.filter(r => r.ex || r.tap === false || bad(r.first) || bad(r.last) || !r.first.npOn || r.first.side !== r.last.side);   // v8.6 Y2：♪ 亮著、同一串同一側
+  const f = m => m ? `${m.side}${m.np ? ' ♪' + m.np : ''}${m.npOn ? '' : ' ♪沒亮'}${m.ask && (m.ask.center || m.ask.frac > 0.4) ? ' 箱' + m.ask.frac : ''}${m.self > 0.25 ? ' 人' + m.self : ''}${m.inView ? '' : ' 出畫面'}` : '無';
   record('LC22', size, !!A && A.state === 'open' && n === 9 && rows.length === 9 && !badRows.length && !e.length,
     `委託 ${A && A.who}／${A && A.bin}（${A && A.state}）；${who} 九個停留點（第一泡／最後一泡）：${rows.map(r => r.ex ? '例外 ' + r.ex : r.tap === false ? r.sp + ' 點不到' : `${r.sp} ${f(r.first)}／${f(r.last)}`).join('、')}` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
   await ctx.close();
