@@ -141,6 +141,11 @@
 //     --v8pol tie=…,blindKeep=…,mintV=…,signV=…   策略的數字（engine _v8Pol；量測用，出貨不動）
 //     v8x（量尺表 dev/v8/build/rulers.mjs）：每格 { bands, runs, by:{段: fights／wins／hands／ko／ko2（打倒他而且你只剋中 ≤2 下＝W2）／tagFx 籤生效幾手／signFlip 靠簽名翻面幾次／w5／w5any}, money{10,15}（W6）, tagLu{11,16}（W4）, run（每趟 run.stats.v8 平均） }；
 //       w5＝主打色相同、可出 ≥2 張、其中有籤的手：同一個局面兩份拷貝（帶籤／拿掉籤）各問一次同一支策略，出的那張不一樣＝changed（W5）；w5any＝有籤的可出、可出 ≥2 張就算
+//   v9（dev/v9/SPEC.md；底座筆記 dev/v9/build/NOTES-BASE.md；T9 dev/v9/build/t9.sh）：
+//     --v9 off|all|duel.raise,tal,…  這一趟生效哪幾條 v9 規則（engine v9Of；--patch 之後套）：off＝全關（JSON 跟沒有 v9 之前逐位元相同＝T9）、all＝每一塊每一條都開、
+//                            清單＝只開列出的（名字帶命名空間「塊.規則」，塊＝duel｜tal；只寫 duel 或 tal＝那一整塊全開；規則要是 content C.v9 那一塊 rules 裡有的鍵，不分大小寫）；
+//                            沒給＝照 content C.v9 各塊的 rules。有任何一條生效時 report 多 v9（arg、rules〔'duel.raise' 這種全名〕、cfg 快照）；一條都沒生效＝JSON 不多任何欄位。
+//                            底座這一步 content 一條規則都沒有：off、all、沒給三種的 JSON 都跟基準逐位元相同（t9.sh 比的是 off 兩組與 all 一組；「沒給」那一份它不比）
 //   --hpx            v6 第 2 段：JSON 每格多 hpx（首戰開打時聲望滿的比例／平均剩幾成〔分段〕、打贏回多少、冬瓜茶每杯實回／洗唱片、耐聽分段、第一次聽膩在第幾位）；scratchpad v6/s2/design.md
 //   --lineupFrom k   上場制從第 k 位那一輪起（newRun lineupFrom；沒給＝content 的 from 11，--safety＝新帳號第一趟 firstRunFrom 11）　--bench n＝每趟替補格（newRun lineupBonus＝樂歷 Lv3；配件側袋另 +1）
 //   --lubase <json>  同 n、同 cap、同旗標、上場與耐聽都關的 --json：W2（會讀的到第 50 位 −4～+1 點、一般玩家中位 −3～+1 位、新手第 1–3 位死亡 ≥ 關 −1 點、到第 10 位 ≤ +2 點；n ≥ 4000 才判）、
@@ -334,6 +339,14 @@ if (V8_ARG != null && V8_ARG !== 'off' && !V8_EFF) { console.error('--v8 ' + V8_
 const V8_STATS = !!V8_EFF || argv.includes('--v8stats');                // v8 量尺統計（每格 v8x）：v8 有規則生效或 --v8stats（量「v8 關」那一組用）才記
 const V8_POLARG = arg('v8pol', null);                                   // --v8pol tie=0.05,blindKeep=4000,mintV=0.8,signV=2（策略的數字；engine _v8Pol；量測用，出貨不動）
 if (V8_POLARG) for (const kv of V8_POLARG.split(',')) { const [k, x] = kv.split('='); if (!EN._v8Pol || !(k in EN._v8Pol) || !(+x >= 0)) { console.error('--v8pol tie=…,blindKeep=…,mintV=…,signV=…'); process.exit(2); } EN._v8Pol[k] = +x; }
+// v9（見檔頭）：--v9 off|all|<清單>（--patch 之後套；沒給＝照 content C.v9）。清單的名字＝塊（duel｜tal＝那一整塊）或「塊.規則」（規則＝content 那一塊 rules 的鍵，不分大小寫）
+const V9_ARG = arg('v9', null);
+const V9_NAMES = (EN.V9_NS || []).flatMap(ns => [ns].concat(Object.keys((C.v9 && C.v9[ns] && C.v9[ns].rules) || {}).map(k => (ns + '.' + k).toLowerCase())));
+if (V9_ARG != null && !(['off', 'all'].includes(V9_ARG) || (V9_ARG.split(',').filter(Boolean).length && V9_ARG.split(',').every(k => V9_NAMES.includes(k.trim().toLowerCase()))))) { console.error('--v9 off|all|' + V9_NAMES.join(',') + '（清單用逗號；只寫塊名＝那一整塊）'); process.exit(2); }
+const V9_WANT = V9_ARG == null ? undefined : EN.v9Parse(V9_ARG);        // undefined＝照 content、false＝全關、'all'、[名字…]
+const V9_EFF = EN.v9Of(C, { v9: V9_WANT });                             // 這次模擬生效的快照（null＝沒有 v9；content 一條規則都沒有的時候 all 也是 null）
+if (V9_ARG != null && V9_ARG !== 'off' && !(C.v9 && C.v9.on === true)) { console.error('--v9 ' + V9_ARG + '：content 的 C.v9.on 關著（或沒有 C.v9），開不了'); process.exit(2); }
+const V9_RULES_ON = V9_EFF ? Object.keys(V9_EFF).flatMap(ns => Object.keys(V9_EFF[ns].rules).map(k => ns + '.' + k)) : [];   // 生效的規則（全名）
 const V7_T7POL = arg('v7t7', 'v7reader');
 // --v7lite（E3）：手型統計照記，但不跑對照策略（每手六支對照、T7 拿掉配件、每場同場對打）＝快很多；T1／T3 第三格／T4／T7 那幾列量不到，深度、T2、T9、耐聽、T12 照量。
 //   不取亂數、不改狀態（那幾樣本來就只在拷貝上算），所以每一趟的結果跟不加這個旗標逐手相同
@@ -771,6 +784,7 @@ function runOnce(pol, flow, i, A, X) {
   if (V7_WANT !== undefined) o0.v7 = V7_WANT;                           // v7（--v7；沒給＝不加這欄＝照 content C.v7）
   if (V7_EFF) o0.v7Prologue = true;                                     //   sim 每一趟都先打序章那一場：量 v7 時這一趟照樣快照（那一場本身照舊規則）
   if (V8_WANT !== undefined) o0.v8 = V8_WANT;                           // v8（--v8；沒給＝不加這欄＝照 content C.v8）
+  if (V9_WANT !== undefined) o0.v9 = V9_WANT;                           // v9（--v9；沒給＝不加這欄＝照 content C.v9）
   const run = EN.newRun(C, o0);
   const RM = [], CW = A.cw || null; let rmSeen = 0;                       // 第 C 波：每輪開頭（攤位之前）的錢；踢館帖那輪首戰
   const LS = A.lt || null, WS = A.wt || null, wantSet = WS ? new Set(run.want) : null;
@@ -1562,11 +1576,13 @@ if (RET_RELICS) console.log('\n老玩家（--returning）：不打序章、帶 '
 if (RET_PREV) console.log('\n老玩家（--returning prev）：每一趟先照新帳號打一趟（不記），再開第二趟（不打序章）、從上一趟的配件挑 ' + RET_K + ' 件帶；下面是第二趟的數字');
 if (V7_EFF) report.v7 = { arg: V7_ARG, rules: Object.keys(V7_EFF.rules), impl: EN.V7_IMPL.filter(k => V7_EFF.rules[k]), cfg: V7_EFF };   // v7：有規則生效才多這個鍵（--v7 off＝JSON 跟沒有 v7 之前逐位元相同）
 if (V8_EFF) report.v8 = { arg: V8_ARG, rules: Object.keys(V8_EFF.rules), impl: EN.V8_IMPL.filter(k => V8_EFF.rules[k]), cfg: V8_EFF };   // v8：有規則生效才多這個鍵（--v8 off＝JSON 跟沒有 v8 之前逐位元相同）
+if (V9_EFF) report.v9 = { arg: V9_ARG, rules: V9_RULES_ON, cfg: V9_EFF };   // v9：有規則生效才多這個鍵（--v9 off＝JSON 跟沒有 v9 之前逐位元相同；T9）
 if (V7_STATS) report.v7stats = Object.assign({ bands: V7_BKEY, probes: V7_PROBES, t7: V7_T7POL, src: V7_SRC }, V7_LITE ? { lite: true } : {});
 if (V8_STATS) report.v8stats = { bands: V7_BKEY, pol: Object.assign({}, EN._v8Pol) };   // v8 量尺統計（每格 v8x）；pol＝策略的三個數（--v8pol）
 if (V7_POLARG || V7_LOOKARG) report.v7pol = { pol: Object.assign({}, EN._v7Pol), look: Object.assign({}, EN._v7Look) };
 if (V7_EFF) console.log('\nv7（--v7 ' + (V7_ARG || '照 content') + '）：生效 ' + Object.keys(V7_EFF.rules).join('、') + '；序章那一場照舊規則');
 if (V8_EFF) console.log((V7_EFF ? '' : '\n') + 'v8（--v8 ' + (V8_ARG || '照 content') + '）：生效 ' + Object.keys(V8_EFF.rules).join('、') + '；策略照 engine v8 策略（委託、盲選、戰利品同分拿帶籤、整新）');
+if (V9_EFF) console.log((V7_EFF || V8_EFF ? '' : '\n') + 'v9（--v9 ' + (V9_ARG || '照 content') + '）：生效 ' + V9_RULES_ON.join('、') + '；序章那一場照現在的規則');
 if (V8_STATS) console.log('v8 量尺統計寫進 JSON 每格的 v8x（量尺表：node game-lab/dev/v8/build/rulers.mjs <開.json> --off <關.json>）');
 if (V7_STATS) console.log((V7_EFF ? '' : '\n') + 'v7 手型統計寫進 JSON 每格的 v7h（量尺表：node game-lab/dev/v7/build/rulers.mjs <json>）');
 if (TALENT || LADDER) console.log('\n樂歷（第 D 波）：' + (TALENT ? '主幹 ' + Object.entries(TALENT).map(([k, v]) => k + ' ' + v).join('、') + '（每一趟都帶）' : '') + (TALENT && LADDER ? '；' : '') + (LADDER ? '階梯 ' + JSON.stringify(LADDER) : ''));

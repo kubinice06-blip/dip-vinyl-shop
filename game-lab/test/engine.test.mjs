@@ -12,11 +12,15 @@ import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems, assistProblems, gear2Problems, v7Problems, v8Problems } from '../tools/check-content.mjs';
+import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems, assistProblems, gear2Problems, v7Problems, v8Problems, v9Problems } from '../tools/check-content.mjs';
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EN = require(path.join(HERE, '../engine.js'));
-const C0V8 = require(path.join(HERE, '../content.js'));   // 出貨 content（v8 的 C.v8.on true；v8 的段落 #61 起用它）
+const C0V9 = require(path.join(HERE, '../content.js'));   // 出貨 content（v9 的 C.v9.on true；v9 的段落 #66 起用它）
+// v9（dev/v9/SPEC.md；content C.v9 出貨總開關 on）：#1–#65 一律用 v9 總開關關掉的拷貝（V9OFF）＝engine v9Of 回 null＝沒有快照＝沒有 v9。
+//   底座這一步 C.v9 一條規則都沒有，開著關著都一樣；之後各線在 C.v9 打開規則，舊段落的黃金與斷言照舊一條都不用改（sim --v9 off 的 JSON 跟基準逐位元相同＝dev/v9/build/t9.sh）。v9 的管線在 #66 驗
+const V9OFF = c => Object.assign({}, c, c && c.v9 && typeof c.v9 === 'object' ? { v9: Object.assign({}, c.v9, { on: false }) } : {});
+const C0V8 = V9OFF(C0V9);   // 出貨 content 的 v9 關掉拷貝（v8 的 C.v8.on true；v8 的段落 #61 起用它）
 // v8（dev/v8/SPEC.md；content C.v8 出貨總開關 on）：#1–#60 一律用 v8 總開關關掉的拷貝（V8OFF）＝engine v8Of 回 null＝沒有快照＝沒有 v8
 //   （黃金與斷言一條都不改；sim --v8 off 的 JSON 跟沒有 v8 之前逐位元相同＝dev/v7/build/t8.sh）。v8 的規則在 #61 起用 C0V8 驗
 const V8OFF = c => Object.assign({}, c, c && c.v8 && typeof c.v8 === 'object' ? { v8: Object.assign({}, c.v8, { on: false }) } : {});
@@ -10651,6 +10655,241 @@ section('65 v8.3（dev/v8/build/MAIN.md 第四輪 T2／T6；施工筆記 dev/v8/
   // ==== check-content：ask.like 形狀 ====
   { const bad = f => { const x = cl(KS.v8); f(x); return v8Problems(Object.assign({}, C0V8, { v8: x }), EN).length; };
     ok(bad(() => {}) === 0 && bad(x => { delete x.ask.like; }) === 0 && bad(x => { x.ask.like = false; }) === 0 && bad(x => { x.ask.like = 'yes'; }) > 0 && bad(x => { x.ask.like = 2; }) > 0, 'v8Problems：ask.like 拿掉／布林都可以，不是布林擋'); }
+});
+
+// ------------------------------------------------------------------------------------------------
+// v9 底座（dev/v9/SPEC.md 總則 4；施工筆記 dev/v9/build/NOTES-BASE.md）：出貨 content＝C0V9（C.v9.on true）。底座這一步出貨的 rules 是空的，
+//   管線用塞了假規則的拷貝（K9：duel.rules.x／Yy、tal.rules.fav／kit＋幾個假數字）驗；假規則沒有任何程式讀，所以開著的一趟只多 run.v9／duel.v9 這兩個鍵。
+//   之後各線在 C.v9 加了真的規則：寫「出貨」的那幾條是照 content 現況算的（有沒有規則都對）；「假規則開著只多快照」那一條要換成拿掉真規則的拷貝再比
+section('66 v9 底座（SPEC 總則 4；content C.v9）：check-content v9Problems、v9Parse 清單與命名空間、v9Of 單一入口（off／all／清單／只寫塊名／總開關）、規則全空＝null、快照是深拷貝、plant 不進快照、v9On／v9Get／v9Num 沒有快照＝false／預設值、newRun 快照（序章那一趟也寫）、對決快照（只留 duel 那一塊；序章那場、有劇本、切磋不寫）、沒有快照＝逐位元相同、存讀檔與舊存檔', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x));
+  const V9FAKE = { on: true,
+    duel: { rules: { x: true, Yy: false }, may: { decoy: { 1: 1, 6: 0.5 } }, n: 3, list: [1, 2, 3], ui: { raise: '他說要出' } },
+    tal: { rules: { fav: false, kit: true }, cost: { fav: 0, kit: 1 }, ui: {} },
+    plant: { on: true, steps: [1, 1, 2, 5, 5] } };
+  const withV9 = (c, v9) => Object.assign({}, c, { v9 });
+  const KS = Object.assign({}, C0V9, { cards: CARDS, bins: BINS });       // 出貨（C.v9 照 content 現況）
+  const K9 = withV9(KS, cl(V9FAKE)), K9O = V9OFF(K9);                     // 假規則的拷貝、它的總開關關掉的拷貝
+  const KE = withV9(KS, { on: true, duel: { rules: {} }, tal: { rules: {} }, plant: { on: false } });   // 底座的骨架（規則全空）
+  const KN = (() => { const x = Object.assign({}, KS); delete x.v9; return x; })();   // 沒有 C.v9
+  const V = V9FAKE, DUEL_ON = { rules: { x: true }, may: V.duel.may, n: 3, list: [1, 2, 3] }, DUEL_ALL = Object.assign({}, DUEL_ON, { rules: { x: true, Yy: true } });
+  const TAL_ON = { rules: { kit: true }, cost: V.tal.cost }, TAL_ALL = { rules: { fav: true, kit: true }, cost: V.tal.cost };
+  const rulesOn = S => (S ? Object.keys(S).flatMap(ns => Object.keys(S[ns].rules).map(k => ns + '.' + k)) : []);
+  const shipKeys = ns => Object.keys(((C0V9.v9 || {})[ns] || {}).rules || {}), shipOn = EN.V9_NS.flatMap(ns => shipKeys(ns).filter(k => C0V9.v9[ns].rules[k] === true).map(k => ns + '.' + k));
+  const shipAll = EN.V9_NS.flatMap(ns => shipKeys(ns).map(k => ns + '.' + k));
+  const newR = (sk, o, K) => { K = K || K9; const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})); const bp = EN.bargainPolicy(r, K); if (bp) EN.choose(r, K, bp); return r; };
+  // 照策略把一趟打到第 maxPos 位（同 #43 的 playRun）：回 {r, h（每場打完的對決 JSON 串起來的雜湊；strip＝先拿掉 duel.v9）, fights, bad, dv9（有 v9 的對決幾場）}
+  const playRun = (sk, K, o, maxPos, pol, strip) => {
+    const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})), RG = lcg(EN.fnv1a32(sk)), mem = {};
+    let h = 1, fights = 0, bad = 0, dv9 = 0, proV9 = 0;
+    for (let g = 0; g < 3000 && !r.over && r.pos <= maxPos; g++) {
+      if (EN.canBargainPick(r) && !r.pending) { EN.choose(r, K, EN.bargainPolicy(r, K)); continue; }
+      if (r.pending) { const st = EN.nextStep(r), x = EN.choose(r, K, st === 'level' || st === 'retry' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {})); if (!x || !x.ok) { bad++; break; } continue; }
+      for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch);
+      if (r.lineupDue && EN.runPolicy(r, K)) { EN.choose(r, K, EN.runPolicy(r, K)); continue; }
+      if (EN.canShop(r)) for (const ch of EN.shopPolicy(r, K, 'smart')) EN.choose(r, K, ch);
+      const pro = r.prologue === 'pending', f = EN.startFight(r, K, {});
+      if (!f) { bad++; break; }
+      if ('v9' in f.duel) { dv9++; if (pro) proV9++; }
+      let k = 0; while (!f.duel.over && k++ < 20) { const a = EN.policies[pol](f.duel, RG, mem, K); if (!EN.isLegal(f.duel, a)) { bad++; break; } EN.resolveTurn(f.duel, a); }
+      const d = strip ? cl(f.duel) : f.duel; if (strip) delete d.v9;
+      h = EN.fnv1a32(h + '|' + J(d)); fights++; EN.finishFight(r, K);
+    }
+    return { r, h, fights, bad, dv9, proV9 };
+  };
+  const noV9 = r => { const x = cl(r); delete x.v9; if (x.duel) delete x.duel.v9; return J(x); };
+
+  // ---- content 形狀（check-content v9Problems）----
+  ok(C0V9.v9 && C0V9.v9.on === true, 'ship content: C.v9.on true（總開關開）');
+  eq(Object.keys(C0V9.v9), ['on', 'duel', 'tal', 'plant'], 'C.v9 的鍵＝on／duel／tal／plant');
+  eq(EN.V9_NS, ['duel', 'tal'], 'engine V9_NS＝規則類那兩塊（plant 是畫面類，不在裡面）'); ok(EN.V9_DUEL.every(k => EN.V9_NS.includes(k)) && EN.V9_DUEL.includes('duel'), 'V9_DUEL ⊂ V9_NS，duel 那一塊帶進對決');
+  ok(v9Problems(C0V9, EN).length === 0, 'v9Problems: ship content passes', v9Problems(C0V9, EN));
+  ok(v9Problems(V9OFF(C0V9), EN).length === 0 && v9Problems(Object.assign({}, C0V9, { v9: undefined }), EN).length === 0, 'v9Problems：總開關關掉的拷貝也過；C.v9 拿掉＝不檢查');
+  ok(v9Problems(withV9(C0V9, cl(V9FAKE)), EN).length === 0 && v9Problems(KE, EN).length === 0, 'v9Problems：塞了規則與數字的拷貝、規則全空的骨架都過', v9Problems(withV9(C0V9, cl(V9FAKE)), EN));
+  { const bad = f => { const x = cl(V9FAKE); f(x); return v9Problems(withV9(C0V9, x), EN).length; };
+    const cases = [[x => { x.extra = 1; }, '不認得的頂層鍵'], [x => { x.rules = {}; }, '頂層放 rules（要放在 duel／tal 裡）'], [x => { delete x.plant; }, '少 plant'], [x => { delete x.tal; }, '少 tal'], [x => { delete x.on; }, '少 on'],
+      [x => { x.on = 'yes'; }, 'on 不是布林'], [x => { x.duel = []; }, 'duel 不是物件'], [x => { delete x.duel.rules; }, 'duel 沒有 rules'], [x => { x.tal.rules = ['fav']; }, 'rules 是陣列'],
+      [x => { x.duel.rules.x = 1; }, '規則的值不是布林'], [x => { x.duel.rules['a.b'] = true; }, '規則名有「.」'], [x => { x.duel.rules['9x'] = true; }, '規則名數字開頭'], [x => { x.duel.rules.yy = true; }, '同一塊裡只差大小寫的兩條'],
+      [x => { x.plant.on = 1; }, 'plant.on 不是布林'], [x => { x.plant = true; }, 'plant 不是物件'], [x => { x.duel.ui = '字'; }, '那一塊的 ui 不是物件']];
+    for (const [f, why] of cases) ok(bad(f) > 0, 'v9Problems 擋：' + why);
+    ok(v9Problems(withV9(C0V9, 7), EN).length > 0 && v9Problems(C0V9, {}).length > 0, 'v9Problems 擋：C.v9 不是物件；engine 沒有 v9Of'); }
+
+  // ---- v9Parse：網址 ?v9=、sim --v9、newRun o.v9 的清單解析（名字帶命名空間）----
+  { const T = [[undefined, undefined], [null, undefined], [true, undefined], ['', undefined], ['1', undefined], ['on', undefined], [' TRUE ', undefined],
+      [false, false], [0, false], ['0', false], ['off', false], ['OFF', false], ['none', false], ['false', false], ['all', 'all'], [' All ', 'all'],
+      ['duel.raise', ['duel.raise']], ['duel', ['duel']], ['tal', ['tal']], ['tal.fav, DUEL.Raise ,duel.may', ['duel.raise', 'duel.may', 'tal.fav']], ['duel.x,duel.x,duel', ['duel.x', 'duel']],
+      ['raise', []], ['zz', []], ['plant', []], ['plant.on', []], ['duel.', []], ['.raise', []], ['duel.a.b', []], ['duelx', []], ['duel.raise,zz,tal.', ['duel.raise']],
+      [['tal', 'duel.noHalf'], ['duel.nohalf', 'tal']], [[], []], [{ duel: true, 'tal.fav': true, tal: false }, ['duel', 'tal.fav']], [{ duel: { raise: true, may: false }, tal: { fav: true } }, ['duel.raise', 'tal.fav']], [{}, []]];
+    let bad = 0; const worst = [];
+    for (const [x, want] of T) { const got = EN.v9Parse(x); if (J(got) !== J(want) || (got === undefined) !== (want === undefined)) { bad++; worst.push([x, got]); } }
+    ok(bad === 0, 'v9Parse: 全關／全開／清單／照 content（名字＝塊 或 塊.規則；轉小寫、照 V9_NS 排、不重複、其他丟掉）', worst); }
+
+  // ---- v9Of：單一入口 ----
+  { const d = EN.v9Of(K9);
+    eq(d, { duel: DUEL_ON, tal: TAL_ON }, 'v9Of(content)：沒指定＝各塊 rules 是 true 的那幾條、那一塊的數字整塊帶');
+    eq(EN.v9Of(K9, {}), d, 'v9Of(content, {})＝沒指定'); eq(EN.v9Of(K9, { v9: '' }), d, "v9Of：''＝沒指定"); eq(EN.v9Of(K9, { v9: '1' }), d, "v9Of：'1'＝沒指定"); eq(EN.v9Of(K9, { v7: 'all', v8: false }), d, 'v9Of：只讀 o.v9（別的開關不管）');
+    const all = EN.v9Of(K9, { v9: 'all' });
+    eq(all, { duel: DUEL_ALL, tal: TAL_ALL }, "v9Of 'all'：每一塊每一條都開（content 寫 false 的也開）、數字都帶到");
+    ok(!('plant' in d) && !('plant' in all) && !('on' in all) && J(Object.keys(all)) === J(EN.V9_NS), 'v9Of：plant（畫面類）與 on 不進快照；鍵照 V9_NS 的順序');
+    ok(!('ui' in d.duel) && !('ui' in all.duel) && !('ui' in all.tal) && EN.v9Get({ v9: all }, 'duel.ui.raise', 'no') === 'no' && K9.v9.duel.ui.raise === '他說要出', 'v9Of：各塊的 ui（畫面字）不進快照（畫面直接讀 content）');
+    eq(Object.keys(all.duel.rules), ['x', 'Yy'], '快照 rules 的鍵序照 content（名字的大小寫照 content）');
+    eq(EN.v9Of(K9, { v9: 'duel' }), { duel: DUEL_ALL }, "v9Of 'duel'：只寫塊名＝那一整塊全開，另一塊不帶");
+    eq(EN.v9Of(K9, { v9: 'tal' }), { tal: TAL_ALL }, "v9Of 'tal'：只寫塊名＝那一整塊全開");
+    eq(EN.v9Of(K9, { v9: 'tal.fav' }), { tal: { rules: { fav: true }, cost: V.tal.cost } }, "v9Of 'tal.fav'：只開列出的那一條（content 寫 false 的也開得了）");
+    eq(EN.v9Of(K9, { v9: 'duel.yy,tal.KIT' }), { duel: Object.assign({}, DUEL_ON, { rules: { Yy: true } }), tal: TAL_ON }, 'v9Of 清單：規則名不分大小寫，快照裡照 content 的寫法');
+    eq(EN.v9Of(K9, { v9: 'duel.x,duel,tal.kit' }), { duel: DUEL_ALL, tal: TAL_ON }, 'v9Of 清單：塊名與單條混著給＝那一塊全開');
+    eq(EN.v9Of(K9, 'duel.x'), { duel: DUEL_ON }, 'v9Of(content, 字串)＝直接給清單'); eq(EN.v9Of(K9, ['tal']), { tal: TAL_ALL }, 'v9Of(content, 陣列)');
+    eq(EN.v9Of(K9, { v9: { duel: { x: true } } }), { duel: DUEL_ON }, 'v9Of：o.v9 給物件（{塊: {規則: true}}）');
+    ok([false, 0, '0', 'off'].every(x => EN.v9Of(K9, { v9: x }) === null) && EN.v9Of(K9, false) === null && EN.v9Of(K9, '0') === null, "v9Of：false／0／'0'／'off'＝null（全關）");
+    ok(['zz', 'duel.nope', 'plant', 'plant.on', 'x', []].every(x => EN.v9Of(K9, { v9: x }) === null), 'v9Of：清單裡一條認得的都沒有＝null（content 那一塊沒有的規則不算；plant 開不了）');
+    eq(EN.v9Of(K9, { v9: 'duel.nope,tal.kit' }), { tal: TAL_ON }, 'v9Of：清單裡不認得的丟掉、認得的照開');
+    ok(EN.v9Of(K9O) === null && EN.v9Of(K9O, { v9: 'all' }) === null && EN.v9Of(K9O, 'duel,tal') === null, 'v9Of：總開關關掉的拷貝＝null（o.v9 也開不了）');
+    ok(EN.v9Of(KN) === null && EN.v9Of(KN, { v9: 'all' }) === null && EN.v9Of(null) === null && EN.v9Of({}, 'all') === null && EN.v9Of(withV9(KS, 7), 'all') === null && EN.v9Of(withV9(KS, { on: true }), 'all') === null, 'v9Of：content 沒有 v9／v9 不是物件／只有 on＝null');
+    // 規則全空、全 false＝null；一塊有開、一塊沒開＝只有開著的那一塊
+    ok([undefined, 'all', 'duel', 'tal', 'duel.x', '1'].every(x => EN.v9Of(KE, { v9: x }) === null), '規則全空的骨架（底座這一步的 content）：沒指定／all／清單都是 null');
+    { const KF = withV9(KS, { on: true, duel: { rules: { x: false }, n: 1 }, tal: { rules: { fav: false } }, plant: { on: true } });
+      ok(EN.v9Of(KF) === null && EN.v9Of(KF, {}) === null, '兩塊的 rules 都沒有任何一條是 true＝null');
+      eq(EN.v9Of(KF, 'all'), { duel: { rules: { x: true }, n: 1 }, tal: { rules: { fav: true } } }, "全 false 的 content 給 'all'＝全開");
+      const KH = withV9(KS, { on: true, duel: { rules: { x: false }, n: 1 }, tal: { rules: { fav: true } }, plant: { on: false } });
+      eq(EN.v9Of(KH), { tal: { rules: { fav: true } } }, '一塊有開、一塊沒開：快照只有開著的那一塊（沒開的那一塊連數字都不帶）');
+      const KB = withV9(KS, { on: true, duel: { n: 1 }, tal: { rules: { fav: true } }, plant: { on: false } });
+      eq(EN.v9Of(KB, 'all'), { tal: { rules: { fav: true } } }, '壞形狀（那一塊沒有 rules）＝那一塊不算，不丟錯'); }
+    // 深拷貝：改快照不動 content；之後改 content 不動已經拍好的快照
+    { const K = withV9(KS, cl(V9FAKE)), S = EN.v9Of(K, 'all');
+      S.duel.may.decoy[6] = 99; S.duel.list.push(4); S.tal.cost.fav = 7; S.duel.rules.x = false;
+      ok(K.v9.duel.may.decoy[6] === 0.5 && K.v9.duel.list.length === 3 && K.v9.tal.cost.fav === 0 && K.v9.duel.rules.x === true, 'v9Of：快照是深拷貝（改快照不動 content）');
+      const S2 = EN.v9Of(K); K.v9.duel.may.decoy[6] = 0.1; K.v9.duel.n = 8; K.v9.duel.rules.x = false; K.v9.tal.rules.kit = false;
+      eq(S2, { duel: DUEL_ON, tal: TAL_ON }, 'v9Of：拍完之後改 content，快照不變（進行中的那一趟不受影響）'); ok(EN.v9Of(K) === null, '（content 改成全關之後新拍的＝null）'); }
+    // 出貨 content：照 content 現況（底座這一步＝一條規則都沒有＝null）
+    eq(rulesOn(EN.v9Of(KS)), shipOn, '出貨：v9Of(content)＝content 打開的那幾條（一條都沒開＝null）'); ok((EN.v9Of(KS) === null) === (shipOn.length === 0), '出貨：一條都沒開 ⇔ null');
+    eq(rulesOn(EN.v9Of(KS, 'all')), shipAll, "出貨：'all'＝content 有的每一條（一條規則都沒有＝null）"); ok((EN.v9Of(KS, 'all') === null) === (shipAll.length === 0), "出貨：一條規則都沒有 ⇔ 'all' 也是 null");
+    ok(EN.v9Of(KS, { v9: false }) === null && EN.v9Of(V9OFF(KS), 'all') === null, '出貨：off／總開關關＝null');
+    // v9Duel：只留帶進對決的那幾塊；切過再切一樣；沒有＝null
+    eq(EN.v9Duel(all), { duel: DUEL_ALL }, 'v9Duel：只留 V9_DUEL 那幾塊（tal 不帶）'); eq(EN.v9Duel(EN.v9Duel(all)), EN.v9Duel(all), 'v9Duel：切過再切一樣');
+    ok(EN.v9Duel(EN.v9Of(K9, 'tal')) === null && EN.v9Duel(null) === null && EN.v9Duel({}) === null && EN.v9Duel({ duel: { rules: {} } }) === null && EN.v9Duel({ duel: { n: 1 } }) === null, 'v9Duel：沒有 duel 那一塊／那一塊沒有開著的規則＝null');
+    { const a = EN.v9Duel(all); a.duel.may.decoy[1] = 0; ok(all.duel.may.decoy[1] === 1, 'v9Duel：深拷貝（改對決的不動 run 的）'); } }
+
+  // ---- v9On／v9Get／v9Num：讀 run／duel 的快照；沒有快照＝false／預設值 ----
+  { const r = { v9: EN.v9Of(K9) }, d = { v9: EN.v9Duel(r.v9) };
+    ok(EN.v9On(r, 'duel.x') && EN.v9On(r, 'tal.kit') && EN.v9On(d, 'duel.x'), 'v9On：開著的規則（run 與 duel 同一種問法）');
+    ok(!EN.v9On(r, 'duel.Yy') && !EN.v9On(r, 'tal.fav') && !EN.v9On(d, 'tal.kit'), 'v9On：沒開的規則＝false；tal 的規則在 run 上、不在 duel 上');
+    ok(!EN.v9On(r, 'duel.X') && !EN.v9On(r, 'duel') && !EN.v9On(r, 'x') && !EN.v9On(r, '') && !EN.v9On(r, 'duel.') && !EN.v9On(r, 'plant.on') && !EN.v9On(r, 'duel.rules') && !EN.v9On(r, 'duel.may') && !EN.v9On(r, undefined) && !EN.v9On(r, 7),
+      'v9On：名字要是「塊.規則」、大小寫照 content；只寫塊名、數字節、plant、不是字串＝false');
+    ok(!EN.v9On({}, 'duel.x') && !EN.v9On(null, 'duel.x') && !EN.v9On(undefined, 'duel.x') && !EN.v9On({ v9: null }, 'duel.x') && !EN.v9On({ v9: {} }, 'duel.x') && !EN.v9On({ v9: { duel: {} } }, 'duel.x') && !EN.v9On({ v9: { duel: { rules: { x: 1 } } } }, 'duel.x'),
+      'v9On：沒有快照（舊存檔、?v9=0）＝false；壞形狀不丟錯');
+    eq([EN.v9Num(r, 'duel.may.decoy.6', 9), EN.v9Num(r, 'duel.may.decoy.1', 9), EN.v9Num(r, 'duel.n', 9), EN.v9Num(d, 'duel.n', 9), EN.v9Num(r, 'tal.cost.fav', 9), EN.v9Num(r, 'duel.list.2', 9)], [0.5, 1, 3, 3, 0, 3], 'v9Num：照路徑從快照取數字（0 也是數字；陣列用位置）');
+    eq([EN.v9Num(r, 'duel.may.decoy.7', 9), EN.v9Num(r, 'duel.may', 9), EN.v9Num(r, 'duel.nope.deep', 9), EN.v9Num(r, 'duel.rules.x', 9), EN.v9Num(d, 'tal.cost.kit', 9), EN.v9Num(r, 'plant.on', 9), EN.v9Num(r, '', 9), EN.v9Num(r, null, 9), EN.v9Num(r, 'duel.n.x', 9)], [9, 9, 9, 9, 9, 9, 9, 9, 9],
+      'v9Num：沒有這一段／不是數字／那一塊不在這個快照＝預設值');
+    eq([EN.v9Num({}, 'duel.n', 4), EN.v9Num(null, 'duel.n', 4), EN.v9Num({ v9: null }, 'duel.n', 4), EN.v9Num(r, 'duel.nope')], [4, 4, 4, undefined], 'v9Num：沒有快照＝預設值（沒給預設＝undefined）');
+    eq(EN.v9Get(r, 'duel.may.decoy'), { 1: 1, 6: 0.5 }, 'v9Get：取整個表'); eq(EN.v9Get(r, 'duel.list'), [1, 2, 3], 'v9Get：陣列'); eq(EN.v9Get(r, 'duel'), r.v9.duel, 'v9Get：整塊');
+    ok(EN.v9Get(r, 'duel.rules.x') === true && EN.v9Get(r, 'tal.cost.fav', 5) === 0 && EN.v9Get(r, 'duel.nope', 'd') === 'd' && EN.v9Get({}, 'duel.n', 'd') === 'd' && EN.v9Get(r, 'duel.nope') === undefined, 'v9Get：有值就回那個值（0、true 照回）、沒有＝預設值');
+    ok(EN.v9Get(r, 'duel.constructor', 'd') === 'd' && EN.v9Get(r, 'duel.may.__proto__', 'd') === 'd' && EN.v9Get(r, 'duel.list.length', 'd') === 3 && EN.v9Get(r, 'constructor', 'd') === 'd' && EN.v9Get(r, 'duel.may.toString', 'd') === 'd', 'v9Get：只走快照自己的鍵（原型上的不算）');
+    // 讀的是快照，不是 content：改 content 不影響
+    { const K = withV9(KS, cl(V9FAKE)), run = EN.newRun(K, { seedKey: 'v9-snap', runNo: 2, ace: 'hall', prologue: false });
+      K.v9.duel.n = 77; K.v9.duel.rules.x = false; K.v9.on = false;
+      ok(EN.v9On(run, 'duel.x') && EN.v9Num(run, 'duel.n', 0) === 3, 'v9On／v9Num 讀這一趟的快照：開局之後改 content（連總開關）都不影響進行中的那一趟'); } }
+
+  // ---- newRun 快照：有寫、序章那一趟也寫、全關不寫、不多取亂數 ----
+  { const r = newR('v9-run');
+    eq(r.v9, EN.v9Of(K9), 'newRun 沒給 o.v9：run.v9＝v9Of(content) 的快照'); eq(cl(r).v9, r.v9, 'run.v9 存檔來回不變');
+    ok(EN.v9On(cl(r), 'duel.x') && EN.v9Num(cl(r), 'duel.may.decoy.6', 0) === 0.5, '讀檔回來照樣問得到');
+    r.v9.duel.may.decoy[6] = 0; ok(K9.v9.duel.may.decoy[6] === 0.5, 'run.v9 是拷貝（改 run 不動 content）');
+    eq(newR('v9-run', { v9: 'tal.fav' }).v9, EN.v9Of(K9, 'tal.fav'), 'newRun {v9: 清單}：只開列出的'); eq(newR('v9-run', { v9: 'all' }).v9, EN.v9Of(K9, 'all'), "newRun {v9:'all'}：全開"); eq(newR('v9-run', { v9: ['duel'] }).v9, { duel: DUEL_ALL }, 'newRun {v9: 陣列}');
+    const noKey = (K, o) => !('v9' in EN.newRun(K, Object.assign({ seedKey: 'v9-run', ace: 'hall', runNo: 2, prologue: false }, o)));
+    ok(noKey(K9, { v9: false }) && noKey(K9, { v9: '0' }) && noKey(K9, { v9: 'off' }) && noKey(K9, { v9: 'zz' }) && noKey(K9, { v9: 'plant' }), "newRun {v9:false／'0'／'off'／沒有認得的}：不寫快照（run 沒有 v9 這個鍵）");
+    ok(noKey(K9O, {}) && noKey(K9O, { v9: 'all' }) && noKey(KN, { v9: 'all' }), '總開關關掉的拷貝、沒有 C.v9：怎麼給都不寫');
+    ok(noKey(KE, {}) && noKey(KE, { v9: 'all' }) && noKey(KE, { v9: 'duel,tal' }), '規則全空的骨架：沒給／all／清單都不寫（底座這一步 run.v9 一定不存在）');
+    ok(noKey(KS, {}) === (shipOn.length === 0) && noKey(KS, { v9: 'all' }) === (shipAll.length === 0) && noKey(KS, { v9: false }), '出貨 content：沒給＝照 content（一條都沒開＝不寫）；off 不寫');
+    // 序章那一趟也寫（照 v8）；序章那一場本身沒有
+    const rp = EN.newRun(K9, { seedKey: 'v9-pro', runNo: 1, ace: 'hall' });
+    ok(rp.prologue === 'pending' && J(rp.v9) === J(EN.v9Of(K9)), 'newRun：序章那一趟也快照 run.v9（序章打完同一趟接著打第 1 位）');
+    const fp = EN.startFight(rp, K9, {});
+    ok(!!fp && !('v9' in fp.duel), '序章那一場：對決沒有 v9');
+    let g = 0; while (!fp.duel.over && g++ < 12) EN.resolveTurn(fp.duel, EN.legalActions(fp.duel)[0], { debugOutcome: { kind: 'counter', toE: 99, toP: 0 } });
+    EN.finishFight(rp, K9); eq(rp.v9, EN.v9Of(K9), '序章那一場打完：run.v9 還在、沒變');
+    const fromN = EN.trialCfg(K9, 0).checkpoints[0], rf = EN.newRun(K9, { seedKey: 'v9-from', runNo: 3, ace: 'pearl', from: fromN, v9: 'duel.x' });
+    ok(rf.cpFrom === fromN && J(rf.v9) === J({ duel: DUEL_ON }), '中繼點開局（不打序章）：照樣快照');
+    // 沒有快照＝一個欄位都不多；快照不多取 run.rng
+    let same = 0, only = 0, n = 0;
+    for (let s = 0; s < 12; s++) for (const o of [{ runNo: 2, prologue: false }, { runNo: 1 }, { runNo: 4, prologue: false, relics: ['dustcover', 'boost_c'] }]) {
+      const base = Object.assign({ seedKey: 'v9-old-' + s, ace: TIERS[s % 3] }, o), a = EN.newRun(K9, Object.assign({ v9: false }, base)), b = EN.newRun(K9O, base), c = EN.newRun(KN, base), e = EN.newRun(KE, base), f = EN.newRun(K9, Object.assign({ v9: 'all' }, base));
+      n++; if (J(a) === J(b) && J(a) === J(c) && J(a) === J(e)) same++;
+      if ('v9' in f && noV9(f) === J(a) && J(Object.keys(f).filter(k => k !== 'v9')) === J(Object.keys(a))) only++;
+    }
+    ok(same === n, 'newRun {v9:false}＝總開關關掉的拷貝＝沒有 C.v9＝規則全空的骨架（run JSON 逐字相同）', { same, n });
+    ok(only === n, '全開的 run 只多 v9 這一個鍵：其他欄位、鍵的順序、run.rng 都一樣（快照不多取亂數）', { only, n }); }
+
+  // ---- 對決快照：只留 duel 那一塊；序章那場、有劇本、切磋不寫；沒有 duel 那一塊＝不寫 ----
+  { const want = { duel: DUEL_ALL };
+    const r = newR('v9-duel', { v9: 'all' }), f = EN.startFight(r, K9, {});
+    eq(f.duel.v9, want, '主線客人場：duel.v9＝run.v9 的 duel 那一塊（形狀跟 run.v9 一樣、沒有 tal）');
+    ok(EN.v9On(f.duel, 'duel.x') && EN.v9On(f.duel, 'duel.Yy') && !EN.v9On(f.duel, 'tal.kit') && EN.v9On(r, 'tal.kit') && EN.v9Num(f.duel, 'duel.may.decoy.1', 0) === 1, 'v9On／v9Num：對決裡問 duel 那一塊；tal 的規則只在 run 上');
+    eq(cl(r).duel.v9, want, '打到一半存檔來回：duel.v9 不變'); ok(EN.startFight(cl(r), K9, {}).resumed === true && J(EN.startFight(cl(r), K9, {}).duel.v9) === J(want), '讀檔回來接著打（resumed）：duel.v9 還在');
+    f.duel.v9.duel.may.decoy[1] = 0; ok(r.v9.duel.may.decoy[1] === 1, 'duel.v9 是拷貝（改對決不動 run）');
+    const r2 = newR('v9-duel', { v9: 'tal' }), f2 = EN.startFight(r2, K9, {});
+    ok(!!r2.v9 && !('v9' in f2.duel), '只開 tal 的規則：對決沒有 v9 這個鍵');
+    const r3 = newR('v9-duel', { v9: false }), f3 = EN.startFight(r3, K9, {});
+    ok(!('v9' in r3) && !('v9' in f3.duel), 'run 沒有快照：對決沒有 v9 這個鍵');
+    // fightSetup：照 run.v9 給；o.v9 false（切磋）、序章那場不給
+    const rr = newR('v9-duel-b', { v9: 'all' }), eDef = EN.guestDef(rr, K9, EN.current(rr, K9), rr.pos);
+    ok(J(EN.fightSetup(rr, K9, { eDef, seed: 7 }).opts.v9) === J(want) && !('v9' in EN.fightSetup(rr, K9, { eDef, seed: 7, v9: false }).opts) && !('v9' in EN.fightSetup(rr, K9, { eDef, seed: 7, prologue: true }).opts),
+      'fightSetup：照 run.v9 給 opts.v9；o.v9 false（切磋 encStart）／序章那場不給');
+    ok(!('v9' in EN.fightSetup(newR('v9-duel-b', { v9: false }), K9, { eDef, seed: 7 }).opts) && !('v9' in EN.fightSetup(newR('v9-duel-b', { v9: 'tal.kit' }), K9, { eDef, seed: 7 }).opts), 'fightSetup：run 沒有快照／沒有 duel 那一塊＝不給');
+    // 直接 startDuel：opts.v9 給整份快照也只留 duel 那一塊；有劇本不寫；其他欄位一個都不多、不多取 duel.rng
+    const F = EN.fightSetup(rr, K9, { eDef, seed: 99 }), mk = v9 => EN.startDuel(F.pDef, F.eDef, Object.assign({}, F.opts, { v9 })).duel;
+    const dAll = mk(EN.v9Of(K9, 'all')), dOff = (() => { const o = Object.assign({}, F.opts); delete o.v9; return EN.startDuel(F.pDef, F.eDef, o).duel; })();
+    eq(dAll.v9, want, 'startDuel {v9: 整份快照}：只留 duel 那一塊'); ok(!('v9' in dOff) && !('v9' in mk(null)) && !('v9' in mk(undefined)) && !('v9' in mk(EN.v9Of(K9, 'tal'))), 'startDuel 沒給／null／只有 tal＝不寫');
+    ok(dAll.rng === dOff.rng && noV9({ duel: dAll }) === J({ duel: dOff }), '對決快照只多 v9 這一個鍵：其他欄位一樣、不多取 duel.rng（開打後的亂數狀態一樣）', [dAll.rng, dOff.rng]);
+    eq(EN.view(dAll), EN.view(dOff), 'view()：假規則沒有人讀，畫面看到的一個欄位都不多（真的規則由各線自己往 view 加）');
+    const sc = K9.tutorial.script.hall, mAn = EN.enemyDef(K9, K9.prologueEnemy, { tutorial: true }), pd = EN.playerDef(K9, { bag: K9.gifts.hall.concat(K9.bargain.pool.slice(0, 3)), ace: 'hall', relics: [] });
+    ok(!('v9' in EN.startDuel(pd, mAn, { seed: 5, script: sc, hintTable: EN.hintTableOf(K9), v9: EN.v9Of(K9, 'all') }).duel), 'startDuel 有劇本（序章教學）：不寫快照');
+    // 切磋（encStart）：真的開一場，對決沒有 v9
+    { const KC = Object.assign({}, K9, { encounter: Object.assign({}, K9.encounter, { on: true }) });
+      const fake = (sk, rn, pos) => ({ seedKey: sk, runNo: rn, pos, prologue: 'done', pending: null, over: null, duel: null, dare: null });
+      let sp = null;
+      for (let s = 0; s < 300 && !sp; s++) for (let p = 6; p <= 20 && !sp; p++) {
+        if (EN.classAt(p) !== 'normal' || !EN.encOffer(fake('v9-enc-' + s, 2, p), KC)) continue;
+        const x = newR('v9-enc-' + s, { v9: 'all' }, KC); EN.jumpTo(x, KC, p);
+        for (const ch of EN.lineupPrep(x, KC)) EN.choose(x, KC, ch);   // 上場制那幾輪：先挑上場才能接切磋
+        if (EN.nextStep(x) === 'fight' && EN.encOffer(x, KC) && EN.choose(x, KC, { type: 'encOpen' }).ok && EN.choose(x, KC, { type: 'encAccept' }).ok) sp = x;
+      }
+      if (ok(!!sp, '找得到一位有切磋邀請的（v9 全開的一趟）')) {
+        const st = EN.encStart(sp, KC, {});
+        ok(!!st && !!st.duel && !('v9' in st.duel) && !EN.v9On(st.duel, 'duel.x') && J(sp.v9) === J(EN.v9Of(K9, 'all')), '切磋那一場：對決沒有 v9（照現在的規則）；run.v9 不動');
+      } } }
+
+  // ---- 沒有快照＝逐位元相同（整趟）：v9 關／總開關關／沒有 C.v9／規則全空 四種一樣；假規則開著＝只多 run.v9／duel.v9 ----
+  { let bad = 0, fights = 0, legalBad = 0, offV9 = 0, onBad = 0, onV9 = 0, onFights = 0, proV9 = 0;
+    for (let s = 0; s < (QUICK ? 3 : 8); s++) {
+      const o = Object.assign({ ace: TIERS[s % 3], relics: s % 2 ? ['stylus', 'cleaner'] : [] }, s % 4 === 3 ? { runNo: 1, prologue: true } : {}), pol = s % 2 ? 'novice' : 'thoughtful', sk = 'v9-same-' + s;
+      const a = playRun(sk, K9, Object.assign({ v9: false }, o), 12, pol), b = playRun(sk, K9O, o, 12, pol), c = playRun(sk, KN, o, 12, pol), e = playRun(sk, KE, Object.assign({ v9: 'all' }, o), 12, pol);
+      fights += a.fights; legalBad += a.bad + b.bad + c.bad + e.bad; offV9 += a.dv9 + b.dv9 + c.dv9 + e.dv9;
+      for (const x of [b, c, e]) if (x.h !== a.h || x.fights !== a.fights || J(x.r) !== J(a.r)) bad++;
+      if ('v9' in a.r) bad++;
+      const d = playRun(sk, K9, Object.assign({ v9: 'all' }, o), 12, pol, true);   // 假規則全開：沒有程式讀它，整趟只多 run.v9／duel.v9
+      onFights += d.fights; onV9 += d.dv9; proV9 += d.proV9; legalBad += d.bad;
+      if (d.h !== a.h || d.fights !== a.fights || noV9(d.r) !== J(a.r) || J(d.r.v9) !== J(EN.v9Of(K9, 'all'))) onBad++;
+    }
+    ok(bad === 0 && legalBad === 0 && offV9 === 0 && fights > 40, '全關的整趟（到第 12 位）：o.v9 false＝總開關關掉＝沒有 C.v9＝規則全空給 all，每場對決與 run 逐字相同、run／對決都沒有 v9 這個鍵', { bad, legalBad, offV9, fights });
+    ok(onBad === 0 && onV9 > 0 && proV9 === 0 && onFights === fights, '假規則全開的整趟：只多 run.v9／duel.v9（主線客人場每場都帶、序章那場不帶），其他逐字相同（底座的管線不改任何規則、不取亂數）', { onBad, onV9, proV9, onFights, fights });
+    // 出貨 content：沒給 o.v9 的一趟 vs 給 false 的一趟。底座這一步一條規則都沒有＝逐字相同（之後開了規則，這一條跟著 shipOn 自己跳過）
+    if (shipOn.length === 0) { const a = playRun('v9-ship', KS, { v9: false }, 8, 'thoughtful'), b = playRun('v9-ship', KS, {}, 8, 'thoughtful'), c = playRun('v9-ship', KS, { v9: 'all' }, 8, 'thoughtful');
+      ok(a.h === b.h && J(a.r) === J(b.r) && !('v9' in b.r) && b.dv9 === 0 && (shipAll.length > 0 || (c.h === a.h && J(c.r) === J(a.r))), '出貨 content（一條規則都沒開）：沒給 o.v9 的一趟＝全關的一趟，逐字相同；一條規則都沒有的時候 all 也一樣'); } }
+
+  // ---- 舊存檔（沒有 run.v9）：content 開著規則也照舊能玩＝v9 全關；讀檔整理不動 run.v9 ----
+  { const old = cl(newR('v9-save', { v9: false })), cur = newR('v9-save', { v9: false });
+    ok(!('v9' in old) && !EN.v9On(old, 'duel.x') && EN.v9Num(old, 'duel.n', -1) === -1, '舊存檔：沒有 run.v9＝每一條都是 false、數字拿預設值');
+    const fo = EN.startFight(old, K9, {}), fc = EN.startFight(cur, K9O, {});
+    ok(!!fo && !('v9' in fo.duel) && J(fo.duel) === J(fc.duel), '舊存檔用開著規則的 content 接著打：對決沒有 v9、跟總開關關掉時逐字相同（不半路換規則）');
+    let g = 0; while (!fo.duel.over && g++ < 12) EN.resolveTurn(fo.duel, EN.legalActions(fo.duel)[0], { debugOutcome: { kind: 'counter', toE: 99, toP: 0 } });
+    const fin = EN.finishFight(old, K9); ok(!!fin && !('v9' in old), '舊存檔打完一場：run 還是沒有 v9（不會半路補快照）');
+    const r = newR('v9-save', { v9: 'all' }), S0 = J(r.v9), w = cl(r);
+    EN.fixWaveC(w, K9, {}); if (EN.fixMarket) EN.fixMarket(w, K9); if (EN.fixLineup) EN.fixLineup(w, K9); if (EN.fixEnc) EN.fixEnc(w, K9); if (EN.fixGear2) EN.fixGear2(w, K9);
+    ok(J(w.v9) === S0, '讀檔整理（fixWaveC／fixMarket／fixLineup／fixEnc／fixGear2）不動 run.v9');
+    EN.startFight(w, K9, {}); const w2 = cl(w); EN.fixWaveC(w2, K9, {});
+    ok(J(w2.v9) === S0 && J(w2.duel.v9) === J({ duel: DUEL_ALL }), '對決進行中的存檔讀回來：run.v9、duel.v9 都在');
+    ok(EN.RUN_V === cl(r).v, '存檔版號不升（run.v＝RUN_V）'); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

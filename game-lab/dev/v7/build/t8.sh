@@ -12,6 +12,11 @@
 #   T8_REF=<commit> bash …/t8.sh                # 換基準的 commit（預設＝開工時的 origin/main，見下面 REF）
 #   T8_DIR=<暫存資料夾> bash …/t8.sh            # 基準與輸出放哪（預設 $TMPDIR 或 /tmp 底下的 dip-v7-t8；不放 repo）
 #
+# 幾個工作樹可以同時跑、共用同一個 $T8_DIR（預設那個就是全機共用的；2026-12-13 v9 三條線並行時改的，比照 dev/v9/build/t9.sh）：
+#   基準（$T8_DIR/base-<REF 前 12 碼>/）大家共用、只做一次：先在自己的資料夾做完整份，再一次搬到位（rename），別人不會讀到做到一半的。
+#   這一次跑的輸出放自己的資料夾 $T8_DIR/t8-out.XXXXXX/（mktemp），不跟任何人共用檔名。過了＝收掉；沒過或中途出錯＝留著，最後印出路徑（看完可以刪）。
+#   留下來超過一天的 t8-out.* 開跑時順手清掉。
+#
 # 做什麼：
 #   1. 基準：git archive <REF> game-lab 解到 $T8_DIR/base-<REF 前 12 碼>/，用「那一份」的 sim.mjs 跑
 #        node sim.mjs --n <N> --mode runs --flows smart --policies thoughtful,novice --json base-n<N>.json
@@ -33,16 +38,33 @@ declare -A PIN=(
   [200]=04ce7244318eb56a9fb9ffbe43708075b5582d3485a0ee4c8efcf2cb86520fcf
 )
 BASE="$DIR/base-${REF:0:12}"
-mkdir -p "$BASE" "$DIR/out" || { echo "T8：開不了暫存資料夾 $DIR"; exit 2; }
+mkdir -p "$BASE" || { echo "T8：開不了暫存資料夾 $DIR"; exit 2; }
+# 這一次跑的輸出：每次一個自己的資料夾。$DIR 預設是全機共用的，幾個工作樹同時跑時不可以寫同一個檔名（會比到別人的 JSON：好的判沒過、壞的判過）。
+#   過了＝收掉（KEEP=0）；沒過或中途出錯＝留著，結束時印出路徑。之前留下來超過一天的順手清掉。
+find "$DIR" -maxdepth 1 -type d -name 't8-out.*' -mmin +1440 -exec rm -rf {} + 2>/dev/null
+OUT="$(mktemp -d "$DIR/t8-out.XXXXXX")" || { echo "T8：開不了這一次的輸出資料夾（$DIR/t8-out.XXXXXX）"; exit 2; }
+KEEP=1
+cleanup() {
+  if [ "$KEEP" = 0 ]; then rm -rf "$OUT"
+  elif ! rmdir "$OUT" 2>/dev/null; then echo "T8：這一次的輸出留在 $OUT（看完可以刪）"; fi
+}
+trap cleanup EXIT
 
+# 基準的 game-lab：先解到自己的資料夾，整份解完再一次搬到位（rename）。別的工作樹同時跑時不會讀到解到一半的；別人先搬好了＝用那一份（同一個 commit，內容一樣）
 if [ ! -f "$BASE/game-lab/sim.mjs" ]; then
   git -C "$REPO" cat-file -e "$REF^{commit}" 2>/dev/null || git -C "$REPO" fetch -q origin main || true
-  git -C "$REPO" archive "$REF" game-lab | tar -x -C "$BASE" || { echo "T8：取不到基準 $REF 的 game-lab（git archive 失敗）"; exit 2; }
+  mkdir "$OUT/base" && git -C "$REPO" archive "$REF" game-lab | tar -x -C "$OUT/base" || { rm -rf "$OUT/base"; echo "T8：取不到基準 $REF 的 game-lab（git archive 失敗）"; exit 2; }
+  mv -T "$OUT/base/game-lab" "$BASE/game-lab" 2>/dev/null
+  rm -rf "$OUT/base"
+  [ -f "$BASE/game-lab/sim.mjs" ] || { echo "T8：基準的 game-lab 放不進 $BASE（裡面有以前解到一半的；刪掉 $BASE 重跑）"; exit 2; }
 fi
+# 基準 JSON：先寫進 $OUT，整份寫完才搬進共用的 $BASE（rename；同時在跑的人不會讀到寫到一半的。兩邊都搬＝同一份內容蓋過去）
 BJ="$BASE/base-n$N.json"
 if [ ! -s "$BJ" ]; then
-  node "$BASE/game-lab/sim.mjs" "${ARGS[@]}" --json "$BJ" > "$BASE/base-n$N.txt" 2>&1
-  [ -s "$BJ" ] || { echo "T8：基準 sim 沒有寫出 JSON（看 $BASE/base-n$N.txt）"; exit 2; }
+  node "$BASE/game-lab/sim.mjs" "${ARGS[@]}" --json "$OUT/base-n$N.json" > "$OUT/base-n$N.txt" 2>&1
+  [ -s "$OUT/base-n$N.json" ] || { echo "T8：基準 sim 沒有寫出 JSON（看 $OUT/base-n$N.txt；基準的檔不齊的話刪掉 $BASE 重跑）"; exit 2; }
+  mv -f "$OUT/base-n$N.txt" "$BASE/base-n$N.txt"
+  mv -f "$OUT/base-n$N.json" "$BJ" || { echo "T8：基準 JSON 搬不進 $BASE"; exit 2; }
 fi
 SUM="$(sha256sum "$BJ" | cut -d' ' -f1)"
 if [ "$REF" = "6ea4269af1f4ada9528ed22e7f36da972a1145c6" ] && [ -n "${PIN[$N]:-}" ] && [ "$SUM" != "${PIN[$N]}" ]; then
@@ -52,16 +74,17 @@ fi
 # 基準那份的老闆四張＋教學課表（現在的 sim 用 --t8base 換回去）
 TB="$BASE/t8base.json"
 if [ ! -s "$TB" ]; then
-  node -e 'const C = require(process.argv[1]); require("fs").writeFileSync(process.argv[2], JSON.stringify({ gifts: C.gifts, tutorial: C.tutorial }));' "$BASE/game-lab/content.js" "$TB" \
+  node -e 'const C = require(process.argv[1]); require("fs").writeFileSync(process.argv[2], JSON.stringify({ gifts: C.gifts, tutorial: C.tutorial }));' "$BASE/game-lab/content.js" "$OUT/t8base.json" \
+    && mv -f "$OUT/t8base.json" "$TB" \
     || { echo "T8：抽不出基準的 C.gifts／C.tutorial（$BASE/game-lab/content.js）"; exit 2; }
 fi
 
-WJ="$DIR/out/off-n$N.json"
-rm -f "$WJ"
-node "$LAB/sim.mjs" "${ARGS[@]}" --v7 off --v8 off --t8base "$TB" --json "$WJ" > "$DIR/out/off-n$N.txt" 2>&1
-[ -s "$WJ" ] || { echo "T8 沒過：現在的 sim（--v7 off）沒有寫出 JSON"; tail -5 "$DIR/out/off-n$N.txt"; exit 1; }
+WJ="$OUT/off-n$N.json"
+node "$LAB/sim.mjs" "${ARGS[@]}" --v7 off --v8 off --t8base "$TB" --json "$WJ" > "$OUT/off-n$N.txt" 2>&1
+[ -s "$WJ" ] || { echo "T8 沒過：現在的 sim（--v7 off）沒有寫出 JSON"; tail -5 "$OUT/off-n$N.txt"; exit 1; }
 
 if cmp -s "$BJ" "$WJ"; then
+  KEEP=0
   echo "T8 過：--v7 off、--v8 off、老闆四張與教學課表換回基準之後，sim JSON 與基準逐位元相同（會讀的＋新手、n=$N；基準 ${REF:0:12}；sha256 ${SUM:0:16}…）"
   exit 0
 fi

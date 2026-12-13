@@ -333,6 +333,10 @@
 //                carrySet(run, content, relics, id) -> {ok, relics, from}｜{ok:false, error}（畫面第四段：挑完王牌才問帶哪一件；只在第 1 位開打前；重算 run.relics 與這一輪櫃檯的配件 counterNow，不取對決亂數）
 //              C4 配件數字與字——fightSetup → playerDef(…, {rfx}) → relicV7（把 run.v7.relics 的 fx 與字疊到對決裡你身上的配件；序章、切磋不疊）· relicInfo(content, id, run.v7)（畫面拿字）·
 //                outcome：舊五件先看 fx（colorHit／guard／sameHit）、沒有才退回 CFG；新鍵 backHit／combo3（P.g2prev.k）／caughtHit · handPlusOf(run, content)（側袋：手牌多一張；benchN 不再算它）· g2Start 事件多 backs（a1 的場）
+// v9      （dev/v9/SPEC.md；底座筆記 dev/v9/build/NOTES-BASE.md）。開關與數字在 content C.v9：duel（對決線）、tal（天賦線）兩塊是規則類，plant 是畫面類（引擎不讀）。只有 v9Of(content, o) 讀它。
+//            newRun(content, {v9}) 快照 run.v9＝{duel?: {rules:{raise:true…}, …那一塊的數字}, tal?: {…}}（序章那一趟也寫；o.v9＝v9Parse 吃的值：false／'0' 全關、'all'、'duel.raise,tal' 清單、沒給＝照 content）；
+//            fightSetup → startDuel(pDef, eDef, {v9}) 快照 duel.v9（只留 V9_DUEL 那幾塊，形狀跟 run.v9 一樣；序章那場、有劇本、切磋不寫）。沒有任何一條開著＝沒有快照＝現在的規則，run／duel／view 不多欄位。
+//            V9_NS · V9_DUEL · v9Parse · v9Of · v9Duel · v9On(run｜duel, 'duel.raise') · v9Get(run｜duel, 'duel.may.decoy', 預設) · v9Num(run｜duel, 'duel.read.start', 預設)（都從快照取，不從 content 取）
 // ============================================================================================================================
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -575,6 +579,102 @@
   function v7Held(v) {
     const S = v7Colors(v && v.eBacks), H = v7HidDist(v);
     return H ? ATTRS.filter(a => S.includes(a) || H.some(h => h.a === a && h.p > 0)) : S;
+  }
+
+  // ============================================================================================================================
+  // v9（dev/v9/SPEC.md；底座筆記 dev/v9/build/NOTES-BASE.md）：開關與快照。照 v7／v8 的做法，差在規則分塊、名字帶命名空間：
+  //   content C.v9＝{ on, duel:{rules:{規則:布林}, …數字, ui?:{畫面字}}, tal:{rules:{…}, …數字, ui?}, plant:{on…} }。duel（對決線）、tal（天賦線）是規則類＝V9_NS；plant 是畫面類，引擎不讀。
+  //   規則的名字＝「塊.規則」（'duel.raise'、'tal.fav'）；有哪些規則照 content 那一塊 rules 的鍵（引擎沒有另外一張登記表）。
+  //   單一入口 v9Of(content, o)：只有它讀 content.v9。newRun 快照進 run.v9（序章那一趟也寫；序章那一場本身沒有）；
+  //   fightSetup → startDuel 把 V9_DUEL 那幾塊（現在只有 duel）帶進 duel.v9（序章那場、有劇本、切磋不帶）。run.v9 與 duel.v9 同一個形狀：
+  //     { duel: { rules: {raise: true…}（只列開著的）, <那一塊其他的鍵，深拷貝；ui 除外> }, tal: {…} }；一塊裡一條都沒開＝沒有那一塊；兩塊都沒有＝null＝不寫。
+  //   之後一律讀快照（v9On／v9Get／v9Num），不回頭讀 content：沒有快照＝現在的規則，run／duel／view 一個欄位都不多（dev/v9/build/t9.sh：--v9 off 的 sim JSON 與基準逐位元相同）。
+  //   亂數：v9 多出來的隨機一律 hash01，不取 duel.rng／run.rng（beginHand 每手固定 8 次不變；SPEC 總則 5）。
+  // ============================================================================================================================
+  const V9_NS = ['duel', 'tal'];
+  // 帶進對決的那幾塊（startDuel 只快照這幾塊）。天賦要在對決裡讀自己的數字時，在這裡加 'tal'
+  const V9_DUEL = ['duel'];
+  const v9Obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const v9Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  // v9Parse(x) -> undefined（沒指定＝照 content 各塊的 rules）｜false（全關）｜'all'（全開）｜[名字…]（只開列出的）。網址 ?v9=、sim --v9、newRun 的 o.v9 都走這裡。
+  //   名字＝'duel'（那一整塊全開）或 'duel.raise'；一律轉小寫、照 V9_NS 的順序、不重複；不是「塊」或「塊.規則」的丟掉（有沒有那條規則由 v9Of 對 content 認，不分大小寫）。
+  //   '0'／'off'／'none'／false＝全關；'all'；'duel.raise,tal'／['duel.raise','tal']／{duel:true, 'tal.fav':true}／{duel:{raise:true}}＝清單；''／'1'／'on'／true／沒給＝照 content
+  function v9Parse(x) {
+    if (x == null || x === true) return undefined;
+    if (x === false || x === 0) return false;
+    if (Array.isArray(x)) {
+      const a = x.map(k => String(k).trim().toLowerCase()), out = [];
+      for (const ns of V9_NS) for (const k of a) if ((k === ns || (k.startsWith(ns + '.') && k.length > ns.length + 1 && !k.includes('.', ns.length + 1))) && !out.includes(k)) out.push(k);
+      return out;
+    }
+    if (typeof x === 'object') {
+      const a = [];
+      for (const k of Object.keys(x)) {
+        if (x[k] === true) a.push(k);
+        else if (v9Obj(x[k])) for (const r of Object.keys(x[k])) if (x[k][r] === true) a.push(k + '.' + r);
+      }
+      return v9Parse(a);
+    }
+    const t = String(x).trim().toLowerCase();
+    if (t === '' || t === '1' || t === 'on' || t === 'true') return undefined;
+    if (t === '0' || t === 'off' || t === 'none' || t === 'false') return false;
+    if (t === 'all') return 'all';
+    return v9Parse(t.split(','));
+  }
+  // 一塊的快照：{ rules: {開著的: true…}（照 content 那一塊 rules 的鍵序）, <那一塊其他的鍵，深拷貝> }；一條都沒開＝null。
+  //   ui（那一塊的畫面字；比照 C.v7.ui／C.v8.ui）不進快照：字不是規則，畫面直接讀 content
+  function v9Snap(B, on) {
+    if (!on.length) return null;
+    const out = { rules: {} };
+    for (const k of on) out.rules[k] = true;
+    for (const k of Object.keys(B)) if (k !== 'rules' && k !== 'ui' && B[k] !== undefined) out[k] = clone(B[k]);
+    return out;
+  }
+  // v9Of(content, o) -> null（沒有 v9）｜快照 { duel?: {rules, …數字}, tal?: {rules, …數字} }。o＝newRun 的參數物件（讀 o.v9）或直接給 v9Parse 吃的字串／陣列／布林。
+  //   content.v9.on 不是 true＝null（總開關：o.v9 也開不了）；o.v9 沒給＝照各塊 rules 裡是 true 的、false＝null、'all'＝每一塊每一條都開（不管 content 寫 true 還是 false）、
+  //   清單＝只開列出的（'duel'＝那一塊每一條；'duel.x'＝那一條，content 那一塊沒有這個鍵就不算）。開著的那一塊，數字整塊帶（深拷貝：之後改 content 不影響進行中的那一趟）。
+  //   兩塊都沒有任何一條開著＝null（底座這一步 content 的 rules 是空的＝一律 null）。plant 不進快照
+  function v9Of(content, o) {
+    const V = content && content.v9;
+    if (!v9Obj(V) || V.on !== true) return null;
+    const want = v9Parse(o && typeof o === 'object' && !Array.isArray(o) ? o.v9 : o);
+    if (want === false) return null;
+    const out = {};
+    for (const ns of V9_NS) {
+      const B = V[ns]; if (!v9Obj(B) || !v9Obj(B.rules)) continue;
+      const ks = Object.keys(B.rules);
+      const S = v9Snap(B, want === 'all' ? ks : Array.isArray(want) ? (want.includes(ns) ? ks : ks.filter(k => want.includes(ns + '.' + k.toLowerCase()))) : ks.filter(k => B.rules[k] === true));
+      if (S) out[ns] = S;
+    }
+    return Object.keys(out).length ? out : null;
+  }
+  // v9Duel(V) -> null｜帶進對決的那幾塊（V＝run.v9、v9Of 的結果、或已經切過的；startDuel 寫進 duel.v9；形狀跟 run.v9 一樣，只是少了不進對決的塊）
+  function v9Duel(V) {
+    if (!v9Obj(V)) return null;
+    const out = {};
+    for (const ns of V9_DUEL) { const B = V[ns]; if (v9Obj(B) && v9Obj(B.rules)) { const S = v9Snap(B, Object.keys(B.rules).filter(k => B.rules[k] === true)); if (S) out[ns] = S; } }
+    return Object.keys(out).length ? out : null;
+  }
+  // v9On(x, id)：x＝run 或 duel（讀 x.v9）；id＝'duel.raise' 這種「塊.規則」（大小寫照 content 的鍵）。那條規則在不在快照裡；沒有快照＝false＝現在的規則
+  const V9_ID = Object.create(null);                              // id → [塊, 規則]（id 都是程式裡寫死的字串，數量有限）
+  function v9On(x, id) {
+    const V = x && x.v9; if (!V || typeof id !== 'string') return false;
+    let p = V9_ID[id];
+    if (!p) { const i = id.indexOf('.'); p = V9_ID[id] = i > 0 ? [id.slice(0, i), id.slice(i + 1)] : [id, '']; }
+    const B = V[p[0]];
+    return !!(B && B.rules && B.rules[p[1]] === true);
+  }
+  // v9Get(x, path, dflt)：從快照取值（不從 content 取）。x＝run 或 duel；path＝'duel.may.decoy' 這種用「.」接的路徑（第一段是塊；數字鍵也用字串：'duel.honest.3'）。
+  //   沒有快照、那一塊沒開、路上少一段＝dflt（沒給＝undefined）。回的是快照裡的那個物件本身，不要改它
+  function v9Get(x, path, dflt) {
+    let v = x && x.v9; if (!v9Obj(v) || typeof path !== 'string' || !path) return dflt;
+    for (const k of path.split('.')) { if (v == null || typeof v !== 'object' || !v9Has(v, k)) return dflt; v = v[k]; }
+    return v === undefined ? dflt : v;
+  }
+  // v9Num(x, path, dflt)：同 v9Get，但只認有限的數字；不是數字（或沒有）＝dflt
+  function v9Num(x, path, dflt) {
+    const v = v9Get(x, path, undefined);
+    return typeof v === 'number' && Number.isFinite(v) ? v : dflt;
   }
 
   // ============================================================================================================================
@@ -2222,6 +2322,8 @@
         }
       }
     }
+    // v9（dev/v9/SPEC.md 總則 4）：帶進對決的那幾塊（opts.v9＝fightSetup 照 run.v9 給；有劇本的那場〔序章教學〕不寫）。沒有＝現在的規則、狀態一個欄位都不多
+    if (opts.v9 && !sc) { const V9 = v9Duel(opts.v9); if (V9) st.v9 = V9; }
     // 第 I 波 I-3b 高粱：每場第一次被剋多扣 drinkPen（outcome ⑪′；drinkHit＝這場已經扣過）；熱美式／高粱的品味／底氣已經加在 pDef.atk／def。沒有＝不加欄位
     if (pDef.drinkPen > 0) { st.p.drinkPen = pDef.drinkPen | 0; st.p.drinkHit = false; st.drinkNote = pDef.drinkText || ''; }
     if (pDef.drink) st.p.drink = pDef.drink;
@@ -3570,6 +3672,10 @@
     // v8（dev/v8/SPEC.md §1）：快照進 run.v8（v8Of；o.v8＝網址 ?v8=／sim --v8）。序章那一趟也寫（SPEC：序章那一趟打完進第 1 位起才有；序章那一場 fightSetup 不給＝照舊）
     const V8 = v8Of(content, o);
     if (V8) run.v8 = V8;
+    // v9（dev/v9/SPEC.md 總則 4）：快照進 run.v9（v9Of；o.v9＝網址 ?v9=／sim --v9，沒給＝照 content.v9 各塊的 rules）。序章那一趟也寫（照 v8：序章那一場 fightSetup 不給＝照舊）。
+    //   沒有任何一條規則開著＝null＝不寫：run 一個欄位都不多（底座這一步 content 的 rules 是空的＝一律不寫）
+    const V9 = v9Of(content, o);
+    if (V9) run.v9 = V9;
     // v7 C1／C3：開局帶的配件（relicStart）。c3＝只帶 o.carry 挑的那幾件（沒給＝前 carry 件）；c1＝主修只留第一件（舊存檔帶兩三件加成的）。o.relics（＝畫面的 save.relics）本身不改
     if (V7 && (V7.rules.c1 === true || V7.rules.c3 === true)) run.relics = relicStart(content, V7, o.relics, o.carry);
     // 序章猜唱片猜中的獎勵（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五）：o.guessRight＝開場老闆放的那張猜中了 → 這一趟開局多 content.guessBonus.money（guessBonusOf；沒設＝0＝不給）。
@@ -4068,6 +4174,8 @@
       const V8 = v8Duel(run.v8);
       if (V8) { opts.v8 = V8; if (V8.rules.tag === true) opts.pTag = tagsOf(run, content, src.bag); }
     }
+    // v9：帶進對決的那幾塊照 run.v9 給（序章那場不給；o.v9 false＝切磋 encStart 不給）。沒給＝這場照現在的規則
+    if (!prologue && o.v9 !== false && run.v9) { const V9 = v9Duel(run.v9); if (V9) opts.v9 = V9; }
     return { pDef: playerDef(content, src, po), eDef, opts };
   }
   function startFight(run, content, o) {
@@ -6805,7 +6913,7 @@
     const r = clone(run), X = sparCfg(content);
     const eDef = encDef(r, content, S.who), hp = Math.max(1, ceil6(X.short * (Number.isInteger(r.maxHp) && r.maxHp > 0 ? r.maxHp : CFG.playerHp)));
     const seed = fnv1a32(r.seedKey + '#' + r.runNo + '#enc#' + S.pos + '#' + S.who) || 1;
-    const F = fightSetup(r, view, { eDef, seed, apex: o && o.apex != null ? !!o.apex : undefined, encore: false, hp, v7: false, v8: false });   // v6 第 3 段：沒給 o.apex＝照 content.assist（跟主線 startFight 一樣；assist 關＝7 星，逐字）
+    const F = fightSetup(r, view, { eDef, seed, apex: o && o.apex != null ? !!o.apex : undefined, encore: false, hp, v7: false, v8: false, v9: false });   // v6 第 3 段：沒給 o.apex＝照 content.assist（跟主線 startFight 一樣；assist 關＝7 星，逐字）
     const d = startDuel(F.pDef, F.eDef, F.opts);
     d.duel.spar = { round: S.round, pos: S.pos, who: S.who };
     return { duel: d.duel, events: d.events, enemyId: S.who, view };
@@ -8479,7 +8587,8 @@
     tagOf, tagAce, tagSet, tagDrop, tagSync, tagsOf, tagStep, v8RowTag, v8BlindPick, v8BlindRoll, blindCur, blindView, v8Dec, blindIds, v8Facet, v8BlindWant, v8AskSlot, v8DocLineup,   // v8.2 引擎棒 E4（NOTES-E4）：盲選兩包、委託目標插在箱子中間
     v8SignState, v8TagInfo, v8BinWord, mintQuote, mintCan, doctorCan,   // v8.1 引擎棒 E3（NOTES-E3）：簽名那一行照實寫、盲選箱子詞不寫策展箱、整新先問
     v8Ini, v8AskPool, v8AskPos, v8AskPick, v8AskRoll, v8AskShelf, askView, askLines, askSwapIds, v8AskLike, v8AskLay,   // v8.3 E5（NOTES-E5）：委託那一箱放像的
-    v8Pol, v8TagTarget, v8AskPolicy, v8BlindPolicy, v8MintPick, mkMains, doctorPick, _v8Pol: V8_POL };   // _v8Pol＝策略的三個數（sim --v8pol 調著量；出貨不動）   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
+    v8Pol, v8TagTarget, v8AskPolicy, v8BlindPolicy, v8MintPick, mkMains, doctorPick, _v8Pol: V8_POL,
+    V9_NS, V9_DUEL, v9Parse, v9Of, v9Duel, v9On, v9Get, v9Num };   // v9（dev/v9/SPEC.md；底座：開關與快照）   // _v8Pol＝策略的三個數（sim --v8pol 調著量；出貨不動）   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;
 });

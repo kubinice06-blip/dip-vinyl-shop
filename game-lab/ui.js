@@ -37,6 +37,8 @@
   var V7Q = QS.v7 != null ? QS.v7 : null;
   // v8（dev/v8/SPEC.md §1）：網址 ?v8=0 全關、?v8=tag,blind 只開列出的、?v8=all 全開（engine v8Parse 解析）；沒帶＝null＝照 content C.v8。只在開新的一趟時傳進 newRun，進行中的那一趟照它自己的快照
   var V8Q = QS.v8 != null ? QS.v8 : null;
+  // v9（dev/v9/SPEC.md 總則 4）：網址 ?v9=0 全關、?v9=duel.raise,tal 只開列出的（名字帶命名空間；只寫 duel＝那一整塊）、?v9=all 全開（engine v9Parse 解析）；沒帶＝null＝照 content C.v9。只在開新的一趟時傳進 newRun，進行中的那一趟照它自己的快照
+  var V9Q = QS.v9 != null ? QS.v9 : null;
   // v6 試玩捷徑（店主 11-28）：預覽站（*.pages.dev）或本機網址帶 ?try=1 才有左上角「試玩」小鈕（?try=0 關）；正式站 dipvinyl.tw 帶 ?try=1 也看不到、不動存檔（tryKit）
   var TRY = QS['try'] !== '0' && (function () { try { var h = W.location.hostname || ''; return /\.pages\.dev$/i.test(h) || (QS['try'] === '1' && !/(^|\.)dipvinyl\.tw$/i.test(h)); } catch (_) { return false; } })();
   var FAST = QS.fast === '1';
@@ -88,6 +90,10 @@
   function v8r(r, id) { return !!(r && r.prologue !== 'pending' && E && typeof E.v8On === 'function' && E.v8On(r, id)); }
   // 這一趟有沒有 v8 快照（任何一條開著）：v8.6 Y4（dev/v8/build/MAIN.md 第七輪；NOTES-U11b）老闆「聊聊」等點、冷知識的 v8 數值只在這時候
   function v8Any(r) { return !!r && ['tag', 'blind', 'ask', 'doc', 'loot'].some(function (k) { return v8r(r, k); }); }
+  // v9（dev/v9/SPEC.md 總則 4；底座筆記 dev/v9/build/NOTES-BASE.md）：一律照這一趟的快照（run.v9），不照 content 的開關。v9r(r, 'duel.raise')＝這一趟有沒有開這一條（名字帶命名空間）。
+  //   沒有快照（?v9=0、舊存檔、規則一條都沒開）＝false＝現在的畫面一行不改。序章那一場進行中（run.prologue 'pending'）照 v7r／v8r 回 false；
+  //   對決畫面裡要看「這一場」的規則時直接問 E.v9On(duel, id)（duel.v9＝開打時帶進去的那幾塊）。盆栽是畫面類，不走這裡：看 C.v9.plant.on
+  function v9r(r, id) { return !!(r && r.prologue !== 'pending' && E && typeof E.v9On === 'function' && E.v9On(r, id)); }
   function V8U(k) { var U = (C && C.v8 && C.v8.ui) || {}; return U[k] == null ? '' : U[k]; }
   function v8TagName(k) { var T = V8U('tag'); return (T && typeof T === 'object' && T[k]) || ''; }
   function v8TagOf(r, id) { return v8r(r, 'tag') && E.tagOf ? E.tagOf(r, id) : null; }
@@ -3531,6 +3537,7 @@
     if (growOn() && E.aceLvsOf) { var lvs = E.aceLvsOf(C, save.aceXp || {}); if (Object.keys(lvs).length) nro.aceLvs = lvs; }   // v6 第 3 段王牌養成：這一趟開局的等級（只給 Lv2 起；沒立功過不加這欄）
     if (o.v7 != null) nro.v7 = o.v7; else if (V7Q != null) nro.v7 = V7Q;                     // v7（?v7=…；沒帶不加這欄＝照 C.v7）：engine newRun 快照進 run.v7（序章那一趟靠上面的 v7Prologue 才寫）
     if (o.v8 != null) nro.v8 = o.v8; else if (V8Q != null) nro.v8 = V8Q;                     // v8（?v8=…；沒帶不加這欄＝照 C.v8）：engine newRun 快照進 run.v8（序章那一趟也寫；序章那一場本身沒有）
+    if (o.v9 != null) nro.v9 = o.v9; else if (V9Q != null) nro.v9 = V9Q;                     // v9（?v9=…；沒帶不加這欄＝照 C.v9）：engine newRun 快照進 run.v9（序章那一趟也寫；一條規則都沒開＝不寫）
     if (UI.fac) nro.fac = true;                        // 第 D 波棒二（?fac=1；CONTRACT §1）：存進 run.fac（序章那場引擎自己不給；之後續玩照 run，不看網址）。旗標關時不加這欄
     // 第 D 波棒三（build3/CONTRACT §3）：派樹（?fac=1 才給；關樂歷＝{}）。沒點過樹＝{}（＝棒二的 ?fac=1）
     if (UI.fac && E.treeArgs && careerOk()) { try { nro.facTal = E.treeArgs(C, save.career, o.ace) || {}; } catch (e) { console.error(e); } }

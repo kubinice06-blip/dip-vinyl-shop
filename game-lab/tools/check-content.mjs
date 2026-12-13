@@ -25,6 +25,7 @@
 //   v6 第 3 段王牌＝輔助牌出貨（匯出 assistProblems(C, E)）：C.assist 的 list／abil／abilLab／notes／gift5／winHeal／grow／ui／tips 範圍（見函式前註解）。
 //   v7「讓對決更好玩」（dev/v7/SPEC.md；匯出 v7Problems(C, E)）：C.v7 的 on／rules（＝engine V7_RULES 每條一個布林）、每一節數字的形狀與範圍（見函式前註解）、engine v7Of 照開關。
 //   v8「唱片行本身要好玩」（dev/v8/SPEC.md；匯出 v8Problems(C, E)）：C.v8 的鍵白名單、rules（＝engine V8_RULES；打開的要在 V8_IMPL）、數字範圍、畫面字長（籤名 2–3 字、效果句 ≤14、提示 ≤20、委託樣板）、熟客 ask.by、engine v8Of 照開關。
+//   v9（dev/v9/SPEC.md；匯出 v9Problems(C, E)）：C.v9 的頂層鍵白名單（on／duel／tal／plant）、duel／tal 的 rules（{規則名: 布林}，可以是空的；規則名英數字、不分大小寫不重複）、plant.on 布林、engine v9Of 照開關。
 //   v6 第 4 段熟客冷知識（匯出 triviaCfgProblems(C)）：C.trivia 的開關與數字範圍、srcW／firstSrc／site／srcFmt、C.triviaLines 每位熟客每個來源 ≥2 句（至少一句不帶 {album}）、收尾 ≥2、triviaTag。
 //   v6 第 4 段發燒配件 gear2（匯出 gear2Problems(C, E)）：新配件 11 件的 g2 類別、fx 鍵白名單與範圍、desc／note／note2 長度、C.gear2 的 on／rewardTwo／reward／gear／pref／ui（見函式前註解）。
 //   活店（SPEC-H；匯出 crowdProblems(C, E)、crowdNotes(C)）：LD1 熟客名冊與 C.crowd／C.encounter／C.crowdUi、LD2 撞造型（帽子分族）、LD3 台詞 C.chat／C.ownerChat（形狀、防編造、句數）、
@@ -490,6 +491,7 @@ export function contentProblems(C, E) {
   bad.push(...gear2Problems(C, E));    // v6 第 4 段 發燒配件 gear2
   bad.push(...v7Problems(C, E));       // v7 讓對決更好玩（C.v7 的開關與數字）
   bad.push(...v8Problems(C, E));       // v8 唱片行本身要好玩（C.v8 的開關、數字、畫面字）
+  bad.push(...v9Problems(C, E));       // v9（C.v9 的開關骨架：on／duel／tal／plant）
   bad.push(...triviaCfgProblems(C));   // v6 第 4 段 熟客講唱片冷知識（C.trivia／C.triviaLines；trivia.json 本身由 build-trivia --check、lint-copy 擋）
   bad.push(...encoreProblems(C, E));
   bad.push(...lineupProblems(C, E));  // 第 I 波 I-2 上場＋耐聽
@@ -2097,6 +2099,63 @@ export function v8Problems(C, E) {
     ok(!!all && JSON.stringify(Object.keys(all.rules)) === JSON.stringify(RULES) && secs.every(k => JSON.stringify(all[k]) === JSON.stringify(V[k])), "engine v8Of：'all'＝每條都在、每一節都帶到");
     ok(E.v8Of(ON, { v8: false }) === null && E.v8Of(ON, { v8: '0' }) === null, "engine v8Of：false／'0'＝null");
   } else bad.push('engine 沒有 v8Of（v8 骨架）');
+  return bad;
+}
+
+// ================================================================================================
+// v9（C.v9；匯出 v9Problems(C, E)；規格 dev/v9/SPEC.md 總則 4、1-3；底座筆記 dev/v9/build/NOTES-BASE.md）：
+//   C.v9 拿掉＝不檢查（engine v9Of＝null＝沒有 v9）；頂層鍵＝on／duel／tal／plant（不准多、不准少）；on 布林；
+//   duel、tal（規則類＝engine V9_NS）：物件、要有 rules；rules＝{規則名: 布林}（可以是空的）。規則名只准英數字、字母開頭（清單裡寫成「塊.規則」，所以不能有「.」）；
+//     同一塊裡不分大小寫不能重複（網址 ?v9= 與 sim --v9 不分大小寫）。那一塊其他的鍵＝它的數字（各線自己加檢查；底座不管形狀，只要求不是 undefined／函式）；
+//     ui（可省）＝那一塊的畫面字：要是物件；engine v9Of 不帶進快照（字數、禁用字各線自己加檢查）。
+//   plant（畫面類，不進快照）：物件、on 布林；其他鍵盆栽線自己加檢查。
+//   engine：v9Of 照 on／rules（總開關關掉的拷貝＝null；沒指定＝各塊 rules 是 true 的那幾條、一條都沒開＝null；'all'＝每一塊每一條、數字整塊帶到；false＝null；plant 與各塊的 ui 不進快照）。
+//   各線加規則時：在這個函式裡自己那一塊加檢查（規則名的白名單、數字的形狀與範圍、畫面字長），不要另外開一個頂層鍵。
+// ================================================================================================
+const V9_TOP = ['on', 'duel', 'tal', 'plant'];
+export function v9Problems(C, E) {
+  const bad = [];
+  const ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
+  const V = C.v9;
+  if (V == null) return bad;
+  if (!ok(V && typeof V === 'object' && !Array.isArray(V), 'v9 要是物件')) return bad;
+  const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const NS = (E && Array.isArray(E.V9_NS) && E.V9_NS.length ? E.V9_NS : ['duel', 'tal']);
+  ok(NS.every(k => V9_TOP.includes(k)) && !NS.includes('on') && !NS.includes('plant'), 'engine V9_NS（' + NS.join(' ') + '）要是 C.v9 的規則類那幾塊（duel／tal）');
+  for (const k of Object.keys(V)) ok(V9_TOP.includes(k), 'v9：不認得的鍵 ' + k + '（只准 ' + V9_TOP.join(' ') + '）');
+  for (const k of V9_TOP) ok(V[k] !== undefined, 'v9.' + k + '：沒有這個鍵（還沒有規則的那一塊也要留著骨架）');
+  ok(typeof V.on === 'boolean', 'v9.on 要是布林');
+  for (const ns of NS) {
+    const B = V[ns];
+    if (B === undefined || !ok(obj(B), 'v9.' + ns + ' 要是物件')) continue;
+    if (ok(obj(B.rules), 'v9.' + ns + '.rules 要是物件（{規則名: 布林}；還沒有規則＝{}）')) {
+      const seen = {};
+      for (const [k, v] of Object.entries(B.rules)) {
+        ok(typeof v === 'boolean', 'v9.' + ns + '.rules.' + k + ' 要是布林');
+        ok(/^[A-Za-z][A-Za-z0-9]*$/.test(k), 'v9.' + ns + '.rules：規則名「' + k + '」只准英數字、字母開頭（清單寫成 ' + ns + '.規則，不能有「.」）');
+        const low = k.toLowerCase();
+        ok(!seen[low], 'v9.' + ns + '.rules：' + k + ' 跟 ' + seen[low] + ' 只差大小寫（網址與 sim 不分大小寫）');
+        seen[low] = seen[low] || k;
+      }
+    }
+    for (const [k, v] of Object.entries(B)) if (k !== 'rules' && k !== 'ui') ok(v !== undefined && typeof v !== 'function', 'v9.' + ns + '.' + k + '：數字要進快照（JSON），不能是 undefined 或函式');
+    if (B.ui !== undefined) ok(obj(B.ui), 'v9.' + ns + '.ui 要是物件（那一塊的畫面字；不進快照）');
+  }
+  if (V.plant !== undefined && ok(obj(V.plant), 'v9.plant 要是物件')) ok(typeof V.plant.on === 'boolean', 'v9.plant.on 要是布林');
+  if (E && typeof E.v9Of === 'function') {
+    const J = x => JSON.stringify(x), rulesOf = (S, ns) => (S && S[ns] && S[ns].rules ? Object.keys(S[ns].rules) : []);
+    const OFF = Object.assign({}, C, { v9: Object.assign({}, V, { on: false }) }), ON = Object.assign({}, C, { v9: Object.assign({}, V, { on: true }) });
+    const keysOf = ns => (obj(V[ns]) && obj(V[ns].rules) ? Object.keys(V[ns].rules) : []);
+    const got = E.v9Of(ON), all = E.v9Of(ON, { v9: 'all' }), anyOn = NS.some(ns => keysOf(ns).some(k => V[ns].rules[k] === true)), any = NS.some(ns => keysOf(ns).length > 0);
+    ok(E.v9Of(OFF) === null && E.v9Of(OFF, { v9: 'all' }) === null, 'engine v9Of：總開關關掉＝null（o.v9 也開不了）');
+    ok(anyOn ? !!got && NS.every(ns => J(rulesOf(got, ns)) === J(keysOf(ns).filter(k => V[ns].rules[k] === true))) : got === null, 'engine v9Of：沒指定＝各塊 rules 開著的那幾條（一條都沒開＝null）');
+    ok(any ? !!all && NS.every(ns => J(rulesOf(all, ns)) === J(keysOf(ns)) && (!keysOf(ns).length || Object.keys(V[ns]).every(k => k === 'rules' || k === 'ui' || J(all[ns][k]) === J(V[ns][k])))) : all === null,
+      "engine v9Of：'all'＝每一塊每一條都在、那一塊的數字都帶到（一條規則都沒有＝null）");
+    ok(E.v9Of(ON, { v9: false }) === null && E.v9Of(ON, { v9: '0' }) === null, "engine v9Of：false／'0'＝null");
+    ok(!got || !('plant' in got), 'engine v9Of：plant（畫面類）不進快照');
+    ok(!all || !('plant' in all), "engine v9Of：'all' 也不帶 plant");
+    ok(!all || NS.every(ns => !all[ns] || !('ui' in all[ns])), 'engine v9Of：各塊的 ui（畫面字）不進快照');
+  } else bad.push('engine 沒有 v9Of（v9 底座）');
   return bad;
 }
 
