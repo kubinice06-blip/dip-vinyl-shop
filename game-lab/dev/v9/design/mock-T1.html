@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>T1 選邊站：樂歷頁天賦板示意圖</title>
+<!--
+  v9 設計輪 T1「選邊站」的靜態示意圖。只給人看版面，不接遊戲、不讀存檔。
+  ?state=1..4　單一狀態，手機框填滿視窗（可加 &w=375&h=548 指定大小）
+  不帶參數　　　四個狀態並排（375×548）
+  狀態：1＝Lv2 第一次進來　2＝Lv5 點開二選一　3＝Lv10 點開招牌　4＝Lv12 一條線點滿
+  字型：遊戲本體用 Noto Sans TC／Space Mono；這一頁不連外，沒有就退到系統字。
+-->
+<style>
+:root{
+  --ink:#111; --gray:#888; --gray2:#666; --line:#ddd; --red:#c11628; --win:#2e7d52; --cream:#fffbe9;
+  --mono:'Space Mono','Noto Sans TC','DejaVu Sans Mono',ui-monospace,monospace;
+  --zh:'Noto Sans TC','PingFang TC','Microsoft JhengHei','WenQuanYi Zen Hei',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:var(--zh);-webkit-text-size-adjust:100%}
+.wall{display:flex;flex-wrap:wrap;gap:28px;padding:24px;background:#f1f1f1;min-height:100vh}
+.wall figure{margin:0}
+.wall figcaption{font-size:12px;color:var(--gray2);margin-bottom:6px}
+.wall .ph{outline:1px solid var(--ink)}
+
+.ph{position:relative;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.top{height:32px;flex:none;display:flex;align-items:center;border-bottom:1px solid var(--ink);padding:0 12px;font-size:13px}
+.top span{width:56px}
+.top b{flex:1;text-align:center;margin-right:56px;letter-spacing:.12em}
+.tabs{height:36px;flex:none;display:flex;border-bottom:1px solid var(--line)}
+.tabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gray)}
+.tabs .on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+
+.body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.body-in{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.head{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px 4px}
+.lv{font-family:var(--mono);font-weight:700;font-size:20px;line-height:1}
+.bar{flex:1;min-width:0}
+.bar i{display:block;height:6px;border:1px solid var(--ink)}
+.bar i b{display:block;height:100%;background:var(--ink)}
+.bar small{display:block;margin-top:2px;font-family:var(--mono);font-size:10px;color:var(--gray2)}
+.pts{flex:none;font-size:12px;border:1px solid var(--ink);padding:5px 9px;white-space:nowrap}
+.pts.has{background:var(--ink);color:#fff;font-weight:700}
+.hint{flex:none;margin:2px 12px 0;padding:5px 8px;background:var(--cream);border:1px solid var(--line);font-size:12px;line-height:1.35}
+
+.board{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:6px 12px 0}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.r-h{flex:none}
+.r-1{flex:1 1 44px;max-height:54px}
+.r-2,.r-4{flex:1.7 1 74px;max-height:92px}
+.band{flex:1.9 1 88px;max-height:108px;display:flex;flex-direction:column}
+
+.lh{display:flex;align-items:baseline;gap:4px;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.lh b{font-size:14px;white-space:nowrap}
+.lh small{font-size:10px;color:var(--gray2);flex:1;min-width:0;white-space:nowrap}
+.lh em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--gray2);white-space:nowrap}
+.ph.narrow .lh{gap:3px} .ph.narrow .lh b{font-size:13px}
+
+/* 一格：共用 */
+.nd{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:1px solid var(--ink);background:#fff;min-width:0;min-height:44px}
+.nd::before{content:'';position:absolute;left:50%;top:-9px;height:8px;border-left:1px solid var(--ink)}
+.r-1 .nd::before{display:none}
+.nd .nm{font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
+.nd .ct{font-family:var(--mono);font-size:10px;color:var(--gray2);line-height:1.2;margin-top:2px;white-space:nowrap}
+.nd.can{border-width:2px}
+.nd.got{background:var(--ink);color:#fff}
+.nd.got .ct{color:#fff;opacity:.75}
+.nd.lock{border:1px dashed #bbb;color:var(--gray);background:#fafafa}
+.nd.lock::before{border-left-color:#ccc}
+.nd.lock .ct{color:#aaa}
+.nd.sel{outline:3px solid var(--ink);outline-offset:2px;z-index:6}
+
+/* 二選一：一個框、兩半、中間一個「或」 */
+.pair{align-items:stretch;justify-content:flex-start;padding:0}
+.pair .cap{position:absolute;left:6px;top:-7px;background:#fff;padding:0 4px;font-size:10px;line-height:13px;color:var(--ink);white-space:nowrap;z-index:1}
+.pair.lock .cap{color:#aaa;background:#fafafa}
+.pair .opt{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:0;font-size:14px;font-weight:700;white-space:nowrap}
+.pair .opt i{font-style:normal;width:11px;height:11px;border:1px solid currentColor;border-radius:50%;flex:none;position:relative}
+.pair .opt.on{background:var(--ink);color:#fff}
+.pair .opt.on i::after{content:'';position:absolute;inset:2px;border-radius:50%;background:currentColor}
+.pair .opt.off{color:#999;font-weight:400}
+.pair .or{position:relative;height:0;border-top:1px dashed var(--ink);flex:none}
+.pair.lock .or{border-top-color:#ccc}
+.pair .or span{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;border:1px solid var(--ink);
+  background:#fff;color:var(--ink);font-size:10px;line-height:14px;text-align:center;font-weight:400}
+.pair.lock .or span{border-color:#ccc;color:#aaa}
+.pair.got{background:#fff;color:var(--ink)}
+
+/* 招牌：一條橫桿，掛著的那塊有兩條繩子吊在桿上 */
+.band-cap{flex:none;display:flex;align-items:baseline;gap:6px;font-size:11px;line-height:14px}
+.band-cap b{font-size:12px;background:var(--ink);color:#fff;padding:0 6px}
+.band-cap span{color:var(--gray2)}
+.rail{flex:none;height:3px;background:var(--ink);margin:3px -4px 0}
+.signs{flex:1;min-height:0;padding-top:9px}
+.sg{padding:3px 2px}
+.sg::before{display:none}
+.sg .nm{font-size:14px}
+.sg .pm{font-size:10.5px;line-height:1.3;white-space:nowrap}
+.sg .pm.p{color:var(--win)} .sg .pm.m{color:var(--red)}
+.sg .tag{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:10px;line-height:13px;padding:0 6px;background:#fff;color:var(--ink);border:1px solid var(--ink);white-space:nowrap;z-index:1}
+.sg.hung{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sg.hung .pm{color:#fff}
+.sg.hung::before,.sg.hung::after{content:'';display:block;position:absolute;top:-10px;height:9px;border-left:2px solid var(--ink)}
+.sg.hung::before{left:16px} .sg.hung::after{right:16px}
+.sg.kept .tag{color:var(--gray2);border-color:#999}
+.sg.lock .pm{color:#aaa}
+
+/* 高的螢幕才有：下一趟帶著什麼（矮的螢幕放不下就不出現，招牌那一行已經寫了現在掛哪塊） */
+.next{display:none;flex:none;margin:10px 12px 0;padding:6px 8px;border:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--gray2)}
+.next b{color:var(--ink)}
+.ph.tall .next{display:block}
+.foot{flex:none;display:flex;gap:6px;padding:8px 12px 10px;margin-top:auto}
+.foot .plea{flex:1;min-height:44px;border:1px dashed #bbb;background:#fafafa;color:var(--gray);display:flex;flex-direction:column;justify-content:center;padding:0 8px;font-size:12px;line-height:1.3}
+.foot .plea small{font-family:var(--mono);font-size:10px;color:#aaa}
+.foot .btn{flex:none;min-width:92px;min-height:44px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px}
+
+/* 點一格跳出來的說明卡 */
+.veil{position:absolute;inset:0;background:rgba(255,255,255,.5);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:2px solid var(--ink);padding:8px 12px 12px}
+.sheet .sh{display:flex;align-items:center;min-height:28px}
+.sheet .sh small{flex:1;font-size:11px;color:var(--gray2)}
+.sheet .sh .x{width:44px;height:36px;margin:-6px -12px 0 0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.sheet h3{margin:0 0 4px;font-size:19px;line-height:1.2}
+.sheet p{margin:0 0 4px;font-size:14px;line-height:1.45}
+.sheet p.nt{font-size:12px;color:var(--gray2)}
+.sheet .pmrow{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.45;margin-bottom:3px}
+.sheet .pmrow b{flex:none;font-size:11px;line-height:18px;padding:0 6px;color:#fff}
+.sheet .pmrow.p b{background:var(--win)} .sheet .pmrow.m b{background:var(--red)}
+.sheet .go{margin-top:8px;display:flex;gap:6px}
+.sheet .go .b{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;border:1px solid var(--ink)}
+.sheet .go .b.k{background:var(--ink);color:#fff}
+.sheet .go .b.q{flex:none;width:92px;font-weight:400}
+.sheet .two{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);align-items:stretch;margin-top:2px}
+.sheet .two .mid{display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gray2)}
+.sheet .side{border:1px solid var(--ink);padding:7px 8px 8px;display:flex;flex-direction:column}
+.sheet .side.on{border-width:2px}
+.sheet .side h4{margin:0 0 3px;font-size:16px;display:flex;align-items:center;gap:6px}
+.sheet .side h4 em{font-style:normal;font-size:10px;font-weight:400;background:var(--ink);color:#fff;padding:0 5px;line-height:15px}
+.sheet .side p{font-size:13px;line-height:1.4;flex:1}
+.sheet .side .b{margin-top:6px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:1px solid var(--ink)}
+.sheet .side.on .b{background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  // 板子的內容（三條線 × 四層）。這裡的字就是設計案 T1.md 第 2 節那張表。
+  var LINES = [
+    { id: 'ace', name: '壓箱寶', sub: '靠王牌',
+      n1: { id: 'drop', name: '落針', text: '王牌發動那一手剋中他，王牌馬上翻面。', note: '翻面＝再發動一次，或下一手剋中多扣 2，看你帶哪一張王牌。' },
+      p2: { id: 'ace2', a: { name: '熱機', text: '每場第 1 手就發動王牌，下一手剋中多扣 2。' }, b: { name: '留一手', text: '這場沒發動王牌就打贏，下一場王牌多一次。' } },
+      sg: { id: 'solo', name: '一張打天下', plus: '王牌每場發動兩次。', minus: '配件最多帶兩件。', sp: '王牌每場兩次', sm: '配件剩兩件' },
+      p4: { id: 'ace4', a: { name: '雙唱盤', text: '這一派兩張王牌都帶，發動時挑一張。' }, b: { name: '大場面', text: '對菁英和傳說藏家，王牌多一次。' } } },
+    { id: 'ear', name: '好耳朵', sub: '靠看穿',
+      n1: { id: 'listen', name: '試聽', text: '每場第 1 手，直接告訴你他是不是唬人。', note: '提示旁邊會多一顆小章：「真話」或「唬人」。' },
+      p2: { id: 'ear2', a: { name: '不上當', text: '他唬人、你這一手沒被扣，就算看穿。' }, b: { name: '罰得重', text: '看穿他那一手，他多扣 2。' } },
+      sg: { id: 'wait', name: '等他露餡', plus: '看穿那一手，扣他的加倍。', minus: '平常剋中少扣 1。', sp: '看穿扣他加倍', sm: '剋中少扣 1' },
+      p4: { id: 'ear4', a: { name: '看星數', text: '他亮著的封套多寫幾星。' }, b: { name: '趁熱', text: '看穿之後下一手，他只能照實說。' } } },
+    { id: 'biz', name: '生意經', sub: '靠錢與貨',
+      n1: { id: 'cash', name: '預支', text: '開局多帶 $1,500。', note: '開局的錢從 $1,000 變成 $2,500。' },
+      p2: { id: 'biz2', a: { name: '換一批', text: '每輪一次，櫃檯的配件整排換一批。' }, b: { name: '滾利息', text: '打贏一位，身上每 $1,000 多拿 $100，最多 $500。' } },
+      sg: { id: 'whale', name: '大戶', plus: '配件可以帶四件。', minus: '這一趟老闆不幫你說情。', sp: '配件帶四件', sm: '沒有說情' },
+      p4: { id: 'biz4', a: { name: '多帶一張', text: '手上多一張可以挑。' }, b: { name: '帶兩件', text: '開局從上一趟的配件挑兩件帶走。' } } }
+  ];
+  var COST = { n1: 1, p2: 1, sg: 2, p4: 3 };
+  var PRE = { n1: null, p2: 'n1', sg: 'p2', p4: 'sg' };
+  var TIER = { n1: '第一格', p2: '二選一', sg: '招牌', p4: '二選一' };
+
+  // 四個狀態。got＝點了哪些格（二選一記開哪一邊 'a'／'b'）；hung＝掛著的招牌；sheet＝點開哪一格
+  var STATES = {
+    1: { cap: '狀態 1｜Lv2，第一次進來，有 1 點', lv: 2, xp: [100, 250], got: {}, hung: null, best: {},
+         hint: '先挑一條線起頭。點任何一格看說明，之後隨時可以換。' },
+    2: { cap: '狀態 2｜Lv5，點開「二選一」那一格', lv: 5, xp: [960, 1350], got: { drop: 1, listen: 1, ear2: 'b' }, hung: null, best: {},
+         sheet: { line: 1, tier: 'p2' } },
+    3: { cap: '狀態 3｜Lv10，點開一塊收著的招牌', lv: 10, xp: [4620, 5500],
+         got: { drop: 1, ace2: 'b', solo: 1, listen: 1, ear2: 'b', wait: 1 }, hung: 'wait', best: { solo: 14, wait: 19 },
+         sheet: { line: 0, tier: 'sg' } },
+    4: { cap: '狀態 4｜Lv12，一條線點滿、另一條點到招牌', lv: 12, xp: [6700, 7500],
+         got: { drop: 1, ace2: 'a', solo: 1, ace4: 'b', cash: 1, biz2: 'b', whale: 1 }, hung: 'solo', best: { solo: 22, whale: 17 } }
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function spentOf(S) { var n = 0; LINES.forEach(function (L) { ['n1', 'p2', 'sg', 'p4'].forEach(function (t) { if (S.got[L[t].id]) n += COST[t]; }); }); return n; }
+  function lineSpent(S, L) { var n = 0; ['n1', 'p2', 'sg', 'p4'].forEach(function (t) { if (S.got[L[t].id]) n += COST[t]; }); return n; }
+  // 一格現在是哪一種：got 點了｜can 點得起｜short 上一格點了但點數不夠｜lock 上一格還沒點
+  function stOf(S, L, t, left) {
+    if (S.got[L[t].id]) return 'got';
+    if (PRE[t] && !S.got[L[PRE[t]].id]) return 'lock';
+    return left >= COST[t] ? 'can' : 'short';
+  }
+  function ctText(st, t, left) { return st === 'lock' ? COST[t] + ' 點' : st === 'short' ? '差 ' + (COST[t] - left) + ' 點' : COST[t] + ' 點'; }
+
+  function nodeHtml(S, L, li, left) {
+    var st = stOf(S, L, 'n1', left), sel = S.sheet && S.sheet.line === li && S.sheet.tier === 'n1';
+    return '<div class="nd ' + st + (sel ? ' sel' : '') + '"><span class="nm">' + esc(L.n1.name) + '</span>' +
+      (st === 'got' ? '' : '<span class="ct">' + ctText(st, 'n1', left) + '</span>') + '</div>';
+  }
+  function pairHtml(S, L, li, t, left) {
+    var P = L[t], st = stOf(S, L, t, left), side = S.got[P.id], sel = S.sheet && S.sheet.line === li && S.sheet.tier === t;
+    function opt(k) { var c = st === 'got' ? (side === k ? ' on' : ' off') : ''; return '<div class="opt' + c + '"><i></i>' + esc(P[k].name) + '</div>'; }
+    return '<div class="nd pair ' + st + (st === 'can' ? ' can' : '') + (sel ? ' sel' : '') + '"><span class="cap">二選一' + (st === 'got' ? '' : '・' + ctText(st, t, left)) + '</span>' +
+      opt('a') + '<div class="or"><span>或</span></div>' + opt('b') + '</div>';
+  }
+  function signHtml(S, L, li, left) {
+    var G = L.sg, st = stOf(S, L, 'sg', left), hung = S.hung === G.id, sel = S.sheet && S.sheet.line === li && S.sheet.tier === 'sg';
+    var cls = st === 'got' ? (hung ? 'hung' : 'kept') : st;
+    var tag = st === 'got' ? '<span class="tag">' + (hung ? '掛著' : '收著') + '</span>' : '';
+    return '<div class="nd sg ' + cls + (sel ? ' sel' : '') + '">' + tag + '<span class="nm">' + esc(G.name) + '</span>' +
+      '<span class="pm p">＋' + esc(G.sp) + '</span><span class="pm m">－' + esc(G.sm) + '</span>' +
+      (st === 'got' ? '' : '<span class="ct">' + ctText(st, 'sg', left) + '</span>') + '</div>';
+  }
+
+  function sheetHtml(S, left) {
+    if (!S.sheet) return '';
+    var L = LINES[S.sheet.line], t = S.sheet.tier, st = stOf(S, L, t, left), h = '';
+    var head = function (extra) { return '<div class="sh"><small>' + esc(L.name) + '・' + TIER[t] + (extra || '') + '</small><span class="x" aria-label="關掉">✕</span></div>'; };
+    if (t === 'n1') {
+      h = head('') + '<h3>' + esc(L.n1.name) + '</h3><p>' + esc(L.n1.text) + '</p><p class="nt">' + esc(L.n1.note) + '</p>' +
+        '<div class="go">' + (st === 'got' ? '<div class="b">退掉這一格（拿回 1 點）</div>' : '<div class="b k">點這一格　1 點</div>') + '</div>';
+    } else if (t === 'sg') {
+      var G = L.sg, hung = S.hung === G.id, other = null;
+      LINES.forEach(function (X) { if (S.hung === X.sg.id && X.sg.id !== G.id) other = X.sg.name; });
+      h = head('　一趟只能掛一塊') + '<h3>' + esc(G.name) + '</h3>' +
+        '<div class="pmrow p"><b>好處</b><span>' + esc(G.plus) + '</span></div>' +
+        '<div class="pmrow m"><b>代價</b><span>' + esc(G.minus) + '</span></div>' +
+        '<p class="nt">' + (S.best[G.id] ? '掛著它最遠走到：第 ' + S.best[G.id] + ' 位。' : '還沒掛著它打過。') + '下一趟開局生效。</p>' +
+        '<div class="go">' + (st !== 'got' ? '<div class="b k">買這塊招牌　2 點</div>'
+          : hung ? '<div class="b">拿下來（這一趟不掛招牌）</div>'
+          : '<div class="b k">掛這塊' + (other ? '（換下「' + esc(other) + '」）' : '') + '</div>') + '</div>';
+    } else {
+      var P = L[t], side = S.got[P.id];
+      var card = function (k) {
+        var on = side === k;
+        return '<div class="side' + (on ? ' on' : '') + '"><h4>' + esc(P[k].name) + (on ? '<em>開著</em>' : '') + '</h4><p>' + esc(P[k].text) + '</p>' +
+          '<div class="b">' + (st !== 'got' ? '買這一格，開這邊' : on ? '現在開這邊' : '改開這邊') + '</div></div>';
+      };
+      h = head(st === 'got' ? '　兩邊只能開一邊，隨時可以換' : '　買這一格 ' + COST[t] + ' 點，兩邊只能開一邊') +
+        '<div class="two">' + card('a') + '<div class="mid">或</div>' + card('b') + '</div>';
+    }
+    return '<div class="veil"></div><div class="sheet">' + h + '</div>';
+  }
+
+  function phone(S, w, h) {
+    var left = (S.lv - 1) - spentOf(S), pct = Math.round(100 * (S.xp[0] - 0) / S.xp[1]);
+    var hd = '', r1 = '', r2 = '', sg = '', r4 = '';
+    LINES.forEach(function (L, li) {
+      hd += '<div class="lh"><b>' + esc(L.name) + '</b><small>' + esc(L.sub) + '</small><em>' + lineSpent(S, L) + '/7</em></div>';
+      r1 += nodeHtml(S, L, li, left); r2 += pairHtml(S, L, li, 'p2', left); sg += signHtml(S, L, li, left); r4 += pairHtml(S, L, li, 'p4', left);
+    });
+    var hungName = '不掛招牌'; LINES.forEach(function (L) { if (S.hung === L.sg.id) hungName = '掛著「' + L.sg.name + '」'; });
+    var on = []; LINES.forEach(function (L) {
+      if (S.got[L.n1.id]) on.push(L.n1.name);
+      ['p2', 'p4'].forEach(function (t) { var k = S.got[L[t].id]; if (k) on.push(L[t][k].name); });
+    });
+    var next = '<div class="next">下一趟帶著：' + (on.length ? '<b>' + on.map(esc).join('、') + '</b>' : '還沒點任何一格') + '。' +
+      (S.hung ? '招牌：<b>' + esc(hungName.replace('掛著', '')) + '</b>。' : '') + '</div>';
+    return '<div class="ph' + (h >= 620 ? ' tall' : '') + (w < 370 ? ' narrow' : '') + '" style="width:' + w + 'px;height:' + h + 'px">' +
+      '<div class="top"><span>‹ 返回</span><b>樂歷</b></div>' +
+      '<div class="tabs"><span class="on">天賦</span><span>階梯與熟練度</span></div>' +
+      '<div class="body"><div class="body-in"><div class="head"><span class="lv">Lv' + S.lv + '</span><div class="bar"><i><b style="width:' + pct + '%"></b></i><small>' + fmt(S.xp[0]) + '／' + fmt(S.xp[1]) + '</small></div>' +
+        '<span class="pts' + (left > 0 ? ' has' : '') + '">' + (left > 0 ? '還有 ' + left + ' 點' : '點數用完了') + '</span></div>' +
+      (S.hint ? '<div class="hint">' + esc(S.hint) + '</div>' : '') +
+      '<div class="board">' +
+        '<div class="row r-h">' + hd + '</div>' +
+        '<div class="row r-1">' + r1 + '</div>' +
+        '<div class="row r-2">' + r2 + '</div>' +
+        '<div class="band"><div class="band-cap"><b>招牌</b><span>一趟只能掛一塊。現在：' + esc(hungName) + '</span></div><div class="rail"></div><div class="row signs">' + sg + '</div></div>' +
+        '<div class="row r-4">' + r4 + '</div>' +
+      '</div>' +
+      next + '<div class="foot"><div class="plea"><span>備用說情</span><small>15 點・Lv20</small></div><div class="btn">全部重配</div></div></div></div>' +
+      sheetHtml(S, left) + '</div>';
+  }
+
+  // 說明卡開著的時候，被點的那一格要整格看得到：蓋到了就把板子往上滑
+  function slide() {
+    Array.prototype.forEach.call(document.querySelectorAll('.ph'), function (ph) {
+      var sel = ph.querySelector('.nd.sel'), sh = ph.querySelector('.sheet'), inn = ph.querySelector('.body-in');
+      if (!sel || !sh || !inn) return;
+      var d = Math.ceil(sel.getBoundingClientRect().bottom + 12 - sh.getBoundingClientRect().top);
+      if (d > 0) inn.style.top = -d + 'px';
+    });
+  }
+  var q = new URLSearchParams(location.search), root = document.getElementById('root');
+  var one = parseInt(q.get('state'), 10);
+  if (STATES[one]) {
+    var w = parseInt(q.get('w'), 10) || window.innerWidth, h = parseInt(q.get('h'), 10) || window.innerHeight;
+    root.innerHTML = phone(STATES[one], w, h);
+  } else {
+    root.className = 'wall';
+    root.innerHTML = [1, 2, 3, 4].map(function (k) { return '<figure><figcaption>' + esc(STATES[k].cap) + '</figcaption>' + phone(STATES[k], 375, 548) + '</figure>'; }).join('');
+  }
+  slide();
+})();
+</script>
+</body>
+</html>

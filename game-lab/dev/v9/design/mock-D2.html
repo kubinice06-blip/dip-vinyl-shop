@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>D2「看得見」對決畫面示意 | 品味對決 v9 設計輪</title>
+<!--
+  game-lab/dev/v9/design/mock-D2.html：設計案 D2 的靜態示意（不引用遊戲的 js／css，樣式全部在這一檔）。
+  例子＝店主 12-13 截圖一那一手：第 3 位二手店老闆、第 1 手；他手上 冷門／硬蕊／蓋著；提示「今天不考音樂課本。」；
+        你手上 硬蕊 5（近全新）、冷門 5、經典 2、經典 4、經典 5＋王牌；你 6/14（品味 1、一件配件），他 13/13（品味 2、底氣 1）。
+  用法：?state=1 這一手剛開始｜2 打開一張牌（硬蕊 5）｜3 揭曉停住｜4 換一張看看（經典 5）｜5 接下來第 2 手（示意：明指、上一手留在牌桌上）；不帶參數＝寬螢幕排成一排手機框、窄螢幕＝狀態 1 加切換鈕。
+  封面：認得出來的三張（The Eminem Show、Tauhid、'77 Live）用遊戲同一個封面網址；認不出來的用別張或色塊代替（只是示意，星數照截圖）。圖抓不到就是色塊。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111; --gray:#777; --line:#ddd; --gold:#b8860b; --gold-ink:#8a6508;
+  --c:#1f5fae; --o:#6a3fa0; --h:#c11628;          /* 實心色只代表屬性：經典／冷門／硬蕊 */
+  --good:#2e7d52; --good2:#49a373;                 /* 斜紋綠＝會扣他 */
+  --bad:#e0451f; --bad2:#f47a4d;                   /* 斜紋橘紅＝會扣你 */
+  --mono:'Space Mono','Noto Sans TC','PingFang TC','Heiti TC',monospace;
+  --zh:'Noto Sans TC','PingFang TC','Heiti TC','Microsoft JhengHei',sans-serif;
+  /* 版面預算：390×664（base）。其餘三個尺寸在下面的 media query 蓋掉。 */
+  --stage:120px; --erow:43px; --g1:4px; --hint:40px; --g:6px; --you:30px; --hand:130px; --hc:108px;
+  --sink:16px; --btn:44px; --col:72px; --S:220px; --rv:176px; --fh:15px; --pad:12px;
+}
+@media (max-height:599px){ :root{ --stage:79.5px; --erow:37px; --hint:34px; --g:4px; --you:26px; --hand:110px; --hc:92px; --sink:18px; --btn:44px; --col:66px; --S:187px; --rv:145px; --fh:13px; } }
+@media (max-width:374px){ :root{ --stage:111px; --erow:41px; --hint:38px; --you:30px; --hand:118px; --hc:98px; --sink:16px; --btn:46px; --col:62px; --S:216px; --rv:162px; --fh:14px; } }
+@media (min-width:420px) and (min-height:860px){ :root{ --stage:297px; --erow:51px; --hint:46px; --g:8px; --hand:144px; --hc:120px; --sink:0px; --btn:48px; --col:76px; --S:260px; --rv:196px; --fh:16px; } }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--zh);color:var(--ink);background:#fff;font-size:13px;line-height:1.3;letter-spacing:.03em;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+b{font-weight:700}
+.ac{color:var(--c)} .ao{color:var(--o)} .ah{color:var(--h)}
+.bc{background:var(--c)} .bo{background:var(--o)} .bh{background:var(--h)}
+
+/* ---------- 外框 ---------- */
+.phone{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.topbar{flex:none;height:32px;display:flex;align-items:center;padding:0 0 0 12px;border-bottom:1px solid var(--ink);font-weight:700;font-size:13px;letter-spacing:.12em;white-space:nowrap}
+.topbar .sub{font-weight:400;color:var(--gray);margin-left:6px;font-size:12px;letter-spacing:.06em}
+.topbar .sp{flex:1}
+.topbar .lnk{width:40px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.topbar .lnk.rec{width:auto;padding:0 6px;font-size:12px;letter-spacing:.06em}
+body:not([data-state="3"]) .topbar .rec{display:none}
+
+/* ---------- 舞台橫條（示意；像素店照舊，這裡只畫個樣子） ---------- */
+.stage{flex:none;height:var(--stage);position:relative;overflow:hidden;border-bottom:1px solid var(--ink);
+  background:repeating-linear-gradient(90deg,#6b4526 0 2px,#7d5330 2px 26px,#74492a 26px 28px,#855a36 28px 52px)}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(#3b2413,#3b2413) 4% 0/22% 100% no-repeat,linear-gradient(#c99a57,#c99a57) 36% 0/20% 100% no-repeat,linear-gradient(#c99a57,#c99a57) 62% 0/20% 100% no-repeat;opacity:.9}
+.fig{position:absolute;bottom:8px;width:44px;height:58px}
+.fig i{position:absolute;display:block}
+.fig .hd{left:9px;top:8px;width:26px;height:20px;background:#e6b98f}
+.fig .hr{left:7px;top:2px;width:30px;height:10px}
+.fig .bd{left:5px;top:28px;width:34px;height:20px}
+.fig .lg{left:9px;top:48px;width:26px;height:10px;background:#222}
+.fig.g{left:24%} .fig.g .hr{background:#b9b3a8;height:6px;top:6px} .fig.g .bd{background:#b8932e}
+.fig.b{left:calc(50% - 22px);bottom:18px} .fig.b .hr{background:#8e8e8e} .fig.b .bd{background:#2f7d57}
+.fig.y{left:66%} .fig.y .hd{background:#7a4a2b} .fig.y .hr{background:#9a9a9a} .fig.y .bd{background:#6a3fa0}
+.desk{position:absolute;left:calc(50% - 44px);bottom:6px;width:88px;height:26px;background:#3a2414;border-top:5px solid #1b1b1b}
+.plant{position:absolute;right:16px;top:26%;width:18px;height:26px}
+.plant::before{content:"";position:absolute;left:1px;top:0;width:16px;height:14px;background:#2f8f4a;box-shadow:-4px 4px 0 #2f8f4a,4px 4px 0 #2f8f4a}
+.plant::after{content:"";position:absolute;left:4px;bottom:0;width:10px;height:10px;background:#b5562d}
+.youtag{position:absolute;left:calc(66% + 8px);bottom:70px;background:#111;color:#fff;font-size:12px;font-weight:700;padding:1px 6px}
+@media (max-height:599px){ .fig{transform:scale(.8);transform-origin:50% 100%} .youtag{display:none} .desk{height:20px} }
+
+/* ---------- 對決面板 ---------- */
+.panel{flex:1 1 auto;min-height:0;position:relative;display:flex;flex-direction:column;padding:0 var(--pad)}
+.erow{flex:none;height:var(--erow);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:3px}
+.erow .l1{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.erow .nm{font-size:15px;font-weight:700;letter-spacing:.1em}
+.erow .pile{display:inline-flex;gap:2px;align-self:center}
+.erow .pile i{width:3px;height:12px;background:#111}
+.erow .pl{font-size:12px;color:var(--gray)}
+.hpn{margin-left:auto;font-size:12px;color:var(--gray)}
+.hpn b{font-family:var(--mono);font-size:15px;color:var(--ink);letter-spacing:.02em;margin-left:4px}
+.fore{display:none;font-family:var(--mono);font-size:13px;font-weight:700;margin-left:6px;padding:0 4px;color:#fff}
+.fore.g{background:var(--good)} .fore.r{background:var(--bad)}
+.bar{position:relative;height:8px;background:#eee;margin-top:3px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#111}
+.bar u{position:absolute;top:-2px;bottom:-2px;display:none}
+.bar u.g{background:repeating-linear-gradient(135deg,var(--good) 0 4px,var(--good2) 4px 8px);outline:2px solid #fff}
+.bar u.r{background:repeating-linear-gradient(135deg,var(--bad) 0 4px,var(--bad2) 4px 8px);outline:2px solid #fff}
+.bar s{position:absolute;top:0;bottom:0;background:#e7a3ad;display:none}
+
+/* 提示：他說的話。左邊黑籤伸出一條線，連到他在講的那張（或蓋著那張的某一色） */
+.hint{flex:none;height:var(--hint);margin-top:var(--g1);display:flex;align-items:stretch;gap:6px}
+.hint .say{flex:1;min-width:0;display:flex;border:2px solid var(--ink);background:#fff}
+.hint .lb{flex:none;width:42px;background:#111;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:.1em}
+.hint .tx{flex:1;min-width:0;display:flex;align-items:center;padding:0 8px;font-size:var(--fh);font-weight:700;letter-spacing:.04em;line-height:1.2}
+.hint .tri{flex:none;width:var(--hint);border:1px solid #bbb;display:flex;align-items:center;justify-content:center}
+.hint .tri svg{width:30px;height:28px}
+
+/* 牌桌：左＝他手上三張（直排）｜中＝對照線｜右＝你這張 */
+.arena{flex:1 1 auto;min-height:0;margin-top:var(--g);display:grid;grid-template-columns:var(--col) minmax(40px,1fr) var(--S);column-gap:6px;position:relative}
+.stack,.lanes{display:flex;flex-direction:column;gap:6px;min-height:0}
+.stack>*,.lanes>*{flex:1 1 0;min-height:0}
+.sl{position:relative;border:2px solid #111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;font-weight:700;letter-spacing:.1em;
+  background-image:radial-gradient(circle at 100% 0,rgba(0,0,0,.28) 0 42%,transparent 43%);transition:transform .18s,opacity .18s}
+.sl.c{background-color:var(--c)} .sl.o{background-color:var(--o)} .sl.h{background-color:var(--h)}
+.sl.q{background:#161616;justify-content:flex-start;align-items:stretch;padding:1px 3px 3px;gap:1px}
+.sl.q .qm{font-family:var(--mono);font-size:17px;line-height:19px;text-align:center;color:#f3ead0}
+.sl.q .st{flex:1 1 0;min-height:14px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;letter-spacing:.08em;position:relative}
+.sl.q .st.x{background:#333;color:#8d8d8d}
+.sl.q .st.x::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;background:var(--gold);transform:rotate(-9deg)}
+.tab{position:absolute;top:-2px;left:-2px;background:#111;color:#fff;font-size:12px;line-height:16px;padding:0 4px;font-weight:700;letter-spacing:0;z-index:2}
+.sl.fwd{transform:translateX(9px);box-shadow:0 0 0 3px var(--gold)}
+.sl.back{transform:translateX(-5px);opacity:.42}
+.sl.hit{box-shadow:0 0 0 3px var(--good)}
+.sl.dng{box-shadow:0 0 0 3px var(--bad)}
+
+/* 對照線：方向＝誰撞誰（跟揭曉的牌撞牌同一個方向）。斜紋綠往左＝你撞他；斜紋橘紅往右＝他撞你；兩條灰槓＝同色比星數 */
+.ln{position:relative;display:flex;align-items:center;justify-content:center}
+.ar{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ar::before{content:"";display:block;width:100%;height:26px}
+.ar.hit::before{clip-path:polygon(0 50%,34% 0,34% 26%,100% 26%,100% 74%,34% 74%,34% 100%);background:repeating-linear-gradient(135deg,var(--good) 0 5px,var(--good2) 5px 10px)}
+.ar.lose::before{clip-path:polygon(100% 50%,66% 0,66% 26%,0 26%,0 74%,66% 74%,66% 100%);background:repeating-linear-gradient(135deg,var(--bad) 0 5px,var(--bad2) 5px 10px)}
+.ar.eq::before{background:linear-gradient(#777,#777) center 5px/70% 6px no-repeat,linear-gradient(#777,#777) center 15px/70% 6px no-repeat}
+.ar em{font-style:normal;font-size:13px;font-weight:700;line-height:18px;padding:0 4px;background:#fff;border:2px solid;white-space:nowrap;font-family:var(--zh)}
+.ar.hit em{border-color:var(--good);color:var(--good)}
+.ar.lose em{border-color:var(--bad);color:var(--bad)}
+.ar.eq em{border-color:#777;color:#555}
+.ar em b{font-family:var(--mono);font-size:14px}
+.ln.q{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:22px 0 5px;gap:1px}
+.ln.q .mi{flex:1 1 0;min-height:14px;display:flex;align-items:center}
+.mi i{display:block;width:74%;height:12px;margin:0 auto}
+.mi.hit i{clip-path:polygon(0 50%,34% 0,34% 30%,100% 30%,100% 70%,34% 70%,34% 100%);background:var(--good)}
+.mi.lose i{clip-path:polygon(100% 50%,66% 0,66% 30%,0 30%,0 70%,66% 70%,66% 100%);background:var(--bad)}
+.mi.eq i{width:44%;background:linear-gradient(#777,#777) 0 1px/100% 3px no-repeat,linear-gradient(#777,#777) 0 8px/100% 3px no-repeat}
+.mi.x{opacity:.28}
+
+/* 右邊：你這張 */
+.slot{position:relative;min-height:0;display:flex;flex-direction:column}
+.empty{flex:1;border:2px dashed #bbb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#999;font-size:13px;font-weight:700;letter-spacing:.2em}
+.empty svg{width:58%;max-width:150px;height:auto;opacity:.55}
+.cv{background-color:#444;background-size:cover;background-position:center}
+.big{position:relative;width:var(--S);height:var(--S);border:3px solid #111;box-shadow:0 6px 0 rgba(0,0,0,.18);flex:none}
+.big .cv{position:absolute;inset:0}
+.chip{position:absolute;left:-2px;top:-2px;width:30px;text-align:center;font-weight:700;z-index:3;box-shadow:0 0 0 1px #fff}
+.chip span{display:block;color:#fff;font-size:12px;line-height:15px;letter-spacing:0}
+.chip b{display:block;background:#fff;color:#111;font-family:var(--mono);font-size:17px;line-height:19px}
+.big .chip{width:46px;left:-3px;top:-3px}
+.big .chip span{font-size:15px;line-height:21px}
+.big .chip b{font-size:28px;line-height:30px}
+.tag{position:absolute;left:0;bottom:0;background:#fff;color:#1c6b57;border:1px solid #1c6b57;font-size:12px;line-height:15px;padding:0 3px;font-weight:700;z-index:3}
+.big .tag{font-size:13px;line-height:18px;padding:0 5px;left:-3px;bottom:-3px;border-width:2px}
+.info{position:absolute;right:5px;bottom:5px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-family:var(--mono);font-size:13px;font-weight:700;line-height:24px;text-align:center;z-index:3}
+.youtab{left:auto;right:-2px}
+.btns{flex:none;height:var(--btn);margin-top:4px;display:flex;gap:5px}
+.ab{flex:none;min-width:44px;padding:0 3px;border:2px solid #bbb;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ab span{font-size:12px;font-weight:700}
+.ab b{font-family:var(--mono);font-size:15px}
+.ab.top{flex:1;border-color:#111;color:#fff;flex-direction:row;gap:6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28)}
+.ab.top.bc{background:var(--c)} .ab.top.bo{background:var(--o)} .ab.top.bh{background:var(--h)}
+.ab.top{white-space:nowrap}
+.ab.top span{font-size:16px;letter-spacing:.06em}
+.ab.top b{font-size:22px}
+.ab.top em{font-style:normal;margin-left:2px;background:#fff;color:#111;font-size:14px;font-weight:700;line-height:24px;padding:0 7px;letter-spacing:.1em}
+
+/* 第 2 手起：上一手那兩張縮小留在牌桌右邊（還沒選牌時）。中間是上一手的那條對照線 */
+.last{flex:1;border:2px dashed #bbb;position:relative;display:none;align-items:center;justify-content:center;gap:4px;padding-top:10px}
+.last .ltab{position:absolute;left:-2px;top:-2px;background:#777;color:#fff;font-size:12px;line-height:17px;padding:0 6px;font-weight:700}
+.lp{position:relative;width:calc((var(--S) - 52px) / 2);aspect-ratio:1;border:2px solid #111;flex:none}
+.lp .cv{position:absolute;inset:0}
+.lp.he{transform:rotate(-4deg)} .lp.he .cv{filter:brightness(.6) saturate(.7)}
+.lp .chip{width:28px}
+.lmid{flex:none;width:36px;text-align:center;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--good)}
+.lmid i{display:block;height:14px;margin-bottom:2px;clip-path:polygon(0 50%,38% 0,38% 28%,100% 28%,100% 72%,38% 72%,38% 100%);background:repeating-linear-gradient(135deg,var(--good) 0 4px,var(--good2) 4px 8px)}
+body[data-state="5"] .last{display:flex}
+body[data-state="5"] .empty{display:none}
+
+/* 你那一列 */
+.you{flex:none;height:var(--you);margin-top:var(--g);display:flex;flex-direction:column;justify-content:flex-end}
+.you .l1{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.you .nm{font-size:15px;font-weight:700}
+.gear{width:18px;height:18px;border:1px solid var(--gold);background:radial-gradient(circle,#111 0 28%,#fff 29% 38%,#111 39% 62%,#fffbe9 63%)}
+.tst{border:1px solid var(--gold);color:var(--gold-ink);font-size:12px;line-height:16px;padding:0 4px;font-weight:700}
+
+/* 手牌：位置不動。打開一張時整排往下沉一截（--sink），把高度讓給上面那張大的 */
+.hand{flex:none;height:var(--hand);position:relative;overflow:hidden}
+.tile{position:absolute;top:14px;width:var(--hc);height:var(--hc);box-shadow:-3px 0 6px rgba(0,0,0,.25);left:calc((100% - 2 * var(--hc) - 12px) / 4 * var(--i))}
+.tile .cv{position:absolute;inset:0}
+.tile.ace{left:auto;right:0;box-shadow:none;border:3px solid var(--gold);background:#3a0a12}
+.tile.ace .cv{inset:3px;opacity:.92}
+.tile.ace .aw{position:absolute;left:0;top:0;background:var(--gold);color:#fff;font-size:12px;line-height:17px;padding:0 5px;font-weight:700;z-index:2}
+.tile.ace .fl{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);color:#fff;font-size:12px;line-height:17px;text-align:center;font-weight:700;z-index:2}
+body[data-state="2"] .hand,body[data-state="4"] .hand{height:calc(var(--hand) - var(--sink))}
+body[data-state="2"] .tile:not(.on),body[data-state="4"] .tile:not(.on){filter:brightness(.82)}
+.tile.on{top:5px;box-shadow:-3px 0 6px rgba(0,0,0,.25),0 -5px 0 var(--gold)}
+.tile.on .chip{box-shadow:0 0 0 2px var(--gold)}
+body[data-state="3"] .tile:not(.ace){opacity:.45}
+body[data-state="3"] .tile.gone{display:none}
+
+/* 揭曉停住：兩張大封面並排，剋人的那張撞過去；被撞的歪掉、變暗、蓋上扣幾點 */
+.rv{grid-column:1 / -1;display:none;grid-template-columns:var(--rv) 1fr var(--rv);grid-template-rows:var(--rv) 1fr;min-height:0;position:relative}
+.rvc{position:relative;width:var(--rv);height:var(--rv);border:3px solid #111}
+.rvc .cv{position:absolute;inset:0}
+.rvc.he{grid-column:1;transform:rotate(-4deg) translate(2px,3px);z-index:1}
+.rvc.he .cv{filter:brightness(.5) saturate(.7)}
+.rvc.me{grid-column:3;z-index:2;box-shadow:0 0 0 3px var(--gold),0 8px 0 rgba(0,0,0,.18)}
+.rvc .chip{width:44px;left:-3px;top:-3px}
+.rvc .chip span{font-size:14px;line-height:20px}
+.rvc .chip b{font-size:26px;line-height:28px}
+.stamp{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(5deg);font-family:var(--mono);font-size:54px;font-weight:700;color:#fff;-webkit-text-stroke:2px #111;text-shadow:3px 3px 0 #111;z-index:4;letter-spacing:-.02em}
+.left2{position:absolute;left:-3px;bottom:-3px;display:flex;align-items:center;gap:3px;background:#111;color:#fff;font-size:12px;line-height:18px;padding:1px 4px;z-index:4}
+.left2 i{font-style:normal;padding:0 3px;font-weight:700}
+.left2 i.q{background:#444;color:#f3ead0;font-family:var(--mono)}
+.seam{grid-column:2;grid-row:1;position:relative;z-index:5}
+.seam .boom{position:absolute;left:50%;top:50%;width:56px;height:56px;transform:translate(-62%,-50%);background:#ffd84a;
+  clip-path:polygon(50% 0,60% 30%,90% 12%,74% 40%,100% 50%,74% 60%,90% 88%,60% 70%,50% 100%,40% 70%,10% 88%,26% 60%,0 50%,26% 40%,10% 12%,40% 30%)}
+.seam .ar{position:absolute;left:50%;top:50%;width:64px;height:34px;transform:translate(-60%,-50%)}
+.seam .ar::before{height:34px}
+.res{grid-column:1 / -1;grid-row:2;align-self:end;margin-top:6px;border:2px solid #111;background:#fff;padding:3px 8px 2px;display:flex;flex-direction:column;justify-content:space-between;min-height:0;height:calc(100% - 8px)}
+.res .r1{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;white-space:nowrap;line-height:1.3}
+.res .r1 .n{font-family:var(--mono);font-size:20px}
+.res .r2{display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}
+.res .r2{flex:none}
+.res .r2 i{font-style:normal;border:1px solid #999;padding:0 4px;line-height:15px;font-weight:700;flex:none}
+.res .r2 i.k{border-color:#111;background:#111;color:#fff}
+.res .r3{display:flex;justify-content:space-between;font-size:12px;color:#555;white-space:nowrap}
+.res .r3 b{color:#111}
+@media (max-height:599px){ .res{padding:1px 8px 1px} .res .r1{font-size:14px} .res .r1 .n{font-size:17px} .stamp{font-size:46px} .ab.top{gap:4px} .ab.top span{font-size:15px;letter-spacing:0} .ab.top b{font-size:20px} .ab.top em{padding:0 5px;margin-left:0} }
+
+/* ---------- 四個狀態 ---------- */
+body[data-state="3"] .stack,body[data-state="3"] .lanes,body[data-state="3"] .slot{display:none}
+body[data-state="3"] .rv{display:grid}
+body[data-state="3"] .hint{opacity:.55}
+body[data-state="1"] .lanes>*>*,body[data-state="5"] .lanes>*>*{display:none !important}
+body[data-state="1"] .ln::before,body[data-state="5"] .ln::before{content:"";position:absolute;left:4px;right:4px;top:50%;border-top:2px dotted #c9c9c9}
+body[data-state="1"] .big,body[data-state="1"] .btns,body[data-state="5"] .big,body[data-state="5"] .btns{display:none}
+body:not([data-state="1"]) .empty{display:none}
+body[data-state="5"] .topbar .rec{display:inline-flex}
+body[data-state="2"] .v4,body[data-state="4"] .v2{display:none !important}
+body[data-state="2"] .e-fore,body[data-state="4"] .e-fore,body[data-state="4"] .p-fore{display:inline-block}
+body[data-state="2"] .e-ghost,body[data-state="4"] .e-ghost,body[data-state="4"] .p-ghost{display:block}
+body[data-state="4"] .p-bar{outline:2px solid var(--bad);outline-offset:2px}
+body[data-state="3"] .e-trail{display:block}
+
+/* 連線（JS 量位置後畫） */
+#wire{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:6;overflow:visible}
+#wire path{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round}
+#wire circle{fill:var(--gold);stroke:#fff;stroke-width:1.5}
+
+/* 小動作：只是示意會動（正式版的時間與「減少動態」照 dev/v9/design/D2.md） */
+@media (prefers-reduced-motion:no-preference){
+  body[data-state="1"] #wire path,body[data-state="5"] #wire path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw .5s .15s ease-out forwards}
+  body[data-state="2"] .big,body[data-state="4"] .big{animation:grow .2s ease-out}
+  body[data-state="2"] .ar::before,body[data-state="4"] .ar::before{animation:shoot .22s ease-out both}
+  body[data-state="3"] .rvc.me{animation:ram .62s cubic-bezier(.3,0,.2,1)}
+  body[data-state="3"] .rvc.he{animation:hurt .62s linear}
+  body[data-state="3"] .rvc.he .cv{animation:dim .62s linear}
+  body[data-state="3"] .seam,body[data-state="3"] .stamp{animation:pop .62s linear}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:translate(-40%,46%) scale(.5);opacity:.6}to{transform:none;opacity:1}}
+@keyframes shoot{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:none}}
+@keyframes ram{0%{transform:translateX(0)}18%{transform:translateX(12px)}36%{transform:translateX(-34px) scale(1.04)}52%{transform:translateX(-30px)}100%{transform:none}}
+@keyframes hurt{0%,35%{transform:none}36%{transform:rotate(-9deg) translate(-12px,5px)}60%{transform:rotate(-3deg) translate(-3px,2px)}100%{transform:rotate(-4deg) translate(2px,3px)}}
+@keyframes dim{0%,35%{filter:none}40%{filter:brightness(1.5)}100%{filter:brightness(.5) saturate(.7)}}
+@keyframes pop{0%,35%{opacity:0}36%{opacity:1}100%{opacity:1}}
+
+/* ---------- 一排手機框（不帶 ?state、寬螢幕） ---------- */
+body.gal{overflow:auto;background:#f2efe6;-webkit-user-select:text;user-select:text}
+.gallery{padding:20px 24px 40px;max-width:1800px;margin:0 auto}
+.gallery h1{font-size:20px;letter-spacing:.08em;margin-bottom:4px}
+.gallery p{font-size:14px;line-height:1.7;color:#333;max-width:70em}
+.gallery h2{font-size:15px;margin:22px 0 8px;letter-spacing:.08em}
+.frames{display:flex;flex-wrap:wrap;gap:18px}
+.frames figure{background:#fff;border:2px solid #111;box-shadow:6px 6px 0 rgba(0,0,0,.15)}
+.frames figcaption{font-size:13px;font-weight:700;padding:6px 10px;border-bottom:2px solid #111;background:#111;color:#fff;letter-spacing:.06em}
+.frames iframe{display:block;border:0}
+.poses{display:flex;flex-wrap:wrap;gap:16px}
+.pose{background:#fff;border:2px solid #111;padding:10px 12px 12px;width:250px}
+.pose h3{font-size:14px;margin-bottom:2px}
+.pose p{font-size:13px;line-height:1.6;color:#444;margin-bottom:8px}
+.pose .mini{position:relative;height:216px;padding-left:16px;--col:72px}
+.pose .mini .say{position:absolute;left:0;top:0;right:0;height:30px;border:2px solid #111;display:flex;font-size:13px;font-weight:700;align-items:center}
+.pose .mini .say u{text-decoration:none;background:#111;color:#fff;align-self:stretch;display:flex;align-items:center;padding:0 6px;margin-right:6px}
+.pose .mini .stack{position:absolute;left:16px;top:40px;width:72px;height:176px}
+.pose .mini svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.pose .mini svg path{fill:none;stroke:var(--gold);stroke-width:2.5}
+.pose .mini svg circle{fill:var(--gold);stroke:#fff;stroke-width:1.5}
+.nav{position:fixed;left:8px;top:36px;z-index:50;display:flex;gap:3px;opacity:.92}
+.nav a{display:block;width:26px;height:26px;line-height:24px;text-align:center;font-family:var(--mono);font-size:13px;font-weight:700;border:1px solid #111;background:#fff;color:#111;text-decoration:none}
+.nav a.on{background:#111;color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tri-big" viewBox="0 0 150 124">
+    <g stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <path d="M40 86 L64 36"/><path d="M57 37 L64 36 L66 43"/>
+      <path d="M90 36 L112 86"/><path d="M105 84 L112 86 L114 79"/>
+      <path d="M100 104 L52 104"/><path d="M58 99 L52 104 L58 109"/>
+    </g>
+    <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+      <rect x="50" y="4" width="50" height="26" fill="#1f5fae"/><text x="75" y="23">經典</text>
+      <rect x="2" y="92" width="50" height="26" fill="#6a3fa0"/><text x="27" y="111">冷門</text>
+      <rect x="98" y="92" width="50" height="26" fill="#c11628"/><text x="123" y="111">硬蕊</text>
+    </g>
+  </symbol>
+  <symbol id="tri-sm" viewBox="0 0 30 28">
+    <g stroke="#111" stroke-width="1.4" fill="none"><path d="M8 19 L13 9"/><path d="M17 9 L22 19"/><path d="M20 23 L10 23"/></g>
+    <circle cx="15" cy="5" r="4.5" fill="#1f5fae"/><circle cx="5" cy="23" r="4.5" fill="#6a3fa0"/><circle cx="25" cy="23" r="4.5" fill="#c11628"/>
+  </symbol>
+</svg>
+
+<div class="phone" id="phone">
+  <header class="topbar">第 3 位<span class="sub">第 1 輪</span><span class="sub" id="hn">・第 1／6 手</span><span class="sp"></span>
+    <button class="lnk rec">紀錄</button><button class="lnk" aria-label="規則">？</button><button class="lnk" aria-label="暫停">❚❚</button></header>
+
+  <div class="stage" aria-hidden="true">
+    <div class="fig g"><i class="hr"></i><i class="hd"></i><i class="bd"></i><i class="lg"></i></div>
+    <div class="fig b"><i class="hr"></i><i class="hd"></i><i class="bd"></i></div><div class="desk"></div>
+    <div class="fig y"><i class="hr"></i><i class="hd"></i><i class="bd"></i><i class="lg"></i></div><span class="youtag">你</span>
+    <div class="plant"></div>
+  </div>
+
+  <main class="panel" id="panel">
+    <!-- 他那一列：名字、還有幾張、聲望。打開一張牌時，聲望條尾巴的斜紋綠＝這張最少扣他多少 -->
+    <section class="erow">
+      <div class="l1"><span class="nm">二手店老闆 ▾</span><span class="pile" id="pile"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pl" id="pl">他還有 7 張</span>
+        <span class="hpn">聲望<b id="ehp">13/13</b><span class="fore g e-fore v2">−3</span><span class="fore g e-fore v4">−5</span></span></div>
+      <div class="bar"><i id="efill" style="width:100%"></i><s class="e-trail" style="left:76.92%;width:23.08%"></s>
+        <u class="g e-ghost v2" style="left:76.92%;width:23.08%"></u><u class="g e-ghost v4" style="left:61.54%;width:38.46%"></u></div>
+    </section>
+
+    <!-- 提示：字不動。黑籤伸出的線連到「他在講的那張」 -->
+    <section class="hint">
+      <div class="say"><span class="lb" id="lb">提示</span><span class="tx" id="tx">「今天不考音樂課本。」</span></div>
+      <button class="tri" aria-label="相剋圖"><svg><use href="#tri-sm"/></svg></button>
+    </section>
+
+    <section class="arena" id="arena">
+      <!-- 他手上三張：直排，一張一列。蓋著那張寫出它可能是哪幾種；提示排除的那一種被劃掉 -->
+      <div class="stack">
+        <div class="sl o" id="s1"><span class="tab">他</span>冷門</div>
+        <div class="sl h" id="s2">硬蕊</div>
+        <div class="sl q" id="s3"><span class="qm">？</span><span class="st bc x" id="stx">經典</span><span class="st bo">冷門</span><span class="st bh">硬蕊</span></div>
+      </div>
+      <!-- 對照線：我打開的這張，對他每一張會怎樣 -->
+      <div class="lanes">
+        <div class="ln"><div class="ar hit v2"><em>剋 <b>−3</b></em></div><div class="ar lose v4"><em>被剋</em></div></div>
+        <div class="ln"><div class="ar eq v2"><em>同色</em></div><div class="ar hit v4"><em>剋 <b>−5</b></em></div></div>
+        <div class="ln q">
+          <div class="mi lose x v2"><i></i></div><div class="mi hit v2"><i></i></div><div class="mi eq v2"><i></i></div>
+          <div class="mi eq x v4"><i></i></div><div class="mi lose v4"><i></i></div><div class="mi hit v4"><i></i></div>
+        </div>
+      </div>
+      <!-- 你這張 -->
+      <div class="slot">
+        <div class="empty"><svg viewBox="0 0 150 124"><use href="#tri-big"/></svg>你丟的</div>
+        <div class="last"><span class="ltab">上一手</span>
+          <div class="lp he"><div class="cv" data-cv="bt"></div><div class="chip"><span class="bo">冷門</span><b>4</b></div></div>
+          <div class="lmid"><i></i>−3</div>
+          <div class="lp me"><div class="cv" data-cv="mb"></div><div class="chip"><span class="bh">硬蕊</span><b>5</b></div></div></div>
+        <div class="big v2"><div class="cv" data-cv="mb"></div><span class="tab youtab">你</span><div class="chip"><span class="bh">硬蕊</span><b>5</b></div><span class="tag">近全新</span><span class="info">i</span></div>
+        <div class="btns v2"><button class="ab"><span class="ac">經典</span><b>3</b></button><button class="ab"><span class="ao">冷門</span><b>3</b></button><button class="ab top bh"><span>硬蕊</span><b>5</b><em>丟</em></button></div>
+        <div class="big v4"><div class="cv" data-cv="em"></div><span class="tab youtab">你</span><div class="chip"><span class="bc">經典</span><b>5</b></div><span class="info">i</span></div>
+        <div class="btns v4"><button class="ab top bc"><span>經典</span><b>5</b><em>丟</em></button><button class="ab"><span class="ao">冷門</span><b>1</b></button><button class="ab"><span class="ah">硬蕊</span><b>2</b></button></div>
+      </div>
+
+      <!-- 揭曉停住 -->
+      <div class="rv">
+        <div class="rvc he"><div class="cv" data-cv="bt"></div><div class="chip"><span class="bo">冷門</span><b>4</b></div><span class="stamp">−3</span>
+          <span class="left2">手上還有<i class="bh">硬蕊</i><i class="q">？</i></span></div>
+        <div class="seam"><span class="boom"></span><div class="ar hit"></div></div>
+        <div class="rvc me"><div class="cv" data-cv="mb"></div><div class="chip"><span class="bh">硬蕊</span><b>5</b></div><span class="tag">近全新</span></div>
+        <div class="res">
+          <div class="r1"><span><b class="ah">硬蕊</b>剋<b class="ao">冷門</b>，命中！</span><span class="n">他 −3</span></div>
+          <div class="r2"><i class="k">硬蕊 5</i><i>品味 +1</i><i>他的底氣 −1</i><i>近全新 −2</i></div>
+          <div class="r3"><span>他照實出。</span><b>點一下繼續 ▼</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 你那一列。打開一張牌時，聲望條上的斜紋橘紅＝這張最慘會被扣到哪 -->
+    <section class="you">
+      <div class="l1"><span class="nm">你</span><span class="gear"></span><span class="tst">品 1</span>
+        <span class="hpn">聲望<b>6/14</b><span class="fore r p-fore">−6 歸零</span></span></div>
+      <div class="bar p-bar"><i style="width:42.86%"></i><u class="r p-ghost" style="left:0;width:42.86%"></u></div>
+    </section>
+
+    <section class="hand" id="hand">
+      <div class="tile t1" style="--i:0"><div class="cv" data-cv="mb"></div><div class="chip"><span class="bh">硬蕊</span><b>5</b></div><span class="tag">近全新</span></div>
+      <div class="tile" style="--i:1"><div class="cv" data-cv="rx"></div><div class="chip"><span class="bo">冷門</span><b>5</b></div></div>
+      <div class="tile" style="--i:2"><div class="cv" data-cv="ck"></div><div class="chip"><span class="bc">經典</span><b>2</b></div></div>
+      <div class="tile" style="--i:3"><div class="cv" data-cv="th"></div><div class="chip"><span class="bc">經典</span><b>4</b></div></div>
+      <div class="tile t5" style="--i:4"><div class="cv" data-cv="em"></div><div class="chip"><span class="bc">經典</span><b>5</b></div></div>
+      <div class="tile ace"><div class="cv" data-cv="rl"></div><span class="aw">王牌</span><span class="fl">看穿→再一次</span></div>
+    </section>
+
+    <svg id="wire" aria-hidden="true"></svg>
+  </main>
+</div>
+
+<script>
+(function () {
+  // 封面：遊戲同一個網址；抓不到就留底下的色塊
+  var CV = {
+    mb: ["https://coverartarchive.org/release/53e474c5-4330-456f-940f-4e9c2469b369/front-250", "linear-gradient(135deg,#8c9aa3,#c9c2a8 55%,#3f7fa8)"],
+    rx: ["https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d7/bd/75/d7bd75e2-b20a-3716-cf00-1caf105e97ea/118217.jpg/300x300bb.jpg", "linear-gradient(160deg,#dfe8f5,#7d9fd6 60%,#2c3f8a)"],
+    ck: ["", "linear-gradient(#f3c63a 0 46%,rgba(0,0,0,0) 46%),repeating-conic-gradient(#111 0 25%,#fff 0 50%)"],
+    th: ["https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7a/2a/ab/7a2aabaa-e590-d637-b6b4-3f3f2f9ba4fc/06UMGIM01889.rgb.jpg/300x300bb.jpg", "linear-gradient(#3f6ea3 0 30%,#c98b2a 30%)"],
+    em: ["https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/dd/5c/e6/dd5ce621-f7d2-f767-7a08-e7a7eaa7870b/00602537526994.rgb.jpg/300x300bb.jpg", "repeating-linear-gradient(90deg,#7a1414 0 9px,#9c1d1d 9px 18px)"],
+    rl: ["https://i.scdn.co/image/ab67616d00001e027c7a6b15606755d61585b600", "linear-gradient(135deg,#5a0f1c,#8c1a2b)"],
+    bt: ["../../../../art/covers/bobb-trimble-iron-curtain-innocence.jpg", "linear-gradient(135deg,#5b4a8a,#b9a7d9)"],
+    an: ["../../../../art/covers/anri-timely.jpg", "linear-gradient(135deg,#f3b7c4,#7fc4e8)"]
+  };
+  function paint() {
+    document.querySelectorAll('[data-cv]').forEach(function (el) {
+      var c = CV[el.getAttribute('data-cv')]; if (!c) return;
+      el.style.backgroundImage = (c[0] ? 'url("' + c[0] + '"),' : '') + c[1];
+      el.style.backgroundSize = c[0] ? 'cover,cover' : (el.getAttribute('data-cv') === 'ck' ? '100% 100%,24px 24px' : 'cover');
+    });
+  }
+  paint();
+
+  var q = new URLSearchParams(location.search), st = q.get('state');
+  if (!st && window.innerWidth > 700 && window === window.top) return gallery();
+  st = /^[1-5]$/.test(st || '') ? st : '1';
+  document.body.setAttribute('data-state', st);
+
+  // 這四個狀態各自的細節
+  var s1 = document.getElementById('s1'), s2 = document.getElementById('s2');
+  if (st === '2') { s1.classList.add('hit'); document.querySelector('.tile.t1').classList.add('on'); }
+  if (st === '4') { s1.classList.add('dng'); s2.classList.add('hit'); document.querySelector('.tile.t5').classList.add('on'); }
+  if (st === '3') {
+    document.getElementById('ehp').textContent = '10/13'; document.getElementById('efill').style.width = '76.92%';
+    document.querySelector('.tile.t1').classList.add('gone');
+  }
+  if (st === '5') {   // 接下來第 2 手（示意）：上一手蓋著的那張翻開是經典；這次是明指，他把經典那張往前推
+    document.getElementById('hn').textContent = '・第 2／6 手';
+    document.getElementById('ehp').textContent = '10/13'; document.getElementById('efill').style.width = '76.92%';
+    document.getElementById('pile').lastElementChild.remove(); document.getElementById('pl').textContent = '他還有 6 張';
+    document.getElementById('tx').textContent = '「這張，大家都聽過吧？」';
+    s1.className = 'sl c fwd'; s1.lastChild.nodeValue = '經典';
+    document.getElementById('stx').classList.remove('x');
+    var t1 = document.querySelector('.tile.t1'); t1.querySelector('.cv').setAttribute('data-cv', 'an'); t1.querySelector('.tag').remove();
+    t1.querySelector('.chip').innerHTML = '<span class="bc">經典</span><b>4</b>'; paint();
+  }
+  if (!q.get('state') || q.get('nav')) {
+    var nav = document.createElement('nav'); nav.className = 'nav';
+    nav.innerHTML = [1, 2, 3, 4, 5].map(function (n) { return '<a href="?state=' + n + '&nav=1"' + (String(n) === st ? ' class="on"' : '') + '>' + n + '</a>'; }).join('');
+    document.body.appendChild(nav);
+  }
+
+  // 提示的線：從「提示」黑籤走左邊的邊，連到他在講的那一格（這一手＝蓋著那張的「經典」，被劃掉）
+  function wire() {
+    var svg = document.getElementById('wire'); if (st === '3') { svg.innerHTML = ''; return; }
+    var P = document.getElementById('panel').getBoundingClientRect(), a = document.getElementById('lb').getBoundingClientRect(), t = document.getElementById(st === '5' ? 's1' : 'stx').getBoundingClientRect();
+    var x0 = a.left - P.left, y0 = a.top - P.top + a.height / 2, xm = 5, y1 = t.top - P.top + t.height / 2, x1 = t.left - P.left + 2;
+    svg.innerHTML = '<path d="M' + x0 + ' ' + y0 + ' H' + xm + ' V' + y1 + ' H' + x1 + '"/><circle cx="' + x1 + '" cy="' + y1 + '" r="4"/>';
+  }
+  wire(); window.addEventListener('resize', wire); if (document.fonts && document.fonts.ready) document.fonts.ready.then(wire);
+
+  function gallery() {
+    document.body.className = 'gal';
+    var names = { 1: '1　這一手剛開始', 2: '2　打開一張牌（硬蕊 5）', 3: '3　揭曉停住', 4: '4　換一張看看（經典 5）', 5: '5　接下來第 2 手（示意）' };
+    function row(w, h) {
+      return '<h2>' + w + '×' + h + '</h2><div class="frames">' + [1, 2, 3, 4, 5].map(function (n) {
+        return '<figure><figcaption>' + names[n] + '</figcaption><iframe src="?state=' + n + '" width="' + w + '" height="' + h + '" title="' + names[n] + '"></iframe></figure>';
+      }).join('') + '</div>';
+    }
+    var say = function (t) { return '<div class="say"><u>提示</u>' + t + '</div>'; };
+    var pose = function (title, text, hint, stack, wireD, dot) {
+      return '<div class="pose"><h3>' + title + '</h3><p>' + text + '</p><div class="mini">' + say(hint) + '<div class="stack">' + stack + '</div><svg><path d="' + wireD + '"/>' + (dot ? '<circle cx="' + dot[0] + '" cy="' + dot[1] + '" r="4"/>' : '') + '</svg></div></div>';
+    };
+    var Q3 = '<div class="sl q"><span class="qm">？</span><span class="st bc">經典</span><span class="st bo">冷門</span><span class="st bh">硬蕊</span></div>';
+    document.getElementById('phone').outerHTML = '<div class="gallery"><h1>D2「看得見」：對決畫面示意</h1>' +
+      '<p>例子是店主 12-13 截圖一那一手（第 3 位二手店老闆、第 1 手）。左邊直排是<b>他手上三張</b>，右邊是<b>你這張</b>，中間的線是「我這張對他每一張會怎樣」：斜紋綠往左＝你撞他，斜紋橘紅往右＝他撞你，兩條灰槓＝同色比星數。揭曉時就照同一個方向真的撞一次。封面只是示意。</p>' +
+      row(390, 664) + row(375, 548) +
+      '<h2>提示的三種姿勢（字不動，畫面把話連到牌上）</h2><div class="poses">' +
+      pose('明指：他把那張往前推', '線連到他說要出的那一種。多半是真的，有時是假動作。', '他抽出一張週年紀念版。',
+        '<div class="sl c fwd">經典</div><div class="sl h">硬蕊</div>' + Q3, 'M0 15 H5 V68 H22', [22, 68]) +
+      pose('半指：他把那張收回去', '線連到他說「不出」的那一種：那張退後、變淡。', '「今天不吵你。」',
+        '<div class="sl o">冷門</div><div class="sl h back">硬蕊</div>' + Q3, 'M0 15 H5 V128 H12', [12, 128]) +
+      pose('不露：沒有線', '第 6 位起才有。他什麼都沒指，三張齊平。', '「你先。」',
+        '<div class="sl c">經典</div><div class="sl o">冷門</div>' + Q3, 'M0 15 H0', null) +
+      '</div></div>';
+  }
+})();
+</script>
+</body></html>
