@@ -337,6 +337,14 @@
 //            newRun(content, {v9}) 快照 run.v9＝{duel?: {rules:{raise:true…}, …那一塊的數字}, tal?: {…}}（序章那一趟也寫；o.v9＝v9Parse 吃的值：false／'0' 全關、'all'、'duel.raise,tal' 清單、沒給＝照 content）；
 //            fightSetup → startDuel(pDef, eDef, {v9}) 快照 duel.v9（只留 V9_DUEL 那幾塊，形狀跟 run.v9 一樣；序章那場、有劇本、切磋不寫）。沒有任何一條開著＝沒有快照＝現在的規則，run／duel／view 不多欄位。
 //            V9_NS · V9_DUEL · v9Parse · v9Of · v9Duel · v9On(run｜duel, 'duel.raise') · v9Get(run｜duel, 'duel.may.decoy', 預設) · v9Num(run｜duel, 'duel.read.start', 預設)（都從快照取，不從 content 取）
+//          v9 對決線「他舉一張，也可能換一張」（SPEC 第 1 節；施工筆記 dev/v9/build/NOTES-DUEL.md；規則名 duel.raise／may／noHalf／hideFrom／noneFrom／readFrom／first／demo／arc）：
+//            客人的數字：trialGuest(content, pos, cls, tier, v7, v9)（第 6 個參數＝run.v9；guestDef 帶、切磋與試玩不帶）→ guestV9：照實率第 1–5 位照 honest 表、半指拿掉、
+//              不舉牌的手第 noneFrom 位起、讀你第 read.from 位才開、聲望照 arc.hpAdd；試煉階級的差額照舊疊（「話少」改成照實率少、「不說」第 6 位起就有）。trialTiers(content, run｜快照)＝這一趟要顯示的階級名與那一行。
+//            beginHand（8 個亂數不變；新的抽選全走 hash01）：plan.ri＝舉的那一張、plan.mi＝掛也可能的那一張（他手牌的格子，不出引擎）、plan.demo＝示範偷換的那一手。
+//              鐵則：有舉牌的手 plan.idx 一定是 ri 或 mi。duel.e.pos＝第幾位（V9_POS 那幾條開著才記）；duel.e.hup＝原本蓋著、因為被舉而翻開的那一格；duel.v9demo＝0 待演／n 演在第 n 手。
+//            view() 多 raise／may／eOut／words／aceWord（eBacks 的格子多 up 旗標）；clash 事件與 duel.last 多 v9:{raise, may, slot, demo?}（格子編號＝這一手開始時 view 的；抽牌也不挪）；duel.log 不多欄位。
+//            純函式：v9Raise(duel)（這一場舉不舉牌）· v9Word(duel, act, which?) -> 'win'｜'lose'｜'tie'｜'unk'｜null · v9Peek(duel, act) -> {e:{hit,to}｜null, p:{hit,to}, zero, kill}｜null · v9StepAt(階梯表, 第幾位)
+//            newRun(content, {v9demo:true})＝這一趟要示範偷換（run.v9demo 0 → 演在第 n 手｜−1 沒機會演）；序章那一場（教學劇本／跳過教學）不寫 duel.v9，只記 duel.v9show（startDuel 的 {v9show:true}）＝view 照樣給舉牌、詞、預告；跳過教學那一場（沒有劇本）他照「手上有才出得了」挑牌（舉的封套色＝他說的＝他出的）。
 // ============================================================================================================================
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -1573,7 +1581,12 @@
 
   // v7 蓋一張：他手牌第 k 格被拿走（出掉、被抽牌拿掉）之後，蓋著的那格（e.hid）與這手翻開的那格（e.rev）跟著挪。沒有這兩欄＝什麼都不做
   function v7HidCut(E, k) {
-    for (const f of ['hid', 'rev']) { if (!Number.isInteger(E[f])) continue; if (E[f] === k) delete E[f]; else if (E[f] > k) E[f]--; }
+    for (const f of ['hid', 'rev', 'hup']) { if (!Number.isInteger(E[f])) continue; if (E[f] === k) delete E[f]; else if (E[f] > k) E[f]--; }
+  }
+  // v9：這一手的計畫裡，舉的那張（plan.ri）與掛也可能的那張（plan.mi）也跟著挪（被拿掉的就是它＝沒有了；真的要出的那張 plan.idx 不會被拿掉）
+  function v9Cut(plan, k) {
+    if (!plan) return;
+    for (const f of ['ri', 'mi']) { if (!Number.isInteger(plan[f])) continue; if (plan[f] === k) delete plan[f]; else if (plan[f] > k) plan[f]--; }
   }
   // v6 第 3 段 抽牌（deckCut）：他還沒出的牌＝牌堆＋暗手（扣掉這手要出的那張 plan.idx），拿掉最大星（peak；他的王牌 ace＝true 才算，照 7 星）最高的 n 張；
   //   並列：牌堆先（暗手後）、總星高的先、再照 id。暗手被拿掉的格子在 plan.idx 前面＝plan.idx 往前挪。回拿掉的 id（e.cut 累計，view.eCutIds）
@@ -1586,7 +1599,7 @@
     cand.sort((x, y) => wk(x.where) - wk(y.where) || pkOf(y.c) - pkOf(x.c) || (x.where === y.where ? 0 : x.where === 'pile' ? -1 : 1) || power(y.c) - power(x.c) || (x.c.id < y.c.id ? -1 : x.c.id > y.c.id ? 1 : 0));
     const pick = cand.slice(0, Math.max(0, n)), out = pick.map(x => x.c.id);
     const hk = pick.filter(x => x.where === 'hand').map(x => x.k).sort((a, b) => b - a);
-    for (const k of hk) { E.hand.splice(k, 1); if (st.plan && k < st.plan.idx) st.plan.idx--; v7HidCut(E, k); }
+    for (const k of hk) { E.hand.splice(k, 1); if (st.plan && k < st.plan.idx) st.plan.idx--; v7HidCut(E, k); v9Cut(st.plan, k); }
     E.pile = E.pile.filter(c => !pick.some(x => x.where === 'pile' && x.c === c));
     E.cut = (E.cut || []).concat(out);
     return out;
@@ -2178,7 +2191,7 @@
     const H = HT[hk] || HONESTY[hk];
     const pos = !E.prologue && Number.isInteger(o.pos) && o.pos > 0 ? o.pos : null;
     const cls = pos ? (POS_CLASSES.includes(o.cls) ? o.cls : classAt(pos)) : null;
-    const g = pos ? trialGuest(content, pos, cls, o.tier, o.v7 || null) : null;   // v7 B1：o.v7＝run.v7（guestDef 給）
+    const g = pos ? trialGuest(content, pos, cls, o.tier, o.v7 || null, o.v9 || null) : null;   // v7 B1：o.v7＝run.v7（guestDef 給）；v9 對決線：o.v9＝run.v9（guestDef 給；切磋、試玩不給）
     let planner = o.planner || (g ? g.planner : E.prologue ? 'easy' : E.boss ? 'hard' : 'normal');
     const PL = content.planners || PLANNERS;
     const co = PL[planner] || PLANNERS[planner] || PLANNERS.normal;
@@ -2324,6 +2337,15 @@
     }
     // v9（dev/v9/SPEC.md 總則 4）：帶進對決的那幾塊（opts.v9＝fightSetup 照 run.v9 給；有劇本的那場〔序章教學〕不寫）。沒有＝現在的規則、狀態一個欄位都不多
     if (opts.v9 && !sc) { const V9 = v9Duel(opts.v9); if (V9) st.v9 = V9; }
+    // v9 對決線（dev/v9/build/NOTES-DUEL.md）：有快照的場次多記這一場是第幾位（e.pos；first／demo／may.decoy／hideFrom 都看位數；直接開打沒有位數＝0）。
+    //   hideFrom（D9）：第 backs.hideFrom 位以前不蓋牌＝把這一場快照裡的 backs.hide 關掉（duel.v7 是這一場自己的拷貝，不動 run.v7）。
+    //   demo（D11）：opts.v9demo（fightSetup：這一趟要示範、還沒演過、正好是 demo.guest 那一位）→ duel.v9demo＝0（還沒演；演了＝第幾手。beginHand 寫、finishFight 記回 run）。
+    //   v9show（D15；opts.v9show＝fightSetup 在序章那一場給）：這一場沒有 v9 快照（亂數照舊；教學劇本那一場規則也照舊，跳過教學那一場他照「手上有才出得了」挑牌，見 beginHand 的 A2），只多一個記號讓 view() 也給舉牌、詞與預告（v9Raise）。沒給＝一個欄位都不多
+    if (st.v9 && isPlain(st.v9.duel) && V9_POS.some(k => v9On(st, 'duel.' + k))) {   // 看位數的那幾條一條都沒開＝不記 e.pos（對決狀態除了 duel.v9 一個欄位都不多）
+      st.e.pos = Number.isInteger(eDef.pos) && eDef.pos > 0 ? eDef.pos : 0;
+      if (v9On(st, 'duel.hideFrom') && v7Hide(st) && st.e.pos < (v9Num(st, 'duel.backs.hideFrom', 0) | 0)) st.v7.backs.hide = 0;
+      if (opts.v9demo === true && v9On(st, 'duel.demo') && st.e.pos > 0 && st.e.pos === (v9Num(st, 'duel.demo.guest', 0) | 0)) st.v9demo = 0;
+    } else if (opts.v9show === true && !st.v9) st.v9show = true;
     // 第 I 波 I-3b 高粱：每場第一次被剋多扣 drinkPen（outcome ⑪′；drinkHit＝這場已經扣過）；熱美式／高粱的品味／底氣已經加在 pDef.atk／def。沒有＝不加欄位
     if (pDef.drinkPen > 0) { st.p.drinkPen = pDef.drinkPen | 0; st.p.drinkHit = false; st.drinkNote = pDef.drinkText || ''; }
     if (pDef.drink) st.p.drink = pDef.drink;
@@ -2496,7 +2518,7 @@
     while (E.hand.length < hcap && E.pile.length) E.hand.push(E.pile.shift());
     if (v7Hide(st)) {                                               // v7 蓋一張（v7Hide 的註解）：這一手有補牌＝蓋最新那張（第一手照雜湊挑）；沒補＝沒有蓋著的。上一張蓋著的還在＝這一手翻開
       const was = Number.isInteger(E.hid) && E.hid < h0 ? E.hid : -1;
-      delete E.hid; delete E.rev;
+      delete E.hid; delete E.rev; delete E.hup;
       if (E.hand.length > h0) E.hid = st.n === 1 ? h0 + Math.floor(hash01('hide#' + (E.hkey >>> 0) + '#' + st.n) * (E.hand.length - h0)) : E.hand.length - 1;
       if (was >= 0) E.rev = was;
     }
@@ -2505,7 +2527,9 @@
     //   每色的「最強」只看 back 是那色的牌（ownIdx）→ 計畫色只在 S 裡挑（封住的那色照舊跳過）；實際出的顏色一定在 S 裡、出 back＝那色的牌裡星最高的。
     //   讀你／唬人要去的顏色手上沒有（can：要有 back 是那色、不是王牌的牌，而且沒被封）＝照 held.fb：'other' 換另一種唬法（剩下那一色）、還是沒有就照實；'honest' 直接照實。
     //   封色把他唯一的顏色封住＝拿手上的牌出別的軸（星數照那張牌那軸）。亂數照樣 8 次（6＋2），一次不多。有退路的那手記 plan.fb（'read'｜'bluff'｜'seal'）
-    const A2 = v7On(st, 'a2'), FB = A2 && isPlain(st.v7.held) && st.v7.held.fb === 'other' ? 'other' : 'honest';
+    //   v9 對決線（NOTES-DUEL「修正」B1）：跳過教學的序章那一場（v9show、沒有劇本、沒有 v7 快照）也照「手上有才出得了」挑：畫面把他手上三張的色背畫出來、舉起計畫色那一張，
+    //     他說的那一色＝舉的那張封套的顏色＝他真的出的那一色（舊規則出「那一軸星最大的牌」，色背常常是別色）。亂數照樣 8 次；退路照 honest；沒有 v9（舊存檔、?v9=0）＝不走這裡、逐字照舊。教學劇本照課表，不走這裡
+    const A2 = v7On(st, 'a2') || (st.v9show === true && !st.script), FB = A2 && isPlain(st.v7) && isPlain(st.v7.held) && st.v7.held.fb === 'other' ? 'other' : 'honest';
     const ownIdx = (a, noAce) => {
       let bi = -1, bs = -1, bp = -1;
       for (let i = 0; i < E.hand.length; i++) {
@@ -2531,7 +2555,7 @@
     const uLine = rng(st), r = rng(st);
     const sc = st.script, sp = sc && sc.plays[st.n - 1];
     const hu = tag => hash01(tag + '#' + (E.hkey >>> 0) + '#' + st.n);
-    let idx = -1, attr, why, rel = null;
+    let idx = -1, attr, why, rel = null, free = false;   // free＝這一手走的是「讀你／照實／唬人」那條路（v9：只有這種手可能偷換，也只有這種手掛假的也可能）
     if (sp) {
       plan = sp.attr; attr = sp.attr; why = 'script';
       idx = E.hand.findIndex(c => c && c.id === sp.id);
@@ -2550,6 +2574,7 @@
     } else if (st.n === 1 && headphoneOn(st)) {
       attr = plan; why = 'headphone';
     } else {
+      free = true;
       rel = E.rho > 0 ? relOf(st) : null;
       if (rel && hu('read') < rhoOf(st, CFG.mercy ? m : 0)) {
         const pred = rel === 'counter' ? COUNTER_OF[plan] : rel === 'mirror' ? plan : BEATS[plan];
@@ -2570,7 +2595,7 @@
     if (!A2 && seal && attr === seal && plan !== null && plan !== seal) attr = ATTRS.find(a => a !== seal && a !== plan);   // 封色：唬人／讀你落在封住那色＝改出另一色（還是唬）。v7 A2：上面 can 已經把封住的那色算成手上沒有
     if (idx < 0) idx = A2 ? ownIdx(attr, true) : bestIdx(E.hand, attr, true);       // 唬人、讀你絕不出王牌
     if (idx < 0) {                                        // 手上只剩王牌（理論上第 2 步已讓 plan＝王牌那軸）：照實出王牌
-      idx = E.hand.findIndex(isAce); plan = attr = aceAxis(E.hand[idx]); why = 'ace';
+      idx = E.hand.findIndex(isAce); plan = attr = aceAxis(E.hand[idx]); why = 'ace'; free = false;
     }
     // 提示分級（新形狀的表才有半指／不露句；教學劇本一律明指）
     const nt = !!(st.hintTable && st.hintTable.own);
@@ -2583,6 +2608,50 @@
         // v7 A2：半指的第二色（沒被排除的那一色）優先放他手上有的顏色：另外兩色裡只有一色在 S 裡（沒被封）＝排除手上沒有的那一色；兩色都有／都沒有＝照舊用雜湊
         const held = A2 ? two.filter(a => a !== seal && ownIdx(a, false) >= 0) : two;
         not = held.length === 1 ? two.find(a => a !== held[0]) : two[hu('not') < 0.5 ? 0 : 1];
+      }
+    }
+    // v9 對決線（dev/v9/SPEC.md 第 1 節 D1、D3、D10、D11、1-2）。8 個亂數上面已經抽完，這裡一個都不多取；新的抽選一律 hu()（hash01）。
+    //   first：第 first.guest 位第 first.hand 手一定照實（原本要讀你／唬人的改回照實），也不掛也可能。
+    //   demo（duel.v9demo＝0：這一趟要示範、還沒演）：第 fromHand–toHand 手裡第一個他手上有「剋他舉的那一色」的顏色的手，改出那一色（偷換；why 'bluff'、plan.demo）；演了記第幾手。
+    //   舉牌 ri＝他照實時會出的那一張（同色兩張＝星最高的那張；他手牌的格子）。不舉牌的手（提示 none）沒有。
+    //   也可能 mi：真的要出的不是舉的那一張＝掛在真的要出的那一張（一定掛）；照舉的出＝照 may.decoy（這一位的機會）掛一張假的，
+    //     只掛在這一手本來可能換過去的顏色上（唬人的兩個方向照 beta、讀你那一手照 rel；手上要有那一色的非王牌、沒被封），幾色都行就照「真的偷換會換到哪一色」的同一組機率用 hash 挑。
+    //     王牌手、招牌手、耳機第一手、first 那一手、封色角落、劇本：他一定照實＝不掛假的（掛了看得出是假的）。
+    //   D10：舉的那張正好是蓋著的那張＝這一手翻開（e.hup＝那一格，view 那一格多 up:true）；蓋著的只可能是也可能那張。
+    let ri = -1, mi = -1, demo = false;
+    if (st.v9 || st.v9show) {
+      const pick = a => (A2 ? ownIdx(a, true) : bestIdx(E.hand, a, true));
+      const first = v9On(st, 'duel.first') && E.pos > 0 && E.pos === (v9Num(st, 'duel.first.guest', 0) | 0) && st.n === (v9Num(st, 'duel.first.hand', 0) | 0);
+      if (first && free && attr !== plan) { attr = plan; why = 'honest'; fb = null; idx = pick(plan); }
+      if (v9Raise(st)) {
+        if (st.v9demo === 0 && A2 && free && !first && kind === 'one') {
+          const to = COUNTER_OF[plan];
+          if (st.n >= (v9Num(st, 'duel.demo.fromHand', 2) | 0) && st.n <= (v9Num(st, 'duel.demo.toHand', 4) | 0) && can(to)) { attr = to; idx = pick(to); why = 'bluff'; fb = null; demo = true; st.v9demo = st.n; }
+        }
+        if (kind !== 'none') {
+          ri = attr === plan ? idx : pick(plan);
+          if (ri >= 0 && idx !== ri) { if (st.v9show || v9On(st, 'duel.may')) mi = idx; }
+          else if (ri >= 0 && A2 && free && !first && v9On(st, 'duel.may')) {
+            const p = v9StepAt(v9Get(st, 'duel.may.decoy'), E.pos);
+            if (p > 0 && hu('v9may') < p) {
+              // 假的掛哪一色（NOTES-DUEL「修正」B2）：照「這一手要是偷換，會換到哪一色」的同一組機率挑，真假才不會從顏色分出來（SPEC 1-2）。
+              //   上面那條路一模一樣再算一次權重（不取亂數）：讀你（rhoOf，你上一手有應對才有）→ 剋你照舊那招的那一色；沒讀你的 (1−q) 唬人：被舉的那一色剋的那色 beta、剋舉的那一色的那色 1−beta；
+              //   要去的顏色手上沒有＝照 held.fb 的退路（other 換剩下那一色、還是沒有＝照實＝不算）。權重全是 0（這一手根本不會偷換）＝不掛。挑色用 hash（v9pick）
+              const W = { c: 0, o: 0, h: 0 }, b = E.beta != null && E.beta < 1 ? +E.beta : 1;
+              const put = (t, w) => {
+                if (!(w > 0) || t === plan) return;
+                if (!can(t)) { const o2 = ATTRS.find(a => a !== plan && a !== t); if (FB === 'other' && can(o2)) t = o2; else return; }
+                W[t] += w;
+              };
+              const pr = rel ? Math.min(1, rhoOf(st, CFG.mercy ? m : 0)) : 0, nb = (1 - pr) * (1 - Math.max(0, Math.min(1, qNowOf(st, mOn))));
+              if (pr > 0) put(COUNTER_OF[rel === 'counter' ? COUNTER_OF[plan] : rel === 'mirror' ? plan : BEATS[plan]], pr);
+              put(BEATS[plan], nb * b); put(COUNTER_OF[plan], nb * (1 - b));
+              const tot = W.c + W.o + W.h;
+              if (tot > 0) { let u = hu('v9pick') * tot, to = null; for (const a of ATTRS) { if (!(W[a] > 0)) continue; to = a; if ((u -= W[a]) < 0) break; } mi = pick(to); }
+            }
+          }
+          if (ri >= 0 && Number.isInteger(E.hid) && E.hid === ri) { delete E.hid; E.hup = ri; }
+        }
       }
     }
     // 提示句：照劇本；新形狀的表照 pickLine（一趟內盡量不重複）；舊形狀照舊（那色的句子抽一句，不跟上一手同一句）
@@ -2598,6 +2667,8 @@
     }
     st.plan = { hint: { attr: plan, line, kind, not }, attr, idx, bluff: attr !== plan, why, mercy: mOn, rel };
     if (fb) st.plan.fb = fb;                              // v7 A2：這手走了退路（read／bluff＝要去的顏色手上沒有、seal＝唯一的顏色被封）；沒走＝不多這個鍵
+    if (ri >= 0) { st.plan.ri = ri; if (mi >= 0) st.plan.mi = mi; }   // v9：舉的那張、掛也可能的那張（他手牌的格子；不出引擎，view 只給 eBacks 的第幾格）
+    if (demo) st.plan.demo = true;
     // hand 事件跟 view 一樣：半指／不露不給他打算的那色（attr null）
     events.push({ t: 'hand', n: st.n, hint: { attr: kind === 'one' ? plan : null, line, kind, not }, eHandN: E.hand.length, pile: E.pile.length });
   }
@@ -2713,9 +2784,143 @@
     return out;
   }
 
+  // ============================================================================================================================
+  // v9 對決線「他舉一張，也可能換一張」（dev/v9/SPEC.md 第 1 節；施工筆記 dev/v9/build/NOTES-DUEL.md）：公開盤面、手牌上的詞、聲望條預告。
+  //   這幾支只看公開資訊（色背、公開牌單、丟過的、被拿掉的、提示、舉的與掛也可能的是哪一格），不取亂數、不改狀態、不看他這一手真正出哪一張；
+  //   結果一律走 preview（＝結算的同一個 outcome），不另外算一套。
+  // ============================================================================================================================
+  // 這一場舉不舉牌：對決快照裡 duel.raise 開著（要 v7 的 a1 色背＋a2 手上有才出得了；少一個＝沒有東西可以舉）或序章那一場的記號（duel.v9show）。沒有＝現在的規則與畫面
+  const V9_POS = ['raise', 'may', 'hideFrom', 'first', 'demo'];   // 對決裡要知道「這一場是第幾位」的那幾條（startDuel 才記 e.pos）
+  const v9Raise = st => !!st && (st.v9show === true || (v9On(st, 'duel.raise') && v7On(st, 'a1') && v7On(st, 'a2')));
+  // 階梯表（{第幾位起: 值}）：取不超過 d 的最大那個鍵的值；沒有＝0
+  function v9StepAt(T, d) {
+    let bk = -Infinity, bv = 0;
+    if (isPlain(T)) for (const k of Object.keys(T)) { const n = +k; if (Number.isFinite(n) && n <= d && n > bk && typeof T[k] === 'number' && Number.isFinite(T[k])) { bk = n; bv = T[k]; } }
+    return bv;
+  }
+  // 公開牌單一筆的色背：牌單上寫了 back（v7 A1／A2 的場次）照寫的；沒寫（序章那一場）照星數現算，跟 backOf 同一套（王牌＝它自己那一軸；並列用牌的雜湊）
+  function pubBack(x) {
+    if (!x) return null;
+    if (ATTRS.includes(x.back)) return x.back;
+    if (x.tier) return TIER_AXIS[x.tier] || topAttr(x);
+    return backOf({ id: x.id, c: x.c, o: x.o, h: x.h });
+  }
+  // 公開盤面：null（這一場不舉牌）｜{ list:[{i, b}], raise, may, as }。
+  //   list＝view().eBacks 的每一格（b＝那一格 {a, ace, rev?, up?}｜{hid:true}；i＝他手牌的格子，只在引擎裡用、不出引擎），排法跟 v7 的色背同一套
+  //     （經典→冷門→硬蕊、同色王牌排後面、蓋著的那張排最後一格）；打完＝[]。up:true＝原本蓋著、這一手因為被舉而翻開的那一格（D10）。
+  //   raise／may＝這一手舉的、掛也可能的是 list 的第幾格（沒有＝null；不舉牌的手兩個都是 null）。公開描述一模一樣的幾格（同色、同是不是王牌、同旗標）一律指最前面那一格（不洩漏他手牌的位置）。
+  //   as＝他說要出的顏色（＝提示那一色；不舉牌的手 null）。幾乎一定等於舉的那一格的顏色；例外只有兩種：封色角落（他手上全是被封的那一色，拿其中一張出別的軸）、
+  //     序章那一場（舊規則：出那一軸星最大的牌，不一定是它的色背）。詞與預告都照 as 算。
+  function v9Pub(st) {
+    if (!v9Raise(st)) return null;
+    const E = st.e, pl = st.over ? null : st.plan, list = [];
+    if (!st.over) {
+      const hide = v7Hide(st), mx = Math.max(1, (st.v7 && isPlain(st.v7.backs) ? st.v7.backs.max | 0 : 0) || CFG.enemyHand);
+      const hid = hide && Number.isInteger(E.hid) && E.hand[E.hid] ? E.hid : -1, rev = hide && Number.isInteger(E.rev) && E.rev !== hid && E.hand[E.rev] ? E.rev : -1, open = [];
+      E.hand.forEach((c, i) => { if (!c || i === hid) return; const b = { a: backOf(c), ace: isAce(c) }; if (i === rev) b.rev = true; open.push({ i, b }); });
+      open.sort((x, y) => (ATTRS.indexOf(x.b.a) - ATTRS.indexOf(y.b.a)) || ((x.b.ace ? 1 : 0) - (y.b.ace ? 1 : 0)) || ((x.b.rev ? 1 : 0) - (y.b.rev ? 1 : 0)));
+      for (const x of open) if (Number.isInteger(E.hup) && x.i === E.hup) x.b.up = true;
+      for (const x of (hid >= 0 ? open.slice(0, Math.max(0, mx - 1)).concat([{ i: hid, b: { hid: true } }]) : open.slice(0, mx))) list.push(x);
+    }
+    const PB = { list, raise: null, may: null, as: null };
+    if (pl && pl.hint && (pl.hint.kind || 'one') !== 'none') {
+      if (Number.isInteger(pl.ri)) PB.raise = v9SlotOf(PB, pl.ri);
+      if (Number.isInteger(pl.mi)) PB.may = v9SlotOf(PB, pl.mi);
+      if (PB.raise != null || PB.may != null) PB.as = pl.hint.attr;
+    }
+    return PB;
+  }
+  // 他手牌第 i 格 → list 的第幾格（公開描述一樣的指最前面那一格）；不在 list 裡＝null
+  function v9SlotOf(PB, i) {
+    const k = PB.list.findIndex(x => x.i === i); if (k < 0) return null;
+    const b = PB.list[k].b; if (b.hid) return k;
+    const same = PB.list.findIndex(x => !x.b.hid && x.b.a === b.a && !!x.b.ace === !!b.ace && !!x.b.rev === !!b.rev && !!x.b.up === !!b.up);
+    return same >= 0 ? same : k;
+  }
+  // 哪一格（'raise'｜'may'｜eBacks 的第幾格｜{a, ace?, as?}｜{hid:true}）→ {a, ace, as}｜{hid:true}｜null。舉的那一格照 PB.as 出，其他格照它自己的顏色出
+  function v9Slot(PB, which) {
+    const k = which === 'raise' ? PB.raise : which === 'may' ? PB.may : which;
+    if (Number.isInteger(k)) {
+      const b = PB.list[k] && PB.list[k].b; if (!b) return null;
+      return b.hid ? { hid: true } : { a: b.a, ace: !!b.ace, as: k === PB.raise && PB.as ? PB.as : b.a };
+    }
+    if (isPlain(k)) return k.hid ? { hid: true } : ATTRS.includes(k.a) ? { a: k.a, ace: k.ace == null ? null : !!k.ace, as: ATTRS.includes(k.as) ? k.as : k.a } : null;
+    return null;
+  }
+  // 某一格封套這一手可能是哪幾張（公開資訊；跟 hitFloor／backLook 同一圈）：公開牌單裡還沒丟、沒被拿掉、色背是那一格那色（王牌與一般牌分開）的每一張，照 as 那一色出。
+  //   回 [{attr, star, ace}]（preview 的 eSide）。王牌只出它自己那一軸
+  function v9Cands(st, slot) {
+    const E = st.e, a = slot.a, as = ATTRS.includes(slot.as) ? slot.as : a, gone = E.thrown.map(c => c.id).concat(E.cut || []), out = [];
+    for (const x of E.deckPub || []) {
+      const k = gone.indexOf(x.id); if (k >= 0) { gone.splice(k, 1); continue; }
+      const ace = !!x.tier;
+      if (pubBack(x) !== a || (slot.ace != null && !!slot.ace !== ace) || (ace && as !== a)) continue;
+      out.push({ attr: as, star: ace ? CFG.aceStar : star(x, as), ace });
+    }
+    return out;
+  }
+  // 蓋著的那一格可能是哪幾張（公開資訊；v7HidDist 的候選）。may＝它掛著也可能：不會是王牌、不會是舉的那一色（beginHand：偷換絕不出王牌、換的一定是另一色）
+  function v9HidCands(st, PB, may) {
+    const E = st.e, pl = st.plan, on = E.seal && !(E.sealTo > 0 && st.n > E.sealTo) && st.n >= (E.sealFrom | 0);
+    const H = v7HidDist({ eBacks: PB.list.map(x => x.b), eThrownIds: E.thrown.map(c => c.id), eCutIds: (E.cut || []).slice(), eDeck: E.deckPub || [],
+      hint: pl ? hintView(pl.hint) : null, eSeal: on ? E.seal : null, eMain: E.main || null }) || [];
+    let L = may ? H.filter(h => !h.ace && h.a !== PB.as) : H;
+    if (!L.length) L = H.length ? H : ATTRS.map(a => ({ a, ace: false }));
+    let out = []; for (const h of L) out = out.concat(v9Cands(st, { a: h.a, ace: !!h.ace }));
+    return out;
+  }
+  // 手牌上的詞（D4；歸類照 J-ux 5-4）。v9Word(st, act, which) -> 'win'（剋他）｜'lose'（被剋）｜'tie'（比星）｜'unk'（蓋著，不知道）｜null（沒有詞）。
+  //   act＝你這一步（{i, attr}｜{ace:true}｜{i, attr, apex:true}；要是合法的一步：休息中的牌、打完了＝null）；which＝'raise'（預設）｜'may'｜view().eBacks 的第幾格｜一格 {a, ace?, as?}。
+  //   那一格可能的每一張都套一次 preview：每一張都剋中（差 2 星剋不動的不算剋中）＝'win'；每一張你都被剋＝'lose'；其餘（同色、剋不動、擋得住、有的剋中有的剋不動）＝'tie'。
+  //   這一手沒舉牌（或沒有那一格）＝null。他照舉的出而詞是 'win'＝這一手一定剋中（engine.test #67）
+  function v9Word(st, act, which) {
+    const PB = v9Pub(st); if (!PB || !st || st.over || !isLegal(st, act)) return null;
+    return v9WordOf(st, act, v9Slot(PB, which == null ? 'raise' : which));
+  }
+  function v9WordOf(st, act, slot) {
+    if (!slot) return null;
+    if (slot.hid) return 'unk';
+    const C = v9Cands(st, slot); if (!C.length) return null;
+    let win = true, lose = true;
+    for (const e of C) {
+      const r = preview(st, act, e); if (!r) return null;
+      if (!(r.kind === 'counter' && !r.blocked)) win = false;
+      if (!(r.kind === 'countered' && !r.blocked)) lose = false;
+    }
+    return win ? 'win' : lose ? 'lose' : 'tie';
+  }
+  // 聲望條預告（D6）。v9Peek(st, act) -> null（這一場不舉牌、不合法的一步、打完了）｜{ e, p, zero, kill }：
+  //   e＝他照舉的出時，你這一步保底：{ hit（舉的那一格可能的每一張裡最少扣他多少；可以是 0）, to（他的聲望條會到哪；不低於 0） }；這一手沒舉牌＝null。
+  //   p＝最慘：{ hit（舉的與掛也可能的兩格〔沒舉牌＝他手上每一格〕可能的每一張裡，你最多掉多少聲望；已經算進這一手會回的聲望）, to（你的聲望條會到哪；不低於 0） }。
+  //     掛也可能的那一格是蓋著的＝照公開牌單還沒亮過的牌一種一種算（v9HidCands），不看他手上那張。
+  //   zero＝最慘那一下你會歸零（寧可多報，不漏報）；kill＝保底就把他打到歸零。
+  //   不變式（engine.test #67）：他出的是舉的或掛也可能的那一張時，打完你的聲望 ≥ p.to；他照舉的出時扣他的 ≥ e.hit；你這一手歸零了＝zero 一定是 true。
+  function v9Peek(st, act) {
+    const PB = v9Pub(st); if (!PB || !st || st.over || !st.plan || !isLegal(st, act)) return null;
+    const P = st.p, E = st.e;
+    let pre = 0;                                                   // 這一步先發動的輔助牌會回聲望：結算時先回（activateApex）再比
+    if (act.apex && canApex(st)) for (const o of apexOps(P.ability.op, P.ability.params)) if (o.op === 'heal') pre += Math.max(0, Math.min(P.max - P.hp - pre, o.params.n | 0));
+    const hp0 = P.hp + pre, run = C => { let w = null; for (const e of C) { const r = preview(st, act, e); if (!r) continue; const af = Math.min(P.max, hp0 - (r.toP | 0) + (r.heal | 0)); if (w == null || af < w) w = af; } return w; };
+    let eOut = null, worst = null;
+    const take = w => { if (w != null && (worst == null || w < worst)) worst = w; };
+    if (PB.raise != null) {
+      const C = v9Cands(st, v9Slot(PB, PB.raise)); let mn = null;
+      for (const e of C) { const r = preview(st, act, e); if (r && (mn == null || (r.toE | 0) < mn)) mn = r.toE | 0; }
+      eOut = { hit: mn | 0, to: Math.max(0, E.hp - (mn | 0)) };
+      take(run(C));
+      if (PB.may != null) { const s = v9Slot(PB, PB.may); take(run(s && s.hid ? v9HidCands(st, PB, true) : s ? v9Cands(st, s) : [])); }
+    } else {
+      PB.list.forEach((x, k) => { if (k === v9SlotOf(PB, x.i)) take(run(x.b.hid ? v9HidCands(st, PB, PB.may === k) : v9Cands(st, v9Slot(PB, k)))); });
+    }
+    if (worst == null) worst = hp0;
+    return { e: eOut, p: { hit: Math.max(0, P.hp - worst), to: Math.max(0, worst) }, zero: worst <= 0, kill: !!eOut && E.hp - eOut.hit <= 0 };
+  }
+
   function resolveTurn(st, act, opts) {
     opts = opts || {};
     if (!isLegal(st, act) || !st.plan) return [];
+    // v9：揭曉用的公開盤面＝這一手開始時你看到的那一份（view 的 eBacks／raise／may）。要在發動輔助牌之前記：抽牌（deckCut）會拿走他手上的牌、格子會挪（NOTES-DUEL「修正」m1）。H9＝那時他的手牌（認他真的出的是哪一張）
+    const PB9 = v9Pub(st), H9 = PB9 ? st.e.hand.slice() : null;
     const P = st.p, E = st.e, plan = st.plan, p0 = P.hp, events = act.apex ? activateApex(st) : [];   // 頂點卡試做：先發動（{t:'apex'}）再結算；p0＝這手開打前你的聲望（log 的 heal 用）
     const fp = opts.forcedPlay;
     const eSide = (fp && Number.isInteger(fp.i) && E.hand[fp.i] && ATTRS.includes(fp.attr)) ? { i: fp.i, attr: fp.attr } : { i: plan.idx, attr: plan.attr };
@@ -2744,6 +2949,9 @@
       kind: r.kind, toE: r.toE, toP: r.toP, blocked: r.blocked, by: r.by, hint, bluff, notes: r.notes,
       why: plan.why, rel: plan.rel || null };                       // 11-17：why（honest｜bluff｜read｜readHonest｜ace…）、rel（他讀你時看的你上一手應對）給結果句
     if (st.script) sum.script = true;                               // 教學那場：結果句照舊念關鍵字（duel.js clashText）
+    // v9 對決線：揭曉用的公開盤面 {raise, may（這一手舉的、掛也可能的是 eBacks 的第幾格；沒有＝null）, slot（他真的出的那一格）, demo（示範偷換的那一手才有）}。只進 clash 事件與 last，不進 log。
+    //   格子編號一律是這一手開始時 view().eBacks 的編號（發動抽牌拿走他的牌也不挪；被拿走的那一格照樣是 raise／may）
+    if (PB9) { sum.v9 = { raise: PB9.raise, may: PB9.may, slot: v9SlotOf(PB9, H9.indexOf(E.hand[eSide.i])) }; if (plan.demo) sum.v9.demo = true; }
     if (st.apexMode) { sum.apex = r.apex || null; if (r.apex && r.apex.hit) S.apexHits = (S.apexHits | 0) + 1; }
     if (P.fac) { sum.fac = Object.assign({}, r.fac || {}); sum.heal = r.heal | 0; }   // 第 D 波棒二：這手觸發了哪些派別效果（{full:1…}；結果行小字在 notes）、回了幾聲望
     if (r.tag) {                                                    // v8 唱片籤這手生效了：{k, to（'e' 扣他的／'p' 扣你的）, n（實際加減；近全新是負的；簽名 0）}；統計 stats.tag
@@ -2910,7 +3118,23 @@
     // v7 A1 色背（dev/v7/SPEC.md §2 A1）：他這手手上的牌的主打色 [{a, ace}]，照 經典→冷門→硬蕊 排（同色王牌排後面）、不照手牌位置（不洩漏他出哪一格）；
     //   剩 2 張、1 張照實給（最多 backs.max 張＝暗手上限）；打完＝[]。A2 開著（a1 沒開）不給：策略與畫面只在 a1 開著時看得到色背。沒有快照＝不多這個鍵
     //   蓋一張（backs.hide 1；v7Hide 的註解）：蓋著的那張＝最後一格 {hid:true}（沒有 a、沒有 ace：顏色不出引擎）；其餘照舊排。這一手剛翻開的那格多 rev:true（上一手蓋著的那張；公開資訊）
-    if (v7On(st, 'a1')) {
+    // v9 對決線（dev/v9/SPEC.md 第 1 節；有舉牌的場次才給＝v9Raise：duel.raise 開著的對決、序章那一場的記號。沒有＝一個鍵都不多）：
+    //   eBacks：同 v7（排法一樣）；原本蓋著、這一手因為被舉而翻開的那一格多 up:true。序章那一場（沒有 v7 快照）也給，三張全亮。
+    //   raise／may：這一手他說要出的、掛著也可能的是 eBacks 的第幾格（沒有＝null；不舉牌的手兩個都 null）。只給掛在哪一格，不給真假。
+    //   eOut：這一手不會出的那幾格（沒舉、沒掛旗；有舉牌的手才有，否則 null）。
+    //   words：手牌每一格（跟 hand 對齊）照預設屬性（最高軸，並列照 經典→冷門→硬蕊）出時的詞 {attr, raise, may}（'win'｜'lose'｜'tie'｜'unk'｜null；v9Word）；
+    //     空格、休息中的牌＝null；這一手沒舉牌＝整個 words 是 null。aceWord＝王牌還能當唱片丟時它的那一組（不能丟＝null）。換屬性、發動輔助牌的詞叫 v9Word 現算。
+    const PB9 = v9Pub(st);
+    if (PB9) {
+      out.eBacks = PB9.list.map(x => Object.assign({}, x.b));
+      out.raise = PB9.raise; out.may = PB9.may;
+      const flag = PB9.raise != null || PB9.may != null;
+      out.eOut = flag ? PB9.list.map((x, k) => k).filter(k => k !== PB9.raise && k !== PB9.may) : null;
+      const sr = PB9.raise != null ? v9Slot(PB9, PB9.raise) : null, sm = PB9.may != null ? v9Slot(PB9, PB9.may) : null;
+      const wd = act => (isLegal(st, act) ? { attr: act.attr, raise: sr ? v9WordOf(st, act, sr) : null, may: sm ? v9WordOf(st, act, sm) : null } : null);
+      out.words = flag ? P.hand.map((c, i) => (c ? wd({ i, attr: topAttr(c) }) : null)) : null;
+      out.aceWord = flag && aceLive && !st.apexMode ? wd({ ace: true, attr: aceAxis(P.ace) }) : null;
+    } else if (v7On(st, 'a1')) {
       const mx = Math.max(1, (isPlain(st.v7.backs) ? st.v7.backs.max | 0 : 0) || CFG.enemyHand);
       if (st.over) out.eBacks = [];
       else if (!v7Hide(st)) out.eBacks = v7Backs(E.hand).slice(0, mx);
@@ -3002,7 +3226,13 @@
   //   trialPick(content, trial)＝newRun 的 tier（pick 夾在 0…open）；
   //   trialRecord(content, trial, sum)：一趟結束（sum＝runSummary(run)；第 0 階沒有 sum.tier）→ best[這一階]＝max；在第 open 階走到第 21 位、而且真的打了第 20 位那場
   //     （from ≤20：中繼點從第 50 位開不算）→ open＋1（最多 tiers.length）。回 {trial（新物件；pick 不動）, opened（開了第幾階，0＝沒開）, passed, record（這一階破紀錄）}
-  function trialTiers(content) { const L = trialCfg(content).tiers; return (Array.isArray(L) ? L : []).map((x, i) => ({ k: i + 1, name: (x && x.name) || '', text: (x && x.text) || '' })); }
+  //   v9 對決線（SPEC 1-5）：trialTiers(content, x)，x＝這一趟（run；讀 run.v9）或 v9Of 的快照。半指拿掉（duel.noHalf）的一趟，content.v9.duel.ui.tiers 裡有寫的那幾階換成新的名字與那一行
+  //     （鍵＝原本的名字；現在只有「話少」）。沒給 x、沒有快照、noHalf 沒開＝原本的字。階數、順序、效果的鍵都不變（效果在 trialGuest 的 guestV9 換）
+  function trialTiers(content, x) {
+    const L = trialCfg(content).tiers, S = x && x.v9 ? x : isPlain(x) && isPlain(x.duel) ? { v9: x } : null;
+    const U = S && v9On(S, 'duel.noHalf') ? ((((content || {}).v9 || {}).duel || {}).ui || {}).tiers : null;
+    return (Array.isArray(L) ? L : []).map((t, i) => { const nm = (t && t.name) || '', ov = isPlain(U) && nm && isPlain(U[nm]) ? U[nm] : null; return { k: i + 1, name: (ov && ov.name) || nm, text: (ov && ov.text) || (t && t.text) || '' }; });
+  }
   function trialFix(content, trial) {
     const t = isPlain(trial) ? trial : {}, max = trialTiers(content).length;
     const open = Math.min(max, nonNeg(t.open)), pick = Math.min(open, nonNeg(t.pick)), best = {};
@@ -3028,7 +3258,8 @@
   //     聲望：基本值（C.trial.guestHp[類別] 的第 0 階值）換成 v7.arc.hp 那張分段表（菁英比照一般）；試煉階級加的（guestHp {add}）與第 31 位起的補償（guestHpSteps）照舊加在後面。
   //     品味：基本曲線（min(cap, …)＋每 slopeEvery 位 +1）到第 capTo 位封頂 v7.arc.atk.cap，之後每 every 位 +1（第 capTo＋1 位就 +1）；藏家、菁英、試煉階級的加成照舊加在後面。
   //     後段（E3；v7.arc.late，可以不給）：第 late.from 位起聲望／品味每幾位再加、唬人上限與讀你每位再升（各自封頂）；第 from 位以前逐字不動。
-  function trialGuest(content, pos, cls, tier, v7) {
+  //   v9 對決線（dev/v9/SPEC.md 第 1 節；第 6 個參數 v9＝run.v9 的快照，enemyDef 照 o.v9 給；沒給＝逐字現況）：算完上面那一套之後再照 guestV9 改幾個數（照實率、半指、不舉牌、讀你、聲望）。
+  function trialGuest(content, pos, cls, tier, v7, v9) {
     const T = trialCfg(content, tier), K = T.curve, d = Math.max(1, pos | 0);
     const ARC = v7 && v7.rules && v7.rules.b1 === true && isPlain(v7.arc) ? v7.arc : null;
     // v7 S1b 調整用的蓋值（a2 的 held.q／held.rho；沒給＝逐字現況）：照實率曲線（C.trial.curve.q 的鍵）與讀你（curve.read.rho 的鍵）的 v7 值；試煉階級加的差額照舊疊在後面
@@ -3066,9 +3297,42 @@
     let hp0 = T.guestHp[cls];
     if (ARC && isPlain(ARC.hp)) { const r = v7Step(ARC.hp[boss ? 'boss' : 'normal'], d); if (r) hp0 = (r[1] | 0) + (T.guestHp[cls] - trialCfg(content, 0).guestHp[cls]); }
     if (LATE) hp0 += lateN(LATE.hpAdd, LATE.hpEvery);
-    return { hp: hp0 + hpAdd, atk: Math.max(0, atk), def: Math.max(0, def), planner, q: r6(q),
+    const g = { hp: hp0 + hpAdd, atk: Math.max(0, atk), def: Math.max(0, def), planner, q: r6(q),
       rho: r6(Math.max(0, Math.min(1, rho))), rhoMul: R.streakMul > 0 ? +R.streakMul : 1, rhoCap: R.cap != null ? +R.cap : 0.9, rMercy: R.mercy != null ? +R.mercy : 0.7,
       beta: r6(beta), half: r6(Math.max(0, half)), none: r6(Math.max(0, none)), hit };
+    const D9 = v9 && isPlain(v9.duel) && isPlain(v9.duel.rules) ? v9.duel : null;
+    return D9 ? guestV9(content, d, cls, tier, v7, D9, g) : g;
+  }
+  // v9 對決線：各位數的客人數字（trialGuest 最後一步；D9＝run.v9.duel 的快照、g＝照現在那一套算好的這一位）。哪一條規則開著才改哪一個數，一條都沒開＝g 原樣回去。
+  //   試煉階級加的差額：g0＝同一位、第 0 階、沒有 v9 的數字（tier 0＝g 自己），「階級加的」＝g − g0，照舊疊在 v9 的值後面。
+  //   raise（照實率，E6）：第幾位在 honest 那張表裡（起點＝第 1–5 位）＝表上的值（單一值，不分出招難度）＋階級加的；不在表裡＝照原本的曲線。
+  //   noHalf（D2）：half＝0（抽到半指的那一手自動變明指，同一個 uLine）。試煉階級「話少」原本加在半指上的那一份（curve.hintMix.half.hard 的差額）改成他偷換牌的機會多那麼多（照實率減掉；SPEC 1-5）。
+  //   noneFrom（D9）：第 hint.noneFrom 位以前沒有不舉牌的手（none＝0）；試煉階級「不說」加的那一份（curve.hintMix.none.base 的差額）從原本那條曲線的起點（第 6 位）就有。第 noneFrom 位起照原本的曲線（含階級加的）。
+  //   readFrom（D9）：第 read.from 位以前不讀你（rho 0、beta 1＝唬人只有一個方向）；之後 rho＝min(原本的曲線, start＋step×(位−from))。被唬到多扣（hit）不動。
+  //   arc（E9）：聲望＋arc.hpAdd[一般與菁英 normal｜傳說藏家 boss][第幾位]。
+  function guestV9(content, d, cls, tier, v7, D9, g) {
+    const R9 = D9.rules, r6 = x => Math.round(x * 1e6) / 1e6, num = (o, k) => (isPlain(o) && typeof o[k] === 'number' && Number.isFinite(o[k]) ? o[k] : null);
+    const K = trialCfg(content, tier).curve, K0 = tier > 0 ? trialCfg(content, 0).curve : K, g0 = tier > 0 ? trialGuest(content, d, cls, 0, v7) : g;
+    const mix = (C, k) => (isPlain(C.hintMix) && isPlain(C.hintMix[k]) ? C.hintMix[k] : {});
+    let q = g.q;
+    if (R9.raise === true) { const h = num(D9.honest, d); if (h != null) q = h + (g.q - g0.q); }
+    if (R9.noHalf === true) {
+      const add = (+mix(K, 'half').hard || 0) - (+mix(K0, 'half').hard || 0);
+      if (add > 0) q -= add;
+      g.half = 0;
+    }
+    g.q = r6(Math.max(0, Math.min(1, q)));
+    if (R9.noneFrom === true) {
+      const from = num(D9.hint, 'noneFrom'), NO = mix(K, 'none'), add = (+NO.base || 0) - (+mix(K0, 'none').base || 0);
+      if (from != null && d < from) g.none = add > 0 && NO.from > 0 && d >= NO.from ? r6(Math.min(1, add)) : 0;
+    }
+    if (R9.readFrom === true && isPlain(D9.read) && (D9.read.from | 0) > 0) {
+      const from = D9.read.from | 0, st0 = num(D9.read, 'start'), sp = num(D9.read, 'step');
+      if (d < from) { g.rho = 0; g.beta = 1; }
+      else if (g.rho > 0 && st0 != null) g.rho = r6(Math.max(0, Math.min(g.rho, st0 + (sp || 0) * (d - from))));
+    }
+    if (R9.arc === true && isPlain(D9.arc) && isPlain(D9.arc.hpAdd)) { const n = num(D9.arc.hpAdd[cls === 'boss' ? 'boss' : 'normal'], d); if (n) g.hp += n | 0; }
+    return g;
   }
   // 放水照位數機率（店主 11-16 選 C；C.trial.curve.mercyP）：第 from 位以前 1（每手都放水）；之後 max(min, p0 − step×⌊(位−from)/every⌋)
   //   預設：第 11–15 位 90%、16–20 位 80%…、第 46 位起 20%。放水唬人（qNowOf：落後時少唬）三種出招難度都吃這個機率（主線 11-16「放水前期保留」起 easy 也算）；
@@ -3676,6 +3940,9 @@
     //   沒有任何一條規則開著＝null＝不寫：run 一個欄位都不多（底座這一步 content 的 rules 是空的＝一律不寫）
     const V9 = v9Of(content, o);
     if (V9) run.v9 = V9;
+    // v9 對決線 demo（D11）：o.v9demo===true＝這一趟要示範一次偷換（畫面在新帳號的第一趟給；sim 預設不給，--v9demo 才給）→ run.v9demo＝0（還沒演）。
+    //   演過（或那一位打完了都沒機會演）之後 finishFight 改成第幾手（沒演＝−1），之後不再演；存讀檔照這個欄位。沒給、demo 那一條沒開＝不多這個欄位
+    if (V9 && o.v9demo === true && v9On(run, 'duel.demo')) run.v9demo = 0;
     // v7 C1／C3：開局帶的配件（relicStart）。c3＝只帶 o.carry 挑的那幾件（沒給＝前 carry 件）；c1＝主修只留第一件（舊存檔帶兩三件加成的）。o.relics（＝畫面的 save.relics）本身不改
     if (V7 && (V7.rules.c1 === true || V7.rules.c3 === true)) run.relics = relicStart(content, V7, o.relics, o.carry);
     // 序章猜唱片猜中的獎勵（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五）：o.guessRight＝開場老闆放的那張猜中了 → 這一趟開局多 content.guessBonus.money（guessBonusOf；沒設＝0＝不給）。
@@ -4065,7 +4332,7 @@
   function guestDef(run, content, id, pos) {
     const main = pos >= (run.mainFrom || 1) ? mainAt(run, content, pos) : null;
     const rd = run.retryDeck, deckIds = rd && rd.pos === pos && rd.id === id && Array.isArray(rd.ids) ? rd.ids : null;   // 升版前的舊 run（pinOldDeck）
-    const d = enemyDef(content, id, { pos, cls: classAt(pos), seedKey: run.seedKey, runNo: run.runNo, playerAce: run.ace, bossAce: run.bossAce, bossCard: run.bossCard, tier: run.tier, main, deckIds, v7: run.v7 || null });
+    const d = enemyDef(content, id, { pos, cls: classAt(pos), seedKey: run.seedKey, runNo: run.runNo, playerAce: run.ace, bossAce: run.bossAce, bossCard: run.bossCard, tier: run.tier, main, deckIds, v7: run.v7 || null, v9: run.v9 || null });
     if (run.dare && run.dare.round === roundOf(pos)) {           // 第 C 波踢館帖（SPEC-C §5.4）：接了的那一輪 5 位，狠角色品味 +1／耐打聲望 +4；d.dare＝來客條、對決頭上的記號
       const D = wcCfg(content).stall.dare[run.dare.mode] || {};
       d.atk += D.atk | 0; d.hp += D.hp | 0; d.dare = run.dare.mode;
@@ -4175,7 +4442,12 @@
       if (V8) { opts.v8 = V8; if (V8.rules.tag === true) opts.pTag = tagsOf(run, content, src.bag); }
     }
     // v9：帶進對決的那幾塊照 run.v9 給（序章那場不給；o.v9 false＝切磋 encStart 不給）。沒給＝這場照現在的規則
-    if (!prologue && o.v9 !== false && run.v9) { const V9 = v9Duel(run.v9); if (V9) opts.v9 = V9; }
+    if (!prologue && o.v9 !== false && run.v9) {
+      const V9 = v9Duel(run.v9);
+      if (V9) { opts.v9 = V9; if (run.v9demo === 0 && v9On(run, 'duel.demo') && run.pos === (v9Num(run, 'duel.demo.guest', 0) | 0)) opts.v9demo = true; }   // 對決線 demo：這一趟還沒演、正好是那一位
+    }
+    // v9 對決線 D15：序章那一場（教學劇本或跳過教學）不帶 v9 的規則，只給一個記號讓 view() 也給舉牌、詞與預告（startDuel 的 v9show）。這一趟沒有 duel.raise＝不給＝照舊
+    if (prologue && o.v9 !== false && v9On(run, 'duel.raise')) opts.v9show = true;
     return { pDef: playerDef(content, src, po), eDef, opts };
   }
   function startFight(run, content, o) {
@@ -4238,6 +4510,7 @@
     const met = uniq(duel.e.thrown.map(c => c.id));
     for (const id of met) if (!S.met.includes(id)) S.met.push(id);
     run.duel = null; run.duelEnemy = null;
+    if (run.v9demo === 0 && Number.isInteger(duel.v9demo)) run.v9demo = duel.v9demo > 0 ? duel.v9demo : -1;   // v9 對決線 demo：那一位打完了＝記下演在第幾手（沒機會演＝−1），之後不再演
     // 第 I 波 I-2 耐聽：這場要算（duel.wearOn）＝出牌次數先記進 run.wear（在領獎、換輪之前）；新聽膩的給領獎畫面（out.effects {t:'worn', id, n}；還在領獎＝pending.worn 也記一份，重新整理照畫）
     const worn = duel.wearOn && duel.p.plays && wearOn(run) ? wearRecord(run, content, duel.p.plays) : null;
     const pleaUp = run.pleaUp | 0; if ('pleaUp' in run) delete run.pleaUp;   // 第 D 波棒三「老客人的面子」這場加了幾（choose retry 記；打完就清）
@@ -8588,7 +8861,7 @@
     v8SignState, v8TagInfo, v8BinWord, mintQuote, mintCan, doctorCan,   // v8.1 引擎棒 E3（NOTES-E3）：簽名那一行照實寫、盲選箱子詞不寫策展箱、整新先問
     v8Ini, v8AskPool, v8AskPos, v8AskPick, v8AskRoll, v8AskShelf, askView, askLines, askSwapIds, v8AskLike, v8AskLay,   // v8.3 E5（NOTES-E5）：委託那一箱放像的
     v8Pol, v8TagTarget, v8AskPolicy, v8BlindPolicy, v8MintPick, mkMains, doctorPick, _v8Pol: V8_POL,
-    V9_NS, V9_DUEL, v9Parse, v9Of, v9Duel, v9On, v9Get, v9Num };   // v9（dev/v9/SPEC.md；底座：開關與快照）   // _v8Pol＝策略的三個數（sim --v8pol 調著量；出貨不動）   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
+    V9_NS, V9_DUEL, v9Parse, v9Of, v9Duel, v9On, v9Get, v9Num, v9Raise, v9Word, v9Peek, v9StepAt };   // v9（dev/v9/SPEC.md；底座：開關與快照）   // _v8Pol＝策略的三個數（sim --v8pol 調著量；出貨不動）   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）
   return API;
 });

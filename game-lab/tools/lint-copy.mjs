@@ -766,6 +766,29 @@ if (C.v8 && C.v8.ui) {
     for (const [k, v] of Object.entries(L)) one('v8.ui.askBy.' + w + '.' + k, v, 24, nm);
   }
 }
+// v9 畫面字（C.v9.<塊>.ui；v9Tag；dev/v9/SPEC.md；對決線的字登記在 dev/v9/build/NEWTEXT-duel.md）：每一塊的 ui 底下不管幾層，每一條字串 ≤30（不算 {x}）、
+//   不准破折號、不寫機率與百分比（SPEC 總則）、不准 v3 拿掉的系統名；試煉階級的新名字（<塊>.ui.tiers.<原名>.name）2–3 字。禁用字照掃 content.js（上面第 1 條）。LINES-REVIEW 節「v9・畫面字」
+if (C.v9 && typeof C.v9 === 'object') {
+  const NS9 = { duel: '對決線', tal: '天賦線', plant: '盆栽' };
+  const one9 = (ns, where, v) => {
+    if (typeof v !== 'string' || !v) { err(where, '不是字串'); return; }
+    if (!TAG_OK(C.v9Tag)) err(where, '沒有 tag（v9Tag）');
+    if (len(v.replace(/\$?\{\w+\}/g, '')) > 30) err(where, '超過 30 字（不算 {x}）：' + v);
+    if (/[—–]|--/.test(v)) err(where, '破折號 → ' + v);
+    if (/[%％]|機率|概率|百分之/.test(v)) err(where, '不寫機率與百分比 → ' + v);
+    for (const w of OLD_MECH) if (v.includes(w)) err(where, 'v3 拿掉的系統「' + w + '」不准出現在畫面字 → ' + v);
+    if (/\.tiers\.[^.]+\.name$/.test(where) && (len(v) < 2 || len(v) > 3)) err(where, '試煉階級的名字要 2–3 字：' + v);
+    add({ scene: 'v9・畫面字（' + (NS9[ns] || ns) + '；{x} 由畫面代入）', where, who: '（畫面字）', key: where.split('.').slice(3).join('.'), text: v, tag: C.v9Tag });
+  };
+  const walk9 = (ns, o, p, depth) => {
+    if (depth > 6) { err(p, '太多層'); return; }
+    if (typeof o === 'string') { one9(ns, p, o); return; }
+    if (Array.isArray(o)) { o.forEach((v, k) => walk9(ns, v, p + '[' + k + ']', depth + 1)); return; }
+    if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) walk9(ns, v, p + '.' + k, depth + 1); return; }
+    err(p, '不是字串');
+  };
+  for (const [ns, B] of Object.entries(C.v9)) if (B && typeof B === 'object' && B.ui != null) walk9(ns, B.ui, 'v9.' + ns + '.ui', 0);
+}
 {
   const walkC = (o, p, depth) => {
     if (depth > 8 || o == null) return;

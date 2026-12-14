@@ -20,6 +20,14 @@ export const URL0 = process.env.LAB_URL || ((process.env.LAB_BASE ? process.env.
 export const SIZES = (process.env.LAB_SIZES || '390x664,375x548,430x932,360x640').split(',').filter(Boolean).map(s => s.split('x').map(Number));
 export const SEED = '20261106';
 export const Q = (extra = '&fast=1', seed = SEED) => `${URL0}?debug=1&seed=${seed}${extra}`;
+// v9（dev/v9/SPEC.md；對決線引擎這一棒 dev/v9/build/NOTES-DUEL.md）：規則先上、畫面是下一棒。既有的 e2e 都是照現在的畫面寫的，所以開新局先預設不帶 v9（跟 seedRun 對 v7 的做法一樣）：
+//   (1) 走畫面開的新局（ui.js 開新的一趟時讀網址的 ?v9）：newPage 開的頁面，網址沒寫 v9= 的，在頁面自己的程式跑之前補上 &v9=<預設>（只動 game-lab/index.html）。
+//       預設＝環境變數 LAB_V9（沒設＝'0'＝這一趟沒有 v9 快照＝現在的規則與畫面）。要帶 v9 的測項三選一：網址自己寫 &v9=1（照 content）／&v9=all／&v9=duel.raise,…；
+//       newPage 的 opts.v9（同樣的值；'1'＝不補＝照 content）；整支測試 LAB_V9=1。
+//   (2) seedRun 直接叫 E.newRun（不經過網址）：o.v9 沒給＝false；'1'／true＝照 content；'all'；清單。
+//   畫面那一棒做完之後把這個預設翻過來（LAB_V9 預設改 '1'，或把補網址那段拿掉）。
+export const V9_DEFAULT = process.env.LAB_V9 == null ? '0' : String(process.env.LAB_V9);
+const V9_KEEP = v => ['', '1', 'on', 'true'].includes(String(v).trim().toLowerCase());   // 這幾個值＝照 content＝不補網址
 export const ALLOWED_LS = new Set(['dipGameLab_v1', 'dipGameLab_v1.bringKey', 'dipGameLab_v1.daily', 'dipGameLab_v1.bak6', 'dipGameLab_v1.bak7', 'dipGameLab_v1.bak8', 'dip:autoplay', 'dip:autoplay-consent', 'dipAutoplayHintSeen', 'dip:autoplay-hint']);
 export const results = [];
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -44,6 +52,13 @@ async function serveFromDisk(ctx) {
 export async function newPage(browser, w, h, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: opts.dpr || 1, hasTouch: true, isMobile: true });
   if (process.env.LAB_ROOT) await serveFromDisk(ctx);
+  const v9q = opts.v9 != null ? String(opts.v9) : V9_DEFAULT;                 // v9：見檔頭 V9_DEFAULT
+  if (!V9_KEEP(v9q)) await ctx.addInitScript(v => {
+    try {
+      if (/\/game-lab\/(index\.html)?$/.test(location.pathname) && !/[?&]v9=/.test(location.search))
+        history.replaceState(history.state, '', location.pathname + (location.search ? location.search + '&' : '?') + 'v9=' + v + location.hash);
+    } catch (_) {}
+  }, encodeURIComponent(v9q).replace(/%2C/gi, ','));
   const page = await ctx.newPage();
   page._errors = []; page._requests = []; page._clicks = 0; page._loadFail = [];
   // 像素店把遠端封面縮進 canvas 要 CORS；偶爾某張圖的回應沒帶 ACAO，店裡改畫色塊。這種瀏覽器自己印的 CORS 訊息不算程式錯誤。
@@ -192,12 +207,15 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
 //   o.v7（dev/v7；engine v7Parse）：沒給＝'0'＝這一趟沒有 v7 快照＝舊規則、舊畫面。這裡直接叫 E.newRun、不經過畫面的 createRun，網址的 ?v7=0 管不到它；
 //     既有的 e2e 都是照舊規則寫的（上場五張從第 16 位、沒有休息、舊的對決畫面…），所以預設種舊規則的一趟，v7 的一趟要明說：
 //     '1'／true＝照 content C.v7；'all'；'a1,b2'＝只開列出的。v7 的畫面在 tests/e2e-v7.mjs 測。
+//   o.v9（dev/v9；engine v9Parse）：沒給＝'0'＝這一趟沒有 v9 快照＝現在的規則與畫面（同 o.v7 的理由；檔頭 V9_DEFAULT）。'1'／true＝照 content C.v9；'all'；'duel.raise,duel.may'＝只開列出的。
+//     對決線的舉牌要 v7 的 a1＋a2：要種「會舉牌」的一趟，o.v7 也要開（'1'）。
 //   o.runNo（預設 1）、o.aceId（指定帶哪一張王牌，例：調暗燈光那張）：v7 的測項用
 export async function seedRun(page, o = {}) {
   await page.evaluate(o => {
     const E = window.DipLabEngine, C = window.DipLabContent;
     const nro = { seedKey: o.seedKey || '20261106', runNo: o.runNo || 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] };
     nro.v7 = o.v7 == null || o.v7 === '0' || o.v7 === 0 ? false : (o.v7 === '1' || o.v7 === 1 ? true : o.v7);
+    nro.v9 = o.v9 == null || o.v9 === '0' || o.v9 === 0 ? false : (o.v9 === '1' || o.v9 === 1 ? true : o.v9);
     const r = E.newRun(C, nro);
     if (o.aceId) r.aceId = o.aceId;
     r.tut = o.tut == null ? false : o.tut;

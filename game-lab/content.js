@@ -3835,10 +3835,38 @@
   // ===================================================================
   C.v9 = {
     on: true,
-    duel:  { rules: {} },   // 對決線之後往這裡加（SPEC 1-3）
+    // 對決線（SPEC 第 1 節「他舉一張，也可能換一張」；引擎這一棒的筆記 dev/v9/build/NOTES-DUEL.md）。rules 裡的每一條引擎都做完了才放進來；
+    //   board（新牌桌畫面）是畫面那一棒的，還沒放。這一塊要 v7 的 a1（色背）＋a2（手上有才出得了）開著才有東西可以舉（check-content 擋）。
+    //   raise    他舉一張：每一手他說要出的那張封套推高（view().raise＝eBacks 的第幾格）。照實＝真的出的就是舉的那張。照實率第 1–5 位照 honest 那張表（單一值），第 6 位起照原本的曲線
+    //   may      也可能：一手最多一張封套掛「也可能」（view().may）。鐵則＝他真的出的那一張一定是舉的或掛著也可能的那一張。他照舉的出時，照 may.decoy（第幾位起 → 掛假的機會；hash01）掛一張假的
+    //   noHalf   半指拿掉：抽到半指的那一手當明指（同一次抽句子的亂數）
+    //   hideFrom 第 backs.hideFrom 位起才蓋一張（之前三張全亮）；舉的那張一定亮著
+    //   noneFrom 第 hint.noneFrom 位起才有不舉牌的手（之前抽到的當明指）
+    //   readFrom 「讀你上一手」第 read.from 位才開：start 起步、每位 +step，不超過原本的曲線
+    //   first    第 first.guest 位第 first.hand 手一定照實、不掛也可能
+    //   demo     新帳號第一趟（newRun 的 v9demo 旗標）第 demo.guest 位：第 fromHand 手起示範一次偷換（換成剋他舉的那一色的顏色）；手上沒有那一色就順延，過了第 toHand 手就不示範
+    //   arc      聲望照 arc.hpAdd 那張表加（normal＝一般與菁英、boss＝傳說藏家；鍵＝第幾位）
+    duel: {
+      rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true },
+      may:    { decoy: { 1: 1.0, 6: 0.5 } },          // 第幾位起 → 他照舉的出時，掛一張假「也可能」的機會（取不超過這一位的最大那個鍵）
+      hint:   { noneFrom: 16 },
+      backs:  { hideFrom: 11 },
+      read:   { from: 6, start: 0.30, step: 0.05 },
+      first:  { guest: 1, hand: 1 },
+      demo:   { guest: 1, fromHand: 2, toHand: 4 },
+      honest: { 1: 0.80, 2: 0.70, 3: 0.62, 4: 0.62, 5: 0.62 },
+      arc:    { hpAdd: { normal: { 3: 2, 4: 2, 5: 2 }, boss: { 5: 0 } } },
+      // 畫面字（不進快照；畫面直接讀）。tiers＝試煉階級在 v9 的一趟換掉的名字與那一行（鍵＝C.trial.tiers 原本的名字；engine trialTiers(content, run) 會換好）：
+      //   原本「話少」（只說一半的提示多 10%）在 noHalf 開著時沒有東西可以加，效果改成他偷換牌的機會多一成（engine trialGuest）；
+      //   「不說」字不動，效果改成不舉牌的手多、而且第 6 位就有
+      ui: {
+        tiers: { 話少: { name: '手快', text: '客人更常偷換牌。' } }
+      }
+    },
     tal:   { rules: {} },   // 天賦線之後往這裡加（SPEC 第 3 節）
     plant: { on: false }    // 盆栽線（畫面層，不進快照）
   };
+  C.v9Tag = '新';
 
   // ===================================================================
   // 新玩家沒有 DipChar 時的名字與造型（roguelike.html RANDOM_NAMES 去掉敵人用掉的 8 個）

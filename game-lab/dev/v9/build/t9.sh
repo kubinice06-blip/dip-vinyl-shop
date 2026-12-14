@@ -21,12 +21,14 @@
 #   2. 現在的工作區：
 #        (a) 同 1(a) 多加 --v9 off                      → 要跟 base-a 逐位元相同
 #        (b) 同 1(b) 多加 --v9 off                      → 要跟 base-b 逐位元相同
-#        (c) 同 1(a) 多加 --v9 all                      → 要跟 base-a 逐位元相同
-#   3. cmp。任何一組不一樣＝印出前幾處差異、exit 1。
+#        (c) 同 1(a)（不加 --v9＝照 content，v9 開著）   → 對決線的檢查：JSON 寫得出來、鐵則例外 0、跟 base-a 不一樣（見下面）
+#   3. cmp。(a)(b) 任何一組不一樣＝印出前幾處差異、exit 1。
 #   sim 自己的門檻沒過會 exit 1（n=60 本來就有幾條不過），這裡不看它的結束碼，只看 JSON 有沒有寫出來。
 #
-# (c) 是底座這一步暫時加的檢查：現在 C.v9 一條規則都沒有（duel.rules、tal.rules 都是空的），所以 --v9 all 也不該多出任何東西。
-#   哪一條線先在 content 的 C.v9 加了規則，(c) 就一定不過，那時候把下面標「暫時」的那一段拿掉（或改成那條線自己要比的東西）；(a)、(b) 永遠留著。
+# (c)：底座那一步是「--v9 all 也要跟基準一樣」（那時 C.v9 一條規則都沒有）。對決線在 C.v9.duel 打開規則之後（dev/v9/build/NOTES-DUEL.md）改寫成：
+#   照 content 跑同一行（v9 開著）→ sim 跑得完、JSON 寫得出來；report.v9duel（對決線的三個數）在、有舉牌的手 > 0、鐵則例外（iron）＝0；
+#   而且 JSON 跟 base-a 不一樣（規則真的有生效；一樣＝規則沒接上）。content 沒開 duel.raise（之後主線關掉的話）＝這一組略過、算過。
+#   (a)、(b) 永遠留著。別的線（天賦）要比自己的東西＝照這個樣子再加一組，不要改 (a)(b)。
 #   之後如果有哪條線動了 v9 以外的內容（卡池、客人、老闆送的牌、教學課表），--v9 off 也會跟基準不一樣，那是內容改動不是規則改動：
 #   照 t8.sh 的做法（sim 的 --t8base 把那幾塊換回基準那一份）另外處理，不要改這裡的比法。
 set -u
@@ -70,7 +72,7 @@ JOBS=()
 [ -s "$BASE/base-b-n$N.json" ] || JOBS+=("base-b|$BASE/game-lab/sim.mjs|$OUT/base-b-n$N.json|${OFF78[*]}")
 JOBS+=("now-a|$LAB/sim.mjs|$OUT/a-off-n$N.json|--v9 off")
 JOBS+=("now-b|$LAB/sim.mjs|$OUT/b-off-n$N.json|${OFF78[*]} --v9 off")
-JOBS+=("now-c|$LAB/sim.mjs|$OUT/c-all-n$N.json|--v9 all")          # 暫時：底座這一步才有（見檔頭）
+JOBS+=("now-c|$LAB/sim.mjs|$OUT/c-on-n$N.json|")                   # 對決線：照 content（v9 開著；見檔頭 (c)）
 run_one() {
   local name sim json extra
   IFS='|' read -r name sim json extra <<< "$1"
@@ -113,8 +115,25 @@ check() {
 }
 check a "$BASE/base-a-n$N.json" "$OUT/a-off-n$N.json" "--v9 off（v7、v8 照 content 開著）"
 check b "$BASE/base-b-n$N.json" "$OUT/b-off-n$N.json" "--v7 off --v8 off --v9 off"
-# ---- 暫時（底座）：C.v9 一條規則都沒有，--v9 all 也要跟基準一樣。哪條線在 C.v9 加了規則之後，把這一行（和上面 JOBS 的 now-c 那一行）拿掉或改寫 ----
-check c "$BASE/base-a-n$N.json" "$OUT/c-all-n$N.json" "--v9 all（現在一條 v9 規則都沒有）"
+# ---- (c) 對決線：照 content（v9 開著）跑得完、鐵則例外 0、跟基準不一樣（見檔頭）----
+check_duel() {
+  local bj="$1" wj="$2" msg rc
+  if [ ! -s "$wj" ]; then echo "T9 沒過（c）：照 content（v9 開著）的 sim 沒有寫出 JSON"; tail -5 "${wj%.json}.txt"; FAIL=1; return; fi
+  msg="$(node -e '
+    const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+    if (!(r.v9 && Array.isArray(r.v9.rules) && r.v9.rules.includes("duel.raise"))) { console.log("content 沒開 duel.raise：這一組略過"); process.exit(3); }
+    const d = r.v9duel;
+    if (!d) { console.log("JSON 沒有 v9duel（對決線的三個數）"); process.exit(1); }
+    const s = "有舉牌的手 " + d.all.raise + "、他沒照舉的出 " + d.all.swapRate + "、掛也可能 " + d.all.mayRate + "、鐵則例外 " + d.iron;
+    if (!(d.all.raise > 0) || d.iron !== 0) { console.log(s); process.exit(1); }
+    console.log(s);
+  ' "$wj" 2>&1)"; rc=$?
+  if [ "$rc" = 3 ]; then echo "T9 過（c）：$msg"; return; fi
+  if [ "$rc" != 0 ]; then echo "T9 沒過（c）：照 content（v9 開著）：$msg"; FAIL=1; return; fi
+  if cmp -s "$bj" "$wj"; then echo "T9 沒過（c）：照 content（v9 開著）的 sim JSON 跟基準一模一樣（對決線的規則沒有生效？）"; FAIL=1; return; fi
+  echo "T9 過（c）：照 content（v9 開著）跑得完、跟基準不同；$msg"
+}
+check_duel "$BASE/base-a-n$N.json" "$OUT/c-on-n$N.json"
 
 if [ "$FAIL" = 0 ]; then KEEP=0; echo "T9 全過（會讀的＋新手、n=$N；基準 ${REF:0:12}）"; exit 0; fi
 exit 1

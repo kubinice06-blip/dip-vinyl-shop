@@ -2142,6 +2142,7 @@ export function v9Problems(C, E) {
     if (B.ui !== undefined) ok(obj(B.ui), 'v9.' + ns + '.ui 要是物件（那一塊的畫面字；不進快照）');
   }
   if (V.plant !== undefined && ok(obj(V.plant), 'v9.plant 要是物件')) ok(typeof V.plant.on === 'boolean', 'v9.plant.on 要是布林');
+  if (obj(V.duel)) for (const m of v9DuelProblems(C, E)) bad.push(V9_DUEL_TAG + m);   // 對決線那一塊（規則名白名單、數字的形狀與範圍；訊息一律以 V9_DUEL_TAG 開頭）
   if (E && typeof E.v9Of === 'function') {
     const J = x => JSON.stringify(x), rulesOf = (S, ns) => (S && S[ns] && S[ns].rules ? Object.keys(S[ns].rules) : []);
     const OFF = Object.assign({}, C, { v9: Object.assign({}, V, { on: false }) }), ON = Object.assign({}, C, { v9: Object.assign({}, V, { on: true }) });
@@ -2156,6 +2157,76 @@ export function v9Problems(C, E) {
     ok(!all || !('plant' in all), "engine v9Of：'all' 也不帶 plant");
     ok(!all || NS.every(ns => !all[ns] || !('ui' in all[ns])), 'engine v9Of：各塊的 ui（畫面字）不進快照');
   } else bad.push('engine 沒有 v9Of（v9 底座）');
+  return bad;
+}
+
+// v9 對決線那一塊（C.v9.duel；規格 dev/v9/SPEC.md 1-3；施工筆記 dev/v9/build/NOTES-DUEL.md）。v9Problems 會叫它，訊息前面加 V9_DUEL_TAG。
+//   規則名只准 V9_DUEL_RULES 那幾條（board＝新牌桌畫面，畫面那一棒才放）；其他的鍵只准 V9_DUEL_KEYS。
+//   寫在 rules 裡的規則（不管 true／false：?v9=all 會打開）就要有它的數字，而且在範圍裡：
+//     raise   honest＝{第幾位: 照實率}（鍵正整數、值 0.3–1）；還要 C.v7 開著 a1（色背）＋a2（手上有才出得了），不然沒有東西可以舉
+//     may     may.decoy＝{第幾位起: 掛假的機會}（鍵正整數、至少一格、值 0–1）；要先有 raise
+//     noneFrom  hint.noneFrom 正整數        hideFrom  backs.hideFrom 正整數
+//     readFrom  read.from 正整數、read.start 0–1、read.step 0–0.5
+//     first   first.guest 正整數、first.hand 1–最多手數
+//     demo    demo.guest 正整數、1 ≤ fromHand ≤ toHand ≤ 最多手數；跟 first 同一位時 fromHand 要在 first.hand 之後；要先有 raise 與 may
+//     arc     arc.hpAdd＝{normal?: {第幾位: 加幾}, boss?: {…}}（鍵正整數、值整數 −5 到 10）
+//   ui.tiers（試煉階級在 v9 的一趟換掉的名字與那一行）：鍵要是 C.trial.tiers 裡有的名字；name 2–3 字、不跟別的階撞名；text 有字。字數與禁用字在 lint-copy
+//   engine（有給才驗）：trialTiers(content, 快照) 把那幾階換成新字、階數不變；沒給快照照舊。
+export const V9_DUEL_TAG = 'v9.duel 對決線：';
+export const V9_DUEL_RULES = ['raise', 'may', 'noHalf', 'hideFrom', 'noneFrom', 'readFrom', 'first', 'demo', 'arc', 'board'];
+const V9_DUEL_KEYS = ['rules', 'may', 'hint', 'backs', 'read', 'first', 'demo', 'honest', 'arc', 'ui'];
+export function v9DuelProblems(C, E) {
+  const bad = [], ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
+  const D = C && C.v9 && C.v9.duel, obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  if (!obj(D) || !obj(D.rules)) return bad;                       // 形狀由 v9Problems 擋
+  const R = D.rules, has = k => Object.prototype.hasOwnProperty.call(R, k), on = k => R[k] === true;
+  const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi, num = (x, lo, hi) => typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi;
+  const posKeys = (T, what) => { if (!ok(obj(T), what + ' 要是物件（{第幾位: 數字}）')) return []; const ks = Object.keys(T); for (const k of ks) ok(/^[1-9]\d*$/.test(k), what + '：鍵「' + k + '」要是正整數（第幾位）'); return ks; };
+  const MAXH = (E && E.CFG && E.CFG.maxRounds) || 6;
+  for (const k of Object.keys(R)) ok(V9_DUEL_RULES.includes(k), '不認得的規則「' + k + '」（只准 ' + V9_DUEL_RULES.join(' ') + '）');
+  for (const k of Object.keys(D)) ok(V9_DUEL_KEYS.includes(k), '不認得的鍵「' + k + '」（只准 ' + V9_DUEL_KEYS.join(' ') + '）');
+  if (has('raise')) {
+    for (const k of posKeys(D.honest, 'honest')) ok(num(D.honest[k], 0.3, 1), 'honest.' + k + ' 要在 0.3–1（照實率）：' + D.honest[k]);
+    const V7 = C.v7;
+    if (on('raise') && C.v9.on === true) ok(obj(V7) && V7.on === true && obj(V7.rules) && V7.rules.a1 === true && V7.rules.a2 === true, 'raise 開著要 C.v7 的 a1（色背）＋a2（手上有才出得了）也開著，不然沒有東西可以舉');
+  }
+  if (has('may')) {
+    const ks = posKeys(obj(D.may) ? D.may.decoy : undefined, 'may.decoy');
+    ok(ks.length > 0, 'may.decoy 至少要有一格');
+    for (const k of ks) ok(num(D.may.decoy[k], 0, 1), 'may.decoy.' + k + ' 要在 0–1：' + D.may.decoy[k]);
+    if (on('may')) ok(on('raise'), 'may 開著要先開 raise（沒舉牌就沒有也可能）');
+  }
+  if (has('noneFrom')) ok(obj(D.hint) && int(D.hint.noneFrom, 1, 9999), 'hint.noneFrom 要是正整數（第幾位起才有不舉牌的手）');
+  if (has('hideFrom')) ok(obj(D.backs) && int(D.backs.hideFrom, 1, 9999), 'backs.hideFrom 要是正整數（第幾位起才蓋一張）');
+  if (has('readFrom')) ok(obj(D.read) && int(D.read.from, 1, 9999) && num(D.read.start, 0, 1) && num(D.read.step, 0, 0.5), 'read 要是 {from 正整數, start 0–1, step 0–0.5}');
+  const F = D.first, M = D.demo;
+  if (has('first')) ok(obj(F) && int(F.guest, 1, 9999) && int(F.hand, 1, MAXH), 'first 要是 {guest 正整數, hand 1–' + MAXH + '}');
+  if (has('demo')) {
+    if (ok(obj(M) && int(M.guest, 1, 9999) && int(M.fromHand, 1, MAXH) && int(M.toHand, 1, MAXH) && M.fromHand <= M.toHand, 'demo 要是 {guest 正整數, 1 ≤ fromHand ≤ toHand ≤ ' + MAXH + '}')
+      && has('first') && obj(F) && F.guest === M.guest) ok(M.fromHand > F.hand, 'demo.fromHand 要在 first.hand 之後（同一位的那一手一定照實）');
+    if (on('demo')) ok(on('raise') && on('may'), 'demo 開著要先開 raise 與 may（示範的那一手要掛也可能）');
+  }
+  if (has('arc')) {
+    if (ok(obj(D.arc) && obj(D.arc.hpAdd), 'arc.hpAdd 要是物件（{normal: {第幾位: 加幾}, boss: {…}}）')) for (const c of Object.keys(D.arc.hpAdd)) {
+      if (!ok(c === 'normal' || c === 'boss', 'arc.hpAdd：不認得的類別「' + c + '」（只准 normal〔一般與菁英〕／boss〔傳說藏家〕）')) continue;
+      for (const k of posKeys(D.arc.hpAdd[c], 'arc.hpAdd.' + c)) ok(int(D.arc.hpAdd[c][k], -5, 10), 'arc.hpAdd.' + c + '.' + k + ' 要是整數 −5 到 10：' + D.arc.hpAdd[c][k]);
+    }
+  }
+  const U = D.ui, TL = (C.trial && Array.isArray(C.trial.tiers) ? C.trial.tiers : []).map(t => (t && t.name) || '');
+  if (obj(U) && U.tiers !== undefined && ok(obj(U.tiers), 'ui.tiers 要是物件（{原本的階級名: {name, text}}）')) {
+    for (const [k, v] of Object.entries(U.tiers)) {
+      ok(TL.includes(k), 'ui.tiers：C.trial.tiers 沒有「' + k + '」這一階');
+      if (!ok(obj(v) && typeof v.name === 'string' && typeof v.text === 'string' && v.text.length > 0, 'ui.tiers.' + k + ' 要是 {name, text}')) continue;
+      ok([...v.name].length >= 2 && [...v.name].length <= 3, 'ui.tiers.' + k + '.name 要 2–3 字：' + v.name);
+      ok(!TL.some(n => n === v.name) && !Object.entries(U.tiers).some(([k2, v2]) => k2 !== k && obj(v2) && v2.name === v.name), 'ui.tiers.' + k + '.name「' + v.name + '」跟別的階撞名');
+    }
+    if (E && typeof E.trialTiers === 'function' && typeof E.v9Of === 'function' && has('noHalf')) {
+      const ON = Object.assign({}, C, { v9: Object.assign({}, C.v9, { on: true }) }), S = E.v9Of(ON, 'duel.noHalf'), a = E.trialTiers(ON), b = E.trialTiers(ON, S), c = E.trialTiers(ON, { v9: S });
+      ok(a.length === TL.length && b.length === TL.length && JSON.stringify(b) === JSON.stringify(c), 'engine trialTiers：階數不變；給快照或給 run 一樣');
+      ok(a.every((t, i) => t.name === TL[i]), 'engine trialTiers：沒給快照＝原本的名字');
+      ok(b.every((t, i) => { const ov = obj(U.tiers[TL[i]]) ? U.tiers[TL[i]] : null; return ov ? t.name === ov.name && t.text === ov.text : t.name === a[i].name && t.text === a[i].text; }), 'engine trialTiers：noHalf 開著的快照＝ui.tiers 寫的那幾階換成新字，其他照舊');
+    }
+  }
   return bad;
 }
 
