@@ -766,6 +766,43 @@ if (C.v8 && C.v8.ui) {
     for (const [k, v] of Object.entries(L)) one('v8.ui.askBy.' + w + '.' + k, v, 24, nm);
   }
 }
+// v9 盆栽養成畫面字（C.v9.plant.ui；v9PlantTag；dev/v9/SPEC.md §4；登記在 dev/v9/build/NEWTEXT-plant.md）：
+//   小卡上的字 ≤10（不算 {x}）、吐司 ≤10、老闆那三句 ≤14（連標點；照他現有的口氣：話少、不用驚嘆號）、分株確認單（標題、兩行字、兩顆鈕）；不准破折號、「櫃台」、百分比
+if (C.v9 && C.v9.plant && C.v9.plant.ui) {
+  const U9 = C.v9.plant.ui;
+  const one9 = (where, v, max, who) => {
+    if (typeof v !== 'string' || !v.trim()) { err(where, '不是字串或是空的'); return; }
+    if (!TAG_OK(C.v9PlantTag)) err(where, '沒有 tag（v9PlantTag）');
+    if (len(v.replace(/\$?\{\w+\}/g, '')) > max) err(where, '超過 ' + max + ' 字（不算 {x}）：' + v);
+    if (/[—–]|--/.test(v)) err(where, '破折號 → ' + v);
+    if (/櫃台/.test(v)) err(where, '要寫「櫃檯」→ ' + v);
+    if (/[%％]|機率/.test(v)) err(where, '不寫機率、百分比 → ' + v);
+    if (who && /[!！]/.test(v)) err(where, '老闆不用驚嘆號 → ' + v);
+    add({ scene: 'v9・盆栽養成（特寫小卡、吐司、老闆三句、分株確認單；{x} 由畫面代入）', where, who: who || '（畫面字）', key: where.split('.').pop(), text: v, tag: C.v9PlantTag });
+  };
+  one9('v9.plant.ui.name', U9.name, 4);
+  if (!Array.isArray(U9.stages) || U9.stages.length !== 6) err('v9.plant.ui.stages', '要六個階段名');
+  else U9.stages.forEach((v, i) => one9('v9.plant.ui.stages[' + i + ']', v, 4));
+  if (!Array.isArray(U9.left) || U9.left.length !== 3) err('v9.plant.ui.left', '要三句（第 0、1、2 階的進度）');
+  else U9.left.forEach((v, i) => { one9('v9.plant.ui.left[' + i + ']', v, 10); if (typeof v === 'string' && !v.includes('{n}')) err('v9.plant.ui.left[' + i + ']', '要有 {n}'); });
+  for (const k of ['buds', 'flowers', 'water']) { one9('v9.plant.ui.' + k, U9[k], 10); if (typeof U9[k] === 'string' && !U9[k].includes('{n}')) err('v9.plant.ui.' + k, '要有 {n}'); }
+  one9('v9.plant.ui.dry', U9.dry, 10);
+  for (const k of ['leaf', 'pot', 'bud', 'bloom']) one9('v9.plant.ui.toast.' + k, (U9.toast || {})[k], 10);
+  one9('v9.plant.ui.ownerFirst', U9.ownerFirst, 14, '老闆');
+  one9('v9.plant.ui.ownerHint', U9.ownerHint, 14, '老闆');
+  one9('v9.plant.ui.ownerSplit', U9.ownerSplit, 14, '老闆');
+  one9('v9.plant.ui.got', U9.got, 6);
+  // 分株的確認單：標題 ≤6、每行 ≤16（390 寬一行放得下）、鈕 ≤6
+  const SP9 = U9.split || {};
+  one9('v9.plant.ui.split.title', SP9.title, 6);
+  if (!Array.isArray(SP9.body) || !SP9.body.length || SP9.body.length > 2) err('v9.plant.ui.split.body', '要一到兩行');
+  else SP9.body.forEach((v, i) => one9('v9.plant.ui.split.body[' + i + ']', v, 16));
+  one9('v9.plant.ui.split.yes', SP9.yes, 6);
+  one9('v9.plant.ui.split.no', SP9.no, 6);
+  for (const k of Object.keys(SP9)) if (!['title', 'body', 'yes', 'no'].includes(k)) err('v9.plant.ui.split.' + k, '這個鍵沒有進檢查');
+  const known9 = new Set(['name', 'stages', 'left', 'buds', 'flowers', 'water', 'dry', 'toast', 'ownerFirst', 'ownerHint', 'ownerSplit', 'got', 'split']);
+  for (const k of Object.keys(U9)) if (!known9.has(k)) err('v9.plant.ui.' + k, '這個鍵沒有進檢查（新字要加進 lint-copy 這一段與 NEWTEXT-plant.md）');
+}
 {
   const walkC = (o, p, depth) => {
     if (depth > 8 || o == null) return;

@@ -622,7 +622,8 @@ async function v0Shots(browser, w, h, base, o = {}) {
   try {
     await page.addInitScript(RNG);
     await page.clock.install({ time: new Date('2026-12-01T20:00:00+08:00') });
-    const url = `${base}/game-lab/index.html?debug=1&seed=${SEED}${o.v8on ? '' : '&v8=0'}`;
+    // v9 盆栽養成開著的時候來客畫面多一顆水滴：這一項比的是 v8 的開關，v9 一律關著（?v9=0；改版前那一份不認得、沒差），對照組（v8 開著）也一樣
+    const url = `${base}/game-lab/index.html?debug=1&seed=${SEED}&v9=0${o.v8on ? '' : '&v8=0'}`;
     const title = () => window.__lab && window.__lab.screen && window.__lab.screen() === 'title';
     // 假時鐘一律推固定的量（店景時間、選中框的虛線、眨眼都照它走：兩頁推得一樣多＝同一格）；推完還沒到才多推（照實記在 late）
     let late = 0;
