@@ -803,6 +803,34 @@ if (C.v9 && C.v9.plant && C.v9.plant.ui) {
   const known9 = new Set(['name', 'stages', 'left', 'buds', 'flowers', 'water', 'dry', 'toast', 'ownerFirst', 'ownerHint', 'ownerSplit', 'got', 'split']);
   for (const k of Object.keys(U9)) if (!known9.has(k)) err('v9.plant.ui.' + k, '這個鍵沒有進檢查（新字要加進 lint-copy 這一段與 NEWTEXT-plant.md）');
 }
+// v9 天賦的畫面字（C.v9.tal.ui；v9TalTag；dev/v9/SPEC.md 第 3 節、總則 3；施工筆記 dev/v9/build/NOTES-TAL.md；登記在 dev/v9/build/NEWTEXT-tal.md）：
+//   格的名字 ≤6、格子上那一行短效果 ≤10（不算 {x}；代入數字後 ≤12）、封面上的「本」字 1 個字、其他 ≤30（不算 {x}）；
+//   不准破折號、不寫機率與百分比、不准「版本」、屬性不准寫單字（經／冷／硬＋數字）、v3 拿掉的系統名不准出現（禁用字、櫃台、派對那些照上面第 1 條整份 content 都掃）。
+//   LINES-REVIEW 節「v9・天賦」
+if (C.v9 && C.v9.tal && C.v9.tal.ui) {
+  const N9 = C.v9.tal.nodes || {};
+  const num9 = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const one = (where, v, max, n) => {
+    if (typeof v !== 'string' || !v) { err(where, '不是字串'); return; }
+    if (!TAG_OK(C.v9TalTag)) err(where, '沒有 tag（v9TalTag）');
+    if (len(v.replace(/\$?\{\w+\}/g, '')) > max) err(where, '超過 ' + max + ' 字（不算 {x}）：' + v);
+    if (typeof n === 'number' && len(v.replace(/\{n\}/g, num9(n))) > max + 2) err(where, '代入數字後超過 ' + (max + 2) + ' 字：' + v.replace(/\{n\}/g, num9(n)));
+    if (/[—–]|--/.test(v)) err(where, '破折號 → ' + v);
+    if (/[%％]|百分|機率|幾成/.test(v)) err(where, '不寫機率與百分比 → ' + v);
+    if (/版本/.test(v)) err(where, '不准用「版本」→ ' + v);
+    if (/(^|[^一-鿿])[經冷硬]\s?[0-9０-９]/.test(v)) err(where, '屬性寫全名（經典／冷門／硬蕊）→ ' + v);
+    for (const w of OLD_MECH) if (v.includes(w)) err(where, 'v3 拿掉的系統「' + w + '」不准出現 → ' + v);
+    add({ scene: 'v9・天賦（樂歷頁「天賦」分頁的板子、「下一趟」摘要、暫停頁、櫃檯的換一批、封面上的「本」字；{x} 由畫面代入）', where, who: '（畫面字）', key: where.split('.').pop(), text: v, tag: C.v9TalTag });
+  };
+  const walk9 = (o, p) => {
+    for (const [k, v] of Object.entries(o)) {
+      if (v && typeof v === 'object') { walk9(v, p + '.' + k); continue; }
+      const grp = p.split('.').pop(), node = ['node', 'short', 'fx', 'sum'].includes(grp) && N9[k] ? N9[k] : null;
+      one(p + '.' + k, v, grp === 'node' ? 6 : grp === 'short' ? 10 : k === 'mark' ? 1 : 30, grp === 'short' && node ? node.n : undefined);
+    }
+  };
+  walk9(C.v9.tal.ui, 'v9.tal.ui');
+}
 {
   const walkC = (o, p, depth) => {
     if (depth > 8 || o == null) return;
