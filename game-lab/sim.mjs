@@ -146,6 +146,12 @@
 //                            清單＝只開列出的（名字帶命名空間「塊.規則」，塊＝duel｜tal；只寫 duel 或 tal＝那一整塊全開；規則要是 content C.v9 那一塊 rules 裡有的鍵，不分大小寫）；
 //                            沒給＝照 content C.v9 各塊的 rules。有任何一條生效時 report 多 v9（arg、rules〔'duel.raise' 這種全名〕、cfg 快照）；一條都沒生效＝JSON 不多任何欄位。
 //                            底座這一步 content 一條規則都沒有：off、all、沒給三種的 JSON 都跟基準逐位元相同（t9.sh 比的是 off 兩組與 all 一組；「沒給」那一份它不比）
+//     --board fav=<箱>,find=<格>,kit=<格>   v9 天賦（dev/v9/build/NOTES-TAL.md）：每一趟開局帶這塊板子（newRun 的 o.board；排＝C.v9.tal.rows 的 id、格＝那一排 nodes 裡的；
+//                            例 --board fav=jazz,find=keep,kit=cash、--board kit=swap、--board fav=tw）。沒給＝板子是空的（＝JSON 一個欄位都不多；拿掉 report.v9 之後跟 --v9 off 相同＝t9-tal.sh）。
+//                            給了：report 多 board、每格多 talx（第 6／11 位首戰開打前包包與上場的本命張數、一趟買幾張、多看的那一張收下幾成、換一批幾次、結束時的錢）。
+//                            帶「換一批」的板子：每輪買完之後還能換就換一批、再照 shopPolicy 買一次（引擎的策略不知道有這一格；只在這裡接）。
+//     --favbot               會湊的機器人（量尺 N1；要 --board 有 fav）：包包裡本命唱片還不到 5 張時，戰利品有本命唱片就拿那一張、櫃檯有本命唱片買得起就買一張（每位一張）、
+//                            盲選紙上寫著本命箱的那一包買得起就買。只在這支模擬裡接，引擎的策略不動
 //   --hpx            v6 第 2 段：JSON 每格多 hpx（首戰開打時聲望滿的比例／平均剩幾成〔分段〕、打贏回多少、冬瓜茶每杯實回／洗唱片、耐聽分段、第一次聽膩在第幾位）；scratchpad v6/s2/design.md
 //   --lineupFrom k   上場制從第 k 位那一輪起（newRun lineupFrom；沒給＝content 的 from 11，--safety＝新帳號第一趟 firstRunFrom 11）　--bench n＝每趟替補格（newRun lineupBonus＝樂歷 Lv3；配件側袋另 +1）
 //   --lubase <json>  同 n、同 cap、同旗標、上場與耐聽都關的 --json：W2（會讀的到第 50 位 −4～+1 點、一般玩家中位 −3～+1 位、新手第 1–3 位死亡 ≥ 關 −1 點、到第 10 位 ≤ +2 點；n ≥ 4000 才判）、
@@ -347,6 +353,27 @@ const V9_WANT = V9_ARG == null ? undefined : EN.v9Parse(V9_ARG);        // undef
 const V9_EFF = EN.v9Of(C, { v9: V9_WANT });                             // 這次模擬生效的快照（null＝沒有 v9；content 一條規則都沒有的時候 all 也是 null）
 if (V9_ARG != null && V9_ARG !== 'off' && !(C.v9 && C.v9.on === true)) { console.error('--v9 ' + V9_ARG + '：content 的 C.v9.on 關著（或沒有 C.v9），開不了'); process.exit(2); }
 const V9_RULES_ON = V9_EFF ? Object.keys(V9_EFF).flatMap(ns => Object.keys(V9_EFF[ns].rules).map(k => ns + '.' + k)) : [];   // 生效的規則（全名）
+// v9 天賦（見檔頭）：--board fav=<箱>,find=<格>,kit=<格>（每一趟開局帶的板子）、--favbot（會湊的機器人）。板子照這次生效的快照驗（那一排、那一格的規則要開著）
+const BOARD_ARG = arg('board', null), FAVBOT = argv.includes('--favbot');
+const BOARD = (() => {
+  if (BOARD_ARG == null) return null;
+  const K = V9_EFF && V9_EFF.tal ? EN.talCfg(Object.assign({}, C, { v9: Object.assign({}, C.v9, { on: true, tal: Object.assign({}, C.v9.tal, { rules: V9_EFF.tal.rules }) }) })) : null;
+  const die = m => { console.error('--board ' + BOARD_ARG + '：' + m + '（寫法 fav=<箱>,find=<格>,kit=<格>；排 ' + (K ? K.rows.map(R => R.id + (R.id === 'fav' ? '＝' + K.bins.join('|') : '＝' + R.nodes.join('|'))).join('、') : '（沒有）') + '）'); process.exit(2); };
+  if (!K) die('這次模擬沒有天賦板子（C.v9.tal 的規則沒開，或 --v9 把它關了）');
+  const b = {};
+  for (const kv of BOARD_ARG.split(',').filter(Boolean)) {
+    const [k, v] = kv.split('='), R = K.rows.find(x => x.id === k);
+    if (!R || !v || k in b) die('不認得「' + kv + '」');
+    if (R.id === 'fav' ? !K.bins.includes(v) : !R.nodes.includes(v)) die('「' + k + '」那一排沒有「' + v + '」');
+    b[k] = v;
+  }
+  for (const R of K.rows) if (R.fav && b[R.id] && !b.fav) die('「' + R.id + '」那一排要先有本命（fav=<箱>）');
+  if (!Object.keys(b).length) die('一格都沒有');
+  return b;
+})();
+if (FAVBOT && !(BOARD && BOARD.fav)) { console.error('--favbot 要跟 --board fav=<箱>,… 一起用'); process.exit(2); }
+const FAV_GOAL = 5;                                                     // 會湊的機器人湊到幾張就照原本的策略（N1 的第二個門檻）
+const BOARD_SWAP = !!BOARD && Object.values(BOARD).includes('swap');
 const V7_T7POL = arg('v7t7', 'v7reader');
 // --v7lite（E3）：手型統計照記，但不跑對照策略（每手六支對照、T7 拿掉配件、每場同場對打）＝快很多；T1／T3 第三格／T4／T7 那幾列量不到，深度、T2、T9、耐聽、T12 照量。
 //   不取亂數、不改狀態（那幾樣本來就只在拷貝上算），所以每一趟的結果跟不加這個旗標逐手相同
@@ -785,7 +812,10 @@ function runOnce(pol, flow, i, A, X) {
   if (V7_EFF) o0.v7Prologue = true;                                     //   sim 每一趟都先打序章那一場：量 v7 時這一趟照樣快照（那一場本身照舊規則）
   if (V8_WANT !== undefined) o0.v8 = V8_WANT;                           // v8（--v8；沒給＝不加這欄＝照 content C.v8）
   if (V9_WANT !== undefined) o0.v9 = V9_WANT;                           // v9（--v9；沒給＝不加這欄＝照 content C.v9）
+  if (BOARD) o0.board = Object.assign({}, BOARD);                       // v9 天賦（--board；沒給＝不加這欄＝板子是空的）
   const run = EN.newRun(C, o0);
+  const TX = BOARD ? { at: {}, favBuy: 0, favTake: 0, blindFav: 0, shop2: 0, shopFav: 0 } : null;   // v9 天賦量尺（每趟；--board 才記）
+  const favN = ids => ids.filter(id => EN.favHit(run, C, id)).length, bagPowerOf = id => EN.power(C.cards[id] || {});
   const RM = [], CW = A.cw || null; let rmSeen = 0;                       // 第 C 波：每輪開頭（攤位之前）的錢；踢館帖那輪首戰
   const LS = A.lt || null, WS = A.wt || null, wantSet = WS ? new Set(run.want) : null;
   let lotRef = null, lotRec = null, shelfPos = 0;
@@ -836,6 +866,10 @@ function runOnce(pol, flow, i, A, X) {
       if (flow === 'cards' && ch.type === 'relic') ch = { type: 'skip' };
       if (flow === 'relics' && ch.type === 'take') ch = p.need === 'cardOrRelic' && !p.relicDone ? (EN.runPolicy(run, C, { preferRelic: true })) : { type: 'skip' };
       if (flow === 'relics' && ch.type === 'take') ch = { type: 'skip' };
+      if (FAVBOT && flow === 'smart' && p.type === 'reward' && !p.cardDone && Array.isArray(p.cards) && favN(run.bag) < FAV_GOAL && !(ch.type === 'take' && EN.favHit(run, C, ch.cardId)) && ch.type !== 'relic') {
+        const fv = p.cards.filter(id => EN.favHit(run, C, id) && !run.bag.includes(id)).sort((x, y) => bagPowerOf(y) - bagPowerOf(x) || (x < y ? -1 : 1))[0];   // 會湊：這一列有本命唱片就拿總星最高的那一張
+        if (fv) { const t = { type: 'take', cardId: fv }, w = JSON.parse(JSON.stringify(run)); if (EN.choose(w, C, t).ok) { ch = t; TX.favTake++; } }
+      }
       ok(EN.choose(run, C, ch), 'runPolicy', ch);
       { const B = srcBuy(), n = srcTag(lastReached < 1 ? 'start' : 'loot'); if (B && lastReached >= 1) B.loot += n; }   // 第 1 位開打前拿到的（序章男子那張）算開局牌
       continue;
@@ -880,7 +914,20 @@ function runOnce(pol, flow, i, A, X) {
       const m0 = run.money, r = EN.choose(run, C, ch); ok(r, 'shopPolicy', ch);
       if (SRC) { const B = srcBuy(), n = srcTag('shop'); if (B) { if (ch.type === 'buy') { B.shop += n; B.shopSpent += m0 - run.money; } else if (ch.type === 'sell') B.sold++; } }
       for (const e of r.effects) if (e.reclaim) EP.reclaim[e.reclaim]++;
-      if (ch.type === 'buy') { if (LS) { LS.buy++; if (ch.key === 'feature') LS.buyF++; } if (WS && wantSet.has(ch.cardId)) WS.bought++; }
+      if (ch.type === 'buy') { if (LS) { LS.buy++; if (ch.key === 'feature') LS.buyF++; } if (WS && wantSet.has(ch.cardId)) WS.bought++; if (TX && EN.favHit(run, C, ch.cardId)) TX.shopFav++; }
+    }
+    if (BOARD_SWAP && flow === 'smart' && EN.canShop(run) && EN.swapInfo(run, C).ok) {   // v9 天賦「換一批」：買完還能換就換、再買一次（等於每輪多看一排配件）
+      ok(EN.choose(run, C, { type: 'relicSwap' }), 'relicSwap', {});
+      for (const ch of EN.shopPolicy(BROWSE < 16 ? browseView(run) : run, C, 'smart', NO_THIN ? { thin: false } : undefined)) { ok(EN.choose(run, C, ch), 'shopPolicy（換一批之後）', ch); TX.shop2++; if (ch.type === 'buy' && EN.favHit(run, C, ch.cardId)) TX.shopFav++; if (SRC) { const B = srcBuy(), n = srcTag('shop'); if (B && ch.type === 'buy') B.shop += n; } }
+    }
+    if (FAVBOT && flow === 'smart' && EN.canShop(run) && favN(run.bag) < FAV_GOAL) {     // v9 會湊的機器人：盲選紙上寫著本命箱的那一包、櫃檯上的本命唱片（每位各最多一張；買不起就算了）
+      const BV = EN.blindView(run, C), bi = BV && BV.can ? BV.packs.findIndex(P => P.bin === BOARD.fav) : -1;
+      if (bi >= 0 && EN.choose(run, C, { type: 'blindBuy', which: bi }).ok) { TX.blindFav++; if (SRC) srcTag('shop'); }
+      if (favN(run.bag) < FAV_GOAL) {
+        const cs = []; for (const key of Object.keys(run.shop.bins)) for (const id of run.shop.bins[key]) if (EN.favHit(run, C, id) && !run.bag.includes(id)) cs.push({ key, id });
+        cs.sort((x, y) => bagPowerOf(y.id) - bagPowerOf(x.id) || (x.id < y.id ? -1 : 1));
+        for (const x of cs) if (EN.choose(run, C, { type: 'buy', key: x.key, cardId: x.id }).ok) { TX.favBuy++; if (SRC) srcTag('shop'); break; }
+      }
     }
     { const rb0 = RADIO.bought, rs0 = RADIO.spent;
       if (flow === 'smart' && EN.canShop(run)) radioSmart(run, RADIO);
@@ -900,6 +947,7 @@ function runOnce(pol, flow, i, A, X) {
     const hb = HX && !prologue ? hxBand(d) : -1, hp0 = run.hp, mx0 = run.maxHp, hw0 = HX && run.stats.wear ? Object.assign({}, run.stats.wear) : null;
     if (hb >= 0 && att === 0) { const B = HX.b[hb]; B.f++; if (run.hp >= run.maxHp) B.full++; B.r += run.hp / Math.max(1, run.maxHp); B.miss += run.maxHp - run.hp; B.mx += run.maxHp; }
     if (V8X && !prologue && att === 0 && V8X.X.money[d]) { V8X.X.money[d].n++; V8X.X.money[d].sum += run.money; }   // v8 W6：第 10／15 位首戰開打前的錢
+    if (TX && !prologue && att === 0 && (d === 6 || d === 11) && !TX.at[d]) TX.at[d] = { bag: favN(run.bag), lu: favN(EN.lineupOf(run, C)), n: run.bag.length };   // v9 N1：第 6／11 位首戰開打前包包與上場的本命張數
     const f = EN.startFight(run, C, APEX ? { apex: true } : APEX0 ? { apex: false } : {});
     if (TR && f) TR.push(['f', d, f.duel.e.hkey >>> 0]);
     if (V8X && f && !prologue && att === 0 && V8X.X.tagLu[d]) {        // v8 W4：第 11／16 位首戰那一場牌堆裡帶籤幾張
@@ -985,6 +1033,7 @@ function runOnce(pol, flow, i, A, X) {
     ...(UNLOCK ? { aces: (run.acesWon || []).length, unlocks: (run.acesWon || []).filter(id => !(run.unlock.tiers || []).includes(EN.tierOfApex(C, id))).length,
     trialAces: (run.acesWon || []).filter(id => !Object.values(C.aces).includes(id)).length } : {}),
     ...(G2_ON ? { g2: g2Of(run) } : {}),
+    ...(TX ? { tal: Object.assign(TX, { st: Object.assign({ lootRows: 0, favLoot: 0, favLootTake: 0, swap: 0 }, (run.stats && run.stats.tal) || {}), favEnd: favN(run.bag), blindBuy: (S.v8 && S.v8.blind) | 0 }) } : {}),
     ...(X && X.keep ? { run } : {}) };
 }
 // --returning prev[:k]（v7 C3 對照；見檔頭）：先照新帳號打一趟（不記進這一格），再開第二趟、從上一趟結束時身上的配件挑 k 件帶
@@ -1057,6 +1106,20 @@ function accZero(flow) {
   if (V8_STATS) A.v8x = v8xZero();                                       // v8 量尺統計（--v8 有規則生效或 --v8stats 才記、JSON 才多 v8x）
   return A;
 }
+// v9 天賦量尺（--board 才有；每格 talx）：at6／at11＝走到那一位的趟裡，首戰開打前包包／上場的本命張數（平均、≥3 張的比例、≥5 張的比例）；
+//   loot＝帶「多看一張」打贏幾列、多看了幾張、收下幾張（每趟平均）與收下的比例；swap＝每趟換一批幾次、換完又買了幾樣；fav＝會湊的機器人每趟為了湊多拿／多買／盲選買了幾張；
+//   buy＝每趟在櫃檯買幾張唱片（S.bought）；favShop＝其中幾張是本命唱片（策略自己買的＋會湊的機器人多買的；N7「一趟買幾張」）；moneyEnd＝結束時的錢；favEnd＝結束時包包裡本命幾張
+function talStatsOf(recs, n) {
+  const T = recs.map(r => r.tal).filter(Boolean), av = f => (T.length ? T.reduce((s, t) => s + f(t), 0) / T.length : null), r3 = x => (x == null ? null : Math.round(x * 1000) / 1000);
+  const at = d => { const L = T.map(t => t.at[d]).filter(Boolean), m = f => (L.length ? L.reduce((s, x) => s + f(x), 0) / L.length : null);
+    return { n: L.length, bag: r3(m(x => x.bag)), bag3: r3(m(x => (x.bag >= 3 ? 1 : 0))), bag5: r3(m(x => (x.bag >= 5 ? 1 : 0))), lu: r3(m(x => x.lu)), lu3: r3(m(x => (x.lu >= 3 ? 1 : 0))), lu5: r3(m(x => (x.lu >= 5 ? 1 : 0))), bagN: r3(m(x => x.n)) }; };
+  const rows = T.reduce((s, t) => s + t.st.lootRows, 0), more = T.reduce((s, t) => s + t.st.favLoot, 0), took = T.reduce((s, t) => s + t.st.favLootTake, 0);
+  return { at6: at(6), at11: at(11),
+    loot: { rows: r3(av(t => t.st.lootRows)), more: r3(av(t => t.st.favLoot)), took: r3(av(t => t.st.favLootTake)), moreRate: rows ? r3(more / rows) : null, takeRate: more ? r3(took / more) : null },
+    swap: { n: r3(av(t => t.st.swap)), bought: r3(av(t => t.shop2)) },
+    fav: { take: r3(av(t => t.favTake)), buy: r3(av(t => t.favBuy)), blind: r3(av(t => t.blindFav)) },
+    buy: r3(recs.reduce((s, r) => s + r.bought, 0) / n), favShop: r3(av(t => t.shopFav + t.favBuy)), blindBuy: r3(av(t => t.blindBuy)), moneyEnd: r3(recs.reduce((s, r) => s + r.money, 0) / n), favEnd: r3(av(t => t.favEnd)) };
+}
 function runCell(pol, flow, n) {
   const A = accZero(flow);
   const recs = [];
@@ -1108,6 +1171,7 @@ function runCell(pol, flow, n) {
     ...(A.v7h ? { v7h: v7hOut(A.v7h) } : {}),
     ...(A.v8x ? { v8x: v8xOut(A.v8x, n) } : {}),
     ...(G2_ON ? { gear2: g2Stats(recs, n) } : {}),
+    ...(BOARD ? { talx: talStatsOf(recs, n) } : {}),
     ...(A.fx ? { fac: { fights: A.fx.fights, hands: A.fx.hands / Math.max(1, A.fx.fights), perFight: Object.fromEntries(FAC_KEYS.filter(k => A.fx.k[k]).map(k => [k, A.fx.k[k] / Math.max(1, A.fx.fights)])),
       picks: Object.fromEntries(Object.entries(A.fx.picks).map(([k, v]) => [k, v / n])) } } : {}),
     ...(A.lt ? { lot: lotStats(A.lt, n) } : {}),
@@ -1577,12 +1641,14 @@ if (RET_PREV) console.log('\n老玩家（--returning prev）：每一趟先照�
 if (V7_EFF) report.v7 = { arg: V7_ARG, rules: Object.keys(V7_EFF.rules), impl: EN.V7_IMPL.filter(k => V7_EFF.rules[k]), cfg: V7_EFF };   // v7：有規則生效才多這個鍵（--v7 off＝JSON 跟沒有 v7 之前逐位元相同）
 if (V8_EFF) report.v8 = { arg: V8_ARG, rules: Object.keys(V8_EFF.rules), impl: EN.V8_IMPL.filter(k => V8_EFF.rules[k]), cfg: V8_EFF };   // v8：有規則生效才多這個鍵（--v8 off＝JSON 跟沒有 v8 之前逐位元相同）
 if (V9_EFF) report.v9 = { arg: V9_ARG, rules: V9_RULES_ON, cfg: V9_EFF };   // v9：有規則生效才多這個鍵（--v9 off＝JSON 跟沒有 v9 之前逐位元相同；T9）
+if (BOARD) report.board = Object.assign({ board: BOARD }, FAVBOT ? { favbot: FAV_GOAL } : {});   // v9 天賦：--board 才多這個鍵（每格多 talx）
 if (V7_STATS) report.v7stats = Object.assign({ bands: V7_BKEY, probes: V7_PROBES, t7: V7_T7POL, src: V7_SRC }, V7_LITE ? { lite: true } : {});
 if (V8_STATS) report.v8stats = { bands: V7_BKEY, pol: Object.assign({}, EN._v8Pol) };   // v8 量尺統計（每格 v8x）；pol＝策略的三個數（--v8pol）
 if (V7_POLARG || V7_LOOKARG) report.v7pol = { pol: Object.assign({}, EN._v7Pol), look: Object.assign({}, EN._v7Look) };
 if (V7_EFF) console.log('\nv7（--v7 ' + (V7_ARG || '照 content') + '）：生效 ' + Object.keys(V7_EFF.rules).join('、') + '；序章那一場照舊規則');
 if (V8_EFF) console.log((V7_EFF ? '' : '\n') + 'v8（--v8 ' + (V8_ARG || '照 content') + '）：生效 ' + Object.keys(V8_EFF.rules).join('、') + '；策略照 engine v8 策略（委託、盲選、戰利品同分拿帶籤、整新）');
 if (V9_EFF) console.log((V7_EFF || V8_EFF ? '' : '\n') + 'v9（--v9 ' + (V9_ARG || '照 content') + '）：生效 ' + V9_RULES_ON.join('、') + '；序章那一場照現在的規則');
+if (BOARD) console.log('\nv9 天賦（--board ' + BOARD_ARG + (FAVBOT ? ' --favbot' : '') + '）：' + (EN.boardLines(C, BOARD).join('；') || JSON.stringify(BOARD)));
 if (V8_STATS) console.log('v8 量尺統計寫進 JSON 每格的 v8x（量尺表：node game-lab/dev/v8/build/rulers.mjs <開.json> --off <關.json>）');
 if (V7_STATS) console.log((V7_EFF ? '' : '\n') + 'v7 手型統計寫進 JSON 每格的 v7h（量尺表：node game-lab/dev/v7/build/rulers.mjs <json>）');
 if (TALENT || LADDER) console.log('\n樂歷（第 D 波）：' + (TALENT ? '主幹 ' + Object.entries(TALENT).map(([k, v]) => k + ' ' + v).join('、') + '（每一趟都帶）' : '') + (TALENT && LADDER ? '；' : '') + (LADDER ? '階梯 ' + JSON.stringify(LADDER) : ''));
@@ -1611,6 +1677,12 @@ if (MODE === 'all' || MODE === 'runs') {
     for (const pol of pols) cells[flow][pol] = runCell(pol, flow, N);
   }
   report.runs = cells;
+  if (BOARD) {                                                          // v9 天賦量尺（每格 talx）
+    console.log('\n### v9 天賦（--board ' + BOARD_ARG + (FAVBOT ? ' --favbot' : '') + '）\n');
+    for (const fl of Object.keys(cells)) for (const c of Object.values(cells[fl])) if (c.talx) { const x = c.talx, pc = v => (v == null ? '—' : Math.round(v * 100) + '%');
+      console.log('- ' + c.flow + '｜' + c.pol + '：第 6 位 包包本命 ' + x.at6.bag + ' 張（≥3 ' + pc(x.at6.bag3) + '）上場 ' + x.at6.lu + '（≥3 ' + pc(x.at6.lu3) + '）；第 11 位 包包 ' + x.at11.bag + '（≥5 ' + pc(x.at11.bag5) + '）上場 ' + x.at11.lu + '（≥5 ' + pc(x.at11.lu5) + '）；每趟買 ' + x.buy + ' 張（本命 ' + x.favShop + '）、盲選 ' + x.blindBuy +
+        '；多看 ' + x.loot.more + ' 張、收下 ' + pc(x.loot.takeRate) + '；換一批 ' + x.swap.n + ' 次（又買 ' + x.swap.bought + '）；結束時 $' + Math.round(x.moneyEnd)); }
+  }
   const rows = []; for (const flow of flows) for (const pol of Object.keys(cells[flow])) rows.push(cells[flow][pol]);
   const reachStr = x => x.reach.map(p0).join('／');
 
