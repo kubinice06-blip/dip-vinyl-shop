@@ -501,6 +501,8 @@
     }
     s.regulars = fixRegulars(s.regulars);                     // 活店（SPEC-H §8）：形狀不對的欄位換回預設
     try { s.aceXp = E.fixAceXp ? E.fixAceXp(C, s.aceXp) : {}; } catch (_) { s.aceXp = {}; }   // v6 第 3 段王牌養成：只留頂點卡、正整數
+    // v9 盆栽養成：開關開著、存檔裡有那一塊才檢查（壞的欄位換預設）；關著＝原樣留著、不補也不刪（沒有就不會多這個鍵）
+    if ('plant' in s && plantOn()) { try { s.plant = PLC().fix(s.plant, plantCfg()); } catch (_) { delete s.plant; } }
     return s;
   }
   // 今日推薦存獨立鍵 .daily（舊碼整份寫回碰不到；SPEC-B §4.1）。UI.daily；改之前先 loadDaily() 重讀
@@ -660,7 +662,8 @@
   function careerLv() { return careerOk() ? E.careerLevel(C, save.career.xp) : { level: 1, into: 0, need: 100, total: 0 }; }
   function careerPts() { return careerOk() ? E.careerPoints(C, save.career) : { level: 1, total: 0, spent: 0, left: 0 }; }
   // 下一趟開局帶進 newRun 的（talentArgs：Lv8 前只有錢類；關樂歷＝{}）
-  function careerArgs() { if (!careerOk()) return {}; try { return E.talentArgs(C, save.career) || {}; } catch (e) { console.error(e); return {}; } }
+  //   v9：createRun 帶這一趟的 ?v9（nro.v9）＝talentArgs 照這一趟用不用板子給（板子＝board、舊七條不給）；沒帶＝照 content
+  function careerArgs(v9) { if (!careerOk()) return {}; try { return E.talentArgs(C, save.career, { v9: v9 }) || {}; } catch (e) { console.error(e); return {}; } }
   function seedMaxNow() { return careerArgs().seedMax || E.CFG.seedMax; }
   function ladderName(k) { return ((C.career && C.career.ui && C.career.ui.ladder) || {})[k] || ''; }
   // 細進度條（這一級 into／need）
@@ -681,7 +684,7 @@
         c.drawn.push(n);
         if (id) { if (!Array.isArray(c.got)) c.got = []; if (c.got.indexOf(id) < 0) c.got.push(id); }   // 退版到 C 版頁面會把 src 'lexp' 洗成 'gift'：loadSave 照這張單補回
       }
-      var lad = []; try { lad = (E.ladderAt(C, n) || []).map(function (L) { return L.key; }).filter(ladderName); } catch (_) {}
+      var lad = []; try { lad = (E.ladderAt(C, n) || []).filter(ladOk).map(function (L) { return L.key; }).filter(ladderName); } catch (_) {}
       out.push({ lv: n, id: id, lad: lad });
     }
     return out;
@@ -733,6 +736,8 @@
     var pg = { prof: c.prof, add: 0, lag: false, stamps: 0, levelUps: 0 };
     try { pg = E.profGain(C, c.prof, r.ace, g.total); c.prof = pg.prof; } catch (e) { console.error(e); }
     var lv1 = careerLv().level;
+    // v9 天賦：本命履歷（這一趟有本命＝那一箱「最遠走到第幾位」取大的；只是紀錄）
+    if (E.boardRecord && sum && sum.board) { try { var br = E.boardRecord(C, c, sum); if (br && br.up) save.career = c = br.career; } catch (e) { console.error(e); } }
     c.lastGain = Object.assign({ at: runTag(r), ace: r.ace, off: !!r.careerOff, prof: { add: pg.add, lag: !!pg.lag, stamps: pg.stamps | 0, levelUps: pg.levelUps | 0 } }, g);
     var ups = careerUps(lv0, lv1), q = ups.slice();
     if ((pg.levelUps | 0) > 0) q.push({ prof: r.ace, n: E.profLevel(C, c.prof[r.ace]).level, up: pg.levelUps | 0 });   // up：升了幾級（?fac=1＝派點 +up）
@@ -859,7 +864,7 @@
   function careerLineHTML() {
     if (!careerOk() || firstEver()) return '';
     var lv = careerLv(); if (lv.level < 2) return '';
-    var nx = null; try { nx = E.ladderNext(C, lv.level); } catch (_) {}
+    var nx = null; try { nx = ladNext(lv.level); } catch (_) {}
     var dot = careerPts().left > 0 || treePtsLeft() ? '<i class="cx-dot" aria-hidden="true"></i>' : '';   // 棒三審查：?fac=1 派點有剩也亮（原本只看天賦點）
     var mark = function (t) { return esc(t).replace('\u0001', lv.level + dot); };
     var full = nx && ladderName(nx.key) ? CU('line', { n: '\u0001', m: nx.lv, name: ladderName(nx.key) }) : CU('lineAll', { n: '\u0001' });
@@ -964,6 +969,8 @@
     var bar = el('div', 'lb-top page', '<div class="tt">' + esc(CU('page')) + '</div><button type="button" class="lnk" data-a="close">關閉</button>');
     pg.appendChild(bar);
     qs('[data-a=close]', bar).addEventListener('click', function (e) { stopEv(e); closePage(); });
+    // v9 天賦板子開著（E.talOn：C.v9.on＋C.v9.tal 至少一排成立）：分頁「天賦｜階梯與熟練度」（?fac=1 再加「派樹」）＝renderTal；關著＝下面原本那一頁，一個字不動
+    var BV = talView(); if (BV) { renderTal(pg, keepTop, BV); return; }
     // 第 D 波棒三（SPEC-D §2.8-2、§3.7；?fac=1 才有）：分頁「天賦｜派樹」。旗標關＝沒有分頁、派樹一行都不畫
     if (treeOn()) {
       var tab = UI.careerTab === 'tree' ? 'tree' : 'talent', tdot = treeAces().some(treeCanBuy);
@@ -980,8 +987,34 @@
       });
       if (tab === 'tree') { renderTree(pg, keepTop); return; }
     }
-    var nm = function (id) { return (U.names || {})[id] || id; };
     var powerOpen = K.talents.filter(function (T) { return T && T.cat === 'power'; }).reduce(function (m, T) { return Math.min(m, T.open | 0); }, 99);
+    var last = c.lastGain && typeof c.lastGain.total === 'number' ? CU('lastLine', { n: c.lastGain.total }) : '';
+    var body = el('div', 'lb-scroll');
+    body.innerHTML = '<div class="lb-pad cx-page">' +
+      cxHeadHTML(lv, P) +
+      (lv.level < powerOpen ? '<p class="note cx-later">' + esc(CU('powerLater', { n: powerOpen })) + '</p>' : '') +
+      (last ? '<p class="sub cx-last">' + esc(last) + '</p>' : '') + '<p class="sub cx-nr">' + esc(CU('nextRun')) + '</p>' +
+      cxGroupsHTML(lv, P) +
+      cxRespecHTML(P) +
+      cxLowerHTML(lv) +
+      '</div>';
+    pg.appendChild(body);
+    if (keepTop) body.scrollTop = keepTop;
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-buy],[data-sell],[data-a]'); if (!b || b.disabled) return;
+      cxAct(pg, b);
+    });
+  }
+  // ---- 樂歷頁的幾段（原本那一頁＝開關關著整頁照用；v9 天賦板子開著時「天賦」「階梯與熟練度」兩個分頁各拿要的那幾段；字串跟拆出來之前一個字都一樣）
+  //   頭：樂歷 Lv n・天賦點 n・進度條・這一級 a／b・下一級還要 n
+  function cxHeadHTML(lv, P) {
+    return '<div class="cx-head"><b class="lv">' + esc(CU('title', { n: lv.level })) + '</b><span class="pts' + (P.left > 0 ? ' has' : '') + '">' + esc(CU('points', { n: Math.max(0, P.left) })) + '</span></div>' +
+      careerBar(lv, 'big') + '<p class="sub cx-nx"><span>' + esc(CU('bar', { a: lv.into, b: lv.need })) + '</span><span>' + esc(CU('nextLv', { n: Math.max(0, lv.need - lv.into) })) + '</span></p>';
+  }
+  //   天賦表：一類一組（only＝只畫這幾組的 key；板子開著＝只畫 'safe'：備用說情＋新手保底）
+  function cxGroupsHTML(lv, P, only) {
+    var c = save.career, K = E.careerCfg(C), U = (C.career && C.career.ui) || {};
+    var nm = function (id) { return (U.names || {})[id] || id; };
     function row(T) {
       var k = (c.spent || {})[T.id] | 0, open = !T.soon && lv.level >= (T.open | 0), maxed = T.max > 0 && k >= T.max;
       var cost = maxed ? 0 : E.talentCost(C, T.id, k + 1);
@@ -995,13 +1028,19 @@
         (T.soon ? '' : '<div class="pm"><button type="button" class="lb-btn key" data-sell="' + esc(T.id) + '" aria-label="' + esc(nm(T.id) + ' ' + CU('sell')) + '"' + (canSell ? '' : ' disabled') + '>－</button>' +
           '<button type="button" class="lb-btn key" data-buy="' + esc(T.id) + '" aria-label="' + esc(nm(T.id) + ' ' + CU('buy')) + '"' + (canBuy ? '' : ' disabled') + '>＋</button></div>') + '</div>';
     }
-    var groups = (U.groups || []).map(function (G) {
+    return (U.groups || []).filter(function (G) { return !only || only.indexOf(G.key) >= 0; }).map(function (G) {
       var rows = K.talents.filter(function (T) { return T && (G.cats || []).indexOf(T.cat) >= 0; }).map(row).join('');
       if (G.key === 'safe') rows += '<div class="cx-row auto"><div class="tx"><div class="nm"><b>' + esc(nm('safety')) + '</b><span class="now">' + esc(CU('auto')) + '</span></div><div class="fx">' + esc((U.fx || {}).safety || '') + '</div></div></div>';
       return rows ? '<section class="cx-grp"><div class="lb-h2">' + esc(G.name) + '</div>' + rows + '</section>' : '';
     }).join('');
+  }
+  function cxRespecHTML(P) { return '<div class="cx-respec"><button type="button" class="lb-btn wide key" data-a="respec"' + ((P.spent | 0) > 0 ? '' : ' disabled') + '>' + esc(CU('respec')) + '</button></div>'; }
+  //   下半頁：關掉樂歷（Lv10 起）、解鎖階梯、流派與攤位、熟練度
+  function cxLowerHTML(lv) {
+    var c = save.career, K = E.careerCfg(C);
     // 解鎖階梯：已開的打勾、下一個亮、之後的灰。第 I 波 I-0（SPEC-I §7.3 d、CRITIQUE 9-2）：只畫做好的格——soon（「之後開放」、還沒有等級的）不畫
-    var nx = E.ladderNext(C, lv.level), lad = E.ladderList(C, lv.level).filter(function (L) { return ladderName(L.key) && !L.soon && L.lv > 0; }).map(function (L) {
+    //   v9 天賦板子開著：「Lv8 戰力天賦」那一格不列（ladOk；舊的戰力天賦不顯示、不套用）
+    var nx = ladNext(lv.level), lad = E.ladderList(C, lv.level).filter(function (L) { return ladderName(L.key) && !L.soon && L.lv > 0 && ladOk(L); }).map(function (L) {
       var cls = L.open ? 'on' : (nx && L.lv === nx.lv) ? 'next' : 'off';
       return '<li class="' + cls + (L.soon ? ' soon' : '') + '"><span class="ck" aria-hidden="true">' + (L.open ? '✓' : '') + '</span><span class="t">' +
         esc(L.soon ? ladderName(L.key) : CU('ladderRow', { n: L.lv, name: ladderName(L.key) })) + '</span>' + (L.soon ? '<span class="s">' + esc(CU('soon')) + '</span>' : '') + '</li>';
@@ -1015,40 +1054,197 @@
     }).join('');
     var offRow = lv.level >= (K.offFrom | 0) ? '<button type="button" class="cx-off key" data-a="off" aria-pressed="' + (c.off ? 'true' : 'false') + '"><span class="tx"><b>' + esc(CU('off')) + '</b><small>' + esc(CU('offSub')) + '</small></span>' +
       '<span class="sw' + (c.off ? ' on' : '') + '">' + esc(CU(c.off ? 'offSwOn' : 'offSw')) + '</span></button>' : '';   // 狀態字「照用／關掉」（不用 swHTML 的開／關：雙重否定）
-    var last = c.lastGain && typeof c.lastGain.total === 'number' ? CU('lastLine', { n: c.lastGain.total }) : '';
-    var body = el('div', 'lb-scroll');
-    body.innerHTML = '<div class="lb-pad cx-page">' +
-      '<div class="cx-head"><b class="lv">' + esc(CU('title', { n: lv.level })) + '</b><span class="pts' + (P.left > 0 ? ' has' : '') + '">' + esc(CU('points', { n: Math.max(0, P.left) })) + '</span></div>' +
-      careerBar(lv, 'big') + '<p class="sub cx-nx"><span>' + esc(CU('bar', { a: lv.into, b: lv.need })) + '</span><span>' + esc(CU('nextLv', { n: Math.max(0, lv.need - lv.into) })) + '</span></p>' +
-      (lv.level < powerOpen ? '<p class="note cx-later">' + esc(CU('powerLater', { n: powerOpen })) + '</p>' : '') +
-      (last ? '<p class="sub cx-last">' + esc(last) + '</p>' : '') + '<p class="sub cx-nr">' + esc(CU('nextRun')) + '</p>' +
-      groups +
-      '<div class="cx-respec"><button type="button" class="lb-btn wide key" data-a="respec"' + ((P.spent | 0) > 0 ? '' : ' disabled') + '>' + esc(CU('respec')) + '</button></div>' +
-      offRow +
+    return offRow +
       '<section class="cx-grp"><div class="lb-h2">' + esc(CU('ladderTitle')) + '</div><ul class="cx-ladder">' + lad + '</ul><p class="sub">' + esc(CU('drawRow')) + '</p></section>' +
       (unl || stl || trl ? '<section class="cx-grp"><div class="lb-h2">' + esc(CU('unlockTitle')) + '</div>' + (unl ? '<p class="sub lb-unl">' + lockIcon(10, true) + esc(unl) + '</p>' : '') + (stl ? '<p class="sub cx-stl">' + esc(stl) + '</p>' : '') +
         (trl ? '<p class="sub cx-trl">' + esc(trl) + '</p>' : '') + '</section>' : '') +
-      (prof ? '<section class="cx-grp"><div class="lb-h2">' + esc(CU('profTitle')) + '</div><ul class="cx-prof">' + prof + '</ul></section>' : '') +
-      '</div>';
+      (prof ? '<section class="cx-grp"><div class="lb-h2">' + esc(CU('profTitle')) + '</div><ul class="cx-prof">' + prof + '</ul></section>' : '');
+  }
+  //   ＋／－（備用說情、開關關著時的舊天賦）、全部重配、關掉樂歷：改存檔、重畫
+  function cxAct(pg, b) {
+    var res = null;
+    if (b.hasAttribute('data-buy')) {
+      res = E.talentBuy(C, save.career, b.getAttribute('data-buy'));
+      if (!res.ok) { sfx('tick'); toast(res.error === 'points' ? CU('noPoints') : res.error === 'max' ? CU('maxed') : CU('lock', { n: (E.talentDef(C, b.getAttribute('data-buy')) || {}).open || '' })); return; }
+      sfx('select');
+    } else if (b.hasAttribute('data-sell')) {
+      res = E.talentSell(C, save.career, b.getAttribute('data-sell')); if (!res.ok) return; sfx('tick');
+    } else {
+      var act = b.getAttribute('data-a');
+      if (act === 'respec') { res = E.careerRespec(C, save.career); sfx('tick'); toast(CU('respecDone')); }
+      else if (act === 'off') { save.career.off = !save.career.off; sfx('tick'); persist(); renderCareer(pg); return; }
+      else return;
+    }
+    save.career = res.career; persist(); renderCareer(pg);
+  }
+  // ======================================================================= v9 天賦板子（dev/v9/SPEC.md 第 3 節、AUX-fun 5-6；施工筆記 dev/v9/build/NOTES-TAL.md「第二段（畫面）」）
+  //   開關＝content C.v9.on＋C.v9.tal（E.talOn）；關著＝樂歷頁跟原本一個字都一樣（renderCareer 原本那條路）。
+  //   開著：樂歷頁分頁「天賦｜階梯與熟練度」（?fac=1 再加「派樹」）。天賦分頁照 E.boardView().rows 一排一排、一格一格畫（設定加排／加格不用改這裡）：
+  //     頭（樂歷 Lv・天賦點）→ 每一排（小標＋灰字；等級沒到＝整排只寫「Lv N 開放」；本命那排一大格；其他排＝幾格連成一條、在用的黑底）→
+  //     「下一趟」摘要（E.boardView().lines，一排一行）→ 本命履歷 → 備用說情（原樣）→ 全部重配。
+  //   點格子＝說明卡（買（n 點）／改用這個／在用／點數不夠：還差幾點）；點本命那格＝挑本命（13 箱，沒擁有過的那箱寫「還沒有」、按不下去）。
+  //   存檔只寫 save.career（E.boardBuy／boardUse／boardFav 回新物件）；改了下一趟開局才算（createRun → careerArgs(v9) → E.talentArgs 的 board）
+  function talUi() { return (C && C.v9 && C.v9.tal && C.v9.tal.ui) || {}; }
+  function TL(k, o) { var U = talUi(); return typeof U[k] === 'string' ? fill(U[k], o) : ''; }
+  function TLg(g, k, o) { var G = talUi()[g]; return G && typeof G[k] === 'string' ? fill(G[k], o) : ''; }
+  function talUI() { return !!(careerOk() && E.talOn && E.boardView && E.talOn(C)); }
+  function talView() { if (!talUI()) return null; try { return E.boardView(C, save.career, ownFn()); } catch (e) { console.error(e); return null; } }
+  // 一格的字（node 名字／short 短效果／fx 整句）：{n} 照 nodes[格].n（千分位）
+  function talTx(g, N) { return TLg(g, N.id, { n: N.n != null ? E.moneyText(N.n) : '' }); }
+  // 板子開著：舊的戰力天賦不顯示、不套用（engine talentArgs）→ 階梯「Lv8 戰力天賦」那一格也不列（樂歷頁階梯、標題第二行的「下一個」、升級過場卡「開了：…」）
+  function ladOk(L) { return !(L && L.key === 'power' && talUI()); }
+  function ladNext(level) {
+    if (!talUI()) return E.ladderNext(C, level);
+    return E.ladderList(C, level).filter(function (L) { return !L.soon && L.lv > (level | 0) && ladOk(L); }).sort(function (a, b) { return a.lv - b.lv; })[0] || null;
+  }
+  // 天賦分頁的小圓點：有一格現在買得下去、或本命那排開了還沒挑（有箱可挑）、或備用說情買得下去
+  function talDot(BV) {
+    return BV.rows.some(function (R) { return R.id === 'fav' ? R.open && !R.bin && R.bins.some(function (b) { return b.can; }) : R.nodes.some(function (N) { return N.can === 'buy'; }); }) || !!(BV.plea && BV.plea.can === 'buy');
+  }
+  // 那一箱的三色（只畫比例，不寫數字）
+  function talMixHTML(m) {
+    var t = (m.c | 0) + (m.o | 0) + (m.h | 0); if (!t) return '';
+    return '<span class="tl-mix" aria-hidden="true">' + ATTRS.map(function (a) { return m[a] > 0 ? '<i class="' + a + '" style="flex:' + (m[a] | 0) + '"></i>' : ''; }).join('') + '</span>';
+  }
+  function talRowsHTML(BV) {
+    return BV.rows.map(function (R) {
+      var name = TLg('row', R.id), n = R.id === 'fav' ? 0 : R.nodes.length;
+      if (!R.open) return '<section class="tl-row lock" data-row="' + esc(R.id) + '"><div class="tl-hd"><b>' + esc(name) + '</b><small class="lk">' + lockIcon(10) + esc(TL('rowLock', { n: R.lv })) + '</small></div></section>';
+      if (R.id === 'fav') {
+        var B = R.bin ? R.bins.filter(function (b) { return b.id === R.bin; })[0] : null, cell;
+        if (B) cell = '<button type="button" class="tl-fav key" data-a="fav"><span class="r1"><b class="v">' + esc(B.zh) + '</b>' +
+          (B.own != null ? '<small class="ow' + (B.own > 0 ? '' : ' no') + '">' + esc(B.own > 0 ? TL('favOwn', { n: B.own }) : TL('favNo')) + '</small>' : '') +
+          '<span class="go">' + esc(TL('favChange')) + '</span></span>' + talMixHTML(B.mix) + '</button>';
+        else cell = '<button type="button" class="tl-fav none key" data-a="fav"><span class="r1"><b class="v">' + esc(TL('favNone')) + '</b><span class="go">' + esc(TL('favPick')) + '</span></span></button>';
+        return '<section class="tl-row" data-row="fav"><div class="tl-hd"><b>' + esc(name) + '</b><small>' + esc(TL('rowFav')) + '</small></div>' + cell + '</section>';
+      }
+      var need = R.why === 'fav';
+      var cells = R.nodes.map(function (N) {
+        var on = N.on && R.active, st = on ? TL('using') : N.own ? TL('bought') : TL('cost', { n: N.cost });
+        return '<button type="button" class="tl-cell key' + (on ? ' on' : N.own ? ' own' : ' buy') + '" data-row="' + esc(R.id) + '" data-node="' + esc(N.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+          ' aria-label="' + esc(TLg('node', N.id) + '：' + talTx('short', N) + '・' + st) + '"><b class="nm">' + esc(TLg('node', N.id)) + '</b><span class="sh">' + esc(talTx('short', N)) + '</span><span class="st">' + esc(st) + '</span></button>';
+      }).join('');
+      return '<section class="tl-row' + (need ? ' need' : '') + '" data-row="' + esc(R.id) + '"><div class="tl-hd"><b>' + esc(name) + '</b>' +
+        (need ? '<small class="nf">' + esc(TL('needFav')) + '</small>' : '<small>' + esc(TL('rowPick', { n: n })) + '</small>') + '</div>' +
+        '<div class="tl-seg n' + n + '" role="group" aria-label="' + esc(name) + '" style="--n:' + n + '">' + cells + '</div></section>';
+    }).join('');
+  }
+  function renderTal(pg, keepTop, BV) {
+    var c = save.career, lv = careerLv(), P = BV.points, tree = treeOn();
+    var tabs = ['talent', 'ladder'].concat(tree ? ['tree'] : []), tab = tabs.indexOf(UI.careerTab) >= 0 ? UI.careerTab : 'talent';
+    var dots = { talent: talDot(BV), tree: tree && treeAces().some(treeCanBuy) };
+    var tb = el('div', 'cx-tabs tl-tabs', tabs.map(function (t) {
+      return '<button type="button" class="key' + (t === tab ? ' on' : '') + '" role="tab" data-tab="' + t + '" aria-selected="' + (t === tab ? 'true' : 'false') + '">' +
+        esc(t === 'tree' ? FU('treeTab') : t === 'ladder' ? TL('tabLadder') : TL('tab')) + (dots[t] ? '<i class="cx-dot" aria-hidden="true"></i>' : '') + '</button>';
+    }).join(''));
+    tb.setAttribute('role', 'tablist');
+    pg.appendChild(tb);
+    tb.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-tab]'); if (!b) return;
+      stopEv(e); var t = b.getAttribute('data-tab'); if (t === tab) return;
+      UI.careerTab = t; sfx('tick'); renderCareer(pg, true);
+    });
+    if (tab === 'tree') { renderTree(pg, keepTop); return; }
+    var last = c.lastGain && typeof c.lastGain.total === 'number' ? CU('lastLine', { n: c.lastGain.total }) : '';
+    var body = el('div', 'lb-scroll'), html;
+    if (tab === 'ladder') html = cxHeadHTML(lv, P) + (last ? '<p class="sub cx-last">' + esc(last) + '</p>' : '') + cxLowerHTML(lv);
+    else {
+      // 舊的七條退點：第一次打開板子說一次（一行、點一下收；save.seen.talMoved，之後不再出）
+      if (BV.refund > 0 && !(save.seen && save.seen.talMoved)) { save.seen.talMoved = true; persist(); UI.talMoved = pg; }
+      var fav = BV.rows.some(function (R) { return R.id === 'fav'; });
+      html = (UI.talMoved === pg ? '<button type="button" class="tl-moved key" data-a="moved">' + esc(TL('moved')) + '</button>' : '') +
+        cxHeadHTML(lv, P) + '<p class="sub cx-nr">' + esc(CU('nextRun')) + '</p>' +
+        talRowsHTML(BV) +
+        '<section class="tl-next" aria-label="' + esc(TL('nextTitle')) + '"><b class="tt">' + esc(TL('nextTitle')) + '</b>' + BV.lines.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>' +
+        (fav ? '<section class="cx-grp tl-best"><div class="lb-h2">' + esc(TL('bestTitle')) + '</div>' + (BV.best.length ? '<ul>' + BV.best.map(function (b) { return '<li>' + esc(TL('best', { bin: b.zh, n: b.n })) + '</li>'; }).join('') + '</ul>' : '<p class="sub">' + esc(TL('bestNone')) + '</p>') + '</section>' : '') +
+        cxGroupsHTML(lv, P, ['safe']) + cxRespecHTML(P);
+    }
+    body.innerHTML = '<div class="lb-pad cx-page tl-on' + (tab === 'talent' ? ' tl-page' : '') + '">' + html + '</div>';
     pg.appendChild(body);
     if (keepTop) body.scrollTop = keepTop;
     body.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('[data-buy],[data-sell],[data-a]'); if (!b || b.disabled) return;
-      var res = null;
-      if (b.hasAttribute('data-buy')) {
-        res = E.talentBuy(C, save.career, b.getAttribute('data-buy'));
-        if (!res.ok) { sfx('tick'); toast(res.error === 'points' ? CU('noPoints') : res.error === 'max' ? CU('maxed') : CU('lock', { n: (E.talentDef(C, b.getAttribute('data-buy')) || {}).open || '' })); return; }
-        sfx('select');
-      } else if (b.hasAttribute('data-sell')) {
-        res = E.talentSell(C, save.career, b.getAttribute('data-sell')); if (!res.ok) return; sfx('tick');
-      } else {
-        var act = b.getAttribute('data-a');
-        if (act === 'respec') { res = E.careerRespec(C, save.career); sfx('tick'); toast(CU('respecDone')); }
-        else if (act === 'off') { save.career.off = !save.career.off; sfx('tick'); persist(); renderCareer(pg); return; }
-        else return;
-      }
-      save.career = res.career; persist(); renderCareer(pg);
+      var b = e.target.closest && e.target.closest('[data-node],[data-buy],[data-sell],[data-a]'); if (!b || b.disabled) return;
+      var a = b.getAttribute('data-a');
+      if (b.hasAttribute('data-node')) { stopEv(e); sfx('tick'); talCard(pg, b.getAttribute('data-row'), b.getAttribute('data-node')); }
+      else if (a === 'fav') { stopEv(e); sfx('tick'); talFavPick(pg); }
+      else if (a === 'moved') { stopEv(e); UI.talMoved = null; sfx('tick'); renderCareer(pg); }
+      else cxAct(pg, b);
     });
+  }
+  // 說明卡（點一格）：哪一排・幾個開一個／名字／整句／（先挑本命｜還差幾點）＋關閉＋一顆主鈕（買（n 點）｜改用這個｜在用｜挑一箱 ›）
+  function talCard(pg, rowId, nodeId) {
+    var BV = talView(); if (!BV) return;
+    var R = BV.rows.filter(function (x) { return x.id === rowId; })[0], N = R && R.nodes ? R.nodes.filter(function (x) { return x.id === nodeId; })[0] : null;
+    if (!N || !R.open) return;
+    var on = N.on && R.active, P = BV.points, main;
+    if (N.why === 'fav') main = '<button type="button" class="lb-btn pri key" data-a="fav">' + esc(TL('favPick')) + '</button>';
+    else if (N.can === 'buy' || N.why === 'points') main = '<button type="button" class="lb-btn pri key" data-a="buy"' + (N.can === 'buy' ? '' : ' disabled') + '>' + esc(TL('buy', { n: N.cost })) + '</button>';
+    else if (N.can === 'use') main = '<button type="button" class="lb-btn pri key" data-a="use">' + esc(TL('use')) + '</button>';
+    else main = '<button type="button" class="lb-btn pri key" disabled>' + esc(on ? TL('using') : TL('bought')) + '</button>';
+    var html = '<p class="tl-rw">' + esc(TLg('row', R.id)) + '・' + esc(TL('rowPick', { n: R.nodes.length })) + '</p>' +
+      '<h2>' + esc(TLg('node', N.id)) + '</h2><p class="tl-fx">' + esc(talTx('fx', N)) + '</p>' +
+      (N.why === 'fav' ? '<p class="tl-need">' + esc(TL('needFav')) + '</p>' : '') +
+      (N.why === 'points' ? '<p class="tl-lack">' + esc(TL('lack', { n: Math.max(1, N.cost - Math.max(0, P.left)) })) + '</p>' : '') +
+      '<div class="mfoot two"><button type="button" class="lb-btn key" data-x="1">關閉</button>' + main + '</div>';
+    var m = modal('tlcard', html, null, { foot: false });
+    qs('.pane', m).setAttribute('aria-label', TLg('node', N.id));
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-a]'); if (!b || b.disabled) return;
+      stopEv(e);
+      var a = b.getAttribute('data-a'), res = null;
+      if (a === 'fav') { closeModal(); talFavPick(pg); return; }
+      try { res = a === 'buy' ? E.boardBuy(C, save.career, N.id) : a === 'use' ? E.boardUse(C, save.career, R.id, N.id) : null; } catch (err) { console.error(err); }
+      closeModal();
+      if (res && res.ok) { sfx('select'); save.career = res.career; persist(); } else sfx('tick');
+      renderCareer(pg);
+    });
+  }
+  // 挑本命：說明那一句＋「擁有過的箱才能挑」→ 13 箱（名字、擁有幾張｜還沒有、三色）→ 關閉／就挑那一箱；挑了的時候下面多一顆小鈕「先不挑本命」
+  function talFavPick(pg) {
+    var BV = talView(); if (!BV) return;
+    var F = BV.rows.filter(function (x) { return x.id === 'fav'; })[0]; if (!F || !F.open) return;
+    var sel = F.bin && F.bins.some(function (b) { return b.id === F.bin && b.can; }) ? F.bin : null;
+    var zh = function (id) { return (F.bins.filter(function (b) { return b.id === id; })[0] || {}).zh || ''; };
+    var html = '<h2>' + esc(TL('favTitle')) + '</h2><p class="tl-fx">' + esc(TLg('fx', 'fav')) + '</p>' +
+      '<div class="tl-hint"><span>' + esc(TL('favHint')) + '</span>' + (F.bin ? '<button type="button" class="tl-clear key" data-a="clear">' + esc(TL('favClear')) + '</button>' : '') + '</div>' +
+      '<div class="tl-bins" role="group" aria-label="' + esc(TL('favTitle')) + '">' + F.bins.map(function (b) {
+        return '<button type="button" class="tl-bin key' + (b.id === sel ? ' sel' : '') + (b.can ? '' : ' no') + '" data-bin="' + esc(b.id) + '" aria-pressed="' + (b.id === sel ? 'true' : 'false') + '"' + (b.can ? '' : ' disabled') + '>' +
+          '<b class="nm">' + esc(b.zh) + '</b><small>' + esc(b.own == null ? '' : b.own > 0 ? TL('favOwn', { n: b.own }) : TL('favNo')) + '</small>' + talMixHTML(b.mix) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="mfoot two"><button type="button" class="lb-btn key" data-x="1">關閉</button><button type="button" class="lb-btn pri key" data-a="go"' + (sel ? '' : ' disabled') + '>' + esc(sel ? TL('favGo', { bin: zh(sel) }) : TL('favPick')) + '</button></div>';
+    var m = modal('tlfav', html, null, { foot: false });
+    qs('.pane', m).setAttribute('aria-label', TL('favTitle'));
+    var go = qs('[data-a=go]', m);
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-bin],[data-a]'); if (!b || b.disabled) return;
+      stopEv(e);
+      if (b.hasAttribute('data-bin')) {
+        sel = b.getAttribute('data-bin'); sfx('tick');
+        qsa('.tl-bin', m).forEach(function (x) { var y = x.getAttribute('data-bin') === sel; x.classList.toggle('sel', y); x.setAttribute('aria-pressed', y ? 'true' : 'false'); });
+        go.disabled = false; go.textContent = TL('favGo', { bin: zh(sel) });
+        return;
+      }
+      var a = b.getAttribute('data-a'), res = null;
+      try { res = a === 'go' && sel ? E.boardFav(C, save.career, sel, ownFn()) : a === 'clear' ? E.boardFav(C, save.career, null, ownFn()) : null; } catch (err) { console.error(err); }
+      closeModal();
+      if (res && res.ok) { sfx('select'); save.career = res.career; persist(); } else sfx('tick');
+      renderCareer(pg);
+    });
+  }
+  // ---- 「本」字（這一趟的本命唱片；櫃檯、戰利品、包包、上場面板。對決畫面不在這一批：對決那一棒照 D17 自己放）
+  //   talFav(r, id)＝這張是不是這一趟的本命唱片（E.favHit 讀開局快照；沒有板子、舊存檔、切磋＝false）。
+  //   coverHTML(c, {fav: true}) 封面右下角掛 .lb-fav「本」（econ 大封面在右上：右下是播放鈕）、讀屏字接「・本命唱片」；別的模組（econ.js）用 favTagHTML() 拿同一顆
+  function talFav(r, id) { try { return !!(r && E.favHit && E.favHit(r, C, id)); } catch (_) { return false; } }
+  function favTagHTML() { return '<span class="lb-fav" aria-hidden="true">' + esc(TL('mark')) + '</span>'; }
+  // 暫停頁「這一趟我帶了什麼」：照這一趟開局的快照（E.boardRun）寫「下一趟」摘要那幾句；這一趟有天賦的快照、但什麼都沒帶＝「這一趟沒帶天賦。」
+  //   （樂歷還沒到第一排開的等級、或現在開關關著＝那一句也不寫，序章、新帳號不出）。沒有快照（開關關著時開的、舊存檔那一趟）＝整段不出。
+  //   快照有板子＝照快照寫（之後關掉開關也一樣：這一趟照開局那一刻的規則，跟「本」字同一條）
+  function talRunHTML() {
+    var r = save.run; if (!r || UI.screen === 'title' || !r.v9 || !r.v9.tal || !E.boardRun) return '';
+    var b = null; try { b = E.boardRun(r, C); } catch (e) { console.error(e); }
+    var lines = b && b.lines.length ? b.lines : null;
+    if (!lines) { var BV = talView(); if (!BV) return ''; var lo = BV.rows.reduce(function (m, R) { return Math.min(m, R.lv | 0); }, 99); if (careerLv().level < lo) return ''; lines = [TL('runNone')]; }
+    return '<section class="tl-run" aria-label="' + esc(TL('runTitle')) + '"><b class="tt">' + esc(TL('runTitle')) + '</b>' + lines.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
   }
   // ======================================================================= 派樹（第 D 波棒三；SPEC-D §3.6–§3.7；契約 build3/CONTRACT.md §3；?fac=1 才有）
   //   樂歷頁「派樹」分頁：派別切換（已解鎖的派）→ 熟練（Lv・章・進度條）＋派點 → 三條路線（本派／代價／收藏）× 三層 → 全部重配（只這一派、免費）。
@@ -1367,12 +1563,14 @@
     else if (o.lexp) badge += '<span class="badge lexp">' + esc((C.career && C.career.ui && C.career.ui.srcLexp) || '') + '</span>';   // 第 D 波：樂歷升級抽到的（唱片櫃、挑種子）
     else if (o.enc) badge += '<span class="badge enc">' + esc((C.crowdUi && C.crowdUi.encSrc) || '') + '</span>';   // 活店：切磋贏來的（唱片櫃、挑種子）
     if (o.brought) badge += '<span class="badge bring">' + esc(SU('pickBrought')) + '</span>';   // 主站「帶去店裡對決」帶來的（挑種子面板第一張）
+    if (o.favLoot) badge += '<span class="badge favx">' + esc(TL('lootFav')) + '</span>';   // v9 天賦「多看一張」：戰利品列多的那一張（封面下緣一條；loot.js 照 pending.src 'fav' 給）
+    if (o.fav) badge += favTagHTML();                                                     // v9 天賦：這一趟的本命唱片（右下角「本」；呼叫端照 talFav 給）
     if (o.pressed) badge += '<span class="ptag" aria-hidden="true">' + esc(WU('mkPressTag')) + '</span>';   // 第 I 波 I-3b：重壓過的（唱片醫生）封面右上角小「壓」
     var tg = o.tag ? v8TagName(o.tag) : '';                                                                 // v8 唱片籤（呼叫端照這一趟的快照給 o.tag；沒有＝一字不變）：封面左下角一行小字，讀屏字接「・首版」
     if (tg) badge += v8TagHTML(o.tag);
     var src = coverSrc(c);
     return '<span class="lb-cv ' + (o.frame === false ? '' : rarityCls(c)) + (o.store ? ' store' : '') + (o.sel ? ' sel' : '') + '"' + st + (o.info === false ? '' : ' data-info="1" data-cid="' + esc(c.id) + '"') +
-      ' role="img" aria-label="' + esc(c.artist + '《' + c.album + '》' + (tg ? '・' + tg : '')) + '"><span class="alt" aria-hidden="true">' + esc(c.album) + '</span>' +
+      ' role="img" aria-label="' + esc(c.artist + '《' + c.album + '》' + (tg ? '・' + tg : '') + (o.fav ? '・' + TL('markAria') : '')) + '"><span class="alt" aria-hidden="true">' + esc(c.album) + '</span>' +
       (src ? '<img alt="" src="' + esc(src) + '" loading="lazy" draggable="false" onerror="DipCoverErr(this)">' : '') + badge + '</span>';
   }
   function starsHTML(c, o) {
@@ -1546,9 +1744,11 @@
   function openSettings() {
     var S = save.settings, armed = false;
     var T = TUT(), tutOn = !!(T && T.active && T.active());
-    var html = '<h2>暫停</h2>' + nowPlayingLine() + '<div class="lb-menu">' +
-      '<button type="button" class="lb-btn pri big" data-a="resume">繼續</button>' +
-      (UI.tutReplay ? '<button type="button" class="lb-btn big" data-a="endreplay">結束重看</button>' : (UI.screen !== 'title' ? '<button type="button" class="lb-btn big" data-a="title">回標題（存檔）</button>' : '')) +
+    // v9 天賦「這一趟我帶了什麼」（talRunHTML；有才多一段）：多出來的高度由「繼續｜回標題」併成一列換回來（375×548 照樣不用捲）
+    var tr = talRunHTML(), b2 = UI.tutReplay ? '<button type="button" class="lb-btn big" data-a="endreplay">結束重看</button>' : (UI.screen !== 'title' ? '<button type="button" class="lb-btn big" data-a="title">回標題（存檔）</button>' : '');
+    var b1 = '<button type="button" class="lb-btn pri big" data-a="resume">繼續</button>';
+    var html = '<h2>暫停</h2>' + nowPlayingLine() + tr + '<div class="lb-menu">' +
+      (tr && b2 ? '<div class="row go2">' + b1 + b2 + '</div>' : b1 + b2) +
       '<div class="row"><button type="button" class="lb-btn big" data-a="shelf">唱片櫃</button><button type="button" class="lb-btn big" data-a="rules">規則</button>' +
       (canCharEdit() && UI.screen !== 'duel' && !tutOn ? '<button type="button" class="lb-btn big" data-a="char">捏角色</button>' : '') + '</div>' +
       // 第 I 波：聲音｜背景音樂｜音樂音量 一列三格、（樂歷 Lv5 起）背景音樂放、說明小字；動畫加速｜揭曉後自動換手 併成一列（375×548 不用捲；審查 L12）
@@ -1557,7 +1757,7 @@
       '<button type="button" class="lb-btn big sp" data-a="autonext">揭曉後自動換手 ' + swHTML(S.autoNext) + '</button></div>' +   // 11-17：關＝結果停住等你點一下（預設）；開＝照時間自己換手
       (tutOn ? '<button type="button" class="lb-btn big" data-a="skiptut">' + esc(tutLabel('skipTut', '跳過教學')) + '</button>' : (canTutorial() && UI.screen !== 'duel' ? '<button type="button" class="lb-btn big" data-a="replay">' + esc(tutLabel('replay', '重看教學')) + '</button>' : '')) +
       '<button type="button" class="lb-btn big ghost" data-a="reset">重置試做版存檔</button></div>';
-    var m = modal('lb-pause', html, null, { foot: false });
+    var m = modal('lb-pause' + (tr ? ' tal' : ''), html, null, { foot: false });
     var f = FX();
     var syncNp = function () { var b = qs('[data-a=np]', m), h = nowPlayingLine(); if (b) { if (h) b.outerHTML = h; else b.remove(); } };
     var off = f && f.music && f.music.onChange ? f.music.onChange(syncNp) : null;
@@ -1676,6 +1876,7 @@
     if (id === 'title') mediaKick();
     mediaRetry();
     flushAfter();                                    // 排給「下一個畫面」的吐司：畫面掛好才出（審查 #0）
+    plantOnGo(id);                                   // v9 盆栽養成：換畫面收特寫；回到來客畫面演還沒演的長大（開關關著＝什麼都不做）
     floorSoon();
     UI.camQuick = false;
     // 自動玩到「來客」：今天的攤位也是來客畫面，但攤位逛完（回到平常的來客）才算到（第 C 波：舊的自動玩照樣一路玩過攤位）
@@ -3601,7 +3802,7 @@
     var tierPick = !o.prologue && E.trialPick ? trialPickNow() : 0;
     if (tierPick > 0) nro.tier = tierPick;
     // 第 D 波（SPEC-D §2.3、§2.4；CONTRACT §3.1-5）：樂歷天賦與階梯（talent／seedMax／relicPick／goldAdd；Lv8 前只有錢類、關樂歷＝什麼都不給）。序章那一趟不給
-    if (!o.prologue) Object.assign(nro, careerArgs());
+    if (!o.prologue) Object.assign(nro, careerArgs(nro.v9));
     UI.careerQ = [];                                   // 新的一趟開了：上一趟沒演完的過場卡不再演（抽到的盤早就收進唱片櫃）
     if (E.unlockedTiers) Object.assign(nro, unlockArgs(null, first ? o.ace : null));
     var r = E.newRun(C, nro);
@@ -4245,6 +4446,7 @@
     UI.ending = duel;
     if (UI.loseDuel === duel) { UI.loseDuel = null; UI.loseNext = Math.max(0, (UI.loseNext | 0) - 1); }
     var wasTut = r.tut === true, firstBoss = !r.aceWon;   // engine 打倒藏家才設 run.aceWon（這一趟第一次）
+    var plantAt = !inPrologue(r) && !wasTut ? plantMark(r) : null;   // v9 盆栽養成（P8）：這一位算不算、是第幾位（打之前抓；序章、教學不算。試玩、重看教學、切磋在上面就分出去了）
     // 這場紀錄（11-17）：打完存一份進 run（結算、領獎、說情那段的頂欄「紀錄」看得到；重新整理也在；下一場打完換掉）。序章／教學不存
     if (!inPrologue(r) && !wasTut) { try { r.lastFight = fightRecap(duel); } catch (e) { console.error(e); r.lastFight = null; } }
     var out = null, dry0 = r.chestDry | 0;              // 第 C 波：寶箱保底計數（打之前；保底那箱掀蓋前老闆提醒，SPEC-C §4.2）
@@ -4261,6 +4463,7 @@
     var lootP = out.offer && out.offer.type === 'reward' && out.offer.kind && !out.offer.prologue ? out.offer : null;
     if (lootP && lootP.kind === 'chest' && typeof r.chestDry === 'number') save.chestDry = r.chestDry;
     if (lootP && save.wcLog) save.wcLog.lootRows = (save.wcLog.lootRows | 0) + 1;   // 上線後記（SPEC-C §15）：戰利品列／寶箱出了幾次
+    if (plantAt) plantFight(plantAt, duel);            // v9 盆栽養成：這一位記帳（土濕才長；長大等回到來客畫面才演，P9）。只動 save.plant
     persist();
     // 錢跳數字入帳＋錢幣聲（第 A 波 4，取代 1.9 秒的「+$…」吐司）：下一個畫面（領獎／藏家那段）掛好才出；聲望 +3 照舊一顆吐司（審查 #0）
     //   第 C 波：紅包、踢館帖那筆 finishFight 已經入帳（out.packetCash／dareCash）：起點扣回來（CRITIQUE 1.9b），那一段在戰利品列／寶箱再演；
@@ -5304,6 +5507,375 @@
   // 第 I 波 I-3a 市集：島台小道具（stage.js isle；舞台每格讀一次）。不是市集（或不在來客畫面）＝null
   //   cells＝攤位格 ↔ 島台那一箱（stalls isle()）＋圖示（籤、飲料用 MK_ICON，其他照攤位格那張）；open＝開著的那攤（算命翻滿停住等點那一下也算）；
   //   slips＝算命攤進去過以後，三張籤立在那一箱（翻開的照這一輪的 run.fortune，翻開那一下舞台演翻面）
+  // ======================================================================= v9 盆栽養成（dev/v9/SPEC.md §4；設計 dev/v9/design/P1.md；筆記 dev/v9/build/NOTES-PLANT.md）
+  //   櫃檯下方右牆邊那一小盆：澆一次水夠三位；土濕的時候每送走一位長一格；每顆花苞的顏色＝那一位你出最多的屬性。
+  //   全在畫面與存檔那一層：save.plant（plant-core.js 的純函式管帳）；這一趟的錢、聲望、包包、對決一個數字都不碰。
+  //   開關 C.v9.plant.on（網址 ?v9=0 關）：關著＝plantNow() 回 null（店裡照原本的畫法、點不到）、打完不記帳、不碰 save.plant（沒有就不會多這個鍵）。
+  //   畫面：stage.plant(plantNow)，舞台每格讀一次（階段、乾濕、花苞顏色、現在點不點得到、頭上的水滴與演出）；只有來客畫面（下一步＝開打）點得到（P10）。
+  //   UI.plantFx＝現在在演的：{ k:'water'|'shake'|'grow'|'split', t0 }；UI.plantPop＝特寫小卡（P2；不擋點擊、自己收）
+  //   第二段：分株（P11 簡化版；plantSplitAsk／plantSplitDo：五朵全開之後點它，問一次，開花的那一盆搬去窗邊、小盆換小芽）、老闆提醒澆水（P6；plantHintArm）
+  function PLC() { return W.DipLabPlant || null; }
+  //   修正 8：C.v9.on === false（底座的總開關：整節沒有任何程式讀）也關；網址 ?v9=0＝全關（跟底座 V9Q 同一個寫法）。底座合回時主線再統一成一支
+  function plantCfg() { var V = C.v9, K = V && V.plant; return K && V.on !== false && K.on === true && QS.v9 !== '0' && PLC() ? K : null; }
+  function plantOn() { return !!plantCfg(); }
+  function PU(k, o) { var K = C.v9 && C.v9.plant, u = (K && K.ui) || {}, v = u[k]; return typeof v === 'string' ? fill(v, o) : ''; }
+  // 存檔那一塊（開關開著才會有；第一次要寫的時候才建：澆水、打完一位記帳）
+  //   plantPeek＝只是看（畫面每格讀、判斷開了沒）：存檔裡還沒有就拿一份預設值來看，不寫進存檔（序章、還沒打過的人存檔不會多這個鍵）
+  function plantPeek() { var K = plantCfg(); if (!K) return null; var p = save.plant; return p && typeof p === 'object' && !Array.isArray(p) ? p : PLC().def(K); }
+  function plantSave() {
+    var K = plantCfg(); if (!K) return null;
+    if (!save.plant || typeof save.plant !== 'object' || Array.isArray(save.plant)) save.plant = PLC().def(K);
+    return save.plant;
+  }
+  // 可以澆了沒（P1 §5.3）：玩過的人一開就可以；全新的人等這一趟送走第 1 位（不跟第 1 位那一堆第一次講的話搶）。澆過一次之後一直算開了
+  function plantOpen(p, K) {
+    var r = save.run;
+    return (p.wn | 0) > 0 || (save.runs || []).some(function (e) { return !!e && typeof e === 'object'; }) || !!(r && !inPrologue(r) && (r.pos | 0) >= (PLC().cfgOf(K).unlockPos | 0));
+  }
+  // 現在點得到嗎（P10）：只有來客畫面、下一步就是開打的時候（市集、選秀、說情、序章、對決、領獎、標題都不行）
+  function plantTappable() { var r = save.run; return UI.screen === 'night' && !!r && !inPrologue(r) && E.nextStep(r) === 'fight'; }
+  // 舞台每格讀一次：那一小盆現在的樣子（shop-props.js 盆栽那一段吃這個；null＝原本的畫法、不能點）
+  function plantNow() {
+    var K = plantCfg(); if (!K) return null;
+    var p = plantPeek(), PC = PLC(); if (!plantOpen(p, K)) return null;
+    var t = Date.now(), fx = UI.plantFx, still = rm(), tap = plantTappable();
+    var L = PC.look(p, p.pend);                                     // 還沒演的長大：先畫長之前的樣子（回到來客畫面才換，P9）
+    var v = { st: L.st, g: L.g, wet: L.wet, buds: L.buds, w: p.pend ? Math.min(5, (p.w | 0) + 1) : (p.w | 0), bob: 0, tap: tap, label: PU('name'),
+      emote: null, float: 0, amp: 0, pips: null, can: null, spark: false, win: L.win || '', winN: null };   // win＝窗邊那一大盆開的五朵（分株搬過去的；沒有＝''）、winN＝現在畫幾朵（null＝全部）
+    if (fx) {
+      var dt = t - fx.t0;
+      if (fx.k === 'water') {
+        // 澆水 1.1 秒：壺在左上、三滴水依序落下（每落一滴葉子點一下）→ 0.8 秒土變深、冒亮點 → 頭上三顆水珠留 2.5 秒。減少動態：壺出現半秒、不落水滴
+        if (still) { if (dt < 500) v.can = -1; else if (dt < 3000) { v.emote = 'pips'; v.pips = p.w | 0; } else UI.plantFx = null; }
+        else if (dt < 1100) {
+          v.can = Math.min(1, dt / 900);
+          v.bob = (dt >= 260 && dt < 360) || (dt >= 480 && dt < 580) || (dt >= 700 && dt < 800) ? 1 : 0;
+          v.wet = dt >= 800; v.spark = dt >= 800;
+        } else if (dt < 3600) { v.emote = 'pips'; v.pips = p.w | 0; v.spark = dt < 1400; }
+        else UI.plantFx = null;
+      } else if (fx.k === 'shake') {
+        // 抖一下 0.4 秒：上下 1 格兩次
+        if (dt < 400) v.bob = Math.floor(dt / 100) % 2 ? 0 : 1; else UI.plantFx = null;
+      } else if (fx.k === 'grow') {
+        // 長大：換樣子之前 p.pend 還在（上面畫的是舊樣子）；換了之後（fx.at）冒亮點，沒升階的葉子再抖一下
+        if (fx.at) { var d2 = t - fx.at; if (d2 < 700) { v.spark = !still; if (!fx.up && !still && d2 < 400) v.bob = Math.floor(d2 / 100) % 2 ? 0 : 1; } else UI.plantFx = null; }
+      } else if (fx.k === 'split') {
+        // 分株（存檔在確認那一下就改好了，這裡只是演）：前 0.5 秒還畫開花的那一盆（特寫也是）、窗邊照舊 → 換成小芽（特寫白閃一格、冒亮點），窗邊那盆的花一朵一朵點出來（每朵隔 0.12 秒）。減少動態：直接換
+        var sw = still ? 0 : 500;
+        if (dt < sw) { v.st = fx.old.st; v.g = fx.old.g; v.buds = fx.old.buds; v.wet = false; v.w = 0; v.win = fx.win0 || ''; }
+        else if (still) UI.plantFx = null;
+        else {
+          if (!fx.at) fx.at = fx.t0 + sw;
+          var d3 = dt - sw;
+          if (d3 < 600) v.winN = Math.min(5, Math.floor(d3 / 120) + 1);
+          if (d3 < 900) v.spark = true; else UI.plantFx = null;
+        }
+      } else UI.plantFx = null;
+    }
+    if (tap && !UI.plantFx && !p.pend && PC.canWater(p)) {            // 土乾了：頭上浮一顆水滴（還沒澆過第一次之前浮得比較大，P5）
+      v.emote = 'drop'; v.amp = (p.wn | 0) > 0 ? 1 : 2;
+      v.float = still ? 0 : (v.amp === 2 ? [0, 1, 2, 1] : [0, 0, 1, 1])[Math.floor(t / 260) % 4];
+    }
+    else if (tap && !UI.plantFx && !p.pend && PC.canSplit(p) && !still) v.spark = t % 2600 < 420;   // 五朵全開（不用澆了）：偶爾閃一下亮點（P1 §1.5）
+    return v;
+  }
+  // 打完一位記帳（P8；onDuelEnd：finishFight 成功之後、存檔之前）。at＝'<這一趟>#<第幾位>'、open＝那時候可以澆了沒（都是打之前抓的：同一位說情再打不會算第二次）
+  function plantFight(mark, duel) {
+    var K = plantCfg(), p = K && plantSave(); if (!p || !mark) return null;
+    try { return PLC().tick(p, K, { at: mark.at, log: duel && duel.log, open: mark.open }); } catch (e) { console.error(e); return null; }
+  }
+  function plantMark(r) { var K = plantCfg(), p = K && plantPeek(); return p ? { at: runTag(r) + '#' + (r.pos | 0), open: plantOpen(p, K) } : null; }
+  // 點它（onStageAction 'plant'）：土乾＝直接澆（不問）；土濕＝葉子抖一下、一聲小的、跳特寫（P7）
+  function plantTap() {
+    var K = plantCfg(), p = K && plantPeek(); if (!p || !plantOpen(p, K) || !plantTappable()) return;
+    if (p.pend) { plantGrow(); return; }                             // 長大還沒演（剛回來客畫面那 0.6 秒內就點了）：現在演
+    // 修正 M1：澆水、長大、搬去窗邊演到一半再點一下＝只把小卡再開著（留到演完再算 2.5 秒），不換成「抖一下」（不然壺、水珠、亮點整段被蓋掉）
+    var fx = UI.plantFx, dt = fx ? Date.now() - fx.t0 : 0;
+    if (fx && (fx.k === 'water' || fx.k === 'grow' || fx.k === 'split')) { plantPopOpen(fx.k === 'water' ? Math.max(0, 1100 - dt) : fx.k === 'split' ? Math.max(0, 1400 - dt) : fx.at ? 0 : 600); return; }
+    if (PLC().canWater(p)) { plantWater(plantSave(), K); return; }
+    if (!selfGo() && !rm()) UI.plantFx = { k: 'shake', t0: Date.now() };
+    sfx('pop', { q: 0.5 });
+    plantPopOpen(0);
+    if (PLC().canSplit(p)) plantSplitAsk();                          // 五朵全開：問一次要不要分株（P11）
+  }
+  // ---- 分株（P11 簡化版）：確認單照切磋邀請那一張的樣子（floatSheet：從畫面底下浮上來、蓋在底部面板上；標題＋✕、兩行字、兩顆鈕）。✕、「先留著」＝收掉，什麼都不變。不給回禮唱片、不換大壺
+  function plantSplitAsk() {
+    var K = plantCfg(), U = K && K.ui && K.ui.split, p = K && plantPeek(); if (!U || !p || !PLC().canSplit(p) || !plantTappable()) return null;
+    var html = '<div class="hd"><h3>' + esc(U.title || '') + '</h3><button type="button" class="x" data-a="close" aria-label="關閉">✕</button></div>' +
+      '<div class="pl-ask">' + (U.body || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
+      '<div class="two"><button type="button" class="lb-btn pri big key" data-a="plYes">' + esc(U.yes || '') + '</button>' +
+      '<button type="button" class="lb-btn big key" data-a="plNo">' + esc(U.no || '') + '</button></div>';
+    var s = floatSheet(html, 'plsplit');
+    s.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-a=plYes],[data-a=plNo]'); if (!b || UI.going) return;
+      s.remove(); syncFloat();
+      if (b.getAttribute('data-a') === 'plYes') plantSplitDo(); else sfx('tick');
+    });
+    return s;
+  }
+  // 確定分株：帳在這一下就記好、存檔（plant-core split）；接著才演（UI.plantFx 'split'：小盆白閃變小芽、窗邊那盆的花一朵一朵點出來）、特寫跳出來（「開過的花」亮一格）；
+  //   老闆那一句在按下去這一下就講（邊搬邊講）：等演完才講的話，確認單一收、店裡一安靜，排著的別的老闆話（v8 第一次那幾則、店內通知）會先插進來，這一句就沒了（實測新帳號第 1 輪：v8 盲選那句在 +1.28 秒先講）
+  function plantSplitDo() {
+    var K = plantCfg(), p = K && plantSave(); if (!p || !PLC().canSplit(p) || !plantTappable()) return false;
+    var win0 = (p.win || []).join(''), res = PLC().split(p); if (!res) return false;
+    persist();
+    var anim = !selfGo();
+    UI.plantFx = anim ? { k: 'split', t0: Date.now(), at: 0, old: { st: res.from.st, g: res.from.g, buds: res.from.buds }, win0: win0 } : null;
+    sfx('ding');
+    plantPopOpen(anim && !rm() ? 1400 : 0);
+    plantSaySplit();
+    return true;
+  }
+  function plantSaySplit() {
+    var t = PU('ownerSplit'); if (!t || UI.screen !== 'night') return;
+    if ((UI.oSayTill || 0) > Date.now()) return;                      // 老闆正在講別的（還沒被點掉的那種）：不搶（這一句不補講；窗邊那盆自己看得到）
+    plantSay(t);
+  }
+  // 老闆那三句（第一次澆水、提醒澆水、分株）：舞台上老闆頭上的泡泡，不等點（照 v8 盲選、委託第一次那一句 v8FirstSay：不擋操作，到你做下一個動作〔畫面任何一下〕才收）；
+  //   沒人動也自己收（PL_SAY_MS，照加速；P1 §6.1「自己會收」）。換畫面＝收掉。講的時候老闆別的話先等這一句（UI.oSayEl／oSayTill，同 v8FirstSay）
+  var PL_SAY_MS = 5000;
+  function plantSay(t) {
+    if (!t) return null;
+    var el = stg('say', 'o', t, { tone: 'owner pls', ms: 0 }); if (!el) return null;
+    UI.oSayEl = el; UI.oSayTill = Date.now() + SAY_OPEN;
+    var done = false, tm = 0;
+    var fin = function () {
+      if (done) return; done = true; clearTimeout(tm); D.removeEventListener('pointerdown', fin, true);
+      if (UI.oSayEl === el) { UI.oSayEl = null; UI.oSayTill = 0; if (el.isConnected) stg('say', 'o', null); }
+    };
+    D.addEventListener('pointerdown', fin, true);
+    tm = setTimeout(fin, PL_SAY_MS / speed());
+    UI.offs.push(fin);
+    return el;
+  }
+  function plantWater(p, K) {
+    if (!PLC().water(p, K)) return;
+    persist();
+    var anim = !selfGo();
+    UI.plantFx = anim ? { k: 'water', t0: Date.now() } : null;
+    sfx('water');
+    plantPopOpen(anim && !rm() ? 1100 : 0);
+    // 第一次澆水之後老闆那一句（一輩子一次）：等水澆完再講
+    if (!p.said) later(plantSayFirst, anim ? 1300 : 0);
+  }
+  function plantSayFirst() {
+    var p = plantSave(), t = PU('ownerFirst'); if (!p || p.said || !t || UI.screen !== 'night') return;
+    if ((UI.oSayTill || 0) > Date.now()) return;                      // 老闆正在講別的：不搶，下一次澆水再講
+    if (!plantSay(t)) return;                                         // 修正 M4：泡泡真的出來了才記（沒出來＝下一次澆水再講）
+    p.said = true; persist();
+  }
+  // 換畫面（go 掛好之後）：特寫收掉、演到一半的不演了（樣子照存檔）。回到來客畫面、有還沒演的長大＝站穩 0.6 秒、等打完那幾顆吐司收了再演（P9；不擋「下一位」）
+  //   修正 6（驗收：手快的人在那 2.5–4 秒裡按「下一位」就永遠看不到）：已經排好要演（或演到一半）就離開來客畫面＝留到下一次回到來客畫面再演（UI.plantLate；只記在記憶體），
+  //     那一次一進來就演（不等站穩、不等吐司：這一位已經讓過一次了）。連著第二次也沒演完就離開＝直接換成新樣子（不出聲、不出吐司）：
+  //     不然一直手快的人永遠看到舊樣子、水滴也出不來（還沒演的時候不出水滴）。對決、領獎畫的是長之前的樣子（還沒演＝還沒看到）；中間又記了一位＝pend 留最早那個樣子，一次演到最新
+  function plantOnGo(id) {
+    plantPopClose(true); UI.plantFx = null;
+    var K = plantCfg(), p = K && plantPeek(), armed = UI.plantArmed; UI.plantArmed = false;
+    if (p && id === 'night') plantHintArm();                         // 老闆提醒澆水（P6；一輩子一次）
+    if (!p || !p.pend) { UI.plantLate = false; return; }
+    if (id !== 'night') {
+      if (!armed) return;
+      if (!UI.plantLate) { UI.plantLate = true; return; }            // 第一次沒演到：留到下一次
+      UI.plantLate = false; p.pend = null; persist(); return;        // 第二次：直接換
+    }
+    if (!plantTappable()) return;
+    if (selfGo()) { plantGrowDone(); return; }                       // 加速、自動遊玩：直接換成結果，不等動畫
+    UI.plantArmed = true;
+    if (UI.plantLate) { later(function () { if (!UI.going) plantGrow(); }, 0); return; }   // 上一次沒演到：一進來就演
+    later(function () { plantGrowWait(0); }, 600);
+  }
+  // 老闆提醒澆水（P6）：出水滴之後送走 1 位（C.v9.plant.hintAfter）還沒澆，下一次進來客畫面、店裡安靜的時候老闆冒一句（舞台上的泡泡，不擋操作）。一輩子一次（save.plant.hint）。
+  //   不跟別的話搶：進來之後每 0.3 秒看一次，連續安靜 0.6 秒才講（老闆別的話、吐司、小提示、面板、抽屜、計時的聊天都算有聲音；
+  //   客人、熟客等點的那一句在畫面上滿 1.5 秒就不算：真人不一定會去點它，老闆那句出在他自己頭上，不疊。同 v8FirstSay 的做法）；
+  //   這一位排了別的「第一次」那一則（v8.2 S3：UI.f1）還沒講＝讓它先（不搶在它前面）；它講完、店裡安靜了才輪到這一句。這一句不佔那一則的位子、不順延到下一位
+  //   （實測新帳號第 1 輪每一位都排了一則：盲選、流派、委託、新貨；整位讓掉＝白打完一輪才提醒，P6 要擋的就是這個），也不動 v8 的排程。
+  //   進來 3.5 秒之後才開始看（先讓客人走到對戰台、講完開場那一句），再等 12 秒還沒安靜就下一位再說。自動遊玩不講
+  function plantHintArm() {
+    var K = plantCfg(), p = K && plantPeek(), r = save.run; if (!p || !r || UI.auto || !PU('ownerHint')) return;
+    if (!PLC().hintDue(p, K) || !plantOpen(p, K) || !plantTappable()) return;
+    if (UI.plantHintIv) clearInterval(UI.plantHintIv);
+    var t0 = Date.now(), first = 3500 / speed(), quiet = 0, n = 0, iv = UI.plantHintIv = setInterval(function () {
+      var q = plantPeek();
+      if (UI.screen !== 'night' || save.run !== r || !q || !PLC().hintDue(q, K) || !plantTappable() || ++n > 52) return stop();
+      if (Date.now() - t0 < first) return;                             // 先讓這一位客人走到對戰台、講完開場那一句（老闆在講的時候他會等）
+      if (f1On(r)) { var F = f1Of(r, 'plant'); if (F && F.k != null && !F.said) { quiet = 0; return; } }   // 這一位排了別的第一次那一則、還沒講：讓它先
+      if (plantLoud() || UI.plantFx || UI.plantPop) { quiet = 0; return; }
+      if (!quiet) { quiet = Date.now(); return; }
+      if (Date.now() - quiet < 600) return;
+      stop();
+      var ps = plantSave(); if (!ps) return;
+      if (!plantSay(PU('ownerHint'))) return;                          // 修正 M4：泡泡真的出來了才記「講過了」（老闆不在舞台上＝這次不算，下一位再說）
+      ps.hint = true; persist();
+    }, 300);
+    function stop() { clearInterval(iv); if (UI.plantHintIv === iv) UI.plantHintIv = 0; }
+    UI.offs.push(stop);
+  }
+  // 店裡現在有沒有別的話、別的東西在講（老闆提醒澆水要不要先等）
+  var PL_WAIT_OK = 1500;
+  function plantLoud() {
+    var now = Date.now(), tt = D.getElementById('tut'), ci = CI(), X = econ(), young = false;
+    var age = function (e) { if (!e.__plAt) e.__plAt = now; return now - e.__plAt; };
+    qsa('.ds-say.wait:not(.owner)', UI.stageHost || D).forEach(function (e) { var b = e.getBoundingClientRect(); if (b.width > 0 && b.height > 0 && age(e) < PL_WAIT_OK) young = true; });
+    if ((UI.fSayOpen || 0) > now && !(UI.fSayEl && UI.fSayEl.isConnected && age(UI.fSayEl) >= PL_WAIT_OK)) young = true;   // 客人那句還開著：那個泡泡要滿時間
+    var cs = crowdCall('chatState');
+    if (cs && (+crowdCall('chatTill') || 0) > now && !(cs.wait && cs.id !== 'o')) young = true;                            // 熟客聊天：計時的等它講完；等點的不擋（老闆的不算）
+    return !!(young || UI.going || UI.modal || UI.page || (tt && /\bon\b/.test(tt.className)) || (ci && ci.isOpen()) || (X && X.isOpen && X.isOpen()) || qs('.lb-sheet', app()) || qs('.lb-toast:not(.out)', app()) ||
+      (UI.fSayTill || 0) > now || (UI.oSayEl && (UI.oSayTill || 0) > now) || qs('.v8pop', app()) || (UI.stageHost && qs('.ds-say.owner', UI.stageHost)));
+  }
+  // 站穩 0.6 秒之後：打完那一刻的吐司（入帳、品味 +1、唱片櫃 +2…）還在就先等它們收（每 0.2 秒看一次，最多再等 6 秒）再演。
+  //   P9「不塞進打完那一刻的吐司」：吐司從上面往下疊，375×548 會整張蓋在特寫小卡上、其他尺寸蓋到小卡上緣，長大那一下就看不到了。
+  //   6 秒＝比最長的那一顆（流派還鎖著那則，進來客畫面一秒左右才出、留 3.8 秒）長一點；等玩家點才收的那種吐司不會一直卡著。
+  //   等的時候點盆栽＝馬上演（plantTap）；按了「下一位」＝直接換成新樣子（plantOnGo）
+  function plantGrowWait(n) {
+    if (UI.screen !== 'night' || UI.going) return;                   // 已經按了「下一位」（正走去對戰台）：不開演，留到下一次（plantOnGo）
+    if ((n | 0) < 30 && qsa('.lb-toast:not(.out)', app()).length) { later(function () { plantGrowWait((n | 0) + 1); }, 200); return; }
+    plantGrow();
+  }
+  // 演長大：特寫跳出來先畫舊樣子 → 白閃 → 新樣子（舞台上那一盆同時換）
+  function plantGrow() {
+    var K = plantCfg(), p = K && plantPeek(); if (!p || !p.pend) return;
+    if (UI.plantFx && UI.plantFx.k === 'grow') return;                 // 正在演
+    if (selfGo()) { plantGrowDone(); return; }
+    var up = p.pend.st !== p.st;
+    UI.plantArmed = true;
+    UI.plantFx = { k: 'grow', t0: Date.now(), at: 0, up: up };
+    if (K.popEvery !== false || up) plantPopOpen(600);
+    later(plantGrowDone, rm() ? 60 : 500);
+  }
+  // 換成新樣子那一下：清掉「還沒演的」、聲音、吐司（只有長新葉、換大盆、第一顆花苞、開花才出；中間每一顆、每一朵不出）
+  function plantGrowDone() {
+    var K = plantCfg(), p = K && plantPeek(), old = p && p.pend; if (!old) return;
+    var PC = PLC(), up = old.st !== p.st, bloom = p.st >= PC.TOP && old.st < PC.TOP;
+    var bud = !bloom && PC.budCount(old.st, old.g) === 0 && PC.budCount(p.st, p.g) > 0;
+    var tk = bloom ? 'bloom' : bud ? 'bud' : !up ? '' : p.st === 3 ? 'pot' : p.st < 3 ? 'leaf' : '';
+    p.pend = null; UI.plantArmed = false; UI.plantLate = false; persist();
+    var fx = UI.plantFx; if (fx && fx.k === 'grow') { fx.at = Date.now(); fx.up = up; }
+    if (bloom) sfx('chime', { attr: p.col || 'c' }); else if (up) sfx('ding'); else sfx('pop');
+    var T = (K.ui && K.ui.toast) || {}; if (tk && T[tk]) plantToast(T[tk], 0);
+    if (UI.plantPop) { plantPopPaint(); plantPopArm(0); }              // 特寫當下就換（白閃從這一格開始，不等下一次重畫）；換了樣子之後再留一段才收
+  }
+  // 長大的吐司：前面的吐司（入帳、品味 +1…）還在就先等它們收（每 0.2 秒看一次，最多等 3 秒）；跟著往下疊會蓋到特寫小卡（375×548 疊到第三排就蓋到）。
+  //   加速、自動遊玩照舊馬上出。等的時候換了畫面＝這一顆不出（later 會被清掉）
+  function plantToast(text, n) {
+    if (!text || UI.screen !== 'night') return;
+    if (!selfGo() && (n | 0) < 15 && qsa('.lb-toast:not(.out)', app()).length) { later(function () { plantToast(text, (n | 0) + 1); }, 200); return; }
+    toast(text);
+  }
+  // ---- 特寫小卡（P2）：盆栽左邊一張字卡，左邊一塊放大的特寫（跟店裡同一份畫法 DipPropsO.plant.draw、整數倍、pixelated）、右邊字。
+  //   不擋點擊（pointer-events none）、約 2.5 秒自己收（C.v9.plant.popMs）；extra＝演出還要多久（澆水 1.1 秒），演完才開始算
+  var PL_CELLS = [28, 34], PL_AT = { id: 'plant', x: 16, y: 32 };   // 28×34 格：最高的那一階（30 格）頭上留 2 格（花、亮點不貼邊）
+  function plantPopOpen(extra) {
+    var host = UI.stage && UI.stageHost, K = plantCfg(), PO = W.DipPropsO && W.DipPropsO.plant, DS = W.DipShop;
+    if (!host || !K || !PO || !DS || typeof DS.OPainter !== 'function') return;
+    var pop = UI.plantPop;
+    if (!pop || !pop.el.isConnected) {
+      if (pop) plantPopClose(true);
+      var e = el('div', 'pl-pop'); e.setAttribute('role', 'status'); e.setAttribute('aria-live', 'polite');
+      e.innerHTML = '<canvas class="pl-cv" aria-hidden="true"></canvas><div class="pl-tx"></div>';
+      host.appendChild(e);
+      pop = UI.plantPop = { el: e, cv: qs('.pl-cv', e), tx: qs('.pl-tx', e), key: null, dk: null, iv: 0, t: 0, k: 0 };
+    }
+    try { if (BGM.popOpen) npClose(true); } catch (_) {}               // 同一時間只有一張字卡：收音機那張「正在播放」先收
+    var V = npView(), k = !V || (V.b - V.t) < 300 || (V.r - V.l) < 300 ? 3 : 4;   // 矮螢幕（375×548）每格 3×3；其他 4×4
+    if (pop.k !== k) { pop.k = k; pop.cv.width = PL_CELLS[0] * k; pop.cv.height = PL_CELLS[1] * k; pop.el.classList.toggle('k3', k === 3); pop.dk = null; }
+    plantPopPaint(true);
+    if (UI.plantPop !== pop) return;                                  // 修正 M7：畫的那一下就被收掉了（不在來客畫面、沒有狀態）＝不開 interval
+    pop.el.classList.add('on');
+    if (!pop.iv) pop.iv = setInterval(plantPopPaint, 80);
+    plantPopArm(extra);
+  }
+  function plantPopArm(extra) {
+    var pop = UI.plantPop, K = plantCfg(); if (!pop) return;
+    clearTimeout(pop.t); pop.t = setTimeout(function () { plantPopClose(); }, Math.max(600, (K && K.popMs) || 2500) + (extra | 0));
+  }
+  function plantPopClose(quick) {
+    var pop = UI.plantPop; if (!pop) return;
+    clearTimeout(pop.t); clearInterval(pop.iv); pop.t = 0; pop.iv = 0; UI.plantPop = null;
+    var e = pop.el; e.classList.remove('on');
+    if (quick || rm()) e.remove(); else setTimeout(function () { e.remove(); }, 200);
+  }
+  // 特寫與字：跟著舞台上那一盆現在的樣子畫（樣子沒變就不重畫）；長大換樣子那一下蓋一格白閃
+  function plantPopPaint(force) {
+    var pop = UI.plantPop; if (!pop) return;
+    var v = plantNow(), p = plantPeek();
+    if (!v || !p || !pop.el.isConnected || UI.screen !== 'night') { plantPopClose(true); return; }
+    var fx = UI.plantFx, flash = !!(fx && (fx.k === 'grow' || fx.k === 'split') && fx.at && Date.now() - fx.at < 140 && !rm());
+    var dk = [v.st, v.g, v.wet ? 1 : 0, v.buds, v.bob ? 1 : 0, flash ? 1 : 0].join('|');
+    if (force === true || dk !== pop.dk) {
+      pop.dk = dk;
+      var c = pop.cv.getContext('2d'), k = pop.k;
+      c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.imageSmoothingEnabled = false; c.clearRect(0, 0, pop.cv.width, pop.cv.height);
+      try { W.DipPropsO.plant.draw(W.DipShop.OPainter({ ctx: c, k: k, cx: 0, cy: 0, meas: null, cover: null, used: null, pool: [] }), PL_AT, v); } catch (e) { console.error(e); }
+      if (flash) { c.globalAlpha = 0.85; c.fillStyle = '#ffffff'; c.fillRect(0, 0, pop.cv.width, pop.cv.height); c.globalAlpha = 1; }
+    }
+    var tk = [v.st, v.g, v.wet ? v.w : 0, v.buds, p.n | 0, plantGotKey(p)].join('|');
+    if (force === true || tk !== pop.key) { pop.key = tk; pop.tx.innerHTML = plantPopHTML(v); }
+    plantPopPlace();                                                  // 每次都量（修正 1：客人那一句後來才出現、被點掉，小卡跟著讓開或回原位）
+  }
+  // 小卡上的字：名字＋階段／進度（前三階＝綠色小格＋「再 N 位…」；之後＝「花苞 N／5」「開了 N／5 朵」＋五個小色塊，還沒冒的畫空格）／水還夠幾位
+  function plantPopHTML(v) {
+    var K = plantCfg(), PC = PLC(), U = (K && K.ui) || {}, st = v.st | 0, need = PC.needOf(st, K), g = Math.min(v.g | 0, need), i, h = '';
+    h += '<div class="pl-t">' + esc(U.name || '') + '<i>' + esc((U.stages || [])[st] || '') + '</i></div>';
+    if (st < PC.BUD_ST) {
+      var pips = ''; for (i = 0; i < need; i++) pips += '<u' + (i < g ? ' class="on"' : '') + '></u>';
+      h += '<div class="pl-row"><span class="pl-pips" aria-hidden="true">' + pips + '</span><span>' + esc(fill((U.left || [])[st] || '', { n: need - g })) + '</span></div>';
+    } else {
+      var nb = PC.budCount(st, g), nf = st === PC.FLOWER_ST ? g : st >= PC.TOP ? PC.BUD_MAX : 0, sw = '';
+      for (i = 0; i < PC.BUD_MAX; i++) { var a = String(v.buds || '').charAt(i); sw += '<u class="' + (i < nb && a ? a + (i < nf ? ' open' : '') : 'no') + '"></u>'; }
+      h += '<div class="pl-row"><span>' + esc(st === PC.BUD_ST ? PU('buds', { n: nb }) : PU('flowers', { n: nf })) + '</span></div>';
+      h += '<div class="pl-row"><span class="pl-sw" aria-hidden="true">' + sw + '</span></div>';
+      // 修正 2（驗收：色塊沒寫是哪個屬性，看不出花苞的顏色跟自己出的牌有關）：色塊底下一排名牌，這一盆有的顏色各一個（經典、冷門、硬蕊的順序；字＝現成的屬性全名 ZH，不是新字）
+      var lg = ''; PC.ATTRS.forEach(function (a) { if (String(v.buds || '').slice(0, nb).indexOf(a) >= 0) lg += '<b class="pl-nm ' + a + ' on">' + esc(ZH[a]) + '</b>'; });
+      if (lg) h += '<div class="pl-row pl-lg">' + lg + '</div>';
+    }
+    if (st < PC.TOP) {
+      var w = v.wet ? Math.max(1, v.w | 0) : 0, tot = Math.max(PC.cfgOf(K).water, w), wp = '';
+      for (i = 0; i < tot; i++) wp += '<u' + (i < w ? ' class="on"' : '') + '></u>';
+      h += '<div class="pl-row"><span class="pl-pips w" aria-hidden="true">' + wp + '</span><span>' + esc(w > 0 ? PU('water', { n: w }) : PU('dry')) + '</span></div>';
+    }
+    // 「開過的花」三格（經典、冷門、硬蕊；分株過的那一色亮）：五朵全開、或分株過之後才有這一行（P11）
+    //   修正 3（驗收：三個空格沒寫是什麼）：三格改成寫著屬性全名的名牌（字＝現成的 ZH），開過的那一色上色、沒開過的灰框灰字（讀屏只念開過的）；字太寬，名牌另起一行
+    var p = plantPeek(), got = (p && p.got) || {};
+    if (p && PU('got') && (st >= PC.TOP || (p.n | 0) > 0)) {
+      var gs = ''; PC.ATTRS.forEach(function (a) { gs += (got[a] | 0) > 0 ? '<b class="pl-nm ' + a + ' on">' + esc(ZH[a]) + '</b>' : '<b class="pl-nm no" aria-hidden="true">' + esc(ZH[a]) + '</b>'; });
+      h += '<div class="pl-row pl-got"><span>' + esc(PU('got')) + '</span></div><div class="pl-row pl-got pl-gotn">' + gs + '</div>';
+    }
+    return h;
+  }
+  function plantGotKey(p) { var g = (p && p.got) || {}; return [g.c | 0, g.o | 0, g.h | 0].join(','); }
+  // 擺在盆栽左邊（讓開澆水壺那一塊）、尾巴指向它；上下夾在鏡頭看得到的那一塊與底部面板之間
+  //   修正 1（驗收：375×548 客人等點的那一句只剩「這張」看得到）：客人、熟客等點的那一句（.ds-say.wait，老闆的不算）在小卡的左右範圍裡＝上下挪到不疊的地方
+  //     （那一句的上面或下面，夾在看得到的範圍裡；都疊到就挑疊最少的，一樣少挑離原位近的）。左右不動：小卡永遠在盆栽左邊、不蓋盆。
+  //     小卡開著的時候每次重畫都再量一次（客人走進來才開口、點掉那一句），位置變了才搬
+  function plantPopPlace() {
+    var pop = UI.plantPop, st = UI.stage, host = UI.stageHost, V = npView(); if (!pop || !st || !st.cssOf || !host || !V) return;
+    var L = st.shop && st.shop.layout, o = L && (L.props || []).filter(function (x) { return x.id === 'plant' && x.type === 'plant'; })[0];
+    if (!o) { plantPopClose(true); return; }
+    var a = st.cssOf(o.x - 18, o.y - 15), w = pop.el.offsetWidth, h = pop.el.offsetHeight, hb = host.getBoundingClientRect(), pb = UI.panel ? UI.panel.getBoundingClientRect() : null;
+    var bot = Math.min(V.b, pb && pb.height > 0 ? pb.top - hb.top : V.b);
+    var lo = Math.round(V.t) + 2, hi = Math.max(lo, Math.round(bot) - 4 - h);
+    var left = Math.max(Math.round(V.l) + 2, Math.round(a.x - 8 - w)), top0 = Math.max(lo, Math.min(Math.round(a.y - h / 2), hi)), top = top0;
+    var obs = [];
+    qsa('.ds-say.wait:not(.owner)', host).forEach(function (e) {
+      var b = e.getBoundingClientRect(); if (!(b.width > 0 && b.height > 0)) return;
+      var r = { l: b.left - hb.left, t: b.top - hb.top, r: b.right - hb.left, b: b.bottom - hb.top };
+      if (r.r > left && r.l < left + w) obs.push(r);
+    });
+    if (obs.length) {
+      var hit = function (t) { var n = 0; obs.forEach(function (r) { n += Math.max(0, Math.min(t + h, r.b) - Math.max(t, r.t)); }); return n; };
+      var cand = [top0];
+      obs.forEach(function (r) { cand.push(Math.round(r.t) - 4 - h, Math.round(r.b) + 4); });
+      var best = top0, bh = hit(top0);
+      cand.forEach(function (t) { t = Math.max(lo, Math.min(t, hi)); var n = hit(t); if (n < bh || (n === bh && Math.abs(t - top0) < Math.abs(best - top0))) { best = t; bh = n; } });
+      top = best;
+    }
+    var L2 = left + 'px', T2 = top + 'px';
+    if (pop.el.style.left !== L2) pop.el.style.left = L2;
+    if (pop.el.style.top !== T2) pop.el.style.top = T2;
+    var TY = Math.round(Math.max(10, Math.min(h - 14, a.y - top - 2))) + 'px';
+    if (pop.el.style.getPropertyValue('--ty') !== TY) pop.el.style.setProperty('--ty', TY);
+  }
+
   // v8 盲選（dev/v8/SPEC.md §3、§6-3）：新進那箱上的牛皮紙小包（stage.js blind；舞台每格讀一次）。來客畫面、這一位有一包、還沒買＝{bin:'new'}；其他＝null（v8 關＝永遠 null）
   function blindNow() {
     var r = save && save.run;
@@ -5672,7 +6244,8 @@
     var pl = E.plusOf ? E.plusOf(r, id) : null;
     var pz = pl && (!pl.keep || ATTRS.indexOf(pl.press) >= 0) ? '<span class="ptag" aria-hidden="true">' + esc(WU('mkPressTag')) + '</span>' : '';   // 第 I 波 I-3b：重壓過的「壓」。v7 A3 戰利品保留星數（keep）不是醫生壓的＝不掛；之後讓醫生壓過（press）才掛
     var tg = o.tag ? v8TagOf(r, id) : null;                                                                 // v8 唱片籤（上場面板、換上場那張單子給 o.tag；來客畫面的上場列太小不畫）
-    return '<span class="lu-mini' + (w && w.n ? ' worn' : '') + '">' + coverHTML(c, { info: false, badge: false }) + mk + pz + (tg ? v8TagHTML(tg) : '') + '</span>';
+    var fv = !!o.tag && talFav(r, id);                                                                      // v9 天賦「本」字：跟唱片籤同一批格子（上場面板、換上場那張單子；來客畫面的上場列太小不畫）
+    return '<span class="lu-mini' + (w && w.n ? ' worn' : '') + '">' + coverHTML(c, { info: false, badge: false, fav: fv }) + mk + pz + (tg ? v8TagHTML(tg) : '') + '</span>';
   }
   // 星數照聽膩後的（扣過的那軸紅字＝duel.js 屬性鈕「經 4 −1」同一個意思；修正棒 11-22，審查「−1 兩種意思」）：包包、上場面板、換上場、戰利品列、櫃檯賣給老闆
   //   第 I 波 I-3b：重壓過的（run.plus）也回拷貝（pressed＝壓的那軸；星照加過的）
@@ -5773,8 +6346,9 @@
       var c = card(id), on = LP.ids.indexOf(id) >= 0, bn = LP.bench.indexOf(id) >= 0;
       var tg = (on ? '<span class="lu-tg on">' + esc(LU('onTag')) + '</span>' : bn ? '<span class="lu-tg bn">' + esc(LU('bench')) + '</span>' : '') +
         (fresh.indexOf(id) >= 0 ? '<span class="lu-tg nw">' + esc(LU('newTag')) + '</span>' : '');
-      return '<button type="button" class="lu-bt' + (on ? ' on' : bn ? ' onb' : '') + '" data-id="' + esc(id) + '" aria-label="' + esc(c.artist + '《' + c.album + '》' + (on ? '・' + LU('onTag') : bn ? '・' + LU('bench') : '') + (v8TagOf(r, id) ? '・' + v8TagName(v8TagOf(r, id)) : '')) + '">' +
-        '<span class="cv">' + coverHTML(c, { info: false, badge: false, tag: v8TagOf(r, id) }) + tg + '</span>' + luStarsHTML(r, id, { cls: 'sm' }) + earDotsHTML(r, id) + '</button>';
+      var fv = talFav(r, id);
+      return '<button type="button" class="lu-bt' + (on ? ' on' : bn ? ' onb' : '') + '" data-id="' + esc(id) + '" aria-label="' + esc(c.artist + '《' + c.album + '》' + (on ? '・' + LU('onTag') : bn ? '・' + LU('bench') : '') + (v8TagOf(r, id) ? '・' + v8TagName(v8TagOf(r, id)) : '') + (fv ? '・' + TL('markAria') : '')) + '">' +
+        '<span class="cv">' + coverHTML(c, { info: false, badge: false, tag: v8TagOf(r, id), fav: fv }) + tg + '</span>' + luStarsHTML(r, id, { cls: 'sm' }) + earDotsHTML(r, id) + '</button>';
     }).join('');
     var tip = LP.bn ? LU(luMode() === 'swap' ? 'benchHintSwap' : 'benchHint') : '';
     return '<div class="hd"><h3>' + esc(LP.keep.length ? LU('due') : LU('title', { n: n })) + '</h3></div>' +
@@ -6239,7 +6813,7 @@
     var tiles = tileHTML(card(aceIdOf(r)), { text: false }) + r.bag.map(function (id) {
       var c = card(id); if (!c) return '';
       var sd = E.isSeed(r, C, id), gf = shop && !sd && E.isGift(r, C, id);   // 從唱片櫃帶來的（種子）：小籤「櫃裡帶來」；老闆送的：逛店時標「老闆送的」
-      return tileHTML(c, { text: false, store: isStore(id), starCard: luCardOf(r, id), v7: v7r(r, 'a3'), tag: v8TagOf(r, id), cls: (sd ? 'seed' : gf ? 'gift' : '') + luBagCls(r, id), extra: luBagTag(r, id) + (sd ? tag('', SHU('seedTag')) : gf ? tag('gf', SHU('giftTag')) : '') + luBagExtra(r, id) });
+      return tileHTML(c, { text: false, store: isStore(id), starCard: luCardOf(r, id), v7: v7r(r, 'a3'), tag: v8TagOf(r, id), fav: talFav(r, id), cls: (sd ? 'seed' : gf ? 'gift' : '') + luBagCls(r, id), extra: luBagTag(r, id) + (sd ? tag('', SHU('seedTag')) : gf ? tag('gf', SHU('giftTag')) : '') + luBagExtra(r, id) });
     }).join('');
     var note = shop ? '<p class="sub bgnote">' + esc(SHU('bagNote')) + '</p>' : '';
     var html = '<div class="hd"><h3>' + esc(bagText(r.bag.length)) + '</h3>' + (shop ? '<span class="bgmoney">' + moneyHTML(r.money) + '</span>' : '') +
@@ -6494,6 +7068,7 @@
     if (scr === 'home') { homeAction(action); return; }
     if (action === 'home' && scr === 'taipei') { goHome(UI.taipeiBack || 'title'); return; }
     if (action === 'now') { var f = FX(), c = f && f.music && f.music.current && f.music.current(); if (c) info(c, { from: 'stage' }); return; }
+    if (action === 'plant') { plantTap(); return; }                    // v9 盆栽養成：點那一小盆＝澆水／看它（只有來客畫面有這個熱點）
     // 活店（SPEC-H §5.1）：點熟客、路人＝聊天（talk:<熟客 id>｜talk:passer；跟著人走的熱點只在來客、標題回訪、攤位點得到）
     if (action === 'talk:enc') { sparTap(); return; }                  // 切磋：點對戰台上的熟客＝邀請面板（§7.3-4）
     if ((m = /^talk:(?!owner$)([a-z0-9]+)$/.exec(action))) { talkWho(m[1], hot); return; }
@@ -7199,6 +7774,19 @@
       get run() { return save.run; },
       get save() { return save; },
       get stage() { return UI.stage; },
+      // v9 盆栽養成（tests/e2e-plant.mjs）：on()、save()＝存檔那一塊（還沒寫過＝一份預設值、不寫進存檔；關著＝存檔裡原本有的，沒有＝null）、now()＝舞台現在畫的、set(o)＝改幾個欄位（過檢查、存檔）、
+      //   tick(attrs, at)＝當成打完一位記帳（attrs＝這一場每一手出的屬性；跟 onDuelEnd 同一條路）、grow()＝演還沒演的長大、tap()＝點它、pop()＝特寫小卡的元素、fx()＝現在在演的、
+      //   splitAsk()＝開分株確認單、split()＝確定分株（跟按「分株」同一條路）、hintArm()＝重新排一次老闆提醒澆水
+      plant: {
+        on: plantOn,
+        save: function () { return plantOn() ? plantPeek() : (save.plant || null); },
+        now: plantNow,
+        set: function (o) { var p = plantSave(); if (!p) return null; save.plant = PLC().fix(Object.assign({}, p, o || {}), plantCfg()); persist(); return save.plant; },
+        tick: function (attrs, at) { var r = plantFight({ at: at || '', open: true }, { log: (attrs || []).map(function (a) { return { pAttr: a }; }) }); persist(); return r; },
+        grow: plantGrow, tap: plantTap, splitAsk: plantSplitAsk, split: plantSplitDo, hintArm: plantHintArm,
+        pop: function () { return UI.plantPop ? UI.plantPop.el : null; },
+        fx: function () { return UI.plantFx ? UI.plantFx.k : null; }
+      },
       // 第 I 波背景音樂（tests/e2e-bgm.mjs）：輪播狀態、佇列
       bgm: function (geo) {
         var P = UI.playlist;
@@ -8143,7 +8731,7 @@
     return W.DipLabStage.mount(UI.stageHost, {
       shop: 'dip', cards: C.cards, coverBase: './', sprites: labSpr(), player: function () { return save && save.player ? playerAv() : { head: 'neat' }; },
       camera: 'full', screen: 'title', speed: speed, onAction: onStageAction
-    }).then(function (st) { UI.stage = st; st.onAction = onStageAction; st.tapSay = function (id) { var w = !selfGo(); if (w && id === 'o') UI.oWaitAt = Date.now(); return w; }; /* v8.6 Y7：老闆等點那句什麼時候出來的（oSayYoung） */ configTut(); configEcon(); configLoot(); configStalls(); configCrowd(); return st; }, function (e) { console.error(e); UI.stageHost.classList.add('nostage'); configEcon(); configLoot(); configStalls(); return null; });
+    }).then(function (st) { UI.stage = st; st.onAction = onStageAction; st.tapSay = function (id) { var w = !selfGo(); if (w && id === 'o') UI.oWaitAt = Date.now(); return w; }; /* v8.6 Y7：老闆等點那句什麼時候出來的（oSayYoung） */ configTut(); configEcon(); configLoot(); configStalls(); configCrowd(); if (plantOn()) stg('plant', plantNow); /* v9 盆栽養成：那一小盆現在的樣子 */ return st; }, function (e) { console.error(e); UI.stageHost.classList.add('nostage'); configEcon(); configLoot(); configStalls(); return null; });
   }
   // 戰利品列＋寶箱（loot.js，第 C 波 SPEC-C §4.1、§4.2）：交易一律走 doChoose（take／relic／skip），面板、鏡頭、錢跳數字用這裡的
   function configLoot() {
@@ -8169,7 +8757,7 @@
         stageRect: function () { return UI.stageHost ? UI.stageHost.getBoundingClientRect() : null; },
         emote: function (id, k, ms) { stg('emote', id, k, ms); },
         toast: toast, cashRise: cashRise, cashAfter: cashAfter, xpRise: xpRise,
-        coverHTML: function (c, o) { return coverHTML(c, o); }, starsHTML: function (c, o) { return starsHTML(c, o); }, relicButtonsHTML: relicButtonsHTML,
+        coverHTML: function (c, o) { return coverHTML(c, c && talFav(save.run, c.id) ? Object.assign({}, o, { fav: true }) : o); }, starsHTML: function (c, o) { return starsHTML(c, o); }, relicButtonsHTML: relicButtonsHTML,   // v9 天賦：本命唱片「本」字
         bagText: bagText, rewardNote: function () { return SU('rewardNote'); },
         bagGain: function (id) { try { return E.bagGain ? E.bagGain(save.run, C, id) : 0; } catch (e) { return 0; } },
         take: takeCard, relic: takeRelic, skip: function () { return doChoose({ type: 'skip' }); },
@@ -8256,6 +8844,7 @@
         // 第 I 波 I-2（上場制關＝''）：櫃檯賣給老闆的格子標「上場」／「替補」、畫耐聽點（賣掉上場那張＝那一格空著，下一位開打前補）
         luTag: function (id) { var r = save.run; return luLive(r) && Array.isArray(r.lineup) ? (r.lineup.indexOf(id) >= 0 ? LU('onTag') : (r.bench || []).indexOf(id) >= 0 ? LU('bench') : '') : ''; },
         earDots: function (id) { return earDotsHTML(save.run, id); },
+        favTag: function (id) { return talFav(save.run, id) ? favTagHTML() : ''; }, favAria: function (id) { return talFav(save.run, id) ? '・' + TL('markAria') : ''; },   // v9 天賦：本命唱片「本」字（箱子、特價箱、賣給老闆）
         luCard: function (id) { return luCardOf(save.run, id); },
         onAsk: function () { askSync(); },             // v8 委託：交了／留著＝「！」、推門那件收掉（細條等抽屜關掉、來客畫面重畫就不在了）
         // v8.2 S4（NOTES-U5）：拆開、換籤的吐司帶那種籤的效果句＝engine v8TagInfo（這一趟的快照數字）。

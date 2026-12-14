@@ -1,5 +1,21 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-14｜dip-vinyl-shop｜game-lab v9 天賦甲上預覽：舊七條天賦換成本命卡（本命一箱、怎麼找三格、隨身兩格；點數全數退回）、樂歷頁分天賦與階梯兩個分頁、本命唱片封面「本」字；同時帶進 v9 底座（`C.v9`、run.v9 快照、`?v9=`、sim `--v9`、t9.sh）。v9 暫停（店主：額度快沒了，快完成的收尾放預覽）
+
+- 合進來的分支：`claude/v9-tal`（`53b77895a`，底座 `2ba3da8f3` 在裡面）。筆記 `game-lab/dev/v9/build/NOTES-BASE.md`、`VERIFY-BASE.md`、`NOTES-TAL.md`、新字 `NEWTEXT-tal.md`；主線裁定 `RULINGS.md`；接手說明 `HANDOFF.md`。
+- 本命卡：本命（13 個曲風箱，擁有過才能挑）／老闆幫你留（櫃檯本命箱每位多擺 2 張）／多看一張（打贏多一張本命唱片可挑）／盲選有底（兩包必有一包本命）／預支（開局多 $1,500）／換一批（每輪一次櫃檯配件整排換）。每排一趟只開一個、換不用錢、改了下一趟才算。空板子的一趟＝沒有樂歷的一趟（t9-tal）。存檔 `save.career.board`，存檔編號不升。
+- 合併：`C.v9` 骨架在前、`C.v9.plant` 在後（盆栽照開）；check-content、lint-copy 兩段都留。index.html `?v=132→133`。
+- 驗證（合併後）：check-content、lint-copy（2926 句）、check-shops、t8、t9、t9-tal 過；engine.test、tutorial 509,837、plant 186、shop 3652 全過 0 失敗；e2e @390 talent 14、career 26、plant 31、taps 7、prologue 60 全過。施工時 e2e-talent 四尺寸 14／0、e2e-career 52／0。店主視角驗收那一支為了省額度停掉；程式審查跑完：B1（關掉 rules.fav 會清本命與履歷，出貨碰不到）與 M2–M8 下一輪修，M1「本」字被蓋已修。
+- 停在半路（沒合進預覽，預覽的對決還是舊的）：對決引擎 `claude/v9-duel`（做完、驗收過）、新牌桌畫面（Board 段做完，快照 `claude/v9-wip-duel`）、量尺（打法與量尺做完、還沒量，快照 `claude/v9-wip-measure`）。
+- 待店主：盆栽與天賦的新字（`NEWTEXT-plant.md`、`NEWTEXT-tal.md`）；v8 留下的盲選 $1,500、firstK、PR #657 合正式站。
+
+### 2026-12-14｜dip-vinyl-shop｜game-lab v9 盆栽養成上預覽：櫃檯下方右牆邊那一小盆可以澆水、送走客人就長、花苞照那一位出最多的屬性上色、五朵開完搬去窗邊（`C.v9.plant`；`?v9=0` 關；預覽分支 `claude/v7-fun`）
+
+- 分支 `claude/v9-plant`（`40184ffba`）合進來；施工兩段＋店主視角驗收＋程式審查＋修正，筆記 `game-lab/dev/v9/build/NOTES-PLANT.md`、`VERIFY-PLANT.md`、新字 `NEWTEXT-plant.md`（27 句，待店主看）。
+- 新檔 `plant-core.js`（帳：一位只算一次、序章教學切磋試玩不算、水夠 3 位、每階 [1,1,2,5,5]）；ui.js 盆栽一段（特寫小卡、長大演出等回來客畫面、分株確認單、老闆三句不等點）；shop.js 會變的家具只重畫自己、容錯圈盆栽排最後；shop-props.js 六階畫法；shops/dip.json 兩盆加 id。index.html `?v=131→132`（多一行 plant-core.js）。
+- 驗證：合併後 check-content、lint-copy（2860 句）、check-shops、t8 過；plant 186／0、tutorial 509,837／0、shop 3652／0；e2e @390 plant 31／0、bump 34／0、prologue 60／0、taps 7／0。施工時 e2e-plant 四尺寸 121／0、taps 四尺寸 28、room 41、intro 47；開關關掉畫布與熱點跟改版前逐像素相同。
+- 驗收分數（店主視角）：看得出能點 7、澆水回饋 8、長大看得出 7、花苞顏色跟打法 4（已加屬性名牌）、分株成就感 6。
+
 ### 2026-12-14｜dip-vinyl-shop｜game-lab v9 第一步：店主 12-13 第二次試玩六點回饋的裁定與定案規格、序章教學「牌撞被剋的那張」動畫、開場猜中不再念「猜中的有賞」（預覽分支 `claude/v7-fun`，還沒合正式站）
 
 - 店主六點（`game-lab/dev/v9/FEEDBACK-2.md`，`105709d8c`）：對決看不懂、點開的牌要更大、盆栽可以養、天賦要有深度、開場猜中的台詞俗、教相剋時讓牌去撞被剋的那張。設計輪（盤點四份、三案對決、兩案天賦、盆栽一案、五份評審）與主線定案 `game-lab/dev/v9/SPEC.md`（`e5798c689`）：對決改「他舉一張說要出、也可能換成掛『也可能』的那一張」、手牌上先寫剋他／比星／被剋、點開放大到 276／228／320／264；天賦改本命卡（五排每排挑一個、招牌有代價）；盆栽是櫃檯下方右牆邊那一小盆（不是窗邊那盆）。

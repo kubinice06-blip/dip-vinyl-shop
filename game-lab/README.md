@@ -213,6 +213,7 @@ H5-1 只動聲望：**你 10 → 9** 壓通關率（約 −7 點），客人聲�
 - `?v9=0`：v9 的規則類（對決、天賦）全關＝這一趟不拍快照，照改版前的規則與畫面；`?v9=all` 全開；`?v9=duel.raise,tal.fav` 只開列出的（名字帶命名空間，只寫 `duel` 或 `tal`＝那一整塊）。只在開新的一趟時讀，進行中的那一趟照它自己的快照 `run.v9`（`?v7=`、`?v8=` 同一套寫法，名字不帶命名空間）。清單裡不認得的名字會被丟掉、不報錯，一條認得的都沒有＝全關（打錯字要留意；`sim.mjs --v9` 遇到不認得的名字會直接報錯）。
   - 開關與數字在 `content.js` 的 `C.v9`：`duel`（對決）、`tal`（天賦）是規則類，開新的一趟時拍快照；`plant`（盆栽）是畫面類，不進快照、不進引擎，`?v9=` 管不到它（看 `C.v9.plant.on`）。引擎只從快照讀（`engine.v9On／v9Get／v9Num`）。底座筆記 `dev/v9/build/NOTES-BASE.md`。
   - 模擬：`node game-lab/sim.mjs --v9 off|all|duel.raise,tal`（`--patch` 之後套；只收小寫的 `off`／`all`）。T9：`bash game-lab/dev/v9/build/t9.sh`＝`--v9 off` 的模擬輸出跟 v9 開工前的基準（`e5798c689`）逐位元相同，每一棒結束前必跑。幾個工作樹可以同時跑（基準共用，每一次跑的輸出各放各的資料夾；`t8.sh` 也是）。
+  - 天賦板子（`C.v9.tal`；施工筆記 `dev/v9/build/NOTES-TAL.md`）：模擬帶板子跑 `node game-lab/sim.mjs --board fav=jazz,find=keep,kit=cash`（排與格照 `C.v9.tal.rows`；沒給＝板子是空的），`--favbot`＝會湊的機器人；多趟 `node game-lab/career.mjs --board fav=auto,find=keep,kit=cash`（`--v9 off`＝改版前的舊七條）。黃金：`bash game-lab/dev/v9/build/t9-tal.sh`＝天賦開著、板子空的，拿掉 `report.v9` 之後跟 `--v9 off` 逐位元相同。
 - `?debug=1`：開 `window.__lab`
   - `__lab.autoplay('thoughtful')` 自動打完這場；`{until:'end'}` 一直打到這一趟結束（開局特價箱三張、升級三選一都自動挑；無限試煉不會自己結束，配 `loseNext`）；`{animated:true}` 用盤面真的點
   - `__lab.jump(23, {hp, maxHp, atk, def, level, xp, retryLeft, money})` 直接跳到第 23 位（`engine.jumpTo`；序章算完成、特價箱算挑過）；`__lab.skipTo(3)` 跳到這一輪第 4 位
@@ -232,6 +233,7 @@ node game-lab/sim.mjs --n 3000              # 平衡門檻 S1–S9＋HP 聲望�
 node game-lab/sim.mjs --n 4000 --flows smart --fac --ace hall   # 第 D 波三流派（?fac=1）：三派各一支（--ace hall|pearl|heresy）；--nofacpick 只開被動、--facfx 調被動、--apex 同開（換一格）；多印流派被動表
 node game-lab/diffplay.mjs --n 300          # 打法差異（SPEC-D F7）：同一局面三派各算一次，出的不全一樣 ≥25%
 bash game-lab/dev/v9/build/t9.sh            # T9：--v9 off 的 sim JSON 跟 v9 開工前的基準逐位元相同（約 2–3 分鐘；T9_N、T9_DIR 見檔頭）
+bash game-lab/dev/v9/build/t9-tal.sh        # v9 天賦：規則開著、板子空的＝跟 --v9 off 一樣（拿掉 report.v9 之後逐位元相同；約 2–3 分鐘）
 node game-lab/tools/lint-copy.mjs           # 文案：禁用字、原句／店主句逐字、劇本 25 句順序（第一句 11-10 改成開頭旁白）；重產 LINES-REVIEW.md
 node game-lab/tools/check-content.mjs       # 資料形狀、牌組限制、教學步驟、劇本
 node game-lab/tools/check-shops.mjs         # 店家配置、熱點（含 bin:* 與 buildHotList 交叉比對）、任兩站位的路線不穿家具
@@ -251,6 +253,7 @@ LAB_SIZES=$S LAB_MAIN_BASE=<main 的伺服器根> node game-lab/tests/e2e-pool.m
                                                              #   P9 首屏 gzip 只印參考（對照 800 KB，不擋：店主 11-17「我從沒有限定檔案上限」；11-22 實測約 1,061 KB）＋Fast 3G 計時（參考；LAB_MAIN_BASE 給了才跟 main 交錯比）；POOL_ONLY=P1,P3 只跑幾項
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-recap.mjs  # 上一手細節（11-17）：揭曉後停住等點、⏸ 自動換手、上一手詳情、這場紀錄、結算畫面的紀錄、半指／不露不洩漏
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-career.mjs # 第 D 波樂歷：開機入帳冪等（v8 不升、.bak8）、結算一行＋明細＋過場卡、樂歷頁、下一趟天賦、關樂歷、標題兩行、退版／跨版（CAREER_PREV＝C 版 git ref，git show 回應 game-lab-c/）、備用說情、演唱會上限字、第一次挑派預設冷門
+node game-lab/tests/e2e-talent.mjs                       # v9 天賦畫面（四個尺寸）：樂歷頁兩個分頁、退點那一句、每一排每一格、說明卡（買／改用／點數不夠）、挑本命、全部重配、真的開一趟的快照與錢、暫停「這一趟我帶了什麼」、「本」字四個地方、換一批、本命履歷、開關關著＝跟底座頁面 DOM 一樣（TAL_BASE＝底座 git ref；TAL_SHOTS＝截圖）
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-fac.mjs    # 第 D 波三流派（?fac=1）F1–F8：開局派系卡（新手標、鎖住的派、375 一次一張可滑）、換派、序章那場沒有被動、結果行小字＋第一次那句、頂欄一字圖示、第二招上限（吸血 2／反傷 2 次）、Lv5 本派格、?fac=1&apex=1 章與換一格、沒旗標的頁面續玩、中繼點選秀沒有本派格；FAC_ONLY=2,4 只跑幾項
 ```
 

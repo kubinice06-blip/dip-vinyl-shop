@@ -81,6 +81,7 @@ if [ ! -s "$TB" ]; then
 fi
 
 WJ="$OUT/off-n$N.json"
+# v9 起 C.v9 有規則開著（sim 的 report 會多 v9 這個鍵）：比照 --v8 off，也要給 --v9 off（dev/v9/SPEC.md 總則 5）
 node "$LAB/sim.mjs" "${ARGS[@]}" --v7 off --v8 off --v9 off --t8base "$TB" --json "$WJ" > "$OUT/off-n$N.txt" 2>&1
 [ -s "$WJ" ] || { echo "T8 沒過：現在的 sim（--v7 off）沒有寫出 JSON"; tail -5 "$OUT/off-n$N.txt"; exit 1; }
 

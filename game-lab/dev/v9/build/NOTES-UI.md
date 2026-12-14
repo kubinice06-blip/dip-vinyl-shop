@@ -22,6 +22,46 @@
 | Reveal | | 揭曉（掉回去／彈出來、撞牌、結果框、停住） | ☐ |
 | Tutorial | | 序章教學搬到新牌桌 | ☐ |
 
+## 合併預覽分支
+
+2026-12-14：把 `origin/claude/v7-fun`（`962f3fcda`：盆栽養成、天賦甲、撞牌教學 A1／A1b、`?v=133`）合進對決線（底 `9f747639c`＝底座＋對決引擎＋Board 段），後面 Open／Reveal／Tutorial 三段在合好的版本上做。
+兩邊共同的祖先有兩個（`f045a7b6a` 與底座 `2ba3da8f3`，交叉合併）。原則：兩邊的功能都留；衝突 10 個檔，其餘自動合（`ui.js`、`index.html` 等；`?v=` 全部是 133）。暫存在 `/tmp/claude-0/s/913273823859/scratchpad/v9/ui/merge/`。
+
+| 檔 | 怎麼解 |
+|---|---|
+| `content.js` | 骨架 `C.v9 = {...}`（對決線那份：duel 的 rules／數字／ui，tal `{rules:{}}`、plant `{on:false}`）在最前，接 `C.v9Tag`，再接預覽的 `C.v9.plant = {...}`＋`C.v9PlantTag`；`C.v9.tal = {...}`＋`C.v9TalTag` 在檔尾那一段（自動合進來，沒動）。跟 `962f3fcda` 同一招：後面那兩段蓋掉骨架裡的 tal、plant 那兩行 |
+| `engine.js` | 三塊都兩邊留：檔頭說明（對決線那段＋天賦那段）、`newRun`（`run.v9demo` 在前、`talStart` 在後）、匯出（`v9Raise`／`v9Word`／`v9Peek`／`v9StepAt` 接天賦那一串）。v9 輔助函式（`v9Of`／`v9On`／`v9Get`／`v9Num`／`v9Parse`）兩邊都沒改、只有一份；檢查過頂層沒有重複宣告、匯出沒有重複的鍵 |
+| `test/engine.test.mjs` | 對決線的共用輔助＋#67 照舊；天賦那一節改號 **#68**（`section('68 …')`，`ENGINE_ONLY=68` 單跑）。#68 第 11 段黃金（板子空的＝關著）改用 `KT`＝把 `C.v9.duel.rules` 清空的拷貝跑「開著」那幾份：出貨的對決規則也開著，照出貨跑每一場本來就跟關著不同（那是 #67 的事）；比照 `t9-tal.sh` 用 `--v9 tal`。合完第一次跑就是這兩條沒過（#68 共 248 條，其他原樣過） |
+| `dev/v7/build/t8.sh` | 對決線那版（已經給 `--v9 off`、mktemp 輸出資料夾）＋預覽那一行註解 |
+| `dev/v9/build/t9.sh` | (a)(b) 逐位元比對不動；(c) 留對決線那一版（照 content 跑：跑得完、有舉牌、鐵則 0、跟基準不同）。預覽那邊把底座的 (c)（`--v9 all` 要跟基準一樣）拿掉、天賦的黃金另開 `t9-tal.sh`（`--v9 tal`，不受對決線影響）；檔頭多兩行講這件事。輸出資料夾 mktemp |
+| `dev/v9/build/RULINGS.md` | 取預覽那份（對決線 1–7 條逐字相同，加 8–10 條） |
+| `tools/check-content.mjs` | `v9DuelProblems` 那一行與 `talProblems` 那一行都留 |
+| `tools/lint-copy.mjs` | 對決線的通用 v9 畫面字掃描（每一塊的 ui、≤30、tag `v9Tag`）與預覽的盆栽段（`v9PlantTag`）、天賦段（`v9TalTag`）都留，大括號各自收好。通用那段照樣掃 plant／tal 的字，但**只在各自那一段登記進 LINES-REVIEW**（`OWN9`），不然每句會登記兩次 |
+| `sim.mjs` | 檔頭兩邊說明都留（底座那一行用對決線的寫法）、`--v9demo` 與 `--board` 兩行都留 |
+| `LINES-REVIEW.md` | 不手解：其他檔解完跑 `node game-lab/tools/lint-copy.mjs` 重產。新句 2821＝基準 2717＋對決線 11＋預覽 93（沒有重複登記） |
+
+合併造成、跟著修的（不是衝突檔）：對決線的 `tests/e2e-lib.mjs` 開頁預設補 `&v9=0`（既有 e2e 照「沒有 v9」的畫面寫），會連盆栽、天賦一起關掉；預覽的測試是照「網址不帶 v9＝照 content」寫的。
+`tests/e2e-plant.mjs`、`tests/e2e-talent.mjs` 開頁預設 `v9: '1'`（＝不補網址；`newPage` 包一層），`tests/e2e-career.mjs` 只有 #4／#9 那一頁給 `{ v9: '1' }`（真的推門開一趟、照板子給天賦的那一項）。其他測項照舊。
+
+檢查（都在合好的工作樹；伺服器 8801；Playwright 390x664，一次一支）：
+
+| 項 | 結果 |
+|---|---|
+| node --check | engine／ui／duel／content／plant-core／sim／tutorial 都過 |
+| check-content | 過 |
+| lint-copy | 過；2,937 句（原句 45、店主 71、新 2,821），212 個場景 |
+| t8.sh | 過（sha256 53bc66ec…） |
+| t9.sh | (a)(b) 逐位元相同；(c) 有舉牌的手 10,919、沒照舉的出 0.24、掛也可能 0.536、鐵則例外 0 |
+| t9-tal.sh | (a)(b) 過 |
+| engine.test 整套 | 3,079,002／0（合完第一次 3,079,000／2＝#68 黃金那兩條，改用 KT 之後過） |
+| tutorial.test／plant.test／shop.test | 509,837／0、186／0、3,652／0 |
+| e2e-v9duel（LAB_V9=1） | 12／12 |
+| e2e-duel／e2e-talent／e2e-career | 78／78、14／14、26／26（第一次 25／26：#4 那一趟照舊七條開＝e2e-lib 的 `&v9=0`；那一頁給 `{ v9: '1' }` 之後 #4／#9／#4o 過、整支重跑 26／26） |
+| e2e-plant | 31／31（第一次 30／31：P10 小卡跟客人那一句疊到 1,571 px²，當時 engine.test 整套在背景跑；只跑 B 段兩次都 0 px²，整支重跑 31／31） |
+| e2e-bump／e2e-prologue／e2e-taps | 34／0、60／0、7／7 |
+
+有疑慮的地方：`?v=133` 沒升（對決線的 duel.js／duel.css 有改，下一次放預覽要升 134）；e2e-lib 的 `&v9=0` 預設現在同時關掉盆栽與天賦（不只對決），畫面三段做完翻預設時一起看。
+
 ## Board：做了什麼（給下一段看的對照）
 
 開關：`duel.js` createDuel 裡 `V9B`＝有 duel、不是教學那一場（`!tut`）、`E.v9Raise(duel)`，而且 board 開著：

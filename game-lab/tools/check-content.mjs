@@ -491,7 +491,8 @@ export function contentProblems(C, E) {
   bad.push(...gear2Problems(C, E));    // v6 第 4 段 發燒配件 gear2
   bad.push(...v7Problems(C, E));       // v7 讓對決更好玩（C.v7 的開關與數字）
   bad.push(...v8Problems(C, E));       // v8 唱片行本身要好玩（C.v8 的開關、數字、畫面字）
-  bad.push(...v9Problems(C, E));       // v9（C.v9 的開關骨架：on／duel／tal／plant）
+  bad.push(...plantProblems(C));       // v9 盆栽養成（C.v9.plant 的開關、數字、畫面字的形狀）
+  bad.push(...v9Problems(C, E, { ship: true }));   // v9（C.v9 的開關骨架：on／duel／tal／plant；天賦線的板子 C.v9.tal）
   bad.push(...triviaCfgProblems(C));   // v6 第 4 段 熟客講唱片冷知識（C.trivia／C.triviaLines；trivia.json 本身由 build-trivia --check、lint-copy 擋）
   bad.push(...encoreProblems(C, E));
   bad.push(...lineupProblems(C, E));  // 第 I 波 I-2 上場＋耐聽
@@ -1958,6 +1959,52 @@ export function v7Problems(C, E) {
 }
 
 // ================================================================================================
+// v9 盆栽養成（C.v9.plant；匯出 plantProblems(C)；規格 dev/v9/SPEC.md §4；施工筆記 dev/v9/build/NOTES-PLANT.md）：
+//   修正 7（審查：盆栽這一塊用 C.v9 = C.v9 || {} 掛上去，合併時後面要是又寫一次 C.v9 = {…}，整塊被蓋掉、盆栽安靜地關掉、不報錯）：
+//   沒有這一塊＝擋（要關盆栽請寫 on:false，不要拿掉整塊）。C.v9 其他的鍵由底座那一線管；這裡只看 plant。鍵白名單、數字範圍（跟 plant-core.js cfgOf 收的一樣）、畫面字的形狀、tag。
+//   字的長度與用字由 lint-copy.mjs 擋。
+export function plantProblems(C) {
+  const bad = [];
+  const ok = (cond, msg) => { if (!cond) bad.push('v9.plant：' + msg); return !!cond; };
+  const P = C.v9 && C.v9.plant;
+  if (!ok(P != null, '找不到 C.v9.plant（多半是後面又寫了一次 C.v9 = {…} 把它蓋掉了：盆栽那一段要放在 C.v9 骨架之後，或併進骨架裡；要關盆栽請寫 on:false）')) return bad;
+  if (!ok(P && typeof P === 'object' && !Array.isArray(P), '要是物件')) return bad;
+  const KEYS = ['on', 'need', 'water', 'start', 'unlockPos', 'hintAfter', 'popMs', 'popEvery', 'ui'];
+  for (const k of Object.keys(P)) ok(KEYS.includes(k), '不認得的鍵 ' + k);
+  ok(typeof P.on === 'boolean', 'on 要是 true／false');
+  const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+  if (ok(Array.isArray(P.need) && P.need.length === 5 && P.need.every(n => int(n, 1, 9)), 'need 要是 5 個 1–9 的整數（第 0–4 階各要幾格）'))
+    ok(P.need[3] === 5 && P.need[4] === 5, 'need 第 3、4 階固定 5（花苞、花一位一顆共五顆；畫法只有五個位置）');
+  ok(int(P.water, 1, 5), 'water 要是 1–5 的整數（一壺夠幾位）');
+  ok(int(P.start, 0, 4), 'start 要是 0–4 的整數（第一盆從第幾階開始）');
+  ok(int(P.unlockPos, 1, 20), 'unlockPos 要是 1–20 的整數');
+  ok(int(P.hintAfter, 1, 20), 'hintAfter 要是 1–20 的整數（出水滴之後送走幾位還沒澆，老闆提醒）');
+  ok(typeof P.popMs === 'number' && P.popMs >= 600 && P.popMs <= 10000, 'popMs 要在 600–10000 毫秒');
+  ok(typeof P.popEvery === 'boolean', 'popEvery 要是 true／false');
+  const U = P.ui, str = v => typeof v === 'string' && v.trim().length > 0;
+  if (ok(U && typeof U === 'object' && !Array.isArray(U), 'ui 要是物件')) {
+    const UK = ['name', 'stages', 'left', 'buds', 'flowers', 'water', 'dry', 'toast', 'ownerFirst', 'ownerHint', 'ownerSplit', 'got', 'split'];
+    for (const k of Object.keys(U)) ok(UK.includes(k), 'ui 不認得的鍵 ' + k);
+    for (const k of ['name', 'buds', 'flowers', 'water', 'dry', 'ownerFirst', 'ownerHint', 'ownerSplit', 'got']) ok(str(U[k]), 'ui.' + k + ' 要是字串');
+    ok(Array.isArray(U.stages) && U.stages.length === 6 && U.stages.every(str), 'ui.stages 要是六個階段名');
+    ok(Array.isArray(U.left) && U.left.length === 3 && U.left.every(v => str(v) && v.includes('{n}')), 'ui.left 要是三句、都有 {n}');
+    for (const k of ['buds', 'flowers', 'water']) ok(str(U[k]) && U[k].includes('{n}'), 'ui.' + k + ' 要有 {n}');
+    const T = U.toast;
+    if (ok(T && typeof T === 'object' && !Array.isArray(T), 'ui.toast 要是物件')) {
+      for (const k of Object.keys(T)) ok(['leaf', 'pot', 'bud', 'bloom'].includes(k), 'ui.toast 不認得的鍵 ' + k);
+      for (const k of ['leaf', 'pot', 'bud', 'bloom']) ok(str(T[k]), 'ui.toast.' + k + ' 要是字串');
+    }
+    const SP = U.split;   // 分株的確認單：標題、兩行以內的說明、兩顆鈕
+    if (ok(SP && typeof SP === 'object' && !Array.isArray(SP), 'ui.split 要是物件')) {
+      for (const k of Object.keys(SP)) ok(['title', 'body', 'yes', 'no'].includes(k), 'ui.split 不認得的鍵 ' + k);
+      for (const k of ['title', 'yes', 'no']) ok(str(SP[k]), 'ui.split.' + k + ' 要是字串');
+      ok(Array.isArray(SP.body) && SP.body.length >= 1 && SP.body.length <= 2 && SP.body.every(str), 'ui.split.body 要是一到兩行字');
+      ok(str(SP.yes) && str(SP.no) && SP.yes !== SP.no, 'ui.split 兩顆鈕的字不能一樣');
+    }
+  }
+  ok(C.v9PlantTag === '新', 'C.v9PlantTag 要是「新」（這一塊的字都是新寫的）');
+  return bad;
+}
 // v8「唱片行本身要好玩」（C.v8；匯出 v8Problems(C, E)；規格 dev/v8/SPEC.md §1、§2、§3、§5、§8；施工筆記 dev/v8/build/NOTES-E1.md）：
 //   C.v8 拿掉＝不檢查（engine v8Of＝null＝沒有 v8）；頂層鍵＝on／rules／ui＋engine V8_SEC 的每一節（不准多、不准少：關著的規則也要有數字）；
 //   on 布林；rules＝engine V8_RULES 每條一個布林（不多不少）；打開的只准是引擎已經接上的（engine V8_IMPL；ask＝第 2 棒）；
@@ -2141,9 +2188,129 @@ export function v8Problems(C, E) {
 //   plant（畫面類，不進快照）：物件、on 布林；其他鍵盆栽線自己加檢查。
 //   engine：v9Of 照 on／rules（總開關關掉的拷貝＝null；沒指定＝各塊 rules 是 true 的那幾條、一條都沒開＝null；'all'＝每一塊每一條、數字整塊帶到；false＝null；plant 與各塊的 ui 不進快照）。
 //   各線加規則時：在這個函式裡自己那一塊加檢查（規則名的白名單、數字的形狀與範圍、畫面字長），不要另外開一個頂層鍵。
+//   天賦線（C.v9.tal；dev/v9/SPEC.md 第 3 節；施工筆記 dev/v9/build/NOTES-TAL.md）＝talProblems：tal 那一塊有 rows／nodes／bins 任何一個＝板子的設定，照下面檢查
+//     （只有 rules 的骨架、engine.test #66 的假規則不檢查；opt.ship＝出貨的 content：有規則就一定要有板子）。
+//     鍵只准 rules／bins／rows／nodes／ui（board 留給引擎開局寫這一趟的板子）；規則名白名單＝fav＋nodes 的每一格（一格一條、不准多不准少）；
+//     nodes 的格要是 engine TAL_NODES 裡有掛法的；cost 0–20 的整數；n 的範圍每一格各自定（keep 1–5 而且 add 0–12、peek 1–3 而且 pool 只准 engine TAL_PEEK_POOL 裡的、cash 100–10,000 的整百、swap 1–3、blind 不准有 n）；
+//     rows：id 不重複、open 2–30；fav 那一排要排第一、不准有 nodes；其他排 nodes 不空、每一格只在一排、要本命的排（fav:true）前面要有 fav 那一排；
+//       每一排開的那一級至少買得起最便宜的一格（open−1 ≥ 最小的 cost）；
+//     bins：不空、不重複、要是 engine V8_ASK_BINS 裡的而且 C.bins 有中文名字、那一箱至少一張唱片（engine favIndex）；
+//     ui：每一排的小標、每一格的名字／短效果／整句／摘要句都要有；樣板只准 {n}{bin}{row}{line}；swap 的 n 不是 1 時整句要有 {n}（字數與禁用字在 lint-copy）；
+//     engine：talCfg 照開關（總開關關掉＝null；有任何一條規則開著＝畫得出至少一排）；板子開著還照舊的舊天賦（TAL_KEEP＝備用說情）在 C.career.talents 裡還在。
 // ================================================================================================
 const V9_TOP = ['on', 'duel', 'tal', 'plant'];
-export function v9Problems(C, E) {
+// 天賦線的板子（見上面檔頭「天賦線」）：回問題清單。T＝C.v9.tal
+const TAL_KEYS = ['rules', 'bins', 'rows', 'nodes', 'ui'];
+const TAL_N = { keep: [1, 5], peek: [1, 3], cash: [100, 10000], swap: [1, 3] };   // 每一格 n 的範圍（沒列的格不准有 n）
+function talProblems(C, E, T, opt) {
+  const bad = [], ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
+  const obj = x => !!x && typeof x === 'object' && !Array.isArray(x), int = x => Number.isInteger(x);
+  const rules = obj(T.rules) ? T.rules : {}, hasBoard = ['rows', 'nodes', 'bins'].some(k => T[k] !== undefined);
+  if (!hasBoard) { if (opt && opt.ship) ok(Object.keys(rules).length === 0, 'v9.tal：有規則（' + Object.keys(rules).join(' ') + '）卻沒有板子的設定（rows／nodes／bins）'); return bad; }
+  for (const k of Object.keys(T)) ok(TAL_KEYS.includes(k), 'v9.tal：不認得的鍵 ' + k + '（只准 ' + TAL_KEYS.join(' ') + '；board 是引擎開局寫這一趟的板子用的）');
+  const IMPL = E && Array.isArray(E.TAL_NODES) ? E.TAL_NODES : null;
+  ok(!!IMPL, 'engine 沒有 TAL_NODES（天賦每一格的掛法清單）');
+  const N = obj(T.nodes) ? T.nodes : {};
+  ok(obj(T.nodes) && Object.keys(N).length > 0, 'v9.tal.nodes 要是物件而且至少一格');
+  for (const [id, X] of Object.entries(N)) {
+    const w = 'v9.tal.nodes.' + id;
+    ok(/^[a-z][a-z0-9]*$/.test(id) && id !== 'fav', w + '：格的名字只准小寫英數字、字母開頭，而且不能叫 fav');
+    if (IMPL) ok(IMPL.includes(id), w + '：engine 沒有這一格的掛法（TAL_NODES：' + IMPL.join(' ') + '）');
+    if (!ok(obj(X), w + ' 要是物件')) continue;
+    ok(int(X.cost) && X.cost >= 0 && X.cost <= 20, w + '.cost 要是 0–20 的整數');
+    const R = TAL_N[id];
+    if (R) ok(int(X.n) && X.n >= R[0] && X.n <= R[1], w + '.n 要是 ' + R[0] + '–' + R[1] + ' 的整數'); else ok(X.n === undefined, w + '：這一格沒有 n（玩家看得到的數字）');
+    if (id === 'keep') ok(int(X.add) && X.add >= 0 && X.add <= 12, w + '.add（每輪多留幾張）要是 0–12 的整數');
+    if (id === 'cash') ok(int(X.n) && X.n % 100 === 0, w + '.n（開局多帶的錢）要是整百');
+    if (id === 'peek' && X.pool !== undefined) ok(E && Array.isArray(E.TAL_PEEK_POOL) && E.TAL_PEEK_POOL.includes(X.pool), w + '.pool（從哪一級挑）只准 ' + ((E && E.TAL_PEEK_POOL) || []).join('｜') + '（不寫＝power）');
+    for (const k of Object.keys(X)) ok(['cost', 'n'].concat(id === 'keep' ? ['add'] : id === 'peek' ? ['pool'] : []).includes(k), w + '：不認得的鍵 ' + k);
+  }
+  // 規則名白名單：fav＋每一格（一格一條）
+  for (const k of Object.keys(rules)) ok(k === 'fav' || Object.prototype.hasOwnProperty.call(N, k), 'v9.tal.rules：不認得的規則 ' + k + '（只准 fav 與 nodes 的格：' + Object.keys(N).join(' ') + '）');
+  for (const id of Object.keys(N)) ok(typeof rules[id] === 'boolean', 'v9.tal.rules：少了 ' + id + ' 這一條（一格一條）');
+  // 排
+  const rows = Array.isArray(T.rows) ? T.rows : [];
+  ok(Array.isArray(T.rows) && rows.length > 0, 'v9.tal.rows 要是陣列而且至少一排');
+  const seenRow = {}, seenNode = {}; let favAt = -1, minOpen = Infinity;
+  rows.forEach((R, i) => {
+    const w = 'v9.tal.rows[' + i + ']';
+    if (!ok(obj(R), w + ' 要是物件')) return;
+    ok(typeof R.id === 'string' && /^[a-z][a-z0-9]*$/.test(R.id), w + '.id 只准小寫英數字、字母開頭');
+    ok(!seenRow[R.id], w + '：id ' + R.id + ' 重複'); seenRow[R.id] = true;
+    ok(int(R.open) && R.open >= 2 && R.open <= 30, w + '.open（樂歷幾級開）要是 2–30 的整數');
+    for (const k of Object.keys(R)) ok(['id', 'open', 'fav', 'nodes'].includes(k), w + '：不認得的鍵 ' + k);
+    if (R.id === 'fav') {
+      favAt = i; ok(i === 0, w + '：本命那一排要排第一個'); ok(R.nodes === undefined && R.fav === undefined, w + '：本命那一排沒有 nodes、不寫 fav');
+      ok(typeof rules.fav === 'boolean', 'v9.tal.rules：有本命那一排就要有 fav 這一條');
+      return;
+    }
+    if (R.fav !== undefined) { ok(R.fav === true, w + '.fav 只能是 true（要先挑本命才作用；不用就不寫）'); ok(favAt >= 0, w + '：要本命的排（fav:true）前面要有本命那一排'); }
+    if (!ok(Array.isArray(R.nodes) && R.nodes.length > 0, w + '.nodes 要是陣列而且至少一格（沒有格的排不要放）')) return;
+    let cheap = Infinity;
+    for (const id of R.nodes) {
+      ok(Object.prototype.hasOwnProperty.call(N, id), w + '.nodes：' + id + ' 不在 nodes 裡');
+      ok(!seenNode[id], w + '.nodes：' + id + ' 出現在兩排'); seenNode[id] = true;
+      if (obj(N[id]) && int(N[id].cost)) cheap = Math.min(cheap, N[id].cost);
+    }
+    if (int(R.open) && cheap < Infinity) ok(R.open - 1 >= cheap, w + '：Lv' + R.open + ' 開的時候最多 ' + (R.open - 1) + ' 點，買不起這一排最便宜的格（' + cheap + ' 點）');
+    if (int(R.open)) minOpen = Math.min(minOpen, R.open);
+  });
+  for (const id of Object.keys(N)) ok(seenNode[id], 'v9.tal.nodes.' + id + '：沒有放在任何一排');
+  ok(favAt >= 0 || rules.fav === undefined, 'v9.tal.rules.fav：沒有本命那一排（rows 裡 id fav）');
+  // 可以當本命的箱
+  if (favAt >= 0) {
+    const bins = Array.isArray(T.bins) ? T.bins : [], ASK = E && Array.isArray(E.V8_ASK_BINS) ? E.V8_ASK_BINS : null, IX = E && typeof E.favIndex === 'function' ? E.favIndex(C) : null;
+    ok(Array.isArray(T.bins) && bins.length > 0, 'v9.tal.bins 要是陣列而且至少一箱');
+    ok(!!ASK && !!IX, 'engine 沒有 V8_ASK_BINS／favIndex');
+    bins.forEach((b, i) => {
+      const w = 'v9.tal.bins[' + i + ']（' + b + '）';
+      ok(typeof b === 'string' && bins.indexOf(b) === i, w + '：要是字串、不重複');
+      if (ASK) ok(ASK.includes(b), w + '：不是曲風箱（engine V8_ASK_BINS）');
+      ok(obj((C.bins || {})[b]) && typeof C.bins[b].zh === 'string' && !!C.bins[b].zh, w + '：C.bins 沒有這一箱或沒有中文名字');
+      if (IX) ok(((IX.by || {})[b] || []).length > 0, w + '：這一箱一張唱片都沒有（engine favIndex）');
+    });
+  } else ok(T.bins === undefined, 'v9.tal.bins：沒有本命那一排就不要放');
+  // 畫面字（字數與禁用字在 lint-copy）
+  const U = T.ui;
+  if (ok(obj(U), 'v9.tal.ui 要是物件（板子的畫面字）')) {
+    const str = (o, k, w) => ok(obj(o) && typeof o[k] === 'string' && !!o[k], 'v9.tal.ui.' + w + '：沒有這一句');
+    const ph = (s, allow, w) => { if (typeof s === 'string') for (const m of s.match(/\{(\w+)\}/g) || []) ok(allow.includes(m), 'v9.tal.ui.' + w + '：不認得的樣板 ' + m + '（只准 ' + allow.join(' ') + '）：' + s); };
+    for (const k of ['tab', 'tabLadder', 'rowFav', 'rowPick', 'needFav', 'buy', 'use', 'using', 'bought', 'cost', 'lack', 'rowLock', 'nextTitle', 'sumOff', 'sumNeedFav', 'moved', 'runTitle', 'runNone']) str(U, k, k);   // cost／lack／rowLock：第二段（畫面）加的
+    if (favAt >= 0) for (const k of ['favNone', 'favPick', 'favChange', 'favTitle', 'favHint', 'favOwn', 'favNo', 'favGo', 'favClear', 'sumFav', 'sumFavNone', 'bestTitle', 'best', 'bestNone', 'mark', 'markAria']) str(U, k, k);
+    if (favAt >= 0) str(U.fx, 'fav', 'fx.fav');
+    for (const R of rows) if (obj(R) && typeof R.id === 'string') { str(U.row, R.id, 'row.' + R.id); if (R.id !== 'fav') { str(U.sumRow, R.id, 'sumRow.' + R.id); ok(obj(U.sumRow) && typeof U.sumRow[R.id] === 'string' && U.sumRow[R.id].includes('{line}'), 'v9.tal.ui.sumRow.' + R.id + '：要有 {line}'); } }
+    for (const id of Object.keys(N)) {
+      for (const g of ['node', 'short', 'fx', 'sum']) str(U[g], id, g + '.' + id);
+      const allow = (obj(N[id]) && N[id].n !== undefined ? ['{n}'] : []), inFav = rows.some(R => obj(R) && R.fav === true && Array.isArray(R.nodes) && R.nodes.includes(id));
+      for (const g of ['short', 'fx']) ph(obj(U[g]) ? U[g][id] : null, allow, g + '.' + id);
+      ph(obj(U.sum) ? U.sum[id] : null, allow.concat(inFav ? ['{bin}'] : []), 'sum.' + id);
+      if (id !== 'swap' && obj(N[id]) && N[id].n !== undefined) for (const g of ['short', 'fx', 'sum']) ok(obj(U[g]) && typeof U[g][id] === 'string' && U[g][id].includes('{n}'), 'v9.tal.ui.' + g + '.' + id + '：要用 {n}（數字照 nodes.' + id + '.n，不要寫死）');
+    }
+    if (obj(N.swap) && N.swap.n !== 1) for (const g of ['fx', 'sum']) ok(obj(U[g]) && typeof U[g].swap === 'string' && U[g].swap.includes('{n}'), 'v9.tal.ui.' + g + '.swap：每輪不是一次的時候要用 {n}');
+    if (Object.prototype.hasOwnProperty.call(N, 'swap')) for (const k of ['swapBtn', 'swapLeft', 'swapUsed', 'swapDone', 'swapEmpty']) str(U, k, k);
+    if (Object.prototype.hasOwnProperty.call(N, 'peek')) str(U, 'lootFav', 'lootFav');
+    for (const [k, allow] of Object.entries({ rowPick: ['{n}'], buy: ['{n}'], cost: ['{n}'], lack: ['{n}'], rowLock: ['{n}'], favOwn: ['{n}'], favGo: ['{bin}'], sumFav: ['{bin}'], sumOff: ['{row}'], sumNeedFav: ['{row}'], best: ['{bin}', '{n}'], swapLeft: ['{n}'] })) {
+      ph(U[k], allow, k);
+      if (typeof U[k] === 'string') for (const m of allow) ok(U[k].includes(m), 'v9.tal.ui.' + k + '：要有 ' + m);
+    }
+    for (const [k, v] of Object.entries(U)) if (typeof v === 'string' && !['rowPick', 'buy', 'cost', 'lack', 'rowLock', 'favOwn', 'favGo', 'sumFav', 'sumOff', 'sumNeedFav', 'best', 'swapLeft'].includes(k)) ok(!/\{\w+\}/.test(v), 'v9.tal.ui.' + k + '：這一句沒有樣板可以代（引擎與畫面不代入）：' + v);
+  }
+  // engine：板子照開關
+  if (E && typeof E.talCfg === 'function') {
+    const V = C.v9, OFF = Object.assign({}, C, { v9: Object.assign({}, V, { on: false }) }), ON = Object.assign({}, C, { v9: Object.assign({}, V, { on: true }) });
+    const anyOn = Object.values(rules).some(v => v === true), K = E.talCfg(ON);
+    ok(E.talCfg(OFF) === null && E.talOn(OFF) === false, 'engine talCfg：總開關關掉＝null（沒有板子）');
+    if (!bad.length) {
+      ok(anyOn ? !!K && K.rows.length > 0 : K === null, 'engine talCfg：有規則開著＝畫得出至少一排；一條都沒開＝null');
+      if (K) for (const R of K.rows) for (const id of R.nodes) ok(rules[id] === true, 'engine talCfg：' + id + ' 的規則沒開卻在板子上');
+      if (K) ok(Object.keys(N).filter(id => rules[id] === true).every(id => K.rows.some(R => R.nodes.includes(id)) || rows.some(R => obj(R) && R.fav === true && R.nodes.includes(id) && rules.fav !== true)), 'engine talCfg：規則開著的格都在板子上（要本命的排在本命那一排關掉時整排不畫）');
+    }
+    const TS = ((C.career || {}).talents || []), KEEP = Array.isArray(E.TAL_KEEP) ? E.TAL_KEEP : [];
+    ok(KEEP.length > 0 && KEEP.every(id => TS.some(t => t && t.id === id && !t.soon)), 'engine TAL_KEEP（板子開著還照舊的舊天賦：' + KEEP.join(' ') + '）要在 C.career.talents 裡、不是之後開放');
+  } else bad.push('engine 沒有 talCfg（v9 天賦）');
+  return bad;
+}
+export function v9Problems(C, E, opt) {
   const bad = [];
   const ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
   const V = C.v9;
@@ -2173,6 +2340,7 @@ export function v9Problems(C, E) {
   }
   if (V.plant !== undefined && ok(obj(V.plant), 'v9.plant 要是物件')) ok(typeof V.plant.on === 'boolean', 'v9.plant.on 要是布林');
   if (obj(V.duel)) for (const m of v9DuelProblems(C, E)) bad.push(V9_DUEL_TAG + m);   // 對決線那一塊（規則名白名單、數字的形狀與範圍；訊息一律以 V9_DUEL_TAG 開頭）
+  if (obj(V.tal)) bad.push(...talProblems(C, E, V.tal, opt));          // 天賦線的板子（有 rows／nodes／bins 才檢查；opt.ship＝出貨的 content）
   if (E && typeof E.v9Of === 'function') {
     const J = x => JSON.stringify(x), rulesOf = (S, ns) => (S && S[ns] && S[ns].rules ? Object.keys(S[ns].rules) : []);
     const OFF = Object.assign({}, C, { v9: Object.assign({}, V, { on: false }) }), ON = Object.assign({}, C, { v9: Object.assign({}, V, { on: true }) });
