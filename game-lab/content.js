@@ -3845,7 +3845,7 @@
   C.v9 = {
     on: true,
     // 對決線（SPEC 第 1 節「他舉一張，也可能換一張」；引擎這一棒的筆記 dev/v9/build/NOTES-DUEL.md）。rules 裡的每一條引擎都做完了才放進來；
-    //   board（新牌桌畫面）是畫面那一棒的，還沒放。這一塊要 v7 的 a1（色背）＋a2（手上有才出得了）開著才有東西可以舉（check-content 擋）。
+    //   board（新牌桌畫面）是畫面那一棒的（dev/v9/build/NOTES-UI.md）。這一塊要 v7 的 a1（色背）＋a2（手上有才出得了）開著才有東西可以舉（check-content 擋）。
     //   raise    他舉一張：每一手他說要出的那張封套推高（view().raise＝eBacks 的第幾格）。照實＝真的出的就是舉的那張。照實率第 1–5 位照 honest 那張表（單一值），第 6 位起照原本的曲線
     //   may      也可能：一手最多一張封套掛「也可能」（view().may）。鐵則＝他真的出的那一張一定是舉的或掛著也可能的那一張。他照舉的出時，照 may.decoy（第幾位起 → 掛假的機會；hash01）掛一張假的
     //   noHalf   半指拿掉：抽到半指的那一手當明指（同一次抽句子的亂數）
@@ -3855,8 +3855,9 @@
     //   first    第 first.guest 位第 first.hand 手一定照實、不掛也可能
     //   demo     新帳號第一趟（newRun 的 v9demo 旗標）第 demo.guest 位：第 fromHand 手起示範一次偷換（換成剋他舉的那一色的顏色）；手上沒有那一色就順延，過了第 toHand 手就不示範
     //   arc      聲望照 arc.hpAdd 那張表加（normal＝一般與菁英、boss＝傳說藏家；鍵＝第幾位）
+    //   board    新牌桌畫面（duel.js .dl.v9b；引擎不讀、沒有數字）：要 raise 也開著（engine v9Raise）才畫；關掉＝規則照新的、畫面用舊的（除錯用）。序章那一場看這一趟的 run.v9
     duel: {
-      rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true },
+      rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true, board: true },
       may:    { decoy: { 1: 1.0, 6: 0.5 } },          // 第幾位起 → 他照舉的出時，掛一張假「也可能」的機會（取不超過這一位的最大那個鍵）
       hint:   { noneFrom: 16 },
       backs:  { hideFrom: 11 },
@@ -3868,8 +3869,14 @@
       // 畫面字（不進快照；畫面直接讀）。tiers＝試煉階級在 v9 的一趟換掉的名字與那一行（鍵＝C.trial.tiers 原本的名字；engine trialTiers(content, run) 會換好）：
       //   原本「話少」（只說一半的提示多 10%）在 noHalf 開著時沒有東西可以加，效果改成他偷換牌的機會多一成（engine trialGuest）；
       //   「不說」字不動，效果改成不舉牌的手多、而且第 6 位就有
+      //   新牌桌（board；dev/v9/build/NEWTEXT-duel.md 畫面那一段）：raise＝舉的那張封套上緣的小旗、may＝掛著也可能那張的小旗；
+      //   word＝手牌屬性標底下的詞（engine v9Word 的 win／tie／lose；'unk'＝蓋著那張，用 C.v7.ui.backHidMark「？」）；
+      //   讀屏（SPEC D20）：raiseAria／mayAria 接在他那一排的讀屏字後面（{a}＝屬性全名）、wordAria／wordMayAria 接在每張手牌的讀屏字後面（{w}＝詞）
       ui: {
-        tiers: { 話少: { name: '手快', text: '客人更常偷換牌。' } }
+        tiers: { 話少: { name: '手快', text: '客人更常偷換牌。' } },
+        raise: '他說要出', may: '也可能',
+        word: { win: '剋他', tie: '比星', lose: '被剋' },
+        raiseAria: '他說要出{a}', mayAria: '也可能{a}', wordAria: '他說要出：{w}', wordMayAria: '也可能：{w}'
       }
     },
     tal:   { rules: {} },   // 天賦線之後往這裡加（SPEC 第 3 節）

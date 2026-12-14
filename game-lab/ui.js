@@ -139,11 +139,12 @@
   function SU(k, o) { var U = (C && C.seeds && C.seeds.ui) || {}; return fill(U[k] || '', o); }
   // 頂欄（店主 11-12：只寫第幾位，不寫時間）：還沒有 run＝「品味對決」；序章（含收尾）＝「序章」；之後「第 n 位<small>第 R 輪</small>」，對決時小字加「・菁英／傳說藏家」
   function inPrologue(r) { return !r || !Number.isInteger(r.pos) || r.prologue === 'pending' || !!(r.pending && r.pending.prologue); }
-  function posLabel(r, cls) {
+  // hands（v9 新牌桌，J-ux 5-3 頂欄）：給了＝小字的「第 R 輪」換成「第 n／6 手」（duelHooks.rounds；菁英／傳說藏家、第 k 階照舊接在後面）
+  function posLabel(r, cls, hands) {
     if (!r) return esc(TU('game'));                 // 還沒有這一趟（標題、序章開頭、再挑戰一趟挑王牌前）：「品味對決」（沒有日期、沒有雨夜；審查 #14）
-    if (inPrologue(r)) return esc(TU('prologue'));
+    if (inPrologue(r)) return esc(TU('prologue')) + (hands ? '<small>' + esc(hands) + '</small>' : '');
     if (r.pending && r.pending.type === 'draft' && r.cpFrom > 1) return esc(WU('cpFrom', { n: r.cpFrom }));   // 第 C 波：中繼點開局選秀中（pos 還是 1）＝「這一趟從第 N 位開始」
-    var sub = TU('round', { r: r.round }) + (cls === 'elite' ? '・' + TU('elite') : cls === 'boss' ? '・' + TU('boss') : '') +
+    var sub = (hands || TU('round', { r: r.round })) + (cls === 'elite' ? '・' + TU('elite') : cls === 'boss' ? '・' + TU('boss') : '') +
       (r.tier > 0 ? '・' + TU('tierTag', { k: r.tier | 0 }) : '');   // 第 D 波棒三（SPEC-D §5.4）：試煉第 k 階那一趟，頂欄小字多「第 k 階」
     var nb = toRecordN(r);                          // 離最遠紀錄 3 位內：「再贏 N 位破紀錄」（第 A 波 4；打的當下就亮）
     if (!nb) return esc(TU('pos', { n: r.pos })) + '<small>' + esc(sub) + '</small>';
@@ -870,7 +871,12 @@
   //   推門那列（標題）：‹ 第 k 階 ›（0…open；改了就存 pick）＋點中間開「試煉階級」面板（每一階新加的那條、樂歷倍率、過關紀錄；點一階＝選它）。
   //   >600px 高：下面多一行「這一階：…・另外 n 條 ›」；≤600px（375×548 標題區零餘裕，棒一 FINAL §3-3）：跟樂歷第二行併成同一列、不加高，那一行不出（點中間看）
   function trialOk() { return !!(E && E.trialTiers && E.trialFix && C && C.trial && save && save.trial); }
-  function trialTiersNow() { if (!trialOk()) return []; try { return E.trialTiers(C) || []; } catch (_) { return []; } }
+  // 試煉階級的名字與那一行：一律叫 engine trialTiers（v9 的一趟「話少」換成「手快」；NOTES-DUEL「給畫面那一棒」）。
+  //   這裡用到的都是「下一趟」那一階（標題推門那列、試煉階級面板、開了下一階的過場卡）＝照開新的一趟時會拍的快照（?v9=… 或 C.v9）
+  function trialTiersNow() {
+    if (!trialOk()) return [];
+    try { var x = typeof E.v9Of === 'function' ? E.v9Of(C, V9Q != null ? { v9: V9Q } : {}) : null; return E.trialTiers(C, x) || []; } catch (_) { return []; }
+  }
   function trialNow() { if (!trialOk()) return { open: 0, pick: 0, best: {} }; try { return E.trialFix(C, save.trial); } catch (_) { return { open: 0, pick: 0, best: {} }; } }
   function trialPickNow() { if (!trialOk() || !E.trialPick) return 0; try { return E.trialPick(C, save.trial) | 0; } catch (_) { return 0; } }
   function trialMulTx(k) { var m = 1; try { m = E.trialMul ? E.trialMul(C, k) : 1 + 0.1 * k; } catch (_) {} return String(Math.round(m * 100) / 100); }
@@ -3577,6 +3583,9 @@
     nro.safety = !from && (!lastRun || (lastRun.reached | 0) < 10);
     if (from) nro.from = from;
     if (!from && !lastRun) nro.firstRun = true;        // 第 I 波 I-2（CONTRACT §0）：新帳號第一趟＝沒有上一趟（上場制 firstRunFrom 起；開關關著引擎不看）
+    // v9 對決線 D11（NOTES-DUEL「開局與存檔」）：新帳號第一趟（沒有上一趟、不是中繼點開局）第 1 位示範一次偷換。只走玩家真的開一趟那條路（o.demo9：挑王牌之後 acePickAndCreate）；
+    //   試玩面板（tryV7Run／tryDig／tryMarket）、?apex=1 跳過序章（skipStart）、切磋都不給。這一趟沒有 v9 的 demo 規則＝引擎不看這欄
+    if (o.demo9 && !from && !lastRun) nro.v9demo = true;
     if (UI.apex && !o.prologue && lastAceIdFor(o.ace)) nro.aceId = lastAceIdFor(o.ace);   // 頂點卡試做：沿用上次挑的那張（旗標關時不加這欄）
     if (growOn() && E.aceLvsOf) { var lvs = E.aceLvsOf(C, save.aceXp || {}); if (Object.keys(lvs).length) nro.aceLvs = lvs; }   // v6 第 3 段王牌養成：這一趟開局的等級（只給 Lv2 起；沒立功過不加這欄）
     if (o.v7 != null) nro.v7 = o.v7; else if (V7Q != null) nro.v7 = V7Q;                     // v7（?v7=…；沒帶不加這欄＝照 C.v7）：engine newRun 快照進 run.v7（序章那一趟靠上面的 v7Prologue 才寫）
@@ -3635,7 +3644,7 @@
   //   解鎖制（店主 11-16）：新玩家三派都能挑（第一次挑＝初始流派）；已經有解鎖的派（序章中途放棄又重來）＝只能挑解鎖的
   function acePickAndCreate(sc, ctx, b, prologue) {
     var un = unlockedNow(); ctx.open = un.length ? un : null;
-    return acePickPanel(sc, ctx, b).then(function (tier) { createRun({ ace: tier, prologue: prologue, guessRight: !!(prologue && ctx.flags && ctx.flags.guessBonus) }); return tier; });   // guessRight：序章猜中有賞（店主 12-10）
+    return acePickPanel(sc, ctx, b).then(function (tier) { createRun({ ace: tier, prologue: prologue, guessRight: !!(prologue && ctx.flags && ctx.flags.guessBonus), demo9: true }); return tier; });   // guessRight：序章猜中有賞（店主 12-10）
   }
   function resumePrologueAfterBargain() {
     var tonight = tonightId();
@@ -4031,6 +4040,8 @@
       // autoNext（11-17）：false＝揭曉後停住等點（真玩家預設）；?fast=1、__lab.duelLab 的測試對決（沒給 start({hold:true})）照現行時序
       settings: function () { var lab = UI.duelLab && p.res && UI.duelLab.duel === p.res.duel && !UI.duelLab.hold; return { fastAnim: !!save.settings.fastAnim || FAST, autoNext: !!save.settings.autoNext || FAST || !!lab }; },
       onEvent: function (ev) { if (ev && ev.t === 'clash' && UI.v7b) { var b7 = UI.v7b; UI.v7b = null; b7.thrown(); } },
+      // v9 新牌桌（J-ux 5-3 頂欄）：「第 3 位　第 1／6 手」，duel.js 每換一手叫一次（只有新牌桌才叫；舊畫面的頂欄一字不變）
+      rounds: function (txt) { var tt = UI.top && qs('.tt', UI.top); if (tt && UI.screen === 'duel') tt.innerHTML = duelTitle(p.enemyId, p.fakeRun || save.run, p, txt); },
       player: { name: '你', avatar: playerAv() },
       relicIcon: function (id, size) { return relicIcon(id, size); },
       relicMore: function (id) { return g2More(id); },   // v6 第 4 段 gear2：對決配件說明框多的灰字、唱片架進度
@@ -4107,11 +4118,11 @@
     });
   }
   // 對決的頂欄：「第 n 位<small>第 R 輪・菁英／傳說藏家</small>」；序章男子（含重看教學的 fakeRun）＝「序章」
-  function duelTitle(eid, r, p) {
+  function duelTitle(eid, r, p, hands) {
     var CC = (p && p.view) || C, en = CC.enemies[eid] || {};
     if (p && p.enc) return esc(SPU('encTop', { name: en.name || '' })) + (SPU('encTopSub') ? '<small>' + esc(SPU('encTopSub')) + '</small>' : '');   // 切磋（SPEC-H §7.3-7）：「切磋・{name}」（沒有第幾位）＋小字「短局」（審查修正 p2b）
-    if (en.prologue || eid === (C.prologueEnemy || 'man') || inPrologue(r)) return esc(TU('prologue'));
-    return posLabel(r, E.classAt(r.pos));
+    if (en.prologue || eid === (C.prologueEnemy || 'man') || inPrologue(r)) return esc(TU('prologue')) + (hands ? '<small>' + esc(hands) + '</small>' : '');
+    return posLabel(r, E.classAt(r.pos), hands);
   }
   // 盤面最終高度：螢幕高 − 頂欄 − 橫條（舞台 strip 鏡頭的 CSS 高）
   function stripCssH() {
@@ -4159,7 +4170,8 @@
       else stubDuel(wrap, opts);
       if (Dl && Dl.on) { rcSync(); UI.offs.push(Dl.on('resolved', function () { later(rcSync, 0); })); }
       if (p.tutorial && opts.hooks.tut) startLesson(r.ace, !!p.replay);
-      UI.v7b = v7BacksSay(p);                                       // v7：老闆第一次講色背那句（一輩子一次；不是 a1 的場回 null）
+      var a9 = Dl && Dl.api && Dl.api();
+      UI.v7b = a9 && a9.v9b ? null : v7BacksSay(p);                // v7：老闆第一次講色背那句（一輩子一次；不是 a1 的場回 null）。v9 新牌桌不說（SPEC D13）
       if (boss) duelHold(true);                                   // 藏家登場卡收掉之前，盤面不能出牌（B-boss-intro-passthrough）
       if (UI.auto) later(autoDuel, 400);
     };
