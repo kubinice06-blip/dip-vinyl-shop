@@ -70,7 +70,6 @@ JOBS=()
 [ -s "$BASE/base-b-n$N.json" ] || JOBS+=("base-b|$BASE/game-lab/sim.mjs|$OUT/base-b-n$N.json|${OFF78[*]}")
 JOBS+=("now-a|$LAB/sim.mjs|$OUT/a-off-n$N.json|--v9 off")
 JOBS+=("now-b|$LAB/sim.mjs|$OUT/b-off-n$N.json|${OFF78[*]} --v9 off")
-JOBS+=("now-c|$LAB/sim.mjs|$OUT/c-all-n$N.json|--v9 all")          # 暫時：底座這一步才有（見檔頭）
 run_one() {
   local name sim json extra
   IFS='|' read -r name sim json extra <<< "$1"
@@ -113,8 +112,6 @@ check() {
 }
 check a "$BASE/base-a-n$N.json" "$OUT/a-off-n$N.json" "--v9 off（v7、v8 照 content 開著）"
 check b "$BASE/base-b-n$N.json" "$OUT/b-off-n$N.json" "--v7 off --v8 off --v9 off"
-# ---- 暫時（底座）：C.v9 一條規則都沒有，--v9 all 也要跟基準一樣。哪條線在 C.v9 加了規則之後，把這一行（和上面 JOBS 的 now-c 那一行）拿掉或改寫 ----
-check c "$BASE/base-a-n$N.json" "$OUT/c-all-n$N.json" "--v9 all（現在一條 v9 規則都沒有）"
 
 if [ "$FAIL" = 0 ]; then KEEP=0; echo "T9 全過（會讀的＋新手、n=$N；基準 ${REF:0:12}）"; exit 0; fi
 exit 1

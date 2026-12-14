@@ -1393,6 +1393,87 @@ body.lb-tune-open{overflow:hidden;}
 .cx-tabs{flex:none;display:flex;border-bottom:1px solid var(--ink);background:#fff;}
 .cx-tabs button{flex:1;min-height:44px;font:700 13px var(--zh);letter-spacing:.12em;color:var(--gray2);border-bottom:3px solid transparent;}
 .cx-tabs button.on{color:var(--ink);border-bottom-color:var(--ink);}
+/* ===================== v9 天賦板子（dev/v9/SPEC.md 第 3 節、AUX-fun 5-6；施工筆記 dev/v9/build/NOTES-TAL.md「第二段（畫面）」；前綴 tl-） =====================
+   開關關著＝這一段一條都用不到（樂歷頁照原本）。紅色只給硬蕊：板子上的價錢、「還差幾點」用橘（#b35900，白底 6.6:1）；天賦點與小圓點用金 */
+.cx-tabs.tl-tabs .cx-dot{background:var(--gold);}
+.cx-page.tl-on .cx-head .pts.has{color:var(--gold-ink);}
+/* 板子開著的樂歷頁（新的一頁）：原本那一頁 11px 的小字（進度數字、灰字說明、說情那一列的狀態、關掉樂歷的說明、階梯「之後開放」）在這兩個分頁拉到 12px。關著＝原本那一頁一個字都不動 */
+.cx-page.tl-on .sub,.cx-page.tl-on .cx-row .now,.cx-page.tl-on .cx-row .st,.cx-page.tl-on .cx-off .tx small,.cx-page.tl-on .cx-ladder .s{font-size:12px;}
+.tl-moved{display:block;width:100%;min-height:44px;margin:4px 0 6px;padding:8px 10px;border:1px solid var(--gold);background:var(--cream);color:var(--cream-ink);font:700 13px/1.45 var(--zh);text-align:left;}
+.tl-row{margin-top:10px;}
+.tl-hd{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;}
+.tl-hd b{font-size:14px;letter-spacing:.06em;white-space:nowrap;}
+.tl-hd small{font-size:12px;color:var(--gray2);}
+.tl-hd small.nf{color:var(--ink);font-weight:700;}
+.tl-hd small.lk{display:inline-flex;align-items:center;gap:3px;}
+.tl-row.lock .tl-hd b{color:var(--gray2);}
+/* 本命那一格（點了＝挑本命） */
+.tl-fav{display:block;width:100%;min-height:56px;padding:7px 10px 8px;border:1px solid var(--ink);background:#fff;text-align:left;font-family:var(--zh);color:var(--ink);}
+.tl-fav .r1{display:flex;align-items:baseline;gap:8px;}
+.tl-fav .v{flex:1 1 auto;min-width:0;font-size:20px;line-height:1.2;}
+.tl-fav .ow{font-size:12px;color:var(--gray2);white-space:nowrap;}
+.tl-fav .go{flex:none;font-size:13px;font-weight:700;white-space:nowrap;}
+.tl-fav.none{border-style:dashed;}
+.tl-fav.none .r1{align-items:center;}
+.tl-fav.none .v{font-size:16px;font-weight:400;color:var(--gray2);}
+.tl-fav.none .go{padding:6px 10px;background:var(--ink);color:#fff;}
+.tl-mix{display:flex;height:6px;margin-top:6px;border:1px solid var(--ink);}
+.tl-mix i{display:block;height:100%;}
+.tl-mix .c{background:var(--c);} .tl-mix .o{background:var(--o);} .tl-mix .h{background:var(--h);}
+/* 其他排：幾格連成一條＝一趟只開一個；在用的那格黑底 */
+.tl-seg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border:1px solid var(--ink);}
+.tl-cell{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;min-width:0;min-height:64px;padding:6px 7px;border-left:1px solid var(--ink);background:#fff;text-align:left;font-family:var(--zh);color:var(--ink);letter-spacing:.02em;}
+.tl-cell:first-child{border-left:0;}
+.tl-cell .nm{font-size:14px;line-height:1.25;}
+.tl-cell .sh{font-size:12px;line-height:1.3;color:#333;}
+.tl-cell .st{font-size:12px;line-height:1.3;font-weight:700;color:var(--gray2);}
+.tl-cell.buy .st{color:#b35900;}
+.tl-cell.on{background:var(--ink);color:#fff;}
+.tl-cell.on .sh,.tl-cell.on .st{color:#fff;}
+.tl-row.need .tl-seg{border-style:dashed;}
+.tl-row.need .tl-cell{background:#fafafa;}
+.tl-row.need .tl-cell .nm,.tl-row.need .tl-cell .sh{color:var(--gray2);}
+/* 「下一趟」摘要（暫停頁「這一趟我帶了什麼」同一個樣子） */
+.tl-next,.tl-run{margin:12px 0 0;padding:7px 10px 8px;border:1px solid var(--line);background:var(--cream);color:var(--cream-ink);font:12px/1.55 var(--zh);text-align:left;}
+.tl-next .tt,.tl-run .tt{display:block;color:var(--ink);font-size:13px;letter-spacing:.06em;}
+.tl-next p,.tl-run p{margin:0;}
+/* 暫停頁「這一趟我帶了什麼」：標題跟每一句接成一段（一句一個 p，・隔開），兩三行就收；「繼續｜回標題」併一列換回高度（ui.js openSettings） */
+.tl-run{margin:0 0 8px;padding:4px 8px 5px;line-height:1.4;}
+.tl-run .tt{display:inline;margin-right:8px;font-size:12px;letter-spacing:.04em;}
+.tl-run p{display:inline;}
+.tl-run p+p::before{content:'・';}
+.lb-menu .row.go2 .lb-btn{min-width:0;padding-left:8px;padding-right:8px;letter-spacing:.04em;white-space:nowrap;}
+.tl-best ul{list-style:none;margin:0;padding:0;}
+.tl-best li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;}
+.tl-best .sub{margin:0;font-size:12px;}
+/* 說明卡、挑本命 */
+.lb-modal .pane.tlcard,.lb-modal .pane.tlfav{padding:14px 16px 0;border:1px solid var(--ink);}
+.lb-modal .pane.tlcard h2,.lb-modal .pane.tlfav h2{color:var(--ink);font-size:16px;letter-spacing:.12em;margin-bottom:6px;}
+.lb-modal .pane.tlcard .mfoot,.lb-modal .pane.tlfav .mfoot{margin-top:12px;}
+.tl-rw{margin:0 0 4px;text-align:center;font-size:12px;color:var(--gray2);}
+.tl-fx{margin:0;font-size:14px;line-height:1.6;text-align:center;}
+.tl-need{margin:8px 0 0;text-align:center;font-size:13px;font-weight:700;}
+.tl-lack{margin:8px 0 0;text-align:center;font-size:13px;font-weight:700;color:#b35900;}
+.tl-hint{display:flex;align-items:center;justify-content:center;gap:4px;min-height:28px;margin:2px 0 4px;font-size:12px;color:var(--gray2);}
+.tl-bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+.tl-bin{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;min-height:44px;padding:4px 6px 5px;border:1px solid var(--ink);background:#fff;text-align:left;font-family:var(--zh);color:var(--ink);}
+.tl-bin .nm{font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tl-bin small{font-size:12px;line-height:1.2;color:var(--gray2);white-space:nowrap;}
+.tl-bin .tl-mix{height:5px;margin-top:auto;}
+.tl-bin.sel{outline:2px solid var(--ink);outline-offset:-3px;background:var(--cream);}
+.tl-bin.no{border-color:var(--line);background:#fafafa;color:var(--gray2);}
+.tl-bin.no .nm{font-weight:400;}
+.tl-bin.no .tl-mix{border-color:var(--line);opacity:.35;}
+.tl-clear{flex:none;min-height:44px;margin:-8px 0;padding:0 8px;font:12px var(--zh);color:var(--ink);text-decoration:underline;}
+/* 「本」字：這一趟的本命唱片，封面右下角（櫃檯、戰利品、包包、上場面板；ui.js favTagHTML／coverHTML {fav}。對決畫面不在這一批） */
+.lb-fav{position:absolute;right:0;bottom:0;z-index:5;display:block;min-width:16px;padding:0 2px;font:700 12px/16px var(--zh);text-align:center;color:#fff;background:var(--ink);letter-spacing:0;pointer-events:none;}
+.lb-cv .badge.store~.lb-fav,.lb-cv .badge.lexp~.lb-fav,.lb-cv .badge.enc~.lb-fav{bottom:14px;}
+/* 戰利品「多看一張」多的那一張：封面下緣一條「多看的一張」（籤、「本」字站到它上面） */
+.lb-cv .badge.favx{top:auto;bottom:0;left:0;right:0;padding:0;text-align:center;background:var(--cream);color:var(--cream-ink);font-size:12px;line-height:16px;letter-spacing:0;box-shadow:inset 0 1px 0 var(--gold);}
+.lb-cv .badge.favx~.lb-fav,.lb-cv .badge.favx~.v8t{bottom:16px;}
+/* 櫃檯箱子的大封面：右下角是試聽鈕，「本」放右上（新進那箱的稀有度章在右上＝往下排） */
+.ec-cv .lb-fav{bottom:auto;top:0;}
+.ec-cv .ec-rbig~.lb-fav{top:22px;}
 /* 派樹 */
 .tr-aces{display:flex;gap:6px;margin:4px 0 8px;}
 .tr-aces button{flex:1;min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border:1px solid var(--line);font:700 13px var(--zh);color:var(--gray2);white-space:nowrap;}
