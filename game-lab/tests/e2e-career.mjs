@@ -57,6 +57,10 @@
 //   18 新帳號真的走第一趟（不種存檔、快轉）：序章那場真的打贏＝沒有章、沒有升級面板、runs 空 → 第 1 位真的打贏：章（對決畫面）→ 戰利品列 → 升級面板（Lv2、三格固定、
 //      沒有自動 +1、老闆第一次那句、seen.lv1）→ 挑品味聲望上限不變 → 第 2–5 位 → 第一個攤位頂列細條金色「樂歷 Lv 2！」、沒有另跳泡泡、xp 還是 0 → 第 6 位輸：gain＝規格（新手 ×2、沒有保底那筆）
 //   19 老存檔（runs 有一趟、seen 沒有 lv1）第 1 位打贏升級：面板照出、老闆不說第一次那句、seen.lv1 不記（I-0 審查）
+//   v9 天賦線（dev/v9/build/NOTES-TAL.md 第二段）：出貨 content 的天賦板子開著（E.talOn）＝舊的七條不顯示、不套用、階梯少「Lv8 戰力天賦」那一格。
+//     3、4 照舊七條測的那一份改用 talOff（content 一設好就把 C.v9.tal.rules 全關＝改版前那一頁），原本的斷言一條不少；
+//     板子開著的樣子另外驗：3t（樂歷頁只剩備用說情那組、階梯分頁少一格、引擎買舊七條 locked）、4（照板子：run.talent 只剩備用說情、品味聲望錢照新帳號）；
+//     5 關掉樂歷那顆在「階梯與熟練度」分頁、16 的階梯在那一頁數（少一格）；7 那一趟照板子開（run.talent 沒有舊七條）。板子的細節見 e2e-talent.mjs
 //   CAREER_SHOTS＝截圖資料夾（dpr 2；給店主：第 1 位打完的升級章、第一趟結算升級、樂歷頁）
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
 import path from 'path';
@@ -68,6 +72,9 @@ import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, URL0, SEED
 //   ＋市集模式時 Lv4「市集多一攤」、Lv6「算命攤第 2 張免費」、Lv7「挖寶攤多一張蓋牌」三格（第 I 波 I-3a；content needs:'market'；11-23 出貨開，照 I-2 加 bench 那一格的做法）
 const CN0 = createRequire(import.meta.url)('../content.js'), MARKET = ((CN0.waveC || {}).stall || {}).mode === 'market';
 const LAD8 = 8 + ((CN0.lineup || {}).on ? 1 : 0) + (MARKET ? 3 : 0);
+// v9 天賦板子開著（出貨 content；E.talOn）：舊七條不給、階梯不列「Lv8 戰力天賦」
+const TALON = (E0 => !!(E0.talOn && E0.talOn(CN0)))(createRequire(import.meta.url)('../engine.js'));
+const LADN = LAD8 - (TALON ? 1 : 0);
 
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
@@ -126,6 +133,18 @@ async function servePrev(ctx) {
 }
 
 // ---- 共用 ----
+// 天賦板子關著（＝改版前的樂歷頁）：content.js 一設 window.DipLabContent 就把 C.v9.tal.rules 全關（沒有那一塊＝什麼都不改；同 e2e-talent talOff）
+async function talOff(page) {
+  await page.addInitScript(() => {
+    let v; Object.defineProperty(window, 'DipLabContent', { configurable: true, get() { return v; },
+      set(x) { v = x; try { const R = x && x.v9 && x.v9.tal && x.v9.tal.rules; if (R) Object.keys(R).forEach(k => { R[k] = false; }); } catch (_) {} } });
+  });
+}
+// 樂歷頁換到「階梯與熟練度」分頁（板子開著才有；關著＝原本那一頁就有階梯，什麼都不做）
+async function ladTab(page) {
+  if (!(await page.$('.lb-page .cx-tabs [data-tab=ladder]'))) return false;
+  await jsClick(page, '.lb-page .cx-tabs [data-tab=ladder]'); await sleep(500); return true;
+}
 // 吐司：頁面一載入就記（開機入帳的吐司在第一個畫面就出）
 async function watchToasts(page) {
   await page.addInitScript(() => {
@@ -356,9 +375,9 @@ async function runSize(browser, w, h) {
     await ctx.close();
   }
 
-  // ---------------------------------------------------------------- 3 C3 樂歷頁
+  // ---------------------------------------------------------------- 3 C3 樂歷頁（舊七條那一頁＝板子關著）
   if (want(3)) {
-    const { ctx, page } = await newPage(browser, w, h); await watchToasts(page);
+    const { ctx, page } = await newPage(browser, w, h); await watchToasts(page); await talOff(page);
     try {
       await openTitle(page, Q());
       await seedCareer(page, { career: { xp: 2000 }, runs: [{ seedKey: '20261101', runNo: 1, ace: 'hall', result: 'dead', reached: 12, bestStreak: 4, taken: 1, wins: 11, level: 3, checkpoints: [10] }], best: { far: 12, checkpoints: [10], bestStreak: 4 } });
@@ -416,6 +435,33 @@ async function runSize(browser, w, h) {
     } catch (e) { record(3, size, false, 'error ' + e.message); }
     await ctx.close();
   }
+  // ---------------------------------------------------------------- 3t 板子開著的樂歷頁（同一份 Lv7、Lv9 存檔；舊七條點過的 Lv9）
+  if (want(3) && TALON) {
+    const { ctx, page } = await newPage(browser, w, h);
+    try {
+      await openTitle(page, Q());
+      await seedCareer(page, { career: { xp: 2000 }, runs: [{ seedKey: '20261101', runNo: 1, ace: 'hall', result: 'dead', reached: 12, bestStreak: 4, taken: 1, wins: 11, level: 3, checkpoints: [10] }], best: { far: 12, checkpoints: [10], bestStreak: 4 } });
+      await openTitle(page, Q()); await sleep(600);
+      const x = await CU(page);
+      await tapAt(page, '.lb-foot.cxline button'); await sleep(700);
+      const pgOf = () => C(page, () => { const pg = document.querySelector('.lb-page'); if (!pg || !pg.querySelector('.cx-page')) return null;
+        return { lv: (pg.querySelector('.cx-head .lv') || {}).textContent, pts: (pg.querySelector('.cx-head .pts') || {}).textContent, later: !!pg.querySelector('.cx-later'), tabs: [...pg.querySelectorAll('.cx-tabs [data-tab]')].map(b => b.getAttribute('data-tab')),
+          rows: [...pg.querySelectorAll('.cx-row[data-id]')].map(r => r.getAttribute('data-id')), safety: !!pg.querySelector('.cx-row.auto'), board: pg.querySelectorAll('.tl-row').length, ladder: [...pg.querySelectorAll('.cx-ladder li')].map(li => li.textContent) }; });
+      const p0 = await pgOf(), sc0 = await noScroll(page);
+      const lad = await ladTab(page), p1 = await pgOf();
+      const lockEng = await C(page, () => ['atk', 'def', 'hp', 'xp', 'rare', 'money', 'pay'].map(id => window.DipLabEngine.talentBuy(window.DipLabContent, window.__lab.save.career, id).error).join());
+      // Lv9、舊七條點過 品味 1＋開局錢 2：點數全退（天賦點＝等級−1）、說情那一列照舊
+      await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.career.xp = 3600; s.career.spent = { atk: 1, money: 2 }; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); });
+      await openTitle(page, Q()); await sleep(400);
+      await C(page, () => window.__lab.openPage('career')); await sleep(600);
+      const p2 = await pgOf();
+      const ok = p0 && p0.lv === fill(x.title, { n: 7 }) && p0.pts === fill(x.points, { n: 6 }) && !p0.later && J(p0.tabs) === J(['talent', 'ladder']) && J(p0.rows) === J(['plea']) && p0.safety && p0.board > 0 && !p0.ladder.length && scrollOk(sc0) &&
+        lad && p1.ladder.length === LADN && !p1.ladder.some(t => t.includes(x.ladder.power)) && !p1.rows.length && lockEng === 'locked,locked,locked,locked,locked,locked,locked' &&
+        p2 && p2.lv === fill(x.title, { n: 9 }) && p2.pts === fill(x.points, { n: 8 }) && J(p2.rows) === J(['plea']);
+      record('3t', size, ok && !errs(page).length, `板子開著 Lv7 ${J(p0)} ${J(sc0)}；階梯分頁 ${lad} ${J(p1 && p1.ladder.length)} 格（要 ${LADN}、沒有「${x.ladder.power}」）；引擎買舊七條 ${lockEng}；Lv9 舊點過 ${J(p2)}；${errTx(page)}`);
+    } catch (e) { record('3t', size, false, 'error ' + e.message); }
+    await ctx.close();
+  }
 
   // ---------------------------------------------------------------- 4 C4 下一趟開局照天賦 ＋ 9 C9 備用說情（同一趟）
   if (want(4) || want(9)) {
@@ -435,8 +481,10 @@ async function runSize(browser, w, h) {
         bar: (document.querySelector('.lb-night .nh .sub') || {}).textContent || '' }; });
       const barWant = fill(x.pleaLeft, { n: 1 }) + fill(x.pleaSpare, { n: 1 });
       if (want(4)) {
-        const ok4 = dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: x.giftN, max: 4 }) && dn.seeds.picked === 4 && J(r.talent) === J({ atk: 1, hp: 1, plea: 1, money: 1 }) &&
-          r.atk === b.atk + 1 && r.def === b.def && r.maxHp === b.maxHp + 2 && r.money + r.spent - r.earned === b.money + 500 && r.plea === 1 && r.relicPick === 3 && r.goldAdd === 0.01 &&
+        // v9 天賦板子開著：舊七條不給（品味、聲望、開局錢照新帳號）、備用說情照給；階梯的配件三選一、稀有率、種子 4 格照給（板子關著＝下面 4o）
+        const T4 = TALON ? { talent: { plea: 1 }, atk: 0, hp: 0, money: 0 } : { talent: { atk: 1, hp: 1, plea: 1, money: 1 }, atk: 1, hp: 2, money: 500 };
+        const ok4 = dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: x.giftN, max: 4 }) && dn.seeds.picked === 4 && J(r.talent) === J(T4.talent) &&
+          r.atk === b.atk + T4.atk && r.def === b.def && r.maxHp === b.maxHp + T4.hp && r.money + r.spent - r.earned === b.money + T4.money && r.plea === 1 && r.relicPick === 3 && r.goldAdd === 0.01 &&
           r.seeds.length === 4 && J(r.bag4) === J(r.seeds) && r.giftsIn === Math.max(0, x.giftN - 4) && r.bar.includes(barWant);
         record(4, size, ok4 && !errs(page).length, `到來客 ${J(dn)}；新帳號 ${J(b)}；這一趟 ${J(r)}（來客條要含「${barWant}」）；${errTx(page)}`);
       }
@@ -472,6 +520,29 @@ async function runSize(browser, w, h) {
     } catch (e) { if (want(4)) record(4, size, false, 'error ' + e.message); if (want(9)) record(9, size, false, 'error ' + e.message); }
     await ctx.close();
   }
+  // ---------------------------------------------------------------- 4o 同一份存檔、板子關著（＝改版前）：舊七條照給（原本 C4 的斷言，一條不少）
+  if (want(4) && TALON) {
+    const { ctx, page } = await newPage(browser, w, h); await talOff(page);
+    try {
+      await openTitle(page, Q());
+      await seedCareer(page, { career: { xp: 23500, spent: { atk: 1, hp: 1, plea: 1, money: 1 } }, runs: [] });
+      await openTitle(page, Q());
+      const x = await CU(page);
+      await ownSeedable(page, 6, 'hall');
+      const b = await base0(page, 'hall');
+      await jsClick(page, '[data-a=push]');
+      const dn = await driveToNight(page, pickSeeds);
+      const r = await C(page, () => { const r = window.__lab.run, Cn = window.DipLabContent; return { talent: r.talent || null, atk: r.atk, def: r.def, maxHp: r.maxHp, hp: r.hp, money: r.money, spent: r.stats.spent | 0, earned: r.stats.earned | 0,
+        plea: r.plea, relicPick: r.relicPick, goldAdd: r.goldAdd, seeds: (r.seeds || []).slice(), bag4: r.bag.slice(0, 4), giftsIn: r.bag.filter(id => (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, 'hall') : Cn.gifts.hall).includes(id)).length, safety: !!r.safety, retryLeft: r.retryLeft,
+        tal: !!(r.v9 && r.v9.tal), bar: (document.querySelector('.lb-night .nh .sub') || {}).textContent || '' }; });
+      const barWant = fill(x.pleaLeft, { n: 1 }) + fill(x.pleaSpare, { n: 1 });
+      const ok4 = dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: x.giftN, max: 4 }) && dn.seeds.picked === 4 && J(r.talent) === J({ atk: 1, hp: 1, plea: 1, money: 1 }) &&
+        r.atk === b.atk + 1 && r.def === b.def && r.maxHp === b.maxHp + 2 && r.money + r.spent - r.earned === b.money + 500 && r.plea === 1 && r.relicPick === 3 && r.goldAdd === 0.01 &&
+        r.seeds.length === 4 && J(r.bag4) === J(r.seeds) && r.giftsIn === Math.max(0, x.giftN - 4) && r.bar.includes(barWant) && !r.tal;
+      record('4o', size, ok4 && !errs(page).length, `板子關著：到來客 ${J(dn)}；新帳號 ${J(b)}；這一趟 ${J(r)}（來客條要含「${barWant}」）；${errTx(page)}`);
+    } catch (e) { record('4o', size, false, 'error ' + e.message); }
+    await ctx.close();
+  }
 
   // ---------------------------------------------------------------- 5 C5 關掉樂歷
   if (want(5)) {
@@ -483,6 +554,7 @@ async function runSize(browser, w, h) {
       const x = await CU(page);
       await ownSeedable(page, 6, 'hall');
       await C(page, () => window.__lab.openPage('career')); await sleep(600);
+      await ladTab(page);                                                                 // v9 天賦板子開著：關掉樂歷那顆在「階梯與熟練度」分頁
       const o0 = await C(page, () => { const b = document.querySelector('.lb-page [data-a=off]'); return b ? { pressed: b.getAttribute('aria-pressed'), t: (b.querySelector('b') || {}).textContent, h: Math.round(b.getBoundingClientRect().height) } : null; });
       await jsClick(page, '.lb-page [data-a=off]'); await sleep(400);
       const o1 = await C(page, () => ({ pressed: document.querySelector('.lb-page [data-a=off]').getAttribute('aria-pressed'), off: window.__lab.save.career.off, stored: JSON.parse(localStorage.getItem('dipGameLab_v1')).career.off }));
@@ -608,7 +680,8 @@ async function runSize(browser, w, h) {
       if (await page.$('[data-a=end]')) { await jsClick(page, '[data-a=end]'); await waitScreen(page, 'end'); await sleep(900); ce = await C(page, () => ({ scr: window.__lab.screen(), cxp: !!document.querySelector('.lb-cxp'), xp: window.__lab.save.career.xp })); }
       const add = c1.lb ? (b => b.base + b.route)(capped(c1.lb)) : -1;
       const zero = L => ['base', 'gig', 'home', 'promo', 'packet', 'demo'].every(k => L[k] === 0);
-      const ok = J(d0.career.spent) === J(career.spent) && J(d0.talent) === J({ atk: 1, money: 1 }) && !c0.ro && c0.cont && c0.career && c0.atk === d0.atk && /game-lab-c\/ui\.js\?v=82/.test(c0.ver) && endedC &&
+      // v9 天賦板子開著：那一趟照板子開（talentArgs 不給舊七條）＝run.talent 沒有；關著＝照舊 { atk 1, money 1 }
+      const ok = J(d0.career.spent) === J(career.spent) && J(d0.talent) === J(TALON ? null : { atk: 1, money: 1 }) && !c0.ro && c0.cont && c0.career && c0.atk === d0.atk && /game-lab-c\/ui\.js\?v=82/.test(c0.ver) && endedC &&
         c1.v === 8 && J(c1.career) === J(d0.career) && c1.lb && c1.lb.base > 0 && c1.ent && c1.ent.lexp && !c1.ent.gain && lexpIds.length === 2 && J(d0.career.got) === J(lexpIds) && J(c1.src) === '["gift","gift"]' &&
         add > 0 && t.includes(fill(x.depositMore, { n: add })) && d1.xp === 6500 + add && d1.stored === d1.xp && J(d1.banked) === '[0,1]' && zero(d1.lb) && J(d1.src) === '["lexp","lexp"]' && d1.own &&
         ce && ce.scr === 'end' && !ce.cxp && ce.xp === d1.xp;
@@ -958,6 +1031,7 @@ async function runSize(browser, w, h) {
       await openTitle(page, Q()); await sleep(2000);
       const t2 = await toasts(page), card2 = !!(await page.$('.lb-sheet.cxcard'));
       await C(page, () => window.__lab.openPage('career')); await sleep(700);
+      await ladTab(page);                                                                 // v9 天賦板子開著：階梯在「階梯與熟練度」分頁
       const pg = await C(page, () => { const P = document.querySelector('.lb-page'); return P ? { lv: (P.querySelector('.cx-head .lv') || {}).textContent, pts: (P.querySelector('.cx-head .pts') || {}).textContent, lad: [...P.querySelectorAll('.cx-ladder li')].map(li => li.textContent), soon: P.querySelectorAll('.cx-ladder li.soon').length } : null; });
       await shot(page, size, '10-career-page');
       await C(page, () => { const s = document.querySelector('.lb-page .lb-scroll'), l = document.querySelector('.lb-page .cx-ladder'); if (s && l) s.scrollTop = l.getBoundingClientRect().top - s.getBoundingClientRect().top + s.scrollTop - 60; }); await sleep(300);
@@ -978,7 +1052,7 @@ async function runSize(browser, w, h) {
       const ok16b = t3.includes(fill(x.recurve, { n: 1 })) && t3.includes(fill(x.depositMore, { n: 50 })) && card3 && k3 === fill(x.lvUp, { n: 3 }) &&
         d3.xp === 300 && J(d3.drawn) === '[2,3]' && J(d3.stored) === '[2,3]' && d3.bank === 0 && !t4.length && !card4;
       const ok = t1.includes(fill(x.recurve, { n: 1 })) && card && k0 && k0.hd === fill(x.lvUp, { n: 7 }) && J(d1.drawn) === '[2,3,4,5,6,7]' && J(d1.stored) === J(d1.drawn) && d1.lexp <= 1 &&
-        !t2.some(t => t === fill(x.recurve, { n: 1 })) && !card2 && pg && pg.lv === fill(x.title, { n: 7 }) && pg.pts === fill(x.points, { n: 6 }) && pg.soon === 0 && pg.lad.length === LAD8 && pg.lad.filter(t => t.indexOf(x.ladder.bgmShelf) >= 0).length === 1 && !pg.lad.some(t => /之後開放/.test(t)) && ok16b;
+        !t2.some(t => t === fill(x.recurve, { n: 1 })) && !card2 && pg && pg.lv === fill(x.title, { n: 7 }) && pg.pts === fill(x.points, { n: 6 }) && pg.soon === 0 && pg.lad.length === LADN && pg.lad.filter(t => t.indexOf(x.ladder.bgmShelf) >= 0).length === 1 && !pg.lad.some(t => /之後開放/.test(t)) && ok16b;
       record(16, size, ok && !errs(page).length, `吐司 ${J(t1)}；卡 ${card} ${J(k0)}；${J(d1)}；重新整理 吐司 ${J(t2)} 卡 ${card2}；樂歷頁 ${J(pg)}；` +
         `16b 入帳＋補級 吐司 ${J(t3)} 卡 ${card3} ${J(k3)} ${J(d3)}；重新整理 吐司 ${J(t4)} 卡 ${card4}；${errTx(page)}`);
     } catch (e) { record(16, size, false, 'error ' + e.message); }

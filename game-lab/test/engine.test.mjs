@@ -12,11 +12,15 @@ import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems, assistProblems, gear2Problems, v7Problems, v8Problems } from '../tools/check-content.mjs';
+import { shapeProblems, binsProblems, apexProblems, factionProblems, encoreProblems, assistProblems, gear2Problems, v7Problems, v8Problems, v9Problems } from '../tools/check-content.mjs';
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EN = require(path.join(HERE, '../engine.js'));
-const C0V8 = require(path.join(HERE, '../content.js'));   // 出貨 content（v8 的 C.v8.on true；v8 的段落 #61 起用它）
+const C0V9 = require(path.join(HERE, '../content.js'));   // 出貨 content（v9 的 C.v9.on true；v9 的段落 #66 起用它）
+// v9（dev/v9/SPEC.md；content C.v9 出貨總開關 on）：#1–#65 一律用 v9 總開關關掉的拷貝（V9OFF）＝engine v9Of 回 null＝沒有快照＝沒有 v9。
+//   底座這一步 C.v9 一條規則都沒有，開著關著都一樣；之後各線在 C.v9 打開規則，舊段落的黃金與斷言照舊一條都不用改（sim --v9 off 的 JSON 跟基準逐位元相同＝dev/v9/build/t9.sh）。v9 的管線在 #66 驗
+const V9OFF = c => Object.assign({}, c, c && c.v9 && typeof c.v9 === 'object' ? { v9: Object.assign({}, c.v9, { on: false }) } : {});
+const C0V8 = V9OFF(C0V9);   // 出貨 content 的 v9 關掉拷貝（v8 的 C.v8.on true；v8 的段落 #61 起用它）
 // v8（dev/v8/SPEC.md；content C.v8 出貨總開關 on）：#1–#60 一律用 v8 總開關關掉的拷貝（V8OFF）＝engine v8Of 回 null＝沒有快照＝沒有 v8
 //   （黃金與斷言一條都不改；sim --v8 off 的 JSON 跟沒有 v8 之前逐位元相同＝dev/v7/build/t8.sh）。v8 的規則在 #61 起用 C0V8 驗
 const V8OFF = c => Object.assign({}, c, c && c.v8 && typeof c.v8 === 'object' ? { v8: Object.assign({}, c.v8, { on: false }) } : {});
@@ -10651,6 +10655,649 @@ section('65 v8.3（dev/v8/build/MAIN.md 第四輪 T2／T6；施工筆記 dev/v8/
   // ==== check-content：ask.like 形狀 ====
   { const bad = f => { const x = cl(KS.v8); f(x); return v8Problems(Object.assign({}, C0V8, { v8: x }), EN).length; };
     ok(bad(() => {}) === 0 && bad(x => { delete x.ask.like; }) === 0 && bad(x => { x.ask.like = false; }) === 0 && bad(x => { x.ask.like = 'yes'; }) > 0 && bad(x => { x.ask.like = 2; }) > 0, 'v8Problems：ask.like 拿掉／布林都可以，不是布林擋'); }
+});
+
+// ------------------------------------------------------------------------------------------------
+// v9 底座（dev/v9/SPEC.md 總則 4；施工筆記 dev/v9/build/NOTES-BASE.md）：出貨 content＝C0V9（C.v9.on true）。底座這一步出貨的 rules 是空的，
+//   管線用塞了假規則的拷貝（K9：duel.rules.x／Yy、tal.rules.fav／kit＋幾個假數字）驗；假規則沒有任何程式讀，所以開著的一趟只多 run.v9／duel.v9 這兩個鍵。
+//   之後各線在 C.v9 加了真的規則：寫「出貨」的那幾條是照 content 現況算的（有沒有規則都對）；「假規則開著只多快照」那一條要換成拿掉真規則的拷貝再比
+section('66 v9 底座（SPEC 總則 4；content C.v9）：check-content v9Problems、v9Parse 清單與命名空間、v9Of 單一入口（off／all／清單／只寫塊名／總開關）、規則全空＝null、快照是深拷貝、plant 不進快照、v9On／v9Get／v9Num 沒有快照＝false／預設值、newRun 快照（序章那一趟也寫）、對決快照（只留 duel 那一塊；序章那場、有劇本、切磋不寫）、沒有快照＝逐位元相同、存讀檔與舊存檔', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x));
+  const V9FAKE = { on: true,
+    duel: { rules: { x: true, Yy: false }, may: { decoy: { 1: 1, 6: 0.5 } }, n: 3, list: [1, 2, 3], ui: { raise: '他說要出' } },
+    tal: { rules: { fav: false, kit: true }, cost: { fav: 0, kit: 1 }, ui: {} },
+    plant: { on: true, steps: [1, 1, 2, 5, 5] } };
+  const withV9 = (c, v9) => Object.assign({}, c, { v9 });
+  const KS = Object.assign({}, C0V9, { cards: CARDS, bins: BINS });       // 出貨（C.v9 照 content 現況）
+  const K9 = withV9(KS, cl(V9FAKE)), K9O = V9OFF(K9);                     // 假規則的拷貝、它的總開關關掉的拷貝
+  const KE = withV9(KS, { on: true, duel: { rules: {} }, tal: { rules: {} }, plant: { on: false } });   // 底座的骨架（規則全空）
+  const KN = (() => { const x = Object.assign({}, KS); delete x.v9; return x; })();   // 沒有 C.v9
+  const V = V9FAKE, DUEL_ON = { rules: { x: true }, may: V.duel.may, n: 3, list: [1, 2, 3] }, DUEL_ALL = Object.assign({}, DUEL_ON, { rules: { x: true, Yy: true } });
+  const TAL_ON = { rules: { kit: true }, cost: V.tal.cost }, TAL_ALL = { rules: { fav: true, kit: true }, cost: V.tal.cost };
+  const rulesOn = S => (S ? Object.keys(S).flatMap(ns => Object.keys(S[ns].rules).map(k => ns + '.' + k)) : []);
+  const shipKeys = ns => Object.keys(((C0V9.v9 || {})[ns] || {}).rules || {}), shipOn = EN.V9_NS.flatMap(ns => shipKeys(ns).filter(k => C0V9.v9[ns].rules[k] === true).map(k => ns + '.' + k));
+  const shipAll = EN.V9_NS.flatMap(ns => shipKeys(ns).map(k => ns + '.' + k));
+  const newR = (sk, o, K) => { K = K || K9; const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})); const bp = EN.bargainPolicy(r, K); if (bp) EN.choose(r, K, bp); return r; };
+  // 照策略把一趟打到第 maxPos 位（同 #43 的 playRun）：回 {r, h（每場打完的對決 JSON 串起來的雜湊；strip＝先拿掉 duel.v9）, fights, bad, dv9（有 v9 的對決幾場）}
+  const playRun = (sk, K, o, maxPos, pol, strip) => {
+    const r = EN.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})), RG = lcg(EN.fnv1a32(sk)), mem = {};
+    let h = 1, fights = 0, bad = 0, dv9 = 0, proV9 = 0;
+    for (let g = 0; g < 3000 && !r.over && r.pos <= maxPos; g++) {
+      if (EN.canBargainPick(r) && !r.pending) { EN.choose(r, K, EN.bargainPolicy(r, K)); continue; }
+      if (r.pending) { const st = EN.nextStep(r), x = EN.choose(r, K, st === 'level' || st === 'retry' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {})); if (!x || !x.ok) { bad++; break; } continue; }
+      for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch);
+      if (r.lineupDue && EN.runPolicy(r, K)) { EN.choose(r, K, EN.runPolicy(r, K)); continue; }
+      if (EN.canShop(r)) for (const ch of EN.shopPolicy(r, K, 'smart')) EN.choose(r, K, ch);
+      const pro = r.prologue === 'pending', f = EN.startFight(r, K, {});
+      if (!f) { bad++; break; }
+      if ('v9' in f.duel) { dv9++; if (pro) proV9++; }
+      let k = 0; while (!f.duel.over && k++ < 20) { const a = EN.policies[pol](f.duel, RG, mem, K); if (!EN.isLegal(f.duel, a)) { bad++; break; } EN.resolveTurn(f.duel, a); }
+      const d = strip ? cl(f.duel) : f.duel; if (strip) delete d.v9;
+      h = EN.fnv1a32(h + '|' + J(d)); fights++; EN.finishFight(r, K);
+    }
+    return { r, h, fights, bad, dv9, proV9 };
+  };
+  const noV9 = r => { const x = cl(r); delete x.v9; if (x.duel) delete x.duel.v9; return J(x); };
+
+  // ---- content 形狀（check-content v9Problems）----
+  ok(C0V9.v9 && C0V9.v9.on === true, 'ship content: C.v9.on true（總開關開）');
+  eq(Object.keys(C0V9.v9), ['on', 'duel', 'tal', 'plant'], 'C.v9 的鍵＝on／duel／tal／plant');
+  eq(EN.V9_NS, ['duel', 'tal'], 'engine V9_NS＝規則類那兩塊（plant 是畫面類，不在裡面）'); ok(EN.V9_DUEL.every(k => EN.V9_NS.includes(k)) && EN.V9_DUEL.includes('duel'), 'V9_DUEL ⊂ V9_NS，duel 那一塊帶進對決');
+  ok(v9Problems(C0V9, EN).length === 0, 'v9Problems: ship content passes', v9Problems(C0V9, EN));
+  ok(v9Problems(V9OFF(C0V9), EN).length === 0 && v9Problems(Object.assign({}, C0V9, { v9: undefined }), EN).length === 0, 'v9Problems：總開關關掉的拷貝也過；C.v9 拿掉＝不檢查');
+  ok(v9Problems(withV9(C0V9, cl(V9FAKE)), EN).length === 0 && v9Problems(KE, EN).length === 0, 'v9Problems：塞了規則與數字的拷貝、規則全空的骨架都過', v9Problems(withV9(C0V9, cl(V9FAKE)), EN));
+  { const bad = f => { const x = cl(V9FAKE); f(x); return v9Problems(withV9(C0V9, x), EN).length; };
+    const cases = [[x => { x.extra = 1; }, '不認得的頂層鍵'], [x => { x.rules = {}; }, '頂層放 rules（要放在 duel／tal 裡）'], [x => { delete x.plant; }, '少 plant'], [x => { delete x.tal; }, '少 tal'], [x => { delete x.on; }, '少 on'],
+      [x => { x.on = 'yes'; }, 'on 不是布林'], [x => { x.duel = []; }, 'duel 不是物件'], [x => { delete x.duel.rules; }, 'duel 沒有 rules'], [x => { x.tal.rules = ['fav']; }, 'rules 是陣列'],
+      [x => { x.duel.rules.x = 1; }, '規則的值不是布林'], [x => { x.duel.rules['a.b'] = true; }, '規則名有「.」'], [x => { x.duel.rules['9x'] = true; }, '規則名數字開頭'], [x => { x.duel.rules.yy = true; }, '同一塊裡只差大小寫的兩條'],
+      [x => { x.plant.on = 1; }, 'plant.on 不是布林'], [x => { x.plant = true; }, 'plant 不是物件'], [x => { x.duel.ui = '字'; }, '那一塊的 ui 不是物件']];
+    for (const [f, why] of cases) ok(bad(f) > 0, 'v9Problems 擋：' + why);
+    ok(v9Problems(withV9(C0V9, 7), EN).length > 0 && v9Problems(C0V9, {}).length > 0, 'v9Problems 擋：C.v9 不是物件；engine 沒有 v9Of'); }
+
+  // ---- v9Parse：網址 ?v9=、sim --v9、newRun o.v9 的清單解析（名字帶命名空間）----
+  { const T = [[undefined, undefined], [null, undefined], [true, undefined], ['', undefined], ['1', undefined], ['on', undefined], [' TRUE ', undefined],
+      [false, false], [0, false], ['0', false], ['off', false], ['OFF', false], ['none', false], ['false', false], ['all', 'all'], [' All ', 'all'],
+      ['duel.raise', ['duel.raise']], ['duel', ['duel']], ['tal', ['tal']], ['tal.fav, DUEL.Raise ,duel.may', ['duel.raise', 'duel.may', 'tal.fav']], ['duel.x,duel.x,duel', ['duel.x', 'duel']],
+      ['raise', []], ['zz', []], ['plant', []], ['plant.on', []], ['duel.', []], ['.raise', []], ['duel.a.b', []], ['duelx', []], ['duel.raise,zz,tal.', ['duel.raise']],
+      [['tal', 'duel.noHalf'], ['duel.nohalf', 'tal']], [[], []], [{ duel: true, 'tal.fav': true, tal: false }, ['duel', 'tal.fav']], [{ duel: { raise: true, may: false }, tal: { fav: true } }, ['duel.raise', 'tal.fav']], [{}, []]];
+    let bad = 0; const worst = [];
+    for (const [x, want] of T) { const got = EN.v9Parse(x); if (J(got) !== J(want) || (got === undefined) !== (want === undefined)) { bad++; worst.push([x, got]); } }
+    ok(bad === 0, 'v9Parse: 全關／全開／清單／照 content（名字＝塊 或 塊.規則；轉小寫、照 V9_NS 排、不重複、其他丟掉）', worst); }
+
+  // ---- v9Of：單一入口 ----
+  { const d = EN.v9Of(K9);
+    eq(d, { duel: DUEL_ON, tal: TAL_ON }, 'v9Of(content)：沒指定＝各塊 rules 是 true 的那幾條、那一塊的數字整塊帶');
+    eq(EN.v9Of(K9, {}), d, 'v9Of(content, {})＝沒指定'); eq(EN.v9Of(K9, { v9: '' }), d, "v9Of：''＝沒指定"); eq(EN.v9Of(K9, { v9: '1' }), d, "v9Of：'1'＝沒指定"); eq(EN.v9Of(K9, { v7: 'all', v8: false }), d, 'v9Of：只讀 o.v9（別的開關不管）');
+    const all = EN.v9Of(K9, { v9: 'all' });
+    eq(all, { duel: DUEL_ALL, tal: TAL_ALL }, "v9Of 'all'：每一塊每一條都開（content 寫 false 的也開）、數字都帶到");
+    ok(!('plant' in d) && !('plant' in all) && !('on' in all) && J(Object.keys(all)) === J(EN.V9_NS), 'v9Of：plant（畫面類）與 on 不進快照；鍵照 V9_NS 的順序');
+    ok(!('ui' in d.duel) && !('ui' in all.duel) && !('ui' in all.tal) && EN.v9Get({ v9: all }, 'duel.ui.raise', 'no') === 'no' && K9.v9.duel.ui.raise === '他說要出', 'v9Of：各塊的 ui（畫面字）不進快照（畫面直接讀 content）');
+    eq(Object.keys(all.duel.rules), ['x', 'Yy'], '快照 rules 的鍵序照 content（名字的大小寫照 content）');
+    eq(EN.v9Of(K9, { v9: 'duel' }), { duel: DUEL_ALL }, "v9Of 'duel'：只寫塊名＝那一整塊全開，另一塊不帶");
+    eq(EN.v9Of(K9, { v9: 'tal' }), { tal: TAL_ALL }, "v9Of 'tal'：只寫塊名＝那一整塊全開");
+    eq(EN.v9Of(K9, { v9: 'tal.fav' }), { tal: { rules: { fav: true }, cost: V.tal.cost } }, "v9Of 'tal.fav'：只開列出的那一條（content 寫 false 的也開得了）");
+    eq(EN.v9Of(K9, { v9: 'duel.yy,tal.KIT' }), { duel: Object.assign({}, DUEL_ON, { rules: { Yy: true } }), tal: TAL_ON }, 'v9Of 清單：規則名不分大小寫，快照裡照 content 的寫法');
+    eq(EN.v9Of(K9, { v9: 'duel.x,duel,tal.kit' }), { duel: DUEL_ALL, tal: TAL_ON }, 'v9Of 清單：塊名與單條混著給＝那一塊全開');
+    eq(EN.v9Of(K9, 'duel.x'), { duel: DUEL_ON }, 'v9Of(content, 字串)＝直接給清單'); eq(EN.v9Of(K9, ['tal']), { tal: TAL_ALL }, 'v9Of(content, 陣列)');
+    eq(EN.v9Of(K9, { v9: { duel: { x: true } } }), { duel: DUEL_ON }, 'v9Of：o.v9 給物件（{塊: {規則: true}}）');
+    ok([false, 0, '0', 'off'].every(x => EN.v9Of(K9, { v9: x }) === null) && EN.v9Of(K9, false) === null && EN.v9Of(K9, '0') === null, "v9Of：false／0／'0'／'off'＝null（全關）");
+    ok(['zz', 'duel.nope', 'plant', 'plant.on', 'x', []].every(x => EN.v9Of(K9, { v9: x }) === null), 'v9Of：清單裡一條認得的都沒有＝null（content 那一塊沒有的規則不算；plant 開不了）');
+    eq(EN.v9Of(K9, { v9: 'duel.nope,tal.kit' }), { tal: TAL_ON }, 'v9Of：清單裡不認得的丟掉、認得的照開');
+    ok(EN.v9Of(K9O) === null && EN.v9Of(K9O, { v9: 'all' }) === null && EN.v9Of(K9O, 'duel,tal') === null, 'v9Of：總開關關掉的拷貝＝null（o.v9 也開不了）');
+    ok(EN.v9Of(KN) === null && EN.v9Of(KN, { v9: 'all' }) === null && EN.v9Of(null) === null && EN.v9Of({}, 'all') === null && EN.v9Of(withV9(KS, 7), 'all') === null && EN.v9Of(withV9(KS, { on: true }), 'all') === null, 'v9Of：content 沒有 v9／v9 不是物件／只有 on＝null');
+    // 規則全空、全 false＝null；一塊有開、一塊沒開＝只有開著的那一塊
+    ok([undefined, 'all', 'duel', 'tal', 'duel.x', '1'].every(x => EN.v9Of(KE, { v9: x }) === null), '規則全空的骨架（底座這一步的 content）：沒指定／all／清單都是 null');
+    { const KF = withV9(KS, { on: true, duel: { rules: { x: false }, n: 1 }, tal: { rules: { fav: false } }, plant: { on: true } });
+      ok(EN.v9Of(KF) === null && EN.v9Of(KF, {}) === null, '兩塊的 rules 都沒有任何一條是 true＝null');
+      eq(EN.v9Of(KF, 'all'), { duel: { rules: { x: true }, n: 1 }, tal: { rules: { fav: true } } }, "全 false 的 content 給 'all'＝全開");
+      const KH = withV9(KS, { on: true, duel: { rules: { x: false }, n: 1 }, tal: { rules: { fav: true } }, plant: { on: false } });
+      eq(EN.v9Of(KH), { tal: { rules: { fav: true } } }, '一塊有開、一塊沒開：快照只有開著的那一塊（沒開的那一塊連數字都不帶）');
+      const KB = withV9(KS, { on: true, duel: { n: 1 }, tal: { rules: { fav: true } }, plant: { on: false } });
+      eq(EN.v9Of(KB, 'all'), { tal: { rules: { fav: true } } }, '壞形狀（那一塊沒有 rules）＝那一塊不算，不丟錯'); }
+    // 深拷貝：改快照不動 content；之後改 content 不動已經拍好的快照
+    { const K = withV9(KS, cl(V9FAKE)), S = EN.v9Of(K, 'all');
+      S.duel.may.decoy[6] = 99; S.duel.list.push(4); S.tal.cost.fav = 7; S.duel.rules.x = false;
+      ok(K.v9.duel.may.decoy[6] === 0.5 && K.v9.duel.list.length === 3 && K.v9.tal.cost.fav === 0 && K.v9.duel.rules.x === true, 'v9Of：快照是深拷貝（改快照不動 content）');
+      const S2 = EN.v9Of(K); K.v9.duel.may.decoy[6] = 0.1; K.v9.duel.n = 8; K.v9.duel.rules.x = false; K.v9.tal.rules.kit = false;
+      eq(S2, { duel: DUEL_ON, tal: TAL_ON }, 'v9Of：拍完之後改 content，快照不變（進行中的那一趟不受影響）'); ok(EN.v9Of(K) === null, '（content 改成全關之後新拍的＝null）'); }
+    // 出貨 content：照 content 現況（底座這一步＝一條規則都沒有＝null）
+    eq(rulesOn(EN.v9Of(KS)), shipOn, '出貨：v9Of(content)＝content 打開的那幾條（一條都沒開＝null）'); ok((EN.v9Of(KS) === null) === (shipOn.length === 0), '出貨：一條都沒開 ⇔ null');
+    eq(rulesOn(EN.v9Of(KS, 'all')), shipAll, "出貨：'all'＝content 有的每一條（一條規則都沒有＝null）"); ok((EN.v9Of(KS, 'all') === null) === (shipAll.length === 0), "出貨：一條規則都沒有 ⇔ 'all' 也是 null");
+    ok(EN.v9Of(KS, { v9: false }) === null && EN.v9Of(V9OFF(KS), 'all') === null, '出貨：off／總開關關＝null');
+    // v9Duel：只留帶進對決的那幾塊；切過再切一樣；沒有＝null
+    eq(EN.v9Duel(all), { duel: DUEL_ALL }, 'v9Duel：只留 V9_DUEL 那幾塊（tal 不帶）'); eq(EN.v9Duel(EN.v9Duel(all)), EN.v9Duel(all), 'v9Duel：切過再切一樣');
+    ok(EN.v9Duel(EN.v9Of(K9, 'tal')) === null && EN.v9Duel(null) === null && EN.v9Duel({}) === null && EN.v9Duel({ duel: { rules: {} } }) === null && EN.v9Duel({ duel: { n: 1 } }) === null, 'v9Duel：沒有 duel 那一塊／那一塊沒有開著的規則＝null');
+    { const a = EN.v9Duel(all); a.duel.may.decoy[1] = 0; ok(all.duel.may.decoy[1] === 1, 'v9Duel：深拷貝（改對決的不動 run 的）'); } }
+
+  // ---- v9On／v9Get／v9Num：讀 run／duel 的快照；沒有快照＝false／預設值 ----
+  { const r = { v9: EN.v9Of(K9) }, d = { v9: EN.v9Duel(r.v9) };
+    ok(EN.v9On(r, 'duel.x') && EN.v9On(r, 'tal.kit') && EN.v9On(d, 'duel.x'), 'v9On：開著的規則（run 與 duel 同一種問法）');
+    ok(!EN.v9On(r, 'duel.Yy') && !EN.v9On(r, 'tal.fav') && !EN.v9On(d, 'tal.kit'), 'v9On：沒開的規則＝false；tal 的規則在 run 上、不在 duel 上');
+    ok(!EN.v9On(r, 'duel.X') && !EN.v9On(r, 'duel') && !EN.v9On(r, 'x') && !EN.v9On(r, '') && !EN.v9On(r, 'duel.') && !EN.v9On(r, 'plant.on') && !EN.v9On(r, 'duel.rules') && !EN.v9On(r, 'duel.may') && !EN.v9On(r, undefined) && !EN.v9On(r, 7),
+      'v9On：名字要是「塊.規則」、大小寫照 content；只寫塊名、數字節、plant、不是字串＝false');
+    ok(!EN.v9On({}, 'duel.x') && !EN.v9On(null, 'duel.x') && !EN.v9On(undefined, 'duel.x') && !EN.v9On({ v9: null }, 'duel.x') && !EN.v9On({ v9: {} }, 'duel.x') && !EN.v9On({ v9: { duel: {} } }, 'duel.x') && !EN.v9On({ v9: { duel: { rules: { x: 1 } } } }, 'duel.x'),
+      'v9On：沒有快照（舊存檔、?v9=0）＝false；壞形狀不丟錯');
+    eq([EN.v9Num(r, 'duel.may.decoy.6', 9), EN.v9Num(r, 'duel.may.decoy.1', 9), EN.v9Num(r, 'duel.n', 9), EN.v9Num(d, 'duel.n', 9), EN.v9Num(r, 'tal.cost.fav', 9), EN.v9Num(r, 'duel.list.2', 9)], [0.5, 1, 3, 3, 0, 3], 'v9Num：照路徑從快照取數字（0 也是數字；陣列用位置）');
+    eq([EN.v9Num(r, 'duel.may.decoy.7', 9), EN.v9Num(r, 'duel.may', 9), EN.v9Num(r, 'duel.nope.deep', 9), EN.v9Num(r, 'duel.rules.x', 9), EN.v9Num(d, 'tal.cost.kit', 9), EN.v9Num(r, 'plant.on', 9), EN.v9Num(r, '', 9), EN.v9Num(r, null, 9), EN.v9Num(r, 'duel.n.x', 9)], [9, 9, 9, 9, 9, 9, 9, 9, 9],
+      'v9Num：沒有這一段／不是數字／那一塊不在這個快照＝預設值');
+    eq([EN.v9Num({}, 'duel.n', 4), EN.v9Num(null, 'duel.n', 4), EN.v9Num({ v9: null }, 'duel.n', 4), EN.v9Num(r, 'duel.nope')], [4, 4, 4, undefined], 'v9Num：沒有快照＝預設值（沒給預設＝undefined）');
+    eq(EN.v9Get(r, 'duel.may.decoy'), { 1: 1, 6: 0.5 }, 'v9Get：取整個表'); eq(EN.v9Get(r, 'duel.list'), [1, 2, 3], 'v9Get：陣列'); eq(EN.v9Get(r, 'duel'), r.v9.duel, 'v9Get：整塊');
+    ok(EN.v9Get(r, 'duel.rules.x') === true && EN.v9Get(r, 'tal.cost.fav', 5) === 0 && EN.v9Get(r, 'duel.nope', 'd') === 'd' && EN.v9Get({}, 'duel.n', 'd') === 'd' && EN.v9Get(r, 'duel.nope') === undefined, 'v9Get：有值就回那個值（0、true 照回）、沒有＝預設值');
+    ok(EN.v9Get(r, 'duel.constructor', 'd') === 'd' && EN.v9Get(r, 'duel.may.__proto__', 'd') === 'd' && EN.v9Get(r, 'duel.list.length', 'd') === 3 && EN.v9Get(r, 'constructor', 'd') === 'd' && EN.v9Get(r, 'duel.may.toString', 'd') === 'd', 'v9Get：只走快照自己的鍵（原型上的不算）');
+    // 讀的是快照，不是 content：改 content 不影響
+    { const K = withV9(KS, cl(V9FAKE)), run = EN.newRun(K, { seedKey: 'v9-snap', runNo: 2, ace: 'hall', prologue: false });
+      K.v9.duel.n = 77; K.v9.duel.rules.x = false; K.v9.on = false;
+      ok(EN.v9On(run, 'duel.x') && EN.v9Num(run, 'duel.n', 0) === 3, 'v9On／v9Num 讀這一趟的快照：開局之後改 content（連總開關）都不影響進行中的那一趟'); } }
+
+  // ---- newRun 快照：有寫、序章那一趟也寫、全關不寫、不多取亂數 ----
+  { const r = newR('v9-run');
+    eq(r.v9, EN.v9Of(K9), 'newRun 沒給 o.v9：run.v9＝v9Of(content) 的快照'); eq(cl(r).v9, r.v9, 'run.v9 存檔來回不變');
+    ok(EN.v9On(cl(r), 'duel.x') && EN.v9Num(cl(r), 'duel.may.decoy.6', 0) === 0.5, '讀檔回來照樣問得到');
+    r.v9.duel.may.decoy[6] = 0; ok(K9.v9.duel.may.decoy[6] === 0.5, 'run.v9 是拷貝（改 run 不動 content）');
+    eq(newR('v9-run', { v9: 'tal.fav' }).v9, EN.v9Of(K9, 'tal.fav'), 'newRun {v9: 清單}：只開列出的'); eq(newR('v9-run', { v9: 'all' }).v9, EN.v9Of(K9, 'all'), "newRun {v9:'all'}：全開"); eq(newR('v9-run', { v9: ['duel'] }).v9, { duel: DUEL_ALL }, 'newRun {v9: 陣列}');
+    const noKey = (K, o) => !('v9' in EN.newRun(K, Object.assign({ seedKey: 'v9-run', ace: 'hall', runNo: 2, prologue: false }, o)));
+    ok(noKey(K9, { v9: false }) && noKey(K9, { v9: '0' }) && noKey(K9, { v9: 'off' }) && noKey(K9, { v9: 'zz' }) && noKey(K9, { v9: 'plant' }), "newRun {v9:false／'0'／'off'／沒有認得的}：不寫快照（run 沒有 v9 這個鍵）");
+    ok(noKey(K9O, {}) && noKey(K9O, { v9: 'all' }) && noKey(KN, { v9: 'all' }), '總開關關掉的拷貝、沒有 C.v9：怎麼給都不寫');
+    ok(noKey(KE, {}) && noKey(KE, { v9: 'all' }) && noKey(KE, { v9: 'duel,tal' }), '規則全空的骨架：沒給／all／清單都不寫（底座這一步 run.v9 一定不存在）');
+    ok(noKey(KS, {}) === (shipOn.length === 0) && noKey(KS, { v9: 'all' }) === (shipAll.length === 0) && noKey(KS, { v9: false }), '出貨 content：沒給＝照 content（一條都沒開＝不寫）；off 不寫');
+    // 序章那一趟也寫（照 v8）；序章那一場本身沒有
+    const rp = EN.newRun(K9, { seedKey: 'v9-pro', runNo: 1, ace: 'hall' });
+    ok(rp.prologue === 'pending' && J(rp.v9) === J(EN.v9Of(K9)), 'newRun：序章那一趟也快照 run.v9（序章打完同一趟接著打第 1 位）');
+    const fp = EN.startFight(rp, K9, {});
+    ok(!!fp && !('v9' in fp.duel), '序章那一場：對決沒有 v9');
+    let g = 0; while (!fp.duel.over && g++ < 12) EN.resolveTurn(fp.duel, EN.legalActions(fp.duel)[0], { debugOutcome: { kind: 'counter', toE: 99, toP: 0 } });
+    EN.finishFight(rp, K9); eq(rp.v9, EN.v9Of(K9), '序章那一場打完：run.v9 還在、沒變');
+    const fromN = EN.trialCfg(K9, 0).checkpoints[0], rf = EN.newRun(K9, { seedKey: 'v9-from', runNo: 3, ace: 'pearl', from: fromN, v9: 'duel.x' });
+    ok(rf.cpFrom === fromN && J(rf.v9) === J({ duel: DUEL_ON }), '中繼點開局（不打序章）：照樣快照');
+    // 沒有快照＝一個欄位都不多；快照不多取 run.rng
+    let same = 0, only = 0, n = 0;
+    for (let s = 0; s < 12; s++) for (const o of [{ runNo: 2, prologue: false }, { runNo: 1 }, { runNo: 4, prologue: false, relics: ['dustcover', 'boost_c'] }]) {
+      const base = Object.assign({ seedKey: 'v9-old-' + s, ace: TIERS[s % 3] }, o), a = EN.newRun(K9, Object.assign({ v9: false }, base)), b = EN.newRun(K9O, base), c = EN.newRun(KN, base), e = EN.newRun(KE, base), f = EN.newRun(K9, Object.assign({ v9: 'all' }, base));
+      n++; if (J(a) === J(b) && J(a) === J(c) && J(a) === J(e)) same++;
+      if ('v9' in f && noV9(f) === J(a) && J(Object.keys(f).filter(k => k !== 'v9')) === J(Object.keys(a))) only++;
+    }
+    ok(same === n, 'newRun {v9:false}＝總開關關掉的拷貝＝沒有 C.v9＝規則全空的骨架（run JSON 逐字相同）', { same, n });
+    ok(only === n, '全開的 run 只多 v9 這一個鍵：其他欄位、鍵的順序、run.rng 都一樣（快照不多取亂數）', { only, n }); }
+
+  // ---- 對決快照：只留 duel 那一塊；序章那場、有劇本、切磋不寫；沒有 duel 那一塊＝不寫 ----
+  { const want = { duel: DUEL_ALL };
+    const r = newR('v9-duel', { v9: 'all' }), f = EN.startFight(r, K9, {});
+    eq(f.duel.v9, want, '主線客人場：duel.v9＝run.v9 的 duel 那一塊（形狀跟 run.v9 一樣、沒有 tal）');
+    ok(EN.v9On(f.duel, 'duel.x') && EN.v9On(f.duel, 'duel.Yy') && !EN.v9On(f.duel, 'tal.kit') && EN.v9On(r, 'tal.kit') && EN.v9Num(f.duel, 'duel.may.decoy.1', 0) === 1, 'v9On／v9Num：對決裡問 duel 那一塊；tal 的規則只在 run 上');
+    eq(cl(r).duel.v9, want, '打到一半存檔來回：duel.v9 不變'); ok(EN.startFight(cl(r), K9, {}).resumed === true && J(EN.startFight(cl(r), K9, {}).duel.v9) === J(want), '讀檔回來接著打（resumed）：duel.v9 還在');
+    f.duel.v9.duel.may.decoy[1] = 0; ok(r.v9.duel.may.decoy[1] === 1, 'duel.v9 是拷貝（改對決不動 run）');
+    const r2 = newR('v9-duel', { v9: 'tal' }), f2 = EN.startFight(r2, K9, {});
+    ok(!!r2.v9 && !('v9' in f2.duel), '只開 tal 的規則：對決沒有 v9 這個鍵');
+    const r3 = newR('v9-duel', { v9: false }), f3 = EN.startFight(r3, K9, {});
+    ok(!('v9' in r3) && !('v9' in f3.duel), 'run 沒有快照：對決沒有 v9 這個鍵');
+    // fightSetup：照 run.v9 給；o.v9 false（切磋）、序章那場不給
+    const rr = newR('v9-duel-b', { v9: 'all' }), eDef = EN.guestDef(rr, K9, EN.current(rr, K9), rr.pos);
+    ok(J(EN.fightSetup(rr, K9, { eDef, seed: 7 }).opts.v9) === J(want) && !('v9' in EN.fightSetup(rr, K9, { eDef, seed: 7, v9: false }).opts) && !('v9' in EN.fightSetup(rr, K9, { eDef, seed: 7, prologue: true }).opts),
+      'fightSetup：照 run.v9 給 opts.v9；o.v9 false（切磋 encStart）／序章那場不給');
+    ok(!('v9' in EN.fightSetup(newR('v9-duel-b', { v9: false }), K9, { eDef, seed: 7 }).opts) && !('v9' in EN.fightSetup(newR('v9-duel-b', { v9: 'tal.kit' }), K9, { eDef, seed: 7 }).opts), 'fightSetup：run 沒有快照／沒有 duel 那一塊＝不給');
+    // 直接 startDuel：opts.v9 給整份快照也只留 duel 那一塊；有劇本不寫；其他欄位一個都不多、不多取 duel.rng
+    const F = EN.fightSetup(rr, K9, { eDef, seed: 99 }), mk = v9 => EN.startDuel(F.pDef, F.eDef, Object.assign({}, F.opts, { v9 })).duel;
+    const dAll = mk(EN.v9Of(K9, 'all')), dOff = (() => { const o = Object.assign({}, F.opts); delete o.v9; return EN.startDuel(F.pDef, F.eDef, o).duel; })();
+    eq(dAll.v9, want, 'startDuel {v9: 整份快照}：只留 duel 那一塊'); ok(!('v9' in dOff) && !('v9' in mk(null)) && !('v9' in mk(undefined)) && !('v9' in mk(EN.v9Of(K9, 'tal'))), 'startDuel 沒給／null／只有 tal＝不寫');
+    ok(dAll.rng === dOff.rng && noV9({ duel: dAll }) === J({ duel: dOff }), '對決快照只多 v9 這一個鍵：其他欄位一樣、不多取 duel.rng（開打後的亂數狀態一樣）', [dAll.rng, dOff.rng]);
+    eq(EN.view(dAll), EN.view(dOff), 'view()：假規則沒有人讀，畫面看到的一個欄位都不多（真的規則由各線自己往 view 加）');
+    const sc = K9.tutorial.script.hall, mAn = EN.enemyDef(K9, K9.prologueEnemy, { tutorial: true }), pd = EN.playerDef(K9, { bag: K9.gifts.hall.concat(K9.bargain.pool.slice(0, 3)), ace: 'hall', relics: [] });
+    ok(!('v9' in EN.startDuel(pd, mAn, { seed: 5, script: sc, hintTable: EN.hintTableOf(K9), v9: EN.v9Of(K9, 'all') }).duel), 'startDuel 有劇本（序章教學）：不寫快照');
+    // 切磋（encStart）：真的開一場，對決沒有 v9
+    { const KC = Object.assign({}, K9, { encounter: Object.assign({}, K9.encounter, { on: true }) });
+      const fake = (sk, rn, pos) => ({ seedKey: sk, runNo: rn, pos, prologue: 'done', pending: null, over: null, duel: null, dare: null });
+      let sp = null;
+      for (let s = 0; s < 300 && !sp; s++) for (let p = 6; p <= 20 && !sp; p++) {
+        if (EN.classAt(p) !== 'normal' || !EN.encOffer(fake('v9-enc-' + s, 2, p), KC)) continue;
+        const x = newR('v9-enc-' + s, { v9: 'all' }, KC); EN.jumpTo(x, KC, p);
+        for (const ch of EN.lineupPrep(x, KC)) EN.choose(x, KC, ch);   // 上場制那幾輪：先挑上場才能接切磋
+        if (EN.nextStep(x) === 'fight' && EN.encOffer(x, KC) && EN.choose(x, KC, { type: 'encOpen' }).ok && EN.choose(x, KC, { type: 'encAccept' }).ok) sp = x;
+      }
+      if (ok(!!sp, '找得到一位有切磋邀請的（v9 全開的一趟）')) {
+        const st = EN.encStart(sp, KC, {});
+        ok(!!st && !!st.duel && !('v9' in st.duel) && !EN.v9On(st.duel, 'duel.x') && J(sp.v9) === J(EN.v9Of(K9, 'all')), '切磋那一場：對決沒有 v9（照現在的規則）；run.v9 不動');
+      } } }
+
+  // ---- 沒有快照＝逐位元相同（整趟）：v9 關／總開關關／沒有 C.v9／規則全空 四種一樣；假規則開著＝只多 run.v9／duel.v9 ----
+  { let bad = 0, fights = 0, legalBad = 0, offV9 = 0, onBad = 0, onV9 = 0, onFights = 0, proV9 = 0;
+    for (let s = 0; s < (QUICK ? 3 : 8); s++) {
+      const o = Object.assign({ ace: TIERS[s % 3], relics: s % 2 ? ['stylus', 'cleaner'] : [] }, s % 4 === 3 ? { runNo: 1, prologue: true } : {}), pol = s % 2 ? 'novice' : 'thoughtful', sk = 'v9-same-' + s;
+      const a = playRun(sk, K9, Object.assign({ v9: false }, o), 12, pol), b = playRun(sk, K9O, o, 12, pol), c = playRun(sk, KN, o, 12, pol), e = playRun(sk, KE, Object.assign({ v9: 'all' }, o), 12, pol);
+      fights += a.fights; legalBad += a.bad + b.bad + c.bad + e.bad; offV9 += a.dv9 + b.dv9 + c.dv9 + e.dv9;
+      for (const x of [b, c, e]) if (x.h !== a.h || x.fights !== a.fights || J(x.r) !== J(a.r)) bad++;
+      if ('v9' in a.r) bad++;
+      const d = playRun(sk, K9, Object.assign({ v9: 'all' }, o), 12, pol, true);   // 假規則全開：沒有程式讀它，整趟只多 run.v9／duel.v9
+      onFights += d.fights; onV9 += d.dv9; proV9 += d.proV9; legalBad += d.bad;
+      if (d.h !== a.h || d.fights !== a.fights || noV9(d.r) !== J(a.r) || J(d.r.v9) !== J(EN.v9Of(K9, 'all'))) onBad++;
+    }
+    ok(bad === 0 && legalBad === 0 && offV9 === 0 && fights > 40, '全關的整趟（到第 12 位）：o.v9 false＝總開關關掉＝沒有 C.v9＝規則全空給 all，每場對決與 run 逐字相同、run／對決都沒有 v9 這個鍵', { bad, legalBad, offV9, fights });
+    ok(onBad === 0 && onV9 > 0 && proV9 === 0 && onFights === fights, '假規則全開的整趟：只多 run.v9／duel.v9（主線客人場每場都帶、序章那場不帶），其他逐字相同（底座的管線不改任何規則、不取亂數）', { onBad, onV9, proV9, onFights, fights });
+    // 出貨 content：沒給 o.v9 的一趟 vs 給 false 的一趟。底座這一步一條規則都沒有＝逐字相同（之後開了規則，這一條跟著 shipOn 自己跳過）
+    if (shipOn.length === 0) { const a = playRun('v9-ship', KS, { v9: false }, 8, 'thoughtful'), b = playRun('v9-ship', KS, {}, 8, 'thoughtful'), c = playRun('v9-ship', KS, { v9: 'all' }, 8, 'thoughtful');
+      ok(a.h === b.h && J(a.r) === J(b.r) && !('v9' in b.r) && b.dv9 === 0 && (shipAll.length > 0 || (c.h === a.h && J(c.r) === J(a.r))), '出貨 content（一條規則都沒開）：沒給 o.v9 的一趟＝全關的一趟，逐字相同；一條規則都沒有的時候 all 也一樣'); } }
+
+  // ---- 舊存檔（沒有 run.v9）：content 開著規則也照舊能玩＝v9 全關；讀檔整理不動 run.v9 ----
+  { const old = cl(newR('v9-save', { v9: false })), cur = newR('v9-save', { v9: false });
+    ok(!('v9' in old) && !EN.v9On(old, 'duel.x') && EN.v9Num(old, 'duel.n', -1) === -1, '舊存檔：沒有 run.v9＝每一條都是 false、數字拿預設值');
+    const fo = EN.startFight(old, K9, {}), fc = EN.startFight(cur, K9O, {});
+    ok(!!fo && !('v9' in fo.duel) && J(fo.duel) === J(fc.duel), '舊存檔用開著規則的 content 接著打：對決沒有 v9、跟總開關關掉時逐字相同（不半路換規則）');
+    let g = 0; while (!fo.duel.over && g++ < 12) EN.resolveTurn(fo.duel, EN.legalActions(fo.duel)[0], { debugOutcome: { kind: 'counter', toE: 99, toP: 0 } });
+    const fin = EN.finishFight(old, K9); ok(!!fin && !('v9' in old), '舊存檔打完一場：run 還是沒有 v9（不會半路補快照）');
+    const r = newR('v9-save', { v9: 'all' }), S0 = J(r.v9), w = cl(r);
+    EN.fixWaveC(w, K9, {}); if (EN.fixMarket) EN.fixMarket(w, K9); if (EN.fixLineup) EN.fixLineup(w, K9); if (EN.fixEnc) EN.fixEnc(w, K9); if (EN.fixGear2) EN.fixGear2(w, K9);
+    ok(J(w.v9) === S0, '讀檔整理（fixWaveC／fixMarket／fixLineup／fixEnc／fixGear2）不動 run.v9');
+    EN.startFight(w, K9, {}); const w2 = cl(w); EN.fixWaveC(w2, K9, {});
+    ok(J(w2.v9) === S0 && J(w2.duel.v9) === J({ duel: DUEL_ALL }), '對決進行中的存檔讀回來：run.v9、duel.v9 都在');
+    ok(EN.RUN_V === cl(r).v, '存檔版號不升（run.v＝RUN_V）'); }
+});
+
+// ============================================================================================================================
+// #67 v9 天賦：本命與「怎麼找」「隨身」兩排（dev/v9/SPEC.md 第 3 節；content C.v9.tal；施工筆記 dev/v9/build/NOTES-TAL.md）。這一批（甲）＝不碰對決的六格。
+//   出貨 content＝C0V9（C.v9.tal.rules 六條都開）。「關著」用 V9OFF 的拷貝；「板子是空的」＝開著但 newRun 沒給 o.board（或給的一格都不成立）。
+//   下一批（乙）加格：這一節的「六格」「板子的形狀」那幾條跟著加；黃金那幾條（關著逐位元相同、板子空的＝沒有樂歷的一趟）不用動。
+// ============================================================================================================================
+section('67 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白名單與範圍、talCfg 照開關、存檔整理（careerFix：關著一個鍵都不多、開著補 board、壞資料回預設、重複讀檔一樣）、舊七條退點（備用說情單獨算）、四條規矩（每排開一個、買了直接在用、換不用錢、全部重配免費、下一趟才算）、沒挑本命不作用、本命只能挑擁有過的箱、六格（本命、老闆幫你留、多看一張、盲選有底、預支、換一批）、履歷、板子空的＝沒有樂歷的一趟（黃金）、關著逐位元相同、進行中的那一趟不受改板子影響', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x));
+  const KS = Object.assign({}, C0V9, { cards: CARDS, bins: BINS }), KOFF = V9OFF(KS);
+  const KN = (() => { const x = Object.assign({}, KS); delete x.v9; return x; })();
+  const withTal = f => { const v9 = cl(KS.v9); f(v9.tal, v9); return Object.assign({}, KS, { v9 }); };
+  const T0 = KS.v9.tal, IX = EN.favIndex(KS), BINS13 = T0.bins.slice();
+  const xpAt = lv => EN.careerXpAt(KS, lv), car = (lv, o) => Object.assign({ key: 'k', xp: xpAt(lv), spent: {} }, o || {});
+  const R0 = { runNo: 2, ace: 'hall', prologue: false };
+  const newR = (sk, o, K) => EN.newRun(K || KS, Object.assign({ seedKey: sk }, R0, o || {}));
+  const bargain = (r, K) => { const bp = EN.bargainPolicy(r, K || KS); if (bp) EN.choose(r, K || KS, bp); return r; };
+  const noV9 = r => { const x = cl(r); delete x.v9; if (x.duel) delete x.duel.v9; return J(x); };
+  const jazz1 = IX.by.jazz[0], rock1 = IX.by.rock[0], apex1 = Object.keys(CARDS).find(id => CARDS[id] && CARDS[id].tier), aceH = KS.aces.hall;
+  // 照策略把一趟打到第 maxPos 位：回 {r, h（每場打完的對決 JSON 的雜湊；先拿掉 duel.v9）, fights, bad, snaps（每場打完之後的 run，拿掉 v9）}。hook(r, f)＝每場 finishFight 之前叫
+  const playRun = (sk, K, o, maxPos, pol, hook, after) => {
+    const r = EN.newRun(K, Object.assign({ seedKey: sk }, R0, o || {})), RG = lcg(EN.fnv1a32(sk)), mem = {};
+    let h = 1, fights = 0, bad = 0; const snaps = [];
+    for (let g = 0; g < 4000 && !r.over && r.pos <= maxPos; g++) {
+      if (EN.canBargainPick(r) && !r.pending) { EN.choose(r, K, EN.bargainPolicy(r, K)); continue; }
+      if (r.pending) { const st = EN.nextStep(r), x = EN.choose(r, K, st === 'level' || st === 'retry' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {})); if (!x || !x.ok) { bad++; break; } continue; }
+      for (const ch of EN.lineupPrep(r, K)) EN.choose(r, K, ch);
+      if (r.lineupDue && EN.runPolicy(r, K)) { EN.choose(r, K, EN.runPolicy(r, K)); continue; }
+      if (EN.canShop(r)) for (const ch of EN.shopPolicy(r, K, 'smart')) EN.choose(r, K, ch);
+      if (after) after(r);
+      const f = EN.startFight(r, K, {});
+      if (!f) { bad++; break; }
+      let k = 0; while (!f.duel.over && k++ < 20) { const a = EN.policies[pol](f.duel, RG, mem, K); if (!EN.isLegal(f.duel, a)) { bad++; break; } EN.resolveTurn(f.duel, a); }
+      const d = cl(f.duel); delete d.v9;
+      h = EN.fnv1a32(h + '|' + J(d)); fights++;
+      if (hook) hook(r, f);
+      EN.finishFight(r, K);
+      snaps.push(EN.fnv1a32(noV9(r)));
+    }
+    return { r, h, fights, bad, snaps };
+  };
+
+  // ---- 1 content 形狀與 check-content（v9Problems 的天賦那一塊）----
+  eq(Object.keys(T0), ['rules', 'bins', 'rows', 'nodes', 'ui'], 'C.v9.tal 的鍵＝rules／bins／rows／nodes／ui');
+  eq(Object.keys(T0.rules), ['fav', 'keep', 'peek', 'blind', 'cash', 'swap'], '規則＝一格一條（fav＋這一批的五格）');
+  ok(Object.values(T0.rules).every(v => v === true), '出貨：六條都開');
+  eq(T0.rows.map(R => [R.id, R.open, !!R.fav, R.nodes || null]), [['fav', 2, false, null], ['find', 2, true, ['keep', 'peek', 'blind']], ['kit', 3, false, ['cash', 'swap']]], '排：本命 Lv2、怎麼找 Lv2（要本命；三格）、隨身 Lv3（這一批兩格）');
+  eq([T0.nodes.keep, T0.nodes.peek, T0.nodes.blind, T0.nodes.cash, T0.nodes.swap], [{ cost: 1, n: 2, add: 4 }, { cost: 1, n: 1, pool: 'good' }, { cost: 1 }, { cost: 1, n: 1500 }, { cost: 1, n: 1 }], '格的數字（SPEC 3-2：每格 1 點；多擺 2 張、多 1 張〔從好貨那一級挑〕、$1,500、每輪一次）');
+  eq(BINS13, EN.V8_ASK_BINS, '可以當本命的箱＝13 個曲風箱');
+  eq(EN.TAL_NODES, ['keep', 'peek', 'blind', 'cash', 'swap'], 'engine TAL_NODES＝這一批有掛法的五格'); eq(EN.TAL_KEEP, ['plea'], 'TAL_KEEP＝備用說情'); eq(EN.TAL_PEEK_POOL, ['power', 'good', 'gold'], 'TAL_PEEK_POOL＝多看一張可以從哪幾級挑');
+  ok(C0V9.v9TalTag === '新', '新字的 tag：C.v9TalTag');
+  ok(v9Problems(C0V9, EN, { ship: true }).length === 0 && v9Problems(KS, EN, { ship: true }).length === 0, 'v9Problems（出貨）：過', v9Problems(KS, EN, { ship: true }));
+  ok(v9Problems(KOFF, EN, { ship: true }).length === 0, 'v9Problems：總開關關掉的拷貝也過');
+  { const bad = (f, o) => v9Problems(withTal(f), EN, o || { ship: true }).length;
+    const cases = [
+      [t => { t.rules.kit = true; }, '不認得的規則名（白名單＝fav＋nodes 的格）'], [t => { delete t.rules.peek; }, '少一格的規則（一格一條）'], [t => { t.rules.keep = 1; }, '規則不是布林'],
+      [t => { t.nodes.listen = { cost: 1 }; t.rules.listen = true; t.rows[2].nodes.push('listen'); t.ui.node.listen = t.ui.short.listen = t.ui.fx.listen = t.ui.sum.listen = '試'; }, '引擎沒有掛法的格（TAL_NODES）'],
+      [t => { t.rows[2].nodes.push('keep'); }, '一格出現在兩排'], [t => { t.rows[1].nodes = ['keep', 'peek']; }, '有一格沒放在任何一排'], [t => { t.rows.reverse(); }, '本命那一排沒排第一'],
+      [t => { t.rows.shift(); }, '要本命的排前面沒有本命那一排'], [t => { t.rows[1].nodes = []; }, '一排沒有格'], [t => { t.rows[2].id = 'find'; }, '排的 id 重複'], [t => { t.rows[0].nodes = ['keep']; }, '本命那一排不准有 nodes'],
+      [t => { t.rows[2].open = 1; }, 'open 小於 2'], [t => { t.nodes.cash.cost = 3; t.nodes.swap.cost = 3; }, '那一排開的時候買不起最便宜的格'], [t => { t.rows[1].fav = false; }, 'fav 只能是 true'],
+      [t => { t.nodes.keep.cost = 1.5; }, 'cost 不是整數'], [t => { t.nodes.keep.cost = -1; }, 'cost 是負的'], [t => { t.nodes.keep.n = 0; }, 'keep.n 太小'], [t => { t.nodes.keep.n = 6; }, 'keep.n 太大'], [t => { delete t.nodes.keep.add; }, 'keep 沒有 add'],
+      [t => { t.nodes.keep.add = 13; }, 'keep.add 太大'], [t => { t.nodes.peek.n = 4; }, 'peek.n 太大'], [t => { t.nodes.cash.n = 1550; }, 'cash.n 不是整百'], [t => { t.nodes.cash.n = 20000; }, 'cash.n 太大'], [t => { t.nodes.swap.n = 0; }, 'swap.n 太小'],
+      [t => { t.nodes.blind.n = 1; }, 'blind 不准有 n'], [t => { t.nodes.peek.p = 0.5; }, '格裡不認得的鍵'], [t => { t.nodes.peek.pool = 'apex'; }, 'peek.pool 不認得的級'], [t => { t.nodes.keep.pool = 'good'; }, '別格不准有 pool'], [t => { t.board = { fav: 'jazz' }; }, 'board 這個鍵留給引擎'], [t => { t.cost = { fav: 0 }; }, '不認得的鍵'],
+      [t => { t.bins.push('new'); }, '不是曲風箱'], [t => { t.bins.push('jazz'); }, '箱重複'], [t => { t.bins = []; }, 'bins 空的'], [t => { t.bins.push('nope'); }, '沒有這一箱'],
+      [t => { delete t.ui; }, '沒有 ui'], [t => { delete t.ui.node.keep; }, '少一格的名字'], [t => { delete t.ui.short.cash; }, '少一格的短效果'], [t => { delete t.ui.fx.fav; }, '少本命的整句'], [t => { delete t.ui.sum.swap; }, '少一格的摘要句'],
+      [t => { delete t.ui.row.kit; }, '少一排的小標'], [t => { t.ui.sumRow.find = '一直有'; }, '摘要那一行沒有 {line}'], [t => { t.ui.fx.keep = '櫃檯多擺 2 張。'; }, '數字寫死（沒用 {n}）'], [t => { t.ui.fx.blind = '有 {n} 包是本命。'; }, '沒有 n 的格用了 {n}'],
+      [t => { t.ui.sum.cash = '{bin}多帶 ${n}'; }, '不看本命的格用了 {bin}'], [t => { t.ui.buy = '買'; }, '買那顆鈕沒有 {n}'], [t => { t.ui.needFav = '先挑{bin}'; }, '不代入的句子有樣板'], [t => { t.nodes.swap.n = 2; }, '每輪不是一次、句子卻沒有 {n}'],
+      [t => { delete t.ui.swapBtn; }, '少換一批的鈕'], [t => { delete t.ui.mark; }, '少「本」字']];
+    for (const [f, why] of cases) ok(bad(f) > 0, 'v9Problems 擋：' + why);
+    ok(bad(t => { delete t.rows; delete t.nodes; delete t.bins; }) > 0 && bad(t => { delete t.rows; delete t.nodes; delete t.bins; }, {}) === 0, 'v9Problems：出貨的 content 有規則卻沒有板子＝擋；沒帶 ship（#66 的假規則）＝不檢查板子');
+    ok(bad(t => { t.rules.swap = false; t.rules.keep = false; }) === 0 && bad(t => { for (const k of Object.keys(t.rules)) t.rules[k] = false; }) === 0, 'v9Problems：關掉幾格、六條全關都過（設定留著）'); }
+
+  // ---- 2 talCfg：板子照開關（規則一格一條）----
+  { const K = EN.talCfg(KS);
+    eq(K.rows, [{ id: 'fav', open: 2, fav: false, nodes: [] }, { id: 'find', open: 2, fav: true, nodes: ['keep', 'peek', 'blind'] }, { id: 'kit', open: 3, fav: false, nodes: ['cash', 'swap'] }], 'talCfg（出貨）：三排');
+    eq(K.bins, BINS13, 'talCfg：13 箱'); ok(EN.talOn(KS) && !EN.talOn(KOFF) && EN.talCfg(KOFF) === null && EN.talCfg(KN) === null && EN.talCfg(null) === null && EN.talCfg({}) === null, 'talOn／talCfg：總開關關掉、沒有 C.v9＝沒有板子');
+    eq(EN.talCfg(withTal(t => { t.rules.peek = false; t.rules.swap = false; })).rows.map(R => R.nodes), [[], ['keep', 'blind'], ['cash']], '一格的規則關掉＝那一格不在板子上');
+    eq(EN.talCfg(withTal(t => { t.rules.cash = false; t.rules.swap = false; })).rows.map(R => R.id), ['fav', 'find'], '一排的格全關＝那一排不畫');
+    eq(EN.talCfg(withTal(t => { t.rules.fav = false; })).rows.map(R => R.id), ['kit'], '本命那一條關掉＝本命那一排與要本命的排都不畫，隨身照常');
+    ok(EN.talCfg(withTal(t => { for (const k of Object.keys(t.rules)) t.rules[k] = false; })) === null, '六條全關＝沒有板子（null）');
+    ok(EN.talCfg(withTal(t => { delete t.rows; })) === null && EN.talCfg(withTal(t => { t.rules = {}; })) === null, '沒有 rows／沒有規則＝null（#66 的假規則＝沒有板子）');
+    ok(EN.talCfg(withTal(t => { t.bins = ['new', 'nope']; })).rows[0].id === 'kit', '一個認得的箱都沒有＝本命那一排不成立'); }
+
+  // ---- 3 存檔：careerFix（關著一個鍵都不多；開著補 board、壞資料回預設、重複讀檔一樣；SAVE／RUN 版號不動）----
+  { const B0 = { fav: null, own: {}, on: {}, best: {} };
+    const c8 = car(9, { spent: { money: 3, pay: 3, rare: 1 }, prof: { hall: 300 }, drawn: [2, 3] });   // Lv9＝8 點：錢 3＋酬勞 3＋稀有 2＝花光
+    const off = EN.careerFix(KOFF, c8), none = EN.careerFix(KN, c8), on = EN.careerFix(KS, c8);
+    ok(!('board' in off) && J(off) === J(none), '關著：careerFix 不多 board 這個鍵（＝沒有 C.v9 的結果逐字相同）');
+    eq(off.spent, { money: 3, pay: 3, rare: 1 }, '關著：舊天賦照舊'); eq(EN.careerPoints(KOFF, off), { level: 9, total: 8, spent: 8, left: 0 }, '關著：點數帳照舊（四個鍵）');
+    eq(on.board, B0, '開著：補 board（預設值）'); eq(on.spent, { money: 3, pay: 3, rare: 1 }, '開著：舊七條的 spent 原樣留在存檔裡');
+    eq(Object.assign({}, on, { board: undefined }), Object.assign({}, off, { board: undefined }), '開著：除了 board 其他鍵跟關著一樣');
+    eq(EN.careerPoints(KS, on), { level: 9, total: 8, spent: 0, left: 8, board: 0, old: 8 }, '開著：點數全數退回（left＝關著的 left＋舊七條花的 8）');
+    eq(EN.careerFix(KS, on), on, '重複讀檔：結果一樣（不會重複退）'); eq(EN.careerFix(KS, EN.careerFix(KS, EN.careerFix(KS, c8))), on, '讀三次也一樣');
+    eq(EN.careerFix(KOFF, on).board, B0, '開著存過、之後關掉：board 照留不碰'); eq(EN.careerFix(KOFF, on).spent, { money: 3, pay: 3, rare: 1 }, '關掉之後舊天賦回來');
+    eq(EN.careerPoints(KOFF, EN.careerFix(KOFF, on)), { level: 9, total: 8, spent: 8, left: 0 }, '關掉之後點數帳回到原樣');
+    // 壞資料
+    const fix = b => EN.careerFix(KS, car(9, { board: b })).board;
+    for (const b of [null, 7, 'x', [], { fav: 7, own: [], on: 'x', best: null }]) eq(fix(b), B0, '壞形狀回預設：' + J(b));
+    eq(fix({ fav: 'jazz', own: { keep: true, nope: true, cash: 1, peek: 'yes', blind: false }, on: { find: 'keep', kit: 'cash', zz: 'keep' }, best: { jazz: 12, nope: 9, rock: -1, tw: 3.7, elec: '5' }, extra: 1 }),
+      { fav: 'jazz', own: { keep: true }, on: { find: 'keep' }, best: { jazz: 12, tw: 3 } }, '不認得的格丟掉、不是 true 的不算買了、開著沒買的清空、履歷只留認得的箱與正整數、多的鍵丟掉');
+    eq(fix({ fav: 'new', own: { keep: true, swap: true }, on: { find: 'swap', kit: 'keep' } }), { fav: null, own: { keep: true, swap: true }, on: {}, best: {} }, '本命指到不能當本命的箱清空；開的格不在那一排＝清空');
+    eq(fix({ fav: 'nope' }).fav, null, '本命指到不存在的箱清空');
+    // 點數不夠：板子整份退回（本命、履歷留著）
+    const full = { fav: 'jazz', own: { keep: true, peek: true, blind: true, cash: true, swap: true }, on: { find: 'peek', kit: 'swap' }, best: { jazz: 9 } };
+    eq(EN.careerFix(KS, car(6, { board: full })).board, full, 'Lv6＝5 點：五格都買得起'); eq(EN.careerFix(KS, car(5, { board: full })).board, { fav: 'jazz', own: {}, on: {}, best: { jazz: 9 } }, 'Lv5＝4 點：買不起五格＝板子整份退回，本命與履歷留著');
+    // 備用說情單獨算
+    const p21 = car(21, { spent: { plea: 1, money: 3, pay: 2 }, board: full });     // Lv21＝20 點：說情 15＋板子 5＝剛好
+    eq([EN.careerFix(KS, p21).spent, EN.careerFix(KS, p21).board, EN.careerPoints(KS, p21)], [{ plea: 1, money: 3, pay: 2 }, full, { level: 21, total: 20, spent: 20, left: 0, board: 5, old: 5 }], '舊存檔點過備用說情：讀進來還在（單獨算 15 點），板子另外算');
+    const p17 = EN.careerFix(KS, car(17, { spent: { plea: 1, money: 3 }, board: full }));
+    eq([p17.spent, p17.board], [{ plea: 1, money: 3 }, { fav: 'jazz', own: {}, on: {}, best: { jazz: 9 } }], 'Lv17＝16 點：備用說情付得起就留著，板子付不起剩下的＝板子退回');
+    const p10 = EN.careerFix(KS, car(10, { spent: { plea: 1, atk: 1 }, board: full }));
+    eq([p10.spent, p10.board], [{ atk: 1 }, full], 'Lv10＝9 點：備用說情自己就付不起＝只退它；板子 5 點照留');
+    eq(EN.talentArgs(KS, EN.careerFix(KS, car(21, { spent: { plea: 1, atk: 2, money: 3 } }))).talent, { plea: 1 }, 'talentArgs（開著）：舊七條不給、備用說情照給');
+    eq(EN.talentArgs(KOFF, car(21, { spent: { plea: 1, money: 3 } })).talent, { plea: 1, money: 3 }, 'talentArgs（關著）：照舊');
+    ok(EN.RUN_V === newR('tal-v', { board: { fav: 'jazz', find: 'keep', kit: 'cash' } }).v, '存檔編號不升（run.v＝RUN_V）'); }
+
+  // ---- 4 四條規矩：買、換、重配、等級、沒挑本命、擁有 ----
+  { const own = [jazz1], B = c => c.board, P = c => EN.careerPoints(KS, c);
+    eq([EN.boardBuy(KOFF, car(9), 'keep').error, EN.boardUse(KOFF, car(9), 'find', 'keep').error, EN.boardFav(KOFF, car(9), 'jazz', own).error, EN.boardArgs(KOFF, car(9), own), EN.boardView(KOFF, car(9), own)], ['off', 'off', 'off', null, null], '關著：板子的每一個入口都回 off／null');
+    eq([EN.boardFav(KS, car(1), 'jazz', own).error, EN.boardBuy(KS, car(1, { board: { fav: 'jazz' } }), 'keep').error, EN.boardBuy(KS, car(2, { board: { fav: 'jazz' } }), 'cash').error], ['locked', 'locked', 'locked'], '等級：Lv1 不能挑本命、不能買；隨身那一排 Lv3 才開');
+    eq(EN.boardBuy(KS, car(2), 'keep').error, 'fav', '沒挑本命：要本命的排不能買（先挑本命）'); eq(EN.boardBuy(KS, car(3), 'cash').ok, true, '沒挑本命：隨身那一排照常可以買');
+    eq([EN.boardBuy(KS, car(3), 'nope').error, EN.boardBuy(KS, car(3), 'fav').error, EN.boardBuy(KS, car(3), 'atk').error], ['locked', 'locked', 'locked'], '沒有這一格＝locked');
+    // 本命只能挑擁有過的箱
+    eq([EN.boardFav(KS, car(2), 'rock', own).error, EN.boardFav(KS, car(2), 'jazz', [apex1, aceH, 'nope']).error, EN.boardFav(KS, car(2), 'new', own).error, EN.boardFav(KS, car(2), 'nope', own).error], ['notOwned', 'notOwned', 'badBin', 'badBin'], '本命：那一箱一張都沒擁有＝不能挑（王牌、頂點卡不算）；不是曲風箱＝badBin');
+    for (const o of [own, new Set(own), id => id === jazz1, { [jazz1]: { own: true } }, { [jazz1]: 1 }]) ok(EN.boardFav(KS, car(2), 'jazz', o).ok === true, '本命：擁有的清單可以是陣列／Set／函式／{id: 值}');
+    ok(EN.boardFav(KS, car(2), 'rock').ok === true, '沒給 owned 也沒有 setCtx（sim、單元測試）＝不檢查擁有');
+    EN.setCtx({ owned: id => id === rock1 });
+    eq([EN.boardFav(KS, car(2), 'rock').ok, EN.boardFav(KS, car(2), 'jazz').error, EN.boardFav(KS, car(2), 'jazz', own).ok], [true, 'notOwned', true], '沒給 owned＝用畫面 setCtx 給的；有給＝照給的');
+    EN.setCtx(null);
+    let c = car(2); const c0 = J(c);
+    c = EN.boardFav(KS, c, 'jazz', own).career; ok(J(car(2)) === c0 && B(c).fav === 'jazz' && P(c).left === 1, '挑本命不花點；不改傳進來的 career');
+    let r = EN.boardBuy(KS, c, 'keep'); c = r.career;
+    eq([r.ok, B(c), P(c).left, P(c).board], [true, { fav: 'jazz', own: { keep: true }, on: { find: 'keep' }, best: {} }, 0, 1], '買一格：1 點、買了直接在用');
+    eq([EN.boardBuy(KS, c, 'peek').error, EN.boardBuy(KS, c, 'keep').error], ['points', 'owned'], '點數不夠＝points；買過了＝owned');
+    c = Object.assign({}, c, { xp: xpAt(4) });                         // Lv4＝3 點
+    c = EN.boardBuy(KS, c, 'peek').career; eq([B(c).own, B(c).on, P(c).left], [{ keep: true, peek: true }, { find: 'peek' }, 1], '同一排買第二格：兩格都是我的、在用的換成剛買的（每排只開一個）');
+    r = EN.boardUse(KS, c, 'find', 'keep'); eq([r.ok, B(r.career).on, P(r.career).left, B(r.career).own], [true, { find: 'keep' }, 1, { keep: true, peek: true }], '換哪一個不用錢');
+    eq([EN.boardUse(KS, c, 'find', 'blind').error, EN.boardUse(KS, c, 'kit', 'keep').error, EN.boardUse(KS, c, 'fav', 'keep').error, EN.boardUse(KS, c, 'nope', 'keep').error], ['none', 'locked', 'locked', 'locked'], '還沒買的不能用；格不在那一排、沒有那一排＝locked');
+    eq(B(EN.boardUse(KS, c, 'find', null).career).on, {}, '這一排先不開（null）');
+    c = EN.boardBuy(KS, c, 'swap').career; eq([B(c).on, P(c).left], [{ find: 'peek', kit: 'swap' }, 0], '另一排也買一格：兩排各開一個');
+    eq(EN.boardArgs(KS, c, own), { fav: 'jazz', find: 'peek', kit: 'swap' }, 'boardArgs：下一趟開局帶的板子（每排一格）'); eq(EN.talentArgs(KS, c, { owned: own }).board, { fav: 'jazz', find: 'peek', kit: 'swap' }, 'talentArgs 多回 board');
+    ok(!('talent' in EN.talentArgs(KS, c, { owned: own })) && !('board' in EN.talentArgs(KOFF, c)), 'talentArgs：開著沒有舊天賦；關著沒有 board');
+    eq(EN.talentArgs(KS, Object.assign({}, c, { off: true }), { owned: own }), {}, '關樂歷的一趟＝{}（板子也不帶）');
+    // 這一趟要給 newRun 的 o.v9（網址 ?v9=…）：快照不會有板子＝照改版前的規則（舊七條照給、不給 board）；會有板子＝照板子
+    { const cc = EN.careerFix(KS, car(21, { spent: { plea: 1, atk: 2, money: 3 }, board: { fav: 'jazz', own: { keep: true }, on: { find: 'keep' } } })), A0 = EN.talentArgs(KS, cc);
+      eq([A0.talent, A0.board], [{ plea: 1 }, { fav: 'jazz', find: 'keep' }], 'talentArgs（沒給 opt.v9）：照 content＝板子');
+      const old = EN.talentArgs(KOFF, cc), bad = [];
+      for (const v of [false, '0', 'duel', ['duel'], 'tal.keep']) { const A = EN.talentArgs(KS, cc, { v9: v }); if (J(A) !== J(old) || 'board' in A || J(A.talent) !== J({ atk: 2, plea: 1, money: 3 })) bad.push([v, A]); }
+      for (const v of [null, undefined, 'all', 'tal', ['tal.fav', 'tal.keep'], 'duel,tal']) { const A = EN.talentArgs(KS, cc, { v9: v }); if (J(A) !== J(A0)) bad.push([v, A]); }
+      ok(!bad.length, 'talentArgs opt.v9：?v9=0／只開 duel／天賦那一塊一排都不成立＝舊七條照給、不給 board；all／tal／列了本命的清單／沒給＝板子', bad);
+      eq(EN.talentArgs(KOFF, cc, { v9: 'all' }), old, 'content 的板子關著：opt.v9 怎麼給都是舊七條');
+      const r0 = newR('tal-v9q', Object.assign({ v9: false }, EN.talentArgs(KS, cc, { v9: false }))), r1 = newR('tal-v9q', EN.talentArgs(KOFF, cc), KOFF);
+      ok(!('v9' in r0) && J(r0) === J(r1) && r0.talent.atk === 2, '?v9=0 的一趟（talentArgs 帶 v9:false）＝content 關著的一趟逐位元相同（舊七條在身上）'); }
+    eq(EN.boardArgs(KS, c, [rock1]), { kit: 'swap' }, '開局時再檢查擁有：本命那一箱現在一張都沒擁有＝本命與要本命的排都不帶，隨身照帶');
+    eq(EN.boardArgs(KS, Object.assign({}, c, { xp: xpAt(2) }), own), null, '點數是負的（等級掉了）＝整份不帶');
+    eq(EN.boardArgs(KS, EN.boardFav(KS, c, null).career, own), { kit: 'swap' }, '沒挑本命：「怎麼找」不作用（買了也不帶），隨身照常');
+    eq(EN.boardArgs(KS, car(4, { board: { fav: 'jazz' } }), own), { fav: 'jazz' }, '只挑本命、一格都沒買＝只帶本命'); ok(EN.boardArgs(KS, car(4), own) === null && !('board' in EN.talentArgs(KS, car(4), { owned: own })), '板子是空的＝不帶（talentArgs 不多 board 這個鍵）');
+    // 全部重配免費；舊天賦買賣
+    const cp = Object.assign({}, c, { xp: xpAt(25), spent: { plea: 1, atk: 2 }, board: Object.assign({}, B(c), { best: { jazz: 14 } }) });
+    r = EN.careerRespec(KS, cp); eq([r.ok, r.career.spent, B(r.career), P(r.career).left], [true, { atk: 2 }, { fav: 'jazz', own: {}, on: {}, best: { jazz: 14 } }, 24], '全部重配（免費）：板子上買的格與備用說情退回；本命、履歷、舊七條的 spent 留著');
+    eq(EN.careerRespec(KOFF, cp).career.spent, {}, '關著：全部重配照舊（spent 清空）'); ok(J(EN.careerRespec(KOFF, cp).career.board) === J(cp.board), '關著：全部重配不碰 board');
+    eq([EN.talentBuy(KS, cp, 'atk').error, EN.talentBuy(KS, cp, 'money').error, EN.talentSell(KS, cp, 'atk').error, EN.talentBuy(KOFF, car(9), 'money').ok], ['locked', 'locked', 'locked', true], '開著：舊七條不能買也不能退（locked）；關著照舊');
+    const pb = EN.talentBuy(KS, car(21, { board: B(c) }), 'plea'); eq([pb.ok, pb.career.spent, P(pb.career).left, EN.talentSell(KS, pb.career, 'plea').career.spent], [true, { plea: 1 }, 2, {}], '備用說情原樣留著：Lv20 起 15 點，可以買可以退（跟板子共用點數）');
+    eq(EN.talentBuy(KS, car(19), 'plea').error, 'locked', '備用說情：Lv20 才開');
+    // boardView：畫面要畫的全部
+    const V = EN.boardView(KS, c, own);
+    eq([V.level, V.points.left, V.refund, V.fav, V.favOk, V.rows.map(R => R.id)], [4, 0, 0, 'jazz', true, ['fav', 'find', 'kit']], 'boardView：等級、點數、本命、三排');
+    eq(V.rows[0].bins.filter(b => b.can).map(b => b.id), ['jazz'], 'boardView：只有擁有過的箱可以挑'); eq([V.rows[0].bins.length, V.rows[0].bins[0].own, V.rows[0].bins[0].on, V.rows[0].bins[0].n, V.rows[0].bins[2].own], [13, 1, true, IX.by.jazz.length, 0], 'boardView：每一箱擁有幾張、幾張唱片');
+    ok(V.rows[0].bins.every(b => b.mix.c + b.mix.o + b.mix.h === b.n && b.zh === BINS[b.id].zh), 'boardView：每一箱三色各幾張（最高那一色）、中文名字');
+    eq(V.rows[1].nodes.map(N => [N.id, N.cost, N.n === undefined ? null : N.n, N.own, N.on, N.can, N.why]), [['keep', 1, 2, true, false, 'use', null], ['peek', 1, 1, true, true, null, null], ['blind', 1, null, false, false, null, 'points']], 'boardView：每一格的狀態與原因（買了沒、在用、可以買／改用、為什麼不能買）');
+    eq([V.rows[1].active, V.rows[1].on, V.rows[2].active, V.rows[2].on, V.next], [true, 'peek', true, 'swap', { fav: 'jazz', find: 'peek', kit: 'swap' }], 'boardView：每一排在用哪一格、下一趟會帶什麼');
+    eq(V.lines, ['本命＝爵士', '一直有：戰利品多 1 張爵士唱片', '隨身：每輪一次，櫃檯配件換一批'], 'boardView：「下一趟」摘要每排一行');
+    const V2 = EN.boardView(KS, car(2), own);
+    eq([V2.rows[0].why, V2.rows[1].why, V2.rows[1].nodes.map(N => N.why), V2.rows[2].why, V2.rows[2].nodes.map(N => [N.can, N.why]), V2.lines], ['none', 'fav', ['fav', 'fav', 'fav'], 'lv', [[null, 'lv'], [null, 'lv']], ['本命：還沒挑', '怎麼找：先挑本命', '隨身：沒開']], 'boardView（Lv2、還沒挑本命）：怎麼找寫「先挑本命」、隨身等級沒到');
+    eq(EN.boardView(KS, car(1), own).rows.map(R => R.open), [false, false, false], 'boardView（Lv1）：三排都還沒開');
+    eq([EN.boardView(KS, car(9, { spent: { money: 3, pay: 3, rare: 1 } }), own).refund, EN.boardView(KS, car(21, { spent: { plea: 1 } }), own).plea, EN.boardView(KS, car(21), own).plea], [8, { own: true, cost: 15, open: true, lv: 20, can: null }, { own: false, cost: 15, open: true, lv: 20, can: 'buy' }], 'boardView：舊七條退回來幾點、備用說情那一格');
+    eq(EN.boardView(KS, car(9, { board: { fav: 'jazz', own: { keep: true, cash: true }, on: { find: 'keep', kit: 'cash' }, best: { jazz: 12, tw: 7 } } }), own).lines, ['本命＝爵士', '一直有：櫃檯爵士箱多擺 2 張', '隨身：開局多帶 $1,500'], '摘要句：老闆幫你留、預支（錢有千分位）');
+    eq(EN.boardView(KS, car(9, { board: { fav: 'jazz', own: { blind: true }, on: { find: 'blind' }, best: { jazz: 12, tw: 7 } } }), own).best, [{ bin: 'jazz', zh: '爵士', n: 12 }, { bin: 'tw', zh: '台灣', n: 7 }], 'boardView：履歷（打過的本命箱，照箱子的順序）');
+    eq(EN.boardLines(KS, { fav: 'hiphop', find: 'blind' }), ['本命＝嘻哈 R&B', '一直有：盲選一定有一包嘻哈 R&B', '隨身：沒開'], 'boardLines：盲選有底');
+    ok(EN.boardSum(KOFF, { fav: 'jazz' }).length === 0 && EN.boardLines(KOFF, { fav: 'jazz' }).length === 0, '關著：摘要是空的'); }
+
+  // ---- 5 開局：o.board 拍進快照；空的不寫；這一趟照開局拍的快照 ----
+  { const full = { fav: 'jazz', find: 'keep', kit: 'cash' }, r = newR('tal-a', { board: full }), z = newR('tal-a');
+    eq(r.v9.tal.board, full, 'newRun：板子拍進 run.v9.tal.board'); eq([EN.talBoard(r), EN.favBin(r), EN.talHas(r, 'keep'), EN.talHas(r, 'cash'), EN.talHas(r, 'peek'), EN.talHas(r, 'fav'), EN.talHas(r, 'nope')], [full, 'jazz', true, true, false, false, false], 'talBoard／favBin／talHas');
+    ok(!('board' in z.v9.tal) && EN.talBoard(z) === null && EN.favBin(z) === null && !EN.talHas(z, 'keep') && !EN.favHit(z, KS, jazz1) && J(z.v9) === J(EN.v9Of(KS)), '沒給 o.board：run.v9＝純快照、沒有 board 這個鍵');
+    for (const b of [{}, null, 7, 'jazz', [], { fav: 'nope' }, { fav: 'new' }, { find: 'keep' }, { find: 'peek', kit: 'nope' }, { fav: 7, find: 'cash', kit: 'keep' }, { play: 'chain', sign: 'hard' }])
+      ok(J(newR('tal-a', { board: b })) === J(z), '一格都不成立的板子＝跟沒給一樣（run 逐字相同）：' + J(b));
+    eq([newR('tal-a', { board: { find: 'keep', kit: 'cash' } }).v9.tal.board, newR('tal-a', { board: { fav: 'rock', find: 'swap', kit: 'keep' } }).v9.tal.board, newR('tal-a', { board: { fav: 'tw', find: 'blind', kit: 'swap', zz: 'x' } }).v9.tal.board],
+      [{ kit: 'cash' }, { fav: 'rock' }, { fav: 'tw', find: 'blind', kit: 'swap' }], 'newRun 照快照驗：沒有本命＝要本命的排不算；格不在那一排不算；不認得的排丟掉');
+    eq([newR('tal-a', { board: full, v9: 'tal.cash' }).v9.tal.board, newR('tal-a', { board: full, v9: 'tal.fav,tal.keep' }).v9.tal.board, newR('tal-a', { board: full, v9: 'tal.keep' }).v9], [{ kit: 'cash' }, { fav: 'jazz', find: 'keep' }, EN.v9Of(KS, 'tal.keep')], '這一趟只開幾條規則（o.v9 清單）：沒開的格不帶；本命那一條沒開＝要本命的格也不帶');
+    ok(!('v9' in newR('tal-a', { board: full, v9: false })) && J(newR('tal-a', { board: full, v9: false })) === J(newR('tal-a', { v9: false })) && J(newR('tal-a', { board: full }, KOFF)) === J(newR('tal-a', {}, KOFF)), '關著（o.v9 false／總開關關掉）：給了 o.board 也沒有用，run 逐字相同');
+    // 預支
+    eq([r.money - z.money, newR('tal-a', { board: { kit: 'cash' } }).money - z.money, newR('tal-a', { board: { kit: 'swap' } }).money - z.money], [1500, 1500, 0], '預支：開局多帶 $1,500（不看本命）');
+    { const a = cl(newR('tal-a', { board: { kit: 'cash' } })), b = cl(z); a.money -= 1500; ok(noV9(a) === noV9(b), '預支：只多錢，其他逐字相同（架上、特價箱、配件、亂數都沒動）'); }
+    eq(newR('tal-a', { board: { kit: 'cash' } }, withTal(t => { t.nodes.cash.n = 800; })).money - z.money, 800, '預支的數字照設定');
+    // 本命唱片
+    ok(EN.favHit(r, KS, jazz1) && !EN.favHit(r, KS, rock1) && !EN.favHit(r, KS, apex1) && !EN.favHit(r, KS, aceH) && !EN.favHit(r, KS, 'nope') && !EN.favHit(r, KS, null), 'favHit：本命箱的唱片才是；別箱、頂點卡、王牌、查不到的都不是');
+    ok(IX.by.jazz.every(id => EN.favHit(r, KS, id)) && Object.keys(IX.of).every(id => !CARDS[id].tier && !Object.values(KS.aces).includes(id)) && Object.keys(CARDS).filter(id => CARDS[id].tier).every(id => EN.favBinOf(KS, id) === null), 'favIndex：頂點卡與王牌不屬於任何箱');
+    ok(BINS13.every(b => (IX.by[b] || []).length >= 40 && BINS[b].all.every(id => IX.of[id] === b) && BINS[b].pool.every(id => IX.of[id] === b)), '13 箱：每一箱的進貨來源（pool／all）都是那一箱的本命唱片');
+    eq(BINS13.map(b => IX.by[b].length), [1008, 267, 1005, 680, 360, 369, 46, 285, 255, 282, 159, 105, 105], '13 箱各幾張（T2 2-2 的表）');
+    // 這一趟照開局拍的快照：之後改存檔、改 content 都不影響
+    { const K2 = withTal(t => { t.nodes.keep.n = 4; t.rules.keep = false; }), w = cl(r);
+      EN.shelve(w, K2); eq(w.shop.bins.jazz.length, 5, '進行中的那一趟：content 之後改了數字／關了那一格，這一趟照開局的快照（多擺 2 張）');
+      let c = EN.boardFav(KS, car(9), 'jazz').career; c = EN.boardBuy(KS, c, 'keep').career; c = EN.boardBuy(KS, c, 'cash').career;
+      const run = newR('tal-b', EN.talentArgs(KS, c)), S0 = J(run);
+      c = EN.boardBuy(KS, c, 'peek').career; c = EN.boardUse(KS, c, 'kit', null).career; c = EN.boardFav(KS, c, 'rock').career; c = EN.careerRespec(KS, c).career;
+      ok(J(run) === S0 && J(run.v9.tal.board) === J({ fav: 'jazz', find: 'keep', kit: 'cash' }) && J(EN.talentArgs(KS, c).board) === J({ fav: 'rock' }), '進行中的那一趟不受改板子影響（買、換、換本命、全部重配都只改存檔；下一趟開局才算）');
+      eq(newR('tal-b', EN.talentArgs(KS, c)).v9.tal.board, { fav: 'rock' }, '下一趟開局：照改過的板子（全部重配之後只剩本命）');
+      eq(EN.boardRun(run, KS), { board: { fav: 'jazz', find: 'keep', kit: 'cash' }, sum: EN.boardSum(KS, { fav: 'jazz', find: 'keep', kit: 'cash' }), lines: ['本命＝爵士', '一直有：櫃檯爵士箱多擺 2 張', '隨身：開局多帶 $1,500'] }, 'boardRun：這一趟我帶了什麼');
+      ok(EN.boardRun(z, KS) === null && EN.boardRun(newR('tal-b', { v9: false }), KS) === null, 'boardRun：這一趟沒帶板子＝null'); }
+    // 進行到一半的舊的一趟（沒有 run.v9、舊天賦已經加在身上）：照它開局時的規則打完
+    { const old = newR('tal-old', { v9: false, talent: { atk: 2, money: 1, plea: 1 } }), ref = newR('tal-old', { talent: { atk: 2, money: 1, plea: 1 } }, KOFF);
+      ok(J(old) === J(ref) && old.atk === 2 && old.plea === 1 && old.money === z.money + 500 && !('v9' in old), '舊的一趟：舊天賦開局時已經加在身上（不回收也不補發）、沒有快照');
+      ok(!EN.favHit(old, KS, jazz1) && !EN.talHas(old, 'swap') && EN.swapInfo(old, KS).has === false && EN.choose(bargain(old), KS, { type: 'relicSwap' }).error === 'off', '舊的一趟：板子的每一個掛法都不作用'); } }
+
+  // ---- 6 老闆幫你留（drawLot／shelve）----
+  { let n = 0, bad = 0, colorBad = 0, sameOther = 0, shelfBad = 0, short = 0; const info = [];
+    const SH = k => (k === 'feature' ? KS.lot.featureShow : KS.lot.show), BG = new Set([].concat(KS.bargain.pool || [], KS.bargain.retired || []));
+    for (const bin of BINS13) for (let s = 0; s < (QUICK ? 2 : 6); s++) {
+      const sk = 'tal-keep' + s, z = newR(sk), r = newR(sk, { board: { fav: bin, find: 'keep' } });
+      for (let round = 1; round <= 3; round++) {
+        if (round > 1) for (const x of [z, r]) { x.round = round; x.pos = (round - 1) * 5 + 1; EN.restock(x, KS); }
+        const LZ = z.shop.lot, LR = r.shop.lot, keep = LR.keep || [];
+        n++;
+        if (Object.keys(LZ.bins).some(k => k !== bin && J(LZ.bins[k]) !== J(LR.bins[k])) || J(LZ.want) !== J(LR.want) || J(z.shop.bargain) !== J(r.shop.bargain) || J(z.shop.relics) !== J(r.shop.relics)) sameOther++;
+        if (J(LR.bins[bin]) !== J(keep.concat(LZ.bins[bin]))) bad++;
+        if (keep.length !== 4) { short++; info.push([bin, round, keep.length]); }
+        const all = [].concat(...Object.values(LZ.bins));
+        if (keep.some(id => all.includes(id) || r.bag.includes(id) || !EN.favHit(r, KS, id) || !KS.cards[id] || !EN.SHELF_RARITY.includes(EN.rarity(KS.cards[id]))) || new Set(keep).size !== keep.length) bad++;
+        // 先補缺的顏色：這一輪那一箱原本沒有的顏色，那一箱的來源裡還有就一定補到
+        const have = new Set(LZ.bins[bin].map(id => EN.topAttr(KS.cards[id]))), src = (round === 1 ? BINS[bin].pool.concat(BINS[bin].all) : BINS[bin].all).filter(id => !all.includes(id) && !r.bag.includes(id) && EN.favHit(r, KS, id) && EN.SHELF_RARITY.includes(EN.rarity(KS.cards[id])) && !BG.has(id));
+        for (const a of ['c', 'o', 'h']) if (!have.has(a) && src.some(id => EN.topAttr(KS.cards[id]) === a) && !keep.some(id => EN.topAttr(KS.cards[id]) === a)) colorBad++;
+        for (const k of Object.keys(r.shop.bins)) { const want = SH(k) + (k === bin ? 2 : 0); if (r.shop.bins[k].length !== Math.min(want, LR.bins[k].filter(id => !r.bag.includes(id)).length) || (k !== bin && J(r.shop.bins[k]) !== J(z.shop.bins[k]))) shelfBad++; }
+        if (J(r.shop.bins[bin].slice(0, 4)) !== J(keep)) shelfBad++;
+      }
+    }
+    ok(bad === 0 && n >= 13 * 2 * 3, '老闆幫你留：本命箱那一檔＝多留的 4 張排最前面＋原本那幾張（原本的一張都沒變）；多留的是本命唱片、不重複、不在這一檔與包包裡、稀有度合規', { bad, n });
+    ok(sameOther === 0, '老闆幫你留：別的箱抽到哪幾張、想要清單、特價箱、配件都跟沒帶這一格逐字相同（配額與 #lot#／#shop# 亂數沒動）', sameOther);
+    ok(short === 0, '老闆幫你留：13 箱每一輪都留得到 4 張（第 1 輪策展池不夠就從那一箱的全卡池接著留）', info.slice(0, 5));
+    ok(colorBad === 0, '老闆幫你留：先補這一輪那一箱缺的顏色（那一箱的來源裡還有那個顏色就一定補到；第 1 輪策展池沒有就從全卡池找）', colorBad);
+    ok(shelfBad === 0, '老闆幫你留：櫃檯上本命箱每位客人多擺 2 張（3 張變 5 張；多留的那 4 張下一位就上架），別的箱照舊', shelfBad);
+    eq(EN.lotQuota(KS), EN.lotQuota(KOFF), 'lotQuota 沒動（配額表合計 100）'); eq(Object.values(EN.lotQuota(KS)).reduce((a, b) => a + b, 0), 100, '配額合計 100');
+    { const r = newR('tal-keep-x', { board: { fav: 'jazz', find: 'keep' } }), seen = [];
+      for (let g = 0; g < 5; g++) { seen.push(r.shop.bins.jazz.slice()); r.pos++; EN.shelve(r, KS); }
+      ok(seen.every(x => x.length === 5) && new Set([].concat(...seen.slice(0, 2))).size === 10, '老闆幫你留：每一位都擺 5 張，前兩位的 10 張都不一樣（那一檔 13 張輪流）', seen.map(x => x.length));
+      const K3 = withTal(t => { t.nodes.keep.n = 1; t.nodes.keep.add = 2; }), r3 = newR('tal-keep-x', { board: { fav: 'jazz', find: 'keep' } }, K3);
+      eq([r3.shop.lot.keep.length, r3.shop.bins.jazz.length], [2, 4], '老闆幫你留：張數照設定（add 2、n 1）');
+      const r4 = newR('tal-keep-x', { board: { fav: 'jazz', find: 'peek' } }); ok(!('keep' in r4.shop.lot) && r4.shop.bins.jazz.length === 3, '沒帶這一格（帶的是別格）＝這一檔照舊、lot 不多鍵');
+      const w = cl(r); EN.fixLot(w, KS); ok(J(w.shop.lot) === J(r.shop.lot), '讀檔整理（fixLot）不動好的檔'); } }
+
+  // ---- 7 多看一張（favLoot；lootRow 本身不動）----
+  { let rows = 0, withFav = 0, bad = 0, rowBad = 0, took = 0; const info = [];
+    for (const [bin, sk] of [['jazz', 'tal-peek1'], ['rock', 'tal-peek2'], ['citypop', 'tal-peek3'], ['tw', 'tal-peek4']].slice(0, QUICK ? 2 : 4)) {
+      const P = playRun(sk, KS, { board: { fav: bin, find: 'peek' } }, 14, 'thoughtful', (r, f) => {
+        const w = cl(r), z = cl(r); delete z.v9.tal.board;              // 同一個狀態、拿掉板子＝沒帶這一格
+        EN.finishFight(w, KS); EN.finishFight(z, KS);
+        const pw = w.pending, pz = z.pending;
+        if (!pw || pw.type !== 'reward' || pw.kind !== 'loot') { if (pw && pw.fav) bad++; return; }
+        rows++;
+        const fav = pw.fav || [];
+        if (fav.length) withFav++;
+        if (fav.length > 1 || J(pw.cards) !== J(pz.cards.concat(fav)) || J(pw.src) !== J(pz.src.concat(fav.map(() => 'fav'))) || J(pw.gold) !== J(pz.gold) || J(pw.packet) !== J(pz.packet) || w.money !== z.money) { rowBad++; info.push([r.pos, pw.cards, pz.cards]); }
+        if (fav.some(id => !EN.favHit(r, KS, id) || r.bag.includes(id) || pz.cards.includes(id) || KS.cards[id].tier) || ('fav' in pz)) bad++;
+        if (fav.length && pw.cards[pw.cards.length - 1] !== fav[0]) bad++;
+        if (fav.length) { const t = EN.choose(w, KS, { type: 'take', cardId: fav[0] }); if (!t.ok || !w.bag.includes(fav[0]) || w.stats.tal.favLootTake !== (r.stats.tal ? r.stats.tal.favLootTake : 0) + 1) bad++; else took++; }
+      });
+      if (P.bad) bad++;
+      const T = P.r.stats.tal || {}, S = P.r.stats.c.src;
+      if (!(T.lootRows > 0) || T.favLoot !== (S.fav || 0) || T.favLootTake > T.favLoot) bad++;
+    }
+    ok(rows >= 16 && withFav >= rows * 0.8 && bad === 0, '多看一張：打贏一般／菁英客人多 1 張本命唱片（排最後面、來源 fav、不在包包、不重複）；拿了進包包；藏家的寶箱不多', { rows, withFav, bad, took });
+    ok(rowBad === 0, '多看一張：原本那一列（哪幾張、金邊、紅包、錢）跟沒帶這一格逐字相同，只多最後那一張', info.slice(0, 2));
+    // 那一級沒有本命唱片＝不多、形狀照舊
+    { const KH = Object.assign({}, KS, { waveC: Object.assign({}, KS.waveC, { pools: Object.assign({}, KS.waveC.pools, { powerMin: 19, powerCap: 19, goodMin: 19, goodCap: 19, goldMin: 19, goldCap: 19 }) }) });
+      const r = newR('tal-peek-x', { board: { fav: 'jazz', find: 'peek' } }, KH), row = { cards: ['a', 'b'], src: ['played', 'fill'], gold: [], packet: null };
+      const out = EN.favLoot(r, KH, row, 3), top = Math.max(...IX.by.jazz.filter(id => !r.bag.includes(id)).map(id => KS.cards[id].c + KS.cards[id].o + KS.cards[id].h));
+      ok(out === row && row.fav && row.fav.length === 1 && EN.favHit(r, KH, row.fav[0]) && KS.cards[row.fav[0]].c + KS.cards[row.fav[0]].o + KS.cards[row.fav[0]].h === top && top < 19, '多看一張：那一級沒有本命唱片＝往下一級找（挑那一箱還能出的最高那一級）', [row.fav, top]);
+      const e = newR('tal-peek-x', { board: { fav: 'citypop', find: 'peek' } }), rowE = { cards: ['a', 'b'], src: ['played', 'fill'], gold: [], packet: null }; e.bag = e.bag.concat(IX.by.citypop);
+      ok(EN.favLoot(e, KS, rowE, 3) === rowE && J(rowE) === J({ cards: ['a', 'b'], src: ['played', 'fill'], gold: [], packet: null }) && e.stats.tal.lootRows === 1 && e.stats.tal.favLoot === 0, '多看一張：那一箱一張都挑不到（全在包包裡）＝不多（列的形狀照舊、不多 fav 這個鍵）');
+      const e2 = newR('tal-peek-x', { board: { fav: 'citypop', find: 'peek' } }), seen = [];
+      for (let k = 0; k < 50; k++) { const rw = { cards: [], src: [], gold: [], packet: null }; EN.favLoot(e2, KS, rw, 20); seen.push((rw.fav || [])[0]); }
+      const NC = IX.by.citypop.filter(id => !(KS.bargain.pool || []).includes(id) && !(KS.bargain.retired || []).includes(id)).length;
+      ok(new Set(seen.slice(0, NC)).size === NC && seen.slice(NC).every(id => seen.slice(0, NC).includes(id)) && seen.every(id => EN.favHit(e2, KS, id)), '多看一張（最小的箱、第 20 位）：這一趟沒出現過的先出（整箱輪完才重複）', [NC, seen.slice(0, 3)]);
+      const z = newR('tal-peek-x', {}, KS), row2 = { cards: ['a'], src: ['fill'], gold: [], packet: null }; EN.favLoot(z, KS, row2, 3);
+      ok(J(row2) === J({ cards: ['a'], src: ['fill'], gold: [], packet: null }) && !('tal' in z.stats), '沒帶這一格：favLoot 原樣回來、不記任何計數');
+      const K2 = withTal(t => { t.nodes.peek.n = 2; }), r2 = newR('tal-peek-x', { board: { fav: 'jazz', find: 'peek' } }, K2), row3 = { cards: [], src: [], gold: [], packet: null }; EN.favLoot(r2, K2, row3, 3);
+      ok(row3.fav.length === 2 && row3.cards.length === 2 && row3.fav.every(id => EN.favHit(r2, K2, id)), '多看一張：張數照設定（n 2）');
+      // 從哪一級挑：nodes.peek.pool（出貨 'good'）；沒寫＝'power'（戰利品的底）。jazz 在第 10 位每一級都有：挑出來的總星 ≥ 那一級的門檻
+      const pw = id => KS.cards[id].c + KS.cards[id].o + KS.cards[id].h, lvOf = [];
+      for (const [pool, K3] of [['good', KS], ['power', withTal(t => { delete t.nodes.peek.pool; })], ['gold', withTal(t => { t.nodes.peek.pool = 'gold'; })]]) {
+        const th = EN.wcTh(K3, 10, pool, 0), got = [];
+        for (let k = 0; k < 12; k++) { const r3 = newR('tal-peek-lv' + k, { board: { fav: 'jazz', find: 'peek' } }, K3), rw = { cards: [], src: [], gold: [], packet: null }; EN.favLoot(r3, K3, rw, 10); got.push(pw(rw.fav[0])); }
+        lvOf.push([pool, th, Math.min(...got)]);
+      }
+      ok(lvOf.every(([p, th, lo]) => lo >= th) && lvOf[0][1] > lvOf[1][1] && lvOf[2][1] >= lvOf[0][1], '多看一張：照 pool 那一級挑（good 的門檻比 power 高；沒寫＝power）', lvOf); }
+    ok(EN.fnv1a32(EN.lootRow.toString()) === 3720145004, 'lootRow 的原文沒動（#34 LE5 釘的同一個雜湊）'); }
+
+  // ---- 8 盲選有底（v8BlindPick 第一包）----
+  { let n = 0, hit = 0, bad = 0, same = 0, low = 0, lowBad = 0, thSame = 0;
+    const PW = c => c.c + c.o + c.h, B0S = new Set(EN.v8BlindPool(KS, 0).map(c => c.id)), B0 = id => B0S.has(id);
+    for (const bin of BINS13) for (let s = 0; s < (QUICK ? 1 : 3); s++) {
+      const r = bargain(newR('tal-blind' + s, { board: { fav: bin, find: 'blind' } }));
+      for (const pos of [2, 4, 7, 11, 16, 22]) {
+        r.pos = pos; r.round = Math.ceil(pos / 5);
+        const z = cl(r); delete z.v9.tal.board;
+        const A = EN.v8BlindPick(r, KS), Z = EN.v8BlindPick(z, KS);
+        if (!A || !Z) { bad++; continue; }
+        n++;
+        const f0 = EN.favHit(r, KS, A.packs[0].id);
+        if (f0) hit++; else if (J(A) !== J(Z)) bad++;                    // 挑不到本命＝跟沒帶這一格同一份
+        // 這一位那一級（好貨池的總星下限）有本命唱片＝在那一級挑；沒有＝往下找，挑到的是那一箱還能出的裡面最高的那一級
+        const th0 = EN.wcTh(KS, pos, 'good', r.tier), skip = new Set([].concat(r.bag, ...Object.values(r.shop.bins), r.shop.bargain || []));
+        const av = IX.by[bin].filter(id => !skip.has(id) && B0(id)), top = Math.max(0, ...av.map(id => PW(KS.cards[id])));
+        if (f0) { const p = PW(KS.cards[A.packs[0].id]); if (top >= th0) { thSame++; if (p < th0) lowBad++; } else { low++; if (p !== top) lowBad++; } }
+        if (f0 && !B0(A.packs[0].id)) bad++;
+        if (A.packs.length !== 2 || A.packs[0].id === A.packs[1].id || A.packs.some(p => p.price !== Z.packs[0].price || r.bag.includes(p.id))) bad++;
+        if (A.packs[0].id === Z.packs[0].id) { same++; if (J(A) !== J(Z)) bad++; }
+        const V = EN.blindView(r, KS); if (!V || J(EN.blindCur(r, KS)) !== J(A)) bad++;
+      }
+    }
+    ok(bad === 0 && n >= 13 * 6, '盲選有底：第一包是本命唱片；挑不到（那一級沒有本命唱片）＝跟沒帶這一格同一份；兩包、同價、價錢不變', { bad, n, hit, same });
+    ok(hit === n, '盲選有底：13 箱在每一位都挑得到（一定有一包是你的本命）', { hit, n });
+    ok(lowBad === 0 && low > 0 && thSame > 0, '盲選有底：這一位那一級有本命唱片＝在那一級挑；沒有（小箱在深處）＝往下一級找，挑那一箱還能出的最高那一級', { low, thSame, lowBad });
+    { const r = bargain(newR('tal-blind-e', { board: { fav: 'citypop', find: 'blind' } })); r.pos = 4; r.bag = r.bag.concat(IX.by.citypop);
+      const z = cl(r); delete z.v9.tal.board;
+      ok(J(EN.v8BlindPick(r, KS)) === J(EN.v8BlindPick(z, KS)), '盲選有底：那一箱一張都挑不到（全在包包裡）＝跟沒帶這一格同一份'); }
+    { const r = bargain(newR('tal-blind-v', { board: { fav: 'jazz', find: 'blind' } })); r.pos = 4;
+      const A = EN.v8BlindPick(r, KS), F = EN.blindView(r, KS);
+      ok(EN.favHit(r, KS, A.packs[0].id) && J(F).includes(BINS.jazz.zh), '盲選有底：紙上三個詞照舊寫（看得出哪一包是本命箱）'); } }
+
+  // ---- 9 換一批（choose relicSwap）----
+  { const r = newR('tal-swap', { board: { kit: 'swap' } }), z = newR('tal-swap');
+    eq([r.swapLeft, 'swapLeft' in z, EN.swapInfo(r, KS), EN.swapInfo(z, KS)], [1, false, { has: true, left: 1, per: 1, ok: false, why: 'notNow' }, { has: false, left: 0, per: 0, ok: false, why: 'off' }], '換一批：開局這一輪可以換 1 次；特價箱還沒挑＝還不能換；沒帶＝run 沒有 swapLeft 這個鍵');
+    { const a = cl(r), b = cl(z); delete a.swapLeft; ok(noV9(a) === noV9(b), '換一批：開局只多 swapLeft，其他逐字相同'); }
+    eq(EN.choose(r, KS, { type: 'relicSwap' }).error, 'notNow', '特價箱還沒挑：notNow'); bargain(r); bargain(z);
+    eq(EN.choose(z, KS, { type: 'relicSwap' }).error, 'off', '沒帶這一格：off');
+    const before = cl(r), from = r.shop.relics.slice(), x = EN.choose(r, KS, { type: 'relicSwap' });
+    eq([x.ok, x.effects[0].from, x.effects[0].relicSwap, r.swapLeft, r.money - before.money, r.stats.tal.swap], [true, from, r.shop.relics, 0, 0, 1], '換一批：整排換掉、不花錢、這一輪用掉了');
+    ok(r.shop.relics.length === 3 && r.shop.relics.every(id => !from.includes(id) && KS.relics[id] && !r.relics.includes(id)) && new Set(r.shop.relics).size === 3, '換上來的三件都是新的（原本架上沒有、身上沒有、不重複）', r.shop.relics);
+    { const a = cl(r), b = before; a.shop.relics = b.shop.relics; a.swapLeft = b.swapLeft; delete a.stats.tal; ok(J(a) === J(b), '換一批：只動配件那一排與次數（箱子、特價箱、一檔貨、run.rng 都沒動）'); }
+    eq([EN.choose(r, KS, { type: 'relicSwap' }).error, EN.swapInfo(r, KS).why], ['used', 'used'], '每輪一次：第二次＝used');
+    { const r2 = bargain(newR('tal-swap', { board: { kit: 'swap' } })); EN.choose(r2, KS, { type: 'relicSwap' }); eq(r2.shop.relics, r.shop.relics, '同一個種子換出來的同一批（雜湊定，不取亂數）'); }
+    { const id = r.shop.relics[0], m0 = r.money; r.money = 99999; const b = EN.choose(r, KS, { type: 'buyRelic', relicId: id }); ok(b.ok && r.relics.includes(id) && r.shop.relics.length === 2, '換上來的照常可以買'); r.money = m0; }
+    r.round = 2; r.pos = 6; EN.restock(r, KS); eq([r.swapLeft, EN.swapInfo(r, KS).ok], [1, true], '新的一輪：次數回滿');
+    const from2 = r.shop.relics.slice(); ok(EN.choose(r, KS, { type: 'relicSwap' }).ok && r.shop.relics.every(id => !from2.includes(id) && !r.relics.includes(id)), '第 2 輪也換得了（不出身上已經有的）');
+    // 走真的流程：每輪一次
+    { let swaps = 0, used = 0, roundsSeen = new Set(), bad = 0;
+      const P = playRun('tal-swap-run', KS, { board: { kit: 'swap' } }, 11, 'thoughtful', null, run => {
+        if (!EN.canShop(run)) return;
+        if (EN.swapInfo(run, KS).ok) { if (roundsSeen.has(run.round)) bad++; roundsSeen.add(run.round); if (EN.choose(run, KS, { type: 'relicSwap' }).ok) swaps++; else bad++; }
+        else if (EN.choose(run, KS, { type: 'relicSwap' }).error === 'used') used++;
+      });
+      ok(P.bad === 0 && bad === 0 && swaps === roundsSeen.size && swaps >= 2 && used >= 4 && P.r.stats.tal.swap === swaps, '整趟：每一輪只換得了一次，換輪才回來', { swaps, used, rounds: [...roundsSeen], bad }); }
+    // 沒有別的可以換＝不扣次數
+    { const KP = Object.assign({}, KS, { v7: Object.assign({}, KS.v7, { counter: Object.assign({}, KS.v7.counter, { pool: Object.keys(KS.relics).filter(id => EN.relicFree(z, KS, id)).slice(0, 3) }) }) });
+      const e = bargain(newR('tal-swap-e', { board: { kit: 'swap' } }, KP)), row = e.shop.relics.slice();
+      eq([EN.swapInfo(e, KP).why, EN.choose(e, KP, { type: 'relicSwap' }).error, e.swapLeft, e.shop.relics], ['empty', 'empty', 1, row], '池子裡沒有別的配件：empty、不扣次數、架上不變'); }
+    { const K2 = withTal(t => { t.nodes.swap.n = 2; t.ui.fx.swap = t.ui.sum.swap = '每輪 {n} 次'; }), e = bargain(newR('tal-swap-2', { board: { kit: 'swap' } }, K2)), rows = [e.shop.relics.slice()];
+      for (let k = 0; k < 2; k++) { ok(EN.choose(e, K2, { type: 'relicSwap' }).ok, '每輪 2 次的設定：第 ' + (k + 1) + ' 次換得了'); rows.push(e.shop.relics.slice()); }
+      ok(EN.choose(e, K2, { type: 'relicSwap' }).error === 'used' && J(rows[1]) !== J(rows[2]) && rows[2].every(id => !rows[1].includes(id)), '每輪 2 次：兩次換出來的不一樣，第三次＝used'); }
+    // v7 C2 沒開的一趟：池子＝relicShop.pool
+    { const e = bargain(newR('tal-swap-c2', { board: { kit: 'swap' }, v7: false })), row = e.shop.relics.slice(), x2 = EN.choose(e, KS, { type: 'relicSwap' });
+      ok(row.length > 0 && (x2.ok ? e.shop.relics.length === row.length && e.shop.relics.some(id => !row.includes(id)) && e.shop.relics.every(id => KS.relicShop.pool.includes(id)) : x2.error === 'empty'), 'v7 關掉的一趟也換得了（池子＝relicShop.pool、件數照架上現有的；沒有新的＝empty）', [row, e.shop.relics, x2.error]); } }
+
+  // ---- 10 履歷（每個本命箱最遠走到第幾位）----
+  { const r = newR('tal-best', { board: { fav: 'jazz', find: 'keep' } }), z = newR('tal-best');
+    eq(EN.runSummary(r).board, { fav: 'jazz', find: 'keep' }, 'runSummary：多 board（這一趟帶的板子）'); ok(!('board' in EN.runSummary(z)) && J(EN.runSummary(z)) === J(EN.runSummary(newR('tal-best', {}, KOFF))), '板子空的／關著：runSummary 不多鍵');
+    let c = car(9), R = EN.boardRecord(KS, c, { reached: 7, board: { fav: 'jazz' } });
+    eq([R.bin, R.pos, R.up, R.career.board.best, J(c)], ['jazz', 7, true, { jazz: 7 }, J(car(9))], '履歷：第一次記；不改傳進來的 career'); c = R.career;
+    R = EN.boardRecord(KS, c, { reached: 5, board: { fav: 'jazz' } }); ok(R.up === false && R.career === c && c.board.best.jazz === 7, '沒有更遠＝不變（回傳進來的那個物件）');
+    c = EN.boardRecord(KS, c, { reached: 12, board: { fav: 'jazz', kit: 'cash' } }).career; c = EN.boardRecord(KS, c, { reached: 4, board: { fav: 'tw' } }).career;
+    eq(c.board.best, { jazz: 12, tw: 4 }, '每個本命箱各記各的、取最遠');
+    for (const s of [{ reached: 30 }, { reached: 30, board: { kit: 'cash' } }, { reached: 30, board: { fav: 'new' } }, { reached: 0, board: { fav: 'jazz' } }, null]) ok(EN.boardRecord(KS, c, s).career === c, '沒有本命／不認得的箱／沒走＝不記：' + J(s));
+    ok(EN.boardRecord(KOFF, c, { reached: 30, board: { fav: 'jazz' } }).career === c, '關著：不記');
+    eq(EN.careerFix(KS, c).board.best, { jazz: 12, tw: 4 }, '讀檔整理留著履歷'); eq(EN.careerRespec(KS, c).career.board.best, { jazz: 12, tw: 4 }, '全部重配留著履歷');
+    const P = playRun('tal-best-run', KS, { board: { fav: 'rock', find: 'peek', kit: 'cash' } }, 7, 'thoughtful'), sum = EN.runSummary(P.r);
+    eq(EN.boardRecord(KS, car(9), sum).career.board.best, { rock: sum.reached }, '走完一趟：照 runSummary 記那一箱走到第幾位'); }
+
+  // ---- 11 黃金：板子是空的＝沒有樂歷的一趟；關著逐位元相同 ----
+  { let fights = 0, bad = 0, legalBad = 0, keyBad = 0, favOnly = 0;
+    const runs = QUICK ? [['tal-g1', 'thoughtful', 12]] : [['tal-g1', 'thoughtful', 16], ['tal-g2', 'novice', 12], ['tal-g3', 'humanRead', 16], ['tal-g4', 'thoughtful', 21]];
+    for (const [sk, pol, mx] of runs) {
+      const a = playRun(sk, KOFF, {}, mx, pol);                         // 關著＝沒有 v9
+      const b = playRun(sk, KS, {}, mx, pol);                           // 開著、沒給板子
+      const c = playRun(sk, KS, { board: {} }, mx, pol), d = playRun(sk, KS, { board: { find: 'keep', play: 'chain' } }, mx, pol);   // 給了但一格都不成立
+      const e = playRun(sk, KS, EN.talentArgs(KS, car(7, { spent: { money: 3, pay: 3 } })), mx, pol), e0 = playRun(sk, KOFF, EN.talentArgs(KOFF, car(7)), mx, pol);   // 存檔：舊七條點滿錢類、板子是空的＝關著、一點都沒點的同一個等級（階梯照給）
+      const f = playRun(sk, KOFF, { board: { fav: 'jazz', find: 'keep', kit: 'cash' } }, mx, pol), g = playRun(sk, KS, { v9: false, board: { fav: 'jazz', find: 'peek', kit: 'swap' } }, mx, pol);   // 關著給板子＝沒有用
+      fights += a.fights; legalBad += a.bad + b.bad + c.bad + d.bad + e.bad + f.bad + g.bad;
+      for (const x of [b, c, d, f, g]) if (x.h !== a.h || x.fights !== a.fights || J(x.snaps) !== J(a.snaps) || noV9(x.r) !== J(a.r)) bad++;
+      { const o = playRun(sk, KS, { board: { fav: 'jazz' } }, mx, pol); favOnly += o.bad + (o.h !== a.h || o.fights !== a.fights || J(o.snaps) !== J(a.snaps) || noV9(o.r) !== J(a.r) || J(o.r.v9.tal.board) !== J({ fav: 'jazz' }) ? 1 : 0); }   // 只挑本命、一格都沒開
+      if (e.h !== e0.h || e.fights !== e0.fights || J(e.snaps) !== J(e0.snaps) || noV9(e.r) !== J(e0.r) || e.bad + e0.bad) bad++;
+      for (const x of [b, c, d, e]) if (!x.r.v9 || !x.r.v9.tal || 'board' in x.r.v9.tal || J(x.r.v9) !== J(EN.v9Of(KS)) || 'swapLeft' in x.r || 'tal' in x.r.stats || 'keep' in x.r.shop.lot || 'fav' in x.r.stats.c.src) keyBad++;
+      for (const x of [a, f, g]) if ('v9' in x.r) keyBad++;
+    }
+    ok(bad === 0 && legalBad === 0 && fights >= (QUICK ? 10 : 50), '黃金：開著但板子是空的（沒給／一格都不成立／存檔只有舊七條）＝關著的一趟：每一場對決、每場打完的 run（拿掉 run.v9）逐字相同；關著給板子也一樣', { bad, legalBad, fights });
+    ok(favOnly === 0, '只挑本命、一格都沒開的一趟：除了 run.v9.tal.board 記著本命，整趟跟關著的一趟逐字相同（本命自己不改任何數字；這一批它只是標記）', favOnly);
+    ok(keyBad === 0, '板子空的一趟：run.v9＝純快照（沒有 board），run 沒有 swapLeft、stats.tal、lot.keep、src.fav；關著的一趟沒有 v9', keyBad);
+    eq(EN.talentArgs(KS, car(7, { spent: { money: 3, pay: 3 } })), EN.talentArgs(KOFF, car(7)), '存檔層：開著、板子空的 talentArgs＝關著、一點都沒點的 talentArgs（階梯照給）');
+    eq(EN.talentArgs(KS, car(13, { spent: { atk: 1 } })), EN.talentArgs(KOFF, car(13)), '同上（Lv13：種子 4 格、配件三選一這些階梯照舊）');
+    // 帶了板子的一趟：每一步合法、對決每手的亂數照舊（板子不碰對決）
+    { let lb = 0, fb = 0, f2 = 0;
+      for (const [sk, bd] of [['tal-g5', { fav: 'jazz', find: 'keep', kit: 'cash' }], ['tal-g6', { fav: 'tw', find: 'peek', kit: 'swap' }], ['tal-g7', { fav: 'elec', find: 'blind', kit: 'cash' }]].slice(0, QUICK ? 1 : 3)) {
+        const P = playRun(sk, KS, { board: bd }, 12, 'thoughtful'); lb += P.bad; f2 += P.fights;
+        const w = cl(P.r); EN.fixWaveC(w, KS, {}); if (EN.fixLineup) EN.fixLineup(w, KS); if (J(w.v9) !== J(P.r.v9)) fb++;
+        const again = playRun(sk, KS, { board: bd }, 12, 'thoughtful'); if (again.h !== P.h || J(again.r) !== J(P.r)) fb++;
+      }
+      ok(lb === 0 && fb === 0 && f2 >= (QUICK ? 5 : 20), '帶板子的一趟：整趟每一步合法、同種子重跑逐字相同（決定性）、讀檔整理不動 run.v9.tal.board', { lb, fb, f2 }); } }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

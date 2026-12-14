@@ -3829,6 +3829,25 @@
   C.v8Tag = '新';
 
   // ===================================================================
+  // v9（規格 dev/v9/SPEC.md；施工筆記 dev/v9/build/NOTES-*.md）。這一節只放 v9 的開關與數字，既有的鍵一個都不動。
+  //   底座（NOTES-BASE）只放骨架：規則一條都還沒有（rules 是空的）＝engine v9Of 回 null＝run.v9 不存在＝存檔與 sim JSON 跟改版前逐位元相同（dev/v9/build/t9.sh）。
+  //   三塊，兩種：
+  //     duel（對決線；SPEC 第 1 節、1-3 的形狀）、tal（天賦線；SPEC 第 3 節）＝規則類。rules＝{規則名: 布林}，同一塊的其他鍵＝那一塊的數字；
+  //       那一塊的畫面字放 ui（例 C.v9.duel.ui；比照 C.v7.ui／C.v8.ui）：ui 不進快照，畫面直接讀。
+  //       誰讀：只有 engine.v9Of(content, opts) 讀這兩塊（單一入口）。開新的一趟時把「開著的規則＋那一塊的數字」拍快照進 run.v9（序章那一趟也寫；序章那一場本身沒有）、
+  //       fightSetup→startDuel 把 duel 那一塊帶進 duel.v9（序章那場、有劇本、切磋不帶）。之後引擎與畫面一律讀快照（engine v9On／v9Get／v9Num），不回頭讀 C.v9：
+  //       沒有快照（?v9=0、舊存檔打到一半、切磋）＝現在的規則與現在的畫面。一塊裡一條規則都沒開＝那一塊不進快照；兩塊都沒有＝沒有快照。
+  //     plant（盆栽線；SPEC 第 4 節）＝畫面類。不進快照、不進引擎、不進模擬；畫面直接看 C.v9.plant.on。
+  //   on:false＝整節沒有任何程式讀（總開關；網址與 sim 也開不了）。規則名在網址與 sim 帶命名空間：?v9=0 全關、?v9=all 全開、?v9=duel.raise,tal.fav 只開列出的、
+  //     ?v9=duel＝對決那一塊全開；sim.mjs --v9 off|all|duel.raise,tal（--patch 之後套）。規則名只用英數字（不能有「.」；同一塊裡不分大小寫不能重複：check-content v9Problems）。
+  //   v9 多出來的隨機一律 hash01，不取對決亂數（每一手固定 8 個不變）。玩家看得到的新字標 tag「新」並登記 dev/v9/build/NEWTEXT.md（SPEC 總則 3）。
+  // ===================================================================
+  C.v9 = {
+    on: true,
+    duel:  { rules: {} },   // 對決線之後往這裡加（SPEC 1-3）
+    tal:   { rules: {} },   // 天賦線之後往這裡加（SPEC 第 3 節）
+    plant: { on: false }    // 盆栽線（畫面層，不進快照）
+  };
   // v9 盆栽養成（SPEC v9 §4；設計 dev/v9/design/P1.md；筆記 dev/v9/build/NOTES-PLANT.md）
   //   櫃檯下方右牆邊那一小盆：澆一次水夠三位客人；土濕的時候每送走一位就長一點；每一顆花苞的顏色＝那一位客人你出最多的屬性。
   //   開了五朵就搬去窗邊（窗邊那一大盆照那五朵的顏色開），小盆換一株小芽重新來。
@@ -3885,6 +3904,72 @@
     { head: 'beanie', hair: 'c', shirt: 'w', pants: 'n', skin: 'u' },
     { head: 'phones', hair: 'm', shirt: 'k', pants: 'e', skin: 'v' }
   ];
+
+  // ===================================================================
+  // v9 天賦：本命，加「怎麼找」「隨身」兩排（規格 dev/v9/SPEC.md 第 3 節；施工筆記 dev/v9/build/NOTES-TAL.md）。
+  //   上面 C.v9 骨架裡 tal 那一行不動，在這裡整塊換上（對決線、盆栽線會改骨架的另外兩行；分開寫，合併不會撞）。
+  //   這一批（甲）＝不碰對決的六格。下一批（乙）加「試聽」、「怎麼放」那一排、「招牌」那一排：rules／rows／nodes／ui 各加一筆＋引擎掛法（NOTES-TAL「給下一批」）。
+  //   rules：一格一條（fav＝本命那一排）。至少一條 true＝板子開著：樂歷頁改畫這張板子；舊的七條加數字的天賦不顯示、不套用、點數退回（備用說情照留、單獨算）。
+  //     某一條寫 false＝那一格不畫、不能買、開局不套用。還沒做完的格子不要先放進來（?v9=all 會把 false 的也打開）。
+  //   bins：可以當本命的箱（13 個曲風箱；要是 engine V8_ASK_BINS 裡的、C.bins 有中文名字的）。只能挑唱片櫃擁有過的（那一箱擁有至少 1 張；王牌、頂點卡不算）。
+  //   rows：由上到下畫的順序。open＝樂歷幾級開；fav:true＝這一排要先挑本命才作用（沒挑＝不能買、開局不套用）；nodes＝這一排的格（每排一趟只開一個）。
+  //     id 'fav'＝本命那一排（不花點、沒有 nodes），要排第一個。
+  //   nodes：cost＝幾點（買的是「這個我可以用」：買了直接在用、換哪一個不用錢、全部重配免費、改了下一趟開局才算）；n＝玩家看得到的那個數字（ui 裡的 {n}）。
+  //     keep  老闆幫你留：櫃檯上本命箱每位客人多擺 n 張；每輪進貨時那一箱另外多留 add 張（先補這一輪那一箱缺的顏色；不動每箱的配額）。
+  //     peek  多看一張：打贏挑唱片多 n 張本命唱片。pool＝從哪一級挑（'power' 戰利品的底｜'good' 好貨｜'gold' 金邊；那一級沒有本命唱片＝往下一級找）。
+  //           起點 'good'（初量：照戰利品的底那一級抽，會讀的機器人收下的比例不到 1%，那一張幾乎都比他那副牌的三張弱；NOTES-TAL「我自己定的事」）。
+  //     blind 盲選有底：兩包盲選的第一包從本命唱片裡挑（挑不到＝照原本那一包）。
+  //     cash  預支：開局多帶 $n。
+  //     swap  換一批：每輪 n 次，櫃檯的配件整排換一批，不花錢。
+  //   ui 不進快照（畫面直接讀）；數字不要放在 ui 底下。新字 tag＝C.v9TalTag，登記在 dev/v9/build/NEWTEXT-tal.md。
+  // ===================================================================
+  C.v9.tal = {
+    rules: { fav: true, keep: true, peek: true, blind: true, cash: true, swap: true },
+    bins: ['jazz', 'tw', 'rock', 'elec', 'soul', 'hiphop', 'citypop', 'classical', 'world', 'folk', 'indierock', 'indiepop', 'blues'],
+    rows: [
+      { id: 'fav', open: 2 },
+      { id: 'find', open: 2, fav: true, nodes: ['keep', 'peek', 'blind'] },
+      { id: 'kit', open: 3, nodes: ['cash', 'swap'] }
+    ],
+    nodes: {
+      keep: { cost: 1, n: 2, add: 4 },
+      peek: { cost: 1, n: 1, pool: 'good' },
+      blind: { cost: 1 },
+      cash: { cost: 1, n: 1500 },
+      swap: { cost: 1, n: 1 }
+    },
+    ui: {
+      tab: '天賦', tabLadder: '階梯與熟練度',                           // 樂歷頁的兩個分頁
+      row: { fav: '本命', find: '怎麼找', kit: '隨身' },                // 每一排的小標
+      rowFav: '一趟一個', rowPick: '{n} 個開一個',                      // 小標後面的灰字（本命那一排／其他排；{n}＝那一排有幾格）
+      node: { keep: '老闆幫你留', peek: '多看一張', blind: '盲選有底', cash: '預支', swap: '換一批' },
+      short: { keep: '櫃檯多擺 {n} 張', peek: '戰利品多 {n} 張', blind: '一包一定是本命', cash: '開局多帶 ${n}', swap: '配件換一批' },   // 格子上那一行短效果（不用點開就看得到）；swap 的配件＝relic（櫃檯的發燒配件）
+      fx: {                                                             // 說明卡上的整句（SPEC 3-2 的那一句）
+        fav: '挑一箱當你的本命。那一箱的唱片，封面上多一個「本」字。',
+        keep: '櫃檯上你的本命箱，每位客人多擺 {n} 張。',
+        peek: '打贏之後挑唱片，多 {n} 張本命唱片可以挑。',
+        blind: '兩包盲選，一定有一包是你的本命。',
+        cash: '開局多帶 ${n}。',
+        swap: '每輪一次，櫃檯的配件整排換一批，不花錢。' },             // 配件＝relic
+      favNone: '還沒挑本命', favPick: '挑一箱 ›', favChange: '換 ›',     // 本命那一格（還沒挑／挑了）
+      favTitle: '挑本命', favHint: '唱片櫃擁有過的箱才能挑。', favOwn: '擁有 {n} 張', favNo: '還沒有', favGo: '就挑{bin}', favClear: '先不挑本命',   // 挑本命那張單子
+      needFav: '先挑本命',                                              // 要本命的那一排、還沒挑的時候
+      buy: '買（{n} 點）', use: '改用這個', using: '在用', bought: '買了',   // 說明卡的鈕與格子上的狀態
+      cost: '{n} 點', lack: '還差 {n} 點', rowLock: 'Lv {n} 開放',       // 格子上還沒買的價錢、說明卡點數不夠那行（橘）、等級沒到的那一排（整排只寫這一行）
+      nextTitle: '下一趟',                                              // 「下一趟」摘要：每排一行
+      sumFav: '本命＝{bin}', sumFavNone: '本命：還沒挑',
+      sumRow: { find: '一直有：{line}', kit: '隨身：{line}' },
+      sumOff: '{row}：沒開', sumNeedFav: '{row}：先挑本命',
+      sum: { keep: '櫃檯{bin}箱多擺 {n} 張', peek: '戰利品多 {n} 張{bin}唱片', blind: '盲選一定有一包{bin}', cash: '開局多帶 ${n}', swap: '每輪一次，櫃檯配件換一批' },   // 配件＝relic
+      bestTitle: '本命履歷', best: '{bin}：最遠走到第 {n} 位', bestNone: '挑了本命打一趟，這裡就記一行。',   // 履歷：每個本命箱一行（只是紀錄）
+      moved: '天賦換新的了，之前點的點數都退回來了。',                  // 板子第一次打開的那一句（只出一次）
+      runTitle: '這一趟我帶了什麼', runNone: '這一趟沒帶天賦。',        // 暫停頁那一段（句子照「下一趟」摘要）
+      mark: '本', markAria: '本命唱片',                                 // 封面上的「本」字與它的讀屏字
+      lootFav: '多看的一張',                                            // 戰利品裡多的那一張
+      swapBtn: '換一批', swapLeft: '這一輪還能換 {n} 次', swapUsed: '這一輪換過了', swapDone: '配件換了一批。', swapEmpty: '沒有別的配件可以換。'   // 櫃檯的配件（relic）那一排
+    }
+  };
+  C.v9TalTag = '新';
 
   return C;
 });

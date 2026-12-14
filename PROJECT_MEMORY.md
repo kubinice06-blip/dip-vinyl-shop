@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-14｜dip-vinyl-shop｜game-lab v9 天賦甲上預覽：舊七條天賦換成本命卡（本命一箱、怎麼找三格、隨身兩格；點數全數退回）、樂歷頁分天賦與階梯兩個分頁、本命唱片封面「本」字；同時帶進 v9 底座（`C.v9`、run.v9 快照、`?v9=`、sim `--v9`、t9.sh）。v9 暫停（店主：額度快沒了，快完成的收尾放預覽）
+
+- 合進來的分支：`claude/v9-tal`（`53b77895a`，底座 `2ba3da8f3` 在裡面）。筆記 `game-lab/dev/v9/build/NOTES-BASE.md`、`VERIFY-BASE.md`、`NOTES-TAL.md`、新字 `NEWTEXT-tal.md`；主線裁定 `RULINGS.md`；接手說明 `HANDOFF.md`。
+- 本命卡：本命（13 個曲風箱，擁有過才能挑）／老闆幫你留（櫃檯本命箱每位多擺 2 張）／多看一張（打贏多一張本命唱片可挑）／盲選有底（兩包必有一包本命）／預支（開局多 $1,500）／換一批（每輪一次櫃檯配件整排換）。每排一趟只開一個、換不用錢、改了下一趟才算。空板子的一趟＝沒有樂歷的一趟（t9-tal）。存檔 `save.career.board`，存檔編號不升。
+- 合併：`C.v9` 骨架在前、`C.v9.plant` 在後（盆栽照開）；check-content、lint-copy 兩段都留。index.html `?v=132→133`。
+- 驗證（合併後）：check-content、lint-copy（2926 句）、check-shops、t8、t9、t9-tal 過；engine.test、tutorial 509,837、plant 186、shop 3652 全過 0 失敗；e2e @390 talent 14、career 26、plant 31、taps 7、prologue 60 全過。施工時 e2e-talent 四尺寸 14／0、e2e-career 52／0。店主視角驗收那一支為了省額度停掉；程式審查跑完：B1（關掉 rules.fav 會清本命與履歷，出貨碰不到）與 M2–M8 下一輪修，M1「本」字被蓋已修。
+- 停在半路（沒合進預覽，預覽的對決還是舊的）：對決引擎 `claude/v9-duel`（做完、驗收過）、新牌桌畫面（Board 段做完，快照 `claude/v9-wip-duel`）、量尺（打法與量尺做完、還沒量，快照 `claude/v9-wip-measure`）。
+- 待店主：盆栽與天賦的新字（`NEWTEXT-plant.md`、`NEWTEXT-tal.md`）；v8 留下的盲選 $1,500、firstK、PR #657 合正式站。
+
 ### 2026-12-14｜dip-vinyl-shop｜game-lab v9 盆栽養成上預覽：櫃檯下方右牆邊那一小盆可以澆水、送走客人就長、花苞照那一位出最多的屬性上色、五朵開完搬去窗邊（`C.v9.plant`；`?v9=0` 關；預覽分支 `claude/v7-fun`）
 
 - 分支 `claude/v9-plant`（`40184ffba`）合進來；施工兩段＋店主視角驗收＋程式審查＋修正，筆記 `game-lab/dev/v9/build/NOTES-PLANT.md`、`VERIFY-PLANT.md`、新字 `NEWTEXT-plant.md`（27 句，待店主看）。

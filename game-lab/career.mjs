@@ -26,6 +26,11 @@
 //     戰力開之前（Lv2–7）的點先點錢類（開局錢、酬勞各 3 級；--money off 不點），一到 Lv8 全部重配（免費）再照上面點。--spend atk＝戰力只點品味（對照）
 //   印：第 1、2、3、4、5、6、8、10、12、15、20、25、30 趟的深度中位／平均、到第 10／20／50／100 位、開局樂歷 Lv、已花點、主幹各級、階梯（種子格／三選一）、有戰力的帳號、
 //     那趟樂歷（基本＋路線，未截的路線、×2 的趟）。--ctl <對照組 JSON>：多印 G2／G3／G4（SPEC-D §8.2；同 careers、runs、policies 才比）
+//   v9 天賦（dev/v9/SPEC.md 第 3 節；施工筆記 dev/v9/build/NOTES-TAL.md）：content 的 C.v9.tal 開著（出貨）時，舊七條不能點、不套用（talentBuy 回 locked；備用說情照舊），
+//     花點改成買板子：--board fav=<箱|auto>,find=<格>,kit=<格>（預設 fav=auto,find=keep,kit=cash；auto＝唱片櫃擁有最多張的那一箱，每趟結束重挑一次；
+//     只寫 --board none＝板子留空＝只剩階梯與抽盤）。每趟結束：等級到了就挑本命、照 find → kit 的順序買得起就買（買了直接在用）、Lv20 起點數夠再點備用說情；
+//     開局 talentArgs(C, cr, {owned: 唱片櫃})（多回 board）；結算 boardRecord（本命履歷）。JSON 每趟多 board（有本命／開了 find／開了 kit 的帳號比例）。
+//     --v9 off＝這支模擬把 C.v9.on 關掉＝改版前的舊七條天賦（G2／G3 的舊基準就是這樣跑）。沒有 --v9 清單（career 本來就沒有 --v7／--v8）
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
@@ -62,6 +67,24 @@ C.career = C.career || {};
 if (arg('lowmul', null) != null) deepMerge(C, { career: { lexp: { lowMul: +arg('lowmul') } } });
 if (arg('lowbelow', null) != null) deepMerge(C, { career: { lexp: { lowBelow: +arg('lowbelow') } } });
 if (arg('patch', null)) deepMerge(C, JSON.parse(arg('patch')));
+// v9 天賦（見檔頭）
+const V9_ARG = arg('v9', null);
+if (V9_ARG != null && V9_ARG !== 'off') { console.error('--v9 off（career 只收 off＝把 C.v9.on 關掉；沒給＝照 content）'); process.exit(2); }
+if (V9_ARG === 'off' && C.v9) C.v9 = Object.assign({}, C.v9, { on: false });
+const TALK = EN.talCfg(C);                                               // 板子的設定（null＝沒有板子＝舊七條）
+const BOARD_ARG = arg('board', null);
+const BOARD_WANT = (() => {
+  if (!TALK) { if (BOARD_ARG != null) { console.error('--board：這次沒有天賦板子（C.v9.tal 沒開，或給了 --v9 off）'); process.exit(2); } return null; }
+  const src = BOARD_ARG == null ? 'fav=auto,find=keep,kit=cash' : BOARD_ARG, b = {};
+  if (src === 'none') return {};
+  for (const kv of src.split(',').filter(Boolean)) {
+    const [k, v] = kv.split('='), R = TALK.rows.find(x => x.id === k);
+    if (!R) { if (BOARD_ARG == null) continue; console.error('--board：沒有「' + k + '」這一排（' + TALK.rows.map(x => x.id).join('、') + '）'); process.exit(2); }
+    if (R.id === 'fav' ? !(v === 'auto' || TALK.bins.includes(v)) : !R.nodes.includes(v)) { if (BOARD_ARG == null) continue; console.error('--board：「' + k + '」那一排沒有「' + v + '」'); process.exit(2); }
+    b[k] = v;
+  }
+  return b;
+})();
 if (GATE != null) {                                                   // 試算：戰力類改成 Lv GATE 開（talents 陣列整個換）
   const K = EN.careerCfg(C);
   C.career.talents = K.talents.map(T => ['atk', 'def', 'hp', 'xp', 'rare'].includes(T.id) ? Object.assign({}, T, { open: GATE }) : T);
@@ -74,8 +97,21 @@ const powerOpen = cr => EN.talentOpen(C, 'atk', lvOf(cr));
 
 // ---------------- 花點 ----------------
 function buy(cr, id) { const r = EN.talentBuy(C, cr, id); if (!r.ok) return r.error; Object.assign(cr, { spent: r.career.spent }); return null; }
+// v9 天賦：板子開著時的花點（見檔頭）。本命 auto＝唱片櫃擁有最多張的那一箱（同張數照箱子的順序）
+function spendBoard(cr) {
+  const W = BOARD_WANT, set = r => { if (r.ok) cr.board = r.career.board; return r.ok; };
+  if (W.fav) {
+    let bin = W.fav;
+    if (bin === 'auto') { const V = EN.boardView(C, cr, cr.owned), L = V ? V.rows[0].bins.filter(b => b.can) : []; bin = L.length ? L.reduce((m, b) => (b.own > m.own ? b : m), L[0]).id : null; }
+    if (bin && (cr.board || {}).fav !== bin) set(EN.boardFav(C, cr, bin, cr.owned));
+  }
+  for (const R of TALK.rows) { const id = W[R.id]; if (R.id === 'fav' || !id) continue;
+    if (!((cr.board || {}).own || {})[id]) set(EN.boardBuy(C, cr, id)); else if (((cr.board || {}).on || {})[R.id] !== id) set(EN.boardUse(C, cr, R.id, id)); }
+  if (EN.talentOpen(C, 'plea', lvOf(cr)) && !(cr.spent.plea | 0)) buy(cr, 'plea');   // 備用說情照舊（Lv20、15 點；不夠就存）
+}
 function spend(cr) {
   if (CONTROL) return;
+  if (TALK) return spendBoard(cr);
   if (!powerOpen(cr)) {                                                // Lv2–7：錢類（只多錢；Lv8 一到全部重配）
     if (!MONEY) return;
     for (const id of ['money', 'pay']) while (!buy(cr, id));
@@ -140,7 +176,7 @@ function oneRun(pol, c, r, cr) {
     bestFar: cr.best, chestDry: cr.chestDry, safety: r === 1 || cr.prevEnd < 10 };
   if (FAC) o.fac = true;                                                // ?fac=1（序章那場引擎自己不給）
   if (TREE && !prologue && !CONTROL) { const tal = EN.treeArgs(C, cr, ace); if (Object.keys(tal).length) o.facTal = tal; }   // 棒三派樹（ui createRun：序章那一趟不給）
-  const args = prologue || CONTROL ? {} : EN.talentArgs(C, cr);       // ui createRun：序章那一趟不給
+  const args = prologue || CONTROL ? {} : EN.talentArgs(C, cr, { owned: cr.owned });   // ui createRun：序章那一趟不給（v9 天賦：多回 board；本命那一箱要唱片櫃裡有）
   Object.assign(o, args);
   const smax = args.seedMax || CFG.seedMax;
   if (!prologue && SEEDS) o.seeds = EN.seedPolicy(C, [...cr.owned], smax, smax);
@@ -172,13 +208,15 @@ function oneRun(pol, c, r, cr) {
     const kc = EN.keepCandidates(run, C, id => cr.owned.has(id)), pick = EN.seedPolicy(C, kc, 1, 1)[0];
     if (pick) cr.owned.add(pick);
   }
+  if (TALK && !CONTROL) cr.board = EN.boardRecord(C, cr, sum).career.board || cr.board;   // v9 天賦：本命履歷（每個本命箱最遠走到第幾位）
   let tr = null;
   if (TIERPOL) {                                                        // 試煉 climb：照 trialRecord 開下一階；過了挑開到最高的、沒過退一階
     tr = EN.trialRecord(C, cr.trial, sum);
     cr.trial = Object.assign({}, tr.trial, { pick: tr.passed ? tr.trial.open : Math.max(0, tier - 1) });
   }
   return { end, g, tier, passed: end >= EN.TRIAL_PASS, opened: tr ? tr.opened : 0, open: TIERPOL ? cr.trial.open : 0, tal: o.facTal || null,
-    relics: run.relics.slice(0, 3), chestDry: run.chestDry | 0, seeds: (run.seeds || []).length, relicPick: run.relicPick | 0, talent: run.talent || null, hp0: o.prologue ? null : run.maxHp };
+    relics: run.relics.slice(0, 3), chestDry: run.chestDry | 0, seeds: (run.seeds || []).length, relicPick: run.relicPick | 0, talent: run.talent || null, hp0: o.prologue ? null : run.maxHp,
+    board: EN.talBoard(run) };
 }
 
 // ---------------- 多趟 ----------------
@@ -186,18 +224,18 @@ const q = (a, p) => { const s = a.slice().sort((x, y) => x - y); return s[Math.m
 const mean = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
 const SHOW = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50];
 const t0 = Date.now();
-const report = { args: argv, NC, NR, CAP, control: CONTROL, gate: GATE, spend: SPEND, money: MONEY, seeds: SEEDS, keep: KEEP, tier: TIER, ace: ACE, fac: FAC, first: FIRST, treepol: TREE ? TREEPOL : null, tierpol: TIERPOL,
+const report = { ...(TALK ? { board: BOARD_WANT } : {}), args: argv, NC, NR, CAP, control: CONTROL, gate: GATE, spend: SPEND, money: MONEY, seeds: SEEDS, keep: KEEP, tier: TIER, ace: ACE, fac: FAC, first: FIRST, treepol: TREE ? TREEPOL : null, tierpol: TIERPOL,
   career: { lexp: K.lexp, curve: K.curve, talents: K.talents.filter(t => !t.soon), ladder: K.ladder.filter(l => !l.soon) }, guestHpSteps: C.trial.guestHpSteps, pols: {} };
 const pf = arg('progress', null);                                       // 進度：每個策略跑完寫一行（容器重啟時看跑到哪）
 for (const pol of POLS) {
   const W = Array.from({ length: NR }, () => ({ end: [], gain: [], base: [], route: [], raw: [], low: [], lv: [], lvEnd: [], first: [], spent: [], power: [], t: {}, smax: [], rp: [], seeds: [], drawn: [], owned: [], lv8: [],
-    tier: [], open: [], pass: [], tpts: [], tnodes: [], ace: [] }));
+    tier: [], open: [], pass: [], tpts: [], tnodes: [], ace: [], bd: [] }));
   const tal = ['atk', 'def', 'hp', 'plea', 'xp', 'rare', 'money', 'pay'];
   for (let c = C0I; c < C0I + NC; c++) {
     const cr = { key: 'car-' + c, xp: 0, spent: {}, off: false, drawn: [], owned: new Set(), relics: [], best: 0, prevEnd: 99, chestDry: 0, respecced: false,
       prof: { hall: 0, pearl: 0, heresy: 0 }, tree: { hall: {}, pearl: {}, heresy: {} }, trial: { open: 0, pick: 0, best: {} } };
     for (let r = 1; r <= NR; r++) {
-      const w = W[r - 1], lv0 = lvOf(cr), args = r === 1 || CONTROL ? {} : EN.talentArgs(C, cr);
+      const w = W[r - 1], lv0 = lvOf(cr), args = r === 1 || CONTROL ? {} : EN.talentArgs(C, cr, { owned: cr.owned });
       const x = oneRun(pol, c, r, cr);
       w.end.push(x.end); w.gain.push(x.g.total); w.base.push(x.g.base); w.route.push(x.g.route); w.raw.push(x.g.route + x.g.cut); w.low.push(x.g.low > 1 ? 1 : 0);
       w.lv.push(lv0); w.spent.push(EN.careerPoints(C, cr).spent);
@@ -207,6 +245,7 @@ for (const pol of POLS) {
       w.smax.push(args.seedMax || CFG.seedMax); w.rp.push(args.relicPick > 1 ? 1 : 0); w.seeds.push(x.seeds); w.owned.push(cr.owned.size);
       const ace = ACE || TIERS[c % 3]; w.ace.push(ace); w.tier.push(x.tier); w.open.push(x.open); w.pass.push(x.passed ? 1 : 0);
       w.tnodes.push(x.tal ? Object.values(x.tal).reduce((a, b) => a + b, 0) : 0); w.tpts.push(TREE ? EN.treePoints(C, cr, ace).spent : 0);
+      w.bd.push(x.board || {});
       cr.relics = x.relics; cr.chestDry = x.chestDry; cr.prevEnd = x.end; cr.best = Math.max(cr.best, x.end);
       cr.xp += x.g.total;
       const lv1 = lvOf(cr); w.lvEnd.push(lv1); w.first.push(x.g.first > 0 ? 1 : 0);
@@ -230,6 +269,7 @@ for (const pol of POLS) {
       gain: Math.round(mean(w.gain)), base: Math.round(mean(w.base)), route: Math.round(mean(w.route)), raw: Math.round(mean(w.raw)), low: mean(w.low), ends: w.end,
       lvEnd: +mean(w.lvEnd).toFixed(2), lvEnd2: share(w.lvEnd, l => l >= 2), lvEnd3: share(w.lvEnd, l => l >= 3), first: mean(w.first), gains: w.gain,
       tier: +mean(w.tier).toFixed(2), open: +mean(w.open).toFixed(2), pass: mean(w.pass), tnodes: +mean(w.tnodes).toFixed(2), tpts: +mean(w.tpts).toFixed(2), aces: w.ace,
+      ...(TALK ? { board: Object.fromEntries(TALK.rows.map(R => [R.id, +mean(w.bd.map(b => (b[R.id] ? 1 : 0))).toFixed(3)])) } : {}),
       byAce: Object.fromEntries(TIERS.map(t => { const e = w.end.filter((v, k) => w.ace[k] === t); return [t, e.length ? +mean(e).toFixed(2) : null]; })) };
   });
   report.pols[pol] = out;
@@ -247,6 +287,7 @@ for (const pol of POLS) {
     for (const x of out) if (SHOW.includes(x.run) || x.run === NR)
       console.log(`| ${x.run} | ${TREE ? x.tnodes.toFixed(1) + '／' + x.tpts.toFixed(1) + ' | ' : ''}${TIERPOL ? x.tier.toFixed(2) + '／' + x.open.toFixed(2) + '／' + (100 * x.pass).toFixed(1) + '% | ' : ''}${TIERS.map(t => x.byAce[t] == null ? '—' : x.byAce[t].toFixed(1)).join('／')} |`);
   }
+  if (TALK && !CONTROL) console.log(`\n${pol} v9 天賦（板子 ${JSON.stringify(BOARD_WANT)}）：開局帶著的帳號比例（${TALK.rows.map(R => R.id).join('／')}）` + out.filter(x => [2, 3, 5, 10, 20, 30].includes(x.run)).map(x => `　第 ${x.run} 趟 ${TALK.rows.map(R => (100 * x.board[R.id]).toFixed(0) + '%').join('／')}`).join(''));
   if (NR >= 2) console.log(`\nGI（第 I 波 I-0）${pol}：第 1 趟結束 Lv≥2 ${(100 * out[0].lvEnd2).toFixed(1)}%（平均 Lv${out[0].lvEnd.toFixed(2)}；樂歷中位 ${q(out[0].gains, 0.5)}；保底補的趟 ${(100 * out[0].first).toFixed(1)}%）・第 2 趟結束 Lv≥3 ${(100 * out[1].lvEnd3).toFixed(1)}%（平均 Lv${out[1].lvEnd.toFixed(2)}；兩趟累計中位 ${q(out[0].gains.map((g, i) => g + out[1].gains[i]), 0.5)}）`);
   if (pf) fs.appendFileSync(pf, `${pol} ${((Date.now() - t0) / 1000).toFixed(0)}s\n`);
 }

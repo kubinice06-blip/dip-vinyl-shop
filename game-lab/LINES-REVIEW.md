@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 2744（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 2810（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -2089,6 +2089,77 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・body[1] | 盆裡留一株小芽，從頭長。 | 本規格新寫 | `v9.plant.ui.split.body[1]` |
 | （畫面字）・yes | 搬去窗邊 | 本規格新寫 | `v9.plant.ui.split.yes` |
 | （畫面字）・no | 先留著 | 本規格新寫 | `v9.plant.ui.split.no` |
+
+## v9・天賦（樂歷頁「天賦」分頁的板子、「下一趟」摘要、暫停頁、櫃檯的換一批、封面上的「本」字；{x} 由畫面代入）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・tab | 天賦 | 本規格新寫 | `v9.tal.ui.tab` |
+| （畫面字）・tabLadder | 階梯與熟練度 | 本規格新寫 | `v9.tal.ui.tabLadder` |
+| （畫面字）・fav | 本命 | 本規格新寫 | `v9.tal.ui.row.fav` |
+| （畫面字）・find | 怎麼找 | 本規格新寫 | `v9.tal.ui.row.find` |
+| （畫面字）・kit | 隨身 | 本規格新寫 | `v9.tal.ui.row.kit` |
+| （畫面字）・rowFav | 一趟一個 | 本規格新寫 | `v9.tal.ui.rowFav` |
+| （畫面字）・rowPick | {n} 個開一個 | 本規格新寫 | `v9.tal.ui.rowPick` |
+| （畫面字）・keep | 老闆幫你留 | 本規格新寫 | `v9.tal.ui.node.keep` |
+| （畫面字）・peek | 多看一張 | 本規格新寫 | `v9.tal.ui.node.peek` |
+| （畫面字）・blind | 盲選有底 | 本規格新寫 | `v9.tal.ui.node.blind` |
+| （畫面字）・cash | 預支 | 本規格新寫 | `v9.tal.ui.node.cash` |
+| （畫面字）・swap | 換一批 | 本規格新寫 | `v9.tal.ui.node.swap` |
+| （畫面字）・keep | 櫃檯多擺 {n} 張 | 本規格新寫 | `v9.tal.ui.short.keep` |
+| （畫面字）・peek | 戰利品多 {n} 張 | 本規格新寫 | `v9.tal.ui.short.peek` |
+| （畫面字）・blind | 一包一定是本命 | 本規格新寫 | `v9.tal.ui.short.blind` |
+| （畫面字）・cash | 開局多帶 ${n} | 本規格新寫 | `v9.tal.ui.short.cash` |
+| （畫面字）・swap | 配件換一批 | 本規格新寫 | `v9.tal.ui.short.swap` |
+| （畫面字）・fav | 挑一箱當你的本命。那一箱的唱片，封面上多一個「本」字。 | 本規格新寫 | `v9.tal.ui.fx.fav` |
+| （畫面字）・keep | 櫃檯上你的本命箱，每位客人多擺 {n} 張。 | 本規格新寫 | `v9.tal.ui.fx.keep` |
+| （畫面字）・peek | 打贏之後挑唱片，多 {n} 張本命唱片可以挑。 | 本規格新寫 | `v9.tal.ui.fx.peek` |
+| （畫面字）・blind | 兩包盲選，一定有一包是你的本命。 | 本規格新寫 | `v9.tal.ui.fx.blind` |
+| （畫面字）・cash | 開局多帶 ${n}。 | 本規格新寫 | `v9.tal.ui.fx.cash` |
+| （畫面字）・swap | 每輪一次，櫃檯的配件整排換一批，不花錢。 | 本規格新寫 | `v9.tal.ui.fx.swap` |
+| （畫面字）・favNone | 還沒挑本命 | 本規格新寫 | `v9.tal.ui.favNone` |
+| （畫面字）・favPick | 挑一箱 › | 本規格新寫 | `v9.tal.ui.favPick` |
+| （畫面字）・favChange | 換 › | 本規格新寫 | `v9.tal.ui.favChange` |
+| （畫面字）・favTitle | 挑本命 | 本規格新寫 | `v9.tal.ui.favTitle` |
+| （畫面字）・favHint | 唱片櫃擁有過的箱才能挑。 | 本規格新寫 | `v9.tal.ui.favHint` |
+| （畫面字）・favOwn | 擁有 {n} 張 | 本規格新寫 | `v9.tal.ui.favOwn` |
+| （畫面字）・favNo | 還沒有 | 本規格新寫 | `v9.tal.ui.favNo` |
+| （畫面字）・favGo | 就挑{bin} | 本規格新寫 | `v9.tal.ui.favGo` |
+| （畫面字）・favClear | 先不挑本命 | 本規格新寫 | `v9.tal.ui.favClear` |
+| （畫面字）・needFav | 先挑本命 | 本規格新寫 | `v9.tal.ui.needFav` |
+| （畫面字）・buy | 買（{n} 點） | 本規格新寫 | `v9.tal.ui.buy` |
+| （畫面字）・use | 改用這個 | 本規格新寫 | `v9.tal.ui.use` |
+| （畫面字）・using | 在用 | 本規格新寫 | `v9.tal.ui.using` |
+| （畫面字）・bought | 買了 | 本規格新寫 | `v9.tal.ui.bought` |
+| （畫面字）・cost | {n} 點 | 本規格新寫 | `v9.tal.ui.cost` |
+| （畫面字）・lack | 還差 {n} 點 | 本規格新寫 | `v9.tal.ui.lack` |
+| （畫面字）・rowLock | Lv {n} 開放 | 本規格新寫 | `v9.tal.ui.rowLock` |
+| （畫面字）・nextTitle | 下一趟 | 本規格新寫 | `v9.tal.ui.nextTitle` |
+| （畫面字）・sumFav | 本命＝{bin} | 本規格新寫 | `v9.tal.ui.sumFav` |
+| （畫面字）・sumFavNone | 本命：還沒挑 | 本規格新寫 | `v9.tal.ui.sumFavNone` |
+| （畫面字）・find | 一直有：{line} | 本規格新寫 | `v9.tal.ui.sumRow.find` |
+| （畫面字）・kit | 隨身：{line} | 本規格新寫 | `v9.tal.ui.sumRow.kit` |
+| （畫面字）・sumOff | {row}：沒開 | 本規格新寫 | `v9.tal.ui.sumOff` |
+| （畫面字）・sumNeedFav | {row}：先挑本命 | 本規格新寫 | `v9.tal.ui.sumNeedFav` |
+| （畫面字）・keep | 櫃檯{bin}箱多擺 {n} 張 | 本規格新寫 | `v9.tal.ui.sum.keep` |
+| （畫面字）・peek | 戰利品多 {n} 張{bin}唱片 | 本規格新寫 | `v9.tal.ui.sum.peek` |
+| （畫面字）・blind | 盲選一定有一包{bin} | 本規格新寫 | `v9.tal.ui.sum.blind` |
+| （畫面字）・cash | 開局多帶 ${n} | 本規格新寫 | `v9.tal.ui.sum.cash` |
+| （畫面字）・swap | 每輪一次，櫃檯配件換一批 | 本規格新寫 | `v9.tal.ui.sum.swap` |
+| （畫面字）・bestTitle | 本命履歷 | 本規格新寫 | `v9.tal.ui.bestTitle` |
+| （畫面字）・best | {bin}：最遠走到第 {n} 位 | 本規格新寫 | `v9.tal.ui.best` |
+| （畫面字）・bestNone | 挑了本命打一趟，這裡就記一行。 | 本規格新寫 | `v9.tal.ui.bestNone` |
+| （畫面字）・moved | 天賦換新的了，之前點的點數都退回來了。 | 本規格新寫 | `v9.tal.ui.moved` |
+| （畫面字）・runTitle | 這一趟我帶了什麼 | 本規格新寫 | `v9.tal.ui.runTitle` |
+| （畫面字）・runNone | 這一趟沒帶天賦。 | 本規格新寫 | `v9.tal.ui.runNone` |
+| （畫面字）・mark | 本 | 本規格新寫 | `v9.tal.ui.mark` |
+| （畫面字）・markAria | 本命唱片 | 本規格新寫 | `v9.tal.ui.markAria` |
+| （畫面字）・lootFav | 多看的一張 | 本規格新寫 | `v9.tal.ui.lootFav` |
+| （畫面字）・swapBtn | 換一批 | 本規格新寫 | `v9.tal.ui.swapBtn` |
+| （畫面字）・swapLeft | 這一輪還能換 {n} 次 | 本規格新寫 | `v9.tal.ui.swapLeft` |
+| （畫面字）・swapUsed | 這一輪換過了 | 本規格新寫 | `v9.tal.ui.swapUsed` |
+| （畫面字）・swapDone | 配件換了一批。 | 本規格新寫 | `v9.tal.ui.swapDone` |
+| （畫面字）・swapEmpty | 沒有別的配件可以換。 | 本規格新寫 | `v9.tal.ui.swapEmpty` |
 
 ## 活店・小魚・打招呼（第一次見面，一輩子一次）
 

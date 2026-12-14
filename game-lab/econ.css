@@ -272,3 +272,8 @@
 .ec-msg.ec-askt{line-height:1.5;}
 .ec-msg.ec-askt b{margin-right:6px;color:var(--ink,#111);font-weight:700;}
 .ec-askl .tx{font-weight:700;color:var(--ink,#111);}
+/* v9 天賦「換一批」（櫃檯配件那一排最下面一列；econ.js swapRowHTML；dev/v9/build/NOTES-TAL.md 第二段） */
+.ec-swap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line,#ddd);font:12px var(--zh,sans-serif);}
+.ec-swap .ec-swl{min-width:0;color:var(--gray2,#666);}
+.ec-swap .lb-btn{flex:none;min-height:44px;padding:0 16px;font-size:13px;}
+.ec-swap.used .lb-btn{opacity:.45;}
