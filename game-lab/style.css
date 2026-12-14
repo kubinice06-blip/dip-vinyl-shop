@@ -140,6 +140,10 @@ small{font-size:inherit;}
 .lb-sheet.tutintro .lb-ct.dim{opacity:.35;}
 .lb-sheet.tutintro .lb-ct .ar{margin-top:6px;}
 .lb-sheet.tutintro .axl{margin-top:2px;font-size:13px;font-weight:900;letter-spacing:.04em;}
+/* 牌撞牌的那一段（v9 A1b 6）：剋人與被剋兩格底下的屬性字反白成色塊（封套飛到別格去的時候，看得出飛的是哪一種、撞的是哪一種）；
+   撞完（tutorial.js 把封面的 data-bump 拿掉）就還原。左右各多的 4 px 用負邊距吃回去，字的位置與行高都不變。只動樣式，字沒動 */
+.lb-sheet.tutintro .lb-cv[data-bump]~.axl b{color:#fff;padding:0 4px;margin:0 -4px;}
+.lb-sheet.tutintro .lb-cv[data-bump]~.axl b.c{background:var(--c);} .lb-sheet.tutintro .lb-cv[data-bump]~.axl b.o{background:var(--o);} .lb-sheet.tutintro .lb-cv[data-bump]~.axl b.h{background:var(--h);}
 .lb-sheet.tutintro .gl{font-size:10px;line-height:1.35;color:var(--gray2);white-space:nowrap;letter-spacing:-.02em;}
 .lb-sheet.tutintro .row{display:flex;align-items:stretch;gap:10px;margin:8px 0 10px;flex:none;}
 .lb-sheet.tutintro .tri3{flex:none;width:66px;height:59px;align-self:center;}
@@ -151,7 +155,11 @@ small{font-size:inherit;}
 /* 句子裡的「冷門」「經典」「硬蕊」上屬性色（12-10 店主試玩回饋四）：黑底用亮一階的三色（＝對決色背的 --bc2），跟三張底下的小標同一個色相 */
 .lb-sheet.tutintro .say .tx b{font-weight:900;}
 .lb-sheet.tutintro .say .tx b.c{color:#7fb0ee;} .lb-sheet.tutintro .say .tx b.o{color:#b99be0;} .lb-sheet.tutintro .say .tx b.h{color:#ff8a94;}
-.lb-sheet.tutintro .say .nx{position:absolute;right:8px;bottom:2px;font-size:11px;animation:lbBlink 1s steps(1,end) infinite;}
+.lb-sheet.tutintro .say .nx{position:absolute;right:8px;bottom:2px;font-size:11px;animation:lbBlink 1s steps(1,end) infinite;visibility:hidden;}
+.lb-sheet.tutintro .say .nx.on{visibility:visible;}   /* 牌撞牌（v9 回饋六）：有箭頭的句子，▼ 等牌撞完才亮；沒有動畫的句子一出來就亮 */
+/* 窄螢幕（360 寬）：T5 第一段「「硬蕊剋冷門：只是沒幾個人聽過，」16 個字要 230 px，對白框內文原本只有 228 px，折成三行、把面板撐出 17 px 的捲軸
+   （v9 快修輪 e2e-bump 量到；改之前就這樣，舊的 e2e-fb1 F4 只跑 390／375 沒照到）。左右內距與跟相剋圖的間隔各收一點，內文多 10 px，回到兩行 */
+@media (max-width:374px){.lb-sheet.tutintro .row{gap:6px;}.lb-sheet.tutintro .say{padding-left:9px;padding-right:9px;}}
 @keyframes lbBlink{0%,100%{opacity:1;}50%{opacity:0;}}
 /* 包包條（點一格＝唱片資訊：B06） */
 .lb-strip{flex:none;height:44px;display:flex;align-items:center;gap:4px;padding:0 10px 4px;position:relative;font-family:var(--zh);}

@@ -1427,6 +1427,8 @@
     var m = el('div', 'lb-modal');
     m.innerHTML = '<div class="pane ' + (cls || '') + '" role="dialog" aria-modal="true">' + html + (o.foot === false ? '' : '<div class="mfoot"><button type="button" class="lb-btn pri wide" data-x="1">關閉</button></div>') + '</div>';
     var held = duelHold(true);
+    // 視窗開在牌撞牌上（教學六手結算那幾步、唱盤前老闆那六句；v9 A1b 9）：正在演的那一段直接做完、不出聲（不然動畫在視窗後面照演、撞擊聲照響）
+    try { var T0 = TUT(); if (T0 && T0.settleBump) T0.settleBump(); } catch (e) { console.error(e); }
     var close = function () {
       if (m.parentNode) m.remove(); UI.modal = null;
       if (m._off) m._off.forEach(function (f) { try { f(); } catch (_) {} });
@@ -2069,7 +2071,7 @@
           var b = beats[i++];
           if (b.if && !ctx.flags[b.if]) return next();
           if (ctx.skipBeat && ctx.skipBeat(b)) return next();
-          if (typeof ctx.onBeat === 'function') { try { ctx.onBeat(b); } catch (e) { console.error(e); } }   // 這一句要開口了（序章猜中有賞那一句的吐司；ctx.onBeat 沒給＝不叫）
+          if (typeof ctx.onBeat === 'function') { try { ctx.onBeat(b); } catch (e) { console.error(e); } }   // 這一句要開口了（序章猜中那一句 O8r 的吐司；ctx.onBeat 沒給＝不叫）
           return runBeat(b, onUi).then(next);
         };
         return next();
@@ -2194,7 +2196,8 @@
   }
 
   // 猜中有賞（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五）：給多少＝engine guessBonusOf(C)（content C.guessBonus.money；沒設＝0＝整件事不發生）。
-  //   老闆那一句（script.prologue O8g，bonus 'guess'）開口時出吐司；錢不在這裡加：acePickAndCreate → createRun({ guessRight }) → engine newRun 開局多這筆（run.guess）
+  //   老闆「……你眼光真不錯。」（script.prologue O8r，bonus 'guess'）開口那一刻出吐司（店主 12-13，v9 回饋五：原本另外一句 O8g「猜中的有賞。」拿掉，吐司搬到這一句）；
+  //   錢不在這裡加：acePickAndCreate → createRun({ guessRight }) → engine newRun 開局多這筆（run.guess）
   function guessBonusNow() { return E && typeof E.guessBonusOf === 'function' ? E.guessBonusOf(C) | 0 : 0; }
   function guessBonusBeat(b, ctx) {
     if (!b || b.bonus !== 'guess' || !(ctx && ctx.flags && ctx.flags.guessBonus)) return;
@@ -2217,7 +2220,7 @@
         qsa('.lb-ct', s).forEach(function (x) { var xid = x.getAttribute('data-cid'); x.classList.toggle('right', xid === ctx.tonightId); x.classList.toggle('wrong', xid !== ctx.tonightId && xid === id); });
         sfx(right ? 'readHit' : 'tick');
         ctx.flags.guessRight = right; ctx.flags.guessWrong = !right; ctx.guessed = tierOfCard(id);
-        ctx.flags.guessBonus = right && guessBonusNow() > 0;       // 店主 12-10：猜中有賞（O8g 那一句只在這個旗標亮時播；錢在挑完王牌建 run 時由 engine 加，createRun 的 guessRight）
+        ctx.flags.guessBonus = right && guessBonusNow() > 0;       // 店主 12-10：猜中有賞（O8r 開口時的吐司只在這個旗標亮時出；錢在挑完王牌建 run 時由 engine 加，createRun 的 guessRight）
         setTimeout(function () { closeSheet(s); res(right); }, 900 / speed());
       });
       autoAct(function () { var b = UI.auto && UI.auto.guess ? qs('.lb-ct[data-cid="' + cssEsc(UI.auto.guess === 'right' ? ctx.tonightId : ids.filter(function (x) { return x !== ctx.tonightId; })[0]) + '"] [data-pick]', s) : qs('[data-pick]', s); if (b) b.click(); });
@@ -2226,6 +2229,13 @@
   // 唱盤前（教學那條路；C.tutorial.intro）：老闆攤開猜歌那三張（三軸各 7 星），一句一句講，一句亮一條箭頭（相剋圖＝盤面那張，DipLabDuel.triSVG）。
   //   點面板任何地方＝下一句（每句出現 280 ms 內的點不算，防連點跳句）；不點就停在這一句（12-10 店主試玩回饋六；自動遊玩與 ?fast=1 照舊照閱讀時間往下走）。講完把最後一句留在對白框，接著遇敵
   //   句子裡的「冷門」「經典」「硬蕊」上屬性色（回饋四；colorZh，跟教學結果句同一個做法；黑底用亮一階的那三色＝對決色背的 --bc2）
+  //   牌撞牌（店主 12-13，v9 回饋六「教相剋的時候 讓牌去碰被剋的那張牌」）：有箭頭的句子（T3–T6），箭頭先亮、剋人的那張封面再滑過去撞被剋的那張
+  //   （撞到那一刻閃一下＋火花，被撞的晃、歪、暗一下，慢一點才回正；tutorial.js DipLabTut.bump）；一條箭頭撞一次、照 tri 的順序（T6 三連撞）。
+  //   ▼ 等這一段演完才亮（.nx.on）；演到一半點一下＝直接演完（再點才下一句）；?fast=1／自動遊玩到時間照樣往下走（演到一半就直接收掉）。減少動態＝不滑，只做亮暗與去色
+  //   A1b（12-13 收尾）：(2) 句子出現後等 lead（450 ms）才起跑，眼睛先讀字；(3) T3／T4／T5 演完（或點一下收掉）留痕跡＝被剋的那張停在歪、縮、暗的樣子，
+  //     換句（或面板收掉）才回正；T6 三撞各自回正，不留；(4) T6 的相剋圖一次只亮現在撞的那一條，三撞都演完（或點一下收掉）才三條全亮；
+  //     (6) 撞的那一段，兩格底下的屬性字反白（style.css：.lb-cv[data-bump]~.axl，只動樣式）；(9) 開 ⏸／? 視窗＝正在演的直接做完、不出聲（modal → DipLabTut.settleBump）
+  var INTRO_BUMP = { lead: 450, ms: 720, seqMs: 680 };   // 句子出現後等 lead 才起跑；一次 ms；T6 三連撞每次 seqMs（450＋680×3＋收尾≒2.5 秒）
   function tutIntroPanel(sc) {
     var I = C.tutorial && C.tutorial.intro, lines = (I && I.lines) || [];
     if (!lines.length) return Promise.resolve();
@@ -2241,11 +2251,39 @@
         '<div class="row"><div class="tri3" aria-hidden="true"></div>' +
         '<button type="button" class="say"><span class="nm">' + esc((I && I.who) || '老闆') + '</span><span class="tx"></span><span class="nx" aria-hidden="true">▼</span></button></div>';
       var s = sheet(html, 'tutintro');
-      var tri = qs('.tri3', s), tx = qs('.say .tx', s), k = -1, at = 0, timer = 0, done = false;
+      var tri = qs('.tri3', s), tx = qs('.say .tx', s), nx = qs('.say .nx', s), k = -1, at = 0, timer = 0, done = false, bump = null, mark = null;
+      // 屬性 → 那張封面（三張照 TIERS 排：經典、冷門、硬蕊）；動的是封面，底下的字不動
+      function cvOf(ax) { var t = TIERS.filter(function (x) { return C.aceAxis[x] === ax; })[0]; return t ? qs('.lb-ct[data-tier="' + t + '"] .lb-cv', s) : null; }
+      function ready(on) { if (nx) nx.classList.toggle('on', !!on); }
+      function triShow(on) { if (tri) tri.innerHTML = DU && DU.triSVG ? DU.triSVG(on, 'lbti') : ''; }
+      // bump＝還在演的那一段；mark＝演完留在牌上的痕跡（被剋的那張停住的樣子），換句或面板收掉才收
+      function stopBump() { var b = bump; bump = null; if (b) { try { b.finish(); } catch (e) { console.error(e); } } }                       // 直接做完（痕跡留著）
+      function clearBump() { var b = bump, m = mark; bump = mark = null; if (m || b) { try { (m || b).release(); } catch (e) { console.error(e); } } }   // 整個收掉、回正（還在演的不用先做完）
+      function startBump(L, edges) {
+        var T = W.DipLabTut, many = edges.length > 1;
+        clearBump();
+        if (!edges.length || L.bump === false || !T || !T.bump || !T.bumpSeq) { triShow(edges); ready(true); return; }
+        ready(false);
+        triShow(many ? [edges[0]] : edges);          // 一次只亮現在撞的那一條（T6）；一條的句子照舊就是那一條
+        var my = bump = mark = T.bumpSeq(edges.map(function (e, i) {
+          return function () {
+            var a = cvOf(e[0]), v = cvOf(e[1]);
+            if (many && i) triShow([e]);
+            return a && v ? T.bump(a, v, { delay: i ? 0 : INTRO_BUMP.lead, ms: many ? INTRO_BUMP.seqMs : INTRO_BUMP.ms, speed: speed(), raise: a.closest('.lb-ct'), stay: !many }) : null;
+          };
+        }));
+        // 這一串演完了（自己演完、點一下收掉、開視窗收掉）：T6 三條全亮、▼ 亮。已經換句的不管（那一串是 clearBump 收掉的，新的一句畫自己的箭頭）
+        my.after = function () {
+          if (mark !== my || my.seen) return; my.seen = true;
+          if (many) triShow(edges);
+          if (bump === my) bump = null;
+          if (!bump && !done) ready(true);
+        };
+        my.done.then(my.after);
+      }
       function show() {
         var L = lines[k], on = [].concat(L.tri || []);
         tx.innerHTML = (String(L.text || '').match(/[^，。！？]+[，。！？」]*/g) || []).map(function (g) { return '<span class="sg">' + colorZh(g) + '</span>'; }).join('');   // 只在標點後面換行
-        if (tri) tri.innerHTML = DU && DU.triSVG ? DU.triSVG(on, 'lbti') : '';
         // 亮哪幾張：lit 'all'＝三張各亮自己那一色；一條箭頭＝那兩張亮、第三張淡
         var lit = L.lit === 'all' || on.length !== 1 ? ATTRS.slice() : [on[0][0], on[0][1]];
         qsa('.lb-ct', s).forEach(function (x) { var ax = C.aceAxis[x.getAttribute('data-tier')]; x.classList.toggle('lit', lit.indexOf(ax) >= 0); x.classList.toggle('dim', lit.indexOf(ax) < 0); });
@@ -2253,10 +2291,12 @@
         clearTimeout(timer);
         if (selfGo()) timer = setTimeout(next, Math.min(6500, 1400 + 140 * (L.text || '').length) / speed());
         s.setAttribute('data-line', L.id || '');
+        startBump(L, on);                        // 箭頭先亮（startBump 裡畫相剋圖），牌等一拍再撞
         autoAct(next, 160);
       }
       function next() {
         if (done) return;
+        clearBump();                             // 換句、面板收掉、到時間自己往下走（?fast=1、自動遊玩）：還在演的直接收掉，上一句留在牌上的痕跡也回正
         if (++k >= lines.length) {
           done = true; clearTimeout(timer);
           // 最後一句留在對白框（面板收掉後不要閃回 O21 那句），直到盤面滑進來
@@ -2266,7 +2306,11 @@
         if (k > 0) sfx('tick');
         show();
       }
-      s.addEventListener('click', function () { if (done || now() - at < 280) return; next(); });
+      s.addEventListener('click', function () {
+        if (done || now() - at < 280) return;
+        if (bump && bump.running()) { var b0 = bump; stopBump(); if (b0.after) b0.after(); return; }   // 牌還在撞：這一下只把動畫做完（被剋的那張停在歪掉的樣子、T6 三條全亮、▼ 亮起來）；再點才下一句
+        next();
+      });
       next();
       roomForSheet(s);
     });
@@ -3572,7 +3616,7 @@
     o = o || {};
     var tonight = tonightId();
     var ctx = { flags: {}, quiet: !soundOn(), tonightId: tonight, tonightTier: tierOfCard(tonight), defaultTier: tierOfCard(tonight), quietDoor: !!o.fromIntro };
-    ctx.onBeat = function (b) { guessBonusBeat(b, ctx); };          // 店主 12-10：猜中有賞那一句的吐司
+    ctx.onBeat = function (b) { guessBonusBeat(b, ctx); };          // 店主 12-10：猜中的吐司（12-13 起掛在 O8r「……你眼光真不錯。」）
     abandonRun(save.run); save.run = null; persist();
     go('scene', { p: 'door', f: 'hide', o: 'counter', noCrowd: true, stripState: { ace: null, bag: [] }, start: function (sc) {
       var dlg = Dialogue(sc, ctx);

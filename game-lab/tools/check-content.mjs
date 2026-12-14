@@ -1164,7 +1164,7 @@ export function scriptProblems(C, L) {
   }
   const P = S.prologue || [], Ep = S.epilogueWin || [];
   const ids = P.map(b => b.id).join(' ');
-  ok(ids === 'O2 O3 O4 O5a O5b O6 O7 O8r O8g O8w O9 O10 O11 O12 O13 O14 O15 O16 O17 O18 O19 O20 O21', 'script.prologue 的 id 與順序（O1 拿掉、內容在開頭旁白 C.intro；店主 11-10。O8g＝猜中有賞那一句，店主 12-10）：' + ids);
+  ok(ids === 'O2 O3 O4 O5a O5b O6 O7 O8r O8w O9 O10 O11 O12 O13 O14 O15 O16 O17 O18 O19 O20 O21', 'script.prologue 的 id 與順序（O1 拿掉、內容在開頭旁白 C.intro；店主 11-10。O8g「猜中的有賞。」拿掉；店主 12-13，v9 回饋五）：' + ids);
   // 開頭旁白＋玻璃倒影捏人（店主 11-10 定稿，逐字）
   const IN = C.intro || {}, INL = IN.lines || [];
   ok(INL.map(x => x.id).join(' ') === 'I1 I2' && INL[0].text === '雨下個不停。巷子深處，有人輕輕推開那扇半掩的門，門上的鈴鐺清脆一響，隨即被雨聲吞沒。' && INL[1].text === '玻璃門晃了晃，映出推門的人。' && INL.every(x => x.tag === '店主'), 'C.intro.lines：I1、I2 逐字（店主）');
@@ -1183,10 +1183,15 @@ export function scriptProblems(C, L) {
   for (const [id, t] of Object.entries(D2)) ok(by(id).text === t, id + ' 要逐字是「' + t + '」');
   ok(by('O7').ui === 'guess' && by('O9').ui === 'acePick' && by('O12').ui === 'recs' && by('O13').ui === 'bargain' && by('O21').ui === 'duel', '序章的面板：O7 猜歌、O9 挑王牌、O12 四張、O13 特價區、O21 接受對決');
   ok(by('O8r').if === 'guessRight' && by('O8w').if === 'guessWrong', 'O8r／O8w：猜中／猜錯');
-  // 猜中有賞（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五）：O8g 緊跟在 O8r 後面、只在 flags.guessBonus 播、bonus 'guess'（畫面那一刻出吐司）；
-  //   C.guessBonus＝{ money 正整數（≤ 開局的錢，不讓它比開局還大）, toast 有 {n} }；engine 讀同一個數字（guessBonusOf）
-  { const g = by('O8g'), GB = C.guessBonus || {};
-    ok(g.who === '老闆' && g.text === '「猜中的有賞。」' && g.tag === '新' && g.if === 'guessBonus' && g.bonus === 'guess' && !g.ui && !g.set, 'O8g：老闆「猜中的有賞。」只在猜中而且有獎勵時播（if guessBonus、bonus guess）');
+  // 猜中有賞（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五；12-13 v9 回饋五「一開始猜中專輯不要寫那個台詞很俗」）：
+  //   老闆另外那一句 O8g「猜中的有賞。」拿掉、不准回來；獎金照給，吐司掛在 O8r（原句，字不動）：bonus 'guess'＝這一句開口那一刻畫面出吐司（只在 flags.guessBonus 亮時）。
+  //   整份劇本只有 O8r 帶 bonus；C.guessBonus＝{ money 正整數（≤ 開局的錢，不讓它比開局還大）, toast 有 {n} }；engine 讀同一個數字（guessBonusOf）
+  { const g = by('O8r'), GB = C.guessBonus || {};
+    const all = Object.keys(S).flatMap(k => Array.isArray(S[k]) ? S[k] : []);
+    ok(!P.some(b => b.id === 'O8g') && !all.some(b => /猜中的有賞/.test(typeof b.text === 'string' ? b.text : JSON.stringify(b.text || ''))), 'O8g「猜中的有賞。」拿掉了（店主 12-13），整份劇本沒有這一句');
+    ok(g.who === '老闆' && g.tag === '原句' && g.if === 'guessRight' && g.bonus === 'guess' && !g.ui, 'O8r：猜中才播（if guessRight）、bonus guess（開口那一刻出猜中的吐司）');
+    ok(all.filter(b => b.bonus != null).map(b => b.id + ':' + b.bonus).join(' ') === 'O8r:guess', '劇本裡只有 O8r 帶 bonus（guess）：' + all.filter(b => b.bonus != null).map(b => b.id + ':' + b.bonus).join(' '));
+    ok(!all.some(b => b.if === 'guessBonus'), '沒有哪一句的 if 還是 guessBonus（那個旗標只管吐司出不出）');
     ok(Number.isInteger(GB.money) && GB.money > 0 && GB.money <= ((C.economy || {}).start | 0), 'guessBonus.money：正整數、不超過開局的錢，現在 ' + GB.money);
     ok(typeof GB.toast === 'string' && GB.toast.includes('{n}') && !/[—–]/.test(GB.toast) && C.guessBonusTag === '新', 'guessBonus.toast：有 {n}、有 guessBonusTag');
     ok(Object.keys(GB).sort().join(',') === 'money,toast', 'guessBonus 只有 money／toast 兩個鍵：' + Object.keys(GB).join(',')); }
@@ -1251,6 +1256,11 @@ export function tutorialProblems(C) {
     else ok(typeof s.text === 'string' && s.text, w + '：沒有台詞');
     if (s.tri) ok(Array.isArray(s.tri) && s.tri.every(x => ['oc', 'ch', 'ho'].includes(x)), w + '：tri 只能是 oc／ch／ho');
     if (s.learn) { ok(LEARN[s.learn], w + '：learn ' + s.learn + ' 不在 learned'); learnOrder.push(s.learn); }
+    // 牌撞牌（店主 12-13，v9 回饋六）：只給結算時講的步驟。A1b：相剋圖三顆圓互撞（'tri'）拿掉了，只剩牌桌上那兩張的 hit／bounce
+    if (s.bump != null) {
+      ok(['hit', 'bounce'].includes(s.bump), w + '：bump 只能是 hit／bounce');
+      ok(res, w + '：bump 只給結算時講的步驟（target 含 result）');
+    }
     // FIXLIST 11：每手「點那張（allow {pick}、point／target card:pick）→ 點那個屬性＝丟（allow {pick, throw}、point／target pick、look card:pick）」
     if (s.kind === 'do') {
       const al = s.allow || {};
@@ -1275,6 +1285,26 @@ export function tutorialProblems(C) {
   const after1 = steps.filter((s, k) => handOf[k] === 1 && s.kind === 'say' && (s.target || []).includes('result'));
   const callouts = steps.filter(s => hint1 && typeof s.text === 'string' && s.text.includes('『' + hint1.key + '』就是'));
   ok(hint1 && callouts.length === 1 && after1.includes(callouts[0]), 'tutorial：第 1 手結算後老闆點破關鍵字『' + (hint1 && hint1.key) + '』一次');
+  // 牌撞牌（店主 12-13，v9 回饋六）：哪幾步演、演哪一種是定好的；演的要跟那一手真的結果對得上（剋中才撞、剋不動才彈），三張王牌都一樣
+  { const bumps = steps.filter(s => s.bump != null).map(s => s.id + ':' + s.bump).join(' ');
+    ok(bumps === 'k3:hit c3:hit h3:hit b3:bounce', 'tutorial.steps 的 bump：k3／c3／h3 撞（hit）、b3 彈回來（bounce），其他步驟都不演；現在 ' + bumps);
+    // h4（指相剋圖那一步）：三條箭頭照舊都亮，但不演（A1b：相剋圖太小看不出誰撞誰，唱盤前 T6 才剛演過同樣的三連撞）
+    { const h4 = steps.find(s => s.id === 'h4') || {};
+      ok(JSON.stringify(h4.tri) === JSON.stringify(['oc', 'ch', 'ho']), 'tutorial.steps.h4：三條箭頭照 冷門→經典、經典→硬蕊、硬蕊→冷門 的順序');
+      ok(!('bump' in h4), 'tutorial.steps.h4：不演牌撞牌（沒有 bump 欄位）'); }
+    steps.forEach((s, k) => {
+      if (s.bump !== 'hit' && s.bump !== 'bounce') return;
+      for (const t of TIERS) {
+        const ex = ((T.expect || {})[t] || [])[handOf[k] - 1] || {};
+        if (s.bump === 'hit') ok(ex.kind === 'counter' && ex.toE > 0 && !ex.toP && !ex.blocked, 'tutorial.steps.' + s.id + '（' + t + '）：bump hit 那一手要是剋中、扣到他（expect ' + JSON.stringify(ex) + '）');
+        else ok(ex.blocked === 'gap' && ex.kind !== 'counter', 'tutorial.steps.' + s.id + '（' + t + '）：bump bounce 那一手要是剋不動（expect ' + JSON.stringify(ex) + '）');
+      }
+    });
+    // 唱盤前老闆六句：T3／T4／T5 各一條箭頭（＝各撞一次）、T6 三條照順序（＝三連撞）；T1／T2 沒有箭頭（不撞）
+    const IL = ((T.intro || {}).lines) || [], tr = id => JSON.stringify((IL.find(l => l.id === id) || {}).tri || null);
+    ok(tr('T1') === 'null' && tr('T2') === 'null' && tr('T3') === '["oc"]' && tr('T4') === '["ch"]' && tr('T5') === '["ho"]' && tr('T6') === '["oc","ch","ho"]',
+      'tutorial.intro：T3 冷門→經典、T4 經典→硬蕊、T5 硬蕊→冷門 各一條箭頭，T6 三條照這個順序（牌撞牌照箭頭演）；現在 ' + ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'].map(tr).join(' '));
+    ok(!IL.some(l => 'bump' in l), 'tutorial.intro：六句不加 bump 欄位（照 tri 演）'); }
   for (const t of TIERS) {
     const pick = (((T.script || {})[t]) || {}).pick || [];
     ok(pick.length === 6, 'tutorial.script.' + t + '.pick：6 手');

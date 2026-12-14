@@ -153,6 +153,7 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
       menu: document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt').length, choice: !!document.querySelector('.lb-dq .nx.on.choice'),
       next: !/[?&]fast=1/.test(location.search) && !!document.querySelector('.lb-dq .nx.on:not(.choice)'),   // 12-10 店主試玩回饋六：不加速＝對白不自己走，▼ 亮了要點（?fast=1 照舊自己走，不點）
       ec: !!document.querySelector('.ec-drawer [data-a=tog]'), run: !!(window.__lab && window.__lab.run),
+      tiReady: !!document.querySelector('.lb-sheet.tutintro .say .nx.on'),   // 唱盤前：▼ 亮了（v9 回饋六：有箭頭的句子，牌撞完才亮）
       picked: !!(window.__lab && window.__lab.run && window.__lab.run.shop && window.__lab.run.shop.bargainPicked)
     }));
     if (st.s === 'duel') return true;
@@ -161,9 +162,9 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
     if (o.until === 'bargainDone' && st.picked) return true;
     if (st.arming) { await sleep(100); continue; }
     if (st.ec || /bargain/.test(st.sheet)) { await sleep(300); if (await answerBargain(page)) { page._clicks += 4; bargainCounted = true; } await sleep(300); continue; }
-    // 唱盤前（教學那條路）：老闆攤開三張講相剋，點一下一句（每句 280 ms 內的點不算）
+    // 唱盤前（教學那條路）：老闆攤開三張講相剋，點一下一句（每句 280 ms 內的點不算）。v9 回饋六：T3–T6 牌會撞，▼ 亮了才點（動畫中的點只會把動畫做完、不換句）
     if (o.until === 'tutintro' && /tutintro/.test(st.sheet)) return true;
-    if (/tutintro/.test(st.sheet)) { await sleep(320); await jsClick(page, '.lb-sheet.tutintro .say'); await sleep(120); continue; }
+    if (/tutintro/.test(st.sheet)) { if (!st.tiReady) { await sleep(80); continue; } await sleep(320); await jsClick(page, '.lb-sheet.tutintro .say'); await sleep(120); continue; }
     if (/guess/.test(st.sheet)) {
       await sleep(300);
       if (o.onGuess) { const f = o.onGuess; o.onGuess = null; await f(); }
@@ -324,8 +325,9 @@ export async function tapHot(page, pred) {
 }
 
 // ---- 教學（v4 六手 18 步）：照 DipLabTut 的步驟真點；回傳 {hands:[clash], log:[點錯的紀錄], learned}
+// v9 回饋六：結算時講的步驟（k3／c3／h3／h4／b3）牌會撞，撞完（debug().bump 變 false）▼ 才亮；撞到一半的點只會把動畫做完、不換步，所以等它演完再回去
 export async function waitStep(page, id, ms = 15000) {
-  await page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && (t.mode === 'say' || t.mode === 'do'); }, id, { timeout: ms });
+  await page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && (t.mode === 'say' || t.mode === 'do') && !t.bump; }, id, { timeout: ms });
   await sleep(430);
 }
 export async function walkTutorial(page, w, h, variant = 'plain') {

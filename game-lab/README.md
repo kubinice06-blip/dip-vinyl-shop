@@ -239,6 +239,7 @@ LAB_SIZES=$S node game-lab/tests/e2e-duel.mjs                # 對決盤面（in
 LAB_SIZES=$S node game-lab/tests/e2e-econ.mjs                # 經濟介面（econ-harness＋index.html #21–#31；#7 包包 8／24 張直接買、#15 錢不夠指去櫃檯＋櫃檯「賣給老闆」（24 張格子捲、賣、交還、留 5 張）、#29 包包面板只看＋點老闆賣給老闆、#31 去櫃檯的提示）
 LAB_SIZES=$S LAB_SCREENS=title,night node game-lab/tests/e2e-taps.mjs   # 真點每個熱點與家具（標題、來客）
 node game-lab/tests/e2e-prologue.mjs                         # 序章時間軸 P1–P13（390×664、速度 1）
+LAB_SIZES=$S node game-lab/tests/e2e-bump.mjs               # 教相剋時牌撞牌（v9 回饋六）BU1–BU10：唱盤前 T3–T6、教學 k3／c3／h3／h4／b3；看完整段、演到一半點一下、減少動態、?fast=1（一個尺寸約 5 分鐘）
 LAB_SIZES=$S node game-lab/tests/e2e-intro.mjs              # 開頭旁白＋玻璃倒影捏人（?debug=1 預設不演，這支加 &intro=1）
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-apex.mjs   # 頂點卡試做（?apex=1）：挑王牌面板、能力框、跳過序章（解鎖制：擁有的卡先放進存檔）
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-unlock.mjs # 流派與頂點卡解鎖：新存檔只有初始派、鎖住的派點不了、打倒藏家掉被剋那派、旗標開沒收到的卡不能挑
