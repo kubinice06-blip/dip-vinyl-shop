@@ -53,6 +53,16 @@
 #tut .tut-bub.up::after{display:block;bottom:-7px}
 #tut .tut-bub.down::after{display:block;top:-7px;-webkit-transform:translateX(-50%) rotate(225deg);transform:translateX(-50%) rotate(225deg)}
 
+/* 牌撞牌（店主 12-13，v9 回饋六）：動畫還在演＝▼ 先不亮（做完才亮；動畫中點一下＝直接做完） */
+#tut .tut-bub.anim .nx{visibility:hidden}
+/* 撞到那一刻的一下閃光（tutorial.js bumpPair；位置與大小由程式給，中心點對在兩張相碰的地方）：白心金邊的八角星；.blk＝戳不動（彈回來）的一圈白環（黑邊） */
+#tutHits{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+.tut-hit{position:fixed;display:block;pointer-events:none;background:radial-gradient(circle,#fff 0 34%,#f0c75e 35% 100%);
+  -webkit-clip-path:polygon(50% 0,60% 26%,85% 15%,74% 40%,100% 50%,74% 60%,85% 85%,60% 74%,50% 100%,40% 74%,15% 85%,26% 60%,0 50%,26% 40%,15% 15%,40% 26%);
+  clip-path:polygon(50% 0,60% 26%,85% 15%,74% 40%,100% 50%,74% 60%,85% 85%,60% 74%,50% 100%,40% 74%,15% 85%,26% 60%,0 50%,26% 40%,15% 15%,40% 26%);
+  -webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+.tut-hit.blk{background:transparent;-webkit-clip-path:none;clip-path:none;box-sizing:border-box;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #111,inset 0 0 0 2px #111}
+
 /* 一次性小提示：同一顆泡泡，金邊、稍微透一點，表示「不用理它也可以」 */
 #tutTip .tut-tip{border-color:var(--gold,#b8860b);min-height:48px;padding-top:6px;padding-bottom:7px;background:rgba(255,255,255,.97)}
 #tutTip .tut-tip .tx{font-size:14px;line-height:20px}

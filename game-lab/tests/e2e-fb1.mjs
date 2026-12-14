@@ -200,6 +200,8 @@ async function runPrologue(browser, w, h) {
           seen.push(`${I.id} ${I.lines} 行（${I.words.map(x => x[0] + '＝' + x[1]).join('、')}；對比 ${I.words.map(x => contrast(x[2]).toFixed(1)).join('／')}）`);
         }
         if (I.id === 'T6') break;
+        // v9 回饋六：T3–T5 牌會撞，▼ 亮了才點（撞到一半的點只會把動畫做完、不換句）
+        await page.waitForFunction(() => !!document.querySelector('.lb-sheet.tutintro .say .nx.on'), null, { timeout: 5000 }).catch(() => {});
         await sleep(320); await jsClick(page, '.lb-sheet.tutintro .say'); await sleep(250);
       }
       if (seen.length !== 3) w4.push('沒走到 T3–T5（' + seen.length + '）');

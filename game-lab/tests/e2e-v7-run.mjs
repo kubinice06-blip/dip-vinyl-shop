@@ -14,7 +14,7 @@
 //
 //   R3（每個尺寸一趟；V7RUN_DIE=0 不跑）：v7 的新局用亂打的策略打到陣亡（中間會遇到說情重打）→ 結算畫面：沒有壞字、沒有錯誤。
 //   R0n（每個尺寸一趟；V7RUN_FRESH=0 不跑）：新帳號（沒有存檔、不帶 &v7=0）＝序章那一趟，照店主的走法（12-10 獨立驗證二，dev/v7/ui/VERIFY-2.md）：
-//        開頭旁白（&intro=1；每一句不點就不走）→ 捏人「先隨便」→ 猜今晚那一張（猜中：錢多 $500、「猜中的有賞。」只說一次、浮字一次）→ 看向老闆
+//        開頭旁白（&intro=1；每一句不點就不走）→ 捏人「先隨便」→ 猜今晚那一張（猜中：錢多 $500、浮字一次而且在「……你眼光真不錯。」那一句出；「猜中的有賞。」12-13 拿掉了，不准念）→ 看向老闆
 //        → 相剋三句（T3–T5 的字與兩個上色的詞照 content）→ 教學六手（每一手的結果＝C.tutorial.expect、你出的＝老闆送的那四張的最高屬性）→ 序章打完 → 一路打到第 9 位。
 //        V7RUN_FRESH_MODE=direct＝舊的走法（直接開打、不看教學）；V7RUN_FRESH_TO＝走到第幾位（預設 9）；V7RUN_FRESH_SEEDS＝這一趟的種子（陣亡換下一個，最多三個）。
 //        店主 12-10（dev/v7/ui/FEEDBACK-1.md 一）起：這一趟開局就有 v7 快照（十一條）；序章那一場照舊規則、舊畫面（對決沒有快照、整頁沒有 v7 開頭的 class）；
@@ -151,14 +151,15 @@ async function walk(browser, o) {
       // 收集器（抄 e2e-v7 V19）：對白框念過的每一句（逐句最後的樣子）、出現過的吐司
       const K = await C(page, () => {
         const E = window.DipLabEngine, Kc = window.DipLabContent, T = ['hall', 'pearl', 'heresy'], seed = new URLSearchParams(location.search).get('seed');
-        const g = window.__g = { lines: [], toasts: [] }, seenT = new Set();
+        const g = window.__g = { lines: [], toasts: [], toastAt: [] }, seenT = new Set();
         new MutationObserver(() => {
-          document.querySelectorAll('.lb-toast').forEach(t => { if (!seenT.has(t)) { seenT.add(t); g.toasts.push(t.textContent); } });
+          document.querySelectorAll('.lb-toast').forEach(t => { if (!seenT.has(t)) { seenT.add(t); g.toasts.push(t.textContent); g.toastAt.push(window.__lab.beat || null); } });   // toastAt：吐司出現那一刻對白框在哪一句
           const tx = document.querySelector('.lb-dq .tx'), s = tx ? tx.textContent : '';
           if (s) { const L = g.lines, last = L[L.length - 1]; if (last != null && s.startsWith(last)) L[L.length - 1] = s; else if (last == null || !last.startsWith(s)) L.push(s); }
         }).observe(document.body, { childList: true, subtree: true, characterData: true });
         const n = E.guessBonusOf(Kc);
-        return { tier: T[E.fnv1a32(seed + '#tonight') % 3], start: Kc.economy.start, bonus: n, line: (Kc.script.prologue.find(b => b.id === 'O8g') || {}).text || '', toast: Kc.guessBonus ? Kc.guessBonus.toast.replace('{n}', E.moneyText(n)) : '',
+        const PB = Kc.script.prologue, byId = id => PB.find(b => b.id === id) || {};
+        return { tier: T[E.fnv1a32(seed + '#tonight') % 3], start: Kc.economy.start, bonus: n, gone: '「猜中的有賞。」', hasO8g: PB.some(b => b.id === 'O8g' || /猜中的有賞/.test(typeof b.text === 'string' ? b.text : '')), o8r: byId('O8r').text, o9: byId('O9').text, toast: Kc.guessBonus ? Kc.guessBonus.toast.replace('{n}', E.moneyText(n)) : '',
           T3: ((Kc.tutorial.intro && Kc.tutorial.intro.lines) || []).filter(l => /^T[345]$/.test(l.id)).map(l => [l.id, l.text]), gifts: Kc.gifts, expect: Kc.tutorial.expect };
       });
       await station('標題', { sig: false });
@@ -200,11 +201,13 @@ async function walk(browser, o) {
         for (const [id, text] of K.T3) { const got = T.lines.find(l => l[0] === id); if (!got || got[1] !== text) issue('唱盤前', id + ' 的字不是 content 那一句：' + J(got)); else if (got[2].split('、').length !== 2) issue('唱盤前', id + ' 沒有兩個上色的屬性詞：' + got[2]); }
         if (!(await prologueToDuel(page, 'tut', K.tier))) throw new Error('序章沒有進到對決（教學那條路）');
         dbg(o.tag, '進教學那一場', J(T.lines.map(l => l[0])));
-        // (d) 猜中有賞：那一句緊接在「……你眼光真不錯。」後面念一次、吐司一次、這一趟開局多 bonus
-        const G = await C(page, () => { const r = window.__lab.run, g = window.__g; return { money: r.money, guess: 'guess' in r ? r.guess : null, lines: g.lines.slice(), toasts: g.toasts.slice(), ace: r.ace }; });
-        const iR = G.lines.findIndex(x => /眼光真不錯/.test(x)), iG = G.lines.indexOf(K.line);
-        T.guess = { money: G.money, guess: G.guess, line: G.lines.filter(x => x === K.line).length, toast: G.toasts.filter(x => x === K.toast).length, after: iR >= 0 && iG === iR + 1 };
-        if (!(K.bonus > 0 && G.money === K.start + K.bonus && G.guess === K.bonus && T.guess.line === 1 && T.guess.toast === 1 && T.guess.after)) issue('猜中有賞', J(T.guess) + '（要：開局 ' + (K.start + K.bonus) + '、「' + K.line + '」緊接在眼光真不錯後面一次、吐司「' + K.toast + '」一次）');
+        // (d) 猜中有賞（店主 12-13，v9 回饋五：「猜中的有賞。」那一句拿掉）：劇本沒有 O8g、對白框沒念過那一句、「……你眼光真不錯。」下一句就是 O9；
+        //     吐司剛好一次、出現那一刻對白框在 O8r；這一趟開局多 bonus
+        const G = await C(page, () => { const r = window.__lab.run, g = window.__g; return { money: r.money, guess: 'guess' in r ? r.guess : null, lines: g.lines.slice(), toasts: g.toasts.slice(), toastAt: g.toastAt.slice(), ace: r.ace }; });
+        const iR = G.lines.indexOf(K.o8r), iT = G.toasts.indexOf(K.toast);
+        T.guess = { money: G.money, guess: G.guess, line: G.lines.filter(x => /猜中的有賞/.test(x)).length, toast: G.toasts.filter(x => x === K.toast).length, toastAt: iT >= 0 ? G.toastAt[iT] : null, next: iR >= 0 && G.lines[iR + 1] === K.o9 };
+        if (!(K.bonus > 0 && !K.hasO8g && G.money === K.start + K.bonus && G.guess === K.bonus && T.guess.line === 0 && T.guess.toast === 1 && T.guess.toastAt === 'O8r' && T.guess.next))
+          issue('猜中有賞', J(T.guess) + '（要：開局 ' + (K.start + K.bonus) + '、「' + K.gone + '」不念（劇本沒有 O8g ' + !K.hasO8g + '）、「眼光真不錯」下一句是 O9、吐司「' + K.toast + '」一次而且在 O8r 出）');
         if (G.ace !== K.tier) issue('序章', '王牌不是今晚那一派 ' + G.ace + ' ≠ ' + K.tier);
       } else
       if (!(await prologueToDuel(page, 'direct'))) throw new Error('序章沒有進到對決');
@@ -653,7 +656,7 @@ for (const [w, h] of SIZES) {
         console.log(`      （R0n [${size}] 種子 ${fseed} 在第 ${Rn.maxPos} 位陣亡，換種子重走）`);
       }
       const rr = Rn.resumed || {}, fl = Rn.flip || null, tt = Rn.tut || null;
-      const tutOk = !FRESH_TUT || (!!tt && tt.intro.length >= 1 && tt.held.intro && tt.held.dq && tt.held.T3 && tt.lines.length === 6 && (tt.hands || []).length === 6 && tt.learned >= 6 && !!tt.guess && tt.guess.line === 1 && tt.guess.toast === 1);
+      const tutOk = !FRESH_TUT || (!!tt && tt.intro.length >= 1 && tt.held.intro && tt.held.dq && tt.held.T3 && tt.lines.length === 6 && (tt.hands || []).length === 6 && tt.learned >= 6 && !!tt.guess && tt.guess.line === 0 && tt.guess.toast === 1 && tt.guess.toastAt === 'O8r' && tt.guess.next);
       // 序章那一場：run 有快照（十一條）、對決沒有、.dl 沒有 v7；換成 v7 的那一刻＝序章那一場打完之後（已經打了 1 場）、之前一個 v7 的 class 都沒出現過；之後一路打到第 FRESH_TO 位、每一場第 1 手都有一張蓋著
       record('R0n', size, Rn.ok && !Rn.issues.length && !Rn.errN && Rn.v7cls === 0 && rr.prologue === 'pending' && rr.v7 === true && rr.rules === 11 && !rr.dv7 && !!fl && fl.duels === 1 && fl.v7cls === 0 && Rn.duels >= 2 && Rn.backsChecked > 0 && Rn.maxPos > FRESH_TO && Rn.hidSeen > 0 && tutOk,
         `新帳號（沒有存檔、不帶 &v7=0；種子 ${fseed}${ftries ? '，第 ' + (ftries + 1) + ' 次' : ''}）：${FRESH_TUT ? '開頭旁白 → 猜中 → 教學' : '直接開打'}＋走完第 ${FRESH_TO} 位：序章開打時 ${J(rr)}（這一趟有快照、那一場沒有）；序章那一場打完才換成 v7 的檢查 ${J(fl)}；序章那一段 v7 的 class 出現 ${Rn.v7cls} 次；之後色背對了 ${Rn.backsChecked} 手；`

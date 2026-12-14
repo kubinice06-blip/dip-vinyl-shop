@@ -53,7 +53,8 @@
 //   V18  正式站保護（獨立驗證補）：把 hostname 換成 dipvinyl.tw／www.dipvinyl.tw（請求由本機伺服器回，程式同一份）＝帶 ?try=1 也沒有試玩小鈕、沒有試玩面板、沒有「v7」那一段的鈕、
 //        沒有 __lab；sessionStorage 預先塞好試玩的接續指令（v7go:backs）也不會被執行（還在標題、沒有開出一趟、指令原封不動）。對照：<任何>.pages.dev 不帶 ?try 就有小鈕、點開有 v7 七顆
 //   V19  新帳號真的走完序章（店主 12-10 試玩回饋一、五）：沒有存檔、不帶 &v7=0 → 這一趟開局就有 v7 快照（十一條）；序章那一場照舊（.dl 沒有 v7、他那格「？」、對決沒有快照、老闆不講色背）；
-//        猜中＝「眼光真不錯」後面多一句「猜中的有賞。」＋吐司「猜中 +$500」各一次、run.money＝開局＋C.guessBonus.money、run.guess；猜錯（另一頁）＝都沒有、run 沒有 guess 這一欄；
+//        猜中＝吐司「猜中 +$500」剛好一次、在老闆「……你眼光真不錯。」（O8r）開口那一刻出；「猜中的有賞。」那一句拿掉了（店主 12-13，v9 回饋五）：劇本沒有 O8g、對白框沒念過、「眼光真不錯」下一句就是 O9；
+//        run.money＝開局＋C.guessBonus.money、run.guess；猜錯（另一頁）＝吐司沒有、run 沒有 guess 這一欄；
 //        打完領獎（這時已經是 v7）：掉的那張收進包包（pending 沒有 kept）、老闆送的配件名字與說明＝E.relicInfo、拿一件；第 1 位＝.dl.v7、他那格三張色背、老闆那句＝ownerBacks、丟第一手收掉；第 2 位色背照有、那句不再說（整趟一次）
 // 第五段（蓋一張：店主 12-10 試玩回饋七；C.v7.backs.hide，預設 1。dev/v7/ui/BUILD-2.md C 段）：
 //   V19w 老闆分句帶過、色背那行詞上面的說明字（店主 12-10「看不懂這個機制到底是怎樣？」；RULINGS 裁定 42；不帶 ?fast=1＝小提示等點）：
@@ -1954,7 +1955,7 @@ async function runSize(browser, w, h) {
 
   // ---------------------------------------------------------------- V19 新帳號真的走完序章（店主 12-10 試玩回饋一、五；dev/v7/ui/FEEDBACK-1.md）
   //   一：序章那一趟開局就有 v7 快照；序章那一場照舊（對決沒有快照、舊畫面）；打完領獎（掉的那張、老闆送的配件＝E.relicInfo）；第 1 位＝色背、老闆那句剛好一次
-  //   五：猜中＝老闆多一句＋吐司、這一趟開局多 C.guessBonus.money；猜錯＝什麼都沒有
+  //   五：猜中＝吐司（O8r「……你眼光真不錯。」開口那一刻）、這一趟開局多 C.guessBonus.money；猜錯＝什麼都沒有。12-13（v9 回饋五）：老闆另外那一句「猜中的有賞。」拿掉，兩邊都不准念
   if (want('V19')) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
     const p2 = await newPage(browser, w, h, { dpr: 1 });
@@ -1962,19 +1963,21 @@ async function runSize(browser, w, h) {
       // 收集器：對白框念過的每一句（逐句最後的樣子）、出現過的吐司、老闆講色背那個泡泡出現幾次
       const collect = pg => C(pg, () => {
         const E = window.DipLabEngine, K = window.DipLabContent, T = ['hall', 'pearl', 'heresy'], seed = new URLSearchParams(location.search).get('seed');
-        const g = window.__g = { lines: [], toasts: [], backs: 0 }, seenT = new Set(), seenB = new Set();
+        const g = window.__g = { lines: [], toasts: [], toastAt: [], backs: 0 }, seenT = new Set(), seenB = new Set();
         new MutationObserver(() => {
-          document.querySelectorAll('.lb-toast').forEach(t => { if (!seenT.has(t)) { seenT.add(t); g.toasts.push(t.textContent); } });
+          document.querySelectorAll('.lb-toast').forEach(t => { if (!seenT.has(t)) { seenT.add(t); g.toasts.push(t.textContent); g.toastAt.push([window.__lab.beat || null, ((document.querySelector('.lb-dq .tx') || {}).textContent || '').length]); } });   // toastAt：吐司出現那一刻對白框在哪一句、已經打了幾個字
           document.querySelectorAll('.ds-say.owner.v7s').forEach(t => { if (!seenB.has(t)) { seenB.add(t); g.backs++; } });
           const tx = document.querySelector('.lb-dq .tx'), s = tx ? tx.textContent : '';
           if (s) { const L = g.lines, last = L[L.length - 1]; if (last != null && s.startsWith(last)) L[L.length - 1] = s; else if (last == null || !last.startsWith(s)) L.push(s); }
         }).observe(document.body, { childList: true, subtree: true, characterData: true });
         const tier = T[E.fnv1a32(seed + '#tonight') % 3], n = E.guessBonusOf(K);
-        return { tier, wrong: T.find(t => t !== tier), start: K.economy.start, bonus: n, line: (K.script.prologue.find(b => b.id === 'O8g') || {}).text, toast: K.guessBonus.toast.replace('{n}', E.moneyText(n)), ownerBacks: K.v7.ui.ownerBacksHide,                                    // 出貨值＝蓋一張的一趟：老闆講「…蓋著的要猜。」
+        const PB = K.script.prologue, byId = id => PB.find(b => b.id === id) || {};
+        return { tier, wrong: T.find(t => t !== tier), start: K.economy.start, bonus: n, gone: '「猜中的有賞。」', hasO8g: PB.some(b => b.id === 'O8g' || /猜中的有賞/.test(typeof b.text === 'string' ? b.text : '')), o8r: byId('O8r').text, o9: byId('O9').text,
+          toast: K.guessBonus.toast.replace('{n}', E.moneyText(n)), ownerBacks: K.v7.ui.ownerBacksHide,                                    // 出貨值＝蓋一張的一趟：老闆講「…蓋著的要猜。」
           rulesOn: Object.keys(K.v7.rules).filter(k => K.v7.rules[k] === true).length, save: !!JSON.parse(localStorage.getItem('dipGameLab_v1') || '{}').run };
       });
       const runLook = pg => C(pg, () => { const r = window.__lab.run, g = window.__g; return r ? { money: r.money, guess: 'guess' in r ? r.guess : null, pro: r.prologue, v7: !!r.v7, rules: r.v7 ? Object.keys(r.v7.rules).filter(k => r.v7.rules[k]).length : 0,
-        lines: g.lines.slice(), toasts: g.toasts.slice() } : null; });
+        lines: g.lines.slice(), toasts: g.toasts.slice(), toastAt: g.toastAt.slice() } : null; });
       // ---- 猜錯的那一位（另一頁；到挑完王牌為止）----
       await openTitle(p2.page, Q('&fast=1'));
       const K2 = await collect(p2.page);
@@ -1982,7 +1985,7 @@ async function runSize(browser, w, h) {
       const w0 = await prologueToDuel(p2.page, 'direct', K2.wrong, { until: 'acePicked' });
       await sleep(400);
       const W = await runLook(p2.page);
-      const wrongOk = !!w0 && !!W && W.money === K2.start && W.guess === null && !W.lines.some(s => s === K2.line) && !W.toasts.some(s => s === K2.toast) && W.v7 && W.pro === 'pending';
+      const wrongOk = !!w0 && !!W && W.money === K2.start && W.guess === null && !W.lines.some(s => /猜中的有賞/.test(s)) && !W.toasts.some(s => s === K2.toast) && W.v7 && W.pro === 'pending';
       const perr = errs(p2.page).length;
       await p2.ctx.close();
       // ---- 猜中的那一位：新帳號（沒有存檔、不帶 &v7=0）----
@@ -1992,9 +1995,11 @@ async function runSize(browser, w, h) {
       const a0 = await prologueToDuel(page, 'direct', K.tier, { until: 'acePicked' });
       await sleep(400);
       const A = await runLook(page);
-      const nLine = A ? A.lines.filter(s => s === K.line).length : -1, nToast = A ? A.toasts.filter(s => s === K.toast).length : -1;
-      const iR = A ? A.lines.findIndex(s => /眼光真不錯/.test(s)) : -1, iG = A ? A.lines.indexOf(K.line) : -1;
-      const guessOk = !!a0 && !!A && K.bonus === 500 && K.line === '「猜中的有賞。」' && K.toast === '猜中 +$500' && nLine === 1 && nToast === 1 && iR >= 0 && iG === iR + 1 && A.money === K.start + K.bonus && A.guess === K.bonus;
+      // 12-13（v9 回饋五）：「猜中的有賞。」拿掉（劇本沒有、對白框沒念過）；吐司剛好一次、出現那一刻對白框正在 O8r（字還沒打完）；「眼光真不錯」的下一句就是 O9
+      const nLine = A ? A.lines.filter(s => /猜中的有賞/.test(s)).length : -1, nToast = A ? A.toasts.filter(s => s === K.toast).length : -1;
+      const iR = A ? A.lines.indexOf(K.o8r) : -1, iT = A ? A.toasts.indexOf(K.toast) : -1, tAt = iT >= 0 ? A.toastAt[iT] : null;
+      const guessOk = !!a0 && !!A && K.bonus === 500 && !K.hasO8g && K.toast === '猜中 +$500' && nLine === 0 && nToast === 1 && iR >= 0 && A.lines[iR + 1] === K.o9
+        && !!tAt && tAt[0] === 'O8r' && tAt[1] < K.o8r.length && A.money === K.start + K.bonus && A.guess === K.bonus;
       const snapOk = !K.save && !!A && A.v7 && A.rules === K.rulesOn && A.rules === 11 && A.pro === 'pending';
       // ---- 序章那一場：舊規則、舊畫面 ----
       const d0 = await prologueToDuel(page, 'direct', K.tier);
@@ -2062,8 +2067,8 @@ async function runSize(browser, w, h) {
       const G = await look();
       const secondOk = d2 && G.pos === 2 && /(^|\s)v7(\s|$)/.test(G.dl || '') && G.bk === 3 && !G.say && G.backs === 1 && G.pt === 0;
       record('V19', size, guessOk && wrongOk && snapOk && proOk && rewardOk && firstOk && secondOk && !errs(page).length && !perr,
-        `新帳號（沒有存檔 ${!K.save}、不帶 &v7=0）猜中（今晚＝${K.tier}）：念過「${K.line}」${nLine} 次（緊接在「眼光真不錯」那句後面 ${iG === iR + 1}）、吐司「${K.toast}」${nToast} 次、挑完王牌 run.money ${A && A.money}＝${K.start}＋${K.bonus}、run.guess ${A && A.guess} ${guessOk}；` +
-        `猜錯（另一頁、猜 ${K2.wrong}）：那一句 ${W ? W.lines.filter(s => s === K2.line).length : '?'} 次、吐司 ${W ? W.toasts.filter(s => s === K2.toast).length : '?'} 次、run.money ${W && W.money}、run 沒有 guess 這一欄 ${W && W.guess === null} ${wrongOk}；` +
+        `新帳號（沒有存檔 ${!K.save}、不帶 &v7=0）猜中（今晚＝${K.tier}）：劇本沒有 O8g ${!K.hasO8g}、念過「${K.gone}」${nLine} 次（要 0）、「眼光真不錯」下一句就是 O9 ${iR >= 0 && A.lines[iR + 1] === K.o9}、吐司「${K.toast}」${nToast} 次（出現那一刻對白框在 ${tAt ? tAt[0] + '、已打 ' + tAt[1] + ' 字' : '?'}）、挑完王牌 run.money ${A && A.money}＝${K.start}＋${K.bonus}、run.guess ${A && A.guess} ${guessOk}；` +
+        `猜錯（另一頁、猜 ${K2.wrong}）：「${K2.gone}」${W ? W.lines.filter(s => /猜中的有賞/.test(s)).length : '?'} 次、吐司 ${W ? W.toasts.filter(s => s === K2.toast).length : '?'} 次、run.money ${W && W.money}、run 沒有 guess 這一欄 ${W && W.guess === null} ${wrongOk}；` +
         `這一趟開局就有 v7 快照 ${A && A.v7}（${A && A.rules} 條＝content 開著的 ${K.rulesOn} 條）、prologue ${A && A.pro} ${snapOk}；` +
         `序章那一場（開打 ${!!d0}、站穩 ${dr0}、scr ${P.scr}）：.dl「${P.dl}」、v7 開頭的 class ${cls0.length}、他那格「？」${P.q}、色背 ${P.bk}、對決有快照 ${P.dv7}、view 有 eBacks ${P.hasBacks}、老闆講色背 ${P.backs} 次 ${proOk}；` +
         `打完領獎：掉的那張 ${drop && drop.id}（pending.kept ${drop && drop.kept}、這時 prologue＝${drop && drop.pro}）收進包包 ${!!drop && N.bag.includes(drop.id)}；老闆送配件 ${RP && J(RP.ids)}＝pending.relics ${RP && J(RP.ids) === J(RP.pend)}、名字與說明＝E.relicInfo ${RP && J(RP.got) === J(RP.want)}（跟舊的說明${RP && J(RP.want) === J(RP.old) ? '一樣' : '不一樣'}）、` +

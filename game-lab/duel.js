@@ -1876,6 +1876,9 @@
       if (SNAP) c.classList.remove('v7x1', 'v7x');
       if (f1 || f2 || s8 || l2.scrollWidth > l2.clientWidth + 1) l2.classList.add('wrap');
       if (SNAP) bigMake(ct.big || '');   // v7 大場面的章（先建好，placeCallout 一起擺）
+      // 教學裡帶牌撞牌的那一手（hooks.tut.calloutLow；v9 A1b 7）：這一手的結果框不往上挪去蓋封面下那行字（一手問一次，之後重擺都照這個答案）
+      S.callLow = false;
+      if (tut && typeof tut.calloutLow === 'function') try { S.callLow = !!tut.calloutLow(); } catch (e) { console.error(e); }
       placeCallout();
       if (rm()) A(c, [{ opacity: 0 }, { opacity: 1 }], { duration: 150, fill: 'both' });
       else A(c, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: .6 }, { transform: 'scale(1)', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.18,.9,.32,1.25)', fill: 'both' });
@@ -1961,13 +1964,15 @@
       placeBig();
     }
     // 回還超出牌桌幾 px（往上挪到底之後；0＝放得下）
+    //   S.callLow（教學裡帶牌撞牌的那一手；v9 A1b 7）：封面下寫屬性與星數的那行字（「他・經典 5」「你・冷門」幾星）要看得到＝不往上挪，放不下的那一段往下長（蓋到牌桌下緣那條線與「你／聲望」那列的上緣；
+    //   教學這時整個盤面壓暗、老闆的泡泡接在結果框下面）
     function placeCall0() {
       const c = els.call;
       c.style.marginTop = ''; c.classList.remove('tight');
       const avail = els.table.clientHeight - 2 - c.offsetTop, up = (parseFloat(getComputedStyle(els.table).getPropertyValue('--lab')) || 19) + 4;
       let h = c.offsetHeight;
       if (h - avail > up) { c.classList.add('tight'); h = c.offsetHeight; }
-      if (h > avail) c.style.marginTop = -Math.min(h - avail, up) + 'px';
+      if (h > avail && !S.callLow) c.style.marginTop = -Math.min(h - avail, up) + 'px';   // callLow：框本身（幾行、行距）照舊算，只是不往上挪
       return Math.max(0, h - avail - up);
     }
     function hideCallout() {

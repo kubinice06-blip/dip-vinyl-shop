@@ -164,7 +164,8 @@
   C.aceGlossTag = '新';
   C.aceAxis = { hall: 'c', pearl: 'o', heresy: 'h' };                    // 7 星那軸（王牌只能丟這一軸）
   // 序章猜唱片猜中的獎勵（店主 12-10，v7 試玩回饋五）：這一趟開局多 money（跟樂歷「開局錢」一級一樣大；engine guessBonusOf／newRun o.guessRight，只有序章那一趟、只給一次）。
-  //   toast＝老闆說「猜中的有賞。」（script.prologue O8g）那一刻的吐司，{n}＝千分位的錢。money 設 0＝不給、那一句也不播
+  //   toast＝老闆說「……你眼光真不錯。」（script.prologue O8r，bonus:'guess'）開口那一刻的吐司，{n}＝千分位的錢。money 設 0＝不給、吐司也不出
+  //   （店主 12-13，v9 回饋五：原本另外一句「猜中的有賞。」O8g 拿掉，獎金與吐司照舊）
   C.guessBonus = { money: 500, toast: '猜中 +${n}' };
   C.guessBonusTag = '新';
   C.gifts = {
@@ -846,12 +847,13 @@
 
   // ===================================================================
   // 劇本（SPEC-v4 §2.5.3、§2.5.4；D §2、§3）。ui.js 的逐句執行器（beat runner）照這份演，不寫死人名與站位。
-  //   Beat = { id, who, text, tag, if?, set?, pre?, act?, music?, ui?, prompt?, prompts?, button? }
+  //   Beat = { id, who, text, tag, if?, set?, pre?, act?, music?, ui?, prompt?, prompts?, button?, bonus? }
   //     id：'O1'…'O21'、'E1'…'E11'、'B1'…（測試與時間軸用）
   //     who：''＝旁白、'老闆'、'男子'、'藏家'、'？？？'、'player'
   //     text：字串，或 { hall, pearl, heresy }＝依今晚那張（C.tonightLines）
   //     tag：'原句'（roguelike.html RPG_BEATS／TUT_EPILOGUE_BEATS 一字不差）、'店主'（owner-lines-v4.json 逐字）、'新'
   //     if：'guessRight' 猜中、'guessWrong' 猜錯；沒有 if 的一律播
+  //     bonus：'guess'＝這一句開口那一刻出猜中獎勵的吐司（C.guessBonus.toast；只在 flags.guessBonus 亮時，ui.js guessBonusBeat）
   //     set：開口前立即套用 { put:{id:spot}, door:'open'|'swing'|'close', notes:bool, sprite:{id:spr}, hide:{id:bool}, sil:{id:bool},
   //          pose:{id:name|null}, emote:{id:kind|null}, stamp:'主字：副字' }
   //     pre：開口前依序做完的步驟（對話框空著、不打字）；act：跟打字同時開始、依序做的步驟。▼ 等字打完而且 act 做完才亮
@@ -913,10 +915,10 @@
         act: [face('p', 'o')] },
       { id: 'O7', who: '老闆', text: '「這三張，是我這裡最貴的三張。」他沒抬頭。「你覺得，現在播的是哪張？」', tag: '店主',
         ui: 'guess', prompt: '你覺得，現在播的是哪張？' },
-      { id: 'O8r', who: '老闆', text: '「……你眼光真不錯。」老闆終於抬起頭來，看著你。', tag: '原句', if: 'guessRight', set: { pose: { o: null } } },
       // 店主 12-10（v7 試玩回饋五：「一開始猜唱片那邊 猜對給獎勵」）：猜中有賞＝這一趟開局多 C.guessBonus.money（engine newRun o.guessRight）。
-      //   這一句只在猜中、而且有設獎勵時播（flags.guessBonus，畫面 guessPanel 設）；bonus:'guess'＝這一句開口時畫面出吐司 C.guessBonus.toast
-      { id: 'O8g', who: '老闆', text: '「猜中的有賞。」', tag: '新', if: 'guessBonus', bonus: 'guess' },
+      //   店主 12-13（v9 回饋五：「一開始猜中專輯不要寫那個台詞很俗」）：原本另外一句 O8g「猜中的有賞。」拿掉，獎金照給；
+      //   bonus:'guess'＝這一句開口那一刻畫面出吐司 C.guessBonus.toast（只在猜中而且有設獎勵時：flags.guessBonus，畫面 guessPanel 設）。O8r 是原句，字不動
+      { id: 'O8r', who: '老闆', text: '「……你眼光真不錯。」老闆終於抬起頭來，看著你。', tag: '原句', if: 'guessRight', bonus: 'guess', set: { pose: { o: null } } },
       { id: 'O8w', who: '老闆', text: '「可惜啊。」老闆終於抬起頭來，看著你。', tag: '店主', if: 'guessWrong', set: { pose: { o: null } } },
       { id: 'O9', who: '老闆', text: '「跟你很有緣，挑一張送你。」', tag: '店主', ui: 'acePick', prompt: '（挑一張。）' },
       // 音樂播到這句說完（D：私人收藏那句「之後」才停）
@@ -1585,6 +1587,11 @@
     //   'blocked:o'→card:／chip:blocked:o、'ace'→card-ace／chip-ace）。allow.pick：點那張那步＝只放行那張；點屬性那步（allow.throw）＝只放行那一顆。
     //   點那張那步（v5 手風琴）：手牌疊著，洞與手指指那張露出來的那一條；點了就在那張打開，下一步指屬性鈕。
     //   每手：（說明）→ 點那張 → 點那個屬性（丟出去）→（結算浮框出現時講，target 含 result）。learn＝這步做完就學到哪張小卡。
+    //   bump（店主 12-13，v9 回饋六「教相剋的時候 讓牌去碰被剋的那張牌」；只給結算時講的步驟，tutorial.js stepBump）：
+    //     'hit'＝牌桌上你那張滑過去撞他那張（剋中：他那張晃、歪、縮一點、暗下去去色，再回來）；'bounce'＝撞上去彈回來、他那張不動（剋不動）。
+    //     ▼ 等動畫做完才亮；動畫中點一下＝直接做完。字一個都沒動。
+    //     帶 bump 的那一手，結果框不往上蓋兩張封面底下寫屬性與星數的那一行（b3＝「他・經典 5」對「你・冷門」幾星）（放不下改往下長；duel.js placeCall0、tutorial.js calloutLow）。
+    //     h4（指相剋圖那一步）不演（A1b：圖只有 60 px 看不出誰撞誰，唱盤前 T6 才剛演過同樣的三連撞）
     //   第 1 手前一句說明提示；第 1 手結算後老闆點破關鍵字一次（提示 c5「他把那張名盤擦得發亮。」→「名盤」＝經典；規劃書，不是 D，列 §5.7）。
     steps: [
       { id: 'm1', kind: 'say', target: ['e-hint'], text: '上面這句是提示，暗示他這手要出什麼。', bubble: 'below', tag: '新' },
@@ -1596,21 +1603,21 @@
       { id: 'k0', kind: 'say', target: ['e-hint'], text: '『紀念版』：他要拿大家都聽過的壓你。', bubble: 'below', tag: '新' },
       { id: 'k1', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['oc'], text: '大家都聽過的，不稀奇。出這張。', bubble: 'above', tag: '新' },
       { id: 'k2', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['oc'], text: '出冷門。', bubble: 'above', tag: '新' },
-      { id: 'k3', kind: 'say', target: ['result'], text: '剋中！冷門剋經典，用你那顆星扣他。', learn: 'L2', tag: '新' },
+      { id: 'k3', kind: 'say', target: ['result'], bump: 'hit', text: '剋中！冷門剋經典，用你那顆星扣他。', learn: 'L2', tag: '新' },
       { id: 'c0', kind: 'say', target: ['e-hint'], text: '『噪音』：他要拿難懂的嚇你。', bubble: 'below', tag: '新' },
       { id: 'c1', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['ch'], text: '再難入耳，也比不過名盤。出這張。', bubble: 'above', tag: '新' },
       { id: 'c2', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['ch'], text: '出經典。', bubble: 'above', tag: '新' },
-      { id: 'c3', kind: 'say', target: ['result'], text: '經典剋硬蕊：名盤是時間淬煉過的。', learn: 'L3', tag: '新' },
+      { id: 'c3', kind: 'say', target: ['result'], bump: 'hit', text: '經典剋硬蕊：名盤是時間淬煉過的。', learn: 'L3', tag: '新' },
       { id: 'h0', kind: 'say', target: ['e-hint'], text: '『自主發行』：他要拿沒人聽過的唬你。', bubble: 'below', tag: '新' },
       { id: 'h1', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['ho'], text: '沒人聽過，不代表厲害。出這張。', bubble: 'above', tag: '新' },
       { id: 'h2', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['ho'], text: '出硬蕊。', bubble: 'above', tag: '新' },
-      { id: 'h3', kind: 'say', target: ['result'], text: '硬蕊剋冷門：稀有，不等於有料。', learn: 'L4', tag: '新' },
+      { id: 'h3', kind: 'say', target: ['result'], bump: 'hit', text: '硬蕊剋冷門：稀有，不等於有料。', learn: 'L4', tag: '新' },
       // 指相剋圖（結算時講：target 含 result，洞連相剋圖一起框、三條箭頭都亮）
       { id: 'h4', kind: 'say', target: ['result', 'tri'], tri: ['oc', 'ch', 'ho'], text: '他炫哪一種，你就拿剋它的那種回。', tag: '新' },
       { id: 'b0', kind: 'say', target: ['e-hint'], text: '這次是真正的大名盤。', bubble: 'below', tag: '新' },
       { id: 'b1', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['oc'], text: '拿特價箱這張冷門，戳戳看。', bubble: 'above', tag: '新' },
       { id: 'b2', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['oc'], text: '出冷門。', bubble: 'above', tag: '新' },
-      { id: 'b3', kind: 'say', target: ['result'], text: '差太多了：他高你 2 星以上，戳不動。', learn: 'L5', tag: '新' },
+      { id: 'b3', kind: 'say', target: ['result'], bump: 'bounce', text: '差太多了：他高你 2 星以上，戳不動。', learn: 'L5', tag: '新' },
       { id: 'b4', kind: 'say', target: ['result'], text: '剋不動，就改比星數。', tag: '新' },
       { id: 'a1', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, text: '最後一手。丟王牌：7 星，一場用一次。', bubble: 'above', tag: '新' },
       { id: 'a2', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, text: '丟！', bubble: 'above', tag: '新' },
@@ -1620,6 +1627,8 @@
     learned: { L1: '同色比星數', L2: '冷門剋經典：大家都聽過的不稀奇', L3: '經典剋硬蕊：比不過名盤', L4: '硬蕊剋冷門：稀有不等於有料', L5: '差 2 星以上：剋不動', L6: '王牌 7 星，一場用一次' },
     // 唱盤前（只在「看向老闆」那條路；三人站定後、遇敵前）：老闆攤開猜歌那三張（三軸各 7 星），一句亮一條箭頭（店主 11-12，v5 教學 A 案）
     //   lit：'all'＝三張各亮自己那一色；tri：亮哪幾條箭頭（'oc' 冷→經、'ch' 經→硬、'ho' 硬→冷）；三張的小字＝C.aceGloss
+    //   牌撞牌（店主 12-13，v9 回饋六）：有 tri 的句子，箭頭先亮、剋人的那張再滑過去撞被剋的那張，一條箭頭撞一次、照 tri 的順序（T6 三條依序各撞一次）；
+    //     畫面 ui.js tutIntroPanel（tutorial.js DipLabTut.bump）。六句的字一個都沒動，也沒有加欄位
     intro: {
       who: '老闆',
       lines: [
