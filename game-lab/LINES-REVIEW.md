@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 2718（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 2745（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -2058,6 +2058,38 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 周姐・thanks | 謝了。挑一張，我拿{tag}的跟你換。 | 本規格新寫 | `v8.ui.askBy.zhoujie.thanks` |
 | 周姐・kept | 你要留著？眼光不錯。 | 本規格新寫 | `v8.ui.askBy.zhoujie.kept` |
 | 周姐・lapse | 找不到就算了，下次有緣再說。 | 本規格新寫 | `v8.ui.askBy.zhoujie.lapse` |
+
+## v9・盆栽養成（特寫小卡、吐司、老闆三句、分株確認單；{x} 由畫面代入）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・name | 盆栽 | 本規格新寫 | `v9.plant.ui.name` |
+| （畫面字）・stages[0] | 小芽 | 本規格新寫 | `v9.plant.ui.stages[0]` |
+| （畫面字）・stages[1] | 小苗 | 本規格新寫 | `v9.plant.ui.stages[1]` |
+| （畫面字）・stages[2] | 長葉 | 本規格新寫 | `v9.plant.ui.stages[2]` |
+| （畫面字）・stages[3] | 結苞 | 本規格新寫 | `v9.plant.ui.stages[3]` |
+| （畫面字）・stages[4] | 開花中 | 本規格新寫 | `v9.plant.ui.stages[4]` |
+| （畫面字）・stages[5] | 開花了 | 本規格新寫 | `v9.plant.ui.stages[5]` |
+| （畫面字）・left[0] | 再 {n} 位長新葉 | 本規格新寫 | `v9.plant.ui.left[0]` |
+| （畫面字）・left[1] | 再 {n} 位長新葉 | 本規格新寫 | `v9.plant.ui.left[1]` |
+| （畫面字）・left[2] | 再 {n} 位換大盆 | 本規格新寫 | `v9.plant.ui.left[2]` |
+| （畫面字）・buds | 花苞 {n}／5 | 本規格新寫 | `v9.plant.ui.buds` |
+| （畫面字）・flowers | 開了 {n}／5 朵 | 本規格新寫 | `v9.plant.ui.flowers` |
+| （畫面字）・water | 水夠 {n} 位 | 本規格新寫 | `v9.plant.ui.water` |
+| （畫面字）・dry | 土乾了 | 本規格新寫 | `v9.plant.ui.dry` |
+| （畫面字）・leaf | 盆栽長新葉了 | 本規格新寫 | `v9.plant.ui.toast.leaf` |
+| （畫面字）・pot | 盆栽換大盆了 | 本規格新寫 | `v9.plant.ui.toast.pot` |
+| （畫面字）・bud | 盆栽冒花苞了 | 本規格新寫 | `v9.plant.ui.toast.bud` |
+| （畫面字）・bloom | 盆栽開花了 | 本規格新寫 | `v9.plant.ui.toast.bloom` |
+| 老闆・ownerFirst | 它聽什麼，長什麼。 | 本規格新寫 | `v9.plant.ui.ownerFirst` |
+| 老闆・ownerHint | 那盆有點渴。 | 本規格新寫 | `v9.plant.ui.ownerHint` |
+| 老闆・ownerSplit | 這盆我搬去窗邊。 | 本規格新寫 | `v9.plant.ui.ownerSplit` |
+| （畫面字）・got | 開過的花 | 本規格新寫 | `v9.plant.ui.got` |
+| （畫面字）・title | 分株 | 本規格新寫 | `v9.plant.ui.split.title` |
+| （畫面字）・body[0] | 開花的這盆搬去窗邊。 | 本規格新寫 | `v9.plant.ui.split.body[0]` |
+| （畫面字）・body[1] | 盆裡留一株小芽，從頭長。 | 本規格新寫 | `v9.plant.ui.split.body[1]` |
+| （畫面字）・yes | 搬去窗邊 | 本規格新寫 | `v9.plant.ui.split.yes` |
+| （畫面字）・no | 先留著 | 本規格新寫 | `v9.plant.ui.split.no` |
 
 ## 活店・小魚・打招呼（第一次見面，一輩子一次）
 

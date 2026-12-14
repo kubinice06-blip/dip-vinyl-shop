@@ -21,6 +21,7 @@
  *   Stage.highlight([{ ids:[hotId…], label }]) ; highlight([]) 清掉
  *   Stage.isle(src|null) ; isleState()   第 I 波 I-3a 市集：島台小道具（攤位圖示、去過的變暗、翻籤；src 每格讀一次，見 isleTick）
  *   Stage.blind(src|null) ; blindState()   v8 盲選：新進那箱上的牛皮紙小包（src 每格讀一次 → {bin, n}｜null，n＝幾包；畫在 shop-props.js blindPack，見 blindTick）
+ *   Stage.plant(src|null) ; plantState()   v9 盆栽養成：櫃檯下方那一小盆現在的樣子（src 每格讀一次 → 物件｜null；畫在 shop-props.js 盆栽那一段，見 plantTick）
  *   Stage.hotspots() ; Stage.tap(hotId) ; Stage.reveal(ms) ; Stage.interact(mode) ; Stage.allow(fn|patterns|null)
  *   Stage.legacy(name) → spot ; Stage.destroy()
  *   Stage.duelIn({ foe, ms }) / duelOut({ screen }) → Promise   進出對決的走位＋鏡頭（選用的便利函式；shop.route 回 [] 時用直線距離估路長）
@@ -208,6 +209,7 @@
       if (L.crowd && typeof shop.addHot === 'function') Object.keys(DYN).forEach(function (k) { shop.addHot(DYN[k]); });   // 活店：回到有 crowd 的店，補回執行期熱點
       ISL.reg = {}; ISL.seen = -1; shop.onTick(isleTick);   // 第 I 波 I-3a 市集：島台小道具（每格讀一次 ISL.src）
       shop.onTick(blindTick);                              // v8 盲選：新進那箱上的牛皮紙小包（每格讀一次 BLD.src）
+      shop.onTick(plantTick); plantTick();                 // v9 盆栽養成：那一小盆現在的樣子（每格讀一次 PLT.src；掛上去就先讀一次，第一格就是對的樣子）
       applyInteract();
       return shop;
     }
@@ -768,6 +770,16 @@
       shop.state.blind = s ? { bin: s.bin || 'new', rm: reduced(), n: s.n > 1 ? 2 : 1 } : null;   // v8.2 S2（NOTES-U5）：n＝幾包（2＝畫兩個小包）
     }
 
+    // ---------------- v9 盆栽養成（dev/v9/SPEC.md §4）：plant(src)：src()→ 畫面要的樣子（ui.js plantNow：階段、乾濕、花苞顏色、現在點不點得到、頭上的泡泡與動畫）｜null
+    //   （開關關著、新帳號還沒解鎖＝null）。每格讀一次填 shop.state.plant；畫在 shop-props.js 盆栽那一段（只有 id 'plant' 那一盆讀它）。沒有＝原本的畫法，一格不差
+    var PLT = { src: null };
+    function plantTick() {
+      if (!shop) return;
+      var s = null;
+      if (PLT && PLT.src) { try { s = PLT.src(); } catch (e) { console.error(e); } }   // PLT 還沒建好（第一次 mountShop 比這一段早跑）＝沒有來源
+      shop.state.plant = s || null;
+    }
+
     // ---------------- 公開 API
     var WALK = {};   // id → { to, done }：最後一次 walk 的終點（finish 用）
     var stage = {
@@ -873,6 +885,9 @@
       isle: function (src) { ISL.src = typeof src === 'function' ? src : null; ISL.key = ''; if (shop && !ISL.src) shop.state.isle = null; return stage; },
       // v8 盲選：牛皮紙小包的來源（見上面 blindTick）；null＝收掉。blindState()＝現在畫的（測試用；沒有＝null）
       blind: function (src) { BLD.src = typeof src === 'function' ? src : null; if (shop && !BLD.src) shop.state.blind = null; return stage; },
+      // v9 盆栽養成：那一小盆的來源（見上面 plantTick）；null＝收掉（變回原本的畫法）。plantState()＝現在畫的（測試用；沒有＝null）
+      plant: function (src) { PLT.src = typeof src === 'function' ? src : null; plantTick(); return stage; },
+      plantState: function () { return (shop && shop.state.plant) || null; },
       blindState: function () {
         var B = shop && shop.state.blind; if (!B) return null;
         var o = (L.props || []).filter(function (p) { return p.type === 'blindPack' && (!p.crate || p.crate === B.bin); })[0] || null;
