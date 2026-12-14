@@ -1669,3 +1669,49 @@ body.lb-tune-open{overflow:hidden;}
 .drawcard .v8line.sign{color:#1c2b52;}
 .drawcard .v8line b{display:inline-block;margin-right:4px;padding:0 4px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.28);font-weight:700;}
 .drawcard .v8line.sign b{font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--zh);}
+
+/* ============================================================== v9 盆栽養成：特寫小卡（dev/v9/SPEC.md §4 P2；ui.js plantPopOpen）
+   貼在盆栽左邊、尾巴指向它：左邊一塊放大的特寫畫布（跟店裡同一份畫法、整數倍、pixelated；每格 4×4，矮螢幕 .k3＝3×3）、右邊字。
+   只是字卡：不擋點擊（pointer-events none），底下的箱子、熟客照點得到。字 12 級以上。
+   z 6：疊在客人、老闆平常的泡泡（.ds-say z 5）上面（它只留兩三秒；泡泡被蓋住的那一下照樣點得到），老闆第一次講的那幾句（v7s／v8s z 7）還是在它上面 */
+.pl-pop{position:absolute;z-index:6;display:flex;align-items:center;gap:8px;box-sizing:border-box;margin:0;padding:6px 8px 6px 6px;border:2px solid #111;background:#fffbe9;color:#111;text-align:left;
+  font-family:var(--zh);line-height:1.3;opacity:0;transition:opacity .15s;pointer-events:none;}
+.pl-pop.on{opacity:1;}
+.pl-pop::after{content:'';position:absolute;left:100%;top:var(--ty,50%);width:7px;height:7px;background:inherit;border:2px solid #111;border-top:0;border-left:0;transform:translate(-4px,-50%) rotate(-45deg);}
+.pl-pop .pl-cv{flex:none;display:block;width:112px;height:136px;background:#efe3c4;image-rendering:crisp-edges;image-rendering:pixelated;}
+.pl-pop.k3 .pl-cv{width:84px;height:102px;}
+.pl-pop .pl-tx{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.pl-pop.k3 .pl-tx{gap:3px;}
+.pl-pop .pl-t{font-size:14px;font-weight:700;white-space:nowrap;}
+.pl-pop .pl-t i{font-style:normal;margin-left:6px;font-size:12px;color:#8a6100;}
+.pl-pop .pl-row{display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;}
+.pl-pop u{flex:none;display:block;box-sizing:border-box;text-decoration:none;}
+.pl-pop .pl-pips{display:inline-flex;gap:2px;}
+.pl-pop .pl-pips u{width:8px;height:8px;border:1px solid #111;background:#fffbe9;}
+.pl-pop .pl-pips u.on{background:#3f8a4a;}
+.pl-pop .pl-pips.w u{border-radius:50%;}
+.pl-pop .pl-pips.w u.on{background:#2f8fd8;}
+.pl-pop .pl-sw{display:inline-flex;gap:3px;}
+.pl-pop .pl-sw u{width:12px;height:12px;border:1px solid #111;background:#fffbe9;}
+.pl-pop .pl-sw u.c{background:#4f8fe0;}
+.pl-pop .pl-sw u.o{background:#a06ddb;}
+.pl-pop .pl-sw u.h{background:#e8404f;}
+.pl-pop .pl-sw u.c,.pl-pop .pl-sw u.o,.pl-pop .pl-sw u.h{box-shadow:inset 0 0 0 2px #fffbe9;}   /* 花苞＝中間一小塊顏色 */
+.pl-pop .pl-sw u.open{box-shadow:none;}                                                       /* 開成花＝整格 */
+@media (prefers-reduced-motion:reduce){ .pl-pop{transition:none;} }
+.pl-pop .pl-got{gap:6px;}
+/* 修正 2、3：屬性名牌（色塊底下那一排＝這一盆有的顏色；「開過的花」那一排＝三種，開過的上色）。字 12、深字配三色都過 4.5:1 */
+.pl-pop .pl-lg,.pl-pop .pl-gotn{gap:3px;}
+.pl-pop .pl-nm{flex:none;display:block;box-sizing:border-box;padding:0 3px;border:1px solid #111;font-size:12px;font-weight:700;line-height:1.3;color:#111;background:#fffbe9;}
+.pl-pop .pl-nm.c{background:#4f8fe0;}
+.pl-pop .pl-nm.o{background:#a06ddb;}
+.pl-pop .pl-nm.h{background:#e8404f;}
+.pl-pop .pl-nm.no{border-color:#b9b09a;color:#6b6457;font-weight:400;}
+/* 老闆那三句（第一次澆水、提醒澆水、分株；ui.js plantSay）：不等點、到你下一個動作才收（照 v8 第一次那幾句 .v8s）＝跟 v7s／v8s 同一層，疊在名牌與特寫小卡上面 */
+.ds-say.owner.pls{z-index:7;}
+/* 分株的確認單（P11；ui.js plantSplitAsk）：浮在舞台下緣的小單子，樣子照切磋邀請那一張（標題＋✕、兩行字、兩顆 52 px 的鈕）。字 12 級以上 */
+.lb-sheet.float.plsplit .pl-ask{margin-top:6px;}
+.lb-sheet.float.plsplit .pl-ask p{margin:0;font-size:13px;line-height:1.6;color:#333;word-break:normal;line-break:strict;}
+.lb-sheet.float.plsplit .two{margin-top:10px;}
+.lb-sheet.float.plsplit .two .lb-btn{min-height:52px;height:52px;}
+.lb-sheet.float.plsplit .hd .x{height:44px;margin:-6px -8px -6px 0;}

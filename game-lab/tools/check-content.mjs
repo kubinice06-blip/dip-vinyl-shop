@@ -490,6 +490,7 @@ export function contentProblems(C, E) {
   bad.push(...gear2Problems(C, E));    // v6 第 4 段 發燒配件 gear2
   bad.push(...v7Problems(C, E));       // v7 讓對決更好玩（C.v7 的開關與數字）
   bad.push(...v8Problems(C, E));       // v8 唱片行本身要好玩（C.v8 的開關、數字、畫面字）
+  bad.push(...plantProblems(C));       // v9 盆栽養成（C.v9.plant 的開關、數字、畫面字的形狀）
   bad.push(...triviaCfgProblems(C));   // v6 第 4 段 熟客講唱片冷知識（C.trivia／C.triviaLines；trivia.json 本身由 build-trivia --check、lint-copy 擋）
   bad.push(...encoreProblems(C, E));
   bad.push(...lineupProblems(C, E));  // 第 I 波 I-2 上場＋耐聽
@@ -1956,6 +1957,52 @@ export function v7Problems(C, E) {
 }
 
 // ================================================================================================
+// v9 盆栽養成（C.v9.plant；匯出 plantProblems(C)；規格 dev/v9/SPEC.md §4；施工筆記 dev/v9/build/NOTES-PLANT.md）：
+//   修正 7（審查：盆栽這一塊用 C.v9 = C.v9 || {} 掛上去，合併時後面要是又寫一次 C.v9 = {…}，整塊被蓋掉、盆栽安靜地關掉、不報錯）：
+//   沒有這一塊＝擋（要關盆栽請寫 on:false，不要拿掉整塊）。C.v9 其他的鍵由底座那一線管；這裡只看 plant。鍵白名單、數字範圍（跟 plant-core.js cfgOf 收的一樣）、畫面字的形狀、tag。
+//   字的長度與用字由 lint-copy.mjs 擋。
+export function plantProblems(C) {
+  const bad = [];
+  const ok = (cond, msg) => { if (!cond) bad.push('v9.plant：' + msg); return !!cond; };
+  const P = C.v9 && C.v9.plant;
+  if (!ok(P != null, '找不到 C.v9.plant（多半是後面又寫了一次 C.v9 = {…} 把它蓋掉了：盆栽那一段要放在 C.v9 骨架之後，或併進骨架裡；要關盆栽請寫 on:false）')) return bad;
+  if (!ok(P && typeof P === 'object' && !Array.isArray(P), '要是物件')) return bad;
+  const KEYS = ['on', 'need', 'water', 'start', 'unlockPos', 'hintAfter', 'popMs', 'popEvery', 'ui'];
+  for (const k of Object.keys(P)) ok(KEYS.includes(k), '不認得的鍵 ' + k);
+  ok(typeof P.on === 'boolean', 'on 要是 true／false');
+  const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+  if (ok(Array.isArray(P.need) && P.need.length === 5 && P.need.every(n => int(n, 1, 9)), 'need 要是 5 個 1–9 的整數（第 0–4 階各要幾格）'))
+    ok(P.need[3] === 5 && P.need[4] === 5, 'need 第 3、4 階固定 5（花苞、花一位一顆共五顆；畫法只有五個位置）');
+  ok(int(P.water, 1, 5), 'water 要是 1–5 的整數（一壺夠幾位）');
+  ok(int(P.start, 0, 4), 'start 要是 0–4 的整數（第一盆從第幾階開始）');
+  ok(int(P.unlockPos, 1, 20), 'unlockPos 要是 1–20 的整數');
+  ok(int(P.hintAfter, 1, 20), 'hintAfter 要是 1–20 的整數（出水滴之後送走幾位還沒澆，老闆提醒）');
+  ok(typeof P.popMs === 'number' && P.popMs >= 600 && P.popMs <= 10000, 'popMs 要在 600–10000 毫秒');
+  ok(typeof P.popEvery === 'boolean', 'popEvery 要是 true／false');
+  const U = P.ui, str = v => typeof v === 'string' && v.trim().length > 0;
+  if (ok(U && typeof U === 'object' && !Array.isArray(U), 'ui 要是物件')) {
+    const UK = ['name', 'stages', 'left', 'buds', 'flowers', 'water', 'dry', 'toast', 'ownerFirst', 'ownerHint', 'ownerSplit', 'got', 'split'];
+    for (const k of Object.keys(U)) ok(UK.includes(k), 'ui 不認得的鍵 ' + k);
+    for (const k of ['name', 'buds', 'flowers', 'water', 'dry', 'ownerFirst', 'ownerHint', 'ownerSplit', 'got']) ok(str(U[k]), 'ui.' + k + ' 要是字串');
+    ok(Array.isArray(U.stages) && U.stages.length === 6 && U.stages.every(str), 'ui.stages 要是六個階段名');
+    ok(Array.isArray(U.left) && U.left.length === 3 && U.left.every(v => str(v) && v.includes('{n}')), 'ui.left 要是三句、都有 {n}');
+    for (const k of ['buds', 'flowers', 'water']) ok(str(U[k]) && U[k].includes('{n}'), 'ui.' + k + ' 要有 {n}');
+    const T = U.toast;
+    if (ok(T && typeof T === 'object' && !Array.isArray(T), 'ui.toast 要是物件')) {
+      for (const k of Object.keys(T)) ok(['leaf', 'pot', 'bud', 'bloom'].includes(k), 'ui.toast 不認得的鍵 ' + k);
+      for (const k of ['leaf', 'pot', 'bud', 'bloom']) ok(str(T[k]), 'ui.toast.' + k + ' 要是字串');
+    }
+    const SP = U.split;   // 分株的確認單：標題、兩行以內的說明、兩顆鈕
+    if (ok(SP && typeof SP === 'object' && !Array.isArray(SP), 'ui.split 要是物件')) {
+      for (const k of Object.keys(SP)) ok(['title', 'body', 'yes', 'no'].includes(k), 'ui.split 不認得的鍵 ' + k);
+      for (const k of ['title', 'yes', 'no']) ok(str(SP[k]), 'ui.split.' + k + ' 要是字串');
+      ok(Array.isArray(SP.body) && SP.body.length >= 1 && SP.body.length <= 2 && SP.body.every(str), 'ui.split.body 要是一到兩行字');
+      ok(str(SP.yes) && str(SP.no) && SP.yes !== SP.no, 'ui.split 兩顆鈕的字不能一樣');
+    }
+  }
+  ok(C.v9PlantTag === '新', 'C.v9PlantTag 要是「新」（這一塊的字都是新寫的）');
+  return bad;
+}
 // v8「唱片行本身要好玩」（C.v8；匯出 v8Problems(C, E)；規格 dev/v8/SPEC.md §1、§2、§3、§5、§8；施工筆記 dev/v8/build/NOTES-E1.md）：
 //   C.v8 拿掉＝不檢查（engine v8Of＝null＝沒有 v8）；頂層鍵＝on／rules／ui＋engine V8_SEC 的每一節（不准多、不准少：關著的規則也要有數字）；
 //   on 布林；rules＝engine V8_RULES 每條一個布林（不多不少）；打開的只准是引擎已經接上的（engine V8_IMPL；ask＝第 2 棒）；

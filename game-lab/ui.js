@@ -494,6 +494,8 @@
     }
     s.regulars = fixRegulars(s.regulars);                     // 活店（SPEC-H §8）：形狀不對的欄位換回預設
     try { s.aceXp = E.fixAceXp ? E.fixAceXp(C, s.aceXp) : {}; } catch (_) { s.aceXp = {}; }   // v6 第 3 段王牌養成：只留頂點卡、正整數
+    // v9 盆栽養成：開關開著、存檔裡有那一塊才檢查（壞的欄位換預設）；關著＝原樣留著、不補也不刪（沒有就不會多這個鍵）
+    if ('plant' in s && plantOn()) { try { s.plant = PLC().fix(s.plant, plantCfg()); } catch (_) { delete s.plant; } }
     return s;
   }
   // 今日推薦存獨立鍵 .daily（舊碼整份寫回碰不到；SPEC-B §4.1）。UI.daily；改之前先 loadDaily() 重讀
@@ -1664,6 +1666,7 @@
     if (id === 'title') mediaKick();
     mediaRetry();
     flushAfter();                                    // 排給「下一個畫面」的吐司：畫面掛好才出（審查 #0）
+    plantOnGo(id);                                   // v9 盆栽養成：換畫面收特寫；回到來客畫面演還沒演的長大（開關關著＝什麼都不做）
     floorSoon();
     UI.camQuick = false;
     // 自動玩到「來客」：今天的攤位也是來客畫面，但攤位逛完（回到平常的來客）才算到（第 C 波：舊的自動玩照樣一路玩過攤位）
@@ -4226,6 +4229,7 @@
     UI.ending = duel;
     if (UI.loseDuel === duel) { UI.loseDuel = null; UI.loseNext = Math.max(0, (UI.loseNext | 0) - 1); }
     var wasTut = r.tut === true, firstBoss = !r.aceWon;   // engine 打倒藏家才設 run.aceWon（這一趟第一次）
+    var plantAt = !inPrologue(r) && !wasTut ? plantMark(r) : null;   // v9 盆栽養成（P8）：這一位算不算、是第幾位（打之前抓；序章、教學不算。試玩、重看教學、切磋在上面就分出去了）
     // 這場紀錄（11-17）：打完存一份進 run（結算、領獎、說情那段的頂欄「紀錄」看得到；重新整理也在；下一場打完換掉）。序章／教學不存
     if (!inPrologue(r) && !wasTut) { try { r.lastFight = fightRecap(duel); } catch (e) { console.error(e); r.lastFight = null; } }
     var out = null, dry0 = r.chestDry | 0;              // 第 C 波：寶箱保底計數（打之前；保底那箱掀蓋前老闆提醒，SPEC-C §4.2）
@@ -4242,6 +4246,7 @@
     var lootP = out.offer && out.offer.type === 'reward' && out.offer.kind && !out.offer.prologue ? out.offer : null;
     if (lootP && lootP.kind === 'chest' && typeof r.chestDry === 'number') save.chestDry = r.chestDry;
     if (lootP && save.wcLog) save.wcLog.lootRows = (save.wcLog.lootRows | 0) + 1;   // 上線後記（SPEC-C §15）：戰利品列／寶箱出了幾次
+    if (plantAt) plantFight(plantAt, duel);            // v9 盆栽養成：這一位記帳（土濕才長；長大等回到來客畫面才演，P9）。只動 save.plant
     persist();
     // 錢跳數字入帳＋錢幣聲（第 A 波 4，取代 1.9 秒的「+$…」吐司）：下一個畫面（領獎／藏家那段）掛好才出；聲望 +3 照舊一顆吐司（審查 #0）
     //   第 C 波：紅包、踢館帖那筆 finishFight 已經入帳（out.packetCash／dareCash）：起點扣回來（CRITIQUE 1.9b），那一段在戰利品列／寶箱再演；
@@ -5285,6 +5290,375 @@
   // 第 I 波 I-3a 市集：島台小道具（stage.js isle；舞台每格讀一次）。不是市集（或不在來客畫面）＝null
   //   cells＝攤位格 ↔ 島台那一箱（stalls isle()）＋圖示（籤、飲料用 MK_ICON，其他照攤位格那張）；open＝開著的那攤（算命翻滿停住等點那一下也算）；
   //   slips＝算命攤進去過以後，三張籤立在那一箱（翻開的照這一輪的 run.fortune，翻開那一下舞台演翻面）
+  // ======================================================================= v9 盆栽養成（dev/v9/SPEC.md §4；設計 dev/v9/design/P1.md；筆記 dev/v9/build/NOTES-PLANT.md）
+  //   櫃檯下方右牆邊那一小盆：澆一次水夠三位；土濕的時候每送走一位長一格；每顆花苞的顏色＝那一位你出最多的屬性。
+  //   全在畫面與存檔那一層：save.plant（plant-core.js 的純函式管帳）；這一趟的錢、聲望、包包、對決一個數字都不碰。
+  //   開關 C.v9.plant.on（網址 ?v9=0 關）：關著＝plantNow() 回 null（店裡照原本的畫法、點不到）、打完不記帳、不碰 save.plant（沒有就不會多這個鍵）。
+  //   畫面：stage.plant(plantNow)，舞台每格讀一次（階段、乾濕、花苞顏色、現在點不點得到、頭上的水滴與演出）；只有來客畫面（下一步＝開打）點得到（P10）。
+  //   UI.plantFx＝現在在演的：{ k:'water'|'shake'|'grow'|'split', t0 }；UI.plantPop＝特寫小卡（P2；不擋點擊、自己收）
+  //   第二段：分株（P11 簡化版；plantSplitAsk／plantSplitDo：五朵全開之後點它，問一次，開花的那一盆搬去窗邊、小盆換小芽）、老闆提醒澆水（P6；plantHintArm）
+  function PLC() { return W.DipLabPlant || null; }
+  //   修正 8：C.v9.on === false（底座的總開關：整節沒有任何程式讀）也關；網址 ?v9=0＝全關（跟底座 V9Q 同一個寫法）。底座合回時主線再統一成一支
+  function plantCfg() { var V = C.v9, K = V && V.plant; return K && V.on !== false && K.on === true && QS.v9 !== '0' && PLC() ? K : null; }
+  function plantOn() { return !!plantCfg(); }
+  function PU(k, o) { var K = C.v9 && C.v9.plant, u = (K && K.ui) || {}, v = u[k]; return typeof v === 'string' ? fill(v, o) : ''; }
+  // 存檔那一塊（開關開著才會有；第一次要寫的時候才建：澆水、打完一位記帳）
+  //   plantPeek＝只是看（畫面每格讀、判斷開了沒）：存檔裡還沒有就拿一份預設值來看，不寫進存檔（序章、還沒打過的人存檔不會多這個鍵）
+  function plantPeek() { var K = plantCfg(); if (!K) return null; var p = save.plant; return p && typeof p === 'object' && !Array.isArray(p) ? p : PLC().def(K); }
+  function plantSave() {
+    var K = plantCfg(); if (!K) return null;
+    if (!save.plant || typeof save.plant !== 'object' || Array.isArray(save.plant)) save.plant = PLC().def(K);
+    return save.plant;
+  }
+  // 可以澆了沒（P1 §5.3）：玩過的人一開就可以；全新的人等這一趟送走第 1 位（不跟第 1 位那一堆第一次講的話搶）。澆過一次之後一直算開了
+  function plantOpen(p, K) {
+    var r = save.run;
+    return (p.wn | 0) > 0 || (save.runs || []).some(function (e) { return !!e && typeof e === 'object'; }) || !!(r && !inPrologue(r) && (r.pos | 0) >= (PLC().cfgOf(K).unlockPos | 0));
+  }
+  // 現在點得到嗎（P10）：只有來客畫面、下一步就是開打的時候（市集、選秀、說情、序章、對決、領獎、標題都不行）
+  function plantTappable() { var r = save.run; return UI.screen === 'night' && !!r && !inPrologue(r) && E.nextStep(r) === 'fight'; }
+  // 舞台每格讀一次：那一小盆現在的樣子（shop-props.js 盆栽那一段吃這個；null＝原本的畫法、不能點）
+  function plantNow() {
+    var K = plantCfg(); if (!K) return null;
+    var p = plantPeek(), PC = PLC(); if (!plantOpen(p, K)) return null;
+    var t = Date.now(), fx = UI.plantFx, still = rm(), tap = plantTappable();
+    var L = PC.look(p, p.pend);                                     // 還沒演的長大：先畫長之前的樣子（回到來客畫面才換，P9）
+    var v = { st: L.st, g: L.g, wet: L.wet, buds: L.buds, w: p.pend ? Math.min(5, (p.w | 0) + 1) : (p.w | 0), bob: 0, tap: tap, label: PU('name'),
+      emote: null, float: 0, amp: 0, pips: null, can: null, spark: false, win: L.win || '', winN: null };   // win＝窗邊那一大盆開的五朵（分株搬過去的；沒有＝''）、winN＝現在畫幾朵（null＝全部）
+    if (fx) {
+      var dt = t - fx.t0;
+      if (fx.k === 'water') {
+        // 澆水 1.1 秒：壺在左上、三滴水依序落下（每落一滴葉子點一下）→ 0.8 秒土變深、冒亮點 → 頭上三顆水珠留 2.5 秒。減少動態：壺出現半秒、不落水滴
+        if (still) { if (dt < 500) v.can = -1; else if (dt < 3000) { v.emote = 'pips'; v.pips = p.w | 0; } else UI.plantFx = null; }
+        else if (dt < 1100) {
+          v.can = Math.min(1, dt / 900);
+          v.bob = (dt >= 260 && dt < 360) || (dt >= 480 && dt < 580) || (dt >= 700 && dt < 800) ? 1 : 0;
+          v.wet = dt >= 800; v.spark = dt >= 800;
+        } else if (dt < 3600) { v.emote = 'pips'; v.pips = p.w | 0; v.spark = dt < 1400; }
+        else UI.plantFx = null;
+      } else if (fx.k === 'shake') {
+        // 抖一下 0.4 秒：上下 1 格兩次
+        if (dt < 400) v.bob = Math.floor(dt / 100) % 2 ? 0 : 1; else UI.plantFx = null;
+      } else if (fx.k === 'grow') {
+        // 長大：換樣子之前 p.pend 還在（上面畫的是舊樣子）；換了之後（fx.at）冒亮點，沒升階的葉子再抖一下
+        if (fx.at) { var d2 = t - fx.at; if (d2 < 700) { v.spark = !still; if (!fx.up && !still && d2 < 400) v.bob = Math.floor(d2 / 100) % 2 ? 0 : 1; } else UI.plantFx = null; }
+      } else if (fx.k === 'split') {
+        // 分株（存檔在確認那一下就改好了，這裡只是演）：前 0.5 秒還畫開花的那一盆（特寫也是）、窗邊照舊 → 換成小芽（特寫白閃一格、冒亮點），窗邊那盆的花一朵一朵點出來（每朵隔 0.12 秒）。減少動態：直接換
+        var sw = still ? 0 : 500;
+        if (dt < sw) { v.st = fx.old.st; v.g = fx.old.g; v.buds = fx.old.buds; v.wet = false; v.w = 0; v.win = fx.win0 || ''; }
+        else if (still) UI.plantFx = null;
+        else {
+          if (!fx.at) fx.at = fx.t0 + sw;
+          var d3 = dt - sw;
+          if (d3 < 600) v.winN = Math.min(5, Math.floor(d3 / 120) + 1);
+          if (d3 < 900) v.spark = true; else UI.plantFx = null;
+        }
+      } else UI.plantFx = null;
+    }
+    if (tap && !UI.plantFx && !p.pend && PC.canWater(p)) {            // 土乾了：頭上浮一顆水滴（還沒澆過第一次之前浮得比較大，P5）
+      v.emote = 'drop'; v.amp = (p.wn | 0) > 0 ? 1 : 2;
+      v.float = still ? 0 : (v.amp === 2 ? [0, 1, 2, 1] : [0, 0, 1, 1])[Math.floor(t / 260) % 4];
+    }
+    else if (tap && !UI.plantFx && !p.pend && PC.canSplit(p) && !still) v.spark = t % 2600 < 420;   // 五朵全開（不用澆了）：偶爾閃一下亮點（P1 §1.5）
+    return v;
+  }
+  // 打完一位記帳（P8；onDuelEnd：finishFight 成功之後、存檔之前）。at＝'<這一趟>#<第幾位>'、open＝那時候可以澆了沒（都是打之前抓的：同一位說情再打不會算第二次）
+  function plantFight(mark, duel) {
+    var K = plantCfg(), p = K && plantSave(); if (!p || !mark) return null;
+    try { return PLC().tick(p, K, { at: mark.at, log: duel && duel.log, open: mark.open }); } catch (e) { console.error(e); return null; }
+  }
+  function plantMark(r) { var K = plantCfg(), p = K && plantPeek(); return p ? { at: runTag(r) + '#' + (r.pos | 0), open: plantOpen(p, K) } : null; }
+  // 點它（onStageAction 'plant'）：土乾＝直接澆（不問）；土濕＝葉子抖一下、一聲小的、跳特寫（P7）
+  function plantTap() {
+    var K = plantCfg(), p = K && plantPeek(); if (!p || !plantOpen(p, K) || !plantTappable()) return;
+    if (p.pend) { plantGrow(); return; }                             // 長大還沒演（剛回來客畫面那 0.6 秒內就點了）：現在演
+    // 修正 M1：澆水、長大、搬去窗邊演到一半再點一下＝只把小卡再開著（留到演完再算 2.5 秒），不換成「抖一下」（不然壺、水珠、亮點整段被蓋掉）
+    var fx = UI.plantFx, dt = fx ? Date.now() - fx.t0 : 0;
+    if (fx && (fx.k === 'water' || fx.k === 'grow' || fx.k === 'split')) { plantPopOpen(fx.k === 'water' ? Math.max(0, 1100 - dt) : fx.k === 'split' ? Math.max(0, 1400 - dt) : fx.at ? 0 : 600); return; }
+    if (PLC().canWater(p)) { plantWater(plantSave(), K); return; }
+    if (!selfGo() && !rm()) UI.plantFx = { k: 'shake', t0: Date.now() };
+    sfx('pop', { q: 0.5 });
+    plantPopOpen(0);
+    if (PLC().canSplit(p)) plantSplitAsk();                          // 五朵全開：問一次要不要分株（P11）
+  }
+  // ---- 分株（P11 簡化版）：確認單照切磋邀請那一張的樣子（floatSheet：從畫面底下浮上來、蓋在底部面板上；標題＋✕、兩行字、兩顆鈕）。✕、「先留著」＝收掉，什麼都不變。不給回禮唱片、不換大壺
+  function plantSplitAsk() {
+    var K = plantCfg(), U = K && K.ui && K.ui.split, p = K && plantPeek(); if (!U || !p || !PLC().canSplit(p) || !plantTappable()) return null;
+    var html = '<div class="hd"><h3>' + esc(U.title || '') + '</h3><button type="button" class="x" data-a="close" aria-label="關閉">✕</button></div>' +
+      '<div class="pl-ask">' + (U.body || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
+      '<div class="two"><button type="button" class="lb-btn pri big key" data-a="plYes">' + esc(U.yes || '') + '</button>' +
+      '<button type="button" class="lb-btn big key" data-a="plNo">' + esc(U.no || '') + '</button></div>';
+    var s = floatSheet(html, 'plsplit');
+    s.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-a=plYes],[data-a=plNo]'); if (!b || UI.going) return;
+      s.remove(); syncFloat();
+      if (b.getAttribute('data-a') === 'plYes') plantSplitDo(); else sfx('tick');
+    });
+    return s;
+  }
+  // 確定分株：帳在這一下就記好、存檔（plant-core split）；接著才演（UI.plantFx 'split'：小盆白閃變小芽、窗邊那盆的花一朵一朵點出來）、特寫跳出來（「開過的花」亮一格）；
+  //   老闆那一句在按下去這一下就講（邊搬邊講）：等演完才講的話，確認單一收、店裡一安靜，排著的別的老闆話（v8 第一次那幾則、店內通知）會先插進來，這一句就沒了（實測新帳號第 1 輪：v8 盲選那句在 +1.28 秒先講）
+  function plantSplitDo() {
+    var K = plantCfg(), p = K && plantSave(); if (!p || !PLC().canSplit(p) || !plantTappable()) return false;
+    var win0 = (p.win || []).join(''), res = PLC().split(p); if (!res) return false;
+    persist();
+    var anim = !selfGo();
+    UI.plantFx = anim ? { k: 'split', t0: Date.now(), at: 0, old: { st: res.from.st, g: res.from.g, buds: res.from.buds }, win0: win0 } : null;
+    sfx('ding');
+    plantPopOpen(anim && !rm() ? 1400 : 0);
+    plantSaySplit();
+    return true;
+  }
+  function plantSaySplit() {
+    var t = PU('ownerSplit'); if (!t || UI.screen !== 'night') return;
+    if ((UI.oSayTill || 0) > Date.now()) return;                      // 老闆正在講別的（還沒被點掉的那種）：不搶（這一句不補講；窗邊那盆自己看得到）
+    plantSay(t);
+  }
+  // 老闆那三句（第一次澆水、提醒澆水、分株）：舞台上老闆頭上的泡泡，不等點（照 v8 盲選、委託第一次那一句 v8FirstSay：不擋操作，到你做下一個動作〔畫面任何一下〕才收）；
+  //   沒人動也自己收（PL_SAY_MS，照加速；P1 §6.1「自己會收」）。換畫面＝收掉。講的時候老闆別的話先等這一句（UI.oSayEl／oSayTill，同 v8FirstSay）
+  var PL_SAY_MS = 5000;
+  function plantSay(t) {
+    if (!t) return null;
+    var el = stg('say', 'o', t, { tone: 'owner pls', ms: 0 }); if (!el) return null;
+    UI.oSayEl = el; UI.oSayTill = Date.now() + SAY_OPEN;
+    var done = false, tm = 0;
+    var fin = function () {
+      if (done) return; done = true; clearTimeout(tm); D.removeEventListener('pointerdown', fin, true);
+      if (UI.oSayEl === el) { UI.oSayEl = null; UI.oSayTill = 0; if (el.isConnected) stg('say', 'o', null); }
+    };
+    D.addEventListener('pointerdown', fin, true);
+    tm = setTimeout(fin, PL_SAY_MS / speed());
+    UI.offs.push(fin);
+    return el;
+  }
+  function plantWater(p, K) {
+    if (!PLC().water(p, K)) return;
+    persist();
+    var anim = !selfGo();
+    UI.plantFx = anim ? { k: 'water', t0: Date.now() } : null;
+    sfx('water');
+    plantPopOpen(anim && !rm() ? 1100 : 0);
+    // 第一次澆水之後老闆那一句（一輩子一次）：等水澆完再講
+    if (!p.said) later(plantSayFirst, anim ? 1300 : 0);
+  }
+  function plantSayFirst() {
+    var p = plantSave(), t = PU('ownerFirst'); if (!p || p.said || !t || UI.screen !== 'night') return;
+    if ((UI.oSayTill || 0) > Date.now()) return;                      // 老闆正在講別的：不搶，下一次澆水再講
+    if (!plantSay(t)) return;                                         // 修正 M4：泡泡真的出來了才記（沒出來＝下一次澆水再講）
+    p.said = true; persist();
+  }
+  // 換畫面（go 掛好之後）：特寫收掉、演到一半的不演了（樣子照存檔）。回到來客畫面、有還沒演的長大＝站穩 0.6 秒、等打完那幾顆吐司收了再演（P9；不擋「下一位」）
+  //   修正 6（驗收：手快的人在那 2.5–4 秒裡按「下一位」就永遠看不到）：已經排好要演（或演到一半）就離開來客畫面＝留到下一次回到來客畫面再演（UI.plantLate；只記在記憶體），
+  //     那一次一進來就演（不等站穩、不等吐司：這一位已經讓過一次了）。連著第二次也沒演完就離開＝直接換成新樣子（不出聲、不出吐司）：
+  //     不然一直手快的人永遠看到舊樣子、水滴也出不來（還沒演的時候不出水滴）。對決、領獎畫的是長之前的樣子（還沒演＝還沒看到）；中間又記了一位＝pend 留最早那個樣子，一次演到最新
+  function plantOnGo(id) {
+    plantPopClose(true); UI.plantFx = null;
+    var K = plantCfg(), p = K && plantPeek(), armed = UI.plantArmed; UI.plantArmed = false;
+    if (p && id === 'night') plantHintArm();                         // 老闆提醒澆水（P6；一輩子一次）
+    if (!p || !p.pend) { UI.plantLate = false; return; }
+    if (id !== 'night') {
+      if (!armed) return;
+      if (!UI.plantLate) { UI.plantLate = true; return; }            // 第一次沒演到：留到下一次
+      UI.plantLate = false; p.pend = null; persist(); return;        // 第二次：直接換
+    }
+    if (!plantTappable()) return;
+    if (selfGo()) { plantGrowDone(); return; }                       // 加速、自動遊玩：直接換成結果，不等動畫
+    UI.plantArmed = true;
+    if (UI.plantLate) { later(function () { if (!UI.going) plantGrow(); }, 0); return; }   // 上一次沒演到：一進來就演
+    later(function () { plantGrowWait(0); }, 600);
+  }
+  // 老闆提醒澆水（P6）：出水滴之後送走 1 位（C.v9.plant.hintAfter）還沒澆，下一次進來客畫面、店裡安靜的時候老闆冒一句（舞台上的泡泡，不擋操作）。一輩子一次（save.plant.hint）。
+  //   不跟別的話搶：進來之後每 0.3 秒看一次，連續安靜 0.6 秒才講（老闆別的話、吐司、小提示、面板、抽屜、計時的聊天都算有聲音；
+  //   客人、熟客等點的那一句在畫面上滿 1.5 秒就不算：真人不一定會去點它，老闆那句出在他自己頭上，不疊。同 v8FirstSay 的做法）；
+  //   這一位排了別的「第一次」那一則（v8.2 S3：UI.f1）還沒講＝讓它先（不搶在它前面）；它講完、店裡安靜了才輪到這一句。這一句不佔那一則的位子、不順延到下一位
+  //   （實測新帳號第 1 輪每一位都排了一則：盲選、流派、委託、新貨；整位讓掉＝白打完一輪才提醒，P6 要擋的就是這個），也不動 v8 的排程。
+  //   進來 3.5 秒之後才開始看（先讓客人走到對戰台、講完開場那一句），再等 12 秒還沒安靜就下一位再說。自動遊玩不講
+  function plantHintArm() {
+    var K = plantCfg(), p = K && plantPeek(), r = save.run; if (!p || !r || UI.auto || !PU('ownerHint')) return;
+    if (!PLC().hintDue(p, K) || !plantOpen(p, K) || !plantTappable()) return;
+    if (UI.plantHintIv) clearInterval(UI.plantHintIv);
+    var t0 = Date.now(), first = 3500 / speed(), quiet = 0, n = 0, iv = UI.plantHintIv = setInterval(function () {
+      var q = plantPeek();
+      if (UI.screen !== 'night' || save.run !== r || !q || !PLC().hintDue(q, K) || !plantTappable() || ++n > 52) return stop();
+      if (Date.now() - t0 < first) return;                             // 先讓這一位客人走到對戰台、講完開場那一句（老闆在講的時候他會等）
+      if (f1On(r)) { var F = f1Of(r, 'plant'); if (F && F.k != null && !F.said) { quiet = 0; return; } }   // 這一位排了別的第一次那一則、還沒講：讓它先
+      if (plantLoud() || UI.plantFx || UI.plantPop) { quiet = 0; return; }
+      if (!quiet) { quiet = Date.now(); return; }
+      if (Date.now() - quiet < 600) return;
+      stop();
+      var ps = plantSave(); if (!ps) return;
+      if (!plantSay(PU('ownerHint'))) return;                          // 修正 M4：泡泡真的出來了才記「講過了」（老闆不在舞台上＝這次不算，下一位再說）
+      ps.hint = true; persist();
+    }, 300);
+    function stop() { clearInterval(iv); if (UI.plantHintIv === iv) UI.plantHintIv = 0; }
+    UI.offs.push(stop);
+  }
+  // 店裡現在有沒有別的話、別的東西在講（老闆提醒澆水要不要先等）
+  var PL_WAIT_OK = 1500;
+  function plantLoud() {
+    var now = Date.now(), tt = D.getElementById('tut'), ci = CI(), X = econ(), young = false;
+    var age = function (e) { if (!e.__plAt) e.__plAt = now; return now - e.__plAt; };
+    qsa('.ds-say.wait:not(.owner)', UI.stageHost || D).forEach(function (e) { var b = e.getBoundingClientRect(); if (b.width > 0 && b.height > 0 && age(e) < PL_WAIT_OK) young = true; });
+    if ((UI.fSayOpen || 0) > now && !(UI.fSayEl && UI.fSayEl.isConnected && age(UI.fSayEl) >= PL_WAIT_OK)) young = true;   // 客人那句還開著：那個泡泡要滿時間
+    var cs = crowdCall('chatState');
+    if (cs && (+crowdCall('chatTill') || 0) > now && !(cs.wait && cs.id !== 'o')) young = true;                            // 熟客聊天：計時的等它講完；等點的不擋（老闆的不算）
+    return !!(young || UI.going || UI.modal || UI.page || (tt && /\bon\b/.test(tt.className)) || (ci && ci.isOpen()) || (X && X.isOpen && X.isOpen()) || qs('.lb-sheet', app()) || qs('.lb-toast:not(.out)', app()) ||
+      (UI.fSayTill || 0) > now || (UI.oSayEl && (UI.oSayTill || 0) > now) || qs('.v8pop', app()) || (UI.stageHost && qs('.ds-say.owner', UI.stageHost)));
+  }
+  // 站穩 0.6 秒之後：打完那一刻的吐司（入帳、品味 +1、唱片櫃 +2…）還在就先等它們收（每 0.2 秒看一次，最多再等 6 秒）再演。
+  //   P9「不塞進打完那一刻的吐司」：吐司從上面往下疊，375×548 會整張蓋在特寫小卡上、其他尺寸蓋到小卡上緣，長大那一下就看不到了。
+  //   6 秒＝比最長的那一顆（流派還鎖著那則，進來客畫面一秒左右才出、留 3.8 秒）長一點；等玩家點才收的那種吐司不會一直卡著。
+  //   等的時候點盆栽＝馬上演（plantTap）；按了「下一位」＝直接換成新樣子（plantOnGo）
+  function plantGrowWait(n) {
+    if (UI.screen !== 'night' || UI.going) return;                   // 已經按了「下一位」（正走去對戰台）：不開演，留到下一次（plantOnGo）
+    if ((n | 0) < 30 && qsa('.lb-toast:not(.out)', app()).length) { later(function () { plantGrowWait((n | 0) + 1); }, 200); return; }
+    plantGrow();
+  }
+  // 演長大：特寫跳出來先畫舊樣子 → 白閃 → 新樣子（舞台上那一盆同時換）
+  function plantGrow() {
+    var K = plantCfg(), p = K && plantPeek(); if (!p || !p.pend) return;
+    if (UI.plantFx && UI.plantFx.k === 'grow') return;                 // 正在演
+    if (selfGo()) { plantGrowDone(); return; }
+    var up = p.pend.st !== p.st;
+    UI.plantArmed = true;
+    UI.plantFx = { k: 'grow', t0: Date.now(), at: 0, up: up };
+    if (K.popEvery !== false || up) plantPopOpen(600);
+    later(plantGrowDone, rm() ? 60 : 500);
+  }
+  // 換成新樣子那一下：清掉「還沒演的」、聲音、吐司（只有長新葉、換大盆、第一顆花苞、開花才出；中間每一顆、每一朵不出）
+  function plantGrowDone() {
+    var K = plantCfg(), p = K && plantPeek(), old = p && p.pend; if (!old) return;
+    var PC = PLC(), up = old.st !== p.st, bloom = p.st >= PC.TOP && old.st < PC.TOP;
+    var bud = !bloom && PC.budCount(old.st, old.g) === 0 && PC.budCount(p.st, p.g) > 0;
+    var tk = bloom ? 'bloom' : bud ? 'bud' : !up ? '' : p.st === 3 ? 'pot' : p.st < 3 ? 'leaf' : '';
+    p.pend = null; UI.plantArmed = false; UI.plantLate = false; persist();
+    var fx = UI.plantFx; if (fx && fx.k === 'grow') { fx.at = Date.now(); fx.up = up; }
+    if (bloom) sfx('chime', { attr: p.col || 'c' }); else if (up) sfx('ding'); else sfx('pop');
+    var T = (K.ui && K.ui.toast) || {}; if (tk && T[tk]) plantToast(T[tk], 0);
+    if (UI.plantPop) { plantPopPaint(); plantPopArm(0); }              // 特寫當下就換（白閃從這一格開始，不等下一次重畫）；換了樣子之後再留一段才收
+  }
+  // 長大的吐司：前面的吐司（入帳、品味 +1…）還在就先等它們收（每 0.2 秒看一次，最多等 3 秒）；跟著往下疊會蓋到特寫小卡（375×548 疊到第三排就蓋到）。
+  //   加速、自動遊玩照舊馬上出。等的時候換了畫面＝這一顆不出（later 會被清掉）
+  function plantToast(text, n) {
+    if (!text || UI.screen !== 'night') return;
+    if (!selfGo() && (n | 0) < 15 && qsa('.lb-toast:not(.out)', app()).length) { later(function () { plantToast(text, (n | 0) + 1); }, 200); return; }
+    toast(text);
+  }
+  // ---- 特寫小卡（P2）：盆栽左邊一張字卡，左邊一塊放大的特寫（跟店裡同一份畫法 DipPropsO.plant.draw、整數倍、pixelated）、右邊字。
+  //   不擋點擊（pointer-events none）、約 2.5 秒自己收（C.v9.plant.popMs）；extra＝演出還要多久（澆水 1.1 秒），演完才開始算
+  var PL_CELLS = [28, 34], PL_AT = { id: 'plant', x: 16, y: 32 };   // 28×34 格：最高的那一階（30 格）頭上留 2 格（花、亮點不貼邊）
+  function plantPopOpen(extra) {
+    var host = UI.stage && UI.stageHost, K = plantCfg(), PO = W.DipPropsO && W.DipPropsO.plant, DS = W.DipShop;
+    if (!host || !K || !PO || !DS || typeof DS.OPainter !== 'function') return;
+    var pop = UI.plantPop;
+    if (!pop || !pop.el.isConnected) {
+      if (pop) plantPopClose(true);
+      var e = el('div', 'pl-pop'); e.setAttribute('role', 'status'); e.setAttribute('aria-live', 'polite');
+      e.innerHTML = '<canvas class="pl-cv" aria-hidden="true"></canvas><div class="pl-tx"></div>';
+      host.appendChild(e);
+      pop = UI.plantPop = { el: e, cv: qs('.pl-cv', e), tx: qs('.pl-tx', e), key: null, dk: null, iv: 0, t: 0, k: 0 };
+    }
+    try { if (BGM.popOpen) npClose(true); } catch (_) {}               // 同一時間只有一張字卡：收音機那張「正在播放」先收
+    var V = npView(), k = !V || (V.b - V.t) < 300 || (V.r - V.l) < 300 ? 3 : 4;   // 矮螢幕（375×548）每格 3×3；其他 4×4
+    if (pop.k !== k) { pop.k = k; pop.cv.width = PL_CELLS[0] * k; pop.cv.height = PL_CELLS[1] * k; pop.el.classList.toggle('k3', k === 3); pop.dk = null; }
+    plantPopPaint(true);
+    if (UI.plantPop !== pop) return;                                  // 修正 M7：畫的那一下就被收掉了（不在來客畫面、沒有狀態）＝不開 interval
+    pop.el.classList.add('on');
+    if (!pop.iv) pop.iv = setInterval(plantPopPaint, 80);
+    plantPopArm(extra);
+  }
+  function plantPopArm(extra) {
+    var pop = UI.plantPop, K = plantCfg(); if (!pop) return;
+    clearTimeout(pop.t); pop.t = setTimeout(function () { plantPopClose(); }, Math.max(600, (K && K.popMs) || 2500) + (extra | 0));
+  }
+  function plantPopClose(quick) {
+    var pop = UI.plantPop; if (!pop) return;
+    clearTimeout(pop.t); clearInterval(pop.iv); pop.t = 0; pop.iv = 0; UI.plantPop = null;
+    var e = pop.el; e.classList.remove('on');
+    if (quick || rm()) e.remove(); else setTimeout(function () { e.remove(); }, 200);
+  }
+  // 特寫與字：跟著舞台上那一盆現在的樣子畫（樣子沒變就不重畫）；長大換樣子那一下蓋一格白閃
+  function plantPopPaint(force) {
+    var pop = UI.plantPop; if (!pop) return;
+    var v = plantNow(), p = plantPeek();
+    if (!v || !p || !pop.el.isConnected || UI.screen !== 'night') { plantPopClose(true); return; }
+    var fx = UI.plantFx, flash = !!(fx && (fx.k === 'grow' || fx.k === 'split') && fx.at && Date.now() - fx.at < 140 && !rm());
+    var dk = [v.st, v.g, v.wet ? 1 : 0, v.buds, v.bob ? 1 : 0, flash ? 1 : 0].join('|');
+    if (force === true || dk !== pop.dk) {
+      pop.dk = dk;
+      var c = pop.cv.getContext('2d'), k = pop.k;
+      c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.imageSmoothingEnabled = false; c.clearRect(0, 0, pop.cv.width, pop.cv.height);
+      try { W.DipPropsO.plant.draw(W.DipShop.OPainter({ ctx: c, k: k, cx: 0, cy: 0, meas: null, cover: null, used: null, pool: [] }), PL_AT, v); } catch (e) { console.error(e); }
+      if (flash) { c.globalAlpha = 0.85; c.fillStyle = '#ffffff'; c.fillRect(0, 0, pop.cv.width, pop.cv.height); c.globalAlpha = 1; }
+    }
+    var tk = [v.st, v.g, v.wet ? v.w : 0, v.buds, p.n | 0, plantGotKey(p)].join('|');
+    if (force === true || tk !== pop.key) { pop.key = tk; pop.tx.innerHTML = plantPopHTML(v); }
+    plantPopPlace();                                                  // 每次都量（修正 1：客人那一句後來才出現、被點掉，小卡跟著讓開或回原位）
+  }
+  // 小卡上的字：名字＋階段／進度（前三階＝綠色小格＋「再 N 位…」；之後＝「花苞 N／5」「開了 N／5 朵」＋五個小色塊，還沒冒的畫空格）／水還夠幾位
+  function plantPopHTML(v) {
+    var K = plantCfg(), PC = PLC(), U = (K && K.ui) || {}, st = v.st | 0, need = PC.needOf(st, K), g = Math.min(v.g | 0, need), i, h = '';
+    h += '<div class="pl-t">' + esc(U.name || '') + '<i>' + esc((U.stages || [])[st] || '') + '</i></div>';
+    if (st < PC.BUD_ST) {
+      var pips = ''; for (i = 0; i < need; i++) pips += '<u' + (i < g ? ' class="on"' : '') + '></u>';
+      h += '<div class="pl-row"><span class="pl-pips" aria-hidden="true">' + pips + '</span><span>' + esc(fill((U.left || [])[st] || '', { n: need - g })) + '</span></div>';
+    } else {
+      var nb = PC.budCount(st, g), nf = st === PC.FLOWER_ST ? g : st >= PC.TOP ? PC.BUD_MAX : 0, sw = '';
+      for (i = 0; i < PC.BUD_MAX; i++) { var a = String(v.buds || '').charAt(i); sw += '<u class="' + (i < nb && a ? a + (i < nf ? ' open' : '') : 'no') + '"></u>'; }
+      h += '<div class="pl-row"><span>' + esc(st === PC.BUD_ST ? PU('buds', { n: nb }) : PU('flowers', { n: nf })) + '</span></div>';
+      h += '<div class="pl-row"><span class="pl-sw" aria-hidden="true">' + sw + '</span></div>';
+      // 修正 2（驗收：色塊沒寫是哪個屬性，看不出花苞的顏色跟自己出的牌有關）：色塊底下一排名牌，這一盆有的顏色各一個（經典、冷門、硬蕊的順序；字＝現成的屬性全名 ZH，不是新字）
+      var lg = ''; PC.ATTRS.forEach(function (a) { if (String(v.buds || '').slice(0, nb).indexOf(a) >= 0) lg += '<b class="pl-nm ' + a + ' on">' + esc(ZH[a]) + '</b>'; });
+      if (lg) h += '<div class="pl-row pl-lg">' + lg + '</div>';
+    }
+    if (st < PC.TOP) {
+      var w = v.wet ? Math.max(1, v.w | 0) : 0, tot = Math.max(PC.cfgOf(K).water, w), wp = '';
+      for (i = 0; i < tot; i++) wp += '<u' + (i < w ? ' class="on"' : '') + '></u>';
+      h += '<div class="pl-row"><span class="pl-pips w" aria-hidden="true">' + wp + '</span><span>' + esc(w > 0 ? PU('water', { n: w }) : PU('dry')) + '</span></div>';
+    }
+    // 「開過的花」三格（經典、冷門、硬蕊；分株過的那一色亮）：五朵全開、或分株過之後才有這一行（P11）
+    //   修正 3（驗收：三個空格沒寫是什麼）：三格改成寫著屬性全名的名牌（字＝現成的 ZH），開過的那一色上色、沒開過的灰框灰字（讀屏只念開過的）；字太寬，名牌另起一行
+    var p = plantPeek(), got = (p && p.got) || {};
+    if (p && PU('got') && (st >= PC.TOP || (p.n | 0) > 0)) {
+      var gs = ''; PC.ATTRS.forEach(function (a) { gs += (got[a] | 0) > 0 ? '<b class="pl-nm ' + a + ' on">' + esc(ZH[a]) + '</b>' : '<b class="pl-nm no" aria-hidden="true">' + esc(ZH[a]) + '</b>'; });
+      h += '<div class="pl-row pl-got"><span>' + esc(PU('got')) + '</span></div><div class="pl-row pl-got pl-gotn">' + gs + '</div>';
+    }
+    return h;
+  }
+  function plantGotKey(p) { var g = (p && p.got) || {}; return [g.c | 0, g.o | 0, g.h | 0].join(','); }
+  // 擺在盆栽左邊（讓開澆水壺那一塊）、尾巴指向它；上下夾在鏡頭看得到的那一塊與底部面板之間
+  //   修正 1（驗收：375×548 客人等點的那一句只剩「這張」看得到）：客人、熟客等點的那一句（.ds-say.wait，老闆的不算）在小卡的左右範圍裡＝上下挪到不疊的地方
+  //     （那一句的上面或下面，夾在看得到的範圍裡；都疊到就挑疊最少的，一樣少挑離原位近的）。左右不動：小卡永遠在盆栽左邊、不蓋盆。
+  //     小卡開著的時候每次重畫都再量一次（客人走進來才開口、點掉那一句），位置變了才搬
+  function plantPopPlace() {
+    var pop = UI.plantPop, st = UI.stage, host = UI.stageHost, V = npView(); if (!pop || !st || !st.cssOf || !host || !V) return;
+    var L = st.shop && st.shop.layout, o = L && (L.props || []).filter(function (x) { return x.id === 'plant' && x.type === 'plant'; })[0];
+    if (!o) { plantPopClose(true); return; }
+    var a = st.cssOf(o.x - 18, o.y - 15), w = pop.el.offsetWidth, h = pop.el.offsetHeight, hb = host.getBoundingClientRect(), pb = UI.panel ? UI.panel.getBoundingClientRect() : null;
+    var bot = Math.min(V.b, pb && pb.height > 0 ? pb.top - hb.top : V.b);
+    var lo = Math.round(V.t) + 2, hi = Math.max(lo, Math.round(bot) - 4 - h);
+    var left = Math.max(Math.round(V.l) + 2, Math.round(a.x - 8 - w)), top0 = Math.max(lo, Math.min(Math.round(a.y - h / 2), hi)), top = top0;
+    var obs = [];
+    qsa('.ds-say.wait:not(.owner)', host).forEach(function (e) {
+      var b = e.getBoundingClientRect(); if (!(b.width > 0 && b.height > 0)) return;
+      var r = { l: b.left - hb.left, t: b.top - hb.top, r: b.right - hb.left, b: b.bottom - hb.top };
+      if (r.r > left && r.l < left + w) obs.push(r);
+    });
+    if (obs.length) {
+      var hit = function (t) { var n = 0; obs.forEach(function (r) { n += Math.max(0, Math.min(t + h, r.b) - Math.max(t, r.t)); }); return n; };
+      var cand = [top0];
+      obs.forEach(function (r) { cand.push(Math.round(r.t) - 4 - h, Math.round(r.b) + 4); });
+      var best = top0, bh = hit(top0);
+      cand.forEach(function (t) { t = Math.max(lo, Math.min(t, hi)); var n = hit(t); if (n < bh || (n === bh && Math.abs(t - top0) < Math.abs(best - top0))) { best = t; bh = n; } });
+      top = best;
+    }
+    var L2 = left + 'px', T2 = top + 'px';
+    if (pop.el.style.left !== L2) pop.el.style.left = L2;
+    if (pop.el.style.top !== T2) pop.el.style.top = T2;
+    var TY = Math.round(Math.max(10, Math.min(h - 14, a.y - top - 2))) + 'px';
+    if (pop.el.style.getPropertyValue('--ty') !== TY) pop.el.style.setProperty('--ty', TY);
+  }
+
   // v8 盲選（dev/v8/SPEC.md §3、§6-3）：新進那箱上的牛皮紙小包（stage.js blind；舞台每格讀一次）。來客畫面、這一位有一包、還沒買＝{bin:'new'}；其他＝null（v8 關＝永遠 null）
   function blindNow() {
     var r = save && save.run;
@@ -6475,6 +6849,7 @@
     if (scr === 'home') { homeAction(action); return; }
     if (action === 'home' && scr === 'taipei') { goHome(UI.taipeiBack || 'title'); return; }
     if (action === 'now') { var f = FX(), c = f && f.music && f.music.current && f.music.current(); if (c) info(c, { from: 'stage' }); return; }
+    if (action === 'plant') { plantTap(); return; }                    // v9 盆栽養成：點那一小盆＝澆水／看它（只有來客畫面有這個熱點）
     // 活店（SPEC-H §5.1）：點熟客、路人＝聊天（talk:<熟客 id>｜talk:passer；跟著人走的熱點只在來客、標題回訪、攤位點得到）
     if (action === 'talk:enc') { sparTap(); return; }                  // 切磋：點對戰台上的熟客＝邀請面板（§7.3-4）
     if ((m = /^talk:(?!owner$)([a-z0-9]+)$/.exec(action))) { talkWho(m[1], hot); return; }
@@ -7180,6 +7555,19 @@
       get run() { return save.run; },
       get save() { return save; },
       get stage() { return UI.stage; },
+      // v9 盆栽養成（tests/e2e-plant.mjs）：on()、save()＝存檔那一塊（還沒寫過＝一份預設值、不寫進存檔；關著＝存檔裡原本有的，沒有＝null）、now()＝舞台現在畫的、set(o)＝改幾個欄位（過檢查、存檔）、
+      //   tick(attrs, at)＝當成打完一位記帳（attrs＝這一場每一手出的屬性；跟 onDuelEnd 同一條路）、grow()＝演還沒演的長大、tap()＝點它、pop()＝特寫小卡的元素、fx()＝現在在演的、
+      //   splitAsk()＝開分株確認單、split()＝確定分株（跟按「分株」同一條路）、hintArm()＝重新排一次老闆提醒澆水
+      plant: {
+        on: plantOn,
+        save: function () { return plantOn() ? plantPeek() : (save.plant || null); },
+        now: plantNow,
+        set: function (o) { var p = plantSave(); if (!p) return null; save.plant = PLC().fix(Object.assign({}, p, o || {}), plantCfg()); persist(); return save.plant; },
+        tick: function (attrs, at) { var r = plantFight({ at: at || '', open: true }, { log: (attrs || []).map(function (a) { return { pAttr: a }; }) }); persist(); return r; },
+        grow: plantGrow, tap: plantTap, splitAsk: plantSplitAsk, split: plantSplitDo, hintArm: plantHintArm,
+        pop: function () { return UI.plantPop ? UI.plantPop.el : null; },
+        fx: function () { return UI.plantFx ? UI.plantFx.k : null; }
+      },
       // 第 I 波背景音樂（tests/e2e-bgm.mjs）：輪播狀態、佇列
       bgm: function (geo) {
         var P = UI.playlist;
@@ -8124,7 +8512,7 @@
     return W.DipLabStage.mount(UI.stageHost, {
       shop: 'dip', cards: C.cards, coverBase: './', sprites: labSpr(), player: function () { return save && save.player ? playerAv() : { head: 'neat' }; },
       camera: 'full', screen: 'title', speed: speed, onAction: onStageAction
-    }).then(function (st) { UI.stage = st; st.onAction = onStageAction; st.tapSay = function (id) { var w = !selfGo(); if (w && id === 'o') UI.oWaitAt = Date.now(); return w; }; /* v8.6 Y7：老闆等點那句什麼時候出來的（oSayYoung） */ configTut(); configEcon(); configLoot(); configStalls(); configCrowd(); return st; }, function (e) { console.error(e); UI.stageHost.classList.add('nostage'); configEcon(); configLoot(); configStalls(); return null; });
+    }).then(function (st) { UI.stage = st; st.onAction = onStageAction; st.tapSay = function (id) { var w = !selfGo(); if (w && id === 'o') UI.oWaitAt = Date.now(); return w; }; /* v8.6 Y7：老闆等點那句什麼時候出來的（oSayYoung） */ configTut(); configEcon(); configLoot(); configStalls(); configCrowd(); if (plantOn()) stg('plant', plantNow); /* v9 盆栽養成：那一小盆現在的樣子 */ return st; }, function (e) { console.error(e); UI.stageHost.classList.add('nostage'); configEcon(); configLoot(); configStalls(); return null; });
   }
   // 戰利品列＋寶箱（loot.js，第 C 波 SPEC-C §4.1、§4.2）：交易一律走 doChoose（take／relic／skip），面板、鏡頭、錢跳數字用這裡的
   function configLoot() {

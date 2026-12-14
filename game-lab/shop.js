@@ -1490,10 +1490,29 @@
     S = S || {};
     if (!S.L) S = Object.assign({ L: L, layout: L, W: L.size && L.size[0], H: L.size && L.size[1], state: {}, t: 0, rt: 0, frame: 0, card: function () { return null; } }, S);
     var KS = L.spriteScale || 3, out = [];
-    (L.props || []).forEach(function (o, idx) {
+    (L.props || []).forEach(function (o, idx) { propHots(o, idx, PROPS, S, out); });
+    (L.hotspots || []).forEach(function (h0, i) {
+      var c = Object.assign({ order: 1000 + i }, h0); c.rect = (h0.rect || [0, 0, 1, 1]).slice(); c.shape = [c.rect.slice()]; c.depth = -1;
+      if (c.follow) {
+        var a = typeof S.actor === 'function' ? S.actor(c.follow) : null;
+        if (!a) {   // 純函式用：layout.actors 一開始站的位置
+          var la = (L.actors || []).filter(function (x) { return x.id === c.follow; })[0], sp0 = la && L.spots && L.spots[la.at];
+          a = sp0 ? { x: sp0[0], y: sp0[1], outside: !!sp0[2] } : null;
+        }
+        followHot(c, a, KS);
+      }
+      out.push(c);
+    });
+    out.forEach(function (h, i) { h.idx = i; hotInit(h); });
+    return out;
+  }
+  function hotInit(h) { if (h.enabled == null) h.enabled = !h.occluder; h.cx = h.rect[0] + h.rect[2] / 2; h.cy = h.rect[1] + h.rect[3] / 2; return h; }
+  // 一個道具的熱點（主熱點、箱子、道具自己的子熱點；都沒有的站立道具＝遮擋物）接到 out 後面
+  //   道具自己給的熱點帶 main＝不是子熱點（v9 盆栽：整盆＝一個可以點的東西，這時候不另外列遮擋物）
+  function propHots(o, idx, PROPS, S, out) {
       var sp = PROPS[o.type]; if (!sp || o.hidden) return;
       var ly = propLayerO(o, PROPS); if (ly === 'fx') return;
-      var depth = depthOf(o, PROPS), mains = [];
+      var depth = depthOf(o, PROPS), mains = [], ownMain = false;
       if (o.hot) {
         var hr = (o.hot.rect || propVisBox(o, PROPS, S)).map(Math.round);
         mains.push({ id: o.id || (o.type + idx), rect: hr, shape: [hr.slice()], depth: depth, label: o.hot.label, action: o.hot.action, prop: o, order: idx, pri: o.hot.pri || 0, noSparkle: !!o.hot.noSparkle, labelAt: o.hot.labelAt });
@@ -1507,28 +1526,14 @@
       if (sp.hots) (sp.hots(o, S) || []).forEach(function (h) {
         h.prop = o; h.order = idx; h.rect = h.rect.map(Math.round); h.shape = [h.rect.slice()];
         h.sub = !h.main; h.depth = depth + (h.sub ? 0.01 : 0); if (h.sub && parent) h.parent = parent;
+        if (h.main) ownMain = true;
         out.push(h);
       });
-      if (!mains.length && ly !== 'wall' && ly !== 'bg') {
+      if (!mains.length && !ownMain && ly !== 'wall' && ly !== 'bg') {
         var ob = propVisBox(o, PROPS, S);
         // 0 寬／0 高的框擋不到任何一格：不列（v8 盲選小包 box 刻意 0 寬＝點小包就是點那一箱，不當遮擋物）
         if (ob[2] > 0 && ob[3] > 0) out.push({ id: '~' + (o.id || (o.type + idx)), occluder: true, rect: ob, shape: [ob.slice()], depth: depth, prop: o, order: idx, enabled: false });
       }
-    });
-    (L.hotspots || []).forEach(function (h0, i) {
-      var c = Object.assign({ order: 1000 + i }, h0); c.rect = (h0.rect || [0, 0, 1, 1]).slice(); c.shape = [c.rect.slice()]; c.depth = -1;
-      if (c.follow) {
-        var a = typeof S.actor === 'function' ? S.actor(c.follow) : null;
-        if (!a) {   // 純函式用：layout.actors 一開始站的位置
-          var la = (L.actors || []).filter(function (x) { return x.id === c.follow; })[0], sp0 = la && L.spots && L.spots[la.at];
-          a = sp0 ? { x: sp0[0], y: sp0[1], outside: !!sp0[2] } : null;
-        }
-        followHot(c, a, KS);
-      }
-      out.push(c);
-    });
-    out.forEach(function (h, i) { h.idx = i; if (h.enabled == null) h.enabled = !h.occluder; h.cx = h.rect[0] + h.rect[2] / 2; h.cy = h.rect[1] + h.rect[3] / 2; });
-    return out;
   }
   function hotRank(h) { return h.occluder ? 0 : h.sub ? 2 : 1; }
   // a 比 b 更前面（被點到）？深度大 → 子熱點 > 主熱點 > 遮擋物 → pri 大 → 面積小 → 順序後
@@ -1562,13 +1567,15 @@
     }
     if (o.raw) return null;
     var r = o.r != null ? o.r : 6; if (!(r > 0)) return null;
-    var best = null, bd = r * r;
+    // h.slopLast（v9 盆栽）：容錯那一圈排最後——半徑內有別的熱點就讓給別人；只有它才輪到它（直接點中不受影響）
+    var best = null, bd = r * r, last = null, ld = r * r;
     hots.forEach(function (h) {
       if (h.gone || h.occluder || !h.shape || !en(h)) return;
       var d = Infinity; h.shape.forEach(function (q) { d = Math.min(d, rectDist2(q, x, y)); });
+      if (h.slopLast) { if (d <= ld && (!last || d < ld || hotBefore(h, last))) { ld = d; last = h; } return; }
       if (d <= bd && (!best || d < bd || hotBefore(h, best))) { bd = d; best = h; }
     });
-    return best;
+    return best || last;
   }
   // 可見區（不在任何更前面的形狀裡）：在 clip=[x,y,w,h] 內，最上面就是 h 的格子。回 { box:[x0,y0,w,h], m:Uint8Array, n }
   // withSubs：子熱點蓋住的那幾格也算（描框用：後牆矮櫃的框圍住整個櫃子，不在每張封面周圍挖洞）
@@ -1666,6 +1673,8 @@
       L: L, layout: L, W: W, H: H, state: state, card: cardOf,
       get t() { return state.t; }, get rt() { return state.rt; }, get frame() { return state.frame; },
       outsideCount: function () { var n = 0; for (var id in actors) { var a = actors[id]; if (!a.hidden && a.outside && hasLook(a)) n++; } return n; },
+      // v9 盆栽：有沒有人停在 (x,y) 附近（±rx、±ry 美術格；走過去的不算）——水滴泡泡要不要讓到右上
+      standing: function (x, y, rx, ry) { for (var id in actors) { var a = actors[id]; if (!a.hidden && !a.outside && !a.moving && hasLook(a) && Math.abs(a.x - x) <= rx && Math.abs(a.y - y) <= ry) return true; } return false; },
       drawOutside: function (P2, rect) {
         var list = Object.keys(actors).map(function (id) { return actors[id]; }).filter(function (a) { return !a.hidden && a.outside && hasLook(a); });
         if (!list.length) return;
@@ -1893,6 +1902,54 @@
       dynHots.forEach(function (h0) { hitList.push(makeDyn(h0)); });
       hitList.forEach(function (h, i) { h.idx = i; });
       hots = hitList.filter(function (h) { return !h.occluder; });
+      keyedProps.forEach(function (o, i) { hkeys[i] = keyOf(o, 'hkey'); });
+    }
+    // ---------------- v9 盆栽：會跟著狀態換樣子的靜態道具（道具有 skey(o,S)＝畫法的鍵、hkey(o,S)＝熱點的鍵；沒有狀態時兩個都是定值＝什麼都不會發生）
+    //   skey 變了 → 那一張快取重量外框、重畫（長大會變寬變高）；hkey 變了 → 只重建那一個道具的熱點（別人的熱點物件不換，按到一半的不會斷）
+    var keyedProps = (L.props || []).filter(function (o) { var sp = OP[o.type]; return !!(sp && (sp.skey || sp.hkey)); }), hkeys = [];
+    function keyOf(o, f) { var sp = OP[o.type]; if (!sp || !sp[f] || o.hidden) return null; try { return sp[f](o, S); } catch (e) { console.error(e); return null; } }
+    function rebuildPropHots(o) {
+      var idx = (L.props || []).indexOf(o); if (idx < 0) return;
+      var fresh = [], at = -1, keep = [];
+      propHots(o, idx, OP, Object.assign(Object.create(S), { actor: actorView }), fresh);
+      fresh.forEach(hotInit);
+      hitList.forEach(function (h) { if (h.prop === o && !h.dyn) { if (at < 0) at = keep.length; } else keep.push(h); });
+      if (at < 0) { at = keep.length; for (var i = 0; i < keep.length; i++) if (!keep[i].prop || keep[i].dyn || keep[i].order > idx) { at = i; break; } }
+      hitList = keep.slice(0, at).concat(fresh, keep.slice(at));
+      hitList.forEach(function (h, i) { h.idx = i; });
+      hots = hitList.filter(function (h) { return !h.occluder; });
+      function remap(h) { if (!h || h.prop !== o || h.dyn) return h; for (var j = 0; j < fresh.length; j++) if (fresh[j].id === h.id && !fresh[j].occluder) return fresh[j]; return null; }
+      if (down && down.h) down.h = remap(down.h);
+      if (state.press && state.press.h) { var ph = remap(state.press.h); if (ph) state.press.h = ph; else state.press = null; }
+      if (state.hover) state.hover = remap(state.hover);
+      if (state.flash && state.flash.h) { var fh = remap(state.flash.h); if (fh) state.flash.h = fh; else state.flash = null; }
+      // 修正 M5（審查：點水滴澆水，水滴那一塊熱點拿掉了，「盆栽」名牌還浮在原本水滴的位置 1.1 秒）：這個道具的名牌跟著換到新的那一顆
+      //   （同一個 id 的；那一顆沒了就掛到這個道具剩下的第一顆）。剩下的時間、種類（點了才出的、滑鼠移上去的、說明全亮的）照舊；一顆都沒有就收掉
+      var moved = [];
+      dropMarks(function (m) { if (m.kind !== 'label' || !m.h || m.h.prop !== o || m.h.dyn) return false; moved.push(m); return true; });
+      moved.forEach(function (m) {
+        var nh = remap(m.h) || fresh.filter(function (f) { return !f.occluder; })[0], left = m.until ? (m.until - state.rt) * 1000 : 0;
+        if (!nh || nh.noLabel || (m.until && left <= 0)) return;
+        var nm = labelFor(nh, (m.el.className || '').replace(/\bds-label\b/, '').trim(), left);
+        ['tapLbl', 'hover', 'revealLbl', 'spotLbl'].forEach(function (k) { if (m[k]) nm[k] = m[k]; });
+      });
+    }
+    function syncKeyedItem(it) {
+      var sp = OP[it.p.type]; if (!sp || !sp.skey) return;
+      var sk = keyOf(it.p, 'skey'); if (sk === it.skey) return;
+      it.skey = sk;
+      var old = it.en, en = makeEntry(it.p), j = old ? cache.entries.indexOf(old) : -1;
+      if (old) cache.bytes -= old.cv.width * old.cv.height * 4;
+      if (en) cache.bytes += en.cv.width * en.cv.height * 4;
+      if (j >= 0) { if (en) cache.entries[j] = en; else cache.entries.splice(j, 1); } else if (en) cache.entries.push(en);
+      it.en = en || undefined;
+    }
+    function syncKeyed() {
+      if (!keyedProps.length) return;
+      if (cache && cache.k === k) { cache.stand.forEach(syncKeyedItem); cache.wall.forEach(syncKeyedItem); }
+      // 修正 M6（審查：按著水滴還沒放開，結帳的客人剛好站定／起步，水滴左右換位、熱點重建，放開的那一點不在新框裡＝這一下不算）：
+      //   手指正按在這個道具的熱點上＝熱點先不換（畫的照換），放開之後下一格再換。最多等 1.5 秒（滑鼠拖出畫布外放開、收不到放開的那一下時不會一直卡著）
+      for (var i = 0; i < keyedProps.length; i++) { var o = keyedProps[i], hk = keyOf(o, 'hkey'); if (hk !== hkeys[i]) { if (down && down.h && down.h.prop === o && !down.h.dyn && now() - down.t < 1500) continue; hkeys[i] = hk; rebuildPropHots(o); } }
     }
     function dropDyn(id) {
       dynHots = dynHots.filter(function (h0) { return h0.id !== id; });
@@ -1906,7 +1963,7 @@
       hots.forEach(function (h) { if (h.follow) followHot(h, actorView(h.follow), KS); });
     }
     function enabled(h) { return !h.occluder && !h.disabled && !h.gone && (!allowFn || allowFn(h)); }
-    function syncHots() { syncFollow(); hitList.forEach(function (h) { h.enabled = enabled(h); }); }
+    function syncHots() { syncKeyed(); syncFollow(); hitList.forEach(function (h) { h.enabled = enabled(h); }); }
     function slopR() { return Math.max(L.fat || 6, Math.ceil(22 / (scale || 1))); }
     function hitTest(x, y) { syncHots(); return hitPick(hitList, x, y, { r: slopR() }); }
     // 這個熱點在目前鏡頭裡看得到的那一塊（不在任何更前面的形狀裡）
@@ -1928,6 +1985,16 @@
       withTarget(c, en.x, en.y, function () { T.used = en.used; if (en.bg) en.bg.forEach(drawProp); else drawProp(en.p); });
       en.dirty = false;
     }
+    // 一個靜態道具的快取：先量它畫出來的外框（四邊各留 1 格），開一張剛好的畫布畫上去；什麼都沒畫＝null
+    function makeEntry(o) {
+      T.meas = [1e9, 1e9, -1e9, -1e9]; drawProp(o); var m = T.meas; T.meas = null;
+      if (!(m[2] > m[0])) return null;
+      var bx = Math.floor(m[0]) - 1, by = Math.floor(m[1]) - 1, ew = Math.ceil(m[2]) - bx + 1, eh = Math.ceil(m[3]) - by + 1;
+      var en = { p: o, x: bx, y: by, cv: document.createElement('canvas'), used: {} };
+      en.cv.width = Math.max(1, Math.ceil(ew * k) + 1); en.cv.height = Math.max(1, Math.ceil(eh * k) + 1);
+      paintEntry(en);
+      return en;
+    }
     function buildCache() {
       var t0 = now(), Wd = W, Hd = H;
       cache = { k: k, entries: [], wall: [], stand: [], bytes: 0 };
@@ -1940,13 +2007,9 @@
         var ly = layerOf(o); if (ly === 'bg' || ly === 'fx') return;
         var item = { p: o, y: o.y != null ? o.y : 0 };
         if (!isDyn(o)) {
-          T.meas = [1e9, 1e9, -1e9, -1e9]; drawProp(o); var m = T.meas; T.meas = null;
-          if (m[2] > m[0]) {
-            var bx = Math.floor(m[0]) - 1, by = Math.floor(m[1]) - 1, bw = Math.ceil(m[2]) - bx + 1, bh = Math.ceil(m[3]) - by + 1;
-            var en = { p: o, x: bx, y: by, cv: document.createElement('canvas'), used: {} };
-            en.cv.width = Math.max(1, Math.ceil(bw * k) + 1); en.cv.height = Math.max(1, Math.ceil(bh * k) + 1);
-            paintEntry(en); cache.entries.push(en); cache.bytes += en.cv.width * en.cv.height * 4; item.en = en;
-          }
+          var en = makeEntry(o);
+          if (en) { cache.entries.push(en); cache.bytes += en.cv.width * en.cv.height * 4; item.en = en; }
+          if (OP[o.type].skey) item.skey = keyOf(o, 'skey');   // v9 盆栽：這一張是照哪個狀態畫的（syncKeyed）
         }
         (ly === 'wall' ? cache.wall : cache.stand).push(item);
       });
@@ -1993,6 +2056,7 @@
       if (destroyed) return;
       T.k = k; T.meas = null;
       if (!cache || cache.k !== k) buildCache(); else refreshDirty();
+      syncKeyed();
       var ctx = vctx; T.ctx = ctx; T.k = k; T.cx = 0; T.cy = vy; T.meas = null; T.used = null;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.imageSmoothingEnabled = false;
       var sy = Math.round(vy * k), sh = Math.min(bh, cache.bg.cv.height - sy);
