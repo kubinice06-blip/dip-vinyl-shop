@@ -10927,7 +10927,9 @@ section('67 v9 對決線「他舉一張，也可能換一張」（dev/v9/SPEC.md
 
   // ---- E1 content 形狀與 check-content（對決那一塊）----
   ok(NINE.every(k => D.rules[k] === true) && Object.keys(D.rules).every(k => V9_DUEL_RULES.includes(k)), '出貨：對決線九條都開著（raise may noHalf hideFrom noneFrom readFrom first demo arc）；rules 裡沒有白名單以外的', Object.keys(D.rules));
-  eq([D.may.decoy, D.hint, D.backs, D.read, D.first, D.demo, D.honest, D.arc], [{ 1: 1, 6: 0.5 }, { noneFrom: 16 }, { hideFrom: 11 }, { from: 6, start: 0.3, step: 0.05 }, { guest: 1, hand: 1 }, { guest: 1, fromHand: 2, toHand: 4 }, { 1: 0.8, 2: 0.7, 3: 0.62, 4: 0.62, 5: 0.62 }, { hpAdd: { normal: { 3: 2, 4: 2, 5: 2 }, boss: { 5: 0 } } }], '出貨：數字＝SPEC 1-3 的起點');
+  eq([D.may.decoy, D.hint, D.backs, D.read, D.first, D.demo, D.honest, D.arc], [{ 1: 1, 6: 1 }, { noneFrom: 16 }, { hideFrom: 11 }, { from: 6, start: 0.25, step: 0 }, { guest: 1, hand: 1 }, { guest: 1, fromHand: 2, toHand: 4 }, { 1: 0.75, 2: 0.62, 3: 0.48, 4: 0.5, 5: 0.5 },
+    { hpAdd: (() => { const normal = { 1: 4, 2: 4, 3: 7, 4: 7 }, boss = { 5: 5 }; for (let d = 6; d <= 100; d++) (d % 5 ? normal : boss)[d] = 4; return { normal, boss }; })() }],
+    '出貨：數字＝量尺那一棒調過的值（dev/v9/build/MEASURE.md；起點見 SPEC 1-3）');
   ok(v9DuelProblems(C0V9, EN).length === 0 && v9Problems(C0V9, EN).length === 0, 'v9DuelProblems／v9Problems：出貨 content 過', v9DuelProblems(C0V9, EN));
   ok(v9DuelProblems(Object.assign({}, C0V9, { v9: { on: true, duel: { rules: {} }, tal: { rules: {} }, plant: { on: false } } }), EN).length === 0, 'v9DuelProblems：規則全空的骨架過（沒寫的規則不要求數字）');
   { const cases = [[d => { d.rules.zzz = true; }, '不認得的規則名'], [d => { d.zzz = 1; }, '不認得的鍵'], [d => { d.honest[1] = 1.2; }, '照實率超過 1'], [d => { d.honest[3] = 0.1; }, '照實率太低'], [d => { d.honest = null; }, 'honest 不是物件'], [d => { d.honest.x = 0.5; }, 'honest 的鍵不是位數'],
@@ -10950,15 +10952,15 @@ section('67 v9 對決線「他舉一張，也可能換一張」（dev/v9/SPEC.md
     ok(same === n, 'trialGuest：沒給 v9／null／沒有 duel 那一塊／一條規則都沒開＝逐字現況', { same, n });
     for (let d = 1; d <= 60; d++) {
       const b = G(d, 0), g = G(d, 0, V), boss = EN.classAt(d) === 'boss';
-      const want = Object.assign({}, b, { q: d <= 5 ? D.honest[d] : b.q, half: 0, none: d < 16 ? 0 : b.none, rho: d < 6 ? 0 : r6(Math.min(b.rho, 0.3 + 0.05 * (d - 6))), beta: d < 6 ? 1 : b.beta,
+      const want = Object.assign({}, b, { q: d <= 5 ? D.honest[d] : b.q, half: 0, none: d < 16 ? 0 : b.none, rho: d < 6 ? 0 : r6(Math.min(b.rho, 0.25 + 0 * (d - 6))), beta: d < 6 ? 1 : b.beta,
         hp: b.hp + ((D.arc.hpAdd[boss ? 'boss' : 'normal'] || {})[d] | 0) });
       if (J(g) !== J(want)) bad.push([d, g, want]);
     }
-    ok(bad.length === 0, '第 0 階第 1–60 位：照實率第 1–5 位照表、第 6 位起照原曲線；半指 0；不舉牌第 16 位起才有；讀你第 6 位才開（0.30 起、每位 +0.05、不超過原曲線）；聲望照 arc 表加；其他（品味、底氣、出招難度、被唬到多扣…）不動', bad.slice(0, 3));
-    eq([1, 2, 3, 4, 5].map(d => G(d, 0, V).q), [0.8, 0.7, 0.62, 0.62, 0.62], '照實率：第 1 位 0.80、第 2 位 0.70、第 3–5 位 0.62');
-    eq([5, 6, 7, 8, 9, 10].map(d => G(d, 0, V).rho), [0, 0.3, 0.35, 0.4, 0.45, 0.5], '讀你：第 5 位 0、第 6 位 0.30、每位 +0.05');
-    ok(G(30, 0, V).rho === G(30, 0).rho && G(30, 0).rho > 0 && G(4, 0).rho > 0 && G(4, 0, V).rho === 0 && G(4, 0, V).beta === 1 && G(6, 0, V).beta === G(6, 0).beta && G(6, 0).beta < 1, '讀你：後面回到原曲線；第 3–5 位原本有、v9 沒有（唬人只剩一個方向 beta 1）；第 6 位起兩個方向');
-    eq([3, 4, 5].map(d => G(d, 0, V).hp - G(d, 0).hp), [2, 2, 0], '聲望：第 3 位一般 +2、第 4 位菁英比照一般 +2、第 5 位傳說藏家 +0');
+    ok(bad.length === 0, '第 0 階第 1–60 位：照實率第 1–5 位照表、第 6 位起照原曲線；半指 0；不舉牌第 16 位起才有；讀你第 6 位才開（0.25 起、每位 +0＝一直 0.25、不超過原曲線）；聲望照 arc 表加；其他（品味、底氣、出招難度、被唬到多扣…）不動', bad.slice(0, 3));
+    eq([1, 2, 3, 4, 5].map(d => G(d, 0, V).q), [0.75, 0.62, 0.48, 0.5, 0.5], '照實率：第 1 位 0.75、第 2 位 0.62、第 3 位 0.48、第 4–5 位 0.50');
+    eq([5, 6, 7, 8, 9, 10, 30, 60].map(d => G(d, 0, V).rho), [0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], '讀你：第 5 位 0、第 6 位起一直 0.25（step 0，不爬到原曲線）');
+    ok(G(30, 0, V).rho === Math.min(G(30, 0).rho, 0.25) && G(30, 0).rho > 0.25 && G(4, 0).rho > 0 && G(4, 0, V).rho === 0 && G(4, 0, V).beta === 1 && G(6, 0, V).beta === G(6, 0).beta && G(6, 0).beta < 1, '讀你：後面也停在 0.25（原曲線比它高）；第 3–5 位原本有、v9 沒有（唬人只剩一個方向 beta 1）；第 6 位起兩個方向');
+    eq([1, 2, 3, 4, 5, 6, 15, 16, 19, 20, 100, 101].map(d => G(d, 0, V).hp - G(d, 0).hp), [4, 4, 7, 7, 5, 4, 4, 4, 4, 4, 4, 0], '聲望：第 1–2 位 +4、第 3 位一般 +7、第 4 位菁英比照一般 +7、第 5 位傳說藏家 +5；第 6–100 位每位 +4（一般、菁英、藏家）；第 101 位起不加');
     ok(G(3, 0).half > 0 && G(20, 0).half > 0 && G(15, 0).none > 0 && G(15, 0, V).none === 0 && G(16, 0, V).none === G(16, 0).none && G(16, 0).none > 0, '半指、不舉牌：原本第 3 位起有半指、第 6 位起有不露；v9 半指全拿掉、不舉牌第 16 位起照原曲線');
     // 一條一條開：只動它自己那個數
     const diffKeys = (a, b) => Object.keys(a).filter(k => J(a[k]) !== J(b[k]));
