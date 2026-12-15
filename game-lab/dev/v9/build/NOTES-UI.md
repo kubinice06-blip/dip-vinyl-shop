@@ -638,3 +638,25 @@ D18（R8）：autoplay 5 手，紀錄 5 手，屬性票數 {經典 3、冷門 0�
 
 - 自己的探針（`/tmp/claude-0/s/913273823859/scratchpad/v9/ui/fix/`）：`dbl.mjs` 四尺寸 × 24 種再點，壞 0；`bands.mjs` 六個狀態四尺寸（數字見不擋路 7）；`motion.mjs` 停住後最後一個動畫 803 ms 收完；`ld.mjs` 圖晚 8 秒到，四尺寸都是屬性色「冷門」、停在 1425–1450 ms；`rules.mjs` 規則卡四尺寸不捲、縮放 1。
 - 原始紀錄：`/tmp/claude-0/s/913273823859/scratchpad/v9/ui/fix/t7/summary.txt` 與同層各支 `.log`。
+
+## 整合
+
+2026-12-15。量尺線 `claude/v9-measure`（`b409794cf`）合進對決線（合併 `bab8409c0`）。**沒有修任何東西**：合併後整套檢查第一次就全過。暫存與紀錄 `/tmp/claude-0/s/913273823859/scratchpad/v9/integ/`（不進 repo）。
+
+- 衝突兩檔：`content.js` `C.v9.duel` 的 rules 留對決線那一行（多 `board: true`），may.decoy 與那行註解照量尺線（`{1: 1.0, 6: 1.0}`）；honest、read、arc.hpAdd 自動合進來＝量尺線組 B。
+  `sim.mjs` 檔頭註解兩段都留（天賦甲的 `--board`／`--favbot`、量尺線的 `--policies v9label…`／`--v9gates`／`--v9merge`／`--v9cond`）；開打那一行留天賦甲的 TX 統計＋量尺線的 `V9COND`／`V9DCY` 分流。`engine.test.mjs` 自動合：對決 #67 是新數字、天賦 #68。
+  兩邊相對 da923c2b4 加的每一行都在合併結果裡（逐行比對 0 缺）。
+- 量尺：合併後的 sim 跑 n 200（種子 0–199）＋種子 750–799 抽查，四支打法與 `--v9 off` 對照每一趟走到第幾位都跟量尺線那幾份逐趟相同；
+  用合併後的 sim 重合量尺線那八段 n 1000 的 JSON，關卡表跟 MEASURE.md 最後一組（組 B）逐字相同（全過）。n 200 那一份「易」4.0%（±2.7）、「走多遠 v9label」+7 落在門檻外，是 0–199 這一段種子本身的樣子（逐趟相同），不是合併造成的。
+
+| 檢查 | 結果 |
+|---|---|
+| `node --check`（sim、content、duel、ui、tutorial、engine、engine.test、e2e-v9duel／v9tut／lib／bump） | 都過 |
+| check-content／lint-copy | 通過；lint-copy 2943 句（新 2827），LINES-REVIEW.md 重產沒變 |
+| t8／t9／t9-tal | 都過；t9 (c) 有舉牌 11,292 手、沒照舉 0.197、掛也可能 0.736、鐵則 0 |
+| engine.test 整套 | 3,079,002 過、0 不過 |
+| tutorial／plant／shop／chars／crowd／hit | 509,837／186／3,652／38,037／53,564／447 過，都 0 不過 |
+| e2e-v9duel 四尺寸 | 141／141（36／35／35／35） |
+| e2e-v9tut 四尺寸 | 35／35 |
+| e2e-duel、e2e-v7、e2e-talent、e2e-career、e2e-plant（390） | 78／78、46／46（23＋23）、14／14、26／26、31／31 |
+| e2e-prologue、e2e-bump、e2e-taps 兩種模式（390） | 60／60、36／36、7／7（兩種模式都一樣） |
