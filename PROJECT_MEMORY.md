@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-15｜dip-vinyl-shop｜game-lab v9 新對決上預覽：他舉一張說要出、偷換只換成掛「也可能」的那張、手牌上寫剋他／比星／被剋、點開放大 2.35–2.69 倍、揭曉兩張真的相撞與橘章「他唬你！」、教學搬到新牌桌；量尺組 B
+
+- 合進來的分支：`claude/v9-duel`（`568bf13ce`，快轉；含對決引擎、Board／Open／Reveal／Tutorial、修正、合併預覽 `32f26e65b`、量尺 `claude/v9-measure` `b409794cf`）。筆記 `game-lab/dev/v9/build/NOTES-UI.md`、`VERIFY-UI.md`、`MEASURE.md`、`CHECK-MEASURE.md`、新字 `NEWTEXT-duel.md`（17 條）；裁定 `RULINGS.md` 第 11–16 條；`HANDOFF.md` 改寫。index.html `?v=133→134`。
+- 驗收（店主視角真玩，四尺寸 35 手真觸控）：pass；七項 7／8／9／9／8／8／9；詞與結算 159 手 0 不符、可能歸零 0 漏報、出牌前要點掉的提示 0、四尺寸×11 狀態不捲、紅色只在硬蕊。審查 B1（打開 7 星王牌再點一下會丟出）已修。
+- 量尺組 B（n 1000）全過：易 7.8%、唬 14.6／22.5%、兩張 51.1%、深 2 +6.6、可猜度四段 ≤2.3；邊上：走多遠 v9label +3、聲望條結束 14.8%。
+- 驗證（整合後）：node --check、check-content、lint-copy（2943 句）、t8、t9（(a)(b) 逐位元相同、(c) 鐵則 0）、t9-tal 過；engine.test 3,079,002／0、tutorial 509,837、plant 186、shop 3652；e2e-v9duel 四尺寸 141、v9tut 35、duel 78、v7 46、talent 14、career 26、plant 31、prologue／bump／taps 兩種模式全過，0 失敗。
+- 待店主：組 B 或組 A、看穿翻面門檻、arc 第 101 位斷崖、照實率看聲望的實驗、想多加的三句字；新字 NEWTEXT-duel／plant／tal；v8 留下的盲選 $1,500、firstK、PR #657 合正式站。
+
 ### 2026-12-14｜dip-vinyl-shop｜game-lab v9 天賦甲上預覽：舊七條天賦換成本命卡（本命一箱、怎麼找三格、隨身兩格；點數全數退回）、樂歷頁分天賦與階梯兩個分頁、本命唱片封面「本」字；同時帶進 v9 底座（`C.v9`、run.v9 快照、`?v9=`、sim `--v9`、t9.sh）。v9 暫停（店主：額度快沒了，快完成的收尾放預覽）
 
 - 合進來的分支：`claude/v9-tal`（`53b77895a`，底座 `2ba3da8f3` 在裡面）。筆記 `game-lab/dev/v9/build/NOTES-BASE.md`、`VERIFY-BASE.md`、`NOTES-TAL.md`、新字 `NEWTEXT-tal.md`；主線裁定 `RULINGS.md`；接手說明 `HANDOFF.md`。
