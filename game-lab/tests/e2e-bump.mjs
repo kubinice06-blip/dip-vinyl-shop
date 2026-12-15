@@ -29,7 +29,7 @@
 //     BU12 教學 k3 演到一半按 ⏸、c3 演到一半按 ?：動畫當場做完（兩張回原位、▼ 亮）、視窗開著的時候沒有撞擊聲；關掉還是同一步，再點才換步
 //     BU13 教學 h3 撞到那一刻點一下：閃光與火花一起收掉（畫面上不留）
 //     BU14 唱盤前 T6 第一撞起跑後被拆掉（回標題）：下一個畫面沒有閃光、沒有火花、沒有撞擊聲
-import { launch, newPage, openTitle, Q, SIZES, record, results, sleep, jsClick, prologueToDuel, waitStep, walkTutorial, tapAt, noScroll, scrollOk } from './e2e-lib.mjs';
+import { launch, newPage, openTitle, Q, SIZES, record, results, sleep, jsClick, prologueToDuel, waitStep, walkTutorial, tapAt, noScroll, scrollOk, V9_DEFAULT } from './e2e-lib.mjs';
 
 const ONLY = (process.env.BUMP_ONLY || 'A,B,C,D,E').split(',').map(s => s.trim()).filter(Boolean);
 const EDGE = { T3: [['pearl', 'hall']], T4: [['hall', 'heresy']], T5: [['heresy', 'pearl']], T6: [['pearl', 'hall'], ['hall', 'heresy'], ['heresy', 'pearl']] };
@@ -370,6 +370,11 @@ async function fullRun(browser, w, h, still) {
     await jsClick(page, '.lb-sheet.tutintro .say');
     if (!(await prologueToDuel(page, 'tut', 'hall'))) throw new Error('沒有進到教學那一場');
     const steps = await lessonSteps(page), n = still ? 'BU9' : 'BU5', seen = [];
+    // 牌桌：LAB_V9 沒設／'0'＝舊牌桌；LAB_V9=1＝新牌桌（v9 Tutorial 段：教學搬到新牌桌，撞的是揭曉那兩張 .slot .cvw；dev/v9/build/NOTES-UI.md）
+    //   prologueToDuel 回來時盤面可能還沒掛上（真人速度、唱盤前那條路）：先等 api() 與 .dl 出來再量，不然兩種模式都會量到 false
+    await page.waitForFunction(() => !!(window.DipLabDuel.api() && document.querySelector('.dl')), null, { timeout: 15000 }).catch(() => {});
+    const b9 = await page.evaluate(() => !!(window.DipLabDuel.api() && window.DipLabDuel.api().v9b)), want9 = !['0', 'off', 'false'].includes(String(V9_DEFAULT).toLowerCase());
+    record(`${n} ${tag} 教學那一場的牌桌`, size, b9 === want9, `新牌桌 ${b9}（LAB_V9=${V9_DEFAULT}）`);
     for (const s of steps) {
       if (s.bump) {
         await shownSay(page, s.id);
