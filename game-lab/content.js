@@ -3857,14 +3857,16 @@
     //   arc      聲望照 arc.hpAdd 那張表加（normal＝一般與菁英、boss＝傳說藏家；鍵＝第幾位）
     duel: {
       rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true },
-      may:    { decoy: { 1: 1.0, 6: 0.5 } },          // 第幾位起 → 他照舉的出時，掛一張假「也可能」的機會（取不超過這一位的最大那個鍵）
+      // honest、may.decoy、read.start／step、arc.hpAdd：量尺那一棒照 SPEC 1-4 的尺調過（起點＝SPEC 1-3；每一輪的數字見 dev/v9/build/MEASURE.md）
+      may:    { decoy: { 1: 1.0, 6: 1.0 } },          // 第幾位起 → 他照舉的出時，掛一張假「也可能」的機會（取不超過這一位的最大那個鍵）
       hint:   { noneFrom: 16 },
       backs:  { hideFrom: 11 },
-      read:   { from: 6, start: 0.30, step: 0.05 },
+      read:   { from: 6, start: 0.25, step: 0 },        // 第 6 位起讀你一直是 0.25、不爬到原曲線（可猜度：讀你高，也可能的真假就跟你上一手怎麼出綁在一起）
       first:  { guest: 1, hand: 1 },
       demo:   { guest: 1, fromHand: 2, toHand: 4 },
-      honest: { 1: 0.80, 2: 0.70, 3: 0.62, 4: 0.62, 5: 0.62 },
-      arc:    { hpAdd: { normal: { 3: 2, 4: 2, 5: 2 }, boss: { 5: 0 } } },
+      honest: { 1: 0.75, 2: 0.62, 3: 0.48, 4: 0.50, 5: 0.50 },
+      //   arc：第 1–5 位（易、走多遠 v9label）＋第 6–100 位每位 +4（讀你壓低之後把 v9label、v9reader 拉回原本的深度）。這張表一位一個鍵（engine guestV9），第 101 位起回到原本的曲線
+      arc:    { hpAdd: (() => { const normal = { 1: 4, 2: 4, 3: 7, 4: 7 }, boss = { 5: 5 }; for (let d = 6; d <= 100; d++) (d % 5 ? normal : boss)[d] = 4; return { normal, boss }; })() },
       // 畫面字（不進快照；畫面直接讀）。tiers＝試煉階級在 v9 的一趟換掉的名字與那一行（鍵＝C.trial.tiers 原本的名字；engine trialTiers(content, run) 會換好）：
       //   原本「話少」（只說一半的提示多 10%）在 noHalf 開著時沒有東西可以加，效果改成他偷換牌的機會多一成（engine trialGuest）；
       //   「不說」字不動，效果改成不舉牌的手多、而且第 6 位就有
