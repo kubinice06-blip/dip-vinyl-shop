@@ -1685,19 +1685,32 @@
     var apx = function (s, i) { return !UI.apex ? s : String(s).replace('王牌 7 星，一場用一次。', AU('rule')); };   // 六行逐字（店主拍板）：翻面例外寫在翻面那段的開頭（encRuleHTML）
     var lines = (R.lines || []).map(function (s, i) { s = apx(s, i); return '<li><span class="n">' + (i + 1) + '</span><div>' + (i === 0 ? colorZh(s) : i === 2 ? tintBeats(s) : esc(s)) + '</div></li>'; }).join('');
     var foot = (R.foot || []).slice();
+    var rRun = v7RuleRun(), rD = ruleDuel(rRun), v9L = v9RuleLine();
     if (UI.apexTrial && foot.length > 1) foot[1] = AU('rulesFoot', { hp: (C.trial && C.trial.youHp) || '', heal: AX().winHeal, normal: '{normal}', boss: '{boss}' });
     // 輔助牌模式（C.assist 開著時出貨與 ?apex=1 試做都照 assist.winHeal 分級：一般 1、菁英 3、藏家 2；engine finishFight 同一份）：頁尾第 2 行照它寫；winHeal null＝照第 2 段那行（C.trial）
     var wh = UI.apex && SX() ? SX().winHeal : null;
     if (wh && foot.length > 1 && [wh.normal, wh.elite, wh.boss].every(Number.isInteger)) foot[1] = XU('foot', { hp: (C.trial && C.trial.youHp) || '', normal: wh.normal, elite: wh.elite, boss: wh.boss });
+    // v9 新牌桌的一趟：頁尾第 1 行（點專輯再點屬性出牌…）是舊牌桌的出法，照做不會出牌，不放（修正・不擋路 1；新牌桌的說法是新字，沒有上）
+    if (v9L) foot.shift();
     return '<div class="lb-rules"><h1>' + esc(R.title || '品味對決・規則') + '</h1>' + triSVG() +
       '<ol class="rl">' + lines + '</ol>' +
       // v7（PLAN §1-k、裁定 21）：六行（店主鎖的）一字不動，正下方補一句色背的規則。有色背（a1）而且他只出得了手上的（a2）的一趟才寫；切磋、序章那一場＝不寫
       //   蓋一張（12-10 回饋七；快照 backs.hide 1 的一趟）：換成 ruleBacksHide（多講「剛拿的那張蓋著」）；hide 0／改版前開的一趟照舊句
-      (v7r(v7RuleRun(), 'a1') && v7r(v7RuleRun(), 'a2') && V7U(v7Hide(v7RuleRun()) ? 'ruleBacksHide' : 'ruleBacks') ? '<p class="rrel rv7">' + esc(V7U(v7Hide(v7RuleRun()) ? 'ruleBacksHide' : 'ruleBacks')) + '</p>' : '') +
+      //   v9 新牌桌的一趟（SPEC 1-5 第 2 點；舉牌＋也可能＋新牌桌都開著、這一場有 v9 快照）：換成 C.v9.duel.ui.rule（他出的一定是舉的或掛也可能的那張）；其他一趟照上面
+      //   正在打切磋（UI.enc.duel 沒有 v7）＝不寫（修正 M2：run.duel 是 null，原本擋不到）
+      (!(rD && !rD.v7) && v7r(rRun, 'a1') && v7r(rRun, 'a2') && (v9L || V7U(v7Hide(rRun) ? 'ruleBacksHide' : 'ruleBacks')) ? '<p class="rrel rv7' + (v9L ? ' rv9' : '') + '">' + esc(v9L || V7U(v7Hide(rRun) ? 'ruleBacksHide' : 'ruleBacks')) + '</p>' : '') +
       (R.why ? '<p class="rwhy">' + whyHTML(R.why) + '</p>' : '') +      // 六行下面另起一段「為什麼這樣剋」（店主 11-12；六行一字不動）
       relEncHTML(R.relics) +   // 發燒配件一句＋第 I 波翻面（修正輪：併成同一段接著寫，規則卡四個尺寸不捲；「翻面」兩字加粗）
       (luRuleHTML() ? '<p class="rrel rlu' + (v7r(save && save.run, 'b2') || v7r(save && save.run, 'b3') ? ' v7l' : '') + '">' + luRuleHTML() + '</p>' : '') +   // 第 I 波 I-2：上場＋耐聽一段（開關開著才有）
       '<div class="rfoot">' + foot.map(function (t) { return esc(fill(t, R.hpText || {})); }).join('<br>') + '</div></div>';
+  }
+  // v9 新牌桌的一趟：規則卡六行底下那一句（SPEC 1-5 第 2 點）。正在打的這一場沒有 v9 快照（切磋）＝照舊句
+  // 規則卡那一句看的是畫面上正在打的這一場（修正 M2）：切磋的 duel 只放在 UI.enc.duel（v7、v9 都是 false），run.duel 是 null
+  function ruleDuel(r) { return UI.screen === 'duel' && UI.enc && UI.enc.duel ? UI.enc.duel : (r && r.duel); }
+  function v9RuleLine() {
+    var r = v7RuleRun(), d = ruleDuel(r), u = C.v9 && C.v9.duel && C.v9.duel.ui;
+    if (!r || (d && !d.v9) || !v9r(r, 'duel.raise') || !v9r(r, 'duel.may') || !v9r(r, 'duel.board')) return '';
+    return (u && typeof u.rule === 'string' && u.rule) || '';
   }
   // 第 I 波修正輪：規則卡的翻面段寫具體的：這一趟那張王牌的翻面句（沒有 run＝經典流那句／頂點卡寫通用句）＋「剛好打完就留到下一位。」
   function encRuleHTML() {
@@ -4242,7 +4255,7 @@
       settings: function () { var lab = UI.duelLab && p.res && UI.duelLab.duel === p.res.duel && !UI.duelLab.hold; return { fastAnim: !!save.settings.fastAnim || FAST, autoNext: !!save.settings.autoNext || FAST || !!lab }; },
       onEvent: function (ev) { if (ev && ev.t === 'clash' && UI.v7b) { var b7 = UI.v7b; UI.v7b = null; b7.thrown(); } },
       // v9 新牌桌（J-ux 5-3 頂欄）：「第 3 位　第 1／6 手」，duel.js 每換一手叫一次（只有新牌桌才叫；舊畫面的頂欄一字不變）
-      rounds: function (txt) { var tt = UI.top && qs('.tt', UI.top); if (tt && UI.screen === 'duel') tt.innerHTML = duelTitle(p.enemyId, p.fakeRun || save.run, p, txt); },
+      rounds: function (txt) { var tt = UI.top && qs('.tt', UI.top); if (tt && UI.screen === 'duel') { tt.innerHTML = duelTitle(p.enemyId, p.fakeRun || save.run, p, txt); Array.prototype.forEach.call(tt.querySelectorAll('small'), function (s) { s.classList.add('v9n'); }); } },   // 只有新牌桌會叫這支：頂欄小字放到 12 級（修正・不擋路 6；舊畫面那幾行 11 不動）
       player: { name: '你', avatar: playerAv() },
       relicIcon: function (id, size) { return relicIcon(id, size); },
       relicMore: function (id) { return g2More(id); },   // v6 第 4 段 gear2：對決配件說明框多的灰字、唱片架進度
@@ -4773,10 +4786,15 @@
     var tier = save.lastAce || (save.run && save.run.ace) || 'hall';
     // 包包＝老闆四張＋特價箱三張（上次序章挑的那三張；沒有就 c、o、h 各第一張）——第 5 手才抽得到「冷 ≤3」那張（§2.5.5）
     var last = save.lastBargain || null;
-    var res; try { res = T.replayDuel(C, tier, 7, { bargain: last }); } catch (e) { console.error(e); return; }
+    // v9 新牌桌（Tutorial 段）：重看教學跟序章那一場同一張牌桌——有一趟在打＝看那一趟的快照（舊存檔沒有＝舊牌桌），沒有＝下一趟會拿到的（?v9=…／C.v9）；
+    //   舉牌＋新牌桌都開著才給 v9show（engine 只多給 view 的舉牌、詞，規則與亂數照舊）。其他＝舊牌桌照舊
+    var v9s = null; try { v9s = save.run && !save.run.over ? (save.run.v9 || null) : (typeof E.v9Of === 'function' ? E.v9Of(C, V9Q != null ? { v9: V9Q } : {}) : null); } catch (_) { v9s = null; }
+    var show9 = !!(v9s && E.v9On && E.v9On({ v9: v9s }, 'duel.raise') && E.v9On({ v9: v9s }, 'duel.board'));
+    var res; try { res = T.replayDuel(C, tier, 7, show9 ? { bargain: last, v9show: true } : { bargain: last }); } catch (e) { console.error(e); return; }
     var bag = T.replayBag ? T.replayBag(C, tier, last) : (C.gifts[tier] || []).slice();
     var back = UI.screen === 'night' ? 'night' : (save.run && !save.run.over ? 'resume' : 'title');
-    go('duel', { res: res, enemyId: C.prologueEnemy || 'man', enter: true, tutorial: true, replay: true, fakeRun: { ace: tier, bag: bag, retryLeft: 1, relics: [], idx: 0 } });
+    var fake = { ace: tier, bag: bag, retryLeft: 1, relics: [], idx: 0 }; if (show9) fake.v9 = v9s;
+    go('duel', { res: res, enemyId: C.prologueEnemy || 'man', enter: true, tutorial: true, replay: true, fakeRun: fake });
     UI.tutReplay = { back: back };
   }
   function endReplay() {

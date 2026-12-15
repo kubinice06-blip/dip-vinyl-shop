@@ -393,7 +393,9 @@ export async function walkTutorial(page, w, h, variant = 'plain') {
       const n0 = (await dbg()).d.n;
       const wrongSel = await page.evaluate(pt => {
         const tgt = window.DipLabDuel.el(pt); if (!tgt) return null;
-        const c = [...document.querySelectorAll('.dl .pop .ab')].find(x => x !== tgt);
+        // 新牌桌（v9b）：打開那張右欄的「或改出」小鈕（只換屬性、不出牌；在遮罩上）；舊牌桌：打開那張的別色屬性鈕
+        const A = window.DipLabDuel.api && window.DipLabDuel.api();
+        const c = A && A.v9b ? document.querySelector('.dl [data-tut^="v9-alt-"]') : [...document.querySelectorAll('.dl .pop .ab')].find(x => x !== tgt);
         return c ? '.dl [data-tut="' + c.dataset.tut + '"]' : null;
       }, s.point);
       if (wrongSel) {

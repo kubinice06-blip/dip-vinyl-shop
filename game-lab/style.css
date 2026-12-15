@@ -67,6 +67,7 @@ small{font-size:inherit;}
   font-size:13px;font-weight:700;letter-spacing:.04em;white-space:nowrap;}
 .lb-top .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
 .lb-top .tt small{font-weight:400;color:var(--gray);font-size:11px;margin-left:6px;}
+.lb-top .tt small.v9n{font-size:12px;}   /* v9 新牌桌（ui.js hooks.rounds）：「第 n／6 手」那一段 12 級 */
 .lb-top .lnk{position:relative;height:32px;padding:0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;display:inline-flex;align-items:center;font-family:var(--zh);}
 .lb-top .ti{position:relative;min-width:40px;height:32px;display:inline-grid;place-items:center;font:700 14px var(--mono);}
 .lb-top .lnk::after,.lb-top .ti::after{content:'';position:absolute;left:0;right:0;top:-6px;bottom:-6px;}

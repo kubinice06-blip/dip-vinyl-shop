@@ -3872,11 +3872,18 @@
       //   新牌桌（board；dev/v9/build/NEWTEXT-duel.md 畫面那一段）：raise＝舉的那張封套上緣的小旗、may＝掛著也可能那張的小旗；
       //   word＝手牌屬性標底下的詞（engine v9Word 的 win／tie／lose；'unk'＝蓋著那張，用 C.v7.ui.backHidMark「？」）；
       //   讀屏（SPEC D20）：raiseAria／mayAria 接在他那一排的讀屏字後面（{a}＝屬性全名）、wordAria／wordMayAria 接在每張手牌的讀屏字後面（{w}＝詞）
+      //   打開一張牌（Open；SPEC D5、D6）：go＝右欄黑色大鈕（全畫面唯一會出牌的）、alt＝右欄上面那兩顆小鈕的標（點了只換屬性、不出牌）、
+      //     zero＝最慘那一下會見底時，你的聲望條旁那顆橘底小籤（也接在大鈕的讀屏字後面）
+      //   揭曉（Reveal；SPEC D7）：said＝他偷換那一手，他那張封面左上角的小標「他說 冷門」（屬性另外接、劃掉）；stamp＝他唬你（沒被你看穿）那一手蓋在他那張封面上的橘章
       ui: {
         tiers: { 話少: { name: '手快', text: '客人更常偷換牌。' } },
         raise: '他說要出', may: '也可能',
         word: { win: '剋他', tie: '比星', lose: '被剋' },
-        raiseAria: '他說要出{a}', mayAria: '也可能{a}', wordAria: '他說要出：{w}', wordMayAria: '也可能：{w}'
+        raiseAria: '他說要出{a}', mayAria: '也可能{a}', wordAria: '他說要出：{w}', wordMayAria: '也可能：{w}',
+        go: '出這張', alt: '或改出', zero: '可能歸零',
+        said: '他說', stamp: '他唬你！',
+        // 規則卡六行底下補的那一句（SPEC 1-5 第 2 點；換掉 v7 的 ruleBacks／ruleBacksHide。六行本身不動）：v9 新牌桌的一趟才寫（ui.js v9RuleLine）
+        rule: '他出的一定是他說要出的那張，或掛著也可能的那張。'
       }
     },
     tal:   { rules: {} },   // 天賦線之後往這裡加（SPEC 第 3 節）

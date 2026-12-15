@@ -266,7 +266,7 @@
     var extra = okLast ? last.slice() : ATTRS.map(function (a) { return pool.filter(function (id) { return topOf(C.cards[id], Eng) === a; })[0]; }).filter(Boolean);
     return gifts.concat(extra);
   }
-  // 「重看教學」用的一場（照劇本開；ui.js mount 它、再叫 startDuelLesson({tier, replay:true})）
+  // 「重看教學」用的一場（照劇本開；ui.js mount 它、再叫 startDuelLesson({tier, replay:true})）。o.bargain＝上次序章挑的三張；o.v9show＝新牌桌（ui.js 判斷）
   function replayDuel(C, tier, seed, Eng, o) {
     Eng = Eng || (typeof window !== 'undefined' ? window.DipLabEngine : null);
     if (!Eng) throw new Error('DipLabTut.replayDuel: 沒有 DipLabEngine');
@@ -274,7 +274,9 @@
     var bag = replayBag(C, tier, o && o.bargain, Eng);
     var pDef = Eng.playerDef(C, { bag: bag, ace: tier, relics: [] });
     var eDef = Eng.enemyDef(C, C.prologueEnemy || 'man', { tutorial: true });
-    return Eng.startDuel(pDef, eDef, { seed: (seed >>> 0) || 7, script: C.tutorial.script[tier] });
+    var so = { seed: (seed >>> 0) || 7, script: C.tutorial.script[tier] };
+    if (o && o.v9show === true) so.v9show = true;     // v9 新牌桌（ui.js replayTutorial）：跟序章那一場一樣只多給 view 的舉牌與詞；沒給＝照舊
+    return Eng.startDuel(pDef, eDef, so);
   }
 
   var core = { TIERS: TIERS, stepsFor: stepsFor, textOf: textOf, pickSpec: pickSpec, isCommit: isCommit, isLift: isLift, atResolve: atResolve, stepForHand: stepForHand,
@@ -391,6 +393,7 @@
       return inner && inner.closest ? (inner.closest('.tile') || inner) : inner;
     }
     if (name === 'clash') return clashRect();
+    if (name === 'v9-say') return v9SayRect();
     if (name === 'info-close') return document.querySelector('#cardInfoMask [data-tut="info-close"]') || document.querySelector('#cardInfoMask #ciClose') || null;
     if (name[0] === '@') {
       if (D && D.el) el = D.el(name);
@@ -416,6 +419,21 @@
     if (res && res.top - 2 * PAD < u.bottom && res.top > u.top + 20) { u.bottom = res.top - 2 * PAD; u.height = u.bottom - u.top; }
     return u.height > 0 ? u : null;
   }
+  // 新牌桌（DipLabDuel api().v9b；SPEC D15、D1 6-1）：「上面這句是提示」那幾步（m1／k0／c0／h0／b0）框的是他舉高的封套連同底下的泡泡（他那句話），
+  //   不是舊的黑底「提示」那一列。兩塊合成一個洞（舉高的那張頂上的小旗也在裡面）；打開一張牌時泡泡收起來＝只剩封套那一排（底下掛著詞）
+  function v9SayRect() {
+    var D = Duel(); if (!D || !D.el) return null;
+    var u = null;
+    ['v9-backs', 'e-hint'].forEach(function (n) {
+      var el = null; try { el = D.el(n); } catch (_) {} var r = rectOf(el); if (!r) return;
+      if (n === 'v9-backs') [].forEach.call(el.querySelectorAll('.bk'), function (b) { var q = rectOf(b); if (q) r = union(r, q); });   // 推高的那張、小旗可能超出那一排的框
+      u = u ? union(u, r) : r;
+    });
+    return u;
+  }
+  function v9b() { var a = duelApi(); try { return !!(a && a.v9b); } catch (_) { return false; } }
+  // 教學步驟裡的名字 → 新牌桌的名字（只有 e-hint 要換；card:／chip: 那幾個由 duel.js elByName 換成大封面／「出這張」）
+  function names9(list) { if (!list || !v9b()) return list; return list.map(function (n) { return n === 'e-hint' ? 'v9-say' : n; }); }
   function rectOf(t) {
     if (!t) return null;
     var r = (typeof t.getBoundingClientRect === 'function') ? t.getBoundingClientRect() : t;
@@ -701,7 +719,17 @@
 
   // ---------------------------------------------------------------- 小動畫
   function A(el, kf, o) { if (!el || !el.animate) return null; try { return el.animate(kf, o); } catch (_) { return null; } }
-  function setTri(lit) { var D = Duel(); if (D && typeof D.tri === 'function') try { D.tri(lit && lit.length ? lit : null); } catch (_) {} }
+  // 新牌桌：這一手沒有要亮的箭頭（第 1 手比星數、第 6 手王牌；D1 6-1「箭頭從第 2 手才亮」）＝三條都淡（D.tri([])），不讓牌桌自己亮指向舉的那色的那一條；
+  //   有教相剋的那幾手（第 2–5 手）說明步沒寫 tri＝照牌桌自己亮的那一條（就是那一手 tri 寫的那一條）
+  function setTri(lit, step) {
+    var D = Duel(); if (!D || typeof D.tri !== 'function') return;
+    var v = lit && lit.length ? lit : null;
+    if (!v && step && v9b() && !handTri(step.hand)) v = [];
+    // 新牌桌：揭曉那一層把相剋圖收起來；框住相剋圖的那一步（h4「他炫哪一種，你就拿剋它的那種回。」）請牌桌把它擺回結果框左邊（duel.js .v9tri）
+    var peek = !!(step && v9b() && (step.target || []).indexOf('tri') >= 0);
+    try { D.tri(v, peek); } catch (_) {}
+  }
+  function handTri(hand) { var R = S.runner; return !!(R && R.steps.some(function (x) { return x.hand === hand && x.tri && x.tri.length; })); }
   function helpRect() {
     var el = document.querySelector('#top [data-tut="help"]') || document.querySelector('[data-tut="help"]') || document.querySelector('#top [data-a="help"]') || document.querySelector('#top [data-act="help"]');
     if (!el) { var bs = document.querySelectorAll('#top button'); for (var i = 0; i < bs.length; i++) if (/^[?？]$/.test((bs[i].textContent || '').trim())) { el = bs[i]; break; } }
@@ -999,6 +1027,8 @@
       return L.promise;
     }
     R.learnedIds.forEach(function (id) { var t = C.tutorial.learned[id]; if (t && S.learnedAll.indexOf(t) < 0) S.learnedAll.push(t); });
+    // 新牌桌：第 1、6 手三條箭頭先淡著（不等第一步出來才淡）；重整後接回第 2 手以後＝手牌重畫一次（並列最高的那張照劇本那一色標，hooks attrFor 要有 runner 才答得出來）
+    if (v9b()) { setTri(null, R.cur()); if ((duel.n | 0) > 1 && D && D.rerender) try { D.rerender(); } catch (e) { console.error(e); } }
     if (D && D.on) {
       L.offs.push(D.on('infoClosed', function () { kick(); }));
       L.offs.push(D.on('over', function () { kick(); }));
@@ -1134,7 +1164,7 @@
     if (!L.dead) endLesson('done');
   }
   function targetsReady(s) {
-    var list = (s.target || []).slice();
+    var list = names9((s.target || []).slice());
     if (!list.length) return true;
     for (var i = 0; i < list.length; i++) { if (rectOf(resolveTarget(list[i]))) return true; }
     return false;
@@ -1164,12 +1194,12 @@
       var finish = function () { if (finished) return; finished = true; res(); };
       var text = s.text;
       // 結算時講的那步（第 6 步）：泡泡放在浮框下面（蓋已經變暗的手牌），不蓋牌桌上的兩張唱片與勝負角標
-      setTri(s.tri);
+      setTri(s.tri, s);
       if (s.kind === 'say') {
         // 牌撞牌（v9 回饋六；content steps[].bump）：結算時講相剋道理的那幾步，剋人的那張撞被剋的那張。牌桌那兩張連同底下那行字一起照亮（look 'clash'：只給看）；
         //   ▼ 等動畫做完才亮（泡泡 .anim），動畫中點一下＝直接做完（onCatchTap）
         var bm = atResolve(s) ? stepBump(L, s) : null;
-        var sh = { mode: 'say', step: s, targets: s.target, look: bm && bm.look ? (s.look || []).concat(bm.look) : s.look, text: text, bubble: s.bubble || (atResolve(s) ? 'below' : undefined), keep: s.keep, colorChars: s.colorChars, point: null,
+        var sh = { mode: 'say', step: s, targets: names9(s.target), look: names9(bm && bm.look ? (s.look || []).concat(bm.look) : s.look), text: text, bubble: s.bubble || (atResolve(s) ? 'below' : undefined), keep: s.keep, colorChars: s.colorChars, point: null,
           onTap: function () { sfx('tick'); R.done(); if (!atResolve(s)) setShow({ mode: 'wait', keepMask: true }); finish(); } };
         setShow(sh);
         if (bm) {
@@ -1190,7 +1220,7 @@
       if (isCommit(s) && s.pick && s.pick !== 'ace') { var D0 = Duel(), pa = s.pick === 'blocked:o' ? 'o' : s.pick.attr; if (D0 && D0.preview) try { D0.preview(pa); } catch (_) {} }
       // 建議步（第 10 步）不給手指：異端的王牌是硬蕊，指著它等於叫你被剋
       var x = liveDo(s);
-      setShow({ mode: soft ? 'soft' : 'do', step: s, targets: x.targets, look: soft ? [] : lookFor(s), point: x.point, text: x.text, bubble: s.bubble || 'above', keep: s.keep, colorChars: s.colorChars });
+      setShow({ mode: soft ? 'soft' : 'do', step: s, targets: names9(x.targets), look: soft ? [] : names9(lookFor(s)), point: x.point, text: x.text, bubble: s.bubble || 'above', keep: s.keep, colorChars: s.colorChars });
       L.step = {
         s: s, finish: finish,
         onGate: function (last) {         // gate 之後由 hooks 呼叫
@@ -1206,7 +1236,7 @@
   // ---------------------------------------------------------------- duel.js hooks.tut
   function duelHooks() {
     S.armed = now();
-    return {
+    var H = {
       gate: function (a) {
         var R = S.runner, L = S.lesson;
         if (!L || !R || L.dead) {
@@ -1244,8 +1274,29 @@
         for (var i = R.idx; i < R.steps.length && atResolve(R.steps[i]); i++) if (R.steps[i].bump) return true;
         return false;
       },
+      // 新牌桌（Tutorial 段）：這一手結算時講的步驟有牌撞牌（k3／c3／h3／b3）＝老闆講那一句時才撞（stepBump，A1b 照舊），duel.js 揭曉那一段就不撞（不撞兩次）。條件同 calloutLow
+      lessonBump: function () { return H.calloutLow(); },
+      // 新牌桌：這一手要教的那張（劇本 script[tier].pick 的 {id, attr}；'blocked:o'＝engine.blockedChoice 那張、冷門）要教哪一色；別張、王牌＝null。
+      //   duel.js 拿來標那張（pearl 第 4 手 1000 Fragments 冷門 4／硬蕊 4 → 硬蕊；第 5 手特價箱那張 → 冷門，舊牌桌是 commit 那步 preview('o')），
+      //   手牌上的詞跟老闆接著說的「出硬蕊。」「拿特價箱這張冷門」對得上
+      attrFor: function (id) {
+        var R = S.runner, L = S.lesson;
+        if (!L || L.dead || !R || R.state !== 'run' || !id) return null;
+        for (var k = R.idx; k < R.steps.length; k++) {
+          var p = R.steps[k].pick; if (!p) continue;
+          if (typeof p === 'object') return p.id === id && ATTRS.indexOf(p.attr) >= 0 ? p.attr : null;
+          if (p === 'blocked:o') {
+            var E0 = Eng(), d = R.duel, b = null;
+            if (E0 && typeof E0.blockedChoice === 'function') { try { b = E0.blockedChoice(d, 'o'); } catch (_) { b = null; } }
+            return b && d && d.p && d.p.hand && d.p.hand[b.i] && d.p.hand[b.i].id === id ? 'o' : null;
+          }
+          return null;
+        }
+        return null;
+      },
       resolveOpts: function () { return {}; }      // 他每手出什麼由引擎的 script 決定（v3 的 forcedAttr 拿掉）
     };
+    return H;
   }
 
   // ---------------------------------------------------------------- 通用一步（對決以外）
@@ -1505,7 +1556,10 @@
         state: R ? R.state : null, awaiting: R ? R.awaiting : null, picked: R ? R.picked : null, mode: S.show ? S.show.mode : null,
         point: S.show && S.show.point && typeof S.show.point === 'string' ? S.show.point : null,
         text: S.root && S.root._ && !S.root._.bub.hidden ? S.root._.tx.textContent : null, warn: !!(S.root && S.root._ && S.root._.bub.classList.contains('warn')),
-        holes: S.show && S.show.holes ? S.show.holes.length : 0, soft: S.soft ? S.soft.id : null, tip: S.tip ? S.tip.id : null, tipQ: S.tipQ.map(function (x) { return x.id; }),
+        holes: S.show && S.show.holes ? S.show.holes.length : 0,
+        targets: S.show && S.show.targets ? S.show.targets.filter(function (n) { return typeof n === 'string'; }) : [], look: S.show && S.show.look ? S.show.look.filter(function (n) { return typeof n === 'string'; }) : [],   // 這一步框的、只給看的名字（新牌桌換過的：e2e-v9tut）
+        holeRects: S.show && S.show.holes ? S.show.holes.map(function (h) { return { l: Math.round(h.left), t: Math.round(h.top), w: Math.round(h.width), h: Math.round(h.height), look: !!h.look }; }) : [],
+        soft: S.soft ? S.soft.id : null, tip: S.tip ? S.tip.id : null, tipQ: S.tipQ.map(function (x) { return x.id; }),
         bump: !!(S.show && S.show.bump && S.show.bump.running()),     // 牌撞牌還在演（▼ 還沒亮；點一下＝做完）
         held: S.lesson ? S.lesson.held : 0, learned: S.learnedAll.slice(), learnedIds: R ? R.learnedIds.slice() : [], log: R ? R.log.slice(-30) : [] };
     },
