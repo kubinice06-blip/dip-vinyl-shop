@@ -1413,7 +1413,11 @@
       </div>`;
     document.getElementById('cardDetailOverlay').classList.toggle('can-buy', !!(r?.online && r.price));
     openPanel('cardDetailOverlay', () => { stopInline(); detail = null; document.getElementById('cdFull')?.remove(); }, albumHref(artist, album), c.replace);
-    if (wasOpen) { document.getElementById('cardDetailOverlay').scrollTop = 0; try { history.replaceState(history.state, '', albumHref(artist, album)); } catch (e) {} }
+    if (wasOpen) {                                                // 換到另一張：也算一步，按上一頁回到剛才那張
+      document.getElementById('cardDetailOverlay').scrollTop = 0;
+      if (!c.replace) { const top = panels[panels.length - 1]; top.steps++; try { history.pushState({ ...history.state, step: top.steps }, '', albumHref(artist, album)); } catch (e) {} }
+      paintTitle();
+    }
     paintSimilar(d);
 
     const mine = () => detail === d;
@@ -1874,17 +1878,22 @@
   const VIEW_TITLE = { records: '店內挖寶', quiz: '心情選歌', genre: '類型挑片', artist: '猜你喜歡', random: '直接來一張', history: '我的抽卡紀錄', collection: '我的唱片櫃', 'album-search': '搜尋專輯' };
   const GAME_MODAL = { quiz: 'quizModal', genre: 'genreModal', tune: 'tuneModal', artist: 'artistModal', random: 'artistModal', special: 'artistModal' };   // special＝唱片櫃的特殊抽卡券，沒有自己的網址
   const SHOPPABLE = new Set(['quiz', 'genre', 'artist', 'random']);          // 可以只從店裡挑的玩法（頻率光譜不分店內）
+  // 分頁標題：專輯詳情開著就寫那張唱片，瀏覽記錄與分享出去才認得
+  const titleOf = tab => tab === 'tune' ? '頻率光譜 — dip vinyl shop' : (VIEW_TITLE[tab] ? VIEW_TITLE[tab] + ' — ' : '沾記唱片 ') + 'dip vinyl shop';
+  function paintTitle(tab = currentView) {
+    document.title = detail && isPanelOpen('cardDetailOverlay') ? `${detail.artist}《${detail.album}》 — dip vinyl shop` : titleOf(tab);
+  }
   const isView = v => v === 'home' || v in GAME_MODAL || v in VIEW_TITLE;
 
   // ── 面板 ──
-  const panels = [];                    // [{ el, hide, back }]，最後一個在最上面
+  const panels = [];                    // [{ el, hide, back, steps }]，最後一個在最上面；steps＝這一層連看了幾張唱片
   const isPanelOpen = id => panels.some(p => p.el.id === id);
   const saveScroll = () => { try { history.replaceState({ ...(history.state || {}), y: window.scrollY }, ''); } catch (e) {} };
   function openPanel(id, hide, url, replace) {
     if (isPanelOpen(id)) return;
     saveScroll();
     const el = document.getElementById(id);
-    panels.push({ el, hide, back: document.activeElement });
+    panels.push({ el, hide, back: document.activeElement, steps: 1 });
     el.style.zIndex = 400 + panels.length * 10;                // 後開的疊在上面（從詳情再打開購物車）
     el.classList.add('open');
     el.scrollTop = 0;
@@ -1904,13 +1913,15 @@
   function closePanel(id) {
     const i = panels.findIndex(p => p.el.id === id);
     if (i < 0) return;
-    const n = panels.length - i;
+    if (i === panels.length - 1 && panels[i].steps > 1) { history.back(); return; }     // 連看了好幾張：一次退一張
+    const n = panels.slice(i).reduce((a, p) => a + p.steps, 0);
     while (panels.length > i) hideTopPanel();
     history.go(-n);                     // 面板在瀏覽記錄裡佔的那幾筆一起收掉；畫面已經收好，popstate 不會再動
   }
   function syncPanels() {
     const top = panels[panels.length - 1];
     placeChrome();
+    paintTitle();
     document.body.style.overflow = top ? 'hidden' : '';
     document.body.classList.toggle('has-panel', !!top);
     document.body.classList.toggle('in-cart', top?.el.id === 'cartPanel');
@@ -2016,7 +2027,7 @@
       : tab === 'records' ? '/records/' + location.search
       : '/' + location.search + (tab === 'home' ? '' : '#' + (tab === 'special' ? 'collection' : tab)));
     if (!fromPop) try { history[first || hadPanels || (tab === prev && shop === SHOP_MODE) ? 'replaceState' : 'pushState']({ dip: 1, view: tab, shop: SHOP_MODE, panels: 0, from: first ? '' : prev }, '', url); } catch (e) {}
-    document.title = tab === 'tune' ? '頻率光譜 — dip vinyl shop' : (VIEW_TITLE[tab] ? VIEW_TITLE[tab] + ' — ' : '沾記唱片 ') + 'dip vinyl shop';
+    paintTitle(tab);
     if (!fromPop) window.scrollTo(0, 0);
     if (tab === 'records' && !fromPop) { recW = wantOnline ? 'online' : 'all'; recG = ''; }
     showView(tab, fromPop);
@@ -2075,6 +2086,11 @@
     if (want > panels.length) {                                 // 「下一頁」回到開著詳情的那一筆：重新打開
       const code = new URLSearchParams(location.search).get('album');
       if (code && view === currentView) { void openAlbumByCode(code, true); return; }
+    }
+    if (want && want === panels.length && detail && panels[want - 1].el.id === 'cardDetailOverlay') {     // 同一層裡前後翻：換成那一張
+      const code = new URLSearchParams(location.search).get('album');
+      panels[want - 1].steps = st.step || 1;
+      if (code && code !== albumCode(detail.artist, detail.album)) { void openAlbumByCode(code, true); return; }
     }
     if (view !== currentView || (SHOPPABLE.has(view) && shop !== SHOP_MODE)) setActiveTab(view, { shop, fromPop: true });
     else if (closed) return;                                    // 只是關面板，底下的畫面沒動過
