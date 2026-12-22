@@ -14,7 +14,7 @@
   else root.DipCover = api;
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
-  const pick = (sizes, px) => sizes.find(s => s >= px) || sizes[sizes.length - 1];
+  const pick = (sizes, px) => sizes.find(s => s >= px * 0.9) || sizes[sizes.length - 1];     // 差一成以內看不出來，不必為此抓大一檔
 
   function thumb(url, px) {
     const u = String(url || '');

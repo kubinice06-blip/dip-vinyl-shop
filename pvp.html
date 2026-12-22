@@ -68,6 +68,16 @@
     /* 標題與張數已在收合條上，面板內不重複 */
     .mapbar-panel .music-map-head { display: none; }
     .mapbar-panel .music-map { padding-top: 4px; }
+    /* 手機橫放：標題區壓扁，對戰入口第一屏就按得到 */
+    @media (max-height: 480px) {
+      .hero { padding: 12px 20px 10px; }
+      .hero-sub { margin-top: 2px; }
+      .hero-sub br { display: none; }
+      .hero-char { margin-top: 8px; }
+      .mapbar-toggle { min-height: 48px; padding: 4px 44px; }
+      .mapbar-chev { top: 24px; }
+      .card { padding: 14px 44px; }
+    }
   </style>
 </head>
 <body>

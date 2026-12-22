@@ -44,7 +44,10 @@
   const JP_TW_MAP = new Map();
   { const chars = [...JP_TW]; for (let i = 0; i + 1 < chars.length; i += 2) JP_TW_MAP.set(chars[i], chars[i + 1]); }
   const foldKanji = s => String(s || '').replace(/[\u3040-\u30ff\u3400-\u9fff]/g, ch => JP_TW_MAP.get(ch) || ch);
-  const plain = s => norm(foldKanji(String(s || '').normalize('NFKC')));
+  // 拉丁字母不計重音：手機鍵盤很少人特地打 ö、é，「bjork」「beyonce」也要找得到。只拿掉 U+0300–036F，日文濁點不受影響
+  const LATIN = { ø: 'o', ł: 'l', đ: 'd', æ: 'ae', œ: 'oe', ß: 'ss', ı: 'i' };
+  const bare = s => (/[^\x00-\x7f]/.test(s) ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[øłđæœßı]/gi, ch => LATIN[ch.toLowerCase()] || ch) : s);
+  const plain = s => norm(foldKanji(bare(String(s || '').normalize('NFKC'))));
   // 關鍵字照空白拆開，每個字都要找得到：「coltrane crescent」「爵士 1972」都有結果
   const words = q => String(q || '').normalize('NFKC').split(/[\s\u3000]+/).map(plain).filter(Boolean);
   const hit = (hay, ws) => ws.every(w => hay.includes(w));
@@ -79,7 +82,8 @@
   }
 
   /* online：Firestore items（已過濾在售）；inventory：門市 items[]
-   * extra：{ seed, descs, descEdits, pending, gone } 都可省略。gone＝清單日期之後才下架的線上商品。
+   * extra：{ seed, names, descs, descEdits, pending, gone } 都可省略。gone＝清單日期之後才下架的線上商品；
+   * names＝還沒進卡池、標價單又寫得不一樣的那幾張整理過的 [藝人, 片名]（介紹是照這個名字對的）。
    * seed 給卡池列或 data/shop/cards.json 的 rows（同樣的前九欄，另帶封面與開場一句） */
   function merge(online, inventory, extra) {
     const x = extra || {};
@@ -94,20 +98,24 @@
     for (const it of (inventory || [])) {
       if (it.status !== 'in_stock' && it.status !== 'pending_card') continue;
       const def = descById.get(it.id) || (it.cardKey ? descByKey.get(it.cardKey) : null);
-      const artist = it.artist || (def && def.artist) || it.listedArtist || '';
-      const album = it.album || (def && def.album) || it.listedTitle || '';
+      const nm = (x.names || {})[it.id] || [];
+      const artist = it.artist || (def && def.artist) || nm[0] || it.listedArtist || '';
+      const album = it.album || (def && def.album) || nm[1] || it.listedTitle || '';
       const key = it.cardKey || keyOf(artist, album);
       const row = seedBy.get(key) || null;
       const m = pending[it.id] || {};
       const axes = row ? [row[2], row[3], row[4]].map(Number) : (m.axes ? [m.axes.classic, m.axes.obscurity, m.axes.accessibility].map(Number) : null);
       const edit = def ? edits[def.key] : null;
+      // 同一張、同價錢、同品相登記了兩筆：排成一格（兩張長得一模一樣的卡並排，客人會以為網站出錯）
+      const twin = recs.find(r => r.key === key && r.price === (Number(it.priceNT) || null) && r.condition === (it.condition || ''));
+      if (twin) { twin.copies++; byId.set(it.id, twin); continue; }
       const rec = {
-        id: 'st-' + it.id, key, artist, album, format: formatOf(it.listedTitle),
+        id: 'st-' + it.id, key, artist, album, aka: [[it.listedArtist || artist, it.listedTitle || album]], format: formatOf(it.listedTitle),
         year: (row && Number(row[6])) || Number(m.year) || null,
         genres: cleanGenres((it.genres && it.genres.length) ? it.genres : m.genres),
         price: Number(it.priceNT) > 0 ? Number(it.priceNT) : null,
         condition: it.condition || '', pressingYear: it.pressingYear || null, pressing: '', edition: '', obi: false,
-        inStore: true, online: null, photos: [], cover: m.cover || (row && row[9]) || '', hook: (row && row[10]) || '',
+        inStore: true, copies: 1, online: null, photos: [], cover: m.cover || (row && row[9]) || '', hook: (row && row[10]) || '',
         text: String((edit && edit.text) || (def && def.text) || '').trim(), textFrom: 'shop',
         rarity: rarityOf(row, axes), axes, inPool: !!row,
         added: dateOf(it.firstSeen),
@@ -139,16 +147,17 @@
         const row = seedBy.get(key) || null;
         const axes = row ? [row[2], row[3], row[4]].map(Number) : null;
         rec = {
-          id: 'on-' + p.id, key, artist: p.artist || '', album: name, format: '',
+          id: 'on-' + p.id, key, artist: p.artist || '', album: name, aka: [], format: '',
           year: (row && Number(row[6])) || null, genres: cleanGenres(p.genre), price,
           condition: '', pressingYear: null, pressing: '', edition: '', obi: false,
-          inStore: false, online: null, photos: [], cover: (row && row[9]) || '', hook: (row && row[10]) || '', text: '', textFrom: 'item',
+          inStore: false, copies: 1, online: null, photos: [], cover: (row && row[9]) || '', hook: (row && row[10]) || '', text: '', textFrom: 'item',
           rarity: rarityOf(row, axes), axes, inPool: !!row, added: '',
         };
         recs.push(rec);
       }
       rec.online = p;
       rec.itemId = p.id;
+      rec.aka = [...rec.aka, [p.artist || '', p.name || ''], [p.artist || '', name]];
       rec.photos = photosOf(p);
       rec.format = formatOf(p.name) || rec.format;
       rec.price = price || rec.price;
@@ -161,7 +170,7 @@
       rec.itemText = String(p.description || '').trim();
     }
     // 已經下架、書店清單還是下架之前的那一份：對到的那張先拿下來，不讓人白跑一趟
-    for (const p of (x.gone || [])) { const rec = partner(p); if (rec) rec.gone = true; }
+    for (const p of (x.gone || [])) { const rec = partner(p); if (rec && --rec.copies < 1) rec.gone = true; }
     return recs.filter(r => !r.gone);
   }
 
@@ -183,8 +192,13 @@
     for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
     return a;
   }
-  // 搜尋時一張唱片能被哪些字找到：藝人、專輯（兩邊寫法都算）、曲風中英文、年份
-  const hayOf = r => [r.artist, r.album, r.online && r.online.artist, r.online && r.online.name, ...r.genres, ...r.genres.map(genreZh), r.year].map(plain).join('|');
+  // 一張唱片能被哪些字找到：藝人、專輯，書店標價單與線上商品的寫法（aka）也算。
+  // field：artist｜album｜all 只比名字（搜尋專輯用）；不給就連曲風中英文、年份一起比（店內挖寶用）
+  const hayOf = (r, field) => [
+    ...(field === 'album' ? [] : [r.artist, ...r.aka.map(a => a[0])]),
+    ...(field === 'artist' ? [] : [r.album, ...r.aka.map(a => a[1])]),
+    ...(field ? [] : [...r.genres, ...r.genres.map(genreZh), r.year]),
+  ].map(plain).join('|');
   // f：{ q, genre, onlineOnly, sort }；recs 傳進來時已洗過牌，random 就沿用那個順序
   function filter(recs, f) {
     const o = f || {};
@@ -224,6 +238,8 @@
     for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193); }
     return (h >>> 0).toString(36);
   }
+  // 這張唱片的每一種寫法各自的短代碼：照舊名字分享出去的連結也要打得開
+  const codesOf = r => [[r.artist, r.album], ...r.aka].map(a => albumCode(a[0], a[1]));
   const money = n => (n ? 'NT$' + Number(n).toLocaleString('en-US') : '');
   const PRESSING_ZH = { JP: '日本', US: '美國', UK: '英國', EU: '歐洲', DE: '德國', FR: '法國', IT: '義大利', NL: '荷蘭', CA: '加拿大', KR: '韓國', TW: '台灣' };
   const pressingZh = v => String(v || '').replace(/^([A-Z]{2})(?=盤)/, m => PRESSING_ZH[m] || m);     // 後台存「JP盤」，寫成「日本盤」
@@ -231,6 +247,6 @@
   const CONDITION_ZH = { M: '全新', NM: '近全新', 'M-': '近全新', EX: '極佳', 'EX+': '極佳', 'VG+': '很好', VG: '好', 'VG-': '有使用痕跡', 'G+': '有明顯使用痕跡', G: '有明顯使用痕跡' };
   const conditionZh = c => CONDITION_ZH[String(c || '').trim().toUpperCase()] || '';
 
-  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, shuffle, indexByKey, similar, money, conditionZh, pressingZh, albumCode, SORTS, foldKanji, plain, words, hit };
+  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, hayOf, codesOf, shuffle, indexByKey, similar, money, conditionZh, pressingZh, albumCode, SORTS, foldKanji, plain, words, hit };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.DipShop;
 })(typeof window !== 'undefined' ? window : globalThis);

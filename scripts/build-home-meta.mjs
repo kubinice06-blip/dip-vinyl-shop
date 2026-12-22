@@ -17,7 +17,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const swap = (h, from, to) => { if (h.split(from).length !== 2) throw new Error('index.html 裡要剛好一處：' + from); return h.replace(from, () => to); };
 
 const inv = read('inventory'), cards = read('cards'), pending = read('pending-meta');
-const recs = Shop.merge([], inv.items, { items: inv.items, seed: cards.rows, pending: pending.items || {} });
+const recs = Shop.merge([], inv.items, { items: inv.items, seed: cards.rows, names: cards.names, pending: pending.items || {} });
 if (!recs.length) throw new Error('店內清單是空的，不像對的');
 if (recs.length < 10) console.warn(`⚠ 店內清單只有 ${recs.length} 張，請確認 data/shop/inventory.json 是不是對的（照樣部署）`);
 

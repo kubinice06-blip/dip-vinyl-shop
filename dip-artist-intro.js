@@ -70,27 +70,28 @@
   .artist-intro-overlay { position: fixed; inset: 0; z-index: 600; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 24px 16px; }
   .artist-intro-overlay.open { display: flex; }
   .artist-intro-box { background: #fff; color: #111; width: 100%; max-width: 420px; max-height: 80vh; overflow-y: auto; padding: 26px 22px 24px; position: relative; text-align: center; box-sizing: border-box; }
-  .artist-intro-close { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 18px; cursor: pointer; color: var(--gray, #888); line-height: 1; padding: 4px; }
-  .artist-intro-label { font-size: 9px; color: var(--gray, #888); letter-spacing: 0.14em; margin-bottom: 14px; }
+  .artist-intro-close { position: absolute; top: 0; right: 0; width: 48px; height: 48px; background: none; border: none; font-size: 18px; cursor: pointer; color: var(--gray, #666); line-height: 1; padding: 0; }
+  .artist-intro-label { font-size: 12px; color: var(--gray, #666); letter-spacing: 0.1em; margin-bottom: 14px; }
   .artist-intro-name { font-size: 17px; font-weight: 700; line-height: 1.5; }
-  .artist-intro-text { font-size: 12.5px; line-height: 2; text-align: left; padding: 14px; border: 1px solid var(--line, #ddd); margin-top: 14px; }
+  .artist-intro-text { font-size: 15px; line-height: 1.9; text-align: left; padding: 14px; border: 1px solid var(--line, #ddd); margin-top: 14px; }
   `;
   const style = document.createElement('style');
   style.textContent = css;
   document.head.appendChild(style);
 
   // ── 視窗 ──
-  let overlay = null, prevOverflow = '', token = 0;
+  let overlay = null, prevOverflow = '', token = 0, opener = null, behind = [];
   function ensureOverlay() {
     if (overlay) return overlay;
     overlay = document.createElement('div');
     overlay.className = 'artist-intro-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'artistIntroName');
     overlay.innerHTML = `<div class="artist-intro-box">
       <button type="button" class="artist-intro-close" aria-label="關閉">✕</button>
       <div class="artist-intro-label">藝人介紹</div>
-      <div class="artist-intro-name"></div>
+      <div class="artist-intro-name" id="artistIntroName"></div>
       <div class="artist-intro-text"></div>
     </div>`;
     overlay.addEventListener('click', e => {
@@ -111,17 +112,25 @@
       prevOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       ov.classList.add('open');
+      // 底下那幾層鍵盤走不到；關掉時只放開自己鎖的，焦點回到剛才點的藝人名
+      opener = document.activeElement;
+      behind = [...document.body.children].filter(el => el !== ov && !el.inert);
+      behind.forEach(el => { el.inert = true; });
+      ov.querySelector('.artist-intro-close').focus({ preventScroll: true });
     }
     const entry = await lookup(key);
     if (my !== token || !isOpen()) return;
     ov.querySelector('.artist-intro-name').textContent = (entry && entry.name) || fallbackName || '';
     ov.querySelector('.artist-intro-text').textContent = (entry && entry.intro) || '（暫無介紹）';
-    ov.querySelector('.artist-intro-close').focus({ preventScroll: true });
   }
   function close() {
     if (!isOpen()) return;
     overlay.classList.remove('open');
     document.body.style.overflow = prevOverflow;
+    behind.forEach(el => { el.inert = false; });
+    behind = [];
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    opener = null;
     token++;
   }
   // Esc 只關最上層：掛在 window 的捕獲階段，藝人視窗開著時吃掉這次按鍵，

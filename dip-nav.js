@@ -133,10 +133,16 @@
   const MINE = [['collection', '/#collection', '我的唱片櫃'], ['history', '/#history', '我的抽卡紀錄'], ['music-map', '/music-map.html', '音樂地圖']];
   const mineHtml = active => `<h1 class="view-title">你的收藏</h1><nav class="mine-tabs" aria-label="你的收藏">${MINE.map(([id, href, name]) =>
     `<a href="${href}"${id === active ? ' class="on" aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`;
+  // 購物車存在瀏覽器裡（index.html 的 dipCart_v1），這幾頁只看數量，點了回主站打開
+  function cartHtml() {
+    let n = 0;
+    try { n = JSON.parse(localStorage.getItem('dipCart_v1') || '[]').length; } catch (e) { /* 壞掉就當沒有 */ }
+    return n ? `<div class="topbar-right"><a class="cart-btn" href="/#cart" aria-label="購物車，${n} 張">購物車 <span class="cart-count">${n}</span></a></div>` : '';
+  }
   function mount(active, mine) {
     const bar = document.createElement('header');
     bar.className = 'site-top';
-    bar.innerHTML = `<a class="site-logo" href="/" aria-label="沾記唱片，回首頁"><img alt="沾記唱片" src="/logo-tc.png?v=4" width="134" height="36"></a><nav class="site-nav" aria-label="主選單">${navHtml(active)}</nav>`;
+    bar.innerHTML = `<a class="site-logo" href="/" aria-label="沾記唱片，回首頁"><img alt="沾記唱片" src="/logo-tc.png?v=4" width="134" height="36"></a><nav class="site-nav" aria-label="主選單">${navHtml(active)}</nav>${cartHtml()}`;
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.classList.add('has-nav');
     mountIcons(bar);

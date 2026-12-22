@@ -10,6 +10,7 @@
 // 門市清單一有變動（scripts/sync-shop-inventory.mjs 跑過）就跑一次 --fetch，連同 inventory.json 一起提交。
 // 沒跑也不會壞：前台碰到這份沒有的卡，會自己退回去載卡池與問封面，只是慢一點。
 //
+// names：還沒進卡池、標價單寫法又不同的那幾張，用介紹檔（descs.json）整理過的 [藝人, 片名]；介紹是照這個名字對的，沒有它會變成「暫無介紹」。
 // rows 每列欄位順序＝卡池 seed_cards.json 的前九欄，後面多兩欄：
 //   [藝人, 專輯, 經典度, 冷門度, 硬蕊度, 曲風, 年份, 作曲家, 頂點級別, 封面網址, 開場一句]
 import fs from 'node:fs';
@@ -25,6 +26,8 @@ const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } 
 const seed = read('seed_cards.json', []);
 const inv = read('data/shop/inventory.json', { items: [] });
 const pending = read('data/shop/pending-meta.json', {}).items || {};
+const nameById = new Map((read('data/shop/descs.json', {}).items || []).flatMap(d => (d.ids || []).map(id => [id, [d.artist, d.album]])));
+const names = Object.fromEntries(inv.items.filter(it => !it.artist && nameById.has(it.id)).map(it => [it.id, nameById.get(it.id)]));
 const old = new Map((read(OUT, { rows: [] }).rows || []).map(r => [Shop.keyOf(r[0], r[1]), r]));
 if (!seed.length || !inv.items.length) { console.error('✘ 卡池或門市清單讀不到，沒有產出'); process.exit(1); }
 
@@ -73,6 +76,6 @@ if (FETCH) {
 }
 
 // pool：整個卡池幾張，首頁「從 N 張裡挑」用
-fs.writeFileSync(OUT, JSON.stringify({ v: 1, inventoryAt: inv.snapshotAt || '', pool: seedBy.size, rows }) + '\n');
+fs.writeFileSync(OUT, JSON.stringify({ v: 1, inventoryAt: inv.snapshotAt || '', pool: seedBy.size, names, rows }) + '\n');
 console.log(`✓ ${OUT}：${rows.length} 張、有封面 ${rows.filter(r => r[9]).length}、有開場句 ${rows.filter(r => r[10]).length}、${(fs.statSync(OUT).size / 1024).toFixed(1)} KB`);
 if (missing.length) console.log('⚠ 不在卡池也沒有補充資料：' + missing.join('、'));

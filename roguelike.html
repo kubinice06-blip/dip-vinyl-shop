@@ -1974,7 +1974,7 @@ function shopShellHTML(inner, head){
     <div class="row" style="margin:2px 0 6px">${META&&META.profile
       ?`<button class="btn" onclick="location.href='pvp.html'">← 回品味生死鬥</button>`
       :`<button class="btn" onclick="location.href='/'">← 回首頁</button>`}</div>
-    <h1>無止盡品味試煉 <span class="pill">beta</span></h1>
+    <h1>${META&&META.profile?'無止盡品味試煉':'品味生死鬥'} <span class="pill">beta</span></h1>
     <div class="shop"><div class="shop-head">🏪 巷子裡的唱片行 <span class="pill">${head||'序章'}</span></div>${inner}</div>`;
 }
 // 1. 序章入口：先捏角色（RPG 開場先問你是誰），接著進唱片行的 RPG 場景
@@ -2183,7 +2183,9 @@ function rpgStart(beats, stage, beat){
            stage:Object.assign({p:'door',o:'counter',f:'out',fSpr:'e0',notes:false,anger:false,oBusy:false,oDig:false}, stage||{}), shown:'' };
   const pl = avatarRows(META.avatar);
   $app.innerHTML = topbarHTML() + `
-    <div class="row" style="margin:2px 0 6px"><button class="btn" onclick="location.href='pvp.html'">← 回品味生死鬥</button><span class="pill" style="margin-left:auto">🏪 巷子裡的唱片行</span></div>
+    <div class="row" style="margin:2px 0 6px">${META&&META.profile
+      ?`<button class="btn" onclick="location.href='pvp.html'">← 回品味生死鬥</button>`
+      :`<button class="btn" onclick="location.href='/'">← 回首頁</button>`}<span class="pill" style="margin-left:auto">🏪 巷子裡的唱片行</span></div>
     <div class="rpg" id="rpg">
       <div class="rpg-stage" id="rpgStage">
         <img class="rpg-door" id="rpgDoor" src="art/shop2-door-0.png" alt="">
