@@ -647,8 +647,9 @@
 .dl.v9b .v9s .bk.ace .sq{box-shadow:inset 0 0 0 3px var(--gold,#b8860b)}
 .dl.v9b .v9s .bk.ace.up .sq{box-shadow:inset 0 0 0 3px var(--gold,#b8860b),0 12px 0 -5px rgba(0,0,0,.2)}
 .dl.v9b .v9s .bk .at{position:absolute;left:0;top:0;background:var(--gold,#b8860b);color:#fff;font:700 12px/16px var(--dl-zh);padding:0 4px;letter-spacing:.06em}
+.dl.v9b .v9s .bk.up .at,.dl.v9b .v9s .bk.may .at{top:9px}   /* 小旗蓋住上緣約 10：「王牌」往下讓，不要被切掉半截 */
 .dl.v9b .v9s .bk.seal .sq::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.42) 0 4px,transparent 4px 11px);pointer-events:none}
-.dl.v9b .v9s .bk .sw{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 12px/16px var(--dl-zh);color:#fff;z-index:1}
+.dl.v9b .v9s .bk .sld{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 12px/16px var(--dl-zh);color:#fff;z-index:1}
 .dl.v9b .v9s .bk.none .sq{background:none;border:1px dashed #cfcfcf}
 .dl.v9b .v9s .fg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:3;white-space:nowrap;font:700 12px/18px var(--dl-zh);padding:0 6px;letter-spacing:.06em}
 .dl.v9b .v9s .fg.up{background:var(--fgc,#111);color:#fff;border:2px solid var(--ink,#111)}
@@ -666,6 +667,7 @@
 .dl.v9b .dl-p{display:flex;flex-direction:column;border-top:0;padding:0 12px calc(4px + env(safe-area-inset-bottom,0px))}
 .dl.v9b .dl-p .hand{order:-1;flex:none;margin-top:var(--v9g,12px)}
 .dl.v9b .dl-p>.nmrow{margin-top:var(--v9g,12px)}
+.dl.v9b .dl-p>.nmrow,.dl.v9b .dl-p>.hp{flex:none}   /* 不准壓扁：原本第 1 手聲望條只剩 4 px 高，量高度又拿扁掉的值去算，每一手的位置就不一樣 */
 /* 手牌屬性標（寬 30、字 12）＋底下的詞（30×17、12 級字）＋留給「本」的一格（.v9h 佔位不畫；D17） */
 .dl.v9b .tile .v7c{width:30px;box-shadow:none}
 .dl.v9b .tile .v7c>b{box-shadow:0 0 0 1px #fff}
@@ -702,11 +704,21 @@
 .dl.v9b.v9open .v9s .sq{bottom:var(--v9bwh,26px)}
 .dl.v9b.v9open .v9s .bk.up{transform:translateY(calc(0px - var(--v9olift,8px)))}
 .dl.v9b.v9open .v9s .nm{font-size:calc(var(--v9bw,76px) * .22)}
+/* 小旗蓋住上緣約 10：那兩張的字在看得見的那一段置中；被封住的那張兩個詞改成並排（色塊矮，疊兩行會黏在一起） */
+.dl.v9b.v9open .v9s .bk.up .sq,.dl.v9b.v9open .v9s .bk.may .sq{padding-top:8px}
+.dl.v9b.v9open .v9s .bk.seal .sq{grid-auto-flow:column;justify-content:center;gap:3px}
+.dl.v9b.v9open .v9s .bk.seal .nm{letter-spacing:0}
+.dl.v9b.v9open .v9s .bk .sld{position:static;line-height:1}
+.dl.v9b.v9open .v9s .bk .at{top:0;bottom:0;width:15px;padding:0;writing-mode:vertical-rl;text-align:center;line-height:15px;letter-spacing:0}   /* 打開時色塊矮：「王牌」直的貼左緣，不壓到屬性 */
+.dl.v9b.v9open .v9s .bk.up .at,.dl.v9b.v9open .v9s .bk.may .at{top:7px}
+.dl.v9b.v9open .v9s .bk.ace .nm{margin-left:12px;letter-spacing:.04em}
 .dl.v9b.v9open .v9s .bk .q{font-size:calc(var(--v9bb,54px) * .6)}
 .dl.v9b .v9s .bw{position:absolute;left:0;right:0;bottom:0;height:var(--v9bwh,26px);margin:0;display:grid;place-items:center;font-size:14px;line-height:1;letter-spacing:.04em}
 .dl.v9b .v9s .bk.up .bw{border-width:3px}
 .dl.v9b .v9o{position:absolute;left:12px;right:12px;top:var(--v9ot,180px);height:calc(var(--v9B,276px) + var(--v9tg,4px) + var(--v9tabh,44px));z-index:30}
-.dl.v9b .v9o .v9cw{position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);transform-origin:0 0}
+.dl.v9b .v9o .v9cw{position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);transform-origin:0 0;z-index:1}
+.dl.v9b .v9o .v9pv{position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);pointer-events:none}   /* 換一張：原本那張墊在底下，新的長滿就拿掉 */
+.dl.v9b .v9o .v9pv .cv{width:100%;height:100%;border:2px solid var(--ink,#111)}
 .dl.v9b .v9o .v9cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:hidden;-webkit-touch-callout:none}
 .dl.v9b .v9o .v9cv .cv{width:100%;height:100%;border:2px solid var(--ink,#111);box-shadow:0 6px 14px rgba(0,0,0,.22)}
 .dl.v9b .v9o .v9cv .cv.noimg{font-size:16px}
@@ -737,22 +749,30 @@
 .dl.v9b .v9o .v9go:active,.dl.v9b .v9o .v9alt:active{transform:scale(.96)}
 .dl.v9b .v9o .v9go.rest:active{transform:none}
 .dl.v9b .v9o .v9go.ace{margin-bottom:var(--v9agb,0px)}   /* 王牌（7 星）打開：「出這張」讓開王牌格（修正 B1：再點王牌原本的位置＝收起來，不會出掉） */
-.dl.v9b .v9o .v9tabs{position:absolute;left:0;right:0;bottom:0;height:var(--v9tabh,44px);display:flex}
-.dl.v9b .v9o .v9tab{position:relative;flex:1 1 0;min-width:0;height:100%;border:1.5px solid #b8b8b8;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 1px 1px;overflow:hidden}
+/* 底下一排小封面（店主 2026-12-22：「下面變成封面很小張，也保留最高屬性」）：上緣一條屬性色寫「冷門 5」，下面是那張的封面，對他舉的那張的詞縮成右下角的小籤；目前這張粗框、王牌金框。
+   一格的寬＝平分（--n 幾格、--gp 縫一共多寬，duel.js v9TabsFill），最寬＝高＋4：牌少的時候不拉成長條，王牌靠最右 */
+.dl.v9b .v9o .v9tabs{position:absolute;left:0;right:0;bottom:0;height:var(--v9tabh,60px);display:flex}
+.dl.v9b .v9o .v9tab{position:relative;flex:none;min-width:0;width:calc((100% - var(--gp,30px)) / var(--n,6));max-width:calc(var(--v9tabh,60px) + 4px);height:100%;border:1.5px solid var(--ink,#111);background:#fff;display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;-webkit-touch-callout:none}
 .dl.v9b .v9o .v9tab+.v9tab{margin-left:4px}
-.dl.v9b .v9o .v9tab.ace{margin-left:10px;border:2px solid var(--gold,#b8860b);background:var(--cream,#fffbe9)}
-.dl.v9b .v9o .v9tab::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--bc,#999)}
+.dl.v9b .v9o .v9tab.ace{margin-left:auto;border-color:var(--gold,#b8860b);outline:1px solid var(--gold,#b8860b)}
 .dl.v9b .v9o .v9tab[data-a=c]{--bc:var(--c,#1f5fae)}.dl.v9b .v9o .v9tab[data-a=o]{--bc:var(--o,#6a3fa0)}.dl.v9b .v9o .v9tab[data-a=h]{--bc:var(--h,#c11628)}
-.dl.v9b .v9o .v9tab.ace::before{background:var(--gold,#b8860b)}
-.dl.v9b .v9o .v9tab .tl{display:block;font:700 12px/14px var(--dl-zh);white-space:nowrap}
-.dl.v9b .v9o .v9tab[data-a=c] .tl .a{color:var(--c,#1f5fae)}.dl.v9b .v9o .v9tab[data-a=o] .tl .a{color:var(--o,#6a3fa0)}.dl.v9b .v9o .v9tab[data-a=h] .tl .a{color:var(--h,#c11628)}
-.dl.v9b .v9o .v9tab .tl .a.at{color:var(--cream-ink,#5a4a10)}
-.dl.v9b .v9o .v9tab .tl .n{font:900 13px/14px var(--dl-mono);margin-left:3px;color:#111}
-.dl.v9b .v9o .v9tab .v9w{margin-top:2px;padding:0 3px}
-.dl.v9b .v9o .v9tab .rs{display:block;margin-top:2px;font:700 12px/17px var(--dl-zh);color:#fff;background:#5c5c5c;padding:0 3px;white-space:nowrap}
-.dl.v9b .v9o .v9tab.cur{border:3px solid var(--ink,#111);padding-top:3px}
-.dl.v9b .v9o .v9tab.rest{background:#ececec}
-.dl.v9b .v9o .v9tab.rest .tl{opacity:.6}
+.dl.v9b .v9o .v9tab.ace{--bc:var(--gold,#b8860b)}
+.dl.v9b .v9o .v9tab .tl{flex:none;display:flex;align-items:center;justify-content:center;height:16px;background:var(--bc,#111);color:#fff;font:700 12px/16px var(--dl-zh);white-space:nowrap}
+.dl.v9b .v9o .v9tab .tl .n{font:900 13px/16px var(--dl-mono);margin-left:3px}
+.dl.v9b .v9o .v9tabs.many .tl .n{margin-left:1px}
+.dl.v9b .v9o .v9tab .v9tc{position:relative;flex:1 1 auto;min-height:0;display:block;overflow:hidden}
+.dl.v9b .v9o .v9tab .v9tc .cv{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+.dl.v9b .v9o .v9tab .v9tc .cv.noimg{display:block;padding:3px 2px 0;font-size:12px;line-height:14px}
+.dl.v9b .v9o .v9tab .v9tc .cv.noimg>span{display:block;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}   /* 載不到封面：斜紋底寫一行專輯名 */
+.dl.v9b .v9o .v9tab .v9w,.dl.v9b .v9o .v9tab .rs{position:absolute;right:2px;bottom:2px;z-index:2;height:15px;margin:0;padding:0 1px;border:0;font:700 12px/15px var(--dl-zh);white-space:nowrap;box-shadow:0 0 0 1px #fff}
+.dl.v9b .v9o .v9tab .v9w.lose{box-shadow:0 0 0 1.5px var(--v9org)}
+.dl.v9b .v9o .v9tab .rs{color:#fff;background:#5c5c5c}
+.dl.v9b .v9o .v9tab .rs.on{color:#111;background:var(--gold,#b8860b)}
+.dl.v9b .v9o .v9tab.cur{outline:2px solid var(--ink,#111);z-index:1}   /* 粗框往外長，字與封面不挪；裡面再一圈白：深色封面也看得出來是目前這張 */
+.dl.v9b .v9o .v9tab.cur::after{content:'';position:absolute;left:0;right:0;top:0;bottom:0;border:1.5px solid #fff;z-index:1;pointer-events:none}
+.dl.v9b .v9o .v9tab.cur .v9w,.dl.v9b .v9o .v9tab.cur .rs{right:3px;bottom:3px}
+.dl.v9b .v9o .v9tab.rest .v9tc,.dl.v9b .v9o .v9tab.used .v9tc{opacity:.42;-webkit-filter:grayscale(.7);filter:grayscale(.7)}
+.dl.v9b .v9o .v9tab.used{--bc:#8a8a8a;border-color:#8a8a8a;outline:0}
 /* 聲望條預告（D6）：要掉的那一段斜紋（他的條綠＝扣他、你的條橘＝扣你）；最慘會見底＝你的條整條斜紋＋橘框＋「可能歸零」。不寫數字 */
 .dl.v9b .hp i.v9pk{left:0;width:0;z-index:2;transition:left .18s ease-out,width .18s ease-out}
 .dl.v9b .dl-e .hp i.v9pk{background:repeating-linear-gradient(135deg,var(--v9win) 0 3px,#fff 3px 6px)}

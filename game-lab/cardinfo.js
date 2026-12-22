@@ -43,7 +43,8 @@
 
   // cards.js 的卡 → 原版卡物件（SPEC-v2 §4.3）
   function toOrigCard(c) {
-    return { id: c.id, artist: c.artist || '', album: c.album || '', year: c.year || '', coverUrl: c.localCover || c.coverUrl || '',
+    return { id: c.id, artist: c.artist || '', album: c.album || '', year: c.year || '', coverUrl: c.coverUrl || c.localCover || '',   // 本機那 9 張只有 168 見方，這裡畫 200：有遠端的先用遠端，載不到退回本機（下面 onerror）
+      coverLocal: c.coverUrl && c.localCover ? c.localCover : '',
       classic: c.c | 0, obscurity: c.o | 0, accessibility: c.h | 0, ace: c.tier || null, gold: !!c.gold, previewUrl: c.previewUrl || '', previewResolved: true,
       junk: !!c.junk, pitch: c.pitch || '', _attr: c._attr || null, painted: !!c.painted,
       appleUrl: c.appleUrl || '', spotifyUrl: c.spotifyUrl || '', bandcampUrl: c.bandcampUrl || '', tune: c.tune || null };
@@ -248,9 +249,9 @@
       streamingBtnsHtml(o) +
       '<div class="ci-foot"><button class="btn pri" type="button" id="ciClose" data-tut="info-close">關閉</button></div>' +
       '</div>';
-    // 封面讀不到：換成斜紋底＋專輯名（原版 .cov.noimg）
-    var img = m.querySelector('img.cov');
-    if (img) img.addEventListener('error', function () { var d = D.createElement('div'); d.className = 'cov noimg'; d.innerHTML = '<span>' + esc(o.album) + '</span>'; if (img.parentNode) img.parentNode.replaceChild(d, img); });
+    // 封面讀不到：有本機那張先換本機，再不行才換成斜紋底＋專輯名（原版 .cov.noimg）
+    var img = m.querySelector('img.cov'), local = o.coverLocal;
+    if (img) img.addEventListener('error', function () { if (local) { img.src = local; local = ''; return; } var d = D.createElement('div'); d.className = 'cov noimg'; d.innerHTML = '<span>' + esc(o.album) + '</span>'; if (img.parentNode) img.parentNode.replaceChild(d, img); });
     // 點遮罩（面板外）關掉：只認「在遮罩上按下」的那一下。長按封面開資訊時手指還按著，放開補送的 click 會落在遮罩上——那一下不算（notes-B2 請求）
     var downOnMask = false;
     // 整個面板也一樣（H3／RV11-1）：手牌攤開時那一排在畫面最底下，正好是「關閉」那條（sticky）；疊著時介紹文還沒到，手指底下是串流鈕。

@@ -133,17 +133,18 @@
     const live = (typeof window !== 'undefined' && window.DipLabCards) ? window.DipLabCards[card.id] : null;
     return live && (live.localCover || live.coverUrl) ? live : card;
   }
+  // 本機封面（art/covers，卡池裡 9 張有）只有 168 見方，手牌 150、打開 276 都會糊（店主 12-22 截圖的《Low》）：有遠端的先用遠端，載不到才退回本機那張
+  function localSrc(card) { try { return card && card.localCover ? new URL(card.localCover, BASE).href : ''; } catch (_) { return ''; } }
   function coverSrc(card) {
     card = coverOf(card);
-    if (!card) return '';
-    if (card.localCover) { try { return new URL(card.localCover, BASE).href; } catch (_) {} }
-    return card.coverUrl || '';
+    return card ? card.coverUrl || localSrc(card) : '';
   }
+  const coverFb = card => { const c = coverOf(card); return c && c.coverUrl ? localSrc(c) : ''; };   // 遠端載不到時退回的那張（沒有本機的＝沒有，直接變成名稱卡）
   function img(card) {
     if (!card) return '<span class="cv noimg"></span>';
-    const src = coverSrc(card), cv = coverOf(card);
+    const src = coverSrc(card), f = coverFb(card);
     if (!src) return `<span class="cv noimg"><span>${esc(card.album)}</span></span>`;
-    const fb = cv.localCover && cv.coverUrl ? ` data-fb="${esc(cv.coverUrl)}"` : '';
+    const fb = f ? ` data-fb="${esc(f)}"` : '';
     return `<img class="cv" src="${esc(src)}"${fb} alt="${esc((card.artist || '') + '《' + (card.album || '') + '》')}" draggable="false" decoding="async">`;
   }
   // v9 新牌桌 D19（SPEC 1-1；D1 3-6）：打開的封面抓大張。網址照 content.js coverOf 的那幾種換：Apple 300x300bb → 600x600bb、Spotify 300（ab67616d00001e02）→ 640（ab67616d0000b273）、
@@ -663,10 +664,10 @@
       hand: $('.hand'), tiles: $('.hand .tiles'), abpop: $('.hand .pop'), tcol: $('.tcol'),
       pop: $('.dl-pop'), kost: $('.kost'), fx: $('.dl-fx'), v9s: $('.v9s'), v9o: $('.v9o'), v9z: $('.dl-p .v9z'), epk: $('.dl-e .v9pk'), ppk: $('.dl-p .v9pk'),
     };
-    // 封面載入失敗：本機 → 遠端 → 文字
+    // 封面載入失敗：遠端（打開的大圖先退回小圖）→ 本機（有的話，data-fb2）→ 文字
     root.addEventListener('error', ev => {
       const t = ev.target; if (!t || t.tagName !== 'IMG') return;
-      if (t.dataset.fb && t.src !== t.dataset.fb) { const fb = t.dataset.fb; t.removeAttribute('data-fb'); t.src = fb; return; }
+      if (t.dataset.fb && t.src !== t.dataset.fb) { const fb = t.dataset.fb, f2 = t.dataset.fb2; if (f2) { t.dataset.fb = f2; t.removeAttribute('data-fb2'); } else t.removeAttribute('data-fb'); t.src = fb; return; }
       const d = document.createElement('span'); d.className = 'cv noimg'; const s = document.createElement('span'); s.textContent = (t.alt || '').replace(/^.*《|》$/g, ''); d.appendChild(s);
       t.replaceWith(d);
     }, true);
@@ -910,7 +911,7 @@
       const one = (b, k) => {
         const up = R === k, may = M === k, faded = !up && !may && out.includes(k), sealed = !b.hid && !!seal && b.a === seal;
         const cls = 'bk' + (b.hid ? ' hid' : '') + (b.ace ? ' ace' : '') + (up ? ' up' : '') + (may ? ' may' : '') + (faded ? ' out' : '') + (sealed ? ' seal' : '');
-        const face = b.hid ? `<b class="q">${esc(U7B.backHidMark || '？')}</b>` : `${b.ace ? `<span class="at">${esc(U7B.backAce || '')}</span>` : ''}<span class="nm">${ZH[b.a] || ''}</span>${sealed ? `<span class="sw">${esc(U7B.backSeal || '')}</span>` : ''}`;
+        const face = b.hid ? `<b class="q">${esc(U7B.backHidMark || '？')}</b>` : `${b.ace ? `<span class="at">${esc(U7B.backAce || '')}</span>` : ''}<span class="nm">${ZH[b.a] || ''}</span>${sealed ? `<span class="sld">${esc(U7B.backSeal || '')}</span>` : ''}`;   // 不叫 .sw：style.css 的全域 .sw（⏸ 開關鈕）會加框
         const flag = up ? `<span class="fg up" data-a="${esc(said || b.a || '')}">${esc(U9.raise || '')}</span>` : may ? `<span class="fg may">${esc(U9.may || '')}</span>` : '';
         return `<span class="${cls}" data-k="${k}"${b.hid ? '' : ` data-a="${b.a}"`}>${flag}<span class="sq">${face}</span>${up ? bw(k, false) : may ? bw(k, true) : ''}</span>`;
       };
@@ -1161,9 +1162,14 @@
     const sealN = X => !!(X && X.op === 'seal' && X.params && X.params.n > 0 && asxUI().tmNext);
     const tmOf = X => sealN(X) ? asxUI().tmNext : ((apxUI().timing || {})[X.timing] || '');
     function apexState(X, v) { return X.live === 'on' && !(sealN(X) && v && !v.eSealNext) ? 'live' : X.used ? 'used' : X.can ? 'can' : 'idle'; }
+    // 王牌格下緣那行小字：發動中＝時機（這手／整場；封色生效那手＝「這手」）、用掉了＝「用過」、其他＝沒有（手牌那格與打開時底下那排都用這個）
+    function apexLab(X, v) {
+      const U = apxUI(), st = apexState(X, v), tm = tmOf(X);
+      return st === 'live' ? (sealN(X) && v.eSeal ? (U.timing || {}).hand || tm : tm) : st === 'used' ? U.used || '' : '';
+    }
     function apexTileHTML(v, c) {
       const X = v.apex, U = apxUI(), st = apexState(X, v), tm = tmOf(X);   // 封色生效那手的小字＝「這手」
-      const lab = st === 'live' ? `<span class="apxs on">${esc(sealN(X) && v.eSeal ? (U.timing || {}).hand || tm : tm)}</span>` : st === 'used' ? `<span class="apxs">${esc(U.used || '')}</span>` : '';
+      const lt = apexLab(X, v), lab = lt ? `<span class="apxs${st === 'live' ? ' on' : ''}">${esc(lt)}</span>` : '';
       const et = encTagHTML(v), ea = et ? '・' + encTagText(v.enc) : '';   // 第 I 波翻面：封面下緣的籤（能力那行「這手／整場／用過」往上挪一格）
       const lv = X.lv > 1 ? fillT(asxUI().lv || 'Lv{n}', { n: X.lv }) : '';   // v6 第 3 段王牌養成：右上角標（Lv2 起；view.apex.lv）
       return `<div class="tile ace apx ${st}${X.live === 'hold' ? ' hold' : ''}${S.apxOpen ? ' apxon' : ''}${encCls(v)}${et ? ' etag' : ''}" data-tut="hand-ace" data-card="${esc(c.id)}" data-i="ace" data-apex="${st}">`
@@ -1544,7 +1550,8 @@
     //   盤面上蓋一層 .v9o（位置與大小由 sizeBoardV9 給：--v9ot、--v9B、--v9colw、--v9tabh、--v9tg）：
     //     左：大封面（.v9cv；D19 的大圖 bigSrc，沒到先用小圖、到了換上）。左上屬性標（目前選的屬性與星數）、右上唱片籤＋留給「本」的一格、下緣專輯名與藝人・年份、右下「i」（看得到 28、可點 44）
     //     右欄（.v9col）：「或改出」＋兩顆白底小鈕（另外兩個屬性；點了只換屬性、不出牌）、黑色大鈕「出這張」（全畫面唯一會出牌的；屬性標＝目前選的）
-    //     底下一排頁籤（.v9tabs）：手牌每張一格（上緣屬性色、「冷門 5」、對他舉的那張的詞；目前這張粗框），王牌金框在最右多隔 6；屬性字前面留「本」的位置（.v9h，D17）
+    //     底下一排小封面（.v9tabs；店主 12-22：「下面變成封面很小張，也保留最高屬性」）：手牌每張一格＝上緣一條屬性色寫「冷門 5」、下面那張的封面、對他舉的那張的詞縮成右下角的小籤；
+    //       目前這張粗框，王牌金框寫「王牌」、在最右多隔 6；屬性字前面留「本」的位置（.v9h，D17）。詞留著：差 2 星剋不動，光看屬性看不出來
     //   動作：再點大封面或目前這張的頁籤、點盤面空白＝收起來；點別的頁籤＝直接換（120 ms 淡入）；長按大封面／頁籤＝唱片資訊；王牌（輔助牌）頁籤＝能力框
     //   聲望條預告（D6）：engine v9Peek（畫面不自己算）。他的條＝綠色斜紋到 e.to；你的條＝橘色斜紋到 p.to；zero＝整條斜紋＋橘框＋「可能歸零」。不寫數字
     //   休息中的牌（v7 REST）：點了看得到大封面，大鈕灰的寫「休息 n」、按了沒反應；王牌（當唱片丟）沒有「或改出」
@@ -1557,8 +1564,8 @@
       if (!c) return '<span class="cv noimg"></span>';
       const small = coverSrc(c), src = bigSrc(c);
       if (!src) return `<span class="cv noimg"><span>${esc(c.album)}</span></span>`;
-      const cv = coverOf(c), fb = src !== small ? small : cv.localCover && cv.coverUrl ? cv.coverUrl : '';
-      return `<img class="cv" src="${esc(src)}"${fb ? ` data-fb="${esc(fb)}"` : ''} alt="${esc(title(c))}" draggable="false" decoding="async">`;
+      const lf = coverFb(c), fb = src !== small ? small : lf, f2 = src !== small ? lf : '';
+      return `<img class="cv" src="${esc(src)}"${fb ? ` data-fb="${esc(fb)}"` : ''}${f2 ? ` data-fb2="${esc(f2)}"` : ''} alt="${esc(title(c))}" draggable="false" decoding="async">`;
     }
     function v9CoverHTML(v, sel, c) {
       const ace = sel.i === 'ace', a = sel.attr, n = v9Star(sel.i, c, a), tg = ace ? '' : tagSpan(tagK(c.id));
@@ -1582,17 +1589,31 @@
         + `<span class="gw">${esc(go)}</span><span class="v9ab" data-a="${a}" aria-hidden="true"><b class="a">${ZH[a]}</b><b class="n">${n}</b></span></button>`;
     }
     function v9TabsHTML(v, sel) {
+      const cover = c => `<span class="v9tc" aria-hidden="true">${img(c)}</span>`;
       return handIds(v).map(i => {
         const c = cardOf(v, i); if (!c) return '';
         const ace = i === 'ace', cur = sel.i === i, rn = v9Rest(i);
-        if (ace && (v.apex || !aceLive(v))) return `<button type="button" class="v9tab ace apx" data-i="ace" data-tut="v9-tab-ace" aria-label="${esc(T('aceSlot') + '：' + title(c))}"><span class="tl"><b class="a">${esc(T('aceSlot'))}</b></span></button>`;
-        const a = cur ? sel.attr : ace ? aceAx(v) : topAttr9(c), n = v9Star(i, c, a);   // 王牌頁籤只寫「王牌」（屬性與星數在打開之後的大鈕上；頁籤 44 高放不下三行）
+        if (ace && (v.apex || !aceLive(v))) {   // 輔助牌：封面＋「王牌」；發動中寫「這手」、用掉了變淡寫「用過」（跟手牌那格一樣）
+          const st = v.apex ? apexState(v.apex, v) : 'used', u = v.apex ? apexLab(v.apex, v) : '';
+          return `<button type="button" class="v9tab ace apx ${st}" data-i="ace" data-k="${esc(c.id)}" data-tut="v9-tab-ace" aria-label="${esc(T('aceSlot') + '：' + title(c) + (u ? '，' + u : ''))}"><span class="tl"><b class="a">${esc(T('aceSlot'))}</b></span>${cover(c)}${u ? `<b class="rs${st === 'live' ? ' on' : ''}">${esc(u)}</b>` : ''}</button>`;
+        }
+        const a = cur ? sel.attr : ace ? aceAx(v) : topAttr9(c), n = v9Star(i, c, a);   // 當唱片丟的王牌只寫「王牌」（屬性與星數在打開之後的大鈕上）
         const w = rn ? null : cur ? v9WordNow('raise') : ace ? (v.aceWord && v.aceWord.raise) || null : tutAttr(c) && Array.isArray(v.words) && v.words[i] ? E.v9Word(duel, { i, attr: a }, 'raise') : (Array.isArray(v.words) && v.words[i] && v.words[i].raise) || null;
         const right = rn ? `<b class="rs">${esc(UR.restTag || '')} ${rn}</b>` : w && W9(w) ? `<b class="v9w ${w}" data-w="${w}">${esc(W9(w))}</b>` : '';
         const lab = (ace ? T('aceSlot') + '：' : '') + title(c) + '，' + ZH[a] + ' ' + n + ' 星' + (rn ? '，' + fillT(UR.rest || '', { n: rn }) : '') + v9WordsAria(w && !rn ? { raise: w } : null);
-        return `<button type="button" class="v9tab${cur ? ' cur' : ''}${ace ? ' ace' : ''}${rn ? ' rest' : ''}" data-i="${i}" data-a="${a}" data-tut="v9-tab-${i}"${cur ? ' aria-current="true"' : ''} aria-label="${esc(lab)}">`
-          + `<span class="tl"><i class="v9h" hidden></i>${ace ? `<b class="a at">${esc(T('aceSlot'))}</b>` : `<b class="a">${ZH[a]}</b><b class="n">${n}</b>`}</span>${right}</button>`;
+        return `<button type="button" class="v9tab${cur ? ' cur' : ''}${ace ? ' ace' : ''}${rn ? ' rest' : ''}" data-i="${i}" data-a="${a}" data-k="${esc(c.id)}" data-tut="v9-tab-${i}"${cur ? ' aria-current="true"' : ''} aria-label="${esc(lab)}">`
+          + `<span class="tl"><i class="v9h" hidden></i>${ace ? `<b class="a at">${esc(T('aceSlot'))}</b>` : `<b class="a">${ZH[a]}</b><b class="n">${n}</b>`}</span>${cover(c)}${right}</button>`;
       }).join('');
+    }
+    // 一排幾格、縫一共多寬（.v9tab 的寬由 CSS 用這兩個算；每格最寬＝高＋4，牌少的時候不拉成長條，王牌照樣在最右）。old＝上一次那排：同一張的封面沿用舊的那個圖（換屬性、換一張時不閃）
+    function v9TabsFill(el, v, sel, old) {
+      const ids = handIds(v).filter(i => cardOf(v, i)), n = ids.length, had = new Map();
+      (old || el).querySelectorAll('.v9tab').forEach(t => { const x = t.querySelector('.v9tc'); if (x) had.set(t.dataset.i + '|' + t.dataset.k, x); });
+      el.style.setProperty('--n', String(Math.max(1, n)));
+      el.classList.toggle('many', n > 6);   // 手牌 6、7 張：一格剩 38–48 寬，屬性字與星數靠近一點
+      el.style.setProperty('--gp', (V9_TABGAP * Math.max(0, n - 1) + (n > 1 && ids[n - 1] === 'ace' ? V9_ACETAB : 0)) + 'px');
+      el.innerHTML = v9TabsHTML(v, sel);
+      el.querySelectorAll('.v9tab').forEach(t => { const x = had.get(t.dataset.i + '|' + t.dataset.k); if (x) t.querySelector('.v9tc').replaceWith(x); });
     }
     // 大圖晚到（D19）：預抓好了就把打開那張的小圖換成大圖（同一張還開著才換）
     function v9BigLater(c) {
@@ -1619,30 +1640,40 @@
       poolStop();
       const v = S.v, sel = S.sel, c = cardOf(v, sel.i), pk = v9PeekNow();
       // 從疊著打開：先量那張在手牌裡的位置（還沒收起來），大封面從那裡長到定位（180 ms；?fast=1、減少動態＝直接到位）
-      const from = !was ? rectOf(els.tiles.querySelector(`.tile[data-i="${sel.i}"] .cv`)) : null;
-      const prevId = els.v9o.dataset.id || '';
+      //   從底下那排換一張：從那張小封面長到定位，原本那張墊在底下（.v9pv），長滿才拿掉——中間不露白
+      const prevId = els.v9o.dataset.id || '', turn = was && !!prevId && prevId !== c.id + '|' + sel.i;
+      const from = rectOf(!was ? els.tiles.querySelector(`.tile[data-i="${sel.i}"] .cv`) : turn ? els.v9o.querySelector(`.v9tab[data-i="${sel.i}"] .v9tc`) : null);
       root.classList.add('v9open');
       if (prevId !== c.id + '|' + sel.i) {
-        els.v9o.innerHTML = `<div class="v9cw">${v9CoverHTML(v, sel, c)}</div><div class="v9col" role="group">${v9ColHTML(v, sel, c, pk)}</div><div class="v9tabs" role="group">${v9TabsHTML(v, sel)}</div>`;
+        const oldTabs = els.v9o.querySelector('.v9tabs'), oldCv = turn && from && !rm() && !FAST ? els.v9o.querySelector('.v9cv .cv') : null;
+        els.v9o.innerHTML = `<div class="v9cw">${v9CoverHTML(v, sel, c)}</div><div class="v9col" role="group">${v9ColHTML(v, sel, c, pk)}</div><div class="v9tabs" role="group"></div>`;
+        v9TabsFill(els.v9o.querySelector('.v9tabs'), v, sel, oldTabs);
+        if (oldCv) { const pv = document.createElement('div'); pv.className = 'v9pv'; pv.setAttribute('aria-hidden', 'true'); pv.appendChild(oldCv); els.v9o.prepend(pv); }
         els.v9o.dataset.id = c.id + '|' + sel.i;
         v9BigLater(c);
       } else {   // 同一張換屬性（或改出）：大封面不重畫（圖不閃），只換屬性標、右欄、頁籤
         const ab = els.v9o.querySelector('.v9cv .v9ab.big'), n = v9Star(sel.i, c, sel.attr);
         if (ab) { ab.dataset.a = sel.attr; ab.querySelector('.a').textContent = ZH[sel.attr]; ab.querySelector('.n').textContent = String(n); }
         els.v9o.querySelector('.v9col').innerHTML = v9ColHTML(v, sel, c, pk);
-        els.v9o.querySelector('.v9tabs').innerHTML = v9TabsHTML(v, sel);
+        v9TabsFill(els.v9o.querySelector('.v9tabs'), v, sel);
       }
       els.v9o.hidden = false;
       renderV9Backs();
       renderV9Peek(pk);
-      const cw = els.v9o.querySelector('.v9cw');
+      const cw = els.v9o.querySelector('.v9cw'), pv = els.v9o.querySelector('.v9pv');
       if (!cw || rm() || FAST) return;
       if (from) {
         const to = cw.getBoundingClientRect();
-        if (to.width) A(cw, [{ transform: `translate(${Math.round(from.left - to.left)}px,${Math.round(from.top - to.top)}px) scale(${(from.width / to.width).toFixed(3)})` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        const an = to.width ? A(cw, [{ transform: `translate(${Math.round(from.left - to.left)}px,${Math.round(from.bottom - from.width - to.top)}px) scale(${(from.width / to.width).toFixed(3)})` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.7,.3,1)' }) : null;   // 小封面那一格比較扁：下緣對齊
+        if (turn) {   // 長大的那 180 毫秒不擋手指：很快連點底下兩張，第二下要點得到那張小封面
+          cw.style.pointerEvents = 'none';
+          const off = () => { cw.style.pointerEvents = ''; if (pv) pv.remove(); };
+          if (an) an.finished.then(off, off); else off();
+          return;
+        }
         A(els.v9o.querySelector('.v9col'), [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
         A(els.v9o.querySelector('.v9tabs'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' });
-      } else if (prevId && prevId !== c.id + '|' + sel.i) A(cw, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' });
+      } else if (turn) A(cw, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' });
     }
     // 聲望條預告（D6；J-ux 5-4 歸零預告）：斜紋那一段＝要掉的那段（揭曉時「要掉的那一段先變斜紋再消失」是同一個樣子）
     function renderV9Peek(pk) {
@@ -1968,11 +1999,11 @@
     //   縫＝剩下的高平分（第 1 手四條、第 2 手起五條：上一手小列的高從縫裡出，手牌第 1 手到第 6 手一樣大）。放不下：先縮手牌封面、再縮封套（縫最少 4）
     const V9SZ = { short: [80, 48, 126, 64, 28], compact: [96, 54, 144, 64, 30], base: [100, 60, 150, 72, 32], roomy: [128, 68, 176, 80, 36] };
     const V9_LIFT = 16, V9_FLAG = 12, V9_STRIP = 30, V9_AG = 12, V9_AGMIN = 8, V9_HL = 6, V9_SGAP = 22, V9_SGMIN = 12, V9_GAPV = 24, V9_BANDX = 32;
-    // 打開一張牌（J-ux 5-3「打開一張牌」；D1 3-1、3-2）：[封套寬, 封套色塊高, 底下那條詞高, 大封面目標邊長, 頁籤列高, 舉的那張推高]。封套那一排＝小旗 12＋推高＋色塊＋詞（100／84／108／94；
-    //   375×548 推高 6：你那一列實際 36 高〔J-ux 估 29〕，推高少 2 才排得進 228）。
-    //   大封面＝目標、右欄至少 64＋縫 8、上下放得下（四條縫每條至少 2）三者取小；縫＝剩下的高平分四條（他那一列｜封套｜大封面｜頁籤｜你那一列）
-    const V9OP = { short: [64, 44, 22, 228, 44, 6], compact: [72, 50, 24, 264, 44, 8], base: [76, 54, 26, 276, 44, 8], roomy: [84, 60, 28, 320, 48, 8] };
-    const V9_COLMIN = 64, V9_COLGAP = 8, V9_OGAP = 2, V9_TABGAP = 4, V9_ACETAB = 6, V9_ACEGO = 8;
+    // 打開一張牌（J-ux 5-3「打開一張牌」；D1 3-1、3-2）：[封套寬, 封套色塊高, 底下那條詞高, 大封面目標邊長, 頁籤列高, 舉的那張推高]。封套那一排＝小旗 12＋推高＋色塊＋詞（390／375／430／360＝90／78／104／92；375×548 推高只有 6）。
+    //   大封面＝目標、右欄至少 64＋縫 8、上下放得下（四條縫每條至少 2）三者取小；縫＝剩下的高平分四條（他那一列｜封套｜大封面｜小封面那排｜你那一列）
+    //   店主 12-22：底下那排從 44 高的字換成小封面（52–66 高）——多出來的高從封套色塊（少 2 到 8）與縫（留 2）出，大封面照舊
+    const V9OP = { short: [64, 38, 22, 228, 52, 6], compact: [72, 48, 24, 264, 56, 8], base: [76, 46, 24, 276, 58, 8], roomy: [84, 56, 28, 320, 66, 8] };
+    const V9_COLMIN = 64, V9_COLGAP = 8, V9_OGAP = 2, V9_TABFLEX = 8, V9_TABGAP = 4, V9_ACETAB = 6, V9_ACEGO = 8;
     // 揭曉（J-ux 5-5 預算表）：[牌桌封面目標, 封面下那行字高（3–4 px 縫＋行高）, 結果框最低, 手牌縮到多高]（375×548 手牌只剩一排淡淡的小封面）
     const V9RV = { short: [150, 20, 104, 44], compact: [163, 23, 104, 92], base: [176, 23, 104, 96], roomy: [196, 23, 85, 108] };
     function sizeBoardV9() {
@@ -2009,10 +2040,11 @@
         else {
           const slCap = Math.floor((W - 2 * TX - 2 * V9_SGMIN) / 3), d1 = Math.max(0, Math.min(extra, slCap - sl));
           sl += d1; RH += d1; extra -= d1;
-          const d2 = Math.min(extra, V9_BANDX); band += d2; extra -= d2;
+          const d2 = Math.min(extra, V9_BANDX); band += d2; extra -= d2; room -= d1 + d2;
           const e1 = Math.floor(extra / gaps); g = gMax + e1; tp = tpC + e1 + (extra - e1 * gaps);
         }
       }
+      band += Math.max(0, room - tp - (gaps - 1) * g);   // 分不完的那幾 px 給泡泡帶：第 1 手與之後每一手，你那一列都在同一個位置（打開一張時大封面才不會忽大忽小）
       const handH = F + V9_HL;
       const tableH = tp + (lp ? lp + g : 0) + RH + g + band;
       els.table.style.height = tableH + 'px';
@@ -2039,9 +2071,11 @@
       root.style.setProperty('--v9rvb', (gr + RC + rlab + gr) + 'px'); root.style.setProperty('--v9rvch', CH + 'px');
       root.style.setProperty('--v9rhs', (Math.round(HSr / handH * 1000) / 1000) + '');
       // 打開一張牌的版面（.dl.v9open；renderV9Open）：他那一列下緣到你那一列上緣之間，照 V9OP 排；疊著的手牌高與牌桌高不動（打開＝上面蓋一層，你那一列不跳）
-      const [ow, ob, owh, oB, otab, olift] = V9OP[k], rho = V9_FLAG + olift + ob + owh;
+      //   上下不夠時先縮底下那排小封面（最多 V9_TABFLEX），再不夠才縮大封面
+      const [ow, ob, owh, oB, otab0, olift] = V9OP[k], rho = V9_FLAG + olift + ob + owh;
       const rr = root.getBoundingClientRect(), pTop = nm ? Math.floor(nm.getBoundingClientRect().top - rr.top) : total - pRow, avail = pTop - eH;
-      const B = Math.max(120, Math.min(oB, hw - V9_COLMIN - V9_COLGAP, avail - rho - otab - 4 * V9_OGAP));
+      const oBw = Math.min(oB, hw - V9_COLMIN - V9_COLGAP), otab = Math.max(otab0 - V9_TABFLEX, Math.min(otab0, avail - rho - oBw - 4 * V9_OGAP));
+      const B = Math.max(120, Math.min(oBw, avail - rho - otab - 4 * V9_OGAP));
       const og = Math.max(V9_OGAP, Math.floor((avail - rho - B - otab) / 4));
       root.style.setProperty('--v9og', og + 'px'); root.style.setProperty('--v9rho', rho + 'px');
       root.style.setProperty('--v9bw', ow + 'px'); root.style.setProperty('--v9bb', ob + 'px'); root.style.setProperty('--v9bwh', owh + 'px');
