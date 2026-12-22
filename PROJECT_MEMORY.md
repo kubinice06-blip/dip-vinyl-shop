@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-22｜dip-vinyl-shop｜主類別更正 211 張＋補空白 2 張，全池 22,302 張都有子類別
+
+- **店主 12-22**：看過 `batch-progress/main-genre-fix-20261222/LIST.md` 後說「改吧做吧」。
+- **做法**：seed 第 6 欄改 213 列（前後值在同資料夾 `applied.json`）：首欄換成正確主類型；原本放錯的主類型若仍說得通才降為副標（如 Earth, Wind & Fire 靈魂＋爵士），否則拿掉。空白 2 張：國蛋《GDNA》→ 嘻哈、Murcof / Philippe Petit《First Chapter》→ 電子。
+- **跟清單不同的兩張**（動手時覆核發現原提案不對）：Will Ackerman《In Search of the Turtle's Navel》是木吉他獨奏，留在民謠；Liz Story《Solid Colors》是鋼琴獨奏，改古典（新古典）不是電子。
+- **防覆蓋**：新增 `seed-genre-overrides.json`，`build-seed-genres.mjs` 併進 `ALBUM_GENRE_FIX`，重跑 `--force` 不會被標籤蓋回。
+- **重建**：`genre-tree.json`、`card-subgenres.json`（覆蓋 100%）、`draw-covers/`。
+- **遊戲未動**：213 張裡 59 張在遊戲卡池，`cards.js`／`cards-pool.js`／`bins.js` 仍是舊曲風（如 Earth, Wind & Fire 還在 JAZZ 箱）。⚠ 下次重烘會因箱子規則（POOL-BIN-RULE）擋下，要先替這些卡換箱。
+- **驗證**：主類型與子類別路徑不符 0、其他卡的子類別變動 0；頻率光譜、類型挑片 Playwright 正常無錯誤；遊戲 `check-content` 與 5 支單元測試通過（`engine.test.mjs` 很長，提交時只跑到前 36 組、都通過；它不讀這次改的檔）。
+
 ### 2026-12-22｜dip-vinyl-shop｜沒有子類別的 1,526 張逐張補落位（覆蓋 93.1% → 99.5%），日本爵士 23 → 837（v77）
 
 - **店主 12-22**：問「那 7% 有什麼」後說「好 做」。

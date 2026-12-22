@@ -80,6 +80,8 @@ const ALBUM_GENRE_FIX = {
   "Urfalı Babi|Disko Kebap": ["world","electronic"],
   "Cool Knights|Bana Mulenga": ["soul","rock"],
 };
+// 整批的專輯級覆寫放資料檔（2026-12-22 主類別更正 213 張）；同一張兩邊都有時以資料檔為準
+Object.assign(ALBUM_GENRE_FIX, JSON.parse(fs.readFileSync(new URL('../seed-genre-overrides.json', import.meta.url), 'utf8')));
 function applySoulFix(artist, genres, album) {
   if (album !== undefined && ALBUM_GENRE_FIX[artist + '|' + album]) return ALBUM_GENRE_FIX[artist + '|' + album].slice();
   if (!SOUL_FIX.has(artist) || !Array.isArray(genres)) return genres;
