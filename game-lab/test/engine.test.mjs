@@ -11555,7 +11555,7 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
     ok(EN.favHit(r, KS, jazz1) && !EN.favHit(r, KS, rock1) && !EN.favHit(r, KS, apex1) && !EN.favHit(r, KS, aceH) && !EN.favHit(r, KS, 'nope') && !EN.favHit(r, KS, null), 'favHit：本命箱的唱片才是；別箱、頂點卡、王牌、查不到的都不是');
     ok(IX.by.jazz.every(id => EN.favHit(r, KS, id)) && Object.keys(IX.of).every(id => !CARDS[id].tier && !Object.values(KS.aces).includes(id)) && Object.keys(CARDS).filter(id => CARDS[id].tier).every(id => EN.favBinOf(KS, id) === null), 'favIndex：頂點卡與王牌不屬於任何箱');
     ok(BINS13.every(b => (IX.by[b] || []).length >= 40 && BINS[b].all.every(id => IX.of[id] === b) && BINS[b].pool.every(id => IX.of[id] === b)), '13 箱：每一箱的進貨來源（pool／all）都是那一箱的本命唱片');
-    eq(BINS13.map(b => IX.by[b].length), [1008, 267, 1005, 680, 360, 369, 46, 285, 255, 282, 159, 105, 105], '13 箱各幾張（T2 2-2 的表）');
+    eq(BINS13.map(b => IX.by[b].length), [986, 267, 1007, 679, 367, 369, 46, 286, 259, 282, 159, 105, 109], '13 箱各幾張（T2 2-2 的表；12-22 主類別更正後重算）');
     // 這一趟照開局拍的快照：之後改存檔、改 content 都不影響
     { const K2 = withTal(t => { t.nodes.keep.n = 4; t.rules.keep = false; }), w = cl(r);
       EN.shelve(w, K2); eq(w.shop.bins.jazz.length, 5, '進行中的那一趟：content 之後改了數字／關了那一格，這一趟照開局的快照（多擺 2 張）');

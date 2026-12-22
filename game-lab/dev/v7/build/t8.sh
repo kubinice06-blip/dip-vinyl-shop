@@ -6,6 +6,9 @@
 #   $BASE/t8base.json）再跑，輸出要跟基準逐位元相同。換回去的只有這兩塊；卡池、箱子、客人、數字都是現在的。
 #   （說明另見 dev/v7/build/NOTES.md 最後一節「T8 現在在比什麼」。）
 #
+# 2026-12-22 起卡片檔也固定（POOL）：主站主類別更正讓遊戲卡池換了 59 張曲風、50 張箱子（b2aa808b8），是內容改動、不是規則改動。
+#   現在的 game-lab 複製一份到 $OUT/now，cards.js／cards-pool.js／cards-media.json／bins.js 換回更正前那一份再跑（T8_POOL=now＝不換；T8_POOL=<commit>＝換別的一份）。
+#
 # 用法（在 repo 任何地方都可以跑）：
 #   bash game-lab/dev/v7/build/t8.sh            # 會讀的＋新手、n=60（每一棒結束前必跑；約 20 秒）
 #   T8_N=200 bash game-lab/dev/v7/build/t8.sh   # 換 n（基準沒有就當場重跑一份）
@@ -34,6 +37,7 @@ REF="${T8_REF:-6ea4269af1f4ada9528ed22e7f36da972a1145c6}"   # 開工時的 origi
 N="${T8_N:-60}"
 DIR="${T8_DIR:-${TMPDIR:-/tmp}/dip-v7-t8}"
 ARGS=(--n "$N" --mode runs --flows smart --policies thoughtful,novice)
+POOL="${T8_POOL:-453ec1a021a8d654d8c1fa01a436c80572a5dab2}"   # 卡池更正前的最後一筆（見檔頭）
 declare -A PIN=(
   [60]=53bc66ecedd098f459e6c00e9f4175804baf7a9395e139b1dbab0cdd4730a52c
   [200]=04ce7244318eb56a9fb9ffbe43708075b5582d3485a0ee4c8efcf2cb86520fcf
@@ -80,9 +84,19 @@ if [ ! -s "$TB" ]; then
     || { echo "T8：抽不出基準的 C.gifts／C.tutorial（$BASE/game-lab/content.js）"; exit 2; }
 fi
 
+# 現在的 game-lab＋更正前的卡片檔（見檔頭「卡片檔也固定」）
+NOW="$LAB"
+if [ "$POOL" != now ]; then
+  NOW="$OUT/now/game-lab"
+  mkdir -p "$NOW" && cp "$LAB"/*.js "$LAB"/*.mjs "$LAB"/*.json "$NOW/" || { echo "T8：複製不了現在的 game-lab 到 $NOW"; exit 2; }
+  for f in cards.js cards-pool.js cards-media.json bins.js; do
+    git -C "$REPO" show "$POOL:game-lab/$f" > "$NOW/$f" || { echo "T8：這個 repo 找不到 $POOL 的 $f（先 git fetch origin claude/v7-fun）"; exit 2; }
+  done
+fi
+
 WJ="$OUT/off-n$N.json"
 # v9 起 C.v9 有規則開著（sim 的 report 會多 v9 這個鍵）：比照 --v8 off，也要給 --v9 off（dev/v9/SPEC.md 總則 5）
-node "$LAB/sim.mjs" "${ARGS[@]}" --v7 off --v8 off --v9 off --t8base "$TB" --json "$WJ" > "$OUT/off-n$N.txt" 2>&1
+node "$NOW/sim.mjs" "${ARGS[@]}" --v7 off --v8 off --v9 off --t8base "$TB" --json "$WJ" > "$OUT/off-n$N.txt" 2>&1
 [ -s "$WJ" ] || { echo "T8 沒過：現在的 sim（--v7 off）沒有寫出 JSON"; tail -5 "$OUT/off-n$N.txt"; exit 1; }
 
 if cmp -s "$BJ" "$WJ"; then

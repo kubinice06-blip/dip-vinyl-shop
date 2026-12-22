@@ -33,6 +33,9 @@
 #   預覽分支合天賦時把底座的 (c)（--v9 all 要跟基準一樣）拿掉、這裡的 (c) 是對決線改寫過的那一版，合進對決線時留這一版（照 content 跑＝對決＋天賦的規則都開著、板子空的）。
 #   之後如果有哪條線動了 v9 以外的內容（卡池、客人、老闆送的牌、教學課表），--v9 off 也會跟基準不一樣，那是內容改動不是規則改動：
 #   照 t8.sh 的做法（sim 的 --t8base 把那幾塊換回基準那一份）另外處理，不要改這裡的比法。
+#   2026-12-22 起 (a)(b) 的卡片檔固定（POOL）：主站主類別更正讓遊戲卡池換了 59 張曲風、50 張箱子（b2aa808b8），是內容改動。
+#   所以 (a)(b)＝現在的 game-lab 複製一份到 $OUT/now，cards.js／cards-pool.js／cards-media.json／bins.js 換回更正前那一份再跑；(c) 用現在的卡池。
+#   T9_POOL=now＝不換回去（看現在的卡池跟基準差多少，一定不一樣）；T9_POOL=<commit>＝換別的一份。
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAB="$(cd "$HERE/../../.." && pwd)"          # game-lab
@@ -42,6 +45,7 @@ N="${T9_N:-60}"
 DIR="${T9_DIR:-${TMPDIR:-/tmp}/dip-v9-t9}"
 ARGS=(--n "$N" --mode runs --flows smart --policies thoughtful,novice)
 OFF78=(--v7 off --v8 off)
+POOL="${T9_POOL:-453ec1a021a8d654d8c1fa01a436c80572a5dab2}"   # 卡池更正前的最後一筆（見檔頭）
 declare -A PIN=(
   [a60]=9de5954ad51d31918043d293d7e7cb4b0588c03a047952f0550e3b01bcb3db4c
   [b60]=fa9be76721eda57a6c2918a7e26bf31db2851dbaa26dcb21b672e316c9468a98
@@ -68,12 +72,22 @@ if [ ! -f "$BASE/game-lab/sim.mjs" ]; then
   [ -f "$BASE/game-lab/sim.mjs" ] || { echo "T9：基準的 game-lab 放不進 $BASE（裡面有以前解到一半的；刪掉 $BASE 重跑）"; exit 2; }
 fi
 
+# 現在的 game-lab＋更正前的卡片檔（見檔頭「卡片檔固定」）
+NOW="$LAB"
+if [ "$POOL" != now ]; then
+  NOW="$OUT/now/game-lab"
+  mkdir -p "$NOW" && cp "$LAB"/*.js "$LAB"/*.mjs "$LAB"/*.json "$NOW/" || { echo "T9：複製不了現在的 game-lab 到 $NOW"; exit 2; }
+  for f in cards.js cards-pool.js cards-media.json bins.js; do
+    git -C "$REPO" show "$POOL:game-lab/$f" > "$NOW/$f" || { echo "T9：這個 repo 找不到 $POOL 的 $f（先 git fetch origin claude/v7-fun）"; exit 2; }
+  done
+fi
+
 # 要跑的 sim：名字｜sim.mjs｜輸出 JSON｜多加的旗標…（基準已經有 JSON 的不重跑；現在的工作區每次都重跑）。全部先寫進 $OUT；基準的那兩份跑完再搬進 $BASE
 JOBS=()
 [ -s "$BASE/base-a-n$N.json" ] || JOBS+=("base-a|$BASE/game-lab/sim.mjs|$OUT/base-a-n$N.json|")
 [ -s "$BASE/base-b-n$N.json" ] || JOBS+=("base-b|$BASE/game-lab/sim.mjs|$OUT/base-b-n$N.json|${OFF78[*]}")
-JOBS+=("now-a|$LAB/sim.mjs|$OUT/a-off-n$N.json|--v9 off")
-JOBS+=("now-b|$LAB/sim.mjs|$OUT/b-off-n$N.json|${OFF78[*]} --v9 off")
+JOBS+=("now-a|$NOW/sim.mjs|$OUT/a-off-n$N.json|--v9 off")
+JOBS+=("now-b|$NOW/sim.mjs|$OUT/b-off-n$N.json|${OFF78[*]} --v9 off")
 JOBS+=("now-c|$LAB/sim.mjs|$OUT/c-on-n$N.json|")                   # 對決線：照 content（v9 開著；見檔頭 (c)）
 run_one() {
   local name sim json extra
