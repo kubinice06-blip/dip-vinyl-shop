@@ -57,6 +57,11 @@
   const cfgCache = {};            // profile → 線上設定
   let coversCache = null;
 
+  // 閃卡一律用小圖（dip-cover.js；頁面沒載就照原網址）。原本 60 張原尺寸封面，光預載就 30 MB 上下，
+  // 閃一張只有 45–250 毫秒、畫面上最多 200px 寬，300px 的圖就夠；一輪最多閃 20 張出頭，留 24 張。
+  const small = u => (global.DipCover ? global.DipCover.thumb(u, 300) : u);
+  const warm = list => { list.forEach(u => { const im = new Image(); im.src = u; }); return list; };
+
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const rndf = (a, b) => a + Math.random() * (b - a);
 
@@ -73,8 +78,8 @@
     if (coversCache) return coversCache;
     let list = null;
     if (hooks.fetchCovers) { try { list = await hooks.fetchCovers(); } catch (e) {} }
-    coversCache = (list && list.length >= 12) ? list : FALLBACK_COVERS;
-    coversCache.forEach(u => { const im = new Image(); im.src = u; });
+    if (!list || list.length < 12) list = FALLBACK_COVERS;
+    coversCache = warm(list.slice().sort(() => Math.random() - 0.5).slice(0, 24).map(small));
     return coversCache;
   }
 
@@ -190,8 +195,8 @@
     // 不等 Firestore：先用「已快取線上設定或內建預設」＋「已快取封面池或內建樣本」立刻開跑，
     // 資料晚到熱插拔（cfg 就地合併，閃卡迴圈每拍讀最新值；封面池整組換掉）。
     const cfg = { ...defaultsFor(profile), ...(cfgCache[profile] || {}) };
-    const own = Array.isArray(o.covers) && o.covers.length >= 4 ? o.covers : null;
-    let order = (own || coversCache || FALLBACK_COVERS).slice().sort(() => Math.random() - 0.5);
+    const own = Array.isArray(o.covers) && o.covers.length >= 4 ? o.covers.map(small) : null;
+    let order = (own || coversCache || FALLBACK_COVERS.map(small)).slice().sort(() => Math.random() - 0.5);
     loadConfig(profile).then(c => { Object.assign(cfg, c); applyVisuals(); }).catch(() => {});
     if (!own) loadCovers().then(list => { if (list && list.length >= 4) order = list.slice().sort(() => Math.random() - 0.5); }).catch(() => {});
     if (soundAllowed(cfg) && ac().resume) ac().resume();
@@ -351,7 +356,7 @@
     configure(h) { hooks = { ...hooks, ...(h || {}) }; },
     preload(profile) { loadConfig(profile || 'front').catch(() => {}); loadCovers().catch(() => {}); },
     // 預載一組封面（選到分類時先暖好，閃卡才不會閃到空白）
-    preloadCovers(list) { (Array.isArray(list) ? list : []).forEach(u => { const im = new Image(); im.src = u; }); },
+    preloadCovers(list) { warm((Array.isArray(list) ? list : []).map(small)); },
     invalidate() { Object.keys(cfgCache).forEach(k => delete cfgCache[k]); },
     start, finishHandoff, cancel: cancelHandoff,
   };

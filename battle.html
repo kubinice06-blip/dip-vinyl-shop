@@ -576,7 +576,8 @@
 
 <script src="card-preview-status.js?v=1"></script>
 <script src="dip-player.js?v=57"></script>
-<script src="dip-draw-anim.js?v=5"></script>
+<script src="dip-cover.js?v=1"></script>
+<script src="dip-draw-anim.js?v=6"></script>
 <script src="dip-character.js?v=2"></script>
 <script>
   // 序章捏的角色跟著來：名牌換成像素小人＋名字＋耳朵（沒角色就維持「你 · 黑膠玩家」）
@@ -1077,7 +1078,8 @@ async function getMyCollection(){
   if(!currentUser) return [];
   try {
     const snap=await getDocs(collection(db,'collections',currentUser.uid,'cards'));
-    return snap.docs.map(d=>d.data());
+    // 封面只收乾淨的網址；盜版盤的封面是站內畫的 data:image，已整段編碼，照留
+    return snap.docs.map(d=>{ const x=d.data(), u=x.coverUrl; x.coverUrl=/^data:image\/[^\s"<>\\]*$/.test(u||'')?u:DipCover.safe(u); return x; });
   } catch(e){ return []; }
 }
 // 卡池牌（含對手牌）沒存封面 → 先讀全站卡牌目錄、再向 Spotify 取，抓到就存回目錄（跨牌/跨局快取）
@@ -1093,10 +1095,10 @@ async function ensureCover(card){
   const id = cardIdOf(card.artist, card.album);
   if(id in coverCache){ card.coverUrl = coverCache[id]; if(!coverCache[id] && !card.ace) dropFromPool(card.album); return card.coverUrl; }
   // 先讀全站卡牌目錄（平常抽卡會把封面存這裡）→ 命中就不打 Spotify
-  try { const s = await getDoc(doc(db,'card_catalog',id)); const cu = s.exists() && s.data().coverUrl; if(cu){ coverCache[id]=cu; card.coverUrl=cu; return cu; } } catch(e){}
+  try { const s = await getDoc(doc(db,'card_catalog',id)); const cu = s.exists() && DipCover.safe(s.data().coverUrl); if(cu){ coverCache[id]=cu; card.coverUrl=cu; return cu; } } catch(e){}
   try {
     const res = await fetch(`${WORKER_URL}/spotify-search?artist=${encodeURIComponent(card.artist)}&album=${encodeURIComponent(card.album)}`);
-    const url = res.ok ? ((await res.json()).imageUrl || '') : '';
+    const url = res.ok ? DipCover.safe((await res.json()).imageUrl) : '';
     coverCache[id] = url; card.coverUrl = url;
     if(url) saveCoverToCatalog(id, card, url);          // 抓到 → 存下來
     else if(!card.ace) dropFromPool(card.album);         // 抓不到 → 從卡池移除（王牌不在 POOL）
@@ -1769,7 +1771,7 @@ DipDrawAnim.configure({
   },
   fetchCovers: async () => {
     const snap = await getDocs(query(collection(db, 'card_catalog'), limit(60)));
-    const arr = []; snap.forEach(d => { const x = d.data(); if (x.coverUrl) arr.push(x.coverUrl); });
+    const arr = []; snap.forEach(d => { const u = DipCover.safe(d.data().coverUrl); if (u) arr.push(u); });
     return arr;
   },
 });

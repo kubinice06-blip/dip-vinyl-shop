@@ -4452,15 +4452,15 @@ ${discogs ? '- Discogs：' + discogs : ''}
     list.textContent = '載入中…';
     try {
       const snap = await getDocs(collection(db, 'users'));
-      const users = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      const users = snap.docs.map(d => ({ ...d.data(), id: d.id }))
         .sort((a, b) => (b.createdAt || b.lastSeenAt || 0) - (a.createdAt || a.lastSeenAt || 0));
       if (stat) stat.textContent = `共 ${users.length} 位會員`;
       if (!users.length) { list.textContent = '還沒有會員登入過。'; return; }
       list.innerHTML = users.map(u => {
-        const name = (u.displayName || '（未命名）').replace(/</g, '&lt;');
-        const email = (u.email || '—').replace(/</g, '&lt;');
+        const name = esc(String(u.displayName || '（未命名）'));
+        const email = esc(String(u.email || '—'));
         const avatar = u.photoURL
-          ? `<img src="${u.photoURL.replace(/"/g, '&quot;')}" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;">`
+          ? `<img src="${esc(String(u.photoURL))}" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;">`
           : `<div style="width:36px;height:36px;border-radius:50%;background:var(--line);flex-shrink:0;"></div>`;
         return `<div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);margin-bottom:6px;">
           ${avatar}
@@ -4471,7 +4471,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
           <div style="text-align:right;font-size:10px;color:var(--gray);line-height:1.7;flex-shrink:0;">
             <div>註冊 ${fmtDate(u.createdAt)}</div>
             <div>最近 ${fmtDate(u.lastSeenAt)}</div>
-            <button class="btn-member-cards" data-uid="${u.id}" style="margin-top:4px;background:none;border:1px solid var(--line);color:var(--black);font-family:var(--mono);font-size:10px;padding:3px 8px;cursor:pointer;">唱片櫃</button>
+            <button class="btn-member-cards" data-uid="${esc(u.id)}" style="margin-top:4px;background:none;border:1px solid var(--line);color:var(--black);font-family:var(--mono);font-size:10px;padding:3px 8px;cursor:pointer;">唱片櫃</button>
             <div style="margin-top:4px;display:flex;gap:4px;justify-content:flex-end;align-items:center;">
               <select class="sd-tier" style="font-family:var(--mono);font-size:10px;padding:2px;border:1px solid var(--line);">
                 <option value="random3">三選一隨機</option>
@@ -4479,7 +4479,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
                 <option value="pearl">流亡</option>
                 <option value="hall">殿堂</option>
               </select>
-              <button class="btn-grant-draw" data-uid="${u.id}" style="background:none;border:1px solid var(--line);color:var(--black);font-family:var(--mono);font-size:10px;padding:3px 8px;cursor:pointer;">🎴 贈送抽卡</button>
+              <button class="btn-grant-draw" data-uid="${esc(u.id)}" style="background:none;border:1px solid var(--line);color:var(--black);font-family:var(--mono);font-size:10px;padding:3px 8px;cursor:pointer;">🎴 贈送抽卡</button>
             </div>
           </div>
         </div>`;

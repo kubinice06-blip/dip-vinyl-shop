@@ -573,7 +573,7 @@
       window.__rogueSignIn = () => signInWithPopup(auth, provider);
       window.__getMyCollection = async () => {
         const u = auth.currentUser; if(!u) return [];
-        try { const snap = await getDocs(collection(db,'collections',u.uid,'cards')); return snap.docs.map(d=>({cardId:d.id,...d.data()})); }
+        try { const snap = await getDocs(collection(db,'collections',u.uid,'cards')); return snap.docs.map(d=>{ const x={cardId:d.id,...d.data()}, u=x.coverUrl||''; x.coverUrl=/^(?:https:|data:image)\/[^\s"<>\\]*$/.test(u)?u:''; return x; }); }
         catch(e){ return []; }
       };
       const mapGenreIds=['jazz','rock','electronic','soul','hiphop','folk','classical','world','pop','blues'];
@@ -657,10 +657,11 @@
       };
       window.__getCover = async (artist, album) => {
         const id = (artist+'|'+album).toLowerCase().replace(/\//g,'-').trim();
-        try { const s=await getDoc(doc(db,'card_catalog',id)); const cu=s.exists()&&s.data().coverUrl; if(cu) return cu; } catch(e){}
+        const clean = u => (typeof u==='string' && /^https:\/\/[^\s"'<>\\`]+$/.test(u)) ? u : '';   // 只收乾淨的 https 網址（同 dip-cover.js 的 safe）
+        try { const s=await getDoc(doc(db,'card_catalog',id)); const cu=s.exists()&&clean(s.data().coverUrl); if(cu) return cu; } catch(e){}
         try {
           const res=await fetch(WORKER_URL+'/spotify-search?artist='+encodeURIComponent(artist)+'&album='+encodeURIComponent(album));
-          const url=res.ok?((await res.json()).imageUrl||''):'';
+          const url=res.ok?clean((await res.json()).imageUrl):'';
           if(url){ try{ setDoc(doc(db,'card_catalog',id),{cardId:id,artist,album,coverUrl:url,updatedAt:Date.now()},{merge:true}).catch(()=>{}); }catch(e){} }
           return url;
         } catch(e){ return ''; }
@@ -1998,7 +1999,9 @@ function shopState(after){
 function ownerHTML(size){ return `<div class="owner">${pixArtHTML(SPR.owner, size||56)}老闆</div>`; }
 function shopShellHTML(inner, head){
   return topbarHTML() + `
-    <div class="row" style="margin:2px 0 6px"><button class="btn" onclick="location.href='pvp.html'">← 回品味生死鬥</button></div>
+    <div class="row" style="margin:2px 0 6px">${META&&META.profile
+      ?`<button class="btn" onclick="location.href='pvp.html'">← 回品味生死鬥</button>`
+      :`<button class="btn" onclick="location.href='/'">← 回首頁</button>`}</div>
     <h1>無止盡品味試煉 <span class="pill">beta</span></h1>
     <div class="shop"><div class="shop-head">🏪 巷子裡的唱片行 <span class="pill">${head||'序章'}</span></div>${inner}</div>`;
 }

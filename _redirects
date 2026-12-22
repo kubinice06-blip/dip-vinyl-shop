@@ -1,0 +1,17 @@
+# Cloudflare Pages 轉址（部署時隨 dist/ 一起上傳才會生效；寫在這裡的一律優先於同名檔案）。
+# 有了 404.html 之後，以前靠「找不到就給首頁」撐著的分頁網址要在這裡明寫，不然會變成 404。
+
+# 分頁網址：內容就是首頁，由 index.html 讀路徑決定開哪一頁
+/home          /   200
+/records       /   200
+/used          /   200
+/new           /   200
+/archive       /   200
+/collection    /   200
+/history       /   200
+/album-search  /   200
+
+# 收掉的舊功能：聽歌猜人（Akinator）已停用，帶去選片頁
+/guess         /#find   301
+/akinator      /#find   301
+/akinator/     /#find   301

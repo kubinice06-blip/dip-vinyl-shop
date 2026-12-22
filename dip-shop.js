@@ -9,8 +9,11 @@
  * 「同一張」的判定：
  *   1. 卡池鍵相同（正規化規則＝scripts/sync-shop-inventory.mjs）；
  *   2. 專輯名相同且售價相同——線上寫樂團全名、門市寫主奏者，藝人欄常對不上
- *      （The Oscar Peterson Trio／Oscar Peterson、浜田金吾／濱田金吾）。
- * 兩條都不成立就當兩張，不硬猜。
+ *      （The Oscar Peterson Trio／Oscar Peterson、浜田金吾／濱田金吾）；
+ *   3. 兩邊連專輯名都寫得不一樣的，列在 SAME 對照表（逐張人工核對過）。
+ * 三條都不成立就當兩張，不硬猜。
+ *
+ * 搜尋比對（words／hit）也放這裡：首頁、唱片行、搜尋專輯共用同一套，免得同一個字在這頁找得到、那頁找不到。
  */
 (function (global) {
   'use strict';
@@ -21,6 +24,23 @@
   const FORMAT_RE = /\s*[（(]?\s*(\d+\s*LP|LP|EP|\d+\s*[x×]\s*LP)\s*[)）]?\s*$/i;
   const stripFormat = name => String(name || '').replace(FORMAT_RE, '').trim() || String(name || '');
   const formatOf = name => { const m = String(name || '').match(FORMAT_RE); return m ? m[1].replace(/\s+/g, '').toUpperCase() : ''; };
+
+  // 線上商品 id → 門市清單 id。規則對不上、但售價與品相都相同，確定是同一張（2026-12-23 逐張核對）
+  const SAME = {
+    KlffXe0CaYnnTcVdr1yV: '3ee0ad0255ff818f924dd849be3239b1',   // 線上「Cross」＝門市《Crossings》
+    c3RbFDElZUE55XJdXMXE: '3ee0ad0255ff8150aae7d1fff94122fd',   // 三上寛 1972 零狐徒現場，兩邊片名寫法不同
+  };
+
+  // 日文新字體 → 台灣正體（2026-10-23 店主：打「久石讓」只搜到 Piano Stories，卡池的吉卜力原聲帶全寫「久石譲」）。
+  // 「の」也折成「之」，讓「風之谷」對得上「風の谷のナウシカ」。只用在搜尋比對，不影響顯示。
+  const JP_TW = '譲讓沢澤広廣竜龍斉齊辺邊浜濱桜櫻恵惠栄榮来來気氣楽樂図圖国國黒黑売賣読讀歩步戦戰鉄鐵薬藥蔵藏駅驛円圓声聲学學絵繪伝傳転轉対對単單関關険險験驗剣劍応應帰歸写寫実實権權歓歡観觀発發様樣横橫縄繩麺麵鶏雞亜亞悪惡圧壓囲圍隠隱営營駆驅区區経經継繼軽輕県縣検檢姫姬涙淚戸戶争爭静靜謡謠揺搖遥遙渋澀拝拜緑綠録錄蛍螢猫貓雑雜数數稲稻総總聴聽帯帶弾彈団團断斷虫蟲灯燈当當徳德独獨乗乘脳腦拡擴覚覺巻卷旧舊挙舉暁曉恋戀芸藝撃擊号號済濟斎齋参參残殘糸絲歯齒児兒寿壽従從獣獸処處将將焼燒証證条條状狀嬢孃触觸尽盡酔醉穂穗随隨瀬瀨銭錢双雙荘莊捜搜巣巢装裝騒騷増增臓臟属屬続續体體滝瀧択擇担擔遅遲昼晝点點悩惱髪髮抜拔晩晚蛮蠻払拂仏佛変變宝寶豊豐没沒万萬満滿黙默訳譯誉譽頼賴乱亂覧覽両兩猟獵塁壘励勵礼禮霊靈齢齡炉爐労勞楼樓湾灣亀龜戻戾歳歲説說鋭銳悦悅脱脫税稅彦彥勲勳浅淺会會薫薰寛寬顕顯絶絕奥奧殻殼恒恆聡聰黄黃仮假壊壞顔顏戯戲郷鄉渓溪鉱礦姉姊辞辭舎舍闘鬥廃廢弥彌縁緣温溫画畫懐懷陥陷専專挿插庁廳盗盜歴歷産產呉吳収收潜潛眞真の之';
+  const JP_TW_MAP = new Map();
+  { const chars = [...JP_TW]; for (let i = 0; i + 1 < chars.length; i += 2) JP_TW_MAP.set(chars[i], chars[i + 1]); }
+  const foldKanji = s => String(s || '').replace(/[\u3040-\u30ff\u3400-\u9fff]/g, ch => JP_TW_MAP.get(ch) || ch);
+  const plain = s => norm(foldKanji(String(s || '').normalize('NFKC')));
+  // 關鍵字照空白拆開，每個字都要找得到：「coltrane crescent」「爵士 1972」都有結果
+  const words = q => String(q || '').normalize('NFKC').split(/[\s\u3000]+/).map(plain).filter(Boolean);
+  const hit = (hay, ws) => ws.every(w => hay.includes(w));
 
   const GENRE_ZH = {
     Jazz: '爵士', Soul: '靈魂', 'R&B': '節奏藍調', 'Hip-Hop': '嘻哈', Rock: '搖滾', Folk: '民謠',
@@ -62,7 +82,7 @@
     const pending = x.pending || {};
 
     const recs = [];
-    const byKey = new Map(), byAlbum = new Map();
+    const byKey = new Map(), byAlbum = new Map(), byId = new Map();
     for (const it of (inventory || [])) {
       if (it.status !== 'in_stock' && it.status !== 'pending_card') continue;
       const def = descById.get(it.id) || (it.cardKey ? descByKey.get(it.cardKey) : null);
@@ -79,13 +99,14 @@
         genres: cleanGenres((it.genres && it.genres.length) ? it.genres : m.genres),
         price: Number(it.priceNT) > 0 ? Number(it.priceNT) : null,
         condition: it.condition || '', pressingYear: it.pressingYear || null, pressing: '', edition: '', obi: false,
-        inStore: true, online: null, photos: [], cover: m.cover || '',
+        inStore: true, online: null, photos: [], cover: m.cover || (row && row[9]) || '',
         text: String((edit && edit.text) || (def && def.text) || '').trim(), textFrom: 'shop',
         rarity: rarityOf(row, axes), axes, inPool: !!row,
         added: dateOf(it.firstSeen),
       };
       recs.push(rec);
       byKey.set(key, rec);
+      byId.set(it.id, rec);
       for (const name of [album, it.listedTitle]) {
         const n = norm(stripFormat(name)); if (!n) continue;
         if (!byAlbum.has(n)) byAlbum.set(n, []);
@@ -97,7 +118,7 @@
       const name = stripFormat(p.name);
       const price = priceOf(p);
       const key = keyOf(p.artist, name);
-      let rec = byKey.get(key);
+      let rec = byId.get(SAME[p.id]) || byKey.get(key);
       if (!rec) rec = (byAlbum.get(norm(name)) || []).find(r => !r.online && price && r.price === price) || null;
       if (rec && rec.online) rec = null;      // 同一鍵上了兩筆（兩張不同品相）→ 各自一張
       if (!rec) {
@@ -146,13 +167,15 @@
     for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
     return a;
   }
+  // 搜尋時一張唱片能被哪些字找到：藝人、專輯（兩邊寫法都算）、曲風中英文、年份
+  const hayOf = r => [r.artist, r.album, r.online && r.online.artist, r.online && r.online.name, ...r.genres, ...r.genres.map(genreZh), r.year].map(plain).join('|');
   // f：{ q, genre, onlineOnly, sort }；recs 傳進來時已洗過牌，random 就沿用那個順序
   function filter(recs, f) {
     const o = f || {};
-    const q = norm(o.q);
+    const ws = words(o.q);
     const out = recs.filter(r => (!o.genre || r.genres.includes(o.genre))
       && (!o.onlineOnly || !!r.online)
-      && (!q || norm(r.artist).includes(q) || norm(r.album).includes(q) || norm(r.online && r.online.name).includes(q) || norm(r.online && r.online.artist).includes(q)));
+      && (!ws.length || hit(hayOf(r), ws)));
     const cmp = SORTS[o.sort];
     return cmp ? out.sort(cmp) : out;
   }
@@ -178,6 +201,6 @@
 
   const money = n => (n ? 'NT$ ' + Number(n).toLocaleString('en-US') : '');
 
-  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, shuffle, indexByKey, similar, money, SORTS };
+  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, shuffle, indexByKey, similar, money, SORTS, foldKanji, plain, words, hit };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.DipShop;
 })(typeof window !== 'undefined' ? window : globalThis);
