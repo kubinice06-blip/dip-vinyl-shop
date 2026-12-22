@@ -2014,6 +2014,26 @@ document.getElementById('lobbyRulesBtn').addEventListener('click', openRules);
 document.getElementById('rulesClose').addEventListener('click', closeRules);
 document.getElementById('rulesClose2').addEventListener('click', closeRules);
 rulesModal.addEventListener('click', e=>{ if(e.target===rulesModal) closeRules(); });
+// 手機的上一頁：先關開著的視窗，再從對戰退回大廳，在大廳才離開這一頁。
+// 對戰中、視窗開著各算一步；看畫面決定該有幾步，開關它們的地方都不用另外處理
+{
+  const shown=id=>document.getElementById(id).classList.contains('show');
+  const isWin=()=>shown('rulesModal')||shown('recModal');
+  const want=()=>(shown('lobby')?0:1)+(isWin()?1:0), have=()=>history.state?.step||0;
+  let own=false;                                  // 自己退的那一次，不要再當成客人按的
+  const sync=()=>{
+    if(own) return;                               // 還沒退完，等退完再對一次
+    if(want()<have()){ own=true; history.go(want()-have()); return; }
+    for(let i=have()+1;i<=want();i++) history.pushState({step:i},'');
+  };
+  addEventListener('popstate',()=>{
+    if(own){ own=false; sync(); return; }
+    if(want()>have()&&isWin()){ closeRules(); closeRec(); }
+    if(want()>have()) showLobby();
+    if(want()<have()) sync();
+  });
+  for(const id of ['rulesModal','recModal','lobby']) new MutationObserver(sync).observe(document.getElementById(id),{attributes:true,attributeFilter:['class']});
+}
 // 出牌紀錄 / 點檯面卡看資訊
 const recModal=document.getElementById('recModal');
 let recShowsCardInfo=false, _cardInfoCard=null;

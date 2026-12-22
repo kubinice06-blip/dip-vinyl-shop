@@ -192,6 +192,8 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 #recGrid:empty, #recGrid > .state-msg { min-height: 100svh; }
 #homeShelf:empty { min-height: 216px; }
 .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, calc(50% - 7px)), 1fr)); gap: 20px 14px; padding: 16px var(--pad) 8px; }
+.rec-note { max-width: 1248px; margin: 0 auto; padding: 0 var(--pad) 12px; font-size: .875rem; }
+.rec-note .linklike { padding: 10px 0; }
 .rec-foot { padding: 16px var(--pad) 0; font-size: .8125rem; color: var(--gray); }
 @media (max-width: 899px) { .ways-slim small { display: none; } }
 /* 平板直放、手機橫放：封面在左、文字在右 */
@@ -368,7 +370,7 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .site-foot a, .foot-chat { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--black); font: inherit; text-decoration: none; cursor: pointer; }
 .foot-info a, .foot-chat { text-decoration: underline; text-underline-offset: 4px; }
 @media (hover: hover) { .foot-links a:hover { text-decoration: underline; text-underline-offset: 4px; } }
-html.app-mode .site-foot { display: none; }
+html.app-mode .foot-links { display: none; }      /* 從手機主畫面打開的：只留 Instagram 與線上客服 */
 
 /* ── 搜尋專輯 ── */
 .rec-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -454,7 +456,11 @@ body.game-page .game-topbar, .quiz-topbar {
 .quiz-result { padding: 20px; }
 .quiz-result .gt-back-top { margin: -8px 0 4px; }
 .quiz-result-label { font-size: .75rem; color: var(--gray); margin-bottom: 16px; }
-.quiz-result-cover { width: min(100%, max(220px, calc(100svh - 430px))); aspect-ratio: 1; object-fit: cover; display: block; margin: 0 auto 20px; border: 1px solid var(--line); cursor: pointer; }
+.quiz-result-cover-link { position: relative; display: block; width: min(100%, max(220px, calc(100svh - 430px))); aspect-ratio: 1; margin: 0 auto 20px; }
+.quiz-result-cover { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--line); cursor: pointer; }
+/* 封面還沒到（或載不到）時看得到底下這張印了名字的黑卡，跟翻牌時同一種長相；封面從翻牌那裡飛過來的那半秒先不露出來 */
+.quiz-result-cover-link .rc-blank { flex-direction: column; gap: 6px; background: #111; color: #fff; }
+.quiz-result-cover[style*="hidden"] + .rc-blank { visibility: hidden; }
 /* 抽卡結果頁的藝人／專輯／等級置中（介紹內文仍靠左，長段落置中不好讀） */
 .quiz-result-artist { font-size: .9375rem; color: var(--gray); margin-bottom: 4px; text-align: center; }
 .quiz-result-album { font-size: 1.25rem; font-weight: 700; line-height: 1.5; margin-bottom: 4px; text-align: center; }
@@ -503,7 +509,6 @@ a.shop-result-line { text-decoration: underline; text-underline-offset: 4px; }
 .quiz-share-btn { width: 100%; min-height: 48px; background: var(--black); color: #fff; border: none; font-family: var(--mono); font-size: .9375rem; font-weight: 700; padding: 12px; cursor: pointer; margin-bottom: 12px; transition: opacity 0.15s; }
 /* 頻率光譜結果頁「帶去店裡對決」（v5 第六項第一期）：連到 game-lab/?card=，樣式沿用分享鈕（a 要自己撐成整條） */
 .quiz-bring-btn { display: block; box-sizing: border-box; text-align: center; text-decoration: none; }
-.quiz-result-cover-link { display: block; }
 .quiz-stock-row { margin: 24px 0; }
 .quiz-stock-row .shelf-near { --pad: 20px; }
 
@@ -540,7 +545,7 @@ a.shop-result-line { text-decoration: underline; text-underline-offset: 4px; }
    視覺上等同 battle.html 那種獨立頁。登入與自動試聽開關不是藏掉，
    是被搬進遊戲自己的頂欄（setActiveTab → moveGameChrome），免得玩到一半沒得登入。 */
 /* 客服泡泡在遊戲畫面同樣是雜訊，但它的 iframe 是隨機 id、沒有 title，
-   CSS 選擇器抓不到（上面 app-mode 那組其實也沒作用），只能走 Tawk_API → applyTawkVisibility() */
+   CSS 選擇器抓不到，只能走 Tawk_API → applyTawkVisibility() */
 
 /* 收進唱片櫃按鈕 */
 .quiz-collect-btn { display: block; width: 100%; min-height: 48px; margin: 0 0 10px; padding: 13px; background: #111; color: #fff; border: none; font-family: var(--mono); font-size: .9375rem; cursor: pointer; transition: opacity 0.15s; }
@@ -641,14 +646,14 @@ a.shop-result-line { text-decoration: underline; text-underline-offset: 4px; }
    z-index 要比卡片詳情（400）高：從結果頁點開時可能疊在它上面。 */
 .aintro-overlay { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 24px 16px; }
 .aintro-overlay.open { display: flex; }
-.aintro-box { background: #fff; width: 100%; max-width: 480px; max-height: 80vh; overflow-y: auto; padding: 26px 22px 24px; position: relative; text-align: center; }
+.aintro-box { background: #fff; width: 100%; max-width: 480px; max-height: min(80vh, 100%); display: flex; flex-direction: column; padding: 26px 22px 24px; position: relative; text-align: center; }
 .aintro-close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; background: none; border: none; font-size: 1.125rem; cursor: pointer; line-height: 1; }
 .aintro-label { font-size: .75rem; color: var(--gray); margin-bottom: 14px; }
 .aintro-artist { font-size: .875rem; color: var(--gray); }
 .aintro-album { font-size: 1.125rem; font-weight: 700; line-height: 1.5; margin-bottom: 4px; }
 .aintro-year { font-size: .875rem; color: var(--gray); }
 .aintro-year:empty { display: none; }
-.aintro-desc { font-size: .9375rem; line-height: 2; text-align: left; padding: 14px; border: 1px solid var(--line); margin-top: 14px; }
+.aintro-desc { font-size: .9375rem; line-height: 2; text-align: left; padding: 14px; border: 1px solid var(--line); margin-top: 14px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }      /* 字多時只捲這一塊，關閉鈕不會捲不見 */
 /* 試聽鈕的外層（類型挑片沿用原本的置中與上下留白） */
 [data-gp-action="preview"] { position: relative; }
 [data-gp-action="preview"]::after { content: ''; position: absolute; inset: -6px; }      /* 圖示大小不變，可按的範圍補到 46 */
