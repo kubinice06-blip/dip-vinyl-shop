@@ -1957,7 +1957,7 @@
       return '<div class="slot' + cls + (c ? ' filled' : '') + '" data-slot="' + key + '"' + (c ? ' data-info="1" data-cid="' + esc(id) + '" role="button" aria-label="' + esc(c.artist + '《' + c.album + '》') + '"' : '') + '>' +
         (c ? '<img alt="" draggable="false" src="' + esc(coverSrc(c)) + '" onerror="DipCoverErr(this)">' : '') + '</div>';
     };
-    var h = '<span class="lab">包包</span>' + slot(s.ace, ' ace', 'ace') + '<span class="sep"></span>';
+    var h = '<span class="lab">背包</span>' + slot(s.ace, ' ace', 'ace') + '<span class="sep"></span>';
     var seeds = (save.run && save.run.seeds) || [];
     // 包包不限張數（店主 11-16）：這一條最多排 8 格；超過 8 張排前 7 張，第 8 格寫「+N」（其餘幾張；整個包包在來客的包包面板看）
     var more = s.bag.length > 8 ? s.bag.length - 7 : 0, nSlot = more ? 7 : Math.max(7, Math.min(8, s.bag.length));
@@ -3411,7 +3411,7 @@
   function effectsText(effects) {
     var out = [];
     (effects || []).forEach(function (f) {
-      if (f.gainCard) out.push('《' + ((card(f.gainCard) || {}).album || '') + '》進包包');
+      if (f.gainCard) out.push('《' + ((card(f.gainCard) || {}).album || '') + '》進背包');
       if (f.loseCard) out.push('《' + ((card(f.loseCard) || {}).album || '') + '》拿出來了');
       if (f.gainRelic) out.push('拿到「' + ((relicOf(f.gainRelic) || {}).name || '') + '」');
       if (f.loseRelic) out.push('「' + ((relicOf(f.loseRelic) || {}).name || '') + '」放回去了');
@@ -3426,7 +3426,7 @@
     fx.forEach(function (f) { if (f.tagCard && fx.some(function (g) { return g.gainCard === f.tagCard; })) tg = f; });
     var s = tg ? V8U('tagGot') : '', t = s ? v8InfoTag(tg.tagCard, { from: 'reward', plain: true }) : null, c = tg && card(tg.tagCard);
     if (!t || !t.line || !c) return { tx: tx, tag: false };
-    var plain = '《' + (c.album || '') + '》進包包', got = fill(s, { album: c.album || '', line: t.line });
+    var plain = '《' + (c.album || '') + '》進背包', got = fill(s, { album: c.album || '', line: t.line });
     return { tx: tx.indexOf(plain) >= 0 ? tx.replace(plain, function () { return got; }) : tx, tag: true };
   }
   // 上線後記（SPEC-C §15；save.wcLog）：計數 +1（ground 點地上東西、lootRows、leave 今天不逛了、sessions 攤位場數、resumeInStall 攤位中回來續玩）
@@ -4711,7 +4711,7 @@
           return dlg.aside(dropBeats).then(function () {
             // D §2：撿起面板沒有任何敘述標題，只有封面、藝人《專輯》、兩顆鈕（「不用了」底下：沒收的也算認識，審查 #5）
             return cardPanel(c, { title: null, isNew: true, buttons: [
-              { label: '收進包包', sub: bagText(save.run.bag.length), value: 'take', pri: true },
+              { label: '收進背包', sub: bagText(save.run.bag.length), value: 'take', pri: true },
               { label: '不用了', sub: SU('stakeSkipSub'), value: 'skip' }] });
           }).then(function (v) {
             shelfAdd(c.id);
@@ -4843,7 +4843,7 @@
       var bagLine = bagText(rr.bag.length);           // 包包不限張數（店主 11-16）：只寫張數
       // 有唱片又有配件：配件放進底下那條、跟「都不要」並排，矮螢幕也不用捲才看得到（RT-3）
       var footRelic = cards.length && relics.length;
-      var html = '<div class="hd"><h3>' + (cards.length ? '他丟過的唱片：挑一張收進包包' : '他沒有能收的唱片') + '</h3><span class="sub">' + esc(bagLine) + '</span></div>' +
+      var html = '<div class="hd"><h3>' + (cards.length ? '他丟過的唱片：挑一張收進背包' : '他沒有能收的唱片') + '</h3><span class="sub">' + esc(bagLine) + '</span></div>' +
         (cards.length ? '<div class="lb-rgrid' + (cards.length > 4 ? ' rows2' : '') + '">' + cards.map(function (c) { var k7 = v7r(save.run, 'a3') && E.v7Card ? E.v7Card(C, save.run, c.id) : null; return tileHTML(c, { pick: '收這張', isNew: isNewOnShelf(c.id), starCard: k7 && k7.kept ? k7 : undefined, v7: !!k7 }); }).join('') + '</div>' +
           '<p class="note">' + esc(SU('rewardNote')) + '</p>' : '') +      // 沒收的只算「認識」，不是「我的收藏」（審查 #5）
         (relics.length && !footRelic ? '<div class="lb-h3">挑一件發燒配件</div><div class="lb-opts">' + relicButtonsHTML(relics, 'data-r') + '</div>' : '') +
@@ -4994,8 +4994,8 @@
   function moneyHTML(n) { var X = econ(); if (X && typeof X.moneyHTML === 'function') try { return X.moneyHTML(n); } catch (e) { console.error(e); } return fill((C.shopUi && C.shopUi.money) || '${n}', { n: E.moneyText(n | 0) }); }
   // 包包張數（店主 11-16 包包不限張數：只寫張數，不寫上限）：「包包 9 張」（C.shopUi.bag）；包包條那顆數字粗體
   function SHU(k, o) { return fill((C.shopUi && C.shopUi[k]) || '', o); }
-  function bagText(n) { return fill((C.shopUi && C.shopUi.bag) || '包包 {n} 張', { n: n }); }
-  function bagBtnHTML(n) { var t = (C.shopUi && C.shopUi.bag) || '包包 {n} 張', k = t.indexOf('{n}'); return k < 0 ? esc(fill(t, { n: n })) : esc(t.slice(0, k)) + '<b>' + n + '</b>' + esc(t.slice(k + 3)); }
+  function bagText(n) { return fill((C.shopUi && C.shopUi.bag) || '背包 {n} 張', { n: n }); }
+  function bagBtnHTML(n) { var t = (C.shopUi && C.shopUi.bag) || '背包 {n} 張', k = t.indexOf('{n}'); return k < 0 ? esc(fill(t, { n: n })) : esc(t.slice(0, k)) + '<b>' + n + '</b>' + esc(t.slice(k + 3)); }
   // 人已經在店裡、看得到：走過去（不瞬移）；不在店裡（藏著、在門外）才直接擺上去
   function settle(id, spot, spr) {
     var at = stg('pos', id), sp = stg('spot', spot);
@@ -6856,7 +6856,7 @@
     var note = shop ? '<p class="sub bgnote">' + esc(SHU('bagNote')) + '</p>' : '';
     var html = '<div class="hd"><h3>' + esc(bagText(r.bag.length)) + '</h3>' + (shop ? '<span class="bgmoney">' + moneyHTML(r.money) + '</span>' : '') +
       '<button type="button" class="x" data-a="close" aria-label="關閉">✕</button></div>' +
-      '<p class="sub">點封面看唱片資訊。王牌另外放，不佔包包。</p>' + note + '<div class="lb-pick">' + tiles + '</div>';
+      '<p class="sub">點封面看唱片資訊。王牌另外放，不佔背包。</p>' + note + '<div class="lb-pick">' + tiles + '</div>';
     var s = floatSheet(html, 'bag tall' + (luOn(r) || wrOn(r) ? ' lu' : ''));
     // 第 I 波 I-2：新拿到的那張「換上場」→ 換掉哪一張？（換完重畫來客畫面的上場列）
     s.addEventListener('click', function (e) {
@@ -6885,7 +6885,7 @@
         var x = relicOf(id);
         return '<div class="lb-relic static"><span class="pix">' + relicIcon(id, 30) + g2Dot(id) + '</span><span class="tx"><span class="nm">' + esc(x.name) + '</span><span class="ds">' + esc(x.desc) + '</span>' +
           g2More(id).map(function (t) { return '<span class="g2t">' + esc(t) + '</span>'; }).join('') + '</span></div>';   // v6 第 4 段 gear2：灰字、唱片架進度
-      }).join('') : '<p class="sub">還沒有。序章收尾、打贏菁英或藏家，或兩位客人之間到櫃檯買。</p>') + '</div>';
+      }).join('') : '<p class="sub">還沒有。序章收尾、打贏達人或藏家，或兩位客人之間到櫃檯買。</p>') + '</div>';
     floatSheet(html, 'relics');
   }
 

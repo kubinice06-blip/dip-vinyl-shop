@@ -1528,10 +1528,10 @@ async function run() {
         };
         const n8 = await pad(8);
         const a = await winTake();
-        const okA = n8 === 8 && a.pre.bag === 8 && a.pre.sub === '包包 8 張' && !!a.pre.pick && !a.dropSheet && a.scr === 'night' && a.post.bag.length === 9 && a.post.bag.includes(a.pre.pick) && a.post.line === '包包9張';
+        const okA = n8 === 8 && a.pre.bag === 8 && a.pre.sub === '背包 8 張' && !!a.pre.pick && !a.dropSheet && a.scr === 'night' && a.post.bag.length === 9 && a.post.bag.includes(a.pre.pick) && a.post.line === '背包9張';
         const n20 = await pad(20);
         const b = await winTake();
-        const okB = n20 === 20 && b.pre.sub === '包包 20 張' && !!b.pre.pick && !b.dropSheet && b.scr === 'night' && b.post.bag.length === 21 && b.post.bag.includes(b.pre.pick) && b.post.line === '包包21張';
+        const okB = n20 === 20 && b.pre.sub === '背包 20 張' && !!b.pre.pick && !b.dropSheet && b.scr === 'night' && b.post.bag.length === 21 && b.post.bag.includes(b.pre.pick) && b.post.line === '背包21張';
         record(56, size, okA && okB, `包包 ${n8}：小字「${a.pre.sub}」→ 收《${a.pre.pick}》→ 拿出來面板 ${a.dropSheet}、${a.scr}、包包 ${a.post.bag.length}（有那張 ${a.post.bag.includes(a.pre.pick)}）、包包條「${a.post.line}」；` +
           `包包 ${n20}：小字「${b.pre.sub}」→ 收《${b.pre.pick}》→ 拿出來面板 ${b.dropSheet}、${b.scr}、包包 ${b.post.bag.length}、包包條「${b.post.line}」`);
       } catch (e) { record(56, size, false, 'error ' + e.message); }

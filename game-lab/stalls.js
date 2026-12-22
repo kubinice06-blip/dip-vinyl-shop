@@ -301,7 +301,7 @@
     return '<p class="note st-lx' + (n > 0 ? '' : ' full') + '">' + esc(n > 0 ? fill(U2.gigRoom, { per: per, n: n }) : U2.gigFull) + '</p>';
   }
   var GAIN_ATTR = { 'data-take': 1, 'data-buy': 1, 'data-bagtake': 1, 'data-dpick': 1 };
-  function ownedLabel() { return (C().shopUi && C().shopUi.owned) || '包包裡有了'; }
+  function ownedLabel() { return (C().shopUi && C().shopUi.owned) || '背包裡有了'; }
   function cardBtn(id, attr, label, o) {
     var c = card(id); if (!c) return '';
     o = o || {};

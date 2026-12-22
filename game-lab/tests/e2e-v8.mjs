@@ -2086,7 +2086,7 @@ async function runSizeU5(browser, w, h) {
       // 換到來客畫面那句還在（.keep）；整段只有這一句講這張（不另外出一句「《…》進包包」）
       const night = await waitScreen(page, 'night', 8000);
       const stay = await C(page, s => [...document.querySelectorAll('.lb-toast')].some(x => x.textContent === s), wt.full);
-      const L2 = (await tlog(page)).slice(n0), plain = '《' + wt.album + '》進包包';
+      const L2 = (await tlog(page)).slice(n0), plain = '《' + wt.album + '》進背包';
       const ok = sc && !!rt.tid && !!got && /(^| )v8got( |$)/.test(got.cls) && /(^| )keep( |$)/.test(got.cls) && !!wt.line && under === wt.line && kept.bag && kept.tag === rt.k && !!look && look.fit &&
         L2.filter(t => t.tx.includes(plain)).length === 1 && night && stay && !errs(page).length;
       record('U28', size, ok, `戰利品列第 ${rt.ti} 張帶${U.tag[rt.k]}（星數下面「${under}」）→ 收下：吐司 ${J(L2.map(t => t.tx))}（要「${wt.full}」、只一句、class ${got && got.cls}）、在畫面裡 ${look && look.fit}；換到來客畫面還在 ${night && stay}；包包 ${kept.bag}、籤 ${kept.tag}；${errTxt(page)}`);

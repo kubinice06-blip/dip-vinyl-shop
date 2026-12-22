@@ -987,7 +987,7 @@ async function lc20(browser, w, h, size) {
 //   ?debug=1&crowd=1&enc=force＝這一位一定有邀請；&enc=bag＝包包模式。兩種獎勵模式各跑一次（LAB_ENC＝shelf,bag）。
 //   __lab.crowd.enc(who)＝這一位馬上開、指定誰（棒 4b）；v6 第 3 條：他是走動槽（點他＝熱點 cw-<slot>、talk:<who>）、邀請面板 .lb-sheet.float.enc、戰利品列 #panel .lb-sheet.reward.lt-sheet.enc
 const ENC_MODES = (process.env.LAB_ENC || 'shelf,bag').split(',').map(s => s.trim()).filter(Boolean);
-const MODE_TX = { shelf: '唱片櫃', bag: '包包' };
+const MODE_TX = { shelf: '唱片櫃', bag: '背包' };
 const encQ = (mode, force) => '&crowd=1' + (force ? '&enc=force' : '') + (mode === 'bag' ? '&enc=bag' : '');
 const fillTx = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : m));
 const lineTx = l => [].concat(l.text).filter(t => typeof t === 'string').join('');

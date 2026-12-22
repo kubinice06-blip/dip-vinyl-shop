@@ -199,7 +199,7 @@
   const DT0 = {
     hintLabel: '提示', sleeve: '蓋著', rounds: '第 {n}／{max} 手', hp: '聲望', aceSlot: '王牌', aceWord: '王牌',
     he: '他・', you: '你・', slotE: '他丟的', slotP: '你丟的', lastPrefix: '上一手', pileLeft: '他還有 {n} 張',
-    counter: '{a}剋{b}，命中！', countered: '{b}剋{a}，被剋了。',
+    counter: '{a}剋{b}，剋中！', countered: '{b}剋{a}，被剋了。',
     blockedYou: '{a}剋{b}，但他高你 2 星以上，剋不動。比星數，', blockedHim: '{b}剋{a}，但你高他 2 星以上，他剋不動。比星數，',
     mirror: '同樣是{a}，比星數，', tie: '一樣大，不扣。',
     hitE: '他 −{n}', hitP: '你 −{n}',
@@ -648,7 +648,7 @@
         <div class="nmrow"><b>你</b><span class="relics" data-tut="relics"></span><span class="st" data-tut="p-stats"></span><span class="sp"></span>${V9B ? '<span class="v9z" data-tut="v9-zero" role="status"></span>' : ''}
           <span class="hpn" data-tut="p-hp"><span>${esc(T('hp'))}</span><b class="num key"></b></span></div>
         <div class="hp"><i class="lost"></i><i class="fill"></i>${V9B ? '<i class="v9pk p" hidden></i>' : ''}</div>
-        <div class="hand" data-tut="hand" role="group" aria-label="手牌（點一張專輯）"><div class="tiles"></div><div class="pop" data-tut="pop" role="group" aria-label="選屬性出牌" hidden></div></div>
+        <div class="hand" data-tut="hand" role="group" aria-label="你台上的唱片（點一張專輯）"><div class="tiles"></div><div class="pop" data-tut="pop" role="group" aria-label="選一個屬性出" hidden></div></div>
       </section>${V9B ? '<div class="v9o" data-tut="v9-open" role="group" hidden></div>' : ''}
       <div class="dl-pop" role="status" hidden></div>
       <div class="kost" aria-hidden="true"></div>
@@ -900,8 +900,11 @@
     function preSlot(side) { return !S.busy && !(S.v && S.v.over) && (!S.table || S.table.dim); }
     // ---- v9 新牌桌：他手上的封套一排（els.v9s；出牌前才有，揭曉時收起來讓給牌桌兩格）。只讀公開欄位：view().eBacks／raise／may／eOut／hint.attr／eSeal。
     //   舉的那張（raise）：推高、3 px 黑框、底下影子、上緣小旗「他說要出」；小旗的顏色照 hint.attr（封色角落跟封套色不同；NOTES-DUEL m2），封套照它自己的色背。
-    //   也可能（may）：虛線框＋白底虛線小旗「也可能」（蓋著的那張也一樣，裡面寫「？」）。這一手不會出的（eOut）：縮小、變淡、沒有旗。不舉牌的手（raise null）：三張照常、沒有旗、沒有淡。
-    //   讀屏（D20）：「他手上：經典、冷門、硬蕊。他說要出冷門、也可能硬蕊」
+    //   也可能（may）：虛線框＋白底虛線小旗「也可能」（蓋著的那張也一樣，裡面寫「？」）。這一手不會出的（eOut）：封套縮小、變淡，小籤「這手不出」不跟著淡。
+    //   不舉牌的手（raise null）：三張照常、沒有淡，各掛一面虛線小旗「可能出這張」（被封的那張不掛）。
+    //   每張都有字、由左到右固定排 舉的 → 也可能 → 不出的（店主 2026-12-22 兩次問這幾張是什麼意思；原本照 經典→冷門→硬蕊 排，不出的那張夾在中間、又沒有字）。data-k 照舊是 eBacks 的第幾格。
+    //   小旗的後半（raiseTail／mayTail／anyTail，包在 <i>）只在平常那一排寫；打開一張牌時封套小，只留前半
+    //   讀屏（D20）：「他手上：經典、冷門、硬蕊。他說要出冷門、也可能硬蕊、這手不出經典」
     //   打開一張牌時（Open；SPEC D6、O3）：封套縮小（--v9bw），舉的與也可能兩張底下各一條詞（.bw；engine v9Word 照目前選的屬性現算，跟手牌上的詞同一套樣子，也可能那張虛線）；不會出的那張底下空著
     function v9BacksHTML(v) {
       const list = (v.eBacks || []).slice(0, 3), R = v.raise, M = v.may, out = Array.isArray(v.eOut) ? v.eOut : [], seal = v.eSeal || null;
@@ -912,10 +915,14 @@
         const up = R === k, may = M === k, faded = !up && !may && out.includes(k), sealed = !b.hid && !!seal && b.a === seal;
         const cls = 'bk' + (b.hid ? ' hid' : '') + (b.ace ? ' ace' : '') + (up ? ' up' : '') + (may ? ' may' : '') + (faded ? ' out' : '') + (sealed ? ' seal' : '');
         const face = b.hid ? `<b class="q">${esc(U7B.backHidMark || '？')}</b>` : `${b.ace ? `<span class="at">${esc(U7B.backAce || '')}</span>` : ''}<span class="nm">${ZH[b.a] || ''}</span>${sealed ? `<span class="sld">${esc(U7B.backSeal || '')}</span>` : ''}`;   // 不叫 .sw：style.css 的全域 .sw（⏸ 開關鈕）會加框
-        const flag = up ? `<span class="fg up" data-a="${esc(said || b.a || '')}">${esc(U9.raise || '')}</span>` : may ? `<span class="fg may">${esc(U9.may || '')}</span>` : '';
+        const tail = t => (t ? `<i>${esc(t)}</i>` : '');
+        const flag = up ? `<span class="fg up" data-a="${esc(said || b.a || '')}">${esc(U9.raise || '')}${tail(U9.raiseTail)}</span>` : may ? `<span class="fg may">${esc(U9.may || '')}${tail(U9.mayTail)}</span>`
+          : faded ? (U9.out ? `<span class="fg no">${esc(U9.out)}</span>` : '') : R == null && M == null && !sealed && U9.any ? `<span class="fg may any">${esc(U9.any)}${tail(U9.anyTail)}</span>` : '';
         return `<span class="${cls}" data-k="${k}"${b.hid ? '' : ` data-a="${b.a}"`}>${flag}<span class="sq">${face}</span>${up ? bw(k, false) : may ? bw(k, true) : ''}</span>`;
       };
-      return list.map(one).join('') + '<span class="bk none"><span class="sq"></span></span>'.repeat(Math.max(0, 3 - list.length));
+      const ord = list.map((_, k) => k), rk = k => (k === R ? 0 : k === M ? 1 : 2);
+      if (R != null || M != null) ord.sort((x, y) => rk(x) - rk(y) || x - y);
+      return ord.map(k => one(list[k], k)).join('') + '<span class="bk none"><span class="sq"></span></span>'.repeat(Math.max(0, 3 - list.length));
     }
     function v9BacksAria(v) {
       const list = (v.eBacks || []).slice(0, 3), seal = v.eSeal || null;
@@ -924,6 +931,8 @@
       const said = v.hint && ZH[v.hint.attr] ? ZH[v.hint.attr] : (list[v.raise] ? nm(list[v.raise]) : '');
       if (v.raise != null && U9.raiseAria) t += '。' + fillU(U9.raiseAria, { a: said });
       if (v.may != null && list[v.may] && U9.mayAria) t += (v.raise != null ? '、' : '。') + fillU(U9.mayAria, { a: nm(list[v.may]) });
+      const no = (Array.isArray(v.eOut) ? v.eOut : []).filter(k => list[k]);
+      if (no.length && U9.outAria) t += (v.raise != null || v.may != null ? '、' : '。') + fillU(U9.outAria, { a: no.map(k => nm(list[k])).join('、') });
       if (v9Open()) t += v9WordsAria({ raise: v.raise != null ? v9WordNow('raise') : null, may: v.may != null ? v9WordNow('may') : null }).replace(/^，/, '。');   // 打開一張牌：接這張對兩張封套的詞（D20）
       return t;
     }
@@ -2746,6 +2755,7 @@
         const sq = b.querySelector('.sq'), r = sq && sq.getBoundingClientRect();
         if (!r || !r.width) return;
         const c = b.cloneNode(true); c.querySelectorAll('.bw').forEach(x => x.remove());
+        const tl = b.querySelector('.fg i'); if (tl && getComputedStyle(tl).display === 'none') c.querySelectorAll('.fg i').forEach(x => x.remove());   // 打開一張時小旗只寫前半句（「他說要出」）：複本照丟出那一刻的樣子，不然收起來那一下字會變長、疊到隔壁
         out[b.dataset.k] = { el: c, x: r.left - rr.left, y: r.top - rr.top, w: r.width, h: r.height }; n++;
       });
       return n ? out : null;

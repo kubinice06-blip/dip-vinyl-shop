@@ -41,7 +41,7 @@
   var ZH1 = { c: '經', o: '冷', h: '硬' }, ATTRS = ['c', 'o', 'h'];
   // C.shopUi 沒有的字（新；已請 B2 補進 C.shopUi，見 dev/notes-B3.md「請求」）
   var FALLBACK = {
-    bag: '包包 {n} 張', binEmpty: '這一箱賣完了，下一位客人來之前會換一批。', owned: '包包裡有了',   // 包包不限張數（店主 11-16）：只寫張數
+    bag: '背包 {n} 張', binEmpty: '這一箱賣完了，下一位客人來之前會換一批。', owned: '背包裡有了',   // 包包不限張數（店主 11-16）：只寫張數
     binEmptyLot: '這一批的這一箱賣完了，打完傳說藏家整批換新。', binEmptyRound: '這一箱賣完了，下一輪再補。', wantTag: '你想要的',
     relicSell: '賣這件', relicSold: '「{name}」賣掉，+${n}', relicEmpty: '櫃檯的配件賣完了，下一輪再補。',   // relic
     prev: '上一張', next: '下一張', infoAria: '唱片資訊、試聽',
@@ -51,7 +51,7 @@
     // 櫃檯賣給老闆（第 A 波 5）
     relicTab: '配件', sellTab: '賣給老闆', sellTitle: '賣給老闆', sellNote: '半價收。老闆送的、櫃裡帶來的交還老闆。',
     sellAsk: '賣掉《{album}》？', sellGo: '賣給老闆 +${n}', reclaimAsk: '把《{album}》交還老闆？', reclaimGo: '交還老闆', reclaimTag: '交還老闆',
-    reclaimed: '《{album}》交還老闆', sellNo: '算了', bagSellMin: '包包至少留 {n} 張，手牌才補得滿。', goCounter: '去櫃檯賣唱片'
+    reclaimed: '《{album}》交還老闆', sellNo: '算了', bagSellMin: '背包至少留 {n} 張，台上才補得滿。', goCounter: '去櫃檯賣唱片'
   };
   var RAR_ZH = { common: '普通', rare: '稀有', uncommon: '獨特', epic: '史詩', legendary: '傳奇', apex: '頂點' };
 

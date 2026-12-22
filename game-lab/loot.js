@@ -108,7 +108,7 @@
     var fv = !S.enc && !!S.p.src && S.p.src[i] === 'fav';  // v9 天賦「多看一張」：多的那一張（engine pending.src 'fav'）封面下緣一條「多看的一張」（「本」字由 ui.js 的 coverHTML 照這一趟的本命加）
     return '<span class="lt-face">' + H.coverHTML(c, fv ? { tag: tk, favLoot: true } : tk ? { tag: tk } : undefined) + up + '</span>' +
       '<div class="ar">' + esc(c.artist) + '</div><div class="al">' + esc(c.album) + '</div>' + ((H.luStars && H.luStars(id)) || H.starsHTML(c)) + ear + fxHTML(i, false) +   // luStars：包包裡那張聽膩了＝扣過的星（第 I 波 I-2；沒有＝''）；fxHTML：v8.1 帶籤那張的效果那一行
-      (have ? '<button type="button" class="lb-pickb key" disabled>' + esc((C().shopUi && C().shopUi.owned) || '包包裡有了') + '</button>'
+      (have ? '<button type="button" class="lb-pickb key" disabled>' + esc((C().shopUi && C().shopUi.owned) || '背包裡有了') + '</button>'
         : sw ? '<span class="lt-bb"><button type="button" class="lb-pickb key" data-pick="' + esc(id) + '">' + esc(U('take')) + '</button>' +
           '<button type="button" class="lb-pickb key lt-sw" data-swap="' + esc(id) + '">' + esc(((C().lineup || {}).ui || {}).swapIn || '') + '</button></span>'
         : '<button type="button" class="lb-pickb key" data-pick="' + esc(id) + '">' + esc(U('take')) + '</button>');

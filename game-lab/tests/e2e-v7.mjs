@@ -467,6 +467,8 @@ async function runSize(browser, w, h) {
       //   這一項比的是「v7 全關的畫面一個像素都沒變」，不是禮物是哪四張，所以種這一趟時把禮物換回底圖那四張（那兩張還在卡池裡）
       const ok = await toDuel(page, { q: Q('&v7=0'), gifts: { hall: ['david bowie|low', 'daft punk|random access memories', "miles davis|cookin' with the miles davis quintet", 'brian eno|ambient 1: music for airports'] },
         seed: { v7: '0', seedKey: '20261106', relics: ['boost_c', 'dustcover', 'monitor'], hp: 9, autoNext: false }, settle: 700 });
+      // 底圖那時本機有封面的（art/covers 9 張，例《Low》）用本機那張 168 見方的；?v=138 起先用遠端大圖（店主 12-22「下面變成封面很小張」）。這一項比的不是封面從哪裡來，所以重畫成底圖那張
+      await C(page, () => { const K = window.DipLabContent.cards; Object.keys(K).forEach(id => { if (K[id].localCover) K[id].coverUrl = ''; }); window.DipLabDuel.api().rerender(); }); await sleep(300);
       await waitTip(page);
       const cls0 = await v7Classes(page);
       const a = await C(page, () => { const dl = document.querySelector('.dl'), se = dl.querySelector('.slot.e'), v = window.DipLabDuel.api().view(), vis = e => !!(e && e.offsetParent);

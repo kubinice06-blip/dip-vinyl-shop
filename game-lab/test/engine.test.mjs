@@ -5344,7 +5344,9 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
     }
     return { run, seq };
   };
-  const H = (run, seq) => EN.fnv1a32(JSON.stringify(run) + '|' + JSON.stringify(seq));
+  // 流派被動觸發的那幾個字會存進 run（紀錄用）：店主 2026-12-22「避免出現跟黑膠唱片無關的詞」把 吸血／反傷／爆擊 改叫 餘韻／回授／爆音。黃金是改名以前錄的，比之前換回舊名；數字與每一步照樣逐字比
+  const OLDW = s => [['餘韻', '吸血'], ['回授', '反傷'], ['爆音', '爆擊']].reduce((t, [n, o]) => t.split(n).join(o), s);
+  const H = (run, seq) => EN.fnv1a32(OLDW(JSON.stringify(run)) + '|' + JSON.stringify(seq));
 
   // ---- 1 逐字現況（§10.1-1）：旗標關、沒開過試煉（第 0 階）＝棒三改之前的引擎（黃金＝main e6f39ee62 的 engine／content，build3/tools/golden3.cjs，到第 30 位）；
   //      變體（tier 0、只給 facTal 沒有 fac、fac:false＋facTal、階表清空）都要一樣。?fac=1 沒有樹（facTal 空）＋拿掉棒三調法＝棒三改之前的 ?fac=1 ----
@@ -5377,7 +5379,7 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
 
   // ---- 2 階表疊加（§10.1-6、§5.2）：第 k 階＝前 k 條全部算；相對值（{add}）；guestHp {add:3}＝基準 +3（是數字不是物件） ----
   { const L = K.trial.tiers, T = k => EN.trialCfg(K, k), B = T(0);
-    eq(L.map(x => x.name), ['不說', '好貨', '話少', '菁英', '老藏家', '會唬', '硬底', '小氣', '挑剔', '大場面', '更挑剔', '更小氣', '更硬底'], 'tiers: final order (SPEC-D §5.2; 第 11–13 階 棒三 sim T-4)');
+    eq(L.map(x => x.name), ['不說', '好貨', '話少', '達人', '老藏家', '會唬', '硬底', '小氣', '挑剔', '大場面', '更挑剔', '更小氣', '更硬底'], 'tiers: final order (SPEC-D §5.2; 第 11–13 階 棒三 sim T-4)');
     eq(EN.trialTiers(K).map(x => [x.k, x.name, x.text]), L.map((x, i) => [i + 1, x.name, x.text]), 'trialTiers: k from 1, name, text');
     const r6 = x => Math.round(x * 1e6) / 1e6, N = B.curve.hintMix.none, HF = B.curve.hintMix.half, Q = B.curve.q;
     eq([T(1).curve.hintMix.none.base, T(1).curve.hintMix.none.max], [r6(N.base + 0.05), r6(N.max + 0.05)], 'tier 1 不說: none +5%');
@@ -8571,9 +8573,9 @@ section('50 v7 A4 翻面（SPEC §2 A4；content C.v7.flip；現成的翻面機�
     eq([g(HIT[0], 0), g(HIT[0], N[0]), g(AGAIN[0], 0, EN.v7Of(K, 'a1,a2'))], [[1, 'encore', null, false, false], [2, 'encN', 2, true, false], [1, 'encore', null, false, false]], 'aceGrowView 沒給快照或 a4 沒開＝逐字舊行為（Lv2 學會翻面、Lv3 加成 2）');
     const line = (id, lv) => EN.encoreLine(K, EN.v7AbilityOf(K, id, lv, V).encore), tag = (id, lv) => EN.encoreTag(K, EN.v7AbilityOf(K, id, lv, V).encore);
     eq([line(AGAIN[0], 1), line(AGAIN[0], 3), line(HIT[0], 1), line(HIT[0], 2)],
-      ['翻面：看穿他一次，再發動一次。', '翻面：看穿他一次，再發動一次，下一手剋中多扣 2。', '翻面：看穿他一次，下一手剋中多扣 2。', '翻面：看穿他一次，下一手剋中多扣 3。'], 'encoreLine：說明句照 v7 的翻面（全是現成的字接起來）');
+      ['翻面：看穿他一次，再用一次。', '翻面：看穿他一次，再用一次，下一手剋中多扣 2。', '翻面：看穿他一次，下一手剋中多扣 2。', '翻面：看穿他一次，下一手剋中多扣 3。'], 'encoreLine：說明句照 v7 的翻面（全是現成的字接起來）');
     eq([tag(AGAIN[0], 1), tag(AGAIN[0], 2), tag(HIT[0], 3)], ['看穿→再一次', '看穿→再一次＋多扣 1', '看穿→多扣 4'], 'encoreTag：籤');
-    ok(U.give.again === '再發動一次' && U.give.hit === '下一手剋中多扣 {n}' && U.tpl === '翻面：{when}，{give}。', 'C.encore.ui 原字不動'); }
+    ok(U.give.again === '再用一次' && U.give.hit === '下一手剋中多扣 {n}' && U.tpl === '翻面：{when}，{give}。', 'C.encore.ui 原字不動'); }
 
   // ---- 整趟：六張 × 策略，每一手 preview＝resolve、合法、存讀檔逐手相同；真的會翻面、會再發動、會吃到多扣 ----
   { let hands = 0, bad = 0, pvBad = 0, lit = 0, via = 0, again2 = 0, bonus = 0, plus = 0, saveBad = 0, fights = 0, carried = 0;
@@ -11527,7 +11529,7 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
     ok(V.rows[0].bins.every(b => b.mix.c + b.mix.o + b.mix.h === b.n && b.zh === BINS[b.id].zh), 'boardView：每一箱三色各幾張（最高那一色）、中文名字');
     eq(V.rows[1].nodes.map(N => [N.id, N.cost, N.n === undefined ? null : N.n, N.own, N.on, N.can, N.why]), [['keep', 1, 2, true, false, 'use', null], ['peek', 1, 1, true, true, null, null], ['blind', 1, null, false, false, null, 'points']], 'boardView：每一格的狀態與原因（買了沒、在用、可以買／改用、為什麼不能買）');
     eq([V.rows[1].active, V.rows[1].on, V.rows[2].active, V.rows[2].on, V.next], [true, 'peek', true, 'swap', { fav: 'jazz', find: 'peek', kit: 'swap' }], 'boardView：每一排在用哪一格、下一趟會帶什麼');
-    eq(V.lines, ['本命＝爵士', '一直有：戰利品多 1 張爵士唱片', '隨身：每輪一次，櫃檯配件換一批'], 'boardView：「下一趟」摘要每排一行');
+    eq(V.lines, ['本命＝爵士', '一直有：打贏多 1 張爵士唱片可以挑', '隨身：每輪一次，櫃檯配件換一批'], 'boardView：「下一趟」摘要每排一行');
     const V2 = EN.boardView(KS, car(2), own);
     eq([V2.rows[0].why, V2.rows[1].why, V2.rows[1].nodes.map(N => N.why), V2.rows[2].why, V2.rows[2].nodes.map(N => [N.can, N.why]), V2.lines], ['none', 'fav', ['fav', 'fav', 'fav'], 'lv', [[null, 'lv'], [null, 'lv']], ['本命：還沒挑', '怎麼找：先挑本命', '隨身：沒開']], 'boardView（Lv2、還沒挑本命）：怎麼找寫「先挑本命」、隨身等級沒到');
     eq(EN.boardView(KS, car(1), own).rows.map(R => R.open), [false, false, false], 'boardView（Lv1）：三排都還沒開');
@@ -11890,8 +11892,8 @@ section('69 v9 整包輪流（店主 2026-12-22；content C.v9.duel.rules.deck�
   // ---- 側袋：整包輪流沒有替補 → 手牌多一張 ----
   { const r = newR('deck-sleeve'), id = K.lineup.slotRelic; ok(EN.slotOn(r, K) && EN.counterPool(r, K, r.v7.counter).includes(id), '側袋：櫃檯會出');
     r.relics = [id]; ready(r); bagTo(r, 10, 5); const d = EN.startFight(r, K, {}).duel; eq([EN.view(d).hand.length, EN.view(d).pool], [6, 4], '帶側袋：台上六張、卡池四張（包包 10 張）');
-    const I = EN.relicInfo(K, id, r.v7); ok(/手牌/.test(I.desc) && !/替補/.test(I.desc + (I.note || '')), '側袋的說明＝手牌多一張（不再說替補）', I.desc);
-    const z = newR('deck-sleeve', { v9: '0' }); ok(!/手牌/.test(EN.relicInfo(K, id, z.v7).desc), '關著的一趟：側袋照舊是替補'); }
+    const I = EN.relicInfo(K, id, r.v7); ok(/台上/.test(I.desc) && !/替補/.test(I.desc + (I.note || '')), '側袋的說明＝手牌多一張（不再說替補）', I.desc);
+    const z = newR('deck-sleeve', { v9: '0' }); ok(!/台上/.test(EN.relicInfo(K, id, z.v7).desc), '關著的一趟：側袋照舊是替補'); }
 
   // ---- 切磋也是；序章那一場、有劇本的教學不是 ----
   { const KC = Object.assign({}, K, { encounter: Object.assign({}, K.encounter, { on: true }) });

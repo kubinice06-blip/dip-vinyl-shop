@@ -631,7 +631,7 @@
 .dl.v9b .dl-e .rec,.dl.v9b .dl-t .hint .tn,.dl.v9b .dl-t .trileg,.dl.v9b .rounds{display:none!important}   /* 「他還有 N 張」、頻率圓點、相剋說明那行收掉（D13）；「第 n／6 手」搬到頂欄 */
 .dl.v9b .dl-t{--bt:calc(var(--tp) + var(--lp,0px) + var(--v9rh,128px) + var(--v9g,12px))}
 .dl.v9b .slot.pre.v9x{display:none}
-/* 他手上的封套一排：三張正方形、整張屬性色寫全名；舉的推高 16、3 px 黑框＋底下影子＋小旗；也可能＝虛線框＋白底虛線小旗；這一手不會出的＝縮小變淡 */
+/* 他手上的封套一排：三張正方形、整張屬性色寫全名；舉的推高 16、3 px 黑框＋底下影子＋小旗；也可能＝虛線框＋白底虛線小旗；這一手不會出的＝封套縮小變淡、上面一個灰字小籤「這手不出」（小籤不跟著淡） */
 .dl.v9b .v9s{position:absolute;left:12px;right:12px;top:calc(var(--tp) + var(--lp,0px));height:var(--v9rh,128px);display:flex;justify-content:center;align-items:flex-end;z-index:2;pointer-events:none}
 .dl.v9b .v9s .bk{position:relative;flex:none;width:var(--v9sl,100px);height:var(--v9sl,100px);transition:transform .2s cubic-bezier(.2,.7,.3,1),opacity .2s}
 .dl.v9b .v9s .bk+.bk{margin-left:var(--v9sg,20px)}
@@ -641,13 +641,14 @@
 .dl.v9b .v9s .bk.up{transform:translateY(-16px);z-index:2}
 .dl.v9b .v9s .bk.up .sq{border:3px solid var(--ink,#111);box-shadow:0 12px 0 -5px rgba(0,0,0,.2)}
 .dl.v9b .v9s .bk.may .sq{outline:2.5px dashed var(--ink,#111);outline-offset:2px;overflow:visible}
-.dl.v9b .v9s .bk.out{opacity:.35;transform:scale(.86);transform-origin:50% 100%}
+.dl.v9b .v9s .bk.out .sq{opacity:.35;transform:scale(.86);transform-origin:50% 100%}
 .dl.v9b .v9s .bk.hid .sq{background:#100e0c;box-shadow:inset 0 0 0 2px #3a3128}
 .dl.v9b .v9s .bk .q{font:900 calc(var(--v9sl,100px) * .42)/1 var(--dl-zh);color:#f1e9d8}
 .dl.v9b .v9s .bk.ace .sq{box-shadow:inset 0 0 0 3px var(--gold,#b8860b)}
 .dl.v9b .v9s .bk.ace.up .sq{box-shadow:inset 0 0 0 3px var(--gold,#b8860b),0 12px 0 -5px rgba(0,0,0,.2)}
 .dl.v9b .v9s .bk .at{position:absolute;left:0;top:0;background:var(--gold,#b8860b);color:#fff;font:700 12px/16px var(--dl-zh);padding:0 4px;letter-spacing:.06em}
-.dl.v9b .v9s .bk.up .at,.dl.v9b .v9s .bk.may .at{top:9px}   /* 小旗蓋住上緣約 10：「王牌」往下讓，不要被切掉半截 */
+.dl.v9b .v9s .fg+.sq .at{top:9px}   /* 小旗蓋住上緣約 10：「王牌」往下讓，不要被切掉半截（每一種小旗都一樣） */
+.dl.v9b .v9s .bk.out .at{top:13px}   /* 「這手不出」那張縮小 .86：讓的也要多一點 */
 .dl.v9b .v9s .bk.seal .sq::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.42) 0 4px,transparent 4px 11px);pointer-events:none}
 .dl.v9b .v9s .bk .sld{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 12px/16px var(--dl-zh);color:#fff;z-index:1}
 .dl.v9b .v9s .bk.none .sq{background:none;border:1px dashed #cfcfcf}
@@ -655,6 +656,10 @@
 .dl.v9b .v9s .fg.up{background:var(--fgc,#111);color:#fff;border:2px solid var(--ink,#111)}
 .dl.v9b .v9s .fg.up[data-a=c]{--fgc:var(--c,#1f5fae)}.dl.v9b .v9s .fg.up[data-a=o]{--fgc:var(--o,#6a3fa0)}.dl.v9b .v9s .fg.up[data-a=h]{--fgc:var(--h,#c11628)}
 .dl.v9b .v9s .fg.may{background:#fff;color:var(--ink,#111);border:1.5px dashed var(--ink,#111)}
+.dl.v9b .v9s .fg i{font-style:normal}
+.dl.v9b.short .v9s .fg{padding:0 4px;letter-spacing:0}   /* 矮螢幕封套只有 86：小旗六個字收在封套裡 */
+.dl.v9b .v9s .fg.no{background:#fff;color:#5a5a5a;border:1px solid #b4b4b4;top:calc(var(--v9sl,100px) * .14 - 12px)}   /* 封套縮成 .86（底邊對齊），小籤跟著往下，一樣蓋住上緣約 10 */
+.dl.v9b .v9f .bk.out .sq{transform:none}   /* 揭曉時飛走的複本：尺寸已經是縮過的，不再縮一次 */
 /* 相剋圖（左）＋他那句話的泡泡（右；尖角指著舉的那張，duel.js placeV9Pointer 給 --ptx）。「提示」黑底籤收掉（D13） */
 .dl.v9b .tcol{left:12px}
 .dl.v9b .hint{left:calc(24px + var(--tri-w));right:12px;transform:translateY(-50%);min-height:var(--band-h,60px);max-height:var(--band-h,60px);border:2px solid var(--ink,#111);box-shadow:none}
@@ -704,15 +709,18 @@
 .dl.v9b.v9open .v9s .sq{bottom:var(--v9bwh,26px)}
 .dl.v9b.v9open .v9s .bk.up{transform:translateY(calc(0px - var(--v9olift,8px)))}
 .dl.v9b.v9open .v9s .nm{font-size:calc(var(--v9bw,76px) * .22)}
+.dl.v9b.v9open .v9s .fg i{display:none}   /* 打開一張牌時封套小：小旗只留前半（他說要出／也可能／可能），「這手不出」照寫 */
+.dl.v9b.v9open .v9s .fg.no{top:calc(var(--v9bb,54px) * .14 - 12px)}
 /* 小旗蓋住上緣約 10：那兩張的字在看得見的那一段置中；被封住的那張兩個詞改成並排（色塊矮，疊兩行會黏在一起） */
-.dl.v9b.v9open .v9s .bk.up .sq,.dl.v9b.v9open .v9s .bk.may .sq{padding-top:8px}
+.dl.v9b.v9open .v9s .fg+.sq{padding-top:8px}   /* 上緣掛了小旗的：字往下讓 */
 .dl.v9b.v9open .v9s .bk.seal .sq{grid-auto-flow:column;justify-content:center;gap:3px}
 .dl.v9b.v9open .v9s .bk.seal .nm{letter-spacing:0}
 .dl.v9b.v9open .v9s .bk .sld{position:static;line-height:1}
 .dl.v9b.v9open .v9s .bk .at{top:0;bottom:0;width:15px;padding:0;writing-mode:vertical-rl;text-align:center;line-height:15px;letter-spacing:0}   /* 打開時色塊矮：「王牌」直的貼左緣，不壓到屬性 */
-.dl.v9b.v9open .v9s .bk.up .at,.dl.v9b.v9open .v9s .bk.may .at{top:7px}
+.dl.v9b.v9open .v9s .fg+.sq .at{top:7px}
+.dl.v9b.v9open .v9s .bk.out .at{top:10px}
 .dl.v9b.v9open .v9s .bk.ace .nm{margin-left:12px;letter-spacing:.04em}
-.dl.v9b.v9open .v9s .bk .q{font-size:calc(var(--v9bb,54px) * .6)}
+.dl.v9b.v9open .v9s .bk .q{font-size:calc(var(--v9bb,54px) * .5);line-height:1}
 .dl.v9b .v9s .bw{position:absolute;left:0;right:0;bottom:0;height:var(--v9bwh,26px);margin:0;display:grid;place-items:center;font-size:14px;line-height:1;letter-spacing:.04em}
 .dl.v9b .v9s .bk.up .bw{border-width:3px}
 .dl.v9b .v9o{position:absolute;left:12px;right:12px;top:var(--v9ot,180px);height:calc(var(--v9B,276px) + var(--v9tg,4px) + var(--v9tabh,44px));z-index:30}

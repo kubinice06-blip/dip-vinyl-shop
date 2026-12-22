@@ -13,7 +13,7 @@
 //      下一手造看穿而且打贏這場 → 領獎畫面標題下「翻面留到下一位」（run.encCarry {give:'again'}）→ 下一位開打王牌格金籤「翻面×1」→
 //      丟原王牌（7 星）→ 王牌回到手上 5 星（金）→ 再丟 → 收起；打贏 → 領獎沒有那行小字 → 再下一位王牌格灰籤（沒有留下來的）
 //   3  ?apex=1 OK Computer（聲望 6／12 開打）：發動回 2 → 發動那手造看穿不翻面 → 下一手造看穿 → 能力格回到可以發動（data-apex can、金籤）、
-//      結果框「翻面！再發動一次」、吐司「…可以再發動一次」點了就收 → 再發動回 2 → 籤收起；apexHist[0].heal 2、apexOn.heal 2；
+//      結果框「翻面！再用一次」、吐司「…可以再用一次」點了就收 → 再發動回 2 → 籤收起；apexHist[0].heal 2、apexOn.heal 2；
 //      上一手詳情第 1、3 手（兩次發動那手）都有「王牌：回 2 聲望」那句。滿聲望（11／12 開打）：發動回 1 → 造看穿翻面 → 發動鈕灰、寫原因
 //   4  ?apex=1 Glenn Gould（整場型：比星多算 1）：發動 → 下一手造看穿 → 王牌格籤「下一手 +1 星」（金）、engine preview 的 notes 有「翻面：+1 星」→
 //      那手出牌 clash notes 有那句 → 打完籤收起
@@ -22,7 +22,7 @@
 //   6  版面（每個尺寸）：王牌格的籤在王牌格裡、不壓到提示框；吐司在舞台那條（不蓋盤面）；結果框那行在結果框裡；變淡王牌格的說明框在畫面裡
 //   1  （續）這場紀錄：第 1 手「翻面」章、你那張 7 星；第 2 手 5 星沒章。1b 第一次翻面：頭上飄「翻面！」、老闆那句（ui.first）說 1 次、save.seen.encore 記上；下一場再翻面不再說
 //   2  （續）第 2 手剋中沒看穿＝還在等，「第 3 手」看穿才打贏（SPEC §1.9）；lastFight 成立那手＝3；領獎畫面重新整理（存檔來回）小字還在
-//   3  （續）這場紀錄只有第 2 手有「翻面」章、上一手詳情第 2 手有「翻面！再發動一次」
+//   3  （續）這場紀錄只有第 2 手有「翻面」章、上一手詳情第 2 手有「翻面！再用一次」
 //   4  （續）吃加成那手 clash pStar＝牌面＋1（上一手沒加）、這場紀錄寫的星數＝它
 //   6c–6e 版面：金籤「翻面×1」、「下一手 +1 星」、「下一手剋中多扣 2」在王牌格裡、最上層是籤、字沒被切、不壓提示框
 //   8  ?apex=1 Swans《Filth》（crit 整場：連剋 → 回 2 聲望）：聲望 6 → 8、結果框「翻面！回 2 聲望」、飄「翻面：聲望 +2」、沒吐司、籤收起；滿聲望回 0＝不寫不飄；
@@ -371,7 +371,7 @@ async function runSize(browser, w, h) {
     } catch (e) { record(2, size, false, 'error ' + e.message); }
     await ctx.close();
   }
-  // ---------------------------------------------------------------- 3：?apex=1 OK Computer 再發動一次
+  // ---------------------------------------------------------------- 3：?apex=1 OK Computer 再用一次
   if (want(3)) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
     try {
@@ -405,13 +405,13 @@ async function runSize(browser, w, h) {
       const rcAt = async k => { await C(page, k => window.DipLabDuel.api().recap('hand', k), k); await sleep(350); const t = await C(page, () => { const p = document.querySelector('.dl .dl-rc'); return p ? p.textContent : null; }); await C(page, () => window.DipLabDuel.api().recap(false)); await sleep(200); return t; };
       const rc1 = await rcAt(1), rc = await rcAt(3), rc2 = await rcAt(2);
       const healNote = await C(page, () => (window.DipLabContent.apexTrial.notes.heal || '').replace('{d}', 2).replace('{h}', 2));
-      // 這場紀錄：只有第 2 手（翻面成立那手）有「翻面」章；上一手詳情第 2 手有「翻面！再發動一次」那行
+      // 這場紀錄：只有第 2 手（翻面成立那手）有「翻面」章；上一手詳情第 2 手有「翻面！再用一次」那行
       const rows3 = await recapRows(page), recapTx = await C(page, () => window.DipLabContent.encore.ui.recap);
-      if (!(rows3.length >= 3 && rows3.filter(r => r.enc).map(r => r.n + ':' + r.enc).join() === '2:' + recapTx && rc2 && rc2.includes('翻面！再發動一次'))) fails.push('這場紀錄章 ' + short([rows3, rc2]));
-      if (!(t0.tag === '看穿→再一次' && /\bwait\b/.test(t0.tagCls) && b1 && b1.go && b1.enc === '翻面：看穿他一次，再發動一次。')) fails.push('開打 ' + short([t0, b1]));
+      if (!(rows3.length >= 3 && rows3.filter(r => r.enc).map(r => r.n + ':' + r.enc).join() === '2:' + recapTx && rc2 && rc2.includes('翻面！再用一次'))) fails.push('這場紀錄章 ' + short([rows3, rc2]));
+      if (!(t0.tag === '看穿→再一次' && /\bwait\b/.test(t0.tagCls) && b1 && b1.go && b1.enc === '翻面：看穿他一次，再用一次。')) fails.push('開打 ' + short([t0, b1]));
       if (!(h1 && !h1.evs.some(e => e.t === 'encore') && t1.apex === 'used' && /\bwait\b/.test(t1.tagCls || '') && v1.enc.state === 'wait')) fails.push('發動那手不算 ' + short([h1 && h1.evs, t1, v1 && v1.enc]));
-      if (!(h2 && h2.ct.encLine === '翻面！再發動一次' && t2.apex === 'can' && /\blit\b/.test(t2.tagCls || '') && v2.apex.can && !v2.apex.used)) fails.push('下一手看穿 → 能力回來 ' + short([h2 && h2.ct.encLine, t2, v2 && v2.apex]));
-      if (!(gotT && ts.length === 1 && ts[0].t === '翻面！《OK Computer》可以再發動一次' && ts[0].ms != null && ts[0].ms < 1500)) fails.push('吐司點了收 ' + short(ts));
+      if (!(h2 && h2.ct.encLine === '翻面！再用一次' && t2.apex === 'can' && /\blit\b/.test(t2.tagCls || '') && v2.apex.can && !v2.apex.used)) fails.push('下一手看穿 → 能力回來 ' + short([h2 && h2.ct.encLine, t2, v2 && v2.apex]));
+      if (!(gotT && ts.length === 1 && ts[0].t === '翻面！《OK Computer》可以再用一次' && ts[0].ms != null && ts[0].ms < 1500)) fails.push('吐司點了收 ' + short(ts));
       if (!(b2 && b2.go && vF.pHp === hp0 + 2 && !t3.tag && v3.enc.state === 'done' && raw.hist[0] === 2 && raw.on === 2 && raw.apexAt2 === 3)) fails.push('再發動回 2 ' + short([b2, hp0, vF.pHp, t3, v3 && v3.enc, raw]));
       if (!(rc && healNote && rc.includes(healNote) && (how1 === 'forced' || (rc1 && rc1.includes(healNote))))) fails.push('上一手詳情 ' + short([how1, healNote, rc1, rc]));
       // 滿聲望：發動回 1 → 造看穿翻面 → 發動鈕灰、寫原因

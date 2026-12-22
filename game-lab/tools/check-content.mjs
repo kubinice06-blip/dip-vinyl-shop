@@ -301,8 +301,8 @@ export function shapeProblems(C, E) {
     // v6 第 2 段（C.repWear）：開局照 C.trial.youHp（關掉退回 12 時 CFG.playerHp 不用跟著改）；一般客人回 healNormal、菁英藏家回 heal 都要寫
     const TR = C.trial || {}, hn = Number.isInteger(TR.healNormal) ? TR.healNormal : null;
     //   有 healNormal 時那一行放不下客人聲望（規則卡 375×548 不捲；content.js 註解）＝不要求 {normal}／{boss}
-    ok(foot.includes('你開局 ' + TR.youHp + ' 聲望（升級會加）') && (hn != null ? foot.includes('打贏回 ' + hn + '；菁英、藏家回 ' + TR.heal + '。') : foot.includes('回 ' + TR.heal) && /\{normal\}.*\{boss\}/.test(foot)),
-      'rules.foot：你開局 ' + TR.youHp + ' 聲望（升級會加；＝C.trial.youHp）、' + (hn != null ? '打贏回 ' + hn + '；菁英、藏家回 ' + TR.heal + '。（＝healNormal／heal）' : '打贏回 ' + TR.heal + '（＝C.trial.heal）＋{normal}／{boss}'));
+    ok(foot.includes('你開局 ' + TR.youHp + ' 聲望（升級會加）') && (hn != null ? foot.includes('打贏回 ' + hn + '；達人、藏家回 ' + TR.heal + '。') : foot.includes('回 ' + TR.heal) && /\{normal\}.*\{boss\}/.test(foot)),
+      'rules.foot：你開局 ' + TR.youHp + ' 聲望（升級會加；＝C.trial.youHp）、' + (hn != null ? '打贏回 ' + hn + '；達人、藏家回 ' + TR.heal + '。（＝healNormal／heal）' : '打贏回 ' + TR.heal + '（＝C.trial.heal）＋{normal}／{boss}'));
     ok(/品味/.test(foot) && /底氣/.test(foot) && /最多擋一半/.test(foot), 'rules.foot：要說明品味／底氣（對決名字列的「品」「底」小籤；審查 #11）');
   }
 
@@ -561,7 +561,7 @@ export function contentProblems(C, E) {
   if (C.duelText) {
     const f = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
     const T = C.duelText;
-    ok(f(T.counter, { a: '冷門', b: '經典' }) + f(T.hitE, { n: 4 }) === '冷門剋經典，命中！他 −4', 'duelText：組不出「冷門剋經典，命中！他 −4」');
+    ok(f(T.counter, { a: '冷門', b: '經典' }) + f(T.hitE, { n: 4 }) === '冷門剋經典，剋中！他 −4', 'duelText：組不出「冷門剋經典，剋中！他 −4」');
     ok(f(T.blockedYou, { a: '冷門', b: '經典' }) + f(T.hitP, { n: 3 }) === '冷門剋經典，但他高你 2 星以上，剋不動。比星數，你 −3', 'duelText：組不出剋不動那句');
     ok(f(T.bluff, { key: '紀念版', hint: '經典', e: '硬蕊' }) + f(T.hitP, { n: 4 }) === '他唬你！『紀念版』是經典，他出的是硬蕊。你 −4', 'duelText：組不出唬人那句');
     ok(f(T.roundsScore, { p: 60, e: 50, who: '你' }) === '你剩 60%，他剩 50%：你贏', 'duelText.roundsScore：比聲望條剩幾 %（FIXLIST 3）');
@@ -584,8 +584,8 @@ export function contentProblems(C, E) {
   ok(SL.ownerHint && ['title', 'scene', 'night', 'duel', 'reward'].every(k => typeof SL.ownerHint[k] === 'string'), 'shopLines.ownerHint 五個畫面');
   ok(Array.isArray(SL.nightIntro) && SL.nightIntro.length === 4, 'shopLines.nightIntro 四句（第 2 句「客人跟剛才那位不一樣」店主 11-12；第 4 句講去櫃檯賣給老闆，第 A 波 5）');
   ok(String((SL.nightIntro || [])[1] || '').startsWith('客人跟剛才那位不一樣'), 'shopLines.nightIntro 第 2 句「客人跟剛才那位不一樣」（店主 11-12）');
-  ok(/櫃檯/.test(String((SL.nightIntro || [])[3] || '')) && /半價/.test(String((SL.nightIntro || [])[3] || '')), 'shopLines.nightIntro 第 4 句講「櫃檯」「半價」（第 A 波 5：移出包包只走櫃檯；老闆自己講，不說「賣給老闆」）');
-  ok(/對戰台/.test(String((SL.nightIntro || [])[0] || '')), 'shopLines.nightIntro 第 1 句講「對戰台」（第 A 波 1：客人在對戰台等你）');
+  ok(/櫃檯/.test(String((SL.nightIntro || [])[3] || '')) && /半價/.test(String((SL.nightIntro || [])[3] || '')), 'shopLines.nightIntro 第 4 句講「櫃檯」「半價」（第 A 波 5：移出背包只走櫃檯；老闆自己講，不說「賣給老闆」）');
+  ok(/唱盤台/.test(String((SL.nightIntro || [])[0] || '')), 'shopLines.nightIntro 第 1 句講「唱盤台」（第 A 波 1：客人在那裡等你；原本叫「對戰台」，2026-12-22 改字，店景熱點 deck 同名）');
   ok(['closeWin', 'reclaimGift', 'reclaimSeed'].every(k => typeof SL[k] === 'string' && SL[k] && C.shopLineTags[k] === '新' && C.shopLineWho[k] === '老闆'), 'shopLines.closeWin／reclaimGift／reclaimSeed（老闆說的，第 A 波 4、5）');
   const SU = ['money', 'binTitle', 'buy', 'noMoney', 'bought', 'sold', 'relicTitle', 'relicFull', 'relicBought', 'bargainTitle', 'bargainPrompt',
     'bargainTake', 'bargainBuy', 'bargainEmpty', 'close', 'earned',
@@ -883,8 +883,8 @@ export function crowdProblems(C, E) {
     ok(hs.length === want.length && want.every(h => hs.includes(h)), w + ' 的空格要剛好是 ' + (want.map(h => '{' + h + '}').join('') || '（沒有）') + '，現在 ' + (hs.map(h => '{' + h + '}').join('') || '（沒有）') + '：' + v);
     if (want.includes('cash')) ok(/\$\{cash\}/.test(v), w + '：錢寫成「${cash}」（「$」字面＋{cash}，照「${n}」的寫法）：' + v);
   }
-  ok(['', 'Any'].every(a => /唱片櫃/.test(CU['encRewardShelf' + a] || '') && /唱片櫃/.test(CU['encLootShelf' + a] || '') && /包包/.test(CU['encRewardBag' + a] || '') && /包包/.test(CU['encLootBag' + a] || '')),
-    'LD1：crowdUi 切磋獎勵字：Shelf 版講唱片櫃、Bag 版講包包（C.encounter.reward 兩種模式）');
+  ok(['', 'Any'].every(a => /唱片櫃/.test(CU['encRewardShelf' + a] || '') && /唱片櫃/.test(CU['encLootShelf' + a] || '') && /背包/.test(CU['encRewardBag' + a] || '') && /背包/.test(CU['encLootBag' + a] || '')),
+    'LD1：crowdUi 切磋獎勵字：Shelf 版講唱片櫃、Bag 版講背包（C.encounter.reward 兩種模式）');
   ok(Object.keys(CU).filter(k => /^enc[A-Z]/.test(k)).every(k => k in SPAR_UI), 'LD1：C.crowdUi 有不認得的切磋鍵：' + Object.keys(CU).filter(k => /^enc[A-Z]/.test(k) && !(k in SPAR_UI)).join(' '));
 
   // ---- LD2 撞造型 ----
@@ -1593,7 +1593,7 @@ export function apexProblems(C, E) {
       }
       if (x.timing === 'hold') {
         if (ok(x.hold && typeof x.hold === 'object' && OPS[x.hold.op] && OPS[x.hold.op].small, w + '：hold 要有 {op, params}，而且 op 准當「留著」的小效果')) { paramsOk(x.hold.op, x.hold.params || {}, w + '.hold', OPS[x.hold.op].smallMax); ok(((A.holdNotes || {})[x.hold.op]), w + '：holdNotes 沒有 ' + x.hold.op); }
-        ok(clen(x.text) <= 25 && /^留著：.+；發動：/.test(x.text), w + '：留著型的說明要「留著：…；發動：…」');
+        ok(clen(x.text) <= 25 && /^留著：.+；用掉：/.test(x.text), w + '：留著型的說明要「留著：…；用掉：…」');
       } else ok(x.hold === null, w + '：只有 timing hold 才有 hold（其他要 null）');
       ok(typeof x.fact === 'string' && x.fact, w + '：fact（典故出處）');
     });
@@ -2750,7 +2750,7 @@ export function factionProblems(C, E) {
         ok(OPS[x.op].timing.includes(tm), where + '：' + x.op + ' 不能用在 ' + tm);
         for (const [k, rg] of Object.entries(OPS[x.op].params)) { const v = (x.params || {})[k]; if (rg !== 'bool') ok(Number.isInteger(v) && v >= rg[0] && v <= rg[1] && (tm !== 'duel' || !(OPS[x.op].duelMax || {})[k] || v <= OPS[x.op].duelMax[k]), where + '：' + x.op + '.' + k + '＝' + v + ' 不在範圍'); }
         ok(typeof x.text === 'string' && x.text && clen(x.text) <= 25, where + '：text ≤25 字');
-        if (origTiming === 'hold') ok(/^留著：.+；發動：/.test(x.text), where + '：留著型的說明要「留著：…；發動：…」');
+        if (origTiming === 'hold') ok(/^留著：.+；用掉：/.test(x.text), where + '：留著型的說明要「留著：…；用掉：…」');
         for (const b of APEX_BANNED) ok(!String(x.text).includes(b), where + '：禁區字「' + b + '」');
         ok(x.op === 'reveal' || typeof (SN[x.op] || AN[x.op]) === 'string', where + '：' + x.op + ' 沒有結果句（apexSwap.notes 或 apexTrial.notes）');
       };

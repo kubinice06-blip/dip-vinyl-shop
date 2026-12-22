@@ -335,16 +335,16 @@ async function synthetic(browser) {
       return out;
     });
     const want = {
-      d1: '讀對了。冷門剋經典，命中！他 −4', d2: '冷門剋經典，但他高你 2 星以上，剋不動。比星數，你 −3', d3: '他唬你！『紀念版』是經典，他出的是硬蕊。你 −4',
+      d1: '讀對了。冷門剋經典，剋中！他 −4', d2: '冷門剋經典，但他高你 2 星以上，剋不動。比星數，你 −3', d3: '他唬你！『紀念版』是經典，他出的是硬蕊。你 −4',
       nkB: '他唬你！提示是經典，他出的是硬蕊。', nkH: '提示是冷門，他照實出。', hon: '『自主發行』是冷門，他照實出。',
       bb: ['他唬你！『自主發行』是冷門，他出的是經典。', '他 −2', '經典剋硬蕊，但你高他 2 星以上，他剋不動。比星數。'],
       him: '冷門剋經典，但你高他 2 星以上，他剋不動。比星數，他 −2', aceGap: '經典剋王牌硬蕊，但你高他 2 星以上，他剋不動。比星數，他 −5', aceText: false,
-      aceCounter: '讀對了。王牌冷門剋經典，命中！他 −7',
+      aceCounter: '讀對了。王牌冷門剋經典，剋中！他 −7',
       see: ['你看穿了！『紀念版』是經典，他出的是冷門。', '他 −3', '', false, true, true], seeNk: '你看穿了！提示是經典，他出的是冷門。',
-      readHon: ['讀對了。硬蕊剋冷門，命中！', '『自主發行』是冷門，他照實出。', true, false],
+      readHon: ['讀對了。硬蕊剋冷門，剋中！', '『自主發行』是冷門，他照實出。', true, false],
       seeGap: ['你看穿了！『紀念版』是經典，他出的是冷門。', '你 −2', '硬蕊剋冷門，但他高你 2 星以上，剋不動。比星數。', false, true, false],
       pD3: ['他唬你！他出的是硬蕊。', '你 −4', '', true, false, false, false],
-      pHon: ['讀對了。硬蕊剋冷門，命中！', '他 −3', '他照實出。', false, false, true, false],
+      pHon: ['讀對了。硬蕊剋冷門，剋中！', '他 −3', '他照實出。', false, false, true, false],
       pBb: ['他唬你！他出的是經典。', '他 −2', '經典剋硬蕊，但你高他 2 星以上，他剋不動。比星數。', true, false, false, false],
       pSee: ['你看穿了！他出的是冷門。', '他 −3', '', false, true, true, false],
       pSeeGap: ['你看穿了！他出的是冷門。', '你 −2', '硬蕊剋冷門，但他高你 2 星以上，剋不動。比星數。', false, true, false, false],
@@ -352,10 +352,10 @@ async function synthetic(browser) {
       pReadMirror: ['他讀到你了！他出的是冷門。', '你 −3', '你上一手跟提示同色，他換了一招。', true, false, false, true],
       pReadThird: ['他讀到你了！他出的是經典。', '你 −5', '你防他唬人，他偏偏照實來。', true, false, false, true],
       pReadSaw: ['你看穿了！他出的是硬蕊。', '他 −3', '', false, true, true, false],
-      pHalfHon: ['讀對了。硬蕊剋冷門，命中！', '他 −3', '他照實出。', false, false, true, false],
+      pHalfHon: ['讀對了。硬蕊剋冷門，剋中！', '他 −3', '他照實出。', false, false, true, false],
       pHalfLie: ['他唬你！他出的是硬蕊。', '你 −4', '', true, false, false, false],
       pNone: ['冷門剋經典，被剋了。', '你 −5', '', false, false, false, false],
-      pNoneHon: ['讀對了。冷門剋經典，命中！', '他 −4', '', false, false, true, false],
+      pNoneHon: ['讀對了。冷門剋經典，剋中！', '他 −4', '', false, false, true, false],
       pFeint: ['被唬到：多扣 1'], lineOf: [true, true, true, true, true],
       mirror: '同樣是經典，比星數，他 −1', tie: '同樣是經典，比星數，一樣大，不扣。', countered: '冷門剋經典，被剋了。你 −5',
       rs: ['六手打完，比聲望條', '你剩 90%，他剩 70%：你贏', '你剩 50%，他剩 50%：一樣，算你贏'],
@@ -617,7 +617,7 @@ async function runSize(browser, w, h) {
         record('5a', size, ok5a, `slot-e：${backs.length ? `${Math.round(backs[0].t)} ms「${backs[0].who}」` : '沒有蓋著'} → ${firstCard ? `${Math.round(firstCard.t)} ms 翻成 ${firstCard.card}（他丟的 ${ex.eCard}）「${firstCard.who}」` : '沒翻'}`);
         const pileN = pileAt ? +(pileAt.pile.match(/\d+/) || [])[0] : null;
         record('5b', size, pileN === p0 - 1, `他還有：丟出前 ${p0} 張，${pileAt ? Math.round(pileAt.t) + ' ms' : '—'}「${pileAt ? pileAt.pile : ''}」`);
-        record('5c', size, okC && sameLines(ui, ex) && ex.kind === 'counter' && /命中/.test(ui.l1) && /^他 −\d$/.test(ui.l2) && /照實出/.test(ui.l3), `浮框 ${short(ui)}；clashText ${short([ex.l1, ex.l2, ex.l3])}`);
+        record('5c', size, okC && sameLines(ui, ex) && ex.kind === 'counter' && /剋中/.test(ui.l1) && /^他 −\d$/.test(ui.l2) && /照實出/.test(ui.l3), `浮框 ${short(ui)}；clashText ${short([ex.l1, ex.l2, ex.l3])}`);
         const okN = await waitChoose(page);
         const h1 = await page.evaluate(() => window.__e2e.hintNow());
         const ok5d = okN && h0.rounds === '第 1／6 手' && h1.rounds === '第 2／6 手' && h1.tx && h1.tx === h1.want && h1.tx !== h0.tx && !ATTR_WORDS.test(h1.tx) && !ATTR_WORDS.test(h0.tx);

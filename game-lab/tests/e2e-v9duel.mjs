@@ -1,9 +1,11 @@
 // tests/e2e-v9duel.mjs — v9 新牌桌（出牌前那一段 W1–W10、打開一張牌那一段 O1–O13；dev/v9/SPEC.md 第 1 節 D1、D3、D4、D9、D10、D12、D13、D14、D16、D17、D19；施工筆記 dev/v9/build/NOTES-UI.md Board B8）
 // 跑法：LAB_BASE=http://localhost:8801 node tests/e2e-v9duel.mjs（四個尺寸；LAB_SIZES 可以換；V9D_ONLY=W1,W5 只跑幾條）。這支一律帶 v9（newPage({v9:'1'})、seedRun({v9:'1'})），不看 LAB_V9。
-//   W1 舉牌：舉的那張推高、黑框、小旗「他說要出」（小旗底色＝hint.attr 那一色）；也可能＝虛線框＋「也可能」；淡掉＝eOut；相剋圖只亮一條（指向他說的那色）；泡泡＝那句話、尖角指著舉的；頂欄「第 1／6 手」；讀屏字
+//   W1 舉牌：舉的那張推高、黑框、小旗「他說要出這張」（小旗底色＝hint.attr 那一色）；也可能＝虛線框＋「也可能出這張」；淡掉＝eOut、掛「這手不出」；相剋圖只亮一條（指向他說的那色）；泡泡＝那句話、尖角指著舉的；頂欄「第 1／6 手」；讀屏字
 //   W2 手牌的詞＝view().words（實線對舉的、虛線對也可能、'unk'＝「？」）；王牌＝aceWord；每顆 12 級字以上；每張都留「本」那一格；被剋是橘色不是紅色
 //   W3 第 11 位起蓋一張：有「？」那一格；舉的那張一定亮著（D10）；蓋著那張掛也可能時手牌的虛線詞＝「？」
-//   W4 第 16 位起不舉牌的手：沒有旗、沒有虛線、沒有淡、手牌沒有詞、相剋圖三條照常
+//   W11 他手上三張每張都掛字、由左到右固定排 舉的→也可能→不出的（什麼都沒說＝三張都「可能出這張」）：平常與打開一張牌時字都 12 級以上、不淡、不疊、不蓋到屬性與隔壁；讀屏講得出哪張不出
+//       王牌小籤不被小旗蓋到；丟出去那一下（封套複本）字照丟出前的樣子、不疊到隔壁
+//   W4 第 16 位起不舉牌的手：三張都掛「可能出這張」、沒有舉、沒有淡、手牌沒有詞、相剋圖三條照常
 //   W5 手牌 6、7 張（run.handPlus）：不捲、每張露出 ≥30、封面整張在手牌區裡、王牌格在最右
 //   W6 出牌前沒有一次性小提示（小提示全部沒看過的存檔；SPEC 總則 1、D13、D14）：等 3 秒，沒有小提示、老闆沒講封套那句
 //   W7 紅色只給硬蕊（D12）：盤面每一個 HTML 元素的字色、底色、框色，接近硬蕊紅的只能在硬蕊那一色的東西裡；盤面看得見的字都 12 級以上
@@ -59,7 +61,7 @@ const board = page => page.evaluate(() => {
   const D = window.DipLabDuel, A = D.api(), v = A.view(), root = document.querySelector('.dl');
   const R = e => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
   const bks = [...document.querySelectorAll('.dl .v9s .bk[data-k]')].map(e => { const fg = e.querySelector('.fg'), sq = e.querySelector('.sq'), cs = getComputedStyle(e), sqs = getComputedStyle(sq);
-    return { k: +e.dataset.k, a: e.dataset.a || null, cls: e.className, r: R(sq), op: +cs.opacity, fg: fg ? fg.textContent : null, fgCls: fg ? fg.className : null, fgBg: fg ? getComputedStyle(fg).backgroundColor : null, fgBd: fg ? getComputedStyle(fg).borderTopStyle : null,
+    return { k: +e.dataset.k, a: e.dataset.a || null, cls: e.className, r: R(sq), op: +cs.opacity * +sqs.opacity, fg: fg ? fg.textContent : null, fgCls: fg ? fg.className : null, fgBg: fg ? getComputedStyle(fg).backgroundColor : null, fgBd: fg ? getComputedStyle(fg).borderTopStyle : null,
       q: (e.querySelector('.q') || {}).textContent || null, nm: (e.querySelector('.nm') || {}).textContent || null, bd: sqs.borderTopWidth + ' ' + sqs.borderTopStyle, ol: sqs.outlineStyle }; });
   const tiles = [...document.querySelectorAll('.dl .hand .tile')].map(t => { const ws = [...t.querySelectorAll('.v9w')];
     return { i: t.dataset.i, r: R(t), up: t.classList.contains('up'), w: ws.map(x => ({ t: x.textContent, k: x.dataset.w, d: x.classList.contains('d'), fs: parseFloat(getComputedStyle(x).fontSize), h: x.getBoundingClientRect().height, col: getComputedStyle(x).color, bd: getComputedStyle(x).borderTopStyle })),
@@ -87,12 +89,12 @@ async function runSize(browser, w, h) {
       const ok = await toDuel(page, { pos: 3 });
       const b = await board(page), sc = await noScroll(page);
       if (want('W1')) {
-        const R = b.raise, M = b.may, up = b.bks.find(x => x.k === R), others = b.bks.filter(x => x.k !== R && x.k !== M);
-        const upOk = !!up && /\bup\b/.test(up.cls) && up.fg === b.ui.raise && up.fgBg === RGB[b.hintAttr] && b.bks.filter(x => x.fg === b.ui.raise).length === 1 && up.bd.startsWith('3px solid')
+        const R = b.raise, M = b.may, up = b.bks.find(x => x.k === R), others = b.bks.filter(x => x.k !== R && x.k !== M), UP = b.ui.raise + b.ui.raiseTail, MAY = b.ui.may + b.ui.mayTail;
+        const upOk = !!up && /\bup\b/.test(up.cls) && up.fg === UP && up.fgBg === RGB[b.hintAttr] && b.bks.filter(x => x.fg === UP).length === 1 && up.bd.startsWith('3px solid')
           && b.bks.filter(x => x.k !== R).every(x => x.r.t - up.r.t >= 14);
         const may = M == null ? null : b.bks.find(x => x.k === M);
-        const mayOk = M == null ? b.bks.every(x => x.fg !== b.ui.may) : !!may && /\bmay\b/.test(may.cls) && may.fg === b.ui.may && may.fgBd === 'dashed' && may.ol === 'dashed';
-        const outOk = (b.eOut || []).every(k => { const x = b.bks.find(y => y.k === k); return x && /\bout\b/.test(x.cls) && x.op < 0.5 && !x.fg; }) && others.every(x => (b.eOut || []).includes(x.k));
+        const mayOk = M == null ? b.bks.every(x => x.fg !== MAY) : !!may && /\bmay\b/.test(may.cls) && may.fg === MAY && may.fgBd === 'dashed' && may.ol === 'dashed';
+        const outOk = (b.eOut || []).every(k => { const x = b.bks.find(y => y.k === k); return x && /\bout\b/.test(x.cls) && x.op < 0.5 && x.fg === b.ui.out; }) && others.every(x => (b.eOut || []).includes(x.k));
         const tri = await triTones(page), lit = Object.keys(tri).filter(e => tri[e] === 'g');
         const triOk = lit.length === 1 && lit[0][1] === b.hintAttr && Object.keys(tri).filter(e => e !== lit[0]).every(e => tri[e] === 'f');
         const topOk = /第 1 手/.test(b.top) && !/／/.test(b.top) && /第 3 位/.test(b.top);
@@ -171,12 +173,61 @@ async function runSize(browser, w, h) {
     try {
       const ok = await toDuel(page, { pos: 16, seedKey: '20261109' });
       const b = await board(page);
-      const flat = b.bks.every(x => !/\b(up|may|out)\b/.test(x.cls) && !x.fg) && b.tiles.every(t => !t.w.length);
+      const flat = b.bks.every(x => !/\b(up|may|out)\b/.test(x.cls) && x.op === 1 && x.fg === b.ui.any + b.ui.anyTail) && b.tiles.every(t => !t.w.length);
       const tri = await triTones(page), triOk = Object.values(tri).length === 3 && Object.values(tri).every(t => t === 'k');
       record('W4', size, ok && b.v9b && b.raise == null && b.words == null && flat && !b.pt && b.bks.length === 3 && triOk && !errs(page).length,
         `raise ${b.raise}、words ${J(b.words)}；封套 ${b.bks.map(x => x.cls).join(' | ')}；泡泡「${b.hintTx}」（${b.hintKind}）尖角 ${b.pt}；相剋圖 ${J(tri)}`);
     } catch (e) { record('W4', size, false, 'exception ' + e.message); }
     await ctx.close();
+  }
+
+  // ---- W11 他手上三張每張都掛字、由左到右固定排（店主 2026-12-22「然後這是啥意思？」「他說要出 也可能硬蕊 也可能冷門？」）----
+  if (want('W11')) {
+    // 三種局面：第 3 位（舉＋也可能＋不出）、第 13 位（只有舉＝另外兩張都不出、其中一張蓋著）、第 16 位（什麼都沒說＝三張都有可能）；各量平常那一排與打開一張牌時
+    for (const [pos, seedKey, tag] of [[3, '20261107', '舉＋也可能'], [13, '20261108', '只有舉'], [16, '20261109', '沒說'], [6, '20261110', '不出的是王牌']]) {
+      const { ctx, page } = await fresh();
+      try {
+        const ok = await toDuel(page, { pos, seedKey });
+        const look = () => page.evaluate(() => {
+          const B = e => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
+          const op = e => { let o = 1; for (let x = e; x && x.nodeType === 1; x = x.parentElement) o *= +getComputedStyle(x).opacity; return o; };
+          const cx = document.createElement('canvas').getContext('2d'), inkOf = e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), cs = getComputedStyle(e); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m = cx.measureText(e.textContent), k = r.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent), y = r.top + m.fontBoundingBoxAscent * k; return { l: r.left, r: r.right, t: y - m.actualBoundingBoxAscent * k, b: y + m.actualBoundingBoxDescent * k }; };   // 字真正有墨的範圍（字框比字高，「？」尤其差很多；k＝封套縮小的比例）
+          const vis = f => [...f.childNodes].filter(n => n.nodeType === 3 || getComputedStyle(n).display !== 'none').map(n => n.textContent).join('');
+          const v = window.DipLabDuel.api().view(), row = document.querySelector('.dl .v9s'), hit = (x, y) => Math.min(x.r, y.r) - Math.max(x.l, y.l) > 0.5 && Math.min(x.b, y.b) - Math.max(x.t, y.t) > 0.5;
+          const list = [...row.querySelectorAll('.bk[data-k]')].map(e => { const f = e.querySelector('.fg');
+            return { k: +e.dataset.k, sq: B(e.querySelector('.sq')), nm: inkOf(e.querySelector('.nm, .q')), at: B(e.querySelector('.at')), t: f ? vis(f) : null, f: B(f), fs: f ? parseFloat(getComputedStyle(f).fontSize) : 0, op: f ? op(f) : 0 }; });
+          const fl = list.filter(x => x.f), nmrow = B(document.querySelector('.dl .dl-e .hp') || document.querySelector('.dl .dl-e')), bad = [];
+          fl.forEach((x, i) => { if (x.fs < 12) bad.push('字小'); if (x.op < 1) bad.push('字淡'); if (x.f.l < 0 || x.f.r > innerWidth) bad.push('出畫面'); if (hit(x.f, x.nm)) bad.push('蓋到屬性'); if (x.at && hit(x.f, x.at)) bad.push('蓋到王牌'); if (nmrow && x.f.t < nmrow.b - 0.5) bad.push('碰到血條');
+            if (Math.abs((x.f.l + x.f.r) / 2 - (x.sq.l + x.sq.r) / 2) > 1.5) bad.push('沒對中'); fl.forEach((y, j) => { if (j > i && hit(x.f, y.f)) bad.push('兩面疊到'); if (j !== i && hit(x.f, y.sq)) bad.push('蓋到隔壁'); }); });
+          return { raise: v.raise, may: v.may, out: v.eOut, list: list.slice().sort((x, y) => x.sq.l - y.sq.l).map(x => ({ k: x.k, t: x.t, ace: !!x.at })), bad, open: document.querySelector('.dl').classList.contains('v9open'), aria: row.getAttribute('aria-label'), ui: window.DipLabContent.v9.duel.ui };
+        });
+        const a = await look(), U = a.ui, wantOrd = a.raise == null && a.may == null ? [0, 1, 2] : [a.raise, a.may, ...(a.out || [])].filter(k => k != null);
+        const word = (x, k, open) => x.raise == null && x.may == null ? U.any + (open ? '' : U.anyTail) : k === x.raise ? U.raise + (open ? '' : U.raiseTail) : k === x.may ? U.may + (open ? '' : U.mayTail) : U.out;
+        const good = (x, open) => x.open === open && J(x.list.map(y => y.k)) === J(wantOrd) && x.list.every(y => y.t === word(x, y.k, open)) && !x.bad.length;
+        const shape = pos === 3 ? a.raise != null && a.may != null && a.out.length === 1 : pos === 13 ? a.raise != null && a.may == null && a.out.length === 2 : pos === 6 ? a.raise != null && a.out.length === 1 && a.list[2].ace : a.raise == null && a.may == null;
+        const ariaOk = !(a.out || []).length || a.aria.includes(U.outAria.replace('{a}', ''));
+        await tapAt(page, '.dl .hand .tile[data-i="1"] .cvw'); await sleep(700);
+        const o = await look(), sc = await noScroll(page);
+        record('W11', size + ' ' + tag, ok && shape && good(a, false) && good(o, true) && ariaOk && scrollOk(sc) && !errs(page).length,
+          `平常 ${a.list.map(x => x.t).join('｜')}${a.bad.length ? ' 不對 ' + J(a.bad) : ''}；打開 ${o.list.map(x => x.t).join('｜')}${o.bad.length ? ' 不對 ' + J(o.bad) : ''}；排法 ${J(a.list.map(x => x.k))}（舉 ${a.raise}、也可能 ${a.may}、不出 ${J(a.out)}）；讀屏「${a.aria}」；捲 ${J(sc)}`);
+      } catch (e) { record('W11', size + ' ' + tag, false, 'exception ' + e.message); }
+      await ctx.close();
+    }
+    // 丟出去那一下：封套複本照丟出那一刻的字（只寫前半句），不然小旗變長、疊到隔壁
+    { const { ctx, page } = await fresh();
+      try {
+        const ok = await toDuel(page, { pos: 3, seedKey: '20261107' }, { q: Q('') });
+        await tapAt(page, '.dl .hand .tile[data-i="1"] .cvw'); await sleep(700);
+        const vis = `f => [...f.childNodes].filter(n => n.nodeType === 3 || getComputedStyle(n).display !== 'none').map(n => n.textContent).join('')`;
+        const before = await page.evaluate(vis => { const V = (0, eval)(vis), read = p => [...p.querySelectorAll('.bk[data-k]')].map(e => { const f = e.querySelector('.fg'), r = f && f.getBoundingClientRect(); return { k: +e.dataset.k, t: f ? V(f) : '', l: r ? r.left : 0, r: r ? r.right : 0 }; }).sort((a, b) => a.l - b.l);
+          window.__rv = null; new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList && n.classList.contains('v9f') && !window.__rv) window.__rv = read(n); }))).observe(document.querySelector('.dl'), { childList: true, subtree: true });
+          return read(document.querySelector('.dl .v9s')); }, vis);
+        await tapAt(page, '.dl .v9o .v9go');
+        const rv = await page.waitForFunction(() => window.__rv, null, { timeout: 6000 }).then(h => h.jsonValue(), () => null);
+        const lap = l => l.some((x, i) => i && l[i - 1].r > x.l + 0.5);
+        record('W11', size + ' 丟出去', ok && !!rv && before.length === 3 && J(rv.map(x => [x.k, x.t])) === J(before.map(x => [x.k, x.t])) && !lap(before) && !lap(rv) && !errs(page).length, `丟出前 ${before.map(x => x.t).join('｜')}；複本 ${rv ? rv.map(x => x.t).join('｜') : '沒出現'}${rv && lap(rv) ? '（字疊到隔壁）' : ''}`);
+      } catch (e) { record('W11', size + ' 丟出去', false, 'exception ' + e.message); }
+      await ctx.close(); }
   }
 
   // ---- W5 手牌 6、7 張 ----
@@ -642,11 +693,12 @@ async function runSize(browser, w, h) {
       const look = () => page.evaluate(() => {
         const T = e => { if (!e) return null; const g = document.createRange(); g.selectNodeContents(e); const b = g.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
         const B = e => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
+        const cx = document.createElement('canvas').getContext('2d'), inkOf = e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), cs = getComputedStyle(e); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m = cx.measureText(e.textContent), k = r.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent), y = r.top + m.fontBoundingBoxAscent * k; return { l: r.left, r: r.right, t: y - m.actualBoundingBoxAscent * k, b: y + m.actualBoundingBoxDescent * k }; };   // 字真正有墨的範圍（字框比字高，「？」尤其差很多；k＝封套縮小的比例）
         const hit = (x, y, e) => !!x && !!y && Math.min(x.r, y.r) - Math.max(x.l, y.l) > e && Math.min(x.b, y.b) - Math.max(x.t, y.t) > e;
         const v = window.DipLabDuel.api().view(), out = [];
         document.querySelectorAll('.dl .v9s .bk[data-k]').forEach(b => {
           const fg = B(b.querySelector('.fg')), nm = b.querySelector('.nm, .q'), at = b.querySelector('.at'), sl = b.querySelector('.sld'), sq = B(b.querySelector('.sq'));
-          const n = T(nm), ink = n && { l: n.l, r: n.r, t: n.t + 1, b: n.b - 1 };
+          const n = T(nm), ink = nm && inkOf(nm);
           out.push({ k: b.dataset.k, up: b.classList.contains('up'), ace: !!at, seal: !!sl, bad: [hit(fg, ink, 0.5) ? '小旗蓋到屬性' : '', at && hit(fg, B(at), 0.6) ? '小旗蓋到王牌' : '', at && hit(T(at), n, 0.5) ? '王牌疊到屬性' : '', sl && hit(T(sl), n, 0.5) ? '封住疊到屬性' : '',
             sl && getComputedStyle(sl).borderTopWidth !== '0px' ? '封住有框' : '', [n, T(at), T(sl)].some(x => x && (x.l < sq.l - 0.6 || x.r > sq.r + 0.6 || x.t < sq.t - 2 || x.b > sq.b + 2)) ? '字超出封套' : ''].filter(Boolean) });
         });
@@ -1017,7 +1069,7 @@ async function runSize(browser, w, h) {
     return { n: v.n, deck: d.deck === true, hand: d.p.hand.map(c => c.id), draw: d.p.draw.map(c => c.id), pool: v.pool, pl: P && { r: R(P), cls: P.className, n: P.querySelector('.n').textContent, lb: P.querySelector('.lb').textContent, aria: P.getAttribute('aria-label'), fs: [...P.querySelectorAll('.n,.lb')].map(e => parseFloat(getComputedStyle(e).fontSize)) },
       tiles: [...document.querySelectorAll('.dl .hand .tile')].map(t => ({ i: t.dataset.i, r: R(t), vis: getComputedStyle(t).visibility, z: t.style.zIndex })), ghost: document.querySelectorAll('.dl .v9pg').length, wait: document.querySelectorAll('.dl .v9pw').length, over: d.over }; });
   const apart = (a, b) => a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1;
-  const plOk = s => !!s.pl && s.pl.lb === '卡池' && s.pl.n === String(s.pool) && s.pl.aria === `卡池還有 ${s.pool} 張` && s.pl.fs.every(x => x >= 12) && s.tiles.every(t => apart(t.r, s.pl.r));
+  const plOk = s => !!s.pl && s.pl.lb === '背包' && s.pl.n === String(s.pool) && s.pl.aria === `背包還有 ${s.pool} 張` && s.pl.fs.every(x => x >= 12) && s.tiles.every(t => apart(t.r, s.pl.r));
   if (want('K1')) {
     const { ctx, page } = await fresh();
     try {
@@ -1258,7 +1310,7 @@ async function runSize(browser, w, h) {
       let hits = 0;   // 打到他被扣一次為止（最多六手；每手挑剋得中的那張）
       for (let k = 1; k <= 6 && !hits; k++) { await page.evaluate(() => { const a = window.DipLabDuel.api(), E = window.DipLabEngine, d = a.duel(), L = E.legalActions(d).filter(q => !q.ace && !q.apex), P = d.plan; a.play(L.find(q => E.beats(q.attr, P.attr) && d.p.hand[q.i][q.attr] >= d.e.hand[P.idx][P.attr] - 1) || L[0]); });
         await page.waitForFunction(() => window.DipLabDuel.api().waiting(), null, { timeout: 12000 }).catch(() => {}); await sleep(1500); hits = await page.evaluate(() => window.__fl.filter(x => /^−\d+$/.test(x.t) && !x.mine).length); if (!hits) { await tapAt(page, '.dl .dl-t'); await duelReady(page, 15000); } }
-      const fl = await page.evaluate(() => window.__fl), sc = await noScroll(page), flOk = hits > 0 && fl.every(x => x.out <= 0.5) && fl.some(x => x.t.includes('2') && /牌組/.test(x.t));
+      const fl = await page.evaluate(() => window.__fl), sc = await noScroll(page), flOk = hits > 0 && fl.every(x => x.out <= 0.5) && fl.some(x => x.t.includes('2') && /少了/.test(x.t));
       record('N4', size, ok && cutOk && flOk && scrollOk(sc) && !errs(page).length, `拿牌：${p0}→${c.left} 張、${J(c.st)}、小字「${c.f}」${c.ffs} 級壓到提示 ${c.onTx}／手牌 ${c.onHand}、收乾淨 ${J(gone)} ${cutOk}；浮字（切掉幾 px）${fl.map(x => x.t + ' ' + Math.round(x.out)).join('、')} ${flOk}；捲 ${J(sc)}`);
     } catch (e) { record('N4', size, false, 'exception ' + e.message); }
     await ctx.close();
