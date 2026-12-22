@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>dip 黑膠 · 無止盡品味試煉（beta）</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/space-mono.css?v=1">
 <style>
   /* iOS 的 <button> 預設字色是系統藍，沒明寫 color 的按鈕在 iPhone 上會整片變藍 */
   button { color: inherit; }
@@ -551,7 +550,7 @@
 <!-- 讀取後台設定（gameConfig/roguelike）。讀不到就用內建預設，離線仍可玩。 -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, where, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, setDoc, collection, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   window.__rogueCfg = (async () => {
     try {
@@ -694,13 +693,6 @@
         const id=cardId||((artist||'')+'|'+(album||'')).toLowerCase().replace(/\//g,'-').trim();
         const ov=await readAlbumOverride(artist,album,cardId);
         return { previewUrl:ov?.previewUrl||'', previewStatus:ov?.previewStatus||window.DipPreviewStatus?.[id]||'', previewResolved:true };
-      };
-      // 後台入庫的頂級牌卡池（card_catalog 標 apex==true 的 300 張）：一次撈回 [{artist,album,tier}]
-      window.__getApexTiers = async () => {
-        try {
-          const snap = await getDocs(query(collection(db,'card_catalog'), where('apex','==',true)));
-          return snap.docs.map(d=>{ const x=d.data(); return { artist:x.artist||'', album:x.album||'', tier:x.tier||'' }; });
-        } catch(e){ return []; }
       };
       const s = await getDoc(doc(db,'gameConfig','roguelike'));
       return s.exists() ? s.data() : null;
@@ -875,7 +867,11 @@ const _neoNorm = (s) => (s||'').toLowerCase()
   .replace(/\s+/g,' ').trim();
 const NEOCLASSIC_MAP = {};
 NEOCLASSIC_LIST.forEach(x=>{ NEOCLASSIC_MAP[_neoNorm(x.artist)+'|'+_neoNorm(x.album)] = x; });
-const neoAceOf = (artist,album) => { const n=NEOCLASSIC_MAP[_neoNorm(artist)+'|'+_neoNorm(album)]; return n?n.tier:null; };
+// 頂點牌以卡池為準（seed_cards.json 第 9 欄；2026-11-04 店主裁定），用藝人＋專輯全名比對，由下面的 seedReady 填入。
+// 以前每開一次就向資料庫讀八百多筆頂點名單，再用上面那個「只留英數字」的寫法比對——中文、日文、韓文名字洗完都是空字串，
+// 彼此全部相等，上千張一般卡因此變成頂點。
+const ACE_BY_KEY = {};
+const neoAceOf = (artist,album) => { const n=NEOCLASSIC_MAP[_neoNorm(artist)+'|'+_neoNorm(album)]; return ACE_BY_KEY[(artist+'|'+album).toLowerCase()] || (n?n.tier:null); };
 const NEO_ACE_STATS = { hall:[7,1,1], pearl:[1,7,1], heresy:[1,1,7] };
 function applyNeoAce(c){
   if(c.ace) return c;
@@ -885,36 +881,6 @@ function applyNeoAce(c){
 }
 POOL.forEach(applyNeoAce);   // 內建卡池先掃一輪（如 Kind of Blue → 殿堂 7 星）
 
-// ---------- 頂級牌卡池（後台入庫 300 張；card_catalog.apex==true）----------
-// 匯入後併進 NEOCLASSIC_MAP（同一份判定表）→ 內建卡池 / 動態卡池 / 樂歷收藏 / 唱片櫃種子全部升級成王牌。
-// Firebase 模組比本腳本晚載入 → 輪詢等 __getApexTiers 就緒；離線/失敗就靜默略過（不影響開局）。
-let _apexReady = null;
-function loadApexAces(){
-  if(_apexReady) return _apexReady;
-  _apexReady = (async()=>{
-    try{
-      const t0=Date.now();
-      while(!window.__getApexTiers && Date.now()-t0<5000) await new Promise(r=>setTimeout(r,100));
-      if(!window.__getApexTiers) return;
-      const list = await window.__getApexTiers();
-      let n=0;
-      for(const x of (list||[])){
-        if(!x || !NEO_ACE_STATS[x.tier] || !x.artist || !x.album) continue;
-        NEOCLASSIC_MAP[_neoNorm(x.artist)+'|'+_neoNorm(x.album)] = { artist:x.artist, album:x.album, tier:x.tier };
-        n++;
-      }
-      if(!n) return;
-      POOL.forEach(applyNeoAce);
-      if(DYNAMIC_POOL.length){ DYNAMIC_POOL.forEach(applyNeoAce); saveDynPool(); }
-      // 樂歷收藏裡先前以普卡身分抽到的頂級牌也補正
-      if(typeof META==='object' && META && Array.isArray(META.collection) && META.collection.length){
-        META.collection.forEach(applyNeoAce); saveMeta();
-      }
-    }catch(e){}
-  })();
-  return _apexReady;
-}
-loadApexAces();
 
 // ---------- 動態卡池（同「類型挑片／直接來一張」抓取邏輯：/claude 由 AI 推真實專輯，/spotify-search 驗封面，/album-rating 取三圍）----------
 // 內建 POOL 打底、離線可玩；DYNAMIC_POOL 在背景慢慢長大並存 localStorage，讓每回合抽牌跨遍「全世界」真實專輯、不再老是那幾張。
@@ -985,6 +951,11 @@ const seedReady = (async()=>{
           POOL.push(applyNeoAce({artist,album,classic:c,obscurity:o,accessibility:a,year,ace:null}));
         }
         if(aces.length){ ACES.length=0; ACES.push(...aces); }
+        // 頂點名單到了：內建備援池、動態卡池、樂歷收藏裡同一張也掛上王牌身分
+        for(const c of aces) ACE_BY_KEY[_k(c)] = c.ace;
+        POOL.forEach(applyNeoAce);
+        if(DYNAMIC_POOL.length){ DYNAMIC_POOL.forEach(applyNeoAce); saveDynPool(); }
+        if(typeof META==='object' && META && Array.isArray(META.collection) && META.collection.length){ META.collection.forEach(applyNeoAce); saveMeta(); }
         // 內建備援池那批（Kid A、Spiderland、Loveless…）是王牌、不在一般卡列裡，
         // 上面補年份時涵蓋不到 → 用王牌清單再回頭補一次，否則這些知名盤偏偏不顯示年份。
         const yearByKey = new Map();
@@ -3125,8 +3096,8 @@ async function renderSeedSelect(){
     while(!window.__rogueAuthReady && Date.now()-t0<2500) await new Promise(r=>setTimeout(r,80));
     if(window.__rogueAuthReady) await Promise.race([ window.__rogueAuthReady, new Promise(r=>setTimeout(r,2500)) ]);
   }catch(e){}
-  // 等頂級牌卡池併入判定表（最多等 2.5s）→ 隨機發牌/唱片櫃種子才會正確顯示王牌
-  try{ await Promise.race([ loadApexAces(), new Promise(r=>setTimeout(r,2500)) ]); }catch(e){}
+  // 等卡池檔併入（最多等 2.5s）→ 隨機發牌/唱片櫃種子才會正確顯示王牌
+  try{ await Promise.race([ seedReady, new Promise(r=>setTimeout(r,2500)) ]); }catch(e){}
   const user = window.__rogueUser ? window.__rogueUser() : null;
   RUN._loggedIn = !!user;
   if(!RUN._randomShelf) RUN._randomShelf = buildRandomShelf();

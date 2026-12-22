@@ -30,8 +30,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/space-mono-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/space-mono-700.woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
   <!-- 提早開始下載：主程式要等這三支 Firebase 到齊才會跑，跑了才知道要抓店內清單；先講好就能同時抓 -->
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js">
@@ -39,7 +40,7 @@
   <link rel="preload" href="/data/shop/inventory.json" as="fetch" crossorigin>
   <link rel="preload" href="/data/shop/cards.json" as="fetch" crossorigin>
   <link rel="preload" href="/data/shop/pending-meta.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="dip-draw-anim.css?v=1">
+<link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <link rel="stylesheet" href="dip-nav.css?v=1">
 <link rel="stylesheet" href="site.css?v=1">
 </head>
@@ -278,7 +279,7 @@
 <script src="dip-cover.js?v=1"></script>
 <script src="dip-shop.js?v=1"></script>
 <script src="dip-nav.js?v=1"></script>
-<script src="dip-draw-anim.js?v=6"></script>
+<script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-genre-tree.js?v=5"></script>
 <script src="dip-tune.js?v=77"></script>
 <script src="dip-artist-intro.js?v=2"></script>
@@ -1499,7 +1500,7 @@
     if (d.previewUrl || d.unavailable) resolveSpotifyBtn(artist, album, el('cdStreaming')); else resolveBandcampBtn(artist, album, el('cdStreaming'));
 
     if (!d.coverUrl && !shotsOf(d).length) {
-      d.coverUrl = DipCover.safe((await resolveCardAssets(artist, album)).coverUrl);
+      d.coverUrl = DipCover.safe(await coverOf(artist, album));
       if (mine() && d.coverUrl) el('cdPhotos').insertAdjacentHTML('beforeend', coverImg(d.coverUrl, 520, { eager: true }));
     }
     if (!d.ratings) {
@@ -1924,15 +1925,14 @@
     _asSetHits(ranked.map(r => r.row), head(`${readLabel}：${readLine}${exact ? '' : '<br>沒有完全相符的，以下是同藝人或名字相近的專輯。'}`));
   }
 
-  // 背景批次補封面（card_catalog 校正圖優先，與抽卡結果頁同一條 resolveCardAssets）
+  // 背景批次補封面（card_catalog 校正圖優先，與抽卡結果頁同一套來源）
   let _asCoverToken = 0;
   async function _asFillCovers() {
     const token = ++_asCoverToken;
     const pending = _asResults.map((c, i) => [c, i]).filter(([c]) => !c._cover && !shopByKey.get(shopKeyOf(c.artist, c.album))?.cover);
     for (let start = 0; start < pending.length && token === _asCoverToken; start += 6) {
       await Promise.allSettled(pending.slice(start, start + 6).map(async ([c, i]) => {
-        const a = await resolveCardAssets(c.artist, c.album);
-        c._cover = DipCover.safe(a.coverUrl);
+        c._cover = DipCover.safe(await coverOf(c.artist, c.album));
         if (token !== _asCoverToken || !c._cover) return;
         const box = document.querySelector(`#asResults a[data-as="${i}"] .rc-cover`);
         if (box && !box.querySelector('img')) box.insertAdjacentHTML('beforeend', coverImg(c._cover, 230));
@@ -2905,11 +2905,7 @@
         void window.DipPlayer?.warmAlbum?.({ artist: card.artist, album: card.album });
       }
       const assets = await resolveCardAssets(card.artist, card.album);
-      if (qzAnim) {
-        if (assets.coverUrl) { qzAnim.state.cover = bigCover(assets.coverUrl); qzAnim.state.apex = !!card.tier; qzAnim.state.ready = true; }
-        else qzAnim.state.fail = true;
-        await qzAnim.done;
-      }
+      await revealDraw(qzAnim, assets.coverUrl, card.artist, card.album, !!card.tier);
       if (run !== viewSeq) return;
       // 心情描述寫的是使用者今天的狀態，所以用判定出的心情，不用借來的鄰居心情
       const moodInfo = moodData.moods?.[mood];
@@ -2970,11 +2966,7 @@
 
       // 封面走和其他玩法同一條（後台修過的圖優先），不再直接拿 Spotify 的，那會把修好的圖又蓋回去
       const [assets] = await Promise.all([resolveCardAssets(pick.artist, pick.album), loadCardPool().catch(() => {})]);
-      if (qzAnim) {
-        if (assets.coverUrl) { qzAnim.state.cover = bigCover(assets.coverUrl); qzAnim.state.ready = true; }
-        else qzAnim.state.fail = true;
-        await qzAnim.done;
-      }
+      await revealDraw(qzAnim, assets.coverUrl, pick.artist, pick.album);
       if (run !== viewSeq) return;
 
       await showQuizResult({
@@ -3018,10 +3010,7 @@
       // 15% stock, 15% reel, 70% global AI
       if (rand < 0.15 && stockPool.length) {
         const pick = stockPool[Math.floor(Math.random() * stockPool.length)];
-        if (qzAnim) {
-          qzAnim.state.cover = pick.photos[0]; qzAnim.state.ready = true;
-          await qzAnim.done;
-        }
+        await revealDraw(qzAnim, pick.photos[0], pick.artist, pick.album);
         await showQuizResult({ ...await stockCardOf(pick), reason: '', _streaming: true });
         daHandoffTo('#quizContent');
         const reasonEl = document.querySelector('#quizContent .quiz-result-reason');
@@ -3038,11 +3027,7 @@
         const pick = freshReels[Math.floor(Math.random() * freshReels.length)];
         // reel 也走正式卡那條資產鏈：封面、串流連結、固定試聽、三軸都用現成資料（見 reelAssetsOf）
         const reelFields = await reelAssetsOf(pick);
-        if (qzAnim) {
-          if (reelFields._coverUrl) { qzAnim.state.cover = reelFields._coverUrl; qzAnim.state.ready = true; }
-          else qzAnim.state.fail = true;   // 連 Spotify 都查不到封面才跳過動畫（結果頁會退回 IG 嵌入）
-          await qzAnim.done;
-        }
+        await revealDraw(qzAnim, reelFields._coverUrl, pick.artist, pick.title || '');   // 連 Spotify 都查不到封面才跳過動畫（結果頁會退回 IG 嵌入）
         await showQuizResult({ type: 'reel', id: pick.id, artist: pick.artist, album: pick.title || '', reason: '', _streaming: true, ...reelFields });
         if (reelFields._coverUrl) daHandoffTo('#quizContent');
         const reasonEl = document.querySelector('#quizContent .quiz-result-reason');
@@ -3183,11 +3168,7 @@ ${seenList}
         verified = { rec: lastRec, spotifyResult: { imageUrl: null, spotifyUrl: null } };
       }
       if (!verified) throw new Error('找不到合適的推薦，請再試一次');
-      if (qzAnim) {
-        if (verified.spotifyResult.imageUrl) { qzAnim.state.cover = verified.spotifyResult.imageUrl; qzAnim.state.ready = true; }
-        else qzAnim.state.fail = true;      // 只在 YT 找到、無封面可翻
-        await qzAnim.done;
-      }
+      await revealDraw(qzAnim, verified.spotifyResult.imageUrl, verified.rec.artist, verified.rec.album);   // 只在 YT 找到的沒封面可翻，跳過動畫
       await showQuizResult({ type: 'global', artist: verified.rec.artist, album: verified.rec.album, reason: '', _coverUrl: verified.spotifyResult.imageUrl, _spotifyUrl: verified.spotifyResult.spotifyUrl, _bandcampUrl: verified.spotifyResult.bandcampUrl, _ytUrl: verified.spotifyResult.ytUrl, _streaming: true });
       daHandoffTo('#quizContent');
       const reasonEl = document.querySelector('#quizContent .quiz-result-reason');
@@ -3208,11 +3189,22 @@ ${seenList}
   // ── 結果頁共用（心情選歌與其他四種玩法）──
   // 抽卡動畫飛進來的封面與結果頁的大圖必須是同一個網址，接軌才不會閃一下重載
   const bigCover = url => DipCover.thumb(DipCover.safe(url), DipCover.px(360));
+  // link 有給（就算還是空的）就先包成連結，串流網址查到再補上；沒給＝這張封面不當連結
   function resultCoverHtml(url, link) {
     const u = DipCover.safe(url), href = DipCover.safe(link);
     if (!u) return '';
     const img = `<img class="quiz-result-cover" src="${escapeCollectionHtml(bigCover(u))}" data-full="${escapeCollectionHtml(u)}" alt="">`;
-    return href ? `<a class="quiz-result-cover-link" href="${escapeCollectionHtml(href)}" target="_blank" rel="noopener">${img}</a>` : img;
+    if (link === undefined) return img;
+    return `<a class="quiz-result-cover-link"${href ? ` href="${escapeCollectionHtml(href)}" target="_blank" rel="noopener" aria-label="到串流平台聽這張"` : ''}>${img}</a>`;
+  }
+  // 封面交給抽卡動畫翻牌；沒有封面就跳過動畫。名字是備用的：圖太慢時牌面先印藝人與片名，不翻出白卡
+  async function revealDraw(anim, url, artist, album, apex) {
+    if (!anim) return;
+    if (DipCover.safe(url)) {
+      if (apex !== undefined) anim.state.apex = !!apex;
+      Object.assign(anim.state, { cover: bigCover(url), name: [artist, album], ready: true });
+    } else anim.state.fail = true;
+    await anim.done;
   }
   // 結果頁下方：店裡曲風最接近的四張，看得到片名與價格（以前隨機放四張，只有縮圖和藝人名）。
   // 從店內挖寶進來的本來就只抽店裡的，不必再推。
@@ -3329,7 +3321,7 @@ ${seenList}
       paintResultTier('quizContent', result, null);
     } else renderAlbumRatings(qzDataArtist, qzDataAlbum, document.getElementById('quizContent'), qzTier)
       .then(r => paintResultTier('quizContent', result, r));
-    resolveBandcampBtn(result.artist, result.album, document.getElementById('quizContent'));
+    resolveBandcampBtn(qzDataArtist, qzDataAlbum, document.getElementById('quizContent'));
     // 抽到即自動試聽，與類型挑片一致；串流中的結果等文字跑完再播，免得邊打字邊出聲。
     if (qzCanPreview && !result._streaming && !(result._previewUnavailable && !result._previewUrl)) {
       gpPlayPreview(false, result);
@@ -3599,6 +3591,20 @@ ${seenList}
       + '</div>';
   }
 
+  // 同一張的封面與串流連結只查一次：抽卡時先開始查，結果頁的按鈕接同一個答案（沒查到的不記，下次再問）
+  const _linksSoon = new Map();
+  function linksOf(artist, album) {
+    const key = _spotifyCacheKey(artist, album);
+    if (!_linksSoon.has(key)) {
+      _linksSoon.set(key, fetchSpotifyCover(artist, album).catch(() => ({})).then(r => { if (!r.imageUrl && !r.spotifyUrl) _linksSoon.delete(key); return r; }));
+    }
+    return _linksSoon.get(key);
+  }
+  // 只要封面：目錄裡有就用，沒有才問 Spotify／Bandcamp（清單、詳情、對戰選牌用，不順便查串流連結）
+  const coverOf = async (artist, album) => (await catalogCover(artist, album)) || (await linksOf(artist, album)).imageUrl || '';
+  const linkTo = (a, url) => { if (a && url && a.isConnected && !a.hasAttribute('href')) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('disabled'); } };
+  const linkCover = (a, url) => { if (a && url && !a.hasAttribute('href')) { linkTo(a, url); a.setAttribute('aria-label', '到串流平台聽這張'); } };
+
   // 背景補上 Bandcamp 直連：查到就啟用按鈕，查不到就維持灰色不能按。
   // （streamingBtnsHtml 在 bandcampUrl 未知時會先給灰色 placeholder，這裡才去問 Bandcamp。）
   // 背景補上 Spotify 直連。兩支端點都有快取，同一張卡只有第一次會真的打 Spotify API：
@@ -3606,31 +3612,25 @@ ${seenList}
   //   （/spotify-album-link 退路已拿掉：它只比藝人、不比專輯名，會給同藝人別張。2026-11-17）
   async function resolveSpotifyBtn(artist, album, containerEl) {
     if (!containerEl) return;
-    const btn = containerEl.querySelector('.streaming-btn[data-platform="spotify"]');
-    if (!btn || btn.hasAttribute('href')) return;
-    const q = `artist=${encodeURIComponent(artist)}&album=${encodeURIComponent(album)}`;
-    const get = path => fetch(`${WORKER_URL}/${path}?${q}`).then(x => x.ok ? x.json() : {}).catch(() => ({}));
-    const sr = await get('spotify-search');
-    let url = sr.spotifyUrl;
+    const btn = containerEl.querySelector('.streaming-btn[data-platform="spotify"]:not([href])'), cover = containerEl.querySelector('.quiz-result-cover-link:not([href])');
+    if (!btn && !cover) return;
     // 2026-11-17 拿掉 /spotify-album-link 退路：它只比藝人、不比專輯名，取同藝人第一張就回（John Zorn《Cobra》→《Cobra-Tokyo Operations '94》）。只用 /spotify-search，查不到就灰。
-    if (url && btn.isConnected) {
-      btn.href = url; btn.target = '_blank'; btn.rel = 'noopener'; btn.removeAttribute('disabled');
-    }
+    const sr = await (_linksSoon.get(_spotifyCacheKey(artist, album))
+      || fetch(`${WORKER_URL}/spotify-search?artist=${encodeURIComponent(artist)}&album=${encodeURIComponent(album)}`).then(x => x.ok ? x.json() : {}).catch(() => ({})));
+    linkTo(btn, sr.spotifyUrl); linkCover(cover, sr.spotifyUrl);
   }
 
   async function resolveBandcampBtn(artist, album, containerEl) {
     if (!containerEl) return;
     resolveSpotifyBtn(artist, album, containerEl);
-    const btn = containerEl.querySelector('.streaming-btn[data-platform="bandcamp"]');
-    if (!btn || btn.hasAttribute('href')) return; // 已是直連就不用查
+    const btn = containerEl.querySelector('.streaming-btn[data-platform="bandcamp"]:not([href])'), cover = containerEl.querySelector('.quiz-result-cover-link:not([href])');
+    const yt = containerEl.querySelector('.streaming-btn[data-platform="yt"]');
+    if (!btn && !cover) return; // 已是直連就不用查
     try {
-      const bc = await fetchBandcampCover(artist, album);
-      if (bc.bandcampUrl) {
-        btn.href = bc.bandcampUrl;
-        btn.target = '_blank';
-        btn.rel = 'noopener';
-        btn.removeAttribute('disabled');
-      }
+      const got = (await _linksSoon.get(_spotifyCacheKey(artist, album))) || {};   // Spotify 沒封面的，Bandcamp／YT Music 在那一趟就查過了
+      if (got.ytUrl && yt) yt.href = got.ytUrl;                                    // 查得到官方專輯頁就換掉原本的搜尋連結
+      const bc = got.bandcampUrl || got.ytUrl || !btn ? got : await fetchBandcampCover(artist, album);
+      linkTo(btn, bc.bandcampUrl); linkCover(cover, bc.bandcampUrl || got.ytUrl);
     } catch (e) {}
   }
 
@@ -4624,13 +4624,13 @@ ${seenList}
 
   // 封面與後台校正一次拿齊：card_catalog 校正圖優先（後台修錯圖存這裡），
   // 其次 worker KV 快取的 Spotify→Bandcamp→YT 鏈；album_overrides 供簡介/三軸/固定試聽
+  // 封面目錄裡已經有的（絕大多數）就先回：串流連結在背景查，由結果頁的按鈕接同一個答案（resolveBandcampBtn），
+  // 不讓翻牌等三家音樂網站一家一家查完
   async function resolveCardAssets(artist, album) {
     const id = cardIdOf(artist, album);
-    const [ov, fixedCover, sr] = await Promise.all([
-      getAlbumOverride(id),
-      catalogCover(artist, album),
-      fetchSpotifyCover(artist, album).catch(() => ({})),
-    ]);
+    const links = linksOf(artist, album);
+    const [ov, fixedCover] = await Promise.all([getAlbumOverride(id), catalogCover(artist, album)]);
+    const sr = fixedCover ? {} : await links;
     const previewStatus = ov?.previewStatus || window.DipPreviewStatus?.[id] || '';
     return {
       ov,
@@ -4884,11 +4884,7 @@ ${seenList}
         obscurity: assets.ov?.obscurity || card.obscurity,
         accessibility: assets.ov?.accessibility || card.accessibility,
       } : null;
-      if (anim) {
-        if (assets.coverUrl) { anim.state.cover = bigCover(assets.coverUrl); anim.state.ready = true; }
-        else anim.state.fail = true;
-        await anim.done;
-      }
+      await revealDraw(anim, assets.coverUrl, card.artist, card.album);
       if (run !== viewSeq) return;
       await showGpResult({
         artist: card.artist, album: card.album, reason: '', ratings,
@@ -4961,9 +4957,9 @@ ${seenList}
     onGesture: (audioOn) => { if (audioOn) gpEnsurePlayer({ grant: true, hold: 30000 }); },
     audioPref: () => window.DipPlayer?.autoplayPreference?.() !== 'off',
     setAudioPref: (on) => { window.DipPlayer?.setAutoplayPreference?.(on); _autoplayToggle?.sync?.(); if (on) gpEnsurePlayer({ grant: true, hold: 30000 }); },
-    resolveCover: async (card) => (await resolveCardAssets(card.artist, card.album)).coverUrl || '',
+    resolveCover: (card) => coverOf(card.artist, card.album),
     // 搜尋清單用：先只讀 card_catalog 的封面（一次讀取），沒有才走完整查找（含 Spotify）
-    listCover: async (card) => { const u = await catalogCover(card.artist, card.album); if (u) return u; return (await resolveCardAssets(card.artist, card.album)).coverUrl || ''; },
+    listCover: (card) => coverOf(card.artist, card.album),
     onBack: () => leaveGame(),
     // 只看我的唱片櫃（v5 第六項第一期）：唱片櫃記憶體表、登入（開關在沒登入時按下去用，要在點擊當下叫）、登入了沒
     loadMine: () => loadMine(),
@@ -5012,7 +5008,7 @@ ${seenList}
       });
       if (seq !== _tuneSeq) { warp.cancel(); return; }
       // 揭露的是一螢幕大的專輯畫面（覆蓋層），揭露完才把結果頁切出來、封面與文字各自飛到真卡的位置
-      warp.setCover(assets.coverUrl);
+      warp.setCover(assets.coverUrl ? bigCover(assets.coverUrl) : '');   // 跟結果頁同一檔，不抓原始大圖
       await warp.reveal();
       if (seq !== _tuneSeq) { warp.cancel(); return; }
       const cardEl = host.querySelector('.quiz-result');
@@ -5079,10 +5075,7 @@ ${seenList}
     // 店內在售 10%：介紹用店家自寫的商品描述，沒有才退 /album-desc（KV 預生成）
     if (rand < 0.10 && stockPool.length) {
       const pick = stockPool[Math.floor(Math.random() * stockPool.length)];
-      if (gpAnim) {
-        gpAnim.state.cover = bigCover(pick.photos[0]); gpAnim.state.ready = true;
-        await gpAnim.done;
-      }
+      await revealDraw(gpAnim, pick.photos[0], pick.artist, pick.album);
       if (run !== viewSeq) return;
       await showGpResult({ ...await stockCardOf(pick), reason: '', _matchNote: gpStockNote, _streaming: true });
       daHandoffTo('#artistContent');
@@ -5100,11 +5093,7 @@ ${seenList}
       const pick = freshReels[Math.floor(Math.random() * freshReels.length)];
       // reel 也走正式卡那條資產鏈：封面、串流連結、固定試聽、三軸都用現成資料（見 reelAssetsOf）
       const reelFields = await reelAssetsOf(pick);
-      if (gpAnim) {
-        if (reelFields._coverUrl) { gpAnim.state.cover = bigCover(reelFields._coverUrl); gpAnim.state.ready = true; }
-        else gpAnim.state.fail = true;   // 連 Spotify 都查不到封面才跳過動畫（結果頁會退回 IG 嵌入）
-        await gpAnim.done;
-      }
+      await revealDraw(gpAnim, reelFields._coverUrl, pick.artist, pick.title || '');   // 連 Spotify 都查不到封面才跳過動畫（結果頁會退回 IG 嵌入）
       if (run !== viewSeq) return;
       await showGpResult({ type: 'reel', id: pick.id, artist: pick.artist, album: pick.title || '', reason: '', _matchNote: gpStockNote ? `IG 介紹過、也對上你選類型的一張` : '', _streaming: true, ...reelFields });
       if (reelFields._coverUrl) daHandoffTo('#artistContent');
@@ -5158,11 +5147,7 @@ ${seenList}
         obscurity: assets.ov?.obscurity || pick.obscurity,
         accessibility: assets.ov?.accessibility || pick.accessibility,
       } : null;
-      if (gpAnim) {
-        if (assets.coverUrl) { gpAnim.state.cover = bigCover(assets.coverUrl); gpAnim.state.apex = isApex; gpAnim.state.ready = true; }
-        else gpAnim.state.fail = true;
-        await gpAnim.done;
-      }
+      await revealDraw(gpAnim, assets.coverUrl, pick.artist, pick.album, isApex);
       if (run !== viewSeq) return;
       await showGpResult({
         artist: pick.artist, album: pick.album, reason: '', ratings,
@@ -5293,7 +5278,7 @@ ${seenList}
       renderAlbumRatings(gpDataArtist, gpDataAlbum, document.getElementById(gpResultHost), special)
         .then(r => { if (lastGpResult === result) paintResultTier(gpResultHost, result, r); });
     }
-    resolveBandcampBtn(result.artist, result.album, document.getElementById(gpResultHost));
+    resolveBandcampBtn(gpDataArtist, gpDataAlbum, document.getElementById(gpResultHost));
     // 抽到即自動播放試聽（跟對戰一樣）。沒開自動播放就安靜停下，圖示停在 ▶，
     // 玩家可以按試聽鈕聽這一張，或按開關讓之後每張都自動播。
     if (gpCanPreview && !(result._previewUnavailable && !result._previewUrl) && !gpAdoptPreview(result)) gpPlayPreview(false);

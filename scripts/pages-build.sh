@@ -93,7 +93,7 @@ if [ -n "$BIG" ]; then
 fi
 
 # 守門二：網站的必要檔案一個都不能少。少了任何一個就是排除清單寫錯了，當場擋下來。
-MUST="index.html records/index.html tune/index.html site.css dip-nav.css dip-nav.js dip-cover.js dip-shop.js sitemap.xml robots.txt og-home.png og-records.png
+MUST="index.html records/index.html tune/index.html site.css fonts/space-mono.css fonts/space-mono-400.woff2 dip-nav.css dip-nav.js dip-cover.js dip-shop.js sitemap.xml robots.txt og-home.png og-records.png
 data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
  manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
 seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js

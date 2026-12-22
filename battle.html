@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>dip 卡牌對戰 · BETA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="dip-draw-anim.css?v=1">
+<link rel="stylesheet" href="/fonts/space-mono.css?v=1">
+<link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <style>
   /* iOS 的 <button> 預設字色是系統藍，沒明寫 color 的按鈕在 iPhone 上會整片變藍 */
   button { color: inherit; }
@@ -577,7 +576,7 @@
 <script src="card-preview-status.js?v=1"></script>
 <script src="dip-player.js?v=58"></script>
 <script src="dip-cover.js?v=1"></script>
-<script src="dip-draw-anim.js?v=6"></script>
+<script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-character.js?v=2"></script>
 <script>
   // 序章捏的角色跟著來：名牌換成像素小人＋名字＋耳朵（沒角色就維持「你 · 黑膠玩家」）
@@ -1801,7 +1800,7 @@ async function endGame(){
     ov.classList.add('show');                       // 先亮遮罩，動畫才看得到
     if(anim){
       const url = plunder.coverUrl || await ensureCover(plunder).catch(()=>'');
-      if(url){ anim.state.cover=url; anim.state.apex=!!plunder.ace; anim.state.ready=true; }
+      if(url){ anim.state.cover=url; anim.state.name=[plunder.artist,plunder.album]; anim.state.apex=!!plunder.ace; anim.state.ready=true; }
       else anim.state.fail=true;                    // 無封面可翻 → 跳過動畫
       await anim.done;
     }
