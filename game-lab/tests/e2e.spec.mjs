@@ -103,8 +103,10 @@ const RULE_LINES = [
   '冷門剋經典、經典剋硬蕊、硬蕊剋冷門：剋中，就用你那個屬性的星數扣他聲望。',
   '被剋的一方高 2 星以上，剋不動，改成比星數。',
   '沒有相剋就比星數，高的扣差額；一樣大不扣。',
-  '提示會暗示他這手的打算，但有些人會唬你。王牌 7 星，一場用一次。六手內沒分出勝負，比誰的聲望條剩得多。'
+  '提示會暗示他這手的打算，但有些人會唬你。王牌 7 星，一場用一次。打到其中一方聲望歸零為止。'
 ];
+// 第 6 行最後一句：店主 2026-12-22 取消六手 → content 換成上面那句；這支照舊規則跑（網址 v9=0，還有六手上限）＝畫面要換回原本那句；LAB_V9=1＝新規則，照 content 那句
+const RULE_CAP = l => process.env.LAB_V9 === '1' ? l : l.replace('打到其中一方聲望歸零為止。', '六手內沒分出勝負，比誰的聲望條剩得多。');
 let FIRST = true;
 const want = n => (!ONLY || ONLY.has(n)) && (FULL || FIRST || LAYOUT.has(n));
 
@@ -738,7 +740,7 @@ async function run() {
           return { lines: [...document.querySelectorAll('.lb-rules .rl li > div')].map(d => d.textContent), foot: document.querySelector('.lb-rules .rfoot').textContent, mScroll: m.scrollHeight - m.clientHeight, bottom: p.bottom, vh: innerHeight,
             replay: !!m.querySelector('[data-a=replay]'), learned: m.querySelectorAll('.lb-learned span').length, contentLines: window.DipLabContent.rules.lines };
         });
-        const linesOk = JSON.stringify(rc.lines) === JSON.stringify(RULE_LINES.map(shownRule)) && JSON.stringify(rc.contentLines) === JSON.stringify(RULE_LINES);   // v6 第 3 段：第 6 行顯示時換輔助牌那句
+        const linesOk = JSON.stringify(rc.lines) === JSON.stringify(RULE_LINES.map((l, i) => RULE_CAP(shownRule(l, i)))) && JSON.stringify(rc.contentLines) === JSON.stringify(RULE_LINES);   // v6 第 3 段：第 6 行顯示時換輔助牌那句
         // 頁尾：開局聲望（升級會加）＋品味／底氣在做什麼（審查 #11、#13）
         const footOk = !/[{}]/.test(rc.foot) && rc.foot.includes('你開局 ' + YOU_HP + ' 聲望（升級會加）') && /品味/.test(rc.foot) && /最多擋一半/.test(rc.foot);
         await jsClick(page, '.lb-modal [data-x]'); await sleep(300);
