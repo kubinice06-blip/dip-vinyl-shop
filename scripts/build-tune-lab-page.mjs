@@ -59,6 +59,8 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 { const wm = "        void window.DipPlayer?.warmAlbum?.({ artist: card.artist, album: card.album });\n      }\n      // 跟封面一起查"; if (h.split(wm).length === 2) h = h.replace(wm, () => wm.replace(/^ *void window.*\n/, '')); else console.warn('⚠ 首頁翻開專輯時預抓試聽那行改過了，試用頁這次沒改它'); }
 // 「同頻率再抽一張」抽到遠處的卡，小表那一檔可能還在路上：等它（最多 3 秒）再翻開，不然專輯頁會自己去別處找、收訊差就找不到；封面原始檔改抓 1200 點版
 { const w = 'const [mineN, gameId] = await Promise.all([mineP, gameP]);\n      if (seq !== _tuneSeq) { warp.cancel(); return; }   // 這段期間又抽了一張'; if (h.split(w).length === 2) h = h.replace(w, () => w.replace('gameP]);', 'gameP, DipTune.rowReady?.(card, 3000)]); assets.coverUrl = DipTune.fitCover?.(assets.coverUrl) || assets.coverUrl;')); else console.warn('⚠ 首頁翻開專輯那段改過了，試用頁這次沒加上等小表、封面改抓小一點的'); }
+// 專輯資料要等資料庫；收訊差時可能十幾秒都不回：最多等 6 秒，先用手上的封面打開。對不上只印一行
+{ const as = 'try { assets = await resolveCardAssets(card.artist, card.album); }'; if (h.split(as).length === 2) h = h.replace(as, () => 'try { const p = resolveCardAssets(card.artist, card.album); assets = await (DipTune.hurry ? DipTune.hurry(p, card) : p); }'); else console.warn('⚠ 首頁翻開專輯查資料那行改過了，試用頁這次沒加上「最多等 6 秒」'); }
 // 再抽一張時星圖會先唱起來（singAhead）：專輯頁一律先認正在播的是不是這張，是就接著播（gpAdoptPreview 自己會核對藝人、專輯）
 { const cp = '_continuePreview: !!continuing,'; if (h.split(cp).length === 2) h = h.replace(cp, '_continuePreview: true,'); else console.warn('⚠ 首頁的 _continuePreview 改過了，試用頁再抽一張時會從頭再播一次'); }
 // 歌改由 <audio> 播的時候（從 IG 點連結進來，AudioContext 還不准），再 unlock 一次會先把 <audio> 停掉重來，
