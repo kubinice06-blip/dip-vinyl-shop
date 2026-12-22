@@ -11997,6 +11997,18 @@ section('70 v9 換花樣＋不限手數（店主 2026-12-22；content C.v9.duel.
     for (let k = 0; k < 24; k++) { const c = d.e.hand[d.plan.idx], h0 = ids(d.e.hand).filter(x => x !== c.id), p0 = ids(d.e.pile); out.push(c.id); EN.resolveTurn(d, EN.legalActions(d)[0]); const got = ids(d.e.hand).filter(x => !h0.includes(x)); q.push(got[0]);
       if (got.length !== 1 || ids(d.e.pile).slice(-1)[0] !== c.id && ids(d.e.pile).indexOf(c.id) < 0) bad++; if (got[0] !== p0[0] && new Set(h0.concat(p0[0]).map(id => back(CARDS[id]))).size !== 1) bad++; }
     ok(bad === 0 && new Set(out).size <= 7 && out.length === 24, '他補牌：牌堆最前面那張（手上會變三張同一色時才挑別色的上來）', { bad, uniq: new Set(out).size }); }
+  // 故意拖也打得完（偷看他真的出哪一張，每手挑兩邊扣最少的；聲望照真的）。以後加了每手回聲望的東西、變成打不完，這條會先紅
+  { const bad = []; let n = 0, most = 0;
+    for (const pos of (QUICK ? [1, 10, 30] : [1, 3, 5, 7, 10, 12, 16, 20, 30])) for (let s = 0; s < (QUICK ? 2 : 4); s++) {
+      const { d } = fight('drag-' + s, pos, { ace: ['hall', 'pearl', 'barrier'][s % 3] }); let g = 0; n++;
+      while (!d.over && g++ < 300) {
+        let best = null, bv = 1e9;
+        for (const a of EN.legalActions(d)) { if (a.apex) continue; const b = cl(d); EN.resolveTurn(b, a); const v = d.e.hp - b.e.hp + (d.p.hp - b.p.hp) * 1.001; if (v < bv) { bv = v; best = a; } }
+        EN.resolveTurn(d, best || EN.legalActions(d)[0]);
+      }
+      most = Math.max(most, d.log.length); if (!d.over || d.over.by !== 'hp') bad.push([pos, s, d.log.length]);
+    }
+    ok(bad.length === 0, '故意拖時間（每手挑兩邊扣最少的）也打得完', { n, most, bad }); }
 
   // ---- 換花樣：鐵則、亂數、照實不連三手、上限、兩種騙法說得對、存檔讀回一樣 ----
   { const X = { n: 0, iron: 0, rng: 0, hon3: 0, cap: 0, pub: 0, label: 0, leak: 0, save: 0, ev: 0, ss: 0, sd: 0, ds: 0, dd: 0, lie: 0, run3: 0, fights: 0 };

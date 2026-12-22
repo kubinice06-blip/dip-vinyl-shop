@@ -1081,6 +1081,7 @@ async function P13(w, h, size) {
   } finally { await ctx.close(); }
 }
 // P14 對決複本的封面（驗收）：媒體 404 時開打（存檔裡他那副牌的精選新卡沒有封面）→ 重新整理、媒體正常 → 繼續打（真點出牌）→ 他出那幾張時畫封面、不是專輯名字卡
+const PX1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 async function P14(w, h, size) {
   const r = newRun({ seedKey: '20261107', runNo: 2, ace: 'pearl' }); E.jumpTo(r, C, 4);
   const eid = r.order[r.idx], pool = E.guestDef(r, C, eid, r.pos).deck.filter(c => C.cards[c.id].pool).map(c => c.id);
@@ -1089,6 +1090,8 @@ async function P14(w, h, size) {
   try {
     let block = true;
     await page.route(/cards-media\.json/, rt => block ? rt.fulfill({ status: 404, body: '' }) : rt.continue());
+    // 封面圖是外部網域的（下載失敗＝duel.js 換成名字卡，那是對的）：這條只看「資料接上了沒」，圖一律回一張 1×1，不受網路影響
+    await page.route(u => u.origin !== new URL(Q()).origin, rt => rt.request().resourceType() === 'image' ? rt.fulfill({ status: 200, contentType: 'image/png', body: PX1 }) : rt.fallback());
     await seedLS(page, BASE7({ run: r, seen: Object.assign(BASE7().seen, { lotHint: true, lotAll: true }) }));
     await openTitle(page, Q());
     await contNight(page); await sleep(500);
