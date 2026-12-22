@@ -9,6 +9,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { buildTable } from './build-tune-lab-table.mjs';
 const [src, out] = process.argv.slice(2);
 if (!src || !out) { console.error('用法：node scripts/build-tune-lab-page.mjs <首頁> <輸出>'); process.exit(2); }
 let h = fs.readFileSync(src, 'utf8');
@@ -18,13 +20,18 @@ const ver = crypto.createHash('sha1').update(fs.readFileSync(engine)).digest('he
 
 const tag = h.match(/<script src="dip-tune\.js\?v=\d+"><\/script>/g) || [];
 if (tag.length !== 1) throw new Error('index.html 找不到（或不只一個）dip-tune.js 的載入標籤');
-swap(tag[0], `<script src="dip-tune-lab.js?v=${ver}"></script>`);
+// 小表（封面縮圖、試聽網址、介紹第一句，切成 512 小檔）：來源在 batch-progress/ 等產線目錄，不進 dist，所以從 repo 根目錄讀。
+// 做不出來就印一行：頁面會照正式版的路自己去查封面與試聽，只是慢一點
+let tab = '';
+try { const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), r = buildTable(root, path.join(path.dirname(out), 't')); tab = r.ver; console.log(`✓ 小表 ${r.files} 檔、${r.n} 張（有試聽 ${r.nv}、有封面 ${r.nc}），最大一檔 ${(r.big / 1024).toFixed(1)} KB`); }
+catch (e) { console.warn('⚠ 小表沒做出來：', e.message); }
+swap(tag[0], `<script>window.__tuneTab=${JSON.stringify(tab)}</script>\n  <script src="dip-tune-lab.js?v=${ver}"></script>`);
 swap('<title>dip vinyl shop</title>', [
   '<title>頻率光譜 試用版 — dip vinyl shop</title>',
   '  <meta name="robots" content="noindex,nofollow">',
   '  <meta name="description" content="頻率光譜試用版。">',
   '  <meta property="og:title" content="頻率光譜 試用版">',
-  '  <meta property="og:description" content="轉輪子，把歌找回來。">',
+  '  <meta property="og:description" content="在兩萬張唱片裡飛，靠近哪張就聽到哪張。">',
   '  <meta property="og:url" content="https://dipvinyl.tw/tune-lab/">',
   '  <meta property="og:type" content="website">',
   '  <meta property="og:image" content="https://dipvinyl.tw/og-tune-v3.png">',
@@ -43,6 +50,16 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 { const pre = "setTimeout(() => DipDrawAnim.preload('front'), 1500);"; if (h.includes(pre)) h = h.replace(pre, ''); else console.warn('⚠ 首頁的抽卡封面預載那行改過了，試用頁這次沒拿掉它'); }
 // 按了「同頻率再抽一張」、新的那張還沒翻開就按「回去轉頻率」：晚到的那頁會蓋上來，遊戲卻在後面照跑。試用頁按回去就作廢它；對不上一樣只印一行
 { const back = "else if (e.target.closest('[data-tune-back]')) { "; if (h.split(back).length === 2) h = h.replace(back, () => back + 'if (_tuneWarp) { ++_tuneSeq; _tuneWarp.cancel(); _tuneWarp = null; } '); else console.warn('⚠ 首頁「回去轉頻率」那行改過了，試用頁這次沒加上作廢晚到的專輯頁'); }
+// 頻寬先給第一首歌（2026-12-22 量的：每秒 1.6 Mbps 時，開場那首要跟這些搶，四十幾秒還沒出聲）。
+// __labOpen()＝第一首出聲了、或打開專輯頁、或過了 20 秒，後面這幾樣才開始載：
+//   ・播放器一掛上就抓的試聽總表（壓縮後 1.3 MB）——試用頁每張卡的試聽網址都在小表裡，用不到它，專輯頁才要；
+//   ・商店頁的橫幅圖；・客服視窗。對不上的只印一行，照原本的時機載
+{ const soft = (from, to, what) => { if (h.split(from).length === 2) h = h.replace(from, () => to); else console.warn('⚠ 首頁的' + what + '改過了，試用頁這次照原本的時機載'); };
+  const dp = h.match(/<script src="dip-player\.js\?v=\d+"><\/script>/)?.[0] || '\0';
+  soft(dp, `<script>(function () { var f = window.fetch, go; window.__labWait = new Promise(function (r) { go = r; }); window.__labOpen = function () { go(); }; setTimeout(go, 20000);
+  window.fetch = function (u) { var a = arguments, me = this; return /apple-audio-runtime/.test(String(u && u.url || u)) ? window.__labWait.then(function () { return f.apply(me, a); }) : f.apply(me, a); }; })();</script>\n${dp}`, '播放器標籤');
+  soft("  loadBannerSetting();\n\n", "  (window.__labWait || Promise.resolve()).then(() => loadBannerSetting());\n\n", '橫幅');
+  soft('s0.parentNode.insertBefore(s1,s0);', '(window.__labWait || Promise.resolve()).then(function () { setTimeout(function () { s0.parentNode.insertBefore(s1,s0); }, 6000); });', '客服視窗'); }
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, h);
 console.log('✓ 頻率光譜試用頁', out, h.length, 'bytes', 'engine', ver);
