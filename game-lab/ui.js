@@ -5964,7 +5964,7 @@
   //   小控制台（推近成全螢幕一層，載主站 ../dip-tune.js 的頻率光譜星圖：收藏亮、其他暗；選到你的＝放上唱盤，不是你的＝加進想要清單 save.want，先只記）、門（回本店）。
   //   點家具＝先走過去再開面板（照翻箱）；頂欄下面三顆 DOM 鈕做同一件事（給點不準、讀屏的人）。不碰規則、經濟。
   var HOME_PAGE = 12;                                   // 唱片架分頁：每頁 12 張（六欄兩排）
-  var TUNE_V = 74;                                      // ../dip-tune.js 的 ?v＝主站 index.html 那個號（主站改 dip-tune 時這裡跟著加）
+  var TUNE_V = 76;                                      // ../dip-tune.js 的 ?v＝主站 index.html 那個號（主站改 dip-tune 時這裡跟著加）
   var TUNE_WAIT = 15000;                                // 等 dip-tune.js 最多 15 秒（慢的手機網路 65 KB 壓縮後約 2 秒）：等不到就吐司、收回
   // 擁有的唱片，照唱片櫃頁的排法：店內取得 → 藏家王牌 → 老闆送的（同一類最近收的在前）
   function homeOwnedIds() {
