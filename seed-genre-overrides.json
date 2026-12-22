@@ -1,0 +1,722 @@
+{
+ "_note": "專輯級曲風欄覆寫（藝人|專輯 → 十大類 id，首欄＝主類型）。build-seed-genres.mjs 併進 ALBUM_GENRE_FIX，重跑 --force 也不會被標籤蓋回去。2026-12-22 店主：主類別放錯的「改吧做吧」。",
+ "Diamanda Galás|The Litanies of Satan": [
+  "classical"
+ ],
+ "Spectrum|Spectrum": [
+  "rock",
+  "soul"
+ ],
+ "Sonny Stitt|Constellation": [
+  "jazz",
+  "blues"
+ ],
+ "Thomas A. Dorsey|Precious Lord: New Recordings of the Great Songs of Thomas A. Dorsey": [
+  "soul",
+  "blues"
+ ],
+ "Jacques Brel|Ces gens-là": [
+  "pop",
+  "folk"
+ ],
+ "Joan Manuel Serrat|Mediterráneo": [
+  "folk"
+ ],
+ "Μίκης Θεοδωράκης & Μαρία Φαραντούρη|Μαουτχάουζεν / Έξι τραγούδια": [
+  "world",
+  "classical"
+ ],
+ "Aventura|God's Project": [
+  "world"
+ ],
+ "Backxwash|His Happiness Shall Come First Even Though We Are Suffering": [
+  "hiphop",
+  "electronic"
+ ],
+ "FKJ|French Kiwi Juice": [
+  "soul",
+  "electronic"
+ ],
+ "Francis Bebey|African Electronic Music 1975-1982": [
+  "world",
+  "electronic"
+ ],
+ "Giora Feidman|The Magic of the Klezmer": [
+  "world"
+ ],
+ "Lamp|恋人へ": [
+  "pop",
+  "jazz"
+ ],
+ "Marcos Valle|Previsão do Tempo": [
+  "world",
+  "soul"
+ ],
+ "Mbongwana Star|From Kinshasa": [
+  "world",
+  "electronic"
+ ],
+ "Mocca|My Diary": [
+  "pop"
+ ],
+ "Odetta|At the Gate of Horn": [
+  "folk"
+ ],
+ "RAYE|My 21st Century Blues.": [
+  "soul",
+  "pop"
+ ],
+ "SEVENTEEN|An Ode": [
+  "pop"
+ ],
+ "SHINee|Odd": [
+  "pop"
+ ],
+ "Sean Paul|The Trinity": [
+  "world",
+  "hiphop"
+ ],
+ "Sleep Walker|The Voyage": [
+  "jazz",
+  "electronic"
+ ],
+ "Substantial|To This Union a Sun Was Born": [
+  "hiphop",
+  "jazz"
+ ],
+ "William Tyler|Impossible Truth": [
+  "folk"
+ ],
+ "Yothu Yindi|Tribal Voice": [
+  "rock",
+  "world"
+ ],
+ "阿爆|vavayan. 女人": [
+  "pop",
+  "electronic"
+ ],
+ "阿爆|kinakaian 母親的舌頭": [
+  "pop",
+  "electronic"
+ ],
+ "Charles Lloyd & the Marvels Featuring Lucinda Williams|Vanished Gardens": [
+  "jazz",
+  "folk"
+ ],
+ "Elvis Presley|From Elvis in Memphis": [
+  "rock",
+  "soul"
+ ],
+ "Lady Gaga|Joanne": [
+  "pop",
+  "folk"
+ ],
+ "Lightnin' Hopkins|Country Blues": [
+  "blues",
+  "folk"
+ ],
+ "Lucio Battisti|Il mio canto libero": [
+  "pop"
+ ],
+ "Manitoba|Up in Flames": [
+  "electronic"
+ ],
+ "Mississippi John Hurt|Today!": [
+  "blues",
+  "folk"
+ ],
+ "Mississippi John Hurt|Last Sessions": [
+  "blues",
+  "folk"
+ ],
+ "The Carpenters|Close to You": [
+  "pop"
+ ],
+ "Alfa Mist|Variables": [
+  "jazz",
+  "hiphop",
+  "soul"
+ ],
+ "Damian Marley|Welcome to Jamrock": [
+  "world",
+  "hiphop"
+ ],
+ "Dr. John|Desitively Bonnaroo": [
+  "soul"
+ ],
+ "Guy|Guy": [
+  "soul",
+  "hiphop"
+ ],
+ "Lin-Manuel Miranda|Hamilton: An American Musical": [
+  "classical",
+  "hiphop"
+ ],
+ "Rosa Brunello|Sounds Like Freedom": [
+  "jazz",
+  "electronic"
+ ],
+ "Session Victim|low key, low pressure": [
+  "electronic"
+ ],
+ "Shabba Ranks|As Raw as Ever": [
+  "world",
+  "hiphop"
+ ],
+ "Sonny Criss|Sonny's Dream (Birth of the New Cool)": [
+  "jazz"
+ ],
+ "Zen Baboon|Hidden Frogs": [
+  "electronic"
+ ],
+ "Adam F|Colours": [
+  "electronic"
+ ],
+ "Adele|19": [
+  "soul",
+  "pop"
+ ],
+ "Al B. Sure!|In Effect Mode": [
+  "soul"
+ ],
+ "Ali Farka Touré|Ali Farka Touré": [
+  "world",
+  "blues"
+ ],
+ "André Previn|Tchaikovsky: The Sleeping Beauty": [
+  "classical"
+ ],
+ "André Previn|Prokofiev: Cinderella": [
+  "classical"
+ ],
+ "Andy Williams|Moon River & Other Great Movie Themes": [
+  "pop"
+ ],
+ "Ann Peebles|Straight From the Heart": [
+  "soul"
+ ],
+ "Average White Band|Soul Searching": [
+  "soul"
+ ],
+ "Babyface|Tender Lover": [
+  "soul"
+ ],
+ "Barbara Lynn|You'll Lose a Good Thing": [
+  "soul"
+ ],
+ "Boozoo Bajou|Satta": [
+  "electronic"
+ ],
+ "Casual|Fear Itself": [
+  "hiphop"
+ ],
+ "Charles Aznavour|Charles Aznavour": [
+  "pop",
+  "folk"
+ ],
+ "David Mancuso|David Mancuso Presents The Loft": [
+  "soul",
+  "electronic"
+ ],
+ "Digital Underground|The Body-Hat Syndrome": [
+  "hiphop"
+ ],
+ "Dr. John|In the Right Place": [
+  "soul"
+ ],
+ "Earth, Wind & Fire|Head to the Sky": [
+  "soul",
+  "jazz"
+ ],
+ "Eliades Ochoa|Sublime Ilusión": [
+  "world"
+ ],
+ "Erlend Øye|Unrest": [
+  "electronic"
+ ],
+ "Fiona Apple|The Idler Wheel...": [
+  "pop",
+  "rock"
+ ],
+ "Floetry|Floetic": [
+  "soul"
+ ],
+ "Flunk|Morning Star": [
+  "electronic"
+ ],
+ "Franco & le TPOK Jazz|Francophonic: A Retrospective, Vol. 1 (1953-1980)": [
+  "world"
+ ],
+ "Franco & le TPOK Jazz|Mario": [
+  "world"
+ ],
+ "Getatchew Mekuria|Éthiopiques 14: Negus of Ethiopian Sax": [
+  "world",
+  "jazz"
+ ],
+ "Ginuwine|Ginuwine... the Bachelor": [
+  "soul"
+ ],
+ "H-Town|Fever for da Flavor": [
+  "soul"
+ ],
+ "Hailu Mergia & Dahlak Band|Wede Harer Guzo": [
+  "world",
+  "jazz"
+ ],
+ "Harold Arlen|The Wizard of Oz": [
+  "classical"
+ ],
+ "Hindi Zahra|Handmade": [
+  "world"
+ ],
+ "Isaac Hayes|For the Sake of Love": [
+  "soul"
+ ],
+ "Ivo Papasov & His Bulgarian Wedding Band|Orpheus Ascending": [
+  "world",
+  "jazz"
+ ],
+ "Ivo Papasov & His Bulgarian Wedding Band|Balkanology": [
+  "world",
+  "jazz"
+ ],
+ "José Luis Cortés|Veneno": [
+  "world",
+  "jazz"
+ ],
+ "Juliette Gréco|Juliette Gréco chante ses derniers succès": [
+  "pop",
+  "folk"
+ ],
+ "Jupiter & Okwess|Kin Sonic": [
+  "world",
+  "rock"
+ ],
+ "Kool & the Gang|Live at the Sex Machine": [
+  "soul"
+ ],
+ "Kočani Orkestar|L'Orient est rouge": [
+  "world",
+  "jazz"
+ ],
+ "Kruder & Dorfmeister|DJ-Kicks: Kruder & Dorfmeister": [
+  "electronic"
+ ],
+ "Lorraine Ellison|Heart & Soul": [
+  "soul"
+ ],
+ "Luke Vibert|Big Soup": [
+  "electronic"
+ ],
+ "Lô Borges|Lô Borges": [
+  "world",
+  "rock"
+ ],
+ "Maceo Parker|Us": [
+  "soul",
+  "jazz"
+ ],
+ "Mariah|Marginal Love": [
+  "rock"
+ ],
+ "Marlene Dietrich|Marlene Dietrich in London": [
+  "pop"
+ ],
+ "Maya Delilah|The Long Way Round": [
+  "soul"
+ ],
+ "Mina|Studio Uno 66": [
+  "pop",
+  "jazz"
+ ],
+ "Mina|Mina® (1974)": [
+  "pop",
+  "jazz"
+ ],
+ "New Edition|Heart Break": [
+  "soul"
+ ],
+ "Paolo Conte|Paolo Conte (1984)": [
+  "pop",
+  "jazz"
+ ],
+ "Patrick Cowley|Mind Warp": [
+  "electronic"
+ ],
+ "People's Choice|Boogie Down U.S.A.": [
+  "soul"
+ ],
+ "Pole|R": [
+  "electronic"
+ ],
+ "Pram|The Stars Are So Big, the Earth Is So Small... Stay as You Are": [
+  "rock"
+ ],
+ "Professor Longhair|Rock 'n' Roll Gumbo": [
+  "blues",
+  "jazz"
+ ],
+ "Ray Charles|The Genius of Ray Charles": [
+  "soul",
+  "jazz"
+ ],
+ "Ray Charles|What'd I Say": [
+  "soul",
+  "jazz"
+ ],
+ "Roberta Flack|First Take": [
+  "soul",
+  "jazz"
+ ],
+ "Rory Block|High Heeled Blues": [
+  "blues"
+ ],
+ "Sister Rosetta Tharpe|Gospel Train": [
+  "soul",
+  "blues"
+ ],
+ "Sister Rosetta Tharpe|Sister on Tour": [
+  "soul",
+  "blues"
+ ],
+ "Sister Rosetta Tharpe|Precious Memories": [
+  "soul",
+  "blues"
+ ],
+ "Solomon Ilori|African High Life": [
+  "world",
+  "jazz"
+ ],
+ "Sona Jobarteh|Fasiya": [
+  "world"
+ ],
+ "Steely Dan|Two Against Nature": [
+  "rock",
+  "jazz"
+ ],
+ "Steven Halpern|Spectrum Suite": [
+  "electronic"
+ ],
+ "The Golden Gate Quartet|Swing Down, Chariot": [
+  "soul"
+ ],
+ "The Idan Raichel Project|The Idan Raichel Project": [
+  "world"
+ ],
+ "The Paradise Bangkok Molam International Band|21st Century Molam": [
+  "world",
+  "jazz"
+ ],
+ "The Skatalites|Foundation Ska": [
+  "world"
+ ],
+ "The Watts Prophets|Rappin' Black in a White World": [
+  "hiphop",
+  "jazz"
+ ],
+ "Tinariwen|Tassili": [
+  "world",
+  "rock"
+ ],
+ "Tlahoun Gèssèssè|Éthiopiques 17: Tlahoun Gèssèssè": [
+  "world"
+ ],
+ "Tuts Washington|New Orleans Piano Professor": [
+  "blues",
+  "jazz"
+ ],
+ "Various Artists|Éthiopiques 8: Swinging Addis": [
+  "world",
+  "jazz"
+ ],
+ "Various Artists|Éthiopiques 10: Tezeta": [
+  "world",
+  "jazz"
+ ],
+ "Various Artists|Éthiopiques 13: The Golden Seventies": [
+  "world",
+  "jazz"
+ ],
+ "Various Artists|Éthiopiques 1: Golden Years of Modern Ethiopian Music 1969-1975": [
+  "world",
+  "jazz"
+ ],
+ "Wagon Christ|Throbbing Pouch": [
+  "electronic"
+ ],
+ "Willie Colón|El Malo": [
+  "world"
+ ],
+ "Wilson Pickett|In Philadelphia": [
+  "soul"
+ ],
+ "Yves Montand|À l'Étoile": [
+  "pop"
+ ],
+ "Édith Piaf|Édith Piaf": [
+  "pop"
+ ],
+ "Édith Piaf|À l'Olympia 1961": [
+  "pop"
+ ],
+ "佐藤博|Super Market": [
+  "pop",
+  "jazz"
+ ],
+ "佐藤博|Time": [
+  "pop",
+  "jazz"
+ ],
+ "加藤和彦|Maltese Falcon": [
+  "pop"
+ ],
+ "姚莉|百代中國時代曲名典25／26：姚莉 秋的懷念（上海時期歌曲）": [
+  "pop"
+ ],
+ "小林泉美|Coconuts High": [
+  "pop",
+  "jazz"
+ ],
+ "張露|百代中國時代曲名典13：張露 給我一個吻": [
+  "pop"
+ ],
+ "白虹|醉人的口紅": [
+  "pop"
+ ],
+ "目黒将司|『ペルソナ5』オリジナル・サウンドトラック": [
+  "electronic"
+ ],
+ "Madness|One Step Beyond...": [
+  "rock"
+ ],
+ "Marisa Monte|Verde anil amarelo cor de rosa e carvão": [
+  "world",
+  "pop"
+ ],
+ "Matmos|The Civil War": [
+  "electronic"
+ ],
+ "Peer Raben|Querelle - Ein Pakt mit dem Teufel": [
+  "classical"
+ ],
+ "Richard Rodgers & Oscar Hammerstein II|The Sound of Music (An Original Soundtrack Recording)": [
+  "classical"
+ ],
+ "Alcione|A Voz do Samba": [
+  "world"
+ ],
+ "Artful Dodger|It's All About the Stragglers": [
+  "electronic"
+ ],
+ "Carroll Thompson|Hopelessly in Love": [
+  "world"
+ ],
+ "Craig David|Born to Do It": [
+  "soul",
+  "electronic"
+ ],
+ "Dennis Brown|Wolf & Leopards": [
+  "world"
+ ],
+ "Desmond Dekker & The Aces|007 Shanty Town": [
+  "world"
+ ],
+ "Donna Summer|Live and More": [
+  "soul"
+ ],
+ "El-B|The Roots of El-B": [
+  "electronic"
+ ],
+ "Freddie McGregor|Bobby Bobylon": [
+  "world"
+ ],
+ "Hanatarash|Hanatarash 3": [
+  "electronic",
+  "rock"
+ ],
+ "Helen Reddy|I Am Woman": [
+  "pop"
+ ],
+ "Irene Cara|What a Feelin'": [
+  "pop"
+ ],
+ "Jonathan Larson|Rent": [
+  "classical",
+  "rock"
+ ],
+ "Justin Hinds & The Dominoes|Jezebel": [
+  "world"
+ ],
+ "Lafayette Afro Rock Band|Soul Makossa": [
+  "soul"
+ ],
+ "Lafayette Afro Rock Band|Malik": [
+  "soul"
+ ],
+ "Larry Levan|Live at the Paradise Garage": [
+  "electronic"
+ ],
+ "MJ Cole|Sincere": [
+  "electronic"
+ ],
+ "Marcel Khalife|Ahmad al Arabi": [
+  "world"
+ ],
+ "Meat Beat Manifesto|Storm the Studio": [
+  "electronic"
+ ],
+ "Ray Lynch|Deep Breakfast": [
+  "electronic"
+ ],
+ "Richard O'Brien|The Rocky Horror Picture Show": [
+  "classical",
+  "rock"
+ ],
+ "Silvio Rodríguez|Rabo de Nube": [
+  "folk"
+ ],
+ "Tamikrest|Chatma": [
+  "world",
+  "rock"
+ ],
+ "The Ethiopians|Engine 54": [
+  "world"
+ ],
+ "The Paragons|On the Beach": [
+  "world"
+ ],
+ "Todd Edwards|Full On. Vol. 1": [
+  "electronic"
+ ],
+ "U-Roy|Version Galore": [
+  "world"
+ ],
+ "Wookie|Wookie": [
+  "electronic"
+ ],
+ "Youssou N'Dour|The Guide (Wommat)": [
+  "world"
+ ],
+ "Yu Su|Foundry": [
+  "electronic"
+ ],
+ "Zeca Pagodinho|Deixa a Vida Me Levar": [
+  "world"
+ ],
+ "Zed Bias|Sound of the Pirates": [
+  "electronic"
+ ],
+ "Cam'ron|Purple Haze": [
+  "hiphop"
+ ],
+ "Celine Dion|Falling into You": [
+  "pop"
+ ],
+ "Celine Dion|The Colour of My Love": [
+  "pop"
+ ],
+ "Celine Dion|Let's Talk About Love": [
+  "pop"
+ ],
+ "Da Brat|Funkdafied": [
+  "hiphop"
+ ],
+ "Françoise Hardy|La question": [
+  "pop",
+  "folk"
+ ],
+ "Herbert|Around the House": [
+  "electronic"
+ ],
+ "Herbie Hancock|Blow-Up": [
+  "jazz"
+ ],
+ "Jacques Dutronc|Jacques Dutronc": [
+  "pop"
+ ],
+ "Koko Taylor|The Earthshaker": [
+  "blues"
+ ],
+ "Lavarr the Starr|Illusions Ago": [
+  "hiphop"
+ ],
+ "Los Kjarkas|Canto a la Mujer de Mi Pueblo": [
+  "world"
+ ],
+ "Mr. Oizo|Rubber": [
+  "electronic"
+ ],
+ "Oumou Sangaré|Mogoya": [
+  "world"
+ ],
+ "Pat Thomas & Kwashibu Area Band|Pat Thomas & Kwashibu Area Band": [
+  "world"
+ ],
+ "Prince Buster|I Feel the Spirit": [
+  "world"
+ ],
+ "Shirley Bassey|Something": [
+  "pop"
+ ],
+ "Spice 1|Spice 1": [
+  "hiphop"
+ ],
+ "Tim Buckley|Sefronia": [
+  "folk",
+  "soul"
+ ],
+ "Watchhouse|Watchhouse": [
+  "folk"
+ ],
+ "Yiruma|From the Yellow Room": [
+  "classical"
+ ],
+ "八神純子|素顔の私": [
+  "pop"
+ ],
+ "Bernard Herrmann|Psycho": [
+  "classical"
+ ],
+ "Dead Can Dance|Into the Labyrinth": [
+  "rock",
+  "world"
+ ],
+ "Dead Can Dance|Spiritchaser": [
+  "rock",
+  "world"
+ ],
+ "Liz Story|Solid Colors": [
+  "classical"
+ ],
+ "Moana and the Moahunters|Tahi": [
+  "pop"
+ ],
+ "Silly Wizard|So Many Partings": [
+  "folk"
+ ],
+ "Timbaland|TIMBO PROGRESSION": [
+  "hiphop"
+ ],
+ "三橋美智也|三橋美智也歌謡史 第2集": [
+  "pop"
+ ],
+ "光田康典|Chrono Cross Original Soundtrack": [
+  "electronic"
+ ],
+ "郭金發|伴你一生": [
+  "pop"
+ ],
+ "郭金發|人生的旅程": [
+  "pop"
+ ],
+ "鶴田浩二|男 傷だらけの人生": [
+  "pop"
+ ],
+ "國蛋|GDNA": [
+  "hiphop"
+ ],
+ "Murcof / Philippe Petit|First Chapter": [
+  "electronic"
+ ]
+}
