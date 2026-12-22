@@ -50,6 +50,9 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 { const pre = "setTimeout(() => DipDrawAnim.preload('front'), 1500);"; if (h.includes(pre)) h = h.replace(pre, ''); else console.warn('⚠ 首頁的抽卡封面預載那行改過了，試用頁這次沒拿掉它'); }
 // 按了「同頻率再抽一張」、新的那張還沒翻開就按「回去轉頻率」：晚到的那頁會蓋上來，遊戲卻在後面照跑。試用頁按回去就作廢它；對不上一樣只印一行
 { const back = "else if (e.target.closest('[data-tune-back]')) { "; if (h.split(back).length === 2) h = h.replace(back, () => back + 'if (_tuneWarp) { ++_tuneSeq; _tuneWarp.cancel(); _tuneWarp = null; } '); else console.warn('⚠ 首頁「回去轉頻率」那行改過了，試用頁這次沒加上作廢晚到的專輯頁'); }
+// 歌改由 <audio> 播的時候（從 IG 點連結進來，AudioContext 還不准），再 unlock 一次會先把 <audio> 停掉重來，
+// 播放器會當成被別的 App 搶走、整個關掉。那時只要叫醒 AudioContext；對不上只印一行
+{ const un = 'window.DipPlayer.unlock?.({ grant, hold });'; if (h.split(un).length === 2) h = h.replace(un, () => 'if (window.DipPlayer.debugState?.().elem) window.DipPlayer.audioContext()?.resume()?.catch(() => {}); else ' + un); else console.warn('⚠ 首頁的 gpEnsurePlayer 改過了，試用頁這次沒加上「<audio> 正在播就不重新武裝」'); }
 // 頻寬先給第一首歌（2026-12-22 量的：每秒 1.6 Mbps 時，開場那首要跟這些搶，四十幾秒還沒出聲）。
 // __labOpen()＝第一首出聲了、或打開專輯頁、或過了 20 秒，後面這幾樣才開始載：
 //   ・播放器一掛上就抓的試聽總表（壓縮後 1.3 MB）——試用頁每張卡的試聽網址都在小表裡，用不到它，專輯頁才要；
