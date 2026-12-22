@@ -2328,7 +2328,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     gDueNow(); G.dead = false; G.prev = G.st === 'won' && from && !blind ? { c: from, img: G.img, blind: G.blind } : null;   // 沒收就走的：下一台收訊時還撿得回來
     if (had && playing === from && !G.paused) { SND.gone(up); rigDie(.26, up ? 2.6 : .2, () => { if (playing === from) gHush(); }); } else { gHush(); if (had) SND.gone(up); }
     for (const key in G.aims) if (key !== s?.key) G.aims[key].then(x => { if (x && gHas(x) && STOCK.length < 6) STOCK.push(x); });   // 扳過沒去的方向：備好的放回架上
-    Object.assign(G, { st: 'load', steer: s || null, aim: null, aims: {}, swap: false, blind: false, touched: false, sec: 0, skipAt: 0, shown: null, c: null, twist: '', auto: {}, mv: xyz(0), held: xyz(false) });
+    Object.assign(G, { st: 'load', steer: s || null, aim: null, aims: {}, swap: false, undo: null, blind: false, touched: false, sec: 0, skipAt: 0, shown: null, c: null, twist: '', auto: {}, mv: xyz(0), held: xyz(false) });
     hideHolo(); el.holo.classList.remove('gone', 'sum', 'fall'); unlight(); if (from) gPing(from, s); previewCard = null; pinned = null; RIG.rev = false; BK.pop = 0;
     for (const k of AXES) { G.lk[k] = 0; G.pl[k] = 0; G.dw[k] = 0; G.es[k] = 1; }
     reelsOn(); SND.pull(); vibe([8, 60, 8, 60, 8]); gKeys(); gBagUI(); gSay(s ? s.far ? `直奔最${s.end}的那頭` : `第 ${G.n} 首　往${s.end}找` : `第 ${G.n} 首　收訊中`); gKick();
@@ -2471,11 +2471,11 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   // 下一台還在收訊時按黑膠鍵：把剛剛放掉的那張撿回來
   function gBack() { const it = G.prev; if (!it || G.bag.length >= BAG_N) return; G.prev = null; G.bag.push(it); gBagUI(); gKeys(); gLine(); SND.keep(); const s = el.bag.querySelectorAll('.tune-bagc')[G.bag.length - 1]; s?.classList.add('in'); setTimeout(() => s?.classList.remove('in'), 400); gSay('收回來了'); }
   function gPut(i) {
-    if (G.bag.some(b => b.c === G.c)) { G.st = 'kept'; G.swap = false; gBagUI(); gKeys(); SND.no(); gSay('袋子裡已經有這張', gIdle, 1700); return; } const c = G.c, old = G.bag[i], it = { c, img: G.img, blind: G.blind }; G.st = 'kept'; G.swap = false; G.bag[i] = it; gBagUI(); gKeys(); gLine(); SND.keep(); G.keptAt = performance.now();
+    if (G.bag.some(b => b.c === G.c)) { G.st = 'kept'; G.swap = false; gBagUI(); gKeys(); SND.no(); gSay('袋子裡已經有這張', gIdle, 1700); return; } const c = G.c, old = G.bag[i], it = { c, img: G.img, blind: G.blind }; G.st = 'kept'; G.swap = false; G.bag[i] = it; G.undo = old ? { i, old, at: performance.now() } : null; gBagUI(); gKeys(); gLine(); SND.keep(); G.keptAt = performance.now();
     const slot = el.bag.querySelectorAll('.tune-bagc')[i], img = slot?.querySelector('img,canvas'), a = holoQ('.tune-holo-cv').getBoundingClientRect(), b = slot?.getBoundingClientRect();
     if (img && b && a.width > 4 && !RM_FX) { const f = img.cloneNode(); if (f.tagName === 'CANVAS') f.getContext('2d').drawImage(img, 0, 0); f.className = 'tune-fly'; f.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`; el.app.appendChild(f); img.style.visibility = 'hidden';
       f.getBoundingClientRect(); f.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})`; const end = () => { f.remove(); img.style.visibility = ''; slot.classList.add('in'); setTimeout(() => slot.classList.remove('in'), 240); }; setTimeout(end, 440); }
-    const left = BAG_N - G.bag.length; gSay(old ? '換掉了一張' : left ? `收下了　還有 ${left} 格` : '五張到手　收工或再換', gIdle(), 1700);
+    const left = BAG_N - G.bag.length; gSay(old ? '換掉了　再點一下換回' : left ? `收下了　還有 ${left} 格` : '五張到手　收工或再換', gIdle(), old ? 3800 : 1700);
   }
   // 要按兩次的：四秒內沒按第二下，字就換回原本那句（字還在，第二下就一定有效）
   const AGAIN = 4000;
@@ -2497,11 +2497,11 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   function gSave() {
     ++G.tok; stopPreview(); rigWake(); rigSet(false, xyz(0)); G.st = 'save'; G.saved = false; G.paused = false; const B = G.bag, alive = B.map((_, i) => i); G.alive = alive; hideHolo(); gBagUI(); gKeys(); gKick(); SND.lost(); gSay('斷電！　點一張救回來');
     gLater(300, () => { gTint(TINT_OFF); gMosaic(B, () => false); for (const s of ['.tune-holo-t b', '.tune-holo-t span', '.tune-holo-ft .xyz', '.tune-holo-hd .np']) holoQ(s).textContent = ''; holoQ('.tune-holo-hd .c em').textContent = '只救得了一張'; holoOn(); el.holo.classList.add('fall'); });
-    const drop = () => { if (alive.length <= 1) { gRescue(alive[0]); return; } const i = alive.splice(Math.floor(Math.random() * alive.length), 1)[0]; holoQ(`[data-b="${i}"]`)?.classList.add('d'); SND.drop(); vibe(18); gLater(780, drop); };
+    const drop = () => { if (alive.length <= 1) { gRescue(alive[0]); return; } const i = alive.splice(Math.floor(Math.random() * alive.length), 1)[0]; G.fell = { i, at: performance.now() }; holoQ(`[data-b="${i}"]`)?.classList.add('d'); SND.drop(); vibe(18); gLater(780, drop); };
     gLater(1900, drop);
   }
-  function gRescue(i) {
-    if (G.st !== 'save' || G.saved || !G.alive.includes(i)) return; G.saved = true; ++G.tok; const it = G.bag[i]; G.alive = [i]; el.holo.querySelectorAll('.tune-mos [data-b]').forEach((n, j) => { n.classList.toggle('d', j !== i); n.classList.toggle('on', j === i); });
+  function gRescue(i) {   // 才剛開始掉就點到的，也算救到
+    if (G.st !== 'save' || G.saved || !(G.alive.includes(i) || (G.fell?.i === i && performance.now() - G.fell.at < 280))) return; G.saved = true; ++G.tok; const it = G.bag[i]; G.alive = [i]; el.holo.querySelectorAll('.tune-mos [data-b]').forEach((n, j) => { n.classList.toggle('d', j !== i); n.classList.toggle('on', j === i); });
     G.gone = G.bag.filter((_, j) => j !== i); G.bag = [it]; SND.keep(); vibe([16, 40, 30]); gSay('救到了'); gLine(); gLater(900, gSum);
   }
 
@@ -2530,8 +2530,8 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     g.fillStyle = '#0b0c0d'; g.fillRect(0, 0, W, H); for (let i = 0; i < 420; i++) { g.globalAlpha = .1 + Math.random() * .4; g.fillStyle = CELL_COLOR[ORDER[i % 8]]; g.fillRect(Math.floor(Math.random() * W / u) * u, Math.floor(Math.random() * H / u) * u, u, u); } g.globalAlpha = 1;
     put(`修好 ${S.n} 首`, X, 62, 72, '#ffd34d'); for (const [t, y, c] of [['dipvinyl.tw', 60, '#e9e2c8'], [date, 104, '#8d9478']]) { g.font = `32px ${pix}`; g.fillStyle = c; g.fillText(t, W - X - g.measureText(t).width, y); }
     g.fillStyle = '#05060a'; g.fillRect(X - u, Y - u, C * 3 + u * 2, C * 3 + u * 2);
-    const at = [[0, 0, 2], [2, 0, 1], [2, 1, 1], [0, 2, 1], [1, 2, 1]]; g.imageSmoothingQuality = 'high';
-    at.forEach(([cx, cy, n], i) => { const x = X + cx * C, y = Y + cy * C, w = C * n - (cx + n < 3 ? u : 0), h = C * n - (cy + n < 3 ? u : 0); g.fillStyle = '#14161a'; g.fillRect(x, y, w, h); const b = L[i]; if (!b) return; const im = pics[i] || bkStandIn(b.c), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = Math.min(iw, ih); g.imageSmoothingEnabled = !!pics[i]; if (i >= S.keep) g.globalAlpha = .26; g.drawImage(im, (iw - s) / 2, (ih - s) / 2, s, s, x, y, w, h); g.globalAlpha = 1; });
+    g.imageSmoothingQuality = 'high';
+    MOS.forEach(([cx, cy, n], i) => { const x = X + cx * C, y = Y + cy * C, w = C * n - (cx + n < 3 ? u : 0), h = C * n - (cy + n < 3 ? u : 0); g.fillStyle = '#14161a'; g.fillRect(x, y, w, h); const b = L[i]; if (!b) return; const im = pics[i] || bkStandIn(b.c), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = Math.min(iw, ih); g.imageSmoothingEnabled = !!pics[i]; if (i >= S.keep) g.globalAlpha = .26; g.drawImage(im, (iw - s) / 2, (ih - s) / 2, s, s, x, y, w, h); g.globalAlpha = 1; });
     g.fillStyle = '#14161a'; g.fillRect(X + C * 2, Y + C * 2, C, C); { const t = String(S.n); g.font = `160px ${pix}`; g.fillStyle = '#ffd34d'; g.fillText(t, X + C * 2.5 - g.measureText(t).width / 2, Y + C * 2 + 54); g.font = `48px ${pix}`; g.fillText('首', X + C * 2.5 - 24, Y + C * 2 + 222); }
     g.fillStyle = gColor(L[0].c); for (const [sx, sy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const bx = sx ? X + C * 3 + u * 4 : X - u * 5, by = sy ? Y + C * 3 + u * 4 : Y - u * 5; g.fillRect(sx ? bx - 60 + u : bx, by, 60, u); g.fillRect(bx, sy ? by - 60 + u : by, u, 60); }
     names.forEach(([a, t], i) => { const y = 1164 + i * 34, dim = i >= S.keep, w = put(a, X, y, 28, dim ? '#4a4e44' : '#8d9478', 400); put(t, X + w + 22, y, 28, dim ? '#5c6055' : '#e9e2c8', W - X * 2 - w - 22); });
@@ -2553,7 +2553,11 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     for (const k of AXES) { G.auto[k] = { a: state.p[k], b: b.c['p' + k], t0: performance.now(), ms: 500 }; reelStop(k, reelText(k, b.c), 8); } gKeys(); gKick(); gSound();
   }
   // 點板子（沒拖動）：修好了＝看專輯；結果頁＝點到哪格選哪格
-  function gTapBoard(e) { if (G.st === 'sum' || G.st === 'save') { const n = [...el.holo.querySelectorAll('.tune-mos [data-b]')].find(t => { if (G.st === 'save' && t.classList.contains('d')) return false; const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom; }); if (n) (G.st === 'sum' ? gSelect : gRescue)(+n.dataset.b); return; } if ((G.st === 'won' || G.st === 'kept') && G.c) gPage(G.c); }
+  const MOS = [[0, 0, 2], [2, 0, 1], [2, 1, 1], [0, 2, 1], [1, 2, 1]];   // 拼貼每一格的位置與大小（3×3）
+  function gTapBoard(e) {
+    if (G.st === 'sum' || G.st === 'save') { const r = holoQ('.tune-mos')?.getBoundingClientRect(); if (!r) return; const x = (e.clientX - r.left) / r.width * 3, y = (e.clientY - r.top) / r.height * 3, i = MOS.findIndex(([a, b, n]) => x >= a && x < a + n && y >= b && y < b + n); if (i >= 0) (G.st === 'sum' ? gSelect : gRescue)(i); return; }   // 用格子算，不看正在往下掉的圖
+    if ((G.st === 'won' || G.st === 'kept') && G.c) gPage(G.c);
+  }
 
   // ── 右邊那一欄：三支真空管＋五格袋子 ──
   const TUBE = on => `<svg viewBox="0 0 7 11" shape-rendering="crispEdges" class="${on ? 'on' : 'off'}"><path class="g" d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v1H0zM6 2h1v1H6zM0 3h1v1H0zM6 3h1v1H6zM0 4h1v1H0zM6 4h1v1H6zM0 5h1v1H0zM6 5h1v1H6zM0 6h1v1H0zM6 6h1v1H6zM1 7h5v1H1z"/><path class="f" d="M3 2h1v1H3zM2 3h1v1H2zM4 3h1v1H4zM2 4h1v1H2zM4 4h1v1H4zM2 5h1v1H2zM4 5h1v1H4zM3 6h1v1H3z"/><path class="p" d="M3 3h1v1H3zM3 4h1v1H3zM3 5h1v1H3z"/><path class="b" d="M1 8h5v1H1zM1 9h5v1H1z"/><path class="s" d="M1 10h1v1H1zM3 10h1v1H3zM5 10h1v1H5z"/></svg>`;
@@ -2561,7 +2565,10 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     const b = el.bag; if (!b) return; b.querySelector('.tune-tubes').innerHTML = Array.from({ length: TUBE_N }, (_, i) => TUBE(i < G.tubes)).join(''); if (burn) b.querySelectorAll('.tune-tubes svg')[G.tubes]?.classList.add('pop');
     b.classList.toggle('hide', G.st === 'sum' || G.st === 'save'); b.querySelectorAll('.tune-bagc').forEach((n, i) => { const it = G.bag[i] || (G.old?.[i]?.img ? G.old[i] : undefined); n.classList.toggle('old', !!it?.old); if (n._it !== it) { n._it = it; n.replaceChildren(...(it ? [gThumb(it)] : [])); } n.classList.toggle('cue', G.swap); n.disabled = !it; n.setAttribute('aria-label', it ? `${it.old ? '上次帶走的，' : ''}袋子第 ${i + 1} 格：${it.c.card.artist}《${it.c.card.album}》` : `袋子第 ${i + 1} 格：空的`); });
   }
-  function gBagTap(i) { if (G.swap && G.st === 'won') { gPut(i); return; } const it = G.bag[i] || (G.old?.[i]?.img ? G.old[i] : null); if (it) gPage(it.c); }
+  function gBagTap(i) {
+    if (G.swap && G.st === 'won') { gPut(i); return; }
+    const u = G.undo, dt = u ? performance.now() - u.at : 0; if (u && u.i === i && G.st === 'kept' && dt < AGAIN) { if (dt < 450) return; G.undo = null; G.bag[i] = u.old; G.st = 'won'; G.swap = true; gBagUI(); gKeys(); gLine(); SND.no(); gSay('袋子滿了　點一格換掉'); return; }   // 格子小，點錯可以換回來
+    const it = G.bag[i] || (G.old?.[i]?.img ? G.old[i] : null); if (it) gPage(it.c); }
   // 收下的星連成一條線；收工帶走的那幾張，連線會一直淡淡留在天上（最近 12 次）
   let gLineObj = null, gSkyObj = null; const SETS = LS.get('Sets', []);
   function gSky() {
