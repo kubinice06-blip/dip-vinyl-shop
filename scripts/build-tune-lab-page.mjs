@@ -35,8 +35,9 @@ swap('<title>dip vinyl shop</title>', [
 swap("const target = hash || path;", "const target = hash || (path === 'tune-lab' ? 'tune' : path);");
 swap("tab === 'tune' ? '/tune/' + location.search", "tab === 'tune' ? '/tune-lab/' + location.search");
 swap("tab === 'tune' ? '頻率光譜 — dip vinyl shop'", "tab === 'tune' ? '頻率光譜 試用版 — dip vinyl shop'");
-// 首頁一進來會預載 60 張抽卡動畫的封面（多半是原尺寸，合計二、三十 MB），會跟第一首歌搶頻寬；試用頁用不到，要抽卡時再載
-swap("setTimeout(() => DipDrawAnim.preload('front'), 1500);", '');
+// 首頁一進來會預載 60 張抽卡動畫的封面（多半是原尺寸，合計二、三十 MB），會跟第一首歌搶頻寬；試用頁用不到，要抽卡時再載。
+// 只是省流量：首頁哪天改寫了對不上，就印一行、照常產生
+{ const pre = "setTimeout(() => DipDrawAnim.preload('front'), 1500);"; if (h.includes(pre)) h = h.replace(pre, ''); else console.warn('⚠ 首頁的抽卡封面預載那行改過了，試用頁這次沒拿掉它'); }
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, h);
 console.log('✓ 頻率光譜試用頁', out, h.length, 'bytes', 'engine', ver);

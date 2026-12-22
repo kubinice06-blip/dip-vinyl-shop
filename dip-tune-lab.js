@@ -2285,7 +2285,13 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   }
 
   // 停掉一首之後馬上把靜音墊上：下一首要等 1～3 秒，中間完全沒有輸出的話 iPhone 會把聲音收走
-  function gHush() { stopPreview(); if (unlocked && state.audioOn && !G.away) { try { cfg.onGesture?.(true); } catch (_) {} } }
+  function gArm() { if (unlocked && state.audioOn && !G.away) { try { cfg.onGesture?.(true); } catch (_) {} } }
+  function gHush() { stopPreview(); gArm(); }
+  // 手指碰上來時喚醒聲音。歌正在播、墊底的靜音檔也在，就不用再叫（每叫一次播放器會把它停掉重放，iPhone 上可能頓一下）
+  function gWake() { ensureAudio(); const d = cfg.player?.debugState?.(); if (!(d?.playing && d.ctx === 'running' && d.keepAlive === 'playing')) cfg.onGesture?.(state.audioOn); }
+  // iPhone 要先點一下才准出聲：聲音還沒醒，第一首就先請人點一下，不然只看到壞掉的封面、聽不到壞在哪
+  const TAP = '點一下　聽聽看怎麼壞的', HOW = '歌壞了　轉輪子修好它';
+  const gQuiet = () => { try { return state.audioOn && !!cfg.player && cfg.player.audioContext?.()?.state !== 'running'; } catch (_) { return false; } };
   // ── 出聲：一定要在手勢之後、而且 AudioContext 真的跑起來才播（不然播放器會退到 <audio>，不經過效果鏈，等於把答案直接唱出來）──
   let gSndTok = 0;
   async function gSound() {
@@ -2296,14 +2302,14 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     const broken = G.st === 'fix'; rigWake(); RIG.rev = broken && G.twist === 'rev'; rigSet(broken, broken ? G.es : xyz(0), .01);
     playing = c; watchPlayer(); let ok = false;
     try { ok = await P.playAlbum({ artist: c.card.artist, album: c.card.album, prefer: 'itunes', previewUrl: c.card.previewUrl || c.pv || '', fixedOnly: !!c.card.previewUrl, cover: c.card.coverUrl || '', auto: true }); } catch (_) {}
-    if (!ok && playing === c) { playing = null; npBlocked = true; }
+    if (!ok && playing === c) { playing = null; npBlocked = true; } if (G.msg === TAP) gSay(HOW);
   }
 
   // 試聽自己播完：還在修就從頭再放；收工時一張接一張放，五張放完一圈就安靜
   // 修好的時候試聽已經放掉大半：補放一次，修好的歌至少聽得到完整一段
   function gEnded(c) {
-    if (!state.audioOn) return;
-    if (G.st === 'fix' && G.c === c) { gSound(); return; } if ((G.st === 'won' || G.st === 'kept') && G.c === c && !G.again && performance.now() - G.wonAt < 21000) { G.again = 1; gSound(); return; }
+    if (!state.audioOn || cfg.audioPref?.() === false) return;   // 關了喇叭、或被串流搶走（播放器會先把開關寫成關）：不是播完，別自己接下去
+    if (G.st === 'fix' && G.c === c) { gArm(); gSound(); return; } if ((G.st === 'won' || G.st === 'kept') && G.c === c && !G.again && performance.now() - G.wonAt < 21000) { G.again = 1; gArm(); gSound(); return; }
     if (G.st === 'sum' && G.sum.list.length > 1 && (G.loop = (G.loop || 0) + 1) < G.sum.list.length) gSelect((G.sel + 1) % G.sum.list.length); }
 
   // ── 一輪：拉台 → 修 → 開獎 → 收或放 → 下一台 ─────────────────────────────────────
@@ -2345,7 +2351,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     }
     gErr(); gBoard(); gSound(); gKeys(); if (document.activeElement === el.search) G.paused = true;   // 正在打字：這台先停著，離開搜尋框再開始算時間
     if (!img && x.p) x.p.then(() => { if (G.c === c && x.img && !G.img) { G.img = BK.img = x.img; if (G.st === 'won' || G.st === 'kept') gHiRes(); } });
-    gSay(G.none ? '沒有符合的　先放別的' : first && n === 1 ? '歌壞了　轉輪子修好它' : G.twist === 'drift' ? '這首會飄　邊轉邊追' : G.twist === 'rev' ? '這首倒著播' : G.twist === 'dark' ? '沒畫面　只能用聽的' : n === 1 ? '歌壞了　轉輪子修好它' : ['', '只有一顆走音', '兩顆走音了', '三顆全走音'][bad.length]);
+    gSay(G.none ? '沒有符合的　先放別的' : n === 1 && gQuiet() ? TAP : first && n === 1 ? HOW : G.twist === 'drift' ? '這首會飄　邊轉邊追' : G.twist === 'rev' ? '這首倒著播' : G.twist === 'dark' ? '沒畫面　只能用聽的' : n === 1 ? HOW : ['', '只有一顆走音', '兩顆走音了', '三顆全走音'][bad.length]);
     AXES.filter(k => !bad.includes(k)).forEach((k, i) => gLater(260 + i * 130, () => { if (G.st === 'fix') gLock(k, true); }));
     gLater(900, () => { openGate(); G.next = G.next || gPrep(gKind(G.n + 1)); });
   }
@@ -2356,18 +2362,18 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
 
   // ── 輪子：拖（慢的時候細、快的時候粗，輪面貼著手指走）、放手會滑一段、經過正中會卡住 ──
   const gLive = () => G.st === 'fix' || G.st === 'won' || G.st === 'kept' || (G.st === 'lost' && G.tubes > 0);
-  function gGrab(k, e) { ensureAudio(); cfg.onGesture?.(state.audioOn); if (!gLive()) { G.pre = G.st === 'load' ? k : ''; return; } G.pre = ''; G.byKey = false; G.held[k] = true; G.mv[k] = 0; delete G.auto[k]; G.lastAx = k; if ((G.st === 'won' || G.st === 'lost') && performance.now() - G.wonAt < 420) { G.held[k] = false; return; } G.drag = G.drag || {}; G.drag[k] = { y: e.clientY, t: e.timeStamp, v: 0 };   // 速度一律用事件自己的時間算，畫面卡頓時也準
+  function gGrab(k, e) { gWake(); if (!gLive()) { G.pre = G.st === 'load' ? k : ''; return; } G.pre = ''; G.byKey = false; G.held[k] = true; G.mv[k] = 0; delete G.auto[k]; G.lastAx = k; if ((G.st === 'won' || G.st === 'lost') && performance.now() - G.wonAt < 420) { G.held[k] = false; return; } G.drag = G.drag || {}; G.drag[k] = { y: e.clientY, t: e.timeStamp, v: 0 };   // 速度一律用事件自己的時間算，畫面卡頓時也準
     if (G.st === 'fix' && !G.touched) { G.touched = true; G.ms = 0; } G.run = true; G.wigT = 0; }
   function gMove(k, e) {
     if (G.pre === k && G.st === 'fix') gGrab(k, e);   // 收訊時手指就先放上來了
     const d = G.drag?.[k]; if (!d || !G.held[k]) return; const now = e.timeStamp, dy = e.clientY - d.y, dt = Math.max(4, now - d.t); if (!dy) return; d.y = e.clientY; d.t = now;
     const sp = Math.abs(dy) / dt, dv = dy * (.16 + .12 * Math.min(1, sp / .9)); d.v = d.v * .6 + (dv / dt * 1000) * .4; const p0 = state.p[k]; gTurn(k, dv); if (!G.lk[k] && G.st === 'fix') WHEELS[k]?.spin(dy, state.p[k] - p0); WHEELS[k]?.sync();
   }
-  function gRelease(k, e) { if (G.pre === k) G.pre = ''; if (e) { ensureAudio(); cfg.onGesture?.(state.audioOn); }   // iPhone 要手指放開才算手勢，這裡再喚醒一次
+  function gRelease(k, e) { if (G.pre === k) G.pre = ''; if (e) { gWake(); }   // iPhone 要手指放開才算手勢，這裡再喚醒一次
     if (!G.held[k]) { if (e && playing !== G.c) { npBlocked = false; gSound(); } return; } G.held[k] = false; const d = G.drag?.[k], since = d && e ? e.timeStamp - d.t : 999;
     if (G.st !== 'fix') { const v = since < 70 && d.v * G.pl[k] > 0 ? Math.min(11, Math.abs(d.v) * .05) : 0; if (gGo(gAimed(k, v))) return; }
     if (!G.lk[k] && G.st === 'fix') { if (Math.abs(state.p[k] - G.t[k]) <= G.tol * 1.5) { gLock(k); return; } if (since < 70 && Math.abs(d.v) > 18) G.mv[k] = clamp(d.v, -170, 170); } if (npBlocked || (playing !== G.c && unlocked)) { npBlocked = false; gSound(); } }
-  function gNudge(k, dv) { ensureAudio(); cfg.onGesture?.(state.audioOn); if (!gLive()) return; if (G.st === 'fix' && !G.touched) G.touched = true; G.run = true; G.lastAx = k; delete G.auto[k]; G.nudge = performance.now(); G.byKey = true; const p0 = state.p[k]; gTurn(k, dv); if (!G.lk[k] && G.st === 'fix') WHEELS[k]?.spin(dv * 5, state.p[k] - p0); WHEELS[k]?.sync(); if (playing !== G.c) gSound(); gKick(); }
+  function gNudge(k, dv) { gWake(); if (!gLive()) return; if (G.st === 'fix' && !G.touched) G.touched = true; G.run = true; G.lastAx = k; delete G.auto[k]; G.nudge = performance.now(); G.byKey = true; const p0 = state.p[k]; gTurn(k, dv); if (!G.lk[k] && G.st === 'fix') WHEELS[k]?.spin(dv * 5, state.p[k] - p0); WHEELS[k]?.sync(); if (playing !== G.c) gSound(); gKick(); }
   // 滾輪、觸控板：照實際捲動量算；卡住或開獎以後，同一撥剩下的慣性不算（不然會把剛轉對的又扯鬆、或自己跳下一首）
   function gWheel(k, e) {
     if (!e.deltaY) return; const now = performance.now(), gap = now - (G.whAt || 0); G.whAt = now; if (G.st === 'open' || (G.st === 'won' && now - G.wonAt < 1000)) G.whMute = true; else if (gap > 260) G.whMute = false;
