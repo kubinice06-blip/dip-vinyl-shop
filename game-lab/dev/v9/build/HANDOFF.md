@@ -7,7 +7,7 @@
 - **新對決**：他舉一張說要出、也可能、手牌上剋他／比星／被剋、點開放大、揭曉相撞與「他唬你！」、教學搬到新牌桌；量尺組 B（筆記 `NOTES-UI.md`、`VERIFY-UI.md`、`MEASURE.md`、`CHECK-MEASURE.md`）。
 - **整包輪流**（`C.v9.duel.rules.deck`；店主 12-22）：台上固定五張，出掉的回卡池、再抽一張上來；沒有挑五張、沒有休息 3 手。裁定 RULINGS 17–27、數字 MEASURE「整包輪流」、新字 NEWTEXT-duel 最後一段、測試 engine.test 第 69 節與 e2e-v9duel K1–K8。
   關掉＝把 `deck` 改 false（舊的上場制整套還在）。
-- **對手換花樣、取消六手**（`C.v9.duel.rules.mix`／`noCap`；店主 12-22）：說一樣卻換掉、說不一樣其實還是那一種；打到有人聲望歸零。裁定 RULINGS 28–41、數字 MEASURE「換花樣」、新字 NEWTEXT-duel 最後一段、測試 engine.test 第 70 節與 e2e-v9duel N1–N3。
+- **對手換花樣、取消六手**（`C.v9.duel.rules.mix`／`noCap`；店主 12-22）：說一樣卻換掉、說不一樣其實還是那一種；打到有人聲望歸零。裁定 RULINGS 28–46、數字 MEASURE「換花樣」、新字 NEWTEXT-duel 最後一段、測試 engine.test 第 70 節與 e2e-v9duel N1–N4（R1–R4、R6、R7 的種子用 `rvseed.mjs` 重找）。
 
 ## 還沒做
 | 線 | 接著做 |
