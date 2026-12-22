@@ -43,7 +43,7 @@
     if (c.row !== undefined) return c.row; if (!TAB.cut) return null;
     const k = tabKey(c); let s = TAB.got.get(k);
     if (!s) { s = { d: null, t: 0 }; TAB.got.set(k, s); const go = () => fetch(`${BASE}tune-lab/t/${k}.json?v=${TAB.ver}`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { s.d = d; }).catch(() => { if (++s.t < 3) setTimeout(go, 1200 * s.t); else s.d = {}; }); go(); }
-    if (!s.d) return null; const r = s.d[c.h.toString(36)] || ['', '', '']; c.row = r; c.pic = r[0] ? picOf(r[0]) : ''; c.aud = r[1] ? audOf(r[1]) : ''; c.hook = r[2] || ''; return r;
+    if (!s.d) return null; const r = s.d[c.h.toString(36)] || ['', '', '']; c.row = r; c.pic = r[0] ? picOf(r[0]) : ''; c.aud = r[1] ? audOf(r[1]) : ''; c.hook = r[2] || ''; c.song = r[3] && (!c.card.previewUrl || c.card.previewUrl === c.aud) ? r[3] : ''; if (c === FLY.f) psDraw(c); return r;
   }
   async function tabWait(c) { for (let i = 0; i < 50 && TAB.cut && !tabNeed(c); i++) await wait(80); return c; }
   const unhex = s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/')); let o = ''; for (let i = 0; i < b.length; i++) o += b.charCodeAt(i).toString(16).padStart(2, '0'); return o; };
@@ -63,7 +63,7 @@
   // ── 聲音：整片星圖像一台老收音機 ─────────────────────────────────────
   // 每張唱片是一個電台：靠近就從雜訊裡浮出來（左右照它在畫面上的位置），離開就沉回去；停下來對準了，雜訊退掉，
   // 換站上的播放器（DipPlayer）從同一個位置接著唱完——按「就這張」、回來、被串流搶走就停，全部照正式版。
-  // 路過的電台只抓試聽的前幾秒（整首約 1 MB，前 6 秒約 200 KB），不等播放器。
+  // 路過的電台只抓試聽的前 4 秒（整首約 1 MB，前 4 秒約 150 KB），不等播放器；抓過的壓縮檔留最近 60 首，轉回來不重抓。
   const NativeAC = global.AudioContext || global.webkitAudioContext, RIG = { src: null, end: 0 }, RIG_N = new WeakMap();
   const NativeSrc = a => NativeAC.prototype.createBufferSource.call(a);
   // DipPlayer 建的 AudioContext：喇叭前面插一段（悶住／音量／左右），再記住它什麼時候起播。播放器一行都沒改
@@ -77,7 +77,7 @@
     const Wrapped = function (o) { const a = arguments.length ? new NativeAC(o) : new NativeAC(); try { rigAttach(a); } catch (e) { console.warn('[tune-lab] 接不上，照原聲播', e); } return a; };
     Wrapped.prototype = NativeAC.prototype; if (global.AudioContext) global.AudioContext = Wrapped; if (global.webkitAudioContext) global.webkitAudioContext = Wrapped;
   }
-  const AIR = { a: null, n: null, vo: new Map(), clips: [], load: new Map(), t: 0, pt: 0, tok: 0, lag: null, noise: null, dead: 0, sec: 6 };
+  const AIR = { a: null, n: null, vo: new Map(), clips: [], load: new Map(), t: 0, pt: 0, tok: 0, lag: null, noise: null, dead: 0, sec: 4, said: null, raw: [] };   // said：整首唱過的那張，不再放它的前幾秒（飛遠了才算數重來）
   const wait = ms => new Promise(r => setTimeout(r, ms)), to = (k, v, t, c) => { try { k.setTargetAtTime(v, t, c); } catch (_) {} };
   function pinkBuffer(a) {
     const buf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = buf.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0;
@@ -88,13 +88,15 @@
     const bus = a.createGain(), nb = a.createBiquadFilter(), ng = a.createGain(), wg = a.createGain(); nb.type = 'bandpass'; nb.frequency.value = 1500; nb.Q.value = .45; ng.gain.value = wg.gain.value = 0; nb.connect(ng).connect(bus); wg.connect(bus); bus.connect(RIG_N.get(a)?.out || a.destination);
     AIR.a = a; AIR.n = { bus, nb, ng, wg }; AIR.vo.clear(); AIR.noise = null;
   }
-  // 能出聲了沒：有過手勢，或瀏覽器本來就准（IG 內建瀏覽器多半一進來就准；iPhone 會把「點連結那一下」的授權帶進來一小段時間）
-  const canSound = () => unlocked || cfg.player?.debugState?.().ctx === 'running';
+  // 能出聲了沒：只看播放器的 AudioContext 是不是真的在跑。不能用「碰過畫面」代替——切去別的 App 時播放器會把它關掉，
+  // 這裡再去要一次就等於重建一個、搶走別人的串流（2026-11-03 那次事故）
+  const canSound = () => cfg.player?.debugState?.().ctx === 'running';
   // 現在出得了聲嗎：喇叭開著、准出聲、播放器的 AudioContext 真的在跑
   function airCtx() { if (!state.audioOn || !canSound() || !cfg.player?.audioContext) return null; let a = null; try { a = cfg.player.audioContext(); } catch (_) {} if (!a || a.state !== 'running') return null; if (AIR.a !== a) airBuild(a); return a; }
   // 手指碰上來時喚醒聲音。歌正在播、墊底的靜音檔也在，就不用再叫（每叫一次播放器會把它停掉重放，iPhone 上可能頓一下）
   // 回傳 true＝這一下是把聲音叫出來的（同一下就不要再翻開專輯）
-  function airGesture() { const d = cfg.player?.debugState?.(); if (!(d?.playing && d.ctx === 'running' && d.keepAlive === 'playing')) cfg.onGesture?.(state.audioOn); if (FLY.at && state.audioOn && !playing && !mute(FLY.at) && (npBlocked || !AIR.ever)) { npBlocked = false; airArrive(FLY.at); return true; } return false; }
+  function airWake() { const d = cfg.player?.debugState?.(); if (!(d?.playing && d.ctx === 'running' && d.keepAlive === 'playing')) cfg.onGesture?.(state.audioOn); }
+  function airGesture() { const ok = canSound(); airWake(); if (FLY.at && state.audioOn && !playing && !mute(FLY.at) && (npBlocked || (!AIR.ever && !ok))) { npBlocked = false; airArrive(FLY.at); return true; } return false; }
   // 沙沙聲與嘯聲的音源只在飛的時候開著，停穩兩秒就收掉，不留空轉的音源
   function airNoise(on) {
     const a = AIR.a; if (!a) return; if (on) { clearTimeout(AIR.nt); AIR.nt = 0; if (AIR.noise) return; if (!AIR.pink || AIR.pink.sampleRate !== a.sampleRate) AIR.pink = pinkBuffer(a); const s = NativeSrc(a), o = a.createOscillator(); s.buffer = AIR.pink; s.loop = true; s.connect(AIR.n.nb); o.type = 'sine'; o.frequency.value = 700; o.connect(AIR.n.wg); s.start(); o.start(); AIR.noise = { s, o }; }
@@ -119,32 +121,34 @@
     let len = 0; for (let i = 0; i < count; i++) len += h.S[i * 2 + 1] + 7; const o = new Uint8Array(len); let p = 0;
     for (let i = 0; i < count; i++) { const at = h.S[i * 2], s = h.S[i * 2 + 1], n = s + 7; o[p] = 255; o[p + 1] = 241; o[p + 2] = 1 << 6 | h.fi << 2 | h.ch >> 2; o[p + 3] = (h.ch & 3) << 6 | n >> 11; o[p + 4] = n >> 3 & 255; o[p + 5] = (n & 7) << 5 | 31; o[p + 6] = 252; o.set(b.subarray(at, at + s), p + 7); p += n; } return o.buffer;
   }
-  async function airFetch(url, sec, sig) {
-    const r = await fetch(url, { mode: 'cors', signal: sig }); if (!r.ok) throw new Error('HTTP ' + r.status); const rd = !AIR.noAdts && r.body?.getReader?.(); if (!rd) return r.arrayBuffer();
+  async function airFetch(url, sec, sig, whole) {
+    const part = !whole && !AIR.noAdts && !AIR.noRange && /^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(url); let r;   // 只要前面 208 KB（95% 的歌裝得下檔頭＋4 秒）；光是提早收線不夠，已經在路上的照算流量
+    try { r = await fetch(url, { mode: 'cors', signal: sig, headers: part ? { Range: 'bytes=0-212991' } : {} }); } catch (e) { if (!part || e?.name === 'AbortError') throw e; AIR.noRange = true; r = await fetch(url, { mode: 'cors', signal: sig }); }
+    if (!r.ok) throw new Error('HTTP ' + r.status); const rd = !AIR.noAdts && r.body?.getReader?.(); if (!rd) return r.arrayBuffer();
     let b = new Uint8Array(280 * 1024), n = 0, h = null, want = Infinity, count = 0;
     for (;;) { const { done, value } = await rd.read(); if (value) { if (n + value.length > b.length) { const x = new Uint8Array(Math.max(b.length * 2, n + value.length)); x.set(b.subarray(0, n)); b = x; } b.set(value, n); n += value.length; }
       if (h === null) { h = mp4Head(b.subarray(0, n)); if (h) { count = Math.min(h.S.length / 2, Math.ceil(sec * h.rate / 1024)); want = h.S[count * 2 - 2] + h.S[count * 2 - 1]; } }
-      if (h && n >= want) { rd.cancel().catch(() => {}); return toAdts(b, h, count); } if (done) return b.slice(0, n).buffer; }
+      if (h && (n >= want || (done && part))) { while (count > 1 && h.S[count * 2 - 2] + h.S[count * 2 - 1] > n) count--; rd.cancel().catch(() => {}); return toAdts(b, h, count); }   // 只要到一段、又短了一點：有多少用多少
+      if (done) { if (part && r.status === 206) return airFetch(url, sec, sig, true); return b.slice(0, n).buffer; } }
   }
   let decCtx = null;
   function airDecode(buf) {
     const O = global.OfflineAudioContext || global.webkitOfflineAudioContext; if (!decCtx) decCtx = new O(1, 1, 44100);
     return new Promise((ok, no) => { try { const p = decCtx.decodeAudioData(buf, ok, no); p?.then?.(ok, no); } catch (e) { no(e); } }).then(d => {
-      const n = Math.min(d.length, Math.round(AIR.sec * d.sampleRate)), m = decCtx.createBuffer(1, n, d.sampleRate), o = m.getChannelData(0), C = d.numberOfChannels; for (let c = 0; c < C; c++) { const s = d.getChannelData(c); for (let i = 0; i < n; i++) o[i] += s[i] / C; }
-      const f = Math.min(1600, n >> 2); for (let i = 0; i < f; i++) { o[i] *= i / f; o[n - 1 - i] *= i / f; } return m; });
+      const oc = new O(1, Math.min(d.length, Math.round(AIR.sec * d.sampleRate)), d.sampleRate), s = oc.createBufferSource(); s.buffer = d; s.connect(oc.destination); s.start(); return new Promise((k, no) => { oc.oncomplete = e => k(e.renderedBuffer); oc.startRendering()?.catch?.(no); });   // 混成單聲道交給瀏覽器在背景做，畫面不頓
+    }).then(m => { const o = m.getChannelData(0), n = o.length, f = Math.min(1600, n >> 2); for (let i = 0; i < f; i++) { o[i] *= i / f; o[n - 1 - i] *= i / f; } return m; });
   }
   async function airLoad(c) {
     const ac = global.AbortController ? new AbortController() : null, job = { ac, t: performance.now() }; AIR.load.set(c.i, job);
-    try { const raw = await airFetch(c.aud, AIR.sec, ac?.signal); let b; try { b = await airDecode(raw); } catch (e) { if (AIR.noAdts) throw e; AIR.noAdts = true; b = await airDecode(await airFetch(c.aud, AIR.sec, ac?.signal)); } c.clip = b; AIR.clips.push(c); while (AIR.clips.length > 16) { const o = AIR.clips.shift(); if (AIR.vo.has(o.i) || o === FLY.at) { AIR.clips.push(o); if (AIR.clips.length > 22) break; } else o.clip = null; } }
+    try { const raw = c.raw || await airFetch(c.aud, AIR.sec, ac?.signal); if (!c.raw) { const ms = performance.now() - job.t; AIR.slow = ms > 1100 || (AIR.slow && ms > 600); } if (!c.raw && !AIR.noAdts) { c.raw = raw; AIR.raw.push(c); if (AIR.raw.length > 60) AIR.raw.shift().raw = null; } let b; try { b = await airDecode(raw.slice(0)); } catch (e) { c.raw = null; if (AIR.noAdts) throw e; AIR.noAdts = true; b = await airDecode(await airFetch(c.aud, AIR.sec, ac?.signal)); } c.clip = b; AIR.clips.push(c); while (AIR.clips.length > 16) { const o = AIR.clips.shift(); if (AIR.vo.has(o.i) || o === FLY.at) { AIR.clips.push(o); if (AIR.clips.length > 22) break; } else o.clip = null; } }
     catch (e) { if (e?.name !== 'AbortError') c.clipBad = (c.clipBad || 0) + 1; } finally { if (AIR.load.get(c.i) === job) AIR.load.delete(c.i); }
   }
-  // 該先抓誰：停著時抓最近的幾張；飛的時候抓「半秒後會在旁邊」的；俯衝時抓終點那幾張。轉太快就不抓
-  let wantC = null; const airWant = c => { wantC = c; };
+  // 該先抓誰：停著（或要飛去）的那張還沒有就只抓它；停著時抓最近的六張；飛的時候只抓「半秒後會在旁邊」的三張；俯衝時抓終點那幾張。轉太快就不抓；飛過頭不到一秒的讓它抓完，轉回來就有
   function airPlan(now) {
     if (now - AIR.pt < 130 || !state.audioOn || !TAB.cut) return; const live = canSound(); if (!live && AIR.clips.length) return; AIR.pt = now; const p = state.p, T = FLY.trip, eco = global.navigator?.connection?.saveData, at = T ? posP(T.c) : { x: p.x + FLY.dx * .45, y: p.y + FLY.dy * .45, z: p.z + FLY.dz * .45 };
-    if (!T && FLY.sp > 95) return; const main = FLY.at && playing === FLY.at && audibleCard !== playing, slow = main && now - FLY.atT > 1400, max = !live || main ? 1 : eco ? 2 : FLY.at ? 6 : 7, L = flyNear(at.x, at.y, at.z, max).map(o => CARDS[o.i]); if (FLY.f && !L.includes(FLY.f) && !T) L.unshift(FLY.f);
-    const ids = new Set(L.map(c => c.i)); for (const [i, j] of AIR.load) if (!ids.has(i) && now - j.t > 250 && (!main || slow)) { j.ac?.abort(); AIR.load.delete(i); }
-    for (const c of L) { if (AIR.load.size >= (eco ? 1 : 3)) break; tabNeed(c); if (c.card.previewUrl && c.aud && c.card.previewUrl !== c.aud) c.aud = ''; if (c.aud && !c.clip && !AIR.load.has(c.i) && !(c.clipBad > 1)) airLoad(c); }
+    if (!T && FLY.sp > 95) return; const main = FLY.at && playing === FLY.at && audibleCard !== playing, slow = main && now - FLY.atT > 1400, to1 = FLY.at || T?.c, one = to1 && !to1.clip && !mute(to1) && !(to1.clipBad > 1), max = !live || main || one || (AIR.slow && FLY.at && playing !== FLY.at && AIR.said !== FLY.at) ? 1 : eco ? 2 : FLY.at ? 6 : FLY.hold || FLY.sp > 4 ? 3 : 7, L = (FLY.at && !FLY.sp ? FLY.near.slice(0, max) : flyNear(at.x, at.y, at.z, max)).map(o => CARDS[o.i]); if (FLY.f && !L.includes(FLY.f) && !T) L.unshift(FLY.f);
+    const ids = new Set(L.map(c => c.i)); for (const [i, j] of AIR.load) if (!ids.has(i) && now - j.t > 1000 && (!main || slow)) { if (now - j.t > 1100) AIR.slow = true; j.ac?.abort(); AIR.load.delete(i); }
+    for (const c of L) { if (AIR.load.size >= (eco ? 1 : 3) + (one ? 1 : 0)) break; tabNeed(c); if (c.card.previewUrl && c.aud && c.card.previewUrl !== c.aud) c.aud = ''; if (c.aud && !c.clip && !AIR.load.has(c.i) && !(c.clipBad > 1)) airLoad(c); }
   }
   function airVoice(c) {
     const a = AIR.a; if (!a || !c.clip) return null; const s = NativeSrc(a), lp = a.createBiquadFilter(), g = a.createGain(), pan = a.createStereoPanner ? a.createStereoPanner() : null; s.buffer = c.clip; s.loop = true; lp.type = 'lowpass'; lp.frequency.value = 500; lp.Q.value = .7; g.gain.value = 0;
@@ -156,10 +160,11 @@
     if (now - AIR.t < 36) return; AIR.t = now; airPlan(now); const a = airCtx(); if (!a) return; const t = a.currentTime, q = FLY.q, at = FLY.at, out = FLY.g > .22, keep = new Set(); let best = 0;
     // 主唱：離開它就跟著變小、變悶，遠了才真的停
     const m = RIG_N.get(a), P = playing; if (P && m) { const d = Math.hypot(P.px - state.p.x, P.py - state.p.y, P.pz - state.p.z) / q, w = at === P || FLY.over ? 1 : nearW(d) * (out ? 0 : 1); best = w; to(m.g.gain, w, t, .05); to(m.lp.frequency, w >= .98 ? 20000 : openHz(w), t, .05); if (m.pan) to(m.pan.pan, at === P || FLY.over ? 0 : panOf(P), t, .06); if (d > 4.4 && at !== P && !FLY.over) { stopPreview(); airReset(a); } }
-    const top = FLY.near[0] ? nearW(FLY.near[0].d / q) : 0; if (!FLY.over && !out) for (const o of FLY.near.slice(0, 6)) { const c = CARDS[o.i], d = o.d / q; if (c === P && RIG.c === c) continue; const w = at ? (at === c ? 1 : 0) : nearW(d); if (w < .015) continue; const v = AIR.vo.get(c.i) || (c.clip && !c.said ? airVoice(c) : null); if (!v) continue; keep.add(c.i); best = Math.max(best, w); to(v.g.gain, .52 * w * (o === FLY.near[0] ? 1 : 1 - .7 * top), t, at ? .12 : .05); to(v.lp.frequency, at === c ? 19000 : openHz(w), t, .06); if (v.pan) to(v.pan.pan, at === c ? 0 : panOf(c), t, .06); }
+    if (AIR.said && at !== AIR.said && distP(AIR.said) / q > 4.4) AIR.said = null;
+    const top = FLY.near[0] ? nearW(FLY.near[0].d / q) : 0; if (!FLY.over && !out) for (const o of FLY.near.slice(0, 6)) { const c = CARDS[o.i], d = o.d / q; if (c === P && RIG.c === c) continue; const w = at ? (at === c ? 1 : 0) : nearW(d); if (w < .015) continue; const v = AIR.vo.get(c.i) || (c.clip && AIR.said !== c ? airVoice(c) : null); if (!v) continue; keep.add(c.i); best = Math.max(best, w); to(v.g.gain, .52 * w * (o === FLY.near[0] ? 1 : 1 - .7 * top), t, at ? .12 : .05); to(v.lp.frequency, at === c ? 19000 : openHz(w), t, .06); if (v.pan) to(v.pan.pan, at === c ? 0 : panOf(c), t, .06); }
     for (const v of [...AIR.vo.values()]) if (!keep.has(v.c.i)) airKill(v, .35);
     // 雜訊：離得越遠、飛得越快越大聲；對準了就退掉。嘯聲＝快要對準時往下滑的那一聲
-    const busy = !at && !FLY.over || FLY.trip, lost = at && !best && now - FLY.atT < 4000 && !AIR.dead, lv = busy ? .06 + .24 * (1 - best) + Math.min(.13, FLY.sp / 480) : lost ? .16 : 0, fd = FLY.f ? Math.hypot(FLY.f.px - state.p.x, FLY.f.py - state.p.y, FLY.f.pz - state.p.z) / q : 9; if (lv || AIR.noise) airNoise(lv > 0); to(AIR.n.ng.gain, lv, t, lv ? .06 : .22); to(AIR.n.nb.frequency, 900 + 1700 * (1 - best) + FLY.sp * 14, t, .08);
+    const busy = passN && !at && !FLY.over || FLY.trip, lost = at && !best && now - FLY.atT < 4000 && !AIR.dead, lv = busy ? .06 + .24 * (1 - best) + Math.min(.13, FLY.sp / 480) : lost ? .16 : 0, fd = FLY.f ? Math.hypot(FLY.f.px - state.p.x, FLY.f.py - state.p.y, FLY.f.pz - state.p.z) / q : 9; if (lv || AIR.noise) airNoise(lv > 0); to(AIR.n.ng.gain, lv, t, lv ? .06 : .22); to(AIR.n.nb.frequency, 900 + 1700 * (1 - best) + FLY.sp * 14, t, .08);
     if (AIR.noise) { const f = AIR.noise.o.frequency; to(f, 140 + 620 * Math.min(3, fd), t, .05); to(AIR.n.wg.gain, busy && FLY.sp > .6 && !out ? .014 * Math.exp(-(((fd - 1.1) / .7) ** 2)) : 0, t, .05); }
   }
   const airReset = a => { const m = RIG_N.get(a); if (!m) return; const t = a.currentTime; to(m.g.gain, 1, t + .12, .01); to(m.lp.frequency, 20000, t + .12, .01); if (m.pan) to(m.pan.pan, 0, t + .12, .01); };
@@ -167,19 +172,22 @@
 
   // ── 停穩：換播放器接手 ──
   function airArrive(c) {
-    clearTimeout(AIR.mt); FLY.atT = performance.now(); AIR.dead = 0; if (!state.audioOn) return; if (playing === c && liveFor(c)) return; if (playing) { stopPreview(); if (AIR.a) airReset(AIR.a); }
-    if (mute(c)) { setNowPlaying(false, '這張沒有試聽'); AIR.dead = 1; radioNext(RADIO_SKIP_MS); return; } AIR.mt = setTimeout(() => airMain(c), AIR.vo.has(c.i) ? 380 : 40);
+    clearTimeout(AIR.mt); clearTimeout(radioT); FLY.atT = performance.now(); AIR.dead = 0; if (!state.audioOn) { radioNext(RADIO_MUTE_MS); return; } if (playing === c && liveFor(c)) return; if (playing) { stopPreview(); if (AIR.a) airReset(AIR.a); }
+    if (mute(c)) { setNowPlaying(false, '這張沒有試聽'); AIR.dead = 1; radioNext(RADIO_SKIP_MS); return; } AIR.said = null;
+    // 前幾秒在唱了：停滿一秒半才去抓整首（看一眼就走的不花那 1 MB；慢網路抓整首要好幾秒，就不等了）；前幾秒還在路上：先等它，不要讓整首跟它搶頻寬
+    const go = () => { const n = performance.now() - FLY.atT, w = !canSound() ? 40 : AIR.vo.has(c.i) || c.clip ? (AIR.slow ? 250 : 1500) : n < 200 || (n < 2600 && AIR.load.has(c.i)) ? 0 : 40; AIR.mt = setTimeout(w ? () => airMain(c) : go, w || 50); }; go();
   }
-  // 一定要在手勢之後、而且 AudioContext 真的跑起來才叫播放器（不然它會退到 <audio>，接不上前面那幾秒）；手機喚醒聲音有時要一兩秒
+  // 要等 AudioContext 真的跑起來才叫播放器（不然它會退到 <audio>，接不上前面那幾秒）；手機喚醒聲音有時要一兩秒。
+  // 例外：剛進頁還沒碰過畫面的那一次——從 IG 點連結進來時 AudioContext 不准、<audio> 卻常常是准的，讓播放器自己試；被拒才請人點一下
   async function airMain(c) {
     const P = cfg.player; if (!P || !state.audioOn || !state.visible || FLY.at !== c || playing === c) return; const tok = ++AIR.tok; let a = null;
-    if (!unlocked) { for (let i = 0; i < 24 && !canSound() && tok === AIR.tok; i++) await wait(50); if (tok !== AIR.tok || FLY.at !== c || playing === c) return; if (!canSound()) { npBlocked = true; setNowPlaying(false, '點一下開聲音'); return; } } try { a = P.audioContext?.(); } catch (_) {}
-    for (let i = 0; a && i < 60 && a.state !== 'running' && tok === AIR.tok && FLY.at === c; i++) await wait(50); for (let i = 0; i < 40 && c.row === undefined && FLY.at === c; i++) await wait(50); if (tok !== AIR.tok || FLY.at !== c || !state.visible || !state.audioOn || playing === c) return;
+    if (!unlocked) { for (let i = 0; i < 24 && !canSound() && tok === AIR.tok; i++) await wait(50); if (tok !== AIR.tok || FLY.at !== c || playing === c) return; if (!canSound() && AIR.ever) { npBlocked = true; setNowPlaying(false, '點一下開聲音'); return; } } try { a = P.audioContext?.(); } catch (_) {}
+    for (let i = 0; unlocked && a && i < 60 && a.state !== 'running' && tok === AIR.tok && FLY.at === c; i++) await wait(50); for (let i = 0; i < 40 && c.row === undefined && FLY.at === c; i++) await wait(50); if (tok !== AIR.tok || FLY.at !== c || !state.visible || !state.audioOn || playing === c) return;
     AIR.ever = true; if (AIR.a) airReset(AIR.a); playPreview(); settleCover(c);
   }
   // 播放器真的起播的那一刻：從路過時唱到的地方接下去，路過那條線同時淡出（播放器自己有 1.5 秒淡入，兩邊加起來音量不變）
   function airHand(a, s) {
-    const c = playing, v = c && AIR.vo.get(c.i); RIG.src = s; RIG.c = c; clearTimeout(RIG.end); if (!v || v.a !== a) return null; const L = v.s.buffer, lag = airLag(L, s.buffer), t = a.currentTime + .03, off = Math.max(0, (t - v.t0) % L.duration + lag), g = v.g.gain;
+    const c = playing || (FLY.away && backFrom) || null, v = c && AIR.vo.get(c.i); RIG.src = s; RIG.c = c; clearTimeout(RIG.end); if (!v || v.a !== a) return null; const L = v.s.buffer, lag = airLag(L, s.buffer), t = a.currentTime + .03, off = Math.max(0, (t - v.t0) % L.duration + lag), g = v.g.gain;
     AIR.vo.delete(c.i); try { const now = g.value; g.cancelScheduledValues(t); g.setValueAtTime(now, t); g.linearRampToValueAtTime(0, t + 1.5); v.s.stop(t + 1.55); } catch (_) {}
     RIG.end = setTimeout(() => { if (RIG.src === s && liveFor(c)) cfg.player.stop({ fade: true }); }, Math.max(0, s.buffer.duration - off - 1.7) * 1000); return [t, off];
   }
@@ -188,11 +196,16 @@
     const A = x.getChannelData(0), B0 = y.getChannelData(0), B1 = y.numberOfChannels > 1 ? y.getChannelData(1) : B0, r = y.sampleRate / x.sampleRate, i0 = Math.round(x.sampleRate * .9), n = 1200, st = 7, M = 4200, Y = new Float32Array(n * st + 2 * M);
     for (let i = 0; i < Y.length; i++) { const f = (i0 - M + i) * r, k = f | 0, u = f - k; Y[i] = ((B0[k] + B1[k]) * (1 - u) + (B0[k + 1] + B1[k + 1]) * u) / 2; }
     let ea = 0, bi = 0, bv = -1; for (let i = 0; i < n; i++) ea += A[i0 + i * st] ** 2; const cor = L => { let e = 0, s = 0; for (let i = 0; i < n; i++) { const b = Y[M + L + i * st]; s += A[i0 + i * st] * b; e += b * b; } return s / Math.sqrt(ea * e || 1); };
-    for (let L = -M; L < M; L += 3) { const v = cor(L); if (v > bv) { bv = v; bi = L; } } for (let L = bi - 2; L <= bi + 2; L++) if (Math.abs(L) < M) { const v = cor(L); if (v > bv) { bv = v; bi = L; } } AIR.cor = +bv.toFixed(3); AIR.lag = bv > .75 ? bi : 0; return AIR.lag / x.sampleRate;
+    // 先用每 8 格合一的粗版找出最像的 6 個位置，再回原版在附近細找（跟整段硬掃結果一樣，快五倍）
+    const K = 8, W = 600, C = [], ds = (S, o, c) => { const d = new Float32Array(c); for (let i = 0; i < c; i++) { let s = 0; for (let k = 0; k < K; k++) s += S[o + i * K + k]; d[i] = s; } return d; }, p0 = ds(A, i0, W), q0 = ds(Y, 0, W + 2 * M / K);
+    for (let L = 0; L < 2 * M / K; L++) { let e = 0, s = 0; for (let i = 0; i < W; i++) { const b = q0[L + i]; s += p0[i] * b; e += b * b; } C.push([s / Math.sqrt(e || 1), L * K - M]); } C.sort((a, b) => b[0] - a[0]);
+    for (const [, c] of C.slice(0, 6)) for (let L = c - 9; L <= c + 9; L++) if (Math.abs(L) < M) { const v = cor(L); if (v > bv) { bv = v; bi = L; } } AIR.cor = +bv.toFixed(3); AIR.lag = bv > .75 ? bi : 0; return AIR.lag / x.sampleRate;
   }
-  // 離開畫面、關喇叭：路過的聲音跟雜訊全收掉。keep＝中間那首交給專輯頁繼續唱，音量音色回到原樣
-  function airPark(keep) {
-    clearTimeout(AIR.mt); AIR.tok++; for (const j of AIR.load.values()) j.ac?.abort(); AIR.load.clear(); for (const v of [...AIR.vo.values()]) airKill(v, .25);
+  // 離開畫面、關喇叭：路過的聲音跟雜訊全收掉。keep＝中間那首交給專輯頁繼續唱，音量音色回到原樣；
+  // hold＝剛停穩就翻開、整首還沒接上的那張：前幾秒留著唱，專輯頁的試聽起播時從同一個位置接下去（airHand），八秒還沒接上或被按停就收掉
+  const airHush = c => { const v = c && AIR.vo.get(c.i); if (v) airKill(v, .5); };
+  function airPark(keep, hold) {
+    clearTimeout(AIR.mt); clearTimeout(AIR.ht); if (hold) AIR.ht = setTimeout(() => { if (FLY.away) airHush(hold); }, 8000); AIR.tok++; for (const j of AIR.load.values()) j.ac?.abort(); AIR.load.clear(); for (const v of [...AIR.vo.values()]) if (v.c !== hold) airKill(v, .25);
     const a = AIR.a; if (a) { const t = a.currentTime; to(AIR.n.ng.gain, 0, t, .05); to(AIR.n.wg.gain, 0, t, .05); airNoise(false); airReset(a); } if (!keep) clearTimeout(RIG.end);
   }
   // 換到下一張時很輕的一格聲，像收音機的刻度
@@ -382,6 +395,7 @@
 .tune-hud{flex-direction:row;max-width:none;top:8px;left:8px;gap:4px}
 .tune-readout{height:24px;box-sizing:border-box;padding:0 6px;background:rgba(6,6,9,.72)}.tune-readout b{text-shadow:none;min-width:2.6em}
 .tune-spk,.tune-back{background:rgba(6,6,9,.72)}
+.tune-hud .tune-spk,.tune-hud .tune-back{position:relative}.tune-hud .tune-spk::after,.tune-hud .tune-back::after{content:"";position:absolute;inset:-9px -3px}
 .tune-map .r{fill:#8d9478}.tune-map .d{fill:#e9e2c8}.tune-map .y{fill:#ffd166}.tune-map[aria-pressed="true"]{border-color:#ffd166}
 .tune-stage canvas.tune-gl{position:absolute;inset:0}
 .fly-lay{position:absolute;inset:0;z-index:2;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;--b:118px}
@@ -390,7 +404,7 @@
 .fly-n::before{content:"";position:absolute;inset:-3px;background:var(--cc)}
 .fly-n img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:flyIn .22s steps(4) both}
 @keyframes flyIn{from{opacity:0}}
-.fly-n.has .ph{display:none}
+.fly-n.has .ph{display:none}.fly-n.has img{animation:none}.fly-lay.fast .ph{color:transparent}
 .fly-n .ph{position:absolute;inset:0;padding:8%;background:#0d0f13;color:var(--cc);font-family:var(--pix);font-size:calc(var(--b) * .12);line-height:1.25;overflow:hidden;overflow-wrap:anywhere}
 .fly-n .sh{position:absolute;inset:-3px;background:#060609;opacity:.5}
 .fly-n.f::before{background:#e9e2c8}
@@ -402,7 +416,7 @@
 .fly-plate b,.fly-plate .s,.fly-plate .m,.fly-plate p{margin:0;max-width:100%;background:#060609;padding:1px 6px;font-weight:400}
 .fly-plate b{font-size:20px;line-height:22px;color:#fff3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fly-plate .s{font-size:12px;line-height:14px;color:var(--cc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fly-plate .s i{font-style:normal;color:#8d9478}
+.fly-plate .s i{font-style:normal;color:#8d9478}.fly-plate .s em{font-style:normal;color:#e9e2c8}
 .fly-plate p{margin-top:3px;font-size:16px;line-height:20px;color:#e9e2c8;min-height:20px;text-wrap:balance;opacity:0}
 .fly-plate.on p{opacity:1}.fly-plate p:empty,.tune-stage .tune-hint:empty{visibility:hidden}.fly-plate p u{visibility:hidden;text-decoration:none}.fly-plate p i{position:absolute;width:8px;height:16px;margin:2px 0 0 1px;background:#ffd166}
 @media (min-resolution:1.9dppx) and (max-resolution:2.1dppx){.fly-plate b{font-size:18px}}
@@ -412,8 +426,9 @@
 .fly-ed[data-k="l"]{left:8px;top:41.5%;margin-top:-15px}.fly-ed[data-k="r"]{right:8px;top:41.5%;margin-top:-15px}.fly-ed[data-k="u"]{left:50%;top:38px;margin-left:-15px}.fly-ed[data-k="d"]{left:50%;bottom:8px;margin-left:-15px}.fly-ed[data-k="f"]{right:8px;top:38px}.fly-ed[data-k="b"]{left:8px;bottom:8px}
 .fly-hist{position:absolute;z-index:6;right:8px;top:8px;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:4px}
 .fly-hist button{width:30px;height:30px;padding:0;border:2px solid var(--cc);background:#0d0f13;cursor:pointer;display:block;overflow:hidden}
-.fly-hist button:nth-child(2){width:24px;height:24px;opacity:.8}.fly-hist button:nth-child(3){width:20px;height:20px;opacity:.6}
+.fly-hist button:nth-child(2){opacity:.8}.fly-hist button:nth-child(3){opacity:.6}
 .fly-hist img{display:block;width:100%;height:100%;object-fit:cover}
+@container (max-width:349px){.fly-hist button:nth-child(3){display:none}}
 .tune-stage .tune-hint{left:50%;top:38px;bottom:auto;transform:translateX(-50%);z-index:4;font-size:12px;letter-spacing:0;color:#ffd166;background:#060609;padding:1px 6px;white-space:nowrap;max-width:96cqw;overflow:hidden;text-overflow:ellipsis}
 .tune-stage.over .fly-lay{cursor:grab}
 .tune-stage.over .tune-hint{top:auto;bottom:8px}
@@ -574,7 +589,7 @@ html.tune-inapp-lock body{padding-top:120px}
       o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.2);
     }
   }
-  function warpStart({ color = '#5ee6f0', from = null, artist = '', album = '', year = '' } = {}) {
+  let warpNow = null; function warpStart({ color = '#5ee6f0', from = null, artist = '', album = '', year = '' } = {}) {
     const RM = global.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const easeOut = t => 1 - Math.pow(1 - t, 3);
     const { W, H } = warpCanvasEl(); const ctx = warpCtx;
@@ -614,7 +629,7 @@ html.tune-inapp-lock body{padding-top:120px}
       const ready = hasCover && cover.decode ? Promise.race([cover.decode().catch(() => {}), new Promise(r => setTimeout(r, 250))]) : Promise.resolve();
       zoomDone = ready.then(() => new Promise(r => setTimeout(r, ZOOM + 60)));
       ready.then(() => requestAnimationFrame(() => {
-        el.lay.classList.add('lift'); setTimeout(() => el.lay.classList.remove('lift'), 2600); for (const n of [img0, tAlbum, tArtist, tYear]) n.style.visibility = '';
+        if (dead || cancelled) return; el.lay.classList.add('lift'); setTimeout(() => el.lay.classList.remove('lift'), 2600); for (const n of [img0, tAlbum, tArtist, tYear]) n.style.visibility = '';
         intro.style.transition = `background-color ${ZOOM}ms ease`; intro.style.backgroundColor = 'rgb(6,6,9)';
         for (const n of [img0, tAlbum, tArtist]) { n.style.transition = `transform ${ez}, box-shadow ${ZOOM}ms ease`; n.style.transform = ''; }
         img0.style.boxShadow = '0 0 0 1px rgba(233,226,200,.25)';
@@ -677,15 +692,15 @@ html.tune-inapp-lock body{padding-top:120px}
       raf = requestAnimationFrame(frame);
     }
     if (!RM && !hz) raf = requestAnimationFrame(frame);
-    const api = {
+    let dead = false; const api = {
       // 封面網址到了就放進揭露畫面（可能比卡渲染早）
       setCover(url) { if (!url || (hz && hasCover)) return; hasCover = true; cover.src = url; cover.style.display = 'block'; ph.style.display = 'none'; },
       // 卡資料到了：等封面載好（最多 1.5 秒）→ 骨架 → 閃白 → 掃描揭露；回傳揭露完成的 Promise
       reveal() {
         return new Promise(res => {
-          if (RM || cancelled) { res(); return; }
-          if (hz) { zoomDone.then(res); return; }   // 放大完就是揭露完
-          const go = () => { if (cancelled) { res(); return; } measureIntro(); revealDone = res; phase = 'skel'; pt0 = performance.now(); };
+          if (dead) return; if (RM || cancelled) { res(); return; }
+          if (hz) { zoomDone.then(() => dead || res()); return; }   // 放大完就是揭露完
+          const go = () => { if (dead) return; if (cancelled) { res(); return; } measureIntro(); revealDone = res; phase = 'skel'; pt0 = performance.now(); };
           if (hasCover && !cover.complete) { let done = false; const once = () => { if (!done) { done = true; go(); } }; cover.addEventListener('load', once, { once: true }); cover.addEventListener('error', once, { once: true }); setTimeout(once, 1500); } else go();
         });
       },
@@ -717,15 +732,18 @@ html.tune-inapp-lock body{padding-top:120px}
         });
       },
       cancel() { cancelled = true; teardown(); },
+      drop() { dead = cancelled = true; teardown(); },   // 等太久、玩家不等了：收掉，晚到的專輯頁也不要再蓋上來
     };
-    return api;
+    return warpNow = api;
   }
 
   // ── 滾筒與讀數 ──────────────────────────────────────────────────────
   // 用小數高度：字條一長，整數高度的誤差會一格一格累積，字就偏離中線
-  function roll(d, idx) { const st = d.querySelector('.strip'); const n = st.dataset.n | 0; const h = st.firstElementChild.getBoundingClientRect().height || 1; const mid = (d.getBoundingClientRect().height - h) / 2; st.style.transform = `translateY(${mid - (idx + n) * h}px)`; }
+  let drumV = 0;   // 面板換過大小就加一，滾筒才重量
+  function roll(d, idx) { if (d._i === idx && d._v === drumV) return; const st = d.querySelector('.strip'); const n = st.dataset.n | 0; const h = st.firstElementChild.getBoundingClientRect().height || 1; const mid = (d.getBoundingClientRect().height - h) / 2; if (h > 2) { d._i = idx; d._v = drumV; } st.style.transform = `translateY(${mid - (idx + n) * h}px)`; }
   const fmt = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
-  function readout(t) { const j = performance.now() - lastTurn < 160; const bs = el.readout.querySelectorAll('b'); const vals = [t.x, t.y, t.z]; bs.forEach((b, i) => { b.textContent = fmt(j ? vals[i] + (Math.random() - .5) * 0.04 : vals[i]); }); if (j) requestAnimationFrame(() => readout(target())); }
+  function readout(t) { const j = performance.now() - lastTurn < 160; const bs = el.readout.querySelectorAll('b'); const vals = [t.x, t.y, t.z]; bs.forEach((b, i) => { b.textContent = fmt(j ? vals[i] + (Math.random() - .5) * 0.04 : vals[i]); }); if (j && !readQ) readQ = requestAnimationFrame(() => { readQ = 0; readout(target()); }); }
+  let readQ = 0;
   function updateScene() {
     const p = state.p, t = target(); readout(t);
     const c = FLY.at || t, cell = FLY.at ? FLY.at.cell : cellOf(t.x, t.y, t.z);   // 停在一張上：滾筒照那張的分數
@@ -762,14 +780,15 @@ html.tune-inapp-lock body{padding-top:120px}
     }
     if (tile) tile.addEventListener('load', draw);
     let drag = null;
-    const sync = () => { hit.setAttribute('aria-valuenow', Math.round(state.p[axis])); draw(); };
+    let dp0 = NaN, ds0 = NaN; const sync = () => { if (state.p[axis] === dp0 && state.spin[axis] === ds0) return; dp0 = state.p[axis]; ds0 = state.spin[axis]; hit.setAttribute('aria-valuenow', Math.round(dp0)); draw(); };
     // 輪面貼著手指走；轉到底就停住
     const turn = (dy, t) => { const [dp, px] = flyWheel(axis, dy, t); state.spin[axis] += px * K - dp * 4.2; sync(); };
-    hit.addEventListener('pointerdown', e => { if (e.button) return; if (drag) return; flyWake(); FLY.hold++; drag = { id: e.pointerId, y: e.clientY }; try { hit.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); ensureAudio(); airGesture(); });
+    DROP.push(() => { drag = null; }); hit.addEventListener('pointerdown', e => { if (e.button) return; if (drag && !e.isPrimary) return; const T = FLY.trip, mv = !!FLY.goal || !!(T && !T.step), st = stepTo(); flyWake(); if (!drag) FLY.hold++; drag = { id: e.pointerId, y: e.clientY, y0: e.clientY, t: performance.now(), mv, st }; try { hit.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); ensureAudio(); airGesture(); });
     hit.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dy = e.clientY - drag.y; if (!dy) return; drag.y = e.clientY; turn(dy, e.timeStamp); });
-    const end = e => { if (!drag || e.pointerId !== drag.id) return; drag = null; FLY.hold = Math.max(0, FLY.hold - 1); if (e.type === 'pointerup') { ensureAudio(); airGesture(); } if (!FLY.hold && !FLY.trip) flyLet(e.timeStamp); }; hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
-    let wt = 0; hit.addEventListener('wheel', e => { e.preventDefault(); ensureAudio(); if (!wt) flyWake(); turn(clamp(-e.deltaY, -60, 60) * .25, e.timeStamp); clearTimeout(wt); wt = setTimeout(() => { wt = 0; if (!FLY.hold && !FLY.trip) flyLet(performance.now()); }, 140); }, { passive: false });
-    hit.addEventListener('keydown', e => { const up = e.key === 'ArrowUp' || e.key === 'ArrowRight', dn = e.key === 'ArrowDown' || e.key === 'ArrowLeft'; if (!up && !dn) return; e.preventDefault(); ensureAudio(); flyStep(axis, up ? 1 : -1); });
+    // 點輪子旁的字（躁、靜、重、輕、暖、冷）：往那邊飛一張。輪子還在滑時的一點只當煞車
+    const end = e => { if (!drag || e.pointerId !== drag.id) return; const g = drag, tap = e.type === 'pointerup' && !g.mv && Math.abs(e.clientY - g.y0) < 6 && performance.now() - g.t < 400; drag = null; FLY.hold = Math.max(0, FLY.hold - 1); if (e.type === 'pointerup') { ensureAudio(); airGesture(); } if (tap) { const r = hit.getBoundingClientRect(); flyStep(axis, e.clientY < r.top + r.height / 2 ? 1 : -1, g.st); } else if (!FLY.hold && !FLY.trip) flyLet(e.timeStamp); }; hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
+    let wt = 0; hit.addEventListener('wheel', e => { e.preventDefault(); if (!wt) flyWake(); turn(clamp(-e.deltaY, -60, 60) * .25, e.timeStamp); clearTimeout(wt); wt = setTimeout(() => { wt = 0; if (!FLY.hold && !FLY.trip && !FLY.away) flyLet(performance.now(), true); }, 140); }, { passive: false });
+    hit.addEventListener('keydown', e => { const up = e.key === 'ArrowUp' || e.key === 'ArrowRight', dn = e.key === 'ArrowDown' || e.key === 'ArrowLeft'; if (!up && !dn) return; e.preventDefault(); if (e.repeat && FLY.trip) return; ensureAudio(); flyStep(axis, up ? 1 : -1); });
     new ResizeObserver(size).observe(node); size();
     return { draw: sync };
   }
@@ -857,7 +876,7 @@ html.tune-inapp-lock body{padding-top:120px}
   // ── 電台（2026-11-04 店主：取代 FINE，撥桿下方 RADIO）：試聽播完自動轉到下一張，轉輪照樣能隨時換台 ──
   // 下一張：在目前頻率附近照「同頻率再抽一張」的高斯權重挑（同一格優先），跳過沒有試聽、彩蛋與最近 200 張播過的；
   // 用搜尋的轉台動畫轉過去（三顆輪子依序轉、沿途掃過），停穩後照常自動試聽。沒有試聽的那張停 2.5 秒就跳下一張。
-  const RADIO_GAP_MS = 900, RADIO_SKIP_MS = 1500;
+  const RADIO_GAP_MS = 900, RADIO_SKIP_MS = 1500, RADIO_MUTE_MS = 6000;   // 喇叭關著也能開電台：安靜地一張一張飛，每張停六秒
   let radioT = 0;
   function radioPick() { return mineOn() ? minePick() : flyNext(); }
   // 收藏電台（只看我的唱片櫃開著時；v5 第六項第一期）：不走 weightedPick——它在「這一格還有沒看過的」時只在這格挑，
@@ -886,38 +905,41 @@ html.tune-inapp-lock body{padding-top:120px}
   function radioToggled() {
     clearTimeout(radioT); if (!state.radio) return;
     ensureAudio(); cfg.onGesture?.(true);
-    if (playing || traveling) return;   // 正在轉台：到站的那張 armPreview 會播，播完照常換下一張（不然路上那張先播一次、到站又播一次）
-    if (FLY.at && audibleCard !== FLY.at && !mute(FLY.at)) airArrive(FLY.at); else radioNext(300);
+    if (playing || traveling) { if (playing) hintSay('聽完這首　就自己往前飛', 3500); return; }   // 正在轉台：到站的那張 armPreview 會播，播完照常換下一張（不然路上那張先播一次、到站又播一次）
+    if (state.audioOn && FLY.at && audibleCard !== FLY.at && !mute(FLY.at)) airArrive(FLY.at); else radioNext(300);
   }
   function playPreview() {
     const c = previewCard; if (!c || !state.audioOn || !cfg.player) return;
     const card = c.card;
     if (card.previewUnavailable) { setNowPlaying(false, '這張沒有試聽'); radioNext(RADIO_SKIP_MS); return; }
     playing = c; watchPlayer(); setNowPlaying(false, '找試聽中');
-    Promise.resolve(cfg.player.playAlbum({ artist: card.artist, album: card.album, prefer: 'itunes', previewUrl: card.previewUrl || c.aud || '', fixedOnly: !!card.previewUrl || !!card.previewUnavailable, cover: c.pic || card.coverUrl || '', auto: true }))
+    Promise.resolve(cfg.player.playAlbum({ artist: card.artist, album: card.album, prefer: 'itunes', previewUrl: card.previewUrl || c.aud || '', fixedOnly: !!(card.previewUrl || card.previewUnavailable || (!unlocked && c.aud)), cover: c.pic || card.coverUrl || '', auto: true }))
       .then(ok => { if (playing !== c) return; if (ok) setNowPlaying(true); else playFailed(c); })
       .catch(() => { if (playing === c) playFailed(c); });
   }
   function playFailed(c) {
     playing = null; npBlocked = !canSound(); if (npBlocked) { setNowPlaying(false, '點一下開聲音'); return; }
+    if (cfg.player.debugState?.().code === 'S12' && FLY.at === c && (c.again = (c.again || 0) + 1) <= 2) { clearTimeout(AIR.mt); AIR.mt = setTimeout(() => airMain(c), 60); return; }   // 還在等瀏覽器放行時剛好被點開：馬上再來一次
     const v = AIR.vo.has(c.i); if (v && (c.again = (c.again || 0) + 1) <= 2) { clearTimeout(AIR.mt); AIR.mt = setTimeout(() => airMain(c), 3500); return; }   // 網路慢、整首載不下來：前幾秒還在唱，過一會再試
     if (!v) setNowPlaying(false, '這張沒有試聽'); radioNext(v ? 12000 : RADIO_SKIP_MS);
   }
-  const gateOpen = () => { try { global.__labOpen?.(); } catch (_) {} };   // 第一首出聲了，其他不急的東西（試聽總表、橫幅、客服）才開始載，見 build-tune-lab-page.mjs
+  // 第一首出聲了，其他不急的東西（試聽總表、橫幅、客服、子類別）才開始載，見 build-tune-lab-page.mjs。收訊差的時候再讓：那兩 MB 會跟下一首搶，等翻開專輯或離開才載
+  const gateOpen = must => { if (AIR.slow && !must) return; try { global.__labOpen?.(); } catch (_) {} };
   // 平常不說話；真的沒聲音才在畫面下緣講一句
-  function setNowPlaying(on, msg) { if (on) { if (FLY.tip === TAP) hintSay(''); setTimeout(hintFirst, 1400); setTimeout(gateOpen, 900); } else if (msg === '點一下開聲音') hintSay(TAP); else if (msg === '這張沒有試聽') hintSay('這張沒有試聽', 3000); }
+  function setNowPlaying(on, msg) { if (on) { if (FLY.tip === TAP) hintSay(''); setTimeout(hintFirst, 1400); setTimeout(() => gateOpen(), 900); } else if (msg === '點一下開聲音') hintSay(TAP); else if (msg === '這張沒有試聽') hintSay('這張沒有試聽', 3000); }
   const TAP = '點一下畫面　開聲音';
   // 播放器的狀態回報：只看目前這張，把 loading／error 的原因寫在小卡上
   let unsubState = null, audibleCard = null;   // audibleCard：真的出聲的那張（示範劇本用來等試聽出來）
   function watchPlayer() {
     if (unsubState || !cfg.player?.onStateChange) return;
     unsubState = cfg.player.onStateChange(st => {
+      const b = FLY.away && backFrom; if (b && st.artist === b.card.artist && st.album === b.card.album) { pageSang = st.status !== 'error'; if (!['loading', 'playing'].includes(st.status)) airHush(b); }   // 專輯頁按了停、或載不下來：留著的前幾秒也收掉
       const c = playing; if (!c) return;
       // 試聽自己播完：播放器回報 stopped、沒有錯誤碼，而這張已經出過聲（我們自己停會先把 playing 清掉，不會走到這裡）
-      if (st?.status === 'stopped' && !st.code && audibleCard === c && (!st.artist || st.artist === c.card.artist)) { playing = null; setNowPlaying(false); radioNext(RADIO_GAP_MS); return; }
+      if (st?.status === 'stopped' && !st.code && audibleCard === c && (!st.artist || st.artist === c.card.artist)) { playing = null; setNowPlaying(false); if (state.audioOn) { if (!state.radio && FLY.at === c && !FLY.away) hintSay('唱完了　點旁邊的，或撥到 RADIO', 8000); radioNext(RADIO_GAP_MS); } else radioNext(RADIO_MUTE_MS); return; }
       const card = c.card; if (!st || st.artist !== card.artist || st.album !== card.album) return;
       if (st.status === 'loading') setNowPlaying(false, '找試聽中');
-      else if (st.status === 'playing') { audibleCard = c; tapSound = true; setNowPlaying(true); }
+      else if (st.status === 'playing') { audibleCard = AIR.said = c; tapSound = true; npBlocked = false; setNowPlaying(true); }
       else if (st.status === 'error') playFailed(c);
       else if (st.status === 'stopped' && st.code === 'NO-AUTOPLAY') { playing = null; npBlocked = true; setNowPlaying(false, '點一下開聲音'); }
     });
@@ -945,7 +967,11 @@ html.tune-inapp-lock body{padding-top:120px}
     AC = null;
     try { const r = a.close(); if (r && r.catch) r.catch(() => {}); } catch (_) {}
   }
-  if (global.document) global.document.addEventListener('visibilitychange', () => { if (global.document.visibilityState === 'hidden') releaseSfx(); });
+  if (global.document) global.document.addEventListener('visibilitychange', () => {    // 切去別的 App：整個放手，回來要再碰一下才出聲，不自己把別人的串流搶走
+    if (global.document.visibilityState !== 'hidden') { if (state.visible && FLY.ready && !FLY.away) flyRest(); return; } releaseSfx(); unlocked = false; AIR.ever = true; flyDrop(); airPark(true);
+    if (!state.visible || cfg.host?.()?.hidden || cfg.player?.debugState?.().playing) return;   // 正在唱、在專輯頁、在別的分頁：照正式版
+    stopPreview(); if (state.audioOn && FLY.at && AIR.said !== FLY.at && !mute(FLY.at)) { npBlocked = true; setNowPlaying(false, '點一下開聲音'); } cfg.player?.releaseAudio?.();
+  });
   function sfxClick() { if (!state.audioOn) return; ensureAudio(); if (!AC) return; const t = AC.currentTime; const o = AC.createOscillator(), g = AC.createGain(); o.type = 'square'; o.frequency.value = 180; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + 0.06); }
   function sfxTick() { if (!state.audioOn) return; ensureAudio(); if (!AC || AC.state !== 'running') return; const t = AC.currentTime; const o = AC.createOscillator(), g = AC.createGain(); o.type = 'square'; o.frequency.value = 1100; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.018, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.025); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + 0.03); }
 
@@ -1042,7 +1068,7 @@ html.tune-inapp-lock body{padding-top:120px}
     if (!state.visible) { pendFilt = { stay: (pendFilt ? pendFilt.stay : true) && !!o?.stay }; return; }
     flyMask(); const cur = FLY.trip?.c || FLY.at; if (o?.stay && pinned && cur === pinned) { FLY.xtra = pinned.i; return; }
     if (!passN) { flyWake(); flyLeave(); stopPreview(); unlight(); hintSay(modeHint()); return; }
-    if (FLY.tip) hintSay(''); if (cur && FLY.ok[cur.i]) return;
+    if (FLY.tip) hintSay(''); if (cur && FLY.ok[cur.i]) return; FLY.xtra = -1;
     const n = flyNear(state.p.x, state.p.y, state.p.z, 1)[0]; if (n) flyTo(CARDS[n.i], { far: n.d > 45 });
   }
   // ── 只看我的唱片櫃（v5 第六項第一期，2026-11-15 店主「六全做」）──────────────────
@@ -1114,7 +1140,8 @@ html.tune-inapp-lock body{padding-top:120px}
     state.seen.push(c.i); if (state.seen.length > 200) state.seen.shift(); backFrom = c;
     // 星圖上正在試聽的就是這張：不停，交給結果頁接著播（2026-10-25 店主：按就這張後試聽不要從頭開始）
     const continuing = playing === c;
-    gateOpen(); FLY.away = true; airPark(continuing); if (continuing) playing = null; else stopPreview();
+    openDone(); if (!global.history.state?.tuneCard) try { global.history.pushState({ tuneCard: 1 }, ''); } catch (_) {}   // 多記一頁：按手機的上一頁＝回星圖，不會離開網站
+    clearTimeout(radioT); flyDrop(); FLY.goal = null; gateOpen(true); FLY.away = true; FLY.awayT = performance.now(); AIR.said = c; pageSang = continuing; watchPlayer(); airPark(continuing, c); if (continuing) playing = null; else stopPreview();
     const t = target();
     cfg.onResult?.({ card: c.card, cell: c.cell, cellName: NAMES[c.cell], coords: { x: c.x, y: c.y, z: c.z }, target: t, targetCell: cellOf(t.x, t.y, t.z), targetCellName: NAMES[cellOf(t.x, t.y, t.z)], continuing });
   }
@@ -1125,12 +1152,20 @@ html.tune-inapp-lock body{padding-top:120px}
   function liveFor(c) { const st = playerState(); return st && c && st.artist === c.card.artist && st.album === c.card.album && (st.status === 'playing' || st.status === 'loading') ? st : null; }
   // 給站上的「回星圖」鍵問：要不要讓結果頁的試聽繼續（是就別停）
   function keepsPlaying() { return !!(previewCard && backFrom === previewCard && liveFor(previewCard)); }
+  let ownBack = false, pageSang = false;   // ownBack：自己退掉多記的那一頁（按頁面上的「回去轉頻率」回來的）；pageSang：專輯頁真的放過這張
+  // 封面還在放大就反悔（上一頁、離開鍵、等太久點一下）：走專輯頁那顆「回去」——晚到的專輯頁作廢，歌接著唱
+  function backOut() { warpNow?.drop(); const b = global.document.querySelector('#tuneResultWrap [data-tune-back]'); if (b) b.click(); else resumeAfterResult(); }
+  function onPop() {
+    if (ownBack) { ownBack = false; return; } if (!FLY.away || global.history.state?.tuneCard) return;
+    const b = [...global.document.querySelectorAll('[data-tune-back]')].find(n => n.getClientRects().length); if (b) b.click(); else if (state.visible) backOut();
+  }
   function resumeAfterResult() {
-    const c = previewCard, back = backFrom; backFrom = null; FLY.away = false; el.lay.classList.remove('lift'); if (!c) return;
+    if (global.history.state?.tuneCard) { ownBack = true; global.history.back(); }
+    const c = previewCard, back = backFrom; backFrom = null; FLY.away = false; el.lay.classList.remove('lift'); if (!FLY.path.length) { flyBoot(); return; } if (!c) return;   // 開場還沒落地就離開過：重新衝一次
     // 結果頁「同頻率再抽一張」換過卡：飛到那張的位置去
     if (FLY.at !== c) { if (!FLY.ok[c.i]) FLY.xtra = c.i; state.p.x = c.px; state.p.y = c.py; state.p.z = c.pz; FLY.first = true; for (const k of AXES) WHEELS[k]?.draw(); }
-    const st = back === c && liveFor(c); if (st) { playing = c; watchPlayer(); if (st.status === 'playing') audibleCard = c; }
-    if (FLY.at !== c || back !== c) flyArrive(c); else if (!st && state.radio) radioNext(RADIO_GAP_MS);
+    const st = back === c && liveFor(c); if (st) { playing = c; watchPlayer(); if (st.status === 'playing') { audibleCard = c; setNowPlaying(true); } }
+    const quiet = back === c && !st && pageSang; if (FLY.at !== c || back !== c) flyArrive(c, quiet); else if (!st && !quiet) airArrive(c); else if (!st && state.radio) radioNext(RADIO_GAP_MS);   // 專輯頁已經播完或按了停：回來保持安靜；還沒放到就回來：照常唱
   }
   // 篩選（尤其只看我的唱片櫃）剩沒幾張時，同頻率再抽會把符合的都抽成「看過的」，weightedPick 回 null、按鈕沒反應（map-site 坑 1 的另一半）：
   // 清掉看過的（留最後一張不馬上重複）再抽；只剩一張就還是它
@@ -1214,7 +1249,7 @@ html.tune-inapp-lock body{padding-top:120px}
       hit.addEventListener('keydown', e => { let to = null;
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') to = FILT[k] + 1; else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') to = FILT[k] - 1;
         else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = n - 1; if (to === null) return; e.preventDefault(); if (stuck()) return; tick(); setFilter(k, to); });
-      drums[k] = { show };
+      drums[k] = { show }; new ResizeObserver(() => { if (!drag) at(P, false); }).observe(win);   // 轉向、換大小：重新對準（正式版沒有這條，字會跑掉）
       show(FILT[k], false);
     });
     wireOdo();
@@ -1232,7 +1267,7 @@ html.tune-inapp-lock body{padding-top:120px}
   // ── 飛 ─────────────────────────────────────────────────────────────
   // 位置就是正式版的三顆輪子（百分位 0–100）：能量＝左右（右邊躁）、質地＝上下（下面重）、溫度＝前後（往前暖）。
   // at＝停穩在哪一張；f＝現在離得最近、放在中間的那一張；trip＝正在飛過去；goal＝放手後要滑到的那一張
-  const FLY = { ok: null, qx: null, qy: null, qz: null, xtra: -1, near: [], R: 6.4, q: 1, zm: 1, lift: 0, g: 1, over: false, az: .6, elv: .3, f: null, at: null, ready: false, away: false, hold: 0, still: 0, goal: null, trip: null, v: { x: 0, y: 0, z: 0 }, sp: 0, dx: 0, dy: 0, dz: 0, last: 0, path: [], heard: new Set(), noise: 0, first: true, calm: 0, idle: 0, home: null, homeOf: null, homeR: 0 };
+  const FLY = { ok: null, qx: null, qy: null, qz: null, xtra: -1, near: [], R: 6.4, q: 1, zm: 1, lift: 0, g: 1, over: false, az: .6, elv: .3, f: null, at: null, ready: false, away: false, hold: 0, still: 0, goal: null, trip: null, v: { x: 0, y: 0, z: 0 }, sp: 0, dx: 0, dy: 0, dz: 0, last: 0, path: [], push: 0, wall: false, heard: new Set(), noise: 0, first: true, calm: 0, idle: 0, home: null, homeOf: null, homeR: 0 };
   const NEAR = 26, FOC = 7, FARL = 5.1, VW = { W: 0, H: 0, cx: 0, cy: 0, U: 24, B: 118 };
   // 沒有固定試聽的約五千張：星圖上還是一顆星，搜尋找得到，但飛的時候不會停在上面（停下來沒聲音就沒意思了）
   const mute = c => c.mute ?? (c.mute = !c.card.previewUrl && (!!c.card.previewUnavailable || (TAB.np ? TAB.np.has(c.h) : ['unavailable', 'disabled'].includes(global.DipPreviewStatus?.[idOf(c.card.artist, c.card.album)]))));
@@ -1240,6 +1275,7 @@ html.tune-inapp-lock body{padding-top:120px}
     if (!FLY.ok) { FLY.ok = new Uint8Array(N); FLY.qx = new Float32Array(N); FLY.qy = new Float32Array(N); FLY.qz = new Float32Array(N); for (let i = 0; i < N; i++) { const c = CARDS[i]; FLY.qx[i] = c.px; FLY.qy[i] = c.py; FLY.qz[i] = c.pz; } }
     let n = 0; for (let i = 0; i < N; i++) { const o = passes(i) && !mute(CARDS[i]) ? 1 : 0; FLY.ok[i] = o; n += o; }
     if (!n) for (let i = 0; i < N; i++) FLY.ok[i] = passes(i) ? 1 : 0;   // 篩選剩下的全都沒試聽：還是讓人看得到
+    AT.i = -2;
   }
   // 離 (x,y,z) 最近的 k 張，近的在前
   const nI = new Int32Array(80), nD = new Float64Array(80);
@@ -1249,42 +1285,57 @@ html.tune-inapp-lock body{padding-top:120px}
       let j = n < k ? n++ : k - 1; while (j > 0 && nD[j - 1] > d) { nD[j] = nD[j - 1]; nI[j] = nI[j - 1]; j--; } nD[j] = d; nI[j] = i; if (n === k) worst = nD[k - 1]; }
     const o = []; for (let j = 0; j < n; j++) o.push({ i: nI[j], d: Math.sqrt(nD[j]) }); return o;
   }
+  // 我四周的 26 張：沒動、篩選沒變就用上一次的
+  const AT = { x: 0, y: 0, z: 0, i: -2, L: [] }; function flyAround() { const p = state.p; if (AT.i !== FLY.xtra || AT.x !== p.x || AT.y !== p.y || AT.z !== p.z) { AT.L = flyNear(p.x, p.y, p.z, NEAR); AT.x = p.x; AT.y = p.y; AT.z = p.z; AT.i = FLY.xtra; } return AT.L; }
   const posP = c => ({ x: c.px, y: c.py, z: c.pz });
   const distP = c => Math.hypot(c.px - state.p.x, c.py - state.p.y, c.pz - state.p.z);
 
   // ── 移動：手指帶著走，放手滑一段，最後一定剛好停在一張上 ──
-  function flyWake() { if (FLY.trip) { const T = FLY.trip; FLY.trip = null; FLY.lift = 0; traveling = false; travelDest = null; T.done(false); } FLY.goal = null; FLY.still = 0; FLY.over = false; clearTimeout(radioT); syncMap(); hintOff(); }
+  function flyWake() { FLY.push = 0; FLY.wall = false; if (FLY.trip) { const T = FLY.trip; FLY.trip = null; FLY.lift = 0; traveling = false; travelDest = null; T.done(false); } FLY.goal = null; FLY.still = 0; FLY.over = false; clearTimeout(radioT); syncMap(); hintOff(); }
   // 手指推了多少（單位＝百分位）
   function flyPush(dx, dy, dz, t) {
-    const p = state.p, v = FLY.v, dt = Math.max(8, t - (FLY.pt || 0)); FLY.pt = t; FLY.goal = null; FLY.still = 0;
-    for (const [k, d] of [['x', dx], ['y', dy], ['z', dz]]) { p[k] = clamp(p[k] + d, 0, 100); v[k] = dt > 90 ? 0 : v[k] * .55 + d / dt * 450; }
+    const p = state.p, v = FLY.v, dt = Math.max(8, t - (FLY.pt || 0)); FLY.pt = t; FLY.goal = null; FLY.still = 0; FLY.push += Math.hypot(dx, dy, dz);
+    const D = { x: dx, y: dy, z: dz }, m = Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dz));
+    for (const k of AXES) { const d = D[k], was = p[k]; p[k] = clamp(was + d, 0, 100); v[k] = (dt > 90 ? 0 : v[k] * .55) + d / dt * 450; if (p[k] !== was + d && Math.abs(d) > m * .5) { FLY.wall = true; if (p[k] === was && Math.abs(d) === m) flyWall(k, d); } }
   }
-  // 放手：照現在的速度會滑到哪，就停在那附近最近的一張；一路減速，收尾時自己對準
-  function flyLet(t) {
-    const v = FLY.v, p = state.p; if (FLY.at) { const d = distP(FLY.at); v.x = v.y = v.z = 0; if (d > .001) FLY.goal = { c: FLY.at, k: 8, d0: 1 }; return; }
-    const stop = RM_FX || t - (FLY.pt || 0) > 80, sp = stop ? 0 : Math.hypot(v.x, v.y, v.z), cap = (sp > 150 ? 150 / sp : 1) * (stop ? 0 : 1) / 2.3;
-    const n = flyNear(clamp(p.x + v.x * cap, 0, 100), clamp(p.y + v.y * cap, 0, 100), clamp(p.z + v.z * cap, 0, 100), 1)[0]; v.x = v.y = v.z = 0; if (!n) return;
-    const c = CARDS[n.i], d = Math.max(.01, distP(c)); FLY.goal = { c, k: clamp(sp * Math.min(1, 150 / (sp || 1)) / Math.max(.5, d), clamp(1.7 * Math.sqrt(FLY.q), 1.9, 4.4), 6), d0: d };   // 唱片少的時候（篩選、唱片櫃）下一張離得遠，滑快一點
+  // 切去別的 App、來電：手指放開的通知有時收不到，按著的全部當作放開；回來時停在半路就近停穩
+  const DROP = []; function flyDrop() { for (const f of DROP) f(); FLY.hold = 0; FLY.grab = false; }
+  function flyRest() { if (!FLY.at && !FLY.trip && !FLY.goal && !FLY.hold && passN) { FLY.v.x = FLY.v.y = FLY.v.z = 0; flyLet(performance.now()); } }
+  // 放手：照現在的速度會滑到哪，就停在那附近最近的一張；一路減速，收尾時自己對準。
+  // 滑出去了（不是停住才放手）就一定換一張，往滑的那個方向挑，不彈回剛離開的那張；已經到星圖的邊、還往外推，就沿著邊挑沒聽過的，才不會一直卡在同一張
+  function flyLet(t, wheel) {   // wheel：滑鼠滾輪，停了才會走到這裡，照樣算推出去
+    const v = FLY.v, p = state.p, q = FLY.q, held = t - (FLY.pt || 0) > 80, sp = held ? 0 : Math.hypot(v.x, v.y, v.z), lim = sp > 150 ? 150 / sp : 1, to = AXES.map(k => p[k] + v[k] * (held || RM_FX ? 0 : lim / 2.3)), top = Math.max(...AXES.map(k => Math.abs(v[k]))) * .5;
+    const was = FLY.at || FLY.path[FLY.path.length - 1], D = was ? [to[0] - was.px, to[1] - was.py, to[2] - was.pz] : [9, 9, 9], far = Math.hypot(...D);
+    const flick = (sp > 1.2 * q || wheel) && far > .6 * q, edge = FLY.wall || (flick && AXES.some((k, i) => (to[i] < 0 || to[i] > 100) && Math.abs(v[k]) > top)), shove = FLY.wall && FLY.push > 1.6 * q; FLY.push = 0; FLY.wall = false;
+    if (FLY.at && !flick && !shove) { const d = distP(FLY.at); v.x = v.y = v.z = 0; if (d > .001) FLY.goal = { c: FLY.at, k: 8, d0: 1 }; if (state.radio && !playing && (AIR.said === FLY.at || AIR.dead || !state.audioOn)) radioNext(state.audioOn ? RADIO_GAP_MS : RADIO_MUTE_MS); return; }   // 播完、正要飛下一張時碰了一下又放開：電台照走
+    const aim = not => flyNear(...to.map(s => clamp(s, 0, 100)), 1, not)[0], off = i => { const c = CARDS[i], x = c.px - was.px, y = c.py - was.py, z = c.pz - was.pz; return c === was || x * D[0] + y * D[1] + z * D[2] < .3 * far * Math.hypot(x, y, z); }; v.x = v.y = v.z = 0;
+    const n = (edge && aim(i => FLY.heard.has(i))) || (was && (flick || shove) && (aim(off) || aim(i => CARDS[i] === was))) || aim(); if (!n) return;
+    const c = CARDS[n.i], d = Math.max(.01, distP(c)); FLY.goal = { c, k: clamp((RM_FX ? 0 : sp * lim) / Math.max(.5, d), clamp(1.7 * Math.sqrt(FLY.q), 1.9, 4.4), 6), d0: d };   // 唱片少的時候（篩選、唱片櫃）下一張離得遠，滑快一點
   }
+  // 到星圖的邊了，再推也不會動：響一格、震一下、那一邊的字亮一下（同一次推到底只提醒一次）
+  let wallT = 0; function flyWall(k, dy) { const now = performance.now(), again = now - wallT < 400; wallT = now; if (again) return; sfxTick(); vibe(20); const n = el.ed[{ x: 'lr', y: 'ud', z: 'bf' }[k][dy > 0 ? 1 : 0]]; n.classList.add('on'); clearTimeout(n.wt); n.wt = setTimeout(() => { if (!n.on) n.classList.remove('on'); }, 600); }
   // 輪子：手指走 1 px＝0.156 格；篩選後唱片變稀，跟著放大一點。回傳實際走了多少（到底了就走不動）
   function flyWheel(k, dy, t) { const f = .156 * clamp(Math.sqrt(FLY.q), 1, 2.6), p0 = state.p[k], d = dy * f; flyPush(k === 'x' ? d : 0, k === 'y' ? d : 0, k === 'z' ? d : 0, t); return [state.p[k] - p0, (state.p[k] - p0) / f]; }
-  // 鍵盤：往那個方向的下一張
-  function flyStep(k, s) { flyWake(); const p = state.p, a = flyNear(p.x, p.y, p.z, 70, i => { const c = CARDS[i], d = { x: c.px - p.x, y: c.py - p.y, z: c.pz - p.z }; return d[k] * s < .8 || Math.abs(d[k]) < Math.hypot(d.x, d.y, d.z) * .62; })[0]; if (a) flyTo(CARDS[a.i], { far: false }); }
+  // 往那個方向的下一張（方向鍵、點輪子旁的字）；還沒飛到又按，就從正要去的那張接著往前
+  const stepTo = () => FLY.trip?.step ? FLY.trip.c : null;
+  function flyStep(k, s, from = stepTo()) { flyWake(); const p = from ? posP(from) : state.p, a = flyNear(p.x, p.y, p.z, 1, i => { const c = CARDS[i], d = { x: c.px - p.x, y: c.py - p.y, z: c.pz - p.z }; return d[k] * s < .8 || Math.abs(d[k]) < Math.hypot(d.x, d.y, d.z) * .62; })[0]; if (a || from) { flyTo(a ? CARDS[a.i] : from, { far: false }); FLY.trip.step = 1; } if (!a) { flyWall(k, s); if (!from) flyRest(); } }
   function flyMove(dt, now) {
     const p = state.p, o = FLY.lp || (FLY.lp = { ...p });
     if (FLY.trip) flyTrip(now);
     else {
       { const w = FLY.over ? 1 : 0; if (FLY.g !== w) { FLY.g += (w - FLY.g) * (1 - Math.exp(-dt * (RM_FX ? 40 : 4.2))); if (Math.abs(w - FLY.g) < .002) FLY.g = w; } }
-      if (FLY.hold && !FLY.at && !FLY.goal) { FLY.still += dt; if (FLY.still > .32) { const n = flyNear(p.x, p.y, p.z, 1)[0]; if (n) FLY.goal = { c: CARDS[n.i], k: 4.5, d0: Math.max(n.d, .01) }; } }   // 手指停著不動：先對準最近的一張
+      if (passN && !FLY.at && !FLY.goal && !FLY.away && FLY.path.length) { FLY.still += dt; if (FLY.still > .32) { const n = flyNear(p.x, p.y, p.z, 1)[0]; if (n) FLY.goal = { c: CARDS[n.i], k: 4.5, d0: Math.max(n.d, .01) }; } }   // 停在半路 0.3 秒沒動（手指停著、或手勢沒算對）：對準最近的一張，不會卡在兩張中間
       const G = FLY.goal; if (G) { const d = distP(G.c), e = 1 - Math.exp(-dt * (RM_FX ? 30 : G.k + 4.5 * (1 - Math.min(1, d / Math.min(G.d0, 6)))));
         p.x += (G.c.px - p.x) * e; p.y += (G.c.py - p.y) * e; p.z += (G.c.pz - p.z) * e; if (d < .05) { p.x = G.c.px; p.y = G.c.py; p.z = G.c.pz; FLY.goal = null; if (FLY.at !== G.c) flyArrive(G.c); } }
     }
     const mx = p.x - o.x, my = p.y - o.y, mz = p.z - o.z, jump = Math.hypot(mx, my, mz) > 30 ? 0 : 1, k = 1 - Math.exp(-dt * 12), vx = mx / dt * jump, vy = my / dt * jump, vz = mz / dt * jump; o.x = p.x; o.y = p.y; o.z = p.z; FLY.dx += (vx - FLY.dx) * k; FLY.dy += (vy - FLY.dy) * k; FLY.dz += (vz - FLY.dz) * k; FLY.sp += (Math.hypot(vx, vy, vz) - FLY.sp) * k; if (FLY.sp < .05) FLY.sp = 0;
-    if (mx || my || mz) { for (const k of AXES) WHEELS[k]?.draw(); lastTurn = now; scheduleUpdate(); if (FLY.at && distP(FLY.at) > .25) flyLeave(); }
+    if (mx || my || mz) { for (const k of AXES) WHEELS[k]?.draw(); lastTurn = now; scheduleUpdate(); if (FLY.at && distP(FLY.at) > .25 * Math.max(1, FLY.q)) flyLeave(); }
   }
+  // 起飛就先抓目的地那一圈的封面，落地時已經到齊
+  const picAhead = c => { for (const o of flyNear(c.px, c.py, c.pz, 13)) tabWait(CARDS[o.i]).then(n => picGet(n, true)); };
   // 飛去某一張。近的直接過去；遠的（骰子、搜尋）先拉遠看到整片星圖，再俯衝下去
   function flyTo(c, o = {}) {
-    flyWake(); const p = state.p, d = distP(c), far = !RM_FX && (o.far ?? d > 26), g0 = FLY.g; FLY.v.x = FLY.v.y = FLY.v.z = 0; flyLeave(); if (!FLY.ok[c.i]) FLY.xtra = c.i; tabNeed(c); airWant(c);
+    flyWake(); const p = state.p, d = distP(c), far = !RM_FX && (o.far ?? d > 26), g0 = FLY.g; FLY.v.x = FLY.v.y = FLY.v.z = 0; flyLeave(); if (!FLY.ok[c.i]) FLY.xtra = c.i; tabNeed(c); picAhead(c);
     let done; const r = new Promise(x => { done = x; }), m = !far && FLY.g < .05 ? NODES.get(c.i) : null; FLY.trip = { u: 0, e: 0, from: m ? { x: m.sx - VW.cx, y: m.sy - VW.cy, s: m.sz } : null, c, a: { ...p }, t0: performance.now(), far, u0: far && g0 > .5 ? .3 : 0, ms: RM_FX ? 260 : far ? 2700 : o.slow ? clamp(1300 + d * 90, 1500, 3200) : clamp(560 + d / FLY.q * 48, 640, 1500), d, done, g0 }; traveling = true; travelDest = c; if (far) airWhoosh(g0 > .5 ? 1.7 : 2.4); return r;
   }
   const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, ease2 = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
@@ -1295,30 +1346,42 @@ html.tune-inapp-lock body{padding-top:120px}
     if (u >= 1) { FLY.trip = null; FLY.lift = FLY.g = 0; p.x = T.c.px; p.y = T.c.py; p.z = T.c.pz; flyArrive(T.c); T.done(true); }
   }
   // 停穩在一張上
-  function flyArrive(c) {
-    traveling = false; travelDest = null; FLY.at = c; if (FLY.f !== c) flyFocus(c); if (FLY.xtra >= 0 && FLY.xtra !== c.i) FLY.xtra = -1; previewCard = c; light(c); scheduleUpdate();
-    const L = FLY.path; if (L[L.length - 1] !== c) { L.push(c); if (L.length > 300) L.shift(); pathDraw(); histDraw(); } FLY.heard.add(c.i); vibe(8); flyWords(c); airArrive(c);
+  function flyArrive(c, quiet) {
+    traveling = false; travelDest = null; FLY.at = c; FLY.push = 0; FLY.wall = false; if (FLY.f !== c) flyFocus(c); if (FLY.xtra >= 0 && FLY.xtra !== c.i) FLY.xtra = -1; previewCard = c; light(c); scheduleUpdate();
+    const L = FLY.path; if (L[L.length - 1] !== c) { L.push(c); if (L.length > 300) L.shift(); pathDraw(); histDraw(); } FLY.heard.add(c.i); vibe(8); flyWords(c); if (quiet) { AIR.dead = 1; radioNext(RADIO_GAP_MS); } else airArrive(c);
     setTimeout(() => { if (FLY.at !== c) return; for (const x of [c, ...[...(FLY.home?.keys() || [])].map(i => CARDS[i])]) if (!TAB.cut || tabNeed(x)) settleCover(x); }, 900);
-    if (FLY.path.length > 1) hintDone(); else { setTimeout(hintFirst, 2600); if (!state.audioOn) setTimeout(gateOpen, 1500); }
+    if (FLY.path.length > 1) { hintDone(); hintOpen(c); } else { setTimeout(hintFirst, 2600); if (!state.audioOn) setTimeout(gateOpen, 1500); }
   }
-  function flyLeave() { const c = FLY.at; if (!c) return; FLY.at = null; clearTimeout(FLY.wt); el.plate.classList.remove('on'); }
+  function flyLeave() {
+    const c = FLY.at; if (!c) return; FLY.at = null; clearTimeout(FLY.wt); el.plate.classList.remove('on');
+    if (!state.audioOn && playing) { playing = null; setNowPlaying(false); try { cfg.player?.stop?.({ fade: true }); } catch (_) {} }   // 喇叭關著、在專輯頁自己按了播放才回來的：飛走就淡掉，不會跟到下一張
+  }
   // 經過（離得最近的那張換了）：盤名先換上
   function flyFocus(c) {
     const was = FLY.f; FLY.f = c; if (!c) { previewCard = null; el.draw.disabled = true; return; } previewCard = c; el.draw.disabled = false; tabNeed(c); if (was && FLY.at !== c && !FLY.over && FLY.g < .2) sfxPass(c);
-    const k = c.card; el.pb.textContent = k.album; el.ps.innerHTML = `${esc(k.artist)}<i>${[k.year || '', (k.genres || []).slice(0, 2).map(g => GEN[g] || '').filter(Boolean).join('／')].filter(Boolean).map(s => '　' + s).join('')}</i>`; el.plate.style.setProperty('--cc', CELL_COLOR[c.cell]);
+    el.pb.textContent = c.card.album; psDraw(c); el.plate.style.setProperty('--cc', CELL_COLOR[c.cell]);
+  }
+  // 藝人那一行：寫正在放的是哪一首（底下那句介紹提到的常常是別首），年份放得下才放；喇叭關著、查不到歌名就寫年份跟類別
+  function psDraw(c) {
+    const k = c.card, room = Math.min(372, VW.W * .96) - 13, yr = k.year ? '　' + k.year : '', gen = (k.genres || []).slice(0, 2).map(g => GEN[g] || '').filter(Boolean).join('／'); let s = (state.audioOn && c.song) || '';
+    if (s && wid(`${k.artist}　♪ ${s}`, 12) > room) s = s.replace(/\s*[([（].*$/, '') || s;
+    el.ps.innerHTML = `${esc(k.artist)}<i>${s && wid(`${k.artist}${yr}　♪ ${s}`, 12) > room ? '' : yr}${s || !gen ? '' : '　' + gen}</i>${s ? `　♪ <em>${esc(s)}</em>` : ''}`;
   }
   const GEN = Object.fromEntries([['rock', '搖滾'], ['jazz', '爵士'], ['electronic', '電子'], ['pop', '流行'], ['soul', '靈魂'], ['folk', '民謠'], ['hiphop', '嘻哈'], ['world', '世界'], ['classical', '古典'], ['blues', '藍調'], ['soundtrack', '原聲'], ['metal', '金屬'], ['ambient', '氛圍'], ['punk', '龐克'], ['experimental', '實驗']]);
   // 停穩之後：介紹的第一句（站上每張都有），一個字一個字打出來
   // 介紹排成兩行時，在標點處換行（量實際字寬；兩邊都放得下、又最接近一半的那個標點）
-  let wcv = null; const wid = t => { wcv = wcv || document.createElement('canvas').getContext('2d'); wcv.font = `${parseFloat(getComputedStyle(el.ph).fontSize) || 16}px 'Cubic 11','Space Mono',monospace`; return wcv.measureText(t).width; };
+  let wcv = null; const wid = (t, px) => { wcv = wcv || document.createElement('canvas').getContext('2d'); wcv.font = `${px || parseFloat(getComputedStyle(el.ph).fontSize) || 16}px 'Cubic 11','Space Mono',monospace`; return wcv.measureText(t).width; };
   function lineCut(s) {
-    const max = Math.min(372, VW.W * .96) - 13, all = wid(s.join('')); if (all <= max) return -1; let best = -1, bd = Infinity;
-    for (let i = 4; i < s.length - 3; i++) if (/[，；：。！？、》」 ]/.test(s[i - 1]) && !/[，；：。！？、》」 ⋯]/.test(s[i])) { const a = wid(s.slice(0, i).join('')); if (a > max || all - a > max) continue; const d = Math.abs(all - a * 2) + (/[ 、》」]/.test(s[i - 1]) ? 110 : 0); if (d < bd) { bd = d; best = i; } } return best;
+    const max = Math.min(372, VW.W * .96) - 13, all = wid(s.join('')); if (all <= max) return -1; let best = -1, bd = Infinity, deep = 0;   // deep：書名號、引號還沒關，不在裡面切
+    for (let i = 1; i < s.length - 3; i++) {
+      const c = s[i - 1]; if (/[〈《「『（(]/.test(c)) deep++; else if (/[〉》」』）)]/.test(c) && deep) deep--; if (deep || i < 4 || !(/[，；：。！？、》」〉 ]/.test(c) || /[〈《「]/.test(s[i])) || /[，；：。！？、》」〉 ⋯]/.test(s[i])) continue;
+      const a = wid(s.slice(0, i).join('')); if (a > max || all - a > max) continue; const d = Math.abs(all - a * 2) + (/[，；：。！？]/.test(c) ? 0 : 110); if (d < bd) { bd = d; best = i; }
+    } return best;
   }
   function flyWords(c) {
-    clearTimeout(FLY.wt); el.ph.textContent = ''; el.plate.classList.add('on');
-    const go = n => { if (FLY.at !== c) return; if (!tabNeed(c) && n < 60) { FLY.wt = setTimeout(() => go(n + 1), 80); return; } const s = [...(c.hook || '')], cut = lineCut(s), br = (a, b) => { const x = s.slice(a, b), i = cut - a; return cut > a && cut <= b ? esc(x.slice(0, i).join('')) + '<br>' + esc(x.slice(i).join('')) : esc(x.join('')); }; if (!s.length) return; if (RM_FX) { el.ph.innerHTML = br(0, s.length); return; }
-      let k = 0; const step = () => { if (FLY.at !== c) return; k = Math.min(s.length, k + 1); el.ph.innerHTML = br(0, k) + (k < s.length ? `<i></i><u>${br(k, s.length)}</u>` : ''); if (k < s.length) FLY.wt = setTimeout(step, 32); }; step(); }; FLY.wt = setTimeout(() => go(0), RM_FX ? 0 : 240);
+    clearTimeout(FLY.wt); if (FLY.wc === c && el.ph.textContent && !el.ph.querySelector('u')) { el.plate.classList.add('on'); return; } FLY.wc = c; el.ph.textContent = ''; el.plate.setAttribute('aria-busy', 'true'); el.plate.classList.add('on'); const fin = () => el.plate.removeAttribute('aria-busy');
+    const go = n => { if (FLY.at !== c) return; if (!tabNeed(c) && n < 60) { FLY.wt = setTimeout(() => go(n + 1), 80); return; } const s = [...(c.hook || '')], cut = lineCut(s), br = (a, b) => { const x = s.slice(a, b), i = cut - a; return cut > a && cut <= b ? esc(x.slice(0, i).join('')) + '<br>' + esc(x.slice(i).join('')) : esc(x.join('')); }; if (!s.length) { fin(); return; } if (RM_FX) { el.ph.innerHTML = br(0, s.length); fin(); return; }
+      let k = 0; const step = () => { if (FLY.at !== c) return; k = Math.min(s.length, k + 1); el.ph.innerHTML = br(0, k) + (k < s.length ? `<i></i><u>${br(k, s.length)}</u>` : ''); if (k < s.length) FLY.wt = setTimeout(step, 32); else fin(); }; step(); }; FLY.wt = setTimeout(() => go(0), RM_FX ? 0 : 240);
   }
   // 畫面下緣那一行：只有真的要說話才出現（沒聲音要點一下、篩到沒有、第一次進來）
   let hintT = 0; function hintSay(t, ms) { clearTimeout(hintT); FLY.tip = t; el.hint.textContent = t; el.hint.classList.toggle('is-tucked', !t); if (t && ms) hintT = setTimeout(() => hintSay(''), ms); }
@@ -1327,6 +1390,11 @@ html.tune-inapp-lock body{padding-top:120px}
   let hintKnown = false; try { hintKnown = global.localStorage.getItem('dipTuneLabFlew') === '1'; } catch (_) {}
   function hintFirst() { if (hintKnown || FLY.tip || FLY.path.length > 1 || !FLY.at || FLY.over || !state.visible || document.activeElement === el.search) return; hintSay('點旁邊的封面　或轉輪子', 9000); }
   function hintDone() { if (hintKnown) return; hintKnown = true; try { global.localStorage.setItem('dipTuneLabFlew', '1'); } catch (_) {} }
+
+  // 飛到第三張、停穩了，講一次「中間這張可以點」（剛出現就被滑掉的不算，最多再講兩次）；翻開過專輯的人就不用講
+  const OPEN = '點中間這張　看整張專輯'; let openN = 0, openKnown = false; try { openKnown = global.localStorage.getItem('dipTuneLabOpened') === '1'; } catch (_) {}
+  function hintOpen(c) { if (openKnown || FLY.path.length < 3) return; setTimeout(() => { if (openKnown || FLY.at !== c || FLY.tip || FLY.away || FLY.over || !state.visible) return; hintSay(OPEN, 5000); if (++openN > 2) openDone(); else setTimeout(() => { if (FLY.tip === OPEN) openDone(); }, 2500); }, 2000); }
+  function openDone() { if (openKnown) return; openKnown = true; try { global.localStorage.setItem('dipTuneLabOpened', '1'); } catch (_) {} }
 
   // ── 剛剛聽過的三張：點了就飛回去 ──
   function histDraw() {
@@ -1338,7 +1406,7 @@ html.tune-inapp-lock body{padding-top:120px}
   const NODES = new Map(), PICS = new Map(); let picBusy = 0;
   function flySize() {
     const W = el.stage.clientWidth, H = el.stage.clientHeight; if (W < 2 || H < 2) return; const U = Math.min(W / 15.6, H / 11.4, 46), cy = Math.max(36 + U * 2.4, H * .4); Object.assign(VW, { W, H, cx: W / 2, cy, U, B: Math.round(U * 4.8) }); VW.fov = 2 * Math.atan(H / 2 / U / FOC) * 180 / Math.PI;
-    el.lay.style.setProperty('--b', VW.B + 'px'); el.plate.style.top = (cy + U * 2.4 + 9).toFixed(1) + 'px'; for (const m of NODES.values()) m.k = '';
+    el.lay.style.setProperty('--b', VW.B + 'px'); el.plate.style.top = (cy + U * 2.4 + 9).toFixed(1) + 'px'; for (const m of NODES.values()) m.k = ''; FLY.homeOf = null;   // 轉向、換大小：圍著的那幾張重排
   }
   function picGet(c, urgent) {
     let r = PICS.get(c.i); if (r) { PICS.delete(c.i); PICS.set(c.i, r); return r.ok ? r.im : null; }
@@ -1352,9 +1420,9 @@ html.tune-inapp-lock body{padding-top:120px}
     let m = NODES.get(c.i); if (m) return m; const d = document.createElement('div'); d.className = 'fly-n'; d.style.setProperty('--cc', CELL_COLOR[c.cell]);
     d.innerHTML = `<div class="ph">${esc([...c.card.album].slice(0, 26).join(''))}</div><i class="sh"></i>`; el.lay.appendChild(d); m = { c, d, sh: d.lastChild, pic: false, z: -1 }; NODES.set(c.i, m); return m;
   }
-  // 停穩了：最近的八張圍過來，排在封面兩側（照原本的方向：右邊的還在右邊），不躲在字後面、也不貼在眼前；一動就散回原位
+  // 停穩了：最近的八張圍過來（沒聽過的排前面，不夠才拿聽過的補），排在封面兩側（照原本的方向：右邊的還在右邊），不躲在字後面、也不貼在眼前；一動就散回原位
   function flyHome(L) {
-    const p = state.p, U = VW.U, q = FLY.q, half = U * 2.4 + 3, wx = clamp(VW.W / U / 15.6, 1, 1.7), A = L.filter(o => CARDS[o.i] !== FLY.at).slice(0, VW.W / U > 21 ? 12 : 8).map((o, j) => {
+    const p = state.p, U = VW.U, q = FLY.q, half = U * 2.4 + 3, wx = clamp(VW.W / U / 15.6, 1, 1.7), A = L.filter(o => CARDS[o.i] !== FLY.at).sort((a, b) => FLY.heard.has(a.i) - FLY.heard.has(b.i)).slice(0, VW.W / U > 21 ? 12 : 8).map((o, j) => {
       const c = CARDS[o.i], z = clamp((c.pz - p.z) / q, -1, 4), s = FOC / (FOC + z), r = U * 1.25 * s * (1.06 - j * .025); return { i: o.i, z, r, x: (c.px - p.x) / q * U * s * wx, y: (c.py - p.y) / q * U * s, k: ((c.h >>> 3) % 97) / 97 - .5 }; });
     const top = 38 - VW.cy, side = VW.W / 2, low = VW.H - VW.cy - 8, txt = Math.min(192, side), botOf = a => Math.abs(a.x) - a.r > txt ? low : half;   // 字的兩旁還有空位（寬畫面）就放到字旁邊
     { const mid = A.filter(a => Math.abs(a.x) <= U * 1.3), cnt = s => A.filter(a => a.x * s > U * 1.3).length; let l = cnt(-1), r = cnt(1); for (const a of mid) { const s = l < r || (l === r && a.x < 0) ? -1 : 1; if (s < 0) l++; else r++; a.x = s * Math.max(Math.abs(a.x), U * .8); }   // 正上方、正下方的，往人少的那邊讓
@@ -1370,7 +1438,7 @@ html.tune-inapp-lock body{padding-top:120px}
     return new Map(A.map(a => [a.i, a]));
   }
   function flyPaint(dt, now) {
-    const p = state.p, U = VW.U, L = FLY.near = flyNear(p.x, p.y, p.z, NEAR), n = L.length;
+    const p = state.p, U = VW.U, L = FLY.near = flyAround(), n = L.length;
     if (!n) { for (const [k, o] of NODES) { o.d.remove(); NODES.delete(k); } if (FLY.f) flyFocus(null); el.fr.style.opacity = 0; el.plate.classList.remove('on', 'by'); return; }
     const R = Math.max(L[n - 1].d, n < NEAR ? 9 : 0, 1.5); FLY.R += (R - FLY.R) * (FLY.first || FLY.g > .5 ? 1 : 1 - Math.exp(-dt * 3)); FLY.first = false; FLY.q = FLY.R / 6.9;
     // 拉遠：封面跟星圖一起縮回去，縮到看不見就交給星點
@@ -1406,6 +1474,7 @@ html.tune-inapp-lock body{padding-top:120px}
     const want = FLY.at === FLY.f ? 0 : smooth(.15, 2.6, fd); FLY.noise += (want - FLY.noise) * (1 - Math.exp(-dt * (want < FLY.noise ? 5 : 14))); const h = m.sz / 2, nz = FLY.noise;
     F.style.opacity = m.op; F.style.transform = `translate3d(${(m.sx - h).toFixed(2)}px,${(m.sy - h).toFixed(2)}px,0)`; F.style.width = F.style.height = m.sz.toFixed(1) + 'px';
     el.snow.style.opacity = nz < .02 ? 0 : Math.min(.8, nz).toFixed(2); if (nz > .02 && now - (FLY.snowT || 0) > 62) { FLY.snowT = now; const g = FLY.sg || (FLY.sg = el.snow.getContext('2d')), im = FLY.si || (FLY.si = g.createImageData(40, 40)), b = im.data; for (let i = 0; i < b.length; i += 4) { const r = Math.random(), v = r < .5 ? 10 : r * 230 | 0; b[i] = b[i + 1] = v; b[i + 2] = v + 8; b[i + 3] = 30 + r * 225; } g.putImageData(im, 0, 0); }
+    if (F.fast !== FLY.sp > 12) el.lay.classList.toggle('fast', F.fast = FLY.sp > 12);
     el.plate.classList.toggle('by', FLY.g < .15 && (FLY.at === FLY.f || (FLY.sp < 40 && fd < 2.6)));
     // 往哪邊飛，那一邊的字亮起來
     const v = { r: FLY.dx, l: -FLY.dx, d: FLY.dy, u: -FLY.dy, f: FLY.dz, b: -FLY.dz }, big = Math.max(...Object.values(v)); for (const k in v) { const on = !FLY.trip?.far && FLY.g < .2 && v[k] > 5 && v[k] > big * .5; if (el.ed[k].on !== on) { el.ed[k].on = on; el.ed[k].classList.toggle('on', on); } }
@@ -1423,7 +1492,8 @@ html.tune-inapp-lock body{padding-top:120px}
   function pathDraw() {
     if (!THREE_OK || !trail) return; const L = FLY.path, t = trail.geometry.attributes; L.forEach((c, i) => { t.position.setXYZ(i, (c.px - 50) / 50, (50 - c.py) / 50, (50 - c.pz) / 50); const s = S3(c); t.gal.setXYZ(i, s[0], s[1], -s[2]); t.age.setX(i, Math.max(0, 1 - (L.length - 1 - i) / 24)); }); for (const k in t) t[k].needsUpdate = true; trail.geometry.setDrawRange(0, L.length);
   }
-  function flyLoop(now) { requestAnimationFrame(flyLoop); if (state.visible && FLY.ready && !cfg.host().hidden) flyTick(now); }
+  // 停穩、圍好之後只剩很慢的晃動：一秒畫二十格就夠，手機不燙；一碰就回到全速
+  function flyLoop(now) { requestAnimationFrame(flyLoop); if (!state.visible || !FLY.ready || cfg.host().hidden || (FLY.at && !FLY.trip && !FLY.goal && !FLY.hold && !FLY.over && FLY.g === 0 && FLY.calm >= 1 && now - FLY.last < 45)) return; flyTick(now); }
   function flyTick(now) {
     const dt = clamp((now - (FLY.last || now)) / 1000, .001, .05); FLY.last = now; if (!VW.W) { flySize(); if (!VW.W) return; }
     flyMove(dt, now); flyPaint(dt, now); if (!FLY.away) airTick(now); if (THREE_OK) { flyCam(now); renderer.render(scene, camera); }
@@ -1439,21 +1509,26 @@ html.tune-inapp-lock body{padding-top:120px}
 
   // ── 手勢：拖畫面＝飛，兩指開合＝前後，點一張＝飛過去，點中間那張＝翻開專輯 ──
   function wireFly() {
-    const P = new Map(), L = el.lay; let tap = null, pin = 0; const xy = e => { const r = L.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, grab = () => { if (FLY.grab) return; FLY.grab = true; if (FLY.over) return; flyWake(); FLY.hold++; };
-    L.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); if (document.activeElement === el.search) el.search.blur(); ensureAudio(); const woke = airGesture(); try { L.setPointerCapture(e.pointerId); } catch (_) {} P.set(e.pointerId, xy(e)); tap = P.size === 1 ? { t: performance.now(), xy: xy(e), far: false, woke } : null; if (P.size === 2) { const [a, b] = [...P.values()]; pin = Math.hypot(a[0] - b[0], a[1] - b[1]); grab(); } });
-    L.addEventListener('pointermove', e => { const o = P.get(e.pointerId); if (!o) return; const n = xy(e), dx = n[0] - o[0], dy = n[1] - o[1], k = FLY.q / VW.U; if (tap && !tap.far) { if (Math.hypot(n[0] - tap.xy[0], n[1] - tap.xy[1]) < 7) return; tap.far = true; grab(); P.set(e.pointerId, n); return; } P.set(e.pointerId, n);
-      if (FLY.over) { FLY.az -= dx * .008; FLY.elv = clamp(FLY.elv + dy * .006, -1.2, 1.2); return; }
-      if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin > 20 && d > 20) flyPush(-dx * k / 2, -dy * k / 2, Math.log(d / pin) * FOC * FLY.q * 1.5, e.timeStamp); pin = d; return; } if (P.size === 1) flyPush(-dx * k, -dy * k, 0, e.timeStamp); });
-    const up = e => { if (!P.delete(e.pointerId)) return; pin = 0; if (e.type === 'pointerup') { ensureAudio(); const woke = airGesture(); if (tap && !tap.far && performance.now() - tap.t < 700) flyTap(...tap.xy, tap.woke || woke); } if (P.size) return; tap = null; if (FLY.grab) { FLY.grab = false; if (FLY.hold) { FLY.hold--; if (!FLY.over && !FLY.trip) flyLet(e.timeStamp); } } };
+    const P = new Map(), L = el.lay, SLOP = 10; let tap = null, pin = 0, held = false; DROP.push(() => { P.clear(); tap = null; pin = 0; held = false; });   // held：這根手指有沒有在推船（全圖上按的不算）
+    const free = () => { FLY.grab = false; if (held) { held = false; FLY.hold = Math.max(0, FLY.hold - 1); } }, xy = e => { const r = L.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, grab = () => { if (FLY.grab) return; FLY.grab = true; if (FLY.over) return; flyWake(); held = true; FLY.hold++; };
+    L.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); if (e.isPrimary && P.size) { P.clear(); if (FLY.grab) free(); } if (document.activeElement === el.search) el.search.blur(); const mum = airMum(); ensureAudio(); const woke = airGesture() || mum; try { L.setPointerCapture(e.pointerId); } catch (_) {} P.set(e.pointerId, xy(e)); tap = P.size === 1 ? { t: performance.now(), xy: xy(e), far: false, woke, max: 0 } : null; if (P.size === 2) { const [a, b] = [...P.values()]; pin = Math.hypot(a[0] - b[0], a[1] - b[1]); grab(); } });
+    const move = e => { let o = P.get(e.pointerId); if (!o) return; const n = xy(e), k = FLY.q / VW.U; if (tap) { const x = n[0] - tap.xy[0], y = n[1] - tap.xy[1], m = Math.hypot(x, y); tap.max = Math.max(tap.max, m); if (!tap.far) { if (m < SLOP) return; tap.far = true; grab(); o = [tap.xy[0] + x / m * SLOP, tap.xy[1] + y / m * SLOP]; } } const dx = n[0] - o[0], dy = n[1] - o[1]; if (!dx && !dy) return; P.set(e.pointerId, n);
+      if (FLY.over) { FLY.az -= dx * .008; FLY.elv = clamp(FLY.elv + dy * .006, -1.2, 1.2); return; } if (!held) return;
+      if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin > 20 && d > 20) flyPush(-dx * k / 2, -dy * k / 2, Math.log(d / pin) * FOC * FLY.q * 1.5, e.timeStamp); pin = d; return; } if (P.size === 1) flyPush(-dx * k, -dy * k, 0, e.timeStamp); }; L.addEventListener('pointermove', move);
+    // 手指點下去難免滑一點點：半秒內、沒離開 16 px 都算點
+    const up = e => { if (e.type === 'pointerup') move(e); if (!P.delete(e.pointerId)) return; pin = 0; if (e.type === 'pointerup') { ensureAudio(); const woke = airGesture(), ms = performance.now() - (tap?.t || 0); if (tap && (tap.far ? tap.max < 16 && ms < 350 : ms < 700)) { FLY.v.x = FLY.v.y = FLY.v.z = FLY.push = 0; flyTap(...tap.xy, tap.woke || woke); } } if (P.size) return; tap = null; if (FLY.grab) { free(); if (!FLY.over && !FLY.trip && !FLY.away && !FLY.hold) flyLet(e.timeStamp); } };
     L.addEventListener('pointerup', up); L.addEventListener('pointercancel', up);
-    L.addEventListener('wheel', e => { e.preventDefault(); ensureAudio(); if (!FLY.wh) flyWake(); FLY.wh = 1; flyPush(0, 0, clamp(-e.deltaY, -60, 60) * .035 * FLY.q, e.timeStamp); clearTimeout(FLY.whT); FLY.whT = setTimeout(() => { FLY.wh = 0; if (!FLY.hold && !FLY.trip) flyLet(performance.now()); }, 140); }, { passive: false });
+    L.addEventListener('wheel', e => { e.preventDefault(); if (!FLY.wh) flyWake(); FLY.wh = 1; flyPush(0, 0, clamp(-e.deltaY, -60, 60) * .035 * FLY.q, e.timeStamp); clearTimeout(FLY.whT); FLY.whT = setTimeout(() => { FLY.wh = 0; if (!FLY.hold && !FLY.trip && !FLY.away) flyLet(performance.now(), true); }, 140); }, { passive: false });
     el.hist.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sfxClick(); flyTo(CARDS[+b.dataset.i], { far: false }); } });
   }
-  let tapSound = false;   // 出過聲了沒（沒有的話，點中間那張先開聲音，再點才翻開專輯）
-  function flyTap(x, y, woke) {
-    if (FLY.over) { const c = mapPick(x, y); if (c) { sfxClick(); pinned = null; flyTo(c, { far: true }); } return; }
+  // 出過聲了沒：還沒有的話，點中間那張先開聲音，再點才翻開專輯
+  let tapSound = false; const airMum = () => state.audioOn && !tapSound && !!FLY.at && !mute(FLY.at) && !AIR.vo.has(FLY.at.i);
+  let lastTap = [0, 0, -9e9]; function flyTap(x, y, woke) {
+    const t = performance.now(); if (t - lastTap[2] < 800 && Math.hypot(x - lastTap[0], y - lastTap[1]) < 24) return;   // 連點兩下：第一下已經起飛了，第二下別打到剛移過來的另一張
+    if (FLY.over) { const c = mapPick(x, y); if (c) { lastTap = [x, y, t]; sfxClick(); pinned = null; flyTo(c, { far: true }); } return; }
     let best = null; for (const m of NODES.values()) { const h = Math.max(m.sz / 2, 20) + 4; if (Math.abs(x - m.sx) < h && Math.abs(y - m.sy) < h && (!best || m.z > best.z) && +m.op > .3) best = m; }
-    if (!best) return; if (best.c === FLY.at) { if (woke) return; if (state.audioOn && !tapSound && !playing && !mute(best.c)) { tapSound = true; airArrive(best.c); return; } emit(best.c); return; } sfxClick(); pinned = null; flyTo(best.c, { far: false });
+    if (!best && FLY.at) { const r = el.lay.getBoundingClientRect(), X = x + r.left, Y = y + r.top; if ([...el.plate.children].some(n => { const b = n.getBoundingClientRect(); return n.textContent && X > b.left && X < b.right && Y > b.top - 2 && Y < b.bottom + 2; })) best = { c: FLY.at }; }   // 點到盤名、藝人、那句介紹：跟點中間那張一樣
+    if (!best) return; if (best.c === FLY.at) { if (woke || airMum()) { tapSound = true; if (!playing) airArrive(best.c); return; } emit(best.c); return; } lastTap = [x, y, t]; sfxClick(); pinned = null; flyTo(best.c, { far: false });
   }
   // 自己飛（RADIO）：旁邊還沒聽過的，順著剛剛飛的方向挑，才會一路往前走，不會在原地打轉
   function flyNext() {
@@ -1461,9 +1536,10 @@ html.tune-inapp-lock body{padding-top:120px}
     const C = flyNear(p.x, p.y, p.z, 26, i => FLY.heard.has(i) || CARDS[i] === FLY.at); let best = null, bs = -Infinity; for (const o of C) { const c = CARDS[o.i], d = [(c.px - p.x), (c.py - p.y), (c.pz - p.z)], s = -o.d / FLY.q * .55 + (d[0] * h[0] + d[1] * h[1] + d[2] * h[2]) / (o.d || 1) * 1.1 + Math.random() * .9; if (s > bs) { bs = s; best = c; } }
     if (!best && FLY.heard.size > 1) { FLY.heard.clear(); if (FLY.at) FLY.heard.add(FLY.at.i); return flyNear(p.x, p.y, p.z, 2, i => CARDS[i] === FLY.at).map(o => CARDS[o.i])[0] || FLY.at; } return best;
   }
-  // 開場落在哪：大家多半聽過、封面跟試聽都有的一張，從認得的地方出發
+  // 開場落在哪：從認得的地方出發——大家多半聽過的（經典 4 以上、冷門 1 以下）；十次有三次從漢字名的藝人裡挑（周杰倫、伍佰、鄧麗君、松田聖子…）
   function flyOpen() {
-    const C = []; for (let i = 0; i < N; i++) { const k = CARDS[i].card; if (FLY.ok[i] && +k.classic >= 5 && (+k.obscurity || 0) <= 2) C.push(CARDS[i]); } const L = C.length ? C : CARDS.filter((c, i) => FLY.ok[i]); return L[Math.floor(Math.random() * L.length)] || CARDS[0];
+    const A = [], B = []; for (let i = 0; i < N; i++) { const k = CARDS[i].card, ob = +k.obscurity || 0; if (!FLY.ok[i] || !(+k.classic >= 4) || ob > 2) continue; if (ob <= 1) A.push(CARDS[i]); if (/[一-鿿]/.test(k.artist)) B.push(CARDS[i]); }
+    const L = B.length && Math.random() < .3 ? B : A.length ? A : CARDS.filter((c, i) => FLY.ok[i]); return L[Math.floor(Math.random() * L.length)] || CARDS[0];
   }
   // 進場：先看到整片星圖，兩秒內俯衝到那一張（網址帶 ?q=藝人或專輯 就衝到那張）
   function flyBoot() {
@@ -1482,7 +1558,7 @@ html.tune-inapp-lock body{padding-top:120px}
     el.mode.setAttribute('aria-label', mineOn() ? 'SCAN 自己飛／收藏電台：在唱片櫃裡自動一張接一張' : 'SCAN 自己飛／RADIO 電台：播完自動飛到旁邊下一張');
     clearTimeout(leverT); if (animate) { el.lever.dataset.pos = 'mid'; leverT = setTimeout(() => { el.lever.dataset.pos = pos; }, 70); } else el.lever.dataset.pos = pos;
   }
-  function setAudioUI() { el.spk.setAttribute('aria-pressed', String(state.audioOn)); }
+  function setAudioUI() { el.spk.setAttribute('aria-pressed', String(state.audioOn)); if (FLY.f) psDraw(FLY.f); }
   // on：開或關；fromSpk：是不是喇叭鈕按出來的（要回寫站上的開關、這一下手勢可以武裝音訊）
   function setAudio(on, fromSpk = false) {
     on = !!on;
@@ -1491,7 +1567,7 @@ html.tune-inapp-lock body{padding-top:120px}
     if (on === state.audioOn && !fromSpk) { if (el) setAudioUI(); return; }
     state.audioOn = on;
     if (el) setAudioUI();
-    if (!on) { stopPreview(); airPark(false); if (FLY.tip === TAP) hintSay(''); }
+    if (!on) { stopPreview(); airPark(false); if (FLY.tip === TAP) hintSay(''); if (FLY.at && !FLY.away) radioNext(RADIO_MUTE_MS); }
     else if (fromSpk) { ensureAudio(); armPreview(); }
   }
   // 進場時以站上的開關為準（沒表態過的裝置照舊預設開；第一次碰輪子才寫成開）
@@ -1514,7 +1590,7 @@ html.tune-inapp-lock body{padding-top:120px}
       rand: host.querySelector('#tuneRand'), all: host.querySelector('#tuneAll'), lcd: host.querySelector('#tuneLcd'), mode: host.querySelector('#tuneMode'), lever: host.querySelector('#tuneLever'), hint: host.querySelector('#tuneHint'), search: host.querySelector('#tuneSearch'), searchGo: host.querySelector('#tuneSearchGo'), sugg: host.querySelector('#tuneSugg'), swTop: host.querySelector('#tuneSwTop'), swBot: host.querySelector('#tuneSwBot'), ledTop: host.querySelector('#tuneLedTop'), ledBot: host.querySelector('#tuneLedBot'), draw: host.querySelector('#tuneDraw'), console: host.querySelector('#tuneConsole'), mapBtn: host.querySelector('#tuneMap'), lay: host.querySelector('#flyLay'), fr: host.querySelector('#flyFr'), snow: host.querySelector('#flyFr canvas'), plate: host.querySelector('#flyPlate'), pb: host.querySelector('#flyPlate b'), ps: host.querySelector('#flyPlate .s'), ph: host.querySelector('#flyPlate p'), hist: host.querySelector('#flyHist'), ed: Object.fromEntries([...host.querySelectorAll('.fly-ed')].map(n => [n.dataset.k, n])) };
     trackViewport(host);
     wireFly();
-    el.back.onclick = () => cfg.onBack?.();
+    el.back.onclick = () => { if (FLY.away) backOut(); else cfg.onBack?.(); };
     // 喇叭鈕與站上頂欄的「自動試聽」開關是同一顆（2026-10-22 店主：切到串流後站上自動關掉網頁音源，
     // 頻率選歌就沒聲音，按喇叭也沒反應）。按下去先回寫站上的開關，再照新狀態開停。
     el.spk.onclick = () => { if (state.audioOn && npBlocked) { replayBlocked(); return; } setAudio(!state.audioOn, true); };   // 瀏覽器還沒准出聲時，按喇叭＝開聲音，不是關掉
@@ -1543,15 +1619,19 @@ html.tune-inapp-lock body{padding-top:120px}
     try { SPANS = await fetch(`${BASE}tune/wheel-spans.json?v=${AV}`).then(r => r.json()); } catch (_) { SPANS = null; }
     for (const k of ['x', 'y', 'z']) { const im = new Image(); im.src = `${BASE}tune/tile-${k}.png?v=${AV}`; TILES[k] = im; }
     try { buildScene(); } catch (e) { console.warn('[tune] 星圖建不起來，只用面板', e); THREE_OK = false; }
+    if (!THREE_OK) el.mapBtn.style.display = 'none';
     host.querySelectorAll('.tune-wheel').forEach(n => { WHEELS[n.dataset.axis] = wheel(n, host.querySelector(`.tune-wcol[data-axis="${n.dataset.axis}"]`)); });
     wireSearch();
-    new ResizeObserver(() => scheduleUpdate()).observe(el.console);
-    buildAudio();
+    { const again = () => { drumV++; scheduleUpdate(); }; new ResizeObserver(again).observe(el.console); global.document.fonts?.ready?.then(again); }
+    global.addEventListener('popstate', onPop);
+    if (state.audioOn) buildAudio();   // 喇叭關著就不要先開 AudioContext
+    // 封面正在放大、專輯頁還沒蓋上來：底下的星圖先不收手勢（只留離開鍵）；等超過 8 秒還沒來，點一下就不等了
+    for (const ev of ['pointerdown', 'click', 'wheel', 'keydown']) host.addEventListener(ev, e => { if (!FLY.away || el.back?.contains(e.target)) return; e.stopImmediatePropagation(); e.preventDefault(); if (ev === 'pointerdown' && performance.now() - FLY.awayT > 8000) backOut(); }, { passive: false, capture: true });
     for (const ev of ['pointerdown', 'touchstart', 'keydown']) host.addEventListener(ev, () => ensureAudio(), { passive: true, capture: true });
     { let dn = null; host.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY]; }, { passive: true, capture: true });   // 只算「點」，拖輪子轉到別張不算
-      host.addEventListener('pointerup', e => { if (dn && !el.spk.contains(e.target) && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 10) replayBlocked(); dn = null; }, { passive: true }); }
+      host.addEventListener('pointerup', e => { airWake(); if (dn && !el.spk.contains(e.target) && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 10) replayBlocked(); dn = null; }, { passive: true }); }
     state.built = true; flySize(); new ResizeObserver(flySize).observe(el.stage); FLY.ready = true; requestAnimationFrame(flyLoop);
-    updateScene(); flyBoot();
+    updateScene(); flyMask(); if (!FLY.ok[FLY.start.i]) FLY.start = flyOpen(); flyBoot();
     (global.__labWait || wait(3500)).then(() => setTimeout(loadSubs, 500));   // 子類別的曲風樹：開場的封面、試聽先走
   }
 
@@ -1580,20 +1660,20 @@ html.tune-inapp-lock body{padding-top:120px}
     inappLock(state.visible && !host.hidden);
   }
   async function start() {
-    state.visible = true;
+    state.visible = true; FLY.away = false;
     syncInappLock();
     syncAudioFromPref();
     if (!state.built) { const qs = new URLSearchParams(global.location.search); armBoot(); }
     // 建不起來時把原因寫在畫面上（2026-10-24 店主：加到主畫面的 App 點進來一片空白，現場看不到錯誤）
-    if (!state.built) { try { await build(); } catch (e) { console.error('[tune]', e); const host = cfg.host?.(), msg = host?.querySelector('#tuneMsg'), text = '頻率光譜載入失敗：' + (e?.message || e);
+    if (!state.built) { try { await (state.making || (state.making = build())); } catch (e) { console.error('[tune]', e); const host = cfg.host?.(), msg = host?.querySelector('#tuneMsg'), text = '頻率光譜載入失敗：' + (e?.message || e);
       if (msg) { msg.hidden = false; msg.textContent = text; } else if (host) host.innerHTML = `<p style="margin:0;padding:24px;min-height:50vh;background:#0b0c10;color:#e9e2c8">${esc(text)}</p>`; } }
     else { setAudioUI(); el.draw.disabled = !previewCard; resumeAfterResult();   // 從結果頁回來：同一張還在播就接著播完，不重播
       if (pendFilt) { const o = pendFilt; pendFilt = null; filterChanged(o); } }   // 不在畫面時唱片櫃變了（例如在唱片櫃頁刪了這張）；搜尋找來的那張照 stay 留著
   }
-  function stop() { clearTimeout(radioT); backFrom = null; state.visible = false; FLY.away = true; flyWake(); airPark(false); stopPreview(); releaseSfx(); inappLock(false); }
+  function stop() { clearTimeout(radioT); backFrom = null; state.visible = false; FLY.away = true; gateOpen(true); flyWake(); airPark(false); stopPreview(); releaseSfx(); inappLock(false); }
 
   global.DipTune = { configure, start, stop, pickAgain, keepsPlaying, setAudio, litScreenPos, warpStart, CELL_COLOR, setFilter, randomPick, FILTER_OPTS, setMine, refreshMine, mineCount,
     get filter() { return { ...FILT, mine: mineOn() ? 1 : 0, matched: passN }; }, get mine() { return { on: mineOn(), want: mineWant, busy: mineBusy, size: MINE ? MINE.size : 0, onMap: mineInMap() }; },
     get state() { return state; }, findCards: q => (CARDS ? findCards(q).map(c => c.card) : []), get previewCard() { return previewCard ? previewCard.card : null; },
-    lab: { FLY, AIR, RIG, TAB, VW, NODES, PICS, get el() { return el; }, get cards() { return CARDS; }, get playing() { return playing; }, get audible() { return audibleCard; }, get unlocked() { return unlocked; }, to: flyTo, near: flyNear, find: q => findCards(q)[0], map: mapToggle, next: flyNext, dist: distP, tab: tabNeed, tick: flyTick, rig: () => RIG_N.get(AIR.a) } };
+    lab: { FLY, AIR, RIG, TAB, VW, NODES, PICS, get el() { return el; }, get cards() { return CARDS; }, get playing() { return playing; }, get audible() { return audibleCard; }, get unlocked() { return unlocked; }, to: flyTo, near: flyNear, find: q => findCards(q)[0], map: mapToggle, next: flyNext, dist: distP, tab: tabNeed, tick: flyTick, cut: lineCut, rig: () => RIG_N.get(AIR.a) } };
 })(window);
