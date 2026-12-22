@@ -427,7 +427,7 @@
 .tune-sugg .none{padding:10px;font-size:11px;color:#8d9478}
 /* ══ 試用版：修歌（2026-12-22）══ */
 .tune-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.tune-swlab.mid{left:73.3%;top:25.38%}
+.tune-swlab.mid{left:73.3%;top:25.38%}.tune-swlab:not(.on){color:#b3baa0}
 .tune-app.fix .tune-search-in::placeholder{color:#ffd34d;text-shadow:0 0 6px rgba(255,211,77,.55)}
 .tune-app.fix #tuneHoloBtn,.tune-app.fix .tune-now{display:none}
 /* 面板上的字與按鍵：不加光暈，只用硬切的明暗 */
@@ -461,8 +461,8 @@
 .tune-tubes .off .g{fill:#4a4f44}.tune-tubes .off .f{fill:#1d1f1a}.tune-tubes .off .p{fill:#2c2e27}.tune-tubes .off .b{fill:#3a3228}.tune-tubes .off .s{fill:#4a4438}
 .tune-tubes .pop{animation:tunePop .5s steps(1)}
 @keyframes tunePop{0%,30%,60%{filter:brightness(3)}15%,45%,75%{filter:none}}
-.tune-bagc{position:relative;display:block;width:34px;width:min(34px,calc((100cqh - 66px) / 5));aspect-ratio:1;padding:0;border:1px solid rgba(233,226,200,.3);background:rgba(10,12,9,.6);cursor:pointer}
-.tune-bagc::before{content:"";position:absolute;inset:0;margin:auto;width:4px;height:4px;background:rgba(233,226,200,.22)}
+.tune-bagc{position:relative;display:block;width:34px;width:min(34px,calc((100cqh - 66px) / 5));aspect-ratio:1;padding:0;border:1px solid rgba(233,226,200,.44);background:rgba(10,12,9,.6);cursor:pointer}
+.tune-bagc::before{content:"";position:absolute;inset:0;margin:auto;width:4px;height:4px;background:rgba(233,226,200,.4)}
 .tune-bagc img,.tune-bagc canvas{position:relative;display:block;width:100%;height:100%;object-fit:cover}
 .tune-bagc[disabled]{cursor:default}
 .tune-bagc.cue{border-color:#ffd34d;animation:tuneCue .5s steps(1) infinite}
@@ -2200,8 +2200,10 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     const f = s.c, a = 'p' + s.k, room = s.dir > 0 ? 100 - f[a] : f[a], o = AXES.filter(k => k !== s.k);
     return (c, k) => { if (s.far) return s.dir > 0 ? c[a] >= 92 - k * 5 : c[a] <= 8 + k * 5; const d = (c[a] - f[a]) * s.dir; return (k > 2 || !f.card.genres?.length || f.card.genres.some(g => c.card.genres?.includes(g))) && d >= Math.min(9, room * .25) && d <= 42 && o.every(b => Math.abs(c['p' + b] - f['p' + b]) <= 22 + k * 11); };
   }
+  // 沒有試聽的（站上那張表，將近兩成）：開著聲音時就不挑，免得備了貨才發現放不出來
+  const gMute = c => { if (c.mute === undefined) c.mute = !!c.card.previewUnavailable || /^(unavailable|disabled)$/.test(global.DipPreviewStatus?.[idOf(c.card.artist, c.card.album)] || ''); return c.mute; };
   function gPick(kind, s) {
-    const to = s && gToward(s), ok = (i, k) => { const c = CARDS[i]; return passes(i) && (!to || to(c, k)) && !G.used.has(i) && !(state.audioOn && c.card.previewUnavailable) && (k > 1 || !G.artists.has(c.card.artist)) && (k > 1 || KIND[k ? KIND_2[kind] : kind](c)); };
+    const to = s && gToward(s), ok = (i, k) => { const c = CARDS[i]; return passes(i) && (!to || to(c, k)) && !G.used.has(i) && (k > 1 || !G.artists.has(c.card.artist)) && (k > 1 || KIND[k ? KIND_2[kind] : kind](c)) && !(state.audioOn && gMute(c)); };
     if (!PASS && !to) for (let t = 0; t < 600; t++) { const i = Math.floor(Math.random() * N); if (ok(i, 0)) return CARDS[i]; }
     for (let k = 0; k < 4; k++) { const a = []; for (let i = 0; i < N; i++) if (ok(i, k)) a.push(i); if (a.length) return CARDS[a[Math.floor(Math.random() * a.length)]]; }
     if (to) return gPick(kind);   // 那個方向沒有了（篩選太窄）：就近隨便挑
@@ -2649,7 +2651,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   function setAudio(on, fromSpk = false) {
     on = !!on;
     if (!on) releaseSfx();
-    if (fromSpk) { try { cfg.setAudioPref?.(on); } catch (_) {} }
+    if (fromSpk) { if (!on) state.audioOn = false; try { cfg.setAudioPref?.(on); } catch (_) {} }   // 先記成關的：播放器一停就會回報，才分得出是關掉還是播完
     if (on === state.audioOn && !fromSpk) { if (el) setAudioUI(); return; }
     state.audioOn = on;
     if (el) setAudioUI();
@@ -2810,5 +2812,5 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   global.DipTune = { configure, start, stop, pickAgain, keepsPlaying, setAudio, litScreenPos, boatScreenPos, warpStart, CELL_COLOR, setFilter, randomPick, FILTER_OPTS, setMine, refreshMine, mineCount,
     get filter() { return { ...FILT, mine: mineOn() ? 1 : 0, matched: passN }; }, get mine() { return { on: mineOn(), want: mineWant, busy: mineBusy, size: MINE ? MINE.size : 0, onMap: mineInMap() }; },
     get state() { return state; }, findCards: q => (CARDS ? findCards(q).map(c => c.card) : []), get previewCard() { return previewCard ? previewCard.card : null; },
-    lab: { G, RIG, get el() { return el; }, rig: { rigBuild, rigParams, pinkBuffer, bufferRms, RIG_WET }, STOCK, go: gGo, solve: k => gLock(k), keep: gKeep, dice: gDice, prep: gPrep, open: o => { ++G.tok; G.n++; G.auto = {}; for (const k of AXES) { G.lk[k] = G.pl[k] = G.dw[k] = 0; } stopPreview(); hideHolo(); reelsOn(); gOpen(o); }, find: q => findCards(q)[0], count: () => CARDS.filter(c => c.star).length, apex: (t, n) => CARDS.filter(c => c.card.tier === t)[n || 0], BK, REELS, SAVED, paint: bkPaint, setMode: gSetMode, next: gNext, sum: gSum, lost: gLost, get mode() { return modeNow(); }, get playing() { return playing ? playing.card : null; }, get audible() { return audibleCard ? audibleCard.card : null; } } };
+    lab: { G, RIG, get el() { return el; }, rig: { rigBuild, rigParams, pinkBuffer, bufferRms, RIG_WET }, STOCK, go: gGo, solve: k => gLock(k), keep: gKeep, dice: gDice, prep: gPrep, pick: gPick, open: o => { ++G.tok; G.n++; G.auto = {}; for (const k of AXES) { G.lk[k] = G.pl[k] = G.dw[k] = 0; } stopPreview(); hideHolo(); reelsOn(); gOpen(o); }, find: q => findCards(q)[0], count: () => CARDS.filter(c => c.star).length, apex: (t, n) => CARDS.filter(c => c.card.tier === t)[n || 0], BK, REELS, SAVED, paint: bkPaint, setMode: gSetMode, next: gNext, sum: gSum, lost: gLost, get mode() { return modeNow(); }, get playing() { return playing ? playing.card : null; }, get audible() { return audibleCard ? audibleCard.card : null; } } };
 })(window);
