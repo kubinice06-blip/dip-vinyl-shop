@@ -405,7 +405,7 @@ async function runSize(browser, w, h) {
     try {
       await start(page, { pos: LF - 5 });
       const fr = await C(page, () => { const E = window.DipLabEngine, Cn = window.DipLabContent;
-        return { grooves: Cn.wear.grooves, wfrom: Cn.wear.from, wstart: Cn.wear.start, rwf: window.__lab.run.wearFrom, first: E.newRun(Cn, { seedKey: 'x', runNo: 1, ace: 'pearl', firstRun: true }).lineupFrom, second: E.newRun(Cn, { seedKey: 'x', runNo: 2, ace: 'pearl' }).lineupFrom, want1: Cn.lineup.firstRunFrom, want2: Cn.lineup.from, run: window.__lab.run.lineupFrom }; });
+        return { grooves: Cn.wear.grooves, wfrom: Cn.wear.from, wstart: Cn.wear.start, rwf: window.__lab.run.wearFrom, first: E.newRun(Cn, { seedKey: 'x', runNo: 1, ace: 'pearl', firstRun: true, v7: false }).lineupFrom, second: E.newRun(Cn, { seedKey: 'x', runNo: 2, ace: 'pearl', v7: false }).lineupFrom,   /* v7: false＝舊規則的一趟（這一項驗 C.lineup 的數字；v7 的一趟從第 6 位起，engine.test #47、e2e-v7 管） */ want1: Cn.lineup.firstRunFrom, want2: Cn.lineup.from, run: window.__lab.run.lineupFrom }; });
       const n6 = await C(page, () => ({ panel: !!document.querySelector('.lb-sheet.lineup'), row: !!document.querySelector('.lb-lurow'), due: window.__lab.run.lineupDue, lineup: window.__lab.run.lineup, bag: window.__lab.run.bag.length }));
       // v6 第 2 段：上場制之前的包包面板也有耐聽點（每張一排）
       await jsClick(page, '.lb-bagline [data-a=bag]'); await sleep(500);

@@ -7,11 +7,12 @@
 //
 // DipLabRecap
 //   clashOf(L, hintLines) → clash 形狀（只放 clashText 看的欄；舊存檔沒有 by／not 的手：by 照三相剋推回、not 查句庫，見下）
-//   rowsOf(log, ctx) → [{ n, L, ct, hint, e:{card,attr,star,ace}, p:{…}, hp:{p,e,pm,em} }]
+//   rowsOf(log, ctx) → [{ n, L, ct, hint, v8, e:{card,attr,star,ace}, p:{…}, hp:{p,e,pm,em} }]
+//     v8（v8.1 R8，dev/v8/build/NOTES-U3.md）：那手唱片籤生效了（log.tag）＝{ k, name, chip（首版、近全新「首版 +2」）｜line（簽名「簽名：王牌翻面」，v8.2 S6 只在 tag.flip）}；沒有＝null
 //     ctx：{ T(字), hints, hintLines, cardOf(id), pMax, eMax, shown（只列到第幾手：揭曉前那手不列）, U（頂點卡試做的畫面字，可省） }
 //   handHTML(row, o) · listHTML(rows, o)（o：{ T, max }）
 //   mount(host, o) → { el, view(), k(), set(view, k), update(rows), close() }
-//     o：{ rows, view:'hand'|'list', k（第幾手）, max（一場幾手）, T, title（列表標題）, onCard(side 'e'|'p', row), onClose(), cls }
+//     o：{ rows, view:'hand'|'list', k（第幾手）, max（一場幾手；Infinity＝不限手數，頂列不寫「／6」）, T, title（列表標題）, onCard(side 'e'|'p', row), onClose(), cls }
 //     掛在 host 最後面一個 .dl-rc（對決中 host＝.dl 盤面；打完 host＝ui.js 的 modal 面板）。面板自己的點擊不往外冒（不會變成「點牌桌＝繼續」或收回手牌）。
 (function () {
   'use strict';
@@ -61,19 +62,35 @@
       blocked: L.blocked || null, by: byOf(L),
       hint: L.line ? { attr: L.hint, line: L.line, kind: hk, not } : null, bluff: !!L.bluff, why: L.why, rel: L.rel || null, notes: Array.isArray(L.notes) ? L.notes : [] };
     if (L.script) c.script = true;
+    if (L.trick) c.trick = L.trick;                       // v9 換花樣：那一手騙的是哪一種（結果句）
     if ('apex' in L) c.apex = L.apex;
-    if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）
+    if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry, any: !!L.enc.any };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）
+    if (L.tag && typeof L.tag === 'object' && L.tag.k) c.tag = Object.assign({ k: L.tag.k, to: L.tag.to, n: L.tag.n | 0 }, L.tag.flip === true ? { flip: true } : {});   // v8 唱片籤這手生效了（log.tag；v8.1 R8 這場紀錄接小籤；v8.2 S6 簽名那手真的翻面＝flip）
     return c;
   }
+  // v8 唱片籤（dev/v8/SPEC.md §6-2；v8.1 R8，dev/v8/build/NOTES-U3.md）：那手的 log 有 tag（引擎只在這一場有 v8 快照、籤真的生效時才記）＝
+  //   跟結果框同一種小籤（.v8c「首版 +2」「近全新 −3」；n＝實際加減，照扣的那一邊寫正負）與簽名剋中那一行（.v8s）。duel.js v8Ct 的同一套：字照 content.v8.ui（chip、tag、signLine），不另外造字。
+  //   沒有 tag（v8 關、舊存檔、這手沒生效）＝null（畫面一個元素都不多）
+  function v8Of(t) {
+    const Cn = window.DipLabContent, U = Cn && Cn.v8 && Cn.v8.ui;
+    if (!t || !U || !U.tag || !U.tag[t.k]) return null;
+    const name = String(U.tag[t.k]);
+    //   v8.2 S6（dev/v8/build/MAIN.md 第三輪；BUGS C；NOTES-U5）：簽名只在那手真的因簽名翻面（log.tag.flip）才算（列表那顆「簽名」、詳情那一行「簽名：王牌翻面」）；沒翻＝null（跟結果框同一條）
+    if (t.k === 'sign') return t.flip === true && U.signLine ? { k: 'sign', name, line: String(U.signLine) } : null;
+    const n = t.n | 0; if (!n) return null;
+    return { k: t.k, name, chip: fill(U.chip || '{name} {d}', { name, d: (n > 0 ? '+' : '−') + Math.abs(n) }) };
+  }
+  // v10：他帶的那張照舊 7 星比星＝寫「7 星」、黑白（你的王牌才叫王牌、金色）。這一場有沒有開 v10＝C.v9.ace.on
+  function ace7() { const Cn = window.DipLabContent, En = window.DipLabEngine, A = Cn && En && En.ace9 ? En.ace9(Cn) : null; return A && A.ui && A.ui.backAce || ''; }
   function rowsOf(log, ctx) {
     ctx = ctx || {};
     const D = window.DipLabDuel, F = D && D._fmt;
     if (!F) return [];
     const cardOf = typeof ctx.cardOf === 'function' ? ctx.cardOf : () => null;
     return (Array.isArray(log) ? log : []).filter(L => L && typeof L === 'object' && L.pAttr && L.eAttr && (ctx.shown == null || L.n <= ctx.shown)).map(L => {
-      const c = clashOf(L, ctx.hintLines), ct = F.clashText(c, ctx.T, ctx.hints, 'apex' in c ? ctx.U : undefined);
+      const c = clashOf(L, ctx.hintLines), ct = F.clashText(c, ctx.T, ctx.hints, 'apex' in c ? ctx.U : undefined, ctx.o);   // ctx.o＝v7 的場 { v7: true }（結果框的字同一套；沒給＝舊算法）
       const hx = c.hint ? F.hintOf(ctx.hints, c.hint, ctx.hintLines) : null;
-      return { n: L.n, L, ct, hint: hx && hx.text ? hx.text : '',
+      return { n: L.n, L, ct, hint: hx && hx.text ? hx.text : '', v8: v8Of(c.tag),
         e: { card: L.eId ? cardOf(L.eId) : null, attr: L.eAttr, star: L.eStar, ace: !!L.eAce },
         p: { card: L.pId ? cardOf(L.pId) : null, attr: L.pAttr, star: L.pStar, ace: !!L.ace },
         hp: { p: L.pHp, e: L.eHp, pm: ctx.pMax, em: ctx.eMax } };
@@ -118,18 +135,22 @@
     const l3 = ct.l3 && ct.l3 !== String(ct.rule || '').replace(/[，,]\s*$/, '。') ? ct.l3 : '';
     const side = (s, d) => {
       const lab = d.card ? t('rcCover', { t: title(d.card) }) : '';
-      const cv = `<span class="cvb${d.card ? '' : ' none'}">${cover(d.card)}${d.ace ? `<span class="acetag">${esc(t('aceWord'))}</span>` : ''}</span>`;
+      const cv = `<span class="cvb${d.card ? '' : ' none'}">${cover(d.card)}${d.ace ? `<span class="acetag${s === 'e' && ace7() ? ' s7' : ''}">${esc(s === 'e' && ace7() || t('aceWord'))}</span>` : ''}</span>`;
       return `<div class="rc-cd ${s}">${d.card ? `<button type="button" class="cvbtn" data-rc-card="${s}" aria-label="${esc(lab)}">${cv}</button>` : cv}`
         + `<div class="ct"><span class="who">${esc(t(s === 'e' ? 'he' : 'you'))}<span class="${d.attr}">${ZH[d.attr] || ''} <span class="num">${esc(num(d.star))}</span></span></span>`
         + (d.card ? `<span class="al">${esc(d.card.album || '')}</span><span class="ar">${esc(d.card.artist || '')}</span>` : '') + `</div></div>`;
     };
     const hp = r.hp || {};
+    // v8.1 R8：唱片籤（r.v8）＝數字後面一顆小籤；簽名剋中那一行接在補充句裡、翻面那句前面（＝結果框的排法）。沒有＝一字不變
+    const v8 = r.v8 || null, chip = v8 && v8.chip ? `<span class="v8c ${esc(v8.k)}">${esc(v8.chip)}</span>` : '';
+    const nl = ct.notes.map(x => `<li>${esc(x)}</li>`);
+    if (v8 && v8.line) { const li = `<li class="v8s">${esc(v8.line)}</li>`, ei = ct.encLine ? ct.notes.indexOf(ct.encLine) : -1; if (ei >= 0) nl.splice(ei, 0, li); else nl.push(li); }
     return (r.hint ? `<div class="rc-hint"><span class="lb">${esc(t('hintLabel'))}</span><span class="tx">${esc(r.hint)}</span></div>` : '')
       + `<div class="rc-cards">${side('e', r.e)}${side('p', r.p)}</div>`
       + `<div class="rc-res">${verdict ? `<div class="v1${ct.saw ? ' saw' : ct.bluff ? ' bl' : ''}">${esc(ct.l1)}</div>` : ''}`
-      + `<div class="v2">${esc(ruleLine)}<span class="d ${ct.cls}">${esc(ct.l2)}</span></div>`
+      + `<div class="v2">${esc(ruleLine)}<span class="d ${ct.cls}">${esc(ct.l2)}</span>${chip}</div>`
       + (l3 ? `<div class="v3">${esc(l3)}</div>` : '')
-      + (ct.notes.length ? `<ul class="nts">${ct.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + `</div>`
+      + (nl.length ? `<ul class="nts">${nl.join('')}</ul>` : '') + `</div>`
       + (typeof hp.p === 'number' && typeof hp.e === 'number' ? `<div class="rc-hp">${afterHTML(hp, t)}</div>` : '');
   }
   // 「這手打完　你 p／pm　他 e／em」（不寫「打完」兩字開頭：遊戲裡「打完」多指整場；審查 11-17）：聲望數字加粗（log 的 pHp／eHp；負數照畫面寫 0）
@@ -142,9 +163,11 @@
     if (!rows.length) return `<p class="rc-ft">${esc(t('rcEmpty'))}</p>`;
     return `<ul class="rc-list">${rows.map(r => {
       const d = dOf(r.L, t), tg = tagOf(r.ct, t);
+      // v8.1 R8：唱片籤＝扣分後面一顆小籤（首版、近全新寫加減；簽名寫籤名，那一行在這一手的詳情裡）
+      const v8 = r.v8 || null, chip = v8 ? `<span class="v8c ${esc(v8.k)}">${esc(v8.chip || v8.name)}</span>` : '';
       const sd = (s, x) => `<span class="sd ${s}">${cover(x.card)}<span><span class="${x.attr}">${ZH1[x.attr] || ''}</span> <span class="num">${esc(num(x.star))}</span></span></span>`;
       return `<li><button type="button" class="rc-row" data-rc-n="${r.n}"><span class="n">${r.n}</span>${sd('e', r.e)}<span class="vs">${esc(t('rcVs'))}</span>${sd('p', r.p)}`
-        + `<span class="out"><span class="k">${encTag(r.L)}${tg ? `<span class="tg ${tg.c}">${esc(tg.t)}</span>` : ''}${esc(kindWord(r.L, t))}</span><span class="d ${d.c}">${esc(d.t)}</span></span><span class="chev" aria-hidden="true">›</span></button></li>`;
+        + `<span class="out"><span class="k">${encTag(r.L)}${tg ? `<span class="tg ${tg.c}">${esc(tg.t)}</span>` : ''}${esc(kindWord(r.L, t))}</span><span class="d ${d.c}">${esc(d.t)}${chip}</span></span><span class="chev" aria-hidden="true">›</span></button></li>`;
     }).join('')}</ul>`;
   }
   // ---------------- 面板 ----------------
@@ -169,7 +192,7 @@
         el.setAttribute('aria-label', t('rcHand', { n: r.n }));
         el.dataset.view = 'hand'; el.dataset.n = String(r.n);
         el.innerHTML = `<div class="rc-hd"><button type="button" class="rc-nav" data-rc="prev" aria-label="${esc(t('rcPrev'))}"${i <= 0 ? ' disabled' : ''}>‹</button>`
-          + `<div class="rc-t">${esc(t('rcHand', { n: r.n }))}<small>${esc(t('rcOf', { max: max() }))}</small></div>`
+          + `<div class="rc-t">${esc(t('rcHand', { n: r.n }))}${max() === Infinity ? '' : `<small>${esc(t('rcOf', { max: max() }))}</small>`}</div>`
           + `<button type="button" class="rc-nav" data-rc="next" aria-label="${esc(t('rcNext'))}"${i >= rows.length - 1 ? ' disabled' : ''}>›</button>`
           + `<button type="button" class="rc-all" data-rc="list">${esc(t('rcAll'))}</button><button type="button" class="rc-x" data-rc="x" aria-label="${esc(t('rcClose'))}">✕</button></div>`
           + `<div class="rc-bd">${handHTML(r, o)}</div>`;

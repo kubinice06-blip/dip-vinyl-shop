@@ -5,10 +5,11 @@
 // 三輪：
 //   C「點一下／⏩」：O11 老闆走去 dig1 的途中點一下 → 50 ms 內那一步到終點、下一步（翻箱）才開始；⏩ 依序快轉、停在 O12（P5）
 //   A「一直點」：有聲音、每 100 ms 點一下對話框、猜中；推門 → O21 選單 ≤35 秒（P10）、音樂（P12）
-//   B「完全不點」：安靜推門、只在選擇的 ▼ 亮時點一下打開面板、猜錯；位移不瞬移（P7）
+//   B「讀完才點」（12-10 店主試玩回饋六之前叫「完全不點」：對白那時會自己走；現在不點不往下）：安靜推門、每一句等 ▼ 亮了再過 0.45 秒才點一下、
+//     選擇的 ▼ 亮時點一下打開面板、猜錯；位移不瞬移（P7）
 //   K「活店開著」（SPEC-H §2.4）：?crowd=1&fast=1 照 A 的點法跑到今晚來客：標題、序章、收尾、第一趟第 1 位 w1–w3 全藏；打完第 1 位、第 2 位來客 10 秒內有熟客（P11）
 // A、B 都：每 40 ms 取樣（對話框字數、▼、三人位置、.lb-fly、包包條格數、門、遇敵特效、老闆姿勢）＋逐句執行器的 UI.timeline＋舞台呼叫紀錄；
-//   打到男子那場就 __lab.forceWin()，接著演收尾 E1–E11，到今晚來客為止。斷言 P1–P4、P6–P9、P11、P13（§5.4 表）。LAB_RUNS 選輪（預設 C,A,B,K）。
+//   打到男子那場就 __lab.forceWin()，接著演收尾 E1–E11，到今晚來客為止。斷言 P1–P4、P6–P9、P11、P13（§5.4 表）、P14（猜中有賞：run.guess）、P14b（12-13：「猜中的有賞。」拿掉、吐司在 O8r 開口那一刻出）。LAB_RUNS 選輪（預設 C,A,B,K）。
 // 經濟介面用真的 econ.js（特價區抽屜：駕駛挑前三張、收下）；LAB_ECON=stub 才用替身（tests/econ-stub.js）。試聽一律換成 20 秒的無聲 WAV（不靠網路，P12 才測得準）。
 import fs from 'fs';
 import path from 'path';
@@ -51,7 +52,7 @@ const WAV = silentWav(20);   // 20 秒：比序章到 O11 的時間長（短的�
 
 // 頁面裡的量測：舞台呼叫紀錄（pose／hold／door／walk／finish／put／floorRecord／hide）、音樂呼叫、取樣器、對話框字的變化
 function instrument() {
-  window.__log = []; window.__pose = {}; window.__hold = {}; window.__S = []; window.__txt = []; window.__music = [];
+  window.__log = []; window.__pose = {}; window.__hold = {}; window.__S = []; window.__txt = []; window.__music = []; window.__toasts = [];
   const t0 = () => Date.now();
   const pos = id => { try { const p = window.__lab.stage.pos(id); return p ? { x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10, h: !!p.hidden, out: !!p.outside } : null; } catch (_) { return null; } };
   const wrapStage = () => {
@@ -90,7 +91,7 @@ function instrument() {
       t: t0(), scr: window.__lab.screen(), beat: window.__lab.beat, txt: tx ? tx.textContent.length : -1,
       nx: !!(nx && nx.classList.contains('on')), choice: !!(nx && nx.classList.contains('choice')),
       p: pos('p'), o: pos('o'), f: pos('f'), w: ['w1', 'w2', 'w3'].map(pos).filter(q => q && !q.h).length,   // 活店走動槽露出來幾位（SPEC-H §2.4：r1 退役）
-      fly: document.querySelectorAll('.lb-fly').length, strip: document.querySelectorAll('.lb-strip .slot.filled').length,
+      fly: document.querySelectorAll('.lb-fly').length, strip: document.querySelectorAll('.lb-strip .slot.filled').length, gap: document.querySelectorAll('.lb-strip .slot:not(.filled)').length, lab: parseInt((document.querySelector('.lb-strip .lab i') || {}).textContent || '0', 10),
       door: shop && shop.state ? shop.state.door : null, enc: !!document.querySelector('.enc2,.enc-ov,.rpg-excl'),
       sheet: sheet ? sheet.className : null, menu: document.querySelectorAll('.lb-dq .lb-dqopt').length,
       oPose: window.__pose.o || null, oHold: window.__hold.o ? 1 : 0, music: cur ? cur.id : null
@@ -103,6 +104,11 @@ function instrument() {
     const mo = new MutationObserver(sample);
     const hook = () => { const p = document.getElementById('panel'); if (p) mo.observe(p, { subtree: true, childList: true, characterData: true }); else setTimeout(hook, 50); };
     hook();
+    // 吐司（P14b）：出現那一刻對白框在哪一句、那一句已經打了幾個字（MutationObserver 的回呼跟在加吐司的那段程式後面，還沒輪到打字機的計時器）
+    const seenT = new Set();
+    new MutationObserver(() => {
+      document.querySelectorAll('.lb-toast').forEach(t => { if (seenT.has(t)) return; seenT.add(t); const tx = document.querySelector('.lb-dq .tx'); window.__toasts.push({ t: t0(), text: t.textContent, beat: window.__lab ? window.__lab.beat : null, typed: tx ? tx.textContent.length : -1 }); });
+    }).observe(document.body, { subtree: true, childList: true });
   });
 }
 
@@ -160,8 +166,13 @@ function driver(o) {
     if (o.tapEvery) {
       if (Date.now() - (D.lastTap || 0) >= o.tapEvery) { D.lastTap = Date.now(); D.tapped++; q('.lb-dq') && q('.lb-dq').click(); }
     } else if (nx && nx.classList.contains('on') && nx.classList.contains('choice')) {
+      clear('read');
       if (after('choice', o.answerMs)) { clear('choice'); D.tapped++; click('.lb-dq', 'open ui'); }
-    } else clear('choice');
+    } else if (o.readMs && nx && nx.classList.contains('on')) {
+      // 12-10 店主試玩回饋六：對白不自己走。B 那一輪＝每一句等 ▼ 亮了（字打完、人走到）再過 readMs 才點一下；不搶拍、不快轉
+      clear('choice');
+      if (after('read', o.readMs)) { clear('read'); D.reads = (D.reads || 0) + 1; q('.lb-dq').click(); }
+    } else { clear('choice'); clear('read'); }
   }, 20);
 }
 
@@ -184,7 +195,7 @@ const errorsOf = page => page._errors.filter(e => !/Failed to load resource/.tes
 // 依 C.script 展開「應該出現的字」（套猜中／猜錯分支、今晚那張的兩句描述）；
 //   E4（他走了）之後、撿起面板之前念掉落旁白 C.script.drop（G1，店主 11-13 §0：男子那張 Eminem＝客人掉落）
 function expectedTexts(guess) {
-  const flags = { guessRight: guess === 'right', guessWrong: guess !== 'right' };
+  const flags = { guessRight: guess === 'right', guessWrong: guess !== 'right' };   // 店主 12-13（v9 回饋五）：「猜中的有賞。」O8g 拿掉，沒有哪一句看 guessBonus 了（吐司掛在 O8r，P14b 量）
   return C.script.prologue.concat(C.script.epilogueWin).flatMap(b => b.id === 'E4' ? [b].concat(C.script.drop) : [b])
     .filter(b => !b.if || flags[b.if]).map(b => ({ id: b.id, text: typeof b.text === 'object' ? b.text[TONIGHT_TIER] : scriptText(b) }));
 }
@@ -192,18 +203,18 @@ function expectedTexts(guess) {
 // ---------------------------------------------------------------------------------------------- 一輪 A／B
 async function fullRun(browser, mode) {
   const tap = mode === 'A';
-  const label = tap ? 'A 一直點' : 'B 完全不點';
+  const label = tap ? 'A 一直點' : 'B 讀完才點';
   const { ctx, page } = await openPage(browser);
-  const opt = { tapEvery: tap ? 100 : 0, answerMs: 350, guess: tap ? 'right' : 'wrong', tonight: TONIGHT, duelBtn: 1 };
+  const opt = { tapEvery: tap ? 100 : 0, readMs: tap ? 0 : 450, answerMs: 350, guess: tap ? 'right' : 'wrong', tonight: TONIGHT, duelBtn: 1 };
   await page.evaluate(driver, opt);
   const t0 = Date.now();
   await page.click(tap ? '[data-a=push]' : '[data-a=quiet]');
   const pushAt = Date.now();
   const ok = await page.waitForFunction(() => window.__drv && window.__drv.done, null, { timeout: tap ? 120000 : 420000, polling: 250 }).then(() => true, () => false);
-  const data = await page.evaluate(() => ({ S: window.__S, log: window.__log, tl: window.__lab.timeline(), txt: window.__txt, music: window.__music, drv: window.__drv, run: window.__lab.run && { bag: window.__lab.run.bag.length, inside: window.__lab.run.shop.firstGuestInside } }));
+  const data = await page.evaluate(() => ({ S: window.__S, log: window.__log, tl: window.__lab.timeline(), txt: window.__txt, music: window.__music, drv: window.__drv, toasts: window.__toasts, run: window.__lab.run && { bag: window.__lab.run.bag.length, inside: window.__lab.run.shop.firstGuestInside, guess: 'guess' in window.__lab.run ? window.__lab.run.guess : null } }));
   const errs = errorsOf(page);
   await ctx.close();
-  console.log('--- ' + label + '：' + (ok ? '跑到今晚來客' : '沒跑完') + '（' + Math.round((Date.now() - t0) / 1000) + ' 秒；取樣 ' + data.S.length + '、時間軸 ' + data.tl.length + '、舞台呼叫 ' + data.log.length + '、點了 ' + data.drv.tapped + ' 下）');
+  console.log('--- ' + label + '：' + (ok ? '跑到今晚來客' : '沒跑完') + '（' + Math.round((Date.now() - t0) / 1000) + ' 秒；取樣 ' + data.S.length + '、時間軸 ' + data.tl.length + '、舞台呼叫 ' + data.log.length + '、點了 ' + data.drv.tapped + ' 下' + (data.drv.reads ? '、▼ 亮了才點的 ' + data.drv.reads + ' 下' : '') + '）');
   check(label + ' 跑完', ok, '推門 → 序章 → 男子 → 收尾 → 今晚來客');
   check(label + ' 主控台', !errs.length, errs.length ? errs.slice(0, 5).join(' | ') : '0 錯誤（含 [shop] no route；?strict=1）');
   if (!ok) return;
@@ -211,19 +222,23 @@ async function fullRun(browser, mode) {
   const ev = (beat, e) => TL.find(x => x.beat === beat && x.ev === e);
   const evAll = (beat, e) => TL.filter(x => x.beat === beat && x.ev === e);
 
-  // P1：O14 的 act 開始前（＝pre 做完）包包條一律 0 格
-  const o14pre = ev('O14', 'pre');
-  const beforeGive = S.filter(s => s.t < o14pre.t);
-  check('P1 ' + label, o14pre && beforeGive.every(s => s.strip === 0 || s.scr !== 'scene'), 'O14 act 前包包條 0 格（最多 ' + Math.max(0, ...beforeGive.map(s => s.strip)) + ' 格，取樣 ' + beforeGive.length + '）');
-  // P2：第一張封面起飛時老闆離 counter ≤4、你離 pay ≤4；最後一張落位前 ▼ 不亮
+  // P1（2026-12-22 改；店主「還有九張專輯 但下面總是只有八格很奇怪」）：底下那排跟著手上的唱片一張一張長。原本是 O14 才一次補齊、固定八格。
+  //   挑王牌（O9）之前 0 格；之後只增不減；沒有空格（正飛進來的除外）；寫的張數＝格數；輪到 O14 時手上九張都到了（一直點＝還在飛的那幾張 O14 的 ▼ 亮之前到，看下面 P2 ▼）
+  const o14pre = ev('O14', 'pre'), o9 = ev('O9', 'start');
+  const inScene = S.filter(s => s.scr === 'scene'), before = o9 ? inScene.filter(s => s.t < o9.t) : [], beforeGive = o14pre ? inScene.filter(s => s.t < o14pre.t) : [];
+  let back = 0; for (let i = 1; i < beforeGive.length; i++) if (beforeGive[i].strip < beforeGive[i - 1].strip) back++;
+  const hole = inScene.filter(s => s.gap > 0 && !s.fly), lie = inScene.filter(s => s.strip > 0 && s.lab !== s.strip), top0 = Math.max(0, ...beforeGive.map(s => s.strip));
+  check('P1 ' + label, o9 && o14pre && before.length && before.every(s => s.strip === 0) && !back && !hole.length && !lie.length && (tap ? top0 >= 1 + NGIFT : top0 === STRIP_N),
+    '挑王牌前 0 格 ' + before.every(s => s.strip === 0) + '（取樣 ' + before.length + '）、變少 ' + back + ' 次、空格 ' + hole.length + '、張數不等於格數 ' + lie.length + '、O14 之前最多 ' + top0 + ' 格（取樣 ' + beforeGive.length + '）');
+  // P2：第一張封面（王牌）起飛時老闆站在 counter（≤4）、底下還是 0 格；最後一張落位前 O14 的 ▼ 不亮
   const fly0 = S.find(s => s.fly > 0);
-  if (fly0) check('P2 ' + label + ' 起飛位置', dist(fly0.o, SP.counter) <= 4 && dist(fly0.p, SP.pay) <= 4, '老闆離 counter ' + dist(fly0.o, SP.counter).toFixed(1) + '、你離 pay ' + dist(fly0.p, SP.pay).toFixed(1));
-  else check('P2 ' + label + ' 起飛位置', tap, tap ? '一直點：封面飛的那一下就被點到終點（取樣沒抓到飛行中，改看 ▼）' : '完全不點卻沒看到任何 .lb-fly');
+  if (fly0) check('P2 ' + label + ' 起飛位置', dist(fly0.o, SP.counter) <= 4 && fly0.strip === 0, '老闆離 counter ' + dist(fly0.o, SP.counter).toFixed(1) + '、那時底下 ' + fly0.strip + ' 格');
+  else check('P2 ' + label + ' 起飛位置', tap, tap ? '一直點：封面飛的那一下就被點到終點（取樣沒抓到飛行中，改看 ▼）' : '讀完才點卻沒看到任何 .lb-fly');
   const o14 = S.filter(s => s.beat === 'O14');
   const badNext = o14.filter(s => s.nx && s.strip < STRIP_N);
   check('P2 ' + label + ' ▼', o14.length && !badNext.length, 'O14 的 ▼ 只在 ' + STRIP_N + ' 格都落位後才亮（違反 ' + badNext.length + '）');
   if (!tap) {
-    let jump = 0; for (let i = 1; i < o14.length; i++) jump = Math.max(jump, o14[i].strip - o14[i - 1].strip);
+    let jump = 0; for (let i = 1; i < inScene.length; i++) jump = Math.max(jump, inScene[i].strip - inScene[i - 1].strip);   // 2026-12-22：整段都看（現在是拿到就飛進來，不是 O14 才飛）
     check('P2 ' + label + ' 一張一張', jump <= 2, '包包條每次取樣最多多 ' + jump + ' 格（不會一次亮 ' + STRIP_N + ' 格）');
   }
   // P3：O17 開始到 O21 選單出現，p、f 都不在 duelP／duelE 40 格內
@@ -245,7 +260,7 @@ async function fullRun(browser, mode) {
   const enc0 = S.find(s => s.enc);
   check('P6 ' + label, enc0 && dist(enc0.p, SP.duelP) <= 1 && dist(enc0.f, SP.duelE) <= 1 && dist(enc0.o, SP.ref) <= 1,
     enc0 ? '特效出現時：你離 duelP ' + dist(enc0.p, SP.duelP).toFixed(1) + '、他離 duelE ' + dist(enc0.f, SP.duelE).toFixed(1) + '、老闆離 ref ' + dist(enc0.o, SP.ref).toFixed(1) : '沒看到遇敵特效');
-  // P7：位置不在家具腳下範圍內；完全不點時，相鄰取樣位移 ≤ 速度×dt＋1（put 那一刻除外）
+  // P7：位置不在家具腳下範圍內；讀完才點（不快轉）時，相鄰取樣位移 ≤ 速度×dt＋1（put 那一刻除外）
   const inFurn = await (async () => {
     const b = await launch(); const { ctx: c2, page: p2 } = await newPage(b, 200, 200);
     await p2.goto(URL0.replace(/index\.html.*$/, 'mock.html')).catch(() => {});
@@ -302,6 +317,17 @@ async function fullRun(browser, mode) {
   for (let i = 0; i < Math.min(want.length, gotT.length); i++) if (want[i].text !== gotT[i]) { p13 = i; break; }
   check('P13 ' + label + '（' + (opt.guess === 'right' ? '猜中' : '猜錯') + '）', p13 < 0, p13 < 0 ? '序章＋收尾 ' + want.length + ' 句逐字一致（今晚那張：' + TONIGHT_TIER + '）' :
     '第 ' + (p13 + 1) + ' 句不一樣：要「' + (want[p13] || {}).text + '」，是「' + gotT[p13] + '」（共 ' + gotT.length + '／' + want.length + '）');
+  // P14（店主 12-10，v7 試玩回饋五）：猜中＝這一趟記著 run.guess＝C.guessBonus.money（錢在開局加；V19 在 e2e-v7 量挑完王牌那一刻的 run.money 與吐司）；猜錯＝沒有這一欄
+  const gb = E.guessBonusOf(C);
+  check('P14 ' + label + '（' + (opt.guess === 'right' ? '猜中' : '猜錯') + '）', !!data.run && (opt.guess === 'right' ? data.run.guess === gb && gb > 0 : data.run.guess === null),
+    'run.guess ' + (data.run ? data.run.guess : '（沒有 run）') + '（C.guessBonus.money ' + gb + '）');
+  // P14b（店主 12-13，v9 回饋五「一開始猜中專輯不要寫那個台詞很俗」）：「猜中的有賞。」那一句拿掉（劇本沒有 O8g、對白框沒念過）；
+  //   吐司「猜中 +$500」搬到 O8r「……你眼光真不錯。」開口那一刻：猜中＝剛好一次、出現時對白框在 O8r 而且那一句還沒打完；猜錯＝沒有
+  { const tText = C.guessBonus.toast.replace('{n}', E.moneyText(gb)), hits = (data.toasts || []).filter(x => x.text === tText);
+    const o8r = C.script.prologue.find(b => b.id === 'O8r'), said = gotT.filter(x => /猜中的有賞/.test(x)).length, noO8g = !C.script.prologue.some(b => b.id === 'O8g');
+    const okT = opt.guess === 'right' ? hits.length === 1 && hits[0].beat === 'O8r' && hits[0].typed >= 0 && hits[0].typed < o8r.text.length : hits.length === 0;
+    check('P14b ' + label + '（' + (opt.guess === 'right' ? '猜中' : '猜錯') + '）', noO8g && said === 0 && okT,
+      '劇本沒有 O8g ' + noO8g + '、「猜中的有賞。」念了 ' + said + ' 次（要 0）；吐司「' + tText + '」' + hits.length + ' 次' + (hits.length ? '（出現時對白框在 ' + hits[0].beat + '、已打 ' + hits[0].typed + '／' + o8r.text.length + ' 字）' : '') + (opt.guess === 'right' ? '（要 1 次、在 O8r 開口那一刻）' : '（要 0 次）')); }
   if (tap) {
     // P10：推門到 O21 選單 ≤35 秒；▼ 亮著但點了沒反應的空檔每一段 ≤0.3 秒
     const menuAt = data.drv.menuAt;

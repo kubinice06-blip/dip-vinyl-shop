@@ -49,7 +49,7 @@ await section('buildHotList：主熱點、子熱點、跟著人走、遮擋物�
   eq([byId(hots, 'now').parent, byId(hots, 'cat').parent], ['counter', 'counter'], '櫃檯 now／cat 的父熱點＝counter');
   const occ = hots.filter(h => h.occluder).map(h => h.prop.type).sort();
   eq(occ, ['plant', 'plant', 'shelving', 'stool'], '遮擋物＝沒有主熱點的站立道具（植物、凳子、高櫃；窗下矮櫃改成藍調櫃了；唱盤台第 A 波起是「對戰台」熱點）');
-  { const dk = byId(hots, 'deck'); ok(!!dk && dk.action === 'duel' && dk.label === '對戰台' && !dk.occluder, '唱盤台＝「對戰台」熱點（action duel；第 A 波 1：客人在這裡等你，點了走過去開打）', dk && [dk.action, dk.label]); }
+  { const dk = byId(hots, 'deck'); ok(!!dk && dk.action === 'duel' && dk.label === '唱盤台' && !dk.occluder, '唱盤台熱點（action duel；第 A 波 1：客人在這裡等你，點了走過去開打）', dk && [dk.action, dk.label]); }
   ok(hots.filter(h => h.occluder).every(h => h.enabled === false && h.depth === h.prop.y), '遮擋物不能點、深度＝o.y');
   eq(byId(hots, 'poster-event').depth, -1, '沒有 follow 的 layout 熱點（公告）＝牆層 −1');
   eq(byId(hots, 'door').depth, -1, '門（牆層）＝−1');

@@ -1115,23 +1115,155 @@
     }
   });
 
+  // ================================================================ 盆栽
+  // v9 盆栽養成（SPEC v9 §4；設計 dev/v9/design/P1.md §4.1、兩份評審的補正）：dip.json 櫃檯下方右牆邊那一小盆（id 'plant'）會長大。
+  //   狀態＝S.state.plant（stage.js 每格跟 ui.js 要；plant-core.js look() 加畫面當下的東西）：
+  //     { st 0–5, g 這一階長了幾格, wet 土濕不濕, buds 'coh…' 每顆花苞的顏色, bob 葉子往下點 1 格,
+  //       tap 現在點得到（只有來客畫面）, label 名牌的字, emote 'drop'｜'pips'｜null, float 泡泡往上浮幾格, amp 浮動的幅度, pips 幾顆水珠,
+  //       can 澆水壺 0–1｜null, spark 亮點, win 'coh…' 窗邊那一大盆開的五朵（分株搬過去的；沒有＝''）, winN 現在畫幾朵（null＝全部；分株那一下一朵一朵點出來） }
+  //   窗邊那一大盆（id 'plant-big'）：只讀 win／winN——照原本的畫法畫完，再多畫那五朵（P11）。沒有 win＝原本那一段，一格不差。
+  //   沒有狀態（開關關著、新帳號還沒解鎖、窗邊那盆、你家那兩盆、算佔地用的空 state）＝plantPlain：原本那一段，一格不差。
+  //   腳下範圍（foot）永遠用原本的寬 8、深 4：長大、換大盆都不改走路的路線。
+  var PLANT = (function () {
+    var S1_LEAVES = [[-4, -14, 4, 3], [4, -15, 4, 3], [0, -19, 4, 3], [-1, -11, 4, 3]];
+    var S1_STEMS = [[0, -7, -3, -13], [0, -7, 3, -14], [0, -7, 0, -18]];
+    var S2_LEAVES = [[-5, -14, 4, 3], [5, -15, 4, 3], [-1, -11, 4, 3], [1, -19, 4, 3], [-4, -23, 4, 3], [4, -25, 4, 3]];
+    var S2_STEMS = [[0, -7, -4, -13], [0, -7, 4, -14], [0, -7, 1, -18], [0, -7, -3, -22], [1, -18, 4, -24]];
+    var S3_LEAVES = [[-8, -15, 5, 3.5], [5, -16, 4.5, 3.5], [-1, -13, 4, 3], [-11, -22, 4, 3], [-5, -21, 5, 4], [4, -22, 5, 4], [6, -27, 4, 3], [-7, -27, 4, 3], [-1, -27, 5, 3]];
+    var S3_STEMS = [[0, -8, -7, -14], [0, -8, 4, -15], [0, -8, -4, -20], [0, -8, 4, -21], [0, -8, -1, -26], [-4, -20, -10, -22], [4, -21, 6, -26], [-4, -20, -7, -26]];
+    return {
+      GREEN: { stem: '#2d5a2c', dk: '#2b6236', a: '#3f8a4a', b: '#468f45', hi: '#63ad5e' },
+      POT: { body: '#b5653a', rim: '#d07f50', sh: '#8e4b29' },
+      SOIL: { dry: '#b08a5c', wet: '#3d2616' },
+      BEAD: '#d8f1ff', CORE: '#ffe9a0', SPARK: '#fff6c9',
+      FLOWER: { c: { p: '#4f8fe0', l: '#b4d4fb', d: '#1f5fae' }, o: { p: '#a06ddb', l: '#dcc3f7', d: '#6a3fa0' }, h: { p: '#e8404f', l: '#ffb0a8', d: '#c11628' } },   // 經典藍、冷門紫、硬蕊紅
+      // 每一階：pot＝[寬, 高]；stems＝[x0, y0, x1, y1]（相對盆底中心，y 往上是負的）；leaves＝[cx, cy, rx, ry]；more＝這一階長了 1 格之後多的那一片葉（P3）
+      STAGES: [
+        { pot: [8, 7], stems: [[0, -7, 0, -11]], leaves: [[-2, -11, 2.4, 1.7], [2, -12.5, 2.4, 1.7]] },   // 0 小芽
+        { pot: [8, 7], stems: S1_STEMS, leaves: S1_LEAVES },                                              // 1 小苗＝原本那一盆
+        { pot: [8, 7], stems: S2_STEMS, leaves: S2_LEAVES, more: { stems: [[1, -18, 5, -20]], leaves: [[6, -20, 4, 3]] } },   // 2 長葉
+        { pot: [10, 8], stems: S3_STEMS, leaves: S3_LEAVES },                                             // 3 茂盛（一位一顆花苞）
+        { pot: [10, 8], stems: S3_STEMS, leaves: S3_LEAVES },                                             // 4 花苞（一位開一朵）
+        { pot: [10, 8], stems: S3_STEMS, leaves: S3_LEAVES }                                              // 5 開花了
+      ],
+      TIPS: [[-12, -24], [-4, -28], [4, -27], [7, -19], [-3, -17]],   // 花苞／花的五個位置（冒出來的順序）
+      BIG_TIPS: [[-7, -42], [5, -46], [-1, -51], [9, -34], [-10, -31]],   // 窗邊那一大盆：分株搬過去之後開的五朵（相對它自己的盆底中心；P1 §4.1）
+      HEIGHT: [14, 22, 28, 30, 30, 30],                                // 每一階從盆底到最高那一格
+      // 頭上的水滴泡泡 16×19（P5：放大）；剛澆完的三顆水珠；澆水壺 13×9（朝右下倒）
+      DROP: ['....kkkkkkkk....', '..kkwwwwwwwwkk..', '.kwwwwwwwwwwwwk.', 'kwwwwwwbbwwwwwwk', 'kwwwwwwbbwwwwwwk', 'kwwwwwbbbbwwwwwk', 'kwwwwwbLbbwwwwwk', 'kwwwwbbLbbbwwwwk', 'kwwwwbLLbbbwwwwk',
+        'kwwwbbLbbbbbwwwk', 'kwwwbbbbbbbbwwwk', 'kwwwbbbbbbbbwwwk', 'kwwwwbbbbbbwwwwk', 'kwwwwwbbbbwwwwwk', '.kwwwwwwwwwwwwk.', '..kkwwwwwwwwkk..', '....kkkwwkkk....', '......kwwk......', '.......kk.......'],
+      DROP_W: 16, DROP_H: 19,
+      EM_PAL: { k: '#111111', w: '#fffbe9', b: '#2f8fd8', L: '#bfe6ff' },
+      CAN: ['...kkkkk.....', '..kcccccck...', 'kk.kCCcccdkk.', 'k.kkCccccdddk', 'k..kCcccddk.k', 'kk.kCccccdk..', '..kkCccccdk..', '...kcccccdk..', '...kkkkkkk...'],
+      CAN_PAL: { k: '#1c2a31', c: '#7fa3b5', C: '#c3dde8', d: '#4f7384' },
+      PAY: [264, 224]                                                  // 客人結帳站的位置：有人停在這裡，水滴泡泡讓到盆的右上
+    };
+  })();
+  function plantView(o, S) { var v = o.id === 'plant' && S && S.state ? S.state.plant : null; return v && typeof v === 'object' && Number.isInteger(v.st) ? v : null; }
+  function plantStage(v) { return PLANT.STAGES[Math.max(0, Math.min(5, v.st | 0))]; }
+  // 窗邊那一大盆現在開幾朵、什麼顏色：{ cols:'coh…'（五格）, n }｜null（還沒分株過、開關關著、算佔地用的空 state）
+  function plantWin(o, S) {
+    var v = o.id === 'plant-big' && S && S.state ? S.state.plant : null, cols = v && typeof v === 'object' ? String(v.win || '') : '';
+    if (!/^[coh]{5}$/.test(cols)) return null;
+    var n = v.winN == null ? 5 : Math.max(0, Math.min(5, v.winN | 0));
+    return { cols: cols, n: n };
+  }
+  // 原本的畫法（大盆、小盆兩張表）：沒有狀態時走這裡，一格不差
+  function plantPlain(P, o) {
+    var x = o.x, fy = o.y, big = o.size === 'big';
+    var pw = big ? 11 : 8, ph = big ? 9 : 7;
+    P.a(0.4, function () { P.ell(x, fy, pw * 0.7, 2, '#1b0e05'); });
+    P.r(x - pw / 2 | 0, fy - ph, pw, ph, '#b5653a'); P.r(x - pw / 2 | 0, fy - ph, pw, 2, '#d07f50'); P.r((x - pw / 2 | 0) + pw - 2, fy - ph + 2, 2, ph - 2, '#8e4b29');
+    var leaves = big ? [[-7, -40, 6, 4], [5, -43, 6, 5], [-1, -48, 5, 4], [-9, -30, 6, 4], [8, -32, 6, 4], [0, -36, 6, 5], [-5, -21, 5, 4], [6, -22, 5, 3], [1, -26, 5, 4], [-10, -46, 4, 3], [10, -42, 4, 3]]
+                     : [[-4, -14, 4, 3], [4, -15, 4, 3], [0, -19, 4, 3], [-1, -11, 4, 3]];
+    var stems = big ? [[0, -ph, -7, -38], [0, -ph, 5, -41], [0, -ph, -1, -46], [0, -ph, 8, -30], [0, -ph, -9, -28]] : [[0, -ph, -3, -13], [0, -ph, 3, -14], [0, -ph, 0, -18]];
+    stems.forEach(function (s) { P.line(x + s[0], fy + s[1], x + s[2], fy + s[3], '#2d5a2c'); });
+    leaves.forEach(function (l, i) {
+      P.ell(x + l[0], fy + l[1], l[2], l[3], '#2b6236');
+      P.ell(x + l[0] - 0.5, fy + l[1] - 0.5, l[2] - 1.2, l[3] - 1, i % 2 ? '#3f8a4a' : '#468f45');
+      P.r(x + l[0] - (l[2] / 2 | 0), fy + l[1] - 1, l[2] - 1, 1, '#63ad5e');
+      P.p(x + l[0], fy + l[1], '#2b6236');
+    });
+  }
+  function plantFlower(P, cx, cy, F) {
+    P.r(cx - 1, cy - 2, 3, 5, F.p); P.r(cx - 2, cy - 1, 5, 3, F.p);
+    P.p(cx, cy - 1, F.l); P.p(cx - 1, cy, F.l); P.p(cx + 1, cy, F.l); P.p(cx, cy + 1, F.l);
+    P.p(cx, cy, PLANT.CORE);
+    P.p(cx - 2, cy + 1, F.d); P.p(cx + 2, cy + 1, F.d); P.p(cx - 1, cy + 2, F.d); P.p(cx + 1, cy + 2, F.d);
+  }
+  function plantBud(P, cx, cy, F) { P.r(cx - 1, cy - 2, 3, 3, F.p); P.p(cx, cy - 3, F.p); P.p(cx - 1, cy - 2, F.l); P.p(cx, cy - 1, F.l); P.r(cx - 1, cy + 1, 3, 1, PLANT.GREEN.stem); P.p(cx, cy + 2, PLANT.GREEN.stem); }
+  // 有狀態的那一盆（店裡那一張、特寫小卡那一張都走這裡；ui.js 用 DipPropsO.plant.draw 換一個放大倍率畫）
+  function plantGrown(P, o, v) {
+    var x = o.x, fy = o.y, D = plantStage(v), G = PLANT.GREEN, pw = D.pot[0], ph = D.pot[1], x0 = x - pw / 2 | 0, bob = v.bob ? 1 : 0;
+    var stems = D.stems, leaves = D.leaves;
+    if (D.more && v.g >= 1) { stems = stems.concat(D.more.stems); leaves = leaves.concat(D.more.leaves); }
+    P.a(0.4, function () { P.ell(x, fy, pw * 0.7, 2, '#1b0e05'); });
+    P.r(x0, fy - ph, pw, ph, PLANT.POT.body); P.r(x0, fy - ph, pw, 2, PLANT.POT.rim); P.r(x0 + pw - 2, fy - ph + 2, 2, ph - 2, PLANT.POT.sh);
+    P.r(x0 + 1, fy - ph, pw - 2, 1, v.wet ? PLANT.SOIL.wet : PLANT.SOIL.dry);   // 土：乾的淺、濕的深
+    stems.forEach(function (s) { P.line(x + s[0], fy + s[1], x + s[2], fy + s[3] + bob, G.stem); });
+    leaves.forEach(function (l, i) {
+      var cy = fy + l[1] + bob;
+      P.ell(x + l[0], cy, l[2], l[3], G.dk);
+      P.ell(x + l[0] - 0.5, cy - 0.5, l[2] - 1.2, l[3] - 1, i % 2 ? G.a : G.b);
+      P.r(x + l[0] - (l[2] / 2 | 0), cy - 1, Math.max(1, l[2] - 1 | 0), 1, G.hi);
+      P.p(x + l[0], cy, G.dk);
+    });
+    // 花苞一位一顆、花一位一朵：第 3 階前 g 個位置是花苞；第 4 階前 g 個開成花、其餘花苞；第 5 階五朵全開。顏色照 buds 每一格
+    var st = v.st | 0, nb = st === 3 ? Math.min(5, v.g | 0) : st >= 4 ? 5 : 0, nf = st === 4 ? Math.min(5, v.g | 0) : st >= 5 ? 5 : 0, cols = String(v.buds || '');
+    for (var i = 0; i < nb; i++) {
+      var t = PLANT.TIPS[i], F = PLANT.FLOWER[cols.charAt(i)] || PLANT.FLOWER.c;
+      if (i < nf) plantFlower(P, x + t[0], fy + t[1] + bob, F); else plantBud(P, x + t[0], fy + t[1] + 1 + bob, F);
+    }
+    if (v.wet) { for (var j = 0, n = Math.min(3, leaves.length); j < n; j++) { var l2 = leaves[(j * 2 + 1) % leaves.length]; P.p(x + l2[0] + 1, fy + l2[1] - 1 + bob, PLANT.BEAD); } }   // 澆過：葉面兩三顆水珠
+  }
+  // 畫出來的外框（盆、莖、葉、花；不含地上的影子）：[x, y, w, h] 美術格——熱點那一塊（P5：不加邊）
+  function plantBox(o, v) {
+    var T = { ctx: null, k: 1, cx: 0, cy: 0, meas: [1e9, 1e9, -1e9, -1e9], cover: null, used: null, pool: [] }, M = Object.create(DS.OPainter(T));
+    M.a = function () {};
+    plantGrown(M, o, Object.assign({}, v, { bob: 0, wet: false }));
+    var m = T.meas, bx = Math.floor(m[0]), by = Math.floor(m[1]);
+    return [bx, by, Math.ceil(m[2]) - bx, Math.ceil(m[3]) - by];
+  }
+  // 頭上水滴泡泡的左上角（不含浮動）：平常在盆的正上方；有人停在結帳位置就讓到右上、貼著右牆（P5）
+  function plantDropAt(o, v, S) {
+    var W = (S && S.W) || 292, top = o.y - PLANT.HEIGHT[Math.max(0, Math.min(5, v.st | 0))], side = !!(S && typeof S.standing === 'function' && S.standing(PLANT.PAY[0], PLANT.PAY[1], 14, 8));
+    return [side ? Math.min(W - PLANT.DROP_W, o.x) : Math.min(W - PLANT.DROP_W, o.x - PLANT.DROP_W / 2), top - PLANT.DROP_H - 1, side];
+  }
+  // 打光之後才畫的那一層：水滴泡泡、剛澆完的三顆水珠、澆水壺與落下的水、亮點
+  function plantTop(P, o, v, S) {
+    var x = o.x, fy = o.y, h = PLANT.HEIGHT[Math.max(0, Math.min(5, v.st | 0))];
+    if (v.emote === 'drop') { var b = plantDropAt(o, v, S); P.rows(PLANT.DROP, b[0], b[1] - (v.float | 0), PLANT.EM_PAL, 1); }
+    if (v.emote === 'pips') {   // 剛澆完：三顆水珠＝還夠幾位
+      var n = v.pips == null ? 3 : v.pips, tot = Math.max(3, n), w = 5 * tot + 2, ey = fy - h - 11, ex = Math.min(((S && S.W) || 292) - w, x - (w >> 1));
+      P.r(ex, ey + 2, w, 7, '#111111'); P.r(ex + 1, ey + 3, w - 2, 5, '#fffbe9');
+      for (var i = 0; i < tot; i++) { var c = i < n ? '#2f8fd8' : '#cfc8b4'; P.r(ex + 2 + i * 5, ey + 4, 3, 3, c); if (i < n) P.p(ex + 2 + i * 5, ey + 4, '#bfe6ff'); }
+    }
+    if (v.can != null) {        // 澆水：壺在左上，三滴水依序往下掉
+      var cx = x - 16, cy = fy - h - 12, k = +v.can || 0;
+      P.rows(PLANT.CAN, cx, cy, PLANT.CAN_PAL, 1);
+      for (var j = 0; j < 3; j++) { var q = k * 3 - j * 0.6; if (q < 0 || q > 1.6) continue; P.r(x - 3 + j * 2, cy + 6 + Math.round(q * 6), 1, 2, '#8fd0ff'); }
+    }
+    if (v.spark) [[-6, -h + 2], [5, -h + 5], [-1, -h - 2], [8, -h + 10]].forEach(function (s) { P.p(x + s[0], fy + s[1], PLANT.SPARK); P.p(x + s[0] + 1, fy + s[1] - 1, PLANT.SPARK); });
+  }
   defO('plant', {
     foot: function (o) { var pw = o.size === 'big' ? 11 : 8; return [o.x - pw / 2 | 0, o.y - 4, pw, 4]; },
-    draw: function (P, o) {
-      var x = o.x, fy = o.y, big = o.size === 'big';
-      var pw = big ? 11 : 8, ph = big ? 9 : 7;
-      P.a(0.4, function () { P.ell(x, fy, pw * 0.7, 2, '#1b0e05'); });
-      P.r(x - pw / 2 | 0, fy - ph, pw, ph, '#b5653a'); P.r(x - pw / 2 | 0, fy - ph, pw, 2, '#d07f50'); P.r((x - pw / 2 | 0) + pw - 2, fy - ph + 2, 2, ph - 2, '#8e4b29');
-      var leaves = big ? [[-7, -40, 6, 4], [5, -43, 6, 5], [-1, -48, 5, 4], [-9, -30, 6, 4], [8, -32, 6, 4], [0, -36, 6, 5], [-5, -21, 5, 4], [6, -22, 5, 3], [1, -26, 5, 4], [-10, -46, 4, 3], [10, -42, 4, 3]]
-                       : [[-4, -14, 4, 3], [4, -15, 4, 3], [0, -19, 4, 3], [-1, -11, 4, 3]];
-      var stems = big ? [[0, -ph, -7, -38], [0, -ph, 5, -41], [0, -ph, -1, -46], [0, -ph, 8, -30], [0, -ph, -9, -28]] : [[0, -ph, -3, -13], [0, -ph, 3, -14], [0, -ph, 0, -18]];
-      stems.forEach(function (s) { P.line(x + s[0], fy + s[1], x + s[2], fy + s[3], '#2d5a2c'); });
-      leaves.forEach(function (l, i) {
-        P.ell(x + l[0], fy + l[1], l[2], l[3], '#2b6236');
-        P.ell(x + l[0] - 0.5, fy + l[1] - 0.5, l[2] - 1.2, l[3] - 1, i % 2 ? '#3f8a4a' : '#468f45');
-        P.r(x + l[0] - (l[2] / 2 | 0), fy + l[1] - 1, l[2] - 1, 1, '#63ad5e');
-        P.p(x + l[0], fy + l[1], '#2b6236');
-      });
+    draw: function (P, o, S) {
+      var v = plantView(o, S); if (v) { plantGrown(P, o, v); return; }
+      plantPlain(P, o);
+      var w = plantWin(o, S);   // 窗邊那一大盆：分株搬過去的五朵，照原來每一朵的顏色（最上面那一朵比葉子高一列：快取跟著 skey 重量外框）
+      if (w) for (var i = 0; i < w.n; i++) { var t = PLANT.BIG_TIPS[i]; plantFlower(P, o.x + t[0], o.y + t[1], PLANT.FLOWER[w.cols.charAt(i)] || PLANT.FLOWER.c); }
+    },
+    glow: function (P, o, S) { var v = plantView(o, S); if (v) plantTop(P, o, v, S); },
+    // 畫法的鍵、熱點的鍵（shop.js syncKeyed：變了才重畫那一張快取／重建這一盆的熱點）。沒有狀態＝定值
+    skey: function (o, S) { var v = plantView(o, S); if (v) return [v.st, v.g | 0, v.wet ? 1 : 0, v.buds || '', v.bob ? 1 : 0].join('|'); var w = plantWin(o, S); return w ? 'W' + w.cols + w.n : ''; },
+    hkey: function (o, S) { var v = plantView(o, S); return v && v.tap ? [v.st, v.g | 0, v.emote === 'drop' ? (plantDropAt(o, v, S)[2] ? 'R' : 'C') + (v.amp | 0) : '-', v.label || ''].join('|') : ''; },
+    // 熱點（P5、P10）：只有 tap（來客畫面）才有，兩塊小的＝盆與葉畫出來的外框、頭上水滴泡泡的框（含它上下浮的那幾格）；
+    //   slopLast＝容錯那一圈排最後（附近有櫃檯、客人就讓給他們）。沒有 tap＝照舊是「擋住後面、自己不能點」
+    hots: function (o, S) {
+      var v = plantView(o, S); if (!v || !v.tap) return [];
+      var out = [{ id: 'plant', main: true, rect: plantBox(o, v), label: v.label || '', noLabel: !v.label, action: 'plant', slopLast: true, noSparkle: true }];
+      if (v.emote === 'drop') { var b = plantDropAt(o, v, S), amp = v.amp | 0; out.push({ id: 'plant-drop', main: true, rect: [b[0], b[1] - amp, PLANT.DROP_W, PLANT.DROP_H + amp], label: v.label || '', noLabel: !v.label, action: 'plant', slopLast: true, noSparkle: true }); }
+      return out;
     }
   });
 
@@ -1766,6 +1898,37 @@
       if (kind === 'omen' && at != null && rt - at >= 0.21 && rt - at < 0.8) spark(P, x + 5, y + 7, 'ring', '#ff6a6a');
     }
   }
+  // ================================================================ v8 盲選：新進那箱上的牛皮紙小包（dev/v8/SPEC.md §3、§6-3；stage.js blindTick 每格填 S.state.blind）
+  // 道具 blindPack（shops/dip.json；站立層、每格畫，排在那一箱後面、站在箱前的人前面；block:false 不擋路；box 0 寬＝不擋熱點，點小包＝點那一箱）
+  //   o.x／o.top＝小包左上（14×12 格）；o.crate＝哪一箱（不叫 bin：layout 裡 o.bin 一律是箱子物件 {key,label,stand}，shop.test 照這個數箱子）。S.state.blind＝{ bin, rm（減少動態：不晃） }；沒有、或不是這一箱＝不畫（v8 關＝永遠沒有）
+  //   牛皮紙底、深褐外框、白棉繩十字＋蝴蝶結、左邊三條手寫墨線（年代、箱子、屬性三個詞的樣子）、右下一個小吊牌；每 1.3 秒輕輕晃一格
+  function kraftPack(P, x, y) {
+    P.a(0.45, function () { P.r(x + 1, y + 12, 14, 1, '#1b0e05'); P.r(x + 14, y + 2, 1, 10, '#1b0e05'); });
+    P.r(x + 1, y, 12, 12, '#1d1712'); P.r(x, y + 1, 14, 10, '#1d1712');
+    P.r(x + 1, y + 1, 12, 10, '#d2a466');
+    P.r(x + 1, y + 1, 12, 1, '#ecca93'); P.r(x + 1, y + 1, 1, 10, '#e2bc83');
+    P.r(x + 12, y + 2, 1, 9, '#a8793f'); P.r(x + 2, y + 10, 11, 1, '#a8793f');
+    P.p(x + 4, y + 6, '#bf8f53'); P.p(x + 11, y + 3, '#bf8f53'); P.p(x + 6, y + 9, '#bf8f53');
+    P.r(x + 2, y + 2, 4, 1, '#3a2414'); P.p(x + 6, y + 3, '#3a2414');
+    P.r(x + 2, y + 4, 5, 1, '#3a2414');
+    P.r(x + 2, y + 8, 3, 1, '#3a2414'); P.p(x + 5, y + 7, '#3a2414'); P.p(x + 6, y + 8, '#3a2414');
+    for (var j = 1; j <= 10; j++) P.p(x + 9, y + j, j % 2 ? '#f6efe0' : '#d6303c');      // 紅白棉繩（直）
+    for (var i = 1; i <= 12; i++) if (i !== 9) P.p(x + i, y + 6, i % 2 ? '#d6303c' : '#f6efe0');   // 紅白棉繩（橫）
+    P.p(x + 8, y + 5, '#d6303c'); P.p(x + 10, y + 5, '#d6303c'); P.p(x + 7, y + 4, '#f6efe0'); P.p(x + 11, y + 4, '#f6efe0'); P.p(x + 9, y + 6, '#a81f2a');   // 蝴蝶結
+    P.p(x + 10, y + 7, '#f6efe0'); P.r(x + 10, y + 8, 4, 3, '#1d1712'); P.r(x + 11, y + 8, 2, 2, '#f2c540'); P.p(x + 11, y + 8, '#fff3c4');   // 小吊牌
+  }
+  defO('blindPack', {
+    dyn: true,
+    foot: function (o) { return [o.x, o.y - 1, 1, 1]; },
+    box: function (o) { return [o.x, o.y, 0, 0]; },
+    draw: function (P, o, S) {
+      var B = S && S.state && S.state.blind; if (!B || (o.crate && B.bin && B.bin !== o.crate)) return;
+      var rt = S.rt || 0, up = !B.rm && Math.floor(rt / 0.65) % 2 === 1 ? 1 : 0, ty = o.top != null ? o.top : o.y - 12;
+      // v8.2 S2（NOTES-U5）：兩包（B.n 2）＝第二包在左後方、低一格，跟前面那包錯開晃（一眼看得出是兩包）
+      if (B.n > 1) kraftPack(P, o.x - 11, ty + 1 - (up ? 0 : !B.rm && Math.floor(rt / 0.65) % 4 === 0 ? 1 : 0));
+      kraftPack(P, o.x, ty - up);
+    }
+  });
   defO('duelfx', {
     layer: 'fx',
     draw: function (P, o, S) {
@@ -1820,5 +1983,6 @@
 
   window.DipPropsO = { ATTR: ATTR, disc7: disc7, flatDisc: flatDisc, spark: spark, note: noteGlyph, flag: flag, phones: phones, binGeo: binGeo, duelDeckGeo: duelDeckGeo, counterGeo: counterGeo,
     EMBLEM: EMBLEM, signEmblem: signEmblem, counterSign: counterSign, sleeveBack: sleeveBack,
-    MK_ICON: MK_ICON, GACHA_ROWS: GACHA_ROWS, isleDraw: isleDraw };   // GACHA_ROWS：I-3b 小物攤面板的轉蛋機   // 第 I 波 I-3a：市集新圖示（籤、飲料；stalls.js 攤位格、ui.js 來客條共用）、島台小道具
+    MK_ICON: MK_ICON, GACHA_ROWS: GACHA_ROWS, isleDraw: isleDraw,
+    plant: { draw: plantGrown, box: plantBox, win: plantWin, PLANT: PLANT } };   // v9 盆栽：特寫小卡用同一份畫法（ui.js plantCloseup）   // GACHA_ROWS：I-3b 小物攤面板的轉蛋機   // 第 I 波 I-3a：市集新圖示（籤、飲料；stalls.js 攤位格、ui.js 來客條共用）、島台小道具
 })();

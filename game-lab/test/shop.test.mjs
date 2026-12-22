@@ -573,7 +573,8 @@ section('櫃檯 logo（B15，SPEC-v4 §2.3.6）：畫在正面板中央、不蓋
 // 腳下範圍＝畫出來的那一塊（FIXLIST 1，DipShop.footprints；中島 10 箱一塊）
 section('D §3：沒有任何人的路線穿過家具的腳下範圍（任兩個 spot／bin.stand）', () => {
   const OP = DS.O34.PROPS, feet = CS.footprints(dip, OP);
-  const standing = dip.props.filter(o => { const sp = OP[o.type], ly = o.layer || (sp && sp.layer); return sp && !o.hidden && !['wall', 'bg', 'fx'].includes(ly); });
+  // block:false（刻意可以走過的，例：v8 盲選小包 blind-pack）不算：shop.js footprints 本來就跳過它，check-shops 也是這條
+  const standing = dip.props.filter(o => { const sp = OP[o.type], ly = o.layer || (sp && sp.layer); return sp && !o.hidden && o.block !== false && !['wall', 'bg', 'fx'].includes(ly); });
   const covered = standing.map(o => o.id || o.type + '#' + dip.props.indexOf(o)).filter(id => feet.filter(f => f[2].includes(id)).length === 1);
   eq(covered.length, standing.length, '每個站立道具都剛好在一塊腳下範圍裡（' + standing.length + ' 件）');
   for (const id of ['counter', 'deck', 'booth', 'crate-sale', 'crate-new', 'shelving', 'island', 'backbin-ir', 'backbin-ip', 'winbin']) ok(feet.some(f => f[0] === id), id + ' 算在家具裡');

@@ -15,7 +15,7 @@
 //   2. 每個看得到的封面符合它那一區的 rule、在那一區的 pool；counter.now 除外；
 //   3. bins.js 每一區：key／label／zh＝deck-lists _bins、pool 每張符合 rule、front＝店裡那一區看得到的封面（照道具順序）、front ⊂ pool、
 //      pool 夠大（每晚 4–6 張＋看得到的；feature 2–3 張＋看得到的）；店裡每個 bin.key 都有 bins.js 那一區、bins.js 每一區店裡都有；
-//   4. 各區 pool 兩兩不交集，也不跟牌組／禮物／特價箱／王牌／掉牌交集（deck-lists.json；content.js 是 v4 時也比 C.enemies／gifts／bargain／aces）；
+//   4. 各區 pool 兩兩不交集，也不跟牌組／特價箱／王牌／掉牌交集（deck-lists.json；content.js 是 v4 時也比 C.enemies／bargain／aces；禮物可以同時在箱子裡，2026-12-10）；
 //   5. 名牌：道具上畫的英文（中島 tabs[0]、木箱／矮櫃 label、牆架 plate）＝bins.js label；bin.label（點了掛的字）＝zh；dip.json 不准有 lean 鍵；
 //   6. 宇多田ヒカル《First Love》在店長推薦（picks）的卡池、不在搖滾（rock／indierock）（D §6 點名：不准出現在搖滾；v5 店面改版 POP 改 CITY POP 之後從 POP 移到 picks）。
 // rule（bake-cards.mjs 直接 import 這裡的 ruleMisses，同一份）：cat（契約的分類：地區 tw → tw，否則第一個曲風標籤對到十大類）、rarity（稀有度清單）、
@@ -178,17 +178,16 @@ export function runCovers(opts = {}) {
     if (!want.includes(r)) bad('bins.js ' + k + '：' + id + ' 稀有度 ' + RARITY_ZH[r] + '（' + k + ' 只放 ' + want.map(x => RARITY_ZH[x]).join('／') + '）');
   }
 
-  // ---- 4. 各區 pool 兩兩不交集，也不跟牌組／禮物／特價箱／王牌／掉牌交集
+  // ---- 4. 各區 pool 兩兩不交集，也不跟牌組／特價箱／王牌／掉牌交集（禮物可以同時在箱子裡：2026-12-10，engine drawLot 不上包包裡的）
   const owner = {};
   for (const [k, B] of Object.entries(bins)) for (const id of B.pool || []) { if (owner[id]) bad('兩區重複：' + id + ' 在 ' + owner[id] + ' 與 ' + k); else owner[id] = k; }
   const others = [];   // [{ id, from }]
   for (const [g, ids] of Object.entries(groups)) {
-    if (NOT_EXCLUSIVE.has(g) || g.startsWith('bin_')) continue;
+    if (NOT_EXCLUSIVE.has(g) || g.startsWith('bin_') || g.startsWith('gift_')) continue;   // 禮物可以同時在箱子裡（2026-12-10；bake-cards buildBins 同一條）
     ids.forEach(id => others.push({ id, from: 'deck-lists ' + g }));
   }
   if (content && /^lab-4/.test(String(content.version || ''))) {   // v4 content.js：實際上場的牌組
     for (const [eid, e] of Object.entries(content.enemies || {})) { (e.deck || []).forEach(id => others.push({ id, from: 'content.enemies.' + eid })); if (e.drop) others.push({ id: e.drop, from: 'content.enemies.' + eid + '.drop' }); }
-    for (const [t, arr] of Object.entries(content.gifts || {})) (arr || []).forEach(id => others.push({ id, from: 'content.gifts.' + t }));
     ((content.bargain && content.bargain.pool) || []).forEach(id => others.push({ id, from: 'content.bargain' }));
     Object.values(content.aces || {}).forEach(id => others.push({ id, from: 'content.aces' }));
   }

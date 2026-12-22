@@ -1,0 +1,7 @@
+{
+ "_doc": "local-covers.json：原圖抓回來放在 game-lab/covers/ 的封面（500 見方）。{cardId: {file, source}}；tools/bake-cards.mjs 三條路都套，蓋過 cover-overrides.json。只收一定會看到的那幾張：老闆送的、王牌、序章特價箱（coverartarchive 常常十幾秒才來，或整張空白）。",
+ "高柳昌行|eclipse-侵蝕": {"file": "takayanagi-eclipse.jpg", "source": "CAA release-group 63e7b676（ISKRA Records 原版）"},
+ "黃小楨|賞味期限": {"file": "huang-shangwei-qixian.jpg", "source": "CAA release-group b56d2717"},
+ "melt-banana|speak squeak creak": {"file": "melt-banana-speak-squeak-creak.jpg", "source": "CAA release 53e474c5（Nux Organization NUX-D9，1994-09 原版；cover-overrides.json 同一張）"},
+ "the velvet underground|squeeze": {"file": "velvet-underground-squeeze.jpg", "source": "CAA release 10e96514（Polydor 2383 180，1972 原版；cover-overrides.json 同一張）"}
+}

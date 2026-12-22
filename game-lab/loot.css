@@ -84,17 +84,35 @@
 .lb-toast.xp .ce{font:700 13px var(--mono);color:var(--o);}
 .lb-toast.xp .cv{font:700 14px/1 var(--zh);color:var(--ink);letter-spacing:.02em;white-space:nowrap;}
 
+/* ---------- v8.1 R7（dev/v8/build/NOTES-U3.md）：帶籤那張星數下面一行效果（＝唱片資訊同一句，字色照籤）；這一列有籤＝每張多一個撐開的空格，「收這張」對齊在底下；
+   蓋著時那一行先佔好位置（翻開時面板不跳）；翻開時籤 pop 一下（--tp＝這一下多久，loot.js 照速度給；減少動態不 pop） ---------- */
+.lt-c .lt-tx{margin-top:2px;font:700 10px/12px var(--zh);color:#a3171f;letter-spacing:0;word-break:normal;line-break:strict;overflow-wrap:anywhere;}
+.lt-c .lt-tx.mint{color:#0a7d70;}
+.lt-c .lt-tx.sign{color:#1c2b52;}
+.lt-c.down .lt-tx{visibility:hidden;}
+.lt-c .lt-sp{display:block;flex:1 0 0;min-height:0;}
+.lt-c.tagpop .v8t{-webkit-transform-origin:0 100%;transform-origin:0 100%;animation:ltTagPop var(--tp,.42s) cubic-bezier(.3,1.5,.6,1) both;}
+@keyframes ltTagPop{0%{transform:scale(1);}40%{transform:scale(1.55);box-shadow:0 0 0 1px rgba(17,17,17,.28),0 0 0 4px rgba(255,255,255,.85);}100%{transform:scale(1);}}
+
 @media (max-height:600px){
   .lt-row.n3{gap:6px 14px;padding:0 10px;}
   .lt-sheet .lt-row .lb-ct .ar{display:none;}
   .lt-sheet .lt-row .lb-ct .lb-pickb{min-height:40px;position:relative;}
   .lt-sheet .lt-row .lb-ct .lb-pickb::after{content:'';position:absolute;left:0;right:0;top:-3px;bottom:-3px;}   /* 看起來 40 高：點擊區撐到 46 */
   .lt-sheet .note{display:none;}
+  /* v8.1 R7：有籤那一列多一行效果，375×548 這種矮螢幕只剩十幾 px 就會把店收成對決那條：這一列收緊幾處間距（列上緣、星數上緣、那一行行高、鈕上緣），讓整間店留著 */
+  .lb-sheet.lt-sheet.v8fx{padding-top:6px;}
+  .lt-sheet.v8fx .foot{padding-top:6px;}
+  .lt-sheet .lt-row.v8fx{margin-top:4px;}
+  .lt-row.v8fx .lb-ct .stars{margin-top:1px;}
+  .lt-row.v8fx .lt-tx{margin-top:0;line-height:11px;}
+  .lt-sheet .lt-row.v8fx .lb-ct .lb-pickb{margin-top:3px;}
 }
 @media (prefers-reduced-motion: reduce){
   .lt-c .lt-face{transition:none;}
   .lt-c.up .lt-face,.lt-c.in,.lt-it.in,.lt-sheet.chest .lt-crate .box{animation:none;}
   .lt-c.pre,.lt-it.pre{transform:none;}
   .lt-c.spark .lt-face::before{display:none;}
+  .lt-c.tagpop .v8t{animation:none;}
   .lt-cap{transition:none;}
 }

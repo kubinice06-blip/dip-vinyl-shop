@@ -522,7 +522,7 @@ async function runSize(browser, w, h) {
       const n = (await st(page)).B.pl.bag.length, got = [];
       for (let i = 0; i < n + 2; i++) got.push(await next(page));
       const shelfHit = got.filter(id => own.indexOf(id) >= 0);
-      record(14, size, /背景音樂.*開/.test(r0.bgm || '') && /音樂音量.*中/.test(r0.vol || '') && /背景音樂放.*包包/.test(r0.src || '') && !!r0.note && !!r0.np &&
+      record(14, size, /背景音樂.*開/.test(r0.bgm || '') && /音樂音量.*中/.test(r0.vol || '') && /背景音樂放.*背包/.test(r0.src || '') && !!r0.note && !!r0.np &&
           /大/.test(v1.t) && v1.fx === 0.7 && v1.sv === 0.7 && /小/.test(v2.t) && v2.fx === 0.3 && /唱片櫃/.test(src2.t) && src2.sv === 'both' &&
           /關/.test(off.t) && !off.s.playing && off.s.ic && /\boff\b/.test(off.s.ic.cls) && !off.s.nowKey && /開/.test(on.t) && on.s.calls.length > nOn && on.s.playing && shelfHit.length === 1,
         `⏸「${r0.np}」／「${r0.bgm}」「${r0.vol}」「${r0.src}」＋「${r0.note}」；音量 → ${v1.t}（fx ${v1.fx}）→ ${v2.t}（fx ${v2.fx}）；${src2.t}；背景音樂關 → 停 ${!off.s.playing}、♪ 灰、櫃檯唱盤回預設 ${!off.s.nowKey}；再開 → 接著放 ${on.s.playing}；` +

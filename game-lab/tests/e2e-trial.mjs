@@ -9,7 +9,7 @@
 //
 // 每個尺寸：
 //   1  T1 新帳號看不到：(a) 沒存檔的新帳號標題沒有推門那列；(b) 老帳號（Lv12、最遠 34）沒開過試煉：沒有推門那列、第一行照舊「最遠：第 34 位」、樂歷頁解鎖區沒有試煉那行；
-//      推門 → 來客：run.tier 0、來客條沒有「第 k 階」小標、「再挑戰一趟」沒有階；(c) 旗標關樂歷頁沒有分頁（派樹不出）
+//      推門 → 來客：run.tier 0、來客條沒有「第 k 階」小標、「再挑戰一趟」沒有階；(c) 旗標關樂歷頁沒有「派樹」分頁（v9 天賦板子開著＝只有「天賦｜階梯與熟練度」）
 //   2  T2＋T6b 開階：從第 10 位開（中繼點）的一趟、第 0 階 → 跳到第 20 位（傳說藏家）真的打倒 → 一路到第 21 位 → 輸：save.trial.open 1、best[0] 21、runs[k] 沒有 tier；
 //      結算「走到」那行沒有「第 k 階・」；「再挑戰一趟」→ 過場卡「開了第 1 階：什麼都不露的提示多 5%。」＋「回店門口，在「試煉階級」往右選；樂歷 ×1.1。」→ 下一趟 run.tier 0（pick 不動）
 //   3  T3 推門那列（open 3、pick 0、best {0:34,1:25,2:22}；有一趟在打＋?apex=1＝最擠那組）：‹ 灰、› 亮 → 真點 › 三下＝第 3 階、› 灰、pick 3 存檔；‹ 一下＝第 2 階；
@@ -19,9 +19,9 @@
 //   4  T4＋T5 第 k 階那一趟（open 3、pick 2）：推門 → 來客條「第 1 輪」旁「第 2 階」、run.tier 2 → 開打：頂欄小字有「第 2 階」→ 輸到結算：「第 2 階・走到第 n 位」同一行、
 //      結算不捲、「再挑戰一趟・第 2 階」；runs[k].tier 2、best[2]＝max；樂歷 gain.mul 1.2、total＝round((基本＋破紀錄＋路線)×1.2)；明細「×1.2 第 2 階」
 //   5  T6a 中繼點從第 50 位開（open 1、pick 1）：走到第 60 位輸 → open 還是 1（沒打第 20 位那場）、best[1] 60
-//   6  派樹（?fac=1；經典熟練 Lv6＝5 派點）：樂歷頁分頁「天賦｜派樹」→ 派樹：「經典流的派樹」「派點 5」、九格（收藏三格鎖：之後開放／頂點卡正式上線後開、沒有＋－）、
+//   6  派樹（?fac=1；經典熟練 Lv6＝5 派點）：樂歷頁分頁「天賦｜階梯與熟練度｜派樹」（v9 天賦板子關著＝沒有中間那個）→ 派樹：「經典流的派樹」「派點 5」、九格（收藏三格鎖：之後開放／頂點卡正式上線後開、沒有＋－）、
 //      每格名字＝content、說明一律攤開（棒三審查）；挑著學「先點「a1 的名字」」＋灰；真點：a1＋ → 派點 4；挑著學＋ → 2；a3＋ → 0、a3＋灰；a1－ → 吐司「先退「挑著學」」、樹不變；a3－；
-//      全部重配 → 樹空、派點 5；再點 a1、挑著學 → 關頁、推門 → run.fac.tal {a1:1,a2:1}；每列 ≥44、＋－ 44×44；（沒 ?fac=1 的樂歷頁沒有分頁：#1c）
+//      全部重配 → 樹空、派點 5；再點 a1、挑著學 → 關頁、推門 → run.fac.tal {a1:1,a2:1}；每列 ≥44、＋－ 44×44；（沒 ?fac=1 的樂歷頁沒有派樹：#1c）
 //   7  挑著學的升級面板（?fac=1、樹 a2；content nth＝第 n 次本派格才出兩個）：學過 n−1 項、差一點升到第 n 次本派格那一級 → 打贏 → 面板 5 顆（3 屬性＋2 本派、[data-lv=fac] 兩顆、不同項）、不捲、每顆 ≥44
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
 import fs from 'fs';
@@ -167,13 +167,13 @@ async function runSize(browser, w, h) {
       const x = await TU(page);
       const b = await titleState(page);
       await C(page, () => window.__lab.openPage('career')); await sleep(600);
-      const pg = await C(page, () => ({ trl: !!document.querySelector('.lb-page .cx-trl'), tabs: !!document.querySelector('.lb-page .cx-tabs'), tree: !!document.querySelector('.lb-page .tr-page') }));
+      const pg = await C(page, () => ({ trl: !!document.querySelector('.lb-page .cx-trl'), tabs: [...document.querySelectorAll('.lb-page .cx-tabs [data-tab]')].map(b => b.getAttribute('data-tab')), want: window.DipLabEngine.talOn(window.DipLabContent) ? ['talent', 'ladder'] : [], tree: !!document.querySelector('.lb-page .tr-page') }));   // v9 天賦板子：分頁「天賦｜階梯與熟練度」；旗標關＝沒有「派樹」那一頁
       await jsClick(page, '.lb-page [data-a=close]'); await sleep(500);
       await jsClick(page, '[data-a=quiet]');
       const dn = await driveToNight(page);
       const r = await C(page, () => ({ tier: window.__lab.run.tier, hasTierKey: 'tier' in window.__lab.run, tag: !!document.querySelector('.lb-night .nh .tg.tier'), top: (document.querySelector('#top .tt') || {}).textContent || '' }));
       const st = await stored(page);
-      const ok = !a.row && !b.row && b.info.startsWith(fill(x.summary.best, { n: 34 })) && !/階/.test(b.info) && !pg.trl && !pg.tabs && !pg.tree &&
+      const ok = !a.row && !b.row && b.info.startsWith(fill(x.summary.best, { n: 34 })) && !/階/.test(b.info) && !pg.trl && J(pg.tabs) === J(pg.want) && !pg.tree &&
         dn.ok && r.tier === 0 && !r.tag && !/階/.test(r.top) && st.trial && st.trial.open === 0 && st.trial.pick === 0;
       record(1, size, ok && !errs(page).length, `新存檔 推門那列 ${a.row}；老帳號（open 0）推門那列 ${b.row} 第一行「${b.info}」；樂歷頁 ${J(pg)}；推門 → 來客 ${dn.ok} ${J(r)}；存檔 trial ${J(st.trial)}；${errTx(page)}`);
     } catch (e) { record(1, size, false, 'error ' + e.message); }
@@ -359,7 +359,8 @@ async function runSize(browser, w, h) {
       const tal = await C(page, () => window.__lab.run.fac && window.__lab.run.fac.tal);
       const nd = (t, id) => t.nodes.filter(n => n.id === id)[0];
       const pts = n => fill(x.F.treePoints, { n });
-      const okTabs = tabs.length === 2 && tabs[0].t.startsWith(x.career.tabTalent) && tabs[1].t.startsWith(x.F.treeTab) && tabs[0].on && tabs.every(b => b.h >= 44);
+      const lad = await C(page, () => window.DipLabEngine.talOn(window.DipLabContent) ? window.DipLabContent.v9.tal.ui.tabLadder : null), wantT = [x.career.tabTalent].concat(lad ? [lad] : [], [x.F.treeTab]);   // v9 天賦板子開著＝中間多「階梯與熟練度」
+      const okTabs = tabs.length === wantT.length && tabs.every((b, i) => b.t.startsWith(wantT[i])) && tabs[0].on && tabs.every(b => b.h >= 44);
       const ok0 = t0 && t0.ace === 'hall' && t0.head === fill(x.F.treeOf, { title: x.aceTitle.hall }) && t0.pts === pts(5) && t0.nodes.length === 9 &&
         ['c1', 'c2', 'c3'].every(id => nd(t0, id).buy === null && nd(t0, id).sell === null) && nd(t0, 'c1').st === x.F.treeSoon && nd(t0, 'c2').st === x.F.treeSoonApex &&
         nd(t0, 'a2').st.includes(fill(x.F.treeNeed, { name: nd(t0, 'a1').nm })) && nd(t0, 'a2').buy === false && nd(t0, 'a1').buy === true && nd(t0, 'a1').sell === false && nd(t0, 'a1').st === fill(x.F.treeCost, { n: 1 }) &&

@@ -226,7 +226,7 @@ async function runSize(browser, w, h) {
       const lab = await page.locator('.ec-drawer [data-a=buy]').innerText();
       await tapSel(page, '.ec-drawer [data-a=buy]'); await sleep(350);
       const r1 = await run(page), d1 = await dbg(page), toasts = await page.evaluate(() => window.H.toasts.slice());
-      const ok = r1.money === r0.money - price && r1.bag.length === r0.bag.length + 1 && r1.bag.includes(id) && !d1.ids.includes(id) && d1.ids.length === d0.ids.length - 1 && /進包包/.test(toasts.join()) && lab.replace(/\s/g, '') === ('買$' + pt.mt) && price === pt.want && price >= 800 && price <= 1200 && pt.ttl === 'HIP-HOP嘻哈 R&B' && pt.rar === pt.rz;
+      const ok = r1.money === r0.money - price && r1.bag.length === r0.bag.length + 1 && r1.bag.includes(id) && !d1.ids.includes(id) && d1.ids.length === d0.ids.length - 1 && /進背包/.test(toasts.join()) && lab.replace(/\s/g, '') === ('買$' + pt.mt) && price === pt.want && price >= 800 && price <= 1200 && pt.ttl === 'HIP-HOP嘻哈 R&B' && pt.rar === pt.rz;
       record(6, size, ok, `標題「${pt.ttl}」稀有度「${pt.rar}」（${pt.rz}＝$${pt.want}）；「${lab.replace(/\s+/g, ' ')}」：$${r0.money} → $${r1.money}（價 ${price}）；包包 ${r0.bag.length} → ${r1.bag.length}；抽屜 ${d0.ids.length} → ${d1.ids.length} 張；吐司「${toasts.slice(-1)[0]}」`);
       panels.push(['箱子（買完）', await measure(page)]);
     });
@@ -245,8 +245,8 @@ async function runSize(browser, w, h) {
         await tapSel(page, '.ec-drawer [data-a=buy]'); await sleep(350);
         const r1 = await run(page), d1 = await dbg(page), toasts = await page.evaluate(() => window.H.toasts.slice());
         const bag1 = (await page.locator('.ec-drawer .ec-bag').innerText()).trim();
-        out.push({ ok: r0.bag.length === n && lab === '買$' + mt && bag0 === '包包 ' + n + ' 張' && !d1.sub && r1.money === r0.money - price && r1.bag.length === n + 1 && r1.bag.includes(id) && !d1.ids.includes(id) &&
-            /進包包/.test(toasts.slice(-1)[0] || '') && bag1 === '包包 ' + (n + 1) + ' 張',
+        out.push({ ok: r0.bag.length === n && lab === '買$' + mt && bag0 === '背包 ' + (n + 1) + ' 張' && !d1.sub && r1.money === r0.money - price && r1.bag.length === n + 1 && r1.bag.includes(id) && !d1.ids.includes(id) &&
+            /進背包/.test(toasts.slice(-1)[0] || '') && bag1 === '背包 ' + (n + 2) + ' 張',   // 王牌也算一張（2026-12-22）
           s: `包包 ${r0.bag.length}：標題列「${bag0}」、鈕「${lab}」→ 先賣子面板 ${!!d1.sub}、$${r0.money} → $${r1.money}（價 ${price}）、包包 ${r1.bag.length}（「${bag1}」）、吐司「${toasts.slice(-1)[0]}」` });
         await page.evaluate(() => window.DipLabEcon.close()); await sleep(300);
       }
@@ -660,7 +660,7 @@ async function runIndex(browser, w, h) {
       await sleep(900);
       const l1 = await nightLine(page), scr = await page.evaluate(() => window.__lab.screen());
       const ok = mid.money === l0.run.money - price && mid.bag === l0.run.bag + 1 && !mid.ids.includes(id) && scr === 'night' &&
-        l1.money === '$' + mid.money.toLocaleString('en-US') && l1.bag === '包包' + mid.bag + '張' && l1.saved === mid.money;   // 包包條只寫張數（店主 11-16 包包不限張數）
+        l1.money === '$' + mid.money.toLocaleString('en-US') && l1.bag === '背包' + (mid.bag + 1) + '張' && l1.saved === mid.money;   // 包包條只寫張數（店主 11-16 包包不限張數）；2026-12-22 起王牌也算一張（店主「還有九張專輯 但下面總是只有八格」）
       record(23, size, ok, `買 ${id}（$${price}）：$${l0.run.money} → $${mid.money}、包包 ${l0.run.bag} → ${mid.bag}；點外面關 → ${scr}：錢那一格「${l0.money}」→「${l1.money}」、「${l0.bag}」→「${l1.bag}」、存檔 $${l1.saved}`);
     });
     await T(24, async () => {
@@ -876,7 +876,7 @@ async function runIndex(browser, w, h) {
       const cid = await page.evaluate(() => { const t = [...document.querySelectorAll('.lb-sheet.float.bag .lb-ct')][3]; return t && t.dataset.cid; });
       await page.evaluate(id => { const t = [...document.querySelectorAll('.lb-sheet.float.bag .lb-ct')].find(x => x.dataset.cid === id); const c = t && (t.querySelector('[data-info],.lb-cv,img,button') || t); if (c) c.click(); }, cid);
       const info = await infoOpen(page, 2500); if (info) await closeInfo(page);
-      const ok0 = l0.bag === '包包24張' && p0 && p0.h3 === '包包 24 張' && p0.money === '$3,000' && p0.n === 25 && p0.top >= 0 && p0.bottom <= p0.vh + 1 && p0.left >= -1 && p0.right <= p0.vw + 1 && p0.docW <= p0.vw &&
+      const ok0 = l0.bag === '背包25張' && p0 && p0.h3 === '背包 25 張' && p0.money === '$3,000' && p0.n === 25 && p0.top >= 0 && p0.bottom <= p0.vh + 1 && p0.left >= -1 && p0.right <= p0.vw + 1 && p0.docW <= p0.vw &&
         p0.note === U.bagNote && p0.gifts.length === GIFT_N && p0.gifts.every(g => g === U.giftTag) && p0.sells === 0 && info;
       await tapSel(page, '.lb-sheet.float.bag [data-a=close]'); await sleep(400);
       // 點老闆（第 1 位開打前＝小選單：聊聊／換一張王牌／賣給老闆）→ 賣給老闆
@@ -902,7 +902,7 @@ async function runIndex(browser, w, h) {
       const l1 = await nightLine(page);
       const mtv = pick.earn.toLocaleString('en-US');
       const okSell = !!ow && menu.join() === 'talk,swap,osell' && opened && at && pok && seen && mid.money === 3000 + pick.earn && mid.bag === 23 && mid.toasts.includes('《' + pick.album + '》賣掉，+$' + mtv) &&
-        l1.bag === '包包23張' && l1.money === '$' + (3000 + pick.earn).toLocaleString('en-US') && l1.saved === 3000 + pick.earn;
+        l1.bag === '背包24張' && l1.money === '$' + (3000 + pick.earn).toLocaleString('en-US') && l1.saved === 3000 + pick.earn;
       const errs = page._errors.slice();
       record(29, size, ok0 && okSell && !errs.length,
         `包包條「${l0.bag}」→ 面板「${p0.h3}」${p0.money}、${p0.n} 格（王牌＋24）、在畫面裡 ${p0.top >= 0 && p0.bottom <= p0.vh + 1}、橫向 ${p0.docW}/${p0.vw}、賣鈕 ${p0.sells} 個、說明「${p0.note}」、送的 ${p0.gifts.length} 張「${p0.gifts[0]}」、點封面＝唱片資訊 ${info}；` +
@@ -960,8 +960,11 @@ async function runIndex(browser, w, h) {
       // (a) 包包 9 張：不提示
       await seedNight(page, 3000, 9, SEEN); await enter(); await sleep(1800);
       const a = { ts: await toastsNow(), seen: await page.evaluate(() => !!window.__lab.save.seen.counterSell) };
+      // v8.3（dev/v8/build/MAIN.md 第四輪 T4、T7；NOTES-U8）：這一趟有 v8 快照＝一位一則排程開著：流派那則（有期限）排在櫃檯提示前面、講過的那則存進存檔（同一位再進來不講另一則）。
+      //   (b)(c) 量的是櫃檯提示本身：先把排在它前面的流派那則記成看過（同 NOTES-U6 裁定 11）；兩則撞在一起那條改在 (g) 量。沒有快照＝照舊（(b) 同一次不疊、(c) 再進來輪到它）
+      const s3 = await page.evaluate(() => { const r = window.__lab.run, E = window.DipLabEngine; return !!r && ['tag', 'blind', 'ask', 'doc', 'loot'].some(k => E.v8On && E.v8On(r, k)); });
       // (b) 包包 12 張、兩位客人之間：老闆頭上「！」＋櫃檯描框＋吐司；記在存檔。存檔帶著舊版的 seen.bagSell＝true（舊提示出過／點開過包包）照樣要出（審查 A-2）
-      await seedNight(page, 3000, 12, Object.assign({ bagSell: true }, SEEN)); await enter();
+      await seedNight(page, 3000, 12, Object.assign({ bagSell: true }, SEEN, s3 ? { unlockHint: true } : {})); await enter();
       const b = await page.evaluate(hint => new Promise(done => { const t0 = performance.now(); const iv = setInterval(() => {
         const ts = [...document.querySelectorAll('.lb-toast')].map(t => t.textContent);
         if (ts.includes(hint) || performance.now() - t0 > 5000) { clearInterval(iv); done({ ts, at: Math.round(performance.now() - t0) }); } }, 30); }), U.hint);
@@ -992,6 +995,21 @@ async function runIndex(browser, w, h) {
       await page.evaluate(() => window.DipLabEcon.close()); await sleep(300);
       await enter(); await sleep(1800);
       const d = { seen: dSeen, ts: await toastsNow() };
+      // (g) v8.3（s3）：櫃檯提示跟流派那則同一位都成立（包包 12 張、第 1 位開打前、兩則都沒看過；盲選、委託那兩則記成看過）→ 這一位只講流派那則（T4：它有期限、排前面），
+      //   櫃檯提示不出、不記看過；同一份存檔再進來同一位＝兩則都不出（T7）；下一位（第 2 位）＝輪到櫃檯提示（不會被永遠擋掉）
+      let g = null;
+      if (s3) {
+        await seedNight(page, 3000, 12, { night: true, aceSwap: true, v8blind: true, v8ask: true }); await enter();
+        const g1lock = await page.waitForFunction(l => [...document.querySelectorAll('.lb-toast')].some(t => t.textContent.startsWith(l)), U.lock, { timeout: 6000 }).then(() => true, () => false);
+        await sleep(1200);
+        const g1 = { lock: g1lock, ts: await toastsNow(), nud: (await spied()).some(x => x[0] === 'hl' && /counter/.test(x[1])), sv: await page.evaluate(() => ({ lock: !!window.__lab.save.seen.unlockHint, sell: !!window.__lab.save.seen.counterSell })) };
+        await enter(); await sleep(2500);
+        const g2 = { ts: await toastsNow(), sv: await page.evaluate(() => ({ lock: !!window.__lab.save.seen.unlockHint, sell: !!window.__lab.save.seen.counterSell })) };
+        await page.evaluate(() => window.__lab.jump(2)); await waitScreen(page, 'night', 15000);
+        const g3hint = await page.waitForFunction(h => [...document.querySelectorAll('.lb-toast')].some(t => t.textContent === h), U.hint, { timeout: 6000 }).then(() => true, () => false);
+        const g3 = { hint: g3hint, sv: await page.evaluate(() => ({ pos: window.__lab.run.pos, sell: !!window.__lab.save.seen.counterSell })) };
+        g = { g1, g2, g3, ok: g1.lock && g1.sv.lock && !g1.ts.includes(U.hint) && !g1.nud && !g1.sv.sell && !g2.ts.some(t => t === U.hint || t.startsWith(U.lock)) && !g2.sv.sell && g3.hint && g3.sv.pos === 2 && g3.sv.sell };
+      }
       // (f) 第 1 位開打前、換王牌的提示還沒出過：那一次只出換王牌的（不疊），包包的不出、也不記看過
       //   解鎖制（店主 11-16）：有別派可換才出換王牌的提示＝存檔先放好殿堂那張
       await seedNight(page, 3000, 12, { night: true }, ['hall']); await enter(); await sleep(1800);
@@ -1012,14 +1030,16 @@ async function runIndex(browser, w, h) {
       const eAway = on && await page.evaluate(() => { const t = document.getElementById('tut'); return !(t && /\bon\b/.test(t.className)) && !!window.__lab.save.seen.night; });
       const errs = page._errors.slice();
       const okA = !a.ts.includes(U.hint) && !a.seen;
-      const okB = b.nud && b.at >= 300 && (b.ts.includes(U.hint) || b2.ts.includes(U.hint)) && b2.seen && b2.stored && /櫃檯/.test(U.hint) && /賣給老闆/.test(U.hint) && bTab === 'sell' && !b2.lock && !b2.lockSeen;
-      const okC = !c.ts.includes(U.hint) && !c.nud && c.lock && c.lockSeen;
+      const okB = b.nud && b.at >= 300 && (b.ts.includes(U.hint) || b2.ts.includes(U.hint)) && b2.seen && b2.stored && /櫃檯/.test(U.hint) && /賣給老闆/.test(U.hint) && bTab === 'sell' && !b2.lock && (s3 || !b2.lockSeen);
+      const okC = !c.ts.includes(U.hint) && !c.nud && (s3 || (c.lock && c.lockSeen));
+      const okG = !s3 || (!!g && g.ok);
       const okD = d.seen && !d.ts.includes(U.hint);
       const okF = f.ace && !f.seen && !f.ts.includes(U.hint);
-      const okE = on && U.intro.length === 4 && lines.length === 4 && lines.every((t, k) => t === U.intro[k]) && /對戰台/.test(lines[0]) && /櫃檯/.test(lines[3]) && /半價/.test(lines[3]) && cover.every(x => x === false) && eAway;
-      record(31, size, okA && okB && okC && okD && okE && okF && !errs.length,
+      const okE = on && U.intro.length === 4 && lines.length === 4 && lines.every((t, k) => t === U.intro[k]) && /唱盤台/.test(lines[0]) && /櫃檯/.test(lines[3]) && /半價/.test(lines[3]) && cover.every(x => x === false) && eAway;
+      record(31, size, okA && okB && okC && okD && okE && okF && okG && !errs.length,
         `包包 9 張：不提示 ${okA}；包包 12 張（舊存檔 seen.bagSell）：${b.at} ms 老闆「！」＋櫃檯描框 ${b.nud}、吐司「${U.hint}」${b.ts.includes(U.hint) || b2.ts.includes(U.hint)}、存檔記下 ${b2.stored}、點櫃檯開 ${bTab}；` +
-        `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換王牌的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 4 句「${lines[3] || ''}」、蓋到對戰台 ${JSON.stringify(cover)}、點別處整則收掉＋看過 ${eAway} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
+        (s3 ? `流派還鎖著那則（v8.3 一位一則）：同一位只講它、櫃檯提示不出 ${g && JSON.stringify(g.g1)}、再進來同一位兩則都不出 ${g && JSON.stringify(g.g2)}、下一位輪到櫃檯提示 ${g && JSON.stringify(g.g3)}（${okG}）；`
+          : `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；`) + `再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換王牌的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 4 句「${lines[3] || ''}」、蓋到對戰台 ${JSON.stringify(cover)}、點別處整則收掉＋看過 ${eAway} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
     });
     return true;
   } finally {

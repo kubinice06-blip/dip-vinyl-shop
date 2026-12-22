@@ -20,6 +20,14 @@ export const URL0 = process.env.LAB_URL || ((process.env.LAB_BASE ? process.env.
 export const SIZES = (process.env.LAB_SIZES || '390x664,375x548,430x932,360x640').split(',').filter(Boolean).map(s => s.split('x').map(Number));
 export const SEED = '20261106';
 export const Q = (extra = '&fast=1', seed = SEED) => `${URL0}?debug=1&seed=${seed}${extra}`;
+// v9（dev/v9/SPEC.md；對決線引擎這一棒 dev/v9/build/NOTES-DUEL.md）：規則先上、畫面是下一棒。既有的 e2e 都是照現在的畫面寫的，所以開新局先預設不帶 v9（跟 seedRun 對 v7 的做法一樣）：
+//   (1) 走畫面開的新局（ui.js 開新的一趟時讀網址的 ?v9）：newPage 開的頁面，網址沒寫 v9= 的，在頁面自己的程式跑之前補上 &v9=<預設>（只動 game-lab/index.html）。
+//       預設＝環境變數 LAB_V9（沒設＝'0'＝這一趟沒有 v9 快照＝現在的規則與畫面）。要帶 v9 的測項三選一：網址自己寫 &v9=1（照 content）／&v9=all／&v9=duel.raise,…；
+//       newPage 的 opts.v9（同樣的值；'1'＝不補＝照 content）；整支測試 LAB_V9=1。
+//   (2) seedRun 直接叫 E.newRun（不經過網址）：o.v9 沒給＝false；'1'／true＝照 content；'all'；清單。
+//   畫面那一棒做完之後把這個預設翻過來（LAB_V9 預設改 '1'，或把補網址那段拿掉）。
+export const V9_DEFAULT = process.env.LAB_V9 == null ? '0' : String(process.env.LAB_V9);
+const V9_KEEP = v => ['', '1', 'on', 'true'].includes(String(v).trim().toLowerCase());   // 這幾個值＝照 content＝不補網址
 export const ALLOWED_LS = new Set(['dipGameLab_v1', 'dipGameLab_v1.bringKey', 'dipGameLab_v1.daily', 'dipGameLab_v1.bak6', 'dipGameLab_v1.bak7', 'dipGameLab_v1.bak8', 'dip:autoplay', 'dip:autoplay-consent', 'dipAutoplayHintSeen', 'dip:autoplay-hint']);
 export const results = [];
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -44,6 +52,13 @@ async function serveFromDisk(ctx) {
 export async function newPage(browser, w, h, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: opts.dpr || 1, hasTouch: true, isMobile: true });
   if (process.env.LAB_ROOT) await serveFromDisk(ctx);
+  const v9q = opts.v9 != null ? String(opts.v9) : V9_DEFAULT;                 // v9：見檔頭 V9_DEFAULT
+  if (!V9_KEEP(v9q)) await ctx.addInitScript(v => {
+    try {
+      if (/\/game-lab\/(index\.html)?$/.test(location.pathname) && !/[?&]v9=/.test(location.search))
+        history.replaceState(history.state, '', location.pathname + (location.search ? location.search + '&' : '?') + 'v9=' + v + location.hash);
+    } catch (_) {}
+  }, encodeURIComponent(v9q).replace(/%2C/gi, ','));
   const page = await ctx.newPage();
   page._errors = []; page._requests = []; page._clicks = 0; page._loadFail = [];
   // 像素店把遠端封面縮進 canvas 要 CORS；偶爾某張圖的回應沒帶 ACAO，店裡改畫色塊。這種瀏覽器自己印的 CORS 訊息不算程式錯誤。
@@ -151,7 +166,9 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
       s: window.__lab && window.__lab.screen(), sheet: (document.querySelector('#panel > .lb-sheet') || {}).className || '',
       arming: !!document.querySelector('#panel > .lb-sheet.arming, .lb-dq .menu.arming'),
       menu: document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt').length, choice: !!document.querySelector('.lb-dq .nx.on.choice'),
+      next: !/[?&]fast=1/.test(location.search) && !!document.querySelector('.lb-dq .nx.on:not(.choice)'),   // 12-10 店主試玩回饋六：不加速＝對白不自己走，▼ 亮了要點（?fast=1 照舊自己走，不點）
       ec: !!document.querySelector('.ec-drawer [data-a=tog]'), run: !!(window.__lab && window.__lab.run),
+      tiReady: !!document.querySelector('.lb-sheet.tutintro .say .nx.on'),   // 唱盤前：▼ 亮了（v9 回饋六：有箭頭的句子，牌撞完才亮）
       picked: !!(window.__lab && window.__lab.run && window.__lab.run.shop && window.__lab.run.shop.bargainPicked)
     }));
     if (st.s === 'duel') return true;
@@ -160,9 +177,9 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
     if (o.until === 'bargainDone' && st.picked) return true;
     if (st.arming) { await sleep(100); continue; }
     if (st.ec || /bargain/.test(st.sheet)) { await sleep(300); if (await answerBargain(page)) { page._clicks += 4; bargainCounted = true; } await sleep(300); continue; }
-    // 唱盤前（教學那條路）：老闆攤開三張講相剋，點一下一句（每句 280 ms 內的點不算）
+    // 唱盤前（教學那條路）：老闆攤開三張講相剋，點一下一句（每句 280 ms 內的點不算）。v9 回饋六：T3–T6 牌會撞，▼ 亮了才點（動畫中的點只會把動畫做完、不換句）
     if (o.until === 'tutintro' && /tutintro/.test(st.sheet)) return true;
-    if (/tutintro/.test(st.sheet)) { await sleep(320); await jsClick(page, '.lb-sheet.tutintro .say'); await sleep(120); continue; }
+    if (/tutintro/.test(st.sheet)) { if (!st.tiReady) { await sleep(80); continue; } await sleep(320); await jsClick(page, '.lb-sheet.tutintro .say'); await sleep(120); continue; }
     if (/guess/.test(st.sheet)) {
       await sleep(300);
       if (o.onGuess) { const f = o.onGuess; o.onGuess = null; await f(); }
@@ -181,16 +198,27 @@ export async function prologueToDuel(page, mode = 'direct', tier = null, o = {})
       await jsClick(page, `.lb-dq .lb-dqopt[data-i="${pick}"]`); page._clicks++; await sleep(250); continue;
     }
     if (st.choice && st.s === 'scene') { await jsClick(page, '.lb-dq'); page._clicks++; await sleep(150); continue; }
+    if (st.next && st.s === 'scene') { await jsClick(page, '.lb-dq'); await sleep(120); continue; }
     await sleep(80);
   }
   return false;
 }
 // 頁面裡直接做一份 v5 存檔（engine.newRun；非序章的 run 先挑好特價箱，不然來客一進去就先開特價區），重新整理後從標題「繼續試煉」
 //   o.idx：第 1 輪的第幾位（0 起；pos＝idx＋1）；o.pos：直接跳到第 pos 位（engine.jumpTo：那一輪的面孔、商店補貨）；o.hp／maxHp／atk／def／level：帶著走的數字
+//   o.v7（dev/v7；engine v7Parse）：沒給＝'0'＝這一趟沒有 v7 快照＝舊規則、舊畫面。這裡直接叫 E.newRun、不經過畫面的 createRun，網址的 ?v7=0 管不到它；
+//     既有的 e2e 都是照舊規則寫的（上場五張從第 16 位、沒有休息、舊的對決畫面…），所以預設種舊規則的一趟，v7 的一趟要明說：
+//     '1'／true＝照 content C.v7；'all'；'a1,b2'＝只開列出的。v7 的畫面在 tests/e2e-v7.mjs 測。
+//   o.v9（dev/v9；engine v9Parse）：沒給＝'0'＝這一趟沒有 v9 快照＝現在的規則與畫面（同 o.v7 的理由；檔頭 V9_DEFAULT）。'1'／true＝照 content C.v9；'all'；'duel.raise,duel.may'＝只開列出的。
+//     對決線的舉牌要 v7 的 a1＋a2：要種「會舉牌」的一趟，o.v7 也要開（'1'）。
+//   o.runNo（預設 1）、o.aceId（指定帶哪一張王牌，例：調暗燈光那張）：v7 的測項用
 export async function seedRun(page, o = {}) {
   await page.evaluate(o => {
     const E = window.DipLabEngine, C = window.DipLabContent;
-    const r = E.newRun(C, { seedKey: o.seedKey || '20261106', runNo: 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] });
+    const nro = { seedKey: o.seedKey || '20261106', runNo: o.runNo || 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] };
+    nro.v7 = o.v7 == null || o.v7 === '0' || o.v7 === 0 ? false : (o.v7 === '1' || o.v7 === 1 ? true : o.v7);
+    nro.v9 = o.v9 == null || o.v9 === '0' || o.v9 === 0 ? false : (o.v9 === '1' || o.v9 === 1 ? true : o.v9);
+    const r = E.newRun(C, nro);
+    if (o.aceId) r.aceId = o.aceId;
     r.tut = o.tut == null ? false : o.tut;
     if (o.bargain !== false) { const ch = E.bargainPolicy(r, C); if (ch) E.choose(r, C, ch); }
     if (o.pos != null) E.jumpTo(r, C, o.pos);
@@ -199,7 +227,9 @@ export async function seedRun(page, o = {}) {
     if (o.money != null) r.money = o.money;
     // autoNext（11-17 揭曉後停住等點）：種好的存檔照舊自動換手（舊測項照現行時序）；o.autoNext === false＝照真玩家預設停住
     // v6 第 3 段（content C.assist.on）：種好的存檔＝老玩家，挑王牌那段（老闆那句＋挑王牌面板，save.seen.apexPick）也看過了（跟 night 一樣）；要測它的傳 seen: { apexPick: false }
-    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
+    // v8.1 R2（dev/v8/build/NOTES-U3.md）：唱片籤第一次的小提示（tip_v8tag）也算看過——它改成戰利品列帶籤那張翻開就出、真的等點（它還在時收不走那張），
+    //   種好的存檔每一趟第一次戰利品都有一張帶籤；要測它的傳 seen: { tip_v8tag: false }（e2e-v8 U4／U6／U15／U16）。新帳號那幾條（e2e-prologue、e2e-v8 U14）照真的走
+    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: o.tutorialDone !== false, prologueDone: !o.prologue,
       lastAce: o.ace || 'pearl', lastBargain: null };
     [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#1', seen: false }; });
@@ -239,6 +269,34 @@ export async function advanceUntil(page, fn, arg, ms = 30000) {
     await sleep(150);
   }
   return false;
+}
+// 打完的大章停住等點（12-10 店主試玩回饋六；duel.js stampHold）：章出來、停住了（.kost.on.wait）就點盤面一下；險勝章後老闆補一句＝再停一次、再點一下。
+//   沒停住（自動換手開著、?fast=1、自動打）＝不用點，回 0。回傳點了幾下
+export async function passStamp(page, ms = 6000) {
+  let n = 0;
+  for (let k = 0; k < 3; k++) {
+    const on = await page.waitForFunction(() => !!document.querySelector('.dl .kost.on.wait'), null, { timeout: k ? 900 : ms }).then(() => true, () => false);
+    if (!on) break;
+    await sleep(650);                                   // 停住後 500 ms 內的點不算（HOLD_GUARD）
+    const p = await hitPoint(page, '.dl .dl-e .nmrow');
+    if (p) await page.touchscreen.tap(p.x, p.y); else await page.keyboard.press('Enter');
+    n++;
+    await sleep(250);
+  }
+  return n;
+}
+// 舞台上等玩家點的泡泡（12-10 回饋六；真人玩才有 .ds-say.wait，?fast=1 與自動遊玩照舊計時收）：等它出來、過了防誤觸的 600 ms、點它一下。
+// 回傳有沒有點到（沒出來＝false，不算錯：fast 的那幾條路本來就沒有）
+export async function tapSay(page, sel = '.ds-say.wait', ms = 6000) {
+  const on = await page.waitForFunction(s => !!document.querySelector(s), sel, { timeout: ms }).then(() => true, () => false);
+  if (!on) return false;
+  await sleep(700);
+  const p = await page.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, cls: e.className, tx: e.textContent.slice(0, 20), w: r.width, h: r.height, top: (document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) || {}).className }; }, sel);
+  if (!p) return false;
+  if (process.env.LAB_DEBUG_SAY) console.log('  tapSay', JSON.stringify(p));
+  await page.touchscreen.tap(p.x, p.y);
+  await sleep(200);
+  return true;
 }
 // 引擎直接結算 n 手（v4 策略的簽名是 (duel, R, mem, content)）
 export async function resolveHands(page, n, policy = 'thoughtful') {
@@ -285,8 +343,10 @@ export async function tapHot(page, pred) {
 }
 
 // ---- 教學（v4 六手 18 步）：照 DipLabTut 的步驟真點；回傳 {hands:[clash], log:[點錯的紀錄], learned}
+//   最後一步：舊教法 a3（第 6 手丟 7 星王牌；?v9=0、?apex=0）；v10 輔助牌 x6（第 6 手先播王牌、照樣出一張：x1 點王牌、x2 按大封面，跟點唱片那幾步走同一條路）
+// v9 回饋六：結算時講的步驟（k3／c3／h3／h4／b3）牌會撞，撞完（debug().bump 變 false）▼ 才亮；撞到一半的點只會把動畫做完、不換步，所以等它演完再回去
 export async function waitStep(page, id, ms = 15000) {
-  await page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && (t.mode === 'say' || t.mode === 'do'); }, id, { timeout: ms });
+  await page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && (t.mode === 'say' || t.mode === 'do') && !t.bump; }, id, { timeout: ms });
   await sleep(430);
 }
 export async function walkTutorial(page, w, h, variant = 'plain') {
@@ -297,7 +357,7 @@ export async function walkTutorial(page, w, h, variant = 'plain') {
   let hands = null;
   for (const s of steps) {
     await waitStep(page, s.id, s.hand >= 5 ? 20000 : 15000);
-    if (s.id === 'a3') hands = await page.evaluate(() => window.DipLabDuel.debug().hands.map(x => { const c = x.evs.find(e => e.t === 'clash'); return { n: c.n, kind: c.kind, toE: c.toE, toP: c.toP, blocked: c.blocked, pStar: c.pStar, ace: !!c.ace, pCard: c.pCard.id }; }));
+    if (s.id === 'a3' || s.id === 'x6') hands = await page.evaluate(() => window.DipLabDuel.debug().hands.map(x => { const c = x.evs.find(e => e.t === 'clash'); return { n: c.n, kind: c.kind, toE: c.toE, toP: c.toP, blocked: c.blocked, pStar: c.pStar, ace: !!c.ace, pCard: c.pCard.id }; }));
     if (s.atRes) {      // 結算時講的步驟：浮框要看得到（盤面 hold 住時不能停在進場動畫的開頭）
       const cv = await page.evaluate(() => { const c = document.querySelector('.dl [data-tut="result"]'); if (!c) return null; const b = c.getBoundingClientRect(), cs = getComputedStyle(c); return { w: Math.round(b.width), h: Math.round(b.height), op: +cs.opacity, l2: (c.querySelector('.l2') || {}).textContent || '' }; });
       callouts.push(Object.assign({ step: s.id }, cv));
@@ -334,7 +394,9 @@ export async function walkTutorial(page, w, h, variant = 'plain') {
       const n0 = (await dbg()).d.n;
       const wrongSel = await page.evaluate(pt => {
         const tgt = window.DipLabDuel.el(pt); if (!tgt) return null;
-        const c = [...document.querySelectorAll('.dl .pop .ab')].find(x => x !== tgt);
+        // 新牌桌（v9b）：打開那張右欄的「或改出」小鈕（只換屬性、不出牌；在遮罩上）；舊牌桌：打開那張的別色屬性鈕
+        const A = window.DipLabDuel.api && window.DipLabDuel.api();
+        const c = A && A.v9b ? document.querySelector('.dl [data-tut^="v9-alt-"]') : [...document.querySelectorAll('.dl .pop .ab')].find(x => x !== tgt);
         return c ? '.dl [data-tut="' + c.dataset.tut + '"]' : null;
       }, s.point);
       if (wrongSel) {
@@ -389,6 +451,26 @@ export async function lootReady(page, ms = 10000) {
     const L = window.DipLabLoot && window.DipLabLoot.state(); return !!L && L.open && L.flipped.every(Boolean) && !L.busy;
   }, null, { timeout: ms }).then(() => true, () => false);
 }
+// v8.1 R2（dev/v8/build/NOTES-U3.md）：戰利品列唱片籤第一次的小提示（tip_v8tag）＝真的等點：出現後 1.2 秒內的點擊不算、它還在時點不到底下的東西。
+//   照真人：出來了看一下（停 1.4 秒）再點泡泡收掉；ms 內沒出＝馬上回 false
+export async function tipAway(page, ms = 1200) {
+  const on = () => page.evaluate(() => { const T = window.DipLabTut; return !!(T && T.softOn && T.softOn('tip_v8tag')); }).catch(() => false);
+  // 這一列沒有帶籤的、或已經看過＝不會出（不白等）
+  const may = await page.evaluate(() => { const L = window.__lab, r = L && L.run, p = r && r.pending; return !!(p && p.tags && Object.keys(p.tags).length && !(L.save.seen || {}).tip_v8tag); }).catch(() => false);
+  if (!may) return false;
+  const t0 = Date.now();
+  while (!(await on())) { if (Date.now() - t0 > ms) return false; await sleep(100); }
+  let b = null;
+  for (let g = 0; g < 30 && !b; g++) {
+    b = await page.evaluate(() => { const t = document.getElementById('tut'), e = t && t.classList.contains('on') && t.querySelector('.tut-bub'); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; });
+    if (!b) await sleep(100);
+  }
+  await sleep(1400);
+  if (b) await page.touchscreen.tap(b.x, b.y);
+  await page.waitForFunction(() => { const T = window.DipLabTut; return !(T && T.softOn && T.softOn('tip_v8tag')); }, null, { timeout: 3000 }).catch(() => {});
+  await sleep(150);
+  return true;
+}
 // 過一張戰利品列／寶箱（打完一位之後呼叫）：等面板 → （戰利品列）等三張翻完、（寶箱）等木箱掀開三張翻完 → 真點
 //   o.take：true＝收第一張（或 o.cardId 那張）；o.relic：true＝改拿第一件配件；都沒給＝「不收（+$400）」
 //   o.until：'night'（預設：升級面板照點第一顆，直到來客／結算；藏家後的攤位不管，交給 clearStall）｜'choice'（點完就回）
@@ -405,6 +487,7 @@ export async function passLoot(page, o = {}) {
       // 翻完才點（收這張翻開才能按；不收一開始就能按，這裡照真玩家等翻完）
       await page.waitForFunction(() => { const L = window.DipLabLoot.state(); return !!L && L.open && L.flipped.every(Boolean) && !L.busy; }, null, { timeout: 10000 }).catch(() => {});
       await sleep(120);
+      await tipAway(page);
     } else await sleep(400);
     const sel = o.take ? (o.cardId ? `.lb-sheet.reward [data-pick="${o.cardId.replace(/"/g, '\\"')}"]` : '.lb-sheet.reward [data-pick]')
       : o.relic ? '.lb-sheet.reward [data-r]' : '.lb-sheet.reward [data-a=skip]';

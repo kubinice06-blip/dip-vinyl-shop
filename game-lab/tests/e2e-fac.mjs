@@ -56,8 +56,8 @@ const SPEC = {
   title: { hall: '經典流', pearl: '冷門流', heresy: '異端流' }, icon: { hall: '比', pearl: '借', heresy: '拆' },
   newbie: { pearl: '新手推薦', hall: '前期較難' },
   notes: { full: '正面對決：扣整張 {n}', tieCost: '平手算你輸 {n}', borrow: '借他的份量：扣他 {n}', underdog: '以小搏大：扣他 {n}', cCost: '被剋：多扣 {n}',
-    crit: '拆穿！多扣 {n}', crit2: '爆擊！多扣 {n}', heal: '回 {n} 聲望', loseCost: '比星輸：多扣 {n}', leech: '吸血：回 {n} 聲望', thorn: '反傷：他也扣 {n}' },
-  badge: '流派試做', badgeBoth: '流派＋頂點卡試做', pickTag: '本派', pickNote: '不加屬性', pickFirst: '這一級可以學一招本派的。',
+    crit: '拆穿！多扣 {n}', crit2: '爆音！多扣 {n}', heal: '回 {n} 聲望', loseCost: '比星輸：多扣 {n}', leech: '餘韻：回 {n} 聲望', thorn: '回授：他也扣 {n}' },
+  badge: '流派試做', badgeBoth: '流派＋頂點唱片試做', pickTag: '本派', pickNote: '不加屬性', pickFirst: '這一級可以學一招本派的。',
   swapTheirStar: '這手抓到他唬你，多扣 2。'
 };
 // 畫面字（content）
@@ -468,7 +468,7 @@ async function runSize(browser, w, h) {
           if (!(x.cl.heal > 0) || !x.cl.notes.some(n => n && n.kind === 'leech' && n.text === t) || !x.dom.ns.some(s => s.replace(/・$/, '') === t)) w4.push(`吸血那手 ${J({ heal: x.cl.heal, notes: x.cl.notes, ns: x.dom.ns })}（要「${t}」）`);
           if (x.after.pHp - x.before.pHp !== x.cl.heal) w4.push(`聲望 ${x.before.pHp}→${x.after.pHp}（回 ${x.cl.heal}）`);
         }
-        if (after && (after.cl.notes.some(n => n && n.kind === 'leech') || after.dom.ns.some(s => s.indexOf('吸血') >= 0))) w4.push(`回滿之後還有吸血字 ${J(after.dom.ns)}`);
+        if (after && (after.cl.notes.some(n => n && n.kind === 'leech') || after.dom.ns.some(s => s.indexOf('餘韻') >= 0))) w4.push(`回滿之後還有吸血字 ${J(after.dom.ns)}`);
         const last = seq[seq.length - 1];
         if (!last || !last.facN || last.facN.leech > 2) w4.push(`facN ${J(last && last.facN)}`);
         if (!last || !last.left || last.left.leech !== 0) w4.push(`view.fac.left ${J(last && last.left)}`);
@@ -496,7 +496,7 @@ async function runSize(browser, w, h) {
         cs.slice(0, 3).forEach((x, k) => {
           const th = !!(x.cl.fac && x.cl.fac.thorn), dE = x.before.eHp - x.after.eHp;
           if (k < 2 && (!th || dE !== 2 || !x.dom.ns.some(s => s.replace(/・$/, '') === thornT))) w4b.push(`第 ${k + 1} 次被剋：反傷 ${th}、他 −${dE}、小字 ${J(x.dom.ns)}`);
-          if (k === 2 && (th || dE !== 0 || x.dom.ns.some(s => s.indexOf('反傷') >= 0))) w4b.push(`第 3 次被剋：反傷 ${th}、他 −${dE}、小字 ${J(x.dom.ns)}`);
+          if (k === 2 && (th || dE !== 0 || x.dom.ns.some(s => s.indexOf('回授') >= 0))) w4b.push(`第 3 次被剋：反傷 ${th}、他 −${dE}、小字 ${J(x.dom.ns)}`);
           if (!x.cl.fac || !x.cl.fac.cCost || !x.dom.ns.some(s => s.replace(/・$/, '') === cCostT)) w4b.push(`第 ${k + 1} 次被剋沒有「${cCostT}」${J(x.dom.ns)}`);
         });
         if (cs[0] && cs[0].dom.f1 !== X.pearl.first) w4b.push(`冷門第一次那句「${cs[0].dom.f1}」`);
@@ -673,7 +673,7 @@ async function runSize(browser, w, h) {
       const S = await stored(page);
       const w7 = [];
       if (t0.flag || t0.plate) w7.push(`沒旗標的標題 ${J(t0)}`);
-      if (!me || me.indexOf(fill(X.ui.mine, { list: '反傷' })) < 0) w7.push(`我的狀態 ${J(me)}`);
+      if (!me || me.indexOf(fill(X.ui.mine, { list: '回授' })) < 0) w7.push(`我的狀態 ${J(me)}`);
       if (!fought || !d0 || d0.fac !== 'pearl' || d0.thorn !== 2 || d0.chip !== SPEC.icon.pearl) w7.push(`對決 ${J(d0)}`);
       const k0 = r && r.cl && r.cl.fac ? (r.cl.fac.borrow ? 'borrow' : r.cl.fac.underdog ? 'underdog' : null) : null;
       if (!k0) w7.push(`剋他那手沒有借／以小搏大 ${J(r && r.cl)}`);

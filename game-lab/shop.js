@@ -25,6 +25,8 @@
  *   活店（SPEC-H §5、§11.3，斜俯視才有）：
  *     shop.addHot({ id, follow, rel, action, label, pri, noSparkle, minY, noLabel }) / removeHot(id)：執行期加跟著人走的熱點（不進 layout.hotspots）；
  *       minY＝那個人的腳底 y < minY 時 gone；noLabel＝點到、滑過、reveal 都不浮名牌；hotspots()／hotPoints()／pick()／tap() 照樣看得到
+ *     shop.say(id, text, { wait:true, onTap, onClose })：等點的泡泡（.ds-say.wait；12-10 店主試玩回饋六）——不計時，玩家點一下才收（點泡泡＝收、點別處＝收而且照樣點到底下）；
+ *       onTap(el)＝被玩家點掉；onClose(el)＝這個泡泡不見了（被點掉、被下一句換掉、say(id, null)）。
  *     shop.say(id, text, { chat:true, who, more, quote, src, ms, onTap, onClose })：聊天泡泡（.ds-say.chat）。第一行小字＝who；
  *       只有 more（還有下一句，右下角 ▼）的泡泡吃點擊（點＝onTap；Enter／空白鍵在它有焦點時也是），其他 pointer-events:none（點下去落到底下的封面）；
  *       舞台寬 ≤400 CSS px 時 max-width 150（quote 220），否則 260；quote＝字外加「」、下緣一行 src；夾在舞台框內；
@@ -274,6 +276,37 @@
   function hook(name, fn) { HOOKS[name] = fn; }
 
   // ===================================================================== 掛載（格子版：地下室、台北地圖；本店 dip 走下面的斜俯視版）
+  // 等點的泡泡（12-10 店主試玩回饋六「不要自動跳對話」）：say(id, text, { wait:true })＝不計時（ms 不看），停到玩家點一下才收。
+  //   點泡泡本身＝收掉（那一下不算點舞台）；點別的地方＝也收掉、那一下照樣點到底下的東西（不擋操作；跟來客畫面的老闆提示同一套，店主 11-30）。
+  //   泡泡出現後 WAIT_GUARD 內的點不算（叫出這一句的那一下、手指已經在半路上的那一下不會把它收掉）。▼ 用 ::before 畫，不進 textContent。
+  //   drop()＝把這個泡泡拿掉（各版面自己的 dropMarks；被下一句換掉、say(id, null) 也會走 off 把監聽拿掉）。o.onTap(el)＝被玩家點掉的那一刻
+  var WAIT_GUARD = 600;
+  function waitBubble(m, o, drop) {
+    var el = m.el, t0 = now(), gone = false;
+    el.classList.add('wait'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+    var doc = el.ownerDocument || document;
+    var off = function () { doc.removeEventListener('pointerdown', away, true); doc.removeEventListener('click', away, true); };
+    var close = function () {
+      if (gone) return; gone = true; off(); drop();
+      if (typeof o.onTap === 'function') { try { o.onTap(el); } catch (e) { console.error(e); } }
+    };
+    function away(ev) {
+      if (gone) return off();
+      if (!el.isConnected) { gone = true; return off(); }
+      if (now() - t0 < WAIT_GUARD || (ev && ev.target && el.contains(ev.target))) return;
+      close();
+    }
+    var fire = function (ev) {
+      if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+      if (now() - t0 < WAIT_GUARD) return;
+      close();
+    };
+    el.addEventListener('click', fire);
+    el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') fire(ev); });
+    el.addEventListener('pointerdown', function (ev) { if (ev.stopPropagation) ev.stopPropagation(); });   // 外殼看不到這一下（點泡泡＝收掉，不是點舞台）
+    setTimeout(function () { if (!gone && el.isConnected) { doc.addEventListener('pointerdown', away, true); doc.addEventListener('click', away, true); } }, 0);
+    m.offWait = function () { gone = true; off(); };
+  }
   function mount(host, layout, opts) {
     return (layout && layout.projection === 'oblique34') ? mountOblique(host, layout, opts) : mountGrid(host, layout, opts);
   }
@@ -732,7 +765,7 @@
     // ---------------- DOM 疊層（文字一律 DOM：中文在 5 px 字裡不可能好看）
     var marks = [];   // { el, place(), until?, kind, id? }
     function addMark(m) { marks.push(m); overlay.appendChild(m.el); m.place(); return m; }
-    function dropMarks(f) { marks = marks.filter(function (m) { if (f(m)) { m.el.remove(); return false; } return true; }); }
+    function dropMarks(f) { marks = marks.filter(function (m) { if (f(m)) { m.el.remove(); if (m.offWait) m.offWait(); if (m.onDrop) { try { m.onDrop(m.el); } catch (e) { console.error(e); } } return false; } return true; }); }
     function layoutOverlay() { marks.forEach(function (m) { try { m.place(); } catch (_) {} }); }
     function sideShift(el, px) {
       var w = el.offsetWidth, ow = overlay.clientWidth || vw * scale, left = px - w / 2;
@@ -872,7 +905,9 @@
         if (!text) return null;
         var m = bubbleFor(id, text, o);
         var ms = o.ms == null ? 2600 : o.ms;
-        if (ms) setTimeout(function () { dropMarks(function (x) { return x === m; }); }, ms / spd());
+        if (typeof o.onClose === 'function') m.onDrop = o.onClose;
+        if (o.wait) waitBubble(m, o, function () { dropMarks(function (x) { return x === m; }); });   // 12-10 回饋六：等點、不計時
+        else if (ms) setTimeout(function () { dropMarks(function (x) { return x === m; }); }, ms / spd());
         return m.el;
       },
       tag: function (id, text, side, lr) {
@@ -1455,10 +1490,29 @@
     S = S || {};
     if (!S.L) S = Object.assign({ L: L, layout: L, W: L.size && L.size[0], H: L.size && L.size[1], state: {}, t: 0, rt: 0, frame: 0, card: function () { return null; } }, S);
     var KS = L.spriteScale || 3, out = [];
-    (L.props || []).forEach(function (o, idx) {
+    (L.props || []).forEach(function (o, idx) { propHots(o, idx, PROPS, S, out); });
+    (L.hotspots || []).forEach(function (h0, i) {
+      var c = Object.assign({ order: 1000 + i }, h0); c.rect = (h0.rect || [0, 0, 1, 1]).slice(); c.shape = [c.rect.slice()]; c.depth = -1;
+      if (c.follow) {
+        var a = typeof S.actor === 'function' ? S.actor(c.follow) : null;
+        if (!a) {   // 純函式用：layout.actors 一開始站的位置
+          var la = (L.actors || []).filter(function (x) { return x.id === c.follow; })[0], sp0 = la && L.spots && L.spots[la.at];
+          a = sp0 ? { x: sp0[0], y: sp0[1], outside: !!sp0[2] } : null;
+        }
+        followHot(c, a, KS);
+      }
+      out.push(c);
+    });
+    out.forEach(function (h, i) { h.idx = i; hotInit(h); });
+    return out;
+  }
+  function hotInit(h) { if (h.enabled == null) h.enabled = !h.occluder; h.cx = h.rect[0] + h.rect[2] / 2; h.cy = h.rect[1] + h.rect[3] / 2; return h; }
+  // 一個道具的熱點（主熱點、箱子、道具自己的子熱點；都沒有的站立道具＝遮擋物）接到 out 後面
+  //   道具自己給的熱點帶 main＝不是子熱點（v9 盆栽：整盆＝一個可以點的東西，這時候不另外列遮擋物）
+  function propHots(o, idx, PROPS, S, out) {
       var sp = PROPS[o.type]; if (!sp || o.hidden) return;
       var ly = propLayerO(o, PROPS); if (ly === 'fx') return;
-      var depth = depthOf(o, PROPS), mains = [];
+      var depth = depthOf(o, PROPS), mains = [], ownMain = false;
       if (o.hot) {
         var hr = (o.hot.rect || propVisBox(o, PROPS, S)).map(Math.round);
         mains.push({ id: o.id || (o.type + idx), rect: hr, shape: [hr.slice()], depth: depth, label: o.hot.label, action: o.hot.action, prop: o, order: idx, pri: o.hot.pri || 0, noSparkle: !!o.hot.noSparkle, labelAt: o.hot.labelAt });
@@ -1472,27 +1526,14 @@
       if (sp.hots) (sp.hots(o, S) || []).forEach(function (h) {
         h.prop = o; h.order = idx; h.rect = h.rect.map(Math.round); h.shape = [h.rect.slice()];
         h.sub = !h.main; h.depth = depth + (h.sub ? 0.01 : 0); if (h.sub && parent) h.parent = parent;
+        if (h.main) ownMain = true;
         out.push(h);
       });
-      if (!mains.length && ly !== 'wall' && ly !== 'bg') {
+      if (!mains.length && !ownMain && ly !== 'wall' && ly !== 'bg') {
         var ob = propVisBox(o, PROPS, S);
-        out.push({ id: '~' + (o.id || (o.type + idx)), occluder: true, rect: ob, shape: [ob.slice()], depth: depth, prop: o, order: idx, enabled: false });
+        // 0 寬／0 高的框擋不到任何一格：不列（v8 盲選小包 box 刻意 0 寬＝點小包就是點那一箱，不當遮擋物）
+        if (ob[2] > 0 && ob[3] > 0) out.push({ id: '~' + (o.id || (o.type + idx)), occluder: true, rect: ob, shape: [ob.slice()], depth: depth, prop: o, order: idx, enabled: false });
       }
-    });
-    (L.hotspots || []).forEach(function (h0, i) {
-      var c = Object.assign({ order: 1000 + i }, h0); c.rect = (h0.rect || [0, 0, 1, 1]).slice(); c.shape = [c.rect.slice()]; c.depth = -1;
-      if (c.follow) {
-        var a = typeof S.actor === 'function' ? S.actor(c.follow) : null;
-        if (!a) {   // 純函式用：layout.actors 一開始站的位置
-          var la = (L.actors || []).filter(function (x) { return x.id === c.follow; })[0], sp0 = la && L.spots && L.spots[la.at];
-          a = sp0 ? { x: sp0[0], y: sp0[1], outside: !!sp0[2] } : null;
-        }
-        followHot(c, a, KS);
-      }
-      out.push(c);
-    });
-    out.forEach(function (h, i) { h.idx = i; if (h.enabled == null) h.enabled = !h.occluder; h.cx = h.rect[0] + h.rect[2] / 2; h.cy = h.rect[1] + h.rect[3] / 2; });
-    return out;
   }
   function hotRank(h) { return h.occluder ? 0 : h.sub ? 2 : 1; }
   // a 比 b 更前面（被點到）？深度大 → 子熱點 > 主熱點 > 遮擋物 → pri 大 → 面積小 → 順序後
@@ -1526,13 +1567,15 @@
     }
     if (o.raw) return null;
     var r = o.r != null ? o.r : 6; if (!(r > 0)) return null;
-    var best = null, bd = r * r;
+    // h.slopLast（v9 盆栽）：容錯那一圈排最後——半徑內有別的熱點就讓給別人；只有它才輪到它（直接點中不受影響）
+    var best = null, bd = r * r, last = null, ld = r * r;
     hots.forEach(function (h) {
       if (h.gone || h.occluder || !h.shape || !en(h)) return;
       var d = Infinity; h.shape.forEach(function (q) { d = Math.min(d, rectDist2(q, x, y)); });
+      if (h.slopLast) { if (d <= ld && (!last || d < ld || hotBefore(h, last))) { ld = d; last = h; } return; }
       if (d <= bd && (!best || d < bd || hotBefore(h, best))) { bd = d; best = h; }
     });
-    return best;
+    return best || last;
   }
   // 可見區（不在任何更前面的形狀裡）：在 clip=[x,y,w,h] 內，最上面就是 h 的格子。回 { box:[x0,y0,w,h], m:Uint8Array, n }
   // withSubs：子熱點蓋住的那幾格也算（描框用：後牆矮櫃的框圍住整個櫃子，不在每張封面周圍挖洞）
@@ -1630,6 +1673,8 @@
       L: L, layout: L, W: W, H: H, state: state, card: cardOf,
       get t() { return state.t; }, get rt() { return state.rt; }, get frame() { return state.frame; },
       outsideCount: function () { var n = 0; for (var id in actors) { var a = actors[id]; if (!a.hidden && a.outside && hasLook(a)) n++; } return n; },
+      // v9 盆栽：有沒有人停在 (x,y) 附近（±rx、±ry 美術格；走過去的不算）——水滴泡泡要不要讓到右上
+      standing: function (x, y, rx, ry) { for (var id in actors) { var a = actors[id]; if (!a.hidden && !a.outside && !a.moving && hasLook(a) && Math.abs(a.x - x) <= rx && Math.abs(a.y - y) <= ry) return true; } return false; },
       drawOutside: function (P2, rect) {
         var list = Object.keys(actors).map(function (id) { return actors[id]; }).filter(function (a) { return !a.hidden && a.outside && hasLook(a); });
         if (!list.length) return;
@@ -1857,6 +1902,54 @@
       dynHots.forEach(function (h0) { hitList.push(makeDyn(h0)); });
       hitList.forEach(function (h, i) { h.idx = i; });
       hots = hitList.filter(function (h) { return !h.occluder; });
+      keyedProps.forEach(function (o, i) { hkeys[i] = keyOf(o, 'hkey'); });
+    }
+    // ---------------- v9 盆栽：會跟著狀態換樣子的靜態道具（道具有 skey(o,S)＝畫法的鍵、hkey(o,S)＝熱點的鍵；沒有狀態時兩個都是定值＝什麼都不會發生）
+    //   skey 變了 → 那一張快取重量外框、重畫（長大會變寬變高）；hkey 變了 → 只重建那一個道具的熱點（別人的熱點物件不換，按到一半的不會斷）
+    var keyedProps = (L.props || []).filter(function (o) { var sp = OP[o.type]; return !!(sp && (sp.skey || sp.hkey)); }), hkeys = [];
+    function keyOf(o, f) { var sp = OP[o.type]; if (!sp || !sp[f] || o.hidden) return null; try { return sp[f](o, S); } catch (e) { console.error(e); return null; } }
+    function rebuildPropHots(o) {
+      var idx = (L.props || []).indexOf(o); if (idx < 0) return;
+      var fresh = [], at = -1, keep = [];
+      propHots(o, idx, OP, Object.assign(Object.create(S), { actor: actorView }), fresh);
+      fresh.forEach(hotInit);
+      hitList.forEach(function (h) { if (h.prop === o && !h.dyn) { if (at < 0) at = keep.length; } else keep.push(h); });
+      if (at < 0) { at = keep.length; for (var i = 0; i < keep.length; i++) if (!keep[i].prop || keep[i].dyn || keep[i].order > idx) { at = i; break; } }
+      hitList = keep.slice(0, at).concat(fresh, keep.slice(at));
+      hitList.forEach(function (h, i) { h.idx = i; });
+      hots = hitList.filter(function (h) { return !h.occluder; });
+      function remap(h) { if (!h || h.prop !== o || h.dyn) return h; for (var j = 0; j < fresh.length; j++) if (fresh[j].id === h.id && !fresh[j].occluder) return fresh[j]; return null; }
+      if (down && down.h) down.h = remap(down.h);
+      if (state.press && state.press.h) { var ph = remap(state.press.h); if (ph) state.press.h = ph; else state.press = null; }
+      if (state.hover) state.hover = remap(state.hover);
+      if (state.flash && state.flash.h) { var fh = remap(state.flash.h); if (fh) state.flash.h = fh; else state.flash = null; }
+      // 修正 M5（審查：點水滴澆水，水滴那一塊熱點拿掉了，「盆栽」名牌還浮在原本水滴的位置 1.1 秒）：這個道具的名牌跟著換到新的那一顆
+      //   （同一個 id 的；那一顆沒了就掛到這個道具剩下的第一顆）。剩下的時間、種類（點了才出的、滑鼠移上去的、說明全亮的）照舊；一顆都沒有就收掉
+      var moved = [];
+      dropMarks(function (m) { if (m.kind !== 'label' || !m.h || m.h.prop !== o || m.h.dyn) return false; moved.push(m); return true; });
+      moved.forEach(function (m) {
+        var nh = remap(m.h) || fresh.filter(function (f) { return !f.occluder; })[0], left = m.until ? (m.until - state.rt) * 1000 : 0;
+        if (!nh || nh.noLabel || (m.until && left <= 0)) return;
+        var nm = labelFor(nh, (m.el.className || '').replace(/\bds-label\b/, '').trim(), left);
+        ['tapLbl', 'hover', 'revealLbl', 'spotLbl'].forEach(function (k) { if (m[k]) nm[k] = m[k]; });
+      });
+    }
+    function syncKeyedItem(it) {
+      var sp = OP[it.p.type]; if (!sp || !sp.skey) return;
+      var sk = keyOf(it.p, 'skey'); if (sk === it.skey) return;
+      it.skey = sk;
+      var old = it.en, en = makeEntry(it.p), j = old ? cache.entries.indexOf(old) : -1;
+      if (old) cache.bytes -= old.cv.width * old.cv.height * 4;
+      if (en) cache.bytes += en.cv.width * en.cv.height * 4;
+      if (j >= 0) { if (en) cache.entries[j] = en; else cache.entries.splice(j, 1); } else if (en) cache.entries.push(en);
+      it.en = en || undefined;
+    }
+    function syncKeyed() {
+      if (!keyedProps.length) return;
+      if (cache && cache.k === k) { cache.stand.forEach(syncKeyedItem); cache.wall.forEach(syncKeyedItem); }
+      // 修正 M6（審查：按著水滴還沒放開，結帳的客人剛好站定／起步，水滴左右換位、熱點重建，放開的那一點不在新框裡＝這一下不算）：
+      //   手指正按在這個道具的熱點上＝熱點先不換（畫的照換），放開之後下一格再換。最多等 1.5 秒（滑鼠拖出畫布外放開、收不到放開的那一下時不會一直卡著）
+      for (var i = 0; i < keyedProps.length; i++) { var o = keyedProps[i], hk = keyOf(o, 'hkey'); if (hk !== hkeys[i]) { if (down && down.h && down.h.prop === o && !down.h.dyn && now() - down.t < 1500) continue; hkeys[i] = hk; rebuildPropHots(o); } }
     }
     function dropDyn(id) {
       dynHots = dynHots.filter(function (h0) { return h0.id !== id; });
@@ -1870,7 +1963,7 @@
       hots.forEach(function (h) { if (h.follow) followHot(h, actorView(h.follow), KS); });
     }
     function enabled(h) { return !h.occluder && !h.disabled && !h.gone && (!allowFn || allowFn(h)); }
-    function syncHots() { syncFollow(); hitList.forEach(function (h) { h.enabled = enabled(h); }); }
+    function syncHots() { syncKeyed(); syncFollow(); hitList.forEach(function (h) { h.enabled = enabled(h); }); }
     function slopR() { return Math.max(L.fat || 6, Math.ceil(22 / (scale || 1))); }
     function hitTest(x, y) { syncHots(); return hitPick(hitList, x, y, { r: slopR() }); }
     // 這個熱點在目前鏡頭裡看得到的那一塊（不在任何更前面的形狀裡）
@@ -1892,6 +1985,16 @@
       withTarget(c, en.x, en.y, function () { T.used = en.used; if (en.bg) en.bg.forEach(drawProp); else drawProp(en.p); });
       en.dirty = false;
     }
+    // 一個靜態道具的快取：先量它畫出來的外框（四邊各留 1 格），開一張剛好的畫布畫上去；什麼都沒畫＝null
+    function makeEntry(o) {
+      T.meas = [1e9, 1e9, -1e9, -1e9]; drawProp(o); var m = T.meas; T.meas = null;
+      if (!(m[2] > m[0])) return null;
+      var bx = Math.floor(m[0]) - 1, by = Math.floor(m[1]) - 1, ew = Math.ceil(m[2]) - bx + 1, eh = Math.ceil(m[3]) - by + 1;
+      var en = { p: o, x: bx, y: by, cv: document.createElement('canvas'), used: {} };
+      en.cv.width = Math.max(1, Math.ceil(ew * k) + 1); en.cv.height = Math.max(1, Math.ceil(eh * k) + 1);
+      paintEntry(en);
+      return en;
+    }
     function buildCache() {
       var t0 = now(), Wd = W, Hd = H;
       cache = { k: k, entries: [], wall: [], stand: [], bytes: 0 };
@@ -1904,13 +2007,9 @@
         var ly = layerOf(o); if (ly === 'bg' || ly === 'fx') return;
         var item = { p: o, y: o.y != null ? o.y : 0 };
         if (!isDyn(o)) {
-          T.meas = [1e9, 1e9, -1e9, -1e9]; drawProp(o); var m = T.meas; T.meas = null;
-          if (m[2] > m[0]) {
-            var bx = Math.floor(m[0]) - 1, by = Math.floor(m[1]) - 1, bw = Math.ceil(m[2]) - bx + 1, bh = Math.ceil(m[3]) - by + 1;
-            var en = { p: o, x: bx, y: by, cv: document.createElement('canvas'), used: {} };
-            en.cv.width = Math.max(1, Math.ceil(bw * k) + 1); en.cv.height = Math.max(1, Math.ceil(bh * k) + 1);
-            paintEntry(en); cache.entries.push(en); cache.bytes += en.cv.width * en.cv.height * 4; item.en = en;
-          }
+          var en = makeEntry(o);
+          if (en) { cache.entries.push(en); cache.bytes += en.cv.width * en.cv.height * 4; item.en = en; }
+          if (OP[o.type].skey) item.skey = keyOf(o, 'skey');   // v9 盆栽：這一張是照哪個狀態畫的（syncKeyed）
         }
         (ly === 'wall' ? cache.wall : cache.stand).push(item);
       });
@@ -1957,6 +2056,7 @@
       if (destroyed) return;
       T.k = k; T.meas = null;
       if (!cache || cache.k !== k) buildCache(); else refreshDirty();
+      syncKeyed();
       var ctx = vctx; T.ctx = ctx; T.k = k; T.cx = 0; T.cy = vy; T.meas = null; T.used = null;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.imageSmoothingEnabled = false;
       var sy = Math.round(vy * k), sh = Math.min(bh, cache.bg.cv.height - sy);
@@ -2112,7 +2212,7 @@
     // m.onDrop：收掉時通知（聊天泡泡的 onClose）；等整個清單換好才叫，回呼裡再 say() 不會被吃掉
     function dropMarks(f) {
       var gone = [];
-      marks = marks.filter(function (m) { if (f(m)) { m.el.remove(); if (m.onDrop) gone.push(m); return false; } return true; });
+      marks = marks.filter(function (m) { if (f(m)) { m.el.remove(); if (m.offWait) m.offWait(); if (m.onDrop) gone.push(m); return false; } return true; });
       gone.forEach(function (m) { try { m.onDrop(m.el); } catch (e) { console.error(e); } });
     }
     function layoutOverlay() { marks.forEach(function (m) { try { m.place(); } catch (_) {} }); }
@@ -2130,20 +2230,45 @@
     // 聊天泡泡（活店 SPEC-H §5.2）的內容：第一行小字＝誰在講；quote＝字外加「」、下緣一行出處；more＝右下角 ▼、整個泡泡吃點擊（點＝o.onTap）
     function fillChat(el, text, o) {
       el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
-      if (o.who) { var w = document.createElement('span'); w.className = 'who'; w.textContent = o.who; el.appendChild(w); }
+      // v8.6 Y1（VERIFY6 疑問 1；dev/v8/build/MAIN.md 第七輪；NOTES-U11a）：有 ▶ 的泡泡（委託第一段）＝▶ 移出字行、疊在泡泡右上自己一格（36×28，字的右邊讓出那一格），字放在 .bd 裡、蓋滿整顆泡泡（內距搬進 .bd）。
+      //   ▶ 在右上角（名字那行旁邊），離泡泡中央遠；
+      //   Chrome 觸控校正：可點的內層（▶）在可點的外層（泡泡）裡，外層整個不算候選＝▶ 旁邊 10–16 px 的點全吸到 ▶（VERIFY6：▶ 框 3.9%、吸走 15–19%、剛好在泡泡正中央）。
+      //   .bd 跟 ▶ 是兄弟、也吃點擊（空的 click，只為了讓它算「點得到」），按在 .bd 上就是 .bd 贏＝只剩 ▶ 自己那一格會放試聽；.bd 的點擊照樣冒泡到泡泡（下一句）
+      var pl = null, box = el;
+      if (typeof o.play === 'function') {
+        el.classList.add('haspl');
+        box = document.createElement('div'); box.className = 'bd'; box.addEventListener('click', function () {}); el.appendChild(box);
+      }
+      if (o.who) { var w = document.createElement('span'); w.className = 'who'; w.textContent = o.who; box.appendChild(w); }
       // 摘句外加「」；原句裡的「」改成『』（台灣排版：引號裡的引號用雙引號；build2 審查：30 句變成「…「…」…」）
-      var tx = document.createElement('span'); tx.className = 'tx'; tx.textContent = o.quote ? '「' + String(text).replace(/「/g, '『').replace(/」/g, '』') + '」' : text; el.appendChild(tx);
-      if (o.quote) { el.classList.add('quote'); if (o.src) { var sr = document.createElement('span'); sr.className = 'src'; sr.textContent = o.src; el.appendChild(sr); } }
-      if (!o.more) return;
-      el.classList.add('more'); el.setAttribute('tabindex', '0');
-      var nx = document.createElement('span'); nx.className = 'nx'; nx.setAttribute('aria-hidden', 'true'); nx.textContent = '▼'; el.appendChild(nx);
+      var tx = document.createElement('span'); tx.className = 'tx'; tx.textContent = o.quote ? '「' + String(text).replace(/「/g, '『').replace(/」/g, '』') + '」' : text; box.appendChild(tx);
+      if (o.quote) { el.classList.add('quote'); if (o.src) { var sr = document.createElement('span'); sr.className = 'src'; sr.textContent = o.src; box.appendChild(sr); } }
+      // v8 委託（crowd.js chatShow）：o.play(鈕)＝泡泡裡一顆 ▶（試聽；按了不換句，回 true＝在放）；o.moreText＝▼ 換成一行字鈕（「還有呢？」）；o.tapEnd＝最後一句也點了才收（等點）
+      if (box !== el) {
+        pl = document.createElement('button'); pl.type = 'button'; pl.className = 'pl'; pl.setAttribute('aria-label', '播放試聽'); pl.setAttribute('aria-pressed', 'false');
+        pl.addEventListener('pointerdown', function (ev) { if (ev.stopPropagation) ev.stopPropagation(); });
+        pl.addEventListener('click', function (ev) {
+          if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+          var on = false; try { on = !!o.play(pl); } catch (e) { console.error(e); }
+          pl.classList.toggle('on', on); pl.setAttribute('aria-pressed', String(on)); pl.setAttribute('aria-label', on ? '停止試聽' : '播放試聽');
+        });
+        el.appendChild(pl);
+        var sp = document.createElement('span'); sp.className = 'plsp'; sp.setAttribute('aria-hidden', 'true'); box.insertBefore(sp, box.firstChild);   // 讓出 ▶ 那一格（浮在右上角，名字那行和字的第一行繞開；shop.css）
+      }
+      if (!o.more && !o.tapEnd) return;
+      el.classList.add(o.more ? 'more' : 'tapend'); el.setAttribute('tabindex', '0');
+      if (o.more) { var nx = document.createElement('span'); nx.className = 'nx' + (o.moreText ? ' tx2' : ''); nx.setAttribute('aria-hidden', 'true'); nx.textContent = o.moreText ? o.moreText + ' ▼' : '▼'; box.appendChild(nx); }
+      // VERIFY5 B1：點人那一下（畫布 pointerup 就開聊天）第一泡剛好出在手指底下＝同一下的 click 落在新泡泡上、直接換到第二泡（375x548 右排三格必中：委託第一段連同 ▶ 被跳過）。
+      //   泡泡出現 WAIT_GUARD 內、按下去的那一下不是按在這顆泡泡上（沒有它自己的 pointerdown）＝叫出它的那一下的尾巴，不算點泡泡。真的按在泡泡上（pointerdown 在它身上）照常換句；鍵盤、程式的 click() 不受影響
+      var born = now(), armed = false;
       var fire = function (ev) {
         if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+        if (ev && ev.type === 'click' && ev.isTrusted && !armed && now() - born < WAIT_GUARD) return;
         if (typeof o.onTap === 'function') { try { o.onTap(); } catch (e) { console.error(e); } }
       };
       el.addEventListener('click', fire);
       el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') fire(ev); });
-      el.addEventListener('pointerdown', function (ev) { if (ev.stopPropagation) ev.stopPropagation(); });   // 外殼看不到這一下（點▼泡泡＝下一句，不是點舞台）
+      el.addEventListener('pointerdown', function (ev) { armed = true; if (ev.stopPropagation) ev.stopPropagation(); });   // 外殼看不到這一下（點▼泡泡＝下一句，不是點舞台）
     }
     // 聊天泡泡會不會擋住能點的封面與箱子：r＝泡泡的 CSS 外框（疊層座標 [x, y, w, h]）
     //   → { frac：被蓋最多的那個熱點被蓋住的比例（0–1），n：被蓋過半的熱點有幾個，area：蓋到這些熱點的總面積（CSS px²） }
@@ -2159,9 +2284,65 @@
       return { frac: worst, n: n, area: area };
     }
     function lessCover(a, b) { return a.n !== b.n ? a.n < b.n : a.area < b.area; }   // a 擋得比 b 少：先比蓋過半的個數（一張張封面），再比總面積
+    // v8.5 X2（dev/v8/build/MAIN.md 第六輪；NOTES-U10）：聊天泡泡擺放多看三樣，前面的優先＝o.avoid() 給的（外殼照順序：♪ 收音機鈕的點擊區＞委託開著時那一箱）＞說話的人。
+    //   o.avoid() 回 [ { box:{l,t,r,b}（螢幕座標，碰到就算）} | { hot:'bin:…'（蓋到中心或過四成才算）} | null, … ]；回 null＝不看（v8 關、沒有快照：照現行）。
+    //   說話的人＝他的身體框（跟 anchor 同一個框）蓋過四分之一才算。回 [{ r:[x,y,w,h]（疊層座標）, how }]，空陣列＝不用看
+    function avoidList(o, id) {
+      var A = null; try { A = typeof o.avoid === 'function' ? o.avoid() : null; } catch (e) { console.error(e); A = null; }
+      if (!Array.isArray(A)) return [];
+      var out = [], ob = null;
+      A.forEach(function (x) {
+        if (!x) return;
+        if (x.box && x.box.r > x.box.l && x.box.b > x.box.t) {
+          if (!ob) ob = overlay.getBoundingClientRect();
+          out.push({ r: [x.box.l - ob.left, x.box.t - ob.top, x.box.r - x.box.l, x.box.b - x.box.t], how: 'any' });
+        } else if (x.hot) {
+          var h = hotById(x.hot); if (!h || h.gone || !h.rect) return;
+          var q = h.rect, p0 = toCss(q[0], q[1]); out.push({ r: [p0.x, p0.y, q[2] * scale, q[3] * scale], how: 'hot' });
+        }
+      });
+      var a = actors[id];
+      if (a && !a.hidden) {
+        // v8.6 Y2：說話的人＝身體框（腳底到頭頂、x±5 格）；他的點擊熱點（cw-，跟著他走的那個）也一起看（r2），兩個取蓋得多的
+        var s0 = toCss(a.x - 5 * KS, a.y - a.head), s1 = toCss(a.x + 5 * KS, a.y + 1), sv = { r: [s0.x, s0.y, s1.x - s0.x, s1.y - s0.y], how: 'self' };
+        syncFollow();
+        for (var i = 0; i < hots.length; i++) { var fh = hots[i]; if (fh.follow === id && !fh.gone && fh.rect) { var fq = fh.rect, f0 = toCss(fq[0], fq[1]); sv.r2 = [f0.x, f0.y, fq[2] * scale, fq[3] * scale]; break; } }
+        out.push(sv);
+      }
+      return out;
+    }
+    // 泡泡框 b 蓋到 r 多少：{ a：面積、f：佔 r 的比例、c：蓋到 r 的中心 }
+    function ovOf(b, r) {
+      var ix = Math.max(0, Math.min(b[0] + b[2], r[0] + r[2]) - Math.max(b[0], r[0])), iy = Math.max(0, Math.min(b[1] + b[3], r[1] + r[3]) - Math.max(b[1], r[1]));
+      var cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
+      return { a: ix * iy, f: ix * iy / Math.max(1, r[2] * r[3]), c: cx > b[0] && cx < b[0] + b[2] && cy > b[1] && cy < b[1] + b[3] };
+    }
+    function selfOf(b, v) { return Math.max(ovOf(b, v.r).f, v.r2 ? ovOf(b, v.r2).f : 0); }
+    // v8.6 Y2（rev6 A；dev/v8/build/MAIN.md 第七輪；NOTES-U11a）：蓋到哪幾樣 → 一個數（越小越好）。照重到輕：
+    //   ♪（碰到就算）1000 ＞ 那一箱中心或過四成 100 ＞ 說話的人被蓋過半 20 ＞ 過四分之一 10 ＞ 那一箱一角（不到中心、不過四成）1。
+    //   ＝說話的人被蓋過半比蓋到那一箱一角糟（X2 原本說話的人最輕，貼框放會整個蓋住他）；♪ 仍最優先、那一箱中心仍比蓋人糟（X2 的順序）
+    function avoidCost(b, AV) {
+      var s = 0;
+      for (var i = 0; i < AV.length; i++) {
+        var v = AV[i];
+        if (v.how === 'any') { if (ovOf(b, v.r).a > 0) s += 1000; }
+        else if (v.how === 'hot') { var q = ovOf(b, v.r); s += q.f > 0.4 || q.c ? 100 : q.a > 0 ? 1 : 0; }
+        else if (v.how === 'self') { var g = selfOf(b, v); s += g > 0.5 ? 20 : g > 0.25 ? 10 : 0; }
+      }
+      return s;
+    }
+    // v8.6 Y1（NOTES-U11a）：有 ▶ 的泡泡最少多大（CSS px²）：▶ 36×28＝1008，佔 6.7% 以下（觸控吸到 ▶ 的點就是 ▶ 那一格；VERIFY6 plgrid 每 4 px 一點的量法，
+    //   格點剛好對齊 ▶ 邊緣時會多算一排，留到 ≤8%）。150 寬的泡泡＝至少 100 高（多的放在字跟「還有呢？」之間）
+    var PL_AREA = 15000;
     function bubbleFor(id, text, o) {
       var el = document.createElement('div'); el.className = 'ds-say' + (o.tone ? ' ' + o.tone : '') + (o.chat ? ' chat' : '');
       if (o.chat) fillChat(el, text, o); else el.textContent = text;
+      // 有 ▶ 的泡泡：寬給定之後（窄一點的候選也是）面積不夠 PL_AREA 就加高（字那一塊 .tx 的 min-height：多的高度在字跟「還有呢？」之間）
+      var ptx = el.classList.contains('haspl') ? el.querySelector('.tx') : null;
+      var plFit = function () {
+        if (!ptx) return; ptx.style.minHeight = '';
+        var bw0 = el.offsetWidth, bh0 = el.offsetHeight; if (bw0 > 0 && bw0 * bh0 < PL_AREA) ptx.style.minHeight = (ptx.offsetHeight + Math.ceil(PL_AREA / bw0) - bh0) + 'px';
+      };
       return addMark({ el: el, kind: 'say', id: id, chat: !!o.chat, place: function () {
         var a = actors[id]; if (!a) return;
         var head = a.y - a.head - (o.lift || 0) - (tagOn(id) ? 20 / scale : 0), p = toCss(a.x, head);
@@ -2176,7 +2357,7 @@
           var ow0 = ow, mid = ow0 / 2, ax0 = a.x * scale, ctr = Math.abs(ax0 - mid) < ow0 * 0.12, oh0 = 16 * scale;
           el.classList.remove('side', 'sl', 'sr');
           var mw0 = Math.floor(ctr ? ow0 * 0.62 : mid - oh0 - 10);
-          el.style.maxWidth = (chatW ? Math.min(chatW, mw0) : mw0) + 'px';
+          el.style.maxWidth = (chatW ? Math.min(chatW, mw0) : mw0) + 'px'; plFit();
           var w0 = el.offsetWidth, h0 = el.offsetHeight || 24;
           var lo = ctr ? 4 + w0 / 2 : (ax0 < mid ? 4 + w0 / 2 : mid + oh0 + 6 + w0 / 2), hi = ctr ? ow0 - 4 - w0 / 2 : (ax0 < mid ? mid - oh0 - 6 - w0 / 2 : ow0 - 4 - w0 / 2);
           var sh0 = clamp(p.x, lo, Math.max(lo, hi)) - p.x;
@@ -2184,7 +2365,7 @@
           el.style.setProperty('--shift', sh0 + 'px'); el.style.setProperty('--tail', (-sh0) + 'px');
           return;
         }
-        el.style.maxWidth = chatW ? chatW + 'px' : '';
+        el.style.maxWidth = chatW ? chatW + 'px' : ''; plFit();
         var bw = el.offsetWidth, bh2 = el.offsetHeight || 24, sh = 0;
         var side = p.y - bh2 - 8 < (o.chat ? 2 : 0);   // 頭頂放不下（聊天泡泡：上緣不出舞台框）→ 放在身體旁邊
         var right = toCss(a.x + 8 * KS, a.y - 10 * KS), left = toCss(a.x - 8 * KS, a.y - 10 * KS), w = bw;
@@ -2205,7 +2386,7 @@
         }
         if (side && o.chat && !fitR && !fitL && chatW > 150) {
           // 寬泡泡（行家摘句 220）兩邊都放不下：縮回一般聊天的 150 寬（變高）再放身體旁（build2 審查：375×548 周姐站上排，220 寬的摘句夾回舞台框後整個蓋住她）
-          el.style.maxWidth = '150px';
+          el.style.maxWidth = '150px'; plFit();
           bw = el.offsetWidth; bh2 = el.offsetHeight || 24; w = bw;
           top = clamp(right.y, bh2 / 2 + 2, oh - bh2 / 2 - 2);
           fitR = right.x + 6 + w <= ow - 2; fitL = left.x - 6 - w >= 2;
@@ -2214,15 +2395,116 @@
             pick = cR2 && (!cL2 || !lessCover(cL2, cR2)) ? 'R' : 'L';
           }
         }
+        var useRight = false, lx = 0, tyPx = null;
         if (side) {
-          var useRight = pick ? pick === 'R' : (fitR || !fitL);
-          var lx = useRight ? right.x + 6 : left.x - 6;
+          useRight = pick ? pick === 'R' : (fitR || !fitL);
+          lx = useRight ? right.x + 6 : left.x - 6;
           if (o.chat && !fitR && !fitL) {   // 兩邊都放不下（極窄）：夾在舞台框內，寧可蓋到自己的肩膀
             useRight = true; lx = clamp(right.x + 6, 2, Math.max(2, ow - 2 - w));
           }
+        }
+        if (o.chat) {
+          // v8.5 X2：上面挑好的位置（現行）蓋到 ♪／委託那一箱／說話的人＝在頭頂（含左右滑開，尾巴還在泡泡裡）、身體右、身體左裡挑蓋到的最輕的那個；
+          //   一樣輕的照 coverOf（擋箱子、封面少的先）；沒有比現行輕的＝照現行（都避不開）
+          // v8.6 Y2（rev6 A；dev/v8/build/MAIN.md 第七輪；NOTES-U11a）：
+          //   (1) 輕重改 avoidCost（說話的人被蓋過半比蓋到那一箱一角糟）；現行只蓋到那一箱一角＝照現行（不為了一角換位置）。
+          //   (2) 身體左右多「上下錯開」的位置（往上、往下挪到尾巴離泡泡上下緣 12 px，或剛好讓開 ♪／那一箱）；尾巴照樣指在他的胸口（--ty），尾巴落不到他身上（頭頂到腳底）的不要。
+          //   (3)「貼框放」只在真的差一點時收：貼完蓋他 ≤25%，或尾巴沒越過他的 x（不然會把他整個蓋住、尾巴指到另一邊）。
+          //   (4) 上面都還蓋到 ♪／那一箱中心／說話的人：身體左右再試「窄一點」的泡泡（剛好讓開 ♪／那一箱、或剛好放得下那一邊；最窄 100，有 ▶ 的 110），會變高、但不用蓋東西。
+          //   (5) o.keepSide（crowd.js：同一串第一泡那一側 'T'／'R'／'L'）：後面幾泡沿用；那一側（含窄一點的）放不下、會蓋 ♪、或比照常挑的多蓋到那一箱中心／說話的人才換。o.onSide(s)＝回報這一泡在哪一側
+          var AV = avoidList(o, id);
+          if (AV.length) {
+            var chestY = right.y, headY = toCss(a.x, a.y - a.head).y, footY = toCss(a.x, a.y).y, selfV = null, W0 = w, H0 = bh2;
+            AV.forEach(function (v) { if (v.how === 'self') selfV = v; });
+            var mk = function (sd, rt, x0, cy, ty, s, cw, chh) {
+              return { side: sd, right: rt, lx: x0, top: cy, ty: ty, sh: s, w: cw, h: chh, b: sd ? [rt ? x0 : x0 - cw, cy - chh / 2, cw, chh] : [p.x + s - cw / 2, p.y - 7 - chh, cw, chh] };
+            };
+            var cur = side ? mk(true, useRight, lx, top, null, 0, w, bh2) : mk(false, false, 0, 0, null, sh, bw, bh2);
+            cur.cost = avoidCost(cur.b, AV);
+            // 身體右／左（X：{ rt, x, tight }）在 cw×chh 大小下、上下各種錯法的候選
+            var sides = function (X, cw, chh, out, nw) {
+              var lo = chh / 2 + 2, hi = oh - chh / 2 - 2, d = Math.max(0, chh / 2 - 12), seen = {};
+              if (hi < lo) return;
+              var cys = [clamp(chestY, lo, hi), chestY - d, chestY + d];
+              AV.forEach(function (v) { if (v.how !== 'self') cys.push(v.r[1] - 2 - chh / 2, v.r[1] + v.r[3] + 2 + chh / 2); });
+              cys.forEach(function (cy0, k) {
+                var cy = clamp(cy0, lo, hi), key = Math.round(cy); if (seen[key]) return; seen[key] = 1;
+                var ty = null;
+                if (k > 0 || nw) {   // 上下錯開的（或窄的）：尾巴照樣指他的胸口（夾在泡泡上下緣 12px 內），而且要落在他身上（頭頂到腳底）
+                  var tyY = chh < 24 ? cy : clamp(chestY, cy - chh / 2 + 12, cy + chh / 2 - 12);
+                  if (tyY < headY + 2 || tyY > footY - 2) return;
+                  ty = tyY - (cy - chh / 2);
+                }
+                var c = mk(true, X.rt, X.x, cy, ty, 0, cw, chh); c.nw = nw || 0;
+                if (X.tight && selfV) {
+                  var crossed = X.rt ? c.b[0] < p.x : c.b[0] + c.b[2] > p.x;
+                  if (crossed && selfOf(c.b, selfV) > 0.25) return;   // 貼框不是差一點（尾巴越過他、又蓋他超過四分之一）＝不收
+                }
+                c.cost = avoidCost(c.b, AV);
+                out.push(c);
+              });
+            };
+            var all = null, candsAll = function () {
+              if (all) return all;
+              all = [];
+              if (p.y - bh2 - 8 >= 2) {   // 頭頂（含左右滑開清掉那一樣，尾巴離泡泡邊 ≥14px）
+                var sh0 = sideShift(el, p.x), shs = [sh0], lim = Math.max(0, bw / 2 - 14);
+                AV.forEach(function (v) { shs.push(v.r[0] - 2 - (p.x + bw / 2), v.r[0] + v.r[2] + 2 - (p.x - bw / 2)); });
+                shs.forEach(function (s) {
+                  if (Math.abs(s) > lim && s !== sh0) return;
+                  var bx = p.x + s - bw / 2; if (bx < 2 - 0.5 || bx + bw > ow - 2 + 0.5) return;
+                  var c = mk(false, false, 0, 0, null, s, bw, bh2); c.cost = avoidCost(c.b, AV); all.push(c);
+                });
+              }
+              // 身體右、身體左；那一邊差一點放不下＝貼著舞台框放（tight，sides 裡再看是不是真的差一點）
+              if (fitR) sides({ rt: true, x: right.x + 6 }, w, bh2, all); else { var lxR = Math.min(right.x + 6, ow - 2 - w); if (lxR >= 2) sides({ rt: true, x: lxR, tight: true }, w, bh2, all); }
+              if (fitL) sides({ rt: false, x: left.x - 6 }, w, bh2, all); else { var lxL = Math.max(left.x - 6, 2 + w); if (lxL <= ow - 2) sides({ rt: false, x: lxL, tight: true }, w, bh2, all); }
+              return all;
+            };
+            // 窄一點的（只放身體左右）：寬度＝剛好讓開每一樣（♪、那一箱）或剛好放得下那一邊；量一次高度（max-width 改了要重排）
+            var narrow = null, narrowAll = function () {
+              if (narrow) return narrow;
+              narrow = [];
+              var minW = el.classList.contains('haspl') ? 110 : 100, xR = right.x + 6, xL = left.x - 6, ws = {}, mw0 = el.style.maxWidth;
+              var add = function (v) { v = Math.floor(v); if (v >= minW && v <= W0 - 4) ws[v] = 1; };
+              add(ow - 2 - xR); add(xL - 2);
+              AV.forEach(function (v) { if (v.how === 'self') return; if (v.r[0] > xR) add(v.r[0] - 2 - xR); if (v.r[0] + v.r[2] < xL) add(xL - (v.r[0] + v.r[2]) - 2); });
+              Object.keys(ws).map(Number).sort(function (x, y) { return y - x; }).slice(0, 4).forEach(function (nw) {
+                el.style.maxWidth = nw + 'px'; plFit();
+                var cw = el.offsetWidth, chh = el.offsetHeight || 24;
+                if (xR + cw <= ow - 2) sides({ rt: true, x: xR }, cw, chh, narrow, nw);
+                if (xL - cw >= 2) sides({ rt: false, x: xL }, cw, chh, narrow, nw);
+              });
+              el.style.maxWidth = mw0; plFit();   // 量完放回原本的寬（挑中窄的才在下面改）
+              return narrow;
+            };
+            var cv = function (c) { return c.cv || (c.cv = coverOf(c.b)); };
+            var dist = function (c) { return Math.abs(c.b[0] - cur.b[0]) + Math.abs(c.b[1] - cur.b[1]); };
+            var bestOf = function (list) {
+              return list.slice().sort(function (x, y) { return x.cost - y.cost || (lessCover(cv(x), cv(y)) ? -1 : lessCover(cv(y), cv(x)) ? 1 : 0) || (y.nw || 1e4) - (x.nw || 1e4) || dist(x) - dist(y); })[0] || null;
+            };
+            var sideKey = function (c) { return c.side ? (c.right ? 'R' : 'L') : 'T'; };
+            var fin = cur;
+            if (cur.cost >= 5) { var bst = bestOf(candsAll().filter(function (c) { return c.cost < cur.cost; })); if (bst) fin = bst; }
+            var keep = o.keepSide === 'T' || o.keepSide === 'R' || o.keepSide === 'L' ? o.keepSide : null;
+            if (keep && sideKey(fin) !== keep) {
+              var okK = function (c) { return !!c && c.cost < 1000 && c.cost <= Math.max(fin.cost, 4); };
+              var kb = bestOf(candsAll().filter(function (c) { return sideKey(c) === keep; }));
+              if (!okK(kb) && keep !== 'T') kb = bestOf(narrowAll().filter(function (c) { return sideKey(c) === keep; }));
+              if (okK(kb)) fin = kb;
+            }
+            if (fin.cost >= 5) { var nb = bestOf(narrowAll().filter(function (c) { return c.cost < fin.cost; })); if (nb) fin = nb; }
+            if (typeof o.onSide === 'function') { try { o.onSide(sideKey(fin)); } catch (e) { console.error(e); } }
+            if (fin.nw) { el.style.maxWidth = fin.nw + 'px'; plFit(); }
+            side = fin.side;
+            if (side) { useRight = fin.right; lx = fin.lx; top = fin.top; tyPx = fin.ty; } else sh = fin.sh;
+          }
+        }
+        if (side) {
           el.classList.add('side'); el.classList.toggle('sl', !useRight); el.classList.toggle('sr', useRight);
           el.style.left = lx + 'px'; el.style.top = top + 'px';
           el.style.setProperty('--shift', '0px'); el.style.setProperty('--tail', '0px');
+          if (tyPx != null) el.style.setProperty('--ty', Math.round(tyPx - 2) + 'px'); else el.style.removeProperty('--ty');   // --ty 從內緣算（框 2px）
           return;
         }
         el.classList.remove('side', 'sl', 'sr');
@@ -2424,7 +2706,8 @@
         if (!text) return null;
         var m = bubbleFor(id, text, o), ms = o.ms == null ? (o.chat ? 0 : 2600) : o.ms;
         if (typeof o.onClose === 'function') m.onDrop = o.onClose;
-        if (ms) setTimeout(function () { dropMarks(function (x) { return x === m; }); }, o.chat ? ms : ms / spd());
+        if (o.wait && !o.chat) waitBubble(m, o, function () { dropMarks(function (x) { return x === m; }); });   // 12-10 回饋六：等點、不計時（聊天泡泡照舊）
+        else if (ms) setTimeout(function () { dropMarks(function (x) { return x === m; }); }, o.chat ? ms : ms / spd());
         return m.el;
       },
       tag: function (id, text, side, lr) {

@@ -67,6 +67,7 @@ small{font-size:inherit;}
   font-size:13px;font-weight:700;letter-spacing:.04em;white-space:nowrap;}
 .lb-top .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
 .lb-top .tt small{font-weight:400;color:var(--gray);font-size:11px;margin-left:6px;}
+.lb-top .tt small.v9n{font-size:12px;}   /* v9 新牌桌（ui.js hooks.rounds）：「第 n／6 手」那一段 12 級 */
 .lb-top .lnk{position:relative;height:32px;padding:0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;display:inline-flex;align-items:center;font-family:var(--zh);}
 .lb-top .ti{position:relative;min-width:40px;height:32px;display:inline-grid;place-items:center;font:700 14px var(--mono);}
 .lb-top .lnk::after,.lb-top .ti::after{content:'';position:absolute;left:0;right:0;top:-6px;bottom:-6px;}
@@ -140,6 +141,10 @@ small{font-size:inherit;}
 .lb-sheet.tutintro .lb-ct.dim{opacity:.35;}
 .lb-sheet.tutintro .lb-ct .ar{margin-top:6px;}
 .lb-sheet.tutintro .axl{margin-top:2px;font-size:13px;font-weight:900;letter-spacing:.04em;}
+/* 牌撞牌的那一段（v9 A1b 6）：剋人與被剋兩格底下的屬性字反白成色塊（封套飛到別格去的時候，看得出飛的是哪一種、撞的是哪一種）；
+   撞完（tutorial.js 把封面的 data-bump 拿掉）就還原。左右各多的 4 px 用負邊距吃回去，字的位置與行高都不變。只動樣式，字沒動 */
+.lb-sheet.tutintro .lb-cv[data-bump]~.axl b{color:#fff;padding:0 4px;margin:0 -4px;}
+.lb-sheet.tutintro .lb-cv[data-bump]~.axl b.c{background:var(--c);} .lb-sheet.tutintro .lb-cv[data-bump]~.axl b.o{background:var(--o);} .lb-sheet.tutintro .lb-cv[data-bump]~.axl b.h{background:var(--h);}
 .lb-sheet.tutintro .gl{font-size:10px;line-height:1.35;color:var(--gray2);white-space:nowrap;letter-spacing:-.02em;}
 .lb-sheet.tutintro .row{display:flex;align-items:stretch;gap:10px;margin:8px 0 10px;flex:none;}
 .lb-sheet.tutintro .tri3{flex:none;width:66px;height:59px;align-self:center;}
@@ -148,19 +153,30 @@ small{font-size:inherit;}
 .lb-sheet.tutintro .say .nm{position:absolute;left:10px;top:-2px;transform:translateY(-50%);background:#111;color:#fff;border:2px solid #fff;font-size:12px;font-weight:700;padding:0 9px;line-height:20px;letter-spacing:.1em;}
 .lb-sheet.tutintro .say .tx{display:block;min-height:3.2em;word-break:normal;line-break:strict;}
 .lb-sheet.tutintro .say .sg{display:inline-block;}   /* 一段（到標點為止）不拆開，只在標點後面換行 */   /* 先留兩行的高：面板照第一句量，後面兩行的句子才不會撐出捲軸 */
-.lb-sheet.tutintro .say .nx{position:absolute;right:8px;bottom:2px;font-size:11px;animation:lbBlink 1s steps(1,end) infinite;}
+/* 句子裡的「冷門」「經典」「硬蕊」上屬性色（12-10 店主試玩回饋四）：黑底用亮一階的三色（＝對決色背的 --bc2），跟三張底下的小標同一個色相 */
+.lb-sheet.tutintro .say .tx b{font-weight:900;}
+.lb-sheet.tutintro .say .tx b.c{color:#7fb0ee;} .lb-sheet.tutintro .say .tx b.o{color:#b99be0;} .lb-sheet.tutintro .say .tx b.h{color:#ff8a94;}
+.lb-sheet.tutintro .say .nx{position:absolute;right:8px;bottom:2px;font-size:11px;animation:lbBlink 1s steps(1,end) infinite;visibility:hidden;}
+.lb-sheet.tutintro .say .nx.on{visibility:visible;}   /* 牌撞牌（v9 回饋六）：有箭頭的句子，▼ 等牌撞完才亮；沒有動畫的句子一出來就亮 */
+/* 窄螢幕（360 寬）：T5 第一段「「硬蕊剋冷門：只是沒幾個人聽過，」16 個字要 230 px，對白框內文原本只有 228 px，折成三行、把面板撐出 17 px 的捲軸
+   （v9 快修輪 e2e-bump 量到；改之前就這樣，舊的 e2e-fb1 F4 只跑 390／375 沒照到）。左右內距與跟相剋圖的間隔各收一點，內文多 10 px，回到兩行 */
+@media (max-width:374px){.lb-sheet.tutintro .row{gap:6px;}.lb-sheet.tutintro .say{padding-left:9px;padding-right:9px;}}
 @keyframes lbBlink{0%,100%{opacity:1;}50%{opacity:0;}}
-/* 包包條（點一格＝唱片資訊：B06） */
-.lb-strip{flex:none;height:44px;display:flex;align-items:center;gap:4px;padding:0 10px 4px;position:relative;font-family:var(--zh);}
-.lb-strip .lab{font-size:10px;font-weight:700;color:var(--gray2);flex:none;margin-right:2px;}
-.lb-strip .slot{flex:0 1 30px;min-width:0;height:30px;border:1px dashed #bbb;position:relative;overflow:hidden;background:#fafafa;-webkit-touch-callout:none;}
-.lb-strip .slot.ace{flex-basis:34px;height:34px;border-color:var(--gold);}
-.lb-strip .slot img{width:100%;height:100%;object-fit:cover;}
-.lb-strip .slot.filled{border-style:solid;border-color:var(--ink);cursor:pointer;}
-.lb-strip .slot.junk{opacity:.85;}
-.lb-strip .sep{width:1px;height:28px;background:var(--line);margin:0 2px;}
-.lb-strip .slot.more{display:grid;place-items:center;border-style:solid;border-color:var(--ink);background:#fff;font:700 10px 'Space Mono',monospace;color:var(--ink);letter-spacing:-.02em;}   /* 包包超過 8 張：第 8 格「+N」（店主 11-16 包包不限張數） */
-.lb-strip .tag{font-size:10px;color:var(--gray2);white-space:nowrap;margin-left:4px;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+/* 底下那排（v10；店主 2026-12-22「還有九張專輯 但下面總是只有八格」）：左邊「背包 n 張」、中間每張一格、最右邊王牌（金框＋直排「王牌」）。
+   每一格要 34 px（30 的封面＋4 的縫）；放不下就一起縮＝後一張疊在前一張上面，最後一張照舊整張。點一格＝唱片資訊（B06） */
+.lb-strip{flex:none;height:44px;display:flex;align-items:center;gap:6px;padding:0 10px 4px;position:relative;font-family:var(--zh);--sc:30px;}
+.lb-strip.none{visibility:hidden;}
+.lb-strip .lab{flex:none;display:grid;font-size:12px;line-height:15px;color:var(--ink);white-space:nowrap;}
+.lb-strip .lab b{font-weight:700;}
+.lb-strip .lab i{font-style:normal;color:var(--gray2);}
+.lb-strip .cells{flex:1 1 0;min-width:0;display:flex;align-items:center;}
+.lb-strip .slot{flex:0 1 calc(var(--sc) + 4px);min-width:0;height:var(--sc);position:relative;-webkit-touch-callout:none;}
+.lb-strip .slot:last-child{flex:0 0 var(--sc);}
+.lb-strip .slot img{position:absolute;left:0;top:0;width:var(--sc);height:var(--sc);object-fit:cover;border:1px solid var(--ink);box-shadow:-1px 0 0 #fff;box-sizing:border-box;}
+.lb-strip .slot.filled{cursor:pointer;}
+.lb-strip .acelab{flex:none;font-size:12px;line-height:14px;font-weight:700;color:var(--gold-ink);text-align:center;}
+.lb-strip>.slot.ace{--sc:34px;flex:0 0 34px;height:34px;}
+.lb-strip>.slot.ace.filled img{border:2px solid var(--gold);box-shadow:none;}
 .lb-fly{position:fixed;z-index:60;background-size:cover;background-position:center;border:1px solid var(--ink);pointer-events:none;}
 
 /* ---------- 封面、三軸 ---------- */
@@ -315,8 +331,7 @@ small{font-size:inherit;}
   font:700 14px/24px var(--zh);text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none;}
 .lb-sheet.seeds .lb-sdempty{margin:12px 0;}
 .lb-sheet.seeds .hd .cnt{font:700 13px 'Space Mono',var(--zh);}
-/* 包包裡從唱片櫃帶來的（種子）：包包條金色虛線框、包包面板小籤 */
-.lb-strip .slot.seed.filled{border-color:var(--gold);border-width:2px;}
+/* 背包裡從唱片櫃帶來的（種子）：背包面板小籤 */
 .lb-ct .sdtag{margin-top:2px;font-size:9px;font-weight:700;color:var(--gold-ink);text-align:center;letter-spacing:.02em;white-space:nowrap;}   /* 深金字：白底對比 ≥4.5（審查 #10） */
 /* 包包面板（包包不限張數，店主 11-16）：張數多了面板自己捲、標題列（張數、錢、✕）黏在上面；兩位客人之間每張底下「賣 $n」，
    點了底下那條（sticky）先問「賣掉《…》？」才賣。老闆送的標灰字小籤、不給賣；包包剩 5 張鈕停用、說明那行變紅 */
@@ -374,12 +389,16 @@ small{font-size:inherit;}
 .lb-toast{position:absolute;left:50%;top:40px;z-index:40;-webkit-transform:translateX(-50%);transform:translateX(-50%);width:max-content;max-width:92%;background:#fff;border:1px solid var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);
   padding:6px 12px;font:700 13px/1.5 var(--zh);text-align:center;pointer-events:none;animation:lbSheetIn .2s ease-out;}
 .lb-toast.out{opacity:0;transition:opacity .35s;}
+/* 12-10 回饋六：老闆的一句話改用吐司出的那一顆（.say）真人玩等玩家點才收（.tapx）：只有這一顆吃點擊，右下一個 ▼ */
+.lb-toast.tapx{pointer-events:auto;cursor:pointer;padding-right:22px;}
+.lb-toast.tapx::after{content:'▼';position:absolute;right:7px;bottom:5px;font-size:8px;line-height:1;color:var(--gold,#b8860b);animation:lbBlink 1s steps(1,end) infinite;}
+@media (prefers-reduced-motion:reduce){.lb-toast.tapx::after{animation:none;}}
 
 /* ---------- 矮螢幕（Safari 可視高 <600：iPhone SE 375×548） ---------- */
 @media (max-height:600px){
   .lb-dq{margin:12px 6px 4px;padding:12px 12px 14px;font-size:14px;line-height:1.75;min-height:84px;}
   .lb-strip{height:38px;}
-  .lb-strip .slot{height:26px;flex-basis:26px;} .lb-strip .slot.ace{height:30px;flex-basis:30px;}
+  .lb-strip{--sc:26px;} .lb-strip .lab{line-height:14px;} .lb-strip>.slot.ace{--sc:30px;flex-basis:30px;height:30px;}
   .lb-tbtns{padding-top:8px;gap:6px;}
   .lb-btn.big{min-height:46px;}
   .lb-trio{gap:8px;}
@@ -698,6 +717,12 @@ body.stage-wait .lb-panel.title .lb-btn{pointer-events:none;opacity:.55;}   /* �
 .lb-recs .rc .pt{margin:2px 0 0;font-size:12px;color:#333;line-height:1.45;}
 .lb-bagline .money{flex:none;font:700 13px 'Space Mono',monospace;padding:0 6px 0 4px;color:var(--ink);}
 .lb-sheet.one.notitle .lb-one{margin-top:4px;}
+/* 一張唱片攤開那塊的鈕（序章掉的那張「收進包包／不用了」、藏家送的「收進唱片櫃」）。v8.1 R8（dev/v8/build/NOTES-U3.md）查到：.btns 從匯入起就沒有排版規則，
+   .lb-btn 是 inline-flex、照字寬排＝兩顆鈕擠在左半邊（v8 之前就這樣）。改成整列平分、跟上面那塊隔一點 */
+.lb-sheet.one .btns{display:flex;gap:8px;margin-top:12px;flex:none;}
+.lb-sheet.one .btns .lb-btn{flex:1 1 0;min-width:0;}
+/* v8.1 驗證（VERIFY2 B7）：375×548 藏家送牌那塊（解鎖那行＋唱片＋鈕）上面那 12px 讓面板多出 3px 要捲（e2e-unlock #3 sc 3）；矮螢幕隔 6px */
+@media (max-height:600px){ .lb-sheet.one .btns{margin-top:6px;} }
 /* 高螢幕（430×932 這類，V03）：店景已經整面寬、不能再大，對白框不再撐滿剩下的高（一兩行字配 360px 黑框）——
    框照內容長（至少約 4 行）、字大一號，包包那條緊接在下面；來客的錢／包包那條也緊接在名單下面 */
 @media (min-height:800px){
@@ -1087,6 +1112,36 @@ body.lb-tune-open{overflow:hidden;}
 .ds-anc .cw-encmk{position:absolute;right:-11px;top:-17px;width:15px;height:13px;box-sizing:border-box;background:#fff6dc;border:1px solid #3a2a12;border-radius:3px;pointer-events:none;}
 .ds-anc .cw-encmk::before{content:"";position:absolute;left:3px;top:2px;width:7px;height:7px;border-radius:50%;background:#1b1410;box-shadow:inset 0 0 0 2px #1b1410,inset 0 0 0 3px #e0523a;}
 .ds-anc .cw-encmk::after{content:"";position:absolute;left:2px;bottom:-4px;width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #3a2a12;}
+/* v8 委託（dev/v8/SPEC.md §4.1、§6-4）：帶委託、還沒聽過的熟客頭上一個「！」（crowd.js askMark；靜態不閃、不吃點擊，點他聊天才講委託）。紅底白字、深框，跟切磋的唱片記號分得開 */
+.ds-anc .cw-askmk{position:absolute;right:-11px;top:-19px;width:13px;height:15px;box-sizing:border-box;background:#d6303c;border:1px solid #3a2a12;border-radius:3px;pointer-events:none;}
+.ds-anc .cw-askmk::before{content:"";position:absolute;left:4px;top:2px;width:3px;height:9px;background:linear-gradient(#fff 0,#fff 5px,transparent 5px,transparent 7px,#fff 7px,#fff 9px);}
+.ds-anc .cw-askmk::after{content:"";position:absolute;left:3px;bottom:-4px;width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #3a2a12;}
+/* v8.1 R6（dev/v8/build/MAIN.md 第二輪；NOTES-U4）：掛著「！」的那個錨點浮到泡泡（.ds-say z 5–7）上面：老闆那句「熟客有事找你，點他看看。」不會蓋住要點的那個記號（375 寬實測會疊） */
+.ds-anc.cw-askon{z-index:8;}
+/* v8 委託（第 4 棒畫面二；dev/v8/SPEC.md §6-4）：來客畫面「下一位」上面那條細條＋點了之後的小泡泡（每段等點，點外面收） */
+.lb-night .v8askw{position:relative;margin:-2px 0 6px;}
+.lb-night .v8ask{display:flex;align-items:center;gap:6px;width:100%;min-height:28px;padding:3px 8px 3px 5px;border:1px solid var(--ink,#111);background:#fff;font:700 12px/1.25 var(--zh);color:var(--ink,#111);text-align:left;letter-spacing:.03em;cursor:pointer;}
+.lb-night .v8ask::before{content:"!";flex:none;display:grid;place-items:center;width:15px;height:17px;border-radius:2px;background:#d6303c;color:#fff;font:900 12px/1 var(--zh);}
+.lb-night .v8ask .tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lb-night .v8ask .who{flex:none;font-size:11px;font-weight:400;color:var(--gray2,#555);}
+.lb-night .v8ask.got{background:#fff4cf;}
+.lb-night .v8ask:focus-visible{outline:2px solid #d6303c;outline-offset:1px;}
+/* 矮螢幕收成「下一位」左邊一格（ui.js askFit）：同一排、不多佔高度；小泡泡改以整排為底（.v8askw 不再當定位框） */
+.lb-night .v8gorow{position:relative;display:flex;align-items:stretch;gap:6px;}
+.lb-night .v8gorow > .lb-btn{flex:1 1 auto;width:auto;min-width:0;}
+.lb-night .v8askw.cmp{position:static;flex:none;display:flex;margin:0;}
+.lb-night .v8askw.cmp .v8ask{flex-direction:column;justify-content:center;gap:2px;width:52px;min-height:0;padding:3px 2px;}
+.lb-night .v8askw.cmp .v8ask .tx{display:none;}
+.lb-night .v8askw.cmp .v8ask .who{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;font-weight:700;color:var(--ink,#111);}
+@media (max-height:600px){ .lb-night.lu.v7a .v8gorow > .lb-btn.big{min-height:44px;} }
+.lb-night .v8pop{position:absolute;left:0;right:0;bottom:calc(100% + 7px);z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:7px 9px 5px;border:1.5px solid var(--ink,#111);background:#fff;box-shadow:2px 2px 0 var(--ink,#111);font:500 13px/1.5 var(--zh);color:var(--ink,#111);cursor:pointer;}
+.lb-night .v8pop::after{content:"";position:absolute;left:14px;bottom:-7px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--ink,#111);}
+.lb-night .v8pop .who{flex:0 0 100%;font-size:11px;font-weight:700;color:var(--gray2,#555);}
+.lb-night .v8pop .tx{flex:1 1 auto;min-width:0;}
+.lb-night .v8pop .pl{flex:none;position:relative;width:30px;height:24px;border:0;border-radius:3px;background:#111;cursor:pointer;}
+.lb-night .v8pop .pl::before{content:"";position:absolute;left:11px;top:6px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #fff;}
+.lb-night .v8pop .pl.on::before{left:10px;top:7px;width:10px;height:10px;border:0;background:#fff;}
+.lb-night .v8pop .nx{flex:0 0 100%;text-align:right;font-size:11px;color:var(--gray2,#555);min-height:14px;}
 /* ---------- 第 D 波棒二：三流派（?fac=1；ui.js 標題旗標章、facPickPanel、levelPanel 第 4 格、facInfo、頂欄一字圖示；旗標關時這些 class 都不出現） ---------- */
 /* 標題旗標章：只開 ?fac=1＝右上一顆「流派試做」；兩個旗標都開＝左上「流派試做」＋右上「頂點卡試做」並排；
    矮螢幕（≤600px 高；棒一 FINAL §3-3：375×548 標題區零餘裕）合成一顆「流派＋頂點卡試做」。章都是絕對定位，不佔標題牌、面板的高 */
@@ -1350,6 +1405,87 @@ body.lb-tune-open{overflow:hidden;}
 .cx-tabs{flex:none;display:flex;border-bottom:1px solid var(--ink);background:#fff;}
 .cx-tabs button{flex:1;min-height:44px;font:700 13px var(--zh);letter-spacing:.12em;color:var(--gray2);border-bottom:3px solid transparent;}
 .cx-tabs button.on{color:var(--ink);border-bottom-color:var(--ink);}
+/* ===================== v9 天賦板子（dev/v9/SPEC.md 第 3 節、AUX-fun 5-6；施工筆記 dev/v9/build/NOTES-TAL.md「第二段（畫面）」；前綴 tl-） =====================
+   開關關著＝這一段一條都用不到（樂歷頁照原本）。紅色只給硬蕊：板子上的價錢、「還差幾點」用橘（#b35900，白底 6.6:1）；天賦點與小圓點用金 */
+.cx-tabs.tl-tabs .cx-dot{background:var(--gold);}
+.cx-page.tl-on .cx-head .pts.has{color:var(--gold-ink);}
+/* 板子開著的樂歷頁（新的一頁）：原本那一頁 11px 的小字（進度數字、灰字說明、說情那一列的狀態、關掉樂歷的說明、階梯「之後開放」）在這兩個分頁拉到 12px。關著＝原本那一頁一個字都不動 */
+.cx-page.tl-on .sub,.cx-page.tl-on .cx-row .now,.cx-page.tl-on .cx-row .st,.cx-page.tl-on .cx-off .tx small,.cx-page.tl-on .cx-ladder .s{font-size:12px;}
+.tl-moved{display:block;width:100%;min-height:44px;margin:4px 0 6px;padding:8px 10px;border:1px solid var(--gold);background:var(--cream);color:var(--cream-ink);font:700 13px/1.45 var(--zh);text-align:left;}
+.tl-row{margin-top:10px;}
+.tl-hd{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;}
+.tl-hd b{font-size:14px;letter-spacing:.06em;white-space:nowrap;}
+.tl-hd small{font-size:12px;color:var(--gray2);}
+.tl-hd small.nf{color:var(--ink);font-weight:700;}
+.tl-hd small.lk{display:inline-flex;align-items:center;gap:3px;}
+.tl-row.lock .tl-hd b{color:var(--gray2);}
+/* 本命那一格（點了＝挑本命） */
+.tl-fav{display:block;width:100%;min-height:56px;padding:7px 10px 8px;border:1px solid var(--ink);background:#fff;text-align:left;font-family:var(--zh);color:var(--ink);}
+.tl-fav .r1{display:flex;align-items:baseline;gap:8px;}
+.tl-fav .v{flex:1 1 auto;min-width:0;font-size:20px;line-height:1.2;}
+.tl-fav .ow{font-size:12px;color:var(--gray2);white-space:nowrap;}
+.tl-fav .go{flex:none;font-size:13px;font-weight:700;white-space:nowrap;}
+.tl-fav.none{border-style:dashed;}
+.tl-fav.none .r1{align-items:center;}
+.tl-fav.none .v{font-size:16px;font-weight:400;color:var(--gray2);}
+.tl-fav.none .go{padding:6px 10px;background:var(--ink);color:#fff;}
+.tl-mix{display:flex;height:6px;margin-top:6px;border:1px solid var(--ink);}
+.tl-mix i{display:block;height:100%;}
+.tl-mix .c{background:var(--c);} .tl-mix .o{background:var(--o);} .tl-mix .h{background:var(--h);}
+/* 其他排：幾格連成一條＝一趟只開一個；在用的那格黑底 */
+.tl-seg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border:1px solid var(--ink);}
+.tl-cell{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;min-width:0;min-height:64px;padding:6px 7px;border-left:1px solid var(--ink);background:#fff;text-align:left;font-family:var(--zh);color:var(--ink);letter-spacing:.02em;}
+.tl-cell:first-child{border-left:0;}
+.tl-cell .nm{font-size:14px;line-height:1.25;}
+.tl-cell .sh{font-size:12px;line-height:1.3;color:#333;}
+.tl-cell .st{font-size:12px;line-height:1.3;font-weight:700;color:var(--gray2);}
+.tl-cell.buy .st{color:#b35900;}
+.tl-cell.on{background:var(--ink);color:#fff;}
+.tl-cell.on .sh,.tl-cell.on .st{color:#fff;}
+.tl-row.need .tl-seg{border-style:dashed;}
+.tl-row.need .tl-cell{background:#fafafa;}
+.tl-row.need .tl-cell .nm,.tl-row.need .tl-cell .sh{color:var(--gray2);}
+/* 「下一趟」摘要（暫停頁「這一趟我帶了什麼」同一個樣子） */
+.tl-next,.tl-run{margin:12px 0 0;padding:7px 10px 8px;border:1px solid var(--line);background:var(--cream);color:var(--cream-ink);font:12px/1.55 var(--zh);text-align:left;}
+.tl-next .tt,.tl-run .tt{display:block;color:var(--ink);font-size:13px;letter-spacing:.06em;}
+.tl-next p,.tl-run p{margin:0;}
+/* 暫停頁「這一趟我帶了什麼」：標題跟每一句接成一段（一句一個 p，・隔開），兩三行就收；「繼續｜回標題」併一列換回高度（ui.js openSettings） */
+.tl-run{margin:0 0 8px;padding:4px 8px 5px;line-height:1.4;}
+.tl-run .tt{display:inline;margin-right:8px;font-size:12px;letter-spacing:.04em;}
+.tl-run p{display:inline;}
+.tl-run p+p::before{content:'・';}
+.lb-menu .row.go2 .lb-btn{min-width:0;padding-left:8px;padding-right:8px;letter-spacing:.04em;white-space:nowrap;}
+.tl-best ul{list-style:none;margin:0;padding:0;}
+.tl-best li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;}
+.tl-best .sub{margin:0;font-size:12px;}
+/* 說明卡、挑本命 */
+.lb-modal .pane.tlcard,.lb-modal .pane.tlfav{padding:14px 16px 0;border:1px solid var(--ink);}
+.lb-modal .pane.tlcard h2,.lb-modal .pane.tlfav h2{color:var(--ink);font-size:16px;letter-spacing:.12em;margin-bottom:6px;}
+.lb-modal .pane.tlcard .mfoot,.lb-modal .pane.tlfav .mfoot{margin-top:12px;}
+.tl-rw{margin:0 0 4px;text-align:center;font-size:12px;color:var(--gray2);}
+.tl-fx{margin:0;font-size:14px;line-height:1.6;text-align:center;}
+.tl-need{margin:8px 0 0;text-align:center;font-size:13px;font-weight:700;}
+.tl-lack{margin:8px 0 0;text-align:center;font-size:13px;font-weight:700;color:#b35900;}
+.tl-hint{display:flex;align-items:center;justify-content:center;gap:4px;min-height:28px;margin:2px 0 4px;font-size:12px;color:var(--gray2);}
+.tl-bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+.tl-bin{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;min-height:44px;padding:4px 6px 5px;border:1px solid var(--ink);background:#fff;text-align:left;font-family:var(--zh);color:var(--ink);}
+.tl-bin .nm{font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tl-bin small{font-size:12px;line-height:1.2;color:var(--gray2);white-space:nowrap;}
+.tl-bin .tl-mix{height:5px;margin-top:auto;}
+.tl-bin.sel{outline:2px solid var(--ink);outline-offset:-3px;background:var(--cream);}
+.tl-bin.no{border-color:var(--line);background:#fafafa;color:var(--gray2);}
+.tl-bin.no .nm{font-weight:400;}
+.tl-bin.no .tl-mix{border-color:var(--line);opacity:.35;}
+.tl-clear{flex:none;min-height:44px;margin:-8px 0;padding:0 8px;font:12px var(--zh);color:var(--ink);text-decoration:underline;}
+/* 「本」字：這一趟的本命唱片，封面右下角（櫃檯、戰利品、包包、上場面板；ui.js favTagHTML／coverHTML {fav}。對決畫面不在這一批） */
+.lb-fav{position:absolute;right:0;bottom:0;z-index:5;display:block;min-width:16px;padding:0 2px;font:700 12px/16px var(--zh);text-align:center;color:#fff;background:var(--ink);letter-spacing:0;pointer-events:none;}
+.lb-cv .badge.store~.lb-fav,.lb-cv .badge.lexp~.lb-fav,.lb-cv .badge.enc~.lb-fav{bottom:14px;}
+/* 戰利品「多看一張」多的那一張：封面下緣一條「多看的一張」（籤、「本」字站到它上面） */
+.lb-cv .badge.favx{top:auto;bottom:0;left:0;right:0;padding:0;text-align:center;background:var(--cream);color:var(--cream-ink);font-size:12px;line-height:16px;letter-spacing:0;box-shadow:inset 0 1px 0 var(--gold);}
+.lb-cv .badge.favx~.lb-fav,.lb-cv .badge.favx~.v8t{bottom:16px;}
+/* 櫃檯箱子的大封面：右下角是試聽鈕，「本」放右上（新進那箱的稀有度章在右上＝往下排） */
+.ec-cv .lb-fav{bottom:auto;top:0;}
+.ec-cv .ec-rbig~.lb-fav{top:22px;}
 /* 派樹 */
 .tr-aces{display:flex;gap:6px;margin:4px 0 8px;}
 .tr-aces button{flex:1;min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border:1px solid var(--line);font:700 13px var(--zh);color:var(--gray2);white-space:nowrap;}
@@ -1475,6 +1611,7 @@ body.lb-tune-open{overflow:hidden;}
 .lb-sheet .lb-worn{flex:none;margin:2px 0 0;font:700 11px/1.45 var(--zh);color:#4a4a4a;letter-spacing:.02em;}
 .lb-sheet .hd.wn h3{flex:none;}
 .lb-sheet .hd .lb-worn.s{flex:1 1 auto;min-width:0;text-align:right;margin:0;font:700 11px/1.3 var(--zh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}   /* 矮螢幕：標題列右邊一行（修正棒 11-22） */   /* 不用紅：聽膩不是懲罰，休息一輪就好（SPEC-I §3.4） */
+.lb-sheet .lb-worn.dk,.lb-sheet .hd .lb-worn.s.dk{font-size:12px}   /* v9 整包輪流的一趟：12 級字（舊的一趟照舊） */
 /* 櫃檯賣給老闆：上場／替補小標 */
 .ec-tcv .ec-lu{position:absolute;right:0;top:0;z-index:2;font:700 9px/13px var(--zh);padding:0 3px;background:var(--ink);color:#fff;}
 .ec-tile .lb-ear{justify-content:center;}
@@ -1524,6 +1661,8 @@ body.lb-tune-open{overflow:hidden;}
 .lb-try-chip{position:fixed;left:2px;top:36px;z-index:2147482000;min-width:0;height:22px;padding:0 6px;border:1px solid var(--ink);border-radius:11px;
   background:rgba(255,255,255,.6);color:var(--ink);font:700 11px/20px var(--zh);letter-spacing:.08em;opacity:.7;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .lb-try-chip[aria-expanded="true"]{opacity:1;background:#fff;}
+body[data-screen="duel"] .lb-try-chip{left:auto;right:140px;top:5px;}   /* 對決中：左上角是客人的泡泡，搬到頂欄「紀錄」左邊 */
+body[data-screen="duel"]:has(#tut .tut-skip.intop:not([hidden])) .lb-try-chip{right:172px;}   /* 教學裡「跳過教學」也在頂欄：再往左讓，不疊在一起 */
 .lb-try{position:fixed;left:8px;top:62px;z-index:2147482001;width:min(300px,calc(100vw - 16px));max-height:calc(100% - 72px);overflow:auto;-webkit-overflow-scrolling:touch;
   background:#fff;border:2px solid var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px 8px 8px;font-family:var(--zh);color:var(--ink);}
 .lb-try .hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px;}
@@ -1542,3 +1681,190 @@ body.lb-tune-open{overflow:hidden;}
 .st-rrow .pix .g2dot{position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--red,#c11628);border:1.5px solid #fff;box-sizing:content-box}
 .st-rrow .g2t{display:block;font-size:10px;font-weight:400;color:var(--gray2);line-height:1.35}
 .lb-relic.cell.g2 .ds{text-wrap:balance}   /* 試玩棒：三選一格子窄，新配件說明（≤16 字）會剩一兩個字掉到下一行（「牌組少一／張。」）→ 兩行拉平；只套新配件（關 gear2＝舊配件換行照舊） */
+
+/* ---- v7 畫面第三段（dev/v7/ui/PLAN.md §1-h、§1-i、§1-j（c））：來客畫面與包包。只有 v7 的一趟才會出現這幾個 class（v7 全關＝一個都不建，e2e-v7 V0b） ---- */
+/* 6 星（戰利品保留壓到 6 星的那一軸；不是王牌）：整格屬性色實心白字。不用金色（金色＝王牌、翻面）。左邊吃回 3px、右邊少 3px＝整排寬度跟原本一樣，不擠到旁邊 */
+.stars b.s6{color:#fff;padding:0 3px;margin:0 2px 0 -3px;}
+.stars b.s6:first-child{margin-left:0;}
+.stars b.s6.c{background:var(--c);} .stars b.s6.o{background:var(--o);} .stars b.s6.h{background:var(--h);}
+.stars b.s6 i{color:#fff;}
+.stars.sm b.s6{padding:0 2px;margin-left:-2px;}
+.stars.sm b.s6:first-child{margin-left:0;}
+/* 來客頭像下的主打色（屬性色底白字、全名；稱號籤照留、接在它下面）；上場面板頂排同一顆（不寫「主打」兩字） */
+.lb-night .nc .v7m,.lb-sheet.lineup .v7m{display:inline-block;flex:none;font:700 11px/15px var(--zh);color:#fff;background:var(--bc);padding:0 5px;letter-spacing:.02em;white-space:nowrap;margin:0;}
+.lb-night .nc .v7m.solo{margin-top:2px;}   /* 沒有稱號籤的（傳說藏家）：上緣對齊 */
+.lb-night .nc.done .v7m{opacity:.45;}
+/* 上場列（b3 的一趟）：「這一輪上場」＋五張小封面＋右端 44×34 的框：換輪那一刻「換」、一輪中途同一個位置虛線灰框「已定」 */
+.lb-lurow.v7 .lk{white-space:nowrap;}
+.lb-lurow.v7 .v7sw{flex:none;margin-left:auto;min-width:44px;height:34px;display:grid;place-items:center;border:1.5px solid #111;background:#fff;font:700 13px/1 var(--zh);letter-spacing:.1em;color:#111;}
+.lb-lurow.v7 .v7sw.lk0{border:1.5px dashed #9a9a9a;background:none;color:#6b6b6b;letter-spacing:.06em;}
+/* 底欄「櫃檯到貨」（c2 的一趟；金底黑字 11px，點擊區 62×42：底欄扣掉上框線只有 43px 高，44 會被切掉半個像素）：亮著時配件那格只留圖示（名字收掉，375 寬放不下） */
+.lb-bagline .v7ct{flex:none;align-self:center;min-height:42px;height:42px;margin-left:auto;padding:0 2px;border:0;background:none;display:flex;align-items:center;}
+.lb-bagline .v7ct span{font:700 11px/18px var(--zh);color:#111;background:#f0c75e;padding:0 6px;letter-spacing:.04em;white-space:nowrap;}
+.lb-bagline.v7new .rl .rn{display:none;}
+/* 撞主修（c1 的一趟）：「先放一件回去／先賣一件」那張單子上，那一件名字後面的小標「換主修」；小字「加星的配件一次只能帶一件。」 */
+.lb-relic .nm .v7mj,.ec-tx b .v7mj{display:inline-block;margin-left:6px;padding:0 4px;font:700 11px/16px var(--zh);letter-spacing:.04em;color:#111;background:#f0c75e;vertical-align:1px;white-space:nowrap;}
+.lb-sheet .note.v7mjn{color:var(--ink);font-weight:700;}
+/* 矮螢幕（375×548）的 v7 來客畫面：鏡頭已經縮到底（舞台 260px 不再讓），多出來的「主打○○」那一行（17px）放不下——名字折兩行的那幾輪「下一位」會把底欄擠出畫面 11.9px。
+   只在 v7 a3 的一趟（.v7a）＋有上場列（.lu）＋矮螢幕從間距收回來 15px：面板上緣 8→4、「第 n 輪」下面 4→2、來客一格內距與間距各收 1px、兩列下面各 4→3、「下一位」46→44（點擊區照樣 ≥44）。
+   頭像、稱號籤、主打籤、名字的大小都不動。實測（BUILD.md 第三段）：名字兩行時「下一位」下緣離底欄上緣 3.1px、名字一行時 16.3px */
+@media (max-height:600px){
+  .lb-night.lu.v7a{padding-top:4px;}
+  .lb-night.lu.v7a .nh{margin-bottom:2px;}
+  .lb-night.lu.v7a .nc{gap:1px;padding:1px 0;}
+  .lb-night.lu.v7a .nrow{margin-bottom:3px;}
+  .lb-night.lu.v7a .lb-lurow{margin-bottom:3px;}
+  .lb-night.lu.v7a > .lb-btn.big{min-height:44px;}
+}
+
+/* ---- v7 畫面第四段（dev/v7/ui/PLAN.md §1-j、§1-k、§1-l）：開局帶一件、規則卡補充。只有 v7 的一趟才會出現這幾個 class（v7 全關＝一個都不建，e2e-v7 V0b／V14c／V15）---- */
+/* 開局帶一件配件：挑王牌面板的殼（.apxpick.ship）＋每列一件（56px 高）；選中的那列金框＋奶油底＋右端「✓」。底欄的配件那格在挑之前先空著（.rl.v7hold） */
+.lb-sheet.v7carry .lb-opts{margin-top:10px;}
+.lb-sheet.v7carry .lb-relic{min-height:56px;width:100%;background:#fff;cursor:pointer;color:var(--ink);}
+.lb-sheet.v7carry .lb-relic.sel{border:2px solid #b8860b;padding:7px 11px;background:#fffbe9;}
+.lb-sheet.v7carry .lb-relic .ck{display:none;margin-left:auto;flex:none;font:700 13px/1 var(--zh);color:#b8860b;}
+.lb-sheet.v7carry .lb-relic.sel .ck{display:block;}
+.lb-sheet.v7carry .note{margin-top:10px;flex:none;}
+.lb-bagline .rl.v7hold{visibility:hidden;}
+/* 規則卡：六行（店主鎖的）正下方補一句色背的規則。靠左、粗體、黑字（其他小字置中灰字；這句是規則，跟六行同一邊） */
+.lb-rules .rrel.rv7{margin:5px 0 3px;text-align:left;color:var(--ink);font-weight:700;}
+/* 矮螢幕（375×548）的 v7 規則卡：上場那一段多一行（.rlu.v7l：b2／b3 的一趟）、再多色背那一句與 Lv1 就有的翻面那一段（.rv7）——學會六張小卡也不捲。
+   六行與各段的字級不動，只收行距與間距；v7 全關的一趟沒有這兩個 class，一個像素都不動 */
+@media (max-height:600px){
+  .lb-modal:has(.lb-help .rv7,.lb-help .v7l){padding-top:4px;}
+  .lb-help:has(.rv7,.v7l) .lb-rules h1{line-height:1.25;}
+  .lb-help:has(.rv7,.v7l) .lb-rules .rl li{padding:0;line-height:1.3;}
+  .lb-help:has(.rv7,.v7l) .lb-rules .rrel.rv7{margin:2px 0 1px;}
+  .lb-help:has(.rv7,.v7l) .lb-rules .rrel,.lb-help:has(.rv7,.v7l) .lb-rules .rwhy,.lb-help:has(.rv7,.v7l) .lb-rules .rfoot{line-height:1.3;}
+  .lb-help:has(.rv7,.v7l) .lb-h3{margin:2px 0 1px;line-height:1.2;}
+  .lb-help:has(.rv7,.v7l) .lb-learned{gap:3px 4px;}
+  .lb-help:has(.rv7,.v7l) .lb-learned span{padding:0 6px;}
+  .lb-help:has(.rv7,.v7l) .mfoot{margin-top:4px;padding-top:4px;padding-bottom:4px;}
+}
+
+/* ---- v8 唱片籤（dev/v8/SPEC.md §6-1；施工筆記 dev/v8/build/NOTES-U1.md）：封面左下角一行小字。白底，字色分三種：首版深紅、近全新青綠、簽名藍黑手寫感（楷書）。
+   不用金色（金色是王牌框與金邊盤的）。只有帶籤的那張才有這個元素（v8 關＝一個都不建）。各處的大小在各自的檔（duel.css 手牌、牌桌、上一手小列；這裡是面板與唱片資訊） */
+.v8t{position:absolute;left:0;bottom:0;z-index:4;display:block;max-width:100%;overflow:hidden;white-space:nowrap;pointer-events:none;
+  background:#fff;color:#a3171f;font:700 10px/13px var(--zh);padding:0 3px;letter-spacing:0;box-shadow:0 0 0 1px rgba(17,17,17,.28);}
+.v8t.mint{color:#0a7d70;}
+.v8t.sign{color:#1c2b52;font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--zh);font-weight:700;letter-spacing:.04em;}
+.lb-cv .v8t,.ec-tcv .v8t,.lu-mini .v8t{z-index:5;}
+.lb-cv .badge.store~.v8t,.lb-cv .badge.lexp~.v8t{bottom:14px;}   /* 「店內取得」那條貼著封面下緣：籤站到它上面，兩個都看得到 */
+.lu-mini .v8t{font-size:9px;line-height:11px;padding:0 2px;}
+.lu-mini .lb-fav{bottom:auto;top:0;}   /* 審查 M1：40px 小格的唱片籤在左下，「本」改放右上，不被「近全新」蓋住 */
+/* 唱片資訊多一行（封面下、年份那一帶；字色照籤） */
+.drawcard .v8line{margin:4px auto 8px;max-width:300px;font:700 12px/1.45 var(--zh);color:#a3171f;}
+.drawcard .v8line.mint{color:#0a7d70;}
+.drawcard .v8line.sign{color:#1c2b52;}
+.drawcard .v8line b{display:inline-block;margin-right:4px;padding:0 4px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.28);font-weight:700;}
+.drawcard .v8line.sign b{font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--zh);}
+
+/* ============================================================== v9 盆栽養成：特寫小卡（dev/v9/SPEC.md §4 P2；ui.js plantPopOpen）
+   貼在盆栽左邊、尾巴指向它：左邊一塊放大的特寫畫布（跟店裡同一份畫法、整數倍、pixelated；每格 4×4，矮螢幕 .k3＝3×3）、右邊字。
+   只是字卡：不擋點擊（pointer-events none），底下的箱子、熟客照點得到。字 12 級以上。
+   z 6：疊在客人、老闆平常的泡泡（.ds-say z 5）上面（它只留兩三秒；泡泡被蓋住的那一下照樣點得到），老闆第一次講的那幾句（v7s／v8s z 7）還是在它上面 */
+.pl-pop{position:absolute;z-index:6;display:flex;align-items:center;gap:8px;box-sizing:border-box;margin:0;padding:6px 8px 6px 6px;border:2px solid #111;background:#fffbe9;color:#111;text-align:left;
+  font-family:var(--zh);line-height:1.3;opacity:0;transition:opacity .15s;pointer-events:none;}
+.pl-pop.on{opacity:1;}
+.pl-pop::after{content:'';position:absolute;left:100%;top:var(--ty,50%);width:7px;height:7px;background:inherit;border:2px solid #111;border-top:0;border-left:0;transform:translate(-4px,-50%) rotate(-45deg);}
+.pl-pop .pl-cv{flex:none;display:block;width:112px;height:136px;background:#efe3c4;image-rendering:crisp-edges;image-rendering:pixelated;}
+.pl-pop.k3 .pl-cv{width:84px;height:102px;}
+.pl-pop .pl-tx{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.pl-pop.k3 .pl-tx{gap:3px;}
+.pl-pop .pl-t{font-size:14px;font-weight:700;white-space:nowrap;}
+.pl-pop .pl-t i{font-style:normal;margin-left:6px;font-size:12px;color:#8a6100;}
+.pl-pop .pl-row{display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;}
+.pl-pop u{flex:none;display:block;box-sizing:border-box;text-decoration:none;}
+.pl-pop .pl-pips{display:inline-flex;gap:2px;}
+.pl-pop .pl-pips u{width:8px;height:8px;border:1px solid #111;background:#fffbe9;}
+.pl-pop .pl-pips u.on{background:#3f8a4a;}
+.pl-pop .pl-pips.w u{border-radius:50%;}
+.pl-pop .pl-pips.w u.on{background:#2f8fd8;}
+.pl-pop .pl-sw{display:inline-flex;gap:3px;}
+.pl-pop .pl-sw u{width:12px;height:12px;border:1px solid #111;background:#fffbe9;}
+.pl-pop .pl-sw u.c{background:#4f8fe0;}
+.pl-pop .pl-sw u.o{background:#a06ddb;}
+.pl-pop .pl-sw u.h{background:#e8404f;}
+.pl-pop .pl-sw u.c,.pl-pop .pl-sw u.o,.pl-pop .pl-sw u.h{box-shadow:inset 0 0 0 2px #fffbe9;}   /* 花苞＝中間一小塊顏色 */
+.pl-pop .pl-sw u.open{box-shadow:none;}                                                       /* 開成花＝整格 */
+@media (prefers-reduced-motion:reduce){ .pl-pop{transition:none;} }
+.pl-pop .pl-got{gap:6px;}
+/* 修正 2、3：屬性名牌（色塊底下那一排＝這一盆有的顏色；「開過的花」那一排＝三種，開過的上色）。字 12、深字配三色都過 4.5:1 */
+.pl-pop .pl-lg,.pl-pop .pl-gotn{gap:3px;}
+.pl-pop .pl-nm{flex:none;display:block;box-sizing:border-box;padding:0 3px;border:1px solid #111;font-size:12px;font-weight:700;line-height:1.3;color:#111;background:#fffbe9;}
+.pl-pop .pl-nm.c{background:#4f8fe0;}
+.pl-pop .pl-nm.o{background:#a06ddb;}
+.pl-pop .pl-nm.h{background:#e8404f;}
+.pl-pop .pl-nm.no{border-color:#b9b09a;color:#6b6457;font-weight:400;}
+/* 老闆那三句（第一次澆水、提醒澆水、分株；ui.js plantSay）：不等點、到你下一個動作才收（照 v8 第一次那幾句 .v8s）＝跟 v7s／v8s 同一層，疊在名牌與特寫小卡上面 */
+.ds-say.owner.pls{z-index:7;}
+/* 老闆講王牌的那兩句（第一次看穿、「先用我送你的五張。」；ui.js stageSay 'owner a10s'）：對決裡舞台矮，泡泡會落在「你」與客人的名牌上，字不能被名牌蓋住 */
+.ds-say.owner.a10s{z-index:7;}
+/* 分株的確認單（P11；ui.js plantSplitAsk）：浮在舞台下緣的小單子，樣子照切磋邀請那一張（標題＋✕、兩行字、兩顆 52 px 的鈕）。字 12 級以上 */
+.lb-sheet.float.plsplit .pl-ask{margin-top:6px;}
+.lb-sheet.float.plsplit .pl-ask p{margin:0;font-size:13px;line-height:1.6;color:#333;word-break:normal;line-break:strict;}
+.lb-sheet.float.plsplit .two{margin-top:10px;}
+.lb-sheet.float.plsplit .two .lb-btn{min-height:52px;height:52px;}
+.lb-sheet.float.plsplit .hd .x{height:44px;margin:-6px -8px -6px 0;}
+/* v10 面板 */   /* 王牌融進遊戲（店主 2026-12-22）：背包鈕上的王牌小封面、背包面板金框、挑王牌、老闆的五張、點老闆、換王牌 */
+.lb-bagline .bag .bga[hidden]{display:none;}
+.lb-bagline .bag .bga{flex:none;display:inline-block;width:24px;height:24px;margin-right:6px;vertical-align:-7px;object-fit:cover;border:2px solid var(--gold);background:#fff;}
+.lb-sheet.float.bag .acet .lb-cv{outline:3px solid var(--gold);outline-offset:0;}
+.lb-sheet.float.bag .lb-pick .acet .a10sw{font-size:12px;}
+.lb-ct .afx{display:block;margin-top:3px;font:700 12px/16px var(--zh);color:var(--ink);text-align:center;white-space:nowrap;}   /* v10：背包裡的王牌，封面下寫它會做什麼 */
+.lb-ct .sdtag.at{margin-top:4px;font-size:12px;line-height:17px;color:#fff;background:var(--gold);letter-spacing:.08em;}
+.lb-ct .acex .al.one.ab10{font-size:12px;line-height:17px;color:#333;white-space:nowrap;}
+.lb-sheet.acepick .note.detail.ten{margin-top:8px;font-size:13px;line-height:1.55;color:#333;}
+.lb-sheet.acepick .note.detail.ten .wh{display:block;font-size:14px;line-height:1.5;color:var(--ink);}
+.lb-sheet.acepick .note.detail.ten .ab{display:block;}
+.lb-sheet.acepick .note.detail.ten .ab b{color:var(--cream-ink,#5a4a10);}
+.lb-sheet.acepick .note.detail.ten .fp{display:flex;align-items:center;margin-top:3px;font-size:12px;color:var(--gray2);}
+/* 老闆送的那五張：一頁看得完（封面小一點，名字與星數同一行、一句話最多兩行） */
+.lb-recs.five{gap:7px;}
+.lb-recs.five .rc .lb-cv{width:46px !important;height:46px !important;}
+.lb-recs.five .rc .t{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;}
+.lb-recs.five .rc .al{order:1;flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lb-recs.five .rc .ar{order:2;flex:1 1 0;min-width:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;}
+.lb-recs.five .rc .stars{order:3;flex:none;margin-top:0;}
+.lb-recs.five .rc .pt{order:4;flex-basis:100%;margin-top:1px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+/* 點老闆：你帶著的那張，跟它會做什麼 */
+.lb-sheet.owner.ten .ow-ace{display:flex;gap:12px;align-items:center;margin:8px 0 2px;flex:none;}
+.lb-sheet.owner.ten .ow-ace .lb-cv{flex:none;width:84px;height:84px;border:3px solid var(--gold);}
+.lb-sheet.owner.ten .ow-ace .t{min-width:0;flex:1;}
+.lb-sheet.owner.ten .ow-ace .k{display:inline-block;padding:0 7px;font-size:12px;line-height:18px;letter-spacing:.08em;color:#fff;background:var(--gold);}
+.lb-sheet.owner.ten .ow-ace .al{margin-top:3px;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lb-sheet.owner.ten .ow-ace .tx{margin:3px 0 0;font-size:13px;line-height:1.5;color:#333;}
+.lb-sheet.owner.ten .ow-ace .lf{margin:3px 0 0;font-size:12px;line-height:1.45;color:var(--gray2);}
+.lb-sheet.owner.ten .two{margin-top:10px;}
+/* 換王牌：兩張大封面，下面寫它會做什麼 */
+.lb-sheet.apxpick.ten .apx-tabs[hidden]{display:none;}
+.lb-sheet.apxpick.ten .apx-grid{max-width:304px;gap:16px;}
+.lb-sheet.apxpick.ten .apx-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:336px;gap:12px;}   /* 舊存檔多一張以前帶過的 */
+.lb-sheet.apxpick.ten .apx-c .nm{margin-top:5px;font-size:14px;line-height:19px;}
+.lb-sheet.apxpick.ten .apx-det{min-height:calc(2 * 1.55em);font-size:13px;}
+.lb-sheet.apxpick.ten .apx-enc{font-size:13px;}
+.lb-sheet.apxpick.ten .apx-sw{font-size:12px;}
+@media (max-height:600px){
+  .lb-recs.five{gap:5px;}
+  .lb-recs.five .rc .lb-cv{width:42px !important;height:42px !important;}
+  .lb-sheet.owner.ten .ow-ace .lb-cv{width:72px;height:72px;}
+  .lb-sheet.apxpick.ten .apx-grid{max-width:236px;gap:12px;}
+  .lb-sheet.apxpick.ten .apx-grid.n3{max-width:300px;gap:10px;}
+  .lb-sheet.apxpick.ten .apx-det{font-size:12px;}
+}
+/* v10：規則卡少了翻面那一段，說明字都放到 12 級；761–880 高的視窗（一般筆電）三角收小，不捲 */
+.lb-help .lb-rules.a10 .rrel,.lb-help .lb-rules.a10 .rrel.rlu,.lb-help .lb-rules.a10 .rwhy,.lb-help .lb-rules.a10 .rfoot{font-size:12px;}
+.lb-help:has(.lb-rules.a10) .lb-h3,.lb-help:has(.lb-rules.a10) .lb-learned span{font-size:12px;}
+.lb-rules.a10 .ln{display:block;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;}
+@media (min-height:761px) and (max-height:880px){ .lb-help .lb-rules.a10 .tri{max-width:200px;} }
+@media (min-height:881px) and (max-height:960px){ .lb-help .lb-rules.a10 .tri{max-width:216px;} }
+@media (min-height:601px) and (max-height:700px){   /* 學會六張小卡也不捲（360×640、390×664）：字級不動，只收行距與間距 */
+  .lb-help .lb-rules.a10 .rl li{padding:2px 0;line-height:1.36;}
+  .lb-help .lb-rules.a10 .rrel,.lb-help .lb-rules.a10 .rwhy{margin-top:3px;line-height:1.35;}
+  .lb-help .lb-rules.a10 .rrel.rv7{margin:3px 0 2px;}
+  .lb-help .lb-rules.a10 .rfoot{margin-top:2px;line-height:1.35;}
+  .lb-help:has(.lb-rules.a10) .lb-h3{margin:4px 0 3px;line-height:1.2;}
+  .lb-help:has(.lb-rules.a10) .lb-learned{gap:3px 4px;}
+  .lb-help:has(.lb-rules.a10) .lb-learned span{padding:0 5px;}
+  .lb-help:has(.lb-rules.a10) .mfoot{margin-top:5px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px));}
+}
