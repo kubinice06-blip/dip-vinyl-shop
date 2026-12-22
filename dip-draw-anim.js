@@ -164,6 +164,8 @@
     const profile = o.profile || 'front';
     const host = o.host;
     if (!host) return null;
+    // 手機開了「減少動態」：閃卡每秒 5～6 下，直接不播，呼叫端會改顯示「分析中…／挖掘中…」
+    if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
     const known = cfgCache[profile];
     if (known && known.enabled === false) return null;    // 已知停用 → 呼叫端自理
 

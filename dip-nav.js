@@ -1,0 +1,141 @@
+/* 全站共用的導覽列與像素圖示（2026-12-23）。
+ *
+ * 圖示五張都是照店主提供的原圖逐格描出來的（找一張來聽、店內挖寶、品味生死鬥、你的收藏、放大鏡），
+ * 原本寫死在 index.html；導覽列要在首頁以外的頁面（品味生死鬥、音樂地圖）一起出現，所以搬到這支共用。
+ * 改圖請照原圖重描，不要憑印象畫（前六版都不像，見 PROJECT_MEMORY）。
+ *
+ *   DipNav.icon(name, size)   回一段 <svg>；黑色格子是 currentColor，深色底會自動反白
+ *   DipNav.mountIcons(root)   把 [data-hubico] 補上圖示
+ *   DipNav.mount(active)      在 <body> 開頭插入整條頂欄與導覽（index.html 自己有寫死的 HTML，不走這支）
+ */
+(function (global) {
+  'use strict';
+  const HUB_PIX = {
+    // 直接照抄店主提供的 find_a_record.jpg：由 scratchpad/trace.js 逐格讀取原圖像素轉成，
+    // 不是憑印象重畫（憑印象畫了六版都不像，這點別再重蹈覆轍）
+    pick: [
+      '................................', '.................kkkkkkkkkk.....', '..............kkkkssssssssk.....',
+      '...........kkkksssssssssssk.....', '..........kkssssssssssssssk.....', '.........kksssssssssssssssk.....',
+      '........kkssssssssssssskkkk.....', '........kssskkkssssssskk........', '.......kssskwwkkssssskk.........',
+      '.......ksskkkkkksssssk..........', '.......kskkkkkkksssskk..........', '.......kkkkkkkkkssskk...........',
+      '.......kkkkskkkssskkkk..........', '......kkksskkkssskkkkkk.........', '......kkskkkkksskkkkkkkk........',
+      '.....kkskkkskksskkkkkkkkk.......', '.....kskkkskkkkkkkkkkkkkk.......', '....kkskkskkkwwwkkkkkkkkkk......',
+      '....kkkkkkkkwwwwwkkkkkkkkk......', '....kkkkkkkkwwwwwkkkkkkkkk......', '....kkkkkkkkwwkwwkkkkkkkkk......',
+      '....kkkkkkkkwwwwwkkkkkkkkk......', '....kkkkkkkkkwwwkkkkskskkk......', '.....kkkkkkkkkkkkkkskkskk.......',
+      '.....kkkkkkkkkkkksskkskkk.......', '......kkkkkkkkkkkkkkskkk........', '.......kkkkkkkkkkkkskkk.........',
+      '........kkkkkkkkksskkk..........', '........kkkkkkkkkkkkk...........', '..........kkkkkkkkk.............',
+      '................................', '................................',
+    ],
+    // 交叉雙劍（品味生死鬥）：刀身 2 格寬、金護手與刀身垂直、握把與金劍柄頭。
+    // 刀身畫 3 格寬會讓交叉處糊成一團；45 度斜線要沿軸鋪實心方塊，用垂直位移會變點狀虛線
+    // 兩張唱片對撞（品味生死鬥）：直接照抄店主提供的 battle.jpg，
+    // 由 scratchpad/trace2.js 逐格讀取原圖像素轉成（原圖就是 49 格見方）
+    battle: [
+      '.................................................', '.................................................', '.................................................',
+      '.................................................', '..............kkkkkkkk...........................', '............kkkkkkkkkkkk.........k...............',
+      '..........kkkkkkkkkkkkkkkk......kkk...k..........', '.........kkkkkkkkkkkkkkkkkk.....kkk...k..........', '........kkkkkkkkkkkkkkkkkkkk.....kk..k...........',
+      '.......kkkkkkkkkkkkkkkkkkkkkk....k...k.....k.....', '......kkkkkkkkkkkkkkkkkkkkkkkk......k.....k......', '.....kkkkkkkkkkkkkkkkkkkkkkkkkk....k.....k.......',
+      '.....kkkkkkkkkkkkkkkkkkkkkkkkkk....k....k........', '.....kkkkkkkkkkrrrrrrkkkkkkkkkk...k....k.........', '....kkkkkkkkkkrrrrrrrrkkkkkkkkkk..k...k..........',
+      '....kkkkkkkkkrrrrrrrrrrkkkkkkkkk....k....kkgk....', '....kkkkkkkkkrrrrrrrrrrkkkkkkkkk.........kggk....', '....kkkkkkkkkrrrrrrrrrrkkkkkkkkk.....kk..kkk.....',
+      '....kkkkkkkkkrrrrrrrrrrkkkkkkkkwkkkk.............', '....kkkkkkkkkkrrrrrrrrkkkkkkkkwkkwwwkkk..........', '.....kkkkkkkkkkrrrrrrkkkkkkkwwkwwwkkwwwk.........',
+      '.....kkkkkkkkkkkkkkkkkkkkkkwwkkkkkwwwwwwk........', '......kkkkkkkkkkkkkkkkkkkkkwkkkkwwwkkwwwwk.......', '......kkkkkkkkkkkkkkkkkkkkwkwkwwkwwwwwwwwwk......',
+      '.......kkkkkkkkkkkkkkkkkkwkwwwwwwkkwwwwwwwk......', '........kkkkkkkkkkkkkkkkwkwwwwwwwwwwwwwwwwwk.....', '.........kkkkkkkkkkkkkkwkwkwwkkkkkwwwwwwwwwk.....',
+      '..........kkkkkkkkkkkkwwkwkwkgggggkwwwwwwwwwk....', '............kkkkkkkkkwwkwwwkgggggggkwwwwwwwwk....', '..............kkkkkwwwkkwwkgggggggggkwwwwwwwk....',
+      '......kk...k......kkwwwwwwkggggkggggkwwwwwwwk....', '.....kkkk.....k...kkwkwwkwkgggggggggkwwwwwwwk....', '.....kkkk........kkwwkwwkwkgggggggggkwwwwwwwk....',
+      '...........k.....kwwkwwkwwkggggggggkwwwwwwwwk....', '..........kk.....kwkkwwkwwwkggggggkkwwwwwwwwk....', '.........k......k.kkwwwkwwwwkgggggkwwwwwwwwk.....',
+      '.............k.....kwwwwwwwwwkkkkwwwwwwwwwwk.....', '............k.......kwwwwwwwwwwwwwwwwwwwwwk......', '...........k........kwwwwwwwwwwwwwwwwwwwwwk......',
+      '..........k.....kk...kwwwwwwwwwwwwwwwwwwwk.......', '.........k.....k.k....kwwwwwwwwwwwwwwwwwk........', '........k......k.k.....kwwwwwwwwwwwwwwwk.........',
+      '.......k.........k......kkwwwwwwwwwwwkk..........', '..........................kkwwwwwwwkk............', '............................kkkkkkk..............',
+      '.................................................', '.................................................', '.................................................',
+      '.................................................',
+    ],
+    // 兩層唱片櫃（你的收藏），上層一張金色的是你的招牌盤。
+    // 刻意畫小：墨水佔滿畫布時，跟其他圖示並排會顯得特別大
+    crate: [
+      '................................', '................................', '................................',
+      '................................', '....kkkkkkkkkkkkkkkkkkkkkkkkkk..', '....k........................k..',
+      '....k.k..k..k..g..k..k..k..k.k..', '....k.k..k..k..g..k..k..k..k.k..', '....k.k..k..k..g..k..k..k..k.k..',
+      '....k.k..k..k..g..k..k..k..k.k..', '....k.k..k..k..g..k..k..k..k.k..', '....k.k..k..k..g..k..k..k..k.k..',
+      '....k.k..k..k..g..k..k..k..k.k..', '....k.k..k..k..g..k..k..k..k.k..', '....k........................k..',
+      '....kkkkkkkkkkkkkkkkkkkkkkkkkk..', '....k........................k..', '....k.k..k..k..k..k..k..k..k.k..',
+      '....k.k..k..k..k..k..k..k..k.k..', '....k.k..k..k..k..k..k..k..k.k..', '....k.k..k..k..k..k..k..k..k.k..',
+      '....k.k..k..k..k..k..k..k..k.k..', '....k.k..k..k..k..k..k..k..k.k..', '....k.k..k..k..k..k..k..k..k.k..',
+      '....k.k..k..k..k..k..k..k..k.k..', '....kkkkkkkkkkkkkkkkkkkkkkkkkk..', '......k....................k....',
+      '......k....................k....', '................................', '................................',
+      '................................', '................................',
+    ],
+    // 唱片箱（店內挖寶）：45 度等角的木頭唱片箱，裡面插滿直立唱片，照店主 2026-10-07 手繪草圖。
+    // 木色四階（o 亮面、b 高光、n 暗面、m 深木輪廓／接縫／提把孔）；唱片黑封套＋灰頂邊與書背，金、紅各一張點綴。
+    // 由 scripts/icons/gen-shopcrate.py 用等角投影產生，改圖請改生成器再貼回。
+    shopcrate: [
+      '................................', '................................', '................................',
+      '................................', '................................', '................................',
+      '............kkdkd...............', '........kd..rrkkdkd.............', '........gkkddrrrkkdkd...........',
+      '........gggkkddrrrkkdkd.........', '......kdgggggkkddrrrkkdkd.......', '......kkkdgggggkkddrrrkkdkd.....',
+      '.....mkkkkkdgggggkkddrrrdkd.....', '...mm.kkkkkkkdgggggkdkdrdkd.....', '...mb.kkkkkkkkkdggggdkdrdkdmm...',
+      '...mobbkkkkkkkkkkdggdkdrdkdoom..', '...mooobbkkkkkkkkkdgdkdrdoonnm..', '...mooooobbkkkkkkkdgdkdoonnnnm..',
+      '...mnoooooobbkkkkkdgdoonnnnnnm..', '...monnoooooobbkkkdoonnmmnnmmm..', '...mooonnoooooobboonnmmnnmmnnm..',
+      '...mooooonnoooooomnnnnnmmnnnnm..', '...mmoooooonnoooomnnnmmnnnnnnm..', '.....mmoooooonnoomnmmnnnnnnmmm..',
+      '.......mmoooooonnmmnnnnnnmm.....', '.........mmoooooomnnnnnmm.......', '...........mmoooomnnnmm.........',
+      '.............mmoomnmm...........', '...............mmmm.............', '.................m..............',
+      '................................', '................................',
+    ],
+    // 放大鏡（搜尋專輯）：刻意畫小一圈——墨水佔滿畫布時，跟其他圖示並排會顯得特別大
+    lens: [
+      '................................', '................................', '................................',
+      '................................', '..........kkk...................', '........kkkkkkk.................',
+      '......kkk.....kkk...............', '......kk.......kk...............', '.....kkggg......kk..............',
+      '.....k.ggg.......k..............', '....kk...........kk.............', '....kk...........kk.............',
+      '....kk...........kk.............', '.....k...........k..............', '.....kk.........kk..............',
+      '......kk.......kkk..............', '......kkk.....kkkkk.............', '........kkkkkkkkkkkk............',
+      '..........kkk...kkkkk...........', '.................kkkkk..........', '..................kkkkk.........',
+      '...................kkkk.........', '....................kkk.........', '................................',
+      '................................', '................................', '................................',
+      '................................', '................................', '................................',
+      '................................', '................................',
+    ],
+  };
+  function hubPixSvg(rows, size) {
+    // o／b／n／m：唱片箱的木色（亮面／高光／暗面／深木），2026-10-07
+    const pal = { k: 'currentColor', g: '#b8860b', s: '#e8b48c', r: '#c11628', w: '#fff', d: '#888', e: '#d8d8d8', o: '#c08a52', b: '#e0b480', n: '#8f5f32', m: '#5c3a1c' };
+    const w = rows[0].length, h = rows.length;
+    let rects = '';
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const c = pal[row[x]];
+        if (c) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+      }
+    });
+    return `<svg width="${size}" height="${Math.round(size * h / w)}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+  }
+  const icon = (name, size) => (HUB_PIX[name] ? hubPixSvg(HUB_PIX[name], size || 32) : '');
+  function mountIcons(root) {
+    (root || document).querySelectorAll('[data-hubico]').forEach(el => {
+      if (el.querySelector('svg')) return;
+      el.insertAdjacentHTML('afterbegin', icon(el.dataset.hubico, Number(el.dataset.icoSize) || 32));
+    });
+  }
+
+  // 順序＝原本首頁由上到下的順序；名稱都是既有的，不另外取新名字
+  const ITEMS = [
+    ['home', '/', 'pick', '歌荒救星'],
+    ['records', '/records/', 'shopcrate', '店內挖寶'],
+    ['pvp', '/pvp.html', 'battle', '品味生死鬥'],
+    ['album-search', '/#album-search', 'lens', '搜尋專輯'],
+    ['collection', '/#collection', 'crate', '你的收藏'],
+  ];
+  function navHtml(active) {
+    return ITEMS.map(([id, href, ico, name]) =>
+      `<a class="nav-item${id === active ? ' on' : ''}" href="${href}" data-nav="${id}"${id === active ? ' aria-current="page"' : ''}><span class="nav-ico" data-hubico="${ico}"></span><span class="nav-name">${name}</span></a>`).join('');
+  }
+  function mount(active) {
+    const bar = document.createElement('header');
+    bar.className = 'site-top';
+    bar.innerHTML = `<a class="site-logo" href="/" aria-label="沾記唱片，回首頁"><img alt="沾記唱片" src="/logo-tc.png?v=4" width="134" height="36"></a><nav class="site-nav" aria-label="主選單">${navHtml(active)}</nav>`;
+    document.body.insertBefore(bar, document.body.firstChild);
+    document.body.classList.add('has-nav');
+    mountIcons(bar);
+  }
+
+  global.DipNav = { icon, mountIcons, mount, navHtml, ITEMS };
+})(window);

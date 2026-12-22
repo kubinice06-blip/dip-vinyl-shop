@@ -72,7 +72,8 @@
   }
 
   /* online：Firestore items（已過濾在售）；inventory：門市 items[]
-   * extra：{ seed, descs, descEdits, pending } 都可省略 */
+   * extra：{ seed, descs, descEdits, pending } 都可省略。
+   * seed 給卡池列或 data/shop/cards.json 的 rows（同樣的前九欄，另帶封面與開場一句） */
   function merge(online, inventory, extra) {
     const x = extra || {};
     const seedBy = new Map((x.seed || []).map(r => [keyOf(r[0], r[1]), r]));
@@ -99,7 +100,7 @@
         genres: cleanGenres((it.genres && it.genres.length) ? it.genres : m.genres),
         price: Number(it.priceNT) > 0 ? Number(it.priceNT) : null,
         condition: it.condition || '', pressingYear: it.pressingYear || null, pressing: '', edition: '', obi: false,
-        inStore: true, online: null, photos: [], cover: m.cover || (row && row[9]) || '',
+        inStore: true, online: null, photos: [], cover: m.cover || (row && row[9]) || '', hook: (row && row[10]) || '',
         text: String((edit && edit.text) || (def && def.text) || '').trim(), textFrom: 'shop',
         rarity: rarityOf(row, axes), axes, inPool: !!row,
         added: dateOf(it.firstSeen),
@@ -128,7 +129,7 @@
           id: 'on-' + p.id, key, artist: p.artist || '', album: name, format: '',
           year: (row && Number(row[6])) || null, genres: cleanGenres(p.genre), price,
           condition: '', pressingYear: null, pressing: '', edition: '', obi: false,
-          inStore: false, online: null, photos: [], cover: '', text: '', textFrom: 'item',
+          inStore: false, online: null, photos: [], cover: (row && row[9]) || '', hook: (row && row[10]) || '', text: '', textFrom: 'item',
           rarity: rarityOf(row, axes), axes, inPool: !!row, added: '',
         };
         recs.push(rec);
@@ -193,14 +194,17 @@
     electronic: ['Electronic'], classical: ['Classical', 'Soundtrack'], world: ['Reggae', 'World', 'Folk'], blues: ['Soul', 'Jazz', 'Rock'],
   };
   function similar(recs, poolGenres, n, exceptKey, rnd) {
-    const want = [...new Set(listOf(poolGenres).flatMap(g => POOL_TO_SHOP[g] || []))];
+    const want = [...new Set(listOf(poolGenres).flatMap(g => POOL_TO_SHOP[g] || [g]))];   // 卡池的小寫 id 或門市詞彙都收
     const usable = recs.filter(r => r.key !== exceptKey && (r.photos.length || r.cover));
     const score = r => { const i = want.findIndex(g => r.genres.includes(g)); return i < 0 ? 0 : 10 - i; };
     return shuffle(usable, rnd).sort((a, b) => score(b) - score(a)).slice(0, n);
   }
 
   const money = n => (n ? 'NT$ ' + Number(n).toLocaleString('en-US') : '');
+  // 唱片界通用的品相縮寫，不是老客人看不懂，旁邊補一句白話
+  const CONDITION_ZH = { M: '全新', NM: '近全新', 'M-': '近全新', EX: '極佳', 'EX+': '極佳', 'VG+': '很好', VG: '好', 'VG-': '有使用痕跡', 'G+': '有明顯使用痕跡', G: '有明顯使用痕跡' };
+  const conditionZh = c => CONDITION_ZH[String(c || '').trim().toUpperCase()] || '';
 
-  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, shuffle, indexByKey, similar, money, SORTS, foldKanji, plain, words, hit };
+  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, shuffle, indexByKey, similar, money, conditionZh, SORTS, foldKanji, plain, words, hit };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.DipShop;
 })(typeof window !== 'undefined' ? window : globalThis);
