@@ -40,7 +40,7 @@
 
   // 日文新字體 → 台灣正體（2026-10-23 店主：打「久石讓」只搜到 Piano Stories，卡池的吉卜力原聲帶全寫「久石譲」）。
   // 「の」也折成「之」，讓「風之谷」對得上「風の谷のナウシカ」。只用在搜尋比對，不影響顯示。
-  const JP_TW = '譲讓沢澤広廣竜龍斉齊辺邊浜濱桜櫻恵惠栄榮来來気氣楽樂図圖国國黒黑売賣読讀歩步戦戰鉄鐵薬藥蔵藏駅驛円圓声聲学學絵繪伝傳転轉対對単單関關険險験驗剣劍応應帰歸写寫実實権權歓歡観觀発發様樣横橫縄繩麺麵鶏雞亜亞悪惡圧壓囲圍隠隱営營駆驅区區経經継繼軽輕県縣検檢姫姬涙淚戸戶争爭静靜謡謠揺搖遥遙渋澀拝拜緑綠録錄蛍螢猫貓雑雜数數稲稻総總聴聽帯帶弾彈団團断斷虫蟲灯燈当當徳德独獨乗乘脳腦拡擴覚覺巻卷旧舊挙舉暁曉恋戀芸藝撃擊号號済濟斎齋参參残殘糸絲歯齒児兒寿壽従從獣獸処處将將焼燒証證条條状狀嬢孃触觸尽盡酔醉穂穗随隨瀬瀨銭錢双雙荘莊捜搜巣巢装裝騒騷増增臓臟属屬続續体體滝瀧択擇担擔遅遲昼晝点點悩惱髪髮抜拔晩晚蛮蠻払拂仏佛変變宝寶豊豐没沒万萬満滿黙默訳譯誉譽頼賴乱亂覧覽両兩猟獵塁壘励勵礼禮霊靈齢齡炉爐労勞楼樓湾灣亀龜戻戾歳歲説說鋭銳悦悅脱脫税稅彦彥勲勳浅淺会會薫薰寛寬顕顯絶絕奥奧殻殼恒恆聡聰黄黃仮假壊壞顔顏戯戲郷鄉渓溪鉱礦姉姊辞辭舎舍闘鬥廃廢弥彌縁緣温溫画畫懐懷陥陷専專挿插庁廳盗盜歴歷産產呉吳収收潜潛眞真の之';
+  const JP_TW = '臺台譲讓沢澤広廣竜龍斉齊辺邊浜濱桜櫻恵惠栄榮来來気氣楽樂図圖国國黒黑売賣読讀歩步戦戰鉄鐵薬藥蔵藏駅驛円圓声聲学學絵繪伝傳転轉対對単單関關険險験驗剣劍応應帰歸写寫実實権權歓歡観觀発發様樣横橫縄繩麺麵鶏雞亜亞悪惡圧壓囲圍隠隱営營駆驅区區経經継繼軽輕県縣検檢姫姬涙淚戸戶争爭静靜謡謠揺搖遥遙渋澀拝拜緑綠録錄蛍螢猫貓雑雜数數稲稻総總聴聽帯帶弾彈団團断斷虫蟲灯燈当當徳德独獨乗乘脳腦拡擴覚覺巻卷旧舊挙舉暁曉恋戀芸藝撃擊号號済濟斎齋参參残殘糸絲歯齒児兒寿壽従從獣獸処處将將焼燒証證条條状狀嬢孃触觸尽盡酔醉穂穗随隨瀬瀨銭錢双雙荘莊捜搜巣巢装裝騒騷増增臓臟属屬続續体體滝瀧択擇担擔遅遲昼晝点點悩惱髪髮抜拔晩晚蛮蠻払拂仏佛変變宝寶豊豐没沒万萬満滿黙默訳譯誉譽頼賴乱亂覧覽両兩猟獵塁壘励勵礼禮霊靈齢齡炉爐労勞楼樓湾灣亀龜戻戾歳歲説說鋭銳悦悅脱脫税稅彦彥勲勳浅淺会會薫薰寛寬顕顯絶絕奥奧殻殼恒恆聡聰黄黃仮假壊壞顔顏戯戲郷鄉渓溪鉱礦姉姊辞辭舎舍闘鬥廃廢弥彌縁緣温溫画畫懐懷陥陷専專挿插庁廳盗盜歴歷産產呉吳収收潜潛眞真の之';
   const JP_TW_MAP = new Map();
   { const chars = [...JP_TW]; for (let i = 0; i + 1 < chars.length; i += 2) JP_TW_MAP.set(chars[i], chars[i + 1]); }
   const foldKanji = s => String(s || '').replace(/[\u3040-\u30ff\u3400-\u9fff]/g, ch => JP_TW_MAP.get(ch) || ch);
@@ -49,8 +49,18 @@
   const bare = s => (/[^\x00-\x7f]/.test(s) ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[øłđæœßı]/gi, ch => LATIN[ch.toLowerCase()] || ch) : s);
   const plain = s => norm(foldKanji(bare(String(s || '').normalize('NFKC'))));
   // 關鍵字照空白拆開，每個字都要找得到：「coltrane crescent」「爵士 1972」都有結果
-  const words = q => String(q || '').normalize('NFKC').split(/[\s\u3000]+/).map(plain).filter(Boolean);
-  const hit = (hay, ws) => ws.every(w => hay.includes(w));
+  // 「and」不拿來比：團名多半寫「&」，打「Bob Marley and the Wailers」也要找得到（只打 and 的話照舊）
+  const words = q => { const w = String(q || '').normalize('NFKC').split(/[\s\u3000]+/).map(plain).filter(Boolean), k = w.filter(x => x !== 'and'); return k.length ? k : w; };
+  // 四個字母以內的英文字要從單字開頭中：不然打「YMO」會先看到 SaturdaY MOrning。R.E.M. 中間有點、接在中日文後面的都算開頭
+  const mark = s => ' ' + bare(String(s || '').normalize('NFKC')).toLowerCase().replace(/([^\x00-\x7f])(?=[a-z0-9])/g, '$1 ').split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ');
+  // 團名縮寫：打「YMO」要找得到 Yellow Magic Orchestra（三到五個字的團名才算）
+  const initials = s => { const w = mark(s).trim().split(' '); return w.length > 2 && w.length < 6 ? w.map(x => x[0]).join('') : ''; };
+  const short = w => w.length <= 4 && /^[a-z0-9]+$/.test(w);
+  // names：這一列原本的名字（函式，短字真的中了才拿來細看）
+  const hit = (hay, ws, names) => {
+    let marks = null;
+    return ws.every(w => hay.includes(w) && (!names || !short(w) || new RegExp(' ' + [...w].join(' ?')).test(marks = marks ?? names().map(mark).join(' |'))));
+  };
 
   const GENRE_ZH = {
     Jazz: '爵士', Soul: '靈魂', 'R&B': '節奏藍調', 'Hip-Hop': '嘻哈', Rock: '搖滾', Folk: '民謠',
@@ -194,18 +204,19 @@
   }
   // 一張唱片能被哪些字找到：藝人、專輯，書店標價單與線上商品的寫法（aka）也算。
   // field：artist｜album｜all 只比名字（搜尋專輯用）；不給就連曲風中英文、年份一起比（店內挖寶用）
-  const hayOf = (r, field) => [
+  const namesOf = (r, field) => [
     ...(field === 'album' ? [] : [r.artist, ...r.aka.map(a => a[0])]),
     ...(field === 'artist' ? [] : [r.album, ...r.aka.map(a => a[1])]),
     ...(field ? [] : [...r.genres, ...r.genres.map(genreZh), r.year]),
-  ].map(plain).join('|');
+  ];
+  const has = (r, ws, field) => hit(namesOf(r, field).map(plain).join('|'), ws, () => namesOf(r, field)) || (field !== 'album' && ws.length === 1 && initials(r.artist) === ws[0]);
   // f：{ q, genre, onlineOnly, sort }；recs 傳進來時已洗過牌，random 就沿用那個順序
   function filter(recs, f) {
     const o = f || {};
     const ws = words(o.q);
     const out = recs.filter(r => (!o.genre || r.genres.includes(o.genre))
       && (!o.onlineOnly || !!r.online)
-      && (!ws.length || hit(hayOf(r), ws)));
+      && (!ws.length || has(r, ws)));
     const cmp = SORTS[o.sort];
     return cmp ? out.sort(cmp) : out;
   }
@@ -214,6 +225,8 @@
   function indexByKey(recs) {
     const m = new Map();
     for (const r of recs) { const had = m.get(r.key); if (!had || (r.online && !had.online)) m.set(r.key, r); }     // 同名兩張：可線上訂的優先
+    // 舊站收進唱片櫃的用的是線上品名、標價單寫法：一樣認得
+    for (const r of recs) for (const [a, n] of r.aka) { const k = keyOf(a, stripFormat(n)); if (!m.has(k)) m.set(k, r); }
     return m;
   }
 
@@ -247,6 +260,6 @@
   const CONDITION_ZH = { M: '全新', NM: '近全新', 'M-': '近全新', EX: '極佳', 'EX+': '極佳', 'VG+': '很好', VG: '好', 'VG-': '有使用痕跡', 'G+': '有明顯使用痕跡', G: '有明顯使用痕跡' };
   const conditionZh = c => CONDITION_ZH[String(c || '').trim().toUpperCase()] || '';
 
-  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, hayOf, codesOf, shuffle, indexByKey, similar, money, conditionZh, pressingZh, albumCode, SORTS, foldKanji, plain, words, hit };
+  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, has, initials, codesOf, shuffle, indexByKey, similar, money, conditionZh, pressingZh, albumCode, SORTS, foldKanji, plain, words, hit };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.DipShop;
 })(typeof window !== 'undefined' ? window : globalThis);

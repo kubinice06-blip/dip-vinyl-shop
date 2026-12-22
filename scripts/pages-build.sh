@@ -15,8 +15,8 @@
 # `data/` 底下只拿掉前台沒有任何程式會讀的產線中間檔（逐檔 grep 過），`data/shop/print/` 是印刷檔，留著。
 set -euo pipefail
 
-# 店內唱片的卡面資料照最新的卡池與門市清單重組（離線、不連網）；做不出來就用 repo 裡那份
-node scripts/build-shop-cards.mjs || echo "⚠ data/shop/cards.json 沒重組，沿用 repo 裡的"
+# 店內唱片的卡面資料照最新的卡池、門市清單與後台現在的封面重組；連不上資料庫就沿用舊封面，做不出來就用 repo 裡那份
+node scripts/build-shop-cards.mjs --covers || echo "⚠ data/shop/cards.json 沒重組，沿用 repo 裡的"
 
 OUT=dist
 rm -rf "$OUT"

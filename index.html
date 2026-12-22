@@ -402,7 +402,7 @@
       // 點名字就到自己的唱片櫃；登出在「你的收藏」標題右邊，手機頂欄才放得下購物車與聲音開關
       el.innerHTML = `<a class="auth-name" href="/#collection" data-nav="collection" title="我的唱片櫃">${escapeCollectionHtml(currentUser.displayName || '會員')}</a>`;
     } else {
-      el.innerHTML = `<button class="auth-btn" id="signInBtn" type="button" aria-label="註冊 / 登入"><span class="auth-long">註冊 / </span>登入</button>`;
+      el.innerHTML = `<button class="auth-btn" id="signInBtn" type="button" aria-label="註冊 / 登入"><span>登入</span><span class="auth-long">註冊 /</span></button>`;
       el.querySelector('#signInBtn').addEventListener('click', signInWithGoogle);
     }
   }
@@ -1299,11 +1299,11 @@
   }
   async function loadShopLive(ask) {
     const [items, live] = await ask;
-    if (Array.isArray(live?.items) && live.items.length) { _shopBase.items = live.items; _shopBase.at = live.snapshotAt || live.updatedAt || _shopBase.at; }
+    if (Array.isArray(live?.items) && live.items.length) { _shopBase.items = live.items; _shopBase.at = live.notionFetchedAt || live.syncedAt || _shopBase.at; }        // 日期欄位是後台「從 Notion 重新整理」存檔時寫的
     if (items) {
       all = items.on; shopLive = true;
       // 店主賣掉一張是按「移至下架區」。書店清單是手動更新的，清單日期之後才下架的，那份清單還不知道，這裡先拿掉
-      _shopBase.gone = items.gone.filter(p => Date.parse(p._at) > Date.parse(_shopBase.at));
+      _shopBase.gone = items.gone.filter(p => Date.parse(p._at) > +new Date(_shopBase.at));
     }
     buildShop();
     if (items) reconcileCart();
@@ -1547,6 +1547,14 @@
     const el = id => document.getElementById(id);
     // 唱片櫃那邊有唱盤在播，開詳情不插播；其他地方比照搜尋頁：點開就在背景放 30 秒（開關關著就不出聲）
     if (d.from !== 'coll') { gpEnsurePlayer(); if (window.DipPlayer?.autoplayPreference?.() === 'on') void playInline(el('cdPlay'), d, { manual: false }); }
+    // 清單上的封面是上次更新網站時存的。店主之後在後台換過的話，打開這張就會問到新的，清單跟著換
+    if (r && !r.photos.length) void catalogCover(artist, album).then(u => {
+      const row = u && u !== r.cover && _shopBase.seed.find(x => DipShop.keyOf(x[0], x[1]) === r.key);
+      if (!row) return;
+      row[9] = u;
+      if (mine()) d.coverUrl = u;
+      buildShop();
+    });
     // 介紹與後台設定同時查，不要一個等一個
     const shopText = d.from === 'shop' ? loadShopDescs().then(m => m.get(shopKeyOf(artist, album)) || r?.text || '').catch(() => r?.text || '') : '';
     if (shopText) void shopText.then(t => { if (t && mine()) el('cdDesc').textContent = t; });      // 門市版不必等後台設定查完
@@ -1744,13 +1752,15 @@
     const run = ++_codeRun, seq = viewSeq, stale = () => run !== _codeRun || seq !== viewSeq;
     await loadShop().catch(() => {});
     if (stale()) return;
-    const same = shopRecs.filter(x => DipShop.codesOf(x).includes(want));
-    const r = same.find(x => x.id === recId) || same.find(x => x.online) || same[0];
+    const inShop = () => { const same = shopRecs.filter(x => DipShop.codesOf(x).includes(want)); return same.find(x => x.id === recId) || same.find(x => x.online) || same[0]; };
+    let r = inShop();
     if (r) { openAlbum({ shop: r, from: 'shop', replace }); return; }
     const rows = await _asPool().catch(() => null);
     const c = rows?.find(x => albumCode(x.artist, x.album) === want);
-    if (!c) await loadReels();                                    // 有幾則 IG 貼文介紹的唱片還沒進卡池
+    // 卡池也沒有的：後台剛上架、網站還沒更新的，要等即時庫存；另外有幾則 IG 貼文介紹的唱片還沒進卡池
+    if (!c) { await Promise.all([loadReels(), _shopLiveP]); r = inShop(); }
     if (stale()) return;
+    if (r) { openAlbum({ shop: r, from: 'shop', replace }); return; }
     const reel = c ? null : quizReels.find(x => albumCode(x.artist, x.title) === want);
     if (c) openAlbum({ ...albumOfRow(c), replace });
     else if (reel) openAlbum({ artist: reel.artist, album: reel.title, replace });
@@ -1858,7 +1868,7 @@
       const k = _asNorm(c.artist) + '|' + _asNorm(c.album);
       if (!byKey.has(k)) byKey.set(k, c);
     }
-    _asPoolRows = [...byKey.values()].map(c => ({ ...c, _a: DipShop.plain(c.artist), _l: DipShop.plain(c.album) }));
+    _asPoolRows = [...byKey.values()].map(c => ({ ...c, _a: DipShop.plain(c.artist), _l: DipShop.plain(c.album), _i: DipShop.initials(c.artist) }));
     return _asPoolRows;
   }
 
@@ -1921,23 +1931,23 @@
     btn.disabled = false;
     if (q !== _asQuery.q || field !== _asQuery.field) return;     // 等待期間又改了關鍵字（離開這一頁的話照樣放好，回來就看得到）
     const byArtist = field !== 'album', byAlbum = field !== 'artist';
-    const whole = DipShop.plain(q);
+    let wholes = [DipShop.plain(q), ws.join('')];
     // 店裡的比店裡那份清單（還沒進卡池的、標價單寫法不同的也找得到），其餘比卡池
     const look = need => {
-      const own = shopRecs.filter(r => DipShop.hit(DipShop.hayOf(r, field), need)), keys = new Set(own.map(r => r.key));
-      return [...own.map(_asRowOf), ...rows.filter(c => DipShop.hit((byArtist ? c._a : '') + '|' + (byAlbum ? c._l : ''), need) && !keys.has(shopKeyOf(c.artist, c.album)))];
+      const own = shopRecs.filter(r => DipShop.has(r, need, field)), keys = new Set(own.map(r => r.key));
+      return [...own.map(_asRowOf), ...rows.filter(c => (DipShop.hit((byArtist ? c._a : '') + '|' + (byAlbum ? c._l : ''), need, () => [byArtist ? c.artist : '', byAlbum ? c.album : '']) || (byArtist && need.length === 1 && c._i === need[0])) && !keys.has(shopKeyOf(c.artist, c.album)))];
     };
     let hits = ws.length ? look(ws) : [];
     if (!hits.length && ws.length) {                              // 從串流平台貼過來的片名常帶「(Remastered)」「- Deluxe Edition」：拿掉再找一次
       const core = DipShop.words(_asLoose(q.replace(/\s[-–—]\s.*\b(remaster(ed)?|edition|version|mono|stereo|deluxe)\b.*$/i, '')));
-      if (core.length) hits = look(core);
+      if (core.length) { hits = look(core); wholes = [core.join('')]; }     // 名次也照拿掉之後的字排
     }
     if (!ws.length) {                                             // 整串都是符號（樂團 !!! 之類）：照原字比
       const raw = q.normalize('NFKC').toLowerCase();
       hits = rows.filter(c => `${byArtist ? c.artist : ''}|${byAlbum ? c.album : ''}`.normalize('NFKC').toLowerCase().includes(raw));
     }
-    const fieldRank = v => (v === whole ? 0 : v.startsWith(whole) ? 1 : v.includes(whole) ? 2 : 3);
-    const rank = c => Math.min(byArtist ? fieldRank(c._a) : 9, byAlbum ? fieldRank(c._l) : 9);
+    const fieldRank = v => Math.min(...wholes.map(w => (v === w ? 0 : v.startsWith(w) ? 1 : v.includes(w) ? 2 : 3)));
+    const rank = c => Math.min(byArtist ? fieldRank(c._a) : 9, byAlbum ? fieldRank(c._l) : 9, byArtist && c._i && c._i === wholes[0] ? 0.5 : 9);     // 縮寫對到的緊跟在同名之後
     const inShop = c => (_asShopRec(c) ? 0 : 1);
     hits.sort((x, y) => inShop(x) - inShop(y) || rank(x) - rank(y) || (y.classic || 0) - (x.classic || 0));
     if (!hits.length) { _asSetHits([], `<div class="state-msg">資料庫裡找不到「${escapeCollectionHtml(q)}」。少打幾個字，或改用原文名稱再試一次。</div>`); return; }
@@ -2328,8 +2338,16 @@
   // 存在這台裝置上，重新整理、關掉再開都還在；每次載到即時庫存就核對一次，已售出的自動移出並告知。
   // 每張都是孤品，所以沒有數量欄。
   const CART_KEY = 'dipCart_v1';
-  let cart = [];                        // [{ id, name, artist, price, img }]
-  try { const v = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); if (Array.isArray(v)) cart = v.filter(p => p && p.id && p.price); } catch (e) {}
+  let cart = [], cartHere = false;      // [{ id, name, artist, price, img }]；cartHere＝這個瀏覽器不給存，只留在這一頁
+  // 要改之前都先讀最新的：同時開兩個分頁時，才不會拿舊的那份蓋掉另一頁剛放進去的，或把送出過的再送一次
+  function readCart() {
+    if (cartHere) return;
+    try { const v = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); if (Array.isArray(v)) cart = v.filter(p => p && p.id && p.price); } catch (e) {}
+  }
+  readCart();
+  const pullCart = () => { readCart(); updateCartUI(); };
+  window.addEventListener('storage', (e) => { if (e.key === CART_KEY || e.key === null) pullCart(); });     // 別的分頁改了
+  window.addEventListener('pageshow', (e) => { if (e.persisted) pullCart(); });                             // 從瀏覽器的上一頁快取回來
   // 名字跟清單、詳情同一套；後台品名（raw）另外留著，寫法不同時附在訂單信裡，店家對貨用
   const cartItemOf = p => {
     const r = shopRecs.find(x => x.itemId === p.id);
@@ -2337,10 +2355,11 @@
   };
   const cartSum = () => cart.reduce((s, p) => s + p.price, 0);
   function saveCart() {
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { cartHere = true; }
     updateCartUI();
   }
   function reconcileCart() {
+    readCart();
     if (!shopLive || !cart.length) return;
     const gone = cart.filter(p => !all.some(x => x.id === p.id && DipShop.priceOf(x)));
     cart = cart.filter(p => !gone.includes(p)).map(p => cartItemOf(all.find(x => x.id === p.id)));     // 價格以店家現在標的為準
@@ -2367,7 +2386,9 @@
   }
   function addToCart(id) {
     const p = all.find(x => x.id === id);
-    if (!p || !DipShop.priceOf(p) || cart.some(x => x.id === id)) return;
+    if (!p || !DipShop.priceOf(p)) return;
+    readCart();
+    if (cart.some(x => x.id === id)) return updateCartUI();       // 另一個分頁已經放過了
     cart.push(cartItemOf(p));
     saveCart();                                                   // 按下的那顆鈕會變成「已在購物車，去結帳」
   }
@@ -2383,6 +2404,7 @@
   document.getElementById('cartItems').addEventListener('click', (e) => {
     const b = e.target.closest('[data-cart-rm]');
     if (!b) return;
+    readCart();
     const i = cart.findIndex(p => p.id === b.dataset.cartRm);
     cart = cart.filter(p => p.id !== b.dataset.cartRm);
     saveCart();
@@ -2407,6 +2429,8 @@
   }
   document.getElementById('checkoutBody').addEventListener('submit', async (e) => {
     e.preventDefault();
+    pullCart();
+    if (!cart.length) return;                                     // 另一個分頁剛送出過
     const val = id => document.getElementById(id).value.trim();
     const name = val('buyerName'), email = val('buyerEmail');
     if (!name) return orderError('請填姓名。', 'buyerName');
@@ -2425,11 +2449,16 @@
       if (gone.length) {
         cart = cart.filter(p => !gone.includes(p));
         saveCart(); reset();
-        orderError(`${gone.map(p => `《${p.name}》`).join('、')}剛剛售出，已經幫你移出購物車。${cart.length ? '確認剩下的沒問題再送出。' : ''}`);
+        const what = `${gone.map(p => `《${p.name}》`).join('、')}剛剛售出`;
+        if (cart.length) { orderError(`${what}，已經幫你移出購物車。確認剩下的沒問題再送出。`); return; }
+        // 唯一的一張賣掉了：整張表單會收起來，話要寫在看得到的地方，不然客人會以為送出去了
+        const box = document.getElementById('cartItems');
+        box.innerHTML = `<div class="state-msg" role="alert">${escapeCollectionHtml(what)}，這筆訂單沒有送出。<br><a href="/records/" data-nav="used">看看其他可以線上訂的唱片</a></div>`;
+        box.querySelector('a').focus({ preventScroll: true });
         return;
       }
     } catch (err) { /* 問不到就照送，店家收到單還會再確認一次 */ }
-    const no = orderNo(), lines = orderLines(), total = DipShop.money(cartSum());
+    const no = orderNo(), sent = [...cart], lines = orderLines(), total = DipShop.money(cartSum());
     try {
       const res = await fetch('https://formspree.io/f/xykoglre', {
         method: 'POST',
@@ -2450,11 +2479,12 @@
       const ok = document.getElementById('checkoutSuccess');
       ok.innerHTML = `<h3 tabindex="-1">訂單送出了</h3>
         <p class="ok-no">訂單編號 <b>${no}</b></p>
-        <ul>${cart.map(p => `<li>${escapeCollectionHtml(orderName(p))}<span>${escapeCollectionHtml(DipShop.money(p.price))}</span></li>`).join('')}<li class="ok-sum">合計<span>${escapeCollectionHtml(total)}</span></li></ul>
+        <ul>${sent.map(p => `<li>${escapeCollectionHtml(orderName(p))}<span>${escapeCollectionHtml(DipShop.money(p.price))}</span></li>`).join('')}<li class="ok-sum">合計<span>${escapeCollectionHtml(total)}</span></li></ul>
         <p>我們會先確認唱片還在，再寄信到 <b>${escapeCollectionHtml(email)}</b> 跟你約付款與寄送。建議截圖留存這一頁。</p>
         <p>有問題可以私訊 <a href="https://www.instagram.com/dip.vinyl/" target="_blank" rel="noopener">Instagram @dip.vinyl</a>，附上訂單編號。</p>`;
       ok.hidden = false;
-      cart = [];
+      readCart();
+      cart = cart.filter(p => !sent.some(x => x.id === p.id));    // 送出這幾秒內，別的分頁新放的留著
       saveCart();
       document.querySelector('.cart-scroll').scrollTop = 0;
       ok.querySelector('h3').focus({ preventScroll: true });

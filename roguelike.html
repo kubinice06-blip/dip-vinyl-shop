@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dip 黑膠 · 無止盡品味試煉（beta）</title>
 <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
 <style>
@@ -10,15 +10,15 @@
   button { color: inherit; }
   /* 與 battle.html / 商店一致：白底黑字、Space Mono、細邊框、金(b8860b)＋紅(c11628) */
   :root{
-    --black:#111; --gray:#888; --line:#ddd; --bg:#fff; --mono:'Space Mono',monospace;
-    --ink:#111; --dim:#888;
+    --black:#111; --gray:#666; --line:#ddd; --bg:#fff; --mono:'Space Mono',monospace;
+    --ink:#111; --dim:#666;
     --hp:#111; --hp-bg:#eee; --dmg:#c11628; --gold:#b8860b; --qi:#b8860b;
     --atk:#c11628; --def:#1f5fae; --qir:#b8860b;
     --classic:#1f5fae; --obscurity:#6a3fa0; --accessibility:#c11628;
     --win:#2e7d52; --lose:#c11628;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;height:100%;}
+  html,body{margin:0;height:100%;touch-action:manipulation;}
   body{
     background:var(--bg); color:var(--black); font-family:var(--mono);
     font-size:12px; line-height:1.55; letter-spacing:0.03em; overflow-x:hidden;
@@ -110,7 +110,7 @@
   .sw button{width:26px;height:26px;border:1px solid var(--line);padding:0;background:#fff;line-height:0;}
   .sw button.on{outline:2px solid var(--black);outline-offset:1px;}
   .sw button.head{width:36px;height:36px;display:flex;align-items:center;justify-content:center;}
-  .nameinp{flex:1;min-width:0;font-family:var(--mono);font-size:14px;padding:8px 10px;border:1px solid var(--black);border-radius:0;background:#fff;color:var(--black);}
+  .nameinp{flex:1;min-width:0;font-family:var(--mono);font-size:16px;padding:7px 10px;border:1px solid var(--black);border-radius:0;background:#fff;color:var(--black);}
   .nameinp:focus{outline:2px solid var(--gold);outline-offset:0;}
   .charcard{display:flex;gap:12px;align-items:center;border:1px solid var(--black);padding:10px 12px;margin:8px 0 6px;}
   .shop-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px;}
@@ -285,7 +285,7 @@
   .statrow .s-atk b,.statrow .s-def b,.statrow .s-qir b{font-size:13px;margin-left:1px;}
   .hpbar{height:14px;background:var(--hp-bg);position:relative;overflow:hidden;}
   .hpbar > i{position:absolute;inset:0 auto 0 0;background:var(--hp);transition:width .5s cubic-bezier(.4,0,.2,1);}
-  .hpbar > span{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:9px;font-weight:700;color:var(--gray);mix-blend-mode:difference;}
+  .hpbar > span{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:9px;font-weight:700;color:#888;mix-blend-mode:difference;}
   .qiwrap{display:flex;align-items:center;gap:6px;margin-top:5px;}
   .qiwrap .qilab{font-size:8px;letter-spacing:0.14em;color:var(--qi);font-weight:700;white-space:nowrap;}
   .qibar2{display:flex;gap:3px;flex:1;}
@@ -2002,8 +2002,9 @@ function renderCharCreate(back){
 }
 function avatarBuilderHTML(){
   const av=_shop.av;
-  const swatch=(k,c)=>`<button class="${av[k]===c?'on':''}" style="background:${PIX_PAL[c]}" title="${c}" onclick="avSet('${k}','${c}')"></button>`;
-  const heads=Object.entries(AVATAR_HEADS).map(([k,h])=>`<button class="head ${av.head===k?'on':''}" title="${h.name}" onclick="avSet('head','${k}')">${pixArtHTML(avatarRows(Object.assign({},av,{head:k})).slice(0,8), 26)}</button>`).join('');
+  const NAME={k:'黑',g:'金',r:'紅',b:'藍',w:'白',e:'淺灰',d:'灰',n:'綠',p:'紫',o:'橘',y:'黃',c:'青',m:'粉紅',v:'白皙',s:'自然',t:'小麥',u:'深褐'};
+  const swatch=(k,c)=>`<button class="${av[k]===c?'on':''}" aria-pressed="${av[k]===c}" style="background:${PIX_PAL[c]}" title="${NAME[c]||''}" onclick="avSet('${k}','${c}')"></button>`;
+  const heads=Object.entries(AVATAR_HEADS).map(([k,h])=>`<button class="head ${av.head===k?'on':''}" aria-pressed="${av.head===k}" title="${h.name}" onclick="avSet('head','${k}')">${pixArtHTML(avatarRows(Object.assign({},av,{head:k})).slice(0,8), 26)}</button>`).join('');
   return `
     <div class="avopt"><div class="lab">頭型：${AVATAR_HEADS[av.head]?AVATAR_HEADS[av.head].name:''}</div><div class="sw">${heads}</div></div>
     <div class="avopt"><div class="lab">髮／帽色</div><div class="sw">${AVATAR_COLORS.hair.map(c=>swatch('hair',c)).join('')}</div></div>

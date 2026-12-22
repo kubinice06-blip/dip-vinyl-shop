@@ -601,6 +601,7 @@
 
       <div class="section">
         <div class="section-label">商品描述</div>
+        <div style="font-size:10px;color:var(--gray);margin-bottom:10px;line-height:1.8;">這張如果也在書店的清單裡，前台顯示的是「實體店庫存」那邊的介紹，要改請到那裡改。</div>
         <div class="field">
           <textarea id="descInput" placeholder="輸入商品描述…" style="width:100%;border:1px solid var(--line);padding:9px 10px;font-family:var(--mono);font-size:11px;outline:none;background:#fff;resize:vertical;min-height:80px;line-height:1.6;"></textarea>
           <div style="margin-top:8px;display:flex;align-items:center;gap:10px;">
@@ -612,7 +613,7 @@
 
       <div class="section">
         <div class="section-label">NEW 標籤</div>
-        <div style="font-size:10px;color:var(--gray);margin-bottom:10px;line-height:1.8;">開：強制顯示　關：強制隱藏　自動：7天內自動顯示</div>
+        <div style="font-size:10px;color:var(--gray);margin-bottom:10px;line-height:1.8;">開：強制顯示　關：強制隱藏　自動：7天內自動顯示<br>新版網站沒有 NEW 標籤，這裡怎麼設都不影響前台。</div>
         <div class="quick-btns">
           <button class="quick-btn" id="badgeOn">開</button>
           <button class="quick-btn" id="badgeOff">關</button>
@@ -749,7 +750,7 @@
       </div>
       <div class="section">
         <div class="section-label">拖曳調整商品順序</div>
-        <p style="font-size:10px;color:var(--gray);margin-bottom:12px;line-height:1.8;">拖曳調整後按「儲存順序」。</p>
+        <p style="font-size:10px;color:var(--gray);margin-bottom:12px;line-height:1.8;">店內挖寶每次打開都重新洗牌，這裡排的順序不影響前台。<br>拖曳調整後按「儲存順序」。</p>
         <div id="sortList" style="border:1px solid var(--line);min-height:100px;"></div>
         <button class="btn-save" id="btnSaveSort" style="margin-top:12px;">儲存順序</button>
         <div class="msg" id="sortMsgBox"></div>
@@ -3176,7 +3177,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
       document.getElementById('bannerCurrentImg').src = urlToSave;
       document.getElementById('bannerCurrentWrap').style.display = 'block';
       msgEl.className = 'msg success show';
-      msgEl.textContent = '✓ Banner 已儲存！前台將立即生效。';
+      msgEl.textContent = '✓ 已儲存。新版首頁沒有橫幅，前台目前不會顯示。';
       btn.disabled = false;
     } catch(e) {
       msgEl.className = 'msg error show';
@@ -3199,7 +3200,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
       document.getElementById('bannerHeightMobile').value = '80';
       document.getElementById('btnSaveBanner').disabled = true;
       msgEl.className = 'msg success show';
-      msgEl.textContent = '✓ Banner 已移除，前台恢復顯示 Logo。';
+      msgEl.textContent = '✓ 已移除。';
     } catch(e) {
       msgEl.className = 'msg error show';
       msgEl.textContent = '移除失敗：' + e.message;
@@ -3745,7 +3746,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
       box.hidden = false;
       box.innerHTML = `<div>Notion 共 ${(data.rows || []).length} 列（${esc(new Date(data.fetchedAt).toLocaleString('zh-TW'))} 讀取）。</div>`
         + (dirty ? lines.join('') : `<div>與目前清單一致，沒有新增或移除。</div>${lines.join('')}`)
-        + `<div class="shop-diff-actions">${dirty || !shopBase.length ? '<button class="gbtn" id="shopApplyBtn" type="button">套用並存檔</button>' : ''}<button class="gbtn" id="shopDiffClose" type="button" style="background:#fff;color:var(--black);border:1px solid var(--line);">關閉</button></div>`;
+        + `<div class="shop-diff-actions"><button class="gbtn" id="shopApplyBtn" type="button">${dirty || !shopBase.length ? '套用並存檔' : '內容一樣，把盤點日期更新成今天'}</button><button class="gbtn" id="shopDiffClose" type="button" style="background:#fff;color:var(--black);border:1px solid var(--line);">關閉</button></div>`;
     } catch (e) {
       box.hidden = false;
       box.innerHTML = `<div class="del">讀取 Notion 失敗：${esc(e.message || String(e))}</div><div style="color:var(--gray);">503＝Worker 還沒設 NOTION_TOKEN；Notion 401＝NOTION_TOKEN 不對；Notion 404＝這張表還沒在 Notion「連線」給 integration。</div>`;

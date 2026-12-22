@@ -45,10 +45,13 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .auth-name { display: block; line-height: 44px; max-width: 72px; overflow: hidden; text-overflow: ellipsis; }
 #dipAutoplaySlot .dip-autoplay-toggle { min-width: 44px; min-height: 44px; font-size: 17px; opacity: .85; }
 #dipAutoplaySlot .dip-autoplay-toggle.is-muted { opacity: .5; }
-.dip-autoplay-hint { font-size: .75rem !important; letter-spacing: 0 !important; padding: 7px 11px !important; }
+.dip-autoplay-hint { max-width: calc(100vw - 16px); white-space: normal !important; font-size: .75rem !important; letter-spacing: 0 !important; padding: 7px 11px !important; }
 .in-cart .dip-autoplay-hint { display: none; }          /* 結帳時不要蓋到品名與金額 */
 /* 用 em 判斷：客人把瀏覽器字級調大時一樣會收，頂欄才不會把整頁撐寬 */
 @media (max-width: 24.3em) { .auth-long { display: none; } }
+/* 只放大文字、不動版面的（LINE、IG 裡開）判斷不到：放不下時「註冊 /」自己掉到第二行被收掉，「登入」一定留著 */
+.site-top .auth-status { min-width: 0; }
+.site-top .auth-btn { flex-flow: row-reverse wrap; height: 44px; line-height: 44px; overflow: hidden; }
 @media (max-width: 21.25em) { .site-logo img { width: 104px; height: 28px; } }
 @media (min-width: 900px) { .auth-name { max-width: 140px; } .auth-status { font-size: .875rem; } }
 @media (hover: hover) { .auth-btn:hover, .auth-name:hover { text-decoration: underline; text-underline-offset: 4px; } }
