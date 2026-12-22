@@ -9,6 +9,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { buildTable } from './build-tune-lab-table.mjs';
 const [src, out] = process.argv.slice(2);
 if (!src || !out) { console.error('用法：node scripts/build-tune-lab-page.mjs <首頁> <輸出>'); process.exit(2); }
 let h = fs.readFileSync(src, 'utf8');
@@ -18,13 +20,18 @@ const ver = crypto.createHash('sha1').update(fs.readFileSync(engine)).digest('he
 
 const tag = h.match(/<script src="dip-tune\.js\?v=\d+"><\/script>/g) || [];
 if (tag.length !== 1) throw new Error('index.html 找不到（或不只一個）dip-tune.js 的載入標籤');
-swap(tag[0], `<script src="dip-tune-lab.js?v=${ver}"></script>`);
+// 小表（封面縮圖、試聽網址、介紹第一句，切成 512 小檔）：來源在 batch-progress/ 等產線目錄，不進 dist，所以從 repo 根目錄讀。
+// 做不出來就印一行：頁面會照正式版的路自己去查封面與試聽，只是慢一點
+let tab = '';
+try { const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), r = buildTable(root, path.join(path.dirname(out), 't')); tab = r.ver; console.log(`✓ 小表 ${r.files} 檔、${r.n} 張（有試聽 ${r.nv}、有封面 ${r.nc}），最大一檔 ${(r.big / 1024).toFixed(1)} KB`); }
+catch (e) { console.warn('⚠ 小表沒做出來：', e.message); }
+swap(tag[0], `<script>window.__tuneTab=${JSON.stringify(tab)}</script>\n  <script src="dip-tune-lab.js?v=${ver}"></script>`);
 swap('<title>dip vinyl shop</title>', [
   '<title>頻率光譜 試用版 — dip vinyl shop</title>',
   '  <meta name="robots" content="noindex,nofollow">',
   '  <meta name="description" content="頻率光譜試用版。">',
   '  <meta property="og:title" content="頻率光譜 試用版">',
-  '  <meta property="og:description" content="轉輪子，把歌找回來。">',
+  '  <meta property="og:description" content="在兩萬張唱片裡飛，靠近哪張就聽到哪張。">',
   '  <meta property="og:url" content="https://dipvinyl.tw/tune-lab/">',
   '  <meta property="og:type" content="website">',
   '  <meta property="og:image" content="https://dipvinyl.tw/og-tune-v3.png">',
