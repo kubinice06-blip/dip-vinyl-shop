@@ -466,7 +466,7 @@
 .tune-bagc img,.tune-bagc canvas{position:relative;display:block;width:100%;height:100%;object-fit:cover}
 .tune-bagc[disabled]{cursor:default}
 .tune-bagc.cue{border-color:#ffd34d;animation:tuneCue .5s steps(1) infinite}
-.tune-bagc.in{border-color:#fff}
+.tune-bagc.in{border-color:#fff}.tune-bagc.old img,.tune-bagc.old canvas{filter:grayscale(1) brightness(.42)}
 .tune-bagc:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
 .tune-fly{position:fixed;z-index:60;object-fit:cover;transform-origin:0 0;transition:transform .42s cubic-bezier(.45,-.15,.7,1);pointer-events:none}
 /* 板子：壞封面、剩多少歌、收工拼貼 */
@@ -2039,7 +2039,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   // 零件全用現成的：類別／子類別／等級滾筒＝拉霸、三顆燈＝煞住幾條、水表＝訊號與年份、搜尋列的琥珀液晶＝機器講話、撥桿＝換模式。
   const AXES = ['x', 'y', 'z'], REEL_OF = { x: 'genre', y: 'sub', z: 'grade' };
   const AX_LO = { x: '靜', y: '輕', z: '冷' }, AX_HI = { x: '躁', y: '重', z: '暖' };   // 跟輪子旁邊印的字一樣
-  const BAG_N = 5, TUBE_N = 3, G_SPAN = 34, G_BREAK = 8, G_DWELL = .07;
+  const BAG_N = 5, TUBE_N = 3, G_SPAN = 34, G_BREAK = 8;
   const xyz = v => ({ x: v, y: v, z: v });
   const G = { on: false, st: 'off', paused: false, n: 0, tok: 0, c: null, img: null, twist: '', next: null, used: new Set(), artists: new Set(), bag: [], tubes: TUBE_N, hot: 0, log: [],
     tol: 5, t: xyz(50), base: xyz(50), lk: xyz(0), pl: xyz(0), dw: xyz(0), over: xyz(0), es: xyz(0), held: xyz(false), aims: {}, aim: null, steer: null, prev: null, wonAt: 0, ms: 0, left: 0, lim: 1, timed: false, run: false, touched: false, lastAx: 'x',
@@ -2209,9 +2209,11 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     return null;
   }
   const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), gWait(ms).then(() => null)]);
+  // 封面一律拿 500～600 見方的：Cover Art Archive 的原圖動輒好幾 MB，手機上會拖慢下一首
+  const gUrl = u => holoSrc(u).replace(/(coverartarchive\.org\/release(?:-group)?\/[^/]+\/front)-\d+$/, '$1-500').replace(/(coverartarchive\.org\/release\/[^/]+\/\d+)(?:-\d+)?\.(?:jpg|png)$/i, '$1-500.jpg').replace(/(archive\.org\/download\/mbid-[^/]+\/mbid-[0-9a-f-]+-\d+)\.(?:jpg|png)$/i, '$1_thumb500.jpg');
   function gImg(url) {
     const one = u => new Promise(r => { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.alt = ''; im.onload = () => r(im.naturalWidth ? im : null); im.onerror = () => r(null); im.src = u; });
-    const hi = holoSrc(url); return within(one(hi).then(im => im || (hi !== url ? one(url) : null)), 4500);
+    const hi = gUrl(url); return within(one(hi).then(im => im || (hi !== url ? one(url) : null)), 4500);
   }
   // ── 備貨：一次找三台，誰的封面跟試聽先到就先上；晚到的放到架上，下次方向對得上就直接拿，不用再等 ──
   const STOCK = [], gHas = x => x.img && (x.url || !x.on);
@@ -2293,8 +2295,13 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
 
   // ── 一輪：拉台 → 修 → 開獎 → 收或放 → 下一台 ─────────────────────────────────────
   function gStart() {
-    Object.assign(G, { st: 'load', n: 0, bag: [], tubes: TUBE_N, hot: 0, fixed: 0, fast: 0, log: [], sum: null, stopAt: 0, shown: null, next: null, lucky: false, due: false, first: !LS.get('Runs', 0) });
-    G.used.clear(); G.artists.clear(); gBagUI(); gLine(); gNext();
+    Object.assign(G, { st: 'load', n: 0, bag: [], tubes: TUBE_N, hot: 0, fixed: 0, fast: 0, log: [], sum: null, stopAt: 0, shown: null, next: null, lucky: false, due: false, first: !LS.get('Runs', 0), pace: +LS.get('Pace', 3.2) || 3.2 });
+    G.used.clear(); G.artists.clear(); gOld(); gBagUI(); gLine(); gSky(); gNext();
+  }
+  // 上次帶走的那幾張：灰灰的留在空格裡（點得開），收了新的就換掉
+  function gOld() {
+    const h = LS.get('Bag', []); G.old = h.length ? h.map(x => CARDS.find(c => c.h === x)).filter(Boolean).map(c => ({ c, img: null, old: true })) : [];
+    setTimeout(() => { for (const o of G.old) within(o.c.card.coverUrl || (cfg.listCover || cfg.resolveCover)?.(o.c.card), 6000).then(u => u && gImg(u)).then(im => { if (im) { o.img = im; gBagUI(); } }); }, 2600);
   }
   async function gNext(s) {
     if (!G.on) return; const tok = ++G.tok, t0 = performance.now(), from = G.c, had = G.st === 'won' || G.st === 'kept', blind = G.due, up = s ? (s.k === 'y') !== (s.dir > 0) : Math.random() < .5; G.n++;
@@ -2315,11 +2322,12 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     // 壞幾顆看怎麼來的：輕輕撥過來的只壞撥的那一顆（後面偶爾再帶壞一顆），扳到底三顆全壞，骰子兩顆（後面三顆）；第一次玩的頭兩台不計時
     const s = G.steer, bad = first && n === 1 ? ['x'] : s ? s.far ? AXES : [s.k, ...(n > 8 && Math.random() < .45 ? [shuffled(AXES.filter(k => k !== s.k))[0]] : [])] : shuffled(AXES).slice(0, n <= 6 ? 2 : 3);
     G.twist = ''; if (n > (first ? 4 : 2) && Math.random() < (s ? s.far ? .5 : .16 : .3)) { const heard = state.audioOn && unlocked && !!x.url, pool = heard || !state.audioOn ? ['drift', 'rev'] : ['drift']; if (n > 5) pool.push('inv', ...(bad.length > 1 ? ['tie'] : [])); if (heard) pool.push('dark'); G.twist = pool[Math.floor(Math.random() * pool.length)]; } if (G.force) G.twist = G.force;
-    G.timed = !(first && n <= 2); G.lim = [0, 10, 16, 22][bad.length] * (n <= 4 ? 1 : n <= 7 ? .86 : n <= 12 ? .72 : n <= 18 ? .6 : .5) * (G.twist ? 1.25 : 1) * (first && n <= 7 ? 1.35 : 1); G.left = G.lim; G.run = false; G.again = 0; G.tol = n <= 3 ? 6 : n <= 8 ? 5 : n <= 14 ? 4 : n <= 22 ? 3.2 : 2.6;
+    G.timed = !(first && n <= 2); { const b = G.bad = bad.length; G.dwell = n <= 3 ? .07 : n <= 8 ? .16 : n <= 14 ? .2 : .25;   // 時限照自己最近修歌的手速給，越後面越緊；越後面也越要停得住，掃過去不算
+      G.lim = clamp((1.5 + b * G.pace) * (n <= 4 ? 2.2 : n <= 7 ? 1.6 : n <= 12 ? 1.35 : n <= 18 ? 1.2 : 1.1), [0, 4, 6, 8][b], [0, 12, 20, 30][b]) * (G.twist ? 1.25 : 1) * (first && n <= 7 ? 1.2 : 1); } G.left = G.lim; G.run = false; G.again = 0; G.tol = n <= 3 ? 6 : n <= 8 ? 5 : n <= 14 ? 4 : n <= 22 ? 3.2 : 2.6;
     BK.turn = G.twist === 'rev'; BK.roll = Math.random() * BK_S; BK.dark = G.twist === 'dark'; G.ph = Math.random() * 6.28; G.t0 = now; G.ms = 0; G.st = 'fix'; G.near = 99999;
     for (const k of AXES) {
       const t = G.t[k] = G.base[k] = c['p' + k]; let to = t;
-      if (bad.includes(k)) { const d = first && n === 1 ? 34 + Math.random() * 6 : 17 + Math.random() * 22; let s = Math.random() < .5 ? -1 : 1; if (t + s * d < 1 || t + s * d > 99) s = -s; to = clamp(t + s * d, 1, 99); }
+      if (bad.includes(k)) { const d = first && n === 1 ? 34 + Math.random() * 6 : 17 + Math.random() * 22; let s = (first && n === 1) || Math.random() < .5 ? 1 : -1; if (t + s * d < 1 || t + s * d > 99) s = -s; to = clamp(t + s * d, 1, 99); }
       G.auto[k] = { a: state.p[k], b: to, t0: now, ms: RM_FX ? 1 : 420 }; G.over[k] = to - t;
     }
     gErr(); gBoard(); gSound(); gKeys(); if (document.activeElement === el.search) G.paused = true;   // 正在打字：這台先停著，離開搜尋框再開始算時間
@@ -2358,7 +2366,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     if (G.twist === 'inv') dv = -dv;
     if (G.twist === 'tie') for (const o of AXES) if (o !== k && !G.lk[o] && !G.auto[o]) { const p = state.p[o]; state.p[o] = clamp(p + dv * .5, 0, 100); WHEELS[o]?.spin(dv * 2.5, state.p[o] - p); WHEELS[o]?.sync(); }   // 纏住的：轉一顆，另外幾顆也被帶著走
     const d0 = state.p[k] - G.t[k]; state.p[k] = clamp(state.p[k] + dv, 0, 100); const d1 = state.p[k] - G.t[k]; gTick(k, state.p[k]);
-    if (d0 * d1 < 0 && Math.abs(dv) > G.tol) { SND.pass(); vibe(8); const l = REELS[k]?.led; if (l) { l.classList.add('on'); setTimeout(() => { if (!G.lk[k]) l.classList.remove('on'); }, 120); } G.pass = (G.pass || 0) + 1; }   // 衝過頭：燈閃一下、嗶一聲
+    if (d0 * d1 < 0 && Math.abs(dv) > .9 && performance.now() - (G.passAt || 0) > 160) { G.passAt = performance.now(); SND.pass(); vibe(8); const l = REELS[k]?.led; if (l) { l.classList.add('on'); setTimeout(() => { if (!G.lk[k]) l.classList.remove('on'); }, 120); } G.pass = (G.pass || 0) + 1; }   // 衝過頭：燈閃一下、嗶一聲
     scheduleUpdate();
   }
   // ── 甩輪子找下一台：修好以後，輪子從煞車變成方向盤 ──
@@ -2400,7 +2408,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     odoSet(+c.card.year || 0); gLater(POP_MS * 6 + 30, () => { BK.pop = 0; gHiRes(); });
   }
   function gWin() {
-    const c = G.c, big = !!c.card.tier; G.sec = G.ms / 1000; const quick = G.timed && G.sec > 0 && G.sec < G.lim * .45;
+    const c = G.c, big = !!c.card.tier; G.sec = G.ms / 1000; const quick = G.timed && G.sec > 0 && G.sec < G.lim * .45; if (G.sec > 0) { G.pace = G.pace * .65 + .35 * clamp(G.sec / Math.max(1, G.bad), .8, 6); LS.set('Pace', +G.pace.toFixed(2)); }
     gReveal(RM_FX ? 90 : big ? 820 : 380, () => {
       G.fixed++; if (G.first && G.fixed === 2) LS.set('Runs', LS.get('Runs', 0) + 1); G.hot = quick ? G.hot + 1 : 0; G.fast = G.sec && (!G.fast || G.sec < G.fast) ? G.sec : G.fast; if (G.hot >= 3 && !G.lucky) gHot(); G.log.push({ n: G.n, ok: 1, sec: G.sec, tier: c.card.tier || '' });
       SAVED.add(c.h); LS.set('Stars', [...SAVED].slice(-3000)); const more = big && G.tubes < TUBE_N; if (more) { G.tubes++; gBagUI(); } gShow(c); SND.win(big); vibe(big ? [30, 50, 30, 50, 80] : [30]); el.console.classList.toggle('jack', big);
@@ -2415,7 +2423,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   // 揭曉後馬上就走（骰子、撥輪、收工）：一樣要收到
   function gDueNow() { if (!G.due) return; G.due = false; if (G.bag.length < BAG_N && !G.bag.some(b => b.c === G.c)) G.bag.push({ c: G.c, img: G.img, blind: true }); }
   function gLost(skip) {
-    const c = G.c; G.st = 'lost'; G.hot = 0; G.tubes = Math.max(0, G.tubes - 1); G.log.push({ n: G.n, ok: 0 }); for (const k of AXES) { G.held[k] = false; G.mv[k] = 0; const r = REELS[k]; if (r && r.mode === 'spin') r.mode = 'fade'; }
+    const c = G.c; G.st = 'lost'; G.hot = 0; if (!skip) G.pace = Math.min(6, G.pace * 1.15); G.tubes = Math.max(0, G.tubes - 1); G.log.push({ n: G.n, ok: 0 }); for (const k of AXES) { G.held[k] = false; G.mv[k] = 0; const r = REELS[k]; if (r && r.mode === 'spin') r.mode = 'fade'; }
     rigDie(.85, .12, () => { if (playing === c) gHush(); }); SND.lost(); vibe([60, 40, 120]);
     el.holo.classList.add('gone'); gText(true); gBar(); odoSet(0); gLater(260, () => { SND.tube(); gBagUI(true); gHiRes(); }); gKeys();
     const why = skip ? '放走了' : '溜走了'; G.wonAt = performance.now(); G.aims = {}; G.aim = null; gSay(G.tubes ? `${why}　剩 ${G.tubes} 支管` : `${why}　管子燒光了`);
@@ -2470,7 +2478,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   // ── 收工：袋子裡的五張拼成一張，第一張最大；點一格就播那張，黑膠鍵看專輯 ──
   function gSum() {
     ++G.tok; gDueNow(); gHush(); rigWake(); rigSet(false, xyz(0)); el.app.classList.remove('hush'); G.st = 'sum'; G.aim = null; G.prev = null; G.swap = false; G.auto = {}; for (const k of AXES) { G.es[k] = 0; G.pl[k] = 0; G.held[k] = false; const r = REELS[k]; if (r && r.mode === 'spin') r.mode = 'fade'; }
-    const best = LS.get('Best', 0), lost = G.gone || []; G.sum = { best: Math.max(best, G.fixed), rec: G.fixed > best && G.fixed > 0, list: [...G.bag, ...lost], keep: G.bag.length, n: G.fixed }; G.gone = null; G.loop = 0; LS.set('Best', G.sum.best); LS.set('Runs', LS.get('Runs', 0) + 1); G.sel = 0;
+    const best = LS.get('Best', 0), lost = G.gone || []; G.sum = { best: Math.max(best, G.fixed), rec: G.fixed > best && G.fixed > 0, list: [...G.bag, ...lost], keep: G.bag.length, n: G.fixed }; G.gone = null; G.loop = 0; LS.set('Best', G.sum.best); if (G.bag.length) LS.set('Bag', G.bag.map(b => b.c.h)); if (G.bag.length > 1) { SETS.push(G.bag.map(b => b.c.h)); SETS.splice(0, SETS.length - 12); LS.set('Sets', SETS); } LS.set('Runs', LS.get('Runs', 0) + 1); G.sel = 0;
     hideHolo(); el.holo.classList.remove('fall'); gBagUI(); gKeys(); odoSet(G.fixed); SND.win(G.sum.rec); gSay(lost.length ? `救回一張　修好 ${G.fixed} 首` : G.bag.length ? `全帶走　修好 ${G.fixed} 首` : `修好 ${G.fixed} 首`, G.sum.rec ? '新高！　骰子＝再來一輪' : `最高 ${G.sum.best} 首　骰子＝再來`, 2600); gLater(380, () => { gSumBoard(); gSelect(0); }); if (G.sum.list.length) { const S = G.sum; gLater(900, () => gArt(S).then(f => { S.file = f || null; }, () => { S.file = null; })); }
   }
   function gSumBoard() {
@@ -2521,11 +2529,17 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   const TUBE = on => `<svg viewBox="0 0 7 11" shape-rendering="crispEdges" class="${on ? 'on' : 'off'}"><path class="g" d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v1H0zM6 2h1v1H6zM0 3h1v1H0zM6 3h1v1H6zM0 4h1v1H0zM6 4h1v1H6zM0 5h1v1H0zM6 5h1v1H6zM0 6h1v1H0zM6 6h1v1H6zM1 7h5v1H1z"/><path class="f" d="M3 2h1v1H3zM2 3h1v1H2zM4 3h1v1H4zM2 4h1v1H2zM4 4h1v1H4zM2 5h1v1H2zM4 5h1v1H4zM3 6h1v1H3z"/><path class="p" d="M3 3h1v1H3zM3 4h1v1H3zM3 5h1v1H3z"/><path class="b" d="M1 8h5v1H1zM1 9h5v1H1z"/><path class="s" d="M1 10h1v1H1zM3 10h1v1H3zM5 10h1v1H5z"/></svg>`;
   function gBagUI(burn) {
     const b = el.bag; if (!b) return; b.querySelector('.tune-tubes').innerHTML = Array.from({ length: TUBE_N }, (_, i) => TUBE(i < G.tubes)).join(''); if (burn) b.querySelectorAll('.tune-tubes svg')[G.tubes]?.classList.add('pop');
-    b.classList.toggle('hide', G.st === 'sum' || G.st === 'save'); b.querySelectorAll('.tune-bagc').forEach((n, i) => { const it = G.bag[i]; if (n._it !== it) { n._it = it; n.replaceChildren(...(it ? [gThumb(it)] : [])); } n.classList.toggle('cue', G.swap); n.disabled = !it; n.setAttribute('aria-label', it ? `袋子第 ${i + 1} 格：${it.c.card.artist}《${it.c.card.album}》` : `袋子第 ${i + 1} 格：空的`); });
+    b.classList.toggle('hide', G.st === 'sum' || G.st === 'save'); b.querySelectorAll('.tune-bagc').forEach((n, i) => { const it = G.bag[i] || (G.old?.[i]?.img ? G.old[i] : undefined); n.classList.toggle('old', !!it?.old); if (n._it !== it) { n._it = it; n.replaceChildren(...(it ? [gThumb(it)] : [])); } n.classList.toggle('cue', G.swap); n.disabled = !it; n.setAttribute('aria-label', it ? `${it.old ? '上次帶走的，' : ''}袋子第 ${i + 1} 格：${it.c.card.artist}《${it.c.card.album}》` : `袋子第 ${i + 1} 格：空的`); });
   }
-  function gBagTap(i) { if (G.swap && G.st === 'won') { gPut(i); return; } const it = G.bag[i]; if (it) gPage(it.c); }
-  // 收下的星連成一條線
-  let gLineObj = null;
+  function gBagTap(i) { if (G.swap && G.st === 'won') { gPut(i); return; } const it = G.bag[i] || (G.old?.[i]?.img ? G.old[i] : null); if (it) gPage(it.c); }
+  // 收下的星連成一條線；收工帶走的那幾張，連線會一直淡淡留在天上（最近 12 次）
+  let gLineObj = null, gSkyObj = null; const SETS = LS.get('Sets', []);
+  function gSky() {
+    if (!THREE_OK) return; const T3 = global.THREE, by = new Map(SETS.flat().map(h => [h, null])), v = []; if (gSkyObj) { scene.remove(gSkyObj); gSkyObj.geometry.dispose(); gSkyObj = null; } if (!by.size) return;
+    for (const c of CARDS) if (by.has(c.h)) by.set(c.h, c);
+    for (const s of SETS) { const a = s.map(h => by.get(h)).filter(Boolean); for (let i = 1; i < a.length; i++) v.push(new T3.Vector3(...S3(a[i - 1])), new T3.Vector3(...S3(a[i]))); }
+    if (v.length) { gSkyObj = new T3.LineSegments(new T3.BufferGeometry().setFromPoints(v), new T3.LineBasicMaterial({ color: 0xffe9b0, transparent: true, opacity: .2, depthWrite: false })); scene.add(gSkyObj); }
+  }
   function gLine() { if (!THREE_OK) return; const T3 = global.THREE; if (gLineObj) { scene.remove(gLineObj); gLineObj.geometry.dispose(); gLineObj = null; } if (G.bag.length < 2) return; gLineObj = new T3.Line(new T3.BufferGeometry().setFromPoints(G.bag.map(b => new T3.Vector3(...S3(b.c)))), new T3.LineBasicMaterial({ color: 0xffe9b0, transparent: true, opacity: .7 })); scene.add(gLineObj); }
   function gKeys() {
     const s = G.st, d = el.draw, r = el.rand; d.disabled = (s === 'load' && !(G.prev && G.bag.length < BAG_N)) || s === 'open' || s === 'lost' || s === 'save' || (s === 'sum' && !G.sum.list.length); r.disabled = s === 'load' || s === 'open' || s === 'save' || (s === 'lost' && !G.tubes); el.all.classList.toggle('cue', gRisk() && ['won', 'kept', 'lost', 'load'].includes(s));
@@ -2551,14 +2565,14 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   function gStep(dt, now) {
     let turned = false; const idle = !G.touched && !G.held.x && !G.held.y && !G.held.z;
     for (const k of AXES) {
-      if (G.twist === 'drift') { const b = G.t[k]; G.t[k] = clamp(G.base[k] + 7 * Math.sin(now / 2600 + G.ph + (k === 'y' ? 2 : k === 'z' ? 4 : 0)), 0, 100); if (G.lk[k] && !G.auto[k]) { state.p[k] += G.t[k] - b; WHEELS[k]?.sync(); turned = true; } }
+      if (G.twist === 'drift') { const b = G.t[k]; G.t[k] = clamp(G.base[k] + 10 * Math.sin(now / 1500 + G.ph + (k === 'y' ? 2 : k === 'z' ? 4 : 0)), 0, 100); if (G.lk[k] && !G.auto[k]) { state.p[k] += G.t[k] - b; WHEELS[k]?.sync(); turned = true; } }
       if (G.auto[k]) continue;
       if (G.lk[k]) { if (!G.held[k] && G.pl[k] && now - (G.nudge || 0) > 160) { G.pl[k] *= Math.exp(-dt * 16); if (Math.abs(G.pl[k]) < .05) G.pl[k] = 0; } if (G.pl[k]) { turned = true; WHEELS[k]?.sync(); } continue; }
       if (!G.held[k] && G.mv[k]) { const dv = G.mv[k] * dt; G.mv[k] *= Math.exp(-dt * 5.5); if (Math.abs(G.mv[k]) < 5) G.mv[k] = 0; const p0 = state.p[k]; gTurn(k, dv); WHEELS[k]?.spin(dv * 5, state.p[k] - p0); WHEELS[k]?.sync(); turned = true; }   // 放手後滑一段
-      const d = Math.abs(state.p[k] - G.t[k]); if (d <= G.tol && !idle) { G.dw[k] += dt; if (G.dw[k] >= G_DWELL && Math.abs(G.mv[k]) < 60) { gLock(k); turned = true; if (G.st !== 'fix') return true; } } else if (G.dw[k] > 0 || d > G.tol) G.dw[k] = Math.min(0, G.dw[k] + dt);
+      const d = Math.abs(state.p[k] - G.t[k]); if (d <= G.tol && !idle) { G.dw[k] += dt; if (G.dw[k] >= G.dwell && Math.abs(G.mv[k]) < 60) { gLock(k); turned = true; if (G.st !== 'fix') return true; } } else if (G.dw[k] > 0 || d > G.tol) G.dw[k] = Math.min(0, G.dw[k] + dt);
     }
-    // 還沒人碰：壞掉的那顆自己來回晃，封面跟著變（不用讀說明就看得出來要轉它）
-    if (idle && now - G.t0 > 1400) { const k = AXES.find(a => !G.lk[a]), c = (now - G.t0 - 1400) % 2700; if (k && c < 900) { const v = Math.sin(c / 900 * Math.PI * 2) * 7 * (c < 450 ? 1 : .6); state.p[k] = clamp(G.t[k] + G.over[k] + v, 0, 100); WHEELS[k]?.sync(); turned = true; } }
+    // 還沒人碰：壞掉的那顆自己往對的那邊拉一段、又滑回去，封面跟著快要好、又壞掉（不用讀說明就看得出來要轉它）
+    if (idle && now - G.t0 > 1400) { const k = AXES.find(a => !G.lk[a]), c = (now - G.t0 - 1400) % 2700; if (k && c < 900) { const v = -Math.sign(G.over[k]) * Math.min(13, Math.abs(G.over[k]) * .7) * Math.sin(c / 900 * Math.PI); state.p[k] = clamp(G.t[k] + G.over[k] + v, 0, 100); WHEELS[k]?.sync(); turned = true; } }
     if (G.touched) G.ms += dt * 1000;
     if (G.timed && (G.run || now - G.t0 > 2500 || playing)) { const was = G.left; G.left -= dt; if (was > G.lim * .3 && G.left <= G.lim * .3) gSay(G.bag.length < BAG_N ? '快沒了　黑膠＝先收下' : '快沒了'); if (G.left <= 0) { gLost(); return true; } }
     gBar(); gErr();
