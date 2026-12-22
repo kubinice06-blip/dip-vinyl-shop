@@ -657,8 +657,9 @@
     sfx('tick');
     // 第 I 波 I-2 修正棒（11-22）：上場制開著的一趟，確認框只在這一趟第一次收攤出（SPEC-I §6.2-5／CRITIQUE 6-4 提前到這裡）——
     //   收攤之後還要按一下「就這五張」，每輪都確認＝一般輪必點 3 下（L3／P3 ≤2）。上場制關著＝逐字照舊（每次都確認）
+    //   v9 整包輪流的一趟（deckOn）：沒有那一下了，確認框照樣只出第一次（跟換規則前一樣，不多按一下）
     var r = run();
-    if (r && E().lineupOn && E().lineupOn(r) && ((((r.stats || {}).c) || {}).leave | 0) > 0) { doLeave(); return; }
+    if (r && ((E().lineupOn && E().lineupOn(r)) || (E().deckOn && E().deckOn(r))) && ((((r.stats || {}).c) || {}).leave | 0) > 0) { doLeave(); return; }
     if (S.phase === 'station' && S.sheet) { S.confirm = true; renderStation(); return; }
     if (!S.slot) return;
     S.phase = 'leave';
@@ -886,7 +887,11 @@
       (LN(kind) ? '<p class="st-line st-mq"><span>「' + esc(LN(kind) + docLineV8(cur)) + '」</span></p>' : '');
   }
   // v8.2 S5（dev/v8/build/MAIN.md 第三輪；NOTES-U6）：v8 整新開著（cur.mint 在）＝醫生那句後面接半句「要上場的也能整新。」（C.v8.ui.docLine；原句不動）。其他攤、v8 關＝空字串
-  function docLineV8(cur) { return cur && cur.kind === 'doctor' && mintOn(cur) ? V8('docLine') : ''; }
+  function docLineV8(cur) {
+    if (!(cur && cur.kind === 'doctor' && mintOn(cur))) return '';
+    var r = run(), u = C().v9 && C().v9.duel && C().v9.duel.ui;                 // v9 整包輪流：沒有「上場」可以挑，改說常出的
+    return (r && E().deckOn && E().deckOn(r) && u && u.deckDoc) || V8('docLine');
+  }
   // 算命攤翻籤（SPEC-I §6.3）：三張封套（一列一張）；翻開的照實寫籤、停住；下一張＝封套＋「翻下一張（$n）」；第 3 張先寫「可能是凶籤」
   function slipHTML(sl, fresh) {
     var vis = '', tx = '', ex = '', omen = sl.slip === 'omen';

@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-22｜dip-vinyl-shop｜game-lab v9 帶卡上場改成整包輪流上預覽（店主口述）：台上固定五張，出掉的回卡池、再從卡池抽一張上來；第 6 位起的「挑五張上場」「丟過的休息 3 手」拿掉
+
+- 原本做錯：第 1–5 位是整包輪流，第 6 位起每輪先挑五張、那一輪只有那五張、丟過的休息 3 手，包包其他張整輪不會上來。改成整趟（含切磋；不含序章與有劇本的教學）都是一條隊伍：開打洗一次、前五張上台、出掉的排到最後、隊伍最前面那張補上那一格。規則 `C.v9.duel.rules.deck`（engine `deckOn`），關掉＝舊的上場制整套還在。
+- 畫面：王牌格上面一疊「卡池」寫張數，出掉的飛回去（+1）、再抽一張上來（−1），約 0.6 秒、不擋操作（飛行中的牌不接點擊）；挑五張面板、「這一輪上場」那一列、休息字樣不再出現；規則卡、領獎畫面聽膩那行、唱片醫生那句、試玩面板第一顆（帶卡上場：包包 10 張）跟著改。舊存檔讀檔時直接換成新規則。
+- 跟著調的數字（量過）：換輪每張耐聽回 3 格→1 格（回 3 格＝永遠聽不膩）；客人聲望第 6–10 位 +4→+2、第 16 位起 +4→+6。唱片袋側袋改成手牌多一張；樂歷 Lv 3「上場多帶一張替補」不列。
+- 主要檔案：`game-lab/engine.js`、`content.js`、`duel.js`、`duel.css`、`ui.js`、`stalls.js`、`style.css`、`tools/check-content.mjs`、`test/engine.test.mjs`（第 69 節）、`tests/e2e-v9duel.mjs`（K1–K8）、`tests/e2e-talent.mjs`；文件 `dev/v9/build/` 的 RULINGS 17–27、MEASURE「整包輪流」、NEWTEXT-duel 最後一段、HANDOFF。index.html `?v=134→135`。
+- 量尺（n 1000）：全過：易 8.3%、唬 14.8／22.7%、兩張 51.1%、深 2 +5.9、可猜度四段 ≤1.7、手數 4.53／4.44、比聲望條結束 13.2／11.3%；走多遠 v9label +3、v9reader +3（中位 35→38，踩在門檻上）；第 16–30 位聽膩的佔出牌 4.4–7.9%（上一版 6.3–8.7%）。
+- 驗證：engine.test 69 節 3,079,080 過 0 不過；tutorial 509,837、plant 186、shop 3,652、crowd 53,564、hit 447、chars 38,037 全過；T8、T9、T9-tal 逐位元相同；check-content、lint-copy 過。瀏覽器：e2e-v9duel 四種尺寸（第 6 手提示那項偶爾漏看＝測試用錯停止自動出牌的函式，改用 `stopAuto` 後 24／24）、talent 56、career 52、v9tut 35、taps 28＋28、v7 兩種尺寸全過；其餘幾支推上預覽時還在跑，結果補在這一行。
+- 待店主：樂歷 Lv 3 要不要補別的獎勵；12-15 那筆列的待決定照舊。
+
 ### 2026-12-15｜dip-vinyl-shop｜game-lab v9 新對決上預覽：他舉一張說要出、偷換只換成掛「也可能」的那張、手牌上寫剋他／比星／被剋、點開放大 2.35–2.69 倍、揭曉兩張真的相撞與橘章「他唬你！」、教學搬到新牌桌；量尺組 B
 
 - 合進來的分支：`claude/v9-duel`（`568bf13ce`，快轉；含對決引擎、Board／Open／Reveal／Tutorial、修正、合併預覽 `32f26e65b`、量尺 `claude/v9-measure` `b409794cf`）。筆記 `game-lab/dev/v9/build/NOTES-UI.md`、`VERIFY-UI.md`、`MEASURE.md`、`CHECK-MEASURE.md`、新字 `NEWTEXT-duel.md`（17 條）；裁定 `RULINGS.md` 第 11–16 條；`HANDOFF.md` 改寫。index.html `?v=133→134`。

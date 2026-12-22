@@ -3855,9 +3855,12 @@
     //   first    第 first.guest 位第 first.hand 手一定照實、不掛也可能
     //   demo     新帳號第一趟（newRun 的 v9demo 旗標）第 demo.guest 位：第 fromHand 手起示範一次偷換（換成剋他舉的那一色的顏色）；手上沒有那一色就順延，過了第 toHand 手就不示範
     //   arc      聲望照 arc.hpAdd 那張表加（normal＝一般與菁英、boss＝傳說藏家；鍵＝第幾位）
+    //   deck     整包輪流（店主 2026-12-22）：台上固定五張，出掉的放回卡池底、再從卡池頂抽一張；整趟都是這一條。開著＝沒有「挑五張上場」（C.lineup、v7 b3）、
+    //            沒有「放過休息」（v7 b2）、沒有替補；耐聽照舊，只有換輪改回 deck.back 格（整包輪流一張一輪大約出兩次，照原本回 3 格＝永遠聽不膩；
+    //            0／1／2／3 格量過：dev/v9/build/MEASURE.md「整包輪流」）；唱片袋側袋改成手牌多一張（v7 relics 本來就寫好的那一組）。engine deckOn 那一段
     //   board    新牌桌畫面（duel.js .dl.v9b；引擎不讀、沒有數字）：要 raise 也開著（engine v9Raise）才畫；關掉＝規則照新的、畫面用舊的（除錯用）。序章那一場看這一趟的 run.v9
     duel: {
-      rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true, board: true },
+      rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true, board: true, deck: true },
       // honest、may.decoy、read.start／step、arc.hpAdd：量尺那一棒照 SPEC 1-4 的尺調過（起點＝SPEC 1-3；每一輪的數字見 dev/v9/build/MEASURE.md）
       may:    { decoy: { 1: 1.0, 6: 1.0 } },          // 第幾位起 → 他照舉的出時，掛一張假「也可能」的機會（取不超過這一位的最大那個鍵）
       hint:   { noneFrom: 16 },
@@ -3865,9 +3868,12 @@
       read:   { from: 6, start: 0.25, step: 0 },        // 第 6 位起讀你一直是 0.25、不爬到原曲線（可猜度：讀你高，也可能的真假就跟你上一手怎麼出綁在一起）
       first:  { guest: 1, hand: 1 },
       demo:   { guest: 1, fromHand: 2, toHand: 4 },
+      deck:   { back: 1 },                              // 整包輪流：換輪時每張唱片的耐聽回幾格（一整輪沒出過的照樣回滿）；規則卡 ui.deckWear 的數字要一樣
       honest: { 1: 0.75, 2: 0.62, 3: 0.48, 4: 0.50, 5: 0.50 },
-      //   arc：第 1–5 位（易、走多遠 v9label）＋第 6–100 位每位 +4（讀你壓低之後把 v9label、v9reader 拉回原本的深度）。這張表一位一個鍵（engine guestV9），第 101 位起回到原本的曲線
-      arc:    { hpAdd: (() => { const normal = { 1: 4, 2: 4, 3: 7, 4: 7 }, boss = { 5: 5 }; for (let d = 6; d <= 100; d++) (d % 5 ? normal : boss)[d] = 4; return { normal, boss }; })() },
+      //   arc：第 1–5 位（易、走多遠 v9label）＋第 6–10 位每位 +2、第 11–15 位 +4、第 16–100 位 +6（讀你壓低之後把 v9label、v9reader 拉回原本的深度）。
+      //     上場制的時候第 6–100 位都是 +4；整包輪流之後重量過：第 6–10 位包包還薄、弱的那幾張也會輪到＝比較難，減 2；第 16 位起台上永遠有五張可以挑、不用等休息＝比較好打，加 2。
+      //     這張表一位一個鍵（engine guestV9），第 101 位起回到原本的曲線
+      arc:    { hpAdd: (() => { const normal = { 1: 4, 2: 4, 3: 7, 4: 7 }, boss = { 5: 5 }; for (let d = 6; d <= 100; d++) (d % 5 ? normal : boss)[d] = d <= 10 ? 2 : d <= 15 ? 4 : 6; return { normal, boss }; })() },
       // 畫面字（不進快照；畫面直接讀）。tiers＝試煉階級在 v9 的一趟換掉的名字與那一行（鍵＝C.trial.tiers 原本的名字；engine trialTiers(content, run) 會換好）：
       //   原本「話少」（只說一半的提示多 10%）在 noHalf 開著時沒有東西可以加，效果改成他偷換牌的機會多一成（engine trialGuest）；
       //   「不說」字不動，效果改成不舉牌的手多、而且第 6 位就有
@@ -3884,6 +3890,14 @@
         raiseAria: '他說要出{a}', mayAria: '也可能{a}', wordAria: '他說要出：{w}', wordMayAria: '也可能：{w}',
         go: '出這張', alt: '或改出', zero: '可能歸零',
         said: '他說', stamp: '他唬你！',
+        // 整包輪流（deck；店主 2026-12-22）：pool＝王牌格上面那一疊的字（張數另外寫在唱片圓標裡）、poolAria＝它的讀屏字；
+        //   deckRule＋deckWear＝規則卡那一段（換掉「挑五張上場」與「休息 n 手」；deckWear＝耐聽那句，數字照 C.wear.grooves 與 deck.back）；deckGotN＋deckGot＝領獎時聽膩那行小字（整包輪流常常一場膩好幾張：同一層的併成一句，三張以上寫第一張與張數；沒有板凳可以休了、冬瓜茶一杯只回滿一張）、
+        //   deckDoc＝唱片醫生整新那半句（換掉 C.v8.ui.docLine「要上場的也能整新」）；trySec／tryDeck／tryDeckSub＝試玩面板第一顆、tryBack＝「換輪回耐聽」那顆的小字（只有預覽站有）
+        pool: '卡池', poolAria: '卡池還有 {n} 張',
+        deckRule: '台上固定五張，出掉的回卡池，再抽一張上來。', deckWear: '出 5 次聽膩 −1 星，換輪回 1 格。',
+        deckGotN: '《{album}》等 {k} 張聽膩了（−{n}）', deckGot: '，冬瓜茶能回滿一張',
+        deckDoc: '常出的也能整新。',
+        trySec: '這次改的', tryDeck: '帶卡上場：包包 10 張', tryDeckSub: '五張在台上、五張在卡池，出一張補一張', tryBack: '換輪每張回 {n} 格、整輪沒出的回滿',
         // 規則卡六行底下補的那一句（SPEC 1-5 第 2 點；換掉 v7 的 ruleBacks／ruleBacksHide。六行本身不動）：v9 新牌桌的一趟才寫（ui.js v9RuleLine）
         rule: '他出的一定是他說要出的那張，或掛著也可能的那張。'
       }

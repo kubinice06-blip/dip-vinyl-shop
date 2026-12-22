@@ -38,6 +38,8 @@ const newPage = (browser, w, h, opts) => newPage0(browser, w, h, Object.assign({
 
 const CN0 = createRequire(import.meta.url)('../content.js'), MARKET = ((CN0.waveC || {}).stall || {}).mode === 'market';
 const LAD8 = 8 + ((CN0.lineup || {}).on ? 1 : 0) + (MARKET ? 3 : 0);                 // 樂歷頁階梯做好的格數（同 e2e-career）
+const DECK = ((((CN0.v9 || {}).duel || {}).rules || {}).deck) === true;               // v9 整包輪流（12-22）：沒有上場面板、沒有替補＝階梯不列「上場多帶一張替補」
+const LADT = LAD8 - 1 - (DECK ? 1 : 0);                                               // 板子開著不列「戰力天賦」
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const REPO = path.resolve(HERE, '../..');
 const ONLY = (process.env.TAL_ONLY || '').split(',').filter(Boolean).map(Number);
@@ -73,11 +75,12 @@ async function serveBase(ctx) {
   });
 }
 // 開關關著：content.js 一設 window.DipLabContent 就把天賦那一塊的規則全關（＝E.talOn false；底座那一頁沒有這一塊＝什麼都不改）
-async function talOff(page) {
-  await page.addInitScript(() => {
+//   deck: true＝連 v9 整包輪流也關（底座那一頁沒有它；舊的上場面板要關掉它才有）；tal: false＝天賦照開
+async function talOff(page, o = {}) {
+  await page.addInitScript(o => {
     let v; Object.defineProperty(window, 'DipLabContent', { configurable: true, get() { return v; },
-      set(x) { v = x; try { const R = x && x.v9 && x.v9.tal && x.v9.tal.rules; if (R) Object.keys(R).forEach(k => { R[k] = false; }); } catch (_) {} } });
-  });
+      set(x) { v = x; try { const V = x && x.v9, R = V && V.tal && V.tal.rules; if (R && o.tal !== false) Object.keys(R).forEach(k => { R[k] = false; }); if (o.deck && V && V.duel && V.duel.rules) V.duel.rules.deck = false; } catch (_) {} } });
+  }, o);
 }
 async function watchToasts(page) {
   await page.addInitScript(() => {
@@ -308,9 +311,9 @@ async function runSize(browser, w, h) {
       const t2 = await tapReady(page, '.lb-page .cx-tabs [data-tab=ladder]'); await sleep(500);
       const L = await careerDom(page), ns2 = await noScroll(page), sz2 = await sizes(page, '.lb-page', '.lb-page .cx-tabs button');
       await shot(page, size, '1c-ladder');
-      const ladOk = L.ladder.length === LAD8 - 1 && !L.ladder.some(t => t.includes(T.powerName)) && L.tabs[1].on && !L.rows.length && L.pts === fill(T.points, { n: 4 });
+      const ladOk = L.ladder.length === LADT && !L.ladder.some(t => t.includes(T.powerName)) && L.tabs[1].on && !L.rows.length && L.pts === fill(T.points, { n: 4 });
       record('1b', size, t1 && g1 && g2 && g3 && t2 && ladOk && sz2.min >= 12 && scrollOk(ns2) && !errs(page).length,
-        `點掉退點那句 ${t1 && g1}、再開 ${g2}、重新整理 ${g3}；階梯分頁 ${t2}：${L.ladder.length} 格（要 ${LAD8 - 1}）、沒有「${T.powerName}」${!L.ladder.some(t => t.includes(T.powerName))}、${L.pts}；字最小 ${sz2.min}；捲 ${J(ns2)}；${errTx(page)}`);
+        `點掉退點那句 ${t1 && g1}、再開 ${g2}、重新整理 ${g3}；階梯分頁 ${t2}：${L.ladder.length} 格（要 ${LADT}）、沒有「${T.powerName}」${!L.ladder.some(t => t.includes(T.powerName))}、${L.pts}；字最小 ${sz2.min}；捲 ${J(ns2)}；${errTx(page)}`);
     } catch (e) { record(1, size, false, 'exception ' + e.message); }
     await ctx.close();
   }
@@ -489,25 +492,31 @@ async function runSize(browser, w, h) {
     try {
       await openTitle(page, Q());
       // 7a 上場面板（第 16 位換輪）＋包包：本命＝包包第一張有箱的那張的箱
-      await seedTal(page, Object.assign({}, LV5, { seen: { talMoved: true }, run: { pos: 16, ace: 'pearl' } }));
-      const B = await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')), E = window.DipLabEngine, Cn = window.DipLabContent, IX = E.favIndex(Cn);
+      const favSeed = async pg => { await seedTal(pg, Object.assign({}, LV5, { seen: { talMoved: true }, run: { pos: 16, ace: 'pearl' } }));
+        return C(pg, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')), E = window.DipLabEngine, Cn = window.DipLabContent, IX = E.favIndex(Cn);
         const id = s.run.bag.find(x => IX.of[x] && Cn.v9.tal.bins.includes(IX.of[x])); const b = id ? IX.of[id] : null;
-        if (b && s.run.v9 && s.run.v9.tal) s.run.v9.tal.board = { fav: b }; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); return b; });
+        if (b && s.run.v9 && s.run.v9.tal) s.run.v9.tal.board = { fav: b }; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); return b; }); };
+      const B = await favSeed(page);
       await openTitle(page, Q()); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 15000); await sleep(1200);
+      // 整包輪流開著＝沒有上場面板：另開一頁把那一條關掉，量舊的上場面板上的「本」字
+      const q2 = DECK ? await newPage(browser, w, h) : null, pL = q2 ? q2.page : page;
+      if (q2) { await talOff(pL, { tal: false, deck: true }); await openTitle(pL, Q()); await favSeed(pL); await openTitle(pL, Q()); await jsClick(pL, '[data-a=cont]'); await waitScreen(pL, 'night', 15000); await sleep(1200); }
       // 這一輪還沒挑上場（lineupDue）：上場列右端「換」＝開上場面板（真點）
-      const luOpen = () => page.waitForSelector('#panel > .lb-sheet.lineup [data-a=luGo]', { timeout: 6000 }).then(() => true, () => false);
+      const luOpen = () => pL.waitForSelector('#panel > .lb-sheet.lineup [data-a=luGo]', { timeout: 6000 }).then(() => true, () => false);
       let lu = await luOpen();
-      if (!lu && await tapReady(page, '[data-a=luSwap]', 5000)) lu = await luOpen();
+      if (!lu && await tapReady(pL, '[data-a=luSwap]', 5000)) lu = await luOpen();
       await sleep(600);
-      const aLu = await favAudit(page, '.lb-sheet.lineup .lb-cv');
-      await shot(page, size, '7a-lineup');
-      await luSkip(page, 1500); await nightReady(page, 8000);
+      const aLu = await favAudit(pL, '.lb-sheet.lineup .lb-cv');
+      await shot(pL, size, '7a-lineup');
+      const noLu = !q2 || !(await page.$('.lb-sheet.lineup, [data-a=luSwap]')), errL = q2 ? errs(pL).length : 0;
+      if (q2) await q2.ctx.close(); else await luSkip(page, 1500);
+      await nightReady(page, 8000);
       const tb = await tapReady(page, '[data-a=bag]', 5000); await page.waitForSelector('.lb-sheet.bag', { timeout: 4000 }).catch(() => {}); await sleep(600);
       const aBag = await favAudit(page, '.lb-sheet.bag .lb-cv');
       await shot(page, size, '7b-bag');
       await jsClick(page, '.lb-sheet.bag [data-a=close]'); await sleep(400);
-      record('7a', size, !!B && lu && aLu.n > 0 && aLu.fav > 0 && !aLu.bad.length && tb && aBag.n > 0 && aBag.fav > 0 && !aBag.bad.length && !errs(page).length,
-        `本命 ${B}；上場面板 ${lu}：${J(aLu)}；包包 ${tb}：${J(aBag)}；${errTx(page)}`);
+      record('7a', size, !!B && noLu && !errL && lu && aLu.n > 0 && aLu.fav > 0 && !aLu.bad.length && tb && aBag.n > 0 && aBag.fav > 0 && !aBag.bad.length && !errs(page).length,
+        `本命 ${B}；整包輪流沒有上場面板 ${noLu}；舊的上場面板 ${lu}：${J(aLu)}；包包 ${tb}：${J(aBag)}；${errTx(page)}`);
       // 7b 櫃檯那一箱：本命改成這一輪櫃檯上有的那一箱（開局快照直接改；畫面照快照）
       const K = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Cn = window.DipLabContent, IX = E.favIndex(Cn);
         const ks = Object.keys((r.shop && r.shop.bins) || {}).filter(k => Cn.v9.tal.bins.includes(k) && (r.shop.bins[k] || []).some(id => IX.of[id] === k));
@@ -583,7 +592,7 @@ async function runSize(browser, w, h) {
 
   // ---------------------------------------------------------------- 9 開關關著＝跟底座逐字相同
   if (want(9)) {
-    const { ctx, page } = await newPage(browser, w, h); await serveBase(ctx); await talOff(page);
+    const { ctx, page } = await newPage(browser, w, h); await serveBase(ctx); await talOff(page, { deck: true });
     try {
       const S9 = Object.assign({}, LV5, { lv: 9 });
       const grab = async () => {

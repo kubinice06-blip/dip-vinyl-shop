@@ -12,7 +12,16 @@
 //   W10 沒有快照的一趟（seedRun v9 '0'、網址 ?v9=0）：舊牌桌（沒有 .v9b、沒有封套一排）
 //   F1–F4 修正（NOTES-UI「## 修正」）：F1 王牌／最右那張再點同一處不出牌不開唱片資訊（B1、M3）＋王牌打開時出這張讓開王牌格＋他那張封面預抓、牌位屬性色底、−n 在畫面裡、停住 1 秒內不動、第 1 手空帶、360 封面 144、頂欄小字 12；
 //     F2 撞牌那一段暫停（M1）＋第 2 手空帶；F3 規則卡頁尾不寫舊出法＋新句（不擋路 1）、390 真的切磋不寫新句（M2）；F4 第 6 手 tip_rounds 圈頂欄（M4）
-import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, noScroll, scrollOk, prologueToDuel, longPress, infoOpen, closeInfo, HIT_PT, tapHot, tapReady } from './e2e-lib.mjs';
+//   K1–K6 整包輪流（店主 2026-12-22「台上固定五張，丟完之後回到卡池，再抽一張上來」；content duel.deck；dev/v9/build/RULINGS.md 17 起）：
+//     K1 包包 10 張、照一般速度真手指打三手：台上五張、「卡池 5」、出掉的那格換成卡池頂那張、其他四張不動；換手時張數 5→6→5、飛的那張收得乾淨；那一疊在王牌格上面、不壓到手牌、12 級字、沒有紅色
+//     K2 補牌還在飛就點另一張：當場打開、飛的收掉、張數回正；?fast=1／減少動態：不飛、直接換好
+//     K3 手牌 6、7 張與包包剛好 5 張：那一疊／「卡池 n」一小條／虛線 0，都不壓到王牌與手牌、不捲
+//     K4 規則卡寫「台上固定五張…」、整張沒有「挑五張」「休息」；來客畫面沒有「這一輪上場」那一列；換輪（第 10→11 位）不跳挑五張
+//     K5 舊存檔（這條規則上線前、第 8 位、已經挑好五張）：讀進來就是整包輪流、包包一張不少、開得了打
+//     K6 切磋（390）：舊牌桌、沒有那一疊，牌照樣輪（出掉的那格換成別張）；?v9=0 的一趟照舊有「這一輪上場」
+//     K7 試玩面板第一顆「帶卡上場：包包 10 張」：真手指按下去直接開打，台上五張、卡池 5；挑五張、休息那兩顆不在
+//     K8 打到有唱片聽膩：領獎那行小字照層數併成一句（一、兩張寫名字、三張以上寫張數）＋「冬瓜茶能回滿一張」（矮螢幕寫短的、全句在讀屏字）；只膩一張、膩四張都不捲
+import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, noScroll, scrollOk, prologueToDuel, longPress, infoOpen, closeInfo, HIT_PT, tapHot, tapReady, lootReady } from './e2e-lib.mjs';
 
 const ONLY = (process.env.V9D_ONLY || '').split(',').filter(Boolean);
 const want = n => !ONLY.length || ONLY.includes(n);
@@ -26,6 +35,7 @@ const seenAll = () => Object.assign({}, SEEN0, { v7backs: true }, Object.fromEnt
 const MAIN = { v7: '1', v9: '1', runNo: 2, ace: 'hall', ownAces: ['hall'], seedKey: '20261107', hp: 13, maxHp: 13, atk: 2, def: 1, level: 4 };
 
 // 種一趟 → 標題「繼續試煉」→ 來客 → 開打（上場面板有就照列上那五張）。o.patch＝種好之後直接改存檔的 run（函式字串，(run) => {…}）
+const NODECK = ['raise', 'may', 'nohalf', 'hidefrom', 'nonefrom', 'readfrom', 'arc', 'board'].map(k => 'duel.' + k).join(',');   // 新對決、不開整包輪流（deck）。first／demo 也不開：只少 deck 一條＝認成舊存檔、讀檔會自動換成整包輪流（engine deckMove；K5）
 async function toDuel(page, seed, o = {}) {
   const q = o.q || Q('&fast=1');
   await openTitle(page, q);
@@ -263,7 +273,7 @@ async function runSize(browser, w, h) {
   //   O7 收起來與換牌：點別的頁籤＝直接換；點目前這張的頁籤、再點大封面、點封套那一排＝收起來；王牌頁籤＝打開王牌（沒有或改出）
   //   O8 第 2 手打開的大封面跟第 1 手一樣大；打開時紅色只給硬蕊、字 12 級以上、不捲
   //   O9 手牌 7 張打開：頁籤都在一排、44 高、不捲
-  //   O10 休息中的牌（第 6 位起）也打得開：大鈕灰的寫「休息 n」、沒有或改出、按了不出牌；換到別張照常
+  //   O10 休息中的牌（舊的上場制、第 6 位起；整包輪流那一條關掉才有）也打得開：大鈕灰的寫「休息 n」、沒有或改出、按了不出牌；換到別張照常
   const NOW = { 390: 108, 375: 97, 430: 120, 360: 98 }, BIGT = { 390: 276, 375: 228, 430: 320, 360: 264 }, BKW = { 390: 76, 375: 64, 430: 84, 360: 72 };
   const shot = (page, name) => page.screenshot({ path: `${process.env.V9D_SHOTS || '/tmp/claude-0/s/913273823859/scratchpad/v9/ui/shots'}/${name}-${size}.png` }).catch(() => {});
   const openSt = page => page.evaluate(() => {
@@ -509,9 +519,9 @@ async function runSize(browser, w, h) {
   }
 
   if (want('O10')) {
-    const { ctx, page } = await fresh();
+    const { ctx, page } = await newPage(browser, w, h, { v9: NODECK });   // 整包輪流沒有休息這件事：關掉那一條、其他照開（舊的上場制配新牌桌）
     try {
-      const ok = await toDuel(page, { pos: 13, seedKey: '20261108' });
+      const ok = await toDuel(page, { pos: 13, seedKey: '20261108', v9: NODECK }, { q: Q('&fast=1&v9=' + NODECK) });
       await page.evaluate(() => { const A = window.DipLabDuel.api(), v = A.view(); return A.play({ i: 1, attr: window.DipLabEngine.topAttr(v.hand[1]) }); });
       await duelReady(page, 30000); await sleep(1200);
       const rn = await page.evaluate(() => (window.DipLabDuel.api().view().rest || [])[1] | 0);
@@ -534,8 +544,10 @@ async function runSize(browser, w, h) {
   //   第 1 手照實（被剋）、第 2 手照實（剋中）、第 3 手偷換（他唬你：被剋）、第 4 手偷換、第 5 手剋不動（NOTES-UI「Reveal」量過的那一串）
   const RVSEED = { seedKey: '20261106', autoNext: false };
   const ORG = 'rgb(194, 87, 0)';
+  // 整包輪流：等出掉的那張飛回去、新的那張抽上來（約 0.6 秒）再點；不等的話點的時候那張還在飛，會點到別張
+  const poolStill = page => page.waitForFunction(() => !document.querySelector('.dl .v9pg, .dl .v9pw, .dl .v9pf'), null, { timeout: 8000 }).then(() => true, () => false);
   const rvGo = async (page, i = 0) => {
-    await tapAt(page, `.dl .hand .tile[data-i="${i}"] .cvw`); await sleep(450);
+    await poolStill(page); await tapAt(page, `.dl .hand .tile[data-i="${i}"] .cvw`); await sleep(450);
     const pre = await page.evaluate(() => ({ e: document.querySelector('.dl .dl-e .hp .fill').getBoundingClientRect().width, p: document.querySelector('.dl .dl-p .hp .fill').getBoundingClientRect().width, n: window.DipLabDuel.api().view().n, hint: (window.DipLabDuel.api().view().hint || {}).attr || null }));
     await tapAt(page, '.dl .v9o .v9go');
     return pre;
@@ -850,22 +862,183 @@ async function runSize(browser, w, h) {
       await page.evaluate(() => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; d.p.hp = d.p.max = 90; window.DipLabDuel.api().rerender(); });
       const r = await page.evaluate(async () => {
         const D = window.DipLabDuel; D.api().autoplay('novice');
-        const t0 = performance.now(); let got = null;
+        const t0 = performance.now(); let got = null, man = false;
         while (performance.now() - t0 < 60000 && !got) {
           const a = D.api(), ring = document.querySelector('.tip-ring'), tip = document.querySelector('.tut-tip');
+          // 第 6 手留給人出：自動出牌開打後 40 毫秒就出掉，提示跟著收，30 毫秒看一次會漏看（12-22 查到，十次漏一次）
+          if (a && a.view()) { if (!man && (a.view().n | 0) === 5 && a.debug().phase === 'resolve') { a.stopAuto(); man = true; } if (man && (a.view().n | 0) < 6) { const c = document.querySelector('.dl .callout.wait'); if (c) c.click(); } }
           if (a && a.view() && (a.view().n | 0) >= 6 && tip && !tip.hidden && ring && !ring.hidden) {
             const R = e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; }, tt = document.querySelector('#top .tt small, .lb-top .tt small');
             got = { n: a.view().n, tip: tip.textContent, ring: R(ring), tt: tt ? R(tt) : null, ttx: tt ? tt.textContent : '', log: a.debug().log.filter(l => /^hint:/.test(l)) };
           }
           await new Promise(r => setTimeout(r, 30));
         }
-        try { D.api().autoplay(false); } catch (_) {}
+        try { D.api().stopAuto(); } catch (_) {}
         return got;
       });
       const inR = !!r && !!r.tt && r.ring.l <= r.tt.l + 1 && r.ring.r >= r.tt.r - 1 && r.ring.t <= r.tt.t + 1 && r.ring.b >= r.tt.b - 1;
       record('F4', size, ok && inR && r.log.includes('hint:tip_rounds') && !errs(page).length, `第 ${r && r.n} 手「${r && r.tip}」：圈 ${J(r && r.ring)} 框住頂欄「${r && r.ttx}」${J(r && r.tt)} ${inR}`);
     } catch (e) { record('F4', size, false, 'exception ' + e.message); }
     await ctx.close();
+  }
+
+  // ---- K1–K6 整包輪流 ----
+  const bag10 = n => `(run) => { const C = window.DipLabContent, ids = Object.keys(C.cards).filter(id => !C.cards[id].tier && !run.bag.includes(id)); let k = 5; while (run.bag.length < ${n}) { run.bag.push(ids[k]); k += 37; } run.bag = run.bag.slice(0, ${n}); }`;
+  const deckNow = page => page.evaluate(() => { const d = window.__lab.rawDuel(), v = window.DipLabDuel.api().view(), P = document.querySelector('.dl .v9pl:not([hidden])'), R = e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+    return { n: v.n, deck: d.deck === true, hand: d.p.hand.map(c => c.id), draw: d.p.draw.map(c => c.id), pool: v.pool, pl: P && { r: R(P), cls: P.className, n: P.querySelector('.n').textContent, lb: P.querySelector('.lb').textContent, aria: P.getAttribute('aria-label'), fs: [...P.querySelectorAll('.n,.lb')].map(e => parseFloat(getComputedStyle(e).fontSize)) },
+      tiles: [...document.querySelectorAll('.dl .hand .tile')].map(t => ({ i: t.dataset.i, r: R(t), vis: getComputedStyle(t).visibility, z: t.style.zIndex })), ghost: document.querySelectorAll('.dl .v9pg').length, wait: document.querySelectorAll('.dl .v9pw').length, over: d.over }; });
+  const apart = (a, b) => a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1;
+  const plOk = s => !!s.pl && s.pl.lb === '卡池' && s.pl.n === String(s.pool) && s.pl.aria === `卡池還有 ${s.pool} 張` && s.pl.fs.every(x => x >= 12) && s.tiles.every(t => apart(t.r, s.pl.r));
+  if (want('K1')) {
+    const { ctx, page } = await fresh();
+    try {
+      const ok = await toDuel(page, { pos: 8, hp: 60, maxHp: 60, atk: 2, def: 6 }, { patch: bag10(10), q: Q(''), settle: 1500 });
+      await page.evaluate(() => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; window.DipLabDuel.api().rerender(); });
+      const s0 = await deckNow(page), bag = s0.hand.concat(s0.draw).sort().join('|'); let bad = [], seen = new Set(s0.hand), counts = [];
+      if (!(s0.deck && s0.hand.length === 5 && s0.draw.length === 5 && s0.pool === 5 && plOk(s0))) bad.push(['開打', s0.pool, s0.pl]);
+      for (let k = 0; k < 3; k++) {
+        const a = await deckNow(page), i = [2, 0, 4][k];
+        await tapAt(page, `.dl .hand .tile[data-i="${i}"] .cvw`); await page.waitForSelector('.dl.v9open .v9o .v9go', { timeout: 4000 }); await sleep(320);
+        const hid = await page.evaluate(() => { const p = document.querySelector('.dl .v9pl'); return p ? getComputedStyle(p).visibility : null; });
+        await page.evaluate(() => { const L = window.__pl = [], t0 = performance.now(); const tick = () => { const n = document.querySelector('.dl .v9pl .n'), g = document.querySelector('.dl .v9pg'), x = (n ? n.textContent : '-') + (g ? 'g' : ''); if (L[L.length - 1] !== x) L.push(x); if (performance.now() - t0 < 12000) requestAnimationFrame(tick); }; tick(); });
+        await tapAt(page, '.dl .v9o .v9go');
+        const n0 = a.n; await page.waitForFunction(n => { const A = window.DipLabDuel.api(); if (A.view().n > n && !document.querySelector('.dl .v9pg') && !document.querySelector('.dl .v9pw') && document.querySelector('.dl[data-phase=choose]')) return true; const c = document.querySelector('.dl .callout.wait'); if (c) c.click(); return false; }, n0, { timeout: 20000, polling: 120 });
+        await sleep(700);
+        const b = await deckNow(page); b.hand.forEach(x => seen.add(x)); counts.push((await page.evaluate(() => window.__pl)).join('>'));
+        if (!(b.hand[i] === a.draw[0] && a.hand.every((x, j) => j === i || b.hand[j] === x) && b.draw[b.draw.length - 1] === a.hand[i] && b.pool === 5 && plOk(b) && !b.ghost && !b.wait && b.tiles.every(t => t.vis === 'visible' && t.z !== '60') && hid === 'hidden' && b.hand.concat(b.draw).sort().join('|') === bag)) bad.push([k + 1, i, b.pool, b.ghost, b.wait, hid, b.pl && b.pl.n]);
+        if (!/5g?>6(g)?>5$/.test(counts[k].replace(/5g>5>6/, '5g>6'))) bad.push(['張數', counts[k]]);
+      }
+      const sc = await noScroll(page); await shot(page, 'k1');
+      record('K1', size, ok && !bad.length && seen.size === 8 && scrollOk(sc) && !errs(page).length, `10 張：台上 ${s0.hand.length}、卡池 ${s0.pool}；三手後上過台 ${seen.size} 張；換手的張數 ${counts.join('｜')}；不對 ${J(bad.slice(0, 3))}；捲 ${J(sc)}`);
+    } catch (e) { record('K1', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  if (want('K2')) {
+    const { ctx, page } = await fresh();
+    try {
+      const ok = await toDuel(page, { pos: 8, hp: 60, maxHp: 60, def: 6 }, { patch: bag10(10), q: Q(''), settle: 1500 });
+      await page.evaluate(() => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; window.DipLabDuel.api().rerender(); });
+      const turn = async i => { await tapAt(page, `.dl .hand .tile[data-i="${i}"] .cvw`); await page.waitForSelector('.dl.v9open .v9o .v9go', { timeout: 4000 }); await sleep(320); await tapAt(page, '.dl .v9o .v9go');
+        return page.waitForFunction(() => { if (document.querySelector('.dl .v9pg')) return true; const c = document.querySelector('.dl .callout.wait'); if (c) c.click(); return false; }, null, { timeout: 15000, polling: 30 }).then(() => true, () => false); };
+      const flew = await turn(1);
+      const mid = await page.evaluate(() => { const t = document.querySelector('.dl .hand .tile[data-i="3"] .cvw'); window.DipLabDuel.api().open ? 0 : 0; t.click(); const n = document.querySelector('.dl .v9pl .n'); return { open: !!document.querySelector('.dl.v9open'), ghost: document.querySelectorAll('.dl .v9pg').length, wait: document.querySelectorAll('.dl .v9pw').length, n: n && n.textContent }; });
+      await sleep(900); const after = await deckNow(page), openStill = await page.evaluate(() => !!document.querySelector('.dl.v9open .v9o:not([hidden]) .v9go'));
+      const midOk = flew && !mid.ghost && !mid.wait && !after.ghost && after.pool === 5 && after.pl && after.pl.n === '5' && (mid.open ? openStill : true);
+      // 收起來、再打一手：照常飛、照常收
+      let fly = null;
+      if (openStill) { await tapAt(page, '.dl .v9o .v9go');
+        // 抽上來的那張經過別張上面時不擋點擊：停在每一格，疊到的地方點下去都是底下那張
+        fly = await page.evaluate(async () => { const t0 = performance.now(); let t = null, seen = 0, hit = 0;
+          while (performance.now() - t0 < 15000 && !(t = document.querySelector('.dl .tile.v9pf'))) { const c = document.querySelector('.dl .callout.wait'); if (c) c.click(); await new Promise(r => requestAnimationFrame(r)); }
+          const an = t && t.getAnimations()[0]; if (!an) return null; an.pause();
+          for (let ms = 0; ms <= 270; ms += 15) { an.currentTime = ms; const b = t.getBoundingClientRect();
+            for (const x of document.querySelectorAll('.dl .hand .tile')) { if (x === t) continue; const r = x.getBoundingClientRect(), l = Math.max(b.left, r.left), q = Math.min(b.right, r.right), u = Math.max(b.top, r.top), d = Math.min(b.bottom, r.bottom); if (q - l < 6 || d - u < 6) continue; seen++; const e = document.elementFromPoint((l + q) / 2, (u + d) / 2); if (e && e.closest('.tile') === t) hit++; } }
+          an.currentTime = 0; an.play(); return { seen, hit }; });
+        await page.waitForFunction(n => { const A = window.DipLabDuel.api(); if (A.view().n > n && !document.querySelector('.dl .v9pg') && !document.querySelector('.dl .v9pw')) return true; const c = document.querySelector('.dl .callout.wait'); if (c) c.click(); return false; }, after.n, { timeout: 20000, polling: 120 }); await sleep(600); }
+      const end = await deckNow(page), endOk = (!openStill || (fly && fly.seen > 0 && fly.hit === 0)) && end.pool === 5 && plOk(end) && !end.ghost && end.tiles.every(t => t.vis === 'visible');
+      // 減少動態：不飛，直接換好
+      await page.emulateMedia({ reducedMotion: 'reduce' }); const a = await deckNow(page); let g = 0;
+      await tapAt(page, '.dl .hand .tile[data-i="0"] .cvw'); await page.waitForSelector('.dl.v9open .v9o .v9go', { timeout: 4000 }); await sleep(200); await page.evaluate(() => { window.__g = 0; const t = () => { window.__g += document.querySelectorAll('.dl .v9pg').length; requestAnimationFrame(t); }; t(); });
+      await tapAt(page, '.dl .v9o .v9go'); await page.waitForFunction(n => { const A = window.DipLabDuel.api(); if (A.view().n > n || A.view().over) return true; const c = document.querySelector('.dl .callout.wait'); if (c) c.click(); return false; }, a.n, { timeout: 20000, polling: 100 }); await sleep(400);
+      g = await page.evaluate(() => window.__g); const r = await deckNow(page), rmOk = g === 0 && r.hand[0] === a.draw[0] && (r.over || plOk(r));
+      record('K2', size, ok && midOk && endOk && rmOk && !errs(page).length, `飛到一半點另一張：打開 ${mid.open}、飛的留下 ${mid.ghost}／${mid.wait}、張數 ${mid.n}→${after.pl && after.pl.n} ${midOk}；再打一手 ${endOk}（飛過別張 ${fly && fly.seen} 處、擋到點擊 ${fly && fly.hit}）；減少動態：飛的 ${g} 格、直接換好 ${rmOk}`);
+    } catch (e) { record('K2', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  if (want('K3')) {
+    const out = [], bad = [];
+    for (const [n, plus] of [[5, 0], [12, 1], [12, 2]]) {
+      const { ctx, page } = await fresh();
+      try {
+        const ok = await toDuel(page, { pos: 8 }, { patch: bag10(n).replace(/\}$/, ` if (${plus}) run.handPlus = ${plus}; }`) }), s = await deckNow(page), sc = await noScroll(page), hr = await page.evaluate(() => { const b = document.querySelector('.dl .hand').getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; });
+        const good = ok && s.hand.length === 5 + plus && s.pool === n - 5 - plus && plOk(s) && scrollOk(sc) && s.pl.r.t >= hr.t - 1 && s.pl.r.r <= hr.r + 1 && (n > 5 || /\bnone\b/.test(s.pl.cls)) && !errs(page).length;
+        out.push(`${n} 張／台上 ${s.hand.length}：卡池 ${s.pool}（${s.pl && (/\bsm\b/.test(s.pl.cls) ? '一小條' : Math.round(s.pl.r.w) + ' px')}）`); if (!good) bad.push([n, plus, s.pool, s.pl, sc]);
+      } catch (e) { bad.push([n, plus, e.message]); }
+      await ctx.close();
+    }
+    record('K3', size, !bad.length, `${out.join('；')}；不對 ${J(bad.slice(0, 2))}`);
+  }
+  if (want('K4')) {
+    const { ctx, page } = await fresh();
+    try {
+      await toDuel(page, { pos: 9, hp: 60, maxHp: 60, atk: 9 }, { patch: bag10(12), noGo: true }); const ban = /挑五張|這一輪上場|就這五張|休息|替補/;
+      const night = await page.evaluate(() => document.getElementById('panel').innerText); await jsClick(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(600);
+      const table = await page.evaluate(() => document.querySelector('.dl').innerText); await jsClick(page, '#top [data-a=help]'); await page.waitForSelector('.lb-help', { timeout: 5000 }); await sleep(400);
+      const r = await page.evaluate(() => { const m = document.querySelector('.lb-help'), mo = m.closest('.lb-modal'), C = window.DipLabContent; return { rlu: (m.querySelector('.rlu') || {}).textContent || '', want: C.v9.duel.ui.deckRule, all: m.innerText, sc: mo.scrollHeight - mo.clientHeight }; });
+      await page.evaluate(() => { const x = document.querySelector('.lb-modal [data-x]'); if (x) x.click(); }); await sleep(300);
+      // 打完第 10 位、換輪到第 11 位：一路照「幫我挑」走完領獎與市集，不會停在挑五張
+      const w10 = await page.evaluate(async () => { const E = window.DipLabEngine, C = window.DipLabContent, r = JSON.parse(JSON.stringify(window.__lab.run)); E.jumpTo(r, C, 10); E.startFight(r, C, {}); let k = 0; while (!r.duel.over && k++ < 6) E.resolveTurn(r.duel, E.legalActions(r.duel)[0], { debugOutcome: { kind: 'counter', toE: 99, toP: 0 } }); E.finishFight(r, C); const T = []; for (let g = 0; g < 60 && (r.pending || r.pos === 10); g++) { const st = E.nextStep(r), ch = r.pending ? (st === 'level' || st === 'retry' ? E.runPolicy(r, C) : E.cPolicy(r, C, {})) : null; if (!ch) break; T.push(ch.type + (ch.act ? ':' + ch.act : '')); if (!E.choose(r, C, ch).ok) break; } return { pos: r.pos, step: E.nextStep(r), T, due: 'lineupDue' in r }; });
+      const ruleOk = r.rlu.startsWith(r.want) && /聽膩/.test(r.rlu) && r.sc <= 1;
+      record('K4', size, ruleOk && !ban.test(night) && !ban.test(table) && !ban.test(r.all) && w10.pos === 11 && w10.step === 'fight' && !w10.due && !w10.T.some(t => /lineup|bench/.test(t)) && !errs(page).length, `規則卡「${r.rlu}」捲 ${r.sc}；來客畫面／牌桌／規則卡沒有挑五張、休息、替補 ${!ban.test(night)}／${!ban.test(table)}／${!ban.test(r.all)}；第 10→${w10.pos} 位：${w10.T.join('、')} → ${w10.step}`);
+    } catch (e) { record('K4', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  if (want('K5')) {
+    const { ctx, page } = await fresh();
+    try {
+      const ok = await toDuel(page, { pos: 8 }, { patch: `(run) => { const C = window.DipLabContent, E = window.DipLabEngine; (${bag10(11)})(run); const v9 = JSON.parse(JSON.stringify(C.v9)); delete v9.duel.rules.deck; const K = Object.assign({}, C, { v9 }), o = E.newRun(K, { seedKey: run.seedKey, runNo: run.runNo, ace: run.ace, prologue: false }); o.bag = run.bag.slice(); o.shop.bargainPicked = true; E.jumpTo(o, K, 8); if (o.lineupDue) E.choose(o, K, E.runPolicy(o, K)); window.__old = 0; Object.keys(run).forEach(k => delete run[k]); Object.assign(run, o); sessionStorage.setItem('k5', JSON.stringify([o.lineup && o.lineup.length, !!(o.v7.rules.b2 && o.v7.rules.b3), 'deck' in o.v9.duel.rules, o.bag.slice().sort().join('|')])); }` });
+      const was = await page.evaluate(() => JSON.parse(sessionStorage.getItem('k5'))), s = await deckNow(page), run = await page.evaluate(() => { const r = window.__lab.run; return { lu: 'lineup' in r || 'lineupDue' in r, b: !!(r.v7.rules.b2 || r.v7.rules.b3), deck: r.v9.duel.rules.deck, bag: r.bag.slice().sort().join('|') }; });
+      record('K5', size, ok && was[0] === 5 && was[1] && !was[2] && s.deck && s.pool === 6 && plOk(s) && !run.lu && !run.b && run.deck === true && run.bag === was[3] && !errs(page).length, `存檔原本挑好 ${was[0]} 張、有休息 ${was[1]} → 讀進來：卡池 ${s.pool}、挑五張的欄位 ${run.lu}、休息 ${run.b}、包包一樣 ${run.bag === was[3]}`);
+    } catch (e) { record('K5', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  if (want('K6') && (w === 390 || process.env.V9D_ALL)) {
+    const { ctx, page } = await fresh();
+    try {
+      const who = 'akai';
+      await toDuel(page, { pos: 6, hp: 60, maxHp: 60, atk: 2, def: 6, seen: Object.assign(seenAll(), { crowdIntro: true, expertIntro: true }) }, { q: Q('&fast=1&crowd=1'), noGo: true, patch: bag10(9) });
+      await page.evaluate(a => { const c = window.__lab.crowd; c.close(); c.freezeAt([]); c.spawn(a, 'c-elec', { ms: 120000 }); }, who); await sleep(600);
+      await page.evaluate(a => window.__lab.crowd.enc(a), who); let sheet = false;
+      for (let k = 0; k < 4 && !sheet; k++) { let slot = null; const t0 = Date.now();
+        while (Date.now() - t0 < 20000 && !slot) { slot = await page.evaluate(a => { const s = window.__lab.crowd.enc(); if (!(s && s.ui && s.ui.phase === 'roam' && s.ui.who === a)) return null; const x = window.__lab.crowd.state().slots.find(x => x.on && x.who === a && !x.hidden && x.phase === 'stay' && !x.walking && x.y >= 150); return x ? x.slot : null; }, who); if (!slot) await sleep(150); }
+        if (!slot) break; await tapHot(page, `h => h.id === 'cw-${slot}'`); sheet = await page.waitForSelector('.lb-sheet.float.enc', { timeout: 3000 }).then(() => true, () => false); }
+      await sleep(500); const yes = sheet && await tapReady(page, '.lb-sheet.float.enc [data-a=encYes]'), dOk = await duelReady(page, 40000); await sleep(1500);
+      const sp = () => page.evaluate(() => { const d = window.DipLabDuel.api().duel(), v = window.DipLabDuel.api().view(); return { deck: d && d.deck, hand: v.hand.map(c => c.id), pool: v.pool, n: v.n, over: v.over, pl: !!document.querySelector('.dl .v9pl'), top: d && d.p.draw[0] && d.p.draw[0].id, luTag: document.querySelector('.dl').innerText.match(/休息|替補/) }; });
+      const a = await sp(), rs = await page.evaluate(() => { const A = window.DipLabDuel.api(), x = window.DipLabEngine.legalActions(A.duel()).find(q => !q.ace && !q.apex); A.play(x); return x; });
+      await page.waitForFunction(n => { const v = window.DipLabDuel.api().view(); if (v.n > n || v.over) return true; const c = document.querySelector('.dl .callout.wait'); if (c) c.click(); return false; }, a.n, { timeout: 25000, polling: 120 }); await sleep(600);
+      const b = await sp(), turn = b.over || (b.hand[rs.i] === a.top && b.hand.every((x, i) => i === rs.i || x === a.hand[i]));
+      await shot(page, 'k6-spar'); await page.goto('about:blank');
+      const p2 = await newPage(browser, w, h, { v9: '0' }); await toDuel(p2.page, { pos: 8, v9: '0' }, { q: Q('&fast=1&v9=0'), noGo: true, patch: bag10(10) }); const old = await p2.page.evaluate(() => ({ row: /這一輪上場/.test(document.getElementById('panel').innerText) || !!document.querySelector('.lb-sheet.lineup'), lu: Array.isArray(window.__lab.run.lineupFresh) })); await p2.ctx.close();
+      record('K6', size, !!yes && dOk && a.deck === true && a.hand.length === 5 && a.pool === 4 && !a.pl && !a.luTag && turn && old.row && old.lu && !errs(page).length, `切磋：台上 ${a.hand.length}、卡池 ${a.pool}（舊牌桌不畫那一疊 ${!a.pl}）、出掉的那格換成卡池頂 ${turn}；?v9=0：照舊有「這一輪上場」 ${old.row}`);
+    } catch (e) { record('K6', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  if (want('K7')) {
+    const { ctx, page } = await fresh();
+    try {
+      await openTitle(page, Q('&fast=1&try=1')); await page.waitForSelector('.lb-try-chip', { timeout: 8000 });
+      await tapReady(page, '.lb-try-chip'); await page.waitForSelector('.lb-try [data-t=v7_deck]', { timeout: 5000 }); await sleep(300);
+      const P = await page.evaluate(() => { const U = window.DipLabContent.v9.duel.ui, bs = [...document.querySelectorAll('.lb-try [data-t]')].filter(b => !b.classList.contains('x')), b = bs[0], r = b.getBoundingClientRect(), sub = b.querySelector('.sub');
+        return { first: b.dataset.t, tx: b.firstChild.textContent === U.tryDeck && sub.textContent === U.tryDeckSub, sec: document.querySelector('.lb-try .sec').textContent === U.trySec, h: r.height, fs: parseFloat(getComputedStyle(sub).fontSize), ow: b.scrollWidth - b.clientWidth, no: ['v7_lu', 'v7_rest'].filter(k => bs.some(x => x.dataset.t === k)), back: (document.querySelector('.lb-try [data-t=back] .sub') || {}).textContent === U.tryBack.replace('{n}', window.DipLabContent.v9.duel.deck.back) }; });
+      await shot(page, 'k7-try');
+      const tapped = await tapReady(page, '.lb-try [data-t=v7_deck]'), dOk = await duelReady(page, 40000); await sleep(900);
+      const s = await deckNow(page), sc = await noScroll(page);
+      record('K7', size, P.first === 'v7_deck' && P.tx && P.sec && P.h >= 44 && P.fs >= 11 && P.ow <= 1 && !P.no.length && P.back && tapped && dOk && s.deck && s.hand.length === 5 && s.pool === 5 && plOk(s) && scrollOk(sc) && !errs(page).length,
+        `第一顆 ${P.first}（字對 ${P.tx}、高 ${Math.round(P.h)}）、挑五張與休息那兩顆還在 ${J(P.no)}、「換輪回耐聽」的小字對 ${P.back}；按下去 ${dOk}：台上 ${s.hand.length}、卡池 ${s.pool}；捲 ${J(sc)}`);
+    } catch (e) { record('K7', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  if (want('K8')) {
+    const out = [], bad = [];
+    for (const many of [1, 4]) {
+      const { ctx, page } = await fresh();
+      try {
+        const ok = await toDuel(page, { pos: 8, hp: 60, maxHp: 60, atk: 2, def: 6 }, { patch: bag10(9).replace(/\}$/, ` run.wear = {}; run.bag.forEach(id => { run.wear[id] = { g: ${many > 1 ? 4 : 0}, n: 0 }; }); }`) });
+        if (many === 1) await page.evaluate(() => { const r = window.__lab.run; r.wear[r.duel.p.hand[0].id] = { g: 4, n: 0 }; r.duel.e.hp = 1; });   // 只有台上第一張快膩：下面固定先出它
+        else await page.evaluate(() => { const d = window.__lab.rawDuel(); d.e.hp = d.e.max = 90; window.DipLabDuel.api().rerender(); });               // 前四手打不倒、第五手起剩 1＝一場膩好幾張
+        for (let k = 0; k < 7; k++) { const over = await page.evaluate(i => { const A = window.DipLabDuel.api(); if (!A || A.view().over) return true; if (A.view().n >= 5) { const d = A.duel(); d.e.hp = 1; } const L = window.DipLabEngine.legalActions(A.duel()).filter(a => !a.ace && !a.apex); A.play(L.find(a => a.i === i) || L[0]); return false; }, k % 5); if (over) break;
+          await page.waitForFunction(n => { const A = window.DipLabDuel.api(); if (!A || A.view().n > n || A.view().over) return true; const c = document.querySelector('.dl .callout.wait'); if (c) c.click(); return false; }, k + 1, { timeout: 20000, polling: 80 }).catch(() => {}); await sleep(250); }
+        await page.evaluate(() => { const t = setInterval(() => { const c = document.querySelector('.dl .callout.wait'); if (c) c.click(); if (window.__lab.screen() === 'reward') clearInterval(t); }, 200); });
+        await waitScreen(page, 'reward', 60000); await lootReady(page, 15000); await sleep(500);
+        const r = await page.evaluate(() => { const C = window.DipLabContent, U = C.v9.duel.ui, p = window.__lab.run.pending, e = document.querySelector('.lb-sheet.reward .lb-worn'), w = (p && p.worn) || [], short = !!(e && e.classList.contains('s')), full = e ? (short ? e.getAttribute('aria-label') : e.textContent) : '';
+          const alb = w.map(x => C.cards[x.id].album), n = w.length ? w[0].n : 0, same = w.every(x => x.n === n), want = !w.length ? null : (w.length > 2 ? U.deckGotN.replace('{album}', alb[0]).replace('{k}', w.length).replace('{n}', n) : '《' + alb.join('》《') + '》聽膩了（−' + n + '）');
+          const cs = e && getComputedStyle(e), lh = e ? parseFloat(cs.lineHeight) : 1; return { n: w.length, same, tx: e ? e.textContent : '', ok: !!want && full === want + U.deckGot && (!short || e.textContent === want), fs: e ? parseFloat(cs.fontSize) : 0, lines: e ? Math.round(e.getBoundingClientRect().height / lh) : 0 }; });
+        const sc = await noScroll(page); await shot(page, 'k8-worn' + many);
+        out.push(`膩 ${r.n} 張「${r.tx.slice(0, 60)}」${r.fs}px ${r.lines} 行`); if (!(ok && (many === 1 ? r.n === 1 : r.n > 2) && r.same && r.ok && r.fs >= 12 && r.lines <= 2 && scrollOk(sc) && !errs(page).length)) bad.push([many, r, sc]);
+      } catch (e) { bad.push([many, 'exception ' + e.message.slice(0, 200)]); }
+      await ctx.close();
+    }
+    record('K8', size, !bad.length, `${out.join('；')}；不對 ${J(bad)}`);
   }
 }
 

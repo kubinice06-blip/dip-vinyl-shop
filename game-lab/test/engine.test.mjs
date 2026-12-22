@@ -78,8 +78,9 @@ const noEnc = c => Object.assign({}, c, { encore: Object.assign({}, (c && c.enco
 let pass = 0, fail = 0; const fails = [];
 function ok(cond, name, info) { if (cond) pass++; else { fail++; if (fails.length < 60) fails.push(name + (info !== undefined ? ' :: ' + (typeof info === 'string' ? info : JSON.stringify(info)) : '')); } return !!cond; }
 function eq(a, b, name) { const A = JSON.stringify(a), B = JSON.stringify(b); return ok(A === B, name, A + ' !== ' + B); }
-const ONLY = process.env.ENGINE_ONLY || null;   // ENGINE_ONLY=29 node game-lab/test/engine.test.mjs＝只跑名字以 29 開頭的那一節（改單一節時用）
-function section(name, fn) { if (ONLY && !name.startsWith(ONLY)) return; const f0 = fail; const t0 = Date.now(); try { fn(); } catch (e) { fail++; fails.push(name + ' threw: ' + (e.stack || e)); } console.log((fail === f0 ? 'ok  ' : 'FAIL') + ' ' + name + ' (' + (Date.now() - t0) + ' ms)'); }
+const ONLY = process.env.ENGINE_ONLY || null;   // ENGINE_ONLY=29 node game-lab/test/engine.test.mjs＝只跑名字以 29 開頭的那一節（改單一節時用）；有逗號（ENGINE_ONLY=1,2,69）＝只跑這幾節、節號整個對上（拆成幾支同時跑）
+const ONLYS = ONLY && ONLY.includes(',') ? new Set(ONLY.split(',').map(x => x.trim()).filter(Boolean)) : null;
+function section(name, fn) { if (ONLYS ? !ONLYS.has((name.match(/^\d+/) || [''])[0]) : ONLY && !name.startsWith(ONLY)) return; const f0 = fail; const t0 = Date.now(); try { fn(); } catch (e) { fail++; fails.push(name + ' threw: ' + (e.stack || e)); } console.log((fail === f0 ? 'ok  ' : 'FAIL') + ' ' + name + ' (' + (Date.now() - t0) + ' ms)'); }
 
 // ---------------- test content（STUB 星數＝SPEC-v4 §4.1–§4.3 的表；already／skip 各 2 張是 A3-M2 換上的新卡） ----------------
 const STUB = {
@@ -10911,7 +10912,7 @@ section('67 v9 對決線「他舉一張，也可能換一張」（dev/v9/SPEC.md
   const K = Object.assign({}, C0V9, { cards: CARDS, bins: BINS }), KOFF = V9OFF(K);
   const D = C0V9.v9.duel, FUZZ = Math.max(1, +process.env.V9_FUZZ || 1);
   const withDuel = (c, f) => { const v9 = cl(c.v9); f(v9.duel, v9); return Object.assign({}, c, { v9 }); };
-  const NINE = ['raise', 'may', 'noHalf', 'hideFrom', 'noneFrom', 'readFrom', 'first', 'demo', 'arc'];
+  const NINE = ['raise', 'may', 'noHalf', 'hideFrom', 'noneFrom', 'readFrom', 'first', 'demo', 'arc'];   // 對決線原本九條；'deck'（整包輪流，店主 2026-12-22）在 #69
   const isAce = c => !!(c && c.tier);
   // 直接開第 pos 位的那一場（jumpTo；上場制那幾輪先挑上場）。回 {r, st}
   const fightAt = (sk, pos, o, KK) => {
@@ -10928,7 +10929,7 @@ section('67 v9 對決線「他舉一張，也可能換一張」（dev/v9/SPEC.md
   // ---- E1 content 形狀與 check-content（對決那一塊）----
   ok(NINE.every(k => D.rules[k] === true) && Object.keys(D.rules).every(k => V9_DUEL_RULES.includes(k)), '出貨：對決線九條都開著（raise may noHalf hideFrom noneFrom readFrom first demo arc）；rules 裡沒有白名單以外的', Object.keys(D.rules));
   eq([D.may.decoy, D.hint, D.backs, D.read, D.first, D.demo, D.honest, D.arc], [{ 1: 1, 6: 1 }, { noneFrom: 16 }, { hideFrom: 11 }, { from: 6, start: 0.25, step: 0 }, { guest: 1, hand: 1 }, { guest: 1, fromHand: 2, toHand: 4 }, { 1: 0.75, 2: 0.62, 3: 0.48, 4: 0.5, 5: 0.5 },
-    { hpAdd: (() => { const normal = { 1: 4, 2: 4, 3: 7, 4: 7 }, boss = { 5: 5 }; for (let d = 6; d <= 100; d++) (d % 5 ? normal : boss)[d] = 4; return { normal, boss }; })() }],
+    { hpAdd: (() => { const normal = { 1: 4, 2: 4, 3: 7, 4: 7 }, boss = { 5: 5 }; for (let d = 6; d <= 100; d++) (d % 5 ? normal : boss)[d] = d <= 10 ? 2 : d <= 15 ? 4 : 6; return { normal, boss }; })() }],
     '出貨：數字＝量尺那一棒調過的值（dev/v9/build/MEASURE.md；起點見 SPEC 1-3）');
   ok(v9DuelProblems(C0V9, EN).length === 0 && v9Problems(C0V9, EN).length === 0, 'v9DuelProblems／v9Problems：出貨 content 過', v9DuelProblems(C0V9, EN));
   ok(v9DuelProblems(Object.assign({}, C0V9, { v9: { on: true, duel: { rules: {} }, tal: { rules: {} }, plant: { on: false } } }), EN).length === 0, 'v9DuelProblems：規則全空的骨架過（沒寫的規則不要求數字）');
@@ -10960,7 +10961,7 @@ section('67 v9 對決線「他舉一張，也可能換一張」（dev/v9/SPEC.md
     eq([1, 2, 3, 4, 5].map(d => G(d, 0, V).q), [0.75, 0.62, 0.48, 0.5, 0.5], '照實率：第 1 位 0.75、第 2 位 0.62、第 3 位 0.48、第 4–5 位 0.50');
     eq([5, 6, 7, 8, 9, 10, 30, 60].map(d => G(d, 0, V).rho), [0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], '讀你：第 5 位 0、第 6 位起一直 0.25（step 0，不爬到原曲線）');
     ok(G(30, 0, V).rho === Math.min(G(30, 0).rho, 0.25) && G(30, 0).rho > 0.25 && G(4, 0).rho > 0 && G(4, 0, V).rho === 0 && G(4, 0, V).beta === 1 && G(6, 0, V).beta === G(6, 0).beta && G(6, 0).beta < 1, '讀你：後面也停在 0.25（原曲線比它高）；第 3–5 位原本有、v9 沒有（唬人只剩一個方向 beta 1）；第 6 位起兩個方向');
-    eq([1, 2, 3, 4, 5, 6, 15, 16, 19, 20, 100, 101].map(d => G(d, 0, V).hp - G(d, 0).hp), [4, 4, 7, 7, 5, 4, 4, 4, 4, 4, 4, 0], '聲望：第 1–2 位 +4、第 3 位一般 +7、第 4 位菁英比照一般 +7、第 5 位傳說藏家 +5；第 6–100 位每位 +4（一般、菁英、藏家）；第 101 位起不加');
+    eq([1, 2, 3, 4, 5, 6, 10, 11, 15, 16, 19, 20, 100, 101].map(d => G(d, 0, V).hp - G(d, 0).hp), [4, 4, 7, 7, 5, 2, 2, 4, 4, 6, 6, 6, 6, 0], '聲望：第 1–2 位 +4、第 3 位一般 +7、第 4 位菁英比照一般 +7、第 5 位傳說藏家 +5；第 6–10 位每位 +2、第 11–15 位每位 +4、第 16–100 位每位 +6（一般、菁英、藏家）；第 101 位起不加');
     ok(G(3, 0).half > 0 && G(20, 0).half > 0 && G(15, 0).none > 0 && G(15, 0, V).none === 0 && G(16, 0, V).none === G(16, 0).none && G(16, 0).none > 0, '半指、不舉牌：原本第 3 位起有半指、第 6 位起有不露；v9 半指全拿掉、不舉牌第 16 位起照原曲線');
     // 一條一條開：只動它自己那個數
     const diffKeys = (a, b) => Object.keys(a).filter(k => J(a[k]) !== J(b[k]));
@@ -11324,7 +11325,7 @@ section('67 v9 對決線「他舉一張，也可能換一張」（dev/v9/SPEC.md
     ok(hands > (QUICK ? 15 : 60) && cutRaise + cutMay > 0 && bad.length === 0, '發動抽牌那一手（修正 m1）：clash.v9 的 raise／may＝這一手開始時 view() 的那兩格（舉的或也可能那張被拿走也一樣），slot＝照實舉的那格、偷換也可能那格（' + hands + ' 手；被拿走的是舉的 ' + cutRaise + '、也可能 ' + cutMay + '）', bad.slice(0, 3)); }
 
   // ---- 切磋、試玩不吃 v9 ----
-  { const KC = Object.assign({}, K, { encounter: Object.assign({}, K.encounter, { on: true }) }), KCO = V9OFF(KC);
+  { const KC = withDuel(Object.assign({}, K, { encounter: Object.assign({}, K.encounter, { on: true }) }), d => { delete d.rules.deck; }), KCO = V9OFF(KC);   // 整包輪流（deck）切磋也吃：#69；這裡拿掉它，比其他九條
     const fake = (sk, rn, pos) => ({ seedKey: sk, runNo: rn, pos, prologue: 'done', pending: null, over: null, duel: null, dare: null });
     const open = (sk, p, KK, o) => { const x = EN.newRun(KK, Object.assign({ seedKey: sk, runNo: 2, ace: 'hall', prologue: false }, o || {})), bp = EN.bargainPolicy(x, KK); if (bp) EN.choose(x, KK, bp); EN.jumpTo(x, KK, p); for (const ch of EN.lineupPrep(x, KK)) EN.choose(x, KK, ch);
       return EN.nextStep(x) === 'fight' && EN.encOffer(x, KK) && EN.choose(x, KK, { type: 'encOpen' }).ok && EN.choose(x, KK, { type: 'encAccept' }).ok ? x : null; };
@@ -11700,7 +11701,7 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
     const from2 = r.shop.relics.slice(); ok(EN.choose(r, KS, { type: 'relicSwap' }).ok && r.shop.relics.every(id => !from2.includes(id) && !r.relics.includes(id)), '第 2 輪也換得了（不出身上已經有的）');
     // 走真的流程：每輪一次
     { let swaps = 0, used = 0, roundsSeen = new Set(), bad = 0;
-      const P = playRun('tal-swap-run', KS, { board: { kit: 'swap' } }, 11, 'thoughtful', null, run => {
+      const P = playRun('tal-swap-run3', KS, { board: { kit: 'swap' } }, 11, 'thoughtful', null, run => {   // 種子 run3：整包輪流上線後原本那顆種子第 5 位就輸了
         if (!EN.canShop(run)) return;
         if (EN.swapInfo(run, KS).ok) { if (roundsSeen.has(run.round)) bad++; roundsSeen.add(run.round); if (EN.choose(run, KS, { type: 'relicSwap' }).ok) swaps++; else bad++; }
         else if (EN.choose(run, KS, { type: 'relicSwap' }).error === 'used') used++;
@@ -11763,6 +11764,179 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
         const again = playRun(sk, KS, { board: bd }, 12, 'thoughtful'); if (again.h !== P.h || J(again.r) !== J(P.r)) fb++;
       }
       ok(lb === 0 && fb === 0 && f2 >= (QUICK ? 5 : 20), '帶板子的一趟：整趟每一步合法、同種子重跑逐字相同（決定性）、讀檔整理不動 run.v9.tal.board', { lb, fb, f2 }); } }
+});
+
+// ============================================================================================================================
+// #69 v9 整包輪流（content C.v9.duel.rules.deck；店主 2026-12-22；裁定 dev/v9/build/RULINGS.md 17 起）
+//   店主：「台上固定五張，丟完之後回到卡池，玩家會再從自己的包包裡面抽一張上來…假設有 10 張的話有五張在檯面五張在卡池，檯面上的五張丟一張出去之後回到檯面下的卡池，然後再從檯面下的卡池抽一張上來」。
+// ============================================================================================================================
+section('69 v9 整包輪流（店主 2026-12-22；content C.v9.duel.rules.deck）：10 張的例子逐手對（台上五張、出掉的回卡池底、卡池頂補同一格、十張輪一圈）、包包 5–20 張亂打不變式、整趟沒有挑五張與休息、耐聽照整包、醫生看 run.fresh、側袋＝手牌多一張、切磋也是／序章與教學不是、舊存檔換過來、樂歷階梯、關著＝逐字照舊', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x));
+  const K = Object.assign({}, C0V9, { cards: CARDS, bins: BINS }), KOFF = V9OFF(K);
+  const withDuel = (c, f) => { const v9 = cl(c.v9); f(v9.duel, v9); return Object.assign({}, c, { v9 }); };
+  const KND = withDuel(K, d => { delete d.rules.deck; });                       // 這條規則上線前的 content
+  const R0 = { runNo: 2, ace: 'hall', prologue: false }, newR = (sk, o, KK) => EN.newRun(KK || K, Object.assign({ seedKey: sk }, R0, o || {}));
+  const PLAIN = Object.keys(CARDS).filter(id => CARDS[id] && !CARDS[id].tier && Array.isArray(CARDS[id].genres) && EN.ATTRS.every(a => Number.isInteger(CARDS[id][a]) && CARDS[id][a] > 0));
+  const bagTo = (r, n, k) => { for (let i = 0; r.bag.length < n; i++) { const id = PLAIN[(k + i * 37) % PLAIN.length]; if (!r.bag.includes(id)) r.bag.push(id); } r.bag = r.bag.slice(0, n); return r; };
+  const ready = (r, KK) => { KK = KK || K; for (let g = 0; g < 30 && (r.pending || EN.canBargainPick(r)); g++) { const ch = r.pending ? EN.cPolicy(r, KK, {}) || EN.runPolicy(r, KK) : EN.bargainPolicy(r, KK); if (!ch || !EN.choose(r, KK, ch).ok) break; } return r; };
+  const fight = (sk, pos, n, hp) => { const r = ready(newR(sk)); if (pos > 1) EN.jumpTo(r, K, pos); ready(r); bagTo(r, n, EN.fnv1a32(sk) % 997); if (hp) r.handPlus = hp; return { r, d: EN.startFight(r, K, {}).duel }; };
+  const ids = a => a.map(c => c && c.id);
+
+  // ---- 出貨、白名單 ----
+  ok(C0V9.v9.duel.rules.deck === true && V9_DUEL_RULES.includes('deck'), '出貨：整包輪流開著');
+  ok(['pool', 'poolAria', 'deckRule', 'deckWear', 'deckGotN', 'deckGot', 'deckDoc'].every(k => typeof C0V9.v9.duel.ui[k] === 'string' && C0V9.v9.duel.ui[k]), '字：卡池、讀屏字、規則卡那兩句、聽膩小字、醫生那半句都有');
+  ok(v9DuelProblems(withDuel(C0V9, d => { delete d.ui.pool; }), EN).length > 0 && v9DuelProblems(withDuel(C0V9, d => { d.ui.deckRule = ' '; }), EN).length > 0, 'v9DuelProblems 擋：deck 開著而沒有「卡池」兩字／規則卡那一句');
+  ok(v9DuelProblems(C0V9, EN).length === 0 && [d => { delete d.deck; }, d => { d.deck.back = 9; }, d => { d.deck.back = 1.5; }, d => { d.deck.back = 3; }, d => { d.ui.deckWear = '出 5 次聽膩 −1 星。'; }].every(f => v9DuelProblems(withDuel(C0V9, f), EN).length > 0), 'v9DuelProblems 擋：回幾格沒給、出界、不是整數、跟規則卡寫的對不上');
+  { const x = cl(C0V9.v7); delete x.relics.fx.sleeve; ok(v9DuelProblems(Object.assign({}, C0V9, { v7: x }), EN).length > 0, 'v9DuelProblems 擋：deck 開著而側袋沒有「手牌多一張」那一版'); }
+
+  // ---- 店主的例子：包包 10 張 ----
+  { const { r, d } = fight('deck-ten', 8, 10), bag = r.bag.slice().sort(), v0 = EN.view(d);
+    const table0 = ids(d.p.hand), pool0 = ids(d.p.draw);
+    eq([table0.length, pool0.length, v0.hand.length, v0.pool, d.p.disc.length, d.deck], [5, 5, 5, 5, 0, true], '10 張：五張在台上、五張在卡池');
+    eq(table0.concat(pool0).slice().sort(), bag, '台上＋卡池＝整個包包，一張不多一張不少');
+    const seen = new Set(table0), out = [];
+    d.e.hp = d.e.maxHp = 9999; d.p.hp = d.p.maxHp = 9999;                         // 打滿六手（這裡只看牌怎麼輪）
+    for (let k = 0; k < 6 && !d.over; k++) {
+      const i = k % 5, was = ids(d.p.hand), top = d.p.draw[0].id, played = was[i];
+      const ev = EN.resolveTurn(d, { i, attr: EN.legalActions(d).find(a => a.i === i && !a.ace && !a.apex).attr });
+      const dr = ev.find(e => e.t === 'draw'), now = ids(d.p.hand);
+      out.push(played);
+      ok(now.length === 5 && now[i] === top && was.every((id, x) => x === i || now[x] === id), '第 ' + (k + 1) + ' 手：卡池頂那張補進出掉的那一格，其他四張不動', { was, now, top });
+      ok(d.p.draw.length === 5 && d.p.draw[4].id === played && EN.view(d).pool === 5, '第 ' + (k + 1) + ' 手：出掉的那張回到卡池最底下，卡池還是五張');
+      ok(!!dr && dr.i === i && dr.card.id === top, '第 ' + (k + 1) + " 手：'draw' 事件＝那一格、那張新的");
+      now.forEach(id => seen.add(id));
+      if (k === 4) eq([...seen].sort(), bag, '出完五手：十張全部上過台');
+      if (k === 5) eq(top, out[0], '第六手補上來的＝第一手出掉的那張（卡池輪一圈）');
+    } }
+
+  // ---- 包包剛好 5 張＝卡池空的；4 張以下不會出現空格 ----
+  { const { d } = fight('deck-five', 3, 5), h = ids(d.p.hand); d.e.hp = d.e.maxHp = 9999;
+    eq([d.p.draw.length, EN.view(d).pool], [0, 0], '包包 5 張：卡池 0 張');
+    EN.resolveTurn(d, EN.legalActions(d).find(a => a.i === 2 && !a.ace && !a.apex)); eq([ids(d.p.hand), d.p.draw.length], [h, 0], '包包 5 張：出掉的馬上回到同一格（手牌永遠五張）'); }
+
+  // ---- 亂打不變式：包包 5–20 張 × 各位數 × 手牌 5／6／7 張 ----
+  { let bad = [], fights = 0, turns = 0, rngBad = 0;
+    for (let n = 5; n <= 20; n++) for (const pos of (QUICK ? [2, 17] : [1, 2, 5, 6, 9, 13, 17, 24, 33])) for (const hp of (n >= 7 ? [0, 1, 2] : [0])) {
+      const sk = 'deck-f-' + n + '-' + pos + '-' + hp, RG = lcg(EN.fnv1a32(sk)), { r, d } = fight(sk, pos, n, hp);
+      const size = Math.min(n, EN.CFG.handSize + hp), bag = r.bag.slice().sort().join('|'); fights++;
+      while (!d.over && turns < 1e6) {
+        const H = ids(d.p.hand), Q = ids(d.p.draw), v = EN.view(d);
+        if (H.length !== size || H.some(x => !x) || v.pool !== n - size || Q.length !== n - size || d.p.disc.length || H.concat(Q).sort().join('|') !== bag) { bad.push([sk, d.n, 'shape']); break; }
+        if (v.lineup || Array.isArray(v.rest) || Array.isArray(d.p.rest)) { bad.push([sk, d.n, 'rest']); break; }
+        const acts = EN.legalActions(d), a = acts[(RG() * acts.length) | 0], played = a.ace ? null : H[a.i];
+        EN.resolveTurn(d, a); turns++;
+        if (played && !d.p.hand.some(c => c.id === played) && ids(d.p.draw)[d.p.draw.length - 1] !== played) { bad.push([sk, d.n, 'bottom']); break; }
+      }
+    }
+    ok(bad.length === 0 && fights >= (QUICK ? 30 : 380) && turns > fights * 2, '亂打：台上永遠是 min(包包, 5＋多的) 張、台上＋卡池＝整個包包、出掉的在卡池最底下、沒有休息、沒有棄牌堆', { fights, turns, bad: bad.slice(0, 5) }); }
+  // 不多取亂數：同一場，包包輪流與改版前的抽牌，每一手開始的 duel.rng 一樣（第一手起就同一串）
+  { const a = fight('deck-rng', 4, 5).d, r2 = ready(newR('deck-rng', {}, KND), KND); EN.jumpTo(r2, KND, 4); ready(r2, KND); bagTo(r2, 5, EN.fnv1a32('deck-rng') % 997); const b = EN.startFight(r2, KND, {}).duel;
+    const r0 = a.rng, s0 = b.rng; a.e.hp = a.e.maxHp = b.e.hp = b.e.maxHp = 9999; const act = EN.legalActions(a)[0]; EN.resolveTurn(a, act); const mine = a.rng;
+    ok(r0 === s0 && Number.isInteger(mine), '開打的亂數狀態跟改版前一樣（洗牌照舊、沒有多取）', [r0, s0]); }
+
+  // ---- 整趟：沒有挑五張、沒有休息、耐聽照整包 ----
+  { const r = newR('deck-run'), KEYS = ['lineup', 'bench', 'lineupDue', 'lineupFresh', 'lineupBonus'];
+    ok(EN.deckOn(r) && !EN.lineupOn(r) && KEYS.every(k => !(k in r)) && J(r.fresh) === '[]', '新的一趟：沒有任何挑五張的欄位；run.fresh 空的', Object.keys(r).filter(k => KEYS.includes(k)));
+    ok(!('b2' in r.v7.rules) && !('b3' in r.v7.rules) && !('rest' in r.v7) && !('wearBack' in r.v7), 'v7 快照拿掉「放過休息」「第 2 輪起挑五張」'); ok(r.v7.rules.a1 && r.v7.rules.a2 && r.v7.rules.a4 && r.v7.rules.c4, '其他 v7 規則照舊');
+    let bad = [], fights = 0, worn = 0, far = 0, back = 0;
+    for (let s = 0; s < (QUICK ? 3 : 14); s++) {
+      const x = newR('deck-run-' + s, { ace: TIERS[s % 3] }), RG = lcg(s + 7), mem = {};
+      for (let g = 0; g < 4000 && !x.over && x.pos <= 26; g++) {
+        if (KEYS.some(k => k in x) || EN.luRound(x) || EN.lineupPrep(x, K).length) { bad.push([s, x.pos, 'lineup']); break; }
+        const rnd = x.round, w0 = cl(x.wear || {}), rest0 = (x.rested || []).slice();
+        let did = null;
+        if (EN.canBargainPick(x) && !x.pending) did = EN.choose(x, K, EN.bargainPolicy(x, K));
+        else if (x.pending) { const st = EN.nextStep(x), ch = st === 'level' || st === 'retry' ? EN.runPolicy(x, K) : EN.cPolicy(x, K, {}); if (ch && /^lineup|^bench/.test(ch.type)) { bad.push([s, x.pos, ch.type]); break; } did = EN.choose(x, K, ch); }
+        if (did) {
+          if (!did.ok) { bad.push([s, x.pos, 'choose', did.error]); break; }
+          if (x.round !== rnd) {                                              // 換輪：一整輪沒出過的回滿、其他每張回 deckBack 格
+            const W = EN.wearCfg(K), G = W.grooves, mx = W.maxLayers, BK = EN.deckBack(x, K);
+            for (const id of Object.keys(w0)) { const t = Math.min(w0[id].n * G + w0[id].g, mx * G), after = x.wear[id] ? x.wear[id].n * G + x.wear[id].g : 0; if (!x.bag.includes(id)) continue; back++;
+              if (after !== (rest0.includes(id) ? 0 : Math.max(0, t - BK))) bad.push([s, x.pos, 'wear', id, w0[id], x.wear[id]]); } }
+          continue;
+        }
+        if (EN.canShop(x)) for (const ch of EN.shopPolicy(x, K, 'smart')) EN.choose(x, K, ch);
+        const f = EN.startFight(x, K, {}); if (!f) { bad.push([s, x.pos, 'noFight']); break; }
+        fights++; far = Math.max(far, x.pos);
+        if (f.duel.deck !== true || f.duel.lineup || EN.view(f.duel).pool !== Math.max(0, x.bag.length - EN.view(f.duel).hand.length)) bad.push([s, x.pos, 'duel']);
+        let k = 0; while (!f.duel.over && k++ < 20) EN.resolveTurn(f.duel, EN.policies.thoughtful(f.duel, RG, mem, K));
+        const fin = EN.finishFight(x, K); worn += ((fin && fin.effects) || []).filter(e => e.t === 'worn').length;
+      }
+    }
+    ok(bad.length === 0 && fights >= (QUICK ? 15 : 120) && far >= (QUICK ? 6 : 16) && back > 10, '整趟：每一場都是整包輪流、從頭到尾沒有出過挑五張那一步、換輪的耐聽照「沒出過的回滿、出過的回 ' + EN.deckBack(newR('deck-back'), K) + ' 格」', { fights, far, worn, back, bad: bad.slice(0, 6) }); }
+
+  // ---- 換輪回幾格：content C.v9.duel.deck.back（進快照）；沒給＝C.wear.backPre；一整輪沒出過的照樣回滿；舊存檔換過來也帶著 ----
+  { const KB = b => { const X = Object.assign({}, K, { v9: cl(K.v9) }); if (b == null) delete X.v9.duel.deck; else X.v9.duel.deck = { back: b }; return X; }, W = EN.wearCfg(K), G = W.grooves, mx = W.maxLayers, bad = [];
+    for (const b of [null, 0, 1, 2, 3]) { const KK = KB(b), r = ready(newR('deck-back', {}, KK), KK), want = b == null ? W.backPre : b; if (EN.deckBack(r, KK) !== want) bad.push([b, 'num', EN.deckBack(r, KK)]);
+      EN.jumpTo(r, KK, 6); ready(r, KK); bagTo(r, 10, 3); const [p0, p1, p2, p3] = r.bag; r.wear = { [p0]: { g: 1, n: 0 }, [p1]: { g: 2, n: 1 }, [p2]: { g: G, n: mx }, [p3]: { g: 4, n: 1 } }; r.rested = [p3];
+      EN.luNewRound(r, KK); const T = id => (r.wear[id] ? Math.min(r.wear[id].n * G + r.wear[id].g, mx * G) : 0);   // 滿層卡住那格算剛好滿層
+      if (T(p0) !== Math.max(0, 1 - want) || T(p1) !== G + 2 - want || T(p2) !== mx * G - want || T(p3) !== 0) bad.push([b, T(p0), T(p1), T(p2), T(p3)]); }
+    ok(bad.length === 0, '換輪每張回 C.v9.duel.deck.back 格（沒給＝C.wear.backPre）、沒出過的回滿', bad);
+    const KK = KB(1), KO = Object.assign({}, KK, { v9: cl(KK.v9) }); delete KO.v9.duel.rules.deck; delete KO.v9.duel.deck; const o = ready(newR('deck-back-old', {}, KO), KO); EN.fixLineup(o, KK); eq([EN.deckOn(o), EN.deckBack(o, KK)], [true, 1], '舊存檔換過來：回幾格也照新的'); }
+
+  // ---- 這一輪新拿到的：醫生的重壓 ----
+  { const r = ready(newR('deck-doc')); EN.jumpTo(r, K, 6); ready(r); r.money = 99999; r.wear = {}; r.fresh = [];
+    const pick = PLAIN.find(x => !r.bag.includes(x) && EN.ATTRS.some(a => CARDS[x][a] < 5)), b0 = r.bag.slice();
+    const buy = EN.shopPolicy(cl(r), K, 'smart').find(c => c.type === 'buy' && c.cardId) || null, bx = buy ? EN.choose(r, K, buy) : null, added = r.bag.filter(x => !b0.includes(x));
+    ok(!!bx && bx.ok && added.length > 0 && J(r.fresh) === J(added) && J(EN.freshOf(r)) === J(added), '櫃檯買進來的記在 run.fresh', { buy, added, fresh: r.fresh });
+    r.bag.push(pick); r.fresh.push(pick);
+    const cur = EN.doctorGoods(r, K, { kind: 'doctor' }); ok(cur.fresh.includes(pick) && cur.pick === (cur.worn[0] || cur.fresh[0] || cur.mint[0]) && cur.mint.includes(pick), '唱片醫生：這一輪新拿到的可以重壓、也在整新的名單裡', cur.fresh);
+    const s1 = EN.choose(r, K, { type: 'sell', cardId: pick }); ok(s1.ok ? !r.fresh.includes(pick) && !r.bag.includes(pick) : false, '賣掉的從 run.fresh 拿掉', s1.error);
+    EN.jumpTo(r, K, 11); eq(r.fresh, [], '換輪：run.fresh 清空'); }
+
+  // ---- 側袋：整包輪流沒有替補 → 手牌多一張 ----
+  { const r = newR('deck-sleeve'), id = K.lineup.slotRelic; ok(EN.slotOn(r, K) && EN.counterPool(r, K, r.v7.counter).includes(id), '側袋：櫃檯會出');
+    r.relics = [id]; ready(r); bagTo(r, 10, 5); const d = EN.startFight(r, K, {}).duel; eq([EN.view(d).hand.length, EN.view(d).pool], [6, 4], '帶側袋：台上六張、卡池四張（包包 10 張）');
+    const I = EN.relicInfo(K, id, r.v7); ok(/手牌/.test(I.desc) && !/替補/.test(I.desc + (I.note || '')), '側袋的說明＝手牌多一張（不再說替補）', I.desc);
+    const z = newR('deck-sleeve', { v9: '0' }); ok(!/手牌/.test(EN.relicInfo(K, id, z.v7).desc), '關著的一趟：側袋照舊是替補'); }
+
+  // ---- 切磋也是；序章那一場、有劇本的教學不是 ----
+  { const KC = Object.assign({}, K, { encounter: Object.assign({}, K.encounter, { on: true }) });
+    const fake = (sk, p) => ({ seedKey: sk, runNo: 2, pos: p, prologue: 'done', pending: null, over: null, duel: null, dare: null }); let done = 0, bad = [];
+    for (let s = 0; s < 300 && done < 4; s++) for (let p = 3; p <= 20 && done < 4; p++) {
+      if (EN.classAt(p) !== 'normal' || !EN.encOffer(fake('deck-sp-' + s, p), KC)) continue;
+      const r = ready(newR('deck-sp-' + s, {}, KC), KC); EN.jumpTo(r, KC, p); if (EN.nextStep(r) !== 'fight' || !EN.encOffer(r, KC)) continue;
+      bagTo(r, 9, s); if (!EN.choose(r, KC, { type: 'encOpen' }).ok || !EN.choose(r, KC, { type: 'encAccept' }).ok) continue;
+      const e = EN.encStart(r, KC, {}); if (!e) continue; done++;
+      const v = EN.view(e.duel); if (e.duel.deck !== true || v.pool !== 4 || v.hand.length !== 5 || 'v9' in e.duel || 'raise' in v) bad.push([s, p, v.pool]);
+      const top = e.duel.p.draw[0].id, a = EN.legalActions(e.duel).find(q => !q.ace && !q.apex), was = e.duel.p.hand[a.i].id; EN.resolveTurn(e.duel, a); if (e.duel.p.hand[a.i].id !== top || e.duel.p.draw[3].id !== was) bad.push([s, p, 'turn']);
+    }
+    ok(done === 4 && bad.length === 0, '切磋：也是台上五張、出掉的回卡池（其他 v9 規則照舊不進切磋）', { done, bad }); }
+  for (const tut of [true, false]) { const r = EN.newRun(K, { seedKey: 'deck-pro', runNo: 1, ace: 'pearl', prologue: true, v7Prologue: true }); EN.choose(r, K, EN.bargainPolicy(r, K)); const d = EN.startFight(r, K, tut ? { tutorial: true } : {}).duel;
+    ok(!('deck' in d) && !('pool' in EN.view(d)), '序章那一場（' + (tut ? '教學劇本' : '跳過教學') + '）：照舊的抽牌，view 沒有 pool');
+    ok(EN.deckOn(r), '序章那一趟：之後的客人就是整包輪流'); }
+
+  // ---- 關著（?v9=0、content 拿掉這條）＝照舊有上場制；沒有 pool ----
+  { for (const [r, KK, why] of [[newR('deck-off', { v9: '0' }), K, '?v9=0'], [newR('deck-off', {}, KOFF), KOFF, 'v9 總開關關掉'], [newR('deck-off', {}, KND), KND, 'content 沒有這一條'], [newR('deck-off', { v9: 'duel.raise,duel.may' }), K, '網址只開兩條']]) {
+      ok(!EN.deckOn(r) && EN.lineupOn(r) && r.v7.rules.b2 === true && r.v7.rules.b3 === true && !('fresh' in r), why + '：照舊有上場制、有休息'); ready(r, KK); const d = EN.startFight(r, KK, {}).duel; ok(!('deck' in d) && !('pool' in EN.view(d)), why + '：對決沒有 deck、view 沒有 pool'); }
+    ok(EN.deckLive(K) && !EN.deckLive(K, '0') && !EN.deckLive(KND) && !EN.deckLive(KOFF) && EN.deckLive(K, 'duel.deck') && !EN.deckLive(K, 'duel.raise'), 'deckLive：照 content 與網址'); }
+
+  // ---- 樂歷階梯：沒有替補那一格 ----
+  { const has = (KK, v9) => EN.ladderList(KK, 10, v9).some(L => L.needs === 'lineup');
+    eq([has(K), has(K, '0'), has(KND), has(KOFF)], [false, true, true, true], '樂歷「上場多帶一張替補」：整包輪流開著不列、關著照舊');
+    ok(!EN.ladderAt(K, 3).some(L => L.key === 'bench') && EN.ladderAt(K, 3, '0').some(L => L.key === 'bench') && (EN.ladderNext(K, 2) || {}).key !== 'bench', 'ladderAt／ladderNext 也一樣');
+    const T = EN.talentArgs(K, { key: 'k', xp: EN.careerXpAt(K, 5), spent: {} }), r = newR('deck-lad', T); ok(!('lineupBonus' in r) && !EN.lineupOn(r), 'Lv5 的存檔開一趟：沒有替補格', T); }
+
+  // ---- 舊存檔：規則上線前開的一趟，讀檔時換過來 ----
+  { const mk = (KK, o) => { const r = ready(newR('deck-mig', o, KK), KK); EN.jumpTo(r, KK, 7); for (let g = 0; g < 20 && (r.pending || r.lineupDue); g++) { const ch = r.pending ? EN.cPolicy(r, KK, {}) : EN.runPolicy(r, KK); if (!ch || !EN.choose(r, KK, ch).ok) break; } return r; };
+    const old = mk(KND); ok(Array.isArray(old.lineup) && old.lineup.length === 5 && old.v7.rules.b2 && !('deck' in old.v9.duel.rules), '（舊的一趟：第 7 位、五張上場、有休息）');
+    const x = cl(old), bag = J(x.bag), wear = J(x.wear), fresh = J(x.lineupFresh); ok(EN.fixLineup(x, K) === true && EN.deckOn(x) && !EN.lineupOn(x) && !('lineup' in x) && !('bench' in x) && !('lineupDue' in x), '讀檔：換成整包輪流');
+    eq([J(x.bag), J(x.wear), J(x.fresh)], [bag, wear, fresh], '讀檔：包包、耐聽、這一輪新拿到的都留著'); ok(!x.v7.rules.b2 && !x.v7.rules.b3 && x.v7.rules.a1 && x.v9.duel.rules.raise, '讀檔：休息與挑五張拿掉，其他規則照舊');
+    ok(EN.fixLineup(x, K) === false, '再讀一次：不變'); const d = EN.startFight(x, K, {}).duel; ok(d.deck === true && EN.view(d).pool === x.bag.length - 5, '接下來那一場就是整包輪流');
+    // 正在打的那一場照開打時的規則打完
+    const mid = mk(KND); EN.startFight(mid, KND, {}); EN.resolveTurn(mid.duel, EN.legalActions(mid.duel)[0]); const dj = J(mid.duel); EN.fixLineup(mid, K); ok(J(mid.duel) === dj && EN.deckOn(mid), '打到一半讀檔：那一場不變');
+    if (!mid.duel.over) { const h0 = mid.duel.p.hand.filter(Boolean).length; let k = 0; while (!mid.duel.over && k++ < 10) EN.resolveTurn(mid.duel, EN.legalActions(mid.duel)[0]); ok(mid.duel.over && !('deck' in mid.duel) && h0 > 0, '那一場打得完'); }
+    ok(!!EN.finishFight(mid, K), '打完照常結算');
+    // 不換的：?v9=0、網址只開幾條、content 沒開
+    for (const [r, KK, why] of [[newR('deck-mig', { v9: '0' }), K, '沒有 v9 的一趟'], [newR('deck-mig', { v9: 'duel.raise' }), K, '網址只開一條的一趟'], [newR('deck-mig', {}, KND), KND, 'content 沒有這條規則']]) { const b = J(r); EN.fixLineup(r, KK); ok(J(r) === b && !EN.deckOn(r) && EN.lineupOn(r), '不換：' + why); }
+    // 壞掉的 run.fresh
+    const y = cl(x); y.fresh = ['nope', y.bag[0], y.bag[0], 3]; EN.fixLineup(y, K); eq(y.fresh, [y.bag[0]], '壞掉的 run.fresh：只留包包裡有的、不重複'); y.fresh = 'x'; EN.fixLineup(y, K); eq(y.fresh, [], 'run.fresh 不是陣列＝清空'); }
+
+  // ---- view 不洩漏卡池裡是哪幾張、順序 ----
+  { const { d } = fight('deck-leak', 9, 14), s1 = J(EN.view(d)), H = new Set(ids(d.p.hand)); const e = cl(d); e.p.draw.reverse(); ok(J(EN.view(e)) === s1 && d.p.draw.every(c => H.has(c.id) || !s1.includes(J(c.id))), 'view：只給卡池幾張，不給是哪幾張、什麼順序'); }
+  // ---- 決定性 ----
+  { const a = fight('deck-det', 11, 12).d, b = fight('deck-det', 11, 12).d; let k = 0; while (!a.over && k++ < 8) { const x = EN.legalActions(a)[k % EN.legalActions(a).length]; EN.resolveTurn(a, x); EN.resolveTurn(b, x); } ok(J(a) === J(b), '同一個種子、同樣的出法＝逐字相同'); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

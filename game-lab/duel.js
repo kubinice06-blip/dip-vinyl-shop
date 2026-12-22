@@ -1403,8 +1403,74 @@
       const al = c.worn != null && !wn && (c.ear | 0) === 1 && wn < wearMax() ? '<i class="al"></i>' : '';
       return `<span class="v7c" data-a="${a}" aria-hidden="true"><b class="a">${ZH[a]}</b><b class="n${n >= 6 ? ' s6' : ''}">${n}${w}${al}</b>${pzT ? `<b class="pz">${esc(pzT)}</b>` : ''}${V9B ? v9WordsHTML(w9) : ''}</span>`;
     }
+    // ---------------- v9 整包輪流（C.v9.duel.rules.deck；店主 2026-12-22：「台上固定五張，丟完之後回到卡池，再從卡池抽一張上來」） ----------------
+    //   view().pool＝卡池還有幾張；沒有這個鍵（別的規則的場、序章、教學）＝一個元素都不建、換手照舊從底下滑上來。
+    //   畫在王牌格上面那塊空的（.v9pl，不收點擊）：最上面那張內袋露出唱片，圓標裡寫張數，後面最多露兩張邊；手牌 6、7 張、放不下方塊＝只寫「卡池 n」一小條。
+    //   換手（poolTurn，約 0.6 秒、不擋操作）：出掉的那張從牌桌飛回那一疊（張數 +1）→ 從那一疊抽一張到原本那一格（張數 −1）。
+    //     打開一張牌、出牌、重畫手牌＝當場收掉（poolStop）；減少動態＝不飛，直接換好。位置用手牌區自己的座標算（揭曉收起時手牌正在放大，量畫面會量到一半）
+    const POOL_L = 6, POOL_GAP = 4, POOL_MIN = 36, POOL_BACK = 240, POOL_HOLD = 120, POOL_DRAW = 280;   // 後面露的邊、離王牌格的縫、方塊最小、飛回去／停一下／抽上來（ms）
+    const poolN = v => (V9B && v && Number.isInteger(v.pool) ? v.pool : null);
+    function setPool(n) {
+      const el = els.pool; if (!el || n == null) return;
+      el.querySelector('.n').textContent = String(n);
+      el.dataset.l = String(Math.min(2, Math.max(0, n - 1)));
+      el.classList.toggle('none', n <= 0);
+      el.setAttribute('aria-label', fillU(U9.poolAria || '', { n: poolN(S.v) }));
+    }
+    function layoutPool(g) {
+      const n = poolN(S.v), room = g.slotS ? g.slotY - g.y0 - POOL_GAP : 0;
+      if (n == null || g.slotX == null || room < 16) { if (els.pool) els.pool.hidden = true; S.poolBox = null; return; }
+      if (!els.pool) {
+        const d = els.pool = document.createElement('div');
+        d.className = 'v9pl'; d.dataset.tut = 'pool'; d.setAttribute('role', 'img');
+        d.innerHTML = `<span class="sq" aria-hidden="true"><i class="dk"></i><b class="n"></b></span><span class="lb" aria-hidden="true">${esc(U9.pool || '')}</span>`;
+        els.hand.appendChild(d);
+      }
+      const q = Math.min(g.slotS, room - 2) - POOL_L, sm = q < POOL_MIN, x = sm ? g.slotX : g.slotX + Math.floor((g.slotS - q - POOL_L) / 2);
+      els.pool.hidden = false; els.pool.classList.toggle('sm', sm);
+      els.pool.style.cssText = sm ? `left:${x}px;top:${g.y0}px;width:${g.slotS}px;height:16px` : `left:${x}px;top:${g.y0}px;width:${q}px;height:${q}px`;
+      S.poolBox = sm ? { x: x + g.slotS / 2 - 8, y: g.y0, s: 16 } : { x, y: g.y0, s: q };
+      if (!S.poolAn) setPool(n);
+    }
+    function poolStop() {
+      const P = S.poolAn; if (!P) return;
+      S.poolAn = null;
+      P.a.forEach(a => { try { if (a) a.cancel(); } catch (_) {} });
+      if (P.g) P.g.remove();
+      P.t.classList.remove('v9pw', 'v9pf'); P.t.style.zIndex = P.z;
+      setPool(poolN(S.v));
+    }
+    // from＝出掉的那張在牌桌上的位置（rectOf）、card＝那張、i＝空出來的那一格。三段接著演（每一段都掛在 A() 上：⏸ 會一起停）：飛回去 → 那一疊頓一下（張數 +1）→ 抽上來（張數 −1）
+    function poolTurn(from, card, i) {
+      poolStop();
+      const B = S.poolBox, t = els.tiles.querySelector(`.tile[data-i="${i}"]`), n = poolN(S.v), EASE = 'cubic-bezier(.2,.7,.3,1)';
+      if (!t || rm()) return;
+      if (!B) { A(t.querySelector('.cvw'), [{ transform: 'translateY(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: EASE }); return; }   // 沒地方畫那一疊：照舊從底下滑上來
+      const P = S.poolAn = { a: [], g: null, t, z: t.style.zIndex }, live = () => S.poolAn === P;
+      const then = (a, fn) => { P.a.push(a); if (a) a.finished.then(() => { if (live()) fn(); }, () => {}); else fn(); };
+      const done = () => { S.poolAn = null; t.classList.remove('v9pf'); t.style.zIndex = P.z; };
+      const draw = () => {                               // 飛的時候蓋在別張上面、不收點擊（點到的是底下那張），到了才回到自己的疊放順序（layoutHand 重排時也照這樣）
+        t.classList.remove('v9pw'); t.classList.add('v9pf'); t.style.zIndex = '60'; setPool(n);
+        const s0 = `translate(${B.x}px,${B.y}px) scale(${(B.s / (t._w || B.s)).toFixed(3)})`, o = { transformOrigin: '0 0' };
+        then(A(t, [Object.assign({ transform: s0 }, o), Object.assign({ transform: (t._tf || 'translate(0px,0px)') + ' scale(1)' }, o)], { duration: POOL_DRAW, easing: EASE }), done);
+      };
+      if (!from || !card) return draw();
+      // 座標用盤面自己的；手牌區在盤面裡的位置用 offset 走，不吃揭曉收起那一下的縮放
+      let hx = 0, hy = 0; for (let e = els.hand; e && e !== root; e = e.offsetParent) { hx += e.offsetLeft; hy += e.offsetTop; }
+      const rr = root.getBoundingClientRect(), k = rr.height && root.offsetHeight ? rr.height / root.offsetHeight : 1;
+      const w = from.width / k, x = (from.left - rr.left) / k, y = (from.top - rr.top) / k, g = P.g = document.createElement('div');
+      g.className = 'v9pg'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = img(card);
+      g.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${w}px`;
+      root.appendChild(g);
+      t.classList.add('v9pw');                           // 還沒抽上來：那一格先空著
+      then(A(g, [{ transform: 'none' }, { transform: `translate(${hx + B.x - x}px,${hy + B.y - y}px) scale(${B.s / w})` }], { duration: POOL_BACK, easing: 'cubic-bezier(.45,.05,.55,1)', fill: 'forwards' }), () => {
+        g.remove(); P.g = null; setPool(n + 1);
+        then(A(els.pool, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: POOL_HOLD, easing: 'ease-out' }), draw);
+      });
+    }
     function renderHand(v, opt) {
       opt = opt || {};
+      poolStop();
       // 換手時重畫：留下來的牌從原本的位置滑到新位置（FLIP，跟打開／收回同一個 180 ms 轉場），不在一格裡跳過去（RH-2）
       const prev = {};
       if (!rm()) els.tiles.querySelectorAll('.tile:not(.gone)').forEach(t => { if (t._tf && !prev[t.dataset.card]) prev[t.dataset.card] = { tf: t._tf, w: t._w }; });
@@ -1542,6 +1608,7 @@
         if (was) renderV9Backs();
         return;
       }
+      poolStop();
       const v = S.v, sel = S.sel, c = cardOf(v, sel.i), pk = v9PeekNow();
       // 從疊著打開：先量那張在手牌裡的位置（還沒收起來），大封面從那裡長到定位（180 ms；?fast=1、減少動態＝直接到位）
       const from = !was ? rectOf(els.tiles.querySelector(`.tile[data-i="${sel.i}"] .cv`)) : null;
@@ -1822,6 +1889,7 @@
         els.aceSlot.hidden = hasAce;
         els.aceSlot.style.cssText = g.slotS ? `left:${g.slotX}px;top:${g.slotY}px;width:${g.slotS}px;height:${g.slotS}px` : `left:${g.slotX}px;top:${g.y0}px;width:${g.F}px;height:${g.F}px`;
       } else if (els.aceSlot) els.aceSlot.hidden = true;
+      layoutPool(g);
       if (open) { const p = pos[openIdx]; p.y -= LIFT; p.up = true; }   // 疊放順序照舊（右邊那疊在上面）：打開＝右邊那疊滑開把它露出來，像新接龍
       S.handGeom = { F: g.F, dx: g.dx, w: g.w, wl: g.wl, x0: g.x0, y0: g.y0, n, open: open ? openIdx : null };
       // 位置沒變的那張不碰（fit() 每次都會重排一次：不能把正在滑的那張打斷成直接跳到終點）
@@ -1833,6 +1901,7 @@
         if (t._w !== p.s) { t._w = p.s; t.style.width = p.s + 'px'; t.style.height = p.s + 'px'; }
         if (t._tf !== tf) { t._tf = tf; t.style.transform = tf; }
         t.style.zIndex = String(p.z);
+        if (S.poolAn && S.poolAn.t === t) { S.poolAn.z = String(p.z); t.style.zIndex = '60'; }   // 整包輪流：正從卡池抽上來的那張
         t.classList.toggle('up', !!p.up);
       });
       if (V7 || V9B || REST) {   // v7 小標跟著露出的那一側（裁定 9）：王牌獨立一格的排法，打開第 k 張之後它右邊那幾張改成露右緣（slotGeom 的疊放順序）＝小標換到右上
@@ -2802,6 +2871,7 @@
       const rec = { n: v0.n, act, sel, evs, ct };
       S.debug.hands.push(rec); if (S.debug.hands.length > 300) S.debug.hands.shift();
       S.sel = null; S.openTap = null;                    // 丟出去：手牌收回疊好（下一手從疊著開始）
+      poolStop();
       setPhase('resolve');
       root.classList.add('busy');
       emit('selected', null);
@@ -2893,9 +2963,11 @@
       root.classList.remove('busy', 'revealed');
       if (V9B) { root.classList.remove('v9rv'); S.rv = null; }
       S.busy = false;
-      renderE(v1); renderTable(v1); renderP(v1); renderHand(v1, { slideNew: dr && dr.card && !v1.lineup ? dr.i : null });   // 第 I 波 I-2 上場制：出一張那張洗回來＝每手都是那五張，不播滑入（draw 的 reshuffled 也不念）
+      renderE(v1); renderTable(v1); renderP(v1); renderHand(v1, { slideNew: dr && dr.card && !v1.lineup && poolN(v1) == null ? dr.i : null });   // 第 I 波 I-2 上場制：出一張那張洗回來＝每手都是那五張，不播滑入（draw 的 reshuffled 也不念）
       const fitPend = !!S.fitRaf; scheduleFit(); if (fitPend) fit();   // 小列第一次長出來：這一刻就要量好新版面（飛的終點）
-      lpFly(bigE, bigP);
+      const dk = !!(dr && dr.card && poolN(v1) != null);
+      lpFly(bigE, dk ? null : bigP);                     // 整包輪流：你那張不飛進上一手小列（小封面淡入），它飛回卡池
+      if (dk) poolTurn(bigP, cl.pCard, dr.i);
       // 提示從半透明開始：中間字帶不會只剩「提示」兩個字（R-05b）
       if (!rm()) { A(els.htx, [{ opacity: .45, transform: 'translateY(-3px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' }); A(els.rounds, [{ opacity: .2 }, { opacity: 1 }], { duration: 320 }); }
       if (hs) onEvent(hs);

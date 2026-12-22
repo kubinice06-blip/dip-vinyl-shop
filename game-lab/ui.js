@@ -684,7 +684,7 @@
         c.drawn.push(n);
         if (id) { if (!Array.isArray(c.got)) c.got = []; if (c.got.indexOf(id) < 0) c.got.push(id); }   // 退版到 C 版頁面會把 src 'lexp' 洗成 'gift'：loadSave 照這張單補回
       }
-      var lad = []; try { lad = (E.ladderAt(C, n) || []).filter(ladOk).map(function (L) { return L.key; }).filter(ladderName); } catch (_) {}
+      var lad = []; try { lad = (E.ladderAt(C, n, V9Q) || []).filter(ladOk).map(function (L) { return L.key; }).filter(ladderName); } catch (_) {}
       out.push({ lv: n, id: id, lad: lad });
     }
     return out;
@@ -1040,7 +1040,7 @@
     var c = save.career, K = E.careerCfg(C);
     // 解鎖階梯：已開的打勾、下一個亮、之後的灰。第 I 波 I-0（SPEC-I §7.3 d、CRITIQUE 9-2）：只畫做好的格——soon（「之後開放」、還沒有等級的）不畫
     //   v9 天賦板子開著：「Lv8 戰力天賦」那一格不列（ladOk；舊的戰力天賦不顯示、不套用）
-    var nx = ladNext(lv.level), lad = E.ladderList(C, lv.level).filter(function (L) { return ladderName(L.key) && !L.soon && L.lv > 0 && ladOk(L); }).map(function (L) {
+    var nx = ladNext(lv.level), lad = E.ladderList(C, lv.level, V9Q).filter(function (L) { return ladderName(L.key) && !L.soon && L.lv > 0 && ladOk(L); }).map(function (L) {
       var cls = L.open ? 'on' : (nx && L.lv === nx.lv) ? 'next' : 'off';
       return '<li class="' + cls + (L.soon ? ' soon' : '') + '"><span class="ck" aria-hidden="true">' + (L.open ? '✓' : '') + '</span><span class="t">' +
         esc(L.soon ? ladderName(L.key) : CU('ladderRow', { n: L.lv, name: ladderName(L.key) })) + '</span>' + (L.soon ? '<span class="s">' + esc(CU('soon')) + '</span>' : '') + '</li>';
@@ -1094,8 +1094,8 @@
   // 板子開著：舊的戰力天賦不顯示、不套用（engine talentArgs）→ 階梯「Lv8 戰力天賦」那一格也不列（樂歷頁階梯、標題第二行的「下一個」、升級過場卡「開了：…」）
   function ladOk(L) { return !(L && L.key === 'power' && talUI()); }
   function ladNext(level) {
-    if (!talUI()) return E.ladderNext(C, level);
-    return E.ladderList(C, level).filter(function (L) { return !L.soon && L.lv > (level | 0) && ladOk(L); }).sort(function (a, b) { return a.lv - b.lv; })[0] || null;
+    if (!talUI()) return E.ladderNext(C, level, V9Q);
+    return E.ladderList(C, level, V9Q).filter(function (L) { return !L.soon && L.lv > (level | 0) && ladOk(L); }).sort(function (a, b) { return a.lv - b.lv; })[0] || null;
   }
   // 天賦分頁的小圓點：有一格現在買得下去、或本命那排開了還沒挑（有箱可挑）、或備用說情買得下去
   function talDot(BV) {
@@ -1701,7 +1701,7 @@
       (!(rD && !rD.v7) && v7r(rRun, 'a1') && v7r(rRun, 'a2') && (v9L || V7U(v7Hide(rRun) ? 'ruleBacksHide' : 'ruleBacks')) ? '<p class="rrel rv7' + (v9L ? ' rv9' : '') + '">' + esc(v9L || V7U(v7Hide(rRun) ? 'ruleBacksHide' : 'ruleBacks')) + '</p>' : '') +
       (R.why ? '<p class="rwhy">' + whyHTML(R.why) + '</p>' : '') +      // 六行下面另起一段「為什麼這樣剋」（店主 11-12；六行一字不動）
       relEncHTML(R.relics) +   // 發燒配件一句＋第 I 波翻面（修正輪：併成同一段接著寫，規則卡四個尺寸不捲；「翻面」兩字加粗）
-      (luRuleHTML() ? '<p class="rrel rlu' + (v7r(save && save.run, 'b2') || v7r(save && save.run, 'b3') ? ' v7l' : '') + '">' + luRuleHTML() + '</p>' : '') +   // 第 I 波 I-2：上場＋耐聽一段（開關開著才有）
+      (luRuleHTML() ? '<p class="rrel rlu' + (v7r(save && save.run, 'b2') || v7r(save && save.run, 'b3') || dkOn(save && save.run) ? ' v7l' : '') + '">' + luRuleHTML() + '</p>' : '') +   // 第 I 波 I-2：上場＋耐聽一段（開關開著才有）
       '<div class="rfoot">' + foot.map(function (t) { return esc(fill(t, R.hpText || {})); }).join('<br>') + '</div></div>';
   }
   // v9 新牌桌的一趟：規則卡六行底下那一句（SPEC 1-5 第 2 點）。正在打的這一場沒有 v9 快照（切磋）＝照舊句
@@ -6232,6 +6232,9 @@
   function lineupBoot() { if (!C.lineup || !C.wear) return; if (QS.lineup === '1') { C.lineup.on = true; C.wear.on = true; } else if (QS.lineup === '0') { C.lineup.on = false; C.wear.on = false; } }
   function luOn(r) { return !!(r && E && typeof E.lineupOn === 'function' && E.lineupOn(r)); }
   function wrOn(r) { return !!(r && E && typeof E.wearOn === 'function' && E.wearOn(r)); }
+  // v9 整包輪流（C.v9.duel.rules.deck；店主 2026-12-22）：這一趟是不是（沒有進行中的一趟＝照 content 與網址算新開的會不會是）、它的字。是＝上面那整套上場制都不會動（luOn 回 false）
+  function dkOn(r) { return !!(E && (r ? E.deckOn && E.deckOn(r) : E.deckLive && E.deckLive(C, V9Q))); }
+  function dkU(k, o) { var u = C && C.v9 && C.v9.duel && C.v9.duel.ui; return fill((u && u[k]) || '', o); }
   function luLive(r) { return luOn(r) && typeof E.luRound === 'function' && E.luRound(r); }          // 這一輪是上場制（第 lineupFrom 位那一輪起）
   function luN() { return Math.max(1, ((E.luCfg ? E.luCfg(C) : C.lineup) || {}).n | 0 || 5); }
   function luMode() { return ((E.luCfg ? E.luCfg(C) : C.lineup) || {}).benchMode || 'worn'; }
@@ -6466,21 +6469,28 @@
       autoAct(function () { fin(false); }, 200);
     });
   }
+  // v9 整包輪流：每張輪著出、常常一場膩好幾張 → 同一層的併成一句（一、兩張寫名字，三張以上寫第一張與張數）。s＝矮螢幕那行、f＝全句（後面補冬瓜茶）
+  function wornDk(w) {
+    var by = {};
+    w.forEach(function (x) { var n = x.n | 0; (by[n] = by[n] || []).push(card(x.id).album); });
+    var s = Object.keys(by).sort().map(function (n) { var a = by[n]; return a.length > 2 ? dkU('deckGotN', { album: a[0], k: a.length, n: n }) : WR('gotShort', { album: a.join('》《'), n: n }); }).join('、');
+    return { s: s, f: s + dkU('deckGot') };
+  }
   // 領獎畫面（戰利品列、舊的領獎面板）標題列下面一行小字：這場有唱片聽膩了（pending.worn；停住、跟其他獎勵字一起）
   function wornHd(html) {
     var r = save.run, p = r && r.pending, w = p && p.type === 'reward' && Array.isArray(p.worn) ? p.worn.filter(function (x) { return x && card(x.id); }) : [];
     if (!w.length || !wrOn(r) || !WR('got')) return html;
-    var full = w.map(function (x) { return WR('got', { album: card(x.id).album, n: x.n | 0 }); });
+    var dk = dkOn(r) && dkU('deckGotN') ? wornDk(w) : null, full = dk ? [dk.f] : w.map(function (x) { return WR('got', { album: card(x.id).album, n: x.n | 0 }); });
     var k = html.indexOf('</div>'), hd = k >= 0 && /^<div class="hd">/.test(html);
     // 修正棒 11-22（審查：375×548 多一行 16 px → 面板超過橫條門檻、店景收成 79 px）：矮螢幕（< 600）改寫在標題列右邊（換掉「包包 n 張」那格、一行省略），
     //   全句放讀屏字；高的照舊標題下一行全句
     var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight;
     if (hd && vh < 600 && WR('gotShort')) {
-      var chip = '<span class="sub lb-worn s" data-tut="worn" role="note" aria-label="' + esc(full.join('。')) + '">' + esc(w.map(function (x) { return WR('gotShort', { album: card(x.id).album, n: x.n | 0 }); }).join('、')) + '</span>';
+      var chip = '<span class="sub lb-worn s' + (dk ? ' dk' : '') + '" data-tut="worn" role="note" aria-label="' + esc(full.join('。')) + '">' + esc(dk ? dk.s : w.map(function (x) { return WR('gotShort', { album: card(x.id).album, n: x.n | 0 }); }).join('、')) + '</span>';
       var h0 = html.slice(0, k), re = /<span class="sub">[^<]*<\/span>/;
       return (re.test(h0) ? h0.replace(re, chip) : h0 + chip).replace(/^<div class="hd">/, '<div class="hd wn">') + html.slice(k);
     }
-    var tag = '<p class="lb-worn" data-tut="worn">' + full.map(esc).join('<br>') + '</p>';
+    var tag = '<p class="lb-worn' + (dk ? ' dk' : '') + '" data-tut="worn">' + full.map(esc).join('<br>') + '</p>';
     return hd ? html.slice(0, k + 6) + tag + html.slice(k + 6) : tag + html;
   }
   // 第一次聽膩：老闆說一句（save.seen.wear；領獎畫面）
@@ -6493,7 +6503,9 @@
   //   v6 第 2 段（C.repWear）：耐聽比上場制早開（wearCfg start ＜ 上場制 from）＝耐聽句在前、上場句接後面；HEAD 上場句在前
   //   v7 畫面第三段（PLAN §2-3；NOTES S1b「規則字」）：照這一趟的快照——b2＝耐聽句換 wearRule、多一句 restRule（{n}＝這一趟休息幾手 run.v7.rest.n）；b3＝上場句換 luRule。
   //     三句的順序＝耐聽、上場、休息（「出 5 次聽膩 −1 星，換輪回 3 格；第 2 輪起挑五張上場。丟過的唱片休息 3 手。」）。沒有快照的一趟、兩條都沒開＝照下面原本那一段
+  //   v9 整包輪流的一趟：「台上固定五張…」（C.v9.duel.ui.deckRule）在前、耐聽句（deckWear）接後面
   function luRuleHTML() {
+    if (dkOn(save && save.run) && dkU('deckRule')) return esc(dkU('deckRule') + (C.wear && C.wear.on ? dkU('deckWear') : ''));
     if (!(C.lineup && C.lineup.on && LU('rule'))) return '';
     var r7 = save && save.run, b2 = v7r(r7, 'b2'), b3 = v7r(r7, 'b3');
     if (b2 || b3) {
@@ -7994,6 +8006,7 @@
   //   v7 的一趟（PLAN 裁定 40；N8）：舊的兩句先讀 C.v7.ui（handsLu＝b3 的一趟「第 2 輪起只上場五張…」、backSub＝b2 的一趟「換輪每張回 3 格…」），讀不到才退回 C.tryKit.ui
   function TK(k, o) {
     var U = (C && C.tryKit && C.tryKit.ui) || {}, V = (C && C.v7 && C.v7.ui) || null, r = save && save.run;
+    if (k === 'backSub' && dkOn(r) && dkU('tryBack')) return dkU('tryBack', { n: r && E.deckBack ? E.deckBack(r, C) : (C.v9.duel.deck || {}).back });   // v9 整包輪流：每一輪都一樣、回幾格照 content
     if (V && V[k] && r && r.v7 && ((k === 'handsLu' && v7r(r, 'b3')) || (k === 'backSub' && v7r(r, 'b2')))) return fill(V[k], o);
     return fill(U[k] || '', o);
   }
@@ -8580,8 +8593,14 @@
       if (!r) { kind = 'flipNone'; r = save.run; if (r && !r.over && !r.duel) E.jumpTo(r, C, 3); }
     } else {
       r = tryV7Run({ v7: kind === 'off' ? '0' : '1', relics: kind === 'relic' ? TRY_V7_RELICS.filter(relicOf) : null, carry: kind === 'relic' });
-      var pos = kind === 'lu' ? Math.max(1, (C.v7.lineupFrom | 0) || 6) : kind === 'relic' ? 1 : 3;
+      var pos = kind === 'lu' ? Math.max(1, (C.v7.lineupFrom | 0) || 6) : kind === 'relic' ? 1 : kind === 'deck' ? 8 : 3;
       if (r && pos > 1) E.jumpTo(r, C, pos);
+      if (r && kind === 'deck') {                                        // 整包輪流：店主舉的例子（包包剛好 10 張：五張在台上、五張在卡池）
+        var more = [];
+        Object.keys(C.gifts || {}).forEach(function (t) { (C.gifts[t] || []).forEach(function (id) { if (r.bag.indexOf(id) < 0 && more.indexOf(id) < 0) more.push(id); }); });
+        while (r.bag.length < 10 && more.length) r.bag.push(more.shift());
+        r.bag = r.bag.slice(0, 10);
+      }
     }
     if (!r) return;
     persist();
@@ -8602,7 +8621,7 @@
     }
     go('night');
     if (kind === 'flipNone') toast(V7U('tryFlipNone'), 'long');
-    if (kind === 'backs' || kind === 'off' || kind === 'flipNone') tryOnNight(function () { if (UI.screen === 'night' && save.run === r) nextGuest(); });
+    if (kind === 'backs' || kind === 'off' || kind === 'flipNone' || kind === 'deck') tryOnNight(function () { if (UI.screen === 'night' && save.run === r) nextGuest(); });
   }
   // ④ 背景音樂狀態（__lab.bgm 的重點＋fx 現在的音量）：面板開著每秒更新
   function tryBgmLines() {
@@ -8638,7 +8657,8 @@
     // v7（畫面第四段 l）：排最上面。字在 C.v7.ui（tryBacks／tryBacksSub…；休息那一顆的 {n}＝現在幾手、{m}＝按了換成幾手）
     var v7Btn = function (k) { var K = 'try' + k.charAt(0).toUpperCase() + k.slice(1), hd = tryV7HideOn(), o = { n: tryV7RestN(), m: tryV7RestAlt(), now: V7U(hd ? 'tryHideOn' : 'tryHideOff'), to: V7U(hd ? 'tryHideOff' : 'tryHideOn') };
       return '<button type="button" class="lb-btn two wide" data-t="v7_' + k + '">' + esc(V7U(K, o)) + '<span class="sub">' + esc(V7U(K + 'Sub', o)) + '</span></button>'; };
-    var s7 = !tryV7Has() ? '' : '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].concat(C.v7.rules && C.v7.rules.a1 === true && C.v7.backs ? ['hide'] : []).map(v7Btn).join('');
+    var dk = dkOn(null), dkBtn = !dk || !dkU('tryDeck') ? '' : '<p class="sec">' + esc(dkU('trySec')) + '</p><button type="button" class="lb-btn two wide" data-t="v7_deck">' + esc(dkU('tryDeck')) + '<span class="sub">' + esc(dkU('tryDeckSub')) + '</span></button>';
+    var s7 = !tryV7Has() ? '' : dkBtn + '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].filter(function (k) { return !dk || (k !== 'lu' && k !== 'rest'); }).concat(C.v7.rules && C.v7.rules.a1 === true && C.v7.backs ? ['hide'] : []).map(v7Btn).join('');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
       '<div class="bg" hidden aria-live="polite"></div>' + s7 + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].map(btn).join('') +
@@ -9384,7 +9404,7 @@
   function bgmVolName() { var N = (C.bgm && C.bgm.ui && C.bgm.ui.volNames) || [], i = bgmVols().indexOf(bgmVol()); return N[i] || ''; }
   function bgmShelfOpen() {
     if (!careerOk() || !E.ladderList) return false;
-    try { return E.ladderList(C, careerLv().level).some(function (L) { return L.key === 'bgmShelf' && L.open; }); } catch (_) { return false; }
+    try { return E.ladderList(C, careerLv().level, V9Q).some(function (L) { return L.key === 'bgmShelf' && L.open; }); } catch (_) { return false; }
   }
   // 行動網路（沒有 navigator.connection 的瀏覽器照 Wi-Fi 算）
   function bgmCell() { try { var n = W.navigator.connection; return !!(n && (n.type === 'cellular' || /^(slow-2g|2g|3g)$/.test(n.effectiveType || ''))); } catch (_) { return false; } }

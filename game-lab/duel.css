@@ -826,4 +826,27 @@
 .dl.v9b .callout.v9tight .v9r3{margin-top:1px}
 .dl.v9b.short .callout{padding:4px 10px}
 @media (prefers-reduced-motion:reduce){ .dl.v9b .dl-p .hand{transition:none} }
+/* 整包輪流（v9 duel.deck；duel.js layoutPool／poolTurn）：王牌格上面那一疊「卡池」。內袋露出唱片、圓標裡寫張數、後面最多露兩張邊；.none＝卡池空了；.sm＝手牌 6、7 張放不下方塊，只剩一小條字 */
+.dl.v9b .hand .v9pl{position:absolute;pointer-events:none;box-sizing:border-box}
+.dl.v9b .hand .v9pl[hidden]{display:none}
+.dl.v9b .v9pl .sq{position:absolute;left:0;top:0;right:0;bottom:0;background:#f4efe4;border:1px solid var(--ink,#111)}
+.dl.v9b .v9pl[data-l="1"] .sq{box-shadow:2px 2px 0 -1px #f4efe4,2px 2px 0 0 var(--ink,#111)}
+.dl.v9b .v9pl[data-l="2"] .sq{box-shadow:2px 2px 0 -1px #f4efe4,2px 2px 0 0 var(--ink,#111),5px 5px 0 -1px #f4efe4,5px 5px 0 0 var(--ink,#111)}
+.dl.v9b .v9pl .dk{position:absolute;left:7%;top:7%;right:7%;bottom:7%;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#17130f 0 2px,#2e2822 2px 3px)}
+.dl.v9b .v9pl .n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;min-width:22px;height:22px;padding:0 3px;border-radius:11px;background:#f4efe4;color:#111;font:900 14px/22px var(--dl-mono);text-align:center}
+.dl.v9b .v9pl .lb{position:absolute;left:0;top:0;background:var(--ink,#111);color:#fff;font:700 12px/16px var(--dl-zh);padding:0 4px;letter-spacing:.06em;white-space:nowrap}
+.dl.v9b .v9pl.none .sq{background:none;border:1px dashed #a9a9a9;box-shadow:none}
+.dl.v9b .v9pl.none .dk{display:none}
+.dl.v9b .v9pl.none .n{background:none;color:#777}
+.dl.v9b .v9pl.sm{display:flex;align-items:center;justify-content:center}
+.dl.v9b .v9pl.sm[hidden]{display:none}
+.dl.v9b .v9pl.sm .sq,.dl.v9b .v9pl.sm .lb,.dl.v9b .v9pl.sm .n{position:static;transform:none;box-shadow:none;border:0;background:none;color:var(--ink,#111)}
+.dl.v9b .v9pl.sm .sq{order:2;margin-left:4px}
+.dl.v9b .v9pl.sm .dk{display:none}
+.dl.v9b .v9pl.sm .n{display:block;min-width:0;height:16px;line-height:16px;padding:0}
+.dl.v9b .v9pl.sm .lb{padding:0;letter-spacing:0}
+.dl.v9b .tile.v9pw{visibility:hidden}   /* 出掉的那張還在飛回卡池：那一格先空著 */
+.dl.v9b .tile.v9pf,.dl.v9b .tile.v9pf *{pointer-events:none}   /* 正從卡池飛上來：經過別張上面時不擋點擊 */
+.dl.v9b .v9pg{position:absolute;z-index:20;pointer-events:none;transform-origin:0 0}
+.dl.v9b .v9pg .cv{width:100%;height:100%;border:2px solid var(--ink,#111);box-sizing:border-box}
 .dl.v9b .v9s.v9f{left:0;top:0;right:0;bottom:0;height:auto;display:block;z-index:7;visibility:visible;overflow:visible}   /* 揭曉演出用的封套複本（丟出前量好的位置；演完就拿掉） */

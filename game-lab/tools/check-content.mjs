@@ -2368,11 +2368,12 @@ export function v9Problems(C, E, opt) {
 //     first   first.guest 正整數、first.hand 1–最多手數
 //     demo    demo.guest 正整數、1 ≤ fromHand ≤ toHand ≤ 最多手數；跟 first 同一位時 fromHand 要在 first.hand 之後；要先有 raise 與 may
 //     arc     arc.hpAdd＝{normal?: {第幾位: 加幾}, boss?: {…}}（鍵正整數、值整數 −5 到 10）
+//     deck    整包輪流：back 換輪時每張耐聽回幾格（0–C.wear.grooves；規則卡那句 ui.deckWear 的數字要對得上）；要有三句字（ui.pool、ui.deckRule、ui.deckWear），而且唱片袋側袋要有「手牌多一張」那一版（C.v7.relics.fx.sleeve.handPlus；沒有替補可以頂了，留著舊效果＝買了沒用）
 //   ui.tiers（試煉階級在 v9 的一趟換掉的名字與那一行）：鍵要是 C.trial.tiers 裡有的名字；name 2–3 字、不跟別的階撞名；text 有字。字數與禁用字在 lint-copy
 //   engine（有給才驗）：trialTiers(content, 快照) 把那幾階換成新字、階數不變；沒給快照照舊。
 export const V9_DUEL_TAG = 'v9.duel 對決線：';
-export const V9_DUEL_RULES = ['raise', 'may', 'noHalf', 'hideFrom', 'noneFrom', 'readFrom', 'first', 'demo', 'arc', 'board'];
-const V9_DUEL_KEYS = ['rules', 'may', 'hint', 'backs', 'read', 'first', 'demo', 'honest', 'arc', 'ui'];
+export const V9_DUEL_RULES = ['raise', 'may', 'noHalf', 'hideFrom', 'noneFrom', 'readFrom', 'first', 'demo', 'arc', 'board', 'deck'];
+const V9_DUEL_KEYS = ['rules', 'may', 'hint', 'backs', 'read', 'first', 'demo', 'honest', 'arc', 'deck', 'ui'];
 export function v9DuelProblems(C, E) {
   const bad = [], ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
   const D = C && C.v9 && C.v9.duel, obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -2397,6 +2398,14 @@ export function v9DuelProblems(C, E) {
   if (has('noneFrom')) ok(obj(D.hint) && int(D.hint.noneFrom, 1, 9999), 'hint.noneFrom 要是正整數（第幾位起才有不舉牌的手）');
   if (has('hideFrom')) ok(obj(D.backs) && int(D.backs.hideFrom, 1, 9999), 'backs.hideFrom 要是正整數（第幾位起才蓋一張）');
   if (has('readFrom')) ok(obj(D.read) && int(D.read.from, 1, 9999) && num(D.read.start, 0, 1) && num(D.read.step, 0, 0.5), 'read 要是 {from 正整數, start 0–1, step 0–0.5}');
+  if (has('deck') && on('deck')) {
+    const u = obj(D.ui) ? D.ui : {}, S = C.v7 && C.v7.relics && C.v7.relics.fx && C.v7.relics.fx.sleeve;
+    for (const k of ['pool', 'deckRule', 'deckWear']) ok(typeof u[k] === 'string' && !!u[k].trim(), 'deck 開著要有 ui.' + k + '（牌桌那一疊的字／規則卡那兩句）');
+    const G = C.wear && Number.isInteger(C.wear.grooves) ? C.wear.grooves : 5;
+    if (ok(obj(D.deck) && int(D.deck.back, 0, G), 'deck 開著要有 deck.back（換輪時每張回幾格，0–' + G + '）') && typeof u.deckWear === 'string')
+      ok(u.deckWear.includes('出 ' + G + ' 次') && (D.deck.back > 0 ? u.deckWear.includes('回 ' + D.deck.back + ' 格') : !/回 \d+ 格/.test(u.deckWear)), 'ui.deckWear 要寫「出 ' + G + ' 次」「回 ' + D.deck.back + ' 格」（C.wear.grooves、deck.back）：' + u.deckWear);
+    if (C.lineup && C.lineup.slotRelic) ok(obj(S) && int(S.handPlus, 1, 2), 'deck 開著要有 C.v7.relics.fx.sleeve.handPlus（1–2）：整包輪流沒有替補，側袋要改成手牌多一張');
+  }
   const F = D.first, M = D.demo;
   if (has('first')) ok(obj(F) && int(F.guest, 1, 9999) && int(F.hand, 1, MAXH), 'first 要是 {guest 正整數, hand 1–' + MAXH + '}');
   if (has('demo')) {
