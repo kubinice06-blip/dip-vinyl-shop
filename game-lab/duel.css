@@ -458,6 +458,10 @@
 .dl-rc .v8c.sign{color:#1c2b52;font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--dl-zh,var(--zh,'Noto Sans TC',sans-serif));letter-spacing:.04em}
 .dl-rc .rc-row .out .d .v8c{margin-left:4px;vertical-align:1px}
 .dl-rc .rc-res .nts li.v8s{color:#1c2b52}
+/* 新牌桌的場（v9）：打完之後的紀錄不在 .dl 裡，橘色要自己帶；紀錄裡的字一律 12 級起（不限手數之後一場常有七、八列） */
+.dl-rc.v9{--red:#c25700}
+.dl-rc.v9 .rc-hd .rc-t small,.dl-rc.v9 .rc-hint .lb,.dl-rc.v9 .rc-cd .ar,.dl-rc.v9 .rc-cd .cvb .acetag,.dl-rc.v9 .rc-res .nts,.dl-rc.v9 .rc-hp,.dl-rc.v9 .rc-row .vs,.dl-rc.v9 .rc-row .out .k,.dl-rc.v9 .rc-row .tg,.dl-rc.v9 .v8c{font-size:12px}
+.dl-rc.v9 .rc-row .tg{line-height:15px}
 /* ===== v6 第 3 段「王牌＝輔助牌」出貨（content.assist）：用過留虛線框、Lv 角標、拿牌演出、封色章 ===== */
 .dl .tile.apx.used::before{content:'';position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border:1px dashed #b5b5b5;pointer-events:none;z-index:1}   /* 用掉了：淡掉的封面外圍一圈虛線（跟 7 星王牌丟出去後那格一樣的框） */
 .dl .tile.apx .lvb{position:absolute;right:0;top:0;z-index:3;font:700 9px/13px var(--dl-mono);padding:0 3px;color:#111;background:var(--gold,#b8860b);letter-spacing:.02em;pointer-events:none}

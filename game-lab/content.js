@@ -7,7 +7,7 @@
  * 只有資料，沒有邏輯；engine.js 只讀不改。
  *
  * v4：三相剋＋門檻 N=2（被剋方高 2 星以上剋不動，改比星）、對手暗選（提示＋誠實度，會唬人）、王牌 7 星（一場一次；沒有「不會被剋」，FIXLIST 2）、
- *     六手上限（比聲望條剩幾成，FIXLIST 3）；拿掉脾氣、急了、翻面、B 面。
+ *     六手上限（比聲望條剩幾成，FIXLIST 3；店主 2026-12-22 取消，C.v9.duel.rules.noCap，打到有人聲望歸零）；拿掉脾氣、急了、翻面、B 面。
  *     經濟（FIXLIST 8 台幣行情）：贏了拿錢、箱子買唱片（照稀有度定價）、櫃檯買配件、特價箱。
  * v5 無限試煉（店主 11-12；SPEC 無限試煉 §0）：沒有時間、沒有打烊；一輪 5 位，打到輸為止；錢、包包、配件、王牌整趟帶著走（C.trial）。
  *
@@ -1477,11 +1477,13 @@
     //   honestPlain＝他照實（明指；半指＝他沒出他說不出的那色）；bluffPlain＝他唬你；seeThroughPlain＝你剋中他真正那張；
     //   readHit＝他照你上一手的應付方式剋你（clash why read／readHonest），l3 依你上一手：readCounter 照提示剋／readMirror 跟提示同色／readThird 防他唬人
     honestPlain: '他照實出。', bluffPlain: '他唬你！他出的是{e}。', seeThroughPlain: '你看穿了！他出的是{e}。',
+    // v9 換花樣（店主 2026-12-22）：唬人的那一手說得出是哪一種騙法——Switch＝他說的跟上一手出的一樣、其實換了；Again＝他說要換、其實還是上一手那一種（clash 事件的 trick；字數跟上面兩句一樣）
+    bluffSwitch: '他唬你！他換成{e}了。', bluffAgain: '他唬你！他還是出{e}。', sawSwitch: '你看穿了！他換成{e}了。', sawAgain: '你看穿了！他還是出{e}。',
     readHit: '他讀到你了！他出的是{e}。',
     readCounter: '你上一手照提示剋，他就在等這招。', readMirror: '你上一手跟提示同色，他換了一招。', readThird: '你防他唬人，他偏偏照實來。',
     // 11-17 上一手細節（店主「上一場發生了什麼事的細節還是來不及看清楚，一閃就沒了」；scratchpad v5/recap）：
     //   揭曉後停住等點（tapOn 那行）；點上一手小列＝上一手詳情；頂欄「紀錄」＝這場每一手一行。結果字一律是上面那些結果句（recap.js 經 clashText 重排），這裡只有面板的框字
-    //   rcHand／rcOf＝詳情頂列「第 n 手／6」；rcAfter＝這手打完雙方的聲望（log 的 pHp／eHp；不單寫「打完」：遊戲裡多指整場，審查 11-17）；rcCounter…rcTie＝紀錄每列的結果詞；rcBluff／rcSaw／rcRead＝籤（＝結果句的唬你／看穿／讀到）
+    //   rcHand／rcOf＝詳情頂列「第 n 手／6」（不限手數的場只寫 rcHand；頂欄的「第 n 手」也是它）；rcAfter＝這手打完雙方的聲望（log 的 pHp／eHp；不單寫「打完」：遊戲裡多指整場，審查 11-17）；rcCounter…rcTie＝紀錄每列的結果詞；rcBluff／rcSaw／rcRead＝籤（＝結果句的唬你／看穿／讀到）
     rcLink: '紀錄', rcList: '這場紀錄', rcListDone: '上一場紀錄', rcCount: '{n} 手', rcAll: '全部', rcEmpty: '第 1 手揭曉後才有紀錄。',
     rcHand: '第 {n} 手', rcOf: '／{max}', rcAfter: '這手打完　你 {p}／{pm}　他 {e}／{em}', rcVs: '對', rcNone: '不扣',
     rcCounter: '你剋中', rcCountered: '被他剋', rcGapYou: '剋不動', rcGapHim: '他剋不動', rcMirrorWin: '比星贏', rcMirrorLose: '比星輸', rcTie: '平手',
@@ -1509,8 +1511,10 @@
       '冷門剋經典、經典剋硬蕊、硬蕊剋冷門：剋中，就用你那個屬性的星數扣他聲望。',   // 店主 11-12：屬性寫全名（畫面上第一個字照屬性色、第二個字黑、剋灰，ui.js rulesHTML）
       '被剋的一方高 2 星以上，剋不動，改成比星數。',
       '沒有相剋就比星數，高的扣差額；一樣大不扣。',
-      '提示會暗示他這手的打算，但有些人會唬你。王牌 7 星，一場用一次。六手內沒分出勝負，比誰的聲望條剩得多。'
+      '提示會暗示他這手的打算，但有些人會唬你。王牌 7 星，一場用一次。打到其中一方聲望歸零為止。'
     ],
+    // 第 6 行最後一句（店主 2026-12-22「取消六手的限制」）：現在＝open；還有六手上限的場（改版前開打、還沒打完的那一場，?v9=0 的對照）畫面換回 cap（ui.js rulesHTML）
+    end: { open: '打到其中一方聲望歸零為止。', cap: '六手內沒分出勝負，比誰的聲望條剩得多。' },
     why: '為什麼這樣剋：冷門笑經典太大眾，經典壓得住難懂的硬蕊，硬蕊拆穿只是沒人聽過的冷門。',   // 六行下面另起一段（店主 11-12；六行一字不動）
     relics: '發燒配件：自動生效，最多帶三件。',
     // foot[1] 的數字照 C.trial（開局聲望、打贏回幾點）；foot[2]＝品味／底氣（無限試煉升級加的；對決名字列的「品」「底」小籤）
@@ -3858,22 +3862,29 @@
     //   deck     整包輪流（店主 2026-12-22）：台上固定五張，出掉的放回卡池底、再從卡池頂抽一張；整趟都是這一條。開著＝沒有「挑五張上場」（C.lineup、v7 b3）、
     //            沒有「放過休息」（v7 b2）、沒有替補；耐聽照舊，只有換輪改回 deck.back 格（整包輪流一張一輪大約出兩次，照原本回 3 格＝永遠聽不膩；
     //            0／1／2／3 格量過：dev/v9/build/MEASURE.md「整包輪流」）；唱片袋側袋改成手牌多一張（v7 relics 本來就寫好的那一組）。engine deckOn 那一段
+    //   mix      對手換花樣（店主 2026-12-22：「對手如果一直出一樣的類型很無聊 所以有可能是 雖然說出一樣 但可能會騙人 或 一直出不一樣 但也在騙人 實際上還是出一樣」）。
+    //            每一手他有三種說法：echo＝說跟上一手說的同一種、swap＝說不同的（這一手很愛騙：其實還是上一手出的那一種）、vary＝照抽。p＝這一手走 echo／swap 的機會，
+    //            echo＝那裡面走「說一樣」的份（每 keep 手換一次花樣）；trick／vary＝騙的機會乘幾倍（乘在 1−照實率上），cap＝一手最多騙到這麼多（一半：再怎麼看都不會八成是騙的）。
+    //            另外照實的不連著三手出同一種；他手上三張同一色就先換一張別色的上來。engine「換花樣」那一段（mixAt、mixMove、mixWeights、mixDraw）
+    //   noCap    不限手數（店主 2026-12-22「取消六手的限制」）：打到有人聲望歸零；他出掉的那張（王牌以外）回他牌堆底、輪到再抽上來。沒有數字
     //   board    新牌桌畫面（duel.js .dl.v9b；引擎不讀、沒有數字）：要 raise 也開著（engine v9Raise）才畫；關掉＝規則照新的、畫面用舊的（除錯用）。序章那一場看這一趟的 run.v9
     duel: {
-      rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true, board: true, deck: true },
+      rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true, board: true, deck: true, mix: true, noCap: true },
       // honest、may.decoy、read.start／step、arc.hpAdd：量尺那一棒照 SPEC 1-4 的尺調過（起點＝SPEC 1-3；每一輪的數字見 dev/v9/build/MEASURE.md）
-      may:    { decoy: { 1: 1.0, 6: 1.0 } },          // 第幾位起 → 他照舉的出時，掛一張假「也可能」的機會（取不超過這一位的最大那個鍵）
+      may:    { decoy: { 1: 0.35, 3: 0.5, 6: 1.0 } },          // 第幾位起 → 他照舉的出時，掛一張假「也可能」的機會（取不超過這一位的最大那個鍵）
       hint:   { noneFrom: 16 },
       backs:  { hideFrom: 11 },
       read:   { from: 6, start: 0.25, step: 0 },        // 第 6 位起讀你一直是 0.25、不爬到原曲線（可猜度：讀你高，也可能的真假就跟你上一手怎麼出綁在一起）
       first:  { guest: 1, hand: 1 },
       demo:   { guest: 1, fromHand: 2, toHand: 4 },
+      mix:    { p: { 1: 0.5, 3: 0.7, 6: 0.8 }, echo: 0.55, trick: { 1: 2.0, 2: 1.25, 3: 1.05, 6: 2.2 }, vary: { 1: 0.4, 3: 0.45, 6: 0.5 }, cap: 0.5, keep: 3 },
       deck:   { back: 1 },                              // 整包輪流：換輪時每張唱片的耐聽回幾格（一整輪沒出過的照樣回滿）；規則卡 ui.deckWear 的數字要一樣
       honest: { 1: 0.75, 2: 0.62, 3: 0.48, 4: 0.50, 5: 0.50 },
-      //   arc：第 1–5 位（易、走多遠 v9label）＋第 6–10 位每位 +2、第 11–15 位 +4、第 16–100 位 +6（讀你壓低之後把 v9label、v9reader 拉回原本的深度）。
-      //     上場制的時候第 6–100 位都是 +4；整包輪流之後重量過：第 6–10 位包包還薄、弱的那幾張也會輪到＝比較難，減 2；第 16 位起台上永遠有五張可以挑、不用等休息＝比較好打，加 2。
+      //   arc：第 1–5 位（易、走多遠 v9label）＋第 6–10 位每位 +2、第 11–100 位 +4（讀你壓低之後把 v9label、v9reader 拉回原本的深度）。
+      //     上場制的時候第 6–100 位都是 +4；整包輪流之後重量過：第 6–10 位包包還薄、弱的那幾張也會輪到＝比較難，減 2；第 16 位起台上永遠有五張可以挑＝比較好打，加 2。
+      //     換花樣上線之後他騙得比較勤、會讀的那支從 38 掉到 32，第 16 位起加的那 2 收回來（回到 34 上下，原本 35；場也短一點）。
       //     這張表一位一個鍵（engine guestV9），第 101 位起回到原本的曲線
-      arc:    { hpAdd: (() => { const normal = { 1: 4, 2: 4, 3: 7, 4: 7 }, boss = { 5: 5 }; for (let d = 6; d <= 100; d++) (d % 5 ? normal : boss)[d] = d <= 10 ? 2 : d <= 15 ? 4 : 6; return { normal, boss }; })() },
+      arc:    { hpAdd: (() => { const normal = { 1: 4, 2: 4, 3: 7, 4: 7 }, boss = { 5: 5 }; for (let d = 6; d <= 100; d++) (d % 5 ? normal : boss)[d] = d <= 10 ? 2 : 4; return { normal, boss }; })() },
       // 畫面字（不進快照；畫面直接讀）。tiers＝試煉階級在 v9 的一趟換掉的名字與那一行（鍵＝C.trial.tiers 原本的名字；engine trialTiers(content, run) 會換好）：
       //   原本「話少」（只說一半的提示多 10%）在 noHalf 開著時沒有東西可以加，效果改成他偷換牌的機會多一成（engine trialGuest）；
       //   「不說」字不動，效果改成不舉牌的手多、而且第 6 位就有

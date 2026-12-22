@@ -210,7 +210,9 @@
     readRight: '讀對了。', seeThrough: '你看穿了！『{key}』是{hint}，他出的是{e}。', seeThroughNoKey: '你看穿了！提示是{hint}，他出的是{e}。',   // 第 A 波 4
     lpAria: '上一手{who}丟的：{t}，點一下看這手細節，按住看唱片資訊', lpAriaInfo: '上一手{who}丟的：{t}，點一下看唱片資訊',
     // 11-17 讀牌加難：結果句不念關鍵字（教學那場照舊用上面幾句）
-    honestPlain: '他照實出。', bluffPlain: '他唬你！他出的是{e}。', seeThroughPlain: '你看穿了！他出的是{e}。', readHit: '他讀到你了！他出的是{e}。',
+    honestPlain: '他照實出。', bluffPlain: '他唬你！他出的是{e}。', seeThroughPlain: '你看穿了！他出的是{e}。',
+    bluffSwitch: '他唬你！他換成{e}了。', bluffAgain: '他唬你！他還是出{e}。', sawSwitch: '你看穿了！他換成{e}了。', sawAgain: '你看穿了！他還是出{e}。',   // v9 換花樣
+    rcHand: '第 {n} 手', readHit: '他讀到你了！他出的是{e}。',
     readCounter: '你上一手照提示剋，他就在等這招。', readMirror: '你上一手跟提示同色，他換了一招。', readThird: '你防他唬人，他偏偏照實來。',
   };
   function dtOf(content) {
@@ -319,7 +321,8 @@
         const rk = c.rel === 'counter' ? 'readCounter' : c.rel === 'mirror' ? 'readMirror' : c.rel === 'third' ? 'readThird' : null;
         if (rk) l3 = T(rk);
       } else if (lie) {
-        l1 = saw ? T('seeThroughPlain', { e }) : T('bluffPlain', { e });
+        const tk = c.trick === 'switch' ? 'Switch' : c.trick === 'again' ? 'Again' : '';   // v9 換花樣：說跟上一手一樣、其實換了／說要換、其實還是那一種
+        l1 = (tk && T((saw ? 'saw' : 'bluff') + tk, { e })) || (saw ? T('seeThroughPlain', { e }) : T('bluffPlain', { e }));
         if (c.blocked) l3 = rule.replace(/[，,]\s*$/, '。');
       } else if (hk !== 'none') l3 = T('honestPlain');
     }
@@ -599,7 +602,7 @@
       if (!els.cheat.hidden) setCheat(false);
       S.infoOpen++; pauseAnims();
       S.rc = window.DipLabRecap.mount(root, {
-        rows, view, k, max: (S.v && S.v.maxRounds) || (E.CFG && E.CFG.maxRounds) || 6, T,
+        rows, view, k, cls: V9B ? 'v9' : '', max: (S.v && S.v.maxRounds) || (E.CFG && E.CFG.maxRounds) || 6, T,
         onCard: (side, r) => {                           // 面板裡點封面＝唱片資訊（where recap-e／recap-p）；關掉回到面板
           const d = r && r[side]; if (!d || !d.card || S.rcInfo) return;
           S.rcInfo = true;
@@ -1037,10 +1040,10 @@
       els.hint.style.setProperty('--hs', shift + 'px');
     }
     function renderRounds(v) {
-      const n = Math.max(1, v.n | 0), max = v.maxRounds || (E.CFG && E.CFG.maxRounds) || 6;
-      els.rounds.textContent = T('rounds', { n, max });
-      // 新牌桌（J-ux 5-3 頂欄）：「第 n／6 手」搬到頂欄（外殼 hooks.rounds 畫）；牌桌上那一行藏起來（duel.css .dl.v9b .rounds）
-      if (V9B && typeof hooks.rounds === 'function' && S.r9 !== n + '/' + max) { S.r9 = n + '/' + max; try { hooks.rounds(T('rounds', { n, max }), n, max); } catch (e) { console.error(e); } }
+      const n = Math.max(1, v.n | 0), max = v.maxRounds || (E.CFG && E.CFG.maxRounds) || 6, tx = max === Infinity ? T('rcHand', { n }) : T('rounds', { n, max });   // 不限手數（v9 noCap）＝「第 n 手」
+      els.rounds.textContent = tx;
+      // 新牌桌（J-ux 5-3 頂欄）：「第 n 手」搬到頂欄（外殼 hooks.rounds 畫）；牌桌上那一行藏起來（duel.css .dl.v9b .rounds）
+      if (V9B && typeof hooks.rounds === 'function' && S.r9 !== n + '/' + max) { S.r9 = n + '/' + max; try { hooks.rounds(tx, n, max); } catch (e) { console.error(e); } }
     }
     function lastLineHTML(ct) {
       const nt = ct.encLine ? ct.notes.filter(x => x !== ct.encLine) : ct.notes;   // 第 I 波翻面：那句另外上金色
@@ -2996,7 +2999,7 @@
       if (V9B && !v.over) prefetchBig([...(v.hand || []), v.aceCard || v.ace].filter(Boolean));   // D19：這一手開始時預抓手上幾張的大圖
       if (V9B && !v.over) prefetchE(v, id => (content.cards && content.cards[id]) || null);   // 他那副牌單還沒出過的封面（揭曉翻面時要有圖）
       if ((v.n | 0) >= (v.maxRounds || 6)) {
-        // 新牌桌：「第 R 輪」那一格（.rounds）不畫，「第 n／6 手」在頂欄小字（hooks.rounds）——圈頂欄那一行（修正 M4；找不到就不圈）
+        // 新牌桌：「第 R 輪」那一格（.rounds）不畫，「第 n 手」在頂欄小字（hooks.rounds）——圈頂欄那一行（修正 M4；找不到就不圈）。不限手數的場 maxRounds＝Infinity＝這句不出
         const tt = V9B ? document.querySelector('#top .tt small, .lb-top .tt small') : null;
         hint('tip_rounds', V9B ? (tt ? [tt] : []) : ['rounds']);
       }
@@ -3251,7 +3254,7 @@
     }
     const api = {
       el: root,
-      v9b: V9B,   // 新牌桌（外殼：老闆講封套那句、色背那串小提示不出；頂欄寫「第 n／6 手」）
+      v9b: V9B,   // 新牌桌（外殼：老闆講封套那句、色背那串小提示不出；頂欄寫「第 n 手」）
       bigSrc: c => bigSrc(c),   // D19：大圖到了回大圖、還沒到回小圖（測試與 Open 那一段用）
       elByName,
       view: () => S.v,

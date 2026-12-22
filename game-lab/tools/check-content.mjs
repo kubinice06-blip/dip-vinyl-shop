@@ -544,6 +544,7 @@ export function contentProblems(C, E) {
     'bluffNoKey', 'honestNoKey', 'koWin', 'koWinSub', 'koLose', 'roundsOut', 'roundsScore', 'roundsEven', 'tapOn',   // tapOn：唬你／剋不動的結果框停住（店主 11-12）
     'readRight', 'seeThrough', 'seeThroughNoKey',   // 第 A 波 4：讀對了就說出來（剋中前加「讀對了。」；看穿唬人＝「你看穿了！」）
     'lpAria',   // lpAria：上一手小列的讀屏字（店主 11-16）
+    'bluffSwitch', 'bluffAgain', 'sawSwitch', 'sawAgain',   // v9 換花樣（店主 2026-12-22）：說一樣卻換掉／說不一樣其實還是那一種
     'honestPlain', 'bluffPlain', 'seeThroughPlain', 'readHit', 'readCounter', 'readMirror', 'readThird',   // 11-17 讀牌加難：正式對局結果句不念關鍵字、他讀到你
     // 11-17 上一手細節（scratchpad v5/recap）：教學那場小列的讀屏字、上一手詳情／這場紀錄面板的框字（結果字一律是上面的結果句）
     'lpAriaInfo', 'rcLink', 'rcList', 'rcListDone', 'rcCount', 'rcAll', 'rcEmpty', 'rcHand', 'rcOf', 'rcAfter', 'rcVs', 'rcNone',
@@ -2369,11 +2370,14 @@ export function v9Problems(C, E, opt) {
 //     demo    demo.guest 正整數、1 ≤ fromHand ≤ toHand ≤ 最多手數；跟 first 同一位時 fromHand 要在 first.hand 之後；要先有 raise 與 may
 //     arc     arc.hpAdd＝{normal?: {第幾位: 加幾}, boss?: {…}}（鍵正整數、值整數 −5 到 10）
 //     deck    整包輪流：back 換輪時每張耐聽回幾格（0–C.wear.grooves；規則卡那句 ui.deckWear 的數字要對得上）；要有三句字（ui.pool、ui.deckRule、ui.deckWear），而且唱片袋側袋要有「手牌多一張」那一版（C.v7.relics.fx.sleeve.handPlus；沒有替補可以頂了，留著舊效果＝買了沒用）
+//     mix     換花樣（店主 2026-12-22）：p／trick／vary 各是一個數字或 {第幾位起: 數字}（p 0–1；trick、vary 0–3，乘在不照實的機會上）、echo 0–1、cap 0–1（一手最多騙到這麼多）、keep 1–20；要先有 raise；
+//             要有四句結果字（duelText 的 bluffSwitch／bluffAgain／sawSwitch／sawAgain，都要有 {e}）
+//     noCap   不限手數（店主 2026-12-22）：沒有數字；規則卡第 6 行要用 C.rules.end.open 收尾（不能還寫六手）
 //   ui.tiers（試煉階級在 v9 的一趟換掉的名字與那一行）：鍵要是 C.trial.tiers 裡有的名字；name 2–3 字、不跟別的階撞名；text 有字。字數與禁用字在 lint-copy
 //   engine（有給才驗）：trialTiers(content, 快照) 把那幾階換成新字、階數不變；沒給快照照舊。
 export const V9_DUEL_TAG = 'v9.duel 對決線：';
-export const V9_DUEL_RULES = ['raise', 'may', 'noHalf', 'hideFrom', 'noneFrom', 'readFrom', 'first', 'demo', 'arc', 'board', 'deck'];
-const V9_DUEL_KEYS = ['rules', 'may', 'hint', 'backs', 'read', 'first', 'demo', 'honest', 'arc', 'deck', 'ui'];
+export const V9_DUEL_RULES = ['raise', 'may', 'noHalf', 'hideFrom', 'noneFrom', 'readFrom', 'first', 'demo', 'arc', 'board', 'deck', 'mix', 'noCap'];
+const V9_DUEL_KEYS = ['rules', 'may', 'hint', 'backs', 'read', 'first', 'demo', 'honest', 'arc', 'deck', 'mix', 'ui'];
 export function v9DuelProblems(C, E) {
   const bad = [], ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
   const D = C && C.v9 && C.v9.duel, obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -2406,6 +2410,15 @@ export function v9DuelProblems(C, E) {
       ok(u.deckWear.includes('出 ' + G + ' 次') && (D.deck.back > 0 ? u.deckWear.includes('回 ' + D.deck.back + ' 格') : !/回 \d+ 格/.test(u.deckWear)), 'ui.deckWear 要寫「出 ' + G + ' 次」「回 ' + D.deck.back + ' 格」（C.wear.grooves、deck.back）：' + u.deckWear);
     if (C.lineup && C.lineup.slotRelic) ok(obj(S) && int(S.handPlus, 1, 2), 'deck 開著要有 C.v7.relics.fx.sleeve.handPlus（1–2）：整包輪流沒有替補，側袋要改成手牌多一張');
   }
+  if (has('mix')) {
+    const X = D.mix, tab = (v, hi, what) => { if (typeof v === 'number') return ok(num(v, 0, hi), what + ' 要在 0–' + hi + '：' + v); const ks = posKeys(v, what); ok(ks.length > 0, what + ' 至少要有一格'); for (const k of ks) ok(num(v[k], 0, hi), what + '.' + k + ' 要在 0–' + hi + '：' + v[k]); };
+    if (ok(obj(X), 'mix 要是物件（{p, echo, trick, vary, cap, keep}）')) {
+      tab(X.p, 1, 'mix.p'); tab(X.echo, 1, 'mix.echo'); tab(X.cap, 1, 'mix.cap'); tab(X.trick, 3, 'mix.trick'); tab(X.vary, 3, 'mix.vary'); ok(int(X.keep, 1, 20), 'mix.keep 要是 1–20 的整數：' + X.keep);
+      for (const k of Object.keys(X)) ok(['p', 'echo', 'trick', 'vary', 'cap', 'keep'].includes(k), 'mix：不認得的鍵「' + k + '」');
+    }
+    if (on('mix')) { ok(on('raise'), 'mix 開著要先開 raise（沒舉牌就沒有「他說的」）'); for (const k of ['bluffSwitch', 'bluffAgain', 'sawSwitch', 'sawAgain']) ok(String((C.duelText || {})[k] || '').includes('{e}'), 'mix 開著要有 duelText.' + k + '（要有 {e}）'); }
+  }
+  if (has('noCap') && on('noCap')) { const L6 = String(((C.rules || {}).lines || [])[5] || ''), X = (C.rules || {}).end || {}; ok(!!X.open && !!X.cap && L6.endsWith(X.open) && !L6.includes('六手'), 'noCap 開著：規則卡第 6 行要用 rules.end.open 收尾、不能還寫六手'); }
   const F = D.first, M = D.demo;
   if (has('first')) ok(obj(F) && int(F.guest, 1, 9999) && int(F.hand, 1, MAXH), 'first 要是 {guest 正整數, hand 1–' + MAXH + '}');
   if (has('demo')) {

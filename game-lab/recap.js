@@ -12,7 +12,7 @@
 //     ctx：{ T(字), hints, hintLines, cardOf(id), pMax, eMax, shown（只列到第幾手：揭曉前那手不列）, U（頂點卡試做的畫面字，可省） }
 //   handHTML(row, o) · listHTML(rows, o)（o：{ T, max }）
 //   mount(host, o) → { el, view(), k(), set(view, k), update(rows), close() }
-//     o：{ rows, view:'hand'|'list', k（第幾手）, max（一場幾手）, T, title（列表標題）, onCard(side 'e'|'p', row), onClose(), cls }
+//     o：{ rows, view:'hand'|'list', k（第幾手）, max（一場幾手；Infinity＝不限手數，頂列不寫「／6」）, T, title（列表標題）, onCard(side 'e'|'p', row), onClose(), cls }
 //     掛在 host 最後面一個 .dl-rc（對決中 host＝.dl 盤面；打完 host＝ui.js 的 modal 面板）。面板自己的點擊不往外冒（不會變成「點牌桌＝繼續」或收回手牌）。
 (function () {
   'use strict';
@@ -62,6 +62,7 @@
       blocked: L.blocked || null, by: byOf(L),
       hint: L.line ? { attr: L.hint, line: L.line, kind: hk, not } : null, bluff: !!L.bluff, why: L.why, rel: L.rel || null, notes: Array.isArray(L.notes) ? L.notes : [] };
     if (L.script) c.script = true;
+    if (L.trick) c.trick = L.trick;                       // v9 換花樣：那一手騙的是哪一種（結果句）
     if ('apex' in L) c.apex = L.apex;
     if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）
     if (L.tag && typeof L.tag === 'object' && L.tag.k) c.tag = Object.assign({ k: L.tag.k, to: L.tag.to, n: L.tag.n | 0 }, L.tag.flip === true ? { flip: true } : {});   // v8 唱片籤這手生效了（log.tag；v8.1 R8 這場紀錄接小籤；v8.2 S6 簽名那手真的翻面＝flip）
@@ -189,7 +190,7 @@
         el.setAttribute('aria-label', t('rcHand', { n: r.n }));
         el.dataset.view = 'hand'; el.dataset.n = String(r.n);
         el.innerHTML = `<div class="rc-hd"><button type="button" class="rc-nav" data-rc="prev" aria-label="${esc(t('rcPrev'))}"${i <= 0 ? ' disabled' : ''}>‹</button>`
-          + `<div class="rc-t">${esc(t('rcHand', { n: r.n }))}<small>${esc(t('rcOf', { max: max() }))}</small></div>`
+          + `<div class="rc-t">${esc(t('rcHand', { n: r.n }))}${max() === Infinity ? '' : `<small>${esc(t('rcOf', { max: max() }))}</small>`}</div>`
           + `<button type="button" class="rc-nav" data-rc="next" aria-label="${esc(t('rcNext'))}"${i >= rows.length - 1 ? ' disabled' : ''}>›</button>`
           + `<button type="button" class="rc-all" data-rc="list">${esc(t('rcAll'))}</button><button type="button" class="rc-x" data-rc="x" aria-label="${esc(t('rcClose'))}">✕</button></div>`
           + `<div class="rc-bd">${handHTML(r, o)}</div>`;

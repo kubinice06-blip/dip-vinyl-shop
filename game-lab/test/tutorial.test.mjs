@@ -103,7 +103,7 @@ function route(tier, bargain, variant = 'plain', o = {}) {
     ok(!!want, tag + ' ' + s.id + ' 手指指得到（' + JSON.stringify(s.pick) + '）');
     if (!al.throw) {
       eq(duel.p.hand.filter(Boolean).length, E.CFG.handSize, tag + ' ' + s.id + ' 第 ' + duel.n + ' 手：手上 ' + E.CFG.handSize + ' 張');
-      eq(duel.e.hand.length, Math.min(3, T.plays.length - duel.n + 1), tag + ' ' + s.id + ' 男子的暗手 3 張（牌單剩不到 3 張時＝剩下的）');
+      eq(duel.e.hand.length, 3, tag + ' ' + s.id + ' 男子的暗手 3 張（店主 12-22 取消六手：他出掉的也回他牌堆底，最後兩手照樣三張）');
       if (s.pick === 'blocked:o' && bargainOf) {
         // 店主 12-10（主線驗收補）：第 5 手也出最高軸。手牌＝[特價箱第 2 張, 第 3 張, 禮物, 禮物, 特價箱第 1 張]：手指＝照這個順序第一張「冷門是最高軸」的；
         //   三張都不是（序章那一箱挑不出這種組合，這裡照樣走）＝退回最左那張

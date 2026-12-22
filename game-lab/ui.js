@@ -139,7 +139,7 @@
   function SU(k, o) { var U = (C && C.seeds && C.seeds.ui) || {}; return fill(U[k] || '', o); }
   // 頂欄（店主 11-12：只寫第幾位，不寫時間）：還沒有 run＝「品味對決」；序章（含收尾）＝「序章」；之後「第 n 位<small>第 R 輪</small>」，對決時小字加「・菁英／傳說藏家」
   function inPrologue(r) { return !r || !Number.isInteger(r.pos) || r.prologue === 'pending' || !!(r.pending && r.pending.prologue); }
-  // hands（v9 新牌桌，J-ux 5-3 頂欄）：給了＝小字的「第 R 輪」換成「第 n／6 手」（duelHooks.rounds；菁英／傳說藏家、第 k 階照舊接在後面）
+  // hands（v9 新牌桌，J-ux 5-3 頂欄）：給了＝小字的「第 R 輪」換成「第 n 手」（duelHooks.rounds；菁英／傳說藏家、第 k 階照舊接在後面）
   function posLabel(r, cls, hands) {
     if (!r) return esc(TU('game'));                 // 還沒有這一趟（標題、序章開頭、再挑戰一趟挑王牌前）：「品味對決」（沒有日期、沒有雨夜；審查 #14）
     if (inPrologue(r)) return esc(TU('prologue')) + (hands ? '<small>' + esc(hands) + '</small>' : '');
@@ -1683,7 +1683,8 @@
     var R = C.rules || {};
     // 頂點卡試做（?apex=1）：第 6 行的「王牌 7 星，一場用一次。」換成輔助卡那句、頁尾第 2 行換成打贏回 winHeal（C.rules 本身一字不動；旗標關照舊）
     var apx = function (s, i) { return !UI.apex ? s : String(s).replace('王牌 7 星，一場用一次。', AU('rule')); };   // 六行逐字（店主拍板）：翻面例外寫在翻面那段的開頭（encRuleHTML）
-    var lines = (R.lines || []).map(function (s, i) { s = apx(s, i); return '<li><span class="n">' + (i + 1) + '</span><div>' + (i === 0 ? colorZh(s) : i === 2 ? tintBeats(s) : esc(s)) + '</div></li>'; }).join('');
+    var cap = ruleCapped() && R.end;   // 這一場（這一趟）還有六手上限＝第 6 行最後一句換回原本那句
+    var lines = (R.lines || []).map(function (s, i) { s = apx(s, i); if (cap) s = s.replace(R.end.open, R.end.cap); return '<li><span class="n">' + (i + 1) + '</span><div>' + (i === 0 ? colorZh(s) : i === 2 ? tintBeats(s) : esc(s)) + '</div></li>'; }).join('');
     var foot = (R.foot || []).slice();
     var rRun = v7RuleRun(), rD = ruleDuel(rRun), v9L = v9RuleLine();
     if (UI.apexTrial && foot.length > 1) foot[1] = AU('rulesFoot', { hp: (C.trial && C.trial.youHp) || '', heal: AX().winHeal, normal: '{normal}', boss: '{boss}' });
@@ -1707,6 +1708,12 @@
   // v9 新牌桌的一趟：規則卡六行底下那一句（SPEC 1-5 第 2 點）。正在打的這一場沒有 v9 快照（切磋）＝照舊句
   // 規則卡那一句看的是畫面上正在打的這一場（修正 M2）：切磋的 duel 只放在 UI.enc.duel（v7、v9 都是 false），run.duel 是 null
   function ruleDuel(r) { return UI.screen === 'duel' && UI.enc && UI.enc.duel ? UI.enc.duel : (r && r.duel); }
+  // 這一場（沒在打＝這一趟；都沒有＝現在開一趟會不會有）還有沒有六手上限（店主 2026-12-22 取消；改版前開打還沒打完的那一場、?v9=0 的對照照舊有）
+  function ruleCapped() {
+    var r = save && save.run, d = ruleDuel(r), on = 'duel.noCap'; if (d) return !d.noCap;
+    if (r && !r.over) return !E.v9On(r, on);
+    try { return !E.v9On({ v9: E.v9Of(C, V9Q != null ? { v9: V9Q } : {}) }, on); } catch (_) { return false; }
+  }
   function v9RuleLine() {
     var r = v7RuleRun(), d = ruleDuel(r), u = C.v9 && C.v9.duel && C.v9.duel.ui;
     if (!r || (d && !d.v9) || !v9r(r, 'duel.raise') || !v9r(r, 'duel.may') || !v9r(r, 'duel.board')) return '';
@@ -4254,7 +4261,7 @@
       // autoNext（11-17）：false＝揭曉後停住等點（真玩家預設）；?fast=1、__lab.duelLab 的測試對決（沒給 start({hold:true})）照現行時序
       settings: function () { var lab = UI.duelLab && p.res && UI.duelLab.duel === p.res.duel && !UI.duelLab.hold; return { fastAnim: !!save.settings.fastAnim || FAST, autoNext: !!save.settings.autoNext || FAST || !!lab }; },
       onEvent: function (ev) { if (ev && ev.t === 'clash' && UI.v7b) { var b7 = UI.v7b; UI.v7b = null; b7.thrown(); } },
-      // v9 新牌桌（J-ux 5-3 頂欄）：「第 3 位　第 1／6 手」，duel.js 每換一手叫一次（只有新牌桌才叫；舊畫面的頂欄一字不變）
+      // v9 新牌桌（J-ux 5-3 頂欄）：「第 3 位　第 1 手」，duel.js 每換一手叫一次（只有新牌桌才叫；舊畫面的頂欄一字不變）
       rounds: function (txt) { var tt = UI.top && qs('.tt', UI.top); if (tt && UI.screen === 'duel') { tt.innerHTML = duelTitle(p.enemyId, p.fakeRun || save.run, p, txt); Array.prototype.forEach.call(tt.querySelectorAll('small'), function (s) { s.classList.add('v9n'); }); } },   // 只有新牌桌會叫這支：頂欄小字放到 12 級（修正・不擋路 6；舊畫面那幾行 11 不動）
       player: { name: '你', avatar: playerAv() },
       relicIcon: function (id, size) { return relicIcon(id, size); },
@@ -4549,8 +4556,9 @@
         if (c.localCover) cards[id].localCover = c.localCover; if (c.coverUrl) cards[id].coverUrl = c.coverUrl;
       });
     });
-    var out = { eid: d.e.id || null, name: d.e.name || '', log: JSON.parse(JSON.stringify(d.log)), pMax: d.p.max, eMax: d.e.max, maxRounds: (E.CFG && E.CFG.maxRounds) || 6,
+    var out = { eid: d.e.id || null, name: d.e.name || '', log: JSON.parse(JSON.stringify(d.log)), pMax: d.p.max, eMax: d.e.max, maxRounds: d.noCap ? 0 : (E.CFG && E.CFG.maxRounds) || 6,   // 0＝不限手數（v9 noCap；存檔放不了 Infinity）
       over: d.over ? { win: !!d.over.win, by: d.over.by || null } : null, apex: !!d.apexMode, cards: cards };
+    if (E.v9Raise && E.v9Raise(d)) out.v9 = true;   // 新牌桌的場：打完之後看紀錄，被扣、被唬照牌桌用橘色（紅色只給硬蕊）、字 12 級起（duel.css .dl-rc.v9）
     if (d.v7 && d.v7.rules) out.v7 = true;   // v7 的場：打完之後看紀錄，結果句跟當時結果框同一套（clashText 的第五個參數；沒有快照的場不多這個鍵）
     return out;
   }
@@ -4568,7 +4576,7 @@
     var m = modal('lb-recap', '', null, { foot: false });
     var pane = qs('.pane', m);
     pane.setAttribute('aria-label', T('rcListDone'));
-    RC.mount(pane, { rows: rows, view: view || 'list', k: k, max: F.maxRounds || 6, T: T, title: T('rcListDone'),
+    RC.mount(pane, { rows: rows, view: view || 'list', k: k, cls: F.v9 ? 'v9' : '', max: F.maxRounds === 0 ? Infinity : F.maxRounds || 6, T: T, title: T('rcListDone'),
       onCard: function (side, row) { var d = row && row[side]; if (d && d.card) info(card(d.card.id) || d.card, { attr: d.attr, from: 'recap-' + side }); },
       onClose: function () { if (UI.modal && UI.modal.el === m) closeModal(); } });
     tlog('recap', 'open', { n: rows.length });

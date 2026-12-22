@@ -2,7 +2,7 @@
 // 跑法：LAB_BASE=http://localhost:8801 node tests/e2e-v9tut.mjs（四個尺寸；LAB_SIZES 可以換；V9T_TIERS=hall,pearl,heresy 換每個尺寸走哪一派，預設照尺寸輪：hall／pearl／heresy／hall）。
 //   這支一律帶 v9（newPage({v9:'1'})），不看 LAB_V9；最後一條另開一頁 ?v9=0 看舊牌桌照舊。
 //   老闆的字、教學課表、序章劇本一個字都不動：這裡量的是「每一步框住、指著的東西」換成新牌桌的元素，以及手牌上的詞跟老闆的話對得上。
-//   V1 序章那一場是新牌桌（.dl.v9b、api().v9b）、頂欄「第 n／6 手」
+//   V1 序章那一場是新牌桌（.dl.v9b、api().v9b）、頂欄「第 n 手」（店主 2026-12-22 取消六手）
 //   V2 講提示的那幾步（m1／k0／c0／h0／b0，劇本 target 'e-hint'）＝框 'v9-say'：洞同時蓋住他手上封套一排與他那句話的泡泡
 //   V3 點那張的那幾步：那張手牌點得到的那一點（疊著＝露出來那一條）在洞裡；第 1–5 手那張手牌屬性標＝這一手要教的那一色（第 4 手 pearl 1000 Fragments 冷門 4／硬蕊 4 → 硬蕊；第 5 手特價箱那張 → 冷門）
 //   V4 手牌上的詞跟老闆的話對得上：第 1 手「比星」（比星數）、第 2–4 手「剋他」（冷門剋經典／經典剋硬蕊／硬蕊剋冷門）、第 5 手不是「剋他」也不是「被剋」（剋不動，比星）
@@ -32,7 +32,7 @@ async function oneSize(browser, w, h, tier) {
     const ok = await prologueToDuel(page, 'tut', tier);
     await page.waitForFunction(() => window.DipLabDuel && window.DipLabDuel.api() && document.querySelector('.dl'), null, { timeout: 20000 });
     const b0 = await page.evaluate(() => { const A = window.DipLabDuel.api(), top = document.querySelector('#top .tt, .lb-top .tt'); return { v9b: !!A.v9b && document.querySelector('.dl').classList.contains('v9b'), top: top ? top.textContent : '' }; });
-    record('V1', size, ok && b0.v9b && /第\s*1\s*／\s*6\s*手/.test(b0.top), `序章 ${ok}；新牌桌 ${b0.v9b}；頂欄「${b0.top}」`);
+    record('V1', size, ok && b0.v9b && /第\s*1\s*手/.test(b0.top) && !/／/.test(b0.top), `序章 ${ok}；新牌桌 ${b0.v9b}；頂欄「${b0.top}」`);
     const steps = await page.evaluate(t => {
       const C = window.DipLabContent, S = window.DipLabTut._core.stepsFor(C, t), raw = {};
       C.tutorial.steps.forEach(s => { raw[s.id] = s; });
