@@ -66,6 +66,8 @@ function baseFile(p) {
   try { b = execFileSync('git', ['-C', REPO, 'show', BASE + ':game-lab/' + p], { maxBuffer: 512 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (_) { b = null; }
   baseCache.set(p, b); return b;
 }
+const WORDS139 = [['戰力', '對決'], ['戰利品列金邊機率', '挑唱片時金邊機率'], ['<b>重抽</b>', '<b>再翻一次</b>'], ['每趟多一次重抽', '每趟多一次'], ['看他牌組三色比例', '看他三種各帶幾張'], ['新手保底', '新手多一次'],
+  ['解鎖階梯', '每一級開什麼'], ['挖寶攤多一張蓋牌', '挖寶攤多蓋一張'], ['菁英', '達人'], ['種子格 4 格', '開局可帶 4 張'], ['抽一張盤進唱片櫃', '送一張盤進唱片櫃']];
 async function serveBase(ctx) {
   await ctx.route(u => u.origin === B_DIR.origin && u.pathname.startsWith(B_DIR.pathname), async route => {
     const p = decodeURIComponent(new URL(route.request().url()).pathname.slice(B_DIR.pathname.length)) || 'index.html';
@@ -605,6 +607,8 @@ async function runSize(browser, w, h) {
       await openTitle(page, Q()); await seedTal(page, S9);
       await openTitle(page, QB());
       const b0 = await grab();
+      // 底座的字先換成現在的（店主 2026-12-22「避免出現跟黑膠唱片無關的詞」，?v=139 改的那幾句）：其他照舊逐字比
+      for (const [x, y] of WORDS139) for (const k of ['html', 'line']) if (b0[k]) b0[k] = b0[k].split(x).join(y);
       await shot(page, size, '9a-base');
       await openTitle(page, Q());
       const n0 = await grab(), on = await C(page, () => window.DipLabEngine.talOn(window.DipLabContent));
