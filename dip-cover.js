@@ -6,6 +6,7 @@
 //   DipCover.thumb(url, px)   px＝畫面上要顯示的寬度（已乘螢幕倍率）；回傳 ≥ px 的最小一檔，
 //                             認不得的圖床（Discogs 是簽名網址、不能改）原樣回傳。
 //   DipCover.px(cssWidth)     CSS 寬度 → 要抓的像素寬（倍率最多算 2 倍，3 倍螢幕看不出差別）。
+//   DipCover.live             是不是正式站（抽到的卡要不要寫進全站目錄）。
 //   DipCover.safe(url)        只收乾淨的 https 網址，其餘一律當作沒有封面。從資料庫讀封面的地方都先過這一關。
 (function (root, make) {
   const api = make();
@@ -40,5 +41,8 @@
 
   const safe = url => (typeof url === 'string' && /^https:\/\/[^\s"'<>\\`]+$/.test(url)) ? url : '';
   const px = cssWidth => Math.round(cssWidth * Math.min(2, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1));
-  return { thumb, px, safe };
+  // 抽到的卡會寫進全站目錄（後台「卡牌校正」的清單）。只有正式站、真的客人抽的才寫：
+  // 自動測試、本機與分支預覽都不寫，免得清單被測試卡洗掉。
+  const live = typeof location !== 'undefined' && /(^|\.)dipvinyl\.tw$/.test(location.hostname) && !(typeof navigator !== 'undefined' && navigator.webdriver);
+  return { thumb, px, safe, live };
 });

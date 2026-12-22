@@ -63,6 +63,9 @@ tar -c \
   --exclude=./data/short-artist-cards.json \
   . | tar -x -C "$OUT"
 
+# 試聽索引切成 64 小片：播放器一次只查一張，不必先下載整份（整份也留著，抓不到小片時退回它）
+node scripts/build-audio-shards.mjs "$OUT"
+
 # 頻率光譜獨立網址 /tune/：拿組好的首頁複製一份（加 <base>、換標題與分享預覽），蓋掉 repo 裡的轉址頁
 node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
 # 試用版 /tune-lab/：同一招，只換引擎（dip-tune-lab.js）。它做不出來不能擋正式站部署，印出來就好
@@ -85,7 +88,7 @@ MUST="index.html records/index.html tune/index.html site.css dip-nav.css dip-nav
 data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
  manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
 seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js
-data/apple-audio-runtime-v1.json data/artist-intros/manifest.json"
+data/apple-audio-runtime-v1.json data/apple-audio-runtime/0.json data/artist-intros/manifest.json"
 for f in $MUST; do
   if [ ! -f "$OUT/$f" ]; then
     echo "✘ dist 缺少必要檔案：$f —— 排除清單寫得太寬了"

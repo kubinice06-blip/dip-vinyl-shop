@@ -14,3 +14,13 @@
 /guess         /#find   301
 /akinator      /#find   301
 /akinator/     /#find   301
+
+# 帶尾斜線的寫法：以前沒有 404.html，打錯的網址一律給首頁，所以也打得開；現在要明講
+/home/          /home          301
+/used/          /used          301
+/new/           /new           301
+/archive/       /archive       301
+/collection/    /collection    301
+/history/       /history       301
+/album-search/  /album-search  301
+/guess/         /#find         301

@@ -575,7 +575,7 @@
 </div>
 
 <script src="card-preview-status.js?v=1"></script>
-<script src="dip-player.js?v=57"></script>
+<script src="dip-player.js?v=58"></script>
 <script src="dip-cover.js?v=1"></script>
 <script src="dip-draw-anim.js?v=6"></script>
 <script src="dip-character.js?v=2"></script>
@@ -1084,7 +1084,8 @@ async function getMyCollection(){
 }
 // 卡池牌（含對手牌）沒存封面 → 先讀全站卡牌目錄、再向 Spotify 取，抓到就存回目錄（跨牌/跨局快取）
 const coverCache = {};
-function saveCoverToCatalog(id, card, url){     // 跟平常抽卡一樣，把封面存進全站卡牌目錄 card_catalog
+function saveCoverToCatalog(id, card, url){
+  if (!DipCover.live) return;     // 跟平常抽卡一樣，把封面存進全站卡牌目錄 card_catalog
   try { setDoc(doc(db,'card_catalog',id), { cardId:id, artist:card.artist||'', album:card.album||'', coverUrl:url, updatedAt:Date.now() }, { merge:true }).catch(()=>{}); } catch(e){}
 }
 function dropFromPool(album){                   // 沒封面可顯示 → 從卡池移除，往後不再抽到
