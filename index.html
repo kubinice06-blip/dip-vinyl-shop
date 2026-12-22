@@ -348,7 +348,7 @@
       // 點名字就到自己的唱片櫃；登出放在唱片櫃頁最下面，手機頂欄才放得下購物車與聲音開關
       el.innerHTML = `<a class="auth-name" href="/#collection" data-nav="collection" title="我的唱片櫃">${escapeCollectionHtml(currentUser.displayName || '會員')}</a>`;
     } else {
-      el.innerHTML = `<button class="auth-btn" id="signInBtn" type="button">註冊 / 登入</button>`;
+      el.innerHTML = `<button class="auth-btn" id="signInBtn" type="button" aria-label="註冊 / 登入"><span class="auth-long">註冊 / </span>登入</button>`;
       el.querySelector('#signInBtn').addEventListener('click', signInWithGoogle);
     }
   }
@@ -855,7 +855,7 @@
     }
     el.innerHTML = `<div class="quiz-loading"><div class="spinner"></div><div class="quiz-loading-text">載入唱片櫃…</div></div>`;
     // 四份資料同時抓（以前一份等一份）。貼文清單給卡片詳情對回 IG 連結用
-    const [cards] = await Promise.all([getMyCollection(), loadReels(), loadWelcomeHallState(), loadSpecialDraws()]);
+    const [cards] = await Promise.all([getMyCollection(), loadReels(), loadWelcomeHallState(), loadSpecialDraws(), loadShop().catch(() => {})]);
     if (currentView !== 'collection') return;
     if (!cards.length) {
       el.innerHTML = welcomeBannerHtml() + specialDrawBannerHtml() + `<div class="collect-empty">
@@ -912,11 +912,13 @@
     const label = c.rarity?.label || '？';
     const cardId = escapeCollectionHtml(c.cardId), artist = escapeCollectionHtml(c.artist), album = escapeCollectionHtml(c.album);
     const cover = coverImg(c.coverUrl, 200) || `<div class="cc-nocover">♪</div>`;
+    const shop = shopByKey.get(DipShop.keyOf(c.artist, c.album));
     return `<article class="collect-card rarity-${tier}${currentRecordId === c.cardId ? ' active' : ''}" data-card-id="${cardId}" role="button" tabindex="0" aria-label="播放 ${artist}《${album}》">
       <div class="cc-thumb">${cover}${c.count > 1 ? `<span class="cc-count">×${Number(c.count) || 0}</span>` : ''}<button class="cc-info" type="button" data-card-info="${cardId}" aria-label="查看 ${artist}《${album}》詳情">ⓘ</button></div>
       <div class="cc-rarity">${escapeCollectionHtml(label)}</div>
       <div class="cc-artist">${artist}</div>
       <div class="cc-album">${album}</div>
+      ${shop ? `<div class="cc-shop">店裡有${shop.price ? '・' + escapeCollectionHtml(DipShop.money(shop.price)) : ''}</div>` : ''}
     </article>`;
   }
 
@@ -1047,8 +1049,9 @@
     else if (collSort === 'new') rated.sort((a, b) => (b.obtainedAt || 0) - (a.obtainedAt || 0));
     else if (collSort === 'artist') rated.sort((a, b) => (a.artist || '').localeCompare(b.artist || ''));
 
+    const inShop = rated.filter(c => shopByKey.has(DipShop.keyOf(c.artist, c.album))).length;
     const chips = [{id:'all',name:'全部'},...MUSIC_MAP_GENRES.map(id=>({id,name:MUSIC_MAP_GENRE_NAMES[id]})),{id:'untagged',name:'未分類'}].map(item=>`<button class="collect-genre-chip${collGenre===item.id?' on':''}" data-coll-genre="${item.id}">${item.name}</button>`).join('');
-    const head = welcomeBannerHtml() + specialDrawBannerHtml() + `<div class="collect-header"><span class="collect-count">${rated.length} / ${_collCache.length} 款</span></div>
+    const head = welcomeBannerHtml() + specialDrawBannerHtml() + `<div class="collect-header"><span class="collect-count">${rated.length} / ${_collCache.length} 款${inShop ? `，其中 <b>${inShop} 款店裡現在有</b>` : ''}</span></div>
       <div class="collect-controls">
         <select class="collect-sort" id="collSort">
           <option value="rarity"${collSort === 'rarity' ? ' selected' : ''}>稀有度 高→低</option>
@@ -1903,6 +1906,7 @@
     placeChrome();
     document.body.style.overflow = top ? 'hidden' : '';
     document.body.classList.toggle('has-panel', !!top);
+    document.body.classList.toggle('in-cart', top?.el.id === 'cartPanel');
     for (const id of ['siteTop', 'page']) document.getElementById(id).inert = !!top;     // 面板開著時，底下的東西鍵盤也走不到
     panels.forEach(p => { p.el.inert = p !== top; });
     applyTawkVisibility();
@@ -2164,7 +2168,10 @@
     const reset = () => { btn.disabled = false; btn.textContent = '送出訂單'; };
     // 送出前再問一次庫存：這幾分鐘內可能剛被買走
     try {
-      const now = await Promise.all(cart.map(p => getDoc(doc(db, 'items', p.id))));
+      const now = await Promise.race([
+        Promise.all(cart.map(p => getDoc(doc(db, 'items', p.id)))),
+        new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 4000)),     // 網路卡住時不要讓客人一直等
+      ]);
       const gone = cart.filter((p, i) => !now[i].exists() || now[i].data().status !== '庫存' || now[i].data().published === false);
       if (gone.length) {
         cart = cart.filter(p => !gone.includes(p));
