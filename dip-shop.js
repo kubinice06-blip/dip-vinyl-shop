@@ -53,7 +53,7 @@
   const listOf = v => (Array.isArray(v) ? v : (v ? [v] : []));
   const cleanGenres = v => [...new Set(listOf(v).map(g => GENRE_ALIAS[g] || g).filter(Boolean))];
 
-  // 售價只認店家定的台幣價。basePrice 是進貨價（可能是日圓、美金），以前沒定價時會拿它頂替還標成 NT$
+  // 售價只認店家定的台幣價；沒定價就顯示「洽詢」，不拿別的欄位頂替
   const priceOf = item => { const n = Number(item && item.customPrice); return n > 0 ? n : null; };
   const dateOf = v => (v ? String(v).slice(0, 10) : '');
 
