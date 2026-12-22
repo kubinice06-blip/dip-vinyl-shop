@@ -1,4 +1,8 @@
-/* 調頻 —— 三顆輪子各轉一軸（能量／質地／色溫），轉過去的唱片一張張閃過，停下來鎖定一張。
+/* 頻率光譜 試用版（2026-12-22 店主：「現在不夠有趣　另外用副本製作一個試用版　讓這個選歌遊戲更好玩更多樂趣」）
+ * 正式版 dip-tune.js 的副本，多了「修歌」玩法（撥桿最上面 FIX，一進來就是它）；SCAN／RADIO 跟正式版一樣。
+ * 只給 /tune-lab/ 用（scripts/build-tune-lab-page.mjs 產生）。以下是正式版原本的說明：
+ *
+ * 調頻 —— 三顆輪子各轉一軸（能量／質地／色溫），轉過去的唱片一張張閃過，停下來鎖定一張。
  *
  * 資料：data/mood/card-moods.json（scripts/build-card-moods.mjs 產生，每張 [x, y, z, 把握] 加 id 雜湊 _h）；
  * 卡池物件用 id 的 FNV-1a 雜湊對上座標，不靠 seed 順序，舊快取的 seed 或還沒評分的新卡只是被跳過。面板外殼是店主的像素稿
@@ -36,6 +40,111 @@
   const idOf = (a, b) => (cfg.cardIdOf ? cfg.cardIdOf(a, b) : ((a || '') + '|' + (b || '')).toLowerCase().replace(/\//g, '-').trim());
 
   function configure(next) { cfg = Object.assign(cfg, next); }
+
+  // ══ 試用版：壞掉的歌（2026-12-22）══════════════════════════════════════
+  // 試聽照舊交給 DipPlayer 播，這裡只在「喇叭」前面插一段效果鏈：把 AudioContext 的 destination 換成效果鏈的入口，
+  // 再記住正在播的那個音源（調轉速用）。播放器一行都沒改——iPhone 解鎖、淡入淡出、被串流搶走就停、切背景就關，全部照原本的。
+  // 沒在修歌（自由掃描、電台、結果頁）時走直通，跟正式版一樣。
+  //   能量 x：太靜＝沒電，轉得慢又低；太躁＝轉太快，變花栗鼠
+  //   質地 y：太輕＝只剩高音；太重＝悶住
+  //   溫度 z：太冷＝沙沙聲蓋上來、音樂縮小；太暖＝燒過頭，破音
+  const NativeAC = global.AudioContext || global.webkitAudioContext;
+  const RIG = { ctx: null, n: null, src: null, alt: null, rms: .16, e: { x: 0, y: 0, z: 0 }, wet: false, rev: false, flip: 0, pos: 0, hold: 0, die: 0 };
+  const RIG_N = new WeakMap(), RIG_OUT = new WeakMap();   // context → 效果鏈零件／真正的喇叭
+  let rigCurve = null, rigNoise = null;
+  const NativeSrc = a => NativeAC.prototype.createBufferSource.call(a);
+  function rigBuild(a, out) {
+    const G = v => { const g = a.createGain(); g.gain.value = v; return g; }, BQ = (t, f, q) => { const n = a.createBiquadFilter(); n.type = t; n.frequency.value = f; n.Q.value = q; return n; };
+    if (!rigCurve) { const n = 1025; rigCurve = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; rigCurve[i] = Math.max(-.7, Math.min(.7, Math.tanh(7 * x) * .8)); } }
+    const n = { inp: G(1), dry: G(1), wet: G(0), l1: BQ('lowpass', 20000, .6), l2: BQ('lowpass', 20000, .8), h1: BQ('highpass', 10, .6), h2: BQ('highpass', 10, .7), tone: G(1), clean: G(1), pre: G(1), sh: a.createWaveShaper(), dirt: G(0), mus: G(1), ng: G(0), nb: BQ('bandpass', 2400, .4), lim: a.createDynamicsCompressor(), noise: null };
+    try { n.tone.channelCount = 1; n.tone.channelCountMode = 'explicit'; } catch (_) {}   // 壞的時候擠成單聲道，修好那一下才張開成立體聲
+    n.sh.curve = rigCurve; n.lim.threshold.value = -9; n.lim.knee.value = 4; n.lim.ratio.value = 16; n.lim.attack.value = .003; n.lim.release.value = .12;
+    n.inp.connect(n.dry).connect(out);
+    n.inp.connect(n.l1).connect(n.l2).connect(n.h1).connect(n.h2).connect(n.tone); n.tone.connect(n.clean).connect(n.mus); n.tone.connect(n.pre).connect(n.sh).connect(n.dirt).connect(n.mus);
+    n.mus.connect(n.wet); n.nb.connect(n.ng).connect(n.wet); n.wet.connect(n.lim).connect(out);
+    return n;
+  }
+  // 誤差（−1～+1）→ 每個零件的目標值。響度以這首歌自己的音量為準（rms）：安靜的歌破音時不會突然爆大聲，悶住、變薄時也不會整個不見
+  function rigParams(e, rms) {
+    const cold = Math.max(0, -e.z), hot = Math.max(0, e.z), lt = Math.max(0, -e.y), hv = Math.max(0, e.y), any = Math.max(cold, hot, lt, hv, Math.abs(e.x));
+    const L = 20 * Math.log10(Math.max(.004, rms * .5)), dB = v => Math.pow(10, v / 20);
+    return {
+      rate: Math.pow(2, e.x >= 0 ? e.x * .72 : e.x * .82),
+      lp: hv ? 15000 * Math.pow(520 / 15000, Math.pow(hv, .62)) : 20000, lq: .6 + hv * .5,
+      hp: lt ? 70 * Math.pow(1500 / 70, Math.pow(lt, .62)) : 10, tone: 1 + hv * .2 + lt * lt * 2.2,
+      clean: 1 - Math.min(1, hot * 1.5), pre: hot ? (.09 / Math.max(.012, rms * .5)) * (1 + 3 * hot) : 1, dirt: hot ? Math.min(1, hot * 2.2) * dB(Math.max(-27, Math.min(-15, L + 3)) + 2) : 0,
+      mus: dB(-20 * Math.pow(cold, .8)), noise: any < .01 ? 0 : .012 + .035 * any * any + .4 * Math.pow(cold, .85),
+    };
+  }
+  const RIG_WET = .5;   // 壞掉時整體壓低：限幅器自己會補 5 dB 左右，不壓的話壞的比好的還大聲，修好那一下就不爆了
+  function rigApply(tc) {
+    const n = RIG.n, a = RIG.ctx; if (!n || !a || a.state === 'closed') return;
+    const t = a.currentTime, p = rigParams(RIG.e, RIG.rms), to = (k, v, c) => { try { k.cancelScheduledValues(t); k.setTargetAtTime(v, t, c || tc || .035); } catch (_) {} };
+    to(n.l1.frequency, p.lp); to(n.l2.frequency, p.lp); to(n.l2.Q, p.lq); to(n.h1.frequency, p.hp); to(n.h2.frequency, p.hp); to(n.tone.gain, p.tone); to(n.clean.gain, p.clean); to(n.pre.gain, p.pre); to(n.dirt.gain, p.dirt); to(n.mus.gain, p.mus); to(n.ng.gain, p.noise);
+    if (performance.now() >= RIG.hold) { to(n.wet.gain, RIG.wet ? RIG_WET : 0); to(n.dry.gain, RIG.wet ? 0 : 1); }
+    rigRate(RIG.wet ? p.rate : 1, tc);
+    // 沙沙聲的音源只在修歌時才開著，平常不留一個空轉的音源在 context 裡
+    if (RIG.wet && !n.noise) { if (!rigNoise || rigNoise.sampleRate !== a.sampleRate) rigNoise = pinkBuffer(a); const s = NativeSrc(a); s.buffer = rigNoise; s.loop = true; s.connect(n.nb); s.start(); n.noise = s; }
+    else if (!RIG.wet && n.noise) { try { n.noise.stop(t + .4); } catch (_) {} n.noise = null; }
+  }
+  function rigRate(v, tc) { const a = RIG.ctx; if (!a) return; const t = a.currentTime; for (const s of [RIG.src, RIG.alt]) if (s) { try { s.playbackRate.cancelScheduledValues(t); s.playbackRate.setTargetAtTime(v, t, tc || .05); } catch (_) {} } }
+  // 修歌開關與誤差；tc＝多快到位（秒）
+  function rigSet(wet, e, tc) { RIG.wet = !!wet; if (e) RIG.e = { x: e.x, y: e.y, z: e.z }; rigApply(tc); }
+  // 開獎：先把聲音掐斷 gap 毫秒（最後一條滾筒正在煞車），再整個打開
+  function rigDrop(gap) {
+    const n = RIG.n, a = RIG.ctx; RIG.wet = false; RIG.e = { x: 0, y: 0, z: 0 }; if (!n || !a || a.state === 'closed') return;
+    const t = a.currentTime, g = gap / 1000; RIG.hold = performance.now() + gap + 40;
+    for (const [k, v] of [[n.wet.gain, 0], [n.dry.gain, 1]]) { try { const now = k.value; k.cancelScheduledValues(t); k.setValueAtTime(now, t); k.linearRampToValueAtTime(0, t + .014); k.setValueAtTime(0, t + g); if (v) k.linearRampToValueAtTime(v, t + g + .012); } catch (_) {} }
+    setTimeout(() => { if (!RIG.wet) { rigApply(.01); } }, gap + 60); rigRate(1, g > .2 ? .05 : .09);
+    if (RIG.rev) rigForward(g);
+  }
+  // 滑走：轉速在 sec 秒內掉到 to 倍（斷電）或飆上去（被甩開），聲音跟著收掉；做完呼叫 then，再把閘門打開等下一台
+  function rigDie(sec, to, then) {
+    const my = ++RIG.die; setTimeout(() => { if (my !== RIG.die) return; RIG.hold = 0; then?.(); rigSet(false, { x: 0, y: 0, z: 0 }, .01); }, sec * 1000 + 40);
+    const n = RIG.n, a = RIG.ctx; if (!n || !a || a.state === 'closed') return; const t = a.currentTime; RIG.hold = performance.now() + sec * 1000 + 200;
+    for (const s of [RIG.src, RIG.alt]) if (s) { try { const r = s.playbackRate, v = r.value; r.cancelScheduledValues(t); r.setValueAtTime(v, t); r.exponentialRampToValueAtTime(to, t + sec); } catch (_) {} }
+    for (const k of [n.wet.gain, n.dry.gain]) { try { const v = k.value; k.cancelScheduledValues(t); k.setValueAtTime(v, t); k.linearRampToValueAtTime(v * .8, t + sec * .6); k.linearRampToValueAtTime(0, t + sec); } catch (_) {} }
+  }
+  const rigWake = () => { RIG.die++; RIG.hold = 0; };   // 新的一台要出聲：上一台還沒滑完的就不管了
+  function pinkBuffer(a) {
+    const buf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = buf.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b0 = .99765 * b0 + w * .099046; b1 = .963 * b1 + w * .2965164; b2 = .57 * b2 + w * 1.0526913; d[i] = (b0 + b1 + b2 + w * .1848) * .12; }
+    const f = Math.floor(a.sampleRate * .05); for (let i = 0; i < f; i++) { const k = i / f; d[i] *= k; d[d.length - 1 - i] *= k; }
+    return buf;
+  }
+  function bufferRms(b) { try { const d = b.getChannelData(0); let e = 0, n = 0; for (let i = 0; i < d.length; i += 97) { e += d[i] * d[i]; n++; } return Math.sqrt(e / Math.max(1, n)) || .1; } catch (_) { return .16; } }
+  // 倒著播的那一台：另外放一份反過來的音源，修好那一下換回正的（從鏡射的位置接著唱）
+  function reversed(a, b) { const r = a.createBuffer(b.numberOfChannels, b.length, b.sampleRate); for (let c = 0; c < b.numberOfChannels; c++) { const s = b.getChannelData(c), d = r.getChannelData(c); for (let i = 0, j = s.length - 1; j >= 0; i++, j--) d[i] = s[j]; } return r; }
+  function rigForward(delay) {
+    const a = RIG.ctx, s = RIG.src, m = s && s.rig; RIG.rev = false; if (!a || !m || !RIG.alt) return;
+    const t = a.currentTime + delay, D = s.buffer.duration; m.g.gain.setValueAtTime(0, a.currentTime); try { RIG.alt.stop(t); } catch (_) {} RIG.alt = null;
+    const f = NativeSrc(a); f.buffer = s.buffer; f.loop = true; f.connect(m.dest); f.start(t, Math.max(0, D - (RIG.pos % D))); m.extra.push(f); RIG.alt = f;
+  }
+  function rigAttach(a) {
+    const out = a.destination, n = rigBuild(a, out);
+    RIG_OUT.set(a, out); RIG_N.set(a, n);
+    Object.defineProperty(a, 'destination', { configurable: true, get: () => n.inp });
+    // 記住正在播的試聽（超過 3 秒的才算，解鎖用的無聲片段不算）；放慢時 30 秒播不完、放快時會提早播完，所以讓它繞回開頭，停由播放器的計時管
+    a.createBufferSource = () => {
+      const s = NativeSrc(a), go = s.start.bind(s), con = s.connect.bind(s), halt = s.stop.bind(s), m = s.rig = { g: a.createGain(), dest: null, extra: [] };
+      s.connect = (d, ...r) => { if (d && d.connect && !m.dest) { m.dest = d; con(m.g); m.g.connect(d); return d; } return con(d, ...r); };
+      s.start = (...x) => {
+        if (s.buffer && s.buffer.duration > 3) {
+          RIG.ctx = a; RIG.n = n; RIG.src = s; RIG.alt = null; RIG.pos = 0; RIG.rms = bufferRms(s.buffer);
+          if (RIG.wet) { s.loop = true; try { s.playbackRate.value = rigParams(RIG.e, RIG.rms).rate; } catch (_) {}
+            if (RIG.rev && m.dest) { try { const r = NativeSrc(a); r.buffer = reversed(a, s.buffer); r.loop = true; r.playbackRate.value = s.playbackRate.value; m.g.gain.value = 0; r.connect(m.dest); r.start(); m.extra.push(r); RIG.alt = r; } catch (_) { m.g.gain.value = 1; } } }
+          rigApply(.01);
+        }
+        return go(...x); };
+      s.stop = (...x) => { for (const r of m.extra) { try { r.stop(...x); } catch (_) {} } if (RIG.src === s) { RIG.src = null; RIG.alt = null; } return halt(...x); };
+      return s; };
+    if (!RIG.ctx || RIG.ctx.state === 'closed') { RIG.ctx = a; RIG.n = n; RIG.src = null; } rigApply(.01);
+  }
+  if (NativeAC) {
+    const Wrapped = function (o) { const a = arguments.length ? new NativeAC(o) : new NativeAC(); try { rigAttach(a); } catch (e) { console.warn('[tune-lab] 效果鏈接不上，照原聲播', e); } return a; };
+    Wrapped.prototype = NativeAC.prototype;
+    if (global.AudioContext) global.AudioContext = Wrapped; if (global.webkitAudioContext) global.webkitAudioContext = Wrapped;
+  }
 
   // ── 狀態 ──────────────────────────────────────────────────────────
   const state = { p: { x: 25, y: 50, z: 50 }, spin: { x: 0, y: 0, z: 0 }, radio: false, seen: [], audioOn: true, holo: true, built: false, visible: false };
@@ -316,6 +425,74 @@
 .tune-sg[aria-selected="true"],.tune-sg:hover{background:rgba(255,211,77,.12)}
 .tune-sg[aria-selected="true"] .b{color:#ffd34d;text-shadow:0 0 5px rgba(255,211,77,.5)}
 .tune-sugg .none{padding:10px;font-size:11px;color:#8d9478}
+/* ══ 試用版：修歌（2026-12-22）══ */
+.tune-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tune-swlab.mid{left:73.3%;top:25.38%}
+.tune-app.fix .tune-search-in::placeholder{color:#ffd34d;text-shadow:0 0 6px rgba(255,211,77,.55)}
+.tune-app.fix #tuneHoloBtn,.tune-app.fix .tune-now{display:none}
+/* 面板上的字與按鍵：不加光暈，只用硬切的明暗 */
+.tune-console .tune-reel .ss>span,.tune-console .tune-reel .ss>span:nth-last-child(2){opacity:.6;color:#8d9478}
+.tune-console .tune-reel.hit .ss>span.h{opacity:1;color:#ffd34d}
+.tune-reel .ss{will-change:transform}
+.tune-key.cue,.tune-app.fix .tune-all.cue{animation:tuneCue .84s steps(1) infinite}
+.tune-rand.cue{animation-delay:.42s}
+@keyframes tuneCue{0%,49%{filter:none}50%,100%{filter:brightness(1.3)}}
+.tune-console.jack .tune-fled{animation:tuneJack .24s steps(1) 8}
+.tune-console.jack .tune-fled[data-k="sub"]{animation-delay:.08s}.tune-console.jack .tune-fled[data-k="grade"]{animation-delay:.16s}
+@keyframes tuneJack{0%,49%{background-image:url(${BASE}tune/led-on.png?v=${AV})}50%,100%{background-image:url(${BASE}tune/led-off.png?v=${AV})}}
+/* 輪子旁邊那盞燈（箭頭＋刻度正中那格）：沒修好是熄的，修好一顆亮一顆。貼片是面板原圖同一塊去掉亮光（scripts/tune-panel-v2/lab-lamps.py），只有變掉的像素不透明 */
+.tune-wlamp{display:none;top:76.433%;width:9.736%;height:7.360%;background-image:url(${BASE}tune/lab-lamps.png?v=${AV});background-size:300% 100%;image-rendering:pixelated;pointer-events:none}
+.tune-app.fix .tune-wlamp{display:block}.tune-app.fix .tune-wlamp.on{display:none}
+/* 撥輪子選方向時，把要去的那一頭（躁／靜、重／輕、暖／冷）框起來閃；扳到底閃得快、底也亮起來 */
+.tune-end{display:none;width:6.4%;height:7.1%;border:.6cqw solid #ffb54d;pointer-events:none;animation:tuneBlink .36s steps(2) infinite}
+.tune-app.fix .tune-end.hi,.tune-app.fix .tune-end.lo{display:block}.tune-end.hi{top:67.75%}.tune-end.lo{top:85.2%}.tune-end.far{animation-duration:.14s;background:rgba(255,181,77,.32)}
+.tune-end[data-axis="x"]{left:9.1%}.tune-end[data-axis="y"]{left:37.6%}.tune-end[data-axis="z"]{left:66.1%}
+.tune-end.lo[data-axis="x"]{border-color:#9ad0d0}.tune-end.lo.far[data-axis="x"]{background:rgba(154,208,208,.32)}
+.tune-end[data-axis="y"]{border-color:#9be08a}.tune-end.far[data-axis="y"]{background:rgba(155,224,138,.3)}.tune-end[data-axis="z"]{border-color:#ff7a7a}.tune-end.far[data-axis="z"]{background:rgba(255,122,122,.3)}
+.tune-wlamp[data-axis="x"]{left:25.591%;background-position:0 0}.tune-wlamp[data-axis="y"]{left:53.964%;background-position:50% 0}.tune-wlamp[data-axis="z"]{left:82.754%;background-position:100% 0}
+/* 大牌出來前那一下：整台機器熄燈 */
+.tune-app.hush::after{content:"";position:absolute;inset:0;z-index:50;background:#000;opacity:.74;pointer-events:none}
+/* 右邊那一欄：三支真空管、五格袋子 */
+.tune-bag{position:absolute;z-index:5;right:8px;top:8px;display:none;flex-direction:column;align-items:flex-end;gap:4px;transition:opacity .2s}
+.tune-app.fix .tune-bag{display:flex}.tune-bag.hide{opacity:0;pointer-events:none}
+.tune-tubes{display:flex;gap:4px;height:24px;margin-bottom:1px}
+.tune-tubes svg{display:block;width:14px;height:22px}
+.tune-tubes .g{fill:#a9b08f}.tune-tubes .f{fill:#ff8a2b}.tune-tubes .p{fill:#ffe08a}.tune-tubes .b{fill:#7a5f3c}.tune-tubes .s{fill:#c9b98c}
+.tune-tubes .off .g{fill:#4a4f44}.tune-tubes .off .f{fill:#1d1f1a}.tune-tubes .off .p{fill:#2c2e27}.tune-tubes .off .b{fill:#3a3228}.tune-tubes .off .s{fill:#4a4438}
+.tune-tubes .pop{animation:tunePop .5s steps(1)}
+@keyframes tunePop{0%,30%,60%{filter:brightness(3)}15%,45%,75%{filter:none}}
+.tune-bagc{position:relative;display:block;width:34px;width:min(34px,calc((100cqh - 66px) / 5));aspect-ratio:1;padding:0;border:1px solid rgba(233,226,200,.3);background:rgba(10,12,9,.6);cursor:pointer}
+.tune-bagc::before{content:"";position:absolute;inset:0;margin:auto;width:4px;height:4px;background:rgba(233,226,200,.22)}
+.tune-bagc img,.tune-bagc canvas{position:relative;display:block;width:100%;height:100%;object-fit:cover}
+.tune-bagc[disabled]{cursor:default}
+.tune-bagc.cue{border-color:#ffd34d;animation:tuneCue .5s steps(1) infinite}
+.tune-bagc.in{border-color:#fff}
+.tune-bagc:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
+.tune-fly{position:fixed;z-index:60;object-fit:cover;transform-origin:0 0;transition:transform .42s cubic-bezier(.45,-.15,.7,1);pointer-events:none}
+/* 板子：壞封面、剩多少歌、收工拼貼 */
+.tune-bk{display:block;width:100%;height:100%;image-rendering:pixelated}
+.tune-app.fix .tune-holo-cv img{animation:none;opacity:1}
+.tune-app.fix .tune-holo-cv>img{position:absolute;inset:0}
+.tune-app.fix .tune-holo-cv::after{animation:none;background:none}
+.tune-app.fix .tune-holo-cv{cursor:pointer}
+.tune-bar{display:none;gap:1px;width:100%;height:4px;margin-top:4px}
+.tune-app.fix .tune-bar{display:flex}
+.tune-bar i{flex:1;background:rgba(255,255,255,.1)}.tune-bar i.o{background:#ffd34d}.tune-bar i.r{background:#ff4d3d;animation:tuneBlink .4s steps(2) infinite}
+.tune-app.fix .tune-holo-t{margin-top:4px}
+.tune-app.fix .tune-search-in::placeholder{font-size:min(16px,4.15cqw)}   /* 11 個字在小手機也放得下；輸入的字維持 16px（再小 iPhone 會自己放大畫面） */
+.tune-holo.gone .tune-holo-cv{filter:grayscale(1) brightness(.55)}
+.tune-holo.sum .tune-bar{visibility:hidden}
+.tune-mos{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;width:100%;height:100%;background:#05060a}
+.tune-mos i{position:relative;display:grid;place-items:center;overflow:hidden;background:#14161a;font-style:normal;font-family:var(--pix);font-size:9px;color:#8d9478}
+.tune-mos i:first-child{grid-area:1/1/3/3}
+.tune-mos i img,.tune-mos i canvas{width:100%;height:100%;object-fit:cover;display:block}
+.tune-mos i.d img,.tune-mos i.d canvas{filter:grayscale(1) brightness(.34)}
+.tune-holo.fall .tune-mos i{transition:transform .3s steps(5),opacity .3s steps(5)}.tune-holo.fall .tune-mos i.d{transform:translateY(130%) rotate(14deg);opacity:0}
+.tune-holo.fall .tune-mos i:not(.d):not(.on):not(.s):not(.x){animation:tuneShake .28s steps(1) infinite}.tune-mos i:nth-child(2n){animation-delay:.09s!important}.tune-mos i:nth-child(3n){animation-delay:.17s!important}
+@keyframes tuneShake{0%{translate:0 0}25%{translate:1px 1px}50%{translate:-1px 0}75%{translate:0 -1px}}
+.tune-mos i.on::after{content:"";position:absolute;inset:0;border:2px solid #ffd34d}
+.tune-mos i.s{align-content:center;line-height:1.1;color:#ffd34d}.tune-mos i.s b{display:block;font-weight:400;font-size:20px;line-height:1}
+@media (prefers-reduced-motion:reduce){.tune-holo.fall .tune-mos i{animation:none!important;transition:none}.tune-app.fix .tune-all.cue,.tune-key.cue,.tune-bagc.cue,.tune-console.jack .tune-fled,.tune-bar i.r{animation:none}.tune-key.cue{filter:brightness(1.2)}.tune-fly{transition:none}}
 /* iOS 內建瀏覽器防誤關（見 inappLock）：主機畫面上方墊一段，頁面捲到這段下面就不在頂端 */
 html.tune-inapp-lock body{padding-top:120px}
 /* 頻率選歌開著時，頁面底色跟面板同色（不再露出白邊） */
@@ -339,24 +516,26 @@ html.tune-inapp-lock body{padding-top:120px}
     </div>
     <button class="tune-now" id="tuneNow" type="button" hidden></button>
     <div class="tune-holo" id="tuneHolo" aria-hidden="true"><div class="fl"><div class="pw">
-      <div class="tune-holo-scr"><svg class="tune-holo-rib" aria-hidden="true"><defs><path id="tuneRibPath"/></defs><use class="band" href="#tuneRibPath"/><use class="tick" href="#tuneRibPath"/><use class="mask" href="#tuneRibPath"/><use class="core" href="#tuneRibPath"/><g class="glyphs"></g></svg><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i><div class="tune-holo-hd"><span class="c"><i></i><em></em></span><span class="np" id="tuneHoloNp"></span></div><div class="tune-holo-cv"></div><div class="tune-holo-t"><b></b><span></span></div><div class="tune-holo-ft"><span class="xyz"></span><span class="bars"></span></div></div>
+      <div class="tune-holo-scr"><svg class="tune-holo-rib" aria-hidden="true"><defs><path id="tuneRibPath"/></defs><use class="band" href="#tuneRibPath"/><use class="tick" href="#tuneRibPath"/><use class="mask" href="#tuneRibPath"/><use class="core" href="#tuneRibPath"/><g class="glyphs"></g></svg><i class="cn"></i><i class="cn"></i><i class="cn"></i><i class="cn"></i><div class="tune-holo-hd"><span class="c"><i></i><em></em></span><span class="np" id="tuneHoloNp"></span></div><div class="tune-holo-cv"></div><div class="tune-bar" aria-hidden="true">${'<i></i>'.repeat(15)}</div><div class="tune-holo-t"><b></b><span></span></div><div class="tune-holo-ft"><span class="xyz"></span><span class="bars"></span></div></div>
       </div></div></div>
     <canvas class="tune-holo-fx" id="tuneHoloFx" aria-hidden="true"></canvas>
     <div class="tune-hint" id="tuneHint">拖曳旋轉　滾輪縮放</div>
+    <div class="tune-bag" id="tuneBag"><div class="tune-tubes" aria-hidden="true"></div>${'<button class="tune-bagc" type="button" disabled></button>'.repeat(5)}</div>
+    <span class="tune-sr" id="tuneSay" role="status"></span>
     <div class="tune-sugg" id="tuneSugg" role="listbox" aria-label="搜尋結果" hidden></div>
     <div class="tune-msg" id="tuneMsg">載入中…</div>
   </div>
   <div class="tune-panel"><div class="tune-console" id="tuneConsole">
-    <span class="abs tune-search-plate">搜尋<small>/ SEARCH</small></span>
+    <span class="abs tune-search-plate" id="tunePlate">搜尋<small>/ SEARCH</small></span>
     <input class="abs tune-search-in" id="tuneSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="藝人或專輯" aria-label="搜尋專輯" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tuneSugg">
     <button class="abs tune-search-go" id="tuneSearchGo" type="button" aria-label="搜尋"></button>
     <div class="tune-drum" id="tuneDx" style="--w:${AX.x}"><div class="strip"><span>靜</span><span>躁</span></div></div>
     <div class="tune-drum" id="tuneDy" style="--w:${AX.y}"><div class="strip"><span>輕</span><span>重</span></div></div>
     <div class="tune-drum" id="tuneDz"><div class="strip"><span style="color:${AX.cold}">冷</span><span style="color:${AX.z}">暖</span></div></div>
     <div class="tune-drum wide" id="tuneDcell"><div class="strip" id="tuneCellStrip"></div></div>
-    <span class="abs tune-swlab top on" id="tuneSwTop">SCAN</span><span class="abs tune-swlab bot" id="tuneSwBot">RADIO</span>
+    <span class="abs tune-swlab top on" id="tuneSwTop">FIX</span><span class="abs tune-swlab mid" id="tuneSwMid">SCAN</span><span class="abs tune-swlab bot" id="tuneSwBot">RADIO</span>
     <i class="abs tune-lever" id="tuneLever" data-pos="up"></i>
-    <button class="abs tune-sw" id="tuneMode" type="button" aria-label="SCAN 手動轉台／RADIO 電台：試聽播完自動換下一張" aria-pressed="false"></button>
+    <button class="abs tune-sw" id="tuneMode" type="button" aria-label="FIX 修歌／SCAN 自己轉／RADIO 電台"></button>
     <i class="abs tune-led top on" id="tuneLedTop"></i><i class="abs tune-led bot" id="tuneLedBot"></i>
     <button class="abs tune-key tune-draw" id="tuneDraw" type="button" aria-label="就這張" title="就這張" disabled></button>
     <button class="abs tune-key tune-rand" id="tuneRand" type="button" aria-label="隨機選一張" title="隨機選一張（只抽符合篩選的卡）"></button>
@@ -369,6 +548,8 @@ html.tune-inapp-lock body{padding-top:120px}
     <div class="abs tune-flt" data-k="grade" role="spinbutton" tabindex="0" aria-label="等級篩選"><div class="fdrum"><div class="strip"></div></div></div>
     <div class="abs tune-lcd" id="tuneLcd" role="status" aria-label="符合張數">${'<div class="tune-odo"><div class="strip"></div></div>'.repeat(5)}</div>
     <button class="abs tune-key tune-all" id="tuneAll" type="button" aria-label="篩選全部重設">全部<small>RESET</small></button>
+    <i class="abs tune-wlamp" data-axis="x"></i><i class="abs tune-wlamp" data-axis="y"></i><i class="abs tune-wlamp" data-axis="z"></i>
+    <i class="abs tune-end" data-axis="x"></i><i class="abs tune-end" data-axis="y"></i><i class="abs tune-end" data-axis="z"></i>
     <div class="abs tune-wheel" data-axis="x"><canvas></canvas></div>
     <div class="abs tune-wheel" data-axis="y"><canvas></canvas></div>
     <div class="abs tune-wheel" data-axis="z"><canvas></canvas></div>
@@ -400,8 +581,8 @@ html.tune-inapp-lock body{padding-top:120px}
     for (let i = 0; i < NG; i++) { const c = CARDS[i]; tmp.set(CELL_COLOR[c.cell]); base[i * 3] = tmp.r; base[i * 3 + 1] = tmp.g; base[i * 3 + 2] = tmp.b; const [x, y, z] = S(c); pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
     geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     sizeAttr = new Float32Array(NG); geo.setAttribute('psize', new THREE.BufferAttribute(sizeAttr, 1));
-    pmat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uScale: { value: 1 } },
-      vertexShader: 'attribute float psize;attribute vec3 color;varying vec3 vC;uniform float uScale;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=psize*uScale*(1.0/-mv.z);gl_Position=projectionMatrix*mv;}',
+    pmat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uScale: { value: 1 }, uWave: { value: -1 }, uOrg: { value: new THREE.Vector3() }, uWC: { value: new THREE.Color() }, uDir: { value: new THREE.Vector3() } },
+      vertexShader: 'attribute float psize;attribute vec3 color;varying vec3 vC;uniform float uScale;uniform float uWave;uniform vec3 uOrg;uniform vec3 uWC;uniform vec3 uDir;void main(){float w=uWave<0.0?0.0:(1.0-smoothstep(0.0,0.17,abs(distance(position,uOrg)-uWave)))*max(0.0,1.0-uWave/2.6);if(dot(uDir,uDir)>0.5)w*=smoothstep(0.45,0.85,dot(normalize(position-uOrg+vec3(0.0001)),uDir));vC=color+uWC*w*0.9;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=psize*(1.0+w*1.4)*uScale*(1.0/-mv.z);gl_Position=projectionMatrix*mv;}',
       fragmentShader: 'varying vec3 vC;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);if(r>.5)discard;float a=smoothstep(.5,.15,r);gl_FragColor=vec4(vC,a);}' });
     scene.add(new THREE.Points(geo, pmat));
     scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2, 2, 2)), new THREE.LineBasicMaterial({ color: 0x8a7a55, transparent: true, opacity: .22 })));
@@ -438,8 +619,8 @@ html.tune-inapp-lock body{padding-top:120px}
   const S3 = c => { if (!c.g) c.g = [toG('x', c.x) + jit(c, 'x'), toG('y', c.y) + jit(c, 'y'), toG('z', c.z) + jit(c, 'z')].map(v => Math.max(-1.04, Math.min(1.04, v))); return c.g; };
   // 一般星星 0.45 亮；篩選掉的壓到 0.06、縮小，只留一層微光看得出整體分布
   // 只看我的唱片櫃：自己的星拉亮一點（0.45 → 0.7，規劃書「收得越多，你的星空越亮」）
-  function dimStar(i) { const out = !passes(i), k = out ? 0.06 : (mineOn() ? 0.7 : 0.45) * (CARDS[i].conf === 0 ? 0.7 : 1);
-    col[i * 3] = base[i * 3] * k; col[i * 3 + 1] = base[i * 3 + 1] * k; col[i * 3 + 2] = base[i * 3 + 2] * k; sizeAttr[i] = out ? 2.2 : 3.2; }
+  function dimStar(i) { const out = !passes(i), mended = SAVED.has(CARDS[i].h), k = out ? 0.06 : mended ? 1 : (mineOn() ? 0.7 : 0.45) * (CARDS[i].conf === 0 ? 0.7 : 1);
+    col[i * 3] = base[i * 3] * k; col[i * 3 + 1] = base[i * 3 + 1] * k; col[i * 3 + 2] = base[i * 3 + 2] * k; sizeAttr[i] = out ? 2.2 : mended ? 6 : 3.2; }
   function recolor() { if (!THREE_OK) return; for (let i = 0; i < CARDS.length; i++) if (i !== litIdx) dimStar(i); geo.attributes.color.needsUpdate = true; geo.attributes.psize.needsUpdate = true; }
   function light(c) {
     if (!THREE_OK) return;
@@ -510,7 +691,7 @@ html.tune-inapp-lock body{padding-top:120px}
     // 懸浮封面模式（2026-10-26 店主）：按下去的正是浮著的那張，就不從星星飛線框，改成那片全像板直接放大、
     // 黑底漸入成一螢幕的專輯畫面，之後一樣飛到真卡的位置（land）
     const hz = (!RM && holoCard && el.holo?.classList.contains('on') && holoCard.card.artist === artist && holoCard.card.album === album) ? (() => {
-      const img = el.holo.querySelector('.tune-holo-cv img'), cv = el.holo.querySelector('.tune-holo-cv'), scr = el.holo.querySelector('.tune-holo-scr');
+      const tile = el.holo.querySelector('.tune-mos i.on'), img = (tile || el.holo.querySelector('.tune-holo-cv')).querySelector('img'), cv = tile || el.holo.querySelector('.tune-holo-cv'), scr = el.holo.querySelector('.tune-holo-scr');
       return { src: img?.complete && img.naturalWidth ? img.src : '', cv: cv.getBoundingClientRect(), scr: scr.getBoundingClientRect(), b: el.holo.querySelector('.tune-holo-t b').getBoundingClientRect(), a: el.holo.querySelector('.tune-holo-t span').getBoundingClientRect() };
     })() : null;
     let zoomDone = null;
@@ -644,10 +825,10 @@ html.tune-inapp-lock body{padding-top:120px}
   function updateScene() {
     const p = state.p, t = target(); readout(t);
     if (THREE_OK) { PX.position.x = toG('x', rawOf('x', p.x)); PY.position.y = toG('y', rawOf('y', p.y)); PZ.position.z = toG('z', rawOf('z', p.z)); }   // 定位線跟著原始分數走（掃過密集的中段會走得比較慢）
-    if (!previewCard) { const n = nearest(); if (n) scan(n); }
+    if (!previewCard && !G.on) { const n = nearest(); if (n) scan(n); }
     const cell = previewCard && previewCard === pinned ? previewCard.cell : cellOf(t.x, t.y, t.z);   // 搜尋找來的那張：滾筒照它的格（見 armPreview）
     roll(el.dx, t.x >= T.x ? 1 : 0); roll(el.dy, t.y >= T.y ? 1 : 0); roll(el.dz, t.z >= T.z ? 1 : 0); roll(el.dcell, ORDER.indexOf(cell));
-    el.draw.disabled = !previewCard;
+    if (!G.on) el.draw.disabled = !previewCard;
   }
   function scheduleUpdate() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; updateScene(); }); }
 
@@ -658,12 +839,12 @@ html.tune-inapp-lock body{padding-top:120px}
   const ART = 1438 / 260;
   function wheel(node, hit) {
     hit = hit || node;
-    const axis = node.dataset.axis, cv = node.querySelector('canvas'), g = cv.getContext('2d'); const tile = TILES[axis]; let W = 0, H = 0, D = 1, shade = null;
+    const axis = node.dataset.axis, cv = node.querySelector('canvas'), g = cv.getContext('2d'); const tile = TILES[axis]; let W = 0, H = 0, D = 1, shade = null, K = 1;
     function size() { const r = node.getBoundingClientRect(); D = Math.min(2, global.devicePixelRatio || 1); W = Math.max(8, Math.round(r.width * D)); H = Math.max(8, Math.round(r.height * D)); cv.width = W; cv.height = H; shade = null; draw(); }
     function draw() {
       const sp = SPANS && SPANS[axis]; g.clearRect(0, 0, W, H); if (!sp || !tile || !tile.complete || !tile.naturalWidth) return; const v = state.p[axis];
       const sx = W / sp.w, sy = H / sp.h; const y0 = sp.y0 * sy, y1 = sp.y1 * sy, cy = (y0 + y1) / 2, R = (y1 - y0) / 2;
-      const th = tile.naturalHeight; const scale = sy * ((sp.ref || sp.h) / 536); const off = (v * 4.2 + state.spin[axis]) * scale;
+      const th = tile.naturalHeight; const scale = sy * ((sp.ref || sp.h) / 536); const off = (v * 4.2 + state.spin[axis]) * scale + (G.on ? G.pl[axis] * 5 * D : 0); K = D / scale;
       g.imageSmoothingEnabled = false;
       for (let y = Math.ceil(y0); y < Math.floor(y1); y++) { const k = (cy - y) / R; if (k <= -1 || k >= 1) continue;
         const row = sp.rows[Math.min(sp.rows.length - 1, Math.max(0, Math.floor(y / sy) - sp.y0))]; if (!row) continue;
@@ -682,14 +863,16 @@ html.tune-inapp-lock body{padding-top:120px}
     let drag = null;
     const sync = () => { hit.setAttribute('aria-valuenow', Math.round(state.p[axis])); draw(); };
     const setV = nv => { const v0 = state.p[axis]; state.p[axis] = Math.max(0, Math.min(100, nv)); sync(); sweep(axis, v0, state.p[axis]); scheduleUpdate(); };
-    hit.addEventListener('pointerdown', e => { cancelTravel(); drag = { y: e.clientY, v: state.p[axis], ly: e.clientY, acc: 0 }; hit.setPointerCapture(e.pointerId); e.preventDefault(); ensureAudio(); cfg.onGesture?.(state.audioOn); });
-    hit.addEventListener('pointermove', e => { if (drag) setV(drag.v + (e.clientY - drag.y) * 0.2); });
-    const end = () => { if (drag) drag.v = state.p[axis]; drag = null; cfg.onGesture?.(state.audioOn); }; hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', () => { drag = null; });
-    hit.addEventListener('wheel', e => { e.preventDefault(); ensureAudio(); cancelTravel(); setV(state.p[axis] - Math.sign(e.deltaY)); }, { passive: false });
-    hit.addEventListener('keydown', e => { const up = e.key === 'ArrowUp' || e.key === 'ArrowRight', dn = e.key === 'ArrowDown' || e.key === 'ArrowLeft'; if (!up && !dn) return; e.preventDefault(); cancelTravel();
+    hit.addEventListener('pointerdown', e => { if (G.on) { try { hit.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); gGrab(axis, e); return; } cancelTravel(); drag = { t: e.timeStamp, s: 0, y: e.clientY, v: state.p[axis], ly: e.clientY, acc: 0 }; hit.setPointerCapture(e.pointerId); e.preventDefault(); ensureAudio(); cfg.onGesture?.(state.audioOn); });
+    // 試用版：輪面貼著手指走（原本手指走 10 px 輪面只走 2 px），放手還會滑一段
+    hit.addEventListener('pointermove', e => { if (G.on) { gMove(axis, e); return; } if (!drag) return; const now = e.timeStamp, p0 = state.p[axis], dy = e.clientY - drag.ly, nv = Math.max(0, Math.min(100, drag.v + (e.clientY - drag.y) * 0.2)); drag.s = drag.s * .6 + dy * .2 / Math.max(4, now - drag.t) * 400; drag.ly = e.clientY; drag.t = now; state.spin[axis] += dy * K - (nv - p0) * 4.2; setV(nv); });
+    const end = e => { if (G.on) { drag = null; gRelease(axis, e); return; } const s = drag && e.timeStamp - drag.t < 70 ? drag.s : 0; if (Math.abs(s) > 16) coast(axis, s); if (drag) drag.v = state.p[axis]; drag = null; cfg.onGesture?.(state.audioOn); }; hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', () => { drag = null; if (G.on) gRelease(axis); });
+    hit.addEventListener('wheel', e => { e.preventDefault(); if (G.on) { if (e.deltaY) gNudge(axis, -Math.sign(e.deltaY) * Math.min(2.4, .6 + Math.abs(e.deltaY) / 60)); return; } ensureAudio(); cancelTravel(); setV(state.p[axis] - Math.sign(e.deltaY)); }, { passive: false });
+    hit.addEventListener('keydown', e => { const up = e.key === 'ArrowUp' || e.key === 'ArrowRight', dn = e.key === 'ArrowDown' || e.key === 'ArrowLeft'; if (!up && !dn) return; e.preventDefault(); if (G.on) { gNudge(axis, (up ? 1 : -1) * (e.shiftKey ? 6 : 1.5)); return; } cancelTravel();
       setV(state.p[axis] + (up ? 1 : -1) * (e.shiftKey ? 10 : 1)); });
     new ResizeObserver(size).observe(node); size();
-    return { draw: sync, set: setV };
+    // spin：輪面多轉 dy 像素；dp＝同一下已經由位置帶動的量，扣掉，輪面才會剛好貼著手指走
+    return { draw, sync, set: setV, spin: (dy, dp) => { state.spin[axis] += dy * K - (dp || 0) * 4.2; } };
   }
 
   // ── 掃描：輪子從 v0 轉到 v1，這段路上（其他兩軸在半徑內）的卡依序閃過去 ──
@@ -718,7 +901,15 @@ html.tune-inapp-lock body{padding-top:120px}
   let travelTok = 0;
   let traveling = false;   // 轉台動畫走到一半（電台撥下去時不要先播路上那張，到站自己會播）
   let travelDest = null;   // 正在轉往哪一張（唱片櫃在轉往搜尋那張的路上讀回來：不取消，見 filterChanged）
-  function cancelTravel() { travelTok++; traveling = false; travelDest = null; }
+  // 試用版：放手會滑一段，像飛輪；碰輪子、搜尋、換模式就停，撞到底也停
+  let glide = 0;
+  function coast(axis, s) {
+    if (RM_FX) return; const my = ++glide, w = WHEELS[axis]; let last = performance.now(); s = clamp(s, -170, 170);
+    const step = now => { if (my !== glide || G.on || !state.visible) return; const dt = Math.min(.05, Math.max(0, (now - last) / 1000)), p0 = state.p[axis], dv = s * dt; last = now; const nv = clamp(p0 + dv, 0, 100); w.spin(dv * 5, nv - p0); w.set(nv); s *= Math.exp(-dt * 2.6);
+      if (Math.abs(s) < 3 || nv === 0 || nv === 100) return; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  function cancelTravel() { glide++; travelTok++; traveling = false; travelDest = null; }
   function travelTo(c, quiet) {
     const tok = ++travelTok; let k = 0, done; traveling = true; travelDest = c;
     const finished = new Promise(r => { done = r; });
@@ -732,7 +923,7 @@ html.tune-inapp-lock body{padding-top:120px}
       const tick = now => {
         if (tok !== travelTok) return;
         const u = Math.min(1, (now - t0) / dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-        const v0 = state.p[axis]; state.p[axis] = from + (to - from) * e; WHEELS[axis]?.draw(); sweep(axis, v0, state.p[axis]); scheduleUpdate();
+        const v0 = state.p[axis]; state.p[axis] = from + (to - from) * e; WHEELS[axis]?.sync(); sweep(axis, v0, state.p[axis]); scheduleUpdate();
         if (u < 1) requestAnimationFrame(tick); else setTimeout(leg, 110);
       };
       requestAnimationFrame(tick);
@@ -784,12 +975,12 @@ html.tune-inapp-lock body{padding-top:120px}
   function chooseSugg(i) {
     const c = sugg[i]; if (!c) return;
     el.search.value = `${c.card.artist} — ${c.card.album}`; sugg = []; suggAt = -1; renderSugg(false); el.search.blur();
-    sfxClick(); pinned = c; travelTo(c);
+    sfxClick(); if (G.on) gSetMode('scan'); pinned = c; travelTo(c);
   }
   function wireSearch() {
     el.search.addEventListener('input', () => { clearTimeout(suggTimer); suggTimer = setTimeout(() => { sugg = findCards(el.search.value); suggAt = sugg.length ? 0 : -1; renderSugg(true); }, 70); });
-    el.search.addEventListener('focus', () => { hideHolo(); if (el.search.value.includes(' — ')) el.search.select(); else if (sugg.length) renderSugg(true); });
-    el.search.addEventListener('blur', () => setTimeout(() => { renderSugg(false); if (previewCard && performance.now() - lastTurn > 700 && document.activeElement !== el.search) showHolo(previewCard); }, 160));
+    el.search.addEventListener('focus', () => { if (G.on) gFocus(); hideHolo(); if (el.search.value.includes(' — ')) el.search.select(); else if (sugg.length) renderSugg(true); });
+    el.search.addEventListener('blur', () => setTimeout(() => { renderSugg(false); if (G.on) { if (document.activeElement !== el.search) gBlur(); return; } if (previewCard && performance.now() - lastTurn > 700 && document.activeElement !== el.search) showHolo(previewCard); }, 160));
     el.search.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!sugg.length) return; e.preventDefault(); suggAt = (suggAt + (e.key === 'ArrowDown' ? 1 : -1) + sugg.length) % sugg.length; renderSugg(true); }
       else if (e.key === 'Enter') { e.preventDefault(); clearTimeout(suggTimer); if (!sugg.length) { sugg = findCards(el.search.value); suggAt = sugg.length ? 0 : -1; } if (sugg.length) chooseSugg(Math.max(0, suggAt)); else renderSugg(true); }
@@ -850,7 +1041,7 @@ html.tune-inapp-lock body{padding-top:120px}
   function stopPreview() { clearTimeout(idleTimer); if (!playing) return; playing = null; try { cfg.player?.stop?.(); } catch (_) {} setNowPlaying(false); }
   // 停下來那張跟滾筒的格對不上就換成這格最近的（2026-10-24）；搜尋找來的那張（pinned）不換：百分位平台邊緣停穩後可能差一格，
   // 不然 ?q= 帶進來的（遊戲「在頻率光譜找它」316 張有 5 張、全星圖 367 張）0.7 秒後會被換成別張（2026-11-15）
-  function armPreview() { clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (previewCard && !previewCard.egg && previewCard !== pinned && previewCard.cell !== targetCell()) { const c = nearest(); if (c !== previewCard) { scan(c); return; } } if (previewCard) { settleCover(previewCard); showHolo(previewCard); } if (state.audioOn) playPreview(); }, 700); }
+  function armPreview() { clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (previewCard && !previewCard.egg && previewCard !== pinned && previewCard.cell !== targetCell()) { const c = nearest(); if (c !== previewCard) { scan(c); return; } } if (previewCard) { settleCover(previewCard); showHolo(previewCard); } if (state.audioOn) playPreview(); }, 450); }
   // 懸浮封面：停穩（跟試聽同一個 0.7 秒）才開機，一轉動就關
   let holoCard = null;
   // 封面放大成螢幕要清楚一點、又不要抓原圖：CAA 取 500 px 縮圖，Apple 換 600×600
@@ -974,7 +1165,7 @@ html.tune-inapp-lock body{padding-top:120px}
   const FOLLOW = { on: false, az0: 0, ph0: 0, t0: 0, ratio: -1, p0: 0, s0: 0, base: 0, cxA: 0, cxB: 0, fzA: 0, fzB: 0, x: 0, y: 0, last: 0, drag: null };
   function holoBounds() {
     const sr = el.stage.getBoundingClientRect(), W = el.holo.offsetWidth, hud = el.stage.querySelector('.tune-hud').getBoundingClientRect();
-    return { sr, W, lo: Math.max(8, Math.round(hud.left - sr.left + 34 + 8)) + W / 2, hi: sr.width - 8 - W / 2 };   // 板子中心的左右界（左邊讓開按鈕欄）
+    return { sr, W, lo: Math.max(8, Math.round(hud.left - sr.left + 34 + 8)) + W / 2, hi: sr.width - 8 - (G.on ? 40 : 0) - W / 2 };   // 板子中心的左右界（左邊讓開按鈕欄）
   }
   // 板子中心在 cx 時，星星該在的位置：板子另一側空位的正中
   const starZone = (cx, W, sw) => cx > sw / 2 ? (cx - W / 2) / 2 : (cx + W / 2 + sw) / 2;
@@ -1011,6 +1202,7 @@ html.tune-inapp-lock body{padding-top:120px}
     };
     const drop = e => {
       const d = FOLLOW.drag; if (!d || e.pointerId !== d.id) return; FOLLOW.drag = null; el.holo.classList.remove('dragging');
+      if (G.on && e.type === 'pointerup' && Math.hypot(e.clientX - d.px, e.clientY - d.py) < 7) gTapBoard(e);
       const b = holoBounds(), cxA = FOLLOW.base + FOLLOW.x, cxB = Math.max(b.lo, Math.min(b.hi, b.sr.width - cxA));
       const fzA = d.star + d.ratio * (FOLLOW.x - d.x);   // 星星最後該停的位置（星圖可能還在飄），B 端左右鏡像
       Object.assign(FOLLOW, { cxA, cxB, ratio: d.ratio, p0: cxA, s0: fzA, az0: controls?.getAzimuthalAngle?.() || 0, ph0: 0, t0: 0 });
@@ -1268,7 +1460,7 @@ html.tune-inapp-lock body{padding-top:120px}
   // iOS／IG 內建瀏覽器會把「點連結那一下」的授權帶進新頁一小段時間（同 2026-10-19 random 分頁的教訓），要趁載入前就武裝；
   // 這裡不把 unlocked 設成 true——真的沒授權時，之後第一次點擊照樣解鎖並補播。
   function armBoot() { if (!state.audioOn) return; try { unlock.play().catch(() => {}); } catch (_) {} try { cfg.onGesture?.(true); } catch (_) {} }
-  function replayBlocked() { if (!npBlocked || !previewCard || playing || !state.audioOn) return; npBlocked = false; cfg.onGesture?.(true); playPreview(); }
+  function replayBlocked() { if (G.on) { if (G.c && playing !== G.c) { npBlocked = false; cfg.onGesture?.(state.audioOn); gSound(); } return; } if (!npBlocked || !previewCard || playing || !state.audioOn) return; npBlocked = false; cfg.onGesture?.(true); playPreview(); }
   // ── 電台（2026-11-04 店主：取代 FINE，撥桿下方 RADIO）：試聽播完自動轉到下一張，轉輪照樣能隨時換台 ──
   // 下一張：在目前頻率附近照「同頻率再抽一張」的高斯權重挑（同一格優先），跳過沒有試聽、彩蛋與最近 200 張播過的；
   // 用搜尋的轉台動畫轉過去（三顆輪子依序轉、沿途掃過），停穩後照常自動試聽。沒有試聽的那張停 2.5 秒就跳下一張。
@@ -1320,7 +1512,7 @@ html.tune-inapp-lock body{padding-top:120px}
       .then(ok => { if (playing !== c) return; if (ok) setNowPlaying(true); else { playing = null; const code = cfg.player.debugState?.().code || ''; npBlocked = code === 'NO-AUTOPLAY' || !unlocked; setNowPlaying(false, npBlocked ? '點一下開聲音' : '這張沒有試聽'); if (!npBlocked) radioNext(RADIO_SKIP_MS); } })
       .catch(() => { if (playing === c) { playing = null; setNowPlaying(false, '這張沒有試聽'); radioNext(RADIO_SKIP_MS); } });
   }
-  function setNowPlaying(on, msg) { for (const id of ['tuneNp', 'tuneHoloNp']) { const n = document.getElementById(id); if (!n) continue; n.classList.toggle('on', !!on); n.innerHTML = on ? '<i></i><i></i><i></i>' : (msg ? (id === 'tuneNp' ? '· ' : '') + msg : ''); } }
+  function setNowPlaying(on, msg) { if (G.on) return; for (const id of ['tuneNp', 'tuneHoloNp']) { const n = document.getElementById(id); if (!n) continue; n.classList.toggle('on', !!on); n.innerHTML = on ? '<i></i><i></i><i></i>' : (msg ? (id === 'tuneNp' ? '· ' : '') + msg : ''); } }
   // 播放器的狀態回報：只看目前這張，把 loading／error 的原因寫在小卡上
   let unsubState = null, audibleCard = null;   // audibleCard：真的出聲的那張（示範劇本用來等試聽出來）
   function watchPlayer() {
@@ -1328,7 +1520,7 @@ html.tune-inapp-lock body{padding-top:120px}
     unsubState = cfg.player.onStateChange(st => {
       const c = playing; if (!c) return;
       // 試聽自己播完：播放器回報 stopped、沒有錯誤碼，而這張已經出過聲（我們自己停會先把 playing 清掉，不會走到這裡）
-      if (st?.status === 'stopped' && !st.code && audibleCard === c && (!st.artist || st.artist === c.card.artist)) { playing = null; setNowPlaying(false); radioNext(RADIO_GAP_MS); return; }
+      if (st?.status === 'stopped' && !st.code && audibleCard === c && (!st.artist || st.artist === c.card.artist)) { playing = null; setNowPlaying(false); if (G.on) gEnded(c); else radioNext(RADIO_GAP_MS); return; }
       const card = c.card; if (!st || st.artist !== card.artist || st.album !== card.album) return;
       if (st.status === 'loading') setNowPlaying(false, '找試聽中');
       else if (st.status === 'playing') { audibleCard = c; setNowPlaying(true); }
@@ -1342,7 +1534,7 @@ html.tune-inapp-lock body{padding-top:120px}
   const unlock = new Audio('data:audio/wav;base64,UklGRmQfAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==');
   unlock.loop = false; unlock.volume = 0.01;
   function buildAudio() {
-    if (AC) return; const Ctx = global.AudioContext || global.webkitAudioContext; if (!Ctx) return; try { AC = new Ctx(); } catch (e) { return; }
+    if (AC) return; const Ctx = NativeAC; if (!Ctx) return; try { AC = new Ctx(); } catch (e) { return; }
     const buf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const d = buf.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0;
     for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b0 = 0.99765 * b0 + w * 0.0990460; b1 = 0.96300 * b1 + w * 0.2965164; b2 = 0.57000 * b2 + w * 1.0526913; d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.12; }
     const fadeN = Math.floor(AC.sampleRate * 0.05); for (let i = 0; i < fadeN; i++) { const k = i / fadeN; d[i] *= k; d[d.length - 1 - i] *= k; }
@@ -1467,6 +1659,7 @@ html.tune-inapp-lock body{padding-top:120px}
     computePass(); recolor(); syncFilterUI?.(); syncMineUI();
     if (!state.built) return;
     if (el.mode) setModeUI();
+    if (G.on) { gFilter(); return; }
     if (!state.visible) { pendFilt = { stay: (pendFilt ? pendFilt.stay : true) && !!o?.stay }; return; }
     if (o?.stay && traveling && pinned && travelDest === pinned) return;
     if (previewCard && (previewCard.egg || passes(previewCard.i) || (o?.stay && previewCard === pinned))) return;
@@ -1478,8 +1671,8 @@ html.tune-inapp-lock body{padding-top:120px}
   // 唱片櫃在 Firestore collections/{uid}/cards（要登入、只有本人讀得到），頁面讀好交進來（cfg.loadMine）；這裡只存 FNV 雜湊 → 張數。
   // 開關記在這台裝置（localStorage dipTuneMine）；下次進來要等唱片櫃讀回來才真的套用，沒登入就安靜地維持關
   let MINE = null, mineBusy = false, mineTok = 0, mineWant = false;
-  try { mineWant = global.localStorage.getItem('dipTuneMine') === '1'; } catch (_) {}
-  function saveMineWant(on) { mineWant = !!on; try { global.localStorage.setItem('dipTuneMine', on ? '1' : '0'); } catch (_) {} }
+  try { mineWant = global.localStorage.getItem('dipTuneLabMine') === '1'; } catch (_) {}
+  function saveMineWant(on) { mineWant = !!on; try { global.localStorage.setItem('dipTuneLabMine', on ? '1' : '0'); } catch (_) {} }
   function toMineMap(x) {
     if (!x) return null;
     const out = new Map(), add = (id, n) => { if (typeof id !== 'string' || !id) return; const h = fnv(id); out.set(h, (out.get(h) || 0) + (Math.max(1, n | 0) || 1)); };
@@ -1628,7 +1821,7 @@ html.tune-inapp-lock body{padding-top:120px}
       const fill = () => { opts = FILTER_OPTS[k]; n = opts.length; drag = null; P = 0;
         const one = opts.map(o => `<span>${esc(o[1]).replace(/★/g, STAR)}</span>`).join(''), pad = n > 1 ? one : '<span></span>'; strip.innerHTML = pad + one + pad; spans = [...strip.children];
         hit.setAttribute('aria-valuemin', '0'); hit.setAttribute('aria-valuemax', String(n - 1)); };
-      const stuck = () => { if (n > 1) return false; clearTimeout(stuckT); if (FILT.genre && !SUBS) loadSubs();
+      const stuck = () => { if (G.on) { gSay('撥到 SCAN 才能選類別'); SND.no(); return true; } if (n > 1) return false; clearTimeout(stuckT); if (FILT.genre && !SUBS) loadSubs();
         el.hint.textContent = !FILT.genre ? '子類別：先在左邊選類別' : subsErr ? '子類別載入失敗，再試一次' : '子類別載入中…';
         stuckT = setTimeout(() => { el.hint.textContent = modeHint(); }, 2500); return true; };
       fill();
@@ -1661,26 +1854,780 @@ html.tune-inapp-lock body{padding-top:120px}
     wireOdo();
     syncFilterUI = (anim = true) => {
       for (const k in drums) drums[k].show(FILT[k], anim);
+      if (G.on || G.boot) return;   // 修歌時滾筒、燈、水表都借去當拉霸用
       host.querySelectorAll('.tune-fled').forEach(l => l.classList.toggle('on', FILT[l.dataset.k] > 0));
       odoSet(N ? passN : 0); el.lcd.setAttribute('aria-label', `符合 ${N ? passN : 0} 張`); el.lcd.classList.toggle('zero', !!N && passN === 0);
       el.rand.disabled = !N || passN === 0; el.all.classList.toggle('on', !!filterActive());
     };
-    el.rand.onclick = () => { if (!N) return; sfxClick(); randomPick(); };
-    el.all.onclick = () => { sfxClick(); resetFilters(); };
+    el.rand.onclick = () => { if (!N) return; if (G.on) { gDice(); return; } sfxClick(); randomPick(); };
+    el.all.onclick = () => { if (G.on) { gStop(); return; } sfxClick(); resetFilters(); };
     syncFilterUI(false);
   }
 
+  // ── 前幾台一定是大家認得的 ────────────────────────────────────────────
+  // 封面一眼認得、有試聽、幾乎不冷門的 153 張（華語日語約四成），封面跟試聽網址先寫好：一進來不用等 1.3 MB 的對照表，馬上開得出來。
+  // 壞掉的時候隱約認得出來，修好那一下才會「啊，是這張」。網址失效就照常去查（見 gFetch、gSound）。
+  // 每行：藝人、專輯、封面（24 碼的是 Spotify，~ 開頭的是 Apple）、試聽（Apple 的 AudioPreview 編號｜識別碼｜檔號｜副檔名）
+  const STARS = `周杰倫	Jay	~Music125/v4/60/4c/f3/604cf3da-2be3-f55e-9b6d-cf0792d9d870/JAY.jpg	221|4297aae0-c997-12df-7d10-a14685cffcc6|7566330534609965171
+周杰倫	葉惠美	~Music115/v4/45/8a/e4/458ae484-dc8b-5683-ce04-8d2948346462/JAY.jpg	221|20d0e7db-9c12-795a-d738-2fc3dde4ac9a|10317517925583301645
+周杰倫	七里香	~Music115/v4/29/c1/2d/29c12de6-54b4-f549-9d9f-07d8a04221ea/JAY.jpg	221|994ee285-7c0d-73ab-85b7-8d3899a17242|12441330510018253101
+蔡依林	舞孃	~Music116/v4/38/1a/41/381a413b-ece1-b8cf-60e1-a661c0b6124e/0094637170328.jpg	221|cabcb9e6-3d11-5b74-5698-420db485070c|14212037994139512200
+蔡依林	Ugly Beauty	~Music114/v4/b6/60/9c/b6609c02-1c81-4a8d-05c0-a86deed086c4/886447475621.jpg	221|69b31ae4-d501-7a4e-fcbe-176b401f527b|1773036438364483271
+S.H.E	不想長大	8ce506a6697a437701eaeeb8	211|58489459-9aa2-84b0-b198-8f973f48034e|12423410430624709656
+五月天	後青春期的詩	~Music69/v4/fd/ba/9e/fdba9e89-6336-d3e4-ee00-94184f9a5c2c/BD0016-_-.jpg	221|80aaa2ca-171a-b74b-72de-81fcc8cdec0f|2062386005950218021
+五月天	時光機	~Music125/v4/59/03/0a/59030ac6-3c18-c5f4-3770-ae08beaa2de2/dj.qlguzxkk.jpg	221|e2a67f07-9f22-90d6-f575-eeaf471f215d|1943213537184020724
+五月天 Mayday	人生海海	6f8b3faa48284db02c55aa16	211|f22b3358-e1be-313f-f0da-06236a4b8451|8880154370705799559
+五月天 Mayday	愛情萬歲	ecffec71478b28134ebc7fa5	211|2a9ad927-23fb-22cb-6b4c-3b3b71b1a88c|13780998646913755556
+蘇打綠 sodagreen	小宇宙	f455f6b17df809e48fad7379	211|757ecc0d-d419-754e-be9a-5eb47e8f235f|8531890385184388935
+陳綺貞 Cheer Chen	華麗的冒險	d8832d0133d9f6bf0aad2cce	211|5a4bc85e-96fe-cab2-2c0a-95dc18897dbe|141676754261518796
+張懸 Deserts Chang	神的遊戲	1c6ac8225fdc5060d21b41fb	211|3514a900-5fb7-7157-8356-4fa260e522c8|7912937344913544925
+張懸 Deserts Chang	My Life Will...	~Music/2c/65/a6/mzi.gfyizvei.jpg	211|d45b315b-6408-2a2d-edd5-9c19062ab52a|6045657347931644209
+告五人 Accusefive	運氣來得若有似無	dea5f1d53c6450cde827daef	221|0169709b-b7c4-2b3b-c497-26ed0527e520|12422750865636199283
+告五人 Accusefive	我肯定在幾百年前就說過愛你	7a2aff746e4093fecd950130	211|2f486aea-49ce-4bd8-0392-1b46b5b99c40|9473331430726024879
+茄子蛋 EggPlantEgg	卡通人物	71feed027741391dba78fde7	221|19312e5e-3fcb-c59c-fe35-6fe431bfad67|14325981858551569708
+魏如萱 waa wei	末路狂花	bb5cc550370c7c17a345a6e8	211|e533bb5c-ecdc-f79b-14c7-396e95caec91|10869841361505167476
+王若琳 Joanna Wang	Start from Here	~Music124/v4/aa/a6/05/aaa605bf-bd12-47f0-6d18-06c06acae7ab/mzi.neacdubs.jpg	211|09954a85-2a26-8d25-0ae3-38a5221b96c9|10964950208470545491
+楊乃文 Naiwen Yang	Silence	a7e3afbde798c17cedf716a8	221|3faaf1b6-713d-2264-c21a-eb0ad3749091|3165319451715954711
+楊乃文 Naiwen Yang	One	efb89818d4651a50965ac1ba	221|494d1e7f-4caf-2b8c-25ff-ed0129ff90ad|15281578371797260925
+王菲 Faye Wong	浮躁	~Music128/v4/f6/31/d6/f631d6d6-1fd0-272a-3feb-de30b4e69ace/00602517665095.rgb.jpg	211|bb1b03e2-de85-7890-9a50-1f08f0e53b66|2975080692529600667
+王菲	唱遊	~Music125/v4/58/0e/51/580e517e-69a0-decc-96a4-b39fee54945c/Untitled.jpg	221|4dcb2622-1524-f937-05de-6baad0412d15|8182413927380279026
+羅大佑	之乎者也	302f7d342e0580656ccc2c2d	221|5e16c835-df85-2183-6d8c-325cb3cc842e|2373174907656040679
+羅大佑	未來的主人翁	f750e853571146b31e14674b	221|c6cc2b13-22db-5b67-54d3-1d2d43b1d60f|3956643673697248640
+伍佰 & China Blue	愛情的盡頭	~Features125/v4/1d/21/74/1d2174c0-082b-f5ca-b10f-70eb2f2e2d6b/dj.elmpxlwy.jpg	211|ca78eb58-bdf3-9f7a-d126-1dab34b3f758|7386062404929800244
+伍佰 & China Blue	白鴿	~Music116/v4/d8/4b/00/d84b0045-b9b9-cf19-dfd9-be9cae856b32/4710149706171_cover.jpg	221|7ea09b8d-3905-5215-1d61-44fb3cd7d9ed|7092918325327679953
+伍佰 & China Blue	淚橋	~Music6/v4/50/bc/47/50bc4768-ebd1-7324-0faf-79897a18a22b/iTunes.jpg	211|80e6cf87-d3d3-2c9c-e559-4403760e3cd3|717621541580308500
+陶喆	I'm OK	~Music115/v4/d0/77/fc/d077fcf8-6a17-e7ea-6c91-6cf40ad39d81/825646245383.jpg	221|4c028e61-72a8-2711-f0e2-9ebe4ae72f62|13507378831979637287
+陶喆	黑色柳丁	~Music114/v4/05/7a/97/057a9723-2dbd-873b-81e0-5090879b2942/825646245352.jpg	211|12c8a5d7-4af8-0028-ebbc-a8554952330c|15810752807673167380
+張學友	吻別	~Music118/v4/bf/c1/93/bfc19337-d44e-9bbc-2878-dec47d1c645d/00731451920820.rgb.jpg	211|12dbce07-47bc-dc49-05d7-eab7e057af57|3837636671161943771
+陳奕迅	U87	~Music115/v4/62/52/5c/62525cbe-f9cd-90ee-820e-db3f75d29c80/00602498308905.rgb.jpg	211|74336fb6-4fb5-5018-c8f1-4b7cfcf53781|6444813244565180853
+王力宏	蓋世英雄	~Music124/v4/f9/82/88/f98288eb-ea32-6c8c-7919-357c31a4b437/1400X1400.jpg	211|1d2bd340-2e7f-7eac-28d6-ef3badf5ea7f|16313711200530441356
+光良	童話	~Music125/v4/e8/d1/46/e8d146b6-de00-8135-9eca-e9123635a4a9/mzm.vcrwixfk.jpg	211|cd6a0d51-bc88-01dc-f3ab-acc7e315f84b|12382882328959368849
+梁靜茹	燕尾蝶	~Music124/v4/83/c1/66/83c1665d-af9a-ae17-769a-8995018e143f/dj.nbokcidv.jpg	221|b0202972-f972-816b-fcd0-a00a5ecc356d|6532015252834454213
+周華健	花心	~Features/v4/1b/9a/b9/1b9ab984-b624-d41b-5ca1-eaf5c3f8901f/dj.zmujycuz.jpg	211|449a2a7e-9372-cc80-e4c0-ab7b86eba12a|10799847911115878161
+王傑	一場遊戲一場夢	~Music115/v4/61/3f/6d/613f6df3-b5a6-2670-1828-011877fc8218/mzi.bmvmzpux.jpg	211|84596aab-986c-d025-2e40-ad2c131d0b9c|5979947135983612270
+陳淑樺	跟你說 聽你說	~Music112/v4/69/1b/7a/691b7adc-1969-a285-63a5-053bad66a063/dj.jzfeljrh.jpg	221|278a66b3-5eac-00d0-6b6e-44405ce9220a|17448894148168668704
+張惠妹	我可以抱你嗎？愛人	~Music221/v4/60/3f/19/603f19b6-2fd4-6505-c523-a60b5c542018/4715202200634.jpg	221|aed51546-8517-3768-cab1-8b226a4ac2eb|9314108219218685003
+MC HotDog 熱狗	Wake Up	c7cc6baaff3cd8278f17b93d	211|ae8f31f0-e1be-0c62-5d46-fd8b44a258bc|7161050353895896903
+宋冬野	安和橋北	~Music211/v4/9a/dd/6f/9add6fc1-12c4-45b9-3f1e-e2cb9ba00200/25UMGIM42190.rgb.jpg	221|ddd85bb4-0b82-6a8d-e10f-520f312ceb3e|8632276885888443117
+鄧麗君 Teresa Teng	我只在乎你	83ce9f50a676383703ee4b2c	221|6cf1768e-346f-f5a2-20fd-13eefdeb0b92|1311531404540276212
+譚詠麟	愛情陷阱	~Music115/v4/dd/3b/13/dd3b137b-221a-76ba-d47d-672a8009f7ea/00042282427922.rgb.jpg	221|5126bb7b-3c89-bcb7-3746-655baf929e1f|12210499946456320847
+BTS	LOVE YOURSELF 轉 'Tear'	a274bd961be8afb88d0d5c54	221|836f0f3c-fb8d-a70e-5e77-5c87e2d37d62|1406277017641177283
+宇多田ヒカル	First Love	4fa36b14a276fe560940baa0	221|d0b823d5-e55b-6ee8-c1ec-2c91fd43aba3|706648209162590351
+宇多田ヒカル	DEEP RIVER	~Music124/v4/99/d0/75/99d0758c-cc9e-81e4-1fd0-cc1e1dabc8c7/00602577312663.rgb.jpg	221|c7a184bf-c2e5-f710-b660-f4d94f7fb84e|14656331264039734811
+宇多田ヒカル	HEART STATION	~Music114/v4/6c/bc/52/6cbc526c-ce69-b94e-5f0e-c130ee0cbd0f/00602577312717.rgb.jpg	211|911c321b-0fd0-41a4-c8d7-e252f720e956|314301487467940157
+大滝詠一	EACH TIME	60d27039a5a914372c646af8	221|ae67d804-cddb-7fcb-c0cd-0907dee76538|8640401089246446190
+松田聖子	風立ちぬ	~Music124/v4/71/36/56/7136565f-c32c-04c0-2b86-075694866c1e/jacket_MHCL20149B00Z_550.jpg	211|6c9dd08c-f4c1-a599-3f64-96df463f7c73|12116145290242703586
+米津玄師	BOOTLEG	~Music124/v4/1b/7a/5e/1b7a5e77-b0c4-6e32-f3ee-c09c70f8378e/jacket_SRCL09571B00Z_550.jpg	211|55c0aaf3-d74d-9b62-4126-63d9c0345561|6612008514607888435
+星野源	POP VIRUS	~Music114/v4/ca/7d/9c/ca7d9ca5-8567-8ab7-19e0-960f47e55e05/VICL-65085.jpg	221|ae60c413-9480-bed5-9486-b813e0f1ef76|7736135511599968000
+藤井風	HELP EVER HURT NEVER	~Music124/v4/96/4e/5b/964e5b6e-4766-63ba-7e50-9f8a5bd0569e/20UMGIM17280.rgb.jpg	221|b127a427-710b-e65f-e734-ead910b94cbc|692825803667967327
+高中正義	虹伝説 The Rainbow Goblins	~Music118/v4/a2/33/3b/a2333b15-c21e-7979-cfd0-5e42c2fa362d/00602498911693.rgb.jpg	118|81d91a9d-04d3-eb03-5321-e9295257468b|7898347950324178508
+荒井由実	Misslim	~Music118/v4/52/9c/a0/529ca062-8a63-d1d7-5e6b-6774ba415dc2/00602567988229.rgb.jpg	211|a08e1701-8fb4-5b09-564c-bb4556a521e2|6949895495558317230
+小沢健二	LIFE	~Music211/v4/c5/39/80/c53980e2-d6d0-7034-4b00-22a024c2b189/17UM1IM55251.rgb.jpg	211|83f69654-39cd-f587-a608-5333f21037a5|14034724941606281830
+Mr.Children	深海	abce05bcd22d137a52ba2f30	115|5540d128-097a-f528-60c9-b728d1c83f04|12841623240451278625
+鷺巣詩郎	NEON GENESIS EVANGELION	~Music114/v4/77/65/fa/7765fa66-2af8-dce3-fb4c-18cc68d6ba77/886448179139.jpg	211|bc731b20-2b4a-aa0a-08e3-cdead8d612bf|2050640833676529854
+Air	Moon Safari	f175f7e9aa80290164db00a3	221|e2446247-0497-4208-27b0-6fc94901fd9f|11967738546795294881
+Daft Punk	Homework	8ac778cc7d88779f74d33311	221|4ca5d77c-d5d9-efeb-9838-600f5b60bde8|7271503176898847087
+Daft Punk	Random Access Memories	9b9b36b0e22870b9f542d937	221|dc1ec21b-96a0-470c-ee89-2b09346fa847|7827098614541126525
+Fatboy Slim	You've Come a Long Way, Baby	~Music114/v4/97/04/52/97045290-59ff-5f50-6cee-28594a376ae3/5025425551130.jpg	221|896dad1d-c721-430e-ae28-8142f8a2e70c|14620595002834114074
+Kraftwerk	Autobahn	~Music211/v4/49/a6/b0/49a6b061-cbd8-ede5-446d-dae8b50e3b32/5099996601457.jpg	211|5976f0df-62c8-3c8b-d512-84dee6200c2e|13420799019023363204
+Madonna	Ray of Light	~Music115/v4/dd/2b/8d/dd2b8d84-e032-94d2-473a-3f8efd18fe36/dj.rwfgroxa.jpg	221|857d5e80-5925-1acf-84f5-061b1d96bae6|603663357423777351
+Massive Attack	Mezzanine	~Music115/v4/0a/98/55/0a98555b-8d9d-3b46-660a-b91261557d17/00724384559953.rgb.jpg	221|dbaf6e32-911f-be9d-e2b0-0e48189d14fe|14963447783895938076
+Moby	Play	~Music211/v4/33/d0/df/33d0df83-1ebe-f791-cf78-0c8e77283883/0724347387159.jpg	221|7c5d9036-b721-34a2-5929-ef7d9297f403|14494042721602460647
+The Chemical Brothers	Dig Your Own Hole	~Music125/v4/54/c6/e4/54c6e459-524b-790c-80d6-5dee6cde1633/00724384295059.jpg	221|33597bcb-8c82-6882-de18-7e2c28188c67|8665126214156159651
+The Prodigy	The Fat of the Land	8688e410538bc27972791f4c	221|45936413-1ef6-988e-34ea-3e5ac6c727a0|2838928443270353189
+The Avalanches	Since I Left You	~Music115/v4/a2/13/79/a2137927-8f49-fcb7-9cbf-09801fea7d26/06UMGIM72874.rgb.jpg	112|c30f294e-d514-7a09-37cd-f0fdea349625|7895888132801784491
+Charli xcx	Brat	~Music221/v4/88/4e/63/884e6321-ad41-aab1-f6f0-20efcafcfd55/075679666130.jpg	221|3e663fc9-27f2-004b-af19-f9b2999af2b4|134464475060977142
+Bob Dylan	The Freewheelin' Bob Dylan	c7f7596cd80cbd6436086f80	221|9b95d0dc-f521-97b5-0a5b-ef2d9061dea9|17554021081344363110
+Bon Iver	For Emma, Forever Ago	bf7c317a63c4f128b8823406	221|c353ef07-9302-e169-0c7d-e9873f99c1db|15074454966550904398
+Simon & Garfunkel	Bookends	e67cbc6061edcdaa6f0cf570	221|b98ff72a-a075-4110-0477-3734863a56ee|8876939635675186117
+Taylor Swift	folklore	~Music125/v4/ca/f3/67/caf367a5-2cf6-6b2e-a891-97dc57b19f08/20UMGIM64216.rgb.jpg	211|05ad2bd6-f50a-2891-8f36-609b4d57096b|14325632043827142588
+Taylor Swift	Red	~Music221/v4/25/0d/7e/250d7e42-3a2f-19ac-f865-f1e04a4a1f97/12UMDIM01007.rgb.jpg	211|c4bf0627-2238-8705-f712-167e1cc95a7d|2642564076851602245
+Tracy Chapman	Tracy Chapman	~Music126/v4/b8/c4/31/b8c431e9-a67d-3917-72e5-be9f5a1ebc46/075596077460.jpg	221|6f5241a2-3e98-3c1f-3cda-11f34da680aa|3951335061988287211
+Phoebe Bridgers	Punisher	~Music115/v4/39/91/4f/39914f60-e9aa-4ae9-3962-44b0a5e5d570/656605150062.jpg	221|d0d20fa1-4db6-ee5f-4cc5-d7dd8facb031|9220669649194573759
+Sufjan Stevens	Illinois	712c76b4152918fb8d37c53d	211|433a9868-d74c-3c05-ffb9-13ae3aa5c706|6371164588810414149
+Beastie Boys	Licensed to Ill	~Music114/v4/e4/d7/81/e4d781e8-bd3f-486a-cd18-e9b3a7d12b34/00731452735126.rgb.jpg	221|38f022c8-a187-a078-1c96-7e4bc2abe579|17812634625468836235
+Frank Ocean	Channel Orange	7aede4855f6d0d738012e2e5	211|0bca75ed-4df1-d8db-3465-82c9a99e8992|6216326598107126064
+Fugees	The Score	~Music115/v4/c3/66/3f/c3663fe2-5c90-f701-93f8-54d5b56bc1df/888880608932.jpg	211|6027c81f-435a-1bad-394e-74218557c448|3515772158661717973
+Kanye West	The College Dropout	25b055377757b3cdd6f26b78	221|667b4062-31e1-7850-e327-c42fed72fd9d|3600379320864062213
+Kendrick Lamar	good kid, m.A.A.d city	2cd55246d935a8a77cb4859e	211|6c8b6925-647d-db57-2846-8cff9d02d565|3261562986439060143
+Lil Wayne	Tha Carter III	~Music221/v4/6c/f8/21/6cf8210e-4c82-2b9a-8213-0d3ce0df5bdb/08UMGIM10308.rgb.jpg	221|fd0dfe54-c072-ab69-69de-69f925c30297|9325826586491547348
+Nujabes	Modal Soul	~Music125/v4/79/7e/a1/797ea11f-b90c-c4c5-f874-6a6ccd2c22a7/HPD5.jpg	211|b28ceb79-3577-bf0b-ff7b-f6a1336e29cf|16455029955323036412
+OutKast	Stankonia	153b3d6495031cb813a7451c	221|d8830ff6-c347-08af-c6a9-42a22061b6c2|14860642198148606898
+SZA	Ctrl	06d56b057cce5797538a16d5	211|80930e81-73a0-f495-5ce7-46013e73ab6b|10823851631334035424
+TLC	CrazySexyCool	~Music115/v4/14/a8/69/14a86912-841d-3cb8-cf55-0439b15c6cab/dj.mjduepez.jpg	221|854d1ab6-85be-65d4-0c9a-6439800676be|784336923403827515
+Rihanna	Anti	~Music113/v4/b9/d9/2a/b9d92a2d-4c5c-bc7f-eec3-6cad3e3ae009/16UMGIM03372.rgb.jpg	211|36afbcc1-7bdf-8a91-3619-a245adaa8ab8|8879924755544031946
+John Coltrane	Blue Train	611ea3fb281f7956ffd33b77	211|4274bd86-1026-af36-de93-ba8ac03e9f8d|9135411222931316696
+Norah Jones	Come Away with Me	~Music122/v4/80/7b/02/807b023b-fb9e-de08-4c62-dd45d7d2317e/22UMGIM10696.rgb.jpg	221|a65aa9fe-7eb7-70d4-d1a8-8757db1f0a89|3340636523536486480
+Sade	Diamond Life	ad27e16c5f844ea1ad6797cd	125|30b24991-e873-53d6-e823-ba1907b4116b|14257358453064729220
+Billie Eilish	WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?	~Music115/v4/1a/37/d1/1a37d1b1-8508-54f2-f541-bf4e437dda76/19UMGIM05028.rgb.jpg	221|1d8b6e95-d71a-e542-e43b-e820fdbd0504|10441316218194274283
+Duran Duran	Rio	~Music221/v4/3d/42/36/3d42362f-2541-995b-db3b-f3b746af77a7/5021732387684.jpg	211|1a21ea76-c62a-50a8-2eff-198c292c1f88|7624527040927048081
+Eurythmics	Sweet Dreams (Are Made of This)	~Music128/v4/e6/b7/c0/e6b7c046-af63-77ab-d227-7015d4bb7aeb/888880792679.jpg	221|084696fe-bc36-8669-9dfc-4cf046e3ac55|16321209338738959129
+Kanye West	808s & Heartbreak	~Music115/v4/fb/5c/f2/fb5cf235-2ae9-34c3-1ddb-ef896fb14175/16UMGIM58688.rgb.jpg	221|f0aa0003-42a5-b79e-d524-f40bcd55f0b8|6312821299885041859
+Lana Del Rey	Norman Fucking Rockwell!	~Music126/v4/c6/5f/b9/c65fb9eb-da2f-89a9-b640-2fff1fc3a660/19UMGIM61350.rgb.jpg	211|80616d56-8057-743f-b1d5-40c6926b1ad0|15310435543583230596
+Lorde	Melodrama	~Music115/v4/8d/0d/15/8d0d1532-493b-52ec-6a29-a239ced6931b/17UMGIM81023.rgb.jpg	211|5298aa77-f5d0-e6b7-7f24-5d06409abfc8|4826261660034311199
+Madonna	Like a Prayer	~Music114/v4/20/3c/f5/203cf53d-689e-528f-29d7-ba33758254aa/mzi.rotbotfl.jpg	211|0b238289-52e2-2107-5531-181836267ed2|6726729811402686020
+Tame Impala	Currents	~Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg	221|77681ffc-56e6-813c-e1bc-d94a9b5893c1|570579359857462588
+Tame Impala	Lonerism	~Music115/v4/b7/40/9b/b7409bc6-24fa-b956-5613-4be8dc62be06/12UMGIM64219.rgb.jpg	211|a73a0d52-0e88-c5d0-051c-f93909a7d2f6|6138704619959495665
+Taylor Swift	1989	~Music211/v4/32/1d/8e/321d8e9e-d806-b545-fd30-5c7aef575abc/14UMGIM34829.rgb.jpg	211|18cd5b49-a2e2-f5a9-2a14-063768d33308|10473831074441555801
+Tears for Fears	Songs from the Big Chair	5e12c35cb4c848a927ef4b69	211|d8dca290-f445-0f78-f9d9-12104cf4ec3e|6118928587616054721
+Bruce Springsteen	Born in the U.S.A.	a43a6482e327d623bb0c0f77	221|cf976e1c-1769-1747-5b30-13b2bf122f4d|2930450612609077309
+Coldplay	A Rush of Blood to the Head	de09e02aa7febf30b7c02d82	221|aea62715-e6ae-9562-ba81-1f969a2ee2fa|9054259057357054559
+Coldplay	Parachutes	9164bafe9aaa168d93f4816a	221|66f31a76-a6ed-cb4c-f353-23310a7ae9a8|10593596652344378873
+Cyndi Lauper	She's So Unusual	ce023ce7dfdd5199bcdfd5a1	211|951ded3d-4e31-1452-42b6-cc36070a2204|10794841548233618528
+David Bowie	Blackstar	edaa573d262bc9eddca6519b	211|a6390181-57ed-ffab-f674-b65fc72ec360|7192440292032142189
+David Bowie	Hunky Dory	e464904cc3fed2b40fc55120	211|8521fdb8-4a46-2efa-8e9a-7a1e6474c1ae|15506151901672267484
+Deftones	White Pony	5c53799f473fa3e1a48c00ed	221|86a3cd88-0036-3828-a67b-8174790c0355|17335092681325376243
+Elvis Presley	Elvis Presley	e93d2246d92c8dd3e3edef7f	221|00208db7-4f5b-0350-1051-5f84e839b1df|14439384654385760245
+Interpol	Turn On the Bright Lights	14f8df9fb9c2d3056a994390	211|1241bae8-75b4-81a6-a240-45e198811e6e|2150200519001203114
+Korn	Korn	~Music114/v4/09/2b/e7/092be7d0-7697-220d-c000-97f366e723e4/mzi.anacpwuj.jpg	221|8e11d658-a045-6a72-ebb8-da95a2cc3d22|9626341967385658074
+Led Zeppelin	Led Zeppelin	6f2f499c1df1f210c9b34b32	211|e4456b07-1f2d-9eed-66ec-0f2ef6bdfefd|8740498446766306940
+MGMT	Oracular Spectacular	~Music115/v4/e5/06/cc/e506ccd5-56ec-3d4c-69f7-14900bea74f0/mzi.bbgsikee.jpg	221|5ed87fa5-68f7-f9e5-a5f6-73cb93e03a66|7498858739009811987
+My Chemical Romance	The Black Parade	~Music124/v4/56/99/8a/56998a1c-efe7-fdf0-2b1d-e2da88d8df52/093624917724.jpg	211|43b7319f-a7d5-bf19-e84e-104dd8b1fff2|13858174737944209864
+Nirvana	In Utero	c4f52ef8782f0e8ede4c1aaf	221|c8d2c14e-7628-66b5-69c0-49f99b3684bd|12296651630075683998
+Nirvana	MTV Unplugged in New York	36c5417732e53e23cb219246	211|afdc0ded-e403-87f7-c36f-cc2d5986ff3d|14417859313674607225
+Oasis	Definitely Maybe	820bf2b8036d5a2094daf3c6	211|ec8ea2ad-773c-af27-e5b4-fe229e5400b7|8436011174989032594
+Pink Floyd	The Wall	b694e89ba937dd2631ff584c	211|8a214193-f9e0-fbeb-aad5-6ca8b8420dbb|2628810625325580575
+Pink Floyd	Wish You Were Here	828e52cfb7bf22869349799e	221|ca73b075-9f43-5ba2-4a9c-494d2e2b1d6e|16835053037302358726
+Radiohead	In Rainbows	de3c04b5fc750b68899b20a9	221|760b0415-ed76-cc02-b688-1a49789dbc34|10830186063789872228
+Radiohead	Kid A	6c7112082b63beefffe40151	221|c5ebe37f-2f48-0daf-dfe3-2a138386925d|12219830978364632777
+Radiohead	The Bends	9293c743fa542094336c5e12	221|a8c2e649-2a9d-8c7c-060b-7aced7644752|7424058486766692978
+Santana	Abraxas	283cccda1ee115b8f44f1c8b	211|926d691a-5811-3500-1757-2553e0cc212b|12276019040190466737
+Smashing Pumpkins	Mellon Collie and the Infinite Sadness	~Music115/v4/ca/ce/b2/caceb2ed-50f0-c666-e4d0-165a0a1541fc/13UABIM04008.rgb.jpg	211|fa34b886-904f-7f45-44e8-fb7487f016a0|2265496161501541934
+Supertramp	Breakfast in America	a924b911ffbb6aab25c48a8a	221|ec5aaedf-7493-6df9-f18f-8c0388ad67d3|7892337859087768596
+The Beatles	Revolver	28b8b9b46428896e6491e97a	211|99098388-9516-8d3b-df47-594bf758d1c2|1133000424273343422
+The Beatles	Rubber Soul	ed801e58a9ababdea6ac7ce4	211|740ead5d-a518-3b89-42b7-18080c270872|18211500609417818063
+The Beatles	Sgt. Pepper's Lonely Hearts Club Band	34ef8f7d06cf2fc2146f420a	221|2b5967b0-a5ee-bf1c-2898-180985b27caa|2648972463908296657
+The Jimi Hendrix Experience	Electric Ladyland	522088789d49e216d9818292	221|8d654f57-f052-846a-9c29-504723061962|4356757738059144967
+The Offspring	Smash	~Music116/v4/0a/a7/73/0aa773c6-b990-b2c8-6654-cc162501d0f3/0045778643264.png	221|2fda5110-d19a-7e7e-63e8-b9d6f6d4d59f|11131267856223947476
+The Rolling Stones	Sticky Fingers	a1d9c9969f2a7ed27e449a3c	211|dc12632b-703c-2ca1-ae4e-8512b77e668f|16253787599170732766
+The xx	xx	~Music221/v4/28/44/8e/28448e14-19be-438b-bc9b-8c1d3f68f578/609008295069.png	221|4a1de930-f0f2-484c-eea9-7d46bcd89de8|11582686532983847296
+U2	Achtung Baby	~Music116/v4/fe/5e/4f/fe5e4f79-c74f-c39e-39dc-4c8a952b9665/17UMGIM98829.rgb.jpg	211|5805552a-bbb8-f2e3-8d76-f062b4be5874|16303709700552381316
+Various Artists	Pulp Fiction: Music From the Motion Picture	e49c89a7fc51a391fdbda374	211|621f9315-692c-367b-fd5b-7e2fe28e5d10|9150088664166504743
+Wings	Band on the Run	be7a3a1e2d663eea2918e5a3	221|4ecc646a-8a9c-cb9c-3d19-aa4e335563be|16725570726106470682
+Mike Oldfield	Tubular Bells	631093c9071b1211de4be4c1	211|d0ad9ffc-9b15-847c-857f-c82546f4fe31|5838067582588501290
+Jethro Tull	Aqualung	~Music115/v4/0a/a0/6f/0aa06f12-dcc9-1096-77cd-783af1bc393f/dj.kzxxwyvz.jpg	211|4910f435-9043-36c1-d43f-fabf6bc92ff9|2339058477304528151
+Toto	Toto IV	ebd6d20c0082524244ef83df	211|bb3d07a3-b3af-2c99-5c9f-eb72796268c2|11871467005041854011
+Metallica	Ride the Lightning	9ad3e9959f48d513886b8933	211|d2f814ed-a48d-becc-f4bd-489d1a89b104|6373597021972057819
+Mitski	Be the Cowboy	c428f67b4a9b7e1114dfc117	221|ed8c5621-e18f-a134-c49e-81a66846c85f|12599772834971783225
+LCD Soundsystem	Sound of Silver	e6272ad26e7a55bc342a6dd0	221|f029fd0f-209d-908c-f95a-18b30c54d768|3161069024874199241
+Dua Lipa	Future Nostalgia	~Music116/v4/6c/11/d6/6c11d681-aa3a-d59e-4c2e-f77e181026ab/190295092665.jpg	211|59dc4dda-93ff-8f1c-c536-f005f6ea6af5|3066686759813252385
+Michael Jackson	Off the Wall	2b74bf21c7e4f56758610949	211|7f8bbe6e-22e6-fd31-9592-7b0cdb72097b|6833962377729231084
+Prince	1999	~Music20/v4/b7/f7/51/b7f75189-e6d0-21e0-caf2-c2b5acbb6f33/dj.rpyatgbj.jpg	211|9f61901a-ad1e-5d03-210d-a68e3ed8af98|1053844714447175007
+Stevie Wonder	Innervisions	ea8ab1a548312b79ac955266	221|1e2143c3-df8b-0612-70af-f1957f6d75cc|10487360586205121425
+Stevie Wonder	Talking Book	~Music114/v4/62/61/61/626161c0-f4d7-e6ff-8586-768340ef278f/00602537002382.rgb.jpg	211|594b880c-4744-0510-775c-73d8b06567e8|14855748840810986812
+Whitney Houston	Whitney Houston	~Music221/v4/d4/e7/4b/d4e74b10-3476-3471-4b74-60a05103f876/196872754551.jpg	211|b185d26b-9276-33ee-c055-e467b46a55dd|4872726869982095832
+George Michael	Faith	~Music125/v4/87/29/d2/8729d243-f06f-e588-3ddf-ffa87a2ce17e/mzi.yupygcca.jpg	211|3bbafcda-8454-2df5-300a-3a215beb4abb|17008812206809633065
+Bad Bunny	Un Verano Sin Ti	~Music112/v4/3e/04/eb/3e04ebf6-370f-f59d-ec84-2c2643db92f1/196626945068.jpg	211|eec16130-2d09-e5a6-891e-21178c56436a|507894679185476986
+Bob Marley & The Wailers	Legend	413a6c2c7b296d98171e5e21	211|0896b437-f975-f94d-52d5-06c5b0c4c937|16842992457304565935
+Manu Chao	Clandestino	~Music211/v4/8b/46/05/8b4605ed-4f64-72c0-a618-e041b5b4270e/5060281616937_cover.jpg	221|9480e56b-d1bf-e6f8-af0a-5d3bb5a4b35c|916047728900147163
+John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0973a0776f8f525	221|ab67f441-b14f-1902-f353-4100c6e932aa|4470349713199856556`;
+  function starInit() {
+    const by = new Map(STARS.split('\n').map(l => { const [a, b, u, v] = l.split('\t'), [n, id, mz, sx] = v.split('|'); return [a + '\t' + b, {
+      u: u[0] === '~' ? `https://is1-ssl.mzstatic.com/image/thumb/${u.slice(1)}/600x600bb.jpg` : 'https://i.scdn.co/image/ab67616d0000b273' + u,
+      v: `https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview${n}/v4/${id.slice(0, 2)}/${id.slice(2, 4)}/${id.slice(4, 6)}/${id}/mzaf_${mz}.${sx || 'plus.aac.p'}.m4a` }]; }));
+    for (const c of CARDS) { const s = by.get(c.card.artist + '\t' + c.card.album); if (s && !c.card.tier) { c.star = true; c.pv = s.v; if (!c.card.coverUrl) c.card.coverUrl = s.u; } }
+  }
+  // ══ 試用版：修歌（2026-12-22 店主：「現在不夠有趣　另外用副本製作一個試用版　讓這個選歌遊戲更好玩更多樂趣」）══════════════
+  // 一台歌壞掉了，三條滾筒狂轉。三顆輪子各管一種壞法，也就是三個煞車：轉對一顆，歌好一分、封面清楚一分、滾筒喀一聲停住一條；
+  // 三條全停＝修好了，聲音掐斷半秒再整個打開、封面彈出來。
+  //   修好以後輪子從煞車變成方向盤：往躁那邊扳，歌就跟著變躁，放手就往那個方向找下一台；扳到底＝直接去最躁的那一頭（見 gAim）。骰子鍵＝不挑方向。
+  //   黑膠鍵＝收進袋子（還沒修好就按＝盲收，當場揭曉）。袋子只有五格，滿了要換掉一張；放掉的在下一台收訊的那一秒還撿得回來。
+  //   輕輕撥只有撥的那顆會跑掉（近、快、好修），扳到底三顆全壞、怪台多，但也容易撞到大牌——每一下都自己決定要不要賭。
+  //   時間到還沒修好＝溜走，燒掉一支真空管；修好大牌補回一支。按收工＝袋子全帶走；硬撐到三支燒光＝斷電，袋子裡的一張一張掉，只來得及救一張。
+  //   越後面越趕、怪台越多（會飄／倒著播／沒畫面／輪子接反／輪子纏住）。
+  // 沒開聲音照樣玩得完：封面的六種壞法跟聲音一一對應（見 bkPaint）。
+  // 零件全用現成的：類別／子類別／等級滾筒＝拉霸、三顆燈＝煞住幾條、水表＝訊號與年份、搜尋列的琥珀液晶＝機器講話、撥桿＝換模式。
+  const AXES = ['x', 'y', 'z'], REEL_OF = { x: 'genre', y: 'sub', z: 'grade' };
+  const AX_LO = { x: '靜', y: '輕', z: '冷' }, AX_HI = { x: '躁', y: '重', z: '暖' };   // 跟輪子旁邊印的字一樣
+  const BAG_N = 5, TUBE_N = 3, G_SPAN = 34, G_BREAK = 8, G_DWELL = .07;
+  const xyz = v => ({ x: v, y: v, z: v });
+  const G = { on: false, st: 'off', paused: false, n: 0, tok: 0, c: null, img: null, twist: '', next: null, used: new Set(), artists: new Set(), bag: [], tubes: TUBE_N, hot: 0, log: [],
+    tol: 5, t: xyz(50), base: xyz(50), lk: xyz(0), pl: xyz(0), dw: xyz(0), over: xyz(0), es: xyz(0), held: xyz(false), aims: {}, aim: null, steer: null, prev: null, wonAt: 0, ms: 0, left: 0, lim: 1, timed: false, run: false, touched: false, lastAx: 'x',
+    msg: '', sayT: 0, hintAt: 0, raf: 0, last: 0, odoAt: 0, txtAt: 0, bkAt: 0, tickAt: 0, tickPos: xyz(0), swap: false, blind: false, wave: 0, sum: null, first: false };
+  const LS = { get(k, d) { try { const v = JSON.parse(global.localStorage.getItem('dipTuneLab' + k)); return v === null ? d : v; } catch (_) { return d; } }, set(k, v) { try { global.localStorage.setItem('dipTuneLab' + k, JSON.stringify(v)); } catch (_) {} } };
+  const SAVED = new Set(LS.get('Stars', []));   // 修好過的星（卡的雜湊），在星圖上一直亮著
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const vibe = p => { try { global.navigator.vibrate?.(p); } catch (_) {} };
+  const gWait = ms => new Promise(r => setTimeout(r, ms));
+  const gLater = (ms, fn) => { const tok = G.tok; setTimeout(() => { if (tok === G.tok && G.on) fn(); }, ms); };
+  const lockedN = () => G.lk.x + G.lk.y + G.lk.z;
+
+  // ── 機器講話：搜尋列的琥珀液晶（輸入框的提示字），最多 11 個全形字，只用 DotGothic16 有的字（沒有：甩、撿、跑、哪、溫、錄）；點進去搜尋時讓回「藝人或專輯」 ──
+  function gSay(t, next, ms) { clearTimeout(G.sayT); G.msg = t; if (el.search && document.activeElement !== el.search) el.search.placeholder = t; if (el.say) el.say.textContent = t; G.hintAt = performance.now(); if (next) G.sayT = setTimeout(() => { if (G.on && G.msg === t) gSay(typeof next === 'function' ? next() : next); }, ms || 1500); }
+
+  // ── 修歌的音效：全部現場合成，走原本的調頻音效那個 context，不經過效果鏈 ──
+  let sfxNoise = null;
+  function beep(type, f0, f1, dur, vol, at) {
+    if (!state.audioOn || !AC || AC.state !== 'running') return; const t = AC.currentTime + (at || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + .02);
+  }
+  function hiss(f, q, dur, vol, at, f1) {
+    if (!state.audioOn || !AC || AC.state !== 'running') return; const t = AC.currentTime + (at || 0); if (!sfxNoise || sfxNoise.sampleRate !== AC.sampleRate) sfxNoise = pinkBuffer(AC);
+    const s = AC.createBufferSource(), b = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = sfxNoise; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f, t); if (f1) b.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(b).connect(g).connect(AC.destination); s.start(t, Math.random()); s.stop(t + dur + .02);
+  }
+  const SND = {
+    tick(k, near) { beep('square', { x: 820, y: 980, z: 1160 }[k] * (1 + near * .7), 400, .016, .008 + near * .016); },
+    lock(n) { const f = [150, 190, 240][n - 1]; hiss(2600, .8, .03, .5); beep('square', f * 2, f, .07, .07); beep('square', f * 5, f * 4, .03, .03, .045); },
+    free() { hiss(1500, .8, .03, .25); beep('square', 210, 120, .06, .04); },
+    pass() { beep('square', 1500, 1500, .03, .02); beep('square', 2000, 2000, .03, .016, .035); },
+    clunk(far) { hiss(1800, .8, .03, .35); beep('square', far ? 300 : 230, 120, .06, .06); if (far) beep('square', 700, 700, .04, .03, .05); },
+    gone(up) { hiss(up ? 700 : 3000, .6, .26, .4, 0, up ? 5200 : 260); },
+    pull() { for (let i = 0; i < 7; i++) beep('square', 240 + i * 26, 160, .025, .035, i * .045); hiss(500, .7, .5, .22, .1, 2600); },
+    win(big) { hiss(900, .5, .22, .6, 0, 5200); beep('square', 90, 48, .22, .1); (big ? [523, 659, 784, 1047, 1319] : [784, 1047]).forEach((f, i) => beep('square', f, f, .09, .03, .05 + i * .07)); },
+    keep() { beep('square', 420, 880, .09, .035); hiss(1200, .8, .05, .4, .26); beep('square', 170, 110, .07, .07, .26); },
+    drop() { hiss(2400, .7, .28, .25, 0, 500); },
+    lost() { beep('sawtooth', 320, 46, .8, .035); hiss(1800, .5, .9, .35, 0, 300); },
+    tube() { hiss(4200, .7, .07, .9); beep('square', 1900, 240, .12, .05); hiss(700, .6, .5, .2, .06, 200); },
+    no() { beep('square', 150, 130, .08, .05); beep('square', 150, 130, .08, .05, .11); },
+  };
+
+  // ── 壞掉的封面：像一台沒調好的老電視 ─────────────────────────────────────────────────
+  // 三個誤差各管一種毛病，往哪邊壞看得出來，跟聲音是同一件事：
+  //   能量 太靜＝沒電：畫面慢慢往下滾、變暗（歌也變慢變低）；太躁＝電太強：往上狂滾、橫向撕裂（歌變快變尖）
+  //   質地 太輕＝只剩幾條線（只剩高音）；太重＝大塊方塊（悶住）
+  //   溫度 太冷＝泛藍、下雪花（沙沙聲）；太暖＝泛紅、熱氣晃動、過曝（破音）
+  // 只用 drawImage 與色塊，不讀像素：跨網域的封面也能畫
+  const BK_S = 72, BK_R = 288;
+  const BK = { cv: null, g: null, tmp: null, cpy: null, img: null, snow: null, roll: 0, pop: 0, kick: 0, turn: false, dark: false };
+  function bkInit() {
+    if (BK.cv) return; const mk = n => { const c = document.createElement('canvas'); c.width = c.height = n; return c; };
+    BK.cv = mk(BK_R); BK.cv.className = 'tune-bk'; BK.g = BK.cv.getContext('2d'); BK.tmp = mk(128); BK.cpy = mk(BK_R);
+    BK.snow = [.05, .1, .17, .26, .36].map(d => [0, 1, 2].map(() => { const c = mk(BK_S), g = c.getContext('2d'); for (let y = 0; y < BK_S; y++) for (let x = 0; x < BK_S; x++) if (Math.random() < d) { const v = 90 + Math.random() * 150 | 0; g.fillStyle = `rgba(${v},${v},${v + 12},${(.4 + Math.random() * .5).toFixed(2)})`; g.fillRect(x, y, 1, 1); } return c; }));
+  }
+  // 沒有封面的：用卡的雜湊排一塊固定的色塊當底，照樣能修
+  function bkStandIn(c) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = BK_S; const g = cv.getContext('2d'); let h = c.h || 7; const r = () => (h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0) / 4294967296;
+    const col = CELL_COLOR[c.cell] || '#8d9478'; g.fillStyle = '#14161a'; g.fillRect(0, 0, BK_S, BK_S);
+    for (let i = 0; i < 26; i++) { g.globalAlpha = .25 + r() * .6; g.fillStyle = r() < .6 ? col : '#e9e2c8'; const w = 6 + Math.floor(r() * 5) * 6, hh = 6 + Math.floor(r() * 4) * 6; g.fillRect(Math.floor(r() * 12) * 6, Math.floor(r() * 12) * 6, w, hh); }
+    return cv;
+  }
+  const POP_N = [5, 9, 16, 30, 56, 110], POP_MS = 50;
+  function bkPaint(now, dt, e) {
+    const { g, tmp, cpy, img } = BK, R = BK_R, S = BK_S; if (!g || !img) return; const px = n => n * R / S, rnd = Math.random;
+    const slow = Math.max(0, -e.x), fast = Math.max(0, e.x), lt = Math.max(0, -e.y), hv = Math.max(0, e.y), cold = Math.max(0, -e.z), hot = Math.max(0, e.z);
+    const t = tmp.getContext('2d'); let n = hv > 0 ? Math.max(4, Math.round(44 * Math.pow(5 / 44, Math.pow(hv, .75)))) : 44;
+    if (BK.pop) n = POP_N[Math.min(5, Math.floor((now - BK.pop) / POP_MS))];   // 修好那一下：解析度一階一階衝上去
+    t.imageSmoothingEnabled = true; t.imageSmoothingQuality = 'high'; t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, n, n);
+    if (BK.turn && !BK.pop) t.setTransform(-1, 0, 0, -1, n, n);   // 倒著播的那台：封面也是倒的
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, sq = Math.min(iw, ih); t.drawImage(img, (iw - sq) / 2, (ih - sq) / 2, sq, sq, 0, 0, n, n);   // 不是正方形的封面：取中間那塊，跟修好後的原圖對得上
+    // 上下滾：越不準滾越快；準了就往最近的一格歸位
+    if (e.x) BK.roll += (slow ? 3 + 58 * slow : -(5 + 120 * fast)) * dt; else { const r = ((BK.roll % S) + S) % S, to = r > S / 2 ? S : 0; BK.roll = r + (to - r) * Math.min(1, dt * 14); if (Math.abs(BK.roll - to) < .6) BK.roll = 0; }
+    if (RM_FX) BK.roll = e.x * S * .45; if (BK.pop) BK.roll = 0;
+    const ry = px(Math.round(((BK.roll % S) + S) % S));
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.imageSmoothingEnabled = false; g.fillStyle = '#05060a'; g.fillRect(0, 0, R, R);
+    g.drawImage(tmp, 0, 0, n, n, 0, ry, R, R); if (ry) g.drawImage(tmp, 0, 0, n, n, 0, ry - R, R, R);
+    if (BK.pop) { const u = (now - BK.pop) / (POP_MS * 6); if (u < .3) { g.globalAlpha = 1 - u / .3; g.fillStyle = '#fff'; g.fillRect(0, 0, R, R); g.globalAlpha = 1; } return; }
+    if (BK.dark) {   // 這台沒有畫面：整片雪花，只能用聽的
+      g.fillStyle = '#05060a'; g.fillRect(0, 0, R, R); const d = BK.snow[3], v = RM_FX ? 0 : Math.floor(rnd() * 3), ox = RM_FX ? 0 : Math.floor(rnd() * S), oy = RM_FX ? 0 : Math.floor(rnd() * S);
+      for (const [x, y] of [[ox, oy], [ox - S, oy], [ox, oy - S], [ox - S, oy - S]]) g.drawImage(d[v], px(x), px(y), R, R); return; }
+    if (slow) { g.globalAlpha = slow * .5; g.fillStyle = '#05060a'; g.fillRect(0, 0, R, R); g.globalAlpha = 1; }
+    if (hot || cold) { const k = Math.max(hot, cold); g.globalCompositeOperation = 'multiply'; g.globalAlpha = Math.min(1, .18 + k * .9); g.fillStyle = hot ? '#ff5a3c' : '#3f7bff'; g.fillRect(0, 0, R, R);
+      g.globalCompositeOperation = 'screen'; g.globalAlpha = .22 * k; g.fillStyle = hot ? '#ff3a1a' : '#1a4cff'; g.fillRect(0, 0, R, R); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
+    if (hot) { const c = cpy.getContext('2d'); c.globalCompositeOperation = 'copy'; c.drawImage(BK.cv, 0, 0); g.globalCompositeOperation = 'lighter'; g.globalAlpha = hot * .7; g.drawImage(cpy, 0, 0); g.globalAlpha = hot * .16; g.fillStyle = '#ffd9a0'; g.fillRect(0, 0, R, R); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+      c.drawImage(BK.cv, 0, 0); const ph = RM_FX ? 0 : now / 110; for (let y = 0; y < S; y += 3) { const dx = Math.round(Math.sin(y * .32 + ph) * 5.5 * hot); if (dx) g.drawImage(cpy, 0, px(y), R, px(3), px(dx), px(y), R, px(3)); } }
+    if (fast) { const c = cpy.getContext('2d'); c.globalCompositeOperation = 'copy'; c.drawImage(BK.cv, 0, 0); const m = RM_FX ? 0 : Math.round(fast * 10); for (let i = 0; i < m; i++) { const y = Math.floor(rnd() * S), h = 1 + Math.floor(rnd() * 5), dx = Math.round((rnd() - .5) * 36 * fast); g.drawImage(cpy, 0, px(y), R, px(h), px(dx), px(y), R, px(h)); } }
+    if (lt) { const gap = 1 + Math.round(lt * 3); g.fillStyle = '#05060a'; g.globalAlpha = .42 + .5 * lt; for (let y = -gap; y < S; y += gap + 1) g.fillRect(0, px(y + 1), R, px(gap)); g.globalAlpha = 1; }
+    if (BK.kick) { const u = (now - BK.kick) / 130; if (u < 1) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = (1 - u) * .4; g.fillStyle = '#fff3c8'; g.fillRect(0, 0, R, R); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; } else BK.kick = 0; }   // 鎖上一條：閃一下
+    if (cold) { g.globalAlpha = cold * .46; g.fillStyle = '#05060a'; g.fillRect(0, 0, R, R); g.globalAlpha = 1;
+      const d = BK.snow[Math.min(3, Math.floor(cold * 4))], v = RM_FX ? 0 : Math.floor(rnd() * 3), ox = RM_FX ? 0 : Math.floor(rnd() * S), oy = RM_FX ? 0 : Math.floor(rnd() * S);
+      for (const [x, y] of [[ox, oy], [ox - S, oy], [ox, oy - S], [ox - S, oy - S]]) g.drawImage(d[v], px(x), px(y), R, R); }
+    // 接縫那條黑帶最後畫：畫面再爛都看得到它往上還是往下滾（能量太躁還是太靜）
+    if (ry && Math.abs(e.x) > .01) { const y = ry - px(3); g.fillStyle = '#05060a'; g.fillRect(0, y, R, px(6)); g.fillStyle = 'rgba(233,226,200,.5)'; g.fillRect(0, y, R, px(1)); g.fillRect(0, y + px(5), R, px(1)); }
+  }
+  // 壞掉的字：沒修好前盤名、藝人名是亂碼，煞住越多條、露出的字越多（位置固定，像慢慢解開）
+  const isWide = ch => /[\u1100-\u115f\u2e80-\u9fff\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]/.test(ch);
+  const NARROW = '0123456789#%&*+=<>/?', WIDE = 'アイウエオカキクケコサシスセソ';
+  function garble(txt, k) { let o = '', i = 0; for (const ch of String(txt)) { i++; if (/\s/.test(ch) || (mix(fnv(txt + i)) % 1000) / 1000 < k) { o += ch; continue; } const s = isWide(ch) ? WIDE : NARROW; o += s[Math.floor(Math.random() * s.length)]; } return o; }
+
+  // ── 拉霸滾筒：蓋在三顆篩選滾筒上（原本的字條只是藏起來）；離目標越遠轉越快，輪子就是煞車 ──
+  const REELS = {};
+  function reelBuild() {
+    for (const k of AXES) { if (REELS[k]) continue; const f = REEL_OF[k], d = el.console.querySelector(`.tune-flt[data-k="${f}"] .fdrum`), box = document.createElement('div');
+      box.className = 'tune-slot tune-reel'; box.style.cssText = `--rh:4.8cqw;font-size:${f === 'grade' ? '2.9' : '3.27'}cqw`; box.innerHTML = '<div class="ss"></div>';
+      REELS[k] = { k, d, box, ss: box.firstElementChild, led: el.console.querySelector(`.tune-fled[data-k="${f}"]`), items: [], sp: [], pos: Math.random() * 5, v: 0, mode: 'idle', a: 0, b: 0, t0: 0, at: -1 }; }
+  }
+  const shuffled = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function reelPool(k, g) {
+    if (k === 'x') return FILTER_OPTS.genre.slice(1).map(o => o[1]);
+    if (k === 'y') return shuffled(SUBS && g && SUBS[g] ? SUBS[g].slice(1).map(x => x[1]) : Object.values(SUB_SHORT)).slice(0, 12);
+    return ['經典5★', '冷門4★', '硬蕊3★', '經典4★', '冷門5★', '硬蕊5★', '經典3★', '冷門3★', '硬蕊4★', '殿堂', '異端', '流亡'];
+  }
+  const reelHtml = x => `<span>${esc(x).replace(/★/g, STAR)}</span>`;
+  function reelFill(r, g) { r.items = shuffled(reelPool(r.k, g)); while (r.items.length < 8) r.items = r.items.concat(r.items); r.ss.innerHTML = r.items.concat(r.items, r.items.slice(0, 3)).map(reelHtml).join(''); r.sp = [...r.ss.children]; r.at = -1; r.pos = Math.floor(Math.random() * r.items.length); }
+  const reelDraw = r => { const n = r.items.length || 1; r.ss.style.transform = `translateY(calc(var(--rh) * ${(-((((r.pos % n) + n) % n) + n)).toFixed(3)}))`; };
+  function reelsOn() { reelBuild(); for (const k of AXES) { const r = REELS[k]; if (!r.box.isConnected) r.d.appendChild(r.box); r.d.classList.add('slotting'); r.box.classList.remove('hit', 'dead'); r.led.classList.remove('on'); reelFill(r); r.mode = 'spin'; r.v = 20 + Math.random() * 8; reelDraw(r); } }
+  function reelsOff() { for (const k in REELS) { const r = REELS[k]; r.box.remove(); r.d.classList.remove('slotting'); r.mode = 'idle'; } }
+  // 停在目標字：把字放到前面第 n 格，衝過頭一點再彈回來
+  function reelStop(k, txt, ahead) {
+    const r = REELS[k]; if (!r) return; const n = r.items.length, at = Math.floor(r.pos) + (ahead || 4), i = ((at % n) + n) % n; r.items[i] = txt;
+    r.sp.forEach((s, j) => { if (j % n === i) { s.innerHTML = reelHtml(txt).slice(6, -7); s.className = 'h'; } else s.className = ''; });
+    r.a = r.pos; r.b = at; r.t0 = performance.now(); r.mode = 'stop'; r.box.classList.add('hit'); r.led.classList.add('on');
+  }
+  function reelFree(k) { const r = REELS[k]; if (!r) return; r.mode = 'spin'; r.box.classList.remove('hit'); r.led.classList.remove('on'); }
+  function reelsStep(dt, now) {
+    for (const k of AXES) { const r = REELS[k]; if (!r || r.mode === 'idle' || r.mode === 'set') continue;
+      if (r.mode === 'stop') { const u = Math.min(1, (now - r.t0) / 400), s = 1.9, e = 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2); r.pos = r.a + (r.b - r.a) * e; if (u >= 1) { r.mode = 'set'; r.pos = r.b; } }
+      else { const want = G.st === 'load' ? 27 : r.mode === 'fade' ? 0 : 1.6 + 25 * Math.pow(Math.min(1, Math.abs(G.es[k])), .75); r.v += (want - r.v) * Math.min(1, dt * (r.mode === 'fade' ? 2.4 : 8)); r.pos += r.v * dt * (RM_FX ? .15 : 1); if (r.mode === 'fade' && r.v < .3) r.mode = 'set'; }
+      reelDraw(r); }
+  }
+  const TIER_ZH = { hall: '殿堂', pearl: '流亡', heresy: '異端' };
+  const gLevel = c => { const d = c.card; if (d.tier) return TIER_ZH[d.tier] || '殿堂'; const s = [['經典', +d.classic || 0], ['冷門', +d.obscurity || 0], ['硬蕊', +d.accessibility || 0]].sort((a, b) => b[1] - a[1])[0]; return s[1] ? `${s[0]}${s[1]}★` : '未分級'; };
+  const gGenre = c => (FILTER_OPTS.genre.find(o => o[0] === c.card.genres?.[0]) || [0, '未分類'])[1];
+  function gSub(c) { const g = c.card.genres?.[0], p = (c.subs || []).find(s => s.startsWith(g + '/')) || c.subs?.[0]; if (!p) return NAMES[c.cell] || '其他'; const [gg, id] = p.split('/'); return (SUBS?.[gg]?.find(o => o[0] === id) || [0, SUB_SHORT[p] || NAMES[c.cell]])[1]; }
+  const reelText = (k, c) => k === 'x' ? gGenre(c) : k === 'y' ? gSub(c) : gLevel(c);
+  // ── 挑下一台：前面都是多半認得的盤，越後面越偏、也越容易遇到大牌（頂點牌）──
+  const LVL = c => ({ cl: +c.card.classic || 0, ob: +c.card.obscurity || 0 });
+  const KIND = {
+    star: c => !!c.star,
+    known: c => !c.card.tier && LVL(c).cl >= 5 && LVL(c).ob <= 2,
+    near: c => !c.card.tier && LVL(c).cl >= 4 && LVL(c).ob <= 3,
+    deep: c => !c.card.tier && LVL(c).ob >= 3 && LVL(c).cl >= 3,
+    apex: c => !!c.card.tier,
+  };
+  function gKind(n, far) {
+    if (far && Math.random() < .28) return 'apex'; if (n <= 3) return 'star';
+    const u = Math.random(), a = Math.min(.18, .05 + n * .008); if (u < a) return 'apex';
+    const v = (u - a) / (1 - a), d = Math.min(.55, .15 + n * .03); return v < d ? 'deep' : v < d + .3 ? 'near' : Math.random() < .5 ? 'star' : 'known';
+  }
+  // 連三首都修得很快：先去找一張大牌放著，找到了才說「骰子有大牌」——骰子就一定是它
+  function gHot() { const p = gPrep('apex'); G.next = G.hotP = p; p.then(x => { if (G.next !== p || !x?.c.card.tier) return; G.lucky = true; G.hot = 0; if ((G.st === 'won' || G.st === 'kept') && performance.now() - G.wonAt > 1500) gSay(gIdle()); }); }
+  const KIND_2 = { star: 'known', known: 'near', near: 'deep', deep: 'near', apex: 'known' };   // 找不到這種的，退而求其次
+  // 在 SCAN 先設好的篩選（類別、等級、只看我的唱片櫃）照樣算數；這一輪出現過的、同一位藝人的不再出
+  // s＝甩輪子指定的方向：從 s.c 這張往 s.k 軸的 s.dir 那邊走；近的＝同一種音樂、另外兩軸差不多、只往那邊多走一段（先放寬名氣，最後才放寬曲風），到底＝那一頭最極端的 8%
+  function gToward(s) {
+    const f = s.c, a = 'p' + s.k, room = s.dir > 0 ? 100 - f[a] : f[a], o = AXES.filter(k => k !== s.k);
+    return (c, k) => { if (s.far) return s.dir > 0 ? c[a] >= 92 - k * 5 : c[a] <= 8 + k * 5; const d = (c[a] - f[a]) * s.dir; return (k > 2 || !f.card.genres?.length || f.card.genres.some(g => c.card.genres?.includes(g))) && d >= Math.min(9, room * .25) && d <= 42 && o.every(b => Math.abs(c['p' + b] - f['p' + b]) <= 22 + k * 11); };
+  }
+  function gPick(kind, s) {
+    const to = s && gToward(s), ok = (i, k) => { const c = CARDS[i]; return passes(i) && (!to || to(c, k)) && !G.used.has(i) && !(state.audioOn && c.card.previewUnavailable) && (k > 1 || !G.artists.has(c.card.artist)) && (k > 1 || KIND[k ? KIND_2[kind] : kind](c)); };
+    if (!PASS && !to) for (let t = 0; t < 600; t++) { const i = Math.floor(Math.random() * N); if (ok(i, 0)) return CARDS[i]; }
+    for (let k = 0; k < 4; k++) { const a = []; for (let i = 0; i < N; i++) if (ok(i, k)) a.push(i); if (a.length) return CARDS[a[Math.floor(Math.random() * a.length)]]; }
+    if (to) return gPick(kind);   // 那個方向沒有了（篩選太窄）：就近隨便挑
+    if (G.used.size) { G.used.clear(); G.artists.clear(); for (const b of G.bag) G.used.add(b.c.i); const a = []; for (let i = 0; i < N; i++) if (passes(i) && !G.used.has(i)) a.push(i); if (a.length) return CARDS[a[Math.floor(Math.random() * a.length)]]; }
+    return null;
+  }
+  const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), gWait(ms).then(() => null)]);
+  function gImg(url) {
+    const one = u => new Promise(r => { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.alt = ''; im.onload = () => r(im.naturalWidth ? im : null); im.onerror = () => r(null); im.src = u; });
+    const hi = holoSrc(url); return within(one(hi).then(im => im || (hi !== url ? one(url) : null)), 4500);
+  }
+  // ── 備貨：一次找三台，誰的封面跟試聽先到就先上；晚到的放到架上，下次方向對得上就直接拿，不用再等 ──
+  const STOCK = [], gHas = x => x.img && (x.url || !x.on);
+  function gFetch(c) {
+    const card = c.card, x = { c, img: null, url: '', on: !!(state.audioOn && cfg.player?.prefetch) }, look = () => (cfg.listCover || cfg.resolveCover)?.(card), show = u => { if (!u) return null; card.coverUrl = u; return gImg(u); };
+    x.p = Promise.all([
+      x.on ? c.pv ? (x.url = c.pv) : within(cfg.player.prefetch({ artist: card.artist, album: card.album, spotify: false, youtube: false, itunes: true }), 5000).then(r => { x.url = r?.itunesData?.tracks?.find?.(t => t?.previewUrl)?.previewUrl || ''; }) : 0,
+      within(card.coverUrl || look(), 5000).then(show).then(im => im || !c.star ? im : within(look(), 5000).then(show)).then(im => { x.img = im; }),
+    ]).then(() => x, () => x);
+    return x;
+  }
+  function gWarm(x) { if (x?.url) { if (unlocked && cfg.player.warmAlbum && !x.c.pv) cfg.player.warmAlbum({ artist: x.c.card.artist, album: x.c.card.album })?.catch?.(() => {}); else try { fetch(x.url, { mode: 'cors', cache: 'force-cache' }).catch(() => {}); } catch (_) {} } return x; }
+  function gPrep(kind, s) {
+    const to = s && gToward(s), i = STOCK.findIndex(x => x.c !== G.c && passes(x.c.i) && (x.url || !state.audioOn) && (to ? to(x.c, 0) : KIND[kind](x.c)));
+    if (i >= 0) return Promise.resolve(gWarm(STOCK.splice(i, 1)[0]));
+    return new Promise(res => {
+      let left = 0, tries = 0, best = null, done = false; const fin = x => { if (!done) { done = true; res(gWarm(x)); } };
+      const add = () => { const c = gPick(kind, s); if (!c) return; G.used.add(c.i); left++; tries++; const x = gFetch(c); best = best || x;
+        x.p.then(() => { left--; if (gHas(x)) { if (done) { if (STOCK.length < 6) STOCK.push(x); } else fin(x); return; } if (x.img && !best.img) best = x; if (!done && tries < 7) add(); if (!left) fin(best); }); };
+      for (let k = 0; k < 3; k++) add(); if (!left) fin(null); setTimeout(() => fin(best), 5200);   // 太久就先開：封面晚到再補上（見 gOpen）
+    });
+  }
+
+  // ── 全像板：修歌時封面換成壞掉的那張 canvas，板子跟光束先是沒顏色的灰，修好才染上這張的頻率顏色 ──
+  const TINT_OFF = '#c9c2aa', TIER_COLOR = { hall: '#ffd34d', pearl: '#dfeaff', heresy: '#ff3b2f' };
+  function gTint(hex) { const n = parseInt(hex.slice(1), 16), v = [n >> 16, (n >> 8) & 255, n & 255]; el.holo.style.setProperty('--rgb', v.join(',')); FX.rgb = v; }
+  const gColor = c => TIER_COLOR[c.card.tier] || CELL_COLOR[c.cell] || '#5ee6f0';
+  function gStar(c, on) {
+    if (!THREE_OK) return; light(c); const i = c.i;
+    if (!on) { for (let k = 0; k < 3; k++) col[i * 3 + k] = [.79, .76, .67][k]; sizeAttr[i] = 11; marker.scale.set(.2, .2, 1); marker.material.color.set(TINT_OFF); }
+    geo.attributes.color.needsUpdate = true; geo.attributes.psize.needsUpdate = true;
+  }
+  const holoQ = s => el.holo.querySelector(s);
+  function gBoard(anim) {
+    const c = G.c; if (!c || !el.holo || document.activeElement === el.search) return; bkInit();
+    const known = G.st === 'won' || G.st === 'kept'; clearTimeout(holoT); el.holo.classList.remove('on', 'lift', 'egg', 'closing', 'sum'); el.holo.classList.toggle('gone', G.st === 'lost');
+    BK.img = G.img || bkStandIn(c); gTint(known ? gColor(c) : TINT_OFF); seedFx(); gStar(c, known);
+    const cv = holoQ('.tune-holo-cv'); cv.replaceChildren(BK.cv); if (known && G.img) gHiRes();
+    holoQ('.tune-holo-hd .c em').textContent = known ? NAMES[c.cell] || '' : `第 ${G.n} 首`; holoCard = c; gText(true); holoOn(); bkPaint(performance.now(), .016, G.es);
+  }
+  // 修好之後把低解析的 canvas 換成原圖；canvas 留在底下，之後轉輪子玩扭曲時再露出來
+  function gHiRes() { const cv = holoQ('.tune-holo-cv'); if (!G.img || G.img.parentNode === cv) return; G.img.style.cssText = ''; cv.appendChild(G.img); }
+  const TWIST = { drift: '會飄', rev: '倒著播', dark: '沒畫面', inv: '接反了', tie: '纏住了' };
+  function gText(force) {
+    const c = G.c; if (!c) return; const known = G.st !== 'fix' && G.st !== 'load' && G.st !== 'open', n = lockedN(), k = known ? 1 : [0, .2, .5, .5][n];
+    const put = (s, t) => { const e = holoQ(s); if (e && e.textContent !== t) e.textContent = t; };
+    if (known && !force && G.shown === c) return; G.shown = known ? c : null;
+    put('.tune-holo-t b', known ? c.card.album : garble(c.card.album, k)); put('.tune-holo-t span', known ? c.card.artist : garble(c.card.artist, k));
+    put('.tune-holo-ft .xyz', AXES.map((a, i) => 'ETW'[i] + (known || G.lk[a] ? fmt(c[a]) : '?.??')).join(' '));
+    put('.tune-holo-hd .np', known ? (G.st === 'lost' ? '溜走' : G.blind ? '盲收' : G.sec ? G.sec.toFixed(1) + ' 秒' : '') : TWIST[G.twist] || '');
+  }
+  // 剩多少歌：封面下面 15 格
+  function gBar() {
+    const b = G.bar; if (!b) return; const on = G.st === 'fix' && G.timed, n = on ? Math.ceil(G.left / G.lim * 15) : 0;
+    if (b.n !== n) { b.n = n; b.el.style.visibility = on ? '' : 'hidden'; b.sp.forEach((s, i) => { s.className = i < n ? (n <= 4 ? 'r' : 'o') : ''; }); }
+  }
+
+  // 停掉一首之後馬上把靜音墊上：下一首要等 1～3 秒，中間完全沒有輸出的話 iPhone 會把聲音收走
+  function gHush() { stopPreview(); if (unlocked && state.audioOn && !G.away) { try { cfg.onGesture?.(true); } catch (_) {} } }
+  // ── 出聲：一定要在手勢之後、而且 AudioContext 真的跑起來才播（不然播放器會退到 <audio>，不經過效果鏈，等於把答案直接唱出來）──
+  let gSndTok = 0;
+  async function gSound() {
+    const c = G.c, P = cfg.player; if (!G.on || G.away || !c || !P || !state.audioOn || !state.visible || playing === c || c.card.previewUnavailable || !['fix', 'won', 'kept', 'sum'].includes(G.st)) return;
+    const tok = ++gSndTok; let a = null; try { a = P.audioContext?.(); } catch (_) {} if (!a) return;
+    for (let i = 0; i < 30 && a.state !== 'running'; i++) await gWait(50);
+    if (a.state !== 'running' || tok !== gSndTok || G.c !== c || !G.on || playing === c) return;
+    const broken = G.st === 'fix'; rigWake(); RIG.rev = broken && G.twist === 'rev'; rigSet(broken, broken ? G.es : xyz(0), .01);
+    playing = c; watchPlayer(); let ok = false;
+    try { ok = await P.playAlbum({ artist: c.card.artist, album: c.card.album, prefer: 'itunes', previewUrl: c.card.previewUrl || c.pv || '', fixedOnly: !!c.card.previewUrl, cover: c.card.coverUrl || '', auto: true }); } catch (_) {}
+    if (!ok && playing === c) { playing = null; npBlocked = true; }
+  }
+
+  // 試聽自己播完：還在修就從頭再放；收工時一張接一張放，五張放完一圈就安靜
+  // 修好的時候試聽已經放掉大半：補放一次，修好的歌至少聽得到完整一段
+  function gEnded(c) {
+    if (!state.audioOn) return;
+    if (G.st === 'fix' && G.c === c) { gSound(); return; } if ((G.st === 'won' || G.st === 'kept') && G.c === c && !G.again && performance.now() - G.wonAt < 21000) { G.again = 1; gSound(); return; }
+    if (G.st === 'sum' && G.sum.list.length > 1 && (G.loop = (G.loop || 0) + 1) < G.sum.list.length) gSelect((G.sel + 1) % G.sum.list.length); }
+
+  // ── 一輪：拉台 → 修 → 開獎 → 收或放 → 下一台 ─────────────────────────────────────
+  function gStart() {
+    Object.assign(G, { st: 'load', n: 0, bag: [], tubes: TUBE_N, hot: 0, fixed: 0, fast: 0, log: [], sum: null, stopAt: 0, shown: null, next: null, lucky: false, due: false, first: !LS.get('Runs', 0) });
+    G.used.clear(); G.artists.clear(); gBagUI(); gLine(); gNext();
+  }
+  async function gNext(s) {
+    if (!G.on) return; const tok = ++G.tok, t0 = performance.now(), from = G.c, had = G.st === 'won' || G.st === 'kept', blind = G.due, up = s ? (s.k === 'y') !== (s.dir > 0) : Math.random() < .5; G.n++;
+    gDueNow(); G.prev = G.st === 'won' && from && !blind ? { c: from, img: G.img, blind: G.blind } : null;   // 沒收就走的：下一台收訊時還撿得回來
+    if (had && playing === from && !G.paused) { SND.gone(up); rigDie(.26, up ? 2.6 : .2, () => { if (playing === from) gHush(); }); } else { gHush(); if (had) SND.gone(up); }
+    Object.assign(G, { st: 'load', steer: s || null, aim: null, aims: {}, swap: false, blind: false, touched: false, sec: 0, skipAt: 0, shown: null, c: null, twist: '', auto: {}, mv: xyz(0), held: xyz(false) });
+    hideHolo(); el.holo.classList.remove('gone', 'sum', 'fall'); unlight(); if (from) gPing(from, s); previewCard = null; pinned = null; RIG.rev = false; BK.pop = 0;
+    for (const k of AXES) { G.lk[k] = 0; G.pl[k] = 0; G.dw[k] = 0; G.es[k] = 1; }
+    reelsOn(); SND.pull(); vibe([8, 60, 8, 60, 8]); gKeys(); gBagUI(); gSay(s ? s.far ? `直奔最${s.end}的那頭` : `第 ${G.n} 首　往${s.end}找` : `第 ${G.n} 首　收訊中`); gKick();
+    let nx = s ? s.p : G.next || gPrep(gKind(G.n)); if (!s) { if (G.next && G.next === G.hotP) G.hot = 0; G.next = null; G.lucky = false; } nx = await within(nx, 7000); if (tok !== G.tok || !G.on) return;
+    if (!nx) { const c = gPick('known') || CARDS[Math.floor(Math.random() * N)]; G.used.add(c.i); nx = { c, img: null, url: '' }; }
+    if (!passes(nx.c.i)) { const again = await within(gPrep(gKind(G.n)), 6000); if (tok !== G.tok || !G.on) return; if (again) nx = again; }
+    await gWait(Math.max(0, (RM_FX ? 200 : 620) - (performance.now() - t0))); if (tok !== G.tok || !G.on) return;
+    gOpen(nx);
+  }
+  function gOpen(x) {
+    const { c, img } = x, now = performance.now(), n = G.n, first = G.first; G.prev = null; G.c = c; G.img = img; G.artists.add(c.card.artist);
+    // 壞幾顆看怎麼來的：輕輕撥過來的只壞撥的那一顆（後面偶爾再帶壞一顆），扳到底三顆全壞，骰子兩顆（後面三顆）；第一次玩的頭兩台不計時
+    const s = G.steer, bad = first && n === 1 ? ['x'] : s ? s.far ? AXES : [s.k, ...(n > 8 && Math.random() < .45 ? [shuffled(AXES.filter(k => k !== s.k))[0]] : [])] : shuffled(AXES).slice(0, n <= 6 ? 2 : 3);
+    G.twist = ''; if (n > (first ? 4 : 2) && Math.random() < (s ? s.far ? .5 : .16 : .3)) { const heard = state.audioOn && unlocked && !!x.url, pool = heard || !state.audioOn ? ['drift', 'rev'] : ['drift']; if (n > 5) pool.push('inv', ...(bad.length > 1 ? ['tie'] : [])); if (heard) pool.push('dark'); G.twist = pool[Math.floor(Math.random() * pool.length)]; } if (G.force) G.twist = G.force;
+    G.timed = !(first && n <= 2); G.lim = [0, 10, 16, 22][bad.length] * (n <= 4 ? 1 : n <= 7 ? .86 : n <= 12 ? .72 : n <= 18 ? .6 : .5) * (G.twist ? 1.25 : 1) * (first && n <= 7 ? 1.35 : 1); G.left = G.lim; G.run = false; G.again = 0; G.tol = n <= 3 ? 6 : n <= 8 ? 5 : n <= 14 ? 4 : n <= 22 ? 3.2 : 2.6;
+    BK.turn = G.twist === 'rev'; BK.roll = Math.random() * BK_S; BK.dark = G.twist === 'dark'; G.ph = Math.random() * 6.28; G.t0 = now; G.ms = 0; G.st = 'fix'; G.near = 99999;
+    for (const k of AXES) {
+      const t = G.t[k] = G.base[k] = c['p' + k]; let to = t;
+      if (bad.includes(k)) { const d = first && n === 1 ? 34 + Math.random() * 6 : 17 + Math.random() * 22; let s = Math.random() < .5 ? -1 : 1; if (t + s * d < 1 || t + s * d > 99) s = -s; to = clamp(t + s * d, 1, 99); }
+      G.auto[k] = { a: state.p[k], b: to, t0: now, ms: RM_FX ? 1 : 420 }; G.over[k] = to - t;
+    }
+    gErr(); gBoard(); gSound(); gKeys(); if (document.activeElement === el.search) G.paused = true;   // 正在打字：這台先停著，離開搜尋框再開始算時間
+    if (!img && x.p) x.p.then(() => { if (G.c === c && x.img && !G.img) { G.img = BK.img = x.img; if (G.st === 'won' || G.st === 'kept') gHiRes(); } });
+    gSay(first && n === 1 ? '歌壞了　轉輪子修好它' : G.twist === 'drift' ? '這首會飄　邊轉邊追' : G.twist === 'rev' ? '這首倒著播' : G.twist === 'dark' ? '沒畫面　只能用聽的' : G.twist === 'inv' ? '這次輪子接反了' : G.twist === 'tie' ? '輪子纏在一起了' : n === 1 ? '歌壞了　轉輪子修好它' : ['', '差一點　轉到對就好', '兩顆沒對準', '三顆全亂了'][bad.length]);
+    AXES.filter(k => !bad.includes(k)).forEach((k, i) => gLater(260 + i * 130, () => { if (G.st === 'fix') gLock(k, true); }));
+    gLater(900, () => { G.next = G.next || gPrep(gKind(G.n + 1)); });
+  }
+  // 誤差：−1～+1，靠近時留一點（不會太早就聽起來是好的）；鎖住的是 0，被硬扳時照扳的量壞一點
+  function gErr() { for (const k of AXES) { const d = G.lk[k] ? G.pl[k] : state.p[k] - G.t[k], a = Math.abs(d); G.es[k] = G.lk[k] ? clamp(d / 22, -1, 1) : a < .05 ? 0 : Math.sign(d) * Math.min(1, Math.pow(a / G_SPAN, .8)); } }
+  // 水表：全站有幾張比這張更靠近你現在轉到的地方；三顆都對就歸零
+  function gNear() { const p = state.p, t = G.t, r = (p.x - t.x) ** 2 + (p.y - t.y) ** 2 + (p.z - t.z) ** 2; if (r < .02) return 0; let n = 0; for (let i = 0; i < N; i++) { const c = CARDS[i]; if ((c.px - p.x) ** 2 + (c.py - p.y) ** 2 + (c.pz - p.z) ** 2 < r) n++; } return n; }
+
+  // ── 輪子：拖（慢的時候細、快的時候粗，輪面貼著手指走）、放手會滑一段、經過正中會卡住 ──
+  const gLive = () => G.st === 'fix' || G.st === 'won' || G.st === 'kept' || (G.st === 'lost' && G.tubes > 0);
+  function gGrab(k, e) { ensureAudio(); cfg.onGesture?.(state.audioOn); if (!gLive()) { G.pre = G.st === 'load' ? k : ''; return; } G.pre = ''; G.held[k] = true; G.mv[k] = 0; delete G.auto[k]; G.lastAx = k; if ((G.st === 'won' || G.st === 'lost') && performance.now() - G.wonAt < 420) { G.held[k] = false; return; } G.drag = G.drag || {}; G.drag[k] = { y: e.clientY, t: e.timeStamp, v: 0 };   // 速度一律用事件自己的時間算，畫面卡頓時也準
+    if (G.st === 'fix' && !G.touched) { G.touched = true; G.ms = 0; } G.run = true; G.wigT = 0; }
+  function gMove(k, e) {
+    if (G.pre === k && G.st === 'fix') gGrab(k, e);   // 收訊時手指就先放上來了
+    const d = G.drag?.[k]; if (!d || !G.held[k]) return; const now = e.timeStamp, dy = e.clientY - d.y, dt = Math.max(4, now - d.t); if (!dy) return; d.y = e.clientY; d.t = now;
+    const sp = Math.abs(dy) / dt, dv = dy * (.16 + .12 * Math.min(1, sp / .9)); d.v = d.v * .6 + (dv / dt * 1000) * .4; const p0 = state.p[k]; gTurn(k, dv); if (!G.lk[k] && G.st === 'fix') WHEELS[k]?.spin(dy, state.p[k] - p0); WHEELS[k]?.sync();
+  }
+  function gRelease(k, e) { if (G.pre === k) G.pre = ''; if (e) { ensureAudio(); cfg.onGesture?.(state.audioOn); }   // iPhone 要手指放開才算手勢，這裡再喚醒一次
+    if (!G.held[k]) { if (e && playing !== G.c) { npBlocked = false; gSound(); } return; } G.held[k] = false; const d = G.drag?.[k], since = d && e ? e.timeStamp - d.t : 999;
+    if (G.st !== 'fix') { const v = since < 70 && d.v * G.pl[k] > 0 ? Math.min(11, Math.abs(d.v) * .05) : 0; if (gGo(gAimed(k, v))) return; }
+    if (!G.lk[k] && G.st === 'fix') { if (Math.abs(state.p[k] - G.t[k]) <= G.tol * 1.5) { gLock(k); return; } if (since < 70 && Math.abs(d.v) > 18) G.mv[k] = clamp(d.v, -170, 170); } if (npBlocked || (playing !== G.c && unlocked)) { npBlocked = false; gSound(); } }
+  function gNudge(k, dv) { ensureAudio(); cfg.onGesture?.(state.audioOn); if (!gLive()) return; if (G.st === 'fix' && !G.touched) G.touched = true; G.run = true; G.lastAx = k; delete G.auto[k]; G.nudge = performance.now(); const p0 = state.p[k]; gTurn(k, dv); if (!G.lk[k] && G.st === 'fix') WHEELS[k]?.spin(dv * 5, state.p[k] - p0); WHEELS[k]?.sync(); if (playing !== G.c) gSound(); gKick(); }
+  function gTurn(k, dv) {
+    lastTurn = performance.now(); G.lastAx = k;
+    if (G.st !== 'fix') { G.pl[k] = clamp(G.pl[k] + dv, -24, 24); gTick(k, G.pl[k]); gAim(k); return; }
+    if (G.lk[k]) {   // 鎖住的：像橡皮筋，硬扳過頭才脫開
+      G.pl[k] = clamp(G.pl[k] + dv * .4, -24, 24); gTick(k, G.pl[k]);
+      if (Math.abs(G.pl[k]) > G_BREAK) { G.lk[k] = 0; state.p[k] = clamp(G.t[k] + G.pl[k], 0, 100); G.pl[k] = 0; G.dw[k] = -.25; SND.free(); vibe(20); reelFree(k); gSay('鬆掉了　再轉回來'); }
+      return;
+    }
+    if (G.twist === 'inv') dv = -dv;
+    if (G.twist === 'tie') for (const o of AXES) if (o !== k && !G.lk[o] && !G.auto[o]) { const p = state.p[o]; state.p[o] = clamp(p + dv * .5, 0, 100); WHEELS[o]?.spin(dv * 2.5, state.p[o] - p); WHEELS[o]?.sync(); }   // 纏住的：轉一顆，另外幾顆也被帶著走
+    const d0 = state.p[k] - G.t[k]; state.p[k] = clamp(state.p[k] + dv, 0, 100); const d1 = state.p[k] - G.t[k]; gTick(k, state.p[k]);
+    if (d0 * d1 < 0 && Math.abs(dv) > G.tol) { SND.pass(); vibe(8); const l = REELS[k]?.led; if (l) { l.classList.add('on'); setTimeout(() => { if (!G.lk[k]) l.classList.remove('on'); }, 120); } G.pass = (G.pass || 0) + 1; }   // 衝過頭：燈閃一下、嗶一聲
+    scheduleUpdate();
+  }
+  // ── 甩輪子找下一台：修好以後，輪子從煞車變成方向盤 ──
+  // 扳過第一段（喀一聲）放手＝往那個方向找一張近的；扳到底（再喀一聲）＝直奔那一頭最極端的，也比較容易撞到大牌；沒扳到就放手＝彈回來。快甩一下也算
+  const PULL = [7, 16];
+  function gAimed(k, boost) { const v = Math.abs(G.pl[k]) + (boost || 0), n = v >= PULL[1] ? 2 : v >= PULL[0] ? 1 : 0, dir = G.pl[k] < 0 ? -1 : 1; return n ? { k, dir, far: n === 2, key: k + dir * n, end: dir < 0 ? AX_LO[k] : AX_HI[k], c: G.c } : null; }
+  function gAimPrep(a) { return G.aims[a.key] || (G.aims[a.key] = gPrep(gKind(G.n + 1, a.far), a)); }
+  function gAim(k) {
+    const a = gAimed(k), was = G.aim; if (a?.key === was?.key || (!a && was?.k !== k)) return; G.aim = a;
+    if (a) { SND.clunk(a.far); vibe(a.far ? [12, 30, 18] : 14); gSay(a.far ? `放手　${a.end}到底！` : `放手　找更${a.end}的`); gAimPrep(a); } else gSay(gIdle());
+  }
+  function gGo(a) { if (!a || !G.c) return false; a.p = gAimPrep(a); gNext(a); return true; }
+  // 光波：從一顆星掃出去；有方向的只掃那一邊
+  function gPing(c, s, hex) {
+    const u = pmat?.uniforms; if (!u?.uOrg) return; const o = S3(c); u.uOrg.value.set(...o); u.uWC.value.set(hex || (s ? { x: '#ffb54d', y: '#9be08a', z: '#ff7a7a' }[s.k] : '#e9e2c8')); u.uDir.value.set(0, 0, 0);
+    if (s) { const g = v => toG(s.k, s.k === 'x' ? 3 + v : v); u.uDir.value.setComponent(AXES.indexOf(s.k), Math.sign(g(1) - g(-1)) * s.dir); } G.wave = performance.now();
+  }
+  // 齒：每 2 格一聲，越靠近越亮越高
+  function gTick(k, v) { const q = Math.floor(v / 2); if (q === G.tickPos[k]) return; G.tickPos[k] = q; const now = performance.now(); if (now - G.tickAt < 28) return; G.tickAt = now; SND.tick(k, G.lk[k] ? 0 : Math.max(0, 1 - Math.abs(state.p[k] - G.t[k]) / 22)); }
+  function gLock(k, free) {
+    if (G.lk[k] || G.st !== 'fix') return; const now = performance.now(); G.lk[k] = 1; G.pl[k] = 0; G.mv[k] = 0; G.auto[k] = { a: state.p[k], b: G.t[k], t0: now, ms: 90 }; const n = lockedN();
+    SND.lock(n); vibe(n === 3 ? [18, 40, 26] : 14); reelStop(k, reelText(k, G.c), n === 3 ? 7 : 4); BK.kick = now;
+    if (k === 'x' && REELS.y?.mode === 'spin') reelFill(REELS.y, G.c.card.genres?.[0]);   // 曲風停了，子類別那條就只剩這個曲風的
+    if (n === 3) { gWin(); return; }
+    if (k === 'z' && G.c.card.tier) { gSay(`${TIER_ZH[G.c.card.tier]}！　別放走它`); SND.pass(); } else if (!free) gSay(n === 2 ? '再一顆' : '對了　還有兩顆');
+  }
+
+  // 輪子旁的燈：修好的亮著，沒修好的熄；還沒人碰時壞的那顆一明一滅
+  const LAMP = {}, ENDS = {};
+  function gLamps(now) { for (const k of AXES) { const n = LAMP[k]; if (!n) continue; const on = G.st === 'load' ? RM_FX ? false : Math.floor(now / 90 + AXES.indexOf(k)) % 3 === 0 : G.aim?.k === k ? Math.floor(now / (G.aim.far ? 60 : 130)) % 2 === 0 : G.st === 'lost' || G.st === 'save' ? false : G.st !== 'fix' || !!G.lk[k] || (!G.touched && Math.floor(now / 420) % 2 === 0); if (n._on !== on) { n._on = on; n.classList.toggle('on', on); } const e = ENDS[k], w = G.aim?.k === k ? `abs tune-end ${G.aim.dir > 0 ? 'hi' : 'lo'}${G.aim.far ? ' far' : ''}` : 'abs tune-end'; if (e && e.className !== w) e.className = w; } }
+
+  // ── 開獎 ──
+  function gReveal(gap, then, hush) {   // 先靜 gap 毫秒，再一次全開；大牌＝整台機器連燈都熄掉
+    G.st = 'open'; gKeys(); el.app.classList.toggle('hush', !!hush); rigDrop(gap); for (const k of AXES) { G.es[k] = 0; G.pl[k] = 0; G.mv[k] = 0; G.held[k] = false; } gBar();
+    gLater(gap, () => { G.st = 'won'; G.wonAt = performance.now(); G.aims = {}; G.aim = null; el.app.classList.remove('hush'); BK.turn = BK.dark = false; then(); gText(true); gKeys(); gKick(); if (playing !== G.c) gSound(); });
+  }
+  function gShow(c) {
+    const now = performance.now(); BK.pop = now; gTint(gColor(c)); gStar(c, true); gPing(c, null, gColor(c)); previewCard = c; pinned = c; scheduleUpdate(); holoQ('.tune-holo-hd .c em').textContent = c.card.tier ? TIER_ZH[c.card.tier] : NAMES[c.cell] || '';
+    odoSet(+c.card.year || 0); gLater(POP_MS * 6 + 30, () => { BK.pop = 0; gHiRes(); });
+  }
+  function gWin() {
+    const c = G.c, big = !!c.card.tier; G.sec = G.ms / 1000; const quick = G.timed && G.sec > 0 && G.sec < G.lim * .45;
+    gReveal(RM_FX ? 90 : big ? 820 : 380, () => {
+      G.fixed++; if (G.first && G.fixed === 2) LS.set('Runs', LS.get('Runs', 0) + 1); G.hot = quick ? G.hot + 1 : 0; G.fast = G.sec && (!G.fast || G.sec < G.fast) ? G.sec : G.fast; if (G.hot >= 3 && !G.lucky) gHot(); G.log.push({ n: G.n, ok: 1, sec: G.sec, tier: c.card.tier || '' });
+      SAVED.add(c.h); LS.set('Stars', [...SAVED].slice(-3000)); const more = big && G.tubes < TUBE_N; if (more) { G.tubes++; gBagUI(); } gShow(c); SND.win(big); vibe(big ? [30, 50, 30, 50, 80] : [30]); el.console.classList.toggle('jack', big);
+      gSay(big ? `${TIER_ZH[c.card.tier]}！${more ? '　補回一支管' : ''}` : quick ? `修好了　只花 ${G.sec.toFixed(1)} 秒` : '修好了', gIdle, 1500);
+    }, big);
+  }
+  // 修好之後機器問的那句：先教收，再教甩
+  const gRisk = () => G.tubes === 1 && G.bag.length > 1, gIdle = () => G.lucky ? '手感正熱　骰子有大牌' : gRisk() ? '收工全帶走　還要賭？' : G.st === 'kept' ? '撥輪子　選個方向' : G.n <= 2 || !G.bag.length ? '黑膠＝收　撥輪＝下一首' : '收　還是往別處找？';
+  function gBlind() { const c = G.c; for (const [i, k] of AXES.entries()) if (!G.lk[k]) { G.lk[k] = 1; G.auto[k] = { a: state.p[k], b: G.t[k], t0: performance.now(), ms: 220 }; reelStop(k, reelText(k, c), 3 + i * 2); }
+    G.blind = true; G.hot = 0; SND.lock(2); gSay('盲收　是誰？'); gReveal(RM_FX ? 90 : 420, () => { gShow(c); SND.win(!!c.card.tier); vibe(24); G.log.push({ n: G.n, ok: 2 }); G.due = true; gLater(RM_FX ? 60 : 700, gDue); }); }
+  function gDue() { if (!G.due) return; G.due = false; if (G.st === 'won') gPut(G.bag.length); }
+  // 揭曉後馬上就走（骰子、撥輪、收工）：一樣要收到
+  function gDueNow() { if (!G.due) return; G.due = false; if (G.bag.length < BAG_N && !G.bag.some(b => b.c === G.c)) G.bag.push({ c: G.c, img: G.img, blind: true }); }
+  function gLost(skip) {
+    const c = G.c; G.st = 'lost'; G.hot = 0; G.tubes = Math.max(0, G.tubes - 1); G.log.push({ n: G.n, ok: 0 }); for (const k of AXES) { G.held[k] = false; G.mv[k] = 0; const r = REELS[k]; if (r && r.mode === 'spin') r.mode = 'fade'; }
+    rigDie(.85, .12, () => { if (playing === c) gHush(); }); SND.lost(); vibe([60, 40, 120]);
+    el.holo.classList.add('gone'); gText(true); gBar(); odoSet(0); gLater(260, () => { SND.tube(); gBagUI(true); gHiRes(); }); gKeys();
+    const why = skip ? '放走了' : '溜走了'; G.wonAt = performance.now(); G.aims = {}; G.aim = null; gSay(G.tubes ? `${why}　剩 ${G.tubes} 支管` : `${why}　管子燒光了`);
+    if (!G.tubes) gLater(2300, () => { if (state.visible) (G.bag.length > 1 ? gSave : gSum)(); }); else if (gRisk()) gLater(1700, () => gSay(gIdle())); else if (!G.touched && !skip) gSay('還在？　按骰子繼續'); else gLater(2600, () => { if (state.visible) gNext(); });
+  }
+
+  // ── 收、放、換 ──
+  function gKeep() {
+    if (G.st === 'fix') { if (performance.now() - G.t0 > 500) { if (G.bag.length >= BAG_N) { SND.no(); gSay('袋子滿了　先修好它'); } else gBlind(); } return; }
+    if (G.st === 'load') { gBack(); return; }
+    if (G.st === 'kept' || G.st === 'sum') { if (G.c) gPage(G.c); return; }
+    if (G.st !== 'won') return;
+    if (G.due) { gDue(); return; }
+    if (G.swap) { G.swap = false; gBagUI(); gKeys(); gSay(gIdle()); return; }
+    if (G.bag.length >= BAG_N) { G.swap = true; gBagUI(); gKeys(); SND.no(); gSay('袋子滿了　點一格換掉'); return; }
+    gPut(G.bag.length);
+  }
+  // 下一台還在收訊時按黑膠鍵：把剛剛放掉的那張撿回來
+  function gBack() { const it = G.prev; if (!it || G.bag.length >= BAG_N) return; G.prev = null; G.bag.push(it); gBagUI(); gKeys(); gLine(); SND.keep(); const s = el.bag.querySelectorAll('.tune-bagc')[G.bag.length - 1]; s?.classList.add('in'); setTimeout(() => s?.classList.remove('in'), 400); gSay('收回來了'); }
+  function gPut(i) {
+    if (G.bag.some(b => b.c === G.c)) return; const c = G.c, old = G.bag[i], it = { c, img: G.img, blind: G.blind }; G.st = 'kept'; G.swap = false; G.bag[i] = it; gBagUI(); gKeys(); gLine(); SND.keep();
+    const slot = el.bag.querySelectorAll('.tune-bagc')[i], img = slot?.querySelector('img,canvas'), a = holoQ('.tune-holo-cv').getBoundingClientRect(), b = slot?.getBoundingClientRect();
+    if (img && b && a.width > 4 && !RM_FX) { const f = img.cloneNode(); if (f.tagName === 'CANVAS') f.getContext('2d').drawImage(img, 0, 0); f.className = 'tune-fly'; f.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`; el.app.appendChild(f); img.style.visibility = 'hidden';
+      f.getBoundingClientRect(); f.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})`; const end = () => { f.remove(); img.style.visibility = ''; slot.classList.add('in'); setTimeout(() => slot.classList.remove('in'), 240); }; setTimeout(end, 440); }
+    const left = BAG_N - G.bag.length; gSay(old ? '換掉了一張' : left ? `收下了　還有 ${left} 格` : '袋子滿了　再好就用換的', gIdle(), 1700);
+  }
+  function gDice() {
+    const now = performance.now();
+    if (G.st === 'sum') { sfxClick(); gStart(); return; }
+    if (G.st === 'fix') { if (now - G.t0 < 900) return; if (!G.timed) { sfxClick(); gNext(); return; } if (now - G.skipAt < 2400) { gLost(true); return; } G.skipAt = now; SND.no(); gSay('再按一次　燒一支管跳過'); return; }
+    if (G.st === 'lost') { if (G.tubes) gNext(); return; }
+    if (G.st === 'won' || G.st === 'kept') { sfxClick(); gNext(); }
+  }
+  // 收工鍵：兩秒內按兩下
+  function gStop() { const now = performance.now(); if (G.st === 'sum') { gShare(); return; } if (['open', 'save'].includes(G.st) || (G.st === 'lost' && !G.tubes)) return; if (now - G.stopAt < 2400) { G.stopAt = 0; gSum(); return; } G.stopAt = now; sfxClick(); gSay(G.bag.length ? `再按一次　帶走 ${G.bag.length} 張` : '再按一次　收工'); }
+  function gPage(c) { if (G.st === 'open') return; G.paused = G.away = true; if (G.st === 'load') { ++G.tok; G.n--; G.st = 'idle'; } else if (G.st === 'lost') ++G.tok;   // 收訊中、剛溜走就去看別張：先停在這裡，回來再往下走
+    if (playing && playing !== c) stopPreview(); for (const k of AXES) { G.held[k] = false; if (G.st !== 'fix') G.pl[k] = G.es[k] = 0; } G.aim = null; rigSet(false, xyz(0));   // 扳著輪子就點進專輯頁：歌要先還原
+    const keep = previewCard; previewCard = c; emit(c); if (c !== G.c) previewCard = keep; }
+
+  // ── 斷電：三支管都燒了，袋子裡的一張一張掉，只來得及救一張。點哪張救哪張；不點就留最後那張 ──
+  function gSave() {
+    ++G.tok; stopPreview(); rigWake(); rigSet(false, xyz(0)); G.st = 'save'; G.saved = false; G.paused = false; const B = G.bag, alive = B.map((_, i) => i); G.alive = alive; hideHolo(); gBagUI(); gKeys(); gKick(); SND.lost(); gSay('斷電！　點一張救回來');
+    gLater(300, () => { gTint(TINT_OFF); gMosaic(B, () => false); for (const s of ['.tune-holo-t b', '.tune-holo-t span', '.tune-holo-ft .xyz', '.tune-holo-hd .np']) holoQ(s).textContent = ''; holoQ('.tune-holo-hd .c em').textContent = '只救得了一張'; holoOn(); el.holo.classList.add('fall'); });
+    const drop = () => { if (alive.length <= 1) { gRescue(alive[0]); return; } const i = alive.splice(Math.floor(Math.random() * alive.length), 1)[0]; holoQ(`[data-b="${i}"]`)?.classList.add('d'); SND.drop(); vibe(18); gLater(780, drop); };
+    gLater(1900, drop);
+  }
+  function gRescue(i) {
+    if (G.st !== 'save' || G.saved || !G.alive.includes(i)) return; G.saved = true; ++G.tok; const it = G.bag[i]; G.alive = [i]; el.holo.querySelectorAll('.tune-mos [data-b]').forEach((n, j) => { n.classList.toggle('d', j !== i); n.classList.toggle('on', j === i); });
+    G.gone = G.bag.filter((_, j) => j !== i); G.bag = [it]; SND.keep(); vibe([16, 40, 30]); gSay('救到了'); gLine(); gLater(900, gSum);
+  }
+
+  // ── 收工：袋子裡的五張拼成一張，第一張最大；點一格就播那張，黑膠鍵看專輯 ──
+  function gSum() {
+    ++G.tok; gDueNow(); gHush(); rigWake(); rigSet(false, xyz(0)); el.app.classList.remove('hush'); G.st = 'sum'; G.aim = null; G.prev = null; G.swap = false; G.auto = {}; for (const k of AXES) { G.es[k] = 0; G.pl[k] = 0; G.held[k] = false; const r = REELS[k]; if (r && r.mode === 'spin') r.mode = 'fade'; }
+    const best = LS.get('Best', 0), lost = G.gone || []; G.sum = { best: Math.max(best, G.fixed), rec: G.fixed > best && G.fixed > 0, list: [...G.bag, ...lost], keep: G.bag.length, n: G.fixed }; G.gone = null; G.loop = 0; LS.set('Best', G.sum.best); LS.set('Runs', LS.get('Runs', 0) + 1); G.sel = 0;
+    hideHolo(); el.holo.classList.remove('fall'); gBagUI(); gKeys(); odoSet(G.fixed); SND.win(G.sum.rec); gSay(lost.length ? `救回一張　修好 ${G.fixed} 首` : G.bag.length ? `全帶走　修好 ${G.fixed} 首` : `修好 ${G.fixed} 首`, G.sum.rec ? '新高！　骰子＝再來一輪' : `最高 ${G.sum.best} 首　骰子＝再來`, 2600); gLater(380, () => { gSumBoard(); gSelect(0); }); if (G.sum.list.length) { const S = G.sum; gLater(900, () => gArt(S).then(f => { S.file = f || null; }, () => { S.file = null; })); }
+  }
+  function gSumBoard() {
+    const B = G.sum.list; if (!B.length) { unlight(); return; }
+    G.c = B[Math.min(G.sel, B.length - 1)].c; gTint(gColor(G.c)); gStar(G.c, true); gMosaic(B, i => i >= G.sum.keep); holoQ('.tune-holo-hd .np').textContent = G.fast ? `最快 ${G.fast.toFixed(1)} 秒` : ''; holoOn();
+  }
+  function gMosaic(B, dead) {
+    el.holo.classList.remove('on', 'lift', 'egg', 'closing', 'gone'); el.holo.classList.add('sum'); clearTimeout(holoT); seedFx(); holoCard = B[0].c;
+    const g = document.createElement('div'); g.className = 'tune-mos'; g.innerHTML = B.map((b, i) => `<i data-b="${i}"${dead(i) ? ' class="d"' : ''}></i>`).join('') + '<i class="x"></i>'.repeat(Math.max(0, BAG_N - B.length)) + `<i class="s"><b>${G.fixed}</b>首</i>`;
+    B.forEach((b, i) => { g.children[i].appendChild(gThumb(b)); }); holoQ('.tune-holo-cv').replaceChildren(g);
+  }
+  // ── 分享：收工的拼貼印成一張直式圖（1080×1350）。收工當下就先印好，按「分享」時才來得及在手勢裡叫出系統的分享選單 ──
+  async function gArt(S) {
+    const W = 1080, H = 1350, u = 5, X = 60, Y = 170, C = 320, cv = document.createElement('canvas'), g = cv.getContext('2d'), L = S.list; cv.width = W; cv.height = H; g.textBaseline = 'top';
+    const pix = global.getComputedStyle(el.app).getPropertyValue('--pix'), names = L.map(b => [b.c.card.artist, b.c.card.album]), day = new Date(), date = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map(n => String(n).padStart(2, '0')).join('.');
+    const put = (t, x, y, s, c, max) => { g.font = `${s}px ${pix}`; g.fillStyle = c; let o = t; if (max) while (o && g.measureText(o + (o === t ? '' : '…')).width > max) o = [...o].slice(0, -1).join(''); g.fillText(o === t ? t : o.trimEnd() + '…', x, y); return g.measureText(o).width; };
+    try { await Promise.all([64, 32].map(s => document.fonts.load(`${s}px DotGothic16`, `修好首帶走救回張頻率光譜0123456789.${names.flat().join('')}`))); } catch (_) {}
+    const pics = await Promise.all(L.map(b => b.img ? within(new Promise(r => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => r(im); im.onerror = () => r(null); im.src = b.img.src; }), 6000) : null));
+    g.fillStyle = '#0b0c0d'; g.fillRect(0, 0, W, H); for (let i = 0; i < 420; i++) { g.globalAlpha = .1 + Math.random() * .4; g.fillStyle = CELL_COLOR[ORDER[i % 8]]; g.fillRect(Math.floor(Math.random() * W / u) * u, Math.floor(Math.random() * H / u) * u, u, u); } g.globalAlpha = 1;
+    put(`修好 ${S.n} 首`, X, 62, 72, '#ffd34d'); for (const [t, y, c] of [['dipvinyl.tw', 60, '#e9e2c8'], [date, 104, '#8d9478']]) { g.font = `32px ${pix}`; g.fillStyle = c; g.fillText(t, W - X - g.measureText(t).width, y); }
+    g.fillStyle = '#05060a'; g.fillRect(X - u, Y - u, C * 3 + u * 2, C * 3 + u * 2);
+    const at = [[0, 0, 2], [2, 0, 1], [2, 1, 1], [0, 2, 1], [1, 2, 1]]; g.imageSmoothingQuality = 'high';
+    at.forEach(([cx, cy, n], i) => { const x = X + cx * C, y = Y + cy * C, w = C * n - (cx + n < 3 ? u : 0), h = C * n - (cy + n < 3 ? u : 0); g.fillStyle = '#14161a'; g.fillRect(x, y, w, h); const b = L[i]; if (!b) return; const im = pics[i] || bkStandIn(b.c), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = Math.min(iw, ih); g.imageSmoothingEnabled = !!pics[i]; if (i >= S.keep) g.globalAlpha = .26; g.drawImage(im, (iw - s) / 2, (ih - s) / 2, s, s, x, y, w, h); g.globalAlpha = 1; });
+    g.fillStyle = '#14161a'; g.fillRect(X + C * 2, Y + C * 2, C, C); { const t = String(S.n); g.font = `160px ${pix}`; g.fillStyle = '#ffd34d'; g.fillText(t, X + C * 2.5 - g.measureText(t).width / 2, Y + C * 2 + 54); g.font = `48px ${pix}`; g.fillText('首', X + C * 2.5 - 24, Y + C * 2 + 222); }
+    g.fillStyle = gColor(L[0].c); for (const [sx, sy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const bx = sx ? X + C * 3 + u * 4 : X - u * 5, by = sy ? Y + C * 3 + u * 4 : Y - u * 5; g.fillRect(sx ? bx - 60 + u : bx, by, 60, u); g.fillRect(bx, sy ? by - 60 + u : by, u, 60); }
+    names.forEach(([a, t], i) => { const y = 1164 + i * 34, dim = i >= S.keep, w = put(a, X, y, 28, dim ? '#4a4e44' : '#8d9478', 400); put(t, X + w + 22, y, 28, dim ? '#5c6055' : '#e9e2c8', W - X * 2 - w - 22); });
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .9)); return blob && new File([blob], 'tune-fix.jpg', { type: 'image/jpeg' });
+  }
+  async function gShare() {
+    const S = G.sum; if (!S?.list.length) return; sfxClick(); const f = S.file; if (f === undefined) { gSay('圖還在印　再按一次'); return; }
+    const url = 'https://dipvinyl.tw/tune-lab/', text = `修好 ${S.n} 首\n${S.list.slice(0, S.keep).map(b => `${b.c.card.artist} — ${b.c.card.album}`).join('\n')}`, nav = global.navigator;
+    try {
+      if (f && nav.canShare?.({ files: [f] })) await nav.share({ files: [f], text, url }); else if (nav.share) await nav.share({ text, url });
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(f || new Blob([text])); a.download = f ? 'tune-fix.jpg' : 'tune-fix.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); gSay('存成圖了'); }
+    } catch (e) { if (e?.name !== 'AbortError') { try { await nav.clipboard.writeText(`${text}\n${url}`); gSay('清單複製好了'); } catch (_) { gSay('分享不了　請截圖'); } } }
+  }
+  const gThumb = b => { let im; if (b.img) { im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = b.img.src; } else im = bkStandIn(b.c); im.alt = ''; return im; };
+  function gSelect(i) {
+    const b = G.sum?.list[i]; if (!b) return; const same = G.sel === i && playing === b.c; G.sel = i; G.c = b.c; previewCard = b.c; pinned = b.c; if (same) { gPage(b.c); return; }
+    gHush(); gTint(gColor(b.c)); gStar(b.c, true); holoCard = b.c; el.holo.querySelectorAll('.tune-mos i').forEach((n, j) => n.classList.toggle('on', j === i));
+    holoQ('.tune-holo-t b').textContent = b.c.card.album; holoQ('.tune-holo-t span').textContent = b.c.card.artist; holoQ('.tune-holo-hd .c em').textContent = b.c.card.tier ? TIER_ZH[b.c.card.tier] : NAMES[b.c.cell] || ''; holoQ('.tune-holo-ft .xyz').textContent = AXES.map((a, j) => 'ETW'[j] + fmt(b.c[a])).join(' ');
+    for (const k of AXES) { G.auto[k] = { a: state.p[k], b: b.c['p' + k], t0: performance.now(), ms: 500 }; reelStop(k, reelText(k, b.c), 8); } gKeys(); gKick(); gSound();
+  }
+  // 點板子（沒拖動）：修好了＝看專輯；結果頁＝點到哪格選哪格
+  function gTapBoard(e) { if (G.st === 'sum' || G.st === 'save') { const n = [...el.holo.querySelectorAll('.tune-mos [data-b]')].find(t => { if (G.st === 'save' && t.classList.contains('d')) return false; const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom; }); if (n) (G.st === 'sum' ? gSelect : gRescue)(+n.dataset.b); return; } if ((G.st === 'won' || G.st === 'kept') && G.c) gPage(G.c); }
+
+  // ── 右邊那一欄：三支真空管＋五格袋子 ──
+  const TUBE = on => `<svg viewBox="0 0 7 11" shape-rendering="crispEdges" class="${on ? 'on' : 'off'}"><path class="g" d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v1H0zM6 2h1v1H6zM0 3h1v1H0zM6 3h1v1H6zM0 4h1v1H0zM6 4h1v1H6zM0 5h1v1H0zM6 5h1v1H6zM0 6h1v1H0zM6 6h1v1H6zM1 7h5v1H1z"/><path class="f" d="M3 2h1v1H3zM2 3h1v1H2zM4 3h1v1H4zM2 4h1v1H2zM4 4h1v1H4zM2 5h1v1H2zM4 5h1v1H4zM3 6h1v1H3z"/><path class="p" d="M3 3h1v1H3zM3 4h1v1H3zM3 5h1v1H3z"/><path class="b" d="M1 8h5v1H1zM1 9h5v1H1z"/><path class="s" d="M1 10h1v1H1zM3 10h1v1H3zM5 10h1v1H5z"/></svg>`;
+  function gBagUI(burn) {
+    const b = el.bag; if (!b) return; b.querySelector('.tune-tubes').innerHTML = Array.from({ length: TUBE_N }, (_, i) => TUBE(i < G.tubes)).join(''); if (burn) b.querySelectorAll('.tune-tubes svg')[G.tubes]?.classList.add('pop');
+    b.classList.toggle('hide', G.st === 'sum' || G.st === 'save'); b.querySelectorAll('.tune-bagc').forEach((n, i) => { const it = G.bag[i]; if (n._it !== it) { n._it = it; n.replaceChildren(...(it ? [gThumb(it)] : [])); } n.classList.toggle('cue', G.swap); n.disabled = !it; n.setAttribute('aria-label', it ? `袋子第 ${i + 1} 格：${it.c.card.artist}《${it.c.card.album}》` : `袋子第 ${i + 1} 格：空的`); });
+  }
+  function gBagTap(i) { if (G.swap && G.st === 'won') { gPut(i); return; } const it = G.bag[i]; if (it) gPage(it.c); }
+  // 收下的星連成一條線
+  let gLineObj = null;
+  function gLine() { if (!THREE_OK) return; const T3 = global.THREE; if (gLineObj) { scene.remove(gLineObj); gLineObj.geometry.dispose(); gLineObj = null; } if (G.bag.length < 2) return; gLineObj = new T3.Line(new T3.BufferGeometry().setFromPoints(G.bag.map(b => new T3.Vector3(...S3(b.c)))), new T3.LineBasicMaterial({ color: 0xffe9b0, transparent: true, opacity: .7 })); scene.add(gLineObj); }
+  function gKeys() {
+    const s = G.st, d = el.draw, r = el.rand; d.disabled = (s === 'load' && !(G.prev && G.bag.length < BAG_N)) || s === 'open' || s === 'lost' || s === 'save' || (s === 'sum' && !G.sum.list.length); r.disabled = s === 'load' || s === 'open' || s === 'save' || (s === 'lost' && !G.tubes); el.all.classList.toggle('cue', gRisk() && ['won', 'kept', 'lost', 'load'].includes(s));
+    d.classList.toggle('cue', s === 'won' && !G.swap); r.classList.toggle('cue', s === 'kept' || s === 'lost' || s === 'sum');
+    const al = s === 'sum' && G.sum.list.length ? '分享<small>SHARE</small>' : '收工<small>STOP</small>'; if (el.all._al !== al) { el.all._al = al; el.all.innerHTML = al; }
+    const dl = s === 'fix' ? '盲收：還沒修好就先收下' : s === 'won' ? '收進袋子' : s === 'load' ? '把剛剛那張撿回來' : '看這張專輯', rl = s === 'fix' ? '跳過這首' : s === 'sum' ? '再來一輪' : '下一首'; d.title = dl; d.setAttribute('aria-label', dl); r.title = rl; r.setAttribute('aria-label', rl); if (s !== 'won') el.console.classList.remove('jack');
+  }
+
+  // ── 每一格 ──
+  function gKick() { if (!G.raf && G.on && state.visible && !G.paused) { G.last = 0; G.raf = requestAnimationFrame(gLoop); } }
+  function gLoop(now) {
+    G.raf = 0; if (!G.on || !state.visible || G.paused) return; const dt = Math.min(.05, (now - (G.last || now)) / 1000); G.last = now; let turned = false;
+    reelsStep(dt, now); gLamps(now);
+    if (G.st === 'load' && !RM_FX) for (const k of AXES) { state.spin[k] += (G.steer ? (k === G.steer.k ? G.steer.dir * 1500 : 90) : (k === 'y' ? -900 : 900)) * dt; WHEELS[k]?.draw(); }
+    for (const k in G.auto) { const a = G.auto[k], u = Math.min(1, (now - a.t0) / a.ms), e = 1 - Math.pow(1 - u, 3), v = a.a + (a.b - a.a) * e; state.p[k] = v; if (a.ms > 200) state.spin[k] += (a.b - a.a > 0 ? 1 : -1) * (1 - u) * 30; WHEELS[k]?.sync(); turned = true; if (u >= 1) delete G.auto[k]; }
+    if (G.st === 'fix') turned = gStep(dt, now) || turned; else if (G.st === 'won' || G.st === 'kept' || G.st === 'lost') turned = gToy(dt, now) || turned;
+    if (turned) scheduleUpdate();
+    if (!G.paused && BK.img && holoCard && G.st !== 'sum' && G.st !== 'save' && G.st !== 'lost') { const busy = turned || BK.pop || G.held.x || G.held.y || G.held.z || G.st === 'open'; if (now - G.bkAt > (busy ? 30 : 75)) { const t = Math.min(.1, (now - G.bkAt) / 1000); G.bkAt = now; bkPaint(now, t, G.es); } }
+    if (G.st === 'fix' && now - G.txtAt > 110) { G.txtAt = now; gText(); }
+    if (G.wave) { const u = (now - G.wave) / 950; if (pmat?.uniforms.uWave) pmat.uniforms.uWave.value = u >= 1 || RM_FX ? -1 : u * 2.6; if (u >= 1) G.wave = 0; }
+    G.raf = requestAnimationFrame(gLoop);
+  }
+  function gStep(dt, now) {
+    let turned = false; const idle = !G.touched && !G.held.x && !G.held.y && !G.held.z;
+    for (const k of AXES) {
+      if (G.twist === 'drift') { const b = G.t[k]; G.t[k] = clamp(G.base[k] + 7 * Math.sin(now / 2600 + G.ph + (k === 'y' ? 2 : k === 'z' ? 4 : 0)), 0, 100); if (G.lk[k] && !G.auto[k]) { state.p[k] += G.t[k] - b; WHEELS[k]?.sync(); turned = true; } }
+      if (G.auto[k]) continue;
+      if (G.lk[k]) { if (!G.held[k] && G.pl[k] && now - (G.nudge || 0) > 160) { G.pl[k] *= Math.exp(-dt * 16); if (Math.abs(G.pl[k]) < .05) G.pl[k] = 0; } if (G.pl[k]) { turned = true; WHEELS[k]?.sync(); } continue; }
+      if (!G.held[k] && G.mv[k]) { const dv = G.mv[k] * dt; G.mv[k] *= Math.exp(-dt * 5.5); if (Math.abs(G.mv[k]) < 5) G.mv[k] = 0; const p0 = state.p[k]; gTurn(k, dv); WHEELS[k]?.spin(dv * 5, state.p[k] - p0); WHEELS[k]?.sync(); turned = true; }   // 放手後滑一段
+      const d = Math.abs(state.p[k] - G.t[k]); if (d <= G.tol && !idle) { G.dw[k] += dt; if (G.dw[k] >= G_DWELL && Math.abs(G.mv[k]) < 60) { gLock(k); turned = true; if (G.st !== 'fix') return true; } } else if (G.dw[k] > 0 || d > G.tol) G.dw[k] = Math.min(0, G.dw[k] + dt);
+    }
+    // 還沒人碰：壞掉的那顆自己來回晃，封面跟著變（不用讀說明就看得出來要轉它）
+    if (idle && now - G.t0 > 1400) { const k = AXES.find(a => !G.lk[a]), c = (now - G.t0 - 1400) % 2700; if (k && c < 900) { const v = Math.sin(c / 900 * Math.PI * 2) * 7 * (c < 450 ? 1 : .6); state.p[k] = clamp(G.t[k] + G.over[k] + v, 0, 100); WHEELS[k]?.sync(); turned = true; } }
+    if (G.touched) G.ms += dt * 1000;
+    if (G.timed && (G.run || now - G.t0 > 2500 || playing)) { const was = G.left; G.left -= dt; if (was > G.lim * .3 && G.left <= G.lim * .3) gSay(G.bag.length < BAG_N ? '快沒了　黑膠＝先收下' : '快沒了'); if (G.left <= 0) { gLost(); return true; } }
+    gBar(); gErr();
+    if (now - (G.rigAt || 0) > 36) { G.rigAt = now; if (RIG.wet) rigSet(true, G.es); }
+    if (now - G.odoAt > 130) { G.odoAt = now; const n = gNear(); if (n !== G.near) { G.near = n; odoSet(n); } }
+    if (G.touched && now - G.hintAt > 6500) { const k = !G.lk[G.lastAx] ? G.lastAx : AXES.find(a => !G.lk[a]); if (k) { const lo = G.es[k] < 0; gSay(`太${lo ? AX_LO[k] : AX_HI[k]}了　往${lo !== (G.twist === 'inv') ? '下拉' : '上推'}`); } }
+    return turned;
+  }
+  // 修好以後輪子變玩具：扳著歌就變形，放手彈回來
+  function gToy(dt, now) {
+    let any = false; for (const k of AXES) { if (!G.held[k] && G.pl[k] && now - (G.nudge || 0) > 420) { if (G.aim?.k === k && G.nudge) { G.nudge = 0; if (gGo(gAimed(k))) return true; } G.pl[k] *= Math.exp(-dt * 12); if (Math.abs(G.pl[k]) < .08) G.pl[k] = 0; if (G.aim?.k === k) gAim(k); } G.es[k] = clamp(G.pl[k] / 16, -1, 1); if (G.pl[k]) { any = true; WHEELS[k]?.sync(); } }
+    if (any !== G.toy) { G.toy = any; if (G.img?.parentNode) G.img.style.visibility = any ? 'hidden' : ''; } if (G.st !== 'lost' && (any || RIG.wet)) rigSet(any && playing === G.c, G.es, .03); return any;
+  }
+
+  // ── 進出修歌模式（撥桿最上面那格）──
+  function gEnter() {
+    if (G.on) return; G.on = true; G.paused = G.away = false; G.last = 0; el.search.value = ''; sugg = []; renderSugg(false); el.app.classList.add('fix');   // 搜尋框要空著，機器才有地方講話
+    clearTimeout(idleTimer); clearTimeout(radioT); cancelTravel(); clearQueue(); stopPreview(); hideHolo(); slotStop(); previewCard = null; pinned = null; unlight();
+    loadSubs(); el.plate.innerHTML = '收訊<small>/ SIGNAL</small>'; el.all._al = ''; el.lcd.classList.remove('zero'); el.lcd.setAttribute('aria-label', '離目標還有幾張'); if (G.st === 'off') gStart(); else gNext();
+  }
+  function gLeave() {
+    if (!G.on) return; const c = G.c, keep = (G.st === 'won' || G.st === 'kept' || G.st === 'sum') && c, live = keep && playing === c; ++G.tok; clearTimeout(G.sayT); G.on = false; cancelAnimationFrame(G.raf); G.raf = 0; if (G.st !== 'sum') G.st = 'idle'; else G.st = 'off'; G.swap = false; G.toy = false; if (G.next === undefined) G.next = null;
+    rigWake(); rigSet(false, xyz(0)); if (!live) stopPreview(); hideHolo(); el.holo.classList.remove('gone', 'sum', 'fall'); reelsOff(); el.app.classList.remove('fix', 'hush'); el.console.classList.remove('jack'); el.draw.classList.remove('cue'); el.rand.classList.remove('cue');
+    if (G.img) G.img.style.visibility = ''; el.search.placeholder = '藝人或專輯'; el.plate.innerHTML = '搜尋<small>/ SEARCH</small>'; el.all.innerHTML = '全部<small>RESET</small>'; el.draw.title = '就這張'; el.draw.setAttribute('aria-label', '就這張'); el.rand.title = '隨機選一張（只抽符合篩選的卡）'; el.rand.setAttribute('aria-label', '隨機選一張'); el.lcd.setAttribute('aria-label', '符合張數');
+    unlight(); previewCard = null; syncFilterUI(false); if (keep) { pinned = c; scan(c); if (live) { clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (previewCard === c) { settleCover(c); showHolo(c); } }, 400); } } updateScene();
+  }
+  // 從專輯頁回來、或分頁切回來：接著剛才那台
+  // 結果頁按過「同頻率再抽一張」：回來時接著那一張玩（正在播的是它，不重播）
+  function gAdopt(c) {
+    const now = performance.now(); Object.assign(G, { c, img: null, st: 'won', blind: false, sec: 0, wonAt: now, swap: false, aims: {}, aim: null, twist: '', again: 1 }); G.used.add(c.i); BK.turn = BK.dark = false; BK.pop = 0;
+    for (const k of AXES) { G.t[k] = G.base[k] = c['p' + k]; G.lk[k] = 1; G.pl[k] = G.es[k] = 0; G.auto[k] = { a: state.p[k], b: G.t[k], t0: now, ms: 420 }; reelStop(k, reelText(k, c), 6); }
+    gFetch(c).p.then(x => { if (G.c === c && x.img && !G.img) { G.img = BK.img = x.img; gHiRes(); } }); gSay(gIdle());
+  }
+  function gResume() {
+    G.paused = G.away = false; G.last = 0; G.raf = 0; if ((G.st === 'won' || G.st === 'kept') && previewCard && previewCard !== G.c && liveFor(previewCard)) gAdopt(previewCard); if (G.st === 'load') { gKeys(); gBagUI(); gKick(); return; } if (!G.c || G.st === 'idle' || G.st === 'off') { if (G.st === 'off') gStart(); else gNext(); return; }
+    const c = G.c, st = liveFor(c); previewCard = G.st === 'fix' || G.st === 'lost' ? null : c; if (st) { playing = c; watchPlayer(); if (st.status === 'playing') audibleCard = c; }
+    if (G.st === 'sum') { gSumBoard(); const i = G.sel; el.holo.querySelectorAll('.tune-mos i').forEach((n, j) => n.classList.toggle('on', j === i)); const b = G.sum.list[i]; if (b) { holoQ('.tune-holo-t b').textContent = b.c.card.album; holoQ('.tune-holo-t span').textContent = b.c.card.artist; } }
+    else if (G.st === 'save') { (G.saved ? gSum : gSave)(); return; }
+    else { if (G.st === 'open') G.st = 'won'; gBoard(); if (G.st === 'fix') gSound(); if (G.st === 'lost') { if (G.tubes) gNext(); else (G.bag.length > 1 ? gSave : gSum)(); } }
+    gDue(); gKeys(); gBagUI(); gKick();
+  }
+  function gPause() { G.paused = true; cancelAnimationFrame(G.raf); G.raf = 0; rigWake(); rigSet(false, xyz(0)); }
+  // 搜尋框有焦點：先停一下（板子收起來、時間不走），失焦再接著玩
+  function gFocus() { if (G.st === 'fix' || G.st === 'won' || G.st === 'kept' || G.st === 'sum') { G.paused = true; } el.search.placeholder = '藝人或專輯'; }
+  function gBlur() { setTimeout(() => { if (G.on && document.activeElement !== el.search) el.search.value = ''; }, 900); el.search.placeholder = G.msg; if (G.paused && state.visible && G.st !== 'load') { G.paused = false; G.last = 0; if (G.st === 'sum') { gSumBoard(); } else gBoard(); gKick(); } }
+  function gFilter() { const hot = G.lucky; G.next = null; G.lucky = false; if (['fix', 'won', 'kept'].includes(G.st)) { if (hot) gHot(); else G.next = gPrep(gKind(G.n + 1)); } if (!passN) mineFlash(modeHint()); }
+  // ── 撥桿：上＝FIX 修歌、中＝SCAN 自己轉、下＝RADIO 電台。點上半往上一格、下半往下一格 ──
+  const MODES = ['fix', 'scan', 'radio'], modeNow = () => G.on || G.boot ? 'fix' : state.radio ? 'radio' : 'scan';
+  function gSetMode(m) {
+    const was = modeNow(); if (m === was || !state.built) return; clearTimeout(radioT);
+    if (m === 'fix') { state.radio = false; gEnter(); setModeUI(); return; }
+    if (was === 'fix') gLeave(); state.radio = m === 'radio'; setModeUI(); if (state.radio) radioToggled();
+  }
+  function gLever(e) {
+    const i = MODES.indexOf(modeNow()); let j;
+    if (!e.detail || !e.clientY) j = (i + 1) % 3; else { const r = el.mode.getBoundingClientRect(); j = clamp(i + (e.clientY < r.top + r.height / 2 ? -1 : 1), 0, 2); }
+    sfxClick(); if (j !== i) gSetMode(MODES[j]);
+  }
+
   // ── 進出 ──────────────────────────────────────────────────────────
-  let leverT = 0;
-  const modeHint = () => passN === 0 && N ? (mineOn() && !filterActive() ? '唱片櫃裡還沒有星圖上的唱片：關掉唱片架鈕，挑一張收進唱片櫃' : '沒有符合的卡：換個篩選，或按「全部」')
+  const modeHint = () => modeNow() === 'fix' && passN ? 'FIX：轉輪子把歌修好' : passN === 0 && N ? (mineOn() && !filterActive() ? '唱片櫃裡還沒有星圖上的唱片：關掉唱片架鈕，挑一張收進唱片櫃' : '沒有符合的卡：換個篩選，或按「全部」')
     : state.radio ? (mineOn() ? '收藏電台：只播你唱片櫃裡的，試聽播完自動換下一張' : 'RADIO：試聽播完自動轉到下一張　轉輪隨時換台') : 'SCAN：轉輪連續掃過　拖曳旋轉　滾輪縮放';
   function setModeUI(animate) {
-    const f = state.radio, pos = f ? 'down' : 'up';
-    el.ledTop.classList.toggle('on', !f); el.ledBot.classList.toggle('on', f); el.swTop.classList.toggle('on', !f); el.swBot.classList.toggle('on', f); el.mode.setAttribute('aria-pressed', String(f));
+    const m = modeNow(), f = m === 'radio', pos = { fix: 'up', scan: 'mid', radio: 'down' }[m];
+    el.ledTop.classList.toggle('on', m === 'fix'); el.ledBot.classList.toggle('on', f); el.swTop.classList.toggle('on', m === 'fix'); el.swMid.classList.toggle('on', m === 'scan'); el.swBot.classList.toggle('on', f);
     // 只看我的唱片櫃開著：RADIO 變「收藏電台」，撥桿下面的字換「收藏」（兩個全形字塞得進字框）
     el.swBot.textContent = mineOn() ? '收藏' : 'RADIO';
-    el.mode.setAttribute('aria-label', mineOn() ? 'SCAN 手動轉台／收藏電台：只播唱片櫃裡的，試聽播完自動換下一張' : 'SCAN 手動轉台／RADIO 電台：試聽播完自動換下一張');
-    clearTimeout(leverT); if (animate) { el.lever.dataset.pos = 'mid'; leverT = setTimeout(() => { el.lever.dataset.pos = pos; }, 70); } else el.lever.dataset.pos = pos;
+    el.mode.setAttribute('aria-label', `現在是 ${{ fix: 'FIX 修歌', scan: 'SCAN 自己轉', radio: mineOn() ? '收藏電台' : 'RADIO 電台' }[m]}，按一下換模式`);
+    el.lever.dataset.pos = pos;
     el.hint.textContent = modeHint();
   }
   function setAudioUI() { el.spk.setAttribute('aria-pressed', String(state.audioOn)); }
@@ -1693,7 +2640,7 @@ html.tune-inapp-lock body{padding-top:120px}
     state.audioOn = on;
     if (el) setAudioUI();
     if (!on) { stopPreview(); sfxStop(); }
-    else if (fromSpk) { ensureAudio(); armPreview(); }
+    else if (fromSpk) { ensureAudio(); if (G.on) gSound(); else armPreview(); }
   }
   // 進場時以站上的開關為準（沒表態過的裝置照舊預設開；第一次碰輪子才寫成開）
   function syncAudioFromPref() { try { const v = cfg.audioPref?.(); if (typeof v === 'boolean') state.audioOn = v; } catch (_) {} }
@@ -1712,20 +2659,24 @@ html.tune-inapp-lock body{padding-top:120px}
     host.innerHTML = html();
     el = { stage: host.querySelector('#tuneStage'), gl: host.querySelector('#tuneGl'), readout: host.querySelector('#tuneReadout'), spk: host.querySelector('#tuneSpk'), back: host.querySelector('#tuneBack'), now: host.querySelector('#tuneNow'), msg: host.querySelector('#tuneMsg'),
       dx: host.querySelector('#tuneDx'), dy: host.querySelector('#tuneDy'), dz: host.querySelector('#tuneDz'), dcell: host.querySelector('#tuneDcell'), cellStrip: host.querySelector('#tuneCellStrip'),
-      rand: host.querySelector('#tuneRand'), all: host.querySelector('#tuneAll'), lcd: host.querySelector('#tuneLcd'), mode: host.querySelector('#tuneMode'), lever: host.querySelector('#tuneLever'), hint: host.querySelector('#tuneHint'), search: host.querySelector('#tuneSearch'), searchGo: host.querySelector('#tuneSearchGo'), sugg: host.querySelector('#tuneSugg'), swTop: host.querySelector('#tuneSwTop'), swBot: host.querySelector('#tuneSwBot'), ledTop: host.querySelector('#tuneLedTop'), ledBot: host.querySelector('#tuneLedBot'), draw: host.querySelector('#tuneDraw'), console: host.querySelector('#tuneConsole'), holo: host.querySelector('#tuneHolo'), fx: host.querySelector('#tuneHoloFx'), holoBtn: host.querySelector('#tuneHoloBtn') };
+      rand: host.querySelector('#tuneRand'), all: host.querySelector('#tuneAll'), lcd: host.querySelector('#tuneLcd'), mode: host.querySelector('#tuneMode'), lever: host.querySelector('#tuneLever'), hint: host.querySelector('#tuneHint'), search: host.querySelector('#tuneSearch'), searchGo: host.querySelector('#tuneSearchGo'), sugg: host.querySelector('#tuneSugg'), swTop: host.querySelector('#tuneSwTop'), swBot: host.querySelector('#tuneSwBot'), ledTop: host.querySelector('#tuneLedTop'), ledBot: host.querySelector('#tuneLedBot'), draw: host.querySelector('#tuneDraw'), console: host.querySelector('#tuneConsole'), holo: host.querySelector('#tuneHolo'), fx: host.querySelector('#tuneHoloFx'), holoBtn: host.querySelector('#tuneHoloBtn'),
+      app: host.querySelector('.tune-app'), bag: host.querySelector('#tuneBag'), say: host.querySelector('#tuneSay'), plate: host.querySelector('#tunePlate'), swMid: host.querySelector('#tuneSwMid') };
+    host.querySelectorAll('.tune-wlamp').forEach(n => { LAMP[n.dataset.axis] = n; }); host.querySelectorAll('.tune-end').forEach(n => { ENDS[n.dataset.axis] = n; });
+    { const b = holoQ('.tune-bar'); G.bar = { el: b, sp: [...b.children], n: -1 }; el.bag.querySelectorAll('.tune-bagc').forEach((n, i) => { n.onclick = () => gBagTap(i); }); }
+    { const qs = new URLSearchParams(global.location.search); G.boot = !(qs.get('q') || qs.get('egg') === '1' || qs.get('demo') === '1'); if (G.boot) el.app.classList.add('fix'); }
     trackViewport(host);
     wireHoloDrag(); wireBoatClick();
     el.back.onclick = () => cfg.onBack?.();
     // 喇叭鈕與站上頂欄的「自動試聽」開關是同一顆（2026-10-22 店主：切到串流後站上自動關掉網頁音源，
     // 頻率選歌就沒聲音，按喇叭也沒反應）。按下去先回寫站上的開關，再照新狀態開停。
     el.spk.onclick = () => { setAudio(!state.audioOn, true); };
-    try { state.holo = global.localStorage.getItem('dipTuneHolo') !== '0'; } catch (_) {}
-    el.holoBtn.onclick = () => { state.holo = !state.holo; try { global.localStorage.setItem('dipTuneHolo', state.holo ? '1' : '0'); } catch (_) {} setHoloUI(); sfxClick();
+    try { state.holo = global.localStorage.getItem('dipTuneLabHolo') !== '0'; } catch (_) {}
+    el.holoBtn.onclick = () => { state.holo = !state.holo; try { global.localStorage.setItem('dipTuneLabHolo', state.holo ? '1' : '0'); } catch (_) {} setHoloUI(); sfxClick();
       if (!state.holo) hideHolo(); else if (previewCard && performance.now() - lastTurn > 700) showHolo(previewCard); };
-    el.mode.onclick = () => { state.radio = !state.radio; setModeUI(true); sfxClick(); radioToggled(); };
+    el.mode.onclick = gLever;
     el.mineBtn = host.querySelector('#tuneMineBtn'); el.mineBtn.onclick = mineToggle; syncMineUI();
     el.now.onclick = () => { if (previewCard) emit(previewCard); };
-    el.draw.onclick = () => { if (!previewCard) return; if (!previewCard.egg && previewCard !== pinned && previewCard.cell !== targetCell()) { const n = nearest(); if (n) scan(n); } emit(previewCard); };
+    el.draw.onclick = () => { if (G.on) { gKeep(); return; } if (!previewCard) return; if (!previewCard.egg && previewCard !== pinned && previewCard.cell !== targetCell()) { const n = nearest(); if (n) scan(n); } emit(previewCard); };
     setAudioUI(); setModeUI(); setHoloUI();
     wireFilters(host);
     let data;
@@ -1756,6 +2707,7 @@ html.tune-inapp-lock body{padding-top:120px}
     { let dn = null; host.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY]; }, { passive: true, capture: true });   // 只算「點」，拖輪子轉到別張不算
       host.addEventListener('pointerup', e => { if (dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 10) replayBlocked(); dn = null; }, { passive: true }); }
     state.built = true;
+    starInit(); if (G.boot) { G.boot = false; gEnter(); }
     updateScene();
     setTimeout(loadSubs, 4000);   // 子類別的曲風樹：開場的封面、試聽先走
     if (new URLSearchParams(global.location.search).get('demo') === '1') runDemo(true);
@@ -1765,7 +2717,7 @@ html.tune-inapp-lock body{padding-top:120px}
       if (q0) { const t0 = performance.now(), go = () => { if (!state.visible || performance.now() - t0 < 1000) { setTimeout(go, 100); return; }
         try { const c = findCards(q0)[0]; if (c) { el.search.value = `${c.card.artist} — ${c.card.album}`; pinned = c; travelTo(c, true); } } catch (e) { console.warn('[tune] ?q 搜尋失敗', e); } }; go(); } }
     // 主畫面 App 帶不了網址參數：左上角讀數（本來就不能按）1.5 秒內連點三下也會開跑，這三下本身就是出聲要的手勢
-    { let taps = []; el.readout.addEventListener('pointerdown', () => { const now = performance.now(); taps = taps.filter(t => now - t < 1500); taps.push(now); if (taps.length >= 3) { taps = []; runDemo(false); } }); }
+    { let taps = []; el.readout.addEventListener('pointerdown', () => { const now = performance.now(); taps = taps.filter(t => now - t < 1500); taps.push(now); if (taps.length >= 3 && !G.on) { taps = []; runDemo(false); } }); }
   }
 
   // ── 示範影片劇本（2026-10-25 店主：錄一支示範影片，畫面要跟正式版一模一樣、像真的玩家在玩）──
@@ -1831,16 +2783,18 @@ html.tune-inapp-lock body{padding-top:120px}
     state.visible = true;
     syncInappLock();
     syncAudioFromPref();
-    if (!state.built) { const qs = new URLSearchParams(global.location.search); if (qs.get('q') || qs.get('egg') === '1') armBoot(); }
+    if (!state.built) { const qs = new URLSearchParams(global.location.search); if (qs.get('demo') !== '1') armBoot(); }
     // 建不起來時把原因寫在畫面上（2026-10-24 店主：加到主畫面的 App 點進來一片空白，現場看不到錯誤）
     if (!state.built) { try { await build(); } catch (e) { console.error('[tune]', e); const host = cfg.host?.(), msg = host?.querySelector('#tuneMsg'), text = '頻率光譜載入失敗：' + (e?.message || e);
       if (msg) { msg.hidden = false; msg.textContent = text; } else if (host) host.innerHTML = `<p style="margin:0;padding:24px;min-height:50vh;background:#0b0c10;color:#e9e2c8">${esc(text)}</p>`; } }
+    else if (G.on) { setAudioUI(); hideHolo(); backFrom = null; gResume(); }
     else { setAudioUI(); el.draw.disabled = !previewCard; hideHolo(); resumeAfterResult();   // 從結果頁回來：全像板重新開機（放大時藏起來了）；同一張不重播
       if (pendFilt) { const o = pendFilt; pendFilt = null; filterChanged(o); } }   // 不在畫面時唱片櫃變了（例如在唱片櫃頁刪了這張）；搜尋找來的那張照 stay 留著
   }
-  function stop() { clearTimeout(radioT); backFrom = null; slotStop(); state.visible = false; cancelTravel(); stopPreview(); sfxStop(); releaseSfx(); hideHolo(); inappLock(false); }
+  function stop() { if (G.on) gPause(); clearTimeout(radioT); backFrom = null; slotStop(); state.visible = false; cancelTravel(); stopPreview(); sfxStop(); releaseSfx(); hideHolo(); inappLock(false); }
 
   global.DipTune = { configure, start, stop, pickAgain, keepsPlaying, setAudio, litScreenPos, boatScreenPos, warpStart, CELL_COLOR, setFilter, randomPick, FILTER_OPTS, setMine, refreshMine, mineCount,
     get filter() { return { ...FILT, mine: mineOn() ? 1 : 0, matched: passN }; }, get mine() { return { on: mineOn(), want: mineWant, busy: mineBusy, size: MINE ? MINE.size : 0, onMap: mineInMap() }; },
-    get state() { return state; }, findCards: q => (CARDS ? findCards(q).map(c => c.card) : []), get previewCard() { return previewCard ? previewCard.card : null; } };
+    get state() { return state; }, findCards: q => (CARDS ? findCards(q).map(c => c.card) : []), get previewCard() { return previewCard ? previewCard.card : null; },
+    lab: { G, RIG, get el() { return el; }, rig: { rigBuild, rigParams, pinkBuffer, bufferRms, RIG_WET }, STOCK, go: gGo, solve: k => gLock(k), keep: gKeep, dice: gDice, prep: gPrep, open: o => { ++G.tok; G.n++; G.auto = {}; for (const k of AXES) { G.lk[k] = G.pl[k] = G.dw[k] = 0; } stopPreview(); hideHolo(); reelsOn(); gOpen(o); }, find: q => findCards(q)[0], count: () => CARDS.filter(c => c.star).length, apex: (t, n) => CARDS.filter(c => c.card.tier === t)[n || 0], BK, REELS, SAVED, paint: bkPaint, setMode: gSetMode, next: gNext, sum: gSum, lost: gLost, get mode() { return modeNow(); }, get playing() { return playing ? playing.card : null; }, get audible() { return audibleCard ? audibleCard.card : null; } } };
 })(window);
