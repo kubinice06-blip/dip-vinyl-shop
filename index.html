@@ -1074,7 +1074,7 @@
 <script src="dip-player.js?v=57"></script>
 <script src="dip-draw-anim.js?v=5"></script>
 <script src="dip-genre-tree.js?v=5"></script>
-<script src="dip-tune.js?v=75"></script>
+<script src="dip-tune.js?v=77"></script>
 <script src="dip-artist-intro.js?v=2"></script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -5962,8 +5962,6 @@ ${seenList}
     audioPref: () => window.DipPlayer?.autoplayPreference?.() !== 'off',
     setAudioPref: (on) => { window.DipPlayer?.setAutoplayPreference?.(on); _autoplayToggle?.sync?.(); if (on) gpEnsurePlayer({ grant: true, hold: 30000 }); },
     resolveCover: async (card) => (await resolveCardAssets(card.artist, card.album)).coverUrl || '',
-    // 頻率光譜的「分級」篩選：與唱片櫃同一套（人工指定 > 神作名單 > 經典＋硬蕊＋冷門加成）；頂點旗標 dip-tune 自己看 tier
-    tierOf: (card) => rarityOverrideOf(card)?.tier || neoclassicOf(card)?.tier || rarityFromRatings({ classic: card.classic, accessibility: card.accessibility, obscurity: card.obscurity })?.tier || 'common',
     // 搜尋清單用：先只讀 card_catalog 的封面（一次讀取），沒有才走完整查找（含 Spotify）
     listCover: async (card) => { try { const s = await getDoc(doc(db, 'card_catalog', cardIdOf(card.artist, card.album))); const u = s.exists() && s.data().coverUrl; if (u) return u; } catch (e) {} return (await resolveCardAssets(card.artist, card.album)).coverUrl || ''; },
     onBack: () => setActiveTab(SHOP_MODE ? 'shop' : 'find'),

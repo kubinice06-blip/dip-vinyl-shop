@@ -84,7 +84,7 @@
       const m = byHash.get(h);
       if (!m) continue;
       const i = CARDS.length;
-      CARDS.push({ i, card: c, h, x: m[0], y: m[1], z: m[2], conf: m[3], cell: cellOf(m[0], m[1], m[2]), tier: tierOfCard(c),
+      CARDS.push({ i, card: c, h, x: m[0], y: m[1], z: m[2], conf: m[3], cell: cellOf(m[0], m[1], m[2]),
         px: pSpread('x', m[0], hashU(i, 7919, 997)), py: pSpread('y', m[1], hashU(i, 104729, 991)), pz: pSpread('z', m[2], hashU(i, 1299709, 983)) });
     }
     N = CARDS.length;
@@ -258,18 +258,19 @@
 /* 篩選滾筒：上下拖、點上半／下半、滾輪、方向鍵切換，選項繞一圈；不開任何視窗 */
 .tune-fplate{top:38.783%;height:4.317%;display:flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--pix);font-size:2.2cqw;color:#2a1e07;white-space:nowrap;pointer-events:none}
 .tune-fplate small{font-size:.9em;letter-spacing:.06em}
-.tune-fplate[data-k="genre"]{left:12.517%;width:14.395%}.tune-fplate[data-k="grade"]{left:28.303%;width:19.333%}.tune-fplate[data-k="tier"]{left:49.096%;width:14.326%}
+.tune-fplate[data-k="genre"]{left:12.517%;width:14.395%}.tune-fplate[data-k="sub"]{left:28.303%;width:19.333%}.tune-fplate[data-k="grade"]{left:49.096%;width:14.326%}
 .tune-fled{top:44.232%;width:2.364%;height:1.557%;background:url(${BASE}tune/led-off.png?v=${AV}) 0 0/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
 .tune-fled.on{background-image:url(${BASE}tune/led-on.png?v=${AV})}
-.tune-fled[data-k="genre"]{left:18.498%}.tune-fled[data-k="grade"]{left:36.787%}.tune-fled[data-k="tier"]{left:55.076%}
+.tune-fled[data-k="genre"]{left:18.498%}.tune-fled[data-k="sub"]{left:36.787%}.tune-fled[data-k="grade"]{left:55.076%}
 .tune-flt{top:38.783%;height:19.604%;cursor:ns-resize;touch-action:none;outline:0}
-.tune-flt[data-k="genre"]{left:12.378%;width:14.673%}.tune-flt[data-k="grade"]{left:28.164%;width:19.611%}.tune-flt[data-k="tier"]{left:48.957%;width:14.604%}
+.tune-flt[data-k="genre"]{left:12.378%;width:14.673%}.tune-flt[data-k="sub"]{left:28.164%;width:19.611%}.tune-flt[data-k="grade"]{left:48.957%;width:14.604%}
 .tune-flt:focus-visible .fdrum{outline:2px solid #ffd166;outline-offset:-2px}
 .tune-flt .fdrum{position:absolute;left:0;right:0;top:40.793%;height:45.486%;overflow:hidden;pointer-events:none}
 .tune-flt .fdrum::after{content:"";position:absolute;inset:0;background:url(${BASE}tune/drum-shade-126.png?v=${AV}) 0 0/100% 100% no-repeat;image-rendering:pixelated}
 .tune-flt .strip{will-change:transform}
 .tune-flt .strip.anim{transition:transform .22s cubic-bezier(.25,.9,.3,1.08)}
 .tune-flt span{display:block;height:4.8cqw;line-height:4.8cqw;text-align:center;font-family:var(--pix);font-size:3.27cqw;color:#8d9478;white-space:nowrap}
+.tune-flt[data-k="grade"] span{font-size:2.9cqw}   /* 等級搬到右邊窄滾筒：「經典4★+」要留邊 */
 .tune-flt svg.st{display:inline-block;width:.78em;height:.78em;margin:0 .04em;vertical-align:-.04em}
 .tune-flt span .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tune-flt span.sel{color:#ffd34d}.tune-flt span.sel.all{color:#e9e2c8}
@@ -360,12 +361,12 @@ html.tune-inapp-lock body{padding-top:120px}
     <button class="abs tune-key tune-draw" id="tuneDraw" type="button" aria-label="就這張" title="就這張" disabled></button>
     <button class="abs tune-key tune-rand" id="tuneRand" type="button" aria-label="隨機選一張" title="隨機選一張（只抽符合篩選的卡）"></button>
     <span class="abs tune-fplate" data-k="genre">類別<small>GENRE</small></span>
-    <span class="abs tune-fplate" data-k="grade">等級<small>RATING</small></span>
-    <span class="abs tune-fplate" data-k="tier">分級<small>TIER</small></span>
-    <i class="abs tune-fled" data-k="genre"></i><i class="abs tune-fled" data-k="grade"></i><i class="abs tune-fled" data-k="tier"></i>
+    <span class="abs tune-fplate" data-k="sub">子類別<small>STYLE</small></span>
+    <span class="abs tune-fplate" data-k="grade">等級<small>LEVEL</small></span>
+    <i class="abs tune-fled" data-k="genre"></i><i class="abs tune-fled" data-k="sub"></i><i class="abs tune-fled" data-k="grade"></i>
     <div class="abs tune-flt" data-k="genre" role="spinbutton" tabindex="0" aria-label="類別篩選"><div class="fdrum"><div class="strip"></div></div></div>
+    <div class="abs tune-flt" data-k="sub" role="spinbutton" tabindex="0" aria-label="子類別篩選"><div class="fdrum"><div class="strip"></div></div></div>
     <div class="abs tune-flt" data-k="grade" role="spinbutton" tabindex="0" aria-label="等級篩選"><div class="fdrum"><div class="strip"></div></div></div>
-    <div class="abs tune-flt" data-k="tier" role="spinbutton" tabindex="0" aria-label="分級篩選"><div class="fdrum"><div class="strip"></div></div></div>
     <div class="abs tune-lcd" id="tuneLcd" role="status" aria-label="符合張數">${'<div class="tune-odo"><div class="strip"></div></div>'.repeat(5)}</div>
     <button class="abs tune-key tune-all" id="tuneAll" type="button" aria-label="篩選全部重設">全部<small>RESET</small></button>
     <div class="abs tune-wheel" data-axis="x"><canvas></canvas></div>
@@ -1385,22 +1386,44 @@ html.tune-inapp-lock body{padding-top:120px}
     for (let i = 0; i < N; i++) { if (!passes(i) || seen.has(i) || (only && CARDS[i].cell !== tc)) continue; ws[i] += fl; sum += ws[i]; }
     if (sum <= 0) return null; let u = Math.random() * sum; for (let i = 0; i < N; i++) { u -= ws[i]; if (u <= 0) return CARDS[i]; } return CARDS[N - 1];
   }
-  // ── 篩選（2026-11-06 店主：類別、等級＝星等、分級＝殿堂／傳奇／普通那種）──────────────────
+  // ── 篩選（2026-11-06 店主：類別、等級＝星等；2026-12-22 店主：「類別 等級 分級 改成 類別 子類別 等級」）──────────────────
   // 三個條件同時成立才算符合；不符合的星星壓暗，掃描、最近一張、同頻率再抽、RADIO、隨機都只落在符合的卡。
-  // 搜尋不受篩選限制（明確指名的就照找）。分級的算法與唱片櫃一致：頂點旗標 > 人工指定 > 神作名單 > 經典＋硬蕊＋（冷門 5 加 1）。
+  // 搜尋不受篩選限制（明確指名的就照找）。
+  // 子類別跟著類別換：用「類型挑片」那棵樹的第二層（genre-tree.json＋card-subgenres.json），類別換了就歸零；類別是「全部」時沒得選。
+  // 樹以卡片的主類型（曲風首欄）為根，還沒分到子類別的卡（2026-12-22 補過一輪，剩主類型待更正的約 110 張）只在子類別「全部」時出現。
+  const SUB_ALL = [['all', '全部']];
   const FILTER_OPTS = {
     genre: [['all', '全部'], ['rock', '搖滾'], ['jazz', '爵士'], ['electronic', '電子'], ['pop', '流行'], ['soul', '靈魂'], ['folk', '民謠'], ['hiphop', '嘻哈'], ['world', '世界'], ['classical', '古典'], ['blues', '藍調']],
+    sub: SUB_ALL,
     grade: [['all', '全部'], ['c4', '經典4★+'], ['c5', '經典5★'], ['o4', '冷門4★+'], ['o5', '冷門5★'], ['h4', '硬蕊4★+'], ['h5', '硬蕊5★'], ['s10', '總分10+'], ['s12', '總分12+']],
-    tier: [['all', '全部'], ['hall', '殿堂'], ['pearl', '流亡'], ['heresy', '異端'], ['legendary', '傳奇'], ['epic', '史詩'], ['uncommon', '獨特'], ['rare', '稀有'], ['common', '普通']],
   };
-  const FILT = { genre: 0, grade: 0, tier: 0, mine: 0 };   // mine：只看我的唱片櫃（不是滾筒，HUD 一顆開關；「全部」鍵不關它）
+  // 滾筒寬度只放得下約 5 個中文字：樹上名稱太長的換短名，其餘照樹；日後樹上多出來的新節點取「/」前面那段
+  const SUB_SHORT = {
+    'jazz/bop': '咆勃', 'jazz/fusion': '融合爵士', 'jazz/contemporary': '當代爵士', 'jazz/swing': '搖擺大樂團', 'jazz/soul-jazz': '靈魂爵士', 'jazz/modal': '調式與靈性', 'jazz/cool': '酷派西岸', 'jazz/ecm': 'ECM歐陸',
+    'electronic/ambient': '氛圍', 'electronic/downtempo': 'Trip-hop', 'electronic/idm': 'IDM', 'electronic/synth': '合成器流行', 'electronic/bass': 'Dub/Bass', 'electronic/noise': '實驗噪音', 'electronic/industrial': '工業EBM', 'electronic/trance': 'Trance', 'electronic/nu-disco': 'Nu-Disco',
+    'soul/classic-rnb': '經典R&B', 'soul/funk': 'Funk', 'soul/disco': 'Disco', 'soul/motown': 'Motown', 'soul/philly': 'Philly', 'soul/southern': '南方靈魂', 'soul/gospel': '福音',
+    'soul/contemporary': '當代R&B',
+    'hiphop/underground': '地下抽象', 'hiphop/east-coast': '東岸', 'hiphop/rnb': '當代R&B', 'hiphop/south': '南方Trap', 'hiphop/conscious': 'Jazz Rap', 'hiphop/gangsta': 'Gangsta', 'hiphop/west-coast': '西岸', 'hiphop/uk-euro': '英國歐陸',
+    'classical/modern': '20世紀', 'classical/baroque': '巴洛克', 'classical/opera': '歌劇聲樂',
+    'folk/psych-folk': '迷幻民謠', 'folk/americana': '美式根源', 'folk/indie-folk': '獨立民謠', 'folk/british': '英倫凱爾特', 'folk/world-folk': '各地民謠', 'folk/bluegrass': '藍草',
+    'pop/jp-pop': '日本流行', 'pop/india': '寶萊塢',
+    'world/reggae': '雷鬼Dub', 'world/latin': '拉丁古巴', 'world/med': '地中海', 'world/arabic': '中東土耳其', 'world/india': '印度南亞', 'world/brazil': '巴西',
+    'blues/delta': '鄉村藍調', 'blues/chicago': '芝加哥', 'blues/piano': '鋼琴藍調', 'blues/soulblues': '靈魂藍調',
+  };
+  const FILT = { genre: 0, sub: 0, grade: 0, mine: 0 };   // mine：只看我的唱片櫃（不是滾筒，HUD 一顆開關；「全部」鍵不關它）
   let PASS = null, passN = 0;
-  function tierOfCard(c) {
-    if (c.tier) return c.tier;
-    try { const t = cfg.tierOf?.(c); if (t) return t; } catch (_) {}
-    const sc = (+c.classic || 0) + (+c.accessibility || 0) + ((+c.obscurity || 0) >= 5 ? 1 : 0);
-    return sc >= 9 ? 'legendary' : sc >= 8 ? 'epic' : sc >= 7 ? 'uncommon' : sc >= 6 ? 'rare' : 'common';
+  // 曲風樹約 0.4 MB（壓縮後）：開場不等它，星圖好了之後閒著才載；先轉了類別就當場載。失敗會在下次轉類別時重試
+  let SUBS = null, subsP = null, subsErr = false;
+  function loadSubs() {
+    if (!subsP) { subsErr = false; const get = u => fetch(BASE + u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+      subsP = Promise.all([get('genre-tree.json'), get('card-subgenres.json')]).then(([tree, paths]) => {
+        const opts = {}; for (const g of tree.genres) opts[g.id] = [SUB_ALL[0], ...(g.children || []).map(n => [n.id, SUB_SHORT[g.id + '/' + n.id] || String(n.zh).split(' / ')[0]])];
+        for (let i = 0; i < N; i++) { const c = CARDS[i], ps = paths[c.card.artist + '|' + c.card.album]; if (ps) c.subs = [...new Set(ps.map(p => p.split('/').slice(0, 2).join('/')))]; }
+        SUBS = opts; pickSubOpts(); syncFilterUI?.();
+      }).catch(e => { subsP = null; subsErr = true; console.warn('[tune] 子類別載入失敗', e); }); }
+    return subsP;
   }
+  function pickSubOpts() { FILTER_OPTS.sub = (FILT.genre && SUBS?.[FILTER_OPTS.genre[FILT.genre][0]]) || SUB_ALL; }
   function gradeOk(card, k) {
     if (k === 'all') return true;
     const cl = +card.classic || 0, ob = +card.obscurity || 0, hd = +card.accessibility || 0;
@@ -1410,17 +1433,17 @@ html.tune-inapp-lock body{padding-top:120px}
     return true;
   }
   // 三顆滾筒有沒有轉（「全部」鍵亮不亮、按了歸零哪些）；只看我的唱片櫃另算（mineOn）
-  function filterActive() { return FILT.genre || FILT.grade || FILT.tier; }
+  function filterActive() { return FILT.genre || FILT.sub || FILT.grade; }
   const mineOn = () => !!(FILT.mine && MINE);
   function computePass() {
     if (!CARDS) return;
-    const g = FILTER_OPTS.genre[FILT.genre][0], gr = FILTER_OPTS.grade[FILT.grade][0], t = FILTER_OPTS.tier[FILT.tier][0];
+    const g = FILTER_OPTS.genre[FILT.genre][0], gr = FILTER_OPTS.grade[FILT.grade][0], sub = FILT.sub ? g + '/' + FILTER_OPTS.sub[FILT.sub][0] : '';
     if (!filterActive() && !mineOn()) { PASS = null; passN = N; return; }
     PASS = new Uint8Array(CARDS.length); passN = 0;
     for (let i = 0; i < N; i++) { const c = CARDS[i], card = c.card;
       if (mineOn() && !MINE.has(c.h)) continue;
       if (g !== 'all' && !(card.genres || []).includes(g)) continue;
-      if (t !== 'all' && c.tier !== t) continue;
+      if (sub && !c.subs?.includes(sub)) continue;
       if (!gradeOk(card, gr)) continue;
       PASS[i] = 1; passN++; }
     if (CARDS.length > N) PASS[N] = 1;   // 彩蛋不受篩選（本來就只有搜尋得到）
@@ -1430,10 +1453,11 @@ html.tune-inapp-lock body{padding-top:120px}
   function setFilter(kind, idx) {
     const opts = FILTER_OPTS[kind]; if (!opts) return;
     idx = ((idx % opts.length) + opts.length) % opts.length; if (FILT[kind] === idx) { syncFilterUI?.(); return; }
-    FILT[kind] = idx; filterChanged();
+    FILT[kind] = idx; if (kind === 'genre') { FILT.sub = 0; pickSubOpts(); if (idx && !SUBS) loadSubs(); }
+    filterChanged();
   }
   // 「全部」鍵：三個條件一起歸零
-  function resetFilters() { if (!filterActive()) { syncFilterUI?.(); return; } FILT.genre = FILT.grade = FILT.tier = 0; filterChanged(); }
+  function resetFilters() { if (!filterActive()) { syncFilterUI?.(); return; } FILT.genre = FILT.sub = FILT.grade = 0; pickSubOpts(); filterChanged(); }
   // stay：不是玩家剛按的（唱片櫃讀回來、收進／刪掉一張）——停在搜尋找來的那張（pinned：?q= 或搜尋框挑的）就留著，只重新上色（遊戲「在頻率光譜找它」帶進來的不被轉走）
   //   轉往搜尋那張的路上（?q= 開機一秒後才轉、轉 1–3 秒）唱片櫃才讀回來：previewCard 是路上掃到的別張，照樣不取消、讓它轉到
   // 不在畫面（結果頁、別的分頁、登出）時變了：只重算、換撥桿字和提示，轉不轉走等回到畫面（start）再說——
@@ -1593,14 +1617,21 @@ html.tune-inapp-lock body{padding-top:120px}
 
   // 星號用像素圖（DotGothic16 沒有 ★，備用字型的星又小又糊）
   const STAR = '<svg class="st" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h1v2H3zM0 2h7v1H0zM1 3h5v1H1zM2 4h3v1H2zM1 5h2v1H1zM4 5h2v1H4zM0 6h2v1H0zM5 6h2v1H5z"/></svg><span class="sr">星</span>';
+  let stuckT = 0;
   function wireFilters(host) {
     const drums = {};
     host.querySelectorAll('.tune-flt').forEach(hit => {
-      const k = hit.dataset.k, opts = FILTER_OPTS[k], n = opts.length, strip = hit.querySelector('.strip'), win = hit.querySelector('.fdrum');
-      const one = opts.map(o => `<span>${esc(o[1]).replace(/★/g, STAR)}</span>`).join(''); strip.innerHTML = one + one + one;
-      const spans = [...strip.children], wrap = i => ((i % n) + n) % n, rowH = () => spans[0].getBoundingClientRect().height || 1;
-      hit.setAttribute('aria-valuemin', '0'); hit.setAttribute('aria-valuemax', String(n - 1));
-      let P = 0, drag = null, wheelT = 0;
+      const k = hit.dataset.k, strip = hit.querySelector('.strip'), win = hit.querySelector('.fdrum');
+      let opts = null, n = 1, spans = [], P = 0, drag = null, wheelT = 0;
+      const wrap = i => ((i % n) + n) % n, rowH = () => spans[0].getBoundingClientRect().height || 1;
+      // 換一組選項（子類別跟著類別換）；只剩「全部」時上下不墊鄰格，看得出來沒得轉
+      const fill = () => { opts = FILTER_OPTS[k]; n = opts.length; drag = null; P = 0;
+        const one = opts.map(o => `<span>${esc(o[1]).replace(/★/g, STAR)}</span>`).join(''), pad = n > 1 ? one : '<span></span>'; strip.innerHTML = pad + one + pad; spans = [...strip.children];
+        hit.setAttribute('aria-valuemin', '0'); hit.setAttribute('aria-valuemax', String(n - 1)); };
+      const stuck = () => { if (n > 1) return false; clearTimeout(stuckT); if (FILT.genre && !SUBS) loadSubs();
+        el.hint.textContent = !FILT.genre ? '子類別：先在左邊選類別' : subsErr ? '子類別載入失敗，再試一次' : '子類別載入中…';
+        stuckT = setTimeout(() => { el.hint.textContent = modeHint(); }, 2500); return true; };
+      fill();
       const at = (pos, anim) => {
         P = pos; strip.classList.toggle('anim', !!anim); const h = rowH();
         strip.style.transform = `translateY(${(win.getBoundingClientRect().height - h) / 2 - (pos + n) * h}px)`;
@@ -1608,10 +1639,11 @@ html.tune-inapp-lock body{padding-top:120px}
       };
       const settle = () => { const r = Math.round(P), w = wrap(r); strip.classList.remove('anim'); if (w !== r) at(w + (P - r), false); };
       strip.addEventListener('transitionend', settle);
-      const show = (idx, anim) => { const r = Math.round(P); let d = idx - wrap(r); if (d > n / 2) d -= n; else if (d < -n / 2) d += n; at(r + d, anim && d !== 0 || anim && P !== r); if (!anim) settle();
+      const show = (idx, anim) => { if (opts !== FILTER_OPTS[k]) { fill(); if (n > 1 && anim) { at(-2, false); strip.getBoundingClientRect(); } }   // 換了一組：轉兩格進來
+        const r = Math.round(P); let d = idx - wrap(r); if (d > n / 2) d -= n; else if (d < -n / 2) d += n; at(r + d, anim && d !== 0 || anim && P !== r); if (!anim) settle();
         hit.setAttribute('aria-valuenow', String(idx)); hit.setAttribute('aria-valuetext', opts[idx][1]); };
       const tick = () => { sfxTick(); try { global.navigator.vibrate?.(6); } catch (_) {} };
-      hit.addEventListener('pointerdown', e => { settle(); drag = { y0: e.clientY, base: P, last: wrap(Math.round(P)), moved: false }; try { hit.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+      hit.addEventListener('pointerdown', e => { if (stuck()) return; settle(); drag = { y0: e.clientY, base: P, last: wrap(Math.round(P)), moved: false }; try { hit.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
       hit.addEventListener('pointermove', e => { if (!drag) return; const dy = e.clientY - drag.y0; if (!drag.moved && Math.abs(dy) < 6) return; drag.moved = true;
         let pos = drag.base - dy / rowH(); while (pos < -0.5) { drag.base += n; pos += n; } while (pos >= n - 0.5) { drag.base -= n; pos -= n; }
         at(pos, false); const w = wrap(Math.round(pos)); if (w !== drag.last) { drag.last = w; tick(); } });
@@ -1619,10 +1651,10 @@ html.tune-inapp-lock body{padding-top:120px}
         if (d.moved) { setFilter(k, wrap(Math.round(P))); return; }
         const r = hit.getBoundingClientRect(); tick(); setFilter(k, FILT[k] + ((e.clientY - r.top) / r.height < 0.635 ? -1 : 1)); });
       hit.addEventListener('pointercancel', () => { if (!drag) return; drag = null; show(FILT[k], true); });
-      hit.addEventListener('wheel', e => { e.preventDefault(); const now = performance.now(); if (!e.deltaY || now - wheelT < 120) return; wheelT = now; tick(); setFilter(k, FILT[k] + Math.sign(e.deltaY)); }, { passive: false });
+      hit.addEventListener('wheel', e => { e.preventDefault(); const now = performance.now(); if (!e.deltaY || now - wheelT < 120) return; wheelT = now; if (stuck()) return; tick(); setFilter(k, FILT[k] + Math.sign(e.deltaY)); }, { passive: false });
       hit.addEventListener('keydown', e => { let to = null;
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') to = FILT[k] + 1; else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') to = FILT[k] - 1;
-        else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = n - 1; if (to === null) return; e.preventDefault(); tick(); setFilter(k, to); });
+        else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = n - 1; if (to === null) return; e.preventDefault(); if (stuck()) return; tick(); setFilter(k, to); });
       drums[k] = { show };
       show(FILT[k], false);
     });
@@ -1725,6 +1757,7 @@ html.tune-inapp-lock body{padding-top:120px}
       host.addEventListener('pointerup', e => { if (dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 10) replayBlocked(); dn = null; }, { passive: true }); }
     state.built = true;
     updateScene();
+    setTimeout(loadSubs, 4000);   // 子類別的曲風樹：開場的封面、試聽先走
     if (new URLSearchParams(global.location.search).get('demo') === '1') runDemo(true);
     // 測試連結：?q=關鍵字 一進來就搜尋並轉到第一筆；?egg=1＝搜「台北順起來」（2026-10-28 店主：測試連結一進去就到彩蛋）
     { const qs = new URLSearchParams(global.location.search), q0 = qs.get('q') || (qs.get('egg') === '1' ? '台北順起來' : '');

@@ -128,6 +128,8 @@ const RULES = {
       slowcore: { zh: '慢核', re: /^(slowcore|sadcore)$/ },
     } },
     'jrock-asia': { zh: '日亞搖滾', children: asiaChildren },
+    // 2026-12-22 補落位（原本沒有子類別的 1,526 張逐張判）新增的節點：非英美的搖滾，只靠 genre-l3-artist-map.json 掛
+    world: { zh: '各國搖滾', min: 10 },
     'roots-other': { zh: '根源其他', children: {
       'soft-rock': { zh: '軟搖滾 / AOR', re: /^(soft rock|soft-rock|yacht rock|aor|album rock|easy listening|adult contemporary)$/ },
       roots: { zh: '根源與藍調搖滾', re: /^(roots rock|southern rock|blues rock|blues-rock|americana|rhythm and blues|heartland rock)$/ },
@@ -191,6 +193,7 @@ const RULES = {
       free: { zh: '偏前衛', re: /^(free jazz|avant-garde jazz|avant-garde)$/ },
       world: { zh: '世界與靈性', re: /^(world jazz|latin jazz|afrobeat|spiritual jazz)$/ },
     } },
+    film: { zh: '電影與配樂', re: /^(soundtrack|soundtracks|film score|film music|library music|ost)$/, min: 10 },   // 2026-12-22
     'jp-jazz': { zh: '日本爵士', re: /^(japanese jazz|j-jazz|和ジャズ)$/ },
   },
 
@@ -267,6 +270,7 @@ const RULES = {
       drone: { zh: 'Drone / Dark Ambient', re: /^(drone|dark ambient|ambient)$/ },
       glitch: { zh: 'Glitch / Microsound', re: /^(glitch|microsound|idm)$/ },
     } },
+    game: { zh: '遊戲與配樂', re: /^(video game music|game music|vgm|game soundtrack|chiptune)$/, min: 10 },   // 2026-12-22
     'nu-disco': { zh: 'Disco / Nu-Disco', re: /^(disco|nu-disco|disco house|french house)$/ },
     trance: { zh: 'Trance / Goa', re: /^(trance|psytrance|psy-trance|psychedelic trance|goa|goa trance|progressive trance|uplifting trance|hard trance)$/, children: {
       psy: { zh: 'Psy / Goa', re: /^(psytrance|psy-trance|goa|goa trance|psychedelic trance|psychill|psybient|psychedelic)$/, min: 12 },
@@ -287,6 +291,8 @@ const RULES = {
     motown: { zh: 'Motown / Northern', re: /^(motown|northern soul)$/ },
     southern: { zh: 'Southern / Stax', re: /^(southern soul|stax|deep soul|memphis soul|muscle shoals)$/ },
     philly: { zh: 'Philly / Quiet Storm', re: /^(philly soul|smooth soul|quiet storm)$/ },
+    contemporary: { zh: '當代 R&B', re: /^(contemporary rnb|new jack swing|90s rnb|alternative rnb|blue-eyed soul)$/, min: 10 },   // 2026-12-22
+    world: { zh: '各國靈魂', re: /^(samba soul)$/, min: 10 },   // 2026-12-22
     disco: { zh: 'Disco / Boogie', re: /^(disco|boogie|post-disco)$/ },
     'classic-rnb': { zh: '經典 R&B / Doo-wop', re: /^(rhythm and blues|rnb|r&b|doo-wop|doo wop)$/, children: {
       southern: { zh: 'Southern / Stax / Deep', re: /^(southern soul|stax|deep soul|memphis soul|muscle shoals|hi records)$/ },
@@ -427,6 +433,10 @@ const RULES = {
     // t-pop 無標籤可依，靠 tw-pop-artists.json 從 c-pop 切出來
     't-pop': { zh: '台灣流行' },
     chanson: { zh: '法語香頌', re: /^(chanson|chanson francaise|chanson française|french pop|ye-ye|yé-yé|nouvelle chanson)$/, min: 10 },
+    // 2026-12-22：老派（標準曲、六〇年代歌手與女子團體）／各國（拉丁、伊朗、義大利、東歐…）／主流（九〇年代後的排行榜流行）
+    oldies: { zh: '老派流行', re: /^(traditional pop|brill building pop|crooner)$/, min: 10 },
+    'world-pop': { zh: '各國流行', re: /^(latin pop|bolero|italian pop|persian pop|iranian pop|turkish pop|schlager)$/, min: 10 },
+    mainstream: { zh: '主流流行', re: /^(teen pop|eurodance|adult contemporary)$/, min: 10 },
     india: { zh: '印度與寶萊塢', re: /^(bollywood|filmi|playback singer|indian pop)$/ },
     'sea-pop': { zh: '東南亞流行', re: /^(dangdut|luk thung|molam|mor lam|keroncong|v-pop|opm|pinoy pop)$/ },
     'k-pop': { zh: '韓國流行', re: /^(k-pop|kpop)$/, children: {
@@ -522,6 +532,7 @@ const RULES = {
     } },
     film: { zh: '電影配樂' },
     opera: { zh: '歌劇與聲樂' },
+    world: { zh: '印度與世界', min: 10 },   // 2026-12-22：印度、波斯古典，只靠 genre-l3-artist-map.json 掛
     musical: { zh: '音樂劇', min: 10 },
   },
 };

@@ -153,6 +153,33 @@
 - **照實記**：SPEC 寫的四方對抗審查因額度沒跑，改機械式抽查。等店主定的事：SPEC §5 五題、休息 2 或 3 手、碳纖維刷與櫃檯的改法、新句；下一版候選：接歌、王牌 B 面、上場 5＋N 張（側袋）、切磋開 v7、封色角落補一句。
 - 預覽：https://claude-v7-fun.dip-vinyl-shop.pages.dev/game-lab/ 。合正式站前要先 merge `origin/main`；main 若動到 game-lab，T8 的基準要重釘。
 
+### 2026-12-22｜dip-vinyl-shop｜主類別更正 211 張＋補空白 2 張，全池 22,302 張都有子類別
+
+- **店主 12-22**：看過 `batch-progress/main-genre-fix-20261222/LIST.md` 後說「改吧做吧」。
+- **做法**：seed 第 6 欄改 213 列（前後值在同資料夾 `applied.json`）：首欄換成正確主類型；原本放錯的主類型若仍說得通才降為副標（如 Earth, Wind & Fire 靈魂＋爵士），否則拿掉。空白 2 張：國蛋《GDNA》→ 嘻哈、Murcof / Philippe Petit《First Chapter》→ 電子。
+- **跟清單不同的兩張**（動手時覆核發現原提案不對）：Will Ackerman《In Search of the Turtle's Navel》是木吉他獨奏，留在民謠；Liz Story《Solid Colors》是鋼琴獨奏，改古典（新古典）不是電子。
+- **防覆蓋**：新增 `seed-genre-overrides.json`，`build-seed-genres.mjs` 併進 `ALBUM_GENRE_FIX`，重跑 `--force` 不會被標籤蓋回。
+- **重建**：`genre-tree.json`、`card-subgenres.json`（覆蓋 100%）、`draw-covers/`。
+- **遊戲未動**：213 張裡 59 張在遊戲卡池，`cards.js`／`cards-pool.js`／`bins.js` 仍是舊曲風（如 Earth, Wind & Fire 還在 JAZZ 箱）。⚠ 下次重烘會因箱子規則（POOL-BIN-RULE）擋下，要先替這些卡換箱。
+- **驗證**：主類型與子類別路徑不符 0、其他卡的子類別變動 0；頻率光譜、類型挑片 Playwright 正常無錯誤；遊戲 `check-content` 與 5 支單元測試通過（`engine.test.mjs` 很長，提交時只跑到前 36 組、都通過；它不讀這次改的檔）。
+
+### 2026-12-22｜dip-vinyl-shop｜沒有子類別的 1,526 張逐張補落位（覆蓋 93.1% → 99.5%），日本爵士 23 → 837（v77）
+
+- **店主 12-22**：問「那 7% 有什麼」後說「好 做」。
+- **做法**：逐張判（沒把握的約 70 張對照 KV 簡介），1,416 張在現有主類型下落位，寫進 `genre-l3-artist-map.json`（「藝人|專輯」條目，走既有步驟 2.6，重建不會掉）。`build-genre-tree.mjs` 新增節點：搖滾／各國搖滾、爵士／電影與配樂、電子／遊戲與配樂、靈魂／當代 R&B、各國靈魂、流行／老派流行、各國流行、主流流行、古典／印度與世界。`jazz/jp-jazz` 另掛卡池既有日本樂手 166 位（地區掛載，不取代風格）。
+- **還沒落位 110 張**：主類型放錯（例：Casual 在爵士、Zeca Pagodinho 在搖滾）。主類型疑誤共 212 張列在 `batch-progress/main-genre-fix-20261222/`，**等店主看過才改 seed**；改後的節點已先寫進對照表，改主類型＋重建就會落位。
+- **連動**：`genre-tree.json`、`card-subgenres.json`、`draw-covers/`（先拉 cover6 快取）重建；類型挑片同步變細；`dip-tune.js` v77、`game-lab` `TUNE_V` 77。遊戲 `cards.js` 未重烘。
+- **驗證**：既有落位無一張遺失（24 張因新節點規則移到更準的桶，如 Henry Mancini 酷派→電影與配樂）；Playwright 頻率光譜十大類全部子類別有卡、字寬正常；類型挑片選爵士→日本爵士抽得到卡；無頁面錯誤。
+
+### 2026-12-22｜dip-vinyl-shop｜頻率光譜篩選改成「類別／子類別／等級」（v76），拿掉分級
+
+- **店主 12-22**：「現在中間的類別 等級 分級 改成 類別 子類別 等級」。
+- **做法**：`dip-tune.js` 三顆滾筒依序為 `genre`／`sub`（中間寬的）／`grade`。子類別用類型挑片那棵樹的第二層（`genre-tree.json`＋`card-subgenres.json`，不另做檔、樹重建就跟著更新），類別一換子類別換整組選項並歸零；類別「全部」時只剩「全部」，去轉會提示先選類別。兩檔壓縮後約 0.45 MB，星圖開好 4 秒後閒著才載，先轉類別就當場載。滾筒放不下的名稱用 `SUB_SHORT` 短名；新節點沒列到就取「/」前段。
+- **範圍**：還沒分到子類別的卡（約 7%，爵士最多約 15%）只在子類別「全部」出現；子類別只算主類型（曲風首欄），類別照舊含副標籤，所以子類別加總小於類別張數。分級的程式（`tierOfCard`、`index.html` 的 `tierOf`）一併移除。
+- **連動**：`game-lab/ui.js` 的 `TUNE_V` 76（`ui.js?v=112`）；分享縮圖換新名牌改名 `og-tune-v3.png`。
+- **驗證**：Playwright iPhone 13：拖、點、隨機、全部、換類別歸零皆正確（爵士 5,711 → 自由與前衛 1,044 → 經典4★+ 569）；十大類所有子類別都有卡、字寬都在滾筒內；無頁面錯誤；`check-content` 通過。
+- **主要檔案**：`dip-tune.js`、`index.html`、`game-lab/{ui.js,index.html}`、`og-tune-v3.png`、`scripts/build-tune-page.mjs`、`tune/index.html`。
+
 ### 2026-12-04｜dip-vinyl-shop｜一般卡簡介 rewrite 線 rw-185、rw-186 上線（56 張，r103）＋經典度≥4 全線小結
 
 - 前一個工作階段中途停掉、未推上來，本工作階段從卡單重做。
