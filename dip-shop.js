@@ -202,6 +202,13 @@
     return shuffle(usable, rnd).filter(r => score(r) > 0).sort((a, b) => score(b) - score(a)).slice(0, n);
   }
 
+  // 每張唱片的短代碼（網址 /?album=…）：fnv1a32(卡號) 轉 36 進位，卡號規則＝index.html 的 cardIdOf。22,302 張實測無重複，不能改
+  function albumCode(artist, album) {
+    const id = (artist + '|' + album).toLowerCase().replace(/\//g, '-').trim();
+    let h = 0x811c9dc5;
+    for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return (h >>> 0).toString(36);
+  }
   const money = n => (n ? 'NT$' + Number(n).toLocaleString('en-US') : '');
   const PRESSING_ZH = { JP: '日本', US: '美國', UK: '英國', EU: '歐洲', DE: '德國', FR: '法國', IT: '義大利', NL: '荷蘭', CA: '加拿大', KR: '韓國', TW: '台灣' };
   const pressingZh = v => String(v || '').replace(/^([A-Z]{2})(?=盤)/, m => PRESSING_ZH[m] || m);     // 後台存「JP盤」，寫成「日本盤」
@@ -209,6 +216,6 @@
   const CONDITION_ZH = { M: '全新', NM: '近全新', 'M-': '近全新', EX: '極佳', 'EX+': '極佳', 'VG+': '很好', VG: '好', 'VG-': '有使用痕跡', 'G+': '有明顯使用痕跡', G: '有明顯使用痕跡' };
   const conditionZh = c => CONDITION_ZH[String(c || '').trim().toUpperCase()] || '';
 
-  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, shuffle, indexByKey, similar, money, conditionZh, pressingZh, SORTS, foldKanji, plain, words, hit };
+  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, shuffle, indexByKey, similar, money, conditionZh, pressingZh, albumCode, SORTS, foldKanji, plain, words, hit };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.DipShop;
 })(typeof window !== 'undefined' ? window : globalThis);

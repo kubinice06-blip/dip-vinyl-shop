@@ -102,7 +102,7 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 /* ── 首頁與店內挖寶 ── */
 .view { display: none; line-height: 1.6; }
 .view.show { display: block; }
-.view-head, .rec-tools, .rec-status, .rec-grid, .rec-foot, .mine-head { max-width: 1248px; margin-inline: auto; }
+.view-head, .rec-tools, .rec-status, .rec-grid, .rec-foot { max-width: 1248px; margin-inline: auto; }
 .view-head { padding: 20px var(--pad) 0; }
 .view-title { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
 .view-sub { margin-top: 2px; font-size: .8125rem; color: var(--gray); }
@@ -225,14 +225,6 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
   #homeHub .way { min-height: 0; padding: 12px 10px; }
   #homeHub .way-one ~ .way:nth-child(odd) { border-right: 0; }
 }
-
-/* ── 你的收藏：三個子分頁 ── */
-.mine-head { padding-top: 20px; line-height: 1.6; }
-.mine-head .view-title { padding: 0 var(--pad); }
-.mine-tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; padding: 0 var(--pad); border-bottom: 1px solid var(--line); }
-.mine-tabs a { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: var(--black); font-size: .875rem; text-decoration: none; }
-.mine-tabs a.on { border-bottom-color: #111; font-weight: 700; }
-@media (min-width: 900px) { .mine-head { padding-top: 32px; } .mine-tabs { grid-template-columns: repeat(3, 180px); } }
 
 /* ── 專輯詳情 ── */
 .album-panel { position: fixed; inset: 0; z-index: 400; display: none; background: #fff; overflow-y: auto; overscroll-behavior: contain; line-height: 1.6; }

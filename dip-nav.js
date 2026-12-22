@@ -6,7 +6,8 @@
  *
  *   DipNav.icon(name, size)   回一段 <svg>；黑色格子是 currentColor，深色底會自動反白
  *   DipNav.mountIcons(root)   把 [data-hubico] 補上圖示
- *   DipNav.mount(active)      在 <body> 開頭插入整條頂欄與導覽（index.html 自己有寫死的 HTML，不走這支）
+ *   DipNav.mount(active, mine) 在 <body> 開頭插入整條頂欄與導覽；給 mine 就再加「你的收藏」三個子分頁
+ *                              （index.html 自己有寫死的 HTML，不走這支）
  */
 (function (global) {
   'use strict';
@@ -128,13 +129,22 @@
     return ITEMS.map(([id, href, ico, name]) =>
       `<a class="nav-item${id === active ? ' on' : ''}" href="${href}" data-nav="${id}"${id === active ? ' aria-current="page"' : ''}><span class="nav-ico" data-hubico="${ico}"></span><span class="nav-name">${name}</span></a>`).join('');
   }
-  function mount(active) {
+  // 「你的收藏」三個子分頁（名稱與順序和 index.html 的 #mineHead 一致）
+  const MINE = [['collection', '/#collection', '我的唱片櫃'], ['history', '/#history', '我的抽卡紀錄'], ['music-map', '/music-map.html', '音樂地圖']];
+  const mineHtml = active => `<h1 class="view-title">你的收藏</h1><nav class="mine-tabs" aria-label="你的收藏">${MINE.map(([id, href, name]) =>
+    `<a href="${href}"${id === active ? ' class="on" aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`;
+  function mount(active, mine) {
     const bar = document.createElement('header');
     bar.className = 'site-top';
     bar.innerHTML = `<a class="site-logo" href="/" aria-label="沾記唱片，回首頁"><img alt="沾記唱片" src="/logo-tc.png?v=4" width="134" height="36"></a><nav class="site-nav" aria-label="主選單">${navHtml(active)}</nav>`;
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.classList.add('has-nav');
     mountIcons(bar);
+    if (!mine) return;
+    const head = document.createElement('div');
+    head.className = 'mine-head';
+    head.innerHTML = mineHtml(mine);
+    bar.after(head);
   }
 
   global.DipNav = { icon, mountIcons, mount, navHtml, ITEMS };

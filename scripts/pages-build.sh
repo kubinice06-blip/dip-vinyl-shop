@@ -15,6 +15,9 @@
 # `data/` 底下只拿掉前台沒有任何程式會讀的產線中間檔（逐檔 grep 過），`data/shop/print/` 是印刷檔，留著。
 set -euo pipefail
 
+# 店內唱片的卡面資料照最新的卡池與門市清單重組（離線、不連網）；做不出來就用 repo 裡那份
+node scripts/build-shop-cards.mjs || echo "⚠ data/shop/cards.json 沒重組，沿用 repo 裡的"
+
 OUT=dist
 rm -rf "$OUT"
 mkdir -p "$OUT"
@@ -65,6 +68,9 @@ node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
 # 試用版 /tune-lab/：同一招，只換引擎（dip-tune-lab.js）。它做不出來不能擋正式站部署，印出來就好
 node scripts/build-tune-lab-page.mjs "$OUT/index.html" "$OUT/tune-lab/index.html" || echo "⚠ 頻率光譜試用頁沒做出來（正式站照常部署）"
 
+# 首頁與店內挖寶頁 /records/ 的標題、分享預覽（要排在上面兩頁之後，理由寫在那支裡）
+node scripts/build-home-meta.mjs "$OUT"
+
 # 守門一：Pages 的單檔上限。與其讓 wrangler 丟一行看不懂的錯，不如在這裡講清楚是哪個檔。
 BIG=$(find "$OUT" -type f -size +25M -printf '%p (%s bytes)\n' || true)
 if [ -n "$BIG" ]; then
@@ -75,7 +81,9 @@ if [ -n "$BIG" ]; then
 fi
 
 # 守門二：網站的必要檔案一個都不能少。少了任何一個就是排除清單寫錯了，當場擋下來。
-MUST="index.html tune/index.html manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
+MUST="index.html records/index.html tune/index.html site.css dip-nav.css dip-nav.js dip-cover.js dip-shop.js sitemap.xml robots.txt og-home.png og-records.png
+data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
+ manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
 seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js
 data/apple-audio-runtime-v1.json data/artist-intros/manifest.json"
 for f in $MUST; do

@@ -74,7 +74,7 @@
       const p = mobileFull ? { x:mobileLabels[i][0], y:mobileLabels[i][1] } : at(i, label, cx, cy);
       const anchor = mobileFull ? mobileLabels[i][2] : (p.x < 210 ? 'end' : p.x > 290 ? 'start' : 'middle');
       const value = data.credits[id];
-      return `<text class="${mobileFull ? 'mobile-label' : ''}" x="${p.x}" y="${p.y}" text-anchor="${anchor}">${compact ? name.split(' ')[0] : name}</text><text class="val ${mobileFull ? 'mobile-value' : ''}" x="${p.x}" y="${p.y + (mobileFull ? 24 : 12)}" text-anchor="${anchor}">${value} 點</text>`;
+      return `<text class="${mobileFull ? 'mobile-label' : ''}" x="${p.x}" y="${p.y}" text-anchor="${anchor}">${compact ? name.split(' ')[0] : name}</text><text class="val ${mobileFull ? 'mobile-value' : ''}" x="${p.x}" y="${p.y + (mobileFull ? 24 : 15)}" text-anchor="${anchor}">${value} 點</text>`;
     }).join('');
     return `<svg class="music-map-svg" viewBox="${mobileFull ? '0 -50 500 600' : '-115 -30 730 570'}" role="${interactive ? 'group' : 'img'}" aria-label="聆聽品味分布圖">${grid}${axes}${rails}<path class="shape" d="${path}"/>${points}${mapNodes}${axisHits}${labels}</svg>`;
   }

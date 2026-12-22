@@ -79,7 +79,7 @@
     </div>
   </div>
   <div class="ways-wrap">
-    <h2 class="sec-label">找一張來聽，從 22,302 張裡挑</h2>
+    <h2 class="sec-label" id="waysT">找一張來聽，從 22,302 張裡挑</h2>
     <div class="ways">
       <a class="way way-one" href="/#random" data-go="random"><b>直接來一張</b><small>不想選？隨機抽一張你沒聽過的。</small></a>
       <a class="way" href="/tune/" data-go="tune"><b>頻率光譜</b><small>不分類型，以光譜的方式探索音樂。</small></a>
@@ -118,6 +118,15 @@
   <p class="rec-foot">架上的唱片隨時可能先被買走，實際以現場為準。</p>
 </section>
 
+
+<script>
+  // 第一眼就有畫面：程式（含 Firebase）要一兩秒才載完，先把該看的那一頁打開；接手後由 setActiveTab 管
+  (function () {
+    var v = location.hash.slice(1) || location.pathname.replace(/^\/|\/$/g, '');
+    var id = /^(records|shop|used|new|archive)$/.test(v) ? 'recordsView' : /^(home|find|index\.html)?$/.test(v) ? 'homeHub' : '';
+    if (id) document.getElementById(id).classList.add('show');
+  })();
+</script>
 
 <!-- 猜你喜歡 modal（舊「類型挑片」機制：選類型 → 三位藝人 → 抽一張）-->
 <div class="quiz-modal" id="artistModal">
@@ -1206,6 +1215,7 @@
     if (!_shopP) _shopP = (async () => {
       const [inv, cards, pending] = await Promise.all(['inventory', 'cards', 'pending-meta'].map(f => getJson(`data/shop/${f}.json`)));
       _shopBase = { items: inv?.items || [], at: inv?.snapshotAt || '', seed: cards?.rows || [], pending: pending?.items || {} };
+      if (cards?.pool) document.getElementById('waysT').textContent = `找一張來聽，從 ${cards.pool.toLocaleString('en-US')} 張裡挑`;
       buildShop();
       _shopLiveP = loadShopLive().catch(e => console.warn('[shop]', e));
       return shopRecs;
@@ -1234,7 +1244,7 @@
   }
 
   // ───────── 一張唱片在清單裡的長相：首頁、店內挖寶、搜尋、「店裡同一路的」共用 ─────────
-  const albumCode = (artist, album) => fnv1a32(cardIdOf(artist, album)).toString(36);   // 分享連結用的短代碼；22,302 張實測無重複
+  const albumCode = DipShop.albumCode;
   const albumHref = (artist, album) => '/?album=' + albumCode(artist, album);
   const priceTag = DipShop.money;
   // 米底＝可線上訂，黑底＝只在書店；大張的（首頁主角）把字也寫出來
@@ -1995,7 +2005,7 @@
       : tab === 'records' ? '/records/' + location.search
       : '/' + location.search + (tab === 'home' ? '' : '#' + (tab === 'special' ? 'collection' : tab)));
     if (!fromPop) try { history[first || hadPanels || (tab === prev && shop === SHOP_MODE) ? 'replaceState' : 'pushState']({ dip: 1, view: tab, shop: SHOP_MODE, panels: 0, from: first ? '' : prev }, '', url); } catch (e) {}
-    document.title = tab === 'tune' ? '頻率光譜 — dip vinyl shop' : (VIEW_TITLE[tab] ? VIEW_TITLE[tab] + ' — ' : '') + 'dip vinyl shop';
+    document.title = tab === 'tune' ? '頻率光譜 — dip vinyl shop' : (VIEW_TITLE[tab] ? VIEW_TITLE[tab] + ' — ' : '沾記唱片 ') + 'dip vinyl shop';
     if (!fromPop) window.scrollTo(0, 0);
     if (tab === 'records' && !fromPop) { recW = wantOnline ? 'online' : 'all'; recG = ''; }
     showView(tab, fromPop);
