@@ -78,7 +78,7 @@
         <h1 class="hp-lead">歌荒了？沾記先挖這張給你。</h1>
         <p class="hp-shop"><a href="/records/" data-nav="records" id="hpShop">黑膠唱片，目前於水星藝大書店寄售中</a></p>
       </div>
-      <div class="hp-info" id="hpInfo"><p class="hp-hook">不知道從何聽起，就讓沾記幫你挖出屬於你的那張。</p></div>
+      <div class="hp-info" id="hpInfo"><p class="hp-by" aria-hidden="true">&nbsp;</p><p class="hp-album" aria-hidden="true">&nbsp;</p><p class="hp-hook">不知道從何聽起，就讓沾記幫你挖出屬於你的那張。</p></div>
       <div class="hp-acts">
         <button class="act act-main" type="button" id="hpPlay"><b>試聽</b></button>
         <button class="act" type="button" id="hpNext"><b>換一張</b></button>
@@ -1202,7 +1202,7 @@
   // 一開頁先用隨站發布的靜態檔畫（inventory.json＋cards.json，傳輸合計約 20 KB），Firestore 的即時資料
   // 到了再整份換掉；讀不到就停在靜態那份。以前要先載完整張卡池、再逐批問封面，4 秒才看得到第一張。
   const TIER_LABEL = { hall: '殿堂', pearl: '流亡', heresy: '異端', legendary: '傳奇', epic: '史詩', uncommon: '獨特', rare: '稀有', common: '普通' };
-  let shopRecs = [], shopByKey = new Map(), shopLive = false;
+  let shopRecs = [], shopByKey = new Map(), shopLive = false, shopTried = false;     // shopTried＝即時資料問過了（不論成敗）
   let _shopBase = { items: [], at: '', seed: [], pending: {} }, _shopP = null, _shopLiveP = null;
   const getJson = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
 
@@ -1227,7 +1227,7 @@
       _shopBase = { items: inv?.items || [], at: inv?.snapshotAt || '', seed: cards?.rows || [], pending: pending?.items || {} };
       if (cards?.pool) document.getElementById('waysT').textContent = `找一張來聽，從 ${cards.pool.toLocaleString('en-US')} 張裡挑`;
       buildShop();
-      _shopLiveP = loadShopLive().catch(e => console.warn('[shop]', e));
+      _shopLiveP = loadShopLive().catch(e => console.warn('[shop]', e)).then(() => { shopTried = true; if (currentView === 'records') renderRecords(); });
       return shopRecs;
     })().catch(e => { _shopP = null; throw e; });
     return _shopP;
@@ -1352,8 +1352,8 @@
     if (!genres.some(g => g.id === recG)) recG = '';
     const btn = (cls, attr, on, id, name, n) => `<button type="button" class="${cls}${on ? ' on' : ''}" ${attr}="${escapeCollectionHtml(id)}" aria-pressed="${on}">${escapeCollectionHtml(name)}${n ? ` <span>${n}</span>` : ''}</button>`;
     const seg = document.getElementById('recSeg');
-    seg.hidden = !shopRecs.some(r => r.online);                   // 線上商品讀不到時，不放一組按了沒差的鈕
-    seg.innerHTML = Object.entries(REC_WAY).map(([id, [name, fn]]) => btn('seg', 'data-rec-w', recW === id, id, name, shopRecs.filter(fn).length)).join('');
+    seg.hidden = shopTried && !shopRecs.some(r => r.online);      // 線上商品讀不到時，不放一組按了沒差的鈕；還在讀的時候先佔著位置
+    seg.innerHTML = Object.entries(REC_WAY).map(([id, [name, fn]]) => btn('seg', 'data-rec-w', recW === id, id, name, shopLive || id === 'all' ? shopRecs.filter(fn).length : 0)).join('');
     document.getElementById('recChips').innerHTML = btn('chip', 'data-rec-g', !recG, '', '所有曲風') + genres.map(g => btn('chip', 'data-rec-g', recG === g.id, g.id, g.zh, g.count)).join('');
     const list = recG ? pool.filter(r => r.genres.includes(recG)) : pool;
     const sig = list.map(r => r.id + (r.online ? '1' : '0') + (r.price || '')).join();

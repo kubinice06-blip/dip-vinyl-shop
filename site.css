@@ -178,7 +178,7 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 /* 資料到之前先把位置留好，畫面才不會往下跳 */
 #recSeg:empty { min-height: 46px; }
 #recChips:empty { min-height: 52px; }
-#recGrid:empty { min-height: 100svh; }
+#recGrid:empty, #recGrid > .state-msg { min-height: 100svh; }
 #homeShelf:empty { min-height: 216px; }
 .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, calc(50% - 7px)), 1fr)); gap: 20px 14px; padding: 16px var(--pad) 8px; }
 .rec-foot { padding: 16px var(--pad) 0; font-size: .8125rem; color: var(--gray); }
@@ -620,7 +620,7 @@ a.shop-result-line { text-decoration: underline; text-underline-offset: 4px; }
 .aintro-year:empty { display: none; }
 .aintro-desc { font-size: .9375rem; line-height: 2; text-align: left; padding: 14px; border: 1px solid var(--line); margin-top: 14px; }
 /* 試聽鈕的外層（類型挑片沿用原本的置中與上下留白） */
-.gp-preview-wrap { text-align: center; margin: 6px 0 10px; }
+.gp-preview-wrap { text-align: center; margin: 6px 0 10px; min-height: 34px; }
 /* 心情選歌結果頁：試聽鈕與「專輯介紹」併成同一列、水平對齊置中。
    試聽鈕 34px 高、介紹鈕 27px 高，靠 align-items:center 對齊中線。 */
 .quiz-act-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 14px; }
