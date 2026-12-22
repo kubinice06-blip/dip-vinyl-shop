@@ -50,6 +50,16 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 { const pre = "setTimeout(() => DipDrawAnim.preload('front'), 1500);"; if (h.includes(pre)) h = h.replace(pre, ''); else console.warn('⚠ 首頁的抽卡封面預載那行改過了，試用頁這次沒拿掉它'); }
 // 按了「同頻率再抽一張」、新的那張還沒翻開就按「回去轉頻率」：晚到的那頁會蓋上來，遊戲卻在後面照跑。試用頁按回去就作廢它；對不上一樣只印一行
 { const back = "else if (e.target.closest('[data-tune-back]')) { "; if (h.split(back).length === 2) h = h.replace(back, () => back + 'if (_tuneWarp) { ++_tuneSeq; _tuneWarp.cancel(); _tuneWarp = null; } '); else console.warn('⚠ 首頁「回去轉頻率」那行改過了，試用頁這次沒加上作廢晚到的專輯頁'); }
+// 頻寬先給第一首歌（2026-12-22 量的：每秒 1.6 Mbps 時，開場那首要跟這些搶，四十幾秒還沒出聲）。
+// __labOpen()＝第一首出聲了、或打開專輯頁、或過了 20 秒，後面這幾樣才開始載：
+//   ・播放器一掛上就抓的試聽總表（壓縮後 1.3 MB）——試用頁每張卡的試聽網址都在小表裡，用不到它，專輯頁才要；
+//   ・商店頁的橫幅圖；・客服視窗。對不上的只印一行，照原本的時機載
+{ const soft = (from, to, what) => { if (h.split(from).length === 2) h = h.replace(from, () => to); else console.warn('⚠ 首頁的' + what + '改過了，試用頁這次照原本的時機載'); };
+  const dp = h.match(/<script src="dip-player\.js\?v=\d+"><\/script>/)?.[0] || '\0';
+  soft(dp, `<script>(function () { var f = window.fetch, go; window.__labWait = new Promise(function (r) { go = r; }); window.__labOpen = function () { go(); }; setTimeout(go, 20000);
+  window.fetch = function (u) { var a = arguments, me = this; return /apple-audio-runtime/.test(String(u && u.url || u)) ? window.__labWait.then(function () { return f.apply(me, a); }) : f.apply(me, a); }; })();</script>\n${dp}`, '播放器標籤');
+  soft("  loadBannerSetting();\n\n", "  (window.__labWait || Promise.resolve()).then(() => loadBannerSetting());\n\n", '橫幅');
+  soft('s0.parentNode.insertBefore(s1,s0);', '(window.__labWait || Promise.resolve()).then(function () { setTimeout(function () { s0.parentNode.insertBefore(s1,s0); }, 6000); });', '客服視窗'); }
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, h);
 console.log('✓ 頻率光譜試用頁', out, h.length, 'bytes', 'engine', ver);
