@@ -193,18 +193,22 @@
     jazz: ['Jazz'], rock: ['Rock'], pop: ['Pop', 'City Pop'], folk: ['Folk'], soul: ['Soul', 'R&B'], hiphop: ['Hip-Hop', 'R&B'],
     electronic: ['Electronic'], classical: ['Classical', 'Soundtrack'], world: ['Reggae', 'World', 'Folk'], blues: ['Soul', 'Jazz', 'Rock'],
   };
-  function similar(recs, poolGenres, n, exceptKey, rnd) {
+  // artist 有給的話，同一位藝人的排最前面；曲風完全對不上的不硬湊
+  function similar(recs, poolGenres, n, exceptKey, artist, rnd) {
     const want = [...new Set(listOf(poolGenres).flatMap(g => POOL_TO_SHOP[g] || [g]))];   // 卡池的小寫 id 或門市詞彙都收
     const usable = recs.filter(r => r.key !== exceptKey && (r.photos.length || r.cover));
-    const score = r => { const i = want.findIndex(g => r.genres.includes(g)); return i < 0 ? 0 : 10 - i; };
-    return shuffle(usable, rnd).sort((a, b) => score(b) - score(a)).slice(0, n);
+    const who = norm(artist);
+    const score = r => { const i = want.findIndex(g => r.genres.includes(g)); return (who && norm(r.artist) === who ? 100 : 0) + (i < 0 ? 0 : 10 - i); };
+    return shuffle(usable, rnd).filter(r => score(r) > 0).sort((a, b) => score(b) - score(a)).slice(0, n);
   }
 
-  const money = n => (n ? 'NT$ ' + Number(n).toLocaleString('en-US') : '');
+  const money = n => (n ? 'NT$' + Number(n).toLocaleString('en-US') : '');
+  const PRESSING_ZH = { JP: '日本', US: '美國', UK: '英國', EU: '歐洲', DE: '德國', FR: '法國', IT: '義大利', NL: '荷蘭', CA: '加拿大', KR: '韓國', TW: '台灣' };
+  const pressingZh = v => String(v || '').replace(/^([A-Z]{2})(?=盤)/, m => PRESSING_ZH[m] || m);     // 後台存「JP盤」，寫成「日本盤」
   // 唱片界通用的品相縮寫，不是老客人看不懂，旁邊補一句白話
   const CONDITION_ZH = { M: '全新', NM: '近全新', 'M-': '近全新', EX: '極佳', 'EX+': '極佳', 'VG+': '很好', VG: '好', 'VG-': '有使用痕跡', 'G+': '有明顯使用痕跡', G: '有明顯使用痕跡' };
   const conditionZh = c => CONDITION_ZH[String(c || '').trim().toUpperCase()] || '';
 
-  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, shuffle, indexByKey, similar, money, conditionZh, SORTS, foldKanji, plain, words, hit };
+  global.DipShop = { norm, keyOf, stripFormat, formatOf, genreZh, cleanGenres, priceOf, photosOf, rarityOf, merge, genreCounts, filter, shuffle, indexByKey, similar, money, conditionZh, pressingZh, SORTS, foldKanji, plain, words, hit };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.DipShop;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -35,7 +35,7 @@
 .nav-item.on::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: currentColor; }
 .nav-ico { display: flex; align-items: center; justify-content: center; height: 32px; }
 .nav-ico svg { display: block; }
-body.has-nav, body:has(> .site-top .site-nav) { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom)); }
+body.has-nav { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom)); }
 
 .topbar-right { margin-left: auto; display: flex; align-items: center; flex: none; min-width: 0; }
 
@@ -47,9 +47,12 @@ body.has-nav, body:has(> .site-top .site-nav) { padding-bottom: calc(var(--tab-h
   .site-top { gap: 32px; padding-left: max(24px, calc((100vw - 1200px) / 2)); padding-right: max(16px, calc((100vw - 1200px) / 2 - 8px)); }
   .site-logo img { width: 164px; height: 44px; }
   .site-nav { position: static; display: flex; gap: 4px; padding: 0; background: none; color: var(--cream); border: 0; }
-  .nav-item { flex-direction: row; gap: 8px; min-height: var(--top-h); padding: 0 10px; font-size: 15px; line-height: 20px; }
+  .nav-item { flex-direction: row; gap: 10px; min-height: var(--top-h); padding: 0 10px; font-size: 15px; line-height: 20px; }
+  /* 圖示是店主畫的黑線稿，墊米色底才不會在黑底上變成反白 */
+  .nav-ico { width: 36px; height: 36px; background: var(--cream); color: #111; }
+  .nav-ico svg { max-width: 30px; max-height: 30px; }
   .nav-item.on::before { top: auto; bottom: 0; left: 8px; right: 8px; }
-  body.has-nav, body:has(> .site-top .site-nav) { padding-bottom: 0; }
+  body.has-nav { padding-bottom: 0; }
 }
 @media (min-width: 900px) and (max-width: 1079px) {   /* 放不下圖示時只留文字 */
   .site-top { gap: 16px; }
