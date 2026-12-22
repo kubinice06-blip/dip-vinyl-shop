@@ -370,7 +370,7 @@ async function synthetic(browser) {
 
 // ---------------------------------------------------------------- 每個尺寸
 async function runSize(browser, w, h) {
-  const size = `${w}x${h}`;
+  const size = `${w}x${h}`, BAND = w === 360 || w === 430 ? 28 : 24;   // 空帶上限：這兩種寬的舊盤面本來就是 26／28（正式站 ?v=111 起一直都是；2026-12-22 往回量過 111、121、130、134、138、139）
   const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
   await page.addInitScript(pageTools);
   const cdp = await ctx.newCDPSession(page);
@@ -438,7 +438,7 @@ async function runSize(browser, w, h) {
       [O.you, ...(O.rel || []), ...(O.st || [])].forEach(q => { if (q && q.vis === false && !nearGrp(q) && !nearHp(q)) why.push('藏了屬性鈕沒蓋到的「你」／配件／品味底氣'); });
       [O.you, ...(O.rel || []), ...(O.st || [])].forEach(q => { if (q && q.vis !== false && O.php && O.php.vis !== false && q.t < O.php.b - 0.5 && q.b > O.php.t + 0.5 && q.l < O.php.r - 0.5 && q.r > O.php.l + 0.5) why.push('聲望數字疊到看得到的「你」／配件／品味底氣'); });
       if (!noScroll(O)) why.push('捲動');
-      if (O.bands.max > 24) why.push('空帶 ' + O.bands.max + ' px（y=' + O.bands.at + '）');
+      if (O.bands.max > BAND) why.push('空帶 ' + O.bands.max + ' px（y=' + O.bands.at + '）');
       if (O.oldUi) why.push('還有攤開／虛線框');
       return why;
     };
@@ -457,7 +457,7 @@ async function runSize(browser, w, h) {
       const ratio = F.strips.slice(0, -2).map((d, k) => d / F.tiles[k].r.w), okR = ratio.every(x => x >= 0.25 && x <= 0.45) && Math.max(...ratio) - Math.min(...ratio) <= 0.03;
       const gapA = F.tiles.length === 6 ? F.tiles[5].r.l - F.tiles[4].r.r : 0, okSlot = gapA >= 11 && F.strips[4] >= F.tiles[4].r.w - 1.5 && F.strips[5] >= F.tiles[5].r.w - 1.5 && F.tiles[5].r.r <= F.hand.r + 0.5 && F.tiles[5].r.r >= F.hand.r - 1;
       const F0 = F.tiles[0].r.w, same = F.tiles.every(t => Math.abs(t.r.w - F0) < 0.6 && Math.abs(t.r.h - F0) < 0.6);
-      const okF = F.open == null && !F.sel && F.tiles.length === 6 && F.tiles[5].tut === 'hand-ace' && same && inView(F, F.tiles) && noScroll(F) && flat && okR && okSlot && Math.min(...F.strips) >= 14 && !F.thr && !F.chipRow && !F.oldUi && F.bands.max <= 24 && !F.under;
+      const okF = F.open == null && !F.sel && F.tiles.length === 6 && F.tiles[5].tut === 'hand-ace' && same && inView(F, F.tiles) && noScroll(F) && flat && okR && okSlot && Math.min(...F.strips) >= 14 && !F.thr && !F.chipRow && !F.oldUi && F.bands.max <= BAND && !F.under;
       record('1a', size, okF, `疊著：${F.tiles.map(t => t.tut).join(',')}；上緣 ${[...new Set(tops0)].join('/')}、轉角 ${[...new Set(F.tiles.map(t => t.rot))].join('/')}°；封面 ${F.tiles.map(t => Math.round(t.r.w)).join('/')} px，每張露出 ${F.strips.map(Math.round).join('/')} px（${ratio.map(x => Math.round(x * 100)).join('/')}%）；王牌格 縫 ${Math.round(gapA)} px、右緣 ${Math.round(F.tiles[5] ? F.tiles[5].r.r : 0)}／手牌區 ${Math.round(F.hand.r)}；都在畫面裡 ${inView(F, F.tiles)}；最大空帶 ${F.bands.max} px（y=${F.bands.at}）；丟！${F.thr ? '還在' : '沒有'}、星鈕列 ${F.chipRow}（${F.cls}）`);
       await shot(page, `${size}-0-stack.png`);
       await tapName(page, 'card-2'); await sleep(320);
@@ -613,7 +613,7 @@ async function runSize(browser, w, h) {
         const backs = marks.filter(m => m.t != null && m.back);
         const firstCard = marks.find(m => m.t != null && m.card);
         const pileAt = marks.find(m => m.t != null && m.t < 250 && /\d/.test(m.pile));
-        const ok5a = !s0.back && backs.length > 0 && backs.every(m => m.t < 300 && !m.card && /蓋著/.test(m.who)) && firstCard && firstCard.t >= 260 && firstCard.card === ex.eCard;
+        const ok5a = !s0.back && backs.length > 0 && !!firstCard && backs[0].t < 150 && backs.every(m => m.t <= firstCard.t && !m.card && /蓋著/.test(m.who)) && firstCard.t >= 260 && firstCard.t < 600 && firstCard.card === ex.eCard;   // 看先後、不看「300 ms 以內」：機器忙的時候翻面會晚個 50 ms
         record('5a', size, ok5a, `slot-e：${backs.length ? `${Math.round(backs[0].t)} ms「${backs[0].who}」` : '沒有蓋著'} → ${firstCard ? `${Math.round(firstCard.t)} ms 翻成 ${firstCard.card}（他丟的 ${ex.eCard}）「${firstCard.who}」` : '沒翻'}`);
         const pileN = pileAt ? +(pileAt.pile.match(/\d+/) || [])[0] : null;
         record('5b', size, pileN === p0 - 1, `他還有：丟出前 ${p0} 張，${pileAt ? Math.round(pileAt.t) + ' ms' : '—'}「${pileAt ? pileAt.pile : ''}」`);
@@ -718,7 +718,7 @@ async function runSize(browser, w, h) {
       if (hit(B.r, B.slotE.r) || hit(B.r, B.slotP.r)) w16b.push('小列蓋到大格');
       if (!(B.r && B.slotE.r && B.r.b <= B.slotE.r.t + 0.5)) w16b.push('小列不在大格上面');
       if (!noScroll(B) || /tighter/.test(B.cls)) w16b.push('捲動 ' + B.scroll.join('/') + '（' + B.cls + '）');
-      if (B.bands.max > 24) w16b.push('空帶 ' + B.bands.max + ' px（y=' + B.bands.at + '）');
+      if (B.bands.max > BAND) w16b.push('空帶 ' + B.bands.max + ' px（y=' + B.bands.at + '）');
       record('16b', size, !w16b.length, `${w16b.join('；') || 'ok'}；小列 他「${B.e && B.e.who}／${B.e && B.e.name}」｜你「${B.p && B.p.who}／${B.p && B.p.name}」；籤對比 ${B.e && B.e.badge && B.e.badge.contrast}；屬性字 ${B.e && B.e.attr && B.e.attr.rgb}；--lp ${B.lpVar}；他那格「${B.slotE.text}」；空帶 ${B.bands.max} px`);
       // 16c 你挑一張（第 1 張）：你那格＝新挑的那張；小列照舊；不疊到其他東西
       await liftIt(page, 1);
@@ -733,7 +733,7 @@ async function runSize(browser, w, h) {
       if (over.length) w16c.push('小列疊到 ' + over.map(o => o.q).join('、'));
       if (!Cc.others.some(o => /^ab\b/.test(o.q))) w16c.push('沒有屬性鈕');
       if (!noScroll(Cc) || /tighter/.test(Cc.cls)) w16c.push('捲動 ' + Cc.scroll.join('/'));
-      if (Cc.bands.max > 24) w16c.push('空帶 ' + Cc.bands.max + ' px（y=' + Cc.bands.at + '）');
+      if (Cc.bands.max > BAND) w16c.push('空帶 ' + Cc.bands.max + ' px（y=' + Cc.bands.at + '）');
       record('16c', size, !w16c.length, `${w16c.join('；') || 'ok'}；你那格「${Cc.slotP.alt}」；量了 ${Cc.others.length} 個（${[...new Set(Cc.others.map(o => o.q))].join('、')}）；空帶 ${Cc.bands.max} px`);
       // 16d／16e 點小列兩張＝那一邊那張的唱片資訊（12-10 店主試玩回饋三；11-17～12-09 是上一手詳情）：不開詳情面板、where＝last-e／last-p、開的是那張；
       //   關掉後手牌還開著、還是同一手（沒有多丟一手）
@@ -846,7 +846,7 @@ async function runSize(browser, w, h) {
           if (!/\bover\b/.test(O.cls)) w16i.push('盤面沒有 .over');
           if (!O.vis || O.opacity < 0.35 || O.opacity > 0.45) w16i.push(`小列沒淡著留著（看得到 ${O.vis}、opacity ${O.opacity}）`);
           if (!O.e || !O.p || !O.e.badge || !O.p.badge || O.e.badge.vis || O.p.badge.vis) w16i.push('「上一手」籤還在');
-          if (O.bands.max > 24) w16i.push('空帶 ' + O.bands.max + ' px（y=' + O.bands.at + '）');
+          if (O.bands.max > BAND) w16i.push('空帶 ' + O.bands.max + ' px（y=' + O.bands.at + '）');
           if (!(O.r && O.slotE.r && O.slotE.r.t - O.r.b >= 0 && O.slotE.r.t - O.r.b <= 6)) w16i.push('大格沒緊接在小列下面（' + (O.r && O.slotE.r ? Math.round(O.slotE.r.t - O.r.b) : '?') + ' px）');
         }
         record('16i', size, !w16i.length, `${w16i.join('；') || 'ok'}；打完 小列 opacity ${O && O.opacity}、${O && O.e && O.e.card}／${O && O.p && O.p.card}；空帶 ${O && O.bands.max} px`);
