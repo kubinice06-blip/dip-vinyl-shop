@@ -41,6 +41,8 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 // 首頁一進來會預載 60 張抽卡動畫的封面（多半是原尺寸，合計二、三十 MB），會跟第一首歌搶頻寬；試用頁用不到，要抽卡時再載。
 // 只是省流量：首頁哪天改寫了對不上，就印一行、照常產生
 { const pre = "setTimeout(() => DipDrawAnim.preload('front'), 1500);"; if (h.includes(pre)) h = h.replace(pre, ''); else console.warn('⚠ 首頁的抽卡封面預載那行改過了，試用頁這次沒拿掉它'); }
+// 按了「同頻率再抽一張」、新的那張還沒翻開就按「回去轉頻率」：晚到的那頁會蓋上來，遊戲卻在後面照跑。試用頁按回去就作廢它；對不上一樣只印一行
+{ const back = "else if (e.target.closest('[data-tune-back]')) { "; if (h.split(back).length === 2) h = h.replace(back, () => back + 'if (_tuneWarp) { ++_tuneSeq; _tuneWarp.cancel(); _tuneWarp = null; } '); else console.warn('⚠ 首頁「回去轉頻率」那行改過了，試用頁這次沒加上作廢晚到的專輯頁'); }
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, h);
 console.log('✓ 頻率光譜試用頁', out, h.length, 'bytes', 'engine', ver);

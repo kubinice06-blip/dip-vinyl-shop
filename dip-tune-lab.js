@@ -431,7 +431,7 @@
 .tune-app{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.tune-search-in{-webkit-user-select:text;user-select:text}.tune-sw{touch-action:none}
 .tune-swlab.mid{left:74.35%;width:auto;top:25.38%;font-size:1.75cqw}.tune-swlab:not(.on){color:#b3baa0}
 /* 液晶：11 個字在小手機也放得下、下緣不切掉；輸入的字維持 16px（再小 iPhone 會自己放大畫面） */
-.tune-app.fix .tune-search-in{top:3.9%;height:6%}.tune-app.fix .tune-search-in::placeholder{color:#ffd34d;font-size:min(16px,4.15cqw);text-shadow:none}
+.tune-app.fix .tune-search-in{top:3.9%;height:6%}.tune-app.fix .tune-search-in:not(:focus){pointer-events:none}.tune-app.fix .tune-search-in::placeholder{color:#ffd34d;font-size:min(16px,4.15cqw);text-shadow:none}
 .tune-app.fix #tuneHoloBtn,.tune-app.fix .tune-now{display:none}
 /* 面板上的字與按鍵：不加光暈，只用硬切的明暗 */
 .tune-console .tune-reel .ss>span,.tune-console .tune-reel .ss>span:nth-last-child(2){opacity:.6;color:#8d9478}
@@ -1573,7 +1573,7 @@ html.tune-inapp-lock body{padding-top:120px}
 
   // ── 抽卡：同頻率再來一張（高斯加權隨機，看過 200 張內不重複；稀有度由呼叫端的結果頁處理） ──
   function weightedPick() {
-    const t = target(); const [sx, sy, sz] = SIGMA; const seen = new Set(state.seen); const ws = new Float64Array(N); let g = 0, n = 0;
+    const t = (G.on && G.view) || target(); const [sx, sy, sz] = SIGMA; const seen = new Set(state.seen); const ws = new Float64Array(N); let g = 0, n = 0;
     const tc = cellOf(t.x, t.y, t.z); const only = CARDS.some((c, i) => i < N && passes(i) && c.cell === tc && !seen.has(i));   // 這格還有沒看過的才限定這格
     for (let i = 0; i < N; i++) { const c = CARDS[i]; if (!passes(i) || seen.has(i) || (only && c.cell !== tc)) continue; const d2 = ((c.x - t.x) / sx) ** 2 + ((c.y - t.y) / sy) ** 2 + ((c.z - t.z) / sz) ** 2; ws[i] = Math.exp(-d2 / 2); g += ws[i]; n++; }
     const fl = n ? FLOOR * g / n / (1 - FLOOR) : 0; let sum = 0;
@@ -2351,7 +2351,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
       if (bad.includes(k)) { const d = first && n === 1 ? 34 + Math.random() * 6 : 17 + Math.random() * 22; let s = (first && n === 1) || Math.random() < .5 ? 1 : -1; if (t + s * d < 1 || t + s * d > 99) s = -s; to = clamp(t + s * d, 1, 99); }
       G.auto[k] = { a: state.p[k], b: to, t0: now, ms: RM_FX ? 1 : 420 }; G.over[k] = to - t;
     }
-    gErr(); gBoard(); gSound(); gKeys(); if (document.activeElement === el.search) G.paused = true;   // 正在打字：這台先停著，離開搜尋框再開始算時間
+    gErr(); gBoard(); gSound(); gKeys(); G.paused = document.activeElement === el.search; gKick();   // 正在打字：這台先停著，離開搜尋框再開始算時間
     if (!img && x.p) x.p.then(() => { if (!x.img) return; if (G.c === c && !G.img) { G.img = BK.img = x.img; if (G.st === 'won' || G.st === 'kept') gHiRes(); } const j = G.bag.findIndex(b => b.c === c && !b.img); if (j >= 0) { G.bag[j] = { ...G.bag[j], img: x.img }; gBagUI(); } });
     gSay(G.none ? '沒有符合的　先放別的' : n === 1 && gQuiet() ? TAP : first && n === 1 ? HOW : G.twist === 'drift' ? '這首會飄　邊轉邊追' : G.twist === 'rev' ? '這首倒著播' : G.twist === 'dark' ? '沒畫面　只能用聽的' : n === 1 ? HOW : ['', '只有一顆走音', '兩顆走音了', '三顆全走音'][bad.length]);
     AXES.filter(k => !bad.includes(k)).forEach((k, i) => gLater(260 + i * 130, () => { if (G.st === 'fix') gLock(k, true); }));
@@ -2489,7 +2489,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   }
   // 收工鍵：按兩下
   function gStop() { const now = performance.now(); if (G.st === 'sum') { gShare(); return; } if (['open', 'save'].includes(G.st) || (G.st === 'lost' && !G.tubes)) return; if (now - G.stopAt < AGAIN) { G.stopAt = 0; gSum(); return; } G.stopAt = now; sfxClick(); gAgain(G.bag.length ? `再按一次　帶走 ${G.bag.length} 張` : '再按一次　收工'); }
-  function gPage(c) { if (G.st === 'open') return; G.paused = G.away = true; if (G.st === 'load') { ++G.tok; G.n--; G.st = 'idle'; } else if (G.st === 'lost') ++G.tok;   // 收訊中、剛溜走就去看別張：先停在這裡，回來再往下走
+  function gPage(c) { if (G.st === 'open') return; G.paused = G.away = true; G.view = c; if (G.st === 'load') { ++G.tok; G.n--; G.st = 'idle'; } else if (G.st === 'lost') ++G.tok;   // 收訊中、剛溜走就去看別張：先停在這裡，回來再往下走
     if (playing && playing !== c) stopPreview(); for (const k of AXES) { G.held[k] = false; if (G.st !== 'fix') G.pl[k] = G.es[k] = 0; } G.aim = null; rigSet(false, xyz(0));   // 扳著輪子就點進專輯頁：歌要先還原
     const keep = previewCard; previewCard = c; emit(c); if (c !== G.c) previewCard = keep; }
 
@@ -2611,7 +2611,9 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     // 還沒人碰：壞掉的那顆自己往對的那邊拉一段、又滑回去，封面跟著快要好、又壞掉（不用讀說明就看得出來要轉它）
     if (idle && now - G.t0 > 1400) { const k = AXES.find(a => !G.lk[a]), c = (now - G.t0 - 1400) % 2700; if (k && c < 900) { const v = -Math.sign(G.over[k]) * Math.min(13, Math.abs(G.over[k]) * .7) * Math.sin(c / 900 * Math.PI); state.p[k] = clamp(G.t[k] + G.over[k] + v, 0, 100); WHEELS[k]?.sync(); turned = true; } }
     if (G.touched) G.ms += dt * 1000;
-    if (G.timed && (G.run || now - G.t0 > 2500 || playing)) { const was = G.left; G.left -= dt; if (was > G.lim * .3 && G.left <= G.lim * .3) gSay(gFull() ? '快溜走了' : '快溜走了　黑膠先收下'); if (G.left <= 0) { gLost(); return true; } }
+    if (G.timed && (G.run || audibleCard === G.c || now - G.t0 > (playing === G.c ? 6000 : 2500))) {   // 聽得到了才開始倒數（或已經動手轉了）；網路慢，最多等六秒
+      const was = G.left; G.left -= dt; if (was > G.lim * .3 && G.left <= G.lim * .3) gSay(gFull() ? '快溜走了' : '快溜走了　黑膠先收下'); if (G.left <= 0) { gLost(); return true; }
+    }
     gBar(); gErr();
     if (now - (G.rigAt || 0) > 36) { G.rigAt = now; if (RIG.wet) rigSet(true, G.es); }
     if (now - G.odoAt > 130) { G.odoAt = now; const n = gNear(); if (n !== G.near) { G.near = n; odoSet(n); } }
@@ -2646,7 +2648,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
     gFetch(c).p.then(x => { if (G.c === c && x.img && !G.img) { G.img = BK.img = x.img; gHiRes(); } }); gSay(gIdle());
   }
   function gResume() {
-    G.paused = G.away = false; G.last = 0; G.raf = 0; if ((G.st === 'won' || G.st === 'kept') && previewCard && previewCard !== G.c && liveFor(previewCard)) gAdopt(previewCard); if (G.st === 'load') { gKeys(); gBagUI(); gKick(); return; } if (!G.c || G.st === 'idle' || G.st === 'off') { if (G.st === 'off') gStart(); else gNext(); return; }
+    G.paused = G.away = false; G.view = null; G.last = 0; G.raf = 0; if ((G.st === 'won' || G.st === 'kept') && previewCard && previewCard !== G.c && liveFor(previewCard)) gAdopt(previewCard); if (G.st === 'load') { gKeys(); gBagUI(); gKick(); return; } if (!G.c || G.st === 'idle' || G.st === 'off') { if (G.st === 'off') gStart(); else gNext(); return; }
     const c = G.c, st = liveFor(c); previewCard = G.st === 'fix' || G.st === 'lost' ? null : c; if (st) { playing = c; watchPlayer(); if (st.status === 'playing') audibleCard = c; }
     if (G.st === 'sum') { gSumBoard(); const i = G.sel; el.holo.querySelectorAll('.tune-mos i').forEach((n, j) => n.classList.toggle('on', j === i)); const b = G.sum.list[i]; if (b) { holoQ('.tune-holo-t b').textContent = b.c.card.album; holoQ('.tune-holo-t span').textContent = b.c.card.artist; } }
     else if (G.st === 'save') { (G.saved ? gSum : gSave)(); return; }
@@ -2657,7 +2659,7 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   // 搜尋框有焦點：先停一下（板子收起來、時間不走），失焦再接著玩
   function gFocus() { if (G.st === 'fix' || G.st === 'won' || G.st === 'kept' || G.st === 'sum') { G.paused = true; } el.search.placeholder = '藝人或專輯'; }
   function gBlur() { setTimeout(() => { if (G.on && document.activeElement !== el.search) el.search.value = ''; }, 900); el.search.placeholder = G.msg; if (G.away || !state.visible) return;   // 是從搜尋框直接點進專輯頁的：遊戲繼續停著
-    if (G.st !== 'load') { G.paused = false; G.last = 0; } if (!el.holo.classList.contains('on')) { if (G.st === 'sum') gSumBoard(); else if (G.st === 'save') { holoCard = G.bag[0].c; holoOn(); } else if (['fix', 'won', 'kept', 'lost'].includes(G.st)) gBoard(); } gKick(); }
+    G.paused = false; G.last = 0; if (!el.holo.classList.contains('on')) { if (G.st === 'sum') gSumBoard(); else if (G.st === 'save') { holoCard = G.bag[0].c; holoOn(); } else if (['fix', 'won', 'kept', 'lost'].includes(G.st)) gBoard(); } gKick(); }
   function gFilter() { const hot = G.lucky; G.next = null; G.lucky = false; if (['fix', 'won', 'kept'].includes(G.st)) { if (hot) gHot(); else G.next = gPrep(gKind(G.n + 1)); } if (!passN) mineFlash(modeHint()); }
   // ── 撥桿：上＝FIX 修歌、中＝SCAN 自己轉、下＝RADIO 電台。點上半往上一格、下半往下一格 ──
   const MODES = ['fix', 'scan', 'radio'], modeNow = () => G.on || G.boot ? 'fix' : state.radio ? 'radio' : 'scan';
@@ -2722,6 +2724,8 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
       app: host.querySelector('.tune-app'), bag: host.querySelector('#tuneBag'), say: host.querySelector('#tuneSay'), plate: host.querySelector('#tunePlate'), swMid: host.querySelector('#tuneSwMid') };
     host.querySelectorAll('.tune-wlamp').forEach(n => { LAMP[n.dataset.axis] = n; }); host.querySelectorAll('.tune-end').forEach(n => { ENDS[n.dataset.axis] = n; });
     { const b = holoQ('.tune-bar'); G.bar = { el: b, sp: [...b.children], n: -1 }; el.bag.querySelectorAll('.tune-bagc').forEach((n, i) => { n.onclick = () => gBagTap(i); }); }
+    // 打字時點別的地方就是要回來玩：輪子跟星圖會攔下點擊，搜尋框不會自己失焦
+    el.app.addEventListener('pointerdown', e => { if (G.on && document.activeElement === el.search && e.target !== el.search && !e.target.closest('.tune-sugg,.tune-search-go')) el.search.blur(); }, true);
     { const qs = new URLSearchParams(global.location.search); G.boot = !(qs.get('q') || qs.get('egg') === '1' || qs.get('demo') === '1'); if (G.boot) { el.app.classList.add('fix'); el.search.placeholder = '開機中'; el.plate.innerHTML = '收訊<small>/ SIGNAL</small>'; el.all.innerHTML = '收工<small>STOP</small>'; } }
     trackViewport(host);
     wireHoloDrag(); wireBoatClick();
