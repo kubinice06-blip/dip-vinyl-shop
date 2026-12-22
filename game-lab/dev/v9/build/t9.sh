@@ -36,6 +36,8 @@
 #   2026-12-22 起 (a)(b) 的卡片檔固定（POOL）：主站主類別更正讓遊戲卡池換了 59 張曲風、50 張箱子（b2aa808b8），是內容改動。
 #   所以 (a)(b)＝現在的 game-lab 複製一份到 $OUT/now，cards.js／cards-pool.js／cards-media.json／bins.js 換回更正前那一份再跑；(c) 用現在的卡池。
 #   T9_POOL=now＝不換回去（看現在的卡池跟基準差多少，一定不一樣）；T9_POOL=<commit>＝換別的一份。
+#   2026-12-22 店主「避免出現跟黑膠唱片無關的詞」改了畫面上的字（sim 的 JSON 會把那幾塊字一起寫進去）：(a)(b) 比之前先用 words-back.mjs
+#   把「純文字的那幾塊」換回基準那一句，數字、鍵、陣列長度與其他字串一個都不碰，換完照樣逐位元比。
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAB="$(cd "$HERE/../../.." && pwd)"          # game-lab
@@ -120,6 +122,10 @@ FAIL=0
 check() {
   local name="$1" bj="$2" wj="$3" what="$4"
   if [ ! -s "$wj" ]; then echo "T9 沒過（$name）：現在的 sim（$what）沒有寫出 JSON"; tail -5 "${wj%.json}.txt"; FAIL=1; return; fi
+  if ! cmp -s "$bj" "$wj"; then            # 只有畫面上的字不同＝換回基準那一句再比（見檔頭）；換不了＝照原檔比
+    local wb="${wj%.json}-words.json"
+    node "$HERE/words-back.mjs" "$bj" "$wj" "$wb" && [ -s "$wb" ] && wj="$wb"
+  fi
   if cmp -s "$bj" "$wj"; then
     echo "T9 過（$name）：$what 的 sim JSON 與基準逐位元相同（sha256 $(sha256sum "$bj" | cut -c1-16)…）"
   else

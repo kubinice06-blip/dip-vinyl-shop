@@ -8,6 +8,7 @@
 #
 # 2026-12-22 起卡片檔也固定（POOL）：主站主類別更正讓遊戲卡池換了 59 張曲風、50 張箱子（b2aa808b8），是內容改動、不是規則改動。
 #   現在的 game-lab 複製一份到 $OUT/now，cards.js／cards-pool.js／cards-media.json／bins.js 換回更正前那一份再跑（T8_POOL=now＝不換；T8_POOL=<commit>＝換別的一份）。
+#   同一天店主「避免出現跟黑膠唱片無關的詞」改了畫面上的字：比之前先用 dev/v9/build/words-back.mjs 把純文字的那幾塊換回基準那一句，數字與其他地方照樣逐位元比。
 #
 # 用法（在 repo 任何地方都可以跑）：
 #   bash game-lab/dev/v7/build/t8.sh            # 會讀的＋新手、n=60（每一棒結束前必跑；約 20 秒）
@@ -99,6 +100,10 @@ WJ="$OUT/off-n$N.json"
 node "$NOW/sim.mjs" "${ARGS[@]}" --v7 off --v8 off --v9 off --t8base "$TB" --json "$WJ" > "$OUT/off-n$N.txt" 2>&1
 [ -s "$WJ" ] || { echo "T8 沒過：現在的 sim（--v7 off）沒有寫出 JSON"; tail -5 "$OUT/off-n$N.txt"; exit 1; }
 
+if ! cmp -s "$BJ" "$WJ"; then            # 只有畫面上的字不同＝換回基準那一句再比（見檔頭）；換不了＝照原檔比
+  WB="$OUT/off-n$N-words.json"
+  node "$HERE/../../v9/build/words-back.mjs" "$BJ" "$WJ" "$WB" && [ -s "$WB" ] && WJ="$WB"
+fi
 if cmp -s "$BJ" "$WJ"; then
   KEEP=0
   echo "T8 過：--v7 off、--v8 off、--v9 off、老闆四張與教學課表換回基準之後，sim JSON 與基準逐位元相同（會讀的＋新手、n=$N；基準 ${REF:0:12}；sha256 ${SUM:0:16}…）"
