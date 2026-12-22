@@ -133,16 +133,17 @@ async function walk(browser, o) {
     if (SHOT && R.issues.length > (R._dumped | 0)) { R._dumped = R.issues.length; const html = await C(page, () => (document.querySelector('.dl') || document.querySelector('#app')).outerHTML).catch(() => ''); fs.writeFileSync(path.join(SHOT, `${o.tag}-${o.size}-issue-${R.issues.length}.html`), html); }
     if (SHOT) { await page.screenshot({ path: path.join(SHOT, `${o.tag}-${o.size}-${String(++R.shots).padStart(3, '0')}-${name.replace(/[^\w一-鿿]+/g, '_')}.png`) }).catch(() => {}); }
   };
-  const tipWait = async () => {                                         // 老闆的小提示開著就等它收（最多 9 秒）；有出現過就記
+  const tipWait = async (left = 5) => {                                 // 老闆的小提示開著就等它收（最多 9 秒）；有出現過就記。排著兩則時點掉第一則、第二則馬上接著出（同一個泡泡換字）→ 認 data-tip，下一則照樣看完再點
     const on = await C(page, () => { const b = document.querySelector('#tutTip .tut-tip'); return !!b && !b.hidden; }).catch(() => false);
     if (!on) return;
     R.tips++;
     // 12-10 店主試玩回饋六：小提示不再自己收（.tap＝等玩家點）。像真玩家：看 0.7 秒、點它一下；計時的那種（加速、自動遊玩）照舊等它收
-    const tp = await C(page, () => { const b = document.querySelector('#tutTip .tut-tip'); if (!b || b.hidden || !b.classList.contains('tap')) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }).catch(() => null);
-    if (tp) { await sleep(700); await page.touchscreen.tap(tp.x, tp.y); R.tipTaps = (R.tipTaps || 0) + 1; }
-    const shut = await page.waitForFunction(() => { const b = document.querySelector('#tutTip .tut-tip'); return !b || b.hidden; }, null, { timeout: tp ? 2500 : 9000 }).then(() => true, () => false);
-    if (tp && !shut) issue('小提示', '點了小提示 2.5 秒還沒收');
-    await sleep(250);
+    const tp = await C(page, () => { const b = document.querySelector('#tutTip .tut-tip'); if (!b || b.hidden || !b.classList.contains('tap')) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, id: b.getAttribute('data-tip') }; }).catch(() => null);
+    const at = () => C(page, p => { const e = document.elementFromPoint(p.x, p.y), b = document.querySelector('#tutTip .tut-tip'); return { hit: e ? (e.className && e.className.baseVal === undefined ? e.className : e.tagName) || e.tagName : null, on: !!b && !b.hidden, tap: !!b && b.classList.contains('tap'), text: b ? b.textContent.trim().slice(0, 60) : '', box: b && !b.hidden ? [...'left,top,right,bottom'.split(',')].map(k => Math.round(b.getBoundingClientRect()[k])) : null }; }, tp).catch(() => null);
+    let a0 = null; if (tp) { await sleep(700); a0 = await at(); await page.touchscreen.tap(tp.x, tp.y); R.tipTaps = (R.tipTaps || 0) + 1; }
+    const shut = await page.waitForFunction(id => { const b = document.querySelector('#tutTip .tut-tip'); return !b || b.hidden || (!!id && b.getAttribute('data-tip') !== id); }, tp ? tp.id : null, { timeout: tp ? 2500 : 9000 }).then(() => true, () => false);
+    if (tp && !shut) issue('小提示', '點了小提示 2.5 秒還沒收（' + await where() + '；點 ' + Math.round(tp.x) + ',' + Math.round(tp.y) + '；點之前 ' + J(a0) + '；現在 ' + J(await at()) + '）');
+    await sleep(250); if (shut && left > 1) await tipWait(left - 1);
   };
   try {
     if (o.fresh) {
