@@ -56,14 +56,17 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 // 播放器會當成被別的 App 搶走、整個關掉。那時只要叫醒 AudioContext；對不上只印一行
 { const un = 'window.DipPlayer.unlock?.({ grant, hold });'; if (h.split(un).length === 2) h = h.replace(un, () => 'if (window.DipPlayer.debugState?.().elem) window.DipPlayer.audioContext()?.resume()?.catch(() => {}); else ' + un); else console.warn('⚠ 首頁的 gpEnsurePlayer 改過了，試用頁這次沒加上「<audio> 正在播就不重新武裝」'); }
 // 頻寬先給第一首歌（2026-12-22 量的：每秒 1.6 Mbps 時，開場那首要跟這些搶，四十幾秒還沒出聲）。
-// __labOpen()＝第一首出聲了、或打開專輯頁、或離開頻率光譜、或過了 45 秒，後面這幾樣才開始載：
+// __labOpen()＝第一首出聲了、或打開專輯頁、或離開頻率光譜、或過了 45 秒，後面這幾樣才開始載
+// （收訊差的時候只剩翻開專輯、離開這兩種：每秒 100 KB 時，這兩 MB 會讓第二首的整首四十秒還接不上）：
 //   ・播放器一掛上就抓的試聽總表（壓縮後 1.3 MB）——試用頁每張卡的試聽網址都在小表裡，用不到它，專輯頁才要；
-//   ・商店頁的橫幅圖；・客服視窗。對不上的只印一行，照原本的時機載
+//   ・商店頁的橫幅圖、上緣的店名大圖；・客服視窗。對不上的只印一行，照原本的時機載
 { const soft = (from, to, what) => { if (h.split(from).length === 2) h = h.replace(from, () => to); else console.warn('⚠ 首頁的' + what + '改過了，試用頁這次照原本的時機載'); };
   const dp = h.match(/<script src="dip-player\.js\?v=\d+"><\/script>/)?.[0];
-  if (!dp) console.warn('⚠ 首頁的播放器標籤改過了，試用頁這次照原本的時機載'); else soft(dp, `<script>(function () { var f = window.fetch, go; window.__labWait = new Promise(function (r) { go = r; }); window.__labOpen = function () { go(); }; setTimeout(go, 45000);
+  if (!dp) console.warn('⚠ 首頁的播放器標籤改過了，試用頁這次照原本的時機載'); else soft(dp, `<script>(function () { var f = window.fetch, go; window.__labWait = new Promise(function (r) { go = r; }); window.__labWait.then(function () { document.querySelectorAll('[data-lab-src]').forEach(function (i) { i.src = i.dataset.labSrc; }); }); window.__labOpen = function () { go(); }; setTimeout(function w() { var L = window.DipTune && window.DipTune.lab; if (L && L.AIR && L.AIR.slow) setTimeout(w, 15000); else go(); }, 45000);
   window.fetch = function (u) { var a = arguments, me = this; return /apple-audio-runtime/.test(String(u && u.url || u)) ? window.__labWait.then(function () { return f.apply(me, a); }) : f.apply(me, a); }; })();</script>\n${dp}`, '播放器標籤');
   soft("  loadBannerSetting();\n\n", "  (window.__labWait || Promise.resolve()).then(() => loadBannerSetting());\n\n", '橫幅');
+  // 商店頁上緣的店名大圖（380 KB）：開場蓋在星圖底下看不到
+  if (h.includes('window.__labWait = new Promise')) soft('<img src="logo-tc.png?v=4"', '<img data-lab-src="logo-tc.png?v=4"', '店名大圖');
   soft('s0.parentNode.insertBefore(s1,s0);', '(window.__labWait || Promise.resolve()).then(function () { setTimeout(function () { s0.parentNode.insertBefore(s1,s0); }, 6000); });', '客服視窗'); }
 // 上面動過的那幾段程式先檢查文法，壞了就不寫檔（丟錯；部署時只印一行，不擋正式站）
 { const js = t => [...t.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/type="(?!module|text\/javascript)/.test(m[1])).map(m => [/type="module"/.test(m[1]), m[2]]), old = new Set(js(home).map(x => x[1]));
