@@ -2636,6 +2636,7 @@
       if (S.destroyed || ev.defaultPrevented) return;
       const t = ev.target, inCtl = !!(t && t.closest && t.closest('button, a[href], input, textarea, select, [contenteditable], [role=button]'));
       if (ev.key === 'Escape' && S.rc && !S.rcInfo && !S.held) { ev.preventDefault(); closeRecap(); return; }
+      if (ev.key === 'Escape' && !S.rc && !paused() && (S.apxOpen || S.sel)) { ev.preventDefault(); if (!S.apxOpen) closeHand(true); else if (A10()) userCloseApex(); else closeApex(); return; }   // 點封面打開的，焦點留在外面：Esc 一樣收得掉
       if ((ev.key === 'Enter' || ev.key === ' ') && S.hold && !paused() && !inCtl && !(t && t.closest && t.closest('.lb-modal, #cardInfoMask'))) {
         ev.preventDefault();
         if (performance.now() - S.hold.at > HOLD_GUARD) S.hold.done();
@@ -2717,7 +2718,7 @@
     //   ct 本身不改（上一手那行、這場紀錄照舊用它）
     function call9Of(ct) {
       const lie = !!(ct.saw || ct.bluff || ct.gotRead);
-      const l3 = lie ? ct.l1 : '', l1 = lie ? ct.rule : ct.l1;
+      const l3 = lie ? ct.l1 : ct.opened ? ct.l3 : '', l1 = lie ? ct.rule : ct.l1;   // v10：王牌掀開、他說的不是那一種＝左下角寫「他說冷門，其實出經典。」（不是你看穿的，字用一般的顏色）
       const k3 = ct.gotRead || (ct.bluff && !ct.saw) ? 'bl' : ct.saw ? 'sw' : '';
       const num = s => { const m = String(s || '').match(/(\d+)/); return m ? +m[1] : 0; };
       const chips = [];

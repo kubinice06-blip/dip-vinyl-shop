@@ -849,14 +849,14 @@
 .dl.v9b .callout .l2 .nt .ns.cost{color:var(--v9org)}
 .dl.v9b .callout .l2 .nt .ns.enc{color:#fff;background:var(--gold,#b8860b);border-color:var(--gold,#b8860b)}
 .dl.v9b .callout .l2 .nt .ns.v9x{display:none}
-.dl.v9b .callout .l2.wrap{flex-wrap:wrap;white-space:normal}
+.dl.v9b .callout .l2.wrap{flex-wrap:wrap;white-space:normal;column-gap:6px}
 .dl.v9b .callout .l2.wrap .nt{margin:2px 0 0;flex:0 1 auto;flex-wrap:wrap;justify-content:center;white-space:normal}
 .dl.v9b .callout .l2 .v9t{display:none}
 .dl.v9b .callout .l2.g{color:var(--v9win)}
 .dl.v9b .callout .v9r3{display:flex;align-items:flex-end;margin-top:4px;min-height:18px}
 .dl.v9b .callout .l3{flex:1 1 auto;min-width:0;margin:0;text-align:left;font-size:13px;line-height:18px;color:#333}
 .dl.v9b .callout .l3.bl{color:var(--v9org)}
-.dl.v9b .callout .l3.sw{color:var(--v9win)}
+.dl.v9b .callout .l3.sw{color:var(--v9win);border:0;padding:0}   /* style.css 的 .sw 是 ⏸ 選單的開關（有黑框）：這一行不要那個框 */
 .dl.v9b .callout .l4{display:block;visibility:hidden;flex:none;margin:0 0 0 auto;padding-left:8px;font-size:12px;line-height:18px;letter-spacing:.06em;color:var(--gray2,#555)}
 .dl.v9b .callout.wait .l4{visibility:visible}
 .dl.v9b .callout.wait .l4,.dl.v9b .callout.wait.hold .l4 i{animation:none}   /* 停住就整格不動（J-owner 4-10 第 8 條；修正・不擋路 8）：「點一下繼續 ▼」不閃、▼ 不跳 */

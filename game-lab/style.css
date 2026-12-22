@@ -1662,6 +1662,7 @@ body.lb-tune-open{overflow:hidden;}
   background:rgba(255,255,255,.6);color:var(--ink);font:700 11px/20px var(--zh);letter-spacing:.08em;opacity:.7;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .lb-try-chip[aria-expanded="true"]{opacity:1;background:#fff;}
 body[data-screen="duel"] .lb-try-chip{left:auto;right:140px;top:5px;}   /* 對決中：左上角是客人的泡泡，搬到頂欄「紀錄」左邊 */
+body[data-screen="duel"]:has(#tut .tut-skip.intop:not([hidden])) .lb-try-chip{right:172px;}   /* 教學裡「跳過教學」也在頂欄：再往左讓，不疊在一起 */
 .lb-try{position:fixed;left:8px;top:62px;z-index:2147482001;width:min(300px,calc(100vw - 16px));max-height:calc(100% - 72px);overflow:auto;-webkit-overflow-scrolling:touch;
   background:#fff;border:2px solid var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px 8px 8px;font-family:var(--zh);color:var(--ink);}
 .lb-try .hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px;}
