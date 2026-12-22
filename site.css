@@ -175,6 +175,11 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .chip.on span { color: #ccc; font-weight: 400; }
 .rec-status { min-height: 20px; padding: 12px var(--pad) 0; font-size: .8125rem; line-height: 20px; color: var(--gray); }
 .rec-status:empty { display: none; }
+/* 資料到之前先把位置留好，畫面才不會往下跳 */
+#recSeg:empty { min-height: 46px; }
+#recChips:empty { min-height: 52px; }
+#recGrid:empty { min-height: 100svh; }
+#homeShelf:empty { min-height: 216px; }
 .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, calc(50% - 7px)), 1fr)); gap: 20px 14px; padding: 16px var(--pad) 8px; }
 .rec-foot { padding: 16px var(--pad) 0; font-size: .8125rem; color: var(--gray); }
 @media (max-width: 899px) { .ways-slim small { display: none; } }

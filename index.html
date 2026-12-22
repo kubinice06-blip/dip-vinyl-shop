@@ -32,6 +32,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- 提早開始下載：主程式要等這三支 Firebase 到齊才會跑，跑了才知道要抓店內清單；先講好就能同時抓 -->
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js">
+  <link rel="preload" href="/data/shop/inventory.json" as="fetch" crossorigin>
+  <link rel="preload" href="/data/shop/cards.json" as="fetch" crossorigin>
+  <link rel="preload" href="/data/shop/pending-meta.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="dip-draw-anim.css?v=1">
 <link rel="stylesheet" href="dip-nav.css?v=1">
 <link rel="stylesheet" href="site.css?v=1">
