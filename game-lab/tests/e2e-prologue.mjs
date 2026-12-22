@@ -272,7 +272,7 @@ async function fullRun(browser, mode) {
   check('P7 ' + label + ' 不在家具裡', !inFurn.length, inFurn.length ? '站在家具裡：' + inFurn.map(q => q[2] + '@' + q[0] + ',' + q[1] + '（' + q[3] + '）').join(' ') : '每個取樣的人都不在家具腳下範圍裡');
   if (!tap) {
     const puts = LOG.filter(x => x.m === 'put').map(x => x.t);
-    const VMAX = 54 * (L.walkK || 2) / 1000;   // 格／毫秒（序章 1.5 倍速；duelIn 不走，prewalked）
+    const VMAX = 54 * (L.walkK || 2) / 1000, VNIGHT = 90 * (L.walkK || 2) / 1000;   // 格／毫秒（序章 1.5 倍速；duelIn 不走，prewalked）；來客畫面的客人走得快（ui.js：walk f 給 90）
     let worst = null;
     for (let i = 1; i < S.length; i++) for (const k of ['p', 'o', 'f']) {
       const a = S[i - 1][k], b = S[i][k]; if (!a || !b || a.h || b.h || a.out !== b.out || b.out) continue;
@@ -280,7 +280,7 @@ async function fullRun(browser, mode) {
       if (S[i].scr !== S[i - 1].scr) continue;
       // 像素店約 10 fps 才更新一次位置（shop.js loop：兩格之間 ≥95 ms，一格最多算 0.2 秒），所以取樣看到的是一格一格的跳：
       // 上限＝走路速度 ×（取樣間隔＋一格最長 200 ms）＋1 格。真的瞬移（put 到別的站位）遠大於這個
-      const d = Math.hypot(b.x - a.x, b.y - a.y), lim = VMAX * (S[i].t - S[i - 1].t + 200) + 1;
+      const d = Math.hypot(b.x - a.x, b.y - a.y), lim = (S[i].scr === 'night' ? VNIGHT : VMAX) * (S[i].t - S[i - 1].t + 200) + 1;
       if (d > lim && (!worst || d - lim > worst.over)) worst = { k, d: d.toFixed(1), lim: lim.toFixed(1), over: d - lim, beat: S[i].beat, scr: S[i].scr };
     }
     check('P7 ' + label + ' 沒有瞬移', !worst, worst ? '瞬移：' + JSON.stringify(worst) : '相鄰取樣位移都 ≤ 走路速度×dt＋1 格');
