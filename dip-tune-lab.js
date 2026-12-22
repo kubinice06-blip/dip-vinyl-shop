@@ -681,7 +681,7 @@ html.tune-inapp-lock body{padding-top:120px}
         const p = Math.min(1, (now - pt0) / FLASH); clear(); const q = quad(1, R); strokeQuad(q, 1, 2 + (1 - p) * 3, true); strokeQuad(q, 1 - p, 1, false); skeleton(q, 1 - p, 1); scanlines(p);
         if (p >= 1) { phase = 'reveal'; pt0 = now; backdrop = 0; }
       } else if (phase === 'reveal') { // 掃描線由上往下掃出一螢幕的專輯畫面（intro 自己是黑底，畫布不再蓋黑）
-        const p = Math.min(1, (now - pt0) / REVEAL); clear(); clipIntro(100 - p * 100);
+        const p = Math.min(1, (now - pt0) / REVEAL); clear(); clipIntro(100 - p * 100); ctx.fillStyle = '#060609'; ctx.fillRect(0, H * p, W, H);   // 還沒掃到的地方是黑的（專輯頁這時還沒畫好，不補會露出一片白）
         const q = quad(1, R), y = R.y + R.h * p; strokeQuad(q, 1, 2, true); scanlines(1 - p);
         ctx.save(); ctx.strokeStyle = '#fff'; ctx.shadowColor = color; ctx.shadowBlur = 16; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(R.x - 6, y); ctx.lineTo(R.x + R.w + 6, y); ctx.stroke(); ctx.restore();
         if (p >= 1) { phase = 'hold'; pt0 = now; clipIntro(0); }
@@ -692,21 +692,23 @@ html.tune-inapp-lock body{padding-top:120px}
       raf = requestAnimationFrame(frame);
     }
     if (!RM && !hz) raf = requestAnimationFrame(frame);
+    let big = '', shown = null; cover.addEventListener('error', () => { if (big && cover.src !== big) cover.src = big; });
     let dead = false; const api = {
       // 封面網址到了就放進揭露畫面（可能比卡渲染早）
-      setCover(url) { if (!url || (hz && hasCover)) return; hasCover = true; cover.src = url; cover.style.display = 'block'; ph.style.display = 'none'; },
+      setCover(url) { if (!url) return; if (hasCover) { big = url; if (cover.complete && !cover.naturalWidth && cover.src !== url) cover.src = url; return; } hasCover = true; cover.src = url; cover.style.display = 'block'; ph.style.display = 'none'; },
       // 卡資料到了：等封面載好（最多 1.5 秒）→ 骨架 → 閃白 → 掃描揭露；回傳揭露完成的 Promise
       reveal() {
-        return new Promise(res => {
+        return shown || (shown = new Promise(res => {
           if (dead) return; if (RM || cancelled) { res(); return; }
           if (hz) { zoomDone.then(() => dead || res()); return; }   // 放大完就是揭露完
           const go = () => { if (dead) return; if (cancelled) { res(); return; } measureIntro(); revealDone = res; phase = 'skel'; pt0 = performance.now(); };
           if (hasCover && !cover.complete) { let done = false; const once = () => { if (!done) { done = true; go(); } }; cover.addEventListener('load', once, { once: true }); cover.addEventListener('error', once, { once: true }); setTimeout(once, 1500); } else go();
-        });
+        }));
       },
       // 三、結果頁已顯示（還沒看得到）：封面與三行文字各自飛到真卡的位置、黑底淡成白頁、其餘資訊淡入
       land(cardEl) {
         return new Promise(res => {
+          { const q = cardEl?.querySelector('.quiz-result-cover'), th = hasCover && cover.src; if (th && q?.tagName === 'IMG' && q.src !== th && !(q.complete && q.naturalWidth)) { const bad = () => { q.style.content = `url("${th}")`; }; q.style.background = `url("${th}") center/cover no-repeat`; if (q.complete) bad(); else q.addEventListener('error', bad, { once: true }); } }   // 專輯頁那張大圖還沒載完，先墊著手上這張，不閃空白；載不到就用這張（src 不動，收進唱片櫃記的是它）
           if (RM || cancelled || !cardEl) { teardown(); if (cardEl) cardEl.style.opacity = ''; res(); return; }
           const pairs = [[hasCover ? cover : ph, cardEl.querySelector('.quiz-result-cover')], [tArtist, cardEl.querySelector('.quiz-result-artist')], [tAlbum, cardEl.querySelector('.quiz-result-album')], [tYear, cardEl.querySelector('.quiz-result-year')]];
           const moves = [];
@@ -720,7 +722,6 @@ html.tune-inapp-lock body{padding-top:120px}
             const dx = isImg ? b.left - a.left : (b.left + b.width / 2) - (a.left + a.width / 2 * sx), dy = b.top - a.top;
             moves.push([src, `translate(${dx}px,${dy}px) scale(${sx},${sy})`]);
           }
-          { const q = pairs[0][1]; if (q?.tagName === 'IMG' && hasCover && !(q.complete && q.naturalWidth)) q.style.background = `url("${cover.src}") center/cover no-repeat`; }   // 專輯頁那張大圖還沒載完，先墊著手上這張，不閃空白
           cardEl.style.opacity = '0'; cardEl.style.transition = `opacity ${FADE}ms ease`;
           intro.style.transition = `background-color ${MORPH}ms ease`;
           requestAnimationFrame(() => {
@@ -734,6 +735,7 @@ html.tune-inapp-lock body{padding-top:120px}
       cancel() { cancelled = true; teardown(); },
       drop() { dead = cancelled = true; teardown(); },   // 等太久、玩家不等了：收掉，晚到的專輯頁也不要再蓋上來
     };
+    { const c = previewCard; if (!hz && c && c.card.artist === artist && c.card.album === album) tabWait(c).then(() => { if (dead || cancelled) return; if (!hasCover && c.pic) api.setCover(c.pic); if (!RM && hasCover) setTimeout(() => { if (dead || cancelled || shown) return; api.reveal(); singAhead(c); }, Math.max(0, t0 + WARP_MS + 40 - performance.now())); }); }   // 「同頻率再抽一張」：封面、歌名、試聽小表裡都有，線框一飛滿就揭曉、開始唱，不等專輯頁的資料
     return warpNow = api;
   }
 
@@ -928,6 +930,15 @@ html.tune-inapp-lock body{padding-top:120px}
   let mapT = 0; const mapSoon = ms => { clearTimeout(mapT); mapT = setTimeout(() => gateOpen(true, true), ms); };   // 專輯頁那首唱起來了才載總表，不跟它搶
   // 專輯頁要放試聽時來問：小表裡就有這張的網址，不必等試聽總表（「同頻率再抽一張」也是）
   const previewOf = r => { const c = CARDS.find(x => x.card.artist === r.artist && x.card.album === r.album); if (!c || mute(c) || c.card.previewUrl) return ''; tabNeed(c); return c.aud || ''; };
+  // 這張的試聽網址還在路上：專輯頁等一下再放（最多 ms），別自己去別處找
+  const rowReady = (r, ms) => { const c = CARDS.find(x => x.card.artist === r.artist && x.card.album === r.album); return c && c.row === undefined && !mute(c) ? Promise.race([tabWait(c), wait(ms)]) : null; };
+  // 專輯頁還沒好就先唱：開了以後它會認出是同一張、接著播（gpAdoptPreview）；載不下來它會自己再試一次
+  function singAhead(c) {
+    const k = c.card; if (!FLY.away || previewCard !== c || !state.audioOn || !canSound() || mute(c) || liveFor(c) || !(k.previewUrl || c.aud)) return;
+    Promise.resolve(cfg.player?.playAlbum({ artist: k.artist, album: k.album, prefer: 'itunes', previewUrl: k.previewUrl || c.aud, fixedOnly: !!k.previewUrl || !unlocked, cover: c.pic || '', auto: true })).catch(() => {});
+  }
+  // 封面圖庫的原始檔有的十幾 MB：專輯頁改抓 1200 點版
+  const fitCover = u => String(u || '').replace(/(coverartarchive\.org\/release(?:-group)?\/[\da-f-]{36}\/)(front|\d+)(?:\.\w+)?$/i, (m, a, b) => a + (b === 'front' ? 'front-1200' : b + '-1200.jpg'));
   // 平常不說話；真的沒聲音才在畫面下緣講一句
   function setNowPlaying(on, msg) { if (on) { if (FLY.tip === TAP) hintSay(''); setTimeout(hintFirst, 1400); setTimeout(() => gateOpen(), 900); } else if (msg === '點一下開聲音') hintSay(TAP); else if (msg === '這張沒有試聽') hintSay('這張沒有試聽', 3000); }
   const TAP = '點一下畫面　開聲音';
@@ -1145,6 +1156,7 @@ html.tune-inapp-lock body{padding-top:120px}
     // 剛停穩就翻開、整首還沒去抓（或這首唱完了）：現在就去抓，當成「正在試聽」交給專輯頁接著播。不讓專輯頁自己查：它要等 1.3 MB 的試聽總表，收訊差時查不到就沒聲音
     tabNeed(c); if (playing !== c && FLY.at === c && state.audioOn && canSound() && c.row !== undefined && !mute(c)) playPreview();
     const continuing = playing === c;
+    if (!continuing && state.audioOn && !mute(c) && AIR.ms < 500) tabWait(c).then(() => { if (FLY.away && previewCard === c && c.aud && !c.card.previewUrl) fetch(c.aud, { mode: 'cors', cache: 'force-cache' }).then(r => r.arrayBuffer()).catch(() => {}); });   // 再抽一張：網路夠快就先抓進快取，專輯頁一開就唱
     openDone(); if (!global.history.state?.tuneCard) try { global.history.pushState({ tuneCard: 1 }, ''); } catch (_) {}   // 多記一頁：按手機的上一頁＝回星圖，不會離開網站
     clearTimeout(radioT); flyDrop(); FLY.goal = null; mapSoon(liveFor(c)?.status === 'playing' ? 900 : AIR.slow ? 15000 : 2500); FLY.away = true; FLY.awayT = performance.now(); AIR.said = c; pageSang = continuing; watchPlayer(); airPark(continuing, c); if (continuing) playing = null; else stopPreview();
     const t = target();
@@ -1176,7 +1188,7 @@ html.tune-inapp-lock body{padding-top:120px}
   // 清掉看過的（留最後一張不馬上重複）再抽；只剩一張就還是它
   function pickAgain() {
     let c = weightedPick();
-    if (!c && PASS) { const last = state.seen.slice(-1); state.seen.length = 0; state.seen.push(...last); c = weightedPick(); if (!c && previewCard && passes(previewCard.i)) c = previewCard; }
+    if (!c && PASS) { const last = state.seen.slice(-1); state.seen.length = 0; state.seen.push(...last); c = weightedPick(); if (!c && previewCard) c = previewCard; }
     if (c) { previewCard = c; light(c); emit(c); }
   }
 
@@ -1677,7 +1689,7 @@ html.tune-inapp-lock body{padding-top:120px}
   }
   function stop() { clearTimeout(radioT); backFrom = null; state.visible = false; FLY.away = true; gateOpen(true); flyWake(); airPark(false); stopPreview(); releaseSfx(); inappLock(false); }
 
-  global.DipTune = { configure, start, stop, pickAgain, keepsPlaying, setAudio, litScreenPos, previewOf, warpStart, CELL_COLOR, setFilter, randomPick, FILTER_OPTS, setMine, refreshMine, mineCount,
+  global.DipTune = { configure, start, stop, pickAgain, keepsPlaying, setAudio, litScreenPos, previewOf, rowReady, fitCover, warpStart, CELL_COLOR, setFilter, randomPick, FILTER_OPTS, setMine, refreshMine, mineCount,
     get filter() { return { ...FILT, mine: mineOn() ? 1 : 0, matched: passN }; }, get mine() { return { on: mineOn(), want: mineWant, busy: mineBusy, size: MINE ? MINE.size : 0, onMap: mineInMap() }; },
     get state() { return state; }, findCards: q => (CARDS ? findCards(q).map(c => c.card) : []), get previewCard() { return previewCard ? previewCard.card : null; },
     lab: { FLY, AIR, RIG, TAB, VW, NODES, PICS, get el() { return el; }, get cards() { return CARDS; }, get playing() { return playing; }, get audible() { return audibleCard; }, get unlocked() { return unlocked; }, to: flyTo, near: flyNear, find: q => findCards(q)[0], map: mapToggle, next: flyNext, dist: distP, tab: tabNeed, tick: flyTick, cut: lineCut, rig: () => RIG_N.get(AIR.a) } };

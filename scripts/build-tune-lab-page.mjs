@@ -57,6 +57,10 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 // 首頁翻開專輯時會先查來源、預抓試聽。試用頁不要：星圖正在唱（或正在抓）的那張已經交給專輯頁、再抽的那張小表有網址，
 // 它在總表還沒載到時會查到另一個檔，白抓 800 多 KB 還跟真正要放的搶。對不上只印一行
 { const wm = "        void window.DipPlayer?.warmAlbum?.({ artist: card.artist, album: card.album });\n      }\n      // 跟封面一起查"; if (h.split(wm).length === 2) h = h.replace(wm, () => wm.replace(/^ *void window.*\n/, '')); else console.warn('⚠ 首頁翻開專輯時預抓試聽那行改過了，試用頁這次沒改它'); }
+// 「同頻率再抽一張」抽到遠處的卡，小表那一檔可能還在路上：等它（最多 3 秒）再翻開，不然專輯頁會自己去別處找、收訊差就找不到；封面原始檔改抓 1200 點版
+{ const w = 'const [mineN, gameId] = await Promise.all([mineP, gameP]);\n      if (seq !== _tuneSeq) { warp.cancel(); return; }   // 這段期間又抽了一張'; if (h.split(w).length === 2) h = h.replace(w, () => w.replace('gameP]);', 'gameP, DipTune.rowReady?.(card, 3000)]); assets.coverUrl = DipTune.fitCover?.(assets.coverUrl) || assets.coverUrl;')); else console.warn('⚠ 首頁翻開專輯那段改過了，試用頁這次沒加上等小表、封面改抓小一點的'); }
+// 再抽一張時星圖會先唱起來（singAhead）：專輯頁一律先認正在播的是不是這張，是就接著播（gpAdoptPreview 自己會核對藝人、專輯）
+{ const cp = '_continuePreview: !!continuing,'; if (h.split(cp).length === 2) h = h.replace(cp, '_continuePreview: true,'); else console.warn('⚠ 首頁的 _continuePreview 改過了，試用頁再抽一張時會從頭再播一次'); }
 // 歌改由 <audio> 播的時候（從 IG 點連結進來，AudioContext 還不准），再 unlock 一次會先把 <audio> 停掉重來，
 // 播放器會當成被別的 App 搶走、整個關掉。那時只要叫醒 AudioContext；對不上只印一行
 { const un = 'window.DipPlayer.unlock?.({ grant, hold });'; if (h.split(un).length === 2) h = h.replace(un, () => 'if (window.DipPlayer.debugState?.().elem) window.DipPlayer.audioContext()?.resume()?.catch(() => {}); else ' + un); else console.warn('⚠ 首頁的 gpEnsurePlayer 改過了，試用頁這次沒加上「<audio> 正在播就不重新武裝」'); }
