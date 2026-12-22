@@ -3727,6 +3727,7 @@ async function runSizeU10(browser, w, h) {
         for (let i = 0; i < 6; i++) { await ownerOff10(page); await sleep(250); }
         await C(page, () => { window.__lab.crowd.close(); window.__lab.jump(window.__lab.run.pos + 1); }); await waitScreen(page, 'night', 20000); await sleep(1200);
         await clear9(page);
+        await C(page, () => { window.__lab.save.seen.crowdIntro = false; });   // 上一位客人時剛好有熟客在店裡＝老闆那時就講過了（機器忙的時候常這樣）：清掉再等
         await C(page, () => window.__lab.crowd.spawn('akai', 'c-rock', { freeze: true }));
         let said = false; const t0 = Date.now();
         while (Date.now() - t0 < 20000) {
