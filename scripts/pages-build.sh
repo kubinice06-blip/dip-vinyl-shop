@@ -40,6 +40,7 @@ tar -c \
   --exclude='./firestore-backup-*.json' \
   --exclude='./kv-backup-*.json' \
   --exclude=./scripts \
+  --exclude=./functions \
   --exclude=./.claude \
   --exclude=./.gitignore \
   --exclude=./.assetsignore \
@@ -73,6 +74,14 @@ node scripts/build-tune-lab-page.mjs "$OUT/index.html" "$OUT/tune-lab/index.html
 
 # 首頁與店內挖寶頁 /records/ 的標題、分享預覽（要排在上面兩頁之後，理由寫在那支裡）
 node scripts/build-home-meta.mjs "$OUT"
+
+# 分支預覽：線上的後端還沒放行預覽網域，直接問會被瀏覽器擋掉（介紹、串流連結、部分封面全空）。
+# 預覽版改問同網域的 /w/，由 functions/w/[[path]].js 代轉；正式站（main）不走這裡，仍直接問後端。
+if [ -n "${CF_PAGES_BRANCH:-}" ] && [ "$CF_PAGES_BRANCH" != "main" ]; then
+  grep -rlaF --include='*.html' --include='*.js' 'https://dip-vinyl-worker.kubinice06.workers.dev' "$OUT" \
+    | while read -r f; do sed -i 's#https://dip-vinyl-worker\.kubinice06\.workers\.dev#/w#g' "$f"; done
+  echo "✓ 分支預覽：後端改走 /w/ 代轉"
+fi
 
 # 守門一：Pages 的單檔上限。與其讓 wrangler 丟一行看不懂的錯，不如在這裡講清楚是哪個檔。
 BIG=$(find "$OUT" -type f -size +25M -printf '%p (%s bytes)\n' || true)
