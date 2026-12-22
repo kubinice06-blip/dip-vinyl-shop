@@ -8,6 +8,11 @@
 #
 # **排除清單是「排除法」不是「列舉法」**：預設全收，只拿掉明確屬於產線與備份的東西。
 # 這樣新增一個網站頁面不會因為忘了加進白名單而消失。
+#
+# **2026-12-23 起連內部文件與工具腳本也不進網站**：原本 PROJECT_MEMORY.md（2.3 MB 的工作筆記）、
+# 全部規劃文件、`scripts/`（24 MB）與 `.claude/` 都能從 dipvinyl.tw 直接下載。
+# 前台沒有任何一頁會讀 .md／.mjs／.py，整類拿掉；要新增給網站讀的檔請用 .js／.json。
+# `data/` 底下只拿掉前台沒有任何程式會讀的產線中間檔（逐檔 grep 過），`data/shop/print/` 是印刷檔，留著。
 set -euo pipefail
 
 OUT=dist
@@ -31,6 +36,28 @@ tar -c \
   --exclude='./questions.backup*.json' \
   --exclude='./firestore-backup-*.json' \
   --exclude='./kv-backup-*.json' \
+  --exclude=./scripts \
+  --exclude=./.claude \
+  --exclude=./.gitignore \
+  --exclude=./.assetsignore \
+  --exclude='*.md' \
+  --exclude='*.mjs' \
+  --exclude='*.py' \
+  --exclude='*.sh' \
+  --exclude='*.rules' \
+  --exclude='./GENRE_FIX_*.json' \
+  --exclude='./album_overrides-*.json' \
+  --exclude=./data/shop/research \
+  --exclude=./data/shop/notion-snapshot.json \
+  --exclude=./data/apple-audio-map-v1.json \
+  --exclude=./data/discogs-cover-registry.json \
+  --exclude=./data/discogs-verify-report.json \
+  --exclude='./data/release-years-*.json' \
+  --exclude=./data/years-pending-review.json \
+  --exclude=./data/year-overrides.json \
+  --exclude=./data/remaining-cards.json \
+  --exclude=./data/pool-removed.json \
+  --exclude=./data/short-artist-cards.json \
   . | tar -x -C "$OUT"
 
 # 頻率光譜獨立網址 /tune/：拿組好的首頁複製一份（加 <base>、換標題與分享預覽），蓋掉 repo 裡的轉址頁

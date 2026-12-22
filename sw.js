@@ -3,7 +3,7 @@
 // service worker 只負責「離線時的後備」與靜態資源快取。
 // Firestore / Firebase SDK / 字型等跨網域請求一律不攔截，直接走網路。
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `dip-song-${VERSION}`;
 
 // 程式碼與資料一律「網路優先」：舊版的 stale-while-revalidate 會在部署後
@@ -67,9 +67,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          // /tune/ 是首頁的另一份（標題、分享預覽不同），各存各的，免得離線時首頁變成頻率光譜那份
-          caches.open(CACHE).then((c) => c.put(url.pathname.startsWith('/tune') ? '/tune/' : '/index.html', copy));
+          // 只存首頁與 /tune/（首頁的另一份，標題與分享預覽不同）。原本不管開哪一頁都存成 /index.html，
+          // 開過對戰頁或打錯網址之後，離線時首頁就變成那一頁。
+          const key = /^\/(index\.html)?$/.test(url.pathname) ? '/index.html' : url.pathname.startsWith('/tune') ? '/tune/' : null;
+          if (key && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); }
           return res;
         })
         .catch(() =>

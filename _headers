@@ -1,0 +1,34 @@
+# Cloudflare Pages 回應標頭（部署時隨 dist/ 一起上傳才會生效）
+# 路徑寫不帶 .html 的版本：Pages 會把 /admin.html 轉到 /admin。
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# 不常改的圖片存一週；程式與資料維持 Pages 預設（每次回來都問一次），推上去就看得到
+/icons/*
+  Cache-Control: public, max-age=604800
+/art/*
+  Cache-Control: public, max-age=604800
+/og-*
+  Cache-Control: public, max-age=604800
+/logo-tc.png
+  Cache-Control: public, max-age=604800
+/favicon.png
+  Cache-Control: public, max-age=604800
+
+# 後台、試用頁、測試頁不給搜尋引擎收
+/admin*
+  X-Robots-Tag: noindex, nofollow
+/tune-lab/*
+  X-Robots-Tag: noindex, nofollow
+/game-lab/*
+  X-Robots-Tag: noindex, nofollow
+/stage-preview*
+  X-Robots-Tag: noindex, nofollow
+/preview-lab*
+  X-Robots-Tag: noindex, nofollow
+/starmap-lab*
+  X-Robots-Tag: noindex, nofollow
+/apple-test*
+  X-Robots-Tag: noindex, nofollow
