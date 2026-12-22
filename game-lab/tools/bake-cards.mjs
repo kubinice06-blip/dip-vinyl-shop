@@ -138,6 +138,9 @@ const cards = {};          // id -> card（依 deck-lists.json 第一次出現�
 const groupsOf = {};       // id -> [group]
 const appleIdOf = {};
 
+const tagsOf = (genres, year, region) => (genres || []).map(g => 'g:' + g)
+  .concat(year < 1980 ? ['y:<1980'] : year >= 2000 ? ['y:>=2000'] : [])
+  .concat(region !== 'xx' ? ['r:' + region] : []);
 const seedRow = s => { const [a, b] = s.split('|'); return seed.find(r => r[0] === a && r[1] === b) || seed.find(r => norm(r[0]) === norm(a) && norm(r[1]) === norm(b)); };
 // v4：牆（wall_a／wall_b）原本是展示用、可以擺王牌；FIXLIST 4／5 起門口牆也是賣的（feature／picks＝bin_*），沒有展示組了
 const DISPLAY_GROUPS = new Set([]);
@@ -161,9 +164,7 @@ for (const [group, arr] of Object.entries(lists)) if (!group.startsWith('_')) fo
   if (ap[1]) appleIdOf[id] = { id: ap[1], cc: ap[0] };
   if (!previewUrl && group !== APEX_TRIAL) problems.push('NO-PREVIEW ' + s + ' [' + group + ']');   // apex_trial：主站沒有固定試聽的照「無來源」烘（previewUrl ''；畫面本來就會跳過沒有試聽的卡）
   const region = REGION_OVERRIDE[id] || (TW.test(artist) ? 'tw' : JP.test(artist) ? 'jp' : ZH.test(artist) ? 'zh' : 'xx');
-  const tags = (genres || []).map(g => 'g:' + g)
-    .concat(year < 1980 ? ['y:<1980'] : year >= 2000 ? ['y:>=2000'] : [])
-    .concat(region !== 'xx' ? ['r:' + region] : []);
+  const tags = tagsOf(genres, year, region);
   cards[id] = { id, artist, album, year, genres: genres || [], region, c: st[0], o: st[1], h: st[2], tier: aceTier,
     coverUrl: null, localCover: null, previewUrl, tags, pitch: null, subs: subsOf(artist, album), tune: tuneOf(artist, album) };
   if (!cards[id].tune) problems.push('NO-TUNE ' + s + ' [' + group + ']（data/mood/card-moods.json 查不到；catalogId=' + catalogId(artist, album) + '）');
@@ -432,7 +433,8 @@ if (REUSE) {
     const id = catalogId(v.artist, v.album);
     if (cards[id]) { problems.push('REUSE-DUP ' + id + '（cards.js 兩張算出同一個 catalogId）'); continue; }
     const coverUrl = COVER_OVERRIDES[id] ? v.coverUrl : (rewrite(v.coverUrl) || null);
-    cards[id] = Object.assign({}, v, { id, coverUrl, subs: subsOf(v.artist, v.album), tune: tuneOf(v.artist, v.album) });
+    const sr = seedRow(v.artist + '|' + v.album), genres = sr ? (sr[5] || []) : v.genres;   // 曲風照 seed 重算（2026-12-22：主站改了主類別，這條路也要跟上）
+    cards[id] = Object.assign({}, v, { id, genres, tags: tagsOf(genres, v.year, v.region), coverUrl, subs: subsOf(v.artist, v.album), tune: tuneOf(v.artist, v.album) });
   }
   for (const [k, v] of Object.entries(cards)) if (!v.tune) problems.push('NO-TUNE ' + k + '（data/mood/card-moods.json 查不到；catalogId=' + catalogId(v.artist, v.album) + '）');
 }
