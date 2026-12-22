@@ -1390,7 +1390,7 @@ html.tune-inapp-lock body{padding-top:120px}
   // 三個條件同時成立才算符合；不符合的星星壓暗，掃描、最近一張、同頻率再抽、RADIO、隨機都只落在符合的卡。
   // 搜尋不受篩選限制（明確指名的就照找）。
   // 子類別跟著類別換：用「類型挑片」那棵樹的第二層（genre-tree.json＋card-subgenres.json），類別換了就歸零；類別是「全部」時沒得選。
-  // 樹以卡片的主類型（曲風首欄）為根，還沒分到子類別的卡（約 3–15%）只在子類別「全部」時出現。
+  // 樹以卡片的主類型（曲風首欄）為根，還沒分到子類別的卡（2026-12-22 補過一輪，剩主類型待更正的約 110 張）只在子類別「全部」時出現。
   const SUB_ALL = [['all', '全部']];
   const FILTER_OPTS = {
     genre: [['all', '全部'], ['rock', '搖滾'], ['jazz', '爵士'], ['electronic', '電子'], ['pop', '流行'], ['soul', '靈魂'], ['folk', '民謠'], ['hiphop', '嘻哈'], ['world', '世界'], ['classical', '古典'], ['blues', '藍調']],
@@ -1402,6 +1402,7 @@ html.tune-inapp-lock body{padding-top:120px}
     'jazz/bop': '咆勃', 'jazz/fusion': '融合爵士', 'jazz/contemporary': '當代爵士', 'jazz/swing': '搖擺大樂團', 'jazz/soul-jazz': '靈魂爵士', 'jazz/modal': '調式與靈性', 'jazz/cool': '酷派西岸', 'jazz/ecm': 'ECM歐陸',
     'electronic/ambient': '氛圍', 'electronic/downtempo': 'Trip-hop', 'electronic/idm': 'IDM', 'electronic/synth': '合成器流行', 'electronic/bass': 'Dub/Bass', 'electronic/noise': '實驗噪音', 'electronic/industrial': '工業EBM', 'electronic/trance': 'Trance', 'electronic/nu-disco': 'Nu-Disco',
     'soul/classic-rnb': '經典R&B', 'soul/funk': 'Funk', 'soul/disco': 'Disco', 'soul/motown': 'Motown', 'soul/philly': 'Philly', 'soul/southern': '南方靈魂', 'soul/gospel': '福音',
+    'soul/contemporary': '當代R&B',
     'hiphop/underground': '地下抽象', 'hiphop/east-coast': '東岸', 'hiphop/rnb': '當代R&B', 'hiphop/south': '南方Trap', 'hiphop/conscious': 'Jazz Rap', 'hiphop/gangsta': 'Gangsta', 'hiphop/west-coast': '西岸', 'hiphop/uk-euro': '英國歐陸',
     'classical/modern': '20世紀', 'classical/baroque': '巴洛克', 'classical/opera': '歌劇聲樂',
     'folk/psych-folk': '迷幻民謠', 'folk/americana': '美式根源', 'folk/indie-folk': '獨立民謠', 'folk/british': '英倫凱爾特', 'folk/world-folk': '各地民謠', 'folk/bluegrass': '藍草',
