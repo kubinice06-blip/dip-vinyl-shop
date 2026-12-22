@@ -7,13 +7,15 @@
 //   ・本機試：node scripts/build-tune-lab-page.mjs index.html tune-lab/index.html（產物不進版控），開 /tune-lab/
 //   用法：node scripts/build-tune-lab-page.mjs dist/index.html dist/tune-lab/index.html
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { buildTable } from './build-tune-lab-table.mjs';
 const [src, out] = process.argv.slice(2);
 if (!src || !out) { console.error('用法：node scripts/build-tune-lab-page.mjs <首頁> <輸出>'); process.exit(2); }
-let h = fs.readFileSync(src, 'utf8');
+let h = fs.readFileSync(src, 'utf8'); const home = h;
 const swap = (from, to) => { const n = h.split(from).length - 1; if (n !== 1) throw new Error(`index.html 裡「${from}」要剛好 1 處，現在 ${n} 處`); h = h.replace(from, () => to); };
 const engine = path.join(path.dirname(src), 'dip-tune-lab.js');
 const ver = crypto.createHash('sha1').update(fs.readFileSync(engine)).digest('hex').slice(0, 8);
@@ -49,20 +51,23 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 // 只是省流量：首頁哪天改寫了對不上，就印一行、照常產生
 { const pre = "setTimeout(() => DipDrawAnim.preload('front'), 1500);"; if (h.includes(pre)) h = h.replace(pre, ''); else console.warn('⚠ 首頁的抽卡封面預載那行改過了，試用頁這次沒拿掉它'); }
 // 按了「同頻率再抽一張」、新的那張還沒翻開就按「回去轉頻率」：晚到的那頁會蓋上來，遊戲卻在後面照跑。試用頁按回去就作廢它；對不上一樣只印一行
-{ const back = "else if (e.target.closest('[data-tune-back]')) { "; if (h.split(back).length === 2) h = h.replace(back, () => back + 'if (_tuneWarp) { ++_tuneSeq; _tuneWarp.cancel(); _tuneWarp = null; } '); else console.warn('⚠ 首頁「回去轉頻率」那行改過了，試用頁這次沒加上作廢晚到的專輯頁'); }
+{ const back = "else if (e.target.closest('[data-tune-back]')) { "; if (h.split(back).length === 2 && h.includes('let _tuneSeq = 0, _tuneWarp = null;')) h = h.replace(back, () => back + 'if (_tuneWarp) { ++_tuneSeq; _tuneWarp.cancel(); _tuneWarp = null; } '); else console.warn('⚠ 首頁「回去轉頻率」那行改過了，試用頁這次沒加上作廢晚到的專輯頁'); }
 // 歌改由 <audio> 播的時候（從 IG 點連結進來，AudioContext 還不准），再 unlock 一次會先把 <audio> 停掉重來，
 // 播放器會當成被別的 App 搶走、整個關掉。那時只要叫醒 AudioContext；對不上只印一行
 { const un = 'window.DipPlayer.unlock?.({ grant, hold });'; if (h.split(un).length === 2) h = h.replace(un, () => 'if (window.DipPlayer.debugState?.().elem) window.DipPlayer.audioContext()?.resume()?.catch(() => {}); else ' + un); else console.warn('⚠ 首頁的 gpEnsurePlayer 改過了，試用頁這次沒加上「<audio> 正在播就不重新武裝」'); }
 // 頻寬先給第一首歌（2026-12-22 量的：每秒 1.6 Mbps 時，開場那首要跟這些搶，四十幾秒還沒出聲）。
-// __labOpen()＝第一首出聲了、或打開專輯頁、或過了 20 秒，後面這幾樣才開始載：
+// __labOpen()＝第一首出聲了、或打開專輯頁、或離開頻率光譜、或過了 45 秒，後面這幾樣才開始載：
 //   ・播放器一掛上就抓的試聽總表（壓縮後 1.3 MB）——試用頁每張卡的試聽網址都在小表裡，用不到它，專輯頁才要；
 //   ・商店頁的橫幅圖；・客服視窗。對不上的只印一行，照原本的時機載
 { const soft = (from, to, what) => { if (h.split(from).length === 2) h = h.replace(from, () => to); else console.warn('⚠ 首頁的' + what + '改過了，試用頁這次照原本的時機載'); };
-  const dp = h.match(/<script src="dip-player\.js\?v=\d+"><\/script>/)?.[0] || '\0';
-  soft(dp, `<script>(function () { var f = window.fetch, go; window.__labWait = new Promise(function (r) { go = r; }); window.__labOpen = function () { go(); }; setTimeout(go, 20000);
+  const dp = h.match(/<script src="dip-player\.js\?v=\d+"><\/script>/)?.[0];
+  if (!dp) console.warn('⚠ 首頁的播放器標籤改過了，試用頁這次照原本的時機載'); else soft(dp, `<script>(function () { var f = window.fetch, go; window.__labWait = new Promise(function (r) { go = r; }); window.__labOpen = function () { go(); }; setTimeout(go, 45000);
   window.fetch = function (u) { var a = arguments, me = this; return /apple-audio-runtime/.test(String(u && u.url || u)) ? window.__labWait.then(function () { return f.apply(me, a); }) : f.apply(me, a); }; })();</script>\n${dp}`, '播放器標籤');
   soft("  loadBannerSetting();\n\n", "  (window.__labWait || Promise.resolve()).then(() => loadBannerSetting());\n\n", '橫幅');
   soft('s0.parentNode.insertBefore(s1,s0);', '(window.__labWait || Promise.resolve()).then(function () { setTimeout(function () { s0.parentNode.insertBefore(s1,s0); }, 6000); });', '客服視窗'); }
+// 上面動過的那幾段程式先檢查文法，壞了就不寫檔（丟錯；部署時只印一行，不擋正式站）
+{ const js = t => [...t.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/type="(?!module|text\/javascript)/.test(m[1])).map(m => [/type="module"/.test(m[1]), m[2]]), old = new Set(js(home).map(x => x[1]));
+  for (const [mod, code] of js(h)) { if (old.has(code)) continue; const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tune-lab-')), mod ? 'a.mjs' : 'a.cjs'); fs.writeFileSync(f, code); try { execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' }); } catch (e) { throw new Error('改過的程式文法壞了，試用頁不寫檔：' + String(e.stderr || e.message).slice(0, 400)); } finally { fs.rmSync(path.dirname(f), { recursive: true, force: true }); } } }
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, h);
 console.log('✓ 頻率光譜試用頁', out, h.length, 'bytes', 'engine', ver);
