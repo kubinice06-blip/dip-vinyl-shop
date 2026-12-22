@@ -52,18 +52,27 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 { const pre = "setTimeout(() => DipDrawAnim.preload('front'), 1500);"; if (h.includes(pre)) h = h.replace(pre, ''); else console.warn('⚠ 首頁的抽卡封面預載那行改過了，試用頁這次沒拿掉它'); }
 // 按了「同頻率再抽一張」、新的那張還沒翻開就按「回去轉頻率」：晚到的那頁會蓋上來，遊戲卻在後面照跑。試用頁按回去就作廢它；對不上一樣只印一行
 { const back = "else if (e.target.closest('[data-tune-back]')) { "; if (h.split(back).length === 2 && h.includes('let _tuneSeq = 0, _tuneWarp = null;')) h = h.replace(back, () => back + 'if (_tuneWarp) { ++_tuneSeq; _tuneWarp.cancel(); _tuneWarp = null; } '); else console.warn('⚠ 首頁「回去轉頻率」那行改過了，試用頁這次沒加上作廢晚到的專輯頁'); }
+// 專輯頁放試聽前先問星圖要網址（小表裡有），不必等試聽總表；「同頻率再抽一張」也是。對不上只印一行
+{ const pv = "      previewUrl: r._previewUrl || '',\n"; if (h.split(pv).length === 2) h = h.replace(pv, () => "      previewUrl: r._previewUrl || (r._mode === 'tune' && DipTune.previewOf?.(r)) || '',\n"); else console.warn('⚠ 首頁的 gpPlayPreview 改過了，試用頁這次沒接上小表的試聽網址'); }
+// 首頁翻開專輯時會先查來源、預抓試聽。試用頁不要：星圖正在唱（或正在抓）的那張已經交給專輯頁、再抽的那張小表有網址，
+// 它在總表還沒載到時會查到另一個檔，白抓 800 多 KB 還跟真正要放的搶。對不上只印一行
+{ const wm = "        void window.DipPlayer?.warmAlbum?.({ artist: card.artist, album: card.album });\n      }\n      // 跟封面一起查"; if (h.split(wm).length === 2) h = h.replace(wm, () => wm.replace(/^ *void window.*\n/, '')); else console.warn('⚠ 首頁翻開專輯時預抓試聽那行改過了，試用頁這次沒改它'); }
+// 「同頻率再抽一張」抽到遠處的卡，小表那一檔可能還在路上：等它（最多 3 秒）再翻開，不然專輯頁會自己去別處找、收訊差就找不到；封面原始檔改抓 1200 點版
+{ const w = 'const [mineN, gameId] = await Promise.all([mineP, gameP]);\n      if (seq !== _tuneSeq) { warp.cancel(); return; }   // 這段期間又抽了一張'; if (h.split(w).length === 2) h = h.replace(w, () => w.replace('gameP]);', 'gameP, DipTune.rowReady?.(card, 3000)]); assets.coverUrl = DipTune.fitCover?.(assets.coverUrl) || assets.coverUrl;')); else console.warn('⚠ 首頁翻開專輯那段改過了，試用頁這次沒加上等小表、封面改抓小一點的'); }
+// 再抽一張時星圖會先唱起來（singAhead）：專輯頁一律先認正在播的是不是這張，是就接著播（gpAdoptPreview 自己會核對藝人、專輯）
+{ const cp = '_continuePreview: !!continuing,'; if (h.split(cp).length === 2) h = h.replace(cp, '_continuePreview: true,'); else console.warn('⚠ 首頁的 _continuePreview 改過了，試用頁再抽一張時會從頭再播一次'); }
 // 歌改由 <audio> 播的時候（從 IG 點連結進來，AudioContext 還不准），再 unlock 一次會先把 <audio> 停掉重來，
 // 播放器會當成被別的 App 搶走、整個關掉。那時只要叫醒 AudioContext；對不上只印一行
 { const un = 'window.DipPlayer.unlock?.({ grant, hold });'; if (h.split(un).length === 2) h = h.replace(un, () => 'if (window.DipPlayer.debugState?.().elem) window.DipPlayer.audioContext()?.resume()?.catch(() => {}); else ' + un); else console.warn('⚠ 首頁的 gpEnsurePlayer 改過了，試用頁這次沒加上「<audio> 正在播就不重新武裝」'); }
 // 頻寬先給第一首歌（2026-12-22 量的：每秒 1.6 Mbps 時，開場那首要跟這些搶，四十幾秒還沒出聲）。
-// __labOpen()＝第一首出聲了、或打開專輯頁、或離開頻率光譜、或過了 45 秒，後面這幾樣才開始載
-// （收訊差的時候只剩翻開專輯、離開這兩種：每秒 100 KB 時，這兩 MB 會讓第二首的整首四十秒還接不上）：
+// __labOpen()＝第一首出聲了而且網路夠快、或離開頻率光譜、或過了 45 秒，後面這幾樣才開始載
+// （網路不夠快就等離開：這 2.6 MB 會跟下一首搶，每秒 200 KB 時整首要二十秒才接上）；__labOpen(true)＝翻開專輯，只放行試聽總表：
 //   ・播放器一掛上就抓的試聽總表（壓縮後 1.3 MB）——試用頁每張卡的試聽網址都在小表裡，用不到它，專輯頁才要；
 //   ・商店頁的橫幅圖、上緣的店名大圖；・客服視窗。對不上的只印一行，照原本的時機載
 { const soft = (from, to, what) => { if (h.split(from).length === 2) h = h.replace(from, () => to); else console.warn('⚠ 首頁的' + what + '改過了，試用頁這次照原本的時機載'); };
   const dp = h.match(/<script src="dip-player\.js\?v=\d+"><\/script>/)?.[0];
-  if (!dp) console.warn('⚠ 首頁的播放器標籤改過了，試用頁這次照原本的時機載'); else soft(dp, `<script>(function () { var f = window.fetch, go; window.__labWait = new Promise(function (r) { go = r; }); window.__labWait.then(function () { document.querySelectorAll('[data-lab-src]').forEach(function (i) { i.src = i.dataset.labSrc; }); }); window.__labOpen = function () { go(); }; setTimeout(function w() { var L = window.DipTune && window.DipTune.lab; if (L && L.AIR && L.AIR.slow) setTimeout(w, 15000); else go(); }, 45000);
-  window.fetch = function (u) { var a = arguments, me = this; return /apple-audio-runtime/.test(String(u && u.url || u)) ? window.__labWait.then(function () { return f.apply(me, a); }) : f.apply(me, a); }; })();</script>\n${dp}`, '播放器標籤');
+  if (!dp) console.warn('⚠ 首頁的播放器標籤改過了，試用頁這次照原本的時機載'); else soft(dp, `<script>(function () { var f = window.fetch, go, map, m = new Promise(function (r) { map = r; }); window.__labWait = new Promise(function (r) { go = r; }); window.__labWait.then(function () { map(); document.querySelectorAll('[data-lab-src]').forEach(function (i) { i.src = i.dataset.labSrc; }); }); window.__labOpen = function (only) { only ? map() : go(); }; setTimeout(function w() { var L = window.DipTune && window.DipTune.lab; if (L && L.AIR && L.AIR.ms > 500) setTimeout(w, 15000); else go(); }, 45000);
+  window.fetch = function (u) { var a = arguments, me = this; return /apple-audio-runtime/.test(String(u && u.url || u)) ? m.then(function () { return f.apply(me, a); }) : f.apply(me, a); }; })();</script>\n${dp}`, '播放器標籤');
   soft("  loadBannerSetting();\n\n", "  (window.__labWait || Promise.resolve()).then(() => loadBannerSetting());\n\n", '橫幅');
   // 商店頁上緣的店名大圖（380 KB）：開場蓋在星圖底下看不到
   if (h.includes('window.__labWait = new Promise')) soft('<img src="logo-tc.png?v=4"', '<img data-lab-src="logo-tc.png?v=4"', '店名大圖');
