@@ -10,6 +10,7 @@
 //   - thumbUrl／previewUrl＝pool5k check.md 逐張驗過的小圖與 Apple 固定試聽（bake 不再打網路驗新卡）。
 //   不存三軸、曲風、年、頻率：bake 時從 seed／card-moods 現算（seed 改了重烘就跟上）。
 //
+//   - 換箱覆寫：tools/pool-rebin.json（「藝人|專輯」→ 箱 key）蓋過 pool5k 的箱子（2026-12-22 主站主類別更正後的 49 張）。
 // 名單只能從 pool5k 工具重產（v5/pool5k/tools/select.mjs），重產後要重跑 pool5k/tools/check.mjs；不在 repo 手改這份。
 // 核心 368 張（王牌、頂點試做、牌組、策展箱、特價箱…）照舊在 deck-lists.json → cards.js，不進這份（用 artist／album 算 catalogId 比，cards.js 鍵是舊 slug 或 catalogId 都行）。
 import fs from 'fs';
@@ -33,6 +34,7 @@ const core = require(path.join(LAB, 'cards.js'));
 const coreIds = new Set(Object.values(core).map(c => catalogId(c.artist, c.album)));
 const BINS = ['jazz', 'tw', 'rock', 'elec', 'soul', 'hiphop', 'citypop', 'classical', 'world', 'folk', 'indierock', 'indiepop', 'blues', 'new', 'feature', 'picks'];
 const REGIONS = ['tw', 'jp', 'zh', 'xx'];
+const REBIN = JSON.parse(fs.readFileSync(path.join(HERE, 'pool-rebin.json'), 'utf8'));
 
 const probs = [];
 const seen = new Set();
@@ -44,11 +46,12 @@ for (const c of list) {
   if (coreIds.has(id)) { inCore++; continue; }
   if (seen.has(id)) { probs.push('DUP ' + id); continue; }
   seen.add(id);
-  if (!BINS.includes(c.bin)) probs.push('BIN ' + id + ' = ' + c.bin);
+  const bin = REBIN[c.artist + '|' + c.album] || c.bin;   // 換箱覆寫（tools/pool-rebin.json）
+  if (!BINS.includes(bin)) probs.push('BIN ' + id + ' = ' + bin);
   if (!REGIONS.includes(c.region)) probs.push('REGION ' + id + ' = ' + c.region);
   if (!/^https:\/\//.test(String(c.thumbUrl || ''))) probs.push('THUMB ' + id + ' = ' + c.thumbUrl);
   if (!/^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(String(c.previewUrl || ''))) probs.push('PREVIEW ' + id + ' = ' + c.previewUrl);
-  rows.push([c.artist, c.album, c.bin, c.region, c.thumbUrl, c.previewUrl]);
+  rows.push([c.artist, c.album, bin, c.region, c.thumbUrl, c.previewUrl]);
 }
 rows.sort((a, b) => { const x = catalogId(a[0], a[1]), y = catalogId(b[0], b[1]); return x < y ? -1 : x > y ? 1 : 0; });
 if (probs.length) { console.error('PROBLEMS (' + probs.length + '):\n  ' + probs.slice(0, 40).join('\n  ')); console.error('pool-list.json NOT written.'); process.exit(1); }

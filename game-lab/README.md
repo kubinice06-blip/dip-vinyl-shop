@@ -180,6 +180,8 @@ H5-1 只動聲望：**你 10 → 9** 壓通關率（約 −7 點），客人聲�
 | 門口牆最靠門那格 | FEATURE 店長推薦精選（金名牌；史詩／傳奇） |
 | 門口牆其餘 | PICKS 店長推薦（不限分類） |
 
+主站改了某張卡的主類別（seed 曲風首欄）→ 遊戲要跟著換箱：核心卡改 `deck-lists.json` 的 `bin_<key>`、精選新卡改 `tools/pool-rebin.json`＋`pool-list.json` 的 bin 欄，再跑 `bake-cards.mjs --covers-only` 與 `--pool-only`（不換箱會被 BIN-RULE／POOL-BIN-RULE 擋下）；`engine.test.mjs` 的黃金值會跟著變，要重算。
+
 每一區的卡池：`tools/deck-lists.json` 的 `bin_<key>`；店裡畫出來的封面：`shops/dip.json`（`dev/bins-v4.md` 是 v4 當時的清單，沒有 v5 店面改版）。
 封面覆寫：`tools/cover-overrides.json`（店主 11-13：封面要正常版，不要 CD 版／再版系列；烘焙三條路都優先用它）。
 
