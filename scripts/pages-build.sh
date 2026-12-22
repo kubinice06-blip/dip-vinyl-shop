@@ -35,6 +35,8 @@ tar -c \
 
 # 頻率光譜獨立網址 /tune/：拿組好的首頁複製一份（加 <base>、換標題與分享預覽），蓋掉 repo 裡的轉址頁
 node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
+# 試用版 /tune-lab/：同一招，只換引擎（dip-tune-lab.js）。它做不出來不能擋正式站部署，印出來就好
+node scripts/build-tune-lab-page.mjs "$OUT/index.html" "$OUT/tune-lab/index.html" || echo "⚠ 頻率光譜試用頁沒做出來（正式站照常部署）"
 
 # 守門一：Pages 的單檔上限。與其讓 wrangler 丟一行看不懂的錯，不如在這裡講清楚是哪個檔。
 BIG=$(find "$OUT" -type f -size +25M -printf '%p (%s bytes)\n' || true)
