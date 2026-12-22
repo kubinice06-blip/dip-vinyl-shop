@@ -71,7 +71,7 @@
     const out = a.destination, inp = a.createGain(), lp = a.createBiquadFilter(), g = a.createGain(), pan = a.createStereoPanner ? a.createStereoPanner() : null; lp.type = 'lowpass'; lp.frequency.value = 20000; lp.Q.value = .5;
     inp.connect(lp).connect(g); if (pan) g.connect(pan).connect(out); else g.connect(out); RIG_N.set(a, { out, lp, g, pan });
     Object.defineProperty(a, 'destination', { configurable: true, get: () => inp });
-    a.createBufferSource = () => { const s = NativeSrc(a), go = s.start.bind(s); s.start = (...x) => { let off = 0; if (s.buffer && s.buffer.duration > 3) { try { off = airHand(a, s); } catch (e) { console.warn('[tune-lab]', e); } } return off > 0 ? go(0, off) : go(...x); }; return s; };
+    a.createBufferSource = () => { const s = NativeSrc(a), go = s.start.bind(s); s.start = (...x) => { let h = null; if (s.buffer && s.buffer.duration > 3) { try { h = airHand(a, s); } catch (e) { console.warn('[tune-lab]', e); } } return h ? go(h[0], h[1]) : go(...x); }; return s; };
   }
   if (NativeAC) {
     const Wrapped = function (o) { const a = arguments.length ? new NativeAC(o) : new NativeAC(); try { rigAttach(a); } catch (e) { console.warn('[tune-lab] 接不上，照原聲播', e); } return a; };
@@ -179,15 +179,16 @@
   }
   // 播放器真的起播的那一刻：從路過時唱到的地方接下去，路過那條線同時淡出（播放器自己有 1.5 秒淡入，兩邊加起來音量不變）
   function airHand(a, s) {
-    const c = playing, v = c && AIR.vo.get(c.i); RIG.src = s; RIG.c = c; clearTimeout(RIG.end); if (!v || v.a !== a) return 0; const t = a.currentTime, L = v.s.buffer, pos = (t - v.t0) % L.duration, off = Math.max(0, pos + airLag(L, s.buffer)), g = v.g.gain;
+    const c = playing, v = c && AIR.vo.get(c.i); RIG.src = s; RIG.c = c; clearTimeout(RIG.end); if (!v || v.a !== a) return null; const L = v.s.buffer, lag = airLag(L, s.buffer), t = a.currentTime + .03, off = Math.max(0, (t - v.t0) % L.duration + lag), g = v.g.gain;
     AIR.vo.delete(c.i); try { const now = g.value; g.cancelScheduledValues(t); g.setValueAtTime(now, t); g.linearRampToValueAtTime(0, t + 1.5); v.s.stop(t + 1.55); } catch (_) {}
-    RIG.end = setTimeout(() => { if (RIG.src === s && liveFor(c)) cfg.player.stop({ fade: true }); }, Math.max(0, s.buffer.duration - off - 1.7) * 1000); return off;
+    RIG.end = setTimeout(() => { if (RIG.src === s && liveFor(c)) cfg.player.stop({ fade: true }); }, Math.max(0, s.buffer.duration - off - 1.7) * 1000); return [t, off];
   }
-  // 兩邊解出來的起點差多少（有的瀏覽器會去掉 AAC 開頭的空白，有的不會）：拿同一段比對，比一次就記住
+  // 兩邊解出來的起點差多少：Safari 會照檔頭去掉開頭那段空白（每首不一樣長），片段那邊去不掉。拿同一段比對，每首各量一次（幾毫秒）；對不出來就當沒差
   function airLag(x, y) {
-    if (AIR.lag !== null) return AIR.lag; const A = x.getChannelData(0), C = y.numberOfChannels, B0 = y.getChannelData(0), B1 = C > 1 ? y.getChannelData(1) : B0, r = y.sampleRate / x.sampleRate, i0 = Math.round(x.sampleRate * .9), n = 1400, st = 3, at = i => { const f = i * r, k = f | 0, u = f - k; return ((B0[k] + B1[k]) * (1 - u) + (B0[k + 1] + B1[k + 1]) * u) / 2; };
-    let ea = 0; for (let i = 0; i < n; i++) ea += A[i0 + i * st] ** 2; const M = 3000, Y = new Float32Array(n * st + 2 * M); for (let i = 0; i < Y.length; i++) Y[i] = at(i0 - M + i); let bi = 0, bv = -1; const cor = L => { let e = 0, s = 0; for (let i = 0; i < n; i++) { const b = Y[M + L + i * st]; s += A[i0 + i * st] * b; e += b * b; } return s / Math.sqrt(ea * e || 1); };
-    for (let L = -M; L < M; L += 3) { const v = cor(L); if (v > bv) { bv = v; bi = L; } } for (let L = bi - 2; L <= bi + 2; L++) if (Math.abs(L) < M) { const v = cor(L); if (v > bv) { bv = v; bi = L; } } AIR.cor = bv; if (bv > .75) AIR.lag = bi / x.sampleRate; return bv > .75 ? AIR.lag : 0;
+    const A = x.getChannelData(0), B0 = y.getChannelData(0), B1 = y.numberOfChannels > 1 ? y.getChannelData(1) : B0, r = y.sampleRate / x.sampleRate, i0 = Math.round(x.sampleRate * .9), n = 1200, st = 7, M = 4200, Y = new Float32Array(n * st + 2 * M);
+    for (let i = 0; i < Y.length; i++) { const f = (i0 - M + i) * r, k = f | 0, u = f - k; Y[i] = ((B0[k] + B1[k]) * (1 - u) + (B0[k + 1] + B1[k + 1]) * u) / 2; }
+    let ea = 0, bi = 0, bv = -1; for (let i = 0; i < n; i++) ea += A[i0 + i * st] ** 2; const cor = L => { let e = 0, s = 0; for (let i = 0; i < n; i++) { const b = Y[M + L + i * st]; s += A[i0 + i * st] * b; e += b * b; } return s / Math.sqrt(ea * e || 1); };
+    for (let L = -M; L < M; L += 3) { const v = cor(L); if (v > bv) { bv = v; bi = L; } } for (let L = bi - 2; L <= bi + 2; L++) if (Math.abs(L) < M) { const v = cor(L); if (v > bv) { bv = v; bi = L; } } AIR.cor = +bv.toFixed(3); AIR.lag = bv > .75 ? bi : 0; return AIR.lag / x.sampleRate;
   }
   // 離開畫面、關喇叭：路過的聲音跟雜訊全收掉。keep＝中間那首交給專輯頁繼續唱，音量音色回到原樣
   function airPark(keep) {
@@ -403,7 +404,7 @@
 .fly-plate .s{font-size:12px;line-height:14px;color:var(--cc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fly-plate .s i{font-style:normal;color:#8d9478}
 .fly-plate p{margin-top:3px;font-size:16px;line-height:20px;color:#e9e2c8;min-height:20px;text-wrap:balance;opacity:0}
-.fly-plate.on p{opacity:1}.fly-plate p u{visibility:hidden;text-decoration:none}.fly-plate p i{position:absolute;width:8px;height:16px;margin:2px 0 0 1px;background:#ffd166}
+.fly-plate.on p{opacity:1}.fly-plate p:empty,.tune-stage .tune-hint:empty{visibility:hidden}.fly-plate p u{visibility:hidden;text-decoration:none}.fly-plate p i{position:absolute;width:8px;height:16px;margin:2px 0 0 1px;background:#ffd166}
 @media (min-resolution:1.9dppx) and (max-resolution:2.1dppx){.fly-plate b{font-size:18px}}
 @container (max-height:262px){.fly-plate b{font-size:16px;line-height:18px}.fly-plate p{margin-top:0}}
 .fly-ed{position:absolute;z-index:3;font-family:var(--pix);font-size:24px;line-height:1;color:var(--cc);background:#060609;padding:3px;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -1324,7 +1325,7 @@ html.tune-inapp-lock body{padding-top:120px}
   function hintOff() { if (FLY.tip && passN) hintSay(''); }
   // 頭一次來：停穩、有聲音了，還沒動過才講這一句；飛過一次就不再出現
   let hintKnown = false; try { hintKnown = global.localStorage.getItem('dipTuneLabFlew') === '1'; } catch (_) {}
-  function hintFirst() { if (hintKnown || FLY.tip || FLY.path.length > 1 || !FLY.at || FLY.over || !state.visible) return; hintSay('點旁邊的封面　或轉輪子', 9000); }
+  function hintFirst() { if (hintKnown || FLY.tip || FLY.path.length > 1 || !FLY.at || FLY.over || !state.visible || document.activeElement === el.search) return; hintSay('點旁邊的封面　或轉輪子', 9000); }
   function hintDone() { if (hintKnown) return; hintKnown = true; try { global.localStorage.setItem('dipTuneLabFlew', '1'); } catch (_) {} }
 
   // ── 剛剛聽過的三張：點了就飛回去 ──
@@ -1353,16 +1354,16 @@ html.tune-inapp-lock body{padding-top:120px}
   }
   // 停穩了：最近的八張圍過來，排在封面兩側（照原本的方向：右邊的還在右邊），不躲在字後面、也不貼在眼前；一動就散回原位
   function flyHome(L) {
-    const p = state.p, U = VW.U, q = FLY.q, half = U * 2.4 + 3, A = L.filter(o => CARDS[o.i] !== FLY.at).slice(0, VW.W / U > 21 ? 12 : 8).map((o, j) => {
-      const c = CARDS[o.i], z = clamp((c.pz - p.z) / q, -1, 4), s = FOC / (FOC + z), r = U * 1.25 * s * (1.06 - j * .025); return { i: o.i, z, r, x: (c.px - p.x) / q * U * s, y: (c.py - p.y) / q * U * s, k: ((c.h >>> 3) % 97) / 97 - .5 }; });
-    const top = 38 - VW.cy, bot = half, side = VW.W / 2;
+    const p = state.p, U = VW.U, q = FLY.q, half = U * 2.4 + 3, wx = clamp(VW.W / U / 15.6, 1, 1.7), A = L.filter(o => CARDS[o.i] !== FLY.at).slice(0, VW.W / U > 21 ? 12 : 8).map((o, j) => {
+      const c = CARDS[o.i], z = clamp((c.pz - p.z) / q, -1, 4), s = FOC / (FOC + z), r = U * 1.25 * s * (1.06 - j * .025); return { i: o.i, z, r, x: (c.px - p.x) / q * U * s * wx, y: (c.py - p.y) / q * U * s, k: ((c.h >>> 3) % 97) / 97 - .5 }; });
+    const top = 38 - VW.cy, side = VW.W / 2, low = VW.H - VW.cy - 8, txt = Math.min(192, side), botOf = a => Math.abs(a.x) - a.r > txt ? low : half;   // 字的兩旁還有空位（寬畫面）就放到字旁邊
     { const mid = A.filter(a => Math.abs(a.x) <= U * 1.3), cnt = s => A.filter(a => a.x * s > U * 1.3).length; let l = cnt(-1), r = cnt(1); for (const a of mid) { const s = l < r || (l === r && a.x < 0) ? -1 : 1; if (s < 0) l++; else r++; a.x = s * Math.max(Math.abs(a.x), U * .8); }   // 正上方、正下方的，往人少的那邊讓
       for (const s of [-1, 1]) { const S = A.filter(a => a.x * s > 0).sort((a, b) => Math.abs(a.x) - Math.abs(b.x)); while (S.length > (A.length > 8 ? 7 : 5)) { const a = S.shift(); a.x = -a.x; } } }
     for (let t = 0; t < 70; t++) {
       for (const a of A) {
         const gx = half + a.r * .8 - Math.abs(a.x), above = -a.y - (half + a.r * .7), room = a.y < 0 && -half - a.r * 1.7 > top;   // 上面放得下才往上讓，放不下就往兩側
         if (gx > 0 && above < 0) { if (room && -above < gx) a.y += above * .5; else a.x += (a.x < 0 || (a.x === 0 && a.k < 0) ? -1 : 1) * gx * .5; }
-        if (a.y > bot - a.r) a.y += (bot - a.r - a.y) * .4; if (a.y < top + a.r) a.y += (top + a.r - a.y) * .4; const e = side - a.r * .72; if (Math.abs(a.x) > e) a.x += (Math.sign(a.x) * e - a.x) * .5;
+        { const bot = botOf(a); if (a.y > bot - a.r) a.y += (bot - a.r - a.y) * .4; } if (a.y < top + a.r) a.y += (top + a.r - a.y) * .4; const e = side - a.r * .72; if (Math.abs(a.x) > e) a.x += (Math.sign(a.x) * e - a.x) * .5;
       }
       for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { const a = A[i], b = A[j]; let dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy) || .01, m = (a.r + b.r) * .92; if (d < m) { if (d < 1) { dx = a.k; dy = b.k; } const f = (m - d) / d * .22; a.x -= dx * f; a.y -= dy * f; b.x += dx * f; b.y += dy * f; } }
     }
