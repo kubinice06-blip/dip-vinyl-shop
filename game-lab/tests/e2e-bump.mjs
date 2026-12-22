@@ -348,7 +348,7 @@ async function toIntroT2(page) {
 }
 const lessonSteps = page => page.evaluate(() => window.DipLabTut._core.stepsFor(window.DipLabContent, window.__lab.run.ace).map(s => ({ id: s.id, kind: s.kind, point: s.point, bump: s.bump || null })));
 const shownSay = (page, id, ms = 20000) => page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && t.mode === 'say'; }, id, { timeout: ms });
-const BUMPS = 'k3 c3 h3 b3';      // 教學六手帶牌撞牌的步驟（h4 不演：A1b 1）
+const BUMPS = process.env.LAB_V9 === '1' ? 'k3 c3 h3 b3 x6' : 'k3 c3 h3 b3';      // 教學六手帶牌撞牌的步驟（h4 不演：A1b 1）；x6＝v10 王牌那一手的結算（舊規則沒有這一步）
 
 // ---- A：看完整段（still＝C：減少動態）
 async function fullRun(browser, w, h, still) {

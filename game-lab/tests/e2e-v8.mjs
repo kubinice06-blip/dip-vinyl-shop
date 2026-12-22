@@ -642,12 +642,18 @@ async function v0Shots(browser, w, h, base, o = {}) {
     // 封面圖是真的網路載入（不吃假時鐘）：機器忙的時候 HEAD 那頁可能還有一張沒畫上去（390×664 實測一塊 14×12 的差三次都一樣）→ 先等網路靜下來、兩頁一樣再推 300 ms 讓舞台重畫
     const settle = async () => { await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {}); await clockRun(page, 300); };
     await settle();
+    // 改版前那一份先換成現在的字（店主 2026-12-22：包包改叫背包、王牌也算一張＝9 張；那顆鈕的字外面多包一層 span）：這兩個字以外照舊逐像素比
+    const words = async () => { if (!o.v8off && !o.v8on) await C(page, () => {
+      const b = document.querySelector('.lb-bagline .bag'); if (b) b.innerHTML = '<span>' + b.innerHTML.replace('包包', '背包').replace(/\d+/, n => +n + 1) + '</span>';
+      const d = document.querySelector('.ec-drawer'); if (!d) return; const w = document.createTreeWalker(d, 4); let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/包包 (\d+) 張/, (_, k) => '背包 ' + (+k + 1) + ' 張'); }); };
+    await words();
     const night = await snap3(), mN = await C(page, ACTOR_RECTS);
     const dom1 = await C(page, () => ({ v8: document.querySelectorAll('.v8ask, .v8askw, .v8pop, .cw-askmk, .ds-say.v8s, .v8t').length, blind: window.__lab.stage.blindState ? window.__lab.stage.blindState() : null }));
     await C(page, () => { window.DipLabEcon.openBin('new'); });
     await clockRun(page, 3000);
     await settle();
     // 抽屜那一張只比抽屜本身（上面的舞台在來客畫面那一張比過了；抽屜開著時選中那一箱的虛線框一明一暗，相位跟著開抽屜那一格走）
+    await words();
     const drawer = await snap3(), mD = await C(page, () => { const d = document.querySelector('.ec-drawer'); return d ? [[0, 0, innerWidth, Math.floor(d.getBoundingClientRect().top) - 1]] : []; });
     const dom2 = await C(page, () => ({ v8: document.querySelectorAll('.ec-pk, .ec-thpk, .ec-unw, .ec-ask, .v8t').length, first: window.DipLabEcon.debug().ids[0] || null }));
     return { night, drawer, mN, mD, dom1, dom2, late, errs: errs(page) };
