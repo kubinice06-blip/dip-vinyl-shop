@@ -427,6 +427,8 @@
 
   // 登入成功回 true。currentUser 在這裡就先接上，叫的人才能馬上往下做（onAuthStateChanged 可能慢一拍）
   async function signInWithGoogle() {
+    // 剛開頁就按：其實已經登入的人，等 Firebase 回報一下就好，不要又跳一次登入視窗
+    if (!authReady && await Promise.race([authReadyP.then(() => currentUser), new Promise(r => setTimeout(r, 800))])) return true;
     try {
       currentUser = (await signInWithPopup(auth, googleProvider))?.user || auth.currentUser || currentUser;
       showShareToast && showShareToast('登入成功 ✓');

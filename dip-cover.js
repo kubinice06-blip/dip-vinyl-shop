@@ -14,6 +14,9 @@
   else root.DipCover = api;
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
+  // 店裡架上的唱片，封面在 Cover Art Archive 的那幾十張（要轉兩次網址、1–5 秒，有時直接斷線）存了一份在自己站上。
+  // 名單由 scripts/build-shop-covers.py 改寫，不要手改；載不到時頁面會自己退回原圖
+  const OWN = new Set('03724074-b916 0883ead0-94b8 12dbaae5-338f 196bea43-c45b 2b968123-ec4b 2df099c3-da67 2f4baf1c-daff 302306d4-9ea6 34a0e1f1-b1cf 35eadca6-8a30 365dd27d-6d05 3b659363-d69d 42a3dd17-c896 4fc75f29-4099 564ca909-a18f 5ad91c4b-635d 5bff57b4-2afb 62810843-fe3f 6a9906e1-1ab2 71d47e70-77bd 890ffb8b-1bee 8c7fa870-ff63 91493a17-9320 928be0b1-6a86 9290e1ce-e823 93100622-a970 990c6869-9722 9e91e6a6-cbf4 a4ec9a06-d953 b1fff2ac-34eb b2cbb7f0-23be ca5c25c8-b738 cc25177a-d9d9 dc17a42e-c723 ea8ca1bb-5a93 ef1afe99-b3d7'.split(' '));
   const pick = (sizes, px) => sizes.find(s => s >= px * 0.9) || sizes[sizes.length - 1];     // 差一成以內看不出來，不必為此抓大一檔
 
   function thumb(url, px) {
@@ -21,8 +24,11 @@
     if (!u || !px) return u;
     let m;
     // Cover Art Archive：/front、/front-500、/<圖號>.jpg、/<圖號>-500.jpg → 250／500／1200
-    if ((m = u.match(/^(https?:\/\/(?:www\.)?coverartarchive\.org\/release(?:-group)?\/[\da-f-]{36}\/)(front|\d+)(?:-(?:250|500|1200))?(\.\w+)?$/i)))
+    if ((m = u.match(/^(https?:\/\/(?:www\.)?coverartarchive\.org\/release(?:-group)?\/[\da-f-]{36}\/)(front|\d+)(?:-(?:250|500|1200))?(\.\w+)?$/i))) {
+      const id = m[1].slice(-37, -24).toLowerCase();
+      if (OWN.has(id) && /^front$/i.test(m[2])) return `/data/shop/covers/${id}-${pick([400, 1000], px)}.webp`;
       return `${m[1]}${m[2]}-${pick([250, 500, 1200], px)}${m[2].toLowerCase() === 'front' ? '' : (m[3] || '.jpg')}`;
+    }
     // 上面那個轉址後的實體檔
     if (/\.archive\.org\/.+_thumb\d+\.jpg$/i.test(u)) return u.replace(/_thumb\d+\.jpg$/i, `_thumb${pick([250, 500, 1200], px)}.jpg`);
     // Apple：尺寸寫在檔名，要多大給多大
