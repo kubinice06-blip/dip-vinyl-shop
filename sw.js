@@ -18,6 +18,9 @@ const NETWORK_FIRST = /\.(js|css|json)(\?|$)/i;
 const PRECACHE = [
   new Request('/', { cache: 'force-cache' }),
   '/manifest.json',
+  '/site.css',
+  '/dip-nav.css',
+  '/fonts/space-mono.css',
   '/logo-tc.png?v=4',
   '/questions.json',
   '/reels.json',
@@ -89,7 +92,8 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || Response.error()))
+        // 版本號（?v=）對不上也先用手上那份：離線時有樣式的舊版，比沒樣式好
+        .catch(() => caches.match(req).then((hit) => hit || caches.match(req, { ignoreSearch: true })).then((hit) => hit || Response.error()))
     );
     return;
   }

@@ -251,15 +251,19 @@
     bound = true;
   }
 
+  let run = 0;                          // 從店內版換到全站版時前一次可能還沒載完，晚到的那份不能蓋掉現在這份
   async function start() {
+    const mine = ++run;
     path = [];
     render(`<div class="quiz-loading"><div class="spinner"></div><div class="quiz-loading-text">載入中…</div></div>`);
     try {
       const [, p] = await Promise.all([loadData(), cfg.loadCardPool()]);
+      if (mine !== run) return;
       pool = p;
       bind();
       renderStep();
     } catch (e) {
+      if (mine !== run) return;
       (cfg.onError || (() => {}))(e);
       render(`<div class="quiz-error" style="padding:40px 20px;">⚠ ${esc(e.message || '載入失敗')}</div>`);
     }

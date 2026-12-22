@@ -25,8 +25,15 @@
   const stripFormat = name => String(name || '').replace(FORMAT_RE, '').trim() || String(name || '');
   const formatOf = name => { const m = String(name || '').match(FORMAT_RE); return m ? m[1].replace(/\s+/g, '').toUpperCase() : ''; };
 
-  // 線上商品 id → 門市清單 id。規則對不上、但售價與品相都相同，確定是同一張（2026-12-23 逐張核對）
+  // 線上商品 id → 門市清單 id：兩邊名字寫法不同、確定是同一張的（2026-12-23 逐張核對）。
+  // 規則 2 本來就對得到前六張，釘在這裡是因為它看價格：哪天只改了一邊的價錢，同一張會變成兩張
   const SAME = {
+    ngkqG6vYASkEfGqgIQ9h: '3ee0ad0255ff811384acfaa789257db2',   // Miles Davis Quintet／Miles Davis《Round About Midnight》
+    KMOm3CLCab6qbtVcdLpH: '3ee0ad0255ff81149ff3d195232423af',   // 三人掛名／Roy Haynes《We Three》
+    CQzulIr4svqSmIpAxOPM: '3ee0ad0255ff8130b3aacbe9b193b612',   // The Oscar Peterson Trio／Oscar Peterson《Night Train》
+    DkjTkEfAnCXUYk0wJsRO: '3ee0ad0255ff81668a74d3448af000fe',   // 浜田金吾／濱田金吾《Mugshot》
+    j1uvm3VehdmiSB68hrJ5: '3ee0ad0255ff8175b3c8f5f06e26186c',   // The New George Otsuka Trio／ジョージ大塚トリオ《You Are My Sunshine》
+    IGSqKaDKWFcvihGAqKap: '3ee0ad0255ff81d5ac89e7189702697c',   // Steve Kuhn Trio／Steve Kuhn《Watch What Happens!》
     KlffXe0CaYnnTcVdr1yV: '3ee0ad0255ff818f924dd849be3239b1',   // 線上「Cross」＝門市《Crossings》
     c3RbFDElZUE55XJdXMXE: '3ee0ad0255ff8150aae7d1fff94122fd',   // 三上寛 1972 零狐徒現場，兩邊片名寫法不同
   };
@@ -72,7 +79,7 @@
   }
 
   /* online：Firestore items（已過濾在售）；inventory：門市 items[]
-   * extra：{ seed, descs, descEdits, pending } 都可省略。
+   * extra：{ seed, descs, descEdits, pending, gone } 都可省略。gone＝清單日期之後才下架的線上商品。
    * seed 給卡池列或 data/shop/cards.json 的 rows（同樣的前九欄，另帶封面與開場一句） */
   function merge(online, inventory, extra) {
     const x = extra || {};
@@ -83,7 +90,7 @@
     const pending = x.pending || {};
 
     const recs = [];
-    const byKey = new Map(), byAlbum = new Map(), byId = new Map();
+    const byAlbum = new Map(), byId = new Map();
     for (const it of (inventory || [])) {
       if (it.status !== 'in_stock' && it.status !== 'pending_card') continue;
       const def = descById.get(it.id) || (it.cardKey ? descByKey.get(it.cardKey) : null);
@@ -106,7 +113,6 @@
         added: dateOf(it.firstSeen),
       };
       recs.push(rec);
-      byKey.set(key, rec);
       byId.set(it.id, rec);
       for (const name of [album, it.listedTitle]) {
         const n = norm(stripFormat(name)); if (!n) continue;
@@ -115,13 +121,20 @@
       }
     }
 
+    // 門市清單裡還沒配走的那一筆；同名有兩張時先挑價錢一樣的
+    const free = r => !!r && !r.online && !r.gone;
+    const partner = (p) => {
+      const name = stripFormat(p.name), price = priceOf(p), key = keyOf(p.artist, name);
+      if (free(byId.get(SAME[p.id]))) return byId.get(SAME[p.id]);
+      const same = recs.filter(r => r.key === key && free(r));
+      return same.find(r => r.price === price) || same[0] || (byAlbum.get(norm(name)) || []).find(r => free(r) && price && r.price === price) || null;
+    };
+
     for (const p of (online || [])) {
       const name = stripFormat(p.name);
       const price = priceOf(p);
       const key = keyOf(p.artist, name);
-      let rec = byId.get(SAME[p.id]) || byKey.get(key);
-      if (!rec) rec = (byAlbum.get(norm(name)) || []).find(r => !r.online && price && r.price === price) || null;
-      if (rec && rec.online) rec = null;      // 同一鍵上了兩筆（兩張不同品相）→ 各自一張
+      let rec = partner(p);                   // 對不到（或同名那筆已經配走）→ 自己一張
       if (!rec) {
         const row = seedBy.get(key) || null;
         const axes = row ? [row[2], row[3], row[4]].map(Number) : null;
@@ -147,7 +160,9 @@
       if (!rec.text && p.description) { rec.text = String(p.description).trim(); rec.textFrom = 'item'; }
       rec.itemText = String(p.description || '').trim();
     }
-    return recs;
+    // 已經下架、書店清單還是下架之前的那一份：對到的那張先拿下來，不讓人白跑一趟
+    for (const p of (x.gone || [])) { const rec = partner(p); if (rec) rec.gone = true; }
+    return recs.filter(r => !r.gone);
   }
 
   // 曲風 → 張數，多的排前面
@@ -184,7 +199,7 @@
   // 「這張店裡有沒有」：用正式卡名查，給結果頁、搜尋、唱片櫃標示用
   function indexByKey(recs) {
     const m = new Map();
-    for (const r of recs) { if (!m.has(r.key)) m.set(r.key, r); }
+    for (const r of recs) { const had = m.get(r.key); if (!had || (r.online && !had.online)) m.set(r.key, r); }     // 同名兩張：可線上訂的優先
     return m;
   }
 

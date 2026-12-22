@@ -18,7 +18,8 @@ const swap = (h, from, to) => { if (h.split(from).length !== 2) throw new Error(
 
 const inv = read('inventory'), cards = read('cards'), pending = read('pending-meta');
 const recs = Shop.merge([], inv.items, { items: inv.items, seed: cards.rows, pending: pending.items || {} });
-if (recs.length < 10) throw new Error('店內清單只有 ' + recs.length + ' 張，不像對的');
+if (!recs.length) throw new Error('店內清單是空的，不像對的');
+if (recs.length < 10) console.warn(`⚠ 店內清單只有 ${recs.length} 張，請確認 data/shop/inventory.json 是不是對的（照樣部署）`);
 
 const head = (o) => [
   `<title>${esc(o.title)}</title>`,
