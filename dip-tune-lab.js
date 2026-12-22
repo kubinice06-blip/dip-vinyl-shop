@@ -77,7 +77,7 @@
     const Wrapped = function (o) { const a = arguments.length ? new NativeAC(o) : new NativeAC(); try { rigAttach(a); } catch (e) { console.warn('[tune-lab] 接不上，照原聲播', e); } return a; };
     Wrapped.prototype = NativeAC.prototype; if (global.AudioContext) global.AudioContext = Wrapped; if (global.webkitAudioContext) global.webkitAudioContext = Wrapped;
   }
-  const AIR = { a: null, n: null, vo: new Map(), clips: [], load: new Map(), t: 0, pt: 0, tok: 0, lag: null, noise: null, dead: 0, sec: 4, said: null, raw: [] };   // said：整首唱過的那張，不再放它的前幾秒（飛遠了才算數重來）
+  const AIR = { a: null, n: null, vo: new Map(), clips: [], load: new Map(), t: 0, pt: 0, tok: 0, lag: null, noise: null, dead: 0, sec: 4, said: null, raw: [], rgBad: 0 };   // said：整首唱過的那張，不再放它的前幾秒（飛遠了才算數重來）
   const wait = ms => new Promise(r => setTimeout(r, ms)), to = (k, v, t, c) => { try { k.setTargetAtTime(v, t, c); } catch (_) {} };
   function pinkBuffer(a) {
     const buf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = buf.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0;
@@ -111,7 +111,7 @@
     let o = 0, mv = null; for (; o + 8 <= b.length;) { const s = u32(b, o), k = kind(b, o); if (k === 'moov') { if (o + s > b.length) return null; mv = [o, o + s]; break; } if (k === 'mdat' || s < 8) return false; o += s; } if (!mv) return null;
     const get = k => box(b, mv[0] + 8, mv[1], ['trak', 'mdia', 'minf', 'stbl', k]), sd = get('stsd'), sz = get('stsz'), sc = get('stsc'), co = get('stco'); if (!sd || !sz || !sc || !co || u32(b, sz[0] + 12)) return false;
     let e = -1; for (let i = sd[0]; i < sd[1] - 8; i++) if (b[i] === 0x65 && b[i + 1] === 0x73 && b[i + 2] === 0x64 && b[i + 3] === 0x73) { e = i + 8; break; } if (e < 0) return false;
-    let asc = -1; for (let i = e; i < Math.min(e + 60, sd[1] - 3); i++) if (b[i] === 5) { let j = i + 1; while (b[j] & 0x80) j++; if (b[j] >= 2 && b[j] <= 16) { asc = j + 1; break; } } if (asc < 0) return false;
+    let asc = -1; for (let i = e; i < Math.min(e + 60, sd[1] - 3); i++) if (b[i] === 5) { let j = i + 1; while (b[j] & 0x80) j++; if (b[j] >= 2 && b[j] <= 16 && b[j + 1] >> 3 === 2) { asc = j + 1; break; } } if (asc < 0) return false;
     const aot = b[asc] >> 3, fi = (b[asc] & 7) << 1 | b[asc + 1] >> 7, ch = b[asc + 1] >> 3 & 15; if (aot !== 2 || fi > 12 || !ch) return false;
     const n = u32(b, sz[0] + 16), chunks = u32(b, co[0] + 12), runs = u32(b, sc[0] + 12), S = []; let i = 0;
     for (let r = 0; r < runs && i < n; r++) { const first = u32(b, sc[0] + 16 + r * 12), per = u32(b, sc[0] + 20 + r * 12), last = r + 1 < runs ? u32(b, sc[0] + 28 + r * 12) : chunks + 1; for (let c = first; c < last && i < n; c++) { let at = u32(b, co[0] + 16 + (c - 1) * 4); for (let k = 0; k < per && i < n; k++, i++) { const s = u32(b, sz[0] + 20 + i * 4); S.push(at, s); at += s; } } }
@@ -122,14 +122,19 @@
     for (let i = 0; i < count; i++) { const at = h.S[i * 2], s = h.S[i * 2 + 1], n = s + 7; o[p] = 255; o[p + 1] = 241; o[p + 2] = 1 << 6 | h.fi << 2 | h.ch >> 2; o[p + 3] = (h.ch & 3) << 6 | n >> 11; o[p + 4] = n >> 3 & 255; o[p + 5] = (n & 7) << 5 | 31; o[p + 6] = 252; o.set(b.subarray(at, at + s), p + 7); p += n; } return o.buffer;
   }
   async function airFetch(url, sec, sig, whole) {
-    const part = !whole && !AIR.noAdts && !AIR.noRange && /^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(url); let r;   // 只要前面 208 KB（95% 的歌裝得下檔頭＋4 秒）；光是提早收線不夠，已經在路上的照算流量
-    try { r = await fetch(url, { mode: 'cors', signal: sig, headers: part ? { Range: 'bytes=0-212991' } : {} }); } catch (e) { if (!part || e?.name === 'AbortError') throw e; AIR.noRange = true; r = await fetch(url, { mode: 'cors', signal: sig }); }
-    if (!r.ok) throw new Error('HTTP ' + r.status); const rd = !AIR.noAdts && r.body?.getReader?.(); if (!rd) return r.arrayBuffer();
+    const part = !whole && !AIR.noAdts && !AIR.noRange && /^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(url); let r, rgOk = part;   // 只要前面 208 KB（95% 的歌裝得下檔頭＋4 秒）；光是提早收線不夠，已經在路上的照算流量
+    try { r = await fetch(url, { mode: 'cors', signal: sig, headers: part ? { Range: 'bytes=0-212991' } : {} }); } catch (e) { if (!part || e?.name === 'AbortError') throw e; r = await fetch(url, { mode: 'cors', signal: sig }); if (r.ok && ++AIR.rgBad > 2) AIR.noRange = true; rgOk = false; }
+    if (!r.ok) throw new Error('HTTP ' + r.status); if (rgOk) AIR.rgBad = 0; const rd = !AIR.noAdts && r.body?.getReader?.(); if (!rd) return r.arrayBuffer();
     let b = new Uint8Array(280 * 1024), n = 0, h = null, want = Infinity, count = 0;
     for (;;) { const { done, value } = await rd.read(); if (value) { if (n + value.length > b.length) { const x = new Uint8Array(Math.max(b.length * 2, n + value.length)); x.set(b.subarray(0, n)); b = x; } b.set(value, n); n += value.length; }
-      if (h === null) { h = mp4Head(b.subarray(0, n)); if (h) { count = Math.min(h.S.length / 2, Math.ceil(sec * h.rate / 1024)); want = h.S[count * 2 - 2] + h.S[count * 2 - 1]; } }
-      if (h && (n >= want || (done && part))) { while (count > 1 && h.S[count * 2 - 2] + h.S[count * 2 - 1] > n) count--; rd.cancel().catch(() => {}); return toAdts(b, h, count); }   // 只要到一段、又短了一點：有多少用多少
+      if (h === null) { h = mp4Head(b.subarray(0, n)); if (h) { count = Math.min(h.S.length / 2, Math.ceil(sec * h.rate / 1024)); want = h.S[count * 2 - 2] + h.S[count * 2 - 1]; if (part && r.status === 206 && h.S[78] > 200000) { rd.cancel().catch(() => {}); return airFar(url, h, count, sig); } } }
+      if (h && (n >= want || (done && part))) { while (count > 1 && h.S[count * 2 - 2] + h.S[count * 2 - 1] > n) count--; rd.cancel().catch(() => {}); if (part && count < 40) return airFetch(url, sec, sig, true); return toAdts(b, h, count); }   // 只要到一段、又短了一點：有多少用多少
       if (done) { if (part && r.status === 206) return airFetch(url, sec, sig, true); return b.slice(0, n).buffer; } }
+  }
+  // 有的檔案（約 1%）前面塞了幾百 KB 空白，音樂在後面：檔頭寫了在哪，只要那 4 秒
+  async function airFar(url, h, count, sig) {
+    const S = h.S, a = S[0], z = S[count * 2 - 2] + S[count * 2 - 1], r = await fetch(url, { mode: 'cors', signal: sig, headers: { Range: `bytes=${a}-${z - 1}` } }); if (r.status !== 206) { r.body?.cancel?.().catch(() => {}); return airFetch(url, AIR.sec, sig, true); }
+    const b = new Uint8Array(await r.arrayBuffer()); for (let i = 0; i < count; i++) S[i * 2] -= a; return toAdts(b, h, count);
   }
   let decCtx = null;
   function airDecode(buf) {
@@ -145,8 +150,8 @@
   }
   // 該先抓誰：停著（或要飛去）的那張還沒有就只抓它；停著時抓最近的六張；飛的時候只抓「半秒後會在旁邊」的三張；俯衝時抓終點那幾張。轉太快就不抓；飛過頭不到一秒的讓它抓完，轉回來就有
   function airPlan(now) {
-    if (now - AIR.pt < 130 || !state.audioOn || !TAB.cut) return; const live = canSound(); if (!live && AIR.clips.length) return; AIR.pt = now; const p = state.p, T = FLY.trip, eco = global.navigator?.connection?.saveData, at = T ? posP(T.c) : { x: p.x + FLY.dx * .45, y: p.y + FLY.dy * .45, z: p.z + FLY.dz * .45 };
-    if (!T && FLY.sp > 95) return; const main = FLY.at && playing === FLY.at && audibleCard !== playing, slow = main && now - FLY.atT > 1400, to1 = FLY.at || T?.c, one = to1 && !to1.clip && !mute(to1) && !(to1.clipBad > 1), max = !live || main || one || (AIR.slow && FLY.at && playing !== FLY.at && AIR.said !== FLY.at) ? 1 : eco ? 2 : FLY.at ? 6 : FLY.hold || FLY.sp > 4 ? 3 : 7, L = (FLY.at && !FLY.sp ? FLY.near.slice(0, max) : flyNear(at.x, at.y, at.z, max)).map(o => CARDS[o.i]); if (FLY.f && !L.includes(FLY.f) && !T) L.unshift(FLY.f);
+    if (now - AIR.pt < 130 || !state.audioOn || !TAB.cut) return; const live = canSound(); if (!live && AIR.clips.length) return; AIR.pt = now; const p = state.p, T = FLY.trip, eco = global.navigator?.connection?.saveData, to0 = T || (FLY.goal && distP(FLY.goal.c) > 2 * FLY.q ? FLY.goal : null), at = to0 ? posP(to0.c) : { x: p.x + FLY.dx * .45, y: p.y + FLY.dy * .45, z: p.z + FLY.dz * .45 };
+    if (!to0 && FLY.sp > 95) return; const main = FLY.at && playing === FLY.at && audibleCard !== playing, slow = main && now - FLY.atT > 1400, to1 = FLY.at || to0?.c, one = to1 && !to1.clip && !mute(to1) && !(to1.clipBad > 1), max = !live || main || one || (AIR.slow && FLY.at && playing !== FLY.at && AIR.said !== FLY.at) ? 1 : eco ? 2 : FLY.at ? 6 : FLY.hold || FLY.sp > 4 ? 3 : 7, L = (FLY.at && !FLY.sp ? FLY.near.slice(0, max) : flyNear(at.x, at.y, at.z, max)).map(o => CARDS[o.i]); if (FLY.f && !L.includes(FLY.f) && !to0) L.unshift(FLY.f);
     const ids = new Set(L.map(c => c.i)); for (const [i, j] of AIR.load) if (!ids.has(i) && now - j.t > 1000 && (!main || slow)) { if (now - j.t > 1100) { AIR.slow = true; AIR.ms = now - j.t; } j.ac?.abort(); AIR.load.delete(i); }
     for (const c of L) { if (AIR.load.size >= (eco ? 1 : 3) + (one ? 1 : 0)) break; tabNeed(c); if (c.card.previewUrl && c.aud && c.card.previewUrl !== c.aud) c.aud = ''; if (c.aud && !c.clip && !AIR.load.has(c.i) && !(c.clipBad > 1)) airLoad(c); }
   }
@@ -157,18 +162,32 @@
   function airKill(v, sec) { AIR.vo.delete(v.c.i); const t = v.a.currentTime; to(v.g.gain, 0, t, sec / 4); try { v.s.stop(t + sec); } catch (_) {} }
   const nearW = d => Math.pow(clamp(1 - d / 3.9, 0, 1), 1.6), openHz = w => 420 * Math.pow(38, w), panOf = c => clamp((c.px - state.p.x) / FLY.q / 7, -.85, .85);
   function airTick(now) {
-    if (now - AIR.t < 36) return; AIR.t = now; airPlan(now); const a = airCtx(); if (!a) return; const t = a.currentTime, q = FLY.q, at = FLY.at, out = FLY.g > .22, keep = new Set(); let best = 0;
+    if (now - AIR.t < 36) return; AIR.t = now; airPlan(now); const a = airCtx(); if (!a) return; const t = a.currentTime, q = FLY.q, at = FLY.at, T = FLY.trip?.far ? FLY.trip : null, gate = FLY.over ? 0 : T ? smooth(.6, .82, T.u) : 1, keep = new Set(); let best = 0;   // 遠飛：俯衝到一半，那張的歌就開始浮出來
     // 主唱：離開它就跟著變小、變悶，遠了才真的停
-    const m = RIG_N.get(a), P = playing; if (P && m) { const d = Math.hypot(P.px - state.p.x, P.py - state.p.y, P.pz - state.p.z) / q, w = at === P || FLY.over ? 1 : nearW(d) * (out ? 0 : 1); best = w; to(m.g.gain, w, t, .05); to(m.lp.frequency, w >= .98 ? 20000 : openHz(w), t, .05); if (m.pan) to(m.pan.pan, at === P || FLY.over ? 0 : panOf(P), t, .06); if (d > 4.4 && at !== P && !FLY.over) { stopPreview(); airReset(a); } }
+    const m = RIG_N.get(a), P = playing; if (P && m) { const d = Math.hypot(P.px - state.p.x, P.py - state.p.y, P.pz - state.p.z) / q, w = at === P || FLY.over ? 1 : nearW(d) * (T && T.c !== P ? (T.duck = Math.min(T.duck ?? 1, 1 - smooth(.1, .7, FLY.g))) : 1); best = w; to(m.g.gain, w * (at !== P && now - TUNE.t < 170 && TUNE.lv > .5 ? .25 : 1), t, .05); to(m.lp.frequency, w >= .98 ? 20000 : openHz(w), t, .05); if (m.pan) to(m.pan.pan, at === P || FLY.over ? 0 : panOf(P), t, .06); if (d > 4.4 && at !== P && !FLY.over) { stopPreview(); airReset(a); } }
     if (AIR.said && at !== AIR.said && distP(AIR.said) / q > 4.4) AIR.said = null;
-    const top = FLY.near[0] ? nearW(FLY.near[0].d / q) : 0; if (!FLY.over && !out) for (const o of FLY.near.slice(0, 6)) { const c = CARDS[o.i], d = o.d / q; if (c === P && RIG.c === c) continue; const w = at ? (at === c ? 1 : 0) : nearW(d); if (w < .015) continue; const v = AIR.vo.get(c.i) || (c.clip && AIR.said !== c ? airVoice(c) : null); if (!v) continue; keep.add(c.i); best = Math.max(best, w); to(v.g.gain, .52 * w * (o === FLY.near[0] ? 1 : 1 - .7 * top), t, at ? .12 : .05); to(v.lp.frequency, at === c ? 19000 : openHz(w), t, .06); if (v.pan) to(v.pan.pan, at === c ? 0 : panOf(c), t, .06); }
+    const top = FLY.near[0] ? nearW(FLY.near[0].d / q) : 0; if (gate) for (const o of FLY.near.slice(0, 6)) { const c = CARDS[o.i], d = o.d / q; if (c === P && RIG.c === c) continue; const w = at ? (at === c ? 1 : 0) : T ? (c === T.c ? nearW(d) * gate : 0) : nearW(d); if (w < .015) continue; const v = AIR.vo.get(c.i) || (c.clip && AIR.said !== c ? airVoice(c) : null); if (!v) continue; keep.add(c.i); best = Math.max(best, w); to(v.g.gain, .52 * w * (now - TUNE.t < 170 && TUNE.lv > .5 && FLY.hold ? .4 : 1) * (o === FLY.near[0] ? 1 : 1 - .7 * top), t, at ? .12 : .05); to(v.lp.frequency, at === c ? 19000 : openHz(w), t, .06); if (v.pan) to(v.pan.pan, at === c ? 0 : panOf(c), t, .06); }
     for (const v of [...AIR.vo.values()]) if (!keep.has(v.c.i)) airKill(v, .35);
     // 雜訊：離得越遠、飛得越快越大聲；對準了就退掉。嘯聲＝快要對準時往下滑的那一聲
-    const busy = passN && !at && !FLY.over || FLY.trip, lost = at && !best && now - FLY.atT < 4000 && !AIR.dead, lv = busy ? .06 + .24 * (1 - best) + Math.min(.13, FLY.sp / 480) : lost ? .16 : 0, fd = FLY.f ? Math.hypot(FLY.f.px - state.p.x, FLY.f.py - state.p.y, FLY.f.pz - state.p.z) / q : 9; if (lv || AIR.noise) airNoise(lv > 0); to(AIR.n.ng.gain, lv, t, lv ? .06 : .22); to(AIR.n.nb.frequency, 900 + 1700 * (1 - best) + FLY.sp * 14, t, .08);
-    if (AIR.noise) { const f = AIR.noise.o.frequency; to(f, 140 + 620 * Math.min(3, fd), t, .05); to(AIR.n.wg.gain, busy && FLY.sp > .6 && !out ? .014 * Math.exp(-(((fd - 1.1) / .7) ** 2)) : 0, t, .05); }
+    const tuned = now - TUNE.t < 170 && TUNE.lv > .1, busy = !tuned && (passN && !at && !FLY.over && !OUT.snd || FLY.trip), lost = at && !best && now - FLY.atT < 4000 && !AIR.dead, lv = busy ? .06 + .24 * (1 - best) + Math.min(.13, FLY.sp / 480) : lost ? .1 : 0, fd = FLY.f ? Math.hypot(FLY.f.px - state.p.x, FLY.f.py - state.p.y, FLY.f.pz - state.p.z) / q : 9; if (lv || AIR.noise) airNoise(lv > 0); to(AIR.n.ng.gain, lv, t, lv ? .06 : .22); to(AIR.n.nb.frequency, lost ? 850 : 900 + 1700 * (1 - best) + FLY.sp * 14, t, .08);
+    if (AIR.noise) { const f = AIR.noise.o.frequency; to(f, 140 + 620 * Math.min(3, fd), t, .05); to(AIR.n.wg.gain, busy && FLY.sp > .6 ? .014 * Math.exp(-(((fd - 1.1) / .7) ** 2)) : 0, t, .05); }
+  }
+  // ── 調頻聲：整套照正式版——粉紅雜訊過帶通（轉越快越響、越亮）＋ 跟著刻度位置滑的嘯聲 ──
+  // 走音效自己的 AudioContext（也跟正式版一樣），播放器還沒準備好也聽得到。音源要轉才開，停兩秒收掉。sp＝這一格走了多少；nl、wl＝雜訊、嘯聲的比例
+  const TUNE = { a: null, n: null, t: -9e9, lv: 0, off: 0, end: 0 };
+  function tuneHiss(k, sp, nl = 1, wl = 1) {
+    if (!state.audioOn || FLY.away || AC?.state !== 'running') return; const a = AC, t = a.currentTime; sp = Math.min(6, sp);
+    if (!TUNE.n || TUNE.a !== a) { if (!AIR.pink || AIR.pink.sampleRate !== a.sampleRate) AIR.pink = pinkBuffer(a); const s = NativeSrc(a), f = a.createBiquadFilter(), g = a.createGain(), o = a.createOscillator(), w = a.createGain(); s.buffer = AIR.pink; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1200; f.Q.value = .9; o.type = 'sine'; o.frequency.value = 300 + state.p[k] * 34; g.gain.value = w.gain.value = 0; s.connect(f).connect(g).connect(a.destination); o.connect(w).connect(a.destination); s.start(); o.start(); TUNE.a = a; TUNE.n = { s, f, g, o, w }; }
+    const n = TUNE.n; TUNE.t = performance.now(); TUNE.lv = nl; to(n.g.gain, (.09 + sp * .03) * nl, t, .05); to(n.f.frequency, 600 + sp * 180 + Math.random() * 200, t, .06); to(n.o.frequency, 300 + state.p[k] * 34 + Math.random() * 40, t, .05); to(n.w.gain, (.006 + sp * .002) * wl, t, .05);
+    clearTimeout(TUNE.off); clearTimeout(TUNE.end); TUNE.off = setTimeout(tuneQuiet, 140);
+  }
+  function tuneQuiet() {
+    clearTimeout(TUNE.off); clearTimeout(TUNE.end); const n = TUNE.n, a = TUNE.a; if (!n) return; const t = a.currentTime; to(n.g.gain, 0, t, .08); to(n.w.gain, 0, t, .06);
+    TUNE.end = setTimeout(() => { if (TUNE.n !== n) return; TUNE.n = null; try { n.s.stop(); n.o.stop(); n.g.disconnect(); n.w.disconnect(); } catch (_) {} }, 2000);
   }
   const airReset = a => { const m = RIG_N.get(a); if (!m) return; const t = a.currentTime; to(m.g.gain, 1, t + .12, .01); to(m.lp.frequency, 20000, t + .12, .01); if (m.pan) to(m.pan.pan, 0, t + .12, .01); };
-  function airWhoosh(sec) { const a = airCtx(); if (!a) return; airNoise(true); const t = a.currentTime, g = a.createGain(), f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.1; const s = NativeSrc(a); s.buffer = AIR.pink; s.loop = true; s.connect(f).connect(g).connect(AIR.n.bus); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + sec * .3); g.gain.linearRampToValueAtTime(.3, t + sec * .6); g.gain.linearRampToValueAtTime(0, t + sec); f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(3200, t + sec * .45); f.frequency.exponentialRampToValueAtTime(260, t + sec); s.start(); s.stop(t + sec + .05); }
+  function airWhoosh(sec) { const a = airCtx(); if (!a) return; airNoise(true); const t = a.currentTime, g = a.createGain(), f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.1; const s = NativeSrc(a); s.buffer = AIR.pink; s.loop = true; s.connect(f).connect(g).connect(AIR.n.bus); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.26, t + sec * .3); g.gain.linearRampToValueAtTime(.16, t + sec * .6); g.gain.linearRampToValueAtTime(0, t + sec); f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(3200, t + sec * .45); f.frequency.exponentialRampToValueAtTime(260, t + sec); s.start(); s.stop(t + sec + .05); AIR.wh = { a, g, s, end: t + sec }; }
+  function airWhooshOff() { const w = AIR.wh; AIR.wh = null; if (!w || w.a.currentTime >= w.end) return; const t = w.a.currentTime, g = w.g.gain; try { const v = g.value; g.cancelScheduledValues(0); g.setValueAtTime(v, t); g.setTargetAtTime(0, t, .06); w.s.stop(t + .4); } catch (_) {} }
 
   // ── 停穩：換播放器接手 ──
   function airArrive(c) {
@@ -205,7 +224,7 @@
   // hold＝剛停穩就翻開、整首還沒接上的那張：前幾秒留著唱，專輯頁的試聽起播時從同一個位置接下去（airHand），十五秒還沒接上或被按停就收掉
   const airHush = c => { const v = c && AIR.vo.get(c.i); if (v) airKill(v, .5); };
   function airPark(keep, hold) {
-    clearTimeout(AIR.mt); clearTimeout(AIR.ht); if (hold) AIR.ht = setTimeout(() => { if (FLY.away) airHush(hold); }, 15000); AIR.tok++; for (const j of AIR.load.values()) j.ac?.abort(); AIR.load.clear(); for (const v of [...AIR.vo.values()]) if (v.c !== hold) airKill(v, .25);
+    tuneQuiet(); airWhooshOff(); clearTimeout(AIR.mt); clearTimeout(AIR.ht); if (hold) AIR.ht = setTimeout(() => { if (FLY.away) airHush(hold); }, 15000); AIR.tok++; for (const j of AIR.load.values()) j.ac?.abort(); AIR.load.clear(); for (const v of [...AIR.vo.values()]) if (v.c !== hold) airKill(v, .25);
     const a = AIR.a; if (a) { const t = a.currentTime; to(AIR.n.ng.gain, 0, t, .05); to(AIR.n.wg.gain, 0, t, .05); airNoise(false); airReset(a); } if (!keep) clearTimeout(RIG.end);
   }
   // 換到下一張時很輕的一格聲，像收音機的刻度
@@ -408,17 +427,19 @@
 .fly-n .ph{position:absolute;inset:0;padding:8%;background:#0d0f13;color:var(--cc);font-family:var(--pix);font-size:calc(var(--b) * .12);line-height:1.25;overflow:hidden;overflow-wrap:anywhere}
 .fly-n .sh{position:absolute;inset:-3px;background:#060609;opacity:.5}
 .fly-n.f::before{background:#e9e2c8}
+.fly-w{position:absolute;left:0;top:0;z-index:3;box-sizing:border-box;padding:1px;background:var(--cc);will-change:transform,opacity;pointer-events:none}.fly-w img{display:block;width:100%;height:100%;object-fit:cover}
 .fly-lay.lift .fly-n.f,.fly-lay.lift .fly-fr{visibility:hidden}
 .fly-fr{position:absolute;left:0;top:0;z-index:950;pointer-events:none;opacity:0;will-change:transform}
 .tune-stage .fly-fr canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0}
 .fly-plate{position:absolute;left:50%;z-index:4;width:min(372px,96cqw);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;text-align:center;font-family:var(--pix);opacity:0;transition:opacity .16s}
-.fly-plate.by{opacity:1}
+.fly-plate.by{opacity:1}.tune-stage.over .fly-plate{transition:none}
+.fly-plate.out p{display:none}.fly-plate.out b,.fly-plate.out .s{background:none;text-shadow:1px 0 #060609,-1px 0 #060609,0 1px #060609,0 -1px #060609,1px 1px #060609,-1px -1px #060609,1px -1px #060609,-1px 1px #060609}
 .fly-plate b,.fly-plate .s,.fly-plate .m,.fly-plate p{margin:0;max-width:100%;background:#060609;padding:1px 6px;font-weight:400}
 .fly-plate b{font-size:20px;line-height:22px;color:#fff3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fly-plate .s{font-size:12px;line-height:14px;color:var(--cc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fly-plate .s i{font-style:normal;color:#8d9478}.fly-plate .s em{font-style:normal;color:#e9e2c8}
 .fly-plate p{margin-top:3px;font-size:16px;line-height:20px;color:#e9e2c8;min-height:20px;text-wrap:balance;opacity:0}
-.fly-plate.on p{opacity:1}.fly-plate p:empty,.tune-stage .tune-hint:empty{visibility:hidden}.fly-plate p u{visibility:hidden;text-decoration:none}.fly-plate p i{position:absolute;width:8px;height:16px;margin:2px 0 0 1px;background:#ffd166}
+.fly-plate.on p{opacity:1}.fly-plate p{background:none}.fly-plate p span{background:#060609;padding:2px 0;box-shadow:6px 0 #060609,-6px 0 #060609;-webkit-box-decoration-break:clone;box-decoration-break:clone}.fly-plate p:empty,.tune-stage .tune-hint:empty{visibility:hidden}.fly-plate p u{visibility:hidden;text-decoration:none}.fly-plate p i{position:absolute;width:8px;height:16px;margin:2px 0 0 1px;background:#ffd166}
 @media (min-resolution:1.9dppx) and (max-resolution:2.1dppx){.fly-plate b{font-size:18px}}
 @container (max-height:262px){.fly-plate b{font-size:16px;line-height:18px}.fly-plate p{margin-top:0}}
 .fly-ed{position:absolute;z-index:3;font-family:var(--pix);font-size:24px;line-height:1;color:var(--cc);background:#060609;padding:3px;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -448,7 +469,7 @@ html.tune-inapp-lock body{padding-top:120px}
 <div class="tune-app" id="tuneApp">
   <div class="tune-stage" id="tuneStage"><canvas class="tune-gl" id="tuneGl"></canvas>
     <div class="fly-lay" id="flyLay"><div class="fly-fr" id="flyFr"><canvas width="40" height="40"></canvas></div></div>
-    ${[['l', '靜', AX.x], ['r', '躁', AX.x], ['u', '輕', AX.y], ['d', '重', AX.y], ['f', '暖', AX.z], ['b', '冷', AX.cold]].map(([k, t, c]) => `<i class="fly-ed" data-k="${k}" style="--cc:${c};font-style:normal">${t}</i>`).join('')}
+    ${[['l', '靜', AX.x], ['r', '躁', AX.x], ['u', '輕', AX.y], ['d', '重', AX.y], ['f', '冷', AX.cold], ['b', '暖', AX.z]].map(([k, t, c]) => `<i class="fly-ed" data-k="${k}" style="--cc:${c};font-style:normal">${t}</i>`).join('')}
     <div class="fly-plate" id="flyPlate" aria-live="polite"><b></b><span class="s"></span><p></p></div>
     <div class="fly-hist" id="flyHist"></div>
     <div class="tune-hud">
@@ -498,37 +519,47 @@ html.tune-inapp-lock body{padding-top:120px}
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
   // ── 星圖 ──────────────────────────────────────────────────────────
-  let world = null, trail = null;
+  // ── 星圖（three.js）：同一批星點、兩種排法——人在裡面時照轉輪的百分位排（跟封面同一個位置），退到外面就換回原始分數的自然分布，
+  //    也就是正式版那片星雲（方向、方框、六面格線、三片定位面、光暈、星點的大小與亮度都照正式版）──
+  let world = null, trail = null, hotAt = null;
   function buildScene() {
     const THREE = global.THREE; if (!THREE) return false; const stage = el.stage;
     renderer = new THREE.WebGLRenderer({ canvas: el.gl, antialias: true, alpha: false }); renderer.setPixelRatio(Math.min(2, global.devicePixelRatio || 1)); renderer.setClearColor(0x060609, 1);
     scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(42, 1, .01, 100);
     const NG = CARDS.length, pos = new Float32Array(NG * 3), gal = new Float32Array(NG * 3), tmp = new THREE.Color(); col = new Float32Array(NG * 3); base = new Float32Array(NG * 3);
-    for (let i = 0; i < NG; i++) { const c = CARDS[i], g = S3(c); tmp.set(CELL_COLOR[c.cell]); base.set([tmp.r, tmp.g, tmp.b], i * 3); pos.set([(c.px - 50) / 50, (50 - c.py) / 50, (50 - c.pz) / 50], i * 3); gal.set([g[0], g[1], -g[2]], i * 3); }
+    for (let i = 0; i < NG; i++) { const c = CARDS[i], g = S3(c); tmp.set(CELL_COLOR[c.cell]); base.set([tmp.r, tmp.g, tmp.b], i * 3); pos.set([(c.px - 50) / 50, (50 - c.py) / 50, (c.pz - 50) / 50], i * 3); gal.set(g, i * 3); }
     geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('gal', new THREE.BufferAttribute(gal, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    sizeAttr = new Float32Array(NG); geo.setAttribute('psize', new THREE.BufferAttribute(sizeAttr, 1)); const U = { uScale: { value: 1 }, uG: { value: 0 }, uNear: { value: .13 } };
+    sizeAttr = new Float32Array(NG); geo.setAttribute('psize', new THREE.BufferAttribute(sizeAttr, 1)); hotAt = new Float32Array(NG).fill(-99); geo.setAttribute('hot', new THREE.BufferAttribute(hotAt, 1));
+    const U = { uScale: { value: 1 }, uG: { value: 0 }, uNear: { value: .13 }, uT: { value: 0 }, uFar: { value: new THREE.Vector2(2, 3.6) }, uFold: { value: new THREE.Vector3(.72, .9, .1) }, uMe: { value: new THREE.Vector3() }, uGm: { value: new THREE.Vector3() } };
+    // 停在裡面時的背景：遠的星照自然分布，前後兩半都收進眼前（uFold）、放大放亮一點（uFar），看得出自己在星雲的哪一區
+    // hot：剛剛轉過的時間，那幾顆亮起來再慢慢暗回去
     pmat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: U,
-      vertexShader: 'attribute float psize;attribute vec3 color;attribute vec3 gal;varying vec3 vC;uniform float uScale;uniform float uG;uniform float uNear;void main(){vec4 mv=modelViewMatrix*vec4(mix(position,gal,uG),1.0);float d=max(-mv.z,0.0001);float f=smoothstep(uNear*0.3,uNear*0.8,d)*(0.35+0.65*smoothstep(uNear*9.0,uNear*1.5,d))*1.5;vC=color*mix(f,1.0,uG);gl_PointSize=clamp(psize*uScale*mix(uNear*0.36,1.0,uG)/d,1.6,90.0);gl_Position=projectionMatrix*mv;}',
-      fragmentShader: 'varying vec3 vC;uniform float uG;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);if(r>.5)discard;gl_FragColor=vec4(vC,smoothstep(.5,.15,r));}' });
+      vertexShader: `attribute float psize;attribute vec3 color;attribute vec3 gal;attribute float hot;varying vec3 vC;uniform float uScale;uniform float uG;uniform float uNear;uniform float uT;uniform vec2 uFar;uniform vec3 uFold;uniform vec3 uMe;uniform vec3 uGm;
+void main(){vec3 dg=gal-uGm;vec3 inn=mix(position,uMe+vec3(dg.xy*uFold.x,-abs(dg.z)*uFold.y-uFold.z),smoothstep(uNear*2.5,uNear*7.0,distance(position,uMe)));vec4 mv=modelViewMatrix*vec4(mix(inn,gal,uG),1.0);float d=max(-mv.z,0.0001);
+float f=smoothstep(uNear*0.3,uNear*0.8,d)*(uFar.x+(1.5-uFar.x)*smoothstep(uNear*9.0,uNear*1.5,d));float h=exp(-max(uT-hot,0.0)*1.5)*uG;vC=color*mix(f,1.0,uG)*(1.0+1.9*h)+h*h*0.16;
+gl_PointSize=clamp((psize+6.0*h)*uScale*mix(uNear*0.36,1.0,uG)/d,mix(uFar.y,1.6,uG),90.0);gl_Position=projectionMatrix*mv;}`,
+      fragmentShader: 'varying vec3 vC;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);if(r>.5)discard;gl_FragColor=vec4(vC,smoothstep(.5,.15,r));}' });
     const pts = new THREE.Points(geo, pmat); pts.frustumCulled = false; scene.add(pts);
-    // 全圖才看得到的東西：方框、格線、三軸的字、定位面
+    // 退到外面才看得到的東西：方框、格線、三軸的字、定位面
     world = new THREE.Group(); scene.add(world);
     world.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2, 2, 2)), new THREE.LineBasicMaterial({ color: 0x8a7a55, transparent: true, opacity: .22 })));
     const ax = (hex, a, b) => world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), new THREE.LineBasicMaterial({ color: new THREE.Color(hex), transparent: true, opacity: .32 })));
     ax(AX.x, [-1.18, 0, 0], [1.18, 0, 0]); ax(AX.y, [0, -1.18, 0], [0, 1.18, 0]); ax(AX.z, [0, 0, -1.18], [0, 0, 1.18]);
-    const face = (rx, rz, p) => { const g = new THREE.GridHelper(2, 10, 0x8a7a55, 0x8a7a55); g.material.transparent = true; g.material.opacity = .13; g.material.depthWrite = false; g.rotation.x = rx; g.rotation.z = rz; g.position.set(...p); world.add(g); };
-    face(0, 0, [0, -1, 0]); face(Math.PI / 2, 0, [0, 0, -1]); face(0, Math.PI / 2, [-1, 0, 0]);
+    const grid = (hex, o) => { const g = new THREE.GridHelper(2, 10, hex, hex); g.material.transparent = true; g.material.opacity = o; g.material.depthWrite = false; return g; };
+    const face = (rx, rz, p) => { const g = grid(0x8a7a55, .16); g.rotation.x = rx; g.rotation.z = rz; g.position.set(...p); world.add(g); };
+    for (const s of [-1, 1]) { face(0, 0, [0, s, 0]); face(Math.PI / 2, 0, [0, 0, s]); face(0, Math.PI / 2, [s, 0, 0]); }
     const label = (txt, color, p) => { const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), put = () => { g.clearRect(0, 0, 96, 96); g.font = "72px 'Cubic 11','PingFang TC','Microsoft JhengHei',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = color; g.fillText(txt, 48, 50); };
-      put(); const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.magFilter = THREE.NearestFilter; try { document.fonts?.load("72px 'Cubic 11'", txt).then(() => { put(); t.needsUpdate = true; }).catch(() => {}); } catch (_) {} const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false })); s.scale.set(.3, .3, 1); s.renderOrder = 10; s.position.set(...p); world.add(s); };
-    label('靜', AX.x, [-1.3, 0, 0]); label('躁', AX.x, [1.3, 0, 0]); label('輕', AX.y, [0, 1.3, 0]); label('重', AX.y, [0, -1.3, 0]); label('冷', AX.cold, [0, 0, 1.3]); label('暖', AX.z, [0, 0, -1.3]);
-    const plane = hex => { const c = new THREE.Color(hex), g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .05, side: THREE.DoubleSide, depthWrite: false })), new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2, 2)), new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: .5 }))); world.add(g); return g; };
+      put(); const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.magFilter = THREE.NearestFilter; try { document.fonts?.load("72px 'Cubic 11'", txt).then(() => { put(); t.needsUpdate = true; }).catch(() => {}); } catch (_) {} const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false })); s.scale.set(.26, .26, 1); s.renderOrder = 10; s.position.set(...p); s.userData.lab = true; world.add(s); };
+    label('靜', AX.x, [-1.3, 0, 0]); label('躁', AX.x, [1.3, 0, 0]); label('輕', AX.y, [0, .94, 0]); label('重', AX.y, [0, -.94, 0]); label('冷', AX.cold, [0, 0, -1.3]); label('暖', AX.z, [0, 0, 1.3]);   // 輕、重往內收一點：不躲在按鈕列跟盤名後面
+    const plane = hex => { const c = new THREE.Color(hex), g = new THREE.Group(), r = grid(c.getHex(), .3); r.rotation.x = Math.PI / 2; g.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .05, side: THREE.DoubleSide, depthWrite: false })), new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2, 2)), new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: .55 })), r); world.add(g); return g; };
     PX = plane(AX.x); PX.rotation.y = Math.PI / 2; PY = plane(AX.y); PY.rotation.x = Math.PI / 2; PZ = plane(AX.z);
-    // 走過的路：一張一張連起來，拉遠就看得到
+    // 走過的路：一張一張連起來，退到外面就看得到
     { const n = 300, g = new THREE.BufferGeometry(); for (const k of ['position', 'gal']) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('age', new THREE.BufferAttribute(new Float32Array(n), 1)); g.setDrawRange(0, 0);
       trail = new THREE.Line(g, new THREE.ShaderMaterial({ transparent: true, depthTest: false, uniforms: { uG: U.uG }, vertexShader: 'attribute vec3 gal;attribute float age;varying float vA;uniform float uG;void main(){vA=age;gl_Position=projectionMatrix*modelViewMatrix*vec4(mix(position,gal,uG),1.0);}', fragmentShader: 'varying float vA;uniform float uG;void main(){gl_FragColor=vec4(1.0,.82,.4,(.12+.7*vA)*(.35+.65*uG));}' })); trail.frustumCulled = false; trail.renderOrder = 5; scene.add(trail); }
-    const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 11; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(4, 0, 3, 2); g.fillRect(4, 9, 3, 2); g.fillRect(0, 4, 2, 3); g.fillRect(9, 4, 2, 3); g.fillRect(4, 4, 3, 3); const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.NearestFilter; return t; })();
-    marker = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, transparent: true, depthTest: false, color: 0xffffff })); marker.scale.set(0, 0, 1); marker.renderOrder = 11; scene.add(marker);
-    const resize = () => { const r = stage.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; U.uScale.value = r.height * renderer.getPixelRatio() / 160; };
+    // 命中的光暈（照正式版）：退到外面時亮在定位點後面
+    { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,220,150,.9)'); r.addColorStop(.4, 'rgba(255,200,120,.25)'); r.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+      marker = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false, color: 0xffffff })); marker.scale.set(0, 0, 1); marker.renderOrder = 4; scene.add(marker); }
+    const resize = () => { const r = stage.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; U.uScale.value = r.height * renderer.getPixelRatio() / 160; U.uFar.value.y = 1.8 * renderer.getPixelRatio(); };
     new ResizeObserver(resize).observe(stage); resize(); THREE_OK = true; recolor(); return true;
   }
   // 星星在星圖上的位置用「原始分數」，不用百分位（2026-11-04 店主：「我沒有要平均分配，此起彼落的比較自然，現在好像每個都等距」）。
@@ -785,7 +816,7 @@ html.tune-inapp-lock body{padding-top:120px}
     let dp0 = NaN, ds0 = NaN; const sync = () => { if (state.p[axis] === dp0 && state.spin[axis] === ds0) return; dp0 = state.p[axis]; ds0 = state.spin[axis]; hit.setAttribute('aria-valuenow', Math.round(dp0)); draw(); };
     // 輪面貼著手指走；轉到底就停住
     const turn = (dy, t) => { const [dp, px] = flyWheel(axis, dy, t); state.spin[axis] += px * K - dp * 4.2; sync(); };
-    DROP.push(() => { drag = null; }); hit.addEventListener('pointerdown', e => { if (e.button) return; if (drag && !e.isPrimary) return; const T = FLY.trip, mv = !!FLY.goal || !!(T && !T.step), st = stepTo(); flyWake(); if (!drag) FLY.hold++; drag = { id: e.pointerId, y: e.clientY, y0: e.clientY, t: performance.now(), mv, st }; try { hit.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); ensureAudio(); airGesture(); });
+    DROP.push(() => { drag = null; }); hit.addEventListener('pointerdown', e => { if (e.button) return; if (drag && !e.isPrimary) return; const T = FLY.trip, mv = !!FLY.goal || !!(T && !T.step), st = stepTo(); flyWake(); if (!drag) FLY.hold++; drag = { id: e.pointerId, y: e.clientY, y0: e.clientY, t: performance.now(), mv, st }; try { hit.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); ensureAudio(); airGesture(); wheelAhead(axis); });
     hit.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dy = e.clientY - drag.y; if (!dy) return; drag.y = e.clientY; turn(dy, e.timeStamp); });
     // 點輪子旁的字（躁、靜、重、輕、暖、冷）：往那邊飛一張。輪子還在滑時的一點只當煞車
     const end = e => { if (!drag || e.pointerId !== drag.id) return; const g = drag, tap = e.type === 'pointerup' && !g.mv && Math.abs(e.clientY - g.y0) < 6 && performance.now() - g.t < 400; drag = null; FLY.hold = Math.max(0, FLY.hold - 1); if (e.type === 'pointerup') { ensureAudio(); airGesture(); } if (tap) { const r = hit.getBoundingClientRect(); flyStep(axis, e.clientY < r.top + r.height / 2 ? 1 : -1, g.st); } else if (!FLY.hold && !FLY.trip) flyLet(e.timeStamp); }; hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
@@ -901,7 +932,7 @@ html.tune-inapp-lock body{padding-top:120px}
       if (mineOn() && previewCard) mineSeen.add(previewCard.i);
       const c = radioPick();
       if (!c) return;
-      if (mineOn()) mineSeen.add(c.i); flyTo(c, { far: false, slow: true }); }, delay);
+      if (mineOn()) mineSeen.add(c.i); flyTo(c, { far: true }); }, delay);
   }
   // 撥到 RADIO：這一下是手勢，順便授權自動試聽；目前這張還沒聽就先播它，聽過了（或沒有這張）就直接轉下一張
   function radioToggled() {
@@ -939,6 +970,9 @@ html.tune-inapp-lock body{padding-top:120px}
   }
   // 封面圖庫的原始檔有的十幾 MB：專輯頁改抓 1200 點版
   const fitCover = u => String(u || '').replace(/(coverartarchive\.org\/release(?:-group)?\/[\da-f-]{36}\/)(front|\d+)(?:\.\w+)?$/i, (m, a, b) => a + (b === 'front' ? 'front-1200' : b + '-1200.jpg'));
+  // 專輯資料（後台校正、商品封面、串流連結）在資料庫，收訊差時可能十幾秒都不回：最多等 6 秒，先用手上的封面把專輯頁打開
+  const bigPic = u => String(u || '').replace('/300x300bb.', '/600x600bb.').replace('ab67616d00001e02', 'ab67616d0000b273').replace(/_thumb250\.jpg$/, '_thumb500.jpg').replace(/\/front-250$/, '/front-500').replace(/_9\.jpg$/, '_16.jpg');
+  const hurry = (p, r) => Promise.race([p, wait(6000).then(() => { const c = CARDS.find(x => x.card.artist === r.artist && x.card.album === r.album); return { ov: null, coverUrl: c?.card.coverUrl || bigPic(c?.pic), spotifyUrl: '', bandcampUrl: '', ytUrl: '', previewUrl: '', previewUnavailable: !!c && mute(c) }; })]);
   // 平常不說話；真的沒聲音才在畫面下緣講一句
   function setNowPlaying(on, msg) { if (on) { if (FLY.tip === TAP) hintSay(''); setTimeout(hintFirst, 1400); setTimeout(() => gateOpen(), 900); } else if (msg === '點一下開聲音') hintSay(TAP); else if (msg === '這張沒有試聽') hintSay('這張沒有試聽', 3000); }
   const TAP = '點一下畫面　開聲音';
@@ -1282,17 +1316,17 @@ html.tune-inapp-lock body{padding-top:120px}
   }
 
   // ── 飛 ─────────────────────────────────────────────────────────────
-  // 位置就是正式版的三顆輪子（百分位 0–100）：能量＝左右（右邊躁）、質地＝上下（下面重）、溫度＝前後（往前暖）。
+  // 位置就是正式版的三顆輪子（百分位 0–100）：能量＝左右（右邊躁）、質地＝上下（下面重）、溫度＝前後（往前冷，跟正式版的星雲同一個方向）。
   // at＝停穩在哪一張；f＝現在離得最近、放在中間的那一張；trip＝正在飛過去；goal＝放手後要滑到的那一張
-  const FLY = { ok: null, qx: null, qy: null, qz: null, xtra: -1, near: [], R: 6.4, q: 1, zm: 1, lift: 0, g: 1, over: false, az: .6, elv: .3, f: null, at: null, ready: false, away: false, hold: 0, still: 0, goal: null, trip: null, v: { x: 0, y: 0, z: 0 }, sp: 0, dx: 0, dy: 0, dz: 0, last: 0, path: [], push: 0, wall: false, heard: new Set(), noise: 0, first: true, calm: 0, idle: 0, home: null, homeOf: null, homeR: 0 };
-  const NEAR = 26, FOC = 7, FARL = 5.1, VW = { W: 0, H: 0, cx: 0, cy: 0, U: 24, B: 118 };
+  const FLY = { ok: null, qx: null, qy: null, qz: null, xtra: -1, ft: 0, ta: 0, near: [], R: 6.4, q: 1, ox: 0, oy: 0, dt: .016, lift: 0, g: 1, over: false, az: .6, elv: .448, f: null, at: null, ready: false, away: false, hold: 0, still: 0, goal: null, trip: null, v: { x: 0, y: 0, z: 0 }, sp: 0, dx: 0, dy: 0, dz: 0, last: 0, path: [], push: 0, wall: false, heard: new Set(), noise: 0, first: true, calm: 0, idle: 0, home: null, homeOf: null, fs: 0, run: 0, rest: null, wk: 0, u: 0 };   // fs：中間那張上一格多大；run：手指停過之後又走了幾 px；rest：停的那張；wk：手指碰上來的時間；u：手指 1 px＝幾格
+  const NEAR = 26, FOC = 7, FARL = 3.925, LENS = .4, VW = { W: 0, H: 0, cx: 0, cy: 0, U: 24, B: 118 };
   // 沒有固定試聽的約五千張：星圖上還是一顆星，搜尋找得到，但飛的時候不會停在上面（停下來沒聲音就沒意思了）
   const mute = c => c.mute ?? (c.mute = !c.card.previewUrl && (!!c.card.previewUnavailable || (TAB.np ? TAB.np.has(c.h) : ['unavailable', 'disabled'].includes(global.DipPreviewStatus?.[idOf(c.card.artist, c.card.album)]))));
   function flyMask() {
     if (!FLY.ok) { FLY.ok = new Uint8Array(N); FLY.qx = new Float32Array(N); FLY.qy = new Float32Array(N); FLY.qz = new Float32Array(N); for (let i = 0; i < N; i++) { const c = CARDS[i]; FLY.qx[i] = c.px; FLY.qy[i] = c.py; FLY.qz[i] = c.pz; } }
     let n = 0; for (let i = 0; i < N; i++) { const o = passes(i) && !mute(CARDS[i]) ? 1 : 0; FLY.ok[i] = o; n += o; }
     if (!n) for (let i = 0; i < N; i++) FLY.ok[i] = passes(i) ? 1 : 0;   // 篩選剩下的全都沒試聽：還是讓人看得到
-    AT.i = -2;
+    AT.i = -2; FLY.homeOf = null;
   }
   // 離 (x,y,z) 最近的 k 張，近的在前
   const nI = new Int32Array(80), nD = new Float64Array(80);
@@ -1307,11 +1341,28 @@ html.tune-inapp-lock body{padding-top:120px}
   const posP = c => ({ x: c.px, y: c.py, z: c.pz });
   const distP = c => Math.hypot(c.px - state.p.x, c.py - state.p.y, c.pz - state.p.z);
 
+  // ── 進出星雲（2026-12-22 店主：「轉的時候飛出星雲　轉到的時候再飛進去」）──
+  // g＝離多遠：0 在裡面、1 退到外面看得到整片。轉輪子就往外退（只動一兩格、手指不到 13 px 就留在裡面，過了就整段退出去，不停在半路）；停了、或滑到快對準了，再飛進去（手指還按著輪子就多等一下，慢慢微調時才不會一進一出）。
+  // 拖畫面、點旁邊的封面＝在附近走，不出去。外面的鏡頭（距離、高度、慢慢自轉）照正式版
+  const OUT = { on: false, snd: false, again: false, go: 0, v: 0, t: -9e9, ax: 'x' };   // go：這一趟轉了多少；v：進出的速度；snd：調頻聲開著（放手後滑行也算）；ax：正在轉哪一顆；again：推一下停一下、還在找，就在外面多待一下，不要一遠一近
+  function outAim() { if (FLY.g < .02) { FLY.az = .6; FLY.elv = .448; } }
+  function outTurn(k, d) { if (!OUT.on) { OUT.on = true; OUT.go = FLY.g * 6; outAim(); } const n = performance.now(), w = n - OUT.t; if (w > 1500) OUT.again = false; else if (w > 450) OUT.again = true; OUT.go += Math.abs(d); OUT.t = n; OUT.ax = k; OUT.snd = true; }
+  function outWant() {
+    if (FLY.over) return 1; if (!OUT.on || !THREE_OK) return 0; const G = FLY.goal, run = G ? distP(G.c) > 5 * Math.max(1, FLY.q) : !FLY.at && FLY.sp > 12;
+    if (!run && performance.now() - OUT.t > (OUT.again ? 750 : FLY.hold ? 450 : 280)) { OUT.on = false; return 0; } const w = smooth(2, 4, OUT.go); return RM_FX ? +(w > .3) : w;
+  }
+  // 像彈簧一樣進出：起步、收尾都是慢的，中途反悔也不會頓一下
+  function outMove(dt) {
+    const w = outWant(); if (FLY.g === w && !OUT.v) return; if (RM_FX) { FLY.g = w; OUT.v = 0; return; }
+    const o = FLY.over ? 6 : w > FLY.g ? 8.5 : 5.4; OUT.v += (o * o * (w - FLY.g) - 2 * o * OUT.v) * dt; FLY.g += OUT.v * dt;
+    if (FLY.g <= 0 || (!w && FLY.g < .0015)) { FLY.g = 0; OUT.v = 0; } else if (FLY.g >= 1 || (Math.abs(w - FLY.g) < .001 && Math.abs(OUT.v) < .02)) { FLY.g = Math.min(1, w > .999 ? 1 : FLY.g); OUT.v = 0; }
+  }
+
   // ── 移動：手指帶著走，放手滑一段，最後一定剛好停在一張上 ──
-  function flyWake() { FLY.push = 0; FLY.wall = false; if (FLY.trip) { const T = FLY.trip; FLY.trip = null; FLY.lift = 0; traveling = false; travelDest = null; T.done(false); } FLY.goal = null; FLY.still = 0; FLY.over = false; clearTimeout(radioT); syncMap(); hintOff(); }
+  function flyWake() { FLY.push = FLY.run = 0; FLY.rest = null; FLY.wk = performance.now(); FLY.wall = OUT.snd = false; if (FLY.trip) { const T = FLY.trip; if (T.far) airWhooshOff(); FLY.trip = null; FLY.lift = 0; traveling = false; travelDest = null; T.done(false); } FLY.goal = null; FLY.still = 0; FLY.over = false; clearTimeout(radioT); syncMap(); hintOff(); }
   // 手指推了多少（單位＝百分位）
-  function flyPush(dx, dy, dz, t) {
-    const p = state.p, v = FLY.v, dt = Math.max(8, t - (FLY.pt || 0)); FLY.pt = t; FLY.goal = null; FLY.still = 0; FLY.push += Math.hypot(dx, dy, dz);
+  function flyPush(dx, dy, dz, t, u = FLY.q / VW.U) {
+    const p = state.p, v = FLY.v, dt = Math.max(8, t - (FLY.pt || 0)); if (dt > 90 && (FLY.run || t - FLY.wk > 250)) { FLY.rest = FLY.at || FLY.f; FLY.run = 0; } FLY.u = u; FLY.run += Math.hypot(dx, dy, dz) / u; FLY.pt = t; FLY.goal = null; FLY.still = 0; FLY.push += Math.hypot(dx, dy, dz);
     const D = { x: dx, y: dy, z: dz }, m = Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dz));
     for (const k of AXES) { const d = D[k], was = p[k]; p[k] = clamp(was + d, 0, 100); v[k] = (dt > 90 ? 0 : v[k] * .55) + d / dt * 450; if (p[k] !== was + d && Math.abs(d) > m * .5) { FLY.wall = true; if (p[k] === was && Math.abs(d) === m) flyWall(k, d); } }
   }
@@ -1319,20 +1370,21 @@ html.tune-inapp-lock body{padding-top:120px}
   const DROP = []; function flyDrop() { for (const f of DROP) f(); FLY.hold = 0; FLY.grab = false; }
   function flyRest() { if (!FLY.at && !FLY.trip && !FLY.goal && !FLY.hold && passN) { FLY.v.x = FLY.v.y = FLY.v.z = 0; flyLet(performance.now()); } }
   // 放手：照現在的速度會滑到哪，就停在那附近最近的一張；一路減速，收尾時自己對準。
+  // 停著看、抬手時抖了幾 px（不到 6 px）：留在那張；慢慢轉（一秒不到 30 px）就放手：停在看到的那張。
   // 滑出去了（不是停住才放手）就一定換一張，往滑的那個方向挑，不彈回剛離開的那張；已經到星圖的邊、還往外推，就沿著邊挑沒聽過的，才不會一直卡在同一張
   function flyLet(t, wheel) {   // wheel：滑鼠滾輪，停了才會走到這裡，照樣算推出去
-    const v = FLY.v, p = state.p, q = FLY.q, held = t - (FLY.pt || 0) > 80, sp = held ? 0 : Math.hypot(v.x, v.y, v.z), lim = sp > 150 ? 150 / sp : 1, to = AXES.map(k => p[k] + v[k] * (held || RM_FX ? 0 : lim / 2.3)), top = Math.max(...AXES.map(k => Math.abs(v[k]))) * .5;
+    const v = FLY.v, p = state.p, q = FLY.q, u = FLY.u || q / VW.U, jit = !wheel && !FLY.wall && FLY.rest && FLY.run < 6 ? FLY.rest : null, held = jit || t - (FLY.pt || 0) > 80, sp = held ? 0 : Math.hypot(v.x, v.y, v.z), lim = sp > 150 ? 150 / sp : 1, to = AXES.map(k => p[k] + v[k] * (held || RM_FX || (!wheel && sp < 30 * u) ? 0 : lim / 2.3)), top = Math.max(...AXES.map(k => Math.abs(v[k]))) * .5;
     const was = FLY.at || FLY.path[FLY.path.length - 1], D = was ? [to[0] - was.px, to[1] - was.py, to[2] - was.pz] : [9, 9, 9], far = Math.hypot(...D);
-    const flick = (sp > 1.2 * q || wheel) && far > .6 * q, edge = FLY.wall || (flick && AXES.some((k, i) => (to[i] < 0 || to[i] > 100) && Math.abs(v[k]) > top)), shove = FLY.wall && FLY.push > 1.6 * q; FLY.push = 0; FLY.wall = false;
+    const flick = (sp > 30 * u || wheel) && far > .6 * q, edge = FLY.wall || (flick && AXES.some((k, i) => (to[i] < 0 || to[i] > 100) && Math.abs(v[k]) > top)), shove = FLY.wall && FLY.push > 1.6 * q; FLY.push = 0; FLY.wall = false;
     if (FLY.at && !flick && !shove) { const d = distP(FLY.at); v.x = v.y = v.z = 0; if (d > .001) FLY.goal = { c: FLY.at, k: 8, d0: 1 }; if (state.radio && !playing && (AIR.said === FLY.at || AIR.dead || !state.audioOn)) radioNext(state.audioOn ? RADIO_GAP_MS : RADIO_MUTE_MS); return; }   // 播完、正要飛下一張時碰了一下又放開：電台照走
     const aim = not => flyNear(...to.map(s => clamp(s, 0, 100)), 1, not)[0], off = i => { const c = CARDS[i], x = c.px - was.px, y = c.py - was.py, z = c.pz - was.pz; return c === was || x * D[0] + y * D[1] + z * D[2] < .3 * far * Math.hypot(x, y, z); }; v.x = v.y = v.z = 0;
-    const n = (edge && aim(i => FLY.heard.has(i))) || (was && (flick || shove) && (aim(off) || aim(i => CARDS[i] === was))) || aim(); if (!n) return;
-    const c = CARDS[n.i], d = Math.max(.01, distP(c)); FLY.goal = { c, k: clamp((RM_FX ? 0 : sp * lim) / Math.max(.5, d), clamp(1.7 * Math.sqrt(FLY.q), 1.9, 4.4), 6), d0: d };   // 唱片少的時候（篩選、唱片櫃）下一張離得遠，滑快一點
+    const n = (jit && FLY.ok[jit.i] && jit) || (edge && aim(i => FLY.heard.has(i))) || (was && (flick || shove) && (aim(off) || aim(i => CARDS[i] === was))) || aim(); if (!n) return;
+    const c = CARDS[n.i], d = Math.max(.01, distP(c)); FLY.goal = { c, k: clamp((RM_FX ? 0 : sp * lim) / Math.max(.5, d), clamp(1.7 * Math.sqrt(FLY.q), 1.9, 4.4), 6), d0: d }; if (OUT.on) { tabWait(c).then(n => thumbGet(n, 24)); setTimeout(() => { if (FLY.goal?.c === c || FLY.at === c) picAhead(c); }, 220); }   // 連撥好幾下時不要每一下都抓一圈。唱片少的時候（篩選、唱片櫃）下一張離得遠，滑快一點
   }
-  // 到星圖的邊了，再推也不會動：響一格、震一下、那一邊的字亮一下（同一次推到底只提醒一次）
-  let wallT = 0; function flyWall(k, dy) { const now = performance.now(), again = now - wallT < 400; wallT = now; if (again) return; sfxTick(); vibe(20); const n = el.ed[{ x: 'lr', y: 'ud', z: 'bf' }[k][dy > 0 ? 1 : 0]]; n.classList.add('on'); clearTimeout(n.wt); n.wt = setTimeout(() => { if (!n.on) n.classList.remove('on'); }, 600); }
+  // 到星圖的邊了，再推也不會動：響一格、震一下、那一邊的字亮一下（同一次推到底只提醒一次；在外面看得到面板貼到邊，字就不用了）
+  let wallT = 0; function flyWall(k, dy) { const now = performance.now(), again = now - wallT < 400; wallT = now; if (again) return; sfxTick(); vibe(20); if (FLY.g > .3) return; const n = el.ed[{ x: 'lr', y: 'ud', z: 'fb' }[k][dy > 0 ? 1 : 0]]; n.classList.add('on'); clearTimeout(n.wt); n.wt = setTimeout(() => { if (!n.on) n.classList.remove('on'); }, 600); }
   // 輪子：手指走 1 px＝0.156 格；篩選後唱片變稀，跟著放大一點。回傳實際走了多少（到底了就走不動）
-  function flyWheel(k, dy, t) { const f = .156 * clamp(Math.sqrt(FLY.q), 1, 2.6), p0 = state.p[k], d = dy * f; flyPush(k === 'x' ? d : 0, k === 'y' ? d : 0, k === 'z' ? d : 0, t); return [state.p[k] - p0, (state.p[k] - p0) / f]; }
+  function flyWheel(k, dy, t) { const f = (.156 + .07 * smooth(.1, .7, FLY.g)) * clamp(Math.sqrt(FLY.q), 1, 2.6), p0 = state.p[k], d = dy * f; outTurn(k, d); flyPush(k === 'x' ? d : 0, k === 'y' ? d : 0, k === 'z' ? d : 0, t, f); if (state.p[k] !== p0) tuneHiss(k, Math.abs(state.p[k] - p0)); return [state.p[k] - p0, (state.p[k] - p0) / f]; }
   // 往那個方向的下一張（方向鍵、點輪子旁的字）；還沒飛到又按，就從正要去的那張接著往前
   const stepTo = () => FLY.trip?.step ? FLY.trip.c : null;
   function flyStep(k, s, from = stepTo()) { flyWake(); const p = from ? posP(from) : state.p, a = flyNear(p.x, p.y, p.z, 1, i => { const c = CARDS[i], d = { x: c.px - p.x, y: c.py - p.y, z: c.pz - p.z }; return d[k] * s < .8 || Math.abs(d[k]) < Math.hypot(d.x, d.y, d.z) * .62; })[0]; if (a || from) { flyTo(a ? CARDS[a.i] : from, { far: false }); FLY.trip.step = 1; } if (!a) { flyWall(k, s); if (!from) flyRest(); } }
@@ -1340,33 +1392,51 @@ html.tune-inapp-lock body{padding-top:120px}
     const p = state.p, o = FLY.lp || (FLY.lp = { ...p });
     if (FLY.trip) flyTrip(now);
     else {
-      { const w = FLY.over ? 1 : 0; if (FLY.g !== w) { FLY.g += (w - FLY.g) * (1 - Math.exp(-dt * (RM_FX ? 40 : 4.2))); if (Math.abs(w - FLY.g) < .002) FLY.g = w; } }
-      if (passN && !FLY.at && !FLY.goal && !FLY.away && FLY.path.length) { FLY.still += dt; if (FLY.still > .32) { const n = flyNear(p.x, p.y, p.z, 1)[0]; if (n) FLY.goal = { c: CARDS[n.i], k: 4.5, d0: Math.max(n.d, .01) }; } }   // 停在半路 0.3 秒沒動（手指停著、或手勢沒算對）：對準最近的一張，不會卡在兩張中間
+      outMove(dt);
+      if (passN && !FLY.at && !FLY.goal && !FLY.away && FLY.path.length) { FLY.still += dt; if (FLY.still > .32) { const w = FLY.path[FLY.path.length - 1], D = [p.x - w.px, p.y - w.py, p.z - w.pz], far = Math.hypot(...D), n = (far > 5 * (FLY.u || 1) && flyNear(p.x, p.y, p.z, 1, i => { const c = CARDS[i], x = c.px - w.px, y = c.py - w.py, z = c.pz - w.pz; return c === w || x * D[0] + y * D[1] + z * D[2] < .3 * far * Math.hypot(x, y, z); })[0]) || flyNear(p.x, p.y, p.z, 1)[0]; if (n) FLY.goal = { c: CARDS[n.i], k: 4.5, d0: Math.max(n.d, .01) }; } }   // 停在半路 0.3 秒沒動（手指停著、或手勢沒算對）：對準最近的一張，不會卡在兩張中間；推了超過 5 px 就往推的方向挑，不彈回剛剛那張
       const G = FLY.goal; if (G) { const d = distP(G.c), e = 1 - Math.exp(-dt * (RM_FX ? 30 : G.k + 4.5 * (1 - Math.min(1, d / Math.min(G.d0, 6)))));
         p.x += (G.c.px - p.x) * e; p.y += (G.c.py - p.y) * e; p.z += (G.c.pz - p.z) * e; if (d < .05) { p.x = G.c.px; p.y = G.c.py; p.z = G.c.pz; FLY.goal = null; if (FLY.at !== G.c) flyArrive(G.c); } }
     }
     const mx = p.x - o.x, my = p.y - o.y, mz = p.z - o.z, jump = Math.hypot(mx, my, mz) > 30 ? 0 : 1, k = 1 - Math.exp(-dt * 12), vx = mx / dt * jump, vy = my / dt * jump, vz = mz / dt * jump; o.x = p.x; o.y = p.y; o.z = p.z; FLY.dx += (vx - FLY.dx) * k; FLY.dy += (vy - FLY.dy) * k; FLY.dz += (vz - FLY.dz) * k; FLY.sp += (Math.hypot(vx, vy, vz) - FLY.sp) * k; if (FLY.sp < .05) FLY.sp = 0;
-    if (mx || my || mz) { for (const k of AXES) WHEELS[k]?.draw(); lastTurn = now; scheduleUpdate(); if (FLY.at && distP(FLY.at) > .25 * Math.max(1, FLY.q)) flyLeave(); }
+    if (mx || my || mz) { if (jump) flyHiss(mx, my, mz, dt); for (const k of AXES) WHEELS[k]?.draw(); lastTurn = now; scheduleUpdate(); if (FLY.at && distP(FLY.at) > .25 * Math.max(1, FLY.q)) flyLeave(); }
+  }
+  // 調頻聲：放手後滑行、遠飛都照轉輪子那樣響；拖畫面、點一張飛過去只有很輕的嘯聲（雜訊由 airTick 照遠近給）
+  function flyHiss(mx, my, mz, dt) {
+    const T = FLY.trip, d = [mx, my, mz].map(Math.abs), k = AXES[d.indexOf(Math.max(...d))], sp = Math.hypot(mx, my, mz) / dt / 60, G = FLY.goal; if (sp < .02 || (FLY.hold && OUT.snd && !G)) return;   // 手指還在輪子上：flyWheel 自己響
+    if (T?.far) tuneHiss(k, sp); else if (OUT.snd && G) { const w = G.c.clip ? 1 - .85 * nearW(distP(G.c) / FLY.q) : 1; tuneHiss(OUT.ax, sp, w, w); } else if (T || FLY.hold || G) tuneHiss(k, sp, 0, .7);
   }
   // 起飛就先抓目的地那一圈的封面，落地時已經到齊
   const picAhead = c => { for (const o of flyNear(c.px, c.py, c.pz, 13)) tabWait(CARDS[o.i]).then(n => picGet(n, true)); };
-  // 飛去某一張。近的直接過去；遠的（骰子、搜尋）先拉遠看到整片星圖，再俯衝下去
+  // 遠飛走哪條路，起飛時就知道：沿路會經過的那幾張，小縮圖先抓好，轉過去時才來得及亮
+  function wayAhead(T) { if (AIR.slow || global.navigator?.connection?.saveData) return; const got = new Set([T.c.i]); let u = .2; const go = () => { if (FLY.trip !== T) return; const n = flyNear(...wayAt(T, u), 1)[0]; if (n && !got.has(n.i)) { got.add(n.i); tabWait(CARDS[n.i]).then(c => thumbGet(c, 24)); } if ((u += .026) < .7) setTimeout(go, 16); }; setTimeout(go, 50); }
+  // 手指一碰到輪子：往兩邊會先轉到的那幾張，小縮圖先抓。飛出去的頭半秒看到的就是封面，不是雪花
+  function wheelAhead(k) {
+    if (!THREE_OK || RM_FX || FLY.g > .5 || AIR.slow || global.navigator?.connection?.saveData) return; const p = { ...state.p }, got = new Set(); let d = 2.5;
+    const go = () => { for (const s of [1, -1]) { const P = { ...p }; P[k] += s * d * FLY.q; if (P[k] < 0 || P[k] > 100) continue; const n = flyNear(P.x, P.y, P.z, 1)[0]; if (n && !got.has(n.i)) { got.add(n.i); tabWait(CARDS[n.i]).then(c => thumbGet(c, 24)); } } if ((d += 2.5) < 19) setTimeout(go, 16); }; setTimeout(go, 0);
+  }
+  const wayAt = (T, u) => AXES.map((k, j) => mixv(T.a[k], T.c['p' + k], ease2(clamp((u - T.leg[j][0]) / T.leg[j][1], 0, 1))));
+  // 飛去某一張。近的直接過去；遠的（骰子、搜尋、RADIO 換台）先拉遠看到整片星圖，再俯衝下去。手機開不了 3D：外面沒有東西可看，遠近都直接過去
   function flyTo(c, o = {}) {
-    flyWake(); const p = state.p, d = distP(c), far = !RM_FX && (o.far ?? d > 26), g0 = FLY.g; FLY.v.x = FLY.v.y = FLY.v.z = 0; flyLeave(); if (!FLY.ok[c.i]) FLY.xtra = c.i; tabNeed(c); picAhead(c);
-    let done; const r = new Promise(x => { done = x; }), m = !far && FLY.g < .05 ? NODES.get(c.i) : null; FLY.trip = { u: 0, e: 0, from: m ? { x: m.sx - VW.cx, y: m.sy - VW.cy, s: m.sz } : null, c, a: { ...p }, t0: performance.now(), far, u0: far && g0 > .5 ? .3 : 0, ms: RM_FX ? 260 : far ? 2700 : o.slow ? clamp(1300 + d * 90, 1500, 3200) : clamp(560 + d / FLY.q * 48, 640, 1500), d, done, g0 }; traveling = true; travelDest = c; if (far) airWhoosh(g0 > .5 ? 1.7 : 2.4); return r;
+    flyWake(); OUT.on = false; OUT.v = 0; const p = state.p, d = distP(c), far = !RM_FX && THREE_OK && (o.far ?? d > 26), g0 = FLY.g; FLY.v.x = FLY.v.y = FLY.v.z = 0; flyLeave(); if (!FLY.ok[c.i]) FLY.xtra = c.i; tabNeed(c); picAhead(c);
+    let done; const r = new Promise(x => { done = x; }), m = !far && FLY.g < .05 ? NODES.get(c.i) : null; FLY.trip = { u: 0, e: 0, from: m ? { x: m.sx - VW.cx, y: m.sy - VW.cy, s: m.sz } : null, c, a: { ...p }, t0: performance.now(), far, u0: far && g0 > .5 ? .3 : 0, ms: RM_FX ? 260 : far ? 2700 : clamp(560 + d / FLY.q * 48, 640, 1500), d, done, g0 }; traveling = true; travelDest = c;
+    if (far) {   // 三顆輪子依序轉過去（能量→質地→溫度，照正式版），前後疊一點點；差不多的那一軸不佔時間
+      const T = FLY.trip, D = AXES.map(k => Math.abs(c['p' + k] - p[k])), sum = D.reduce((s, v) => s + (v > 2 ? 14 + v : 0), 0); let at = T.u0 ? .32 : .17; const all = .68 - at;
+      T.leg = D.map(v => { if (v <= 2) return [at, .2]; const w = all * (14 + v) / sum, s = at; at += w; return [s, w + (at < .67 ? .035 : 0)]; }); outAim(); airWhoosh(g0 > .5 ? 1.7 : 2.4); if (FLY.path.length) wayAhead(T);
+    } return r;
   }
   const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, ease2 = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
   function flyTrip(now) {
-    const T = FLY.trip, u = clamp(T.u0 + (now - T.t0) / T.ms, 0, 1), p = state.p, e = T.far ? ease2(clamp((u - .2) / .45, 0, 1)) : (T.ms > 1500 ? ease2 : ease)(u);
-    T.u = u; T.e = e; p.x = mixv(T.a.x, T.c.px, e); p.y = mixv(T.a.y, T.c.py, e); p.z = mixv(T.a.z, T.c.pz, e);
-    if (T.far) FLY.g = mixv(T.g0, 1, smooth(0, .34, u)) * (1 - smooth(.52, 1, u)); else { FLY.g = T.g0 * (1 - u); FLY.lift = Math.sin(Math.PI * u) * Math.min(.55, T.d / FLY.q / 24); }
+    const T = FLY.trip, u = clamp(T.u0 + (now - T.t0) / T.ms, 0, 1), p = state.p, e = ease(u), E = T.far && wayAt(T, u);
+    T.u = u; T.e = e; AXES.forEach((k, j) => { p[k] = E ? E[j] : mixv(T.a[k], T.c['p' + k], e); });
+    if (T.far) FLY.g = mixv(T.g0, 1, smooth(T.u0, T.u0 ? .5 : .34, u)) * (1 - smooth(.52, 1, u)); else { FLY.g = T.g0 * (1 - u); FLY.lift = Math.sin(Math.PI * u) * Math.min(.55, T.d / FLY.q / 24); }
     if (u >= 1) { FLY.trip = null; FLY.lift = FLY.g = 0; p.x = T.c.px; p.y = T.c.py; p.z = T.c.pz; flyArrive(T.c); T.done(true); }
   }
   // 停穩在一張上
   function flyArrive(c, quiet) {
-    traveling = false; travelDest = null; FLY.at = c; FLY.push = 0; FLY.wall = false; if (FLY.f !== c) flyFocus(c); if (FLY.xtra >= 0 && FLY.xtra !== c.i) FLY.xtra = -1; previewCard = c; light(c); scheduleUpdate();
+    traveling = false; travelDest = null; FLY.at = c; FLY.push = 0; FLY.wall = OUT.snd = false; if (FLY.f !== c) flyFocus(c); if (FLY.xtra >= 0 && FLY.xtra !== c.i) FLY.xtra = -1; previewCard = c; light(c); scheduleUpdate();
     const L = FLY.path; if (L[L.length - 1] !== c) { L.push(c); if (L.length > 300) L.shift(); pathDraw(); histDraw(); } FLY.heard.add(c.i); vibe(8); flyWords(c); if (quiet) { AIR.dead = 1; radioNext(RADIO_GAP_MS); } else airArrive(c);
-    setTimeout(() => { if (FLY.at !== c) return; for (const x of [c, ...[...(FLY.home?.keys() || [])].map(i => CARDS[i])]) if (!TAB.cut || tabNeed(x)) settleCover(x); }, 900);
+    setTimeout(() => { if (FLY.at !== c) return; for (const x of [c, ...[...(FLY.home?.keys() || [])].map(i => CARDS[i])]) if (!TAB.cut || tabNeed(x)) settleCover(x);
+      if (THREE_OK && !AIR.slow && !global.navigator?.connection?.saveData) for (const o of flyAround()) if (!PICS.has(o.i)) tabWait(CARDS[o.i]).then(x => thumbGet(x, 24)); }, 900);   // 四周還沒露臉的那幾張：小縮圖先抓好，一轉輪子就輪到它們
     if (FLY.path.length > 1) { hintDone(); hintOpen(c); } else { setTimeout(hintFirst, 2600); if (!state.audioOn) setTimeout(() => gateOpen(true), 1500); }
   }
   function flyLeave() {
@@ -1397,8 +1467,8 @@ html.tune-inapp-lock body{padding-top:120px}
   }
   function flyWords(c) {
     clearTimeout(FLY.wt); if (FLY.wc === c && el.ph.textContent && !el.ph.querySelector('u')) { el.plate.classList.add('on'); return; } FLY.wc = c; el.ph.textContent = ''; el.plate.setAttribute('aria-busy', 'true'); el.plate.classList.add('on'); const fin = () => el.plate.removeAttribute('aria-busy');
-    const go = n => { if (FLY.at !== c) return; if (!tabNeed(c) && n < 60) { FLY.wt = setTimeout(() => go(n + 1), 80); return; } const s = [...(c.hook || '')], cut = lineCut(s), br = (a, b) => { const x = s.slice(a, b), i = cut - a; return cut > a && cut <= b ? esc(x.slice(0, i).join('')) + '<br>' + esc(x.slice(i).join('')) : esc(x.join('')); }; if (!s.length) { fin(); return; } if (RM_FX) { el.ph.innerHTML = br(0, s.length); fin(); return; }
-      let k = 0; const step = () => { if (FLY.at !== c) return; k = Math.min(s.length, k + 1); el.ph.innerHTML = br(0, k) + (k < s.length ? `<i></i><u>${br(k, s.length)}</u>` : ''); if (k < s.length) FLY.wt = setTimeout(step, 32); else fin(); }; step(); }; FLY.wt = setTimeout(() => go(0), RM_FX ? 0 : 240);
+    const go = n => { if (FLY.at !== c) return; if ((!tabNeed(c) && n < 60) || (FLY.g > .3 && !FLY.over && n < 90)) { FLY.wt = setTimeout(() => go(n + 1), 80); return; } const s = [...(c.hook || '')], cut = lineCut(s), br = (a, b) => { const x = s.slice(a, b), i = cut - a; return cut > a && cut <= b ? esc(x.slice(0, i).join('')) + '<br>' + esc(x.slice(i).join('')) : esc(x.join('')); }; if (!s.length) { fin(); return; } if (RM_FX) { el.ph.innerHTML = `<span>${br(0, s.length)}</span>`; fin(); return; }
+      let k = 0; const step = () => { if (FLY.at !== c) return; k = Math.min(s.length, k + 1); el.ph.innerHTML = `<span>${br(0, k)}</span>` + (k < s.length ? `<i></i><u>${br(k, s.length)}</u>` : ''); if (k < s.length) FLY.wt = setTimeout(step, 32); else fin(); }; step(); }; FLY.wt = setTimeout(() => go(0), RM_FX ? 0 : 240);
   }
   // 畫面下緣那一行：只有真的要說話才出現（沒聲音要點一下、篩到沒有、第一次進來）
   let hintT = 0; function hintSay(t, ms) { clearTimeout(hintT); FLY.tip = t; el.hint.textContent = t; el.hint.classList.toggle('is-tucked', !t); if (t && ms) hintT = setTimeout(() => hintSay(''), ms); }
@@ -1438,9 +1508,9 @@ html.tune-inapp-lock body{padding-top:120px}
     d.innerHTML = `<div class="ph">${esc([...c.card.album].slice(0, 26).join(''))}</div><i class="sh"></i>`; el.lay.appendChild(d); m = { c, d, sh: d.lastChild, pic: false, z: -1 }; NODES.set(c.i, m); return m;
   }
   // 停穩了：最近的八張圍過來（沒聽過的排前面，不夠才拿聽過的補），排在封面兩側（照原本的方向：右邊的還在右邊），不躲在字後面、也不貼在眼前；一動就散回原位
-  function flyHome(L) {
-    const p = state.p, U = VW.U, q = FLY.q, half = U * 2.4 + 3, wx = clamp(VW.W / U / 15.6, 1, 1.7), A = L.filter(o => CARDS[o.i] !== FLY.at).sort((a, b) => FLY.heard.has(a.i) - FLY.heard.has(b.i)).slice(0, VW.W / U > 21 ? 12 : 8).map((o, j) => {
-      const c = CARDS[o.i], z = clamp((c.pz - p.z) / q, -1, 4), s = FOC / (FOC + z), r = U * 1.25 * s * (1.06 - j * .025); return { i: o.i, z, r, x: (c.px - p.x) / q * U * s * wx, y: (c.py - p.y) / q * U * s, k: ((c.h >>> 3) % 97) / 97 - .5 }; });
+  function flyHome(L, c0, q) {
+    const p = posP(c0), U = VW.U, half = U * 2.4 + 3, wx = clamp(VW.W / U / 15.6, 1, 1.7), A = L.filter(o => CARDS[o.i] !== c0).sort((a, b) => FLY.heard.has(a.i) - FLY.heard.has(b.i)).slice(0, VW.W / U > 21 ? 12 : 8).map((o, j) => {
+      const c = CARDS[o.i], z = clamp((p.z - c.pz) / q, -1, 4), s = FOC / (FOC + z), r = U * 1.25 * s * (1.06 - j * .025); return { i: o.i, z, r, x: (c.px - p.x) / q * U * s * wx, y: (c.py - p.y) / q * U * s, k: ((c.h >>> 3) % 97) / 97 - .5 }; });
     const top = 38 - VW.cy, side = VW.W / 2, low = VW.H - VW.cy - 8, txt = Math.min(192, side), botOf = a => Math.abs(a.x) - a.r > txt ? low : half;   // 字的兩旁還有空位（寬畫面）就放到字旁邊
     { const mid = A.filter(a => Math.abs(a.x) <= U * 1.3), cnt = s => A.filter(a => a.x * s > U * 1.3).length; let l = cnt(-1), r = cnt(1); for (const a of mid) { const s = l < r || (l === r && a.x < 0) ? -1 : 1; if (s < 0) l++; else r++; a.x = s * Math.max(Math.abs(a.x), U * .8); }   // 正上方、正下方的，往人少的那邊讓
       for (const s of [-1, 1]) { const S = A.filter(a => a.x * s > 0).sort((a, b) => Math.abs(a.x) - Math.abs(b.x)); while (S.length > (A.length > 8 ? 7 : 5)) { const a = S.shift(); a.x = -a.x; } } }
@@ -1456,72 +1526,101 @@ html.tune-inapp-lock body{padding-top:120px}
   }
   function flyPaint(dt, now) {
     const p = state.p, U = VW.U, L = FLY.near = flyAround(), n = L.length;
-    if (!n) { for (const [k, o] of NODES) { o.d.remove(); NODES.delete(k); } if (FLY.f) flyFocus(null); el.fr.style.opacity = 0; el.plate.classList.remove('on', 'by'); return; }
+    if (!n) { for (const [k, o] of NODES) { o.d.remove(); NODES.delete(k); } if (FLY.f) flyFocus(null); el.fr.style.opacity = 0; el.plate.classList.remove('on', 'by'); for (const i of [...WAKE.keys()]) wakeDrop(i); FLY.sx = FLY.sy = 0; if (THREE_OK) flyCam(now); return; }
     const R = Math.max(L[n - 1].d, n < NEAR ? 9 : 0, 1.5); FLY.R += (R - FLY.R) * (FLY.first || FLY.g > .5 ? 1 : 1 - Math.exp(-dt * 3)); FLY.first = false; FLY.q = FLY.R / 6.9;
-    // 拉遠：封面跟星圖一起縮回去，縮到看不見就交給星點
-    FLY.zm = Math.pow(FARL / (FOC * FLY.q / 50), FLY.g); const q = FLY.q * (1 + FLY.lift) * FLY.zm, vis = 1 - smooth(.06, .4, FLY.g);
+    // 退到外面：中間那張縮小、跟著你在星雲裡的位置走；旁邊的收掉，把星雲讓出來
+    const q = FLY.q * (1 + FLY.lift), lens = Math.pow(LENS, FLY.g), nbA = 1 - smooth(.12, .5, FLY.g);
     // 換焦點：新的那張要近一成多才換，免得兩張中間一直跳
-    const T = FLY.trip && !FLY.trip.far ? FLY.trip : null, top = L[0], cur = FLY.f && L.find(o => o.i === FLY.f.i);
-    if (T) { if (T.u > .3 && FLY.f !== T.c) flyFocus(T.c); } else if (!FLY.at && FLY.g < .35 && (!cur || top.d < cur.d * .87)) flyFocus(CARDS[top.i]);
-    const F = FLY.f, fd = F ? distP(F) / FLY.q : 9, wf = Math.exp(-((fd / 1.5) ** 2)), still = FLY.at && !FLY.over && FLY.g < .05;
+    const T = FLY.trip && !FLY.trip.far ? FLY.trip : null, top = FLY.g > .4 && FLY.sp > 10 && !FLY.at && L.slice(0, 6).find(o => THUMB.get(o.i)?.ok || PICS.get(o.i)?.ok) || L[0], cur = FLY.f && L.find(o => o.i === FLY.f.i);
+    if (T) { if (T.u > .3 && FLY.f !== T.c) flyFocus(T.c); } else if (!FLY.at && !FLY.over && (FLY.g < .35 || FLY.path.length || !FLY.trip) && (!cur || top.d < cur.d * .87 || (FLY.g > .5 && FLY.sp > 10 && top.i !== FLY.f.i && now - FLY.ft > 60))) { const was = FLY.f; FLY.ft = now; flyFocus(CARDS[top.i]); if (was && FLY.g > .4) wakeAdd(was, now); }   // 在外面轉：經過一張換一張
+    if (FLY.g > .2 && !FLY.at && FLY.sp > 3) { starHot(L, now); if (now - FLY.ta > 70) { FLY.ta = now; for (const k of [.3, .55]) for (const o of flyNear(p.x + FLY.dx * k, p.y + FLY.dy * k, p.z + FLY.dz * k, 2)) tabWait(CARDS[o.i]).then(c => thumbGet(c, 14)); } }
+    const F = FLY.f, fd = F ? distP(F) / FLY.q : 9, wf = Math.exp(-((fd / 1.5) ** 2)), G = FLY.goal, Tf = FLY.trip?.far && FLY.trip.u > .68 && FLY.trip, dock = FLY.at || (Tf ? Tf.c : G && FLY.g > .05 && distP(G.c) < 1.3 * FLY.q ? G.c : null), still = dock && !FLY.over && FLY.g < .6;   // dock：停穩的那張；還在飛進來的路上，就先替要停的那張排好
     // calm：圍過來的程度（0 散開、1 圍好）；idle：停久了整片輕輕晃，看得出前後
-    if (still && (FLY.homeOf !== FLY.at || Math.abs(FLY.homeR - FLY.R) > .05)) { FLY.homeOf = FLY.at; FLY.homeR = FLY.R; FLY.home = flyHome(L); }
-    FLY.calm = still ? (RM_FX ? 1 : Math.min(1, FLY.calm + dt * 1.5)) : RM_FX ? 0 : Math.max(0, FLY.calm - dt * 3); FLY.idle = still && !RM_FX ? Math.min(1, FLY.idle + dt * .4) : Math.max(0, FLY.idle - dt * 2.5);
-    FLY.sx = Math.sin(now / 2300) * .55 * FLY.idle; FLY.sy = Math.cos(now / 3100) * .36 * FLY.idle; const keep = new Set(), rest = smooth(0, 1, FLY.calm);
-    if (vis > .01) for (const o of L) {
-      const c = CARDS[o.i], isF = c === F, h = rest > 0 && !isF && FLY.home?.get(o.i), Z = (c.pz - p.z) / q; if (Z < -FOC * .62 && !h) continue;
+    if (still && FLY.homeOf !== dock) { const H = flyNear(dock.px, dock.py, dock.pz, NEAR); FLY.homeOf = dock; FLY.home = flyHome(H, dock, Math.max(H[H.length - 1].d, H.length < NEAR ? 9 : 0, 1.5) / 6.9); }   // 照目的地那一圈的大小排一次就好，中途不重排（重排會有封面瞬間換邊）
+    FLY.calm = still ? (RM_FX ? 1 : Math.min(1, FLY.calm + dt * 1.5)) : RM_FX ? 0 : Math.max(0, FLY.calm - dt * 3); FLY.idle = still && FLY.at && !RM_FX ? Math.min(1, FLY.idle + dt * .4) : Math.max(0, FLY.idle - dt * 2.5);
+    FLY.sx = Math.sin(now / 2300) * .55 * FLY.idle; FLY.sy = Math.cos(now / 3100) * .36 * FLY.idle; const keep = new Set(), rest = smooth(0, 1, FLY.calm); if (THREE_OK) flyCam(now);
+    for (const o of L) {
+      const c = CARDS[o.i], isF = c === F, h = rest > 0 && !isF && FLY.home?.get(o.i), Z = (p.z - c.pz) / q; if (Z < -FOC * .62 && !h) continue;
       const s = FOC / (FOC + Math.max(Z, -FOC * .62)), w = Math.exp(-((o.d / FLY.q / 1.5) ** 2)), birth = smooth(0, .34, 1 - o.d / R); let X = ((c.px - p.x) / q + FLY.sx * Z / FOC) * U * s, Y = ((c.py - p.y) / q + FLY.sy * Z / FOC) * U * s;
       if (!isF) { const r = Math.hypot(X, Y) || 1, k = wf * 1.9 * U * Math.exp(-r / (3.4 * U)) / r; X += X * k; Y += Y * k * .8; }   // 中間那張變大，旁邊的讓開一點
-      let size = U * 2.5 * s * (1 + .92 * w) * (.35 + .65 * birth) / FLY.zm, al = Math.min(1, birth * 2.5) * (Z < -2.2 ? 1 - smooth(2.2, 4.2, -Z) : 1), sh = isF ? 0 : clamp(.04 + Z * .06 + (1 - w) * .1 + (1 - birth) * .5, 0, .8);
+      let size = U * 2.5 * s * (1 + .92 * w) * (.35 + .65 * birth), al = Math.min(1, birth * 2.5) * (Z < -2.2 ? 1 - smooth(2.2, 4.2, -Z) : 1), sh = isF ? 0 : clamp(.04 + Z * .06 + (1 - w) * .1 + (1 - birth) * .5, 0, .8);
       if (h) { X = mixv(X, h.x + FLY.sx * (h.z + 1.5) * U * .16, rest); Y = mixv(Y, h.y + FLY.sy * (h.z + 1.5) * U * .16, rest); size = mixv(size, h.r * 2, rest); al = mixv(al, 1, rest); sh = mixv(sh, .06 + Math.max(0, h.z) * .05, rest); }
       else if (!isF && rest > 0) { al *= 1 - rest * (Z < 0 || (Y > U * 1.4 && Math.abs(X) < Math.min(186, VW.W * .48)) ? 1 : .45); sh = mixv(sh, Math.max(sh, .5), rest); }   // 其他的退到後面；字後面跟貼在眼前的整張讓開
+      if (isF && FLY.g > .3) size = mixv(size, U * 4.8 * (.84 + .16 * w), smooth(.3, .7, FLY.g));   // 在外面：中間那張大小固定一點，不跟著忽大忽小
       const go = T?.from && T.c === c; if (go) { X = mixv(T.from.x, 0, T.e); Y = mixv(T.from.y, 0, T.e); size = mixv(T.from.s, U * 4.8, T.e); al = 1; sh = 0; }   // 點的那張：從你點的地方直接滑到中間
-      al *= vis; if (al < .02 || Math.abs(X) > VW.W / 2 + U * 3 || Y < -VW.cy - U * 3 || Y > VW.H - VW.cy + U * 3) continue;
+      { const k = lens * (isF ? 1 - smooth(.35, .8, FLY.g) : 1); X = X * k + FLY.ox; Y = Y * k + FLY.oy; } size *= lens;   // 在外面：中間那張就放在定位的光點上，換一張不會左右跳
+      if (isF) { if (FLY.g > 0) { size = Math.min(size, (FLY.fs || 1e9) * (OUT.on ? 1 : 1 + 8 * dt)); Y = Math.max(Y, mixv(Y, 38 + size / 2 - VW.cy, smooth(.05, .3, FLY.g))); } FLY.fs = size; }   // 往外飛只會變小；也不躲到按鈕列後面
+      if (!isF) al *= nbA; if (al < .02 || Math.abs(X) > VW.W / 2 + U * 3 || Y < -VW.cy - U * 3 || Y > VW.H - VW.cy + U * 3) continue;
+      if (!isF && OUT.on && THREE_OK && FLY.sp > 25 && !NODES.has(o.i)) continue;   // 正要飛出去：原本圍著的縮回去就好，不再添新的
       const m = nodeFor(c); keep.add(o.i); tabNeed(c);
-      if (!m.pic) { const im = FLY.sp < 70 || isF || PICS.has(o.i) ? picGet(c, isF) : null; if (im) { m.pic = true; m.d.insertBefore(im, m.sh); setTimeout(() => m.d.classList.add('has'), 240); } }
+      if (!m.pic) { const im = FLY.g > .45 && !PICS.get(o.i)?.ok ? null : FLY.sp < 70 || isF || PICS.has(o.i) ? picGet(c, isF) : null; if (im) { m.pic = true; m.d.insertBefore(im, m.sh); setTimeout(() => m.d.classList.add('has'), 240); } else if (!m.th && FLY.g > .12 && (FLY.path.length || !FLY.trip)) { const t = thumbGet(c, isF ? 10 : 7); if (t) { m.th = true; m.d.insertBefore(t.cloneNode(), m.sh); m.d.classList.add('has'); } } }
       m.sx = VW.cx + X; m.sy = VW.cy + Y; m.sz = size; m.d.style.transform = `translate3d(${m.sx.toFixed(2)}px,${m.sy.toFixed(2)}px,0) scale(${(size / VW.B).toFixed(4)})`;
       const op = al.toFixed(2), sv = sh.toFixed(2), z = go ? 910 : isF ? 900 : Math.round(s * 100 + w * 200) + (h && rest > .5 ? 300 : 0); if (m.op !== op) m.d.style.opacity = m.op = op; if (m.sv !== sv) m.sh.style.opacity = m.sv = sv; if (Math.abs(m.z - z) > 3) m.d.style.zIndex = m.z = z; if (m.f !== isF) { m.f = isF; m.d.classList.toggle('f', isF); }
     }
     for (const [k, m] of NODES) if (!keep.has(k)) { m.d.remove(); NODES.delete(k); }
+    if (WAKE.size) wakePaint(now);
     flyFrame(dt, now, fd);
+  }
+  // 剛剛轉過的星：亮起來再暗回去（一路亮過去，看得到轉過多少張）
+  function starHot(L, now) { if (!hotAt) return; let n = 0; const t = now / 1000, r = 4.6 * FLY.q; for (const o of L) if (o.d < r && t - hotAt[o.i] > .25) { hotAt[o.i] = t; n++; } if (n) geo.attributes.hot.needsUpdate = true; }
+  // 轉過的那幾張：封面在自己的星星上亮一下、再暗回去，一路此起彼落。小圖還在路上的等它一下，太慢就算了
+  const WAKE = new Map(), WAKE_MS = 1150;
+  function wakeAdd(c, now) {   // 離剛亮的那幾張太近就不再疊一張上去（那顆星一樣會亮）
+    if (WAKE.has(c.i) || !FLY.pv) return; const a = S3(c), xy = s => { FLY.pv.set(s[0], s[1], s[2]).project(camera); return [FLY.pv.x * VW.W / 2, FLY.pv.y * VW.H / 2]; }, m = xy(a), gap = VW.U * .8; for (const w of WAKE.values()) { const o = xy(S3(w.c)); if (Math.hypot(o[0] - m[0], o[1] - m[1]) < gap) return; }
+    WAKE.set(c.i, { c, t: now, d: null }); if (WAKE.size > 22) wakeDrop(WAKE.keys().next().value); }
+  function wakeDrop(i) { WAKE.get(i)?.d?.remove(); WAKE.delete(i); }
+  function wakePaint(now) {
+    const v = FLY.pv, z = VW.U * .92, far = smooth(.3, .6, FLY.g); if (!v || !far) { for (const i of [...WAKE.keys()]) wakeDrop(i); return; }
+    for (const [i, w] of [...WAKE]) {
+      if (!w.d) { const im = thumbGet(w.c); if (!im) { if (now - w.t > 700) wakeDrop(i); continue; } const d = w.d = document.createElement('div'); d.className = 'fly-w'; d.style.cssText = `--cc:${CELL_COLOR[w.c.cell]};width:${z.toFixed(1)}px;height:${z.toFixed(1)}px`; d.appendChild(im.cloneNode()); el.lay.appendChild(d); w.t = now; }
+      const u = (now - w.t) / WAKE_MS; if (u >= 1 || w.c === FLY.f) { wakeDrop(i); continue; } const s = S3(w.c); v.set(s[0], s[1], s[2]).project(camera);
+      const k = Math.min(1, .5 + u * 9), op = far * (u < .45 ? 1 : 1 - Math.floor((u - .45) / .55 * 5) / 5); w.d.style.opacity = op.toFixed(2); w.d.style.transform = `translate3d(${((v.x + 1) / 2 * VW.W - z / 2).toFixed(1)}px,${((1 - v.y) / 2 * VW.H - z / 2).toFixed(1)}px,0) scale(${k.toFixed(3)})`;
+    }
+  }
+  // 退到外面時封面只有二三十點大：用小縮圖（約 5 KB），轉多快都來得及換
+  const THUMB = new Map(), thumbOf = u => u.replace('/300x300bb.webp', '/100x100bb.webp').replace('ab67616d00001e02', 'ab67616d00004851').replace(/(f4\.bcbits\.com\/img\/a\d+)_9\.jpg/, '$1_3.jpg'); let thBusy = 0;
+  function thumbGet(c, lim = 7) {
+    const r = THUMB.get(c.i); if (r) return r.ok ? r.im : null; if (!c.pic || thBusy >= (AIR.slow ? 2 : lim)) return null; const im = new Image(), q = { im, ok: false }; THUMB.set(c.i, q); thBusy++; im.referrerPolicy = 'no-referrer'; im.alt = ''; im.draggable = false;
+    let fin = false; const end = () => { if (!fin) { fin = true; thBusy--; } }; im.onload = () => { q.ok = true; end(); }; im.onerror = end; setTimeout(end, 5000); im.src = thumbOf(c.pic); if (THUMB.size > 260) for (const k of [...THUMB.keys()].slice(0, 40)) THUMB.delete(k); return null;
   }
   // 中間那張的雜訊：沒對準時蓋一層雪花，對準就清掉（跟聲音同一個值）
   function flyFrame(dt, now, fd) {
     const m = FLY.f && NODES.get(FLY.f.i), F = el.fr; if (!m) { F.style.opacity = 0; el.plate.classList.remove('by'); return; }
-    const want = FLY.at === FLY.f ? 0 : smooth(.15, 2.6, fd); FLY.noise += (want - FLY.noise) * (1 - Math.exp(-dt * (want < FLY.noise ? 5 : 14))); const h = m.sz / 2, nz = FLY.noise;
+    const want = FLY.at === FLY.f ? 0 : smooth(.15, 2.6, fd); FLY.noise += (want - FLY.noise) * (1 - Math.exp(-dt * (want < FLY.noise ? 5 : 14))); const h = m.sz / 2, nz = FLY.noise * (m.pic || m.th ? 1 - .75 * smooth(.2, .7, FLY.g) : 1);   // 在外面一張換一張很快：封面到了雪花就蓋淡一點，看得出轉過哪些
     F.style.opacity = m.op; F.style.transform = `translate3d(${(m.sx - h).toFixed(2)}px,${(m.sy - h).toFixed(2)}px,0)`; F.style.width = F.style.height = m.sz.toFixed(1) + 'px';
     el.snow.style.opacity = nz < .02 ? 0 : Math.min(.8, nz).toFixed(2); if (nz > .02 && now - (FLY.snowT || 0) > 62) { FLY.snowT = now; const g = FLY.sg || (FLY.sg = el.snow.getContext('2d')), im = FLY.si || (FLY.si = g.createImageData(40, 40)), b = im.data; for (let i = 0; i < b.length; i += 4) { const r = Math.random(), v = r < .5 ? 10 : r * 230 | 0; b[i] = b[i + 1] = v; b[i + 2] = v + 8; b[i + 3] = 30 + r * 225; } g.putImageData(im, 0, 0); }
     if (F.fast !== FLY.sp > 12) el.lay.classList.toggle('fast', F.fast = FLY.sp > 12);
-    el.plate.classList.toggle('by', FLY.g < .15 && (FLY.at === FLY.f || (FLY.sp < 40 && fd < 2.6)));
+    const gp = smooth(.12, .75, FLY.g); el.plate.classList.toggle('by', !FLY.over && (FLY.g > .3 ? FLY.path.length > 0 || !FLY.trip : FLY.at === FLY.f || (FLY.sp < 40 && fd < 2.6))); el.plate.classList.toggle('out', FLY.g > .3); { const dy = Math.round(gp * (VW.H - 46 - VW.cy - VW.U * 2.4 - 9)); if (el.plate.dy !== dy) { el.plate.dy = dy; el.plate.style.transform = `translate(-50%,${dy}px)`; } }
     // 往哪邊飛，那一邊的字亮起來
-    const v = { r: FLY.dx, l: -FLY.dx, d: FLY.dy, u: -FLY.dy, f: FLY.dz, b: -FLY.dz }, big = Math.max(...Object.values(v)); for (const k in v) { const on = !FLY.trip?.far && FLY.g < .2 && v[k] > 5 && v[k] > big * .5; if (el.ed[k].on !== on) { el.ed[k].on = on; el.ed[k].classList.toggle('on', on); } }
+    const v = { r: FLY.dx, l: -FLY.dx, d: FLY.dy, u: -FLY.dy, f: -FLY.dz, b: FLY.dz }, big = Math.max(...Object.values(v)); for (const k in v) { const on = !FLY.trip?.far && FLY.g < .2 && v[k] > 5 && v[k] > big * .5; if (el.ed[k].on !== on) { el.ed[k].on = on; el.ed[k].classList.toggle('on', on); } }
   }
 
   // ── 鏡頭 ──
   function flyCam(now) {
-    const THREE = global.THREE, p = state.p, g = FLY.g, q = FLY.q * (1 + FLY.lift), W = [(p.x - 50) / 50, (50 - p.y) / 50, (50 - p.z) / 50], G = [toG('x', rawOf('x', p.x)), toG('y', rawOf('y', p.y)), -toG('z', rawOf('z', p.z))], me = W.map((v, k) => mixv(v, G[k], g));
-    if (g > .05 && !FLY.grab && !RM_FX) FLY.az += .0012; const e1 = smooth(0, 1, g), a = FLY.az * e1, e = FLY.elv * e1, len = Math.exp(mixv(Math.log(FOC * q / 50), Math.log(FARL), g)), dir = [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)], pull = 1 - smooth(.35, 1, g), sw = (1 - g) * q / 50, look = [me[0] * pull + FLY.sx * sw, me[1] * pull - FLY.sy * sw, me[2] * pull];
-    camera.position.set(look[0] + dir[0] * len, look[1] + dir[1] * len, look[2] + dir[2] * len); camera.up.set(0, 1, 0); camera.lookAt(look[0], look[1], look[2]); camera.near = Math.max(.002, len * .03); camera.far = 14; camera.fov = mixv(VW.fov, 40, e1); camera.aspect = VW.W / VW.H;
-    camera.setViewOffset(VW.W, VW.H, -FLY.sx * VW.U * (1 - g), (VW.H / 2 - VW.cy) * (1 - g) - 12 * g - FLY.sy * VW.U * (1 - g), VW.W, VW.H); camera.updateProjectionMatrix(); pmat.uniforms.uG.value = g; pmat.uniforms.uNear.value = FOC * q / 50;
-    world.visible = g > .3; if (world.visible) { const k = smooth(.3, .95, g); world.traverse(o => { const m = o.material; if (m) m.opacity = (o.userData.o ?? (o.userData.o = m.opacity)) * k; }); PX.position.x = G[0]; PY.position.y = G[1]; PZ.position.z = G[2]; }
-    marker.position.set(me[0], me[1], me[2]); { const k = .13 * smooth(.3, .8, g) * (1 + (RM_FX ? 0 : .2 * Math.sin(now / 170))); marker.scale.set(k, k, 1); }
+    const THREE = global.THREE, p = state.p, g = FLY.g, q = FLY.q * (1 + FLY.lift), W = [(p.x - 50) / 50, (50 - p.y) / 50, (p.z - 50) / 50], G = [toG('x', rawOf('x', p.x)), toG('y', rawOf('y', p.y)), toG('z', rawOf('z', p.z))], me = W.map((v, k) => mixv(v, G[k], g));
+    if (g > .05 && !FLY.grab && !RM_FX) FLY.az -= .063 * FLY.dt; const e1 = smooth(0, 1, g), a = FLY.az * e1, e = FLY.elv * e1, len = Math.exp(mixv(Math.log(FOC * q / 50), Math.log(FARL), g)), dir = [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)], pull = 1 - smooth(.7, 1, g), sw = (1 - g) * q / 50, look = [me[0] * pull + FLY.sx * sw, me[1] * pull - FLY.sy * sw, me[2] * pull];
+    camera.position.set(look[0] + dir[0] * len, look[1] + dir[1] * len, look[2] + dir[2] * len); camera.up.set(0, 1, 0); camera.lookAt(look[0], look[1], look[2]); camera.near = Math.max(.002, len * .03); camera.far = 14; camera.fov = mixv(VW.fov, 42, e1); camera.aspect = VW.W / VW.H;
+    camera.setViewOffset(VW.W, VW.H, -FLY.sx * VW.U * (1 - g), (VW.H / 2 - VW.cy) * (1 - g) - FLY.sy * VW.U * (1 - g), VW.W, VW.H); camera.updateProjectionMatrix(); { const u = pmat.uniforms; u.uG.value = g; u.uNear.value = FOC * q / 50; u.uT.value = now / 1000; u.uMe.value.set(...W); u.uGm.value.set(...G); }
+    if (g > 0) { camera.updateMatrixWorld(); const v = (FLY.pv = FLY.pv || new THREE.Vector3()).set(...me).project(camera); FLY.ox = (v.x + 1) / 2 * VW.W - VW.cx; FLY.oy = (1 - v.y) / 2 * VW.H - VW.cy; } else FLY.ox = FLY.oy = 0;
+    world.visible = g > .3; if (world.visible) { const k = smooth(.3, .95, g), k2 = smooth(.88, .98, g); world.traverse(o => { const m = o.material; if (m) m.opacity = (o.userData.o ?? (o.userData.o = m.opacity)) * (o.userData.lab ? k2 : k); }); PX.position.x = G[0]; PY.position.y = G[1]; PZ.position.z = G[2]; }
+    { const k = .42 * smooth(.25, .8, g) * (1 + (RM_FX ? 0 : .1 * Math.sin(now / 170))); marker.position.set(...me); marker.scale.set(k, k, 1); if (FLY.f) marker.material.color.set(CELL_COLOR[FLY.f.cell]); }
   }
   function pathDraw() {
-    if (!THREE_OK || !trail) return; const L = FLY.path, t = trail.geometry.attributes; L.forEach((c, i) => { t.position.setXYZ(i, (c.px - 50) / 50, (50 - c.py) / 50, (50 - c.pz) / 50); const s = S3(c); t.gal.setXYZ(i, s[0], s[1], -s[2]); t.age.setX(i, Math.max(0, 1 - (L.length - 1 - i) / 24)); }); for (const k in t) t[k].needsUpdate = true; trail.geometry.setDrawRange(0, L.length);
+    if (!THREE_OK || !trail) return; const L = FLY.path, t = trail.geometry.attributes; L.forEach((c, i) => { t.position.setXYZ(i, (c.px - 50) / 50, (50 - c.py) / 50, (c.pz - 50) / 50); const s = S3(c); t.gal.setXYZ(i, s[0], s[1], s[2]); t.age.setX(i, Math.max(0, 1 - (L.length - 1 - i) / 24)); }); for (const k in t) t[k].needsUpdate = true; trail.geometry.setDrawRange(0, L.length);
   }
   // 停穩、圍好之後只剩很慢的晃動：一秒畫二十格就夠，手機不燙；一碰就回到全速
   function flyLoop(now) { requestAnimationFrame(flyLoop); if (!state.visible || !FLY.ready || cfg.host().hidden || (FLY.at && !FLY.trip && !FLY.goal && !FLY.hold && !FLY.over && FLY.g === 0 && FLY.calm >= 1 && now - FLY.last < 45)) return; flyTick(now); }
   function flyTick(now) {
-    const dt = clamp((now - (FLY.last || now)) / 1000, .001, .05); FLY.last = now; if (!VW.W) { flySize(); if (!VW.W) return; }
-    flyMove(dt, now); flyPaint(dt, now); if (!FLY.away) airTick(now); if (THREE_OK) { flyCam(now); renderer.render(scene, camera); }
+    const dt = FLY.dt = clamp((now - (FLY.last || now)) / 1000, .001, .05); FLY.last = now; if (!VW.W) { flySize(); if (!VW.W) return; }
+    flyMove(dt, now); flyPaint(dt, now); if (!FLY.away) airTick(now); if (THREE_OK) renderer.render(scene, camera);
   }
 
   // ── 全圖 ──
   function syncMap() { el.mapBtn?.setAttribute('aria-pressed', String(FLY.over)); el.stage?.classList.toggle('over', FLY.over); }
-  function mapToggle() { sfxClick(); const on = !FLY.over; if (on) { if (FLY.trip) flyWake(); FLY.over = true; if (!FLY.at) { const n = flyNear(state.p.x, state.p.y, state.p.z, 1)[0]; if (n) FLY.goal = { c: CARDS[n.i], k: 4.5, d0: Math.max(n.d, .01) }; } hintSay('點一顆星就飛過去', 4000); } else { FLY.over = false; hintOff(); } syncMap(); }
+  function mapToggle() { sfxClick(); const on = !FLY.over; if (on) { if (FLY.trip) flyWake(); outAim(); FLY.over = true; if (!FLY.at) { const n = flyNear(state.p.x, state.p.y, state.p.z, 1)[0]; if (n) FLY.goal = { c: CARDS[n.i], k: 4.5, d0: Math.max(n.d, .01) }; } if (passN) hintSay('點一顆星就飛過去', 4000); } else { FLY.over = false; hintOff(); } syncMap(); }
   // 全圖上點一下：離手指最近的那顆星（前面的優先）
   function mapPick(x, y) {
-    const v = new global.THREE.Vector3(); let best = null, bs = 30; for (let i = 0; i < N; i++) { if (!FLY.ok[i]) continue; const s = S3(CARDS[i]); v.set(s[0], s[1], -s[2]).project(camera); const d = Math.hypot((v.x + 1) / 2 * VW.W - x, (1 - v.y) / 2 * VW.H - y) + (v.z - .9) * 30; if (d < bs) { bs = d; best = CARDS[i]; } } return best;
+    const v = new global.THREE.Vector3(); let best = null, bs = 30; for (let i = 0; i < N; i++) { if (!FLY.ok[i]) continue; const s = S3(CARDS[i]); v.set(s[0], s[1], s[2]).project(camera); const d = Math.hypot((v.x + 1) / 2 * VW.W - x, (1 - v.y) / 2 * VW.H - y) + (v.z - .9) * 30; if (d < bs) { bs = d; best = CARDS[i]; } } return best;
   }
 
   // ── 手勢：拖畫面＝飛，兩指開合＝前後，點一張＝飛過去，點中間那張＝翻開專輯 ──
@@ -1531,11 +1630,11 @@ html.tune-inapp-lock body{padding-top:120px}
     L.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); if (e.isPrimary && P.size) { P.clear(); if (FLY.grab) free(); } if (document.activeElement === el.search) el.search.blur(); const mum = airMum(); ensureAudio(); const woke = airGesture() || mum; try { L.setPointerCapture(e.pointerId); } catch (_) {} P.set(e.pointerId, xy(e)); tap = P.size === 1 ? { t: performance.now(), xy: xy(e), far: false, woke, max: 0 } : null; if (P.size === 2) { const [a, b] = [...P.values()]; pin = Math.hypot(a[0] - b[0], a[1] - b[1]); grab(); } });
     const move = e => { let o = P.get(e.pointerId); if (!o) return; const n = xy(e), k = FLY.q / VW.U; if (tap) { const x = n[0] - tap.xy[0], y = n[1] - tap.xy[1], m = Math.hypot(x, y); tap.max = Math.max(tap.max, m); if (!tap.far) { if (m < SLOP) return; tap.far = true; grab(); o = [tap.xy[0] + x / m * SLOP, tap.xy[1] + y / m * SLOP]; } } const dx = n[0] - o[0], dy = n[1] - o[1]; if (!dx && !dy) return; P.set(e.pointerId, n);
       if (FLY.over) { FLY.az -= dx * .008; FLY.elv = clamp(FLY.elv + dy * .006, -1.2, 1.2); return; } if (!held) return;
-      if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin > 20 && d > 20) flyPush(-dx * k / 2, -dy * k / 2, Math.log(d / pin) * FOC * FLY.q * 1.5, e.timeStamp); pin = d; return; } if (P.size === 1) flyPush(-dx * k, -dy * k, 0, e.timeStamp); }; L.addEventListener('pointermove', move);
+      if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin > 20 && d > 20) flyPush(-dx * k / 2, -dy * k / 2, -Math.log(d / pin) * FOC * FLY.q * 1.5, e.timeStamp); pin = d; return; } if (P.size === 1) flyPush(-dx * k, -dy * k, 0, e.timeStamp); }; L.addEventListener('pointermove', move);
     // 手指點下去難免滑一點點：半秒內、沒離開 16 px 都算點
     const up = e => { if (e.type === 'pointerup') move(e); if (!P.delete(e.pointerId)) return; pin = 0; if (e.type === 'pointerup') { ensureAudio(); const woke = airGesture(), ms = performance.now() - (tap?.t || 0); if (tap && (tap.far ? tap.max < 16 && ms < 350 : ms < 700)) { FLY.v.x = FLY.v.y = FLY.v.z = FLY.push = 0; flyTap(...tap.xy, tap.woke || woke); } } if (P.size) return; tap = null; if (FLY.grab) { free(); if (!FLY.over && !FLY.trip && !FLY.away && !FLY.hold) flyLet(e.timeStamp); } };
     L.addEventListener('pointerup', up); L.addEventListener('pointercancel', up);
-    L.addEventListener('wheel', e => { e.preventDefault(); if (!FLY.wh) flyWake(); FLY.wh = 1; flyPush(0, 0, clamp(-e.deltaY, -60, 60) * .035 * FLY.q, e.timeStamp); clearTimeout(FLY.whT); FLY.whT = setTimeout(() => { FLY.wh = 0; if (!FLY.hold && !FLY.trip && !FLY.away) flyLet(performance.now(), true); }, 140); }, { passive: false });
+    L.addEventListener('wheel', e => { e.preventDefault(); if (!FLY.wh) flyWake(); FLY.wh = 1; flyPush(0, 0, clamp(e.deltaY, -60, 60) * .035 * FLY.q, e.timeStamp); clearTimeout(FLY.whT); FLY.whT = setTimeout(() => { FLY.wh = 0; if (!FLY.hold && !FLY.trip && !FLY.away) flyLet(performance.now(), true); }, 140); }, { passive: false });
     el.hist.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sfxClick(); flyTo(CARDS[+b.dataset.i], { far: false }); } });
   }
   // 出過聲了沒：還沒有的話，點中間那張先開聲音，再點才翻開專輯
@@ -1561,7 +1660,7 @@ html.tune-inapp-lock body{padding-top:120px}
   // 進場：先看到整片星圖，兩秒內俯衝到那一張（網址帶 ?q=藝人或專輯 就衝到那張）
   function flyBoot() {
     const q = new URLSearchParams(global.location.search).get('q'), hit = q ? findCards(q)[0] : null; if (hit) pinned = hit;
-    if (!RM_FX) FLY.g = 1; flyTo(hit || FLY.start, { far: true }); if (!RM_FX && THREE_OK) flyCam(performance.now());
+    FLY.g = RM_FX || !THREE_OK ? 0 : 1; flyTo(hit || FLY.start, { far: true }); if (FLY.g) flyCam(performance.now());
   }
 
   // ── 進出 ──────────────────────────────────────────────────────────
@@ -1614,7 +1713,8 @@ html.tune-inapp-lock body{padding-top:120px}
     el.mapBtn.onclick = mapToggle;
     el.mode.onclick = () => { state.radio = !state.radio; setModeUI(true); sfxClick(); radioToggled(); };
     el.mineBtn = host.querySelector('#tuneMineBtn'); el.mineBtn.onclick = mineToggle; syncMineUI();
-    el.draw.onclick = () => { const c = FLY.at || FLY.f; if (!c) return; if (FLY.at !== c) { flyWake(); state.p.x = c.px; state.p.y = c.py; state.p.z = c.pz; flyArrive(c); } emit(c); };
+    let dn0 = null; el.draw.addEventListener('pointerdown', () => { dn0 = { c: FLY.at || FLY.f, t: performance.now() }; });   // 還在滑的時候按：開按下去那一刻看到的那張
+    el.draw.onclick = () => { const c = (dn0 && performance.now() - dn0.t < 1200 && dn0.c) || FLY.at || FLY.f; dn0 = null; if (!c) return; if (FLY.at !== c) { flyWake(); state.p.x = c.px; state.p.y = c.py; state.p.z = c.pz; flyArrive(c); } emit(c); };
     setAudioUI(); setModeUI();
     wireFilters(host);
     let data;
@@ -1689,8 +1789,8 @@ html.tune-inapp-lock body{padding-top:120px}
   }
   function stop() { clearTimeout(radioT); backFrom = null; state.visible = false; FLY.away = true; gateOpen(true); flyWake(); airPark(false); stopPreview(); releaseSfx(); inappLock(false); }
 
-  global.DipTune = { configure, start, stop, pickAgain, keepsPlaying, setAudio, litScreenPos, previewOf, rowReady, fitCover, warpStart, CELL_COLOR, setFilter, randomPick, FILTER_OPTS, setMine, refreshMine, mineCount,
+  global.DipTune = { configure, start, stop, pickAgain, keepsPlaying, setAudio, litScreenPos, previewOf, rowReady, fitCover, hurry, warpStart, CELL_COLOR, setFilter, randomPick, FILTER_OPTS, setMine, refreshMine, mineCount,
     get filter() { return { ...FILT, mine: mineOn() ? 1 : 0, matched: passN }; }, get mine() { return { on: mineOn(), want: mineWant, busy: mineBusy, size: MINE ? MINE.size : 0, onMap: mineInMap() }; },
     get state() { return state; }, findCards: q => (CARDS ? findCards(q).map(c => c.card) : []), get previewCard() { return previewCard ? previewCard.card : null; },
-    lab: { FLY, AIR, RIG, TAB, VW, NODES, PICS, get el() { return el; }, get cards() { return CARDS; }, get playing() { return playing; }, get audible() { return audibleCard; }, get unlocked() { return unlocked; }, to: flyTo, near: flyNear, find: q => findCards(q)[0], map: mapToggle, next: flyNext, dist: distP, tab: tabNeed, tick: flyTick, cut: lineCut, rig: () => RIG_N.get(AIR.a) } };
+    lab: { FLY, AIR, RIG, TAB, VW, NODES, PICS, get el() { return el; }, get cards() { return CARDS; }, get playing() { return playing; }, get audible() { return audibleCard; }, get unlocked() { return unlocked; }, to: flyTo, near: flyNear, find: q => findCards(q)[0], map: mapToggle, next: flyNext, dist: distP, tab: tabNeed, tick: flyTick, wheel: flyWheel, ahead: wheelAhead, let: flyLet, wake: flyWake, OUT, TUNE, WAKE, get mat() { return pmat; }, get ac() { return AC; }, cut: lineCut, rig: () => RIG_N.get(AIR.a) } };
 })(window);
