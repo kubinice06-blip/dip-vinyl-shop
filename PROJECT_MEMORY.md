@@ -153,6 +153,18 @@
 - **照實記**：SPEC 寫的四方對抗審查因額度沒跑，改機械式抽查。等店主定的事：SPEC §5 五題、休息 2 或 3 手、碳纖維刷與櫃檯的改法、新句；下一版候選：接歌、王牌 B 面、上場 5＋N 張（側袋）、切磋開 v7、封色角落補一句。
 - 預覽：https://claude-v7-fun.dip-vinyl-shop.pages.dev/game-lab/ 。合正式站前要先 merge `origin/main`；main 若動到 game-lab，T8 的基準要重釘。
 
+### 2026-12-22｜dip-vinyl-shop｜遊戲卡池跟上主類別更正：59 張換曲風、50 張換箱
+
+- **店主 12-22**：「改吧」（主站 213 張主類別更正裡，有 59 張也在遊戲卡池）。
+- **做法**：
+  - 精選新卡 57 張換曲風，其中 49 張原本的箱子不符規則 → 換到新主類別那一箱（`tools/pool-rebin.json`，`make-pool-list.mjs` 重產名單時會套用）。主類別是流行的 8 張進 PICKS（店裡沒有流行箱）。另 8 張在 NEW／FEATURE／PICKS／TW，箱子不用動。
+  - 核心 2 張：Mississippi John Hurt《Last Sessions》FOLK → BLUES；Marcos Valle《Previsão do Tempo》留在 PICKS、曲風改世界。
+  - `bake-cards.mjs --covers-only` 改成曲風也照 seed 重算（原本沿用舊檔）；順便帶進 17 張核心卡的新子類別。
+- **附帶變化**：藍調 104 張超過獨立流行 100 張 → 每檔上架 BLUES 5→6、INDIE POP 6→5（總數 47 不變）。玩到一半的存檔，架上的舊貨不動，下一檔才換。
+- **測試黃金值**：`engine.test.mjs` #29、#30、#31、#35 重算、#27 配額表改兩格。`engine.js` 沒改；每一例走到的位置與舊值相同。
+- **主要檔案**：`game-lab/{cards,cards-pool,bins}.js`（`?v=112`）、`cards-media.json`、`tools/{pool-list,pool-rebin,deck-lists}.json`、`tools/{bake-cards,make-pool-list}.mjs`、`test/engine.test.mjs`。
+- **驗證**：engine 42 章 3,077,282／0（用 `ENGINE_ONLY="NN "` 分章四線並行約 1 分鐘，一次跑完要好幾分鐘）；其他 5 支單元測試、check-content／covers／shops 通過；瀏覽器 e2e-pool 42／42、e2e-econ 27／27。
+
 ### 2026-12-22｜dip-vinyl-shop｜主類別更正 211 張＋補空白 2 張，全池 22,302 張都有子類別
 
 - **店主 12-22**：看過 `batch-progress/main-genre-fix-20261222/LIST.md` 後說「改吧做吧」。
