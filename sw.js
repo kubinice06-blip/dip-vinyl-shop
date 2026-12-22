@@ -59,8 +59,8 @@ self.addEventListener('fetch', (event) => {
   // 確保即時資料永遠是最新的。
   if (url.origin !== self.location.origin) return;
 
-  // 試用頁不攔截、不存：它也是 /tune 開頭，存了會蓋掉正式版 /tune/ 的離線副本
-  if (req.mode === 'navigate' && url.pathname.startsWith('/tune-lab')) return;
+  // 試用頁（含它的五百個小表）不攔截、不存：它也是 /tune 開頭，存了會蓋掉正式版 /tune/ 的離線副本
+  if (url.pathname.startsWith('/tune-lab')) return;
 
   // HTML 導覽：網路優先，失敗才回退快取（離線可用）。
   if (req.mode === 'navigate') {
