@@ -343,6 +343,7 @@ export async function tapHot(page, pred) {
 }
 
 // ---- 教學（v4 六手 18 步）：照 DipLabTut 的步驟真點；回傳 {hands:[clash], log:[點錯的紀錄], learned}
+//   最後一步：舊教法 a3（第 6 手丟 7 星王牌；?v9=0、?apex=0）；v10 輔助牌 x6（第 6 手先播王牌、照樣出一張：x1 點王牌、x2 按大封面，跟點唱片那幾步走同一條路）
 // v9 回饋六：結算時講的步驟（k3／c3／h3／h4／b3）牌會撞，撞完（debug().bump 變 false）▼ 才亮；撞到一半的點只會把動畫做完、不換步，所以等它演完再回去
 export async function waitStep(page, id, ms = 15000) {
   await page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && (t.mode === 'say' || t.mode === 'do') && !t.bump; }, id, { timeout: ms });
@@ -356,7 +357,7 @@ export async function walkTutorial(page, w, h, variant = 'plain') {
   let hands = null;
   for (const s of steps) {
     await waitStep(page, s.id, s.hand >= 5 ? 20000 : 15000);
-    if (s.id === 'a3') hands = await page.evaluate(() => window.DipLabDuel.debug().hands.map(x => { const c = x.evs.find(e => e.t === 'clash'); return { n: c.n, kind: c.kind, toE: c.toE, toP: c.toP, blocked: c.blocked, pStar: c.pStar, ace: !!c.ace, pCard: c.pCard.id }; }));
+    if (s.id === 'a3' || s.id === 'x6') hands = await page.evaluate(() => window.DipLabDuel.debug().hands.map(x => { const c = x.evs.find(e => e.t === 'clash'); return { n: c.n, kind: c.kind, toE: c.toE, toP: c.toP, blocked: c.blocked, pStar: c.pStar, ace: !!c.ace, pCard: c.pCard.id }; }));
     if (s.atRes) {      // 結算時講的步驟：浮框要看得到（盤面 hold 住時不能停在進場動畫的開頭）
       const cv = await page.evaluate(() => { const c = document.querySelector('.dl [data-tut="result"]'); if (!c) return null; const b = c.getBoundingClientRect(), cs = getComputedStyle(c); return { w: Math.round(b.width), h: Math.round(b.height), op: +cs.opacity, l2: (c.querySelector('.l2') || {}).textContent || '' }; });
       callouts.push(Object.assign({ step: s.id }, cv));

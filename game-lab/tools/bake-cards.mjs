@@ -469,6 +469,13 @@ for (const [id, o] of Object.entries(COVER_OVERRIDES)) {
   if (!o || !/^https:\/\//.test(String(o.coverUrl || ''))) { problems.push('BAD-COVER-OVERRIDE ' + id + '（coverUrl 要是 https 網址）'); continue; }
   cards[id].coverUrl = o.coverUrl; cards[id].localCover = null; OVERRIDDEN.add(id);
 }
+// 本機封面（v10；原圖抓回來放在 game-lab/covers/，tools/local-covers.json）：三條路都套，蓋過上面的覆寫；遠端網址不留（畫面一律用本機這張）
+for (const [id, o] of Object.entries(JSON.parse(fs.readFileSync(path.join(HERE, 'local-covers.json'), 'utf8')))) {
+  if (id.startsWith('_')) continue;
+  if (!cards[id]) { console.log('local-cover for a card not in the pool (ignored): ' + id); continue; }
+  if (!o || !fs.existsSync(path.join(HERE, '..', 'covers', String(o.file || '-')))) { problems.push('LOCAL-COVER-FILE-MISSING ' + id); continue; }
+  cards[id].localCover = './covers/' + o.file; cards[id].coverUrl = null; OVERRIDDEN.delete(id);
+}
 
 const report = { coversOk: 0, coverFallback: [], coverFail: [], previewOk: 0, previewFail: [], caaSwapped: [], overridden: 0 };
 // 覆寫的封面（CAA／archive.org 偶爾 500 或斷線）：最多試三次

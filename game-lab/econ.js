@@ -51,7 +51,7 @@
     // 櫃檯賣給老闆（第 A 波 5）
     relicTab: '配件', sellTab: '賣給老闆', sellTitle: '賣給老闆', sellNote: '半價收。老闆送的、櫃裡帶來的交還老闆。',
     sellAsk: '賣掉《{album}》？', sellGo: '賣給老闆 +${n}', reclaimAsk: '把《{album}》交還老闆？', reclaimGo: '交還老闆', reclaimTag: '交還老闆',
-    reclaimed: '《{album}》交還老闆', sellNo: '算了', bagSellMin: '背包至少留 {n} 張，台上才補得滿。', goCounter: '去櫃檯賣唱片'
+    reclaimed: '《{album}》交還老闆', sellNo: '算了', bagSellMin: '除了王牌，至少留 {n} 張，台上才補得滿。', goCounter: '去櫃檯賣唱片'
   };
   var RAR_ZH = { common: '普通', rare: '稀有', uncommon: '獨特', epic: '史詩', legendary: '傳奇', apex: '頂點' };
 
@@ -471,7 +471,7 @@
       w = '<span class="ec-wallet">' + moneyHTML(r.money) +
         (S.kind === 'relic' && S.tab !== 'sell'
           ? '<span class="ec-rl">' + r.relics.map(function (id) { return '<i>' + relicIconHTML(id, 16) + '</i>'; }).join('') + '<small>' + relicCount(r) + '/' + relicMax() + '</small></span>'
-          : '<span class="ec-bag">' + esc(fill(ui('bag'), { n: r.bag.length })) + '</span>') + '</span>';
+          : '<span class="ec-bag">' + esc(fill(ui('bag'), { n: r.bag.length + (r.ace ? 1 : 0) })) + '</span>') + '</span>';
     }
     var x = S.kind === 'pick' ? '' : '<button type="button" class="ec-x" data-a="close" aria-label="' + esc(ui('close')) + '">✕</button>';
     var t = S.titleHTML && title === S.label ? S.titleHTML : esc(title);

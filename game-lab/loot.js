@@ -239,7 +239,7 @@
   }
   function sheetHTML() {
     var p = S.p, r = H.run(), title = S.enc ? S.enc.title : S.kind === 'chest' ? U('chestTitle') : U('lootTitle');
-    var bag = r && Array.isArray(r.bag) && !(S.enc && S.enc.mode !== 'bag') ? H.bagText(r.bag.length) : '';   // 切磋唱片櫃模式：包包不變，不寫張數
+    var bag = r && Array.isArray(r.bag) && !(S.enc && S.enc.mode !== 'bag') ? H.bagText(H.bagN ? H.bagN(r) : r.bag.length) : '';   // 切磋唱片櫃模式：包包不變，不寫張數
     var cards = p.cards && p.cards.length;
     return '<div class="hd"><h3>' + esc(title) + '</h3><span class="sub">' + esc(bag) + '</span></div>' +
       (cards ? '<div class="lt-area' + (S.kind === 'chest' && !S.open ? ' shut' : '') + '">' + gridHTML() + (S.kind === 'chest' && !S.open ? crateHTML() : '') + '</div>' +

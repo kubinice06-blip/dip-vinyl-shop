@@ -357,8 +357,10 @@ if (V8_POLARG) for (const kv of V8_POLARG.split(',')) { const [k, x] = kv.split(
 // v9（見檔頭）：--v9 off|all|<清單>（--patch 之後套；沒給＝照 content C.v9）。清單的名字＝塊（duel｜tal＝那一整塊）或「塊.規則」（規則＝content 那一塊 rules 的鍵，不分大小寫）
 const V9_ARG = arg('v9', null);
 const V9_NAMES = (EN.V9_NS || []).flatMap(ns => [ns].concat(Object.keys((C.v9 && C.v9[ns] && C.v9[ns].rules) || {}).map(k => (ns + '.' + k).toLowerCase())));
-if (V9_ARG != null && !(['off', 'all'].includes(V9_ARG) || (V9_ARG.split(',').filter(Boolean).length && V9_ARG.split(',').every(k => V9_NAMES.includes(k.trim().toLowerCase()))))) { console.error('--v9 off|all|' + V9_NAMES.join(',') + '（清單用逗號；只寫塊名＝那一整塊）'); process.exit(2); }
+if (V9_ARG != null && !(['off', 'all'].includes(V9_ARG) || (V9_ARG.split(',').filter(Boolean).length && V9_ARG.split(',').every(k => V9_NAMES.concat('ace').includes(k.trim().toLowerCase()))))) { console.error('--v9 off|all|ace,' + V9_NAMES.join(',') + '（清單用逗號；只寫塊名＝那一整塊）'); process.exit(2); }
 const V9_WANT = V9_ARG == null ? undefined : EN.v9Parse(V9_ARG);        // undefined＝照 content、false＝全關、'all'、[名字…]
+// v10 王牌那一層（C.v9.ace）不進快照、看 content 的開關：--v9 off、或清單裡沒寫 ace＝關（跟畫面 ?v9=0 一樣，王牌回到 C.assist 那一套）；沒給、all＝照 content
+if (V9_ARG != null && V9_ARG !== 'all' && !V9_ARG.split(',').some(k => k.trim().toLowerCase() === 'ace') && C.v9 && C.v9.ace) C.v9.ace.on = false;
 const V9_EFF = EN.v9Of(C, { v9: V9_WANT });                             // 這次模擬生效的快照（null＝沒有 v9；content 一條規則都沒有的時候 all 也是 null）
 if (V9_ARG != null && V9_ARG !== 'off' && !(C.v9 && C.v9.on === true)) { console.error('--v9 ' + V9_ARG + '：content 的 C.v9.on 關著（或沒有 C.v9），開不了'); process.exit(2); }
 const V9_DEMO = argv.includes('--v9demo');                              // v9 對決線：每一趟都帶示範偷換的旗標（沒給＝不帶）
@@ -535,6 +537,7 @@ if (!(Number.isInteger(WANT_N) && WANT_N >= 0)) { console.error('--want N（非�
 //   這一場沒有舉牌（--v9 off、切磋、舊存檔）：v9label／v9safe／v9stake＝新手 novice、v9reader＝會讀的 thoughtful（逐手相同）。
 const V9_POLS = ['v9label', 'v9safe', 'v9reader', 'v9stake'];
 const V9COND = (() => { const s = arg('v9cond', null); if (s == null) return null; const o = Object.assign({ lo: -0.2, hi: 0.1, to: 5, mode: 'abs' }, s === 'on' ? {} : JSON.parse(s)); if (!['abs', 'ratio'].includes(o.mode)) { console.error("--v9cond mode 'abs'|'ratio'"); process.exit(2); } return o; })();   // 只量不開的實驗（見下面 v9 量尺那一段）
+const ACE10 = arg('ace10', 'auto');                                      // v10 王牌：auto（照上面的打法）｜none（整場不用）｜first（按得下去就用）
 const V9P = (() => {
   const AT = EN.ATTRS, CO = EN.COUNTER_OF, WR = { win: 0, tie: 1, unk: 1, lose: 2 };
   const lexLess = (a, b) => { for (let k = 0; k < a.length; k++) { if (a[k] < b[k] - 1e-9) return true; if (a[k] > b[k] + 1e-9) return false; } return false; };
@@ -660,11 +663,41 @@ const V9P = (() => {
     if (has('reveal')) { const o = EN.bestChip(st, CO[st.plan.attr]); return withApex(o && EN.star(st.p.hand[o.i], o.attr) > 1 ? o : core()); }
     return withApex(core());
   }
+  // v10 王牌（C.v9.ace；ability.v10）：現在用不用。簡單打法＝照畫面「現在用：…」那一行按；會讀的＝算期望值。一場最多兩次（A 面、看穿之後的 B 面）
+  const USE = { use: true }, v10can = st => !!(st.apexMode && st.p.ability && st.p.ability.v10 && EN.canApex(st));
+  function use10(st, v, os, P, W, pickCore) {
+    const A = st.p.ability, ops = opsOf(A), has = op => ops.some(x => x.op === op); if (ACE10 === 'none') return false; if (ACE10 === 'first') return true;
+    if (has('heal')) { const q = ops.find(x => x.op === 'heal').params, h = EN.healOf(st, q); return st.p.hp <= st.p.max - h && (!q.back || h >= 3 || st.p.hp <= 4); }   // 補回最痛那一下：痛過 3 點以上才按、不浪費
+    if (has('deckCut')) return true;
+    if (has('reveal')) return v.may != null;
+    const o = pickCore(), w = v.raise != null ? W(o, 'raise') : 'tie';
+    if (has('resay')) return w !== 'win';
+    if (has('theirStar')) return w !== 'win' ? os.some(x => EN.v9Word(st, withApex(x.act), 'raise') === 'win') : v.n >= 4;
+    return true;
+  }
+  function read10(st, v, os, D, K, look, b0) {
+    const A = st.p.ability, ops = opsOf(A), has = op => ops.some(x => x.op === op); if (ACE10 === 'none') return false; if (ACE10 === 'first') return true;
+    if (has('heal')) { const q = ops.find(x => x.op === 'heal').params, h = EN.healOf(st, q); return st.p.hp <= st.p.max - h && (!q.back || h >= 4 || st.p.hp <= 5); }
+    if (has('deckCut')) return true;
+    const tau = EN.APEX_TAU[Math.min(6, v.n)], ev0 = apexEv(st, v, b0.act, D.sides);
+    if (has('theirStar')) { const b1 = evPick(st, v, os.map(o => Object.assign({}, o, { act: withApex(o.act) })), D.sides, look); return apexEv(st, v, b1.act, D.sides) - ev0 >= Math.max(1e-6, tau); }
+    if (has('reveal')) { let g = 0; for (const d of D.sides) { if (!d.p) continue; const b = evPick(st, v, os, [{ p: 1, side: d.side }], look); g += d.p * apexEv(st, v, b.act, [{ p: 1, side: d.side }]); } return g - ev0 >= Math.max(1e-6, tau); }
+    if (has('resay')) {                                                 // 封住說要出的那張：剩下兩格各一半；重說之後大概看得出是哪一格（一半照混合算、一半照看得出來算）
+      if (v.raise == null) return false; const SD = EN.v7StarDist(v, K), S = [];
+      v.eBacks.forEach((b, k) => { if (k === v.raise) return; if (b.hid) S.push(D.sides); else S.push(b.ace ? [{ p: 1, side: aceSide(b.a) }] : starSides(SD, b.a, b.a, 1)); });
+      if (!S.length) return false; const mix = S.flatMap(x => x.map(d => ({ p: d.p / S.length, side: d.side }))), bm = evPick(st, v, os, mix, look);
+      const m = apexEv(st, v, bm.act, mix), kn = S.reduce((t, x) => t + apexEv(st, v, evPick(st, v, os, x, look).act, x) / S.length, 0);
+      return 0.5 * m + 0.5 * kn - ev0 >= Math.max(1e-6, tau);
+    }
+    return false;
+  }
   function reader(st, R, mem, K) {
     const v = EN.view(st), os = optsOf(st, v); if (!os.length) return null;
+    if (v.eOpen) return evPick(st, v, os, [{ p: 1, side: { attr: v.eOpen.attr, star: v.eOpen.star, ace: v.eOpen.ace } }], EN.v7RestLook(st, v, K)).act;   // v10 掀開了：就是那一張
     const D = dist(st, v, K); if (!D) return EN.policies.thoughtful(st, R, mem, K);
     const look = EN.v7RestLook(st, v, K), b0 = evPick(st, v, os, D.sides, look);
     if (!(st.apexMode && EN.canApex(st))) return b0.act;
+    if (v10can(st)) return read10(st, v, os, D, K, look, b0) ? USE : b0.act;
     const A = st.p.ability, ops = opsOf(A), has = op => ops.some(x => x.op === op);
     if (EN.DEBUFF_OPS.some(has)) return withApex(b0.act);
     if (has('heal')) { const n = ops.find(x => x.op === 'heal').params.n | 0; return st.p.hp <= st.p.max - n ? withApex(b0.act) : b0.act; }
@@ -685,7 +718,8 @@ const V9P = (() => {
   }
   const simple = pick => (st, R, mem, K) => {
     const v = EN.view(st), os = optsOf(st, v); if (!os.length) return null;
-    const P = peekOf(st), W = wordOf(st), core = () => pick(st, v, os, P, W).act;
+    const P = peekOf(st), W = wordOf(st), core = () => (v.eOpen ? argBest(os, o => { const p = P(o); return [(p ? p.p.hit : 99) - (p && p.e ? p.e.hit : 0), -o.star]; }) : pick(st, v, os, P, W)).act;
+    if (v10can(st)) return use10(st, v, os, P, W, () => pick(st, v, os, P, W)) ? USE : core();
     return st.apexMode && EN.canApex(st) ? simpleApex(st, core) : core();
   };
   const fns = { v9label: simple(label), v9safe: simple(safe), v9stake: simple(stake), v9reader: reader };
@@ -738,7 +772,12 @@ function play(duel, pol, R, mem, K, HS, VS, V9S, G9) {
     if (++g > (duel.noCap ? 400 : 20)) throw new Error('runaway duel');
     if (duel.e.mercyP != null && duel.plan) { duel._mN++; if (duel.plan.mercy) duel._mOn++; }   // 第 11 位起：這手有沒有放水（plan.mercy；只記不讀）
     const m8 = VS && duel.pTag && Object.keys(duel.pTag).length ? structuredClone(mem) : null;   // v8 W5：這手出牌前的 mem（對照在拷貝上算）
-    const act = fn(duel, R, mem, K);
+    let act = fn(duel, R, mem, K);
+    for (let u = 0; act && act.use && u < 2; u++) {                     // v10 王牌：先用（EN.activateApex）、看到結果再挑一張（畫面就是這樣）。打法回 {use:true}＝現在用
+      const e0 = EN.activateApex(duel); if (!e0.length) throw new Error('ace not usable from ' + pol);
+      duel._apexN = (duel._apexN | 0) + 1; if (!duel._apexHand) duel._apexHand = { n: duel.n, toE: 0, toP: 0, kind: null, heal: (e0[0] && e0[0].heal) | 0, reveal: null, d: 0, hit: false };
+      act = fn(duel, R, mem, K);
+    }
     if (!EN.isLegal(duel, act)) throw new Error('illegal act from ' + pol + ': ' + JSON.stringify(act));
     if (HS) v7HandRec(HS, duel, act, K);                                // v7 手型統計（出牌前的局面；只有主線客人場給 HS）
     if (m8) v8HandRec(VS, duel, fn, m8, K);                             // v8 W5（只有主線客人場給 VS）

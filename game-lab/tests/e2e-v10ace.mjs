@@ -1,0 +1,209 @@
+// tests/e2e-v10ace.mjs — v10 王牌融進遊戲（店主 2026-12-22；dev/v10/SPEC.md；裁定 dev/v9/build/RULINGS.md 62 起）：六張王牌、B 面、第二張、老闆送的五張、舊存檔、試玩面板
+// 跑法：LAB_BASE=http://localhost:8801 node tests/e2e-v10ace.mjs（五個尺寸；LAB_SIZES 換尺寸；V10_ONLY=A1,A4 只跑幾條；V10_P＝一次開幾頁，預設 3）。一律帶 v9，不看 LAB_V9。
+//   做法：先在頁面裡用同一份引擎把這一場打到要的那一刻（prep）、存檔、重開頁面，最後一兩下用真手指點。教學第 6 手與序章在 e2e-v9tut／e2e-prologue；膠帶壓不壓字在 e2e-v9duel O13
+//   A1 六張各播一次：格子寫會做什麼、點開是同一種大封面頁、金鈕「播這張」、「現在播：…」寫的＝真的發生的、他的封套當場變、播完還是同一手、照樣出一張、結果框有「王牌：…」那顆籤
+//   A2 還沒播就看穿過他＝×2、兩面都可以播；Exodus 同一手連播兩次＝兩張不准出   A3 聲望是滿的＝先留著、大鈕灰   A4 播過等看穿＝主畫面那格與打開唱片時底下那格同一句
+//   A5 第一次看穿：老闆那句蓋過名牌、「B 面」不拆行；「簽名」籤翻的＝老闆不說看穿他   A6 播王牌那一手又看穿他：兩顆籤都看得到（Exodus 播了他就說實話、Filth 掀開的不算，這兩張不會）   A7 他什麼都沒說：「現在播」那行說得對
+//   A8 Zodiac：換一個屬性才剋得到的那幾張，標換成那個屬性、描金框、寫「剋他」，張數對；打開就先選那個屬性
+//   A9 第 1 位客人：台上五張＝老闆送的五張、大封面標「老闆送的」；老闆那句等客人那句收掉   A10 第二張：背包裡「換王牌」、只有一張就沒有；老闆拿出來那句＋吐司，不疊、不跟客人搶話
+//   A11 再挑戰一趟：五張飛進底下那排、不被面板蓋住；帶了自己的＝老闆說的張數＝真的留的   A12 以前帶 '77 Live 的存檔：留著、面板三張、換走換得回來、下一趟還是它
+//   A13 清掉唱片櫃之後重新整理：不會白送第二張   A14 試玩面板最上面一段，每一顆都到得了   A15 打輸那場戲底下的格數、張數＝結算頁的張數   A16 大封面底下那行：放得下的整段寫、放不下的整段不寫
+import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle as openTitle0, tapAt, tapSay, answerBargain } from './e2e-lib.mjs';
+const openTitle = (p, q) => openTitle0(p, q).catch(() => openTitle0(p, q));   // 機器很忙時標題 8 秒還沒好：再開一次
+
+const ONLY = (process.env.V10_ONLY || '').split(',').filter(Boolean), sizes = process.env.LAB_SIZES ? SIZES : [[390, 664], [375, 548], [430, 932], [360, 640], [393, 671]];
+const TIPS = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest', 'tip_v7hand', 'tip_v7hid', 'tip_v7back', 'tip_v7read', 'tip_v8tag', 'tip_v8sign', 'tip_enc'];
+const SEEN = Object.assign({ night: true, apexPick: true, ace10: true, lineup: true, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, v7backs: true, encore: true, giftFirst: true }, Object.fromEntries(TIPS.map(k => [k, true])));
+const ACES = { okc: ['hall', 'radiohead|ok computer'], exo: ['hall', 'bob marley & the wailers|exodus'], zod: ['pearl', 'barney wilen|zodiac'], tak: ['pearl', '高柳昌行|eclipse-侵蝕'], fil: ['heresy', 'swans|filth'], kol: ['heresy', 'einstürzende neubauten|kollaps'] };
+const b = await launch();
+const saveOf = p => p.evaluate(() => JSON.parse(localStorage.dipGameLab_v1));
+const clearSay = async p => { for (let i = 0; i < 5; i++) if (!(await tapSay(p, '.ds-say.wait', 500))) break; };
+const patch = (p, src) => p.evaluate(src => { const s = JSON.parse(localStorage.dipGameLab_v1); (new Function('s', src))(s); localStorage.dipGameLab_v1 = JSON.stringify(s); }, src);
+
+// 頁面裡用同一份引擎亂打，打到 want(狀態) 成立；那一刻寫進存檔。want 回 true／{i,attr}（這一手要出的那一張）／false
+const prep = (page, o) => page.evaluate(({ want, tries, seeds, useAce }) => {
+  const E = window.DipLabEngine, C = window.DipLabContent, s = JSON.parse(localStorage.dipGameLab_v1), W = new Function('st', 'E', 'C', want), J = x => JSON.parse(JSON.stringify(x));
+  const lcg = z => () => ((z = (Math.imul(z, 1664525) + 1013904223) >>> 0) / 4294967296);
+  for (let sd = 0; sd < (seeds || 12); sd++) {
+    const r0 = J(s.run); if (r0.seedKey) r0.seedKey = String(+r0.seedKey + sd); delete r0.duel; r0.pending = null;
+    if (!E.startFight(r0, C, {})) return { err: 'no fight' };
+    const d0 = J(r0.duel);
+    for (let t = 0; t < (tries || 60); t++) {
+      const rnd = lcg(sd * 1000 + t + 1), st = J(d0); let g = 0;
+      while (!st.over && g++ < 14) {
+        const x = W(st, E, C);
+        if (x) { r0.duel = st; r0.duelEnemy = st.e.id; s.run = r0; localStorage.dipGameLab_v1 = JSON.stringify(s); return { n: st.n, act: x === true ? null : x, sd, t }; }
+        if (useAce && E.canApex(st)) E.activateApex(st); const L = E.legalActions(st); E.resolveTurn(st, L[Math.floor(rnd() * L.length)]);
+      }
+    }
+  }
+  return { err: 'not found' };
+}, o);
+const mk = async (W, H, ace, o = {}) => {
+  const { ctx, page } = await newPage(b, W, H, { v9: '1' }), q = Q(o.q || ''), [t, id] = ACES[ace], errs = []; page.on('pageerror', e => errs.push(e.message));
+  await openTitle(page, q); await seedRun(page, Object.assign({ v7: '1', v9: '1', runNo: 2, ace: t, aceId: id, ownAces: [t], ownIds: [id], seedKey: '20261105', hp: 20, maxHp: 24, atk: 1, def: 1, level: 3, autoNext: false, seen: Object.assign({}, SEEN, o.seen || {}) }, o.seed || {}));
+  if (o.patch) await patch(page, o.patch);
+  let pl = null; if (o.want) pl = await prep(page, { want: o.want, tries: o.tries, seeds: o.seeds, useAce: o.useAce });
+  if (o.stop) return { ctx, page, errs, pl, q };
+  await openTitle(page, q); await jsClick(page, '[data-a=cont]');
+  if (o.want) { await duelReady(page, 30000); await sleep(1300); await clearSay(page); }
+  else if (o.go) { await waitScreen(page, 'night', 20000); await sleep(700); await jsClick(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(1400); await clearSay(page); }
+  return { ctx, page, pl, errs, q };
+};
+const rd = page => page.evaluate(() => {
+  const T = s => { const e = document.querySelector(s); return e ? e.innerText.replace(/\s+/g, ' ').trim() : null; }, A = s => [...document.querySelectorAll(s)].map(e => e.innerText.replace(/\s+/g, ' ').trim());
+  const v = window.DipLabDuel.api().view(), co = document.querySelector('.callout'), dbg = window.DipLabDuel.debug() || {};
+  return { n: v.n, hp: v.pHp, ehp: v.eHp, why: v.apex && v.apex.why, enc: v.enc && { s: v.enc.state, lit: v.enc.lit }, tile: T('.tile.a10 .a10t') + '|' + T('.tile.a10 .a10b'), now: T('.a10now'), cap: T('.a10cap b'),
+    ab: A('.a10s'), abk: [...document.querySelectorAll('.a10s')].map(e => e.className.replace('a10s ', '')), go: T('.a10go'), off: !!document.querySelector('.a10go[disabled], .a10go.off, .a10go[aria-disabled=true]'), tab: T('.v9tab.ace'), tape: A('.v9s .tape'), flags: A('.v9s .fg'),
+    box: co && co.classList.contains('on') ? { t: co.innerText.replace(/\s+/g, ' ').trim(), lim: dbg.call9, chips: [...co.querySelectorAll('.ns')].map(e => [e.textContent, e.getBoundingClientRect().width > 0, Math.round(e.getBoundingClientRect().right)]), w: co.scrollWidth - co.clientWidth } : null,
+    says: [...document.querySelectorAll('.ds-say')].map(e => e.innerText), sc: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight] };
+});
+const openAce = async p => { await tapAt(p, '.dl .hand .tile.ace .cvw'); await sleep(550); };
+const fire = async p => { await tapAt(p, '.dl .v9o .a10go'); await sleep(2100); };
+const throwIt = async (p, a) => { await tapAt(p, `.dl .hand .tile[data-i="${a.i}"] .cvw`); await sleep(450); const cur = await p.evaluate(() => (document.querySelector('.v9go') || { dataset: {} }).dataset.a); if (cur !== a.attr) { await tapAt(p, `.dl .v9o .v9alt[data-a="${a.attr}"]`); await sleep(350); } await tapAt(p, '.dl .v9o .v9go'); };
+const ownerSay = p => p.evaluate(() => { const s = document.querySelector('.ds-say.owner'); if (!s) return null; const R = s.getBoundingClientRect(), z = +getComputedStyle(s).zIndex, hit = []; document.querySelectorAll('.ds-tag').forEach(t => { const r = t.getBoundingClientRect(); if (r.width && r.left < R.right && r.right > R.left && r.top < R.bottom && r.bottom > R.top) hit.push(+getComputedStyle(t).zIndex); });
+  const rg = document.createRange(), tn = s.firstChild, ln = []; if (tn && tn.nodeType === 3) for (let i = 0; i < tn.length; i++) { rg.setStart(tn, i); rg.setEnd(tn, i + 1); const y = Math.round(rg.getBoundingClientRect().top); if (!ln.length || Math.abs(ln[ln.length - 1].y - y) > 4) ln.push({ y, t: '' }); ln[ln.length - 1].t += tn.data[i]; } return { t: s.textContent, z, hit, lines: ln.map(l => l.t) }; });
+const waitOwner = async (p, W, H, re, n = 40) => { await p.mouse.click(W / 2, H * .55); let g = null; for (let i = 0; i < n; i++) { await sleep(250); g = await ownerSay(p); if (g && re.test(g.t)) break; } await sleep(300); return ownerSay(p); };
+const NOENC = "!st.p.enc || st.p.enc.lit != null || st.e.hp < 12", CP = 'const cp = () => JSON.parse(JSON.stringify(st));';
+
+const S = {};
+for (const ace of Object.keys(ACES)) (S.A1 = S.A1 || []).push(['A1 ' + ace, async (W, H, ok) => {
+  const { ctx, page, errs } = await mk(W, H, ace, { go: true, seed: { pos: 7, seedKey: '2026110' + (3 + Object.keys(ACES).indexOf(ace)) } });
+  const a = await rd(page), txt = await page.evaluate(id => window.DipLabEngine.abilityOf(window.DipLabContent, id).text, ACES[ace][1]);
+  await openAce(page); const o = await rd(page); await fire(page); const c = await rd(page), n = +(/→ (\d+)/.exec(o.now || '') || [])[1], flat = x => String(x || '').replace(/\s+/g, '');
+  const did = { okc: c.hp === n && n - a.hp >= 2, exo: c.tape.filter(x => /不准出/.test(x)).length === 1, zod: /正在播/.test(c.tile), tak: c.tape.filter(x => /拿走了/.test(x)).length === 1 && a.ehp - c.ehp === 3, fil: c.flags.some(x => /真的要出/.test(x)), kol: c.tape.filter(x => /拿走了/.test(x)).length === 2 }[ace];
+  ok('格子、大封面頁、金鈕', /^王牌/.test(a.tile) && a.tile.length > 6 && o.abk.join() === 'can,lock' && /播這張/.test(o.go) && !o.off && flat(o.cap) === flat(txt) && /^現在播/.test(o.now), { tile: a.tile, now: o.now, cap: o.cap, ab: o.ab });
+  ok('按下去：寫的那件事真的發生、還是同一手', did && c.n === a.n && !/可以/.test(c.tile), { now: o.now, hp: [a.hp, c.hp], ehp: [a.ehp, c.ehp], tape: c.tape, flags: c.flags, tile: c.tile });
+  const act = await page.evaluate(() => { const v = window.DipLabDuel.api().view(), i = v.hand.findIndex(Boolean); return { i, attr: Object.keys(v.hand[i].attrs || {}).sort((x, y) => v.hand[i].attrs[y] - v.hand[i].attrs[x])[0] || null }; });
+  await tapAt(page, `.dl .hand .tile[data-i="${act.i}"] .cvw`); await sleep(450); await tapAt(page, '.dl .v9o .v9go'); await sleep(2700); const r = await rd(page);
+  ok('照樣出一張、結果框寫王牌做了什麼、不捲', !!r.box && r.box.w <= 1 && r.box.chips.some(x => /^王牌：/.test(x[0]) && x[1] && x[2] <= W) && r.sc[0] <= 0 && r.sc[1] <= 0 && !errs.length, { box: r.box, sc: r.sc, errs }); await ctx.close();
+}]);
+S.A2 = [['A2', async (W, H, ok) => {
+  const { ctx, page, pl, errs } = await mk(W, H, 'exo', { seed: { pos: 8, maxHp: 30, hp: 30 }, want: "return st.p.enc && st.p.enc.lit != null && st.p.enc.state === 'idle' && st.e.hand.length === 3 && !E.apexWhy(st)" });
+  const a = await rd(page); await openAce(page); const o = await rd(page); ok('還沒播就看穿過他：×2、兩面都可以播', /×2/.test(a.tile) && o.abk.join() === 'can,can', { pl, tile: a.tile, ab: o.ab });
+  await fire(page); const c = await rd(page); await openAce(page); await fire(page); const d = await rd(page);
+  ok('Exodus 同一手連播兩次：先一張、再兩張不准出', c.tape.filter(x => /不准出/.test(x)).length === 1 && /B 面/.test(c.tile) && d.tape.filter(x => /不准出/.test(x)).length === 2 && !errs.length, { c: [c.tape, c.tile], d: [d.tape, d.tile, d.flags], errs }); await ctx.close();
+}]];
+S.A3 = [['A3', async (W, H, ok) => {
+  for (const [nm, want, ab] of [['還沒看穿過', "return E.apexWhy(st) === 'full' && st.p.enc.lit == null", 'hold,lock'], ['看穿過', "return E.apexWhy(st) === 'full' && st.p.enc.lit != null && st.p.enc.state === 'idle'", 'hold,hold']]) {
+    const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 6, maxHp: 24, hp: 24 }, want }); await openAce(page); const a = await rd(page); ok('聲望是滿的（' + nm + '）：先留著、大鈕寫原因', a.abk.join() === ab && /聲望/.test(a.go), { ab: a.ab, go: a.go, tile: a.tile }); await ctx.close();
+  }
+}]];
+S.A4 = [['A4', async (W, H, ok) => {
+  const { ctx, page, pl } = await mk(W, H, 'okc', { seed: { pos: 5, maxHp: 24, hp: 24 }, useAce: true, want: "return st.p.aceUsed && st.p.enc.state === 'wait' && st.p.apexOn && st.p.apexOn.n < st.n" });
+  const a = await rd(page); await openAce(page); const o = await rd(page); await tapAt(page, '.dl .v9o .v9cv'); await sleep(400); await tapAt(page, '.dl .hand .tile[data-i="0"] .cvw'); await sleep(500); const c = await rd(page);
+  ok('播過、等看穿：兩處同一句', /看穿他/.test(a.tile) && /看穿他/.test(c.tab || '') && o.abk.join() === 'done,lock', { pl, tile: a.tile, ab: o.ab, tab: c.tab }); await ctx.close();
+}]];
+S.A5 = [['A5 看穿', async (W, H, ok) => {
+  const { ctx, page, pl } = await mk(W, H, 'okc', { seed: { pos: 7, maxHp: 30, hp: 30 }, seen: { encore: false }, tries: 40, seeds: 20,
+    want: `if (!st.plan || !st.plan.bluff || ${NOENC}) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(), ev = E.resolveTurn(q, { i: a.i, attr: a.attr }); return !q.over && ev.some(e => e.t === 'encore' && e.via !== 'sign'); }) || false` });
+  if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
+  await throwIt(page, pl.act); await sleep(2600); const g = await waitOwner(page, W, H, /看到沒/);
+  ok('第一次看穿：老闆那句蓋過名牌、「B 面」不拆行', !!g && /看到沒/.test(g.t) && g.hit.every(z => z < g.z) && !g.lines.some(l => /B[\s\u00a0]*$/.test(l)), g); await ctx.close();
+}], ['A5 簽名', async (W, H, ok) => {
+  const { ctx, page, pl } = await mk(W, H, 'okc', { seed: { pos: 7, maxHp: 30, hp: 30, v8: '1' }, seen: { encore: false }, tries: 40, seeds: 20,
+    want: `if (!st.plan || st.plan.bluff || ${NOENC}) return false; ${CP} const c0 = st.p.hand.map(c => c && c.id); return E.legalActions(st).find(a => { st.pTag = { [c0[a.i]]: 'sign' }; const q = cp(), ev = E.resolveTurn(q, { i: a.i, attr: a.attr }); return !q.over && ev.some(e => e.t === 'encore' && e.via === 'sign'); }) || false` });
+  if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
+  await throwIt(page, pl.act); await sleep(2600); const g = await waitOwner(page, W, H, /./, 22), seen = !!(await saveOf(page)).seen.encore, r = await rd(page);
+  ok('「簽名」籤翻的：老闆不說看穿他、那句留著下次說', (!g || !/看穿/.test(g.t)) && !seen && r.enc && r.enc.s !== 'done' && r.enc.lit != null, { g, seen, enc: r.enc }); await ctx.close();
+}]];
+for (const ace of ['okc', 'zod', 'tak']) (S.A6 = S.A6 || []).push(['A6 ' + ace, async (W, H, ok) => {
+  const { ctx, page, pl } = await mk(W, H, ace, { seed: { pos: 9, maxHp: 30, hp: 28, atk: 2, def: 2 }, tries: 60, seeds: 24,
+    want: `if (!st.plan || !st.plan.bluff || E.apexWhy(st) || ${NOENC}) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(); E.activateApex(q); const ev = E.resolveTurn(q, { i: a.i, attr: a.attr }), c = ev.find(e => e.t === 'clash'); return !q.over && c && ev.some(e => e.t === 'encore') && (c.notes || []).some(n => n && n.apex); }) || false` });
+  if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
+  await openAce(page); await fire(page); await throwIt(page, pl.act); await sleep(2700); const a = await rd(page), ch = (a.box && a.box.chips) || [], see = ch.filter(x => x[1] && x[2] <= W);
+  ok('播王牌那一手又看穿他：做了什麼＋翻到 B 面都看得到、不出框', see.some(x => /^王牌：/.test(x[0])) && see.some(x => /B 面/.test(x[0])) && a.box.w <= 1 && !(a.box.lim && a.box.lim.over > 0), a.box); await ctx.close();
+}]);
+for (const ace of ['fil', 'zod']) (S.A7 = S.A7 || []).push(['A7 ' + ace, async (W, H, ok) => {
+  const { ctx, page, pl } = await mk(W, H, ace, { seed: { pos: 18, maxHp: 30, hp: 30, seedKey: '20270001' }, seeds: 60, tries: 4, want: 'const v = E.view(st); return v.raise == null && !E.apexWhy(st)' });
+  if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
+  await openAce(page); const a = await rd(page); ok('他什麼都沒說：那行說得對', ace === 'fil' ? /三張裡/.test(a.now) : /下一次剋他/.test(a.now), { pl, now: a.now, flags: a.flags }); await ctx.close();
+}]);
+S.A8 = [['A8', async (W, H, ok) => {
+  const { ctx, page, pl, errs } = await mk(W, H, 'zod', { seed: { pos: 3, maxHp: 24, hp: 24 }, tries: 60, seeds: 20,
+    want: `if (E.apexWhy(st) || st.plan.hint.kind !== 'one') return false; const v = E.view(st); if (!v.words || v.raise == null) return false; const l = E.apexLook(st); ${CP} const q = cp(); E.activateApex(q); return E.view(q).words.filter(x => x && x.alt).length >= 2 && l.n >= 2` });
+  if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
+  const tags = () => page.evaluate(() => [...document.querySelectorAll('.dl .hand .tile:not(.ace)')].map(t => { const c = t.querySelector('.v7c'), w = t.querySelector('.v9w:not(.d)'); return { a: c && c.dataset.a, z: !!(c && c.classList.contains('z10')), w: w && w.dataset.w }; }));
+  const t0 = await tags(); await openAce(page); const now = (await rd(page)).now; await fire(page); const t1 = await tags(), turned = t1.filter((x, i) => x.w === 'win' && t0[i].w !== 'win').length, m = /多 (\d+) 張/.exec(now || '');
+  ok('寫的張數＝台上真的變「剋他」的張數；換了屬性的描金框', m && +m[1] === turned && t1.some(x => x.z) && t1.every((x, i) => x.z === (x.a !== t0[i].a)), { now, turned, t0, t1 });
+  const k = t1.findIndex(x => x.z); await tapAt(page, `.dl .hand .tile[data-i="${k}"] .cvw`); await sleep(500); const o = await page.evaluate(() => [document.querySelector('.v9go').dataset.a, document.querySelector('.v9ab.big').dataset.a]);
+  ok('打開就先選剋得到的屬性', o[0] === t1[k].a && o[1] === t1[k].a && !errs.length, { o, want: t1[k].a, errs }); await ctx.close();
+}]];
+S.A9 = [['A9', async (W, H, ok) => {
+  const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 1, tutorialDone: true }, seen: { giftFirst: false }, patch: 's.runs = [];' });
+  await waitScreen(page, 'night', 20000); await sleep(900); await clearSay(page); await jsClick(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(4200); const a = await rd(page);
+  const t = await page.evaluate(() => { const v = window.DipLabDuel.api().view(), g = window.DipLabContent.gifts.hall; return { on: v.hand.map(c => c && c.id), g, r: (window.__lab.run || {}).gifts || null }; });
+  ok('第 1 位：台上五張就是老闆送的五張', t.on.filter(Boolean).length === 5 && t.on.every(id => (t.r || t.g).includes(id)), t);
+  await tapSay(page, '.ds-say.wait', 700); await sleep(1500); const c = await rd(page); ok('客人那句收掉之後老闆才說「先用我送你的五張」', a.says.length === 1 && !/先用我/.test(a.says.join()) && /先用我送你的五張/.test(c.says.join()), { a: a.says, c: c.says });
+  await clearSay(page); await tapAt(page, '.dl .hand .tile[data-i="0"] .cvw'); await sleep(500); const o = await page.evaluate(() => (document.querySelector('.dl .v9o') || {}).innerText || ''); ok('打開的大封面標「老闆送的」', /老闆送的/.test(o), o.replace(/\s+/g, ' ').slice(0, 120)); await ctx.close();
+}]];
+S.A10 = [['A10 背包', async (W, H, ok) => {
+  const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 3 }, patch: 's.seen.ace2={hall:1}' }); await waitScreen(page, 'night', 20000); await sleep(1500); await clearSay(page); await jsClick(page, '.bag[data-a=bag]'); await sleep(500);
+  const a = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.bag .a10sw'); return e && { t: e.textContent, h: e.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(e).fontSize) }; }); ok('有第二張：背包裡王牌底下有「換王牌」', !!a && a.t === '換王牌' && a.h >= 36 && a.fs >= 12, a);
+  await tapAt(page, '.lb-sheet.bag .a10sw'); await sleep(700); await jsClick(page, '.apx-c[data-cid*="exodus"]'); await sleep(200); await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(900); const s = await saveOf(page); ok('換過去了', s.run.aceId === ACES.exo[1], s.run.aceId); await ctx.close();
+  const m = await mk(W, H, 'okc', { seed: { pos: 3 } }); await waitScreen(m.page, 'night', 20000); await sleep(1500); await clearSay(m.page); await jsClick(m.page, '.bag[data-a=bag]'); await sleep(500); ok('只有一張：沒有那顆', !!(await m.page.$('.lb-sheet.bag')) && !(await m.page.$('.a10sw'))); await m.ctx.close();
+}], ['A10 老闆給', async (W, H, ok) => {
+  const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 3 }, patch: "s.seen.ace2={hall:1};s.seen.ace2Say='hall'", stop: true }); await openTitle(page, Q(''));
+  await page.evaluate(() => { window.__s = []; const f = () => { const v = e => e && getComputedStyle(e).visibility !== 'hidden', s = document.querySelector('.ds-say.owner'), g = document.querySelector('.ds-say:not(.owner)'), t = document.querySelector('.lb-toast.gold.long:not(.out)'), o = v(s) && /拿去聽聽/.test(s.textContent); if (o) { const a = s.getBoundingClientRect(), c = t && t.getBoundingClientRect(); window.__s.push([v(g) ? 1 : 0, t ? 1 : 0, c && a.bottom > c.top + .5 && a.top < c.bottom - .5 ? 1 : 0]); if (t) window.__t = t.textContent; } requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000); await sleep(5000); const x = await page.evaluate(() => ({ s: window.__s, t: window.__t })), s = await saveOf(page);
+  ok('老闆說一句、吐司寫在哪裡換；兩者不疊、客人不搶話；說了才拿掉記號', x.s.length > 5 && /多了一張王牌.*在背包裡換/.test(x.t || '') && !x.s.some(k => k[0] || k[2]) && !s.seen.ace2Say, { n: x.s.length, t: x.t, both: x.s.filter(k => k[0]).length, over: x.s.filter(k => k[2]).length, left: s.seen.ace2Say || null }); await ctx.close();
+}]];
+for (const n of [0, 3]) (S.A11 = S.A11 || []).push(['A11 帶 ' + n + ' 張', async (W, H, ok) => {
+  const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 4 }, stop: true });
+  await page.evaluate(n => { const s = JSON.parse(localStorage.dipGameLab_v1), C = window.DipLabContent, own = Object.keys(C.cards).filter(id => !(C.gifts.hall || []).includes(id) && !Object.values(C.aces).includes(id)).slice(40, 46); if (n) own.forEach(id => { s.shelf[id] = { at: 'x#1', seen: true, own: true, src: 'bin' }; }); s.v = 6; s.run = null; s.runs = [{ reached: 4, ace: 'hall' }, { reached: 6, ace: 'hall' }]; s.prologueDone = true; s.tutorialDone = true; localStorage.dipGameLab_v1 = JSON.stringify(s); }, n);
+  await openTitle(page, Q('')); await jsClick(page, '[data-a=push]'); const t0 = Date.now(); let line = '', hid = 0, flew = 0;
+  while (Date.now() - t0 < 60000) {
+    const x = await page.evaluate(() => { const st = document.querySelector('.lb-strip'), sh = document.querySelector('#panel > .lb-sheet'), dr = document.querySelector('.ec-drawer'), fly = [...document.querySelectorAll('.lb-fly')].filter(f => +getComputedStyle(f).opacity > .2), sr = st && st.getBoundingClientRect(), cover = e => { if (!e || !sr) return false; const r = e.getBoundingClientRect(); return r.height > 20 && r.top < sr.bottom - 4 && r.bottom > sr.top + 4; };
+      return { s: window.__lab.screen(), sheet: (sh || {}).className || '', o: (document.querySelector('.ds-say') || {}).textContent || '', fly: fly.length, bad: fly.length && (!sr || sr.height <= 10 || cover(sh) || cover(dr)) }; });
+    if (/替你留著/.test(x.o)) line = x.o; if (x.fly) { flew = Math.max(flew, x.fly); if (x.bad) hid++; }
+    if (x.s === 'night' || x.s === 'duel') break;
+    if (x.fly) { await sleep(40); continue; } if (/arming/.test(x.sheet)) { await sleep(60); continue; }
+    if (/seeds/.test(x.sheet)) { await sleep(300); await page.evaluate(n => { const p = document.querySelector('#panel > .lb-sheet'); [...p.querySelectorAll('.lb-ct .lb-pickb')].filter(e => !e.disabled).slice(0, n).forEach(e => e.click()); }, n); await sleep(300); await page.evaluate(() => { const p = document.querySelector('#panel > .lb-sheet'), o = p && (p.querySelector('[data-a=ok]:not([disabled])') || p.querySelector('.foot .lb-btn:not([disabled])')); if (o) o.click(); }); await sleep(80); continue; }
+    if (await page.$('.ec-drawer [data-a=tog]') || /bargain/.test(x.sheet)) { await sleep(200); await answerBargain(page); await sleep(700); continue; }
+    if (x.sheet) { await sleep(200); await page.evaluate(() => { const p = document.querySelector('#panel > .lb-sheet'); if (!p) return; const o = p.querySelector('[data-a=skip],[data-a=ok]:not([disabled]),[data-a=go]:not([disabled]),.foot .lb-btn:not([disabled]),.lb-btn:not([disabled])'); if (o) o.click(); }); await sleep(200); continue; }
+    if (x.s === 'scene') await jsClick(page, '.lb-dq'); await sleep(60);
+  }
+  const s = await saveOf(page), left = await page.evaluate(r => { const E = window.DipLabEngine, C = window.DipLabContent; return r.bag.filter(id => !E.isSeed(r, C, id) && E.isGift(r, C, id)).length; }, s.run);
+  ok('飛的時候底下那排看得到、沒被面板蓋住', flew > 0 && hid === 0, { flew, hid }); ok('老闆說的張數＝真的留的張數', left === 5 - n && (left >= 5 ? /那五張/.test(line) : new RegExp('另外' + '零一兩三四'[left] + '張').test(line)), { line, left }); await ctx.close();
+}]);
+S.A12 = [['A12', async (W, H, ok) => {
+  const { ctx, page, errs } = await mk(W, H, 'fil', { seed: { pos: 4, aceId: undefined, ownIds: [] }, seen: { ace10: false }, patch: "delete s.run.aceId; delete s.seen.ace10; s.lastAce='heresy'; delete s.lastAceId;" }); await waitScreen(page, 'night', 20000); await sleep(1500); await clearSay(page);
+  const s1 = await saveOf(page); await jsClick(page, '.bag[data-a=bag]'); await sleep(500); await jsClick(page, '.lb-sheet.bag .a10sw'); await sleep(700);
+  const p = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.apxpick'); return { L: [...document.querySelectorAll('.apx-c')].map(x => [x.dataset.cid, x.classList.contains('sel')]), over: e ? e.scrollHeight - e.clientHeight : null }; });
+  ok("以前帶 '77 Live 的存檔：留著、面板三張、選中的是它、不捲", /77 live/.test(s1.run.aceId || '') && p.L.length === 3 && p.L.filter(x => x[1]).length === 1 && /77 live/.test(p.L.find(x => x[1])[0]) && p.over <= 0, { id: s1.run.aceId, p });
+  const pick = async k => { await jsClick(page, `.apx-c[data-cid*="${k}"]`); await sleep(200); await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(900); return (await saveOf(page)).run.aceId; };
+  const id2 = await pick('filth'); await clearSay(page); await jsClick(page, '.bag[data-a=bag]'); await sleep(400); await jsClick(page, '.lb-sheet.bag .a10sw'); await sleep(600); const id3 = await pick('77 live');
+  ok('換走了換得回來', id2 === ACES.fil[1] && /77 live/.test(id3 || '') && !errs.length, { id2, id3, errs }); await ctx.close();
+}]];
+S.A13 = [['A13', async (W, H, ok) => {
+  const { ctx, page, errs } = await mk(W, H, 'okc', { seed: { pos: 3, runNo: 3 }, patch: 's.seen.ace2={hall:1}' }); await waitScreen(page, 'night', 20000); await sleep(900); await clearSay(page);
+  await page.evaluate(() => { const e = [...document.querySelectorAll('button')].find(x => /暫停/.test(x.getAttribute('aria-label') || '')); if (e) e.click(); }); await sleep(600); const w1 = await jsClick(page, '[data-a=reset]'); await sleep(250); const w2 = await jsClick(page, '[data-a=reset]'); await sleep(1800);
+  const read = () => page.evaluate(() => { const s = localStorage.dipGameLab_v1 ? JSON.parse(localStorage.dipGameLab_v1) : null; return !!(s && s.seen && s.seen.ace2 && s.seen.ace2.hall); }), a = await read(); await page.reload(); await sleep(1800); const c = await read(); ok('清掉唱片櫃（含重新整理）：不會白送第二張', w1 && w2 && !a && !c && !errs.length, { w1, w2, a, c, errs }); await ctx.close();
+}]];
+for (const k of ['tut10', 'gift5', 'a100', 'a101', 'a102', 'a103', 'a104', 'a105', 'ace2']) (S.A14 = S.A14 || []).push(['A14 ' + k, async (W, H, ok) => {
+  const { ctx, page } = await newPage(b, W, H, { v9: '1' }), errs = []; page.on('pageerror', e => errs.push(e.message)); await openTitle(page, Q('&try=1')); await jsClick(page, '.lb-try-chip'); await sleep(500);
+  const hit = await page.evaluate(k => { const p = document.querySelector('.lb-try'), e = p && p.querySelector(`[data-t="${k}"]`), sec = p && [...p.querySelectorAll('.sec')].map(x => x.textContent)[0]; if (!e) return null; const t = e.textContent.replace(/\s+/g, ' ').trim(); e.click(); return { t, sec }; }, k); let x = null; const t0 = Date.now(), good = () => x && (k === 'tut10' ? x.s === 'duel' : k === 'ace2' ? /拿去聽聽/.test(x.say) : k === 'gift5' ? /night|duel/.test(x.s || '') : x.s === 'duel' && x.id === Object.values(ACES)[+k[3]][1]);   // a100–a105：直接開打、帶的就是那一張
+  while (hit && Date.now() - t0 < 20000) { await sleep(500); x = await page.evaluate(() => ({ s: window.__lab ? window.__lab.screen() : null, say: (document.querySelector('.ds-say.owner') || {}).textContent || '', id: ((JSON.parse(localStorage.dipGameLab_v1 || '{}').run) || {}).aceId || null })).catch(() => x); if (good()) break; }   // 按下去會重開頁面：那一瞬間問不到就下一輪再問
+  ok('試玩面板「' + (hit ? hit.t.slice(0, 24) : k) + '」到得了', !!hit && hit.sec === '這次改的：王牌' && good() && !errs.length, { hit, x, errs }); await ctx.close();
+}]);
+S.A15 = [['A15', async (W, H, ok) => {
+  const { ctx, page, errs } = await mk(W, H, 'zod', { q: '&fast=1', go: true, seed: { pos: 9, hp: 1, retryLeft: 0, level: 1 } }); await page.evaluate(() => window.__lab.forceLose()); let st = null, end = null; const t0 = Date.now();
+  while (Date.now() - t0 < 40000) {
+    const x = await page.evaluate(() => { const s = window.__lab.screen(), e = document.querySelector('.lb-strip'), on = e && e.getBoundingClientRect().width > 0; return { s, n: on ? +(/(\d+)\s*張/.exec(e.textContent) || [])[1] : null, slots: on ? e.querySelectorAll('.slot').length : 0, filled: on ? e.querySelectorAll('.slot.filled').length : 0, sum: [...document.querySelectorAll('.lb-sum li')].map(l => l.textContent.replace(/\s+/g, ' ').trim()) }; });
+    if (x.s === 'scene' && x.slots) st = x; if (x.s === 'end' && x.sum.length) { end = x; break; }
+    await page.evaluate(() => { const o = document.querySelector('.lb-dq.hasmenu .lb-dqopt[data-i="1"]'); if (o) { o.click(); return; } const w = document.querySelector('.lb-dq'); if (w) w.click(); }); await sleep(200);
+  }
+  const m = end && /收了\s*(\d+)\s*張/.exec(end.sum.join(' ')); ok('打輸那場戲底下：有幾張畫幾格、張數＝結算頁的張數', !!st && !!m && st.slots === st.n && st.filled === st.n && +m[1] === st.n && !errs.length, { st, end: end && end.sum, errs }); await ctx.close();
+}]];
+for (const ace of Object.keys(ACES)) (S.A16 = S.A16 || []).push(['A16 ' + ace, async (W, H, ok) => {
+  const { ctx, page } = await mk(W, H, ace, { go: true, seed: { pos: 7 } }); await openAce(page);
+  const m = await page.evaluate(() => { const s = document.querySelector('.dl .a10cap small'); if (!s) return null; const R = s.getBoundingClientRect(); return [...s.children].map(x => { const r = x.getBoundingClientRect(); return [x.textContent, r.top < R.bottom - 2 ? (x.scrollWidth > x.clientWidth + 1 ? '切一半' : '看得到') : '不寫']; }); });
+  ok('大封面底下那行沒有切一半的字、至少有專輯名', !!m && m.length >= 1 && m[0][1] === '看得到' && !m.some(x => x[1] === '切一半'), m); await ctx.close();
+}]);
+
+for (const [W, H] of sizes) {
+  const sz = W + 'x' + H, jobs = Object.keys(S).filter(k => !ONLY.length || ONLY.includes(k)).flatMap(k => S[k]);
+  await Promise.all(Array.from({ length: +(process.env.V10_P || 3) }, async () => { while (jobs.length) { const [nm, fn] = jobs.shift(); const ok = (t, c, d) => record(nm, sz, !!c, t + '　' + JSON.stringify(d == null ? '' : d).slice(0, 700)); try { await fn(W, H, ok); } catch (e) { ok('例外', false, String(e.stack || e).slice(0, 500)); } } }));
+}
+await b.close();
+const bad = results.filter(r => !r.ok); console.log(`\n${results.length - bad.length}/${results.length} PASS`); process.exit(bad.length ? 1 : 0);

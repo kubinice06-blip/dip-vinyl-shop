@@ -88,7 +88,7 @@
 
   // 頂點卡試做（?apex=1）：這張的能力（engine.abilityOf；不在名單＝null）。他丟的那張（牌桌他那格、上一手小列他那張）不露他王牌的能力
   function apexOf(o, opts) {
-    if (!CFG.apex || !o.ace || (opts && /^duel:(slot|last)-e$/.test(String(opts.from || '')))) return null;
+    if (!CFG.apex || !o.ace || (opts && /^duel:(slot|last|recap)-e$/.test(String(opts.from || '')))) return null;
     var E = W.DipLabEngine, C = W.DipLabContent;
     try {
       var run = CFG.run ? CFG.run() : null;          // 第 D 波棒二（?fac=1&apex=1）：帶派別的 run＝換一格之後的能力（engine.apexAbilityOf；沒有 run.fac＝跟 abilityOf 一樣）
@@ -130,6 +130,10 @@
     return '<div class="v8line ' + t.k + '" data-tut="info-v8">' + h + '</div>';
   }
   function apexHTML(A) {
+    var U9 = (((W.DipLabContent.v9 || {}).ace || {}).ui) || {};
+    if (U9.flip && W.DipLabEngine && typeof W.DipLabEngine.ace9 === 'function' && W.DipLabEngine.ace9(W.DipLabContent)) {          // v10 王牌：叫什麼、會做什麼、怎麼翻面（沒有時機小字、沒有等級）
+      return '<div class="apx ten" data-ab="' + esc(A.id) + '"><div class="k">王牌</div><div class="nm"><b>' + esc(A.name) + '</b></div><div class="tx">' + esc(A.text) + '</div><div class="enc" data-tut="info-enc">' + esc(U9.flip) + '</div></div>';
+    }
     var U = (W.DipLabContent.apexTrial || {}).ui || {}, tm = (U.timing || {})[A.timing] || '';
     var X = W.DipLabContent.assist;   // v6 第 3 段：封幾手的（seal params.n）寫「下一手」不寫「整場」
     if (A.op === 'seal' && A.params && A.params.n > 0 && X && X.on === true && X.ui && X.ui.tmNext) tm = X.ui.tmNext;

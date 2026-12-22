@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 2848（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 2952（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -868,7 +868,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・reclaimed | 《{album}》交還老闆 | 本規格新寫 | `shopUi.reclaimed` |
 | （畫面字）・sellNo | 算了 | 本規格新寫 | `shopUi.sellNo` |
 | （畫面字）・sellInfo | 唱片資訊 | 本規格新寫 | `shopUi.sellInfo` |
-| （畫面字）・bagSellMin | 背包至少留 {n} 張，台上才補得滿。 | 本規格新寫 | `shopUi.bagSellMin` |
+| （畫面字）・bagSellMin | 除了王牌，至少留 {n} 張，台上才補得滿。 | 本規格新寫 | `shopUi.bagSellMin` |
 | （畫面字）・goCounter | 去櫃檯賣唱片 | 本規格新寫 | `shopUi.goCounter` |
 | （畫面字）・bagNote | 不要的唱片：兩位客人之間，拿去櫃檯賣給老闆。 | 本規格新寫 | `shopUi.bagNote` |
 | （畫面字）・bagSellHint | 背包越塞越滿？拿去櫃檯賣給老闆，半價。 | 本規格新寫 | `shopUi.bagSellHint` |
@@ -891,7 +891,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・guestDone | 打過了 | 本規格新寫 | `trial.ui.guestDone` |
 | （畫面字）・guestCur | 下一位 | 本規格新寫 | `trial.ui.guestCur` |
 | （畫面字）・guestLater | 還沒輪到 | 本規格新寫 | `trial.ui.guestLater` |
-| （畫面字）・hasAce | 帶王牌 | 本規格新寫 | `trial.ui.hasAce` |
+| （畫面字）・hasAce | 帶 7 星 | 本規格新寫 | `trial.ui.hasAce` |
 | （畫面字）・hp | 聲望 {n}/{max} | 本規格新寫 | `trial.ui.hp` |
 | （畫面字）・heal | 聲望 +{n} | 本規格新寫 | `trial.ui.heal` |
 | （畫面字）・level | Lv {n} | 本規格新寫 | `trial.ui.level` |
@@ -938,7 +938,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・unlockProg | 流派 {n}／3 | 本規格新寫 | `trial.ui.unlockProg` |
 | （畫面字）・unlockNext | 下一派：{title} | 本規格新寫 | `trial.ui.unlockNext` |
 | （畫面字）・apexProg | 頂點唱片 {n}／{total} | 本規格新寫 | `trial.ui.apexProg` |
-| （畫面字）・bossCarry | 帶的王牌《{album}》 | 本規格新寫 | `trial.ui.bossCarry` |
+| （畫面字）・bossCarry | 帶著 7 星《{album}》 | 本規格新寫 | `trial.ui.bossCarry` |
 | （畫面字）・bossUnlock | 打贏他，解鎖{title} | 本規格新寫 | `trial.ui.bossUnlock` |
 | （畫面字）・bossCollect | 打贏他，這張就收進唱片櫃 | 本規格新寫 | `trial.ui.bossCollect` |
 | （畫面字）・tierRow | 試煉階級 | 本規格新寫 | `trial.ui.tierRow` |
@@ -1915,7 +1915,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・readWhy | 他想抓你上一手。 | 本規格新寫 | `v7.ui.readWhy` |
 | （畫面字）・bigTurn | 翻盤 | 本規格新寫 | `v7.ui.bigTurn` |
 | （畫面字）・bigSaw | 看穿 | 本規格新寫 | `v7.ui.bigSaw` |
-| （畫面字）・bigAce | 打穿王牌 | 本規格新寫 | `v7.ui.bigAce` |
+| （畫面字）・bigAce | 剋中 7 星 | 本規格新寫 | `v7.ui.bigAce` |
 | （畫面字）・nightMain | 主打{a} | 本規格新寫 | `v7.ui.nightMain` |
 | （畫面字）・guestMain | 主打：{attr} | 本規格新寫 | `v7.ui.guestMain` |
 | （畫面字）・luRow | 這一輪上場 | 本規格新寫 | `v7.ui.luRow` |
@@ -2095,11 +2095,120 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・deckGotN | 《{album}》等 {k} 張聽膩了（−{n}） | 本規格新寫 | `v9.duel.ui.deckGotN` |
 | （畫面字）・deckGot | ，冬瓜茶能回滿一張 | 本規格新寫 | `v9.duel.ui.deckGot` |
 | （畫面字）・deckDoc | 常出的也能整新。 | 本規格新寫 | `v9.duel.ui.deckDoc` |
-| （畫面字）・trySec | 這次改的 | 本規格新寫 | `v9.duel.ui.trySec` |
-| （畫面字）・tryDeck | 帶唱片上場：背包 10 張 | 本規格新寫 | `v9.duel.ui.tryDeck` |
+| （畫面字）・trySec | 輪流上場 | 本規格新寫 | `v9.duel.ui.trySec` |
+| （畫面字）・tryDeck | 帶唱片上場：10 張＋王牌 | 本規格新寫 | `v9.duel.ui.tryDeck` |
 | （畫面字）・tryDeckSub | 五張在台上、五張在背包，出一張補一張 | 本規格新寫 | `v9.duel.ui.tryDeckSub` |
 | （畫面字）・tryBack | 換輪每張回 {n} 格、整輪沒出的回滿 | 本規格新寫 | `v9.duel.ui.tryBack` |
 | （畫面字）・rule | 他出的一定是他說要出的那張，或掛著也可能的那張。 | 本規格新寫 | `v9.duel.ui.rule` |
+
+## v9・畫面字（ace；{x} 由畫面代入）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・tag | 新 | 本規格新寫 | `v9.ace.ui.tag` |
+| （畫面字）・go | 播這張 | 本規格新寫 | `v9.ace.ui.go` |
+| （畫面字）・goB | 播 B 面 | 本規格新寫 | `v9.ace.ui.goB` |
+| （畫面字）・sideA | A 面 | 本規格新寫 | `v9.ace.ui.sideA` |
+| （畫面字）・sideB | B 面 | 本規格新寫 | `v9.ace.ui.sideB` |
+| （畫面字）・hold | 按住看唱片資訊 | 本規格新寫 | `v9.ace.ui.hold` |
+| （畫面字）・st.can | 可以播 | 本規格新寫 | `v9.ace.ui.st.can` |
+| （畫面字）・st.hold | 先留著 | 本規格新寫 | `v9.ace.ui.st.hold` |
+| （畫面字）・st.live | 正在播 | 本規格新寫 | `v9.ace.ui.st.live` |
+| （畫面字）・st.done | 播過了 | 本規格新寫 | `v9.ace.ui.st.done` |
+| （畫面字）・st.lock | 要看穿他 | 本規格新寫 | `v9.ace.ui.st.lock` |
+| （畫面字）・tile.heal | 補回 {n} | 本規格新寫 | `v9.ace.ui.tile.heal` |
+| （畫面字）・tile.cut | 拿走 {n} 張 | 本規格新寫 | `v9.ace.ui.tile.cut` |
+| （畫面字）・tile.live | ♪ 正在播 | 本規格新寫 | `v9.ace.ui.tile.live` |
+| （畫面字）・tile.used | 看穿他／再播一次 | 本規格新寫 | `v9.ace.ui.tile.used` |
+| （畫面字）・tile.done | 播過了 | 本規格新寫 | `v9.ace.ui.tile.done` |
+| （畫面字）・tile.twice | ×2 | 本規格新寫 | `v9.ace.ui.tile.twice` |
+| （畫面字）・why.full | 聲望是滿的 | 本規格新寫 | `v9.ace.ui.why.full` |
+| （畫面字）・why.none | 先留著 | 本規格新寫 | `v9.ace.ui.why.none` |
+| （畫面字）・why.mute | 他沒說 | 本規格新寫 | `v9.ace.ui.why.mute` |
+| （畫面字）・why.dup | ♪ 正在播 | 本規格新寫 | `v9.ace.ui.why.dup` |
+| （畫面字）・off.live | 正在播 | 本規格新寫 | `v9.ace.ui.off.live` |
+| （畫面字）・off.used | 看穿他／再播 | 本規格新寫 | `v9.ace.ui.off.used` |
+| （畫面字）・off.done | 播過了 | 本規格新寫 | `v9.ace.ui.off.done` |
+| （畫面字）・off.full | 聲望／是滿的 | 本規格新寫 | `v9.ace.ui.off.full` |
+| （畫面字）・off.none | 先留著 | 本規格新寫 | `v9.ace.ui.off.none` |
+| （畫面字）・off.mute | 先留著 | 本規格新寫 | `v9.ace.ui.off.mute` |
+| （畫面字）・off.dup | 正在播 | 本規格新寫 | `v9.ace.ui.off.dup` |
+| （畫面字）・now.live | 正在播。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.live` |
+| （畫面字）・now.liveStay | 播到你剋中他為止。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.liveStay` |
+| （畫面字）・now.used | 他唬你、你照樣剋中他，就能播 B 面。 | 本規格新寫 | `v9.ace.ui.now.used` |
+| （畫面字）・now.usedOpen | 不靠王牌看穿他一次，就能播 B 面。 | 本規格新寫 | `v9.ace.ui.now.usedOpen` |
+| （畫面字）・now.done | 播過了，下一位客人再播。 | 本規格新寫 | `v9.ace.ui.now.done` |
+| （畫面字）・now.full | 聲望是滿的，先留著。 | 本規格新寫 | `v9.ace.ui.now.full` |
+| （畫面字）・now.none | 他剩沒幾張了，先留著。 | 本規格新寫 | `v9.ace.ui.now.none` |
+| （畫面字）・now.mute | 他沒說要出哪張，先留著。 | 本規格新寫 | `v9.ace.ui.now.mute` |
+| （畫面字）・now.dup | 正在播。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.dup` |
+| （畫面字）・now.heal | 現在播：聲望 {from} → {to} | 本規格新寫 | `v9.ace.ui.now.heal` |
+| （畫面字）・now.deckCut | 現在播：他手上剩 {to} 張 | 本規格新寫 | `v9.ace.ui.now.deckCut` |
+| （畫面字）・now.deckCutHit | 現在播：他手上剩 {to} 張，聲望 −{hit} | 本規格新寫 | `v9.ace.ui.now.deckCutHit` |
+| （畫面字）・now.resay | 現在播：他說的那張{a}不准出 | 本規格新寫 | `v9.ace.ui.now.resay` |
+| （畫面字）・now.resay0 | 現在播：他得換一張 | 本規格新寫 | `v9.ace.ui.now.resay0` |
+| （畫面字）・now.reveal2 | 現在播：兩張裡，他真的要出哪張 | 本規格新寫 | `v9.ace.ui.now.reveal2` |
+| （畫面字）・now.reveal3 | 現在播：三張裡，他真的要出哪張 | 本規格新寫 | `v9.ace.ui.now.reveal3` |
+| （畫面字）・now.revealAny | 現在播：他真的要出哪張 | 本規格新寫 | `v9.ace.ui.now.revealAny` |
+| （畫面字）・now.reveal1 | 他只掛一張，出的就是那張。 | 本規格新寫 | `v9.ace.ui.now.reveal1` |
+| （畫面字）・now.theirStar | 現在播：台上多 {n} 張剋得動 | 本規格新寫 | `v9.ace.ui.now.theirStar` |
+| （畫面字）・now.theirUp | 現在播：剋中他，扣更多 | 本規格新寫 | `v9.ace.ui.now.theirUp` |
+| （畫面字）・now.theirMay | 現在播：他改出{a}，多 {n} 張剋得動 | 本規格新寫 | `v9.ace.ui.now.theirMay` |
+| （畫面字）・now.theirNone | 這一手播了也沒差。 | 本規格新寫 | `v9.ace.ui.now.theirNone` |
+| （畫面字）・now.theirAny | 現在播：下一次剋他，一定剋得動 | 本規格新寫 | `v9.ace.ui.now.theirAny` |
+| （畫面字）・now.theirStay | 這一手剋不到他，會播到你剋中他為止。 | 本規格新寫 | `v9.ace.ui.now.theirStay` |
+| （畫面字）・big.heal | 聲望 +{n} | 本規格新寫 | `v9.ace.ui.big.heal` |
+| （畫面字）・big.resay | 那張不准出！ | 本規格新寫 | `v9.ace.ui.big.resay` |
+| （畫面字）・big.theirStar | 一定剋得動！ | 本規格新寫 | `v9.ace.ui.big.theirStar` |
+| （畫面字）・big.deckCut | 拿走他 {n} 張！ | 本規格新寫 | `v9.ace.ui.big.deckCut` |
+| （畫面字）・big.reveal | 他真的要出這張！ | 本規格新寫 | `v9.ace.ui.big.reveal` |
+| （畫面字）・opened | 他說{hint}，其實出{e}。 | 本規格新寫 | `v9.ace.ui.opened` |
+| （畫面字）・openedKey | 『{key}』是{hint}，他其實出{e}。 | 本規格新寫 | `v9.ace.ui.openedKey` |
+| （畫面字）・lit | 王牌翻到 B 面，再播一次 | 本規格新寫 | `v9.ace.ui.lit` |
+| （畫面字）・litPre | 王牌播完，還能播 B 面 | 本規格新寫 | `v9.ace.ui.litPre` |
+| （畫面字）・first | 看到沒？看穿他，唱片就翻到 B 面，再播一次。 | 本規格新寫 | `v9.ace.ui.first` |
+| （畫面字）・real | 他真的要出 | 本規格新寫 | `v9.ace.ui.real` |
+| （畫面字）・realTail | 這張 | 本規格新寫 | `v9.ace.ui.realTail` |
+| （畫面字）・realAria | 他真的要出{t}，{a} {n} 星 | 本規格新寫 | `v9.ace.ui.realAria` |
+| （畫面字）・ban | 不准出 | 本規格新寫 | `v9.ace.ui.ban` |
+| （畫面字）・banAria | {a}那張這一手不准出 | 本規格新寫 | `v9.ace.ui.banAria` |
+| （畫面字）・cut | 拿走了 | 本規格新寫 | `v9.ace.ui.cut` |
+| （畫面字）・backAce | 7 星 | 本規格新寫 | `v9.ace.ui.backAce` |
+| （畫面字）・pick | 這張是你的王牌，一場幫你一次。 | 本規格新寫 | `v9.ace.ui.pick` |
+| （畫面字）・pickAb | {text} | 本規格新寫 | `v9.ace.ui.pickAb` |
+| （畫面字）・flip | 看穿他，翻到 B 面，再播一次。 | 本規格新寫 | `v9.ace.ui.flip` |
+| （畫面字）・flipOpen | 自己看穿他，翻到 B 面，再播一次。 | 本規格新寫 | `v9.ace.ui.flipOpen` |
+| （畫面字）・swapTitle | 「帶哪一張？」 | 本規格新寫 | `v9.ace.ui.swapTitle` |
+| （畫面字）・swapGo | 帶這張 | 本規格新寫 | `v9.ace.ui.swapGo` |
+| （畫面字）・swapSame | 還是帶這張 | 本規格新寫 | `v9.ace.ui.swapSame` |
+| （畫面字）・two.say | 「你常播那張。這張也拿去聽聽。」 | 本規格新寫 | `v9.ace.ui.two.say` |
+| （畫面字）・two.got | 多了一張王牌：《{album}》，在背包裡換。 | 本規格新寫 | `v9.ace.ui.two.got` |
+| （畫面字）・two.left | 播了王牌又打贏，再 {n} 場，老闆就再給你一張。 | 本規格新寫 | `v9.ace.ui.two.left` |
+| （畫面字）・two.bag | 換王牌 | 本規格新寫 | `v9.ace.ui.two.bag` |
+| （畫面字）・two.swap | 換一張王牌 | 本規格新寫 | `v9.ace.ui.two.swap` |
+| （畫面字）・two.swapSub | 帶《{album}》 | 本規格新寫 | `v9.ace.ui.two.swapSub` |
+| （畫面字）・two.later | 想換別派？下一趟開門前再說。 | 本規格新寫 | `v9.ace.ui.two.later` |
+| （畫面字）・swapTier | 換別派，老闆送的唱片也跟著換。 | 本規格新寫 | `v9.ace.ui.swapTier` |
+| （畫面字）・rule | 王牌不用出，一場播一次；看穿他，翻到 B 面再播一次。 | 本規格新寫 | `v9.ace.ui.rule` |
+| （畫面字）・ruleSpar | 王牌不用出，一場播一次。 | 本規格新寫 | `v9.ace.ui.ruleSpar` |
+| （畫面字）・gift | 老闆送的 | 本規格新寫 | `v9.ace.ui.gift` |
+| （畫面字）・giftFirst | 「先用我送你的五張。」 | 本規格新寫 | `v9.ace.ui.giftFirst` |
+| （畫面字）・giftKeep | 「那五張，也替你留著。」 | 本規格新寫 | `v9.ace.ui.giftKeep` |
+| （畫面字）・giftKeepN | 「另外{n}張，也替你留著。」 | 本規格新寫 | `v9.ace.ui.giftKeepN` |
+| （畫面字）・miss | 這場的王牌還沒播。 | 本規格新寫 | `v9.ace.ui.miss` |
+| （畫面字）・tryk.sec | 這次改的：王牌 | 本規格新寫 | `v9.ace.ui.tryk.sec` |
+| （畫面字）・tryk.tut | 重看開場教學 | 本規格新寫 | `v9.ace.ui.tryk.tut` |
+| （畫面字）・tryk.tutSub | 最後一手換成：先播王牌，再出一張 | 本規格新寫 | `v9.ace.ui.tryk.tutSub` |
+| （畫面字）・tryk.one | 從第 1 位重來 | 本規格新寫 | `v9.ace.ui.tryk.one` |
+| （畫面字）・tryk.oneSub | 放棄這一趟；第 1 位，台上就是老闆送的五張 | 本規格新寫 | `v9.ace.ui.tryk.oneSub` |
+| （畫面字）・tryk.ace | 王牌《{album}》 | 本規格新寫 | `v9.ace.ui.tryk.ace` |
+| （畫面字）・tryk.aceGo | 王牌換成《{album}》，在最右邊那一格。 | 本規格新寫 | `v9.ace.ui.tryk.aceGo` |
+| （畫面字）・tryk.two | 老闆再給一張王牌 | 本規格新寫 | `v9.ace.ui.tryk.two` |
+| （畫面字）・tryk.twoSub | 直接給：看老闆怎麼說，再到背包裡換 | 本規格新寫 | `v9.ace.ui.tryk.twoSub` |
+| （畫面字）・box.slot | 王牌 | 本規格新寫 | `v9.ace.ui.box.slot` |
+| （畫面字）・box.use | 播這張 | 本規格新寫 | `v9.ace.ui.box.use` |
+| （畫面字）・box.eAceNote | 他這張是 7 星。 | 本規格新寫 | `v9.ace.ui.box.eAceNote` |
+| （畫面字）・box.healToast | 聲望 +{n} | 本規格新寫 | `v9.ace.ui.box.healToast` |
 
 ## v9・盆栽養成（特寫小卡、吐司、老闆三句、分株確認單；{x} 由畫面代入）
 

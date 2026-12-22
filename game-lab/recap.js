@@ -64,7 +64,7 @@
     if (L.script) c.script = true;
     if (L.trick) c.trick = L.trick;                       // v9 換花樣：那一手騙的是哪一種（結果句）
     if ('apex' in L) c.apex = L.apex;
-    if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）
+    if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry, any: !!L.enc.any };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）
     if (L.tag && typeof L.tag === 'object' && L.tag.k) c.tag = Object.assign({ k: L.tag.k, to: L.tag.to, n: L.tag.n | 0 }, L.tag.flip === true ? { flip: true } : {});   // v8 唱片籤這手生效了（log.tag；v8.1 R8 這場紀錄接小籤；v8.2 S6 簽名那手真的翻面＝flip）
     return c;
   }
@@ -80,6 +80,8 @@
     const n = t.n | 0; if (!n) return null;
     return { k: t.k, name, chip: fill(U.chip || '{name} {d}', { name, d: (n > 0 ? '+' : '−') + Math.abs(n) }) };
   }
+  // v10：他帶的那張照舊 7 星比星＝寫「7 星」、黑白（你的王牌才叫王牌、金色）。這一場有沒有開 v10＝C.v9.ace.on
+  function ace7() { const Cn = window.DipLabContent, En = window.DipLabEngine, A = Cn && En && En.ace9 ? En.ace9(Cn) : null; return A && A.ui && A.ui.backAce || ''; }
   function rowsOf(log, ctx) {
     ctx = ctx || {};
     const D = window.DipLabDuel, F = D && D._fmt;
@@ -133,7 +135,7 @@
     const l3 = ct.l3 && ct.l3 !== String(ct.rule || '').replace(/[，,]\s*$/, '。') ? ct.l3 : '';
     const side = (s, d) => {
       const lab = d.card ? t('rcCover', { t: title(d.card) }) : '';
-      const cv = `<span class="cvb${d.card ? '' : ' none'}">${cover(d.card)}${d.ace ? `<span class="acetag">${esc(t('aceWord'))}</span>` : ''}</span>`;
+      const cv = `<span class="cvb${d.card ? '' : ' none'}">${cover(d.card)}${d.ace ? `<span class="acetag${s === 'e' && ace7() ? ' s7' : ''}">${esc(s === 'e' && ace7() || t('aceWord'))}</span>` : ''}</span>`;
       return `<div class="rc-cd ${s}">${d.card ? `<button type="button" class="cvbtn" data-rc-card="${s}" aria-label="${esc(lab)}">${cv}</button>` : cv}`
         + `<div class="ct"><span class="who">${esc(t(s === 'e' ? 'he' : 'you'))}<span class="${d.attr}">${ZH[d.attr] || ''} <span class="num">${esc(num(d.star))}</span></span></span>`
         + (d.card ? `<span class="al">${esc(d.card.album || '')}</span><span class="ar">${esc(d.card.artist || '')}</span>` : '') + `</div></div>`;

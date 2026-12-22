@@ -162,17 +162,21 @@ small{font-size:inherit;}
    （v9 快修輪 e2e-bump 量到；改之前就這樣，舊的 e2e-fb1 F4 只跑 390／375 沒照到）。左右內距與跟相剋圖的間隔各收一點，內文多 10 px，回到兩行 */
 @media (max-width:374px){.lb-sheet.tutintro .row{gap:6px;}.lb-sheet.tutintro .say{padding-left:9px;padding-right:9px;}}
 @keyframes lbBlink{0%,100%{opacity:1;}50%{opacity:0;}}
-/* 包包條（點一格＝唱片資訊：B06） */
-.lb-strip{flex:none;height:44px;display:flex;align-items:center;gap:4px;padding:0 10px 4px;position:relative;font-family:var(--zh);}
-.lb-strip .lab{font-size:10px;font-weight:700;color:var(--gray2);flex:none;margin-right:2px;}
-.lb-strip .slot{flex:0 1 30px;min-width:0;height:30px;border:1px dashed #bbb;position:relative;overflow:hidden;background:#fafafa;-webkit-touch-callout:none;}
-.lb-strip .slot.ace{flex-basis:34px;height:34px;border-color:var(--gold);}
-.lb-strip .slot img{width:100%;height:100%;object-fit:cover;}
-.lb-strip .slot.filled{border-style:solid;border-color:var(--ink);cursor:pointer;}
-.lb-strip .slot.junk{opacity:.85;}
-.lb-strip .sep{width:1px;height:28px;background:var(--line);margin:0 2px;}
-.lb-strip .slot.more{display:grid;place-items:center;border-style:solid;border-color:var(--ink);background:#fff;font:700 10px 'Space Mono',monospace;color:var(--ink);letter-spacing:-.02em;}   /* 包包超過 8 張：第 8 格「+N」（店主 11-16 包包不限張數） */
-.lb-strip .tag{font-size:10px;color:var(--gray2);white-space:nowrap;margin-left:4px;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+/* 底下那排（v10；店主 2026-12-22「還有九張專輯 但下面總是只有八格」）：左邊「背包 n 張」、中間每張一格、最右邊王牌（金框＋直排「王牌」）。
+   每一格要 34 px（30 的封面＋4 的縫）；放不下就一起縮＝後一張疊在前一張上面，最後一張照舊整張。點一格＝唱片資訊（B06） */
+.lb-strip{flex:none;height:44px;display:flex;align-items:center;gap:6px;padding:0 10px 4px;position:relative;font-family:var(--zh);--sc:30px;}
+.lb-strip.none{visibility:hidden;}
+.lb-strip .lab{flex:none;display:grid;font-size:12px;line-height:15px;color:var(--ink);white-space:nowrap;}
+.lb-strip .lab b{font-weight:700;}
+.lb-strip .lab i{font-style:normal;color:var(--gray2);}
+.lb-strip .cells{flex:1 1 0;min-width:0;display:flex;align-items:center;}
+.lb-strip .slot{flex:0 1 calc(var(--sc) + 4px);min-width:0;height:var(--sc);position:relative;-webkit-touch-callout:none;}
+.lb-strip .slot:last-child{flex:0 0 var(--sc);}
+.lb-strip .slot img{position:absolute;left:0;top:0;width:var(--sc);height:var(--sc);object-fit:cover;border:1px solid var(--ink);box-shadow:-1px 0 0 #fff;box-sizing:border-box;}
+.lb-strip .slot.filled{cursor:pointer;}
+.lb-strip .acelab{flex:none;font-size:12px;line-height:14px;font-weight:700;color:var(--gold-ink);text-align:center;}
+.lb-strip>.slot.ace{--sc:34px;flex:0 0 34px;height:34px;}
+.lb-strip>.slot.ace.filled img{border:2px solid var(--gold);box-shadow:none;}
 .lb-fly{position:fixed;z-index:60;background-size:cover;background-position:center;border:1px solid var(--ink);pointer-events:none;}
 
 /* ---------- 封面、三軸 ---------- */
@@ -327,8 +331,7 @@ small{font-size:inherit;}
   font:700 14px/24px var(--zh);text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none;}
 .lb-sheet.seeds .lb-sdempty{margin:12px 0;}
 .lb-sheet.seeds .hd .cnt{font:700 13px 'Space Mono',var(--zh);}
-/* 包包裡從唱片櫃帶來的（種子）：包包條金色虛線框、包包面板小籤 */
-.lb-strip .slot.seed.filled{border-color:var(--gold);border-width:2px;}
+/* 背包裡從唱片櫃帶來的（種子）：背包面板小籤 */
 .lb-ct .sdtag{margin-top:2px;font-size:9px;font-weight:700;color:var(--gold-ink);text-align:center;letter-spacing:.02em;white-space:nowrap;}   /* 深金字：白底對比 ≥4.5（審查 #10） */
 /* 包包面板（包包不限張數，店主 11-16）：張數多了面板自己捲、標題列（張數、錢、✕）黏在上面；兩位客人之間每張底下「賣 $n」，
    點了底下那條（sticky）先問「賣掉《…》？」才賣。老闆送的標灰字小籤、不給賣；包包剩 5 張鈕停用、說明那行變紅 */
@@ -395,7 +398,7 @@ small{font-size:inherit;}
 @media (max-height:600px){
   .lb-dq{margin:12px 6px 4px;padding:12px 12px 14px;font-size:14px;line-height:1.75;min-height:84px;}
   .lb-strip{height:38px;}
-  .lb-strip .slot{height:26px;flex-basis:26px;} .lb-strip .slot.ace{height:30px;flex-basis:30px;}
+  .lb-strip{--sc:26px;} .lb-strip .lab{line-height:14px;} .lb-strip>.slot.ace{--sc:30px;flex-basis:30px;height:30px;}
   .lb-tbtns{padding-top:8px;gap:6px;}
   .lb-btn.big{min-height:46px;}
   .lb-trio{gap:8px;}
@@ -1794,9 +1797,73 @@ body[data-screen="duel"] .lb-try-chip{left:auto;right:140px;top:5px;}   /* 對�
 .pl-pop .pl-nm.no{border-color:#b9b09a;color:#6b6457;font-weight:400;}
 /* 老闆那三句（第一次澆水、提醒澆水、分株；ui.js plantSay）：不等點、到你下一個動作才收（照 v8 第一次那幾句 .v8s）＝跟 v7s／v8s 同一層，疊在名牌與特寫小卡上面 */
 .ds-say.owner.pls{z-index:7;}
+/* 老闆講王牌的那兩句（第一次看穿、「先用我送你的五張。」；ui.js stageSay 'owner a10s'）：對決裡舞台矮，泡泡會落在「你」與客人的名牌上，字不能被名牌蓋住 */
+.ds-say.owner.a10s{z-index:7;}
 /* 分株的確認單（P11；ui.js plantSplitAsk）：浮在舞台下緣的小單子，樣子照切磋邀請那一張（標題＋✕、兩行字、兩顆 52 px 的鈕）。字 12 級以上 */
 .lb-sheet.float.plsplit .pl-ask{margin-top:6px;}
 .lb-sheet.float.plsplit .pl-ask p{margin:0;font-size:13px;line-height:1.6;color:#333;word-break:normal;line-break:strict;}
 .lb-sheet.float.plsplit .two{margin-top:10px;}
 .lb-sheet.float.plsplit .two .lb-btn{min-height:52px;height:52px;}
 .lb-sheet.float.plsplit .hd .x{height:44px;margin:-6px -8px -6px 0;}
+/* v10 面板 */   /* 王牌融進遊戲（店主 2026-12-22）：背包鈕上的王牌小封面、背包面板金框、挑王牌、老闆的五張、點老闆、換王牌 */
+.lb-bagline .bag .bga[hidden]{display:none;}
+.lb-bagline .bag .bga{flex:none;display:inline-block;width:24px;height:24px;margin-right:6px;vertical-align:-7px;object-fit:cover;border:2px solid var(--gold);background:#fff;}
+.lb-sheet.float.bag .acet .lb-cv{outline:3px solid var(--gold);outline-offset:0;}
+.lb-sheet.float.bag .lb-pick .acet .a10sw{font-size:12px;}
+.lb-ct .afx{display:block;margin-top:3px;font:700 12px/16px var(--zh);color:var(--ink);text-align:center;white-space:nowrap;}   /* v10：背包裡的王牌，封面下寫它會做什麼 */
+.lb-ct .sdtag.at{margin-top:4px;font-size:12px;line-height:17px;color:#fff;background:var(--gold);letter-spacing:.08em;}
+.lb-ct .acex .al.one.ab10{font-size:12px;line-height:17px;color:#333;white-space:nowrap;}
+.lb-sheet.acepick .note.detail.ten{margin-top:8px;font-size:13px;line-height:1.55;color:#333;}
+.lb-sheet.acepick .note.detail.ten .wh{display:block;font-size:14px;line-height:1.5;color:var(--ink);}
+.lb-sheet.acepick .note.detail.ten .ab{display:block;}
+.lb-sheet.acepick .note.detail.ten .ab b{color:var(--cream-ink,#5a4a10);}
+.lb-sheet.acepick .note.detail.ten .fp{display:flex;align-items:center;margin-top:3px;font-size:12px;color:var(--gray2);}
+/* 老闆送的那五張：一頁看得完（封面小一點，名字與星數同一行、一句話最多兩行） */
+.lb-recs.five{gap:7px;}
+.lb-recs.five .rc .lb-cv{width:46px !important;height:46px !important;}
+.lb-recs.five .rc .t{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;}
+.lb-recs.five .rc .al{order:1;flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lb-recs.five .rc .ar{order:2;flex:1 1 0;min-width:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;}
+.lb-recs.five .rc .stars{order:3;flex:none;margin-top:0;}
+.lb-recs.five .rc .pt{order:4;flex-basis:100%;margin-top:1px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+/* 點老闆：你帶著的那張，跟它會做什麼 */
+.lb-sheet.owner.ten .ow-ace{display:flex;gap:12px;align-items:center;margin:8px 0 2px;flex:none;}
+.lb-sheet.owner.ten .ow-ace .lb-cv{flex:none;width:84px;height:84px;border:3px solid var(--gold);}
+.lb-sheet.owner.ten .ow-ace .t{min-width:0;flex:1;}
+.lb-sheet.owner.ten .ow-ace .k{display:inline-block;padding:0 7px;font-size:12px;line-height:18px;letter-spacing:.08em;color:#fff;background:var(--gold);}
+.lb-sheet.owner.ten .ow-ace .al{margin-top:3px;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lb-sheet.owner.ten .ow-ace .tx{margin:3px 0 0;font-size:13px;line-height:1.5;color:#333;}
+.lb-sheet.owner.ten .ow-ace .lf{margin:3px 0 0;font-size:12px;line-height:1.45;color:var(--gray2);}
+.lb-sheet.owner.ten .two{margin-top:10px;}
+/* 換王牌：兩張大封面，下面寫它會做什麼 */
+.lb-sheet.apxpick.ten .apx-tabs[hidden]{display:none;}
+.lb-sheet.apxpick.ten .apx-grid{max-width:304px;gap:16px;}
+.lb-sheet.apxpick.ten .apx-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:336px;gap:12px;}   /* 舊存檔多一張以前帶過的 */
+.lb-sheet.apxpick.ten .apx-c .nm{margin-top:5px;font-size:14px;line-height:19px;}
+.lb-sheet.apxpick.ten .apx-det{min-height:calc(2 * 1.55em);font-size:13px;}
+.lb-sheet.apxpick.ten .apx-enc{font-size:13px;}
+.lb-sheet.apxpick.ten .apx-sw{font-size:12px;}
+@media (max-height:600px){
+  .lb-recs.five{gap:5px;}
+  .lb-recs.five .rc .lb-cv{width:42px !important;height:42px !important;}
+  .lb-sheet.owner.ten .ow-ace .lb-cv{width:72px;height:72px;}
+  .lb-sheet.apxpick.ten .apx-grid{max-width:236px;gap:12px;}
+  .lb-sheet.apxpick.ten .apx-grid.n3{max-width:300px;gap:10px;}
+  .lb-sheet.apxpick.ten .apx-det{font-size:12px;}
+}
+/* v10：規則卡少了翻面那一段，說明字都放到 12 級；761–880 高的視窗（一般筆電）三角收小，不捲 */
+.lb-help .lb-rules.a10 .rrel,.lb-help .lb-rules.a10 .rrel.rlu,.lb-help .lb-rules.a10 .rwhy,.lb-help .lb-rules.a10 .rfoot{font-size:12px;}
+.lb-help:has(.lb-rules.a10) .lb-h3,.lb-help:has(.lb-rules.a10) .lb-learned span{font-size:12px;}
+.lb-rules.a10 .ln{display:block;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;}
+@media (min-height:761px) and (max-height:880px){ .lb-help .lb-rules.a10 .tri{max-width:200px;} }
+@media (min-height:881px) and (max-height:960px){ .lb-help .lb-rules.a10 .tri{max-width:216px;} }
+@media (min-height:601px) and (max-height:700px){   /* 學會六張小卡也不捲（360×640、390×664）：字級不動，只收行距與間距 */
+  .lb-help .lb-rules.a10 .rl li{padding:2px 0;line-height:1.36;}
+  .lb-help .lb-rules.a10 .rrel,.lb-help .lb-rules.a10 .rwhy{margin-top:3px;line-height:1.35;}
+  .lb-help .lb-rules.a10 .rrel.rv7{margin:3px 0 2px;}
+  .lb-help .lb-rules.a10 .rfoot{margin-top:2px;line-height:1.35;}
+  .lb-help:has(.lb-rules.a10) .lb-h3{margin:4px 0 3px;line-height:1.2;}
+  .lb-help:has(.lb-rules.a10) .lb-learned{gap:3px 4px;}
+  .lb-help:has(.lb-rules.a10) .lb-learned span{padding:0 5px;}
+  .lb-help:has(.lb-rules.a10) .mfoot{margin-top:5px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px));}
+}

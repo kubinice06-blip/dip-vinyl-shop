@@ -36,16 +36,16 @@
 #tut .tut-bub .av,#tutTip .tut-bub .av{position:absolute;left:8px;top:8px;width:34px;height:34px;box-sizing:border-box;background:#f3efe6;border:1px solid var(--ink,#111);
   display:flex;align-items:center;justify-content:center;overflow:hidden}
 #tut .tut-bub .av svg,#tutTip .tut-bub .av svg{display:block;image-rendering:pixelated;image-rendering:-webkit-optimize-contrast}
-#tut .tut-bub .who,#tutTip .tut-bub .who{display:block;font-size:10px;color:var(--gold,#b8860b);font-weight:700;letter-spacing:.12em;line-height:14px}
+#tut .tut-bub .who,#tutTip .tut-bub .who{display:block;font-size:12px;color:var(--gold,#b8860b);font-weight:700;letter-spacing:.12em;line-height:14px}
 #tut .tut-bub .tx,#tutTip .tut-bub .tx{display:block;font-size:15px;font-weight:700;line-height:22px;letter-spacing:.03em;line-break:strict;word-break:normal;overflow-wrap:normal}
 #tut .tut-bub .tx b,#tutTip .tut-bub .tx b{font-weight:700}
 #tut .tut-bub .tx b.c,#tutTip .tut-bub .tx b.c{color:var(--c,#1f5fae)}
 #tut .tut-bub .tx b.o,#tutTip .tut-bub .tx b.o{color:var(--o,#6a3fa0)}
 #tut .tut-bub .tx b.h,#tutTip .tut-bub .tx b.h{color:var(--h,#c11628)}
-#tut .tut-bub.warn{border-color:var(--red,#c11628)}
-#tut .tut-bub.warn .tx{color:var(--red,#c11628)}
+#tut .tut-bub.warn{border-color:#c25700}
+#tut .tut-bub.warn .tx{color:#c25700}
 @media (max-width:370px){#tut .tut-bub,#tutTip .tut-bub{padding-right:22px}}
-#tut .tut-bub .nx{position:absolute;right:8px;bottom:5px;font-size:11px;line-height:1;-webkit-animation:tutBlink 1s steps(2,start) infinite;animation:tutBlink 1s steps(2,start) infinite}
+#tut .tut-bub .nx{position:absolute;right:8px;bottom:5px;font-size:12px;line-height:1;-webkit-animation:tutBlink 1s steps(2,start) infinite;animation:tutBlink 1s steps(2,start) infinite}
 @-webkit-keyframes tutBlink{50%{opacity:0}}
 @keyframes tutBlink{50%{opacity:0}}
 #tut .tut-bub::after{content:'';position:absolute;width:10px;height:10px;background:#fff;border-right:2px solid var(--ink,#111);border-bottom:2px solid var(--ink,#111);
@@ -67,7 +67,7 @@
 #tutTip .tut-tip{border-color:var(--gold,#b8860b);min-height:48px;padding-top:6px;padding-bottom:7px;background:rgba(255,255,255,.97)}
 #tutTip .tut-tip .tx{font-size:14px;line-height:20px}
 /* 等點的小提示（12-10 店主試玩回饋六）：不計時，點泡泡才收（或這一手打完按了繼續）；只有泡泡自己吃點擊，旁邊照樣點得到牌。▼ 只有等點時亮 */
-#tutTip .tut-tip .nx{display:none;position:absolute;right:8px;bottom:5px;font-size:11px;line-height:1;color:var(--gold,#b8860b);-webkit-animation:tutBlink 1s steps(2,start) infinite;animation:tutBlink 1s steps(2,start) infinite}
+#tutTip .tut-tip .nx{display:none;position:absolute;right:8px;bottom:5px;font-size:12px;line-height:1;color:var(--gold,#b8860b);-webkit-animation:tutBlink 1s steps(2,start) infinite;animation:tutBlink 1s steps(2,start) infinite}
 #tutTip .tut-tip.tap{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #tutTip .tut-tip.tap .nx{display:block}
 @media (prefers-reduced-motion:reduce){ #tutTip .tut-tip .nx{-webkit-animation:none;animation:none} }
@@ -82,7 +82,7 @@
 @keyframes tutTap{50%{-webkit-transform:translate(-2px,-4px);transform:translate(-2px,-4px)}}
 
 /* 跳過教學：右上、舞台上方，白框半透明 */
-#tut .tut-skip{position:absolute;right:8px;top:38px;pointer-events:auto;touch-action:manipulation;font:700 11px/1 var(--zh,'Noto Sans TC',sans-serif);
+#tut .tut-skip{position:absolute;right:8px;top:38px;pointer-events:auto;touch-action:manipulation;font:700 12px/1 var(--zh,'Noto Sans TC',sans-serif);
   color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.75);padding:0 9px;height:28px;min-width:44px;cursor:pointer;letter-spacing:.06em;
   -webkit-appearance:none;appearance:none;border-radius:0}
 #tut .tut-skip[hidden]{display:none}
@@ -93,7 +93,7 @@
 #tut .tut-fx{position:absolute;left:0;top:0;width:0;height:0}
 #tut .tut-learn{position:absolute;pointer-events:none;background:var(--cream,#fffbe9);border:2px solid var(--gold,#b8860b);box-shadow:0 0 0 2px #fff,4px 4px 0 rgba(0,0,0,.35);
   padding:8px 14px 9px;text-align:center;white-space:nowrap;z-index:2}
-#tut .tut-learn small{display:block;font-size:10px;letter-spacing:.2em;color:var(--gold,#b8860b);font-weight:700;line-height:14px}
+#tut .tut-learn small{display:block;font-size:12px;letter-spacing:.2em;color:var(--gold,#b8860b);font-weight:700;line-height:14px}
 #tut .tut-learn>b{display:block;font-size:16px;line-height:22px;letter-spacing:.04em;color:var(--cream-ink,#5a4a10)}
 #tut .tut-learn>b b{display:inline}
 #tut .tut-learn>b b.c{color:var(--c,#1f5fae)}#tut .tut-learn>b b.o{color:var(--o,#6a3fa0)}#tut .tut-learn>b b.h{color:var(--h,#c11628)}

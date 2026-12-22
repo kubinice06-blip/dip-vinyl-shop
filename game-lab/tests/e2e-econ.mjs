@@ -245,8 +245,8 @@ async function runSize(browser, w, h) {
         await tapSel(page, '.ec-drawer [data-a=buy]'); await sleep(350);
         const r1 = await run(page), d1 = await dbg(page), toasts = await page.evaluate(() => window.H.toasts.slice());
         const bag1 = (await page.locator('.ec-drawer .ec-bag').innerText()).trim();
-        out.push({ ok: r0.bag.length === n && lab === '買$' + mt && bag0 === '背包 ' + n + ' 張' && !d1.sub && r1.money === r0.money - price && r1.bag.length === n + 1 && r1.bag.includes(id) && !d1.ids.includes(id) &&
-            /進背包/.test(toasts.slice(-1)[0] || '') && bag1 === '背包 ' + (n + 1) + ' 張',
+        out.push({ ok: r0.bag.length === n && lab === '買$' + mt && bag0 === '背包 ' + (n + 1) + ' 張' && !d1.sub && r1.money === r0.money - price && r1.bag.length === n + 1 && r1.bag.includes(id) && !d1.ids.includes(id) &&
+            /進背包/.test(toasts.slice(-1)[0] || '') && bag1 === '背包 ' + (n + 2) + ' 張',   // 王牌也算一張（2026-12-22）
           s: `包包 ${r0.bag.length}：標題列「${bag0}」、鈕「${lab}」→ 先賣子面板 ${!!d1.sub}、$${r0.money} → $${r1.money}（價 ${price}）、包包 ${r1.bag.length}（「${bag1}」）、吐司「${toasts.slice(-1)[0]}」` });
         await page.evaluate(() => window.DipLabEcon.close()); await sleep(300);
       }
@@ -660,7 +660,7 @@ async function runIndex(browser, w, h) {
       await sleep(900);
       const l1 = await nightLine(page), scr = await page.evaluate(() => window.__lab.screen());
       const ok = mid.money === l0.run.money - price && mid.bag === l0.run.bag + 1 && !mid.ids.includes(id) && scr === 'night' &&
-        l1.money === '$' + mid.money.toLocaleString('en-US') && l1.bag === '背包' + mid.bag + '張' && l1.saved === mid.money;   // 包包條只寫張數（店主 11-16 包包不限張數）
+        l1.money === '$' + mid.money.toLocaleString('en-US') && l1.bag === '背包' + (mid.bag + 1) + '張' && l1.saved === mid.money;   // 包包條只寫張數（店主 11-16 包包不限張數）；2026-12-22 起王牌也算一張（店主「還有九張專輯 但下面總是只有八格」）
       record(23, size, ok, `買 ${id}（$${price}）：$${l0.run.money} → $${mid.money}、包包 ${l0.run.bag} → ${mid.bag}；點外面關 → ${scr}：錢那一格「${l0.money}」→「${l1.money}」、「${l0.bag}」→「${l1.bag}」、存檔 $${l1.saved}`);
     });
     await T(24, async () => {
@@ -876,7 +876,7 @@ async function runIndex(browser, w, h) {
       const cid = await page.evaluate(() => { const t = [...document.querySelectorAll('.lb-sheet.float.bag .lb-ct')][3]; return t && t.dataset.cid; });
       await page.evaluate(id => { const t = [...document.querySelectorAll('.lb-sheet.float.bag .lb-ct')].find(x => x.dataset.cid === id); const c = t && (t.querySelector('[data-info],.lb-cv,img,button') || t); if (c) c.click(); }, cid);
       const info = await infoOpen(page, 2500); if (info) await closeInfo(page);
-      const ok0 = l0.bag === '背包24張' && p0 && p0.h3 === '背包 24 張' && p0.money === '$3,000' && p0.n === 25 && p0.top >= 0 && p0.bottom <= p0.vh + 1 && p0.left >= -1 && p0.right <= p0.vw + 1 && p0.docW <= p0.vw &&
+      const ok0 = l0.bag === '背包25張' && p0 && p0.h3 === '背包 25 張' && p0.money === '$3,000' && p0.n === 25 && p0.top >= 0 && p0.bottom <= p0.vh + 1 && p0.left >= -1 && p0.right <= p0.vw + 1 && p0.docW <= p0.vw &&
         p0.note === U.bagNote && p0.gifts.length === GIFT_N && p0.gifts.every(g => g === U.giftTag) && p0.sells === 0 && info;
       await tapSel(page, '.lb-sheet.float.bag [data-a=close]'); await sleep(400);
       // 點老闆（第 1 位開打前＝小選單：聊聊／換一張王牌／賣給老闆）→ 賣給老闆
@@ -902,7 +902,7 @@ async function runIndex(browser, w, h) {
       const l1 = await nightLine(page);
       const mtv = pick.earn.toLocaleString('en-US');
       const okSell = !!ow && menu.join() === 'talk,swap,osell' && opened && at && pok && seen && mid.money === 3000 + pick.earn && mid.bag === 23 && mid.toasts.includes('《' + pick.album + '》賣掉，+$' + mtv) &&
-        l1.bag === '背包23張' && l1.money === '$' + (3000 + pick.earn).toLocaleString('en-US') && l1.saved === 3000 + pick.earn;
+        l1.bag === '背包24張' && l1.money === '$' + (3000 + pick.earn).toLocaleString('en-US') && l1.saved === 3000 + pick.earn;
       const errs = page._errors.slice();
       record(29, size, ok0 && okSell && !errs.length,
         `包包條「${l0.bag}」→ 面板「${p0.h3}」${p0.money}、${p0.n} 格（王牌＋24）、在畫面裡 ${p0.top >= 0 && p0.bottom <= p0.vh + 1}、橫向 ${p0.docW}/${p0.vw}、賣鈕 ${p0.sells} 個、說明「${p0.note}」、送的 ${p0.gifts.length} 張「${p0.gifts[0]}」、點封面＝唱片資訊 ${info}；` +

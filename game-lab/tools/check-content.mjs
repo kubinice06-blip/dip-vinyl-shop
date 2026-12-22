@@ -492,6 +492,7 @@ export function contentProblems(C, E) {
   bad.push(...v7Problems(C, E));       // v7 讓對決更好玩（C.v7 的開關與數字）
   bad.push(...v8Problems(C, E));       // v8 唱片行本身要好玩（C.v8 的開關、數字、畫面字）
   bad.push(...plantProblems(C));       // v9 盆栽養成（C.v9.plant 的開關、數字、畫面字的形狀）
+  bad.push(...ace10Problems(C, E));    // v10 王牌融進牌桌（C.v9.ace：名單、能力、翻面、教學第 6 手、畫面字）
   bad.push(...v9Problems(C, E, { ship: true }));   // v9（C.v9 的開關骨架：on／duel／tal／plant；天賦線的板子 C.v9.tal）
   bad.push(...triviaCfgProblems(C));   // v6 第 4 段 熟客講唱片冷知識（C.trivia／C.triviaLines；trivia.json 本身由 build-trivia --check、lint-copy 擋）
   bad.push(...encoreProblems(C, E));
@@ -1560,6 +1561,7 @@ export function apexProblems(C, E) {
     for (const [k, rg] of Object.entries(spec.params)) {
       const v = params[k];
       if (rg === 'bool') { ok(v === undefined || typeof v === 'boolean', where + '：' + op + '.' + k + ' 要是布林'); continue; }
+      if (v === undefined && (spec.opt || []).includes(k)) continue;
       if (!ok(Number.isInteger(v) && v >= rg[0] && v <= rg[1], where + '：' + op + '.' + k + '＝' + v + ' 不在 ' + rg[0] + '–' + rg[1])) continue;
       if (cap && cap[k] != null) ok(v <= cap[k], where + '：' + op + '.' + k + '＝' + v + ' 超過這個時機的上限 ' + cap[k]);
     }
@@ -1880,7 +1882,7 @@ export function v7Problems(C, E) {
     ok(['tipHand', 'tipHid', 'tipColor', 'tipHint', 'tipLook', 'tipTone'].every(k => [...str(k)].length <= 20 && !/\d/.test(str(k))), 'v7.ui.tipHand／tipHid／tipColor／tipHint／tipLook／tipTone 各 ≤20 字、不寫死數字');
     ok([...str('backCap')].length <= 8 && str('backCap').includes('他出') && str('backCap').includes('你'), 'v7.ui.backCap ≤8 個字、要有「他出」跟「你」');
     ok(str('readDodge').includes('看穿') && !str('readWhy').includes('看穿'), 'v7.ui.readDodge 要有「看穿」、readWhy 不能有（它接在「你看穿了！」後面）');
-    ok(['bigTurn', 'bigSaw', 'bigAce'].every(k => [...str(k)].length >= 2 && [...str(k)].length <= 4) && [...str('restTag')].length <= 2, 'v7.ui.bigTurn／bigSaw／bigAce 要 2–4 個字、restTag ≤2 個字');
+    ok(['bigTurn', 'bigSaw', 'bigAce'].every(k => { const n = [...str(k).replace(/ /g, '')].length; return n >= 2 && n <= 4; }) && [...str('restTag')].length <= 2, 'v7.ui.bigTurn／bigSaw／bigAce 要 2–4 個字、restTag ≤2 個字');
     // 第三段：主打色兩句是樣板（{a}／{attr}＝屬性全名，畫面代入）、兩句用同一個詞「主打」（頭像下與資料卡不能兩種說法；CRITIQUE N3）；右端那一格 44px 寬＝「換」一個字、「已定」兩個字；
     //   底欄小籤 ≤4 個字（375 寬的底欄只放得下這麼多）；「櫃檯」不寫成另一個「台」字
     ok(str('nightMain').includes('{a}') && str('guestMain').includes('{attr}') && str('nightMain').startsWith('主打') && str('guestMain').startsWith('主打') && !str('guestMain').includes('常出'), 'v7.ui.nightMain 要有 {a}、guestMain 要有 {attr}，兩句都用「主打」');
@@ -2199,7 +2201,7 @@ export function v8Problems(C, E) {
 //     ui：每一排的小標、每一格的名字／短效果／整句／摘要句都要有；樣板只准 {n}{bin}{row}{line}；swap 的 n 不是 1 時整句要有 {n}（字數與禁用字在 lint-copy）；
 //     engine：talCfg 照開關（總開關關掉＝null；有任何一條規則開著＝畫得出至少一排）；板子開著還照舊的舊天賦（TAL_KEEP＝備用說情）在 C.career.talents 裡還在。
 // ================================================================================================
-const V9_TOP = ['on', 'duel', 'tal', 'plant'];
+const V9_TOP = ['on', 'duel', 'tal', 'plant', 'ace'];
 // 天賦線的板子（見上面檔頭「天賦線」）：回問題清單。T＝C.v9.tal
 const TAL_KEYS = ['rules', 'bins', 'rows', 'nodes', 'ui'];
 const TAL_N = { keep: [1, 5], peek: [1, 3], cash: [100, 10000], swap: [1, 3] };   // 每一格 n 的範圍（沒列的格不准有 n）
@@ -2309,6 +2311,82 @@ function talProblems(C, E, T, opt) {
     const TS = ((C.career || {}).talents || []), KEEP = Array.isArray(E.TAL_KEEP) ? E.TAL_KEEP : [];
     ok(KEEP.length > 0 && KEEP.every(id => TS.some(t => t && t.id === id && !t.soon)), 'engine TAL_KEEP（板子開著還照舊的舊天賦：' + KEEP.join(' ') + '）要在 C.career.talents 裡、不是之後開放');
   } else bad.push('engine 沒有 talCfg（v9 天賦）');
+  return bad;
+}
+// v10 王牌融進牌桌（C.v9.ace；規格 dev/v10/SPEC.md）：每派兩張、第一張＝C.aces 那張；六張（＋keep）的能力只准「這一手就看得到」的五種、字數、字裡的數字跟 params 一樣；
+//   翻面一條規則六張一樣；教學第 6 手三派各一套（老闆送的四張之一、照最高的屬性出、真的剋得中、扣完他剛好倒）；畫面字的鍵齊、格子放得下
+const ACE10_KEYS = ['on', 'list', 'keep', 'need2', 'openAt', 'abil', 'flip', 'grow', 'notes', 'tut', 'ui'], ACE10_OPS = ['heal', 'resay', 'theirStar', 'deckCut', 'reveal'];
+export function ace10Problems(C, E) {
+  const bad = [], w0 = 'v9.ace', obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const ok = (cond, msg) => { if (!cond) bad.push(w0 + msg); return !!cond; };
+  const A = C.v9 && C.v9.ace; if (A == null) return bad;
+  if (!ok(obj(A), ' 要是物件')) return bad;
+  for (const k of Object.keys(A)) ok(ACE10_KEYS.includes(k), '：不認得的鍵 ' + k + '（只准 ' + ACE10_KEYS.join(' ') + '）');
+  ok(typeof A.on === 'boolean', '.on 要是布林');
+  ok(Number.isInteger(A.need2) && A.need2 >= 1 && A.need2 <= 20, '.need2 要是 1–20 的整數');
+  ok(A.openAt == null || (Number.isInteger(A.openAt) && A.openAt >= 1), '.openAt 要是第幾位（正整數）或不寫');
+  const CARDS = C.cards || {}, TR = C.apexTrial || {}, all = [], L = A.list || {}, OPS = E.APEX_OPS || {}, trialOf = id => TIERS.map(t => (TR[t] || []).find(x => x && x.card === id)).find(Boolean) || null;
+  for (const t of TIERS) {
+    if (!ok(Array.isArray(L[t]) && L[t].length === 2, '.list.' + t + '：每派兩張')) continue;
+    ok(L[t][0] === C.aces[t], '.list.' + t + '[0] 要是 C.aces.' + t + '（老闆在開場送的那一張＝之後帶著的那一張；店主「教學送的後來也沒有出現在遊戲裡」）');
+    L[t].forEach(id => { ok((CARDS[id] || {}).tier === t && trialOf(id), '.list.' + t + '：' + id + ' 要是這一派的王牌、在 C.apexTrial 名單裡'); ok(!all.includes(id), '.list：' + id + ' 重複'); all.push(id); });
+  }
+  const KEEP = A.keep || []; ok(Array.isArray(KEEP) && KEEP.every(id => trialOf(id) && !all.includes(id)), '.keep：退出名單、舊存檔照樣能用的（要在 C.apexTrial、不在 list）');
+  TIERS.forEach(t => ((C.assist || {}).list || {})[t].forEach(id => ok(all.includes(id) || KEEP.includes(id), '：' + id + ' 在 C.assist.list、不在這裡的 list／keep（舊存檔會少一張）')));
+  const AB = A.abil || {}; ok(JSON.stringify(Object.keys(AB).sort()) === JSON.stringify(all.concat(KEEP).sort()), '.abil 要剛好是 list＋keep 那幾張');
+  const ids = new Set(), used = new Set();
+  for (const [card, x] of Object.entries(AB)) {
+    const w = '.abil［' + card + '］', e = trialOf(card);
+    if (!ok(obj(x), w + '：不是物件')) continue;
+    ok(/^[a-z0-9-]+$/.test(x.id || '') && !ids.has(x.id), w + '：能力 id 要英數短橫線、不重複：' + x.id); ids.add(x.id);
+    ok(typeof x.name === 'string' && x.name && clen(x.name) <= 8, w + '：name ≤8 字'); ok(typeof x.text === 'string' && x.text && clen(x.text) <= 25, w + '：text ≤25 字：' + x.text);
+    ok(typeof x.short === 'string' && x.short && clen(x.short.replace(/ /g, '')) <= 5, w + '：short ≤5 字（王牌格下緣一行；360 寬那格 64 px、12 px 字）：' + x.short);
+    for (const b of APEX_BANNED) ok(!String(x.text).includes(b) && !String(x.name).includes(b), w + '：禁區字「' + b + '」');
+    if (!ok(ACE10_OPS.includes(x.op) && OPS[x.op], w + '：op ' + x.op + '（只准這一手就看得到的 ' + ACE10_OPS.join(' ') + '）')) continue;
+    used.add(x.op); ok(x.timing === 'hand' && OPS[x.op].timing.includes('hand') && x.hold === null, w + '：timing 要 hand、hold null（用在這一手）');
+    const P = x.params || {}, spec = OPS[x.op].params;
+    for (const k of Object.keys(P)) ok(k in spec, w + '：' + x.op + ' 沒有參數 ' + k);
+    for (const [k, rg] of Object.entries(spec)) { const v = P[k]; if (rg === 'bool') ok(v === undefined || typeof v === 'boolean', w + '：' + k + ' 要是布林'); else ok(v === undefined || (Number.isInteger(v) && v >= rg[0] && v <= rg[1]), w + '：' + k + '＝' + v + ' 不在 ' + rg.join('–')); }
+    // 字裡的數字要跟真的一樣
+    const num = '一兩三四五'.split('');
+    if (x.op === 'heal') ok(P.back ? x.text.includes(P.n + ' 到 ' + P.cap + ' 聲望') && P.cap > P.n : x.text.includes(P.n + ' 聲望'), w + '：text 的數字要＝params（' + JSON.stringify(P) + '）');
+    if (x.op === 'deckCut') ok(x.text.includes(num[P.n - 1] + '張') && x.short === '拿走 ' + P.n + ' 張', w + '：text／short 的張數要＝params.n（' + P.n + '）');
+    if (x.op === 'deckCut') ok(P.hit ? x.text.includes('扣 ' + P.hit + ' 聲望') : !/聲望/.test(x.text), w + '：text 寫的扣幾聲望要＝params.hit（' + (P.hit | 0) + '）');
+    if (e) ok(x.name === e.name || (C.assist.abil || {})[card] && x.name === C.assist.abil[card].name, w + '：名字照原本那張（' + e.name + '）');
+  }
+  const F = A.flip || {}; ok(Array.isArray(F.lvHit) && F.lvHit.length === 3 && F.lvHit.every(n => Number.isInteger(n) && n >= 0 && n <= 2) && typeof F.read === 'boolean' && typeof F.open === 'boolean' && Object.keys(F).every(k => ['lvHit', 'read', 'open'].includes(k)), '.flip 要是 {lvHit 三個 0–2, read 布林, open 布林}');
+  const N = A.notes || {}; for (const op of used) ok(typeof N[op] === 'string' && clen(N[op].replace(/\{\w+\}/g, '9')) <= 12, '.notes.' + op + ' 要有一句（≤12 字）');
+  // 教學第 6 手
+  const T = C.tutorial || {}, U = A.tut || {}, SIX = U.six || {}, ST = U.steps || [], peak = c => Math.max(...ATTRS.map(a => c[a])), BEAT = { o: 'c', c: 'h', h: 'o' };
+  ok(JSON.stringify(U.drop) === JSON.stringify((T.steps || []).filter(s => /^a\d$/.test(s.id)).map(s => s.id)), '.tut.drop 要剛好是 C.tutorial 第 6 手那幾步（舊的丟 7 星）');
+  ok(ST.length > 0 && ST.every(s => /^x\d$/.test(s.id) && !(T.steps || []).some(y => y.id === s.id)) && new Set(ST.map(s => s.id)).size === ST.length, '.tut.steps：id 要 x0、x1…，不跟 C.tutorial 撞');
+  { const al = ST.map(s => { const a = s.allow || {}; return a.apex ? 'apex:' + a.apex : a.throw ? 'throw' : a.pick ? 'pick' : s.kind; });
+    ok(['apex:open', 'apex:use', 'pick', 'throw'].every((k, i, l) => al.indexOf(k) >= 0 && (!i || al.indexOf(k) > al.indexOf(l[i - 1]))), '.tut.steps 的順序要是：點王牌 → 播 → 點唱片 → 出（王牌用完照樣出一張）；現在 ' + al.join(' '));
+    ok(ST.some(s => s.learn === 'L6') && ST[ST.length - 1].learn === 'L6', '.tut.steps 最後一步學 L6'); }
+  ST.forEach(s => { const tx = typeof s.text === 'object' ? TIERS.map(t => (s.text || {})[t]) : [s.text]; ok(tx.every(x => typeof x === 'string' && x && clen(x) <= 25 && !/7 星|丟/.test(x)), '.tut.steps.' + s.id + '：每派都要有一句、≤25 字、不提 7 星與丟'); });
+  ok((U.learned || {}).L6 && !/7 星/.test(U.learned.L6) && clen(U.learned.L6) <= 16, '.tut.learned.L6 要有、≤16 字、不提 7 星');
+  for (const t of TIERS) {
+    const X = SIX[t], w = '.tut.six.' + t; if (!ok(obj(X), w + ' 要有')) continue;
+    const p = X.play || {}, his = CARDS[p.id] || {}, deck = ((C.enemies || {}).man || {}).deck || [], sc = ((T.script || {})[t]) || {}, H = [...((C.hints || {})[(X.hint || '-')[0]] || [])].find(h => h.id === X.hint);
+    ok(deck.includes(p.id) && ATTRS.includes(p.attr), w + '.play：他牌單裡的卡、出哪個屬性'); ok(his[p.attr] === peak(his), w + '.play：他出最高的屬性（店主 12-10）');
+    ok(H && X.hint[0] === (p.say || p.attr), w + '.hint：那句提示的屬性要＝他說的（' + (p.say || p.attr) + '）');
+    const last = String(X.pick) === 'last:o', mine = last ? null : CARDS[(X.pick || {}).id], a = last ? 'o' : (X.pick || {}).attr;
+    ok(last ? X.keep === true : ((C.gifts || {})[t] || []).includes(X.pick.id) && (sc.pick || []).slice(0, 4).some(q => q && q.id === X.pick.id) && mine[a] === peak(mine) && (X.again || []).includes(X.pick.id), w + '.pick：老闆送的四張之一、照最高的屬性出、出過又回到手上（again）；或上一手那張（last:o＋keep）');
+    ok(BEAT[a] === p.attr, w + '：你出的要剋他真的出的（' + a + ' 剋 ' + BEAT[a] + '，他出 ' + p.attr + '）');
+    if (mine) ok(his[p.attr] - mine[a] < 2, w + '：差 2 星剋不動（你 ' + mine[a] + '、他 ' + his[p.attr] + '）'); else ok(AB[L[t][0]].op === 'theirStar', w + '：上一手剋不動的那張要剋得動，王牌得是 theirStar');
+    const hit = mine ? mine[a] : his[p.attr], EX = X.expect || {}; ok(EX.kind === 'counter' && EX.toE === hit && EX.toP === 0, w + '.expect 要是 {counter, toE ' + hit + ', toP 0}');
+    const sum = (((T.expect || {})[t]) || []).slice(0, 5).reduce((n, x) => n + ((x && x.toE) | 0), 0); ok(Number.isInteger(X.hp) && sum < X.hp && sum + hit >= X.hp, w + '.hp＝' + X.hp + '：前五手扣 ' + sum + '、這一手扣 ' + hit + '，要剛好這一手倒');
+  }
+  // 引擎算出來的
+  if (A.on && C.assist && C.assist.on && typeof E.abilityOf === 'function') for (const id of all.concat(KEEP)) { const ab = E.abilityOf(C, id); ok(ab && ab.op === AB[id].op && ab.name === AB[id].name && ab.text === AB[id].text && ab.short === AB[id].short, '：engine abilityOf(' + id + ') 沒照這一份'); }
+  // 畫面字
+  const Y = A.ui || {};
+  for (const k of ['tag', 'go', 'goB', 'sideA', 'sideB', 'hold', 'st', 'tile', 'why', 'off', 'now', 'big', 'lit', 'litPre', 'first', 'real', 'realTail', 'realAria', 'ban', 'banAria', 'cut', 'backAce', 'pick', 'pickAb', 'flip', 'flipOpen', 'swapTitle', 'swapGo', 'swapSame', 'two', 'swapTier', 'rule', 'ruleSpar', 'gift', 'giftFirst', 'giftKeep', 'giftKeepN', 'miss', 'tryk', 'box']) ok(Y[k] != null && Y[k] !== '', '.ui.' + k);
+  for (const k of ['full', 'none', 'mute', 'dup']) ok((Y.why || {})[k] && clen(Y.why[k]) <= 6, '.ui.why.' + k + ' ≤6 字（王牌格下緣）');
+  for (const k of ['live', 'used', 'done', 'full', 'none', 'mute', 'dup']) { ok((Y.off || {})[k], '.ui.off.' + k); ok((Y.now || {})[k], '.ui.now.' + k); }
+  for (const op of used) ok((Y.big || {})[op], '.ui.big.' + op + '（播出來那一下的大字）');
+  for (const k of ['heal', 'deckCut', 'resay', 'resay0', 'reveal1', 'reveal2', 'theirStar', 'theirUp', 'theirNone', 'theirStay', 'liveStay', 'reveal3', 'revealAny', 'theirAny', 'usedOpen', 'deckCutHit', 'theirMay']) ok((Y.now || {})[k], '.ui.now.' + k);
+  for (const [k, ks] of Object.entries({ 'now.heal': ['from', 'to'], 'now.deckCut': ['to'], 'now.deckCutHit': ['to', 'hit'], 'now.resay': ['a'], 'now.theirStar': ['n'], 'now.theirMay': ['a', 'n'], 'tile.heal': ['n'], 'big.heal': ['n'], 'big.deckCut': ['n'], pickAb: ['text'], giftKeepN: ['n'], 'tile.cut': ['n'], 'tryk.ace': ['album'], 'tryk.aceGo': ['album'], banAria: ['a'], 'two.left': ['n'], 'two.got': ['album'], 'two.swapSub': ['album'] })) { const v = k.split('.').reduce((o, q) => (o || {})[q], Y); ok(typeof v === 'string' && ks.every(q => v.includes('{' + q + '}')), '.ui.' + k + ' 要有 ' + ks.map(q => '{' + q + '}').join('、')); }
   return bad;
 }
 export function v9Problems(C, E, opt) {
@@ -2475,7 +2553,7 @@ export function assistProblems(C, E) {
     for (const [k, rg] of Object.entries(spec.params)) {
       const v = params[k];
       if (rg === 'bool') { ok(v === undefined || typeof v === 'boolean', where + '：' + op + '.' + k + ' 要是布林'); continue; }
-      if (v === undefined && spec.debuff) continue;                 // debuff 原語的數字參數可省（seal 沒給 n＝整場）
+      if (v === undefined && (spec.debuff || (spec.opt || []).includes(k))) continue;                 // debuff 原語的數字參數可省（seal 沒給 n＝整場）；opt＝本來就可以不給的（heal.cap）
       ok(Number.isInteger(v) && v >= rg[0] && v <= rg[1], where + '：' + op + '.' + k + '＝' + v + ' 不在 ' + rg[0] + '–' + rg[1]);
     }
     usedOps.add(op);
@@ -2559,7 +2637,8 @@ export function assistProblems(C, E) {
   // 引擎實際算出來的能力：出貨名單每張都查得到、op／名字照 abil；Lv1 照 assist.encore（false＝沒有翻面）；養成每一級照 grow 那格（encore:true＝有翻面、encN＝翻面加成）；
   //   試做（trial）每張都有翻面（翻面字 ≤30、籤 ≤8）
   if (typeof E.abilityOf === 'function' && E.assistCfg) {
-    const CS = Object.assign({}, C, { assist: Object.assign({}, S, { on: true, trial: false }) }), CT = Object.assign({}, C, { assist: Object.assign({}, S, { on: true, trial: true }) });
+    const V0 = C.v9 && C.v9.ace ? { v9: Object.assign({}, C.v9, { ace: Object.assign({}, C.v9.ace, { on: false }) }) } : {};   // 這一段驗 C.assist 本身：C.v9.ace 那層蓋掉的另外驗（ace10Problems）
+    const CS = Object.assign({}, C, V0, { assist: Object.assign({}, S, { on: true, trial: false }) }), CT = Object.assign({}, C, { assist: Object.assign({}, S, { on: true, trial: true }) });
     for (const id of inList) {
       const w = 'assist 名單 ' + id, ab = E.abilityOf(CS, id), want = (S.abil || {})[id];
       if (!ok(ab, w + '：engine abilityOf 查不到')) continue;
@@ -2748,7 +2827,7 @@ export function factionProblems(C, E) {
         if (!ok(x && typeof x === 'object' && OPS[x.op], where + '：op ' + (x && x.op) + ' 不在 engine APEX_OPS')) return;
         const tm = (x.timing === 'hold' || origTiming === 'hold') ? 'hand' : (x.timing || origTiming) === 'duel' ? 'duel' : 'hand';
         ok(OPS[x.op].timing.includes(tm), where + '：' + x.op + ' 不能用在 ' + tm);
-        for (const [k, rg] of Object.entries(OPS[x.op].params)) { const v = (x.params || {})[k]; if (rg !== 'bool') ok(Number.isInteger(v) && v >= rg[0] && v <= rg[1] && (tm !== 'duel' || !(OPS[x.op].duelMax || {})[k] || v <= OPS[x.op].duelMax[k]), where + '：' + x.op + '.' + k + '＝' + v + ' 不在範圍'); }
+        for (const [k, rg] of Object.entries(OPS[x.op].params)) { const v = (x.params || {})[k]; if (rg !== 'bool' && !(v === undefined && (OPS[x.op].opt || []).includes(k))) ok(Number.isInteger(v) && v >= rg[0] && v <= rg[1] && (tm !== 'duel' || !(OPS[x.op].duelMax || {})[k] || v <= OPS[x.op].duelMax[k]), where + '：' + x.op + '.' + k + '＝' + v + ' 不在範圍'); }
         ok(typeof x.text === 'string' && x.text && clen(x.text) <= 25, where + '：text ≤25 字');
         if (origTiming === 'hold') ok(/^留著：.+；用掉：/.test(x.text), where + '：留著型的說明要「留著：…；用掉：…」');
         for (const b of APEX_BANNED) ok(!String(x.text).includes(b), where + '：禁區字「' + b + '」');

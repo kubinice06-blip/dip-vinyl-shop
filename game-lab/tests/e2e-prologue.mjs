@@ -91,7 +91,7 @@ function instrument() {
       t: t0(), scr: window.__lab.screen(), beat: window.__lab.beat, txt: tx ? tx.textContent.length : -1,
       nx: !!(nx && nx.classList.contains('on')), choice: !!(nx && nx.classList.contains('choice')),
       p: pos('p'), o: pos('o'), f: pos('f'), w: ['w1', 'w2', 'w3'].map(pos).filter(q => q && !q.h).length,   // 活店走動槽露出來幾位（SPEC-H §2.4：r1 退役）
-      fly: document.querySelectorAll('.lb-fly').length, strip: document.querySelectorAll('.lb-strip .slot.filled').length,
+      fly: document.querySelectorAll('.lb-fly').length, strip: document.querySelectorAll('.lb-strip .slot.filled').length, gap: document.querySelectorAll('.lb-strip .slot:not(.filled)').length, lab: parseInt((document.querySelector('.lb-strip .lab i') || {}).textContent || '0', 10),
       door: shop && shop.state ? shop.state.door : null, enc: !!document.querySelector('.enc2,.enc-ov,.rpg-excl'),
       sheet: sheet ? sheet.className : null, menu: document.querySelectorAll('.lb-dq .lb-dqopt').length,
       oPose: window.__pose.o || null, oHold: window.__hold.o ? 1 : 0, music: cur ? cur.id : null
@@ -222,19 +222,23 @@ async function fullRun(browser, mode) {
   const ev = (beat, e) => TL.find(x => x.beat === beat && x.ev === e);
   const evAll = (beat, e) => TL.filter(x => x.beat === beat && x.ev === e);
 
-  // P1：O14 的 act 開始前（＝pre 做完）包包條一律 0 格
-  const o14pre = ev('O14', 'pre');
-  const beforeGive = S.filter(s => s.t < o14pre.t);
-  check('P1 ' + label, o14pre && beforeGive.every(s => s.strip === 0 || s.scr !== 'scene'), 'O14 act 前包包條 0 格（最多 ' + Math.max(0, ...beforeGive.map(s => s.strip)) + ' 格，取樣 ' + beforeGive.length + '）');
-  // P2：第一張封面起飛時老闆離 counter ≤4、你離 pay ≤4；最後一張落位前 ▼ 不亮
+  // P1（2026-12-22 改；店主「還有九張專輯 但下面總是只有八格很奇怪」）：底下那排跟著手上的唱片一張一張長。原本是 O14 才一次補齊、固定八格。
+  //   挑王牌（O9）之前 0 格；之後只增不減；沒有空格（正飛進來的除外）；寫的張數＝格數；輪到 O14 時手上九張都到了（一直點＝還在飛的那幾張 O14 的 ▼ 亮之前到，看下面 P2 ▼）
+  const o14pre = ev('O14', 'pre'), o9 = ev('O9', 'start');
+  const inScene = S.filter(s => s.scr === 'scene'), before = o9 ? inScene.filter(s => s.t < o9.t) : [], beforeGive = o14pre ? inScene.filter(s => s.t < o14pre.t) : [];
+  let back = 0; for (let i = 1; i < beforeGive.length; i++) if (beforeGive[i].strip < beforeGive[i - 1].strip) back++;
+  const hole = inScene.filter(s => s.gap > 0 && !s.fly), lie = inScene.filter(s => s.strip > 0 && s.lab !== s.strip), top0 = Math.max(0, ...beforeGive.map(s => s.strip));
+  check('P1 ' + label, o9 && o14pre && before.length && before.every(s => s.strip === 0) && !back && !hole.length && !lie.length && (tap ? top0 >= 1 + NGIFT : top0 === STRIP_N),
+    '挑王牌前 0 格 ' + before.every(s => s.strip === 0) + '（取樣 ' + before.length + '）、變少 ' + back + ' 次、空格 ' + hole.length + '、張數不等於格數 ' + lie.length + '、O14 之前最多 ' + top0 + ' 格（取樣 ' + beforeGive.length + '）');
+  // P2：第一張封面（王牌）起飛時老闆站在 counter（≤4）、底下還是 0 格；最後一張落位前 O14 的 ▼ 不亮
   const fly0 = S.find(s => s.fly > 0);
-  if (fly0) check('P2 ' + label + ' 起飛位置', dist(fly0.o, SP.counter) <= 4 && dist(fly0.p, SP.pay) <= 4, '老闆離 counter ' + dist(fly0.o, SP.counter).toFixed(1) + '、你離 pay ' + dist(fly0.p, SP.pay).toFixed(1));
+  if (fly0) check('P2 ' + label + ' 起飛位置', dist(fly0.o, SP.counter) <= 4 && fly0.strip === 0, '老闆離 counter ' + dist(fly0.o, SP.counter).toFixed(1) + '、那時底下 ' + fly0.strip + ' 格');
   else check('P2 ' + label + ' 起飛位置', tap, tap ? '一直點：封面飛的那一下就被點到終點（取樣沒抓到飛行中，改看 ▼）' : '讀完才點卻沒看到任何 .lb-fly');
   const o14 = S.filter(s => s.beat === 'O14');
   const badNext = o14.filter(s => s.nx && s.strip < STRIP_N);
   check('P2 ' + label + ' ▼', o14.length && !badNext.length, 'O14 的 ▼ 只在 ' + STRIP_N + ' 格都落位後才亮（違反 ' + badNext.length + '）');
   if (!tap) {
-    let jump = 0; for (let i = 1; i < o14.length; i++) jump = Math.max(jump, o14[i].strip - o14[i - 1].strip);
+    let jump = 0; for (let i = 1; i < inScene.length; i++) jump = Math.max(jump, inScene[i].strip - inScene[i - 1].strip);   // 2026-12-22：整段都看（現在是拿到就飛進來，不是 O14 才飛）
     check('P2 ' + label + ' 一張一張', jump <= 2, '包包條每次取樣最多多 ' + jump + ' 格（不會一次亮 ' + STRIP_N + ' 格）');
   }
   // P3：O17 開始到 O21 選單出現，p、f 都不在 duelP／duelE 40 格內
