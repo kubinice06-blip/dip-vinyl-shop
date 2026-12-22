@@ -24,13 +24,17 @@ if (recs.length < 10) console.warn(`⚠ 店內清單只有 ${recs.length} 張，
 const head = (o) => [
   `<title>${esc(o.title)}</title>`,
   `  <meta name="description" content="${esc(o.desc)}">`,
-  `  <link rel="canonical" href="${SITE}${o.path}">`,
+  // 首頁也是每張唱片的分享連結（/?album=…）打開的那一份：寫死首頁的網址，臉書會把每張唱片都當成首頁。
+  // 所以首頁不寫 og:url，正本網址由網頁自己照網址填
+  o.path === '/'
+    ? `  <script>(function(){var a=/[?&]album=(\\w+)/.exec(location.search),l=document.createElement('link');l.rel='canonical';l.href='${SITE}/'+(a?'?album='+a[1]:'');document.head.appendChild(l)})()</script>`
+    : `  <link rel="canonical" href="${SITE}${o.path}">`,
   '  <meta property="og:site_name" content="沾記唱片 dip vinyl shop">',
   '  <meta property="og:type" content="website">',
   '  <meta property="og:locale" content="zh_TW">',
   `  <meta property="og:title" content="${esc(o.og)}">`,
   `  <meta property="og:description" content="${esc(o.desc)}">`,
-  `  <meta property="og:url" content="${SITE}${o.path}">`,
+  ...(o.path === '/' ? [] : [`  <meta property="og:url" content="${SITE}${o.path}">`]),
   `  <meta property="og:image" content="${SITE}/${o.img}">`,
   '  <meta property="og:image:width" content="1200">',
   '  <meta property="og:image:height" content="630">',

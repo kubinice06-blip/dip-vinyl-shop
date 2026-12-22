@@ -7,6 +7,12 @@
   <title>品味生死鬥 — dip vinyl shop</title>
   <meta name="description" content="用你手邊的專輯，一決高下。單場對決、無止盡品味試煉，新來的先由老闆帶打兩場。">
   <link rel="canonical" href="https://dipvinyl.tw/pvp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="品味生死鬥">
+  <meta property="og:description" content="用你手邊的專輯，一決高下。單場對決、無止盡品味試煉。">
+  <meta property="og:url" content="https://dipvinyl.tw/pvp">
+  <meta property="og:image" content="https://dipvinyl.tw/og-pvp.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
   <link rel="stylesheet" href="dip-nav.css?v=1">
@@ -78,12 +84,14 @@
       .mapbar-chev { top: 24px; }
       .card { padding: 14px 44px; }
     }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }   /* 手機開了「減少動態」就不閃不動 */
   </style>
 </head>
 <body>
   <script src="dip-nav.js?v=1"></script><script>DipNav.mount('pvp')</script>
+  <main style="display:contents">
   <div class="hero">
-    <div class="hero-title">品味生死鬥<span class="hero-beta">BETA</span></div>
+    <h1 class="hero-title">品味生死鬥<span class="hero-beta">BETA</span></h1>
     <div class="hero-sub">用你手邊的專輯，一決高下。<br>選一種玩法開打。</div>
     <div class="hero-char" id="heroChar"></div>
   </div>
@@ -121,6 +129,7 @@
       <span class="card-arrow">→</span>
     </a>
   </div>
+  </main>
   <script src="dip-character.js?v=2"></script>
   <script>
     // 第一次來品味生死鬥（還沒有角色）→ 先去唱片行的序章捏角色；有角色就在標題下顯示他

@@ -39,7 +39,7 @@
     return u;
   }
 
-  const safe = url => (typeof url === 'string' && /^https:\/\/[^\s"'<>\\`]+$/.test(url)) ? url : '';
+  const safe = url => (typeof url === 'string' && /^https:\/\/[^\s"'<>\\`]+$/.test(url) && !/&(#|[a-z\d]+;)/i.test(url)) ? url : '';
   const px = cssWidth => Math.round(cssWidth * Math.min(2, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1));
   // 抽到的卡會寫進全站目錄（後台「卡牌校正」的清單）。只有正式站、真的客人抽的才寫：
   // 自動測試、本機與分支預覽都不寫，免得清單被測試卡洗掉。
