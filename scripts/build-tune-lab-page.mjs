@@ -1,0 +1,48 @@
+// 頻率光譜「試用版」頁 /tune-lab/（2026-12-22 店主：「現在不夠有趣　另外用副本製作一個試用版」）。
+// 跟 build-tune-page.mjs 同一招：部署時（scripts/pages-build.sh）拿 dist/index.html 複製一份，
+// 只換掉引擎（dip-tune.js → dip-tune-lab.js）、網址與標題，主站接線、結果頁、登入、唱片櫃全部沿用。
+// 所以首頁怎麼改，試用版下次部署自動跟上；正式版 /tune/ 不受影響。
+//   ・noindex：試用網址不給搜尋引擎收，站上也沒有任何地方連過去；
+//   ・引擎網址帶內容雜湊當版號，改了 dip-tune-lab.js 不用手動加號；
+//   ・本機試：node scripts/build-tune-lab-page.mjs index.html tune-lab/index.html（產物不進版控），開 /tune-lab/
+//   用法：node scripts/build-tune-lab-page.mjs dist/index.html dist/tune-lab/index.html
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const [src, out] = process.argv.slice(2);
+if (!src || !out) { console.error('用法：node scripts/build-tune-lab-page.mjs <首頁> <輸出>'); process.exit(2); }
+let h = fs.readFileSync(src, 'utf8');
+const swap = (from, to) => { const n = h.split(from).length - 1; if (n !== 1) throw new Error(`index.html 裡「${from}」要剛好 1 處，現在 ${n} 處`); h = h.replace(from, () => to); };
+const engine = path.join(path.dirname(src), 'dip-tune-lab.js');
+const ver = crypto.createHash('sha1').update(fs.readFileSync(engine)).digest('hex').slice(0, 8);
+
+const tag = h.match(/<script src="dip-tune\.js\?v=\d+"><\/script>/g) || [];
+if (tag.length !== 1) throw new Error('index.html 找不到（或不只一個）dip-tune.js 的載入標籤');
+swap(tag[0], `<script src="dip-tune-lab.js?v=${ver}"></script>`);
+swap('<title>dip vinyl shop</title>', [
+  '<title>頻率光譜 試用版 — dip vinyl shop</title>',
+  '  <meta name="robots" content="noindex,nofollow">',
+  '  <meta name="description" content="頻率光譜試用版。">',
+  '  <meta property="og:title" content="頻率光譜 試用版">',
+  '  <meta property="og:description" content="轉輪子，把歌找回來。">',
+  '  <meta property="og:url" content="https://dipvinyl.tw/tune-lab/">',
+  '  <meta property="og:type" content="website">',
+  '  <meta property="og:image" content="https://dipvinyl.tw/og-tune-v3.png">',
+  '  <meta name="twitter:card" content="summary_large_image">',
+  '  <meta name="twitter:image" content="https://dipvinyl.tw/og-tune-v3.png">',
+].join('\n'));
+// 開機路由：/tune-lab/ 直接進頻率光譜；在頻率光譜時網址維持 /tune-lab/
+swap("const target = hash || path;", "const target = hash || (path === 'tune-lab' ? 'tune' : path);");
+swap("tab === 'tune' ? '/tune/' + location.search", "tab === 'tune' ? '/tune-lab/' + location.search");
+swap("tab === 'tune' ? '頻率光譜 — dip vinyl shop'", "tab === 'tune' ? '頻率光譜 試用版 — dip vinyl shop'");
+// 加到主畫面：拿掉首頁的 manifest（它的起始網址是首頁），記住的就是 /tune-lab/ 這一頁
+swap('<link rel="manifest" href="/manifest.json">', '');
+swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta name="apple-mobile-web-app-title" content="頻率光譜 試用版">');
+// 首頁一進來會預載 60 張抽卡動畫的封面（多半是原尺寸，合計二、三十 MB），會跟第一首歌搶頻寬；試用頁用不到，要抽卡時再載。
+// 只是省流量：首頁哪天改寫了對不上，就印一行、照常產生
+{ const pre = "setTimeout(() => DipDrawAnim.preload('front'), 1500);"; if (h.includes(pre)) h = h.replace(pre, ''); else console.warn('⚠ 首頁的抽卡封面預載那行改過了，試用頁這次沒拿掉它'); }
+// 按了「同頻率再抽一張」、新的那張還沒翻開就按「回去轉頻率」：晚到的那頁會蓋上來，遊戲卻在後面照跑。試用頁按回去就作廢它；對不上一樣只印一行
+{ const back = "else if (e.target.closest('[data-tune-back]')) { "; if (h.split(back).length === 2) h = h.replace(back, () => back + 'if (_tuneWarp) { ++_tuneSeq; _tuneWarp.cancel(); _tuneWarp = null; } '); else console.warn('⚠ 首頁「回去轉頻率」那行改過了，試用頁這次沒加上作廢晚到的專輯頁'); }
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, h);
+console.log('✓ 頻率光譜試用頁', out, h.length, 'bytes', 'engine', ver);
