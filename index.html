@@ -2141,10 +2141,22 @@
     lv.push(undo);
     try { history.pushState({ ...history.state, panels: 0, deep: lv.length, y: 0 }, ''); } catch (e) {}
   }
+  // 瀏覽器退一步要等一下才算數；還沒退完又按一次就不收，連按兩下「上一題」才不會一路退出去
+  let _going = 0;
+  const goBack = n => { if (_going < performance.now()) { _going = performance.now() + 600; history.go(-n); } };
   function stepOut(all) {
     const n = Math.min(history.state?.deep || 0, (deep[currentView] || []).length);
-    if (n) history.go(all ? -n : -1);
+    if (n) goBack(all ? n : 1);
     return n > 0;
+  }
+  // 自己叫的 history.go 會帶來一次 popstate，那一次不處理；一秒半還沒來就算了，別吃掉下一次真的
+  let _skipPop = 0;
+  const skipPop = () => { _skipPop = performance.now() + 1500; };
+  // 把還掛著的那幾層收掉、畫面不動：答完出了結果（從結果按上一頁不必一題一題退），或回來時那幾層已經不在
+  function dropSteps(keep = 0) {
+    const n = (history.state?.deep || 0) - keep, lv = deep[currentView];
+    if (lv) lv.length = Math.min(lv.length, keep);
+    if (n > 0) { skipPop(); history.go(-n); }
   }
   function openPanel(id, hide, url, replace) {
     if (isPanelOpen(id)) return;
@@ -2233,7 +2245,7 @@
   const gameHome = () => (currentView === 'special' ? 'collection' : SHOP_MODE ? 'records' : 'home');
   function leaveGame() {
     const to = gameHome();
-    if (history.state?.from === to) history.go(-1 - (history.state.deep || 0)); else setActiveTab(to);
+    if (history.state?.from === to) goBack(1 + (history.state.deep || 0)); else setActiveTab(to);
   }
   const paintGameBack = () => document.querySelectorAll('[data-game-back]').forEach(b => { b.textContent = { collection: '← 我的唱片櫃', records: '← 店內挖寶', home: '← 找一張來聽' }[gameHome()]; });
 
@@ -2249,7 +2261,7 @@
     if (['pvp', 'music-map', 'battle', 'roguelike'].includes(tab)) { location.href = tab + '.html'; return; }
     const wantOnline = tab === 'used', toWays = tab === 'find';
     tab = VIEW_ALIAS[tab] || tab;
-    const prev = currentView, first = !_booted;
+    const prev = currentView, first = !_booted, lost = first && !history.state?.panels ? history.state?.deep || 0 : 0;      // 玩到一半重新整理：題目從頭來，中間那幾層就不留
     if (!isView(tab)) tab = 'home';
     if (tab === 'special' && (first || (fromPop && document.getElementById('artistModal').dataset.owner !== 'special'))) tab = 'collection';
     _booted = true;
@@ -2296,23 +2308,26 @@
     if (!fromPop) window.scrollTo(0, 0);
     if (tab === 'records' && !fromPop) { recW = wantOnline ? 'online' : 'all'; recG = ''; recQ.value = ''; }
     showView(tab, fromPop);
+    if (lost) { skipPop(); history.go(-lost); }
     if (toWays) document.querySelector('#homeHub .ways-wrap').scrollIntoView();
     if (!first && !(tab === 'album-search' && document.activeElement?.id === 'asQ')) document.getElementById('page').focus({ preventScroll: true });
   }
 
   function showView(tab, fromPop) {
     const open = id => document.getElementById(id).classList.add('open');
-    // 按上一頁回到抽過的那一頁：結果還在，原樣擺回來，不要又抽一張新的
+    // 按上一頁回到玩過的那一頁：結果、答到一半的題目都還在，原樣擺回來，不要從頭來
     const gm = GAME_MODAL[tab];
     if (gm) {
-      const box = document.getElementById(gm), owner = tab + (SHOP_MODE ? '|shop' : '');
-      if (fromPop && box.dataset.owner === owner && box.querySelector(tab === 'tune' ? '#tuneResultWrap:not([hidden]) .quiz-result' : '.quiz-result')) {
-        if (box._result) { lastGpResult = box._result; gpResultHost = box._host; gpIsRandom = tab === 'random' || tab === 'special'; }      // 中間玩過別種的話，試聽與分享要認回這一張
-        if (deep[tab]) deep[tab].length = Math.min(deep[tab].length, history.state?.deep || 0);
-        open(gm); return;
+      const box = document.getElementById(gm), owner = tab + (SHOP_MODE ? '|shop' : ''), lv = deep[tab] || [], at = history.state?.deep || 0;
+      if (fromPop && box.dataset.owner === owner && lv.length >= at && box.querySelector(tab === 'tune' ? '#tuneResultWrap:not([hidden]) .quiz-result' : '.quiz-result, [data-title], .quiz-error')) {
+        if (box._result && box.querySelector('.quiz-result')) { lastGpResult = box._result; gpResultHost = box._host; gpIsRandom = tab === 'random' || tab === 'special'; }      // 中間玩過別種的話，試聽與分享要認回這一張
+        open(gm);
+        if (lv.length > at) lv.splice(at)[0]();                    // 一次退了好幾步：擺回那一層
+        return;
       }
       box.dataset.owner = owner;
       deep[tab] = [];                                             // 重新開始玩，前一次的那幾層作廢
+      if (fromPop && tab !== 'tune') dropSteps();
     }
     if (tab === 'special') { open(gm); return; }                 // 內容由 drawSpecialCard 寫
     if (tab === 'home') { void loadShop().then(paintHome, () => {}); return; }
@@ -2341,14 +2356,14 @@
 
   const viewOfUrl = () => { const p = location.hash.slice(1) || location.pathname.replace(/^\/|\/$/g, ''); return p.startsWith('tune') ? 'tune' : (VIEW_ALIAS[p] || (isView(p) ? p : 'home')); };
   try { history.scrollRestoration = 'manual'; } catch (e) {}
-  let _skipPop = false;
   window.addEventListener('popstate', (e) => {
     const st = e.state;
-    if (_skipPop) { _skipPop = false; return; }
+    _going = 0;
+    if (_skipPop > performance.now()) { _skipPop = 0; return; }
     if (st?.tuneCard) return;                                   // 頻率光譜試用版自己管的專輯層
     // 藝人介紹小視窗開著時按上一頁：先關它，其他不動
     const intro = document.querySelector('.artist-intro-overlay.open');
-    if (intro) { intro.querySelector('.artist-intro-close').click(); _skipPop = true; history.forward(); return; }
+    if (intro) { intro.querySelector('.artist-intro-close').click(); skipPop(); history.forward(); return; }
     const want = st?.panels || 0;
     const closed = panels.length > want;
     while (panels.length > want) hideTopPanel();
@@ -2364,6 +2379,7 @@
       if (code && (code !== albumCode(detail.artist, detail.album) || (st.rec && st.rec !== detail.shop?.id))) { void openAlbumByCode(code, true, st.rec); return; }
     }
     if (view !== currentView || (SHOPPABLE.has(view) && shop !== SHOP_MODE)) setActiveTab(view, { shop, fromPop: true });
+    else if ((st?.deep || 0) > (deep[view] || []).length && !window.__tuneTab) { skipPop(); history.go((deep[view] || []).length - st.deep); return; }      // 那一層已經不在（重新整理過、或按了「下一頁」）：回到還在的那一層
     else if (closed) return;                                    // 只是關面板，底下的畫面沒動過
     else if ((deep[view] || []).length > (st?.deep || 0)) {      // 玩法裡退一層；一次退好幾層時，只要跑最外面那一層的退法
       viewSeq++;
@@ -2964,6 +2980,13 @@
     if (next) quizSelected.push(next);
   }
 
+  // 往下一題也記一層：手機按上一頁退回這一題，不會整個離開
+  function quizNextQ() {
+    const at = quizIdx;
+    // 保險：萬一 quizAdvance 沒推出下一題（理論上不會），寧可停在原地也不要拋錯卡死
+    if (at + 1 < quizSelected.length) { quizIdx = at + 1; stepIn(() => { quizIdx = at; renderQuizQ(); }); }
+    renderQuizQ();
+  }
   function renderQuizQ() {
     const q = quizSelected[quizIdx];
     const total = QUIZ_LEN;                       // 進度條永遠顯示 5，離線版才不會邊答邊變長
@@ -3015,18 +3038,15 @@
         if (!isLast) {
           advancing = true;
           btn.classList.add('selected');
-          setTimeout(() => {
-            // 保險：萬一 quizAdvance 沒推出下一題（理論上不會），寧可停在原地也不要拋錯卡死
-            if (quizIdx + 1 < quizSelected.length) quizIdx++;
-            renderQuizQ();
-          }, 280);
+          const run = viewSeq, at = quizIdx;
+          setTimeout(() => { if (run === viewSeq && at === quizIdx) quizNextQ(); }, 280);      // 這 0.28 秒裡按了上一頁、「下一題」或換頁就算了
         } else {
           renderQuizQ();
         }
       });
     });
-    document.getElementById('quizPrev')?.addEventListener('click', () => { quizIdx--; renderQuizQ(); });
-    document.getElementById('quizNext')?.addEventListener('click', () => { quizIdx++; renderQuizQ(); });
+    document.getElementById('quizPrev')?.addEventListener('click', () => { if (!stepOut()) { quizIdx--; renderQuizQ(); } });
+    document.getElementById('quizNext')?.addEventListener('click', quizNextQ);
     document.getElementById('quizSubmit')?.addEventListener('click', submitQuiz);
     document.getElementById('quizShareBtn')?.addEventListener('click', () => {
       shareUrl('https://dipvinyl.tw/quiz' + (SHOP_MODE ? '?shop=1' : ''), '心情選歌 — dip vinyl shop');
@@ -3084,6 +3104,7 @@
   }
 
   function submitQuiz() {
+    dropSteps();
     if (SHOP_MODE) return submitQuizShop();
     return (quizMode === 'offline' && DipMood.ready) ? submitQuizOffline() : submitQuizOnline();
   }
@@ -4825,21 +4846,28 @@ ${seenList}
     document.querySelector('[data-gp-reshuffle]')?.addEventListener('click', () => renderGpRound());
     document.querySelectorAll('.quiz-option[data-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const picked = gpRoundOptions[parseInt(btn.dataset.idx)];
+        const at = gpRound, run = viewSeq, picked = gpRoundOptions[parseInt(btn.dataset.idx)];
+        if (gpArtists.length > at) return;                       // 連點兩位只算第一位
         gpArtists.push(picked);
         gpUsed.add(picked);
         btn.classList.add('selected');
-        if (gpRound < 2) {
-          gpRound++;
-          setTimeout(() => renderGpRound(), 280);
-        } else {
-          setTimeout(() => submitGenrePick(), 280);
-        }
+        setTimeout(() => {
+          if (run !== viewSeq) return;                            // 這 0.28 秒裡按了上一頁或換頁就算了
+          if (at >= 2) { submitGenrePick(); return; }
+          gpRound = at + 1;
+          stepIn(() => {                                          // 每選一位也記一層；退回來時把之後選的收回去
+            gpStopPreview({ fade: true }); window.DipDrawAnim?.cancel?.();
+            gpRound = at;
+            for (const a of gpArtists.splice(at)) gpUsed.delete(a);
+            renderGpRound();
+          });
+          renderGpRound();
+        }, 280);
       });
     });
     document.getElementById('gpBackBtn')?.addEventListener('click', () => {
+      if (stepOut()) return;
       if (gpRound === 0) {
-        if (stepOut()) return;
         gpGenre = null; gpArtists = []; gpUsed = new Set();
         renderGpGenreSelect();
       } else {
@@ -5291,6 +5319,7 @@ ${seenList}
 
   async function submitGenrePick() {
     const run = viewSeq, gpType = gpIsRandom ? 'random' : 'artist';       // 紀錄要記對玩法
+    dropSteps(1);                                                // 三位都選完：從結果按上一頁直接回到選領域
     gpStopPreview();
     gpMatchInfo = null;
     // 類型挑片與直接來一張都走抽卡動畫（取代等待 spinner；抽卡／封面解析在背景並行跑）
