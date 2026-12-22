@@ -2298,8 +2298,8 @@ John Williams	Jaws: Music From the Original Motion Picture Soundtrack	ab20bec5a0
   async function gSound() {
     const c = G.c, P = cfg.player; if (!G.on || G.away || !c || !P || !state.audioOn || !state.visible || playing === c || c.card.previewUnavailable || !['fix', 'won', 'kept', 'sum'].includes(G.st)) return;
     const tok = ++gSndTok; let a = null; try { a = P.audioContext?.(); } catch (_) {} if (!a) return;
-    for (let i = 0; i < 30 && a.state !== 'running'; i++) await gWait(50);
-    if (a.state !== 'running' || tok !== gSndTok || G.c !== c || !G.on || playing === c) return;
+    for (let i = 0; i < 100 && a.state !== 'running' && tok === gSndTok && G.c === c; i++) await gWait(50);   // 手機喚醒聲音有時要一兩秒
+    if (a.state !== 'running' || tok !== gSndTok || G.c !== c || !G.on || G.away || !state.visible || !state.audioOn || playing === c) return;
     const broken = G.st === 'fix'; rigWake(); RIG.rev = broken && G.twist === 'rev'; rigSet(broken, broken ? G.es : xyz(0), .01);
     playing = c; watchPlayer(); let ok = false;
     try { ok = await P.playAlbum({ artist: c.card.artist, album: c.card.album, prefer: 'itunes', previewUrl: c.card.previewUrl || c.pv || '', fixedOnly: !!c.card.previewUrl, cover: c.card.coverUrl || '', auto: true }); } catch (_) {}
