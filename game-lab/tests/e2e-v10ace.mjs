@@ -54,7 +54,7 @@ const rd = page => page.evaluate(() => {
   const T = s => { const e = document.querySelector(s); return e ? e.innerText.replace(/\s+/g, ' ').trim() : null; }, A = s => [...document.querySelectorAll(s)].map(e => e.innerText.replace(/\s+/g, ' ').trim());
   const v = window.DipLabDuel.api().view(), co = document.querySelector('.callout'), dbg = window.DipLabDuel.debug() || {};
   return { n: v.n, hp: v.pHp, ehp: v.eHp, why: v.apex && v.apex.why, enc: v.enc && { s: v.enc.state, lit: v.enc.lit }, tile: T('.tile.a10 .a10t') + '|' + T('.tile.a10 .a10b'), now: T('.a10now'), cap: T('.a10cap b'),
-    ab: A('.a10s'), abk: [...document.querySelectorAll('.a10s')].map(e => e.className.replace('a10s ', '')), go: T('.a10go'), off: !!document.querySelector('.a10go[disabled], .a10go.off, .a10go[aria-disabled=true]'), tab: T('.v9tab.ace'), tape: A('.v9s .tape'), flags: A('.v9s .fg'),
+    ab: A('.a10s'), abk: [...document.querySelectorAll('.a10s')].map(e => e.className.replace('a10s ', '')), wide: [...document.querySelectorAll('.a10s small')].map(e => Math.round(e.getBoundingClientRect().width - e.parentNode.clientWidth)), go: T('.a10go'), off: !!document.querySelector('.a10go[disabled], .a10go.off, .a10go[aria-disabled=true]'), tab: T('.v9tab.ace'), tape: A('.v9s .tape'), flags: A('.v9s .fg'),
     box: co && co.classList.contains('on') ? { t: co.innerText.replace(/\s+/g, ' ').trim(), lim: dbg.call9, chips: [...co.querySelectorAll('.ns')].map(e => [e.textContent, e.getBoundingClientRect().width > 0, Math.round(e.getBoundingClientRect().right)]), w: co.scrollWidth - co.clientWidth } : null,
     says: [...document.querySelectorAll('.ds-say')].map(e => e.innerText), sc: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight] };
 });
@@ -81,12 +81,12 @@ for (const ace of Object.keys(ACES)) (S.A1 = S.A1 || []).push(['A1 ' + ace, asyn
 }]);
 S.A2 = [['A2', async (W, H, ok) => {
   const { ctx, page, pl, errs } = await mk(W, H, 'exo', { seed: { pos: 8, maxHp: 30, hp: 30 }, want: "return st.p.enc && st.p.enc.lit != null && st.p.enc.state === 'idle' && st.e.hand.length === 3 && !E.apexWhy(st)" });
-  const a = await rd(page); await openAce(page); const o = await rd(page); ok('還沒播就看穿過他：×2、兩面都可以播', /×2/.test(a.tile) && o.abk.join() === 'can,can', { pl, tile: a.tile, ab: o.ab });
-  await fire(page); const c = await rd(page); await openAce(page); await fire(page); const d = await rd(page);
-  ok('Exodus 同一手連播兩次：先一張、再兩張不准出', c.tape.filter(x => /不准出/.test(x)).length === 1 && /B 面/.test(c.tile) && d.tape.filter(x => /不准出/.test(x)).length === 2 && !errs.length, { c: [c.tape, c.tile], d: [d.tape, d.tile, d.flags], errs }); await ctx.close();
+  const a = await rd(page); await openAce(page); const o = await rd(page); ok('還沒播就看穿過他：×2、A 面可以播、B 面接著播', /×2/.test(a.tile) && o.abk.join() === 'can,next' && o.wide.every(z => z <= 0), { pl, tile: a.tile, ab: o.ab, wide: o.wide });
+  await tapAt(page, '.dl .v9o .a10s.can'); await sleep(2100); const c = await rd(page); await openAce(page); await fire(page); const d = await rd(page);
+  ok('點 A 面那一塊就播；Exodus 同一手連播兩次：先一張、再兩張不准出', c.tape.filter(x => /不准出/.test(x)).length === 1 && /B 面/.test(c.tile) && d.tape.filter(x => /不准出/.test(x)).length === 2 && !errs.length, { c: [c.tape, c.tile], d: [d.tape, d.tile, d.flags], errs }); await ctx.close();
 }]];
 S.A3 = [['A3', async (W, H, ok) => {
-  for (const [nm, want, ab] of [['還沒看穿過', "return E.apexWhy(st) === 'full' && st.p.enc.lit == null", 'hold,lock'], ['看穿過', "return E.apexWhy(st) === 'full' && st.p.enc.lit != null && st.p.enc.state === 'idle'", 'hold,hold']]) {
+  for (const [nm, want, ab] of [['還沒看穿過', "return E.apexWhy(st) === 'full' && st.p.enc.lit == null", 'hold,lock'], ['看穿過', "return E.apexWhy(st) === 'full' && st.p.enc.lit != null && st.p.enc.state === 'idle'", 'hold,next']]) {
     const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 6, maxHp: 24, hp: 24 }, want }); await openAce(page); const a = await rd(page); ok('聲望是滿的（' + nm + '）：先留著、大鈕寫原因', a.abk.join() === ab && /聲望/.test(a.go), { ab: a.ab, go: a.go, tile: a.tile }); await ctx.close();
   }
 }]];

@@ -333,7 +333,7 @@ async function runSize(browser, w, h) {
   //      詞的小籤在右下、蓋住封面不到三成五、不碰到上緣那條；王牌格＝王牌的封面＋「王牌」；那排的高 58／52／66／56；發動過的王牌寫「這手／用過」
   //   O12 換一張、換屬性時小封面沿用同一張圖（不重畫）；一般速度換一張：大封面從那張小封面長出來、墊底的舊封面收乾淨；遠端封面載不到＝有本機的退回本機、沒有的寫一行專輯名（不切字）
   //   O13 封套那一排的字不疊在一起（出牌前與打開都量）：小旗不蓋到屬性字、他舉王牌封套時「王牌」整個看得見、封住那張「屬性」與「封住」分開、「封住」沒有框（style.css 全域 .sw 的框）
-  const NOW = { 390: 108, 375: 97, 430: 120, 360: 98 }, BIGT = { 390: 276, 375: 228, 430: 320, 360: 264 }, STRIP = { 390: 58, 375: 52, 430: 66, 360: 56 }, BKW = { 390: 76, 375: 64, 430: 84, 360: 72 };
+  const NOW = { 390: 108, 393: 108, 375: 97, 430: 120, 360: 98 }, BIGT = { 390: 276, 393: 276, 375: 228, 430: 320, 360: 264 }, STRIP = { 390: 58, 393: 58, 375: 52, 430: 66, 360: 56 }, BKW = { 390: 76, 393: 76, 375: 64, 430: 84, 360: 72 };
   const shot = (page, name) => page.screenshot({ path: `${process.env.V9D_SHOTS || '/tmp/claude-0/s/913273823859/scratchpad/v9/ui/shots'}/${name}-${size}.png` }).catch(() => {});
   const openSt = page => page.evaluate(() => {
     const R = e => { if (!e) return null; const b = e.getBoundingClientRect(); return b.width || b.height ? { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height } : null; };

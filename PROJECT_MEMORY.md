@@ -10,7 +10,8 @@
 - **老闆送的五張**：第 1 位客人開場台上就是那五張（「先用我送你的五張。」），背包、大封面、對決裡都標「老闆送的」；輸了再挑戰一趟也留著，從唱片櫃帶了幾張就少幾張、老闆照真的張數說。
 - **底下那排**有幾張畫幾格，王牌一格在最右邊；「背包 n 張」全遊戲同一個算法（唱片＋王牌），結算「收了 n 張」也是。客人的 7 星改叫「7 星」、黑底白字，金色只給你的王牌。
 - '77 Live 退出名單（跟 Filth 做同一件事）；以前帶過的存檔照樣帶得到、換走換得回來。四張一開場就看得到的唱片封面原站要十幾秒，改放本機（`game-lab/covers/`）。結果框「你看穿了」那行一直有個黑框，是跟 ⏸ 選單的開關撞了 class 名（`.sw`），拿掉。
-- 主要檔案：`game-lab/engine.js`（`ace9`、`apexLook`、`activateApex`、翻面）、`content.js`（`C.v9.ace`）、`duel.js`／`duel.css`、`tutorial.js`、`ui.js`、`style.css`、`recap.js`、`cardinfo.js`、`sim.mjs`、`cards.js`；文件 `dev/v10/SPEC.md`（新）、`dev/v9/build/RULINGS.md` 62–85、`HANDOFF.md`、`LINES-REVIEW.md`；測試 engine.test 第 71 節、`tests/e2e-v10ace.mjs`（新）、`e2e-v9tut`、`e2e-prologue`、`e2e-v9duel`。index.html `?v=139→140`。沒動 roguelike.html。
+- 審查最後一輪的小修（`?v=141`）：王牌頁只有這一下真的播得了的那一塊亮金框、點它就播，還沒輪到的 B 面寫「接著播」；窄手機的加減籤三顆排得下；王牌掀開他唬人那手寫「他說經典，其實出硬蕊。」；Esc 收得掉王牌頁。
+- 主要檔案：`game-lab/engine.js`（`ace9`、`apexLook`、`activateApex`、翻面）、`content.js`（`C.v9.ace`）、`duel.js`／`duel.css`、`tutorial.js`、`ui.js`、`style.css`、`recap.js`、`cardinfo.js`、`sim.mjs`、`cards.js`；文件 `dev/v10/SPEC.md`（新）、`dev/v9/build/RULINGS.md` 62–86、`HANDOFF.md`、`LINES-REVIEW.md`；測試 engine.test 第 71 節、`tests/e2e-v10ace.mjs`（新）、`e2e-v9tut`、`e2e-prologue`、`e2e-v9duel`。index.html `?v=139→140→141`。沒動 roguelike.html。
 - 驗證：engine.test 71 節 3,079,175 過 0 不過（新的第 71 節：六張王牌逐手對「畫面寫的數＝真的發生的數」、翻面時機、第二張、舊存檔、教學三派）；chars 38,037、crowd 53,564、hit 447、plant 186、shop 3,652、tutorial 738,377 全過；check-content、lint-copy 過；T8、T9、t9-tal 逐位元相同（舊規則沒動）。平衡（每張 375 趟）：新手中位數第 8–10 位、老手第 31–37 位。瀏覽器：390×664 的新牌桌 58 條、教學 12 條、序章兩種規則各 60 條；新的 `e2e-v10ace` 每種尺寸 62 條（真手指，五種尺寸含店主手機的 393×671）。五支代理從引擎、對決畫面、流程、文字、玩家的眼睛各挑一輪錯，另外五支逐條重現；真的問題都修了，沒有擋路的。其餘尺寸與其他畫面的整套回歸還在跑，跑完把數字補在這裡。
 - 待店主：王牌播的那幾秒封面借用店裡那台唱盤（店主定過「贏方才放唱片」，揭曉後照舊）；切磋還是舊的對決畫面；樂歷 Lv 3 要不要補別的獎勵；12-15 那筆列的待決定照舊。
 

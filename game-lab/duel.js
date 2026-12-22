@@ -1319,7 +1319,8 @@
       const X = v.apex, U = U10.st || {}, B = X.side === 'B', can = X.why == null, on = X.on === v.n, Q = v.enc;
       // A 面：沒播＝可以播；播了＝這一手正在播、之後播過了。B 面：這一場還沒看穿他＝要看穿他；看穿了＝可以播；播了＝同上。切磋沒有 B 面（沒有 view.enc）
       //   有得播、但這一手播了沒用（聲望是滿的、他只剩一張、這一手已經在播）＝「先留著」，不亮金框（底下大鈕是灰的，兩邊要說同一件事）
-      const av = can ? 'can' : 'hold', q = Q ? Q.state : null, sa = q === 'idle' ? av : on && q !== 'done' ? 'live' : 'done', sb = !Q || Q.lit == null ? 'lock' : q === 'done' ? (on ? 'live' : 'done') : q === 'idle' && !can ? 'hold' : q === 'idle' ? 'can' : av;
+      //   金框的那一塊長得跟唱片頁「或改出」那幾顆一樣：點下去就播（同底下的大鈕，見 apxTap9）
+      const av = can ? 'can' : 'hold', q = Q ? Q.state : null, sa = q === 'idle' ? av : on && q !== 'done' ? 'live' : 'done', sb = !Q || Q.lit == null ? 'lock' : q === 'done' ? (on ? 'live' : 'done') : q === 'idle' ? 'next' : av;
       const side = (k, t, s) => `<span class="a10s ${s}" data-side="${k}"><b>${esc(t || '')}</b><small>${esc(U[s] || '')}</small></span>`;
       const w = can ? (B ? U10.goB : U10.go) || '' : (U10.off || {})[on ? 'live' : X.why] || '';
       return (Q ? side('A', U10.sideA, sa) + side('B', U10.sideB, sb) : '')
@@ -1345,7 +1346,7 @@
       let x;
       if (!canAct()) return;
       const young = !!(ev && ev.isTrusted) && performance.now() - S.apxAt < 300;   // 點開那一下的雙擊第二下
-      if ((x = t.closest('.a10go'))) { if (!young && !fireApex()) bumpEl(x); return; }
+      if ((x = t.closest('.a10go, .a10s.can'))) { if (!young && !fireApex()) bumpEl(x); return; }
       if ((x = t.closest('.v9i'))) { const c = S.v.aceCard; if (c && !young) openInfo(c, 'hand-ace'); return; }
       if ((x = t.closest('.v9tab'))) {
         if (x.dataset.i === 'ace') { if (!young) userCloseApex(); return; }

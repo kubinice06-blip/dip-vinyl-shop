@@ -851,6 +851,7 @@
 .dl.v9b .callout .l2 .nt .ns.v9x{display:none}
 .dl.v9b .callout .l2.wrap{flex-wrap:wrap;white-space:normal;column-gap:6px}
 .dl.v9b .callout .l2.wrap .nt{margin:2px 0 0;flex:0 1 auto;flex-wrap:wrap;justify-content:center;white-space:normal}
+.dl.v9b .callout .l2.wrap .nt .ns{padding:1px 3px}   /* 另起一行的那排：三顆在 360、375 寬也排得下 */
 .dl.v9b .callout .l2 .v9t{display:none}
 .dl.v9b .callout .l2.g{color:var(--v9win)}
 .dl.v9b .callout .v9r3{display:flex;align-items:flex-end;margin-top:4px;min-height:18px}
@@ -921,12 +922,12 @@
 .dl.v9b .v9o .a10s{flex:none;height:42px;margin-bottom:4px;border:1.5px solid var(--gold,#b8860b);background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
 .dl.v9b .v9o .a10s b{font:700 14px/18px var(--dl-zh)}
 .dl.v9b .v9o .a10s small{font:700 12px/15px var(--dl-zh)}
-.dl.v9b .v9o .a10s.can{box-shadow:inset 0 0 0 1.5px var(--gold,#b8860b)}
+.dl.v9b .v9o .a10s.can{box-shadow:inset 0 0 0 1.5px var(--gold,#b8860b);cursor:pointer}
 .dl.v9b .v9o .a10s.can small{color:var(--gold-ink,#8a6508)}
 .dl.v9b .v9o .a10s.live{background:#f0c75e}
 .dl.v9b .v9o .a10s.done{border-color:#b4b4b4;color:#6a6a6a}
 .dl.v9b .v9o .a10s.lock{border:1.5px dashed #8a8a8a;color:#555}
-.dl.v9b .v9o .a10s.hold{border-color:#b4b4b4;color:#555}
+.dl.v9b .v9o .a10s.hold,.dl.v9b .v9o .a10s.next{border-color:#b4b4b4;color:#555}
 .dl.v9b .v9o .a10go{flex:1 1 auto;min-height:0;margin-top:2px;margin-bottom:var(--v9agb,0px);background:#f0c75e;color:#111;border:2px solid var(--ink,#111);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.24)}
 .dl.v9b .v9o .a10go .nt{font:900 26px/28px var(--dl-zh);font-style:normal}
 .dl.v9b .v9o .a10go .gw{font:900 17px/22px var(--dl-zh);letter-spacing:0;text-align:center;white-space:nowrap}
