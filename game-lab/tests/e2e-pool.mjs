@@ -1108,7 +1108,7 @@ async function P14(w, h, size) {
       while (Date.now() - t0 < 8000) { if (await page.$('[data-tut="card-0"]')) { ok = true; break; } await sleep(200); }
       if (!ok) break;
       await jsClick(page, '[data-tut="card-0"]'); await sleep(350);
-      if (!(await jsClick(page, '[data-tut^="chip-0-"].top') || await jsClick(page, '[data-tut^="chip-0-"]'))) break;
+      if (!(await jsClick(page, '[data-tut^="chip-0-"].top') || await jsClick(page, '[data-tut^="chip-0-"]') || await jsClick(page, '.dl.v9open .v9o .v9go'))) break;   // 新牌桌（v9）：打開之後按「出這張」
       hands++; await sleep(2600);
     }
     const cv = await page.evaluate(() => window.__cv);

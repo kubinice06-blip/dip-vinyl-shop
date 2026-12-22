@@ -1123,8 +1123,8 @@
     function encTagHTML(v) {
       const Q = v && v.enc; if (!Q || Q.state === 'done') return '';
       const t = encTagText(Q); if (!t) return '';
-      // 新牌桌：王牌格比較小（64–80）、字放到 12 級：放不下就在「→」後面或空白處換行（.dl.v9b .enctag 可以兩行）
-      return `<span class="enctag ${encTone(Q)}${[...t].length > 7 ? ' long' : ''}" data-tut="enc-tag" data-enc="${esc(Q.state)}">${V9B ? esc(t).replace(/→/g, '→<wbr>') : esc(t)}</span>`;
+      // 新牌桌：王牌格比較小（64–80）、字放到 12 級：放不下就在「→」後面或空白處換行（.dl.v9b .enctag 可以兩行）；數字跟它旁邊的字不拆開（「多扣 2」「+1 星」）
+      return `<span class="enctag ${encTone(Q)}${[...t].length > 7 ? ' long' : ''}" data-tut="enc-tag" data-enc="${esc(Q.state)}">${V9B ? esc(t).replace(/→/g, '→<wbr>').replace(/ (?=\d)/g, '&nbsp;').replace(/(\d) /g, '$1&nbsp;') : esc(t)}</span>`;
     }
     const encCls = v => v && v.enc ? ' enc ' + encTone(v.enc) + (encGhost(v) ? ' ghost' : '') : '';
     // 說明句（王牌格點一下／能力框）：「翻面：丟出之後看穿他一次，王牌回到手上（6 星）。」
