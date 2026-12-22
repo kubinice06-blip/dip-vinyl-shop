@@ -804,6 +804,9 @@
 /* 結果框（三行）：1 規則句 15 級（最多兩行）｜2 大數字 26 級＋小籤 12 級（＋天賦空位）｜3 左：他唬你那一句 13 級、右：點一下繼續 ▼ */
 .dl.v9b .callout{left:12px;right:12px;top:var(--v9rvb,200px);min-height:var(--v9rvch,104px);box-sizing:border-box;border:2px solid var(--ink,#111);box-shadow:0 6px 18px rgba(0,0,0,.18);padding:6px 12px;background:#fff}
 .dl.v9b .callout.on{display:flex;flex-direction:column;justify-content:center}
+.dl.v9b .apxf{top:calc(var(--bt) + var(--band-h,60px) + 3px);font-size:12px}   /* 「王牌《…》：…」：放在提示框跟手牌之間那條縫；放在框裡面的話矮螢幕會壓到提示字 */
+.dl.v9b .dl-fx .cutfx .cc{width:46px;height:46px}
+.dl.v9b .dl-fx .cutfx .cc b{font-size:12px;line-height:15px;color:var(--v9win)}   /* 拿牌王牌：他少掉的那兩張（新牌桌的字 12 級以上、對你有利＝綠） */
 .dl.v9b .callout .l1{font-size:15px;line-height:20px;color:var(--ink,#111)}
 .dl.v9b .callout .l2{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;margin-top:2px;font:700 26px/30px var(--dl-mono);white-space:nowrap}
 .dl.v9b .callout .l2 .v{flex:none}

@@ -22,7 +22,8 @@
 //     K7 試玩面板第一顆「帶卡上場：包包 10 張」：真手指按下去直接開打，台上五張、卡池 5；挑五張、休息那兩顆不在
 //     K8 打到有唱片聽膩：領獎那行小字照層數併成一句（一、兩張寫名字、三張以上寫張數）＋「冬瓜茶能回滿一張」（矮螢幕寫短的、全句在讀屏字）；只膩一張、膩四張都不捲
 //   N1–N3 換花樣＋不限手數（店主 2026-12-22；content duel.mix／noCap；dev/v9/build/RULINGS.md 28 起）：N1 兩種騙法各自的字、頂欄「第 n 手」、紀錄那一手也是同一句；
-//     N2 打超過六手、打到聲望歸零、紀錄捲得到、打完的紀錄沒有紅字；N3 規則卡最後一句、舊存檔打到一半照舊「第 n／6 手」、下一場換新規則
+//     N2 打超過六手、打到聲望歸零、紀錄捲得到、打完的紀錄沒有紅字；N3 規則卡最後一句、舊存檔打到一半照舊「第 n／6 手」、下一場換新規則；
+//     N4 打中他的「−n」看得到（沒被盤面上緣切掉）、拿牌王牌拿走哪兩張看得到；切磋不寫「他還有 n 張」在 F3 量
 import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle, tapAt, noScroll, scrollOk, prologueToDuel, longPress, infoOpen, closeInfo, HIT_PT, tapHot, tapReady, lootReady } from './e2e-lib.mjs';
 
 const ONLY = (process.env.V9D_ONLY || '').split(',').filter(Boolean);
@@ -542,9 +543,10 @@ async function runSize(browser, w, h) {
     await ctx.close();
   }
 
-  // ======== Reveal（揭曉）R1–R8：真時序（沒有 ?fast=1）、真玩家停住等點（autoNext false）。種子 20261106 第 1 位、每手打開第 0 張按「出這張」：
-  //   第 1 手照實（被剋）、第 2 手照實（剋中）、第 3 手偷換（他唬你：被剋）、第 4 手偷換、第 5 手剋不動（NOTES-UI「Reveal」量過的那一串）
-  const RVSEED = { seedKey: '20261106', autoNext: false };
+  // ======== Reveal（揭曉）R1–R8：真時序（沒有 ?fast=1）、真玩家停住等點（autoNext false）。R1–R4、R6、R7 用種子 rv-25750 第 1 位、每手打開第 0 張按「出這張」：
+  //   第 1 手照實（被剋）、第 2 手照實（剋中）、第 3 手偷換（他唬你：被剋）、第 4 手偷換、第 5 手剋不動（NOTES-UI「Reveal」量過的那一串）。
+  //   他怎麼騙的規則一改，哪一手偷換就跟著變：用 dev/v9/build/rvseed.mjs 重找一個有這五種樣子的種子（2026-12-22 換花樣之後從 20261106 換成現在這個）
+  const RVSEED = { seedKey: '20261106', autoNext: false }, RVFIVE = { seedKey: 'rv-25750', autoNext: false };
   const ORG = 'rgb(194, 87, 0)';
   // 整包輪流：等出掉的那張飛回去、新的那張抽上來（約 0.6 秒）再點；不等的話點的時候那張還在飛，會點到別張
   const poolStill = page => page.waitForFunction(() => !document.querySelector('.dl .v9pg, .dl .v9pw, .dl .v9pf'), null, { timeout: 8000 }).then(() => true, () => false);
@@ -588,7 +590,7 @@ async function runSize(browser, w, h) {
   if (['R1', 'R2', 'R3', 'R4', 'R6', 'R7'].some(want)) {
     const { ctx, page } = await fresh();
     try {
-      const ok = await toDuel(page, RVSEED, { q: Q('') });
+      const ok = await toDuel(page, RVFIVE, { q: Q('') });
       const H = [];
       // 第 1 手：照實（停住之後 10 秒〔390〕／3 秒不動；停住 500 ms 內點不算）
       let pre = await rvGo(page); let h = await rvHold(page); await shot(page, 'rv-h1'); H.push({ pre, h });
@@ -843,14 +845,14 @@ async function runSize(browser, w, h) {
         await sleep(500);
         const yes = sheet && await tapReady(page, '.lb-sheet.float.enc [data-a=encYes]');
         const dOk = await duelReady(page, 40000); await sleep(1500);
-        const isSpar = await page.evaluate(() => { const A = window.DipLabDuel.api(); return { v9b: !!A.v9b, enc: !!((window.__lab.crowd.enc() || {}).ui || {}).duel, run: !!window.__lab.run.duel }; });
+        const isSpar = await page.evaluate(() => { const A = window.DipLabDuel.api(); return { v9b: !!A.v9b, rec: !!document.querySelector('.dl .rec') && document.querySelector('.dl .rec').getBoundingClientRect().width > 0, nth: (document.querySelector('.dl .rounds') || {}).textContent || '', enc: !!((window.__lab.crowd.enc() || {}).ui || {}).duel, run: !!window.__lab.run.duel }; });
         const r2 = dOk ? await rules() : null;
-        spar = { yes: !!yes, dOk, isSpar, r2, ok: !!yes && dOk && !isSpar.v9b && !!r2 && r2.rv9 == null && !r2.rv7 && r2.lis === 6 };
+        spar = { yes: !!yes, dOk, isSpar, r2, ok: !!yes && dOk && !isSpar.v9b && !isSpar.rec && /^第\s*1\s*手$/.test(isSpar.nth.trim()) && !!r2 && r2.rv9 == null && !r2.rv7 && r2.lis === 6 };
         await shot(page, 'f3-spar');
       }
       record('F3', size, ok && oldGone && (!spar || spar.ok) && !errs(page).length,
         `v9 的一趟：頁尾「${r1 && r1.foot}」（舊的出法「${r1 && r1.old}」拿掉）、底下那一句「${r1 && r1.rv9}」、六行 ${r1 && r1.lis}、捲 ${r1 && r1.sc} ${oldGone}` +
-        (spar ? `；切磋（接受 ${spar.yes}、進對決 ${spar.dOk}、新牌桌 ${spar.isSpar.v9b}、UI.enc.duel ${spar.isSpar.enc}、run.duel ${spar.isSpar.run}）：新句 ${spar.r2 && spar.r2.rv9}、色背那句 ${spar.r2 && spar.r2.rv7} ${spar.ok}` : ''));
+        (spar ? `；切磋（接受 ${spar.yes}、進對決 ${spar.dOk}、新牌桌 ${spar.isSpar.v9b}、「${spar.isSpar.nth}」、「他還有 n 張」${spar.isSpar.rec}、UI.enc.duel ${spar.isSpar.enc}、run.duel ${spar.isSpar.run}）：新句 ${spar.r2 && spar.r2.rv9}、色背那句 ${spar.r2 && spar.r2.rv7} ${spar.ok}` : ''));
     } catch (e) { record('F3', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
@@ -1114,6 +1116,27 @@ async function runSize(browser, w, h) {
       const m3 = await page.evaluate(() => { const r = JSON.parse(JSON.stringify(window.__lab.run)), E = window.DipLabEngine, C = window.DipLabContent; const n = (window.__lab.rawDuel() || { log: [] }).log.length; r.duel = null; r.pending = null; r.over = null; E.jumpTo(r, C, 5); for (let g = 0; g < 9 && r.pending; g++) E.choose(r, C, E.cPolicy(r, C, {}) || E.runPolicy(r, C)); const f = E.startFight(r, C, {}); return { n, cap: f ? f.duel.noCap === true && !!f.duel.mix : null }; });
       record('N3', size, ok && ok2 && good1 && good2 && m3.cap === true && !errs(page).length, `新的一趟最後一句「${r1.last}」捲 ${r1.sc} ${good1}；舊存檔打到一半：頂欄「${t2.s}」、「${r2.last}」捲 ${r2.sc}、這一趟補上新規則 ${m2.run}、那一場沒動 ${!m2.duel} ${good2}；下一場是新規則 ${m3.cap}`);
     } catch (e) { record('N3', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+  if (want('N4')) {   // 打中他：他那邊的「−n」整段動畫都沒有被盤面上緣切掉；拿牌王牌（Kollaps）：被拿掉的兩張封面蓋章看得到、字 12 級以上、是綠的，王牌那行小字不壓到提示字也不壓到手牌；都收得乾淨、不捲
+    const { ctx, page } = await fresh();
+    try {
+      const K = 'einstürzende neubauten|kollaps', ok = await toDuel(page, { pos: 7, ace: 'heresy', aceId: K, ownAces: ['heresy'], ownIds: [K], hp: 40, maxHp: 40, seedKey: 'cut-1', autoNext: false }, { q: Q('') });
+      await page.evaluate(() => { const D = document.querySelector('.dl'); window.__fl = []; new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (!(n.classList && n.classList.contains('fl'))) return; const rec = { t: n.textContent, col: getComputedStyle(n).color, out: -99, mine: false }; window.__fl.push(rec);
+        const tick = () => { if (!n.isConnected) return; const r = n.getBoundingClientRect(), b = D.getBoundingClientRect(), z = document.querySelector('.dl .dl-p').getBoundingClientRect(); rec.mine = r.top > z.top; if (+getComputedStyle(n).opacity > .3) rec.out = Math.max(rec.out, b.top - r.top, r.bottom - Math.min(b.bottom, innerHeight), b.left - r.left, r.right - b.right); requestAnimationFrame(tick); }; tick(); }))).observe(D, { subtree: true, childList: true }); });
+      const p0 = await page.evaluate(() => { const v = window.DipLabDuel.api().view(); return v.pile + v.eHandN; });
+      const fired = await page.evaluate(() => window.DipLabDuel.api().fireApex()); await sleep(420); await shot(page, 'n4-cut');
+      const c = await page.evaluate(() => { const R = e => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; }, hit = (a, b) => !!a && !!b && a.l < b.r - .5 && b.l < a.r - .5 && a.t < b.b - .5 && b.t < a.b - .5;
+        const box = document.querySelector('.dl .cutfx'), f = document.querySelector('.dl .apxf'), tx = document.querySelector('.dl .hint .tx'), rg = document.createRange(); rg.selectNodeContents(tx); const D = R(document.querySelector('.dl')), tiles = [...document.querySelectorAll('.dl .hand .tile .cvw, .dl .hand .aceslot')].map(R), B = R(box), F = f && !f.hidden ? R(f) : null, v = window.DipLabDuel.api().view();
+        return { cc: box ? box.querySelectorAll('.cc img, .cc .cv').length : 0, st: box ? [...box.querySelectorAll('.cc b')].map(e => [e.textContent, parseFloat(getComputedStyle(e).fontSize), getComputedStyle(e).color]) : [], inside: !!B && B.l >= D.l && B.r <= D.r + .5 && B.t >= D.t && B.b <= innerHeight, f: f && !f.hidden ? f.textContent : null, ffs: f ? parseFloat(getComputedStyle(f).fontSize) : 0, onTx: hit(F, rg.getBoundingClientRect ? (b => ({ l: b.left, t: b.top, r: b.right, b: b.bottom }))(rg.getBoundingClientRect()) : null), onHand: tiles.some(t => hit(F, t)), left: v.pile + v.eHandN, cut: (v.eCutIds || []).length, win: getComputedStyle(document.querySelector('.dl')).getPropertyValue('--v9win'), want: window.DipLabContent.assist.ui }; });
+      await sleep(1900); const gone = await page.evaluate(() => ({ cut: document.querySelectorAll('.dl .cutfx').length, f: document.querySelector('.dl .apxf').hidden, fl: document.querySelectorAll('.dl .dl-fx .fl').length }));
+      const cutOk = fired && c.cc >= 2 && c.st.length === 2 && c.st.every(x => x[0] === c.want.cut && x[1] >= 12 && x[2] === 'rgb(46, 125, 82)') && c.inside && !!c.f && c.ffs >= 12 && !c.onTx && !c.onHand && c.left === p0 - 2 && c.cut === 2 && gone.cut === 0 && gone.f && gone.fl === 0;
+      let hits = 0;   // 打到他被扣一次為止（最多六手；每手挑剋得中的那張）
+      for (let k = 1; k <= 6 && !hits; k++) { await page.evaluate(() => { const a = window.DipLabDuel.api(), E = window.DipLabEngine, d = a.duel(), L = E.legalActions(d).filter(q => !q.ace && !q.apex), P = d.plan; a.play(L.find(q => E.beats(q.attr, P.attr) && d.p.hand[q.i][q.attr] >= d.e.hand[P.idx][P.attr] - 1) || L[0]); });
+        await page.waitForFunction(() => window.DipLabDuel.api().waiting(), null, { timeout: 12000 }).catch(() => {}); await sleep(1500); hits = await page.evaluate(() => window.__fl.filter(x => /^−\d+$/.test(x.t) && !x.mine).length); if (!hits) { await tapAt(page, '.dl .dl-t'); await duelReady(page, 15000); } }
+      const fl = await page.evaluate(() => window.__fl), sc = await noScroll(page), flOk = hits > 0 && fl.every(x => x.out <= 0.5) && fl.some(x => x.t.includes('2') && /牌組/.test(x.t));
+      record('N4', size, ok && cutOk && flOk && scrollOk(sc) && !errs(page).length, `拿牌：${p0}→${c.left} 張、${J(c.st)}、小字「${c.f}」${c.ffs} 級壓到提示 ${c.onTx}／手牌 ${c.onHand}、收乾淨 ${J(gone)} ${cutOk}；浮字（切掉幾 px）${fl.map(x => x.t + ' ' + Math.round(x.out)).join('、')} ${flOk}；捲 ${J(sc)}`);
+    } catch (e) { record('N4', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 }

@@ -691,8 +691,9 @@
       if (!r.width) return;
       const d = document.createElement('span'); d.className = 'fl ' + (cls || ''); d.textContent = text;
       els.fx.appendChild(d);
-      // 新牌桌：從聲望數字上緣往上飄（修正・不擋路 4：你那一列在畫面最底下，往下飄會被下緣切掉一半）；舊牌桌照舊往下
-      const up = V9B, k = up ? -1 : 1;
+      // 新牌桌你那一列：從聲望數字上緣往上飄（修正・不擋路 4：你那一列在畫面最底下，往下飄會被下緣切掉一半）；
+      // 他那一列在盤面最上面，往上飄會被盤面上緣切掉（打中他的「−5」整個看不到），照舊往下；舊牌桌兩邊都往下
+      const up = V9B && els.p.contains(el), k = up ? -1 : 1;
       d.style.left = Math.round(r.right - rr.left) + 'px'; d.style.top = Math.round(up ? r.top - rr.top - (d.offsetHeight || 19) + 2 : r.bottom - rr.top - 2) + 'px';
       const kf = rm() ? [{ opacity: 0, transform: 'translate(-100%,0)' }, { opacity: 1, transform: 'translate(-100%,0)', offset: .2 }, { opacity: 1, transform: 'translate(-100%,0)', offset: .8 }, { opacity: 0, transform: 'translate(-100%,0)' }]
         : [{ transform: `translate(-100%,${-4 * k}px)`, opacity: 0 }, { transform: `translate(-100%,${2 * k}px)`, opacity: 1, offset: .2 }, { transform: `translate(-100%,${5 * k}px)`, opacity: 1, offset: .75 }, { transform: `translate(-100%,${8 * k}px)`, opacity: 0 }];
@@ -884,7 +885,9 @@
       st.className = 'apxst ' + r; st.textContent = r === 'bluff' ? (U.revealBluff || '') : (U.revealHonest || ''); st.hidden = false;
     }
     // 他還有 N 張＝他手牌＋牌堆；丟出的那一刻（t=0）他已經把一張放上牌桌 → thrown＝1 先少一張（不等下一手的 view）
+    // 不限手數（v9 noCap）：他出掉的牌會輪回去，張數永遠不變、寫了只會誤會，整條不畫（新牌桌本來就不畫；看得到差別的是切磋）
     function renderRec(v, thrown) {
+      els.rec.hidden = v.maxRounds === Infinity;
       const n = Math.max(0, (v.pile | 0) + (v.eHandN | 0) - (thrown | 0)), max = Math.max(n + (thrown | 0), v.pileMax | 0);
       els.bars.innerHTML = Array.from({ length: max }, (_, k) => `<i${k < n ? '' : ' class="x"'}></i>`).join('');
       els.pileTx.textContent = T('pileLeft', { n });
@@ -1280,6 +1283,7 @@
     // ---- v6 第 3 段 debuff 的演出（content.assist；view().eCutIds／eSeal／eSealNext）----
     // 拿牌（deckCut）：「他還有 N 張」那條先重畫成新的張數，剛拿掉的那幾格（新張數…舊張數）閃紅收掉；條上方飄「他的牌組 −n」；
     //   被拿掉的封面（最多兩張）從他那一列下面浮出來、蓋「被拿掉」章、往上飄走（≈1.4 秒；減少動態＝停一下就收）。不吃點擊、不擋出牌
+    //   那條張數沒畫的盤面（新牌桌、不限手數的場）：封面對齊他的名字列右緣、浮字飄在他的聲望那裡（少這一段就整個看不到）
     function cutFx(ids, n0) {
       const U = asxUI(), v = S.v; if (!v || S.destroyed) return;
       renderRec(v);
@@ -1288,14 +1292,15 @@
       later(() => bars.forEach(b => b.classList.remove('cut')), 900);
       log('apex:cut:' + ids.length);
       if (!ids.length) return;
-      floatAt(els.pileTx, fillT(U.cutFly || '−{n}', { n: ids.length }), 'r');
-      const rr = root.getBoundingClientRect(), pr = (els.rec || els.pileTx).getBoundingClientRect(), hb = els.ehp && els.ehp.getBoundingClientRect();
+      const bar = els.rec.getBoundingClientRect().width > 0;
+      floatAt(bar ? els.pileTx : els.ehpn, fillT(U.cutFly || '−{n}', { n: ids.length }), V9B ? 'g' : 'r');   // 新牌桌：橘是你吃虧，他少牌是綠
+      const rr = root.getBoundingClientRect(), pr = (bar ? els.rec : els.e.querySelector('.nmrow')).getBoundingClientRect(), hb = els.ehp && els.ehp.getBoundingClientRect();
       if (!pr.width) return;
       const box = document.createElement('div'); box.className = 'cutfx'; box.setAttribute('aria-hidden', 'true');
       box.innerHTML = ids.slice(0, 2).map(id => { const c = (content.cards || {})[id]; return c ? `<span class="cc">${img(c)}<b>${esc(U.cut || '')}</b></span>` : ''; }).join('');
       if (!box.innerHTML) return;
       els.fx.appendChild(box);
-      box.style.left = Math.round(pr.right - rr.left) + 'px'; box.style.top = Math.round(Math.max(pr.bottom, hb && hb.height ? hb.bottom : 0) - rr.top + 6) + 'px';   // 他的聲望條下面、右緣對齊「他還有 N 張」（出牌前那裡是牌桌空格）
+      box.style.left = Math.round(pr.right - rr.left) + 'px'; box.style.top = Math.round(Math.max(pr.bottom, hb && hb.height ? hb.bottom : 0) - rr.top + (bar ? 6 : 20)) + 'px';   // 他的聲望條下面、右緣對齊「他還有 N 張」（出牌前那裡是牌桌空格）
       const kf = rm() ? [{ opacity: 1 }, { opacity: 1, offset: .85 }, { opacity: 0 }]
         : [{ opacity: 0, transform: 'translate(-100%,6px) scale(.8)' }, { opacity: 1, transform: 'translate(-100%,0) scale(1)', offset: .18 }, { opacity: 1, transform: 'translate(-100%,0) scale(1)', offset: .7 }, { opacity: 0, transform: 'translate(-100%,-22px) scale(.92)' }];
       box.style.transform = 'translate(-100%,0)';
