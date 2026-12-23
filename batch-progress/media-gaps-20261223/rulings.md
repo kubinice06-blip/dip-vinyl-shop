@@ -1097,6 +1097,11 @@
   擋得好的：蘇打綠《蘇打綠》→ Spotify 那張是 2024《夏／狂熱（蘇打綠版）》重錄；Art Blakey《Meet You at the Jazz Corner》→ 第一、二集合併版（二合一）。
   讀回第一次 11/12（Donald Byrd 還沒到），45 秒後 12/12。**累計 5,270 張（w1–w40）**。
 
+## Apple 試聽：骰子比對第二輪（identify-dice --pass=2，12-23 19:48 UTC 跑完）
+
+- 2,361 張跑完中 23 張（iTunes 查 8,815 次、403 零次）。`--merge` 併入 23 列（17 列取代舊列、舊列封存）。
+- `rv-items pv` 出 21 題（pv-143；這次掃描另略過 309 列明顯不符的候選，不出題），照 v4 規則送審（wf_cb1403b8-ef6）。審完照常 pv-plan → pv-apply → pv-check → 重建 YouTube 索引（Apple 有了就換掉 YouTube）。
+
 ## Spotify 第四十一～四十四波 17 張（12-23 19:29 UTC 前）
 
 - w41（18:34 UTC）：公開頁第 7q 輪只多 1 張：Integrity《In Contrast of Sin》（1990、8 軌，含兩首 demo 加收曲，同一張的擴充版）。
@@ -1217,6 +1222,26 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     比照二合一的規則（試聽要落在卡片那半張）：古典卡以作品命名的，試聽要落在那首作品。
     另 3 張：Alessandrini 是 1997 年先出的第八冊單張、不是 2006 三碟全集；Barbirolli 馬勒九看不出是 1964 EMI 錄音室版；Arditti《Scelsi Collection, Vol. 5》看不出演奏者。
   - 收的以店主 7 月釘的古典清單為主（作曲家卡照 v4 規則收任何完整錄音），其餘是整張影片與重發版，沒有疑點。
+- **「找不到」重問（--retry-none）19:55 UTC 主線停掉**：19:38 起跑，重問 418/1,872 張只多找到 1 張（Ananda Shankar《Ananda Shankar and His Music》整張影片，送審）、錯誤 0、被擋 0。
+  Worker 正常回應，「找不到」是真的找不到，不是暫時性失敗；剩下 1,454 張照這比例估計約再中 3～4 張、約 60 分鐘（17 分鐘 418 張），不值得佔住 Worker。
+  直接接 `--alias`（羅馬字藝人名，73 張）→ `--spname` → `--short`。retry log 最後一行寫 `retry-none stopped`，resume.sh 認這行當作跑完（不會重開）。
+  要補跑剩下的：把那行刪掉再跑 resume.sh，或直接 `node yt-resolve.mjs --retry-none --conc=2`。
+- **主解析跑完（19:22 UTC）**：3,046 張找到 1,143、自動 123，127 分鐘。卡名帶斜線的 12 張另外重問（12 張都找到，全數送審）。
+  新題 422 題切成 yt-014～021；yt-013（7 題）一併送。審核提示加兩條（wf 腳本 media-gaps-review-yt3）：
+  (1) **以作品命名的卡，最紅那首（沒有就第一首）要是那首作品的樂章**，不是同張別曲；(2) short-query／spotify-name-query 是用替代寫法查到的，要確認不是只是同名短標題的別張。
+- **yt-013（7 題，wf_07495485-f1a，19:33 UTC 收）**：收 6、反方推翻 0、退 1（St. Christopher《Bacharach》配到 Christopher Scott 1969 年的 Moog 翻奏碟）。主線逐張看過，6 張都留：
+  Stan Tracey《The Return of Captain Adventure》——兩關審核都說是同一場 1975 年 100 Club 錄音的 2006 擴充版，最紅那首〈Captain Adventure〉10:42 對上原盤 B2；
+  Social Tension《It Reminds Me of Macbethia》——兩關都說是 Musea 的二合一、前五軌是完整原盤，最紅那首〈Go On My Way〉是原盤 A1；
+  其餘 4 張是標題寫明藝人與盤名的整張影片（審核代理比對的原盤長度都對得上）。
+- **yt-018～021（198 題，wf_bc139128-f90，19:52 UTC 收）**：judge 收 174、反方推翻 5 → 收 169；退 22、存疑 2。主線逐張過目，169 張都留。
+  - 推翻的 5 張照反方，4 張是**影片長度對不上原盤**（反方的理由）：Nadja《Corrasion》78 分鐘，反方說是 2007 年重錄的擴充版（原盤 4 首約 52 分鐘）；
+    Nadja《Bliss Torn From Emptiness》影片自標 PFL-031，反方說是 2008 年重錄版；Welle: Erdball《Der Sinn des Lebens》76 分鐘，反方說原盤約 62 分鐘、多出的來源不明；
+    Russolo《Die Kunst der Geräusche》影片 24 分鐘，反方說原 CD 約 40 分鐘。另 1 張 Bergendy《Jazz》，反方說最紅那首〈At Last〉是數位版加收曲、不在原盤。
+    整張影片是隨機播 30 秒，長度對不上就可能播到別的東西，照反方退。
+  - 收的以整張影片為主（雷鬼 showcase、羅馬尼亞 Electrecord 爵士系列、東德與波蘭爵士、噪音、氛圍、毀滅金屬），標題都寫明藝人與盤名，長度沒有明顯對不上；
+    另有官方清單 Mohn、24HERBS（廿四味）、AUX 88《Counterparts LP》、Matthew Shipp《Circular Temple》2023 上架版（掛名 William Parker、Whit Dickey）、Braxton《Series F》法文盤名重發等。
+  - 退的 22 張主線看過標題，都該退（例：Grouper 同名首作配到與 Inca Ore 的分輯、Sissy Spacek 同名首作配到與 K2 的分軌盤、Mantra 配到 Mikhashoff 與 Bevan 的另一演出）。
+- **索引 19:53 UTC：619 張**（自動 77＋審核收 551－Apple 已有 9）；狀態行 youtube 521 行，另 98 張是固定連結卡。pv-check 不變量全 0、previewHead 40/40；快速測試 26/26。
 - **索引 19:20 UTC：435 張**（自動 68＋審核收 376－Apple 已有 9）；狀態行 youtube 337 行，另 98 張是固定連結卡。新增 4 張自動配對看過沒問題。
 - **索引 19:12 UTC：330 張**（自動 64＋審核收 269－Apple 已有 3）；狀態行 youtube 309 行（另 21 張是 YouTube 固定卡，不需要狀態行）。
   新增的 26 張自動配對主線逐張看過：盤名、藝人完全相同、年份差 ≤1，沒有疑點。快速測試 26/26。
