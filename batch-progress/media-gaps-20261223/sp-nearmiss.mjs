@@ -28,6 +28,7 @@ const moreBy = new Map();
 for (const f of fs.readdirSync(D + 'sp-pages').filter(f => !f.startsWith('artist-'))) {
   try { const p = JSON.parse(fs.readFileSync(D + 'sp-pages/' + f, 'utf8')); for (const a of p.artists || []) { if (!moreBy.has(a.id)) moreBy.set(a.id, []); moreBy.get(a.id).push(...(p.more || [])); } } catch {}
 }
+const MIN = +(process.env.MIN || 0.6);
 const out = [];
 let cards = 0, noPage = 0;
 for (const c of inv) {
@@ -48,11 +49,11 @@ for (const c of inv) {
     if (it.type === 'SINGLE') continue;
     // 否決過的 (卡, ID) 由 rv-items 的 askable() 擋；這裡每張卡留前三名，第一名被否決後下一輪能問第二名
     const s = dice(c.album, it.name);
-    if (s >= 0.6) list.push({ sim: +s.toFixed(2), id: it.id, name: it.name, year: it.year, type: it.type });
+    if (s >= MIN) list.push({ sim: +s.toFixed(2), id: it.id, name: it.name, year: it.year, type: it.type });
   }
   list.sort((a, b) => b.sim - a.sim);
   if (list.length) out.push({ key: c.kvKey, card: `${c.artist} — ${c.album} (${c.year})`, ...list[0], cands: list.slice(0, 3) });
 }
 out.sort((a, b) => b.sim - a.sim);
 fs.writeFileSync(D + 'sp-nearmiss.json', JSON.stringify(out, null, 1));
-console.log(`cards with artist ids ${cards}, near-miss ≥0.6: ${out.length} (≥0.8 ${out.filter(x => x.sim >= 0.8).length})`);
+console.log(`cards with artist ids ${cards}, near-miss ≥${MIN}: ${out.length} (≥0.8 ${out.filter(x => x.sim >= 0.8).length})`);
