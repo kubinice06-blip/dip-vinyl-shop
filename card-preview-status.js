@@ -252,7 +252,6 @@ window.DipPreviewStatus = Object.freeze({
   "amália rodrigues|busto": "unavailable",
   "goran bregović|time of the gypsies": "unavailable",
   "ivo papasov & his bulgarian wedding band|orpheus ascending": "unavailable",
-  "muzsikás|the prisoner's song": "unavailable",
   "the klezmatics|rhythm + jews": "unavailable",
   "kroke|trio": "unavailable",
   "mercan dede|su": "unavailable",

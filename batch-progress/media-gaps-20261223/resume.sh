@@ -29,3 +29,4 @@ grep -q "identify-amsearch finished" identify-amsearch-r2.log 2>/dev/null || run
 grep -q "identify-romaji finished" identify-romaji-r2.log 2>/dev/null || run identify-romaji-r2 node identify-romaji.mjs   # 12-23 10:45 UTC：gapset＋否決後重找
 grep -q "identify-romaji finished" identify-romaji-cands-r2.log 2>/dev/null || run identify-romaji-cands-r2 node identify-romaji.mjs --cands
 grep -q "identify-wd finished" identify-wd-r2.log 2>/dev/null || run identify-wd-r2 node identify-wd.mjs
+grep -q "sp-lb done (deep)" sp-lb-deep.log 2>/dev/null || run sp-lb-deep node sp-lb.mjs --deep   # 12-23 10:59 UTC：ListenBrainz 深挖（沒找到的卡改問第 3～6 首）

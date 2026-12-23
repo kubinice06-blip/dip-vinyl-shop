@@ -19,7 +19,16 @@ const readJsonl = f => fs.existsSync(D + f) ? fs.readFileSync(D + f, 'utf8').spl
 const resolved = new Set();
 for (const f of ['sp-wd.jsonl', 'sp-albums.jsonl', 'sp-search.jsonl', 'sp-crawl.jsonl']) for (const r of readJsonl(f)) if (r.found) resolved.add(r.kvKey);
 for (const r of readJsonl('sp-mb.jsonl')) if (r.url) resolved.add(r.kvKey);
-const done = new Set(readJsonl('sp-lb.jsonl').filter(r => !r.err).map(r => r.kvKey));
+// --deep（12-23 10:59 UTC）：一般模式每張卡只問前兩首（試聽曲、Deezer 熱門度最高的）——最紅的歌最常被收進精選／合輯，
+// ListenBrainz 對到的 Spotify 單曲就落在別張上（未命中 5,812 張裡 1,035 張是這樣，title-other 1,725 次）。
+// 深挖模式：一般模式沒找到的卡，改問第 3～6 首（只在原盤上的歌較可能對到原盤），每張最多查 6 個 Spotify 單曲。
+const DEEP = process.argv.includes('--deep');
+const lbRows = readJsonl('sp-lb.jsonl');
+const done = new Set(lbRows.filter(r => !r.err && (DEEP ? r.via === 'listenbrainz-deep' : true)).map(r => r.kvKey));
+const triedTracks = new Map(); for (const r of lbRows) if (!r.err) { if (!triedTracks.has(r.kvKey)) triedTracks.set(r.kvKey, new Set()); for (const x of r.tracks || []) triedTracks.get(r.kvKey).add(x); }
+const foundLb = new Set(lbRows.filter(r => r.found).map(r => r.kvKey));
+// 本輪各波已寫入（含正式站已補的 sp-applied-kvfilled）的卡不再查
+for (const f of fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) resolved.add(a.key || a);
 const idf = new Map(); for (const r of readJsonl('identify.jsonl')) idf.set(r.kvKey, r);
 const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-map-v1.json'), 'utf8')).entries;
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
@@ -72,6 +81,7 @@ const todo = [];
 let noSource = 0;
 for (const c of inv) {
   if (c.spotify === 'url' || rejected.has(c.kvKey) || resolved.has(c.kvKey) || done.has(c.kvKey) || VA.test(c.artist.trim())) continue;
+  if (DEEP && (!triedTracks.has(c.kvKey) || foundLb.has(c.kvKey))) continue; // 深挖只做一般模式問過、沒找到的
   const r = idf.get(c.kvKey);
   const dz = r?.best?.dz || r?.dz || null;
   const e = map[c.mapKey];
@@ -90,18 +100,22 @@ for (const c of inv) {
   // MusicBrainz 錄音搜尋（sp-mbtracks.mjs，12-23 起）：Deezer／Apple 都沒有曲名的卡，借 MB 的曲名（同樣只借曲名）
   if (!tracks.length && mbTracks[c.kvKey]?.tracks) tracks.push(...mbTracks[c.kvKey].tracks);
   if (!tracks.length && !(r?.cls === 'auto' && dz?.id)) { noSource++; continue; } // 沒曲名、也沒有 Deezer 專輯可抓曲目：先不寫列（辨識跑完後重跑可補）
-  todo.push({ c, dz: r?.cls === 'auto' ? dz : null, titles: [...new Set(titles.filter(Boolean))], artists: [...new Set(artists.filter(Boolean))], tracks: [...new Set(tracks.filter(Boolean))] });
+  let tl = [...new Set(tracks.filter(Boolean))];
+  if (DEEP) { const tried = triedTracks.get(c.kvKey) || new Set(); tl = tl.filter(x => !tried.has(x)).slice(0, 4); if (!tl.length && !(r?.cls === 'auto' && dz?.id)) continue; }
+  todo.push({ c, dz: r?.cls === 'auto' ? dz : null, titles: [...new Set(titles.filter(Boolean))], artists: [...new Set(artists.filter(Boolean))], tracks: tl });
 }
 todo.sort((a, b) => (b.tracks.length > 0) - (a.tracks.length > 0));
 if (LIMIT) todo.length = Math.min(todo.length, LIMIT);
 console.log(`no track source yet ${noSource}; todo ${todo.length} (with track names ${todo.filter(t => t.tracks.length).length}, deezer-only ${todo.filter(t => !t.tracks.length && t.dz?.id).length})`);
 
 let n = 0, hit = 0, lbCards = 0;
-const BATCH = 10;
+const BATCH = DEEP ? 5 : 10;
+const NT = DEEP ? 4 : 2, NCHECK = DEEP ? 6 : 4;
 for (let i = 0; i < todo.length; i += BATCH) {
   const group = todo.slice(i, i + BATCH);
   for (const t of group) if (!t.tracks.length && t.dz?.id) {
     const tr = await dzTracks(t.dz.id);
+    if (DEEP) { const tried = triedTracks.get(t.c.kvKey) || new Set(); for (const x of tr.slice().sort((a, b) => a.rank - b.rank)) if (!tried.has(x.title)) t.tracks.push(x.title); t.tracks = [...new Set(t.tracks)].slice(0, 4); continue; }
     for (const x of tr.slice().sort((a, b) => b.rank - a.rank).slice(0, 2)) t.tracks.push(x.title);
     for (const x of tr.filter(x => x.pos === 1)) t.tracks.push(x.title);
     t.tracks = [...new Set(t.tracks)];
@@ -112,7 +126,7 @@ for (let i = 0; i < todo.length; i += BATCH) {
     const pairs = [[t.c.artist, t.c.album]];
     const altA = t.artists.find(a => normalize(a) !== normalize(t.c.artist));
     if (altA) pairs.push([altA, t.titles.find(x => normalize(x) !== normalize(t.c.album)) || t.c.album]);
-    for (const [a, b] of pairs) for (const tr of t.tracks.slice(0, 2)) { qs.push({ artist_name: a, release_name: b, track_name: tr }); owner.push(t); }
+    for (const [a, b] of pairs) for (const tr of t.tracks.slice(0, NT)) { qs.push({ artist_name: a, release_name: b, track_name: tr }); owner.push(t); }
   }
   let res = qs.length ? await lb(qs) : [];
   for (let k = 1; res === null && k <= 6; k++) { // LB 偶爾整段掛掉（12-23 02:00 曾掛數分鐘）：等 1–6 分鐘再試
@@ -124,10 +138,10 @@ for (let i = 0; i < todo.length; i += BATCH) {
   for (const t of group) {
     const c = t.c;
     const vars = nameVariants(c.artist, aliases); for (const a of t.artists) vars.add(normalize(a));
-    const row = { kvKey: c.kvKey, artist: c.artist, album: c.album, year: c.year, spotify: c.spotify, found: false, via: 'listenbrainz', tracks: t.tracks.slice(0, 2), lbIds: ids.get(t).slice(0, 6), checked: [] };
+    const row = { kvKey: c.kvKey, artist: c.artist, album: c.album, year: c.year, spotify: c.spotify, found: false, via: DEEP ? 'listenbrainz-deep' : 'listenbrainz', tracks: t.tracks.slice(0, NT), lbIds: ids.get(t).slice(0, DEEP ? 10 : 6), checked: [] };
     if (row.lbIds.length) lbCards++;
     const seenAlbum = new Set();
-    for (const tid of row.lbIds.slice(0, 4)) {
+    for (const tid of row.lbIds.slice(0, NCHECK)) {
       const T = await spTrack(tid);
       if (!T || T.gone || !T.album?.id || seenAlbum.has(T.album.id)) continue;
       seenAlbum.add(T.album.id);
@@ -156,4 +170,4 @@ for (let i = 0; i < todo.length; i += BATCH) {
   }
   if (Math.floor(i / BATCH) % 10 === 9) console.log(`${n}/${todo.length} lb-mapped ${lbCards} hit ${hit}`);
 }
-console.log(`sp-lb done ${n}, lb-mapped ${lbCards}, hit ${hit}`);
+console.log(`sp-lb done${DEEP ? ' (deep)' : ''} ${n}, lb-mapped ${lbCards}, hit ${hit}`);
