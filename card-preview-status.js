@@ -2793,6 +2793,7 @@ window.DipPreviewStatus = Object.freeze({
   "peggio punx|la città è quieta... ombre parlano": "unavailable",
   "vorkriegsphase|scheiss krieg": "unavailable",
   "crossed out|crossed out": "unavailable",
+  "extreme noise terror|a holocaust in your head": "unavailable",
   "disorder|under the scalpel blade": "unavailable",
   "ossia|devil's dance": "unavailable",
   "black rain|dark pool": "unavailable",
