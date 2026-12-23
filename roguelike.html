@@ -571,9 +571,11 @@
       onAuthStateChanged(auth, u => { if(_authResolve){ _authResolve(u); _authResolve=null; } });
       window.__rogueUser = () => auth.currentUser;
       window.__rogueSignIn = () => signInWithPopup(auth, provider);
+      // 封面只認乾淨的圖片網址；其他一律當作沒有封面
+      const cleanCover = u => (typeof u==='string' && !/&(#|[a-z\d]+;)/i.test(u) && (/^https:\/\/[^\s"'<>\\`]+$/.test(u) || /^data:image\/[^\s"<>\\]*$/.test(u))) ? u : '';
       window.__getMyCollection = async () => {
         const u = auth.currentUser; if(!u) return [];
-        try { const snap = await getDocs(collection(db,'collections',u.uid,'cards')); return snap.docs.map(d=>({cardId:d.id,...d.data()})); }
+        try { const snap = await getDocs(collection(db,'collections',u.uid,'cards')); return snap.docs.map(d=>{ const x={cardId:d.id,...d.data()}; x.coverUrl=cleanCover(x.coverUrl); return x; }); }
         catch(e){ return []; }
       };
       const mapGenreIds=['jazz','rock','electronic','soul','hiphop','folk','classical','world','pop','blues'];
@@ -657,10 +659,10 @@
       };
       window.__getCover = async (artist, album) => {
         const id = (artist+'|'+album).toLowerCase().replace(/\//g,'-').trim();
-        try { const s=await getDoc(doc(db,'card_catalog',id)); const cu=s.exists()&&s.data().coverUrl; if(cu) return cu; } catch(e){}
+        try { const s=await getDoc(doc(db,'card_catalog',id)); const cu=s.exists()&&cleanCover(s.data().coverUrl); if(cu) return cu; } catch(e){}
         try {
           const res=await fetch(WORKER_URL+'/spotify-search?artist='+encodeURIComponent(artist)+'&album='+encodeURIComponent(album));
-          const url=res.ok?((await res.json()).imageUrl||''):'';
+          const url=res.ok?cleanCover((await res.json()).imageUrl):'';
           if(url){ try{ setDoc(doc(db,'card_catalog',id),{cardId:id,artist,album,coverUrl:url,updatedAt:Date.now()},{merge:true}).catch(()=>{}); }catch(e){} }
           return url;
         } catch(e){ return ''; }
@@ -882,6 +884,13 @@ function applyNeoAce(c){
   return c;
 }
 POOL.forEach(applyNeoAce);   // 內建卡池先掃一輪（如 Kind of Blue → 殿堂 7 星）
+
+// 封面只認乾淨的圖片網址（https，或站內自己畫的 data:image）；其他一律當作沒有封面，畫面退回佔位圖
+function safeCover(u){
+  if(typeof u!=='string' || /&(#|[a-z\d]+;)/i.test(u)) return '';
+  return /^https:\/\/[^\s"'<>\\`]+$/.test(u) || /^data:image\/[^\s"<>\\]*$/.test(u) ? u : '';
+}
+const coverCss = u => safeCover(u).replace(/'/g,'%27');   // 放進 url('…') 用
 
 // ---------- 頂級牌卡池（後台入庫 300 張；card_catalog.apex==true）----------
 // 匯入後併進 NEOCLASSIC_MAP（同一份判定表）→ 內建卡池 / 動態卡池 / 樂歷收藏 / 唱片櫃種子全部升級成王牌。
@@ -1512,7 +1521,7 @@ function _flyGhost(card, r0, r1){
   const g=document.createElement('div'); g.className='flycard';
   g.style.left=r0.left+'px'; g.style.top=r0.top+'px'; g.style.width=r0.width+'px'; g.style.height=r0.height+'px';
   g.innerHTML = card.coverUrl
-    ? `<i style="background-image:url('${String(card.coverUrl).replace(/'/g,'%27')}')"></i>`
+    ? `<i style="background-image:url('${coverCss(card.coverUrl)}')"></i>`
     : `<i class="noimg">${pixArtHTML(PIX_ICONS.heavy180, 34)}</i>`;  // 沒封面時飛一張黑膠，不再是純文字怪卡
   document.body.appendChild(g);
   requestAnimationFrame(()=>{ g.style.transform=`translate(${r1.left-r0.left}px,${r1.top-r0.top}px) scale(${r1.width/r0.width},${r1.height/r0.height})`; });
@@ -1743,7 +1752,7 @@ function cardHTML(c, opts={}){
   const ace = c.ace?`<span class="acebadge">${ACE_ZH[c.ace]}</span>`:'';
   const cover = opts.cover
     ? (c.coverUrl
-        ? `<div class="cover" style="background-image:url('${String(c.coverUrl).replace(/'/g,'%27')}')"></div>`
+        ? `<div class="cover" style="background-image:url('${coverCss(c.coverUrl)}')"></div>`
         : `<div class="cover noimg"><span>${c.album}</span></div>`)
     : '';
   return `<div class="${cls}" ${opts.attr?`data-uid="${c.uid}"`:''}>
@@ -2072,7 +2081,7 @@ function playerLabel(){ return (META && META.name) ? escHtml(META.name) : '你';
 function shopCardsLazy(cards, prefix){
   cards.forEach((c,i)=>{ if(c.coverUrl) return; const ck=keyOf(c); ensureCover(c).then(url=>{ if(!url) return;
     const slot=document.getElementById(prefix+i); if(!slot || slot.dataset.ck!==ck) return;
-    const cov=slot.querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; } }); });
+    const cov=slot.querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${coverCss(url)}')`; } }); });
 }
 // ---------- 三張頂點卡三選一的卡列（嵌在 RPG 場景的面板裡） ----------
 function acePickRowsHTML(){
@@ -2104,7 +2113,7 @@ function acePanelWire(){
   ATTRS.forEach(a=>{ const el=document.querySelector(`#acePick_${a} .acecard`); if(el){ el.onclick=(e)=>{ e.stopPropagation(); openCardInfo(TUT_SETS[a].ace); }; } });
   ATTRS.forEach(a=>{ const c=TUT_SETS[a].ace; if(c.coverUrl) return; const ck=keyOf(c); ensureCover(c).then(url=>{ if(!url) return;
     const slot=document.getElementById('acePick_'+a); if(!slot || slot.dataset.ck!==ck) return;
-    const cov=slot.querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; } }); });
+    const cov=slot.querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${coverCss(url)}')`; } }); });
 }
 function shopPickAce(axis){
   const s=shopState(); if(!TUT_SETS[axis]) return;
@@ -2834,7 +2843,7 @@ function renderMidDraft(){
       <div onclick="pickMidDraft(${i})" style="cursor:pointer">${cardHTML(c,{clk:true,cover:true})}</div>`).join('')}</div>`;
   _midDraftChoices.forEach((c,i)=>{ if(c.coverUrl) return; ensureCover(c).then(url=>{ if(!url) return;
     const wrap=document.getElementById('midDraft'); if(!wrap||!wrap.children[i]) return;
-    const cov=wrap.children[i].querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; } }); });
+    const cov=wrap.children[i].querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${coverCss(url)}')`; } }); });
 }
 function pickMidDraft(i){
   const c=_midDraftChoices && _midDraftChoices[i]; if(!c) return;
@@ -3189,7 +3198,7 @@ function paintSeedScreen(){
   // 切換來源後，舊 shelf 的回調可能晚到 → 用 data-ck 確認該格仍是同一張卡才寫入
   shelf.forEach((c,i)=>{ if(c.coverUrl) return; const ck=keyOf(c); ensureCover(c).then(url=>{ if(!url) return;
     const slot=document.getElementById('seed'+i); if(!slot || slot.dataset.ck!==ck) return;
-    const cov=slot.querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; } }); });
+    const cov=slot.querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${coverCss(url)}')`; } }); });
   updateSeedUI();
 }
 function setSeedSource(src){ if(RUN._source===src) return; RUN._source=src; paintSeedScreen(); }
@@ -3739,7 +3748,7 @@ function boardCardHTML(card, attr){
     ? `<span class="pattr sac">🛡割捨</span>`
     : `<span class="pattr ${attr}">${ATTR_ZH[attr]} ${card[attr]||''}</span>`) : '';
   const cover=card.coverUrl
-    ? `<div class="pcover" style="background-image:url('${String(card.coverUrl).replace(/'/g,'%27')}')"></div>`
+    ? `<div class="pcover" style="background-image:url('${coverCss(card.coverUrl)}')"></div>`
     : `<div class="pcover ht-noimg"><span>${card.album}</span></div>`;
   const ring=card.ace?` ace-border ace-${card.ace}`:(' '+rarityCls(card));
   return `<div class="pcard${ring.trim()?ring:''}">${cover}${aceTag}${attrTag}</div>`;
@@ -3778,7 +3787,7 @@ function histRowHTML(hist, prefix){
   return `<div class="histrow">${hist.map((h,i)=>{
     const c=h.card;
     const attrTag = h.attr==='__ult__' ? `<span class="hattr ult">輾壓</span>` : `<span class="hattr ${h.attr}">${ATTR_ZH[h.attr]}</span>`;
-    const bg = c.coverUrl ? ` style="background-image:url('${String(c.coverUrl).replace(/'/g,'%27')}')"` : '';
+    const bg = c.coverUrl ? ` style="background-image:url('${coverCss(c.coverUrl)}')"` : '';
     return `<div class="htile${c.coverUrl?'':' noimg'}" id="${prefix}${i}"${bg} onclick="openHistInfo('${prefix}',${i})"><span class="hnum">${i+1}</span>${c.coverUrl?'':`<span>${c.album}</span>`}${attrTag}</div>`;
   }).join('')}</div>`;
 }
@@ -3786,7 +3795,7 @@ function lazyHistCovers(hist, prefix){
   (hist||[]).forEach((h,i)=>{ const c=h.card; if(c.coverUrl) return;
     ensureCover(c).then(url=>{ if(!url) return; const el=document.getElementById(prefix+i); if(!el) return;
       el.classList.remove('noimg'); const s=[...el.children].find(x=>!x.className); if(s) s.remove();
-      el.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; }); });
+      el.style.backgroundImage=`url('${coverCss(url)}')`; }); });
 }
 function openHistInfo(prefix,i){ const h=(window._histReg[prefix]||[])[i]; if(h) openCardInfo(h.card); }
 function openHistView(){
@@ -3937,7 +3946,7 @@ function renderHand(){
     const aceTag=c.ace?`<span class="ht-ace ${c.ace}">${ACE_ZH[c.ace]}</span>`:'';
     const counterTag=(eUltNext&&c.ace)?`<span class="ht-counter">⚡ 可反制輾壓</span>`:'';
     const cover=c.coverUrl
-      ? `<div class="ht-cover" style="background-image:url('${String(c.coverUrl).replace(/'/g,'%27')}')"></div>`
+      ? `<div class="ht-cover" style="background-image:url('${coverCss(c.coverUrl)}')"></div>`
       : `<div class="ht-cover ht-noimg"><span>${c.album}</span></div>`;
     const ring=c.ace?`ace-border ace-${c.ace}`:rarityCls(c);
     const tutCls=_ts?(_ts.want?(keyOf(c)===_ts.want?'tut-glow':'tut-dim'):'tut-glow'):'';
@@ -3949,7 +3958,7 @@ function renderHand(){
   G.p.hand.forEach(c=>{ const tile=el.querySelector(`.handtile[data-uid="${c.uid}"]`); if(tile) attachHandPress(tile,c); });
   // 即時補封面
   G.p.hand.forEach(c=>{ if(c.coverUrl) return; ensureCover(c).then(url=>{ if(!url) return;
-    const cov=el.querySelector(`.handtile[data-uid="${c.uid}"] .ht-cover`); if(cov){ cov.classList.remove('ht-noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; } }); });
+    const cov=el.querySelector(`.handtile[data-uid="${c.uid}"] .ht-cover`); if(cov){ cov.classList.remove('ht-noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${coverCss(url)}')`; } }); });
   // 敵方手牌封面也先暖好：出牌飛行動畫才有封面可飛（否則飛上桌是一張純文字卡）
   if(G.e&&G.e.hand) G.e.hand.forEach(c=>{ if(!c.coverUrl) ensureCover(c); });
   renderTilePop();
@@ -4700,7 +4709,7 @@ function openDrawReveal(pre){
     document.body.appendChild(mask);
     _drawChoices.forEach((c,i)=>{
       ensureCover(c).then(url=>{ const el=document.getElementById('dt2cov'+i);
-        if(url&&el){ el.classList.remove('noimg'); el.innerHTML=''; el.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; } });
+        if(url&&el){ el.classList.remove('noimg'); el.innerHTML=''; el.style.backgroundImage=`url('${coverCss(url)}')`; } });
       loadAlbumDesc(c, document.getElementById('dt2intro'+i));
     });
     return;
@@ -4728,7 +4737,7 @@ function openDrawReveal(pre){
   _cardInfoCard=c; syncRogueMusic(); playRogueAlbum(c);   // 抽到盤即播放試聽（跟唱片資訊同一套）
   ensureCover(c).then(url=>{
     const el = document.getElementById('drawCov');
-    if(url && el) el.outerHTML = `<img class="cov" id="drawCov" src="${String(url).replace(/'/g,'%27')}" alt="">`;
+    if(url && el) el.outerHTML = `<img class="cov" id="drawCov" src="${coverCss(url)}" alt="">`;
   });
   hydrateStreamingLinks(mask.querySelector('.streaming-btns'), c);
   loadAlbumDesc(c, document.getElementById('drawIntro'));   // 與唱片櫃/對戰同一套事實型簡介（/album-desc，含人工校正）
@@ -4782,7 +4791,7 @@ function openLootReveal(card){
   _cardInfoCard=c; syncRogueMusic(); playRogueAlbum(c);   // 撿到盤即播放試聽
   ensureCover(c).then(url=>{
     const el = document.getElementById('lootCov');
-    if(url && el) el.outerHTML = `<img class="cov" id="lootCov" src="${String(url).replace(/'/g,'%27')}" alt="">`;
+    if(url && el) el.outerHTML = `<img class="cov" id="lootCov" src="${coverCss(url)}" alt="">`;
   });
   hydrateStreamingLinks(mask.querySelector('.streaming-btns'), c);
   loadAlbumDesc(c, document.getElementById('lootIntro'));
@@ -4923,7 +4932,7 @@ function openCardInfo(card, opts){
   mask.innerHTML=`<div class="drawcard">
     <div class="lab">唱片資訊</div>
     ${card.coverUrl
-      ? `<img class="cov" src="${String(card.coverUrl).replace(/'/g,'%27')}" alt="">`
+      ? `<img class="cov" src="${coverCss(card.coverUrl)}" alt="">`
       : `<div class="cov noimg"><span>${card.album}</span></div>`}
     <div class="ar">${card.artist}</div>
     <div class="al">${card.album}</div>
@@ -4942,7 +4951,7 @@ function openCardInfo(card, opts){
   _cardInfoCard=card;
   syncRogueMusic();   // 彈窗剛生出來：套上目前播放/靜音狀態（唱盤轉動、音符）
   playRogueAlbum(card);
-  if(!card.coverUrl) ensureCover(card).then(url=>{ const el=mask.querySelector('.cov'); if(url && el && el.tagName!=='IMG'){ el.outerHTML=`<img class="cov" src="${String(url).replace(/'/g,'%27')}" alt="">`; } });
+  if(!card.coverUrl) ensureCover(card).then(url=>{ const el=mask.querySelector('.cov'); if(url && el && el.tagName!=='IMG'){ el.outerHTML=`<img class="cov" src="${coverCss(url)}" alt="">`; } });
   hydrateStreamingLinks(mask.querySelector('.streaming-btns'), card);
   loadAlbumDesc(card, document.getElementById('ciIntro'));
 }
@@ -5034,10 +5043,10 @@ function renderDeath(){
   // 抽到的專輯懶載入封面
   drawn.forEach((c,i)=>{ if(c.coverUrl) return; ensureCover(c).then(url=>{ if(!url) return;
     const wrap=document.getElementById('deathDrawn'); if(!wrap||!wrap.children[i]) return;
-    const cov=wrap.children[i].querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; } }); });
+    const cov=wrap.children[i].querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${coverCss(url)}')`; } }); });
   runDrawn.forEach((c,i)=>{ if(c.coverUrl) return; ensureCover(c).then(url=>{ if(!url) return;
     const wrap=document.getElementById('runDrawn'); if(!wrap||!wrap.children[i]) return;
-    const cov=wrap.children[i].querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; } }); });
+    const cov=wrap.children[i].querySelector('.cover'); if(cov){ cov.classList.remove('noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${coverCss(url)}')`; } }); });
   if(G&&G.eHist) lazyHistCovers(G.eHist,'dh');
 }
 
