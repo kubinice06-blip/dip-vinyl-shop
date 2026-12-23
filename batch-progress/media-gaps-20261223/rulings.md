@@ -718,3 +718,16 @@
   - sp-lb 深挖：1,450/3,321，命中 36。
   - sp-mb-artists：40/3,423 位，命中 13 位。
 - 新出題：sp-053（16：近似 12＋高風險 4）、sp-054（古典 retro 1），已送審。
+
+## Spotify 第十九波 21 張＋「 | 」也交審核（12-23 11:49 UTC）
+- **sp-053～054**：審 17、通過 9。
+  - 通過的有：Ponty《Live at Donte's》擴充版、Sopor Aeternus《Inexperienced Spiral Traveller》、Namlook & Mixmaster Morris《Dreamfish》、Песняры《Гусляр》、Horace Silver《Finger Poppin'》RVG 版。
+  - 另有 D'Agaro 三重奏《Fingerprints》（只掛領銜者）、Livaneli《Ada》全集第 7 輯、Hawkshaw《Beat Incidental》KPM 原盤、Cacciapaglia《Sei Note in Logica》重製擴充版。
+  - 否決 8：選輯 ×5（Dixie Hummingbirds、Ellington RCA 重錄、美黛、Lucho Bermúdez、Mildred Bailey 另一套）、Oasis 現場卡對錄音室盤、Mina 1974 對 2009 合輯、George Lewis 同名不同人（第二次）。
+- **sp-crawl7a**（12-23 11:37 UTC 起）：MusicBrainz 藝人 ID 前 40 位加上新寫入卡的藝人 ID，藝人數 4,119 → 4,183。新比對 53 張，命中 4（Heron、Chris Minh Doky、Moth Equals、Circular）。
+- **第十九波**：計畫 21，寫入 **21**，讀回 21/21，**累計 4,687**。主線再核：
+  - Dick Griffin《The Eighth Wonder》→《The Eight Wonder and More》（2011）：開頭就是 1974 年 Strata-East 原盤曲目，後面是加收曲，屬擴充版。
+  - Genocide Organ《Leichenlinie》→《Leichenlinie - 1989 / 2009》：1989 年原盤的 20 週年重製，11 首同一批曲目。
+  - **Farmers Manual《fsck》→《Fsck | Less》撤下改審**：fsck 的 Pass 363–372 十段，加上另一批五首（Frog Dies in Sunlight…），疑似二合一。
+    - sp-apply 的尾段防線加上「 | 」分隔，它改走審核（sp-055）。
+- 新出題：sp-055（14：近似 12＋高風險 2）、sp-056（古典 retro 1），已送審。

@@ -44,7 +44,8 @@ const rank = c => (c.how === 'reviewed' ? 0 : c.how === 'exact' ? 1 : 2) * 10 + 
 // 12-23（11:35 UTC 記）：Esplendor Geométrico《Comisario de la luz》被 ListenBrainz 對到《Comisario De La Luz: Blanco De Fuerza》（三卷合輯），
 // titleMatch 把冒號後面當副標、算 exact。Spotify 盤名＝卡片盤名＋「: 其他字」或「 / 其他字」、而且那段不是版本字樣時，一律交審核。
 const EDITION_TAIL = /remaster|edition|version|deluxe|expanded|anniversary|mono|stereo|bonus|reissue|original|soundtrack|score|o\.?s\.?t|live at|vol\.|volume|\d{4}/i;
-const extraTail = (cardTitle, spName) => { if (/[:／]|\s\/\s/.test(cardTitle || '')) return false; const m = String(spName || '').match(/^(.*?)\s*(?::|：|\s\/\s)\s*(.+)$/); return !!(m && normalize(m[1]) === normalize(cardTitle) && !EDITION_TAIL.test(m[2])); };
+// 同日補「 | 」：Farmers Manual《fsck》→《Fsck | Less》（fsck 十段＋另一張 Less 的五首）
+const extraTail = (cardTitle, spName) => { if (/[:／|]|\s\/\s/.test(cardTitle || '')) return false; const m = String(spName || '').match(/^(.*?)\s*(?::|：|\s\/\s|\s\|\s)\s*(.+)$/); return !!(m && normalize(m[1]) === normalize(cardTitle) && !EDITION_TAIL.test(m[2])); };
 const isComp = s => /best|greatest|hits|collection|anthology|essential|精選|ベスト|golden|selected|retrospective|story of/i.test(s || '');
 const pick = new Map();
 const plan = [];
