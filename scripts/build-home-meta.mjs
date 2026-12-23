@@ -57,7 +57,7 @@ const list = recs.slice().sort((a, b) => a.artist.localeCompare(b.artist, 'zh-Ha
   `<li><a href="/?album=${Shop.albumCode(r.artist, r.album)}">${esc(r.artist)}《${esc(r.album)}》</a>${r.year ? `（${r.year}）` : ''}${r.price ? ' ' + Shop.money(r.price) : ''}</li>`).join('\n');
 let shop = swap(src, TITLE, head({
   path: '/records/', title: '店內挖寶 — 沾記唱片 dip vinyl shop', og: '店內挖寶', img: 'og-records.png',
-  desc: `沾記唱片架上的 ${recs.length} 張黑膠，目前於水星藝大書店寄售中：${Shop.genreCounts(recs).slice(0, 5).map(g => g.zh).join('、')}，每一張都有價格、介紹與試聽。`,
+  desc: `沾記唱片架上的 ${recs.length} 張黑膠，目前於水星藝大書店寄售中：${Shop.genreCounts(recs).slice(0, 5).map(g => g.zh).join('、')}。附價格與介紹，大多能直接試聽。`,
 }));
 shop = swap(shop, '<div class="rec-grid" id="recGrid"></div>', `<div class="rec-grid" id="recGrid"></div>
   <noscript><style>.view.show,#recordsView{display:block}#homeHub{display:none}</style><ul class="rec-plain">

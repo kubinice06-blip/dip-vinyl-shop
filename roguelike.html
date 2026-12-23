@@ -669,11 +669,12 @@
       window.__getCover = async (artist, album) => {
         const id = (artist+'|'+album).toLowerCase().replace(/\//g,'-').trim();
         const live = /(^|\.)dipvinyl\.tw$/.test(location.hostname) && !navigator.webdriver;   // 只有正式站才寫全站目錄（同 dip-cover.js 的 live）
-        try { const s=await getDoc(doc(db,'card_catalog',id)); const cu=s.exists()&&cleanCover(s.data().coverUrl); if(cu) return cu; } catch(e){}
+        let known = false;   // 目錄讀到了才寫回去；讀不到時寫，可能蓋掉後台修過的封面
+        try { const s=await getDoc(doc(db,'card_catalog',id)); known=true; const cu=s.exists()&&cleanCover(s.data().coverUrl); if(cu) return cu; } catch(e){}
         try {
           const res=await fetch(WORKER_URL+'/spotify-search?artist='+encodeURIComponent(artist)+'&album='+encodeURIComponent(album));
           const url=res.ok?cleanCover((await res.json()).imageUrl):'';
-          if(url&&live){ try{ setDoc(doc(db,'card_catalog',id),{cardId:id,artist,album,coverUrl:url,updatedAt:Date.now()},{merge:true}).catch(()=>{}); }catch(e){} }
+          if(url&&live&&known){ try{ setDoc(doc(db,'card_catalog',id),{cardId:id,artist,album,coverUrl:url,updatedAt:Date.now()},{merge:true}).catch(()=>{}); }catch(e){} }
           return url;
         } catch(e){ return ''; }
       };
@@ -1902,7 +1903,7 @@ function renderRookieHome(){
            <button ${subBtn(`onclick="startTutorialGuarded()"`)}>🎓 再玩一次教學</button>`)
     : `<button ${bigBtn(`onclick="rookieQuickStart()"`)}>▶ 直接開打</button>`;
   $app.innerHTML = topbarHTML() + `
-    <div class="row" style="margin:2px 0 6px"><button class="btn" onclick="location.href='index.html'">← 回主選單</button>${dexBtn}</div>
+    <div class="row" style="margin:2px 0 6px"><button class="btn" onclick="location.href='index.html'">← 回首頁</button>${dexBtn}</div>
     <h1>無止盡品味試煉 <span class="pill">beta</span></h1>
     ${homeBoxesHTML()}${charCardHTML()}
     <div id="rookieHome" style="border:2px solid var(--gold);background:#fffbe9;padding:14px 14px 12px;margin:8px 0 10px;line-height:1.9">
@@ -2536,7 +2537,7 @@ function renderClassSelect(){
       <div style="font-size:12px;margin-top:2px">打過幾趟，你已經聽出門道——現在起可以<b>自選流派</b>（守舊／挖掘／異端）、配<b>天賦點</b>，走自己的品味路線。</div>
     </div>` : '';
   $app.innerHTML = topbarHTML() + `
-    <div class="row" style="margin:2px 0 6px"><button class="btn" onclick="location.href='index.html'">← 回主選單</button><button class="btn" onclick="openRelicDex()">🏺 發燒配件</button></div>
+    <div class="row" style="margin:2px 0 6px"><button class="btn" onclick="location.href='index.html'">← 回首頁</button><button class="btn" onclick="openRelicDex()">🏺 發燒配件</button></div>
     <h1>無止盡品味試煉 <span class="pill">beta</span></h1>
     ${gradBox}${homeBoxesHTML()}${charCardHTML()}
     <div class="muted" style="margin:4px 0 4px">選流派 → 挑${seedMax()}張專輯 → 一場接一場越打越強，撐到死。每趟結束累積<b style="color:var(--gold)">樂歷</b>升級。</div>
@@ -4998,7 +4999,7 @@ function renderDeath(){
       <div class="sp"></div>` : ''}
       <button class="btn ${META.lastLoadout?'':'primary'}" style="width:100%" onclick="renderClassSelect()">${hasUnlock('classes')?'重新選流派':'回試煉首頁'} →</button>
       <div class="sp"></div>
-      <button class="btn" style="width:100%" onclick="location.href='index.html'">← 回主選單</button>
+      <button class="btn" style="width:100%" onclick="location.href='index.html'">← 回首頁</button>
     </div>`;
   // 抽到的專輯懶載入封面
   drawn.forEach((c,i)=>{ if(c.coverUrl) return; ensureCover(c).then(url=>{ if(!url) return;

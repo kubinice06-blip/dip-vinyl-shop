@@ -14,7 +14,11 @@
   var MARK = 'dipPreviewSession';
   if(!/^[a-z0-9-]+\.dip-vinyl-shop\.pages\.dev$/i.test(location.hostname)) return;
   function wipe(){
-    try{ localStorage.clear(); }catch(e){}
+    try{                                             // 購物車與抽卡紀錄不是遊戲進度，留著
+      var keep = ['dipCart_v1','dip_history'].map(function(k){ return [k, localStorage.getItem(k)]; });
+      localStorage.clear();
+      keep.forEach(function(x){ if(x[1] !== null) localStorage.setItem(x[0], x[1]); });
+    }catch(e){}
     try{ indexedDB.deleteDatabase('firebaseLocalStorageDb'); }catch(e){}
   }
   function reset(){
@@ -35,6 +39,7 @@
     var css = document.createElement('style');
     css.textContent = '.dipprev-badge{position:fixed;right:6px;bottom:6px;z-index:2147483000;font:700 10px/1 monospace;letter-spacing:.06em;background:#111;color:#fff;border:1px solid #b8860b;padding:5px 7px;opacity:.3;cursor:pointer;transition:opacity .15s}'
       + '.dipprev-badge:hover,.dipprev-badge:active{opacity:1}'
+      + '@media (max-width:899px){body.has-nav .dipprev-badge{bottom:calc(68px + env(safe-area-inset-bottom))}}'   /* 讓開底下的分頁列 */
       + 'body.in-battle .dipprev-badge{display:none}'   /* 戰鬥中版面吃滿整個畫面，別壓到手牌 */
       + '.dipprev-toast{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:2147483000;max-width:min(92vw,430px);background:#111;color:#fff;border:1px solid #b8860b;padding:7px 11px;font:400 10px/1.7 monospace;text-align:center;transition:opacity .5s}';
     document.head.appendChild(css);

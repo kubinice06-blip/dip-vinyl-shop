@@ -126,10 +126,11 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .hp-shop a { display: inline-block; margin: -12px 0; padding: 12px 0; color: var(--gray); text-underline-offset: 3px; }      /* 看起來一行字高，可按 46px */
 /* 封面寬度跟著視窗高度縮，手機第一屏才放得下片名與兩顆鈕 */
 .hp-cover { width: min(100%, max(200px, calc(100svh - 398px))); margin: 0 auto; }
-.hp-by { margin-top: 10px; font-size: .8125rem; line-height: 1.55; color: var(--gray); }
-.hp-album { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
+.hp-by { height: 28px; margin-top: 10px; overflow: hidden; white-space: nowrap; font-size: .8125rem; line-height: 28px; color: var(--gray); }
+.hp-album { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
 .hp-album a { color: inherit; text-decoration: none; }
 .hp-hook { order: 2; margin-top: 12px; line-height: 1.7; }
+@media (max-width: 599px) { .hp-hook:empty { display: none; } }
 .hp-acts { order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 .act { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 6px 12px; border: 1px solid #111; background: #fff; color: #111; font-family: var(--mono); font-size: .9375rem; line-height: 1.4; text-align: center; text-decoration: none; cursor: pointer; }
 .act small { font-size: .75rem; }
@@ -196,11 +197,19 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .rec-note .linklike { padding: 10px 0; }
 .rec-foot { padding: 16px var(--pad) 0; font-size: .8125rem; color: var(--gray); }
 @media (max-width: 899px) { .ways-slim small { display: none; } }
+@supports (grid-template-rows: subgrid) {
+  @media (max-width: 899px) {
+    .ways:not(.ways-slim) .way { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; justify-items: center; }
+    .ways:not(.ways-slim) .way b { align-self: end; }
+    .ways:not(.ways-slim) .way small { align-self: start; }
+  }
+}
 /* 平板直放、手機橫放：封面在左、文字在右 */
 @media (min-width: 600px) and (max-width: 899px) {
   .home-pick { display: grid; grid-template-columns: min(46vw, max(180px, calc(100svh - 170px))) minmax(0, 1fr); column-gap: 28px; }
   .hp-cover { width: 100%; }
   .hp-body, .hp-info { display: block; align-self: center; }
+  .hp-hook { min-height: 3.4em; }
   .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 900px) {
@@ -215,7 +224,7 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
   .way-one { flex-direction: row; justify-content: center; gap: 16px; min-height: 60px; padding: 8px 14px; }
   .way-one small { margin: 0; }
   .way small { font-size: .8125rem; }
-  .ways-slim .way { min-height: 76px; justify-content: center; padding: 10px 14px; }
+  .ways-slim .way { min-height: 76px; justify-content: flex-start; padding: 13px 14px 12px; }
   .ways-slim .way b { font-size: .9375rem; font-weight: 700; }
   /* 首頁左邊一張大封面，右邊是這張的介紹與四種選法 */
   #homeHub.show { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 56px; max-width: 1248px; margin: 0 auto; padding: 36px var(--pad) 0; }
@@ -225,9 +234,9 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
   .hp-info { display: block; }
   .hp-top { margin-bottom: 20px; }
   .hp-lead { font-size: 1.0625rem; }
-  .hp-by { margin-top: 0; font-size: .9375rem; }
-  .hp-album { margin-top: 2px; font-size: 2.25rem; line-height: 1.25; }
-  .hp-hook { font-size: 1.0625rem; line-height: 1.75; }
+  .hp-by { height: 32px; margin-top: 0; font-size: .9375rem; line-height: 32px; }
+  .hp-album { margin-top: 2px; font-size: clamp(1.75rem, 3.2vw - 4px, 2.25rem); line-height: 45px; }
+  .hp-hook { min-height: 3.5em; font-size: 1.0625rem; line-height: 1.75; }
   .hp-acts { grid-template-columns: repeat(2, minmax(0, 200px)); margin-top: 24px; }
   .act { min-height: 60px; }
   #homeHub .ways-wrap { grid-column: 2; grid-row: 2; align-self: end; margin: 28px 0 0; }
@@ -280,7 +289,7 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .cd-bits, .cd-where { margin-top: 4px; font-size: .875rem; }
 .cd-asof { margin-top: 2px; font-size: .8125rem; color: var(--gray); }
 .cd-artist .artist-intro-btn, .quiz-result .artist-intro-btn { position: relative; }
-.cd-artist .artist-intro-btn::after, .quiz-result .artist-intro-btn::after { content: ''; position: absolute; inset: -9px 0; }
+.cd-artist .artist-intro-btn::before, .quiz-result .artist-intro-btn::before { content: ''; position: absolute; inset: -9px 0; }
 .cd-twin { display: inline-block; padding: 8px 0; color: var(--black); font-size: .875rem; }
 .cd-bits { color: var(--gray); }
 .btn-cart, .btn-checkout { display: block; width: 100%; min-height: 52px; margin-top: 12px; border: 1px solid #111; background: #111; color: #fff; font-family: var(--mono); font-size: .9375rem; font-weight: 700; cursor: pointer; }
@@ -296,7 +305,7 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .cd-desc { margin-top: 10px; font-size: .9375rem; line-height: 1.9; }
 .cd-streaming { margin-top: 18px; }
 .cd-full { margin-top: 8px; }
-.cd-whole { display: block; width: 100%; max-width: 560px; min-height: 44px; border: 1px solid var(--line); background: #fff; font-family: var(--mono); font-size: .8125rem; cursor: pointer; }
+.cd-whole { display: block; width: 100%; min-height: 44px; border: 1px solid var(--line); background: #fff; font-family: var(--mono); font-size: .8125rem; cursor: pointer; }
 .cd-full iframe { display: block; width: 100%; height: 450px; border: 0; }
 .cd-reel-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; border: 1px solid var(--line); color: var(--black); font-size: .9375rem; text-decoration: none; }
 .cd-similar { margin-top: 28px; }
@@ -315,7 +324,6 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
   .cd-album { font-size: 2rem; line-height: 1.25; }
   .cd-meta { font-size: .9375rem; }
   .btn-cart { max-width: 320px; }
-  .cd-streaming .streaming-btns { max-width: 560px; }
   .cd-delete { width: auto; padding: 0 20px; }
 }
 
@@ -445,6 +453,9 @@ body.game-page .game-topbar, .quiz-topbar {
 .gp-opt-meta:empty { display: none; }
 .quiz-option.selected .gp-opt-meta { color: #ccc; }
 .gp-reshuffle-btn { min-height: 48px; background: none; border: 1px dashed var(--line); font-family: var(--mono); font-size: .875rem; padding: 11px 16px; cursor: pointer; color: var(--gray); width: 100%; margin-top: 10px; transition: border-color .15s, background-color .15s, color .15s; }
+.album-ratings-slot + .gp-match-note { margin-top: 10px; }
+.album-ratings-slot + .quiz-result-reason { margin-top: 16px; }
+.album-ratings-slot + .shop-mood-line { margin-top: 12px; }
 .gp-match-note { font-size: .75rem; color: var(--gray); line-height: 1.7; text-align: center; margin: -4px 0 14px; }
 .quiz-nav { padding: 20px; display: flex; gap: 10px; border-top: 1px solid var(--line); }
 .quiz-nav-btn { flex: 1; min-height: 48px; background: none; border: 1px solid var(--line); font-family: var(--mono); font-size: .875rem; font-weight: 700; padding: 12px; cursor: pointer; color: var(--black); transition: border-color .15s, background-color .15s, color .15s; }
@@ -476,8 +487,6 @@ a.shop-result-line { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 479px) { .streaming-btns { grid-template-columns: 1fr 1fr; } }
 .streaming-btn { min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 11px 6px; border: 1px solid var(--black); text-decoration: none; font-family: var(--mono); font-size: .75rem; color: var(--black); transition: border-color .15s, background-color .15s, color .15s; cursor: pointer; background: none; }
 .streaming-btn[disabled] { border-color: var(--line); color: #767676; cursor: default; pointer-events: none; }
-.music-platform-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); color: var(--black); font-family: var(--mono); font-size: .8125rem; text-decoration: none; white-space: nowrap; }
-.music-platform-btn[disabled] { color: #767676; cursor: default; pointer-events: none; }
 .quiz-another-btn { width: 100%; min-height: 48px; background: none; border: 1px solid var(--black); font-family: var(--mono); font-size: .9375rem; font-weight: 700; padding: 12px; cursor: pointer; color: var(--black); transition: border-color .15s, background-color .15s, color .15s; margin-bottom: 12px; }
 .quiz-retry-btn { width: 100%; min-height: 48px; background: none; border: 1px solid var(--line); font-family: var(--mono); font-size: .9375rem; font-weight: 700; padding: 12px; cursor: pointer; color: var(--gray); transition: border-color .15s, background-color .15s, color .15s; }
 .history-section { border-top: 1px solid var(--line); margin-top: 8px; padding: 14px 20px 8px; }
@@ -505,7 +514,7 @@ a.shop-result-line { text-decoration: underline; text-underline-offset: 4px; }
 .history-item.expanded .history-item-detail { display: block; }
 .history-item-reason { font-size: .875rem; line-height: 1.7; color: var(--black); }
 .history-item-open { margin: 14px 0 8px; }
-.history-item-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.history-item-detail .streaming-btns { margin: 12px 0 0; }
 .quiz-share-btn { width: 100%; min-height: 48px; background: var(--black); color: #fff; border: none; font-family: var(--mono); font-size: .9375rem; font-weight: 700; padding: 12px; cursor: pointer; margin-bottom: 12px; transition: opacity 0.15s; }
 /* 頻率光譜結果頁「帶去店裡對決」（v5 第六項第一期）：連到 game-lab/?card=，樣式沿用分享鈕（a 要自己撐成整條） */
 .quiz-bring-btn { display: block; box-sizing: border-box; text-align: center; text-decoration: none; }
@@ -517,7 +526,7 @@ a.shop-result-line { text-decoration: underline; text-underline-offset: 4px; }
   min-height: 76px; border: none; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
   background: none; font-family: var(--mono); font-size: .9375rem; font-weight: 700;
   padding: 20px;
-  cursor: pointer; text-align: left; transition: border-color .15s, background-color .15s, color .15s; color: var(--black); line-height: 1.5;
+  cursor: pointer; text-align: left; transition: border-color .15s, background-color .15s, color .15s; color: var(--black); line-height: 1.5; word-break: keep-all;
 }
 .gp-genre-btn:nth-child(even) { border-right: none; }
 .gp-genre-count { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--gray); }
@@ -623,7 +632,7 @@ a.shop-result-line { text-decoration: underline; text-underline-offset: 4px; }
 /* 新手禮：免費抽一張殿堂卡 */
 .welcome-hall { margin: 16px var(--pad); padding: 18px 16px; text-align: center; background: #0e0f12; border-radius: 4px; position: relative; overflow: hidden; }
 .welcome-hall::after { content: ''; position: absolute; inset: 0; pointer-events: none; padding: 2px; background: var(--silver-shine); background-size: 200% 100%; animation: silverShimmer 7.8s linear infinite; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-.welcome-hall-title { font-family: var(--mono); font-size: .875rem; font-weight: 700; background: var(--silver-text); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: silverShimmer 7.8s linear infinite; }
+.welcome-hall-title { font-family: var(--mono); font-size: .875rem; font-weight: 700; background: var(--silver-shine); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: silverShimmer 7.8s linear infinite; }
 .welcome-hall-sub { font-size: .8125rem; color: #aab; margin: 8px 0 14px; line-height: 1.7; }
 .welcome-hall-btn { font-family: var(--mono); font-size: .9375rem; padding: 11px 22px; background: #fff; color: #111; border: none; cursor: pointer; }
 .welcome-hall-btn:disabled { opacity: 0.6; cursor: default; }
@@ -693,7 +702,6 @@ body.game-page .site-top, body.game-page .site-foot { display: none; }
   .quiz-nav-btn.primary:hover { opacity: 0.8; }
   .quiz-result-cta:hover { background: var(--black); color: #fff; }
   .streaming-btn:hover { background: var(--black); color: #fff; }
-  .music-platform-btn:hover { border-color: var(--black); }
   .quiz-another-btn:hover { background: var(--black); color: #fff; }
   .quiz-retry-btn:hover { border-color: var(--black); color: var(--black); }
   .history-clear-btn:hover { color: var(--black); }

@@ -1372,6 +1372,7 @@
   onAuthStateChanged(auth, (user) => {
     if (user && user.email === ADMIN_EMAIL) {
       lockEl.classList.add('hidden');
+      loadItems();                                 // 登入之後才讀：沒登入時資料庫不給讀整份清單
     } else {
       lockEl.classList.remove('hidden');
       if (user) {  // 登入了但不是管理員
@@ -2667,8 +2668,6 @@ ${discogs ? '- Discogs：' + discogs : ''}
       showMsg('error', 'Discogs 價格讀取失敗：' + e.message);
     }
   }
-
-  loadItems();
 
   // ── 題目管理 & Reels 管理 ──
 

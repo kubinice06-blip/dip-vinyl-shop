@@ -64,7 +64,7 @@
 
   // ── 樣式（自帶，battle／roguelike 載入本檔即可用）──
   const css = `
-  .artist-intro-btn { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 4px 0; margin: 0; cursor: pointer;
+  .artist-intro-btn { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 4px 0; margin: -4px 0; cursor: pointer;
     text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
   .artist-intro-btn::after { content: ' ›'; }
   .artist-intro-btn:hover, .artist-intro-btn:active, .artist-intro-btn:focus-visible { color: #111; }

@@ -113,7 +113,7 @@
 <section id="recordsView" class="view">
   <div class="view-head rec-head">
     <div><h1 class="view-title">店內挖寶</h1><p class="view-sub">目前於水星藝大書店寄售中</p></div>
-    <form id="recFind" role="search"><input type="search" id="recQ" aria-label="在店裡找藝人或片名" placeholder="藝人或片名…" autocomplete="off" enterkeyhint="search"></form>
+    <form id="recFind" role="search"><input type="search" id="recQ" aria-label="在店裡找專輯名或藝人名" placeholder="專輯名或藝人名…" autocomplete="off" enterkeyhint="search"></form>
   </div>
   <div class="ways-wrap">
     <h2 class="sec-label">不知從何挑起？從架上抽一張</h2>
@@ -129,7 +129,7 @@
     <div class="rec-chips" id="recChips" role="group" aria-label="曲風"></div>
     <label class="rec-sort" id="recSort" hidden>排序 <select class="collect-sort"><option value="new">新上架的在前</option><option value="low">價格低到高</option><option value="high">價格高到低</option><option value="random">隨機</option></select></label>
   </div>
-  <p class="rec-note" id="recNote" hidden>現在查不到哪些可以線上訂。<button type="button" class="linklike" data-ask>再查一次</button></p>
+  <p class="rec-note" id="recNote" hidden><span>現在查不到哪些可以線上訂。</span><button type="button" class="linklike" data-ask>再查一次</button></p>
   <p class="sr-only" id="recStatus" aria-live="polite"></p>
   <div class="rec-grid" id="recGrid"></div>
   <p class="rec-foot"><span id="recAsOf"></span>架上的唱片隨時可能先被買走，實際以現場為準。</p>
@@ -851,7 +851,7 @@
       const assets = await resolveCardAssets(artist, album);
 
       const flags = { _hall: tier === 'hall', _pearl: tier === 'pearl', _heresy: tier === 'heresy' };
-      if (run === viewSeq) await showGpResult({
+      const shown = run !== viewSeq ? null : await showGpResult({
         artist, album, reason: '', _mode: 'special',
         _coverUrl: assets.coverUrl, _spotifyUrl: assets.spotifyUrl, _bandcampUrl: assets.bandcampUrl, _ytUrl: assets.ytUrl,
         _previewUrl: assets.previewUrl, _previewUnavailable: assets.previewUnavailable,
@@ -865,10 +865,10 @@
         ...(tier === 'pearl' ? { pearl: true } : {}),
         ...(tier === 'heresy' ? { heresy: true } : {}),
       });
-      const collectBtn = document.querySelector('#artistContent [data-collect]');
+      const collectBtn = run === viewSeq && document.querySelector('#artistContent [data-collect]');
       if (collectBtn) { const note = document.createElement('div'); note.className = 'quiz-result-label'; note.style.marginTop = '6px'; note.textContent = '✓ 已自動收進唱片櫃'; collectBtn.replaceWith(note); }
       const reason = await fillGpDesc({ artist, album }, assets.ov);
-      if (run === viewSeq && lastGpResult) lastGpResult.reason = reason;
+      if (shown) shown.reason = reason;
       saveToHistory({ type: 'special', artist, album, reason, coverUrl: assets.coverUrl }).catch(() => {});
       return true;
     } catch (e) {
@@ -1167,6 +1167,13 @@
   function reelUrlFor(artist, album) {
     return reelFor(artist, album)?.url || '';
   }
+  // 名字是 IG 貼文寫法的（抽卡紀錄、分享連結），換成卡池的正式名字，封面、三軸、試聽才對得到。
+  // 卡池沒有的（bare）不要拿 IG 的寫法去查封面和試聽：會撈到別人的，寧可空著
+  async function realName(artist, album) {
+    await loadReels();
+    const reel = reelFor(artist, album), card = reel && await reelCardOf(reel).catch(() => null);
+    return { artist: card?.artist || artist, album: card?.album || album, reelUrl: reel?.url || '', bare: !!reel && !card };
+  }
 
   function openCardDetail(cardId) {
     const c = _collCache.find(x => x.cardId === cardId);
@@ -1246,7 +1253,8 @@
     const artist = btn.dataset.artist || '';
     const album = btn.dataset.album || '';
     btn.disabled = true;
-    const r = await addCardToCollection({ artist, album, _coverUrl: await coverFor(artist, album), reelUrl: reelUrlFor(artist, album) });
+    const real = await realName(artist, album);
+    const r = await addCardToCollection({ artist, album, _coverUrl: real.bare ? '' : await coverFor(real.artist, real.album), reelUrl: real.reelUrl });
     if (r === 'new') btn.textContent = '✓ 已收進唱片櫃';
     else if (r === 'dup') btn.textContent = '✓ 已在唱片櫃（+1）';
     else if (r === 'need-login') { signInWithGoogle(); btn.disabled = false; }
@@ -1263,7 +1271,12 @@
   const TIER_LABEL = { hall: '殿堂', pearl: '流亡', heresy: '異端', legendary: '傳奇', epic: '史詩', uncommon: '獨特', rare: '稀有', common: '普通' };
   let shopRecs = [], shopByKey = new Map(), shopLive = false, shopTried = false;     // shopTried＝即時資料問過了（不論成敗）
   let _shopBase = { items: [], at: '', seed: [], pending: {} }, _shopP = null, _shopLiveP = null;
-  const getJson = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const getJson = async (url, again = 1) => {
+    const data = await fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    if (data || !again) return data;
+    await new Promise(r => setTimeout(r, 1200));                  // 斷了一下的話，隔一秒多再要一次
+    return getJson(url, again - 1);
+  };
   // 給客人看的錯誤說明：自己寫的中文照印；瀏覽器或系統丟出來的英文一律換成人話
   const errText = e => (/[\u4e00-\u9fff]/.test(e?.message || '') ? e.message : '沒載到，可能是網路不穩');
 
@@ -1279,22 +1292,31 @@
     // 即時資料回來時沿用原本的排列，畫面才不會在眼前重洗一次
     shopRecs = order.size ? recs.sort((a, b) => (order.get(a.id) ?? 1e9) - (order.get(b.id) ?? 1e9)) : recs;
     shopByKey = DipShop.indexByKey(shopRecs);
+    _shopPoolPromise = null;                                      // 店內的抽卡範圍跟著換
+    if (shopRecs.length) document.getElementById('homePick').hidden = false;
     paintHome();
     if (currentView === 'records') renderRecords();
     refreshOpenAlbum();
     relabelCards();
     updateCartUI();
   }
+  // 隨站發布的三個檔。whole＝書店清單與封面都拿到了；即時資料先到的話，清單以即時的為準
+  async function loadBase() {
+    const [inv, cards, pending] = await Promise.all(['inventory', 'cards', 'pending-meta'].map(f => getJson(`data/shop/${f}.json`)));
+    if (inv && !_shopBase.items.length) Object.assign(_shopBase, { items: inv.items || [], at: inv.snapshotAt || '' });
+    if (cards) Object.assign(_shopBase, { seed: cards.rows || [], names: cards.names || {} });
+    if (pending) _shopBase.pending = pending.items || {};
+    _shopBase.whole = !!(inv && cards);
+    if (cards?.pool) document.getElementById('waysT').textContent = `找一張來聽，從 ${cards.pool.toLocaleString('en-US')} 張裡挑`;
+  }
   function loadShop() {
     if (!_shopP) _shopP = (async () => {
       const ask = askShop();                                      // 即時資料跟站上的檔案同時要，不要一個等一個
-      const [inv, cards, pending] = await Promise.all(['inventory', 'cards', 'pending-meta'].map(f => getJson(`data/shop/${f}.json`)));
-      _shopBase = { items: inv?.items || [], at: inv?.snapshotAt || '', seed: cards?.rows || [], names: cards?.names || {}, pending: pending?.items || {} };
-      if (cards?.pool) document.getElementById('waysT').textContent = `找一張來聽，從 ${cards.pool.toLocaleString('en-US')} 張裡挑`;
+      await loadBase();
       buildShop();
       _shopLiveP = loadShopLive(ask).catch(e => console.warn('[shop]', e)).then(() => {
         shopTried = true; _askAt = Date.now();
-        if (!shopLive) for (const s of [5, 15, 40]) setTimeout(askAgain, s * 1000);
+        if (!shopLive || !_shopBase.whole) for (const s of [5, 15, 40]) setTimeout(askAgain, s * 1000);
         document.getElementById('homePick').hidden = !shopRecs.length;      // 清單整份讀不到：收掉那塊空框，下面的選片照樣能玩
         if (currentView === 'records') renderRecords();
         refreshOpenAlbum();
@@ -1307,12 +1329,13 @@
     loadOnlineItems().catch(e => { console.warn('[shop] items', e); return null; }),
     readPublic('settings', 'shopInventory').catch(() => null),
   ]);
-  // 哪些能線上訂沒問到（多半是手機斷了一下）：過幾秒、網路回來、切回這一頁、回到店裡時都再問一次，不必叫客人重新整理
+  // 清單或「哪些能線上訂」沒問到（多半是手機斷了一下）：過幾秒、網路回來、切回這一頁、回到店裡時都再問一次，不必叫客人重新整理
   let _askAt = 0;
   function askAgain() {
-    if (shopLive || !shopTried || !shopRecs.length || Date.now() - _askAt < 3000) return;
+    if ((shopLive && _shopBase.whole) || !shopTried || Date.now() - _askAt < 3000) return;
     _askAt = Date.now();
-    loadShopLive(askShop()).catch(e => console.warn('[shop]', e));
+    const ask = askShop();
+    return (_shopBase.whole ? Promise.resolve() : loadBase()).then(() => loadShopLive(ask)).catch(e => console.warn('[shop]', e));
   }
   window.addEventListener('online', askAgain);
   document.addEventListener('click', (e) => {
@@ -1323,12 +1346,7 @@
   async function loadShopLive(ask) {
     const [items, live] = await ask;
     if (Array.isArray(live?.items) && live.items.length) { _shopBase.items = live.items; _shopBase.at = live.notionFetchedAt || live.syncedAt || _shopBase.at; }        // 日期欄位是後台「從 Notion 重新整理」存檔時寫的
-    if (items) {
-      all = items.on; shopLive = true;
-      // 店主賣掉一張是按「移至下架區」。書店清單是手動更新的，清單日期之後才下架的，那份清單還不知道，這裡先拿掉
-      _shopBase.off = items.gone;
-      _shopBase.gone = items.gone.filter(p => Date.parse(p._at) > +new Date(_shopBase.at));
-    }
+    if (items) takeItems(items);
     buildShop();
     if (items) reconcileCart();
     // 剛進貨、cards.json 還沒收進來的：這時才去載卡池與封面補上
@@ -1337,6 +1355,12 @@
     const extra = ((await getJson('seed_cards.json')) || []).filter(r => bare.has(DipShop.keyOf(r[0], r[1])));
     await Promise.all(extra.map(async r => { r[9] = await catalogCover(r[0], r[1]); }));
     if (extra.length) { _shopBase.seed = _shopBase.seed.concat(extra); buildShop(); }
+  }
+  function takeItems(items) {
+    all = items.on; shopLive = true;
+    // 店主賣掉一張是按「移至下架區」。書店清單是手動更新的，清單日期之後才下架的，那份清單還不知道，這裡先拿掉
+    _shopBase.off = items.gone;
+    _shopBase.gone = items.gone.filter(p => Date.parse(p._at) > +new Date(_shopBase.at));
   }
   // card_catalog 的封面（後台修過的圖也存這裡）；網址不乾淨的一律當作沒有封面
   async function catalogCover(artist, album) {
@@ -1351,7 +1375,7 @@
   const whereOf = r => (r.online ? '可線上訂' : shopLive ? '只在書店' : '');
   // 新到：七天內上架的自動標；後台「NEW 標籤」可以強制開或關
   const isNew = r => { const p = r.online; return !!p && (p.showNewBadge === true || (p.showNewBadge !== false && Date.now() - Date.parse(p.createdAt) < 7 * 864e5)); };
-  const rcWhere = r => (isNew(r) ? '新到・' : '') + whereOf(r);
+  const rcWhere = r => (isNew(r) ? '新到・' : '') + whereOf(r) + (['首版', '見本盤'].includes(r.edition) ? '・' + r.edition : '');
   const tagHtml = (r, big) => (r.price ? `<span class="price-tag${r.online ? ' is-online' : ''}${big ? ' price-tag-lg' : ''}">${big && whereOf(r) ? whereOf(r) + ' ' : ''}${priceTag(r.price)}</span>` : '');
   // 封面一律抓「剛好夠大」的那一檔；小圖抓不到時退回原圖（見下面的 error 監聽）
   // first：大封面用的。先放這個寬度的小張（清單上那張多半已經在快取裡），清楚的抓好再換上去，收訊差時不會對著一塊黑
@@ -1401,7 +1425,7 @@
       if ((tag?.outerHTML || '') !== html) { tag?.remove(); a.querySelector('.rc-cover').insertAdjacentHTML('beforeend', html); }
     });
   }
-  const shopCardHtml = (r, w) => albumCardHtml({ artist: r.artist, album: r.album, cover: r.cover || r.photos[0], rarity: r.rarity, price: r.price, inShop: true, online: r.online, attr: `data-rec="${escapeCollectionHtml(r.id)}"` }, w);
+  const shopCardHtml = (r, w) => albumCardHtml({ artist: r.artist, album: r.album, cover: r.cover || r.photos[0], rarity: r.rarity, price: r.price, inShop: true, online: r.online, edition: r.edition, attr: `data-rec="${escapeCollectionHtml(r.id)}"` }, w);
   document.addEventListener('click', (e) => {
     const a = plainClick(e, 'a[data-rec]');
     if (!a) return;
@@ -1410,11 +1434,12 @@
     e.preventDefault();
     openAlbum({ shop: r, from: 'shop' });
   });
-  document.addEventListener('click', (e) => {                     // 抽卡紀錄裡的「看這張唱片」
+  document.addEventListener('click', async (e) => {               // 抽卡紀錄裡的「看這張唱片」
     const a = plainClick(e, 'a[data-open-album]');
     if (!a) return;
     e.preventDefault();
-    openAlbum({ artist: a.dataset.openArtist, album: a.dataset.openAlbum });
+    const seq = viewSeq, c = await realName(a.dataset.openArtist, a.dataset.openAlbum);
+    if (seq === viewSeq && !isPanelOpen('cardDetailOverlay')) openAlbum(c);
   });
   // 一般左鍵點擊才攔（要開新分頁、複製連結的照瀏覽器原本的來）
   function plainClick(e, sel) {
@@ -1439,7 +1464,7 @@
     if (!shopRecs.length || currentView !== 'home') return;        // 別的頁不必先抓一張看不到的大圖
     paintCards(document.getElementById('homeShelf'), shopRecs.filter(x => x.cover).slice(0, 12), 150);
     const online = shopRecs.filter(r => r.online).length;
-    document.getElementById('hpShop').textContent = `架上 ${shopRecs.length} 張黑膠${online ? `，其中 ${online} 張可線上訂` : ''}`;
+    document.getElementById('hpShop').textContent = _shopBase.items.length ? `架上 ${shopRecs.length} 張黑膠${online ? `，其中 ${online} 張可線上訂` : ''}` : `${online} 張可線上訂`;
     const r = homeRec = (homeRec && shopByKey.get(homeRec.key)) || nextHomeRec();
     const cover = document.getElementById('hpCover'), width = cover.clientWidth || 360;
     cover.setAttribute('aria-label', `${r.artist}《${r.album}》${whereOf(r)} ${priceTag(r.price)}`);
@@ -1450,9 +1475,14 @@
     const next = DipCover.safe(homeQ[0]?.cover);                  // 下一張的封面等這張出來了再抓，換的時候不閃
     if (next) cover.querySelector('img')?.addEventListener('load', () => { new Image().src = DipCover.thumb(next, width); }, { once: true });
     document.getElementById('hpInfo').innerHTML = `
-      <p class="hp-by"><span data-artist-intro="${escapeCollectionHtml(r.artist)}">${escapeCollectionHtml(r.artist)}</span>${r.year ? `・${r.year}` : ''}</p>
+      <p class="hp-by"><span><span data-artist-intro="${escapeCollectionHtml(r.artist)}">${escapeCollectionHtml(r.artist)}</span>${r.year ? `・${r.year}` : ''}</span></p>
       <p class="hp-album"><a href="${albumHref(r.artist, r.album)}" data-rec="${escapeCollectionHtml(r.id)}">${escapeCollectionHtml(r.album)}</a></p>
-      ${r.hook ? `<p class="hp-hook">${escapeCollectionHtml(r.hook)}</p>` : ''}`;
+      <p class="hp-hook">${escapeCollectionHtml(r.hook || '')}</p>`;
+    // 藝人與片名各佔一行、長的縮小：行數會變的話，底下的「換一張」會從手指下跑掉（18＝藝人名後面還會補上的箭頭）
+    for (const [sel, more, min] of [['.hp-by', 18, .8], ['.hp-album', 0, .6]]) {
+      const box = document.querySelector(sel), a = box.firstElementChild, fit = box.clientWidth / (a.getBoundingClientRect().width + more);
+      if (fit < 1) a.style.fontSize = Math.max(min, Math.floor(fit * 98) / 100) + 'em';
+    }
     readyHomeAudio(r);
   }
   function nextHomeRec() {
@@ -1483,10 +1513,14 @@
   let recW = 'all', recG = '';                                    // 怎麼買（all｜online｜store）、曲風
   const recQ = document.getElementById('recQ');                   // 打字就篩，注音、拼音還在選字時不動作
   let recTyping = 0;
-  const recType = (e) => { if (!e.isComposing) { clearTimeout(recTyping); recTyping = setTimeout(renderRecords, 200); } };
+  const recSortBy = document.querySelector('#recSort select');
+  const recPick = () => [recW, recG, recQ.value.trim(), recSortBy.value];                       // 篩選記在瀏覽記錄上：重新整理過、去過別頁，退回來還是原來那一批
+  const setRecPick = f => { [recW, recG, recQ.value, recSortBy.value] = f; };
+  const repick = () => { if (currentView === 'records' && !panels.length) try { history.replaceState({ ...history.state, pick: recPick() }, ''); } catch (e) {} renderRecords(); };
+  const recType = (e) => { if (!e.isComposing) { clearTimeout(recTyping); recTyping = setTimeout(repick, 200); } };
   recQ.addEventListener('input', recType);
   recQ.addEventListener('compositionend', recType);
-  document.getElementById('recFind').addEventListener('submit', (e) => { e.preventDefault(); recQ.blur(); renderRecords(); });      // 收起手機鍵盤
+  document.getElementById('recFind').addEventListener('submit', (e) => { e.preventDefault(); recQ.blur(); repick(); });      // 收起手機鍵盤
   const REC_WAY = { all: ['全部', () => true], online: ['可線上訂', r => !!r.online], store: ['只在書店', r => !r.online] };
   function renderRecords() {
     const grid = document.getElementById('recGrid');
@@ -1499,7 +1533,10 @@
     if (!genres.some(g => g.id === recG)) recG = '';
     const btn = (cls, attr, on, id, name, n) => `<button type="button" class="${cls}${on ? ' on' : ''}" ${attr}="${escapeCollectionHtml(id)}" aria-pressed="${on}">${escapeCollectionHtml(name)}${n ? ` <span>${n}</span>` : ''}</button>`;
     const seg = document.getElementById('recSeg');
-    document.getElementById('recNote').hidden = shopLive || !shopTried;
+    const note = document.getElementById('recNote'), part = !_shopBase.items.length, more = note.lastElementChild;
+    note.hidden = !shopTried || (shopLive && !part);
+    note.firstElementChild.textContent = shopLive ? '書店架上的清單沒讀到，先列出可以線上訂的。' : '現在查不到哪些可以線上訂。';
+    more.disabled = false; more.textContent = '再查一次';
     seg.hidden = shopTried && !shopRecs.some(r => r.online);      // 線上商品讀不到時，不放一組按了沒差的鈕；還在讀的時候先佔著位置
     seg.innerHTML = Object.entries(REC_WAY).map(([id, [name, fn]]) => btn('seg', 'data-rec-w', recW === id, id, name, shopLive || id === 'all' ? base.filter(fn).length : 0)).join('');
     document.getElementById('recChips').innerHTML = btn('chip', 'data-rec-g', !recG, '', '所有曲風') + genres.map(g => btn('chip', 'data-rec-g', recG === g.id, g.id, g.zh, g.count)).join('');
@@ -1509,7 +1546,7 @@
     sort.hidden = recW !== 'online';
     const list = DipShop.filter(pool, { genre: recG, sort: sort.hidden ? '' : sort.lastElementChild.value });
     if (!list.length) {
-      say(`店裡${recW === 'online' ? '可線上訂的' : recW === 'store' ? '只在書店的' : ''}沒有「${escapeCollectionHtml(q)}」。<br><a class="act" href="/?q=${encodeURIComponent(q)}#album-search" data-nav="album-search" data-q="${escapeCollectionHtml(q)}"><b>到整個資料庫找</b></a>`);
+      say(`店裡${recW === 'online' || part ? '可線上訂的' : recW === 'store' ? '只在書店的' : ''}沒有「${escapeCollectionHtml(q)}」。<br><a class="act" href="/?q=${encodeURIComponent(q)}#album-search" data-nav="album-search" data-q="${escapeCollectionHtml(q)}"><b>到整個資料庫找</b></a>`);
       return;
     }
     paintCards(grid, list, 230);
@@ -1520,13 +1557,13 @@
     if (!e.target.closest('[data-rec-retry]')) return;
     _shopP = null; shopTried = false; renderRecords(); void loadShop().catch(() => {});
   });
-  document.getElementById('recSort').addEventListener('change', renderRecords);
+  recSortBy.addEventListener('change', repick);
   document.querySelector('.rec-tools').addEventListener('click', (e) => {
     const b = e.target.closest('[data-rec-w], [data-rec-g]');
     if (!b) return;
     const w = b.dataset.recW;
     if (w) recW = w; else recG = b.dataset.recG;
-    renderRecords();
+    repick();
     const now = document.querySelector(w ? `[data-rec-w="${w}"]` : `[data-rec-g="${CSS.escape(recG)}"]`);
     now?.focus({ preventScroll: true });                          // 重畫過，焦點要放回同一顆
   });
@@ -1540,8 +1577,12 @@
     _codeRun++;
     const r = c.shop || shopByKey.get(shopKeyOf(c.artist, c.album)) || null;
     const artist = c.artist || r.artist, album = c.album || r.album;
-    const wasOpen = isPanelOpen('cardDetailOverlay');
-    if (wasOpen) stopInline();                                    // 從「店裡同曲風的」換到另一張：前一張先停
+    const wasOpen = isPanelOpen('cardDetailOverlay'), page = document.getElementById('cardDetailOverlay');
+    const backTo = c.replace ? history.state?.at || 0 : 0;        // 看完下面那排的另一張再退回來：捲回剛才那一排
+    if (wasOpen) {                                                // 從「店裡同曲風的」換到另一張：前一張先停，記住看到哪裡
+      stopInline();
+      if (!c.replace) try { history.replaceState({ ...history.state, at: Math.round(page.scrollTop) }, ''); } catch (e) {}
+    }
     const ax = r?.axes;
     const d = detail = {
       from: c.from || 'search', coll: c.coll || null, shop: r, artist, album,
@@ -1553,6 +1594,7 @@
     // 等級只露出頂點三種，一般等級的字與框色都不放（店主定案，見 PROJECT_MEMORY「只有頂點三張顯示等級」）；自己唱片櫃裡的照舊
     if (SPECIAL_TIERS[d.tier] || d.from === 'coll') d.badge = d.tier;
     const body = document.querySelector('#cardDetailOverlay .cd-body');
+    const mute = c.bare || ['unavailable', 'disabled'].includes(window.DipPreviewStatus?.[cardIdOf(artist, album)]);
     body.innerHTML = `
       <div class="cd-main">
         <div class="cd-gallery">${cdGalleryHtml(d)}</div>
@@ -1563,7 +1605,7 @@
           <div class="cd-meta" id="cdMeta">${cdMetaHtml(d)}</div>
           <div id="cdBuy">${!r && d.from !== 'coll' && wasOnShelf(artist, album) ? CD_GONE : cdBuyHtml(r)}</div>
           <div class="cd-stars" id="cdStars">${d.ratings ? albumRatingsHtml(d.ratings, SPECIAL_TIERS[d.tier] ? d.tier : false) : ''}</div>
-          <button class="cd-play" type="button" id="cdPlay"><b>試聽</b></button>
+          <button class="cd-play" type="button" id="cdPlay"${mute ? ' hidden' : ''}><b>試聽</b></button>
           <div class="cd-desc" id="cdDesc">${escapeCollectionHtml(d.from === 'shop' && r?.text && r.textFrom === 'shop' ? r.text : '載入介紹…')}</div>
           <div class="cd-streaming" id="cdStreaming"></div>
           <div class="cd-full" id="cdFull"></div>
@@ -1575,8 +1617,8 @@
     document.getElementById('cardDetailOverlay').classList.toggle('can-buy', !!(r?.online && r.price));
     openPanel('cardDetailOverlay', hideDetail, albumHref(artist, album), c.replace);
     if (wasOpen) {                                                // 換到另一張：也算一步，按上一頁回到剛才那張
-      document.getElementById('cardDetailOverlay').scrollTop = 0;
-      if (!c.replace) { const top = panels[panels.length - 1]; top.steps++; try { history.pushState({ ...history.state, step: top.steps }, '', albumHref(artist, album)); } catch (e) {} }
+      page.scrollTop = 0;
+      if (!c.replace) { const top = panels[panels.length - 1]; top.steps++; try { history.pushState({ ...history.state, step: top.steps, at: 0 }, '', albumHref(artist, album)); } catch (e) {} }
       paintTitle();
     }
     try { history.replaceState({ ...history.state, rec: r?.id || '' }, ''); } catch (e) {}      // 同名的兩張短代碼一樣，前後翻要靠這個分
@@ -1584,8 +1626,11 @@
 
     const mine = () => detail === d;
     const el = id => document.getElementById(id);
+    let at = 0;
+    const settleAt = () => { if (backTo && mine() && Math.abs(page.scrollTop - at) < 2) { page.scrollTop = backTo; at = page.scrollTop; } };      // 介紹、串流鈕晚一點才到，到了再捲一次；客人自己捲過就不動
+    settleAt();
     // 唱片櫃那邊有唱盤在播，開詳情不插播；其他地方比照搜尋頁：點開就在背景放 30 秒（開關關著就不出聲）
-    if (d.from !== 'coll') { gpEnsurePlayer(); if (window.DipPlayer?.autoplayPreference?.() === 'on') void playInline(el('cdPlay'), d, { manual: false }); }
+    if (d.from !== 'coll' && !c.bare) { gpEnsurePlayer(); if (window.DipPlayer?.autoplayPreference?.() === 'on') void playInline(el('cdPlay'), d, { manual: false }); }
     // 清單上的封面是上次更新網站時存的。店主之後在後台換過的話，打開這張就會問到新的，清單跟著換
     if (r && !r.photos.length) void catalogCover(artist, album).then(u => {
       const row = u && u !== r.cover && _shopBase.seed.find(x => DipShop.keyOf(x[0], x[1]) === r.key);
@@ -1603,14 +1648,15 @@
     const st = d.ov?.previewStatus || window.DipPreviewStatus?.[cardIdOf(artist, album)] || '';
     d.previewUrl = d.ov?.previewUrl || '';
     d.unavailable = !d.previewUrl && (st === 'unavailable' || st === 'disabled');
-    if (d.unavailable) el('cdPlay').hidden = true;                // 人工查過沒有試聽來源的，不放一顆按了沒聲音的鈕
+    el('cdPlay').hidden = d.unavailable || !!c.bare;              // 人工查過沒有試聽來源的，不放一顆按了沒聲音的鈕
 
     // 介紹：店內挖寶用門市版（寫給不熟音樂的客人）；其他地方用卡池版。後台手改過的一律優先
     const reel = reelFor(artist, album);
     const desc = (await shopText) || (d.ov?.desc || '').trim() || neoclassicOf(d)?.desc || (reel?.description || '').trim() || (await poolText);
     if (!mine()) return;
     el('cdDesc').textContent = desc || r?.text || '（暫無介紹）';
-    const reelHref = DipCover.safe(c.coll?.reelUrl || reel?.url || '');
+    settleAt();
+    const reelHref = DipCover.safe(c.coll?.reelUrl || c.reelUrl || reel?.url || '');
     if (reelHref) el('cdReel').innerHTML = `<a class="cd-reel-btn" href="${escapeCollectionHtml(reelHref)}" target="_blank" rel="noopener">看 Instagram 貼文</a>`;
 
     // 串流：店家在後台貼過直連的先用；其餘背景查，查不到直連就灰
@@ -1618,8 +1664,10 @@
     el('cdStreaming').innerHTML = streamingBtnsHtml(artist, album, fixed.spotify || '', '', fixed.yt || pv.yt || '');
     const whole = embedOf(sold);
     if (whole) el('cdFull').innerHTML = wholeBtnHtml(whole);
+    settleAt();
     d.listenReady = true;                                         // 這之後即時資料才到的話，由 refreshOpenAlbum 補上這顆
     if (d.from === 'shop' && !fixed.yt && !pv.yt) void resolveYtBtn(artist, album, el('cdStreaming'));
+    if (c.bare) return;                                           // 只有 IG 貼文、卡池沒有的：封面與連結都不拿 IG 的寫法去猜
     if (d.previewUrl || d.unavailable) resolveSpotifyBtn(artist, album, el('cdStreaming')); else resolveBandcampBtn(artist, album, el('cdStreaming'));
 
     if (!d.coverUrl && !shotsOf(d).length) {
@@ -1627,7 +1675,8 @@
       if (mine() && d.coverUrl) el('cdPhotos').insertAdjacentHTML('beforeend', coverImg(d.coverUrl, 520, { eager: true }));
     }
     if (!d.ratings) {
-      const x = await fetch(`${WORKER_URL}/album-rating?artist=${encodeURIComponent(artist)}&album=${encodeURIComponent(album)}`).then(y => (y.ok ? y.json() : null)).catch(() => null);
+      let x = await fetch(`${WORKER_URL}/album-rating?artist=${encodeURIComponent(artist)}&album=${encodeURIComponent(album)}`).then(y => (y.ok ? y.json() : null)).catch(() => null);
+      if (!x?.obscurity) x = (await _asPool().catch(() => [])).find(y => albumCode(y.artist, y.album) === albumCode(artist, album));      // 後端沒有的，用卡池那一筆
       if (x?.obscurity && mine()) { d.ratings = x; el('cdStars').innerHTML = albumRatingsHtml(x, SPECIAL_TIERS[d.tier] ? d.tier : false); }
     }
     if (!r) {                                                     // 年份、作曲家在卡池檔裡；在售的已經有了，不必為此載整份
@@ -1636,6 +1685,7 @@
       d.year = d.year || releaseYearOf(artist, album); d.composer = d.composer || composerOf(artist, album);
       el('cdMeta').innerHTML = cdMetaHtml(d);
       paintSimilar(d);
+      settleAt();
     }
   }
   const shotsOf = d => { const p = (d.shop?.photos || []).map(DipCover.safe).filter(Boolean); return p.length ? p : (d.coverUrl ? [d.coverUrl] : []); };
@@ -1814,7 +1864,7 @@
     const mine = c || reel ? null : await myCardByCode(want);
     if (stale()) return;
     if (c) openAlbum({ ...albumOfRow(c), replace });
-    else if (reel) openAlbum({ artist: reel.artist, album: reel.title, replace });
+    else if (reel) { const x = await realName(reel.artist, reel.title); if (!stale()) openAlbum({ ...x, replace }); }
     else if (mine) openAlbum({ artist: mine.artist, album: mine.album, coverUrl: mine.coverUrl, replace });
     else say(`${rows ? '找不到這張唱片，可能已經改名或下架。' : '資料庫讀不到，可能是網路不穩，請重新整理。'}<br><a class="act" href="/records/" data-go="records"><b>看店裡有什麼</b></a>`);
   }
@@ -1902,7 +1952,7 @@
   const _asShopRec = c => (c._rec && shopRecs.find(r => r.id === c._rec)) || shopByKey.get(shopKeyOf(c.artist, c.album)) || null;      // 即時庫存到了整份會換掉，所以記代號、要用再找
   function _asCardHtml(c, i) {
     const r = _asShopRec(c);
-    return albumCardHtml({ artist: c.artist, album: c.album, cover: c._cover || r?.cover, rarity: albumOfRow(c).tier, price: r?.price, inShop: !!r, online: !!r?.online, attr: `data-as="${i}"${r ? ` data-own="${escapeCollectionHtml(r.id)}"` : ''}` }, 230);
+    return albumCardHtml({ artist: c.artist, album: c.album, cover: c._cover || r?.cover, rarity: albumOfRow(c).tier, price: r?.price, inShop: !!r, online: !!r?.online, edition: r?.edition, attr: `data-as="${i}"${r ? ` data-own="${escapeCollectionHtml(r.id)}"` : ''}` }, 230);
   }
 
   // 兩邊寫法的鬆散正規化（拍封面搜尋用）：去括號內容、再版字樣與所有標點，讓「拍到的字」對得上卡池寫法
@@ -1954,7 +2004,7 @@
       if (grid) grid.insertAdjacentHTML('beforeend', html); else el.insertAdjacentHTML('beforeend', `<div class="rec-grid" data-as-grid>${html}</div>`);
     }
     watchShine(el);
-    if (_asShown < _asHits.length) el.insertAdjacentHTML('beforeend', `<button type="button" class="as-more" data-as-more>再看 ${Math.min(AS_PAGE, _asHits.length - _asShown)} 張（還有 ${_asHits.length - _asShown} 張）</button>`);
+    if (_asShown < _asHits.length) el.insertAdjacentHTML('beforeend', `<button type="button" class="as-more" data-as-more>再看 ${Math.min(AS_PAGE, _asHits.length - _asShown)} 張（還有 ${(_asHits.length - _asShown).toLocaleString('en-US')} 張）</button>`);
     void _asFillCovers();
   }
 
@@ -2010,7 +2060,7 @@
     hits.sort((x, y) => inShop(x) - inShop(y) || rank(x) - rank(y) || (y.classic || 0) - (x.classic || 0));
     if (!hits.length) { _asSetHits([], `<div class="state-msg">資料庫裡找不到「${escapeCollectionHtml(q)}」。少打幾個字，或改用原文名稱再試一次。</div>`); return; }
     const n = hits.filter(c => !inShop(c)).length;
-    _asSetHits(hits, `<p class="rec-status" role="status">找到 ${hits.length} 張${n ? `，其中 ${n} 張店裡就有` : ''}</p>`, true);
+    _asSetHits(hits, `<p class="rec-status" role="status">找到 ${hits.length.toLocaleString('en-US')} 張${n ? `，其中 ${n} 張店裡就有` : ''}</p>`, true);
   }
 
   // ── 拍封面搜尋（Vision 辨識 → 卡池鬆散比對）──
@@ -2151,7 +2201,7 @@
   // ── 面板 ──
   const panels = [];                    // [{ el, hide, back, steps }]，最後一個在最上面；steps＝這一層連看了幾張唱片
   const isPanelOpen = id => panels.some(p => p.el.id === id);
-  const saveScroll = () => { try { history.replaceState({ ...(history.state || {}), y: window.scrollY }, ''); } catch (e) {} };
+  const saveScroll = () => { try { history.replaceState({ ...(history.state || {}), y: window.scrollY, ...(currentView === 'records' && { pick: recPick() }) }, ''); } catch (e) {} };
   // 玩法裡再進一層（類型的下一層、頻率光譜翻出一張、猜你喜歡選好領域）也記一步：手機按上一頁先退一層，不會一次退回首頁。
   // deep[玩法]＝每一層各記一個「怎麼退回去」；頁面上自己的「← 上一層」也走 history，兩種按法結果一樣
   const deep = {};
@@ -2185,7 +2235,7 @@
     el.style.zIndex = 400 + panels.length * 10;                // 後開的疊在上面（從詳情再打開購物車）
     el.classList.add('open');
     el.scrollTop = 0;
-    try { history[replace ? 'replaceState' : 'pushState']({ dip: 1, view: currentView, shop: SHOP_MODE, panels: panels.length, deep: history.state?.deep || 0, q: currentView === 'album-search' ? _asQuery.q : '' }, '', url); } catch (e) {}
+    try { history[replace ? 'replaceState' : 'pushState']({ dip: 1, view: currentView, shop: SHOP_MODE, panels: panels.length, top: id, deep: history.state?.deep || 0, q: currentView === 'album-search' ? _asQuery.q : '', pick: currentView === 'records' ? recPick() : null }, '', url); } catch (e) {}
     syncPanels();
     el.focus({ preventScroll: true });
   }
@@ -2282,7 +2332,7 @@
     tab = VIEW_ALIAS[tab] || tab;
     const prev = currentView, first = !_booted;
     if (!isView(tab)) tab = 'home';
-    if (tab === 'special' && (first || (fromPop && document.getElementById('artistModal').dataset.owner !== 'special'))) tab = 'collection';
+    if (tab === 'special' && (first || (fromPop && !kept('special')))) tab = 'collection';      // 抽到一半就退出去的，再按「下一頁」不要是一片空白
     _booted = true;
     viewSeq++;
     // 面板開著時直接換頁：收掉畫面，瀏覽記錄那一筆由新畫面蓋過去
@@ -2325,19 +2375,25 @@
     if (!fromPop) try { history[first || hadPanels || (tab === prev && shop === SHOP_MODE) ? 'replaceState' : 'pushState']({ dip: 1, view: tab, shop: SHOP_MODE, panels: 0, from: first ? '' : prev }, '', url); } catch (e) {}
     paintTitle(tab);
     if (!fromPop) window.scrollTo(0, 0);
-    if (tab === 'records' && (first || !fromPop)) { recW = wantOnline ? 'online' : 'all'; recG = ''; recQ.value = ''; }
+    if (tab === 'records' && (first || !fromPop)) { recW = wantOnline ? 'online' : 'all'; recG = ''; recQ.value = ''; if (wantOnline) repick(); }
     showView(tab, fromPop);
     if (toWays) document.querySelector('#homeHub .ways-wrap').scrollIntoView();
     if (!first && !(tab === 'album-search' && document.activeElement?.id === 'asQ')) document.getElementById('page').focus({ preventScroll: true });
   }
 
+  // 玩法那一頁是不是還留著（結果、答到一半的題目）：留著的才能原樣擺回來，不必重抽
+  function kept(tab, shop) {
+    const box = document.getElementById(GAME_MODAL[tab]);
+    return !!box && box.dataset.owner === tab + (shop && SHOPPABLE.has(tab) ? '|shop' : '') && (deep[tab] || []).length >= (history.state?.deep || 0)
+      && !!box.querySelector(tab === 'tune' ? '#tuneResultWrap:not([hidden]) .quiz-result' : '.quiz-result, [data-title], .quiz-error');
+  }
   function showView(tab, fromPop) {
     const open = id => document.getElementById(id).classList.add('open');
     // 按上一頁回到玩過的那一頁：結果、答到一半的題目都還在，原樣擺回來，不要從頭來
     const gm = GAME_MODAL[tab];
     if (gm) {
       const box = document.getElementById(gm), owner = tab + (SHOP_MODE ? '|shop' : ''), lv = deep[tab] || [], at = history.state?.deep || 0;
-      if (fromPop && box.dataset.owner === owner && lv.length >= at && box.querySelector(tab === 'tune' ? '#tuneResultWrap:not([hidden]) .quiz-result' : '.quiz-result, [data-title], .quiz-error')) {
+      if (fromPop && kept(tab, SHOP_MODE)) {
         if (box._result && box.querySelector('.quiz-result')) { lastGpResult = box._result; gpResultHost = box._host; gpIsRandom = tab === 'random' || tab === 'special'; }      // 中間玩過別種的話，試聽與分享要認回這一張
         open(gm);
         if (lv.length > at) lv.splice(at)[0]();                    // 一次退了好幾步：擺回那一層
@@ -2345,7 +2401,7 @@
       }
       box.dataset.owner = owner;
       deep[tab] = [];                                             // 重新開始玩，前一次的那幾層作廢
-      if (fromPop && tab !== 'tune') dropSteps();
+      if (fromPop && !(tab === 'tune' && window.__tuneTab)) dropSteps();
     }
     if (tab === 'special') { open(gm); return; }                 // 內容由 drawSpecialCard 寫
     askAgain();
@@ -2368,7 +2424,7 @@
       (SHOP_MODE ? Promise.resolve() : Promise.race([loadReels(), new Promise(ok => setTimeout(ok, 1200))])).then(() => { if (run === viewSeq) startRandomPick(); });
       return;
     }
-    if (tab === 'history') { open('historyModal'); renderHistorySection(document.getElementById('historyContent')); return; }
+    if (tab === 'history') { open('historyModal'); void loadReels(); renderHistorySection(document.getElementById('historyContent')); return; }
     if (tab === 'collection') { open('collectionModal'); void loadShop().catch(() => {}); renderCollection(); return; }
     if (tab === 'album-search') { open('albumSearchModal'); renderAlbumSearch(); }
   }
@@ -2383,34 +2439,57 @@
     const st = e.state;
     _going = 0;
     if (_skipPop > performance.now()) { _skipPop = 0; return; }
-    if (artistIntro.isOpen()) { artistIntro.close(); return; }      // 藝人介紹小視窗開著時按上一頁：只關它，其他不動
+    if (artistIntro.isOpen()) {                                      // 藝人介紹小視窗開著時按上一頁：只關它，其他不動；長按一次退好幾步的才繼續往下走
+      artistIntro.close();
+      if ((st?.panels || 0) === panels.length && (st?.view || viewOfUrl()) === currentView && (st?.deep || 0) === (deep[currentView] || []).length && (st?.step || 1) === (panels[panels.length - 1]?.steps || 1)) return;
+    }
     if (st?.intro) { skipPop(); history.back(); return; }        // 按「下一頁」回到小視窗那一步：它已經關了，退回來
     if (st?.tuneCard) return;                                   // 頻率光譜試用版自己管的專輯層
     const want = st?.panels || 0;
+    if (want > panels.length && st.top && st.top !== 'cardDetailOverlay') { history.back(); return; }      // 購物車、專輯介紹也一樣，不然下一次按上一頁會沒反應
     const closed = panels.length > want;
     while (panels.length > want) hideTopPanel();
     const view = st?.view || viewOfUrl();
     const shop = st ? !!st.shop : new URLSearchParams(location.search).get('shop') === '1';
-    if (want > panels.length) {                                 // 「下一頁」回到開著詳情的那一筆：重新打開
-      const code = new URLSearchParams(location.search).get('album');
-      if (code && view === currentView) { void openAlbumByCode(code, true, st.rec); return; }
+    const code = want ? new URLSearchParams(location.search).get('album') : '';
+    const moved = view !== currentView || (SHOPPABLE.has(view) && shop !== SHOP_MODE);
+    if (code && (want > panels.length || moved)) {              // 回到開著詳情的那一筆：底下換過頁的先擺回來，再打開那張
+      if (moved && (!GAME_MODAL[view] || view === 'special' || kept(view, shop))) {      // 玩法那頁已經不在（重新整理過）就不擺，免得又抽一張
+        setActiveTab(view, { shop, fromPop: true });
+        window.scrollTo(0, st.y || 0);
+      }
+      void openAlbumByCode(code, true, st.rec);
+      if (st.step > 1) { panels[panels.length - 1].steps = st.step; try { history.replaceState({ ...history.state, step: st.step }, ''); } catch (e) {} }
+      return;
     }
+    if (view === 'special' && moved && !kept(view)) { history.back(); return; }      // 特殊抽卡券那次的結果已經不在：直接回到唱片櫃那一步
     if (want && want === panels.length && detail && panels[want - 1].el.id === 'cardDetailOverlay') {     // 同一層裡前後翻：換成那一張
-      const code = new URLSearchParams(location.search).get('album');
       panels[want - 1].steps = st.step || 1;
       if (code && (code !== albumCode(detail.artist, detail.album) || (st.rec && st.rec !== detail.shop?.id))) { void openAlbumByCode(code, true, st.rec); return; }
     }
-    if (view !== currentView || (SHOPPABLE.has(view) && shop !== SHOP_MODE)) setActiveTab(view, { shop, fromPop: true });
+    if (moved) setActiveTab(view, { shop, fromPop: true });
     else if ((st?.deep || 0) > (deep[view] || []).length && !window.__tuneTab) { skipPop(); history.go((deep[view] || []).length - st.deep); return; }      // 那一層已經不在（重新整理過、或按了「下一頁」）：回到還在的那一層
-    else if (closed) return;                                    // 只是關面板，底下的畫面沒動過
+    else if (closed) { settle(view, st); if (st?.y) window.scrollTo(0, st.y); return; }      // 只是關面板；底下的畫面沒動過，重新整理過的才需要捲回去
     else if ((deep[view] || []).length > (st?.deep || 0)) {      // 玩法裡退一層；一次退好幾層時，只要跑最外面那一層的退法
       viewSeq++;
       deep[view].splice(st?.deep || 0)[0]();
       window.scrollTo(0, 0);
       return;
     }
+    settle(view, st);
     if (view !== 'tune') { const y = st?.y || 0; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); }
   });
+  // 畫面要跟瀏覽記錄那一格一致：重新整理過、或同一趟換過別的字，留在畫面上的就不是那一格的
+  function settle(view, st) {
+    const q = view === 'album-search' ? new URLSearchParams(location.search).get('q') : '';
+    if (q && (q !== _asQuery.q || !_asHits.length)) {
+      const seq = viewSeq;
+      document.getElementById('asQ').value = q;
+      void doAlbumSearch().then(() => { if (seq === viewSeq) window.scrollTo(0, st?.y || 0); });
+    }
+    const pick = st?.pick || ['all', '', '', recSortBy.value];
+    if (view === 'records' && st && String(pick) !== String(recPick())) { setRecPick(pick); renderRecords(); }
+  }
 
   document.getElementById('homeSearch').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -2491,12 +2570,10 @@
     cart.push(cartItemOf(p));
     saveCart();                                                   // 按下的那顆鈕會變成「已在購物車，去結帳」
   }
-  function openCart() {
+  function openCart(result) {           // result === true：送出的結果出來時購物車已經關掉，重新打開給客人看，訊息不清
     gpStopPreview({ fade: true }); stopInline();                  // 購物車蓋住了停止鈕：正在放的先收掉
     if (currentRecord) { currentRecord = null; currentRecordId = ''; window.DipPlayer?.stop({ fade: true }); }
-    document.getElementById('checkoutSuccess').hidden = true;
-    orderError('');
-    updateCartUI();
+    if (result !== true) { document.getElementById('checkoutSuccess').hidden = true; orderError(''); updateCartUI(); }
     openPanel('cartPanel');
   }
   document.getElementById('cartBtn').addEventListener('click', openCart);
@@ -2528,40 +2605,48 @@
     if (i) i.after(box); else document.getElementById('btnSubmitOrder').before(box);
     box.textContent = msg;
     if (i) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', 'orderMsg'); i.focus(); }
+    else if (msg) document.getElementById('btnSubmitOrder').focus({ preventScroll: true });       // 送出中那幾秒按鈕停用，焦點會掉
   }
   document.getElementById('checkoutBody').addEventListener('submit', async (e) => {
     e.preventDefault();
     pullCart();
     if (!cart.length) return;                                     // 另一個分頁剛送出過
     const val = id => document.getElementById(id).value.trim();
+    const mail = document.getElementById('buyerEmail');
+    mail.value = mail.value.replace(/＠/g, '@').replace(/[．。]/g, '.').replace(/[\s,.;:，；：、]+$/, '');      // 手機打字常多帶一個符號
     const name = val('buyerName'), email = val('buyerEmail');
     if (!name) return orderError('請填姓名。', 'buyerName');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return orderError('Email 格式不對，請再檢查一次，我們要靠它聯絡你。', 'buyerEmail');
+    if (mail.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return orderError('Email 格式不對，請再檢查一次，我們要靠它聯絡你。', 'buyerEmail');
     orderError('');
     const btn = document.getElementById('btnSubmitOrder');
-    btn.disabled = true; btn.textContent = '送出中…';
-    const reset = () => { btn.disabled = false; btn.textContent = '送出訂單'; };
+    const listed = document.getElementById('cartItems');
+    btn.disabled = true; btn.textContent = '送出中…'; listed.inert = true;                  // 送出中不能再移除，寄出去的跟畫面上的才會一樣
+    const reset = () => { btn.disabled = false; btn.textContent = '送出訂單'; listed.inert = false; };
+    const back = () => { if (!isPanelOpen('cartPanel')) openCart(true); };                  // 等結果的時候關掉購物車的，結果出來要看得到
     // 送出前再問一次庫存：這幾分鐘內可能剛被買走
     try {
-      const now = await Promise.race([
-        loadOnlineItems().then(x => x.on),
+      const items = await Promise.race([
+        loadOnlineItems(),
         new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 4000)),     // 網路卡住時不要讓客人一直等
       ]);
-      const nowPrice = p => DipShop.priceOf(now.find(x => x.id === p.id) || {});
+      const nowPrice = p => DipShop.priceOf(items.on.find(x => x.id === p.id) || {});
       const gone = cart.filter(p => !nowPrice(p)), moved = cart.filter(p => nowPrice(p) && nowPrice(p) !== p.price);
+      if (gone.length || moved.length) {                           // 清單、唱片頁也換成剛問到的；剛賣掉的那張書店清單還不知道，一起從架上拿掉
+        const sold = all.filter(p => gone.some(x => x.id === p.id));
+        takeItems(items);
+        _shopBase.gone.push(...sold.filter(p => !_shopBase.gone.some(x => x.id === p.id)));
+        buildShop(); back();
+      }
+      const dearer = moved.length ? `${moved.map(p => `《${p.name}》`).join('、')}剛剛改了價錢，上面已經換成新的。` : '';
       if (moved.length) {                                          // 店家剛改過價：先換成新的，請客人看過再送
         cart = cart.map(p => (moved.includes(p) ? { ...p, price: nowPrice(p) } : p));
-        if (!gone.length) {
-          saveCart(); reset();
-          orderError(`${moved.map(p => `《${p.name}》`).join('、')}剛剛改了價錢，上面已經換成新的。確認沒問題再送出。`);
-          return;
-        }
+        if (!gone.length) { saveCart(); reset(); orderError(`${dearer}確認沒問題再送出。`); return; }
       }
       if (gone.length) {
         cart = cart.filter(p => nowPrice(p));
         saveCart(); reset();
         const what = `${gone.map(p => `《${p.name}》`).join('、')}剛剛售出`;
-        if (cart.length) { orderError(`${what}，已經幫你移出購物車。確認剩下的沒問題再送出。`); return; }
+        if (cart.length) { orderError(`${what}，已經幫你移出購物車。${dearer}確認剩下的沒問題再送出。`); return; }
         // 唯一的一張賣掉了：整張表單會收起來，話要寫在看得到的地方，不然客人會以為送出去了
         const box = document.getElementById('cartItems');
         box.innerHTML = `<div class="state-msg" role="alert">${escapeCollectionHtml(what)}，這筆訂單沒有送出。<br><a href="/records/" data-nav="used">看看其他可以線上訂的唱片</a></div>`;
@@ -2569,6 +2654,7 @@
         return;
       }
     } catch (err) { /* 問不到就照送，店家收到單還會再確認一次 */ }
+    if (!cart.length) { reset(); return; }                         // 核對的這幾秒內，別的分頁把最後一張移走了
     const no = _orderNo ||= orderNo(), sent = [...cart], lines = orderLines(), total = DipShop.money(cartSum()), phone = val('buyerPhone'), note = val('buyerNote');
     const stop = new AbortController(), late = setTimeout(() => stop.abort(), 15000);
     try {
@@ -2599,6 +2685,7 @@
       readCart();
       cart = cart.filter(p => !sent.some(x => x.id === p.id));    // 送出這幾秒內，別的分頁新放的留著
       saveCart();
+      back();
       document.querySelector('.cart-scroll').scrollTop = 0;
       ok.querySelector('h3').focus({ preventScroll: true });
     } catch (err) {
@@ -2612,6 +2699,8 @@
         try { await navigator.clipboard.writeText(`訂單編號 ${no}\n想訂：\n${lines}\n合計 ${total}\n姓名：${name}\nEmail：${email}${phone && `\n電話：${phone}`}${note && `\n備註：${note}`}`); showShareToast('複製好了'); }
         catch (e2) { showShareToast('這個瀏覽器不能自動複製，請截圖'); }
       });
+      reset(); back();
+      btn.focus({ preventScroll: true }); msg.scrollIntoView({ block: 'nearest' });          // 按鈕停用時焦點會掉，放回來就能直接再按一次
     } finally { clearTimeout(late); reset(); }
   });
 
@@ -3218,17 +3307,18 @@
       if (run !== viewSeq) return;
       // 心情描述寫的是使用者今天的狀態，所以用判定出的心情，不用借來的鄰居心情
       const moodInfo = moodData.moods?.[mood];
-      await showQuizResult({
+      const shown = await showQuizResult({
         type: 'global', artist: card.artist, album: card.album, reason: '',
         _coverUrl: assets.coverUrl || null, _spotifyUrl: assets.spotifyUrl,
         _bandcampUrl: assets.bandcampUrl, _ytUrl: assets.ytUrl,
         _previewUrl: assets.previewUrl, _previewUnavailable: assets.previewUnavailable,
-        _mood: mood, _moodLine: moodInfo ? `今天的你：${moodInfo.situation}。` : '',
+        _mood: mood, _moodLine: moodInfo ? `今天的你：${moodInfo.situation.replace(/^今天/, '')}。` : '',
         _hall: card.tier === 'hall', _pearl: card.tier === 'pearl', _heresy: card.tier === 'heresy',
         _streaming: true,
         ratings: card.classic ? { classic: assets.ov?.classic || card.classic, obscurity: assets.ov?.obscurity || card.obscurity, accessibility: assets.ov?.accessibility || card.accessibility } : null,
       });
       daHandoffTo('#quizContent');
+      if (!(assets.previewUnavailable && !assets.previewUrl)) gpPlayPreview(false, shown);
       const reasonEl = document.querySelector('#quizContent .quiz-result-reason');
       let desc = (await shopDescOf(card.artist, card.album)) || (assets.ov?.desc || '').trim();
       for (let attempt = 0; attempt < 2 && !desc; attempt++) {
@@ -3238,11 +3328,10 @@
         } catch (e) {}
       }
       if (reasonEl) reasonEl.textContent = desc || '（暫無介紹）';
-      lastQuizResult.reason = desc;
-      recordDrawnCard(lastQuizResult);
+      shown.reason = desc;
+      recordDrawnCard(shown);
       saveToHistory({ type: 'quiz', artist: card.artist, album: card.album, reason: desc, coverUrl: assets.coverUrl })
         .then(() => renderHistorySection(document.getElementById('quizContent')));
-      if (!(assets.previewUnavailable && !assets.previewUrl)) gpPlayPreview(false, lastQuizResult);
     } catch (e) {
       quizFail(e, qzAnim);
     }
@@ -3314,14 +3403,14 @@
       if (rand < 0.15 && stockPool.length) {
         const pick = stockPool[Math.floor(Math.random() * stockPool.length)];
         await revealDraw(qzAnim, pick.photos[0], pick.artist, pick.album);
-        await showQuizResult({ ...await stockCardOf(pick), reason: '', _streaming: true });
+        const shown = await showQuizResult({ ...await stockCardOf(pick), reason: '', _streaming: true });
         daHandoffTo('#quizContent');
         const reasonEl = document.querySelector('#quizContent .quiz-result-reason');
         const reason = await getAiReason(pick.artist, pick.album, qaText, reasonEl);
-        lastQuizResult.reason = reason;
-        recordDrawnCard(lastQuizResult);
+        shown.reason = reason;
+        recordDrawnCard(shown);
         if (reason) _saveReasonWords(reason);
-        saveToHistory({ type: 'quiz', artist: pick.artist, album: pick.album, reason, coverUrl: lastQuizResult._coverUrl })
+        saveToHistory({ type: 'quiz', artist: pick.artist, album: pick.album, reason, coverUrl: shown._coverUrl })
           .then(() => renderHistorySection(document.getElementById('quizContent')));
         return;
       }
@@ -3331,14 +3420,14 @@
         // reel 也走正式卡那條資產鏈：封面、串流連結、固定試聽、三軸都用現成資料（見 reelAssetsOf）
         const reelFields = await reelAssetsOf(pick);
         await revealDraw(qzAnim, reelFields._coverUrl, pick.artist, pick.title || '');   // 連 Spotify 都查不到封面才跳過動畫（結果頁會退回 IG 嵌入）
-        await showQuizResult({ type: 'reel', id: pick.id, artist: pick.artist, album: pick.title || '', reason: '', _streaming: true, ...reelFields });
+        const shown = await showQuizResult({ type: 'reel', id: pick.id, artist: pick.artist, album: pick.title || '', reason: '', _streaming: true, ...reelFields });
         if (reelFields._coverUrl) daHandoffTo('#quizContent');
         const reasonEl = document.querySelector('#quizContent .quiz-result-reason');
         const reason = await getAiReason(pick.artist, pick.title || '', qaText, reasonEl);
-        lastQuizResult.reason = reason;
-        recordDrawnCard(lastQuizResult);
+        shown.reason = reason;
+        recordDrawnCard(shown);
         if (reason) _saveReasonWords(reason);
-        saveToHistory({ type: 'quiz', artist: pick.artist, album: pick.title || '', reason, coverUrl: lastQuizResult._coverUrl })
+        saveToHistory({ type: 'quiz', artist: pick.artist, album: pick.title || '', reason, coverUrl: shown._coverUrl })
           .then(() => renderHistorySection(document.getElementById('quizContent')));
         return;
       }
@@ -3472,12 +3561,12 @@ ${seenList}
       }
       if (!verified) throw new Error('找不到合適的推薦，請再試一次');
       await revealDraw(qzAnim, verified.spotifyResult.imageUrl, verified.rec.artist, verified.rec.album);   // 只在 YT 找到的沒封面可翻，跳過動畫
-      await showQuizResult({ type: 'global', artist: verified.rec.artist, album: verified.rec.album, reason: '', _coverUrl: verified.spotifyResult.imageUrl, _spotifyUrl: verified.spotifyResult.spotifyUrl, _bandcampUrl: verified.spotifyResult.bandcampUrl, _ytUrl: verified.spotifyResult.ytUrl, _streaming: true });
+      const shown = await showQuizResult({ type: 'global', artist: verified.rec.artist, album: verified.rec.album, reason: '', _coverUrl: verified.spotifyResult.imageUrl, _spotifyUrl: verified.spotifyResult.spotifyUrl, _bandcampUrl: verified.spotifyResult.bandcampUrl, _ytUrl: verified.spotifyResult.ytUrl, _streaming: true });
       daHandoffTo('#quizContent');
       const reasonEl = document.querySelector('#quizContent .quiz-result-reason');
       const reason = await getAiReason(verified.rec.artist, verified.rec.album, qaText, reasonEl);
-      lastQuizResult.reason = reason;
-      recordDrawnCard(lastQuizResult);
+      shown.reason = reason;
+      recordDrawnCard(shown);
       if (reason) _saveReasonWords(reason);
       saveToHistory({ type: 'quiz', artist: verified.rec.artist, album: verified.rec.album, reason, coverUrl: verified.spotifyResult.imageUrl })
         .then(() => renderHistorySection(document.getElementById('quizContent')));
@@ -3626,6 +3715,7 @@ ${seenList}
     if (qzCanPreview && !result._streaming && !(result._previewUnavailable && !result._previewUrl)) {
       gpPlayPreview(false, result);
     }
+    return result;
   }
 
   // ── 專輯介紹浮動視窗 ──────────────────────────────────────────
@@ -4052,32 +4142,12 @@ ${seenList}
     try { localStorage.removeItem(HISTORY_KEY); } catch(e) {}
   }
 
-  // 由 artist + album 組三個串流平台搜尋連結（與結果頁一致）
-  function historyMusicLinks(artist, album) {
-    const query = encodeURIComponent([artist || '', album || ''].filter(Boolean).join(' '));
-    if (!query) return '';
-    return `<div class="history-item-links">
-      <a class="music-platform-btn" href="https://open.spotify.com/search/${query}" target="_blank" rel="noopener">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-        Spotify
-      </a>
-      <a class="music-platform-btn" href="https://music.youtube.com/search?q=${query}" target="_blank" rel="noopener">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm4.596 13.332l-6.84 3.276A1.5 1.5 0 0 1 7.5 15.276V8.724a1.5 1.5 0 0 1 2.256-1.332l6.84 3.276a1.5 1.5 0 0 1 0 2.664z"/></svg>
-        YT Music
-      </a>
-      <a class="music-platform-btn" data-apple-strict data-apple-fallback="https://music.apple.com/tw/search?term=${query}" disabled data-apple-artist="${escapeCollectionHtml(artist || '')}" data-apple-album="${escapeCollectionHtml(album || '')}" target="_blank" rel="noopener">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M23.994 6.124a9.23 9.23 0 0 0-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 0 0-1.865-.737c-.695-.144-1.4-.155-2.12-.155H6.41c-.72 0-1.425.01-2.12.155a5.022 5.022 0 0 0-1.865.737C1.308 1.624.563 2.624.246 3.934a9.23 9.23 0 0 0-.24 2.19C-.006 6.9 0 7.68 0 8.46v7.08c0 .78-.006 1.56.006 2.336a9.23 9.23 0 0 0 .24 2.19c.317 1.31 1.062 2.31 2.18 3.043a5.022 5.022 0 0 0 1.865.737c.695.144 1.4.155 2.12.155h11.19c.72 0 1.425-.01 2.12-.155a5.022 5.022 0 0 0 1.865-.737c1.118-.734 1.863-1.734 2.18-3.044a9.23 9.23 0 0 0 .24-2.19C24 17.1 24 16.32 24 15.54V8.46c0-.78.006-1.56-.006-2.336zm-6.466 3.01l-5.25 7.98a.84.84 0 0 1-.702.38.84.84 0 0 1-.702-.38l-2.34-3.558a.84.84 0 0 1 .234-1.164.84.84 0 0 1 1.164.234l1.644 2.496 4.548-6.912a.84.84 0 0 1 1.164-.234.84.84 0 0 1 .24 1.158z"/></svg>
-        Apple Music
-      </a>
-    </div>`;
-  }
-
   // 結果頁下面只放最近五張，完整的在「你的收藏 › 我的抽卡紀錄」
   function renderHistorySection(containerEl) {
     containerEl.querySelectorAll('.history-section').forEach(el => el.remove());
     const page = containerEl.id === 'historyContent';
     const full = loadHistory(), history = page ? full : full.slice(0, 5);
-    if (!page && !history.length) return;
+    if (!page && (!history.length || !containerEl.querySelector('.quiz-result'))) return;      // 結果剛出來就按了上一頁：不補在選單那一頁
     const section = document.createElement('div');
     section.className = 'history-section';
     section.innerHTML = `
@@ -4106,7 +4176,7 @@ ${seenList}
               </button>
               <div class="history-item-detail">
                 ${r.reason || SHOP_MODE ? `<div class="history-item-reason"${SHOP_MODE ? ` data-shop-key="${escapeCollectionHtml(shopKeyOf(r.artist, r.album))}"` : ''}>${escapeCollectionHtml(r.reason)}</div>` : ''}
-                ${historyMusicLinks(r.artist, r.album)}
+                ${streamingBtnsHtml(r.artist, r.album)}
                 <a class="act history-item-open" href="${albumHref(r.artist, r.album)}" data-open-artist="${escapeCollectionHtml(r.artist)}" data-open-album="${escapeCollectionHtml(r.album)}">看這張唱片</a>
                 <button class="quiz-collect-btn" data-history-collect data-artist="${escapeCollectionHtml(r.artist)}" data-album="${escapeCollectionHtml(r.album)}">＋ 收進唱片櫃</button>
               </div>
@@ -4123,7 +4193,11 @@ ${seenList}
     });
     // 點擊紀錄列展開／收合介紹與音樂連結
     section.querySelectorAll('.history-item-row').forEach(row => {
-      row.addEventListener('click', () => row.setAttribute('aria-expanded', row.closest('.history-item').classList.toggle('expanded')));
+      row.addEventListener('click', () => {
+        const item = row.closest('.history-item'), open = item.classList.toggle('expanded'), d = item.querySelector('[data-open-album]').dataset;
+        row.setAttribute('aria-expanded', open);
+        if (open && !item.dataset.links) { item.dataset.links = '1'; void resolveBandcampBtn(d.openArtist, d.openAlbum, item); }   // 展開了才去查直連，查不到就維持灰色
+      });
     });
     containerEl.appendChild(section);
     // 店內挖寶：紀錄裡存的是當時的介紹（可能是卡池版），顯示時一律換成門市版
@@ -4330,6 +4404,7 @@ ${seenList}
       _shopPoolPromise = (async () => {
         // 等即時清單到了再挑（最多等 3 秒，讀不到就用隨站發布的那份）
         const [full] = await Promise.all([loadCardPool(), loadShop().then(() => Promise.race([_shopLiveP, new Promise(r => setTimeout(r, 3000))]))]);
+        if (!shopRecs.length) { _askAt = 0; await askAgain(); }      // 開頁時整份沒讀到、現在按「再試一次」：真的再要一次
         const cards = full.cards.filter(c => shopByKey.has(shopKeyOf(c.artist, c.album)));
         for (const [tier, rows] of Object.entries(full.apex)) {
           for (const [artist, album, genres, year, classic, obscurity, accessibility] of rows) {
@@ -5194,7 +5269,7 @@ ${seenList}
       } : null;
       await revealDraw(anim, assets.coverUrl, card.artist, card.album);
       if (run !== viewSeq) return;
-      await showGpResult({
+      const shown = await showGpResult({
         artist: card.artist, album: card.album, reason: '', ratings,
         _coverUrl: assets.coverUrl, _spotifyUrl: assets.spotifyUrl,
         _bandcampUrl: assets.bandcampUrl, _ytUrl: assets.ytUrl,
@@ -5205,8 +5280,8 @@ ${seenList}
       });
       daHandoffTo('#genreContent');
       const reason = await fillGpDesc(card, assets.ov);
-      lastGpResult.reason = reason;
-      recordDrawnCard(lastGpResult);
+      shown.reason = reason;
+      recordDrawnCard(shown);
       if (reason) _saveReasonWords(reason);
       saveToHistory({ type: 'genre', artist: card.artist, album: card.album, reason, coverUrl: assets.coverUrl })
         .then(() => renderHistorySection(document.getElementById('genreContent')));
@@ -5307,7 +5382,7 @@ ${seenList}
         accessibility: assets.ov?.accessibility || card.accessibility,
       } : null;
       const note = `頻率 <span style="color:${warpColor}">●</span> ${cellName}` + (mineN > 0 ? `　·　已在唱片櫃 ×${mineN}` : '');
-      await showGpResult({
+      const shown = await showGpResult({
         artist: card.artist, album: card.album, reason: '', ratings,
         _coverUrl: assets.coverUrl, _spotifyUrl: assets.spotifyUrl,
         _bandcampUrl: assets.bandcampUrl, _ytUrl: assets.ytUrl,
@@ -5328,8 +5403,8 @@ ${seenList}
       if (_tuneWarp === warp) _tuneWarp = null;
       const reason = await fillGpDesc(card, assets.ov);
       if (seq !== _tuneSeq) return;
-      lastGpResult.reason = reason;
-      recordDrawnCard(lastGpResult);
+      shown.reason = reason;
+      recordDrawnCard(shown);
       if (reason) _saveReasonWords(reason);
       saveToHistory({ type: 'tune', artist: card.artist, album: card.album, reason, coverUrl: assets.coverUrl })
         .then(() => renderHistorySection(document.getElementById('tuneContent')));
@@ -5396,13 +5471,13 @@ ${seenList}
       const pick = stockPool[Math.floor(Math.random() * stockPool.length)];
       await revealDraw(gpAnim, pick.photos[0], pick.artist, pick.album);
       if (run !== viewSeq) return;
-      await showGpResult({ ...await stockCardOf(pick), reason: '', _matchNote: gpStockNote, _streaming: true });
+      const shown = await showGpResult({ ...await stockCardOf(pick), reason: '', _matchNote: gpStockNote, _streaming: true });
       daHandoffTo('#artistContent');
       const reason = await fillGpDesc({ artist: pick.artist, album: pick.album }, null, pick.online.description || '');
-      lastGpResult.reason = reason;
-      recordDrawnCard(lastGpResult);
+      shown.reason = reason;
+      recordDrawnCard(shown);
       if (reason) _saveReasonWords(reason);
-      saveToHistory({ type: gpType, artist: pick.artist, album: pick.album, reason, coverUrl: lastGpResult._coverUrl })
+      saveToHistory({ type: gpType, artist: pick.artist, album: pick.album, reason, coverUrl: shown._coverUrl })
         .then(() => renderHistorySection(document.getElementById('artistContent')));
       return;
     }
@@ -5414,13 +5489,13 @@ ${seenList}
       const reelFields = await reelAssetsOf(pick);
       await revealDraw(gpAnim, reelFields._coverUrl, pick.artist, pick.title || '');   // 連 Spotify 都查不到封面才跳過動畫（結果頁會退回 IG 嵌入）
       if (run !== viewSeq) return;
-      await showGpResult({ type: 'reel', id: pick.id, artist: pick.artist, album: pick.title || '', reason: '', _matchNote: gpStockNote ? `IG 介紹過、也對上你選類型的一張` : '', _streaming: true, ...reelFields });
+      const shown = await showGpResult({ type: 'reel', id: pick.id, artist: pick.artist, album: pick.title || '', reason: '', _matchNote: gpStockNote ? `IG 介紹過、也對上你選類型的一張` : '', _streaming: true, ...reelFields });
       if (reelFields._coverUrl) daHandoffTo('#artistContent');
       const reason = await fillGpDesc({ artist: pick.artist, album: pick.title || '' }, null, pick.description || '');
-      lastGpResult.reason = reason;
-      recordDrawnCard(lastGpResult);
+      shown.reason = reason;
+      recordDrawnCard(shown);
       if (reason) _saveReasonWords(reason);
-      saveToHistory({ type: gpType, artist: pick.artist, album: pick.title || '', reason, coverUrl: lastGpResult._coverUrl })
+      saveToHistory({ type: gpType, artist: pick.artist, album: pick.title || '', reason, coverUrl: shown._coverUrl })
         .then(() => renderHistorySection(document.getElementById('artistContent')));
       return;
     }
@@ -5468,7 +5543,7 @@ ${seenList}
       } : null;
       await revealDraw(gpAnim, assets.coverUrl, pick.artist, pick.album, isApex);
       if (run !== viewSeq) return;
-      await showGpResult({
+      const shown = await showGpResult({
         artist: pick.artist, album: pick.album, reason: '', ratings,
         _coverUrl: assets.coverUrl, _spotifyUrl: assets.spotifyUrl, _bandcampUrl: assets.bandcampUrl, _ytUrl: assets.ytUrl,
         _previewUrl: assets.previewUrl, _previewUnavailable: assets.previewUnavailable,
@@ -5478,8 +5553,8 @@ ${seenList}
       });
       daHandoffTo('#artistContent');
       const reason = await fillGpDesc(pick, assets.ov);
-      lastGpResult.reason = reason;
-      recordDrawnCard(lastGpResult);
+      shown.reason = reason;
+      recordDrawnCard(shown);
       if (reason) _saveReasonWords(reason);
       saveToHistory({ type: gpType, artist: pick.artist, album: pick.album, reason, coverUrl: assets.coverUrl })
         .then(() => renderHistorySection(document.getElementById('artistContent')));
@@ -5604,6 +5679,7 @@ ${seenList}
     // 抽到即自動播放試聽（跟對戰一樣）。沒開自動播放就安靜停下，圖示停在 ▶，
     // 玩家可以按試聽鈕聽這一張，或按開關讓之後每張都自動播。
     if (gpCanPreview && !(result._previewUnavailable && !result._previewUrl) && !gpAdoptPreview(result)) gpPlayPreview(false);
+    return result;
   }
   // 頻率光譜按「就這張」時，星圖上那張的試聽還在播：結果頁直接接手（圖示切成暫停、之後按鈕可停），不從頭重播
   function gpAdoptPreview(result) {
@@ -5898,11 +5974,12 @@ ${seenList}
     const was = history.state || {}, under = album && was.panels && ['home', 'records', 'collection', 'history', 'album-search'].includes(was.view) ? was.view : '';
     setActiveTab(under || target, { fromPop: !!under });
     if ((q || was.q) && currentView === 'album-search') { _asQuery.q = document.getElementById('asQ').value = q || was.q; void doAlbumSearch(); }
+    if (was.pick && currentView === 'records') { setRecPick(was.pick); repick(); }
     // 從站上別頁（音樂地圖的書架）點過來的，返回就回那一頁；從外面點分享連結進來的，返回到首頁
     if (album) void openAlbumByCode(album, !!under || (history.length > 1 && document.referrer.startsWith(location.origin + '/')), under && was.rec);
     if (under && was.step) { panels[0].steps = was.step; try { history.replaceState({ ...history.state, step: was.step }, ''); } catch (e) {} }
     // 還疊在上面的（藝人小視窗、購物車、答到一半的題目）重新整理後就沒了，瀏覽記錄裡那幾步也收掉
-    const lost = album && !under ? 0 : (was.intro ? 1 : 0) + (under ? was.panels - 1 : was.panels || was.deep || 0);
+    const lost = album && !under ? 0 : (was.intro ? 1 : 0) + (under ? was.panels - 1 : was.panels || was.deep || 0) + (was.view === 'special' ? 1 : 0);
     if (lost) { skipPop(); history.go(-lost); }
     if (hash === 'cart') openCart();                            // 從品味生死鬥、音樂地圖頂欄的購物車過來
   })();

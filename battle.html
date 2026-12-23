@@ -125,7 +125,7 @@
   .cheat .legend { flex-direction:column; align-items:flex-start; gap:4px; margin:0; text-align:left; }
   .cheat .rulesbtn { flex:none; font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:0.08em; background:none; border:1px solid var(--black); padding:6px 9px; cursor:pointer; color:var(--black); white-space:nowrap; transition:all .15s; }
   .cheat .rulesbtn:hover { background:var(--black); color:#fff; }
-  .rules-modal { position:fixed; inset:0; background:rgba(255,255,255,0.97); display:none; z-index:120; padding:28px 18px; overflow-y:auto; }
+  .rules-modal { position:fixed; inset:0; background:rgba(255,255,255,0.97); display:none; z-index:135; padding:28px 18px; overflow-y:auto; }
   .rules-modal.show { display:block; animation:flash .35s; }
   .rules-box { max-width:480px; margin:0 auto; }
   .rules-box h2 { font-size:17px; letter-spacing:0.14em; margin:0 0 4px; display:flex; align-items:center; justify-content:space-between; }
@@ -497,14 +497,14 @@
   <div class="ovloot" id="ovLoot"></div>
   <div class="ovbtns">
     <button class="btn" id="ovAgain">再戰</button>
-    <button class="btn" id="ovLobby">↩ 大廳</button>
+    <button class="btn" id="ovLobby">← 大廳</button>
   </div>
 </div>
 
 <!-- 開戰大廳 -->
 <div class="lobby" id="lobby">
   <div class="lobby-box">
-    <div class="lobby-top"><a class="lob-btn" href="index.html">↩ 回主頁</a></div>
+    <div class="lobby-top"><a class="lob-btn" href="index.html">← 回首頁</a></div>
     <h1>單場對決</h1>
     <div class="tagline">PVE 封測 · 用你的選盤品味開打</div>
     <div class="lobby-auth" id="lobbyAuth"></div>
@@ -1106,12 +1106,13 @@ async function ensureCover(card){
   const id = cardIdOf(card.artist, card.album);
   if(id in coverCache){ card.coverUrl = coverCache[id]; if(!coverCache[id] && !card.ace) dropFromPool(card.album); return card.coverUrl; }
   // 先讀全站卡牌目錄（平常抽卡會把封面存這裡）→ 命中就不打 Spotify
-  try { const s = await getDoc(doc(db,'card_catalog',id)); const cu = s.exists() && DipCover.safe(s.data().coverUrl); if(cu){ coverCache[id]=cu; card.coverUrl=cu; return cu; } } catch(e){}
+  let known = false;                                     // 目錄讀到了才算數；讀不到的時候不寫回去，免得蓋掉後台修過的封面
+  try { const s = await getDoc(doc(db,'card_catalog',id)); known = true; const cu = s.exists() && DipCover.safe(s.data().coverUrl); if(cu){ coverCache[id]=cu; card.coverUrl=cu; return cu; } } catch(e){}
   try {
     const res = await fetch(`${WORKER_URL}/spotify-search?artist=${encodeURIComponent(card.artist)}&album=${encodeURIComponent(card.album)}`);
     const url = res.ok ? DipCover.safe((await res.json()).imageUrl) : '';
     coverCache[id] = url; card.coverUrl = url;
-    if(url) saveCoverToCatalog(id, card, url);          // 抓到 → 存下來
+    if(url){ if(known) saveCoverToCatalog(id, card, url); }          // 抓到 → 存下來
     else if(!card.ace) dropFromPool(card.album);         // 抓不到 → 從卡池移除（王牌不在 POOL）
     return url;
   } catch(e){ return ''; }                               // 網路錯誤不視為無封面、不移除、不快取

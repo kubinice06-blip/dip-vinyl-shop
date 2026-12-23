@@ -188,7 +188,7 @@
   function genreCounts(recs) {
     const n = new Map();
     for (const r of recs) for (const g of r.genres) n.set(g, (n.get(g) || 0) + 1);
-    return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([id, count]) => ({ id, zh: genreZh(id), count }));
+    return [...n.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([id, count]) => ({ id, zh: genreZh(id), count }));
   }
 
   const SORTS = {
