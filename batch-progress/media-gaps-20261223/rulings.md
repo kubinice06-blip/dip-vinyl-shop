@@ -496,7 +496,7 @@
 - 套用後：沒試聽 2,701 → **2,693**，matched 20,112 → 20,124；pv-check 全過，Node 格式相同。
   - 多出的 4 張是 YT 固定卡，原本沒有「沒試聽」狀態行，所以這個數字只降了 8。
 
-## 網頁搜尋跑完、第二輪 v3 大批合併、pv-116～118 與 sp-042～043 送審（12-23 約 10:12 UTC）
+## 網頁搜尋跑完、第二輪 v3 大批合併、pv-116～118 與 sp-042～043 送審（12-23 約 10:09 UTC）
 - **`identify-amsearch` 非拉丁字跑完**：584 張命中 16，網頁請求 1,233 次，錯誤 0。
   - 多數中日韓缺口卡是 Apple 真的沒有，像角松敏生 80 年代原盤、森田童子。
 - **第二輪 v3 跑到 800/1,480**：找到 106 張，大宗是古典作曲家卡。
@@ -507,3 +507,14 @@
   - 高風險：Galliano 兩張被 Spotify 標為合輯。
   - 古典：Pierrot Lunaire、Rubinstein《蕭邦敘事曲與詼諧曲》、Bream《20th Century Guitar》、Bernstein 馬勒第二（1987 DG）、Einaudi《Seven Days Walking》、Caroline Shaw。
   - 出題 sp-042（高風險 2）、sp-043（古典 6），送 sp3 審核。
+
+## Spotify 第十三波（12-23 約 10:24 UTC）
+- sp-042～043 共 8 題，通過 7，反方推翻 1。
+  - **Galliano 兩張**：Spotify 標成合輯，但前 12 軌都是原盤曲序，後面是 B 面和加收曲。Galliano 在 Talkin' Loud 的專輯，Spotify 都標成合輯。
+  - **Pierrot Lunaire**：是 1974 年的義大利前衛搖滾樂團，被標成古典只是因為團名和荀貝格的作品同名。
+  - **Bream《20th Century Guitar》**：1967 RCA 原盤 14 軌。
+  - **Bernstein 馬勒第二**：1987 DG 現場錄音。
+  - **Einaudi《Seven Days Walking》**：80 軌的完整版。
+  - **Caroline Shaw & Sō Percussion**：2021 Nonesuch。
+  - **推翻的是 Rubinstein《蕭邦敘事曲與詼諧曲》**：Spotify 只列作曲家，年份標 2004。他在 1930 年代、1949、1959 年都錄過，無法確認是卡片的 1959 RCA 版。
+- 實寫 7 張，95 秒後讀回 7/7，累計 **4,414**。

@@ -5334,5 +5334,37 @@
  "cover6:rammstein|liebe ist für alle da": {
   "verdict": "accept",
   "reason": "Spotify 版是 2009 年原專輯的 Special Edition，前 11 軌與原版曲序相同（Rammlied 到 Roter Sand），之後才是 Führe mich 等加收曲，屬同一張專輯的加收曲版，台灣可播放。｜反方：Spotify 版是 2009 年同一張錄音室專輯的 Special Edition：前 11 首依原曲序排列（Rammlied 到 Roter Sand，含未刪的 Ich tu dir weh），後面加上 Führe mich 等 5 首 bonus，共 16 軌，屬加值版，不是精選、現場或重錄，台灣可播。"
+ },
+ "cover6:galliano|in pursuit of the 13th note": {
+  "verdict": "accept",
+  "reason": "同名同年的 1991 年出道專輯，前 12 軌與原版曲序完全一致，多出的是加收曲，標成合輯只是 Spotify 對再發行版的慣例。｜反方：前 12 首依原順序就是 1991 年原專輯全曲，後 5 首是同期 B 面和混音加收曲，屬擴充版不是精選；Spotify 把 Galliano 的 Talkin' Loud 專輯都標成合輯，這只是型別誤標。"
+ },
+ "cover6:galliano|the plot thickens": {
+  "verdict": "accept",
+  "reason": "前 12 軌就是 1994 年原版錄音、曲序相同（含 Long Time Gone、Twyford Down、Believe），2006 年是數位再發行年份，屬加收曲版本而非精選。｜反方：依序收錄 1994 年原專輯全部曲目，末尾只多〈Twyford Down〉和〈Long Time Gone〉的單曲剪輯版；2006 是 Universal 數位重發的年份，標成合輯屬型別誤標，不是另一張作品。"
+ },
+ "retro:cover6:pierrot lunaire|pierrot lunaire": {
+  "verdict": "accept",
+  "reason": "這是義大利前衛搖滾團 Pierrot Lunaire 1974 年的首張同名專輯，12 首曲目與原盤相符；古典旗標只是因為團名與荀貝格作品同名。｜反方：卡片是義大利前衛搖滾樂團 Pierrot Lunaire 的 1974 年首張專輯（不是荀貝格作品），Spotify 這張 1974 年 12 軌曲目與原盤逐首相同。"
+ },
+ "retro:cover6:arthur rubinstein|chopin: ballades & scherzos": {
+  "verdict": "reject",
+  "reason": "MusicBrainz 把這個連結掛在魯賓斯坦《The Chopin Ballades & Scherzos》發行群組底下，8 軌正好是四首敘事曲加四首詼諧曲，與 RCA 1959 年錄音的組合相同；2004 是再發年份，藝人欄只抓得到列在第一位的作曲家。｜反方：Spotify 這張只看得到作曲家蕭邦、年份標 2004，看不出演奏者與錄音年份；魯賓斯坦在 1930 年代、1949、1959 年都錄過這批曲目，無法確認是卡片那份 1959 年 RCA 立體聲錄音。"
+ },
+ "retro:cover6:julian bream|20th century guitar": {
+  "verdict": "accept",
+  "reason": "同名、同年（1967）的 RCA 原盤，Britten、Martin、Henze、Smith Brindle 加上 Villa-Lobos 第 5、7 號練習曲，共 14 軌，與原版 LP 相符。｜反方：1967 年 RCA 原專輯，14 軌（Brindle、Britten、Martin、Henze，再加 Villa-Lobos 兩首練習曲）與原 LP 和已釘選的 Apple 版曲名一致。"
+ },
+ "retro:cover6:leonard bernstein|mahler: symphony no. 2 resurrection": {
+  "verdict": "accept",
+  "reason": "這是 1987 年 DG 與紐約愛樂的現場錄音，每軌都標 Live，日期也與 MusicBrainz 上伯恩斯坦那個發行群組一致，就是卡片指的版本。｜反方：1987-11-11 發行、25 軌都標 Live 的 DG 現場錄音，就是伯恩斯坦與紐約愛樂 1987 年那份，軌數也跟 UPC 釘選的 Apple 版一樣。"
+ },
+ "retro:cover6:ludovico einaudi|seven days walking": {
+  "verdict": "accept",
+  "reason": "這是 Seven Days Walking 的完整版（Day 1 到 7 共 80 軌，2019-10-18），就是卡片指的整套作品，不是精選輯。｜反方：卡片簡介寫的是七卷整個系列，Spotify 這張 80 軌依序收齊 Day 1～7，是同一計畫的完整版，跟卡片已用的 Apple 完整版一致，不是精選。"
+ },
+ "retro:cover6:caroline shaw & sō percussion|let the soil play its simple part": {
+  "verdict": "accept",
+  "reason": "這是 Caroline Shaw 與 Sō Percussion 2021 年的同名專輯，10 首曲目與原專輯相同，藝人欄只抓得到列在第一位的 Caroline Shaw。｜反方：2021 年 Nonesuch 專輯，10 軌曲目與原專輯完全相同；Spotify 只列出 Caroline Shaw，是因為頁面只抓得到第一位藝人。"
  }
 }
