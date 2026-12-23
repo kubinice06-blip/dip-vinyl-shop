@@ -984,3 +984,13 @@
   - 也有原盤擴充再發：Steve Goodman 1999 版前 12 軌＝1971 原盤；Meat Beat Manifesto 2010 重製。
 - **ALICE《ALICE VII》主線改連原版**：審核通過的是 2024「+6 / Remastered」，反方提到 Spotify 另有 1979-06-05 原版「アリス VII」`5HrJsHRstoLwH5q2TlYTTD`。主線抓公開頁核對：11 軌、台灣可播、184 區，曲目對得上。改連原版（`sp-manual-w32.json`），+6 版記成 `prev:` 否決。
 - **第三十二波**：寫入 12，再加 ALICE 原版 1，讀回 **13/13**。**累計 5,005**（12＋w1–w31；ALICE 那筆走 fix 腳本，不計入 applied）。
+
+## Spotify 第三十三波 5 張（12-23 14:47 UTC）
+- **sp-crawl7i**：比對 56 張，命中 7。
+- **第三十三波**：計畫 5 張，全寫入，讀回 5/5，**累計 5,010**。
+- **年份差 7 年的一張**：Soweto Gospel Choir《Blessed》，卡片 2005，Spotify 標 2012、21 軌。主線比對過曲目：
+  - 卡片的 Apple 試聽來源是 1565474661（℗2005 Shanachie，18 軌）。
+  - 18 首裡有 16 首也在 Spotify 這張。Spotify 少〈Shewane〉〈A Place In Heaven〉〈Oh Happy Day〉，多〈Thula Mama〉〈Halleluja Hosanna〉〈Celebrate〉〈Ngingowakho〉〈La Palome〉，曲序也不同。
+  - **裁定：收。** 同團、同名、核心曲目相同，看起來是同一張專輯的另一個地區版，不是合輯。Spotify 上也只有這一張《Blessed》。
+- **Frank Loesser《Guys and Dolls》**：Spotify 那張是 2026 年 57 軌合輯，標成 compilation-type，已送審。
+- **古典回審**：1 題，累積到下一批再一起送。
