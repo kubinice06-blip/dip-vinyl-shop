@@ -763,3 +763,16 @@
 - **第二十波**：計畫 29（藝人頁 exact 28＋ListenBrainz 1），寫入 **29**，讀回 29/29，**累計 4,716**。
   - 年份差 3 年以上的 11 張逐張看過，都是同名同人的數位再發日期，例如 EAR 1994→2009、High Rise《Dispersion》1992→2023 年再發（同名、同藝人頁）。
 - 新出題：sp-057（22：近似 17＋高風險 5）、sp-058（古典 retro 6），已送審。sp-055～056 還在審。
+
+## Spotify 第二十一、二十二波 40 張：中日文藝人的英文名（12-23 12:13 UTC）
+- **sp-055～056**：審 15、通過 11。
+  - 通過：山中千尋 ×3、Giovanni Fusco《L'Avventura》（之後轉古典 retro）、Miles Davis《Volume 2》BLP 1502 原曲序、Vital Signs 2（Spotify 盤名漏了「2」，和 Apple 的情況一樣）、Loretta Lynn、Bar-Kays、Bluetech 2020 重製、Sopor Aeternus。
+  - **Farmers Manual《fsck》→《Fsck | Less》通過**：兩位審核都查到這是團員 2018 年自己數位重發、改名的 fsck，15 首正式曲目就是原 CD 內容。主線的二合一疑慮不成立，照收。
+  - 否決 4：Dixie Hummingbirds 選輯（第三次）、Ellington 1927–34 RCA 選輯、黃小楨二專對首張、Braxton 2003 年 Delmark 同名不同作品。
+- **第二十一波**：寫入 13，讀回 13/13。
+- **sp-057～058**：審 28、通過 27，否決 Casals 2022 單曲。大宗是**中日文藝人在 Spotify 用英文名或羅馬拼音上架**：
+  - 孫燕姿＝Stefanie Sun、傷心欲絕＝Wayne's so Sad（×5）、ゆらゆら帝国＝Yura Yura Teikoku、豬頭皮＝Pig Head Skin。
+  - 黒田卓也＝Takuya Kuroda、挾間美帆＝Miho Hazama、坂田明＝Akira Sakata、喜納昌吉＝Shokichi Kina。
+  - 這正是店主說的「語言用錯」那一類：藝人 ID 由 MusicBrainz url-rels 補上後，藝人頁爬得到，只差名字寫法要人審。
+- **第二十二波**：寫入 27，讀回 27/27，**累計 4,756**。
+- 新出題 sp-059（2）、sp-060（古典 retro 1：Fusco）先壓著，等下一批一起送。
