@@ -970,3 +970,17 @@
   - Brenda Holloway、Freda Payne、Jones Girls：原盤曲目。
   - 寫入 **14**，讀回 14/14，**累計 4,993**。
 - 近似題 15 題出 sp-078、古典 retro 1 題出 sp-079，已送審。
+
+## sp-078～079 審核＋第三十二波（12-23 14:42 UTC）
+- **sp-078～079**：16 題，通過 13、否決 3。
+  - 否決：
+    - Kudsi Erguner《Sufi Music of Turkey》：Spotify 那張是 Süleyman 名下 1988 年 16 軌，另一張。
+    - Santa Esmeralda：2000 年 3 軌單曲。
+    - David Lang《the little match girl passion》：2023 合輯版，搭了 just／let me come in／Shelter，不是 2009 Harmonia Mundi 原盤。
+  - 通過的多是改名或拼法不同：
+    - T. P. Orchestre Poly-Rythmo、Joyce Moreno、Alim Qasımov、Garnet Silk
+    - the Garifuna Collective、The Halluci Nation、REBECCA
+    - Zhao Chuan＝趙傳、Bobby Chen＝陳昇、Cheer Chen＝陳綺貞
+  - 也有原盤擴充再發：Steve Goodman 1999 版前 12 軌＝1971 原盤；Meat Beat Manifesto 2010 重製。
+- **ALICE《ALICE VII》主線改連原版**：審核通過的是 2024「+6 / Remastered」，反方提到 Spotify 另有 1979-06-05 原版「アリス VII」`5HrJsHRstoLwH5q2TlYTTD`。主線抓公開頁核對：11 軌、台灣可播、184 區，曲目對得上。改連原版（`sp-manual-w32.json`），+6 版記成 `prev:` 否決。
+- **第三十二波**：寫入 12，再加 ALICE 原版 1，讀回 **13/13**。**累計 5,005**（12＋w1–w31；ALICE 那筆走 fix 腳本，不計入 applied）。

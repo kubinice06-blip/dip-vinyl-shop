@@ -8211,5 +8211,81 @@
   "verdict": "reject",
   "reason": "reject：這是單曲重錄版（Rerecording），不是 1977 年的原專輯。",
   "movedBy": "rv-items sp new id 7gRBG8RdVXZdwDT7Opedm7"
+ },
+ "retro:cover6:david lang|the little match girl passion": {
+  "verdict": "reject",
+  "reason": "reject：這張是 Spotify 標為合輯的 2023 年版，受難曲之外搭的是 just、let me come in、Shelter，和卡片在 Apple、MusicBrainz 對到的 2009 Harmonia Mundi 原盤（Theatre of Voices 演唱，收 I lie 等曲）不是同一張，該改連藝人頁上的 2009 原盤 7gn2z8koSQZcrWYSBQ3HB9。"
+ },
+ "cover6:orchestre poly-rythmo de cotonou|cotonou club": {
+  "verdict": "accept",
+  "reason": "T. P. Orchestre Poly-Rythmo 是同一團的簡稱，2011 年 Strut 版 11 軌（含 Angélique Kidjo、Fatoumata Diawara 客串）完全相符。｜反方：這是 Strut 2011 年的原專輯，11 軌含 Angélique Kidjo、Fatoumata Diawara、Franz Ferdinand 客座曲，全部吻合；T. P. 只是團名全稱的縮寫。"
+ },
+ "cover6:joyce|feminina": {
+  "verdict": "accept",
+  "reason": "Joyce Moreno 是 Joyce 後來的署名，1980 年 Feminina 原版 10 軌曲目一致。｜反方：Joyce 就是 Joyce Moreno，10 軌（Clareana、Aldeia De Ogum 等）就是 1980 年原專輯曲目，不是精選，也不是重錄。"
+ },
+ "cover6:alim qasimov|love's deep ocean": {
+  "verdict": "accept",
+  "reason": "Alim Qasımov 是同一人的亞塞拜然文拼法，Love's Deep Ocean 9 軌是同一張，年份差一年只是發行日期記錄不同。｜反方：同一張 Network Medien 唱片，9 軌穆卡姆曲目一致；1999 與 2000 的年份差只是發行標記不同。"
+ },
+ "cover6:kudsi erguner|sufi music of turkey": {
+  "verdict": "reject",
+  "reason": "reject：卡片對應的是 CMP 1990 年 8 軌版（Kudsi 與 Süleyman 合作），這張是 Süleyman Erguner 名下 1988 年 16 軌，曲數、主名、年份都不符，應是同名的另一張。"
+ },
+ "cover6:garnett silk|it's growing": {
+  "verdict": "accept",
+  "reason": "Garnet／Garnett 只是拼法不同，1992 年首張 It's Growing 10 軌曲目一致。｜反方：Garnet 與 Garnett 是同一人；這是 1992 年的原專輯，10 軌含同名曲、Bless Me、Place In Your Heart，不是精選。"
+ },
+ "cover6:andy palacio & the garifuna collective|wátina": {
+  "verdict": "accept",
+  "reason": "同一張 2007 年 Wátina，12 軌曲目完全相符，只是 Spotify 只署名 the Garifuna Collective。｜反方：Cumbancha 2007 年原專輯 12 軌，曲序完全吻合；只是 Spotify 掛名只列 the Garifuna Collective。"
+ },
+ "cover6:a tribe called red|we are the halluci nation": {
+  "verdict": "accept",
+  "reason": "A Tribe Called Red 已改名 The Halluci Nation，這是 2016-09-16 原版專輯，不是 2026 年十週年版。｜反方：A Tribe Called Red 已更名為 The Halluci Nation；這是 2016-09-16 的原版 15 軌，十週年版在 Spotify 是另一個條目。"
+ },
+ "cover6:アリス|alice vii": {
+  "verdict": "reject",
+  "reason": "主線改連原版：審核通過的是 2024「ALICE VII (+6 / Remastered 2024)」3i4dOSozI5Q7BPN2LhGbKW（前 11 軌＝原盤＋6 首加收），反方指出 Spotify 另有 1979-06-05 原版「アリス VII」5HrJsHRstoLwH5q2TlYTTD（11 軌、台灣可播、184 區）——原版比加收版更貼卡片，改由 sp-manual-w32.json 寫原版。",
+  "by": "main",
+  "at": "12-23（14:39 UTC 記）",
+  "was": {
+   "verdict": "accept",
+   "reason": "ALICE 就是アリス，2024 年重製版前 11 軌是 1979 年原專輯曲序，另加 6 首 bonus。｜反方：前 11 軌就是 1979 年原專輯，後 6 首是 2024 重製版的附加曲，屬可接受的 bonus 版（Spotify 另有原版「アリス VII」5HrJsHRstoLwH5q2TlYTTD 可考慮替換）。"
+  }
+ },
+ "cover6:レベッカ|rebecca iv 〜maybe tomorrow〜": {
+  "verdict": "accept",
+  "reason": "REBECCA 就是レベッカ，1985 年 REBECCA IV 10 軌曲目一致。｜反方：這是 1985 年原專輯的官方數位版，10 軌從 HOT SPICE 到 Maybe Tomorrow，不是精選，也不是 Complete Edition。"
+ },
+ "cover6:santa esmeralda|don't let me be misunderstood": {
+  "verdict": "reject",
+  "reason": "reject：這是 2000 年附伴奏版與清唱版的 3 軌單曲，不是 1977 年原專輯。"
+ },
+ "cover6:趙傳|我很醜，可是我很溫柔": {
+  "verdict": "accept",
+  "reason": "Zhao Chuan 就是趙傳，1988 年滾石原版 11 軌曲目一致。｜反方：1988-12-29 的原專輯 11 軌，含同名曲與溫柔版，沒有後期歌曲，不是精選。"
+ },
+ "cover6:陳昇|別讓我哭": {
+  "verdict": "accept",
+  "reason": "Bobby Chen 就是陳昇，1992 年《別讓我哭》10 軌（含 One Night in Beijing）一致。｜反方：1992-12-04 的原專輯 10 軌，含〈別讓我哭〉與〈One Night in 北京〉，不是精選。"
+ },
+ "cover6:陳綺貞|吉他手": {
+  "verdict": "accept",
+  "reason": "Cheer Chen 就是陳綺貞，2002 年《吉他手》原版曲目一致。｜反方：2002-08-02《Groupies 吉他手》原專輯 13 軌，含〈太聰明〉、〈1234567〉、〈小步舞曲〉等，不是精選。"
+ },
+ "cover6:steve goodman|steve goodman": {
+  "verdict": "accept",
+  "reason": "1999 年再版的前 12 軌就是 1971 年同名首張的原曲序，只多 2 首 bonus，不是精選。｜反方：前 12 軌就是 1971 年首張專輯的全部曲目，另加 Election Year Rag、Georgia Rag 兩首附加曲，屬 1999 年擴充再版，不是精選。"
+ },
+ "cover6:meat beat manifesto|storm the studio": {
+  "verdict": "accept",
+  "reason": "這是 2010 年數位重製版，God O.D.／Re-Animator／Strap Down／I Got The Fear 分段曲目就是 1989 年原專輯。｜反方：2010 重製版 15 軌與 1989 原版四段組曲（God O.D.、Re-Animator、Strap Down、I Got The Fear）結構完全一致，不是混音專輯。"
+ },
+ "prev:cover6:アリス|alice vii:3i4dOSozI5Q7BPN2LhGbKW": {
+  "verdict": "reject",
+  "reason": "同上：改連原版 5HrJsHRstoLwH5q2TlYTTD。",
+  "by": "main",
+  "at": "12-23（14:39 UTC 記）"
  }
 }
