@@ -907,3 +907,20 @@
   - 年份差大的 48 張、中日韓 11 張、其他 211 張。
 - 新增 `rv-audit-sp2.py`，是 `rv-audit-sp.py` 的變體：加最小波次參數，全部出題。出 sp-069～075，走同一套 sp3 judge＋反方。
 - 題目鍵是 `audit:`，sp-apply 不讀。否決的由主線照 05:00 那次的處置撤連結：`sp-audit-fix.json`＋`sp-classical-fix.mjs` 的 unlink。
+
+## Spotify 第二十九波 20 張＋試聽第四輪重找（12-23 14:00 UTC）
+- **sp-068**（26 題）：通過 21。
+  - 大宗是中日韓藝人英文名或舊名：大支／Dwagie 4 張、本田竹広／本田竹曠 3 張（舊藝名；5 軌的兩張 Spotify 標成單曲）、阿川泰子 2 張、比屋定篤子 2 張、森園勝敏、人間椅子。
+  - 英文名寫法不同的：Big John Patton、Tha Alkaholiks、GZA。
+  - 古典轉 retro：Caroline Shaw《Orange》、John Luther Adams《Become Ocean》（單軌全曲）。
+  - 否決 5：
+    - Jorge Bolet Liszt 2001 選粹（unsure）
+    - Dixie Hummingbirds 2006 另一張
+    - Lucho Bermúdez 2019 選輯
+    - 1976 樂團《愛的鼓勵》錄音室專輯
+    - Layton Wu 同名單曲
+- **第二十九波**：計畫 20（審核通過 19＋藝人頁 exact 1），寫入 **20**，讀回 20/20，**累計 4,976**。
+  - 藝人頁那張是 Optic Nerve《Children of the Universe》：卡片 1997，Spotify 標 2012。
+  - 主線查 Apple（卡片試聽來源，℗1997 Technosis）：10 軌曲名、曲序與 Spotify 逐首相同，2012 是數位上架日。
+- **試聽第四輪重找**：第二輪藝人目錄 155 組找到 59 張，網頁搜尋 2 張。合併出 pv-134～135（57 題），已送審。
+- Spotify sp-076（1 題）、sp-077（古典 retro 3 題）已送審。
