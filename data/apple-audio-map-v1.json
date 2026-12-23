@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T14:23:51.092Z",
+ "generatedAt": "2026-12-23T14:57:23.183Z",
  "entries": {
   "2pac\u00002pacalypsenow": {
    "artist": "2Pac",
@@ -10181,14 +10181,21 @@
    "artist": "Philip Glass",
    "album": "Einstein on the Beach",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-40",
-    "US:best-50",
-    "JP:album-album-search-http-403",
-    "GB:album-album-search-http-403"
-   ],
-   "checkedAt": "2026-07-19T12:19:25.405Z"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "347496489",
+   "artistName": "Michael Riesman, The Philip Glass Ensemble, Marc Jacoby & Philip Gavin Smith",
+   "collectionName": "Glass: Einstein On The Beach",
+   "score": 88,
+   "previewTrackCount": 14,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/a2/0f/36a20f44-8826-14d7-f656-ee4b82c9c29c/mzaf_17633762274575750990.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T14:57:23.183Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/glass-einstein-on-the-beach/347496489?uo=4",
+   "previewTrackId": "347496505",
+   "previewTrackName": "Einstein on the Beach: Knee Play 1",
+   "previewPick": "deezer-rank:200348"
   },
   "aha\u0000truenorth": {
    "artist": "a‐ha",
@@ -77953,14 +77960,21 @@
    "artist": "Gucci Mane",
    "album": "The State vs. Radric Davis II: The Caged Bird Sings",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:album-album-search-http-403",
-    "US:album-album-search-http-403",
-    "JP:album-album-search-http-403",
-    "GB:album-album-search-http-403"
-   ],
-   "checkedAt": "2026-07-19T13:06:18.063Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "776121455",
+   "artistName": "Gucci Mane",
+   "collectionName": "The State Vs Radric Davis: The Caged Bird Sings",
+   "score": 88,
+   "previewTrackCount": 17,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/83/9a/e4839a4d-f9fc-6db6-512f-49932e12eca9/mzaf_14272319003179035016.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T14:57:23.183Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/the-state-vs-radric-davis-the-caged-bird-sings/776121455?uo=4",
+   "previewTrackId": "776121461",
+   "previewTrackName": "Jackie Chan (feat. Migos)",
+   "previewPick": "deezer-rank:90880"
   },
   "manicstreetpreachers\u0000criticalthinking": {
    "artist": "Manic Street Preachers",
@@ -334450,12 +334464,21 @@
    "artist": "John Williams (guitarist)",
    "album": "Rodrigo: Concierto de Aranjuez",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-40",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T08:59:33.499Z"
+   "status": "matched",
+   "storefront": "JP",
+   "collectionId": "350198713",
+   "artistName": "ジョン・ウィリアムス, アンドレス・セゴビア, ユージン・オーマンディ, チャールズ・グローヴズ & フィラデルフィア管弦楽団",
+   "collectionName": "Rodrigo: Concierto de Aranjuez; Fantasia Para Gentilhombre",
+   "score": 88,
+   "previewTrackCount": 4,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/c6/c4/e2c6c45f-cfd6-9d99-1453-ad7e6823bbf6/mzaf_15675243333258828852.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T14:57:23.183Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/jp/album/rodrigo-concierto-de-aranjuez-fantasia-para-gentilhombre/350198713?uo=4",
+   "previewTrackId": "350198794",
+   "previewTrackName": "Fantasia Para un Gentil Hombre for Guitar and Orchestra",
+   "previewPick": "apple-star"
   },
   "wilhelmfurtwangler\u0000schubertsymphonyno9thegreat": {
    "artist": "Wilhelm Furtwängler",

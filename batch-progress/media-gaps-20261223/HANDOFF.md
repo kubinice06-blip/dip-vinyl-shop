@@ -3,25 +3,29 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 現況（12-23 13:31 UTC 記）
+## 現況（12-23 14:48 UTC 記）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 起點缺口 11,934 張，本批寫入 **4,904 張**（w1–w26），每波都等 60 秒以上讀回，全數到位。
-  - 伍佰 18 張中 14 張已接上：《單程車票》《讓水倒流》在 w2，《詩情搖滾》在 w16。
-  - 伍佰剩 4 張：《愛上別人是快樂的事》《伍佰的Live》《順流逆流》《夢的河流》。
-    - 公開藝人頁只列 8 張專輯，所以要用 API 列目錄。
-    - 已排在 12-24 花額度的第一步：`sp-artist-ids-priority.json`、`--max-pages=8`。
-    - 《愛上別人是快樂的事》卡片藝人只寫「伍佰」，截斷名單沒有這個鍵，所以另放在優先清單裡。
-- 正式站期間自己補上、ID 與我們相同的，記在 `sp-applied-kvfilled.json`，目前 15 張；累計寫入數不含這些。
-- 12-23 中午的大宗新來源是 **MusicBrainz 藝人 url-rels**（`sp-mb-artists.mjs`）：
-  - 查到的藝人約四成有 Spotify ID。
-  - 中日文藝人在 Spotify 常用英文名或羅馬拼音，例如孫燕姿＝Stefanie Sun、傷心欲絕＝Wayne's so Sad、ゆらゆら帝国＝Yura Yura Teikoku。名字對不上，原本爬不到。
-  - 每多幾百位藝人就跑一次 `node sp-crawl.mjs > sp-crawl7X.log` → `node sp-apply.mjs w<N> --dry` → 實跑 → 讀回。
-  - 名字只差語言的候選走 `rv-items sp` 審核。
+- 起點缺口 11,934 張，本批寫入 **5,010 張**（w1–w33），每波都等 60 秒以上讀回，全數到位。
+  - 另有 16 張是正式站自己補上、ID 與我們相同，記在 `sp-applied-kvfilled.json`，不計入寫入數。
+  - 還沒接上的 **6,839 張**（`node sp-search.mjs --budget=0`）：
+    - KV 有記錄、沒連結：1,433
+    - 舊 ID 已下架：75
+    - 有 UPC：1,275
+- **伍佰**：18 張中 14 張已接上，《單程車票》在 w2。
+  - 剩 4 張：《愛上別人是快樂的事》《伍佰的Live》《順流逆流》《夢的河流》。公開藝人頁只列 8 張，專輯頁的「More by」也是同一組 10 張熱門（12-23 14:45 實測，五個專輯頁都一樣），所以只能等 API 列目錄。
+  - 已排在 12-24 花額度的第一步。
+- **自動寫入稽核**（12-23 13:47 起）：w9 之後沒經過審核的 270 張全審，3 張不過（1.1%）。
+  - Django Reinhardt：換成只收原盤 8 首的版本
+  - Jerry Butler：精選撤連結，封面回 CAA 原版
+  - Abdel Halim Hafez：主線改判保留，因為與卡片的 Apple 試聽是同一張
+  - 檔案：`sp-audit-fix2.json`／`-log.json`
+- 下午的新來源仍是 **MusicBrainz 藝人 url-rels**（`sp-mb-artists.mjs`），每多一兩百位藝人就跑一輪：
+  `node sp-crawl.mjs > sp-crawl7X.log` → `node sp-apply.mjs w<N> --dry` → 逐張看曲目 → 實跑 → 讀回。7h 命中 17、7i 命中 7。
 - 剩下的大宗要等 12-24 01:00 UTC 之後的 API 額度（見下節）。已排 01:10 UTC 的自我提醒：`trig_01JkCHkqerkEYRahQ3MUznET`。
 
 ### 試聽（改 repo 檔，要合併 PR、Pages 部署才生效）
-- 「沒試聽」狀態行 3,865 → **2,659**；地圖 matched 18,837 → **20,236**；暫扣 0；`pv-check` 每次全過。
+- 「沒試聽」狀態行 3,865 → **2,656**；地圖 matched 18,837 → **20,244**；暫扣 0；`pv-check` 每次全過。
 - 已用的路徑，依序：
   1. iTunes 搜尋（identify）
   2. Deezer UPC
@@ -32,6 +36,7 @@
   7. Apple Music 網頁搜尋（非拉丁字）
   8. 候選遞補（`identify-alts.mjs`）
   9. 審核點名的 Apple ID（`identify-named.mjs`）
+  10. 被否決卡的重試輪：r3 通過 3、r4 通過 5、r5（151 組、32 題）審核中
 - 試過、不做：
   - 中國店：0/12
   - MusicBrainz 的 Apple 連結：0/30
@@ -41,19 +46,17 @@
   - 其他 11 國店面的藝人目錄：0/25
   - Deezer 試聽：缺口卡 Deezer 也找不到
 - **12-23 11:53 上限抽查**（`audit-nearmiss.mjs`）：藝人在 Apple、專輯沒對到的卡抽 30 張，0 張是比對漏抓。剩下的是 Apple 台灣店真的沒有。
-- 審核（13:31 時在跑）：pv-131～133（49 題，第二輪藝人目錄第三次＋網頁搜尋＋候選遞補）、sp-066～067（21 題）。
-- 上線：PR #673 已在 13:18 前合併；之後的提交在 PR #676（草稿）。
+- 播放器只用 Apple 試聽：店主 2026-07-23 決定 Spotify／YouTube iframe 不能淡入淡出，`dip-player.js` 只保留 iTunes。所以有 Spotify 連結也不會變成可試聽。
+- 上線：PR #673、#676 已合併；之後的提交在 **PR #677**（草稿），要合併才上線。
 
 ## 背景程序（容器重啟後跑 `./resume.sh`，已在跑的不會重開）
-- 容器在 13:18 前重啟過一次，已用 resume.sh 重開下面兩支。
-- `sp-lb.mjs --deep`：重啟前跑到 2,900/3,321。重開後待辦重算為 1,267 張，13:29 時 600 張、命中 0，產出已很低。
-- `sp-mb-artists`：重啟前 730/3,423 位、命中 283，約四成。重開後剩 2,706 位，13:29 時 40 位、命中 17。缺口卡多的藝人先查。
+- `sp-mb-artists`：12-23 14:48 時 560/2,706 位、命中 207。缺口卡多的藝人先查。MusicBrainz 503 約六成，14:06～14:48 每分鐘約 7 位，照這速度剩 2,146 位要五小時左右（約 20:00 UTC）。
   - 跑完後 resume.sh 會接 `sp-crawl7`；之後才接 `sp-mb`（暫停在 500/7,267）。
 - 跑完的：
-  - identify-artist2-r2（722 組找到 148 張），以及被否決卡的重試一輪：r3 124 組找到 53 張、網頁搜尋 4、候選遞補 1、羅馬拼音 0
-  - identify 全部、identify-wd、identify-romaji、identify-amsearch、identify-alts（各兩次）
+  - `sp-lb --deep`：1,267 張，對到 132，命中 31
+  - identify-artist2 r2～r5、identify-amsearch r3～r5、identify 全部、identify-wd、identify-romaji、identify-alts（各兩次）
   - identify-artist 第一輪（含 gapset 重跑）、identify-artist2 v1～v3
-  - sp-crawl 第六次、7a～7f（命中 4／37／7／3／35／9）
+  - sp-crawl 第六次、7a～7i（命中 4／37／7／3／35／9／2／17／7）
   - sp-mbtracks（167 張，120 張有曲名）、sp-lb2～6、sp-wd-artists
 
 ## 每一輪的固定步驟
@@ -85,4 +88,4 @@
 - **sp-fix-dead**：w1 的 167 條舊 Spotify ID 修正（換現行版 97、還原 2、刪新建鍵 7、轉連結保留 61）。含 KV 刪鍵，被自動模式擋下，要店主核可：
   `node sp-fix-dead.mjs sp-w1-zero-markets.json`（`--dry` 可先看；`sp-fix-dead-log.json` 記每個鍵的現值，可還原）。
 - **Worker 部署**：dip-vinyl-worker PR #4～#6 已合併、還沒部署（#6＝Spotify 搜尋吃到 429 就記鎖、鎖住期間不再打）。本機 `npx wrangler deploy`。
-- PR #676 合併：試聽 pv-128 起的修正要合併後才上線。#673 已合併。
+- **PR #677 合併**：試聽 pv-131 起的修正要合併後才上線。#673、#676 已合併。

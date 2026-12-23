@@ -994,3 +994,20 @@
   - **裁定：收。** 同團、同名、核心曲目相同，看起來是同一張專輯的另一個地區版，不是合輯。Spotify 上也只有這一張《Blessed》。
 - **Frank Loesser《Guys and Dolls》**：Spotify 那張是 2026 年 57 軌合輯，標成 compilation-type，已送審。
 - **古典回審**：1 題，累積到下一批再一起送。
+
+## pv-136（第五輪重找）套用 3 張＋Spotify 近似盤名稽核開跑（12-23 14:57 UTC）
+- **pv-136**：第五輪重找 151 組找到 32 張，網頁搜尋 1。出 32 題，通過 3：
+  - Philip Glass《Einstein on the Beach》：℗1979 Sony，Riesman 版 14 段全本。
+  - Gucci Mane《The State vs. Radric Davis II》：Apple 盤名漏了 II，但 2013-12-25 發行、17 軌、曲目吻合。
+  - John Williams《Rodrigo: Concierto de Aranjuez》：1965 Ormandy＋1967 Groves 併錄。
+    - 選曲是〈Fantasia para un gentilhombre〉，不是〈Adagio〉。依店主「播該專輯最紅那首」的規則照 Apple 熱門星號走，不另改。
+  - pv-check 全過，matched＝runtime＝**20,247**。三張都不在狀態行裡，「沒試聽」行數仍是 2,656。
+- 第五輪產出只剩 9%，第六輪大概只剩個位數。藝人目錄這條路先停，改做下面的 Spotify 近似盤名。
+- **Spotify 近似盤名稽核**（新工具 `sp-nearmiss.mjs`）：
+  - **為什麼做**：有 3,525 張缺口卡的藝人有 Spotify ID、藝人頁也抓了，但盤名寫法不同，`titleMatch` 不放行、爬蟲也不驗。例如 Whisky／Whiskey、Calendar／Calender、Revisited／Revisted、詞序顛倒、作曲家前綴。
+  - **怎麼找**：用字元 bigram Dice 相似度 ≥0.6 篩出 **301 張**。先濾掉兩類：
+    - 卷號或續集號不同：Vol. 1／2、II／無、No. 5／6、Water World 3。年份數字不算；「1」與「沒標號」視為相容。
+    - 泰文、希伯來文：正規化後是空字串，無從比。
+  - **怎麼上線**：`rv-items.mjs sp` 新增一段，把這些出成審核題（flags `nearmiss-title <相似度>`、via `nearmiss`）。審核通過後 sp-apply 以 `review-nearmiss` 寫入，**不自動寫**。
+  - 為此 `sp-crawl.mjs` 每次執行會多存一份 `sp-artist-ids-all.json`（藝人→ID 對照），流程本身不變。
+- 公開專輯頁的「More by」：同一位藝人每個專輯頁都是同一組 10 張熱門（伍佰五頁實測相同），沿著它往下爬也展不開目錄。

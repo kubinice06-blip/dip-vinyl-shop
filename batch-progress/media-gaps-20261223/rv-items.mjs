@@ -128,6 +128,16 @@ if (kind === 'pv') {
     if (seen.has(x.k) || pendingSp.has(x.k) || existingId.has(x.k + '|' + x.id) || !archiveVerdict(x.k, x.id)) continue;
     seen.add(x.k); items.push(x);
   }
+  // 近似盤名稽核（sp-nearmiss.mjs，12-23 下午 14:5x UTC 起）：藝人頁上有、但盤名寫法不同（拼字、詞序、副標、作曲家前綴）
+  // 而 titleMatch 沒放行、爬蟲也沒驗過的專輯。卷號不同的已在 sp-nearmiss 濾掉；其餘一律出題，不自動寫。
+  for (const x of (fs.existsSync(D + 'sp-nearmiss.json') ? JSON.parse(fs.readFileSync(D + 'sp-nearmiss.json', 'utf8')) : [])) {
+    if (seen.has(x.key) || resolved.has(x.key) || !gapKeys.has(x.key) || !askable(x.key, x.id)) continue;
+    const p = await spAlbum(x.id).catch(() => null);
+    if (!p || p.gone || p.tw === false) continue;
+    if (!archiveVerdict(x.key, x.id)) continue;
+    seen.add(x.key);
+    items.push({ k: x.key, card: x.card, spotify: `${(p.artists || []).map(a => a.name).join(', ')} — ${p.name} (${spDate(p)}, ${p.type || ''}, ${p.n} 軌, 台灣可播 ${p.tw})`, id: x.id, flags: 'nearmiss-title ' + x.sim, via: 'nearmiss' });
+  }
   for (const r of readJsonl('sp-search.jsonl')) {
     if (r.found || resolved.has(r.kvKey) || seen.has(r.kvKey) || !r.near?.length) continue;
     // UPC 命中但名字對不上（同一個發行，最可能是譯名差）優先；其次是文字搜尋被「年份早於卡片」或藝人寫法擋下的近似結果

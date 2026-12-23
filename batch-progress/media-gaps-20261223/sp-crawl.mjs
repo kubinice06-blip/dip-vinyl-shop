@@ -60,6 +60,8 @@ for (const f of fs.readdirSync(D).filter(f => /^sp-plan-w\d+\.json$/.test(f))) {
     else for (const a of arts) if (vars.has(normalize(a.name))) add(p.artist, a.id);
   }
 }
+// 12-23 下午：把藝人 → ID 對照存一份給 sp-nearmiss.mjs（近似盤名稽核）用，不影響本支流程
+fs.writeFileSync(D + 'sp-artist-ids-all.json', JSON.stringify(Object.fromEntries([...ids].map(([a, s]) => [a, [...s]]))));
 const todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !resolved.has(r.kvKey) && !done.has(r.kvKey) && ids.has(r.artist));
 console.log(`artists with ids ${ids.size}, todo cards ${todo.length}`);
 // 同藝人已抓的專輯頁「更多專輯」
