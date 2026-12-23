@@ -42,8 +42,12 @@ if (kind === 'pv') {
     const latin = x => !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(x || '');
     const toks = x => new Set(String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !['the', 'and', 'live', 'edition', 'remastered', 'deluxe', 'version', 'vol', 'of', 'in', 'on', 'to', 'at', 'a'].includes(w)));
     const share = (a, b) => { const A = toks(a); return [...toks(b)].some(w => A.has(w)); };
+    // 12-23 09:35：拼字只差一兩個字母的也不能當「明顯是別張」丟掉（Mr. Fingers《Ammnesia》＝Apple《Amnesia》、Pan Sonic《Aaltopiiri》＝《Aaltopiri》、渡辺香津美《Kilowatt》＝《Kirowatt》）
+    const lev = (x, y) => { if (Math.abs(x.length - y.length) > 3) return 9; let p = Array.from({ length: y.length + 1 }, (_, j) => j); for (let i = 1; i <= x.length; i++) { const c = [i]; for (let j = 1; j <= y.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)); p = c; } return p[y.length]; };
+    const nb = x => normalize(String(x || '').replace(/\s*[\(\[][^\)\]]*[\)\]]/g, ' ').replace(/\s+-\s+(single|ep)$/i, ''));
+    const near = (a, b) => { const A = nb(a), B = nb(b); return A.length >= 4 && !!B && lev(A, B) <= Math.max(1, Math.floor(A.length * 0.15)); };
     const selfOrSym = toks(r.album).size === 0 || normalize(r.album) === normalize(r.artist) || normalize(b.collectionName.replace(/\s*[\(\[].*$/, '')) === normalize(r.artist);
-    if (!selfOrSym && r.cls === 'review' && latin(r.album) && latin(b.collectionName) && !titleMatch(r.album, b.collectionName) && !(b.dz && titleMatch(r.album, b.dz.title)) && !share(r.album, b.collectionName) && !(b.dz && share(r.album, b.dz.title))) { skipped++; continue; }
+    if (!selfOrSym && r.cls === 'review' && latin(r.album) && latin(b.collectionName) && !titleMatch(r.album, b.collectionName) && !(b.dz && titleMatch(r.album, b.dz.title)) && !share(r.album, b.collectionName) && !(b.dz && share(r.album, b.dz.title)) && !near(r.album, b.collectionName) && !(b.dz && near(r.album, b.dz.title))) { skipped++; continue; }
     items.push({ k: r.kvKey, cid: String(b.collectionId), card: `${r.artist} — ${r.album} (${r.year})`,
       apple: `${b.artistName} — ${b.collectionName} (${b.appleYear}) [Apple ${b.sf}, ${b.nTracks} 軌${b.release ? `, released ${b.release}` : ''}${b.copyright ? `, ${String(b.copyright).slice(0, 80)}` : ''}]`,
       deezer: b.dz ? `${b.dz.artist} — ${b.dz.title} (${b.dz.release}, ${b.dz.type}, ${b.dz.nb} 軌)` : '',
