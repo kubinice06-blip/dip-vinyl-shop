@@ -303,3 +303,12 @@
 - 挑歌逐張看過都在原盤範圍（含加收曲的版本：Casadesus 挑 K.488 第一樂章、Klemperer《Fidelio》挑第二幕序奏而非附錄序曲、Slum Village〈Players〉在原 23 首內）。
 - 套用：新上 33 張（另 4 張是本來就有試聽的斜線卡，確認同一張）。「沒試聽」2,774、地圖 matched 20,008，`pv-check` 全過。
 - 進度：藝人目錄第一輪 975／1,831 位（找到 79 張）；第二輪 100／718 位已找到 25 張（多數來自日本店）。
+
+## 新路徑第二批審核 pv-105～106（42 題）（12-23 約 07:30 UTC）
+- 接受 24（反方推翻 1：Giovanni Fusco《L'Avventura》2013 版選曲與 2016 黑膠只重疊一半）、否決 18。
+  通過的多半來自**日本店**（第一輪只查 US／TW）：細野晴臣《泰安洋行》、Mory Kanté《Akwaba Beach》、Horace Parlan《No Blues》、Andrew Hill《Blue Black》、
+  川崎燎《Prism》、Al Haig、Great Jazz Trio、Joe Tex、Freddie King、Lowell Fulson、Tyrone Davis、Leroy Hutson（日本重發常是冷門盤唯一的數位版）。
+  否決：二合一（Naná Vasconcelos＋Africadeus、Fred McDowell、John Holt）、同名另一張（Erkin Koray、God Bless、Krakatau、Магомаев）、古典別份錄音（Kurtág、Lara St. John、Lefébure）。
+- 挑歌逐張看過；Horace Parlan 挑〈My Foolish Heart〉，查 MusicBrainz 1976 丹麥原版 LP（ee9bca05）第 2 首，確認在原盤。
+- 套用後「沒試聽」2,751、地圖 matched 20,032，`pv-check` 全過。
+- 發現：只有漢字的日本藝人（山下達郎、角松敏生、安全地帯）被語系判成中文，第一輪只查台灣／香港店；第二輪的 zh 加查 JP，補上這個洞。CN 店抽 12 張全 0 筆或 403，不用。

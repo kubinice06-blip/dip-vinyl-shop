@@ -14,6 +14,8 @@ const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const ROOT = path.resolve(D, '..', '..');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith(`--${k}=`)); return m ? m.split('=').slice(1).join('=') : d; };
 const LIMIT = +arg('limit', 0) || Infinity;
+// --only-new：只跑舊版第一輪沒選到的兩類卡（YT 固定卡、名字含斜線的卡），可與舊版程序並行而不重工
+const ONLY_NEW = process.argv.includes('--only-new');
 const OUT = D + 'identify-artist.jsonl';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const readJsonl = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(l => l.trim()).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
@@ -47,6 +49,7 @@ for (const c of inv.values()) {
   const isUnav = unavailableIds.has(cardIdOf(c.artist, c.album));
   const isYt = c.preview === 'pinned-yt' && !runtimeKeys.has(c.mapKey);
   if (!isUnav && !isYt) continue;
+  if (ONLY_NEW && !isYt && !/\//.test(c.artist + c.album)) continue;
   // 早期輸出（沒記 keys）只涵蓋當時選得到的卡：狀態檔 unavailable、名字沒有斜線
   if (doneKeys.has(k) || (isUnav && !isYt && doneArtists.has(String(c.artist)) && !/\//.test(c.artist + c.album))) continue;
   const r = idf.get(k);
