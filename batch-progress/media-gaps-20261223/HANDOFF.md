@@ -3,22 +3,25 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 現況（12-23 04:15 UTC）
+## 現況（12-23 約 08:30 UTC）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 缺口 11,934 張 → 已寫 4,362 張（w1–w7，每波寫完 ≥60 秒整批讀回，全數到位）。伍佰《單程車票》《讓水倒流》在 w2。
-- 古典 retro 被 reject 的 7 張已處理（4 張換正確錄音、3 張拿掉連結，見 rulings.md）。
-- 剩下的大宗：1,901 張有 UPC、從沒用 Spotify 搜尋查過 → 只能靠每日 Spotify 搜尋（下節）；其餘多半 Spotify 也沒有，或要等辨識／MusicBrainz 曲名跑完再反查。
-- 下一波要手動收：F.U.S.E.《Dimension Intrusion》→ 30 週年版 `1uxzaoVDhJ2V88RpGMo0hm`（13 軌與原版同序，見 rulings.md）。
+- 缺口 11,934 張 → 已寫 4,399 張（w1–w10，每波寫完 ≥60 秒讀回，全數到位）。伍佰《單程車票》《讓水倒流》在 w2；F.U.S.E.《Dimension Intrusion》已手動收（sp-manual）。
+- w9、w10 的計畫裡多數鍵正式站已自己補上同一個 ID（w10：15 條中 14 條），實寫只有正式站還沒有的。
+- 待審：sp-038（Galliano 合輯、Dropdead 2020 重製 34 軌）、sp-039（Cicada《散落的時光》→〈Pieces〉古典旗標），workflow `media-gaps-review-sp3.js` 在跑。
+- 剩下的大宗要等 12-24 01:00 UTC 之後的 Spotify API 額度（下節）。
 
 ### 試聽（改 repo 檔，要合併 PR、Pages 部署才生效）
-- 「沒試聽」（`card-preview-status.js` 的 unavailable）3,866 → 3,045；地圖 matched 18,837 → 19,746；暫扣 0。
-- 每次套用後跑 `node pv-check.mjs`（一致性檢查，全過才提交）。
+- 「沒試聽」3,866 → **2,735**；地圖 matched 18,837 → **20,077**；暫扣 0；`pv-check` 每次全過。
+- 路徑：iTunes 搜尋（identify）→ Deezer UPC → Apple 藝人目錄第一輪（US／TW 等）→ 第二輪（日本店等其他店面＋模糊比對）→ Wikidata P2281。
+  試過不做：中國店（0 筆）、MusicBrainz 的 Apple 連結（0/30）、MusicBrainz 實體條碼（淨增 0/25）。
+- 審核：pv-111（23 題）在跑。
 
 ## 背景程序（容器重啟後跑 `./resume.sh`，已在跑的不會重開）
-- `identify-preview`：試聽缺口辨識（同時記 Spotify 需要的 Deezer／Apple 資料），約每分鐘 20 張。跑完後：`rv-items pv`、`rv-stale`、v4 審核；`sp-lb.mjs`（新 log 名 sp-lb4）。
-- `sp-mbtracks`：MusicBrainz 錄音搜尋補曲名（2,535 張，約 7 小時）。跑完後再跑一輪 `sp-lb.mjs`（sp-lb5），再 `sp-apply.mjs w<N>`。
-- 跑完的：`sp-crawl4`（藝人頁第四輪，命中 142）、`sp-lb3`（命中 31）、`sp-lb2`、`sp-wd-artists`。
+- `identify-artist2`（第二輪 v2）：1,674 組、2,139 張，約 3 小時（12-23 08:20 起）。跑完：`node identify-artist2.mjs --merge` → `node rv-items.mjs pv --start=<下一號>` → v4 審核。
+  跑的途中也可以先 `--merge` 出一批題（merge-rows 會跳過在審的卡）。
+- `sp-mbtracks`：MusicBrainz 錄音搜尋補曲名（2,477 張；08:20 約 1,700）。跑完：`node sp-lb.mjs > sp-lb6.log` → `rv-items sp` → sp3 審核 → `sp-apply.mjs w<N>`。
+- 跑完的：identify-preview、identify-artist 第一輪（1,831 位藝人＋`--only-new` 344 位）、identify-artist2 舊版（718 位）、identify-wd、sp-crawl4、sp-lb2～3、sp-wd-artists。
 
 ## 每一輪的固定步驟
 1. 審核回來：`node rv-collect.mjs <pv|sp> [--rules=v4] <journal.jsonl>`——**試聽用 v4 腳本審的一定要帶 `--rules=v4`**，古典卡只認 v4 的 accept。
