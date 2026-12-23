@@ -28,27 +28,30 @@ if (process.argv.includes('--merge')) {
 }
 
 const aliases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/artist-romanization.json'), 'utf8')).entries || {};
-const status = fs.readFileSync(path.join(ROOT, 'card-preview-status.js'), 'utf8');
-// 狀態檔的鍵是前台的 cardIdOf（斜線換成連字號），不是 KV 鍵：「solo concerts: bremen/lausanne」在狀態檔是「bremen-lausanne」
-const cardIdOf = (a, b) => ((a || '') + '|' + (b || '')).toLowerCase().replace(/\//g, '-').trim();
-const unavailableIds = new Set([...status.matchAll(/^\s*"(.*)": "unavailable"/gm)].map(m => JSON.parse('"' + m[1] + '"')));
+// 缺口卡判定改用 gapset.mjs（12-23 10:31 UTC）：舊判定只認狀態檔的 unavailable 行，地圖標 unavailable、狀態檔沒有行的 246 張
+// （＋album_overrides 標 unavailable 的 coil|ans）從來沒進過這條路。狀態檔的鍵是前台的 cardIdOf（斜線換成連字號）。
+const { loadGapSet } = await import('./gapset.mjs');
+const gapSet = loadGapSet(D);
 const verdicts = JSON.parse(fs.readFileSync(D + 'pv-verdicts.json', 'utf8'));
 const inv = new Map(JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8')).map(c => [c.kvKey, c]));
 const idf = new Map(); for (const r of readJsonl(D + 'identify.jsonl')) if (r.needPreview) idf.set(r.kvKey, r);
 // 審核中（已出題、還沒裁定）的卡不碰
 const pending = new Set();
 for (const f of fs.readdirSync(D + 'rv-batches').filter(f => /^pv-\d+\.json$/.test(f))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (x.k.startsWith('cover6:') && !verdicts[x.k]) pending.add(x.k);
+const prevRejected = new Map();
+for (const [pk, pv] of Object.entries(verdicts)) { const m = pk.match(/^prev:(.*):(\d*)$/); if (m && m[2] && pv?.verdict === 'reject') { if (!prevRejected.has(m[1])) prevRejected.set(m[1], []); prevRejected.get(m[1]).push(m[2]); } }
 const prev = readJsonl(OUT).filter(g => !g.err);
 const doneKeys = new Set(prev.flatMap(g => g.keys || []));
 const doneArtists = new Set(prev.filter(g => !g.keys).map(g => g.artist)); // 早期版本的輸出沒記 keys：整位藝人算查過（斜線卡除外，那時漏選）
 // YT 固定卡：新播放器先播地圖條目，沒有條目就靜音（YT-MUTED）——前台不顯示「沒試聽」，但一樣沒聲音，一併找
-const runtimeKeys = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-runtime-v1.json'), 'utf8')).entries));
 const todoCards = [];
 for (const c of inv.values()) {
   const k = c.kvKey;
-  const isUnav = unavailableIds.has(cardIdOf(c.artist, c.album));
-  const isYt = c.preview === 'pinned-yt' && !runtimeKeys.has(c.mapKey);
-  if (!isUnav && !isYt) continue;
+  const reason = gapSet.gapReason(c);
+  if (!reason) continue;
+  // isUnav 只指狀態檔有行的卡：舊版第一輪（沒記 keys）選的就是這種，doneArtists 的「整位藝人算查過」只對它們成立；
+  // 地圖 unavailable、override 的卡當時根本沒被選，就算同藝人查過也要再比一次盤名
+  const isUnav = reason === 'status', isYt = reason === 'yt';
   if (ONLY_NEW && !isYt && !/\//.test(c.artist + c.album)) continue;
   // 早期輸出（沒記 keys）只涵蓋當時選得到的卡：狀態檔 unavailable、名字沒有斜線
   if (doneKeys.has(k) || (isUnav && !isYt && doneArtists.has(String(c.artist)) && !/\//.test(c.artist + c.album))) continue;
@@ -57,14 +60,17 @@ for (const c of inv.values()) {
   const v = verdicts[k]?.verdict;
   if (r.cls === 'auto' && v !== 'reject') continue;            // 自動命中、沒被否決：交給 pv-plan
   if (r.cls === 'review' && v === 'accept') continue;
-  // 原本的最佳候選（審核 reject，或明顯是別張而沒出題）不再選
-  todoCards.push({ card: c, row: r, exclude: new Set([r.best?.collectionId].filter(Boolean).map(String)) });
+  // 原本的最佳候選（審核 reject，或明顯是別張而沒出題）不再選；merge-rows 封存的 prev: 否決、地圖裡沒對上的那張也不選
+  // （12-23 10:31 UTC：第一個有曲目的命中就收手，若它是早先否決過的那張，這張卡就白跑一趟）
+  const mc = gapSet.map[c.mapKey];
+  todoCards.push({ card: c, row: r, exclude: new Set([r.best?.collectionId, mc?.status !== 'matched' && mc?.collectionId, ...(prevRejected.get(k) || [])].filter(Boolean).map(String)) });
 }
 // 依藝人分組
 const groups = new Map();
 for (const t of todoCards) { const a = String(t.card.artist); if (!groups.has(a)) groups.set(a, []); groups.get(a).push(t); }
 const todo = [...groups.entries()].slice(0, LIMIT);
 console.log(`cards ${todoCards.length}, artists ${groups.size}, done artists ${doneArtists.size}＋keys ${doneKeys.size}, todo ${todo.length}`);
+if (process.argv.includes('--dry')) { const t = {}; for (const x of todoCards) { const r = gapSet.gapReason(x.card); t[r] = (t[r] || 0) + 1; } console.log('by reason', t); process.exit(0); }
 
 // 節流：iTunes 約每分鐘 20 次的寬鬆上限；403 時全體暫停 45 秒（沿用 identify.mjs 的做法）
 let next = 0, gap = +(process.env.ITGAP || 450), it403 = 0, itCalls = 0;

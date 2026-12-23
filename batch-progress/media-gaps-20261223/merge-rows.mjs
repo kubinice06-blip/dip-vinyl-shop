@@ -15,10 +15,15 @@ export function mergeRows(D, rows, { dry = false } = {}) {
   const runtime = new Set(Object.keys(JSON.parse(fs.readFileSync(D + '../../data/apple-audio-runtime-v1.json', 'utf8')).entries));
   const pending = new Set();
   for (const f of fs.readdirSync(D + 'rv-batches').filter(f => /^pv-\d+\.json$/.test(f))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (!v[x.k]) pending.add(x.k);
-  const lines = []; let archived = 0; const seen = new Set(); const held = { live: 0, pending: 0 };
-  for (const r of rows) {
-    if (!r?.best?.tracks?.length || seen.has(r.kvKey)) continue;
-    seen.add(r.kvKey);
+  // 12-23 10:31 UTC（漏洞稽核 pv-selection-merge-first-row-wins）：同一張卡在來源檔裡可能有好幾列（第二輪 v2 跑過、v3 換了
+  // 被否決的那張重找）。舊版收「第一列」、後面的列因為 seen 一律跳過：第一列就是已合併、已被否決的那張，新找到的永遠進不來。
+  // 改成每張卡取來源檔裡最後一列（最新一次搜尋，exclude 已排掉否決過的那張）；那張若是早先否決過的（prev: 封存的 reject）也不收。
+  const prevRej = new Set(Object.entries(v).filter(([pk, pv]) => pk.startsWith('prev:') && pv?.verdict === 'reject').map(([pk]) => pk.slice(5)));
+  const latest = new Map();
+  for (const r of rows) if (r?.best?.tracks?.length && r.kvKey) latest.set(r.kvKey, r);
+  const lines = []; let archived = 0; const held = { live: 0, pending: 0, rejectedBefore: 0 };
+  for (const r of latest.values()) {
+    if (prevRej.has(`${r.kvKey}:${r.best.collectionId}`)) { held.rejectedBefore++; continue; }
     const cur = idf.get(r.kvKey);
     const curCid = String(cur?.best?.collectionId || '');
     if (curCid && curCid === String(r.best.collectionId)) continue; // 已是同一張（已合併過，或舊路徑就是這張）

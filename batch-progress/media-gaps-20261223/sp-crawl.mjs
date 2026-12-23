@@ -17,7 +17,14 @@ for (const f of ['sp-wd.jsonl', 'sp-albums.jsonl', 'sp-search.jsonl']) for (cons
 for (const r of readJsonl('sp-mb.jsonl')) if (r.url) resolved.add(r.kvKey);
 for (const r of readJsonl('sp-lb.jsonl')) if (r.found) resolved.add(r.kvKey);
 for (const f of fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) resolved.add(a.key);
-const done = new Set(readJsonl('sp-crawl.jsonl').map(r => r.kvKey));
+// 12-23 10:35 UTC（漏洞稽核 sp-flow-crawl-done-stale）：舊版把「爬過」都算完成，沒找到的卡永遠不再比。但候選池
+// （藝人頁＋已快取專輯頁的「更多專輯」）會隨其他卡的專輯頁進快取而變大——藝人頁被截斷的藝人（sp-artist-ids-trunc.json），
+// 缺的那張常只出現在別張專輯頁的「更多專輯」裡。改成只有找到的才算完成；沒找到的每次用現在的池重比，
+// 只驗先前沒驗過的 ID，有新驗證才 append 一列（讀取端都是「任何一列 found 就算找到」）。
+const crawled = readJsonl('sp-crawl.jsonl');
+const done = new Set(crawled.filter(r => r.found).map(r => r.kvKey));
+const checkedBefore = new Map();
+for (const r of crawled) { if (!checkedBefore.has(r.kvKey)) checkedBefore.set(r.kvKey, new Set()); for (const c of r.checked || []) if (c.id) checkedBefore.get(r.kvKey).add(c.id); }
 const alias = new Map();
 for (const r of readJsonl('identify.jsonl')) if (r.cls === 'auto') { const dz = r.best?.dz || r.dz; alias.set(r.kvKey, { titles: [dz?.title, r.best?.collectionName].filter(Boolean), artists: [dz?.artist, r.best?.artistName].filter(Boolean) }); }
 // 藝人 ID 來源
@@ -63,8 +70,10 @@ for (const card of todo) {
     const A = await spArtist(aid);
     for (const x of [...(A?.items || []), ...(moreBy.get(aid) || [])]) if (x?.id && !pool.has(x.id)) pool.set(x.id, x);
   }
-  const cands = [...pool.values()].map(x => ({ x, how: titles.map(t => titleMatch(t, x.name)).find(Boolean) || '' })).filter(c => c.how)
+  const seenIds = checkedBefore.get(card.kvKey);
+  const cands = [...pool.values()].map(x => ({ x, how: titles.map(t => titleMatch(t, x.name)).find(Boolean) || '' })).filter(c => c.how && !seenIds?.has(c.x.id))
     .sort((a, b) => (a.how === 'exact' ? 0 : 1) - (b.how === 'exact' ? 0 : 1) || Math.abs((a.x.year || 9999) - card.year) - Math.abs((b.x.year || 9999) - card.year));
+  if (seenIds && !cands.length) continue; // 爬過、池裡沒有新的同名專輯：不重寫
   const row = { kvKey: card.kvKey, artist: card.artist, album: card.album, year: card.year, spotify: card.spotify, found: false, via: 'artist-page', pool: pool.size, checked: [] };
   for (const c of cands.slice(0, 3)) {
     const p = await spAlbum(c.x.id);
