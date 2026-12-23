@@ -41,6 +41,10 @@ const rvId = new Map();
 for (const f of fs.readdirSync(D + 'rv-batches').filter(f => f.startsWith('sp-'))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (x.id) rvId.set(x.k, x);
 for (const [k, v] of Object.entries(verdicts)) if (v.verdict === 'accept' && rvId.has(k)) offer(k, rvId.get(k).id, 'review-' + (rvId.get(k).via || ''), 'reviewed', '');
 const rank = c => (c.how === 'reviewed' ? 0 : c.how === 'exact' ? 1 : 2) * 10 + Math.max(0, SRC_ORDER.indexOf(c.via));
+// 12-23（11:35 UTC 記）：Esplendor Geométrico《Comisario de la luz》被 ListenBrainz 對到《Comisario De La Luz: Blanco De Fuerza》（三卷合輯），
+// titleMatch 把冒號後面當副標、算 exact。Spotify 盤名＝卡片盤名＋「: 其他字」或「 / 其他字」、而且那段不是版本字樣時，一律交審核。
+const EDITION_TAIL = /remaster|edition|version|deluxe|expanded|anniversary|mono|stereo|bonus|reissue|original|soundtrack|score|o\.?s\.?t|live at|vol\.|volume|\d{4}/i;
+const extraTail = (cardTitle, spName) => { if (/[:／]|\s\/\s/.test(cardTitle || '')) return false; const m = String(spName || '').match(/^(.*?)\s*(?::|：|\s\/\s)\s*(.+)$/); return !!(m && normalize(m[1]) === normalize(cardTitle) && !EDITION_TAIL.test(m[2])); };
 const isComp = s => /best|greatest|hits|collection|anthology|essential|精選|ベスト|golden|selected|retrospective|story of/i.test(s || '');
 const pick = new Map();
 const plan = [];
@@ -90,6 +94,7 @@ for (const [key, L] of cands) {
       const flags = [];
       const howUse = relive ? (titleMatch(card.album, use.name) === 'exact' ? 'exact' : 'edition') : p.how;
       if (howUse !== 'exact') flags.push(howUse.includes('prefix') ? 'artist-prefix' : 'edition-suffix');
+      else if (extraTail(card.album, use.name)) flags.push('title-tail-after-colon-or-slash (twofer?)');
       const self = normalize(card.album) === normalize(card.artist) || normalize(card.artist).length <= 4 || normalize(card.album).length <= 3;
       if (self && card.year && use.year && Math.abs(use.year - card.year) > 2) flags.push('self-titled-or-short-name-year-gap');
       if (use.type === 'COMPILATION' && !isComp(card.album)) flags.push('compilation-type');

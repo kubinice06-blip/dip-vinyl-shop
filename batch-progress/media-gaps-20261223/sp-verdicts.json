@@ -6093,10 +6093,6 @@
   "verdict": "accept",
   "reason": "22 首 1939–40 年 Columbia 錄音與卡片的 2001 年 Columbia/Legacy 版相符，1939 只是錄音年。｜反方：22 軌都是 1939 至 1940 年的 Columbia 系錄音，與卡片簡介寫的同題 22 軌 Columbia/Legacy 重發相符，標 1939 是錄音年。"
  },
- "cover6:mildred bailey|the rockin' chair lady": {
-  "verdict": "reject",
-  "reason": "reject：這是 1994 年 Decca 20 首的同名結集，卡片是 2019 年 Retrospective 52 首雙碟版，收錄不同。"
- },
  "cover6:derrick morgan|forward march": {
   "verdict": "accept",
   "reason": "前 12 首就是《Forward March》原專輯，Expanded Version 只是加收曲的擴充版。｜反方：以原盤 12 軌開頭（Forward March、Housewife's Choice、Blazing Fire 等）的擴充版；1963／1970 是同一張 LP 的年份爭議，Apple 試聽也取自這張。"
@@ -6245,5 +6241,137 @@
   "verdict": "reject",
   "reason": "reject：這是 1994 年 19 軌同名精選，混了其他專輯與現場曲；Spotify 另有 1973 年《Novos Baianos F.C.》原專輯（3h6u6HcBlQraLoomVTuAZA）。",
   "movedBy": "rv-items sp new id 3h6u6HcBlQraLoomVTuAZA"
+ },
+ "retro:cover6:kronos quartet|pieces of africa": {
+  "verdict": "accept",
+  "reason": "1992 年 Nonesuch 原盤，12 軌曲目與曲序完全一致，Kronos 只錄過這一次。｜反方：十二軌與 1992 年 Nonesuch 原盤逐軌相同，這張作品 Kronos 只錄過這一次。"
+ },
+ "retro:cover6:hauschka|ferndorf": {
+  "verdict": "accept",
+  "reason": "同一張 2008 年 FatCat 發行，12 軌逐軌相同，盤名只是前面加了本名 Volker Bertelmann。｜反方：掛的是 Hauschka 本人，發行日同為 2008-09-22，十二軌曲序一致；盤名只多了本名 Volker Bertelmann 當前綴。"
+ },
+ "retro:cover6:astor piazzolla|adiós nonino": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1969 年 Trova 五重奏原盤（7 軌），這張是 2021 年的公版合輯，收〈Lullaby of Birdland〉〈Chau Paris〉等 1950 年代錄音，不是同一張。"
+ },
+ "retro:cover6:ravi shankar|portrait of genius": {
+  "verdict": "accept",
+  "reason": "這是 1998 年 Angel「Ravi Shankar Collection」系列重發的 1964 年原專輯，7 軌就是原盤曲目。｜反方：1998 年復刻版沿用 1964 年原盤七軌：六首短曲共約二十分鐘，加上約二十分鐘的 Raga Multani，正好是原版 LP 兩面的長度。"
+ },
+ "retro:cover6:homayun sakhi|the art of the afghan rubâb": {
+  "verdict": "accept",
+  "reason": "就是 Smithsonian Folkways《Music of Central Asia》第 3 輯原盤，3 軌和年份都相同。｜反方：就是 Smithsonian Folkways《Music of Central Asia》第三輯本身，三軌約七十分鐘即原 CD 內容，盤名只多了系列前綴。"
+ },
+ "retro:cover6:bruno walter|mahler: das lied von der erde": {
+  "verdict": "accept",
+  "reason": "Naxos Historical 復刻的 1936 年 Walter／維也納愛樂原錄音，補白也是 Walter 同期錄音，對得上卡片年份。｜反方：Naxos Historical 復刻 1936 年 Walter 與維也納愛樂的原錄音，盤名寫明 Walter 1936-1938；兩首補白也是 Walter 指揮同一個樂團，沒有混入其他演出者。"
+ },
+ "retro:cover6:sopor aeternus & the ensemble of shadows|dead lovers' sarabande (face one)": {
+  "verdict": "accept",
+  "reason": "11 軌從〈Across the Bridge〉到〈All Good Things Are Eleven〉正是 Face One 的曲目，盤名只省略了副標。｜反方：十一軌從〈Across the Bridge〉到〈All Good Things Are Eleven〉就是 Face One 原盤曲目，盤名只是省略了副標。"
+ },
+ "retro:cover6:山根ミチル|悪魔城ドラキュラx〜月下の夜想曲〜 オリジナル・ゲーム・サントラ": {
+  "verdict": "accept",
+  "reason": "Konami 官方數位版，是同一份 1997 年遊戲原聲錄音，33 軌照原盤曲序排列，幾乎完整。｜反方：Konami 官方數位版，33 軌照 KICA-7760 原曲序排列，只比原盤 34 軌少一軌；Wikidata 也把原聲盤連到這張，是同一套遊戲原聲錄音。"
+ },
+ "retro:cover6:arditti quartet|stockhausen: helikopter-streichquartett": {
+  "verdict": "accept",
+  "reason": "1999 年發行的 Arditti 錄音數位版，列在 Arditti 藝人頁，單軌就是整首作品，也是當時唯一的商業錄音。｜反方：這張列在 Arditti Quartet 的 Spotify 藝人頁，與 Apple 上 Arditti 的單軌同名版一致，就是 Montaigne 那次錄音的完整作品，單軌是因為全曲只有一個樂章。"
+ },
+ "retro:cover6:nikhil banerjee|afternoon ragas": {
+  "verdict": "accept",
+  "reason": "同名專輯只有這一張，收午後拉格 Bhimpalasri 與 Multani 各四段，Spotify 標的 1970 應是錄音年。｜反方：就是 1970 年錄音、1992 年由 Raga Records 發行的同一張（與卡片同 UPC），Bhimpalasri 與 Multani 各四段；Spotify 標的 1970 是錄音年。"
+ },
+ "retro:cover6:danny elfman|batman: original motion picture score": {
+  "verdict": "accept",
+  "reason": "21 軌與 1989 年 Warner 原版配樂專輯完全一致，標成合輯只是分類問題。｜反方：21 軌與 1989 年 Warner 原版配樂專輯完全相同，不是 Prince 的歌曲原聲帶，也不是擴充版；標成合輯只是 Spotify 的分類問題。"
+ },
+ "cover6:jacques dutronc|jacques dutronc": {
+  "verdict": "accept",
+  "reason": "Spotify 用主打曲〈Et moi, et moi, et moi〉當盤名，其實就是 1966 年首張同名專輯，12 首曲目和順序都與原版 LP 相同。｜反方：這就是 1966 年 Vogue 的首張同名專輯：Spotify 以單曲〈Et moi, et moi, et moi〉命名，12 首（含 Les Playboys、Les Cactus）與原盤完全相同，Wikidata 也把這張專輯連到同一個 ID。"
+ },
+ "cover6:charles aznavour|charles aznavour": {
+  "verdict": "accept",
+  "reason": "這張卡指的是 1961 年 12 月 Barclay 發行的同名專輯（通稱 Il faut savoir），Spotify 這 8 首與原版曲目完全相同。｜反方：卡片簡介明寫本張是 1961 年 12 月 Barclay 發行、通稱《Il faut savoir》，Spotify 這張的 8 首與原版曲序完全一致，是同一張；但封面在 11-14 被換成同年另一張《Je m'voyais déjà》（80 135），封面要另外修。"
+ },
+ "cover6:artie shaw|begin the beguine": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1990 年的整張專輯，Spotify 這筆只是收一首歌的單曲。"
+ },
+ "cover6:青山|淚的小花": {
+  "verdict": "reject",
+  "reason": "reject：「國語懷念精選1」是後來出的精選輯，選片時已確認不是 1969 年麗歌唱片的青山原盤。"
+ },
+ "cover6:青山|青山之歌": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是後來出的精選輯《今夜雨濛濛（國語懷念精選3）》，不是 1969 年崑崙唱片的《青山之歌》。"
+ },
+ "cover6:ray charles|modern sounds in country and western music, volume two": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是第一、二輯合併的 24 首套裝，前 12 首是第一輯，不是單獨的第二輯。"
+ },
+ "cover6:gilberto gil|gilberto gil": {
+  "verdict": "accept",
+  "reason": "這就是 1968 年同名專輯（Frevo Rasgado、Domingo no Parque 等），只是多收了附加曲。｜反方：前 10 首就是 1968 年原專輯的完整曲序，後 4 首都標明 Bonus Track，屬加收曲再版，可以接受。"
+ },
+ "cover6:ill considered|ill considered 5": {
+  "verdict": "accept",
+  "reason": "MusicBrainz 上《Ill Considered 5》的曲目（Calling、Observant、Lift Off、Incandescent Rage）和 Spotify《Ill Considered V》一樣，V 就是第 5 張。｜反方：這個團的前 8 張編號專輯原本只出黑膠，2020 年才由 New Soil 以羅馬數字上架數位版（III、V、VI、VIII 同一批），所以《Ill Considered V》就是《Ill Considered 5》的數位版。"
+ },
+ "cover6:krzysztof komeda|knife in the water": {
+  "verdict": "accept",
+  "reason": "這五首就是 Komeda 1961 年為《水中刀》錄的原聲配樂，卡片的 2016 年版是同一批錄音的再版；先前試聽審核也已比照主線 accept。｜反方：這 5 首就是 Komeda 四重奏 1961 年錄的《水中刀》配樂（Rosengren 吹薩克斯風），各廠牌都以同樣 5 首發行，與卡片簡介一致；只因配樂本身短才標成 EP，主線先前在試聽上也已裁定是同一份錄音。"
+ },
+ "cover6:clams casino|instrumentals 2": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2011 年的第一集《Instrumentals》，不是 2012 年的第二集。"
+ },
+ "cover6:epik high|신발장": {
+  "verdict": "reject",
+  "reason": "reject：Remapping the Human Soul 是 2007 年的另一張專輯，不是 2014 年的《신발장》。"
+ },
+ "cover6:莫西子詩|原野": {
+  "verdict": "reject",
+  "reason": "reject：《月光白得很》是 2018 年的另一張專輯，不是 2014 年的《原野》。"
+ },
+ "cover6:novos baianos|novos baianos f.c.": {
+  "verdict": "accept",
+  "reason": "就是 1973 年那張原專輯，10 首曲目完全相同。｜反方：與 1973 年原專輯的 10 首、曲序完全相同，藝人正確，台灣可播。"
+ },
+ "prev:cover6:esplendor geométrico|comisario de la luz:4TqWcmkipKIgs8DZWTHcrZ": {
+  "verdict": "reject",
+  "reason": "主線：Spotify《Comisario De La Luz: Blanco De Fuerza》是 Comisario／Blanco de Fuerza／Noising in the Rain 三卷合輯，不是單張《Comisario de la luz》（sp3 規則：二合一／三合一不收）",
+  "by": "main",
+  "at": "12-23（11:35 UTC 記）"
+ },
+ "prev:cover6:the dixie hummingbirds|thank you for one more day: the 70th anniversary of the dixie hummingbirds:6NUxFpnUlTeSIaraMDgSsC": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1998 年 MCA 出的 14 首 Peacock 時期選輯（收有 Loves Me Like a Rock 等），Spotify 則是 2013 年另一套早期錄音選輯，曲目對不上。",
+  "movedBy": "rv-items sp new id 7GHEoCL34d5mI5SwO9iP48"
+ },
+ "prev:cover6:duke ellington|early ellington: the complete brunswick and vocalion recordings, 1926-1931:5BymHphSwXImKUTljcMJvu": {
+  "verdict": "reject",
+  "reason": "reject：Ellington Indigos 是 1958 年的 Columbia 錄音室專輯，與 1926–31 年 Brunswick／Vocalion 錄音全集是兩回事。",
+  "movedBy": "rv-items sp new id 6URIqk1y6x60pUh5RZx03O"
+ },
+ "prev:cover6:美黛|意難忘:3ITwgrsMgccn4jkraS62Ab": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1963 年合眾唱片的原版《意難忘》，Spotify 是 2006 年出的 27 首選輯，還收了多個版本。",
+  "movedBy": "rv-items sp new id 6BOAYsVtweuB2xSxrZgsBh"
+ },
+ "prev:cover6:lucho bermúdez|san fernando y otros éxitos inolvidables de lucho bermúdez y matilde díaz:3cbRlN81DPhk4reHVrp6MY": {
+  "verdict": "reject",
+  "reason": "reject：El Maestro 是 2006 年的選輯，不是 1954 年那張《San Fernando y otros éxitos inolvidables》。",
+  "movedBy": "rv-items sp new id 3qQbw3wvtnJfEHs4CNLRJ5"
+ },
+ "prev:cover6:george lewis|george lewis:5VIWtISo7dDoLzWvMn8EI9": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 這張是紐奧良單簧管手 George Lewis 2000 年出的 8 首傳統爵士選輯，跟卡片 1978 年那張的人和曲目都對不上。",
+  "movedBy": "rv-items sp new id 4BgTjBazkKjbveBhIedsoI"
+ },
+ "prev:cover6:mildred bailey|the rockin' chair lady:4lPSYNGinkzy6Taq0rRXYC": {
+  "verdict": "reject",
+  "reason": "reject：這是 1994 年 Decca 20 首的同名結集，卡片是 2019 年 Retrospective 52 首雙碟版，收錄不同。",
+  "movedBy": "rv-items sp new id 7FPEi1QT9XZRj4pHO53JVb"
  }
 }

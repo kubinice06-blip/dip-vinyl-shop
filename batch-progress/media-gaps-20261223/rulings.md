@@ -690,3 +690,31 @@
   - 缺 Apple 試聽的卡，Deezer 也沒有；加 Deezer 播放器要改前端、改 Worker，換不到東西。
 - **地圖缺口 216 張**全是 `unavailable`：曾經有 Apple 版本，後來台灣店下架或改版，例如 Dead Kennedys、Comsat Angels、Delta 5。
   - 10:31 起 gapset 已把這些卡併進藝人目錄、iTunes 搜尋、網頁搜尋各路徑重找。
+
+## Spotify 第十八波 22 張＋冒號尾段交審核＋pv-124 套用 3 張（12-23 11:35 UTC）
+- **sp-051～052**（近似候選 18＋古典 retro 11）：審 29、通過 16。否決 13：
+  - 選輯對原盤：Dixie Hummingbirds、美黛、青山 ×2、Lucho Bermúdez、Piazzolla 2021 公版合輯。
+  - 別張專輯：Ellington Indigos、Clams Casino 一集對二集、Epik High、莫西子詩。
+  - 單曲對專輯：Artie Shaw。二合一：Ray Charles 第一、二輯合併版。
+  - 同名不同人：George Lewis，對到紐奧良單簧管手。
+- **第十八波**：計畫 23 → 主線撤 1 → 寫入 **22**，讀回 22/22，**累計 4,666**。
+  - 撤下的是 Esplendor Geométrico《Comisario de la luz》→ Spotify《Comisario De La Luz: Blanco De Fuerza》。
+    - 12 軌＝Comisario I–IV＋Blanco de Fuerza I–IV＋Noising in the Rain I–IV，是三卷合輯。
+    - ListenBrainz 深挖的 titleMatch 把冒號後面當副標，算成 exact。
+    - sp3 規則「二合一不收」，主線記成 `prev:` 否決（sp-verdicts.json），以後不再出題。
+  - **sp-apply 加防線**：Spotify 盤名＝卡片盤名＋「: 其他字」或「 / 其他字」、而且尾段不是版本字樣（remaster／edition／年份…）時，標 `title-tail-after-colon-or-slash (twofer?)` 交審核。
+    - 回測：Comisario → 交審；Boss Tenors 全名、KPM 系列前綴、True: Special Edition → 不交審。
+  - 本波主線另核兩張：
+    - Josey Wales《The Outlaw Josey Wales》→《The Outlaw》：深挖時卡片 MB 發行的 6 首都對到這張 1983 年 10 軌。
+    - Keith Mansfield《Contempo》→《Kpm 1000 Series: Contempo》：1976 年 KPM 圖庫盤，系列前綴。
+- **pv-124**（候選遞補 3＋第二輪 v3 合併 5＋審核點名 1）：審 9、通過 3。
+  - Savall《Marais: Pièces de viole》：Alia Vox 再版的 1983 年 Astrée 同一份錄音。
+  - Магомаев 1970 同名：Мелодия 改名再版，12 軌同原盤。
+  - Jah Lion《Colombia Colly》：Island 原盤 10 軌＋1 首加收。
+  - 否決 6：Abbado 別份錄音、Sterling Void 2018 新混音單曲、Nancarrow 改編重錄、Tony Oxley 三人合作盤、Jimmy Riley 二合一、Maxfield 三人合輯。
+  - pv-check 全過。matched＝runtime＝**20,199**；沒試聽（狀態行）**2,667**。
+- **背景進度（11:35）**：
+  - identify-artist2-r2（v4）：100/722 組找到 25 張，已先合併出 pv-125（25 題）送審。
+  - sp-lb 深挖：1,450/3,321，命中 36。
+  - sp-mb-artists：40/3,423 位，命中 13 位。
+- 新出題：sp-053（16：近似 12＋高風險 4）、sp-054（古典 retro 1），已送審。
