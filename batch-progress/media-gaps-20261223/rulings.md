@@ -924,3 +924,12 @@
   - 主線查 Apple（卡片試聽來源，℗1997 Technosis）：10 軌曲名、曲序與 Spotify 逐首相同，2012 是數位上架日。
 - **試聽第四輪重找**：第二輪藝人目錄 155 組找到 59 張，網頁搜尋 2 張。合併出 pv-134～135（57 題），已送審。
 - Spotify sp-076（1 題）、sp-077（古典 retro 3 題）已送審。
+
+## Spotify 第三十波 3 張（12-23 14:06 UTC）
+- **sp-076～077**（4 題）：通過 3，都是古典 retro，判定為同一錄音。
+  - George Benjamin《Written on Skin》：作曲家自己指揮的 2013 Nimbus 版，16 軌。
+  - Attacca Quartet《Orange》：專輯層掛作曲家名。
+  - Morlot《Become Ocean》：單軌全曲。
+  - 否決：Lucho Bermúdez 2019《Por Siempre, Vol. 4》精選。這張卡四個 Spotify 候選都已否決，等 API 重找。
+- **第三十波**：寫入 **3**，讀回 3/3，**累計 4,979**。
+- sp-mb-artists：14:06 時 260/2,706、命中 87。

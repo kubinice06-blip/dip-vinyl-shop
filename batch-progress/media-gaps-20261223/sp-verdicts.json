@@ -7096,5 +7096,21 @@
   "verdict": "reject",
   "reason": "reject：Spotify 上是 2019 年的選輯《100 Años de Historia Musical, Vol. 4》，不是 1954 年那張。",
   "movedBy": "rv-items sp new id 6fdtvjUzxAJMNXZUXvo23u"
+ },
+ "cover6:lucho bermúdez|san fernando y otros éxitos inolvidables de lucho bermúdez y matilde díaz": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 這張是 2019 年的精選合輯《Por Siempre, Vol. 4》，跟 1954 年的《San Fernando y otros éxitos inolvidables》不是同一張，前 12 首也沒有同名曲〈San Fernando〉。"
+ },
+ "retro:cover6:george benjamin|written on skin": {
+  "verdict": "accept",
+  "reason": "這是 2013 年 Nimbus 版，由班傑明親自指揮馬勒室內樂團、漢尼根等人演唱，十五景完整並附〈鋼琴與樂團二重奏〉，與 Apple Music 對到的同版 16 軌一致，是卡片指的同一錄音。｜反方：2013 年 16 軌（15 場＋Duet for Piano & Orchestra 附曲）正是作曲家親自指揮的 Nimbus 2013 原版錄音，此作別無他版錄音，確為同一張。"
+ },
+ "retro:cover6:attacca quartet|caroline shaw: orange": {
+  "verdict": "accept",
+  "reason": "這就是 Attacca 四重奏 2019 年在 Nonesuch 出的《Orange》，十軌曲目和順序與 Deezer 同版完全一致，Spotify 只是把作曲家掛在專輯層。｜反方：10 軌曲序與 Attacca Quartet 2019 年《Orange》完全一致，且列在該四重奏的 Spotify 藝人頁，是同一張專輯，不是 2022 年的 Evergreen。"
+ },
+ "retro:cover6:ludovic morlot|john luther adams: become ocean": {
+  "verdict": "accept",
+  "reason": "這是莫洛指揮西雅圖交響樂團的 Cantaloupe 原版，發行日 2014-09-30 與 Deezer 同版相同，全曲只有一軌，所以被標成單曲，仍是完整專輯。｜反方：原專輯本來就是單一首約 42 分鐘的曲子，Spotify 因此標成單曲；發行日 2014-09-30 符合 Cantaloupe 原版，也列在 Morlot 的藝人頁，確認是西雅圖交響樂團版。"
  }
 }
