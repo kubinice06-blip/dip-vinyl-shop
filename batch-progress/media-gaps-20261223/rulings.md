@@ -776,3 +776,14 @@
   - 這正是店主說的「語言用錯」那一類：藝人 ID 由 MusicBrainz url-rels 補上後，藝人頁爬得到，只差名字寫法要人審。
 - **第二十二波**：寫入 27，讀回 27/27，**累計 4,756**。
 - 新出題 sp-059（2）、sp-060（古典 retro 1：Fusco）先壓著，等下一批一起送。
+
+## 截斷藝人清單重建＋第二十三波（12-23 12:18 UTC）
+- **sp-crawl7c**：MusicBrainz 藝人 ID 到 340 位時再爬，新比對 130 張，命中 7。
+  - 第二十三波計畫 4（Kerri Chandler、The Ethiopians ×2、Bob Andy），寫入 4，讀回 4/4，**累計 4,760**。
+- **`sp-trunc-ids.mjs`（新）**：重建「藝人頁被截斷」清單，明天 sp-albums 用 API 列完整目錄時吃這份。
+  - 判斷方式：公開藝人頁 albums／compilations／singles 任一區碰到 8 張上限。
+  - 藝人 ID 來源和 sp-crawl 相同。舊清單全數保留：sp-albums 只列還有缺口卡的藝人，多列的不花額度。
+  - 結果：1,362 → **1,476 位**（新增 114），還有缺口卡的 1,372 位，涵蓋 2,526 張。
+  - 新增的有角松敏生、日向敏文、日野皓正、冨田勲、Ricardo Villalobos、Joe Tex，以及一批古典演奏家（Toscanini、Lipatti、Casals、Wunderlich…）。古典卡照例先走 retro 審核。
+  - 18 個 ID 還沒有快取的公開頁，下一次 sp-crawl 會補。
+  - 01:10 的自我提醒已改成先跑 sp-crawl、sp-trunc-ids 兩步，再動 API 額度。

@@ -3,28 +3,30 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 現況（12-23 約 11:24 UTC）
+## 現況（12-23 約 12:18 UTC）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 起點缺口 11,934 張，本批寫入 **4,623 張**（w1–w16），每波都等 60 秒以上讀回，全數到位。
+- 起點缺口 11,934 張，本批寫入 **4,760 張**（w1–w23），每波都等 60 秒以上讀回，全數到位。
   - 伍佰《單程車票》《讓水倒流》在 w2，《詩情搖滾》在 w16。
-- 正式站期間自己補上、ID 與我們相同的，記在 `sp-applied-kvfilled.json`，目前 15 張。
-- 還缺約 **7,296 張**，其中 4,353 張（3,423 位藝人）沒有任何 Spotify 藝人 ID，免費爬蟲碰不到。
-  - 這些藝人 Wikidata 都查過；MusicBrainz url-rels（`sp-mb-artists.mjs`）在跑，但這台出口打 MusicBrainz 多半回 503，很慢。
+- 正式站期間自己補上、ID 與我們相同的，記在 `sp-applied-kvfilled.json`，目前 15 張；累計寫入數不含這些。
+- 12-23 中午的大宗新來源是 **MusicBrainz 藝人 url-rels**（`sp-mb-artists.mjs`）：
+  - 查到的藝人約四成有 Spotify ID。
+  - 中日文藝人在 Spotify 常用英文名或羅馬拼音，例如孫燕姿＝Stefanie Sun、傷心欲絕＝Wayne's so Sad、ゆらゆら帝国＝Yura Yura Teikoku。名字對不上，原本爬不到。
+  - 每多幾百位藝人就跑一次 `node sp-crawl.mjs > sp-crawl7X.log` → `node sp-apply.mjs w<N> --dry` → 實跑 → 讀回。
+  - 名字只差語言的候選走 `rv-items sp` 審核。
 - 剩下的大宗要等 12-24 01:00 UTC 之後的 API 額度（見下節）。已排 01:10 UTC 的自我提醒：`trig_01JkCHkqerkEYRahQ3MUznET`。
 
 ### 試聽（改 repo 檔，要合併 PR、Pages 部署才生效）
-- 「沒試聽」狀態行 3,865 → **2,669**；地圖 matched 18,837 → **20,196**；暫扣 0；`pv-check` 每次全過。
-- 用 `gapset.mjs` 算的缺口卡共 3,064 張：狀態行 2,594、YT 固定 253、地圖非 matched 216、override 1。
+- 「沒試聽」狀態行 3,865 → **2,662**；地圖 matched 18,837 → **20,207**；暫扣 0；`pv-check` 每次全過。
 - 已用的路徑，依序：
   1. iTunes 搜尋（identify）
   2. Deezer UPC
-  3. Apple 藝人目錄第一輪（12-23 10:31 起用 gapset 重跑完）
-  4. 第二輪：其他店面＋模糊比對；v3 用中日韓原名搜藝人；v4 讓 Apple 名字多開頭 The、消歧括號、Jazz Orchestra／尾端數字的藝人也對得上
+  3. Apple 藝人目錄第一輪
+  4. 第二輪：其他店面＋模糊比對；v3 中日韓原名；v4 處理 The／括號／Jazz Orchestra。v4 這輪產出最好，350 組找到 91 張。
   5. Wikidata P2281
   6. 羅馬拼音橋接
   7. Apple Music 網頁搜尋（非拉丁字）
-  8. 候選遞補（`identify-alts.mjs`）：最佳候選被否決後，cands 裡同名的那張
+  8. 候選遞補（`identify-alts.mjs`）
   9. 審核點名的 Apple ID（`identify-named.mjs`）
 - 試過、不做：
   - 中國店：0/12
@@ -32,25 +34,23 @@
   - MusicBrainz 實體條碼：0/25
   - album.link：0/12
   - 拉丁字盤名的網頁搜尋：0/30
-  - 其他店面（DE／FR／BR…11 國）的藝人目錄：0/25
-- 審核：pv-124（9 題）、sp-051～052（29 題）在跑。
+  - 其他 11 國店面的藝人目錄：0/25
+  - Deezer 試聽：缺口卡 Deezer 也找不到
+- **12-23 11:53 上限抽查**（`audit-nearmiss.mjs`）：藝人在 Apple、專輯沒對到的卡抽 30 張，0 張是比對漏抓。剩下的是 Apple 台灣店真的沒有。
+- 審核：pv-126～127（60 題）在跑。sp-059～060（3 題）壓著，等下一批一起送。
 
 ## 背景程序（容器重啟後跑 `./resume.sh`，已在跑的不會重開）
-- `identify-artist2-r2`（第二輪 v4）：722 組、873 張，12-23 11:24 開始。
-  - 途中可以先 `node identify-artist2.mjs --merge`。跑完後：`--merge` → `node rv-items.mjs pv` → v4 審核。
-- `sp-lb.mjs --deep`（ListenBrainz 深挖，改問第 3～6 首）：3,321 張，12-23 10:59 開始。750 張時命中 14。
-- `sp-lb6`（ListenBrainz 一般模式，新曲名）：1,013 張，11:16 開始。
-- `sp-mb-artists`（MusicBrainz 藝人 Spotify ID）：3,423 位，11:16 開始，缺口卡多的藝人先查。
-  - 跑完後 resume.sh 會接 `sp-crawl7`（用新 ID 爬藝人公開頁）。
-  - 之後再接 `sp-mb`：暫停在 500/7,267，命中率 2.4%。
-- 這些跑完都是：`node sp-apply.mjs w<N> --dry` → 抽查 → 實跑 → 讀回。近似候選走 `rv-items sp` → sp3 審核。
+- `identify-artist2-r2`（第二輪 v4）：722 組、873 張，12-23 11:24 開始，12:09 時 475 組、找到 125 張。
+  - 已合併兩次（25＋60 題）。跑完後：`--merge` → `node rv-items.mjs pv` → v4 審核。
+  - 有一支背景 Bash 在等它的 finished 字樣，跑完會叫醒工作階段。
+- `sp-lb.mjs --deep`：3,321 張，12:09 時 2,150 張、命中 55。ListenBrainz 不時回錯，程式會自己等 1～2 分鐘再試。
+- `sp-mb-artists`：3,423 位，12:09 時 310 位、命中約四成。缺口卡多的藝人先查，全跑完約 10 小時。
+  - 跑完後 resume.sh 會接 `sp-crawl7`；之後才接 `sp-mb`（暫停在 500/7,267）。
 - 跑完的：
-  - identify 全部、identify-wd（兩次）、identify-romaji（兩次）、identify-amsearch（兩次）、identify-alts（兩次）
-  - identify-artist 第一輪（含 gapset 重跑）
-  - identify-artist2 v1～v3
-  - sp-crawl 第六次（命中 59）
-  - sp-mbtracks（167 張，120 張有曲名）
-  - sp-lb2～5、sp-wd-artists
+  - identify 全部、identify-wd、identify-romaji、identify-amsearch、identify-alts（各兩次）
+  - identify-artist 第一輪（含 gapset 重跑）、identify-artist2 v1～v3
+  - sp-crawl 第六次、7a、7b、7c（命中 4／37／7）
+  - sp-mbtracks（167 張，120 張有曲名）、sp-lb2～6、sp-wd-artists
 
 ## 每一輪的固定步驟
 1. 審核回來：`node rv-collect.mjs <pv|sp> [--rules=v4] <journal.jsonl>`——**試聽用 v4 腳本審的一定要帶 `--rules=v4`**，古典卡只認 v4 的 accept。
@@ -62,6 +62,7 @@
 
 ## 每日 Spotify 搜尋（12-24 UTC 起，每天 ≤600 次）
 - 這個 Spotify app 和正式站共用（店主：一個帳號只能一組 client id），每日約千次，正式站也在用。11 月起的做法是每天一批 395 次；本批上限 600。
+- **先重建截斷清單**（12-23 12:18 記）：`node sp-crawl.mjs`（快取新藝人 ID 的公開頁）→ `node sp-trunc-ids.mjs`（把公開頁碰到 8 張上限的新藝人併進 `sp-artist-ids-trunc.json`；12-23 12:18 時 1,362 → 1,476 位，涵蓋 2,526 張缺口卡）。
 - **先列藝人目錄**（12-23 發現：Spotify 公開藝人頁只帶最新 8 張專輯／8 張合輯／8 張單曲＋5 張熱門，2,016 位藝人被截斷；
   剩下的缺口卡有 2,420 張屬於 1,362 位被截斷的藝人，公開頁與「更多專輯」都看不到它們，只能用 API 列目錄）：
   `node sp-albums.mjs --ids=sp-artist-ids-trunc.json --max-pages=4 --budget=400`（缺口卡多的藝人先列；前 200 位藝人涵蓋 991 張卡）。
