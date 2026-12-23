@@ -312,3 +312,13 @@
 - 挑歌逐張看過；Horace Parlan 挑〈My Foolish Heart〉，查 MusicBrainz 1976 丹麥原版 LP（ee9bca05）第 2 首，確認在原盤。
 - 套用後「沒試聽」2,751、地圖 matched 20,032，`pv-check` 全過。
 - 發現：只有漢字的日本藝人（山下達郎、角松敏生、安全地帯）被語系判成中文，第一輪只查台灣／香港店；第二輪的 zh 加查 JP，補上這個洞。CN 店抽 12 張全 0 筆或 403，不用。
+
+## YT 固定卡＋斜線卡＋第二輪：pv-107～110（129 題）（12-23 約 08:06 UTC）
+- 第一輪舊版沒選到的兩類卡用 `identify-artist.mjs --only-new` 另跑（344 位藝人、找到 96 張，其中 94 張是 YT 固定卡），與第二輪 25 張合併送審。
+- 129 題：接受 45（反方推翻 2）、否決 84。92 題是古典，否決主因是「同曲別份錄音」（同指揮不同年、同曲不同演奏者）與只收部分曲目的選輯。
+  通過的古典逐張對過錄音身分：Richter 1961 B 小調彌撒、Gardiner 1985、Harnoncourt 1986《創世記》、Szell 貝九、Schnabel 1932–35 全集、Gould 1981 郭德堡、
+  Fischer-Dieskau／Moore 1961《美麗的磨坊少女》、Karajan 1956《玫瑰騎士》、Leinsdorf 1959《杜蘭朵》、Bernstein 1972《大地之歌》、Argerich／Abbado 1967 等。
+- 挑歌逐張看過，全落在原盤曲目內（Argerich 選第 3 軌，在原 LP 前六軌；Bud Powell 選第 2 軌〈Blue Pearl〉正式版，不是第 9 軌替代版；Petula Clark、Barbara Acklin 都在原盤段）。
+  Dave Van Ronk 是改名改序的公版重發，查 MusicBrainz 1962 原版（a2d634a0）13 首與 Apple 13 首完全相同（只差 Stackalee／Stackerlee 等拼法），照收。
+- 套用後地圖 matched 20,077（+45）、「沒試聽」2,735（−16；另 29 張是 YT 固定卡，原本就不算沒試聽，現在多了 Apple 試聽可放）。`pv-check` 全過。
+- 第一輪跑完：1,831 位藝人、找到 98 張；尾段 10 張已合併。第二輪改成按卡片鍵續跑、審核否決的卡再找一次、`prev:` 封存的否決專輯不再選。

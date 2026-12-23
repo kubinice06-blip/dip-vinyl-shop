@@ -38,29 +38,35 @@ const pending = new Set();
 for (const f of fs.readdirSync(D + 'rv-batches').filter(f => /^pv-\d+\.json$/.test(f))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (!verdicts[x.k]) pending.add(x.k);
 const found1 = new Set(readJsonl(D + 'identify-artist.jsonl').flatMap(g => (g.rows || []).map(r => r.kvKey)));
 const foundWd = new Set(readJsonl(D + 'identify-wd.jsonl').filter(r => r.best).map(r => r.kvKey));
-const done = new Set(readJsonl(OUT).filter(g => !g.err).map(g => g.artist));
+// 續跑按卡片鍵判斷（同一位藝人可能有兩個第一輪分組：舊版的缺口卡、--only-new 的 YT／斜線卡）
+const doneKeys = new Set(readJsonl(OUT).filter(g => !g.err).flatMap(g => g.keys || []));
 
 // 第一輪的藝人分組（含 Apple 藝人 ID）；只取還在缺口裡、第一輪沒找到、沒在審的卡
+// merge-rows.mjs 移開的舊裁定（prev:<鍵>:<collectionId>）裡被否決的那幾張也不再選
+const prevRejected = new Map();
+for (const [pk, pv] of Object.entries(verdicts)) { const m = pk.match(/^prev:(.*):(\d*)$/); if (m && m[2] && pv?.verdict === 'reject') { if (!prevRejected.has(m[1])) prevRejected.set(m[1], []); prevRejected.get(m[1]).push(m[2]); } }
 const groups = [];
 // 第一輪的舊版輸出沒記 keys：用藝人名回推（同名藝人的所有卡）
 const byArtist = new Map(); for (const c of inv.values()) { const a = String(c.artist); if (!byArtist.has(a)) byArtist.set(a, []); byArtist.get(a).push(c.kvKey); }
 for (const g of readJsonl(D + 'identify-artist.jsonl')) {
-  if (g.err || done.has(g.artist)) continue;
+  if (g.err) continue;
   const items = [];
   for (const k of g.keys || byArtist.get(String(g.artist)) || []) {
     const c = inv.get(k); if (!c) continue;
-    if (found1.has(k) || foundWd.has(k) || pending.has(k)) continue;
+    // 第一輪／Wikidata 找到的候選若審核否決，第二輪再找一次（那張 collectionId 會在 exclude 裡）
+    const rejected = verdicts[k]?.verdict === 'reject';
+    if (doneKeys.has(k) || pending.has(k) || ((found1.has(k) || foundWd.has(k)) && !rejected)) continue;
     const isUnav = unavailableIds.has(cardIdOf(c.artist, c.album));
     const isYt = c.preview === 'pinned-yt' && !runtimeKeys.has(c.mapKey);
     if (!isUnav && !isYt) continue;
     const r = idf.get(k);
-    const exclude = new Set([r?.best?.collectionId, map[c.mapKey]?.status !== 'matched' && map[c.mapKey]?.collectionId].filter(Boolean).map(String));
+    const exclude = new Set([r?.best?.collectionId, map[c.mapKey]?.status !== 'matched' && map[c.mapKey]?.collectionId, ...(prevRejected.get(k) || [])].filter(Boolean).map(String));
     items.push({ card: c, row: r || {}, exclude });
   }
   if (items.length) groups.push({ artist: g.artist, ids: [...new Map((g.apple || []).map(a => [a.artistId, a.artistName])).entries()], items });
 }
 const todo = groups.slice(0, LIMIT);
-console.log(`groups ${groups.length} (with artist id ${groups.filter(g => g.ids.length).length}), cards ${groups.reduce((n, g) => n + g.items.length, 0)}, done ${done.size}, todo ${todo.length}`);
+console.log(`groups ${groups.length} (with artist id ${groups.filter(g => g.ids.length).length}), cards ${groups.reduce((n, g) => n + g.items.length, 0)}, done keys ${doneKeys.size}, todo ${todo.length}`);
 
 let next = 0, gap = +(process.env.ITGAP || 900), it403 = 0, itCalls = 0;
 async function it(url) {
