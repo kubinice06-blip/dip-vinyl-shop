@@ -121,6 +121,7 @@ html.sky-ask .sky, html.sky-small .sky, html.sky-fly .sky { pointer-events: auto
 @media (max-height: 600px) { html.sky-long .fly-plate p { font-size: 14px !important; line-height: 1.6 !important; padding: 9px 12px 10px !important; margin-top: 6px !important; } html.sky-long .crumb b, html.sky-long .crumb br { display: none; } }
 html.sky-door .sky { display: none !important; }
 .w8-door { position: relative; display: block !important; width: 100%; height: 76px; margin: 14px 0 0 !important; padding: 0 !important; background: #060609 !important; color: #f6f1e0 !important; text-align: left !important; overflow: hidden; } .w8-door[hidden] { display: none !important; }
-.w8-door canvas { position: absolute; right: 0; top: 0; width: 60%; height: 100%; image-rendering: pixelated; } .w8-door::before { content: ''; position: absolute; left: 40%; width: 60px; top: 0; bottom: 0; background: linear-gradient(90deg, #060609, #06060900); z-index: 1; }
+.w8-door canvas { position: absolute; right: 0; top: 0; width: 60%; height: 100%; image-rendering: pixelated; } .w8-door::before { content: ''; position: absolute; left: 40%; width: 44px; top: 0; bottom: 0; background: linear-gradient(90deg, #060609, #06060900); z-index: 1; }
 .w8-door span { position: absolute; left: 14px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px; z-index: 2; } .w8-door b { font-size: 16px; font-weight: 800; } .w8-door small { font-size: 13px; color: #cfc8b4; }
 @media (max-width: 350px) { .w8-door canvas { width: 46%; } .w8-door::before { left: 54%; } }
+.w8-note { margin: 16px 0 6px; font-size: 13px; line-height: 1.6; color: #595959; text-align: left; }

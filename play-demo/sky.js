@@ -39,9 +39,12 @@
   SKY.onReturn = () => { if (!FLAT || mode !== 'land') return false; const st = walk8[walk8.length - 1]; E.cfg.player?.stop?.(); if (st) setTimeout(() => { if (walk8[walk8.length - 1] === st) play8(st.c); }, 350); return true; };
   // 白底：先翻牌（店主調過的那套照舊），停下來以後下面接旁邊八張，點哪張換哪張
   const walk8 = [], shown8 = new Set(); let tok8 = 0;
-  function near8(c0, mask) {
-    const L = [], out = []; let quiet = 0; for (let i = 0; i < C.length; i++) if (i !== c0.i && (!mask || mask.m[i])) { const c = C[i]; L.push([(c.px - c0.px) ** 2 + (c.py - c0.py) ** 2 + (c.pz - c0.pz) ** 2, c]); } L.sort((a, b) => a[0] - b[0]);
-    for (const fresh of [true, false]) for (const [, c] of L) { if (out.length === 8) return out; if ((shown8.has(c.i) || heard.has(c.i)) === fresh || out.includes(c) || c.card.tier) continue; if (E.mute(c) && ++quiet > 1) continue; out.push(c); }
+  function near8(c0, o) {
+    const mask = o.mask, L = [], out = [], cnt = new Map([[plain(c0.card.artist), 1]]); let quiet = 0; for (let i = 0; i < C.length; i++) if (i !== c0.i && (!mask || mask.m[i])) { const c = C[i]; L.push([(c.px - c0.px) ** 2 + (c.py - c0.py) ** 2 + (c.pz - c0.pz) ** 2, c]); } L.sort((a, b) => a[0] - b[0]);
+    for (const [cap, fresh] of [[1, true], [2, true], [2, false], [99, true], [99, false]]) for (const [, c] of L) {
+      if (out.length === 8) return out; const a = plain(c.card.artist), n = cnt.get(a) || 0; if (n >= cap || (cap < 9 && o.ban?.(c.card.artist)) || (shown8.has(c.i) || heard.has(c.i)) === fresh || out.includes(c) || c.card.tier) continue;
+      if (E.mute(c) && ++quiet > 1) continue; cnt.set(a, n + 1); out.push(c);
+    }
     return out;
   }
   async function play8(c) {   // 先唱前六秒（抓得快），整段抓好再原地接上
@@ -58,7 +61,7 @@
   }
   // 那顆鍵上畫的是真的星圖（每一點一張唱片），框起來的是這一張
   let sky8 = null; function map8(c) {
-    const el = ui.w8.querySelector('.w8-door canvas'), W = el.clientWidth || 200, H = el.clientHeight || 76, D2 = 2; el.width = W * D2; el.height = H * D2; const g = el.getContext('2d'), X = v => (v / 100 * .92 + .04) * W * D2, Y = v => (1 - (v / 100 * .9 + .05)) * H * D2;
+    const el = ui.w8.querySelector('.w8-door canvas'), W = el.clientWidth || 200, H = el.clientHeight || 76, D2 = 2; el.width = W * D2; el.height = H * D2; const g = el.getContext('2d'), X = v => (v / 100 * .75 + .21) * W * D2, Y = v => (1 - (v / 100 * .9 + .05)) * H * D2;
     if (!sky8 || sky8.width !== el.width || sky8.height !== el.height) { sky8 = document.createElement('canvas'); sky8.width = el.width; sky8.height = el.height; const q = sky8.getContext('2d'); q.globalAlpha = .62; for (const x of C) { q.fillStyle = E.colors[x.cell]; q.fillRect(X(x.px) | 0, Y(x.py) | 0, 2, 2); } }
     g.drawImage(sky8, 0, 0); const x = Math.round(X(c.px)), y = Math.round(Y(c.py)); g.fillStyle = '#060609'; g.fillRect(x - 11, y - 11, 22, 22); g.fillStyle = '#ffe08a'; g.fillRect(x - 3, y - 3, 6, 6); g.strokeStyle = '#ffe08a'; g.lineWidth = 3; g.strokeRect(x - 11, y - 11, 22, 22);
   }
@@ -74,11 +77,15 @@
   }
   document.addEventListener('click', e => { if (DOOR && e.target.closest?.('#tuneBack')) { e.preventDefault(); e.stopImmediatePropagation(); goBack(); } }, true);
   function leave8() { tok8++; hush(1.2); walk8.length = 0; if (ui.w8) ui.w8.hidden = true; }
-  async function go8(c, o, img) { const from = img?.getBoundingClientRect(); await E.wait(c); heard.add(c.i); shown8.add(c.i); const st = { c, o, near: near8(c, o.mask) }; for (const n of st.near) shown8.add(n.i); walk8.push(st); play8(c); fill8(st, from); note('land', c.card.artist); }
+  async function go8(c, o, img) { const from = img?.getBoundingClientRect(); await E.wait(c); heard.add(c.i); shown8.add(c.i); const st = { c, o, near: near8(c, o) }; for (const n of st.near) shown8.add(n.i); walk8.push(st); play8(c); fill8(st, from); note('land', c.card.artist); }
+  async function flips(c0) {
+    const g = main(c0), L = []; for (const c of C) if (c !== c0 && main(c) === g) L.push([(c.px - c0.px) ** 2 + (c.py - c0.py) ** 2 + (c.pz - c0.pz) ** 2, c]); const P = shuffle(L.sort((a, b) => a[0] - b[0]).slice(8, 60).map(x => x[1])); P.forEach(c => E.wait(c)); let R = [];
+    for (let t = 0; t < 14; t++) { R = P.filter(c => c.pic); if (R.length >= 14) break; await wait(60); } return R.slice(0, 20).map(c => { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = c.pic; return c.pic; });
+  }
   async function land8(c, o) {
-    const k = ++landing; scanStop(); mode = 'land'; note('fly', c.card.artist + '《' + c.card.album + '》'); hush(1.4); sheetOff(); ui.flat.classList.add('off'); ui.w8.hidden = true; const L = []; for (let t = 0; t < 900 && L.length < 24; t++) { const x = C[rnd(C.length)]; if (x.pic && (!o.mask || o.mask.m[x.i])) L.push(x.pic); } await E.wait(c); if (k !== landing) return; play8(c);
+    const k = ++landing; scanStop(); mode = 'land'; note('fly', c.card.artist + '《' + c.card.album + '》'); hush(1.4); sheetOff(); ui.flat.classList.add('off'); ui.w8.hidden = true; const ready = flips(c); await E.wait(c); if (k !== landing) return; play8(c); const L = await ready; if (k !== landing) return;
     const anim = await window.DipDrawAnim.start({ host: document.getElementById('tuneContent'), profile: 'front', covers: L, fullscreen: true }).catch(() => null); if (anim) { Object.assign(anim.state, { cover: String(c.pic || '').replace('/300x300bb', '/600x600bb').replace('ab67616d00001e02', 'ab67616d0000b273'), name: [c.card.artist, c.card.album], ready: true }); await anim.done; } if (k !== landing) return;
-    heard.add(c.i); shown8.add(c.i); walk8.length = 0; const st = { c, o, near: near8(c, o.mask) }; for (const n of st.near) shown8.add(n.i); walk8.push(st); fill8(st); note('land', c.card.artist); window.DipDrawAnim.finishHandoff({ target: '.w8-cover', fadeWrap: '.w8' });
+    heard.add(c.i); shown8.add(c.i); walk8.length = 0; const st = { c, o, near: near8(c, o) }; for (const n of st.near) shown8.add(n.i); walk8.push(st); fill8(st); note('land', c.card.artist); window.DipDrawAnim.finishHandoff({ target: '.w8-cover', fadeWrap: '.w8' });
   }
 
   // ── 星星上的封面 ──
@@ -151,7 +158,7 @@
   }
   const sheetOff = () => { sheetT++; ui.sheet.classList.add('off'); };
   // 落地後：左邊一行「從哪來」，右邊兩顆鍵（黑膠＝翻開這張、骰子＝再一張）
-  function landUI(o) { landUI.c = E.fly.at; landUI.line = o.line || '點旁邊往下逛，也可以用手拖著飛'; sheetT++; ui.ask.hidden = true; ui.land.hidden = false; ui.crumb.innerHTML = ''; if (o.back) ui.crumb.append(mk(`<b>${o.back.t}</b>`), mk('<br>')); ui.crumb.append(mk(`<span>${o.mute ? '這張沒有試聽，旁邊的都有' : landUI.line}</span>`)); shopLine(); ui.dice.onclick = o.again; ui.sheet.classList.remove('off'); }
+  function landUI(o) { landUI.c = E.fly.at; landUI.line = o.line || '點旁邊往下逛，也可以用手拖著飛'; sheetT++; ui.ask.hidden = true; ui.land.hidden = false; ui.crumb.innerHTML = ''; if (o.back) ui.crumb.append(mk(`<b>${o.back.t}</b>`), mk('<br>')); ui.crumb.append(mk(`<span>${o.mute ? '這張沒有試聽，旁邊的都有' : esc(landUI.line)}</span>`)); shopLine(); ui.dice.onclick = o.again; ui.sheet.classList.remove('off'); }
 
   // 停在哪一張，店裡有沒有賣（門市清單照站上那份）
   const nk = t => String(t || '').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu, ''); let SHOP = null; const shopOf = c => SHOP?.get(nk(c.card.artist) + '|' + nk(c.card.album));
@@ -160,7 +167,7 @@
 
   // ── 旁邊那一圈：看過的退場，換同一範圍裡還沒看過的；回到同一張，還是原來那圈 ──
   const rings = new Map(), shown = new Set();
-  SKY.ring = (c0, k) => { const old = rings.get(c0.i); if (old) return old; const p = [c0.px, c0.py, c0.pz]; let H = E.near(...p, k, i => i !== c0.i && (shown.has(i) || heard.has(i))); if (H.length < 9) { const has = new Set(H.map(o => o.i)); H = [...H, ...E.near(...p, k, i => has.has(i))].slice(0, k); } rings.set(c0.i, H); return H; };
+  SKY.ring = (c0, k) => { const old = rings.get(c0.i); if (old) return old; const p = [c0.px, c0.py, c0.pz]; const cnt = new Map([[plain(c0.card.artist), 1]]), few = i => { const a = plain(C[i].card.artist), n = cnt.get(a) || 0; cnt.set(a, n + 1); return n < 1; }; let H = E.near(...p, 48, i => i !== c0.i && (shown.has(i) || heard.has(i))).filter(o => o.i === c0.i || few(o.i)).slice(0, k); if (H.length < 9) { const has = new Set(H.map(o => o.i)); H = [...H, ...E.near(...p, k, i => has.has(i))].slice(0, k); } rings.set(c0.i, H); return H; };
   SKY.ringed = (c0, home) => { for (const i of home.keys()) shown.add(i); };
   SKY.extra = L => { const F = E.fly, H = F.home, t = F.trip?.c; if (!H && !t) return L; const has = new Set(L.map(o => o.i)), X = []; for (const i of [...(H ? H.keys() : []), ...(t && !F.trip.far ? [t.i] : [])]) if (!has.has(i)) { has.add(i); X.push({ i, d: E.dist(C[i]) }); } return X.length ? [...L, ...X] : L; };
   SKY.onEnd = () => { if (mode === 'land') { const t = ui.crumb.querySelector('span'); if (t) t.textContent = '唱完了，點旁邊的接著聽'; } };
@@ -227,8 +234,8 @@
     const T = n ? `<span class="fly">${esc(last.a)}</span><small>${n === 1 ? '往旁邊走，再選一位（2 / 3）' : '再選最後一位（3 / 3）'}</small>` : `${zhName ? `<span class="fly">${esc(zhName)}</span>` : esc(NODE.get(A.g).zh)}裡，你認得誰？`;
     sheet({ title: T, cells, cols: 'arts', right: { t: '換一批', fn: () => { scanStop(); unpinAll(p => !p.keep); artistRound(null, zhName); } }, from, after: () => { for (const x of cells) E.wait(x.c).then(c => { const im = x.el.querySelector('img'); if (im) im.src = c.pic || ''; if (A.now === four && mode === 'ask' && A.got.length === n && !pins.has(c.i)) pin(c, { mini: true, tap: () => x.el.click() }); }); scanGo(cells, { delay: !from ? 500 : n ? 2000 : 700 }); } });
   }
-  function artistLand() { const M = nearMask(A.got); A.turn = 0; const draw = () => { const x = A.got[A.turn++ % 3], w = SkyNear.around(A.B, x.a), own = new Set(A.got.map(g => g.a)); ys = (A.B.by.get(x.a) || []).map(i => A.L[i].card.year).filter(Boolean).sort((a, b) => a - b), y0 = ys[ys.length >> 1] || 0, q = A.L.map((c, i) => [w[i] && !own.has(c.a) && !heard.has(c.i) && !c.card.tier && !kin(c.a) ? w[i] * (y0 && c.card.year ? Math.exp(-Math.abs(c.card.year - y0) / 12) : .5) : 0, i]).sort((a, b) => b[0] - a[0]).slice(0, 40).filter(r => r[0] > 0).map(([v, i]) => [v * (A.L[i].card.obscurity >= 3 ? 1.6 : 1), i]); let r = Math.random() * q.reduce((a, b) => a + b[0], 0), i = 0; for (; i < q.length - 1; i++) { r -= q[i][0]; if (r <= 0) break; } return { c: A.L[q[i]?.[1] ?? 0], x }; };
-    const go = keep => { const { c, x } = draw(); land(c, { mask: M, keepPins: keep, back: { t: A.got.map(g => esc(g.a)).join('、'), fn: () => { links = []; unpinAll(); A.got = []; A.shown = new Set(); artistRound(); } }, line: `依你所選 ${esc(x.a)} 挑出的`, again: () => go(false) }); }; ui.back.onclick = () => { links = []; unpinAll(); A.got = []; A.shown = new Set(); artistRound(); }; ui.backT.textContent = NODE.get(A.g).zh; go(true); }
+  function artistLand() { const M = nearMask(A.got), prev = () => { A.got.pop(); links = links.slice(0, -1); unpinAll(p => !A.got.some(x => x.c === p.c)); artistRound(null, null, A.hist.pop()); }; A.turn = 0; const draw = () => { const x = A.got[A.turn++ % 3], w = SkyNear.around(A.B, x.a), own = new Set(A.got.map(g => g.a)); ys = (A.B.by.get(x.a) || []).map(i => A.L[i].card.year).filter(Boolean).sort((a, b) => a - b), y0 = ys[ys.length >> 1] || 0, q = A.L.map((c, i) => [w[i] && !own.has(c.a) && !heard.has(c.i) && !c.card.tier && !kin(c.a) ? w[i] * (y0 && c.card.year ? Math.exp(-Math.abs(c.card.year - y0) / 12) : .5) : 0, i]).sort((a, b) => b[0] - a[0]).slice(0, 40).filter(r => r[0] > 0).map(([v, i]) => [v * (A.L[i].card.obscurity >= 3 ? 1.6 : 1), i]); let r = Math.random() * q.reduce((a, b) => a + b[0], 0), i = 0; for (; i < q.length - 1; i++) { r -= q[i][0]; if (r <= 0) break; } return { c: A.L[q[i]?.[1] ?? 0], x }; };
+    const go = keep => { const { c, x } = draw(); land(c, { mask: M, keepPins: keep, back: { t: A.got.map(g => esc(g.a)).join('、'), fn: prev }, line: `依你所選 ${x.a} 挑出的`, ban: kin, again: () => go(false) }); }; ui.back.onclick = prev; ui.backT.textContent = '回去選'; go(true); }
 
   // ── 三、心情選歌：讓答案帶路 ──
   const Q = { ids: [], used: [], qs: [], path: [], seen: new Set() };
@@ -260,7 +267,7 @@
     E = SKY.E; C = E.cards; SKY.idle = true; E.fly.goal = null; E.fly.path.length = 0; E.stopAll(); E.fly.g = 1; E.fly.over = true; E.aim(); E.sync(); lay.up = OUTSIDE.up; SKY.up = lay.up * innerHeight; const host = E.cfg.host();
     const root = mk(`<div class="sky"><div class="sky-top"><button type="button" class="sky-back"><span aria-hidden="true">↩</span><span class="t">找一張來聽</span></button><button type="button" class="sky-spk" aria-label="聲音" aria-pressed="true"><span class="t2"></span>${SPK}</button></div><div class="sky-pins"><svg aria-hidden="true"></svg></div>
       <div class="sky-flatbox"></div><div class="sky-sheet off"><div class="sky-askbox"><div class="sky-head"><h2></h2><button type="button" hidden></button></div><div class="sky-grid"></div></div><div class="sky-land" hidden><button type="button" class="shop" hidden></button><div class="crumb"></div><button type="button" class="key k1" aria-label="就這張，翻開專輯"><img src="/tune/key-draw.png" alt=""></button><button type="button" class="key k2" aria-label="再一張"><img src="/tune/key-rand.png" alt=""></button></div></div>
-      <div class="w8" hidden><button type="button" class="w8-cover" aria-label="翻開整張"><img alt="" referrerpolicy="no-referrer"></button><b class="w8-artist"></b><span class="w8-album"></span><span class="w8-meta"></span><p class="w8-text"></p><p class="w8-why"></p><button type="button" class="w8-shop" hidden></button><h3 class="w8-h"></h3><div class="w8-row"></div><button type="button" class="w8-door"><canvas aria-hidden="true"></canvas><span><b>飛進頻率光譜</b><small>落在同一張，歌接著唱</small></span></button><div class="w8-bar"><button type="button" class="w8-open">看整張</button><button type="button" class="w8-again">再一張</button></div></div>
+      <div class="w8" hidden><button type="button" class="w8-cover" aria-label="翻開整張"><img alt="" referrerpolicy="no-referrer"></button><b class="w8-artist"></b><span class="w8-album"></span><span class="w8-meta"></span><p class="w8-text"></p><p class="w8-why"></p><button type="button" class="w8-shop" hidden></button><button type="button" class="w8-door"><canvas aria-hidden="true"></canvas><span><b>飛進頻率光譜</b><small>落在同一張，歌接著唱</small></span></button><h3 class="w8-h"></h3><div class="w8-row"></div><p class="w8-note">星數、串流、收藏、分享，試玩版先收在「看整張」裡；正式版會接在這下面，一樣都不少。</p><div class="w8-bar"><button type="button" class="w8-open">看整張</button><button type="button" class="w8-again">再一張</button></div></div>
       <div class="sky-gate"><h1>找一張來聽吧</h1><p>試玩頁。選的時候就聽得到，請開聲音。</p><button type="button" data-k="genre">類型挑片<small>各類輪流唱給你聽，聽到對的就按</small></button><button type="button" data-k="artist">猜你喜歡<small>從你認得的人出發，往旁邊走</small></button><button type="button" data-k="mood">心情選歌<small>每答一題，換一張給你聽</small></button><div class="ver"><b>兩種做法，換著試</b>${[['flat', '白底選，抽到後旁邊有八張'], ['star', '整段都在星圖裡']].map(([w, t]) => (w === 'flat') === FLAT ? `<span aria-current="page">${t}</span>` : `<a href="${ver(w)}">${t}</a>`).join('')}<a class="home" href="/">回草稿首頁</a></div></div></div>`);
     host.appendChild(root); const $ = s => root.querySelector(s); Object.assign(ui, { root, back: $('.sky-back'), backT: $('.sky-back .t'), spk: $('.sky-spk'), spkT: $('.sky-spk .t2'), pins: $('.sky-pins'), flat: $('.sky-flatbox'), svg: $('.sky-pins svg'), sheet: $('.sky-sheet'), ask: $('.sky-askbox'), h2: $('.sky-head h2'), right: $('.sky-head button'), grid: $('.sky-grid'), land: $('.sky-land'), crumb: $('.crumb'), dice: $('.k2'), shop: $('.shop'), gate: $('.sky-gate'), w8: $('.w8') });
     ui.spk.setAttribute('aria-pressed', !!E.state.audioOn); $('.k1').onclick = ui.shop.onclick = () => E.el.draw.click(); void J('/data/shop/inventory.json').then(d => { SHOP = new Map(d.items.filter(x => x.status === 'in_stock' && x.priceNT).map(x => [nk(x.artist) + '|' + nk(x.album), x])); }).catch(() => {}); ui.spk.onclick = () => { const on = !E.state.audioOn; E.sound(on, true); ui.spk.setAttribute('aria-pressed', on); if (!on) hush(); }; root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => enter(b.dataset.k)); ui.back.addEventListener('click', e => { if (e.isTrusted && steps && history.state?.sky) { e.stopImmediatePropagation(); goBack(); } }, true);
