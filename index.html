@@ -167,7 +167,7 @@
   </div>
 </div>
 
-<!-- 調頻（引擎在 dip-tune.js；主機畫面與結果頁分兩層，結果頁沿用 quiz-result） -->
+<!-- 調頻（引擎在 dip-tune-fly.js；主機畫面與結果頁分兩層，結果頁沿用 quiz-result） -->
 <div class="quiz-modal" id="tuneModal">
   <div id="tuneApp"></div>
   <div class="quiz-inner" id="tuneResultWrap" hidden>
@@ -304,7 +304,7 @@
 <script src="dip-nav.js?v=1"></script>
 <script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-genre-tree.js?v=6"></script>
-<script src="dip-tune.js?v=77"></script>
+<script src="dip-tune-fly.js?v=2"></script>
 <script src="dip-artist-intro.js?v=4"></script>
 <script type="module" onerror="bootFail()">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -2401,7 +2401,7 @@
       }
       box.dataset.owner = owner;
       deep[tab] = [];                                             // 重新開始玩，前一次的那幾層作廢
-      if (fromPop && !(tab === 'tune' && window.__tuneTab)) dropSteps();
+      if (fromPop) dropSteps();
     }
     if (tab === 'special') { open(gm); return; }                 // 內容由 drawSpecialCard 寫
     askAgain();
@@ -2444,7 +2444,6 @@
       if ((st?.panels || 0) === panels.length && (st?.view || viewOfUrl()) === currentView && (st?.deep || 0) === (deep[currentView] || []).length && (st?.step || 1) === (panels[panels.length - 1]?.steps || 1)) return;
     }
     if (st?.intro) { skipPop(); history.back(); return; }        // 按「下一頁」回到小視窗那一步：它已經關了，退回來
-    if (st?.tuneCard) return;                                   // 頻率光譜試用版自己管的專輯層
     const want = st?.panels || 0;
     if (want > panels.length && st.top && st.top !== 'cardDetailOverlay') { history.back(); return; }      // 購物車、專輯介紹也一樣，不然下一次按上一頁會沒反應
     const closed = panels.length > want;
@@ -2468,7 +2467,7 @@
       if (code && (code !== albumCode(detail.artist, detail.album) || (st.rec && st.rec !== detail.shop?.id))) { void openAlbumByCode(code, true, st.rec); return; }
     }
     if (moved) setActiveTab(view, { shop, fromPop: true });
-    else if ((st?.deep || 0) > (deep[view] || []).length && !window.__tuneTab) { skipPop(); history.go((deep[view] || []).length - st.deep); return; }      // 那一層已經不在（重新整理過、或按了「下一頁」）：回到還在的那一層
+    else if ((st?.deep || 0) > (deep[view] || []).length) { skipPop(); history.go((deep[view] || []).length - st.deep); return; }      // 那一層已經不在（重新整理過、或按了「下一頁」）：回到還在的那一層
     else if (closed) { settle(view, st); if (st?.y) window.scrollTo(0, st.y); return; }      // 只是關面板；底下的畫面沒動過，重新整理過的才需要捲回去
     else if ((deep[view] || []).length > (st?.deep || 0)) {      // 玩法裡退一層；一次退好幾層時，只要跑最外面那一層的退法
       viewSeq++;
@@ -5115,7 +5114,9 @@ ${seenList}
       document.body.appendChild(el);
     }
     window.DipPlayer.mount(el, { hidden: true });
-    window.DipPlayer.unlock?.({ grant, hold });
+    // 頻率光譜從 IG 點連結進來時 AudioContext 還不准，歌先由 <audio> 播；那時再 unlock 會把它停掉重來，播放器會當成被別的 App 搶走。只要叫醒 AudioContext
+    if (currentView === 'tune' && window.DipPlayer.debugState?.().elem) window.DipPlayer.audioContext()?.resume()?.catch(() => {});
+    else window.DipPlayer.unlock?.({ grant, hold });
   }
 
   // ── 自動試聽開關：全站一顆，低調掛在頂欄登入區旁邊 ──
@@ -5189,7 +5190,7 @@ ${seenList}
     void window.DipPlayer.playAlbum({
       // reel 的 r.artist 是店主寫 IG 的寫法，找 iTunes 要用對回卡池的正式卡名（_card）
       artist: r._card?.artist || r.artist, album: r._card?.album || r.album, prefer: 'itunes',
-      previewUrl: r._previewUrl || '',
+      previewUrl: r._previewUrl || (r._mode === 'tune' && window.DipTune?.previewOf?.(r)) || '',   // 頻率光譜的小表裡就有網址，不必等 1.3 MB 的試聽總表
       cover: r._coverUrl || '',
       fixedOnly: !!r._previewUrl || !!r._previewUnavailable,
       // 抽到卡的自動試聽要先有授權（見 dip-player 的 autoplayConsent）：
@@ -5288,7 +5289,7 @@ ${seenList}
     },
   });
 
-  // ── 調頻接線（引擎在 dip-tune.js；MOOD_LAUNCH_PLAN §4）───────────────────
+  // ── 調頻接線（引擎在 dip-tune-fly.js，2026-12-23 起；前一版 dip-tune.js 留給遊戲的控制台與備份；MOOD_LAUNCH_PLAN §4）───────────────────
   // 模組只管「三顆輪子、掃描、鎖定」，鎖定的那張交回這裡走與類型挑片相同的結果頁
   // （封面／三軸／試聽／收藏／分享都共用 showGpResult）。星圖的 Three.js 只在進入調頻時才載。
   let _threePromise = null;
@@ -5329,6 +5330,7 @@ ${seenList}
     threeReady: ensureThree,
     loadCardPool,                       // 固定全卡池：模組只載一次就記住，不能跟著店內模式換
     cardIdOf,
+    fold: DipShop.foldKanji,            // 搜尋跟首頁、店內挖寶認同一套新舊字體（荒井由實＝荒井由実）
     player: window.DipPlayer,
     // 第一次碰輪子＝使用者明確要出聲：武裝播放器並授權這次造訪的自動試聽（停下來就播電台）。
     // 之後每次按下／放開輪子都再武裝一次並拉長 keep-alive：iOS 的 audio session 8 秒內沒真的播就放掉，
@@ -5344,6 +5346,7 @@ ${seenList}
     // 搜尋清單用：先只讀 card_catalog 的封面（一次讀取），沒有才走完整查找（含 Spotify）
     listCover: (card) => coverOf(card.artist, card.album),
     onBack: () => leaveGame(),
+    hostSteps: true,                    // 翻開專輯那一步由這裡記（stepIn），引擎不要自己再記一次，不然上一頁會空按
     // 只看我的唱片櫃（v5 第六項第一期）：唱片櫃記憶體表、登入（開關在沒登入時按下去用，要在點擊當下叫）、登入了沒
     loadMine: () => loadMine(),
     signIn: () => signInWithGoogle(),
@@ -5352,7 +5355,7 @@ ${seenList}
       gpResultHost = 'tuneContent';
       gpStopPreview();
       const seq = ++_tuneSeq;
-      if (!window.__tuneTab && !(deep.tune || []).length) stepIn(() => { _tuneSeq++; _tuneWarp?.cancel(); _tuneWarp = null; backToTune(); });
+      if (!(deep.tune || []).length) stepIn(backToTune);
       const host = document.getElementById('tuneContent');
       // 就這張特效（2026-10-22）：該格顏色的線框從命中的星飛過來，資料到了才貼上真卡、掃描出來。
       // 星圖還看得到（從轉輪子按下來）就從那顆星起飛；在結果頁按「同頻率再抽一張」就原地長出來。
@@ -5364,17 +5367,18 @@ ${seenList}
       host.innerHTML = '';
       const st = window.DipPreviewStatus?.[cardIdOf(card.artist, card.album)] || '';
       if (st !== 'unavailable' && st !== 'disabled') {
-        gpEnsurePlayer();
-        void window.DipPlayer?.warmAlbum?.({ artist: card.artist, album: card.album });
+        gpEnsurePlayer();   // 不預抓試聽：星圖正在唱的已經交給專輯頁，再抽的那張小表有網址；這裡去查會查到另一個檔、多抓 800 多 KB
       }
       // 跟封面一起查：唱片櫃裡有幾張（×n）、在不在遊戲卡池（帶去店裡對決）；都不擋結果頁（1.5 秒內沒回來就當沒有）
       const late = (p, v) => Promise.race([Promise.resolve(p).catch(() => v), new Promise(r => setTimeout(() => r(v), 1500))]);
       const mineP = late(collectionCountOf(card.artist, card.album), 0);
       const gameP = late(loadPoolIndex().then(ix => { const cid = cardIdOf(card.artist, card.album); return !ix ? null : ix.has ? (ix.has.has(fnv1a32(cid)) ? cid : null) : (ix[cid] || null); }), null);
       let assets;
-      try { assets = await resolveCardAssets(card.artist, card.album); }
+      // 資料庫沒回應時可能十幾秒都不回：最多等 6 秒，先用星圖手上的封面打開（DipTune.hurry）
+      try { const p = resolveCardAssets(card.artist, card.album); assets = await (DipTune.hurry ? DipTune.hurry(p, card) : p); }
       catch (e) { assets = { ov: null, coverUrl: '', spotifyUrl: '', bandcampUrl: '', ytUrl: '', previewUrl: '', previewUnavailable: false }; }
-      const [mineN, gameId] = await Promise.all([mineP, gameP]);
+      // 再抽一張抽到遠處的卡，試聽網址可能還在路上：最多等 3 秒
+      const [mineN, gameId] = await Promise.all([mineP, gameP, DipTune.rowReady?.(card, 3000)]);
       if (seq !== _tuneSeq) { warp.cancel(); return; }   // 這段期間又抽了一張，舊的不要畫
       const ratings = (card.classic && !card.tier) ? {
         classic: assets.ov?.classic || card.classic,
@@ -5387,7 +5391,7 @@ ${seenList}
         _coverUrl: assets.coverUrl, _spotifyUrl: assets.spotifyUrl,
         _bandcampUrl: assets.bandcampUrl, _ytUrl: assets.ytUrl,
         _previewUrl: assets.previewUrl, _previewUnavailable: assets.previewUnavailable,
-        _matchNote: note, _mode: 'tune', _streaming: true, _continuePreview: !!continuing, _gameId: SHOP_MODE ? null : gameId,
+        _matchNote: note, _mode: 'tune', _streaming: true, _continuePreview: true, _gameId: SHOP_MODE ? null : gameId,
         _hall: card.tier === 'hall', _pearl: card.tier === 'pearl', _heresy: card.tier === 'heresy',
       });
       if (seq !== _tuneSeq) { warp.cancel(); return; }
@@ -5411,8 +5415,8 @@ ${seenList}
     },
   });
   let _tuneSeq = 0, _tuneWarp = null;
-  // 同一張還在播：交回星圖接著播完，不停不重播（2026-11-06 店主）
-  function backToTune() { if (DipTune.keepsPlaying?.()) gpPreviewStarted = false; else gpStopPreview(); tuneShowApp(true); DipTune.start(); }
+  // 還在揭曉就按回去：晚到的專輯頁作廢，不要蓋上來。同一張還在播：交回星圖接著播完，不停不重播（2026-11-06 店主）
+  function backToTune() { _tuneSeq++; _tuneWarp?.cancel(); _tuneWarp = null; if (DipTune.keepsPlaying?.()) gpPreviewStarted = false; else gpStopPreview(); tuneShowApp(true); DipTune.start(); }
   document.getElementById('tuneModal').addEventListener('click', (e) => {
     if (e.target.closest('[data-tune-again]')) { gpStopPreview(); DipTune.pickAgain(); }
     else if (e.target.closest('[data-tune-back]')) { if (!stepOut()) backToTune(); }

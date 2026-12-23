@@ -1,6 +1,6 @@
-// 頻率光譜試用版（/tune-lab/）的小表：每張唱片的封面縮圖、試聽網址、介紹第一句、試聽的是哪一首，依星圖上的位置切成 512 小檔，
+// 頻率光譜（dip-tune-fly.js）的小表：每張唱片的封面縮圖、試聽網址、介紹第一句、試聽的是哪一首，依星圖上的位置切成 512 小檔，
 // 飛到哪裡才載哪一檔（一檔約 6 KB）——執行時不查 Firestore／Worker／iTunes，一靠近就有封面、有聲音。
-// 部署時由 build-tune-lab-page.mjs 呼叫，產物不進版控。來源都在 repo 裡：
+// 部署時由 build-tune-page.mjs 呼叫，產物不進版控。來源都在 repo 裡：
 //   batch-progress/tune-lab/fly-record.json   { 雜湊: [封面短碼, 第一句] }（batch-progress/tune-lab/fly-record.mjs 產生；新上架的卡沒有也沒關係，頁面會自己去查）
 //   data/apple-audio-runtime-v1.json          固定試聽
 //   data/apple-audio-map-v1.json              試聽的歌名（previewTrackName）；沒記到的、要改寫的用 batch-progress/tune-lab/fly-songs.json 補（fly-songs.mjs 產生）
@@ -34,4 +34,4 @@ export function buildTable(root, outDir) {
   const ver = sum.digest('hex').slice(0, 8), idx = JSON.stringify({ ver, cut, np: Buffer.from(new Uint32Array(np).buffer).toString('base64') });
   fs.writeFileSync(path.join(outDir, 'i.json'), idx); return { ver: crypto.createHash('sha1').update(idx).digest('hex').slice(0, 8), cut, n, nv, nc, ns, files: files.size, big };
 }
-if (process.argv[1] && import.meta.url === new URL('file://' + path.resolve(process.argv[1])).href) { const [root = '.', out = 'tune-lab/t'] = process.argv.slice(2); const r = buildTable(root, out); console.log(`${r.files} 檔，${r.n} 張（有試聽 ${r.nv}、有歌名 ${r.ns}、有封面 ${r.nc}），最大一檔 ${(r.big / 1024).toFixed(1)} KB`, JSON.stringify(r.cut)); }
+if (process.argv[1] && import.meta.url === new URL('file://' + path.resolve(process.argv[1])).href) { const [root = '.', out = 'tune/t'] = process.argv.slice(2); const r = buildTable(root, out); console.log(`${r.files} 檔，${r.n} 張（有試聽 ${r.nv}、有歌名 ${r.ns}、有封面 ${r.nc}），最大一檔 ${(r.big / 1024).toFixed(1)} KB`, JSON.stringify(r.cut)); }

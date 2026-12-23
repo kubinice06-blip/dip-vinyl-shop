@@ -67,10 +67,9 @@ tar -c \
 # 試聽索引切成 64 小片：播放器一次只查一張，不必先下載整份（整份也留著，抓不到小片時退回它）
 node scripts/build-audio-shards.mjs "$OUT"
 
-# 頻率光譜獨立網址 /tune/：拿組好的首頁複製一份（加 <base>、換標題與分享預覽），蓋掉 repo 裡的轉址頁
+# 頻率光譜獨立網址 /tune/：拿組好的首頁複製一份（加 <base>、換標題與分享預覽），蓋掉 repo 裡的轉址頁；
+# 順便把星圖的小表（封面縮圖、試聽網址、介紹第一句）切到 tune/t/（做不出來只印一行，星圖會自己去查，慢一點）
 node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
-# 試用版 /tune-lab/：同一招，只換引擎（dip-tune-lab.js）。它做不出來不能擋正式站部署，印出來就好
-node scripts/build-tune-lab-page.mjs "$OUT/index.html" "$OUT/tune-lab/index.html" || echo "⚠ 頻率光譜試用頁沒做出來（正式站照常部署）"
 
 # 首頁與店內挖寶頁 /records/ 的標題、分享預覽（要排在上面兩頁之後，理由寫在那支裡）
 node scripts/build-home-meta.mjs "$OUT"
@@ -96,7 +95,7 @@ fi
 MUST="index.html records/index.html tune/index.html site.css fonts/space-mono.css fonts/space-mono-400.woff2 dip-nav.css dip-nav.js dip-cover.js dip-shop.js sitemap.xml robots.txt og-home.png og-records.png og-pvp.png og-map.png
 data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
  manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
-seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js
+seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-tune.js tune-lab/index.html
 data/apple-audio-runtime-v1.json data/apple-audio-runtime/0.json data/artist-intros/manifest.json"
 for f in $MUST; do
   if [ ! -f "$OUT/$f" ]; then

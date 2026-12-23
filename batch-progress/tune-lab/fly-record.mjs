@@ -1,5 +1,5 @@
-// 頻率光譜試用版「在星圖裡飛」的資料紀錄檔 fly-record.json ＝ { 雜湊: [封面短碼, 介紹裡挑的一句] }
-// 部署時 scripts/build-tune-lab-table.mjs 拿它切小檔；新上架的卡不在裡面也不會壞（頁面會自己去查封面、那句留白），攢一批再重跑就好。
+// 頻率光譜「在星圖裡飛」的資料紀錄檔 fly-record.json ＝ { 雜湊: [封面短碼, 介紹裡挑的一句] }
+// 部署時 scripts/build-tune-table.mjs 拿它切小檔；新上架的卡不在裡面也不會壞（頁面會自己去查封面、那句留白），攢一批再重跑就好。
 //
 // 用法（repo 根目錄；工作檔放 $FLY_WORK，預設 /tmp/fly-record；每一步都能中斷續跑）：
 //   NODE_USE_ENV_PROXY=1 node batch-progress/tune-lab/fly-record.mjs covers     站上現用封面（Firestore card_catalog）

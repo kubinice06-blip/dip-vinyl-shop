@@ -1,5 +1,21 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-23｜dip-vinyl-shop｜頻率光譜換成「在星圖裡飛」：試用版正式上線到 /tune/，原本的備份好
+
+店主看過試用版第七批：「好 上線」；問清楚是「試用版換成正式版」。
+
+- **換了什麼**：主站（首頁點進去、`/tune/`、`/#tune`、店內模式）改載 **`dip-tune-fly.js`**（原 `dip-tune-lab.js` 改名，玩法照試用版第七批，一行邏輯都沒改）。**之後改頻率光譜改這支**，改完把 `index.html` 裡它的 `?v=` 加一。
+- **原本的那版**（面板第二版，v77）：完整備份在分支 **`backup/tune-panel-v2`**；檔案 `dip-tune.js` 也留在原處不動——遊戲「你家」的控制台（`game-lab/ui.js`）還在載它，不要改、不要刪（`TUNE_V` 不用再跟主站的號碼）。
+  **要換回去**：把 `index.html` 的 `<script src="dip-tune-fly.js?v=…">` 改回 `<script src="dip-tune.js?v=78">` 就好（演練過：開場、出聲、就這張、再抽、回星圖都正常）。
+- **正式版那五個毛病一起解決**：篩選滾筒轉向後字跑掉、翻開動畫中按 ↩ 跳到「找一張來聽」、喇叭關著撥 RADIO 沒反應、專輯頁封面抓十幾 MB 原始檔、資料庫沒回應時一直等。
+- **原本在產生器裡臨時改寫的，搬進 `index.html`**：先問星圖要試聽網址（`previewOf`）、翻開不預抓、最多等資料庫 6 秒（`hurry`）、等小表 3 秒＋封面改抓 1200 點版（`rowReady`、`fitCover`）、揭曉到一半按回去就作廢、`_continuePreview` 一律 true、`<audio>` 正在播就不重新武裝（只在頻率光譜）、一進來就在頻率光譜的不預載 60 張抽卡封面。
+- **`scripts/build-tune-page.mjs`**：只有直接開 `/tune/` 的才把橫幅、店名大圖、客服、試聽總表延到第一首出聲後（`__tuneWait`／`__tuneOpen`）；對不上、改壞都只印一行，不擋部署；換回舊引擎時自動不延後（舊引擎不會放行，會 45 秒沒聲音）。小表也在這裡切到 `dist/tune/t/`（`scripts/build-tune-table.mjs`，原 `build-tune-lab-table.mjs`）。
+- **`/tune-lab/`** 變成轉址頁，轉到 `/tune/`（`?q=` 照帶）；`build-tune-lab-page.mjs` 刪掉。`sw.js` 不存五百個小表。「只看我的唱片櫃」的開關沿用正式版的記憶鍵 `dipTuneMine`。
+- **小表要記得更新**：試聽與座標部署時直接讀正式資料；封面縮圖、那句介紹、歌名是紀錄檔（`batch-progress/tune-lab/fly-record.json`、`fly-songs.json`），上架或改封面、改介紹後要重跑，步驟寫進 `ALBUM_ONBOARDING.md` §10.5。
+- **彩蛋**：洋流號與投票拉霸 11/27 已自動下架，新版沒有搬（程式在備份裡）。
+- **驗證**：新頁面與試用版那頁、新引擎與舊檔逐行比對，只差名稱、標題、路徑。回歸 25 項、假 iPhone 環境 14 支、11 種轉法、WebKit 7 支、資料庫不回、亂按機器人 4 個種子 25 串 0 問題。新測的路：從首頁點進去（手機、桌機）、店內模式、`/#tune`、`/tune-lab/?q=`、離線；開過頻率光譜後「直接來一張」連抽三次試聽音量正常；遊戲「你家」控制台 e2e 11/11；換回舊引擎的演練。（本機測專輯頁的介紹會顯示「暫無介紹」，是 Worker 不收 127.0.0.1，舊站也一樣。）
+- 主要檔案：`dip-tune-fly.js`、`index.html`、`scripts/build-tune-page.mjs`、`scripts/build-tune-table.mjs`、`scripts/pages-build.sh`、`sw.js`、`tune-lab/index.html`。
+
 ### 2026-12-22｜dip-vinyl-shop｜試用版「在星圖裡飛」第七批：轉的時候飛出星雲、轉到再飛進去，調頻聲接回來（只動 /tune-lab/）
 
 店主看過第六批：「現在這樣很有趣啦 但我原本星雲的意象就沒了 而且轉頻率的時候 因為太近了感覺轉到的不多 所以如果是轉的時候飛出星雲 轉到的時候再飛進去 這樣如何？試做看看效果 然後原本轉台的調頻聲也不見了」。

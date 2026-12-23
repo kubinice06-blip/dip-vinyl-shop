@@ -474,6 +474,13 @@ node scripts/verify-album-onboarding.mjs <manifest.json> --published
 - 提交前再 fetch；只暫存本次檔案，直接 push `main`。
 - 回報「候選／排除／一般卡／頂點候選／ready／unavailable／disabled」數量，不用模糊的「大約完成」。
 
+### 10.5 頻率光譜的小表（2026-12-23 起）
+
+頻率光譜（`dip-tune-fly.js`）的封面縮圖、那句介紹、歌名來自 `batch-progress/tune-lab/fly-record.json`／`fly-songs.json`，
+部署時切成小檔；**試聽網址與三軸座標不用管**，部署時直接讀正式資料。新卡不在紀錄檔裡不會壞（星圖會自己去查封面、那句留白），
+但**改過封面或介紹的卡**，星圖上的縮圖與那句會停在舊的。上架或改完一批後照 `batch-progress/tune-lab/fly-record.mjs` 開頭的步驟重跑
+（只讀 Firestore／KV，不寫），小批可以攢著一起跑。
+
 ### 11. 藝人介紹（2026-10-13 店主指示：新增專輯要同時新增藝人介紹）
 
 1. 列出本批卡的藝人鍵（卡池藝人欄 NFC → trim → 小寫），扣掉 `data/artist-intros/*.json` 已有的、
