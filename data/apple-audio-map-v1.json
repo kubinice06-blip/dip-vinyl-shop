@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T06:10:27.069Z",
+ "generatedAt": "2026-12-23T06:22:08.148Z",
  "entries": {
   "2pac\u00002pacalypsenow": {
    "artist": "2Pac",
@@ -60294,19 +60294,19 @@
    "pool": "seed",
    "status": "matched",
    "storefront": "TW",
-   "collectionId": "1442853033",
+   "collectionId": "1443788863",
    "artistName": "Toots & The Maytals",
    "collectionName": "Funky Kingston",
-   "score": 95,
-   "previewTrackCount": 10,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/b0/b2/a4b0b24c-d53e-74b9-0a85-2b7476ec55e8/mzaf_8117442983633203531.plus.aac.p.m4a",
-   "matchedAt": "2026-12-23T02:11:44.277Z",
+   "score": 90,
+   "previewTrackCount": 8,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/96/dc/9996dc25-2eba-6b5b-3633-fd06b61722cc/mzaf_1199569741728897495.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:21:56.574Z",
    "source": "media-gaps-20261223",
-   "note": "deezer-strict",
-   "collectionViewUrl": "https://music.apple.com/tw/album/funky-kingston/1442853033?uo=4",
-   "previewTrackId": "1442853402",
+   "note": "audit-fix",
+   "collectionViewUrl": "https://music.apple.com/tw/album/funky-kingston/1443788863?uo=4",
+   "previewTrackId": "1443789331",
    "previewTrackName": "Funky Kingston",
-   "previewPick": "deezer-rank:468127"
+   "previewPick": "audit-fix"
   },
   "louisarmstrong\u0000louisandtheangels": {
    "artist": "Louis Armstrong",
@@ -77639,19 +77639,19 @@
    "pool": "seed",
    "status": "matched",
    "storefront": "TW",
-   "collectionId": "192675467",
+   "collectionId": "394930066",
    "artistName": "Miles Davis",
-   "collectionName": "The Complete Jack Johnson Sessions",
+   "collectionName": "A Tribute To Jack Johnson",
    "score": 90,
-   "previewTrackCount": 42,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e6/62/b9/e662b91c-02f0-a134-0efa-4a6548dc20fa/mzaf_4668867917761377917.plus.aac.p.m4a",
-   "matchedAt": "2026-12-23T05:39:44.164Z",
+   "previewTrackCount": 2,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/3e/53/ae3e5384-8345-afda-d5ad-f781efee814a/mzaf_16264024248040136623.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:21:47.433Z",
    "source": "media-gaps-20261223",
-   "note": "track-audit",
-   "collectionViewUrl": "https://music.apple.com/tw/album/the-complete-jack-johnson-sessions/192675467?uo=4",
-   "previewTrackId": "192679082",
+   "note": "audit-fix",
+   "collectionViewUrl": "https://music.apple.com/tw/album/a-tribute-to-jack-johnson/394930066?uo=4",
+   "previewTrackId": "394930112",
    "previewTrackName": "Right Off (feat. Steve Grossman, John McLaughlin, Herbie Hancock, Michael Henderson & Billy Cobham)",
-   "previewPick": "track-audit"
+   "previewPick": "audit-fix"
   },
   "dirtyprojectors\u0000bitteorca": {
    "artist": "Dirty Projectors",
@@ -307278,7 +307278,7 @@
    "artist": "Zino Francescatti",
    "album": "Franck / Debussy: Violin Sonatas",
    "pool": "seed",
-   "status": "review",
+   "status": "matched",
    "storefront": "TW",
    "collectionId": "1452590473",
    "artistName": "齊諾 · 富蘭奇斯卡第 & 羅伯特・卡薩德修斯",
@@ -307290,8 +307290,7 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/franck-debussy-violin-sonatas/1452590473",
    "previewTrackId": "1452590607",
    "previewTrackName": "Violin Sonata in A Major, FWV 8: IV. Allegretto poco mosso",
-   "previewPick": "deezer-rank:22192",
-   "hold": "media-gaps-20261223"
+   "previewPick": "deezer-rank:22192"
   },
   "nativeson\u0000shining": {
    "artist": "Native Son",
@@ -312214,7 +312213,7 @@
    "artist": "Bridget St John",
    "album": "Jumblequeen",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1579883389",
    "artistName": "Bridget St. John",
@@ -312226,7 +312225,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/jumblequeen/1579883389",
    "previewTrackId": "1579883618",
    "previewTrackName": "Castaway",
-   "previewPick": "deezer-rank:27925"
+   "previewPick": "deezer-rank:27925",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 11 軌有 4 軌不在原盤、同名曲等 3 首缺（c117 已撤））"
   },
   "安全地帯\u0000安全地帯iv": {
    "artist": "安全地帯",
@@ -313552,7 +313552,7 @@
    "artist": "Atahualpa Yupanqui",
    "album": "Basta ya",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1340696107",
    "artistName": "阿塔瓦爾帕 · 尤潘基",
@@ -313564,7 +313564,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/basta-ya/1340696107",
    "previewTrackId": "1340697202",
    "previewTrackName": "Basta Ya",
-   "previewPick": "deezer-rank:207041"
+   "previewPick": "deezer-rank:207041",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 是 Le Chant du Monde 2006 的 19 軌、以多首代表作開場，無法確認是 1971 原專輯）"
   },
   "skinnypuppy\u0000thegreaterwrongoftheright": {
    "artist": "Skinny Puppy",
@@ -315374,7 +315375,7 @@
    "artist": "John Lewis & Hank Jones",
    "album": "Piano Play House",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "US",
    "collectionId": "1513067083",
    "artistName": "John Lewis & Hank Jones",
@@ -315386,7 +315387,8 @@
    "collectionViewUrl": "https://music.apple.com/us/album/piano-playhouse/1513067083",
    "previewTrackId": "1513067093",
    "previewTrackName": "Willow Weep for Me",
-   "previewPick": "deezer-rank:41906"
+   "previewPick": "deezer-rank:41906",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 同名 11 軌合輯，原盤 6 首只 2 首同名，試聽曲屬另一張（c194 已判誤命中））"
   },
   "johnbarbirolli\u0000elgarsymphonyno1": {
    "artist": "John Barbirolli",
@@ -317385,7 +317387,7 @@
    "artist": "Jah Stitch",
    "album": "No Dread Can't Dead",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1800033922",
    "artistName": "Jah Stitch",
@@ -317397,7 +317399,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/no-dread-cant-dead/1800033922",
    "previewTrackId": "1800034043",
    "previewTrackName": "No Dread Can't Dead",
-   "previewPick": "deezer-rank:100000"
+   "previewPick": "deezer-rank:100000",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 16 軌（℗2021 Gorgon）曲序與內容近 Bunny Lee 時期合輯，無法確認是 1976 原專輯）"
   },
   "discoinferno\u0000opendoorsclosedwindows": {
    "artist": "Disco Inferno",
@@ -317434,20 +317437,20 @@
    "album": "Crystal Days",
    "pool": "seed",
    "status": "matched",
-   "storefront": "TW",
-   "collectionId": "6812367660",
+   "storefront": "JP",
+   "collectionId": "379571701",
    "artistName": "Asylum",
    "collectionName": "Crystal Days",
-   "previewTrackCount": 48,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/ce/f5/66cef5ac-b378-19ac-69e7-6fa22885d780/mzaf_3054003705764873602.plus.aac.p.m4a",
+   "previewTrackCount": 13,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview62/v4/5f/c5/a1/5fc5a16a-d072-37c2-58e5-1e0bf8e77af2/mzaf_4411914568004640997.plus.aac.p.m4a",
    "score": 90,
-   "matchedAt": "2026-12-23T05:40:51.186Z",
-   "collectionViewUrl": "https://music.apple.com/tw/album/crystal-days/6812367660?uo=4",
-   "previewTrackId": "6812367795",
+   "matchedAt": "2026-12-23T06:21:50.486Z",
+   "collectionViewUrl": "https://music.apple.com/jp/album/crystal-days/379571701?uo=4",
+   "previewTrackId": "379571726",
    "previewTrackName": "Crystal Days",
-   "previewPick": "track-audit",
+   "previewPick": "audit-fix",
    "source": "media-gaps-20261223",
-   "note": "track-audit"
+   "note": "audit-fix"
   },
   "rhomairama\u0000begadang": {
    "artist": "Rhoma Irama",
@@ -318697,7 +318700,7 @@
    "artist": "Abbey Lincoln",
    "album": "Abbey Sings Billie",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "326114868",
    "artistName": "Abbey Lincoln",
@@ -318709,7 +318712,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/abbey-sings-billie/326114868",
    "previewTrackId": "326114882",
    "previewTrackName": "Crazy He Calls Me",
-   "previewPick": "deezer-rank:119580"
+   "previewPick": "deezer-rank:119580",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（第 129 條＋三層口徑一致（二合一／多張套裝「試聽不採」）：Apple 只有 2001 把 Vol.1／Vol.2 合併的雙碟 17 軌版）"
   },
   "соелэрдэнэ\u0000soyolerdene": {
    "artist": "Соёл Эрдэнэ",
@@ -322946,7 +322950,7 @@
    "artist": "Trouble Funk",
    "album": "Drop the Bomb",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1641991192",
    "artistName": "Trouble Funk",
@@ -322958,13 +322962,14 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/drop-the-bomb/1641991192",
    "previewTrackId": "1641991193",
    "previewTrackName": "Drop the Bomb",
-   "previewPick": "apple-star"
+   "previewPick": "apple-star",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 是 TufAmerica 2008 同名合輯（含 1986 Hollyrock 等），不是 1982 Sugar Hill 原版）"
   },
   "dinulipatti\u0000griegschumannpianoconcertos": {
    "artist": "Dinu Lipatti",
    "album": "Grieg / Schumann: Piano Concertos",
    "pool": "seed",
-   "status": "review",
+   "status": "matched",
    "storefront": "TW",
    "collectionId": "621467620",
    "artistName": "愛樂管弦樂團, 赫伯特・馮・卡拉揚 & 迪努 · 李帕第",
@@ -322976,8 +322981,7 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/grieg-schumann-piano-concertos/621467620",
    "previewTrackId": "621467738",
    "previewTrackName": "Piano Concerto in A Minor, Op. 54: I. Allegro affettuoso",
-   "previewPick": "apple-star",
-   "hold": "media-gaps-20261223"
+   "previewPick": "apple-star"
   },
   "thepoohsticks\u0000orgasm": {
    "artist": "The Pooh Sticks",
@@ -324422,7 +324426,7 @@
    "artist": "Franco & le TPOK Jazz",
    "album": "Mario",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "821818019",
    "artistName": "Franco",
@@ -324432,7 +324436,7 @@
    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/26/f5/a926f590-d4ab-a092-cc47-fa73a75b02bf/mzaf_14381675048109543655.plus.aac.p.m4a",
    "matchedAt": "2026-12-23T03:12:43.188Z",
    "source": "media-gaps-20261223",
-   "note": "deezer-strict",
+   "note": "deezer-strict；media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 是 Sonodisc 合輯（5 軌只 1 首出自 1985 原盤）；另一筆 1987 Sonodisc 7 軌也是合輯；修正 06:10 的主線保留）",
    "collectionViewUrl": "https://music.apple.com/tw/album/mario-feat-le-tout-puissant-o-k-jazz/821818019?uo=4",
    "previewTrackId": "821818140",
    "previewTrackName": "Mario (feat. Le tout puissant O.K. Jazz)",
@@ -330489,7 +330493,7 @@
    "artist": "Chrisye",
    "album": "Badai Pasti Berlalu",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1753912930",
    "artistName": "Chrisye",
@@ -330501,7 +330505,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/badai-pasti-berlalu/1753912930",
    "previewTrackId": "1753912933",
    "previewTrackName": "Cintaku",
-   "previewPick": "apple-star-multi"
+   "previewPick": "apple-star-multi",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 是 1999 Erwin Gutawa 編曲重錄版，不是 1977 原聲）"
   },
   "franksinatra\u0000songsforswinginlovers": {
    "artist": "Frank Sinatra",
@@ -330590,16 +330595,16 @@
    "album": "Bootsy? Player of the Year",
    "pool": "seed",
    "status": "matched",
-   "storefront": "TW",
-   "collectionId": "1067445623",
-   "artistName": "布德西柯林斯",
-   "collectionName": "Original Album Series",
-   "previewTrackCount": 36,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/1b/36/d4/1b36d4c2-1de1-6764-d2a5-620659a28d6f/mzaf_3883701450812073558.plus.aac.p.m4a",
+   "storefront": "US",
+   "collectionId": "287826273",
+   "artistName": "Bootsy Collins",
+   "collectionName": "Bootsy? Player of the Year",
+   "previewTrackCount": 7,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/fd/04/6afd0490-2a91-9def-c34b-0f285efdf3b0/mzaf_1477353729003253688.plus.aac.p.m4a",
    "score": 90,
-   "matchedAt": "2026-12-23T06:00:21.089Z",
-   "collectionViewUrl": "https://music.apple.com/tw/album/original-album-series/1067445623?uo=4",
-   "previewTrackId": "1067446163",
+   "matchedAt": "2026-12-23T06:21:44.386Z",
+   "collectionViewUrl": "https://music.apple.com/us/album/bootsy-player-of-the-year/287826273?uo=4",
+   "previewTrackId": "287826283",
    "previewTrackName": "Bootzilla",
    "previewPick": "audit-fix",
    "source": "media-gaps-20261223",
@@ -332138,7 +332143,7 @@
    "artist": "Keenan Nasution",
    "album": "Di Batas Angan Angan",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "6787837400",
    "artistName": "Keenan Nasution",
@@ -332150,7 +332155,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/dibatas-angan-angan/6787837400",
    "previewTrackId": "6787837535",
    "previewTrackName": "Nuansa Bening (First Recording)",
-   "previewPick": "apple-star"
+   "previewPick": "apple-star",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 是 2026 改編版（新錄音、修飾版、新歌為主），不是 1978 原專輯）"
   },
   "stchristopher\u0000bacharach": {
    "artist": "St. Christopher",
@@ -335940,7 +335946,7 @@
    "artist": "Mystic Eyes",
    "album": "Mysterious",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "302866738",
    "artistName": "Mystic Eyes",
@@ -335952,7 +335958,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/mysterious/302866738",
    "previewTrackId": "302866752",
    "previewTrackName": "Judgement Time",
-   "previewPick": "deezer-rank:160927"
+   "previewPick": "deezer-rank:160927",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 14 軌掛名多 Hell & Fire、前 4 軌不在 1979 Burning Sounds 原盤（c85 已判不是這張））"
   },
   "lauramarling\u0000onceiwasaneagle": {
    "artist": "Laura Marling",
@@ -337762,13 +337769,15 @@
    "artistName": "Murple",
    "collectionName": "Io Sono Murple",
    "previewTrackCount": 6,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/f3/69/39/mzi.abakpauo.aac.p.m4a",
-   "score": 95,
-   "matchedAt": "2026-10-24T09:34:50.291Z",
-   "collectionViewUrl": "https://music.apple.com/tw/album/io-sono-murple/546443378",
-   "previewTrackId": "546443382",
-   "previewTrackName": "Il Vecchio Castello",
-   "previewPick": "deezer-rank:32433"
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/38/89/75/mzi.usqbobod.aac.p.m4a",
+   "score": 90,
+   "matchedAt": "2026-12-23T06:21:53.525Z",
+   "collectionViewUrl": "https://music.apple.com/tw/album/io-sono-murple/546443378?uo=4",
+   "previewTrackId": "546443380",
+   "previewTrackName": "Io sono Murple, Pt. 1",
+   "previewPick": "audit-fix",
+   "source": "media-gaps-20261223",
+   "note": "audit-fix"
   },
   "thecontemporaryjazzquintet\u0000multidirection": {
    "artist": "The Contemporary Jazz Quintet",
@@ -341038,7 +341047,7 @@
    "artist": "The Modern Jazz Quartet",
    "album": "Django",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "275469367",
    "artistName": "The Modern Jazz Quartet",
@@ -341050,7 +341059,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/django/275469367",
    "previewTrackId": "275469377",
    "previewTrackName": "Django",
-   "previewPick": "apple-star"
+   "previewPick": "apple-star",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 是 Wnts 2008 廉價合輯（混入 Concorde、Fontessa 等））"
   },
   "denseikwan\u0000pocketplanetaria": {
    "artist": "Den Sei Kwan",
@@ -341471,7 +341481,7 @@
    "artist": "Patricia Kopatchinskaja",
    "album": "Bartók / Eötvös / Ligeti",
    "pool": "seed",
-   "status": "review",
+   "status": "matched",
    "storefront": "TW",
    "collectionId": "692858465",
    "artistName": "派翠西雅 · 柯帕琴絲卡雅, 彼得 · 艾厄特沃斯 & 法蘭克福廣播交響樂團",
@@ -341483,8 +341493,7 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/bartok-e%C3%B6tv%C3%B6s-ligeti/692858465",
    "previewTrackId": "692858683",
    "previewTrackName": "Violin Concerto: V. Appassionato. Agitato molto",
-   "previewPick": "deezer-rank:45065",
-   "hold": "media-gaps-20261223"
+   "previewPick": "deezer-rank:45065"
   },
   "backxwash\u0000godhasnothingtodowiththisleavehimoutofit": {
    "artist": "Backxwash",
@@ -343194,17 +343203,19 @@
    "pool": "seed",
    "status": "matched",
    "storefront": "TW",
-   "collectionId": "534821238",
+   "collectionId": "1444222412",
    "artistName": "Gene Ammons & Sonny Stitt",
-   "collectionName": "Boss Tenors",
-   "previewTrackCount": 15,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/4a/e1/38/4ae138a5-70fc-61e2-4301-c18bc0c12d44/mzaf_4736137301216513081.plus.aac.p.m4a",
-   "score": 95,
-   "matchedAt": "2026-10-24T10:14:29.169Z",
-   "collectionViewUrl": "https://music.apple.com/tw/album/boss-tenors/534821238",
-   "previewTrackId": "534822024",
+   "collectionName": "Boss Tenors: Straight Ahead From Chicago August 1961",
+   "previewTrackCount": 5,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/3f/6f/413f6f49-8e90-560f-957f-bd20af930a0d/mzaf_10547251635117390762.plus.aac.p.m4a",
+   "score": 90,
+   "matchedAt": "2026-12-23T06:21:59.615Z",
+   "collectionViewUrl": "https://music.apple.com/tw/album/boss-tenors-straight-ahead-from-chicago-august-1961/1444222412?uo=4",
+   "previewTrackId": "1444222542",
    "previewTrackName": "There Is No Greater Love",
-   "previewPick": "apple-star"
+   "previewPick": "audit-fix",
+   "source": "media-gaps-20261223",
+   "note": "audit-fix"
   },
   "濁水溪公社\u0000亞洲衝擊": {
    "artist": "濁水溪公社",
@@ -345160,7 +345171,7 @@
    "artist": "The Red Clay Ramblers",
    "album": "Merchants Lunch",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "2564459",
    "artistName": "The Red Clay Ramblers",
@@ -345172,7 +345183,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/merchants-lunch/2564459",
    "previewTrackId": "2564455",
    "previewTrackName": "Henhouse Blues",
-   "previewPick": "apple-star"
+   "previewPick": "apple-star",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（第 129 條＋三層口徑一致（二合一／多張套裝「試聽不採」）：Apple 只有 Twisted Laurel／Merchants Lunch 二合一 25 軌）"
   },
   "thedavebrubeckquartet\u0000aurexjazzfestival82": {
    "artist": "The Dave Brubeck Quartet",
@@ -354758,7 +354770,7 @@
    "artist": "Terje Rypdal & Miroslav Vitous & Jack DeJohnette",
    "album": "Terje Rypdal / Miroslav Vitous / Jack DeJohnette",
    "pool": "seed",
-   "status": "review",
+   "status": "matched",
    "storefront": "TW",
    "collectionId": "1444099243",
    "artistName": "Terje Rypdal, Miroslav Vitous & Jack Dejohnette",
@@ -354770,8 +354782,7 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/terje-rypdal-miroslav-vitous-jack-dejohnette/1444099243",
    "previewTrackId": "1444099515",
    "previewTrackName": "Den Forste Sne",
-   "previewPick": "deezer-rank:87593",
-   "hold": "media-gaps-20261223"
+   "previewPick": "deezer-rank:87593"
   },
   "chuckbrownthesoulsearchers\u0000anyotherwaytogo": {
    "artist": "Chuck Brown & the Soul Searchers",
@@ -357568,7 +357579,7 @@
    "artist": "Nocturnal Emissions",
    "album": "Fruiting Body",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1891812677",
    "artistName": "Nocturnal Emissions",
@@ -357580,7 +357591,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/fruiting-body/1891812677",
    "previewTrackId": "1891813020",
    "previewTrackName": "LD-50",
-   "previewPick": "deezer-rank:99190"
+   "previewPick": "deezer-rank:99190",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（第 129 條＋三層口徑一致（二合一／多張套裝「試聽不採」）：2025 Klanggalerie 雙 CD 含另一捲 1981 卡帶（c53 已依此剔除）；原盤 13 軌）"
   },
   "bulldogbreed\u0000madeinengland": {
    "artist": "Bulldog Breed",
@@ -358411,7 +358423,7 @@
    "artist": "León Gieco",
    "album": "De Ushuaia a La Quiaca",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1564311475",
    "artistName": "León Gieco",
@@ -358425,7 +358437,7 @@
    "previewTrackName": "Esos Ojos Negros",
    "previewPick": "track-audit",
    "source": "media-gaps-20261223",
-   "note": "track-audit"
+   "note": "track-audit；media-gaps-20261223 身分稽核：配錯盤，撤下（第 129 條＋三層口徑一致（二合一／多張套裝「試聽不採」）：Apple 只有三卷加未發表碟的 59 軌全集（AR／US 都沒有單張））"
   },
   "vexd\u0000cloudseed": {
    "artist": "Vex'd",
@@ -358923,7 +358935,7 @@
    "artist": "John Zorn",
    "album": "Cobra",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1189733890",
    "artistName": "John Zorn",
@@ -358935,7 +358947,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/cobra/1189733890",
    "previewTrackId": "1189734011",
    "previewTrackName": "Pendet",
-   "previewPick": "deezer-rank:32126"
+   "previewPick": "deezer-rank:32126",
+   "note": "media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 是 Tzadik 2002 另一場演出（9 段），與 hat ART 1987 原版 14 段對不上）"
   },
   "roncarter\u0000dearmiles": {
    "artist": "Ron Carter",
@@ -360513,7 +360526,7 @@
    "artist": "Selda Bağcan",
    "album": "Yuh Yuh",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1676041977",
    "artistName": "Selda Bağcan",
@@ -360527,7 +360540,7 @@
    "previewTrackName": "Yuh Yuh",
    "previewPick": "track-audit",
    "source": "media-gaps-20261223",
-   "note": "track-audit"
+   "note": "track-audit；media-gaps-20261223 身分稽核：配錯盤，撤下（Apple 是 2023 Akbaş 同名數位版，曲目與 Türküola 699 原版不符（原版 Maden Dağı、Kara Oğlan 不在））"
   },
   "hamzaeldin\u0000aloudinstrumentalvocalmusicofnubia": {
    "artist": "Hamza El Din",

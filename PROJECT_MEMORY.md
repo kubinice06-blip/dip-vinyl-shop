@@ -1,5 +1,22 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：試聽曲稽核結果、全面身分稽核、斜線卡鍵錯位、第九波）
+
+- **試聽曲稽核**：本分支放行的 1,881 張出題 354 張（judge＋反方）→ 換曲 26 張（Siouxsie→〈Jigsaw Feeling〉、ABBA→〈Chiquitita〉、Blondie→〈The Tide Is High〉等加收曲／錄音室外版本）；
+  主線逐張查 8 張爭議：Dexter Gordon《Cry Me a River》原是同名 1945–55 公版合輯 → 換 1962 Montmartre 正確專輯、Louis Armstrong Hot Five Vol. 1 原配到 Vol. 3 → 換 Vol. 1、
+  另 3 張改原盤曲、2 張保留、Earl Hooker《Sweet Black Angel》（℗2017 同名早期單曲合輯、Apple 無原盤）撤下。
+- **全面身分稽核**（Earl Hooker 證明「辨識也選到同一張」不等於對）：沒人審過身分就上線的試聽 1,031 張全部出題。已收 590：盤名完全相同捷徑放行 110 張錯 8（7%）、
+  自動條目 480 張錯 9（1.9%）→ 撤 9（同名廉價合輯、重錄版、別張）、改原盤曲 3（Bootsy〈Bootzilla〉、T. Rex〈Jewel〉、Auto-Mod〈Requiem〉）、主線保留 5（試聽曲本身就是原版錄音）。其餘 441＋56 審核中。
+- **斜線卡鍵錯位**：前台／狀態檔／album_overrides 用 cardIdOf（斜線換連字號），inventory 用原樣 → 320 張含斜線的卡讀不到自己的狀態行與固定試聽。
+  修正後 AC/DC《Dirty Deeds Done Dirt Cheap》、Tony Bennett & Bill Evans 等 4 張接上，7 張送覆核（`inv-slash-fix.mjs`，inventory.mjs 已改）。
+- **流程漏洞**：主線修正被收回迴圈當成古典自動條目收回、再被舊條目覆核放回加收曲（John Zorn）→ 收回迴圈不收 audit-fix／track-audit。
+- **新路徑**：`identify-artist.mjs`（Apple 藝人完整目錄比對盤名，含括號副標放寬）跑 2,327 張沒試聽＋309 張新播放器下仍靜音的 YT 固定卡；找到的一律送審。
+- **Spotify（KV）**：第九波寫 17 張（另 14 張正式站已補同一張），90 秒後讀回 17/17，累計 4,398。
+- 「沒試聽」2,902 → **2,794**（起點 3,865）；地圖 matched 19,988。
+- 主要檔案：`batch-progress/media-gaps-20261223/{pv-apply,pv-audit-fix,identify,identify-artist,inventory,inv-slash-fix,rv-items}.mjs`、`pv-retract.py`、`rv-audit-*.py`、`rulings.md`、
+  `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- 驗證：每次套用後 `pv-check.mjs` 全過（runtime＝map matched、古典皆 v4 accept、拿掉的狀態行皆有 matched、無新增沒試聽行、HEAD 40/40）；地圖檔與 Node 格式逐位元相同。
+
 ### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：第八波、已上線抽查、試聽套用流程修正、試聽曲稽核）
 
 - **Spotify（KV）**：第八波寫 19 張（另 14 張正式站已自己補上同一張），累計 4,381 張。已上線連結抽查 200 張（sp3 judge＋反方）錯 2 張（Orhan Gencebay

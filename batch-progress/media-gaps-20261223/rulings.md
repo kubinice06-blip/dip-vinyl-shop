@@ -209,7 +209,7 @@
   - 盤名完全相同捷徑放行的 110 張（pv-063～065，`rv-audit-exact.py`）。
   - 本輪自動寫入、沒被抽到的 429 張＋舊條目 identify-agrees 放行的 492 張（pv-066～089，`rv-audit-all.py`，附 Apple 發行日與版權行）。
 
-## 捷徑放行稽核結果（pv-063～065，110 張，v4）（12-23 06:25 UTC）
+## 捷徑放行稽核結果（pv-063～065，110 張，v4）（12-23 約 05:50 UTC）
 - 接受 102、不接受 8（7%，比自動條目抽查的 2.5% 高——盤名完全相同的捷徑最容易撞到同名廉價合輯與重錄版）。
 - 撤下 7（`pv-retract.py pv-retract-exact.json`：地圖降回 review、pv-verdicts 本鍵與 stale: 記主線 reject，log `pv-retract-manual-log.json`）：
   Bukka White《Mississippi Blues》（℗2011 Kings Road 24 軌廉價合輯）、Fats Waller《The Joint Is Jumpin'》（℗2006 Horgi 雜牌合輯）、
@@ -218,23 +218,23 @@
   每張都在 Apple 搜過正確版本：都沒有（Mildred Bailey 另一張 1994 Decca 同名結集也不是同一張）。
 - 改曲 1（`pv-audit-fix2.json`）：Bootsy's Rubber Band《Player of the Year》——Apple 1067445623 是 Rhino 五張套裝，第 3 碟就是本專輯 → 留這張、改播〈Bootzilla〉。
 
-## 辨識跑完後的補套用（12-23 06:15 UTC）
+## 辨識跑完後的補套用（12-23 約 05:52 UTC）
 - 試聽辨識 3,514 張全部跑完（auto 646、review 1,186）。上次 pv-plan 之後才寫進來的 auto 列有 55 張 → 重跑 pv-plan／pv-apply：「沒試聽」2,902 → 2,847。
   這 55 張同樣是沒人審過身分就上線的自動條目，排進下一輪全面身分稽核。
 - 新的 review 列 353 張＋覆核 3 張 → pv-090～099（v4 審核中）。
 
-## Spotify 第九波（12-23 06:05 UTC）
+## Spotify 第九波（12-23 約 05:48 UTC）
 - sp-lb 第五輪（辨識跑完後的曲名）：lb-mapped 158、命中 27。sp-036（6 題 sp3）接受 1。
 - w9 計畫 31：KV 已有同一個 ID 14（正式環境已補上）、寫入 17，90 秒後讀回 17/17。本輪累計 4,398。
 
-## 試聽第三條路：Apple 藝人目錄比對（12-23 06:20 UTC 起）
+## 試聽第三條路：Apple 藝人目錄比對（12-23 約 05:53 UTC 起）
 - 「沒試聽」裡 1,651 張在 identify 的兩條路（Deezer UPC → Apple、iTunes「藝人＋盤名」搜尋）都沒有候選。抽查發現盤名帶副標的會漏：
   Parliament《Gloryhallastoopid (or, Pin the Tail on the Funky)》在 Apple 叫《Gloryhallastoopid》，搜尋長字串找不到。
 - `identify-artist.mjs`：Apple 藝人搜尋 → 該藝人全部專輯（最多 200）→ 盤名比對（exact／edition，再放寬到「括號副標拿掉後相同」與「≥8 字的開頭相同」，
   放寬級別遇到 remix／live 等字樣或泛稱盤名不收）→ 曲目與試聽。對象：沒試聽、且 identify 沒有可用候選（none、審核 reject、明顯別張）的 2,327 張／1,831 位藝人。
 - **找到的一律進審核**（Earl Hooker 的教訓），題目附 Apple 發行日與版權行。跑完 `--merge` 追加到 identify.jsonl → rv-items pv → v4 審核 → pv-plan／pv-apply。
 
-## 斜線卡的鍵錯位（12-23 06:50 UTC 發現、修正）
+## 斜線卡的鍵錯位（12-23 約 06:00 UTC 發現、修正）
 - 前台、狀態檔、album_overrides 的鍵是 `cardIdOf`（斜線換連字號；Firestore 文件 ID 不能有斜線），inventory.mjs 卻用「artist|album」原樣小寫查。
   盤名或藝人含斜線的 320 張卡讀不到自己的狀態行與固定試聽：被標成 ready／map-*，pv-apply 的 B／C 迴圈不看、identify 也只跑了 Spotify 那半。
 - 後果：AC/DC《Dirty Deeds Done Dirt Cheap》、Tony Bennett & Bill Evans、Oliver Nelson《Afro/American Sketches》、Keith Jarrett《Bremen/Lausanne》等
@@ -243,10 +243,10 @@
   identify 加 `--redo=<鍵清單>` 把只跑過 Spotify 半邊的 7 張重跑試聽。
 - 結果：辨識同意放行 4 張（AC/DC、Tony Bennett & Bill Evans、Oliver Nelson、Roscoe Mitchell）；其餘 7 張出覆核題（pv-102），4 張 YT 固定卡的舊條目先暫扣。
 
-## 辨識 review 列審核（pv-090～099，355 題，v4）（12-23 06:55 UTC）
+## 辨識 review 列審核（pv-090～099，355 題，v4）（12-23 約 06:03 UTC）
 - 接受 75（反方推翻 4）。重跑 pv-plan／pv-apply：「沒試聽」2,851 → 2,792；地圖 matched 19,990；pv-check 全過（held 4＝上面的 YT 固定卡）。
 
-## 全面身分稽核（一）pv-066～077（480 張，v4）（12-23 07:10 UTC）
+## 全面身分稽核（一）pv-066～077（480 張，v4）（12-23 約 06:10 UTC）
 - 接受 471、不接受 9（1.9%）。主線逐張查：
   - **改曲 2**（`pv-audit-fix3.json`）：T. Rex《T·Rex》2014 豪華版前 15 首＝原盤，試聽〈Ride a White Swan〉是加收單曲 → 原盤熱度最高的〈Jewel〉（Deezer rank 96,897）；
     Auto-Mod《Requiem》Apple 12 軌＝1991 再版（MB 63e71825），試聽〈Messina〉是加收 → 原版就有的同名曲。
@@ -257,3 +257,19 @@
     劉文正《三月裡的小雨》（2026 重製版各曲標 feat. 東尼大樂隊＝原錄音伴奏樂隊，是原錄音重新母帶，不是重唱）。
 - 判準（新增）：**Apple 那張與卡片不是同一張、但試聽曲本身就是卡片原盤那一份錄音** → 保留（試聽是對的）；試聽曲不在原盤 → 改原盤曲；換不到才撤。
 - 套用後：「沒試聽」2,794；地圖 matched 19,988；pv-check 全過。
+
+## 全面身分稽核（二）pv-078～089（441 張，v4）＋套裝口徑修正（12-23 約 06:35 UTC）
+- 接受 421、不接受 20（4.5%）。主線查證時翻到既有口徑：**第 129 條「二合一套裝一律不釘」、EXPANSION-PLAN-c52plus「二合一／三合一套裝身分不釘、封面不用、試聽不採，三層口徑一致」**
+  （c86 補充：禁的是「把兩張專輯併成一片」；單一專輯的雙 LP 不在此限）。c70 也已依此剔除 Asylum《Crystal Days》48 軌那筆。
+  → 06:10 那段「Apple 不是同一張、但試聽曲是原版錄音就保留」的判準**收回**，改成：
+  **Apple 那張必須是同一張專輯的某個版本（再版、豪華版、加收曲、地區版、同場次全集）；二合一／多張套裝、合輯、重錄一律不採**——能找到單張原版就改指，找不到才撤。
+- **改指單張原版 5**（`pv-audit-fix4.json`）：Bootsy《Player of the Year》（Rhino 五合一 → 287826273）、Miles Davis《A Tribute to Jack Johnson》（5CD 場次全集 → 394930066）、
+  Asylum《Crystal Days》（48 軌 → 1987 原版 379571701）、Toots《Funky Kingston》（1975 美國重編版 → 1973 原版曲目的 1443788863）、
+  Gene Ammons & Sonny Stitt《Boss Tenors》（Stardust 公版合輯 → Verve 原版 1444222412）。**改曲 1**：Murple（加收曲 → 組曲 Pt. 1）。
+- **撤下 16**（`pv-retract-audit2.json`）：套裝／二合一 4（Abbey Lincoln、León Gieco、Red Clay Ramblers、Nocturnal Emissions）、合輯 5（MJQ《Django》、Trouble Funk、Franco《Mario》、
+  Jah Stitch、Atahualpa Yupanqui）、重錄／改編 3（Chrisye、Keenan Nasution、Selda Bağcan 同名重編數位版）、先例已判不是這張 3（Mystic Eyes c85、Bridget St John c117、John Lewis & Hank Jones c194）、
+  John Zorn《Cobra》（另一場演出）。06:10 主線保留的 Franco 一併改撤。
+- **主線保留 4**：Siouxsie、劉文正（同一張的版本）、Clifford Brown & Max Roach《At Basin Street》（公版重發 7 首只換 1 首）、Silicon Scally《Crushed》（與 Spotify 層同口徑）。
+- 全池再掃一次本分支放行條目的盤名（「/」「+」「Plus」「Complete … Sessions」「Box Set」等）：21 筆全是同一張的版本或雙語盤名；
+  Gerry Mulligan《Meets Ben Webster》留 Verve 官方場次全集（美國店面只上架這個版本，台灣那幾筆 6 軌多為公版重發）。
+- pv-102（斜線卡 7 張覆核）全數接受。套用後：「沒試聽」2,806；地圖 matched 19,976；暫扣 0；pv-check 全過。

@@ -46,11 +46,16 @@ for (const f of fs.readdirSync(D + 'rv-batches').filter(f => /^pv-\d+\.json$/.te
 const prev = readJsonl(OUT).filter(g => !g.err);
 const doneKeys = new Set(prev.flatMap(g => g.keys || []));
 const doneArtists = new Set(prev.filter(g => !g.keys).map(g => g.artist)); // 早期版本的輸出沒記 keys：整位藝人算查過（斜線卡除外，那時漏選）
+// YT 固定卡：新播放器先播地圖條目，沒有條目就靜音（YT-MUTED）——前台不顯示「沒試聽」，但一樣沒聲音，一併找
+const runtimeKeys = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-runtime-v1.json'), 'utf8')).entries));
 const todoCards = [];
 for (const c of inv.values()) {
   const k = c.kvKey;
-  if (!unavailableIds.has(cardIdOf(c.artist, c.album))) continue;
-  if (doneKeys.has(k) || (doneArtists.has(String(c.artist)) && !/\//.test(c.artist + c.album))) continue;
+  const isUnav = unavailableIds.has(cardIdOf(c.artist, c.album));
+  const isYt = c.preview === 'pinned-yt' && !runtimeKeys.has(c.mapKey);
+  if (!isUnav && !isYt) continue;
+  // 早期輸出（沒記 keys）只涵蓋當時選得到的卡：狀態檔 unavailable、名字沒有斜線
+  if (doneKeys.has(k) || (isUnav && !isYt && doneArtists.has(String(c.artist)) && !/\//.test(c.artist + c.album))) continue;
   const r = idf.get(k);
   if (!r || pending.has(k)) continue;
   const v = verdicts[k]?.verdict;
