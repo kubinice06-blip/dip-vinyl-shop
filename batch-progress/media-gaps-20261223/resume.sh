@@ -30,3 +30,6 @@ grep -q "identify-romaji finished" identify-romaji-r2.log 2>/dev/null || run ide
 grep -q "identify-romaji finished" identify-romaji-cands-r2.log 2>/dev/null || run identify-romaji-cands-r2 node identify-romaji.mjs --cands
 grep -q "identify-wd finished" identify-wd-r2.log 2>/dev/null || run identify-wd-r2 node identify-wd.mjs
 grep -q "sp-lb done (deep)" sp-lb-deep.log 2>/dev/null || run sp-lb-deep node sp-lb.mjs --deep   # 12-23 10:59 UTC：ListenBrainz 深挖（沒找到的卡改問第 3～6 首）
+# 12-23 16:43 UTC：試聽近似盤名（Apple 藝人目錄 × bigram Dice）。第一輪每個藝人 ID 一個店面；跑完才開第二輪（所有店面、只跑第一輪沒命中的卡）
+tail -1 identify-dice1.log 2>/dev/null | grep -q "identify-dice finished" || run identify-dice1 node identify-dice.mjs --pass=1
+tail -1 identify-dice1.log 2>/dev/null | grep -q "identify-dice finished" && { tail -1 identify-dice2.log 2>/dev/null | grep -q "identify-dice finished" || run identify-dice2 node identify-dice.mjs --pass=2; }
