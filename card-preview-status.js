@@ -535,7 +535,6 @@ window.DipPreviewStatus = Object.freeze({
   "john eliot gardiner|purcell: the fairy queen": "unavailable",
   "richard bonynge|offenbach: les contes d'hoffmann": "unavailable",
   "rafael kubelík|wagner: die meistersinger von nürnberg": "unavailable",
-  "igor stravinsky|symphony of psalms - symphony in three movements (自指)": "unavailable",
   "claudio abbado|stravinsky: pulcinella": "unavailable",
   "herbert von karajan|prokofiev: symphony no. 5": "unavailable",
   "張露|百代中國時代曲名典13：張露 給我一個吻": "unavailable",

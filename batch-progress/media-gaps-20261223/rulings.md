@@ -799,3 +799,17 @@
   - 截斷清單再加 31 位 → 1,507 位，涵蓋 2,597 張。
   - 名字只差語言的同名專輯湧進近似候選，**sp-061 出 40 題**。例如陳百強＝Danny Chan、葉蒨文＝Sally Yeh、蔡健雅＝Tanya Chua、大橋純子＝Junko Ohashi、빛과 소금＝Light & Salt、들국화＝Deul Guk Hwa、이문세＝Lee Moon Sae、糯米糰＝Sticky Rice、好樂團＝Good Band。
   - 連同 sp-059、060、062、063 共 46 題一起送審。
+
+## pv-126～127 套用 15 張（12-23 12:30 UTC）
+- **pv-126～127**（第二輪 v4 合併 60 題）：審 60、通過 15。大宗是古典，v4 規則要同一份錄音，審核比對逐軌時長：
+  - Landowska《Goldberg》1945 RCA、Karl Richter《聖誕神劇》1965 Archiv、Giulini《Don Giovanni》1970 RAI 現場
+  - Sviatoslav Richter《Schumann: Fantasie》1959 布拉格現場、Van Cliburn《Tchaikovsky 1》1958
+  - Reiner《Pines/Fountains of Rome》1959、Reiner《Scheherazade》1960、Shostakovich 1958 巴黎自演
+  - Stravinsky《詩篇／三樂章》、Furtwängler《Bruckner 8》1944、Vasks《Distant Light》Kremer
+  - 非古典：Comsat Angels《Sleep No More》、Air《Air Mail》《Air Song》、Jimmy Giuffre 3《1961》（卡片本身就是 ECM 合併版）。
+  - 選曲都在卡片那部作品上。Stravinsky 那張多收一首《C 大調交響曲》，選曲是《三樂章》第一樂章，沒選到它。
+  - pv-check 全過。matched＝runtime＝**20,222**；沒試聽（狀態行）**2,661**。
+  - 這批多是地圖 `unavailable`／YT 缺口，所以狀態行只少 1。
+- **identify-artist2-r2**：12:29 時 625/722 組、找到 143 張，再合併 45 題 → pv-128（40）、pv-129（5），已送審。
+- **sp-lb 深挖**：2,150 張附近 ListenBrainz 連續回錯，程式照設計每批等 1～6 分鐘、試滿就跳過。
+  - 端點本身正常：單筆查詢 200、約 0.5 秒。疑似某批查詢內容觸發伺服器錯誤，放著讓它自己跳過。
