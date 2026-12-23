@@ -347,3 +347,14 @@
   `dip-vinyl-tools/1.0 ( media-gaps audit )`（舊 UA 帶網站網址，wd-chunks.mjs 也一併換掉）。
 - 7,481 張、1,304 張免搜尋；MusicBrainz 每 1.2 秒一次，約 4～5 小時。命中只是候選：sp-apply 照常用公開頁驗證盤名、藝人、年份、台灣可播、古典與風險旗標。
 - 已加進 `resume.sh`。
+
+## pv-111 套用＋漢字／韓文名藝人的羅馬拼音洞（第二輪 v3）（12-23 約 08:42 UTC）
+- pv-111（23 題）接受 14、否決 9（同名另一樂團 Blue Notes〔丹麥流行團〕、二合一 Marine Girls、系列另一章 Mad Professor、Karajan 別份錄音×2、DG 混收合輯等）。
+  挑歌逐張看過都在原盤（Sarcófago 選〈Satanic Lust〉是原 LP 第 1 首）。套用後「沒試聽」2,722、matched 20,091，`pv-check` 全過。
+- **洞**：iTunes Search API 的藝人名一律回羅馬拼音（日本店搜「中島みゆき」回 Miyuki Nakajima、「角松敏生」回 Toshiki Kadomatsu、韓國店「양희은」回 Yang Hee Eun；
+  加 `lang=ja_jp` 也一樣）。第一、二輪的藝人名比對只認原名與 `artist-romanization.json` 的別名，沒登錄的全被擋掉。
+  第一輪 2,175 組裡有 126 組漢字／假名／韓文名沒找到藝人 ID：井上陽水、松任谷由実、中島みゆき、山口百恵、沢田研二、美空ひばり、石川さゆり、八代亜紀、武満徹、平沢進、安全地帯、양희은⋯⋯
+- **v3**：這類名字用原名在本地店面（漢字名加日本店）搜藝人，第一名就算是羅馬拼音也暫收（用原名搜時本人都排第一；藝人不在 Apple 時第一名會是 YOASOBI 之類的熱門墊檔）。
+  暫收的藝人底下，盤名必須 exact／edition／paren／catalog 才收（不收 prefix／fuzzy），`why` 帶 `artist-romanized`，一律送審。
+  v2 跑過、但這類名字沒找到 ID 的組用 v3 重跑。v2 程序停掉（pid 5675，200/1674 組），v3 接續：1,480 組、1,833 張。
+- 角松敏生本人不受影響：Apple 上只有《Sea Breeze》與 2016／2017 重錄版，卡片的《Weekend Fly to the Sun》《On the City Shore》《Gold Digger》《Sea Is a Lady》（1987）都沒有。

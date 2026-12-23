@@ -42,7 +42,10 @@ const foundWd = new Set(readJsonl(D + 'identify-wd.jsonl').filter(r => r.best).m
 // v2（12-23 08:20）：舊版沒找到藝人 ID 的組（apple 空）要重跑；v2 跑過的卡不再跑，免得每次重來
 const prevOut = readJsonl(OUT).filter(g => !g.err);
 const doneKeys = new Set(prevOut.filter(g => (g.apple || []).length || (g.rows || []).length).flatMap(g => g.keys || []));
-const triedV2 = new Set(prevOut.filter(g => g.v >= 2).flatMap(g => g.keys || []));
+// v3（12-23 08:42）：漢字／假名／韓文名的藝人，iTunes API 一律回羅馬拼音（lang=ja_jp 也一樣），第一、二輪的藝人名比對全擋掉了。
+// v2 跑過、但這類名字沒找到藝人 ID 的組要用 v3 重跑
+const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+const triedV2 = new Set(prevOut.filter(g => g.v >= 3 || (g.v === 2 && !(CJK.test(g.artist) && !(g.apple || []).length))).flatMap(g => g.keys || []));
 
 // 第一輪的藝人分組（含 Apple 藝人 ID）；只取還在缺口裡、第一輪沒找到、沒在審的卡
 // merge-rows.mjs 移開的舊裁定（prev:<鍵>:<collectionId>）裡被否決的那幾張也不再選
@@ -184,7 +187,8 @@ async function processGroup(g) {
   const text = artist + ' ' + g.items.map(t => t.card.album).join(' ');
   const lang = langOf(text);
   const { base: sf1, more } = storefronts2(lang, text);
-  const out = { v: 2, artist, lang, keys: g.items.map(t => t.card.kvKey), apple: [], rows: [] };
+  const out = { v: 3, artist, lang, keys: g.items.map(t => t.card.kvKey), apple: [], rows: [] };
+  const roman = new Set();
   const left = new Map(g.items.map(t => [t.card.kvKey, t]));
   let errs = 0;
   // 藝人 ID：第一輪有就用；沒有就搜：第一輪的店面只搜拆開的名字（原名第一輪搜過），其他店面連原名一起搜
@@ -194,14 +198,23 @@ async function processGroup(g) {
     const m = new Map();
     const names = splitNames(artist).slice(0, 4);
     const tries = [];
+    const cjk = CJK.test(artist);
+    // 漢字名（含被判成中文的日本藝人）：本地店面＋日本店都用原名搜（第一輪搜過原名，但拿到的羅馬拼音被擋掉了）
+    const cjkSf = cjk ? [...new Set([...sf1, ...(/[\u3400-\u9fff]/.test(artist) && !/[\uac00-\ud7af]/.test(artist) ? ['JP'] : [])])] : [];
+    for (const sf of cjkSf) tries.push([sf, String(artist).trim()]);
     for (const sf of sf1) for (const name of names) tries.push([sf, name]);
-    for (const sf of more.slice(0, 4)) for (const name of [String(artist).trim(), ...names].slice(0, 3)) tries.push([sf, name]);
+    for (const sf of more.slice(0, 4)) for (const name of [String(artist).trim(), ...names].slice(0, 3)) if (!tries.some(([a, b]) => a === sf && b === name)) tries.push([sf, name]);
     for (const [sf, name] of tries) {
       const s = await it(`https://itunes.apple.com/search?entity=musicArtist&limit=10&country=${sf}&term=${encodeURIComponent(name)}`);
       if (s?.__error) { errs++; continue; }
-      for (const a of s?.results || []) if (rel(a.artistName) && !m.has(a.artistId)) m.set(a.artistId, a.artistName);
+      const res = s?.results || [];
+      for (const a of res) if (rel(a.artistName) && !m.has(a.artistId)) m.set(a.artistId, a.artistName);
+      // 用漢字／韓文原名搜時本人排第一，但名字是羅馬拼音：只暫收第一名，盤名要嚴格吻合（見下）才算，一律送審
+      const top = res[0];
+      if (cjk && CJK.test(name) && top && !CJK.test(top.artistName) && !m.has(top.artistId)) { m.set(top.artistId, top.artistName); roman.add(String(top.artistId)); }
     }
-    ids = [...m.entries()].slice(0, 3);
+    // 名字吻合的排前面，暫收的羅馬拼音排後面
+    ids = [...m.entries()].sort((a, b) => roman.has(String(a[0])) - roman.has(String(b[0]))).slice(0, 3);
   }
   // 店面順序：第一輪的店面（只為模糊比對重看）→ 其他店面
   const plan = [...(g.ids.length ? sf1 : []), ...more, ...(g.ids.length ? [] : sf1)];
@@ -215,7 +228,7 @@ async function processGroup(g) {
       for (const [k, t] of [...left.entries()]) {
         const hits = cols.filter(c => !t.exclude.has(String(c.collectionId)) && !(/ - Single$/.test(c.collectionName) && (c.trackCount || 0) < 4))
           .map(c => ({ c, tm: tmatch(t.card.album, c.collectionName), dy: Math.abs(yearOf(c.releaseDate) - (t.card.year || yearOf(c.releaseDate))) }))
-          .filter(h => h.tm)
+          .filter(h => h.tm && (!roman.has(String(aid)) || ['exact', 'edition', 'paren', 'catalog'].includes(h.tm)))
           .sort((p, q) => RANK[p.tm] - RANK[q.tm] || p.dy - q.dy || (q.c.trackCount || 0) - (p.c.trackCount || 0));
         for (const h of hits.slice(0, 2)) {
           const tl = await it(`https://itunes.apple.com/lookup?id=${h.c.collectionId}&country=${sf}&entity=song&limit=200`);
@@ -225,6 +238,7 @@ async function processGroup(g) {
           if (!sf1.includes(sf)) why.push('storefront-' + sf);
           if (t.card.year && yearOf(h.c.releaseDate) && yearOf(h.c.releaseDate) < t.card.year - 1) why.push(`year ${yearOf(h.c.releaseDate)}<${t.card.year}`);
           if (OTHER_WORK.test(h.c.collectionName) && !OTHER_WORK.test(t.card.album)) why.push('other-work-marker');
+          if (roman.has(String(aid))) why.push('artist-romanized');
           if (rel(h.c.artistName) !== 'exact') why.push('artist-' + (rel(h.c.artistName) || 'differs'));
           const best = { src: 'artist2', sf, cls: 'review', how: 'artist-browse', why, collectionId: String(h.c.collectionId), collectionName: h.c.collectionName,
             artistName: h.c.artistName, appleYear: yearOf(h.c.releaseDate), release: String(h.c.releaseDate || '').slice(0, 10), copyright: h.c.copyright || '',
