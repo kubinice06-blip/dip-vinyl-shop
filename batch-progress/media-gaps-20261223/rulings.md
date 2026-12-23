@@ -652,3 +652,25 @@
   - 深挖改問第 3～6 首（Deezer 熱門度由低往高），每張最多查 6 個 Spotify 單曲。待辦 3,321 張，resume.sh 已排。
 - **審核理由點名的 Apple ID**：新增 `identify-named.mjs`，掃 pv 否決理由裡的 9～10 位數字。條件是沒當題問過、沒被否決過。查到有試聽就寫成候選遞補列（why 帶 reviewer-named）。
   - 這次只有 Магомаев 同名卡：審核寫「那張 LP 的再版應是 Apple 1536974403」，即《"Чёртово колесо" и другие песни》（1970，12 軌）。已合併，下一批出題。
+
+## Spotify 第十六波 151 張＋試聽 pv-120～123 套用 34 張（12-23 11:13 UTC）
+- **sp-044～048**（Spotify 近似候選改按 ID 出題後的 195 題）：審 195、通過 157、反方推翻 2 → 155。
+  - 147 張進第十六波計畫，另 8 張沒進：古典轉 retro 審 6 張，專輯頁已下架或台灣不能播 2 張。
+  - 主線抽查幾張看起來意外的：
+    - The Cosmic Jokers 同名 → Spotify《Galactic Joke》：首張只有兩面兩首，Spotify 拿第一首當盤名。
+    - Dom Salvador《Som, Sangue e Raça》→《Série Samba Soul》：再發系列名，12 軌同原盤。
+    - 神話同名卡 → 《해결사 - The 1st Album》：卡片簡介就是這張出道專輯。
+    - Junior《Ji》、Cirkus《One》：前段就是原盤全曲，後段是加收曲。
+  - 理由都有曲目或簡介佐證，照收。
+  - **第十六波寫入 151 張**，90 秒後讀回 151/151，累計 **4,623**。
+  - 其中有伍佰 & China Blue《詩情搖滾》、張國榮《Salute》、羅文《小李飛刀》、久石譲《天空の城ラピュタ》、達明一派《我等著你回來》、Кино《Ночь》、Fela Kuti 三張、Allman Brothers 首張（改用可播的 Deluxe）。
+- **pv-120～121**（候選遞補 35＋第一輪重跑 22）：審 57、通過 28。**pv-123**（第一輪重跑合併 23）：審 23、通過 7、反方推翻 1 → 6。
+  - 34 張新試聽，選曲逐張看過都在原盤上。主線再核了三張：
+    - Beach Boys《Today!》：Apple 12 軌＝原曲序，〈Help Me, Rhonda〉第 5 軌是專輯版。
+    - Horowitz《Scarlatti》：卡片是 1964 年 Columbia 錄音的 1987 年擴編重發，Apple 這 18 首就是那批錄音。
+    - Vital Signs《Vital Signs 2》：Apple 盤名和年份標錯，曲目是二專，℗1991，以〈Sanwali Saloni〉開頭，沒有〈Dil Dil Pakistan〉。
+  - pv-check 全過。matched＝runtime＝**20,196**；沒試聽（狀態行）**2,669**。
+  - 地圖 diff 的 collectionId 行是 33 個，因為 Mackerras《Glagolitic Mass》的 review 條目原本就是同一個 collectionId，只改了狀態。
+- **其他店面抽樣**：藝人在 Apple 上、專輯沒找到的拉丁字卡抽 25 張。用藝人 ID 查 DE／FR／BR／IT／ES／NL／SE／PL／AU／CA／MX 的目錄，0 張命中，不做。
+- **ListenBrainz 深挖**：前 110 張 0 命中，對到的多是同名曲收在別張（title-other 97 次）。先讓它跑完，近似候選會流進 rv-items sp 的近似路徑。
+- 新出題：sp-051（18 題，近似候選＋高風險 1）、sp-052（古典 retro 11），已送審。
