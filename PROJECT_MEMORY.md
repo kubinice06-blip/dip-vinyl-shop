@@ -1,5 +1,38 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：Spotify 第十三～二十六波、中日韓英文名藝人、試聽 pv-114～129）
+
+- **Spotify（KV）**：第十三～二十六波，累計由 4,407 增到 **4,904**。每波寫入後隔約 90 秒讀回，全對。
+  - 店主舉例的伍佰：18 張中 14 張已接上，《單程車票》在內。
+    - 剩《愛上別人是快樂的事》《伍佰的 Live》《順流逆流》《夢的河流》4 張。
+    - 公開藝人頁只列 8 張專輯，要等 12-24 01:10 UTC 用 API 拉完整目錄（已排程）。
+  - 新來源：
+    - `sp-mb-artists.mjs`：MusicBrainz 藝人的 Spotify 連結，3,423 位沒 ID 的藝人，約四成命中。
+    - `sp-lb.mjs --deep`：ListenBrainz 改問第 3～6 首。
+  - **中日韓藝人在 Spotify 用英文名**（渡辺貞夫＝Sadao Watanabe、方大同＝Khalil Fong），名字比對會擋掉。
+    - `sp-crawl.mjs`、`sp-trunc-ids.mjs` 改為：專輯頁只有一位藝人時不比名字，因為那張已對過卡片。
+    - 這條把 164 位藝人、303 張缺口卡放回比對範圍；名字只差語言的，再交審核。
+  - **二合一防線**：`sp-apply.mjs` 的盤名尾段檢查（`extraTail`）。
+    - 起因：Esplendor Geométrico 三合一、Farmers Manual《Fsck | Less》。
+    - 規則：盤名＝卡片盤名＋「: ／ / ／ | 其他字」、而且那段不是版本字樣，就一律交審核。
+- **試聽**：地圖 matched 由 20,112 增到 **20,236**；「沒試聽」狀態行由 2,701 降到 **2,659**（起點 3,865）。
+  - 大宗是第二輪藝人目錄 v4 的古典同錄音比對，審核逐軌對時長，例如 Landowska、Reiner、Furtwängler、Richter。
+  - 擴充版的選曲，主線都對過 Apple 曲序，確認在原盤範圍內。
+  - 拉丁字缺口抽 30 張，0 張是比對漏掉（`audit-nearmiss.mjs`），剩下的多半 Apple 真的沒有。
+  - Deezer 對 3,064 張缺口 0 張命中，不做。
+- **還沒做完**：
+  - Spotify 約 7,000 張，其中約 4,100 張藝人沒有 Spotify ID。
+  - 12-24 01:10 UTC 排程會依序跑：sp-crawl → 重建截斷名單 → 伍佰優先 → API 列截斷名單上的藝人目錄 → 搜尋（其餘額度）。
+    - 列目錄每天 400 次，缺口多的藝人先列。名單有 1,507 位，要分好幾天。
+  - 試聽 49 題、Spotify 21 題審核中。交接見 `batch-progress/media-gaps-20261223/HANDOFF.md`。
+- **上線**：#673 已合併；本段之後的進度在 #676。
+- **主要檔案**：
+  - `batch-progress/media-gaps-20261223/{sp-apply,sp-crawl,sp-mb-artists,sp-trunc-ids,sp-lb,audit-nearmiss}.mjs`、`rulings.md`、`HANDOFF.md`
+  - `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`
+- **驗證**：
+  - 每次試聽套用後 `pv-check.mjs` 全過：held 0、古典皆 v4、無新增沒試聽行、拿掉的狀態行皆有 matched、HEAD 40/40。
+  - 地圖檔與 Node 格式逐位元相同，`node --check card-preview-status.js` 過。
+
 ### 2026-12-23｜dip-vinyl-shop｜頻率光譜：轉頻道時的訂位亮點、飛進去時的光速跳躍星軌
 
 店主：「目前轉頻道時的小專輯縮圖還不錯但我想要轉頻道的時候可以有個亮點座標移動 很像是飛船要訂位目標 然後飛進去的時候增加周圍星軌跡（很像星際大戰做時空跳躍的樣子）」。
