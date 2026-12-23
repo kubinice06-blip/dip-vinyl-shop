@@ -731,3 +731,18 @@
   - **Farmers Manual《fsck》→《Fsck | Less》撤下改審**：fsck 的 Pass 363–372 十段，加上另一批五首（Frog Dies in Sunlight…），疑似二合一。
     - sp-apply 的尾段防線加上「 | 」分隔，它改走審核（sp-055）。
 - 新出題：sp-055（14：近似 12＋高風險 2）、sp-056（古典 retro 1），已送審。
+
+## 試聽上限抽查：藝人在 Apple、專輯沒對到的卡（12-23 11:53 UTC）
+- 抽查對象：拉丁字的狀態行缺口卡，藝人在 Apple 上有專輯，共 1,738 張。
+  - 隨機抽 30 張（`audit-nearmiss.mjs`，種子 7、99 各 15 張）。
+  - 逐張用 iTunes lookup 拉藝人在台灣店的完整目錄，列出和卡片盤名有共同字的專輯。
+- **結果：0/30 是比對器漏抓的同一張。** 對到的共同字專輯全是別張，例如：
+  - Jimmy Smith 只有〈On the Sunny Side of the Street〉單曲。
+  - Franco 台灣店只有《Francophonic, Vol. 2》、沒有 Vol. 1。
+  - Pavel Haas Quartet 台灣店有 Janáček 第 1 號、沒有第 2 號。
+  - Sasha & Digweed 只有 2026 年的《Northern Exposure Redux》。
+- 結論：這一類剩下的缺口，是 Apple 台灣店真的沒上架，不是盤名比對寫錯。
+  - 其他 11 國店面的抽查先前也是 0/25，Deezer 也沒有。
+  - 試聽這條線在 Apple 來源上已接近天花板，剩下的產出靠：
+    - identify-artist2-r2：處理名字寫法不同的藝人。
+    - 候選遞補：處理被否決後的同名替代版本。
