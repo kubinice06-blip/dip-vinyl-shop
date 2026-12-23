@@ -181,5 +181,55 @@
    "previewTrackName": "Childhood",
    "previewPick": "apple-star"
   }
+ },
+ {
+  "kvKey": "cover6:julio sosa|el varón del tango",
+  "mapKey": "juliososa\u0000elvarondeltango",
+  "why": "Apple 是 ℗2016 Tangos y Milongas 同名精選（16 軌、重複收曲），不是 1994 El Bandoneón 20 首版；重疊曲（Mala suerte 等）是否同一次錄音無法確認（Sosa 有 RCA 與 Columbia 兩期錄音）",
+  "before": {
+   "artist": "Julio Sosa",
+   "album": "El varón del tango",
+   "pool": "seed",
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1170496894",
+   "artistName": "Julio Sosa",
+   "collectionName": "El varón del tango (Remastered)",
+   "score": 95,
+   "previewTrackCount": 16,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ab/53/91/ab539188-e575-ad62-a584-b57189fff4cf/mzaf_7405740037003617604.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T04:50:05.666Z",
+   "source": "media-gaps-20261223",
+   "note": "deezer-strict",
+   "collectionViewUrl": "https://music.apple.com/tw/album/el-var%C3%B3n-del-tango-remastered/1170496894?uo=4",
+   "previewTrackId": "1170497147",
+   "previewTrackName": "Rencor (Remastered)",
+   "previewPick": "deezer-rank:148454"
+  }
+ },
+ {
+  "kvKey": "cover6:the three sounds|the 3 sounds",
+  "mapKey": "thethreesounds\u0000the3sounds",
+  "why": "Apple 曲目是 1958 首張《Introducing the 3 Sounds》，不是 1971 BST 84378；Apple 沒有 1971 那張",
+  "before": {
+   "artist": "The Three Sounds",
+   "album": "The 3 Sounds",
+   "pool": "seed",
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "6845660611",
+   "artistName": "The Three Sounds",
+   "collectionName": "The 3 Sounds",
+   "score": 95,
+   "previewTrackCount": 8,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/62/08/f862081e-5a4d-95db-c98d-7af973ff2440/mzaf_7158622064712674521.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T04:41:48.752Z",
+   "source": "media-gaps-20261223",
+   "note": "apple-strict-search",
+   "collectionViewUrl": "https://music.apple.com/us/album/the-3-sounds/6845660611?uo=4",
+   "previewTrackId": "6845661133",
+   "previewTrackName": "Blue Bells",
+   "previewPick": "deezer-rank:166351"
+  }
  }
 ]

@@ -245,3 +245,15 @@
 
 ## 辨識 review 列審核（pv-090～099，355 題，v4）（12-23 06:55 UTC）
 - 接受 75（反方推翻 4）。重跑 pv-plan／pv-apply：「沒試聽」2,851 → 2,792；地圖 matched 19,990；pv-check 全過（held 4＝上面的 YT 固定卡）。
+
+## 全面身分稽核（一）pv-066～077（480 張，v4）（12-23 07:10 UTC）
+- 接受 471、不接受 9（1.9%）。主線逐張查：
+  - **改曲 2**（`pv-audit-fix3.json`）：T. Rex《T·Rex》2014 豪華版前 15 首＝原盤，試聽〈Ride a White Swan〉是加收單曲 → 原盤熱度最高的〈Jewel〉（Deezer rank 96,897）；
+    Auto-Mod《Requiem》Apple 12 軌＝1991 再版（MB 63e71825），試聽〈Messina〉是加收 → 原版就有的同名曲。
+  - **撤下 2**（`pv-retract-audit.json`）：Julio Sosa《El varón del tango》（℗2016 同名精選，不是 1994 El Bandoneón 版；Sosa 有 RCA／Columbia 兩期錄音，重疊曲是否同一次錄音無法確認）、
+    The Three Sounds《The 3 Sounds》（內容是 1958 首張，不是 1971 BST 84378；Apple 沒有 1971 那張）。
+  - **主線保留 5**（pv-verdicts 的 audit: 鍵改記主線 accept、保留原裁定在 was）：Siouxsie《The Scream》與 Miles Davis《Jack Johnson》（身分對、被挑的試聽曲已由試聽曲稽核改掉）、
+    Toots《Funky Kingston》與 Franco《Mario》（Apple 是重編版／合輯，但試聽的同名曲就是原版那一份錄音）、
+    劉文正《三月裡的小雨》（2026 重製版各曲標 feat. 東尼大樂隊＝原錄音伴奏樂隊，是原錄音重新母帶，不是重唱）。
+- 判準（新增）：**Apple 那張與卡片不是同一張、但試聽曲本身就是卡片原盤那一份錄音** → 保留（試聽是對的）；試聽曲不在原盤 → 改原盤曲；換不到才撤。
+- 套用後：「沒試聽」2,794；地圖 matched 19,988；pv-check 全過。
