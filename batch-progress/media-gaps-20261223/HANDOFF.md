@@ -3,29 +3,34 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 現況（12-23 14:48 UTC 記）
+## 現況（12-23 16:45 UTC 記）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 起點缺口 11,934 張，本批寫入 **5,010 張**（w1–w33），每波都等 60 秒以上讀回，全數到位。
+- 起點缺口 11,934 張，本批寫入 **5,219 張**（w1–w36）。每波都等 60 秒以上讀回，全數到位。
   - 另有 16 張是正式站自己補上、ID 與我們相同，記在 `sp-applied-kvfilled.json`，不計入寫入數。
-  - 還沒接上的 **6,839 張**（`node sp-search.mjs --budget=0`）：
-    - KV 有記錄、沒連結：1,433
-    - 舊 ID 已下架：75
-    - 有 UPC：1,275
+  - 還沒接上的 **6,625 張**（`node sp-search.mjs --budget=0`）：
+    - KV 有記錄、沒連結：1,378
+    - 舊 ID 已下架：70
+    - 有 UPC：1,249
 - **伍佰**：18 張中 14 張已接上，《單程車票》在 w2。
   - 剩 4 張：《愛上別人是快樂的事》《伍佰的Live》《順流逆流》《夢的河流》。公開藝人頁只列 8 張，專輯頁的「More by」也是同一組 10 張熱門（12-23 14:45 實測，五個專輯頁都一樣），所以只能等 API 列目錄。
   - 已排在 12-24 花額度的第一步。
+- **近似盤名**（`sp-nearmiss.mjs`，12-23 下午新增）：
+  - 做法：藝人公開頁、專輯頁 More by、API 目錄快取（`sp-listings/`）的專輯，用字元 bigram Dice 和卡名比。卷號不同、單曲、非拉丁字標題正規化後是空的，都不比。
+  - 每張卡取前三名，由 `rv-items sp` 出題（旗標 `nearmiss-title <相似度>`）。
+  - 通過率：0.6 以上 46%；0.50～0.65 只有 12%。
+  - **sp-102～104**（84 題）審核中，是第三輪：前兩名被否決的卡改問第三名，另加 API 目錄來的新候選。這輪如果只剩個位數，就停到 12-24 API 列完目錄再跑。
 - **自動寫入稽核**（12-23 13:47 起）：w9 之後沒經過審核的 270 張全審，3 張不過（1.1%）。
   - Django Reinhardt：換成只收原盤 8 首的版本
   - Jerry Butler：精選撤連結，封面回 CAA 原版
   - Abdel Halim Hafez：主線改判保留，因為與卡片的 Apple 試聽是同一張
   - 檔案：`sp-audit-fix2.json`／`-log.json`
 - 下午的新來源仍是 **MusicBrainz 藝人 url-rels**（`sp-mb-artists.mjs`），每多一兩百位藝人就跑一輪：
-  `node sp-crawl.mjs > sp-crawl7X.log` → `node sp-apply.mjs w<N> --dry` → 逐張看曲目 → 實跑 → 讀回。7h 命中 17、7i 命中 7。
-- 剩下的大宗要等 12-24 01:00 UTC 之後的 API 額度（見下節）。已排 01:10 UTC 的自我提醒：`trig_01JkCHkqerkEYRahQ3MUznET`。
+  `node sp-crawl.mjs > sp-crawl7X.log` → `node sp-apply.mjs w<N> --dry` → 逐張看曲目 → 實跑 → 讀回。7h～7n 命中 17／7／3／5／5／6／7。
+- 剩下的大宗要等 12-24 01:00 UTC 之後的 API 額度（見下節）。已排 01:10 UTC 的自我提醒：`trig_01JkCHkqerkEYRahQ3MUznET`，內容含 API 列完目錄後再跑一輪近似盤名。
 
 ### 試聽（改 repo 檔，要合併 PR、Pages 部署才生效）
-- 「沒試聽」狀態行 3,865 → **2,656**；地圖 matched 18,837 → **20,244**；暫扣 0；`pv-check` 每次全過。
+- 「沒試聽」狀態行 3,865 → **2,656**；地圖 matched 18,837 → **20,247**；暫扣 0；`pv-check` 每次全過。
 - 已用的路徑，依序：
   1. iTunes 搜尋（identify）
   2. Deezer UPC
@@ -36,7 +41,13 @@
   7. Apple Music 網頁搜尋（非拉丁字）
   8. 候選遞補（`identify-alts.mjs`）
   9. 審核點名的 Apple ID（`identify-named.mjs`）
-  10. 被否決卡的重試輪：r3 通過 3、r4 通過 5、r5（151 組、32 題）審核中
+  10. 被否決卡的重試輪：r3 通過 3、r4 通過 5、r5 通過 3（32 題）；r6 不跑（r5 產出只剩 9%）
+  11. **近似盤名**（`identify-dice.mjs`，12-23 16:43 UTC 前開跑）：藝人在 Apple 有 ID 的 2,556 張缺口卡，抓藝人全部專輯用 bigram Dice 比。
+     - 濾掉：卷號不同、二合一、合輯／混音／伴唱字樣、單曲、同名專輯、問過的、被否決的。
+     - 第一輪每個藝人 ID 只查一個店面（TW→US→JP→GB），約 3,200 次，16:45 時 150 張、命中 22。
+     - 第一輪跑完 resume.sh 會接第二輪（所有店面、只跑第一輪沒命中的卡，約 10,000 次）。
+     - 跑完：`node identify-dice.mjs --merge --dry` → `--merge` → `node rv-items.mjs pv` → 用 v4 審 → 照常 pv-plan／pv-apply。
+     - 試跑 40 張命中 5 張，約一半像樣。例：Charlie Parker《Jazz at Massey Hall》→ The Quintet 版；同時也有 Gary Bartz《Harlem Bush Music - Taifa》→《- Uhuru》這種姊妹作，要靠審核擋。
 - 試過、不做：
   - 中國店：0/12
   - MusicBrainz 的 Apple 連結：0/30
@@ -45,18 +56,19 @@
   - 拉丁字盤名的網頁搜尋：0/30
   - 其他 11 國店面的藝人目錄：0/25
   - Deezer 試聽：缺口卡 Deezer 也找不到
-- **12-23 11:53 上限抽查**（`audit-nearmiss.mjs`）：藝人在 Apple、專輯沒對到的卡抽 30 張，0 張是比對漏抓。剩下的是 Apple 台灣店真的沒有。
+- **12-23 11:53 上限抽查**（`audit-nearmiss.mjs`）：藝人在 Apple、專輯沒對到的卡抽 30 張，0 張是比對漏抓（那次用的是結構化比對）。16:40 前用字元相似度重抽 60 張，約 5% 有像樣的候選，所以才開 identify-dice。
 - 播放器只用 Apple 試聽：店主 2026-07-23 決定 Spotify／YouTube iframe 不能淡入淡出，`dip-player.js` 只保留 iTunes。所以有 Spotify 連結也不會變成可試聽。
 - 上線：PR #673、#676 已合併；之後的提交在 **PR #677**（草稿），要合併才上線。
 
 ## 背景程序（容器重啟後跑 `./resume.sh`，已在跑的不會重開）
-- `sp-mb-artists`：12-23 14:48 時 560/2,706 位、命中 207。缺口卡多的藝人先查。MusicBrainz 503 約六成，14:06～14:48 每分鐘約 7 位，照這速度剩 2,146 位要五小時左右（約 20:00 UTC）。
+- `sp-mb-artists`：12-23 16:45 時 1,170/2,706 位、命中 313。缺口卡多的藝人先查。MusicBrainz 503 約六成；14:48～16:45 每分鐘約 5 位，照這速度剩 1,536 位要五小時左右（估計 22:00 UTC 前後）。
+- `identify-dice`（第一輪）：見上節試聽第 11 點。
   - 跑完後 resume.sh 會接 `sp-crawl7`；之後才接 `sp-mb`（暫停在 500/7,267）。
 - 跑完的：
   - `sp-lb --deep`：1,267 張，對到 132，命中 31
   - identify-artist2 r2～r5、identify-amsearch r3～r5、identify 全部、identify-wd、identify-romaji、identify-alts（各兩次）
   - identify-artist 第一輪（含 gapset 重跑）、identify-artist2 v1～v3
-  - sp-crawl 第六次、7a～7i（命中 4／37／7／3／35／9／2／17／7）
+  - sp-crawl 第六次、7a～7n（命中 4／37／7／3／35／9／2／17／7／3／5／5／6／7）
   - sp-mbtracks（167 張，120 張有曲名）、sp-lb2～6、sp-wd-artists
 
 ## 每一輪的固定步驟
