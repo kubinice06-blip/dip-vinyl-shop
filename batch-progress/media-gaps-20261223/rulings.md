@@ -1097,6 +1097,15 @@
   擋得好的：蘇打綠《蘇打綠》→ Spotify 那張是 2024《夏／狂熱（蘇打綠版）》重錄；Art Blakey《Meet You at the Jazz Corner》→ 第一、二集合併版（二合一）。
   讀回第一次 11/12（Donald Byrd 還沒到），45 秒後 12/12。**累計 5,270 張（w1–w40）**。
 
+## Spotify 第四十一～四十四波 17 張（12-23 19:29 UTC 前）
+
+- w41（18:34 UTC）：公開頁第 7q 輪只多 1 張：Integrity《In Contrast of Sin》（1990、8 軌，含兩首 demo 加收曲，同一張的擴充版）。
+- w42（19:09 UTC）：蘇芮《蘇芮專輯》→《搭錯車(電影原聲大碟)》，主線審核題 sp-107（理由見 YouTube 節第三批）。
+- w43（19:26 UTC）：公開頁第 7r 輪（MusicBrainz 藝人 ID 查到 1,750/2,706 時跑，這輪查了 41 張卡）中 15 張，14 張盤名、年份完全相同，曲目逐張對過。
+- w44（19:28 UTC）：剩下 1 張 Pata Negra《Blues de la frontera》→《Blues de la Frontera (Remasterizada)》被規則送審，主線看曲目：
+  9 軌（〈Bodas de Sangre〉〈Pasa la Vida〉〈Camarón〉〈Lunático〉…）就是 1987 原盤，Remasterizada 只是重新母帶，收（sp-108）。
+- 四波讀回 1/1、1/1、14/14、1/1。**累計 5,287 張（w1–w44）**。
+
 ## YouTube 試聽：沒有 Apple 試聽的卡改掛 YouTube Music（12-23 17:29 UTC 起）
 
 店主：「然後確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」。
@@ -1202,6 +1211,13 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     三段曲名就是已連 Spotify（2003，拆成 14 軌）的前三軌，盤名、藝人相同，收（2019 這版把「土」面三段合成一軌）。
   - 其餘收的看過沒有疑點；二合一（William Bell、Joe Tex、The Emotions、Swans、Chrome、Irène Schweizer、Ruhi Su ×2、Maitreya Kali、Clark Sisters、Karajan、de Peyer）
     最紅那首都在卡片那半張。
+- **第二批審核（yt-005～008，wf_9a028160-952，19:19 UTC 收）**：224 題，judge 收 114、反方推翻 7 → 收 107；退 80、存疑 30。主線逐張過目，107 張都留。
+  - 推翻的 7 張照反方，其中 4 張是同一個道理：**專輯對、但最紅那首不是卡片那首曲子**（Vengerov 卡是蕭士塔高維契、最紅的是普羅高菲夫；
+    Capuçon 卡是大提琴協奏曲、清單從小提琴協奏曲第一首播；Järvi 卡是第二號交響曲、最紅的是序曲《Excelsior!》；Nott 卡是《安魂曲》、清單第一首是別人指揮的《漢堡協奏曲》）。
+    比照二合一的規則（試聽要落在卡片那半張）：古典卡以作品命名的，試聽要落在那首作品。
+    另 3 張：Alessandrini 是 1997 年先出的第八冊單張、不是 2006 三碟全集；Barbirolli 馬勒九看不出是 1964 EMI 錄音室版；Arditti《Scelsi Collection, Vol. 5》看不出演奏者。
+  - 收的以店主 7 月釘的古典清單為主（作曲家卡照 v4 規則收任何完整錄音），其餘是整張影片與重發版，沒有疑點。
+- **索引 19:20 UTC：435 張**（自動 68＋審核收 376－Apple 已有 9）；狀態行 youtube 337 行，另 98 張是固定連結卡。新增 4 張自動配對看過沒問題。
 - **索引 19:12 UTC：330 張**（自動 64＋審核收 269－Apple 已有 3）；狀態行 youtube 309 行（另 21 張是 YouTube 固定卡，不需要狀態行）。
   新增的 26 張自動配對主線逐張看過：盤名、藝人完全相同、年份差 ≤1，沒有疑點。快速測試 26/26。
 - **去括號／副標補查（--short，18:36 UTC 加）**：找不到的 1,074 張裡，尾端括號 38 張、副標（冒號、破折號）106 張。spname 那輪跑完後，
