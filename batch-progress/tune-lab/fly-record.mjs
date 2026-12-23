@@ -7,6 +7,7 @@
 //   NODE_USE_ENV_PROXY=1 node batch-progress/tune-lab/fly-record.mjs caa        coverartarchive 的封面換成 archive.org 直連（省一次轉址）
 //   NODE_USE_ENV_PROXY=1 node batch-progress/tune-lab/fly-record.mjs art        固定試聽對到的 Apple 專輯縮圖（台灣載入快很多）
 //   node batch-progress/tune-lab/fly-record.mjs diff-jobs ＋ python3 batch-progress/tune-lab/fly-diff.py   Apple 縮圖跟站上封面不是同一張圖的挑出來，留站上的
+//     fly-site-cover.json（{ 雜湊: 藝人|專輯 }）＝看過圖、指定用站上那張的：Apple 那邊是豪華版、週年版、合輯，門檻抓不到
 //   node batch-progress/tune-lab/fly-record.mjs pack                            寫出 batch-progress/tune-lab/fly-record.json
 // 那一句：站上介紹的原文一字不改。fly-hooks.json 是逐張讀過挑的（老介紹第一句多半是「《某某》是某人的專輯」）；其餘用第一句，太長的照規則挑。
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
@@ -104,10 +105,10 @@ if (step === 'diff-jobs') {   // 站上封面走慢的來源、又有 Apple 縮�
   keep('diff-jobs.json', J); console.log('要比', J.length);
 }
 if (step === 'pack') {
-  const rec = rd(W('rec.json')), art = rd(W('art.json'), {}), diff = rd(W('diff.json'), {}), picks = rd(path.join(HERE, 'fly-hooks.json'), {}), of = audioMap(), o = {}, out = path.join(HERE, 'fly-record.json');
+  const rec = rd(W('rec.json')), art = rd(W('art.json'), {}), diff = rd(W('diff.json'), {}), picks = rd(path.join(HERE, 'fly-hooks.json'), {}), siteOnly = rd(path.join(HERE, 'fly-site-cover.json'), {}), of = audioMap(), o = {}, out = path.join(HERE, 'fly-record.json');
   for (const r of seed) {
     const id = idOf(r[0], r[1]), h = key(r), site = short(rec.live[id] || '', rec.caa), v = of(r), a = v && art[String(v[1])]; let c = site;
-    if (/^[xrgu]/.test(site) || !site) { if (a && diff[h] !== 1) { c = apple(a); st.apple++; } else if (site) st[site[0] === 'x' ? 'site' : 'slow']++; } else st.site++;
+    if (/^[xrgu]/.test(site) || !site) { if (a && diff[h] !== 1 && !siteOnly[h]) { c = apple(a); st.apple++; } else if (site) st[site[0] === 'x' ? 'site' : 'slow']++; } else st.site++;
     if (!c) st.none++; const t = rec.desc[id]?.slice(1).replace(/\s+/g, ' ').trim() || '', d = t ? hook(t, picks[h]) : ''; if (d) st.hook++; o[h] = [c, d];
     if (d.endsWith('⋯')) { const x = d.slice(0, -1), nx = t[t.indexOf(x) + x.length]; if (nx && !/[，：、；—。！？「（(〈《 ]/.test(nx)) { st.torn = (st.torn || 0) + 1; console.log('切在詞中間：', h, id, d); } }
   }

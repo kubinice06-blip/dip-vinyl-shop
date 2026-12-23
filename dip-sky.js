@@ -18,7 +18,7 @@
 
   // mode：off 沒在用、ask 在選單、wait 選好了但星圖還在載、fly 第一次飛進去、land 停在一張上（或在旁邊逛）、open 翻開專輯頁
   // still：客人在專輯頁自己按停的，退回星圖也安靜；node：停在選單的哪一格；range：從哪一格裡抽；at：現在（或正要飛去）的那張；here：真的到了沒；trail：離開選單之後走了幾步
-  const S = { live: false, mode: 'off', node: '', range: '', at: null, here: false, trail: 0, hold: false, again: false, sys: false, nap: false, ended: false, still: false, dead: '', touch: 0, lands: 0, top: 0, bot: 112 };
+  const S = { live: false, mode: 'off', node: '', range: '', at: null, here: false, trail: 0, hold: false, again: false, sys: false, miss: null, nap: false, ended: false, still: false, dead: '', touch: 0, lands: 0, top: 0, bot: 112 };
   const ui = {}; let C = null, ready = false, tok = 0;      // C：星圖上的每一張；tok：換了畫面就加一，慢半拍的舊動作自己作廢
   const want = { up: 0, side: 0, grow: 1, dive: 0 };
 
@@ -63,7 +63,7 @@
   let G = null; const jig = i => ((i * 37) % 11 - 5) / 5, TXT = 34;
   function geo(W, H) {
     const key = [W, H, S.top, S.bot, S.side].join(); if (G?.key === key) return G;
-    const side = !!S.side, wide = !side && (W >= 900 || (W >= 760 && W > H)), top = S.top + 50, slots = [], rim = (x, w) => { const m = Math.max(0, W / 2 - Math.max(56, w) / 2 - 6); return clamp(x, -m, m); }, add = (p, x, y, s, w, fix) => slots.push({ p, x: fix ? x : rim(x + jig(slots.length + 1) * Math.min(7, s * .09), w), y: y + jig(slots.length + 4) * Math.min(5, s * .07), s, w: Math.max(56, w), z: fix ? -1.2 : jig(slots.length + 2) * .4 - .5 }); let B, cy;      // z：這一圈會跟著星圖慢慢晃，數字越小晃得越少
+    const side = !!S.side, wide = !side && (W > H ? W >= 760 : W >= 900 && H < W * 1.2), top = S.top + 50, slots = [], rim = (x, w) => { const m = Math.max(0, W / 2 - Math.max(56, w) / 2 - 6); return clamp(x, -m, m); }, add = (p, x, y, s, w, fix) => slots.push({ p, x: fix ? x : rim(x + jig(slots.length + 1) * Math.min(7, s * .09), w), y: y + jig(slots.length + 4) * Math.min(5, s * .07), s, w: Math.max(56, w), z: fix ? -1.2 : jig(slots.length + 2) * .4 - .5 }); let B, cy;      // z：這一圈會跟著星圖慢慢晃，數字越小晃得越少
     if (wide) {
       const bot = S.bot, s = clamp(Math.round(H * .118), 70, 104), pitch = s + TXT + 18, room = H - top - bot; B = clamp(Math.min(W * .22, room * .44), 150, 320); cy = top + Math.max(6, (room - B - 96) / 2) + B / 2;
       const shy = Math.max(0, 196 - (B / 2 + 62 - 17)); for (let j = 0; ; j++) { const x = B / 2 + 62 + s / 2 + j * (s + 48); if (x + s / 2 + 12 > W / 2) break; for (let r = 0; r < 3; r++) { const y = (r - 1) * pitch + 10, low = r === 2 ? shy : 0; if (x + low + s / 2 + 12 > W / 2 || cy + y - s / 2 < top || cy + y + s / 2 + TXT > H - bot + 20) continue; for (const k of [-1, 1]) add(Math.hypot(x * .8, y) + (r === 1 ? -40 : 0), k * (x + low), y, s, s + 34); } }
@@ -73,9 +73,9 @@
       for (let r = 0; r < 3; r++) for (const k of [-1, 1]) add(r === 1 ? 0 : 1, k * (B / 2 + w / 2), 50 + (r + .5) * (H - 54) / 3 - TXT / 2 - cy, s, w - 10, true);
       slots.sort((a, b) => a.p - b.p);
     } else {
-      const room = H - top - S.bot, s = clamp(Math.round(room * .115), 50, 100), plate = H < 600 ? 50 : 92; B = clamp(room - 2 * (s + TXT) - plate - 34, 116, Math.min(W * .52, 300)); const slack = Math.max(0, room - 2 * (s + TXT) - plate - 34 - B), y0 = top + slack * .1;
-      cy = y0 + s + TXT + 10 + slack * .26 + B / 2; const row = (n, y, p) => { for (let i = 0; i < n; i++) add(p + Math.abs(i - (n - 1) / 2) * -.1, ((i + .5) / n - .5) * W, y - cy, s, W / n - 8); };
-      row(clamp(Math.floor(W / 112), 3, 5), y0 + s / 2, 2); row(W >= 360 ? clamp(Math.floor(W / 94), 4, 6) : 3, cy + B / 2 + 9 + plate + 8 + slack * .3 + s / 2, 1);
+      const room = H - top - S.bot, s = clamp(Math.round(room * .115), 50, 100), plate = H < 600 ? 50 : 92, rows = clamp(Math.floor((room - plate - 140) / (s + TXT)), 0, 2); B = clamp(room - rows * (s + TXT) - plate - 34, 116, Math.min(W * .52, 300)); const slack = Math.max(0, room - rows * (s + TXT) - plate - 34 - B), y0 = top + slack * .1;      // rows：分割畫面那種很矮的，上下兩排放不下就不放
+      cy = y0 + (rows ? s + TXT : 0) + 10 + slack * .26 + B / 2; const row = (n, y, p) => { for (let i = 0; i < n; i++) add(p + Math.abs(i - (n - 1) / 2) * -.1, ((i + .5) / n - .5) * W, y - cy, s, W / n - 8); };
+      if (rows) row(clamp(Math.floor(W / 112), 3, 5), y0 + s / 2, 2); if (rows > 1) row(W >= 360 ? clamp(Math.floor(W / 94), 4, 6) : 3, cy + B / 2 + 9 + plate + 8 + slack * .3 + s / 2, 1);
       const w = (W - B) / 2, q = Math.min(s, w - 22); if (q >= 44) { const two = B + slack * .5 >= 2 * (q + TXT) + 8; for (const k of [-1, 1]) for (const y of two ? [-(q + TXT + 8) / 2, (q + TXT + 8) / 2] : [0]) add(0, k * (B / 2 + w / 2 + 1), y - TXT / 2 + 4, q, w - 10, true); }
       slots.sort((a, b) => a.p - b.p);
     }
@@ -87,11 +87,11 @@
   const artist = c => c.ak || (c.ak = plain(String(c.card.artist).split(/\s*(?:&|,|、|\/|\bfeat\b|\bfeaturing\b|\bwith\b|\band (?:his|the|friends)\b)\s*/i)[0].replace(/\s+(?:trio|quartet|quintet|sextet|septet|octet|orchestra|big band|group|ensemble)$/i, '')) || plain(c.card.artist)), RING = new Map(), shown = new Set();
   // 旁邊那一圈：同一類、有試聽、一位藝人一張、還沒看過的先；回到同一張，還是原來那一圈
   function ringOf(c) {      // 轉向、改視窗大小：原來那幾張留著，位子變多才補
-    const n = geo(E.vw.W, E.vw.H).slots.length, out = RING.get(c.i) || []; if (out.length >= n || out.all) return out;
+    const n = geo(E.vw.W, E.vw.H).slots.length, key = S.range + '|' + c.i, out = RING.get(key) || []; if (out.length >= n || out.all) return out;
     const has = new Set([c.i, ...out.map(o => o.i)]), who = new Set([artist(c), ...out.map(o => artist(C[o.i]))]);
     const take = (skip, dup) => { if (out.length >= n) return; for (const o of E.near(c.px, c.py, c.pz, 64, i => has.has(i) || skip(C[i]))) { if (out.length >= n) return; const a = artist(C[o.i]); if (!dup && who.has(a)) continue; who.add(a); has.add(o.i); out.push(o); } };
     take(x => E.mute(x) || shown.has(x.i) || seen.has(x.i)); take(x => E.mute(x)); take(x => E.mute(x), true); if (out.length < 3) take(() => false, true);
-    out.all = out.length < n; RING.set(c.i, out); return out;
+    out.all = out.length < n; RING.set(key, out); return out;
   }
   // 在星圖上是右邊的就放右邊、上面的放上面：先照順序放，再兩兩對調到最順
   function placeOf(c, L) {
@@ -107,9 +107,9 @@
     unit: (W, h) => mix(Math.min(W / 15.6, h / 11.4, 46), geo(W, h).B / 4.8, lay.k), mid: (W, h) => geo(W, h).cy,
     boot, landed: () => S.mode === 'land', onReturn,
     onGo: c => { if (S.live) enter(c); }, onArrive: c => { if (S.live) arrive(c); },
-    onEnd: c => { S.ended = true; if (S.mode === 'land' && c === S.at) tip('唱完了，點旁邊的接著聽'); },
+    onEnd: c => { S.ended = true; if (S.mode === 'land' && c === S.at) tip(DONE); },
     onAudio: on => { ui.spk?.setAttribute('aria-pressed', String(!!on)); if (!on) { hush(.15); say(''); } sub(); },
-    say: t => { if (/開聲音/.test(t)) say('點一下開聲音'); else if (/沒有試聽/.test(t)) { if (S.mode === 'land' && S.at && !E.mute(S.at)) { ui.tip.hidden = false; tip('這首載不下來，先逛旁邊的'); } } else if (!t && !S.nap) say(''); },
+    say: t => { if (/開聲音/.test(t)) say('點一下開聲音'); else if (/沒有試聽/.test(t)) { if (S.mode === 'land' && S.at && !E.mute(S.at)) { ui.tip.hidden = false; tip(DUD); } } else if (!t && !S.nap) say(''); },
     ring: ringOf, place: placeOf, ringed: (c, m) => { for (const i of m.keys()) shown.add(i); }, plan() {},
     extra: L => { const F = E.fly, t = F.trip && !F.trip.far ? F.trip.c.i : -1, add = [], has = new Set(L.map(o => o.i)); for (const i of [...(F.home?.keys() || []), t]) if (i >= 0 && !has.has(i)) { has.add(i); add.push({ i, d: E.dist(C[i]) }); } return add.length ? [...L, ...add] : L; },
     air: () => S.mode === 'land' && (E.fly.hold || E.fly.sp > 4) && !E.fly.trip ? 3 : S.mode === 'land' || S.mode === 'fly' ? 1 : 0,      // 在選單上不要抓旁邊的歌；停著只抓這一張
@@ -180,10 +180,11 @@
   // ── 五、星星上的封面（選單輪播時那一張）────────────────────────────────
   let pins = [];
   function pin(c, cell) {
-    const p0 = pins.find(p => p.c === c && !p.dead); if (p0) return; pinDrop();
+    const p0 = pins.find(p => p.c === c && !p.dead); if (p0) { if (cell) p0.cell = cell; return; } pinDrop();
     const k = c.card, el = mk('<div class="sky-pin"><button type="button"></button><span class="cap"><b></b><i></i></span></div>'), b = el.firstChild, th = E.thumb(c, 30); b.setAttribute('aria-label', `就聽這張：${k.artist}《${k.album}》`); el.querySelector('b').textContent = k.artist; el.querySelector('i').textContent = c.song ? '♪ ' + c.song : k.album;
-    if (th) b.appendChild(th.cloneNode()); if (c.pic) { const im = new Image(); im.alt = ''; im.draggable = false; im.referrerPolicy = 'no-referrer'; im.onload = () => im.classList.add('ok'); im.src = c.pic; b.appendChild(im); }
-    b.onclick = e => { const o = lateAt(e, 280) || { c, cell }; tapPin(o.c, o.cell); }; b.addEventListener('pointerdown', () => { scan.press = now(); }); ui.pins.appendChild(el); const p = { c, cell, el, b, cap: el.lastChild }; pins.push(p);
+    const face = () => { if (th) b.appendChild(th.cloneNode()); if (c.pic) { const im = new Image(); im.alt = ''; im.draggable = false; im.referrerPolicy = 'no-referrer'; im.onload = () => im.classList.add('ok'); im.src = c.pic; b.appendChild(im); } }; face();
+    el.onclick = e => { const o = lateAt(e, 280) || p; tapPin(o.c, o.cell); }; el.addEventListener('pointerdown', () => { scan.press = now(); }); ui.pins.appendChild(el); const p = { c, cell, el, b, cap: el.lastChild }; pins.push(p);
+    if (!c.pic) void E.wait(c).then(() => { if (p.dead || !c.pic) return; face(); if (c.song) { el.querySelector('i').textContent = '♪ ' + c.song; p.w = p.W = 0; } });      // 封面跟歌名晚一點才到的，到了補上
     b.onpointermove = e => { if (e.pointerType === 'mouse' && S.mv) p.over = true; }; b.onpointerleave = () => { p.over = false; };      // 真的把滑鼠移上來才算，封面自己跳到滑鼠底下不算
   }
   // 看準了要按，封面卻剛好換走：半秒內點在原來那個位置，照樣算點到剛剛那張；新的那張剛好蓋在同一個地方，頭 0.28 秒也算舊的（來不及是看到新的才按）
@@ -194,7 +195,8 @@
     if (!pins.length) return; const A = S.area || { top: 52, bot: E.vw.H * .5, right: E.vw.W }, W = Math.min(E.vw.W, A.right), vis = clamp((E.fly.g - .55) / .3, 0, 1), s = clamp((A.bot - A.top) * .38, 78, W > 560 ? 168 : 136), h = s / 2;
     for (const p of pins) {
       const v = E.xy(p.c); if (!v) continue; const x = clamp(v.x, h + 14, W - h - 14), y = clamp(v.y, A.top + h + 2, Math.max(A.top + h + 2, A.bot - h - 46)); p.x = p.x === undefined ? x : p.x + (x - p.x) * .3; p.y = p.y === undefined ? y : p.y + (y - p.y) * .3;
-      const w = p.w || (p.w = p.cap.offsetWidth), m = w / 2 + 8, dx = Math.round(p.x < m ? m - p.x : p.x > W - m ? W - m - p.x : 0); if (p.dx !== dx) { p.dx = dx; p.cap.style.marginLeft = dx + 'px'; } if (p.s !== s) { p.s = s; p.el.style.setProperty('--s', s.toFixed(0) + 'px'); }
+      const w = p.w || (p.w = p.cap.offsetWidth), m = w / 2 + 8; if (p.W !== W) { p.W = W; p.side = p.x < m ? 'l' : p.x > W - m ? 'r' : ''; p.el.classList.toggle('l', p.side === 'l'); p.el.classList.toggle('r', p.side === 'r'); }
+      const dx = Math.round(clamp(p.side === 'l' ? p.x - h : p.side === 'r' ? p.x + h - w : p.x - w / 2, 8, Math.max(8, W - 8 - w)) + w / 2 - p.x); if (p.dx !== dx) { p.dx = dx; p.cap.style.marginLeft = dx + 'px'; } if (p.s !== s) { p.s = s; p.el.style.setProperty('--s', s.toFixed(0) + 'px'); }
       p.el.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`; p.el.style.opacity = vis.toFixed(2);
     }
   }
@@ -211,7 +213,8 @@
   // 還不准出聲的時候只抓第一首，其餘等准了再抓，不要白抓一堆沒人聽到的歌
   const may = () => running() || !CLIP.got.size || now() - S.touch < 1800;
   function scanGo(from = 0, delay = 0, quick = false) { scanStop(); from = Math.max(0, from); if (!S.live || S.mode !== 'ask' || !scan.L.length) return; if (document.hidden) { S.nap = true; return; } scan.k = from - 1; scan.idle = 0; scan.live = true; void scanRun(scan.tok, delay, quick); }
-  const holdPin = () => now() - (scan.press || -1e9) < 900 || pins.some(p => !p.dead && (p.over || p.b === document.activeElement));
+  const byKey = el => { try { return el.matches(':focus-visible'); } catch (_) { return false; } };      // 鍵盤走到的才算（滑鼠按過也會留著焦點；舊手機不認得這個選擇器）
+  const holdPin = () => now() - (scan.press || -1e9) < 900 || pins.some(p => !p.dead && (p.over || byKey(p.b)));
   // 下一格：格子要捲才看得完的時候（手機橫放），只輪看得到的那幾格
   const inView = x => { const g = ui.grid; if (!g.classList.contains('more')) return true; const t = x.el.offsetTop - g.offsetTop - g.scrollTop, h = x.el.offsetHeight / 2; return t > -h && t < g.clientHeight - ui.dice.offsetHeight - h; };
   const after = k => { const n = scan.L.length; for (let j = 1; j <= n; j++) if (inView(scan.L[(k + j) % n])) return (k + j) % n; return (k + 1) % n; };
@@ -223,9 +226,10 @@
       if (++scan.idle > 14) { scanStop(); hush(1.2); S.nap = true; if (E.state.audioOn) say('點一下繼續聽'); return; }      // 放著沒人碰：停下來，不要一直抓歌
       const n = scan.L.length, at = scan.hover ? scan.L.indexOf(scan.hover) : -1; scan.k = at >= 0 ? at : after(scan.k); const x = scan.L[scan.k], c = x.next || repOf(x.id, others(x)); x.next = null; if (!c) { if (++miss >= n) return; continue; } miss = 0;
       const [buf] = await Promise.all([Promise.race([may() && !quick ? clipOf(c) : null, wait(2200)]), Promise.race([E.wait(c), wait(2200)])]); if (k !== scan.tok) return;
-      quick = false; played.add(c.i); scan.cur = { x, c }; for (const y of scan.L) y.el.classList.toggle('on', y === x); x.el.style.setProperty('--cc', E.colors[c.cell]); x.el.style.setProperty('--ms', scan.ms + 'ms');
-      lit(maskOf(x.id)); glide(c); pin(c, x); setTimeout(() => { if (k === scan.tok) { if (buf) sing(c, buf); else if (E.state.audioOn && !E.mute(c) && may()) void clipOf(c).then(b => { if (k === scan.tok && scan.cur?.c === c && b) sing(c, b); }); } }, 90);
-      prep(scan.hover === x ? x : scan.L[after(scan.k)], true); await wait(scan.ms);
+      const air = CLIP.cur?.c === c ? CLIP.cur : null, ms = air ? clamp((air.t0 + air.buf.duration - air.a.currentTime) * 1000 - 300, 2600, scan.ms) : scan.ms;      // 從上一層帶下來的：已經在唱了，唱完就換
+      quick = false; played.add(c.i); scan.cur = { x, c }; x.last = c; for (const y of scan.L) y.el.classList.toggle('on', y === x); x.el.style.setProperty('--cc', E.colors[c.cell]); x.el.style.setProperty('--ms', ms + 'ms');
+      lit(maskOf(x.id)); glide(c); pin(c, x); setTimeout(() => { if (k === scan.tok && CLIP.cur?.c !== c) { if (buf) sing(c, buf); else if (E.state.audioOn && !E.mute(c) && may()) void clipOf(c).then(b => { if (k === scan.tok && scan.cur?.c === c && b && CLIP.cur?.c !== c) sing(c, b); }); } }, 90);
+      prep(scan.hover === x ? x : scan.L[after(scan.k)], true); await wait(ms);
       for (let i = 0; k === scan.tok && holdPin(); await wait(80)) if (!CLIP.cur && buf && i < 3) { i++; sing(c, buf); }      // 正按著、滑鼠停在上面、鍵盤走到：這張先不要換走，唱完就再唱一次
     }
   }
@@ -234,20 +238,20 @@
     const node = NODE.get(id), root = !id; ui.sheet.classList.remove('off'); ui.ask.hidden = false; ui.land.hidden = true; ui.app.classList.add('sky-ask'); ui.app.classList.remove('sky-landed');
     ui.ttl.textContent = root ? '想聽哪一種？' : node.zh; ui.backT.textContent = root ? '找一張來聽' : node.up.id ? node.up.zh : '全部類型'; ui.path.textContent = ''; sub();
     const n = node.kids.length, L = node.kids.map(k => ({ id: k.id, zh: k.zh, kids: k.kids.length })), order = L.map((_, i) => i).sort(() => Math.random() - .5); ui.grid.innerHTML = ''; ui.grid.scrollTop = 0;
-    L.forEach((x, i) => { const b = x.el = mk('<button type="button" class="cell"><span></span></button>'); x.zh.split(' / ').forEach((t, j, A) => { const p = document.createElement('i'); p.textContent = t + (j < A.length - 1 ? ' /' : ''); if (j) b.firstChild.append(' '); b.firstChild.append(p); }); b.style.setProperty('--d', order[i] * (n > 6 ? 20 : 40) + 'ms'); b.onclick = e => tap(x, e); b.onpointermove = e => { if (e.pointerType === 'mouse' && S.mv && scan.hover !== x) dwell(x, true); }; b.onpointerleave = b.onblur = () => dwell(x, false); b.onfocus = () => { if (b.matches(':focus-visible')) dwell(x, true); }; ui.grid.appendChild(b); });
+    L.forEach((x, i) => { const b = x.el = mk('<button type="button" class="cell"><span></span></button>'); x.zh.split(' / ').forEach((t, j, A) => { const p = document.createElement('i'); p.textContent = t + (j < A.length - 1 ? ' /' : ''); if (j) b.firstChild.append(' '); b.firstChild.append(p); }); b.style.setProperty('--d', order[i] * (n > 6 ? 20 : 40) + 'ms'); b.onclick = e => tap(x, e); b.onpointermove = e => { if (e.pointerType === 'mouse' && S.mv && scan.hover !== x) dwell(x, true); }; b.onpointerleave = b.onblur = () => dwell(x, false); b.onfocus = () => { if (byKey(b)) dwell(x, true); }; ui.grid.appendChild(b); });
     { const b = mk('<button type="button" class="cell dice"><img alt=""><span></span></button>'); b.firstChild.src = BASE + 'tune/key-rand.png'; b.lastChild.textContent = root ? '都可以，隨便一張' : '就這一類，隨便一張'; b.style.setProperty('--d', n * 20 + 'ms'); b.onclick = e => tap({ id, el: b, dice: true }, e); ui.grid.appendChild(ui.dice = b); }
     scan.L = L; scan.k = -1; scan.cur = scan.hover = null; clearTimeout(scan.ht); S.busy = false; S.far = false; ui.app.classList.remove('sky-far'); ui.live.textContent = ''; plateHide(true); S.drawn = now(); requestAnimationFrame(() => requestAnimationFrame(() => { S.drawn = now(); })); fit();
     if (from) { const r = ui.ttl.getBoundingClientRect(), f = from.size / parseFloat(getComputedStyle(ui.ttl).fontSize); ui.ttl.animate([{ transform: `translate(${from.x - r.left}px,${from.y - r.top}px) scale(${f})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); }      // 按的那幾個字滑上去變標題
   }
   function sub() {
     if (!ui.sub || S.mode !== 'ask') return; const on = E.state?.audioOn, n = ready && NODE.size ? maskOf(S.node).n : 0;
-    ui.sub.textContent = S.miss ? '剛剛沒載到，再按一次' : !S.node ? (on ? '每顆星是一張唱片，喜歡正在唱的就點封面' : '每顆星是一張唱片，喜歡哪張就點封面') : n && (!deep(S.node) || subsOK) ? `一共 ${nf(n)} 張，再選細一點` : '再選細一點';
+    ui.sub.textContent = S.miss === S.node ? '剛剛沒載到，再按一次' : !S.node ? (on ? '每顆星是一張唱片，喜歡正在唱的就點封面' : '每顆星是一張唱片，喜歡哪張就點封面') : n && (!deep(S.node) || subsOK) ? `一共 ${nf(n)} 張，再選細一點` : '再選細一點';
   }
   // 格子排幾欄：封面跟名字至少要留 200 px，排不下就換三欄，再不行就讓格子自己捲
   function fit() {
     if (!ui.root) return; const R = ui.root, W = R.clientWidth, h = R.clientHeight; if (!W || !h) return; S.top = parseFloat(getComputedStyle(R).paddingTop) || 0; const side = S.side = W > h && h <= 600 && W >= 560, desk = !side && W >= 900 && W > h, wide = !side && W >= 760, n = ui.grid.children.length - 1; ui.grid.style.maxHeight = '';
     if (!ui.ask.hidden && n > 0) {
-      for (const k of side ? [2, 3] : desk ? [2] : wide ? [n > 8 ? 4 : 3] : n < 3 ? [2] : [2, 3]) { const room = k - n % k; ui.grid.className = 'sky-grid sky-scroll c' + k; ui.dice.style.gridColumn = n % k && (room > 1 || k !== 3) ? 'span ' + room : '1/-1'; if (side || desk ? ui.dice.offsetTop + ui.dice.offsetHeight - ui.grid.offsetTop <= ui.grid.clientHeight + 1 : h - ui.sheet.offsetHeight >= (h < 600 ? 196 : 236) + S.top) break; }
+      for (const k of side ? [2, 3] : desk ? [2] : wide ? [n > 8 ? 4 : 3] : n < 3 ? [2] : [2, 3]) { const room = k - n % k; ui.grid.className = 'sky-grid sky-scroll c' + k + (scan.L.every(x => x.zh.length < 7) ? ' short' : ''); ui.dice.style.gridColumn = n % k && (room > 1 || k !== 3) ? 'span ' + room : '1/-1'; if (side || desk ? ui.dice.offsetTop + ui.dice.offsetHeight - ui.grid.offsetTop <= ui.grid.clientHeight + 1 : h - ui.sheet.offsetHeight >= (h < 600 ? 196 : 236) + S.top) break; }
       const over = side || desk ? 0 : 196 + S.top - (h - ui.sheet.offsetHeight); if (over > 0) ui.grid.style.maxHeight = Math.max(120, ui.grid.offsetHeight - over) + 'px';
       if (ui.dice.offsetTop + ui.dice.offsetHeight - ui.grid.offsetTop > ui.grid.clientHeight + 1) ui.grid.classList.add('more');      // 還是放不下：自己捲，「隨便一張」貼在底下，看得出上面還有
     }
@@ -256,24 +260,29 @@
   // 焦點在這個畫面裡、沒有焦點、或停在剛收起來的東西上：可以把它移到新的標題或按鈕；停在別處就不搶
   const held = () => { const a = document.activeElement; return !a || a === document.body || ui.root.contains(a) || !a.getClientRects().length; };
   function ask(id, o = {}) {
-    tok++; Object.assign(S, { mode: 'ask', node: id, at: null, here: false, trail: 0, sys: false, ended: false, nap: false, due: null }); say(''); const mine = held();
+    tok++; if (S.miss !== id) S.miss = null; Object.assign(S, { mode: 'ask', node: id, at: null, here: false, trail: 0, sys: false, ended: false, nap: false, due: null }); say(''); const mine = held();
     sheet(id, o.from); if (mine && !o.first) ui.h2.focus({ preventScroll: true }); if (ready) { outside(); dress(o); }
   }
   // 退到外面看整片
   function outside() { const F = E.fly; H.idle = H.notap = true; uncarry(); F.goal = null; E.stopAll(); E.aim(); F.over = true; F.path.length = 0; E.path(); E.map(); toLay(0, 520); }
-  function dress(o = {}) {
+  const homeOf = c => { const h = c.h.toString(36); let j = scan.L.findIndex(x => (reps[x.id] || []).includes(h)); if (j < 0) j = scan.L.findIndex(x => isIn(c, x.id)); return j >= 0 && inView(scan.L[j]) ? j : -1; };
+  function dress(o = {}) {      // o.keep：從上一層帶下來的那張
     const id = S.node; lit(maskOf(id)); sub(); if (!o.keep) pinDrop(); if (!subsOK && deep(id)) loadSubs().then(() => { if (S.live && S.mode === 'ask' && S.node === id) { sub(); if (!scan.cur) lit(maskOf(id)); } }, () => {});
-    scan.L.forEach(x => prep(x)); scanGo(rnd(scan.L.length), o.keep ? 2300 : E.fly.g < .9 ? 1000 : 250);
+    const j = o.keep ? homeOf(o.keep) : -1; if (j >= 0) scan.L[j].next = o.keep; scan.L.forEach(x => prep(x));
+    if (j >= 0) scanGo(j, 900, true); else scanGo(rnd(scan.L.length), o.keep ? 2300 : E.fly.g < .9 ? 1000 : 250);
   }
 
   // 按了一格：還有下一層就往下走，沒有就飛進去
   function tap(x, e) {
-    if (S.busy || S.mode !== 'ask' || (e?.timeStamp || now()) - S.drawn < 340) return; S.busy = true; S.miss = false; const before = snap(), k = ++tok; cfg.step?.(() => put(before)); touched();      // 連按兩下，第二下會落在剛換上來的下一層：頭 0.34 秒不收（看手指碰到螢幕的時間，手機慢的時候那一下會晚很久才輪到）
+    if (S.busy || S.mode !== 'ask' || (e?.timeStamp || now()) - S.drawn < 340) return; S.busy = true; S.miss = null; const before = snap(), k = ++tok; cfg.step?.(() => put(before)); touched();      // 連按兩下，第二下會落在剛換上來的下一層：頭 0.34 秒不收（看手指碰到螢幕的時間，手機慢的時候那一下會晚很久才輪到）
     x.el.classList.add('hit'); for (const y of ui.grid.children) if (y !== x.el) setTimeout(() => y.classList.add('gone'), rnd(110));
     if (x.dice || !x.kids) { void go(x.id); return; }
-    const r = x.el.querySelector('span').getBoundingClientRect(), from = { x: r.left, y: r.top, size: parseFloat(getComputedStyle(x.el).fontSize) }, same = scan.cur?.x === x; scanStop();
-    if (ready && !same) { const c = x.next || repOf(x.id); if (c) { clipDrop(c.i); hush(.5); pin(c); glide(c); played.add(c.i); void clipOf(c).then(b => { if (b && S.live && S.mode === 'ask' && (k === tok || S.node === x.id) && pins.some(p => p.c === c && !p.dead)) sing(c, b); }); } }      // 封面當場換成這一格的，聲音到了再唱
-    setTimeout(() => { if (k === tok && S.live) ask(x.id, { from, keep: ready }); }, 190);
+    const r = x.el.querySelector('span').getBoundingClientRect(), from = { x: r.left, y: r.top, size: parseFloat(getComputedStyle(x.el).fontSize) }, same = scan.cur?.x === x, c = !ready ? null : same ? scan.cur.c : x.last || x.next || repOf(x.id); scanStop();      // x.last：聽到喜歡的、手伸過去時已經輪到下一格，按下去就是剛剛那張
+    if (c) {      // 封面當場換成這一格的，聲音到了再唱
+      clipDrop(c.i); if (!same) { hush(.5); pin(c); glide(c); played.add(c.i); }
+      if (CLIP.cur?.c !== c) void clipOf(c).then(b => { if (b && CLIP.cur?.c !== c && S.live && S.mode === 'ask' && (k === tok || S.node === x.id) && pins.some(p => p.c === c && !p.dead)) sing(c, b); });
+    }
+    setTimeout(() => { if (k === tok && S.live) ask(x.id, { from, keep: c }); }, 190);
   }
   function tapPin(c, x) { if (S.busy || S.mode !== 'ask') return; S.busy = true; const before = snap(); ++tok; cfg.step?.(() => put(before)); touched(); void go(x ? x.id : S.node, c); }
 
@@ -283,10 +292,10 @@
     const k = ++tok; S.range = range; scanStop(); clipDrop(card?.i);
     if (!settled(range) && !card) {      // 星圖或分類還在載：先等，不要按了沒反應
       S.mode = 'wait'; ui.sub.textContent = '星圖還在載，馬上好'; let ok = true; try { await booted; if (deep(range)) await loadSubs(); } catch (_) { ok = false; } if (k !== tok || !S.live) return;
-      if (!ok) { S.miss = true; cfg.back?.(1); return; }      // 剛剛記的那一步也退掉
+      if (!ok) { S.miss = S.node; cfg.back?.(1); return; }      // 剛剛記的那一步也退掉
     }
     const c = card || draw(range); if (!c) { cfg.back?.(1); return; } Object.assign(S, { mode: 'fly', at: c, here: false, trail: 1, sys: !card, ended: false, still: false });
-    ui.sheet.classList.add('off'); ui.backT.textContent = '回去選'; crumb(range); if (card) carry(c); else hush(1.4);
+    ui.sheet.classList.add('off'); say(''); ui.backT.textContent = '回去選'; crumb(range); if (card) carry(c); else hush(1.4);
     await Promise.race([E.wait(c), wait(700)]); if (k !== tok || !S.live) return;
     lit(maskOf(range)); if (!settled(range)) loadSubs().then(() => { if (S.live && S.range === range && (S.mode === 'fly' || S.mode === 'land')) lit(maskOf(range)); }, () => {});      // 分類晚到：到了再收成這一格的
     setTimeout(() => { if (k === tok) pinDrop(); }, 260); H.idle = false; want.dive = now() + 2300; toLay(1, 900); setTimeout(() => { if (k === tok) ui.app.classList.remove('sky-ask'); }, 1500); void E.to(c, { far: true });
@@ -294,20 +303,24 @@
   // 正在唱的那張就是要去的那張：歌不要斷，引擎從同一個位置接下去
   function carry(c) { const v = CLIP.cur; uncarry(); if (v?.c === c && !c.clip) { c.clip = v.buf; c.onAir = v.t0; c.onAirCtx = v.a; S.carry = c; } else hush(1.2); }
   function uncarry() { if (S.carry) { S.carry.clip = null; S.carry = null; } }
+  // 剛落在這張、歌正要唱（黃框打開店裡那張時問：接著唱，不要兩邊搶）
+  const soon = () => S.live && S.mode === 'land' && S.here && !S.ended && !S.nap && !S.due && now() - S.got < 2500 && E.state.audioOn && !E.mute(S.at) ? S.at.card : null;
   // 往另一張去了（點的、抽的、用手拖過去的都算）：記一步。還沒到就又換的那張不算，免得上一頁退到沒看過的地方
   function enter(c) {      // 逛超過 30 張：不再多記，把最舊的那張讓出來（瀏覽器一共只記 50 筆，塞滿了會退不回選單）
-    if (c === S.at || S.mode !== 'land') return; if (S.here) { const before = snap(), undo = () => put(before); if (S.trail < 30) { cfg.step?.(undo); S.trail++; } else cfg.slide?.(S.trail - 1, undo); } S.at = c; S.here = S.ended = S.still = S.nap = false; uncarry(); if (S.mode === 'land') tip('');
+    if (c === S.at || S.mode !== 'land') return; if (S.here) { const before = snap(), undo = () => put(before); if (S.trail < 30) { cfg.step?.(undo); S.trail++; } else cfg.slide?.(S.trail - 1, undo); } S.at = c; S.here = S.ended = S.still = S.nap = false; uncarry(); ui.shop.hidden = true; if (S.mode === 'land') tip('');
   }
   function arrive(c) {
-    if (S.mode !== 'land' && S.mode !== 'fly') return; if (S.mode === 'fly') { S.at = c; S.mode = 'land'; } enter(c); S.here = true; S.ended = false; H.notap = false; seen.add(c.i);
+    if (S.mode !== 'land' && S.mode !== 'fly') return; if (S.mode === 'fly') { S.at = c; S.mode = 'land'; } if (S.nap) { S.nap = false; say(''); } enter(c); S.here = true; S.got = now(); S.ended = false; H.notap = false; seen.add(c.i);
     if (S.sys) { S.sys = false; cfg.drew?.(c.card, c.pic || latePic(c)); } landUI();
   }
   function next() {
-    if (!settled(S.range)) { const k = tok; ui.tip.hidden = false; tip('分類還在載，馬上好'); loadSubs().then(() => { if (k === tok && S.live && S.mode === 'land') { tip(''); next(); } }, () => { if (k === tok) tip('剛剛沒載到，再按一次'); }); return; }
-    const c = draw(S.range); if (!c) { tip('這一類目前就這一張'); return; } const k = ++tok; S.last = document.activeElement === ui.more ? ui.more : null; ui.keys.classList.add('busy'); setTimeout(() => ui.keys.classList.remove('busy'), 900);
+    if (!settled(S.range)) { const k = tok, at = S.at; ui.tip.hidden = false; tip('分類還在載，馬上好'); loadSubs().then(() => { if (k === tok && S.live && S.mode === 'land' && S.at === at) { tip(''); next(); } }, () => { if (k === tok && S.at === at) tip('剛剛沒載到，再按一次'); }); return; }
+    const c = draw(S.range); if (!c) { tip('這一類目前就這一張'); return; } ui.shop.hidden = true; const k = ++tok; S.last = document.activeElement === ui.more ? ui.more : null; ui.keys.classList.add('busy'); setTimeout(() => ui.keys.classList.remove('busy'), 900);
     void Promise.race([E.wait(c), wait(500)]).then(() => { if (k !== tok || !S.live || S.mode !== 'land') return; void E.to(c, { far: true }); S.sys = true; });
   }
-  const HOW = '點旁邊的接著逛，也可以用手拖著飛';
+  const HOW = '點旁邊的接著逛，也可以用手拖著飛', DUD = '這首載不下來，先逛旁邊的', DONE = '唱完了，點旁邊的接著聽';
+  // 真的唱起來了（網路好了、關掉聲音又打開）：「載不下來」「唱完了」那句就收掉
+  let ear = null; function listen() { ear ||= P()?.onStateChange?.(s => { if (s?.status === 'playing' && S.live && S.mode === 'land' && [DUD, DONE].includes(ui.tip?.textContent)) tip(HOW); }); }
   function landUI() {
     const c = S.at, k = c.card, mine = held(); S.far = false; ui.app.classList.remove('sky-ask', 'sky-far'); ui.app.classList.add('sky-landed'); ui.ask.hidden = true; ui.land.hidden = false; ui.sheet.classList.remove('off'); plateHide(false);
     ui.backT.textContent = '回去選'; crumb(S.range); ui.prev.hidden = S.trail < 2; shopLine(); { const [b, s, p] = ui.info.children; b.textContent = k.album; s.textContent = k.artist + (k.year ? '　' + k.year : '') + (c.song ? '　♪ ' + c.song : ''); p.textContent = c.hook || ''; } tip(E.mute(c) ? '這張沒有試聽，旁邊的都有' : ++S.lands < 5 ? HOW : '');
@@ -373,10 +386,10 @@
       <div class="sky-land" hidden><div class="info" aria-hidden="true"><b></b><span></span><p></p></div><div class="line"><p class="tip"></p><a class="shop" hidden></a></div><div class="keys"><button type="button" class="prev" hidden>上一張</button><button type="button" class="open">翻開這張</button><button type="button" class="more">再抽一張</button></div></div></div>
       <div class="sky-live" role="status" aria-live="polite"></div></div>`), $ = s => r.querySelector(s);
     Object.assign(ui, { root: r, back: $('.sky-back'), backT: $('.sky-back .t'), path: $('.sky-path'), spk: $('.sky-spk'), say: $('.say'), pins: $('.sky-pins'), names: $('.sky-names'), sheet: $('.sky-sheet'), ask: $('.sky-box'), h2: $('h2'), ttl: $('.ttl'), sub: $('h2 small'), grid: $('.sky-grid'), land: $('.sky-land'), info: $('.info'), tip: $('.tip'), shop: $('.shop'), keys: $('.keys'), prev: $('.prev'), open: $('.open'), more: $('.more'), live: $('.sky-live') });
-    ui.back.onclick = goBack; ui.prev.onclick = () => cfg.back?.(1); ui.more.onclick = next; ui.open.onclick = () => { if (S.mode === 'land') E.el.draw.click(); };
+    ui.back.onclick = goBack; ui.prev.onclick = () => { if (S.trail > 1) cfg.back?.(1); }; ui.more.onclick = next; ui.open.onclick = () => { if (S.mode === 'land') E.el.draw.click(); };
     let had = false; ui.spk.addEventListener('pointerdown', () => { had = asks(); }); ui.spk.onclick = e => { const told = e.detail ? had : asks(), mum = E.blocked && S.mode === 'land'; had = false; const on = E.state.audioOn; if (on && told) { touched(); if (mum) E.replay(); return; } if (on && mum) { E.replay(); return; } E.sound(!on, true); if (!on) { S.still = false; S.touch = now(); if (S.mode === 'ask' && !S.busy) replay(60); } };
     app.parentElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = e.clientX + ',' + e.clientY; S.mv = !!S.mk && S.mk !== k; S.mk = k; }, { capture: true, passive: true });      // 畫面在滑鼠底下換掉，瀏覽器也會說「滑鼠動了」：位置真的變了才算
-    for (const ev of ['pointerup', 'keydown']) app.parentElement.addEventListener(ev, e => { if (!S.live || ui.spk.contains(e.target)) return; touched(); if (ev === 'pointerup' && !e.target.closest('button')) lateTap(e); }, { capture: true, passive: true });
+    for (const ev of ['pointerup', 'keydown']) app.parentElement.addEventListener(ev, e => { if (!S.live || ui.spk.contains(e.target)) return; touched(); if (ev === 'pointerup' && !e.target.closest('button') && !E.fly.grab) lateTap(e); }, { capture: true, passive: true });
     app.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !S.live) return; const L = E.el.lay, b = L.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let on = false; if (S.mode === 'land') for (const m of E.nodes.values()) if (+m.op > .3 && Math.abs(x - m.sx) < m.sz / 2 && Math.abs(y - m.sy) < m.sz / 2) { on = true; break; } L.style.cursor = on ? 'pointer' : ''; }, { passive: true });
     app.appendChild(r); plateLive('off'); new ResizeObserver(() => { const w = ui.root.clientWidth, k = w + 'x' + ui.root.clientHeight; if (!w || k === S.box) return; S.box = k; fit(); if (S.mode === 'land' || S.mode === 'fly') crumb(S.range); if (ready && S.live) { E.size(); names.of = null; } }).observe(r); ui.spk.setAttribute('aria-pressed', String(!!E.state.audioOn));
   }
@@ -385,7 +398,7 @@
   function wake() { S.live = true; HTML.classList.add('sky-on'); P()?.setGuest?.(guest); }
   function open() {
     if (!document.getElementById('skyStyle')) { const s = document.createElement('style'); s.id = 'skyStyle'; s.textContent = CSS; document.head.appendChild(s); }
-    tok++; S.hold = S.fresh = true; S.mode = 'ask'; S.node = ''; S.at = null; wake(); T.sky.on(H); const p = T.start(); mount(); S.hold = false; shown.clear(); RING.clear(); void cfg.shop?.().then(() => { if (S.live && S.mode === 'land') shopLine(); }, () => {});
+    tok++; S.miss = null; S.hold = S.fresh = true; S.mode = 'ask'; S.node = ''; S.at = null; wake(); listen(); T.sky.on(H); const p = T.start(); mount(); S.hold = false; shown.clear(); RING.clear(); void cfg.shop?.().then(() => { if (S.live && S.mode === 'land') shopLine(); }, () => {});
     if (E.built && !ready) { boot(); if (!S.live) return; }      // 先玩過頻率光譜，引擎早就建好了：不會有人來叫開機，自己來
     menu(); void p.then(() => { if (!E.built) fail('星圖載不到'); });
   }
@@ -393,7 +406,7 @@
     if (NODE.size) { ask(S.node, { first: true }); return; }
     const k = tok; ui.ttl.textContent = '想聽哪一種？'; ui.backT.textContent = '找一張來聽'; sub(); loadTree().then(() => { if (k === tok && S.live) ask('', { first: true }); }, () => fail('分類載不到'));
   }
-  function resume() { wake(); T.start(); if (S.mode === 'wait' || (S.mode === 'ask' && !scan.L.length)) menu(); }      // 還在載就離開過：回來把選單畫出來
+  function resume() { wake(); T.start(); if (S.mode === 'wait') void go(S.range); else if (S.mode === 'ask' && !scan.L.length) menu(); }      // 還在載就離開過：回來接著等，或把選單畫出來
   function leave() { if (!S.live) return; S.live = false; tok++; scanStop(); hush(.3); clipDrop(); say(''); S.nap = false; S.due = null; HTML.classList.remove('sky-on'); P()?.setGuest?.(null); T.stop(); }
   function release() { if (!T.sky.used) return; leave(); pins.forEach(p => p.el.remove()); pins = []; uncarry(); if (ui.app) { plateLive('polite'); plateHide(false); if (E.el.lay) E.el.lay.style.cursor = ''; ui.root.remove(); ui.app.classList.remove('sky-host', 'sky-ask', 'sky-landed', 'sky-far'); } S.mode = 'off'; S.far = false; T.sky.off(); }
   function retry() { if (/載不到/.test(S.dead)) S.dead = ''; }      // 上次只是網路斷了：下次從別頁進來再試一次（開不了 3D 的就不試）
@@ -414,7 +427,7 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
 .sky-top{position:relative;z-index:4;display:flex;align-items:center;gap:4px;height:50px;padding:0 6px}
 .sky-back{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0 8px!important;font-size:15px!important}
 .sky-back .t,.sky-path:not(:empty){background:#060609c7;padding:1px 5px}
-.sky-path{flex:1;min-width:0;font-size:13px;color:#cfc6a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sky-path{flex:0 1 auto;min-width:0;font-size:13px;color:#cfc6a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sky-spk{flex:none;display:flex;align-items:center;gap:7px;height:44px;min-width:44px;justify-content:flex-end;padding:0 10px!important;margin-left:auto!important}
 .sky-spk svg{width:22px;height:22px;display:block}.sky-spk .x{display:none}.sky-spk[aria-pressed="false"] .w{display:none}.sky-spk[aria-pressed="false"] .x{display:block}.sky-spk[aria-pressed="false"] svg{color:#a59c80}
 .sky-spk .say{font-size:14px;background:#e9e2c8;color:#141210;padding:4px 9px}.sky-spk .say:empty{display:none}
@@ -422,10 +435,10 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
 .sky-pin{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;--s:104px}
 .sky-pin>button{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2)!important;background:#17161a;outline:2px solid #fff3c8;box-shadow:0 0 0 3px #060609,0 0 34px 4px #ffd9882e;animation:skyIn .34s cubic-bezier(.2,.9,.3,1.15);transition:width .3s cubic-bezier(.4,0,.7,.4),height .3s cubic-bezier(.4,0,.7,.4),margin .3s cubic-bezier(.4,0,.7,.4),opacity .3s}
 .sky-pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.sky-pin img:nth-child(2),.sky-pin img:only-child{opacity:0;transition:opacity .16s}.sky-pin img.ok,.sky-pin img:first-child:not(:only-child){opacity:1!important}
-.sky-pin.out>button{width:12px;height:12px;margin:-6px 0 0 -6px!important;opacity:0;pointer-events:none}.sky-pin .cap{transition:opacity .2s}.sky-pin.out .cap{opacity:0}
-.sky-pin .cap{position:absolute;top:calc(var(--s)/2 + 7px);left:0;transform:translateX(-50%);width:max-content;max-width:min(270px,86vw);text-align:center;line-height:1.4}
+.sky-pin.out>button{width:12px;height:12px;margin:-6px 0 0 -6px!important;opacity:0;pointer-events:none}.sky-pin .cap{transition:opacity .2s}.sky-pin.out .cap{opacity:0;pointer-events:none}
+.sky-pin .cap{cursor:pointer;pointer-events:auto;position:absolute;top:calc(var(--s)/2 + 7px);left:0;transform:translateX(-50%);width:max-content;max-width:min(270px,86vw);text-align:center;line-height:1.4}
 .sky-pin .cap{animation:skyCap .24s .1s both}.sky-pin.out .cap{animation:none}
-.sky-pin b,.sky-pin i{display:block;width:fit-content;max-width:100%;margin:0 auto;font-weight:400;font-style:normal;background:#060609dc;padding:0 6px 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sky-pin b{font-size:14px;color:#fff3c8}.sky-pin i{font-size:13px;color:#e0d7b6}
+.sky-pin b,.sky-pin i{display:block;width:fit-content;max-width:100%;margin:0 auto;font-weight:400;font-style:normal;background:#060609dc;padding:0 6px 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sky-pin.l .cap{text-align:left}.sky-pin.l .cap>*{margin-left:0}.sky-pin.r .cap{text-align:right}.sky-pin.r .cap>*{margin-right:0}.sky-pin b{font-size:14px;color:#fff3c8}.sky-pin i{font-size:13px;color:#e0d7b6}
 @keyframes skyIn{from{transform:scale(.2);opacity:0}}@keyframes skyCap{from{opacity:0}}
 .sky-sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:30px 14px calc(env(safe-area-inset-bottom,0px) + 12px);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .28s}
 .sky-ask .sky-sheet{background:linear-gradient(#06060900,#060609dd 30px,#060609f4 84px)}
@@ -433,7 +446,7 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
 .sky h2{margin:0 2px 10px;font-weight:400;font-size:22px;line-height:1.3;color:#fff3c8}
 .sky h2 .ttl{display:inline-block;transform-origin:0 0}.sky h2 small{display:block;font-size:14px;line-height:1.45;color:#cfc6a6;margin-top:1px}
 .sky-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#8a7a55 transparent}
-.sky-grid{grid-auto-rows:max-content}.sky-grid.more .dice{position:sticky;bottom:0;z-index:1;grid-column:1/-1!important;background:#0b0a0e;box-shadow:0 0 0 1px #060609,0 -14px 16px 2px #060609}
+.sky-grid{grid-auto-rows:max-content}.sky-grid:not(.more){scrollbar-width:none}.sky-grid:not(.more)::-webkit-scrollbar{display:none}.sky-grid.more{scroll-padding-bottom:62px}.sky-grid.more .dice{position:sticky;bottom:0;z-index:1;grid-column:1/-1!important;background:#0b0a0e;box-shadow:0 0 0 1px #060609,0 -14px 16px 2px #060609}
 .sky-grid.c3{grid-template-columns:repeat(3,1fr)}.sky-grid.c4{grid-template-columns:repeat(4,1fr)}
 .sky .cell{position:relative;min-height:46px;padding:5px 8px 5px 25px;border:1px solid #8a7a5599;background:#0b0a0ed9;display:flex;align-items:center;gap:9px;text-align:left;font-size:16px;line-height:1.24;overflow:hidden;touch-action:pan-y;animation:skyCell .28s both;animation-delay:var(--d,0ms);transition:border-color .18s,background .18s,color .18s,opacity .16s}
 .cell span{overflow-wrap:anywhere;text-wrap:balance}.cell span i{display:inline-block;font-style:normal;max-width:100%}
@@ -459,8 +472,8 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
 .sky-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sky-far .sky,.sky-ask .sky-pin.out{pointer-events:none}
 .sky .cell.dice{font-size:15px}
-@media (max-height:600px) and (orientation:portrait){.sky-host .fly-plate p{display:none}}
-@media (min-width:760px){.sky-sheet{left:50%;right:auto;width:760px;margin-left:-380px}.sky .cell{min-height:48px}.sky-grid.c3 .cell:not(.dice){font-size:16px;padding:5px 8px 5px 25px}.sky-grid.c3 .cell:not(.dice)::before{left:10px}.sky .nm{font-size:13px;line-height:16px}}
+@media (max-height:600px){.sky-host .fly-plate p{display:none}}
+@media (min-width:760px){.sky-sheet{left:50%;right:auto;width:760px;margin-left:-380px}.sky .cell{min-height:48px}.sky-grid.c3 .cell:not(.dice){font-size:16px;padding:5px 8px 5px 25px}.sky-grid.c3 .cell:not(.dice)::before{left:10px}.sky .nm{font-size:13px;line-height:16px}.sky-host .fly-plate .s{font-size:14px;line-height:17px}}
 @media (min-width:900px) and (orientation:landscape) and (min-height:601px){
 .sky-ask .sky-sheet{left:auto;right:0;top:0;bottom:0;width:clamp(400px,38vw,540px);margin:0;padding:56px clamp(20px,2.5vw,40px) 24px 44px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#06060900,#060609d9 70px,#060609f0)}
 .sky-ask .sky-box{display:flex;flex-direction:column;min-height:0;max-height:100%}.sky-ask .sky-grid{min-height:0}.sky h2{font-size:26px;margin-bottom:16px}.sky h2 small{font-size:15px}.sky .cell{min-height:52px}.sky-grid{gap:8px}}
@@ -469,7 +482,7 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px){
 .sky-host .tune-stage{margin-left:env(safe-area-inset-left,0px);width:calc(54% - env(safe-area-inset-left,0px))}.sky-pins,.sky-names{left:env(safe-area-inset-left,0px);right:46%}.sky-host .tune-msg{height:100%}
 .sky-sheet{left:54%;right:0;top:calc(env(safe-area-inset-top,0px) + 46px);width:auto;margin:0;padding:4px calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 8px) 12px;display:flex;flex-direction:column;justify-content:center;background:none!important}
-.sky-box{display:flex;flex-direction:column;min-height:0;max-height:100%}.sky h2{margin-bottom:6px;font-size:18px}.sky h2 small{display:inline-block;white-space:nowrap;margin-left:9px;font-size:12.5px}.sky-grid.c3 .cell:not(.dice){font-size:12.5px;padding:3px 2px 3px 15px}.sky-grid.c3 .cell:not(.dice)::before{left:5px}.sky-grid{min-height:0}.sky-host .fly-plate{display:none}.sky-land{width:100%}.sky-land .info{display:block;margin:0 2px 12px}.info b,.info span{display:block;font-weight:400}.info b{font-size:20px;line-height:1.25;color:#fff3c8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.info span{font-size:13px;color:#cfc6a6;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.info p{margin:9px 0 0;font-size:15px;line-height:1.45}.sky-land .line{justify-content:flex-start;min-height:36px}.sky-land .tip{text-align:left}.sky-land .tip:not(:empty){padding:0 2px}.sky-back{padding-left:calc(env(safe-area-inset-left,0px) + 8px)!important}}
+.sky-box{display:flex;flex-direction:column;min-height:0;max-height:100%}.sky h2{margin-bottom:6px;font-size:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}.sky h2 small{white-space:nowrap;margin:0;font-size:12.5px}.sky-grid.c3 .cell:not(.dice){font-size:12.5px;padding:3px 2px 3px 15px}.sky-grid.c3 .cell:not(.dice)::before{left:5px}.sky-grid.c3.short .cell:not(.dice){font-size:15px;padding-left:18px}.sky .cell.dice{font-size:14px;padding:4px 2px 4px 7px;gap:6px}.cell.dice img{width:22px;height:22px}.cell.dice span{word-break:keep-all}.sky-grid{min-height:0;gap:4px}.sky-host .fly-plate{display:none}.sky-land{width:100%}.sky-land .info{display:block;margin:0 2px 12px}.info b,.info span{display:block;font-weight:400}.info b{font-size:20px;line-height:1.25;color:#fff3c8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.info span{font-size:13px;color:#cfc6a6;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.info p{margin:9px 0 0;font-size:15px;line-height:1.45}.sky-land .line{justify-content:flex-start;min-height:36px}.sky-land .tip{text-align:left}.sky-land .tip:not(:empty){padding:0 2px}.sky-back{padding-left:calc(env(safe-area-inset-left,0px) + 8px)!important}}
 `;
 
   global.DipSky = {
@@ -480,6 +493,6 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
     // 專輯頁按「再抽一張」：退回星圖，再飛去下一張
     again() { S.again = true; cfg.back?.(1); },
     shown(on) { HTML.classList.toggle('sky-on', on && S.live); },
-    where: c => pathOf(S.range) || NODE.get(main({ card: c }))?.zh || '', state: S, _: { scan, E, CLIP, NODE, geo, ringOf, draw, repOf, ui, want, H, lay, put, crumb, shopLine, get ready() { return ready; }, get subs() { return subsOK; }, get cards() { return C; } },
+    soon, where: c => pathOf(S.range) || NODE.get(main({ card: c }))?.zh || '', state: S, _: { scan, E, CLIP, NODE, geo, ringOf, draw, repOf, ui, want, H, lay, put, crumb, shopLine, get ready() { return ready; }, get subs() { return subsOK; }, get cards() { return C; } },
   };
 })(window);

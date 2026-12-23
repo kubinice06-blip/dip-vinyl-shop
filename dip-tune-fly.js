@@ -40,12 +40,12 @@
     }).catch(e => n < 2 ? wait(700 * (n + 1)).then(() => loadTable(n + 1)) : console.warn('[tune] 小表載不到，封面與試聽改照前一版的路查', e));
   }
   const tabKey = c => [c.x, c.y, c.z].reduce((s, v, k) => s * 8 + TAB.cut[k].filter(b => v >= b).length, 0);
-  // 這張的那一列：手上有就掛到卡上，還沒有就去載那一檔（載不到就算了，封面與試聽會照前一版的路去查）
+  // 這張的那一列：手上有就掛到卡上，還沒有就去載那一檔（載不到就算了，封面與試聽會照前一版的路去查；bad＝過 15 秒再逛到，重載一次）
   function tabNeed(c) {
-    if (c.row !== undefined) return c.row; if (!TAB.cut) return null;
-    const k = tabKey(c); let s = TAB.got.get(k);
-    if (!s) { s = { d: null, t: 0 }; TAB.got.set(k, s); const go = () => fetch(`${BASE}tune/t/${k}.json?v=${TAB.ver}`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { s.d = d; }).catch(() => { if (++s.t < 3) setTimeout(go, 1200 * s.t); else s.d = {}; }); const t = performance.now(); if (t - TAB.ft > 12) { TAB.ft = t; TAB.fn = 0; } TAB.fn++ < 2 ? go() : setTimeout(go, (TAB.fn >> 1) * 17); }
-    if (!s.d) return null; const r = s.d[c.h.toString(36)] || ['', '', '']; c.row = r; c.pic = r[0] ? picOf(r[0]) : ''; c.aud = r[1] ? audOf(r[1]) : ''; c.hook = r[2] || ''; c.song = r[3] && (!c.card.previewUrl || c.card.previewUrl === c.aud) ? r[3] : ''; if (c === FLY.f) psDraw(c); return r;
+    const now = performance.now(), old = c.row; if (old !== undefined && !(old.bad < now)) return old; if (!TAB.cut) return null;
+    const k = tabKey(c); let s = TAB.got.get(k); if (s && s.bad < now) s = null;
+    if (!s) { s = { d: null, t: 0 }; TAB.got.set(k, s); const go = () => fetch(`${BASE}tune/t/${k}.json?v=${TAB.ver}`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { s.d = d; }).catch(() => { if (++s.t < 3) setTimeout(go, 1200 * s.t); else { s.d = {}; s.bad = performance.now() + 15e3; } }); const t = performance.now(); if (t - TAB.ft > 12) { TAB.ft = t; TAB.fn = 0; } TAB.fn++ < 2 ? go() : setTimeout(go, (TAB.fn >> 1) * 17); }
+    if (!s.d) return null; const r = s.d[c.h.toString(36)] || ['', '', '']; if (s.bad) r.bad = s.bad; c.row = r; if (old) { if (s.bad) return r; c.coverTried = false; } c.pic = r[0] ? picOf(r[0]) : ''; c.aud = r[1] ? audOf(r[1]) : ''; c.hook = r[2] || ''; c.song = r[3] && (!c.card.previewUrl || c.card.previewUrl === c.aud) ? r[3] : ''; if (c === FLY.f) psDraw(c); return r;
   }
   async function tabWait(c) { for (let i = 0; i < 50 && TAB.cut && !tabNeed(c); i++) await wait(80); return c; }
   const unhex = s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/')); let o = ''; for (let i = 0; i < b.length; i++) o += b.charCodeAt(i).toString(16).padStart(2, '0'); return o; };
@@ -1615,7 +1615,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     let r = PICS.get(c.i); if (r) { PICS.delete(c.i); PICS.set(c.i, r); return r.ok ? r.im : null; }
     if (!c.pic || (picBusy > 9 && !urgent)) return null; const im = new Image(); r = { im, ok: false, fin: false }; PICS.set(c.i, r); picBusy++; im.referrerPolicy = 'no-referrer'; im.alt = ''; im.decoding = 'async'; im.draggable = false;
     const end = ok => { r.ok = ok; r.bad = !ok; if (!r.fin) { r.fin = true; picBusy--; } }; im.onload = () => { (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => end(!!im.naturalWidth)); };
-    im.onerror = () => { end(false); c.picBad = (c.picBad || 0) + 1; if (c.picBad === 1) setTimeout(() => PICS.delete(c.i), 900); else { c.pic = ''; PICS.delete(c.i); if (FLY.at === c || FLY.home?.has(c.i)) settleCover(c); } }; im.src = c.pic; setTimeout(() => { if (!r.fin) { r.fin = true; picBusy--; } }, 6000);
+    im.onerror = () => { end(false); c.picBad = (c.picBad || 0) + 1; if (c.picBad === 1) setTimeout(() => PICS.delete(c.i), 900); else { const was = c.pic; c.pic = ''; PICS.delete(c.i); if (FLY.at === c || FLY.home?.has(c.i)) settleCover(c); if (c.picBad < 9 || navigator.onLine === false) setTimeout(() => { if (c.pic) return; c.pic = was; if (!THUMB.get(c.i)?.ok) THUMB.delete(c.i); }, 8e3); } }; im.src = c.pic; setTimeout(() => { if (!r.fin) { r.fin = true; picBusy--; } }, 6000);
     if (PICS.size > 120) for (const k of [...PICS.keys()]) { if (PICS.size <= 100) break; if (!NODES.has(k)) PICS.delete(k); }
     return null;
   }
@@ -1874,7 +1874,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     el.mode.onclick = () => { state.radio = !state.radio; setModeUI(true); sfxClick(); radioToggled(); };
     el.mineBtn = host.querySelector('#tuneMineBtn'); el.mineBtn.onclick = mineToggle; syncMineUI();
     let dn0 = null; el.draw.addEventListener('pointerdown', () => { dn0 = { c: FLY.at || FLY.f, t: performance.now() }; });   // 還在滑的時候按：開按下去那一刻看到的那張
-    el.draw.onclick = () => { const c = (dn0 && performance.now() - dn0.t < 1200 && dn0.c) || FLY.at || FLY.f; dn0 = null; if (!c) return; if (FLY.at !== c) { flyWake(); state.p.x = c.px; state.p.y = c.py; state.p.z = c.pz; flyArrive(c); } emit(c); };
+    el.draw.onclick = () => { const c = (dn0 && performance.now() - dn0.t < 1200 && dn0.c) || FLY.at || (SKY?.on && FLY.trip?.c) || FLY.f; dn0 = null; if (!c) return; if (FLY.at !== c) { flyWake(); state.p.x = c.px; state.p.y = c.py; state.p.z = c.pz; flyArrive(c); } emit(c); };
     setAudioUI(); setModeUI();
     wireFilters(host);
     let data;

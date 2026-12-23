@@ -1589,7 +1589,7 @@
   // 以前同一張唱片有七種長相，看得到價格的那種沒有試聽、有試聽的那種看不到店裡有沒有賣。
   let detail = null;
   let _codeRun = 0;                  // 照短代碼找唱片找到一半，客人已經關掉或開了別張：舊的那次作廢
-  const hideDetail = () => { _codeRun++; stopInline(); detail = null; document.getElementById('cdFull')?.remove(); };
+  const hideDetail = () => { _codeRun++; if (inlinePv?.kept) inlinePv = null; else stopInline(); detail = null; document.getElementById('cdFull')?.remove(); };
   async function openAlbum(c) {      // c.replace：從瀏覽記錄「下一頁」回到詳情時，不再多佔一筆
     _codeRun++;
     const r = c.shop || shopByKey.get(shopKeyOf(c.artist, c.album)) || null;
@@ -1813,6 +1813,11 @@
   async function playInline(btn, c, { manual = true } = {}) {
     if (!window.DipPlayer) return;
     if (inlinePv?.btn === btn && ['loading', 'playing'].includes(gpPlayerState.status)) { stopInline(); return; }
+    // 從類型挑片的星圖上打開店裡那張，同一首已經在唱：接著唱，不要從頭；關掉面板也讓它唱完
+    const p = gpPlayerState, live = ['loading', 'playing'].includes(p.status), on = !manual && currentView === 'genre' && window.DipSky?.used ? (live ? p : window.DipSky.soon()) : null;
+    if (on && shopKeyOf(on.artist || '', on.album || '') === shopKeyOf(c.artist, c.album)) {
+      inlinePv = { btn, artist: on.artist, album: on.album, kept: true }; paintInline(live ? p.status : 'loading'); return;
+    }
     if (inlinePv) { paintInline('idle'); inlinePv = null; }
     gpStopPreview();
     gpEnsurePlayer({ grant: manual, hold: 8000 });               // 要在點擊當下就解鎖，後面才查固定試聽
@@ -5374,10 +5379,14 @@ ${seenList}
     void loadPoolIndex();
     window.DipSky?.release();           // 類型挑片借走星圖的話，先原樣放回來
     tuneShowApp(true);
+    if (!window.DipTune) {              // 頻率光譜那支程式沒載到（網路閃一下）：說一聲、留一條回去的路
+      document.getElementById('tuneApp').innerHTML = '<div class="quiz-inner"><div class="quiz-topbar"><button class="game-back-btn" type="button" data-game-back>← 找一張來聽</button></div><div class="quiz-error" style="padding:24px 16px">⚠ 頻率光譜載不到，可能是網路不穩。<br><br><button type="button" class="quiz-retry-btn" data-tune-reload>再試一次</button></div></div>';
+      document.querySelector('[data-tune-reload]').onclick = () => location.reload(); return;
+    }
     // 不先等 three：面板馬上畫，星圖程式庫由模組在載資料時一起等（最多 8 秒，載不到只用面板）
     DipTune.start();
   }
-  DipTune.configure({
+  window.DipTune?.configure({           // 沒載到就跳過，別讓後面整頁跟著停掉
     host: () => document.getElementById('tuneApp'),
     threeReady: ensureThree,
     loadCardPool,                       // 固定全卡池：模組只載一次就記住，不能跟著店內模式換
@@ -5489,7 +5498,7 @@ ${seenList}
     },
     shop: () => loadShop(),
     shopOf: (card) => { const r = shopByKey.get(shopKeyOf(card.artist, card.album)); return r ? { id: r.id, href: albumHref(r.artist, r.album), price: r.price ? priceTag(r.price) : '' } : null; },
-    fail: () => { if (currentView === 'genre') setActiveTab('genre', { fromPop: true }); },      // 星圖開不起來：換原本那一版（瀏覽記錄不動，「← 找一張來聽」才退得回去）
+    fail: () => { if (currentView === 'genre') { document.getElementById('genreModal').dataset.owner = ''; setActiveTab('genre', { fromPop: true }); } },      // 星圖開不起來：換原本那一版（瀏覽記錄不動，「← 找一張來聽」才退得回去）
   });
   function openSky() {
     tuneShowApp(true);
