@@ -9421,10 +9421,6 @@
   "verdict": "reject",
   "reason": "reject：Spotify 是 1959 年 Argo 專輯《James Moody》，不是 1951 年弦樂伴奏錄音。"
  },
- "cover6:art blakey and the jazz messengers|the jazz messengers at the cafe bohemia, volume 1": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是 1956 年 Columbia 錄音室專輯《The Jazz Messengers》，不是 Blue Note 的 Cafe Bohemia 現場第一集。"
- },
  "cover6:fats domino|this is fats domino!": {
   "verdict": "reject",
   "reason": "reject：Spotify 是 1963 年 ABC 時期的《Here Comes Fats Domino》，是另一張專輯。"
@@ -10154,5 +10150,1104 @@
   "verdict": "reject",
   "reason": "2011 年豪華重製版，原專輯十首在前並附 De Lane Lea 試錄帶。｜反方：曲目是 2011 豪華重製版，但這個 ID 的可播市場是 0（疑已被新版取代），台灣放不出來。",
   "movedBy": "rv-items sp new id 7hN4ZwRmINuCyG5H4cjKXb"
+ },
+ "cover6:juan luis guerra y 440|fogaraté!": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2004 年福音專輯《Para Ti》，不是 1994 年的《Fogaraté!》。"
+ },
+ "cover6:chain of strength|true till death": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1995 年的作品全集合輯，不是 1989 年的《True Till Death》7 吋 EP。"
+ },
+ "cover6:ahmad jamal|ahmad jamal at the blackhawk": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1958 年 Pershing 俱樂部現場錄音，不是 1962 年 Blackhawk 的現場專輯。"
+ },
+ "cover6:中本マリ|just in time": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1978 年的《Just Fine》，曲目裡也沒有〈Just in Time〉，和 1975 年的《Just in Time》不是同一張。"
+ },
+ "cover6:horace silver|silver 'n wood": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1956 年 Epic 的《Silver's Blue》，不是 1976 年 Blue Note 的《Silver 'n Wood》。"
+ },
+ "cover6:george adams|old feeling": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Life Line》，不是 1991 年 Blue Note 的《Old Feeling》。"
+ },
+ "cover6:渡辺香津美|mobo live": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是早期錄音室專輯《Olive's Step》，不是 Mobo 時期的現場專輯。"
+ },
+ "cover6:hank jones|hanky panky": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是另一位藝人 Ilya Lushtak 在 2023 年的專輯，和 Hank Jones 的《Hanky Panky》無關。"
+ },
+ "cover6:alèmayèhu eshèté|ethiopiques 22: alèmayèhu eshèté (1972-1974)": {
+  "verdict": "accept",
+  "reason": "藝人、Éthiopiques 第 22 輯、1972–1974 收錄年代和 2007 年發行都對得上，副標只是正式名稱的寫法不同。｜反方：Éthiopiques 第 22 輯只有這一張（Buda Musique 2007），Spotify 版發行日 2007-09-07，18 首曲目和曲序都對得上 Deezer/Apple 同 UPC 版與 MusicBrainz 的 18 首錄音；本來就是檔案選輯，Girma Bèyènè 只是編曲掛名，確定是同一張。"
+ },
+ "cover6:horace andy|pure ranking": {
+  "verdict": "reject",
+  "reason": "unsure：Spotify 名稱是《Strickly Ranking》，又標成合輯，無法確認曲目就是 1979 年的《Pure Ranking》原專輯。"
+ },
+ "cover6:arditti quartet|carter: chamber music": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 175 軌的動物主題古典合輯，跟 Arditti 四重奏錄的 Carter 室內樂無關。"
+ },
+ "cover6:govinda|resonance": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2014 年的《Luminance》，不是 2012 年的《Resonance》。"
+ },
+ "retro:cover6:clara schumann|piano concerto / piano trio": {
+  "verdict": "accept",
+  "reason": "作曲家卡，這張完整收錄鋼琴協奏曲 Op. 7 與鋼琴三重奏 Op. 17，正是卡上兩部作品的正常錄音。｜反方：這是作曲家卡，Spotify 這張 7 軌完整收錄 Op. 7 協奏曲與 Op. 17 三重奏，是兩部作品的正常完整錄音，不是選輯、原聲帶或跨界盤，符合規則 (a)。"
+ },
+ "retro:cover6:sergiu celibidache|bruckner: symphony no. 4 (munich 1988)": {
+  "verdict": "accept",
+  "reason": "這張列在 Celibidache 名下，曲目標明 1988 年 10 月 16 日慕尼黑 Gasteig 現場，就是卡片指的慕尼黑 1988 年 EMI 錄音。｜反方：每軌都標明 1988 年 10 月 16 日慕尼黑 Gasteig 現場，1998 年發行，也列在 Celibidache 的 More by 清單，和卡片簡介寫的 EMI 1998 年首發是同一場演出。"
+ },
+ "retro:cover6:antonio salieri|opera overtures": {
+  "verdict": "accept",
+  "reason": "作曲家卡，1993 年發行的 12 首薩里耶利歌劇序曲集，年份與內容都和卡片相符。｜反方：1993 年、以〈Il Talismano〉開頭的 12 首序曲集，和卡片試聽用的斯洛伐克廣播交響樂團《Salieri: Overtures》（12 軌）、簡介說的「1993 年收十二首序曲」都對得上，是同一張。"
+ },
+ "retro:cover6:the hilliard ensemble|ockeghem: requiem / missa mi-mi": {
+  "verdict": "accept",
+  "reason": "列在 Hilliard Ensemble 藝人頁的 1985 年原盤，安魂曲加 Missa Mi-Mi 共 14 軌，就是 1984 年那份錄音。｜反方：這張 1985 年專輯列在 Hilliard Ensemble 藝人頁，安魂曲缺的段落用葛利果聖歌補齊，後面接 Missa Mi-Mi，和簡介寫的 1984 年 9 月 Temple Church 錄音相符；前 14 軌也和他們 2010 年重發版完全相同。"
+ },
+ "retro:cover6:kathleen ferrier|mahler: das lied von der erde (1952)": {
+  "verdict": "accept",
+  "reason": "列在 Ferrier 藝人頁，《大地之歌》配三首 Rückert 歌曲、曲序相同，正是 1952 年 Decca 與 Walter 合作的原 LP 錄音重發。｜反方：這張列在 Ferrier 藝人頁，《大地之歌》加三首管弦版 Rückert 歌曲，正是 1952 年 5 月在維也納與 Walter、維也納愛樂同一批錄下的 Decca 組合，和卡片試聽的 Decca 版同一份錄音，只是再發。"
+ },
+ "retro:cover6:john williams|star wars (original motion picture soundtrack)": {
+  "verdict": "accept",
+  "reason": "16 軌曲目與曲序和 1977 年原版雙 LP 完全一致，只是重發時盤名加上 A New Hope。｜反方：16 軌的曲名與曲序和 1977 年 20th Century Records 雙 LP 原聲完全相同，只是重發時盤名加上 A New Hope，和卡片試聽那張 16 軌一致。"
+ },
+ "retro:cover6:jóhann jóhannsson|12 conversations with thilo heinzmann": {
+  "verdict": "accept",
+  "reason": "這部作品只有這一張 12 段專輯，盤名只多作曲家前綴，2016 與 2019 的年份落差不影響判定為同一張。｜反方：卡片簡介寫明這張是 Echo Collective 在他辭世後錄製、2019 年 9 月 20 日發行，和 Spotify 這張的發行日與 12 段曲目完全吻合；這部作品沒有別的錄音，卡片標的 2016 年不影響判定。"
+ },
+ "cover6:snapcase|snapcase": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 1999 年與 Boy Sets Fire 的分裂 EP，非 1991 年同名作品。"
+ },
+ "cover6:原信夫とシャープス・アンド・フラッツ|sharps & flats in newport": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 1973 年錄音（含 1970 年的 Love Story），非 1967 年新港現場專輯。"
+ },
+ "cover6:jimmy smith|at club \"baby grand\" wilmington, delaware, volume 1": {
+  "verdict": "reject",
+  "reason": "reject：曲目為 Baby Grand 現場第二集（Caravan、Get Happy 等），非卡片的第一集。"
+ },
+ "cover6:rivermaya|rivermaya": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 2002 年現場不插電專輯，非 1994 年首張同名錄音室專輯。"
+ },
+ "cover6:asin|himig ng pag-ibig": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 2007 年《Himig Ng Lahi》且無同名曲，非《Himig Ng Pag-ibig》。"
+ },
+ "cover6:lennie tristano|new york improvisations": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 1940 年代錄音合輯，非 1983 年的《New York Improvisations》。"
+ },
+ "cover6:junior delgado|more she love it - showcase": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為另一張 Showcase，曲目不含 More She Love It，非 1981 年原專輯。"
+ },
+ "cover6:géza anda|mozart: piano concertos (自彈自指)": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 Gulda 等人的鋼琴協奏曲合輯，非 Anda 自彈自指的莫札特協奏曲。"
+ },
+ "cover6:jan kubelík|violin recordings": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為早期聲學錄音合輯，標題與年份皆不符，無法視為同一張。"
+ },
+ "cover6:domenico modugno|sings nel blu dipinto di blu (volare) and other italian favorites": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為四曲 EP，非 1958 年美國發行的完整專輯 LP。"
+ },
+ "cover6:kathleen ferrier|brahms: alto rhapsody (krauss 1947)": {
+  "verdict": "reject",
+  "reason": "unsure：雖收錄 1947 年 Krauss 版女低音狂想曲，但屬以舒曼、布拉姆斯歌曲為主的合輯，難視為同一張。"
+ },
+ "cover6:ali akbar khan|sound of the sarod": {
+  "verdict": "reject",
+  "reason": "unsure：同為阿里·阿克巴·汗的薩羅德錄音，但盤名、年份與類型皆不同，無法確認是否同一張。"
+ },
+ "cover6:hank williams|hank williams sings": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 1959 年另一張選集，非 1952 年《Hank Williams Sings》。"
+ },
+ "cover6:深町純|triangle session": {
+  "verdict": "accept",
+  "reason": "同為 1977 年西武劇場現場錄音的《Triangle Session》，Spotify 為擴充豪華版。｜反方：Spotify 這張是 2008 年 Deluxe Edition，收的是同樣 1977 年 6 月 3、4 日兩晚西武劇場的錄音，擴充成 12 軌；原 LP 五軌（Stick Freighter、Funky Sea Funky Dew、Perfidy、Hateruma、Plastic Echelon）全部都在，Discogs 也列在同一個 master 下，屬同盤擴充版。"
+ },
+ "cover6:arditti quartet|gerhard: complete string quartets, chaconne": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 Ferneyhough 弦樂四重奏作品集，非 Gerhard 弦樂四重奏全集。"
+ },
+ "cover6:andrew hill|blue black": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 1963 年《Black Fire》，與 1977 年《Blue Black》是不同專輯。"
+ },
+ "cover6:paul badura-skoda|beethoven: les sonates pour le pianoforte": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為演奏者不明的十軌貝多芬鋼琴選曲，非 Badura-Skoda 古鋼琴奏鳴曲全集。"
+ },
+ "cover6:ivo pogorelich|chopin: piano sonata no. 2": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為李斯特與史克里亞賓奏鳴曲，非蕭邦第二號奏鳴曲。"
+ },
+ "cover6:anne-sophie mutter|beethoven: violin concerto (karajan)": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為貝多芬三重協奏曲與序曲，非小提琴協奏曲。"
+ },
+ "cover6:antoni wit|penderecki: st luke passion": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為潘德瑞茨基小交響曲等作品，非《聖路加受難曲》。"
+ },
+ "cover6:juilliard string quartet|elliott carter: string quartets": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為貝多芬、巴爾托克、德弗札克四重奏，非卡特弦樂四重奏。"
+ },
+ "cover6:maxim vengerov|shostakovich: violin concerto no. 1": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為多首小提琴協奏曲的合輯，非 1994 年蕭士塔高維契第一號協奏曲錄音。"
+ },
+ "cover6:esma redžepova|mon histoire": {
+  "verdict": "accept",
+  "reason": "同名同年專輯，Spotify 僅多了副標題。｜反方：同為 2007 年 Accords Croisés 發行的《Mon histoire》，副題取自封面印的 Reine des Tsiganes，也有 Titi Robin 參與的曲目；20 軌都在同一張碟、總長約 77 分鐘，裝得進一張 CD，不是合輯或別張專輯。"
+ },
+ "cover6:hampton hawes|hampton hawes trio, vol. 1": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 Contemporary 時期跨專輯合輯，非 1955 年三重奏第一集。"
+ },
+ "cover6:桑布伊|dalan 路": {
+  "verdict": "accept",
+  "reason": "同為桑布伊 2012 年首張專輯《路 Dalan》，曲目相符。｜反方：「桑布伊同名專輯 - Dalan」和 Apple 台灣的建檔名稱相同；2012-10-30 發行，14 首卑南語曲目的曲序與首張專輯《dalan 路》相符。"
+ },
+ "cover6:mahalia jackson|newport 1958": {
+  "verdict": "accept",
+  "reason": "同一場 1958 年新港爵士音樂節現場的擴充 CD 版。｜反方：這是 1994 年 Columbia/Legacy 重發的《Live At Newport 1958》，就是同一場 1958 年新港音樂節演出的擴充版（卡片登記的 UPC 正是這個重發版），不是另一場錄音，也不是精選。"
+ },
+ "cover6:laurel aitken|ska with laurel": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為跨年代精選合輯，非 1965 年《Ska With Laurel》。"
+ },
+ "cover6:豬頭皮|豬頭皮的笑魁唸歌－我是神經病": {
+  "verdict": "accept",
+  "reason": "同為豬頭皮 1994 年《笑魁唸歌－我是神經病》，曲目相符。｜反方：Spotify《我是神經病》的日期 1994-04-16 與滾石／真言社原盤同一天，曲序和原盤一致，只少最後一軌，是同一張《笑魁唸歌》首張，不是 2018 年加了新歌的套裝。"
+ },
+ "cover6:孫燕姿|孫燕姿同名專輯": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 2004 年《Stefanie》，非 2000 年首張同名專輯。"
+ },
+ "cover6:david oistrakh|tchaikovsky: violin concerto (ormandy)": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為巴洛克小提琴協奏曲集，非柴可夫斯基小提琴協奏曲（奧曼第）。"
+ },
+ "cover6:品冠|疼你的責任": {
+  "verdict": "accept",
+  "reason": "同一張 2001 年專輯，僅「你／妳」寫法不同。｜反方：「疼妳」和「疼你」只是用字不同；2001-03-28 發行、10 首、以同名主打開頭，就是滾石的原盤，不是五天前發行的精選《自創品牌》。"
+ },
+ "cover6:張惠妹|阿密特": {
+  "verdict": "accept",
+  "reason": "同為張惠妹 2009 年《阿密特》意識專輯。｜反方：《阿密特意識專輯》就是 2009 年《阿密特》的正式全名；這版 2009-06-26 發行、11 軌、收〈彩虹〉，是原版，不是 12 軌的感官升級版，也不是 2015 年的《阿密特2》。"
+ },
+ "cover6:doris norton|personal computer": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 1983 年《Nortoncomputerforpeace》，與 1984 年《Personal Computer》不同。"
+ },
+ "cover6:杜麗莎|the magic of teresa carpio": {
+  "verdict": "reject",
+  "reason": "reject：盤名與年份都不同：Spotify 是 1978 年的《Teresa Carpio & Lam》，不是 1983 年這張。"
+ },
+ "cover6:gloria gaynor|experience gloria gaynor": {
+  "verdict": "reject",
+  "reason": "reject：《I Am Gloria Gaynor》是另一張專輯，不是 1975 年的《Experience Gloria Gaynor》。"
+ },
+ "cover6:györgy kurtág|játékok": {
+  "verdict": "accept",
+  "reason": "就是 1997 年 ECM 的 Kurtág 夫婦《Játékok》（夾 Bach 改編曲），34 軌與卡片試聽同一張。｜反方：這是 1997-08-11 ECM 庫爾塔格夫婦錄的原版：選自《Játékok》的小品之間穿插巴赫改編曲，34 軌，曲序與原盤一致；先前被退的 2006 年、2025 年版是別次錄音。"
+ },
+ "cover6:joseph martin kraus|symphonies": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 2009 年 Concerto Köln 八首交響曲的雙 CD 重發；Spotify 是 2016 年 44 軌全集，含 F 大調、A 大調等曲，是另一套錄音。"
+ },
+ "cover6:phương dung|băng nhạc hương quê 1 - tiếng hát phương dung": {
+  "verdict": "reject",
+  "reason": "reject：這是 1996 年的另一張專輯《Thư người chiến binh》，不是 1972 年這卷。"
+ },
+ "cover6:paavo berglund|sibelius: the symphonies": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1997 年與歐洲室內樂團的交響曲全集（試聽 23 軌）；這張另收交響詩，共 32 軌，是另一套錄音。"
+ },
+ "cover6:memphis slim|memphis slim, u.s.a.": {
+  "verdict": "reject",
+  "reason": "reject：這是倫敦現場專輯，不是 1961 年的《Memphis Slim, U.S.A.》。"
+ },
+ "cover6:little richard|little richard": {
+  "verdict": "reject",
+  "reason": "reject：《Here's Little Richard》是 1957 年的首張專輯，卡片是 1958 年的第二張同名專輯。"
+ },
+ "cover6:the art of noise|into battle with the art of noise": {
+  "verdict": "reject",
+  "reason": "reject：這是 1988 年的精選輯，不是 1983 年的《Into Battle with the Art of Noise》。"
+ },
+ "cover6:jacqueline du pré|dvořák: cello concerto / waldesruhe": {
+  "verdict": "reject",
+  "reason": "reject：這是 Gautier Capuçon 的 Elgar／Walton 協奏曲，不是杜普蕾的德弗札克。"
+ },
+ "cover6:vladimir sofronitsky|scriabin: piano works": {
+  "verdict": "reject",
+  "reason": "reject：這是 2015 年的奏鳴曲全集，混了錄音室與現場錄音，無法確認是 Sofronitsky，也不是卡片那張。"
+ },
+ "cover6:ernesto lecuona|piano music": {
+  "verdict": "accept",
+  "reason": "與卡片試聽是同一張：Pierre Solot 2024 年的《Ernesto Lecuona: Piano Music》，28 軌、首軌〈Aragón〉都一致。｜反方：這是作曲家卡。Spotify 這張 2024 年同名專輯是一位鋼琴家的錄音，不是合輯，28 軌、首軌〈Aragón〉，與卡片試聽釘的 Pierre Solot 版（Apple 上同為 2024 年、28 軌）對得上。"
+ },
+ "cover6:光田康典|xenogears original soundtrack": {
+  "verdict": "reject",
+  "reason": "reject：這是《Final Fantasy X》原聲，不是《Xenogears》。"
+ },
+ "cover6:coleman hawkins|at ease with coleman hawkins": {
+  "verdict": "reject",
+  "reason": "reject：這是 1943–45 年錄音的合輯，不是 1960 年的《At Ease with Coleman Hawkins》。"
+ },
+ "cover6:フランク永井|フランク永井全曲集": {
+  "verdict": "reject",
+  "reason": "reject：這是 2004 年的吉田正作品集，不是 1960 年的《フランク永井全曲集》。"
+ },
+ "cover6:marlene dietrich|marlene dietrich in london": {
+  "verdict": "reject",
+  "reason": "reject：這是精選合輯，不是 1964 年的倫敦現場專輯。"
+ },
+ "cover6:伊藤詳|marine flowers (science fantasy)": {
+  "verdict": "accept",
+  "reason": "Akira Ito 就是伊藤詳，這是 1986 年《Marine Flowers》的數位重發，8 軌就是原盤曲目。｜反方：2021-12-17 是 Glossy Mistakes 授權復刻的發行日，MusicBrainz 收在同一個 release-group 下；8 首曲目從序章到終章，就是 1986 年 Green & Water 原盤。"
+ },
+ "cover6:jack quartet|xenakis: complete string quartets": {
+  "verdict": "reject",
+  "reason": "reject：這是 Rand Steiger 的弦樂四重奏作品，與 JACK 四重奏的 Xenakis 全集無關。"
+ },
+ "cover6:jack quartet|zorn: the complete string quartets": {
+  "verdict": "reject",
+  "reason": "reject：這是 Rand Steiger 的弦樂四重奏作品，與 JACK 四重奏的 Zorn 全集無關。"
+ },
+ "cover6:epmd|back in business": {
+  "verdict": "reject",
+  "reason": "reject：這是 2019 年的現場專輯，不是 1997 年的錄音室專輯《Back in Business》。"
+ },
+ "cover6:高中正義|super takanaka live!": {
+  "verdict": "reject",
+  "reason": "reject：這是精選輯，不是 1980 年的現場專輯《Super Takanaka Live!》。"
+ },
+ "cover6:s.e.s.|sea & eugene & shoo": {
+  "verdict": "accept",
+  "reason": "就是 S.E.S. 1998 年的第二張專輯，只是三人名字順序倒過來寫，發行日與 10 軌都一致。｜反方：發行日 1998-11-23，標題註明 The 2nd Album，收主打〈Dreams Come True〉共 10 軌，就是第二張專輯《Sea & Eugene & Shoo》，只是盤名寫法不同。"
+ },
+ "cover6:dinu lipatti|the last recital (besançon 1950)": {
+  "verdict": "accept",
+  "reason": "同一場 1950 年貝桑松告別獨奏會，24 軌曲目一致，1957 是唱片發行年。｜反方：這是 1950 年 9 月 16 日 Besançon 獨奏會的 EMI／Warner 原版：巴赫 6 軌、莫札特 3 軌、舒伯特 2 軌，加 13 首蕭邦圓舞曲，共 24 軌，就是卡片那場錄音。"
+ },
+ "cover6:ernest ansermet|tchaikovsky: the nutcracker (decca 1958)": {
+  "verdict": "reject",
+  "reason": "reject：這是三部芭蕾的選粹合輯，不是 1958 年 Decca 的《胡桃鉗》全曲。"
+ },
+ "cover6:elisabeth schwarzkopf|r. strauss: vier letzte lieder (szell)": {
+  "verdict": "reject",
+  "reason": "reject：這是收 5 首史特勞斯藝術歌曲的 EP，不是 Schwarzkopf 與 Szell 的《最後四首歌》。"
+ },
+ "cover6:flatt & scruggs|flatt & scruggs at carnegie hall!": {
+  "verdict": "accept",
+  "reason": "這是 1962 年卡內基音樂廳同一場演出的擴充版，原專輯曲目都在裡面。｜反方：Spotify 這張是 Sony/Columbia 2013 年出的擴充版（UPC 886444 開頭，Wikidata 的專輯條目也連到這個 ID），收的是同一場 1962 年 12 月卡內基音樂廳現場的完整錄音，原 LP 曲目都在裡面，不是重錄也不是精選，可以接受。"
+ },
+ "cover6:原信夫とシャープス・アンド・フラッツ|operation glenn miller": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1969 年另錄的《The Glenn Miller Story》，跟 1963 年《Operation Glenn Miller》是兩張專輯。"
+ },
+ "cover6:稲垣次郎とソウル・メディア|jazz & rock \"out\"": {
+  "verdict": "reject",
+  "reason": "reject：《Jazz Rock Legend》是 2013 年跨時期選曲的合輯，不是 1970 年的《Jazz & Rock \"Out\"》。"
+ },
+ "cover6:sidney bechet|sidney bechet with \"wild bill\" davison": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1968 年的同名選集，跟卡片那張與 Wild Bill Davison 合作的專輯（〈Buddy Bolden Story〉等）曲目不同。"
+ },
+ "cover6:paul chambers|chambers' music": {
+  "verdict": "reject",
+  "reason": "reject：《Whims of Chambers》是 Blue Note 的另一張專輯，不是《Chambers' Music》。"
+ },
+ "cover6:don byron|do the boomerang": {
+  "verdict": "accept",
+  "reason": "Spotify 用的是完整標題《Do the Boomerang: The Music of Junior Walker》，同年、同曲目，就是同一張。｜反方：Spotify 專輯就是 Blue Note 2006 年《Do the Boomerang: The Music of Junior Walker》的完整標題，12 首曲目與原專輯完全一致，是同一張專輯。"
+ },
+ "cover6:eliane elias|eliane elias plays live": {
+  "verdict": "reject",
+  "reason": "reject：《Timeless》是收早期錄音室曲目的精選合輯，不是現場專輯《Plays Live》。"
+ },
+ "cover6:slot machine|slot machine": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2013 年的精選輯，不是 2004 年的同名首張專輯。"
+ },
+ "cover6:fats domino|rock and rollin' with fats domino": {
+  "verdict": "reject",
+  "reason": "reject：《Fats Domino Swings》是 1959 年另一張熱門曲集，不是 1956 年的《Rock and Rollin' with Fats Domino》。"
+ },
+ "cover6:eric dolphy|berlin concerts": {
+  "verdict": "reject",
+  "reason": "reject：《The Illinois Concert》是 1963 年伊利諾大學的另一場演出，不是柏林音樂會。"
+ },
+ "cover6:josef krips|schubert: symphony no. 9 great": {
+  "verdict": "reject",
+  "reason": "unsure：Spotify 只列作曲家，看不出指揮和樂團；搭配 Weber《奧伯龍》序曲也不是 Krips 1958 年 Decca 原盤的內容，無法確認是同一份錄音。"
+ },
+ "cover6:arturo benedetti michelangeli|debussy: images / children's corner": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是舒曼協奏曲加四首《映像》選段的合輯，沒有《兒童天地》，不是 1971 年 DG 的錄音室專輯。"
+ },
+ "cover6:adrian boult|vaughan williams: a london symphony": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 70 軌的佛漢威廉斯作品合輯，不是 Boult 的《倫敦交響曲》專輯。"
+ },
+ "cover6:leonard bernstein|shostakovich: symphony no. 5": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是馬勒第五號交響曲，不是蕭士塔高維契第五號。"
+ },
+ "cover6:james booker|new orleans piano wizard: live!": {
+  "verdict": "reject",
+  "reason": "reject：《The Piano Prince of New Orleans》是 1976 年的另一張專輯，不是 1981 年的現場專輯《New Orleans Piano Wizard: Live!》。"
+ },
+ "cover6:amália rodrigues|amália no olympia": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2022 年泛稱《Amália》的合輯，不是奧林匹亞現場專輯（Spotify 另有 Live at the Olympia 那張）。"
+ },
+ "cover6:bill evans|bill evans live in tokyo": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 Riverside 時期的精選合輯，不是 1973 年的《Live in Tokyo》。"
+ },
+ "cover6:scorpions|blackout": {
+  "verdict": "reject",
+  "reason": "reject：《Comeblack》是 2011 年的重錄加翻唱專輯，不是《Blackout》。"
+ },
+ "cover6:muggsy spanier|the \"ragtime band\" sessions": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 的點唱機錄音合輯，曲目跟 1939 年 Ragtime Band 錄音集不同。"
+ },
+ "cover6:riccardo chailly|schoenberg: gurre-lieder": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是加收《室內交響曲》《昇華之夜》等作品的合輯，也沒列演出者，不是 Chailly 1985 年單獨的《古勒之歌》。"
+ },
+ "cover6:the clark sisters|count it all joy": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Count It All Joy》和《He Gave Me Nothing to Lose》的二合一，依例不釘。"
+ },
+ "cover6:scanner|mass observation": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是同名德國金屬樂團的《Mental Reservation》，跟電子音樂人 Scanner 的《Mass Observation》無關。"
+ },
+ "cover6:david wise|donkey kong country 2: diddy’s kong quest": {
+  "verdict": "reject",
+  "reason": "reject：《Piano + Player 2》是鋼琴改編專輯，不是《大金剛 2》原聲帶。"
+ },
+ "cover6:james moody|james moody and his modernists": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1959 年同名專輯的再發，不是《James Moody and His Modernists》。"
+ },
+ "cover6:bobby hutcherson|spiral": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Medina》和《Spiral》的二合一，依例不釘。"
+ },
+ "cover6:bobby hutcherson|medina": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Medina》和《Spiral》的二合一，依例不釘。"
+ },
+ "cover6:kyoto jazz sextet|mission": {
+  "verdict": "reject",
+  "reason": "reject：《SUCCESSION》是另一張專輯，不是 2015 年的《Mission》。"
+ },
+ "cover6:porter ricks|symbiotics": {
+  "verdict": "reject",
+  "reason": "reject：《Biokinetics》是 Porter Ricks 1996 年的另一張專輯，不是《Symbiotics》。"
+ },
+ "cover6:jeff mills|the power": {
+  "verdict": "reject",
+  "reason": "reject：《Powerland》是 2024 年的 EP，不是 2011 年的《The Power》。"
+ },
+ "cover6:つのだひろと体力バンド|サマー・サンバ": {
+  "verdict": "accept",
+  "reason": "兩軌各約 27–30 分鐘，就是 1979 年 Aketa's Disk 原盤一面一首的整張專輯（2019 年復刻），只是被 Spotify 標成單曲。｜反方：1979 年 Aketa's Disk 原盤本來就只有兩首、一面一首，曲名完全相同；Spotify 2019-12-11 正好是 Octave-Lab 復刻的發行日，這兩軌就是整張專輯，不是單曲。"
+ },
+ "cover6:須山公美子|夢のはじまり": {
+  "verdict": "accept",
+  "reason": "Kumiko Suyama 就是須山公美子，同名 11 軌以〈月夜の真空管〉開場，和卡片試聽所用的版本一致，是 1986 年原專輯的再版。｜反方：11 首曲名與曲序都和 1986 年 Zero Records 原盤一致；Kumiko Suyama 是同一人的羅馬拼音，2016 年版是 Super Fuji Discs 的復刻。"
+ },
+ "cover6:越智義朗|natural sonic": {
+  "verdict": "accept",
+  "reason": "Yoshiaki Ochi 就是越智義朗，同名 10 軌含〈Ear Dreamin'〉，是 1990 年《Natural Sonic》的 2019 年再版。｜反方：10 首曲名與曲序都和 1990 年 Newsic 原版 CD 一致；Yoshiaki Ochi 就是越智義朗，2019 年版是數位再發。"
+ },
+ "cover6:shape of the rain|riley, riley, wood and waggett": {
+  "verdict": "accept",
+  "reason": "前 10 首和 1971 年原盤曲序逐軌一致，後面是豪華版加收曲，屬同一張專輯。｜反方：前 10 軌依序就是 1971 年 Neon 原盤十首，後面都是加收曲；這是同一張專輯的豪華擴充版，不是精選或另一張專輯。"
+ },
+ "cover6:梶浦由記|fate/zero original soundtrack i": {
+  "verdict": "reject",
+  "reason": "reject：這是 2002 年《.hack//SIGN》原聲帶，不是 Fate/Zero 第一集。"
+ },
+ "cover6:the besnard lakes|the besnard lakes are the last of the great thunderstorm warnings": {
+  "verdict": "reject",
+  "reason": "reject：這是 2010 年的《...Are the Roaring Night》，不是 2021 年的《...Last of the Great Thunderstorm Warnings》。"
+ },
+ "cover6:michael tippett|a child of our time (自指)": {
+  "verdict": "reject",
+  "reason": "reject：卡片標（自指），指的是 Tippett 親自指揮的錄音；這張 2025 年新發行只掛作曲家，看不出由他本人指揮，較像別人的新錄音。"
+ },
+ "cover6:itzhak perlman|mendelssohn / bruch: violin concertos": {
+  "verdict": "reject",
+  "reason": "reject：這是 2026 年 87 軌、橫跨多首曲目的協奏曲合輯，不是 1973 年的孟德爾頌／布魯赫協奏曲專輯。"
+ },
+ "cover6:lili kraus|mozart: piano sonatas": {
+  "verdict": "reject",
+  "reason": "reject：這是海頓鋼琴奏鳴曲，卡片是莫札特，作品不同。"
+ },
+ "cover6:michel petrucciani|michel petrucciani (live)": {
+  "verdict": "reject",
+  "reason": "reject：這是 1988 年的錄音室專輯《Michel Plays Petrucciani》，不是 1994 年的現場盤。"
+ },
+ "cover6:pepe romero|rodrigo: concierto de aranjuez": {
+  "verdict": "reject",
+  "reason": "reject：這是 Cordero 的加勒比協奏曲，不是羅德利哥《阿蘭輝茲協奏曲》。"
+ },
+ "cover6:bud powell|the amazing bud powell, volume one": {
+  "verdict": "reject",
+  "reason": "reject：這是 Verve 時期的精選合輯，不是 1956 年 Blue Note 的《The Amazing Bud Powell, Vol. 1》。"
+ },
+ "cover6:amadeus quartet|schubert: string quintet": {
+  "verdict": "reject",
+  "reason": "reject：這是貝多芬弦樂四重奏全集，不是舒伯特弦樂五重奏。"
+ },
+ "cover6:崎元仁|final fantasy xii original soundtrack": {
+  "verdict": "reject",
+  "reason": "reject：這是 2024 年《Sword of Convallaria》原聲帶，不是《Final Fantasy XII》。"
+ },
+ "cover6:新寶島康樂隊|新寶島康樂隊": {
+  "verdict": "reject",
+  "reason": "reject：這是 2012 年的《第狗張》，不是 1992 年的首張同名專輯。"
+ },
+ "cover6:bukka white|mississippi blues": {
+  "verdict": "reject",
+  "reason": "reject：這是 1930 年代舊錄音的合輯，不是 1964 年 Takoma 的《Mississippi Blues》。"
+ },
+ "cover6:hank ballard & the midnighters|sexy ways: the best of hank ballard & the midnighters": {
+  "verdict": "reject",
+  "reason": "reject：盤名和曲目都不同，是另一張 1976 年的發行，不是 1993 年 Rhino 的精選《Sexy Ways》。"
+ },
+ "cover6:quartetto italiano|beethoven: complete string quartets": {
+  "verdict": "reject",
+  "reason": "reject：這是魏本的弦樂四重奏作品，不是貝多芬四重奏全集。"
+ },
+ "cover6:joe williams|count basie swings, joe williams sings": {
+  "verdict": "reject",
+  "reason": "reject：這是跨期精選合輯，不是 1955 年和 Count Basie 合作的原專輯。"
+ },
+ "cover6:五木ひろし|五木ひろし全曲集": {
+  "verdict": "reject",
+  "reason": "reject：全曲集每年改版，這張是 2019 年版，曲目和卡片的 2015 年版不同。"
+ },
+ "cover6:grumiaux trio|mozart: complete string quintets": {
+  "verdict": "reject",
+  "reason": "reject：這是莫札特的單簧管、法國號五重奏與雙簧管四重奏等管樂室內樂合輯，不是弦樂五重奏全集。"
+ },
+ "cover6:god bless|god bless": {
+  "verdict": "reject",
+  "reason": "reject：這是 1990 年的跨期精選《The Story of God Bless》，不是 1976 年的首張同名專輯。"
+ },
+ "cover6:helmut walcha|bach: the organ works": {
+  "verdict": "accept",
+  "reason": "Walcha 有掛名，這就是他 1947–52 年單聲道全集（DG Original Masters），153 軌與卡片試聽所用的 Apple 版相同。｜反方：這套列在 Walcha 藝人頁，標明是 1947–1952 錄音，也收了卡佩爾 Schnitger 琴即興；正是卡片所指的 Archiv 單聲道全集，不是 1956–71 的立體聲版。"
+ },
+ "cover6:richard \"groove\" holmes|groove": {
+  "verdict": "reject",
+  "reason": "reject：《Groove's Groove》是另一張，曲目和 1961 年 Pacific Jazz 的《Groove》完全不同。"
+ },
+ "cover6:clifford brown|clifford brown quartet": {
+  "verdict": "reject",
+  "reason": "reject：這是 Prestige 的《Clifford Brown Memorial》（1953 年斯德哥爾摩與 Tadd Dameron 場次），不是 1954 年的《Clifford Brown Quartet》。"
+ },
+ "cover6:sonny rollins|sonny rollins in japan": {
+  "verdict": "reject",
+  "reason": "reject：這是 2026 年的跨期選曲合輯，不是 1973 年的日本現場盤。"
+ },
+ "cover6:erich kleiber|mozart: le nozze di figaro (1955)": {
+  "verdict": "accept",
+  "reason": "Kleiber 有掛名，曲目標出 Basilio 由 Murray Dickie 演唱，33 軌全劇與卡片 Apple 版一致，就是 1955 年 Decca 維也納愛樂錄音的再版。｜反方：這張 33 軌全劇版列在 Erich Kleiber 藝人頁，曲目註明 Basilio 由 Murray Dickie 演唱，與 1955 年 Decca 維也納愛樂錄音的卡司相符，是同一錄音的再發，不是選段版。"
+ },
+ "cover6:mildred bailey|the rockin' chair lady": {
+  "verdict": "reject",
+  "reason": "reject：這是 2017 年 31 首的另一套選輯，不是 2019 年 Retrospective 那套 52 首雙碟。"
+ },
+ "cover6:chrome|half machine lip moves": {
+  "verdict": "reject",
+  "reason": "reject：這是原專輯 11 首加《Read Only Memory》EP 5 首的二合一版，Apple 同內容已依二合一口徑否決，這裡比照。"
+ },
+ "cover6:vulfpeck|mit peck / vollmilch": {
+  "verdict": "reject",
+  "reason": "reject：只有 2011 年《Mit Peck》EP 的六首，少了《Vollmilch》那一半，不是卡片的合併版。"
+ },
+ "cover6:alan silvestri|back to the future: original motion picture score": {
+  "verdict": "reject",
+  "reason": "reject：這是《復仇者聯盟》原聲帶，不是《回到未來》配樂。"
+ },
+ "cover6:ruhi su|pir sultan abdal": {
+  "verdict": "reject",
+  "reason": "reject：1993 年的《Pir Sultandan Levniye》是另一張民謠專輯，不是 1972 年的《Pir Sultan Abdal》。"
+ },
+ "cover6:miles davis|miles: the new miles davis quintet": {
+  "verdict": "reject",
+  "reason": "reject：這是《Relaxin'》，不是 1956 年的《Miles: The New Miles Davis Quintet》。"
+ },
+ "cover6:pablo casals|song of the birds": {
+  "verdict": "reject",
+  "reason": "卡片本來就是安可小品選集，這張同名 14 軌和上架時用 UPC 對上的 Apple 版《Song of the Birds (Cello Encores)》是同一張。｜反方：Spotify 是 2004 年的跨期選輯，混了《大公》三重奏、海頓三重奏、巴哈組曲等不同年代、不同編制的錄音，無法對應到卡片 1953 年那張。"
+ },
+ "cover6:ravi shankar|sound of the sitar": {
+  "verdict": "reject",
+  "reason": "reject：2017 年 24 軌精選（還混入電影《Charly》配樂），不是 1965 年《Sound of the Sitar》。"
+ },
+ "cover6:johnny griffin|a blowin' session": {
+  "verdict": "accept",
+  "reason": "2009 年 RVG 重製版，Blue Note 原盤 4 首照序都在，只多一首〈Smoke Stack〉替代版。｜反方：這是 1957 年 Blue Note 原盤的 2009 重製版，原有四首都在，只多一首 Smoke Stack 替代錄音；Blowing 與 Blowin' 只是拼法不同。"
+ },
+ "cover6:bobby byrd|i need help": {
+  "verdict": "accept",
+  "reason": "1970 年 King 原盤全名就是《I Need Help (Live On Stage)》，11 軌相同，卡片試聽也用同一張。｜反方：1970 年 King 原盤的全名就是《I Need Help (Live On Stage)》，11 首曲目相符，不是另出的現場版；卡片的 Apple 試聽也是這張。"
+ },
+ "cover6:the bar-kays|black rock": {
+  "verdict": "reject",
+  "reason": "reject：這是《Black Rock》與《Gotta Groove》二合一合輯，依二合一不收口徑否決（Gotta Groove 卡已同樣否決）。"
+ },
+ "cover6:the meditations|message from the meditations": {
+  "verdict": "accept",
+  "reason": "盤名只是截掉團名，9 軌就是 1976 年首張原盤曲序（樂團自家數位再發），試聽審核也認定是同一張。｜反方：九首曲目就是首張專輯的原曲序，時長也像 70 年代原錄音；「Message from」是被截斷的盤名，跟卡片已用的 Apple 試聽是同一個發行。"
+ },
+ "cover6:john eliot gardiner|handel: solomon": {
+  "verdict": "reject",
+  "reason": "reject：這是 2025 年的韓德爾豎琴協奏曲專輯，不是 Gardiner 1984 年的神劇《所羅門》。"
+ },
+ "cover6:ronnie foster|live at montreux": {
+  "verdict": "accept",
+  "reason": "就是 1973 年蒙特勒同一場現場的《Live: Cookin' With Blue Note At Montreux》，卡片試聽也釘在 Apple 的同名版本。｜反方：這是 1973 年 Montreux 現場的 Blue Note 原盤，全名即 Live: Cookin' With Blue Note At Montreux，四首是 LP 長度；藝人頁只有這一版，也跟卡片的 Apple 試聽是同一張。"
+ },
+ "cover6:bobbi humphrey|live at montreux": {
+  "verdict": "accept",
+  "reason": "就是 1973 年蒙特勒同一場現場的《Live: Cookin' With Blue Note At Montreux》，卡片試聽也釘在 Apple 的同名版本。｜反方：同樣是 1973 年 Montreux 錄音、1974 年 Blue Note 發行的原盤，四首 LP 長度；Sugar 加長版是同一錄音的延長版本，跟卡片的 Apple 試聽是同一張。"
+ },
+ "cover6:高中正義|on guitar": {
+  "verdict": "reject",
+  "reason": "reject：這是 2001 年的《Guitar Dream》（九〇年代曲目加現場），不是 1978 年《On Guitar》。"
+ },
+ "cover6:anthony braxton|six compositions: quartet": {
+  "verdict": "reject",
+  "reason": "reject：這是 1987 年錄的《Six Monk's Compositions》，與 1982 年 Antilles《Six Compositions: Quartet》（Composition No. 40A 等）是不同專輯。"
+ },
+ "cover6:krystian zimerman|chopin: ballades": {
+  "verdict": "accept",
+  "reason": "列在齊瑪曼藝人頁的 1988 年 DG 原盤（四首敘事曲加船歌、幻想曲），與卡片試聽同一張。｜反方：Spotify 的 Zimerman 藝人頁列出這張 1988 年專輯，四首敘事曲加船歌、幻想曲正是他唯一一次 DG 錄音的曲目，跟卡片的 Apple 試聽同一張。"
+ },
+ "cover6:martha argerich|ravel: gaspard de la nuit": {
+  "verdict": "reject",
+  "reason": "reject：DG 把 1967 年協奏曲和 1975 年《夜之加斯巴》拼成的 CD，開頭是協奏曲、缺原盤的《高貴感傷圓舞曲》，試聽審核也已否決同一張。"
+ },
+ "cover6:samuel coleridge-taylor|hiawatha's wedding feast": {
+  "verdict": "reject",
+  "reason": "reject：與 Apple 上同名 10 軌的 Warner 版一致，是 Kenneth Alwyn 與伯恩茅斯交響 1984 年錄音，不是卡片的 Sargent 1962 年 EMI 版。"
+ },
+ "cover6:andrew parrott|monteverdi: vespers": {
+  "verdict": "reject",
+  "reason": "reject：這是《奧菲歐》全劇，不是 Parrott 1984 年的《聖母晚禱》。"
+ },
+ "cover6:clannad|clannad 2": {
+  "verdict": "reject",
+  "reason": "reject：這是《Clannad 2》與《Dúlamán》22 軌二合一，依二合一不收口徑否決。"
+ },
+ "cover6:benny goodman|together again!": {
+  "verdict": "reject",
+  "reason": "reject：這是 2022 年發行的現場盤《Alone Together》，不是 1964 年四重奏重聚的《Together Again!》。"
+ },
+ "cover6:富樫雅彦|スピリチュアル・ネイチャー": {
+  "verdict": "reject",
+  "reason": "reject：這是 1982 年的《スピリチュアル・モーメンツ》EP，不是 1975 年《スピリチュアル・ネイチャー》。"
+ },
+ "cover6:jimmy smith|plays fats waller": {
+  "verdict": "accept",
+  "reason": "2008 年 RVG 重製版，7 首就是 Blue Note 原盤曲目。｜反方：1962 年 Blue Note BLP 4100 原盤七首完整，順序一致，這是 2008 年的 RVG 重製版。"
+ },
+ "cover6:eliane elias|eliane elias plays jobim": {
+  "verdict": "reject",
+  "reason": "reject：2010 年精選合輯，曲目沒有 Jobim 作品，不是 1990 年《Plays Jobim》。"
+ },
+ "cover6:biréli lagrène|acoustic moments": {
+  "verdict": "reject",
+  "reason": "reject：這是 Sylvain Luc 的精選合輯，藝人和專輯都不對。"
+ },
+ "cover6:martyn bates|letters written": {
+  "verdict": "reject",
+  "reason": "reject：這是《Letters Written》與《The Return of the Quiet》二合一，依二合一不收口徑否決（另一張卡已同樣否決）。"
+ },
+ "cover6:adam f|colours": {
+  "verdict": "reject",
+  "reason": "reject：2025 年《Colours Revisited》是逐首重製的新版本，不是 1997 年原盤。"
+ },
+ "cover6:david oistrakh|shostakovich: violin concerto no. 1": {
+  "verdict": "reject",
+  "reason": "reject：巴洛克小提琴協奏曲集，不是蕭士塔高維契第一號協奏曲。"
+ },
+ "cover6:plácido domingo|verdi: otello": {
+  "verdict": "reject",
+  "reason": "reject：威爾第詠嘆調合輯，不是 1986 年《奧泰羅》全劇錄音。"
+ },
+ "cover6:michael tilson thomas|ives: symphony no. 4": {
+  "verdict": "reject",
+  "reason": "reject：柴可夫斯基第四號交響曲，不是 Ives 第四號。"
+ },
+ "cover6:pavel haas|string quartets": {
+  "verdict": "reject",
+  "reason": "reject：卡片 1994 年對應 Hawthorne 四重奏的 Decca 版（與 Krása 合收，試聽即此版），這張是 1999 年只收 Haas 的另一份錄音。"
+ },
+ "cover6:randy weston|uhuru afrika": {
+  "verdict": "reject",
+  "reason": "reject：這是《Uhuru Afrika》與《Highlife》的二合一 CD，依二合一不收口徑否決。"
+ },
+ "cover6:norah jones|little broken hearts: live at allaire studios": {
+  "verdict": "reject",
+  "reason": "reject：這是錄音室專輯的豪華版，開頭全是錄音室曲目，不是卡片的 Allaire Studios 現場盤。"
+ },
+ "cover6:anthony braxton|saxophone improvisations, series f.": {
+  "verdict": "reject",
+  "reason": "reject：這是 2023 年現場錄音的 2026 年新專輯，不是 1972 年《Saxophone Improvisations, Series F》。"
+ },
+ "cover6:ben frost|dark: cycle 3 (original music from the netflix series)": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 Ben Frost 的《Fortitude III》影集配樂，不是《Dark: Cycle 3》。"
+ },
+ "cover6:tetrack|trouble": {
+  "verdict": "reject",
+  "reason": "reject：Spotify《Trouble Backstage》共 13 首，把 Tetrack《Trouble》六首和 Mighty Diamonds 的曲目併成一張，屬二合一，不是單張原盤。"
+ },
+ "cover6:manuel göttsching|die mulde": {
+  "verdict": "accept",
+  "reason": "同為 2005 年《Die Mulde》，原本五段曲目在 Spotify 切成 12 軌（Mixed Tracks），錄音相同，同 Ash Ra Tempel 前例。｜反方：「Mixed Tracks」是 MG.ART 數位版把長曲切段的固定命名（同廠的 Join Inn、Schwingungen 等都這樣標），2005 年發行，曲目與原盤相同，是同一張。"
+ },
+ "cover6:naná vasconcelos|africadeus": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 把《Africadeus》與《Naná, Nelson Angelo & Novelli》合成一張，屬二合一盤，與試聽端否決的同一型。"
+ },
+ "cover6:emil gilels|beethoven: piano concertos (szell)": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是貝多芬鋼琴變奏曲集，不是 Gilels 與 Szell 的鋼琴協奏曲。"
+ },
+ "cover6:wilhelm kempff|schumann: kreisleriana / fantasie": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 收的是兒時情景、克萊斯勒魂、森林情景，沒有幻想曲，不是卡片那張 1957 年錄音。"
+ },
+ "cover6:arditti quartet|scelsi: string quartets": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 Scodanibbio 自己的弦樂四重奏作品，不是 Arditti 演奏的 Scelsi。"
+ },
+ "cover6:mina|mina® (1974)": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2026 年發行的 1970 年現場錄音，不是 1974 年《Mina®》。"
+ },
+ "cover6:吉村弘|soundscape 1: surround": {
+  "verdict": "accept",
+  "reason": "即吉村弘 1986 年《Soundscape 1: Surround》，六首曲目與原盤一致。｜反方：六軌曲序和 1986 年 Soundscape 1 原盤完全一致，Spotify 只是省掉系列前綴，是同一張。"
+ },
+ "cover6:alfred cortot|victor recordings of 1919-1926": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1929–1937 年錄音合輯，不是 1919–1926 年的 Victor 錄音。"
+ },
+ "cover6:crying nut|crying nut": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2013 年《Flaming Nuts》，不是 1998 年那張。"
+ },
+ "cover6:j.j. johnson|the eminent jay jay johnson, volume 2": {
+  "verdict": "accept",
+  "reason": "是《The Eminent Jay Jay Johnson Vol. 2》的 RVG 版，12 首原曲另加 3 首替代版，與試聽同一版。｜反方：RVG 版 Vol. 2 收齊 1954、1955 兩場的全部正曲，再加三首替代錄音，涵蓋原 LP Vol. 2 的所有內容，屬擴充重發。"
+ },
+ "cover6:深町純|jun fukamachi at steinway": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1975 年《Introducing Jun Fukamachi》（池中另有此卡），不是《At Steinway》。"
+ },
+ "cover6:nat birchall|sacred dimension": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2024 年《Dimension of the Drums》，不是 2011 年《Sacred Dimension》。"
+ },
+ "cover6:stephanos thomopoulos|xenakis: l'œuvre pour piano": {
+  "verdict": "accept",
+  "reason": "這張掛在 Thomopoulos 的 Spotify 藝人頁，2015 年同名專輯，與試聽採用的 Timpani 錄音相同。｜反方：這張列在 Thomopoulos 本人的 Spotify 專輯裡，是他唯一一張 Xenakis 鋼琴錄音，2015 年發行，收錄早期作品；Piano Works 只是法文盤名的英譯。"
+ },
+ "cover6:earl wild|rachmaninoff: piano concertos": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 Copland 與 Menotti 的鋼琴協奏曲，不是拉赫曼尼諾夫。"
+ },
+ "cover6:alicia de larrocha|albéniz: iberia": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1988 年發行、搭配 Navarra 與西班牙組曲的數位重錄版，不是卡片的 1973 年錄音。"
+ },
+ "cover6:wilhelm furtwängler|wagner: der ring (rai 1953)": {
+  "verdict": "accept",
+  "reason": "這張在 Furtwängler 藝人頁，與試聽已核可的 Warner 2022 年版同日、同 310 軌，是 1953 年 RAI 羅馬錄音。｜反方：UPC 5054197… 是 Warner 的，福特萬格勒有掛名，標題也沒有 Live 或地點，對應的是 Warner 承接自 EMI 的 1953 年 RAI 羅馬版，不是 1950 年史卡拉版。"
+ },
+ "cover6:jános starker|kodály: sonata for solo cello": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是巴哈無伴奏大提琴組曲，不是高大宜無伴奏奏鳴曲。"
+ },
+ "cover6:carl perkins|introducing... carl perkins": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1999 年精選合輯，不是《Introducing... Carl Perkins》。"
+ },
+ "cover6:the emotions|untouched": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《So I Can Love You》與《Untouched》的二合一盤，前 12 首屬另一張專輯。"
+ },
+ "cover6:rocío dúrcal|canta a juan gabriel, vol. 2": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2018 年《Frente a Frente Vol. 2》合輯，不是《Canta a Juan Gabriel Vol. 2》。"
+ },
+ "cover6:dietrich fischer-dieskau|schubert: lieder volume 1": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是舒伯特器樂與歌曲混收的合輯，不是 Fischer-Dieskau 的藝術歌曲第一輯。"
+ },
+ "cover6:下村陽子|kingdom hearts original soundtrack": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《LIVE A LIVE》原聲帶，不是《Kingdom Hearts》。"
+ },
+ "cover6:sam mangwana|sam mangwana et l'african all stars": {
+  "verdict": "reject",
+  "reason": "四首曲目與 MB 原盤完全相同，盤名 Adios 來自原發行廠牌，屬原 LP 長度被標成 EP。｜反方：盤名是 Adios，型態是 2017 年的四軌 EP，同年還有另一張同名專輯；我無法確認這四首就是 1978 年原盤的完整曲目，存疑。"
+ },
+ "cover6:bilal|in another life": {
+  "verdict": "accept",
+  "reason": "Spotify 用全名《Adrian Younge presents In Another Life》，同年同 12 首。｜反方：官方全名就是《Adrian Younge Presents In Another Life》，2015-06-30 發行，12 軌曲序與原專輯一致。"
+ },
+ "cover6:kraftwerk|the mix": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2020 年 Remixes 合輯，不是 1991 年《The Mix》。"
+ },
+ "cover6:gaudi|dub, sweat & tears": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Bass, Sweat & Tears》豪華版，卡片的 dub 專輯只是後段加收曲，屬另一張專輯。"
+ },
+ "cover6:naná vasconcelos|naná, nelson angelo & novelli": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 把本張與《Africadeus》合成一張，屬二合一盤，與試聽端否決的同一型。"
+ },
+ "cover6:otto klemperer|beethoven: symphony no. 3 eroica": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是馬勒第三號交響曲，不是貝多芬《英雄》。"
+ },
+ "cover6:lazar berman|liszt: années de pèlerinage": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 只收《旅行歲月》第一年五首加李斯特第一號協奏曲，不是 1977 年 DG 全集錄音。"
+ },
+ "cover6:otis spann|the bottom of the blues": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Sweet Giant of the Blues》，不是《The Bottom of the Blues》。"
+ },
+ "prev:cover6:charles munch|saint-saëns: symphony no. 3 organ:6vf3d03hEL1K0e4GwZjWLd": {
+  "verdict": "reject",
+  "reason": "reject：1993 年 CD 把 1959 年聖桑三號與另一張 LP 的《海》《寄港地》併成一片，屬二合一；Spotify 另有 1959 年單張原版 3S6QgkOnqdGbHeZGex4Xsu。",
+  "movedBy": "rv-items sp new id 3S6QgkOnqdGbHeZGex4Xsu"
+ },
+ "prev:cover6:jean-pierre rampal|bach: flute sonatas:6UKfUVyUHIwG8tLumFEd7X": {
+  "verdict": "reject",
+  "reason": "reject：這是 Quantz、C.P.E. Bach 與 Benda 的長笛奏鳴曲，不是 J.S. 巴哈的長笛奏鳴曲。",
+  "movedBy": "rv-items sp new id 0Ute7Q4E7hyGbefzdNeUxb"
+ },
+ "prev:cover6:муслим магомаев|муслим магомаев:4Ea74W7dAIdKbb0mX4gxGy": {
+  "verdict": "reject",
+  "reason": "reject：2020 年的《Поёт Муслим Магомаев》收了 70 年代中期的〈За того парня〉，是跨年代選輯，不是 1970 年同名 LP（Apple 同一張已被否決）。",
+  "movedBy": "rv-items sp new id 3EGpTR6dC66SB07ZRC2DEh"
+ },
+ "prev:cover6:梶浦由記|noir original soundtrack i:5ae2CepYKQwr2nWZ9xNO6f": {
+  "verdict": "reject",
+  "reason": "reject：這是《ヴァニタスの手記》原聲帶，不是 NOIR 第一集。",
+  "movedBy": "rv-items sp new id 2lA3xStYGlHINVKyab7pAl"
+ },
+ "prev:cover6:alban berg quartett|mozart: the late string quartets:3qq0nF3HOaNeLBBtWY4S4a": {
+  "verdict": "reject",
+  "reason": "reject：這是貝多芬四重奏全集，卡片是莫札特晚期四重奏。",
+  "movedBy": "rv-items sp new id 6uzBP9yCHMS79O4vXNZtXA"
+ },
+ "prev:cover6:charlie parker|charlie parker at storyville:6dECrOGkeOBQKweHYip6r6": {
+  "verdict": "reject",
+  "reason": "reject：這是 Savoy 錄音室選輯，不是 Storyville 現場盤。",
+  "movedBy": "rv-items sp new id 4p7nJR5Pqf4GKvnik8sHFT"
+ },
+ "prev:cover6:marine girls|beach party:28ehm9x7yOD19nXLeHt9Ka": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Lazy Ways》加《Beach Party》的 31 軌二合一，開頭是 Lazy Ways；依前例，二合一不收。",
+  "movedBy": "rv-items sp new id 3hmfOOvdPu0YSsbkkkSzWH"
+ },
+ "prev:cover6:jerry lee lewis|jerry lee lewis:4rdjnRtLAJwaqpOBeZxtCi": {
+  "verdict": "reject",
+  "reason": "reject：這是 149 軌的 Sun 時期全集套裝，不是 1958 年的同名專輯。",
+  "movedBy": "rv-items sp new id 18MP7PeHp7MysDCRP2TNpt"
+ },
+ "prev:cover6:wynton marsalis|wynton marsalis:2NJc9YzP8irnMe8T1fln7g": {
+  "verdict": "reject",
+  "reason": "reject：這是 2013 年的宗教主題合輯，不是 1982 年的同名首張專輯。",
+  "movedBy": "rv-items sp new id 1PTDkKFbRKSiokB5sVJpTV"
+ },
+ "prev:cover6:artur schnabel|schnabel plays the beethoven piano concertos:1qr71PVZeai2Gwa9x1vugW": {
+  "verdict": "reject",
+  "reason": "reject：這是 Schnabel 彈舒伯特四手聯彈，不是貝多芬鋼琴協奏曲。",
+  "movedBy": "rv-items sp new id 34Xg773qaFRsD9qMVXuyUd"
+ },
+ "prev:cover6:george lewis|george lewis:2eK7lVHgH8cBklPlHXj5YT": {
+  "verdict": "reject",
+  "reason": "reject：這是 George Lewis 與 Alton Purnell 的另一張專輯，不是 1978 年的同名專輯。",
+  "movedBy": "rv-items sp new id 7JjULChHgZBM6LsadQ6XlC"
+ },
+ "prev:cover6:akira yamaoka|silent hill: homecoming (soundtrack):65Ey08DLlJk251AZVXVLcb": {
+  "verdict": "reject",
+  "reason": "reject：這是《Silent Hill 3》原聲，不是《Silent Hill: Homecoming》。",
+  "movedBy": "rv-items sp new id 3cb43Hk9PJrhB7p5WXjrVM"
+ },
+ "prev:cover6:梶浦由記|魔法少女まどか☆マギカ original soundtrack i:5ae2CepYKQwr2nWZ9xNO6f": {
+  "verdict": "reject",
+  "reason": "reject：這是《ヴァニタスの手記》原聲，不是《魔法少女まどか☆マギカ》原聲 I。",
+  "movedBy": "rv-items sp new id 2lA3xStYGlHINVKyab7pAl"
+ },
+ "prev:cover6:kenny rogers|kenny rogers' greatest hits:4IVzBlgqcwEyX8oIyAQuy4": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為含重錄版本的另一張合輯，非 1980 年《Greatest Hits》。",
+  "movedBy": "rv-items sp new id 5LYk7eiOau7NSQn6GQbF9k"
+ },
+ "prev:cover6:the heptones|the heptones:4BAuGfg8BgnJPs0sfBzHs2": {
+  "verdict": "reject",
+  "reason": "reject：這是 2015 年的另一張專輯，不是 1967 年 Studio One 的同名首張（Fattie Fattie）。",
+  "movedBy": "rv-items sp new id 4aY6Erhbk9UytTsMGzdGJw"
+ },
+ "prev:cover6:itzhak perlman|berg: violin concerto:5FerfQaEAeKM5ODawMeSfc": {
+  "verdict": "reject",
+  "reason": "reject：這是 2025 年的多首協奏曲合輯，不是 1980 年的 Berg 小提琴協奏曲專輯。",
+  "movedBy": "rv-items sp new id 3tWpOBlh7gbhmpqTYkAJor"
+ },
+ "prev:cover6:dizzy gillespie|dizzy gillespie at newport:7z4dtBzA0Hvod3JTkZ7Mkf": {
+  "verdict": "reject",
+  "reason": "reject：這是 2020 年的合輯，不是 1957 年的 Newport 現場專輯。",
+  "movedBy": "rv-items sp new id 0EQxCQA72TvrOu2YF6nxJy"
+ },
+ "prev:cover6:art blakey and the jazz messengers|the jazz messengers at the cafe bohemia, volume 1:3pz0v3v5f96GUBfwZ6pbrX": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1956 年 Columbia 錄音室專輯《The Jazz Messengers》，不是 Blue Note 的 Cafe Bohemia 現場第一集。",
+  "movedBy": "rv-items sp new id 6aUQ6zb8XRvxfoa2Zhx8yj"
+ },
+ "prev:cover6:david oistrakh|beethoven: violin concerto:27kzmyaGnp68ko0nsy0F5A": {
+  "verdict": "reject",
+  "reason": "reject：卡片是與 Cluytens 合作的錄音室版，這張是另一場現場錄音，還搭配莫札特。",
+  "movedBy": "rv-items sp new id 3leLjcMuol2gO6OJ9zyLVp"
+ },
+ "prev:cover6:ernest ansermet|ravel: complete orchestral works:3p5oaVQS2aDbtBrjo4TFn2": {
+  "verdict": "reject",
+  "reason": "reject：這是 Frank Martin 的管弦樂作品集，不是 Ansermet 的拉威爾管弦樂全集。",
+  "movedBy": "rv-items sp new id 4aNpoZVFPfWGBzFYYppMaA"
+ },
+ "prev:cover6:herbert blomstedt|nielsen: symphonies:588c6FrX0Orz6CJFSzsIFF": {
+  "verdict": "reject",
+  "reason": "reject：這是西貝流士交響曲，不是 Blomstedt 的尼爾森交響曲。",
+  "movedBy": "rv-items sp new id 1dOO94iC2dBaBYMUKx7k4K"
+ },
+ "prev:cover6:chet baker|chet baker in new york:2sUMJlBcOoyl9Co5X8yo4O": {
+  "verdict": "reject",
+  "reason": "reject：這是 2025 年的合輯，不是 1959 年的《Chet Baker in New York》。",
+  "movedBy": "rv-items sp new id 3TA3E97eUt04OgXrZwRmYr"
+ },
+ "prev:cover6:miles davis|miles davis, volume 1:35C8hY9qDjHBZDgTUXAwAU": {
+  "verdict": "reject",
+  "reason": "reject：這是 2025 年的合輯，不是 1955 年的《Miles Davis, Volume 1》。",
+  "movedBy": "rv-items sp new id 6LmOtfMVXd58xVix4tRR1J"
+ },
+ "prev:cover6:rebecca clarke|viola sonata:6ZbsbIMlnd1MVEzNV7H8Na": {
+  "verdict": "reject",
+  "reason": "reject：雖以 Clarke 中提琴奏鳴曲為名（還拼成 Clarkle），11 軌只有 3 軌是它，另收《Five Sketches》與蕭士塔高維契 Op. 147 奏鳴曲，不是以該曲為主的專輯。",
+  "movedBy": "rv-items sp new id 2R2TvOFcUCqFL80mkdNIbE"
+ },
+ "prev:cover6:james ehnes|bartók: violin concertos:3VvVyUNpm1f4GHrW3uKxw0": {
+  "verdict": "reject",
+  "reason": "reject：這是巴哈小提琴協奏曲全集，作品不同，不是 Ehnes 的 Bartók 協奏曲。",
+  "movedBy": "rv-items sp new id 6jtX4gSthSl7Lt2xxye58o"
+ },
+ "prev:cover6:mississippi john hurt|the immortal mississippi john hurt:5gtVXCIpHakkJ0nX1c4edn": {
+  "verdict": "reject",
+  "reason": "reject：這是 1928 年 OKeh 錄音的 2017 年精選，不是 1967 年 Vanguard 的《The Immortal》。",
+  "movedBy": "rv-items sp new id 5opre7KVRoLUqRTbRbWXzc"
+ },
+ "prev:cover6:崎元仁|vagrantstory original soundtrack:4mWKDdesXae6hnIOzH5KSI": {
+  "verdict": "reject",
+  "reason": "reject：這是 2024 年《Sword of Convallaria》原聲帶，不是《Vagrant Story》。",
+  "movedBy": "rv-items sp new id 6sZuKnzCr3vmGpGJScPQpo"
+ },
+ "prev:cover6:lee ritenour|lee ritenour in rio:1o6tsG4VFi9ar9zDSEqzKH": {
+  "verdict": "reject",
+  "reason": "reject：2003 年精選合輯，不是 1979 年《In Rio》。",
+  "movedBy": "rv-items sp new id 4hi6b3yGFoaq4gyqhhGZJi"
+ },
+ "prev:cover6:tal farlow|tal farlow quartet:6Jub7hdJCGfqFXOCvjW0eT": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 Blue Note 1954 年 10 吋《Tal Farlow Quartet》（試聽是〈All Through the Night〉），這張是曲目完全不同的另一張專輯。",
+  "movedBy": "rv-items sp new id 3DhbpcnuskeHWkCzWAM9cO"
+ },
+ "prev:cover6:barry brown|prince jammy presents barry brown – showcase:57y2hamsFCirCREM9B18Ik": {
+  "verdict": "reject",
+  "reason": "reject：2012 年 10 首精選，卡片的 1980 年 Showcase 只有 5 首（含〈Best Things in Life〉），不是同一張。",
+  "movedBy": "rv-items sp new id 7L7MYZUbSEghdopkkTO48C"
+ },
+ "prev:cover6:belcea quartet|britten: string quartets:25k1SezejKK4IzXt8rEn1J": {
+  "verdict": "reject",
+  "reason": "reject：貝多芬弦樂四重奏全集，不是 Britten 四重奏。",
+  "movedBy": "rv-items sp new id 5w26O4luj61UJ6FxHYgrgA"
+ },
+ "prev:cover6:desmond dekker|this is desmond dekker:237tIR5HCa9KHvi8asw1Xk": {
+  "verdict": "reject",
+  "reason": "reject：2008 年 25 軌精選，不是 1969 年 Trojan 的《This Is Desmond Dekker》。",
+  "movedBy": "rv-items sp new id 45WV6CgZjm1fqiqobZMVJe"
+ },
+ "prev:cover6:vilayat khan|the genius of vilayat khan:4dnmg9dTVbzk3TQbVk82qk": {
+  "verdict": "reject",
+  "reason": "reject：2016 年三首拉格的另一張專輯，曲目與 1962 年《The Genius of Vilayat Khan》不同。",
+  "movedBy": "rv-items sp new id 7nZbTv7RhUg4EqNhzrcyg8"
+ },
+ "prev:cover6:richard hickox|vaughan williams: a sea symphony:6Bssxb8YTxHBypVMOkBdeR": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是佛漢威廉斯的聖誕音樂，不是《海洋交響曲》。",
+  "movedBy": "rv-items sp new id 4mrVKyk8cIfVoOBfjY8bLK"
+ },
+ "prev:cover6:lou rawls|lou rawls live!:1nhMHLvUIts0CgAM2pcfl7": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1994 年 Century Plaza 現場，不是 1966 年的《Lou Rawls Live!》。",
+  "movedBy": "rv-items sp new id 6RZbUqqODcPvuxw6zAD5fX"
+ },
+ "prev:cover6:claude-michel schönberg|les misérables:69lAEALkTDmPP8putcAXWM": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2020 年交響精選改編版，不是 1985 年原卡司錄音。",
+  "movedBy": "rv-items sp new id 14vTTa0aC3acVHSlsvVr3x"
+ },
+ "prev:cover6:sugar minott|ghetto-ology:7EkmNRgI06OU2aDWZrcMwg": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2025 年的 dub 版專輯《Ghetto Dub》，不是《Ghetto-ology》原盤。",
+  "movedBy": "rv-items sp new id 1TE5cwhDG2yrNkKvwrx7rO"
+ },
+ "prev:cover6:nellie melba|the melba recordings:6WXSNj3buGBl9Wafmp0fTL": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 Naxos 的 1904 年倫敦錄音輯，與卡片《The Melba Recordings》不是同一張。",
+  "movedBy": "rv-items sp new id 5IoEQFWigXEUsb9qVKk1FL"
+ },
+ "prev:cover6:orlando consort|machaut: the dart of love:2oaWbvCkSe2d2Iz3eB7IhA": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是同系列另一張《The Fount of Grace》，不是《The Dart of Love》。",
+  "movedBy": "rv-items sp new id 3mUwu3TKfrzowMQzSvhQBd"
+ },
+ "prev:cover6:johnnie taylor|the johnnie taylor philosophy continues:3Orzyu8VdQICNxEkAOY5AO": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2010 年精選輯，不是 1969 年原專輯。",
+  "movedBy": "rv-items sp new id 5AJswf5ljKnzQr2YutdNtr"
+ },
+ "prev:cover6:武満徹|film music by toru takemitsu - volume 1:5A85l1vkqiLS9RaCTpfDZ7": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是武滿徹的吉他改編歌曲集，不是電影配樂第一輯。",
+  "movedBy": "rv-items sp new id 0Fki0R0sGqU5ArQZJ5gOuO"
+ },
+ "prev:cover6:jimmy smith|jimmy smith trio + ld:40NumAf7Rz2XIMPeBRBnoa": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 38 軌的生涯精選合輯，不是《Jimmy Smith Trio + LD》。",
+  "movedBy": "rv-items sp new id 4M3gl3bfEAwe3MQALIgzYZ"
+ },
+ "prev:cover6:arditti quartet|berio: the string quartets:3xbzA36DPC8R18EhntLe1F": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 Scodanibbio 的弦樂四重奏作品集，不是 Berio 的四重奏，作品不同。",
+  "movedBy": "rv-items sp new id 0Wzbxn1OOHdu1EPuoKwGWC"
+ },
+ "prev:cover6:barry brown|i'm not so lucky (showcase):20ZKLnEVGqyA4qWuZyPjz8": {
+  "verdict": "reject",
+  "reason": "reject：卡片那張 Showcase 收〈Things and Time〉〈Jah Never Sleep〉等曲，Spotify 這張五軌 Showcase 的曲目完全不同。",
+  "movedBy": "rv-items sp new id 4D1XRw2MGXIDBYIpfgzOph"
+ },
+ "prev:cover6:trevor pinnock|bach: harpsichord concertos:4Z9GTf0uQit5gXi34Mvp2L": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 Alison Balsom 的巴洛克小號協奏曲專輯，跟 Pinnock 的巴赫大鍵琴協奏曲無關。",
+  "movedBy": "rv-items sp new id 3bNl5vaNx1rSflmFqeMpic"
+ },
+ "prev:cover6:colin davis|berlioz: les troyens:77h7EMsE8fLfwUvKZIA2ym": {
+  "verdict": "reject",
+  "reason": "reject：2001 年發行、67 軌又只掛作曲家，和卡片 1969 年 Philips 版（Apple 53 軌）的結構對不上，較像 Davis 2000 年 LSO Live 的重錄。",
+  "movedBy": "rv-items sp new id 5cwK4YIlPyx1Y8v7OyqfEf"
+ },
+ "prev:cover6:herbie nichols|herbie nichols trio:2qFgJwiETYUgYQzRAbFMEz": {
+  "verdict": "reject",
+  "reason": "reject：《The Prophetic Herbie Nichols Vol. 1》是 1955 年的另一張 10 吋唱片，不是 1956 年的《Herbie Nichols Trio》。",
+  "movedBy": "rv-items sp new id 7qIDfb79hZOZCDoksKc5Sm"
+ },
+ "prev:cover6:charles mingus|mingus moves:7pojWP7x9uEFSJgw765khA": {
+  "verdict": "reject",
+  "reason": "reject：《Mingus Ah Um》是 1959 年的另一張專輯，不是《Mingus Moves》。",
+  "movedBy": "rv-items sp new id 4Z8nWz3dGybOP7lhMZpcOo"
+ },
+ "prev:cover6:joshua bell|the red violin:6g1YylaZxuvzHbT2iMrTl8": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是鄭京和的小提琴小品精選，跟 Joshua Bell 的《紅色小提琴》無關。",
+  "movedBy": "rv-items sp new id 5g9hBtEf61kmuQkDCd2zHs"
+ },
+ "prev:cover6:lightnin' hopkins|last night blues:6oDBeR51HgSslV8tUlhPQV": {
+  "verdict": "reject",
+  "reason": "reject：《Lightnin' Strikes》是 1962 年的另一張專輯，不是《Last Night Blues》。",
+  "movedBy": "rv-items sp new id 1A2Uu0lujoj9QY5nyV8zPT"
+ },
+ "prev:cover6:brother jack mcduff|brother jack mcduff live!:2ffotqrxR5IPjxG7BhbBvz": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 的曲目是 1962 年《Screamin'》的內容，不是 1963 年的現場專輯《Live!》。",
+  "movedBy": "rv-items sp new id 6WRxPSROVR7UyFS0fAjw35"
+ },
+ "prev:cover6:panocha quartet|dvořák: string quartets \"american\" & \"slavonic\":4oA5bmgp8WSlHh1kN7c26f": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是德弗札克第一號四重奏、三重奏和小品，不是「美國」「斯拉夫」四重奏。",
+  "movedBy": "rv-items sp new id 3TC4Y5h1gM4RFPARpgBOKa"
+ },
+ "prev:cover6:chế linh|tiếng hát chế linh 1:2jSTIhH7kkT1o6ijFe6qQb": {
+  "verdict": "reject",
+  "reason": "reject：《Chế Linh và Tình Bơ Vơ》跟《Tiếng hát Chế Linh 1》標題不同，無法證明是同一張。",
+  "movedBy": "rv-items sp new id 6odrDAQucZB4ozEQ7ZMAvW"
+ },
+ "prev:cover6:澤野弘之|mobile suit gundam unicorn original soundtrack:6PWEjpQXWz4bDUtAl0FEoX": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為《進擊的巨人》動畫原聲帶，與鋼彈 UC 原聲帶是不同作品。",
+  "movedBy": "rv-items sp new id 1XtpQSucGXigcvW8qmfZHn"
+ },
+ "prev:cover6:川井憲次|攻殻機動隊/オリジナル・サウンドトラック:0Mmg0d64QHevN73UaKmOR1": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 2026 年《機動警察 EZY》原聲帶，非《攻殼機動隊》原聲帶。",
+  "movedBy": "rv-items sp new id 0ObRCr5sH9WThtBZjYfmVn"
+ },
+ "prev:cover6:ザ・ピーナッツ|ゴールデン☆ベスト ザ・ピーナッツ:7l0u99oTUxRhJWKGu8ikIb": {
+  "verdict": "reject",
+  "reason": "reject：兩者為不同的精選輯，非同一張。",
+  "movedBy": "rv-items sp new id 2gBftzyZ3EpllakOgNhW5N"
+ },
+ "prev:cover6:queen|queen:7hN4ZwRmINuCyG5H4cjKXb": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 2026 年布達佩斯現場專輯，非 1973 年首張專輯。",
+  "movedBy": "rv-items sp new id 0DF6o6LLOB0OTd70ylsSp0"
+ },
+ "prev:cover6:蘇打綠|蘇打綠:2TgZn5S6cE7cB8Qd8uvC9X": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 2025 年《冬 未了》蘇打綠版，非 2005 年同名首張專輯。",
+  "movedBy": "rv-items sp new id 2uxXg5d4mdiC2aHVAeVso0"
+ },
+ "prev:cover6:moğollar|moğollar:4g7j0VWpXyHnDvgloZE0iN": {
+  "verdict": "reject",
+  "reason": "unsure：Spotify 為 2016 年 Anadolu Pop 系列 Vol. 1，無法確認曲目等同 1976 年同名專輯。",
+  "movedBy": "rv-items sp new id 6Pc5PNIgbABth40ozu5wFC"
  }
 }
