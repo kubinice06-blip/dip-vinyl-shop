@@ -1049,6 +1049,12 @@ const NEOCLASSIC_MAP = {};
 NEOCLASSIC_LIST.forEach(x=>{ NEOCLASSIC_MAP[_neoNorm(x.artist)+'|'+_neoNorm(x.album)] = x; });
 const neoAceOf = (artist,album) => { const n = NEOCLASSIC_MAP[_neoNorm(artist)+'|'+_neoNorm(album)]; return n && ACE_STATS[n.tier] ? n.tier : null; };
 
+// 封面只認乾淨的圖片網址（https，或盜版盤自己畫的 data:image）；其他一律當作沒有封面，畫面退回佔位圖
+function safeCover(u){
+  if(typeof u!=='string' || /&(#|[a-z\d]+;)/i.test(u)) return '';
+  return /^https:\/\/[^\s"'<>\\`]+$/.test(u) || /^data:image\/[^\s"<>\\]*$/.test(u) ? u : '';
+}
+const coverCss = u => safeCover(u).replace(/'/g,'%27');   // 放進 url('…') 用
 // ───────── 唱片櫃 / 評分讀取 ─────────
 const cardIdOf = (artist,album) => ((artist||'')+'|'+(album||'')).toLowerCase().replace(/\//g,'-').trim();
 function clampStat(v){ return Math.max(1, Math.min(5, Math.round(Number(v)||1))); }
@@ -1078,7 +1084,7 @@ async function getMyCollection(){
   if(!currentUser) return [];
   try {
     const snap=await getDocs(collection(db,'collections',currentUser.uid,'cards'));
-    return snap.docs.map(d=>d.data());
+    return snap.docs.map(d=>{ const x=d.data(); return { ...x, coverUrl:safeCover(x.coverUrl) }; });
   } catch(e){ return []; }
 }
 // 卡池牌（含對手牌）沒存封面 → 先讀全站卡牌目錄、再向 Spotify 取，抓到就存回目錄（跨牌/跨局快取）
@@ -1094,10 +1100,10 @@ async function ensureCover(card){
   const id = cardIdOf(card.artist, card.album);
   if(id in coverCache){ card.coverUrl = coverCache[id]; if(!coverCache[id] && !card.ace) dropFromPool(card.album); return card.coverUrl; }
   // 先讀全站卡牌目錄（平常抽卡會把封面存這裡）→ 命中就不打 Spotify
-  try { const s = await getDoc(doc(db,'card_catalog',id)); const cu = s.exists() && s.data().coverUrl; if(cu){ coverCache[id]=cu; card.coverUrl=cu; return cu; } } catch(e){}
+  try { const s = await getDoc(doc(db,'card_catalog',id)); const cu = s.exists() && safeCover(s.data().coverUrl); if(cu){ coverCache[id]=cu; card.coverUrl=cu; return cu; } } catch(e){}
   try {
     const res = await fetch(`${WORKER_URL}/spotify-search?artist=${encodeURIComponent(card.artist)}&album=${encodeURIComponent(card.album)}`);
-    const url = res.ok ? ((await res.json()).imageUrl || '') : '';
+    const url = res.ok ? safeCover((await res.json()).imageUrl) : '';
     coverCache[id] = url; card.coverUrl = url;
     if(url) saveCoverToCatalog(id, card, url);          // 抓到 → 存下來
     else if(!card.ace) dropFromPool(card.album);         // 抓不到 → 從卡池移除（王牌不在 POOL）
@@ -1518,7 +1524,7 @@ function statRow(card, attr, active){
   return `<div class="stat ${active?'act':''}"><span class="k">${ATTR_ZH[attr]}</span><span class="bars">${bars}</span></div>`;
 }
 function coverHTML(card){
-  return card.coverUrl ? `<div class="pcover" style="background-image:url('${String(card.coverUrl).replace(/'/g,'%27')}')"></div>` : '';
+  return card.coverUrl ? `<div class="pcover" style="background-image:url('${coverCss(card.coverUrl)}')"></div>` : '';
 }
 // 精簡數值單行：經5 冷2 入4（主打屬性反白）
 function statLine(card, attr){
@@ -1536,7 +1542,7 @@ function cardHTML(card, attr){
   // 檯面卡：跟下排手牌一樣只露整張封面，專輯名／三圍點擊後才在卡片資訊顯示
   const tag=card.ace?`<span class="ht-ace ${card.ace}">${ACE_ZH[card.ace]}</span>`:'';
   const cover=card.coverUrl
-    ? `<div class="pcover" style="background-image:url('${String(card.coverUrl).replace(/'/g,'%27')}')"></div>`
+    ? `<div class="pcover" style="background-image:url('${coverCss(card.coverUrl)}')"></div>`
     : `<div class="pcover ht-noimg"><span>${card.album}</span></div>`;
   return `<div class="pcard${ace}">${cover}${tag}</div>`;
 }
@@ -1569,7 +1575,7 @@ function renderHand(){
     const borrow=c.borrowed?`<span class="ht-borrow">借</span>`:'';
     const counterTag=(eUltNext&&c.ace)?`<span class="ht-counter">⚡ 可反制輾壓</span>`:'';
     const cover=c.coverUrl
-      ? `<div class="ht-cover" style="background-image:url('${String(c.coverUrl).replace(/'/g,'%27')}')"></div>`
+      ? `<div class="ht-cover" style="background-image:url('${coverCss(c.coverUrl)}')"></div>`
       : `<div class="ht-cover ht-noimg"><span>${c.album}</span></div>`;
     return `<div class="handtile${ace}${eUltNext&&c.ace?' counter-ready':''}${sel?' sel':''}" data-uid="${c.uid}">${cover}${aceTag}${borrow}${counterTag}</div>`;
   }).join('');
@@ -1584,7 +1590,7 @@ function renderHand(){
   // 卡池/借牌沒存封面 → 即時抓 Spotify 封面補進手牌（抓到才換掉佔位字）
   G.p.hand.forEach(c=>{ if(c.coverUrl) return; ensureCover(c).then(url=>{
     if(!url) return; const cov=el.querySelector(`.handtile[data-uid="${c.uid}"] .ht-cover`);
-    if(cov){ cov.classList.remove('ht-noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; }
+    if(cov){ cov.classList.remove('ht-noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${coverCss(url)}')`; }
   }); });
   if(!G.sel) renderTilePop();
 }
@@ -1651,7 +1657,7 @@ function cardInfoRow(card){
   const aceTag = card.ace?`<span class="ace-tag ace-${card.ace}">${ACE_ZH[card.ace]}</span>`:'';
   const borrow = card.borrowed?`<span class="borrow-tag">借</span>`:'';
   const cover = card.coverUrl
-    ? `<div class="ri-cover" style="background-image:url('${String(card.coverUrl).replace(/'/g,'%27')}')"></div>`
+    ? `<div class="ri-cover" style="background-image:url('${coverCss(card.coverUrl)}')"></div>`
     : `<div class="ri-cover ri-noimg"><span>${card.album}</span></div>`;
   const stats = ATTRS.map(a=>`<span class="ri-st${a===card._attr?' act':''}">${ATTR_ZH[a]} ${card[a]}</span>`).join('');
   const desc = card._attr ? `<div class="ri-desc">出招 ${ATTR_DESC[card._attr]||''}</div>` : '';
@@ -1673,7 +1679,7 @@ let _cardDescSeq = 0;
 function cardDetailHtml(card){
   const aceTag = card.ace?`<span class="cd2-ace">${ACE_ZH[card.ace]}</span>`:'';
   const cover = card.coverUrl
-    ? `<div class="cd2-cover" style="background-image:url('${String(card.coverUrl).replace(/'/g,'%27')}')"></div>`
+    ? `<div class="cd2-cover" style="background-image:url('${coverCss(card.coverUrl)}')"></div>`
     : `<div class="cd2-cover ri-noimg"><span>${card.album}</span></div>`;
   // 三屬性：roguelike 同款「名稱＋星格」列（平常 5 格；頂級卡單軸破 5 才擴成 7 格）
   const stats = ATTRS.map(a=>{
@@ -1755,7 +1761,7 @@ function openCardInfo(card){
   // 開窗當下還沒抓到封面 → 補抓，抓到即時換上（不然彈窗會停在斜紋佔位）
   if(!card.coverUrl) ensureCover(card).then(url=>{
     const el=document.querySelector('#recBody .cd2-cover');
-    if(url && el){ el.classList.remove('ri-noimg'); el.innerHTML=''; el.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`; }
+    if(url && el){ el.classList.remove('ri-noimg'); el.innerHTML=''; el.style.backgroundImage=`url('${coverCss(url)}')`; }
   });
   loadCardDesc(card, ++_cardDescSeq);
 }
@@ -1770,7 +1776,7 @@ DipDrawAnim.configure({
   },
   fetchCovers: async () => {
     const snap = await getDocs(query(collection(db, 'card_catalog'), limit(60)));
-    const arr = []; snap.forEach(d => { const x = d.data(); if (x.coverUrl) arr.push(x.coverUrl); });
+    const arr = []; snap.forEach(d => { const u = safeCover(d.data().coverUrl); if (u) arr.push(u); });
     return arr;
   },
 });
@@ -1875,7 +1881,7 @@ function bestPlunder(list){
 function lootCoverHTML(card, key){
   const frame = card.ace?` ace-border ace-${card.ace}`:'';
   return card.coverUrl
-    ? `<div class="loot-cover${frame}" data-lcid="${key}" style="background-image:url('${String(card.coverUrl).replace(/'/g,'%27')}')"></div>`
+    ? `<div class="loot-cover${frame}" data-lcid="${key}" style="background-image:url('${coverCss(card.coverUrl)}')"></div>`
     : `<div class="loot-cover loot-noimg${frame}" data-lcid="${key}"><span>${card.album}</span></div>`;
 }
 // 賽後戰利品面板：贏 → 掠奪一張自動入冊；借的卡 → 勾選收進唱片櫃
@@ -1914,7 +1920,7 @@ async function renderLoot(win, plunderIn){
   [['p',plunder], ...borrowed.map((c,i)=>['b'+i,c])].forEach(([key,c])=>{ if(!c || c.coverUrl) return; ensureCover(c).then(url=>{
     if(!url) return;
     box.querySelectorAll(`.loot-cover[data-lcid="${key}"]`).forEach(cov=>{
-      cov.classList.remove('loot-noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${String(url).replace(/'/g,'%27')}')`;
+      cov.classList.remove('loot-noimg'); cov.innerHTML=''; cov.style.backgroundImage=`url('${coverCss(url)}')`;
     });
   }); });
   const loginBtn=document.getElementById('lootLogin');

@@ -1173,6 +1173,13 @@
     return ((artist || '') + '|' + (album || '')).toLowerCase().replace(/\//g, '-').trim();
   }
 
+  // 封面只認乾淨的圖片網址（https，或站內自己畫的 data:image）；其他一律當作沒有封面，畫面退回佔位圖。
+  // 從資料庫讀封面、把封面寫進資料庫，都先過這一關。
+  function safeCover(u) {
+    if (typeof u !== 'string' || /&(#|[a-z\d]+;)/i.test(u)) return '';
+    return /^https:\/\/[^\s"'<>\\`]+$/.test(u) || /^data:image\/[^\s"<>\\]*$/.test(u) ? u : '';
+  }
+
   // 抽到即記錄到全站卡牌目錄（供後台校正用）；不需登入、fire-and-forget
   // 注意：這要獨立於 addCardToCollection，否則未登入/未收藏的玩家抽的卡不會進目錄
   function recordDrawnCard(card) {
@@ -1182,9 +1189,10 @@
       if (!id || id === '|') return;
       const desc = (card.desc || card.reason || '').trim();
       const hasDesc = desc && desc !== '輸入中…' && desc !== '輸入中...' && desc !== '介紹載入中…';
+      const cover = safeCover(card._coverUrl || card.coverUrl);   // 沒有可用的封面就不寫這一欄，不洗掉目錄裡原本那張
       setDoc(doc(db, 'card_catalog', id), {
         cardId: id, artist: card.artist || '', album: card.album || '',
-        coverUrl: card._coverUrl || card.coverUrl || '',
+        ...(cover ? { coverUrl: cover } : {}),
         ...(hasDesc ? { desc } : {}),
         updatedAt: Date.now()
       }, { merge: true }).catch(() => {});
@@ -1246,7 +1254,7 @@
         cardId: id,
         artist: card.artist || '',
         album: card.album || '',
-        coverUrl: card._coverUrl || card.coverUrl || '',
+        coverUrl: safeCover(card._coverUrl || card.coverUrl),
         desc: card.desc || '',
         count: 1,
         obtainedAt: Date.now(),
@@ -1304,7 +1312,7 @@
     if (!currentUser) return [];
     try {
       const snap = await getDocs(collection(db, 'collections', currentUser.uid, 'cards'));
-      return snap.docs.map(d => d.data()).sort((a, b) => (b.obtainedAt || 0) - (a.obtainedAt || 0));
+      return snap.docs.map(d => { const v = d.data(); return { ...v, coverUrl: safeCover(v.coverUrl) }; }).sort((a, b) => (b.obtainedAt || 0) - (a.obtainedAt || 0));
     } catch (e) {
       console.warn('[collection] load failed', e);
       return [];
@@ -1898,9 +1906,9 @@
     body.innerHTML = `
       <button class="cd-close" data-cd-close>✕</button>
       <div class="cd-rarity rarity-${tier}">${c.rarity?.label || '？'}${c.count > 1 ? `　×${c.count}` : ''}</div>
-      ${c.coverUrl ? `<img class="cd-cover" src="${c.coverUrl}" alt="">` : ''}
-      <div class="cd-artist" data-artist-intro="${escapeCollectionHtml(c.artist || '')}">${c.artist || ''}</div>
-      <div class="cd-album">${c.album || ''}</div>
+      ${c.coverUrl ? `<img class="cd-cover" src="${escapeCollectionHtml(c.coverUrl)}" alt="">` : ''}
+      <div class="cd-artist" data-artist-intro="${escapeCollectionHtml(c.artist || '')}">${escapeCollectionHtml(c.artist || '')}</div>
+      <div class="cd-album">${escapeCollectionHtml(c.album || '')}</div>
       <div class="cd-composer">${composerOf(c.artist, c.album) || ''}</div>
       <div class="cd-year">${releaseYearOf(c.artist, c.album) || ''}</div>
       <div class="cd-stars">${c.ratings ? albumRatingsHtml(c.ratings, SPECIAL_TIERS[tier] ? tier : false) : ''}</div>
@@ -2176,7 +2184,7 @@
     if (imgs.length === 0) {
       document.getElementById('modalImg').innerHTML = `<div class="modal-img-placeholder">○</div>`;
     } else if (imgs.length === 1) {
-      document.getElementById('modalImg').innerHTML = `<img class="modal-img" src="${imgs[0]}" alt="">`;
+      document.getElementById('modalImg').innerHTML = `<img class="modal-img" src="${escapeCollectionHtml(imgs[0])}" alt="">`;
     } else {
       let cur = 0;
       const render = () => {
@@ -4188,7 +4196,7 @@ ${seenList}
           ? item.imageUrls : (item.imageUrl ? [item.imageUrl] : []);
         if (imgs[0]) {
           result._coverUrl = imgs[0];
-          coverHtml = `<img class="quiz-result-cover" src="${imgs[0]}" alt="" data-quiz-action="view-item" data-id="${item.id}">`;
+          coverHtml = `<img class="quiz-result-cover" src="${escapeCollectionHtml(imgs[0])}" alt="" data-quiz-action="view-item" data-id="${item.id}">`;
         }
         ctaHtml = `<button class="quiz-result-cta" data-quiz-action="view-item" data-id="${item.id}">查看商品 →</button>`;
       }
@@ -4201,8 +4209,8 @@ ${seenList}
         if (result._coverUrl) {
           const reelLink = result._spotifyUrl || result._bandcampUrl || result._ytUrl;
           coverHtml = reelLink
-            ? `<a class="quiz-result-cover-link" href="${reelLink}" target="_blank" rel="noopener"><img class="quiz-result-cover" src="${result._coverUrl}" alt="" style="cursor:pointer;"></a>`
-            : `<img class="quiz-result-cover" src="${result._coverUrl}" alt="">`;
+            ? `<a class="quiz-result-cover-link" href="${escapeCollectionHtml(reelLink)}" target="_blank" rel="noopener"><img class="quiz-result-cover" src="${escapeCollectionHtml(result._coverUrl)}" alt="" style="cursor:pointer;"></a>`
+            : `<img class="quiz-result-cover" src="${escapeCollectionHtml(result._coverUrl)}" alt="">`;
         } else {
           const scMatch = reel.url.match(/instagram\.com\/(p|reel|tv)\/([^\/\?]+)/);
           const shortcode = scMatch?.[2];
@@ -4228,8 +4236,8 @@ ${seenList}
       if (result._coverUrl) {
         const coverLink = result._spotifyUrl || result._bandcampUrl || result._ytUrl;
         coverHtml = coverLink
-          ? `<a class="quiz-result-cover-link" href="${coverLink}" target="_blank" rel="noopener"><img class="quiz-result-cover" src="${result._coverUrl}" alt="" style="cursor:pointer;"></a>`
-          : `<img class="quiz-result-cover" src="${result._coverUrl}" alt="">`;
+          ? `<a class="quiz-result-cover-link" href="${escapeCollectionHtml(coverLink)}" target="_blank" rel="noopener"><img class="quiz-result-cover" src="${escapeCollectionHtml(result._coverUrl)}" alt="" style="cursor:pointer;"></a>`
+          : `<img class="quiz-result-cover" src="${escapeCollectionHtml(result._coverUrl)}" alt="">`;
       }
       ctaHtml = streamingBtnsHtml(result.artist, result.album, result._spotifyUrl, result._bandcampUrl, result._ytUrl);
     }
@@ -4245,7 +4253,7 @@ ${seenList}
         const thumbs = picks.map(p => {
           const imgs = Array.isArray(p.imageUrls) && p.imageUrls.length ? p.imageUrls : (p.imageUrl ? [p.imageUrl] : []);
           return `<div class="quiz-stock-thumb" data-quiz-action="view-item" data-id="${p.id}">
-            <img src="${imgs[0]}" alt="">
+            <img src="${escapeCollectionHtml(imgs[0])}" alt="">
             <div class="quiz-stock-thumb-name">${p.artist || p.name || ''}</div>
           </div>`;
         }).join('');
@@ -5627,7 +5635,7 @@ ${seenList}
     const id = cardIdOf(artist, album);
     const [ov, catalogCover, sr] = await Promise.all([
       getAlbumOverride(id),
-      (async () => { try { const s = await getDoc(doc(db, 'card_catalog', id)); return (s.exists() && s.data().coverUrl) || ''; } catch (e) { return ''; } })(),
+      (async () => { try { const s = await getDoc(doc(db, 'card_catalog', id)); return s.exists() ? safeCover(s.data().coverUrl) : ''; } catch (e) { return ''; } })(),
       fetchSpotifyCover(artist, album).catch(() => ({})),
     ]);
     const previewStatus = ov?.previewStatus || window.DipPreviewStatus?.[id] || '';
@@ -5845,7 +5853,7 @@ ${seenList}
     // 閃卡封面池：card_catalog（大家實際抽過的卡）；不足或失敗時引擎自己退內建樣本
     fetchCovers: async () => {
       const snap = await getDocs(query(collection(db, 'card_catalog'), limit(60)));
-      const arr = []; snap.forEach(d => { const x = d.data(); if (x.coverUrl) arr.push(x.coverUrl); });
+      const arr = []; snap.forEach(d => { const u = safeCover(d.data().coverUrl); if (u) arr.push(u); });
       return arr;
     },
   });
@@ -5966,7 +5974,7 @@ ${seenList}
     setAudioPref: (on) => { window.DipPlayer?.setAutoplayPreference?.(on); _autoplayToggle?.sync?.(); if (on) gpEnsurePlayer({ grant: true, hold: 30000 }); },
     resolveCover: async (card) => (await resolveCardAssets(card.artist, card.album)).coverUrl || '',
     // 搜尋清單用：先只讀 card_catalog 的封面（一次讀取），沒有才走完整查找（含 Spotify）
-    listCover: async (card) => { try { const s = await getDoc(doc(db, 'card_catalog', cardIdOf(card.artist, card.album))); const u = s.exists() && s.data().coverUrl; if (u) return u; } catch (e) {} return (await resolveCardAssets(card.artist, card.album)).coverUrl || ''; },
+    listCover: async (card) => { try { const s = await getDoc(doc(db, 'card_catalog', cardIdOf(card.artist, card.album))); const u = s.exists() && safeCover(s.data().coverUrl); if (u) return u; } catch (e) {} return (await resolveCardAssets(card.artist, card.album)).coverUrl || ''; },
     onBack: () => setActiveTab(SHOP_MODE ? 'shop' : 'find'),
     // 只看我的唱片櫃（v5 第六項第一期）：唱片櫃記憶體表、登入（開關在沒登入時按下去用，要在點擊當下叫）、登入了沒
     loadMine: () => loadMine(),
@@ -6204,7 +6212,7 @@ ${seenList}
         const imgs = Array.isArray(item.imageUrls) && item.imageUrls.length ? item.imageUrls : (item.imageUrl ? [item.imageUrl] : []);
         if (imgs[0]) {
           result._coverUrl = imgs[0];
-          coverHtml = `<img class="quiz-result-cover" src="${imgs[0]}" alt="" data-gp-action="view-item" data-id="${item.id}" style="cursor:pointer;">`;
+          coverHtml = `<img class="quiz-result-cover" src="${escapeCollectionHtml(imgs[0])}" alt="" data-gp-action="view-item" data-id="${item.id}" style="cursor:pointer;">`;
         }
         ctaHtml = `<button class="quiz-result-cta" data-gp-action="view-item" data-id="${item.id}">查看商品 →</button>`;
       }
@@ -6217,8 +6225,8 @@ ${seenList}
         if (result._coverUrl) {
           const reelLink = result._spotifyUrl || result._bandcampUrl || result._ytUrl;
           coverHtml = reelLink
-            ? `<a class="quiz-result-cover-link" href="${reelLink}" target="_blank" rel="noopener"><img class="quiz-result-cover" src="${result._coverUrl}" alt="" style="cursor:pointer;"></a>`
-            : `<img class="quiz-result-cover" src="${result._coverUrl}" alt="">`;
+            ? `<a class="quiz-result-cover-link" href="${escapeCollectionHtml(reelLink)}" target="_blank" rel="noopener"><img class="quiz-result-cover" src="${escapeCollectionHtml(result._coverUrl)}" alt="" style="cursor:pointer;"></a>`
+            : `<img class="quiz-result-cover" src="${escapeCollectionHtml(result._coverUrl)}" alt="">`;
         } else {
           const scMatch = reel.url.match(/instagram\.com\/(p|reel|tv)\/([^\/\?]+)/);
           const shortcode = scMatch?.[2];
@@ -6236,8 +6244,8 @@ ${seenList}
       }
       if (result._coverUrl) {
         coverHtml = result._spotifyUrl
-          ? `<a class="quiz-result-cover-link" href="${result._spotifyUrl}" target="_blank" rel="noopener"><img class="quiz-result-cover" src="${result._coverUrl}" alt="" style="cursor:pointer;"></a>`
-          : `<img class="quiz-result-cover" src="${result._coverUrl}" alt="">`;
+          ? `<a class="quiz-result-cover-link" href="${escapeCollectionHtml(result._spotifyUrl)}" target="_blank" rel="noopener"><img class="quiz-result-cover" src="${escapeCollectionHtml(result._coverUrl)}" alt="" style="cursor:pointer;"></a>`
+          : `<img class="quiz-result-cover" src="${escapeCollectionHtml(result._coverUrl)}" alt="">`;
       }
       ctaHtml = streamingBtnsHtml(result.artist, result.album, result._spotifyUrl, result._bandcampUrl, result._ytUrl);
     }
@@ -6252,7 +6260,7 @@ ${seenList}
       const thumbs = picks.map(p => {
         const imgs = Array.isArray(p.imageUrls) && p.imageUrls.length ? p.imageUrls : (p.imageUrl ? [p.imageUrl] : []);
         return `<div class="quiz-stock-thumb" data-gp-action="view-item" data-id="${p.id}">
-          <img src="${imgs[0]}" alt="">
+          <img src="${escapeCollectionHtml(imgs[0])}" alt="">
           <div class="quiz-stock-thumb-name">${p.artist || p.name || ''}</div>
         </div>`;
       }).join('');

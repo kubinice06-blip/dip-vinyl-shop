@@ -56,6 +56,19 @@
 - 主要檔案：`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`、`dip-player.js`、`battle.html`、`roguelike.html`（版本號同步）、`batch-progress/media-gaps-20261223/`（腳本、`rulings.md`、`HANDOFF.md`）、`batch-progress/spotify-fill-20261106/match.mjs`。
 - 驗證：KV 五波讀回 3,928/3,928；試聽拆行的 712 張都有 matched 條目、古典卡沒有 v4 審核 accept 的條目 0 條、審核通過但裁定已翻的 0 條；新試聽網址隨機 40 條 HEAD 全 200；播放器無頭測試 6/6（YT 固定卡放行的播 Apple、暫扣與沒配到的停在 YT-MUTED）；`node --check` 通過。
 
+### 2026-12-23｜dip-vinyl-shop｜封面網址與會員資料：讀進畫面前先檢查格式（單獨上線，不等改版草稿）
+
+健檢報告裡最急的兩件，店主要我直接做（「就不能幫我弄嗎？」）。畫面沒有變動；改版草稿仍在 PR #670，等店主看完。
+
+- **封面**：只認完整的 https 圖片網址，或站內自己畫的 `data:image`（單場對決的盜版盤）。格式不對就當作沒有封面，照舊改問後端，再沒有才放佔位圖。
+  - `index.html`、`battle.html`、`roguelike.html` 各有一支 `safeCover()`（`roguelike.html` 的模組那段叫 `cleanCover`）。**以後新增讀封面的地方，先過這一支**；放進 `url('…')` 用 `coverCss()`。
+  - 抽到的卡查不到封面時，不再把目錄裡原本那張洗成空白。
+- **後台「會員管理」**：會員自己填的欄位一律以純文字顯示，文件編號以資料庫的為準；欄位型別不對也不會整頁「載入失敗」。`esc()` 先轉成字串。
+- **後台商品清單**改成登入之後才讀（原本一開頁就讀）。
+- 主要檔案：`index.html`、`admin.html`、`battle.html`、`roguelike.html`。
+- 驗證：11 個入口（五種玩法、唱片櫃、音樂地圖、單場對決、試煉、後台會員、後台卡牌）用格式不對的假資料與正常資料各跑一遍，新舊兩版畫面一致；現有 23,616 張封面全部通過新檢查；16 個網址沒有程式錯誤。
+- **合回改版草稿時**：這四個檔草稿都已有等效的寫法（`DipCover.safe`），衝突留草稿那邊。
+
 ### 2026-12-23｜dip-vinyl-shop｜頻率光譜換成「在星圖裡飛」：試用版正式上線到 /tune/，原本的備份好
 
 店主看過試用版第七批：「好 上線」；問清楚是「試用版換成正式版」。
