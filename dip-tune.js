@@ -1,3 +1,6 @@
+/* ※ 2026-12-23 起主站的頻率光譜是 dip-tune-fly.js。這支（v77）留給遊戲「你家」的控制台（game-lab/ui.js）用，也是前一版的備份；
+ *    要改頻率光譜請改 dip-tune-fly.js，這支不要動。
+ */
 /* 調頻 —— 三顆輪子各轉一軸（能量／質地／色溫），轉過去的唱片一張張閃過，停下來鎖定一張。
  *
  * 資料：data/mood/card-moods.json（scripts/build-card-moods.mjs 產生，每張 [x, y, z, 把握] 加 id 雜湊 _h）；
