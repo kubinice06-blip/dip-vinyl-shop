@@ -1,0 +1,104 @@
+/* 示範用：同一片星圖，三種走法。只有網址帶 ?sky= 才會用到 */
+/* 翻開專輯之後（#tuneResultWrap 打開）要還原成站上原本的白底、可以捲 */
+html.sky-on:not(:has(#tuneResultWrap:not([hidden]))), html.sky-on:not(:has(#tuneResultWrap:not([hidden]))) body { background: #060609 !important; overflow: hidden; }
+html.sky-on .tune-panel, html.sky-on #tuneReadout, html.sky-on #tuneSpk, html.sky-on #tuneMap, html.sky-on #tuneMineBtn, html.sky-on #tuneBack, html.sky-ask #flyHist, html.sky-fly #flyHist, html.sky-small #flyHist, html.sky-on #tuneHint, html.sky-on .fly-e { display: none !important; }
+html.sky-on .tune-app { display: block !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+html.sky-on .tune-app[hidden] { display: none !important; }
+html.sky-on .tune-stage { height: 100dvh !important; width: 100% !important; border: 0 !important; border-radius: 0 !important; }
+.sky { position: fixed; inset: 0; z-index: 60; pointer-events: none; color: #e9e2c8; font-family: 'Cubic 11', 'Space Mono', 'PingFang TC', 'Microsoft JhengHei', monospace; font-size: 15px; line-height: 1.35; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.sky button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; pointer-events: auto; touch-action: manipulation; border-radius: 0; }
+.sky button:focus-visible { outline: 2px solid #fff3c8; outline-offset: 2px; }
+/* 上緣 */
+.sky-top { position: absolute; left: 0; right: 0; top: 0; padding: calc(env(safe-area-inset-top, 0px) + 6px) 8px 0; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+.sky-top button { height: 44px; padding: 0 8px; font-size: 14px; display: flex; align-items: center; gap: 6px; opacity: .92; }
+.sky-top svg { width: 20px; height: 20px; display: block; }
+.sky-spk[aria-pressed="false"] { opacity: .45; }
+/* 星星上的封面 */
+.sky-pins { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+.sky-pins svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sky-pins line { stroke: #fff3c8; stroke-width: 2; stroke-opacity: .85; }
+.pin { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.pin > button { position: absolute; left: 0; top: 0; width: var(--s, 104px); height: var(--s, 104px); margin: calc(var(--s, 104px) / -2) 0 0 calc(var(--s, 104px) / -2); background: #17161a; outline: 1px solid #fff3c855; transition: width .34s cubic-bezier(.2, .8, .2, 1), height .34s cubic-bezier(.2, .8, .2, 1), margin .34s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.pin img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pin.on > button { outline: 2px solid #fff3c8; box-shadow: 0 0 0 1px #060609, 0 0 34px 4px #ffd9882e; }
+.pin.in > button { animation: pinIn .34s cubic-bezier(.2, .9, .3, 1.15); }
+.pin.out > button { width: 14px; height: 14px; margin: -7px 0 0 -7px; opacity: 0; }
+.pin .cap { position: absolute; top: calc(var(--s, 104px) / 2 + 7px); left: 0; transform: translateX(-50%); width: max-content; max-width: 250px; text-align: center; font-size: 13px; line-height: 1.38; color: #fff3c8; pointer-events: none; transition: opacity .25s; }
+.pin .cap i { font-style: normal; display: block; color: #e0d7b6; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: fit-content; max-width: 100%; margin: 0 auto; background: #060609d9; padding: 0 6px 2px; }
+.pin .cap b { font-weight: 400; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: fit-content; max-width: 100%; margin: 0 auto; background: #060609d9; padding: 1px 6px; }
+.pin.mini { --s: 40px; } .pin.mini .cap { font-size: 12px; } .pin.mini .cap i { display: none; }
+.pin.out .cap { opacity: 0; }
+@keyframes pinIn { from { transform: scale(.25); opacity: 0; } to { transform: none; opacity: 1; } }
+/* 下半部 */
+.sky-sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px calc(env(safe-area-inset-bottom, 0px) + 14px); background: linear-gradient(#06060900, #060609d9 34px, #060609f2 90px); z-index: 2; transition: transform .42s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.sky-sheet.off { transform: translateY(26px); opacity: 0; pointer-events: none; } .sky-sheet.off * { pointer-events: none !important; }
+.sky-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; min-height: 30px; margin: 0 2px 10px; }
+.sky-head h2 { margin: 0; font-weight: 400; font-size: 21px; line-height: 1.32; color: #fff3c8; transform-origin: 0 100%; letter-spacing: .02em; text-wrap: balance; }
+.sky-head h2 small { display: block; font-size: 14px; color: #cfc6a6; line-height: 1.4; margin-top: 2px; }
+.sky-head button { flex: none; font-size: 13px; color: #cfc6a6; height: 30px; padding: 0 4px; white-space: nowrap; }
+.sky-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.sky-grid.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.sky-grid.c1 { grid-template-columns: 1fr; }
+.cell { position: relative; min-height: 44px; padding: 5px 10px 5px 26px !important; border: 1px solid #8a7a5580 !important; background: #0b0a0ecc !important; display: flex !important; align-items: center; font-size: 15px !important; line-height: 1.25 !important; overflow: hidden; transition: border-color .18s, background .18s, color .18s; }
+.cell::before { content: ''; position: absolute; left: 11px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: #5a5140; transition: background .15s, box-shadow .15s; }
+.cell.on { border-color: #fff3c8 !important; color: #fff3c8 !important; }
+.cell.on::before { background: var(--cc, #ffd166); box-shadow: 0 0 9px 2px var(--cc, #ffd166); }
+.cell.on::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--cc, #ffd166); transform-origin: 0 50%; animation: run var(--ms, 5200ms) linear both; }
+.cell:active, .cell.hit { background: #e9e2c8 !important; color: #141210 !important; border-color: #e9e2c8 !important; }
+.cell.wide { grid-column: 1 / -1; }
+.cell.dice { padding-left: 12px !important; gap: 9px; } .cell.dice::before { display: none; }
+.cell.dice img, .key img { image-rendering: pixelated; }
+.cell.dice img { width: 24px; height: 24px; object-fit: contain; }
+.sky-grid.q .cell { min-height: 48px; }
+.cell.art { padding: 7px 8px 7px 7px !important; min-height: 74px; gap: 10px; } .cell.art::before { display: none; }
+.cell.art .im { flex: none; width: 58px; height: 58px; background: #1b1a1f; overflow: hidden; } .cell.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cell.art b { font-weight: 400; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.22; font-size: 14px; } .cell.art i { font-style: normal; font-size: 12px; color: #a99f82; display: block; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cell.art.on i { color: #cfc6a6; } .cell.art:active i, .cell.art.hit i { color: #4c4636; } .cell.art > span:last-child { min-width: 0; }
+.cell.drop { animation: cellIn .3s both; animation-delay: var(--d, 0ms); }
+.cell.gone { opacity: 0 !important; transition: opacity .16s; }
+@keyframes cellIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* 落地之後 */
+.sky-land { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.sky-land .crumb { flex: 1; min-width: 0; font-size: 13px; color: #cfc6a6; line-height: 1.45; }
+.sky-land .crumb b { color: #fff3c8; font-size: 15px; font-weight: 400; }
+.key { flex: none; width: 60px; height: 60px; display: grid !important; place-items: center; transition: transform .08s; } .key:active { transform: translateY(2px) scale(.96); } .key img { width: 58px; height: 58px; object-fit: contain; }
+html.sky-on .fly-plate { transition: opacity .25s; } html.sky-ask .fly-plate, html.sky-fly .fly-plate { opacity: 0 !important; } html.sky-small .fly-plate p { display: none; }
+html.sky-long .fly-plate p { font-size: 14px !important; line-height: 1.6 !important; text-align: left !important; white-space: normal !important; } html.sky-long .fly-plate { width: min(356px, 92vw) !important; max-width: none !important; }
+/* 示範的入口（白底，跟首頁一樣） */
+.sky-gate { position: absolute; inset: 0; background: #fff; color: #111; z-index: 9; pointer-events: auto; font-family: 'Noto Sans TC', 'PingFang TC', sans-serif; padding: 84px 20px 0; transition: opacity .5s; } .sky-gate.off { opacity: 0; pointer-events: none; } .sky-gate.off * { pointer-events: none !important; }
+.sky-gate h1 { font-size: 26px; font-weight: 900; margin: 0 0 4px; } .sky-gate p { margin: 0 0 22px; font-size: 14px; color: #595959; } .sky-gate button { display: block; width: 100%; border-top: 1px solid #111 !important; padding: 17px 2px !important; font-size: 18px !important; font-weight: 700; pointer-events: auto; } .sky-gate button small { display: block; font-weight: 400; font-size: 13px; color: #595959; margin-top: 3px; } .sky-gate button:last-of-type { border-bottom: 1px solid #111 !important; }
+
+/* 白底版 */
+.sky-flatbox { display: none; }
+html.sky-flat.sky-on, html.sky-flat.sky-on body { background: #fff !important; } html.sky-flat .tune-stage { visibility: hidden !important; } html.sky-flat .tune-app { background: #fff !important; }
+html.sky-flat .sky { color: #111; background: #fff; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; } html.sky-flat .tune-app[hidden] .sky { display: none; }
+html.sky-flat .sky-pins { display: none; } html.sky-flat .sky-flatbox { display: block; position: absolute; left: 0; right: 0; top: 54px; height: 300px; transition: opacity .3s; } html.sky-flat .sky-flatbox.off { opacity: 0; }
+.sky-flatbox .f { position: absolute; inset: 0; text-align: center; } .sky-flatbox .f button { width: var(--s, 218px); height: var(--s, 218px); margin: var(--pt, 6px) auto 10px; transition: width .3s, height .3s, margin .3s; display: block; background: #eee; pointer-events: auto; } .sky-flatbox img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sky-flatbox .f b { display: block; font-size: 16px; font-weight: 700; padding: 0 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sky-flatbox .f i { display: block; font-style: normal; font-size: 13px; color: #595959; padding: 0 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sky-flatbox .f.in { animation: fIn .34s cubic-bezier(.2, .8, .2, 1); } .sky-flatbox .f.out { transition: transform .3s, opacity .3s; transform: translateX(-46px); opacity: 0; } @keyframes fIn { from { transform: translateX(56px); opacity: 0; } to { transform: none; opacity: 1; } }
+html.sky-flat .sky-sheet { background: #fff; padding-top: 12px; } html.sky-flat .sky-head h2 { color: #111; font-weight: 900; font-size: 20px; } html.sky-flat .sky-head h2 small, html.sky-flat .sky-head button { color: #595959; }
+html.sky-flat .cell { background: #fff !important; border-color: #cfcfcf !important; font-size: 15px !important; } html.sky-flat .cell::before { background: #cfcfcf; } html.sky-flat .cell.on { color: #111 !important; border-color: #111 !important; box-shadow: inset 0 0 0 1px #111; } html.sky-flat .cell.on::before, html.sky-flat .cell.on::after { background: #111; box-shadow: none; } html.sky-flat .cell.hit, html.sky-flat .cell:active { background: #111 !important; color: #fff !important; } html.sky-flat .cell.art i { color: #595959; } html.sky-flat .cell.art.hit i { color: #ddd; } html.sky-flat .cell.dice img { display: none; }
+
+.sky-gate .ver { margin: 26px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; } .sky-gate .ver a { color: #111; text-underline-offset: 4px; padding: 8px 0; pointer-events: auto; } .sky-gate.off .ver a { pointer-events: none; }
+html.sky-on:has(#tuneResultWrap:not([hidden])) .sky { display: none; }
+
+html.sky-on #flyHist { top: calc(env(safe-area-inset-top, 0px) + 54px) !important; z-index: 70; }
+.sky-top .t { background: #060609b8; padding: 1px 5px; } html.sky-flat .sky-top .t { background: none; padding: 0; }
+.sky-head .n { font-size: 13px !important; margin: 0 0 3px !important; letter-spacing: .04em; } .sky-head button { min-height: 44px; min-width: 64px; margin-bottom: -10px; text-align: right !important; }
+.sky-land { flex-wrap: wrap; } .sky-land .shop { flex: 0 0 100%; height: 44px; padding: 0 12px; background: #e9e2c8; color: #141210; font-size: 15px; } .sky-land .shop[hidden] { display: none; }
+.sky-land .crumb span { text-wrap: balance; }
+
+/* 心情選歌那段話：像夾在唱片裡的一張小紙條，一般黑體，好讀 */
+html.sky-long .fly-plate p { background: #f3ecd9 !important; color: #1c1813 !important; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif !important; font-size: 15px !important; line-height: 1.75 !important; padding: 12px 15px 13px !important; margin-top: 10px !important; text-wrap: pretty; }
+html.sky-long .fly-plate p span { background: none !important; box-shadow: none !important; padding: 0 !important; } html.sky-long .fly-plate p i { background: #1c1813 !important; }
+.sky-land .crumb b { word-break: keep-all; overflow-wrap: anywhere; }
+@media (min-width: 760px) { .sky-sheet { left: 50%; right: auto; width: 720px; margin-left: -360px; } }
+html.sky-flat .sky-flatbox { transition: opacity .3s, top .35s cubic-bezier(.2, .8, .2, 1), height .35s cubic-bezier(.2, .8, .2, 1); }
+
+/* 還在選、還在飛的時候，手滑碰到星星不算 */
+html.sky-ask .sky, html.sky-small .sky, html.sky-fly .sky { pointer-events: auto; touch-action: none; }
+.sky-spk .t2 { font-size: 13px; background: #e9e2c8; color: #141210; padding: 2px 7px; } .sky-spk .t2:empty { display: none; } html.sky-flat .sky-spk .t2 { background: #111; color: #fff; }
+.sky-grid.c3 .cell { font-size: 13px !important; padding: 4px 6px 4px 19px !important; } .sky-grid.c3 .cell::before { left: 7px; } .sky-grid.c3 .cell.dice { padding-left: 10px !important; font-size: 15px !important; }
+@media (max-height: 640px) { .sky-head h2 { font-size: 18px; } .sky-grid { gap: 5px; } .sky-grid.q .cell { min-height: 44px; } .cell.art { min-height: 62px; } .cell.art .im { width: 48px; height: 48px; } .sky-gate { padding-top: 36px; } .sky-gate button { padding: 12px 2px !important; } }
+@media (orientation: landscape) and (max-height: 520px) { .sky-grid, .sky-grid.c3, .sky-grid.c1 { grid-template-columns: repeat(4, 1fr); } .sky-sheet { left: 0; right: 0; width: auto; margin: 0; } }
+.sky-grid.c3 .cell span { word-break: keep-all; overflow-wrap: anywhere; }
