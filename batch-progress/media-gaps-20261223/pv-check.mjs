@@ -29,12 +29,16 @@ const U0 = unav(base), U1 = unav(now);
 out.statusUnavailableBase = U0.size; out.statusUnavailableNow = U1.size;
 out.newlyUnavailable = [...U1].filter(k => !U0.has(k));
 const matchedIds = new Set(matched.map(([, e]) => cardId(e.artist, e.album)));
-const dropped = [...U0].filter(k => !U1.has(k));
+// 12-23：Apple 沒有、改掛覆核過 YouTube 的卡標 "youtube"——仍算「Apple 缺」，不算誤刪；也不得與 Apple 配上的卡重疊
+const Y1 = new Set(Object.entries(now).filter(([, v]) => v === 'youtube').map(([k]) => k));
+out.statusYoutubeNow = Y1.size;
+const dropped = [...U0].filter(k => !U1.has(k) && !Y1.has(k));
 out.dropped = dropped.length; out.droppedWithoutMatch = dropped.filter(k => !matchedIds.has(k));
+out.youtubeWithApple = [...Y1].filter(k => matchedIds.has(k));
 // 隨機 40 個本輪新試聽網址
 const urls = mg.map(([, e]) => e.previewUrl).filter(Boolean).sort(() => Math.random() - 0.5).slice(0, 40);
 let ok = 0; const bad = [];
 for (const u of urls) { try { const r = await fetch(u, { method: 'HEAD', signal: AbortSignal.timeout(20000) }); if (r.ok) ok++; else bad.push(r.status + ' ' + u); } catch (e) { bad.push('err ' + u); } }
 out.previewHead = `${ok}/${urls.length}`; if (bad.length) out.previewHeadBad = bad;
-for (const k of ['classicalWithoutV4', 'reviewedWithoutAccept', 'newlyUnavailable', 'droppedWithoutMatch']) out[k] = out[k].length ? out[k].slice(0, 10).concat(out[k].length > 10 ? [`…${out[k].length}`] : []) : 0;
+for (const k of ['classicalWithoutV4', 'reviewedWithoutAccept', 'newlyUnavailable', 'droppedWithoutMatch', 'youtubeWithApple']) out[k] = out[k].length ? out[k].slice(0, 10).concat(out[k].length > 10 ? [`…${out[k].length}`] : []) : 0;
 console.log(JSON.stringify(out, null, 1));

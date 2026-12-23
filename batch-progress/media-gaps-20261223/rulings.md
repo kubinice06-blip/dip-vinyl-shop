@@ -1083,3 +1083,79 @@
   - Kleiber《費加洛》33 軌：曲目註明 Basilio 由 Murray Dickie 演唱，與 1955 Decca 卡司相符，是全劇不是選段，收。
   - Furtwängler《指環》RAI 1953：Warner 2022 版 310 軌，與試聽已核可的版本同一張，收。
 - **第三十七波**：計畫 26，寫入 25，正式站已補 1，讀回 25/25，**累計 5,244**。
+
+## YouTube 試聽：沒有 Apple 試聽的卡改掛 YouTube Music（12-23 17:29 UTC 起）
+
+店主：「然後確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」。
+
+**範圍**：3,046 張（狀態 unavailable 2,581＋地圖未配上 197＋YT 固定連結但沒有 Apple 試聽 234＋三盲鼠 disabled 33＋override 1）。
+三盲鼠 2026-07-22 店主曾指示「維持不處理試聽」；這次「所有專輯」優先，但三盲鼠一律送審（tbm-disabled 旗標），不直接收。
+
+**來源＝之前的方式本身**：正式站 Worker `/yt-music-link`（07-18 起：OLAK 官方專輯清單 → ≥20 分鐘 Full Album 影片；最紅那首＝Data API 依觀看數）。
+- 17:03～17:07 UTC 實測：這台容器（GCP 美國出口）直接搜 music.youtube.com，五次重試同一查詢都拿到沒有專輯列的降級頁；
+  watch 頁回 LOGIN_REQUIRED（「確認你不是機器人」）；播放清單頁時而整張藏起（同一清單同一分鐘內一次 6 首一次 0 首）。
+  ＝被 YouTube 當機器人。**不繞過**，改打 Worker（從 Cloudflare 搜，結果快取 30 天，也順便替前台預熱）。
+- 更正 12-23 稍早的判斷：「播放清單頁不帶 gl=TW 會把整張藏起來、帶了就看得到」是錯的，是上面那個機器人降級的隨機結果，跟 gl 無關。
+- Worker 間隔 2.5 秒、併發 2；每找到一張清單用 1 單位 Data API（videos.list），全跑約 1,500 單位，佔每日 10,000 的 15%，不影響正式站。
+- 本機只另打 oEmbed（官方公開端點）確認最紅那首存在、可嵌入、頻道名；Spotify 對照組讀 KV 現值＋公開專輯頁，不花 Spotify API 額度。
+
+**Worker 的比對太寬，收不收由本機 yt-classify.mjs 決定**（試跑 217 張看到的錯配）：
+自我同名卡配到 Best Of（Supertramp、Caravan、Jacques Dutronc）、別張（Björk→Post、Panda Bear→A ? of WHEN、Drunks with Guns→Second Verses）；
+「Songs by Sinatra」→「Christmas Songs by Sinatra」；Spinetta《Artaud》→「Presentación ARTAUD (En Vivo…)」現場版；
+KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「Colours Revisited」；二合一清單的最紅那首來自另一張（Dead Kennedys 的 Nazi Punks Fuck Off）。
+- 直接退：候選標題比卡名多出 live／en vivo／ao vivo／concert／sessions、精選字樣（best of／hits／collection／selection…）、
+  重錄／Revisited／Director's Cut、remix／instrumental、Christmas 等；類型是 Single 而卡不是；二合一而最紅那首不在 Spotify 那張的曲目裡；
+  整張影片標題拿掉一次藝人名後找不到盤名（擋自我同名配錯）。
+- 直接收：Worker 專輯清單、盤名同名或只差版本字樣、藝人對上（含 artist-romanization 別名與「X - Topic」頻道）、類型 Album、
+  沒有其他旗標、年份差 ≤1——年份差較大時要「最紅那首確實在 Spotify 那張的曲目裡」才放行（重發版）。
+  7 月店主覆核過的固定連結：只要不是自我同名、沒有標題對不上或版本字樣就收（年份差視為重發）。
+- 其餘送審（judge＋反方，40 題一批，不用網搜）。最紅那首的曲名對 Spotify 曲目時，文字系統不同（Spotify 公開頁給片假名）就不算數，
+  古典曲名的「作曲家：」前綴先拿掉（Pärt: Spiegel im Spiegel）。
+
+**播放器（dip-player.js v=59）**：
+- 新索引 `data/youtube-preview-runtime-v1.json`（鍵同 Apple 索引；值＝[清單 ID, 最紅那首 ID, 秒數, 曲名]，整張影片第 1 欄空）。
+- 順序：固定 Apple 檔 → Apple 索引 → YouTube 索引（不再即時搜 Apple；這些卡都查過）→ 兩份都沒有的舊卡照舊即時查 Apple。
+  YT 固定連結的卡：Apple 索引有就播 Apple，沒有就播 YouTube（同清單借索引的最紅那首，不同清單照固定連結從第一首播）。
+- 7 月 23 日「YT 卡一律靜音」的原因是 iframe 音量控不了、沒有淡入淡出（07-21 iPhone 實機）。店主這次明說要掛 YT，所以恢復播放；
+  桌機有淡入淡出，iPhone 沒有、而且每次造訪第一次要點一下解鎖（代碼 Y2，提示「再點一次」）。對戰／Roguelike（itunes-only）照舊不播。
+- 一律只播 30 秒（沒有最紅那首的清單也是 30 秒就停），與 Apple 試聽同長。
+- 狀態檔新值 `"youtube"`：前台照常顯示試聽鈕；對戰／Roguelike 跳過；唱片櫃預抓不做即時查。pv-apply 每次重建狀態檔後會重新套上，
+  Apple 之後配上的卡自動拿掉（Apple 優先）。verify-album-onboarding 把 youtube 視同已處理 unavailable／disabled。
+- 無頭測試 yt-player-test.mjs（Chromium＋假 YouTube API）15/15。
+- **17:30～17:38 UTC 主線自查補的**：
+  - YT 固定連結卡只在 YouTube 索引收錄（複驗通過）時才播；複驗退掉的固定連結照舊靜音（YT-MUTED）。
+    例：Claudio Arrau《Beethoven: Piano Sonatas》的固定清單是 2020 年 Urania 六首選輯（審核員指出）——這種不能因為「店主 7 月釘過」就放行。
+  - `unlock()` 沒指定 youtube 時才順手解鎖 YouTube；對戰／Roguelike 明寫 `youtube:false`，一律不碰（測試覆蓋）。
+  - 唱片櫃預抓遇到 "youtube" 卡：不做即時查詢，只在背景建 YouTube 播放器（iPhone 第一下就解鎖得到）。選歌結果頁補 Y2「再按一次」提示。
+  - 頻率光譜頁（dip-tune-fly）不改：它靠小表裡的 Apple 直連網址即時出聲，YouTube 卡照舊當沒有試聽。星圖電台（dip-tune）會播 YouTube（桌機有淡入淡出）。
+  - Apple 管線的檢查同步改：`gapset` 把 "youtube" 當成仍缺 Apple（之後配上 Apple 就換回 Apple）；`pv-check` 的 dropped 不把
+    unavailable→youtube 算成誤刪，另加 `youtubeWithApple`（必須 0）；`inventory` 把 youtube 算進 status-unavail。
+  - 找不到的卡：第一輪跑完 15 分鐘以上補問一次（`--retry-none`），再用 artist-romanization 的羅馬字藝人名問一次（`--alias`；17:38 時 188 張找不到裡 32 張有別名）。
+    比對規則不變，只換查詢字串。
+- **批 1 審核（yt-001～004，121 題，wf_eb1d6ea1-fbf）**：收 100、退 21、反方推翻 0。主線逐題看過 100 個收的，都留：
+  - Terry Riley《In C》《Cadenza on the Night Plain》最紅那首來自「Garrett Mendelow - Topic」頻道——曲長、曲名都對得上，收。
+  - Ed Sheeran《+》是樂迷上傳的整張影片（50:00）；Coil《ANS》是標「bootleg」的同一份錄音上傳；
+    Flipper's Guitar 是樂迷自製的重製版音檔；Coil《The Angelic Conversation》是店主 7 月釘的使用者清單——都是同一份錄音，收。
+  - 退的 21 張裡有 5 張是**店主 7 月釘的 YouTube 固定連結本身就錯**（album_overrides，雲端寫不了，留給店主改）：
+    Claudio Arrau《Beethoven: Piano Sonatas》（Urania 2020 六首選輯）、George Lewis（同名不同人）、Jean-Claude Vannier（2025 年曼陀林新專輯）、
+    Steve Lacy《Dreams》（套裝盒）、Zoot Sims《Zoot Sims in Paris》（審核員無法確認）。這五張照舊 YT-MUTED。
+- **程式碼審查（wf_a6d0d630-f00，資料管線＋頁面整合兩組，反方複驗）抓到、18:02～18:10 UTC 已修的**：
+  - 固定連結鍵：album_overrides 的文件 ID 斜線換連字號，`yt-resolve`／`yt-build`／`gapset` 原本直接拼 `artist|album`，
+    23 張含斜線的固定卡（Pat Metheny《80/81》、Kempff《Schumann: Kreisleriana / Fantasie》…）被當成沒釘。改鍵後這 23 張用固定連結重解（`--redo=yt-redo-slash.json`，resume.sh 已接）。
+  - 狀態退回：轉成 "youtube" 前的原值記在 `yt-status-prev.json`，退回時照原樣（三盲鼠回 disabled、原本沒有狀態行的就刪行），不再一律寫 unavailable。
+    三盲鼠重解時沿用 disabled 原因（狀態改成 youtube 後 gapset 會當一般缺口，tbm-disabled 旗標不能因此掉）。
+  - 分類規則收緊：固定連結的標題只要不是「完全相同／只差版本字樣」就送審（`pinned-adds-live` 等版本字樣、`pinned-title-unknown`），不再因為店主釘過就直接收；
+    古典卡（seed 類型含 classical）一律送審（同 pv-risk：同一位演奏家同曲目常有好幾次錄音）；年份差只放行「YouTube 那張比卡片晚」且非古典；
+    「(2010 Version)」這種年份與卡片差兩年以上的版本字樣、「New Version」算重錄（同年的「(1985 Version)」不算，Cadenza 那張照收）；
+    二合一另認分號「A; B」；現場字樣補 ライヴ／実況／现场／演唱会／实况；藝人層級只認「頻道名完全相符」，部分相符（Beyond→「Beyond Bps」）要審。
+  - 審核退過的列，規則改了變成 auto 也不收；審核結論綁定當時審的來源（`u`），來源換了（重解、固定鍵修正）就重審。
+  - 播放器：`unlock()` 只在真的手勢裡解鎖 YouTube（index 的抽卡流程會在 await 之後、手勢外呼叫，那時起播既解不了 iOS 的鎖、又會搶桌機音訊焦點）；
+    解鎖沒真的起播就允許下次手勢再試。對戰／Roguelike 的出牌 `unlock({youtube:false})`、預熱 `warmAlbum({prefer:'itunes-only'})`，完全不碰 YouTube。
+  - 狀態 "youtube" 的卡在播放器端視同固定來源：YouTube 索引一時載不到也不退回即時 Apple 搜尋（只會配到別張），回 S11；`warmAlbum` 遇到這類卡不做即時 Apple 查詢與下載
+    （index 抽卡時的預熱原本只排除 unavailable／disabled）。
+  - Apple 優先的保證：播放器的 Apple 索引 1.2 秒內沒載完時會先查 YouTube 索引，所以 **YouTube 索引本身不收 Apple 有的卡**——`yt-build` 建檔時排除，
+    `pv-apply` 每次套用後再 `pruneYoutubeMap()` 拿掉 Apple 新配上的卡。
+  - 改藝人名的六處連動清單（scripts/apply-pub-fix-cards.mjs）補第 7 處：YouTube 索引（改名後重跑 yt-build）。
+  - 無頭測試加到 20 題（狀態 youtube 索引沒收→S11 不即時查、youtube 卡預熱不查 Apple、iPhone 手勢外 unlock 不解鎖），20/20 通過。
+    註：Playwright 的 `page.evaluate` 本身算一次使用者手勢（`navigator.userActivation.isActive` 為 true），手勢外的測試要等約 5 秒過期才呼叫。
+- **既有問題（不是這次造成）**：repo 原本的 `scripts/verify-playback.mjs` 早就跑不起來（假 window 沒有 addEventListener、斷言還停在舊版 `primePreviewFromGesture()` 字串），這次不修，播放行為改以 yt-player-test 驗證。

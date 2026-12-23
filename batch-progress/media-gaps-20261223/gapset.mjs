@@ -20,7 +20,8 @@ export function loadGapSet(D) {
   const ROOT = path.resolve(D, '..', '..');
   const status = fs.readFileSync(path.join(ROOT, 'card-preview-status.js'), 'utf8');
   const st = new Map();
-  for (const m of status.matchAll(/^\s*"(.*)": "(unavailable|disabled)"/gm)) st.set(fold(JSON.parse('"' + m[1] + '"')), m[2]);
+  // 12-23："youtube"＝Apple 沒有、暫掛覆核過的 YouTube——對 Apple 管線仍是缺口（之後配上 Apple 就換回 Apple）
+  for (const m of status.matchAll(/^\s*"(.*)": "(unavailable|disabled|youtube)"/gm)) st.set(fold(JSON.parse('"' + m[1] + '"')), m[2] === 'youtube' ? 'unavailable' : m[2]);
   const runtime = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-runtime-v1.json'), 'utf8')).entries));
   const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-map-v1.json'), 'utf8')).entries;
   const ov = fs.existsSync(D + 'overrides.json') ? JSON.parse(fs.readFileSync(D + 'overrides.json', 'utf8')) : {};
@@ -32,7 +33,7 @@ export function loadGapSet(D) {
     if (runtime.has(c.mapKey)) return '';
     if (s === 'unavailable') return 'status';
     if (c.preview === 'pinned-yt') return 'yt';
-    if (ov[String(c.artist).toLowerCase().trim() + '|' + String(c.album).toLowerCase().trim()]?.st === 'unavailable') return 'override';
+    if (ov[(String(c.artist).trim() + '|' + String(c.album).trim()).toLowerCase().replace(/\//g, '-')]?.st === 'unavailable') return 'override'; // album_overrides 文件 ID：斜線換連字號
     const e = map[c.mapKey];
     if (e && e.status !== 'matched') return 'map';
     return '';

@@ -149,6 +149,8 @@ const check = { window: {} }; vm.runInNewContext(fs.readFileSync(STATUS, 'utf8')
 const left = Object.keys(check.window.DipPreviewStatus || {}).filter(k => dropIds.has(k));
 if (left.length) throw new Error('status entries not dropped: ' + left.slice(0, 3).join(', '));
 execSync('node scripts/build-apple-audio-runtime-map.mjs', { cwd: ROOT, stdio: 'inherit' });
+// 12-23：狀態檔剛從分岔點重建，YouTube 試聽索引的卡要重新標 "youtube"（Apple 這次配上的自動退出、Apple 優先）
+{ const { applyYoutubeStatuses, statusIdsFromMap, pruneYoutubeMap } = await import('./yt-build.mjs'); console.log('youtube map', pruneYoutubeMap({ dry: DRY })); console.log('youtube status', applyYoutubeStatuses(statusIdsFromMap(), { dry: DRY })); }
 fs.writeFileSync(D + 'pv-applied.json', JSON.stringify(applied, null, 1));
 fs.writeFileSync(D + 'pv-skipped.json', JSON.stringify(skipped, null, 1));
 console.log(`status lines dropped ${lines.length - kept.length}`);

@@ -33,3 +33,8 @@ grep -q "sp-lb done (deep)" sp-lb-deep.log 2>/dev/null || run sp-lb-deep node sp
 # 12-23 16:43 UTC：試聽近似盤名（Apple 藝人目錄 × bigram Dice）。第一輪每個藝人 ID 一個店面；跑完才開第二輪（所有店面、只跑第一輪沒命中的卡）
 tail -1 identify-dice1.log 2>/dev/null | grep -q "identify-dice finished" || run identify-dice1 node identify-dice.mjs --pass=1
 tail -1 identify-dice1.log 2>/dev/null | grep -q "identify-dice finished" && { tail -1 identify-dice2.log 2>/dev/null | grep -q "identify-dice finished" || run identify-dice2 node identify-dice.mjs --pass=2; }
+# 12-23 17:14 UTC：沒試聽的卡改掛 YouTube Music（正式站 Worker /yt-music-link 找＋本機 oEmbed／Spotify 曲目複驗）；跑完把「找不到」的隔 15 分鐘以上再問一次
+tail -1 yt-resolve.log 2>/dev/null | grep -q "yt-resolve finished" || run yt-resolve node yt-resolve.mjs --conc=2
+tail -1 yt-resolve.log 2>/dev/null | grep -q "yt-resolve finished" && [ -n "$(find yt-resolve.log -mmin +15)" ] && { tail -1 yt-resolve-retry.log 2>/dev/null | grep -q "yt-resolve finished" || run yt-resolve-retry node yt-resolve.mjs --retry-none --conc=2; }
+tail -1 yt-resolve-retry.log 2>/dev/null | grep -q "yt-resolve finished" && { tail -1 yt-resolve-alias.log 2>/dev/null | grep -q "yt-resolve finished" || run yt-resolve-alias node yt-resolve.mjs --alias --conc=2; }   # 還是找不到、有羅馬字藝人名的再問一次
+tail -1 yt-resolve.log 2>/dev/null | grep -q "yt-resolve finished" && { tail -1 yt-resolve-slash.log 2>/dev/null | grep -q "yt-resolve finished" || run yt-resolve-slash node yt-resolve.mjs --redo=yt-redo-slash.json --conc=2; }   # 12-23 18:10：含斜線的固定卡改用固定連結重解
