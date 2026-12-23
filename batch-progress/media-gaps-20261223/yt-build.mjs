@@ -102,13 +102,16 @@ export function statusIdsFromMap() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const DRY = process.argv.includes('--dry');
   const { loadClassified } = await import('./yt-classify.mjs');
-  const rows = loadClassified();
+  const stale = [];
+  // 只收 inventory 現有的卡：改名或下架後舊名的解析列不再進索引（否則留下對不到卡的舊鍵；程式碼審查 consumers-7）
+  const invKeys = new Set(readJson(D + 'inventory.json').map(c => c.kvKey));
+  const rows = loadClassified().filter(r => invKeys.has(r.kvKey) || (stale.push(r.kvKey), false));
   const verdicts = fs.existsSync(D + 'yt-verdicts.json') ? readJson(D + 'yt-verdicts.json') : {};
   const norm = previewNormalizer();
   const apple = readJson(path.join(ROOT, 'data/apple-audio-runtime-v1.json')).entries || {};
   const ov = fs.existsSync(D + 'overrides.json') ? readJson(D + 'overrides.json') : {};
   const entries = {};
-  const stats = { auto: 0, reviewAccepted: 0, reviewRejected: 0, reviewPending: 0, appleWins: 0, keyClash: 0, noSource: 0 };
+  const stats = { auto: 0, reviewAccepted: 0, reviewRejected: 0, reviewPending: 0, appleWins: 0, keyClash: 0, noSource: 0, staleRows: stale.length };
   const statusIds = [];
   const built = [];
   for (const r of rows) {

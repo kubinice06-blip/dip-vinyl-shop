@@ -435,7 +435,8 @@ Last.fm listeners 只當報警。補充三條口徑（重評線定案）：
      播放器：Apple 索引優先；沒有才播這份索引的「最紅那首 30 秒」（iframe；桌機有淡入淡出，**iPhone 上 iframe 音量控不了、沒有淡入淡出**，
      且每次造訪第一次要點一下解鎖，代碼 Y2）。對戰／Roguelike（`itunes-only`）照舊不播 YouTube，`"youtube"` 狀態的卡在那兩頁跳過。
      Apple 之後配上的卡，`pv-apply` 會自動把它從 YouTube 索引拿掉、`"youtube"` 狀態行也拿掉（Apple 優先）。
-     改藝人名時 YouTube 索引的鍵也要跟著改（重跑 `yt-build.mjs`）。
+     改藝人名時 YouTube 索引的鍵也要跟著改：`inventory.mjs` → `yt-resolve.mjs --only=<新名>` → `yt-build.mjs`（索引鍵出自解析列，只重跑 yt-build 改不了名）。
+     三盲鼠等店主 `disabled` 的卡轉成 `"youtube"` 後，原值留在 `yt-status-prev.json`，Apple 管線（gapset、pv-apply）照它把這些卡仍當 disabled。
 - 驗證器兩條都認：`album_overrides` 有文件就比對文件，否則回讀靜態地圖／狀態檔（`"youtube"` 視同已處理 unavailable／disabled）。
 - 查過但無可靠來源：`previewStatus=unavailable`，不留 URL。
 - 明確不提供試聽：`previewStatus=disabled`，不留 URL。

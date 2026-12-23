@@ -1084,6 +1084,19 @@
   - Furtwängler《指環》RAI 1953：Warner 2022 版 310 軌，與試聽已核可的版本同一張，收。
 - **第三十七波**：計畫 26，寫入 25，正式站已補 1，讀回 25/25，**累計 5,244**。
 
+## Spotify 第三十八～四十波 26 張（12-23 18:31 UTC 前）
+
+- w38（18:00 UTC 前）：公開頁第 7o 輪 8 張，逐張核對曲目後寫入，讀回 8/8。
+- w39（18:13 UTC）：公開頁第 7p 輪 6 張（Captain Beefheart《Doc at the Radar Station》、Bob Dorough《Too Much Coffee Man》、George Robert《Wingspan》、
+  Arturo O'Farrill《Legacies》、Blue Lab Beats《Blue Eclipse》、Sunaga t Experience《STE》），曲目逐張對過，讀回 6/6。
+- w40（18:29 UTC）：sp-105／106 審核 23 題（judge＋反方）收 12、反方推翻 2。主線逐張過目，12 張都留：
+  小林幸子《おもいで酒》、Nina Hagen Band 同名作（Spotify 掛名 Nina Hagen）、柴田聡子《Your Favorite Things》、石橋英子《Antigone》、黃宇寒《有時有日》
+  （數位版 2019-12、卡片寫 CD 年 2020）、煙雨飄渺《霧島》、Vast & Hazy《求救訊號》、しばたはつみ《Singer Lady》（2025 重製）、
+  Donald Byrd《At the Half Note Cafe, Vol. 1》（2015 重製、單獨的第一集）、Parris Mitchell《Life in the Underground》（2012 數位重發被標成合輯，曲序同原盤）、
+  Tiao Phün Muang《Laos》、Charles Munch《Saint-Saëns: Symphony no. 3》（古典，四軌單曲版＝1959 RCA）。
+  擋得好的：蘇打綠《蘇打綠》→ Spotify 那張是 2024《夏／狂熱（蘇打綠版）》重錄；Art Blakey《Meet You at the Jazz Corner》→ 第一、二集合併版（二合一）。
+  讀回第一次 11/12（Donald Byrd 還沒到），45 秒後 12/12。**累計 5,270 張（w1–w40）**。
+
 ## YouTube 試聽：沒有 Apple 試聽的卡改掛 YouTube Music（12-23 17:29 UTC 起）
 
 店主：「然後確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」。
@@ -1132,6 +1145,9 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     unavailable→youtube 算成誤刪，另加 `youtubeWithApple`（必須 0）；`inventory` 把 youtube 算進 status-unavail。
   - 找不到的卡：第一輪跑完 15 分鐘以上補問一次（`--retry-none`），再用 artist-romanization 的羅馬字藝人名問一次（`--alias`；17:38 時 188 張找不到裡 32 張有別名）。
     比對規則不變，只換查詢字串。
+    18:21 UTC 再加一道 `--spname`：還是找不到、卡片已連上 Spotify、而 Spotify 上的藝人名或盤名寫法不同的，改用 Spotify 的寫法問
+    （YouTube Music 與 Spotify 多半吃同一份發行商資料；例：Charlie Parker → Charlie Parker Quintet、Fela Ransome-Kuti and the Africa '70 → Fela Kuti、
+    今田勝カルテット《Now!!》→ 今田　勝四重奏団《ナウ!!》）。18:20 時找不到的 835 張裡只有 45 張連上 Spotify、32 張寫法不同——缺口卡多半 Spotify 也沒有。
 - **批 1 審核（yt-001～004，121 題，wf_eb1d6ea1-fbf）**：收 100、退 21、反方推翻 0。主線逐題看過 100 個收的，都留：
   - Terry Riley《In C》《Cadenza on the Night Plain》最紅那首來自「Garrett Mendelow - Topic」頻道——曲長、曲名都對得上，收。
   - Ed Sheeran《+》是樂迷上傳的整張影片（50:00）；Coil《ANS》是標「bootleg」的同一份錄音上傳；
@@ -1139,7 +1155,7 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - 退的 21 張裡有 5 張是**店主 7 月釘的 YouTube 固定連結本身就錯**（album_overrides，雲端寫不了，留給店主改）：
     Claudio Arrau《Beethoven: Piano Sonatas》（Urania 2020 六首選輯）、George Lewis（同名不同人）、Jean-Claude Vannier（2025 年曼陀林新專輯）、
     Steve Lacy《Dreams》（套裝盒）、Zoot Sims《Zoot Sims in Paris》（審核員無法確認）。這五張照舊 YT-MUTED。
-- **程式碼審查（wf_a6d0d630-f00，資料管線＋頁面整合兩組，反方複驗）抓到、18:02～18:10 UTC 已修的**：
+- **程式碼審查（wf_a6d0d630-f00，資料管線＋頁面整合兩組，反方複驗）抓到、18:10 UTC 前已修的**：
   - 固定連結鍵：album_overrides 的文件 ID 斜線換連字號，`yt-resolve`／`yt-build`／`gapset` 原本直接拼 `artist|album`，
     23 張含斜線的固定卡（Pat Metheny《80/81》、Kempff《Schumann: Kreisleriana / Fantasie》…）被當成沒釘。改鍵後這 23 張用固定連結重解（`--redo=yt-redo-slash.json`，resume.sh 已接）。
   - 狀態退回：轉成 "youtube" 前的原值記在 `yt-status-prev.json`，退回時照原樣（三盲鼠回 disabled、原本沒有狀態行的就刪行），不再一律寫 unavailable。
@@ -1149,6 +1165,10 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     「(2010 Version)」這種年份與卡片差兩年以上的版本字樣、「New Version」算重錄（同年的「(1985 Version)」不算，Cadenza 那張照收）；
     二合一另認分號「A; B」；現場字樣補 ライヴ／実況／现场／演唱会／实况；藝人層級只認「頻道名完全相符」，部分相符（Beyond→「Beyond Bps」）要審。
   - 審核退過的列，規則改了變成 auto 也不收；審核結論綁定當時審的來源（`u`），來源換了（重解、固定鍵修正）就重審。
+  - 18:20 UTC 前再收緊（反方複驗指出 18:02 那版仍漏）：重錄版的曲名照舊，「最紅那首在 Spotify 那張的曲目裡」擋不住——
+    Chrisye《Badai Pasti Berlalu》1977 卡配到 1999 年同名專輯（應是 Erwin Gutawa 重錄版）就這樣成了 auto。
+    改為：年份差只在 **1～10 年**內放行（再久一律送審，審核員認得出知名重錄）；最紅那首曲名帶「(Re-Recorded)」「Re-recording」「(Taylor's Version)」「(New Version)」也送審。
+    auto 49 → 38，索引 148 → 137 張（退出的 11 張轉送審，不是退件）；狀態行照 `yt-status-prev.json` 還原（unavailable 7 張、刪行 4 張）。
   - 播放器：`unlock()` 只在真的手勢裡解鎖 YouTube（index 的抽卡流程會在 await 之後、手勢外呼叫，那時起播既解不了 iOS 的鎖、又會搶桌機音訊焦點）；
     解鎖沒真的起播就允許下次手勢再試。對戰／Roguelike 的出牌 `unlock({youtube:false})`、預熱 `warmAlbum({prefer:'itunes-only'})`，完全不碰 YouTube。
   - 狀態 "youtube" 的卡在播放器端視同固定來源：YouTube 索引一時載不到也不退回即時 Apple 搜尋（只會配到別張），回 S11；`warmAlbum` 遇到這類卡不做即時 Apple 查詢與下載
@@ -1157,5 +1177,28 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     `pv-apply` 每次套用後再 `pruneYoutubeMap()` 拿掉 Apple 新配上的卡。
   - 改藝人名的六處連動清單（scripts/apply-pub-fix-cards.mjs）補第 7 處：YouTube 索引（改名後重跑 yt-build）。
   - 無頭測試加到 20 題（狀態 youtube 索引沒收→S11 不即時查、youtube 卡預熱不查 Apple、iPhone 手勢外 unlock 不解鎖），20/20 通過。
+  - 播放器第三組（18:17 UTC 前修）：
+    - 被取代的 YouTube 請求 6 秒逾時後會對共用的 iframe 送暫停，把新請求正在播的那首停掉 → 失敗收尾只在仍是當前請求時才動 iframe。
+    - 桌機／Android 不必解鎖就能播；播放中再點任何東西（unlock）會被當成「解鎖」：起播 160 ms 後暫停，把正在播的試聽停掉
+      → iframe 已在播就只記成已解鎖、不動它；試聽真的起播也記成已解鎖。
+    - 沒有最紅那首的清單（從第一首播）和 YT 固定連結唯一的 30 秒截止綁在請求編號上，之後的請求若在起播前就失敗（S11、YT-MUTED）會一路播下去
+      → 30 秒收尾改綁 YouTube 換曲代號（youtubeGeneration）。
+    - iframe 被外部停掉（別的 App 拿走音訊焦點、按了 iframe 的暫停、播到結尾）狀態仍顯示播放中 → 監聽 onStateChange，400 ms 後確認仍停著就收成 stopped；
+      **頁面在背景時被停＝被系統中斷，比照 Apple 試聽撤回自動播放**（11-05 店主「換回網頁時串流就停了」那條規則，YouTube 也要守）。前景被停只收狀態、不撤回。
+    - iPhone 上 YouTube API／播放器建不起來時會永遠回 Y2「再點一次」→ 確定建不起來就回 Y0；API 逾時每個呼叫端都有（原本只有第一個）；
+      索引載入失敗 60 秒內不重抓（原本每次預熱都重抓）。
+    - 不修（既有行為）：Apple 索引載入失敗不重試、1.2 秒逾時當成沒有——YouTube 索引已不收 Apple 有的卡，最壞只是退回原本的即時 Apple 查詢。
+    - 淡出停止（stop fade）期間若有新請求在起播前就失敗，綁請求編號的收尾不會跑，iframe 一直播（iPhone 上連音量都降不下來）→ 淡出結束的暫停也改綁換曲代號。
+      被取代的舊請求不再把 Y0／Y2 寫進新請求的失敗代碼。
+- **程式碼審查最終結果（wf_a6d0d630-f00，6 支代理）**：三組共 21 項，反方確認 20 項、駁回 1 項（player-12「索引載入失敗沒有退避」：索引與播放器同一個提交上線，
+  缺檔情境不存在；我加的 60 秒退避無害，保留）。確認的 20 項全數修掉，其中兩項是複驗時才補完的：
+  - consumers-6：三盲鼠 10 張轉成 "youtube" 後，**PR 合併後分岔點的狀態檔也是 youtube**，pv-apply 只認字面上的 disabled，
+    pv-plan.json 裡已有 9 張三盲鼠的 Apple 候選（deezer-strict／審核收）就會被寫進去——店主 07-22 關掉的 Apple 試聽悄悄打開。
+    → pv-apply 與 gapset 讀 `yt-status-prev.json`：轉換前是 disabled 的，對 Apple 管線仍是 disabled（gapset 現在對這 10 張回「不是缺口」）。
+    三盲鼠的 YouTube 試聽照 17:29 的裁定（「所有專輯」優先、一律送審）保留。
+  - consumers-7：改名清單原本寫「重跑 yt-build 就好」是錯的——索引鍵出自 yt-resolve 的解析列（舊名）。改為 inventory → `yt-resolve --only=新名` → yt-build，
+    yt-build 也只收 inventory 現有的卡（舊名的列略過，`staleRows` 計數）。
+  - 無頭測試 28 題（快速模式 26 題，拿修正前的播放器跑有 6 題失敗——都是這次修的問題）。
+  - 無頭測試加到 27 題（含上列 5 個情境＋清單 30 秒截止；快速模式跳過兩題 30 秒的），快速模式 25/25；**拿修正前的播放器跑，新加的 5 題全部失敗**（確認測試抓得到）。
     註：Playwright 的 `page.evaluate` 本身算一次使用者手勢（`navigator.userActivation.isActive` 為 true），手勢外的測試要等約 5 秒過期才呼叫。
 - **既有問題（不是這次造成）**：repo 原本的 `scripts/verify-playback.mjs` 早就跑不起來（假 window 沒有 addEventListener、斷言還停在舊版 `primePreviewFromGesture()` 字串），這次不修，播放行為改以 yt-player-test 驗證。

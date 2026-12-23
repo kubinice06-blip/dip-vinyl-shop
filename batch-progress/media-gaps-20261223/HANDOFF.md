@@ -6,7 +6,7 @@
 ## 現況（12-23 16:45 UTC 記；YouTube 段 18:10 UTC 更新）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 起點缺口 11,934 張，本批寫入 **5,252 張**（w1–w38）。每波都等 60 秒以上讀回，全數到位。
+- 起點缺口 11,934 張，本批寫入 **5,270 張**（w1–w40）。每波都等 60 秒以上讀回，全數到位。
   - 另有 16 張是正式站自己補上、ID 與我們相同，記在 `sp-applied-kvfilled.json`，不計入寫入數。
   - 還沒接上的 **6,625 張**（`node sp-search.mjs --budget=0`）：
     - KV 有記錄、沒連結：1,378
@@ -66,14 +66,15 @@
   1. `node yt-resolve.mjs --conc=2`（背景；resume.sh 會續跑）。每張問正式站 Worker `/yt-music-link`（間隔 2.5 秒），本機只打 oEmbed，
      輸出 `yt-resolve.jsonl`（同一張卡以最後一列為準）。18:10 時 1,320/3,046，找到 672；每分鐘約 22 張（估計 19:30 UTC 跑完）。
   2. 跑完隔 15 分鐘以上：`node yt-resolve.mjs --retry-none --conc=2`（Worker 對「找不到」只快取 15 分鐘，第二次常會找到）；
-     接著 `--alias`（用羅馬字藝人名再問一次）、`--redo=yt-redo-slash.json`（23 張含斜線的固定卡改用固定連結重解）。resume.sh 都已接好。
+     接著 `--alias`（用羅馬字藝人名再問一次）→ `--spname`（改用 Spotify 上的藝人名／盤名寫法再問一次），
+     另有 `--redo=yt-redo-slash.json`（23 張含斜線的固定卡改用固定連結重解）。**resume.sh 都已接好，但要有人跑它**（每跑一次接下一道）。
   3. `node yt-classify.mjs` 看分布（auto／reject／review／none）；`--show=auto --n=40` 抽看。
   4. 送審：`node yt-rv.mjs items --per=56`（只出「同一張卡、同一個來源」還沒問過的 review 列，`rv-batches/yt-NNN.json`）→ workflow 腳本
      `media-gaps-review-yt2-*.js`（judge＋反方，args `{files:[...]}`，每個 workflow 4 檔＝8 支代理）→ `node yt-rv.mjs collect <journal.jsonl>` → `yt-verdicts.json`。
      批 1 yt-001～004（121 題）收 100、退 21；批 2 yt-005～008（224 題）18:09 UTC 送出（wf_9a028160-952）；yt-009～013（231 題）待送。
   5. `node yt-build.mjs --dry` → `node yt-build.mjs`：寫 `data/youtube-preview-runtime-v1.json`＋把 `card-preview-status.js` 那些卡標 `"youtube"`。
      Apple 索引已有的卡不收（Apple 優先）；pv-apply 之後也會自動重套狀態（`applyYoutubeStatuses`）。
-  6. `node --check ../../card-preview-status.js`；`node yt-player-test.mjs`（無頭瀏覽器＋假 YouTube API，21 項；`--quick` 跳過 31 秒那項，18:05 UTC 20/20）。
+  6. `node --check ../../card-preview-status.js`；`node yt-player-test.mjs`（無頭瀏覽器＋假 YouTube API，27 項；`--quick` 跳過兩項 30 秒的；18:17 UTC 前快速模式 25/25）。
 - 前台限制（要讓店主知道）：iPhone 上 YouTube 沒有淡入淡出（iframe 音量控不了），每次造訪第一次點 YouTube 卡可能要點兩下（代碼 Y2）；
   對戰／Roguelike／頻率光譜頁照舊不播 YouTube。
 - 上線：PR #673、#676 已合併；之後的提交在 **PR #677**（草稿），要合併才上線。

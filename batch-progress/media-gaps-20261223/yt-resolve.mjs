@@ -52,10 +52,22 @@ const RETRY = process.argv.includes('--retry-none');
 // --alias：還是「找不到」、藝人在 data/artist-romanization.json 有羅馬字寫法的卡（多半是日本爵士、三盲鼠），改用羅馬字藝人名再問 Worker 一次。
 // 比對規則不變（yt-classify 用卡片原名＋同一份別名表比對），只是換查詢字串。
 const ALIAS = process.argv.includes('--alias');
+// --spname：還是找不到、卡片已連上 Spotify 而 Spotify 上的藝人名或盤名寫法不同（Charlie Parker → Charlie Parker Quintet、
+// 今田勝カルテット → 今田　勝四重奏団）：改用 Spotify 的寫法再問一次 Worker（YouTube Music 與 Spotify 多半是同一份發行商資料）。比對規則不變。
+const SPNAME = process.argv.includes('--spname');
+const spAltOf = (artist, album, spId) => {
+  const f = D + 'sp-pages/' + spId + '.json';
+  if (!spId || !fs.existsSync(f)) return null;
+  let p; try { p = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; }
+  const names = (p.artists || []).map(a => a?.name).filter(Boolean);
+  const qa = names.find(n => normalize(n) === normalize(artist)) || names[0] || artist, qb = p.name || album;
+  return normalize(qa) === normalize(artist) && normalize(qb) === normalize(album) ? null : { artist: qa, album: qb };
+};
 // --redo=<檔案>：指定的 kvKey 一律重解（例：固定連結鍵修正後，含斜線的固定卡要用固定連結重算）
 const REDO = new Set(arg('redo', '') ? JSON.parse(fs.readFileSync(path.resolve(D, arg('redo', '')), 'utf8')) : []);
 const done = new Set([...prior.values()].filter(r => !r.err && !REDO.has(r.kvKey) && !(RETRY && r.cls === 'none' && !r.worker?.url && (r.attempt || 1) < 2)
-  && !(ALIAS && r.cls === 'none' && !r.worker?.url && aliases[r.artist] && !r.aliasQuery)).map(r => r.kvKey));
+  && !(ALIAS && r.cls === 'none' && !r.worker?.url && aliases[r.artist] && !r.aliasQuery && !r.spQuery)
+  && !(SPNAME && r.cls === 'none' && !r.worker?.url && r.sp?.id && !r.spQuery && spAltOf(r.artist, r.album, r.sp.id))).map(r => r.kvKey));
 const targets = [];
 for (const c of inv) {
   // 三盲鼠（disabled）重解時沿用原因：狀態改成 "youtube" 之後 gapset 會把它當一般缺口，tbm-disabled 旗標不能因此掉
@@ -225,9 +237,12 @@ async function resolveCard({ c, reason }) {
   if (sp) row.sp = { id: sp.id, name: sp.name, year: sp.year, n: sp.n, tracks: sp.tracks.slice(0, 20) };
 
   const pinned = pinnedOf(c);
-  const qArtist = ALIAS && aliases[c.artist] ? aliases[c.artist] : c.artist;
-  if (qArtist !== c.artist) row.aliasQuery = qArtist;
-  const w = await workerLink(qArtist, c.album);
+  const alt = SPNAME && sp ? spAltOf(c.artist, c.album, sp.id) : null;
+  const qArtist = alt ? alt.artist : ALIAS && aliases[c.artist] ? aliases[c.artist] : c.artist;
+  const qAlbum = alt ? alt.album : c.album;
+  if (alt) row.spQuery = `${alt.artist} — ${alt.album}`;
+  else if (qArtist !== c.artist) row.aliasQuery = qArtist;
+  const w = await workerLink(qArtist, qAlbum);
   if (w === null) { row.err = 'worker'; return row; }
   row.worker = w.url ? { url: w.url, source: w.source, title: w.matchedTitle || '', artist: w.matchedArtist || '', highlight: w.highlight || null } : {};
 

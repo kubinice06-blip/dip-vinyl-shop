@@ -20,8 +20,13 @@ export function loadGapSet(D) {
   const ROOT = path.resolve(D, '..', '..');
   const status = fs.readFileSync(path.join(ROOT, 'card-preview-status.js'), 'utf8');
   const st = new Map();
-  // 12-23："youtube"＝Apple 沒有、暫掛覆核過的 YouTube——對 Apple 管線仍是缺口（之後配上 Apple 就換回 Apple）
-  for (const m of status.matchAll(/^\s*"(.*)": "(unavailable|disabled|youtube)"/gm)) st.set(fold(JSON.parse('"' + m[1] + '"')), m[2] === 'youtube' ? 'unavailable' : m[2]);
+  // 12-23："youtube"＝Apple 沒有、暫掛覆核過的 YouTube——對 Apple 管線仍是缺口（之後配上 Apple 就換回 Apple）；
+  // 但轉成 youtube 前是 disabled 的（三盲鼠）仍算 disabled（原值在 yt-status-prev.json；程式碼審查 consumers-6）
+  const ytPrev = fs.existsSync(D + 'yt-status-prev.json') ? JSON.parse(fs.readFileSync(D + 'yt-status-prev.json', 'utf8')) : {};
+  for (const m of status.matchAll(/^\s*"(.*)": "(unavailable|disabled|youtube)"/gm)) {
+    const id = JSON.parse('"' + m[1] + '"');
+    st.set(fold(id), m[2] === 'youtube' ? (ytPrev[id] === 'disabled' ? 'disabled' : 'unavailable') : m[2]);
+  }
   const runtime = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-runtime-v1.json'), 'utf8')).entries));
   const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-map-v1.json'), 'utf8')).entries;
   const ov = fs.existsSync(D + 'overrides.json') ? JSON.parse(fs.readFileSync(D + 'overrides.json', 'utf8')) : {};

@@ -63,7 +63,8 @@ export function hlInSp(title, sp) {
   if (!t) return null;
   return tracks.some(x => { const c = cleanTrack(x); return c === t || (c.length >= 6 && t.length >= 6 && (c.startsWith(t) || t.startsWith(c))); });
 }
-const VARIANT = /\b(live|remix|demo|instrumental|karaoke|rehearsal|outtake|alternate take)\b|ライブ|ライヴ|実況|現場|现场|實況|实况/i;
+// 最紅那首的曲名若是現場／混音／重錄版本（「(Re-Recorded)」「(Taylor's Version)」「(New Version)」）就送審——重錄版曲名照舊，比曲名抓不到
+const VARIANT = /\b(live|remix|demo|instrumental|karaoke|rehearsal|outtake|alternate take|re-?record(?:ed|ing)?|new version)\b|\btaylor['’]?s\s+version\b|ライブ|ライヴ|実況|現場|现场|實況|实况/i;
 const selfTitled = c => { const a = normalize(c.artist), b = normalize(stripEdition(c.album)); return !!a && !!b && (a === b || [...nameVariants(c.artist, aliases)].includes(b)); };
 
 export function classify(r) {
@@ -133,7 +134,8 @@ export function classify(r) {
   // 年份差只在「最紅那首確實在 Spotify 那張的曲目裡」時放行（重發版常見）；highlight-none 不擋（清單從第一首播）
   const soft = new Set(['highlight-none']);
   // 年份差只放行「YouTube 那張比卡片晚」（重發版）；古典卡不放行（重錄曲名相同）
-  if ((inSp === true || (f.src.startsWith('pinned') && !self)) && yearGap > 0 && !classical) for (const w of why) if (/^year-gap-/.test(w)) soft.add(w); // 固定連結是 7 月店主覆核過的，年份差多半是重發版
+  // 年份差放行只到 10 年：再久的可能是同名重錄（12-23 審查：Chrisye《Badai Pasti Berlalu》1977 → 1999 年 Erwin Gutawa 重錄版，曲名全同）
+  if ((inSp === true || (f.src.startsWith('pinned') && !self)) && yearGap > 0 && yearGap <= 10 && !classical) for (const w of why) if (/^year-gap-/.test(w)) soft.add(w); // 固定連結是 7 月店主覆核過的，年份差多半是重發版
   const hard = why.filter(w => !soft.has(w));
   const albumOk = f.src === 'worker-album' && ['exact', 'edition'].includes(tl) && /^(Album|アルバム|專輯|专辑|앨범)$/i.test(f.type || '');
   if (albumOk && !hard.length && hl) return { cls: 'auto', why, al, inSp };

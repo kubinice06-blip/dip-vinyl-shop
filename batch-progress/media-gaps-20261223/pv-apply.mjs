@@ -32,7 +32,12 @@ const STATUS = path.join(ROOT, 'card-preview-status.js');
 const plan = JSON.parse(fs.readFileSync(D + 'pv-plan.json', 'utf8'));
 const mapDoc = JSON.parse(fs.readFileSync(MAP, 'utf8'));
 const statusRaw = fs.readFileSync(STATUS, 'utf8');
-const box = { window: {} }; vm.runInNewContext(statusRaw, box); const status = box.window.DipPreviewStatus || {};
+const box = { window: {} }; vm.runInNewContext(statusRaw, box); const statusRawMap = box.window.DipPreviewStatus || {};
+// 12-23 YouTube 試聽："youtube" 狀態對 Apple 管線＝unavailable；但轉成 youtube 前是 disabled 的（三盲鼠，店主 07-22 關掉 Apple 試聽）仍算 disabled，
+// 原值記在 yt-status-prev.json（yt-build 寫）。PR 合併後分岔點的狀態檔就是 youtube，不這樣還原，店主的 disabled 保護會悄悄失效（程式碼審查 consumers-6）。
+const ytPrev = fs.existsSync(D + 'yt-status-prev.json') ? JSON.parse(fs.readFileSync(D + 'yt-status-prev.json', 'utf8')) : {};
+const appleView = (st, id) => st === 'youtube' ? (ytPrev[id] === 'disabled' ? 'disabled' : 'unavailable') : st;
+const status = Object.fromEntries(Object.entries(statusRawMap).map(([id, st]) => [id, appleView(st, id)])); // 原物件被 freeze，不能用 Proxy 改值
 const cardIdOf = (a, b) => ((a || '') + '|' + (b || '')).toLowerCase().replace(/\//g, '-').trim();
 const now = new Date().toISOString();
 const applied = [], skipped = [];
@@ -42,7 +47,8 @@ const dropIds = new Set();
 const BASE = execSync('git merge-base HEAD origin/main', { cwd: ROOT }).toString().trim();
 const baseMap = JSON.parse(execSync(`git show ${BASE}:data/apple-audio-map-v1.json`, { cwd: ROOT, maxBuffer: 1 << 30 }).toString()).entries;
 const baseStatusRaw = execSync(`git show ${BASE}:card-preview-status.js`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString();
-const baseBox = { window: {} }; vm.runInNewContext(baseStatusRaw, baseBox); const baseStatus = baseBox.window.DipPreviewStatus || {};
+const baseBox = { window: {} }; vm.runInNewContext(baseStatusRaw, baseBox); const baseStatusRawMap = baseBox.window.DipPreviewStatus || {};
+const baseStatus = Object.fromEntries(Object.entries(baseStatusRawMap).map(([id, st]) => [id, appleView(st, id)])); // 同上：youtube 經 appleView 還原
 const verdicts0 = fs.existsSync(D + 'pv-verdicts.json') ? JSON.parse(fs.readFileSync(D + 'pv-verdicts.json', 'utf8')) : {};
 const inv0 = JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8'));
 const cardByMapKey = new Map(inv0.map(c => [c.mapKey, c]));

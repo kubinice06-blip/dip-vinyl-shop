@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const ROOT = path.resolve(D, '..', '..');
 const QUICK = process.argv.includes('--quick');
-const playerSrc = fs.readFileSync(path.join(ROOT, 'dip-player.js'), 'utf8');
+const playerSrc = fs.readFileSync(process.env.PLAYER_FILE || path.join(ROOT, 'dip-player.js'), 'utf8'); // PLAYER_FILE＝拿舊版跑，確認新測試抓得到舊問題
 const norm = vm.runInNewContext(`(${playerSrc.match(/function normalizePreviewText\([\s\S]*?\n  \}/)[0]})`);
 const key = (a, b) => norm(a) + '\u0000' + norm(b);
 const ORIGIN = 'http://dip.test';
@@ -24,6 +24,7 @@ const ytMap = { version: 1, entries: {
   [key('Video Artist', 'Full Album Card')]: ['', 'FULLVIDEO01', 2400, 'Video Artist - Full Album Card (Full Album)'],
   [key('Pin Artist', 'Pin Album')]: ['OLAK5uy_PINLIST00001', 'PINHLVIDEO1', 200, 'Pinned Hit'],
   [key('Both Artist', 'Both Album')]: ['OLAK5uy_BOTHLIST0001', 'BOTHVIDEO01', 250, 'Should Not Play'],
+  [key('List Artist', 'List Album')]: ['OLAK5uy_LISTONLY0001', '', 0, ''],
 } };
 appleMap.entries[key('Both Artist', 'Both Album')] = ['US', '222', 'https://audio.test/a1.m4a', 'both'];
 
@@ -37,13 +38,17 @@ function wav() {
 const html = `<!doctype html><html><head><meta charset="utf-8"></head><body>
 <div id="m"></div><button id="tap" style="width:200px;height:80px">tap</button><button id="tapNoYt" style="width:200px;height:80px">battle</button>
 <script>
-window.__yt = { calls: [], state: -1, video: '', list: '', volume: 100, muted: false, made: 0 };
-window.YT = { Player: function (host, opts) {
+window.__yt = { calls: [], state: -1, video: '', list: '', volume: 100, muted: false, made: 0, stall: [] };
+if (!location.search.includes('noyt')) window.YT = { Player: function (host, opts) {
   const y = window.__yt, self = this; y.made++;
-  this.loadVideoById = o => { y.calls.push(['loadVideoById', o]); y.video = typeof o === 'string' ? o : o.videoId; y.list = ''; y.state = 1; };
-  this.loadPlaylist = o => { y.calls.push(['loadPlaylist', o]); y.list = o.list; y.video = 'PLFIRST0001'; y.state = 1; };
-  this.playVideo = () => { y.calls.push(['playVideo', y.video]); y.state = 1; };
-  this.pauseVideo = () => { y.calls.push(['pauseVideo']); y.state = 2; };
+  // 真的 YouTube API 會非同步送 onStateChange；stall 裡的影片停在待播（5）不會開始
+  const set = st => { y.state = st; setTimeout(() => opts.events && opts.events.onStateChange && opts.events.onStateChange({ data: st, target: self }), 0); };
+  const start = v => set(y.stall.includes(v) ? 5 : 1);
+  y.externalPause = () => set(2);
+  this.loadVideoById = o => { y.calls.push(['loadVideoById', o]); y.video = typeof o === 'string' ? o : o.videoId; y.list = ''; start(y.video); };
+  this.loadPlaylist = o => { y.calls.push(['loadPlaylist', o]); y.list = o.list; y.video = 'PLFIRST0001'; start(y.video); };
+  this.playVideo = () => { y.calls.push(['playVideo', y.video]); start(y.video); };
+  this.pauseVideo = () => { y.calls.push(['pauseVideo']); set(2); };
   this.mute = () => { y.muted = true; }; this.unMute = () => { y.muted = false; };
   this.setVolume = v => { y.volume = v; }; this.getVolume = () => y.volume;
   this.getVideoData = () => ({ video_id: y.video }); this.getPlaylistId = () => y.list || null;
@@ -58,6 +63,7 @@ window.DipPreviewStatus = { 'yt artist|yt album': 'youtube', 'ghost artist|ghost
 <script>
 DipPlayer.mount(document.getElementById('m'), { hidden: true });
 DipPlayer.onStateChange(s => window.__states.push({ status: s.status, provider: s.provider, code: s.code, artist: s.artist, album: s.album, trackName: s.trackName }));
+window.__revoked = []; DipPlayer.onAutoplayRevoked(info => window.__revoked.push(info));
 document.getElementById('tap').addEventListener('click', () => { window.__unlocked = DipPlayer.unlock({ grant: true }); });
 document.getElementById('tapNoYt').addEventListener('click', () => { window.__unlocked = DipPlayer.unlock({ grant: true, youtube: false }); });
 </script></body></html>`;
@@ -181,6 +187,67 @@ try {
     await page.waitForTimeout(300);
     assert.equal(workerHits.length, before, '預熱時即時查了：' + workerHits.slice(before).join(','));
   });
+  await check('被取代的 YouTube 請求逾時：不會把新的試聽暫停', async () => {
+    await page.evaluate(() => { window.__yt.stall = ['FULLVIDEO01']; });
+    const pA = play(page, { artist: 'Video Artist', album: 'Full Album Card', prefer: 'itunes', fixedOnly: true }); // 卡在待播
+    await page.waitForTimeout(300);
+    const okB = await play(page, { artist: 'Yt Artist', album: 'Yt Album', prefer: 'itunes' });
+    assert.equal(okB, true);
+    assert.equal(await pA, false);
+    await page.waitForTimeout(300);
+    const y = await yt(page);
+    assert.equal(y.state, 1, '新的試聽被舊請求暫停了'); assert.equal(y.video, 'HLVIDEO0001');
+    assert.equal((await lastState(page)).status, 'playing');
+    await page.evaluate(() => { window.__yt.stall = []; });
+  });
+  await check('桌機 YouTube 播放中再點一下（unlock）：不會把正在播的停掉', async () => {
+    const ok = await play(page, { artist: 'Yt Artist', album: 'Yt Album', prefer: 'itunes' });
+    assert.equal(ok, true);
+    const n = (await yt(page)).calls.length;
+    await page.click('#tap');
+    await page.waitForTimeout(500);
+    const y = await yt(page);
+    assert.ok(!y.calls.slice(n).some(c => c[0] === 'pauseVideo'), 'unlock 把正在播的停了');
+    assert.equal(y.state, 1);
+  });
+  await check('YouTube 被外部暫停（iframe 自己停了）：狀態收成 stopped、不撤回自動播放', async () => {
+    const ok = await play(page, { artist: 'Yt Artist', album: 'Yt Album', prefer: 'itunes' });
+    assert.equal(ok, true);
+    const r0 = await page.evaluate(() => window.__revoked.length);
+    await page.evaluate(() => window.__yt.externalPause());
+    await page.waitForTimeout(700);
+    assert.equal((await lastState(page)).status, 'stopped');
+    assert.equal(await page.evaluate(() => window.__revoked.length), r0, '頁面在前景時不該當成被中斷');
+  });
+  await check('頁面在背景時 YouTube 被停（別的 App 拿走焦點）：比照 Apple 撤回自動播放', async () => {
+    const ok = await play(page, { artist: 'Yt Artist', album: 'Yt Album', prefer: 'itunes' });
+    assert.equal(ok, true);
+    await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); window.__yt.externalPause(); });
+    await page.waitForTimeout(700);
+    const rv = await page.evaluate(() => window.__revoked.at(-1));
+    await page.evaluate(() => { delete document.visibilityState; });
+    assert.equal((await lastState(page)).status, 'stopped');
+    assert.equal(rv?.reason, 'youtube-interrupted');
+  });
+  await check('淡出停止期間有新請求起播前就失敗（S11）：淡出結束照樣停', async () => {
+    const ok = await play(page, { artist: 'List Artist', album: 'List Album', prefer: 'itunes' });
+    assert.equal(ok, true);
+    await page.evaluate(() => window.DipPlayer.stop({ fade: true }));
+    const okB = await play(page, { artist: 'Ghost Artist', album: 'Ghost Album', prefer: 'itunes' });
+    assert.equal(okB, false);
+    await page.waitForTimeout(2200);
+    assert.equal((await yt(page)).state, 2, '淡出後 iframe 還在播');
+  });
+  if (!QUICK) await check('沒有最紅那首的清單：之後的請求起播前就失敗，30 秒照樣停', async () => {
+    const ok = await play(page, { artist: 'List Artist', album: 'List Album', prefer: 'itunes' });
+    assert.equal(ok, true);
+    assert.equal((await yt(page)).calls.filter(c => c[0] === 'loadPlaylist').at(-1)?.[1]?.list, 'OLAK5uy_LISTONLY0001');
+    const okB = await play(page, { artist: 'Ghost Artist', album: 'Ghost Album', prefer: 'itunes' });
+    assert.equal(okB, false);
+    await page.waitForTimeout(31000);
+    const y = await yt(page);
+    assert.equal(y.state, 2, '清單一直播下去'); assert.equal(y.calls.at(-1)[0], 'pauseVideo');
+  });
   if (!QUICK) await check('YouTube 試聽 30 秒後自己停（淡出）', async () => {
     const ok = await play(page, { artist: 'Yt Artist', album: 'Yt Album', prefer: 'itunes' });
     assert.equal(ok, true);
@@ -226,6 +293,22 @@ try {
   });
   await check('iPhone 頁面沒有 JS 錯誤', async () => { assert.deepEqual(ierrors, []); });
   await ictx.close();
+
+  // ── iPhone、YouTube API 載不到（被擋）──
+  const nctx = await browser.newContext({ ...devices['iPhone 13'] });
+  await setup(nctx);
+  const np = await nctx.newPage();
+  await np.goto(ORIGIN + '/__test.html?noyt');
+  await np.waitForFunction(() => window.DipPlayer);
+  await check('iPhone YouTube API 載不到：先 Y2，確定建不起來後回 Y0（不再一直叫人再點一次）', async () => {
+    assert.equal(await play(np, { artist: 'Yt Artist', album: 'Yt Album', prefer: 'itunes' }), false);
+    assert.equal((await lastState(np)).code, 'Y2');
+    await np.waitForTimeout(800);
+    assert.equal(await play(np, { artist: 'Yt Artist', album: 'Yt Album', prefer: 'itunes' }), false);
+    const s = await lastState(np);
+    assert.equal(s.code, 'Y0'); assert.equal(s.status, 'error');
+  });
+  await nctx.close();
 } finally { await browser.close(); }
 for (const r of results) console.log(r.join('  '));
 const failed = results.filter(r => r[0] === 'FAIL').length;
