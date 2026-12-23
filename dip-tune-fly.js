@@ -417,7 +417,7 @@
 .tune-app{--pix:'Cubic 11','Space Mono',monospace;letter-spacing:0}
 .tune-stage{container-type:size;contain:strict}
 .tune-hud{flex-direction:row;max-width:none;top:8px;left:8px;gap:4px}
-.tune-readout{height:24px;box-sizing:border-box;padding:0 6px;background:rgba(6,6,9,.72)}.tune-readout b{text-shadow:none;min-width:0;width:3.2em;height:1.3em;contain:strict;overflow:hidden}
+.tune-readout{height:24px;box-sizing:border-box;padding:0 6px;background:rgba(6,6,9,.72)}.tune-readout b{text-shadow:none;min-width:0;width:3em;height:1.3em;contain:strict;overflow:hidden}.tune-readout span:first-child b{width:2.4em}
 .tune-spk,.tune-back{background:rgba(6,6,9,.72)}
 .tune-hud .tune-spk,.tune-hud .tune-back{position:relative}.tune-hud .tune-spk::after,.tune-hud .tune-back::after{content:"";position:absolute;inset:-9px -3px}
 .tune-map .r{fill:#8d9478}.tune-map .d{fill:#e9e2c8}.tune-map .y{fill:#ffd166}.tune-map[aria-pressed="true"]{border-color:#ffd166}
@@ -1384,15 +1384,15 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   // ── 進出星雲（2026-12-22 店主：「轉的時候飛出星雲　轉到的時候再飛進去」）──
   // g＝離多遠：0 在裡面、1 退到外面看得到整片。轉輪子就往外退（只動一兩格、手指不到 13 px 就留在裡面，過了就整段退出去，不停在半路）；停了、或滑到快對準了，再飛進去（手指還按著輪子就多等一下，慢慢微調時才不會一進一出）。
   // 拖畫面、點旁邊的封面＝在附近走，不出去。外面的鏡頭（距離、高度、慢慢自轉）照前一版
-  const OUT = { on: false, far: false, snd: false, again: false, go: 0, hot: 0, v: 0, a: 0, D: 0, to: -1, t: -9e9, ax: 'x' };   // go：這一趟轉了多少；v：進出的速度；snd：調頻聲開著（放手後滑行也算）；ax：正在轉哪一顆；again：推一下停一下、還在找，就在外面多待一下，不要一遠一近
+  const OUT = { on: false, far: false, snd: false, again: false, gap: 0, go: 0, hot: 0, v: 0, a: 0, D: 0, to: -1, t: -9e9, ax: 'x' };   // go：這一趟轉了多少；v：進出的速度；snd：調頻聲開著（放手後滑行也算）；ax：正在轉哪一顆；again：推一下停一下、還在找，就照這幾下的間隔（gap）在外面多待一下，不要一遠一近；far：轉得夠快，真的飛出去了；hot：最近轉得多快；a、D、to：進出曲線的加速度、還剩幾秒、要去哪
   function outAim() { if (FLY.g < .02) { FLY.az = .6; FLY.elv = .448; } }
   function outTurn(k, d, px = Math.abs(d) / .156) {
     const n = performance.now(), w = n - OUT.t; if (!OUT.on) { if (OUT.wh) { OUT.wh = false; airWhooshOff(); } OUT.on = true; OUT.go = FLY.g * 6; OUT.hot = 0; OUT.far = FLY.g > .35; outAim(); }
-    if (w > 1500) OUT.again = false; else if (w > 450) OUT.again = true; OUT.go += Math.abs(d); OUT.hot = OUT.hot * Math.exp(-Math.min(w, 1000) / 220) + px; if (OUT.hot > 26) OUT.far = true; OUT.t = n; OUT.ax = k; OUT.snd = true;
+    if (w > 1500) OUT.again = false; else if (w > 220) { OUT.again = true; OUT.gap = w; } OUT.go += Math.abs(d); OUT.hot = OUT.hot * Math.exp(-Math.min(w, 1000) / 220) + px; if (OUT.hot > 26) OUT.far = true; OUT.t = n; OUT.ax = k; OUT.snd = true;
   }
   function outWant() {
     if (FLY.over) return 1; if (!OUT.on || !THREE_OK) return 0; const n = performance.now(), G = FLY.goal, run = G ? distP(G.c) > 5 * Math.max(1, FLY.q) : !FLY.at && FLY.sp > 12;
-    if (!run && n - OUT.t > (OUT.again ? 850 : FLY.hold ? 650 : 280) && (!OUT.far || RM_FX || FLY.g > .95)) { OUT.on = OUT.far = false; if (FLY.g > .5 && !RM_FX && !FLY.away && passN) { OUT.wh = true; airWhoosh(1.15, .55); } return 0; }
+    if (!run && n - OUT.t > (OUT.again ? clamp(OUT.gap * 1.4 + 80, FLY.hold ? 650 : 420, 900) : FLY.hold ? 650 : 340) && (!OUT.far || RM_FX || FLY.g > .95)) { OUT.on = OUT.far = false; if (FLY.g > .5 && !RM_FX && !FLY.away && passN) { OUT.wh = true; airWhoosh(1.15, .55); } return 0; }
     return OUT.far ? 1 : 0;
   }
   // 像彈簧一樣進出：起步、收尾都是慢的，中途反悔也不會頓一下
@@ -1441,9 +1441,9 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
       for (; ; r *= 1.3) { I = []; const r2 = r * r; for (let i = 0; i < N; i++) if ((ok[i] || i === x) && (A[i] - a0) ** 2 + (B[i] - b0) ** 2 <= r2) I.push(i); if (I.length >= D.n || r > 150) break; }
       if (I.length > D.n * 1.4) { const d = i => (A[i] - a0) ** 2 + (B[i] - b0) ** 2; I.sort((u, v) => d(u) - d(v)); r = Math.sqrt(d(I[D.n])); I.length = D.n; }
       I.sort((u, v) => K[u] - K[v] || u - v); D.k = k; D.ok = ok; D.ver = FLY.ver; D.at = { ...p }; D.r = r; D.keep = false;
-      // 三軸彼此相關，直線的兩頭常常沒有唱片：從最後一張往外一張一張接，接到真的沒有為止（不然會太早說「到底了」）
+      // 三軸彼此相關，直線的兩頭常常沒有唱片：從最後一張往外一張一張接，接到真的沒有為止（不然會太早說「到底了」）；離原本那條線最多 25 格，別的軸不要被帶太遠
       const q = Math.max(1, FLY.q), lo = .8 * Math.min(q, 2), cap = 20 * q, has = new Set(I); for (const sg of [-1, 1]) for (let c = sg < 0 ? I[0] : I[I.length - 1], g = 0; c !== undefined && g < 60; g++) {
-        let m = -1, w = 1e9, m2 = -1, w2 = 1e9; const k1 = K[c], a1 = A[c], b1 = B[c]; for (let i = 0; i < N; i++) { const da = (K[i] - k1) * sg; if (da < lo || da > cap || (!ok[i] && i !== x) || has.has(i)) continue; const u = A[i] - a1, v = B[i] - b1, s2 = u * u + v * v, d2 = da * da + s2; if (d2 > cap * cap) continue; const e = Math.sqrt(d2) + .5 * Math.hypot(A[i] - a0, B[i] - b0); if (s2 <= da * da * 1.6) { if (e < w) { w = e; m = i; } } else if (e < w2) { w2 = e; m2 = i; } }
+        let m = -1, w = 1e9, m2 = -1, w2 = 1e9; const k1 = K[c], a1 = A[c], b1 = B[c]; for (let i = 0; i < N; i++) { const da = (K[i] - k1) * sg; if (da < lo || da > cap || (!ok[i] && i !== x) || has.has(i)) continue; const u = A[i] - a1, v = B[i] - b1, s2 = u * u + v * v, d2 = da * da + s2; if (d2 > cap * cap) continue; const o = Math.hypot(A[i] - a0, B[i] - b0); if (o > 25 * Math.min(q, 3)) continue; const e = Math.sqrt(d2) + .5 * o; if (s2 <= da * da * 1.6) { if (e < w) { w = e; m = i; } } else if (e < w2) { w2 = e; m2 = i; } }
         c = m >= 0 ? m : m2; if (c < 0) break; has.add(c); sg < 0 ? I.unshift(c) : I.push(c); }
       D.L = I.map(i => CARDS[i]);
     }
@@ -1471,7 +1471,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     const i0 = D.i, v = t - D.t > 70 ? 0 : D.sv, kick = RM_FX || Math.abs(v) < 420 ? 0 : clamp((Math.abs(v) - 420) / 150, 0, 6) * Math.sign(v); D.on = false; let j = clamp(Math.round(D.i + kick), 0, n), c = L[j];
     if (c === D.c0 && Math.abs(D.run) >= 6 && !D.over) c = L[j = clamp(j + Math.sign(D.run), 0, n)]; if (D.over > 30) { const o = flyNear(p.x, p.y, p.z, 1, i => FLY.heard.has(i))[0]; if (o) c = CARDS[o.i]; }
     D.rem = FLY.hold && Math.abs(i0 - j) < 1 ? i0 - j : 0; D.i = D.s = j; D.c = c; D.keep = !kick && L[j] === c; D.run = D.over = 0; const d = distP(c); if (FLY.at === c) { if (d > .001) FLY.goal = { c, k: 8, d0: 1 }; if (state.radio && !playing && (AIR.said === c || AIR.dead || !state.audioOn)) radioNext(state.audioOn ? RADIO_GAP_MS : RADIO_MUTE_MS); return; }
-    setTimeout(() => { if (FLY.goal?.c === c || FLY.at === c) homePlan(c); }, 50); FLY.goal = { c, k: kick ? 3.4 : 7, d0: Math.max(.01, d) }; if (OUT.on) { tabWait(c).then(n => thumbGet(n, 24)); setTimeout(() => { if (FLY.goal?.c === c || FLY.at === c) picAhead(c); }, 220); }
+    setTimeout(() => { if (FLY.goal?.c === c || FLY.at === c) homePlan(c); }, 50); if (!FLY.ok[c.i]) FLY.xtra = c.i; FLY.goal = { c, k: kick ? 3.4 : 7, d0: Math.max(.01, d) }; if (OUT.on) { tabWait(c).then(n => thumbGet(n, 24)); setTimeout(() => { if (FLY.goal?.c === c || FLY.at === c) picAhead(c); }, 220); }
   }
   // 往那個方向的下一張（方向鍵、點輪子旁的字）；還沒飛到又按，就從正要去的那張接著往前
   const stepTo = () => FLY.trip?.step ? FLY.trip.c : null;
