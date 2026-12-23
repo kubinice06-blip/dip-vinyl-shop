@@ -835,3 +835,30 @@
   - 數量：候選遞補 27 張、羅馬拼音 10、網頁搜尋 6、第二輪藝人目錄 124 組（143 張）。
   - 一支背景 Bash 依序跑完這四支，跑完會叫醒工作階段。
 - **剩餘缺口**：Spotify 約 7,061 張（不含審核中）；試聽 gapset 3,038 張（狀態行 2,586、YT 238、地圖 213、override 1）。
+
+## PR #673 合併＋容器重啟＋pv-128～129 套用 14 張＋Spotify 第二十六波 47 張（12-23 13:25 UTC）
+- **PR #673**：在 13:18 前合併成功（main＝f9222038e）。本分支已快轉到 main，後續提交另開新 PR。
+- **容器重啟**：13:18 前發生。
+  - 用 resume.sh 重開了 sp-mb-artists（730/3,423）和 sp-lb 深挖（2,900/3,321）。
+  - 三件重啟前跑完的事，結果都還在：sp-064～065 審核、pv-128～129 審核、四支重試搜尋。
+- **pv-128～129**：審 45、通過 14。13:20 前後套用 14 張。
+  - 套用前主線查 Apple 曲序，確認擴充版的選曲在原盤範圍內：
+    - Moroder《E=MC²》：〈I Wanna Rock You〉是第 4 軌，原盤 6 軌，加收曲在第 7、8 軌。
+    - Carlos Garnett《Black Love》：同名曲是第 1 軌，替代版在第 6、7 軌。
+    - Bobby Bland《Here's the Man!!!》：〈Turn On Your Love Light〉是第 3 軌。
+    - Sun Ra《Cosmic Tones》：〈Moon Dance〉是第 4 軌，加收〈Twilight〉在第 6 軌。
+    - Max Richter：選曲是標「(2012)」的〈Spring 1〉，混音在第 20 軌以後。
+    - Riz Ortolani《Sound of Christmas》：〈Holiday on Skis〉是 12 軌中的第 7 軌。
+  - Moroder 與 Garnett 這兩張只在德、英、法、義區上架，台、美、日區查不到。試聽檔 HEAD 回 200，照既有做法收。
+  - pv-check 全過。matched＝runtime＝**20,236**；沒試聽狀態行 **2,659**。
+- **sp-064～065**（24 題）：通過 20。
+  - 主要是中日韓藝人英文名：鈴木茂、喜多嶋修、方大同、徐佳瑩、Clazziquai。
+  - 也有 Weezer 綠專輯，以及 Hybrid《Wider Angle》：前 12 軌就是《Wide Angle》原序。
+  - 否決 4：Casals、Chavela Vargas 的單曲版，Dixie Hummingbirds 另一張，Ellington 另一套精選。
+- **第二十六波**：計畫 47（ListenBrainz exact 28＋審核通過 19），寫入 **47**，讀回 47/47，**累計 4,904**。
+  - 年份差大的都是 ListenBrainz 從卡片 MB 曲目對到的再發版：Three Sounds、George Russell、Don Ellis、Guadalcanal Diary、Soulja Slim、Bernard Fevre 等。
+  - 另有 10 張盤名帶版本字樣或同名短名，轉審核（sp-066）；3 張古典轉 retro（sp-067）。
+- **重試搜尋**（被否決過的卡重找）：
+  - 第二輪藝人目錄第三次：124 組找到 53 張，合併 46 題。
+  - 網頁搜尋 4 張命中，候選遞補 1 張，羅馬拼音 0 張。
+  - 合併後出 pv-131～133（49 題），已送審。
