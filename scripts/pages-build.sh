@@ -33,10 +33,9 @@ tar -c \
   --exclude='./kv-backup-*.json' \
   . | tar -x -C "$OUT"
 
-# 頻率光譜獨立網址 /tune/：拿組好的首頁複製一份（加 <base>、換標題與分享預覽），蓋掉 repo 裡的轉址頁
+# 頻率光譜獨立網址 /tune/：拿組好的首頁複製一份（加 <base>、換標題與分享預覽），蓋掉 repo 裡的轉址頁；
+# 順便把星圖的小表（封面縮圖、試聽網址、介紹第一句）切到 tune/t/（做不出來只印一行，星圖會自己去查，慢一點）
 node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
-# 試用版 /tune-lab/：同一招，只換引擎（dip-tune-lab.js）。它做不出來不能擋正式站部署，印出來就好
-node scripts/build-tune-lab-page.mjs "$OUT/index.html" "$OUT/tune-lab/index.html" || echo "⚠ 頻率光譜試用頁沒做出來（正式站照常部署）"
 
 # 守門一：Pages 的單檔上限。與其讓 wrangler 丟一行看不懂的錯，不如在這裡講清楚是哪個檔。
 BIG=$(find "$OUT" -type f -size +25M -printf '%p (%s bytes)\n' || true)
@@ -49,7 +48,7 @@ fi
 
 # 守門二：網站的必要檔案一個都不能少。少了任何一個就是排除清單寫錯了，當場擋下來。
 MUST="index.html tune/index.html manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
-seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js
+seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-tune.js tune-lab/index.html
 data/apple-audio-runtime-v1.json data/artist-intros/manifest.json"
 for f in $MUST; do
   if [ ! -f "$OUT/$f" ]; then

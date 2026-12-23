@@ -30,6 +30,5 @@ desc-tools/batches/artist/cache/
 data/shop/drafts/
 data/covers-cache.json
 
-# 頻率光譜試用頁：部署時由 scripts/build-tune-lab-page.mjs 從首頁產生；本機試跑的產物不進版控
-tune-lab/index.html
-tune-lab/t/
+# 頻率光譜的小表：部署時由 scripts/build-tune-page.mjs 產生；本機試跑的產物不進版控
+tune/t/
