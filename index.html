@@ -42,7 +42,7 @@
   <link rel="preload" href="/data/shop/pending-meta.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <link rel="stylesheet" href="dip-nav.css?v=1">
-<link rel="stylesheet" href="site.css?v=1">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body class="has-nav">
 
@@ -288,7 +288,9 @@
   // 直接從連結打開某個玩法、唱片櫃或搜尋：先把那一頁打開寫「載入中」，不要對著一片白等程式
   (function () {
     var v = location.hash.slice(1) || location.pathname.replace(/^\/|\/$/g, '');
-    var id = { quiz: 'quizModal', genre: 'genreModal', artist: 'artistModal', random: 'artistModal', tune: 'tuneModal', 'album-search': 'albumSearchModal', collection: 'collectionModal', history: 'historyModal' }[v];
+    var star = v === 'genre' && !/[?&](shop=1|sky=0)\b/.test(location.search) && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);      // 類型挑片的星圖版跟頻率光譜共用一個畫面
+    if (star) document.documentElement.classList.add('sky-on');
+    var id = star ? 'tuneModal' : { quiz: 'quizModal', genre: 'genreModal', artist: 'artistModal', random: 'artistModal', tune: 'tuneModal', 'album-search': 'albumSearchModal', collection: 'collectionModal', history: 'historyModal' }[v];
     if (!id) return;
     document.getElementById(id).classList.add('open');
     if (/^(quiz|genre|artist|random|tune)$/.test(v)) document.body.classList.add('game-page');
@@ -298,13 +300,14 @@
   setTimeout(bootFail, 15000);
 </script>
 <script src="card-preview-status.js?v=2"></script>
-<script src="dip-player.js?v=59"></script>
+<script src="dip-player.js?v=60"></script>
 <script src="dip-cover.js?v=2"></script>
 <script src="dip-shop.js?v=1"></script>
 <script src="dip-nav.js?v=1"></script>
 <script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-genre-tree.js?v=6"></script>
-<script src="dip-tune-fly.js?v=5"></script>
+<script src="dip-tune-fly.js?v=6"></script>
+<script src="dip-sky.js?v=1"></script>
 <script src="dip-artist-intro.js?v=4"></script>
 <script type="module" onerror="bootFail()">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -2211,6 +2214,11 @@
     document.title = detail && isPanelOpen('cardDetailOverlay') ? `${detail.artist}《${detail.album}》 — dip vinyl shop` : titleOf(tab);
   }
   const isView = v => v === 'home' || v in GAME_MODAL || v in VIEW_TITLE;
+  // 類型挑片有兩版（2026-12-23 店主：「我喜歡星圖的版本」）：平常走星圖版（dip-sky.js，跟頻率光譜共用 #tuneModal 那一個畫面）；
+  // 店內模式、開不了 3D、減少動態、省流量走原本那版（翻牌動畫）。要整個換回原本那版：把 GENRE_SKY 改成 false。網址帶 ?sky=0 可以單次換回去看
+  const GENRE_SKY = true, _skyOff = /[?&]sky=0\b/.test(location.search);
+  const modalOf = (tab, shop = SHOP_MODE) => (tab === 'genre' && !shop && GENRE_SKY && !_skyOff && window.DipSky?.usable() ? 'tuneModal' : GAME_MODAL[tab]);
+  const onStar = tab => modalOf(tab) === 'tuneModal';
 
   // ── 面板 ──
   const panels = [];                    // [{ el, hide, back, steps }]，最後一個在最上面；steps＝這一層連看了幾張唱片
@@ -2360,13 +2368,16 @@
       if (currentRecord) { currentRecord = null; currentRecordId = ''; window.DipPlayer?.stop({ fade: true }); }      // 唱片櫃的唱盤
       window.DipDrawAnim?.cancel?.();
       if (prev === 'tune' && tab !== 'tune') window.DipTune?.stop();
+      if (prev === 'genre') window.DipSky?.leave();                  // 星圖版：只是先停下來，回來還在原地
     }
     setShopMode(SHOPPABLE.has(tab) && !!shop);
     currentView = tab;
     paintGameBack();
 
     // 五種選片方式走「遊戲頁模式」：頂欄、導覽、頁尾、客服泡泡全收，畫面只剩遊戲
-    const gameModal = GAME_MODAL[tab] || null;
+    if (tab === 'genre' && prev !== tab && !fromPop) window.DipSky?.retry();      // 上次進來斷網、退回原本那版的：這次再試星圖
+    const gameModal = modalOf(tab) || null;
+    if (tab !== 'genre' || gameModal !== 'tuneModal') document.documentElement.classList.remove('sky-on');      // 開站那一小段先塗黑的，走原本那版就還原
     document.body.classList.toggle('game-page', !!gameModal);
     moveGameChrome(gameModal);
     document.querySelectorAll('.quiz-modal').forEach(el => el.classList.remove('open'));
@@ -2397,20 +2408,22 @@
 
   // 玩法那一頁是不是還留著（結果、答到一半的題目）：留著的才能原樣擺回來，不必重抽
   function kept(tab, shop) {
-    const box = document.getElementById(GAME_MODAL[tab]);
+    const box = document.getElementById(modalOf(tab, !!shop));
+    if (tab === 'genre' && box?.id === 'tuneModal') return box.dataset.owner === tab && window.DipSky.used && (deep[tab] || []).length >= (history.state?.deep || 0);      // 星圖版：星圖還借著，停在哪就回哪
     return !!box && box.dataset.owner === tab + (shop && SHOPPABLE.has(tab) ? '|shop' : '') && (deep[tab] || []).length >= (history.state?.deep || 0)
       && !!box.querySelector(tab === 'tune' ? '#tuneResultWrap:not([hidden]) .quiz-result' : '.quiz-result, [data-title], .quiz-error');
   }
   function showView(tab, fromPop) {
     const open = id => document.getElementById(id).classList.add('open');
     // 按上一頁回到玩過的那一頁：結果、答到一半的題目都還在，原樣擺回來，不要從頭來
-    const gm = GAME_MODAL[tab];
+    const gm = modalOf(tab);
     if (gm) {
       const box = document.getElementById(gm), owner = tab + (SHOP_MODE ? '|shop' : ''), lv = deep[tab] || [], at = history.state?.deep || 0;
       if (fromPop && kept(tab, SHOP_MODE)) {
         if (box._result && box.querySelector('.quiz-result')) { lastGpResult = box._result; gpResultHost = box._host; gpIsRandom = tab === 'random' || tab === 'special'; }      // 中間玩過別種的話，試聽與分享要認回這一張
         open(gm);
         if (lv.length > at) lv.splice(at)[0]();                    // 一次退了好幾步：擺回那一層
+        else if (tab === 'genre' && gm === 'tuneModal' && !document.getElementById('tuneApp').hidden) window.DipSky.resume();
         return;
       }
       box.dataset.owner = owner;
@@ -2422,6 +2435,7 @@
     if (tab === 'home') { void loadShop().then(paintHome, () => {}); return; }
     if (tab === 'records') { renderRecords(); void loadShopDescs(); void loadShop().then(renderRecords, () => { document.getElementById('recGrid').innerHTML = '<div class="state-msg">清單載入失敗，請重新整理。</div>'; }); return; }
     if (tab === 'quiz') { open('quizModal'); void openQuiz(); return; }
+    if (tab === 'genre' && gm === 'tuneModal') { open(gm); openSky(); return; }
     if (tab === 'genre') { open('genreModal'); DipGenreTree.start(); void DipDrawAnim.preload('front'); return; }
     if (tab === 'tune') { open('tuneModal'); openTune(); return; }
     if (tab === 'artist') { open('artistModal'); startGuess(); if (!SHOP_MODE) void loadReels(); void DipDrawAnim.preload('front'); return; }
@@ -2491,7 +2505,7 @@
     }
     else if (closed) { settle(view, st); if (st?.y) window.scrollTo(0, st.y); return; }      // 只是關面板；底下的畫面沒動過，重新整理過的才需要捲回去
     settle(view, st);
-    if (view !== 'tune' && (moved || !bounced)) { const y = st?.y || 0; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); }
+    if ((!onStar(view) || !document.getElementById('tuneResultWrap').hidden) && (moved || !bounced)) { const y = st?.y || 0; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); }      // 星圖那幾頁只有專輯頁要捲回去
   });
   // 畫面要跟瀏覽記錄那一格一致：重新整理過、或同一趟換過別的字，留在畫面上的就不是那一格的
   function settle(view, st) {
@@ -2723,13 +2737,13 @@
   });
 
   // ── 發行年份 ──
-  // 資料由 scripts/build-release-years.mjs 產出（MusicBrainz 原始發行年，Apple／Discogs 交叉驗證）。
-  // 正規化規則必須與該腳本一模一樣，否則查不到；查無就顯示空字串，不佔版面。
+  // 年份、作曲家、曲風都從卡池檔記下來（loadCardPool），存跟查用同一個鍵；查無就顯示空字串，不佔版面。
+  // 鍵要留住所有文字：以前只留英數、中日文，韓文、泰文、俄文整個被濾掉，全撞成同一個鍵，186 張的年份顯示成別張的。
   const YEAR_MAP = new Map();
   const yearKeyOf = (artist, album) => {
     const norm = value => String(value || '').normalize('NFKD').toLowerCase()
       .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9㐀-鿿぀-ヿ가-힯]+/g, '');
+      .replace(/[^\p{L}\p{N}]+/gu, '');
     return `${norm(artist)} ${norm(album)}`;
   };
   function releaseYearOf(artist, album) {
@@ -4147,8 +4161,14 @@ ${seenList}
       id, type, artist, album, reason: reason || '', coverData: null,
       date: new Date().toLocaleDateString('zh-Hant', { month: 'numeric', day: 'numeric' }),
     }));
-    const coverData = coverUrl ? await compressCoverToBase64(coverUrl) : null;
+    const url = await coverUrl, coverData = url ? await compressCoverToBase64(url) : null;      // coverUrl 可以是「等一下才有」的
     if (coverData) editHistory(h => { const r = h.find(x => x.id === id); if (r) r.coverData = coverData; });
+  }
+  // 星圖版類型挑片：抽到就先記一筆（還沒有介紹），翻開專輯後把介紹補上去；最近記過的不再記一次
+  function noteReason(artist, album, reason) {
+    if (!loadHistory().slice(0, 30).some(r => r.artist === artist && r.album === album)) return false;
+    if (reason) editHistory(h => { const r = h.find(x => x.artist === artist && x.album === album); if (r && !r.reason) r.reason = reason; });
+    return true;
   }
   function editHistory(change) {
     const h = loadHistory();
@@ -5142,7 +5162,7 @@ ${seenList}
     }
     window.DipPlayer.mount(el, { hidden: true });
     // 頻率光譜從 IG 點連結進來時 AudioContext 還不准，歌先由 <audio> 播；那時再 unlock 會把它停掉重來，播放器會當成被別的 App 搶走。只要叫醒 AudioContext
-    if (currentView === 'tune' && window.DipPlayer.debugState?.().elem) window.DipPlayer.audioContext()?.resume()?.catch(() => {});
+    if (onStar(currentView) && window.DipPlayer.debugState?.().elem) window.DipPlayer.audioContext()?.resume()?.catch(() => {});
     else window.DipPlayer.unlock?.({ grant, hold });
   }
 
@@ -5217,7 +5237,7 @@ ${seenList}
     void window.DipPlayer.playAlbum({
       // reel 的 r.artist 是店主寫 IG 的寫法，找 iTunes 要用對回卡池的正式卡名（_card）
       artist: r._card?.artist || r.artist, album: r._card?.album || r.album, prefer: 'itunes',
-      previewUrl: r._previewUrl || (r._mode === 'tune' && window.DipTune?.previewOf?.(r)) || '',   // 頻率光譜的小表裡就有網址，不必等 1.3 MB 的試聽總表
+      previewUrl: r._previewUrl || ((r._mode === 'tune' || r._sky) && window.DipTune?.previewOf?.(r)) || '',   // 頻率光譜的小表裡就有網址，不必等 1.3 MB 的試聽總表
       cover: r._coverUrl || '',
       fixedOnly: !!r._previewUrl || !!r._previewUnavailable,
       // 抽到卡的自動試聽要先有授權（見 dip-player 的 autoplayConsent）：
@@ -5333,6 +5353,7 @@ ${seenList}
     return _threePromise;
   }
   function tuneShowApp(show) {
+    window.DipSky?.shown(show);
     document.getElementById('tuneApp').hidden = !show;
     document.getElementById('tuneResultWrap').hidden = show;
   }
@@ -5351,6 +5372,7 @@ ${seenList}
   }
   function openTune() {
     void loadPoolIndex();
+    window.DipSky?.release();           // 類型挑片借走星圖的話，先原樣放回來
     tuneShowApp(true);
     // 不先等 three：面板馬上畫，星圖程式庫由模組在載資料時一起等（最多 8 秒，載不到只用面板）
     DipTune.start();
@@ -5384,8 +5406,9 @@ ${seenList}
     onResult: async ({ card, cell, cellName, targetCellName, continuing }) => {
       gpResultHost = 'tuneContent';
       gpStopPreview();
-      const seq = ++_tuneSeq;
-      if (!(deep.tune || []).length) stepIn(backToTune);
+      const seq = ++_tuneSeq, sky = !!window.DipSky?.used;      // sky：類型挑片借著這張星圖
+      if (sky) DipSky.opened(); else if (!(deep.tune || []).length) stepIn(backToTune);
+      document.querySelector('#tuneResultWrap .quiz-topbar [data-tune-back]').textContent = sky ? '← 回到星圖' : '← 回去轉頻率';
       const host = document.getElementById('tuneContent');
       // 就這張特效（2026-10-22）：該格顏色的線框從命中的星飛過來，資料到了才貼上真卡、掃描出來。
       // 星圖還看得到（從轉輪子按下來）就從那顆星起飛；在結果頁按「同頻率再抽一張」就原地長出來。
@@ -5415,13 +5438,13 @@ ${seenList}
         obscurity: assets.ov?.obscurity || card.obscurity,
         accessibility: assets.ov?.accessibility || card.accessibility,
       } : null;
-      const note = `頻率 <span style="color:${warpColor}">●</span> ${cellName}` + (mineN > 0 ? `　·　已在唱片櫃 ×${mineN}` : '');
+      const note = sky ? escapeCollectionHtml(DipSky.where(card)) : `頻率 <span style="color:${warpColor}">●</span> ${cellName}` + (mineN > 0 ? `　·　已在唱片櫃 ×${mineN}` : '');
       const shown = await showGpResult({
         artist: card.artist, album: card.album, reason: '', ratings,
         _coverUrl: assets.coverUrl, _spotifyUrl: assets.spotifyUrl,
         _bandcampUrl: assets.bandcampUrl, _ytUrl: assets.ytUrl,
         _previewUrl: assets.previewUrl, _previewUnavailable: assets.previewUnavailable,
-        _matchNote: note, _mode: 'tune', _streaming: true, _continuePreview: true, _gameId: SHOP_MODE ? null : gameId,
+        _matchNote: note, _mode: sky ? 'tree' : 'tune', _sky: sky, _streaming: true, _continuePreview: true, _gameId: SHOP_MODE || sky ? null : gameId,
         _hall: card.tier === 'hall', _pearl: card.tier === 'pearl', _heresy: card.tier === 'heresy',
       });
       if (seq !== _tuneSeq) { warp.cancel(); return; }
@@ -5435,20 +5458,48 @@ ${seenList}
       window.scrollTo(0, 0);
       await warp.land(cardEl);
       if (_tuneWarp === warp) _tuneWarp = null;
+      if (seq === _tuneSeq) focusTitle('#tuneContent');      // 畫結果頁的時候還藏著，焦點放不上去；露出來了再放一次
       const reason = await fillGpDesc(card, assets.ov);
       if (seq !== _tuneSeq) return;
       shown.reason = reason;
       recordDrawnCard(shown);
       if (reason) _saveReasonWords(reason);
-      saveToHistory({ type: 'tune', artist: card.artist, album: card.album, reason, coverUrl: assets.coverUrl })
+      (sky && noteReason(card.artist, card.album, reason) ? Promise.resolve() : saveToHistory({ type: sky ? 'genre' : 'tune', artist: card.artist, album: card.album, reason, coverUrl: assets.coverUrl }))
         .then(() => renderHistorySection(document.getElementById('tuneContent')));
     },
   });
   let _tuneSeq = 0, _tuneWarp = null;
   // 還在揭曉就按回去：晚到的專輯頁作廢，不要蓋上來。同一張還在播：交回星圖接著播完，不停不重播（2026-11-06 店主）
-  function backToTune() { _tuneSeq++; _tuneWarp?.cancel(); _tuneWarp = null; if (DipTune.keepsPlaying?.()) gpPreviewStarted = false; else gpStopPreview(); tuneShowApp(true); DipTune.start(); }
+  function backToTune(stay = true) { _tuneSeq++; _tuneWarp?.cancel(); _tuneWarp = null; if (stay && DipTune.keepsPlaying?.()) gpPreviewStarted = false; else gpStopPreview({ fade: !stay }); tuneShowApp(true); DipTune.start(); }
+  // ── 類型挑片的星圖版（dip-sky.js）：每往前一步照站上的規矩記一步，結果頁、抽卡紀錄、店內在售都接這裡 ──
+  window.DipSky?.configure({
+    host: () => document.getElementById('tuneApp'),
+    player: window.DipPlayer,
+    step: (undo) => stepIn(undo),
+    back: (n) => goBack(n),
+    slide: (n, undo) => { const lv = deep[currentView] || []; lv.splice(lv.length - n, 1); lv.push(undo); },      // 逛太多張了：不再多記一筆，把最舊的那張讓出來
+    depth: () => (deep[currentView] || []).length,
+    show: (stay) => backToTune(stay),              // 收掉專輯頁，露出星圖；stay＝退回同一張，歌接著唱
+    leave: () => leaveGame(),
+    seen: (card) => gpSeenAlbums.has(`${card.artist}||${card.album}`.toLowerCase()),
+    unsee: (cards) => { for (const c of cards) gpSeenAlbums.delete(`${c.artist}||${c.album}`.toLowerCase()); _saveGpSeen(); },
+    drew: (card, pic) => {                         // 抽到（飛到了）就算抽過，翻不翻開都記
+      gpSeenAlbums.add(`${card.artist}||${card.album}`.toLowerCase()); _saveGpSeen();
+      if (!noteReason(card.artist, card.album, '')) void saveToHistory({ type: 'genre', artist: card.artist, album: card.album, reason: '', coverUrl: Promise.resolve(pic).then(u => DipCover.safe(u)) });
+    },
+    shop: () => loadShop(),
+    shopOf: (card) => { const r = shopByKey.get(shopKeyOf(card.artist, card.album)); return r ? { id: r.id, href: albumHref(r.artist, r.album), price: r.price ? priceTag(r.price) : '' } : null; },
+    fail: () => { if (currentView === 'genre') setActiveTab('genre', { fromPop: true }); },      // 星圖開不起來：換原本那一版（瀏覽記錄不動，「← 找一張來聽」才退得回去）
+  });
+  function openSky() {
+    tuneShowApp(true);
+    gpEnsurePlayer({ hold: 25000 });               // 星圖要載幾秒，點進來那一下的出聲許可先留著
+    DipSky.open();
+  }
   document.getElementById('tuneModal').addEventListener('click', (e) => {
-    if (e.target.closest('[data-tune-again]')) { gpStopPreview(); DipTune.pickAgain(); }
+    if (window.DipSky?.used && e.target.closest('[data-gt-again]')) DipSky.again();
+    else if (window.DipSky?.used && e.target.closest('[data-gt-restart]')) stepOut(true);
+    else if (e.target.closest('[data-tune-again]')) { gpStopPreview(); DipTune.pickAgain(); }
     else if (e.target.closest('[data-tune-back]')) { if (!stepOut()) backToTune(); }
     else if (e.target.closest('#tuneContent [data-gp-action="preview"]')) gpPlayPreview();
     else if (e.target.closest('#tuneContent [data-gp-action="share"]')) shareGpResult();
@@ -5657,7 +5708,7 @@ ${seenList}
 
     // 結果頁左上也放「← 換個類型」（與選單畫面的「← 上一層」同位置同樣式；2026-10-19 店主：
     // 左上角要有換個類型）。類型挑片回到大類選單、猜你喜歡回到領域選單；直接來一張沒有類型可換。
-    const gpTopBack = result._mode === 'tree'
+    const gpTopBack = result._sky ? '' : result._mode === 'tree'
       ? '<button class="gt-back-top" data-gt-restart>← 換個類型</button>'
       : result._mode === 'tune'
       ? '<button class="gt-back-top" data-tune-back>← 換個頻率</button>'

@@ -102,6 +102,18 @@
   let mediaSessionActive = false;
   const revokeListeners = new Set();
 
+  // 借這個出聲通道的人（2026-12-23）：類型挑片的星圖版在選類型時，會把每一類的歌各唱幾秒。那些片段自己接在
+  // 同一個 AudioContext 上，不走 playAlbum，播放器原本不知道有人在唱——被串流搶走、切去別的 App、關開關時就管不到。
+  // 登記 { playing()：現在有沒有聲音, holding()：還會接著唱（中間的空檔也算）, stop(reason)：閉嘴 }，一次只有一個；沒人借＝null，一切照舊。
+  let guest = null;
+  function setGuest(g) {
+    const had = guest; guest = g || null;
+    if (had && !guest) armKeepAliveRelease(1500);      // 借的人走了、也沒有別的歌在放：墊場的靜音別再佔著（客人可能正要接回自己的音樂）
+  }
+  const guestOn = () => { try { return !!guest?.playing?.(); } catch (_) { return false; } };
+  const guestStays = () => { try { return guestOn() || !!guest?.holding?.(); } catch (_) { return false; } };
+  const hushGuest = reason => { try { guest?.stop?.(reason); } catch (_) {} };
+
   function hasAutoplayConsent() { return autoplayConsent; }
   // 'on' | 'off'——頁面用它決定顯示開關圖示。沒表態過的裝置預設 'on'（2026-10-23 店主）。
   function autoplayPreference() { return readAutoplayMemory() || 'on'; }
@@ -173,6 +185,7 @@
   // 少了任何一項，Spotify 那邊按播放後仍可能被我們這頁再搶一次。
   function releaseAudio() {
     clearTimeout(keepAliveTimer);
+    hushGuest('release');
     try { stop(); } catch (_) {}
     try {
       if (previewAudio) {
@@ -194,6 +207,7 @@
   function closeAudioGraph() {
     const ctx = audioCtx;
     if (!ctx) return;
+    hushGuest('close');
     audioCtx = null;
     previewGain = null;
     previewLevel = 0;
@@ -611,7 +625,7 @@
   function watchAudioInterruption(ctx) {
     try {
       ctx.addEventListener?.('statechange', () => {
-        if (!previewBufferSource) return;
+        if (ctx !== audioCtx || (!previewBufferSource && !guestOn())) return;
         if (ctx.state === 'interrupted' || ctx.state === 'suspended') revokeAutoplayByInterruption(ctx.state);
       });
     } catch (_) {}
@@ -624,6 +638,7 @@
     clearTimeout(keepAliveTimer);
     keepAliveTimer = setTimeout(() => {
       if (previewBufferSource || previewElementActive) return;
+      if (guestStays()) { armKeepAliveRelease(holdMs); return; }   // 還有人在唱：等它唱完再放手
       try {
         if (previewAudio && !previewAudio.paused) {
           previewAudio.loop = false;
@@ -655,6 +670,7 @@
   // 切到別的 App／別的分頁而我們沒在播 → 沒有理由再佔著音訊焦點。
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'hidden') return;
+    hushGuest('hidden');
     // 元素模式：iOS 會讓 <audio> 在背景續播（Web Audio 路徑切到背景會自己停），
     // 試聽是前景的體驗，切出去就停（店主 2026-10-19：「跳出去音樂還在播放」）。
     if (previewElementActive) { try { stop(); } catch (_) {} return; }
@@ -1796,6 +1812,7 @@
       primed: previewPrimed,
       playing: !!previewBufferSource || previewElementActive,
       elem: previewElementActive,
+      guest: guestOn(),
       gesture: inUserGesture(),
       code: lastFailCode || '',
       status: state.status,
@@ -1814,6 +1831,6 @@
   window.DipPlayer = {
     mount, unlock, prefetch, prime: (artist, album) => { void loadAppleAudio(artist, album); }, audioContext, appleAlbumUrl, upgradeAppleLinks, warmAlbum, playAlbum, playTrack, stop, onStateChange, debugState,
     hasAutoplayConsent, grantAutoplayConsent,
-    autoplayPreference, setAutoplayPreference, onAutoplayRevoked, releaseAudio, showHint, createToggle
+    autoplayPreference, setAutoplayPreference, onAutoplayRevoked, releaseAudio, showHint, createToggle, setGuest
   };
 })();

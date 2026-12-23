@@ -1,6 +1,7 @@
 /* 示範用：同一片星圖，三種走法。只有網址帶 ?sky= 才會用到 */
 /* 翻開專輯之後（#tuneResultWrap 打開）要還原成站上原本的白底、可以捲 */
 html.sky-on:not(:has(#tuneResultWrap:not([hidden]))), html.sky-on:not(:has(#tuneResultWrap:not([hidden]))) body { background: #060609 !important; overflow: hidden; }
+html.sky-on:has(#tuneResultWrap:not([hidden])), html.sky-on:has(#tuneResultWrap:not([hidden])) :is(body, #tuneModal) { background: #fff; }
 html.sky-on .tune-panel, html.sky-on #tuneReadout, html.sky-on #tuneSpk, html.sky-on #tuneMap, html.sky-on #tuneMineBtn, html.sky-on #tuneBack, html.sky-ask #flyHist, html.sky-fly #flyHist, html.sky-small #flyHist, html.sky-on #tuneHint, html.sky-on .fly-e { display: none !important; }
 html.sky-on .tune-app { display: block !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
 html.sky-on .tune-app[hidden] { display: none !important; }

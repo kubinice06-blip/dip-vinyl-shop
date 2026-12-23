@@ -715,6 +715,7 @@ body.game-page .site-top, body.game-page .site-foot { display: none; }
 
 /* 程式還沒載好的那一兩秒：先寫載入中；真的載不到就在畫面下方說清楚（index.html 的 #bootMsg） */
 html:not(.booted) :is(#recGrid, #quizContent, #artistContent, #genreContent, #collectionContent):empty::before { content: '載入中…'; display: block; grid-column: 1 / -1; padding: 88px 16px; text-align: center; font-size: .875rem; color: var(--gray); }
+html.sky-on, html.sky-on body, html.sky-on #tuneModal { background: #060609; }      /* 類型挑片的星圖版：還沒載好就先是黑底，不要白一下 */
 html:not(.booted) #tuneApp:empty::before { content: '載入中…'; display: block; padding: 40vh 16px 0; text-align: center; font-size: .875rem; color: #e9e2c8; }
 #bootMsg { position: fixed; left: 16px; right: 16px; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 16px); z-index: 600; max-width: 480px; margin: 0 auto; padding: 14px 16px; background: #111; color: #fff; font-size: .875rem; line-height: 1.7; }
 #bootMsg[hidden] { display: none; }

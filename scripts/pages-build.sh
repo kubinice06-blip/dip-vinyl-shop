@@ -72,6 +72,9 @@ node scripts/build-audio-shards.mjs "$OUT"
 # 順便把星圖的小表（封面縮圖、試聽網址、介紹第一句）切到 tune/t/（做不出來只印一行，星圖會自己去查，慢一點）
 node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
 
+# 類型挑片星圖版的代表唱片：照當天的卡池重做（下架的、沒試聽的先拿掉）；要用到上面切好的小表。做不出來就沿用 repo 裡那份
+node scripts/build-genre-reps.mjs "$OUT" || echo "⚠ data/genre-reps.json 沒重做，沿用 repo 裡的"
+
 # 首頁與店內挖寶頁 /records/ 的標題、分享預覽（要排在上面兩頁之後，理由寫在那支裡）
 node scripts/build-home-meta.mjs "$OUT"
 
@@ -99,7 +102,8 @@ fi
 MUST="index.html records/index.html tune/index.html site.css fonts/space-mono.css fonts/space-mono-400.woff2 dip-nav.css dip-nav.js dip-cover.js dip-shop.js sitemap.xml robots.txt og-home.png og-records.png og-pvp.png og-map.png
 data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
  manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
-seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-tune.js tune-lab/index.html
+seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-sky.js dip-tune.js tune-lab/index.html
+genre-tree.json card-subgenres.json data/genre-reps.json
 data/apple-audio-runtime-v1.json data/apple-audio-runtime/0.json data/artist-intros/manifest.json"
 for f in $MUST; do
   if [ ! -f "$OUT/$f" ]; then
