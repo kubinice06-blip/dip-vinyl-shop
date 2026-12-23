@@ -495,3 +495,15 @@
   - 小澤選〈Asterism〉：原 RCA 盤就有收。
 - 套用後：沒試聽 2,701 → **2,693**，matched 20,112 → 20,124；pv-check 全過，Node 格式相同。
   - 多出的 4 張是 YT 固定卡，原本沒有「沒試聽」狀態行，所以這個數字只降了 8。
+
+## 網頁搜尋跑完、第二輪 v3 大批合併、pv-116～118 與 sp-042～043 送審（12-23 約 10:12 UTC）
+- **`identify-amsearch` 非拉丁字跑完**：584 張命中 16，網頁請求 1,233 次，錯誤 0。
+  - 多數中日韓缺口卡是 Apple 真的沒有，像角松敏生 80 年代原盤、森田童子。
+- **第二輪 v3 跑到 800/1,480**：找到 106 張，大宗是古典作曲家卡。
+  - 卡片藝人是作曲家，Apple 列的是演奏者，盤名多是 fuzzy／prefix 比對。
+  - 一律交 v4 審核，判斷是不是卡片那一次錄音，不自動上。
+  - 合併 83 張（封存舊裁定 72）＋網頁搜尋後段 8 張 → pv-116～118，共 91 題。
+- **Spotify w13 試跑**：sp-crawl 第五次與 sp-mb 的新命中帶出 2 張高風險、6 張古典。
+  - 高風險：Galliano 兩張被 Spotify 標為合輯。
+  - 古典：Pierrot Lunaire、Rubinstein《蕭邦敘事曲與詼諧曲》、Bream《20th Century Guitar》、Bernstein 馬勒第二（1987 DG）、Einaudi《Seven Days Walking》、Caroline Shaw。
+  - 出題 sp-042（高風險 2）、sp-043（古典 6），送 sp3 審核。
