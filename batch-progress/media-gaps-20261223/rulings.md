@@ -884,3 +884,19 @@
   - 《Evita》1976 概念專輯：Apple 標 1976 Concept Album，收〈Dangerous Jade〉等只在概念專輯的曲目。選曲〈Rainbow High〉。
   - 否決的大宗：同名精選、別次錄音、二合一。這輪重試命中率約 6%（53 張候選、通過 3），已接近見底。
   - pv-check 全過。matched＝runtime＝**20,239**；沒試聽狀態行 **2,658**。
+
+## Spotify 第二十八波 33 張＋ListenBrainz 深挖跑完（12-23 13:46 UTC）
+- **sp-066～067**（21 題）：通過 16。
+  - 擴充、重製版：Amália Rodrigues《Com que Voz》2019 重製版（前 12 軌即原盤）、Zior、Bold、Stan Getz Plays Expanded、Earthling《Radar》30 週年、Jill Scott Vol. 3 Deluxe。
+  - 年份或名字有出入的：Junior Delgado（盤名多一個冠詞 A）、艾福杰尼／AfterJourney、Antonio Loureiro《Só》2018 自行再發、dZihan & Kamien（2000 歐洲首發）。
+  - 原聲帶：A.R. Rahman《Taal》、Preisner《雙面薇若妮卡》。
+  - 否決 5：
+    - Chavela Vargas 另一位歌手的同名單曲（這張卡第三個 ID）
+    - Dixie Hummingbirds 精選
+    - Lucho Bermúdez 另一張曲集
+    - 1976 樂團《方向感》不是不插電現場
+    - Jerry Lee Lewis 1979 Elektra 同名專輯：不是 1958 Sun 首張
+- **第二十八波**：計畫 33（ListenBrainz exact 18＋審核通過 13＋藝人頁 2），寫入 **33**，讀回 33/33，**累計 4,956**。
+- **sp-lb 深挖跑完**：重開後 1,267 張，ListenBrainz 對到 132 張、命中 31（多已在第二十四～二十八波寫入）。
+- **sp-crawl7g**：新比對 24 張，命中 2。近似題 26 題出 sp-068，已送審。
+- sp-mb-artists 13:45 時 130/2,706、命中 39，繼續跑。
