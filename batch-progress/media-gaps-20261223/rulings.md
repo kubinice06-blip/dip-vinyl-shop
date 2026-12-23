@@ -582,3 +582,34 @@
      - 另修：專輯頁 date 是物件，舊版題目印成 `[object Object]`。
      - 結果：sp-044～048 共 195 題；sp-049（高風險 8）、sp-050（古典 7）也已送審。
   3. 另修 `rv-items.mjs --dry`：真的不寫批次檔了，舊版照寫。
+
+## pv-119 套用＋其餘搜尋路徑也改用 gapset（12-23 10:51 UTC）
+- **pv-119**（merge-rows 改取最後一列後合併出的 27 題）：審 27、通過 9、反方推翻 0。
+  - 9 張：Ash Ra Tempel 同名、Au Pairs、Bobby Womack《Across 110th Street》、The Alarm《Declaration》、Theodorakis《Axion Esti》、Allen Toussaint《Toussaint》、Richter／鮑羅定四重奏《Franck: Piano Quintet》、Léo Ferré《Amour Anarchie》、The Pastels《Up for a Bit》。
+  - 選曲逐張核對都在原盤上：
+    - Au Pairs〈It's Obvious〉：Apple 16 軌，前 10 軌＝原 LP，它是第 10 軌。
+    - The Alarm〈The Stand (Prophecy)〉、The Pastels〈Ride〉：用 MusicBrainz 最早發行版的曲目核對。
+  - pv-check 全過。matched＝runtime＝**20,156**；沒試聽（狀態行）**2,680**。
+  - pv-apply 印的「applied 796」是從起點重算的累計數，不是這次新增的。比對 runtime，新增的正好 9 張，地圖 diff 也只有這 9 個 collectionId。
+- **其餘四條試聽搜尋路徑的選卡改用 gapset.mjs，並允許「找到但被否決」的卡重找**（被否決的 collectionId 已在 exclude）：
+  - 第二輪藝人目錄 `identify-artist2.mjs`：
+    - 舊版 triedV2 讓找到後被否決的卡永遠不再找。每張卡只收第一個有曲目的命中，第二、三個命中從沒機會。
+    - 試算：地圖缺口 221、狀態檔 439、重找 122（狀態 41、YT 81）、override 1。
+    - 等目前這輪（v3）和第一輪重跑都結束才開（resume.sh 已排）。
+  - 網頁搜尋 `identify-amsearch.mjs`：
+    - otherHit 只算候選還沒被否決的。舊版只要羅馬拼音或第二輪有列就跳過。
+    - done 也允許否決後重找。
+    - 藝人比對加編制字尾（トリオ／カルテット／Orchestra…）、異體字（濱→浜、邊→辺、齋→斎…）。
+    - 查曲目時換店面：搜到的店面 0 軌或沒試聽，就換 JP／TW／KR／US。
+    - 非拉丁字卡重跑 37 張，命中 12 → pv-122。
+  - 羅馬拼音橋接 `identify-romaji.mjs`：hitKeys／done 改成只算候選沒被否決的。重跑藝人目錄段 63 張、--cands 段 4 張。
+  - Wikidata `identify-wd.mjs`：
+    - 被否決的 collectionId 一律排除（舊版只排現行 best）。
+    - byArtistBrowse／done 也不算被否決的。
+    - 試算只有 4 張有 Wikidata 命中，接在羅馬拼音後面跑。
+- **rv-items pv 的「明顯是別張」過濾**：比對詞彙時把複數去掉 s。Muzsikás《The Prisoner's Song》↔ Deezer《Prisoners' Songs …》，條碼連到 Apple 的匈牙利文盤名。
+  - 多放出 10 題，多半會被審掉，例如 Danielle Dax《Pop-Eyes》→ 精選《Dark Adapted Eye》。過濾條件只放寬這一點，其餘照舊。
+  - 連同網頁搜尋重跑的 12 張 → **pv-122，22 題**。題目包括細野晴臣《Hosono House》、矢野顕子《Japanese Girl》、張惠妹《姊妹》、百合花《燒金蕉》。
+- **MusicBrainz 兩支 Spotify 任務對調順序**：
+  - sp-mb 實測 500 張只中 12（2.4%，09:00 抽樣時是 6/30），全跑完要約 27 小時。
+  - 先讓 sp-mbtracks 跑完（剩 167 張），sp-lb 用新曲名再跑一輪（sp-lb6），sp-mb 之後再續。sp-mb 可續跑。

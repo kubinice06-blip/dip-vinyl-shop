@@ -22,9 +22,9 @@ if (process.argv.includes('--merge')) {
 }
 
 const aliases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/artist-romanization.json'), 'utf8')).entries || {};
-const status = fs.readFileSync(path.join(ROOT, 'card-preview-status.js'), 'utf8');
-const cardIdOf = (a, b) => ((a || '') + '|' + (b || '')).toLowerCase().replace(/\//g, '-').trim();
-const unavailableIds = new Set([...status.matchAll(/^\s*"(.*)": "unavailable"/gm)].map(m => JSON.parse('"' + m[1] + '"')));
+// 缺口卡判定改用 gapset.mjs（12-23 10:45 UTC）
+const { loadGapSet } = await import('./gapset.mjs');
+const gapSet = loadGapSet(D);
 const verdicts = JSON.parse(fs.readFileSync(D + 'pv-verdicts.json', 'utf8'));
 const inv = JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8'));
 const idf = new Map(); for (const r of readJsonl(D + 'identify.jsonl')) idf.set(r.kvKey, r);
@@ -32,19 +32,24 @@ const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-map-v1.
 const runtimeKeys = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-runtime-v1.json'), 'utf8')).entries));
 const pending = new Set();
 for (const f of fs.readdirSync(D + 'rv-batches').filter(f => /^pv-\d+\.json$/.test(f))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (x.k.startsWith('cover6:') && !verdicts[x.k]) pending.add(x.k);
-const byArtistBrowse = new Set(readJsonl(D + 'identify-artist.jsonl').flatMap(g => (g.rows || []).map(r => r.kvKey)));
-const done = new Set(readJsonl(OUT).filter(r => !r.err).map(r => r.kvKey));
+// 12-23 10:45 UTC：被否決過的 collectionId（現行裁定＋prev: 封存）一律排除；候選被否決的卡重找（舊版找過就永遠跳過）
+const rejectedCid = new Map();
+const addRej = (k, cid) => { if (!cid) return; if (!rejectedCid.has(k)) rejectedCid.set(k, new Set()); rejectedCid.get(k).add(String(cid)); };
+for (const [pk, pv] of Object.entries(verdicts)) { const m = pk.match(/^prev:(.*):(\d*)$/); if (m && pv?.verdict === 'reject') addRej(m[1], m[2]); }
+for (const [k, r] of idf) if (verdicts[k]?.verdict === 'reject') addRej(k, r.best?.collectionId);
+const isRej = (k, cid) => !!cid && (rejectedCid.get(k)?.has(String(cid)) || false);
+const byArtistBrowse = new Set(readJsonl(D + 'identify-artist.jsonl').flatMap(g => (g.rows || []).filter(r => !isRej(r.kvKey, r.best?.collectionId)).map(r => r.kvKey)));
+const done = new Set(readJsonl(OUT).filter(r => !r.err && !isRej(r.kvKey, r.best?.collectionId)).map(r => r.kvKey));
 
 const todo = [];
 for (const c of inv) {
-  const isUnav = unavailableIds.has(cardIdOf(c.artist, c.album));
-  const isYt = c.preview === 'pinned-yt' && !runtimeKeys.has(c.mapKey);
-  if (!isUnav && !isYt) continue;
+  if (!gapSet.isGap(c)) continue;
+  const isYt = gapSet.gapReason(c) === 'yt';
   if (done.has(c.kvKey) || pending.has(c.kvKey) || byArtistBrowse.has(c.kvKey)) continue;
   const r = idf.get(c.kvKey), v = verdicts[c.kvKey]?.verdict;
   if (r?.cls === 'auto' && r.best?.tracks?.length && v !== 'reject') continue; // 交給 pv-plan
   if (r?.cls === 'review' && v === 'accept') continue;
-  const exclude = new Set([r?.best?.collectionId, map[c.mapKey]?.status !== 'matched' && map[c.mapKey]?.collectionId].filter(Boolean).map(String));
+  const exclude = new Set([r?.best?.collectionId, map[c.mapKey]?.status !== 'matched' && map[c.mapKey]?.collectionId, ...(rejectedCid.get(c.kvKey) || [])].filter(Boolean).map(String));
   todo.push({ card: c, row: r, exclude, isYt });
 }
 

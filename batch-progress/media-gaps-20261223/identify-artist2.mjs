@@ -26,10 +26,9 @@ if (process.argv.includes('--merge')) {
 }
 
 const aliases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/artist-romanization.json'), 'utf8')).entries || {};
-const status = fs.readFileSync(path.join(ROOT, 'card-preview-status.js'), 'utf8');
-const cardIdOf = (a, b) => ((a || '') + '|' + (b || '')).toLowerCase().replace(/\//g, '-').trim();
-const unavailableIds = new Set([...status.matchAll(/^\s*"(.*)": "unavailable"/gm)].map(m => JSON.parse('"' + m[1] + '"')));
-const runtimeKeys = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-runtime-v1.json'), 'utf8')).entries));
+// 缺口卡判定改用 gapset.mjs（12-23 10:43 UTC）：地圖 unavailable、狀態檔沒有行的卡也算（見 gapset.mjs 開頭）
+const { loadGapSet } = await import('./gapset.mjs');
+const gapSet = loadGapSet(D);
 const verdicts = JSON.parse(fs.readFileSync(D + 'pv-verdicts.json', 'utf8'));
 const inv = new Map(JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8')).map(c => [c.kvKey, c]));
 const idf = new Map(); for (const r of readJsonl(D + 'identify.jsonl')) idf.set(r.kvKey, r);
@@ -46,6 +45,9 @@ const doneKeys = new Set(prevOut.filter(g => (g.apple || []).length || (g.rows |
 // v2 跑過、但這類名字沒找到藝人 ID 的組要用 v3 重跑
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 const triedV2 = new Set(prevOut.filter(g => g.v >= 3 || (g.v === 2 && !(CJK.test(g.artist) && !(g.apple || []).length))).flatMap(g => g.keys || []));
+// 12-23 10:43 UTC：第二輪找到、合併、審核否決的卡，舊版因為 triedV2 永遠不再找——但每張卡只收第一個有曲目的命中，
+// 第二、三個命中從沒機會。否決的那張已在 exclude（prevRejected／現行 best），所以重找會往下一張走；找不到就不會再有列，不會無限重試。
+const lastV2Cid = new Map(); for (const g of prevOut) for (const r of g.rows || []) if (r?.kvKey && r.best?.collectionId) lastV2Cid.set(r.kvKey, String(r.best.collectionId));
 
 // 第一輪的藝人分組（含 Apple 藝人 ID）；只取還在缺口裡、第一輪沒找到、沒在審的卡
 // merge-rows.mjs 移開的舊裁定（prev:<鍵>:<collectionId>）裡被否決的那幾張也不再選
@@ -61,12 +63,12 @@ for (const g of readJsonl(D + 'identify-artist.jsonl')) {
     const c = inv.get(k); if (!c) continue;
     // 第一輪／Wikidata 找到的候選若審核否決，第二輪再找一次（那張 collectionId 會在 exclude 裡）
     const rejected = verdicts[k]?.verdict === 'reject';
-    // 已跑過且候選被否決的也重找（exclude 會排掉被否決的那張）
-    if (triedV2.has(k) || pending.has(k) || (!rejected && (doneKeys.has(k) || found1.has(k) || foundWd.has(k)))) continue;
-    const isUnav = unavailableIds.has(cardIdOf(c.artist, c.album));
-    const isYt = c.preview === 'pinned-yt' && !runtimeKeys.has(c.mapKey);
-    if (!isUnav && !isYt) continue;
     const r = idf.get(k);
+    const v2c = lastV2Cid.get(k);
+    const v2Rejected = !!v2c && ((rejected && String(r?.best?.collectionId || '') === v2c) || (prevRejected.get(k) || []).includes(v2c));
+    // 已跑過且候選被否決的也重找（exclude 會排掉被否決的那張）
+    if ((triedV2.has(k) && !v2Rejected) || pending.has(k) || (!rejected && (doneKeys.has(k) || found1.has(k) || foundWd.has(k)))) continue;
+    if (!gapSet.isGap(c)) continue;
     const exclude = new Set([r?.best?.collectionId, map[c.mapKey]?.status !== 'matched' && map[c.mapKey]?.collectionId, ...(prevRejected.get(k) || [])].filter(Boolean).map(String));
     items.push({ card: c, row: r || {}, exclude });
   }
@@ -74,6 +76,7 @@ for (const g of readJsonl(D + 'identify-artist.jsonl')) {
 }
 const todo = groups.slice(0, LIMIT);
 console.log(`groups ${groups.length} (with artist id ${groups.filter(g => g.ids.length).length}), cards ${groups.reduce((n, g) => n + g.items.length, 0)}, done keys ${doneKeys.size}, todo ${todo.length}`);
+if (process.argv.includes('--dry')) { const t = {}; for (const g of groups) for (const x of g.items) { const why = gapSet.gapReason(x.card) + (triedV2.has(x.card.kvKey) ? '+retry' : ''); t[why] = (t[why] || 0) + 1; } console.log('by reason', t); process.exit(0); }
 
 let next = 0, gap = +(process.env.ITGAP || 900), it403 = 0, itCalls = 0;
 async function it(url) {

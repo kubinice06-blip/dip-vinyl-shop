@@ -42,7 +42,8 @@ if (kind === 'pv') {
     if (!needs || verdicts[r.kvKey] || (FRESH.has(r.how) ? existingCid.has(r.kvKey + '|' + b.collectionId) : existing.has(r.kvKey))) continue;
     // 明顯是別張：卡名與 Apple、Deezer 盤名都對不上、都是拉丁字（排除日文／中文譯名的情形）、且沒有任何 3 字以上的共同詞 → 不出題（等同 reject）
     const latin = x => !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(x || '');
-    const toks = x => new Set(String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !['the', 'and', 'live', 'edition', 'remastered', 'deluxe', 'version', 'vol', 'of', 'in', 'on', 'to', 'at', 'a'].includes(w)));
+    // 12-23 10:47 UTC：複數去 s 再比（Muzsikás《The Prisoner's Song》↔ Deezer《Prisoners' Songs …》，條碼連到 Apple 匈牙利文盤名）
+    const toks = x => new Set(String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !['the', 'and', 'live', 'edition', 'remastered', 'deluxe', 'version', 'vol', 'of', 'in', 'on', 'to', 'at', 'a'].includes(w)).map(w => w.length >= 4 && /[^s]s$/.test(w) ? w.slice(0, -1) : w));
     const share = (a, b) => { const A = toks(a); return [...toks(b)].some(w => A.has(w)); };
     // 12-23 09:35：拼字只差一兩個字母的也不能當「明顯是別張」丟掉（Mr. Fingers《Ammnesia》＝Apple《Amnesia》、Pan Sonic《Aaltopiiri》＝《Aaltopiri》、渡辺香津美《Kilowatt》＝《Kirowatt》）
     const lev = (x, y) => { if (Math.abs(x.length - y.length) > 3) return 9; let p = Array.from({ length: y.length + 1 }, (_, j) => j); for (let i = 1; i <= x.length; i++) { const c = [i]; for (let j = 1; j <= y.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)); p = c; } return p[y.length]; };

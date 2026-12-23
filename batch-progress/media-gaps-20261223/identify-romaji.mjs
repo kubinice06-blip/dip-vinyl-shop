@@ -26,10 +26,9 @@ if (process.argv.includes('--merge')) {
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 const aliases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/artist-romanization.json'), 'utf8')).entries || {};
 const KANA = /[\u3040-\u30ff]/, HANGUL = /[\uac00-\ud7af]/;
-const status = fs.readFileSync(path.join(ROOT, 'card-preview-status.js'), 'utf8');
-const cardIdOf = (a, b) => ((a || '') + '|' + (b || '')).toLowerCase().replace(/\//g, '-').trim();
-const unavailableIds = new Set([...status.matchAll(/^\s*"(.*)": "unavailable"/gm)].map(m => JSON.parse('"' + m[1] + '"')));
-const runtimeKeys = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apple-audio-runtime-v1.json'), 'utf8')).entries));
+// 缺口卡判定改用 gapset.mjs（12-23 10:45 UTC）
+const { loadGapSet } = await import('./gapset.mjs');
+const gapSet = loadGapSet(D);
 const verdicts = JSON.parse(fs.readFileSync(D + 'pv-verdicts.json', 'utf8'));
 const inv = JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8'));
 const idf = new Map(); for (const r of readJsonl(D + 'identify.jsonl')) idf.set(r.kvKey, r);
@@ -52,16 +51,17 @@ for (const f of ['identify-artist.jsonl', 'identify-artist2.jsonl']) for (const 
 // （RCサクセション《ラプソディー》→ 同條碼的 Apple「Rhapsody」）→ 抓專輯頁的在地盤名再比對一次。藝人目錄那段沒命中的卡才跑。
 const CANDS = process.argv.includes('--cands');
 const prevOut = readJsonl(OUT);
-const hitKeys = new Set(prevOut.filter(r => r.row).map(r => r.kvKey));
-const done = new Set(prevOut.filter(r => !r.err && (CANDS ? r.mode === 'cands' : r.mode !== 'cands')).map(r => r.kvKey));
+// 12-23 10:45 UTC：命中後被否決的卡重找（exclude 已排掉那張）。舊版只要命中過就永遠跳過。
+const isRej = (k, cid) => !!cid && (rejectedCid.get(k)?.has(String(cid)) || false);
+const lastHit = new Map(); for (const r of prevOut) if (r.row?.best) lastHit.set(r.kvKey, r.row.best.collectionId);
+const hitKeys = new Set([...lastHit].filter(([k, cid]) => !isRej(k, cid)).map(([k]) => k));
+const done = new Set(prevOut.filter(r => !r.err && (CANDS ? r.mode === 'cands' : r.mode !== 'cands') && !(lastHit.has(r.kvKey) && isRej(r.kvKey, lastHit.get(r.kvKey)))).map(r => r.kvKey));
 const todo = [];
 for (const c of inv) {
   if (process.env.ONLY && !process.env.ONLY.split(',').some(x => c.kvKey.includes(x))) continue; // 測試用
   if (!CJK.test(c.album) || done.has(c.kvKey) || pending.has(c.kvKey) || hitKeys.has(c.kvKey)) continue;
   if (verdicts[c.kvKey]?.verdict === 'accept') continue;
-  const isUnav = unavailableIds.has(cardIdOf(c.artist, c.album));
-  const isYt = c.preview === 'pinned-yt' && !runtimeKeys.has(c.mapKey);
-  if (!isUnav && !isYt) continue;
+  if (!gapSet.isGap(c)) continue;
   if (CANDS) {
     const cands = (idf.get(c.kvKey)?.cands || []).filter(x => x.collectionId && x.note !== 'no-previews');
     const seen = new Set(), list = [];
@@ -74,6 +74,7 @@ for (const c of inv) {
   todo.push({ c, ids: [...ids.entries()].slice(0, 3) });
 }
 console.log(`cards ${todo.length}, done ${done.size}`);
+if (process.argv.includes('--count')) { const t = {}; for (const x of todo) { const r = gapSet.gapReason(x.c) + (lastHit.has(x.c.kvKey) ? '+retry' : ''); t[r] = (t[r] || 0) + 1; } console.log(t); process.exit(0); }
 
 let itNext = 0, amNext = 0, it403 = 0, itCalls = 0, amCalls = 0;
 async function it(url) {
