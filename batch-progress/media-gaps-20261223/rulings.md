@@ -761,5 +761,5 @@
   - **sp-crawl7b**：用這些 ID 再爬一次，新比對 261 張，命中 37 張。
   - 新命中有 Big Ass（泰國團）4 張、Experimental Audio Research 6 張、Rothko 2 張、Dolorian 3 張、Bass Communion 2 張、脫拉庫《歡迎脫拉庫》、Abdel Halim Hafez、Rachelle Ferrell。
 - **第二十波**：計畫 29（藝人頁 exact 28＋ListenBrainz 1），寫入 **29**，讀回 29/29，**累計 4,716**。
-  - 年份差 3 年以上的 11 張逐張看過，都是同名同人的數位再發日期，例如 EAR 1994→2009、High Rise《Dispersion》1992→2023 Black Editions 再版。
+  - 年份差 3 年以上的 11 張逐張看過，都是同名同人的數位再發日期，例如 EAR 1994→2009、High Rise《Dispersion》1992→2023 年再發（同名、同藝人頁）。
 - 新出題：sp-057（22：近似 17＋高風險 5）、sp-058（古典 retro 6），已送審。sp-055～056 還在審。
