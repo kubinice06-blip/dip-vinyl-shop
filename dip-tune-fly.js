@@ -1597,7 +1597,10 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     d.innerHTML = `<div class="ph">${esc([...c.card.album].slice(0, 26).join(''))}</div><i class="sh"></i>`; el.lay.appendChild(d); m = { c, d, sh: d.lastChild, pic: false, z: -1 }; NODES.set(c.i, m); return m;
   }
   // 停穩了：最近的八張圍過來（沒聽過的排前面，不夠才拿聽過的補），排在封面兩側（照原本的方向：右邊的還在右邊），不躲在字後面、也不貼在眼前；一動就散回原位
-  function flyHome(L, c0, q) {
+  // 同一張、同一圈鄰居排過就直接拿：homePlan 在放手時先排好，畫面那一格不用再排（一次約 3 毫秒）
+  const HOMES = { k: '', m: null }; function flyHome(L, c0, q) { const k = [c0.i, VW.W, VW.H, VW.U, VW.cy, q.toFixed(3), ...L.map(o => o.i * 2 + FLY.heard.has(o.i))].join(); if (HOMES.k !== k) { HOMES.m = flyHome0(L, c0, q); HOMES.k = k; } return HOMES.m; }
+  function homePlan(c) { const H = flyNear(c.px, c.py, c.pz, NEAR); if (H.length) flyHome(H, c, Math.max(1.5, H.length < NEAR ? 9 : 0, H[H.length - 1].d) / 6.9); }
+  function flyHome0(L, c0, q) {
     const p = posP(c0), U = VW.U, half = U * 2.4 + 3, wx = clamp(VW.W / U / 15.6, 1, 1.7), A = L.filter(o => CARDS[o.i] !== c0).sort((a, b) => FLY.heard.has(a.i) - FLY.heard.has(b.i)).slice(0, VW.W / U > 21 ? 12 : 8).map((o, j) => {
       const c = CARDS[o.i], z = clamp((p.z - c.pz) / q, -1, 4), s = FOC / (FOC + z), r = U * 1.25 * s * (1.06 - j * .025); return { i: o.i, z, r, x: (c.px - p.x) / q * U * s * wx, y: (c.py - p.y) / q * U * s, k: ((c.h >>> 3) % 97) / 97 - .5 }; });
     const top = 38 - VW.cy, side = VW.W / 2, low = VW.H - VW.cy - 8, txt = Math.min(192, side), botOf = a => Math.abs(a.x) - a.r > txt ? low : half;   // 字的兩旁還有空位（寬畫面）就放到字旁邊
@@ -1613,7 +1616,6 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     }
     return new Map(A.map(a => [a.i, a]));
   }
-  const HP = { c: null, m: null, v: '' }; function homePlan(c) { const v = [VW.W, VW.H, passN, FLY.heard.size].join(); if (HP.c === c && HP.v === v) return; const H = flyNear(c.px, c.py, c.pz, NEAR); HP.c = c; HP.v = v; HP.m = flyHome(H, c, Math.max(H[H.length - 1].d, H.length < NEAR ? 9 : 0, 1.5) / 6.9); }
   function flyPaint(dt, now) {
     const p = state.p, U = VW.U, L = FLY.near = flyAround(), n = L.length;
     if (!n) { for (const [k, o] of NODES) { o.d.remove(); NODES.delete(k); } if (FLY.f) flyFocus(null); el.fr.style.opacity = el.aim.style.opacity = el.box.style.opacity = 0; el.plate.classList.remove('on', 'by'); for (const i of [...WAKE.keys()]) wakeDrop(i); FLY.sx = FLY.sy = 0; if (THREE_OK) flyCam(now); return; }
@@ -1627,7 +1629,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     if (FLY.g > .2 && !FLY.at && FLY.sp > 3) { starHot(L, now); if (now - FLY.ta > 70) { FLY.ta = now; if (DIAL.on) { const D = DIAL, s = Math.sign(D.sv) || 1, j = Math.round(D.i + s * D.cs * .3); for (let o = 0; o < 4; o++) { const c = D.L[j + s * o]; if (c) tabWait(c).then(c => thumbGet(c, 14)); } } else for (const k of [.3, .55]) for (const o of flyNear(p.x + FLY.dx * k, p.y + FLY.dy * k, p.z + FLY.dz * k, 2)) tabWait(CARDS[o.i]).then(c => thumbGet(c, 14)); } }
     const F = FLY.f, fd = F ? distP(F) / FLY.q : 9, wf = Math.exp(-((fd / 1.5) ** 2)), G = FLY.goal, Tf = FLY.trip?.far && FLY.trip.u > .68 && FLY.trip, dock = FLY.at || (Tf ? Tf.c : G && FLY.g > .05 && distP(G.c) < 1.3 * FLY.q ? G.c : null), still = dock && !FLY.over && FLY.g < .6;   // dock：停穩的那張；還在飛進來的路上，就先替要停的那張排好
     // calm：圍過來的程度（0 散開、1 圍好）；idle：停久了整片輕輕晃，看得出前後
-    if (still && FLY.homeOf !== dock) { homePlan(dock); FLY.homeOf = dock; FLY.home = HP.m; }   // 照目的地那一圈的大小排一次就好，中途不重排（重排會有封面瞬間換邊）
+    if (still && FLY.homeOf !== dock) { const H = flyNear(dock.px, dock.py, dock.pz, NEAR); FLY.homeOf = dock; FLY.home = flyHome(H, dock, Math.max(H[H.length - 1].d, H.length < NEAR ? 9 : 0, 1.5) / 6.9); }   // 照目的地那一圈的大小排一次就好，中途不重排（重排會有封面瞬間換邊）
     FLY.calm = still ? (RM_FX ? 1 : Math.min(1, FLY.calm + dt * 1.5)) : RM_FX ? 0 : Math.max(0, FLY.calm - dt * 3); FLY.idle = still && FLY.at && !RM_FX ? Math.min(1, FLY.idle + dt * .4) : Math.max(0, FLY.idle - dt * 2.5);
     FLY.sx = Math.sin(now / 2300) * .55 * FLY.idle; FLY.sy = Math.cos(now / 3100) * .36 * FLY.idle; const keep = new Set(), rest = smooth(0, 1, FLY.calm); if (THREE_OK) flyCam(now);
     let nNew = 2, nImg = 2, nTh = 2; const pre = !OUT.far && dock && FLY.g > .05 && FLY.g < .85 && !(FLY.trip && FLY.trip.u < .6);
