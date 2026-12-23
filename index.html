@@ -88,7 +88,7 @@
     </div>
   </div>
   <div class="ways-wrap">
-    <h2 class="sec-label" id="waysT">找一張來聽，從 22,302 張裡挑</h2>
+    <h2 class="sec-label" id="waysT">找一張來聽吧</h2>
     <div class="ways">
       <a class="way" href="/tune/" data-go="tune"><b>頻率光譜</b><small>不分類型，<wbr>以光譜的方式<wbr>探索音樂。</small></a>
       <a class="way" href="/#quiz" data-go="quiz"><b>心情選歌</b><small>回答幾個問題，<wbr>讓心情帶你<wbr>找到一張唱片。</small></a>
@@ -1312,7 +1312,6 @@
     if (cards) Object.assign(_shopBase, { seed: cards.rows || [], names: cards.names || {} });
     if (pending) _shopBase.pending = pending.items || {};
     _shopBase.whole = !!(inv && cards && pending);
-    if (cards?.pool) document.getElementById('waysT').textContent = `找一張來聽，從 ${cards.pool.toLocaleString('en-US')} 張裡挑`;
   }
   function loadShop() {
     if (!_shopP) _shopP = (async () => {

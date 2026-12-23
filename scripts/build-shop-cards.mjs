@@ -80,7 +80,7 @@ if (FETCH) {
   }
 }
 
-// pool：整個卡池幾張，首頁「從 N 張裡挑」用
+// pool：整個卡池幾張，首頁的搜尋結果說明文字（build-home-meta.mjs）用
 fs.writeFileSync(OUT, JSON.stringify({ v: 1, inventoryAt: inv.snapshotAt || '', pool: seedBy.size, names, rows }) + '\n');
 console.log(`✓ ${OUT}：${rows.length} 張、有封面 ${rows.filter(r => r[9]).length}、有開場句 ${rows.filter(r => r[10]).length}、${(fs.statSync(OUT).size / 1024).toFixed(1)} KB`);
 if (missing.length) console.log('⚠ 不在卡池也沒有補充資料：' + missing.join('、'));
