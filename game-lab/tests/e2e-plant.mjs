@@ -13,7 +13,7 @@
 //   P3  送走第 1 位之後水滴浮出來（還沒澆過＝大的）、熱點是兩塊小的（盆與葉、水滴）；重新整理後標題畫面點不到、沒有水滴，再進來水滴還在
 //   P4  真觸控點水滴＝澆水：水夠 3 位、存檔馬上寫；特寫小卡在盆栽左邊、不出舞台、不蓋底部面板、整數倍放大、pixelated、不擋點擊、字 ≥12；
 //       老闆講那一句（一輩子一次）；這一趟（錢、聲望、包包…）一個字都沒變
-//   P5  小卡約 2.5 秒自己收
+//   P5  自己點開的小卡：5 秒還在、點在卡上只收小卡（不穿到後面）；長大自己跳出來的那張照舊約 2.5 秒自己收（P8）
 //   P6  土濕的時候點：小卡再跳、不多澆、沒有水滴熱點
 //   P7  不搶別人的點擊：每個熱點自己的點點下去都是自己；櫃檯下緣與水滴之間那幾格（兩邊都在容錯半徑內）＝櫃檯；
 //       結帳的客人站在櫃檯前：水滴讓到右牆邊、點他＝他、點他身上熱點下面那一段＝他；「下一位」那顆不在舞台上（最上層是它自己）
@@ -38,7 +38,7 @@
 //   P20 真點「分株」：小盆回到小芽（乾的、水滴再出來）、分株 1 次、「開過的花」亮那一色、窗邊那盆＝原來那五朵（顏色照每一朵；畫布上五個花心都畫出來、最上面那一列 y 40 也在＝外框有重量）；
 //       老闆講那一句一次；這一趟一個字都沒變；再澆＝水還是夠 3 位（不換大壺）；重新整理後窗邊的花還在、標題畫面也在
 //   T（不加速）
-//   P21 分株的演出：前 0.5 秒還是開花的那一盆 → 換成小芽（特寫白閃）、窗邊的花一朵一朵點出來、冒亮點 → 演完水滴出來；小卡全程在、演完自己收；老闆那一句按下去就講（不等點的泡泡），演出中沒有別的老闆話插進來；「下一位」全程點得到
+//   P21 分株的演出：前 0.5 秒還是開花的那一盆 → 換成小芽（特寫白閃）、窗邊的花一朵一朵點出來、冒亮點 → 演完水滴出來；小卡全程在、演完留到點掉；老闆那一句按下去就講（不等點的泡泡），演出中沒有別的老闆話插進來；「下一位」全程點得到
 //   H（不加速；老闆提醒澆水 P6）
 //   P22 出水滴的那一位還沒送走＝不提醒；送走 1 位還沒澆 → 下一次來客畫面老闆講那一句（舞台上的泡泡）、存檔記著；泡泡不擋：「下一位」點得到、水滴照樣點得到（點了＝澆水、泡泡收掉）；
 //       之後再乾、再進來客畫面＝不再講（一輩子一次）
@@ -102,6 +102,8 @@ const saidOf = page => C(page, () => (window.__plSaid || []).slice());
 const recOn = page => C(page, () => { const st = window.__lab.stage; window.__plTaps = []; if (!st.__plOrig) st.__plOrig = st.onAction; st.onAction = (a, hot) => { window.__plTaps.push(hot ? hot.id : null); }; });
 const recOff = page => C(page, () => { const st = window.__lab.stage; if (st.__plOrig) { st.onAction = st.__plOrig; st.__plOrig = null; } });
 const recClear = page => C(page, () => { window.__plTaps = []; });
+// 玩家自己點開的那張小卡留到點掉（最久 stayMs）：等演完，直接收掉（要驗「怎麼收」的在 P5）
+const closePop = async page => { await page.waitForFunction(() => window.__lab.plant.fx() === null, null, { timeout: 6000 }).catch(() => {}); await C(page, () => { window.__lab.plant.close(); }); };
 const recGet = async page => { await sleep(80); return C(page, () => window.__plTaps.slice()); };
 // 這一場到現在你出了幾手、各出了幾次、最多的是哪一色（一樣多照經典、冷門、硬蕊取前面的）：測試自己算，不經過 plant-core
 const handsOf = page => C(page, () => { const d = window.__lab.rawDuel(), n = { c: 0, o: 0, h: 0 }; ((d && d.log) || []).forEach(l => { if (l && n[l.pAttr] != null) n[l.pAttr]++; });
@@ -144,6 +146,15 @@ function cardOk(c, k) {
   return bad.join('、');
 }
 // 回到來客畫面、下一步是開打（有攤位就照預設收攤）
+// 老闆的泡泡出來了就用手指點掉（keep＝要留著量的那一句不點）；ms 內沒出來＝這一位他沒有話要講
+async function dropOwner(page, keep, ms) {
+  const at = () => C(page, k => { const e = [...document.querySelectorAll('.ds-say.owner')].find(x => getComputedStyle(x).visibility !== 'hidden' && x.getBoundingClientRect().width > 0); if (!e) return null; if (k && e.textContent.includes(k)) return 'keep'; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, e.textContent]; }, keep);
+  const t0 = Date.now(); let b = null;
+  while (Date.now() - t0 < ms) { b = await at(); if (b) break; if (await C(page, () => !!window.__lab.plant.pop())) return null; await sleep(120); }
+  if (!b || b === 'keep') return null;
+  await sleep(700); await page.touchscreen.tap(b[0], b[1]); await sleep(150); if (Array.isArray(await at())) { await sleep(500); await page.touchscreen.tap(b[0], b[1]); }
+  return b[2];
+}
 async function nightReady(page) {
   const ok = await waitScreen(page, 'night', 30000);
   for (let g = 0; g < 3; g++) {
@@ -266,12 +277,19 @@ async function partA(browser, w, h, size, sink) {
         `字 ${c ? J(c.text) : ''}${txOk ? '' : '（要 ' + J(want) + '）'}；老闆「${U.ownerFirst}」${said} 次、記著講過 ${a2.p.said}；這一趟沒變 ${run0 === run1}`);
     } catch (e) { record('P4', size, false, 'exception ' + e.stack); }
 
-    // ---------------- P5：小卡自己收 ----------------
+    // ---------------- P5：自己點開的小卡留到點掉；點在卡上只收小卡，不會點到後面的東西 ----------------
     try {
-      let gone = 0;
-      for (let g = 0; g < 60; g++) { const s = await PL(page); if (!s.pop && !s.dom) { gone = Date.now() - tWater; break; } await sleep(100); }
+      const left = tWater + 5200 - Date.now(); if (left > 0) await sleep(left);
+      const s0 = await PL(page);                                                         // 澆完 5 秒了還在（以前 2.5 秒就自己不見）
+      const at = await C(page, () => { const e = window.__lab.plant.pop(); if (!e) return null; const b = e.getBoundingClientRect(), st = window.__lab.stage, hb = st.host.getBoundingClientRect();
+        // 挑卡上「後面有東西可以點」的一格：點在卡上不能穿過去
+        for (let y = b.bottom - 6; y > b.top + 4; y -= 6) for (let x = b.left + 6; x < b.right - 4; x += 8) { const h = st.shop.pick && st.artOf ? null : null; const e2 = document.elementFromPoint(x, y); if (e2 && st.host.contains(e2)) { return { x, y, r: [b.left, b.top, b.right, b.bottom].map(Math.round) }; } }
+        return null; });
+      const under = at && await C(page, ({ x, y }) => { const st = window.__lab.stage, hb = st.host.getBoundingClientRect(); const c0 = st.cssOf(0, 0), c1 = st.cssOf(100, 100), sx = (c1.x - c0.x) / 100, sy = (c1.y - c0.y) / 100; const p = st.shop.pick((x - hb.left - c0.x) / sx, (y - hb.top - c0.y) / sy); return p ? p.id : null; }, at);
+      if (at) await page.touchscreen.tap(at.x, at.y); await sleep(500);
+      const a = await C(page, () => ({ scr: window.__lab.screen(), pop: !!window.__lab.plant.pop(), dom: document.querySelectorAll('.pl-pop.on').length, sheet: !!document.querySelector('.ec-drawer, #panel > .lb-sheet:not(.lb-night), .lb-sheet.float') }));
       await chk('P5');
-      record('P5', size, gone >= 1800 && gone <= 4500, `澆完 ${gone} ms 後小卡收掉（設定 ${K.popMs} ms）`);
+      record('P5', size, s0.pop && !!at && !a.pop && !a.dom && a.scr === 'night', `澆完 5.2 秒小卡還在 ${s0.pop}；點卡上 ${at ? J([Math.round(at.x), Math.round(at.y)]) : '沒有卡'}（後面是 ${under || '沒有東西'}）→ 收掉 ${!a.pop}、還在來客畫面 ${a.scr}、沒開別的 ${!a.sheet}`);
     } catch (e) { record('P5', size, false, 'exception ' + e.stack); }
 
     // ---------------- P6：土濕的時候點 ----------------
@@ -286,6 +304,7 @@ async function partA(browser, w, h, size, sink) {
 
     // ---------------- P7：不搶別人的點擊 ----------------
     try {
+      await closePop(page);
       await C(page, () => { window.__lab.plant.set({ w: 0 }); });                       // 土乾：水滴浮出來（澆過了＝小的）
       await page.waitForFunction(() => window.__lab.stage.hotspots().some(x => x.id === 'plant-drop'), null, { timeout: 3000 }).catch(() => {});
       await sleep(200);
@@ -403,7 +422,9 @@ async function partB(browser, w, h, size, sink) {
         const e = L.pop(), host = window.__lab.stage.host, pr = e ? e.getBoundingClientRect() : null; let ov = 0, ws = 0;
         host.querySelectorAll('.ds-say.wait:not(.owner)').forEach(x => { const b = x.getBoundingClientRect(); if (!(b.width > 0)) return; ws++; if (pr) ov += Math.max(0, Math.min(pr.right, b.right) - Math.max(pr.left, b.left)) * Math.max(0, Math.min(pr.bottom, b.bottom) - Math.max(pr.top, b.top)); });
         window.__plW.push({ t: Date.now() - t0, fx: L.fx(), can: v ? v.can : null, bob: v ? v.bob : 0, wet: !!(v && v.wet), emote: v ? v.emote : null, pips: v ? v.pips : null, pop: !!L.pop(), w: p ? p.w : -1, wn: p ? p.wn : -1, ov: Math.round(ov), ws }); }, 30); });
-      const tp = await tapHot(page, x => x.id === 'plant-drop'); const tTap = Date.now();
+      const tp = await C(page, () => { const s = window.__lab.stage, hb = s.host.getBoundingClientRect(), p = (s.shop.hotPoints() || []).find(x => x.id === 'plant-drop'); return p ? [hb.left + p.x, hb.top + p.y] : null; });
+      await C(page, () => { const s = window.__lab.stage, e = s.host.querySelector('.ds-say.wait:not(.owner)'), t = e ? (e.querySelector('.tx') || e).textContent : '你這張是幾版？'; s.say('f', null); s.say('f', t, { ms: 1800 }); });   // 剛冒出來 0.6 秒內的點不收它：小卡跟這一句才會同時在（不靠機器快慢）
+      if (tp) await page.touchscreen.tap(tp[0], tp[1]); const tTap = Date.now();
       await sleep(450); await shot(page, 'B-watering', size); await chk('P10 watering');
       await sleep(1100); await shot(page, 'B-pips', size); const c = await cardInfo(page); await chk('P10 pips');
       await sleep(2900);
@@ -413,7 +434,7 @@ async function partB(browser, w, h, size, sink) {
       const can = rec.filter(s => s.fx === 'water' && typeof s.can === 'number' && s.can >= 0), bob = rec.filter(s => s.bob === 1), dryW = rec.filter(s => s.fx === 'water' && s.can != null && !s.wet), wetW = rec.filter(s => s.wet);
       const pips = rec.filter(s => s.emote === 'pips'), popOn = rec.filter(s => s.pop), last = rec[rec.length - 1] || {};
       const seq = can.length > 3 && bob.length > 0 && dryW.length > 0 && wetW.length > 0 && T(wetW[0]) >= 600 && T(wetW[0]) <= 1400 && pips.length > 5 && pips.every(s => s.pips === K.water) && T(pips[0]) >= 900 && T(pips[0]) <= 1800 &&
-        rec.every(s => s.w === K.water && s.emote !== 'drop') && popOn.length > 0 && T(popOn[0]) <= 200 && T(popOn[popOn.length - 1]) >= 2800 && !last.pop && last.emote === null && last.fx === null;
+        rec.every(s => s.w === K.water && s.emote !== 'drop') && popOn.length > 0 && T(popOn[0]) <= 200 && T(popOn[popOn.length - 1]) >= 2800 && last.pop && last.emote === null && last.fx === null;   // 自己澆的＝小卡留到點掉（P5），錄到最後都還在
       // 老闆那一句：舞台上的泡泡、不等點（沒有 .wait）；沒人動也自己收（約 5 秒）
       const gone = await page.waitForFunction(t => ![...document.querySelectorAll('.ds-say.owner')].some(x => x.textContent.includes(t)), U.ownerFirst, { timeout: 8000 }).then(() => Date.now(), () => 0);
       const life = said.length && gone ? gone - said[0].at : -1;
@@ -451,10 +472,11 @@ async function partB(browser, w, h, size, sink) {
         let flash = false; const cv = e && e.querySelector('.pl-cv');
         if (cv) { const g = cv.getContext('2d'), a = g.getImageData(1, 1, 1, 1).data, b = g.getImageData(1, cv.height - 2, 1, 1).data; flash = a[0] > 240 && a[1] > 240 && a[2] > 240 && a[3] > 180 && b[0] > 240 && b[1] > 240 && b[2] > 240 && b[3] > 180; }
         let ovl = false, ovlAny = false; const pr = e ? e.getBoundingClientRect() : null, live = [...document.querySelectorAll('.lb-toast:not(.out)')];
-        if (pr) live.forEach(x => { const b2 = x.getBoundingClientRect(); if (!(b2.left < pr.right && b2.right > pr.left && b2.top < pr.bottom && b2.bottom > pr.top)) return; ovlAny = true; if (PT.some(q => x.textContent.includes(q))) ovl = true; });
+        if (pr) live.forEach(x => { if (+getComputedStyle(x).opacity < .05) return; const b2 = x.getBoundingClientRect(); if (!(b2.left < pr.right && b2.right > pr.left && b2.top < pr.bottom && b2.bottom > pr.top)) return; ovlAny = true; if (PT.some(q => x.textContent.includes(q))) ovl = true; });
         window.__plR.push({ t: Date.now() - t0, pend: !!(p && p.pend), st: v ? v.st : -1, pop: !!e, fx: L.plant.fx(), spark: !!(v && v.spark), flash, ovl, ovlAny, tn: live.length, tx: e ? (e.querySelector('.pl-t') || {}).textContent || '' : '',
-          go: !!go, goOk: !!go && !go.disabled && !!top && (top === go || go.contains(top)), toast: [...document.querySelectorAll('.lb-toast')].map(x => x.textContent).join('|') }); }, 30); }, [GO, Object.keys(U.toast).map(k => U.toast[k])]);
+          go: !!go, goOk: !!go && !go.disabled && !!top && (top === go || go.contains(top)), own: !!document.querySelector('.ds-say.owner'), toast: [...document.querySelectorAll('.lb-toast')].map(x => x.textContent).join('|') }); }, 30); }, [GO, Object.keys(U.toast).map(k => U.toast[k])]);
       await passLoot(page); await nightReady(page);
+      await dropOwner(page, null, 9000);                                               // v143 S-11 一次一件：老闆這一位有一句要講＝小卡等他講完；真人點掉
       if (SHOTS) { await page.waitForFunction(() => !!window.__lab.plant.pop(), null, { timeout: 9000 }).catch(() => {}); await shot(page, 'B-grow-old', size);
         await page.waitForFunction(() => { const p = window.__lab.plant.save(); return !!p && !p.pend; }, null, { timeout: 4000 }).catch(() => {}); await sleep(250); await shot(page, 'B-grow-new', size); }
       // 演完（換了樣子、小卡收了）再多看一下；打完那幾顆吐司收了才開演，所以等的時間跟吐司有幾顆有關（最多 0.6 + 6 秒才開演）
@@ -468,11 +490,13 @@ async function partB(browser, w, h, size, sink) {
       const spark = rec.some(s => !s.pend && s.spark), ovl = rec.filter(s => s.ovl).length;
       // 打完那幾顆吐司（入帳、品味 +1…）收了才開演：特寫跳出來那一格畫面上沒有吐司；小卡開著的每一格都沒有任何吐司蓋在上面
       const before = rec.slice(0, Math.max(0, iPop)).filter(s => s.tn > 0).length, tnPop = iPop >= 0 ? rec[iPop].tn : -1, ovlAny = rec.filter(s => s.pop && s.ovlAny).length;
+      // v143 S-11：小卡跟老闆的泡泡不同時在；老闆那句收掉（沒有老闆那句＝從進來算）到換樣子還是照舊的上限
+      const both = rec.filter(s => s.pop && s.own).length, lastOwn = rec.slice(0, Math.max(0, iPop)).filter(s => s.own).pop(), wait0 = sw.t - (lastOwn ? lastOwn.t : first.t);
       const ok = rw && nr.now.st === old && nr.p.st === neu && !!nr.p.pend && tr === 0 && rec.length > 50 && first.pend === true && first.st === old && !first.pop && iPop > 0 && iSwap > iPop && oldCard && newCard && flashOk && spark &&
-        iToast >= iSwap && !ovl && !ovlAny && before > 0 && tnPop === 0 && iClose > 0 && rec[iClose].t - sw.t >= 1800 && rec[iClose].t - sw.t <= 4200 && sw.t - first.t >= 400 && sw.t - first.t <= 8000 && goOk && last.st === neu && !last.pop && !last.pend && e.fx === null;
+        iToast >= iSwap && !ovl && !ovlAny && before > 0 && tnPop === 0 && iClose > 0 && rec[iClose].t - sw.t >= 1800 && rec[iClose].t - sw.t <= 4200 && sw.t - first.t >= 400 && wait0 <= (lastOwn ? 2000 : 8000) && both === 0 && goOk && last.st === neu && !last.pop && !last.pend && e.fx === null;
       record('P12', size, ok, `領獎：畫的階段 ${nr.now.st}（存檔 ${nr.p.st}、還沒演 ${J(nr.p.pend)}）、吐司 ${tr}；來客 ${rec.length} 格：一開始 ${J({ pend: first.pend, st: first.st, pop: first.pop })}、` +
         `特寫 +${iPop >= 0 ? rec[iPop].t - first.t : '沒'} ms（舊樣子 ${oldCard}）、換樣子 +${iSwap >= 0 ? sw.t - first.t : '沒'} ms（新樣子 ${newCard}、白閃 ${fl.length} 格 ${flashOk}、亮點 ${spark}）、` +
-        `開演前有吐司 ${before} 格、開演那一格吐司 ${tnPop} 顆、小卡開著時被任何吐司蓋到 ${ovlAny} 格；長大的吐司 ${iToast >= 0 ? '+' + (rec[iToast].t - first.t) : '沒'} ms（蓋到小卡 ${ovl} 格）、小卡換完 ${iClose > 0 ? rec[iClose].t - sw.t : '沒收'} ms 後收；「下一位」點得到 ${gos.filter(s => s.goOk).length}/${gos.length}；收尾 ${J({ st: last.st, pop: last.pop, pend: last.pend })}`);
+        `開演前有吐司 ${before} 格、開演那一格吐司 ${tnPop} 顆、小卡開著時被任何吐司蓋到 ${ovlAny} 格；老闆那句${lastOwn ? '收掉之後 ' + wait0 + ' ms 換樣子' : '這次沒有'}、跟小卡同時在 ${both} 格；長大的吐司 ${iToast >= 0 ? '+' + (rec[iToast].t - first.t) : '沒'} ms（蓋到小卡 ${ovl} 格）、小卡換完 ${iClose > 0 ? rec[iClose].t - sw.t : '沒收'} ms 後收；「下一位」點得到 ${gos.filter(s => s.goOk).length}/${gos.length}；收尾 ${J({ st: last.st, pop: last.pop, pend: last.pend })}`);
     } catch (e) { record('P12', size, false, 'exception ' + e.stack); }
     // ---------------- P12b（修正 6）：排好要演、還沒演就按「下一位」＝留到下一次回來客畫面、一進來就演；連著第二次沒演到才直接換成新樣子 ----------------
     try {
@@ -486,14 +510,17 @@ async function partB(browser, w, h, size, sink) {
       const keepOk = b0.p.w > 0 && !!m.p.pend && m.now.st === b0.now.st && m.now.g === b0.now.g && went && dr && J(a.p.pend) === J(m.p.pend) && a.now.st === b0.now.st && a.now.g === b0.now.g && a.fx === null && !a.pop && !t1.length;
       // 下一次回來客畫面：一進來就演（不等站穩 0.6 秒、不等打完那幾顆吐司）：特寫（舊樣子）→ 新樣子
       await C(page, () => { window.__plQ = []; const t0 = Date.now(); window.__plQi = setInterval(() => { const L = window.__lab; if (L.screen() !== 'night') return; const p = L.plant.save(), v = L.plant.now(), e = L.plant.pop();
-        window.__plQ.push({ t: Date.now() - t0, pend: !!(p && p.pend), st: v ? v.st : -1, g: v ? v.g : -1, pop: !!e, fx: L.plant.fx(), tx: e ? ((e.querySelector('.pl-t') || {}).textContent || '') : '' }); }, 30); });
+        window.__plQ.push({ t: Date.now() - t0, pend: !!(p && p.pend), st: v ? v.st : -1, g: v ? v.g : -1, pop: !!e, fx: L.plant.fx(), tx: e ? ((e.querySelector('.pl-t') || {}).textContent || '') : '',
+          tn: document.querySelectorAll('.lb-toast:not(.out)').length, say: document.querySelectorAll('.ds-say').length }); }, 30); });
       await C(page, () => window.__lab.forceWin()); await waitScreen(page, 'reward', 20000); await sleep(400);
       const r1 = await PL(page);
       await passLoot(page); await nightReady(page);
       await page.waitForFunction(() => { const L = window.__lab.plant, p = L.save(); return !!p && !p.pend && L.fx() === null; }, null, { timeout: 8000 }).catch(() => {});
       const q = await C(page, () => { clearInterval(window.__plQi); return window.__plQ; }), e = await PL(page), t2 = await ptx();
       const q0 = q[0] || {}, iPop = q.findIndex(x => x.pop), iSwap = q.findIndex(x => !x.pend);
-      const lateOk = J(r1.p.pend) === J(m.p.pend) && r1.now.st === b0.now.st && q.length > 10 && q0.pend === true && iPop >= 0 && iSwap > iPop && q[iSwap].t - q0.t <= 1500 &&
+      // v143 S-11 一次一件：打完那幾顆吐司收了才演（那一格起 1.5 秒內換樣子）；排在客人、老闆那兩句前面（小卡出來以前沒有人講話）
+      const qc = q.find(x => x.tn === 0) || q0, early = q.slice(0, Math.max(0, iPop)).filter(x => x.say > 0).length, swapIn = iSwap >= 0 ? q[iSwap].t - qc.t : -1;
+      const lateOk = J(r1.p.pend) === J(m.p.pend) && r1.now.st === b0.now.st && q.length > 10 && q0.pend === true && iPop >= 0 && iSwap > iPop && swapIn <= 1500 && q[iPop].tn === 0 && !early &&
         q.some(x => x.pop && x.pend && x.tx.includes(U.stages[b0.now.st])) && !e.p.pend && e.now.st === e.p.st && e.now.g === e.p.g && (e.p.st > b0.p.st || e.p.g > b0.p.g);
       // 連著第二次沒演到（排好了、一進來就要演的那一下就離開）：直接換成新樣子、不出聲、不出吐司；之後回來沒有東西要演
       const t3 = (await ptx()).length;
@@ -508,7 +535,7 @@ async function partB(browser, w, h, size, sink) {
       const g = await PL(page), t4 = (await ptx()).slice(t3); await chk('P12b');
       const fallOk = !!f.p0.pend && J(f.p1.pend) === J(f.p0.pend) && f.p2.pend === null && f.ls === null && f.fx === null && !f.pop && !g.p.pend && g.fx === null && !t4.length && g.now.st === g.p.st && g.now.g === g.p.g;
       record('P12b', size, keepOk && lateOk && fallOk, `記一位之後還沒演 ${J(m.p.pend)}；馬上按「下一位」${went} → 對決 ${dr}：還沒演的留著 ${J(a.p.pend)}、畫的 ${a.now.st}／${a.now.g}（存檔 ${a.p.st}／${a.p.g}）、吐司 ${t1.length}、在演 ${a.fx}；` +
-        `領獎畫的 ${r1.now.st}／${r1.now.g}；再回來客畫面：特寫 +${iPop >= 0 ? q[iPop].t - q0.t : '沒'} ms、換樣子 +${iSwap >= 0 ? q[iSwap].t - q0.t : '沒'} ms（要 ≤1500）、現在 ${e.p.st}／${e.p.g}、吐司 ${J(t2)}；` +
+        `領獎畫的 ${r1.now.st}／${r1.now.g}；再回來客畫面：特寫 +${iPop >= 0 ? q[iPop].t - q0.t : '沒'} ms、換樣子 +${iSwap >= 0 ? q[iSwap].t - q0.t : '沒'} ms（吐司收掉之後 ${swapIn} ms，要 ≤1500；小卡之前有人講話 ${early} 格）、現在 ${e.p.st}／${e.p.g}、吐司 ${J(t2)}；` +
         `連著第二次沒演到：第一次留著 ${J(f.p1.pend)}、第二次直接換 ${J(f.p2.pend)}（存檔 ${J(f.ls)}）、在演 ${f.fx}、小卡 ${f.pop}；再進來：還沒演 ${J(g.p.pend)}、吐司 ${t4.length}`);
     } catch (e) { record('P12b', size, false, 'exception ' + e.stack); }
     // ---------------- P30（修正 M1）：澆水、長大演到一半再點一下＝演出照演完（不換成「抖一下」）、小卡還開著 ----------------
@@ -530,7 +557,7 @@ async function partB(browser, w, h, size, sink) {
       const waterOk = !!tp && !!tp2 && d2 < 1000 && w1 >= 0 && !rw.some(x => x.fx === 'shake') && pips.length > 5 && pips.every(x => x.pips === K.water) &&
         wr.filter(x => x.t - wr[0].t <= 2800).every(x => x.pop) && aw.p.w === K.water && aw.p.wn === wn0 + 1;
       // 長大：換了樣子、冒亮點的那 0.7 秒裡點一下＝亮點照冒、不換成抖
-      await page.waitForFunction(() => !window.__lab.plant.pop() && window.__lab.plant.fx() === null, null, { timeout: 6000 }).catch(() => {});
+      await closePop(page);
       await rec();
       await C(page, () => { const L = window.__lab.plant; L.tick(['o', 'o', 'c'], 'm1#g'); L.grow(); }); const tG = Date.now();
       await sleep(560);
@@ -597,10 +624,12 @@ async function headBase() {
 const RNG = () => { let a = 20261213; Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 // 來客畫面（第 2 位）的畫布拍四格：店裡的人、路人先收掉（眨眼、呼吸照真時間走，兩頁對不齊）、動畫時間定在同一格；遠端的圖一律擋掉（兩邊都畫色塊，畫布才讀得出來）
 //   回 { frames:[base64 PNG]、via:'canvas'|'shot'、hots（不跟著人走的熱點清單）、pot（盆栽那一塊在畫布上的框；改版前那一頁沒有 cssOf 就 null）、dom }
-async function stills(browser, w, h, base, q) {
+async function stills(browser, w, h, base, q, noPlant) {
   const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
   try {
     await ctx.route(/^https?:\/\/(?!localhost[:/]|127\.0\.0\.1[:/])/, r => r.abort());
+    // noPlant＝同一版、只把盆栽關掉（content.js 讀完就把 C.v9.plant.on 關掉）：對照組用
+    if (noPlant) await ctx.route(/\/content\.js/, async r => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()) + '\n;(function () { var C = window.DipLabContent; if (C && C.v9 && C.v9.plant) C.v9.plant.on = false; })();' }); });
     await page.addInitScript(RNG);
     const url = `${base}/game-lab/index.html?debug=1&seed=${SEED}&fast=1${q || ''}`;
     await openTitle(page, url); await seedRun(page, { idx: 1, money: 600 }); await openTitle(page, url);
@@ -657,11 +686,11 @@ async function partX(browser, w, h, size, sink) {
       miss.push(`${d.n}${d.bb ? J(d.bb) : ''}`);
       if (SHOTS) { fs.writeFileSync(path.join(SHOTS, `plant-X-head-${size}-${att}.png`), Buffer.from(H1.frames[0], 'base64')); fs.writeFileSync(path.join(SHOTS, `plant-X-off-${size}-${att}.png`), Buffer.from(W1.frames[0], 'base64')); }
     }
-    // 對照組：開著（沒帶 ?v9=0）＝有差、只差在盆栽那一塊
-    const V = await stills(browser, w, h, cur, ''), dc = await best(H1.frames, V.frames);
+    // 對照組：開著（沒帶 ?v9=0）＝有差、只差在盆栽那一塊。v143 起跟「同一版、只把盆栽關掉」比：新牌桌的來客那塊高一行，舞台比改版前矮，跟改版前那張尺寸不同
+    const V = await stills(browser, w, h, cur, ''), V0 = await stills(browser, w, h, cur, '', true), dc = await best(V0.frames, V.frames);
     if (SHOTS) fs.writeFileSync(path.join(SHOTS, `plant-X-on-${size}.png`), Buffer.from(V.frames[0], 'base64'));
     const inPot = !!dc.bb && !!V.pot && dc.bb[0] >= V.pot[0] && dc.bb[1] >= V.pot[1] && dc.bb[2] <= V.pot[2] && dc.bb[3] <= V.pot[3];
-    const ok = d.n === 0 && H1.hots === W1.hots && W1.dom.pop === 0 && W1.dom.on === false && W1.dom.now === null && dc.n > 0 && inPot && V.dom.on === true && !!V.dom.now && H1.via === W1.via && !H1.errs.length && !W1.errs.length && !V.errs.length;
+    const ok = d.n === 0 && H1.hots === W1.hots && W1.dom.pop === 0 && W1.dom.on === false && W1.dom.now === null && dc.n > 0 && inPot && V.dom.on === true && !!V.dom.now && V0.dom.on === false && V0.dom.now === null && H1.via === W1.via && !H1.errs.length && !W1.errs.length && !V.errs.length;
     record('P14', size, ok, `改版前 ${HEAD_SRV ? HEAD_SRV.sha : 'PLANT_HEAD'} vs 現在 ?v9=0：畫布 ${J(d.size)}（${W1.via}）差 ${d.n} 個像素${d.bb ? ' ' + J(d.bb) : ''}（第 ${Math.min(att, 3)} 次${miss.length ? '；沒對上：' + miss.join('、') : ''}）；` +
       `熱點清單相同 ${H1.hots === W1.hots}（${JSON.parse(W1.hots).length} 個）；關著：開關 ${W1.dom.on}、畫法 ${W1.dom.now === null ? '原本的' : '新的'}；` +
       `對照組（開著）：差 ${dc.n} 個像素 ${J(dc.bb)}、盆栽那一塊 ${J(V.pot)}、只差在那一塊 ${inPot}` + ([H1, W1, V].some(x => x.errs.length) ? '；主控台錯誤：' + [H1, W1, V].map(x => x.errs.slice(0, 2).join(' | ')).join(' ／ ') : ''));
@@ -716,7 +745,7 @@ async function partR(browser, w, h, size, sink) {
     await sampler(); await C(page, () => { window.__lab.plant.grow(); }); await sleep(1200);
     const gr = await C(page, () => { clearInterval(window.__plWi); return window.__plW; }), e = await PL(page);
     // 分株（減少動態）：確定的那一下直接換成小芽、窗邊五朵一次到位（不一朵一朵點、不閃、不冒亮點）
-    await page.waitForFunction(() => !window.__lab.plant.pop(), null, { timeout: 6000 }).catch(() => {});
+    await closePop(page);
     await C(page, o => { window.__lab.plant.set(o); }, BLOOM); await sleep(400);
     const tpS = await tapHot(page, x => x.id === 'plant'); const opS = await page.waitForSelector(ASK, { timeout: 3000 }).then(() => true, () => false); await sleep(700);
     await C(page, () => { window.__plS = []; const t0 = Date.now(); clearInterval(window.__plWi); window.__plWi = setInterval(() => { const L = window.__lab.plant, v = L.now(), p = L.save(), e = L.pop(), cv = e && e.querySelector('.pl-cv');
@@ -744,7 +773,7 @@ async function partS(browser, w, h, size, sink) {
   const chk = async tag => { const s = await noScroll(page); if (!scrollOk(s)) sink.scroll.push(`${tag} ${J(s)}`); };
   const wantK = { '390x664': 4, '375x548': 3, '430x932': 4, '360x640': 4 }[size] || null;
   const openAsk = async () => { const tp = await tapHot(page, x => x.id === 'plant'); const ok = await page.waitForSelector(ASK, { timeout: 3000 }).then(() => true, () => false); await sleep(450); return !!tp && ok; };
-  const popGone = () => page.waitForFunction(() => !window.__lab.plant.pop(), null, { timeout: 6000 }).catch(() => {});
+  const popGone = () => closePop(page);
   try {
     await ctx.route(REMOTE, r => r.abort());
     await openTitle(page, Q()); await seedRun(page, { idx: 1, money: 600 }); await openTitle(page, Q());
@@ -852,11 +881,11 @@ async function partT(browser, w, h, size, sink) {
     const ns = neu.filter(x => x.winN != null).map(x => x.winN), mono = ns.every((v, i) => i === 0 || v >= ns[i - 1]);
     const growOk = neu.length > 20 && neu.every(x => x.win === cols) && ns.length > 5 && ns[0] <= 2 && mono && new Set(ns).size >= 4 && Math.max.apply(null, ns) === 5 && neu.some(x => x.spark) && neu.some(x => x.tx.includes(U.stages[0]));
     const fl = rec.filter(x => x.flash), flashOk = fl.length > 0 && fl.every(x => x.st === 0 && x.t - sw.t <= 500);
-    const last = rec[rec.length - 1] || {}, pops = rec.filter(x => x.pop), endOk = last.fx === null && last.winN == null && last.emote === 'drop' && !last.pop && last.win === cols && pops.length > 0 && T(pops[pops.length - 1]) >= 2600 && T(pops[pops.length - 1]) <= 5000;
+    const last = rec[rec.length - 1] || {}, pops = rec.filter(x => x.pop), endOk = last.fx === null && last.winN == null && last.emote === 'drop' && last.pop && last.win === cols && pops.length > 0 && T(pops[pops.length - 1]) >= 2600;   // 自己分的＝小卡留到點掉（P5）
     const swT = iSw >= 0 ? T(sw) : -1, saidOk = said.length === 1 && Math.abs(said[0].at - tY) <= 600 && !/\bwait\b/.test(said[0].cls) && /\bowner\b/.test(said[0].cls) && other.length === 0;
     record('P21', size, !!tp && op && yes && goMid && oldOk && swT >= 350 && swT <= 900 && growOk && flashOk && endOk && saidOk && e.p.n === 1 && e.p.st === 0,
       `確定分株之後 ${rec.length} 格：還是開花的那一盆 ${old.length} 格（特寫也是舊的 ${old.some(x => x.tx.includes(U.stages[5]))}）→ +${swT} ms 換成小芽（特寫白閃 ${fl.length} 格 ${flashOk}）、窗邊一朵一朵點 ${J([...new Set(ns)])}、亮點 ${neu.filter(x => x.spark).length} 格；` +
-      `小卡到 +${pops.length ? T(pops[pops.length - 1]) : '沒'} ms 自己收；收尾 ${J({ fx: last.fx, winN: last.winN, emote: last.emote, pop: last.pop })}；演出中「下一位」點得到 ${goMid}；老闆那一句 ${said.length} 次（按下去之後 ${said.length ? said[0].at - tY : '-'} ms、${said.length ? said[0].cls : '-'}）、演出中老闆別的話 ${J(other.map(x => x.t))}`);
+      `小卡到 +${pops.length ? T(pops[pops.length - 1]) : '沒'} ms 還在（留到點掉）；收尾 ${J({ fx: last.fx, winN: last.winN, emote: last.emote, pop: last.pop })}；演出中「下一位」點得到 ${goMid}；老闆那一句 ${said.length} 次（按下去之後 ${said.length ? said[0].at - tY : '-'} ms、${said.length ? said[0].cls : '-'}）、演出中老闆別的話 ${J(other.map(x => x.t))}`);
     sink.errs.push(...errsOf(page).map(x => 'T: ' + x));
   } catch (e) { record('P21', size, false, 'exception ' + e.stack); }
   finally { await ctx.close(); }
@@ -876,6 +905,7 @@ async function partH(browser, w, h, size, sink) {
     // 送走這一位（沒澆）
     const G = await playGuest(page, 2), tN = Date.now(); await watch(page);
     const p1 = await PL(page);
+    await dropOwner(page, U.ownerHint, 9000);                                            // v143 S-11 一次一件：老闆這一位先講的那句（盲選、委託…）等點；真人點掉，提醒澆水才輪得到
     const got = await page.waitForFunction(t => (window.__plSaid || []).some(x => x.id === 'o' && x.t === t), U.ownerHint, { timeout: 22000 }).then(() => true, () => false);
     const dt = Date.now() - tN + 900; await sleep(800);
     const b = await C(page, ([t, s]) => { const e = [...document.querySelectorAll('.ds-say.owner')].find(x => x.textContent.includes(t)), go = document.querySelector(s), r = go && go.getBoundingClientRect(), top = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
@@ -885,7 +915,7 @@ async function partH(browser, w, h, size, sink) {
     // 泡泡在的時候點水滴：照樣澆、泡泡收掉
     const tp = await tapHot(page, x => x.id === 'plant-drop'); await sleep(600);
     const p3 = await PL(page), bub = await C(page, t => [...document.querySelectorAll('.ds-say.owner')].some(x => x.textContent.includes(t)), U.ownerHint);
-    await page.waitForFunction(() => { const L = window.__lab.plant; return !L.pop() && L.fx() === null; }, null, { timeout: 8000 }).catch(() => {});
+    await closePop(page);
     await tapSay(page, '.ds-say.wait', 400).catch(() => {});
     // 一輩子一次：再乾、白送走過好幾位，重進來客畫面也不再講
     await C(page, () => { window.__lab.plant.set({ w: 0, seen: 4 }); window.__lab.go('night'); }); await nightReady(page); await watch(page); await sleep(7000);
@@ -999,6 +1029,8 @@ async function partW(browser, w, h, size, sink) {
     await jsClick(page, '[data-a=cont]'); await nightReady(page); await sleep(800);
     const tp = await tapHot(page, x => x.id === 'plant-drop'); await sleep(400);              // 土濕：真的算的話會長一格、耗一格水
     const b = await snap(), pos0 = await C(page, () => window.__lab.run.pos);
+    // 小卡停到點掉才收（v143），蓋著半個舞台：先點小卡收掉它（倒水那 1.2 秒點了不算），熟客才看得到、點得到
+    for (let k = 0; k < 12 && await page.$('.pl-pop.on'); k++) { await tapAt(page, '.pl-pop'); await sleep(350); }
     // 等他在店裡逛、站好，真點他 → 邀請面板 → 來一盤（每一手都照「他贏」：打輸了直接回來客畫面）
     let roam = null; const t0 = Date.now();
     while (!roam && Date.now() - t0 < 25000) {
@@ -1033,7 +1065,7 @@ async function partE(browser, w, h, size, sink) {
     await openTitle(page, Q()); await seedRun(page, { idx: 0, money: 600 }); await openTitle(page, Q());
     const K = await C(page, () => JSON.parse(JSON.stringify(window.DipLabContent.v9.plant))), U = K.ui, PT = Object.keys(U.toast).map(k => U.toast[k]);
     const plantToasts = async () => (await toastsOf(page)).filter(t => PT.some(x => t.includes(x)));
-    const water = async () => { const tp = await tapHot(page, x => x.id === 'plant-drop'); await sleep(400); await page.waitForFunction(() => !window.__lab.plant.pop(), null, { timeout: 6000 }).catch(() => {}); return !!tp; };
+    const water = async () => { const tp = await tapHot(page, x => x.id === 'plant-drop'); await sleep(400); await closePop(page); return !!tp; };
     const steps = []; let ok = true; const want = (name, cond, tx) => { steps.push(`${name} ${cond ? '✓' : '✗'}${tx ? '（' + tx + '）' : ''}`); if (!cond) ok = false; };
     try {
       await jsClick(page, '[data-a=cont]'); await nightReady(page); await sleep(1000); await watch(page);
@@ -1063,7 +1095,7 @@ async function partE(browser, w, h, size, sink) {
       const n7 = await PL(page), w7 = await winPix(page), c7 = await cardInfo(page); await chk('E split'); await shot(page, 'E-split', size);
       want('點它、分株：小芽、窗邊開花', !!tp && op && yes && n7.p.st === 0 && n7.p.n === 1 && J(n7.p.got) === J({ c: 0, o: 0, h: 1 }) && J(n7.p.win) === J(buds) && n7.now.win === buds.join('') && n7.now.emote === 'drop' &&
         w0.cores.every(x => !isCore(x.c)) && w7.cores.every(x => isCore(x.c)) && w7.petals.every((x, i) => isPetal(x.c, buds[i])) && !!c7 && J(c7.got) === J(['no', 'no', 'h open']) && J(c7.gotSr) === J([ZH.h]), `分過 ${n7.p.n} 次、開過的花 ${J(n7.p.got)}、窗邊 ${n7.now.win}、花心 ${w7.cores.filter(x => isCore(x.c)).length}/5 ${J(w7.cores.map(x => x.c && x.c.join(',')))}、花瓣照顏色 ${J(w7.petals.map((x, i) => buds[i] + ':' + isPetal(x.c, buds[i])))}、分之前沒有花心 ${w0.cores.every(x => !isCore(x.c))}、小卡 ${c7 ? J(c7.got) : '沒有'}`);
-      await page.waitForFunction(() => !window.__lab.plant.pop(), null, { timeout: 6000 }).catch(() => {});
+      await closePop(page);
       want('新的一盆：澆水（還是夠 3 位）', (await water()) && (await PL(page)).p.w === K.water);
       await C(page, () => { const L = window.__lab; L.plant.tick(['c', 'c', 'o'], 'e2e#next'); L.go('night'); }); await nightReady(page); await sleep(1100);
       const n8 = await PL(page); await chk('E next');

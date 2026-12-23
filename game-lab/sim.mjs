@@ -581,6 +581,9 @@ const V9P = (() => {
   function prmOf(st, v) { const h = v.honesty || {}; return { q: h.qNow != null ? h.qNow : h.q, rho: h.rhoNow || 0, beta: h.beta != null ? h.beta : 1, wMain: st.e && st.e.mainBias ? 0.8 : 0.5 }; }
   const aceSide = a => ({ attr: a, star: CFG.aceStar, ace: true });
   const starSides = (SD, a, as, p) => (SD[a] || []).map(([s, ps]) => ({ p: p * ps, side: { attr: as || a, star: s, ace: false } }));
+  // v9tell（量 duel.tell 值多少；不在預設清單）：跟 v9reader 同一支，多讀一件事——提示句是「他做了什麼」＝這一手一定照實；是他開口說的＝照實的機會小一點（照實的有 tell.p 用了動作句）
+  let TELL = false;
+  function tellForm(st) { const T = st.hintTable, h = st.plan && st.plan.hint; return TELL && T && Array.isArray(T.act) && h && h.kind === 'one' ? (T.act.includes(h.line) ? 'act' : 'say') : null; }
   function decoyOf(st) { return EN.v9On(st, 'duel.may') ? EN.v9StepAt(EN.v9Get(st, 'duel.may.decoy'), (st.e && st.e.pos) | 0) : 0; }
   // 回 { sides:[{p, side}], dh（照實那一邊）, db（偷換那一邊）, pB（也可能是真的機會） }
   function dist(st, v, K) {
@@ -593,7 +596,8 @@ const V9P = (() => {
     }
     const X = v.hint.attr, rb = v.eBacks[v.raise], SD = EN.v7StarDist(v, K);
     const dh = rb && rb.ace ? [{ p: 1, side: aceSide(X) }] : starSides(SD, rb && AT.includes(rb.a) ? rb.a : X, X, 1);
-    if (v.may == null || !st.v7) return { sides: dh, dh, db: null, pB: 0 };   // 沒掛也可能＝他一定出舉的那張（序章那一場沒有 v7 快照，也一定照實）
+    const tf = tellForm(st), HK = tf === 'say' ? 1 - EN.v9Num(st, 'duel.tell.p', 0) : 1;
+    if (v.may == null || !st.v7 || tf === 'act') return { sides: dh, dh, db: null, pB: 0 };   // 沒掛也可能＝他一定出舉的那張（序章那一場沒有 v7 快照，也一定照實）
     const mb = v.eBacks[v.may], d = decoyOf(st);
     let pB = 0, db = [];
     if (st.mix) {                                                       // 換花樣（EN.mixPub）：每一種假設（蓋著那張是哪一色）各算「說 X 而換到 Y」與「照說的出、假的掛在 Y」
@@ -601,7 +605,7 @@ const V9P = (() => {
       let R = 0, F = 0; const acc = new Map();
       for (const h of H || [{ p: 1 }]) {
         const bk = H ? open.concat([{ a: h.a, ace: !!h.ace }]) : open, y = mb && !mb.hid ? mb.a : h.a; if (mb && mb.hid && (h.ace || h.a === X)) continue;
-        const G = EN.mixPub(st, v, prm, bk, X), r = h.p * G.lie[y], f = h.p * G.dec[y] * d; R += r; F += f;
+        const G = EN.mixPub(st, v, prm, bk, X), r = h.p * G.lie[y], f = h.p * G.dec[y] * d * HK; R += r; F += f;
         if (r + f > 0) for (const s of starSides(EN.v7StarDist(v, K, bk), y, y, r + f)) { const key = s.side.attr + s.side.star, m = acc.get(key); if (m) m.p += s.p; else acc.set(key, s); }
       }
       const T = R + F; pB = T > 0 ? R / T : 0;
@@ -727,6 +731,9 @@ const V9P = (() => {
   const FB = { v9label: 'novice', v9safe: 'novice', v9stake: 'novice', v9reader: 'thoughtful' };
   const pol = name => (st, R, mem, K) => (EN.v9Raise(st) ? fns[name](st, R, mem, K || C) : EN.policies[FB[name]](st, R, mem, K || C));
   for (const k of V9_POLS) EN.policies[k] = pol(k);
+  EN.policies.v9tell = (st, R, mem, K) => { TELL = true; try { return EN.policies.v9reader(st, R, mem, K); } finally { TELL = false; } };
+  // v9mind（只量，不在預設清單）：一般人聽進老闆那句「嘴巴講的可能唬你，手上做的騙不了人」——提示是「他做了什麼」＝信他（v9label），其他＝防他（v9safe）
+  EN.policies.v9mind = (st, R, mem, K) => { TELL = true; let sure = false; try { sure = tellForm(st) === 'act'; } finally { TELL = false; } return EN.policies[sure ? 'v9label' : 'v9safe'](st, R, mem, K); };
   // 只量不開的實驗（--v9cond）那一支：知道「他聲望比你少＝比較常偷換」——他少＝v9safe、其他＝v9label
   EN.policies.v9cond = (st, R, mem, K) => {
     if (!EN.v9Raise(st)) return EN.policies.novice(st, R, mem, K || C);
@@ -745,7 +752,7 @@ const CORE = ['thoughtful', 'novice', 'random'];                 // 每個流程
 const LABEL = { thoughtful: '會讀的', novice: '新手（剋提示）', random: '亂出', high: '只出最大星', counterHint: '永遠剋提示', formula: '兩步公式（舊版懂反讀）',
   mirrorHint: '跟提示同色（對照）', oracle: '先知', humanRead: '一般玩家', oldReader: '舊腦袋（不知道會被讀）',
   v7readerH: 'v7 看色背的（人做得到）', v7reader: 'v7 看色背的（讀真值）', v7safe: 'v7 只出不會被剋的', v7back: 'v7 新口訣',
-  v9label: 'v9 信他', v9safe: 'v9 防他', v9reader: 'v9 算期望值（上限）', v9stake: 'v9 看預告', v9cond: 'v9 看聲望（實驗）' };
+  v9label: 'v9 信他', v9safe: 'v9 防他', v9reader: 'v9 算期望值（上限）', v9stake: 'v9 看預告', v9cond: 'v9 看聲望（實驗）', v9tell: 'v9 會讀提示句（上限）', v9mind: 'v9 一般人會讀提示句' };
 const FLOW_ZH = { smart: 'smart（獎勵＋買）', none: 'none（獎勵、不買）', bare: 'bare（＝V3）', cards: 'cards（只拿唱片）', relics: 'relics（只拿配件）' };
 const MAN = C.prologueEnemy;
 const pct = x => x == null ? '—' : (100 * x).toFixed(1) + '%';

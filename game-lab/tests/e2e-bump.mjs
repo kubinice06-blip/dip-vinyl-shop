@@ -15,6 +15,7 @@
 //     BU5 教學六手結算時講的那幾步：k3／c3／h3（你那張撞他那張）、b3（撞上去彈回來、他那張一動也不動）；同一套量法（位置用「封面相對自己那一格」，盤面自己的晃動不算）；
 //         歪下來、放大的封面不壓到底下「他・經典 3／你・冷門 4」那一行；結果框不壓到那一行（b3 四行字的框也一樣）；演完兩張都回正（教學六手不留痕跡）。
 //         h4（指相剋圖那一步）不演：沒有動畫、▼ 一出來就亮、三條箭頭都亮、相剋圖不動
+//         LAB_V9=1（新牌桌，v12 六手新劇本 content C.v9.ace.tut）的同一批步驟叫：k3→s2c、c3→s3c、h3→s4e、b3→s5d、h4→s4f，第 6 手結算是 s6i（冷門流 s6j／s6k）；下面用 AT[…] 換
 //   B 一般速度、動畫演到一半點一下：
 //     BU6 唱盤前 T3／T4／T5：點下去那一刻（同一格）動畫就做完＝剋人的那張回原位、被剋的那張停在歪掉的樣子、▼ 亮、還是同一句；再點一下才換下一句（痕跡收掉）
 //         T6（第二撞時點）：三張都回正、三條箭頭全亮、▼ 亮
@@ -29,7 +30,7 @@
 //     BU12 教學 k3 演到一半按 ⏸、c3 演到一半按 ?：動畫當場做完（兩張回原位、▼ 亮）、視窗開著的時候沒有撞擊聲；關掉還是同一步，再點才換步
 //     BU13 教學 h3 撞到那一刻點一下：閃光與火花一起收掉（畫面上不留）
 //     BU14 唱盤前 T6 第一撞起跑後被拆掉（回標題）：下一個畫面沒有閃光、沒有火花、沒有撞擊聲
-import { launch, newPage, openTitle, Q, SIZES, record, results, sleep, jsClick, prologueToDuel, waitStep, walkTutorial, tapAt, noScroll, scrollOk, V9_DEFAULT } from './e2e-lib.mjs';
+import { launch, newPage, openTitle, Q, SIZES, record, results, sleep, jsClick, prologueToDuel, waitStep, walkTutorial, tapAt, noScroll, scrollOk, V9_DEFAULT, isTut12, tutNow, tutTap } from './e2e-lib.mjs';
 
 const ONLY = (process.env.BUMP_ONLY || 'A,B,C,D,E').split(',').map(s => s.trim()).filter(Boolean);
 const EDGE = { T3: [['pearl', 'hall']], T4: [['hall', 'heresy']], T5: [['heresy', 'pearl']], T6: [['pearl', 'hall'], ['hall', 'heresy'], ['heresy', 'pearl']] };
@@ -348,7 +349,17 @@ async function toIntroT2(page) {
 }
 const lessonSteps = page => page.evaluate(() => window.DipLabTut._core.stepsFor(window.DipLabContent, window.__lab.run.ace).map(s => ({ id: s.id, kind: s.kind, point: s.point, bump: s.bump || null })));
 const shownSay = (page, id, ms = 20000) => page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && t.mode === 'say'; }, id, { timeout: ms });
-const BUMPS = process.env.LAB_V9 === '1' ? 'k3 c3 h3 b3 x6' : 'k3 c3 h3 b3';      // 教學六手帶牌撞牌的步驟（h4 不演：A1b 1）；x6＝v10 王牌那一手的結算（舊規則沒有這一步）
+const V12 = process.env.LAB_V9 === '1';       // 新牌桌＝v12 六手新劇本；沒有 v9＝舊牌桌、原本那 26 步
+const AT = V12 ? { k3: 's2c', c3: 's3c', h3: 's4e', h4: 's4f', b3: 's5d' } : { k3: 'k3', c3: 'c3', h3: 'h3', h4: 'h4', b3: 'b3' };
+const BUMPS = V12 ? 's2c s3c s4e s5d s6i' : 'k3 c3 h3 b3';      // 教學六手帶牌撞牌的步驟（指相剋圖那一步不演：A1b 1）；s6i＝播完王牌那一手的結算（舊規則沒有這一步）
+// 一步一步走：舊的照清單；v12 照畫面真的演到哪一步（有些步驟看台上有沒有那種標籤才出現），撞牌還在演就交出來
+async function* lesson(page) {
+  await page.waitForFunction(() => window.DipLabTut && window.DipLabTut.debug().active && !!(window.DipLabDuel.api() && document.querySelector('.dl')), null, { timeout: 20000 }).catch(() => {});   // prologueToDuel 回來時盤面可能還沒掛上
+  const steps = await lessonSteps(page);
+  if (!(await isTut12(page))) { yield* steps; return; }
+  for (let last = null; ;) { const nw = await tutNow(page, last, 20000, { bump: true, settle: 0 }); if (nw.end) return; last = nw.id; yield Object.assign({}, steps.find(x => x.id === nw.id), { now: nw }); }
+}
+const stepTap = async (page, w, h, s) => { if (s.now) return tutTap(page, w, h, s.now); if (s.kind === 'say') return page.touchscreen.tap(w / 2, h - 30); return tapAt(page, 'dt:' + s.point); };
 
 // ---- A：看完整段（still＝C：減少動態）
 async function fullRun(browser, w, h, still) {
@@ -369,13 +380,13 @@ async function fullRun(browser, w, h, still) {
     // 教學六手
     await jsClick(page, '.lb-sheet.tutintro .say');
     if (!(await prologueToDuel(page, 'tut', 'hall'))) throw new Error('沒有進到教學那一場');
-    const steps = await lessonSteps(page), n = still ? 'BU9' : 'BU5', seen = [];
+    const n = still ? 'BU9' : 'BU5', seen = [];
     // 牌桌：LAB_V9 沒設／'0'＝舊牌桌；LAB_V9=1＝新牌桌（v9 Tutorial 段：教學搬到新牌桌，撞的是揭曉那兩張 .slot .cvw；dev/v9/build/NOTES-UI.md）
     //   prologueToDuel 回來時盤面可能還沒掛上（真人速度、唱盤前那條路）：先等 api() 與 .dl 出來再量，不然兩種模式都會量到 false
     await page.waitForFunction(() => !!(window.DipLabDuel.api() && document.querySelector('.dl')), null, { timeout: 15000 }).catch(() => {});
     const b9 = await page.evaluate(() => !!(window.DipLabDuel.api() && window.DipLabDuel.api().v9b)), want9 = !['0', 'off', 'false'].includes(String(V9_DEFAULT).toLowerCase());
     record(`${n} ${tag} 教學那一場的牌桌`, size, b9 === want9, `新牌桌 ${b9}（LAB_V9=${V9_DEFAULT}）`);
-    for (const s of steps) {
+    for await (const s of lesson(page)) {
       if (s.bump) {
         await shownSay(page, s.id);
         const W = await page.evaluate(() => window.__lessonWatch({ tail: 220, max: 4200 }));
@@ -384,14 +395,13 @@ async function fullRun(browser, w, h, still) {
         record(`${n} ${tag} 教學 ${s.id}（${s.bump}）`, size, !J.bad.length, `${J.bad.join('；') || 'ok'}；${J.sum}`);
         seen.push(s.id);
       }
-      if (s.id === 'h4') {          // 指相剋圖那一步：不演（A1b 1）
+      if (s.id === AT.h4) {          // 指相剋圖那一步：不演（A1b 1）
         await shownSay(page, s.id);
         const F = await page.evaluate(() => window.__quietWatch(700)), bad = judgeQuiet(s.id, F);
-        record(`${n} ${tag} 教學 h4（不演）`, size, !bad.length, `${bad.join('；') || 'ok'}；看了 ${Math.round(F[F.length - 1].t)} ms、${F.length} 格：沒有動畫、▼ 第一格就亮 ${F[0].nx}、亮的箭頭 ${F[0].eg}`);
+        record(`${n} ${tag} 教學 ${s.id}（不演）`, size, !bad.length, `${bad.join('；') || 'ok'}；看了 ${Math.round(F[F.length - 1].t)} ms、${F.length} 格：沒有動畫、▼ 第一格就亮 ${F[0].nx}、亮的箭頭 ${F[0].eg}`);
       }
       await waitStep(page, s.id, 20000);
-      if (s.kind === 'say') { await page.touchscreen.tap(w / 2, h - 30); continue; }
-      await tapAt(page, 'dt:' + s.point);
+      await stepTap(page, w, h, s);
     }
     if (seen.join(' ') !== BUMPS) record(`${n} ${tag} 教學帶牌撞牌的步驟`, size, false, '走到的是 ' + seen.join(' ') + '，要 ' + BUMPS);
     if (page._errors.length) record(`${tag} console`, size, false, page._errors.slice(0, 3).join(' | '));
@@ -443,9 +453,7 @@ async function tapRun(browser, w, h) {
     const gone = await introId(page), left = await page.evaluate(() => ({ attr: document.querySelectorAll('[data-bump]').length, hits: document.querySelectorAll('#tutHits .tut-hit').length }));
     record('BU6 B 唱盤前 T6 之後再點一下', size, gone == null && !left.attr && !left.hits, gone == null ? '面板收掉；留下的 ' + short(left) : '還在 ' + gone);
     if (!(await prologueToDuel(page, 'tut', 'hall'))) throw new Error('沒有進到教學那一場');
-    const steps = await lessonSteps(page);
-    for (let i = 0; i < steps.length; i++) {
-      const s = steps[i];
+    for await (const s of lesson(page)) {
       if (s.bump) {
         await shownSay(page, s.id);
         const bad = [];
@@ -471,19 +479,18 @@ async function tapRun(browser, w, h) {
         if (!moved) bad.push('再點一下沒有換步');
         const nxt = await page.evaluate(() => { const t = window.DipLabTut.debug(); return t.step + '／' + t.shown; });
         record(`BU7 B 教學 ${s.id}（${s.bump}）演到一半點一下`, size, !bad.length, `${bad.join('；') || 'ok'}；在 ${W.mid ? Math.round(W.mid.t) : '?'} ms 點 → 演完 ${!after.bump}、▼ ${after.nx}、還是 ${after.shown}；再點 → 換步 ${moved}（${nxt}）`);
-        if (s.id === 'b3') break;
+        if (s.id === AT.b3) break;
         continue;
       }
       await waitStep(page, s.id, 20000);
-      if (s.id === 'h4') {          // 不演（A1b 1）：沒有動畫要先收，點一下就換步
+      if (s.id === AT.h4) {          // 不演（A1b 1）：沒有動畫要先收，點一下就換步
         const pre = await page.evaluate(() => { const t = window.DipLabTut.debug(), nx = document.querySelector('#tut .tut-bub .nx'); return { bump: !!t.bump, nx: !!nx && getComputedStyle(nx).visibility === 'visible' }; });
         await page.touchscreen.tap(w / 2, h - 30);
         const moved = await page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown !== id || t.step !== id; }, s.id, { timeout: 3000 }).then(() => true, () => false);
-        record('BU7 B 教學 h4（不演）點一下就換步', size, !pre.bump && pre.nx && moved, `點之前 在演 ${pre.bump}、▼ ${pre.nx}；點一下 → 換步 ${moved}`);
+        record('BU7 B 教學 ' + s.id + '（不演）點一下就換步', size, !pre.bump && pre.nx && moved, `點之前 在演 ${pre.bump}、▼ ${pre.nx}；點一下 → 換步 ${moved}`);
         continue;
       }
-      if (s.kind === 'say') { await page.touchscreen.tap(w / 2, h - 30); continue; }
-      await tapAt(page, 'dt:' + s.point);
+      await stepTap(page, w, h, s);
     }
     if (page._errors.length) record('B console', size, false, page._errors.slice(0, 3).join(' | '));
   } catch (e) { record('B 整趟', size, false, 'error ' + (e && e.message)); }
@@ -567,8 +574,8 @@ async function calmRun(browser, w, h) {
     for (const id of ['T4', 'T5', 'T6']) { await sleep(320); await jsClick(page, '.lb-sheet.tutintro .say'); if (!(await introReady(page, id))) throw new Error(id + ' 的 ▼ 沒亮'); }
     await sleep(320); await jsClick(page, '.lb-sheet.tutintro .say');
     if (!(await prologueToDuel(page, 'tut', 'hall'))) throw new Error('沒有進到教學那一場');
-    const steps = await lessonSteps(page), MODAL = { k3: ['#top [data-a="pause"]', '.lb-modal [data-a="resume"]', '⏸'], c3: ['#top [data-a="help"]', '.lb-modal [data-x]', '?'] };
-    for (const s of steps) {
+    const MODAL = { [AT.k3]: ['#top [data-a="pause"]', '.lb-modal [data-a="resume"]', '⏸'], [AT.c3]: ['#top [data-a="help"]', '.lb-modal [data-x]', '?'] };
+    for await (const s of lesson(page)) {
       if (MODAL[s.id]) {          // BU12 演到一半按 ⏸／?
         const [openSel, closeSel, nm] = MODAL[s.id], bad = [];
         await shownSay(page, s.id);
@@ -595,7 +602,7 @@ async function calmRun(browser, w, h) {
         record(`BU12 E 教學 ${s.id} 演到一半按 ${nm}`, size, !bad.length, `${bad.join('；') || 'ok'}；在 ${W.mid ? Math.round(W.mid.t) : '?'} ms 按 → 當場演完 ${!st.now.bump}、兩張回原位；視窗開著 0.9 秒的聲音 ${mid.sfx.join(',') || '無'}；關掉 → 還是 ${back.now.shown}、▼ ${back.now.nx}；再點 → 換步 ${moved}`);
         continue;
       }
-      if (s.id === 'h3') {        // BU13 撞到那一刻點一下：閃光與火花一起收
+      if (s.id === AT.h3) {        // BU13 撞到那一刻點一下：閃光與火花一起收
         const bad = [];
         await shownSay(page, s.id);
         const seen = await page.waitForFunction(() => document.querySelectorAll('#tutHits .tut-hit').length > 0, null, { timeout: 4000, polling: 'raf' }).then(() => true, () => false);
@@ -609,14 +616,13 @@ async function calmRun(browser, w, h) {
         if (post.hits) bad.push('點一下之後閃光還在 ' + post.hits);
         if (post.sparks) bad.push('點一下之後火花還在 ' + post.sparks);
         if (post.shown !== s.id) bad.push('點一下就換步了');
-        record('BU13 E 教學 h3 撞到那一刻點一下', size, !bad.length, `${bad.join('；') || 'ok'}；點之前 閃光 ${pre.hits}、火花 ${pre.sparks}；點之後 閃光 ${post.hits}、火花 ${post.sparks}`);
+        record('BU13 E 教學 ' + s.id + ' 撞到那一刻點一下', size, !bad.length, `${bad.join('；') || 'ok'}；點之前 閃光 ${pre.hits}、火花 ${pre.sparks}；點之後 閃光 ${post.hits}、火花 ${post.sparks}`);
         await sleep(480); await page.touchscreen.tap(w / 2, h - 30);
         await page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown !== id || t.step !== id; }, s.id, { timeout: 3000 }).catch(() => {});
         break;
       }
       await waitStep(page, s.id, 20000);
-      if (s.kind === 'say') { await page.touchscreen.tap(w / 2, h - 30); continue; }
-      await tapAt(page, 'dt:' + s.point);
+      await stepTap(page, w, h, s);
     }
     if (page._errors.length) record('E console', size, false, page._errors.slice(0, 3).join(' | '));
   } catch (e) { record('E 整趟', size, false, 'error ' + (e && e.message)); }

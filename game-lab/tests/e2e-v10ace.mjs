@@ -5,7 +5,7 @@
 //   A2 還沒播就看穿過他＝×2、兩面都可以播；Exodus 同一手連播兩次＝兩張不准出   A3 聲望是滿的＝先留著、大鈕灰   A4 播過等看穿＝主畫面那格與打開唱片時底下那格同一句
 //   A5 第一次看穿：老闆那句蓋過名牌、「B 面」不拆行；「簽名」籤翻的＝老闆不說看穿他   A6 播王牌那一手又看穿他：兩顆籤都看得到（Exodus 播了他就說實話、Filth 掀開的不算，這兩張不會）   A7 他什麼都沒說：「現在播」那行說得對
 //   A8 Zodiac：換一個屬性才剋得到的那幾張，標換成那個屬性、描金框、寫「剋他」，張數對；打開就先選那個屬性
-//   A9 第 1 位客人：台上五張＝老闆送的五張、大封面標「老闆送的」；老闆那句等客人那句收掉   A10 第二張：背包裡「換王牌」、只有一張就沒有；老闆拿出來那句＋吐司，不疊、不跟客人搶話
+//   A9 第 1 位客人：台上五張＝老闆送的五張、大封面標「老闆送的」；老闆那句等客人那句收掉   A10 第二張：背包裡「換王牌」、只有一張就沒有；老闆拿出來那句＋旁邊的小封面（點了開「帶哪一張？」），不疊、不跟客人搶話
 //   A11 再挑戰一趟：五張飛進底下那排、不被面板蓋住；帶了自己的＝老闆說的張數＝真的留的   A12 以前帶 '77 Live 的存檔：留著、面板三張、換走換得回來、下一趟還是它
 //   A13 清掉唱片櫃之後重新整理：不會白送第二張   A14 試玩面板「王牌」那一段，每一顆都到得了   A15 打輸那場戲底下的格數、張數＝結算頁的張數   A16 大封面底下那行：放得下的整段寫、放不下的整段不寫
 import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle as openTitle0, tapAt, tapSay, answerBargain } from './e2e-lib.mjs';
@@ -144,10 +144,12 @@ S.A10 = [['A10 背包', async (W, H, ok) => {
   await tapAt(page, '.lb-sheet.bag .a10sw'); await sleep(700); await jsClick(page, '.apx-c[data-cid*="exodus"]'); await sleep(200); await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(900); const s = await saveOf(page); ok('換過去了', s.run.aceId === ACES.exo[1], s.run.aceId); await ctx.close();
   const m = await mk(W, H, 'okc', { seed: { pos: 3 } }); await waitScreen(m.page, 'night', 20000); await sleep(1500); await clearSay(m.page); await jsClick(m.page, '.bag[data-a=bag]'); await sleep(500); ok('只有一張：沒有那顆', !!(await m.page.$('.lb-sheet.bag')) && !(await m.page.$('.a10sw'))); await m.ctx.close();
 }], ['A10 老闆給', async (W, H, ok) => {
+  // v143 S-11（一次一件）：老闆那句帶名字、旁邊放那張的小封面，等點；點封面＝直接開「帶哪一張？」（原本另外一顆吐司寫「在背包裡換」＝拿掉）
   const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 3 }, patch: "s.seen.ace2={hall:1};s.seen.ace2Say='hall'", stop: true }); await openTitle(page, Q(''));
-  await page.evaluate(() => { window.__s = []; const f = () => { const v = e => e && getComputedStyle(e).visibility !== 'hidden', s = document.querySelector('.ds-say.owner'), g = document.querySelector('.ds-say:not(.owner)'), t = document.querySelector('.lb-toast.gold.long:not(.out)'), o = v(s) && /拿去聽聽/.test(s.textContent); if (o) { const a = s.getBoundingClientRect(), c = t && t.getBoundingClientRect(); window.__s.push([v(g) ? 1 : 0, t ? 1 : 0, c && a.bottom > c.top + .5 && a.top < c.bottom - .5 ? 1 : 0]); if (t) window.__t = t.textContent; } requestAnimationFrame(f); }; requestAnimationFrame(f); });
-  await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000); await sleep(5000); const x = await page.evaluate(() => ({ s: window.__s, t: window.__t })), s = await saveOf(page);
-  ok('老闆說一句、吐司寫在哪裡換；兩者不疊、客人不搶話；說了才拿掉記號', x.s.length > 5 && /多了一張王牌.*在背包裡換/.test(x.t || '') && !x.s.some(k => k[0] || k[2]) && !s.seen.ace2Say, { n: x.s.length, t: x.t, both: x.s.filter(k => k[0]).length, over: x.s.filter(k => k[2]).length, left: s.seen.ace2Say || null }); await ctx.close();
+  await page.evaluate(() => { window.__s = []; const f = () => { const v = e => e && getComputedStyle(e).visibility !== 'hidden', s = document.querySelector('.ds-say.owner'), g = document.querySelector('.ds-say:not(.owner)'), t = document.querySelector('.lb-toast:not(.out)'), o = v(s) && /也拿去聽聽/.test(s.textContent); if (o) { window.__s.push([v(g) ? 1 : 0, t ? 1 : 0, s.querySelector('.say-cv') ? 1 : 0]); window.__t = s.textContent; } requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000); await sleep(6500); const x = await page.evaluate(() => ({ s: window.__s, t: window.__t, on: !!document.querySelector('.ds-say.owner.wait .say-cv') })), s = await saveOf(page);
+  ok('老闆說一句、旁邊放小封面，等點；客人不搶話、沒有吐司同時在；說了才拿掉記號', x.s.length > 5 && /《Exodus》也拿去聽聽/.test(x.t || '') && x.on && !x.s.some(k => k[0] || k[1] || !k[2]) && !s.seen.ace2Say, { n: x.s.length, t: x.t, on: x.on, both: x.s.filter(k => k[0]).length, toast: x.s.filter(k => k[1]).length, left: s.seen.ace2Say || null });
+  await tapAt(page, '.ds-say.owner .say-cv'); await sleep(900); const pk = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.apxpick'); return e && { t: e.textContent.slice(0, 40), exo: !!e.querySelector('.apx-c[data-cid*="exodus"]'), say: !!document.querySelector('.ds-say.owner.wait') }; }); ok('點小封面＝開「帶哪一張？」、那句收掉', !!pk && /帶哪一張/.test(pk.t) && pk.exo && !pk.say, pk); await ctx.close();
 }]];
 for (const n of [0, 3]) (S.A11 = S.A11 || []).push(['A11 帶 ' + n + ' 張', async (W, H, ok) => {
   const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 4 }, stop: true });
@@ -184,15 +186,16 @@ S.A13 = [['A13', async (W, H, ok) => {
 for (const k of ['tut10', 'gift5', 'a100', 'a101', 'a102', 'a103', 'a104', 'a105', 'ace2']) (S.A14 = S.A14 || []).push(['A14 ' + k, async (W, H, ok) => {
   const { ctx, page } = await newPage(b, W, H, { v9: '1' }), errs = []; page.on('pageerror', e => errs.push(e.message)); await openTitle(page, Q('&try=1')); await jsClick(page, '.lb-try-chip'); await sleep(500);
   const hit = await page.evaluate(k => { const p = document.querySelector('.lb-try'), e = p && p.querySelector(`[data-t="${k}"]`), secOf = (() => { let s = e; while (s && !s.classList.contains('sec')) s = s.previousElementSibling; return s && s.textContent; })(); if (!e) return null; const t = e.textContent.replace(/\s+/g, ' ').trim(); e.click(); return { t, sec: secOf, want: window.DipLabContent.v9.ace.ui.tryk.sec }; }, k); let x = null; const t0 = Date.now(), good = () => x && (k === 'tut10' ? x.s === 'duel' : k === 'ace2' ? /拿去聽聽/.test(x.say) : k === 'gift5' ? /night|duel/.test(x.s || '') : x.s === 'duel' && x.id === Object.values(ACES)[+k[3]][1]);   // a100–a105：直接開打、帶的就是那一張
-  while (hit && Date.now() - t0 < 20000) { await sleep(500); x = await page.evaluate(() => ({ s: window.__lab ? window.__lab.screen() : null, say: (document.querySelector('.ds-say.owner') || {}).textContent || '', id: ((JSON.parse(localStorage.dipGameLab_v1 || '{}').run) || {}).aceId || null })).catch(() => x); if (good()) break; }   // 按下去會重開頁面：那一瞬間問不到就下一輪再問
-  ok('試玩面板「' + (hit ? hit.t.slice(0, 24) : k) + '」到得了', !!hit && hit.sec === hit.want && good() && !errs.length, { hit, x, errs }); await ctx.close();
+  let intro = 0;   // 「重看開場教學」：v143 起先演老闆講相剋那六句（T1–T6），點完才開打
+  while (hit && Date.now() - t0 < 20000) { await sleep(500); if (k === 'tut10') intro += await page.evaluate(() => { const e = document.querySelector('.lb-sheet.tutintro .say'); if (e) e.click(); return e ? 1 : 0; }).catch(() => 0); x = await page.evaluate(() => ({ s: window.__lab ? window.__lab.screen() : null, say: (document.querySelector('.ds-say.owner') || {}).textContent || '', id: ((JSON.parse(localStorage.dipGameLab_v1 || '{}').run) || {}).aceId || null })).catch(() => x); if (good()) break; }   // 按下去會重開頁面：那一瞬間問不到就下一輪再問
+  ok('試玩面板「' + (hit ? hit.t.slice(0, 24) : k) + '」到得了', !!hit && hit.sec === hit.want && good() && (k !== 'tut10' || intro >= 6) && !errs.length, { hit, x, intro, errs }); await ctx.close();
 }]);
 S.A15 = [['A15', async (W, H, ok) => {
   const { ctx, page, errs } = await mk(W, H, 'zod', { q: '&fast=1', go: true, seed: { pos: 9, hp: 1, retryLeft: 0, level: 1 } }); await page.evaluate(() => window.__lab.forceLose()); let st = null, end = null; const t0 = Date.now();
   while (Date.now() - t0 < 40000) {
     const x = await page.evaluate(() => { const s = window.__lab.screen(), e = document.querySelector('.lb-strip'), on = e && e.getBoundingClientRect().width > 0; return { s, n: on ? +(/(\d+)\s*張/.exec(e.textContent) || [])[1] : null, slots: on ? e.querySelectorAll('.slot').length : 0, filled: on ? e.querySelectorAll('.slot.filled').length : 0, sum: [...document.querySelectorAll('.lb-sum li')].map(l => l.textContent.replace(/\s+/g, ' ').trim()) }; });
-    if (x.s === 'scene' && x.slots) st = x; if (x.s === 'end' && x.sum.length) { end = x; break; }
-    await page.evaluate(() => { const o = document.querySelector('.lb-dq.hasmenu .lb-dqopt[data-i="1"]'); if (o) { o.click(); return; } const w = document.querySelector('.lb-dq'); if (w) w.click(); }); await sleep(200);
+    if (x.s === 'scene' && x.slots) st = x; if (x.s === 'end' && x.sum.length) { if (end) { end = x; break; } end = x; await sleep(3500); continue; }   // v143 S-05：結算的數字用跑的（從 0 開始），跑完再讀
+    await page.evaluate(() => { const o = [...document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt')].pop(); if (o) { o.click(); return; } const w = document.querySelector('.lb-dq'); if (w) w.click(); }); await sleep(200);
   }
   const m = end && /收了\s*(\d+)\s*張/.exec(end.sum.join(' ')); ok('打輸那場戲底下：有幾張畫幾格、張數＝結算頁的張數', !!st && !!m && st.slots === st.n && st.filled === st.n && +m[1] === st.n && !errs.length, { st, end: end && end.sum, errs }); await ctx.close();
 }]];

@@ -5,14 +5,15 @@
 // 第一段：上一版從新帳號真的玩（序章 → 教學六手 → 第 1 位 → 第 2 位），到了 PICK 那幾個時間點各抄一份 localStorage；第 2 位那場另外抄三份：打完一手、剛播王牌還沒出、播完又出一手。
 //   上一版從哪來：OLD_BASE＝已經開好的伺服器；沒給＝找 index.html 寫 ?v=<OLD_V> 的最後一筆提交（OLD_V 也沒給＝比現在小的那一號），git archive 到暫存資料夾、自己開一個伺服器（只關自己開的）。
 // 第二段：每一份放進這一版 → 標題按「繼續」→ 再過兩位客人。每一份都要：接得起來、主控台沒有錯誤、每一場的王牌格子點得開、整頁不捲、底下寫的張數＝背包＋王牌；
-//   正在打的那一場照開打時的規則（duel.p.ability.v10 跟存檔裡一樣），下一場起是這一版的；教學打到一半的從這一版的教學重新開打。
+//   正在打的那一場照開打時的規則（duel.p.ability.v10 跟存檔裡一樣），下一場起是這一版的；教學打到一半的：劇本後來改過＝從這一版的教學第 1 手重新開打、沒改過＝接著打，兩種都剛好第 6 手打完（ui.js tutStale）。
+//   教學打到一半已經按過「跳過教學」的（第 3 手那份另外改成按過）：不重教，照舊接在原來那一手、他的聲望不變（ui.js tutStale）。
 //   樂歷（店主 2026-12-23「樂歷 Lv 3 就改成開打換一張台上的唱片」）：LV3 那幾份另外把樂歷改成 Lv 3 再接一次＝正在打的那一場沒有、下一場起有；原本那幾份（樂歷沒到）一路都沒有。
 // 環境變數：LAB_SIZES（預設 393x671）、OLD_TIERS（預設 hall,pearl,heresy）、OLD_P（第二段同時幾頁，預設 2）、OLD_ONLY（名字含這幾個字的才接，逗號分開）、OLD_SHOT＝資料夾（接起來那一刻、每一場、最後各存一張）
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { execFileSync, spawn } from 'child_process';
-import { launch, newPage, sleep, jsClick, openTitle, answerBargain, tapAt, record, results, Q, SIZES } from './e2e-lib.mjs';
+import { launch, newPage, sleep, jsClick, openTitle, answerBargain, tapAt, tutTap, record, results, Q, SIZES } from './e2e-lib.mjs';
 
 const TIERS = (process.env.OLD_TIERS || 'hall,pearl,heresy').split(',').filter(Boolean), P = Math.max(1, +(process.env.OLD_P || 2)), ONLY = (process.env.OLD_ONLY || '').split(',').filter(Boolean), SHOT = process.env.OLD_SHOT || '';
 const [W, H] = process.env.LAB_SIZES ? SIZES[0] : [393, 671], size = `${W}x${H}`, KEY = 'dipGameLab_v1';
@@ -52,7 +53,7 @@ async function auto(page, x) {                            // 一場叫一次（�
   else if (a.k !== k) AU.set(page, Object.assign(a, { k, at: now }));
   await sleep(250);
 }
-async function step(page, x, tier, duel) {
+async function step(page, x, tier, duel, skip) {       // skip＝這一份按過「跳過教學」：序章那一場也自動打
   if (x.arming) return sleep(80);
   if (x.ec || /bargain/.test(x.sheet)) { await sleep(300); await answerBargain(page); return sleep(900); }
   if (/tutintro/.test(x.sheet)) { if (!x.ti) return sleep(80); await sleep(300); await jsClick(page, '.lb-sheet.tutintro .say'); return sleep(120); }
@@ -61,13 +62,14 @@ async function step(page, x, tier, duel) {
   if (/recs/.test(x.sheet)) { await sleep(300); await jsClick(page, '.lb-sheet.recs [data-a=ok]'); return sleep(600); }
   if (x.menu) { await sleep(350); await jsClick(page, '.lb-dq .lb-dqopt[data-i="0"]'); return sleep(250); }
   if (x.duel) {
-    if (x.tut && (x.tut.mode === 'say' || x.tut.mode === 'do')) { if (x.tut.bump) return sleep(80); await sleep(420); if (x.tut.mode === 'say') await page.touchscreen.tap(W / 2, H - 30); else await tapAt(page, 'dt:' + x.tut.point); return sleep(250); }
-    if (x.pro === 'pending') return sleep(100);
+    if (x.tut && (x.tut.mode === 'say' || x.tut.mode === 'do')) { if (x.tut.bump) return sleep(80); await sleep(420); if (x.tut.mode === 'say') await page.touchscreen.tap(W / 2, H - 30); else await tutTap(page, W, H, x.tut); return sleep(250); }   // v12：自己挑的那一步沒有手指，照共用的走法點一張寫「剋他」的
+    if (x.pro === 'pending' && !skip) return sleep(100);
     return duel ? duel(x) : auto(page, x);
   }
   if (x.sheet) {
     await sleep(400);
-    await page.evaluate(() => { const p = document.querySelector('#panel > .lb-sheet'); if (!p) return; const pick = p.querySelector('[data-pick]:not(.sel)'), ok = [...p.querySelectorAll('[data-a=ok],[data-a=take],[data-a=go],[data-a=next],[data-a=close],[data-a=skip]')].find(e => !e.disabled);
+    await page.evaluate(() => { const p = document.querySelector('#panel > .lb-sheet'); if (!p) return; const gear = p.classList.contains('p12r') && !p.querySelector('.sel') && p.querySelector('[data-r]'); if (gear) return gear.click();   // v12 P-5：序章選配件先點一件框起來，下一步才按「就帶這件」
+      const pick = p.querySelector('[data-pick]:not(.sel)'), ok = [...p.querySelectorAll('[data-a=ok],[data-a=take],[data-a=go],[data-a=next],[data-a=close],[data-a=skip]')].find(e => !e.disabled);
       if (pick && !p.querySelector('.sel')) return pick.click(); if (ok) return ok.click(); const any = p.querySelector('.lb-btn:not([disabled])'); (any || p).click(); });
     return sleep(350);
   }
@@ -115,19 +117,25 @@ async function capture(b, base, tier) {                   // 第一段
   return out;
 }
 
+const SKIP = ['教學第 3 手'];
 const LV3 = ['第 1 位之前', '第 1 位開打', '第 2 位：打完一手'];
 async function resume(b, tier, S) {                       // 第二段
   const s0 = J(S.ls); if (S.lv3) { s0.career = Object.assign({ spent: {}, off: false }, s0.career, { xp: 400, drawn: [2, 3] }); s0.run.prologue = null; }   // 樂歷已經 Lv 3 的人，正在玩的是第二趟以後（序章那一趟本來就不吃樂歷的獎勵）
-  const ls0 = S.lv3 ? JSON.stringify(s0) : S.ls, r0 = s0.run, was10 = !!(r0.duel && r0.duel.p && r0.duel.p.ability && r0.duel.p.ability.v10), mid = !!r0.duel && r0.prologue !== 'pending', { ctx, page } = await newPage(b, W, H, { v9: '1' }), bad = [], seen = {}, t0 = Date.now(); let sw = 0;
+  if (S.skip) { s0.run.tut = false; s0.tutorialDone = true; }   // 上一版的「跳過教學」就是記這兩格（劇本留在 duel 裡沒拿掉）
+  const ls0 = S.lv3 || S.skip ? JSON.stringify(s0) : S.ls, r0 = s0.run, was10 = !!(r0.duel && r0.duel.p && r0.duel.p.ability && r0.duel.p.ability.v10), mid = !!r0.duel && r0.prologue !== 'pending', { ctx, page } = await newPage(b, W, H, { v9: '1' }), bad = [], seen = {}, t0 = Date.now(); let sw = 0;
   const shot = k => (SHOT ? page.screenshot({ path: path.join(SHOT, `${tier}-${S.name}-${k}.png`.replace(/[：、\s]/g, '')) }).catch(() => {}) : null);
   try {
     await ctx.addInitScript(([k, ls]) => { try { if (!sessionStorage.getItem('put')) { localStorage.setItem(k, ls); sessionStorage.setItem('put', '1'); } } catch (_) {} }, [KEY, ls0]);
     await openTitle(page, Q('&fast=1')); if (!(await page.$('[data-a=cont]'))) bad.push('標題沒有「繼續」');
     await jsClick(page, '[data-a=cont]'); await sleep(2600); const x0 = await look(page); await shot('1接起來');
     if (mid && !(x0.duel && x0.pos === r0.pos && x0.n === r0.duel.n && x0.used === !!r0.duel.p.aceUsed)) bad.push(`正在打的那一場沒接上（第 ${x0.pos} 位第 ${x0.n} 手、用過王牌 ${x0.used}；存檔是第 ${r0.pos} 位第 ${r0.duel.n} 手、${!!r0.duel.p.aceUsed}）`);
+    if (S.skip && !(x0.duel && x0.n === r0.duel.n && !x0.tut && await page.evaluate(() => window.__lab.rawDuel().e.hp) === r0.duel.e.hp)) bad.push(`按過跳過教學的存檔沒有照舊接上（接起來是第 ${x0.n} 手；存檔是第 ${r0.duel.n} 手、他 ${r0.duel.e.hp}）`);
+    const tut0 = !S.skip && r0.prologue === 'pending' && r0.duel && r0.duel.script ? await page.evaluate(([t, sc, max]) => { const T = window.DipLabEngine.tutOf(window.DipLabContent, t), k = x => JSON.stringify([x.plays.map(p => p.id + p.attr), x.hints]); return { same: max === T.hp && k(sc) === k(T.script[t]) }; }, [tier, r0.duel.script, r0.duel.e.max]) : null; let tutN = 0;
+    if (tut0 && !(x0.duel && x0.n === (tut0.same ? r0.duel.n : 1))) bad.push(`教學打到第 ${r0.duel.n} 手的存檔，劇本或他的聲望${tut0.same ? '一樣' : '改過'}，接起來是第 ${x0.n} 手`);
     let end = null;
     while (Date.now() - t0 < 200000) {
       let x; try { x = await look(page); } catch (_) { await sleep(300); continue; }
+      if (tut0 && x.duel && x.pro === 'pending') tutN = Math.max(tutN, x.n | 0);
       if (x.s === 'night' && x.pro !== 'pending' && x.pos >= r0.pos + 2) { end = x; break; }
       if (x.s === 'end') { end = x; break; }                      // 打輸了＝這一趟到這裡（自動打的手氣），不算接不起來
       await step(page, x, tier, async x => {
@@ -144,14 +152,15 @@ async function resume(b, tier, S) {                       // 第二段
           await shot('2第' + x.pos + '位'); await page.keyboard.press('Escape'); await sleep(300);
         }
         await auto(page, x);
-      });
+      }, S.skip);
     }
+    if (tut0 && tutN !== 6) bad.push(`教學不是第 6 手打完（到第 ${tutN} 手）`);
     await sleep(600); await shot('3最後'); if (!end) { const x = await look(page); bad.push(`卡住了（${x.s} ${x.sheet} 第 ${x.pos} 位）`); }
     const f = await page.evaluate(() => { const r = window.__lab.run, e = document.querySelector('.lb-bagline .bag'); return r && e ? { bag: r.bag.length, line: e.innerText.replace(/\s+/g, ' ').trim() } : null; });
     if (end && end.s === 'night' && !(f && +(/(\d+)/.exec(f.line) || [])[1] === f.bag + 1)) bad.push('底下的張數不對 ' + JSON.stringify(f));
     const e = (page._errors || []).filter(t => !/net::|Failed to load resource/.test(t)); if (e.length) bad.push('錯誤 ' + JSON.stringify(e.slice(0, 3)));
     if (S.lv3 && !sw && end && end.s === 'night') bad.push('樂歷 Lv 3 接起來之後一場都沒有開打換一張');
-    record(`${tier} ${S.name}${S.lv3 ? '（樂歷 Lv 3）' : ''}`, size, !bad.length, bad.length ? bad.join('；') : `接起來＝${x0.duel ? '對決第 ' + x0.n + ' 手' : x0.s}，一路到第 ${end.pos} 位（${end.s}）、看過 ${Object.keys(seen).length} 場的王牌、「${f && f.line}」、${Math.round((Date.now() - t0) / 1000)} 秒`);
+    record(`${tier} ${S.name}${S.lv3 ? '（樂歷 Lv 3）' : S.skip ? '（按過跳過教學）' : ''}`, size, !bad.length, bad.length ? bad.join('；') : `接起來＝${x0.duel ? '對決第 ' + x0.n + ' 手' : x0.s}${tut0 ? `（劇本${tut0.same ? '一樣' : '改過'}、教學第 ${tutN} 手打完）` : ''}，一路到第 ${end.pos} 位（${end.s}）、看過 ${Object.keys(seen).length} 場的王牌、「${f && f.line}」、${Math.round((Date.now() - t0) / 1000)} 秒`);
   } catch (e) { record(`${tier} ${S.name}`, size, false, 'exception ' + String((e && e.message) || e).slice(0, 300)); }
   await ctx.close();
 }
@@ -162,7 +171,8 @@ try {
   const base = await oldBase(), all = [];
   for (let i = 0; i < TIERS.length; i += P) (await Promise.all(TIERS.slice(i, i + P).map(async t => (await capture(b, base, t)).map(S => [t, S])))).forEach(x => all.push(...x));
   all.push(...all.filter(x => LV3.includes(x[1].name)).map(([t, S]) => [t, Object.assign({}, S, { lv3: true })]));
-  const q = all.filter(([t, S]) => !ONLY.length || ONLY.some(o => (t + ' ' + S.name + (S.lv3 ? '（樂歷 Lv 3）' : '')).includes(o)));
+  all.push(...all.filter(x => SKIP.includes(x[1].name) && !x[1].lv3).map(([t, S]) => [t, Object.assign({}, S, { skip: true })]));
+  const q = all.filter(([t, S]) => !ONLY.length || ONLY.some(o => (t + ' ' + S.name + (S.lv3 ? '（樂歷 Lv 3）' : S.skip ? '（按過跳過教學）' : '')).includes(o)));
   await Promise.all(Array.from({ length: P }, async () => { for (let x; (x = q.shift());) await resume(b, x[0], x[1]); }));
 } catch (e) { record('上一版', size, false, 'exception ' + String((e && e.message) || e)); }
 finally { await b.close(); if (SRV) SRV.kill(); }

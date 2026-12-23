@@ -274,6 +274,7 @@
     var state = { spec: norm(init.spec || {}), name: clampName(init.name == null ? NAME_DEFAULT : init.name), tab: (tabOf(cb.tab) || TABS[1]).id, keep: {}, act: 0, t0: 0 };
     state.keep = keepOf(state.spec);
     if (state.name === NAME_DEFAULT) state.name = '';
+    function snd(n, o) { if (typeof cb.sfx === 'function') try { cb.sfx(n, o); } catch (e) { console.error(e); } }   // v12 P-6：呼叫端給聲音才響（沒給＝照舊沒聲音）
     var veil = null, host = container;
     if (!host || host === document.body || !host.clientHeight) { veil = EL('div', 'ce-veil'); document.body.appendChild(veil); host = veil; }
     var root = EL('div', 'ce'); root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', cb.title || '捏一個你');
@@ -290,7 +291,7 @@
     var tabs = EL('div', 'ce-tabs'); tabs.setAttribute('role', 'tablist');
     TABS.forEach(function (T) {
       var b = EL('button', 'ce-tab', esc(T.label)); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.tab = T.id;
-      b.onclick = function () { setTab(T.id); }; tabs.appendChild(b);
+      b.onclick = function () { snd('tick'); setTab(T.id); }; tabs.appendChild(b);
     });
     // --- 選項
     var body = EL('div', 'ce-body'); body.setAttribute('role', 'tabpanel');
@@ -333,17 +334,19 @@
       if (a === 'turn') { var tn = turnAt(ph, side); return { pose: 'idle', frame: Math.floor(ph / 520) % 2, dir: tn.dir, flip: tn.flip }; }
       return { pose: 'hurt', frame: Math.floor(ph / 120) % 2, tint: (ph % 1200) < 240 ? '#ff3030' : null };
     }
+    // 頭髮那一頁先不戴帽子（v143 試玩：預設戴毛帽，換髮型、髮色玻璃上完全看不出來，以為壞了）；換到別頁就戴回去。舊牌桌照舊
+    function bare() { var s = state.spec; return state.tab === 'hair' && !!s.hat && s.hat !== 'none' && document.documentElement.classList.contains('v9c'); }
     function draw(t) {
       if (!scene || closed) return;
       t = t || (W.performance ? performance.now() : Date.now());
       var g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
       g.drawImage(scene.cv, 0, 0, artW * U, artH * U);
-      var P = curPose(t), fx = scene.standX * U, fy = scene.standY * U;
+      var P = curPose(t), fx = scene.standX * U, fy = scene.standY * U, body0 = bare() ? Object.assign({}, state.spec, { hat: 'none' }) : state.spec;
       var o = { scale: 3 * U, dir: P.dir || 'front', flip: !!P.flip }; if (P.tint) o.tint = P.tint;
       // 玻璃門：人先畫在另一張畫布，染一層冷色、半透明疊上去（倒影），再畫雨痕和門框
       var pg = g;
       if (scene.glass && refl) { pg = refl.getContext('2d'); pg.imageSmoothingEnabled = false; pg.clearRect(0, 0, refl.width, refl.height); }
-      var r = CH.render(pg, state.spec, P.pose, P.frame, fx, fy, o);
+      var r = CH.render(pg, body0, P.pose, P.frame, fx, fy, o);
       if (P.disc) { var a = P.disc === 'held' ? r.anchors.held || r.anchors.hand : r.anchors.hand; if (a) disc(pg, Math.round(a.x), Math.round(a.y - 2 * U), U, '#6a3fa0'); }
       if (P.fly != null && r.anchors.hand) disc(pg, Math.round(r.anchors.hand.x + P.fly * 60 * U), Math.round(r.anchors.hand.y - Math.sin(P.fly * Math.PI) * 10 * U), U, '#6a3fa0');
       if (pg !== g) {
@@ -353,7 +356,7 @@
         g.drawImage(scene.front, 0, 0, artW * U, artH * U);
       }
       // 名牌貼頭頂（站著時的頭頂，動作時不跟著跳）
-      var head = CH.anchor(state.spec, 'idle', 0, 'head', { scale: 3 * U });
+      var head = CH.anchor(body0, 'idle', 0, 'head', { scale: 3 * U });
       var tx = fx / dpr, ty = (fy + head[1]) / dpr - 10;
       tag.style.transform = 'translate(' + Math.round(tx - tag.offsetWidth / 2) + 'px,' + Math.round(ty - tag.offsetHeight) + 'px)';
     }
@@ -364,6 +367,16 @@
       Array.prototype.forEach.call(tabs.children, function (b) { var on = b.dataset.tab === state.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
       body.scrollTop = 0; fill();
     }
+    // 矮螢幕：清單下面還有沒露出來的（髮色第二排、帽子的顏色、鞋子）→ 看得到的最後一個標題右邊放一顆「下面還有 ▼」，點了捲到底；到底就收（v143 試玩：髮色第二排只露 5 px，不知道還有）。舊牌桌照舊
+    var dn = EL('button', 'ce-dn', '下面還有 ▼'); dn.type = 'button';
+    dn.onclick = function () { snd('tick'); try { body.scrollTo({ top: body.scrollHeight, behavior: still ? 'auto' : 'smooth' }); } catch (_) { body.scrollTop = body.scrollHeight; } };
+    function more() {
+      if (closed || !document.documentElement.classList.contains('v9c')) return;
+      var B = body.getBoundingClientRect(), hd = null;
+      if (body.scrollHeight - body.clientHeight - body.scrollTop > 12) Array.prototype.forEach.call(body.querySelectorAll('.ce-hd'), function (h) { var r = h.getBoundingClientRect(); if (r.top >= B.top - 2 && r.bottom <= B.bottom - 8) hd = h; });
+      if (hd) { if (dn.parentNode !== hd) hd.appendChild(dn); } else if (dn.parentNode) dn.parentNode.removeChild(dn);
+    }
+    body.addEventListener('scroll', more, { passive: true });
     function thumb(spec, crop, size) {
       var c = EL('canvas', 'ce-th'), dev = Math.round(size * dpr); c.width = dev; c.height = dev; c.style.width = size + 'px'; c.style.height = size + 'px';
       var g = c.getContext('2d'), C = CROPS[crop] || CROPS.full, src = CH.toCanvas(spec, 'idle', 0, {});
@@ -381,7 +394,7 @@
         var sec = EL('section', 'ce-sec'), list = listOf(G), cur = s[G.key];
         var hd = EL('div', 'ce-hd');
         var curLabel = cur === 'auto' ? (G.auto || '原色') : labelOf(G.list, cur);
-        hd.innerHTML = '<b>' + esc(G.label) + '</b><span>' + esc(curLabel || '') + '</span>';
+        hd.innerHTML = '<b>' + esc(G.label) + '</b><span>' + esc(curLabel || '') + '</span>' + (G.key === 'hair' && bare() ? '<span class="ce-bare">帽子先拿下來，換頁就戴回去</span>' : '');
         sec.appendChild(hd);
         var grid = EL('div', G.kind === 'parts' ? 'ce-grid' : 'ce-sw');
         if (G.kind === 'parts') {
@@ -392,7 +405,7 @@
             if (G.key === 'hair' && sp.hat && sp.hat !== 'none') { sp = clone(sp); sp.hat = 'none'; }   // 髮型縮圖不戴帽子，不然 17 款看起來都一樣
             b.appendChild(thumb(sp, G.crop, size));
             if (it.id === 'none') b.appendChild(EL('i', 'ce-none', '不要'));
-            b.onclick = function () { set(G.key, it.id); };
+            b.onclick = function () { snd('select'); set(G.key, it.id); };
             grid.appendChild(b);
           });
         } else {
@@ -402,12 +415,13 @@
             b.setAttribute('aria-label', G.label + '：' + it.label); b.setAttribute('aria-pressed', it.id === cur ? 'true' : 'false');
             var hexv = it.hex || CH.swatch(it.id);
             b.innerHTML = it.id === 'auto' ? '<i>原</i>' : '<i style="background:' + hexv + '"></i>';
-            b.onclick = function () { state.keep[G.key] = it.id !== 'auto'; set(G.key, it.id); };
+            b.onclick = function () { snd('select'); state.keep[G.key] = it.id !== 'auto'; set(G.key, it.id); };
             grid.appendChild(b);
           });
         }
         sec.appendChild(grid); body.appendChild(sec);
       });
+      more();
     }
     function changed() {
       live.textContent = summary(state.spec);
@@ -420,18 +434,18 @@
     }
     function randomize() { state.spec = shuffle(); state.keep = {}; fill(); state.act = 0; state.t0 = now(); act.textContent = ''; draw(); changed(); }
     function now() { return W.performance ? performance.now() : Date.now(); }
-    cv.onclick = function () { state.act = (state.act + 1) % ACTIONS.length; state.t0 = now(); act.textContent = ACTIONS[state.act][1]; act.classList.remove('show'); void act.offsetWidth; act.classList.add('show'); };
+    cv.onclick = function () { snd('tick'); state.act = (state.act + 1) % ACTIONS.length; state.t0 = now(); act.textContent = ACTIONS[state.act][1]; act.classList.remove('show'); void act.offsetWidth; act.classList.add('show'); };
     cv.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cv.onclick(); } };
     inp.oninput = function () { var v = clampName(inp.value); if (v !== inp.value) inp.value = v; state.name = v; tag.setAttribute('data-v', v || NAME_DEFAULT); draw(); };
     inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } };
     inp.onblur = function () { state.name = clampName(inp.value.trim()); inp.value = state.name; tag.setAttribute('data-v', state.name || NAME_DEFAULT); draw(); changed(); };
     tag.setAttribute('data-v', state.name || NAME_DEFAULT);
-    bRand.onclick = randomize;
-    bDone.onclick = function () { var r = result(state.name, state.spec); var keepOpen = cb.onSave ? cb.onSave(r) === false : false; if (!keepOpen) close(); };
+    bRand.onclick = function () { snd('flip'); randomize(); };
+    bDone.onclick = function () { snd('ding'); var r = result(state.name, state.spec); var keepOpen = cb.onSave ? cb.onSave(r) === false : false; if (!keepOpen) close(); };
     function cancel() { var keep = false; if (cb.onCancel) try { keep = cb.onCancel() === false; } catch (e) { console.error(e); } if (!keep) close(); }   // onCancel 回傳 false 就不關（呼叫端自己 close，例：開頭旁白跟黑幕一起淡掉）
     function onKey(e) { if (e.key === 'Escape' && cb.onCancel && document.activeElement !== inp) { e.preventDefault(); cancel(); } }
     document.addEventListener('keydown', onKey);
-    var ro = W.ResizeObserver ? new W.ResizeObserver(function () { layoutStage(); }) : null;
+    var ro = W.ResizeObserver ? new W.ResizeObserver(function () { layoutStage(); more(); }) : null;
     if (ro) ro.observe(root); else W.addEventListener('resize', layoutStage);
     function close() {
       if (closed) return; closed = true;
@@ -440,7 +454,7 @@
       if (root.parentNode) root.parentNode.removeChild(root);
       if (veil && veil.parentNode) veil.parentNode.removeChild(veil);
     }
-    setTab(state.tab); layoutStage(); live.textContent = summary(state.spec);
+    setTab(state.tab); layoutStage(); more(); live.textContent = summary(state.spec);
     raf = W.requestAnimationFrame(loop);
     return {
       el: root,

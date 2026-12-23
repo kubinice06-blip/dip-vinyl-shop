@@ -176,7 +176,7 @@
     const t = tOf(o.T);
     let rows = o.rows || [], view = o.view === 'hand' ? 'hand' : 'list', k = o.k, closed = false;
     const el = document.createElement('div');
-    el.className = 'dl-rc' + (o.cls ? ' ' + o.cls : '');
+    el.className = 'dl-rc' + (o.cls ? ' ' + o.cls : '') + (ace7() ? ' ten' : '');   // ten＝新牌桌（v143 S-18：藝人名可以兩行、小字 12px；style.css）
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     host.appendChild(el);
     // 封面載入失敗：本機 → 遠端 → 空框

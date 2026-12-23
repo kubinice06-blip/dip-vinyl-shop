@@ -4163,7 +4163,7 @@ async function runSizeU11b(browser, w, h) {
         await clear9(page);
         const slot = await C(page, () => window.__lab.crowd.spawn('akai', 'c-rock', { freeze: true })); await sleep(600);
         await release11b(page);
-        const got = await page.waitForFunction(() => { const e = document.querySelector('.ds-say.owner.wait:not(.chat)'); if (e && !window.__lineAt) window.__lineAt = Date.now(); return !!e; }, null, { timeout: 10000, polling: 'raf' }).then(() => true, () => false);
+        let got = false; for (let k = 0; k < 8 && !got; k++) { got = await page.waitForFunction(() => { const e = document.querySelector('.ds-say.owner.wait:not(.chat)'); if (e && !window.__lineAt) window.__lineAt = Date.now(); return !!e; }, null, { timeout: 1500, polling: 'raf' }).then(() => true, () => false); if (!got) await guestOff11b(page); }   // 客人那句先出來＝先點掉（老闆等他講完才講）
         const line = await ownerWait11b(page);
         await C(page, BOTH11B);
         await C(page, () => { window.__tapAt = Date.now(); });

@@ -22,7 +22,7 @@
  *   Stage.isle(src|null) ; isleState()   第 I 波 I-3a 市集：島台小道具（攤位圖示、去過的變暗、翻籤；src 每格讀一次，見 isleTick）
  *   Stage.blind(src|null) ; blindState()   v8 盲選：新進那箱上的牛皮紙小包（src 每格讀一次 → {bin, n}｜null，n＝幾包；畫在 shop-props.js blindPack，見 blindTick）
  *   Stage.plant(src|null) ; plantState()   v9 盆栽養成：櫃檯下方那一小盆現在的樣子（src 每格讀一次 → 物件｜null；畫在 shop-props.js 盆栽那一段，見 plantTick）
- *   Stage.hotspots() ; Stage.tap(hotId) ; Stage.reveal(ms) ; Stage.interact(mode) ; Stage.allow(fn|patterns|null)
+ *   Stage.hotspots() ; Stage.tap(hotId) ; Stage.hitAt(clientX, clientY) → 熱點｜null ; Stage.reveal(ms) ; Stage.interact(mode) ; Stage.allow(fn|patterns|null)
  *   Stage.legacy(name) → spot ; Stage.destroy()
  *   Stage.duelIn({ foe, ms }) / duelOut({ screen }) → Promise   進出對決的走位＋鏡頭（選用的便利函式；shop.route 回 [] 時用直線距離估路長）
  *   v4（SPEC-v4 §2.3）：
@@ -46,6 +46,7 @@
  *   Stage.route(from, to|keys) → [[x,y]…]（含起點；shop.js route 逐段接起來，跟 walk 走的同一條）
  *   Stage.crowdStops() → [{ id, x, y, side, pose, kind, back, short, guestClear, hotPri, bin, at }] ; crowdVia() ; crowdGuest() → {in, out} ; crowdConf()
  *   mount 選項 onTapAny(x, y, hit)（或之後設 stage.onTapAny）：舞台任何一下點擊先通知，那一下照常生效
+ *   stage.onTapFirst(x, y, hit)：比上面那個更早問；回 true＝這一下用掉了（對白等你點的時候，點店裡哪裡都算往下）
  *
  * 規則：整支包在 IIFE；只掛 window.DipLabStage；讀 dip-character.js 的 avatarRows／PIX_PAL，不宣告同名全域；不碰 localStorage。
  */
@@ -193,6 +194,7 @@
       L = layout;
       shop = W.DipShop.mount(host, L, {
         onTapAny: function (x, y, hit) { var f = stage.onTapAny; if (typeof f === 'function') f(x, y, hit); },
+        onTapFirst: function (x, y, hit) { var f = stage.onTapFirst; return typeof f === 'function' && f(x, y, hit) === true; },
         cards: opts.cards || W.DipLabCards || {},
         coverBase: opts.coverBase || './',
         sprites: opts.sprites,
@@ -352,7 +354,7 @@
       if (TT.paused) dt = 0;
       var fx = emptyFx(), wantFast = false;
       TT.items = TT.items.filter(function (it) {
-        it.t += dt * (it.ignoreSpeed ? 1 : TT.speedK);
+        it.t = it.adv ? it.adv(it.t, dt * TT.speedK) : it.t + dt * (it.ignoreSpeed ? 1 : TT.speedK);   // adv＝等下面牌桌的那一種（v12 D-9，roundItem）
         var r; try { r = it.step(it.t, fx); } catch (e) { console.error(e); r = false; }
         if (r !== false && it.fastTo && it.t < it.fastTo) wantFast = true;
         if (r === false && it.end) { try { it.end(); } catch (e) { console.error(e); } }
@@ -457,6 +459,26 @@
       var def = by === 'p' ? 'e' : by === 'e' ? 'p' : null;
       var mode = kind === 'tie' ? 'tie' : (by && !blocked) ? 'beat' : (by && blocked) ? 'block' : 'mirror';
       var dir = { p: -1, e: 1 }, fired = {}, it = { kind: kind, fastTo: RT.end, res: null, round: true };
+      // v12 D-9（新牌桌 o.sync）：這裡不自己走完，等下面牌桌——clashGo('flip')＝他那張翻開了（他頭上的方塊才亮）；'judge', ms＝兩張開始撞（ms 之後撞上：火花飛這麼久）；
+      //   'hit'＝撞上那一刻（受擊、−N、落針才接下去）；'end'＝要換手了，收掉不出聲。o.feel＝顏色與聲音照新牌桌：−N 照誰扣分綠／橘、扣多字大，落針後那串音只在你贏的時候放
+      //   沒人叫（換畫面、出錯）：等 9 秒自己放行，不會卡住。舊牌桌不給 sync＝照舊 560 自己演
+      var gate = o.sync ? { flip: false, judge: false, hit: false, lead: 80, idle: 0 } : null;
+      if (gate) {
+        it.adv = function (t, d) {
+          if (gate.hit) return t + d;
+          var lim = gate.judge ? RT.hit : gate.flip ? RT.judge : RT.flip, n = t + d * (gate.judge && t >= RT.judge ? (RT.hit - RT.judge) / gate.lead : 1);
+          if (n < lim) return n;
+          gate.idle += d; if (gate.idle > 9000) it.go('hit');
+          return Math.max(t, lim - 0.01);
+        };
+        it.go = function (k, ms) {
+          if (k === 'flip') { gate.flip = true; return; }
+          if (k === 'judge') { if (gate.hit) return; gate.flip = gate.judge = true; gate.lead = Math.max(40, ms || 80); it.t = Math.max(it.t, RT.judge); return; }
+          if (k === 'hit' && !gate.hit) { gate.flip = gate.judge = gate.hit = true; it.t = Math.max(it.t, RT.hit); return; }
+          if (k === 'end') { gate.flip = gate.judge = gate.hit = true; fired.needle = fired.chime = fired.chime0 = 1; it.t = Math.max(it.t, RT.end); }
+        };
+      }
+      var feel = !!o.feel, dmgCls = function (s) { var n = dmg[s]; return feel ? (s === 'p' ? 'or' : 'g') + (n >= 5 ? ' xl' : n >= 3 ? ' lg' : '') : (s === 'p' ? 'r' : null); };
       function once(k, fn) { if (!fired[k]) { fired[k] = 1; try { fn(); } catch (er) { console.error(er); } } }
       function rec(side) { return { attr: lab[side], card: pl[side].card || null, kind: pl[side].ace ? 'ace' : null }; }
       function sleeve(side, back, sx) {
@@ -487,9 +509,9 @@
             once('r', function () {
               ['e', 'p'].forEach(function (s) { hand(s, null, null); });
               if (Wn) TT.deck = { rec: rec(Wn), state: 'spin', by: Wn };
-              if (Lo && dmg[Lo] > 0) floatOut(lid, '−' + dmg[Lo], Lo === 'p' ? 'r' : null);
+              if (Lo && dmg[Lo] > 0) floatOut(lid, '−' + dmg[Lo], dmgCls(Lo));
               if (Lo && typeof o.onHit === 'function') o.onHit(Lo);
-              if (Wn) { sfx('needle'); sfx('chime', { attr: lab[Wn] }); if (typeof o.onLand === 'function') o.onLand(Wn, pl[Wn].card || null); }
+              if (Wn) { sfx('needle'); if (!feel || Wn === 'p') sfx('chime', { attr: lab[Wn] }); if (typeof o.onLand === 'function') o.onLand(Wn, pl[Wn].card || null); }
               else sfx('chime', { attr: null });
               resolve();
             });
@@ -517,12 +539,12 @@
             var fs = function (tt) { return arcP([bw[0] + dir[Wn] * Math.round(bw[2]), bw[1]], ex, 6, seg(tt, RT.judge, RT.hit)); }, q = fs(t);
             fx.sparks.push({ x: q[0], y: q[1], size: 'small', c: ATTRC[lab[Wn]] });
             [20, 40].forEach(function (d) { if (t - d >= RT.judge) { var r = fs(t - d); fx.trails.push([r[0], r[1], 'rgba(255,241,194,' + (d === 20 ? 0.8 : 0.45) + ')']); } });
-          } else fx.sparks.push({ x: ex[0], y: ex[1], size: 'big', c: '#ec4a5a' });
+          } else fx.sparks.push({ x: ex[0], y: ex[1], size: 'big', c: feel ? '#f2a53c' : '#ec4a5a' });
         }
         // ---- 560：輸家受擊（hurt 200、頭上 −N）
         if (t >= RT.hit && Lo) once('hit', function () {
-          shop.pose(lid, 'hurt'); it.hurt = lid;
-          if (dmg[Lo] > 0) floatOut(lid, '−' + dmg[Lo], Lo === 'p' ? 'r' : null);
+          shop.state.hurtOrg = feel; shop.pose(lid, 'hurt'); it.hurt = lid;
+          if (dmg[Lo] > 0) floatOut(lid, '−' + dmg[Lo], dmgCls(Lo));
           if (typeof o.onHit === 'function') o.onHit(Lo);
         });
         if (t >= 760 && it.hurt) once('hurtEnd', function () { shop.pose(it.hurt, null); it.hurt = null; });
@@ -543,7 +565,7 @@
             if (t < RT.arm) fx.dots.push([G.pc[0] - 12, G.pc[1] + 1, '#e8e8ee'], [G.pc[0] + 12, G.pc[1] + 1, '#e8e8ee']);
           } else TT.deck = null;
           if (t >= RT.spin) once('needle', function () { sfx('needle'); if (typeof o.onLand === 'function') o.onLand(Wn, pl[Wn].card || null); });
-          if (t >= RT.chime) once('chime', function () { sfx('chime', { attr: lab[Wn] }); });
+          if (t >= RT.chime) once('chime', function () { if (!feel || Wn === 'p') sfx('chime', { attr: lab[Wn] }); });   // 新牌桌：他贏的時候只留落針那一下「叩」（往上的那串音只給你）
           // ---- 900–1800：老闆朝贏家舉旗
           if (t >= RT.flag && t < RT.flagEnd) flagOn(fx, Wn); else flagOff();
         } else {
@@ -577,6 +599,9 @@
         TT.held = {};
         return new Promise(function (res) { it.res = res; ttAdd(it); });
       },
+      // 新牌桌（o.sync）：下面翻開／開始撞／撞上／要換手（roundItem 的 it.go）。沒有在演、舊牌桌＝沒事
+      catHide: function () { if (shop) shop.state.scare = shop.state.rt; return stage; },   // v12 D-15：櫃檯上睡覺的貓嚇一跳、躲到櫃檯後面，過一會兒才回來（shop-props.js counter）
+      clashGo: function (k, ms) { TT.items.forEach(function (x) { if (x.go) x.go(k, ms); }); return stage; },
       // 下一手 t=0：抬針（armMid 80 ms）→ 唱片閃兩下消失；方塊收起；TT.deck＝null
       clearClash: function (ms) {
         TT.items.forEach(function (x) { x.step = function () { return false; }; });
@@ -817,6 +842,12 @@
         if (pr && typeof pr.then === 'function') pr.then(function () { w.done = true; });   // 只接成功：嚴格模式走不到的 reject 照樣冒出來
         return pr;
       },
+      // 走過去、最多花 maxS 秒：近的照 spd 走，遠的（繞家具 3 秒那種）走快一點（v143 試玩：逛五、六箱都在等走路）
+      walkIn: function (id, keys, spd, maxS) {
+        var at = shop.pos(id), v = spd || 36, pts = at && !at.outside ? routeOf([at.x, at.y], keys) : [], len = 0;
+        for (var i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        return stage.walk(id, keys, Math.max(v, len / Math.max(0.3, maxS || 1.3) / (L.walkK || 2)));
+      },
       // ⏩／點一下快轉（SPEC-v4 §2.3.2）：把這個人正在走的那段直接放到終點（shop.put 會 resolve 那個 walk Promise），姿勢回 null
       finish: function (id) {
         var w = WALK[id];
@@ -844,8 +875,9 @@
       say: function (id, text, o) {
         if (text && !(o && (o.chat || o.wait || o.ms === 0)) && typeof stage.tapSay === 'function') {
           var w = false; try { w = !!stage.tapSay(id, text, o || {}); } catch (e) { console.error(e); }
-          if (w) o = Object.assign({}, o || {}, { wait: true });
+          if (w) { var tap0 = o && o.onTap; o = Object.assign({}, o || {}, { wait: true, onTap: function (el) { stage.waitTapAt = Date.now(); if (typeof tap0 === 'function') tap0(el); } }); }   // v12：什麼時候被點掉的（ui.js onStageAction：同一下不要順便點到後面的箱子）
         }
+        if (text && !(o && o.chat) && typeof stage.sayFit === 'function' && stage.sayFit()) o = Object.assign({}, o || {}, { fit: true });   // v143 S-18：泡泡旁邊放不下就收窄、留在舞台框裡（shop.js o.fit；ui.js 只在新牌桌給 true）
         return shop.say(id, text, o);
       },
       pose: function (id, name, ms) {
@@ -878,9 +910,11 @@
       },
       untag: function (id) { if (id == null) TAGS = {}; else delete TAGS[id]; shop.untag(id); return stage; },
       float: function (id, text, cls) { return shop.float(id, text, cls); },
+      hop: function (id, ms, h) { return shop.hop ? shop.hop(id, ms, h) : null; },   // v12 P-5：升級選完，人物小跳一下
       anchor: function (id) { return shop.anchor(id); },
       hotRect: function (id) { return shop.hotRect(hotId(id)); },
       highlight: function (list) { shop.highlight(list || []); return stage; },
+      labels: function (map) { if (shop.labels) shop.labels(map || null); return stage; },   // v12：市集時點島台那一箱，頭上小籤寫攤位名（{'bin:classical':'錄音室'}；null＝照舊）
       // 第 I 波 I-3a 市集：島台小道具的來源（見上面 isleTick）；null＝收掉。isleState()＝現在畫的（測試、截圖用；沒有＝null）
       isle: function (src) { ISL.src = typeof src === 'function' ? src : null; ISL.key = ''; if (shop && !ISL.src) shop.state.isle = null; return stage; },
       // v8 盲選：牛皮紙小包的來源（見上面 blindTick）；null＝收掉。blindState()＝現在畫的（測試用；沒有＝null）
@@ -910,6 +944,7 @@
       focus: focus,
       unfocus: unfocus,
       hotspots: function () { return shop.hotspots(); },
+      hitAt: function (cx, cy) { return shop.hitAt ? shop.hitAt(cx, cy) : null; },   // 畫面上這一點底下是哪個熱點（econ.js：抽屜開著時點另一箱）
       tap: function (id, o) { return shop.tap(hotId(id), o); },
       reveal: function (ms) { shop.reveal(ms); return stage; },
       spotlight: function (id, text) { return shop.spotlight(id ? hotId(id) : null, text); },

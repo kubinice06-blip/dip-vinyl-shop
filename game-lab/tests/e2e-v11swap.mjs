@@ -88,7 +88,7 @@ S.W2 = [['W2', async (W, H, ok) => {
 S.W3 = [['W3', async (W, H, ok) => {
   const { ctx, page, errs } = await mk(W, H), a = await rd(page), k0 = page._clicks; await openI(page, 0); await tapAt(page, '.dl .v9o .v9go'); const taps = page._clicks - k0; await sleep(700); const m = await rd(page);
   ok('不用它：出一張一樣兩下；按下去那一刻兩處就收掉', taps === 2 && m.nSw === 0, { taps, nSw: m.nSw }); await toHand(page, W, H, 2); const c = await rd(page); await openI(page, 1); const o = await rd(page);
-  ok('第 2 手：台上沒有那條、打開也沒有鈕', c.n === 2 && c.nSw === 0 && o.open && o.nSw === 0 && a.left === 1 && c.left === 0 && c.plRole === 'img' && !errs.length, { n: c.n, left: [a.left, c.left], role: c.plRole, errs }); await ctx.close();
+  ok('第 2 手：台上沒有那條、打開也沒有鈕', c.n === 2 && c.nSw === 0 && o.open && o.nSw === 0 && a.left === 1 && c.left === 0 && c.plRole === 'button' && /\btip\b/.test(c.plCls) && !/\bcan\b/.test(c.plCls) && !errs.length, { n: c.n, left: [a.left, c.left], role: c.plRole, cls: c.plCls, errs }); await ctx.close();   // v12 D-14：沒得換之後，那一疊是「點了看背包裡還有哪些」（.tip，也是鈕），不再是換唱片（.can）
 }]];
 S.W4 = [['W4 演出中點一下', async (W, H, ok) => {
   const { ctx, page, errs } = await mk(W, H), a = await rd(page); await openI(page, 1); const bx = (await rd(page)).go; await tapAt(page, '.dl .v9sw'); await sleep(480); const t0 = Date.now(); await page.touchscreen.tap(bx[0] + bx[2] / 2, bx[1] + bx[3] / 2);   // 演出中點的那一下剛好在「出這張」上
@@ -171,8 +171,8 @@ S.W10 = [['W10', async (W, H, ok) => {
 }]];
 S.W11 = [['W11', async (W, H, ok) => {
   for (const sw of [1, 0]) {
-    const { ctx, page, errs } = await mk(W, H, { swap: sw }), U = await ui(page); await page.evaluate(() => { const e = [...document.querySelectorAll('#top button, .lb-top button')].find(x => /規則|說明/.test(x.getAttribute('aria-label') || '') || x.textContent.trim() === '?'); if (e) e.click(); }); await page.waitForSelector('.lb-modal .rlu', { timeout: 5000 }).catch(() => {}); await sleep(400);
-    const r = await page.evaluate(() => { const m = document.querySelector('.lb-modal'); if (!m) return null; const sc = [...m.querySelectorAll('*')].concat(m).filter(e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)).length, u = m.querySelector('.rlu'); return { sc, ln: u ? [...u.querySelectorAll('.ln')].map(x => x.textContent) : [], bt: m.innerText.length }; });
+    const { ctx, page, errs } = await mk(W, H, { swap: sw }), U = await ui(page); await page.evaluate(() => { const e = [...document.querySelectorAll('#top button, .lb-top button')].find(x => /規則|說明/.test(x.getAttribute('aria-label') || '') || x.textContent.trim() === '?'); if (e) e.click(); }); await page.waitForSelector('.lb-modal .rx12', { timeout: 5000 }).catch(() => {}); await sleep(400);
+    const r = await page.evaluate(() => { const m = document.querySelector('.lb-modal'); if (!m) return null; const sc = [...m.querySelectorAll('*')].concat(m).filter(e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)).length, u = m.querySelector('.rx12'); return { sc, ln: u ? [...u.querySelectorAll('[data-rx=deck] span,[data-rx=swap] span')].map(x => x.textContent) : [], bt: m.innerText.length }; });
     ok(sw ? '規則卡：多一句、不捲' : '沒有這個獎勵：規則卡沒有那一句', !!r && r.sc === 0 && r.ln.includes(U.swapRule) === !!sw && r.ln[0] === U.deckRule && !errs.length, r); await ctx.close();
   }
 }]];

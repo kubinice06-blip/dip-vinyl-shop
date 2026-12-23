@@ -420,12 +420,12 @@
   //   價錢：一律 C.economy.relicPrice（$3,000 一件，FIXLIST 8）；序章／獎勵拿到的只用來算賣回（半價）。要個別定價再在這裡加 price
   //   boost＝出那色時 +1 星（engine outcome；王牌不加）；v4:false＝v4 哪裡都拿不到（engine newRun 濾掉）
   //   icon＝ui.js LAB_ICONS（roguelike.html PIX_ICONS_LV）的鍵；heavy180／numbered／matrix 由 B2 加進 LAB_ICONS
-  //   序章收尾三選一：防塵套／黑膠唱針／洗碟水；菁英、藏家打贏：他丟過的唱片挑一張，或改拿 rewards.relicPool 裡的一件；櫃檯只賣三件加成
+  //   序章收尾三選一：防塵套／黑膠唱針／唱片清潔液；菁英、藏家打贏：他丟過的唱片挑一張，或改拿 rewards.relicPool 裡的一件；櫃檯只賣三件加成
   // ===================================================================
   C.relics = {
     dustcover: { id: 'dustcover', name: '防塵套',     icon: 'dustcover', desc: '每場第一次被剋少扣 1。', note: '防塵套：少扣 1',      tag: '新' },
     stylus:    { id: 'stylus',    name: '黑膠唱針',   icon: 'stylus',    desc: '硬蕊剋中多扣 1。',       note: '黑膠唱針：多扣 1',    tag: '新' },
-    cleaner:   { id: 'cleaner',   name: '洗碟水',     icon: 'cleaner',   desc: '同色同星時你扣他 1。',   note: '洗碟水：他 −1',       tag: '新' },
+    cleaner:   { id: 'cleaner',   name: '唱片清潔液', icon: 'cleaner',   desc: '同色同星時你扣他 1。',   note: '清潔液：他 −1',       tag: '新' },   // v12 M19：原名「洗碟水」（台灣講唱片清潔液）
     obi:       { id: 'obi',       name: '原版側標',   icon: 'obi',       desc: '經典剋中多扣 1。',       note: '原版側標：多扣 1',    tag: '新' },
     testpress: { id: 'testpress', name: '神秘見本盤', icon: 'testpress', desc: '冷門剋中多扣 1。',       note: '神秘見本盤：多扣 1',  tag: '新' },
     // 〔補〕⚠規則：v3 效果靠名牌脾氣，v4 已無脾氣；新效果（第一手他不唬人）等店主決定，預設哪裡都拿不到（SPEC-v4 §2.2.6、§5.7 #7）
@@ -455,7 +455,7 @@
     mat:     { id: 'mat',     name: '軟木唱盤墊',   icon: 'mat',     desc: '他剋不動你時，扣他 2。',   note: '唱盤墊：他 −2',     g2: 'debuff', fx: { blockHit: 2 }, tag: '新' },
     brush:   { id: 'brush',   name: '碳纖維刷',     icon: 'brush',   desc: '達人、藏家少帶一張。', note: '碳纖維刷：他 −1 張', g2: 'debuff', fx: { cut: 1, cutMode: 'rand', cls: ['elite', 'boss'] }, tag: '新' },
     tube:    { id: 'tube',    name: '真空管擴大機', icon: 'tube',    desc: '開打時，他的聲望 −1。',   note: '真空管：他 −1',     g2: 'debuff', fx: { eHp: -1 }, tag: '新' },
-    gauge:   { id: 'gauge',   name: '針壓計',       icon: 'gauge',   desc: '他第一次扣你，品味少 1。', note: '針壓計：品味 −1',  g2: 'debuff', fx: { atkFirst: 1 }, tag: '新' },
+    gauge:   { id: 'gauge',   name: '針壓計',       icon: 'gauge',   desc: '他第一次扣你，品味少 1。', note: '針壓計：少扣 1',   g2: 'debuff', fx: { atkFirst: 1 }, tag: '新' },
     preamp:  { id: 'preamp',  name: '唱頭放大器',   icon: 'preamp',  desc: '連剋兩手，第二手多扣 1。', note: '放大器：多扣 1',    g2: 'cond', fx: { combo: 1 }, tag: '新' },
     rack:    { id: 'rack',    name: '唱片架',       icon: 'rack',    desc: '每打贏 5 位，聲望上限 +1。', note: '唱片架：上限 +1', g2: 'grow', fx: { rack: 5, max: 3 }, tag: '新' },
     cabinet: { id: 'cabinet', name: '音響櫃',       icon: 'cabinet', desc: '配件帶滿三件，剋中多扣 1。', note: '音響櫃：多扣 1',  g2: 'cond', fx: { fullHit: 1, need: 3 }, tag: '新' },   // relic 音響櫃：數的是配件格（側袋不算）
@@ -465,7 +465,7 @@
   // C.gear2：on＝退回開關（false＝新配件哪裡都拿不到、身上的不生效、沒有 rewardTwo＝跟 0907a571a 逐字，sim n60 JSON 驗）。
   //   reward＝菁英／藏家獎勵池多的（只放削弱類）；gear＝攤位（器材行、老闆的倉庫、市集器材、轉蛋）多的；序章三選一、櫃檯照舊不動
   //   rewardTwo＝菁英／藏家獎勵框抽到的都是舊配件時，再用雜湊補一件新的（不取 run.rng；樂歷 Lv10 三選一＝第三件換成新的）
-  //   pref＝自動遊玩（sim、策略）挑配件的分數（舊配件：顏色配件＝包包那色 4 星以上張數、防塵套 3、洗碟水 1）
+  //   pref＝自動遊玩（sim、策略）挑配件的分數（舊配件：顏色配件＝包包那色 4 星以上張數、防塵套 3、清潔液 1）
   //   ui＝畫面字（{n}{k}{max} 由畫面代入；gear2Tag）：hpCut 開場扣他聲望的浮字、rackUp 領獎那行、rackLeft 說明框進度、tagDebuff／tagCost 說明框灰字、tip 第一次拿到削弱類的老闆小提示、
   //     stampBluff 監聽喇叭拆穿那手他封面上的紅章
   C.gear2 = { on: true, rewardTwo: true,
@@ -740,6 +740,19 @@
   //       資深樂評 暴躁 44（多數；暴躁滿 2 位）｜傳說藏家 雀躍（暴躁 39 第一但撞格：吉他手 71%、樂評 58%、藏家 51% 佔比最低 → 第二名雀躍 25）
   //     每格人數：沸騰 2、冷冽 2、暴躁 2、放鬆 1、恍惚 1、頹靡 1、雀躍 1、平靜 0。
   // ===================================================================
+  // 客人會聽什麼（C.v9.duel.rules.kin；engine deckV7）：第 1–5 位拿手挑的七張（v7.decks.ownTo），之後從卡池抽，同一種屬性裡先抽符合下面任何一條的，不夠才抽別的。
+  //   一條裡寫了的都要符合：g 曲風、r 地區、t 頻率（C.tunes）、b 箱子、y1 最晚哪一年。每位每種屬性至少 9 張（check-content 擋）。藏家什麼都收，不列
+  C.guestKin = {
+    copycat: [{ b: ['indiepop', 'indierock'] }, { g: ['pop', 'rock', 'folk'], t: ['languid'] }, { g: ['rock'], t: ['decay'] }],                                   // 文青同好：獨立流行、夢幻、後搖
+    already: [{ g: ['electronic'], t: ['decay', 'calm', 'still', 'crisp', 'languid'] }, { g: ['rock'], t: ['decay'] }],                                        // 社團學長：氛圍、電子、慢的重的
+    needle:  [{ g: ['jazz', 'classical'], y1: 1995 }],                                                                                                         // 音響發燒友：爵士、古典老錄音
+    skip:    [{ g: ['world', 'folk', 'blues', 'soul'], y1: 1989 }, { g: ['jazz'], y1: 1969 }],                                                                 // 二手店老闆：世界、民謠、藍調、靈魂的老片
+    broke:   [{ g: ['rock'], r: ['tw', 'jp'] }, { g: ['rock'], t: ['charge'] }],                                                                               // 地下樂團吉他手：台日搖滾、衝的
+    buyer:   [{ g: ['electronic'], t: ['decay', 'crisp', 'still'] }, { g: ['jazz', 'classical'], t: ['crisp'] }],                                              // 前衛樂迷：噪音、自由爵士、現代音樂
+    label:   [{ g: ['rock', 'jazz', 'electronic', 'folk', 'soul'], r: ['jp'] }, { g: ['rock', 'electronic', 'folk'], r: ['tw'] }, { g: ['rock', 'electronic'], t: ['decay'] }],   // 地下廠牌主理人：日本地下、台灣獨立
+    critic:  [{ g: ['rock'], t: ['boil', 'crisp', 'decay'] }, { g: ['jazz'], t: ['boil', 'crisp', 'charge'] }]                                                 // 資深樂評：迷幻、德國搖滾那一路、自由爵士
+  };
+
   C.enemies = {
     man: {
       id: 'man', name: '男子', spr: 'e0', avatar: null,
@@ -931,7 +944,9 @@
       { id: 'O13', who: '老闆', text: '「特價區那邊，隨便挑三張。」', tag: '店主', act: [walk('p', 'sale')], ui: 'bargain', prompt: '（挑三張。）' },
       { id: 'O14', who: '', text: '你把八張唱片放到櫃檯上。老闆一張一張看過，替你收進紙袋。', tag: '店主',
         pre: [par(walk('p', 'pay'), seq(walk('o', 'counter'), hold('o', null)))],
-        act: [pose('o', 'busy'), { do: 'give', from: 'counter', gap: 250 }, pose('o', null)] },
+        act: [pose('o', 'busy'), { do: 'give', from: 'counter', gap: 250 }, pose('o', null)],
+        // v12 P-4：原本 5.8 秒（前 3 秒是空的黑框、21 聲一樣的聲音）→ 一開口就走、邊走邊放，2.7 秒做完；收進紙袋一張比一張高
+        v10: { pre: [], act: [par(seq(walk('o', 'counter', 108), hold('o', null), pose('o', 'busy')), walk('p', 'pay', 108), seq(wait(600), { do: 'give', from: 'counter', gap: 92, up: 28, pop: true })), pose('o', null)] } },
       { id: 'O15', who: '', text: '你抱著紙袋，心滿意足，往門口走去。', tag: '原句', act: [walk('p', 'leaving')] },
       { id: 'O16', who: '', text: '這時，門開了。', tag: '原句', set: { sprite: { f: '@man' }, put: { f: 'door' }, hide: { f: false }, sil: { f: false }, door: 'open' } },
       // 嗆聲在後走道（門邊）：誰都還不去唱盤
@@ -942,12 +957,12 @@
       { id: 'O20', who: '', text: '老闆不發一語，緩步走出櫃檯，站在兩人之間。', tag: '原句', set: { emote: { p: null } }, act: [walk('o', 'mid', 36)] },
       // 兩顆都是接受：第 0 顆＝老闆帶的教學那場、第 1 顆＝直接打；沒有「轉身離開」。選完照 C.blocking.toDuel 走到唱盤
       { id: 'O21', who: '老闆', text: '「既然雙方都不服氣，不如來一場品味對決如何？」', tag: '原句', ui: 'duel',
-        prompts: ['▶ 接受對決（看向老闆）', '▶ 接受對決（手伸進袋子，準備出招）'], promptSubs: ['', '跳過教學'] }   // promptSubs：按鈕下方的小字（店主 11-12：不接在括號後面）
+        prompts: ['▶ 接受對決（看向老闆）', '▶ 接受對決（手伸進袋子，準備出招）'], promptSubs: ['', '跳過教學'], promptSubs12: ['老闆先教你', '跳過教學'], v10: { br: '，' } }   // promptSubs：按鈕下方的小字（店主 11-12：不接在括號後面）
     ],
     // 序章收尾（贏了男子；人物起點 p duelP、f duelE、o ref）：原版 TUT_EPILOGUE_BEATS 十一句
     //   E4 他真的走出門（走到門口門才晃），地上留一張盤（男子的 drop，Eminem）→ 掉落旁白（C.script.drop，ui.js 在撿起面板前念）→ 撿起面板（沒有敘述標題）
     epilogueWin: [
-      { id: 'E1', who: '', text: '對決結束。店裡安靜了幾秒。', tag: '原句' },
+      { id: 'E1', who: '', text: '對決結束。店裡安靜了幾秒。', tag: '原句', v10: { music: { stop: 900 } } },   // v12 P-6：字寫安靜了，音樂也要停
       { id: 'E2', who: '男子', text: '「……哼。」他把自己的唱片塞回袋子裡，看都不看你一眼。', tag: '原句', act: [face('f', 'p')] },
       { id: 'E3', who: '男子', text: '「搵休督欸丟！」', tag: '原句' },
       { id: 'E4', who: '', text: '門上的鈴鐺又響了一聲。他走了。', tag: '原句',
@@ -959,7 +974,7 @@
       { id: 'E8', who: '老闆', text: '「年輕人，有空再來這邊走走，與大家交流音樂。」', tag: '原句', pre: [walk('o', 'visit'), face('o', 'p')] },
       { id: 'E9', who: '', text: '你正要道謝，門又開了。', tag: '原句', set: { sprite: { f: '@guest' }, put: { f: 'door' }, hide: { f: false }, sil: { f: false }, door: 'open' } },
       { id: 'E10', who: '？？？', text: '「聽說這裡有個新來的，品味不錯？」', tag: '原句', act: [walk('f', 'atdoor'), door('close')] },
-      { id: 'E11', who: '', text: '無止盡的品味試煉，開始了。', tag: '原句', ui: 'map' }
+      { id: 'E11', who: '', text: '無止盡的品味試煉，開始了。', tag: '原句', ui: 'map', v10: { sfx: 'slam' } }
     ],
     // 每輪第 5 位，傳說藏家推門（B2＝原版 BOSS_LINES[0]；出場蓋章＝BOSS_LINES[4]）
     bossEnter: [
@@ -1060,6 +1075,7 @@
       intro: L('讓我看看你的品味有幾兩重。', '原句'),          // BOSS_LINES[0]（roguelike.html:3555）去掉引號
       stampSub: L('三十年的耳朵，不會騙人。', '原句'),      // 出場蓋章的副標
       lose: [L('……這張，送你。三十年前，我也是這樣拿到的。', '新:A')],
+      give: [L('……這張也拿去。放你那裡，才有人聽。', '新'), L('……這張，我找了十年。你好好放。', '新'), L('……又少一張。木箱快空了，我倒不心疼。', '新')],   // 第二次起打倒他：送片那句換一句（ui.js bossDownFlow；第一次照原句）
       win: L('我的木箱裡，沒有一張爛盤。', '原句')
     }
   };
@@ -1423,6 +1439,72 @@
     ]
   };
   C.hintLinesTag = '新';
+  // 接在明指後面的新句（2026-12-23；只有 duel.tell 開著的對決才接，見 engine startDuel）。上面 300 句一個字都沒動；下面 hintFit 會把一部分舊句留給配得上的唱片，所以補這幾句才輪得過來：
+  //   經典＝圈內公認（不講「大家都聽過」：工業噪音、自由爵士也有經典 5）；冷門＝難找、難收（不講「只壓幾張」「沒人聽過」：老歌星、大廠牌的唱片也有冷門 5）；另外幾句是「他做了什麼」
+  C.hintLines.more = {
+    c: [
+      { id: 'c49', text: '「你喜歡的團，都說聽這張長大的。」', form: 'say', tag: '新' },
+      { id: 'c50', text: '「講到這種音樂，第一個就講它。」', form: 'say', tag: '新' },
+      { id: 'c51', text: '「它出了以後，大家都在學它。」', form: 'say', tag: '新' },
+      { id: 'c52', text: '「每本樂評書，都留一頁給它。」', form: 'say', tag: '新' },
+      { id: 'c53', text: '「樂手被問到影響，都會提這張。」', form: 'say', tag: '新' },
+      { id: 'c54', text: '「沒有這張，後面那些團都不會有。」', form: 'say', tag: '新' },
+      { id: 'c55', text: '「每隔幾年，就有人重發一次。」', form: 'say', tag: '新' },
+      { id: 'c56', text: '「當年罵它的人，現在都改口了。」', form: 'say', tag: '新' },
+      { id: 'c57', text: '「逛二手行，老客人都先找這張。」', form: 'say', tag: '新' },
+      { id: 'c58', text: '「採樣它的人，多到可以排隊。」', form: 'say', tag: '新' },
+      { id: 'c59', text: '「聊到這張，店裡每個人都有話說。」', form: 'say', tag: '新' },
+      { id: 'c60', text: '「這張進店，從來不會過夜。」', form: 'say', tag: '新' },
+      { id: 'c61', text: '他把那張立起來，封面對著大家。', form: 'act', tag: '新' },
+      { id: 'c62', text: '他拍拍封面，像在介紹老朋友。', form: 'act', tag: '新' }
+    ],
+    o: [
+      { id: 'o46', text: '「品相這麼好的，我只看過兩次。」', form: 'say', tag: '新' },
+      { id: 'o47', text: '「上架那天，我提早下班去搶的。」', form: 'say', tag: '新' },
+      { id: 'o48', text: '「我加了三個收購群組，才等到它。」', form: 'say', tag: '新' },
+      { id: 'o49', text: '「賣我的老闆，後來一直想買回去。」', form: 'say', tag: '新' },
+      { id: 'o50', text: '「找它的時間，比聽它的時間還久。」', form: 'say', tag: '新' },
+      { id: 'o51', text: '「聽過的人不多，想收的人不少。」', form: 'say', tag: '新' },
+      { id: 'o52', text: '「同一家店，我跑了五趟才買到。」', form: 'say', tag: '新' },
+      { id: 'o53', text: '「這張，我平常不拿給人看的。」', form: 'say', tag: '新' },
+      { id: 'o54', text: '「有人開價，我連回都沒回。」', form: 'say', tag: '新' },
+      { id: 'o55', text: '他戴上白手套，才敢碰那張。', form: 'act', tag: '新' },
+      { id: 'o56', text: '他先看看四周，才把那張拿出來。', form: 'act', tag: '新' },
+      { id: 'o57', text: '他用手遮著標籤，不給你看。', form: 'act', tag: '新' },
+      { id: 'o58', text: '封套上蓋著「見本盤・非賣品」的章。', form: 'act', tag: '新' },   // 換掉 o14「宣傳用」（看不出是冷門）；舊規則照舊講 o14
+      { id: 'o59', text: '「當年只壓了一批，沒有第二批。」', form: 'say', tag: '新' }        // 換掉 o36「只印了一批」（唱片是壓的）
+    ],
+    h: [
+      { id: 'h50', text: '他放下唱針前，先把音量轉小。', form: 'act', tag: '新' },
+      { id: 'h51', text: '他先把旁邊的玻璃杯都收走。', form: 'act', tag: '新' },
+      { id: 'h52', text: '他先跟隔壁說了聲不好意思。', form: 'act', tag: '新' },
+      { id: 'h53', text: '「節拍數到十一，就亂掉了。」', form: 'say', tag: '新' }          // 換掉 h35「數到七」（七拍的流行歌也有）
+    ]
+  };
+  // 句子分兩種（從字面算出來，不另外標）：hintAct＝他做了什麼、唱片長什麼樣（沒開口）；其他＝他開口說的（有「」，或「他說…」）。engine tellOf／pickLine（duel.tell）用
+  C.hintAct = (function () {
+    var out = [], put = function (h) { if (h && h.id && !/^「/.test(h.text) && !/^他(說|壓低聲音)/.test(h.text)) out.push(h.id); };
+    ['c', 'o', 'h'].forEach(function (a) { C.hints[a].forEach(put); C.hintLines.one[a].forEach(put); (C.hintLines.more[a] || []).forEach(put); });
+    return out;
+  })();
+  // 哪一句配得上哪一種唱片（duel.tell；engine hintFacts／pickLine）。沒列＝每一張都配得上。主線審稿 2026-12-23，逐句挑的；試玩的人翻開來笑場的就是這幾種：
+  //   江蕙《酒後的心聲》（官方 116 萬張）配「這張只壓了三百張。」、工業噪音配「早餐店的收音機，天天在放這首。」、電子樂配「薩克斯風吹得像在慘叫。」
+  //   k＝大家都聽過的（原本的冷門、硬蕊都不到 3 星）；s＝大家會跟著唱的（k，而且是流行／靈魂／搖滾／民謠／嘻哈）；r＝真的沒幾個人聽過的（不是流行，原本經典不到 3 或冷門 5 以上）；
+  //   g＝曲風要有其中一種；x＝曲風不能有這些；y0／y1＝年份要在它之後／之前（含）；z＝1 中文唱片才配、0 不是中文唱片才配；no＝不用（翻開封面、看到年份就露餡，或講錯：試壓盤沒有封膜）
+  C.hintFit = {
+    c1: { k: 1 }, c2: { y1: 2016 }, c3: { s: 1 }, c06: { k: 1 }, c07: { k: 1, y1: 2005 }, c08: { s: 1 }, c09: { s: 1 }, c10: { s: 1 }, c11: { s: 1 }, c12: { y1: 2012 }, c13: { k: 1 }, c14: { k: 1, y1: 2005 }, c16: { k: 1 }, c17: { s: 1 },
+    c18: { k: 1 }, c19: { s: 1, z: 1, y1: 1995 }, c20: { s: 1 }, c22: { y1: 1996 }, c23: { g: 'jazz classical blues folk' }, c24: { s: 1 }, c25: { k: 1 }, c26: { no: 1 }, c28: { k: 1 }, c29: { s: 1 }, c30: { s: 1 }, c31: { s: 1 }, c33: { s: 1 },
+    c34: { k: 1 }, c35: { k: 1 }, c36: { y1: 1976 }, c38: { s: 1 }, c40: { k: 1, g: 'rock hiphop pop' }, c42: { s: 1 }, c44: { k: 1 }, c45: { k: 1 }, c46: { s: 1 }, c47: { k: 1 }, c48: { k: 1 }, c49: { y1: 2010 }, c54: { y1: 2010 }, c55: { y1: 2010 }, c56: { y1: 2010 },
+    c58: { g: 'soul jazz hiphop blues world' , y1: 2000 },
+    'c-copycat-2': { k: 1 }, 'c-needle-1': { k: 1, g: 'jazz classical pop soul', x: 'hiphop' }, 'c-skip-2': { k: 1 }, 'c-broke-1': { g: 'rock' }, 'c-broke-2': { g: 'rock' }, 'c-buyer-1': { k: 1 }, 'c-buyer-2': { s: 1 }, 'c-boss-1': { k: 1, y1: 1996 }, 'c-boss-2': { k: 1, y1: 1996 },
+    o2: { r: 1 }, o3: { r: 1 }, o5: { r: 1 }, o06: { r: 1 }, o08: { no: 1 }, o09: { r: 1 }, o10: { z: 0 }, o11: { no: 1 }, o12: { r: 1 }, o13: { no: 1 }, o14: { no: 1 }, o16: { r: 1 }, o18: { r: 1 }, o19: { r: 1 }, o21: { r: 1 }, o22: { r: 1 }, o23: { r: 1 }, o24: { r: 1 }, o27: { no: 1 },
+    o28: { no: 1 }, o30: { r: 1 }, o32: { z: 0 }, o33: { r: 1 }, o34: { r: 1 }, o35: { r: 1 }, o36: { no: 1 }, o58: { z: 0 }, o59: { r: 1 }, o37: { no: 1 }, o38: { no: 1 }, o40: { no: 1 }, o41: { z: 0 }, o43: { r: 1 }, o45: { r: 1 },
+    'o-copycat-1': { z: 0 }, 'o-already-1': { r: 1 }, 'o-broke-1': { r: 1, g: 'rock folk hiphop' }, 'o-broke-2': { r: 1, g: 'rock folk hiphop', y0: 1985 }, 'o-buyer-1': { r: 1 }, 'o-label-1': { r: 1 }, 'o-label-2': { no: 1 }, 'o-critic-1': { r: 1 }, 'o-critic-2': { r: 1 },
+    'o-boss-1': { r: 1 }, 'o-boss-2': { y1: 1996 },
+    h4: { no: 1 }, h07: { g: 'jazz electronic classical', x: 'pop hiphop' }, h12: { g: 'electronic classical', x: 'pop hiphop' }, h13: { no: 1 }, h14: { g: 'rock jazz', x: 'electronic classical' }, h16: { g: 'rock', x: 'jazz classical' }, h17: { g: 'electronic' }, h18: { g: 'jazz' },
+    h19: { g: 'classical electronic jazz' }, h22: { g: 'rock', x: 'electronic jazz classical folk' }, h26: { g: 'jazz' }, h32: { g: 'electronic classical' }, h34: { no: 1 }, h35: { no: 1 }, h53: { g: 'rock jazz' }, h38: { g: 'rock', x: 'jazz classical' }, h40: { g: 'electronic' },
+    'h-broke-1': { g: 'rock' }, 'h-broke-2': { g: 'rock' }, 'h-label-1': { no: 1 }, 'h-boss-2': { y1: 1996 }
+  };
 
   // ===================================================================
   // 一次性老闆小提示（每種一輩子只出一次，不擋點擊，5 秒；≤20 字）。鍵＝duel.js hooks.hint(id) 的 id。
@@ -1887,7 +1969,7 @@
   //   多的幾點幾乎全來自戰利品列的錢（不收、紅包；全歸 0＝28.2%）→ 不收 $400→$200（寶箱、挖寶攤同；撿來的賣回照「＝不收」也是 $200）、紅包 12%→6%：31.9%
   C.waveC = {
     loot: { on: true, n: 3, gold: 0.15, packet: 0.06, packetCash: 0.7, packetLexp: 15, skipCash: 200 },
-    chest: { on: true, n: 3, apex: 0.08, gold: 0.30, pity: 5, dareN: 4, dareCash: 5000, skipCash: 200 },
+    chest: { on: true, n: 3, apex: 0.08, gold: 0.30, pity: 5, dareN: 4, dareCash: 5000, skipCash: 200, sure9: true },   // sure9：新牌桌那一趟，木箱至少一張好貨、至少一張會讓背包變強（v143）
     pools: { goldPlus: 2, goldMin: 10, goldCap: 12, goodPlus: 1, goodMin: 9, goodCap: 12, powerMin: 6, powerCap: 11, colorMin: 30 },
     stall: {
       on: true,
@@ -1903,12 +1985,13 @@
       // v6 第 7 條 挖寶攤盲挑（店主 11-28「挖寶箱翻盤只能抽一張，而且最好是王牌等級，選定後才揭曉答案」）：三張蓋著、背面露顏色（＋金邊），只能挑一張、挑了才翻、不能再翻；
       //   star＝每張背面那色至少 5 星（一般唱片最高 5 星；王牌 7 星是老闆送的那張，不進攤）；那色那池少於 min 張就降戰力門檻；est＝策略估值的樣本張數（sim 量法：scratchpad v6/s1/dig.md）
       blind: { on: true, star: 5, min: 12, est: 8 },
+      name9: 3,                                                    // v143 新牌桌那一趟：那一色對得上攤名的有這麼多張以上，就一定從裡面抽（0＝照舊只是權重 ×3；engine digDeal）
       digNames: [                                                  // 攤名＝曲風／地區 ×3（不是篩選）；lit＝店裡跟著亮的箱（shops/dip.json prop id）
         { id: 'jazzTeacher', genres: ['jazz'], lit: ['crate-jazz'] },
         { id: 'bandRoom', genres: ['rock'], lit: ['isl-0a'] },
         { id: 'djAbroad', genres: ['electronic', 'hiphop'], lit: ['isl-0b', 'isl-1b'] },
         { id: 'oldRadio', region: ['tw', 'zh'], lit: ['crate-tw'] },
-        { id: 'grandpa', genres: ['pop', 'soul', 'blues'], lit: ['isl-1a', 'winbin'] },
+        { id: 'grandpa', genres: ['pop', 'soul', 'blues'], y9: 1979, r9: 'xx', lit: ['isl-1a', 'winbin'] },   // y9／r9：新牌桌那一趟「西洋老歌」只收 1979 以前、西洋的
         { id: 'classicalStudy', genres: ['classical'], lit: ['isl-2b'] },
         { id: 'backpacker', genres: ['world'], lit: ['isl-3a'] },
         { id: 'closedShop', lit: [] }],                            // 不加權
@@ -1930,7 +2013,7 @@
         drinks: { tea: RW ? { hp: 7, price: 0, wash: 1, plus: 1 } : { hp: 2, price: 0 }, coffee: { def: 1, n: 3, price: 1500 }, sorghum: { atk: 1, n: 2, pen: 1, price: 2000 } }, studioMax: 3,
         // 第 I 波 I-3b 市集新攤（SPEC-I §6.3；契約 wave-i/build3b/CONTRACT.md）：newStalls＝唱片醫生、飲料攤的熱美式／高粱、小物攤的轉蛋機一起開關
         //   （11-27 出貨 true；engine 預設 false＝一切逐字 I-3a；?newstalls=0／sim --newstalls off 看關著的樣子）。關著時 doctor、gacha、drinks 的 coffee／sorghum 一個都不讀
-        //   doctor 唱片醫生：w 權重（每趟第 from 個市集起才抽得到）；wash＝那張聽膩全清、耐聽回滿；press＝只能壓這一輪新到的（run.lineupFresh）、挑一軸 +star 星（最多到 cap）、
+        //   doctor 唱片醫生：w 權重（每趟第 from 個市集起才抽得到）；wash＝那張聽膩全清、耐聽回滿；press＝只能壓這一輪新到的（run.lineupFresh；整包輪流的一趟＝剛打完那五位之間拿的＋這個市集剛拿的，engine docFresh）、挑一軸 +star 星（最多到 cap）、
         //     每張 1 次、每趟 pressMax 張；一次進攤最多 acts 個動作
         //   drinks：coffee 熱美式＝接下來 n 位底氣 +def；sorghum 高粱＝接下來 n 位品味 +atk，但每位第一次被剋多扣 pen（跟流派代價同一步、取大不相加）；同時只有一杯在作用（新點的取代舊的）
         //   gacha 轉蛋機（小物攤右半）：一次進攤最多轉 price.length 次（第 1 次 $1,000、第 2 次 $2,000）；六格各 1/6：
@@ -2060,6 +2143,7 @@
       mkDemoAuto: '收攤前順手錄了一段 demo。樂歷 +{n}',             // 收攤時錄音室還沒去（自動錄 demo）
       // I-3a 修正棒（11-22 審查）：時段說清楚（格子角落小月亮＝用 1 個時段；「免費」只留給不用時段的攤）、挖寶要點、算命翻滿可以直接收攤、寄賣不重疊
       mkSlotWord: '時段',                                           // 頂列月亮前面
+      mkLiveUpS: '樂歷 Lv {n}！結束後點天賦',                          // 上面那句還是放不下（360 寬、錢五位數）
       mkLiveUp: '樂歷 Lv {n}！這趟結束可點天賦',                       // 頂列樂歷細條跨一級那一刻（careerUi.liveUp 的短版；中繼點 4 顆月亮時原句放不下）
       mkSlotCost: '用 1 個時段',                                    // 扣時段的格子角落小月亮（讀屏）
       mkNoCost: '不花錢',                                           // 扣時段、不花錢的格子第二行（挖寶、倉庫、飲料；原本寫「免費」跟免費攤撞）
@@ -2110,6 +2194,149 @@
       grandpa: '阿公的西洋老歌', classicalStudy: '古典樂迷的書房', backpacker: '背包客的世界音樂', closedShop: '收掉的小唱片行' }
   };
   C.waveCTag = '新';
+
+  // ===================================================================
+  // v12 M 線：市集、櫃檯、委託、規則頁的新字（只有新牌桌那一趟讀＝run.v9；?v9=0 與舊存檔照舊讀 C.waveC.ui／C.shopUi／C.v8.ui／C.rules，一個字都不變）。
+  //   登記在 dev/v9/build/NEWTEXT-shop.md；{x} 由畫面代入（錢先過 E.moneyText；數字一律照引擎快照，不寫死）。每一條字 ≤30（不算 {x}）；檢查在 tools/lint-copy.mjs「v12・市集與櫃檯」
+  // ===================================================================
+  C.shop12 = {
+    // 市集每一攤名字下面那行：去了會得到什麼（S-08；≤8 字、{n}＝照引擎的數字）。snack 聲望沒滿／snackWash 聲望滿了但有唱片聽膩／snackFull 都滿了
+    gets: { dig: '挑一張唱片', fortune: '答一題，翻一張籤', snack: '聲望 +{n}', snackWash: '耐聽回滿一張', snackFull: '聲望滿了', gear: '配件、轉蛋', gear0: '買配件', warehouse: '白拿一件配件', warehouseRec: '白拿一張唱片',   // relic（發燒配件）
+      doctor: '洗、重壓、整新', trade: '買賣唱片', market: '唱片、配件、福袋', gig: '門票，換樂歷', gigFull: '門票不算樂歷了', promo: '樂歷 +{n}', consign: '寄一張，兩輪後換', consignGet: '領一張金邊盤', home: '樂歷 +{n}', studio: '樂歷 +{n}', dare: '接了變難，獎更大' },   // relic
+    ui: {
+      // 市集第一次（S-08）：mkHint 後面再一句（{z}＝這一場幾個時段的國字）；收攤寫剩幾個時段；聲望低又沒喝茶就要收攤先問
+      moons: '{z}個月亮逛{z}攤。\n沒逛完的，一個換 ${n}。',
+      leave: '收攤回店（剩 {n} 個時段，+${m}）',
+      teaAsk: '還有 {k} 個時段沒用。聲望 {hp}/{max}，先去喝杯茶？', teaGo: '去喝茶',
+      // 要付錢的頁（S-03、S-13）：點一下＝選，底下那顆寫清楚價錢的再按一次才付
+      info: '唱片資訊',                                             // 封面右下角 ⓘ（讀屏）
+      pickOne: '先點一張',                                          // 還沒選：付錢那顆灰著、寫這句
+      pickItem: '先點一件',
+      buy: '買 ${n}',
+      lack: '還差 ${n}',                                            // 選了買不起的：付錢那顆灰著、寫還差多少
+      lackSell: '賣掉一件還差 ${n}',                                // 配件滿三件：已經算進賣一件舊的那筆錢還是不夠（v143：只寫「還差 $500」，數字看起來是錯的）
+      gotRec: '《{album}》進背包。', homeDone: '今天店裡放《{album}》。',   // 不花錢拿到一張（倉庫、福袋、寄賣領回）、店裡唱盤放好了：吐司一句（v143：原本直接跳回攤位格，沒說拿到什麼）
+      got: '收進背包了',                                            // 剛買的、剛拆的那一張（S-14：不寫「背包裡有了」，不然以為買重複）
+      relNew: '換來', relBack: '放回這件', relBuy: '買「{name}」${n}', relTake: '拿「{name}」',   // 配件滿三件要換掉一件的那張單子：最上面寫換來哪一件；點一件舊的，底下那顆寫賣掉（或放回去）、換來什麼
+      buyDrop: '先賣一件舊的',                                      // 配件滿三件：付錢那顆底下的小字
+      // 同業調貨、黑膠特賣「賣唱片給他」：老闆送的、櫃裡帶來的不列在這裡
+      sellOpen: '賣唱片給他',
+      sellWho: '要賣哪幾張？老闆送的、帶來的不賣他。',
+      sellNone: '老闆送的、櫃裡帶來的不賣他，沒別張了。',
+      sellGo: '賣 ${n}', sellGoN: '賣 {k} 張 ${n}',
+      soldN: '賣掉 {k} 張，+${n}',
+      // 飲料攤、小物攤、老闆的倉庫、寄賣（同一套：先點、再按）
+      pickCup: '先點一杯', drink: '喝這杯', drinkN: '喝這杯 ${n}', teaIdle: '現在喝了沒用',   // teaIdle：聲望滿、唱片也都不膩（灰著，不讓人白白用掉一個時段）
+      takeItem: '拿這件', whRec: '倉庫翻到的，挑一張帶走。',
+      gacha: '轉一顆', gearOnce: '這攤一次只能買一件。',
+      gachaGood: '好的：金邊盤、${n}、配件、聲望回滿。',              // 轉蛋裡有什麼（投錢之前就寫；數字照 fair.gacha；relic＝配件那格）
+      gachaBad: '壞的：空蛋聲望少 {h}、下一位客人品味 +{a}。',
+      consignWhy: '寄了就不在背包裡。兩輪後，三張金邊盤挑一張。',
+      consignGo: '寄這張', consigned: '《{album}》寄在這裡了。',
+      // 唱片醫生（S-09）：點一件事，底下那行寫付了會怎樣，再按一次才付；錢不夠也看得到
+      docWash: '洗', docPress: '重壓', docMint: '整新',
+      docPickN: '先點一件事（這次能做 {n} 件）', docLeave: '不做了（剩 {n} 件）',
+      docPick: '先點一件事',
+      docWorn: '聽膩了，少 {n} 星', docWear: '再放 {n} 次會聽膩', docFresh: '這一輪新到的', docPressed: '壓過了',   // 清潔墊上那張現在怎樣
+      washFx: '聽膩少的 {n} 星補回來，再放 {g} 次才會聽膩。',
+      washFx0: '耐聽回滿：再放 {g} 次才會聽膩。',
+      washNo: '這張還沒聽膩，不用洗。',
+      washGo: '洗 ${n}',
+      pressFx: '哪一種加 {k} 星？這一趟都有效。',
+      pressNo: '只能壓這一輪新到的，挑一種加 {k} 星。',
+      pressDone: '這張壓過了，一張只壓一次。',
+      pressMax: '這一趟已經壓滿 {n} 張了。',
+      pressAx: '{attr} {a}→{b}', pressCap: '{attr} {a} 滿了',
+      pressGo: '重壓 ${n}', pressPick: '先點一種',
+      mintFx: '變成{tag}：{fx}。適合拿來擋。',
+      mintFrom: '原本的{from}會不見。',
+      mintHas: '這張已經是{tag}了。', mintMax: '這次只能整新 {n} 張。',
+      mintGo: '整新 ${n}',
+      // 算命（S-09）：翻完停住，再翻要另外按一次
+      flipMore: '再翻一張（${n}）', flipMoreFree: '再翻一張（免費）', flipNo: '不用了',
+      flipWhy: '再翻一張，多知道一件客人的事。', flipHeard: '『{a}』啊。來，看這張。', slipTop: '王牌以外，達人最大的一張：《{album}》',   // flipHeard＝答完題阿姨接的那句（{a}＝你選的那個答案的前半句）
+      flipOmen: '第 3 張可能是凶籤：有一位客人品味 +{n}。',
+      // 挖寶、錄音室、公關片、門票
+      digGold: '好貨',                                              // 金框那張
+      recNow: '錄音中', recGot: '錄了一段 demo，樂歷 +{n}',
+      promoWhy: '唱片公司寄來試聽的。收進唱片櫃，不進背包。',
+      gigWhy: '聽現場長樂歷。這一趟用不到，下一趟更好打。',
+      gigRoom: '每張樂歷 +{per}，票一張比一張貴。今天還能算 {n} 張。', gigFull: '今天再買門票，樂歷也不會多了。'   // v143：加號只能加到還能算的張數（原本錢花了、樂歷卻不算）
+    },
+    // 店裡的箱子、盲選、櫃檯（S-13、S-14、TP24；econ.js n9() 的一趟）
+    econ: {
+      rotate: '客人走了就換一排',                                   // 打開箱子：區名下面那行灰字（引擎 shelve：每位客人之間換一排）
+      lack: '還差 ${n}',                                            // 買不起：鈕變成灰底的一行字（底下照舊寫價錢、去櫃檯賣唱片）
+      lackSell: '賣掉一件還差 ${n}',                                // 同上，配件滿三件、已經算進賣一件舊的那筆錢
+      blindSub: '一包一張',                                         // 盲選「買下拆開」底下的小字
+      pick: '先點一件', swapSub: '換主修', shortSub: '錢不夠，先賣一件舊的 +${n}',   // 櫃檯配件：還沒點；撞主修那件底下的小字（relic）；錢不夠、賣一件舊的就夠（原本只寫「先賣一件」，看不出是錢不夠；v143 試玩）
+      sellNote: '半價收，可以一次挑好幾張。',                        // 賣給老闆：上面那行（有送的、帶來的再接 sellBack）
+      sellBack: '寫「交還老闆」的沒有錢。',
+      sellPick: '先點要賣的',
+      sellRec: '先賣唱片', sellGear: '先賣配件', gearBack: '一件 +${n}',   // 櫃檯配件（relic），錢不夠：背包裡的唱片賣一賣就夠＝帶你去賣；賣一件舊配件也夠＝兩顆都給
+      goal: '還差 ${n}，挑幾張賣掉。', goalOk: '這樣就夠了。',        // 為了買那件配件去賣唱片：上面那行（邊勾邊少）；勾夠了
+      more: '下面還有 {k} 張 ▼',                                    // 清單比畫面長、下一排整排藏在下面：賣給老闆、委託換籤那條空的底行；背包、帶走一張、市集的面板底邊（ui.js moreCue）
+      backLine: '沒有錢，這一趟拿不回來。'                            // 挑了老闆送的、帶來的那張：底下那行（鈕是「交還老闆」）
+    },
+    // 熟客委託（S-10；ui.js askNow／askBarTap／v8FirstSay、econ.js askHTML）：{ini}＝名字開頭、{tag}／{from}＝籤名、{fx}＝engine v8TagInfo 的效果、{n}＝實付
+    ask: {
+      owner: '熟客託我找一張，點下面那條。',                          // 第一次有委託：老闆那句（那一條同時圈起來）
+      ownerCmp: '熟客託我找一張，點下面那格。',                       // 矮螢幕那一條收成「下一位」左邊一格
+      // 第三句：名字開頭可能是歌手也可能是團名 → 拿掉「樂手」兩個字；一定要講是「藝人」（主線試玩：老陳要 60 年代的古典、「M」開頭，《Massenet: Werther》1969 就在同一箱，買了才知道他講的是藝人）
+      ini: { xiaoyu: '歌手還是團名，我只記得是「{ini}」開頭。', akai: '藝人是「{ini}」開頭的，這個我確定。', datou: '藝人……「{ini}」開頭，對，就是這個。',
+        afang: '藝人好像是「{ini}」開頭。', laochen: '藝人是「{ini}」開頭，我只記得這個。', zhoujie: '藝人「{ini}」開頭，其他就看你了。' },
+      why: '找到交給老闆：錢退你，再挑一張換成{tag}。這一輪內有效。',   // 細條那顆泡泡最下面（每一段都在）
+      got: '找到{name}要的那張了，點這裡交。',                        // 買到還沒決定交不交：細條
+      giveSub: '退你 ${n}，\n挑一張換成{tag}', giveSub0: '退你 ${n}',   // 「交給老闆」底下的小字（giveSub0：背包裡沒有能換的）
+      keepSub: '收進背包，\n委託就結束',
+      fx: '{tag}：{fx}。{fit}',                                      // 挑之前先寫換了會怎樣
+      fit: { mint: '適合拿來擋。', first: '適合拿來剋他。' },           // 簽名的效果句已經說完了，不接
+      from: '原本的{from}會不見。', prev: '上一步', go: '就換這張',
+      back: '{name}把 ${n} 還你。'
+    },
+    // 發燒配件的說明（S-15）：櫃檯、小物攤、倉庫、領獎、身上那排、對決裡點圖示＝「誰做什麼、扣誰」那一句（ui.js／econ.js 的 relicOf 疊上去；切磋與 ?v9=0 照舊讀 C.v7.relics.text／C.relics）。
+    //   數字照引擎逐件核對過（v7 那一組 → C.relics[id].fx → engine CFG；check-content「shop12」每一句都重比）。每句 ≤26 字、不佔三件的寫明
+    gear: {
+      dustcover: '每場第一次被剋，你少扣 2。',
+      stylus: '你用硬蕊剋中，多扣他 2。',
+      cleaner: '跟他出一樣的屬性，比星沒輸就多扣他 3。',
+      obi: '你用經典剋中，多扣他 2。',
+      testpress: '你用冷門剋中，多扣他 2。',
+      boost_c: '你出經典就 +1 星，王牌不算。',
+      boost_o: '你出冷門就 +1 星，王牌不算。',
+      boost_h: '你出硬蕊就 +1 星，王牌不算。',
+      sleeve: '台上多放一張可以出，不佔三件的位子。',
+      monitor: '他第一次唬你，扣他 2；每次被你看穿，再扣 2。',
+      loupe: '達人、藏家一開場，聲望就先少 2。',
+      mat: '他剋你，但你的星數沒比他少：反扣他 3。',
+      brush: '每位客人都少帶一張唱片。',
+      tube: '每場一開打，他的聲望先少 1。',
+      gauge: '每場他第一次扣你，你少扣 1。',
+      preamp: '連兩手剋中，第二手多扣他 1，第三手起多扣 2。',
+      rack: '帶著它，每打贏 5 位，聲望上限 +1，最多 +3。',
+      cabinet: '配件帶滿三件（它也算），剋中多扣他 1。',   // relic（音響櫃）
+      diamond: '你剋中，多扣他 2；你被剋，也多扣你 2。',
+      washer: '你用聽膩的唱片剋中，多扣他 3。'
+    },
+    // 第二趟起「從哪裡開始？」（MERGED 37；stalls.js cpPick）：每顆鈕第二行寫會怎樣（{k}、{m}＝engine draftPlan）、底下一行灰字；shut＝這一階本來打贏就開下一階、可是從這裡開不算（engine TRIAL_OPEN_FROM）
+    start: { first: '樂歷拿最多', at: '先補 {k} 張、升 {m} 級，第一個就是傳說藏家', shut: '從這裡開始，打贏也不開下一階', note: '背包重新來，樂歷從那一位開始算。' },
+    // 唱片封面角落那行小字（C.v8.ui.tipTag／fx.sign 的新牌桌寫法；ui.js v8TipText、v8C）：第一次看到時老闆那句、「簽名」的效果句（近全新是品相、簽名才算來歷，原句兩種都叫「來歷」）
+    tag: { tip: '封面角落有小字的，打起來不一樣。', sign: '剋中他，王牌能再播一次' },
+    // 規則頁（「?」）六行底下補的那幾行（S-16）：只有新牌桌（ui.js rx12HTML；切磋與 ?v9=0 照舊那幾段）。k＝左邊的小標。六行、「為什麼這樣剋」一個字都不動。
+    //   還沒遇到的不寫：序章只寫「怎麼出」；打贏第 1 位起多「補聲望」「品味」「底氣」；有唱片快聽膩了才寫「聽膩」；有開打換一張（樂歷 Lv 3）才寫「換片」。
+    //   他會換＝C.v9.duel.ui.rule、台上＝deckRule、換片＝swapRule、聽膩＝deckWear、配件＝C.rules.relics 冒號後面那半句（同一份字，不另外寫）；{go}＝大封面上那顆鈕、{n}{e}{b}＝打贏一般客人／達人／藏家回幾（照這一趟的試煉階級）
+    rules: {
+      k: { open: '怎麼出', tags: '標籤', may: '他會換', deck: '台上', swap: '換片', wear: '聽膩', heal: '補聲望', lose: '輸了', atk: '品味', def: '底氣', relic: '配件' },   // relic＝發燒配件那一行
+      open: '點一張打開，再按「{go}」。按 ⓘ 看唱片資訊。',
+      tags: { win: '剋得到', hard: '差太多星', tie: '比星數', lose: '你被扣' },
+      heal: '打贏回 {n}；達人 {e}、藏家 {b}。市集的冬瓜茶也能補。',
+      heal0: '打贏達人 {e}、藏家 {b}，別人不回。冬瓜茶也能補。',
+      lose: '這一趟就結束；老闆說情，一輪能重打一次。',
+      atk: '你剋中他就多扣；他扣到你也多扣。',
+      def: '被扣時少扣，最多擋一半。'
+    }
+  };
+  C.shop12Tag = '新';
 
   // ===================================================================
   // 第 D 波：樂歷（局外成長；SPEC-D §2、§4.1，scratchpad v5/wave-d）——預設就開。engine.js CAREER 是同一份預設，careerCfg 逐層合併（物件逐鍵、陣列整個換）
@@ -2219,6 +2446,48 @@
     }
   };
   C.careerTag = '新';
+
+  // ===================================================================
+  // 一趟的流程（v143，S 線；規格 S-04～S-18）：輸了之後、結算、帶走一張、來客、一次一件新事、第二趟。
+  //   只有新牌桌（C.v9.ace 開著＝ui.js ace10()）讀這一塊；?v9=0 照舊用 C.trial.ui、C.career.ui… 原本那幾句。{x} 由畫面代入。
+  //   新字，登記 dev/v9/build/NEWTEXT-shop.md（tag＝C.flowTag）。
+  // ===================================================================
+  C.flow = {
+    ui: {
+      // 輸了之後（S-04）：三顆，每顆底下一行小字。{hp}＝你這一場從幾分開始（引擎：開打前的聲望）
+      retry: { go: '▶ 再一場（這一輪只有一次）', shop: '▶ 先回店裡準備', end: '到這裡就好', goSub: '你從聲望 {hp} 開始，他補滿', shopSub: '同一位客人等你，花錢換唱片再打', endSub: '這一趟就結束', endAsk: '再按一次，這一趟就結束' },
+      againSay: '不急，他等你。先去櫃檯、箱子看看。',                 // 先回店裡：老闆第一次說
+      record: '破紀錄！',                                            // 打贏的大章底下那顆小章：這一位贏了就比最遠紀錄多走一位（對決頂欄一直寫「再贏 1 位破紀錄」，贏了卻沒有人講）
+      againSub: '同一位客人等你', againCur: '再打一次', nextAgain: '再打一次：第 {n} 位　{name} ▸',   // 回到店裡：名單那行、最下面那顆
+      retryLeft: '輸了還能再打 {n} 次', retrySpare: '・備用 {n} 次', retryPlea: '輸了還能用備用說情 {n} 次', retryNone: '輸了這一趟就結束',
+      // 結算頁（S-05）：第一行＝最後一手誰出什麼、扣多少（引擎的數字）；better＝在那一手開始前的盤面上，用引擎把台上每一張每一種屬性各出一次，真的比較好才寫
+      end: {
+        lose: '最後一手他出{a} {s} 剋你，扣 {n}', loseAce: '最後一手他出王牌{a} {s} 剋你，扣 {n}', same: '最後一手都出{a}，他 {s} 你 {p}，扣 {n}', gap: '最後一手他出{a} {s}，你 {p} 星剋不動，扣 {n}', other: '最後一手扣 {n}', left: '，那時你只剩 {hp}。',
+        betterIt: '那張《{album}》改出{a}就剋得到。', better: '台上那張《{album}》出{a}就剋得到。', starIt: '那張《{album}》改出{a}，就比他高。', star: '台上那張《{album}》出{a}，就比他高。', tieIt: '那張《{album}》改出{a}，就打平。', tie: '台上那張《{album}》出{a}，就打平。',
+        by: '輸給「{name}」', byHp: '輸給「{name}」，他只剩 {n} 聲望', flip: '第 {k} 手被他翻盤',
+        reached: '走到', streak: '最多連贏', taken: '收了',
+        tonight: '今晚的唱片', most: '今晚放最多次', mostN: '{n} 次', mostW: '{n} 次・放到聽膩', best: '最得意的一手', bestT: '《{p}》贏了《{e}》', bestN: '扣他 {n}', bestRead: '看穿他，扣他 {n}', bestUp: '{p} 星贏 {e} 星，扣他 {n}', last: '最後一張',
+        wornOne: '《{album}》聽膩了', wornN: '{k} 張聽膩了',
+        wearFirst: '這張你太常放，有點聽膩了。去市集喝杯冬瓜茶就好。'   // 第一次聽膩（領獎畫面，老闆）：跟 C.wear.ui.first 同一件事，短兩個字，泡泡剛好斷在句號
+      },
+      keepSub: '收進唱片櫃，下一趟可以帶來開局。', keepWarn: '還沒挑一張帶走，再按一次就不帶了',
+      // 帶走一張、唱片櫃（S-06）。keepStar：量過 98 張，客人那張主打高的 69、一樣 18、低 11（v7.decks.main 照位數壓），所以寫「會差一點」，不寫「高一點」
+      keepStar: '星數照原本的算，跟客人手上那張會差一點。', keepBuy: '花錢買的不列。', keepDone: '收進唱片櫃了，下一趟可以帶來開局。', keepOk: '收進唱片櫃', nextBring: '下一趟就能帶',
+      // 來客與頭像（S-07）。eliteRelic：引擎＝達人那場獎金比一般客人高、領獎時唱片或配件挑一樣（need 'cardOrRelic'）；bossFirst 的 {n}＝這一輪藏家帶的那張的星數；一輩子只講一次
+      seven: '帶 {n} 星', eliteRelic: '達人：難一點。贏了錢更多，也能改拿一件配件。', flat: '品味 0、底氣 0：照星數扣。',
+      cpShort: '離中繼點 {n} 位', cpInfo: '中繼點：走到那裡，下一趟可以從那裡開始。', retryInfo: '輸了，老闆會幫你說情，同一位再打一次，一輪一次。', retryUsed: '這一輪的用掉了。', cpToast: '中繼點：第 {n} 位。下一趟可以從這裡開始。',
+      bossSay: '他是藏家，手上有 {n} 星。贏了，木箱給你挑。',
+      // 一次一件新事（S-11、S-17）：回到店裡老闆講的，一位最多一句、等點。ace2Say 旁邊放小封面（點了開「帶哪一張？」），ace2Sub 是封面下的小字；tierSay＝剛解鎖的那一派、下一趟第 1 位開打前講一次；
+      //   profSay＝第一次解鎖某派送的兩個章（引擎 profFirst.stamps），開木箱那頁不講了，之後回店裡空下來才講
+      ace2Say: '你常播那張。《{album}》也拿去聽聽。', ace2Sub: '點封面，挑要帶哪一張', tierSay: '{name}開了，想換就點我。', swapSay: '想換王牌，點我。', sellSay: '背包越塞越滿？拿來櫃檯賣給我，半價。',
+      profSay: '{name}的章，我先幫你蓋兩個。樂歷頁看得到。',
+      // 樂歷頁（S-17）：what 接在「改了下一趟開局才算」前面；favHow＝本命空格底下（{n}＝要本命的那一排有幾格）；pick／pickFav＝有點數、又有東西點得下去（別格還點不下去＝先挑本命）。fastTip＝第一趟結束講一次
+      tal: { what: '玩越多趟，樂歷越高，下一趟開局多一點東西。', favHow: '挑一箱，下面 {n} 格都照這一箱給。', pick: '有 {n} 點，先挑一格。', pickFav: '有 {n} 點，先挑一箱當本命。' },
+      fastTip: '下一趟想快一點：按暫停，打開「動畫加速」。',
+      encOld: '切磋照舊玩法：他只給一句提示。'                       // 切磋的邀請單（切磋還是舊的台子：他的唱片蓋著、一句提示）
+    }
+  };
+  C.flowTag = '新';
 
   // ===================================================================
   // 頂點卡純輔助卡試做（店主 11-15「三流派先各挑十～二十張賦予特殊能力試試看；純輔助卡，不是七星卡」；只在網址 ?apex=1 生效）。
@@ -3708,7 +3977,7 @@
         sleeve: { handPlus: 1 }
       },
       text: {
-        cleaner:   { desc: '同色沒輸，多扣他 3。', note: '洗碟水：他 −3' },
+        cleaner:   { desc: '同色沒輸，多扣他 3。', note: '清潔液：他 −3' },
         monitor:   { desc: '第一次唬人扣 2，看穿多扣 2。', note: '監聽喇叭：唬人 −2', notes: { caughtHit: '監聽喇叭：看穿 −2' } },
         preamp:    { desc: '連剋第二手多扣 1、之後 2。', note: '放大器：多扣 1', notes: { combo3: '放大器：多扣 2' } },
         mat:       { desc: '被剋但星數沒輸，反扣他 3。', note: '唱盤墊：反扣 3' },
@@ -3872,7 +4141,12 @@
     //   noCap    不限手數（店主 2026-12-22「取消六手的限制」）：打到有人聲望歸零；他出掉的那張（王牌以外）回他牌堆底、輪到再抽上來。沒有數字
     //   board    新牌桌畫面（duel.js .dl.v9b；引擎不讀、沒有數字）：要 raise 也開著（engine v9Raise）才畫；關掉＝規則照新的、畫面用舊的（除錯用）。序章那一場看這一趟的 run.v9
     duel: {
-      rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true, board: true, deck: true, mix: true, noCap: true },
+      rules:  { raise: true, may: true, noHalf: true, hideFrom: true, noneFrom: true, readFrom: true, first: true, demo: true, arc: true, board: true, deck: true, mix: true, noCap: true, tell: true, kin: true },
+      // tell（2026-12-23；店主「確保流程順利 好玩有趣」；裁定 RULINGS 103 起）：嘴巴講的可能唬你，手上做的騙不了人——「他做了什麼」的提示句（C.hintAct）只在他照實出的那一手出現；
+      //   p＝照實的那一手有多少機會用這種句子（0.45：這種句子出現的次數跟以前一樣多，大約五手一次，差別是現在它一定是真的）。
+      //   另外每一句只配得上的唱片才用（C.hintFit）：工業噪音不會再配「早餐店的收音機，天天在放這首」、江蕙不會再配「這張只壓了三百張」。他出什麼、騙不騙，一個都沒動
+      tell:   { p: 0.45 },
+      // kin（2026-12-23，RULINGS 110）：客人掏出來的唱片像他這個人——音響發燒友拿爵士與古典、地下樂團吉他手拿台灣日本搖滾（清單＝C.guestKin；手挑的七張在第 1–5 位照舊先出）。只換哪一張，星數照舊；難度量過沒變
       // honest、may.decoy、read.start／step、arc.hpAdd：量尺那一棒照 SPEC 1-4 的尺調過（起點＝SPEC 1-3；每一輪的數字見 dev/v9/build/MEASURE.md）
       may:    { decoy: { 1: 0.35, 3: 0.5, 6: 1.0 } },          // 第幾位起 → 他照舉的出時，掛一張假「也可能」的機會（取不超過這一位的最大那個鍵）
       hint:   { noneFrom: 16 },
@@ -3880,7 +4154,7 @@
       read:   { from: 6, start: 0.25, step: 0 },        // 第 6 位起讀你一直是 0.25、不爬到原曲線（可猜度：讀你高，也可能的真假就跟你上一手怎麼出綁在一起）
       first:  { guest: 1, hand: 1 },
       demo:   { guest: 1, fromHand: 2, toHand: 4 },
-      mix:    { p: { 1: 0.5, 3: 0.7, 6: 0.8 }, echo: 0.55, trick: { 1: 2.0, 2: 1.25, 3: 1.05, 6: 2.2 }, vary: { 1: 0.4, 3: 0.45, 6: 0.5 }, cap: 0.5, keep: 3 },
+      mix:    { p: { 1: 0.5, 3: 0.7, 6: 0.8 }, echo: 0.55, trick: { 1: 2.0, 2: 1.25, 3: 1.05, 6: 2.2 }, vary: { 1: 0.4, 3: 0.45, 6: 0.5 }, cap: 0.5, keep: 3, same: 4 },   // same＝同一種連說到這麼多手，下一手手上有別種就換一種說
       deck:   { back: 1 },                              // 整包輪流：換輪時每張唱片的耐聽回幾格（一整輪沒出過的照樣回滿）；規則卡 ui.deckWear 的數字要一樣
       honest: { 1: 0.75, 2: 0.62, 3: 0.48, 4: 0.50, 5: 0.50 },
       //   arc：第 1–5 位（易、走多遠 v9label）＋第 6–10 位每位 +2、第 11–100 位 +4（讀你壓低之後把 v9label、v9reader 拉回原本的深度）。
@@ -3892,7 +4166,7 @@
       //   原本「話少」（只說一半的提示多 10%）在 noHalf 開著時沒有東西可以加，效果改成他偷換牌的機會多一成（engine trialGuest）；
       //   「不說」字不動，效果改成不舉牌的手多、而且第 6 位就有
       //   新牌桌（board；dev/v9/build/NEWTEXT-duel.md 畫面那一段）：raise＝舉的那張封套上緣的小旗、may＝掛著也可能那張的小旗；
-      //   word＝手牌屬性標底下的詞（engine v9Word 的 win／tie／lose；'unk'＝蓋著那張，用 C.v7.ui.backHidMark「？」）；
+      //   word＝手牌屬性標底下的詞（engine v9Tag 的 win／hard／tie／lose；'unk'＝蓋著那張，用 C.v7.ui.backHidMark「？」）；
       //   讀屏（SPEC D20）：raiseAria／mayAria 接在他那一排的讀屏字後面（{a}＝屬性全名）、wordAria／wordMayAria 接在每張手牌的讀屏字後面（{w}＝詞）
       //   打開一張牌（Open；SPEC D5、D6）：go＝右欄黑色大鈕（全畫面唯一會出牌的）、alt＝右欄上面那兩顆小鈕的標（點了只換屬性、不出牌）、
       //     zero＝最慘那一下會見底時，你的聲望條旁那顆橘底小籤（也接在大鈕的讀屏字後面）
@@ -3902,16 +4176,61 @@
         raise: '他說要出', may: '也可能',
         // 三張都掛字（店主 2026-12-22「然後這是啥意思？」「他說要出 也可能硬蕊 也可能冷門？」）：由左到右固定排 舉的 → 也可能 → 不出的；raiseTail／mayTail 接在小旗後面，單看小旗也讀得通
         //   （打開一張牌時封套變小，只寫前半）；out＝這一手不會出的那幾張、any＋anyTail＝他什麼都沒說的那一手（三張都有可能）；outAria＝讀屏（{a}＝不出的那幾張）
-        raiseTail: '這張', mayTail: '出這張', out: '這手不出', any: '可能', anyTail: '出這張', outAria: '這手不出{a}',
-        word: { win: '剋他', tie: '比星', lose: '被剋' },
+        raiseTail: '這張', mayTail: '出這張', out: '這張不出', any: '可能', anyTail: '出這張', outAria: '不出的是{a}',   // out：原本「這手不出」，跟左邊「他說要出這張　經典」並排時像在講反話（八個試玩的人六個卡住），改成跟左邊兩張同一種說法
+        // 點他那三張封套（v12 主線補）：跳一句這張是什麼、唱片上哪一排字在講它。up＝他說要出的（up1＝他只掛一張、唱片上只有一排字）；虛線那張用 tips.may 同一句；no＝不出的；any＝他什麼都沒說的那一手
+        backTip: { up: '他說要出這張。唱片上排的字就是對它。', up1: '他說要出這張。唱片上的字就是對它。', no: '這張他這一手不出。', any: '他沒說要出哪一張，哪一張都有可能。' },
+        cheatMay: ['虛線那張', '他可能偷換成它'],         // 牌桌小抄多一行（這一手有虛線那張才出）
+        noSay: '他沒說，自己猜',                         // 他什麼都沒說的那一手（第 16 位起）：台上沒有「剋他／被剋」那排字，原地寫這句
+        word: { win: '剋他', hard: '難剋', tie: '比星', lose: '被剋' },   // hard＝顏色剋得到，但他這張可能高你 2 星以上（engine v9Tag）
         raiseAria: '他說要出{a}', mayAria: '也可能{a}', wordAria: '他說要出：{w}', wordMayAria: '也可能：{w}',
         go: '出這張', alt: '或改出', zero: '可能歸零',
+        // v12（店主 2026-12-23；dev/v9/build/NEWTEXT-duel.md「v12・D 線」）。
+        //   worn＝打開一張聽膩的，屬性標旁邊那顆小籤（{from}{to}＝原本幾星、現在幾星）；wornOther＝現在選的不是被扣的那一種時，前面多寫是哪一種
+        worn: '{from}→{to} 聽膩', wornOther: '{a} {from}→{to} 聽膩',
+        // 結果那句話（duel.js clashText；只有新牌桌，舊規則照舊寫 C.duelText 那幾句）：bluffSaid／sawSaid＝他說一種、出另一種（或出的還是同一種）；
+        //   sawGap＋gapRule＝猜對他要唬你、可是他高你 {n} 星剋不動（第一行只留「冷門剋經典」）；zeroHit＝被剋，防塵套整個擋掉
+        bluffSaid: '他唬你！他說{hint}，出的是{e}。', sawSaid: '你看穿了！他說{hint}，出的是{e}。',
+        sawGap: '你猜對了他要唬你，可惜他高你 {n} 星。', gapRule: '{a}剋{b}，剋不動。', zeroHit: '擋下來了，不扣。',
+        // 結果框的帳（duel.js ledgerOf）：大字＝第一顆（底數）＋後面每一顆。you／he＝剋中扣你那張的星、被剋扣他那張的星；gap＝比星數扣差額；full＝經典流扣整張；same＝一樣大（底數 0、只有加減）；
+        //   plus＝星數裡已經含的加星；其餘是每一項的名字（數字自己接「 +2」「 −1」）；more＝對不起來時補的那一顆（正常不會出現）；start＝開打前就生效的配件（不是這一手扣的，寫在另外一行）
+        sum: { you: '你 {n} 星', he: '他 {n} 星', gap: '差 {n} 星', full: '整張 {n} 星', same: '一樣大', plus: '（{list}）', atk: '品味', def: '底氣', eAtk: '他的品味', eDef: '他的底氣',
+          feint: '被唬到', enc: '翻面', fac: '本派', cut: '少扣', ace: '王牌', more: '其他', noneP: '你 不扣', noneE: '他 不扣', start: '開打前　{t}' },
+        // 品味、底氣小籤點了跳的那一句（{n}＝幾點）：你的兩句、他的兩句
+        stat: { atk: '品味 {n}：你剋中他就多扣 {n}', def: '底氣 {n}：你被扣時少扣 {n}，最多擋一半', eAtk: '品味 {n}：他扣到你就多扣 {n}', eDef: '底氣 {n}：他被扣時少扣 {n}，最多擋一半' },
         said: '他說', stamp: '他唬你！',
+        // v12 T-8 第一次遇到的事，老闆當場講一句（一手最多一則、一輩子各一次；不擋手的小泡泡）：duel.js firsts 列出這一手成立的、ui.js v12Firsts 挑第一則沒看過的併進 C.coachTips、tutorial.js queueTip 出。
+        //   鍵＝id 去掉 tip_。lowB＝A 面播過了、B 面能播；alt1＝他只掛一張（底下只有一排字）；atkA／atkD＝他只有品味／只有底氣（分開記）；hid2＝蓋著的那張只剩兩種可能（掛著「也可能」的不會是他說的那一種），{list}＝那兩種；
+        //   {n}＝台上幾張、聽膩少幾星、那張幾星（都照引擎）；mute＝他什麼都沒說的那一手（第 16 位起：台上的標籤整排不見、三張封套都掛「可能」）
+        tips: {
+          low: '聲望不多了，王牌還沒播。', lowB: '聲望不多了，B 面還沒播。',
+          may: '他可能偷換成虛線這張。唱片下排的字就是對它。',
+          swap: '他真的會換。上下兩排都沒寫『被剋』的，最穩。',
+          alt: '上排沒有『剋他』？打開這張，右邊能改出別種。', alt1: '沒有『剋他』？打開這張，右邊能改出別種。',
+          pool: '出掉的回背包最底下，再抽一張。台上一直是{n}張。',
+          worn: '有黃點的快聽膩了。再出一次，下一位起少 {n} 星。',
+          atk: '『品』：他扣你會多扣。『底』：你扣他會少扣。', atkA: '『品』：他扣你會多扣。', atkD: '『底』：你扣他會少扣。',
+          tell: '嘴巴講的可能唬你，手上做的騙不了人。',
+          six: '後面的客人，唱片顧得好，有 {n} 顆星的。',
+          hid: '他剛拿的那張蓋著，三種都有可能。', hid2: '他剛拿的那張蓋著，{list}都有可能。',
+          mute: '他不講了。看他手上那三張，挑最穩的。'
+        },
+        // v12 S-01、S-02 店裡老闆當場講的話（只有新牌桌的一趟；?v9=0 照 C.shopLines.nightIntro 四句）：night＝開店第一次那三句，依序圈頭像、錢、「下一位」（tutorial.js firstTime 的 steps：點哪裡都是下一句，最後一句才收）；
+        //   won＝這輩子第一次打贏第 1 位回到店裡；low＝打贏回來聲望剩一半以下，跟他說哪裡能補（一趟一次；{hp}＝剩幾點、{n}＝再打贏幾位就有市集，都照引擎），lowNow＝市集就在眼前的那一次（ui.js v12ShopSay）；
+        //   heal＝打贏回聲望那顆吐司；zero／zeroN＝點開底列「聲望」那張小卡，聲望那行右邊的灰字（{n}＝這一輪的說情＋備用的還剩幾次；用完了＝zero）
+        //   規格寫的第三句是「輸了，這一趟就結束。」：引擎每一輪還有一次說情（同一張卡上就寫著剩 1 次），照事實改成「聲望歸零就輸了。」
+        shop: {
+          night: ['下一位客人在唱盤台等。點他的頭像，看他什麼來頭。', '身上的錢現在就能花，先去箱子翻翻。', '準備好就按這裡。聲望歸零就輸了。'],
+          won: '聲望會帶到下一位，打贏只補一點。',
+          low: '聲望剩 {hp}。再 {n} 位就有市集，冬瓜茶能補。', lowNow: '先去飲料攤喝杯冬瓜茶。',
+          heal: '打贏，聲望 +{n}', zero: '歸零就輸，這一趟就結束', zeroN: '歸零就輸，還能再打 {n} 次',
+          // v143：同一張小卡最後一行，聲望沒滿時改說怎麼補（ui.js fix12）：{n}＝打贏下一位回幾（一般客人／達人／藏家，照引擎）、{m}＝冬瓜茶回幾；fix0＝打贏這位不回；fixMk＝市集就在眼前、還沒去飲料攤
+          fixK: '補聲望', fix: '打贏這位回 {n}，市集的冬瓜茶回 {m}', fix0: '市集的冬瓜茶回 {m}', fixMk: '飲料攤的冬瓜茶回 {m}'
+        },
         // 整包輪流（deck；店主 2026-12-22）：pool＝王牌格上面那一疊的字（張數另外寫在唱片圓標裡）、poolAria＝它的讀屏字；
         //   deckRule＋deckWear＝規則卡那一段（換掉「挑五張上場」與「休息 n 手」；deckWear＝耐聽那句，數字照 C.wear.grooves 與 deck.back）；deckGotN＋deckGot＝領獎時聽膩那行小字（整包輪流常常一場膩好幾張：同一層的併成一句，三張以上寫第一張與張數；沒有板凳可以休了、冬瓜茶一杯只回滿一張）、
         //   deckDoc＝唱片醫生整新那半句（換掉 C.v8.ui.docLine「要上場的也能整新」）；trySec／tryDeck／tryDeckSub＝試玩面板第一顆、tryBack＝「換輪回耐聽」那顆的小字（只有預覽站有）
         pool: '背包', poolAria: '背包還有 {n} 張',
-        deckRule: '台上固定五張，出掉的回背包，再抽一張上來。', deckWear: '出 5 次聽膩 −1 星，換輪回 1 格。',
+        deckRule: '固定五張，出掉的回背包，再抽一張上來。', deckWear: '出 5 次少 1 星。換輪回 1 格，冬瓜茶回滿一張。', earNote: '小黑點：還能出幾次才聽膩（最高那個屬性少 1 星）。',   // v12 S-16：規則頁左邊有小標「台上」「聽膩」了，句子裡不重複寫
         deckGotN: '《{album}》等 {k} 張聽膩了（−{n}）', deckGot: '，冬瓜茶能回滿一張',
         deckDoc: '常出的也能整新。',
         // 開打換一張（樂歷 Lv 3；店主 2026-12-23；duel.js swapOn／swapTap、dev/v10/SPEC-swap.md）：swapTag＝背包那一疊下緣的側標（swapTagSm＝台上 6、7 張、那一疊縮成一小條時）、swap＋swapSub＝打開台上一張時大封面右上角的鈕、
@@ -3919,16 +4238,29 @@
         swapTag: '可換一張', swapTagSm: '背包可換', swap: '換掉這張', swapSub: '從背包抽',
         swapRule: '出第一張之前，台上的唱片可以換掉一張，一場一次。',
         trySwapSec: '這次改的：樂歷 Lv 3', trySwap: '開打換一張台上的唱片', trySwapSub: '直接開打。打開一張，右上角就能換掉', trySwapGo: '打開台上一張，右上角可以把它換掉。',
-        swapPool: '背包還有 {n} 張，可以換掉台上一張', swapPoolTap: '，點了打開星數最低那張', swapAria: '換掉{t}，從背包抽一張上來，一場一次', swapDone: '換好了，抽到{t}，{a} {s} 星',
+        swapPool: '背包還有 {n} 張，可以換掉台上一張', swapPoolTap: '，點了打開星數最低那張', swapAria: '換掉{t}，從背包抽一張上來，一場一次', swapDone: '換好了，抽到{t}，{a} {s} 星', swapOk: '換好了',   // swapOk＝那顆鈕的位置停一下的看得見的那一句
         trySec: '輪流上場', tryDeck: '帶唱片上場：10 張＋王牌', tryDeckSub: '五張在台上、五張在背包，出一張補一張', tryBack: '換輪每張回 {n} 格、整輪沒出的回滿',
         // 規則卡六行底下補的那一句（SPEC 1-5 第 2 點；換掉 v7 的 ruleBacks／ruleBacksHide。六行本身不動）：v9 新牌桌的一趟才寫（ui.js v9RuleLine）
-        rule: '他出的一定是他說要出的那張，或掛著也可能的那張。'
+        rule: '上排對他說的，下排對『也可能』；他只會出這兩張。'
       }
     },
     tal:   { rules: {} },   // 天賦線之後往這裡加（SPEC 第 3 節）
     plant: { on: false }    // 盆栽線（畫面層，不進快照）
   };
   C.v9Tag = '新';
+  // v12 R 線・揭曉與打擊感的字（標 新；duel.js 讀 U9.feel；登記 dev/v9/build/NEWTEXT-duel.md「v12 揭曉與打擊感」）
+  //   pack*＝D-14 點背包那一疊的小卡：packLine 規則一句、packLeft 底下那排唱片的標（{n}＝幾張）、packEmpty 背包沒有別的唱片時、packMore 排不下時最後一格（／＝換行）、packTap／packCell＝讀屏（{t}＝藝人《專輯》、{a}{s}＝最高那個屬性與星數）
+  C.v9.duel.ui.feel = {
+    packLine: '出掉的回背包最底下，再抽一張上來，不會用完。', packLeft: '還在背包裡的 {n} 張（不照抽的順序排）', packEmpty: '背包空了，出掉的那張會直接回台上。', packMore: '還有／{n} 張',
+    packTap: '，點了看還有哪些', packCell: '{t}，{a} {s} 星',
+    // D-13 平手：連續第 2 次平手起，客人在舞台上冒一句（不擋手、不用點，你出下一張才收）。tie 輪流講、同一場不重複；tieSame 只在兩邊真的出到同一張唱片時講
+    tie: ['喔？你也聽這種？', '半斤八兩。', '再來。', '這樣下去要打到關店。'], tieSame: '你也有這張？',
+    // D-15 一趟各一次（不擋手、不用點；每一句在最矮、最窄的手機上都要一行寫完，兩行會蓋住他的臉）：tg 有人翻出 C.v9EggTg 那張；boss 藏家出他那張 7 星、而且不是你序章選的；sale 特價區的唱片贏了他 5 星以上的經典；
+    //   same 兩邊同一手出到同一位藝人（{a}＝名字；一行寫不下用 sameLong）；cat 翻開硬蕊 5 星以上，櫃檯那隻貓躲起來
+    tg: '寫二十首爵士放克，一首也沒有。', boss: '眼熟嗎？你那天沒選。', sale: '特價區的贏了。一年才這麼一次。',
+    same: '……你也帶了{a}？', sameLong: '……你也帶了？', cat: '貓又躲進去了。',
+  };
+  C.v9EggTg = 'throbbing gristle|20 jazz funk greats';
   // v10 王牌融進牌桌（店主 2026-12-22「現在的王牌模式無法融入遊戲…」；規格 dev/v10/SPEC.md、裁定 dev/v9/build/RULINGS.md 63 起；引擎＝assistCfg 那一層覆蓋）。
   //   ⚠⚠ on 關掉（畫面 ?v9=0、sim --v9 off 也會關）＝王牌整套回到 C.assist／C.v7.flip（名單、能力、翻面、教學第六手丟 7 星）。這一塊不進快照：進行中的一趟下一場開打就換過來。
   //   list  每派兩張：第一張＝老闆在開場送你的那一張（跟 C.aces 同一張，從教學一路帶下去）；第二張＝用過王牌再打贏 need2 場老闆才給。keep＝退出名單、但舊存檔已經帶著的照樣能用
@@ -3948,7 +4280,7 @@
     abil: {
       "radiohead|ok computer": { id: 'okc-airbag', name: '安全氣囊', text: '補回這場最痛的那一下，2 到 4 聲望。', short: '補回聲望', timing: 'hand', op: 'heal', params: { n: 2, back: true, cap: 4 }, hold: null },
       "bob marley & the wailers|exodus": { id: 'exodus-lights-out', name: '調暗燈光', text: '他說要出的那張不准出，換一張說實話。', short: '他得換一張', timing: 'hand', op: 'resay', params: { honest: true }, hold: null, fact: '專輯裡的〈Turn Your Lights Down Low〉：把他亮出來的那一張燈關掉。' },
-      "barney wilen|zodiac": { id: 'zodiac-borrow', name: '黃道借星', text: '下一次你剋他，一定剋得動，扣大的那個星數。', short: '一定剋得動', timing: 'hand', op: 'theirStar', params: { stay: true }, hold: null },
+      "barney wilen|zodiac": { id: 'zodiac-borrow', name: '黃道借星', text: '下一次你剋他，一定剋得動，照兩張裡比較多的星數扣。', short: '一定剋得動', timing: 'hand', op: 'theirStar', params: { stay: true }, hold: null },
       "高柳昌行|eclipse-侵蝕": { id: 'takayanagi-erode', name: '侵蝕', text: '拿走他手上最大的一張，這場不還他，再扣 3 聲望。', short: '拿走 1 張', timing: 'hand', op: 'deckCut', params: { n: 1, hit: 3 }, hold: null },
       "swans|filth": { id: 'filth-expose', name: '揭穿髒招', text: '掀開他真的要出的那張。', short: '掀開他那張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
       "les rallizes dénudés|'77 live": { id: 'rallizes-denuded', name: '赤裸裸', text: '掀開他真的要出的那張。', short: '掀開他那張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
@@ -3957,46 +4289,98 @@
     flip: { lvHit: [0, 0, 0], read: true, open: false },
     grow: { need: [10, 40], max: 3, cards: (() => { const o = {}; for (const id of ["radiohead|ok computer", "bob marley & the wailers|exodus", "barney wilen|zodiac", "高柳昌行|eclipse-侵蝕", "swans|filth", "les rallizes dénudés|'77 live", "einstürzende neubauten|kollaps"]) o[id] = [{ encore: true }, { encore: true, encN: 2 }]; return o; })() },
     notes: { heal: '王牌：聲望 +{d}', reveal: '王牌：掀開他那張', resay: '王牌：他換了一張', deckCut: '王牌：拿走他 {d} 張', deckCutHit: '王牌：拿走 {d} 張、他 −{q}', theirStar: '王牌：一定剋得動', theirStarOn: '王牌：還在播' },
-    // 教學第 6 手（engine tutOf：第 1–5 手照 C.tutorial 一字不差，第 6 手換成「先用王牌、再出一張」）。三派各一套，每一套都是「沒有王牌就難，用了就通」：
-    //   經典流：第 5 手剛被扣聲望 → OK Computer 補回來，再拿大地剋他（−4，前四手 16 → 20 倒）
-    //   冷門流：第 5 手那張大名盤他再出一次、你剛剛剋不動的那張也馬上回到手上（keep）→ Zodiac 之後同一張就剋得動（扣大的那個星數 5 → 21 倒）
-    //   異端流：他說經典（say），真的要出的是硬蕊 → Filth 掀開來看，再拿經典剋（−5 → 21 倒）
-    //   play.pull＝那張還在他牌堆裡就先抽上來；again＝你出過的照這個順序回到手上（不洗）；pick 'last'＝上一手出的那張
+    // 教學六手的新劇本（v12，2026-12-23：老闆教的每一句跟畫面上的標籤、手指、數字一致；第 4 手自己挑）。engine tutOf 把這一份疊在 C.tutorial 上：
+    //   drop＝舊的每一步全部拿掉（C.tutorial.steps 不動：?v9=0、?apex=0 照舊）；他每手出什麼、你手上那四張照 C.tutorial.script，只有聲望與第 6 手換掉
+    //   六手：1 比星數 → 2 冷門剋經典 → 3 經典剋硬蕊 → 4 自己挑一張剋得到他的 → 5 差 2 星以上剋不動 → 6 先播王牌、照樣出一張（三派各一套，沒有王牌就難、播了就通）
+    //     經典流：第 5 手剛被扣聲望 → OK Computer 補回來，再拿大地剋他（−4）
+    //     冷門流：第 5 手那張大名盤他再出一次 → Zodiac 之後台上五張都剋得動，隨你挑（扣大的那個星數 5）
+    //     異端流：他說經典（say），真的要出的是硬蕊 → Filth 掀開來看，再拿經典剋（−5）
+    //   six[派]：hp＝他開場聲望；play.pull＝那張還在他牌堆裡就先抽上來；play.lead＝他嘴巴說的是哪一張（異端流：還是第 5 手那張大名盤，台上「難剋」的照樣難剋，不會同一張忽然變「剋他」）；again＝你出過的照這個順序回到手上（不洗）；keep＋pick 'last'＝第 5 手剛出的那張馬上回到手上
+    //     hp 19／20／19 與 again：三派 × 特價箱每一種挑法 × 第 4 手每一張挑得下去的，都在第 6 手剛好倒、第 5 手台上沒有一張寫「剋他」、你沒有歸零（test/v12-t.test.mjs 全部走一遍）
+    //   steps 的寫法照 C.tutorial.steps（標記 新），多的幾種（tutorial.js 檔頭有完整說明）：
+    //     操作步的泡泡都放空的地方（bubble 'free'，多半是舞台那一塊）：不蓋台上那排的標籤、打開後底下那排、你的聲望；指哪裡有金框和手指
+    //     字裡的 {p}＝你那張的星數、{e}＝他那張的、{d}＝這一手扣掉的、{hp}＝他現在的聲望（照這一手的結果代入，不寫死）
+    //     allow.free 'win'＝自己挑：寫「剋他」的都收（打開後改出別種、還是「剋他」也收）；best＝那一派只收星數最多的那張
+    //       （冷門流：1000 Fragments 不在第 4 手出掉的話，第 5 手台上會多一張「剋他」，跟老闆要教的「難剋」打架）
+    //     when＝有才走的步：'lose' 台上有「被剋」／'nolose' 沒有（異端流特價箱沒挑經典的時候）、'alt' 要教的那一色不是那張先選的那一色、'far' 差 2 星以上才靠王牌剋動／'near' 本來就剋得動
+    //     target 的 t:…＝牌桌上沒有名字的那幾塊（兩條聲望、最左邊那張「被剋」、台上那一排、虛線那張、掀開的那張…）
+    //     bubble／keep／look 也能照派寫（{ heresy: … }）；只框相剋圖（target 只有 'tri'）的那一句：泡泡放舞台、他說要出的那張封套也亮（tutorial.js stepsFor——圖就貼在封套底下、他那句話旁邊，泡泡貼著圖一定蓋到一樣）
+    //   words＝第 1–5 手台上看得到哪幾種標籤（一手多教一個；第 6 手全部）：hooks.tut.words() 給 duel.js
+    //   say＝點錯時照那張是什麼回的那一句、跳過教學之後老闆的話、重看時的按鈕（全部標記 新）
     tut: {
-      drop: ['a1', 'a2', 'a3'],
+      drop: ['m1', 'm2', 'm3', 'm4', 'm5', 'k0', 'k1', 'k2', 'k3', 'c0', 'c1', 'c2', 'c3', 'h0', 'h1', 'h2', 'h3', 'h4', 'b0', 'b1', 'b2', 'b3', 'b4', 'a1', 'a2', 'a3'],
       six: {
-        hall: { hp: 20, play: { id: "katy perry|prism", attr: 'c' }, hint: 'c2', again: ["陳建年|大地"], pick: { id: "陳建年|大地", attr: 'o' }, expect: { kind: 'counter', toE: 4, toP: 0 } },
-        pearl: { hp: 21, play: { id: "eminem|the eminem show", attr: 'c', pull: true }, hint: 'c4', keep: true, pick: 'last:o', expect: { kind: 'counter', toE: 5, toP: 0 } },
-        heresy: { hp: 21, play: { id: "limp bizkit|results may vary", attr: 'h', say: 'c', pull: true }, hint: 'c2', again: ["the velvet underground|white light-white heat"], pick: { id: "the velvet underground|white light-white heat", attr: 'c' }, expect: { kind: 'counter', toE: 5, toP: 0 } }
+        hall: { hp: 19, play: { id: "katy perry|prism", attr: 'c' }, hint: 'c2', again: ["daft punk|random access memories", "陳建年|大地"], pick: { id: "陳建年|大地", attr: 'o' }, expect: { kind: 'counter', toE: 4, toP: 0 } },
+        pearl: { hp: 20, play: { id: "eminem|the eminem show", attr: 'c', pull: true }, hint: 'c4', again: ["bark psychosis|hex"], keep: true, pick: 'last:o', expect: { kind: 'counter', toE: 5, toP: 0 } },
+        heresy: { hp: 19, play: { id: "limp bizkit|results may vary", attr: 'h', say: 'c', pull: true, lead: "eminem|the eminem show" }, hint: 'c1', again: ["the velvet underground|white light-white heat"], pick: { id: "the velvet underground|white light-white heat", attr: 'c' }, expect: { kind: 'counter', toE: 5, toP: 0 } }
       },
+      words: [['tie'], ['tie', 'win'], ['tie', 'win'], ['tie', 'win', 'lose'], ['tie', 'win', 'lose', 'hard']],
       steps: [
-        { id: 'x0', kind: 'say', target: ['e-hint'], bubble: 'below', tag: '新', text: { hall: '又是紀念版。先別急著出。', pearl: '又是那張大名盤，剛剛剋不動。', heresy: '又是紀念版？我看他在唬你。' } },
-        { id: 'x1', kind: 'do', target: ['card-ace'], point: 'card-ace', allow: { apex: 'open' }, bubble: 'above', tag: '新', text: { hall: '剛剛扣的聲望，播王牌補回來。點它。', pearl: '這次先播王牌。點它。', heresy: '播王牌，掀開來看。點它。' } },
-        { id: 'x2', kind: 'do', target: ['apex-go'], point: 'apex-go', look: ['v9-cover'], allow: { apex: 'use' }, bubble: 'above', tag: '新', text: '王牌不用出，一場幫你一次。' },
-        { id: 'x3', kind: 'say', target: { hall: ['p-hp'], pearl: ['hand'], heresy: ['e-hint'] }, after: 'apex', tag: '新', text: { hall: '補回來了。播完，照樣出一張。', pearl: '播了王牌，這一手差幾星都剋得動。照樣出一張。', heresy: '看，說經典，其實要出硬蕊。' } },
-        { id: 'x4', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: { hall: ['oc'], pearl: ['oc'], heresy: ['ch'] }, bubble: 'above', tag: '新', text: { hall: '他出經典，拿冷門回他。', pearl: '剛剛那張，再出一次。', heresy: '硬蕊怕經典。出這張。' } },
-        { id: 'x5', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: { hall: ['oc'], pearl: ['oc'], heresy: ['ch'] }, bubble: 'above', tag: '新', text: { hall: '出冷門。', pearl: '出冷門。', heresy: '出經典。' } },
-        { id: 'x6', kind: 'say', target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: { hall: '他倒了。下一位客人，王牌又能播。', pearl: '靠王牌才剋得動，照他的 5 顆星扣。', heresy: '說一套、出一套，被王牌掀開了。' } }
+        // 第 1 手：聲望、他那一排封套、比星數
+        { id: 's1a', kind: 'say', target: ['t:hpe', 't:hpp'], bubble: 'free', tag: '新', text: '這是聲望。誰先歸零，誰就輸。' },
+        { id: 's1b', kind: 'say', target: ['e-hint'], bubble: 'below', tag: '新', text: '他說要出經典。另外兩張，這一手不出。' },
+        { id: 's1c', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, bubble: 'free', tag: '新', text: '先學比星數。你也拿經典，點這張。' },
+        { id: 's1d', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, bubble: 'free', tag: '新', text: '出這張。' },
+        { id: 's1e', kind: 'say', target: ['result'], learn: 'L1', tag: '新', text: '你 {p}、他 {e}：扣他 {d}。一樣大就不扣。' },
+        // 第 2 手：冷門剋經典
+        { id: 's2a', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '看到『剋他』了嗎？冷門剋經典，點它。' },
+        { id: 's2b', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '出冷門。' },
+        { id: 's2c', kind: 'say', target: ['result'], bump: 'hit', learn: 'L2', tag: '新', text: '剋中！不比星數，你的 {p} 顆星全扣他。' },
+        // 第 3 手：經典剋硬蕊
+        { id: 's3a', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['ch'], bubble: 'free', tag: '新', text: '他說硬蕊，經典剋它。挑星數最多的。' },
+        { id: 's3b', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['ch'], bubble: 'free', tag: '新', text: '出經典。' },
+        { id: 's3c', kind: 'say', target: ['result'], bump: 'hit', learn: 'L3', tag: '新', text: '經典剋硬蕊：名盤是時間淬煉過的。' },
+        // 第 4 手：自己挑（硬蕊剋冷門）
+        { id: 's4a', kind: 'say', when: 'lose', target: ['t:lose'], look: ['e-hint'], tag: '新', text: '他說冷門。寫『被剋』的別出，出了換你被扣。' },
+        { id: 's4b', kind: 'say', when: 'nolose', target: ['tri'], tri: ['oc'], tag: '新', text: '他說冷門。經典碰上它會『被剋』，換你被扣。' },
+        { id: 's4c', kind: 'do', target: ['t:row'], point: false, allow: { free: 'win', best: ['pearl'] }, tri: ['ho'], bubble: 'free', tag: '新', text: '換你挑。哪一張剋得到他？' },
+        { id: 's4d', kind: 'do', target: ['v9-go'], point: 'v9-go', look: ['v9-cover'], also: ['t:tabs', 't:alts'], allow: { free: 'win', best: ['pearl'], throw: true }, tri: ['ho'], bubble: 'free', tag: '新', text: '右邊能改出別種。這次先出這張。' },
+        { id: 's4e', kind: 'say', target: ['result'], bump: 'hit', learn: 'L4', tag: '新', text: '硬蕊剋冷門：稀有，不等於有料。' },
+        { id: 's4f', kind: 'say', target: ['result', 'tri'], tri: ['oc', 'ch', 'ho'], tag: '新', text: '三種都剋過了。忘了誰剋誰，看這個圖。' },
+        // 第 5 手：差 2 星以上，剋不動
+        { id: 's5a', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '這次是真正的大名盤，{e} 顆星。點這張。' },
+        { id: 's5b', kind: 'do', when: 'alt', target: ['v9-alt-o'], point: 'v9-alt-o', look: ['card:pick'], allow: { chip: { blocked: 'o' } }, tri: ['oc'], bubble: 'free', tag: '新', text: '每張唱片都能改出別種。點冷門。' },
+        { id: 's5c', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '冷門剋經典，可是寫『難剋』。出出看。' },
+        { id: 's5d', kind: 'say', target: ['result'], bump: 'bounce', learn: 'L5', tag: '新', text: '剋不動！他高你 2 星以上，就剋不動。' },
+        { id: 's5e', kind: 'say', target: ['result'], tag: '新', text: '改比星數：他 {e}、你 {p}，扣你 {d}。' },
+        // 第 6 手：先播王牌，照樣出一張
+        { id: 's6a', kind: 'say', tier: 'heresy', target: ['t:may'], tag: '新', text: '虛線這張要小心：他可能偷換成它。' },
+        { id: 's6b', kind: 'do', target: ['card-ace'], point: 'card-ace', allow: { apex: 'open' }, bubble: 'free', tag: '新', text: { hall: '剛剛扣的聲望，播王牌補回來。點它。', pearl: '又是那張大名盤。這次先播王牌，點它。', heresy: '播王牌，掀開來看。點它。' } },
+        { id: 's6c', kind: 'do', target: ['apex-go'], point: 'apex-go', look: ['v9-cover'], allow: { apex: 'use' }, bubble: 'free', tag: '新', text: '王牌不用出，一場幫你一次。' },
+        { id: 's6d', kind: 'say', target: { hall: ['t:hpp'], pearl: ['t:row'], heresy: ['t:real'] }, look: { heresy: ['t:line'] }, after: 'apex', bubble: { heresy: 'free' }, keep: { heresy: ['v9-say', 't:row'] }, tag: '新', text: { hall: '補回來了。播完，照樣出一張。', pearl: '看，整排都變『剋他』：差幾星都剋得動。', heresy: '看，說經典，其實要出硬蕊。' } },
+        { id: 's6e', kind: 'do', tier: ['hall', 'heresy'], target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: { hall: ['oc'], heresy: ['ch'] }, bubble: 'free', tag: '新', text: { hall: '這次他只有 {e} 顆星，剋得動。扣 {p} 就歸零。', heresy: '硬蕊怕經典，挑星數最多的。' } },
+        { id: 's6f', kind: 'do', tier: ['hall', 'heresy'], target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: { hall: ['oc'], heresy: ['ch'] }, bubble: 'free', tag: '新', text: { hall: '出冷門。', heresy: '出經典。' } },
+        { id: 's6g', kind: 'do', tier: 'pearl', target: ['t:row'], point: false, allow: { free: 'win' }, tri: ['oc'], bubble: 'free', tag: '新', text: '每張都改出冷門。照樣出一張，隨你挑。' },
+        { id: 's6h', kind: 'do', tier: 'pearl', target: ['v9-go'], point: 'v9-go', look: ['v9-cover'], also: ['t:tabs', 't:alts'], allow: { free: 'win', throw: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '出冷門。' },
+        { id: 's6i', kind: 'say', tier: ['hall', 'heresy'], target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: { hall: '他歸零了。下一位客人，王牌又能播。', heresy: '說一套、出一套，被王牌掀開了。' } },
+        { id: 's6j', kind: 'say', tier: 'pearl', when: 'far', target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: '靠王牌才剋得動，照他的 {e} 顆星扣。' },
+        { id: 's6k', kind: 'say', tier: 'pearl', when: 'near', target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: '播了王牌，照他的 {e} 顆星扣。' }
       ],
-      learned: { L6: '王牌一場播一次，播完照樣出一張' }
+      learned: { L1: '同一種比星數，差幾顆就扣幾點', L5: '差 2 星以上：剋不動，改比星數', L6: '王牌一場播一次，播完照樣出一張' },
+      short: { L1: '同一種比星數', L5: '差 2 星以上：剋不動' },      // 規則卡「學會的規則」那一排用的短版（六行規則就在上面；長的會把 375×548 那一頁撐到要捲）
+      say: {
+        tag: '新',
+        lose: '這張會被他剋。找寫『剋他』的。', tie: '這張只能比星數。找寫『剋他』的。', hard: '這張星數太少，剋不動。找寫『剋他』的。', ace: '王牌先留著，等一下教。', later: '那張等一下教，先點這張。', less: '這張也剋得到。可是星數少，扣得少。', loseAlt: '改出這一種會被他剋。原本那種才剋得到。', tieAlt: '改出這一種只能比星數。原本那種才剋得到。', hardAlt: '改出這一種星數太少。原本那種才剋得到。',
+        solo: '好，你自己打。挑寫『剋他』的出，贏面最大。', soloTie: '好，你自己打。這一手剋不到他，挑『比星』星數高的。', soloAlt: '好，你自己打。點開唱片，有一張改出別種就剋得到。', hp: '名字下面那條是聲望，先歸零的人輸。', leave: '結束重看', where: '想重看教學：回標題，按『？』。'
+      }
     },
     // 畫面上的字（duel.js U10；標記 新）。「／」＝換行的位置。{a} 屬性全名、{n} 數字、{from}{to} 前後
     ui: {
       tag: '新',
       go: '播這張', goB: '播 B 面', sideA: 'A 面', sideB: 'B 面', hold: '按住看唱片資訊',
       st: { can: '可以播', hold: '先留著', next: '接著播', live: '正在播', done: '播過了', lock: '要看穿他' },   // hold＝這一面有得播、但現在播沒用（聲望是滿的、這一手已經在播同一張…）；next＝還沒播 A 面就看穿他了：B 面排在 A 面後面
-      tile: { heal: '補回 {n}', cut: '拿走 {n} 張', live: '♪ 正在播', used: '看穿他／再播一次', done: '播過了', twice: '×2' },   // twice＝還沒播 A 面就看穿過他了：這一場可以播兩次
+      tile: { heal: '補回 {n}', cut: '拿走 {n} 張', live: '♪ 正在播', used: '看穿他／再播一次', usedOpen: '自己看穿／再播一次', done: '播過了', twice: '×2' },   // twice＝還沒播 A 面就看穿過他了：這一場可以播兩次
       why: { full: '聲望是滿的', none: '先留著', mute: '他沒說', dup: '♪ 正在播' },
-      off: { live: '正在播', used: '看穿他／再播', done: '播過了', full: '聲望／是滿的', none: '先留著', mute: '先留著', dup: '正在播' },
+      off: { live: '正在播', used: '看穿他／再播', usedOpen: '自己看穿／再播', usedOpenTab: '自己／看穿', done: '播過了', full: '聲望／是滿的', none: '先留著', mute: '先留著', dup: '正在播' },
       now: {
-        live: '正在播。照樣出一張唱片。', liveStay: '播到你剋中他為止。照樣出一張唱片。', used: '他唬你、你照樣剋中他，就能播 B 面。', usedOpen: '不靠王牌看穿他一次，就能播 B 面。', done: '播過了，下一位客人再播。', full: '聲望是滿的，先留著。', none: '他剩沒幾張了，先留著。', mute: '他沒說要出哪張，先留著。', dup: '正在播。照樣出一張唱片。',
-        heal: '現在播：聲望 {from} → {to}', deckCut: '現在播：他手上剩 {to} 張', deckCutHit: '現在播：他手上剩 {to} 張，聲望 −{hit}', resay: '現在播：他說的那張{a}不准出', resay0: '現在播：他得換一張',
+        live: '正在播。照樣出一張唱片。', liveStay: '播到你剋中他為止。照樣出一張唱片。', used: '他唬你、你照樣猜對，就能播 B 面。', usedOpen: '下次他唬你，你自己猜對，就能播 B 面。', done: '播過了，下一位客人再播。', full: '聲望是滿的，先留著。', none: '他剩沒幾張了，先留著。', mute: '他沒說要出哪張，先留著。', dup: '正在播。照樣出一張唱片。',
+        heal: '現在播：聲望 {from} → {to}', deckCut: '現在播：他手上剩 {to} 張', deckCutHit: '現在播：他手上剩 {to} 張，聲望 −{hit}', resay: '現在播：他說的那張{a}不准出', resayTo: '現在播：{a}不准出，他得換{b}', or: '或', resay0: '現在播：他得換一張',
         reveal2: '現在播：兩張裡，他真的要出哪張', reveal3: '現在播：三張裡，他真的要出哪張', revealAny: '現在播：他真的要出哪張', reveal1: '他只掛一張，出的就是那張。', theirStar: '現在播：台上多 {n} 張剋得動', theirUp: '現在播：剋中他，扣更多', theirMay: '現在播：他改出{a}，多 {n} 張剋得動', theirNone: '這一手播了也沒差。', theirAny: '現在播：下一次剋他，一定剋得動', theirStay: '這一手剋不到他，會播到你剋中他為止。'
       },
       big: { heal: '聲望 +{n}', resay: '那張不准出！', theirStar: '一定剋得動！', deckCut: '拿走他 {n} 張！', reveal: '他真的要出這張！' },
       opened: '他說{hint}，其實出{e}。', openedKey: '『{key}』是{hint}，他其實出{e}。',   // 王牌掀開的那一手：結果框那一句（他沒唬到你，不寫「他唬你！」）
       lit: '王牌翻到 B 面，再播一次', litPre: '王牌播完，還能播 B 面',   // 結果框的金籤（上面那行已經寫「你看穿了！」）、紀錄
-      first: '看到沒？看穿他，唱片就翻到 B 面，再播一次。',   // 老闆：第一次看穿之後說（save.seen.encore；接替 C.encore.ui.first）
+      first: '看到沒？看穿他，王牌就翻到 B 面，再播一次。',   // 老闆：第一次看穿之後說（save.seen.encore；接替 C.encore.ui.first）。v12 T-8：「唱片」會讀成剛出的那張，改「王牌」
       real: '他真的要出', realTail: '這張', realAria: '他真的要出{t}，{a} {n} 星', ban: '不准出', banAria: '{a}那張這一手不准出', cut: '拿走了',
       backAce: '7 星',        // 他帶的那張照舊 7 星比星：封套、牌桌、紀錄上寫星數，不跟你的「王牌」叫同一個名字
       // 挑一張送你（序章、跳過教學、換派）：封面下寫派名＋short，說明三行——是什麼、會做什麼、挑了就定下初始流派
@@ -4010,10 +4394,28 @@
       gift: '老闆送的', giftFirst: '「先用我送你的五張。」', giftKeep: '「那五張，也替你留著。」', giftKeepN: '「另外{n}張，也替你留著。」',   // giftKeepN：這一趟帶了自己的唱片，老闆送的就少幾張（說真的張數）
       miss: '這場的王牌還沒播。',
       // 試玩面板（只有預覽站有）最上面那一段
-      tryk: { sec: '王牌', tut: '重看開場教學', tutSub: '最後一手換成：先播王牌，再出一張', one: '從第 1 位重來', oneSub: '放棄這一趟；第 1 位，台上就是老闆送的五張', ace: '王牌《{album}》', aceGo: '王牌換成《{album}》，在最右邊那一格。', two: '老闆再給一張王牌', twoSub: '直接給：看老闆怎麼說，再到背包裡換' },
+      tryk: { sec: '王牌', tut: '重看開場教學', tutSub: '從老闆那六句開始；第 4 手換你自己挑', one: '從第 1 位重來', oneSub: '放棄這一趟；第 1 位，台上就是老闆送的五張', ace: '王牌《{album}》', aceGo: '王牌換成《{album}》，在最右邊那一格。', two: '老闆再給一張王牌', twoSub: '直接給：看老闆怎麼說，再到背包裡換' },
       box: { slot: '王牌', use: '播這張', eAceNote: '他這張是 7 星。', healToast: '聲望 +{n}' }   // 舊的小框（切磋、舊存檔的牌桌）蓋過 C.apexTrial.ui 同名的字
     }
   };
+  // v12 P 線（序章與面板；P-1～P-8）：只有新牌桌那一邊才讀的字（ui.js P12U；?v9=0 不讀、一個字都不變）。登記：dev/v9/build/NEWTEXT-shop.md
+  C.v9.ace.ui.p = {
+    tag: '新',
+    guessWas: '播的是 {t}。',                                        // 猜錯：老闆「可惜啊。」那一刻，跟「猜中 +$500」同一個位置（{t}＝藝人《專輯》）
+    // 挑一張王牌：說明第二行。聲望那一種寫白話（{n}＝引擎的數字，兩個數字寫「2 到 4」）；其他照王牌大封面那句（C.v9.ace.abil 的 text）
+    aceDoes: { heal: '聲望被扣了，補回 {n} 點。' }, aceTo: '{a} 到 {b}',
+    aceInfo: '看《{album}》的唱片資訊',                                // 封面右下角那顆小 i 的讀屏字
+    // 升級：三格各一句講得出好處；選完人物跳一下、頭上飄 got
+    levelSub: { atk: '剋中多扣 {n}', def: '被扣少扣 {n}', hp: '馬上補 {n}' },
+    levelFirst: '經驗滿了就升級。挑一項，這一趟都有效。',
+    // 特價區挑三張：下面那行（還沒點時、滿三張又點第四張時）；點了＝那張的名字＋老闆那句
+    saleHint: '點一下挑它，按住看唱片資訊。', saleMax: '最多三張，先拿掉一張。',
+    // 掉落頁：有配件可以改拿＝「挑一樣帶走」；灰字（這一列有綠色 ↑ 的才接前半句）
+    gearBack: '上一趟的「{name}」還在，這趟照樣帶著。',                 // 第二趟起：上一趟只留下一件配件＝自動帶著（兩件以上才會問要帶哪一件）
+    gearAuto: '這件會自己整他，不用按。',                             // 第一次拿到削弱對手的配件（監聽喇叭要等他唬人才作用，不是「開打就」）
+    lootTitle: '挑一樣帶走', lootUp: '↑＝收進背包會變強。', lootNote: '點封面看唱片資訊、試聽。'
+  };
+
   // v9 盆栽養成（SPEC v9 §4；設計 dev/v9/design/P1.md；筆記 dev/v9/build/NOTES-PLANT.md）
   //   櫃檯下方右牆邊那一小盆：澆一次水夠三位客人；土濕的時候每送走一位就長一點；每一顆花苞的顏色＝那一位客人你出最多的屬性。
   //   開了五朵就搬去窗邊（窗邊那一大盆照那五朵的顏色開），小盆換一株小芽重新來。
@@ -4029,7 +4431,8 @@
     start: 1,                  // 第一盆從第幾階開始（第 1 階＝現在店裡那一盆的樣子）
     unlockPos: 2,              // 新帳號到第幾位才出水滴（在那之前盆栽跟現在一樣：不能點）
     hintAfter: 1,              // 出水滴之後送走幾位還沒澆，老闆提醒一次（一輩子一次）
-    popMs: 2500,               // 特寫小卡多久自己收
+    popMs: 2500,               // 特寫小卡多久自己收（長大自己跳出來的那張）
+    stayMs: 8000,              // 玩家自己點開的那張：點一下就收，最久留這麼久
     popEvery: true,            // 每次長大都跳特寫（false＝只有換階段才跳）
     ui: {
       name: '盆栽',                                                   // 小卡第一行、熱點的名牌

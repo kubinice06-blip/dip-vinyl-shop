@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 2968（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3428（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -23,6 +23,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
 | （畫面字） | （挑三張。） | 本規格新寫 | `script.prologue[13].prompt` |
+| （畫面字） | 老闆先教你 | 本規格新寫 | `script.prologue[21].promptSubs12[0]` |
 
 ## 傳說藏家進門（每輪第 5 位）
 
@@ -137,6 +138,9 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | 傳說藏家・口頭禪（開場泡泡） | ……這張，我也有。 | 本規格新寫 | `lines.boss.line` |
 | 傳說藏家・你贏了（他說） | ……這張，送你。三十年前，我也是這樣拿到的。 | 概念稿 A | `lines.boss.lose[0]` |
+| 傳說藏家・give | ……這張也拿去。放你那裡，才有人聽。 | 本規格新寫 | `lines.boss.give[0]` |
+| 傳說藏家・give | ……這張，我找了十年。你好好放。 | 本規格新寫 | `lines.boss.give[1]` |
+| 傳說藏家・give | ……又少一張。木箱快空了，我倒不心疼。 | 本規格新寫 | `lines.boss.give[2]` |
 
 ## 提示句（他這手的打算；揭曉後教「key 是哪一色」）
 
@@ -276,6 +280,38 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 誰都會講・硬蕊・h47 | 他做了個摀耳朵的動作，自己先笑了。 | 本規格新寫 | `hintLines.one.h[41]` |
 | 誰都會講・硬蕊・h48 | 「聽完以後，安靜都變得很好聽。」 | 本規格新寫 | `hintLines.one.h[42]` |
 | 誰都會講・硬蕊・h49 | 「錄音的時候，麥克風燒掉兩支。」 | 本規格新寫 | `hintLines.one.h[43]` |
+| 誰都會講・經典・c49 | 「你喜歡的團，都說聽這張長大的。」 | 本規格新寫 | `hintLines.more.c[0]` |
+| 誰都會講・經典・c50 | 「講到這種音樂，第一個就講它。」 | 本規格新寫 | `hintLines.more.c[1]` |
+| 誰都會講・經典・c51 | 「它出了以後，大家都在學它。」 | 本規格新寫 | `hintLines.more.c[2]` |
+| 誰都會講・經典・c52 | 「每本樂評書，都留一頁給它。」 | 本規格新寫 | `hintLines.more.c[3]` |
+| 誰都會講・經典・c53 | 「樂手被問到影響，都會提這張。」 | 本規格新寫 | `hintLines.more.c[4]` |
+| 誰都會講・經典・c54 | 「沒有這張，後面那些團都不會有。」 | 本規格新寫 | `hintLines.more.c[5]` |
+| 誰都會講・經典・c55 | 「每隔幾年，就有人重發一次。」 | 本規格新寫 | `hintLines.more.c[6]` |
+| 誰都會講・經典・c56 | 「當年罵它的人，現在都改口了。」 | 本規格新寫 | `hintLines.more.c[7]` |
+| 誰都會講・經典・c57 | 「逛二手行，老客人都先找這張。」 | 本規格新寫 | `hintLines.more.c[8]` |
+| 誰都會講・經典・c58 | 「採樣它的人，多到可以排隊。」 | 本規格新寫 | `hintLines.more.c[9]` |
+| 誰都會講・經典・c59 | 「聊到這張，店裡每個人都有話說。」 | 本規格新寫 | `hintLines.more.c[10]` |
+| 誰都會講・經典・c60 | 「這張進店，從來不會過夜。」 | 本規格新寫 | `hintLines.more.c[11]` |
+| 誰都會講・經典・c61 | 他把那張立起來，封面對著大家。 | 本規格新寫 | `hintLines.more.c[12]` |
+| 誰都會講・經典・c62 | 他拍拍封面，像在介紹老朋友。 | 本規格新寫 | `hintLines.more.c[13]` |
+| 誰都會講・冷門・o46 | 「品相這麼好的，我只看過兩次。」 | 本規格新寫 | `hintLines.more.o[0]` |
+| 誰都會講・冷門・o47 | 「上架那天，我提早下班去搶的。」 | 本規格新寫 | `hintLines.more.o[1]` |
+| 誰都會講・冷門・o48 | 「我加了三個收購群組，才等到它。」 | 本規格新寫 | `hintLines.more.o[2]` |
+| 誰都會講・冷門・o49 | 「賣我的老闆，後來一直想買回去。」 | 本規格新寫 | `hintLines.more.o[3]` |
+| 誰都會講・冷門・o50 | 「找它的時間，比聽它的時間還久。」 | 本規格新寫 | `hintLines.more.o[4]` |
+| 誰都會講・冷門・o51 | 「聽過的人不多，想收的人不少。」 | 本規格新寫 | `hintLines.more.o[5]` |
+| 誰都會講・冷門・o52 | 「同一家店，我跑了五趟才買到。」 | 本規格新寫 | `hintLines.more.o[6]` |
+| 誰都會講・冷門・o53 | 「這張，我平常不拿給人看的。」 | 本規格新寫 | `hintLines.more.o[7]` |
+| 誰都會講・冷門・o54 | 「有人開價，我連回都沒回。」 | 本規格新寫 | `hintLines.more.o[8]` |
+| 誰都會講・冷門・o55 | 他戴上白手套，才敢碰那張。 | 本規格新寫 | `hintLines.more.o[9]` |
+| 誰都會講・冷門・o56 | 他先看看四周，才把那張拿出來。 | 本規格新寫 | `hintLines.more.o[10]` |
+| 誰都會講・冷門・o57 | 他用手遮著標籤，不給你看。 | 本規格新寫 | `hintLines.more.o[11]` |
+| 誰都會講・冷門・o58 | 封套上蓋著「見本盤・非賣品」的章。 | 本規格新寫 | `hintLines.more.o[12]` |
+| 誰都會講・冷門・o59 | 「當年只壓了一批，沒有第二批。」 | 本規格新寫 | `hintLines.more.o[13]` |
+| 誰都會講・硬蕊・h50 | 他放下唱針前，先把音量轉小。 | 本規格新寫 | `hintLines.more.h[0]` |
+| 誰都會講・硬蕊・h51 | 他先把旁邊的玻璃杯都收走。 | 本規格新寫 | `hintLines.more.h[1]` |
+| 誰都會講・硬蕊・h52 | 他先跟隔壁說了聲不好意思。 | 本規格新寫 | `hintLines.more.h[2]` |
+| 誰都會講・硬蕊・h53 | 「節拍數到十一，就亂掉了。」 | 本規格新寫 | `hintLines.more.h[3]` |
 
 ## 提示句・明指・個性
 
@@ -596,7 +632,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | 防塵套 | 每場第一次被剋少扣 1。｜防塵套：少扣 1 | 本規格新寫 | `relics.dustcover` |
 | 黑膠唱針 | 硬蕊剋中多扣 1。｜黑膠唱針：多扣 1 | 本規格新寫 | `relics.stylus` |
-| 洗碟水 | 同色同星時你扣他 1。｜洗碟水：他 −1 | 本規格新寫 | `relics.cleaner` |
+| 唱片清潔液 | 同色同星時你扣他 1。｜清潔液：他 −1 | 本規格新寫 | `relics.cleaner` |
 | 原版側標 | 經典剋中多扣 1。｜原版側標：多扣 1 | 本規格新寫 | `relics.obi` |
 | 神秘見本盤 | 冷門剋中多扣 1。｜神秘見本盤：多扣 1 | 本規格新寫 | `relics.testpress` |
 | 監聽耳機 | 每場第一手他不唬人。｜監聽耳機：他照實出 | 本規格新寫 | `relics.headphone` |
@@ -609,7 +645,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 軟木唱盤墊 | 他剋不動你時，扣他 2。｜唱盤墊：他 −2 | 本規格新寫 | `relics.mat` |
 | 碳纖維刷 | 達人、藏家少帶一張。｜碳纖維刷：他 −1 張 | 本規格新寫 | `relics.brush` |
 | 真空管擴大機 | 開打時，他的聲望 −1。｜真空管：他 −1 | 本規格新寫 | `relics.tube` |
-| 針壓計 | 他第一次扣你，品味少 1。｜針壓計：品味 −1 | 本規格新寫 | `relics.gauge` |
+| 針壓計 | 他第一次扣你，品味少 1。｜針壓計：少扣 1 | 本規格新寫 | `relics.gauge` |
 | 唱頭放大器 | 連剋兩手，第二手多扣 1。｜放大器：多扣 1 | 本規格新寫 | `relics.preamp` |
 | 唱片架 | 每打贏 5 位，聲望上限 +1。｜唱片架：上限 +1 | 本規格新寫 | `relics.rack` |
 | 音響櫃 | 配件帶滿三件，剋中多扣 1。｜音響櫃：多扣 1 | 本規格新寫 | `relics.cabinet` |
@@ -710,6 +746,121 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字） | 學會了：硬蕊剋冷門：稀有不等於有料 | 本規格新寫 | `tutorial.learned.L4` |
 | （畫面字） | 學會了：差 2 星以上：剋不動 | 本規格新寫 | `tutorial.learned.L5` |
 | （畫面字） | 學會了：王牌 7 星，一場用一次 | 本規格新寫 | `tutorial.learned.L6` |
+
+## 教學六手・第 1 手（老闆的泡泡）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆・s1a・說 | 這是聲望。誰先歸零，誰就輸。 | 本規格新寫 | `tutorial.v12.s1a` |
+| 老闆・s1b・說 | 他說要出經典。另外兩張，這一手不出。 | 本規格新寫 | `tutorial.v12.s1b` |
+| 老闆・s1c・做 | 先學比星數。你也拿經典，點這張。 | 本規格新寫 | `tutorial.v12.s1c` |
+| 老闆・s1d・做 | 出這張。 | 本規格新寫 | `tutorial.v12.s1d` |
+| 老闆・s1e・說 | 你 {p}、他 {e}：扣他 {d}。一樣大就不扣。 | 本規格新寫 | `tutorial.v12.s1e` |
+
+## 教學六手・第 2 手（老闆的泡泡）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆・s2a・做 | 看到『剋他』了嗎？冷門剋經典，點它。 | 本規格新寫 | `tutorial.v12.s2a` |
+| 老闆・s2b・做 | 出冷門。 | 本規格新寫 | `tutorial.v12.s2b` |
+| 老闆・s2c・說 | 剋中！不比星數，你的 {p} 顆星全扣他。 | 本規格新寫 | `tutorial.v12.s2c` |
+
+## 教學六手・第 3 手（老闆的泡泡）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆・s3a・做 | 他說硬蕊，經典剋它。挑星數最多的。 | 本規格新寫 | `tutorial.v12.s3a` |
+| 老闆・s3b・做 | 出經典。 | 本規格新寫 | `tutorial.v12.s3b` |
+| 老闆・s3c・說 | 經典剋硬蕊：名盤是時間淬煉過的。 | 本規格新寫 | `tutorial.v12.s3c` |
+
+## 教學六手・第 4 手（老闆的泡泡）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆・s4a・說 | 他說冷門。寫『被剋』的別出，出了換你被扣。 | 本規格新寫 | `tutorial.v12.s4a` |
+| 老闆・s4b・說 | 他說冷門。經典碰上它會『被剋』，換你被扣。 | 本規格新寫 | `tutorial.v12.s4b` |
+| 老闆・s4c・做 | 換你挑。哪一張剋得到他？ | 本規格新寫 | `tutorial.v12.s4c` |
+| 老闆・s4d・做 | 右邊能改出別種。這次先出這張。 | 本規格新寫 | `tutorial.v12.s4d` |
+| 老闆・s4e・說 | 硬蕊剋冷門：稀有，不等於有料。 | 本規格新寫 | `tutorial.v12.s4e` |
+| 老闆・s4f・說 | 三種都剋過了。忘了誰剋誰，看這個圖。 | 本規格新寫 | `tutorial.v12.s4f` |
+
+## 教學六手・第 5 手（老闆的泡泡）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆・s5a・做 | 這次是真正的大名盤，{e} 顆星。點這張。 | 本規格新寫 | `tutorial.v12.s5a` |
+| 老闆・s5b・做 | 每張唱片都能改出別種。點冷門。 | 本規格新寫 | `tutorial.v12.s5b` |
+| 老闆・s5c・做 | 冷門剋經典，可是寫『難剋』。出出看。 | 本規格新寫 | `tutorial.v12.s5c` |
+| 老闆・s5d・說 | 剋不動！他高你 2 星以上，就剋不動。 | 本規格新寫 | `tutorial.v12.s5d` |
+| 老闆・s5e・說 | 改比星數：他 {e}、你 {p}，扣你 {d}。 | 本規格新寫 | `tutorial.v12.s5e` |
+
+## 教學六手・第 6 手（老闆的泡泡）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆・s6a・說 | 虛線這張要小心：他可能偷換成它。 | 本規格新寫 | `tutorial.v12.s6a` |
+| 老闆・s6b・做・經典流 | 剛剛扣的聲望，播王牌補回來。點它。 | 本規格新寫 | `tutorial.v12.s6b.hall` |
+| 老闆・s6b・做・冷門流 | 又是那張大名盤。這次先播王牌，點它。 | 本規格新寫 | `tutorial.v12.s6b.pearl` |
+| 老闆・s6b・做・異端流 | 播王牌，掀開來看。點它。 | 本規格新寫 | `tutorial.v12.s6b.heresy` |
+| 老闆・s6c・做 | 王牌不用出，一場幫你一次。 | 本規格新寫 | `tutorial.v12.s6c` |
+| 老闆・s6d・說・經典流 | 補回來了。播完，照樣出一張。 | 本規格新寫 | `tutorial.v12.s6d.hall` |
+| 老闆・s6d・說・冷門流 | 看，整排都變『剋他』：差幾星都剋得動。 | 本規格新寫 | `tutorial.v12.s6d.pearl` |
+| 老闆・s6d・說・異端流 | 看，說經典，其實要出硬蕊。 | 本規格新寫 | `tutorial.v12.s6d.heresy` |
+| 老闆・s6e・做・經典流 | 這次他只有 {e} 顆星，剋得動。扣 {p} 就歸零。 | 本規格新寫 | `tutorial.v12.s6e.hall` |
+| 老闆・s6e・做・異端流 | 硬蕊怕經典，挑星數最多的。 | 本規格新寫 | `tutorial.v12.s6e.heresy` |
+| 老闆・s6f・做・經典流 | 出冷門。 | 本規格新寫 | `tutorial.v12.s6f.hall` |
+| 老闆・s6f・做・異端流 | 出經典。 | 本規格新寫 | `tutorial.v12.s6f.heresy` |
+| 老闆・s6g・做 | 每張都改出冷門。照樣出一張，隨你挑。 | 本規格新寫 | `tutorial.v12.s6g` |
+| 老闆・s6h・做 | 出冷門。 | 本規格新寫 | `tutorial.v12.s6h` |
+| 老闆・s6i・說・經典流 | 他歸零了。下一位客人，王牌又能播。 | 本規格新寫 | `tutorial.v12.s6i.hall` |
+| 老闆・s6i・說・異端流 | 說一套、出一套，被王牌掀開了。 | 本規格新寫 | `tutorial.v12.s6i.heresy` |
+| 老闆・s6j・說 | 靠王牌才剋得動，照他的 {e} 顆星扣。 | 本規格新寫 | `tutorial.v12.s6j` |
+| 老闆・s6k・說 | 播了王牌，照他的 {e} 顆星扣。 | 本規格新寫 | `tutorial.v12.s6k` |
+
+## 教學六手・點錯時老闆回的
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆 | 這張會被他剋。找寫『剋他』的。 | 本規格新寫 | `tutorial.v12.say.lose` |
+| 老闆 | 這張只能比星數。找寫『剋他』的。 | 本規格新寫 | `tutorial.v12.say.tie` |
+| 老闆 | 這張星數太少，剋不動。找寫『剋他』的。 | 本規格新寫 | `tutorial.v12.say.hard` |
+| 老闆 | 王牌先留著，等一下教。 | 本規格新寫 | `tutorial.v12.say.ace` |
+| 老闆 | 那張等一下教，先點這張。 | 本規格新寫 | `tutorial.v12.say.later` |
+| 老闆 | 這張也剋得到。可是星數少，扣得少。 | 本規格新寫 | `tutorial.v12.say.less` |
+| 老闆 | 改出這一種會被他剋。原本那種才剋得到。 | 本規格新寫 | `tutorial.v12.say.loseAlt` |
+| 老闆 | 改出這一種只能比星數。原本那種才剋得到。 | 本規格新寫 | `tutorial.v12.say.tieAlt` |
+| 老闆 | 改出這一種星數太少。原本那種才剋得到。 | 本規格新寫 | `tutorial.v12.say.hardAlt` |
+| 老闆 | 好，你自己打。這一手剋不到他，挑『比星』星數高的。 | 本規格新寫 | `tutorial.v12.say.soloTie` |
+| 老闆 | 好，你自己打。點開唱片，有一張改出別種就剋得到。 | 本規格新寫 | `tutorial.v12.say.soloAlt` |
+
+## 教學六手・跳過教學之後老闆說的
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆 | 好，你自己打。挑寫『剋他』的出，贏面最大。 | 本規格新寫 | `tutorial.v12.say.solo` |
+| 老闆 | 名字下面那條是聲望，先歸零的人輸。 | 本規格新寫 | `tutorial.v12.say.hp` |
+
+## 教學六手・重看教學
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字） | 結束重看 | 本規格新寫 | `tutorial.v12.say.leave` |
+| （畫面字） | 想重看教學：回標題，按『？』。 | 本規格新寫 | `tutorial.v12.say.where` |
+
+## 教學六手・學會的小卡
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字） | 同一種比星數，差幾顆就扣幾點 | 本規格新寫 | `tutorial.v12.learned.L1` |
+| （畫面字） | 差 2 星以上：剋不動，改比星數 | 本規格新寫 | `tutorial.v12.learned.L5` |
+| （畫面字） | 王牌一場播一次，播完照樣出一張 | 本規格新寫 | `tutorial.v12.learned.L6` |
+
+## 教學六手・學會的小卡（規則卡那一排的短版）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字） | 同一種比星數 | 本規格新寫 | `tutorial.v12.short.L1` |
+| （畫面字） | 差 2 星以上：剋不動 | 本規格新寫 | `tutorial.v12.short.L5` |
 
 ## 店裡熱點（點了說一句）
 
@@ -1288,6 +1439,86 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | （畫面字）・pearl | 新手推薦 | 本規格新寫 | `aceNewbie.pearl` |
 | （畫面字）・hall | 前期較難 | 本規格新寫 | `aceNewbie.hall` |
+
+## v143・一趟的流程（輸了的選單、結算頁、來客與頭像、樂歷頁；{x} 由畫面代入）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・retry.go | ▶ 再一場（這一輪只有一次） | 本規格新寫 | `flow.ui.retry.go` |
+| （畫面字）・retry.shop | ▶ 先回店裡準備 | 本規格新寫 | `flow.ui.retry.shop` |
+| （畫面字）・retry.end | 到這裡就好 | 本規格新寫 | `flow.ui.retry.end` |
+| （畫面字）・retry.goSub | 你從聲望 {hp} 開始，他補滿 | 本規格新寫 | `flow.ui.retry.goSub` |
+| （畫面字）・retry.shopSub | 同一位客人等你，花錢換唱片再打 | 本規格新寫 | `flow.ui.retry.shopSub` |
+| （畫面字）・retry.endSub | 這一趟就結束 | 本規格新寫 | `flow.ui.retry.endSub` |
+| （畫面字）・retry.endAsk | 再按一次，這一趟就結束 | 本規格新寫 | `flow.ui.retry.endAsk` |
+| 老闆・againSay | 不急，他等你。先去櫃檯、箱子看看。 | 本規格新寫 | `flow.ui.againSay` |
+| （畫面字）・record | 破紀錄！ | 本規格新寫 | `flow.ui.record` |
+| （畫面字）・againSub | 同一位客人等你 | 本規格新寫 | `flow.ui.againSub` |
+| （畫面字）・againCur | 再打一次 | 本規格新寫 | `flow.ui.againCur` |
+| （畫面字）・nextAgain | 再打一次：第 {n} 位　{name} ▸ | 本規格新寫 | `flow.ui.nextAgain` |
+| （畫面字）・retryLeft | 輸了還能再打 {n} 次 | 本規格新寫 | `flow.ui.retryLeft` |
+| （畫面字）・retrySpare | ・備用 {n} 次 | 本規格新寫 | `flow.ui.retrySpare` |
+| （畫面字）・retryPlea | 輸了還能用備用說情 {n} 次 | 本規格新寫 | `flow.ui.retryPlea` |
+| （畫面字）・retryNone | 輸了這一趟就結束 | 本規格新寫 | `flow.ui.retryNone` |
+| （畫面字）・end.lose | 最後一手他出{a} {s} 剋你，扣 {n} | 本規格新寫 | `flow.ui.end.lose` |
+| （畫面字）・end.loseAce | 最後一手他出王牌{a} {s} 剋你，扣 {n} | 本規格新寫 | `flow.ui.end.loseAce` |
+| （畫面字）・end.same | 最後一手都出{a}，他 {s} 你 {p}，扣 {n} | 本規格新寫 | `flow.ui.end.same` |
+| （畫面字）・end.gap | 最後一手他出{a} {s}，你 {p} 星剋不動，扣 {n} | 本規格新寫 | `flow.ui.end.gap` |
+| （畫面字）・end.other | 最後一手扣 {n} | 本規格新寫 | `flow.ui.end.other` |
+| （畫面字）・end.left | ，那時你只剩 {hp}。 | 本規格新寫 | `flow.ui.end.left` |
+| （畫面字）・end.betterIt | 那張《{album}》改出{a}就剋得到。 | 本規格新寫 | `flow.ui.end.betterIt` |
+| （畫面字）・end.better | 台上那張《{album}》出{a}就剋得到。 | 本規格新寫 | `flow.ui.end.better` |
+| （畫面字）・end.starIt | 那張《{album}》改出{a}，就比他高。 | 本規格新寫 | `flow.ui.end.starIt` |
+| （畫面字）・end.star | 台上那張《{album}》出{a}，就比他高。 | 本規格新寫 | `flow.ui.end.star` |
+| （畫面字）・end.tieIt | 那張《{album}》改出{a}，就打平。 | 本規格新寫 | `flow.ui.end.tieIt` |
+| （畫面字）・end.tie | 台上那張《{album}》出{a}，就打平。 | 本規格新寫 | `flow.ui.end.tie` |
+| （畫面字）・end.by | 輸給「{name}」 | 本規格新寫 | `flow.ui.end.by` |
+| （畫面字）・end.byHp | 輸給「{name}」，他只剩 {n} 聲望 | 本規格新寫 | `flow.ui.end.byHp` |
+| （畫面字）・end.flip | 第 {k} 手被他翻盤 | 本規格新寫 | `flow.ui.end.flip` |
+| （畫面字）・end.reached | 走到 | 本規格新寫 | `flow.ui.end.reached` |
+| （畫面字）・end.streak | 最多連贏 | 本規格新寫 | `flow.ui.end.streak` |
+| （畫面字）・end.taken | 收了 | 本規格新寫 | `flow.ui.end.taken` |
+| （畫面字）・end.tonight | 今晚的唱片 | 本規格新寫 | `flow.ui.end.tonight` |
+| （畫面字）・end.most | 今晚放最多次 | 本規格新寫 | `flow.ui.end.most` |
+| （畫面字）・end.mostN | {n} 次 | 本規格新寫 | `flow.ui.end.mostN` |
+| （畫面字）・end.mostW | {n} 次・放到聽膩 | 本規格新寫 | `flow.ui.end.mostW` |
+| （畫面字）・end.best | 最得意的一手 | 本規格新寫 | `flow.ui.end.best` |
+| （畫面字）・end.bestT | 《{p}》贏了《{e}》 | 本規格新寫 | `flow.ui.end.bestT` |
+| （畫面字）・end.bestN | 扣他 {n} | 本規格新寫 | `flow.ui.end.bestN` |
+| （畫面字）・end.bestRead | 看穿他，扣他 {n} | 本規格新寫 | `flow.ui.end.bestRead` |
+| （畫面字）・end.bestUp | {p} 星贏 {e} 星，扣他 {n} | 本規格新寫 | `flow.ui.end.bestUp` |
+| （畫面字）・end.last | 最後一張 | 本規格新寫 | `flow.ui.end.last` |
+| （畫面字）・end.wornOne | 《{album}》聽膩了 | 本規格新寫 | `flow.ui.end.wornOne` |
+| （畫面字）・end.wornN | {k} 張聽膩了 | 本規格新寫 | `flow.ui.end.wornN` |
+| （畫面字）・end.wearFirst | 這張你太常放，有點聽膩了。去市集喝杯冬瓜茶就好。 | 本規格新寫 | `flow.ui.end.wearFirst` |
+| （畫面字）・keepSub | 收進唱片櫃，下一趟可以帶來開局。 | 本規格新寫 | `flow.ui.keepSub` |
+| （畫面字）・keepWarn | 還沒挑一張帶走，再按一次就不帶了 | 本規格新寫 | `flow.ui.keepWarn` |
+| （畫面字）・keepStar | 星數照原本的算，跟客人手上那張會差一點。 | 本規格新寫 | `flow.ui.keepStar` |
+| （畫面字）・keepBuy | 花錢買的不列。 | 本規格新寫 | `flow.ui.keepBuy` |
+| （畫面字）・keepDone | 收進唱片櫃了，下一趟可以帶來開局。 | 本規格新寫 | `flow.ui.keepDone` |
+| （畫面字）・keepOk | 收進唱片櫃 | 本規格新寫 | `flow.ui.keepOk` |
+| （畫面字）・nextBring | 下一趟就能帶 | 本規格新寫 | `flow.ui.nextBring` |
+| （畫面字）・seven | 帶 {n} 星 | 本規格新寫 | `flow.ui.seven` |
+| （畫面字）・eliteRelic | 達人：難一點。贏了錢更多，也能改拿一件配件。 | 本規格新寫 | `flow.ui.eliteRelic` |
+| （畫面字）・flat | 品味 0、底氣 0：照星數扣。 | 本規格新寫 | `flow.ui.flat` |
+| （畫面字）・cpShort | 離中繼點 {n} 位 | 本規格新寫 | `flow.ui.cpShort` |
+| （畫面字）・cpInfo | 中繼點：走到那裡，下一趟可以從那裡開始。 | 本規格新寫 | `flow.ui.cpInfo` |
+| （畫面字）・retryInfo | 輸了，老闆會幫你說情，同一位再打一次，一輪一次。 | 本規格新寫 | `flow.ui.retryInfo` |
+| （畫面字）・retryUsed | 這一輪的用掉了。 | 本規格新寫 | `flow.ui.retryUsed` |
+| （畫面字）・cpToast | 中繼點：第 {n} 位。下一趟可以從這裡開始。 | 本規格新寫 | `flow.ui.cpToast` |
+| 老闆・bossSay | 他是藏家，手上有 {n} 星。贏了，木箱給你挑。 | 本規格新寫 | `flow.ui.bossSay` |
+| 老闆・ace2Say | 你常播那張。《{album}》也拿去聽聽。 | 本規格新寫 | `flow.ui.ace2Say` |
+| （畫面字）・ace2Sub | 點封面，挑要帶哪一張 | 本規格新寫 | `flow.ui.ace2Sub` |
+| 老闆・tierSay | {name}開了，想換就點我。 | 本規格新寫 | `flow.ui.tierSay` |
+| 老闆・swapSay | 想換王牌，點我。 | 本規格新寫 | `flow.ui.swapSay` |
+| 老闆・sellSay | 背包越塞越滿？拿來櫃檯賣給我，半價。 | 本規格新寫 | `flow.ui.sellSay` |
+| 老闆・profSay | {name}的章，我先幫你蓋兩個。樂歷頁看得到。 | 本規格新寫 | `flow.ui.profSay` |
+| （畫面字）・tal.what | 玩越多趟，樂歷越高，下一趟開局多一點東西。 | 本規格新寫 | `flow.ui.tal.what` |
+| （畫面字）・tal.favHow | 挑一箱，下面 {n} 格都照這一箱給。 | 本規格新寫 | `flow.ui.tal.favHow` |
+| （畫面字）・tal.pick | 有 {n} 點，先挑一格。 | 本規格新寫 | `flow.ui.tal.pick` |
+| （畫面字）・tal.pickFav | 有 {n} 點，先挑一箱當本命。 | 本規格新寫 | `flow.ui.tal.pickFav` |
+| （畫面字）・fastTip | 下一趟想快一點：按暫停，打開「動畫加速」。 | 本規格新寫 | `flow.ui.fastTip` |
+| （畫面字）・encOld | 切磋照舊玩法：他只給一句提示。 | 本規格新寫 | `flow.ui.encOld` |
 
 ## 序章・猜唱片猜中的獎勵
 
@@ -1960,7 +2191,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
-| 洗碟水 | 同色沒輸，多扣他 3。｜洗碟水：他 −3 | 本規格新寫 | `v7.relics.text.cleaner` |
+| 唱片清潔液 | 同色沒輸，多扣他 3。｜清潔液：他 −3 | 本規格新寫 | `v7.relics.text.cleaner` |
 | 監聽喇叭 | 第一次唬人扣 2，看穿多扣 2。｜監聽喇叭：唬人 −2｜監聽喇叭：看穿 −2 | 本規格新寫 | `v7.relics.text.monitor` |
 | 唱頭放大器 | 連剋第二手多扣 1、之後 2。｜放大器：多扣 1｜放大器：多扣 2 | 本規格新寫 | `v7.relics.text.preamp` |
 | 軟木唱盤墊 | 被剋但星數沒輸，反扣他 3。｜唱盤墊：反扣 3 | 本規格新寫 | `v7.relics.text.mat` |
@@ -2064,6 +2295,193 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 周姐・kept | 你要留著？眼光不錯。 | 本規格新寫 | `v8.ui.askBy.zhoujie.kept` |
 | 周姐・lapse | 找不到就算了，下次有緣再說。 | 本規格新寫 | `v8.ui.askBy.zhoujie.lapse` |
 
+## v12・市集與櫃檯（攤位格、付錢前的那幾行、委託、櫃檯、規則頁底下補的；{x} 由畫面代入）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・gets.dig | 挑一張唱片 | 本規格新寫 | `shop12.gets.dig` |
+| （畫面字）・gets.fortune | 答一題，翻一張籤 | 本規格新寫 | `shop12.gets.fortune` |
+| （畫面字）・gets.snack | 聲望 +{n} | 本規格新寫 | `shop12.gets.snack` |
+| （畫面字）・gets.snackWash | 耐聽回滿一張 | 本規格新寫 | `shop12.gets.snackWash` |
+| （畫面字）・gets.snackFull | 聲望滿了 | 本規格新寫 | `shop12.gets.snackFull` |
+| （畫面字）・gets.gear | 配件、轉蛋 | 本規格新寫 | `shop12.gets.gear` |
+| （畫面字）・gets.gear0 | 買配件 | 本規格新寫 | `shop12.gets.gear0` |
+| （畫面字）・gets.warehouse | 白拿一件配件 | 本規格新寫 | `shop12.gets.warehouse` |
+| （畫面字）・gets.warehouseRec | 白拿一張唱片 | 本規格新寫 | `shop12.gets.warehouseRec` |
+| （畫面字）・gets.doctor | 洗、重壓、整新 | 本規格新寫 | `shop12.gets.doctor` |
+| （畫面字）・gets.trade | 買賣唱片 | 本規格新寫 | `shop12.gets.trade` |
+| （畫面字）・gets.market | 唱片、配件、福袋 | 本規格新寫 | `shop12.gets.market` |
+| （畫面字）・gets.gig | 門票，換樂歷 | 本規格新寫 | `shop12.gets.gig` |
+| （畫面字）・gets.gigFull | 門票不算樂歷了 | 本規格新寫 | `shop12.gets.gigFull` |
+| （畫面字）・gets.promo | 樂歷 +{n} | 本規格新寫 | `shop12.gets.promo` |
+| （畫面字）・gets.consign | 寄一張，兩輪後換 | 本規格新寫 | `shop12.gets.consign` |
+| （畫面字）・gets.consignGet | 領一張金邊盤 | 本規格新寫 | `shop12.gets.consignGet` |
+| （畫面字）・gets.home | 樂歷 +{n} | 本規格新寫 | `shop12.gets.home` |
+| （畫面字）・gets.studio | 樂歷 +{n} | 本規格新寫 | `shop12.gets.studio` |
+| （畫面字）・gets.dare | 接了變難，獎更大 | 本規格新寫 | `shop12.gets.dare` |
+| 老闆・ui.moons | {z}個月亮逛{z}攤。／沒逛完的，一個換 ${n}。 | 本規格新寫 | `shop12.ui.moons` |
+| （畫面字）・ui.leave | 收攤回店（剩 {n} 個時段，+${m}） | 本規格新寫 | `shop12.ui.leave` |
+| 老闆・ui.teaAsk | 還有 {k} 個時段沒用。聲望 {hp}/{max}，先去喝杯茶？ | 本規格新寫 | `shop12.ui.teaAsk` |
+| （畫面字）・ui.teaGo | 去喝茶 | 本規格新寫 | `shop12.ui.teaGo` |
+| （畫面字）・ui.info | 唱片資訊 | 本規格新寫 | `shop12.ui.info` |
+| （畫面字）・ui.pickOne | 先點一張 | 本規格新寫 | `shop12.ui.pickOne` |
+| （畫面字）・ui.pickItem | 先點一件 | 本規格新寫 | `shop12.ui.pickItem` |
+| （畫面字）・ui.buy | 買 ${n} | 本規格新寫 | `shop12.ui.buy` |
+| （畫面字）・ui.lack | 還差 ${n} | 本規格新寫 | `shop12.ui.lack` |
+| （畫面字）・ui.lackSell | 賣掉一件還差 ${n} | 本規格新寫 | `shop12.ui.lackSell` |
+| （畫面字）・ui.gotRec | 《{album}》進背包。 | 本規格新寫 | `shop12.ui.gotRec` |
+| （畫面字）・ui.homeDone | 今天店裡放《{album}》。 | 本規格新寫 | `shop12.ui.homeDone` |
+| （畫面字）・ui.got | 收進背包了 | 本規格新寫 | `shop12.ui.got` |
+| （畫面字）・ui.relNew | 換來 | 本規格新寫 | `shop12.ui.relNew` |
+| （畫面字）・ui.relBack | 放回這件 | 本規格新寫 | `shop12.ui.relBack` |
+| （畫面字）・ui.relBuy | 買「{name}」${n} | 本規格新寫 | `shop12.ui.relBuy` |
+| （畫面字）・ui.relTake | 拿「{name}」 | 本規格新寫 | `shop12.ui.relTake` |
+| （畫面字）・ui.buyDrop | 先賣一件舊的 | 本規格新寫 | `shop12.ui.buyDrop` |
+| （畫面字）・ui.sellOpen | 賣唱片給他 | 本規格新寫 | `shop12.ui.sellOpen` |
+| （畫面字）・ui.sellWho | 要賣哪幾張？老闆送的、帶來的不賣他。 | 本規格新寫 | `shop12.ui.sellWho` |
+| （畫面字）・ui.sellNone | 老闆送的、櫃裡帶來的不賣他，沒別張了。 | 本規格新寫 | `shop12.ui.sellNone` |
+| （畫面字）・ui.sellGo | 賣 ${n} | 本規格新寫 | `shop12.ui.sellGo` |
+| （畫面字）・ui.sellGoN | 賣 {k} 張 ${n} | 本規格新寫 | `shop12.ui.sellGoN` |
+| （畫面字）・ui.soldN | 賣掉 {k} 張，+${n} | 本規格新寫 | `shop12.ui.soldN` |
+| （畫面字）・ui.pickCup | 先點一杯 | 本規格新寫 | `shop12.ui.pickCup` |
+| （畫面字）・ui.drink | 喝這杯 | 本規格新寫 | `shop12.ui.drink` |
+| （畫面字）・ui.drinkN | 喝這杯 ${n} | 本規格新寫 | `shop12.ui.drinkN` |
+| （畫面字）・ui.teaIdle | 現在喝了沒用 | 本規格新寫 | `shop12.ui.teaIdle` |
+| （畫面字）・ui.takeItem | 拿這件 | 本規格新寫 | `shop12.ui.takeItem` |
+| （畫面字）・ui.whRec | 倉庫翻到的，挑一張帶走。 | 本規格新寫 | `shop12.ui.whRec` |
+| （畫面字）・ui.gacha | 轉一顆 | 本規格新寫 | `shop12.ui.gacha` |
+| （畫面字）・ui.gearOnce | 這攤一次只能買一件。 | 本規格新寫 | `shop12.ui.gearOnce` |
+| （畫面字）・ui.gachaGood | 好的：金邊盤、${n}、配件、聲望回滿。 | 本規格新寫 | `shop12.ui.gachaGood` |
+| （畫面字）・ui.gachaBad | 壞的：空蛋聲望少 {h}、下一位客人品味 +{a}。 | 本規格新寫 | `shop12.ui.gachaBad` |
+| （畫面字）・ui.consignWhy | 寄了就不在背包裡。兩輪後，三張金邊盤挑一張。 | 本規格新寫 | `shop12.ui.consignWhy` |
+| （畫面字）・ui.consignGo | 寄這張 | 本規格新寫 | `shop12.ui.consignGo` |
+| （畫面字）・ui.consigned | 《{album}》寄在這裡了。 | 本規格新寫 | `shop12.ui.consigned` |
+| （畫面字）・ui.docWash | 洗 | 本規格新寫 | `shop12.ui.docWash` |
+| （畫面字）・ui.docPress | 重壓 | 本規格新寫 | `shop12.ui.docPress` |
+| （畫面字）・ui.docMint | 整新 | 本規格新寫 | `shop12.ui.docMint` |
+| （畫面字）・ui.docPickN | 先點一件事（這次能做 {n} 件） | 本規格新寫 | `shop12.ui.docPickN` |
+| （畫面字）・ui.docLeave | 不做了（剩 {n} 件） | 本規格新寫 | `shop12.ui.docLeave` |
+| （畫面字）・ui.docPick | 先點一件事 | 本規格新寫 | `shop12.ui.docPick` |
+| （畫面字）・ui.docWorn | 聽膩了，少 {n} 星 | 本規格新寫 | `shop12.ui.docWorn` |
+| （畫面字）・ui.docWear | 再放 {n} 次會聽膩 | 本規格新寫 | `shop12.ui.docWear` |
+| （畫面字）・ui.docFresh | 這一輪新到的 | 本規格新寫 | `shop12.ui.docFresh` |
+| （畫面字）・ui.docPressed | 壓過了 | 本規格新寫 | `shop12.ui.docPressed` |
+| （畫面字）・ui.washFx | 聽膩少的 {n} 星補回來，再放 {g} 次才會聽膩。 | 本規格新寫 | `shop12.ui.washFx` |
+| （畫面字）・ui.washFx0 | 耐聽回滿：再放 {g} 次才會聽膩。 | 本規格新寫 | `shop12.ui.washFx0` |
+| （畫面字）・ui.washNo | 這張還沒聽膩，不用洗。 | 本規格新寫 | `shop12.ui.washNo` |
+| （畫面字）・ui.washGo | 洗 ${n} | 本規格新寫 | `shop12.ui.washGo` |
+| （畫面字）・ui.pressFx | 哪一種加 {k} 星？這一趟都有效。 | 本規格新寫 | `shop12.ui.pressFx` |
+| （畫面字）・ui.pressNo | 只能壓這一輪新到的，挑一種加 {k} 星。 | 本規格新寫 | `shop12.ui.pressNo` |
+| （畫面字）・ui.pressDone | 這張壓過了，一張只壓一次。 | 本規格新寫 | `shop12.ui.pressDone` |
+| （畫面字）・ui.pressMax | 這一趟已經壓滿 {n} 張了。 | 本規格新寫 | `shop12.ui.pressMax` |
+| （畫面字）・ui.pressAx | {attr} {a}→{b} | 本規格新寫 | `shop12.ui.pressAx` |
+| （畫面字）・ui.pressCap | {attr} {a} 滿了 | 本規格新寫 | `shop12.ui.pressCap` |
+| （畫面字）・ui.pressGo | 重壓 ${n} | 本規格新寫 | `shop12.ui.pressGo` |
+| （畫面字）・ui.pressPick | 先點一種 | 本規格新寫 | `shop12.ui.pressPick` |
+| （畫面字）・ui.mintFx | 變成{tag}：{fx}。適合拿來擋。 | 本規格新寫 | `shop12.ui.mintFx` |
+| （畫面字）・ui.mintFrom | 原本的{from}會不見。 | 本規格新寫 | `shop12.ui.mintFrom` |
+| （畫面字）・ui.mintHas | 這張已經是{tag}了。 | 本規格新寫 | `shop12.ui.mintHas` |
+| （畫面字）・ui.mintMax | 這次只能整新 {n} 張。 | 本規格新寫 | `shop12.ui.mintMax` |
+| （畫面字）・ui.mintGo | 整新 ${n} | 本規格新寫 | `shop12.ui.mintGo` |
+| （畫面字）・ui.flipMore | 再翻一張（${n}） | 本規格新寫 | `shop12.ui.flipMore` |
+| （畫面字）・ui.flipMoreFree | 再翻一張（免費） | 本規格新寫 | `shop12.ui.flipMoreFree` |
+| （畫面字）・ui.flipNo | 不用了 | 本規格新寫 | `shop12.ui.flipNo` |
+| （畫面字）・ui.flipWhy | 再翻一張，多知道一件客人的事。 | 本規格新寫 | `shop12.ui.flipWhy` |
+| （畫面字）・ui.flipHeard | 『{a}』啊。來，看這張。 | 本規格新寫 | `shop12.ui.flipHeard` |
+| （畫面字）・ui.slipTop | 王牌以外，達人最大的一張：《{album}》 | 本規格新寫 | `shop12.ui.slipTop` |
+| （畫面字）・ui.flipOmen | 第 3 張可能是凶籤：有一位客人品味 +{n}。 | 本規格新寫 | `shop12.ui.flipOmen` |
+| （畫面字）・ui.digGold | 好貨 | 本規格新寫 | `shop12.ui.digGold` |
+| （畫面字）・ui.recNow | 錄音中 | 本規格新寫 | `shop12.ui.recNow` |
+| （畫面字）・ui.recGot | 錄了一段 demo，樂歷 +{n} | 本規格新寫 | `shop12.ui.recGot` |
+| （畫面字）・ui.promoWhy | 唱片公司寄來試聽的。收進唱片櫃，不進背包。 | 本規格新寫 | `shop12.ui.promoWhy` |
+| （畫面字）・ui.gigWhy | 聽現場長樂歷。這一趟用不到，下一趟更好打。 | 本規格新寫 | `shop12.ui.gigWhy` |
+| （畫面字）・ui.gigRoom | 每張樂歷 +{per}，票一張比一張貴。今天還能算 {n} 張。 | 本規格新寫 | `shop12.ui.gigRoom` |
+| （畫面字）・ui.gigFull | 今天再買門票，樂歷也不會多了。 | 本規格新寫 | `shop12.ui.gigFull` |
+| （畫面字）・econ.rotate | 客人走了就換一排 | 本規格新寫 | `shop12.econ.rotate` |
+| （畫面字）・econ.lack | 還差 ${n} | 本規格新寫 | `shop12.econ.lack` |
+| （畫面字）・econ.lackSell | 賣掉一件還差 ${n} | 本規格新寫 | `shop12.econ.lackSell` |
+| （畫面字）・econ.blindSub | 一包一張 | 本規格新寫 | `shop12.econ.blindSub` |
+| （畫面字）・econ.pick | 先點一件 | 本規格新寫 | `shop12.econ.pick` |
+| （畫面字）・econ.swapSub | 換主修 | 本規格新寫 | `shop12.econ.swapSub` |
+| （畫面字）・econ.shortSub | 錢不夠，先賣一件舊的 +${n} | 本規格新寫 | `shop12.econ.shortSub` |
+| （畫面字）・econ.sellNote | 半價收，可以一次挑好幾張。 | 本規格新寫 | `shop12.econ.sellNote` |
+| （畫面字）・econ.sellBack | 寫「交還老闆」的沒有錢。 | 本規格新寫 | `shop12.econ.sellBack` |
+| （畫面字）・econ.sellPick | 先點要賣的 | 本規格新寫 | `shop12.econ.sellPick` |
+| （畫面字）・econ.sellRec | 先賣唱片 | 本規格新寫 | `shop12.econ.sellRec` |
+| （畫面字）・econ.sellGear | 先賣配件 | 本規格新寫 | `shop12.econ.sellGear` |
+| （畫面字）・econ.gearBack | 一件 +${n} | 本規格新寫 | `shop12.econ.gearBack` |
+| （畫面字）・econ.goal | 還差 ${n}，挑幾張賣掉。 | 本規格新寫 | `shop12.econ.goal` |
+| （畫面字）・econ.goalOk | 這樣就夠了。 | 本規格新寫 | `shop12.econ.goalOk` |
+| （畫面字）・econ.more | 下面還有 {k} 張 ▼ | 本規格新寫 | `shop12.econ.more` |
+| （畫面字）・econ.backLine | 沒有錢，這一趟拿不回來。 | 本規格新寫 | `shop12.econ.backLine` |
+| 老闆・ask.owner | 熟客託我找一張，點下面那條。 | 本規格新寫 | `shop12.ask.owner` |
+| 老闆・ask.ownerCmp | 熟客託我找一張，點下面那格。 | 本規格新寫 | `shop12.ask.ownerCmp` |
+| 小魚・ask.ini.xiaoyu | 歌手還是團名，我只記得是「{ini}」開頭。 | 本規格新寫 | `shop12.ask.ini.xiaoyu` |
+| 阿凱・ask.ini.akai | 藝人是「{ini}」開頭的，這個我確定。 | 本規格新寫 | `shop12.ask.ini.akai` |
+| 大頭・ask.ini.datou | 藝人……「{ini}」開頭，對，就是這個。 | 本規格新寫 | `shop12.ask.ini.datou` |
+| 阿芳・ask.ini.afang | 藝人好像是「{ini}」開頭。 | 本規格新寫 | `shop12.ask.ini.afang` |
+| 老陳・ask.ini.laochen | 藝人是「{ini}」開頭，我只記得這個。 | 本規格新寫 | `shop12.ask.ini.laochen` |
+| 周姐・ask.ini.zhoujie | 藝人「{ini}」開頭，其他就看你了。 | 本規格新寫 | `shop12.ask.ini.zhoujie` |
+| （畫面字）・ask.why | 找到交給老闆：錢退你，再挑一張換成{tag}。這一輪內有效。 | 本規格新寫 | `shop12.ask.why` |
+| （畫面字）・ask.got | 找到{name}要的那張了，點這裡交。 | 本規格新寫 | `shop12.ask.got` |
+| （畫面字）・ask.giveSub | 退你 ${n}，／挑一張換成{tag} | 本規格新寫 | `shop12.ask.giveSub` |
+| （畫面字）・ask.giveSub0 | 退你 ${n} | 本規格新寫 | `shop12.ask.giveSub0` |
+| （畫面字）・ask.keepSub | 收進背包，／委託就結束 | 本規格新寫 | `shop12.ask.keepSub` |
+| （畫面字）・ask.fx | {tag}：{fx}。{fit} | 本規格新寫 | `shop12.ask.fx` |
+| （畫面字）・ask.fit.mint | 適合拿來擋。 | 本規格新寫 | `shop12.ask.fit.mint` |
+| （畫面字）・ask.fit.first | 適合拿來剋他。 | 本規格新寫 | `shop12.ask.fit.first` |
+| （畫面字）・ask.from | 原本的{from}會不見。 | 本規格新寫 | `shop12.ask.from` |
+| （畫面字）・ask.prev | 上一步 | 本規格新寫 | `shop12.ask.prev` |
+| （畫面字）・ask.go | 就換這張 | 本規格新寫 | `shop12.ask.go` |
+| （畫面字）・ask.back | {name}把 ${n} 還你。 | 本規格新寫 | `shop12.ask.back` |
+| （畫面字）・gear.dustcover | 每場第一次被剋，你少扣 2。 | 本規格新寫 | `shop12.gear.dustcover` |
+| （畫面字）・gear.stylus | 你用硬蕊剋中，多扣他 2。 | 本規格新寫 | `shop12.gear.stylus` |
+| （畫面字）・gear.cleaner | 跟他出一樣的屬性，比星沒輸就多扣他 3。 | 本規格新寫 | `shop12.gear.cleaner` |
+| （畫面字）・gear.obi | 你用經典剋中，多扣他 2。 | 本規格新寫 | `shop12.gear.obi` |
+| （畫面字）・gear.testpress | 你用冷門剋中，多扣他 2。 | 本規格新寫 | `shop12.gear.testpress` |
+| （畫面字）・gear.boost_c | 你出經典就 +1 星，王牌不算。 | 本規格新寫 | `shop12.gear.boost_c` |
+| （畫面字）・gear.boost_o | 你出冷門就 +1 星，王牌不算。 | 本規格新寫 | `shop12.gear.boost_o` |
+| （畫面字）・gear.boost_h | 你出硬蕊就 +1 星，王牌不算。 | 本規格新寫 | `shop12.gear.boost_h` |
+| （畫面字）・gear.sleeve | 台上多放一張可以出，不佔三件的位子。 | 本規格新寫 | `shop12.gear.sleeve` |
+| （畫面字）・gear.monitor | 他第一次唬你，扣他 2；每次被你看穿，再扣 2。 | 本規格新寫 | `shop12.gear.monitor` |
+| （畫面字）・gear.loupe | 達人、藏家一開場，聲望就先少 2。 | 本規格新寫 | `shop12.gear.loupe` |
+| （畫面字）・gear.mat | 他剋你，但你的星數沒比他少：反扣他 3。 | 本規格新寫 | `shop12.gear.mat` |
+| （畫面字）・gear.brush | 每位客人都少帶一張唱片。 | 本規格新寫 | `shop12.gear.brush` |
+| （畫面字）・gear.tube | 每場一開打，他的聲望先少 1。 | 本規格新寫 | `shop12.gear.tube` |
+| （畫面字）・gear.gauge | 每場他第一次扣你，你少扣 1。 | 本規格新寫 | `shop12.gear.gauge` |
+| （畫面字）・gear.preamp | 連兩手剋中，第二手多扣他 1，第三手起多扣 2。 | 本規格新寫 | `shop12.gear.preamp` |
+| （畫面字）・gear.rack | 帶著它，每打贏 5 位，聲望上限 +1，最多 +3。 | 本規格新寫 | `shop12.gear.rack` |
+| （畫面字）・gear.cabinet | 配件帶滿三件（它也算），剋中多扣他 1。 | 本規格新寫 | `shop12.gear.cabinet` |
+| （畫面字）・gear.diamond | 你剋中，多扣他 2；你被剋，也多扣你 2。 | 本規格新寫 | `shop12.gear.diamond` |
+| （畫面字）・gear.washer | 你用聽膩的唱片剋中，多扣他 3。 | 本規格新寫 | `shop12.gear.washer` |
+| （畫面字）・start.first | 樂歷拿最多 | 本規格新寫 | `shop12.start.first` |
+| （畫面字）・start.at | 先補 {k} 張、升 {m} 級，第一個就是傳說藏家 | 本規格新寫 | `shop12.start.at` |
+| （畫面字）・start.shut | 從這裡開始，打贏也不開下一階 | 本規格新寫 | `shop12.start.shut` |
+| （畫面字）・start.note | 背包重新來，樂歷從那一位開始算。 | 本規格新寫 | `shop12.start.note` |
+| （畫面字）・tag.tip | 封面角落有小字的，打起來不一樣。 | 本規格新寫 | `shop12.tag.tip` |
+| （畫面字）・tag.sign | 剋中他，王牌能再播一次 | 本規格新寫 | `shop12.tag.sign` |
+| （畫面字）・rules.k.open | 怎麼出 | 本規格新寫 | `shop12.rules.k.open` |
+| （畫面字）・rules.k.tags | 標籤 | 本規格新寫 | `shop12.rules.k.tags` |
+| （畫面字）・rules.k.may | 他會換 | 本規格新寫 | `shop12.rules.k.may` |
+| （畫面字）・rules.k.deck | 台上 | 本規格新寫 | `shop12.rules.k.deck` |
+| （畫面字）・rules.k.swap | 換片 | 本規格新寫 | `shop12.rules.k.swap` |
+| （畫面字）・rules.k.wear | 聽膩 | 本規格新寫 | `shop12.rules.k.wear` |
+| （畫面字）・rules.k.heal | 補聲望 | 本規格新寫 | `shop12.rules.k.heal` |
+| （畫面字）・rules.k.lose | 輸了 | 本規格新寫 | `shop12.rules.k.lose` |
+| （畫面字）・rules.k.atk | 品味 | 本規格新寫 | `shop12.rules.k.atk` |
+| （畫面字）・rules.k.def | 底氣 | 本規格新寫 | `shop12.rules.k.def` |
+| （畫面字）・rules.k.relic | 配件 | 本規格新寫 | `shop12.rules.k.relic` |
+| （畫面字）・rules.open | 點一張打開，再按「{go}」。按 ⓘ 看唱片資訊。 | 本規格新寫 | `shop12.rules.open` |
+| （畫面字）・rules.tags.win | 剋得到 | 本規格新寫 | `shop12.rules.tags.win` |
+| （畫面字）・rules.tags.hard | 差太多星 | 本規格新寫 | `shop12.rules.tags.hard` |
+| （畫面字）・rules.tags.tie | 比星數 | 本規格新寫 | `shop12.rules.tags.tie` |
+| （畫面字）・rules.tags.lose | 你被扣 | 本規格新寫 | `shop12.rules.tags.lose` |
+| （畫面字）・rules.heal | 打贏回 {n}；達人 {e}、藏家 {b}。市集的冬瓜茶也能補。 | 本規格新寫 | `shop12.rules.heal` |
+| （畫面字）・rules.heal0 | 打贏達人 {e}、藏家 {b}，別人不回。冬瓜茶也能補。 | 本規格新寫 | `shop12.rules.heal0` |
+| （畫面字）・rules.lose | 這一趟就結束；老闆說情，一輪能重打一次。 | 本規格新寫 | `shop12.rules.lose` |
+| （畫面字）・rules.atk | 你剋中他就多扣；他扣到你也多扣。 | 本規格新寫 | `shop12.rules.atk` |
+| （畫面字）・rules.def | 被扣時少扣，最多擋一半。 | 本規格新寫 | `shop12.rules.def` |
+
 ## v9・畫面字（對決線；{x} 由畫面代入）
 
 | 說話者 | 句子 | 出處 | 位置 |
@@ -2074,11 +2492,19 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・may | 也可能 | 本規格新寫 | `v9.duel.ui.may` |
 | （畫面字）・raiseTail | 這張 | 本規格新寫 | `v9.duel.ui.raiseTail` |
 | （畫面字）・mayTail | 出這張 | 本規格新寫 | `v9.duel.ui.mayTail` |
-| （畫面字）・out | 這手不出 | 本規格新寫 | `v9.duel.ui.out` |
+| （畫面字）・out | 這張不出 | 本規格新寫 | `v9.duel.ui.out` |
 | （畫面字）・any | 可能 | 本規格新寫 | `v9.duel.ui.any` |
 | （畫面字）・anyTail | 出這張 | 本規格新寫 | `v9.duel.ui.anyTail` |
-| （畫面字）・outAria | 這手不出{a} | 本規格新寫 | `v9.duel.ui.outAria` |
+| （畫面字）・outAria | 不出的是{a} | 本規格新寫 | `v9.duel.ui.outAria` |
+| （畫面字）・backTip.up | 他說要出這張。唱片上排的字就是對它。 | 本規格新寫 | `v9.duel.ui.backTip.up` |
+| （畫面字）・backTip.up1 | 他說要出這張。唱片上的字就是對它。 | 本規格新寫 | `v9.duel.ui.backTip.up1` |
+| （畫面字）・backTip.no | 這張他這一手不出。 | 本規格新寫 | `v9.duel.ui.backTip.no` |
+| （畫面字）・backTip.any | 他沒說要出哪一張，哪一張都有可能。 | 本規格新寫 | `v9.duel.ui.backTip.any` |
+| （畫面字）・cheatMay[0] | 虛線那張 | 本規格新寫 | `v9.duel.ui.cheatMay[0]` |
+| （畫面字）・cheatMay[1] | 他可能偷換成它 | 本規格新寫 | `v9.duel.ui.cheatMay[1]` |
+| （畫面字）・noSay | 他沒說，自己猜 | 本規格新寫 | `v9.duel.ui.noSay` |
 | （畫面字）・word.win | 剋他 | 本規格新寫 | `v9.duel.ui.word.win` |
+| （畫面字）・word.hard | 難剋 | 本規格新寫 | `v9.duel.ui.word.hard` |
 | （畫面字）・word.tie | 比星 | 本規格新寫 | `v9.duel.ui.word.tie` |
 | （畫面字）・word.lose | 被剋 | 本規格新寫 | `v9.duel.ui.word.lose` |
 | （畫面字）・raiseAria | 他說要出{a} | 本規格新寫 | `v9.duel.ui.raiseAria` |
@@ -2088,12 +2514,72 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・go | 出這張 | 本規格新寫 | `v9.duel.ui.go` |
 | （畫面字）・alt | 或改出 | 本規格新寫 | `v9.duel.ui.alt` |
 | （畫面字）・zero | 可能歸零 | 本規格新寫 | `v9.duel.ui.zero` |
+| （畫面字）・worn | {from}→{to} 聽膩 | 本規格新寫 | `v9.duel.ui.worn` |
+| （畫面字）・wornOther | {a} {from}→{to} 聽膩 | 本規格新寫 | `v9.duel.ui.wornOther` |
+| （畫面字）・bluffSaid | 他唬你！他說{hint}，出的是{e}。 | 本規格新寫 | `v9.duel.ui.bluffSaid` |
+| （畫面字）・sawSaid | 你看穿了！他說{hint}，出的是{e}。 | 本規格新寫 | `v9.duel.ui.sawSaid` |
+| （畫面字）・sawGap | 你猜對了他要唬你，可惜他高你 {n} 星。 | 本規格新寫 | `v9.duel.ui.sawGap` |
+| （畫面字）・gapRule | {a}剋{b}，剋不動。 | 本規格新寫 | `v9.duel.ui.gapRule` |
+| （畫面字）・zeroHit | 擋下來了，不扣。 | 本規格新寫 | `v9.duel.ui.zeroHit` |
+| （畫面字）・sum.you | 你 {n} 星 | 本規格新寫 | `v9.duel.ui.sum.you` |
+| （畫面字）・sum.he | 他 {n} 星 | 本規格新寫 | `v9.duel.ui.sum.he` |
+| （畫面字）・sum.gap | 差 {n} 星 | 本規格新寫 | `v9.duel.ui.sum.gap` |
+| （畫面字）・sum.full | 整張 {n} 星 | 本規格新寫 | `v9.duel.ui.sum.full` |
+| （畫面字）・sum.same | 一樣大 | 本規格新寫 | `v9.duel.ui.sum.same` |
+| （畫面字）・sum.plus | （{list}） | 本規格新寫 | `v9.duel.ui.sum.plus` |
+| （畫面字）・sum.atk | 品味 | 本規格新寫 | `v9.duel.ui.sum.atk` |
+| （畫面字）・sum.def | 底氣 | 本規格新寫 | `v9.duel.ui.sum.def` |
+| （畫面字）・sum.eAtk | 他的品味 | 本規格新寫 | `v9.duel.ui.sum.eAtk` |
+| （畫面字）・sum.eDef | 他的底氣 | 本規格新寫 | `v9.duel.ui.sum.eDef` |
+| （畫面字）・sum.feint | 被唬到 | 本規格新寫 | `v9.duel.ui.sum.feint` |
+| （畫面字）・sum.enc | 翻面 | 本規格新寫 | `v9.duel.ui.sum.enc` |
+| （畫面字）・sum.fac | 本派 | 本規格新寫 | `v9.duel.ui.sum.fac` |
+| （畫面字）・sum.cut | 少扣 | 本規格新寫 | `v9.duel.ui.sum.cut` |
+| （畫面字）・sum.ace | 王牌 | 本規格新寫 | `v9.duel.ui.sum.ace` |
+| （畫面字）・sum.more | 其他 | 本規格新寫 | `v9.duel.ui.sum.more` |
+| （畫面字）・sum.noneP | 你 不扣 | 本規格新寫 | `v9.duel.ui.sum.noneP` |
+| （畫面字）・sum.noneE | 他 不扣 | 本規格新寫 | `v9.duel.ui.sum.noneE` |
+| （畫面字）・sum.start | 開打前　{t} | 本規格新寫 | `v9.duel.ui.sum.start` |
+| （畫面字）・stat.atk | 品味 {n}：你剋中他就多扣 {n} | 本規格新寫 | `v9.duel.ui.stat.atk` |
+| （畫面字）・stat.def | 底氣 {n}：你被扣時少扣 {n}，最多擋一半 | 本規格新寫 | `v9.duel.ui.stat.def` |
+| （畫面字）・stat.eAtk | 品味 {n}：他扣到你就多扣 {n} | 本規格新寫 | `v9.duel.ui.stat.eAtk` |
+| （畫面字）・stat.eDef | 底氣 {n}：他被扣時少扣 {n}，最多擋一半 | 本規格新寫 | `v9.duel.ui.stat.eDef` |
 | （畫面字）・said | 他說 | 本規格新寫 | `v9.duel.ui.said` |
 | （畫面字）・stamp | 他唬你！ | 本規格新寫 | `v9.duel.ui.stamp` |
+| （畫面字）・tips.low | 聲望不多了，王牌還沒播。 | 本規格新寫 | `v9.duel.ui.tips.low` |
+| （畫面字）・tips.lowB | 聲望不多了，B 面還沒播。 | 本規格新寫 | `v9.duel.ui.tips.lowB` |
+| （畫面字）・tips.may | 他可能偷換成虛線這張。唱片下排的字就是對它。 | 本規格新寫 | `v9.duel.ui.tips.may` |
+| （畫面字）・tips.swap | 他真的會換。上下兩排都沒寫『被剋』的，最穩。 | 本規格新寫 | `v9.duel.ui.tips.swap` |
+| （畫面字）・tips.alt | 上排沒有『剋他』？打開這張，右邊能改出別種。 | 本規格新寫 | `v9.duel.ui.tips.alt` |
+| （畫面字）・tips.alt1 | 沒有『剋他』？打開這張，右邊能改出別種。 | 本規格新寫 | `v9.duel.ui.tips.alt1` |
+| （畫面字）・tips.pool | 出掉的回背包最底下，再抽一張。台上一直是{n}張。 | 本規格新寫 | `v9.duel.ui.tips.pool` |
+| （畫面字）・tips.worn | 有黃點的快聽膩了。再出一次，下一位起少 {n} 星。 | 本規格新寫 | `v9.duel.ui.tips.worn` |
+| （畫面字）・tips.atk | 『品』：他扣你會多扣。『底』：你扣他會少扣。 | 本規格新寫 | `v9.duel.ui.tips.atk` |
+| （畫面字）・tips.atkA | 『品』：他扣你會多扣。 | 本規格新寫 | `v9.duel.ui.tips.atkA` |
+| （畫面字）・tips.atkD | 『底』：你扣他會少扣。 | 本規格新寫 | `v9.duel.ui.tips.atkD` |
+| （畫面字）・tips.tell | 嘴巴講的可能唬你，手上做的騙不了人。 | 本規格新寫 | `v9.duel.ui.tips.tell` |
+| （畫面字）・tips.six | 後面的客人，唱片顧得好，有 {n} 顆星的。 | 本規格新寫 | `v9.duel.ui.tips.six` |
+| （畫面字）・tips.hid | 他剛拿的那張蓋著，三種都有可能。 | 本規格新寫 | `v9.duel.ui.tips.hid` |
+| （畫面字）・tips.hid2 | 他剛拿的那張蓋著，{list}都有可能。 | 本規格新寫 | `v9.duel.ui.tips.hid2` |
+| （畫面字）・tips.mute | 他不講了。看他手上那三張，挑最穩的。 | 本規格新寫 | `v9.duel.ui.tips.mute` |
+| （畫面字）・shop.night[0] | 下一位客人在唱盤台等。點他的頭像，看他什麼來頭。 | 本規格新寫 | `v9.duel.ui.shop.night[0]` |
+| （畫面字）・shop.night[1] | 身上的錢現在就能花，先去箱子翻翻。 | 本規格新寫 | `v9.duel.ui.shop.night[1]` |
+| （畫面字）・shop.night[2] | 準備好就按這裡。聲望歸零就輸了。 | 本規格新寫 | `v9.duel.ui.shop.night[2]` |
+| （畫面字）・shop.won | 聲望會帶到下一位，打贏只補一點。 | 本規格新寫 | `v9.duel.ui.shop.won` |
+| （畫面字）・shop.low | 聲望剩 {hp}。再 {n} 位就有市集，冬瓜茶能補。 | 本規格新寫 | `v9.duel.ui.shop.low` |
+| （畫面字）・shop.lowNow | 先去飲料攤喝杯冬瓜茶。 | 本規格新寫 | `v9.duel.ui.shop.lowNow` |
+| （畫面字）・shop.heal | 打贏，聲望 +{n} | 本規格新寫 | `v9.duel.ui.shop.heal` |
+| （畫面字）・shop.zero | 歸零就輸，這一趟就結束 | 本規格新寫 | `v9.duel.ui.shop.zero` |
+| （畫面字）・shop.zeroN | 歸零就輸，還能再打 {n} 次 | 本規格新寫 | `v9.duel.ui.shop.zeroN` |
+| （畫面字）・shop.fixK | 補聲望 | 本規格新寫 | `v9.duel.ui.shop.fixK` |
+| （畫面字）・shop.fix | 打贏這位回 {n}，市集的冬瓜茶回 {m} | 本規格新寫 | `v9.duel.ui.shop.fix` |
+| （畫面字）・shop.fix0 | 市集的冬瓜茶回 {m} | 本規格新寫 | `v9.duel.ui.shop.fix0` |
+| （畫面字）・shop.fixMk | 飲料攤的冬瓜茶回 {m} | 本規格新寫 | `v9.duel.ui.shop.fixMk` |
 | （畫面字）・pool | 背包 | 本規格新寫 | `v9.duel.ui.pool` |
 | （畫面字）・poolAria | 背包還有 {n} 張 | 本規格新寫 | `v9.duel.ui.poolAria` |
-| （畫面字）・deckRule | 台上固定五張，出掉的回背包，再抽一張上來。 | 本規格新寫 | `v9.duel.ui.deckRule` |
-| （畫面字）・deckWear | 出 5 次聽膩 −1 星，換輪回 1 格。 | 本規格新寫 | `v9.duel.ui.deckWear` |
+| （畫面字）・deckRule | 固定五張，出掉的回背包，再抽一張上來。 | 本規格新寫 | `v9.duel.ui.deckRule` |
+| （畫面字）・deckWear | 出 5 次少 1 星。換輪回 1 格，冬瓜茶回滿一張。 | 本規格新寫 | `v9.duel.ui.deckWear` |
+| （畫面字）・earNote | 小黑點：還能出幾次才聽膩（最高那個屬性少 1 星）。 | 本規格新寫 | `v9.duel.ui.earNote` |
 | （畫面字）・deckGotN | 《{album}》等 {k} 張聽膩了（−{n}） | 本規格新寫 | `v9.duel.ui.deckGotN` |
 | （畫面字）・deckGot | ，冬瓜茶能回滿一張 | 本規格新寫 | `v9.duel.ui.deckGot` |
 | （畫面字）・deckDoc | 常出的也能整新。 | 本規格新寫 | `v9.duel.ui.deckDoc` |
@@ -2110,11 +2596,29 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・swapPoolTap | ，點了打開星數最低那張 | 本規格新寫 | `v9.duel.ui.swapPoolTap` |
 | （畫面字）・swapAria | 換掉{t}，從背包抽一張上來，一場一次 | 本規格新寫 | `v9.duel.ui.swapAria` |
 | （畫面字）・swapDone | 換好了，抽到{t}，{a} {s} 星 | 本規格新寫 | `v9.duel.ui.swapDone` |
+| （畫面字）・swapOk | 換好了 | 本規格新寫 | `v9.duel.ui.swapOk` |
 | （畫面字）・trySec | 輪流上場 | 本規格新寫 | `v9.duel.ui.trySec` |
 | （畫面字）・tryDeck | 帶唱片上場：10 張＋王牌 | 本規格新寫 | `v9.duel.ui.tryDeck` |
 | （畫面字）・tryDeckSub | 五張在台上、五張在背包，出一張補一張 | 本規格新寫 | `v9.duel.ui.tryDeckSub` |
 | （畫面字）・tryBack | 換輪每張回 {n} 格、整輪沒出的回滿 | 本規格新寫 | `v9.duel.ui.tryBack` |
-| （畫面字）・rule | 他出的一定是他說要出的那張，或掛著也可能的那張。 | 本規格新寫 | `v9.duel.ui.rule` |
+| （畫面字）・rule | 上排對他說的，下排對『也可能』；他只會出這兩張。 | 本規格新寫 | `v9.duel.ui.rule` |
+| （畫面字）・feel.packLine | 出掉的回背包最底下，再抽一張上來，不會用完。 | 本規格新寫 | `v9.duel.ui.feel.packLine` |
+| （畫面字）・feel.packLeft | 還在背包裡的 {n} 張（不照抽的順序排） | 本規格新寫 | `v9.duel.ui.feel.packLeft` |
+| （畫面字）・feel.packEmpty | 背包空了，出掉的那張會直接回台上。 | 本規格新寫 | `v9.duel.ui.feel.packEmpty` |
+| （畫面字）・feel.packMore | 還有／{n} 張 | 本規格新寫 | `v9.duel.ui.feel.packMore` |
+| （畫面字）・feel.packTap | ，點了看還有哪些 | 本規格新寫 | `v9.duel.ui.feel.packTap` |
+| （畫面字）・feel.packCell | {t}，{a} {s} 星 | 本規格新寫 | `v9.duel.ui.feel.packCell` |
+| （畫面字）・feel.tie[0] | 喔？你也聽這種？ | 本規格新寫 | `v9.duel.ui.feel.tie[0]` |
+| （畫面字）・feel.tie[1] | 半斤八兩。 | 本規格新寫 | `v9.duel.ui.feel.tie[1]` |
+| （畫面字）・feel.tie[2] | 再來。 | 本規格新寫 | `v9.duel.ui.feel.tie[2]` |
+| （畫面字）・feel.tie[3] | 這樣下去要打到關店。 | 本規格新寫 | `v9.duel.ui.feel.tie[3]` |
+| （畫面字）・feel.tieSame | 你也有這張？ | 本規格新寫 | `v9.duel.ui.feel.tieSame` |
+| （畫面字）・feel.tg | 寫二十首爵士放克，一首也沒有。 | 本規格新寫 | `v9.duel.ui.feel.tg` |
+| （畫面字）・feel.boss | 眼熟嗎？你那天沒選。 | 本規格新寫 | `v9.duel.ui.feel.boss` |
+| （畫面字）・feel.sale | 特價區的贏了。一年才這麼一次。 | 本規格新寫 | `v9.duel.ui.feel.sale` |
+| （畫面字）・feel.same | ……你也帶了{a}？ | 本規格新寫 | `v9.duel.ui.feel.same` |
+| （畫面字）・feel.sameLong | ……你也帶了？ | 本規格新寫 | `v9.duel.ui.feel.sameLong` |
+| （畫面字）・feel.cat | 貓又躲進去了。 | 本規格新寫 | `v9.duel.ui.feel.cat` |
 
 ## v9・畫面字（ace；{x} 由畫面代入）
 
@@ -2136,6 +2640,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・tile.cut | 拿走 {n} 張 | 本規格新寫 | `v9.ace.ui.tile.cut` |
 | （畫面字）・tile.live | ♪ 正在播 | 本規格新寫 | `v9.ace.ui.tile.live` |
 | （畫面字）・tile.used | 看穿他／再播一次 | 本規格新寫 | `v9.ace.ui.tile.used` |
+| （畫面字）・tile.usedOpen | 自己看穿／再播一次 | 本規格新寫 | `v9.ace.ui.tile.usedOpen` |
 | （畫面字）・tile.done | 播過了 | 本規格新寫 | `v9.ace.ui.tile.done` |
 | （畫面字）・tile.twice | ×2 | 本規格新寫 | `v9.ace.ui.tile.twice` |
 | （畫面字）・why.full | 聲望是滿的 | 本規格新寫 | `v9.ace.ui.why.full` |
@@ -2144,6 +2649,8 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・why.dup | ♪ 正在播 | 本規格新寫 | `v9.ace.ui.why.dup` |
 | （畫面字）・off.live | 正在播 | 本規格新寫 | `v9.ace.ui.off.live` |
 | （畫面字）・off.used | 看穿他／再播 | 本規格新寫 | `v9.ace.ui.off.used` |
+| （畫面字）・off.usedOpen | 自己看穿／再播 | 本規格新寫 | `v9.ace.ui.off.usedOpen` |
+| （畫面字）・off.usedOpenTab | 自己／看穿 | 本規格新寫 | `v9.ace.ui.off.usedOpenTab` |
 | （畫面字）・off.done | 播過了 | 本規格新寫 | `v9.ace.ui.off.done` |
 | （畫面字）・off.full | 聲望／是滿的 | 本規格新寫 | `v9.ace.ui.off.full` |
 | （畫面字）・off.none | 先留著 | 本規格新寫 | `v9.ace.ui.off.none` |
@@ -2151,8 +2658,8 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・off.dup | 正在播 | 本規格新寫 | `v9.ace.ui.off.dup` |
 | （畫面字）・now.live | 正在播。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.live` |
 | （畫面字）・now.liveStay | 播到你剋中他為止。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.liveStay` |
-| （畫面字）・now.used | 他唬你、你照樣剋中他，就能播 B 面。 | 本規格新寫 | `v9.ace.ui.now.used` |
-| （畫面字）・now.usedOpen | 不靠王牌看穿他一次，就能播 B 面。 | 本規格新寫 | `v9.ace.ui.now.usedOpen` |
+| （畫面字）・now.used | 他唬你、你照樣猜對，就能播 B 面。 | 本規格新寫 | `v9.ace.ui.now.used` |
+| （畫面字）・now.usedOpen | 下次他唬你，你自己猜對，就能播 B 面。 | 本規格新寫 | `v9.ace.ui.now.usedOpen` |
 | （畫面字）・now.done | 播過了，下一位客人再播。 | 本規格新寫 | `v9.ace.ui.now.done` |
 | （畫面字）・now.full | 聲望是滿的，先留著。 | 本規格新寫 | `v9.ace.ui.now.full` |
 | （畫面字）・now.none | 他剩沒幾張了，先留著。 | 本規格新寫 | `v9.ace.ui.now.none` |
@@ -2162,6 +2669,8 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・now.deckCut | 現在播：他手上剩 {to} 張 | 本規格新寫 | `v9.ace.ui.now.deckCut` |
 | （畫面字）・now.deckCutHit | 現在播：他手上剩 {to} 張，聲望 −{hit} | 本規格新寫 | `v9.ace.ui.now.deckCutHit` |
 | （畫面字）・now.resay | 現在播：他說的那張{a}不准出 | 本規格新寫 | `v9.ace.ui.now.resay` |
+| （畫面字）・now.resayTo | 現在播：{a}不准出，他得換{b} | 本規格新寫 | `v9.ace.ui.now.resayTo` |
+| （畫面字）・now.or | 或 | 本規格新寫 | `v9.ace.ui.now.or` |
 | （畫面字）・now.resay0 | 現在播：他得換一張 | 本規格新寫 | `v9.ace.ui.now.resay0` |
 | （畫面字）・now.reveal2 | 現在播：兩張裡，他真的要出哪張 | 本規格新寫 | `v9.ace.ui.now.reveal2` |
 | （畫面字）・now.reveal3 | 現在播：三張裡，他真的要出哪張 | 本規格新寫 | `v9.ace.ui.now.reveal3` |
@@ -2182,7 +2691,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・openedKey | 『{key}』是{hint}，他其實出{e}。 | 本規格新寫 | `v9.ace.ui.openedKey` |
 | （畫面字）・lit | 王牌翻到 B 面，再播一次 | 本規格新寫 | `v9.ace.ui.lit` |
 | （畫面字）・litPre | 王牌播完，還能播 B 面 | 本規格新寫 | `v9.ace.ui.litPre` |
-| （畫面字）・first | 看到沒？看穿他，唱片就翻到 B 面，再播一次。 | 本規格新寫 | `v9.ace.ui.first` |
+| （畫面字）・first | 看到沒？看穿他，王牌就翻到 B 面，再播一次。 | 本規格新寫 | `v9.ace.ui.first` |
 | （畫面字）・real | 他真的要出 | 本規格新寫 | `v9.ace.ui.real` |
 | （畫面字）・realTail | 這張 | 本規格新寫 | `v9.ace.ui.realTail` |
 | （畫面字）・realAria | 他真的要出{t}，{a} {n} 星 | 本規格新寫 | `v9.ace.ui.realAria` |
@@ -2214,7 +2723,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・miss | 這場的王牌還沒播。 | 本規格新寫 | `v9.ace.ui.miss` |
 | （畫面字）・tryk.sec | 王牌 | 本規格新寫 | `v9.ace.ui.tryk.sec` |
 | （畫面字）・tryk.tut | 重看開場教學 | 本規格新寫 | `v9.ace.ui.tryk.tut` |
-| （畫面字）・tryk.tutSub | 最後一手換成：先播王牌，再出一張 | 本規格新寫 | `v9.ace.ui.tryk.tutSub` |
+| （畫面字）・tryk.tutSub | 從老闆那六句開始；第 4 手換你自己挑 | 本規格新寫 | `v9.ace.ui.tryk.tutSub` |
 | （畫面字）・tryk.one | 從第 1 位重來 | 本規格新寫 | `v9.ace.ui.tryk.one` |
 | （畫面字）・tryk.oneSub | 放棄這一趟；第 1 位，台上就是老闆送的五張 | 本規格新寫 | `v9.ace.ui.tryk.oneSub` |
 | （畫面字）・tryk.ace | 王牌《{album}》 | 本規格新寫 | `v9.ace.ui.tryk.ace` |
@@ -2225,6 +2734,22 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・box.use | 播這張 | 本規格新寫 | `v9.ace.ui.box.use` |
 | （畫面字）・box.eAceNote | 他這張是 7 星。 | 本規格新寫 | `v9.ace.ui.box.eAceNote` |
 | （畫面字）・box.healToast | 聲望 +{n} | 本規格新寫 | `v9.ace.ui.box.healToast` |
+| （畫面字）・p.tag | 新 | 本規格新寫 | `v9.ace.ui.p.tag` |
+| （畫面字）・p.guessWas | 播的是 {t}。 | 本規格新寫 | `v9.ace.ui.p.guessWas` |
+| （畫面字）・p.aceDoes.heal | 聲望被扣了，補回 {n} 點。 | 本規格新寫 | `v9.ace.ui.p.aceDoes.heal` |
+| （畫面字）・p.aceTo | {a} 到 {b} | 本規格新寫 | `v9.ace.ui.p.aceTo` |
+| （畫面字）・p.aceInfo | 看《{album}》的唱片資訊 | 本規格新寫 | `v9.ace.ui.p.aceInfo` |
+| （畫面字）・p.levelSub.atk | 剋中多扣 {n} | 本規格新寫 | `v9.ace.ui.p.levelSub.atk` |
+| （畫面字）・p.levelSub.def | 被扣少扣 {n} | 本規格新寫 | `v9.ace.ui.p.levelSub.def` |
+| （畫面字）・p.levelSub.hp | 馬上補 {n} | 本規格新寫 | `v9.ace.ui.p.levelSub.hp` |
+| （畫面字）・p.levelFirst | 經驗滿了就升級。挑一項，這一趟都有效。 | 本規格新寫 | `v9.ace.ui.p.levelFirst` |
+| （畫面字）・p.saleHint | 點一下挑它，按住看唱片資訊。 | 本規格新寫 | `v9.ace.ui.p.saleHint` |
+| （畫面字）・p.saleMax | 最多三張，先拿掉一張。 | 本規格新寫 | `v9.ace.ui.p.saleMax` |
+| （畫面字）・p.gearBack | 上一趟的「{name}」還在，這趟照樣帶著。 | 本規格新寫 | `v9.ace.ui.p.gearBack` |
+| （畫面字）・p.gearAuto | 這件會自己整他，不用按。 | 本規格新寫 | `v9.ace.ui.p.gearAuto` |
+| （畫面字）・p.lootTitle | 挑一樣帶走 | 本規格新寫 | `v9.ace.ui.p.lootTitle` |
+| （畫面字）・p.lootUp | ↑＝收進背包會變強。 | 本規格新寫 | `v9.ace.ui.p.lootUp` |
+| （畫面字）・p.lootNote | 點封面看唱片資訊、試聽。 | 本規格新寫 | `v9.ace.ui.p.lootNote` |
 
 ## v9・盆栽養成（特寫小卡、吐司、老闆三句、分株確認單；{x} 由畫面代入）
 
@@ -3975,7 +4500,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
-| Beverly Glenn-Copeland《...Keyboard Fantasies...》 | 「八六年他自己出的卡帶。快三十年後，京都一家唱片行寫信來問還有沒有貨。」 | 本規格新寫 | `pitch#beverly glenn-copeland|...keyboard fantasies...` |
+| Beverly Glenn-Copeland《...Keyboard Fantasies...》 | 「八六年他自己出的卡帶。快三十年後，日本一位唱片行老闆寫信來問還有沒有貨。」 | 本規格新寫 | `pitch#beverly glenn-copeland|...keyboard fantasies...` |
 | Daft Punk《Random Access Memories》 | 「兩個機器人這次找真的樂手進錄音室。〈Get Lucky〉那年走到哪都聽得到。」 | 本規格新寫 | `pitch#daft punk|random access memories` |
 | 陳建年《大地》 | 「那時候他白天當警察，下了班才寫歌。第一張就拿了金曲歌王，這是第二張。」 | 本規格新寫 | `pitch#陳建年|大地` |
 | Ornette Coleman《This Is Our Music》 | 「封面四個人直直盯著你，唱片名字就是回答：這是我們的音樂。整張只有一首不是他寫的。」 | 本規格新寫 | `pitch#ornette coleman|this is our music` |
@@ -3993,7 +4518,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
 | 傷心欲絕《我愛您》 | 「錄音很粗，心很細。」 | 本規格新寫 | `pitch#傷心欲絕|我愛您` |
-| Melt-Banana《Speak Squeak Creak》 | 「東京的地下室，三分鐘裡塞了十首歌。」 | 本規格新寫 | `pitch#melt-banana|speak squeak creak` |
+| Melt-Banana《Speak Squeak Creak》 | 「芝加哥一間地下室錄的。最後一首沒有名字，是前面二十四首一起放。」 | 本規格新寫 | `pitch#melt-banana|speak squeak creak` |
 | Pharoah Sanders《Tauhid》 | 「前面很安靜。後面不要被嚇到。」 | 本規格新寫 | `pitch#pharoah sanders|tauhid` |
 
 ## 推薦語・老闆四張・異端（2026-12-10 換下）

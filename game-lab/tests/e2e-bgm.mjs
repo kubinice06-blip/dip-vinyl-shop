@@ -173,7 +173,7 @@ async function boot(browser, w, h, o = {}) {
   await page.clock.install();
   const q = Q((o.noFast ? '' : '&fast=1') + (o.crowd ? '&crowd=1' : '') + (o.q || ''));
   await openTitle(page, q);
-  await seedRun(page, Object.assign({ idx: 0 }, o.crowd ? { idx: 1, seen: { crowdIntro: true, expertIntro: true } } : {}));   // 活店：老闆的第一次提示都算看過（不搶聊天）
+  await seedRun(page, Object.assign({ idx: 0 }, o.crowd ? { idx: 1, seen: { crowdIntro: true, expertIntro: true, v8blind: true, v8ask: true } } : {}));   // 活店：老闆的第一次提示都算看過（不搶聊天）
   await C(page, o => {
     const s = JSON.parse(localStorage.getItem('dipGameLab_v1'));
     s.settings.sound = o.sound !== false; if (o.bgm != null) s.settings.bgm = o.bgm;
@@ -869,7 +869,7 @@ async function runSize(browser, w, h) {
     try {
       await sleep(800);
       const first = await st(page);
-      const firstOk = first.popLog.length ? !first.B.first : first.B.first;   // 展開過＝用掉；還沒展開（擺不下、等鏡頭停）＝額度還在
+      const firstOk = first.popLog.length ? (!first.B.first || !first.pop) : first.B.first;   // 展開過＝用掉；還沒展開（擺不下、等鏡頭停）、展開了還沒停滿就被人擠掉（npEarly）＝額度還在
       await page.clock.fastForward(8500); await sleep(300);
       let ok = 0, thru = 0; const miss = [];
       for (let i = 0; i < 8; i++) {
@@ -889,13 +889,14 @@ async function runSize(browser, w, h) {
       await tapEl(page, '.np-ic'); await sleep(700);
       const gC = await geoNp(page), sC = await st(page);
       await shot(page, 'np-chat', w, h);
+      const late = !gC.pop && await page.waitForFunction(() => !!document.querySelector('.np-pop.on'), null, { timeout: 12000 }).then(() => true, () => false);   // 泡泡擋著唯一的位置：等他講完才出
       await sleep(800);
       const gC2 = await geoNp(page), chat2 = await C(page, () => !!document.querySelector('.ds-say.chat'));
       const clashC = gC.pop ? npClash(gC) : 'no-pop';
-      const chatOk = !!gC.pop && gC.says.length >= 1 && !/^(tag|say|out-of|panel)/.test(clashC) && gC.thru === true && !!gC2.pop && r4(gC2.pop) === r4(gC.pop) && chat2;
+      const chatOk = late || !!gC.pop && gC.says.length >= 1 && !/^(tag|say|out-of|panel)/.test(clashC) && gC.thru === true && !!gC2.pop && r4(gC2.pop) === r4(gC.pop) && chat2;
       record(29, size, firstOk && ok === 8 && thru === 8 && !!tp && chat && chatOk,
-        `第一首 ${first.popLog.length ? '展開過' : '擺不下＝額度留著 ' + first.B.first}；活店點 ♪ 8 次：有泡泡 ${ok} 次${miss.length ? '（沒有：' + miss.join(',') + '）' : ''}、每個熱點點擊點最上層都不是泡泡 ${thru} 次；` +
-        `聊天中（${chat}）點 ♪：泡泡 ${gC.pop ? gC.at + '@' + r4(gC.pop) + '（第 ' + gC.lvl + ' 層）' + (clashC ? ' 撞到 ' + clashC : ' 不蓋人／泡泡／名牌／面板') : '沒出'}、1.5 秒後 ${gC2.pop ? (r4(gC2.pop) === r4(gC.pop) ? '還在原位' : '換位 ' + r4(gC2.pop)) : '收了'}、聊天還在 ${chat2}；${sC.B.popTap ? '點 ♪ 開的' : ''}`);
+        `第一首 ${first.popLog.length ? '展開過' + (first.B.first ? '、還沒停滿就被擠掉＝額度退回' : '') : '擺不下＝額度留著 ' + first.B.first}；活店點 ♪ 8 次：有泡泡 ${ok} 次${miss.length ? '（沒有：' + miss.join(',') + '）' : ''}、每個熱點點擊點最上層都不是泡泡 ${thru} 次；` +
+        `聊天中（${chat}）點 ♪：泡泡 ${gC.pop ? gC.at + '@' + r4(gC.pop) + '（第 ' + gC.lvl + ' 層）' + (clashC ? ' 撞到 ' + clashC : ' 不蓋人／泡泡／名牌／面板') : late ? '等他講完才出（他的泡泡佔著位置）' : '沒出'}、1.5 秒後 ${gC2.pop ? (r4(gC2.pop) === r4(gC.pop) ? '還在原位' : '換位 ' + r4(gC2.pop)) : '收了'}、聊天還在 ${chat2}；${sC.B.popTap ? '點 ♪ 開的' : ''}`);
     } catch (e) { record(29, size, false, 'threw: ' + (e && e.stack || e)); }
     finally { await ctx.close(); }
   }
@@ -1026,7 +1027,10 @@ async function runSize(browser, w, h) {
       const mq = await C(page, () => { const b = document.querySelector('.np-pop.on b'); if (!b) return null; const cs = getComputedStyle(b), t = b.firstChild, rg = document.createRange();
         rg.setStart(t, Math.max(0, t.length - 1)); rg.setEnd(t, t.length); const lr = rg.getBoundingClientRect(), br = b.getBoundingClientRect();
         return { ov: b.scrollWidth - b.clientWidth, ind: parseFloat(cs.textIndent), tailIn: lr.right <= br.right + 0.5 && lr.left >= br.left - 0.5, nowrap: cs.whiteSpace === 'nowrap', ell: cs.textOverflow === 'ellipsis' }; });
-      await shot(page, 'np-marquee-end', w, h);
+      // v143 S-18（新牌桌，LAB_V9=1）：捲到尾巴停一下就回到開頭（原本停在尾巴，看不到是誰的）；舊牌桌照舊停在尾巴。一格一格看，泡泡收掉以前要回到 0
+      const V9 = process.env.LAB_V9 === '1'; let back = null;
+      if (V9) back = await C(page, () => new Promise(res => { let last = null, n = 0; const f = () => { const b = document.querySelector('.np-pop.on b'); if (b) last = parseFloat(getComputedStyle(b).textIndent); if (!b || last === 0 || ++n > 400) return res(last); setTimeout(f, 16); }; f(); }));
+      await shot(page, V9 ? 'np-marquee-back' : 'np-marquee-end', w, h);
       // 熟客聊天擠掉自動展開的（還沒停滿）：額度退回
       await page.clock.fastForward(6100); await sleep(300);
       await page.clock.fastForward(120500);
@@ -1038,11 +1042,11 @@ async function runSize(browser, w, h) {
       await sleep(500);
       const s6 = await st(page);
       record(34, size, !!g0.pop && !!s0.pop && s0.pop.cid === idL && !!g1.pop && r4(g1.pop) === r4(g0.pop) && d1.on && d1.duck && d1.op < 0.05 && d2.on && d2.duck && d3.on && !d3.duck && d3.op > 0.95 && !d4 &&
-          !!sT.pop && !!mq && mq.ov > 1 && mq.ind <= -mq.ov && mq.tailIn && mq.nowrap && mq.ell &&
+          !!sT.pop && !!mq && mq.ov > 1 && mq.ind <= -mq.ov && mq.tailIn && mq.nowrap && mq.ell && (!V9 || back === 0) &&
           !!s5.pop && chat && !!tp && !s6.pop && s6.B.popAt === prev5 && s6.B.popAt !== at5,
         `長名字 ${idL} 自動展開；熟客 ${g1.people.length} 位站上去（蓋到人 ${overPpl}）：${g1.pop ? (r4(g1.pop) === r4(g0.pop) ? '還在原位' : '換到 ' + r4(g1.pop)) : '收了'}；` +
         `吐司疊上去：淡掉 ${d1.duck}（${d1.op}）、4 秒後還開著 ${d2.on}；吐司走了：出來 ${!d3.duck}（${d3.op}）、之後收 ${!d4}；` +
-        `點 ♪ 再開：第二行超出 ${mq && mq.ov} px → 捲到 ${mq && mq.ind}（最後一個字在框裡 ${mq && mq.tailIn}、一行截斷樣式照舊 ${mq && mq.nowrap && mq.ell}）；` +
+        `點 ♪ 再開：第二行超出 ${mq && mq.ov} px → 捲到 ${mq && mq.ind}（最後一個字在框裡 ${mq && mq.tailIn}、一行截斷樣式照舊 ${mq && mq.nowrap && mq.ell}${V9 ? `、停一下回到開頭 ${back === 0}（${back}）` : ''}）；` +
         `聊天（${chat}）擠掉 2 分鐘後那次：收 ${!s6.pop}、額度退回 ${s6.B.popAt === prev5}`);
     } catch (e) { record(34, size, false, 'threw: ' + (e && e.stack || e)); }
     finally { await ctx.close(); }
@@ -1172,7 +1176,8 @@ async function runSize(browser, w, h) {
       const roamed = S.some(x => x[2] === 'roam');                            // 邀請真的開著（v6 第 3 條：他在店裡逛，不嗆）
       // 收的原因：停滿 popMs（6 秒）之後才被走過的人擋到收（tick）＝已經停滿，不算被提早收（v6 第 3 條：他在店裡逛，375×548 收音機旁多一個走動的人）
       const fullMs = (await C(page, () => (window.DipLabContent.bgm || {}).popMs)) || 6000;
-      const firstOk = i0 >= 0 && roamed && !walkOn && !chatOn && !overOn && span != null && span >= 5000 && (!/chat|tick|cam/.test(why) || (why === 'tick' && span >= fullMs));
+      // 疊到泡泡：泡泡剛冒出來的那一格，字卡要到下一拍才讓開（v143：375×548 老闆那句「新進那箱有兩包盲選…」）→ 0.1 秒（2 格）以內不算
+      const firstOk = i0 >= 0 && roamed && !walkOn && !chatOn && overOn <= 2 && span != null && span >= 5000 && (!/chat|tick|cam/.test(why) || (why === 'tick' && span >= fullMs));
       // 打贏切磋 → 戰利品列
       await C(page, () => window.__lab.force({ kind: 'counter', toE: 99, toP: 0 }));
       // 邀請還開著（他在店裡逛）就點他；他已經逛完出門了＝同一位再開一次（__lab.crowd.enc(who)），等他站好再點（他的走動槽熱點 cw-<slot>，最多 10 秒）

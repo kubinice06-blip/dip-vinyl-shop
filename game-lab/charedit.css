@@ -53,6 +53,8 @@
 .ce .ce-hd{display:flex;align-items:baseline;gap:8px;margin:0 2px 6px;font-size:12px;}
 .ce .ce-hd b{font-weight:700;letter-spacing:.1em;}
 .ce .ce-hd span{color:var(--ce-gray);font-size:11px;}
+.ce .ce-hd .ce-bare{margin-left:auto;font-size:12px;}
+.ce .ce-hd .ce-dn{position:relative;margin-left:auto;font:700 12px/18px var(--ce-zh);color:var(--ce-gold);} .ce .ce-hd .ce-dn::after{content:'';position:absolute;left:-14px;right:-8px;top:-11px;bottom:-11px;}
 .ce .ce-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px;}
 .ce .ce-opt{position:relative;display:grid;place-items:center;aspect-ratio:1/1;min-height:50px;background:#f3eee4;border:1px solid var(--ce-line);overflow:hidden;}
 .ce .ce-opt.on{border:2px solid var(--ce-ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ce-gold);}
@@ -63,6 +65,8 @@
 .ce .ce-c.on{border:2px solid var(--ce-ink);padding:2px;box-shadow:inset 0 0 0 1px var(--ce-gold);}
 .ce .ce-c.ce-auto i{display:grid;place-items:center;font:700 10px/1 var(--ce-zh);color:var(--ce-gray);border-style:dashed;
   background:repeating-linear-gradient(135deg,#fff 0 3px,#eee 3px 6px);}
+
+html.v9c .ce .ce-ttl,html.v9c .ce .ce-act,html.v9c .ce .ce-hd span,html.v9c .ce .ce-c.ce-auto i{font-size:12px;}   /* 畫面上的字不小於 12 px（v143） */
 
 /* ---------------- 底部 */
 .ce .ce-foot{flex:none;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ce-ink);background:#fff;}

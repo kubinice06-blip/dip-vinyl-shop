@@ -1753,7 +1753,7 @@
             if (at(i, j + 1) === '.') c.fillRect(1 + i * q, 1 + j * q + q - 1, q, 1);
           });
         }
-        if (variant === 'red') { c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(230,40,56,0.6)'; c.fillRect(0, 0, cv.width, cv.height); }
+        if (variant === 'red' || variant === 'org') { c.globalCompositeOperation = 'source-atop'; c.fillStyle = variant === 'org' ? 'rgba(236,132,32,0.62)' : 'rgba(230,40,56,0.6)'; c.fillRect(0, 0, cv.width, cv.height); }
       }
       var b = bag[key] = { cv: cv, ax: 8 * q + 1, ay: 15 * q + 1, s: 1 };
       return b;
@@ -1773,7 +1773,7 @@
       try {
         var o = { flip: !!flip, dir: dir, shadow: false };
         if (a.phones && !/phones$/.test(String(a.spec.hat || ''))) o.wear = { hat: 'phones', hatColor: 'd' };   // 站在試聽桌前：戴上桌邊那副耳機
-        if (variant === 'sil' || variant === 'night') o.sil = '#0b0f1a'; else if (variant === 'gold') o.sil = '#f0c75e'; else if (variant === 'red') o.tint = { color: '#e62838', a: 0.6 };
+        if (variant === 'sil' || variant === 'night') o.sil = '#0b0f1a'; else if (variant === 'gold') o.sil = '#f0c75e'; else if (variant === 'red' || variant === 'org') o.tint = { color: variant === 'org' ? '#ec8420' : '#e62838', a: 0.6 };
         if (L.spriteOutline === false && L.spriteShade === false) o.plain = true;
         else { if (L.spriteOutline === false) o.outline = false; if (L.spriteShade === false) o.shade = false; }
         if (artMode()) {
@@ -1859,13 +1859,14 @@
       var silV = a.sil || inOutside === 'sil' ? 'sil' : null;
       if (!inOutside && !a.sil) P.a(0.38, function () { P.ell(fx, fy - 0.5, pose === 'ko' ? 20 : 11, 2.2, '#140a04'); });
       var b = lookOf(a, pose, silV); if (!b) return;
+      if (a.hopAt != null) { var hk = (state.rt - a.hopAt) / a.hopS; if (hk > 0 && hk < 1) walkBob += Math.round(4 * a.hopH * hk * (1 - hk)); }   // 小跳（hop）：只抬身體與手上的東西，影子不動
       var by = fy + oy - walkBob;
       if (pose === 'warn' && !silV && Math.floor(state.t * 4) % 2 === 0) { var g = lookOf(a, pose, 'gold'); if (g) [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) { blitLook(g, fx + d[0], by + d[1]); }); }
       // 背對鏡頭時手上拿的東西（活店：站在櫃檯前結帳、把翻到的那張遞給老闆）在身體前面＝被身體擋住：先畫，只露出兩側的邊
       var heldBehind = !!(a.hold && !silV && a.spec && shownDir(a) === 'back');
       if (heldBehind) drawHeld(a, ox, oy - walkBob);
       blitLook(b, fx, by);
-      if (pose === 'hurt' && !silV && Math.floor((state.rt - (a.poseAt || 0)) * 10) % 2 === 0) { var rd = lookOf(a, pose, 'red'); if (rd) blitLook(rd, fx, by); }
+      if (pose === 'hurt' && !silV && Math.floor((state.rt - (a.poseAt || 0)) * 10) % 2 === 0) { var rd = lookOf(a, pose, state.hurtOrg ? 'org' : 'red'); if (rd) blitLook(rd, fx, by); }   // hurtOrg（v12 新牌桌；stage.js roundItem）：被打到閃橘的，紅色只給硬蕊
       // 站著偶爾眨眼（只有 16×16 小人；DipLabChars 自己有 idle 兩格）
       if (!a.spec && !a.moving && !silV && !pose && a.rows && a.rows[4] && Math.floor(state.t * 10 + a.phase * 7) % 34 === 0) {
         var r4 = a.rows[4], r3 = a.rows[3] || ''; for (var i = 0; i < r4.length; i++) if (r4.charAt(i) === 'k' && r3.charAt(i) !== 'k') P.r(fx - 8 * K + (a.flip ? r4.length - 1 - i : i) * K, by - 15 * K + 4 * K, K, K, spritePal.s || '#e8b48c');
@@ -2219,7 +2220,7 @@
     function tagOn(id) { for (var i = 0; i < marks.length; i++) if (marks[i].kind === 'tag' && marks[i].id === id && marks[i].lr === 'T') return true; return false; }
     function sideShift(el, px) { var w = el.offsetWidth, ow = overlay.clientWidth || W * scale, left = px - w / 2; return left < 2 ? 2 - left : left + w > ow - 2 ? (ow - 2) - (left + w) : 0; }
     function labelFor(h, cls, ms) {
-      var d = document.createElement('div'); d.className = 'ds-label' + (cls ? ' ' + cls : ''); d.textContent = h.label || '';
+      var d = document.createElement('div'); d.className = 'ds-label' + (cls ? ' ' + cls : ''); d.textContent = (state.labels && h.id && state.labels[h.id]) || h.label || '';   // labels：市集時島台那一箱寫攤位名（v12；stage.labels）
       return addMark({ el: d, kind: 'label', h: h, until: ms ? state.rt + ms / 1000 : 0, place: function () {
         var r = h.rect, la = h.labelAt, p = la ? toCss(la[0], la[1]) : toCss(r[0] + r[2] / 2, Math.max(r[1], vy)), below = p.y < 26;
         if (below) p = toCss(r[0] + r[2] / 2, r[1] + r[3]);
@@ -2337,6 +2338,22 @@
     function bubbleFor(id, text, o) {
       var el = document.createElement('div'); el.className = 'ds-say' + (o.tone ? ' ' + o.tone : '') + (o.chat ? ' chat' : '');
       if (o.chat) fillChat(el, text, o); else el.textContent = text;
+      // o.fit（新牌桌）：一句一塊，放得下就只在標點後面換行（「…我們廠牌的第一／號。」）；會多出一行的照原本的折法。寬變了再試一次
+      //   字裡自己帶的換行（老闆第一次升級那句）照樣是換行，不包進詞組裡（v143：包進去會在兩行中間多出一行空白）
+      var phr = o.fit && !o.chat ? String(text).split('\n').map(function (l) { return l.match(/[^，。！？；：]*[，。！？；：]+[」』）]*|[^，。！？；：]+$/g) || []; }) : null;
+      if (phr && (phr.reduce(function (n, l) { return n + l.length; }, 0) < 2 || phr.map(function (l) { return l.join(''); }).join('\n') !== String(text))) phr = null;
+      var phOn = false, phMap = {}, phSet = function (on) {
+        if (on === phOn) return; phOn = on; el.textContent = on ? '' : text;
+        if (on) phr.forEach(function (l, n) {
+          if (n) el.appendChild(document.createTextNode('\n'));
+          l.forEach(function (t) { var i = document.createElement('i'); i.className = 'ph12'; i.textContent = t; el.appendChild(i); });
+        });
+      }, phFit = function () {
+        if (!phr) return; if (el.querySelector(':scope > :not(.ph12)')) { phr = null; return; }   // 別人往泡泡裡放了東西（第二張王牌旁邊那張小封面、整句一塊的那種）＝不再動它（v143 審查 duel-6：小封面一閃就被洗掉）
+        var k = (el.style.maxWidth || '-') + (el.classList.contains('wait') ? '▼' : '');   // 等點的右邊多讓 10 px 給 ▼：分開記
+        if (phMap[k] == null) { phSet(false); var h0 = el.offsetHeight; if (!h0) return; phSet(true); phMap[k] = el.offsetHeight <= h0; }
+        phSet(phMap[k]);
+      };
       // 有 ▶ 的泡泡：寬給定之後（窄一點的候選也是）面積不夠 PL_AREA 就加高（字那一塊 .tx 的 min-height：多的高度在字跟「還有呢？」之間）
       var ptx = el.classList.contains('haspl') ? el.querySelector('.tx') : null;
       var plFit = function () {
@@ -2357,7 +2374,7 @@
           var ow0 = ow, mid = ow0 / 2, ax0 = a.x * scale, ctr = Math.abs(ax0 - mid) < ow0 * 0.12, oh0 = 16 * scale;
           el.classList.remove('side', 'sl', 'sr');
           var mw0 = Math.floor(ctr ? ow0 * 0.62 : mid - oh0 - 10);
-          el.style.maxWidth = (chatW ? Math.min(chatW, mw0) : mw0) + 'px'; plFit();
+          el.style.maxWidth = (chatW ? Math.min(chatW, mw0) : mw0) + 'px'; plFit(); phFit();
           var w0 = el.offsetWidth, h0 = el.offsetHeight || 24;
           var lo = ctr ? 4 + w0 / 2 : (ax0 < mid ? 4 + w0 / 2 : mid + oh0 + 6 + w0 / 2), hi = ctr ? ow0 - 4 - w0 / 2 : (ax0 < mid ? mid - oh0 - 6 - w0 / 2 : ow0 - 4 - w0 / 2);
           var sh0 = clamp(p.x, lo, Math.max(lo, hi)) - p.x;
@@ -2365,7 +2382,7 @@
           el.style.setProperty('--shift', sh0 + 'px'); el.style.setProperty('--tail', (-sh0) + 'px');
           return;
         }
-        el.style.maxWidth = chatW ? chatW + 'px' : ''; plFit();
+        el.style.maxWidth = chatW ? chatW + 'px' : ''; plFit(); phFit();
         var bw = el.offsetWidth, bh2 = el.offsetHeight || 24, sh = 0;
         var side = p.y - bh2 - 8 < (o.chat ? 2 : 0);   // 頭頂放不下（聊天泡泡：上緣不出舞台框）→ 放在身體旁邊
         var right = toCss(a.x + 8 * KS, a.y - 10 * KS), left = toCss(a.x - 8 * KS, a.y - 10 * KS), w = bw;
@@ -2393,6 +2410,14 @@
           if (fitR || fitL) {
             var cR2 = fitR ? coverOf([right.x + 6, top - bh2 / 2, w, bh2]) : null, cL2 = fitL ? coverOf([left.x - 6 - w, top - bh2 / 2, w, bh2]) : null;
             pick = cR2 && (!cL2 || !lessCover(cL2, cR2)) ? 'R' : 'L';
+          }
+        }
+        // v143 S-18（stage.sayFit＝新牌桌）：台詞泡泡兩邊都放不下（鏡頭拉近、人在邊邊）＝挑比較寬的那邊，泡泡收窄、字往下折，整句留在舞台框裡（原本一律往右跑出畫面）
+        if (side && o.fit && !o.chat && !fitR && !fitL) {
+          var roomR = ow - 2 - (right.x + 6), roomL = left.x - 6 - 2, room = Math.floor(Math.max(roomR, roomL));
+          if (room >= 96) {
+            el.style.maxWidth = room + 'px'; phFit(); bw = el.offsetWidth; bh2 = el.offsetHeight || 24; w = bw;
+            top = clamp(right.y, bh2 / 2 + 2, Math.max(bh2 / 2 + 2, oh - bh2 / 2 - 2)); pick = roomR > roomL ? 'R' : 'L';
           }
         }
         var useRight = false, lx = 0, tyPx = null;
@@ -2528,6 +2553,8 @@
       if (!down) return; var p = fromEvent(ev), h = hitTest(p.x, p.y), d0 = down; down = null;
       unpress();
       var tol = L.tapTol || 10, isTap = Math.abs(p.x - d0.x) <= tol && Math.abs(p.y - d0.y) <= tol;
+      // v12：對白正在等你點（ui.js Dialogue.stageTap）：點店裡哪裡都算「往下」，回 true＝這一下用掉了，不再當成點箱子、點老闆。打光（spotlight）指著要點哪裡的時候不問
+      if (isTap && !state.spot && typeof opts.onTapFirst === 'function') { try { if (opts.onTapFirst(p.x, p.y, h && h === d0.h ? h : null) === true) return; } catch (e) { console.error(e); } }
       // 活店（SPEC-H §5.2）：舞台任何一下點擊先通知（導演收掉聊天泡泡）；那一下照常生效
       if (isTap && typeof opts.onTapAny === 'function') { try { opts.onTapAny(p.x, p.y, h && h === d0.h ? h : null); } catch (e) { console.error(e); } }
       if (!h || h !== d0.h || !isTap) return;
@@ -2688,6 +2715,13 @@
       // 活店（SPEC-H §11.3）：執行期背對鏡頭（layout.actors 的 back 一樣的效果：走路、拿東西都維持背面）；on=false 回到照走路算
       back: function (id, on) { var a = actor(id); a.back = on !== false; if (!a.back) faceFront(a); return api; },
       nudge: function (id, dx) { actor(id).ox = dx || 0; return api; },
+      // 小跳一下（v12 P-5：升級選完）：腳離地 h px、影子留在地上；減少動態＝不跳
+      hop: function (id, ms, h) {
+        var a = actor(id); if (reducedMotion()) return api;
+        a.hopAt = state.rt; a.hopS = (ms || 420) / 1000; a.hopH = h || 10; api.fast(true);
+        setTimeout(function () { a.hopAt = null; api.fast(false); }, (ms || 420) + 80);
+        return api;
+      },
       flip: function (id, on) { var a = actor(id); a.flip = !!on; faceFront(a); return api; },
       // 劇本要某人背對鏡頭站著（例：老闆面向唱片牆）：dir(id, 'back')；之後走路、flip、pose…照規則再換。不給 d＝回現在畫的那一面
       dir: function (id, d) { var a = actor(id); if (d == null) return shownDir(a); a.dir = d === 'back' || d === 'side' ? d : 'front'; a.arrive = null; return api; },
@@ -2735,11 +2769,13 @@
         if (typeof text === 'object') { d.textContent = text.text; if (text.sub) { var sm = document.createElement('small'); sm.textContent = text.sub; d.appendChild(sm); } }
         else d.textContent = text;
         var x0 = a.x, y0 = a.y, hd = a.head, fw = a.fwd || 0, talking = marks.some(function (m) { return m.kind === 'say' && m.id === id; });
+        var up = /(^| )lvp( |$)/.test(cls || '');   // v12 P-5：升級那行大字＝飄在頭頂正上方（不管他朝哪邊），不出舞台邊
         var m = addMark({ el: d, kind: 'float', place: function () {
+          if (up) { var q = toCss(x0 + 0.5, y0 - hd - 9 * KS), hw = d.offsetWidth / 2 + 4; d.style.left = clamp(q.x, hw, (overlay.clientWidth || W * scale) - hw) + 'px'; d.style.top = q.y + 'px'; return; }
           var tg = tagOn(id), p = tg ? toCss(x0 + (fw || 1) * 11 * KS, y0 - hd + 2 * KS) : fw ? toCss(x0 + fw * 12 * KS + 0.5, y0 - 4 * KS) : toCss(x0 + 0.5, talking ? y0 - 3 * KS : y0 - hd);
           d.style.left = p.x + 'px'; d.style.top = p.y + 'px';
         } });
-        setTimeout(function () { dropMarks(function (x) { return x === m; }); }, 1000);
+        setTimeout(function () { dropMarks(function (x) { return x === m; }); }, up ? 1200 : 1000);
         return d;
       },
       anchor: function (id) {
@@ -2789,6 +2825,7 @@
         });
         return api;
       },
+      labels: function (map) { state.labels = map && typeof map === 'object' ? map : null; return api; },
       highlight: function (list) {
         dropMarks(function (m) { return m.kind === 'hi'; });
         state.hi = []; syncFollow();
@@ -2851,6 +2888,7 @@
       },
       removeHot: function (id) { dropDyn(id); return api; },
       pick: function (x, y, o) { syncHots(); return hitPick(hitList, x, y, Object.assign({ r: slopR() }, o || {})); },
+      hitAt: function (cx, cy) { var p = fromEvent({ clientX: cx, clientY: cy }); return hitTest(p.x, p.y) || null; },   // 畫面上這一點底下是哪個熱點（抽屜開著時點另一箱用：econ.js veil）
       hotRegion: function (hid) { syncHots(); var h = hotById(hid); return h ? visRegion(h) : null; },
       hotRect: function (hid) { syncFollow(); var h = hotById(hid); return h ? rectToScreen(h.rect) : null; },
       rectOf: function (r) { return rectToScreen(r, false); },

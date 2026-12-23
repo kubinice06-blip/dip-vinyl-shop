@@ -97,6 +97,14 @@
 .st-tabs{margin-top:6px;display:flex;gap:6px;}
 .st-tabs .lb-btn{flex:1;min-height:44px;padding:4px 6px;font-size:13px;}
 .st-cps{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+/* v12（MERGED 37）：「從哪裡開始？」每顆鈕兩行（第幾位／會怎樣），底下一行灰字 */
+.st-cps .cp12{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 10px;line-height:1.3;}
+.st-cps .cp12 b{font-size:16px;}
+.st-cps .cp12 small{font-size:13px;font-weight:500;color:var(--gray2);letter-spacing:0;}
+.st-cps .cp12.pri small{color:#ddd;}
+.st-cps .cp12 small.no{color:#c25700;}
+.st-cpn{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--gray2);text-align:center;}
+@media (max-height:600px){html.v9c .st-cps{gap:6px;}.st-cps .cp12{min-height:48px;padding:4px 10px;gap:1px;}.st-cpn{margin-top:7px;}}
 @media (prefers-reduced-motion:reduce){.st-row{transition:none;}.st-turn .lb-cv{animation:none;}}
 /* 各站面板的封面收小一號（面板最多讓到可視高 72%：375×548 三張大封面會把「買」鈕擠到底下那條後面） */
 .lb-sheet.stall .st-grid{justify-content:center;}
@@ -107,6 +115,7 @@
   .lb-sheet.stall .st-grid{margin-top:4px;}
   .lb-sheet.stall .st-grid.n2{grid-template-columns:repeat(2,minmax(0,88px));}
   .lb-sheet.stall .st-grid.n3{grid-template-columns:repeat(3,minmax(0,76px));gap:6px 12px;}
+  .lb-sheet.stall.n9 .st-grid.n3{grid-template-columns:repeat(3,minmax(0,104px));gap:6px 10px;} .lb-sheet.stall.n9 .st-grid.n3 .lb-ct .cvw,.lb-sheet.stall.n9 .st-grid.n3 .lb-ct>.lb-cv{width:76px;margin-left:auto;margin-right:auto;}   /* v143：封面照舊 76，名字那一欄放寬（兩側空著 50 px、專輯名卻切成「Halber Me⋯」） */
   .lb-sheet.stall .foot{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));}
   .lb-sheet.stall .st-grid.n4{grid-template-columns:repeat(4,minmax(0,72px));gap:6px 8px;}
   .lb-sheet.stall .st-grid .lb-ct .lb-pickb{min-height:40px;position:relative;}
@@ -202,7 +211,7 @@ button.st-sleeve.back{cursor:pointer;}
 .st-slip.st-turn{animation:stSlipIn .3s ease-out;}
 @keyframes stSlipIn{0%{transform:rotateX(80deg);opacity:.3;}100%{transform:none;opacity:1;}}
 @media (max-height:620px){
-  .lb-sheet.st-mk .st-mq{display:none;}   /* 矮螢幕：站主一句收掉（面板 ≤55%） */
+  .lb-sheet.st-mk .st-mq:not(.hr){display:none;}   /* 矮螢幕：站主一句收掉（面板 ≤55%）；.hr＝你剛答完、阿姨接的那句（v143），多一行放得下，留著 */
   .st-mt{min-height:64px;padding:4px 5px;}
   .st-slips{gap:4px;margin-top:4px;}
   .st-slip{min-height:44px;padding:2px 6px;}
@@ -334,3 +343,145 @@ button.st-sleeve.back{cursor:pointer;}
   .st-moodr .pk .lb-cv{width:32px;height:32px;}
 }
 @media (prefers-reduced-motion:reduce){.st-gm.spin .st-gpx,.st-gm.spin .st-gbox,.st-coin,.st-egg i,.st-egg.drop i{animation:none;}}
+/* ---------- v12 M 線：新牌桌那一趟（.n9）——要付錢的頁＝點一下選、底下那顆再按一次才付（stalls.js 檔尾那一段；?v9=0 沒有 .n9＝一條都不吃） ---------- */
+.lb-sheet.n9 .st-pk{z-index:0;cursor:pointer;-webkit-user-select:none;user-select:none;}   /* z-index 0：勾與 ⓘ 關在這一格裡（不然捲到底下會浮在黏底那排上面） */
+.lb-sheet.n9 .lb-ct.st-c .ar{font-size:12px;line-height:1.3;color:var(--gray2);}
+.lb-sheet.n9 .lb-ct.st-c .al{-webkit-line-clamp:1;font-size:12px;line-height:1.35;}
+.lb-sheet.n9 .lb-ct.st-c .stars{font-size:12px;letter-spacing:-.02em;}
+.lb-sheet.n9 .lb-ct.st-c .stars b{margin-right:4px;}
+.lb-sheet.n9 .lb-ct.st-c .stars b:last-child{margin-right:0;}
+.lb-sheet.n9 .stars b i{font-size:12px;}
+.lb-sheet.n9 .st-pr{display:flex;align-items:baseline;gap:4px;margin-top:3px;font:700 13px/18px var(--mono);letter-spacing:0;color:var(--ink);white-space:nowrap;}
+.lb-sheet.n9 .st-pr small{font:400 12px/18px var(--zh);color:var(--gray2);}
+.lb-sheet.n9 .st-pr.low{color:var(--gray2);font-weight:400;}                    /* 買不起：價錢不像鈕也不像可以付 */
+.lb-sheet.n9 .st-pk.have .st-pr{font:700 12px/18px var(--zh);color:var(--win);}
+.lb-sheet.n9 .st-pk.off{cursor:default;}
+.lb-sheet.n9 .st-pk.off .lb-cv{opacity:.5;}
+.lb-sheet.n9 .st-cvx{position:absolute;left:0;right:0;top:0;height:0;padding-top:100%;pointer-events:none;z-index:6;}   /* 跟封面一樣大的一塊（封面＝整格寬的正方） */
+.lb-sheet.n9 .st-ck{display:none;position:absolute;right:0;top:0;width:22px;height:22px;font:700 15px/22px var(--mono);text-align:center;color:#fff;background:var(--gold);}
+.lb-sheet.n9 .st-pk.on .st-ck{display:block;}
+.lb-sheet.n9 .st-pk.on>.lb-cv{outline:3px solid var(--gold);outline-offset:1px;}
+@media (max-height:620px){.lb-sheet.stall.n9 .st-grid.n3 .st-cvx{left:50%;right:auto;width:76px;margin-left:-38px;height:76px;padding-top:0;} .lb-sheet.stall.n9 .st-grid.n3 .st-tag{left:calc(50% - 38px);}}   /* 矮螢幕三格：封面 76 置中，勾與 ⓘ 跟著封面，不跟著格子（不然 ⓘ 壓在藝人名上） */
+.lb-sheet.n9 .st-inf{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;display:grid;place-items:start;pointer-events:auto;}   /* 點得到的範圍往格子外面長，只伸進封面 22 px：手機點一下會自動吸到附近的小鈕，太大塊的話點封面中間也變成看資訊 */
+.lb-sheet.n9 .st-inf i{display:block;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--ink);border:2px solid var(--ink);font:italic 700 13px/18px Georgia,'Times New Roman',serif;text-align:center;}
+.lb-sheet.n9 .st-q9{margin:4px 0 6px;font-size:13px;line-height:1.45;font-weight:700;color:var(--ink);}
+.lb-sheet.n9 .st-foot .st-fx{margin:0 0 6px;font-size:13px;line-height:1.45;color:var(--ink);}
+.lb-sheet.n9 .st-foot .lb-btn{padding:6px 8px;font-size:13px;letter-spacing:.02em;white-space:nowrap;}
+.lb-sheet.n9 .st-btns .lb-btn{flex:0 0 auto;min-width:76px;}
+.lb-sheet.n9 .st-btns .st-pay,.lb-sheet.n9 .st-btns.n1 .lb-btn,.lb-sheet.n9 .st-btns .lb-btn:only-child{flex:1 1 0;min-width:0;}   /* 只剩一顆（停留頁：唱片醫生做滿兩件、挖寶、轉蛋）＝滿版，不縮在左下角 */
+.lb-sheet.n9 .st-btns.n3{gap:6px;}
+.lb-sheet.n9 .st-pay .l{display:inline-flex;align-items:center;gap:6px;font-size:14px;}
+.lb-sheet.n9 .st-pay .sub{font-size:12px;opacity:1;}
+.lb-sheet.n9 .st-pay:disabled{opacity:1;background:#ececec;border-color:#c8c8c8;color:#6b6b6b;}   /* 還不能付：一看就是灰的，字照樣讀得到 */
+.lb-sheet.n9 .st-pm{line-height:0;}
+.lb-sheet.n9 .st-pm .st-mpx{display:block;image-rendering:pixelated;}
+.lb-sheet.n9 .st-rrow.st-pk{position:relative;border-color:#bbb;}
+.lb-sheet.n9 .st-rrow.st-pk.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);}
+.lb-sheet.n9 .st-rrow .ds{font-size:12px;}
+.lb-sheet.n9 .st-rrow .st-pr{flex:none;margin:0;}
+.lb-sheet.n9 .st-tabs{position:-webkit-sticky;position:sticky;top:-8px;z-index:7;margin:4px -12px 0;padding:4px 12px;background:#fff;}   /* 分頁那列黏在上面：唱片頁往下捲也看得到（面板上緣內距 8） */
+/* 飲料三杯、醫生三件事、三軸：同一套選取（金框＋勾） */
+.lb-sheet.n9 .st-cup3.st-pk,.lb-sheet.n9 .st-dbtn.st-pk,.lb-sheet.n9 .st-dax .st-pk{position:relative;white-space:normal;}
+.lb-sheet.n9 .st-cup3.st-pk.on,.lb-sheet.n9 .st-dbtn.st-pk.on,.lb-sheet.n9 .st-dax .st-pk.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);background:#fff;color:var(--ink);}
+.lb-sheet.n9 .st-cup3.st-pk.off{opacity:.5;}
+.lb-sheet.n9 .st-cup3.st-pk.low .pr{color:var(--gray2);font-weight:400;}
+.lb-sheet.n9 .st-cup3 small,.lb-sheet.n9 .st-moodr .pk small{font-size:12px;}
+.lb-sheet.n9 .st-cup3 small.sw{color:#c25700;}
+.lb-sheet.n9 .st-dact.three .st-dbtn,.lb-sheet.n9 .st-dact .st-dbtn{min-height:46px;gap:0;padding:3px 4px;letter-spacing:0;}
+.lb-sheet.n9 .st-dact .st-dbtn b{font-size:14px;line-height:1.35;}
+.lb-sheet.n9 .st-dact .st-dbtn small{max-height:none;font:700 12px/16px var(--mono);}
+.lb-sheet.n9 .st-dact .st-dbtn.low small{color:var(--gray2);font-weight:400;}
+.lb-sheet.n9 .st-dact .st-dbtn.no{border-color:#c8c8c8;color:var(--gray2);background:#fafafa;}   /* 這張做不了這件事：灰，但點得到（底下那行寫為什麼） */
+.lb-sheet.n9 .st-fx{margin:6px 0 0;font-size:13px;line-height:1.5;font-weight:700;color:var(--ink);}
+.lb-sheet.n9 .st-dax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:3px 0 0;}
+.lb-sheet.n9 .st-dax .lb-btn{min-height:40px;padding:0 2px;font-size:13px;letter-spacing:0;white-space:nowrap;background:#fff;}
+.lb-sheet.n9 .st-dax .lb-btn:disabled{color:var(--gray);background:#f3f3f3;}
+.lb-sheet.n9 .st-mat .tx{flex:1;}
+.lb-sheet.n9 .wn9{display:block;color:#c25700;}
+.lb-sheet.n9 .st-mat .tx small{font-size:12px;}
+.lb-sheet.n9 .st-dmini .wn{background:#c25700;font-size:12px;line-height:14px;}
+.lb-sheet.n9 .st-dmini .nw{font-size:12px;line-height:14px;}
+.lb-sheet.n9 .stars b.wn{color:#c25700;}   /* 聽膩扣過的那一軸：橘（紅色只給硬蕊） */
+.lb-sheet.n9 .st-gin{display:flex;flex-direction:column;margin-top:6px;font-size:12px;line-height:1.5;color:var(--ink);}
+.lb-sheet.n9 .st-gear2{grid-template-columns:minmax(0,1fr) 118px;}
+.lb-sheet.n9 .st-gear2 .st-rrow{flex-wrap:nowrap;gap:6px;padding:5px 6px;align-items:flex-start;}
+.lb-sheet.n9 .st-gear2 .st-rrow .st-pr{position:absolute;right:6px;top:5px;}
+.lb-sheet.n9 .st-gear2 .st-rrow .nm{padding-right:52px;font-size:13px;}
+.lb-sheet.n9 .st-rrow .st-ck{right:auto;left:0;}                     /* 配件那幾列：勾在左邊圖示上（右邊是價錢） */
+.lb-sheet.n9 .st-rrow .g2t{font-size:12px;}
+.lb-sheet.n9 .st-lever .st-pm{margin-left:4px;}
+.lb-sheet.n9 .st-lever .ln{display:block;white-space:nowrap;letter-spacing:0;}
+.lb-sheet.n9 .st-rrow.st-pk.off{opacity:.45;}
+.lb-sheet.n9 .st-cup .st-pm{margin-left:5px;}
+.lb-sheet.n9 .st-cup>span:last-child{white-space:nowrap;letter-spacing:.02em;}
+.lb-sheet.n9 .st-pm .st-mpx{display:inline-block;vertical-align:-1px;}
+.lb-sheet.n9 .st-foot>.lb-btn.pri:only-child{flex:1;}                /* 做完停住那一頁只有一顆：放滿一整排 */
+.lb-sheet.n9 .st-gtip,.lb-sheet.n9 .st-gres{font-size:12px;}
+.lb-sheet.n9 .st-gres.c-ouch,.lb-sheet.n9 .st-gres.c-bump{color:#c25700;}
+.lb-sheet.n9 .st-gres .ds9{display:block;font-size:12px;font-weight:400;line-height:1.4;}   /* v143：轉到的配件做什麼 */
+.lb-sheet.n9 .st-gig{justify-content:center;gap:14px;}
+.lb-sheet.n9 .st-gig .st-gn{min-width:44px;font:700 24px/44px var(--mono);text-align:center;}
+.lb-sheet.n9 .st-lx{font-size:12px;}
+.lb-sheet.n9 .st-slip .tx small,.lb-sheet.n9 .st-mood .ld .warn{font-size:12px;}
+.lb-sheet.n9 .st-slip .tx .warn,.lb-sheet.n9 .st-mood .ld .warn,.lb-sheet.n9 .note.warn{color:#c25700;}
+.lb-sheet.n9 .st-slip.omen{border-color:#c25700;} .lb-sheet.n9 .st-slip.omen .tx{color:#c25700;} .lb-sheet.n9 .st-sleeve.omen{background:#c25700;}
+/* 挖寶：好貨；挑的那張慢慢翻（抖兩下 → 翻 → 停半拍 → 字才出來） */
+.lb-sheet.n9 .st-tag{font-size:12px;line-height:16px;}
+.lb-sheet.n9 .st-tag.gd{background:#f0c75e;color:#111;}
+.lb-sheet.n9 .st-rev>.lb-cv{animation:stRvOpen .28s ease-out .68s both;}
+.lb-sheet.n9 .st-rev .ar,.lb-sheet.n9 .st-rev .al,.lb-sheet.n9 .st-rev .stars{animation:stRvIn .22s ease-out 1s both;}
+.lb-sheet.n9 .st-rvb{position:absolute;left:0;right:0;top:0;z-index:5;animation:stRvShake .42s linear,stRvShut .24s ease-in .44s forwards;}
+.lb-sheet.n9 .st-rvb .st-back{cursor:default;}
+@keyframes stRvShake{0%,100%{transform:none;}15%{transform:rotate(-5deg) translateX(-3px);}35%{transform:rotate(5deg) translateX(3px);}50%{transform:none;}65%{transform:rotate(-5deg) translateX(-3px);}85%{transform:rotate(5deg) translateX(3px);}}
+@keyframes stRvShut{0%{transform:none;}99%{opacity:1;}100%{transform:scaleX(0);opacity:0;}}
+@keyframes stRvOpen{0%{transform:scaleX(0);}100%{transform:none;}}
+@keyframes stRvIn{0%{opacity:0;}100%{opacity:1;}}
+.lb-sheet.n9 .st-btns.wait{visibility:hidden;}
+/* 錄音室：小人、麥克風、飄出來的音符、樂歷條 */
+.lb-sheet.n9 .st-rec{position:relative;height:104px;margin-top:8px;overflow:hidden;background:linear-gradient(#2b2440 0 76px,#4a3a2a 76px);border:1px solid var(--ink);}
+.lb-sheet.n9 .st-rec .av{position:absolute;left:50%;bottom:6px;margin-left:-78px;width:84px;height:84px;line-height:0;}
+.lb-sheet.n9 .st-rec .av svg,.lb-sheet.n9 .st-rec .av>*{display:block;max-width:84px;height:84px;margin:0 auto;}
+.lb-sheet.n9 .st-rec .mic{position:absolute;left:50%;bottom:10px;margin-left:-4px;line-height:0;}
+.lb-sheet.n9 .st-rec .mic *{image-rendering:pixelated;}
+.lb-sheet.n9 .st-rec.on .av{animation:stRecBob .5s ease-in-out infinite;}
+@keyframes stRecBob{0%,100%{transform:none;}50%{transform:translateY(-3px);}}
+.lb-sheet.n9 .st-rec .nt i{position:absolute;left:50%;bottom:44px;margin-left:36px;font:700 20px/1 var(--mono);color:#f0c75e;opacity:0;animation:stRecNote 1.1s ease-out infinite;}
+.lb-sheet.n9 .st-rec .nt i:nth-child(2){margin-left:52px;animation-delay:.3s;} .lb-sheet.n9 .st-rec .nt i:nth-child(3){margin-left:30px;animation-delay:.6s;} .lb-sheet.n9 .st-rec .nt i:nth-child(4){margin-left:60px;animation-delay:.85s;}
+@keyframes stRecNote{0%{transform:translate(-8px,12px);opacity:0;}20%{opacity:1;}100%{transform:translate(22px,-46px);opacity:0;}}
+.lb-sheet.n9 .st-rec .lp{position:absolute;left:8px;top:6px;display:flex;align-items:center;gap:5px;font:700 12px/16px var(--zh);color:#fff;}
+.lb-sheet.n9 .st-rec .lp i{width:8px;height:8px;border-radius:50%;background:#8a8a8a;}
+.lb-sheet.n9 .st-rec.on .lp i{background:#f59e0b;animation:stRecLamp .6s steps(2) infinite;}
+@keyframes stRecLamp{0%{opacity:1;}100%{opacity:.2;}}
+.lb-sheet.n9 .st-lbar{display:flex;align-items:center;gap:8px;margin-top:8px;font:700 12px/16px var(--zh);color:var(--gold-ink);}
+.lb-sheet.n9 .st-lbar .bar{flex:1;height:10px;border:1px solid var(--gold);background:#fff;overflow:hidden;}
+.lb-sheet.n9 .st-lbar .bar i{display:block;height:100%;width:var(--p1);background:var(--gold);}
+.lb-sheet.n9 .st-lbar .bar i.run{animation:stRecRun 1.8s ease-in-out .15s both;}
+@keyframes stRecRun{0%{width:var(--p0);}100%{width:var(--p1);}}
+.lb-sheet.n9 .st-recgot{margin:6px 0 0;font-size:14px;font-weight:700;text-align:center;}
+@media (max-height:620px){
+  .lb-sheet.n9 .st-rec{height:92px;background:linear-gradient(#2b2440 0 66px,#4a3a2a 66px);}
+  .lb-sheet.n9 .st-mat{margin-top:3px;}
+  .lb-sheet.n9 .st-fx{margin-top:4px;line-height:1.4;}
+}
+@media (prefers-reduced-motion:reduce){.lb-sheet.n9 .st-rec *,.lb-sheet.n9 .st-rev *,.lb-sheet.n9 .st-lbar .bar i.run{animation:none;}}
+/* 攤位格（S-08）：圖示＋名字一行、會得到什麼一行、要花錢的再一行價錢；聲望剩一半以下＝冬瓜茶那格亮 */
+.st-mk.n9 .st-mt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:3px 3px 3px 6px;text-align:left;}
+.st-mk.n9 .st-mt .t9{display:flex;align-items:center;gap:4px;max-width:100%;}
+.st-mk.n9 .st-mt .t9 .nm{font-size:13px;line-height:18px;letter-spacing:0;margin-right:9px;}
+.st-mk.n9 .st-mt .get,.st-mk.n9 .st-mt .pr{max-width:100%;font-size:12px;line-height:15px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.st-mk.n9 .st-mt .get{color:var(--ink);}
+.st-mk.n9 .st-mt .pr{color:var(--gray2);}
+.st-mk.n9 .st-mt.went .get{color:var(--gray);}
+.st-mk.n9 .st-mt .fr{font-size:12px;line-height:15px;}
+.st-mk.n9 .st-mt.dare{border-color:var(--ink);}
+.st-mk.n9 .st-mt.hot9{border:2px solid var(--gold);background:#fffaf0;animation:stHot9 1.2s ease-in-out 4;}
+.st-mk.n9 .st-mt.hot9 .get{font-weight:700;color:var(--gold-ink);}
+@keyframes stHot9{0%,100%{box-shadow:0 0 0 0 rgba(240,199,94,0);}50%{box-shadow:0 0 0 4px rgba(240,199,94,.75);}}
+.st-mk.n9 .st-mtop .st-sw{font-size:12px;}
+.st-mk.n9 .st-mleave .lv9{display:inline-block;}
+@media (prefers-reduced-motion:reduce){.st-mk.n9 .st-mt.hot9{animation:none;box-shadow:0 0 0 2px rgba(240,199,94,.75);}}
+.ds-say.ln9{white-space:pre-line;}   /* 老闆這句分兩行 */
+/* v143（審查 play2-5）：醫生、調貨那一排小封面上的籤，算命籤詩的星數：12 級起 */
+html.v9c .st-dmini .v8t{font-size:12px;line-height:14px;padding:0;}
+html.v9c .st-dmini .st-ptag,html.v9c .st-mat .st-ptag{font-size:12px;line-height:14px;}
+html.v9c .st-slip .stars.st-slst{font-size:12px;}

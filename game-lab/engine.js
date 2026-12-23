@@ -45,7 +45,7 @@
 //                jumpTo 不記）；打贏藏家 aceWon＝他的王牌（收進唱片櫃，畫面做）
 //              輸：連勝歸 0；這一輪還能說情 → pending retry（同一位、同一副牌、聲望回到開打前 run.hpIn）；不能 → over 'dead'（沒有 'clear'）
 //            順序：贏 → reward（挑唱片／配件）→ level（有升級才有，連升就連選）→ 下一位（第 5 位打完換新一輪：新面孔、說情重設、商店補貨）
-//            classAt(pos) · roundOf(pos) · trialGuest(content, pos, cls) -> {hp, atk, def, planner, q} · trialDeck(content, id, pos, {seedKey, runNo, playerAce, bossAce, bossCard?})
+//            classAt(pos) · roundOf(pos) · trialGuest(content, pos, cls) -> {hp, atk, def, planner, q} · trialDeck(content, id, pos, {seedKey, runNo, playerAce, bossAce, bossCard?, kin?})
 //              -> {deck:[cards], ace, floor, buff, replaced}（換牌、加星、王牌全用 run 的雜湊 seedKey#runNo#pos，不碰對決亂數）
 //              組牌快取（第 B 波 WP2-0）：選牌按條件分桶、只取前 k 張、同一組輸入記住（卡池＝content.cards 物件；卡的星數／tier／tune 視為不變），結果跟原本逐字相同；
 //              _noCache（API 上的旗標，預設 false）＝true 時 trialDeck／radioPool 走原本的寫法（engine.test #25 對照）
@@ -222,6 +222,8 @@
 //            打贏一般／菁英 → pending reward kind 'loot'（三張蓋牌 cards／src／gold／packet、skipCash 400）；藏家 → kind 'chest'（踢館帖撐完四張＋$5,000：out.dareCash）；
 //              take 收的＝撿來的（run.found：sellCore 賣回 $400）；skip 有 kind＝+$400（effects {cash}）；finishFight 多回 packetCash（紅包已入帳的那筆）
 //            輸：序章照舊 → run.safety 而且第 1 位 → pending retry {free, safety}（新手保底一次）→ 說情 → 死
+//              v143 S-04 說情那次多一個選法：choose {type:'retry', shop:true}＝用掉同一次機會、先回店裡（序章免費、備用說情那兩種不給：error 'noShop'）→ run.again {pos, id, seed}：
+//              同一位客人、同一副唱片、同一顆種子（當下就抽好，逛店不能重抽）；againOf(run)＝還在等的那一場（沒有＝null）；startFight 用掉，advance／jumpTo 清掉。舊存檔沒有這格＝照舊
 //            advance 換輪（補貨之後）→ pending stall {after, cp, first, groups:[[k,k],[k,k]], pick, q, k, post, cur, done}；choose stallPick {group}、stallAct {act,…}、stallLeave；
 //              stallResume(run, content)（cur 是 null 而且 k<q.length → 重進那一站）；guestDef／roundGuests 帶踢館帖（dare）、roundGuests 藏家格帶算命（fortune）
 //            choose draft {cardId}|{pick}（中繼點開局選秀；做完 pos＝N）；canBargainPick／canSwitchAce 看 run.cpFrom
@@ -348,7 +350,7 @@
 //            newRun(content, {v9demo:true})＝這一趟要示範偷換（run.v9demo 0 → 演在第 n 手｜−1 沒機會演）；序章那一場（教學劇本／跳過教學）不寫 duel.v9，只記 duel.v9show（startDuel 的 {v9show:true}）＝view 照樣給舉牌、詞、預告；跳過教學那一場（沒有劇本）他照「手上有才出得了」挑牌（舉的封套色＝他說的＝他出的）。
 //          v9 整包輪流（店主 2026-12-22；規則名 duel.deck；程式與原話在 lineupOn 下面「v9 整包輪流」；裁定 dev/v9/build/RULINGS.md 17 起）：整趟都是：台上 5 張（＋run.handPlus）、其他在卡池；
 //            出掉的那張放回卡池底、從卡池頂抽一張補同一格（duel.deck true；duel.p.draw 當成一條隊伍，duel.p.disc 不用；'draw' 事件照舊）。切磋也是；序章那一場與有劇本的教學照舊。view().pool＝卡池幾張（只有這種場有）。
-//            開著的一趟沒有上場制（lineupOn 是 false、lineupPrep 回 []）、run.v7 沒有 b2／b3；run.fresh＝這一輪新拿到的；側袋＝手牌多一張。deckOn(run) · deckLive(content, v9) · freshOf(run) · slotOn(run, content)
+//            開著的一趟沒有上場制（lineupOn 是 false、lineupPrep 回 []）、run.v7 沒有 b2／b3；run.fresh＝這一輪新拿到的（fresh0＝剛打完那一輪的，換輪時移過去）；側袋＝手牌多一張。deckOn(run) · deckLive(content, v9) · freshOf(run) · docFresh(run) · slotOn(run, content)
 //            ladderList／ladderAt／ladderNext(content, level, v9)：整包輪流開著＝Lv3 那一格不列「上場多帶一張替補」（bench），列「開打換一張台上的唱片」（swap1）。規則上線前開的一趟：fixLineup 讀檔時換過來（正在打的那一場照舊打完）
 //          樂歷 Lv 3「開打換一張台上的唱片」（店主 2026-12-23；裁定 RULINGS.md 87 起；程式在 legalActions 上面）：talentArgs 的 tableSwap → run.tableSwap → duel.tswap＝{left, did?}（整包輪流、背包不是空的才有）。
 //            第一手丟出去之前可以換一次：canTableSwap(duel) · tableSwap(duel, i) -> {t:'tswap', i, out, card}｜null（那張放回背包底、背包頂那張補上同一格；不取亂數）· weakOnTable(duel) · tableSwapPick(duel)（策略）。
@@ -1299,12 +1301,16 @@
     return { ok: true, drop: drop != null ? drop : null };
   }
   // ---------- v7 C3 帶一件開局（dev/v7/SPEC.md §2 C3；content C.v7.carry）＋開局配件 ----------
-  //   carryBase(content, relics)＝上一趟的配件裡帶得了的（上架中、不重複、最多 relicMax 件；＝newRun 原本那一行）
+  //   carryBase(content, relics, more)＝上一趟的配件裡帶得了的（上架中、不重複、最多 relicMax 件；＝newRun 原本那一行）。
+  //     more＝新牌桌（v9 duel.board）：側袋不佔三件的位子（isSlotRelic）＝身上最多四件，四件都列（原本只取前三件，最後買的那一件下一趟永遠挑不到；v143 試玩）
   //   v7ForRun(content, o)＝用 o 開的那一趟會拿到的 v7 快照｜null（序章那一趟＝null；跟 newRun 同一個判斷）
   //   carryOffer(content, relics, o)＝畫面 createRun 開局前問：null（這一趟不走 C3＝照舊全帶，不問）｜{ n＝帶幾件, list＝可以挑的, ask＝要不要問（list 比 n 多才問；沒得挑就不問） }
   //   relicStart(content, V, relics, pick)＝newRun 實際帶的：c3＝pick（o.carry；只認 list 裡的）取前 carry 件，沒給 pick＝list 的前 carry 件；c1＝主修只留前 max 件。
   //     兩條都沒開＝carryBase（照舊）。只算新的一趟要帶的，不改傳進來的陣列（save.relics 本身不動）
-  const carryBase = (content, relics) => (Array.isArray(relics) ? relics : []).filter((id, k, a) => relicOk(content, id) && a.indexOf(id) === k).slice(0, CFG.relicMax);
+  const carryBase = (content, relics, more) => {
+    const L = (Array.isArray(relics) ? relics : []).filter((id, k, a) => relicOk(content, id) && a.indexOf(id) === k); let n = 0;
+    return more ? L.filter(id => isSlotRelic(content, id) || n++ < CFG.relicMax) : L.slice(0, CFG.relicMax);
+  };
   function v7ForRun(content, o) {
     o = o || {};
     const runNo = o.runNo || o.nightNo || 1, from = Number.isInteger(o.from) && o.from > 1 ? o.from : null;
@@ -1312,8 +1318,8 @@
     return !prologue || o.v7Prologue === true ? v7Of(content, o) : null;
   }
   const carryN = V => (V && V.rules && V.rules.c3 === true ? Math.max(0, Math.min(CFG.relicMax, V.carry | 0)) : CFG.relicMax);
-  function relicStart(content, V, relics, pick) {
-    let L = carryBase(content, relics);
+  function relicStart(content, V, relics, pick, more) {
+    let L = carryBase(content, relics, more);
     if (V && V.rules && V.rules.c3 === true) L = (Array.isArray(pick) ? pick.filter((id, k, a) => L.includes(id) && a.indexOf(id) === k) : L).slice(0, carryN(V));
     if (V && V.rules && V.rules.c1 === true) { const max = majorMax(V); let m = 0; L = L.filter(id => !isMajor(content, id) || ++m <= max); }
     return L;
@@ -1321,7 +1327,7 @@
   function carryOffer(content, relics, o) {
     const V = v7ForRun(content, o);
     if (!V || V.rules.c3 !== true) return null;
-    const list = carryBase(content, relics), n = Math.min(carryN(V), list.length);
+    const list = carryBase(content, relics, v9On({ v9: v9Of(content, o) }, 'duel.board')), n = Math.min(carryN(V), list.length);
     return { n, list, ask: n > 0 && list.length > n };
   }
   // ---------- v7 C2 櫃檯每輪 n 件、全池輪替（dev/v7/SPEC.md §2 C2；content C.v7.counter）----------
@@ -1647,7 +1653,7 @@
   }
   // apexLook(st) -> {op, …} | null：「現在用：…」那一行要的數（v10 王牌；不改狀態、不取亂數、不透露他手上哪張大）。畫面自己組字（C.v9.ace.ui.look）。
   //   heal {from, to}；theirStar {n：台上那幾張裡，現在寫的不是「剋他」、播了就翻成「剋他」的有幾張（含要換一個屬性才剋得到的：播了以後那一格就換成那個屬性，見 view().words）, up：本來就寫剋他、播了扣更多的有幾張, may＋attr：那兩個都是 0，但他改出『也可能』那張（attr）的話多幾張剋得動,
-  //   any：說不準（他沒說要出哪張、切磋沒有封套）}；resay {attr：他說的那一色}；reveal {two：他掛了兩張, any：一張都沒掛（沒開口、切磋）}；deckCut {from, to：他手上幾張 → 剩幾張}。
+  //   any：說不準（他沒說要出哪張、切磋沒有封套）, can：一張都不會變，可是本來就剋得到}；resay {attr：他說的那一色, to：[他會換成哪幾種]（說不準＝空的）}；reveal {two：他掛了兩張, any：一張都沒掛（沒開口、切磋）}；deckCut {from, to：他手上幾張 → 剩幾張}。
   //   按不下去（apexWhy）時照樣算（說明用），對決打完＝null
   function apexLook(st) {
     const A = st && st.apexMode && st.p.ability; if (!A || !A.v10 || st.over || !st.plan) return null;
@@ -1655,23 +1661,48 @@
     const E = st.e, P = st.p, n = x.params && x.params.n | 0, h = st.plan.hint;
     if (x.op === 'heal') return { op: 'heal', from: P.hp, to: Math.min(P.max, P.hp + healOf(st, x.params)) };
     if (x.op === 'deckCut') { const q = cutHit(st, x.params); return Object.assign({ op: 'deckCut', from: E.hand.length, to: E.hand.length - handCutPick(st, n).length }, q > 0 ? { hit: q } : {}); }
-    if (x.op === 'resay') return { op: 'resay', attr: h && h.kind === 'one' ? h.attr : null };
+    if (x.op === 'resay') {                                           // to＝他會換成哪幾種（跟 replan 同一個池子；有蓋著的那張、只剩同一種＝空的，畫面就不寫）
+      const i = sayIdx(st), at = c => isAce(c) ? aceAxis(c) : backOf(c), L = E.hand.map((c, k) => ({ c, k })).filter(y => y.c && !banned(E, y.k) && y.k !== i);
+      const P0 = i >= 0 && v9Raise(st) && !(Number.isInteger(E.hid) && E.hid !== i) ? resayPool(E, L, at, [i]).map(y => at(y.c)) : [], to = ATTRS.filter(a => P0.includes(a));
+      return { op: 'resay', attr: h && h.kind === 'one' ? h.attr : null, to: i >= 0 && E.hand[i] && to.includes(at(E.hand[i])) ? [] : to };
+    }
     const said = Number.isInteger(st.plan.ri);                       // 他有沒有掛著「他說要出」的那張
     if (x.op === 'reveal') return { op: 'reveal', two: said && Number.isInteger(st.plan.mi), any: !said };
     if (x.op === 'theirStar') {
       if (!said) return { op: 'theirStar', n: 0, up: 0, any: true };
-      let gain = 0, up = 0;                                          // 跟播下去之後台上那幾格的詞同一個算法（view().words）：現在不是「剋他」、播了會變成「剋他」的幾張（含換一個屬性才剋得到的）
+      let gain = 0, up = 0; const PB = v9Pub(st), sr = v9Slot(PB, 'raise'), sm = v9Slot(PB, 'may');      // 跟播下去之後台上那幾格同一個算法（v9Cell＝view().words 的那一份）：現在不是「剋他」、播了會變成「剋他」的幾張（含換一個屬性才剋得到的）
       P.hand.forEach((c, i) => {
-        if (!c) return; const act = { i, attr: topAttr(c) }; if (!isLegal(st, act)) return;
-        if (v9Word(st, act, 'raise') === 'win') { const p0 = v9Peek(st, act), p1 = v9Peek(st, Object.assign({ apex: true }, act)); if (p0 && p1 && p1.e && p0.e && p1.e.hit > p0.e.hit) up++; }
-        else if (ATTRS.some(attr => isLegal(st, { i, attr }) && v9Word(st, { i, attr, apex: true }, 'raise') === 'win')) gain++;
+        const w0 = c && v9Cell(st, i, sr, sm, false, false); if (!w0) return; const act = { i, attr: w0.attr };
+        if (w0.raise === 'win') { const p0 = v9Peek(st, act), p1 = v9Peek(st, Object.assign({ apex: true }, act)); if (p0 && p1 && p1.e && p0.e && p1.e.hit > p0.e.hit) up++; }
+        else { const w1 = v9Cell(st, i, sr, sm, true, true); if (w1 && w1.raise === 'win') gain++; }
       });
-      const PB = v9Pub(st), mb = !gain && !up && PB && PB.may != null && PB.list[PB.may] ? PB.list[PB.may].b : null; let mn = 0;   // 他說的那張怎麼樣都剋不到、他改出『也可能』那張就剋得動
-      if (mb && !mb.hid) P.hand.forEach((c, i) => { if (!c) return; const act = { i, attr: topAttr(c) }; if (isLegal(st, act) && v9Word(st, act, 'may') !== 'win' && v9Word(st, Object.assign({ apex: true }, act), 'may') === 'win') mn++; });
-      return Object.assign({ op: 'theirStar', n: gain, up }, mn > 0 ? { may: mn, attr: mb.a } : {});
+      const mb = !gain && !up && PB && PB.may != null && PB.list[PB.may] ? PB.list[PB.may].b : null; let mn = 0;   // 他說的那張怎麼樣都剋不到、他改出『也可能』那張就剋得動
+      if (mb && !mb.hid) P.hand.forEach((c, i) => { const m0 = c && v9Cell(st, i, sr, sm, false, false), m1 = m0 && v9Cell(st, i, sr, sm, true, true); if (m1 && m0.may !== 'win' && m1.may === 'win') mn++; });   // 照台上那一格寫的算（兩種一樣高的唱片，台上寫的可能是另一種；v143 審查：說「多 1 張剋得動」，播下去台上一張都沒變）
+      // can＝播了台上一張都不會變，可是有一張（換個屬性也算）剋得到他說的那張：畫面不能寫「這一手剋不到他」（留在安全那一面的那幾張不算進 n；v143 審查 engine-5：那一句 795 次全是假話）
+      const can = !gain && !up && !mn && P.hand.some((c, i) => c && ATTRS.some(a => { const w = v9Wd(st, { i, attr: a, apex: true }, sr, null); return !!w && w.raise === 'win'; }));
+      return Object.assign({ op: 'theirStar', n: gain, up }, mn > 0 ? { may: mn, attr: mb.a } : can ? { can: true } : {});
     }
     return { op: x.op };
   }
+  // 台上一格的詞（view().words 與 apexLook 同一份）：v9Wd＝這張照這個屬性出時的詞；v9Cell＝這一格照哪個屬性寫。zOn＝「剋他一律剋得動」正在播；hyp＝還沒播、先算播了會怎樣（那一步帶 apex）
+  const V9_RANK = { win: 4, hard: 3, tie: 2, unk: 2, lose: 1 };
+  function v9Wd(st, act, sr, sm) {
+    return isLegal(st, act) ? { attr: act.attr, raise: sr ? v9WordOf(st, act, sr) : null, may: sm ? v9WordOf(st, act, sm) : null, tag: sr ? v9TagOf(st, act, sr) : null, tagMay: sm ? v9TagOf(st, act, sm) : null } : null;
+  }
+  function v9Cell(st, i, sr, sm, zOn, hyp) {
+    const c = st.p.hand[i], t = topAttr(c), wd = a => v9Wd(st, hyp ? { i, attr: a, apex: true } : { i, attr: a }, sr, sm), rk = w => (V9_RANK[w.tag] || 0) * 10 + (V9_RANK[w.tagMay] || 0);
+    // 並列最高的唱片（例：經典 5・冷門 5）：這一手亮哪一面＝對你最好的那一面（剋他＞難剋＞比星＞被剋；再看對「也可能」那張；還是一樣＝照舊 經典→冷門→硬蕊）。
+    //   店主「並列最高才可以挑」：挑哪一面本來就可以，只是以前要一張一張打開才看得到（量過：台上一張『剋他』都沒有的手，第 1 位 19.6% → 9.5%）。換了面＝多 eq:true（不是王牌換的，畫面不畫金框）
+    let w = wd(t); if (!w) return w;
+    for (const a of ATTRS) { if (a === t || star(c, a) !== star(c, t)) continue; const x = wd(a); if (x && rk(x) > rk(w)) w = Object.assign(x, { eq: true }); }
+    // v10：「剋他一律剋得動」正在播（Zodiac）＝最高的屬性剋不到、換一個就剋得到的那幾張，這一格就照那個屬性給（alt＝它原本最高的屬性）：台上看得到王牌改變了什麼，打開時也先選那個屬性
+    if (!zOn || w.raise === 'win') return w;
+    const a = ATTRS.find(x => x !== t && isLegal(st, { i, attr: x }) && v9WordOf(st, hyp ? { i, attr: x, apex: true } : { i, attr: x }, sr) === 'win'); if (!a) return w;
+    const z = wd(a); return !z || z10Keep(w, z) ? w : Object.assign(z, { alt: t });
+  }
+  // v143：「剋他一律剋得動」正在播、他又掛著「也可能」：那一格原本的屬性兩排都不會被剋，換過去下排卻是『被剋』＝不換，台上照舊寫安全的那一面（要賭，打開之後「或改出」照樣挑得到）。
+  //   試玩：聲望 4，台上一張 經典 5「比星／剋他」是唯一不會倒的，播了 Zodiac 整排換成 冷門「剋他／被剋」，照著出就歸零
+  function z10Keep(w, z) { const bad = t => t == null || t === 'lose' || t === 'unk'; return !!(w && z && z.tagMay === 'lose' && !bad(w.tag) && !bad(w.tagMay)); }
   // v10：他這一手「說要出的那張」在他手牌第幾格（舉的那張；沒有舉牌的牌桌〔切磋、舊規則〕＝他說的那一種裡星最高的那張）；沒說＝−1
   function sayIdx(st) {
     const pl = st.plan; if (!pl) return -1;
@@ -1750,18 +1781,24 @@
     const resay = pick.some(x => hot.includes(x.k)), cut = pick.map(x => x.c.id);
     for (const k of pick.map(x => x.k).sort((a, b) => b - a)) { E.hand.splice(k, 1); if (pl && k < pl.idx) pl.idx--; v7HidCut(E, k); v9Cut(pl, k); }
     E.cut = (E.cut || []).concat(cut);
-    if (resay) replan(st);
+    if (resay || (E.hand.length === 1 && pl && !Number.isInteger(pl.ri))) replan(st);   // 他本來沒開口、拿到只剩一張（v143 審查 duel-4）：那張就是他要出的，照「他說要出這張」掛出來，台上的詞才出得來
     return { cut, resay };
   }
   // v10：他這一手重說一次（說要出的那張被封住了、或手上的被拿走了）。被封住的那幾格（banned）這一手不能出。不取 st.rng（全部用雜湊；同一手第二次用另一把鑰匙），規則跟開手同一套：
   //   說哪一張：可以出的裡面星最高的（加一點雜湊的起伏）；他唬你的機會照這一手的照實率（qNowOf）：只在另外還有一張別種的普通唱片時才會；真的要出的不是說的那張＝一定掛也可能，照實也可能掛一張假的（may.decoy）
   //   王牌（7 星）照實出、不拿來唬人。提示一律說清楚（明指）
+  // 王牌讓他換一張（resay）時，從哪幾張裡挑：手上有別種就一定換成別種（v143；以前三成五換出來還是同一種，剩 3 點聲望播了等於白播）。gone＝再算上這幾格是不准出的（播之前先算給畫面看）
+  function resayPool(E, L, at, gone) {
+    const T = E.hand.map((c, k) => (c && (banned(E, k) || gone.includes(k)) ? at(c) : null)).filter(Boolean), M = L.filter(x => !gone.includes(x.k) && !T.includes(at(x.c)));
+    return M.length ? M : L.filter(x => !gone.includes(x.k));
+  }
   function replan(st, honest) {
     const E = st.e, old = st.plan; if (!old || !E.hand.length) return;
     E.resay = E.resay && E.resay.n === st.n ? { n: st.n, k: E.resay.k + 1 } : { n: st.n, k: 1 };
     const hu = tag => hash01('re' + tag + '#' + (E.hkey >>> 0) + '#' + st.n + '#' + E.resay.k);
     const A2 = v7On(st, 'a2') || (st.v9show === true && !st.script), at = c => isAce(c) ? aceAxis(c) : A2 || v9Raise(st) ? backOf(c) : topAttr(c);
     let L = E.hand.map((c, k) => ({ c, k })).filter(x => x.c && !banned(E, x.k)); if (!L.length) L = E.hand.map((c, k) => ({ c, k })).filter(x => x.c);
+    if (honest) L = resayPool(E, L, at, []);
     let top = null, ts = -Infinity; for (const x of L) { x.a = at(x.c); const s = eStarOf(x.c, x.a) + 2 * hu('v' + x.k); if (s > ts) { ts = s; top = x; } }
     const plan = top.a, two = L.filter(x => x.k !== top.k && !isAce(x.c) && x.a !== plan).sort((x, y) => eStarOf(y.c, y.a) - eStarOf(x.c, x.a) || x.k - y.k);
     const alt = two.length > 1 ? two[hu('w') < 0.5 ? 0 : 1] : two[0] || null, ace = isAce(top.c);
@@ -1773,7 +1810,7 @@
       else if (!honest && !ace && alt && v9On(st, 'duel.may')) { const p = v9StepAt(v9Get(st, 'duel.may.decoy'), E.pos); if (p > 0 && hu('may') < p) pl.mi = alt.k; }
       if (Number.isInteger(E.hid) && E.hid === top.k) { delete E.hid; E.hup = top.k; }
     }
-    if (st.hintTable && st.hintTable.own) pl.hint.line = pickLine(st, 'one', plan, hu('line'));
+    if (st.hintTable && st.hintTable.own) pl.hint.line = pickLine(st, 'one', plan, hu('line'), tellOf(st, !lie, top.c, hu('tell')));
     else { const T = (st.hintTable && st.hintTable[plan]) || DEFAULT_HINTS[plan]; let k = Math.floor(hu('line') * T.length); if (T.length > 1 && T[k] === old.hint.line) k = (k + 1) % T.length; pl.hint.line = T[k]; }
     st.plan = pl;
   }
@@ -2357,6 +2394,9 @@
     const voice = {}, ids = arr => (Array.isArray(arr) ? arr : []).filter(x => x && x.id).map(x => { if (x.voice) voice[x.id] = x.voice; return x.id; });
     const out = { one: {}, half: {}, none: ids(L.none), voice };
     for (const a of ATTRS) { out.one[a] = t[a].concat(ids((L.one || {})[a])); out.half[a] = ids((L.half || {})[a]); }
+    if (Array.isArray(content.hintAct)) out.act = content.hintAct.slice();   // 他做了什麼（沒開口）的那幾句：duel.tell 開著的那一場才用（startDuel）
+    if (isPlain(content.hintFit)) out.fit = content.hintFit;                // 哪一句配得上哪一種唱片（hintFacts 對照；同上，duel.tell 開著才用）
+    if (L.more) { out.more = {}; for (const a of ATTRS) out.more[a] = ids(L.more[a]); }
     return out;
   }
   // 新形狀的表 → 這位客人那一份（對決只存這份：誰都會講的＋他自己的；別人的個性句不帶進來）
@@ -2395,11 +2435,12 @@
       sig: E.sig && E.sig.id && Number.isInteger(E.sig.n) ? { id: E.sig.id, n: E.sig.n } : null };   // 招牌（店主 11-13：序章男子第 2 手出 Eminem，打完掉在地上）
     if (g) {
       const main = ATTRS.includes(o.main) ? o.main : null;
-      const td = trialDeck(content, id, pos, { seedKey: o.seedKey, runNo: o.runNo, playerAce: o.playerAce, bossAce: o.bossAce, bossCard: o.bossCard, cls, tier: o.tier, main, deckIds: o.deckIds, v7: o.v7 || null });   // v7：o.v7＝run.v7（guestDef 給；A3 偏科牌、牌上寫 back）
+      const td = trialDeck(content, id, pos, { seedKey: o.seedKey, runNo: o.runNo, playerAce: o.playerAce, bossAce: o.bossAce, bossCard: o.bossCard, cls, tier: o.tier, main, deckIds: o.deckIds, v7: o.v7 || null, kin: o.v9 && v9On({ v9: o.v9 }, 'duel.kin') && isPlain(content.guestKin) ? content.guestKin[id] || null : null });   // kin：他會聽的那幾類（v9 kin）；v7：o.v7＝run.v7（guestDef 給；A3 偏科牌、牌上寫 back）
       Object.assign(d, { hp: g.hp, atk: g.atk, def: g.def, q: g.q, deck: td.deck, ace: td.ace, pos, cls, elite: cls === 'elite', boss: cls === 'boss',
         title: guestTitle(content, pos, id, cls, o.tier), main });
       const MB = trialCfg(content, o.tier).curve.mainBias || {}, mb = pos >= (MB.from | 0) ? +MB.n || 0 : 0;
       if (main && mb > 0) d.mainBias = mb;                       // 出招偏主屬性（startDuel 存進 e.mainBias；beginHand 挑計畫時主屬性那色多算 mainBias 星）
+      if (isPlain(content.hintFit)) d.fit = fitOf(content, td.deck.concat(td.ace && td.ace.id ? [td.ace] : []));   // 每一張是什麼樣的唱片（照資料庫原本的星數、曲風、年份）：duel.tell 挑提示句用
       const mp = mercyPAt(content, pos, o.tier);
       if (mp < 1) d.mercyP = mp;                                // 第 11 位起：每手放水的機率（startDuel 存進 e.mercyP）
       // 11-17 讀牌加難（trialGuest）：有才帶（startDuel 存進 e；沒有＝0／1＝改版前）
@@ -2468,9 +2509,33 @@
       script: Object.assign({}, T.script, { [tier]: sc }), expect: Object.assign({}, T.expect, { [tier]: ex }),
       steps: (T.steps || []).filter(x => !drop.has(x.id)).concat(U.steps || []), learned: Object.assign({}, T.learned, U.learned || {}) });
   }
+  // 教學中按「跳過教學」（2026-12-23；試玩報告 S30「兩個跳過教學不一樣」）：這一場就地變成「選單直接跳過」的那一場——他的聲望照那一場的上限（本來就比較低的照現在的）、
+  //   劇本拿掉：下一手起他自己挑（換著出＝跟直接跳過同一份 mix）、你出掉的照一般的規則補牌。這一手他已經決定好的照出，但要唬人的那一手（異端流第 6 手：說經典、出硬蕊）改成照他說的那一張出——
+  //   直接跳過的那一場他從頭到尾不唬人，老闆又剛說「挑寫『剋他』的出」（v143 審查 duel-3）；桌上掛的字一個都不動。回 {hp, maxHp}｜null（沒有劇本、打完了）
+  function tutRelease(st, content) {
+    const E0 = st && st.script && !st.over && content && content.enemies && content.enemies[st.e.id]; if (!E0) return null;
+    const cap = E0.hp | 0; if (!(cap > 0)) return null;
+    if (isPlain(st.script.mix)) st.mix = st.script.mix;
+    const HT = Number.isFinite(st.script.tell) && st.hintTable && st.hintTable.own ? hintTableOf(content) : null;
+    if (HT) { st.tell = st.script.tell; tellTable(st, HT, fitOf(content, st.e.hand.concat(st.e.pile, st.e.thrown))); }
+    delete st.script;
+    st.e.hp = Math.min(st.e.hp, cap); st.e.max = cap;
+    const pl = st.plan, on = st.p.apexOn; if (pl) {
+      if (pl.bluff && Number.isInteger(pl.ri) && st.e.hand[pl.ri] && pl.hint && pl.hint.attr && !(on && on.open && on.n === st.n)) { pl.idx = pl.ri; pl.attr = pl.hint.attr; pl.bluff = false; }   // 這一手已經播王牌掀開來看過了＝不動：掀開的那張就是他要出的
+      pl.why = 'honest';
+    }
+    // 招牌那張還沒出過：排在下一手（上一手跟這一手都已經是那一種＝再隔一手，不連三手同一種），跟選單直接跳過的那一場一樣每場看得到
+    const g = E0.sig, H = st.e.hand, L = st.log || [], cur = pl && H[pl.idx];
+    if (g && g.id && !(cur && cur.id === g.id) && !L.some(l => l && l.eId === g.id)) {
+      const k = H.some(c => c && c.id === g.id) ? -1 : st.e.pile.findIndex(c => c && c.id === g.id); if (k > 0) st.e.pile.unshift(st.e.pile.splice(k, 1)[0]);
+      const c = H.concat(st.e.pile).find(x => x && x.id === g.id), a = c ? backOf(c) : null, z = L[L.length - 1];
+      if (c) st.e.sig = { id: g.id, n: st.n + (z && z.eAttr === a && pl && pl.attr === a ? 2 : 1) };
+    }
+    return { hp: st.e.hp, maxHp: cap };
+  }
   function normScript(sc) {
     if (!sc || !Array.isArray(sc.plays)) return null;
-    const out = { plays: sc.plays.map(p => Object.assign({ id: p.id, attr: p.attr }, ATTRS.includes(p.say) ? { say: p.say } : {}, p.pull ? { pull: true } : {}, p.keep ? { keep: true } : {})), hints: (sc.hints || []).slice(), hand: (sc.hand || []).slice(), draw: (sc.draw || []).slice() };
+    const out = { plays: sc.plays.map(p => Object.assign({ id: p.id, attr: p.attr }, ATTRS.includes(p.say) ? { say: p.say } : {}, p.pull ? { pull: true } : {}, p.keep ? { keep: true } : {}, typeof p.lead === 'string' ? { lead: p.lead } : {})), hints: (sc.hints || []).slice(), hand: (sc.hand || []).slice(), draw: (sc.draw || []).slice() };
     if (Array.isArray(sc.again)) out.again = sc.again.slice();   // v10 教學第 6 手：出過的照這個順序回到手上（有這一欄＝不洗；say／pull／keep 見 beginHand、resolveTurn）
     if (sc.top) out.top = true;   // 店主 12-10：教學每一手出最高軸 → blockedChoice 先找「那一軸是最高軸」的那張（沒帶＝照舊，物件長得跟以前一樣）
     return out;
@@ -2538,8 +2603,8 @@
     if (opts.deck && !sc) st.deck = true;
     // v9 不限手數（duel.noCap；店主 2026-12-22）：st.noCap＝沒有六手上限、他出掉的也回牌堆底（resolveTurn、beginHand）。沒有＝第 6 手打完比聲望條（舊規則）
     if (opts.noCap) st.noCap = true;
-    // v9 換花樣（duel.mix；店主 2026-12-22）：st.mix＝{p, echo, trick, vary, cap, keep}（這一位的數字；fightSetup 照 run.v9 給）。有劇本的那場不寫。沒有＝舊的挑法
-    if (isPlain(opts.mix) && !sc) st.mix = { p: Math.max(0, +opts.mix.p || 0), echo: Math.max(0, +opts.mix.echo || 0), trick: Math.max(0, +opts.mix.trick || 0), vary: Math.max(0, +opts.mix.vary || 0), cap: Math.max(0, +opts.mix.cap || 0), keep: Math.max(1, opts.mix.keep | 0) };
+    // v9 換花樣（duel.mix；店主 2026-12-22）：st.mix＝{p, echo, trick, vary, cap, keep, same?}（這一位的數字；fightSetup 照 run.v9 給）。有劇本的那場不寫。沒有＝舊的挑法
+    if (isPlain(opts.mix)) { const M = { p: Math.max(0, +opts.mix.p || 0), echo: Math.max(0, +opts.mix.echo || 0), trick: Math.max(0, +opts.mix.trick || 0), vary: Math.max(0, +opts.mix.vary || 0), cap: Math.max(0, +opts.mix.cap || 0), keep: Math.max(1, opts.mix.keep | 0) }; if (opts.mix.same > 0) M.same = opts.mix.same | 0; if (sc) sc.mix = M; else st.mix = M; }   // 有劇本：先收在劇本裡，按「跳過教學」那一刻才接上（tutRelease）
     // v7（dev/v7/SPEC.md §1）：對決層那幾條的快照（opts.v7＝fightSetup 照 run.v7 給；有劇本的那場〔序章教學〕不寫）。沒有＝舊規則、狀態一個欄位都不多
     if (opts.v7 && !sc) { const V7 = v7Duel(opts.v7); if (V7) st.v7 = V7; }
     // v8（dev/v8/SPEC.md §1、§2）：對決層那幾條（tag）的快照＋這一場你牌堆裡帶籤的那幾張（st.pTag＝{卡 id: 籤}；opts.pTag＝fightSetup 照 run.tag 拍的；王牌不帶）。
@@ -2559,6 +2624,13 @@
     }
     // v9（dev/v9/SPEC.md 總則 4）：帶進對決的那幾塊（opts.v9＝fightSetup 照 run.v9 給；有劇本的那場〔序章教學〕不寫）。沒有＝現在的規則、狀態一個欄位都不多
     if (opts.v9 && !sc) { const V9 = v9Duel(opts.v9); if (V9) st.v9 = V9; }
+    // v9 duel.tell（裁定 RULINGS 103 起）：他「做了什麼」的提示句只在照實的那一手出現（嘴巴講的可能唬你，手上做的騙不了人）；每一句只配它講得通的唱片（hintTable.fit × e.fit，見 hintFacts）。
+    //   只換挑哪一句：他出哪一張、照不照實、掛不掛假的，一個都沒動；亂數照舊 8 次（要不要用動作句用雜湊）
+    //   序章那一場沒有 v9 快照：fightSetup 給 opts.v9tell（機會幾成）→ st.tell；教學劇本那一場先收在劇本裡，按「跳過教學」那一刻才接上（tutRelease）
+    if (st.hintTable.own && opts.hintTable) {
+      if (st.v9) { if (v9On(st, 'duel.tell')) tellTable(st, opts.hintTable, eDef.fit); }
+      else if (Number.isFinite(opts.v9tell)) { if (sc) sc.tell = opts.v9tell; else { st.tell = opts.v9tell; tellTable(st, opts.hintTable, eDef.fit); } }
+    }
     // v9 對決線（dev/v9/build/NOTES-DUEL.md）：有快照的場次多記這一場是第幾位（e.pos；first／demo／may.decoy／hideFrom 都看位數；直接開打沒有位數＝0）。
     //   hideFrom（D9）：第 backs.hideFrom 位以前不蓋牌＝把這一場快照裡的 backs.hide 關掉（duel.v7 是這一場自己的拷貝，不動 run.v7）。
     //   demo（D11）：opts.v9demo（fightSetup：這一趟要示範、還沒演過、正好是 demo.guest 那一位）→ duel.v9demo＝0（還沒演；演了＝第幾手。beginHand 寫、finishFight 記回 run）。
@@ -2706,10 +2778,47 @@
   // 選句（新形狀的表；DESIGN §3.2）：候選＝這種提示（kind＋色；不露沒有色）誰都會講的＋這位客人自己的，扣掉這一趟看過的（st.hintSeen；含這場）。
   //   自己的還有沒看過的 → u < OWN_P 抽自己的；否則抽通用的（u 拉伸回 [0,1)）。候選照 id 排序取 ⌊u×長度⌋（同種子同結果；不多取亂數）。
   //   全部看過了 → 從這一趟最久沒出現的一半裡抽，不跟上一手同一句。抽到的接到 st.hintSeen 最後（已有就搬到最後），最多留 HINT_SEEN_MAX
+  //   form（v9 duel.tell；沒給＝照舊）：{ act: true｜false, f: 那張唱片的底細｜null }——act＝只挑「他做了什麼」的句子（false＝只挑他開口說的）；f＝只挑配得上那張唱片的（hintFit；null＝只挑沒條件的）。
+  //     挑完一句都不剩＝先放掉 f，act 一定守住（真的沒有那種句子才放掉；content 每一色都有 13 句以上）
   const OWN_P = 0.4;
-  function pickLine(st, kind, key, u) {
+  // 一張唱片的底細（duel.tell 挑句子用；content.cards 的原本那張，不是客人手上壓過星數的那張）：k 大家都聽過（冷門、硬蕊都不到 3）、s 大家會跟著唱（k＋流行，或 靈魂／搖滾／民謠／嘻哈 而且不是爵士／古典／電子）、
+  //   r 真的沒幾個人聽過（不是流行；經典不到 3 或冷門 5 以上）、g 曲風、y 年份、z 中文唱片
+  function hintFacts(c) {
+    if (!c) return null;
+    const g = Array.isArray(c.genres) ? c.genres.filter(x => typeof x === 'string') : [], has = (...L) => L.some(x => g.includes(x)), k = star(c, 'o') <= 2 && star(c, 'h') <= 2;
+    return { k: k ? 1 : 0, s: k && (has('pop') || (has('soul', 'rock', 'folk', 'hiphop') && !has('jazz', 'classical', 'electronic'))) ? 1 : 0, r: !has('pop') && (star(c, 'c') <= 2 || star(c, 'o') >= 5) ? 1 : 0,
+      g: g.slice(), y: Number.isInteger(c.year) ? c.year : 0, z: c.region === 'tw' || c.region === 'zh' ? 1 : 0 };
+  }
+  // 這一句配不配得上那張唱片（w＝content.hintFit 那一條；沒有＝都配得上；f 沒有＝只有沒條件的才配）
+  function hintFits(w, f) {
+    if (!w) return true; if (w.no || !f) return false;
+    const L = x => String(x || '').split(' ').filter(Boolean);
+    return !(w.k && !f.k) && !(w.s && !f.s) && !(w.r && !f.r) && !(w.g && !L(w.g).some(x => f.g.includes(x))) && !(w.x && L(w.x).some(x => f.g.includes(x)))
+      && !(w.y0 && !(f.y >= w.y0)) && !(w.y1 && !(f.y > 0 && f.y <= w.y1)) && !(w.z != null && (w.z ? 1 : 0) !== (f.z ? 1 : 0));
+  }
+  const fitOf = (content, L) => { const F = {}; for (const c of L) if (c) F[c.id] = hintFacts(content.cards && content.cards[c.id]); return F; };
+  // duel.tell 的句子表接到這一場：HT＝整份（hintTableOf）、fit＝他每一張唱片的底細（fitOf）。只存這一場他用得到的那幾句（誰都會講的＋他自己的）；換花樣、讀你重挑句子時也看這份
+  function tellTable(st, HT, fit) {
+    for (const a of ATTRS) st.hintTable.one[a] = st.hintTable.one[a].concat(((HT.more || {})[a]) || []);
+    if (Array.isArray(HT.act)) st.hintTable.act = HT.act.slice();
+    if (!isPlain(HT.fit) || !isPlain(fit)) return;
+    const F = {}; for (const a of ATTRS) for (const id of st.hintTable.one[a].concat((st.hintTable.own.one || {})[a] || [])) if (HT.fit[id]) F[id] = Object.assign({}, HT.fit[id]);
+    st.hintTable.fit = F; st.e.fit = JSON.parse(JSON.stringify(fit));
+  }
+  // 這一手挑哪一種句子（duel.tell；沒開＝undefined＝照舊）：honest＝他照說的出、u＝雜湊。照實的那一手有 tell.p 的機會用「他做了什麼」，其他一律用他開口說的；card＝他舉的那張（句子要配得上它：跟照不照實無關，看不出他有沒有騙）
+  function tellOf(st, honest, card, u) {
+    if (!(st.v9 ? v9On(st, 'duel.tell') : Number.isFinite(st.tell)) || !st.hintTable || !Array.isArray(st.hintTable.act)) return undefined;
+    return { act: !!honest && u < (st.v9 ? v9Num(st, 'duel.tell.p', 0) : st.tell), f: card && st.e.fit ? st.e.fit[card.id] || null : null };
+  }
+  function pickLine(st, kind, key, u, form) {
     const T = st.hintTable, seen = Array.isArray(st.hintSeen) ? st.hintSeen : (st.hintSeen = []);
-    const poolOf = src => ((kind === 'none' ? src.none : (src[kind] || {})[key]) || []).slice().sort();
+    let fit = null;
+    if (form && kind === 'one') {
+      const act = new Set(T.act || []), F = T.fit || {}, all = (((T.one || {})[key]) || []).concat((((T.own || {}).one || {})[key]) || []);
+      const fA = id => act.has(id) === !!form.act, fP = id => hintFits(F[id], form.f);
+      fit = all.some(id => fA(id) && fP(id)) ? id => fA(id) && fP(id) : all.some(fA) ? fA : null;
+    }
+    const poolOf = src => { const L = ((kind === 'none' ? src.none : (src[kind] || {})[key]) || []).slice().sort(); return fit ? L.filter(fit) : L; };
     const gen = poolOf(T), own = poolOf(T.own || {});
     const seenSet = new Set(seen), g = gen.filter(id => !seenSet.has(id)), o = own.filter(id => !seenSet.has(id));
     const at = (arr, x) => arr[Math.max(0, Math.min(arr.length - 1, Math.floor(x * arr.length)))];
@@ -2737,21 +2846,24 @@
   //     手上只有一色＝沒得選，照實（mixDraw 會盡量讓他手上不只一色）
   //   mix.p＝玩前兩種的機會（其他＝vary）；前兩種挑哪一種：一場裡一段一段（keep 手一段；被你看穿就換一段；mix.echo＝那一段偏好「說一樣」的機會），偏好那一種做不到就用另一種、都做不到＝vary。
   //   騙的機會＝(1−這一手的照實率 qNowOf〔含放水〕)×mix.trick（前兩種）或 ×mix.vary；第 6 位起「讀你」照舊先抽，兩個加起來最多 mix.cap（一半）。
-  //   同一色已經連出兩手而且手上有別色：不再「說一樣」（不會老實連出三手一樣的）。
+  //   同一色已經連出兩手而且手上有別色：不再「說一樣」（不會老實連出三手一樣的）。同一種連說 mix.same 手（4）而且手上有別種：換一種說。
   //   亂數：照樣 8 次；新的抽選一律 hash。掛假的「也可能」照同一份權重（mixWeights）挑色＝看旗子掛哪一色分不出真假。
   const saidOf = st => { const h = st && st.last && st.last.hint; return h && (h.kind || 'one') === 'one' && ATTRS.includes(h.attr) ? h.attr : null; };
   const lastAttrOf = st => (st && st.last && ATTRS.includes(st.last.eAttr) ? st.last.eAttr : null);
   function mixRun(st) { const L = st.log || []; let k = 0; for (let j = L.length - 1; j >= 0 && L[j].eAttr === L[L.length - 1].eAttr; j--) k++; return k; }   // 他同一色已經連出幾手
+  // 他同一種已經連「說」幾手（一手沒說就斷）。mix.same：連說到這麼多手，下一手手上有別種就換一種說（v143；試玩時碰到連七手都說冷門）
+  function saidRun(st) { const S = saidOf(st), L = st.log || []; let k = 0; for (let j = L.length - 1; S && j >= 0 && L[j].hint === S && (L[j].hk || 'one') === 'one'; j--) k++; return k; }
   function mixAt(run, pos) {
     const d = Math.max(1, pos | 0), M = v9Get(run, 'duel.mix', {}), at = k => (typeof M[k] === 'number' ? M[k] : v9StepAt(M[k], d));
-    return { p: at('p'), echo: at('echo'), trick: at('trick'), vary: at('vary'), cap: at('cap'), keep: Math.max(1, M.keep | 0) };
+    return Object.assign({ p: at('p'), echo: at('echo'), trick: at('trick'), vary: at('vary'), cap: at('cap'), keep: Math.max(1, M.keep | 0) }, M.same > 0 ? { same: M.same | 0 } : {});
   }
   // 哪幾種說法做得到（公開資訊就算得出來：C＝他說得出的顏色、can＝非王牌出得了的顏色、ace(a)＝那一色最大的是王牌）→ { L, S, rest, echo, swap: 說得出的顏色 }
   function mixCan(st, o) {
     const L = lastAttrOf(st), S = saidOf(st), C = o.C;
     if (!L || C.length < 2) return { L, S, rest: C.slice(), echo: false, swap: [] };
-    const rest = C.filter(a => a !== L), nr = rest.filter(a => !o.ace(a)), sw = o.can(L) ? (nr.some(a => a !== S) ? nr.filter(a => a !== S) : nr) : [];
-    const echo = !!S && C.includes(S) && !o.ace(S) && ATTRS.some(a => a !== S && o.can(a)) && !(S === L && mixRun(st) >= 2);
+    const same = (st.mix && st.mix.same) | 0, tired = same > 0 && C.some(a => a !== S) && saidRun(st) >= same, rest0 = C.filter(a => a !== L);
+    const rest = !tired ? rest0 : rest0.some(a => a !== S) ? rest0.filter(a => a !== S) : mixRun(st) < 2 ? C.filter(a => a !== S) : rest0, nr = rest0.filter(a => !o.ace(a)), sw = o.can(L) ? (tired || nr.some(a => a !== S) ? nr.filter(a => a !== S) : nr) : [];
+    const echo = !!S && C.includes(S) && !o.ace(S) && ATTRS.some(a => a !== S && o.can(a)) && !(S === L && mixRun(st) >= 2) && !tired;
     return { L, S, rest, echo, swap: sw };
   }
   const mixTop = (A, val) => A.reduce((b, a) => (b === null || val[a] > val[b] ? a : b), null);
@@ -2839,6 +2951,13 @@
     if ('ban' in E) { delete E.ban; delete E.ban0; }                 // v10：封住的那張只管一手
     const h0 = E.hand.length, sp0 = st.script && st.script.plays[st.n - 1];
     if (sp0 && sp0.pull && !E.hand.some(c => c && c.id === sp0.id)) { const k = E.pile.findIndex(c => c && c.id === sp0.id); if (k > 0) E.pile.unshift(E.pile.splice(k, 1)[0]); }   // v10 教學：這一手要出的那張還在牌堆裡＝先抽上來
+    // 教學（異端流第 6 手）：他嘴巴說的那張指定是哪一張——還在牌堆裡就跟手上同一色、星最少的那張對調。上一手剛教「差 2 星剋不動」，這一手他說的還是那張大名盤，台上同一張唱片照樣寫「難剋」；
+    //   原本他說的換成 2 星的，45% 的特價挑法會看到同一張從「難剋」變「剋他」、老闆一個字都沒說（v143 試玩 teach-1；店主自己也問過同一種：「前一回合冷門3剋不動經典5 為何這一場就可以？」）
+    if (sp0 && sp0.lead && !E.hand.some(c => c && c.id === sp0.lead)) {
+      const k = E.pile.findIndex(c => c && c.id === sp0.lead), a = sp0.say || sp0.attr; let j = -1;
+      E.hand.forEach((c, i) => { if (c && c.id !== sp0.id && backOf(c) === a && (j < 0 || eStarOf(c, a) < eStarOf(E.hand[j], a))) j = i; });
+      if (k >= 0 && j >= 0) { const c = E.pile[k]; E.pile[k] = E.hand[j]; E.hand[j] = c; const q = st.noCap ? E.thrown.findIndex(x => x && x.id === c.id) : -1; if (q >= 0) E.thrown.splice(q, 1); }
+    }
     while (E.hand.length < hcap && E.pile.length) E.hand.push(E.pile.shift());
     if (st.mix && E.hand.length > h0) mixDraw(st);                  // v9 換花樣：三張都同一色就沒得換＝最後補的那張跟牌堆裡最前面那張別色的對調
     if (st.noCap) for (const c of E.hand.slice(h0)) { const k = E.thrown.findIndex(x => x && c && x.id === c.id); if (k >= 0) E.thrown.splice(k, 1); }   // v9 不限手數：出過的又抽回手上＝不算「丟過的」了
@@ -2962,6 +3081,11 @@
       const pick = a => (A2 ? ownIdx(a, true) : bestIdx(E.hand, a, true));
       const first = v9On(st, 'duel.first') && E.pos > 0 && E.pos === (v9Num(st, 'duel.first.guest', 0) | 0) && st.n === (v9Num(st, 'duel.first.hand', 0) | 0);
       if (first && free && attr !== plan) { attr = plan; why = 'honest'; fb = null; idx = pick(plan); }
+      // 新帳號（duel.v9demo＝還沒演過偷換的那一趟）的第一手：剛學會『剋他』，台上卻一張都沒有＝白教。他改說另一種你剋得動的（手上有的顏色裡，照原本的分數挑）；都沒有＝照舊
+      if (first && free && st.v9demo === 0 && A2 && v9On(st, 'duel.first') && !v9Green(st, plan)) {
+        const g = ATTRS.filter(a => a !== plan && can(a) && v9Green(st, a)).sort((x, y) => (val[y] == null ? -Infinity : val[y]) - (val[x] == null ? -Infinity : val[x]))[0];
+        if (g) { plan = attr = g; why = 'honest'; fb = null; idx = pick(g); if (mv) mv.plan = g; }
+      }
       if (v9Raise(st)) {
         if (st.v9demo === 0 && A2 && free && !first && kind === 'one') {
           const to = COUNTER_OF[plan];
@@ -2999,7 +3123,7 @@
     // 提示句：照劇本；新形狀的表照 pickLine（一趟內盡量不重複）；舊形狀照舊（那色的句子抽一句，不跟上一手同一句）
     let line;
     if (sp && sc.hints[st.n - 1]) line = sc.hints[st.n - 1];
-    else if (nt) line = pickLine(st, kind, kind === 'half' ? not : plan, uLine);
+    else if (nt) line = pickLine(st, kind, kind === 'half' ? not : plan, uLine, tellOf(st, attr === plan, ri >= 0 ? E.hand[ri] : null, hu('v9tell')));
     else {
       const lines = (st.hintTable && st.hintTable[plan]) || DEFAULT_HINTS[plan];
       let k = Math.floor(uLine * lines.length);
@@ -3261,6 +3385,34 @@
     }
     return win ? 'win' : lose ? 'lose' : 'tie';
   }
+  // 他說要出 a 這一色的時候，你台上有沒有一張（照最高的屬性，並列都算）一定剋得動他（beginHand 挑第一手用；只看公開牌單）
+  function v9Green(st, a) {
+    const C = v9Cands(st, { a, ace: false }); if (!C.length) return false;
+    return st.p.hand.some((c, i) => c && !restOf(st, i) && ATTRS.some(x => star(c, x) === star(c, topAttr(c)) && C.every(e => { const r = preview(st, { i, attr: x }, e); return !!r && r.kind === 'counter' && !r.blocked; })));
+  }
+  // 手牌上「寫哪個詞」（2026-12-23 店主「確保老闆有教好」；裁定 RULINGS 103 起）。v9Tag(st, act, which) -> 'win' 剋他｜'hard' 難剋｜'tie' 比星｜'lose' 被剋｜'unk'｜null。
+  //   v9Word 的 'tie' 把三件事混在一起（同色、你剋他但差 2 星剋不動、他剋你但剋不動），畫面全寫「比星」＝玩家出了才發現被剋（試玩報告 S31）。這裡照顏色分開：
+  //     同色＝'tie'；你這一色剋他那一色：每一張都剋得動＝'win'、有一張剋不動＝'hard'；他那一色剋你：有一張剋得動你＝'lose'（寧可先說）、每一張都剋不動＝'tie'（真的只比星數）。
+  //   只換畫面的詞：v9Word、view().words[i].raise／may 的值與意思一個都沒動（量尺、測試照舊讀它們）
+  function v9TagOf(st, act, slot) {
+    if (!slot) return null;
+    if (slot.hid) return 'unk';
+    const C = v9Cands(st, slot); if (!C.length || !act) return null;
+    const mine = act.ace ? aceAxis(st.p.ace) : act.attr;
+    let hit = 0, miss = 0, hurt = 0, same = 0;
+    for (const e of C) {
+      const r = preview(st, act, e); if (!r) return null;
+      if (r.kind === 'counter' && !r.blocked) hit++;
+      else if (r.kind === 'countered' && !r.blocked) hurt++;
+      else if (BEATS[mine] === e.attr) miss++;
+      else same++;
+    }
+    return hurt ? 'lose' : miss ? 'hard' : same ? 'tie' : hit ? 'win' : null;
+  }
+  function v9Tag(st, act, which) {
+    const PB = v9Pub(st); if (!PB || !st || st.over || !isLegal(st, act)) return null;
+    return v9TagOf(st, act, v9Slot(PB, which == null ? 'raise' : which));
+  }
   // 聲望條預告（D6）。v9Peek(st, act) -> null（這一場不舉牌、不合法的一步、打完了）｜{ e, p, zero, kill }：
   //   e＝他照舉的出時，你這一步保底：{ hit（舉的那一格可能的每一張裡最少扣他多少；可以是 0）, to（他的聲望條會到哪；不低於 0） }；這一手沒舉牌＝null。
   //   p＝最慘：{ hit（舉的與掛也可能的兩格〔沒舉牌＝他手上每一格〕可能的每一張裡，你最多掉多少聲望；已經算進這一手會回的聲望）, to（你的聲望條會到哪；不低於 0） }。
@@ -3279,7 +3431,9 @@
       const e = { attr: PB.open.attr, star: PB.open.star, ace: PB.open.ace }, r = preview(st, act, e), h = r ? r.toE | 0 : 0;
       eOut = { hit: h, to: Math.max(0, E.hp - h) }; take(run([e]));
     } else if (PB.raise != null) {
-      const C = v9Cands(st, v9Slot(PB, PB.raise)); let mn = null;
+      // 開場教學的劇本：他照實出的那幾手，預告照他真的那張算（試玩報告 T-09：冷門流第 6 手預告只扣 2，結果扣 5；老闆剛說「照他的 5 顆星扣」）。他沒照實的那一手（異端流第 6 手）照舊，不透露
+      const sp = st.script && st.script.plays[st.n - 1], real = sp && (!sp.say || sp.say === sp.attr) && Number.isInteger(st.plan.idx) ? ePlayOf(st, { i: st.plan.idx, attr: st.plan.attr }) : null;
+      const C = real ? [real] : v9Cands(st, v9Slot(PB, PB.raise)); let mn = null;
       for (const e of C) { const r = preview(st, act, e); if (r && (mn == null || (r.toE | 0) < mn)) mn = r.toE | 0; }
       eOut = { hit: mn | 0, to: Math.max(0, E.hp - (mn | 0)) };
       take(run(C));
@@ -3517,7 +3671,7 @@
     //   eBacks：同 v7（排法一樣）；原本蓋著、這一手因為被舉而翻開的那一格多 up:true。序章那一場（沒有 v7 快照）也給，三張全亮。
     //   raise／may：這一手他說要出的、掛著也可能的是 eBacks 的第幾格（沒有＝null；不舉牌的手兩個都 null）。只給掛在哪一格，不給真假。
     //   eOut：這一手不會出的那幾格（沒舉、沒掛旗；有舉牌的手才有，否則 null）。
-    //   words：手牌每一格（跟 hand 對齊）照預設屬性（最高軸，並列照 經典→冷門→硬蕊）出時的詞 {attr, raise, may}（'win'｜'lose'｜'tie'｜'unk'｜null；v9Word）；
+    //   words：手牌每一格（跟 hand 對齊）照預設屬性（最高軸；並列＝對你最好的那一面，多 eq:true，見 wTop）出時的詞 {attr, raise, may, tag, tagMay}（raise／may＝v9Word 的 'win'｜'lose'｜'tie'｜'unk'｜null；tag／tagMay＝畫面寫哪個詞 v9Tag，多一個 'hard' 難剋）；
     //     空格、休息中的牌＝null；這一手沒舉牌＝整個 words 是 null。aceWord＝王牌還能當唱片丟時它的那一組（不能丟＝null）。換屬性、發動輔助牌的詞叫 v9Word 現算。
     const PB9 = v9Pub(st);
     if (PB9) {
@@ -3526,15 +3680,9 @@
       const flag = PB9.raise != null || PB9.may != null;
       out.eOut = flag ? PB9.list.map((x, k) => k).filter(k => k !== PB9.raise && k !== PB9.may) : null;
       const sr = v9Slot(PB9, 'raise'), sm = v9Slot(PB9, 'may');
-      const wd = act => (isLegal(st, act) ? { attr: act.attr, raise: sr ? v9WordOf(st, act, sr) : null, may: sm ? v9WordOf(st, act, sm) : null } : null);
-      // v10：「剋他一律剋得動」正在播（Zodiac）＝最高的屬性剋不到、換一個就剋得到的那幾張，這一格就照那個屬性給（alt＝它原本最高的屬性）：台上看得到王牌改變了什麼，打開時也先選那個屬性
+      const wd = act => v9Wd(st, act, sr, sm);
       const z10 = st.apexMode && P.ability && P.ability.v10 && sr ? apexNow(st) : null, zOn = !!(z10 && z10.M && z10.M.theirStar);
-      const w10 = (c, i) => {
-        const t = topAttr(c), w = wd({ i, attr: t }); if (!zOn || !w || w.raise === 'win') return w;
-        const a = ATTRS.find(x => x !== t && isLegal(st, { i, attr: x }) && v9WordOf(st, { i, attr: x }, sr) === 'win');
-        return a ? Object.assign(wd({ i, attr: a }), { alt: t }) : w;
-      };
-      out.words = flag ? P.hand.map((c, i) => (c ? w10(c, i) : null)) : null;
+      out.words = flag ? P.hand.map((c, i) => (c ? v9Cell(st, i, sr, sm, zOn, false) : null)) : null;
       out.aceWord = flag && aceLive && !st.apexMode ? wd({ ace: true, attr: aceAxis(P.ace) }) : null;
     } else if (v7On(st, 'a1')) {
       const mx = Math.max(1, (isPlain(st.v7.backs) ? st.v7.backs.max | 0 : 0) || CFG.enemyHand);
@@ -3934,6 +4082,8 @@
   //     第 ownTo 位以前，他自己原本的牌（最高軸唯一、顏色對得上）先留。floor false＝不看 C.trial.curve.deck 的總星下限（那條成長線拿掉；
   //     true＝池子只留原卡總星夠下限的，不到 minPool 張就不篩）。
   //   回 {list:[{c: 卡池的卡, a: 主打色, t: 目標星}]（照 主打色→第二色→第三色）, shape, cols}；湊不滿張數＝null（trialDeck 退回舊組法）。
+  //   kin（C.v9.duel.rules.kin；2026-12-23，RULINGS 110）：不是藏家的客人，從卡池抽的那幾張（第 ownTo 位以前＝補他自己不夠的；之後＝整副）同一色裡先抽「他會聽的」（content.guestKin[客人] 那幾條，符合一條就算；雜湊順序不變），不夠才抽別的。
+  //     只換哪一張、不換星數（星數照樣壓成目標星）＝難度不變。沒有這個開關的一趟（kin 沒給）＝逐字原本的抽法
   //   快取：跟 deckFast 同一個 memo（鍵含整份 decks 設定、客人、tag、主屬性、類別、他原本的牌單）；API._noCache＝每次從 trialPool 重篩（結果一樣）
   const v7DecksOf = V => (V && V.rules && V.rules.a3 === true && isPlain(V.decks) ? V.decks : null);
   const v7NeedBack = V => !!(V && V.rules && (V.rules.a1 === true || V.rules.a2 === true || V.rules.a3 === true));   // 牌上要不要寫 back
@@ -3942,9 +4092,11 @@
     if (Array.isArray(sh) && sh.length === 3 && sh.every(x => Number.isInteger(x) && x >= 0) && sh[0] + sh[1] + sh[2] === n) return sh.slice();
     return n >= 3 ? [n - 2, 1, 1] : [n, 0, 0];                    // 沒列的客人（測試、自訂 content）：主打色 n−2、另外兩色各 1
   }
-  function deckV7(content, D, K, base, id, tag, M, cls, d, fl) {
+  const kinHit = (c, F) => F.some(f => isPlain(f) && (!f.g || (Array.isArray(c.genres) ? c.genres : []).some(g => f.g.includes(g))) && (!f.r || f.r.includes(c.region)) && (!f.t || f.t.includes(c.tune)) && (!f.b || f.b.includes(c.bin)) && (!f.y1 || (Number.isInteger(c.year) && c.year <= f.y1)));
+  function deckV7(content, D, K, base, id, tag, M, cls, d, fl, kin) {
+    const KF = Array.isArray(kin) && kin.length && cls !== 'boss' ? kin : null;
     const n = base.length, P = !API._noCache && POOL_INFO ? poolInfo(content) : null;
-    const key = P ? 'v7\u0001' + id + '\u0001' + tag + '\u0001' + M + '\u0001' + cls + '\u0001' + fl + '\u0001' + K.minPool + '\u0001' + JSON.stringify(D) + '\u0001' + base.map(c => c.id).join('\u0002') : null;
+    const key = P ? 'v7\u0001' + id + '\u0001' + tag + '\u0001' + M + '\u0001' + cls + '\u0001' + fl + '\u0001' + K.minPool + '\u0001' + JSON.stringify(D) + '\u0001' + base.map(c => c.id).join('\u0002') + (KF ? '\u0001kin' + JSON.stringify(KF) : '') : null;
     if (P) { const hit = P.memo.get(key); if (hit !== undefined) return hit; }
     const shape = v7Shape(cls === 'boss' ? D.boss : (D.shapes || {})[id], n);
     const oth = ATTRS.filter(a => a !== M), sw = hash01(tag + '|v7sub|' + id) < 0.5, cols = [M, sw ? oth[0] : oth[1], sw ? oth[1] : oth[0]];
@@ -3964,7 +4116,8 @@
       const a = cols[k]; let need = shape[k] | 0;
       if (own) for (const c of base) { if (need <= 0) break; if (!c.tier && !used.has(c.id) && only(c, a)) { list.push({ c, a }); used.add(c.id); need--; } }
       if (need <= 0) continue;
-      const cand = poolOf(a).filter(c => !used.has(c.id)).map(c => [hash01(tag + '|v7|' + id + '|' + c.id), c]).sort((x, y) => x[0] - y[0] || (x[1].id < y[1].id ? -1 : 1));
+      let cand = poolOf(a).filter(c => !used.has(c.id)).map(c => [hash01(tag + '|v7|' + id + '|' + c.id), c]).sort((x, y) => x[0] - y[0] || (x[1].id < y[1].id ? -1 : 1));
+      if (KF) cand = cand.filter(x => kinHit(x[1], KF)).concat(cand.filter(x => !kinHit(x[1], KF)));
       for (let j = 0; j < cand.length && need > 0; j++, need--) { list.push({ c: cand[j][1], a }); used.add(cand[j][1].id); }
     }
     const res = list.length === n ? { list: v7Targets(D, list, d), shape, cols } : null;
@@ -3992,7 +4145,7 @@
     // v7 A3（o.v7＝run.v7 的快照，guestDef 給；a3 開著、有主屬性）：偏科牌、照身分配色（deckV7）。其他情況照舊組法。
     //   釘住的重打牌（升版前的舊 run：pinOldDeck 只記卡的 id、照原本的順序）＝牌單照釘的，星數照 A3 壓（顏色＝那張的最高軸，並列照牌的雜湊；目標星照順序）＝跟釘之前同一副
     const A3 = M0 ? v7DecksOf(o.v7) : null;
-    const V7D = !A3 ? null : pin ? { list: v7Targets(A3, pin.map(c => ({ c, a: backOf(c) })), d), shape: null, cols: null } : deckV7(content, A3, K, base, id, tag, M0, cls, d, fl);
+    const V7D = !A3 ? null : pin ? { list: v7Targets(A3, pin.map(c => ({ c, a: backOf(c) })), d), shape: null, cols: null } : deckV7(content, A3, K, base, id, tag, M0, cls, d, fl, o.kin);
     const deck = V7D ? V7D.list.map(x => x.c) : pin || (API._noCache || !POOL_INFO ? deckSlow(content, K, base, id, fl, M, u) : deckFast(content, K, base, E, id, tag, fl, M));
     const b = V7D ? 0 : Math.floor(Math.max(0, d - K.buffFrom) / K.buffEvery);
     // 每張都是他自己的一份（換來的牌可能跟你包包裡的是同一張唱片：對決狀態裡不共用物件）
@@ -4352,7 +4505,7 @@
     //   沒給、一格都不成立＝不寫（run 一個欄位都不多＝跟沒有樂歷的一趟逐位元相同）。之後改存檔裡的板子不影響這一趟
     if (V9 && V9.tal) talStart(run, content, o);
     // v7 C1／C3：開局帶的配件（relicStart）。c3＝只帶 o.carry 挑的那幾件（沒給＝前 carry 件）；c1＝主修只留第一件（舊存檔帶兩三件加成的）。o.relics（＝畫面的 save.relics）本身不改
-    if (V7 && (V7.rules.c1 === true || V7.rules.c3 === true)) run.relics = relicStart(content, V7, o.relics, o.carry);
+    if (V7 && (V7.rules.c1 === true || V7.rules.c3 === true)) run.relics = relicStart(content, V7, o.relics, o.carry, v9On(run, 'duel.board'));
     // 序章猜唱片猜中的獎勵（店主 12-10，dev/v7/ui/FEEDBACK-1.md 五）：o.guessRight＝開場老闆放的那張猜中了 → 這一趟開局多 content.guessBonus.money（guessBonusOf；沒設＝0＝不給）。
     //   只有序章那一趟（newRun 的 prologue）、只在開局給這一次；給了多少記在 run.guess（畫面查得到）。沒給 o.guessRight（sim、不是序章的一趟）＝run 一個欄位都不多、錢照舊
     if (prologue && o.guessRight === true) { const g = guessBonusOf(content); if (g > 0) { run.money += g; run.guess = g; } }
@@ -4433,10 +4586,10 @@
     const V = run.v7;
     if (!V || !V.rules || V.rules.c3 !== true) return fail('off');
     if (!canSwitchAce(run, content)) return fail('notNow');
-    const list = carryBase(content, relics), n = Math.min(carryN(V), list.length), pick = (Array.isArray(id) ? id : [id]).filter((x, k, a) => a.indexOf(x) === k);
+    const more = v9On(run, 'duel.board'), list = carryBase(content, relics, more), n = Math.min(carryN(V), list.length), pick = (Array.isArray(id) ? id : [id]).filter((x, k, a) => a.indexOf(x) === k);
     if (!pick.length || pick.length > n || !pick.every(x => typeof x === 'string' && list.includes(x))) return fail('badId');
-    const next = relicStart(content, V, relics, pick), from = run.relics.slice();
-    if (!from.length || JSON.stringify(relicStart(content, V, relics, from)) !== JSON.stringify(from)) return fail('changed');   // 身上不是「從清單挑的那一份」（空了、多了、有清單外的）
+    const next = relicStart(content, V, relics, pick, more), from = run.relics.slice();
+    if (!from.length || JSON.stringify(relicStart(content, V, relics, from, more)) !== JSON.stringify(from)) return fail('changed');   // 身上不是「從清單挑的那一份」（空了、多了、有清單外的）
     run.relics = next;
     run.shop.relics = counterNow(run, content);
     swapReset(run);                                    // v9 天賦「換一批」：櫃檯照新的身上重擺＝跟一開始就那樣開一樣，次數回滿
@@ -4880,12 +5033,21 @@
       if (V9) { opts.v9 = V9; if (run.v9demo === 0 && v9On(run, 'duel.demo') && run.pos === (v9Num(run, 'duel.demo.guest', 0) | 0)) opts.v9demo = true; }   // 對決線 demo：這一趟還沒演、正好是那一位
     }
     // v9 對決線 D15：序章那一場（教學劇本或跳過教學）不帶 v9 的規則，只給一個記號讓 view() 也給舉牌、詞與預告（startDuel 的 v9show）。這一趟沒有 duel.raise＝不給＝照舊
-    if (prologue && o.v9 !== false && v9On(run, 'duel.raise')) opts.v9show = true;
+    if (prologue && o.v9 !== false && v9On(run, 'duel.raise')) {
+      opts.v9show = true;
+      if (v9On(run, 'duel.tell') && isPlain(content.hintFit)) { opts.v9tell = v9Num(run, 'duel.tell.p', 0); if (!eDef.fit) eDef.fit = fitOf(content, eDef.deck); }   // 他講的句子也照唱片挑（第一次聽他說話就對不上，會以為遊戲亂講）
+    }
     // v9 不限手數、換花樣（店主 2026-12-22）：每一種對決都算（切磋、序章那一場也是）。切磋與序章只換著出、不多騙（p 0：照他們原本的照實率）
     if (v9On(run, 'duel.noCap')) opts.noCap = true;
     if (v9On(run, 'duel.mix')) opts.mix = prologue || o.v9 === false ? { p: 0, echo: 0, trick: 1, vary: 1, cap: 0.5, keep: 1 } : mixAt(run, eDef.pos);
     return { pDef: playerDef(content, src, po), eDef, opts };
   }
+  // 先回店裡準備（v143 S-04）：choose retry {shop:true}＝用掉這一輪那一次、回到店裡，花錢換過唱片再走過去跟同一位打。
+  //   run.again＝{pos, id, seed}：選的當下就把那一場的對決種子抽好（＝直接「再一場」會抽到的同一顆），startFight 用掉就刪；換位（advance、jumpTo）也刪。
+  //   他是誰、帶哪幾張照舊由 guestDef 從第幾位算（不看你的背包）＝回店裡逛不能重抽對手。沒有這一欄（舊存檔、沒選過）＝一個位元都不變
+  const nextSeed = run => (Math.floor(rng(run) * 4294967296) >>> 0) || 1;
+  function againOf(run) { const a = run && run.again; return isPlain(a) && a.pos === run.pos && typeof a.id === 'string' && Number.isInteger(a.seed) && a.seed > 0 ? a : null; }
+  function againSeed(run, id) { const a = againOf(run); return a && a.id === id && run.prologue !== 'pending' ? a.seed >>> 0 : 0; }
   function startFight(run, content, o) {
     o = o || {};
     if (run.duel) return { duel: run.duel, events: [], enemyId: run.duelEnemy || run.duel.e.id, resumed: true };   // a saved fight in progress (or over but not finished)
@@ -4896,7 +5058,8 @@
     const prologue = run.prologue === 'pending';
     const tut = !!o.tutorial && prologue && !!content.tutorial;
     const eDef = prologue ? enemyDef(content, enemyId, Object.assign({ tutorial: tut }, tut && o.apex !== false ? { ace: run.ace } : {})) : guestDef(run, content, enemyId, run.pos);
-    const seed = (Math.floor(rng(run) * 4294967296) >>> 0) || 1;
+    const seed = againSeed(run, enemyId) || nextSeed(run);
+    delete run.again;
     if (!Number.isInteger(run.hp) || run.hp < 1) run.hp = run.maxHp || CFG.playerHp;
     run.hpIn = run.hp;                                        // 說情重打從這裡開始（裁定 8）
     if (!prologue) run.fought = true;                          // 跟客人開打過：之後這一趟不能再換王牌（canSwitchAce）
@@ -4912,7 +5075,13 @@
       if (Array.isArray(run.rested) && run.rested.length) { const L = lineupOf(run, content); run.rested = run.rested.filter(id => !L.includes(id)); }
     } else if (!prologue && wearRound(run) && run.wearPos !== run.pos) { wearNow = true; run.wearPos = run.pos; }   // v6 第 2 段：耐聽比上場制早開（wearFrom）＝整個包包上場那幾輪也記；坐板凳＝整輪沒出過（wearRecord 拿掉出過的）
     const F = fightSetup(run, content, Object.assign({ eDef, seed, prologue, tut, apex: o.apex, encore: o.encore, encCarry: carry }, wearNow ? { wear: true } : {}));
-    const r = startDuel(F.pDef, F.eDef, F.opts);
+    let r = startDuel(F.pDef, F.eDef, F.opts);
+    // 2026-12-23：序章那一場（沒有教學劇本：跳過教學直接打）第一手一定有得挑——台上至少一張寫「剋他」。沒有就換一顆對決種子再洗（最多 12 顆，種子從這一場那顆算出來，不多抽 run.rng）；
+    //   新玩家的第一手是跟著「剋他」走的，三張都比不贏等於沒教。只看公開的（畫面上那個詞），?v9=0（v9show 沒開）照舊
+    if (prologue && F.opts.v9show && !F.opts.script && v9On(run, 'duel.first')) {
+      const green = d => { const w = view(d).words; return !!(w && w.some(x => x && x.raise === 'win')); };
+      for (let k = 1; k <= 12 && !green(r.duel); k++) r = startDuel(F.pDef, F.eDef, Object.assign({}, F.opts, { seed: fnv1a32('first' + k + '@' + seed) || 1 }));
+    }
     run.duel = r.duel; run.duelEnemy = enemyId;
     return { duel: r.duel, events: r.events, enemyId };
   }
@@ -5032,14 +5201,7 @@
         run.pending = { type: 'reward', enemyId, prologue: false, pos, cls, cards, relics, need: relics.length ? 'cardOrRelic' : 'card', cardDone: !cards.length, relicDone: !relics.length, aceWon };
         // v7 A3 戰利品保留壓過的星數（decks.lootKeep）：候選裡是他這場牌單上的、而且星數跟卡池原卡不一樣的＝記他打出來那個版本（kept[id]＝{c,o,h}；公開牌單 deckPub 的星數）。
         //   補的、金色的（不是他的牌）＝原卡，不記。choose take 拿了才寫進 run.plus（keep）；沒有任何一張壓過＝不多這個鍵
-        if (v7On(run, 'a3') && isPlain(run.v7.decks) && run.v7.decks.lootKeep === true) {
-          const kept = {};
-          for (const id of cards) {
-            const pb = (duel.e.deckPub || []).find(x => x && x.id === id), c0 = content.cards[id];
-            if (pb && c0 && !pb.tier && ATTRS.some(a => (pb[a] | 0) !== star(c0, a))) kept[id] = { c: pb.c | 0, o: pb.o | 0, h: pb.h | 0 };
-          }
-          if (Object.keys(kept).length) run.pending.kept = kept;
-        }
+        const kept = lootKept(run, content, duel, cards); if (Object.keys(kept).length) run.pending.kept = kept;
         if (rackUp) run.pending.rack = { k: rackUp.k, max: rackUp.max };   // v6 第 4 段 gear2：唱片架這場加了上限（重新整理照畫領獎那行）
         if (extra) Object.assign(run.pending, { kind: extra.kind, src: extra.src, gold: extra.gold, packet: extra.packet || null, apexSlot: extra.apexSlot || [],
           skipCash: extra.kind === 'chest' ? W.chest.skipCash : W.loot.skipCash, dare: dareWon });
@@ -5117,7 +5279,7 @@
   function advance(run, p, content) {
     run.pending = null;
     if (p && p.prologue) return;
-    delete run.retryDeck;
+    delete run.retryDeck; delete run.again;
     if (run.drink) { const d = run.drink; d.left = (d.left | 0) - 1; if (!(d.left > 0)) run.drink = null; }   // 第 I 波 I-3b 熱美式／高粱：打完一位少一位（說情重打同一位不扣；切磋不走這裡＝不扣）
     run.pos++;
     if (isCheckpoint(run.pos, content) && !run.checkpoints.includes(run.pos)) run.checkpoints.push(run.pos);
@@ -5145,7 +5307,7 @@
   // ?debug=1 的 __lab：直接跳到第 n 位（序章算完成、特價箱算挑過；聲望、等級不動；不記中繼點＝不是走到的）
   function jumpTo(run, content, pos) {
     pos = Math.max(1, pos | 0);
-    run.duel = null; run.duelEnemy = null; run.pending = null; run.over = null; delete run.retryDeck;
+    run.duel = null; run.duelEnemy = null; run.pending = null; run.over = null; delete run.retryDeck; delete run.again;
     if (run.prologue === 'pending') run.prologue = 'done';
     if (run.shop) run.shop.bargainPicked = true;
     run.pos = pos; run.round = roundOf(pos); run.idx = (pos - 1) % PER_ROUND;
@@ -5625,6 +5787,15 @@
   // ---------- 藏家寶箱（每打贏一位藏家）----------
   //   每張：<8% 鎮店盤格（C 波從金邊池抽、src 'apex'；九第二波換成 #s9 抽法）、<38% 金邊盤、其他他的牌（沒出過的先）；
   //   run.chestDry ≥ pity 而且這箱沒擲到 → 第一張改鎮店盤格（跨趟：save.chestDry）；踢館帖那輪撐完：4 張、沒有金邊就最後一張改金邊
+  // v7 A3：這幾張裡是他牌單上的、而且星數跟卡池原卡不一樣的 → {id: {c,o,h}}（他打出來那個版本；decks.lootKeep 沒開＝空的）
+  function lootKept(run, content, duel, ids) {
+    const kept = {};
+    if (v7On(run, 'a3') && isPlain(run.v7.decks) && run.v7.decks.lootKeep === true) for (const id of ids) {
+      const pb = ((duel && duel.e && duel.e.deckPub) || []).find(x => x && x.id === id), c0 = content.cards[id];
+      if (pb && c0 && !pb.tier && ATTRS.some(a => (pb[a] | 0) !== star(c0, a))) kept[id] = { c: pb.c | 0, o: pb.o | 0, h: pb.h | 0 };
+    }
+    return kept;
+  }
   function chestRow(run, content, duel, met, pos, dare) {
     const X = wcCfg(content).chest, key = wcKey(run, 'chest#' + pos);
     met = met || [];
@@ -5636,8 +5807,16 @@
     for (let k = 0; k < n; k++) { const u = hash01(key + '#' + k); kinds.push(u < X.apex ? 'apex' : u < X.apex + X.gold ? 'gold' : 'deck'); }
     if (!kinds.includes('apex') && (run.chestDry | 0) >= X.pity) kinds[0] = 'apex';
     if (dare && !kinds.some(k => k === 'gold' || k === 'apex')) kinds[n - 1] = 'gold';
+    // v143（新牌桌那一趟；chest.sure9）：藏家的木箱至少一張好貨，而且至少一張收進背包會變強。原本 24% 的箱子三張全是他的牌、56% 三張都不會讓背包變強——打贏最大隻的反而沒東西挑
+    const sure = v9On(run, 'duel.board') && !!X.sure9, GP = sure ? wcPool(content, wcTh(content, pos, 'gold', run.tier)) : null;
+    if (sure && !kinds.some(k => k !== 'deck')) kinds[n - 1] = 'gold';
     const cards = [], src = [];
     const golds = wcPick(wcPool(content, wcTh(content, pos, 'gold', run.tier)), key + '#g', kinds.filter(k => k !== 'deck').length, wcSkip(run, deck), null, ctxOwned());
+    // 會不會變強＝畫面上的「↑」（bagGain > 0.005；底只算一次）；整池照雜湊順序找第一張，唱片櫃已經有的排後面（跟抽好貨同一條）
+    //   R9＝照收下去真的會拿到的版本算：他的牌＝他打出來那個版本、其他＝原卡（不看架上壓過的）
+    const R9 = sure ? Object.assign({}, run, { shop: null, pending: { kept: lootKept(run, content, duel, left) } }) : null, base9 = sure ? bagScore(content, run.bag, R9) : 0, up9 = id => bagScore(content, run.bag.concat([id]), R9) - base9 > 0.005;
+    const find9 = (P, no) => { const ow = ctxOwned(), sk = wcSkip(run, deck); return P.filter(c => !sk.has(c.id) && !no.includes(c.id)).map(c => ({ id: c.id, o: ow && ow(c.id) ? 1 : 0, h: hash01(key + '#s#' + c.id) })).sort((a, b) => a.o - b.o || a.h - b.h || (a.id < b.id ? -1 : 1)).find(x => up9(x.id)); };
+    if (sure && golds.length && !golds.some(up9)) { const x = find9(GP, golds); if (x) golds[golds.length - 1] = x.id; }      // 好貨抽到了、卻都不會變強：最後一張換成同一池裡會變強的
     let gi = 0;
     for (const k of kinds) {
       if (k !== 'deck') { const id = golds[gi++]; if (id) { cards.push(id); src.push(k); continue; } }
@@ -5645,6 +5824,12 @@
       if (id) { cards.push(id); src.push(met.includes(id) ? 'played' : 'unplayed'); continue; }
       const f = wcPick(wcPool(content, wcTh(content, pos, 'power', run.tier)), key + '#fill#' + cards.length, 1, wcSkip(run, cards))[0];
       if (f) { cards.push(f); src.push('fill'); }
+    }
+    if (sure && cards.length && !cards.some(up9)) {      // 背包已經很滿、好貨池（總星 ≥12 只有一百多張）一張都不會變強：看他剩下的那幾張，有就換掉他的牌（都是金邊＝換最後一張金邊；都沒有＝不換）
+      //   原本還會再從全店五千多張找一張：864 個木箱一次都沒找到過，手機上卻會讓畫面停 2 秒多（一張一張算會不會變強）＝拿掉；測試 v12-m 照樣拿整池對
+      const mine = left.find(id => !cards.includes(id) && up9(id)), x = mine ? { id: mine } : null;
+      let i = src.lastIndexOf('played'); if (i < 0) i = src.lastIndexOf('unplayed'); if (i < 0) i = src.lastIndexOf('fill'); if (i < 0) i = src.lastIndexOf('gold');
+      if (x && i >= 0) { cards[i] = x.id; src[i] = met.includes(mine) ? 'played' : 'unplayed'; }
     }
     const apexHit = src.includes('apex');
     run.chestDry = apexHit ? 0 : (run.chestDry | 0) + 1;
@@ -5794,13 +5979,27 @@
     wcRoad(run, cur.cards || []);
     return cur;
   }
+  // v143 市集那一格寫的「$n 起」：這一攤今晚真的最便宜的那一樣（進攤才抽貨，但抽法是雜湊、先算得出來；在複本上算，不改 run）。同業調貨、黑膠特賣以外的攤＝null
+  function stallFrom(run, content, kind) {
+    const p = run && run.pending; if (!isMarket(run) || (kind !== 'trade' && kind !== 'market')) return null;
+    const ST = wcCfg(content).stall, seen = (p.cur && p.cur.kind === kind ? p.cur : null) || (p.seen || {})[kind] || null;
+    const g = seen || stallGoods(JSON.parse(JSON.stringify(run)), content, kind, mkKey(run, p.after, kind), true);
+    const L = (g.cards || []).filter(id => !run.bag.includes(id)).map(id => priceOf(content, id));
+    if (kind === 'market') { if ((g.relics || []).length) L.push(ST.gearPrice); if (gigRoom(run, content) > 0) L.push(gigPrice(run, content, 1)); if ((g.bags | 0) < ST.market.bag.max) L.push(ST.market.bag.price); }
+    const v = L.filter(n => n > 0); return v.length ? Math.min(...v) : null;
+  }
   // 挖寶攤三張：背面露顏色（經／冷／硬各一，topAttr；同色不足 colorMin 張就把門檻降 1）；攤名曲風 ×3；15% 一格換金邊盤
   //   v6 盲挑（blindOn）：每張＝背面那色 ≥ blind.star 星（那色那池少於 blind.min 張就降戰力門檻）；路上出現過的只當備用（wcPick 不夠才放回）；金邊那張也要 ≥ star 星（沒有才照金邊池）
   function digDeal(run, content, cur, pos) {
     const W = wcCfg(content), P = W.pools, nm = digNameOf(W.stall, cur.name), key = cur.key + '#roll' + cur.rolls, skip = wcSkip(run);
     const hit = c => !!nm && ((Array.isArray(nm.genres) && (c.genres || []).some(g => nm.genres.includes(g))) || (Array.isArray(nm.region) && nm.region.includes(c.region)));
     const B = blindOn(content) ? W.stall.blind : null, out = [];
+    // v143（新牌桌那一趟）：攤名要對得上——「退休老師的爵士櫃」翻出來就是爵士。原本攤名只是權重 ×3，量 480 攤：古典樂迷的書房三張全不是古典 80%、老電台 41%。
+    //   那一色 ≥ star 星、對得上攤名、還沒在這趟出現過的有 name9 張以上就從裡面抽（戰力門檻放到最低 3）；不夠＝照舊從整池抽。y9／r9＝攤名自己的年份上限、地區（「西洋老歌」）
+    const N9 = v9On(run, 'duel.board') && B && nm && (W.stall.name9 | 0) > 0 ? W.stall.name9 | 0 : 0, hit9 = c => hit(c) && (!nm.y9 || (c.year | 0) <= nm.y9) && (!nm.r9 || c.region === nm.r9);
+    const themed = a => { if (!N9) return null; const L = digColorBase(content, 3, a, B.star | 0).filter(c => hit9(c) && !skip.has(c.id) && !run.bag.includes(c.id) && !out.includes(c.id)); return L.length >= N9 ? L : null; };
     for (const a of ATTRS) {
+      const T9 = themed(a); if (T9) { const id = wcPick(T9, key + '#' + a, 1, skip)[0]; if (id) { out.push(id); continue; } }
       if (B) { const id = wcPick(digColorPool(run, content, pos, a, out), key + '#' + a, 1, skip, c => (hit(c) ? 3 : 1))[0]; if (id) out.push(id); continue; }
       let th = wcTh(content, pos, 'power', run.tier), pool;
       for (;;) { pool = wcPool(content, th).filter(c => topAttr(c) === a && !skip.has(c.id) && !out.includes(c.id)); if (pool.length >= P.colorMin || th <= 3) break; th--; }
@@ -5808,14 +6007,15 @@
       if (id) out.push(id);
     }
     for (let j = out.length; j < (cur.digN | 0); j++) {           // 第 I 波 I-3a 樂歷 Lv7（cur.digN 4）：多一張不限色（市集才有；C 波 cur 沒有 digN＝逐字）
+      const T9 = themed(null), x9 = T9 ? wcPick(T9, key + '#x' + j, 1, skip)[0] : null; if (x9) { out.push(x9); continue; }   // v143：第四張也照攤名（原本只有前三張照，爵士櫃的第四張六成不是爵士）
       const pool = B ? digColorPool(run, content, pos, null, out) : wcPool(content, wcTh(content, pos, 'power', run.tier)).filter(c => !skip.has(c.id) && !out.includes(c.id));
       const id = wcPick(pool, key + '#x' + j, 1, B ? skip : null, c => (hit(c) ? 3 : 1))[0];
       if (id) out.push(id); else break;
     }
     cur.gold = null;
     if (out.length && hash01(key + '#gold') < W.loot.gold) {
-      const gp = wcPool(content, wcTh(content, pos, 'gold', run.tier)), g5 = B ? gp.filter(c => peak(c) >= B.star) : gp;
-      const g = wcPick(g5.length ? g5 : gp, key + '#g', 1, wcSkip(run, out), null, ctxOwned())[0];
+      const gp = wcPool(content, wcTh(content, pos, 'gold', run.tier)), g5 = B ? gp.filter(c => peak(c) >= B.star) : gp, g9 = N9 ? g5.filter(c => hit9(c) && !skip.has(c.id) && !run.bag.includes(c.id) && !out.includes(c.id)) : [];
+      const g = wcPick(N9 && g9.length >= N9 ? g9 : g5.length ? g5 : gp, key + '#g', 1, wcSkip(run, out), null, ctxOwned())[0];
       if (g) { out[out.length - 1] = g; cur.gold = g; }
     }
     return out;
@@ -6071,7 +6271,8 @@
     const c = cardOf(content, id); if (!c || !run) return c;
     const pl = plusOf(run, id), inBag = Array.isArray(run.bag) && run.bag.includes(id);
     if (inBag) return pl ? pressCopy(c, pl, pressCap(content)) : c;
-    const k = run.pending && isPlain(run.pending.kept) && isPlain(run.pending.kept[id]) ? run.pending.kept[id] : v7ShopKept(run, content, id);
+    // v143（新牌桌那一趟）：架上那個版本只有站在架子前才算；領獎、市集攤位給的是原本那個版本（原本剛好也擺在架上的，畫面寫架上的星數、收下去卻不是）
+    const k = run.pending && isPlain(run.pending.kept) && isPlain(run.pending.kept[id]) ? run.pending.kept[id] : run.pending && v9On(run, 'duel.board') ? null : v7ShopKept(run, content, id);
     return k ? Object.assign({}, c, { c: Math.max(1, k.c | 0), o: Math.max(1, k.o | 0), h: Math.max(1, k.h | 0), kept: true }) : c;
   }
   // v7 A3（E3；decks.shopKeep）：櫃檯箱子裡的唱片照「這一輪客人的主打星」壓成同樣的偏科版本（跟客人牌同一個壓法：主打軸＝目標星、其他軸 min(原星, off)），
@@ -6142,7 +6343,7 @@
     const inL = id => Array.isArray(run.lineup) && run.lineup.includes(id) ? 1 : 0;
     const worn = bag.filter(id => cardOf(content, id) && (lay(id)[0] > 0 || lay(id)[1] > 0))
       .sort((a, b) => lay(b)[0] - lay(a)[0] || lay(b)[1] - lay(a)[1] || inL(b) - inL(a) || bag.indexOf(a) - bag.indexOf(b));
-    const fresh = freshOf(run).filter((id, k, A) => A.indexOf(id) === k && bag.includes(id) && cardOf(content, id) && pressFree(plusOf(run, id)) && ATTRS.some(a => star(pressCopy(cardOf(content, id), plusOf(run, id), cap), a) < cap));
+    const fresh = docFresh(run).filter((id, k, A) => A.indexOf(id) === k && bag.includes(id) && cardOf(content, id) && pressFree(plusOf(run, id)) && ATTRS.some(a => star(pressCopy(cardOf(content, id), plusOf(run, id), cap), a) < cap));
     cur.worn = worn; cur.fresh = fresh; cur.pick = worn[0] || fresh[0] || null;
     cur.n = cur.n | 0; cur.max = Math.max(1, D.acts | 0); cur.wash = Math.max(0, D.wash | 0); cur.press = Math.max(0, D.press | 0);
     cur.pressLeft = Math.max(0, (D.pressMax | 0) - Math.max(0, run.pressN | 0));
@@ -6151,7 +6352,7 @@
     const V8D = v8On(run, 'doc') && v8On(run, 'tag') && isPlain(run.v8.doc) && run.v8.doc.mint === true ? run.v8.doc : null;
     if (V8D) {
       //   v8.2 S5（dev/v8/build/MAIN.md 第三輪；NOTES-E4）：候選不再是整個包包，只放「這一輪上場的五張」（v8DocLineup）＋聽膩／耐聽用過的（worn）＋這一輪新到的（lineupFresh），照這個順序
-      const lu = v8DocLineup(run, content), nw = freshOf(run);
+      const lu = v8DocLineup(run, content), nw = docFresh(run);
       cur.mint = uniq([].concat(lu, worn, nw)).filter(id => bag.includes(id) && cardOf(content, id) && !tagAce(run, content, id) && tagOf(run, id) !== 'mint');
       cur.mintN = Math.max(0, cur.mintN | 0); cur.mintMax = Math.max(1, V8D.max | 0); cur.mintPrice = Math.max(0, V8D.price | 0);
       //   v8.2（BUGS F；NOTES-E4）：清潔墊預設那張要有一顆亮的鈕（照畫面 docIds 的順序：聽膩的能洗 → 新到的能壓 → 能整新的）；都沒有＝照舊（最膩那張｜第一張新到的）
@@ -6216,7 +6417,9 @@
       // v6 第 2 段（C.repWear）：fair.always＝每個市集都擺的攤（佔一格、不進權重抽；沒給／[]＝逐字現況）
       const AL = uniq((Array.isArray(F.always) ? F.always : []).filter(k => STALL_KINDS.includes(k) && stallUnlocked(run, content, k, after)));
       // 修正棒（11-22 審查）：寄賣還沒領回（run.consign 在）＝不抽寄賣這攤（不然同一張寄賣會被第二張蓋掉、唱片永久消失；C 波 pick 照舊）
-      const pool = STALL_KINDS.filter(k => (Wt[k] || 0) > 0 && stallUnlocked(run, content, k, after) && !(k === 'consign' && run.consign) && !AL.includes(k)).map(k => ({ id: k, w: Wt[k] }));
+      // v143（新牌桌那一趟）：演唱會的票已經一張都不算樂歷（gigRoom 0）＝不擺這一攤。原本從中繼點開局的第一個市集，有一半機會擺出來，擺出來的 17 攤一攤都不能買，還寫「這一趟聽夠了」
+      const noGig = v9On(run, 'duel.board') && gigRoom(run, content) <= 0;
+      const pool = STALL_KINDS.filter(k => (Wt[k] || 0) > 0 && stallUnlocked(run, content, k, after) && !(k === 'consign' && run.consign) && !(k === 'gig' && noGig) && !AL.includes(k)).map(k => ({ id: k, w: Wt[k] }));
       if (nsOn(content)) {                                         // 第 I 波 I-3b 唱片醫生：每一趟第 doctor.from 個市集起照權重抽（mk.sess＝這一趟之前開過幾個市集）
         const DO = F.doctor || {};
         if (+DO.w > 0 && mkStats(run).sess >= Math.max(1, DO.from | 0) - 1) pool.push({ id: 'doctor', w: +DO.w });
@@ -6385,7 +6588,7 @@
           effects.push(cur.wash ? { wash: ch.cardId, layers: n0, spend: cur.wash } : { wash: ch.cardId, layers: n0 });
         } else if (a === 'press') {
           const id = ch.cardId, c = cardOf(content, id), cap = pressCap(content);
-          if (!c || !run.bag.includes(id) || !freshOf(run).includes(id)) return 'notFresh';
+          if (!c || !run.bag.includes(id) || !docFresh(run).includes(id)) return 'notFresh';
           const pl0 = plusOf(run, id), c1 = pl0 && pl0.keep ? pressCopy(c, pl0, cap) : c;   // v7 A3 保留星數的戰利品：照壓過的星數算、疊在同一筆 run.plus 上（press 記醫生壓的那軸）
           if (!pressFree(pl0)) return 'pressed';
           if (!(cur.pressLeft > 0)) return 'pressMax';
@@ -6508,6 +6711,11 @@
     if (g.ace) return g.ace;
     if (g.boss && (run.bossCard || run.bossAce)) { const id = run.bossCard || (content.aces || {})[run.bossAce]; return id ? cardOf(content, id) : null; }
     return null;
+  }
+  // 籤上那位客人帶不帶王牌（畫面：「最大一張」要不要寫「王牌以外」；只讀）
+  function slipAce(run, content, x) {
+    const id = x && x.id && x.pos ? x.id : null; if (!run || !id) return false;
+    try { const g = guestDef(run, content, id, x.pos); return !!(g && guestAceOf(run, content, g)); } catch (e) { return false; }
   }
   // 翻開第 i 張籤（決定性：cur.key＝market#打完第幾位#fortune；guestDef 只讀）
   function fortuneSlip(run, content, cur, i) {
@@ -7044,6 +7252,9 @@
   function deckLive(content, v9) { const V = v9Of(content, v9 != null ? { v9 } : {}); return !!(V && V.duel && V.duel.rules.deck === true); }
   const deckBack = (run, content) => { const W = wearCfg(content); return Math.max(0, v9Num(run, 'duel.deck.back', W.backPre != null ? W.backPre : W.back) | 0); };
   const freshOf = run => (lineupOn(run) ? run.lineupFresh : run && Array.isArray(run.fresh) ? run.fresh : []);
+  // docFresh(run) → 唱片醫生的「這一輪新到的」（重壓、整新的候選）。市集開在換輪之後，那一刻 run.fresh 剛清空：整包輪流的一趟把剛打完那五位之間拿到的（run.fresh0）也算進來，剛拿到的排前面。
+  //   原本只剩藏家那張跟這個市集剛拿的，一進市集先走醫生的 213 次有 209 次一張都不能壓（2026-12-23 審查）。上場制的一趟（?v9=0、舊的一趟）照舊
+  const docFresh = run => { const a = freshOf(run); return deckOn(run) && Array.isArray(run.fresh0) && run.fresh0.length ? uniq(a.concat(run.fresh0)) : a; };
   //   唱片袋側袋（type slot）：上場制＝多一張替補；整包輪流沒有替補＝改成「手牌多一張」（v7 c4 本來就做好、關著的那一組效果與字：relics.swap.sleeve；店主 11-20「一次能帶五張上場
   //     發燒配件 或是 天賦 能讓帶上場的」）。slotOn(run, content)＝這一趟拿不拿得到側袋（c4 沒開＝沒有效果＝不出）
   function v7ForDeck(V7, on, content) {
@@ -7055,7 +7266,7 @@
   }
   // deckMove(run, content) -> 有沒有換成整包輪流：把「規則上線之前開的一趟」補上後來才加的幾條（V9_LATE：整包輪流、換花樣、不限手數；fixLineup 讀檔時叫；條件見那裡）。
   //   只補「除了 V9_LATE 以外，content 現在開著的對決規則都在」的那種一趟（網址只開幾條的一趟、沒有 v9 的一趟＝不動）；數字照 content 現在的（照實率、掛假的機會、聲望那三張表也一起換，跟新開的一趟一樣）
-  const V9_LATE = ['deck', 'mix', 'noCap'];
+  const V9_LATE = ['deck', 'mix', 'noCap', 'tell', 'kin'];
   function deckMove(run, content) {
     const B = isPlain(run.v9) && isPlain(run.v9.duel) && isPlain(run.v9.duel.rules) ? run.v9.duel : null, S = B && content && content.v9 && content.v9.duel, V = B ? v9Of(content, {}) : null;
     if (!B || !V || !V.duel || !isPlain(S.rules)) return false;
@@ -7326,7 +7537,7 @@
       run.lineupFresh = [];
       if (act) { run.lineup = null; run.bench = []; run.lineupDue = true; } else run.lineupDue = false;
     }
-    if (deckOn(run)) run.fresh = [];
+    if (deckOn(run)) { run.fresh0 = Array.isArray(run.fresh) ? run.fresh.slice() : []; run.fresh = []; }   // fresh0＝剛打完那一輪（上一個市集起）拿到的：接下來這個市集的唱片醫生也算「這一輪新到的」（docFresh；RULINGS 153）
     run.rested = act || wearRound(run) ? run.bag.slice() : [];
   }
   // 主線對決算完耐聽（finishFight；duel.wearOn＝這場要算：上場制那幾輪、這一位第一場、不是序章）：每張 g＋出牌次數，滿 grooves 格＝聽膩一層、g 回 0；
@@ -7354,6 +7565,7 @@
     if (gone.length) {
       const drop = a => a.filter(id => !gone.includes(id));
       if (Array.isArray(run.fresh)) run.fresh = drop(run.fresh);
+      if (Array.isArray(run.fresh0)) run.fresh0 = drop(run.fresh0);
       if (lineupOn(run)) {
         if (Array.isArray(run.lineup) && run.lineup.some(id => gone.includes(id))) { run.lineup = drop(run.lineup); if (luRound(run)) run.lineupDue = true; }
         if (Array.isArray(run.bench)) run.bench = drop(run.bench);
@@ -7508,7 +7720,7 @@
     } else {
       for (const k of ['lineup', 'bench', 'lineupFresh', 'lineupDue', 'lineupBonus']) delete run[k];
     }
-    if (DK) run.fresh = ids(run.fresh); else delete run.fresh;
+    if (DK) { run.fresh = ids(run.fresh); if ('fresh0' in run) run.fresh0 = ids(run.fresh0); } else { delete run.fresh; delete run.fresh0; }
     if ('tableSwap' in run && !(DK && Number.isInteger(run.tableSwap) && run.tableSwap > 0)) delete run.tableSwap;
     if (won) {
       if (!wearOn(run)) run.wear = {};
@@ -8028,11 +8240,14 @@
       }
       case 'retry': {
         if (!p || p.type !== 'retry') return fail('noRetry');
+        const shopFirst = ch.shop === true;                          // v143 S-04 先回店裡準備：只有這一輪的那一次（序章、第 1 位保底、備用說情照舊只有直接重打）
+        if (shopFirst && (p.free || p.plea)) return fail('noShop');
         if (p.plea) run.plea = Math.max(0, (run.plea | 0) - 1); else if (!p.free) run.retryLeft--;   // 第 D 波備用說情：扣 run.plea、不動這一輪的說情
         S.retries++; run.pending = null; run.hp = run.hpIn;          // 裁定 8：同一位、同一副牌、聲望回到開打前
         effects.push(p.safety ? { retry: p.enemyId, free: true, safety: true } : p.plea ? { retry: p.enemyId, free: false, plea: true } : { retry: p.enemyId, free: !!p.free });   // 第 C 波新手保底、第 D 波備用說情（retryFlow 分支）
         const PH = !p.free && run.fac ? facTalHas(run, content, 'pleaHp') : null;   // 第 D 波棒三派樹「老客人的面子」：說情重打（這一輪的、備用的）那場開打聲望 +n（不超過上限）
         if (PH) { const was = run.hp; run.hp = Math.min(run.maxHp, run.hp + nonNeg(PH.n)); if (run.hp > was) { effects[effects.length - 1].pleaHp = run.hp - was; run.pleaUp = run.hp - was; } }   // pleaUp：startFight 會把加過的寫進 hpIn，再輸一次要扣回來（finishFight）
+        if (shopFirst) { run.again = { pos: run.pos, id: p.enemyId, seed: nextSeed(run) }; effects[effects.length - 1].shop = true; }
         return { ok: true, effects };
       }
       case 'end': {
@@ -8563,8 +8778,11 @@
   function gigRoom(run, content) {
     if (!run) return 0;
     const per = wcCfg(content).stall.gig.lexp | 0; if (!(per > 0)) return 0;
-    const cap = Math.floor(careerCfg(content).lexp.caps.gig * careerBase(content, run));
-    return Math.max(0, Math.floor((cap - nonNeg((run.lexp || {}).gig)) / per));
+    const K = careerCfg(content).lexp.caps, B = careerBase(content, run), L = run.lexp || {};
+    let cap = Math.floor(K.gig * B);
+    // v143 審查（新牌桌那一趟）：門票自己的上限之外，「逛攤的樂歷」加起來還有一個總上限（careerGain 的 caps.route）：先逛了唱盤、公關片、錄音室，照「還能算 3 張」買滿只多 38～58
+    if (v9On(run, 'duel.board')) cap = Math.min(cap, Math.floor(K.route * B) - LEXP_ROUTE.reduce((t, k) => t + (k === 'gig' ? 0 : nonNeg(L[k])), 0));
+    return Math.max(0, Math.floor((cap - nonNeg(L.gig)) / per));
   }
   // 解鎖階梯：ladderList＝整條（open＝已開）；ladderAt＝剛好這一級開的（過場卡）；ladderNext＝下一個（標題第二行；沒有＝null）。soon 的不算開、不當下一個
   //   needs:'lineup'（第 I 波 I-2 Lv3 多帶一張替補）＝上場制開著才列（content.lineup.on；?lineup=1 的畫面開機已設好）
@@ -9644,7 +9862,7 @@
     rng, makeRng, shuffle, fnv1a32, hash01, clone, star, power, aceAxis, topAttr, peak, deckMain, clash, relicObj, playerAhead, hpPct,
     enemyDef, playerDef, startDuel, beginHand, legalActions, isLegal, preview, resolveTurn, view, bestChip, blockedChoice,
     canTableSwap, tableSwap, weakOnTable, tableSwapPick,         // 樂歷 Lv 3 開打換一張台上的唱片
-    newRun, current, nextStep, startFight, finishFight, choose, canShop, canBargainPick,
+    newRun, current, nextStep, startFight, againOf, finishFight, choose, canShop, canBargainPick,
     trialCfg, classAt, roundOf, trialGuest, trialDeck, roundGuests, levelOffer, mercyPAt, titleAt, guestTitle, roundMains, mainAt, guestDef, legacyView, oldDeckIds, pinOldDeck, sellQuote, nextCheckpoint, toCheckpoint, runSummary, restock, fixBins, fixBargain, fixMain, jumpTo, half, hintTableOf,
     relOf, streakOf, guestDist, hintTableFor,
     rarity, rarityScore, categoryOf, GENRE_BIN, pctPair, priceOf, bargainPriceOf, bargainPriceIn, relicPrice, sellValue, isGift, moneyText, guessBonusOf,
@@ -9656,7 +9874,7 @@
     canSwapAce, swapAce,   // v10 同一派換另一張王牌
     TIER_BEATS, unlockChain, tierOfApex, apexCards, unlockedTiers, ownedApex, nextUnlock, unlockMigrate, unlockTiersOf, ownedApexOf, aceChoices, bossCardFor, fixUnlock,
     APEX_OPS, APEX_TIMINGS, APEX_TAU, apexList, apexAceId, abilityOf, canApex, apexWhy, apexLook, healOf, activateApex, ace9, tutOf, flipOf, DEBUFF_OPS, assistCfg, giftsOf, aceLvOf, growAt, aceGrowView, fixAceXp, aceLvsOf, aceGain, setAceLv,
-    WAVEC, wcCfg, floorAt, wcTh, wcPool, lootRow, chestRow, stallSession, stallResume, stallUnlocked, stallLadder, cPolicy, gigPrice, gigKeepN, draftPlan, expLevel,
+    WAVEC, wcCfg, floorAt, wcTh, wcPool, lootRow, chestRow, stallSession, stallResume, stallUnlocked, stallLadder, cPolicy, gigPrice, gigKeepN, stallFrom, slipAce, draftPlan, expLevel,
     deadWeight, isCheckpoint, sellCore, setCtx, lexpBase, fixWaveC, wcFound,
     FORTUNE_SLIPS, FAIR_FREE, FAIR_KINDS, fairCfg, fairOn, isMarket, marketView, fortunesOf, studioOffer, fixMarket, fairValue, stallLeave,   // 第 I 波 I-3a 市集
     nsOn, blindOn, digBlindPick, mkHomeLexp, DRINK_KINDS, GACHA_CELLS, plusOf, pressCopy, effCard, drinkOf, doctorGoods, gachaCell, moodPrep, moodAsk, moodOf, moodResult, moodIndex,   // 第 I 波 I-3b 市集新攤＋算命心情題
@@ -9673,7 +9891,7 @@
     isSlotRelic, relicN, relicFull,
     isMajor, majorsOf, relicClash, relicFree, relicNeed, relicGive, carryBase, v7ForRun, relicStart, carryOffer, carrySet, counterNow, counterPool, counterPick,   // v7 C1／C2／C3
     v7RelicCfg, v7RelicFx, relicV7, relicInfo, handPlusOf,   // v7 C4
-    deckOn, deckLive, deckBack, freshOf, slotOn,             // v9 整包輪流（duel.deck）
+    deckOn, deckLive, deckBack, freshOf, docFresh, slotOn,   // v9 整包輪流（duel.deck）
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
     V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Hide, v7HidDist, v7Held, v7Card, v7ShopKept, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
     v7FlipCfg, v7Flip, v7AbilityOf,
@@ -9683,7 +9901,7 @@
     v8SignState, v8TagInfo, v8BinWord, mintQuote, mintCan, doctorCan,   // v8.1 引擎棒 E3（NOTES-E3）：簽名那一行照實寫、盲選箱子詞不寫策展箱、整新先問
     v8Ini, v8AskPool, v8AskPos, v8AskPick, v8AskRoll, v8AskShelf, askView, askLines, askSwapIds, v8AskLike, v8AskLay,   // v8.3 E5（NOTES-E5）：委託那一箱放像的
     v8Pol, v8TagTarget, v8AskPolicy, v8BlindPolicy, v8MintPick, mkMains, doctorPick, _v8Pol: V8_POL,
-    V9_NS, V9_DUEL, V9_LATE, v9Parse, v9Of, v9Duel, v9On, v9Get, v9Num, v9Raise, v9Word, v9Peek, v9StepAt, mixPub, mixAt, metOf,
+    V9_NS, V9_DUEL, V9_LATE, v9Parse, v9Of, v9Duel, v9On, v9Get, v9Num, v9Raise, v9Word, v9Tag, v9Peek, tutRelease, hintFacts, hintFits, v9StepAt, mixPub, mixAt, metOf,
     // v9 天賦（dev/v9/SPEC.md 第 3 節；NOTES-TAL）：板子的設定與存檔、這一趟的本命與格、換一批
     TAL_KEEP, TAL_NODES, TAL_PEEK_POOL, V8_ASK_BINS, talCfg, talOn, talBoard, talHas, favBin, favHit, favBinOf, favIndex, boardFix, boardBuy, boardUse, boardFav, boardArgs, boardSum, boardLines, boardRun, boardView, boardRecord, swapInfo, swapPick, favLoot, favPick, v8BlindPool };   // v9（dev/v9/SPEC.md；底座：開關與快照）   // _v8Pol＝策略的三個數（sim --v8pol 調著量；出貨不動）   // _v7Look＝規劃休息的兩個係數（量測腳本調著掃用；出貨不動）   // v7（dev/v7/SPEC.md；開關、快照、色背的純函式）
   API._noCache = false;   // 組牌快取開關（WP2-0）：true＝trialDeck／radioPool 走原本的寫法（測試對照用；結果一樣、只是慢）

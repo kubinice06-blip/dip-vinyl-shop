@@ -242,7 +242,7 @@ for (const [key, beats] of Object.entries(C.script || {})) {
     for (const extra of ['prompt', 'stamp', 'quietText', 'button']) if (b[extra]) extras.push([extra, b[extra]]);
     if (b.set && b.set.stamp) extras.push(['set.stamp', b.set.stamp]);
     (b.prompts || []).forEach((t, j) => extras.push(['prompts[' + j + ']', t]));
-    (b.promptSubs || []).forEach((t, j) => { if (t) extras.push(['promptSubs[' + j + ']', t]); });
+    for (const k of ['promptSubs', 'promptSubs12']) (b[k] || []).forEach((t, j) => { if (t) extras.push([k + '[' + j + ']', t]); });
     for (const [extra, t] of extras) if (!seenExtra.has(t)) {
       seenExtra.add(t);
       add({ scene: SCENE[key] || key, where: where + '.' + extra, who: '（畫面字）', text: t, tag: extraTag(t), ui: true });
@@ -368,6 +368,7 @@ if (HL) {
     if (!Array.isArray(arr) || !arr.length) { err('hintLines.' + kind + '.' + a, '沒有句子'); continue; }
     arr.forEach((h, k) => one(h, 'hintLines.' + kind + '.' + a + '[' + k + ']', kind, a));
   }
+  for (const a of ['c', 'o', 'h']) ((HL.more || {})[a] || []).forEach((h, k) => one(h, 'hintLines.more.' + a + '[' + k + ']', 'one', a));   // 新補的那幾句（duel.tell 才接上去）
   if (!Array.isArray(HL.none) || !HL.none.length) err('hintLines.none', '沒有句子');
   else HL.none.forEach((h, k) => one(h, 'hintLines.none[' + k + ']', 'none', null));
   for (const [w, n] of Object.entries(capWords)) if (n > 3) err('hintLines', '「' + w + '」出現在 ' + n + ' 句（最多 3 句：同一色要換角度說）');
@@ -495,6 +496,27 @@ else {
   }
 }
 
+// v12 教學六手的新劇本（C.v9.ace.tut；engine tutOf 疊在 C.tutorial 上；登記在 dev/v9/build/NEWTEXT-duel.md）：上面那段只掃 C.tutorial、「v9・畫面字」只掃 .ui，這一份在這裡掃——
+//   老闆的泡泡、點錯回的話 ≤25 字（字裡的 {p} {e} {d} {hp} 算一個字）、小卡 ≤16；不准破折號、百分比；不准退回舊說法（同色、丟、7 星）；單引號一律用『』
+if (C.v9 && C.v9.ace && C.v9.ace.tut) {
+  const Y = C.v9.ace.tut, tierZh = { hall: '經典流', pearl: '冷門流', heresy: '異端流' };
+  const one12 = (where, v, tag, max, scene, who) => {
+    if (typeof v !== 'string' || !v) { err(where, '沒有台詞'); return; }
+    if (!TAG_OK(tag)) err(where, '沒有合法 tag');
+    const t = v.replace(/\{(p|e|d|hp)\}/g, '8');
+    if (len(t) > max) err(where, '超過 ' + max + ' 字（' + len(t) + '）：' + v);
+    if (/[—–]|--/.test(v)) err(where, '破折號 → ' + v);
+    if (/[%％]|機率|概率|百分之/.test(v)) err(where, '不寫機率與百分比 → ' + v);
+    if (/[{}]/.test(t)) err(where, '不認得的 {…}（只准 {p} {e} {d} {hp}）→ ' + v);
+    if (/同色|同屬性|丟|7 星|「|」/.test(t)) err(where, '新教學不准有（同色／丟／7 星／「」）→ ' + v);
+    add({ scene, where, who, text: v, tag });
+  };
+  for (const st of Y.steps || []) for (const [tier, t] of st.text && typeof st.text === 'object' ? Object.entries(st.text) : [[null, st.text]])
+    one12('tutorial.v12.' + st.id + (tier ? '.' + tier : ''), t, st.tag, 25, '教學六手・第 ' + st.id[1] + ' 手（老闆的泡泡）', '老闆・' + st.id + '・' + (st.kind === 'say' ? '說' : '做') + (tier ? '・' + tierZh[tier] : ''));
+  for (const [k, v] of Object.entries(Y.say || {})) if (k !== 'tag') one12('tutorial.v12.say.' + k, v, Y.say.tag, 25, '教學六手・' + (['leave', 'where'].includes(k) ? '重看教學' : ['solo', 'hp'].includes(k) ? '跳過教學之後老闆說的' : '點錯時老闆回的'), ['leave', 'where'].includes(k) ? '（畫面字）' : '老闆');
+  for (const g of ['learned', 'short']) for (const [k, v] of Object.entries(Y[g] || {})) one12('tutorial.v12.' + g + '.' + k, v, (Y.say || {}).tag, 16, '教學六手・學會的小卡' + (g === 'short' ? '（規則卡那一排的短版）' : ''), '（畫面字）');
+}
+
 // 店裡熱點、今晚來客、台北預告（C.shopLines ↔ C.shopLineTags 同形狀）
 if (C.shopLines) {
   const SHORT = ['poster', 'cat', 'locked', 'binBusy', 'ownerHint', 'nightIntro', 'taipeiHere', 'backToShop', 'bin', 'booth', 'boothEmpty',
@@ -582,6 +604,27 @@ for (const [k, v] of Object.entries(C.daily || {})) {
     if (!TAG_OK(C.aceNewbieTag)) err('aceNewbie.' + k, '沒有 tag（aceNewbieTag）');
     add({ scene: '流派・第一次挑派的新手推薦標', where: 'aceNewbie.' + k, who: '（畫面字）', key: k, text: v, tag: C.aceNewbieTag });
   }
+}
+// v143 S 線「一趟的流程」（C.flow.ui、flowTag；登記在 dev/v9/build/NEWTEXT-shop.md）：輸了的三顆選單、結算頁、帶走一張、來客與頭像、第二趟、樂歷頁。每句 ≤30（不算 {x}）；
+//   不准破折號、不寫機率與百分比；老闆說的（鍵尾 Say）≤25、不用驚嘆號
+if (C.flow && C.flow.ui) {
+  const oneF = (where, v, say) => {
+    if (typeof v !== 'string' || !v.trim()) { err(where, '不是字串或是空的'); return; }
+    if (!TAG_OK(C.flowTag)) err(where, '沒有 tag（flowTag）');
+    const n = len(v.replace(/\$?\{\w+\}/g, ''));
+    if (n > (say ? 25 : 30)) err(where, '超過 ' + (say ? 25 : 30) + ' 字（不算 {x}）：' + v);
+    if (/[—–]|--/.test(v)) err(where, '破折號 → ' + v);
+    if (/[%％]|機率|百分/.test(v)) err(where, '不寫機率、百分比 → ' + v);
+    if (say && /[!！]/.test(v)) err(where, '老闆不用驚嘆號 → ' + v);
+    for (const w of OLD_MECH) if (v.includes(w)) err(where, 'v3 拿掉的系統「' + w + '」不准出現在畫面字 → ' + v);
+    add({ scene: 'v143・一趟的流程（輸了的選單、結算頁、來客與頭像、樂歷頁；{x} 由畫面代入）', where, who: say ? '老闆' : '（畫面字）', key: where.replace(/^flow\.ui\./, ''), text: v, tag: C.flowTag });
+  };
+  const walkF = (o, p, say) => {
+    if (Array.isArray(o)) return o.forEach((v, i) => walkF(v, p + '[' + i + ']', say));
+    if (o && typeof o === 'object') return Object.entries(o).forEach(([k, v]) => walkF(v, p + '.' + k, say || /Say$/.test(k)));
+    oneF(p, o, say);
+  };
+  walkF(C.flow.ui, 'flow.ui', false);
 }
 // 序章猜唱片猜中的吐司（店主 12-10；C.guessBonus.toast、guessBonusTag。12-13 v9 回饋五：老闆另外那一句 O8g 拿掉，吐司在 script.prologue O8r 開口時出）
 if (C.guessBonus && typeof C.guessBonus.toast === 'string') {
@@ -773,6 +816,26 @@ if (C.v8 && C.v8.ui) {
     if (!L || typeof L !== 'object') { err('v8.ui.askBy.' + w, '不是物件'); continue; }
     for (const [k, v] of Object.entries(L)) one('v8.ui.askBy.' + w + '.' + k, v, 24, nm);
   }
+}
+// v12 市集、櫃檯、委託、規則頁的新字（C.shop12；shop12Tag；登記在 dev/v9/build/NEWTEXT-shop.md）：一句 ≤25 字、整條 ≤40（不算 {x}）；攤位格那行（gets）≤8；
+//   不准破折號、不寫機率與百分比、不准「版本」、屬性寫全名、v3 拿掉的系統名不准出現。底下不管幾層都掃；LINES-REVIEW 節「v12・市集與櫃檯」
+if (C.shop12) {
+  const one12 = (where, v) => {
+    if (typeof v !== 'string' || !v) { err(where, '不是字串'); return; }
+    if (!TAG_OK(C.shop12Tag)) err(where, '沒有 tag（shop12Tag）');
+    const bare = v.replace(/\$?\{\w+\}/g, ''), max = /^shop12\.gets\./.test(where) ? 8 : 40;
+    if (len(bare) > max) err(where, '超過 ' + max + ' 字（不算 {x}）：' + v);
+    for (const t of bare.split(/[。\n]/)) if (len(t) > 25) err(where, '一句超過 25 字（不算 {x}）：' + t);
+    if (/[—–]|--/.test(v)) err(where, '破折號 → ' + v);
+    if (/[%％]|百分|機率|幾成/.test(v)) err(where, '不寫機率與百分比 → ' + v);
+    if (/版本/.test(v)) err(where, '不准用「版本」→ ' + v);
+    if (/(^|[^一-鿿])[經冷硬]\s?[0-9０-９]/.test(v)) err(where, '屬性寫全名（經典／冷門／硬蕊）→ ' + v);
+    for (const w of OLD_MECH) if (v.includes(w)) err(where, 'v3 拿掉的系統「' + w + '」不准出現 → ' + v);
+    const by = /^shop12\.ask\.ini\.(\w+)$/.exec(where), who = by ? ((C.regulars || {})[by[1]] || {}).name || by[1] : /^shop12\.(ui\.(moons|teaAsk)|ask\.owner\w*)$/.test(where) ? '老闆' : '（畫面字）';
+    add({ scene: 'v12・市集與櫃檯（攤位格、付錢前的那幾行、委託、櫃檯、規則頁底下補的；{x} 由畫面代入）', where, who, key: where.split('.').slice(1).join('.'), text: v.replace(/\n/g, '／'), tag: C.shop12Tag });
+  };
+  const walk12 = (o, p) => { for (const [k, v] of Object.entries(o)) if (v && typeof v === 'object') walk12(v, p + '.' + k); else one12(p + '.' + k, v); };
+  walk12(C.shop12, 'shop12');
 }
 // v9 畫面字（C.v9.<塊>.ui；v9Tag；dev/v9/SPEC.md；對決線的字登記在 dev/v9/build/NEWTEXT-duel.md）：每一塊的 ui 底下不管幾層，每一條字串 ≤30（不算 {x}）、
 //   不准破折號、不寫機率與百分比（SPEC 總則）、不准 v3 拿掉的系統名；試煉階級的新名字（<塊>.ui.tiers.<原名>.name）2–3 字。禁用字照掃 content.js（上面第 1 條）。LINES-REVIEW 節「v9・畫面字」

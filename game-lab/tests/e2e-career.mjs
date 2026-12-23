@@ -20,10 +20,10 @@
 //      之後開放四項沒有＋／－；開局錢、酬勞「（只多錢，不會變強）」；沒有關樂歷開關（Lv10 起）；每列 ≥44、＋／－ 44×44；真點＋開局錢 3 次 → 已滿、＋灰；
 //      ＋酬勞、－開局錢、全部重配（吐司）→ 點數照算、存進存檔；Lv9：品味能點（6 點）、底氣點數不夠＋灰
 //   4  C4 下一趟開局照天賦（Lv29：品味 1、聲望 1、備用說情、開局錢 1）：標題「推門」→ 挑種子 4 格（「最多帶 4 張」、點 5 張只收 4）→ 來客：
-//      run.talent、品味 +1、聲望上限 +2、底氣不變、錢 +$500、run.plea 1、relicPick 3、goldAdd 0.01、種子 4 張＝送的全換掉（包包前 4 張＝種子）；來客條「說情剩 1・備用 1」
+//      run.talent、品味 +1、聲望上限 +2、底氣不變、錢 +$500、run.plea 1、relicPick 3、goldAdd 0.01、種子 4 張＝送的全換掉（包包前 4 張＝種子）；來客條「輸了還能再打 1 次・備用 1 次」（v143 S-07）
 //   9  C9 備用說情（接 4 那一趟，第 1 位）：輸 → 新手保底（free、safety，不吃說情；C 波那顆「再來一次」）→ 輸 → 這一輪的說情（選單「再一場（這一輪只有一次）」）→ 輸 →
 //      備用說情（pending.plea、老闆「這是你存的那次說情，用完就沒了。」、選單第一顆「再一場（用掉備用說情）」）→ run.plea 0 → 輸 → 結算；
-//      另一份存檔（retryLeft 0、plea 1）來客條「說情剩 0・備用 1」
+//      另一份存檔（retryLeft 0、plea 1）來客條「輸了還能用備用說情 1 次」
 //   5  C5 關掉樂歷（Lv12）：樂歷頁開關（Lv10 起才有）→ 存檔 off、標題第一行「樂歷關」→ 推門：種子回 3 格（「最多帶 3 張」）、沒有 talent／relicPick／goldAdd、
 //      品味＝新帳號 → 打完 runs[k].off＝1、樂歷照拿、明細「這一趟關樂歷（樂歷照拿）」→ 重新整理：最遠旁「關樂歷」
 //   6  C6 標題兩行（最長那組：有一趟在打＋關樂歷＋最遠是關樂歷那趟＋有沒點的點數；6b 再加 ?apex=1 跳過序章那顆鈕）：整個標題不捲、第二行在畫面裡、≥44 高、
@@ -67,7 +67,7 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { createRequire } from 'module';
 import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, URL0, SEED, jsClick, tapAt, waitScreen, noScroll, scrollOk, openTitle, seedRun,
-  answerBargain, watchSay, tapReady, duelReady, passLoot, clearStall, prologueToDuel, luSkip, marketOpen } from './e2e-lib.mjs';
+  answerBargain, watchSay, tapReady, duelReady, passLoot, clearStall, prologueToDuel, luSkip, marketOpen, pickRelic } from './e2e-lib.mjs';
 // 樂歷頁階梯做好的格數：8 格＋上場制開著時 Lv3 那一格（舊規則「上場多帶一張替補」，content needs:'lineup'；v9 整包輪流「開打換一張台上的唱片」，needs:'deck'，店主 12-23；兩格只會列一格）
 //   ＋市集模式時 Lv4「市集多一攤」、Lv6「算命攤第 2 張免費」、Lv7「挖寶攤多一張蓋牌」三格（第 I 波 I-3a；content needs:'market'；11-23 出貨開，照 I-2 加 bench 那一格的做法）
 const CN0 = createRequire(import.meta.url)('../content.js'), MARKET = ((CN0.waveC || {}).stall || {}).mode === 'market';
@@ -157,7 +157,7 @@ async function watchToasts(page) {
 const toasts = page => C(page, () => (window.__toasts || []).slice());
 const CU = page => C(page, () => { const Cn = window.DipLabContent; return Object.assign({}, Cn.career.ui, { aceTitle: Object.assign({}, Cn.aceTitle), aceNewbie: Object.assign({}, Cn.aceNewbie || {}), best: Cn.summary.best,
   tierOpen: Cn.trial.ui.tierOpen, tier1: (Cn.trial.tiers[0] || {}).text,
-  retryMenu: Cn.trial.ui.retryMenu.slice(), retryPlea: Cn.lines.owner.retryPlea, pickSub: Cn.seeds.ui.pickSub, giftN: (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, 'hall') : Cn.gifts.hall).length, gigPer: Cn.waveC.stall.gig.lexp, mkLiveUp: Cn.waveC.ui.mkLiveUp }); });
+  retryMenu: Cn.trial.ui.retryMenu.slice(), flow: Cn.flow ? JSON.parse(JSON.stringify(Cn.flow.ui)) : null, retryPlea: Cn.lines.owner.retryPlea, pickSub: Cn.seeds.ui.pickSub, giftN: (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, 'hall') : Cn.gifts.hall).length, gigPer: Cn.waveC.stall.gig.lexp, mkLiveUp: Cn.waveC.ui.mkLiveUp }); });
 const stored = page => C(page, () => JSON.parse(localStorage.getItem('dipGameLab_v1') || 'null'));
 // 一份 v8 存檔（D 版形狀）：o.career（null＝沒有這個鍵＝C 波存檔）、o.run（{ace, idx, talent:true＝照 career 的 talentArgs 開, set:{…}}；沒給＝沒有進行中的）、
 //   o.runs、o.best、o.lexpBank、o.lastAce、o.own（再收 n 張能當種子的，src run）。這派預設那張（start）、送的（gift）算擁有
@@ -218,7 +218,7 @@ async function loseToEnd(page, ms = 60000) {
     const a = await advance(page, Math.max(1000, ms - (Date.now() - t0)));
     if (a.at === 'end') { await sleep(1200); return true; }
     if (a.at === 'duel') { await loseNow(page); await sleep(300); continue; }
-    if (a.at === 'menu') { await jsClick(page, `.lb-dq .lb-dqopt[data-i="${a.menu.length > 1 ? 1 : 0}"]`); await sleep(400); continue; }   // 新手保底只有一顆「再來一次」
+    if (a.at === 'menu') { await jsClick(page, `.lb-dq .lb-dqopt[data-i="${a.menu.length > 1 ? a.menu.length - 1 : 0}"]`); await sleep(400); continue; }   // 新手保底只有一顆「再來一次」
     return false;
   }
   return false;
@@ -479,7 +479,7 @@ async function runSize(browser, w, h) {
       const r = await C(page, () => { const r = window.__lab.run, Cn = window.DipLabContent; return { talent: r.talent || null, atk: r.atk, def: r.def, maxHp: r.maxHp, hp: r.hp, money: r.money, spent: r.stats.spent | 0, earned: r.stats.earned | 0,
         plea: r.plea, relicPick: r.relicPick, goldAdd: r.goldAdd, seeds: (r.seeds || []).slice(), bag4: r.bag.slice(0, 4), giftsIn: r.bag.filter(id => (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, 'hall') : Cn.gifts.hall).includes(id)).length, safety: !!r.safety, retryLeft: r.retryLeft,
         bar: (document.querySelector('.lb-night .nh .sub') || {}).textContent || '' }; });
-      const barWant = fill(x.pleaLeft, { n: 1 }) + fill(x.pleaSpare, { n: 1 });
+      const barWant = fill(x.flow.retryLeft, { n: 1 }) + fill(x.flow.retrySpare, { n: 1 });   // v143 S-07（新牌桌）：「輸了還能再打 1 次・備用 1 次」
       if (want(4)) {
         // v9 天賦板子開著：舊七條不給（品味、聲望、開局錢照新帳號）、備用說情照給；階梯的配件三選一、稀有率、種子 4 格照給（板子關著＝下面 4o）
         const T4 = TALON ? { talent: { plea: 1 }, atk: 0, hp: 0, money: 0 } : { talent: { atk: 1, hp: 1, plea: 1, money: 1 }, atk: 1, hp: 2, money: 500 };
@@ -503,17 +503,19 @@ async function runSize(browser, w, h) {
           seq.push(step);
           if (a.at === 'end' || a.at === 'timeout') break;
         }
-        const m0 = x.retryMenu.map(t => t.replace(/^▶\s*/, '')), pm = x.pleaMenu.replace(/^▶\s*/, '');
+        // v143 S-04（新牌桌）：這一輪的那一次＝三顆（再一場、先回店裡準備、到這裡就好），每顆底下一行小字；備用說情那次沒有「先回店裡」
+        const RT = x.flow.retry, noT = t => t.replace(/^▶\s*/, ''), goSub = fill(RT.goSub, { hp: r.hp });
+        const m0 = [noT(RT.go) + goSub, noT(RT.shop) + RT.shopSub, RT.end + RT.endSub], pm = noT(x.pleaMenu) + goSub;
         const [s1, s2, s3, s4] = seq;
         const flow = s1 && s1.p && s1.p.free && s1.p.safety && !s1.p.plea && (s1.at === 'duel' || (s1.at === 'menu' && s1.menu.length === 1 && !s1.menu.includes(m0[0]))) && s1.after.retryLeft === 1 && s1.after.plea === 1 && !s1.plSaid &&
           s2 && s2.p && !s2.p.free && !s2.p.plea && s2.at === 'menu' && J(s2.menu) === J(m0) && s2.after.retryLeft === 0 && s2.after.plea === 1 && !s2.plSaid &&
-          s3 && s3.p && !s3.p.free && s3.p.plea && s3.at === 'menu' && s3.menu[0] === pm && s3.menu[1] === m0[1] && s3.plSaid && s3.after.retryLeft === 0 && s3.after.plea === 0 &&
+          s3 && s3.p && !s3.p.free && s3.p.plea && s3.at === 'menu' && J(s3.menu) === J([pm, m0[2]]) && s3.plSaid && s3.after.retryLeft === 0 && s3.after.plea === 0 &&
           s4 && !s4.p && s4.over && s4.at === 'end';
-        // 另一份：這一輪的說情用完、還有備用＝來客條「說情剩 0・備用 1」
+        // 另一份：這一輪的說情用完、還有備用＝來客條「輸了還能用備用說情 1 次」
         await seedCareer(page, { career: { xp: 23500, spent: { plea: 1 } }, run: { ace: 'hall', idx: 2, set: { plea: 1, retryLeft: 0, safety: false } }, runs: [] });
         await openTitle(page, Q()); await jsClick(page, '[data-a=cont]'); await nightReady(page);
         const bar0 = await C(page, () => (document.querySelector('.lb-night .nh .sub') || {}).textContent || '');
-        const bar0Want = fill(x.pleaLeft, { n: 0 }) + fill(x.pleaSpare, { n: 1 });
+        const bar0Want = fill(x.flow.retryPlea, { n: 1 });
         ok9 = ok9 && flow && r.bar.includes(barWant) && bar0.includes(bar0Want);
         record(9, size, ok9 && !errs(page).length, `來客條「${r.bar}」；輸了的順序 ${J(seq)}；retryLeft 0＋備用 1 的來客條「${bar0}」（要含「${bar0Want}」）；${errTx(page)}`);
       }
@@ -752,7 +754,8 @@ async function runSize(browser, w, h) {
       await C(page, () => { window.__lab.run.lexp.gig = 9999; });
       await jsClick(page, '.lb-sheet.stall [data-a=gigPlus]'); await sleep(400);
       const g1 = await C(page, () => ({ lx: (document.querySelector('.lb-sheet.stall .st-lx') || {}).textContent || '', full: document.querySelector('.lb-sheet.stall .st-lx').classList.contains('full') }));
-      const ok = up && nSpec === 3 && g0.room === nSpec && g0.lx === fill(x.gigRoom, { per: x.gigPer, n: nSpec }) && !g0.full && g1.lx === x.gigFull && g1.full;
+      const gigT = await C(page, () => { const Cn = window.DipLabContent, r = window.__lab.run; return window.DipLabEngine.v9On(r, 'duel.board') ? Cn.shop12.ui : Cn.career.ui; });   // v143：新牌桌的買票面板換了句子
+      const ok = up && nSpec === 3 && g0.room === nSpec && g0.lx === fill(gigT.gigRoom, { per: x.gigPer, n: nSpec }) && !g0.full && g1.lx === gigT.gigFull && g1.full;
       record(10, size, ok && !errs(page).length, `演唱會 ${up} ${J(g0)}（規格 n ${nSpec}）；到上限 ${J(g1)}；${errTx(page)}`);
     } catch (e) { record(10, size, false, 'error ' + e.message); }
     await ctx.close();
@@ -1167,7 +1170,7 @@ async function runSize(browser, w, h) {
         if (stop(s)) return s;
         if (s.rw) { await passLoot(page, { until: 'choice', ms: 8000 }); continue; }
         if (s.one) await jsClick(page, '#panel > .lb-sheet.one [data-i="0"]');
-        else if (s.rel) await jsClick(page, '.lb-sheet.relics [data-r]');
+        else if (s.rel) await pickRelic(page);
         else if (s.cx) await jsClick(page, '.lb-sheet.cxcard .lb-btn[data-a=next]');
         else if (s.lv) await tapReady(page, '.lb-sheet.level [data-lv]');
         else if (s.nx) await jsClick(page, '.lb-dq');

@@ -10,6 +10,8 @@
  *     第 I 波 I-1「翻面」（content.encore 開著）：「王牌能力」那塊多一行「王牌翻面：看穿他一次，再發動一次。」；
  *       沒開 apex 時三張 7 星王牌也多這一行（「王牌翻面：丟出之後看穿他一次，王牌回到手上（5 星）。」；這一趟 ?fac=1 的異端＝連剋）。他丟的那張不出
  *     v8 唱片籤：config({v8tag}) 有設＝你帶籤的那張三軸下面多一行「首版：剋中多扣 2，被剋多扣 1。」（他丟的那張不出）
+ *     v12 P 線：config({big}) 回 true（ui.js ace10()＝新牌桌那一邊）＝整頁掛 .p12、字都 12 px 以上；open(c, {plain:true})＝猜歌那一步，只給看唱片本身：
+ *       沒有星數、等級徽章、「王牌不比星。」與王牌黃框（還沒教王牌；挑王牌那一頁的小 i 照出）
  *     v6 第 3 段（輔助牌出貨：ui.js 不加網址也設 apex）：config({grow}) 有設＝「王牌能力」那塊照養成等級算能力，多一行「王牌 Lv1　立功 3／10，下一級：學會翻面」＋小字怎麼立功
  * }
  *
@@ -29,7 +31,7 @@
   var ACE_ZH = { hall: '殿堂', pearl: '流亡', heresy: '異端' };
   // worker 只對正式站、Pages 預覽與 localhost:5179 開 CORS；其他來源（例如本機 8765）不打，主控台不噴錯（B07）
   var DESC_OK = (function () { try { var h = location.hostname; return /(^|\.)dipvinyl\.tw$/.test(h) || /\.pages\.dev$/.test(h) || location.port === '5179'; } catch (_) { return false; } })();
-  var CFG = { onSoundUnlock: null, cardOf: null, apex: false, run: null, grow: null, v8tag: null };   // v8tag：(id, opts) → {k, name, line}｜null（v8 唱片籤那一行；ui.js 照這一趟／這一場的快照給，他的牌一律 null）   // grow：(id) → {lv, label, line, how}｜null（v6 第 3 段王牌養成；ui.js 出貨模式設）   // apex：頂點卡純輔助卡試做（?apex=1；ui.js 設）；run：() → 這一趟（第 D 波棒二 ?fac=1&apex=1 換一格；ui.js 設）
+  var CFG = { onSoundUnlock: null, cardOf: null, apex: false, run: null, grow: null, v8tag: null, big: null };   // v8tag：(id, opts) → {k, name, line}｜null（v8 唱片籤那一行；ui.js 照這一趟／這一場的快照給，他的牌一律 null）   // grow：(id) → {lv, label, line, how}｜null（v6 第 3 段王牌養成；ui.js 出貨模式設）   // apex：頂點卡純輔助卡試做（?apex=1；ui.js 設）；run：() → 這一趟（第 D 波棒二 ?fac=1&apex=1 換一格；ui.js 設）
   var S = { mask: null, card: null, resolve: null, offMusic: null, offSound: null, prev: null, started: false, keyH: null, lastFocus: null, cbs: { open: [], close: [] } };
 
   function FX() { return W.DipLabFx || null; }
@@ -229,14 +231,14 @@
     if (S.mask) close();
     var o = toOrigCard(card);
     var act = opts.attr || o._attr || null;
-    var aceTag = o.ace ? '<span class="acebadge ' + o.ace + '">' + ACE_ZH[o.ace] + '</span>' : (o.gold ? '<span class="acebadge gold">私藏</span>' : '');
+    var aceTag = opts.plain ? '' : o.ace ? '<span class="acebadge ' + o.ace + '">' + ACE_ZH[o.ace] + '</span>' : (o.gold ? '<span class="acebadge gold">私藏</span>' : '');
     var mods = o.painted ? '<span class="mod">店裡的手繪封面</span>' : '';
-    var apx = apexOf(o, opts), apxU = apx ? ((W.DipLabContent.apexTrial || {}).ui || {}) : null;
+    var apx = opts.plain ? null : apexOf(o, opts), apxU = apx ? ((W.DipLabContent.apexTrial || {}).ui || {}) : null;
     var cover = o.coverUrl
       ? '<img class="cov" src="' + esc(o.coverUrl) + '" alt="' + esc(o.artist + '《' + o.album + '》') + '" draggable="false">'
       : '<div class="cov noimg"><span>' + esc(o.album) + '</span></div>';
     var m = D.createElement('div');
-    m.className = 'drawmask'; m.id = 'cardInfoMask';
+    m.className = 'drawmask' + (CFG.big && CFG.big() ? ' p12' : ''); m.id = 'cardInfoMask';
     m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '唱片資訊');
     if (opts.from) m.setAttribute('data-from', String(opts.from));
     m.innerHTML = '<div class="drawcard" data-card="' + esc(o.id) + '">' +
@@ -245,8 +247,8 @@
       '<div class="al">' + esc(o.album) + '</div>' +
       '<div class="yr">' + esc(o.year) + mods + '</div>' + tuneHTML(o) +
       (aceTag ? '<div class="acerow">' + aceTag + '</div>' : '') +
-      (o.painted ? '' : '<div class="stats' + (apx ? ' apxdim' : '') + '">' + starsHTML(o, act) + '</div>') + v8HTML(o, opts) +
-      (apx ? '<div class="apxns">' + esc(apxU.noStar || '') + '</div>' + apexHTML(apx) : aceEncOf(o, opts)) +
+      (o.painted || opts.plain ? '' : '<div class="stats' + (apx ? ' apxdim' : '') + '">' + starsHTML(o, act) + '</div>') + v8HTML(o, opts) +
+      (apx ? '<div class="apxns">' + esc(apxU.noStar || '') + '</div>' + apexHTML(apx) : opts.plain ? '' : aceEncOf(o, opts)) +
       (o.previewUrl ? '<button class="lb-mini-player muted" type="button" aria-pressed="false" aria-label="播放試聽"><span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span></button>' : '<div class="lb-mini-none">（這張沒有試聽）</div>') +
       (o.pitch ? '<div class="pitch">' + esc(o.pitch) + '</div>' : '') +
       '<div class="intro wait">介紹載入中…</div>' +

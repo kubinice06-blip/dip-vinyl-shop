@@ -409,8 +409,8 @@ async function P5(w, h, size) {
   const { ctx, page } = await fresh(w, h);
   try {
     //   v8.2 S3（dev/v8/build/MAIN.md 第三輪；NOTES-U6）：一位只講一則「第一次」的話，盲選（第 2 位起）排在 lotHint 前；
-    //   這一項量的是 lotHint，所以盲選、委託先記成看過（順延本身 e2e-v8 U30／U34 量）
-    await seedLS(page, BASE7({ run: r0, seen: { night: true, apexPick: true, aceSwap: true, counterSell: true, unlockHint: true, v8blind: true, v8ask: true } }));
+    //   這一項量的是 lotHint，所以盲選、委託先記成看過（順延本身 e2e-v8 U30／U34 量）；v143：打贏第 1 位回來那句（hpCarry）也排在它前面，同樣先記成看過（e2e-v12-h S01 量）
+    await seedLS(page, BASE7({ run: r0, seen: { night: true, apexPick: true, aceSwap: true, counterSell: true, unlockHint: true, v8blind: true, v8ask: true, hpCarry: true } }));
     await openTitle(page, Q());
     await contNight(page);
     await sleep(3500);

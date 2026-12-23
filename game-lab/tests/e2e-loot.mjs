@@ -52,6 +52,7 @@ async function watchLoot(page) {
       if (T.cap != null && !cap && T.capGone == null) T.capGone = now();
       if (s && T.firstUp == null && s.querySelector('.lt-c.up')) T.firstUp = now();
       const L = W.DipLabLoot && W.DipLabLoot.state();
+      if (s && L && L.open && T.openAt == null) T.openAt = now();
       if (s && L && T.flipAll == null && L.flipped.every(Boolean) && s.querySelectorAll('.lt-c.up').length === L.flipped.length) T.flipAll = now();
       document.querySelectorAll('.lt-it').forEach(n => { if (!T.items.includes(n.className.replace(/\s*(pre|in|gone)\b/g, ''))) T.items.push(n.className.replace(/\s*(pre|in|gone)\b/g, '')); });
     };
@@ -67,7 +68,7 @@ async function watchLoot(page) {
   });
 }
 const ltT = page => C(page, () => { const T = window.__lt; const z = T.sheet || 0; const rel = x => (x == null ? null : Math.round(x - z));
-  return { sheet: T.sheet != null, cap: rel(T.cap), capOut: rel(T.capOut), capGone: rel(T.capGone), capText: T.capText, firstUp: rel(T.firstUp), flipAll: rel(T.flipAll), downN: T.downN, downGold: T.downGold,
+  return { sheet: T.sheet != null, cap: rel(T.cap), capOut: rel(T.capOut), capGone: rel(T.capGone), capText: T.capText, firstUp: rel(T.firstUp), openAt: rel(T.openAt), flipAll: rel(T.flipAll), downN: T.downN, downGold: T.downGold,
     cash: T.cash.map(c => ({ t: rel(c.t), ce: c.ce, cv0: c.cv0 })), toasts: T.toasts.map(c => ({ t: rel(c.t), text: c.text })), items: T.items, sizes: T.sizes }; });
 
 // 來客畫面 → 下一位 → 對決 → 直接打贏（一般／菁英）
@@ -224,7 +225,7 @@ async function runSize(browser, w, h) {
       await winGuest(page);
       await waitScreen(page, 'reward', 15000); await lootReady(page);
       const c0 = await C(page, () => window.__lab.run.pending.cards.slice());
-      await tapReady(page, '.lb-sheet.reward [data-r]');
+      await tapReady(page, '.lb-sheet.reward button[data-r]');
       const panel = await page.waitForSelector('.lb-sheet.relics', { timeout: 5000 }).then(() => true, () => false);
       DBG('3 panel', JSON.stringify(await C(page, () => ({ sheets: [...document.querySelectorAll('.lb-sheet')].map(x => x.className), btns: [...document.querySelectorAll('.lb-sheet.relics [data-a]')].map(x => x.getAttribute('data-a') + ':' + x.textContent) }))));
       if (panel) await tapReady(page, '.lb-sheet.relics [data-a=cancel]');
@@ -329,9 +330,8 @@ async function runSize(browser, w, h) {
       const snap = await C(page, () => localStorage.getItem('dipGameLab_v1'));
       const t0 = Date.now();
       await page.waitForFunction(() => { const L = window.DipLabLoot.state(); return L && L.open; }, null, { timeout: 4000 }).catch(() => {});
-      const tOpen = Date.now() - t0;
-      await page.waitForFunction(() => { const L = window.DipLabLoot.state(); return L && L.open && L.flipped.every(Boolean); }, null, { timeout: 5000 }).catch(() => {});
-      const tAll = Date.now() - t0;
+      await page.waitForFunction(() => { const L = window.DipLabLoot.state(); return L && L.open && L.flipped.every(Boolean); }, null, { timeout: 5000 }).catch(() => {}); await sleep(120);
+      const lt7 = await ltT(page), tOpen = lt7.openAt == null ? 9999 : lt7.openAt, tAll = lt7.flipAll == null ? Date.now() - t0 : lt7.flipAll;   // 頁面裡自己記的（箱子出現算起）
       const p = await C(page, () => { const R = window.__lab.run, p = R.pending, Cn = window.DipLabContent; return { cards: p.cards.slice(), src: p.src.slice(), apexSlot: (p.apexSlot || []).slice(),
         apexCards: p.cards.filter(id => (Cn.cards[id] || {}).tier || (Cn.apexTrialOnly || []).includes(id)).length, dry: R.chestDry, saveDry: window.__lab.save.chestDry, gold: document.querySelectorAll('.lb-sheet.reward .lt-c.gold').length }; });
       const okShow = got && one && shut.crate && shut.kind === 'chest' && shut.pity === x.chestPity && !shut.L.open && tOpen >= 700 && tOpen <= 2200 && tAll <= 3800 &&

@@ -238,6 +238,9 @@ node game-lab/diffplay.mjs --n 300          # 打法差異（SPEC-D F7）：同�
 bash game-lab/dev/v9/build/t9.sh            # T9：--v9 off 的 sim JSON 跟 v9 開工前的基準逐位元相同（約 2–3 分鐘；T9_N、T9_DIR 見檔頭）
 bash game-lab/dev/v9/build/t9-tal.sh        # v9 天賦：規則開著、板子空的＝跟 --v9 off 一樣（拿掉 report.v9 之後逐位元相同；約 2–3 分鐘）
 node game-lab/tools/lint-copy.mjs           # 文案：禁用字、原句／店主句逐字、劇本 25 句順序（第一句 11-10 改成開頭旁白）；重產 LINES-REVIEW.md
+node game-lab/test/v12-t.test.mjs           # 教學六手：玩家自己挑的每一種走法都走一遍（696 種挑法、約 24.7 萬條檢查；約 45 秒）
+node game-lab/test/v12-d.test.mjs           # 對決畫面的帳：結果框每一顆加減加起來＝大字（V12D_HANDS、V12D_SEED）
+node game-lab/test/v12-m.test.mjs           # 配件二十件的說明句逐件跟引擎核對
 node game-lab/tools/check-content.mjs       # 資料形狀、牌組限制、教學步驟、劇本
 node game-lab/tools/check-shops.mjs         # 店家配置、熱點（含 bin:* 與 buildHotList 交叉比對）、任兩站位的路線不穿家具
 node game-lab/tools/check-covers.mjs        # 每個看得到的封面在 cards.js、全店不重複、符合那一區的曲風
@@ -257,6 +260,15 @@ LAB_SIZES=$S LAB_MAIN_BASE=<main 的伺服器根> node game-lab/tests/e2e-pool.m
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-recap.mjs  # 上一手細節（11-17）：揭曉後停住等點、⏸ 自動換手、上一手詳情、這場紀錄、結算畫面的紀錄、半指／不露不洩漏
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-career.mjs # 第 D 波樂歷：開機入帳冪等（v8 不升、.bak8）、結算一行＋明細＋過場卡、樂歷頁、下一趟天賦、關樂歷、標題兩行、退版／跨版（CAREER_PREV＝C 版 git ref，git show 回應 game-lab-c/）、備用說情、演唱會上限字、第一次挑派預設冷門
 node game-lab/tests/e2e-v11swap.mjs                      # 樂歷 Lv 3 開打換一張（店主 2026-12-23；dev/v10/SPEC-swap.md）W1–W15，五個尺寸、真手指；V11_ONLY=W1,W4 只跑幾條
+# v12 教學與手感（店主 2026-12-23；dev/v11/SPEC-teach.md）：都是真手指、五個尺寸，一段一段跑（每段 ≤110 秒，段名見各檔頭）
+node game-lab/tests/e2e-v12-t.mjs                        # 教學六手：V12T=walk|wrong|skip|direct|replay|rules、LAB_TIER=hall|pearl|heresy
+node game-lab/tests/e2e-v12-h.mjs                        # 第一次遇到的事老闆當場講一句、開店三句、聲望低去哪補：V12H_ONLY=T8a|T8b|T8c|S01|S02
+node game-lab/tests/e2e-v12-d.mjs                        # 對決畫面的字與帳：V12D_ONLY=D0…D12
+node game-lab/tests/e2e-v12-r.mjs                        # 揭曉與打擊感：V12_ONLY=R5,R6,R9:0…3,R10,R13,R14,R15:0…2
+node game-lab/tests/e2e-v12-p.mjs                        # 序章與面板：P_ONLY=A,A2,B,C,C4,D,E,F,G,I
+node game-lab/tests/e2e-v12-s.mjs                        # 一趟的流程（再打一次、結算、帶走一張、來客、樂歷頁）：S_ONLY=1,2,3 / 4,5,6 / 7,8 / 9,10,11
+node game-lab/tests/e2e-v12-m.mjs                        # 市集、櫃檯、規則頁：V12M_ONLY=1…13
+node game-lab/tests/e2e-v12-x.mjs                        # 試玩與審查抓到的每一條（連點、輸了的選單、藏家木箱、破紀錄、吐司、斷行…）：V12X_ONLY=1…51，每一條在做什麼見檔頭
 node game-lab/tests/e2e-talent.mjs                       # v9 天賦畫面（四個尺寸）：樂歷頁兩個分頁、退點那一句、每一排每一格、說明卡（買／改用／點數不夠）、挑本命、全部重配、真的開一趟的快照與錢、暫停「這一趟我帶了什麼」、「本」字四個地方、換一批、本命履歷、開關關著＝跟底座頁面 DOM 一樣（TAL_BASE＝底座 git ref；TAL_SHOTS＝截圖）
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-fac.mjs    # 第 D 波三流派（?fac=1）F1–F8：開局派系卡（新手標、鎖住的派、375 一次一張可滑）、換派、序章那場沒有被動、結果行小字＋第一次那句、頂欄一字圖示、第二招上限（吸血 2／反傷 2 次）、Lv5 本派格、?fac=1&apex=1 章與換一格、沒旗標的頁面續玩、中繼點選秀沒有本派格；FAC_ONLY=2,4 只跑幾項
 ```

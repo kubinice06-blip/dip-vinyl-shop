@@ -1582,6 +1582,10 @@
     var top = o.y - o.h - o.d, nx = o.x + 4, nb = top + 8;
     return { top: top, lip: o.y - o.h, now: [nx - 2, nb - 19, 16, 20], cover: [nx, nb - 13, 12, 12], tt: [o.x + 20, top + 2], cat: [o.x + 54, top, 19, 12] };
   }
+  // v12 D-15：櫃檯那隻橘貓嚇一跳的樣子（弓背、豎尾巴；16×12，腳踩在睡覺那一格的底）
+  var CAT_PAL = { o: '#e08f3c', d: '#a35a1e', k: '#2a6a30', w: '#f6e4cf' }, CAT_UP = [
+    '.............oo.', '.............oo.', '.....ooooo...oo.', 'o..oooddoooo.oo.', 'ooooodoodooooo..', 'okokodoodoooo...',
+    'oooooooooooo....', '.wwo.oooooo.....', '.....oo..oo.....', '.....oo..oo.....', '.....oo..oo.....', '....ooo.ooo.....'];
   defO('counter', {
     dyn: true,
     box: function (o) { var g = counterGeo(o); return [o.x, g.top - 6, o.w, o.y - g.top + 6]; },
@@ -1622,6 +1626,18 @@
       P.r(rx, ry + 7, 12, 2, '#a59e8f');
       // 睡覺的橘貓（被點了會抬頭睜眼一下）
       var cx = x + 56, cy = top + 4, awake = S.state && S.state.poke && S.state.poke.cat > (S.rt || 0);
+      // v12 D-15：對決翻開很吵的硬蕊（stage.catHide）——嚇一跳弓背 0.3 秒 → 躲到櫃檯後面，只露耳朵跟眼睛 3 秒 → 回來繼續睡
+      var sc = S.state && S.state.scare != null ? (S.rt || 0) - S.state.scare : -1;
+      if (sc >= 0 && sc < 3.3) {
+        if (sc < 0.3) {
+          CAT_UP.forEach(function (row, yy) { for (var xx = 0; xx < row.length; xx++) { var cc = CAT_PAL[row[xx]]; if (cc) P.p(cx + xx, cy - 4 + yy, cc); } });
+        } else {
+          var wig = Math.floor(sc * 3) % 4 === 0 ? 1 : 0;
+          P.p(cx + 5, top - 4 + wig, '#e08f3c'); P.p(cx + 9, top - 4, '#e08f3c'); P.r(cx + 5, top - 3, 5, 1, '#e08f3c'); P.r(cx + 4, top - 2, 7, 2, '#e08f3c');
+          P.p(cx + 5, top - 2, '#2a6a30'); P.p(cx + 9, top - 2, '#2a6a30'); P.p(cx + 7, top - 1, '#a35a1e');
+        }
+        return;
+      }
       P.a(0.3, function () { P.ell(cx + 7, cy + 7, 8, 1.5, '#1b0e05'); });
       P.ell(cx + 7, cy + 4, 7.5, 3.6, '#a35a1e'); P.ell(cx + 7, cy + 3.6, 6.8, 3, '#e08f3c'); P.r(cx + 4, cy + 1, 1, 3, '#b8661f'); P.r(cx + 7, cy + 1, 1, 3, '#b8661f'); P.r(cx + 10, cy + 2, 1, 2, '#b8661f');
       var hy = awake ? -2 : 0;

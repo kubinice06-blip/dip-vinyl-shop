@@ -55,6 +55,7 @@
 .ec-tcv .ec-want{position:absolute;left:0;top:0;z-index:2;margin:0;padding:0 3px;border-width:0 1px 1px 0;}
 .ec-tile[data-radio] .ec-tcv .ec-want{top:16px;}
 .ec-narrow .ec-tcv .ec-want{font-size:8px;line-height:12px;padding:0 2px;letter-spacing:0;}
+.ec-drawer.n12 .ec-want{font-size:12px;} .ec-drawer.n12 .ec-narrow .ec-tcv .ec-want{font-size:12px;line-height:14px;padding:0;letter-spacing:-.03em;} .ec-drawer.ec-bargain.n12 .ec-narrow .ec-chk{top:15px;}   /* 新牌桌：小字 12 px 以上；窄格（375×548 封面 51 px）縮邊距，勾往下移到籤底下才不會壓在「的」上 */
 .ec-th.ec-w .ec-thc::after{content:'';position:absolute;right:0;top:0;z-index:2;border-style:solid;border-width:0 11px 11px 0;border-color:transparent #d6337f transparent transparent;}
 .ec-free{flex:none;padding:0 5px;border:1px solid var(--win,#2e7d52);color:var(--win,#2e7d52);font:700 11px/18px var(--zh,sans-serif);letter-spacing:.04em;white-space:nowrap;}
 
@@ -115,6 +116,8 @@
 .ec-tcv{width:var(--ec-tile,72px);height:var(--ec-tile,72px);}
 .ec-tile.ec-lp .ec-tcv{transform:scale(.94);box-shadow:0 0 0 3px rgba(17,17,17,.35);}
 .ec-tile.sel .ec-tcv{outline:3px solid var(--gold,#b8860b);outline-offset:1px;}
+.ec-tile.own9 .ec-tcv img,.ec-tile.own9 .ec-stars{opacity:.45;}   /* 特價箱：背包裡已經有的那張（v143） */
+.ec-tile.own9 .ec-pt{padding:0 2px;letter-spacing:0;text-align:left;word-break:keep-all;}
 .ec-chk{position:absolute;right:0;top:0;z-index:3;width:18px;height:18px;font:700 13px/18px var(--mono,'Space Mono',monospace);text-align:center;color:#fff;background:var(--gold,#b8860b);}
 .ec-sv{font:700 11px var(--mono,'Space Mono',monospace);color:var(--win,#2e7d52);white-space:nowrap;}
 .ec-spick.poor{opacity:.35;}
@@ -195,6 +198,7 @@
 /* v7 畫面第三段（dev/v7/ui/PLAN.md §1-h）：櫃檯箱子裡壓過的那張剛好 6 星的那一軸實心（只有 v7 a3 的一趟才有 .s6）；撞主修的那一顆鈕底下小字 */
 .ec-stars b.s6{color:#fff;padding:0 4px;margin:0 -1px 0 -4px;}
 .ec-stars b.s6:first-child{margin-left:0;}
+html.v9c .ec-g4 .ec-stars.col b.s6{padding:0 3px;} html.v9c .ec-g4 .ec-stars.col b.s6:not(:first-child){margin:0 0 0 -1px;}   /* v143：四欄小格字擠，原本色塊壓到前一個數字 */
 .ec-stars b.s6.c{background:var(--c,#1f5fae);} .ec-stars b.s6.o{background:var(--o,#6a3fa0);} .ec-stars b.s6.h{background:var(--h,#c11628);}
 .ec-stars b.s6.pk{text-decoration:none;}
 .ec-sf.v7mj small{font-weight:700;}
@@ -241,6 +245,10 @@
 .ec-unwing .ec-unw>.r{animation:ecUnwR .6s cubic-bezier(.35,.05,.6,1) both;animation-delay:calc(300ms + var(--ec-unw,0ms));}
 .ec-unwing .ec-meta{animation:ecUnwIn .28s ease-out both;animation-delay:calc(720ms + var(--ec-unw,0ms));}
 .ec-unwing .ec-cv .v8t{animation:ecUnwPop .24s ease-out both;animation-delay:calc(860ms + var(--ec-unw,0ms));}
+/* v12（MERGED 26）：封面還沒到＝紙包一直輕輕抖、字先不出；到了才拿掉 .ec-unwait 從頭撕 */
+.ec-unwait .ec-unw{animation:ecUnwShake .42s ease-in-out infinite;}
+.ec-unwait .ec-unw>.l,.ec-unwait .ec-unw>.r,.ec-unwait .ec-unw .ec-pkv,.ec-unwait .ec-unw .ec-pkh,.ec-unwait .ec-unw .ec-pkbow,.ec-unwait .ec-unw .ec-pktag{animation:none;}
+.ec-unwait .ec-meta,.ec-unwait .ec-cv .v8t{animation:none;opacity:0;}
 @keyframes ecUnwShake{0%,100%{transform:none;}30%{transform:rotate(-2deg);}65%{transform:rotate(2deg);}}
 @keyframes ecUnwSnap{0%{opacity:1;}100%{opacity:0;transform:scale(1.15);}}
 @keyframes ecUnwL{0%{transform:none;opacity:1;}100%{transform:translateX(-75%) rotate(-16deg);opacity:0;}}
@@ -261,6 +269,7 @@
 .ec-two .ec-buy{width:100%;min-width:0;margin-top:0;padding-left:4px;padding-right:4px;}
 .ec-or{flex:none;align-self:flex-start;height:var(--ec-pkh,110px);display:flex;align-items:center;justify-content:center;width:18px;}
 .ec-or i{font-style:normal;writing-mode:vertical-rl;text-orientation:upright;font:700 13px/1 var(--zh,'Noto Sans TC','PingFang TC',sans-serif);letter-spacing:.18em;color:var(--gold-ink,#8a6508);}
+html.v9c .ec-pkpr{font-size:max(12px,calc(var(--ec-pkh,110px) * .09));padding:1px 4px;}   /* 價錢只寫在這張小貼紙上：新牌桌 12 級起 */
 /* v8.2 S4：帶籤效果句那幾則吐司（拆開、換籤、戰利品收下）：字斷在詞上、兩行平分（同 stalls.css .v8mint） */
 .lb-toast.v8got{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;}
 
@@ -277,3 +286,49 @@
 .ec-swap .ec-swl{min-width:0;color:var(--gray2,#666);}
 .ec-swap .lb-btn{flex:none;min-height:44px;padding:0 16px;font-size:13px;}
 .ec-swap.used .lb-btn{opacity:.45;}
+/* v12 P-4：特價箱下面那一塊＝那張的名字＋老闆那句（ui.js 給 p12 才有；高度固定，換一張不會跳） */
+.ec-line.p12{height:36px;white-space:normal;letter-spacing:0;}
+.ec-line.p12 .n{display:block;font-weight:700;color:var(--ink,#111);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ec-line.p12 .pt{display:block;color:#5a4a10;}
+.ec-line.p12.tip .n{font-weight:400;color:#666;}
+.ec-line.p12.max .n{color:#b35900;}
+.ec-p12 .ec-free,.ec-p12 .ec-pt,.ec-p12 .ec-stars.col{font-size:12px;} .ec-p12 .ec-stars.col b i{font-size:1em;}   /* 字 12 px 以上（總則 4；原本 10～11） */
+@media (max-width:371px){.ec-line.p12{height:52px;line-height:17px;}}
+.ec-wake .ec-tile,.ec-wake .ec-foot{opacity:.4;}
+.ec-p12 .ec-tile,.ec-p12 .ec-foot{transition:opacity .22s ease-out;}
+/* ---------- v12 M 線（S-10、S-13、S-14；只有新牌桌那一趟畫得出來的 class） ---------- */
+.ec-ttl.ec-ttl2{display:flex;flex-direction:column;justify-content:center;gap:1px;line-height:1.3;}
+.ec-ttl2 > span{overflow:hidden;text-overflow:ellipsis;letter-spacing:0;}
+@media (max-width:374px){.ec-ttl2 > span{font-size:13px;}}
+.ec-rot{font-size:12px;font-weight:400;letter-spacing:.02em;color:var(--gray2,#666);}
+/* v143：買不起、背包有得賣＝這顆帶你去櫃檯：白底黑框（可以按），不是黑塊（還不能買） */
+.ec-drawer.n12 .ec-togo{line-height:1.2;} .ec-drawer.n12 .ec-togo .ec-poor small{white-space:nowrap;}
+/* 不能按的一看就不是鈕：灰底、灰字、沒有黑塊（跟市集那幾攤 .st-pay:disabled 同一個樣子） */
+.ec-drawer.n12 .lb-btn.pri:disabled{opacity:1;background:#ececec;border-color:#c8c8c8;color:#5f5f5f;box-shadow:none;}
+.ec-drawer.n12 .ec-poor small{font-size:12px;opacity:1;}
+.ec-drawer.n12 .lb-btn .sub{font-size:12px;opacity:1;color:inherit;}
+.ec-drawer.n12 .ec-msg{color:#c25700;} .ec-drawer.n12 .ec-msg.ec-cnote.ok{color:var(--gray2,#555);}
+.ec-drawer.n12 .ec-bag,.ec-drawer.n12 .ec-rl,.ec-drawer.n12 .ec-pos,.ec-drawer.n12 .ec-pt,.ec-drawer.n12 .ec-rar:not(.ec-rbig){font-size:12px;}
+.ec-drawer.n12 .ec-plate{font-size:12px;letter-spacing:.02em;}
+.ec-drawer.n12 .ec-grid:not(.ec-g4) .ec-tile{gap:7px;}                /* 選中的框不壓到右邊的星數 */
+.ec-drawer.n12 .ec-sv{font-size:12px;} .ec-drawer.n12 .ec-g4 .ec-stars.col{font-size:12px;line-height:15px;gap:2px;letter-spacing:0;}
+.ec-drawer.n12 .ec-g4 .ec-tile{justify-content:flex-start;}
+.ec-drawer.n12 .ec-narrow .ec-stars b i{display:inline;margin-right:0;}   /* v12：三個數字前面都寫經冷硬（賣給老闆、委託那格；其他地方本來就寫） */
+.ec-drawer.n12 .ec-sv.ec-found small{font-size:12px;}
+.ec-drawer.n12 .ec-inf{font-size:12px;}
+.ec-pr12{flex:none;font:700 14px var(--mono,'Space Mono',monospace);color:var(--gold-ink,#8a6508);padding-right:4px;} .ec-pr12.no{color:var(--gray2,#666);}
+.ec-row.ec-rpick{padding-left:4px;padding-right:2px;}
+.ec-rbuy12,.ec-r2 .lb-btn{min-height:46px;}
+.ec-line.ec-cl .tx.bk12{display:flex;flex:1 1 auto;} .tx.bk12 .t{min-width:0;overflow:hidden;text-overflow:ellipsis;} .tx.bk12 .p{flex:none;font-weight:700;color:#c25700;}
+.ec-drawer .ec-s12{display:block;margin-top:2px;font:500 12px/1.35 var(--zh,'Noto Sans TC','PingFang TC',sans-serif);letter-spacing:.02em;white-space:pre-line;opacity:.92;}
+.ec-foot.two.n12 .lb-btn{flex-direction:column;gap:0;min-height:64px;}
+.ec-drawer.n12>.ec-foot{margin-top:auto;}                            /* 抽屜比內容高的時候（高螢幕）：鈕貼著底 */
+.ec-fx12{flex:none;margin:4px 0 0;padding:5px 8px;border-left:3px solid var(--gold,#b8860b);background:var(--cream,#fffbe9);font-size:13px;font-weight:700;line-height:1.45;color:var(--ink,#111);}
+.ec-askq i{font-style:normal;display:inline-block;}
+.lb-toast.ln12{white-space:pre-line;}
+/* v12：抽屜裡的小字 12 px 以上（這次免費、藝人、三軸；只給新牌桌） */
+html.v9c .ec-free,html.v9c .ec-ar{font-size:12px;} html.v9c .ec-stars.col{font-size:12px;} html.v9c .ec-stars.col b i{font-size:1em;}
+.ec-drawer.n12 .ec-line.ec-cl.mr12{justify-content:center;text-align:center;color:var(--gray2,#555);font-weight:700;}   /* 主線補：下面還有幾張（econ.js more9） */
+/* v143（審查 play2-5）：特價箱「電台」那張的籤、免費挑那頁劃掉的原價：12 級起 */
+html.v9c .ec-radio{font-size:12px;line-height:16px;}
+html.v9c .ec-pt.free s{font-size:12px;}

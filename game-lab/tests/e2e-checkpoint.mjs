@@ -113,7 +113,7 @@ async function runSize(browser, w, h) {
       const cps = await C(page, () => window.__lab.save.best.checkpoints.slice());
       const okCp = await pushUntil(page, () => !!document.querySelector('.lb-sheet.st-cp [data-cp]'));
       await sleep(400);
-      const opts = await C(page, () => [...document.querySelectorAll('.lb-sheet.st-cp [data-cp]')].map(b => [b.getAttribute('data-cp'), b.textContent]));
+      const opts = await C(page, () => [...document.querySelectorAll('.lb-sheet.st-cp [data-cp]')].map(b => [b.getAttribute('data-cp'), (b.querySelector('b') || b).textContent]));   // v12：新牌桌的鈕底下多一行小字，只比大字
       const cpTitle = await C(page, () => (document.querySelector('.lb-sheet.st-cp h3') || {}).textContent || '');
       await tapReady(page, '.lb-sheet.st-cp [data-cp="10"]');
       await page.waitForSelector('.lb-sheet.st-draft [data-dpick]', { timeout: 10000 }).catch(() => {});
@@ -195,15 +195,15 @@ async function runSize(browser, w, h) {
       await tapReady(page, '.lb-dq .lb-dqopt');
       const again = await waitScreen(page, 'duel', 15000);
       await duelReady(page, 20000);
-      const a = await C(page, () => ({ retry: window.__lab.run.retryLeft, safety: !!window.__lab.run.safety, pos: window.__lab.run.pos }));
-      // 再輸一次：照舊說情選單（兩顆）
+      const a = await C(page, () => ({ retry: window.__lab.run.retryLeft, safety: !!window.__lab.run.safety, pos: window.__lab.run.pos, v9: !!window.__lab.run.v9 }));
+      // 再輸一次：照舊說情選單（兩顆；新牌桌多「先回店裡準備」＝三顆，細節在 e2e-v12-s）
       await C(page, () => window.__lab.loseNext(1));
       await C(page, () => window.DipLabDuel.play({ i: 0, attr: 'c' }));
       await advanceUntil(page, () => !!document.querySelector('.lb-dq.hasmenu .lb-dqopt'), null, 40000);
       await sleep(400);
       const m2 = await C(page, () => ({ opts: [...document.querySelectorAll('.lb-dq .lb-dqopt')].map(b => b.textContent.trim()), tx: (document.querySelector('.lb-dq .tx') || {}).textContent || '' }));
       const ok = s0.safety && s0.pos === 1 && got && m.opts.length === 1 && m.opts[0].indexOf(x.safetyBtn) >= 0 && m.tx.indexOf(x.safety) >= 0 && m.retry === s0.retry && m.p && m.p.safety &&
-        again && a.retry === s0.retry && a.pos === 1 && m2.opts.length === 2 && m2.tx.indexOf(x.safety) < 0;
+        again && a.retry === s0.retry && a.pos === 1 && m2.opts.length === (a.v9 ? 3 : 2) && m2.tx.indexOf(x.safety) < 0;
       record(2, size, ok && !errs(page).length, `新帳號 ${JSON.stringify(s0)}；第 1 位輸 →「${m.tx}」鈕 ${JSON.stringify(m.opts)}、說情 ${s0.retry}→${m.retry}；再來一次 → ${again} ${JSON.stringify(a)}；再輸 → ${JSON.stringify(m2.opts)}「${m2.tx}」；${errTxt(page)}`);
     } catch (e) { record(2, size, false, 'error ' + e.message); }
     await ctx.close();

@@ -95,7 +95,7 @@
   // 假的 run：今晚的貨照 engine.newRun（同一個種子同一批貨）；特價箱先挑三張（今晚＝已經挑過），再補到包包張數、配件件數
   function makeRun(o) {
     if (o.mode === 'title') return null;
-    var r = E.newRun(C, { seedKey: o.seed, nightNo: 2, ace: o.ace, prologue: o.mode === 'prologue' });
+    var r = E.newRun(C, { seedKey: o.seed, nightNo: 2, ace: o.ace, prologue: o.mode === 'prologue', v9: o.v9 });   // v9＝'0'：?v9=0 那條舊規則的一趟（沒給＝照 content＝新牌桌）
     if (o.mode === 'night' || o.mode === 'duel') {
       var res = E.choose(r, C, { type: 'bargainPick', ids: r.shop.bargain.slice(0, 3) });
       if (!res.ok) H.errors.push('bargainPick ' + res.error);
@@ -112,7 +112,7 @@
   }
   function opts() {
     return { mode: QS.mode || 'night', seed: QS.seed || 'econ-harness', ace: QS.ace || 'hall',
-      money: QS.money != null ? +QS.money : 800, bag: QS.bag != null ? +QS.bag : 8, relics: QS.relics != null ? +QS.relics : 2 };
+      money: QS.money != null ? +QS.money : 800, bag: QS.bag != null ? +QS.bag : 8, relics: QS.relics != null ? +QS.relics : 2, v9: QS.v9 };
   }
   H.reset = function (o) {
     EC.close();

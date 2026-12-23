@@ -46,7 +46,7 @@
   var S = null;           // 這一列的狀態（同時只有一列）
 
   // 時間線（毫秒，正常速度）
-  var T0 = { cap: 1800, pop: 300, popGap: 110, arm: 900, fly: 1350, autoflip: 1500, flipGap: 150, lid: 1200, chestGap: 350, turn: 110,
+  var T0 = { cap: 1800, pop: 300, popGap: 110, arm: 900, fly: 1350, autoflip: 1500, flipGap: 150, lid: 1200, lidWait: 4000, chestGap: 350, turn: 110,
     tagWait: 650, tagPop: 420 };   // v8.1 R7（NOTES-U3）：帶籤那張最後翻、前面多停一下（tagWait：上一張翻開到它翻開）；籤 pop 一下（tagPop）之後才出第一次的小提示
   var GUARD = 300;                 // v8.1 R7：翻開之後這麼久（真的毫秒，不照速度）點封面不開唱片資訊（不跟自動翻牌搶同一下）
 
@@ -89,7 +89,7 @@
   function fxHTML(i, down) {
     if (!fxRow()) return '';
     var x = fxOf(i);
-    return (x ? '<div class="lt-tx ' + esc(x.k) + '"' + (down ? ' aria-hidden="true"' : '') + '>' + esc(x.line) + '</div>' : '') + '<i class="lt-sp" aria-hidden="true"></i>';
+    return (x ? '<div class="lt-tx ' + esc(x.k) + '"' + (down ? ' aria-hidden="true"' : '') + '>' + (x.html || esc(x.line)) + '</div>' : '') + '<i class="lt-sp" aria-hidden="true"></i>';
   }
   function tileUpInner(i) {
     var id = S.p.cards[i], c = card(id); if (!c) return '';
@@ -136,6 +136,7 @@
       t.innerHTML = tileUpInner(i);
       if (g && !A().rm) { t.classList.add('spark'); after(function () { t.classList.remove('spark'); }, 900); }
       if (!quiet) setTimeout(function () { t.classList.remove('arming'); }, GUARD);
+      if (!quiet && !S.spotted && H.spot) { S.spotted = true; H.spot(S.el); }   // v12：第一顆「收這張」亮起來那一刻
       // v8.1 R7：帶籤那張翻開＝籤 pop 一下（減少動態不 pop）；R2：pop 完出第一次的小提示（等點）
       if (tk) {
         var pop = !quiet && !A().rm;
@@ -157,10 +158,10 @@
       if (S.flipped[j]) return;
       if (tagAt(S.p.cards[j])) { last.push(j); return; }
       at = k++ * gap;
-      after(function () { flip(j); if (allFlipped()) whenAllUp(); }, at);
+      after(function () { ripe(j, function () { flip(j); if (allFlipped()) whenAllUp(); }); }, at);
     })(i);
     last.forEach(function (j, n) {
-      after(function () { flip(j); if (allFlipped()) whenAllUp(); }, (k ? at + Math.max(gap, ms('tagWait')) : 0) + n * gap);
+      after(function () { ripe(j, function () { flip(j); if (allFlipped()) whenAllUp(); }); }, (k ? at + Math.max(gap, ms('tagWait')) : 0) + n * gap);
     });
   }
   // 全部翻開之後：第一次出戰利品列，老闆提醒一次（save.seen.firstLoot；真的說了才記）。
@@ -238,7 +239,7 @@
       (pity ? '<span class="pt">' + esc(U('chestPity')) + '</span>' : '') + '<span class="cap">' + esc(U('chestOpen')) + '</span></button>';
   }
   function sheetHTML() {
-    var p = S.p, r = H.run(), title = S.enc ? S.enc.title : S.kind === 'chest' ? U('chestTitle') : U('lootTitle');
+    var p = S.p, r = H.run(), title = S.enc ? S.enc.title : S.kind === 'chest' ? U('chestTitle') : (H.lootTitle && H.lootTitle(!p.relicDone && (p.relics || []).length > 0)) || U('lootTitle');
     var bag = r && Array.isArray(r.bag) && !(S.enc && S.enc.mode !== 'bag') ? H.bagText(H.bagN ? H.bagN(r) : r.bag.length) : '';   // 切磋唱片櫃模式：包包不變，不寫張數
     var cards = p.cards && p.cards.length;
     return '<div class="hd"><h3>' + esc(title) + '</h3><span class="sub">' + esc(bag) + '</span></div>' +
@@ -247,7 +248,22 @@
         '<p class="note">' + esc(H.rewardNote()) + '</p>' : '') +
       footHTML();
   }
+  // v143：面板一開就先抓這一列的封面（原本翻開那一刻才抓：先看到一塊寫著專輯名的白方塊）；翻的時候最多等 1.2 秒（coverIn）
+  var PRE = {};
+  function preCovers() {
+    if (!H.coverUrl) return;
+    (S.p.cards || []).forEach(function (id) { var u = card(id) && H.coverUrl(card(id)); if (!u || PRE[u]) return; try { var im = new Image(); im.decoding = 'async'; im.src = u; PRE[u] = im; } catch (_) {} });
+  }
+  function coverIn(i) {
+    var c = S && card((S.p.cards || [])[i]), im = c && H.coverUrl && PRE[H.coverUrl(c)];
+    return !im || im.complete;
+  }
+  function ripe(i, fn, n) {                       // 圖還沒到：再等一下（一次 0.1 秒、最多 12 次）再翻
+    if (coverIn(i) || (n | 0) >= 12) { fn(); return; }
+    var me = S; after(function () { if (S === me) ripe(i, fn, (n | 0) + 1); }, 100);
+  }
   function render() {
+    preCovers();
     var html = sheetHTML();
     var s = H.sheet(html, 'reward lt-sheet ' + S.kind + (S.enc ? ' enc' : '') + (fxRow() ? ' v8fx' : ''));   // v8fx：這一列有帶籤那張的效果那一行（v8.1 R7；矮螢幕收緊間距）
     S.el = s;
@@ -315,7 +331,15 @@
       done(res);
     });
   }
+  // v143（新牌桌）：木箱還沒掀、唱片還蓋著就按到底下的「改拿配件／不收」＝先掀開、翻開給你看，這一下不算（試玩：打贏藏家連點，木箱一眼都沒看到就沒了）
+  function showFirst() {
+    if (!H.board12 || !H.board12() || !S || S.enc || allFlipped()) return false;
+    if (S.kind === 'chest' && !S.open) { groundTap(); openLid(); return true; }
+    flipAll(); if (allFlipped()) whenAllUp();
+    return true;
+  }
   function relicIt(rid) {
+    if (showFirst()) return;
     S.busy = true; sfx('select');
     H.relic(rid).then(function (res) {
       var r = H.run();
@@ -325,7 +349,8 @@
       done(res);
     });
   }
-  function skipIt() {
+  function skipIt(auto) {
+    if (!auto && showFirst()) return;
     S.busy = true;
     flipAll(true);
     var n = shelveAll();
@@ -455,7 +480,9 @@
       var d = S.money.filter(function (x) { return x.dare; })[0];
       if (d && !d.shown) { d.shown = true; H.toast(U('dareDone', { n: mt(out.dareCash) }), 'gold keep'); H.cashRise(d.from, d.to); }
     }, ms('pop'));
-    after(openLid, ms('lid'));
+    // v143（新牌桌）：上面寫「點一下掀開」就真的等你點；1.2 秒起蓋子自己晃一晃提醒，4 秒沒點才自己開（原本 1.2 秒就自己開了，手還沒伸過去）
+    if (H.board12 && H.board12()) { after(function () { var cr = S && !S.open && S.el && qs('.lt-crate', S.el); if (cr) cr.classList.add('nud'); }, ms('lid')); after(openLid, ms('lidWait')); }
+    else after(openLid, ms('lid'));
   }
   function openLid() {
     if (!S || S.kind !== 'chest' || S.open) return;
@@ -476,8 +503,8 @@
         flipAll(true);
         var ch = H.policy() || { type: 'skip' };
         if (ch.type === 'take' && S.p.cards.indexOf(ch.cardId) >= 0) takeIt(ch.cardId, qs('[data-pick="' + (W.CSS && CSS.escape ? CSS.escape(ch.cardId) : ch.cardId) + '"]', S.el));
-        else if (ch.type === 'relic') { S.busy = true; H.relic(ch.relicId, ch.dropRelicId).then(function (res) { if (!res) { S.busy = false; skipIt(); return; } shelveAll(); flushMoney(0); done(res); }); }
-        else skipIt();
+        else if (ch.type === 'relic') { S.busy = true; H.relic(ch.relicId, ch.dropRelicId).then(function (res) { if (!res) { S.busy = false; skipIt(true); return; } shelveAll(); flushMoney(0); done(res); }); }
+        else skipIt(true);
       }, 300);
     } catch (e) { console.error(e); }
   }

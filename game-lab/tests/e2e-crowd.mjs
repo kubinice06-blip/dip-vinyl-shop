@@ -37,7 +37,7 @@
 //   LC16 ?crowd=0：沒有走動的人；主線客人照新路線（in→frontleft→duelE）
 //   LC17 〔D〕過場卡（.cxcard）、樂歷頁開著時導演暫停
 //   LC18 標題回訪：0–1 位、y≥189 的停留點；點得到、泡泡不擠到旁邊
-//   LC19 第 3 位點老闆：小選單「聊聊」「賣給老闆」、沒有換王牌；聊聊＝C.ownerChat；點櫃檯＝直接賣
+//   LC19 第 3 位點老闆：小選單「聊聊」「賣給老闆」；換王牌照引擎說能不能換（舊牌桌第 3 位還不能；新牌桌兩位客人之間可以換同一派的另一張）；聊聊＝C.ownerChat；點櫃檯＝直接賣
 //   LC20 結帳：c-pay [264,224]、背對、拿著一張、老闆 busy；點櫃檯右半＝跟他聊、左半＝櫃檯
 //   TAPS e2e-taps #1／#4（?crowd=1＋freezeAt c-soul、c-hiphop）：停留點的人不搶點
 //   LC22 泡泡擺放（v8.5 X2；dev/v8/build/MAIN.md 第六輪、NOTES-U10）：第 8 位委託開著（seed 20261107、出貨數字），點不是委託那位的熟客，九個停留點、第一泡與最後一泡：
@@ -48,7 +48,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { createRequire } from 'module';
-import { launch, newPage, openTitle, Q, SIZES, record, results, sleep, seedRun, jsClick, waitScreen, tapHot, passLoot, prologueToDuel, duelReady, clearStall, tapReady } from './e2e-lib.mjs';
+import { launch, newPage, openTitle, Q, SIZES, record, results, sleep, seedRun, jsClick, waitScreen, tapHot, passLoot, prologueToDuel, duelReady, clearStall, tapReady, pickRelic } from './e2e-lib.mjs';
 import { loadLib, crowdStops as stopsOf } from '../tools/check-shops.mjs';
 
 const require = createRequire(import.meta.url);
@@ -241,7 +241,7 @@ async function lc1(browser, w, h, size) {
         cx: !!document.querySelector('.lb-sheet.cxcard'), lv: !!document.querySelector('.lb-sheet.level [data-lv]'), nx: !!document.querySelector('.lb-dq .nx.on') }));
       if (s.scr === 'night') { night = true; break; }
       if (s.one) await jsClick(page, '#panel > .lb-sheet.one [data-i="0"]');
-      else if (s.rel) await jsClick(page, '.lb-sheet.relics [data-r]');
+      else if (s.rel) await pickRelic(page);
       else if (s.cx) await jsClick(page, '.lb-sheet.cxcard .lb-btn[data-a=next]');
       else if (s.lv) await jsClick(page, '.lb-sheet.level [data-lv]');
       else if (s.nx) await jsClick(page, '.lb-dq');
@@ -473,10 +473,12 @@ async function lc5(browser, w, h, size) {
   const { ctx, page } = await openNight(browser, w, h);
   try {
     await quiet(page);
+    let walk = null, res = null, tries = 0;
+    for (; tries < 3 && !(res && res.who); tries++) {      // 沒點到人（機器慢，他走出那一格）＝重來，最多三次
+    if (tries) await quiet(page);
     await C(page, () => window.__lab.crowd.spawn('datou', 'c-soul', { ms: 300 }));
-    let walk = null; const t0 = Date.now();
+    walk = null; const t0 = Date.now();
     while (Date.now() - t0 < 8000) { const s = (await crowdSt(page)).slots.find(x => x.on); if (s && s.walking && s.y >= 160) { walk = s; break; } await sleep(40); }
-    let res = null;
     if (walk) {
       await C(page, () => { window.__calls = []; });
       const hot = await tapPerson(page, walk.slot);
@@ -490,6 +492,7 @@ async function lc5(browser, w, h, size) {
       await sleep(2000 / K + 900);
       const s3 = (await crowdSt(page)).slots.find(x => x.slot === walk.slot);
       res = { hot: hot && hot.id, stopped: !!(s1 && s2 && !s1.walking && s1.x === s2.x && s1.y === s2.y), who: c1 && c1.who, face, talk, resumed: !!(s3 && (s3.walking || (s3.at && s3.at !== 'c-soul') || s3.phase === 'out' || !s3.on)), s3: s3 && { at: s3.at, stop: s3.stop, phase: s3.phase, walking: s3.walking } };
+    }
     }
     // 腳底 y<150：點下去不開聊天。等一位自然走在後走道（換排、出門）；等不到就把人擺到後走道（leaving）
     await quiet(page);
@@ -510,7 +513,7 @@ async function lc5(browser, w, h, size) {
     }
     const e = errs(page);
     record('LC5', size, res && res.hot && res.stopped && res.who === 'datou' && res.face && res.talk && res.resumed && hiRes && hiRes.gone === true && !hiRes.chat && !hiRes.acts.some(x => /^talk:/.test(x)) && !e.length,
-      `點走動中的大頭（${walk ? walk.x + ',' + walk.y : '沒走'}）：${JSON.stringify(res)}；腳底 y<150（${JSON.stringify(hiRes)}）` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
+      `點走動中的大頭（${walk ? walk.x + ',' + walk.y : '沒走'}${tries > 1 ? '；第 ' + tries + ' 次才點到' : ''}）：${JSON.stringify(res)}；腳底 y<150（${JSON.stringify(hiRes)}）` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
   } catch (err) { record('LC5', size, false, 'error ' + err.message); }
   await ctx.close();
 }
@@ -930,7 +933,7 @@ async function lc19(browser, w, h, size, o = {}) {
   const { ctx, page } = await openNight(browser, w, h, { seed: Object.assign({ idx: 2, seen: o.shot ? TIPS_SEEN : {} }, o.shot ? { ownAces: ['pearl'] } : {}), settle: 3500, dpr: o.dpr || 1 });
   try {
     await quiet(page);
-    const sw = await C(page, () => window.DipLabEngine.canSwitchAce(window.__lab.run, window.DipLabContent));
+    const [tier3, same3] = await C(page, () => { const E = window.DipLabEngine, a = [window.__lab.run, window.DipLabContent]; return [!!E.canSwitchAce(...a), !!E.canSwapAce(...a)]; });   // 換流派（只有開打前）、換同一派的另一張（新王牌才有）
     const oh = await tapHot(page, h => h.id === 'owner');
     await page.waitForSelector('.lb-sheet.float.owner', { timeout: 3000 }).catch(() => {});
     await sleep(500);
@@ -947,8 +950,8 @@ async function lc19(browser, w, h, size, o = {}) {
     const st = await C(page, () => ({ acts: window.__acts.map(x => x.a), menu: !!document.querySelector('.lb-sheet.float.owner') }));
     const e = errs(page);
     const keys = (menu || []).map(x => x.split(':')[0]);
-    record('LC19', size, !sw && oh && keys.includes('talk') && keys.includes('osell') && !keys.includes('swap') && c && c.who === 'owner' && okText && b && b.who === '老闆' && ch && drawer && !st.menu && st.acts[0] === 'counter' && !e.length,
-      `第 3 位點老闆：小選單 ${JSON.stringify(menu)}；聊聊 →「${c && c.text}」（C.ownerChat ${okText}、名字行 ${b && b.who}）；點櫃檯 → ${st.acts.join()}、直接開賣 ${drawer}、沒有選單 ${!st.menu}` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
+    record('LC19', size, !tier3 && oh && keys.includes('talk') && keys.includes('osell') && keys.includes('swap') === same3 && c && c.who === 'owner' && okText && b && b.who === '老闆' && ch && drawer && !st.menu && st.acts[0] === 'counter' && !e.length,
+      `第 3 位點老闆（換流派 ${tier3}、換同一派另一張 ${same3}）：小選單 ${JSON.stringify(menu)}；聊聊 →「${c && c.text}」（C.ownerChat ${okText}、名字行 ${b && b.who}）；點櫃檯 → ${st.acts.join()}、直接開賣 ${drawer}、沒有選單 ${!st.menu}` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
   } catch (err) { record('LC19', size, false, 'error ' + err.message); }
   await ctx.close();
 }
@@ -1469,7 +1472,7 @@ async function lc15(browser, w, h, size) {
 }
 
 // ===================================================================================== LC21 想切磋的熟客不打擾（v6 第 3 條，店主 11-28）
-//   (a) 他不會自己上對戰台：邀請開著逛 6 秒（遊戲 24 秒），每個取樣他都不在 duelE 38 格內、f 一直是主線客人站在對戰台、導演沒有把 f 交給他（enc 空）、
+//   (a) 他不會自己上對戰台：邀請開著逛 4.5 秒（遊戲 18 秒；他總共待 7 秒多，看太久就來不及點他），每個取樣他都不在 duelE 38 格內、f 一直是主線客人站在對戰台、導演沒有把 f 交給他（enc 空）、
 //       老闆沒講切磋提示、沒有吐司；點他聊天＝泡泡＋邀請面板（切磋選項）；選「來一盤」才開打，對決橫條上是他本人
 //   (b) 不點他：他照停留時間逛完出門（推門出去）→ 邀請收尾 lapsed、記號收掉、他不講「沒理他」那句、主線客人照站
 async function lc21(browser, w, h, size) {
@@ -1482,7 +1485,7 @@ async function lc21(browser, w, h, size) {
       const main0 = await waitMainAtTable(page, 0, 14000);
       await C(page, () => { window.__cs = []; window.__csMs = 100; });
       const tW = await C(page, () => Date.now());
-      await sleep(6000);
+      await sleep(4500);
       await C(page, () => { window.__csMs = 200; });
       const S = (await cs(page)).filter(x => x.t >= tW), ml = await mainLook(page);
       const near = S.filter(x => x.sl.some(q => q.w === who && !q.h && q.x != null && dist([q.x, q.y], SP.duelE) < 38)).length;
@@ -1501,7 +1504,7 @@ async function lc21(browser, w, h, size) {
       const okFight = F.yes && F.ready && J(F.look) === J(R.look) && F.st.pend === 'fighting' && F.top.includes(fillTx(CT.crowdUi.encTop, { name: R.name }));
       const e = errs(page);
       record(tag, size, okWait && okTalk && okFight && !e.length,
-        `${R.name}邀請開著逛 6 秒（${S.length} 個取樣）：離對戰台 <38 格 ${near} 次、f 不在 duelE ${fOff} 次、f 是主線客人 ${J(lk) === J(ml)}、導演 enc ${J(cr.enc)} want ${J(cr.want)}、老闆提示 ${ownerSaid}、吐司 ${toasts}、邀請 ${sp0.spar && sp0.spar.state}；` +
+        `${R.name}邀請開著逛 4.5 秒（${S.length} 個取樣）：離對戰台 <38 格 ${near} 次、f 不在 duelE ${fOff} 次、f 是主線客人 ${J(lk) === J(ml)}、導演 enc ${J(cr.enc)} want ${J(cr.want)}、老闆提示 ${ownerSaid}、吐司 ${toasts}、邀請 ${sp0.spar && sp0.spar.state}；` +
         `點他聊天：${o.chat && o.chat.text}／面板 ${o.ok}（${o.info && o.info.btn.map(b => b.a).join(',')}）；來一盤 → 開打 ${F.ready}、橫條上是他 ${J(F.look) === J(R.look)}、頂欄「${F.top.replace(/\s+/g, ' ').slice(0, 20)}」` + (e.length ? '；錯 ' + e.slice(0, 3).join(' | ') : ''));
     } catch (err) { record(tag, size, false, 'error ' + err.message); }
     await ctx.close();

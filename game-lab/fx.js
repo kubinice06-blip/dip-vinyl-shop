@@ -300,6 +300,7 @@
     src.start(t0, Math.random() * 0.5); src.stop(t0 + d + 0.05);
     return src;
   }
+  const volOf = o => (o && o.q > 0 ? Math.min(1, o.q) : 1);   // 音量倍率（沒給＝1）
   const NOTE = { C4: 261.63, E4: 329.63, G4: 392.0, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, B5: 987.77, C6: 1046.5, D6: 1174.66, E6: 1318.51 };
 
   const SFX = {
@@ -307,13 +308,14 @@
     tick(c) { tone(c, { type: 'square', f: 880, d: 0.025, g: 0.12, a: 0.001 }); },
     select(c) { tone(c, { type: 'triangle', f: 440, f2: 660, d: 0.07, g: 0.3, a: 0.003 }); },
     // 低頻本體照 SPEC；另外疊一點 250 Hz 以上的泛音／噪音，手機喇叭才聽得到（手機喇叭 250 Hz 以下幾乎不出聲）
-    slam(c) { tone(c, { f: 60, f2: 40, d: 0.12, g: 0.65, a: 0.002 }); noise(c, { d: 0.03, g: 0.35, filter: { type: 'highpass', f: 2000 } }); noise(c, { d: 0.05, g: 0.45, filter: { type: 'bandpass', f: 500, q: 0.8 } }); tone(c, { type: 'square', f: 240, f2: 160, d: 0.09, g: 0.4, filter: { type: 'lowpass', f: 1600 } }); },
+    // o.q＝音量倍率（0–1；v12 D-9 對決裡兩張撞上：扣越多越大聲；沒給＝原本的音量）
+    slam(c, o) { const q = volOf(o); tone(c, { f: 60, f2: 40, d: 0.12, g: 0.65 * q, a: 0.002 }); noise(c, { d: 0.03, g: 0.35 * q, filter: { type: 'highpass', f: 2000 } }); noise(c, { d: 0.05, g: 0.45 * q, filter: { type: 'bandpass', f: 500, q: 0.8 } }); tone(c, { type: 'square', f: 240, f2: 160, d: 0.09, g: 0.4 * q, filter: { type: 'lowpass', f: 1600 } }); },
     // 落針：90 Hz 的「咚」手機喇叭放不出來，疊一個 250 Hz 以上的短「叩」（三角波＋中頻噪音）
     needle(c) { noise(c, { d: 0.04, g: 0.35, filter: { type: 'bandpass', f: 3000, q: 1.2 } }); tone(c, { f: 90, d: 0.06, g: 0.5, a: 0.002 }); tone(c, { type: 'triangle', f: 340, f2: 210, d: 0.06, g: 0.34, a: 0.002 }); noise(c, { d: 0.035, g: 0.3, filter: { type: 'bandpass', f: 900, q: 1 } }); },
     readHit(c, o) { const k = (o && o.oct) || 1; [NOTE.C5, NOTE.E5, NOTE.G5].forEach((f, i) => tone(c, { type: 'triangle', f: f * k, t: i * 0.04, d: 0.14, g: 0.32 })); },
     feintHit(c) { tone(c, { type: 'sawtooth', f: 400, f2: 90, d: 0.22, g: 0.25, a: 0.003, filter: { type: 'lowpass', f: 2400 } }); noise(c, { d: 0.2, g: 0.18, filter: { type: 'bandpass', f: 1800, f2: 500, q: 0.8 } }); },
     scratch(c) { tone(c, { type: 'sawtooth', f: 300, f2: 120, d: 0.14, g: 0.16, a: 0.003, filter: { type: 'lowpass', f: 2000 } }); noise(c, { d: 0.12, g: 0.12, filter: { type: 'bandpass', f: 1500, f2: 600, q: 0.8 } }); },
-    hurt(c) { tone(c, { f: 110, d: 0.18, g: 0.5 }); tone(c, { type: 'square', f: 55, d: 0.08, g: 0.25 }); tone(c, { type: 'square', f: 220, f2: 110, d: 0.14, g: 0.38, filter: { type: 'lowpass', f: 1800 } }); noise(c, { d: 0.06, g: 0.3, filter: { type: 'bandpass', f: 800, q: 0.9 } }); },
+    hurt(c, o) { const q = volOf(o); tone(c, { f: 110, d: 0.18, g: 0.5 * q }); tone(c, { type: 'square', f: 55, d: 0.08, g: 0.25 * q }); tone(c, { type: 'square', f: 220, f2: 110, d: 0.14, g: 0.38 * q, filter: { type: 'lowpass', f: 1800 } }); noise(c, { d: 0.06, g: 0.3 * q, filter: { type: 'bandpass', f: 800, q: 0.9 } }); },
     mirror(c) { tone(c, { f: 720, d: 0.06, g: 0.5, a: 0.001 }); },
     faceChange(c) { SFX.feintHit(c); tone(c, { type: 'square', f: 220, t: 0.06, d: 0.07, g: 0.15 }); tone(c, { type: 'square', f: 220, t: 0.2, d: 0.07, g: 0.15 }); },
     ko(c) { tone(c, { f: 300, f2: 80, d: 0.5, g: 0.6, a: 0.005, lin: true }); },
@@ -620,11 +622,11 @@
     return fin(anim(el, kf, { duration: ms, easing: 'linear' }), ms);
   }
   // 打擊停頓：整個畫面的動畫凍住 ms（WAAPI＋CSS 動畫都暫停）
-  function hitStop(ms) {
+  function hitStop(ms, once) {
     ms = ms || 90;
     let list = [];
     try { list = document.getAnimations().filter(a => a.playState === 'running'); list.forEach(a => a.pause()); } catch (_) {}
-    return new Promise(r => setTimeout(() => { list.forEach(a => { try { a.play(); } catch (_) {} }); r(); }, ms / sp()));
+    return new Promise(r => setTimeout(() => { list.forEach(a => { try { if (!once || a.playState === 'paused') a.play(); } catch (_) {} }); r(); }, ms / sp()));   // once（新牌桌 v12 D-9）：停頓中被直接做完的（點一下跳過）不再放一次；沒給＝照舊
   }
   function flash(color, ms) {
     ms = ms || 120;
@@ -794,6 +796,8 @@
   //   → 約 960 ms 蓋滿：onCovered() →「！」收掉 → 1000 ms 黑條往兩邊退開（鏡頭還在收最後一段）→ 約 1420 ms 收掉、resolve。
   //   掃進來的時候縫隙裡看得到店內畫面往上收，退開時已經是兩個對決者的橫條＋盤面 → 讀起來是同一個動作。
   //   減少動態：不閃、不掃，「！」300 ms 後 onPush（鏡頭由舞台改 150 ms 淡入淡出），600 ms resolve。
+  //   v12 D-9：opts.onShut＝黑條合起來那一刻（ui.js 配一聲 slam、舞台晃一下）；opts.card＝[一行, 一行]（達人登場）：全黑時一行一行打上白字、
+  //     每一行叫一次 opts.onCard(i)，停 cardMs（預設 560）才推鏡頭。沒給就跟原本一模一樣
   const ENC2_CSS = `
   .enc2{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482000;pointer-events:none;overflow:hidden;}
   .enc2.inhost{position:absolute;z-index:60;}
@@ -812,6 +816,11 @@
   @keyframes enc2OutR{to{transform:translateX(101%);}}
   @keyframes enc2OutL{to{transform:translateX(-101%);}}
   .enc2.soft{background:#000;opacity:0;transition:opacity .15s;} .enc2.soft.on{opacity:.85;}
+  .enc2 .cd{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-family:'Noto Sans TC','PingFang TC','Heiti TC',sans-serif;font-weight:900;white-space:nowrap;}
+  .enc2 .cd b{display:block;opacity:0;font-size:26px;line-height:34px;letter-spacing:.3em;text-indent:.3em;}
+  .enc2 .cd b+b{font-size:44px;line-height:58px;letter-spacing:.08em;text-indent:.08em;}
+  .enc2 .cd b.on{opacity:1;animation:enc2Cd .16s steps(4,end) 1;}
+  @keyframes enc2Cd{0%{opacity:0;transform:scale(2.2);}60%{opacity:1;transform:scale(.94);}100%{opacity:1;transform:scale(1);}}
   `;
   function encounter2(targetEl, opts) {
     opts = opts || {};
@@ -825,10 +834,10 @@
       try { if (getComputedStyle(targetEl).position === 'static') targetEl.style.position = 'relative'; } catch (_) {}
       targetEl.appendChild(ex);
     }
-    sfx('bell');
+    api.sfx('bell');
     if (reducedMotion()) {
       return (async () => {
-        await t(300); call(opts.onPush); await t(300); if (ex) ex.remove(); call(opts.onCovered);
+        await t(300); call(opts.onShut); call(opts.onPush); await t(300); if (ex) ex.remove(); call(opts.onCovered);
       })();
     }
     // v3（O2／ART-03）：opts.host（#stage）有給，黑條就只蓋在舞台裡、跟著舞台一起收；盤面從下方滑入全程看得到。
@@ -841,7 +850,18 @@
     return (async () => {
       await t(150); ov.classList.add('flash');
       await t(30); ov.classList.add('in');
-      await t(360); call(opts.onPush);
+      await t(360); call(opts.onShut);
+      const card = Array.isArray(opts.card) ? opts.card.filter(Boolean) : [];
+      if (card.length) {
+        const cd = document.createElement('div'); cd.className = 'cd';
+        card.forEach(x => { const b = document.createElement('b'); b.textContent = x; cd.appendChild(b); });
+        ov.appendChild(cd);
+        const ms = opts.cardMs || 560, gap = Math.min(220, ms / (card.length + 0.5));
+        for (let i = 0; i < card.length; i++) { if (!i) await t(60); cd.children[i].classList.add('on'); if (typeof opts.onCard === 'function') call(() => opts.onCard(i)); await t(gap); }
+        await t(Math.max(0, ms - 60 - gap * card.length));
+        cd.remove();
+      }
+      call(opts.onPush);
       await t(40); if (ex) ex.remove(); call(opts.onCovered);
       ov.classList.remove('flash', 'in'); ov.classList.add('out');
       await t(380); ov.remove();
@@ -866,7 +886,7 @@
       let done = false, t1 = 0, t2 = 0;
       const t0 = Date.now();
       const fin = () => { if (done) return; done = true; clearTimeout(t1); clearTimeout(t2); m.remove(); document.body.classList.remove('boss-shake'); r(); };
-      const out = () => { if (done) return; m.classList.add('out'); clearTimeout(t2); t2 = setTimeout(fin, 450); };
+      const out = () => { if (done || (o.once && t2)) return; m.classList.add('out'); clearTimeout(t2); t2 = setTimeout(fin, 450); };   // o.once（新牌桌）＝只算第一下：連點的人原本每一下都重新等，下半頁一直空白
       const swallow = e => { e.stopPropagation(); e.preventDefault(); if (o.tapToClose !== false && Date.now() - t0 > 600) out(); };
       ['click', 'pointerdown', 'touchstart'].forEach(k => m.addEventListener(k, swallow, { passive: false }));
       t1 = setTimeout(out, 1850);

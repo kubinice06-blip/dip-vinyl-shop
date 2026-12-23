@@ -42,7 +42,7 @@
 //   15 出貨的規則卡（第 6 行、頁尾 1／3／2、不寫翻面段、不捲）、標題沒有試做章與跳過鈕、序章 O12／O14 換張數句、L6、開局包包前 5 張＝giftsOf
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
 import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, noScroll, scrollOk, duelReady, tapAt, hitPoint,
-  seededContinue, seedRun, watchSay, tapHot, longPress, infoOpen, closeInfo, openTitle, prologueToDuel, advanceUntil } from './e2e-lib.mjs';
+  seededContinue, seedRun, watchSay, tapHot, longPress, infoOpen, closeInfo, openTitle, prologueToDuel, advanceUntil, pickRelic } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.APEX_ONLY || '').split(',').filter(Boolean).map(Number);
@@ -526,7 +526,7 @@ async function runSize(browser, w, h) {
       if (card) await jsClick(page, '#panel > .lb-sheet.one [data-i="0"]');
       const relic = await advanceUntil(page, () => !!document.querySelector('.lb-sheet.relics [data-r]'), null, 40000);
       await sleep(450);
-      if (relic) await jsClick(page, '.lb-sheet.relics [data-r]');
+      if (relic) await pickRelic(page);
       await watchSay(page);                                                    // 老闆那句在來客畫面一畫出來就說：先包好
       await page.evaluate(() => { const st = window.__lab.stage, o = st.say; window.__sayT = []; window.__toasts.length = 0;   // 老闆每句的時間（泡泡要等那句說完）；吐司從這裡起算
         st.say = function (id, t) { if (t) window.__sayT.push([performance.now(), String(t)]); return o.apply(this, arguments); }; });

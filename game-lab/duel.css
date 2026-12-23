@@ -352,10 +352,17 @@
 .dl .nmrow.tight2>.ttl{display:none}
 /* 第 A 波 4：險勝章（.close）、連勝小章（.chip） */
 /* 險勝：金色章（ui.js endText 給 cls "gold close"） */
+.dl.v9b .dl-fx .fl.lg{font-size:21px}.dl.v9b .dl-fx .fl.xl{font-size:29px;line-height:1.05}   /* v12 D-9：扣 3–4、5 以上，飄的數字大一號、兩號 */
+.dl.v9b .kost.xl{padding:14px 18px 12px;border-width:4px}
+.dl.v9b .kost.xl b{font-size:var(--ks,52px);letter-spacing:.14em;text-indent:.14em}
+.dl.v9b .kost.xl small{font-size:15px;margin-top:8px}
+.dl.v9b .kost.xl .chip{font-size:14px;line-height:22px;padding:0 10px;margin-top:9px}
+.dl.v9b .kost .tap{font-size:12px}
 .dl .kost.close b{letter-spacing:.24em}
 /* 打完的大章停住等點（12-10 店主試玩回饋六）：章底下一行「點一下繼續 ▼」（跟結果框停住那行同一個樣子） */
 .dl .kost .tap{display:none;margin:7px 0 0;font:700 11px/1.3 var(--dl-zh);letter-spacing:.06em;color:var(--gray2,#555)}
 .dl .kost.wait .tap{display:block}
+.dl.v9b .kost .tap{font-size:12px}
 .dl .kost.wait .tap i{display:inline-block;font-style:normal;animation:rcBob 1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){ .dl .kost.wait .tap i{animation:none} }
 .dl .kost .chip{display:inline-block;margin-top:7px;font:700 12px/18px var(--dl-zh);font-style:normal;letter-spacing:.08em;color:#fff;background:var(--gold,#b8860b);padding:0 8px;border:1px solid var(--ink,#111)}
@@ -556,7 +563,7 @@
 .dl .tile .v7c .n .w{font:700 11px/15px var(--dl-mono);color:#c11628;margin-left:1px;letter-spacing:-.04em}   /* 聽膩：星數（已經扣過）旁紅字 −n */
 .dl .tile .v7c .n.s6 .w{color:#fff}
 .dl .tile .v7c .n .al{width:6px;height:6px;border-radius:50%;background:#f2c200;box-shadow:0 0 0 1px #6b5600;margin-left:3px}   /* 再出一次就膩 */
-.dl .tile .v7c .pz{display:block;font:700 11px/13px var(--dl-zh);background:#f0c75e;color:#111}   /* 唱片醫生壓過 */
+.dl .tile .v7c .pz{display:block;font:700 11px/13px var(--dl-zh);background:#f0c75e;color:#111} html.v9c .dl .tile .v7c .pz{font-size:12px}   /* 唱片醫生壓過 */
 /* ---- 王牌能力框縮窄（裁定 13）：左緣對齊你那格（duel.js placeApex 定 left／width），註腳自己一行、「發動」整寬 ---- */
 .dl .apx-box.v7n{padding:6px 10px 8px}
 .dl .apx-box.v7n .tx,.dl .apx-box.v7n .enc{line-height:1.38}
@@ -635,6 +642,7 @@
 .dl.v9b .dl-t{--bt:calc(var(--tp) + var(--lp,0px) + var(--v9rh,128px) + var(--v9g,12px))}
 .dl.v9b .slot.pre.v9x{display:none}
 /* 他手上的封套一排：三張正方形、整張屬性色寫全名；舉的推高 16、3 px 黑框＋底下影子＋小旗；也可能＝虛線框＋白底虛線小旗；這一手不會出的＝封套縮小變淡、上面一個灰字小籤「這手不出」（小籤不跟著淡） */
+.dl.v9b:not(.v9open) .v9s .bk:not(.none):not(.real){pointer-events:auto;cursor:help}   /* v12：點封套＝跳一句這張是什麼（duel.js backTap） */
 .dl.v9b .v9s{position:absolute;left:12px;right:12px;top:calc(var(--tp) + var(--lp,0px));height:var(--v9rh,128px);display:flex;justify-content:center;align-items:flex-end;z-index:2;pointer-events:none}
 .dl.v9b .v9s .bk{position:relative;flex:none;width:var(--v9sl,100px);height:var(--v9sl,100px);transition:transform .2s cubic-bezier(.2,.7,.3,1),opacity .2s}
 .dl.v9b .v9s .bk+.bk{margin-left:var(--v9sg,20px)}
@@ -679,17 +687,24 @@
 /* 手牌屬性標（寬 30、字 12）＋底下的詞（30×17、12 級字）＋留給「本」的一格（.v9h 佔位不畫；D17） */
 .dl.v9b .tile .v7c{width:30px;box-shadow:none}
 .dl.v9b .tile .v7c>b{box-shadow:0 0 0 1px #fff}
-.dl.v9b .tile .v7c .a{font-size:12px;line-height:15px}
+.dl.v9b .tile .v7c .a{font-size:12px;line-height:17px}   /* v12 S06：15 高的格子把「經典」「冷門」下緣切掉一點 */
 .dl.v9b .tile .v7c .n{height:16px;font-size:14px;line-height:16px}
 .dl.v9b .v9w{display:block;height:17px;margin-top:2px;font:700 12px/13px var(--dl-zh);text-align:center;letter-spacing:0;white-space:nowrap;border:2px solid transparent}
 .dl.v9b .v9w.win{background:var(--v9win);border-color:var(--v9win);color:#fff}
-.dl.v9b .v9w.tie{background:var(--v9tie);border-color:var(--v9tie);color:#222}
+.dl.v9b .v9w.tie,.dl.v9b .v9w.hard{background:var(--v9tie);border-color:var(--v9tie);color:#222}   /* 難剋（v12）＝顏色剋得到、星數不夠：跟比星同一個灰 */
 .dl.v9b .v9w.lose{background:#fff;border-color:var(--v9org);color:var(--v9org)}
 .dl.v9b .v7c.z10,.dl.v9b .v9tab .tl.z10{box-shadow:0 0 0 2px var(--gold,#b8860b)}   /* v10：王牌（Zodiac）讓這張換一個屬性就剋得到——屬性標換成那個屬性，外框描金 */
 .dl.v9b .v9w.unk{background:#fff;border-color:#222;color:#222}
 .dl.v9b .v9w.d{border-style:dashed}
-.dl.v9b .v9w.win.d,.dl.v9b .v9w.tie.d{border-color:var(--ink,#111)}
+.dl.v9b .v9w.win.d,.dl.v9b .v9w.tie.d,.dl.v9b .v9w.hard.d{border-color:var(--ink,#111)}
+/* v12：他什麼都沒說的那一手，最右邊那張上面寫「他沒說，自己猜」（duel.js layoutHand） */
+.dl.v9b .v9nosay{position:absolute;z-index:70;height:22px;background:rgba(255,255,255,.94);color:var(--gray2,#666);font:500 13px/22px var(--dl-zh);text-align:center;letter-spacing:0;white-space:nowrap;overflow:hidden;pointer-events:none}
+.dl.v9b .v9nosay[hidden]{display:none}
 .dl.v9b .v9h{display:block;height:17px;margin-top:2px;visibility:hidden}
+.dl.v9b .v9w0{display:block;height:17px;margin-top:2px;visibility:hidden}.dl.v9b .tile .v9w0.d{height:18px}   /* v12：教學還沒教到的詞，那一格空著（duel.js v9WordPair） */
+/* v12 D-12：虛線那條往左右各長 1、上下各多半格，虛線不壓到字；王牌換屬性的那圈金框只包有字的地方（「本」那格空位收掉，不留空的下半截） */
+.dl.v9b .tile .v9w.d{height:18px;line-height:14px;margin-left:-1px;margin-right:-1px}
+.dl.v9b .v7c.z10 .v9h{display:none}
 .dl.v9b .tile .v9aw{position:absolute;left:0;top:15px;z-index:2;width:30px;pointer-events:none}
 .dl.v9b .tile .v9aw .v9w{box-shadow:0 0 0 1px #fff}
 /* 12 級字以上（v9 總則）：出牌前看得見的小字在新牌桌放到 12（舊畫面不動）。結果框、上一手面板那幾行留給 Reveal 那一段 */
@@ -698,10 +713,22 @@
 .dl.v9b .tile .enctag,.dl.v9b .tile.apx .apxs{font-size:12px;line-height:16px}
 .dl.v9b .tile .enctag,.dl.v9b .tile .enctag.long{font-size:12px;line-height:14px;padding:1px 2px;letter-spacing:0;white-space:normal;word-break:keep-all}   /* 王牌格 64–80：放不下就兩行（duel.js 在「→」後面給換行點） */
 .dl.v9b .hint .sealst{font-size:12px;line-height:15px}
-.dl.v9b .cv.noimg{font-size:12px}
+.dl.v9b .cv.noimg{font-size:12px;word-break:normal;overflow-wrap:anywhere}
 .dl.v9b .lastplay .lpw,.dl.v9b .lastplay .lpk,.dl.v9b.short .lastplay .lpw,.dl.v9b.compact .lastplay .lpw,.dl.v9b.roomy .lastplay .lpw{font-size:12px;line-height:14px}
 .dl.v9b.short .lastplay .lpn,.dl.v9b.compact .lastplay .lpn{font-size:12px;line-height:14px}
-.dl.v9b .lastplay .lpn .v8t.lp{font-size:12px;line-height:14px}
+.dl.v9b .lastplay .lpn .v8t.lp{font-size:12px;line-height:14px;flex:none}
+.dl.v9b .lastplay .lpn .v8t.lp ~ .nar{flex:0 1 auto;min-width:0}   /* 有小籤的那張：讓的是藝人名，籤不切（原本 360 寬「近全新」只剩「近全」） */
+/* v12 D-12：「上一手」專輯名的下緣（y、g、p）以前被切：字整塊往上、名字那行的框往下多留 2 px */
+.dl.v9b .dl-t .lastplay .lpt{position:relative;top:-1px}
+.dl.v9b .dl-t .lastplay .lpw{height:14px}
+.dl.v9b .dl-t .lastplay .lpn{padding-bottom:2px;margin-bottom:-2px}
+/* D-5（v12）：上一手那一列也寫藝人：藝人（粗）先放完，剩下的給《專輯》；字框往下多 2 px（g、y 的尾巴原本被切掉） */
+.dl.v9b .lastplay .lpn{display:flex;letter-spacing:0;padding-bottom:2px;margin-bottom:-2px}
+.dl.v9b .lastplay .lp.p .lpn{justify-content:flex-end}
+.dl.v9b .lastplay .lpn .nar{flex:none;overflow:hidden;text-overflow:ellipsis;padding-bottom:2px;margin-bottom:-2px}
+.dl.v9b .lastplay .lpn .nal{flex:0 1 auto;font-weight:400}
+.dl.v9b.short .lastplay .lpw,.dl.v9b.short .lastplay .lpk,.dl.v9b.short .lastplay .lpn,.dl.v9b.compact .lastplay .lpw,.dl.v9b.compact .lastplay .lpk,.dl.v9b.compact .lastplay .lpn{line-height:13px}   /* 矮的那兩級：兩行各少 1，字尾不碰到下框線 */
+.dl.v9b.short .lastplay .lpn,.dl.v9b.compact .lastplay .lpn{position:relative;top:-1px}
 /* ---- 打開一張牌（.dl.v9open；duel.js renderV9Open／sizeBoardV9 的 --v9*；SPEC D5、D6、D17；J-ux 5-3「打開一張牌」、5-4、5-8）----
    疊著的手牌、泡泡、相剋圖、上一手小列收起來；他那一列、封套一排（縮小、舉的與也可能底下各一條詞）、你那一列不動；盤面上蓋一層 .v9o：左大封面、右欄、底下頁籤 */
 .dl.v9b.v9open .lastplay,.dl.v9b.v9open .tcol,.dl.v9b.v9open .hint,.dl.v9b.v9open .hand,.dl.v9b.v9open .cheat{visibility:hidden}
@@ -728,11 +755,13 @@
 .dl.v9b .v9s .bw{position:absolute;left:0;right:0;bottom:0;height:var(--v9bwh,26px);margin:0;display:grid;place-items:center;font-size:14px;line-height:1;letter-spacing:.04em}
 .dl.v9b .v9s .bk.up .bw{border-width:3px}
 .dl.v9b .v9o{position:absolute;left:12px;right:12px;top:var(--v9ot,180px);height:calc(var(--v9B,276px) + var(--v9tg,4px) + var(--v9tabh,44px));z-index:30}
+.dl.v9b .dl-rc{z-index:71}   /* 紀錄那頁要蓋住盤面上所有東西：打開的那張唱片（30）、王牌小框（31）、正從背包抽上來的那張（60）、「他沒說，自己猜」（70） */
 .dl.v9b .v9o .v9cw{position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);transform-origin:0 0;z-index:1}
 .dl.v9b .v9o .v9pv{position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);pointer-events:none}   /* 換一張：原本那張墊在底下，新的長滿就拿掉 */
 .dl.v9b .v9o .v9pv .cv{width:100%;height:100%;border:2px solid var(--ink,#111)}
 .dl.v9b .v9o .v9cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:hidden;-webkit-touch-callout:none}
 .dl.v9b .v9o .v9cv .cv{width:100%;height:100%;border:2px solid var(--ink,#111);box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.dl.v9b .v9o .v9cv .cv,.dl.v9b .v9o .v9pv .cv{background-size:cover;background-position:center}   /* D-6：大圖底下墊著的小圖（duel.js v9Under） */
 .dl.v9b .v9o .v9cv .cv.noimg{font-size:16px}
 .dl.v9b .v9ab{display:block;width:46px;border:2px solid var(--ink,#111);background:#fff;text-align:center}
 .dl.v9b .v9ab[data-a=c]{--bc:var(--c,#1f5fae)}.dl.v9b .v9ab[data-a=o]{--bc:var(--o,#6a3fa0)}.dl.v9b .v9ab[data-a=h]{--bc:var(--h,#c11628)}
@@ -744,8 +773,13 @@
 .dl.v9b .v9cv .v9tr .v8t{position:static;font-size:12px;line-height:18px;padding:0 6px}
 .dl.v9b .v9cv .v9cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 50px 8px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.74));color:#fff;text-align:left}
 .dl.v9b .v9cv .v9cap b{display:block;font:700 14px/18px var(--dl-zh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dl.v9b .v9cv .v9cap small{display:block;font:400 12px/16px var(--dl-zh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+.dl.v9b .v9cv .v9cap small{display:block;font:400 12px/16px var(--dl-zh);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
 .dl.v9b .v9cv .v9cap .gf{display:inline-block;margin:0 0 3px;padding:0 5px;border:1px solid rgba(255,255,255,.85);font:700 12px/17px var(--dl-zh);font-style:normal;letter-spacing:.04em}   /* v10：老闆送的那幾張 */
+/* v12 D-11：聽膩那張，屬性標旁邊一顆小籤「5→4 聽膩」；黃點那張，底下「老闆送的」旁邊「再一次就膩」 */
+.dl.v9b .v9cv .v9wn{position:absolute;left:52px;top:6px;z-index:2;background:#fff;color:var(--v9org);border:1.5px solid var(--v9org);padding:0 5px;font:700 12px/18px var(--dl-zh);white-space:nowrap}
+.dl.v9b .v9cv .v9wn[hidden]{display:none}
+.dl.v9b .v9cv .v9cap .gf+.gf{margin-left:5px}
+.dl.v9b .v9cv .v9cap .gf.al{color:#111;background:#f2c200;border-color:#f2c200}
 .dl.v9b .v9o .v9i{position:absolute;right:2px;bottom:2px;z-index:3;width:44px;height:44px;display:grid;place-items:center}
 .dl.v9b .v9o .v9i i{display:block;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink,#111);border:2px solid var(--ink,#111);font:700 16px/24px Georgia,'Times New Roman',serif;font-style:italic;text-align:center}
 .dl.v9b .v9o .v9col{position:absolute;right:0;top:0;width:var(--v9colw,82px);height:var(--v9B,276px);display:flex;flex-direction:column}
@@ -754,8 +788,18 @@
 .dl.v9b .v9o .v9alt .a{font:700 14px/1 var(--dl-zh)}
 .dl.v9b .v9o .v9alt[data-a=c] .a{color:var(--c,#1f5fae)}.dl.v9b .v9o .v9alt[data-a=o] .a{color:var(--o,#6a3fa0)}.dl.v9b .v9o .v9alt[data-a=h] .a{color:var(--h,#c11628)}
 .dl.v9b .v9o .v9alt .n{font:900 16px/1 var(--dl-mono);margin-left:4px}
+/* v12 D-2：每一顆屬性底下寫自己的詞（實線＝對他說要出的那張、虛線＝對也可能那張）；改這個就剋得到、現在選的剋不到＝整顆綠框 */
+.dl.v9b .v9o .v9alt{flex-direction:column}
+.dl.v9b .v9o .v9alt .t{display:flex;align-items:center;justify-content:center}
+.dl.v9b .v9o .v9ww{display:flex;justify-content:center}
+.dl.v9b .v9o .v9ww .v9w{flex:none;width:30px;height:18px;margin:0;line-height:15px;border-width:1.5px}   /* 右欄最窄 64：兩顆各 30、中間 1 */
+.dl.v9b .v9o .v9ww .v9w+.v9w,.dl.v9b .v9o .v9ww .v9w0+.v9w,.dl.v9b .v9o .v9ww .v9w+.v9w0{margin-left:1px}
+.dl.v9b .v9o .v9ww .v9w0{flex:none;width:30px;height:18px;margin-top:0}
+.dl.v9b .v9o .v9alt .v9ww{margin-top:2px}
+.dl.v9b .v9o .v9alt.best{border-color:var(--v9win);box-shadow:0 0 0 1.5px var(--v9win)}
+.dl.v9b .v9o .v9go .v9ww{margin-top:3px;padding:1px 0;background:#fff}
 .dl.v9b .v9o .v9go{flex:1 1 auto;min-height:0;margin-top:2px;background:var(--ink,#111);color:#fff;border:2px solid var(--ink,#111);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.24)}
-.dl.v9b .v9o .v9go .gw{font:900 17px/22px var(--dl-zh);letter-spacing:.02em;white-space:nowrap;margin-bottom:10px}
+.dl.v9b .v9o .v9go .gw{font:900 17px/22px var(--dl-zh);letter-spacing:.02em;white-space:nowrap;margin-bottom:5px}
 .dl.v9b .v9o .v9go .v9ab{border-color:#fff}
 .dl.v9b .v9o .v9go.rest{background:#9a9a9a;border-color:#9a9a9a;box-shadow:none;cursor:default}
 .dl.v9b .v9o .v9go.rest .v9ab{opacity:.6}
@@ -779,6 +823,8 @@
 .dl.v9b .v9o .v9tab .v9tc .cv.noimg>span{display:block;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}   /* 載不到封面：斜紋底寫一行專輯名 */
 .dl.v9b .v9o .v9tab .v9w,.dl.v9b .v9o .v9tab .rs{position:absolute;right:2px;bottom:2px;z-index:2;height:15px;margin:0;padding:0 1px;border:0;font:700 12px/15px var(--dl-zh);white-space:nowrap;box-shadow:0 0 0 1px #fff}
 .dl.v9b .v9o .v9tab .v9w.lose{box-shadow:0 0 0 1.5px var(--v9org)}
+.dl.v9b .v9o .v9tab.two9 .v9w{bottom:20px}
+.dl.v9b .v9o .v9tab.two9 .v9w.may9{bottom:3px;background:#fff;color:var(--v9org);box-shadow:none;outline:1.5px dashed var(--v9org);outline-offset:-1px}   /* 他要是換成虛線那張：這張被剋 */
 .dl.v9b .v9o .v9tab .rs{color:#fff;background:#5c5c5c}
 .dl.v9b .v9o .v9tab .rs.on{color:#111;background:var(--gold,#b8860b)}
 .dl.v9b .v9o .v9tab.cur{outline:2px solid var(--ink,#111);z-index:1}   /* 粗框往外長，字與封面不挪；裡面再一圈白：深色封面也看得出來是目前這張 */
@@ -791,6 +837,17 @@
 .dl.v9b .dl-e .hp i.v9pk{background:repeating-linear-gradient(135deg,var(--v9win) 0 3px,#fff 3px 6px)}
 .dl.v9b .dl-p .hp i.v9pk{background:repeating-linear-gradient(135deg,var(--v9org) 0 3px,#fff 3px 6px)}
 .dl.v9b .dl-p .hp.v9zero{outline:2px solid var(--v9org);outline-offset:1px}
+/* v12 D-8：斜紋末端的數字（同一個顏色）；上下各超出聲望條 2，不碰上面那行（名字、配件、聲望數字） */
+.dl.v9b .hp .v9pn{position:absolute;top:-2px;left:0;z-index:3;height:12px;padding:0 3px;background:#fff;font:700 12px/12px var(--dl-mono);white-space:nowrap;pointer-events:none}
+.dl.v9b .hp .v9pn[hidden]{display:none}
+.dl.v9b .hp .v9pn.e{color:var(--v9win);box-shadow:0 0 0 1px var(--v9win)}.dl.v9b .hp .v9pn.p{color:var(--v9org);box-shadow:0 0 0 1px var(--v9org)}
+/* v12 D-7：品、底小籤點得到（他名字上那顆看不見的鈕、隔壁配件往外多的可點範圍都不蓋過來） */
+.dl.v9b .nmrow .st{position:relative;z-index:4}
+.dl.v9b .dl-e .nmrow .st:not(:empty){display:inline-flex!important}   /* v7 把他的小籤收進點名字的小框（上面 .dl.v7 .dl-e .st）；新牌桌掛回來 */
+.dl.v9b .nmrow .st>span[data-st]{position:relative}
+.dl.v9b .nmrow .st>span[data-st]::before{content:'';position:absolute;left:-2px;right:-2px;top:-12px;bottom:-12px}
+.dl.v9b .relics .rl:last-child::before{right:-3px}
+.v7np.v9st::before{left:var(--ax,18px)}
 .dl.v9b .v9z{flex:none;align-self:center;background:var(--v9org);color:#fff;font:700 12px/18px var(--dl-zh);padding:0 6px;margin-right:8px;white-space:nowrap;letter-spacing:.04em}
 .dl.v9b .v9z:empty{display:none}
 @media (prefers-reduced-motion:reduce){ .dl.v9b .v9s .bk,.dl.v9b .v9s .sq,.dl.v9b .hp i.v9pk{transition:none} }
@@ -809,6 +866,16 @@
 .dl.v9b.v9rv .slot .cv{border:2px solid var(--ink,#111);box-sizing:border-box}
 .dl.v9b.v9rv .slot .who{top:calc(100% + 4px);font-size:15px;line-height:19px}
 .dl.v9b.v9rv.short .slot .who{top:calc(100% + 3px);font-size:14px;line-height:17px}
+/* D-5（v12）：那是誰的唱片——「他・冷門 5」底下兩行：藝人、《專輯》（.who 裡的 .v9nm）。只在揭曉那一格出現；字框往下多 2 px，g、y 的尾巴不切 */
+.dl.v9b .slot .v9nm{display:none}
+.dl.v9b.v9rv .slot .v9nm{display:block;width:var(--v9rvc,150px);margin-top:1px;font:400 12px/15px var(--dl-zh);letter-spacing:0;color:#333;white-space:nowrap}
+.dl.v9b.v9rv.short .slot .v9nm{margin-top:0;line-height:14px}
+.dl.v9b.v9rv.roomy .slot .v9nm{font-size:13px;line-height:16px}
+.dl.v9b .v9nm .nar{display:block;font-weight:700;color:var(--ink,#111);overflow:hidden;text-overflow:ellipsis;padding-bottom:2px;margin-bottom:-2px}
+.dl.v9b .slot .nal,.dl.v9b .lastplay .nal{display:flex;min-width:0}
+.dl.v9b .slot .nal i,.dl.v9b .lastplay .nal i{min-width:0;font-style:normal;overflow:hidden;text-overflow:ellipsis;padding-bottom:2px;margin-bottom:-2px}
+.dl.v9b .slot.e .nal{margin-left:-6px}   /* 《左邊自己帶半格白：讓字跟封面左緣對齊；右邊那張的》同理 */
+.dl.v9b .slot.p .nal{justify-content:flex-end;margin-right:-6px}
 .dl.v9b.v9rv .slot .acetag{top:auto;bottom:0}   /* 王牌小標搬到左下（左上／右上給星數小牌與「他說」） */
 .dl.v9b .dl-p .hand{transition:transform .18s ease-out,opacity .18s}
 .dl.v9b.v9rv .dl-p .hand{transform:scale(var(--v9rhs,.6));transform-origin:50% 100%;opacity:.5;pointer-events:none}
@@ -841,18 +908,27 @@
 .dl.v9b .dl-fx .cutfx .cc{width:46px;height:46px}
 .dl.v9b .dl-fx .cutfx .cc b{font-size:12px;line-height:15px;color:var(--v9win)}   /* 拿牌王牌：他少掉的那兩張（新牌桌的字 12 級以上、對你有利＝綠） */
 .dl.v9b .callout .l1{font-size:15px;line-height:20px;color:var(--ink,#111)}
-.dl.v9b .callout .l2{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;margin-top:2px;font:700 26px/30px var(--dl-mono);white-space:nowrap}
+/* v12 D-3 帳：左邊大數字、右邊這個數字怎麼來的每一項（全部都在，放不下往下折；duel.js ledgerOf）。底數＝灰底、對你好＝綠、對你不好＝橘；兩邊都扣＝兩排 */
+.dl.v9b .callout .l2{display:flex;flex-direction:column;align-items:center;margin-top:2px;font:700 26px/30px var(--dl-mono);white-space:nowrap}
+.dl.v9b .callout .l2 .lr{display:flex;align-items:center;justify-content:center;max-width:100%}
+.dl.v9b .callout .l2 .lr+.lr{margin-top:3px}
+.dl.v9b .callout .l2.two .lr{align-self:flex-start;font-size:22px;line-height:25px}
+.dl.v9b .callout .l2 .lr.g{color:var(--v9win)}.dl.v9b .callout .l2 .lr.r{color:var(--v9org)}.dl.v9b .callout .l2 .lr.z{color:#555}
 .dl.v9b .callout .l2 .v{flex:none}
-.dl.v9b .callout .l2 .nt{display:flex;flex:none;align-items:center;margin:0 0 0 10px;font:700 12px/16px var(--dl-zh);color:var(--gold-ink,#7a5a00);vertical-align:0;letter-spacing:0}
-.dl.v9b .callout .l2 .nt .ns{flex:none;border:1.5px solid currentColor;padding:1px 5px;background:#fff}
-.dl.v9b .callout .l2 .nt{gap:4px 6px}
-.dl.v9b .callout .l2 .nt .ns.cost{color:var(--v9org)}
-.dl.v9b .callout .l2 .nt .ns.enc{color:#fff;background:var(--gold,#b8860b);border-color:var(--gold,#b8860b)}
-.dl.v9b .callout .l2 .nt .ns.v9x{display:none}
-.dl.v9b .callout .l2.wrap{flex-wrap:wrap;white-space:normal;column-gap:6px}
-.dl.v9b .callout .l2.wrap .nt{margin:2px 0 0;flex:0 1 auto;flex-wrap:wrap;justify-content:center;white-space:normal}
-.dl.v9b .callout .l2.wrap .nt .ns{padding:1px 3px}   /* 另起一行的那排：三顆在 360、375 寬也排得下 */
+.dl.v9b .callout .l2 .nt{display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;min-width:0;margin:0 0 0 10px;font:700 12px/16px var(--dl-zh);vertical-align:0;letter-spacing:0;white-space:normal}
+.dl.v9b .callout .l2 .nt .ns{flex:none;margin:1.5px 4px 1.5px 0;border:1.5px solid currentColor;padding:0 4px;background:#fff;color:#333;font:inherit;line-height:16px;box-shadow:none;white-space:nowrap}
+.dl.v9b .callout .l2 .nt .ns.base{background:#e9e9e9;border-color:#e9e9e9;color:#111}
+.dl.v9b .callout .l2 .nt .ns.g{color:var(--v9win)}.dl.v9b .callout .l2 .nt .ns.b{color:var(--v9org)}
 .dl.v9b .callout .l2 .v9t{display:none}
+/* 跟這一手扣分無關的（王牌做了什麼、翻到 B 面、簽名、回聲望、開打前就生效的配件）：另外一行、沒有框，不會被當成帳的一項 */
+.dl.v9b .callout .v9sd{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:3px;font:700 12px/18px var(--dl-zh);color:#444}
+.dl.v9b .callout .v9sd[hidden]{display:none}
+.dl.v9b .callout .v9sd .ns{flex:none;margin:0 5px;white-space:nowrap}
+.dl.v9b .callout .v9sd .ns.ace{color:var(--gold-ink,#8a6508)}
+.dl.v9b .callout .v9sd .ns.enc{color:#fff;background:var(--gold-ink,#8a6508);padding:0 6px}
+.dl.v9b .callout .v9sd .ns.heal{color:var(--v9win)}
+.dl.v9b .callout .v9sd .ns.pre{color:#666}
+.dl.v9b.v9rvx .dl-p .hand{opacity:0}   /* 帳很長：底下那排淡掉的手牌讓出來 */
 .dl.v9b .callout .l2.g{color:var(--v9win)}
 .dl.v9b .callout .v9r3{display:flex;align-items:flex-end;margin-top:4px;min-height:18px}
 .dl.v9b .callout .l3{flex:1 1 auto;min-width:0;margin:0;text-align:left;font-size:13px;line-height:18px;color:#333}
@@ -860,10 +936,14 @@
 .dl.v9b .callout .l3.sw{color:var(--v9win);border:0;padding:0}   /* style.css 的 .sw 是 ⏸ 選單的開關（有黑框）：這一行不要那個框 */
 .dl.v9b .callout .l4{display:block;visibility:hidden;flex:none;margin:0 0 0 auto;padding-left:8px;font-size:12px;line-height:18px;letter-spacing:.06em;color:var(--gray2,#555)}
 .dl.v9b .callout.wait .l4{visibility:visible}
+.dl.v9b .callout.wait.grd .l4,.dl.v9b .kost.grd .tap{visibility:hidden}   /* v12 D-9：保護那一下還沒過，▼ 不亮；亮了點一定算（duel.js lightHold） */
 .dl.v9b .callout.wait .l4,.dl.v9b .callout.wait.hold .l4 i{animation:none}   /* 停住就整格不動（J-owner 4-10 第 8 條；修正・不擋路 8）：「點一下繼續 ▼」不閃、▼ 不跳 */
 .dl.v9b .callout.v9tight{padding-top:3px;padding-bottom:3px}
 .dl.v9b .callout.v9tight .l1{line-height:18px}
-.dl.v9b .callout.v9tight .l2{line-height:27px;margin-top:0}
+.dl.v9b .callout.v9tight .l2{line-height:26px;margin-top:0}
+.dl.v9b .callout.v9tight .l2.two .lr{line-height:22px;margin-top:0}
+.dl.v9b .callout.v9tight .l2 .nt .ns{margin-top:1px;margin-bottom:1px}
+.dl.v9b .callout.v9tight .v9sd{margin-top:1px;line-height:16px}
 .dl.v9b .callout.v9tight .v9r3{margin-top:1px}
 .dl.v9b.short .callout{padding:4px 10px}
 @media (prefers-reduced-motion:reduce){ .dl.v9b .dl-p .hand{transition:none} }
@@ -890,6 +970,24 @@
    類別叫 .swt 不叫 .sw：style.css 的 .sw 是選單的開關鈕 */
 .dl.v9b .hand .v9pl.can{pointer-events:auto;cursor:pointer}
 .dl.v9b .hand .v9pl.can.sm{pointer-events:none}
+/* D-14（v12）：沒有「可換一張」的時候，點那一疊＝看背包裡還有哪些（duel.js packOpen）。縮成一小條字時（台上 6、7 張）可點的範圍往上多 16 */
+.dl.v9b .hand .v9pl.tip{pointer-events:auto;cursor:pointer}
+.dl.v9b .hand .v9pl.tip::before{content:'';position:absolute;left:-6px;right:-4px;top:-6px;bottom:-2px}
+.dl.v9b .hand .v9pl.tip.sm::before{top:-16px}
+.dl.v9b.busy .hand .v9pl.tip,.dl.v9b.over .hand .v9pl.tip{pointer-events:none}
+.dl.v9b .v9bag{position:absolute;right:12px;z-index:28;box-sizing:border-box;max-width:calc(100% - 24px);padding:8px 10px;background:#fff;border:2px solid var(--ink,#111);box-shadow:0 6px 22px rgba(0,0,0,.24);text-align:left;cursor:default}
+.dl.v9b .v9bag::before,.dl.v9b .v9bag::after{content:'';position:absolute;right:var(--px,30px);bottom:-9px;border:7px solid transparent;border-bottom:0;border-top:9px solid var(--ink,#111)}
+.dl.v9b .v9bag::after{bottom:-6px;border-top-color:#fff}
+.dl.v9b .v9bag p{margin:0;font:700 13px/18px var(--dl-zh);color:var(--ink,#111)}
+.dl.v9b .v9bag small{display:block;font:400 12px/16px var(--dl-zh);color:#666}
+.dl.v9b .v9bag .g{display:grid;grid-template-columns:repeat(var(--pc,5),var(--pw,60px));gap:6px;margin-top:8px}
+.dl.v9b .v9bag .pk{position:relative;display:block;box-sizing:border-box;width:var(--pw,60px);height:calc(var(--pw,60px) + 16px);margin:0;padding:0;border:1px solid var(--ink,#111);background:#fff;overflow:hidden;cursor:pointer;-webkit-touch-callout:none}
+.dl.v9b .v9bag .pk[data-a=c]{--bc:var(--c,#1f5fae)}.dl.v9b .v9bag .pk[data-a=o]{--bc:var(--o,#6a3fa0)}.dl.v9b .v9bag .pk[data-a=h]{--bc:var(--h,#c11628)}
+.dl.v9b .v9bag .tl{display:flex;align-items:center;justify-content:center;height:16px;background:var(--bc,#111);color:#fff;font:700 12px/16px var(--dl-zh);white-space:nowrap}
+.dl.v9b .v9bag .tl .n{font:900 13px/16px var(--dl-mono);margin-left:3px}
+.dl.v9b .v9bag .pk .cv{display:block;width:100%;height:calc(100% - 16px);border:0}
+.dl.v9b .v9bag .pk .cv.noimg{display:block;padding:3px 2px 0;font-size:12px;line-height:14px;overflow:hidden}
+.dl.v9b .v9bag .pk.more{display:grid;place-items:center;border-style:dashed;font:700 12px/16px var(--dl-zh);color:#555;text-align:center;cursor:default}
 .dl.v9b .v9pl .swt{position:absolute;left:-1px;right:-1px;bottom:0;z-index:1;height:17px;padding:0;background:var(--ink,#111);color:#fff;font:700 12px/17px var(--dl-zh);text-align:center;white-space:nowrap;letter-spacing:0}
 .dl.v9b .v9pl.can.ti .swt{left:-7px;right:-7px;height:16px;line-height:16px}
 .dl.v9b .v9pl.can.ti .n{min-width:18px;height:18px;padding:0 2px;border-radius:9px;font-size:13px;line-height:18px}
@@ -901,6 +999,9 @@
 .dl.v9b .v9o .v9sw b{display:block;font:900 15px/19px var(--dl-zh)}
 .dl.v9b .v9o .v9sw small{display:block;font:700 12px/15px var(--dl-zh);color:#4a4438}
 .dl.v9b .v9o .v9sw.tg{top:26px}
+.dl.v9b .v9o .v9swk{position:absolute;right:calc(100% - var(--v9B,276px) + 9px);top:8px;z-index:4;box-sizing:border-box;padding:0 9px;height:28px;background:#111;color:#fff;font:900 14px/28px var(--dl-zh);white-space:nowrap;pointer-events:none;animation:v9swk 1.9s ease-out both}
+.dl.v9b .v9o .v9swk.tg{top:26px}
+@keyframes v9swk{0%{opacity:0;transform:translateY(4px)}10%,78%{opacity:1;transform:none}100%{opacity:0}}
 .dl.v9b .v9o .v9sw:active{transform:scale(.95)}
 /* 換的時候：大封面原本的位置留一圈虛線、右欄與底下那格變淡、他那邊的詞先收；背包那一疊的複本放在它原本的位置（大封面縮到它底下、新的那張從它上面抽出來） */
 .dl.v9b.v9swg .v9o::before{content:'';position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);box-sizing:border-box;border:1.5px dashed #b4b4b4}
@@ -970,7 +1071,7 @@
 .dl .a10ban small{font:700 12px/15px var(--dl-zh);max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dl .a10ban b{font:900 24px/28px var(--dl-zh);letter-spacing:.04em;white-space:nowrap}
 .dl.v9b.short .a10ban b{font-size:21px;line-height:25px}
-.dl.v9b .callout .l2 .nt .ns.ace{color:var(--gold-ink,#8a6508);border-color:var(--gold,#b8860b);background:#fff8e4}
+
 /* 留在他那一排封套上的證據（到揭曉）：掀開的那張（封面＋屬性星數、金框、金旗）、不准出（金膠帶）、拿走了（空格裡淡淡那張） */
 .dl.v9b .v9s .bk.real{transform:translateY(-16px);z-index:2}
 .dl.v9b .v9s .bk.real .sq{border:3px solid var(--gold,#b8860b);background:#111;box-shadow:0 0 0 1px #fff,0 0 12px 3px rgba(240,199,94,.85)}
@@ -1004,3 +1105,9 @@
 .dl .v7bk .bk.ace.s7,.dl .v7bk .bk.ace.s7 .sq{box-shadow:inset 0 0 0 1px #fff}
 .dl .slot.ace.s7 .cv{outline-color:var(--ink,#111)}
 @media (prefers-reduced-motion:reduce){ .dl .tile.a10.sb .cvw::after{-webkit-animation:none;animation:none;box-shadow:0 0 0 1px #fff,0 0 10px 3px rgba(240,199,94,.9)} }
+/* v143（審查 play2-5）：台上、牌桌那張的唱片小籤，配件小卡第二行，他收起來那張的名字：12 級起（小籤放不下一行的那張自己會改直排，layoutTags 照實際寬度量） */
+html.v9c .dl.v9b .tile .v8t,html.v9c .dl.v9b .slot .cvw .v8t{font-size:12px;line-height:15px}
+html.v9c .dl.v9b .tile .v8t.v{width:15px;line-height:15px}
+html.v9c .dl.v9b .dl-pop .g2t{font-size:12px}
+html.v9c .dl.v9b .v9s .nm{font-size:max(12px,calc(var(--v9sl,100px) * .2))}
+html.v9c .dl.v9b.v9open .v9s .nm{font-size:max(12px,calc(var(--v9bw,76px) * .22))}

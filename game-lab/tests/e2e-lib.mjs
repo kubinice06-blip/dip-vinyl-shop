@@ -95,6 +95,17 @@ export const screen = page => page.evaluate(() => window.__lab ? window.__lab.sc
 export async function waitScreen(page, s, ms = 20000) {
   return page.waitForFunction(s => window.__lab && window.__lab.screen() === s, s, { timeout: ms }).then(() => true, () => false);
 }
+// 種好的「教學還沒開打」存檔（tut: true、沒有 duel）按「繼續試煉」：新牌桌會先接回老闆講相剋那幾頁（v143，RULINGS 187）→ 一路點完，到對決畫面為止
+export async function passTutIntro(page, ms = 30000) {
+  const t0 = Date.now(); let n = 0;
+  while (Date.now() - t0 < ms) {
+    const st = await page.evaluate(() => ({ s: window.__lab && window.__lab.screen(), on: !!document.querySelector('.lb-sheet.tutintro .say') }));
+    if (st.s === 'duel') return n;
+    if (st.on) { await jsClick(page, '.lb-sheet.tutintro .say'); n++; }
+    await sleep(310);
+  }
+  return -1;
+}
 // el.click()（不用 page.tap：Playwright 會自動捲動，掩蓋版面問題；也不吃換畫面 380 ms 的防連點）
 export const jsClick = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); if (!e) return false; e.click(); return true; }, sel);
 // 元素上「真的點得到」的一點（FIXLIST 11：手牌疊著時每張只露出左邊一條，中心可能被上面那張蓋住）：
@@ -229,7 +240,8 @@ export async function seedRun(page, o = {}) {
     // v6 第 3 段（content C.assist.on）：種好的存檔＝老玩家，挑王牌那段（老闆那句＋挑王牌面板，save.seen.apexPick）也看過了（跟 night 一樣）；要測它的傳 seen: { apexPick: false }
     // v8.1 R2（dev/v8/build/NOTES-U3.md）：唱片籤第一次的小提示（tip_v8tag）也算看過——它改成戰利品列帶籤那張翻開就出、真的等點（它還在時收不走那張），
     //   種好的存檔每一趟第一次戰利品都有一張帶籤；要測它的傳 seen: { tip_v8tag: false }（e2e-v8 U4／U6／U15／U16）。新帳號那幾條（e2e-prologue、e2e-v8 U14）照真的走
-    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
+    // v12 T-8（tests/e2e-v12-h.mjs）：「第一次遇到的事，老闆當場講一句」那十則也算看過（新牌桌的測項種的是老玩家）；要測的傳 seen: { tip_may: false }；hpCarry＝這輩子第一次打贏第 1 位回到店裡那句（v12 S-01），同理
+    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true, tip_low: true, tip_may: true, tip_swap: true, tip_alt: true, tip_pool: true, tip_worn: true, tip_atk: true, tip_tell: true, tip_six: true, tip_hid: true, tip_mute: true, hpCarry: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: o.tutorialDone !== false, prologueDone: !o.prologue,
       lastAce: o.ace || 'pearl', lastBargain: null };
     [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#1', seen: false }; });
@@ -342,6 +354,8 @@ export async function tapHot(page, pred) {
   return p;
 }
 
+// 配件那張單子（.lb-sheet.relics）：拿第一件。新牌桌是「點＝選、底下那顆再按一次才算」（序章選設備 relicPick10、滿三件換掉一件 relicSwap12），舊的點了就定
+export const pickRelic = page => page.evaluate(() => { const s = document.querySelector('.lb-sheet.relics'); if (!s) return; const b = s.querySelector('.lb-relic[data-r]:not([disabled])'); if (b && !s.querySelector('.lb-relic.sel')) b.click(); const ok = s.querySelector('[data-a=ok]'); if (ok && !ok.disabled) ok.click(); });
 // ---- 教學（v4 六手 18 步）：照 DipLabTut 的步驟真點；回傳 {hands:[clash], log:[點錯的紀錄], learned}
 //   最後一步：舊教法 a3（第 6 手丟 7 星王牌；?v9=0、?apex=0）；v10 輔助牌 x6（第 6 手先播王牌、照樣出一張：x1 點王牌、x2 按大封面，跟點唱片那幾步走同一條路）
 // v9 回饋六：結算時講的步驟（k3／c3／h3／h4／b3）牌會撞，撞完（debug().bump 變 false）▼ 才亮；撞到一半的點只會把動畫做完、不換步，所以等它演完再回去
@@ -349,7 +363,65 @@ export async function waitStep(page, id, ms = 15000) {
   await page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && (t.mode === 'say' || t.mode === 'do') && !t.bump; }, id, { timeout: ms });
   await sleep(430);
 }
-export async function walkTutorial(page, w, h, variant = 'plain') {
+// v12 教學六手（新牌桌那一套：content C.v9.ace.tut，步驟 s1a…）：照畫面真的演到哪一步走，不照清單等——有些步驟要看台上有沒有那種標籤才出現（when）。
+//   tutNow(page, last)：等「換了一步、可以點了」；回 { id, mode:'say'|'do', point, text, hand }，教學放手了＝{ end:true, state }。o.bump＝撞牌還在演也算到了（自己要看動畫的）
+//   tutTap(page, w, h, s, o)：點這一步該點的。說話＝點空地；有手指＝點手指那裡；自己挑的（沒有手指）＝點台上寫「剋他」的第 o.free 張（由左到右、0 起算），已經打開了＝「出這張」
+//   tutWins(page)：台上寫「剋他」的有哪幾格
+export const isTut12 = page => page.evaluate(() => { const A = window.DipLabDuel && window.DipLabDuel.api && window.DipLabDuel.api(), D = A && A.duel(); return !!(A && A.v9b && D && D.p.ability && D.p.ability.v10 && (((window.DipLabContent.v9 || {}).ace || {}).tut || {}).six); });
+export async function tutNow(page, last = null, ms = 20000, o = {}) {
+  const s = await page.waitForFunction(([last, bump]) => {
+    const T = window.DipLabTut, d = T.debug(); if (!d.active) return { end: true, state: d.state };
+    if (!d.shown || d.shown === last || !(d.mode === 'say' || d.mode === 'do') || (d.bump && !bump)) return false;
+    return { id: d.shown, mode: d.mode, point: d.point, text: d.text, hand: +d.shown[1] || null };
+  }, [last, !!o.bump], { polling: o.bump ? 'raf' : 50, timeout: ms }).then(x => x.jsonValue());
+  if (!s.end) await sleep(o.settle == null ? 430 : o.settle);
+  return s;
+}
+export const tutWins = page => page.evaluate(() => window.DipLabDuel.api().view().words.map((x, i) => x && (x.tag || x.raise) === 'win' ? i : -1).filter(i => i >= 0));
+export async function tutTap(page, w, h, s, o = {}) {
+  if (s.mode === 'say') { await page.touchscreen.tap(w / 2, h - 30); return null; }
+  if (s.point && s.point !== 't:win') { await tapAt(page, 'dt:' + s.point); return s.point; }      // t:win＝自己挑的那一步伸出來的手指（指一張寫「剋他」的）：照自己挑的點
+  const open = await page.evaluate(() => !!document.querySelector('.dl.v9open [data-tut="v9-go"]')), W = open ? [] : await tutWins(page);
+  // 同一步又來一次＝剛才那張老闆沒收（冷門流第 4 手只收星數最多的那張：「這張也剋得到。可是星數少，扣得少。」）：跟真人一樣換下一張
+  const key = JSON.stringify([s.id || s.text || '', s.n || 0]), again = !open && page.__freeKey === key ? page.__freeN + 1 : 0; if (!open) { page.__freeKey = key; page.__freeN = again; }
+  const at = open ? 'v9-go' : 'card-' + W[((o.free || 0) < W.length ? (o.free || 0) + again : W.length - 1 + again) % W.length];
+  await tapAt(page, 'dt:' + at); return at;
+}
+// 走完六手。回傳跟舊的同一個形狀（log＝手指的位置不對、點錯的紀錄；callouts＝結算時講的那幾步的結果框），多 steps＝走過的每一步
+//   variant 'wrong'：第 1 手點別張（回「那張等一下教，先點這張。」或「先點我指的這裡。」）、第 2 手點打開那張的別種屬性鈕（「先點我指的這裡。」）——都不會打開別張、不會出手
+async function walkTutorial12(page, w, h, variant, o = {}) {
+  const tier = await page.evaluate(() => window.__lab.run ? window.__lab.run.ace : window.DipLabDuel.api().duel().tier || null).catch(() => null);
+  const list = await page.evaluate(t => window.DipLabTut._core.stepsFor(window.DipLabContent, t).map(s => ({ id: s.id, kind: s.kind, when: s.when || null, free: !!(s.allow && s.allow.free), point: s.point || null, atRes: s.kind === 'say' && (s.target || []).includes('result') })), tier);
+  const st = () => page.evaluate(() => { const x = window.DipLabDuel.debug(), t = window.DipLabTut.debug(); return { n: x && x.n, sel: x && x.sel, text: t.text, warn: t.warn, shown: t.shown }; });
+  const log = [], callouts = [], steps = []; let last = null, k = -1;
+  for (let guard = 0; guard < 60; guard++) {
+    const s = await tutNow(page, last, 25000); if (s.end) break;
+    const at = list.findIndex(x => x.id === s.id), L = list[at];
+    if (at <= k) log.push({ step: s.id, bad: 'out of order' });
+    list.slice(k + 1, at).filter(x => !x.when).forEach(x => log.push({ step: x.id, bad: 'skipped' }));   // 沒走到的只能是看台上有沒有那種標籤的那幾步
+    k = at; last = s.id; steps.push(s);
+    if (L.kind === 'do' && !L.free && s.point !== L.point && !/^(card|chip|tile)-|^v9-/.test(String(s.point))) log.push({ step: s.id, bad: 'finger on ' + s.point + ', want ' + L.point });
+    if (L.atRes) callouts.push(await page.evaluate(id => { const c = document.querySelector('.dl [data-tut="result"]'); if (!c) return null; const b = c.getBoundingClientRect(), cs = getComputedStyle(c), l2 = c.querySelector('.l2'); return { step: id, w: Math.round(b.width), h: Math.round(b.height), op: +cs.opacity, l2: l2 ? l2.textContent : '' }; }, s.id));
+    if (variant === 'wrong' && (s.id === 's1c' || s.id === 's2b')) {
+      const n0 = (await st()).n;
+      const xy = await page.evaluate(([pt, open]) => {
+        if (open) { const c = document.querySelector('.dl [data-tut^="v9-alt-"]'); if (!c) return null; const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+        const tgt = window.DipLabDuel.el(pt), tile = tgt && tgt.closest('.tile'), all = [...document.querySelectorAll('.dl .tile:not(.gone):not([data-i="ace"])')], i = all.indexOf(tile);
+        const j = all.findIndex((t, q) => Math.abs(q - i) >= 2); if (j < 0) return null;      // 不挑隔壁那張：洞的邊緣多挖 4 px
+        const r = all[j].getBoundingClientRect(), nx = all[j + 1] ? all[j + 1].getBoundingClientRect().left : r.right; return { x: (r.left + Math.min(nx, r.right)) / 2, y: r.top + r.height / 2 };
+      }, [s.point, s.id === 's2b']);
+      if (xy) { await page.touchscreen.tap(xy.x, xy.y); await sleep(250); log.push(Object.assign({ step: s.id, hand: s.hand, n0 }, await st())); await sleep(2200); }
+    }
+    await tutTap(page, w, h, s, o);
+  }
+  const hands = await page.evaluate(() => { const d = window.DipLabDuel.debug(); return d ? d.hands.map(x => { const c = x.evs.find(e => e.t === 'clash'); return { n: c.n, kind: c.kind, toE: c.toE, toP: c.toP, blocked: c.blocked, pStar: c.pStar, ace: !!c.ace, pCard: c.pCard.id }; }) : null; });
+  const learned = await page.waitForFunction(() => Object.keys(window.__lab.save.learned || {}).length >= 6, null, { timeout: 15000 }).then(() => page.evaluate(() => Object.keys(window.__lab.save.learned).sort()), () => page.evaluate(() => Object.keys(window.__lab.save.learned || {}).sort()));
+  await page.touchscreen.tap(w / 2, h - 30);   // 教學講完，勝負那個大章還停在那裡等點
+  return { tier, hands, log, learned, callouts, steps };
+}
+export async function walkTutorial(page, w, h, variant = 'plain', o = {}) {
+  await page.waitForFunction(() => window.DipLabTut && window.DipLabTut.debug().active && window.DipLabDuel.api() && window.DipLabDuel.api().duel(), null, { timeout: 20000 }).catch(() => {});
+  if (await isTut12(page)) return walkTutorial12(page, w, h, variant, o);
   const tier = await page.evaluate(() => window.__lab.run.ace);
   const steps = await page.evaluate(t => window.DipLabTut._core.stepsFor(window.DipLabContent, t).map(s => ({ id: s.id, kind: s.kind, point: s.point, hand: s.hand, thr: !!(s.allow && s.allow.throw), atRes: s.kind === 'say' && (s.target || []).includes('result') })), tier);
   const dbg = () => page.evaluate(() => { const x = window.DipLabDuel.debug(); return { t: window.DipLabTut.debug(), d: x ? { n: x.n, sel: x.sel, held: x.held } : null }; });
@@ -490,7 +562,7 @@ export async function passLoot(page, o = {}) {
       await tipAway(page);
     } else await sleep(400);
     const sel = o.take ? (o.cardId ? `.lb-sheet.reward [data-pick="${o.cardId.replace(/"/g, '\\"')}"]` : '.lb-sheet.reward [data-pick]')
-      : o.relic ? '.lb-sheet.reward [data-r]' : '.lb-sheet.reward [data-a=skip]';
+      : o.relic ? '.lb-sheet.reward button[data-r]' : '.lb-sheet.reward [data-a=skip]';
     for (; tries < 3; tries++) {
       if (!(await page.$(sel))) break;
       if (o.take) picked = await page.evaluate(s => document.querySelector(s).getAttribute('data-pick'), sel);
@@ -506,7 +578,7 @@ export async function passLoot(page, o = {}) {
     const sc = await screen(page);
     if (sc === 'night' || sc === 'end' || sc === 'title') break;
     const lv = await page.evaluate(() => !!document.querySelector('.lb-sheet.level [data-lv]') && !document.querySelector('.lb-sheet.level.arming'));
-    if (lv) { await tapReady(page, '.lb-sheet.level [data-lv]'); await sleep(400); continue; }
+    if (lv) { await tapReady(page, '.lb-sheet.level [data-lv]').catch(() => false); await sleep(400); continue; }   // 機器忙時：看到面板、手指還沒下去它就收完了＝上一下已經選好，下一圈再看（真的卡住＝80 圈之後畫面不對，照樣算沒過）
     await sleep(250);
   }
   return { ok: true, kind: s0.kind, cards: s0.cards, picked, money0: s0.money, money1: await page.evaluate(() => window.__lab.run && window.__lab.run.money), screen: await screen(page), tries };

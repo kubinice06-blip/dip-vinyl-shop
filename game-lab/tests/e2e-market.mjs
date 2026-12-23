@@ -957,15 +957,17 @@ async function runSize(browser, w, h) {
           const m = await marketAt(page, after, { money: 20000, leave: 1 });
           const g = await mk(page);
           await enter(page, 'fortune'); await sheetReady(page, 'fortune');
-          const btn = await C(page, () => (document.querySelector('.lb-sheet.stall.st-k-fortune .st-slip.next .lb-btn[data-a=flip]') || {}).textContent || '');
-          const m0 = await C(page, () => window.__lab.run.money);
-          await tapSheet(page, '.st-slip.next .lb-btn[data-a=flip]'); await sleep(300);
-          const m1 = await C(page, () => window.__lab.run.money);
+          // v12 S-09：這一趟是新牌桌（run.v9）→ 翻完第一張停住，第二張是底下那顆「再翻一張（免費）」；真的翻開一張、錢不動
+          const N12 = await C(page, () => window.__lab.run.v9 ? window.DipLabContent.shop12.ui.flipMoreFree : ''), fsel = N12 ? '[data-a=pay9]' : '.st-slip.next .lb-btn[data-a=flip]';
+          const btn = await C(page, q => (document.querySelector('.lb-sheet.stall.st-k-fortune ' + q) || {}).textContent || '', fsel);
+          const m0 = await C(page, () => window.__lab.run.money), n0 = await C(page, () => window.__lab.run.pending.cur.n | 0);
+          await tapSheet(page, fsel); await sleep(300);
+          const m1 = await C(page, () => window.__lab.run.money), n1 = await C(page, () => window.__lab.run.pending.cur.n | 0);
           await tapSheet(page, '[data-a=back]'); await gridReady(page);
           await enter(page, 'dig'); await sheetReady(page, 'dig');
           const dig = await C(page, () => ({ cards: window.__lab.run.pending.cur.cards.length, tiles: document.querySelectorAll('.lb-sheet.stall.st-k-dig .st-c').length }));
           const x = await UI(page);
-          out.play = { after, paid: m.tiles.filter(k => !m.free.includes(k)).length, btn, ok: btn === x.mkFlipFree && m1 === m0, dig, grid: g.grid.length };
+          out.play = { after, paid: m.tiles.filter(k => !m.free.includes(k)).length, btn, ok: btn === (N12 || x.mkFlipFree) && m1 === m0 && n1 === n0 + 1, dig, grid: g.grid.length };
         } else {
           await openTitle(page, Q('&fast=1&market=0')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 15000); await sleep(800);
           await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Cn = window.DipLabContent; E.jumpTo(r, Cn, 6); E.stallSession(r, Cn); window.__lab.money(9000); window.__lab.go('night'); });

@@ -24,6 +24,7 @@
 .ds-say.owner::after{border-color:#b8860b}
 .ds-say.owner.v7s{z-index:7}   /* v7 畫面第四段 k：老闆第一次講色背那句（停到丟第一手）＝疊在名牌（.ds-tag z 6）上面，右緣不被蓋 */
 .ds-say.owner.v8s{z-index:7}   /* v8 盲選、委託的第一次：老闆那句（到你下一個動作才收）＝跟 v7s 同一層 */
+.ds-say.owner.v12s{z-index:7;white-space:pre-line}   /* v12 S-01、S-02：打贏回到店裡老闆那句；一句一行（換行換在兩句中間，最後一行不剩一個字） */
 /* 等點的泡泡（12-10 店主試玩回饋六）：不計時，點一下才收。▼ 畫在右下角（::before，不進 textContent）；泡泡自己吃點擊 */
 .ds-overlay .ds-say.wait{pointer-events:auto;cursor:pointer;padding-right:17px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ds-say.wait::before{content:'▼';position:absolute;right:4px;bottom:3px;font-size:9px;line-height:1;color:inherit;-webkit-animation:dsNx 1s steps(1,end) infinite;animation:dsNx 1s steps(1,end) infinite}
@@ -92,6 +93,10 @@
 .ds-float.heal,.ds-float.g{color:#2e7d52}
 .ds-float.gold{color:#b8860b}
 .ds-float.sm{font-size:14px}
+.ds-say.v9q{animation:dsQ .18s steps(4,end) 1}@keyframes dsQ{0%{opacity:0}100%{opacity:1}}   /* v12 D-13／D-15：打到一半冒的那一句（不擋手、不用點） */
+@media (prefers-reduced-motion:reduce){ .ds-say.v9q{animation:none} }
+.ds-float.or{color:#c25700}   /* v12 新牌桌：你扣的＝橘（紅色只給硬蕊） */
+.ds-float.lg{font-size:25px}.ds-float.xl{font-size:33px}   /* 扣 3–4、5 以上：字大一號、兩號 */
 @-webkit-keyframes dsFloat{0%{opacity:0;margin-top:4px}12%{opacity:1;margin-top:0}66%{opacity:1;margin-top:-18px}100%{opacity:0;margin-top:-22px}}
 @keyframes dsFloat{0%{opacity:0;margin-top:4px}12%{opacity:1;margin-top:0}66%{opacity:1;margin-top:-18px}100%{opacity:0;margin-top:-22px}}
 
@@ -149,6 +154,9 @@
 .ds-badge.tight{font-size:10px;padding:0 4px 1px;gap:2px}
 .ds-badge.tight i{font-size:10px}
 .ds-badge.tight b{font-size:11px}
+html.v9c .ds-badge.tight,html.v9c .ds-badge.tight i,html.v9c .ds-badge.tight b{font-size:12px}   /* 矮螢幕（375×548）的頭上小牌：字不小於 12 px（v143） */
+html.v9c .ds-badge.tight{padding:0 3px 1px}
+html.v9c .ds-badge i{font-size:12px}
 .ds-badge.ace{border-color:#e9c35a;box-shadow:0 0 0 1px #8a6020,0 2px 0 rgba(0,0,0,.35)}
 .ds-badge.ace b{color:#ffe28a}
 /* 判定：剋中的贏家發亮（zap）、打中（hit 抖一下）、剋不動／平手的白環（ring）、比星閃（flash）、贏家（win） */

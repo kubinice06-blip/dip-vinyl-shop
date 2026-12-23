@@ -33,6 +33,8 @@
   box-shadow:3px 3px 0 rgba(0,0,0,.35)}
 #tut .tut-bub[hidden],#tutTip .tut-bub[hidden]{display:none}
 #tut.m-soft .tut-bub{pointer-events:auto;cursor:pointer}   /* 今晚來客的老闆小提示：點泡泡＝換句／收掉，不穿過去點到底下的箱子（V5-play-2） */
+#tut.m-soft.walk .tut-bub{pointer-events:none}   /* v12 S-01 開店第一次那三句：泡泡上、圈起來的東西上、旁邊，點哪裡都落在接點層＝下一句 */
+#tut.m-soft.walk .tx .ln{display:inline-block}
 #tut .tut-bub .av,#tutTip .tut-bub .av{position:absolute;left:8px;top:8px;width:34px;height:34px;box-sizing:border-box;background:#f3efe6;border:1px solid var(--ink,#111);
   display:flex;align-items:center;justify-content:center;overflow:hidden}
 #tut .tut-bub .av svg,#tutTip .tut-bub .av svg{display:block;image-rendering:pixelated;image-rendering:-webkit-optimize-contrast}
@@ -42,7 +44,9 @@
 #tut .tut-bub .tx b.c,#tutTip .tut-bub .tx b.c{color:var(--c,#1f5fae)}
 #tut .tut-bub .tx b.o,#tutTip .tut-bub .tx b.o{color:var(--o,#6a3fa0)}
 #tut .tut-bub .tx b.h,#tutTip .tut-bub .tx b.h{color:var(--h,#c11628)}
+#tut .tut-bub .tx .sg{display:inline-block;white-space:nowrap}   /* v12 新教學：一段（到標點為止）不拆成兩行 */
 #tut .tut-bub.warn{border-color:#c25700}
+#tutTip .tut-tip[data-tip^="~say"] .tx{word-break:keep-all;text-wrap:balance}   /* v12 老闆隨口一句：只在標點換行、兩行差不多長（不剩一個字掛在第二行，不把『剋他』拆開） */
 #tut .tut-bub.warn .tx{color:#c25700}
 @media (max-width:370px){#tut .tut-bub,#tutTip .tut-bub{padding-right:22px}}
 #tut .tut-bub .nx{position:absolute;right:8px;bottom:5px;font-size:12px;line-height:1;-webkit-animation:tutBlink 1s steps(2,start) infinite;animation:tutBlink 1s steps(2,start) infinite}
@@ -66,6 +70,19 @@
 /* 一次性小提示：同一顆泡泡，金邊、稍微透一點，表示「不用理它也可以」 */
 #tutTip .tut-tip{border-color:var(--gold,#b8860b);min-height:48px;padding-top:6px;padding-bottom:7px;background:rgba(255,255,255,.97)}
 #tutTip .tut-tip .tx{font-size:14px;line-height:20px}
+/* v12 T-8 新牌桌的第一次小提示（.nb）：一句一塊、換行換在兩句中間；標籤的字跟唱片底下同一個顏色 */
+#tutTip .tut-tip.nb .ln{display:inline-block}
+#tutTip .tut-tip.nb .tx b.win{color:var(--win,#2e7d52)}
+#tutTip .tut-tip.nb .tx b.lose{color:#c25700}
+/* 揭曉那一段（.mini）：縮成貼著舞台上緣的一行，大頭與名字收起來；字還在、點了才收 */
+#tutTip .tut-tip.nb.mini{min-height:0;padding:2px 24px 3px 9px}
+#tutTip .tut-tip.nb.mini .av,#tutTip .tut-tip.nb.mini .who{display:none}
+#tutTip .tut-tip.nb.mini .tx{font-size:13px;line-height:18px;letter-spacing:0}
+#tutTip .tut-tip.nb.mini .ln{display:inline}
+#tutTip .tut-tip.nb.mini .nx{bottom:6px}
+#tutTip .tut-tip.nb.mini.thin{padding-top:0;padding-bottom:0;border-width:1px;box-shadow:2px 2px 0 rgba(0,0,0,.35)}   /* 矮螢幕（375×548）頭頂上面不到 20 px：再薄一點 */
+#tutTip .tut-tip.nb.mini.thin .tx{font-size:12px;line-height:16px}
+#tutTip .tut-tip.nb.mini.thin .nx{bottom:2px}
 /* 等點的小提示（12-10 店主試玩回饋六）：不計時，點泡泡才收（或這一手打完按了繼續）；只有泡泡自己吃點擊，旁邊照樣點得到牌。▼ 只有等點時亮 */
 #tutTip .tut-tip .nx{display:none;position:absolute;right:8px;bottom:5px;font-size:12px;line-height:1;color:var(--gold,#b8860b);-webkit-animation:tutBlink 1s steps(2,start) infinite;animation:tutBlink 1s steps(2,start) infinite}
 #tutTip .tut-tip.tap{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -96,7 +113,14 @@
 #tut .tut-learn small{display:block;font-size:12px;letter-spacing:.2em;color:var(--gold,#b8860b);font-weight:700;line-height:14px}
 #tut .tut-learn>b{display:block;font-size:16px;line-height:22px;letter-spacing:.04em;color:var(--cream-ink,#5a4a10)}
 #tut .tut-learn>b b{display:inline}
+/* v12：矮螢幕收成一行（tutorial.js popLearn） */
+#tut .tut-learn.slim{padding:3px 10px 4px}
+#tut .tut-learn.slim small,#tut .tut-learn.slim>b{display:inline;letter-spacing:.02em;line-height:20px}
+#tut .tut-learn.slim>b{font-size:14px}
 #tut .tut-learn>b b.c{color:var(--c,#1f5fae)}#tut .tut-learn>b b.o{color:var(--o,#6a3fa0)}#tut .tut-learn>b b.h{color:var(--h,#c11628)}
+
+/* 老闆講相剋那六句（序章、重看教學）：面板剛打開那 0.38 秒點了不算（ui.js guardClicks 的 .arming）→ ▼ 也先不亮；亮了就是可以點（只有新牌桌） */
+html.v9c .lb-sheet.tutintro.arming .say .nx{visibility:hidden}
 
 /* 減少動態：不脈動、不點、不閃 */
 #tut.rm .tut-ring,#tut.rm .tut-hand,#tut.rm .tut-bub .nx{-webkit-animation:none;animation:none}

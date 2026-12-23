@@ -248,7 +248,7 @@ async function loseToEnd(page, ms = 60000) {
     const a = await advance(page, Math.max(1000, ms - (Date.now() - t0)));
     if (a.at === 'end') { await sleep(1200); return true; }
     if (a.at === 'duel') { await C(page, () => window.__lab.forceLose()); await sleep(300); continue; }
-    if (a.at === 'menu') { await jsClick(page, `.lb-dq .lb-dqopt[data-i="${a.menu.length > 1 ? 1 : 0}"]`); await sleep(400); continue; }
+    if (a.at === 'menu') { await jsClick(page, `.lb-dq .lb-dqopt[data-i="${a.menu.length > 1 ? a.menu.length - 1 : 0}"]`); await sleep(400); continue; }
     return false;
   }
   return false;
