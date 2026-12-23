@@ -48,6 +48,9 @@ const triedV2 = new Set(prevOut.filter(g => g.v >= 3 || (g.v === 2 && !(CJK.test
 // 12-23 10:43 UTC：第二輪找到、合併、審核否決的卡，舊版因為 triedV2 永遠不再找——但每張卡只收第一個有曲目的命中，
 // 第二、三個命中從沒機會。否決的那張已在 exclude（prevRejected／現行 best），所以重找會往下一張走；找不到就不會再有列，不會無限重試。
 const lastV2Cid = new Map(); for (const g of prevOut) for (const r of g.rows || []) if (r?.kvKey && r.best?.collectionId) lastV2Cid.set(r.kvKey, String(r.best.collectionId));
+// v4（12-23 10:57 UTC）：v3 以前沒找到任何 Apple 藝人的組（藝人名比對擋掉 The／消歧括號／Jazz Orchestra／尾端數字）用 v4 重跑一次
+const noArtistPrev = new Set(prevOut.filter(g => (g.v || 0) < 4 && !(g.apple || []).length && !(g.rows || []).length).flatMap(g => g.keys || []));
+for (const g of prevOut) if ((g.v || 0) >= 4) for (const k of g.keys || []) noArtistPrev.delete(k);
 
 // 第一輪的藝人分組（含 Apple 藝人 ID）；只取還在缺口裡、第一輪沒找到、沒在審的卡
 // merge-rows.mjs 移開的舊裁定（prev:<鍵>:<collectionId>）裡被否決的那幾張也不再選
@@ -67,7 +70,7 @@ for (const g of readJsonl(D + 'identify-artist.jsonl')) {
     const v2c = lastV2Cid.get(k);
     const v2Rejected = !!v2c && ((rejected && String(r?.best?.collectionId || '') === v2c) || (prevRejected.get(k) || []).includes(v2c));
     // 已跑過且候選被否決的也重找（exclude 會排掉被否決的那張）
-    if ((triedV2.has(k) && !v2Rejected) || pending.has(k) || (!rejected && (doneKeys.has(k) || found1.has(k) || foundWd.has(k)))) continue;
+    if ((triedV2.has(k) && !v2Rejected && !noArtistPrev.has(k)) || pending.has(k) || (!rejected && (doneKeys.has(k) || found1.has(k) || foundWd.has(k)))) continue;
     if (!gapSet.isGap(c)) continue;
     const exclude = new Set([r?.best?.collectionId, map[c.mapKey]?.status !== 'matched' && map[c.mapKey]?.collectionId, ...(prevRejected.get(k) || [])].filter(Boolean).map(String));
     items.push({ card: c, row: r || {}, exclude });
@@ -76,7 +79,7 @@ for (const g of readJsonl(D + 'identify-artist.jsonl')) {
 }
 const todo = groups.slice(0, LIMIT);
 console.log(`groups ${groups.length} (with artist id ${groups.filter(g => g.ids.length).length}), cards ${groups.reduce((n, g) => n + g.items.length, 0)}, done keys ${doneKeys.size}, todo ${todo.length}`);
-if (process.argv.includes('--dry')) { const t = {}; for (const g of groups) for (const x of g.items) { const why = gapSet.gapReason(x.card) + (triedV2.has(x.card.kvKey) ? '+retry' : ''); t[why] = (t[why] || 0) + 1; } console.log('by reason', t); process.exit(0); }
+if (process.argv.includes('--dry')) { const t = {}; for (const g of groups) for (const x of g.items) { const why = gapSet.gapReason(x.card) + (noArtistPrev.has(x.card.kvKey) ? '+noartist' : triedV2.has(x.card.kvKey) ? '+retry' : ''); t[why] = (t[why] || 0) + 1; } console.log('by reason', t); process.exit(0); }
 
 let next = 0, gap = +(process.env.ITGAP || 900), it403 = 0, itCalls = 0;
 async function it(url) {
@@ -127,17 +130,23 @@ function makeArtistRel(artist) {
     const n = normalize(name);
     if (!n) return '';
     if (set.has(n)) return 'exact';
+    // v4：Apple 藝人名多一個開頭的 The（卡片 Art Ensemble of Chicago ↔ Apple The Art Ensemble of Chicago、Jimmy Giuffre 3 ↔ The Jimmy Giuffre 3）
+    if (/^the[a-z0-9]{3}/.test(n) && set.has(n.slice(3))) return 'exact';
     const b = String(name || '').toLowerCase().trim();
     const re = x => new RegExp('^' + esc(x) + '\\s*(&|and|with|\\+|,|feat\\.?|featuring|y|et|und|e|/)\\s', 'i');
     if (a.length >= 3 && b.length >= 3 && (re(a).test(b) || re(b).test(a))) return 'prefix';
     return '';
   };
 }
-const ENS = /\s+(trio|quartet|quintet|sextet|septet|octet|nonet|orchestra|big band|band|group|ensemble|all[- ]?stars|unit|combo|(?:&|and)\s+(?:his|her|the)\s+.*)$/i;
+// 12-23 10:57 UTC（v4）：加 jazz orchestra（Maria Schneider Jazz Orchestra → Maria Schneider）、arkestra、尾端數字（Jimmy Giuffre 3）
+const ENS = /\s+(jazz orchestra|trio|quartet|quintet|sextet|septet|octet|nonet|orchestra|arkestra|big band|band|group|ensemble|all[- ]?stars|unit|combo|\d|(?:&|and)\s+(?:his|her|the)\s+.*)$/i;
 function splitNames(artist) {
-  const raw = String(artist).trim();
+  // 12-23 10:57 UTC（v4）：卡片藝人帶消歧括號（Air (US jazz trio)）→ 也比對括號前的名字
+  const raw0 = String(artist).trim();
+  const raw = raw0.replace(/\s*\([^)]*\)\s*$/, '').trim() || raw0;
   const out = new Set();
   const parts = raw.split(/\s+(?:&|and|with|\+|feat\.?|featuring|y|et|und|\/)\s+|,\s+/i).map(s => s.trim()).filter(s => s.length >= 3);
+  if (raw !== raw0 && raw.length >= 3) out.add(raw);
   for (const p of [raw, ...parts]) {
     const s = p.replace(/^the\s+/i, '').replace(ENS, '').trim();
     if (s.length >= 3 && s !== p) out.add(s);
@@ -190,7 +199,7 @@ async function processGroup(g) {
   const text = artist + ' ' + g.items.map(t => t.card.album).join(' ');
   const lang = langOf(text);
   const { base: sf1, more } = storefronts2(lang, text);
-  const out = { v: 3, artist, lang, keys: g.items.map(t => t.card.kvKey), apple: [], rows: [] };
+  const out = { v: 4, artist, lang, keys: g.items.map(t => t.card.kvKey), apple: [], rows: [] };
   const roman = new Set();
   const left = new Map(g.items.map(t => [t.card.kvKey, t]));
   let errs = 0;

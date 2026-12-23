@@ -121,10 +121,13 @@ for (let i = 0; i < plan.length; i += 100) {
 }
 fs.writeFileSync(D + `sp-before-${TAG}.json`, JSON.stringify(before, null, 1));
 const writes = [];
+// 12-23 10:56 UTC：KV 期間已被正式站補上連結的卡，記進 sp-applied-kvfilled.json（檔名符合各支腳本讀「已寫入」的 /^sp-applied-.*\.json$/），
+// 讓 sp-crawl／sp-mb／rv-items 等當成已解決，不再每波都進計畫（w13～w15 同一批 14 張，正式站配的 ID 與我們找到的相同）。累計寫入數不含這個檔。
+const kvFilled = [];
 for (const p of plan) {
   const old = before[p.key];
   let o = null; try { o = old == null ? null : (typeof old === 'string' ? JSON.parse(old) : old); } catch { o = null; }
-  if (o && o.spotifyUrl) continue; // 期間已被正式站補上 → 不覆蓋
+  if (o && o.spotifyUrl) { kvFilled.push({ key: p.key, url: o.spotifyUrl, ours: p.url, prod: true }); continue; } // 期間已被正式站補上 → 不覆蓋
   // 舊值沒封面（7 天／3 小時的查無快取）就順手補 Spotify 封面，前台才會存本機快取、卡面也有圖
   const val = o ? { ...o, ...(o.imageUrl ? {} : { imageUrl: p.img || null, coverSource: 'spotify' }), spotifyUrl: p.url, spotifyFix: 'media-gaps-20261223' } : { imageUrl: p.img || null, spotifyUrl: p.url, coverSource: 'spotify', spotifyFix: 'media-gaps-20261223' };
   delete val.spotifyUnchecked;
@@ -136,4 +139,5 @@ for (let i = 0; i < writes.length; i += 1000) {
 }
 // KV 寫入約 1 分鐘後才全球可讀：讀回驗證要隔 90 秒以上（立刻讀會讀到舊值，還會被邊緣快取 60 秒）
 fs.writeFileSync(D + `sp-applied-${TAG}.json`, JSON.stringify(plan.filter(p => writes.some(w => w.key === p.key)).map(p => ({ key: p.key, url: p.url, spName: p.spName, via: p.via, how: p.how })), null, 1));
-console.log(`KV written ${writes.length}`);
+{ const f = D + 'sp-applied-kvfilled.json'; const prev = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []; const seen = new Set(prev.map(x => x.key)); for (const x of kvFilled) if (!seen.has(x.key)) prev.push(x); fs.writeFileSync(f, JSON.stringify(prev, null, 1)); }
+console.log(`KV written ${writes.length}, already filled by production ${kvFilled.length}`);

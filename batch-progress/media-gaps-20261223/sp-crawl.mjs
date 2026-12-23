@@ -35,6 +35,9 @@ for (const [a, v] of Object.entries(spa)) if (v?.id) add(a, v.id);
 // Wikidata P1902（sp-wd-artists.mjs）：名字對得上卡片藝人的實體所列的 Spotify 藝人 ID（同名異人靠盤名＋專輯頁驗證擋）
 const wdA = fs.existsSync(D + 'sp-artists-wd.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists-wd.json', 'utf8')) : {};
 for (const [a, v] of Object.entries(wdA)) for (const id of v?.ids || []) add(a, id);
+// MusicBrainz 藝人 url-rels（sp-mb-artists.mjs，12-23 10:53 UTC）：Wikidata 沒有 P1902 的藝人
+const mbA = fs.existsSync(D + 'sp-artists-mb.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists-mb.json', 'utf8')) : {};
+for (const [a, v] of Object.entries(mbA)) for (const id of v?.ids || []) add(a, id);
 for (const f of ['sp-wd.jsonl', 'sp-search.jsonl']) for (const r of readJsonl(f)) if (r.found) {
   const p = fs.existsSync(`${D}sp-pages/${r.id}.json`) ? JSON.parse(fs.readFileSync(`${D}sp-pages/${r.id}.json`, 'utf8')) : null;
   const vars = nameVariants(r.artist, aliases);

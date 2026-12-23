@@ -613,3 +613,29 @@
 - **MusicBrainz 兩支 Spotify 任務對調順序**：
   - sp-mb 實測 500 張只中 12（2.4%，09:00 抽樣時是 6/30），全跑完要約 27 小時。
   - 先讓 sp-mbtracks 跑完（剩 167 張），sp-lb 用新曲名再跑一輪（sp-lb6），sp-mb 之後再續。sp-mb 可續跑。
+
+## Spotify 第十五波＋正式站已補的卡＋缺藝人 ID 的新來源（12-23 10:58 UTC）
+- **sp-049～050 審核**：審 15、通過 12（高風險 8、古典 4）。
+  - 否決 3：Terry Riley《In C》（2012 年 Ictus 版，不是 1968 年 Columbia 原錄音）、Badalamenti《Mulholland Drive》（5 軌節選 EP）、Cleobury《Nine Lessons and Carols》（2012 年的另一份錄音）。三張都還沒寫過，不用撤。
+  - **第十五波寫入 12 張**，讀回 12/12，累計 **4,472**。
+- **正式站已補上的卡**：w13～w15 每波都有同一批 14 張進計畫但不寫（KV 期間被正式站現場搜尋補上了）。
+  - 比對過，正式站給的 ID 和我們找到的完全相同。
+  - sp-apply 改成把這種卡記進 `sp-applied-kvfilled.json`。檔名符合各腳本讀「已寫入」的規則，讓它們當成已解決。累計寫入數不含這個檔。
+- **缺 Spotify 卡的藝人 ID 盤點**：缺 7,474 張，其中 4,434 張（3,479 位藝人）沒有任何 Spotify 藝人 ID，sp-crawl 完全碰不到。
+  - 這 3,479 位裡 3,473 位 Wikidata 查過沒有 P1902。
+  - 新增 `sp-mb-artists.mjs`：MusicBrainz 藝人搜尋，名字或別名要在 nameVariants 裡 → 藝人 url-rels 的 open.spotify.com/artist。輸出 `sp-artists-mb.json`，sp-crawl 已改成讀它。
+  - 排在 sp-mbtracks 之後，兩支搶 MusicBrainz 的每秒 1 次。這個代理出口常吃 503，sp-mbtracks 一路 5,000 多次。
+  - 跑完接 sp-crawl 第七輪，resume.sh 已排。
+- **試聽：藝人「找不到」的 313 張卡**：拉丁 241、中日韓 72，另有 157 張是 Apple 有藝人但 0 張專輯，例如 Godspeed You! Black Emperor，那是真的不在 Apple。
+  - 抽查：「找不到」多半是藝人名比對擋掉的。
+    - Apple 名字多了開頭的 The：The Art Ensemble of Chicago、The Jimmy Giuffre 3。
+    - 卡片帶消歧括號：Air (US jazz trio)。
+    - 「Jazz Orchestra」只去掉了 Orchestra：Maria Schneider Jazz Orchestra。
+  - 第二輪 `identify-artist2.mjs` 升 v4：
+    - Apple 端開頭的 The 當成同名。
+    - 卡片端的消歧括號去掉再比。
+    - 編制字尾加 jazz orchestra、arkestra、尾端數字。
+    - v3 以前沒找到任何藝人的組重跑一次。
+  - 試算：r2 會選 1,072 張，其中 225 張是這種「找不到藝人」的重跑。
+- **第一輪重跑（gapset）跑完**：412 位藝人、找到 61 張。合併 23 張（另 5 張在審、88 張是否決過的那張）→ **pv-123，23 題**。
+- 羅馬拼音、Wikidata 重跑：分別命中 1、0。
