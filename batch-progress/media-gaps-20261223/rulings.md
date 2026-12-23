@@ -874,3 +874,13 @@
 - **第二十七波**：計畫 19，全是 exact（藝人頁 9＋ListenBrainz 10），寫入 **19**，讀回 19/19，**累計 4,923**。
   - 年份差大的只有明田川荘之《アローン・イン・徳山》：1981 → 2019 再發，同名、單一藝人頁。
 - **試聽「yt」238 張**：店主固定的 YouTube 試聽卡（gapset 的 pinned-yt），前台照常能播，不是「沒試聽」。只是沒有 Apple 條目而已，不追。
+
+## PR #676 合併＋pv-131～133 套用 3 張（12-23 13:42 UTC）
+- **PR #676**：店主核可後在 13:35 前後合併（main＝5c5c71ad2，13:35 的 `date` 讀數），本分支已快轉。之後的提交另開 PR。
+  - 開 PR 時系統自動訂了 PR 動態，照店主規則已退訂。
+- **pv-131～133**（被否決卡重試，49 題）：通過 3、否決 46。
+  - Menuhin《Beethoven: Violin Concerto (Furtwängler)》：卡片 1953。Apple 是 BnF 轉錄的 1953 Philharmonia 錄音室版，不是 1947 琉森版。之前另外四個候選（合輯、Masur、Silvestri、只掛名 Menuhin）都已否決。
+  - Menuhin《Elgar: Violin Concerto (1932)》：作曲家親自指揮的那份，公版轉錄，各樂章時長比例一致。
+  - 《Evita》1976 概念專輯：Apple 標 1976 Concept Album，收〈Dangerous Jade〉等只在概念專輯的曲目。選曲〈Rainbow High〉。
+  - 否決的大宗：同名精選、別次錄音、二合一。這輪重試命中率約 6%（53 張候選、通過 3），已接近見底。
+  - pv-check 全過。matched＝runtime＝**20,239**；沒試聽狀態行 **2,658**。

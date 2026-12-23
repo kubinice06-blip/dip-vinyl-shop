@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T13:23:15.837Z",
+ "generatedAt": "2026-12-23T13:42:26.501Z",
  "entries": {
   "2pac\u00002pacalypsenow": {
    "artist": "2Pac",
@@ -323343,12 +323343,21 @@
    "artist": "Yehudi Menuhin",
    "album": "Elgar: Violin Concerto (1932)",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-40",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T07:39:25.916Z"
+   "status": "matched",
+   "storefront": "JP",
+   "collectionId": "534110754",
+   "artistName": "エドワード・エルガー, ロンドン交響楽団 & ユーディ・メニューイン",
+   "collectionName": "Elgar - Violin Concerto in B Minor, Op. 61",
+   "score": 88,
+   "previewTrackCount": 3,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/57/16/86/571686d7-e605-4ffb-900d-f9af87ea8de6/mzaf_12164791206719209511.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T13:42:26.501Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/jp/album/elgar-violin-concerto-in-b-minor-op-61/534110754?uo=4",
+   "previewTrackId": "534111055",
+   "previewTrackName": "Violin Concerto in B Minor, Op. 61: I. Allegro",
+   "previewPick": "apple-star"
   },
   "花生隊長\u0000ohmygod": {
    "artist": "花生隊長",
@@ -361217,12 +361226,21 @@
    "artist": "Yehudi Menuhin",
    "album": "Beethoven: Violin Concerto (Furtwängler)",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-40",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T12:13:30.577Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "886727870",
+   "artistName": "耶胡迪 · 梅紐因, 愛樂管弦樂團 & 威廉・福特萬格勒",
+   "collectionName": "Beethoven: Violin Concerto in D Major, Op. 61 (Mono Version)",
+   "score": 88,
+   "previewTrackCount": 3,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music4/v4/45/09/a2/4509a27c-fbcb-0ecd-c5ea-6f021626f437/mzaf_9164190751688950531.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T13:42:26.501Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/beethoven-violin-concerto-in-d-major-op-61-mono-version/886727870?uo=4",
+   "previewTrackId": "886729997",
+   "previewTrackName": "Concerto pour violon in D Major, Op. 61: I. Allegro ma non troppo",
+   "previewPick": "apple-star"
   },
   "hannibalmarvinpeterson\u0000naima": {
    "artist": "'Hannibal' Marvin Peterson",
@@ -363673,20 +363691,21 @@
    "artist": "Andrew Lloyd Webber & Tim Rice",
    "album": "Evita",
    "pool": "seed",
-   "status": "review",
-   "storefront": "TW",
-   "collectionId": "1440730069",
-   "artistName": "安德魯・洛伊・韋伯 & Original Evita Cast",
-   "collectionName": "Evita",
-   "previewTrackCount": 19,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/98/a3/1f98a3dc-1e26-36ca-77ac-a96a872aace7/mzaf_15064211308262315645.plus.aac.p.m4a",
-   "score": 85,
-   "matchedAt": "2026-10-24T12:31:24.722Z",
-   "collectionViewUrl": "https://music.apple.com/tw/album/evita/1440730069",
-   "previewTrackId": "1440730512",
-   "previewTrackName": "Don't Cry For Me Argentina",
-   "previewPick": "deezer-rank:273586",
-   "note": "media-gaps-20261223 覆核：配錯盤，撤下（reject：Apple 版是舞台卡司錄音（收 The Art of the Possible 等舞台版曲目），不是 1976 年 Julie Covingto）"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "1440907382",
+   "artistName": "Andrew Lloyd Webber",
+   "collectionName": "Evita (1976 Concept Album)",
+   "score": 88,
+   "previewTrackCount": 23,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/26/9d/e8269deb-341c-7bcf-f8c5-7807493fff17/mzaf_15132080807339668453.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T13:42:26.501Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/evita-1976-concept-album/1440907382?uo=4",
+   "previewTrackId": "1440908045",
+   "previewTrackName": "Rainbow High",
+   "previewPick": "deezer-rank:317255"
   },
   "jordisavall\u0000beethovensymphonies古樂版": {
    "artist": "Jordi Savall",

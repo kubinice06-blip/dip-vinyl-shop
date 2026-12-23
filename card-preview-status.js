@@ -509,7 +509,6 @@ window.DipPreviewStatus = Object.freeze({
   "frank loesser|guys and dolls": "unavailable",
   "kander & ebb|cabaret": "unavailable",
   "galt macdermot|hair: the american tribal love-rock musical": "unavailable",
-  "andrew lloyd webber & tim rice|evita": "unavailable",
   "jonathan larson|rent": "unavailable",
   "harold arlen|the wizard of oz": "unavailable",
   "bing crosby|merry christmas": "unavailable",
