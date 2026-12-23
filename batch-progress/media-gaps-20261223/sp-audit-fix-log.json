@@ -1,0 +1,31 @@
+[
+ {
+  "key": "cover6:orhan gencebay|batsın bu dünya",
+  "action": "unlink",
+  "fix": "media-gaps-20261223-audit-unlinked",
+  "was": "024qBV22D1S3S3qRlPIBSh",
+  "imageUrl": "https://i.discogs.com/iG7_icgFA20hTllCPvM9jhTl4X9c2dgicYEauI5PywM/rs:fit/g:sm/q:90/h:600/w:590/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0NjQ0/OTItMTU1NzQ4Mzg4/OS02MjM0LmpwZWc.jpeg",
+  "coverSource": "discogs",
+  "why": "稽核 sp-031～035：Spotify 2025《Batsın Bu Dünya (Remastered)》10 首只有 2 首與 1976 Kervan 原盤（MB 5d78d1d1：Aşkımızın Duası、Kimi Sarsın Ellerim…）重疊，是同名不同選曲。KV 原本無鍵（封面是 w2 順手寫的 Spotify 圖）→ 改成封面登記冊的 1976 原版 Discogs 圖",
+  "before": "{\"imageUrl\":\"https://i.scdn.co/image/ab67616d0000b27355e8613a0706f0ca2466728f\",\"spotifyUrl\":\"https://open.spotify.com/album/024qBV22D1S3S3qRlPIBSh\",\"coverSource\":\"spotify\",\"spotifyFix\":\"media-gaps-20261223\"}",
+  "after": {
+   "imageUrl": "https://i.discogs.com/iG7_icgFA20hTllCPvM9jhTl4X9c2dgicYEauI5PywM/rs:fit/g:sm/q:90/h:600/w:590/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0NjQ0/OTItMTU1NzQ4Mzg4/OS02MjM0LmpwZWc.jpeg",
+   "coverSource": "discogs",
+   "spotifyFix": "media-gaps-20261223-audit-unlinked"
+  }
+ },
+ {
+  "key": "cover6:big bill broonzy|big bill broonzy sings country blues",
+  "action": "unlink",
+  "fix": "media-gaps-20261223-audit-unlinked",
+  "was": "6CIFmXtGi9usvr4Xb2hHJm",
+  "why": "稽核 sp-031～035：Spotify《Big Bill Broonzy Sings》（1956，8 首：Hey Bud Blues…）不是 1957 Folkways《Sings Country Blues》（MB 70ff9ad0，12 首：In the Evening…）。封面原本就是 CAA 正確版，保留",
+  "before": "{\"imageUrl\":\"https://coverartarchive.org/release/70ff9ad0-9a5a-41a9-aff6-b6bc38d4fc74/14649321323.jpg\",\"coverSource\":\"coverartarchive\",\"rgMbid\":\"f27418f7-d0e0-4421-a305-223b779f77b7\",\"spotifyUrl\":\"https://open.spotify.com/album/6CIFmXtGi9usvr4Xb2hHJm\",\"spotifyFix\":\"media-gaps-20261223\"}",
+  "after": {
+   "imageUrl": "https://coverartarchive.org/release/70ff9ad0-9a5a-41a9-aff6-b6bc38d4fc74/14649321323.jpg",
+   "coverSource": "coverartarchive",
+   "rgMbid": "f27418f7-d0e0-4421-a305-223b779f77b7",
+   "spotifyFix": "media-gaps-20261223-audit-unlinked"
+  }
+ }
+]

@@ -1654,6 +1654,16 @@
       } else if (pinnedKind === 'youtube') {
         // 2026-07-23 店主決定：YouTube iframe 無法淡入淡出（音量控不了），
         // 固定連結是 YT 的卡暫時不播音樂——安靜停下，不退回即時搜尋。
+        // 2026-12-23：這類卡若在靜態 Apple 索引裡已有覆核過的試聽，改播那條（只查靜態索引、不做即時搜尋，
+        // 準確度與固定連結同級）；索引沒有才照舊安靜停下。原本 714 張 YT 固定卡因此整張沒聲音。
+        const mapped = await mappedItunesPreview(artist, album);
+        if (mapped?.tracks?.length && token === requestId) {
+          const played = await playItunes(mapped, token);
+          if (played && token === requestId) {
+            emit({ status:'playing', provider:'itunes', artist, album, trackName:'', storeUrl:'', attribution:'', tracks:[], trackId:'', ...(played === true ? {} : played) });
+            return true;
+          }
+        }
         if (token === requestId) {
           setProvider(null);
           emit({ status:'stopped', provider:null, artist, album, code:'YT-MUTED', tracks:[], trackId:'' });
