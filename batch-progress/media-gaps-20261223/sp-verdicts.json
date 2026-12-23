@@ -6378,10 +6378,6 @@
   "verdict": "reject",
   "reason": "reject：《回顧舊時情系列3》是 2009 年 20 首的後世精選，不是 1963 年原版《意難忘》。"
  },
- "cover6:lucho bermúdez|san fernando y otros éxitos inolvidables de lucho bermúdez y matilde díaz": {
-  "verdict": "reject",
-  "reason": "reject：《Tolu y Otros Grandes Exitos》是 1989 年 18 首精選合輯，不是 1954 年那張《San Fernando y otros éxitos inolvidables》。"
- },
  "cover6:george lewis|george lewis": {
   "verdict": "reject",
   "reason": "reject：Spotify 是紐奧良單簧管手 George Lewis 的 Everest 舊錄音，卡片是 AACM 長號手 1978 年的同名專輯，同名不同人。"
@@ -6805,5 +6801,108 @@
   "verdict": "reject",
   "reason": "reject：卡片是 1990 年的整張專輯，Spotify 這筆只是收一首歌的單曲。",
   "movedBy": "rv-items sp new id 3uXjIDVSLPp8niomuVDd5h"
+ },
+ "retro:cover6:thelonious monk|thelonious himself": {
+  "verdict": "accept",
+  "reason": "這是 Monk 1957 年那一次 Riverside 獨奏錄音，原 LP 八首照原順序都在，另外多收幾個備用錄音。｜反方：原 LP 八首依原序全在，多出的五軌都是 1957 年同一批錄音的替代版和錯誤開頭，屬擴充版，跟 Deezer 上 Concord 的 13 軌版本一致，是同一張專輯。"
+ },
+ "retro:cover6:武満徹|ran": {
+  "verdict": "accept",
+  "reason": "卡片本身就是黑澤明《亂》的電影原聲，Spotify 是同一份原聲錄音在 2016 年的數位版，曲目都是片中配樂，不是重錄。｜反方：16 軌跟卡片 MusicBrainz 發行組裡的 2016 正式盤、店內 Apple 試聽來源逐軌同名同序，是電影原聲帶原錄音的再發行，不是重錄也不是精選。"
+ },
+ "retro:cover6:菅谷昌弘|海の動物園": {
+  "verdict": "accept",
+  "reason": "菅谷昌弘同名專輯共 8 首曲目，年份只差一年，算發行資料的出入。｜反方：8 首曲名和順序跟 1988 年 ALM ALCD-7010 原盤的 Discogs 曲目完全一致，Spotify 標 1987 只是串流平台的年份誤差（Apple 也記 1987）。"
+ },
+ "retro:cover6:梶浦由記|.hack//sign original sound & song track 1": {
+  "verdict": "accept",
+  "reason": "梶浦由記 2002-07-24 發行的 .hack//SIGN 原聲第一輯，盤名和日期都對得上，19 首就是原版曲目。｜反方：發行日 2002-07-24 和 19 軌都跟 Victor VICL-60905 原盤及 Apple 試聽來源相符，首尾是 See-Saw 主題曲的 TV 版，確定是原聲帶第一集。"
+ },
+ "cover6:pablo casals|song of the birds": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2023 年掛名 Traditional 的一軌單曲，不是卡片這張 Casals 專輯。"
+ },
+ "cover6:鈴木茂|white heat": {
+  "verdict": "accept",
+  "reason": "Shigeru Suzuki 即鈴木茂，八軌與 1979 年原盤相同，2016 是 Victor 復刻日期。｜反方：Spotify 版就是卡片 MB 同一 release-group 裡 2016-09-21 的 VICJ-77032 數位復刻，8 軌與 1979 原盤相同。"
+ },
+ "cover6:喜多嶋修|masterless samurai": {
+  "verdict": "accept",
+  "reason": "Osamu Kitajima 即喜多嶋修，十軌曲目與原盤一致，1979 是錄音年。｜反方：10 軌與 1980 原盤（ALR-6035）相同，Spotify 標的 1979 是錄音年，試聽曲〈Golden Mean〉也在其中。"
+ },
+ "cover6:喜多嶋修|dragon king": {
+  "verdict": "accept",
+  "reason": "七軌與 1981 年 Arista 原盤逐軌相同，1985 是 East Quest 數位版的版權年。｜反方：7 軌與 1981 Arista 原盤軌數相同，藝人頁只有這一張 Dragon King，1985 是重發日期，試聽曲〈Say You Will〉也在其中。"
+ },
+ "cover6:clazziquai project|instant pig": {
+  "verdict": "accept",
+  "reason": "Clazziquai 就是 Clazziquai Project 改名，同年同名首張專輯，曲目相符。｜反方：發行日 2004-05-14 與 MB 首發相同，15 軌與 Apple 已比對原盤的版本一致，Clazziquai 就是 Clazziquai Project。"
+ },
+ "cover6:clazziquai project|color your soul": {
+  "verdict": "accept",
+  "reason": "同一團體改名，2005 年第二張專輯，曲目相符。｜反方：發行日 2005-09-22 與 MB 首發相同，〈Be My Love〉以英文 house 混音為正曲、原版收在最後當 bonus，與原盤安排一致。"
+ },
+ "cover6:cambodian space project|not easy rock & roll": {
+  "verdict": "accept",
+  "reason": "同一團體，只差 & 與 and 寫法，十軌與原盤曲目相符。｜反方：10 軌與 Apple 已比對 MB 原盤（10/10）的版本相同，差別只在冠詞 The 與「&／and」的寫法。"
+ },
+ "cover6:方大同|橙月": {
+  "verdict": "accept",
+  "reason": "Khalil Fong 即方大同，2008 年《橙月》十二軌相符。｜反方：2008-12-19 發行、12 軌含尾段〈Orange Moon〉，與原盤一致，Khalil Fong 就是方大同。"
+ },
+ "cover6:方大同|夢想家 the dreamer": {
+  "verdict": "accept",
+  "reason": "Khalil Fong 即方大同，2024 年同名專輯。｜反方：2024-10-18 由 FU MUSIC 發行的原盤，10 軌完全相符。"
+ },
+ "cover6:slomo|the creep": {
+  "verdict": "accept",
+  "reason": "原盤本來就是單一長軌，這是 2025 年 Ideologic Organ 的 20 週年再版，錄音相同。｜反方：原盤本來就是單一首約 60 分鐘的〈The Creep〉，2025 版是 Ideologic Organ 的二十週年重發，Apple 同版 1/1 對上 MB 原盤；Spotify 標成單曲只是因為只有一軌。"
+ },
+ "cover6:徐佳瑩|尋人啟事": {
+  "verdict": "accept",
+  "reason": "LaLa Hsu 即徐佳瑩，2014 年同名專輯十一軌相符。｜反方：2014-06-13 亞神發行的原盤 11 軌，與 Apple 已核對的版本相同，LaLa Hsu 就是徐佳瑩。"
+ },
+ "cover6:weezer|weezer (green album)": {
+  "verdict": "accept",
+  "reason": "曲目就是 2001 年的綠色專輯。｜反方：2001-05-15 發行、10 軌曲目正是綠專輯（Hash Pipe、Island in the Sun），不是藍、紅等其他同名專輯。"
+ },
+ "cover6:hybrid|wide angle": {
+  "verdict": "accept",
+  "reason": "Wider Angle 是 Wide Angle 的擴充再版，前段是原專輯的全部原始版本，後面加東京現場與 bonus 軌。｜反方：Wider Angle 是 2000 年的擴充雙碟版，前 12 軌依原曲序完整收錄 Wide Angle（標 Original），其餘是東京現場與 bonus，屬可接受的擴充版。"
+ },
+ "cover6:duke ellington|early ellington: the complete brunswick and vocalion recordings, 1926-1931": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是另一套 Cotton Club 時期精選，不是 Brunswick／Vocalion 全集。"
+ },
+ "cover6:artie shaw|begin the beguine": {
+  "verdict": "accept",
+  "reason": "二十軌曲序與卡片對應的 RCA Bluebird 結集（Apple 同版）一致，1987 是這張 CD 的原發年。｜反方：卡片本身就是 RCA Bluebird 二十軌選輯（UPC 07863562742），Spotify 與 Deezer 同為 1987-09-01 的 20 軌同一產品，卡片的 1990 只是 MB 記的年份。"
+ },
+ "cover6:blind willie johnson|dark was the night": {
+  "verdict": "accept",
+  "reason": "Spotify 盤名與卡片 MB 版本群下 1998 年 Columbia/Legacy Mojo Workin' 版完全相同，十六軌相符。｜反方：Spotify 盤名與卡片 MB release-group 內 1998-06-04 的數位版逐字相同，16 軌曲序與試聽用的 Apple 版一致，1928 只是錄音年。"
+ },
+ "cover6:渋谷毅|ドリーム": {
+  "verdict": "accept",
+  "reason": "七軌與 1975 年 Nadja 原盤逐軌相同，2001 是 CD／數位再發日期。｜反方：7 軌標準曲加自作曲〈Blues No.21〉，與卡片簡介的鹿兒島 Pannonica 三重奏首作相符，2001 是 CD 重發年。"
+ },
+ "cover6:chacalón y la nueva crema|chacalón y la nueva crema": {
+  "verdict": "accept",
+  "reason": "十二軌曲序與 MB 1978 年 Horóscopo HLP 001 原盤逐軌相同。｜反方：12 軌的曲目與曲序和 MB 記載的 1978 Horóscopo HLP 001 原盤逐軌相同，1981 只是 Spotify 標的日期。"
+ },
+ "prev:cover6:chavela vargas|la llorona:3B32AFOQB6GPFeMBdM4qNB": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2023 年一軌單曲，卡片是 1993 年 Turner 十一軌專輯。",
+  "movedBy": "rv-items sp new id 6e2kmqigdPAQh8q0t82RIw"
+ },
+ "prev:cover6:the dixie hummingbirds|thank you for one more day: the 70th anniversary of the dixie hummingbirds:4kenbnA7TwTHmC7Sojezr1": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1993 年另一張專輯《In Good Health》，不是 1998 年這張。",
+  "movedBy": "rv-items sp new id 4R7a6peiAsBdof54Xt1oG4"
+ },
+ "prev:cover6:lucho bermúdez|san fernando y otros éxitos inolvidables de lucho bermúdez y matilde díaz:3qQbw3wvtnJfEHs4CNLRJ5": {
+  "verdict": "reject",
+  "reason": "reject：《Tolu y Otros Grandes Exitos》是 1989 年 18 首精選合輯，不是 1954 年那張《San Fernando y otros éxitos inolvidables》。",
+  "movedBy": "rv-items sp new id 3fUoC8fwJSveA6TNNIzVRf"
  }
 }

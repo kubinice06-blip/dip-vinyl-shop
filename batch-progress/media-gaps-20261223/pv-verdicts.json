@@ -19289,19 +19289,9 @@
   "reason": "reject：Apple 是另一張《Ragas Hameer & Gara》，不是 1980 年只收 Jogeshwari 拉格的這張。",
   "rules": "v4"
  },
- "cover6:高橋竹山|津軽三味線": {
-  "verdict": "reject",
-  "reason": "reject：卡片是 1973 年 Crown 的錄音室盤，Apple 是 CBS/Sony 1973 年現場錄音（1974 年發行），兩張不同。",
-  "rules": "v4"
- },
  "cover6:muzsikás|the prisoner's song": {
   "verdict": "accept",
   "reason": "匈文原題《Nem arról hajnallik…》與 Deezer 的《Prisoners' Songs》都是這張 1986 年專輯，10 軌相符。｜反方：UPC 5991811812126 內含 Hungaroton 編號 18121，對應 1986 年匈牙利原版《Nem arról hajnallik…》，也就是 Hannibal 英文版《The Prisoner's Song》，10 首曲目都對得上。",
-  "rules": "v4"
- },
- "cover6:區瑞強|陌上歸人": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1996 年 EMI《多一點精選集》18 軌合輯，不是 1979 年 Philips 原專輯。",
   "rules": "v4"
  },
  "cover6:cedar walton|a night at boomers, vol. 1": {
@@ -19312,11 +19302,6 @@
  "cover6:張惠妹|姊妹": {
   "verdict": "accept",
   "reason": "這是 1996-12-13 首張專輯原版 10 軌，曲目與曲序和原盤完全一致。｜反方：這是 1996-12-13 的原版 10 軌，上架時已比對 barcode，曲序與 MusicBrainz 原版逐首相同；℗2025 只是改由 Sony 代理發行，不是 2016 年的重錄單曲。",
-  "rules": "v4"
- },
- "cover6:嘉手苅林昌|嘉手苅林昌": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是《嘉手苅林昌の世界》系列第四集《吟》，不是 1965 年マルフク發行的首張同名 LP。",
   "rules": "v4"
  },
  "cover6:danielle dax|pop-eyes": {
@@ -19685,16 +19670,6 @@
   "reason": "Apple 是 Мелодия 把 1970 年同名 LP（Д 028603-4）改名為《«Чёртово колесо» и другие песни》的再版，12 軌與原盤一致。｜反方：MusicBrainz 記載 1970 年 Д 028603-4 這張同名 LP 共 12 首，2020 年由 Мелодия 改名《«Чёртово колесо» и другие песни》再版，曲目不變。Apple 的標題、℗1970 Мелодия 和 12 軌都對得上，不是合輯。",
   "rules": "v4"
  },
- "cover6:sterling void|it's all right": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 2018 年 Toolroom 發行的〈It's Alright〉新版混音單曲，不是 1989 年的專輯。",
-  "rules": "v4"
- },
- "cover6:conlon nancarrow|studies for player piano": {
-  "verdict": "reject",
-  "reason": "reject：卡片是 1969 年 Columbia 用自動鋼琴本身錄的版本，Apple 是 2009 年 Calefax 簧管五重奏與 Ivo Janssen 的改編重錄。",
-  "rules": "v4"
- },
  "cover6:jah lion|colombia colly": {
   "verdict": "accept",
   "reason": "這是 1976 年 Island 原盤，前 10 軌曲序與原盤相同，只多收一首〈Soldier And Police War〉，日文藝人名就是 Jah Lion。｜反方：前 10 軌依序和 1976 年 Island ILPS 9386 原盤完全相同，第 11 軌〈Soldier And Police War〉是同期單曲的加收曲，℗1976 Island，是同一張專輯。",
@@ -19864,44 +19839,9 @@
   "reason": "reject：Apple 是 Sitkovetsky 改編的弦樂團版本，不是卡片所寫的鍵盤原作。",
   "movedBy": "artist-browse"
  },
- "cover6:johann sebastian bach|the goldberg variations": {
-  "verdict": "reject",
-  "reason": "reject：卡片是未指定錄音的作品卡（1741 是出版年），Apple 是 2007 年 Zenph 用自動鋼琴重現顧爾德演奏的再演版，照前例不替作品卡挑錄音。",
-  "rules": "v4"
- },
- "cover6:johann sebastian bach|the sonatas and partitas for violin solo": {
-  "verdict": "reject",
-  "reason": "reject：卡片是未指定錄音的作品卡（1720 是手稿年），Apple 是 Midori 2015 年的錄音，照前例不替作品卡挑錄音。",
-  "rules": "v4"
- },
- "cover6:django reinhardt|django reinhardt on vogue – complete edition (1934–1951)": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 BNF 重發的 10 軌 1953 年選輯，不是卡片那套 Vogue 完整全集。",
-  "rules": "v4"
- },
- "cover6:otto klemperer|beethoven: symphony no. 3 eroica": {
-  "verdict": "reject",
-  "reason": "reject：Apple 標 [1956]，是 1955 年單聲道錄音的 Naxos 重發，卡片 1961 年是 1959 年的立體聲重錄版，錄音不同。",
-  "rules": "v4"
- },
- "cover6:karl böhm|mozart: così fan tutte": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 Böhm 1955 年與維也納愛樂、Della Casa、Kunz 的錄音，卡片是 1962 年 Philharmonia 的 EMI 錄音室版。",
-  "rules": "v4"
- },
  "cover6:arthur rubinstein|chopin: ballades & scherzos": {
   "verdict": "accept",
   "reason": "四首敘事曲時長與 ℗1960 原版逐首吻合，BMG 官方重發並配四首詼諧曲，就是卡片 1959 年 RCA 立體聲那批錄音。｜反方：四首敘事曲與四首詼諧曲的曲長，和 1959 年立體聲錄音（℗1960 Sony 版及美區 Ballades & Scherzos）逐軌吻合，這張是同一組錄音的 1999 年 BMG 再版。",
-  "rules": "v4"
- },
- "cover6:herbert von karajan|beethoven: missa solemnis": {
-  "verdict": "reject",
-  "reason": "unsure：只列柏林愛樂與卡拉揚，1966 年（Wunderlich 版）與 1974–75 年兩次 DG 錄音都對得上，℗1996 重發看不出是卡片的 1966 年版。",
-  "rules": "v4"
- },
- "cover6:nathan milstein|mendelssohn: violin concerto": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1945 年與華爾特、紐約愛樂的錄音再加兩首奏鳴曲，卡片是 1959 年與 Barzin、Philharmonia 的版本。",
   "rules": "v4"
  },
  "cover6:fou ts'ong 傅聰|chopin: mazurkas": {
@@ -19912,11 +19852,6 @@
  "cover6:otto klemperer|brahms: symphony no. 1": {
   "verdict": "accept",
   "reason": "交響曲四個樂章時長與 EMI 版 1956–57 年 Philharmonia 錄音一致，後兩首序曲是加收，試聽須取前四軌。｜反方：掛名 Philharmonia，四個樂章與悲劇序曲的曲長都和 EMI 1956–57 錄音（Parlophone 版）逐軌吻合；Mangora 只是公版再發行，錄音相同。",
-  "rules": "v4"
- },
- "cover6:antal doráti|tchaikovsky: 1812 overture": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1958 年明尼亞波利斯交響的 Mercury 錄音，卡片是 1978 年底特律交響的 Decca 錄音。",
   "rules": "v4"
  },
  "cover6:antal doráti|bartók: the miraculous mandarin": {
@@ -19949,26 +19884,6 @@
   "reason": "1987 年開演的百老匯原卡司錄音（1988 年發行），只多收三首 bonus。｜反方：前 19 軌就是 1988 年 RCA 百老匯原版卡司錄音的完整曲目，只在最後加了三首 bonus，不是 2002 年復排版或電影原聲。",
   "rules": "v4"
  },
- "cover6:marlene dietrich|marlene dietrich in london": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是早期錄音室歌曲的精選，不是 1964 年倫敦現場專輯。",
-  "rules": "v4"
- },
- "cover6:jonathan larson|rent": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 2005 年電影原聲選輯，不是 1996 年百老匯原卡司錄音。",
-  "rules": "v4"
- },
- "cover6:andrew lloyd webber & tim rice|evita": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 2026 年 Rachel Zegler 主演的新卡司錄音，不是 1976 年概念專輯。",
-  "rules": "v4"
- },
- "cover6:frank loesser|guys and dolls": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1996 年錄音室全明星卡司版，不是 1950 年百老匯原卡司錄音。",
-  "rules": "v4"
- },
  "cover6:karl leister & amadeus quartet|brahms: clarinet quintet": {
   "verdict": "reject",
   "reason": "reject：Apple 是 Leister 1997 年與 Brandis 四重奏的錄音，不是 1967 年與 Amadeus 四重奏的 DG 版。",
@@ -19977,16 +19892,6 @@
  "cover6:arthur rubinstein|chopin: polonaises (1964)": {
   "verdict": "accept",
   "reason": "魯賓斯坦全集第 48 輯，各曲時長與 Naxos 的 1934–35、1950 年代兩套舊錄音都不同，即 1964 年 RCA 立體聲版。｜反方：Rubinstein Collection 依年代編號，第 48 輯排在 1956 年錄音的第 35 輯之後，曲長也和 1934–35 年與單聲道舊版明顯不同，所以是 1964 年立體聲錄音；Op. 22 只是附加曲。",
-  "rules": "v4"
- },
- "cover6:moğollar|moğollar": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是《Anadolu Pop》（卡池另有這張的卡），收 1970 年代初的曲目，不是 1976 年同名專輯。",
-  "rules": "v4"
- },
- "cover6:sidney bechet|sidney bechet with \"wild bill\" davison": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 Sonodisc 45 軌的同名合輯，不是 1950 年與 Wild Bill Davison 合作的那張。",
   "rules": "v4"
  },
  "prev:cover6:giovanni fusco|l'avventura:811149019": {
@@ -20325,29 +20230,9 @@
   "reason": "reject：卡片是作品卡，唱片是第五、六號同捆；Apple 是 Ančerl 指揮捷克愛樂的第六號配《利迪策紀念》單聲道版，錄音不同。",
   "rules": "v4"
  },
- "cover6:joseph martin kraus|symphonies": {
-  "verdict": "reject",
-  "reason": "reject：卡片推定是 2009 年 Concerto Köln／Ehrhardt 八首交響曲的重發，Apple 是 Sundkvist 指揮瑞典室內樂團 2016 年的 44 軌全集套裝，演奏者和發行都不同。",
-  "rules": "v4"
- },
- "cover6:samuel coleridge-taylor|hiawatha's wedding feast": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 2022 年的拼盤，前四軌是 Bostock 指揮的 A 小調交響曲，後段才是 Sargent 的錄音，屬於混合演奏者的合輯。",
-  "rules": "v4"
- },
- "cover6:barry tuckwell|horn concertos": {
-  "verdict": "reject",
-  "reason": "unsure：Tuckwell 錄過多張法國號協奏曲，Apple 是 1984 年與 ECO 合作的莫札特版，早於卡片的 1986 年，無法確認是同一張。",
-  "rules": "v4"
- },
  "cover6:guarneri quartet|beethoven: string quartets": {
   "verdict": "reject",
   "reason": "reject：卡片是 1995 年 Philips 的 Op.59 錄音，Apple 是 RCA 1960 年代錄音的《中期四重奏》三片裝（℗1990 BMG），錄音不同。",
-  "rules": "v4"
- },
- "cover6:alicia de larrocha|granados: goyescas": {
-  "verdict": "reject",
-  "reason": "reject：Apple 這張 Granados 收的是《浪漫場景》《素描》《青春故事》，完全沒有《哥雅畫景》，也不是 1963 年的 Hispavox 錄音。",
   "rules": "v4"
  },
  "cover6:ernő dohnányi|variations on a nursery song": {
@@ -20358,11 +20243,6 @@
  "cover6:peteris vasks|distant light / voices": {
   "verdict": "accept",
   "reason": "就是 Kremer 與 Kremerata Baltica 的 Teldec 原盤，小提琴協奏曲《遠方之光》加弦樂交響曲《Voices》，四軌一致。｜反方：Apple 這張就是卡片研究確認的 Kremer 與 Kremerata Baltica Teldec 原盤（℗1999 Teldec，協奏曲＋《Voices》三樂章共 4 軌）；卡片寫 1997 是作品首演年，所以是同一張。",
-  "rules": "v4"
- },
- "cover6:nellie melba|the melba recordings": {
-  "verdict": "reject",
-  "reason": "reject：卡片彙整的是她 1907–1913 年的 Victor 錄音，Apple 是 Naxos 的巴黎與倫敦錄音集，錄音來源不同。",
   "rules": "v4"
  },
  "cover6:james macmillan|the confession of isobel gowdie": {
@@ -20380,21 +20260,6 @@
   "reason": "1988 年 CBS 的 CD 收的正是 Stravinsky 自指的《詩篇》（1963 CBC）與《三樂章》（Columbia SO）同一份錄音，只多一首《C 大調交響曲》，試聽要取前兩部作品。｜反方：卡片依據的 MB 版本（1988-03-01 CBS CD）與 Apple 同日發行，收 Stravinsky 自己指揮的 1963 年 CBC／Festival Singers《詩篇交響曲》和 1961 年 Columbia SO《三樂章交響曲》，同碟另收《C 大調交響曲》，是同一張。",
   "rules": "v4"
  },
- "cover6:giovanni fusco|l'avventura": {
-  "verdict": "reject",
-  "reason": "reject：卡片是 2016 年 Doxy 的 16 軌黑膠，Apple 這版 17 軌只重疊約一半，還混入 Nico Fidenco 的歌唱版，是另一種選曲。",
-  "rules": "v4"
- },
- "cover6:irakere|irakere": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是精選輯《Grandes Éxitos de Irakere》，不是 1978 年的同名專輯。",
-  "rules": "v4"
- },
- "cover6:lee konitz|lee konitz plays with the gerry mulligan quartet": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 29 軌的 Konitz 1950 年代錄音合輯（Storyville、Atlantic、Prestige 等），不是 1953 年和 Mulligan 四重奏合作的專輯。",
-  "rules": "v4"
- },
  "cover6:renee rosnes|renee rosnes": {
   "verdict": "reject",
   "reason": "reject：Apple 是 NHØP 三重奏追念 Kenny Drew 的《Friends Forever》，Rosnes 只是參與演出，不是她 1990 年的同名專輯。",
@@ -20403,21 +20268,6 @@
  "cover6:norah jones|little broken hearts: live at allaire studios": {
   "verdict": "reject",
   "reason": "reject：Apple 是 2012 年錄音室版的日本盤，卡片是 2023 年在 Allaire Studios 的現場錄音。",
-  "rules": "v4"
- },
- "cover6:teddy wilson, 北村英治|teddy wilson meets eiji kitamura": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 2013 年上架的 Teddy Wilson 同名十首選輯，掛名沒有北村英治，不是 1970 年的合作專輯。",
-  "rules": "v4"
- },
- "cover6:anthony braxton|four compositions (1973)": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 2013 年 Wesleyan 演出、2023 年發行的另一組作品，不是 1973 年在東京錄的《Four Compositions》。",
-  "rules": "v4"
- },
- "cover6:mal waldron & jackie mclean|left alone '86": {
-  "verdict": "reject",
-  "reason": "reject：卡片是 1986 年和 McLean 重錄的《Left Alone '86》，Apple 是 1959 年 Bethlehem 原版。",
   "rules": "v4"
  },
  "cover6:jacques dutronc|jacques dutronc": {
@@ -20445,29 +20295,14 @@
   "reason": "reject：Apple 是 Alvin Queen 與 Lonnie Smith 的《Lenox and Seventh》，不是 Sparks 1970 年的專輯。",
   "rules": "v4"
  },
- "cover6:houston person|person to person": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1977 年的《The Gospel Soul of Houston Person》，不是《Person to Person》。",
-  "rules": "v4"
- },
  "cover6:jimmy giuffre 3|1961": {
   "verdict": "accept",
   "reason": "就是 ECM 1992 年合併《Fusion》《Thesis》的《1961》本身，20 首一致。｜反方：卡片本身就是 ECM 1992 年合併 Fusion 與 Thesis 的《1961》，Apple 也是同一個 ECM 版本，20 軌含 Herb & Ictus，日文藝人名即 Jimmy Giuffre。",
   "rules": "v4"
  },
- "cover6:thomas tallis|the lamentations of jeremiah": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是國王學院 Cleobury 以〈Spem in alium〉開場的另一份錄音，不是卡片那張，照前例也不替作品卡挑錄音。",
-  "rules": "v4"
- },
  "cover6:air (us jazz trio)|air mail": {
   "verdict": "accept",
   "reason": "Black Saint 原盤《Air Mail》，三首曲目一致。｜反方：Black Saint 原版三首（B.K.／R.B.／J.L. C.T.）一致，1980-12-28 錄音日與 ℗1981 也吻合。",
-  "rules": "v4"
- },
- "cover6:george lewis|george lewis": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是紐奧良單簧管手 George Lewis，卡片是 1978 年長號手 George Lewis 的專輯。",
   "rules": "v4"
  },
  "cover6:air (us jazz trio)|air song": {
@@ -20500,31 +20335,6 @@
   "reason": "就是 1970 年 Giulini 與羅馬 RAI 的同一份現場廣播全曲，末尾只附冷門的《Thamos》。｜反方：卡片就是 1970 年 RAI 羅馬廣播現場；Apple 標 Giulini 與 RAI 羅馬交響樂團，各軌時長與 1959 年 EMI 錄音室版不同，另收的 Thamos 只是附錄。",
   "rules": "v4"
  },
- "cover6:géza anda|mozart: piano concertos (自彈自指)": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1995 年 DG 編的第 6、17、21 號選輯，不是卡片 1964 年那張。",
-  "rules": "v4"
- },
- "cover6:wilhelm furtwängler|beethoven: symphony no. 5 (1943 柏林)": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是維也納愛樂的錄音，不是卡片 1943 年柏林愛樂現場。",
-  "rules": "v4"
- },
- "cover6:claudio arrau|beethoven: piano sonatas": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1986 年第 21、30 號的後期重錄單張，不是 1960 年代的 Philips 奏鳴曲錄音。",
-  "rules": "v4"
- },
- "cover6:yehudi menuhin|beethoven: violin concerto (furtwängler)": {
-  "verdict": "reject",
-  "reason": "unsure：只掛 Menuhin，時長又和其他 Furtwängler 版不合，無法確認是 1953 年那份錄音。",
-  "rules": "v4"
- },
- "cover6:emil gilels|brahms: piano concerto no. 2": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1974 年與 Rossi、科隆廣播交響的錄音，卡片是 1972 年 Jochum／柏林愛樂 DG 版。",
-  "rules": "v4"
- },
  "cover6:sviatoslav richter|schumann: fantasie op. 17": {
   "verdict": "accept",
   "reason": "正是 Supraphon 2008 年首度發行 1959 年布拉格現場幻想曲的那張專輯，其餘是同碟原有的 Richter 錄音。｜反方：卡片就是 1959 年 11 月 Rudolfinum 現場、2008 年由 Supraphon 首度發行；Apple 正是那張專輯（Fantasie 三軌標 ℗2008，另附 Waldszenen 與 Marsch）。",
@@ -20535,24 +20345,9 @@
   "reason": "掛 RCA 樂團與 Kondrashin 的 1958 年錄音，時長吻合且只收這首協奏曲。｜反方：署名 RCA 樂團與 Kondrashin，各樂章時長也對得上 1958 年 RCA 卡內基廳錄音，不是莫斯科現場版。",
   "rules": "v4"
  },
- "cover6:henryk szeryng|brahms: violin concerto": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1974 年與 Haitink 的 Philips 重錄，卡片是 1959 年 Monteux 版。",
-  "rules": "v4"
- },
- "cover6:elisabeth schwarzkopf|wolf: lieder": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1957 年 Moore 伴奏的《Goethe-Lieder》，不是卡片 1967 年那張。",
-  "rules": "v4"
- },
  "cover6:fritz kreisler|the complete recordings": {
   "verdict": "reject",
   "reason": "reject：Apple 是 Rachmaninoff 的 RCA 錄音全集，藝人根本不同。",
-  "rules": "v4"
- },
- "cover6:yehudi menuhin|elgar: violin concerto (1932)": {
-  "verdict": "reject",
-  "reason": "reject：協奏曲雖應是 1932 年錄音，但併收 Elgar 自己指揮的《謎語變奏曲》，熱門的〈Nimrod〉會搶走試聽。",
   "rules": "v4"
  },
  "cover6:fritz reiner|respighi: pines of rome / fountains of rome": {
@@ -20578,46 +20373,6 @@
  "cover6:wilhelm furtwängler|bruckner: symphony no. 8 (1944)": {
   "verdict": "accept",
   "reason": "標題明寫 1944 年維也納、Haas 版，就是卡片那份錄音。｜反方：標題寫明 1944 年維也納、維也納愛樂、Haas 版，正是卡片那場 1944 年 10 月的廣播錄音，時長也和 1949 年柏林版不同。",
-  "rules": "v4"
- },
- "cover6:maria callas|verdi: la traviata (lisbon 1958)": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1953 年 Santini 指揮的 Cetra 錄音室版，不是 1958 年里斯本現場。",
-  "rules": "v4"
- },
- "cover6:john cage|sonatas and interludes for prepared piano": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 Philipp Vandré 1996 年的另一份演奏，不是卡片那張。",
-  "rules": "v4"
- },
- "cover6:pierre boulez|le marteau sans maître": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 DG 與 Hilary Summers、EIC 的後期錄音，不是 1964 年版。",
-  "rules": "v4"
- },
- "cover6:igor stravinsky|petrushka / the firebird (自指)": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 Pincemaille 的管風琴改編版，不是 Stravinsky 自己指揮的錄音。",
-  "rules": "v4"
- },
- "cover6:pierre boulez|schoenberg: pierrot lunaire": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1998 年 DG 與 Christine Schäfer 的重錄，不是 1961 年 Pilarczyk 版。",
-  "rules": "v4"
- },
- "cover6:heitor villa-lobos|bachianas brasileiras (自指)": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是群星演出的版本，不是 Villa-Lobos 自己指揮的錄音。",
-  "rules": "v4"
- },
- "cover6:aaron copland|appalachian spring (自指)": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 Dennis Russell Davies 與聖路克室內樂團的錄音，不是 Copland 自己指揮的版本。",
-  "rules": "v4"
- },
- "cover6:witold lutosławski|concerto for orchestra (自指)": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是小澤征爾與芝加哥交響的 1971 年錄音，不是作曲家自己指揮的版本。",
   "rules": "v4"
  },
  "prev:cover6:dom um romão|dom um romão:6808535925": {
@@ -20840,6 +20595,550 @@
  "prev:cover6:extreme noise terror|a holocaust in your head:1281105641": {
   "verdict": "reject",
   "reason": "曲序與 1989 年 A Holocaust in Your Head 原版一致，是 2011 年加收曲目的再發行。｜反方：這張 21 首和先前已撤的 2011 年版曲長完全相同，少了〈Statement〉、多兩首、曲序也不同，是重錄／改版，不是 1989 年 13 首的原盤。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "cover6:julio sosa|el varón del tango": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 12 軌的同名 Sony 精選，曲目與先前已否決的 1989 Sony 版相同，不是卡片的 1994 年 El Bandoneón 20 首整理盤。",
+  "rules": "v4"
+ },
+ "cover6:alfredo marceneiro|alfredo marceneiro e o fado": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2006 年 20 軌同名精選，20 首都沒有卡片 1972 年專輯的〈Moinho desmantelado〉〈Sinas〉等曲，是不同專輯。",
+  "rules": "v4"
+ },
+ "cover6:grouper|grouper": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2007 年與 Inca Ore 合出的分輯《Inca Ore / Grouper》，不是 2005 年同名首張，曲目完全不同。",
+  "rules": "v4"
+ },
+ "cover6:akira yamaoka|silent hill 2 original game soundtrack": {
+  "verdict": "reject",
+  "reason": "reject：Extra Edition 是另收 94 首額外配樂的獨立專輯，沒有卡片原聲的〈Beneath the Null Moon〉等曲；正規原聲是另一張 93 軌專輯。",
+  "rules": "v4"
+ },
+ "cover6:extreme noise terror|a holocaust in your head": {
+  "verdict": "reject",
+  "reason": "reject：這張是加收《In It for Life》的二合一，前段又有〈Fucked Up System〉〈No Threat〉、少了〈Statement〉，正是先前判為改版的版本，不是 1989 原盤。",
+  "rules": "v4"
+ },
+ "cover6:clifford brown|clifford brown quartet": {
+  "verdict": "reject",
+  "reason": "reject：Apple 這張是 M.A.T. 公版廠牌出的 17 軌合輯，收的是 1953 年 Blue Note 六重奏錄音（Cherokee、Brownie Eyes 等），不是 1954 年的 Clifford Brown Quartet 專輯。",
+  "rules": "v4"
+ },
+ "cover6:the three sounds|the 3 sounds": {
+  "verdict": "reject",
+  "reason": "reject：Apple 這張是 1958 年的出道作 Introducing the 3 Sounds，和卡片 1971 年的 The 3 Sounds 是不同專輯。",
+  "rules": "v4"
+ },
+ "cover6:milt jackson|milt jackson with john lewis, percy heath, kenny clarke, lou donaldson and the thelonious monk quintet": {
+  "verdict": "reject",
+  "reason": "reject：Apple 這張是公版廠牌出的 22 軌合輯，收 Dee Gee 時期的 Bluesology、Bobbin' With Robin 等錄音，不是 1956 年 Blue Note 那張與 Monk 五重奏合錄的專輯。",
+  "rules": "v4"
+ },
+ "cover6:mal waldron, richard davis, eddie blackwell, donald harrison, terence blanchard|eric dolphy & booker little remembered live at sweet basil vol. ii": {
+  "verdict": "reject",
+  "reason": "reject：Apple 標題沒有 Vol. II，收的是 The Prophet、Aggression、Booker's Waltz 三首，應是第一集，不是卡片的第二集。",
+  "rules": "v4"
+ },
+ "cover6:karlheinz stockhausen|stockhausen: mantra": {
+  "verdict": "reject",
+  "reason": "reject：Apple 這張是 2010 年 Naxos 由 Pestova 與 Meyer 演奏的新錄音，不是卡片那張 1991 年的錄音。",
+  "rules": "v4"
+ },
+ "cover6:carlos garnett|black love": {
+  "verdict": "accept",
+  "reason": "同一張 1974 年 Muse 專輯，前五首即原盤曲目，另加兩首替代版。｜反方：Apple 是 1974 年 Muse 原盤（℗1974 SLG，Muse 目錄現由 SLG 持有），前五首就是原專輯曲序，後面只多兩首 alternate take，是同一張。",
+  "rules": "v4"
+ },
+ "cover6:j.j. johnson|the eminent jay jay johnson, volume 1": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是收 1946–49 年錄音的公版合輯，不是 Blue Note BLP 1505 的《The Eminent Jay Jay Johnson Vol. 1》。",
+  "rules": "v4"
+ },
+ "cover6:maynard ferguson|m.f. horn": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是續作《M.F. Horn Two》（1972），不是 1970 年的《M.F. Horn》。",
+  "rules": "v4"
+ },
+ "cover6:dom um romão|dom um romão": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是瑞士樂團 OM 與他合作的 1978 年 JAPO 專輯，不是他自己的同名專輯。",
+  "rules": "v4"
+ },
+ "cover6:sugar babe|songs": {
+  "verdict": "accept",
+  "reason": "同一張《SONGS》，11 首曲目與 1975 年原盤同序，2005 是再發年份。｜反方：Apple 的 11 首與 1975 年《SONGS》原盤曲目、曲序完全一致，只是 2005 年再版，是同一張。",
+  "rules": "v4"
+ },
+ "cover6:arvo pärt|tabula rasa": {
+  "verdict": "accept",
+  "reason": "就是 1984 年 ECM 原盤，Kremer、Jarrett 與柏林愛樂 12 位大提琴家演出，曲目一致。｜反方：Apple 是 ℗1984 ECM 原版《Tabula Rasa》（Kremer、Jarrett、柏林愛樂 12 大提琴），曲目與總長都和原盤相符；Tabula Rasa 原本就是 1977 年波昂現場錄音。",
+  "rules": "v4"
+ },
+ "cover6:philip glass|einstein on the beach": {
+  "verdict": "reject",
+  "reason": "unsure：Apple 標 1979 年但是 OMM 2011 年發行的三碟約 217 分鐘版，掛名同時符合 1979 與 1993 兩次錄音，無法確認是卡片的 1979 年原錄音。",
+  "rules": "v4"
+ },
+ "cover6:henryk górecki|symphony no. 3": {
+  "verdict": "accept",
+  "reason": "卡片就是 Zinman 指揮 London Sinfonietta、Upshaw 獨唱的 1992 年 Nonesuch 錄音。｜反方：Apple 就是 1992 年 Nonesuch 的 Zinman／倫敦小交響樂團／Upshaw 錄音，正是卡片那張 1992 年暢銷版。",
+  "rules": "v4"
+ },
+ "cover6:steve reich|music for 18 musicians": {
+  "verdict": "accept",
+  "reason": "Steve Reich Ensemble 1978 年 ECM 原錄音，正是卡片那張。｜反方：Apple 是 ℗1978 ECM 原始錄音，總長約 56 分半，不是 1998 年 Nonesuch 重錄版（約 65 分），是同一張。",
+  "rules": "v4"
+ },
+ "cover6:terry riley|in c": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 re-sound 2002 年的另一份演出，不是 1968 年 Columbia 由 Riley 帶領的原錄音。",
+  "rules": "v4"
+ },
+ "cover6:thomas newman|35 whirlpools below sound": {
+  "verdict": "accept",
+  "reason": "同一張 2014 年與 Rick Cox 並列掛名的 Cold Blue 專輯。｜反方：Apple 是 2014 年 Cold Blue 發行的 Newman 與 Rick Cox 合作原專輯，這張只有這一個版本。",
+  "rules": "v4"
+ },
+ "cover6:count basie|basie rides again": {
+  "verdict": "reject",
+  "reason": "unsure：Apple 盤名並列《Basie Jazz》與《Basie Rides Again!》，但卡片簡介指後者只部分沿用前者曲目，無法確認這 12 首就是卡片那張。",
+  "rules": "v4"
+ },
+ "cover6:ja rule|pain is love 2": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2001 年第一集《Pain Is Love》，不是 2012 年的續作。",
+  "rules": "v4"
+ },
+ "cover6:max richter|recomposed: the four seasons": {
+  "verdict": "accept",
+  "reason": "2014 年擴充版，前 13 軌就是 2012 年與 Daniel Hope 合錄的原專輯，其餘是加收的 Shadow 與混音。｜反方：Apple 前 13 首就是 2012 年 Daniel Hope 原錄音，曲序與總長都和原盤一致，後面只是 Shadow 與混音加收曲，屬於擴充再版（封面稽核也認定 2014 年是同一張的重發）。",
+  "rules": "v4"
+ },
+ "cover6:maurice ravel|bolero": {
+  "verdict": "reject",
+  "reason": "reject：卡片是未指定錄音的作品卡（1928 是作曲年），照前例不替作品卡挑 Barenboim 這份錄音，且專輯開頭是別的作品。",
+  "rules": "v4"
+ },
+ "cover6:supertramp|supertramp": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2005 年精選《Retrospectacle》，不是 1970 年同名首作。",
+  "rules": "v4"
+ },
+ "cover6:riz ortolani|sound of christmas": {
+  "verdict": "accept",
+  "reason": "就是封套掛名 Al Caiola 與 Riz Ortolani 的《The Sound of Christmas》，曲目含〈Buon Natale〉等，是原專輯的再發版。｜反方：卡片就是 UA 發行、Al Caiola 與 Riz Ortolani 合掛的《Sound of Christmas》（封面稽核：UAS 6617），Apple 是這張 12 首的完整重發，同一張。",
+  "rules": "v4"
+ },
+ "cover6:david sylvian|flux + mutability": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2018 年把《Plight & Premonition》與《Flux + Mutability》合成的二合一，不是單張。",
+  "rules": "v4"
+ },
+ "cover6:the sun ra arkestra|cosmic tones for mental therapy": {
+  "verdict": "accept",
+  "reason": "同一張 1967 年 Saturn 專輯的 2014 年重製版，五首原曲加一首附加曲。｜反方：Apple 前五首就是 1967 年 Saturn 原盤曲目，總長相符，只多加收曲 Twilight，是 2014 年重新母帶版，不是跟其他專輯合併的二合一。",
+  "rules": "v4"
+ },
+ "cover6:caravan|caravan": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2012 年精選《Sensational Caravan》，不是 1969 年同名首作。",
+  "rules": "v4"
+ },
+ "cover6:wolfgang amadeus mozart|requiem mass in d minor, k. 626": {
+  "verdict": "reject",
+  "reason": "reject：卡片是未指定錄音的作品卡（1791 是作曲年），照前例不替作品卡挑 Karajan 1976 年這份錄音。",
+  "rules": "v4"
+ },
+ "cover6:maurice ravel|daphnis et chloé- complete ballet": {
+  "verdict": "reject",
+  "reason": "reject：卡片是未指定錄音的作品卡（1912 是首演年），照前例不替作品卡挑 Petitgirard 的 Naxos 錄音。",
+  "rules": "v4"
+ },
+ "cover6:gucci mane|the state vs. radric davis ii: the caged bird sings": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2009 年第一集，不是 2013 年的續作《The Caged Bird Sings》。",
+  "rules": "v4"
+ },
+ "cover6:arvo pärt|te deum": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1993 年 ECM 的 Kaljuste 版，Apple 是 2012 年荷蘭室內合唱團的另一份錄音。",
+  "rules": "v4"
+ },
+ "cover6:charles aznavour|charles aznavour": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1964 年重錄舊歌的 Vol. 2，不是 1961 年 Barclay 那張。",
+  "rules": "v4"
+ },
+ "cover6:philip glass|satyagraha": {
+  "verdict": "accept",
+  "reason": "就是 1985 年 Keene 指揮紐約市立歌劇院的 CBS 原錄音，2016 是 Sony 再發年份。｜反方：Apple 是 1985 年 CBS 的 Christopher Keene／紐約市立歌劇院錄音（℗1985）在 2016 年的再版，是同一次錄音。",
+  "rules": "v4"
+ },
+ "cover6:oasis|definitely maybe tour - 1994-12-18 - manchester academy - homedown showdown": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1994 年 12 月 18 日曼徹斯特 Academy 的現場，Apple 是錄音室專輯的豪華版。",
+  "rules": "v4"
+ },
+ "cover6:ludwig van beethoven|symphony no. 7": {
+  "verdict": "reject",
+  "reason": "reject：卡片是未指定錄音的作品卡（1813 是首演年），照前例不替作品卡挑 Dudamel 這份錄音。",
+  "rules": "v4"
+ },
+ "cover6:ludwig van beethoven|fidelio": {
+  "verdict": "reject",
+  "reason": "reject：卡片是未指定錄音的作品卡（1814 是定本年），照前例不替作品卡挑 Harnoncourt 這份錄音。",
+  "rules": "v4"
+ },
+ "cover6:pierre akendengué|africa obota": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是併入《Nandipo》的 19 軌二合一，卡片只是 1976 年 9 首的《Africa Obota》。",
+  "rules": "v4"
+ },
+ "cover6:john williams (guitarist)|rodrigo: concierto de aranjuez": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1965 年 Ormandy 版協奏曲配《紳士幻想曲》，Apple 是 1974 年 Barenboim 指揮的另一份錄音。",
+  "rules": "v4"
+ },
+ "cover6:bobby \"blue\" bland|here's the man!!!": {
+  "verdict": "accept",
+  "reason": "前段曲目與 1962 年《Here's the Man!!!》原盤同序，其餘是加收的早期單曲。｜反方：Apple 開頭十多首就是 1962 年 Duke 原盤曲序，後段是 Oldays 加收的早期單曲，屬於同一張的加收版。",
+  "rules": "v4"
+ },
+ "cover6:giorgio moroder|e=mc²": {
+  "verdict": "accept",
+  "reason": "同一張 1979 年專輯的重製加收版，前六首即原盤。｜反方：Apple 前六首就是 1979 年原盤的曲目與曲序，總長相符，是 2013 年 Repertoire 加兩首加收曲的再版。",
+  "rules": "v4"
+ },
+ "cover6:mildred bailey|the rockin' chair lady": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 2019 年 Retrospective 的 52 首雙碟結集，Apple 是 Saga Jazz 24 首的另一套選輯。",
+  "rules": "v4"
+ },
+ "cover6:the ensemble al-salaam|the sojourner": {
+  "verdict": "accept",
+  "reason": "同一張 1974 年 Strata-East 專輯的日本再發版，九首曲目一致。｜反方：Apple 是 P-Vine 在 2009 年再版的 1974 年 Strata-East 原盤，九首曲目與原盤一致。",
+  "rules": "v4"
+ },
+ "cover6:karlheinz stockhausen|kontakte": {
+  "verdict": "reject",
+  "reason": "reject：卡片是未指定錄音的作品卡（1960 是完成年），且 Apple 是三部作品合輯、開頭是〈Zyklus〉。",
+  "rules": "v4"
+ },
+ "cover6:dietrich fischer-dieskau|schubert: lieder volume 1": {
+  "verdict": "reject",
+  "reason": "reject：卡片的 Volume 1 是 DG 643 547/58 從 D.547 起的十二張盒，Apple 這個 Vol. 1 從 D.7 起，是另一批歌曲。",
+  "rules": "v4"
+ },
+ "cover6:あぶらだこ|あぶらだこ": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2000 年 MIDI 的另一張同名專輯，不是 1984 年 ADK 收〈WHITE WOLF〉的首張 12 吋。",
+  "rules": "v4"
+ },
+ "cover6:ザ・スターリン|fish inn": {
+  "verdict": "accept",
+  "reason": "六首與 1984 年《Fish Inn》原盤同序，與 JP 店標「リマスター・バージョン」的是同一份德間母帶，即使是同曲目重混也算同一張。｜反方：Apple 是德間 Japan 再版的 1984 年《Fish Inn》，六首曲目、曲序與時長都和日本店的重新母帶版一致，是同一張錄音室專輯。",
+  "rules": "v4"
+ },
+ "cover6:vainica doble|vainica doble": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2017 年多位藝人翻唱的致敬合輯，不是 1971 年同名首作。",
+  "rules": "v4"
+ },
+ "prev:cover6:johann sebastian bach|the sonatas and partitas for violin solo:1005653318": {
+  "verdict": "reject",
+  "reason": "reject：卡片是未指定錄音的作品卡（1720 是手稿年），Apple 是 Midori 2015 年的錄音，照前例不替作品卡挑錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:nathan milstein|mendelssohn: violin concerto:648080143": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1945 年與華爾特、紐約愛樂的錄音再加兩首奏鳴曲，卡片是 1959 年與 Barzin、Philharmonia 的版本。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:sidney bechet|sidney bechet with \"wild bill\" davison:434373367": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 Sonodisc 45 軌的同名合輯，不是 1950 年與 Wild Bill Davison 合作的那張。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:otto klemperer|beethoven: symphony no. 3 eroica:458250891": {
+  "verdict": "reject",
+  "reason": "reject：Apple 標 [1956]，是 1955 年單聲道錄音的 Naxos 重發，卡片 1961 年是 1959 年的立體聲重錄版，錄音不同。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:karl böhm|mozart: così fan tutte:353057477": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 Böhm 1955 年與維也納愛樂、Della Casa、Kunz 的錄音，卡片是 1962 年 Philharmonia 的 EMI 錄音室版。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:herbert von karajan|beethoven: missa solemnis:1479686674": {
+  "verdict": "reject",
+  "reason": "unsure：只列柏林愛樂與卡拉揚，1966 年（Wunderlich 版）與 1974–75 年兩次 DG 錄音都對得上，℗1996 重發看不出是卡片的 1966 年版。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:antal doráti|tchaikovsky: 1812 overture:303072712": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1958 年明尼亞波利斯交響的 Mercury 錄音，卡片是 1978 年底特律交響的 Decca 錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:django reinhardt|django reinhardt on vogue – complete edition (1934–1951):870526923": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 BNF 重發的 10 軌 1953 年選輯，不是卡片那套 Vogue 完整全集。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:marlene dietrich|marlene dietrich in london:391323458": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是早期錄音室歌曲的精選，不是 1964 年倫敦現場專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:frank loesser|guys and dolls:1797429629": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1996 年錄音室全明星卡司版，不是 1950 年百老匯原卡司錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:andrew lloyd webber & tim rice|evita:6782050176": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2026 年 Rachel Zegler 主演的新卡司錄音，不是 1976 年概念專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:jonathan larson|rent:297984041": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2005 年電影原聲選輯，不是 1996 年百老匯原卡司錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:moğollar|moğollar:665879797": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是《Anadolu Pop》（卡池另有這張的卡），收 1970 年代初的曲目，不是 1976 年同名專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:giovanni fusco|l'avventura:565913397": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 2016 年 Doxy 的 16 軌黑膠，Apple 這版 17 軌只重疊約一半，還混入 Nico Fidenco 的歌唱版，是另一種選曲。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:elisabeth schwarzkopf|wolf: lieder:1480422622": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1957 年 Moore 伴奏的《Goethe-Lieder》，不是卡片 1967 年那張。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:irakere|irakere:1176395158": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是精選輯《Grandes Éxitos de Irakere》，不是 1978 年的同名專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:thomas tallis|the lamentations of jeremiah:1452146855": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是國王學院 Cleobury 以〈Spem in alium〉開場的另一份錄音，不是卡片那張，照前例也不替作品卡挑錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:george lewis|george lewis:848577782": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是紐奧良單簧管手 George Lewis，卡片是 1978 年長號手 George Lewis 的專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:géza anda|mozart: piano concertos (自彈自指):1452313365": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1995 年 DG 編的第 6、17、21 號選輯，不是卡片 1964 年那張。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:wilhelm furtwängler|beethoven: symphony no. 5 (1943 柏林):807658266": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是維也納愛樂的錄音，不是卡片 1943 年柏林愛樂現場。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:claudio arrau|beethoven: piano sonatas:1452624932": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1986 年第 21、30 號的後期重錄單張，不是 1960 年代的 Philips 奏鳴曲錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:emil gilels|brahms: piano concerto no. 2:1657646792": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1974 年與 Rossi、科隆廣播交響的錄音，卡片是 1972 年 Jochum／柏林愛樂 DG 版。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:yehudi menuhin|beethoven: violin concerto (furtwängler):1087674577": {
+  "verdict": "reject",
+  "reason": "unsure：只掛 Menuhin，時長又和其他 Furtwängler 版不合，無法確認是 1953 年那份錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:yehudi menuhin|elgar: violin concerto (1932):696770005": {
+  "verdict": "reject",
+  "reason": "reject：協奏曲雖應是 1932 年錄音，但併收 Elgar 自己指揮的《謎語變奏曲》，熱門的〈Nimrod〉會搶走試聽。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:henryk szeryng|brahms: violin concerto:1440548762": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1974 年與 Haitink 的 Philips 重錄，卡片是 1959 年 Monteux 版。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:pierre boulez|le marteau sans maître:1467939035": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 DG 與 Hilary Summers、EIC 的後期錄音，不是 1964 年版。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:pierre boulez|schoenberg: pierrot lunaire:1452181812": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1998 年 DG 與 Christine Schäfer 的重錄，不是 1961 年 Pilarczyk 版。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:lee konitz|lee konitz plays with the gerry mulligan quartet:668820773": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 29 軌的 Konitz 1950 年代錄音合輯（Storyville、Atlantic、Prestige 等），不是 1953 年和 Mulligan 四重奏合作的專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:maria callas|verdi: la traviata (lisbon 1958):1709629610": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1953 年 Santini 指揮的 Cetra 錄音室版，不是 1958 年里斯本現場。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:john cage|sonatas and interludes for prepared piano:1403535710": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 Philipp Vandré 1996 年的另一份演奏，不是卡片那張。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:igor stravinsky|petrushka / the firebird (自指):1097868409": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 Pincemaille 的管風琴改編版，不是 Stravinsky 自己指揮的錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:witold lutosławski|concerto for orchestra (自指):1463603543": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是小澤征爾與芝加哥交響的 1971 年錄音，不是作曲家自己指揮的版本。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:aaron copland|appalachian spring (自指):286984735": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 Dennis Russell Davies 與聖路克室內樂團的錄音，不是 Copland 自己指揮的版本。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:heitor villa-lobos|bachianas brasileiras (自指):691825455": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是群星演出的版本，不是 Villa-Lobos 自己指揮的錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:joseph martin kraus|symphonies:1155587355": {
+  "verdict": "reject",
+  "reason": "reject：卡片推定是 2009 年 Concerto Köln／Ehrhardt 八首交響曲的重發，Apple 是 Sundkvist 指揮瑞典室內樂團 2016 年的 44 軌全集套裝，演奏者和發行都不同。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:samuel coleridge-taylor|hiawatha's wedding feast:1607962167": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2022 年的拼盤，前四軌是 Bostock 指揮的 A 小調交響曲，後段才是 Sargent 的錄音，屬於混合演奏者的合輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:barry tuckwell|horn concertos:1452189305": {
+  "verdict": "reject",
+  "reason": "unsure：Tuckwell 錄過多張法國號協奏曲，Apple 是 1984 年與 ECO 合作的莫札特版，早於卡片的 1986 年，無法確認是同一張。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:teddy wilson, 北村英治|teddy wilson meets eiji kitamura:672480862": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2013 年上架的 Teddy Wilson 同名十首選輯，掛名沒有北村英治，不是 1970 年的合作專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:alicia de larrocha|granados: goyescas:378466127": {
+  "verdict": "reject",
+  "reason": "reject：Apple 這張 Granados 收的是《浪漫場景》《素描》《青春故事》，完全沒有《哥雅畫景》，也不是 1963 年的 Hispavox 錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:mal waldron & jackie mclean|left alone '86:1462181484": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1986 年和 McLean 重錄的《Left Alone '86》，Apple 是 1959 年 Bethlehem 原版。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:nellie melba|the melba recordings:192433017": {
+  "verdict": "reject",
+  "reason": "reject：卡片彙整的是她 1907–1913 年的 Victor 錄音，Apple 是 Naxos 的巴黎與倫敦錄音集，錄音來源不同。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:anthony braxton|four compositions (1973):1709154498": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2013 年 Wesleyan 演出、2023 年發行的另一組作品，不是 1973 年在東京錄的《Four Compositions》。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:conlon nancarrow|studies for player piano:495411768": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1969 年 Columbia 用自動鋼琴本身錄的版本，Apple 是 2009 年 Calefax 簧管五重奏與 Ivo Janssen 的改編重錄。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:johann sebastian bach|the goldberg variations:255831775": {
+  "verdict": "reject",
+  "reason": "reject：卡片是未指定錄音的作品卡（1741 是出版年），Apple 是 2007 年 Zenph 用自動鋼琴重現顧爾德演奏的再演版，照前例不替作品卡挑錄音。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:houston person|person to person:1486450976": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1977 年的《The Gospel Soul of Houston Person》，不是《Person to Person》。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:sterling void|it's all right:1424947596": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2018 年 Toolroom 發行的〈It's Alright〉新版混音單曲，不是 1989 年的專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:高橋竹山|津軽三味線:6775382136": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1973 年 Crown 的錄音室盤，Apple 是 CBS/Sony 1973 年現場錄音（1974 年發行），兩張不同。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:區瑞強|陌上歸人:724642308": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1996 年 EMI《多一點精選集》18 軌合輯，不是 1979 年 Philips 原專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:嘉手苅林昌|嘉手苅林昌:905893315": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是《嘉手苅林昌の世界》系列第四集《吟》，不是 1965 年マルフク發行的首張同名 LP。",
   "rules": "v4",
   "movedBy": "artist-browse"
  }
