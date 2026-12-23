@@ -39,9 +39,11 @@ for (let i = 0; i < allKeys.length; i += 100) {
   for (const [k, v] of Object.entries(j.result?.values || {})) { try { const o = typeof v === 'string' ? JSON.parse(v) : v; if (o?.spotifyUrl) filled.add(k); else if (o?.rgMbid) rg[k] = o.rgMbid; } catch {} }
 }
 todo = todo.filter(r => !filled.has(r.kvKey));
-// 抽樣（12-23）命中全在拉丁字母的卡：先跑有 rgMbid 的，再跑拉丁字母，中日韓泰等最後
+// 抽樣（12-23）命中全在拉丁字母的卡，且 6 張裡 5 張是 KV 沒有鍵（nokey，正式站從沒查過）的；
+// 帶 rgMbid 的都是正式站查過、標「查無」（nourl）的，前 230 張 0 命中 → 排序：拉丁字母 nokey → 拉丁字母其他 → 非拉丁
 const nonLatin = r => /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0e00-\u0e7f\u0400-\u04ff\u0370-\u03ff]/.test(r.artist + r.album);
-todo.sort((a, b) => (!!rg[b.kvKey]) - (!!rg[a.kvKey]) || nonLatin(a) - nonLatin(b));
+const tier = r => (nonLatin(r) ? 2 : 0) + (r.spotify === 'nokey' ? 0 : 1);
+todo.sort((a, b) => tier(a) - tier(b));
 console.log(`todo ${todo.length}, with rgMbid ${Object.keys(rg).length}, KV already filled ${filled.size}, non-latin ${todo.filter(nonLatin).length}`);
 
 const UA = { 'User-Agent': 'dip-vinyl-tools/1.0 ( media-gaps audit )', Accept: 'application/json' };

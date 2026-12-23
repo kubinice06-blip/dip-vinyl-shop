@@ -358,3 +358,16 @@
   暫收的藝人底下，盤名必須 exact／edition／paren／catalog 才收（不收 prefix／fuzzy），`why` 帶 `artist-romanized`，一律送審。
   v2 跑過、但這類名字沒找到 ID 的組用 v3 重跑。v2 程序停掉（pid 5675，200/1674 組），v3 接續：1,480 組、1,833 張。
 - 角松敏生本人不受影響：Apple 上只有《Sea Breeze》與 2016／2017 重錄版，卡片的《Weekend Fly to the Sun》《On the City Shore》《Gold Digger》《Sea Is a Lady》（1987）都沒有。
+
+## 試聽第五條路：羅馬拼音橋接（identify-romaji）＋sp-mb 換順序（12-23 約 09:00 UTC）
+- v3 一跑就發現第二層洞：iTunes API 對日韓藝人**連盤名都回羅馬拼音**（日本店也一樣，`lang=ja_jp`／`ja`／`en_us` 結果相同）：
+  井上陽水《氷の世界》＝「Koorino Sekai (Remastered 2018)」、《断絶》＝「Danzetsu」、安全地帯《安全地帯II》＝「Anzenchitai 2」、松任谷由実《流線形'80》＝「Streamline '80 / Ryusenkei'80」。
+  藝人找到了，盤名永遠對不上。music.apple.com 專輯頁的 `<title>` 是在地盤名（「‎氷の世界 (Remastered 2018) - 井上陽水のアルバム - Apple Music」）；藝人「全部專輯」頁一頁 20 張、伺服器端不能翻頁，不用。
+- `identify-romaji.mjs`：盤名含漢字／假名／韓文的缺口卡，藝人已有 Apple ID 的 → API 列本地店面（假名→JP、韓文→KR、其餘漢字 TW→JP→HK）專輯 →
+  發行年或版權欄 ℗ 年與卡片相差 ≤1 的先挑（最多 6 張；安全地帯Ⅱ的 API 發行日是 2007 重發，℗ 1984 才對得上）→ 抓專輯頁在地盤名（快取 am-titles.json，1.5 秒一頁）
+  → exact／edition／paren 才收 → 一律送審（why 帶 `romaji-bridge`）。166 張；先測 5 張全中（安全地帯Ⅱ／Ⅳ、氷の世界、断絶、流線形 '80）。
+  有些專輯 Apple 有兩個條目（羅馬拼音版與日文版，如「Anzenchitai 2」與「安全地帯Ⅱ」），網頁標題各自不同，取得到日文的那個。
+- `--cands` 模式（藝人目錄段跑完再跑）：identify 第一輪的候選專輯當時因盤名羅馬拼音被丟掉（RCサクセション《ラプソディー》→ 同 Deezer 條碼的 Apple「Rhapsody」、高田渡《石》→「Ishi」），
+  抓專輯頁在地盤名再比對。CJK 盤名缺口卡 275 張裡 102 張有這類候選。
+- **sp-mb 換順序**：前 230 張（KV 帶 rgMbid 的「查無」卡）0 命中——那些是正式站查過的；抽樣命中的 6 張有 5 張是 KV 沒有鍵的（nokey）。改成拉丁字母 nokey → 拉丁其他 → 非拉丁。
+- **sp-mbtracks 暫停**（2,150/2,477）：兩支同時打 MusicBrainz 一直撞 503，sp-mb 3 分鐘只跑 13 張。sp-mb 產出高得多，讓它獨用；`resume.sh` 改成 sp-mb 跑完才續 sp-mbtracks。
