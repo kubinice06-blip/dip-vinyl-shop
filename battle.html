@@ -583,8 +583,8 @@
   </div>
 </div>
 
-<script src="card-preview-status.js?v=1"></script>
-<script src="dip-player.js?v=58"></script>
+<script src="card-preview-status.js?v=2"></script>
+<script src="dip-player.js?v=59"></script>
 <script src="dip-cover.js?v=2"></script>
 <script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-character.js?v=2"></script>
@@ -719,7 +719,8 @@ function playBattleAlbum(card,{auto=true}={}){
       const meta=await battlePreviewMeta(card);
       if(meta.previewUrl){
         // 已有固定 YouTube 的卡不再另查 Apple；對戰頁因音量不可控而維持靜音。
-        if(!battleDirectPreview(meta.previewUrl)){ window.DipPlayer.stop?.({fade:true}); return; }
+        // 2026-12-23：YouTube 固定卡交給播放器——靜態 Apple 索引有覆核過的試聽就播那條，沒有才靜音（不做即時搜尋）。
+        if(!battleDirectPreview(meta.previewUrl) && !/youtu\.?be/i.test(meta.previewUrl)){ window.DipPlayer.stop?.({fade:true}); return; }
         await window.DipPlayer.playAlbum({artist:card.artist,album:card.album,prefer:'itunes-only',previewUrl:meta.previewUrl,cover:card.coverUrl||'',fixedOnly:true,auto});
         return;
       }
