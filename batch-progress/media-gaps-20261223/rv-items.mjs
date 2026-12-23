@@ -29,9 +29,9 @@ if (kind === 'pv') {
     const selfOrSym = toks(r.album).size === 0 || normalize(r.album) === normalize(r.artist) || normalize(b.collectionName.replace(/\s*[\(\[].*$/, '')) === normalize(r.artist);
     if (!selfOrSym && r.cls === 'review' && latin(r.album) && latin(b.collectionName) && !titleMatch(r.album, b.collectionName) && !(b.dz && titleMatch(r.album, b.dz.title)) && !share(r.album, b.collectionName) && !(b.dz && share(r.album, b.dz.title))) { skipped++; continue; }
     items.push({ k: r.kvKey, card: `${r.artist} — ${r.album} (${r.year})`,
-      apple: `${b.artistName} — ${b.collectionName} (${b.appleYear}) [Apple ${b.sf}, ${b.nTracks} 軌]`,
+      apple: `${b.artistName} — ${b.collectionName} (${b.appleYear}) [Apple ${b.sf}, ${b.nTracks} 軌${b.release ? `, released ${b.release}` : ''}${b.copyright ? `, ${String(b.copyright).slice(0, 80)}` : ''}]`,
       deezer: b.dz ? `${b.dz.artist} — ${b.dz.title} (${b.dz.release}, ${b.dz.type}, ${b.dz.nb} 軌)` : '',
-      flags: [...(r.why || []), ...risk].join(', '), tracks: b.tracks.slice(0, 10).map(t => t.name) });
+      flags: [...(r.why || []).map(w => w === 'artist-browse' ? "artist-browse (found by browsing the artist's Apple discography after title search failed — check it is the SAME album, not a same-named compilation, re-recording or remix; use the release date and copyright line)" : w === 'title-paren' ? 'title-paren (same title once the parenthetical subtitle is removed)' : w === 'title-prefix' ? 'title-prefix (one title is the start of the other)' : w), ...risk].join(', '), tracks: b.tracks.slice(0, 10).map(t => t.name) });
   }
 } else if (kind === 'sp') {
   // Spotify：各來源被規則擋下、但盤名或藝人只差一點的候選（checked 列中只有 artist／title／single 其一不合格者）

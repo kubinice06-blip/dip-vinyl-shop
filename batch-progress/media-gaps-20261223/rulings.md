@@ -233,3 +233,15 @@
 - `identify-artist.mjs`：Apple 藝人搜尋 → 該藝人全部專輯（最多 200）→ 盤名比對（exact／edition，再放寬到「括號副標拿掉後相同」與「≥8 字的開頭相同」，
   放寬級別遇到 remix／live 等字樣或泛稱盤名不收）→ 曲目與試聽。對象：沒試聽、且 identify 沒有可用候選（none、審核 reject、明顯別張）的 2,327 張／1,831 位藝人。
 - **找到的一律進審核**（Earl Hooker 的教訓），題目附 Apple 發行日與版權行。跑完 `--merge` 追加到 identify.jsonl → rv-items pv → v4 審核 → pv-plan／pv-apply。
+
+## 斜線卡的鍵錯位（12-23 06:50 UTC 發現、修正）
+- 前台、狀態檔、album_overrides 的鍵是 `cardIdOf`（斜線換連字號；Firestore 文件 ID 不能有斜線），inventory.mjs 卻用「artist|album」原樣小寫查。
+  盤名或藝人含斜線的 320 張卡讀不到自己的狀態行與固定試聽：被標成 ready／map-*，pv-apply 的 B／C 迴圈不看、identify 也只跑了 Spotify 那半。
+- 後果：AC/DC《Dirty Deeds Done Dirt Cheap》、Tony Bennett & Bill Evans、Oliver Nelson《Afro/American Sketches》、Keith Jarrett《Bremen/Lausanne》等
+  地圖早有配對、前台卻一直「沒試聽」；5 張 YT 固定卡（Lipatti、Francescatti、Kopatchinskaja 等古典）的舊地圖條目會在新播放器下未經覆核直接播。
+- 修正：`inv-slash-fix.mjs` 用起點檔案＋正確鍵重算這 320 張的 preview 欄位（改動 143：→status-unavail 120、→pinned-yt 23），inventory.mjs 改用 cardIdOf；
+  identify 加 `--redo=<鍵清單>` 把只跑過 Spotify 半邊的 7 張重跑試聽。
+- 結果：辨識同意放行 4 張（AC/DC、Tony Bennett & Bill Evans、Oliver Nelson、Roscoe Mitchell）；其餘 7 張出覆核題（pv-102），4 張 YT 固定卡的舊條目先暫扣。
+
+## 辨識 review 列審核（pv-090～099，355 題，v4）（12-23 06:55 UTC）
+- 接受 75（反方推翻 4）。重跑 pv-plan／pv-apply：「沒試聽」2,851 → 2,792；地圖 matched 19,990；pv-check 全過（held 4＝上面的 YT 固定卡）。

@@ -58,7 +58,7 @@ for (const r of seed) {
   let spotify, spTag = '';
   if (v == null) spotify = 'nokey';
   else { let o = {}; try { o = JSON.parse(v); } catch {} if (o.spotifyUrl) spotify = 'url'; else { spotify = 'nourl'; spTag = o.replacedSpotifyAlbum ? 'replaced' : o.spotifyChecked ? 'checked' : o.spotifyUnchecked ? 'unchecked' : (o.coverSource || 'spotify-cover'); } }
-  const id = `${artist}|${album}`.toLowerCase();
+  const id = `${artist}|${album}`.toLowerCase().replace(/\//g, '-').trim(); // 前台 cardIdOf：斜線換連字號（12-23 修正，見 inv-slash-fix.mjs）
   const o2 = ov[id];
   let preview;
   if (o2?.url && /itunes\.apple\.com|\.m4a/i.test(o2.url)) preview = 'pinned-m4a';

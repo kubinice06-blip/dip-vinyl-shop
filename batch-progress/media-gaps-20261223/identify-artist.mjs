@@ -34,17 +34,25 @@ if (process.argv.includes('--merge')) {
 
 const aliases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/artist-romanization.json'), 'utf8')).entries || {};
 const status = fs.readFileSync(path.join(ROOT, 'card-preview-status.js'), 'utf8');
-const unavailable = new Set([...status.matchAll(/^\s*"(.*)": "unavailable"/gm)].map(m => 'cover6:' + m[1]));
+// 狀態檔的鍵是前台的 cardIdOf（斜線換成連字號），不是 KV 鍵：「solo concerts: bremen/lausanne」在狀態檔是「bremen-lausanne」
+const cardIdOf = (a, b) => ((a || '') + '|' + (b || '')).toLowerCase().replace(/\//g, '-').trim();
+const unavailableIds = new Set([...status.matchAll(/^\s*"(.*)": "unavailable"/gm)].map(m => JSON.parse('"' + m[1] + '"')));
 const verdicts = JSON.parse(fs.readFileSync(D + 'pv-verdicts.json', 'utf8'));
 const inv = new Map(JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8')).map(c => [c.kvKey, c]));
 const idf = new Map(); for (const r of readJsonl(D + 'identify.jsonl')) if (r.needPreview) idf.set(r.kvKey, r);
 // 審核中（已出題、還沒裁定）的卡不碰
 const pending = new Set();
 for (const f of fs.readdirSync(D + 'rv-batches').filter(f => /^pv-\d+\.json$/.test(f))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (x.k.startsWith('cover6:') && !verdicts[x.k]) pending.add(x.k);
+const prev = readJsonl(OUT).filter(g => !g.err);
+const doneKeys = new Set(prev.flatMap(g => g.keys || []));
+const doneArtists = new Set(prev.filter(g => !g.keys).map(g => g.artist)); // 早期版本的輸出沒記 keys：整位藝人算查過（斜線卡除外，那時漏選）
 const todoCards = [];
-for (const k of unavailable) {
-  const c = inv.get(k), r = idf.get(k);
-  if (!c || !r || pending.has(k)) continue;
+for (const c of inv.values()) {
+  const k = c.kvKey;
+  if (!unavailableIds.has(cardIdOf(c.artist, c.album))) continue;
+  if (doneKeys.has(k) || (doneArtists.has(String(c.artist)) && !/\//.test(c.artist + c.album))) continue;
+  const r = idf.get(k);
+  if (!r || pending.has(k)) continue;
   const v = verdicts[k]?.verdict;
   if (r.cls === 'auto' && v !== 'reject') continue;            // 自動命中、沒被否決：交給 pv-plan
   if (r.cls === 'review' && v === 'accept') continue;
@@ -54,9 +62,8 @@ for (const k of unavailable) {
 // 依藝人分組
 const groups = new Map();
 for (const t of todoCards) { const a = String(t.card.artist); if (!groups.has(a)) groups.set(a, []); groups.get(a).push(t); }
-const done = new Set(readJsonl(OUT).filter(g => !g.err).map(g => g.artist));
-const todo = [...groups.entries()].filter(([a]) => !done.has(a)).slice(0, LIMIT);
-console.log(`cards ${todoCards.length}, artists ${groups.size}, done ${done.size}, todo ${todo.length}`);
+const todo = [...groups.entries()].slice(0, LIMIT);
+console.log(`cards ${todoCards.length}, artists ${groups.size}, done artists ${doneArtists.size}＋keys ${doneKeys.size}, todo ${todo.length}`);
 
 // 節流：iTunes 約每分鐘 20 次的寬鬆上限；403 時全體暫停 45 秒（沿用 identify.mjs 的做法）
 let next = 0, gap = +(process.env.ITGAP || 450), it403 = 0, itCalls = 0;
@@ -123,7 +130,7 @@ async function processArtist(artist, items) {
   const latin = raw.replace(/[^\x00-ɏ]+/g, ' ').replace(/^[\s&,+/-]+|[\s&,+/-]+$/g, '').trim();
   const first = raw.split(/\s+(?:&|and|with|\+|feat\.?|featuring|y|et|und|\/)\s+|,\s+/i)[0].trim();
   const names = [...new Set([raw, aliases[raw], latin.length >= 3 && latin, first.length >= 3 && first].filter(Boolean))].slice(0, 3);
-  const out = { artist, lang, apple: [], rows: [] };
+  const out = { artist, lang, keys: items.map(t => t.card.kvKey), apple: [], rows: [] };
   const left = new Map(items.map(t => [t.card.kvKey, t]));
   let errs = 0;
   for (const sf of storefronts(lang)) {

@@ -20,7 +20,9 @@ const done = new Set();
 if (fs.existsSync(OUT)) for (const l of fs.readFileSync(OUT, 'utf8').split('\n')) if (l.trim()) { try { const r = JSON.parse(l); if (!r.err) done.add(r.kvKey); } catch {} }
 const needPreview = r => !['ready', 'pinned-m4a'].includes(r.preview);
 const needSpotify = r => r.spotify !== 'url';
-let todo = inv.filter(r => (ONLY === 'preview' ? needPreview(r) : ONLY === 'spotify' ? (needSpotify(r) && !needPreview(r)) : (needPreview(r) || needSpotify(r))) && !done.has(r.kvKey));
+// --redo=<json 鍵清單>：已處理過、但當時判斷錯（例如斜線卡被 inventory 標成 ready、只跑了 Spotify 那半）的卡重跑
+const REDO = arg('redo', '') ? new Set(JSON.parse(fs.readFileSync(path.resolve(D, arg('redo', '')), 'utf8'))) : null;
+let todo = inv.filter(r => (ONLY === 'preview' ? needPreview(r) : ONLY === 'spotify' ? (needSpotify(r) && !needPreview(r)) : (needPreview(r) || needSpotify(r))) && (REDO ? REDO.has(r.kvKey) : !done.has(r.kvKey)));
 todo.sort((a, b) => needPreview(b) - needPreview(a));
 todo = todo.slice(0, LIMIT);
 console.log(`todo ${todo.length} (preview ${todo.filter(needPreview).length}), done ${done.size}`);

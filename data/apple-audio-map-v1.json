@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T06:00:24.512Z",
+ "generatedAt": "2026-12-23T06:06:26.916Z",
  "entries": {
   "2pac\u00002pacalypsenow": {
    "artist": "2Pac",
@@ -287075,17 +287075,21 @@
    "artist": "Curren$y x The Alchemist",
    "album": "Covert Coup",
    "pool": "seed",
-   "status": "unavailable",
-   "storefront": "US",
-   "collectionId": "521291476",
-   "collectionName": "",
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/88/74/64/mzm.ytmtbybh.aac.p.m4a",
-   "matchedAt": "2026-10-23T05:38:44.919Z",
-   "source": "onboarding-manifest",
-   "note": "2026-10-29 連結稽核：配到 Instrumentals 版，找不到正確版本，撤下（前台改走搜尋備援、Apple 鈕變灰）",
-   "collectionViewUrl": "https://music.apple.com/us/album/covert-coup-instrumentals/521291476",
-   "linkAudit": "2026-10-29 連結稽核 remove：配到 Instrumentals 版",
-   "checkedAt": "2026-11-04T11:08:11.758Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1568212004",
+   "artistName": "Curren$y & The Alchemist",
+   "collectionName": "Covert Coup",
+   "score": 88,
+   "previewTrackCount": 10,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/64/09/17/64091753-6128-67db-5eba-5a7c427f532f/mzaf_17089577290701345759.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/covert-coup/1568212004?uo=4",
+   "previewTrackId": "1568212301",
+   "previewTrackName": "Double 07",
+   "previewPick": "deezer-rank:270539"
   },
   "currenythealchemist\u0000continuance": {
    "artist": "Curren$y & The Alchemist",
@@ -305352,9 +305356,21 @@
    "artist": "Various Artists",
    "album": "Éthiopiques 25: 1971 > 1975 Modern Roots",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [],
-   "checkedAt": "2026-10-24T05:30:51.546Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "344985429",
+   "artistName": "群星",
+   "collectionName": "Ethiopiques, Vol. 25 - Modern Roots (1971-1975)",
+   "score": 88,
+   "previewTrackCount": 22,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/85/95/32/85953247-025e-a78d-f903-d24ba5a0570d/mzaf_9425976794160104097.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/ethiopiques-vol-25-modern-roots-1971-1975/344985429?uo=4",
+   "previewTrackId": "344985443",
+   "previewTrackName": "Wèfé yelala",
+   "previewPick": "deezer-rank:57724"
   },
   "彭羚\u0000如夢初醒": {
    "artist": "彭羚",
@@ -307262,7 +307278,7 @@
    "artist": "Zino Francescatti",
    "album": "Franck / Debussy: Violin Sonatas",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1452590473",
    "artistName": "齊諾 · 富蘭奇斯卡第 & 羅伯特・卡薩德修斯",
@@ -307274,7 +307290,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/franck-debussy-violin-sonatas/1452590473",
    "previewTrackId": "1452590607",
    "previewTrackName": "Violin Sonata in A Major, FWV 8: IV. Allegretto poco mosso",
-   "previewPick": "deezer-rank:22192"
+   "previewPick": "deezer-rank:22192",
+   "hold": "media-gaps-20261223"
   },
   "nativeson\u0000shining": {
    "artist": "Native Son",
@@ -307562,9 +307579,21 @@
    "artist": "Docteur Nico",
    "album": "Merveilles du passé 1966/1967/1968",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [],
-   "checkedAt": "2026-10-24T05:46:56.872Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6817338253",
+   "artistName": "Docteur Nico",
+   "collectionName": "Eternel Docteur Nico (Merveilles du passé 1967) (feat. Orchestre African Fiesta)",
+   "score": 88,
+   "previewTrackCount": 16,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/c9/ec/00c9ec30-a956-4a31-631c-7295c6685aeb/mzaf_6934794825100025106.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/eternel-docteur-nico-merveilles-du-pass%C3%A9-1967-feat/6817338253?uo=4",
+   "previewTrackId": "6817338263",
+   "previewTrackName": "Kiri Kiri Mabina Ya Sika (feat. Orchestre African Fiesta)",
+   "previewPick": "deezer-rank:165246"
   },
   "閃靈\u0000靈魄之界": {
    "artist": "閃靈",
@@ -307930,12 +307959,21 @@
    "artist": "The Group for Contemporary Music",
    "album": "Wolpe: String Quartet / Trio in Two Parts / Second Piece for Violin Alone / Piece for Oboe, Cello, Percussion and Piano",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T05:49:49.375Z"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "167913035",
+   "artistName": "The Group for Contemporary Music",
+   "collectionName": "Wolpe: Chamber Music",
+   "score": 88,
+   "previewTrackCount": 9,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/40/12/ad/mzm.udyvruie.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/wolpe-chamber-music/167913035?uo=4",
+   "previewTrackId": "167913089",
+   "previewTrackName": "String Quartet (1968-1969): I. Quarter Note = 92",
+   "previewPick": "apple-star-multi"
   },
   "chanticleer\u0000colorsoflove": {
    "artist": "Chanticleer",
@@ -308069,12 +308107,21 @@
    "artist": "Cambodian Space Project",
    "album": "Whisky Cambodia",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:search-http-403",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T05:50:52.560Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "835868386",
+   "artistName": "Cambodian Space Project",
+   "collectionName": "Whiskey Cambodia",
+   "score": 88,
+   "previewTrackCount": 10,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6c/d6/13/6cd6136d-7f7c-b43e-ba0c-fa13951bbf45/mzaf_11737108210745188764.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/whiskey-cambodia/835868386?uo=4",
+   "previewTrackId": "835868445",
+   "previewTrackName": "When Are You Free",
+   "previewPick": "deezer-rank:161597"
   },
   "9999\u00009999": {
    "artist": "99.99",
@@ -308483,12 +308530,21 @@
    "artist": "jj",
    "album": "jj n° 2",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-40",
-    "US:best-40"
-   ],
-   "checkedAt": "2026-10-24T05:54:00.994Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "446873610",
+   "artistName": "JJ",
+   "collectionName": "JJ Nº 2",
+   "score": 88,
+   "previewTrackCount": 9,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/a1/9c/f0a19ce3-5d37-1180-9b4d-b6f8a57ff7f5/mzaf_11843999659003805775.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/jj-n%C2%BA-2/446873610?uo=4",
+   "previewTrackId": "446873614",
+   "previewTrackName": "Ecstasy",
+   "previewPick": "deezer-rank:88047"
   },
   "spk\u0000informationoverloadunit": {
    "artist": "SPK",
@@ -314911,12 +314967,21 @@
    "artist": "弘田三枝子",
    "album": "弘田三枝子の世界",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-5",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T06:41:53.845Z"
+   "status": "matched",
+   "storefront": "JP",
+   "collectionId": "1891014277",
+   "artistName": "弘田三枝子",
+   "collectionName": "The Wonderful World of Mieko Hirota",
+   "score": 88,
+   "previewTrackCount": 10,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/a4/07/65a407f0-8060-db82-c2b6-9d894e530729/mzaf_12003261429317870969.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/jp/album/the-wonderful-world-of-mieko-hirota/1891014277?uo=4",
+   "previewTrackId": "1891014372",
+   "previewTrackName": "マイ・ウェイ",
+   "previewPick": "apple-star"
   },
   "宮間利之とニューハード\u0000taketheatrain": {
    "artist": "宮間利之とニューハード",
@@ -315662,12 +315727,21 @@
    "artist": "Tạ Quang Thắng",
    "album": "Country Rock",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:search-http-403",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T06:49:45.338Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1466329725",
+   "artistName": "Tạ Quang Thắng",
+   "collectionName": "Tạ Quang Thắng - The First Album",
+   "score": 95,
+   "previewTrackCount": 8,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f2/b4/4f/f2b44fec-68a7-8810-4eb9-a5f87ac1d24b/mzaf_9020135696158837402.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "deezer-strict",
+   "collectionViewUrl": "https://music.apple.com/tw/album/t%E1%BA%A1-quang-th%E1%BA%AFng-the-first-album/1466329725?uo=4",
+   "previewTrackId": "1466329731",
+   "previewTrackName": "Chiếc Lá Hy Vọng",
+   "previewPick": "deezer-rank:28278"
   },
   "danielbarenboim\u0000beethovenpianoconcertos": {
    "artist": "Daniel Barenboim",
@@ -315704,20 +315778,21 @@
    "artist": "Substantial",
    "album": "To This Union a Sun Was Born",
    "pool": "seed",
-   "status": "review",
+   "status": "matched",
    "storefront": "TW",
-   "collectionId": "1771518124",
+   "collectionId": "6833474238",
    "artistName": "Substantial",
    "collectionName": "To This Union a Sun Was Born (Deluxe Edition)",
-   "previewTrackCount": 2,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/15/bc/c815bc47-438b-c0b3-486f-6de81c8ed754/mzaf_143512925729677827.plus.aac.p.m4a",
-   "score": 92,
-   "matchedAt": "2026-10-24T06:50:03.787Z",
-   "collectionViewUrl": "https://music.apple.com/tw/album/to-this-union-a-sun-was-born-deluxe-edition/1771518124",
-   "previewTrackId": "1771518137",
-   "previewTrackName": "Ain't No Happy Endings",
-   "previewPick": "deezer-rank:225228",
-   "note": "media-gaps-20261223 覆核：配錯盤，撤下（unsure：Apple查詢失敗，核對不了藝人和曲目，也無法確認豪華版的試聽曲是不是原專輯曲目。）"
+   "score": 95,
+   "previewTrackCount": 16,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/98/5f/10985ff5-8e7d-6754-7f2e-585a922452a9/mzaf_2518129888522094279.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "deezer-strict",
+   "collectionViewUrl": "https://music.apple.com/tw/album/to-this-union-a-sun-was-born-deluxe-edition/6833474238?uo=4",
+   "previewTrackId": "6833474462",
+   "previewTrackName": "Ain't No Happy Ending",
+   "previewPick": "deezer-rank:195941"
   },
   "azra\u0000suncanastranaulice": {
    "artist": "Azra",
@@ -316430,9 +316505,21 @@
    "artist": "Mazen Kerbaj",
    "album": "Solo Trumpet Vol. 2.1: No Cuts, No Overdubs, No Use of Electronics",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [],
-   "checkedAt": "2026-10-24T06:55:25.290Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1478915671",
+   "artistName": "Mazen Kerbaj",
+   "collectionName": "Trumpet Solo, Vol. 2.1 (No Cuts, No Overdubbing, No Use of Electronics)",
+   "score": 88,
+   "previewTrackCount": 9,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/21/aa/86/21aa8693-0099-4517-4cf7-c199c3c587ed/mzaf_1277991050927819870.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/trumpet-solo-vol-2-1-no-cuts-no-overdubbing-no-use/1478915671?uo=4",
+   "previewTrackId": "1478916166",
+   "previewTrackName": "Just Before the Flood",
+   "previewPick": "deezer-rank:26944"
   },
   "浅川マキ\u0000nothingatalltolose": {
    "artist": "浅川マキ",
@@ -316536,12 +316623,21 @@
    "artist": "Gétatchèw Mèkurya & The Ex",
    "album": "Moa Anbessa",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T06:56:18.028Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1733114651",
+   "artistName": "The Ex & Getatchew Mekuria",
+   "collectionName": "Moa Anbessa (feat. Xavier Charles, Joost Buis, Brodie West & Colin McLean)",
+   "score": 88,
+   "previewTrackCount": 11,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/d5/6b/8f/d56b8f88-b1d1-181f-3023-527f6e6cd506/mzaf_18328123910154701416.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/moa-anbessa-feat-xavier-charles-joost-buis-brodie-west/1733114651?uo=4",
+   "previewTrackId": "1733114838",
+   "previewTrackName": "Musicawi Silt (feat. Xavier Charles, Joost Buis, Brodie West & Colin McLean)",
+   "previewPick": "deezer-rank:206384"
   },
   "jamespjohnson\u0000jazzbandball": {
    "artist": "James P. Johnson",
@@ -316845,12 +316941,21 @@
    "artist": "Alèmayèhu Eshèté",
    "album": "Ethiopiques 22: Alèmayèhu Eshèté (1972-1974)",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T06:58:37.513Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "264843659",
+   "artistName": "Alemayehu Eshete",
+   "collectionName": "Ethiopiques, Vol. 22 (More Vintage!) [1972-1974]",
+   "score": 88,
+   "previewTrackCount": 18,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/12/7c/c5127c1c-3d37-2ec1-01b3-4465473ee25d/mzaf_13470517418055493932.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/ethiopiques-vol-22-more-vintage-1972-1974/264843659?uo=4",
+   "previewTrackId": "264843927",
+   "previewTrackName": "Hodé fèra",
+   "previewPick": "deezer-rank:97449"
   },
   "psychictv\u0000dreamslesssweet": {
    "artist": "Psychic TV",
@@ -318156,12 +318261,21 @@
    "artist": "Mount Vernon Arts Lab",
    "album": "The Seance at Hobs Lane",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T07:08:27.989Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "272882415",
+   "artistName": "Mount Vernon Arts Lab",
+   "collectionName": "Séance At Hobs Lane",
+   "score": 95,
+   "previewTrackCount": 11,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d2/4c/f6/d24cf6d5-b2ca-48c2-b2f3-7e10748bc4eb/mzaf_13902343978795450275.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "deezer-strict",
+   "collectionViewUrl": "https://music.apple.com/tw/album/s%C3%A9ance-at-hobs-lane/272882415?uo=4",
+   "previewTrackId": "272882443",
+   "previewTrackName": "Hobgoblins",
+   "previewPick": "deezer-rank:74384"
   },
   "roxanneshante\u0000badsister": {
    "artist": "Roxanne Shanté",
@@ -320026,12 +320140,21 @@
    "artist": "Charlie Mariano & Sadao Watanabe",
    "album": "Charlie Mariano & Sadao Watanabe",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T07:21:53.901Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6823516836",
+   "artistName": "Sadao Watanabe",
+   "collectionName": "Charlie Mariano & Sadao Watanabe",
+   "score": 88,
+   "previewTrackCount": 10,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/29/06/872906fb-2805-62e6-9344-4ba9eb70e49b/mzaf_17496549511336869361.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/charlie-mariano-sadao-watanabe/6823516836?uo=4",
+   "previewTrackId": "6823517047",
+   "previewTrackName": "Comin' Home Baby",
+   "previewPick": "deezer-rank:100000"
   },
   "erikm\u0000luxpayllettes": {
    "artist": "eRikm",
@@ -320739,12 +320862,21 @@
    "artist": "Free Music Quintet",
    "album": "Free Music One and Two",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-40",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T07:27:09.517Z"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "1033632793",
+   "artistName": "Free Music Quintet",
+   "collectionName": "Free Music 1 And 2",
+   "score": 88,
+   "previewTrackCount": 2,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/8b/88/5b/8b885b84-e2c2-c8a0-118d-4548f90b3e3d/mzaf_4424452182514082567.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/free-music-1-and-2/1033632793?uo=4",
+   "previewTrackId": "1033632796",
+   "previewTrackName": "Free Music No. 1",
+   "previewPick": "apple-star"
   },
   "cygnus\u0000voyagervii": {
    "artist": "Cygnus",
@@ -321253,9 +321385,21 @@
    "artist": "深町純",
    "album": "The Sea Of Dirac",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [],
-   "checkedAt": "2026-10-24T07:31:35.237Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6837164479",
+   "artistName": "Jun Fukamachi",
+   "collectionName": "The Sea Of Dirac",
+   "score": 88,
+   "previewTrackCount": 5,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/9a/42/539a427e-86d0-2c02-1fdf-e52131da79f7/mzaf_11929972657477455747.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/the-sea-of-dirac/6837164479?uo=4",
+   "previewTrackId": "6837164497",
+   "previewTrackName": "Neutrino",
+   "previewPick": "deezer-rank:192910"
   },
   "rabihaboukhalil\u0000betweenduskanddawn": {
    "artist": "Rabih Abou-Khalil",
@@ -322820,7 +322964,7 @@
    "artist": "Dinu Lipatti",
    "album": "Grieg / Schumann: Piano Concertos",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "621467620",
    "artistName": "愛樂管弦樂團, 赫伯特・馮・卡拉揚 & 迪努 · 李帕第",
@@ -322832,7 +322976,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/grieg-schumann-piano-concertos/621467620",
    "previewTrackId": "621467738",
    "previewTrackName": "Piano Concerto in A Minor, Op. 54: I. Allegro affettuoso",
-   "previewPick": "apple-star"
+   "previewPick": "apple-star",
+   "hold": "media-gaps-20261223"
   },
   "thepoohsticks\u0000orgasm": {
    "artist": "The Pooh Sticks",
@@ -325374,12 +325519,21 @@
    "artist": "Farmers Manual",
    "album": "fsck",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T08:01:42.150Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1493215140",
+   "artistName": "Farmers Manual",
+   "collectionName": "Fsck  Less",
+   "score": 88,
+   "previewTrackCount": 15,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/7a/e2/71/7ae27152-1487-4c90-3a17-1e8995ca155a/mzaf_7172677158339625229.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/fsck-less/1493215140?uo=4",
+   "previewTrackId": "1493215145",
+   "previewTrackName": "Fsck, Pass 367 (Obvious Mix)",
+   "previewPick": "deezer-rank:26631"
   },
   "claudioarrau\u0000arrauheritageliszt": {
    "artist": "Claudio Arrau",
@@ -326818,12 +326972,21 @@
    "artist": "The Midnight Hour",
    "album": "The Midnight Hour",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T08:13:41.209Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1731446331",
+   "artistName": "Ali Shaheed Muhammad & Adrian Younge",
+   "collectionName": "The Midnight Hour",
+   "score": 88,
+   "previewTrackCount": 33,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/a3/81/75/a38175d1-8ea6-39e9-de8c-30da4c7f67c2/mzaf_10757554067092752423.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/the-midnight-hour/1731446331?uo=4",
+   "previewTrackId": "1731446556",
+   "previewTrackName": "Questions (feat. CeeLo Green)",
+   "previewPick": "deezer-rank:182023"
   },
   "zovietfrance\u0000lohland": {
    "artist": "Zoviet France",
@@ -326876,12 +327039,21 @@
    "artist": "Mahmoud Ahmed",
    "album": "Éthiopiques 19: Alèmyé",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T08:14:09.550Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "78954034",
+   "artistName": "Mahmoud Ahmed",
+   "collectionName": "Éthiopiques, Vol. 19: Mahmoud Ahmed (1974)",
+   "score": 88,
+   "previewTrackCount": 9,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/73/7b/a8/737ba893-dbe3-47e0-e9f0-a5fdf506be63/mzaf_5595320253422024077.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/%C3%A9thiopiques-vol-19-mahmoud-ahmed-1974/78954034?uo=4",
+   "previewTrackId": "78954013",
+   "previewTrackName": "Tezeta",
+   "previewPick": "deezer-rank:276508"
   },
   "fatsdomino\u0000thisisfatsdomino": {
    "artist": "Fats Domino",
@@ -328550,12 +328722,21 @@
    "artist": "Irvine Arditti",
    "album": "Cage: Freeman Etudes, Books Three and Four",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T08:26:38.965Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1403532923",
+   "artistName": "Irvine Arditti",
+   "collectionName": "Cage: Freeman Études, Books 3 & 4",
+   "score": 88,
+   "previewTrackCount": 16,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f2/1f/ed/f21fed0d-cc9b-31e6-2af9-acde124400e9/mzaf_9111681885827728929.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/cage-freeman-%C3%A9tudes-books-3-4/1403532923?uo=4",
+   "previewTrackId": "1403532932",
+   "previewTrackName": "Freeman Études, Books 3 & 4: No. 23, —",
+   "previewPick": "deezer-rank:100000"
   },
   "noahhoward\u0000atjudsonhall": {
    "artist": "Noah Howard",
@@ -328681,17 +328862,19 @@
    "pool": "seed",
    "status": "matched",
    "storefront": "TW",
-   "collectionId": "1534171592",
+   "collectionId": "6825423495",
    "artistName": "Jerry Bergonzi & The Modern Jazz Trio",
    "collectionName": "Standard Gonz",
-   "previewTrackCount": 7,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f5/c9/50/f5c9505d-8601-b33d-c6a0-373359463cf6/mzaf_6263794551707015273.plus.aac.p.m4a",
    "score": 95,
-   "matchedAt": "2026-10-24T08:27:31.168Z",
-   "collectionViewUrl": "https://music.apple.com/tw/album/standard-gonz/1534171592",
-   "previewTrackId": "1534172010",
-   "previewTrackName": "My Ideal",
-   "previewPick": "deezer-rank:125908"
+   "previewTrackCount": 7,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/3a/8f/fe3a8f96-ad87-5f93-215b-4e47c6b15d70/mzaf_9850441398733938707.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "deezer-strict",
+   "collectionViewUrl": "https://music.apple.com/tw/album/standard-gonz/6825423495?uo=4",
+   "previewTrackId": "6825423497",
+   "previewTrackName": "Who Cares",
+   "previewPick": "deezer-rank:100000"
   },
   "group1850\u0000agemostriptomotherearth": {
    "artist": "Group 1850",
@@ -330648,12 +330831,21 @@
    "artist": "石川晶とカウント・バッファローズ",
    "album": "Exciting Drums African Rock Party",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-5",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T08:41:57.559Z"
+   "status": "matched",
+   "storefront": "JP",
+   "collectionId": "1557392751",
+   "artistName": "COUNT BUFFALO & HIS ROCK BAND",
+   "collectionName": "Exciting Drums African Rock Party",
+   "score": 88,
+   "previewTrackCount": 12,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/13/b8/e9/13b8e9b5-fcf1-9181-3f65-c9c897818915/mzaf_11496273999824291537.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/jp/album/exciting-drums-african-rock-party/1557392751?uo=4",
+   "previewTrackId": "1557392760",
+   "previewTrackName": "The Sidewinder",
+   "previewPick": "deezer-rank:52151"
   },
   "theargosingers\u0000thesouloftheargosingers": {
    "artist": "The Argo Singers",
@@ -333402,12 +333594,21 @@
    "artist": "Shirley & Dolly Collins",
    "album": "For as Many as Will",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T09:02:21.382Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1617289446",
+   "artistName": "Shirley Collins & Dolly Collins",
+   "collectionName": "For as Many as Will",
+   "score": 88,
+   "previewTrackCount": 10,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/8f/9d/11/8f9d11e8-5253-8565-e5cf-02d3c8e47e9b/mzaf_468163194027936151.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/for-as-many-as-will/1617289446?uo=4",
+   "previewTrackId": "1617289461",
+   "previewTrackName": "Gilderoy",
+   "previewPick": "deezer-rank:45644"
   },
   "stephenhough\u0000lisztsonataballadesandpolonaises": {
    "artist": "Stephen Hough",
@@ -333664,12 +333865,21 @@
    "artist": "深町純",
    "album": "Spiral Steps",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-5",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T09:04:08.278Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6837162289",
+   "artistName": "Jun Fukamachi",
+   "collectionName": "Spiral Steps",
+   "score": 88,
+   "previewTrackCount": 6,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d7/4b/ce/d74bce5b-fb03-ba62-29e4-4b0512184524/mzaf_13757292264812348902.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/spiral-steps/6837162289?uo=4",
+   "previewTrackId": "6837162599",
+   "previewTrackName": "Scoto Phonobine Type-II",
+   "previewPick": "deezer-rank:89709"
   },
   "abdullahibrahimtrio\u0000capetownrevisited": {
    "artist": "Abdullah Ibrahim Trio",
@@ -335494,9 +335704,21 @@
    "artist": "Émile Parisien Quintet",
    "album": "Sfumato",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [],
-   "checkedAt": "2026-10-24T09:18:33.297Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1138878905",
+   "artistName": "Emile Parisien",
+   "collectionName": "Sfumato (with Joachim Kühn)",
+   "score": 88,
+   "previewTrackCount": 11,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/46/b8/5f46b871-d9e0-2160-a4bf-697b47987454/mzaf_6146870904638218261.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/sfumato-with-joachim-k%C3%BChn/1138878905?uo=4",
+   "previewTrackId": "1138879372",
+   "previewTrackName": "Le clown tueur de la fete foraine I (with Joachim Kühn)",
+   "previewPick": "deezer-rank:141570"
   },
   "davehollandquartet\u0000extensions": {
    "artist": "Dave Holland Quartet",
@@ -336258,12 +336480,21 @@
    "artist": "深町純",
    "album": "Second Phase",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-5",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T09:25:42.419Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6837162170",
+   "artistName": "Jun Fukamachi",
+   "collectionName": "Second Phase",
+   "score": 88,
+   "previewTrackCount": 7,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/de/d8/fdded8f0-4df5-90d4-ae77-db266abdb0fa/mzaf_6121650435053011039.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/second-phase/6837162170?uo=4",
+   "previewTrackId": "6837162622",
+   "previewTrackName": "Left Handed Woman",
+   "previewPick": "deezer-rank:93754"
   },
   "高橋達也と東京ユニオン\u0000youresovainperfectsoundinjazzrock": {
    "artist": "高橋達也と東京ユニオン",
@@ -337683,12 +337914,21 @@
    "artist": "Gạt Tàn Đầy",
    "album": "Đám cưới chuột",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T09:35:56.382Z"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "252394444",
+   "artistName": "Gạt Tàn Đầy",
+   "collectionName": "Dam Cuoi Chuot",
+   "score": 88,
+   "previewTrackCount": 13,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f2/10/a8/f210a801-9e12-aff1-5895-131c3840bc8e/mzaf_17528008889720565227.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/dam-cuoi-chuot/252394444?uo=4",
+   "previewTrackId": "252394518",
+   "previewTrackName": "Dam Cuoi Chuot",
+   "previewPick": "apple-star-multi"
   },
   "ottoklemperer\u0000beethovensymphonyno3eroica": {
    "artist": "Otto Klemperer",
@@ -338601,12 +338841,21 @@
    "artist": "Earth Crisis",
    "album": "All Out War",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T09:42:43.792Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1871214006",
+   "artistName": "Earth Crisis",
+   "collectionName": "All Out War - EP",
+   "score": 88,
+   "previewTrackCount": 4,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e9/53/40/e953405a-1d8d-857e-484f-0cca040442f4/mzaf_12991108903821782810.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/all-out-war-ep/1871214006?uo=4",
+   "previewTrackId": "1871214011",
+   "previewTrackName": "Ecocide",
+   "previewPick": "deezer-rank:98705"
   },
   "羅文\u0000小李飛刀": {
    "artist": "羅文",
@@ -339293,12 +339542,21 @@
    "artist": "Elvin Jones",
    "album": "Very R.A.R.E.",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T09:47:51.486Z"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "1495620032",
+   "artistName": "Elvin Jones",
+   "collectionName": "ヴェリー・レアー (Remaster) - EP",
+   "score": 88,
+   "previewTrackCount": 6,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/de/40/18/de401840-d520-7aab-3fa9-4da14f8d3d4b/mzaf_3418100376300025143.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/%E3%83%B4%E3%82%A7%E3%83%AA%E3%83%BC-%E3%83%AC%E3%82%A2%E3%83%BC-remaster-ep/1495620032?uo=4",
+   "previewTrackId": "1495620035",
+   "previewTrackName": "Zange",
+   "previewPick": "apple-star"
   },
   "variousartists\u0000cambodiancassettearchiveskhmerfolkandpopmusicvolume1": {
    "artist": "Various Artists",
@@ -339524,7 +339782,7 @@
    "artist": "Trans-X",
    "album": "Living on Video",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "286855836",
    "artistName": "TransX",
@@ -339536,7 +339794,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/living-on-video/286855836",
    "previewTrackId": "286855840",
    "previewTrackName": "Living On Video",
-   "previewPick": "deezer-rank:78590"
+   "previewPick": "deezer-rank:78590",
+   "note": "media-gaps-20261223 覆核：配錯盤，撤下（reject：這個 TransX 版標 1983 年，混入首張專輯的 Nitelife、21st Century 等曲，又缺 1986 年版的 Ghost 與 ）"
   },
   "pfunkallstars\u0000urbandancefloorguerillas": {
    "artist": "P-Funk All Stars",
@@ -340514,12 +340773,21 @@
    "artist": "深町純",
    "album": "Introducing Jun Fukamachi",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T09:57:09.535Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6837164254",
+   "artistName": "Jun Fukamachi",
+   "collectionName": "Introducing Jun Fukamachi",
+   "score": 88,
+   "previewTrackCount": 5,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/69/83/ae698323-4b3e-c80f-fb73-666be1e1d42c/mzaf_14186678123690771471.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/introducing-jun-fukamachi/6837164254?uo=4",
+   "previewTrackId": "6837164261",
+   "previewTrackName": "La Fille Aux Cheveux De Lin",
+   "previewPick": "deezer-rank:104746"
   },
   "平岡睦男とナチュラル・ブギー\u0000ジョニー・マイ・ハウス": {
    "artist": "平岡睦男とナチュラル・ブギー",
@@ -340934,12 +341202,21 @@
    "artist": "Moses Taiwa Molelekwa",
    "album": "Genes and Spirits",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T10:00:19.708Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1796028626",
+   "artistName": "Moses Taiwa Molelekwa",
+   "collectionName": "Genes & Spirits 2025 Remastered (feat. Faith Kekana & Chucho Valdés)",
+   "score": 88,
+   "previewTrackCount": 11,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/b6/12/5bb612c5-2496-409a-0acc-3ae5febc6471/mzaf_6239046482071955704.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/genes-spirits-2025-remastered-feat-faith-kekana-chucho/1796028626?uo=4",
+   "previewTrackId": "1796028636",
+   "previewTrackName": "Dance to Africa Remastered (feat. Byron Wallen, Brice Wassy & Jose Neto)",
+   "previewPick": "deezer-rank:131169"
   },
   "charlieparkerdizzygillespie\u0000diznbirdatcarnegiehall": {
    "artist": "Charlie Parker & Dizzy Gillespie",
@@ -341194,7 +341471,7 @@
    "artist": "Patricia Kopatchinskaja",
    "album": "Bartók / Eötvös / Ligeti",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "692858465",
    "artistName": "派翠西雅 · 柯帕琴絲卡雅, 彼得 · 艾厄特沃斯 & 法蘭克福廣播交響樂團",
@@ -341206,7 +341483,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/bartok-e%C3%B6tv%C3%B6s-ligeti/692858465",
    "previewTrackId": "692858683",
    "previewTrackName": "Violin Concerto: V. Appassionato. Agitato molto",
-   "previewPick": "deezer-rank:45065"
+   "previewPick": "deezer-rank:45065",
+   "hold": "media-gaps-20261223"
   },
   "backxwash\u0000godhasnothingtodowiththisleavehimoutofit": {
    "artist": "Backxwash",
@@ -342293,9 +342571,21 @@
    "artist": "Asnaqètch Wèrqu",
    "album": "Éthiopiques 16: The Lady with the Krar",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [],
-   "checkedAt": "2026-10-24T10:09:57.966Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "78953308",
+   "artistName": "Asnaqetch Werqu",
+   "collectionName": "Éthiopiques, Vol. 16: Asnaqètch Wèrqu",
+   "score": 88,
+   "previewTrackCount": 22,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/30/94/60/3094609d-af1d-6a92-bd8a-f1ed54119524/mzaf_5965402449398815846.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/%C3%A9thiopiques-vol-16-asnaq%C3%A8tch-w%C3%A8rqu/78953308?uo=4",
+   "previewTrackId": "78953004",
+   "previewTrackName": "Mèla mèla",
+   "previewPick": "deezer-rank:154570"
   },
   "stangetzalbertdailey\u0000poetry": {
    "artist": "Stan Getz & Albert Dailey",
@@ -344776,12 +345066,21 @@
    "artist": "渡辺貞夫",
    "album": "Music Break",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-47"
-   ],
-   "checkedAt": "2026-10-24T10:28:10.637Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1868591907",
+   "artistName": "Sadao Watanabe",
+   "collectionName": "Music Break (Live, 1967)",
+   "score": 88,
+   "previewTrackCount": 11,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/1f/42/4a1f4283-d27e-2470-b440-7a2d83672f59/mzaf_13689870832930820552.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/music-break-live-1967/1868591907?uo=4",
+   "previewTrackId": "1868591912",
+   "previewTrackName": "Train Samba (Live, 1967)",
+   "previewPick": "deezer-rank:22122"
   },
   "tolerance\u0000anonym": {
    "artist": "Tolerance",
@@ -347474,12 +347773,21 @@
    "artist": "Bajofondo Tango Club",
    "album": "Bajofondo Tango Club",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T10:47:55.669Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1442411176",
+   "artistName": "群星",
+   "collectionName": "Bajofondo Tango Club",
+   "score": 88,
+   "previewTrackCount": 14,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/61/3c/bb/613cbbe2-1510-fe86-0cb1-ebcd92034189/mzaf_416442609915865172.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/bajofondo-tango-club/1442411176?uo=4",
+   "previewTrackId": "1442411272",
+   "previewTrackName": "Perfume (Supervielle Remixed by Campo)",
+   "previewPick": "deezer-rank:90125"
   },
   "μανοςχατζιδακις\u0000ομεγαλοςερωτικος": {
    "artist": "Μάνος Χατζιδάκις",
@@ -348055,12 +348363,21 @@
    "artist": "Proxyon",
    "album": "Proxyon",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T10:52:38.209Z"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "584802767",
+   "artistName": "Proxyon",
+   "collectionName": "The Big Bang Album",
+   "score": 88,
+   "previewTrackCount": 6,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ca/b3/80/cab380d1-679f-cab8-0ce8-57cad4eed4fa/mzaf_11908978221869422990.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/the-big-bang-album/584802767?uo=4",
+   "previewTrackId": "584802987",
+   "previewTrackName": "Space Travellers",
+   "previewPick": "deezer-rank:119029"
   },
   "grenadine\u0000goya": {
    "artist": "Grenadine",
@@ -348401,12 +348718,21 @@
    "artist": "Windy & Carl",
    "album": "Bliss Out, Volume 2: Antarctica",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T10:55:26.794Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "299713702",
+   "artistName": "Windy And Carl",
+   "collectionName": "Antarctica: Bliss Out, Vol. 2",
+   "score": 88,
+   "previewTrackCount": 3,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2b/39/41/2b394165-0acb-f0c8-94e3-6a9ef8ce0910/mzaf_13155286813589014318.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/antarctica-bliss-out-vol-2/299713702?uo=4",
+   "previewTrackId": "299713809",
+   "previewTrackName": "Sunrise",
+   "previewPick": "deezer-rank:38973"
   },
   "宋冬野\u0000安和橋北": {
    "artist": "宋冬野",
@@ -348887,12 +349213,21 @@
    "artist": "Divination",
    "album": "Ambient Dub, Volume I",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T10:59:05.060Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1141032711",
+   "artistName": "Bill Laswell",
+   "collectionName": "Ambient Dub vol I",
+   "score": 88,
+   "previewTrackCount": 8,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/29/d9/28/29d92887-40a4-ce4a-b37e-f9d70cc2705a/mzaf_7096183387131652970.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/ambient-dub-vol-i/1141032711?uo=4",
+   "previewTrackId": "1141033099",
+   "previewTrackName": "Delta (feat. Buckethead, Liu Sola, Nicky Skopelitis, Mick Harris, Jah Wobble)",
+   "previewPick": "deezer-rank:52159"
   },
   "cv313\u0000analogueoceans": {
    "artist": "cv313",
@@ -350959,12 +351294,21 @@
    "artist": "Andy Moor, Thomas Lehn & John Butcher",
    "album": "Thermal",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T11:15:31.090Z"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "30814646",
+   "artistName": "Moor.Lehn.Butcher",
+   "collectionName": "Thermal",
+   "score": 88,
+   "previewTrackCount": 14,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/92/b9/0e/mzm.ftvixnyv.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/thermal/30814646?uo=4",
+   "previewTrackId": "30814530",
+   "previewTrackName": "Broken Fighter Plane",
+   "previewPick": "apple-star-multi"
   },
   "八城一夫\u0000thewaywewere": {
    "artist": "八城一夫",
@@ -353679,12 +354023,21 @@
    "artist": "Joe Lovano",
    "album": "I'm All for You",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T11:35:14.979Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "716292915",
+   "artistName": "Joe Lovano",
+   "collectionName": "I'm All for You (Ballad Songbook)",
+   "score": 88,
+   "previewTrackCount": 9,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/15/36/3d/15363d42-7c1d-381f-2871-9ced3d6f914a/mzaf_18439425850340354681.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/im-all-for-you-ballad-songbook/716292915?uo=4",
+   "previewTrackId": "716293276",
+   "previewTrackName": "Early Autumn",
+   "previewPick": "deezer-rank:218143"
   },
   "落日飛車sunsetrollercoaster\u0000infinitysunset": {
    "artist": "落日飛車 Sunset Rollercoaster",
@@ -354405,7 +354758,7 @@
    "artist": "Terje Rypdal & Miroslav Vitous & Jack DeJohnette",
    "album": "Terje Rypdal / Miroslav Vitous / Jack DeJohnette",
    "pool": "seed",
-   "status": "matched",
+   "status": "review",
    "storefront": "TW",
    "collectionId": "1444099243",
    "artistName": "Terje Rypdal, Miroslav Vitous & Jack Dejohnette",
@@ -354417,7 +354770,8 @@
    "collectionViewUrl": "https://music.apple.com/tw/album/terje-rypdal-miroslav-vitous-jack-dejohnette/1444099243",
    "previewTrackId": "1444099515",
    "previewTrackName": "Den Forste Sne",
-   "previewPick": "deezer-rank:87593"
+   "previewPick": "deezer-rank:87593",
+   "hold": "media-gaps-20261223"
   },
   "chuckbrownthesoulsearchers\u0000anyotherwaytogo": {
    "artist": "Chuck Brown & the Soul Searchers",
@@ -355043,12 +355397,21 @@
    "artist": "Freddie McKay",
    "album": "Tribal Inna Yard",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T11:44:51.603Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6830445133",
+   "artistName": "Freddy McKay",
+   "collectionName": "Tribal Inna Yard",
+   "score": 88,
+   "previewTrackCount": 9,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/ed/d6/2bedd62f-d239-8569-2bdc-3d02979b659f/mzaf_6239921859105388399.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/tribal-inna-yard/6830445133?uo=4",
+   "previewTrackId": "6830445139",
+   "previewTrackName": "Tribal Inna Yard",
+   "previewPick": "deezer-rank:149000"
   },
   "thekingofluxembourg\u0000royalbastard": {
    "artist": "The King of Luxembourg",
@@ -355537,12 +355900,21 @@
    "artist": "ATΩMEGA",
    "album": "Đất mẹ",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-5",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T11:48:22.845Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1509106125",
+   "artistName": "Nhóm Atomeg A",
+   "collectionName": "Đất mẹ",
+   "score": 88,
+   "previewTrackCount": 9,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/b2/04/e4/b204e4cd-ac59-f338-bab8-eb4c6bd0b40e/mzaf_15858789153561875970.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/%C4%91%E1%BA%A5t-m%E1%BA%B9/1509106125?uo=4",
+   "previewTrackId": "1509106133",
+   "previewTrackName": "Trái tim sắt",
+   "previewPick": "deezer-rank:65039"
   },
   "ohbliv\u0000slphnciii": {
    "artist": "Ohbliv",
@@ -358435,9 +358807,21 @@
    "artist": "Art Blakey and the Jazz Messengers",
    "album": "Dr. Jeckyle",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [],
-   "checkedAt": "2026-10-24T12:10:05.531Z"
+   "status": "matched",
+   "storefront": "JP",
+   "collectionId": "1807510359",
+   "artistName": "アート・ブレイキー&ザ・ジャズ・メッセンジャーズ",
+   "collectionName": "Dr. Jeckyle",
+   "score": 88,
+   "previewTrackCount": 4,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/b6/86/46b686c5-4c51-93eb-e4f7-abe32b1c8143/mzaf_12924378274180945736.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/jp/album/dr-jeckyle/1807510359?uo=4",
+   "previewTrackId": "1807510360",
+   "previewTrackName": "フラー・ラブ",
+   "previewPick": "apple-star"
   },
   "transsylvaniaphoenix\u0000cantofabule": {
    "artist": "Transsylvania Phoenix",
@@ -358997,12 +359381,21 @@
    "artist": "Æthenor",
    "album": "Deep in Ocean Sunk the Lamp of Light",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T12:14:39.035Z"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "203343089",
+   "artistName": "Aethenor",
+   "collectionName": "Deep In Ocean Sunk the Lamp",
+   "score": 88,
+   "previewTrackCount": 4,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/6f/2c/ab/6f2cab4b-f0ff-558a-d494-b6395b92cca2/mzaf_1607878756693651646.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/deep-in-ocean-sunk-the-lamp/203343089?uo=4",
+   "previewTrackId": "203343102",
+   "previewTrackName": "Part 1",
+   "previewPick": "apple-star"
   },
   "jeanadebambo\u0000feelings": {
    "artist": "Jean Adebambo",
@@ -359377,12 +359770,21 @@
    "artist": "Divination",
    "album": "Ambient Dub, Volume II: Dead Slow",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-5",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T12:17:45.240Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1141020708",
+   "artistName": "Bill Laswell",
+   "collectionName": "Ambient Dub vol II (Dead Slow)",
+   "score": 88,
+   "previewTrackCount": 6,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/27/bd/68/27bd68a5-1776-dd22-acda-7cad1b3b9225/mzaf_7464584376984269011.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/ambient-dub-vol-ii-dead-slow/1141020708?uo=4",
+   "previewTrackId": "1141020722",
+   "previewTrackName": "Dead Slow",
+   "previewPick": "deezer-rank:42343"
   },
   "土岐英史\u0000skyview": {
    "artist": "土岐英史",
@@ -360458,12 +360860,21 @@
    "artist": "Irvine Arditti",
    "album": "Cage: Freeman Etudes, Books One and Two",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T12:25:32.961Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1403531463",
+   "artistName": "Irvine Arditti",
+   "collectionName": "Cage: Freeman Études, Books 1 & 2",
+   "score": 88,
+   "previewTrackCount": 16,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/fd/67/f9/fd67f9de-47ef-9d11-094f-3ce9200e0c54/mzaf_6275306835675368296.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/cage-freeman-%C3%A9tudes-books-1-2/1403531463?uo=4",
+   "previewTrackId": "1403531573",
+   "previewTrackName": "Freeman Études, Books 1 & 2: No. 2, —",
+   "previewPick": "deezer-rank:27814"
   },
   "thelandofnod\u0000translucent": {
    "artist": "The Land of Nod",
@@ -360870,9 +361281,21 @@
    "artist": "カルメン・マキ&LAFF",
    "album": "LAFF",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [],
-   "checkedAt": "2026-10-24T12:28:39.680Z"
+   "status": "matched",
+   "storefront": "JP",
+   "collectionId": "6823077492",
+   "artistName": "カルメン・マキ&LAFF",
+   "collectionName": "Carmen Maki & Laff",
+   "score": 88,
+   "previewTrackCount": 9,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/83/b8/6683b803-5f1c-f4f1-0d0e-340e36924322/mzaf_9639806514719064088.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/jp/album/carmen-maki-laff/6823077492?uo=4",
+   "previewTrackId": "6823077495",
+   "previewTrackName": "INTROMENTAL",
+   "previewPick": "deezer-rank:100000"
   },
   "mehrpouya\u0000soulraga": {
    "artist": "Mehrpouya",
@@ -360968,12 +361391,21 @@
    "artist": "深町純",
    "album": "Triangle Session",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-5",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T12:29:37.647Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6837163227",
+   "artistName": "Jun Fukamachi & 布雷克兄弟",
+   "collectionName": "Triangle Session (Deluxe Edition / Live At Seibu Gekijou, 1977)",
+   "score": 88,
+   "previewTrackCount": 12,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/6c/1c/1e6c1c8b-6ec0-da81-d88b-931bfbbb4f28/mzaf_3607477932262609420.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/triangle-session-deluxe-edition-live-at-seibu-gekijou-1977/6837163227?uo=4",
+   "previewTrackId": "6837163241",
+   "previewTrackName": "Hateruma (Live At Seibu Gekijou, 1977)",
+   "previewPick": "deezer-rank:100000"
   },
   "musicanuda\u0000bandalarga": {
    "artist": "Musica Nuda",
@@ -361245,12 +361677,21 @@
    "artist": "Lluís Llach",
    "album": "Com un arbre nu",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-10-24T12:31:43.588Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "128117977",
+   "artistName": "Luis Llach",
+   "collectionName": "Com un arbre Un",
+   "score": 88,
+   "previewTrackCount": 9,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/66/af/3c/66af3c0d-12bb-c0c1-92ac-b2a9988a63a0/mzaf_382085544278534994.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/com-un-arbre-un/128117977?uo=4",
+   "previewTrackId": "128117910",
+   "previewTrackName": "Madame (ningu sabia el seu nom)",
+   "previewPick": "deezer-rank:142062"
   },
   "thomasbeecham\u0000haydnsymphonies9398": {
    "artist": "Thomas Beecham",
@@ -362622,11 +363063,21 @@
    "artist": "Junior Delgado",
    "album": "Taste of the Young Heart",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "US:best-5"
-   ],
-   "checkedAt": "2026-10-24T12:41:51.996Z"
+   "status": "matched",
+   "storefront": "US",
+   "collectionId": "611293235",
+   "artistName": "Jnr Delgado",
+   "collectionName": "A Taste of the Young Heart",
+   "score": 88,
+   "previewTrackCount": 10,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/19/a2/4c/19a24ce0-b3f1-1cd3-1209-92cff4bb084f/mzaf_935060741498881579.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/us/album/a-taste-of-the-young-heart/611293235?uo=4",
+   "previewTrackId": "611293685",
+   "previewTrackName": "Tonight",
+   "previewPick": "apple-star-multi"
   },
   "themembranes\u0000thegiftoflife": {
    "artist": "The Membranes",
@@ -372473,12 +372924,21 @@
    "artist": "Ensemble 13",
    "album": "Hespos: Works",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-5",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-11-04T11:14:55.869Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6839096591",
+   "artistName": "Ensemble 13 & Manfred Reichert",
+   "collectionName": "Hans-Joachim Hespos: Works",
+   "score": 88,
+   "previewTrackCount": 8,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/89/0e/d1890eaa-cb6f-7abc-1dc5-c793881598dd/mzaf_2966836664874210138.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/hans-joachim-hespos-works/6839096591?uo=4",
+   "previewTrackId": "6839096592",
+   "previewTrackName": "dschen (das erregende ist wie eine offene schale)",
+   "previewPick": "deezer-rank:100000"
   },
   "shinjukuthief\u0000bloodytourist": {
    "artist": "Shinjuku Thief",
@@ -372935,23 +373395,41 @@
    "artist": "Аллегро",
    "album": "Sphinx",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-5"
-   ],
-   "checkedAt": "2026-11-04T11:22:07.912Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1655085834",
+   "artistName": "Аллегро",
+   "collectionName": "Nikolai Levinovsky: Sphinx",
+   "score": 88,
+   "previewTrackCount": 3,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/fd/d2/58/fdd258c0-4e89-96b2-21ef-91c815e38433/mzaf_8539583646245234121.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/nikolai-levinovsky-sphinx/1655085834?uo=4",
+   "previewTrackId": "1655085836",
+   "previewTrackName": "Sphinx",
+   "previewPick": "first-real"
   },
   "jackdieval\u0000iisastanakustudiju": {
    "artist": "Jack Dieval",
    "album": "II sastanak u studiju",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-11-04T11:22:13.235Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "771034373",
+   "artistName": "Jack Deival I njegov jazz kvartet",
+   "collectionName": "II Sastanak U Studiju - EP",
+   "score": 88,
+   "previewTrackCount": 6,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/9e/d0/40/9ed040ab-29dd-964d-258f-d0822c798e24/mzaf_4440632522914164890.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/ii-sastanak-u-studiju-ep/771034373?uo=4",
+   "previewTrackId": "771034747",
+   "previewTrackName": "Mesecina U Vermontu",
+   "previewPick": "deezer-rank:10237"
   },
   "guntersommer\u0000hormusik": {
    "artist": "Günter Sommer",
@@ -373053,12 +373531,21 @@
    "artist": "Bernhard Kontarsky",
    "album": "Zimmermann: Requiem für einen jungen Dichter",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-40",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-11-04T11:26:00.089Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1654164524",
+   "artistName": "مختلف الفنانين",
+   "collectionName": "Bernd Alois Zimmermann: Requiem für einen jungen Dichter",
+   "score": 88,
+   "previewTrackCount": 6,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/04/96/1e0496c5-f6bd-0d15-d9ef-393e6d9f7eef/mzaf_7550377504226723741.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/bernd-alois-zimmermann-requiem-f%C3%BCr-einen-jungen-dichter/1654164524?uo=4",
+   "previewTrackId": "1654164830",
+   "previewTrackName": "Elegia",
+   "previewPick": "deezer-rank:26159"
   },
   "bentfabric\u0000thehappypuppy": {
    "artist": "Bent Fabric",
@@ -373160,12 +373647,21 @@
    "artist": "Charlemagne Palestine",
    "album": "Strumming Music",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-11-04T11:28:04.285Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "281548134",
+   "artistName": "Charlemagne Palestine",
+   "collectionName": "Palestine: Strumming Music",
+   "score": 88,
+   "previewTrackCount": 1,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a5/53/d1/a553d1ea-0a7a-1d42-151b-1739ca3eb874/mzaf_1622599349655616268.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/palestine-strumming-music/281548134?uo=4",
+   "previewTrackId": "281548137",
+   "previewTrackName": "Strumming Music",
+   "previewPick": "deezer-rank:92788"
   },
   "francoisdufrene\u0000crirythmes": {
    "artist": "François Dufrêne",
@@ -373461,9 +373957,21 @@
    "artist": "Gustav Brom",
    "album": "Polymelomodus",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [],
-   "checkedAt": "2026-11-04T11:33:11.328Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6834800069",
+   "artistName": "Orchestr Gustava Broma",
+   "collectionName": "Polymelomodus",
+   "score": 88,
+   "previewTrackCount": 6,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/ac/ca/f1accaf9-03e5-e803-0517-0f4ffcd0f112/mzaf_12150128341825371248.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/polymelomodus/6834800069?uo=4",
+   "previewTrackId": "6834800074",
+   "previewTrackName": "Polymelomodus",
+   "previewPick": "deezer-rank:100000"
   },
   "odeanpope\u0000almostlikeme": {
    "artist": "Odean Pope",
@@ -374258,12 +374766,21 @@
    "artist": "Genocide Organ",
    "album": "Leichenlinie",
    "pool": "seed",
-   "status": "unavailable",
-   "notes": [
-    "TW:best-50",
-    "US:best-50"
-   ],
-   "checkedAt": "2026-11-04T11:42:22.509Z"
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "369816314",
+   "artistName": "Genocide Organ",
+   "collectionName": "Leichenlinie - 1989 / 2009",
+   "score": 88,
+   "previewTrackCount": 11,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d6/cd/e7/d6cde7df-a070-8180-a361-89839e661627/mzaf_6183226665027451350.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/leichenlinie-1989-2009/369816314?uo=4",
+   "previewTrackId": "369816315",
+   "previewTrackName": "Ave Satani",
+   "previewPick": "deezer-rank:52403"
   },
   "hanatarash\u0000hanatarash3": {
    "artist": "Hanatarash",
@@ -383944,6 +384461,66 @@
    "previewTrackId": "1847598902",
    "previewTrackName": "Bangalore Whispers",
    "previewPick": "deezer-rank:253396"
+  },
+  "anticimex\u0000rapedass": {
+   "artist": "Anti Cimex",
+   "album": "Raped Ass",
+   "pool": "seed",
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1671887788",
+   "artistName": "Anti Cimex",
+   "collectionName": "Raped Ass - EP",
+   "score": 88,
+   "previewTrackCount": 5,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/6e/40/9f/6e409f2d-8b43-6075-09be-1f923fe9e442/mzaf_880892216807764673.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/raped-ass-ep/1671887788?uo=4",
+   "previewTrackId": "1671887795",
+   "previewTrackName": "Cries of Pain",
+   "previewPick": "deezer-rank:91842"
+  },
+  "charlesbronson\u0000youthattack": {
+   "artist": "Charles Bronson",
+   "album": "Youth Attack!",
+   "pool": "seed",
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "6839262701",
+   "artistName": "Charles Bronson",
+   "collectionName": "Youth Attack! (2023 Remaster)",
+   "score": 95,
+   "previewTrackCount": 20,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/32/7e/b2327e97-51ea-dc72-2eea-b87f73a60e4a/mzaf_11574686568107109104.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "deezer-strict",
+   "collectionViewUrl": "https://music.apple.com/tw/album/youth-attack-2023-remaster/6839262701?uo=4",
+   "previewTrackId": "6839263420",
+   "previewTrackName": "The Tears Of A Clone (2023 Remaster)",
+   "previewPick": "deezer-rank:10488"
+  },
+  "dropdead\u0000dropdead": {
+   "artist": "Dropdead",
+   "album": "Dropdead",
+   "pool": "seed",
+   "status": "matched",
+   "storefront": "TW",
+   "collectionId": "1536001717",
+   "artistName": "Dropdead",
+   "collectionName": "Dropdead (2020 Remaster)",
+   "score": 95,
+   "previewTrackCount": 34,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/5f/b5/0a/5fb50ad3-e475-305c-99d6-6edc497425f5/mzaf_16082774403310873600.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T06:06:26.916Z",
+   "source": "media-gaps-20261223",
+   "note": "deezer-strict",
+   "collectionViewUrl": "https://music.apple.com/tw/album/dropdead-2020-remaster/1536001717?uo=4",
+   "previewTrackId": "1536003017",
+   "previewTrackName": "The Circle Complete (2020 Remaster)",
+   "previewPick": "deezer-rank:151739"
   }
  }
 }
