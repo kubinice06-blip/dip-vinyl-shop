@@ -3,10 +3,10 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 現況（12-23 16:45 UTC 記；YouTube 段與計數 20:11 UTC 更新）
+## 現況（12-23 16:45 UTC 記；YouTube 段與計數 20:44 UTC 更新）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 起點缺口 11,934 張，本批寫入 **5,315 張**（w1–w48）。每波都等 60 秒以上讀回，全數到位。
+- 起點缺口 11,934 張，本批寫入 **5,318 張**（w1–w49）。每波都等 60 秒以上讀回，全數到位。
   - 另有 16 張是正式站自己補上、ID 與我們相同，記在 `sp-applied-kvfilled.json`，不計入寫入數。
   - 還沒接上的 **6,625 張**（`node sp-search.mjs --budget=0`）：
     - KV 有記錄、沒連結：1,378
@@ -79,17 +79,19 @@
      `media-gaps-review-yt3-*.js`（judge＋反方，加了「以作品命名的卡要播那首作品」與替代寫法查詢兩條；args `{files:[...]}`，每個 workflow 4 檔＝8 支代理）
      → `node yt-rv.mjs collect <journal.jsonl>` → `yt-verdicts.json`。
      批 1 yt-001～004（121 題）收 100；批 2 yt-005～008（224 題）收 107；批 3 yt-009～012（224 題）收 169；yt-013（7 題）收 6；
-     yt-018～021（198 題）收 169；yt-014～017（224 題）收 179；**yt-022～023（74 題，三道重問找到的，wf_3e7ff963-de1）審核中**。
+     yt-018～021（198 題）收 169；yt-014～017（224 題）收 179；yt-022～023（74 題，三道重問找到的）收 52。**目前沒有待審的題。**
      主線複核規則：二合一要有資料證明最紅那首在卡片那半張（本機 identify.jsonl 的 Apple 曲序、hlInSp、或同名曲）；
-     擴充版整張影片在 yt-verdicts 標 `cap: 0.55`（隨機 30 秒只在前 55% 取，避開排在最後的加收曲）。
+     擴充版整張影片在 yt-verdicts 標 `cap`（預設 0.55；隨機 30 秒只在前段取，避開排在最後的加收曲）；
+     擴充版清單的最紅那首是加收曲時標 `hl:'first'`（不存那首，從第 1 首播）。兩個標記都由 `yt-build` 讀。
   5. `node yt-build.mjs --dry` → `node yt-build.mjs`：寫 `data/youtube-preview-runtime-v1.json`＋把 `card-preview-status.js` 那些卡標 `"youtube"`。
      Apple 索引已有的卡不收（Apple 優先）；pv-apply 之後也會自動重套狀態（`applyYoutubeStatuses`）。
   6. `node --check ../../card-preview-status.js`；`node yt-player-test.mjs`（無頭瀏覽器＋假 YouTube API，28 項；`--quick` 跳過兩項 30 秒的；18:29 UTC 前全套 28/28）。
-     **索引 20:07 UTC：795 張**（狀態行 youtube 691＋固定連結卡 104；2 張已改由 Apple 播）；pv-check 不變量全 0；快速測試 26/26。
-     22,302 張卡裡 Apple 沒有試聽的 2,976 張（另 10 張三盲鼠是 disabled），YouTube 補上 785 張，**仍靜音 2,191 張**（YouTube Music 也找不到為主）。
+     **索引 20:42 UTC：849 張**（狀態行 youtube 745 行，其餘是固定連結卡）；pv-check 不變量全 0；快速測試 26/26（20:43）、完整 28/28（20:18）。
+     22,302 張卡裡 Apple 沒有試聽的 2,976 張（不含 disabled），YouTube 補上 830 張，**仍靜音 2,146 張**（YouTube Music 也找不到為主）。
+     三盲鼠 19 張播 YouTube（17:29 裁定；店主 07-22 說過維持不處理，要撤見 rulings「三盲鼠」條），另 21 行 disabled 照舊。
      `PLAYER_FILE=<舊版 dip-player.js> node yt-player-test.mjs --quick` 可拿舊播放器對照（修正前的版本有 6 項失敗）。
 - 前台限制（要讓店主知道）：iPhone 上 YouTube 沒有淡入淡出（iframe 音量控不了），每次造訪第一次點 YouTube 卡可能要點兩下（代碼 Y2）；
-  對戰／Roguelike／頻率光譜頁照舊不播 YouTube。
+  對戰／Roguelike 照舊不播 YouTube；頻率光譜的飛行（dip-tune-fly）YouTube 卡照舊當沒有試聽，星圖電台（dip-tune）會播。
 - 上線：PR #673、#676 已合併；之後的提交在 **PR #677**（草稿），要合併才上線。
 
 ## 背景程序（容器重啟後跑 `./resume.sh`，已在跑的不會重開）

@@ -1,5 +1,46 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：沒有 Apple 試聽的卡改播覆核過的 YouTube Music；Spotify 第二十七～四十九波；試聽到 pv-143）
+
+- 店主：「然後確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」
+- **YouTube 試聽（新）**：Apple 沒有試聽的卡，改播覆核過的 YouTube Music。
+  - 索引 `data/youtube-preview-runtime-v1.json` **849 張**，每張 `[清單ID, 最紅那首ID, 秒數, 曲名]`。
+    - 來源照 Worker `/yt-music-link`：官方 OLAK 專輯清單優先，其次整張專輯影片。
+    - 不收現場、翻唱、重混、重錄。
+  - 播法：最紅那首隨機 30 秒，避開頭尾各 10 秒；整張影片在影片內隨機取 30 秒。
+    - 擴充版影片標 `cap`，只在前段取，避開排在最後的加收曲。
+    - 擴充版清單的最紅那首若是加收曲，標 `hl:'first'`，改從第 1 首播。
+  - 審核：自動收 77 張；其餘逐張「判定＋反方」兩關，再由主線複核。
+    - 二合一用本機 `identify.jsonl` 的 Apple 曲序，證明最紅那首在卡片那半張。
+  - `card-preview-status.js`：745 行標 `"youtube"`，視同固定來源，不做即時 Apple 搜尋；原值存在 `yt-status-prev.json`。
+  - 播放器順序：Apple 固定檔 → Apple 索引 → YouTube 索引。
+    - 對戰、Roguelike 照舊不播 YouTube（`itunes-only`），因為 iOS 的 iframe 控不了音量。
+    - 頻率光譜的飛行（`dip-tune-fly`）靠小表裡的 Apple 直連出聲，YouTube 卡照舊當沒有試聽；星圖電台（`dip-tune`）會播 YouTube。
+    - iPhone 每次造訪的第一張 YouTube 卡，可能要點兩下（Y2）。
+  - **三盲鼠 19 張也播 YouTube**。店主 07-22 說過「維持不處理試聽」，這次以「所有專輯」優先、一律送審；要撤，做法見 rulings 的「三盲鼠」條。
+  - 22,302 張卡裡，Apple 沒有試聽的 2,976 張中 YouTube 補上 830 張，**仍靜音 2,146 張**，大多是 YouTube Music 也找不到。
+- **Apple 試聽**：地圖 matched＝runtime 由 20,236 增到 **20,284**。
+  - 來源：第四、五輪重找、近似盤名兩輪（`identify-dice.mjs`）、蘇芮《蘇芮專輯》主線改判。
+  - 「沒試聽」狀態行由 2,659 降到 1,992；減少的部分是改標 youtube 或配上了 Apple。
+- **Spotify（KV）**：第二十七～四十九波，累計由 4,904 增到 **5,318**。每波隔 60 秒以上讀回，全對。
+- **還沒做完**：
+  - 12-24 01:10 UTC 排程（`trig_01JkCHkqerkEYRahQ3MUznET`）跑 Spotify API：伍佰剩的 4 張、截斷的藝人目錄、搜尋。
+  - `sp-mb-artists` 還在背景跑（20:45 UTC 時 1,930/2,706 位）。
+- **店主待辦**（雲端做不到）：
+  - 5 張固定 YouTube 連結複核是錯的，播放器已不播：Arrau、George Lewis、Vannier、Steve Lacy《Dreams》、Zoot Sims《in Paris》。`album_overrides` 要店主改。
+  - Worker PR #4～#6 待部署。
+  - sp-fix-dead 正式執行待核准。
+- **上線**：PR #677。
+- **主要檔案**：
+  - `dip-player.js`、`card-preview-status.js`、`index.html`、`battle.html`、`roguelike.html`
+  - `data/youtube-preview-runtime-v1.json`、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`
+  - `batch-progress/media-gaps-20261223/{yt-resolve,yt-classify,yt-rv,yt-build,yt-player-test,identify-dice,sp-apply,sp-crawl}.mjs`、`rulings.md`、`HANDOFF.md`
+- **驗證**：
+  - `pv-check.mjs` 不變量全 0（held、classicalWithoutV4、reviewedWithoutAccept、newlyUnavailable、droppedWithoutMatch、youtubeWithApple），previewHead 40/40。
+  - 播放器無頭測試 `yt-player-test.mjs` 完整 28/28；最後一次建索引後快速版 26/26。
+  - `node --check card-preview-status.js` 通過；YouTube 與 Apple 索引零重疊。
+  - Spotify 每波 KV 讀回逐筆相符。
+
 ### 2026-12-23｜dip-vinyl-shop｜頻率光譜：輪子轉得細了、飛出去也有星軌、進出更順
 
 - 店主：「為何現在轉旋鈕（這東西到底叫啥）不像以前可以轉到很細的地方 變成跳過很多格？ 飛出來的時候也要有星軌跡 然後讓飛進飛出更順暢 讓人不會煩躁」

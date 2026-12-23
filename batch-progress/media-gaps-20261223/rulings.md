@@ -1129,7 +1129,10 @@
   Psyche《Unveiling the Secret》、Eric Lau《New Territories》、Dirty Beaches《Stateless》），20:33 第一次讀回 Dirty Beaches 還沒到（寫入後不到一分鐘），20:34 再讀 6/6。
 - w48（20:33 UTC）：Gabriels《Angels & Queens》（2022）被規則送審的是 2023 年 26 軌《(Deluxe)》；卡片 Apple 對應是《Angels & Queens – Part I》，
   主線改接 Spotify 的《Angels & Queens - Part I》（2022-09-30、7 軌；sp-110，via main-line）。先前 sp-018 退的同名 1 軌單曲封存成 prev。讀回 1/1。
-  **累計 5,315 張（w1–w48）**。
+  累計 5,315 張（w1–w48）。
+- w49（20:45 UTC）：`sp-crawl`（log 7u）做完 10 張、命中 3；寫 Damon Wild《Colortheory》、Monophonics《Sage Motel》，
+  加 Jim Williams《Possessor》（規則送審的「(Original Motion Picture Soundtrack)」後綴；卡片 Apple 對應就是同名原聲帶，主線收，sp-111 via main-line）。
+  讀回 3/3。**累計 5,318 張（w1–w49）**。
 
 ## YouTube 試聽：沒有 Apple 試聽的卡改掛 YouTube Music（12-23 17:29 UTC 起）
 
@@ -1285,6 +1288,22 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     原輯後面接 EP 的重發版，清單本身對、只是最紅那首是加收的 EP 曲。`yt-build` 加 `hl:'first'`（yt-verdicts 標）：不存那首，播放器從第 1 首（原輯開頭）播 30 秒。
     Neeme Järvi《Stenhammar 2》（最紅的是同張的〈Excelsior!〉序曲）、Hilliard《Ockeghem》（加收〈Ave Maria〉）第 1 首是不是卡片那部作品沒資料可證，維持退；
     Bergendy 的加收曲排在最前面，第 1 首就是它，也維持退；其餘是身分不對。
+- **三道重問（alias 30、spname 16、short 32 張找到）→ yt-022～023（74 題，wf_3e7ff963-de1，20:40 UTC 收）**：judge 收 53、反方推翻 1 → 收 52；退 19、存疑 2。
+  - 推翻的照反方：Budapest SQ《Mozart: Haydn Quartets》（1953）配到 2014 年 Sony 合輯，反方說這團不只錄過一次、無法確認是 1953 年那次。
+  - 存疑 2 張不收：Rostropovich《Pathétique》（2018 那張沒列樂團，無法確認是 1977 EMI）、峰厚介《2nd Album》（影片標 1977、卡片 1971，三盲鼠卡要年份一致）。
+  - 退的 19 張主線看過都該退（別張同名、重錄、電影版原聲、三部曲合輯的最紅那首在別部、擴充 CD 的加收曲等）。
+  - 收的 52 張主線逐張看過。改名／舊名（A Tribe Called Red＝The Halluci Nation、《Sit Down Young Stranger》＝《If You Could Read My Mind》、
+    Transsylvania Phoenix《Cantofabule》＝《Cantafabule》）、數位重發（宮下富実夫、伊藤詳、강태환）、整張影片長度對得上原盤的（渡辺貞夫《Pastoral》《Round Trip》、
+    非常階段《Modern》《Windom》、山下洋輔《Hot Menu》）都成立。**主線補三個標記（20:42 UTC 前）**：
+    - Jacques Brel《N°2》：最紅那首是 2004 重發加收的〈Quand on n'a que l'amour (Arrangements différents)〉，不是原盤那版 → `hl:'first'`，從第 1 首播。
+    - 山下達郎《Spacy》：兩關都說 54 分鐘含重發加收曲 → `cap: 0.55`。
+    - 渡辺貞夫《Open Road》：影片 112 分鐘、反方引 MusicBrainz 原盤約 103 分鐘，多出約 9 分鐘說不出來源 → 保守 `cap: 0.9`。
+  - **三盲鼠**：這批又收 9 張 tbm-disabled 卡（今田勝《Now!!》、峰厚介《Mine》、横内章次、福村博、辛島文雄《Gathering》、金井英人《Q》、鈴木勲《Orang-Utan》、
+    高柳昌行、ジョージ川口《The Big 4》）。照 17:29 的裁定（店主 07-22「三盲鼠維持不處理試聽」，這次「所有專輯」優先、一律送審）收；
+    目前 **19 張三盲鼠卡播 YouTube**，另 21 行 disabled 照舊。店主要撤就把這 19 張從 YouTube 索引拿掉、狀態改回 disabled（`yt-status-prev.json` 有原值）。
+- **索引 20:42 UTC：849 張**（自動 77＋審核收 784－Apple 已有 12）；狀態行 youtube 745 行；pv-check 不變量全 0、previewHead 40/40；
+  播放器快速測試 26/26（20:43），完整測試 28/28（20:18，之後只改資料、沒改播放器）。
+  22,302 張卡裡 Apple 沒有試聽的 2,976 張（不含 disabled），YouTube 補上 830 張，**仍靜音 2,146 張**；全數至少用原名問過 YouTube Music 一次；沒找到、又有羅馬字名／Spotify 寫法／可去的副標的，再各問一次（三道合計 325 張次）。
 - **索引 20:04 UTC：797 張**（自動 77＋審核收 730－Apple 已有 10）；狀態行 youtube 693 行，另 104 張是固定連結卡。pv-check 不變量全 0；快速測試 26/26（20:02）。
 - **索引 19:53 UTC：619 張**（自動 77＋審核收 551－Apple 已有 9）；狀態行 youtube 521 行，另 98 張是固定連結卡。pv-check 不變量全 0、previewHead 40/40；快速測試 26/26。
 - **索引 19:20 UTC：435 張**（自動 68＋審核收 376－Apple 已有 9）；狀態行 youtube 337 行，另 98 張是固定連結卡。新增 4 張自動配對看過沒問題。
