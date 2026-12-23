@@ -1100,7 +1100,14 @@
 ## Apple 試聽：骰子比對第二輪（identify-dice --pass=2，12-23 19:48 UTC 跑完）
 
 - 2,361 張跑完中 23 張（iTunes 查 8,815 次、403 零次）。`--merge` 併入 23 列（17 列取代舊列、舊列封存）。
-- `rv-items pv` 出 21 題（pv-143；這次掃描另略過 309 列明顯不符的候選，不出題），照 v4 規則送審（wf_cb1403b8-ef6）。審完照常 pv-plan → pv-apply → pv-check → 重建 YouTube 索引（Apple 有了就換掉 YouTube）。
+- `rv-items pv` 出 21 題（pv-143；這次掃描另略過 309 列明顯不符的候選，不出題），照 v4 規則送審（wf_cb1403b8-ef6）。
+- **pv-143 審完（20:06 UTC 收）**：收 5、反方推翻 0、退 16。主線逐張看過，5 張都留：
+  Maynard Ferguson《M.F. Horn》＝Apple《M.F. Horn, Volume 1》（6 軌，後來出續作才補編號）；Pierre Akendengué《Africa Obota》＝Apple JP《Afrika obota》單張 9 軌；
+  T-Bone Walker《I Get So Weary》＝Oldays 復刻《I Get So Warry》（盤名錯字；16 軌＝原盤 12＋加收 4，pv-plan 挑的〈Here in the Dark〉是第 1 軌、在原盤段）；
+  Lee Konitz《Plays With the Gerry Mulligan Quartet》＝同批 1953 錄音的公版重發；The Great Jazz Trio《Direct From L.A.》＝Apple 標成 EP 的 4 首直刻盤。
+  退的 16 張以「作品卡不替它挑錄音」（Bolero、平均律、Dohnányi）與「不同錄音／不同作品」為主，都該退。
+- pv-plan → pv-apply（20:07 UTC 前）：Apple 索引 20,279 → **20,284**；狀態行再拿掉 3 行（共 23）；YouTube 索引裡 2 張改由 Apple 播（pruned 2）→ **795 張**、狀態行 youtube 691。
+  pv-check 不變量全 0、previewHead 40/40、youtubeWithApple 0。
 
 ## Spotify 第四十一～四十四波 17 張（12-23 19:29 UTC 前）
 
@@ -1241,6 +1248,23 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - 收的以整張影片為主（雷鬼 showcase、羅馬尼亞 Electrecord 爵士系列、東德與波蘭爵士、噪音、氛圍、毀滅金屬），標題都寫明藝人與盤名，長度沒有明顯對不上；
     另有官方清單 Mohn、24HERBS（廿四味）、AUX 88《Counterparts LP》、Matthew Shipp《Circular Temple》2023 上架版（掛名 William Parker、Whit Dickey）、Braxton《Series F》法文盤名重發等。
   - 退的 22 張主線看過標題，都該退（例：Grouper 同名首作配到與 Inca Ore 的分輯、Sissy Spacek 同名首作配到與 K2 的分軌盤、Mantra 配到 Mikhashoff 與 Bevan 的另一演出）。
+- **yt-014～017（224 題，wf_2b2675d5-ab5，19:57 UTC 收）**：judge 收 180、反方推翻 1 → 收 179；退 39、存疑 5。主線逐張過目，179 張都留。
+  - 推翻的 1 張照反方：Paul Jackson《Black Octopus》影片 47 分鐘，反方說原盤直刻 LP 約 27 分鐘、多出的是 2000 年 CD 加收的他處錄音。
+  - **二合一清單逐張用資料核對最紅那首屬哪半張**（Ruhi Su《Pir Sultan Abdal》的審核理由說「22 軌、第 13 軌」，存的解析列沒有曲目，我先改判退，
+    再查到本機 `identify.jsonl` 有同一張二合一的 Apple 22 軌曲序：前 11 首是 Karacaoğlan 的情詩（〈Ela Gözlerini Sevdiğim Dilber〉…）、
+    後 11 首是 Pir Sultan Abdal（〈Gelin Canlar Bir Olalım〉〈Yürü Bire Hızır Paşa〉），最紅那首第 13 軌——審核是對的，撤回改判、收）。
+    同法核對歷來收的二合一：Clark Sisters〈A Praying Spirit〉、Maitreya Kali〈Ice and Snow〉都是第 1 軌（前半＝卡片那張）、
+    Ruhi Su《Seferberlik…》〈Kiziroğlu〉第 7 軌（前 10 首是戰爭歌謠、後半是 Yunus Emre）；The Dicks〈Cities Are Burning〉本機沒有曲目，
+    網搜 Wikipedia《These People》曲目第 7 首就是它。其餘二合一的最紅那首在卡片的 Spotify 曲目裡（hlInSp）或就是卡片同名曲。全數成立。
+  - Schwarzkopf《Lehár: Die lustige Witwe》（卡片 1966，沒有 Spotify、沒有 KV）：最紅那首是 Eberhard Wächter 唱 Danilo；
+    兩關審核都說她 1953 年 Ackermann 版的 Danilo 是 Erich Kunz、這是 1962–63 年 Matačić 版。卡片年份 1966 不會是 1953 版的首發年，留。
+- **整張影片是擴充版（加收曲）的，限縮隨機取段範圍（主線，20:01 UTC 前定）**：播放器在影片 [10 秒, 長度−40 秒) 隨機起播 30 秒，
+  加收曲（demo、單曲、同場另錄）照慣例排在最後，擴充版影片隨機取段就可能播到原盤以外的東西。
+  → 審核理由寫明「原盤＋加收曲」的整張影片 15 張（Rapeman、Horace Silver《6 Pieces of Silver》、Lombard、Modern Jazz Playboys《Show Case》、
+  The Willard、Z.O.A、Muslimgauze、Kyle Creed、Evan Parker《Six of One》、Steel Mill、Midas、Agape、Denise LaSalle、パパイヤ・パラノイア、
+  Lightyears Away / Thundermother），在 `yt-verdicts.json` 標 `cap: 0.55`；`yt-build` 把索引的秒數存成「影片長度×0.55」，
+  30 秒只會落在前 55%（審核估的加收比例最高約四成）。不用改播放器。審核理由說影片長度就等於原盤的（Pablo Picasso、Company、GZA 等）不標。
+- **索引 20:04 UTC：797 張**（自動 77＋審核收 730－Apple 已有 10）；狀態行 youtube 693 行，另 104 張是固定連結卡。pv-check 不變量全 0；快速測試 26/26（20:02）。
 - **索引 19:53 UTC：619 張**（自動 77＋審核收 551－Apple 已有 9）；狀態行 youtube 521 行，另 98 張是固定連結卡。pv-check 不變量全 0、previewHead 40/40；快速測試 26/26。
 - **索引 19:20 UTC：435 張**（自動 68＋審核收 376－Apple 已有 9）；狀態行 youtube 337 行，另 98 張是固定連結卡。新增 4 張自動配對看過沒問題。
 - **索引 19:12 UTC：330 張**（自動 64＋審核收 269－Apple 已有 3）；狀態行 youtube 309 行（另 21 張是 YouTube 固定卡，不需要狀態行）。

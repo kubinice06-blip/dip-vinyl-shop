@@ -74,7 +74,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=JI4keToT1jM",
   "title": "Rapeman - Two Nuns And a Pack Mule Full Album (1988)",
-  "highlight": "Rapeman - Two Nuns And a Pack Mule Full Album (1988)"
+  "highlight": "Rapeman - Two Nuns And a Pack Mule Full Album (1988)",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:no trend|too many humans",
@@ -308,6 +309,17 @@
   "highlight": "Jeff Mills – Waveform Transmission Vol. 1 (Full Album)"
  },
  {
+  "kvKey": "cover6:gas|pop",
+  "artist": "Gas",
+  "album": "Pop",
+  "reason": "map",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_kLsYEcEuTrC_mhxf0Kv-VqrE09Db8zr_0",
+  "title": "Pop",
+  "highlight": "Pop 1"
+ },
+ {
   "kvKey": "cover6:blank banshee|blank banshee 0",
   "artist": "Blank Banshee",
   "album": "Blank Banshee 0",
@@ -517,6 +529,17 @@
   "highlight": "Susumu Yokota - Over Head full album (2003)"
  },
  {
+  "kvKey": "cover6:madlib|wlib am: king of the wigflip",
+  "artist": "Madlib",
+  "album": "WLIB AM: King of the Wigflip",
+  "reason": "map",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_lL2vTafBwmSeSkl9rtRz-QM-7Etz54D9Q",
+  "title": "WLIB AM: King of the Wigflip",
+  "highlight": "Yo Yo Affair Pt. 1 & 2"
+ },
+ {
   "kvKey": "cover6:siouxsie and the banshees|the rapture",
   "artist": "Siouxsie and the Banshees",
   "album": "The Rapture",
@@ -548,6 +571,28 @@
   "url": "https://music.youtube.com/playlist?list=OLAK5uy_mPoZWyf8pNjsnsi-FOMfW5WZy2p_GBj5g",
   "title": "Beethoven: Symphony No. 7",
   "highlight": "Beethoven: Symphony No. 7 in A Major, Op. 92: II. Allegretto"
+ },
+ {
+  "kvKey": "cover6:killing joke|mmxii",
+  "artist": "Killing Joke",
+  "album": "MMXII",
+  "reason": "map",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_lt10aXeLXYxbgQ4IdZZeWQlZNLSEzhn0k",
+  "title": "Mmxii",
+  "highlight": "In Cythera"
+ },
+ {
+  "kvKey": "cover6:antônio carlos jobim|brasília: sinfonia da alvorada",
+  "artist": "Antônio Carlos Jobim",
+  "album": "Brasília: Sinfonia da Alvorada",
+  "reason": "map",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_ldlJwOeickfzSpRPOFXzcyjHK0q7K1P0g",
+  "title": "Brasilia - Sinfonia da Alvorada",
+  "highlight": "O Planalto Deserto (Remastered)"
  },
  {
   "kvKey": "cover6:ludwig van beethoven|fidelio",
@@ -759,6 +804,17 @@
   "highlight": "Chet Baker Trio - Daybreak (Full Album)"
  },
  {
+  "kvKey": "cover6:kenny drew trio|dark beauty",
+  "artist": "Kenny Drew Trio",
+  "album": "Dark Beauty",
+  "reason": "yt",
+  "cls": "review",
+  "src": "pinned-list",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_mvn3Mxpl5V9ozfsRIBYXGS2rs3G9RY0WM",
+  "title": "Dark Beauty",
+  "highlight": "Summer Night"
+ },
+ {
   "kvKey": "cover6:kenny drew trio|if you could see me now",
   "artist": "Kenny Drew Trio",
   "album": "If You Could See Me Now",
@@ -878,6 +934,17 @@
   "url": "https://music.youtube.com/playlist?list=OLAK5uy_lzdR6IKG7C2vBhn1RLzpU-guswq0km5Vw",
   "title": "Ghosts",
   "highlight": ""
+ },
+ {
+  "kvKey": "cover6:abbey lincoln|abbey sings billie",
+  "artist": "Abbey Lincoln",
+  "album": "Abbey Sings Billie",
+  "reason": "yt",
+  "cls": "review",
+  "src": "pinned-list",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_mBh-YRuYGjSRg_b9zhOReXljBnfvg-PUU",
+  "title": "Abbey Sings Billie",
+  "highlight": "For All We Know"
  },
  {
   "kvKey": "cover6:marcin wasilewski trio|faithful",
@@ -1076,6 +1143,17 @@
   "url": "https://music.youtube.com/watch?v=6FwRyTtDkgE",
   "title": "Venetian Snares – printf\"shiver in eternal darkness/n\"; (Full Album)",
   "highlight": "Venetian Snares – printf\"shiver in eternal darkness/n\"; (Full Album)"
+ },
+ {
+  "kvKey": "cover6:goblin|non ho sonno",
+  "artist": "Goblin",
+  "album": "Non ho sonno",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_kixw9ef2NMyqHU08FtbDFANKMAt-FnOfw",
+  "title": "Non Ho Sonno",
+  "highlight": "Killer On The Train (Originale)"
  },
  {
   "kvKey": "cover6:vladislav delay|ele",
@@ -1496,6 +1574,17 @@
   "highlight": "Schubert: Piano Quintet in A Major, D. 667 \"Trout Quintet\": I. Allegro vivace"
  },
  {
+  "kvKey": "cover6:arturo benedetti michelangeli|debussy: images / children's corner",
+  "artist": "Arturo Benedetti Michelangeli",
+  "album": "Debussy: Images / Children's Corner",
+  "reason": "yt",
+  "cls": "review",
+  "src": "pinned-list",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_nQblDIdWrYTbyYA-yB9yrizRXhCuSJWoA",
+  "title": "Debussy: Images 1 & 2; Children's Corner",
+  "highlight": ""
+ },
+ {
   "kvKey": "cover6:friedrich gulda|mozart: piano sonatas",
   "artist": "Friedrich Gulda",
   "album": "Mozart: Piano Sonatas",
@@ -1571,6 +1660,17 @@
   "url": "https://music.youtube.com/playlist?list=OLAK5uy_kJnS7Gx9AqInEhHbHz0oMk-j2Y0GsScO0",
   "title": "Tchaikovsky: 1812 Overture; Capriccio italien; Romeo and Juliet; Marche slave",
   "highlight": "Tchaikovsky: Ouverture solennelle \"1812,\" Op. 49, TH.49"
+ },
+ {
+  "kvKey": "cover6:jonathan nott|ligeti: atmosphères / lontano",
+  "artist": "Jonathan Nott",
+  "album": "Ligeti: Atmosphères / Lontano",
+  "reason": "yt",
+  "cls": "review",
+  "src": "pinned-list",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_kOw87IhFt89Q3Bw_yt8I587tjZkI73Cyg",
+  "title": "Ligeti : Project Vol.2 - Lontano, Atmosphères, Apparitions, San Francisco Polyphony & Concert Românesc",
+  "highlight": ""
  },
  {
   "kvKey": "cover6:小澤征爾 seiji ozawa|neujahrskonzert 2002",
@@ -2046,6 +2146,17 @@
   "highlight": ""
  },
  {
+  "kvKey": "cover6:conchita supervía|rossini / carmen",
+  "artist": "Conchita Supervía",
+  "album": "Rossini / Carmen",
+  "reason": "yt",
+  "cls": "review",
+  "src": "pinned-video",
+  "url": "https://music.youtube.com/watch?v=97_o4KjrDp4",
+  "title": "Rossini:   La Cenerentola  -  Non più mesta  -  Conchita Supervia, soprano",
+  "highlight": "Rossini:   La Cenerentola  -  Non più mesta  -  Conchita Supervia, soprano"
+ },
+ {
   "kvKey": "cover6:andrzej panufnik|sinfonia sacra",
   "artist": "Andrzej Panufnik",
   "album": "Sinfonia Sacra",
@@ -2110,6 +2221,17 @@
   "url": "https://music.youtube.com/watch?v=fAUOEtcOxaU",
   "title": "Kundraan (Arr. Chunquan Qu for trombone and Chinese orchestra)",
   "highlight": "Kundraan (Arr. Chunquan Qu for trombone and Chinese orchestra)"
+ },
+ {
+  "kvKey": "cover6:cathy berberian|berio: circles / sequenza i / sequenza iii / sequenza v",
+  "artist": "Cathy Berberian",
+  "album": "Berio: Circles / Sequenza I / Sequenza III / Sequenza V",
+  "reason": "yt",
+  "cls": "review",
+  "src": "pinned-video",
+  "url": "https://music.youtube.com/watch?v=lVhRXo5iuQw",
+  "title": "Circles",
+  "highlight": "Circles"
  },
  {
   "kvKey": "cover6:jiang wenye 江文也|台灣舞曲 formosan dance",
@@ -2208,7 +2330,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=czYtRzGXLgo",
   "title": "Denise La Salle (Usa, 1973)  -  On The Loose (Full Album)",
-  "highlight": "Denise La Salle (Usa, 1973)  -  On The Loose (Full Album)"
+  "highlight": "Denise La Salle (Usa, 1973)  -  On The Loose (Full Album)",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:the robert cray band|bad influence",
@@ -2549,7 +2672,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=PUgmV-sbPlo",
   "title": "Horace Silver -  6 Pieces of Silver ( Full Album )",
-  "highlight": "Horace Silver -  6 Pieces of Silver ( Full Album )"
+  "highlight": "Horace Silver -  6 Pieces of Silver ( Full Album )",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:toshinori kondo / dj krush|記憶 ki-oku",
@@ -2671,6 +2795,17 @@
   "url": "https://music.youtube.com/playlist?list=OLAK5uy_lZcA5WfewqET2KBW3S5iWTiJrJmBPKtJM",
   "title": "We Are the Chantels",
   "highlight": "Maybe"
+ },
+ {
+  "kvKey": "cover6:maxine brown|oh no not my baby: the best of maxine brown",
+  "artist": "Maxine Brown",
+  "album": "Oh No Not My Baby: The Best of Maxine Brown",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_k4ieUzuNcPpFjA0UqZJr7_1SZV7xbHiG0",
+  "title": "Oh No Not My Baby: The Best Of Maxine Brown",
+  "highlight": "It's Torture"
  },
  {
   "kvKey": "cover6:maceo & all the king's men|funky music machine",
@@ -2957,6 +3092,17 @@
   "url": "https://music.youtube.com/playlist?list=OLAK5uy_mMpTY6WYoPsFIK11_952ijIuk4eoVn-O4",
   "title": "위대한 탄생",
   "highlight": "위대한 탄생 (Fetticcini)"
+ },
+ {
+  "kvKey": "cover6:magma|köhntarkösz",
+  "artist": "Magma",
+  "album": "Köhntarkösz",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_nm8dnFX3U7XQf44-dXGHEbHD1ZoJ_umFs",
+  "title": "Kohntarkosz",
+  "highlight": "Kohntarkosz, Pt. 1"
  },
  {
   "kvKey": "cover6:godspeed you! black emperor|yanqui u.x.o.",
@@ -4012,7 +4158,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=O87LZKePlPY",
   "title": "Lightyears Away / Thundermother - Astral Navigations  1971  (full album)",
-  "highlight": "Lightyears Away / Thundermother - Astral Navigations  1971  (full album)"
+  "highlight": "Lightyears Away / Thundermother - Astral Navigations  1971  (full album)",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:bulldog breed|made in england",
@@ -4034,7 +4181,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=29G9WrqL3Qs",
   "title": "Steel Mill - Green Eyed God  1972  (full album)",
-  "highlight": "Steel Mill - Green Eyed God  1972  (full album)"
+  "highlight": "Steel Mill - Green Eyed God  1972  (full album)",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:maitreya kali|apache",
@@ -4100,7 +4248,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=FWLBVPp8RVM",
   "title": "パパイヤ・パラノイア - もはやこれまで (FULL ALBUM)",
-  "highlight": "パパイヤ・パラノイア - もはやこれまで (FULL ALBUM)"
+  "highlight": "パパイヤ・パラノイア - もはやこれまで (FULL ALBUM)",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:メトロファルス|stands",
@@ -4166,7 +4315,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=f5uTERUZjIM",
   "title": "AGAPE | 1972 | Victims Of Tradition (Full Album)",
-  "highlight": "AGAPE | 1972 | Victims Of Tradition (Full Album)"
+  "highlight": "AGAPE | 1972 | Victims Of Tradition (Full Album)",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:harvest flight|one way",
@@ -4254,7 +4404,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=9kcWTp09xl0",
   "title": "MIDAS - Beyond the clear Air (full album - 1988)",
-  "highlight": "MIDAS - Beyond the clear Air (full album - 1988)"
+  "highlight": "MIDAS - Beyond the clear Air (full album - 1988)",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:northern picture library|alaska",
@@ -4452,7 +4603,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=XaXeLzIvDqQ",
   "title": "THE WILLARD   GOOD EVENING WONDERFUL FIEND  FULL ALBUM(2006  Remaster盤 16songs)",
-  "highlight": "THE WILLARD   GOOD EVENING WONDERFUL FIEND  FULL ALBUM(2006  Remaster盤 16songs)"
+  "highlight": "THE WILLARD   GOOD EVENING WONDERFUL FIEND  FULL ALBUM(2006  Remaster盤 16songs)",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:z.o.a|humanical garden",
@@ -4463,7 +4615,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=SmaG91vvlWs",
   "title": "Z.O.A - Humanical Garden (1988) [Full Album with CD Bonus Track]",
-  "highlight": "Z.O.A - Humanical Garden (1988) [Full Album with CD Bonus Track]"
+  "highlight": "Z.O.A - Humanical Garden (1988) [Full Album with CD Bonus Track]",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:stan tracey quartet|captain adventure",
@@ -4499,6 +4652,217 @@
   "highlight": "Go On My Way"
  },
  {
+  "kvKey": "cover6:hitoshi okano|double image",
+  "artist": "Hitoshi Okano",
+  "album": "Double Image",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=cbFm5VsFlAI",
+  "title": "[1982] Hitoshi Okano – Double Image [Full Album]",
+  "highlight": "[1982] Hitoshi Okano – Double Image [Full Album]"
+ },
+ {
+  "kvKey": "cover6:yoshino yanagihara|summer rain",
+  "artist": "Yoshino Yanagihara",
+  "album": "Summer Rain",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=RZwIJLPC_hY",
+  "title": "Yoshino Yanagihara – Summer Rain [Full Album] (1982)",
+  "highlight": "Yoshino Yanagihara – Summer Rain [Full Album] (1982)"
+ },
+ {
+  "kvKey": "cover6:takashi furuya|body and soul",
+  "artist": "Takashi Furuya",
+  "album": "Body and Soul",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=s3svZ_HHlLg",
+  "title": "Takashi Furuya - Body And Soul [Full Album] (1983)",
+  "highlight": "Takashi Furuya - Body And Soul [Full Album] (1983)"
+ },
+ {
+  "kvKey": "cover6:titiek puspa|doa ibu",
+  "artist": "Titiek Puspa",
+  "album": "Doa Ibu",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=frcqeg1O1As",
+  "title": "TITIEK PUSPA & ORKES PUSPA SARI - DOA IBU [Full Album]",
+  "highlight": "TITIEK PUSPA & ORKES PUSPA SARI - DOA IBU [Full Album]"
+ },
+ {
+  "kvKey": "cover6:grow-up|the best thing",
+  "artist": "Grow-Up",
+  "album": "The Best Thing",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_l2K1wuFOoYIJe4td4sw_5FRTFHkYEj2cI",
+  "title": "The Best Thing/Without Wings",
+  "highlight": "The Best Thing"
+ },
+ {
+  "kvKey": "cover6:the lines|therapy",
+  "artist": "The Lines",
+  "album": "Therapy",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=nMK1mb5zPfE",
+  "title": "[1981] The Lines - Therapy [Full Album]",
+  "highlight": "[1981] The Lines - Therapy [Full Album]"
+ },
+ {
+  "kvKey": "cover6:nocturnal emissions|fruiting body",
+  "artist": "Nocturnal Emissions",
+  "album": "Fruiting Body",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_loApxzLiMXDtgB-xqadueFMGCV_zPxRKk",
+  "title": "Fruiting Body",
+  "highlight": "Smear Campaign 7\" Legs"
+ },
+ {
+  "kvKey": "cover6:muslimgauze|buddhist on fire",
+  "artist": "Muslimgauze",
+  "album": "Buddhist on Fire",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=dQP09f6r15Q",
+  "title": "Muslimgauze - Buddhist on Fire (Full Album)",
+  "highlight": "Muslimgauze - Buddhist on Fire (Full Album)",
+  "cap": 0.55
+ },
+ {
+  "kvKey": "cover6:metgumbnerbone|ligeliahorn",
+  "artist": "Metgumbnerbone",
+  "album": "Ligeliahorn",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=wlXfQnVFfmc",
+  "title": "METGUMBNERBONE 'Ligeliahorn' LP 1983 (FULL ALBUM/COMPLETE)",
+  "highlight": "METGUMBNERBONE 'Ligeliahorn' LP 1983 (FULL ALBUM/COMPLETE)"
+ },
+ {
+  "kvKey": "cover6:danielle dax|pop-eyes",
+  "artist": "Danielle Dax",
+  "album": "Pop-Eyes",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=VohisjMjPSU",
+  "title": "Danielle Dax - Pop-Eyes (Full Album)",
+  "highlight": "Danielle Dax - Pop-Eyes (Full Album)"
+ },
+ {
+  "kvKey": "cover6:kyle creed|liberty",
+  "artist": "Kyle Creed",
+  "album": "Liberty",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=5LpybcdOKr0",
+  "title": "Kyle Creed - Liberty (Full Album)",
+  "highlight": "Kyle Creed - Liberty (Full Album)",
+  "cap": 0.55
+ },
+ {
+  "kvKey": "cover6:麻生レミ|オウン・ラインズ",
+  "artist": "麻生レミ",
+  "album": "オウン・ラインズ",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_kgAD9zHxq2VSGgMTOYtKB6YCpzeFPProA",
+  "title": "OWN LINES",
+  "highlight": "Nothing Doing (2012 Remaster)"
+ },
+ {
+  "kvKey": "cover6:五条坂|季節はめぐって",
+  "artist": "五条坂",
+  "album": "季節はめぐって",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=uQHFUi-v14Y",
+  "title": "五条坂 – 季節はめぐって (1980) (Full Album Vinyl Rip)",
+  "highlight": "五条坂 – 季節はめぐって (1980) (Full Album Vinyl Rip)"
+ },
+ {
+  "kvKey": "cover6:third quadrant|seeing yourself as you really are",
+  "artist": "Third Quadrant",
+  "album": "Seeing Yourself as You Really Are",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=_bNZn5Rhk7Q",
+  "title": "THIRD QUADRANT - Seeing Yourself As You Really Are [full album]",
+  "highlight": "THIRD QUADRANT - Seeing Yourself As You Really Are [full album]"
+ },
+ {
+  "kvKey": "cover6:a band called doris|gypsy lady",
+  "artist": "A Band Called Doris",
+  "album": "Gypsy Lady",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=NlWcmuvChy8",
+  "title": "A Band Called Doris - Gypsy Lady (1982, United Kingdom) Full Album",
+  "highlight": "A Band Called Doris - Gypsy Lady (1982, United Kingdom) Full Album"
+ },
+ {
+  "kvKey": "cover6:national health|d.s. al coda",
+  "artist": "National Health",
+  "album": "D.S. al Coda",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=kqC2wLBxlzk",
+  "title": "National Health - D.S. al Coda (Full Album)",
+  "highlight": "National Health - D.S. al Coda (Full Album)"
+ },
+ {
+  "kvKey": "cover6:abel ganz|gratuitous flash",
+  "artist": "Abel Ganz",
+  "album": "Gratuitous Flash",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=mJGd7_AEzYQ",
+  "title": "Abel Ganz — Gratuitous flash (Full album)",
+  "highlight": "Abel Ganz — Gratuitous flash (Full album)"
+ },
+ {
+  "kvKey": "cover6:abel ganz|gullibles travels",
+  "artist": "Abel Ganz",
+  "album": "Gullibles Travels",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=64xhdR9WbFQ",
+  "title": "Abel Ganz — Gullibles travels (Full album)",
+  "highlight": "Abel Ganz — Gullibles travels (Full album)"
+ },
+ {
+  "kvKey": "cover6:slovenly|thinking of empire",
+  "artist": "Slovenly",
+  "album": "Thinking of Empire",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=hTGoQkc9Q30",
+  "title": "slovenly - thinking of empire (full album)",
+  "highlight": "slovenly - thinking of empire (full album)"
+ },
+ {
   "kvKey": "cover6:necros|conquest for death",
   "artist": "Necros",
   "album": "Conquest for Death",
@@ -4508,6 +4872,358 @@
   "url": "https://music.youtube.com/playlist?list=OLAK5uy_lOD5828cuR-7eqEQY1z9-K29EyO_xLMLs",
   "title": "Conquest For Death",
   "highlight": "No One"
+ },
+ {
+  "kvKey": "cover6:god bullies|dog show",
+  "artist": "God Bullies",
+  "album": "Dog Show",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=tRsHRE2xLZo",
+  "title": "God Bullies - Dog Show (1990) [Full Album]",
+  "highlight": "God Bullies - Dog Show (1990) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:the dicks|these people",
+  "artist": "The Dicks",
+  "album": "These People",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_nKJp4KYsm8tNzHknoaUxk_roVBZzsdwKs",
+  "title": "These People / Peace?",
+  "highlight": "Cities are Burning"
+ },
+ {
+  "kvKey": "cover6:rank and file|sundown",
+  "artist": "Rank and File",
+  "album": "Sundown",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=8siy0-gFZCg",
+  "title": "Rank and File - Sundown (Full Album)",
+  "highlight": "Rank and File - Sundown (Full Album)"
+ },
+ {
+  "kvKey": "cover6:opal|happy nightmare baby",
+  "artist": "Opal",
+  "album": "Happy Nightmare Baby",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=b-GXVfQEs1k",
+  "title": "OPAL - Happy Nightmare Baby (full album) -1987",
+  "highlight": "OPAL - Happy Nightmare Baby (full album) -1987"
+ },
+ {
+  "kvKey": "cover6:death of samantha|strungout on jargon",
+  "artist": "Death of Samantha",
+  "album": "Strungout on Jargon",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=mhQ01WdqT9E",
+  "title": "Death Of Samantha - 1986 - Strungout On Jargon (Full Album)",
+  "highlight": "Death Of Samantha - 1986 - Strungout On Jargon (Full Album)"
+ },
+ {
+  "kvKey": "cover6:web|ivory tower",
+  "artist": "Web",
+  "album": "Ivory Tower",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=8oxMtzxWTR0",
+  "title": "Web - Ivory Tower (Full Album)",
+  "highlight": "Web - Ivory Tower (Full Album)"
+ },
+ {
+  "kvKey": "cover6:okihide|a boy in picca season",
+  "artist": "Okihide",
+  "album": "A Boy in Picca Season",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=FUlM80qye-o",
+  "title": "OKIHIDE - A Boy In Picca Season (1996) (Full Album)",
+  "highlight": "OKIHIDE - A Boy In Picca Season (1996) (Full Album)"
+ },
+ {
+  "kvKey": "cover6:mind design|view from the edge",
+  "artist": "Mind Design",
+  "album": "View From the Edge",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=JwXVBJfAwuI",
+  "title": "[1994] Mind Design – View From The Edge [Full Album]",
+  "highlight": "[1994] Mind Design – View From The Edge [Full Album]"
+ },
+ {
+  "kvKey": "cover6:suzukiski|waiting",
+  "artist": "Suzukiski",
+  "album": "Waiting",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=fe1k1R8RNF4",
+  "title": "suzukiski - waiting (full album)",
+  "highlight": "suzukiski - waiting (full album)"
+ },
+ {
+  "kvKey": "cover6:nina-noho|ambient classics 1990-1992",
+  "artist": "Nina-Noho",
+  "album": "Ambient Classics 1990-1992",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=qQ_EXpfvsGs",
+  "title": "Nina-Noho – Ambient Classics 1990-1992 [Full Album]",
+  "highlight": "Nina-Noho – Ambient Classics 1990-1992 [Full Album]"
+ },
+ {
+  "kvKey": "cover6:suzukiski|kamakura",
+  "artist": "Suzukiski",
+  "album": "Kamakura",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=_4rH13DxvFo",
+  "title": "[1996] Suzukiski – Kamakura [Full Album]",
+  "highlight": "[1996] Suzukiski – Kamakura [Full Album]"
+ },
+ {
+  "kvKey": "cover6:montage|anthropologie",
+  "artist": "Montage",
+  "album": "Anthropologie",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=pLYkryJq99s",
+  "title": "Montage - Anthropologie (Full Album)",
+  "highlight": "Montage - Anthropologie (Full Album)"
+ },
+ {
+  "kvKey": "cover6:pacific 231|tropical songs gold",
+  "artist": "Pacific 231",
+  "album": "Tropical Songs Gold",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=RGE9FDAZf2A",
+  "title": "Pacific 231 - Tropical Songs Gold (1997) FULL ALBUM",
+  "highlight": "Pacific 231 - Tropical Songs Gold (1997) FULL ALBUM"
+ },
+ {
+  "kvKey": "cover6:disco inferno|open doors / closed windows",
+  "artist": "Disco Inferno",
+  "album": "Open Doors / Closed Windows",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=6ABsTgEilCk",
+  "title": "Disco Inferno - Open Doors, Closed Windows (1991) [Full Album]",
+  "highlight": "Disco Inferno - Open Doors, Closed Windows (1991) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:el hombre trajeado|skipafone",
+  "artist": "El Hombre Trajeado",
+  "album": "Skipafone",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=mZIZQzr-VUw",
+  "title": "El Hombre Trajeado - Skipafone (1998) [Full Album]",
+  "highlight": "El Hombre Trajeado - Skipafone (1998) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:soundsmith|aquanaut",
+  "artist": "Soundsmith",
+  "album": "Aquanaut",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=YBv8Qsg678k",
+  "title": "Soundsmith -Aquanaut (Full Album, 1998)",
+  "highlight": "Soundsmith -Aquanaut (Full Album, 1998)"
+ },
+ {
+  "kvKey": "cover6:alpha stone|elasticated waveband",
+  "artist": "Alpha Stone",
+  "album": "Elasticated Waveband",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=YTjTmnaWDDw",
+  "title": "Alpha Stone (uk) - Elasticated Waveband (1998) (full album)",
+  "highlight": "Alpha Stone (uk) - Elasticated Waveband (1998) (full album)"
+ },
+ {
+  "kvKey": "cover6:skyray|mind lagoons",
+  "artist": "Skyray",
+  "album": "Mind Lagoons",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=9d0RkvpXBCw",
+  "title": "Skyray - Mind Lagoons (full album)",
+  "highlight": "Skyray - Mind Lagoons (full album)"
+ },
+ {
+  "kvKey": "cover6:the raymond brake|piles of dirty winters",
+  "artist": "The Raymond Brake",
+  "album": "Piles of Dirty Winters",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=EZtRmics7Ng",
+  "title": "The Raymond Brake ~ Piles of Dirty Winters (1995) [full album]",
+  "highlight": "The Raymond Brake ~ Piles of Dirty Winters (1995) [full album]"
+ },
+ {
+  "kvKey": "cover6:late!|pocketwatch",
+  "artist": "Late!",
+  "album": "Pocketwatch",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=jLEeR5qytfs",
+  "title": "Late! - Pocketwatch (Full Album - 1992)",
+  "highlight": "Late! - Pocketwatch (Full Album - 1992)"
+ },
+ {
+  "kvKey": "cover6:phil pratt|star wars dub",
+  "artist": "Phil Pratt",
+  "album": "Star Wars Dub",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_loaIFYpUGHkW1sqF4U5jkR9qSJ46bDcjg",
+  "title": "Star Wars Dub",
+  "highlight": "African Communication"
+ },
+ {
+  "kvKey": "cover6:prince jazzbo|kick boy face",
+  "artist": "Prince Jazzbo",
+  "album": "Kick Boy Face",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=bjPOJbf_pFs",
+  "title": "Prince Jazzbo — Kick Boy Face (1976) | Full Album | Roots & Dub Vault",
+  "highlight": "Prince Jazzbo — Kick Boy Face (1976) | Full Album | Roots & Dub Vault"
+ },
+ {
+  "kvKey": "cover6:the well pack band|the workers speak to their slave masters with strike",
+  "artist": "The Well Pack Band",
+  "album": "The Workers Speak To Their Slave Masters With Strike",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=hCMqWDI4Y5o",
+  "title": "The Well Pack Band – The Workers Speak To Their Slave Masters With Strike (Full album 1980)",
+  "highlight": "The Well Pack Band – The Workers Speak To Their Slave Masters With Strike (Full album 1980)"
+ },
+ {
+  "kvKey": "cover6:armagideon|through the haze",
+  "artist": "Armagideon",
+  "album": "Through the Haze",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=07JFIoyOAA4",
+  "title": "Armagideon — Through The Haze (1998) | Full Album | Roots & Dub Vault",
+  "highlight": "Armagideon — Through The Haze (1998) | Full Album | Roots & Dub Vault"
+ },
+ {
+  "kvKey": "cover6:linda hill|lullaby for linda",
+  "artist": "Linda Hill",
+  "album": "Lullaby for Linda",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=trP9e3aIbpc",
+  "title": "Linda Hill - Lullaby For Linda (Full Album)",
+  "highlight": "Linda Hill - Lullaby For Linda (Full Album)"
+ },
+ {
+  "kvKey": "cover6:mixed bag|mixed bag's first album",
+  "artist": "Mixed Bag",
+  "album": "Mixed Bag's First Album",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=_VGOZ3qPRYo",
+  "title": "Mixed Bag - Mixed Bag's First Album (Full Album)",
+  "highlight": "Mixed Bag - Mixed Bag's First Album (Full Album)"
+ },
+ {
+  "kvKey": "cover6:ensemble muntu|first feeding",
+  "artist": "Ensemble Muntu",
+  "album": "First Feeding",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=JQUbXYXloG4",
+  "title": "Ensemble Muntu — First Feeding (1977 Free Jazz) FULL ALBUM",
+  "highlight": "Ensemble Muntu — First Feeding (1977 Free Jazz) FULL ALBUM"
+ },
+ {
+  "kvKey": "cover6:black arthur blythe|bush baby",
+  "artist": "Black Arthur Blythe",
+  "album": "Bush Baby",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=1aK7k2La0iM",
+  "title": "Black Arthur Blythe – Bush Baby (1978, full album)",
+  "highlight": "Black Arthur Blythe – Bush Baby (1978, full album)"
+ },
+ {
+  "kvKey": "cover6:michael nyman|drowning by numbers",
+  "artist": "Michael Nyman",
+  "album": "Drowning by Numbers",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_mHkgY5m2aT2VP723myllhbzLtfa74RvtU",
+  "title": "Drowning By Numbers: Music From The Motion Picture",
+  "highlight": "Drowning By Number 2 (2004 Digital Remaster)"
+ },
+ {
+  "kvKey": "cover6:giovanni fusco|l'avventura",
+  "artist": "Giovanni Fusco",
+  "album": "L'Avventura",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_ngQGUXs1AYQndkVzp7Kh1AIwi08HploQo",
+  "title": "L'avventura (Film Score 1960)",
+  "highlight": "Tema drammatico I"
+ },
+ {
+  "kvKey": "cover6:新寶島康樂隊|第3輯",
+  "artist": "新寶島康樂隊",
+  "album": "第3輯",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_l-dtowOTCV9lnn_smVz2sfN4OhAQdE6E0",
+  "title": "新寶島康樂隊III",
+  "highlight": "日出"
+ },
+ {
+  "kvKey": "cover6:flower travellin' band|anywhere",
+  "artist": "Flower Travellin' Band",
+  "album": "Anywhere",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=ahxIUdM-eCI",
+  "title": "Flower Travellin' Band -  Anywhere  1970 *  (full album)",
+  "highlight": "Flower Travellin' Band -  Anywhere  1970 *  (full album)"
  },
  {
   "kvKey": "cover6:ma rainey|ma rainey's black bottom",
@@ -4521,6 +5237,138 @@
   "highlight": "Stack O' Lee Blues"
  },
  {
+  "kvKey": "cover6:earl hooker|sweet black angel",
+  "artist": "Earl Hooker",
+  "album": "Sweet Black Angel",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=XlzabJykiFc",
+  "title": "Earl Hooker - Sweet Black Angel [Full Album]",
+  "highlight": "Earl Hooker - Sweet Black Angel [Full Album]"
+ },
+ {
+  "kvKey": "cover6:gza|words from the genius",
+  "artist": "GZA",
+  "album": "Words From the Genius",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=rVk_CDJ9mu4",
+  "title": "GZA - Words from the Genius FULL ALBUM",
+  "highlight": "GZA - Words from the Genius FULL ALBUM"
+ },
+ {
+  "kvKey": "cover6:frankie knuckles presents satoshi tomiie|tears",
+  "artist": "Frankie Knuckles presents Satoshi Tomiie",
+  "album": "Tears",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_nRM11blbpd-KD-eYUzjSyEHsFHvAFNuWU",
+  "title": "Tears",
+  "highlight": "Tears (Classic Vocal) (Remix)"
+ },
+ {
+  "kvKey": "cover6:reload|a collection of short stories",
+  "artist": "Reload",
+  "album": "A Collection of Short Stories",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=-rV2_K0OH1g",
+  "title": "Reload - A Collection of Short Stories (full album HD)",
+  "highlight": "Reload - A Collection of Short Stories (full album HD)"
+ },
+ {
+  "kvKey": "cover6:bernard parmegiani|dedans dehors",
+  "artist": "Bernard Parmegiani",
+  "album": "Dedans dehors",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_m7_SRqxl4NDDyaw97mv6KzcukQ-0ICdm4",
+  "title": "L'Œil écoute / Dedans-Dehors",
+  "highlight": "Dedans-Dehors"
+ },
+ {
+  "kvKey": "cover6:ruhi su|pir sultan abdal",
+  "artist": "Ruhi Su",
+  "album": "Pir Sultan Abdal",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_kdM7KF7gmN4yW2HAzvSXurweJHf9AD0e4",
+  "title": "Karacaoğlan - Pir Sultan Abdal",
+  "highlight": "Gam Elinden Benim Zülfü Siyahım"
+ },
+ {
+  "kvKey": "cover6:elisabeth schwarzkopf|lehár: die lustige witwe",
+  "artist": "Elisabeth Schwarzkopf",
+  "album": "Lehár: Die lustige Witwe",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_kQIS___Dhw6aEpPSrOoDFNbLN63gvb1pg",
+  "title": "Lehár: Die Lustige Witwe",
+  "highlight": "Die lustige Witwe: XIV. Lippen schweigen (Danilo/Hanna)"
+ },
+ {
+  "kvKey": "cover6:u&me blue|cry... our wanna be nation!",
+  "artist": "U&Me Blue",
+  "album": "Cry... Our Wanna Be Nation!",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=5KfQ3gviRvI",
+  "title": "[Full Album] U&Me Blue(유앤미 블루) - Cry... Our Wanna Be Nation!(1996)",
+  "highlight": "[Full Album] U&Me Blue(유앤미 블루) - Cry... Our Wanna Be Nation!(1996)"
+ },
+ {
+  "kvKey": "cover6:브로콜리 너마저|보편적인 노래",
+  "artist": "브로콜리 너마저",
+  "album": "보편적인 노래",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=_SaFNAHnycg",
+  "title": "브로콜리 너마저 (Broccoli, You Too?) - 보편적인 노래 (2008) Full Album",
+  "highlight": "브로콜리 너마저 (Broccoli, You Too?) - 보편적인 노래 (2008) Full Album"
+ },
+ {
+  "kvKey": "cover6:inti-illimani|palimpsesto",
+  "artist": "Inti-Illimani",
+  "album": "Palimpsesto",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=6QC7sBxfe-E",
+  "title": "Palimpsesto (Full Album) - Inti-Illimani",
+  "highlight": "Palimpsesto (Full Album) - Inti-Illimani"
+ },
+ {
+  "kvKey": "cover6:mitty collier|hold the light",
+  "artist": "Mitty Collier",
+  "album": "Hold The Light",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=XSw0D6hug80",
+  "title": "Mitty Collier ‎– Hold the Light... (Funk) (Soul) (Gospel) (1977) (Full Album)",
+  "highlight": "Mitty Collier ‎– Hold the Light... (Funk) (Soul) (Gospel) (1977) (Full Album)"
+ },
+ {
+  "kvKey": "cover6:gauze|限界は何処だ",
+  "artist": "Gauze",
+  "album": "限界は何処だ",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=wve09D5euQI",
+  "title": "Gauze - 限界は何処だ (Full Album)",
+  "highlight": "Gauze - 限界は何処だ (Full Album)"
+ },
+ {
   "kvKey": "cover6:death side|wasted dream",
   "artist": "DEATH SIDE",
   "album": "Wasted Dream",
@@ -4530,6 +5378,50 @@
   "url": "https://music.youtube.com/playlist?list=OLAK5uy_myk7WuVgDCoQSE_o1kLtSOVh545JRp-kc",
   "title": "Wasted Dream",
   "highlight": "Mirror"
+ },
+ {
+  "kvKey": "cover6:death side|bet on the possibility",
+  "artist": "DEATH SIDE",
+  "album": "BET ON THE POSSIBILITY",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_n3bZGQvVCqxYT1FjDyqdG5ZlbasRJeQhE",
+  "title": "Bet on the Possibility",
+  "highlight": "Live And Live"
+ },
+ {
+  "kvKey": "cover6:the comes|power never die",
+  "artist": "The Comes",
+  "album": "Power Never Die",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=8aLFcsZPKlM",
+  "title": "THE COMES ‎– Power Never Die (Japan, 1986, Full Album)",
+  "highlight": "THE COMES ‎– Power Never Die (Japan, 1986, Full Album)"
+ },
+ {
+  "kvKey": "cover6:gai|1981-1985",
+  "artist": "Gai",
+  "album": "1981-1985",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=cPbYEJWYat0",
+  "title": "Gai - 1981-1985  (FULL ALBUM)",
+  "highlight": "Gai - 1981-1985  (FULL ALBUM)"
+ },
+ {
+  "kvKey": "cover6:s.o.b.|don't be swindle",
+  "artist": "S.O.B.",
+  "album": "Don't Be Swindle",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=c2oKR1AZArQ",
+  "title": "S.O.B - Don't Be Swindle (1987) [HQ] FULL ALBUM, 1993 CD Reissue",
+  "highlight": "S.O.B - Don't Be Swindle (1987) [HQ] FULL ALBUM, 1993 CD Reissue"
  },
  {
   "kvKey": "cover6:bastard|wind of pain",
@@ -4543,6 +5435,127 @@
   "highlight": "Misery"
  },
  {
+  "kvKey": "cover6:disclose|tragedy",
+  "artist": "Disclose",
+  "album": "Tragedy",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=iGZP9IezejI",
+  "title": "Disclose - Tragedy (Full Album w/ Proper Tracklist)",
+  "highlight": "Disclose - Tragedy (Full Album w/ Proper Tracklist)"
+ },
+ {
+  "kvKey": "cover6:crow|last chaos",
+  "artist": "Crow",
+  "album": "Last Chaos",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=oNFtT6U3DIU",
+  "title": "Crow - Last Chaos (FULL ALBUM)",
+  "highlight": "Crow - Last Chaos (FULL ALBUM)"
+ },
+ {
+  "kvKey": "cover6:incapacitants|quietus",
+  "artist": "Incapacitants",
+  "album": "Quietus",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=RKR14zisPSQ",
+  "title": "Incapacitants - Quietus (Full Album)",
+  "highlight": "Incapacitants - Quietus (Full Album)"
+ },
+ {
+  "kvKey": "cover6:c.c.c.c.|cosmic coincidence control center",
+  "artist": "C.C.C.C.",
+  "album": "Cosmic Coincidence Control Center",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=8EV1Y3gZxyw",
+  "title": "C.C.C.C. - Cosmic Coincidence Control Center (Full Album)",
+  "highlight": "C.C.C.C. - Cosmic Coincidence Control Center (Full Album)"
+ },
+ {
+  "kvKey": "cover6:solmania|vexation",
+  "artist": "Solmania",
+  "album": "Vexation",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=__oJPN5Xfms",
+  "title": "Solmania - Vexation (Full Album)",
+  "highlight": "Solmania - Vexation (Full Album)"
+ },
+ {
+  "kvKey": "cover6:solmania|metamorphor chorus",
+  "artist": "Solmania",
+  "album": "Metamorphor Chorus",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=y-pJOOKsJhE",
+  "title": "Solmania - Metamorphor Chorus (Full Album)",
+  "highlight": "Solmania - Metamorphor Chorus (Full Album)"
+ },
+ {
+  "kvKey": "cover6:msbr|ultimate ambience",
+  "artist": "MSBR",
+  "album": "Ultimate Ambience",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=YXLZPHiFLBU",
+  "title": "MSBR - Ultimate Ambience (Full Album)",
+  "highlight": "MSBR - Ultimate Ambience (Full Album)"
+ },
+ {
+  "kvKey": "cover6:不失者|allegorical misunderstanding",
+  "artist": "不失者",
+  "album": "Allegorical Misunderstanding",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=VlwUCFThA7U",
+  "title": "Fushitsusha - Allegorical Misunderstanding (Full Album) 寓意的な誤解 不失者",
+  "highlight": "Fushitsusha - Allegorical Misunderstanding (Full Album) 寓意的な誤解 不失者"
+ },
+ {
+  "kvKey": "cover6:zeni geva|nai-ha",
+  "artist": "Zeni Geva",
+  "album": "Nai-Ha",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=gVPCsYCSx5w",
+  "title": "ZENI GEVA \"Nai-Ha\" [Full Album]",
+  "highlight": "ZENI GEVA \"Nai-Ha\" [Full Album]"
+ },
+ {
+  "kvKey": "cover6:spirogyra|bells, boots and shambles",
+  "artist": "Spirogyra",
+  "album": "Bells, Boots and Shambles",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=E9YrdTGfv1Q",
+  "title": "Spirogyra - Bells, Boots And Shambles 1973  (full album)",
+  "highlight": "Spirogyra - Bells, Boots And Shambles 1973  (full album)"
+ },
+ {
+  "kvKey": "cover6:c.o.b.|spirit of love",
+  "artist": "C.O.B.",
+  "album": "Spirit of Love",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=IMwneeEb-zE",
+  "title": "C.O.B (Clive's original band) Spirit of Love (1971) full album",
+  "highlight": "C.O.B (Clive's original band) Spirit of Love (1971) full album"
+ },
+ {
   "kvKey": "cover6:bridget st john|jumblequeen",
   "artist": "Bridget St John",
   "album": "Jumblequeen",
@@ -4552,6 +5565,72 @@
   "url": "https://music.youtube.com/playlist?list=OLAK5uy_kUIaQFulJWc2bvvaqpeSZgth_ey23U51s",
   "title": "Jumblequeen",
   "highlight": "Sparrowpit"
+ },
+ {
+  "kvKey": "cover6:dulcimer|and i turned as i had turned as a boy…",
+  "artist": "Dulcimer",
+  "album": "And I Turned As I Had Turned As A Boy…",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=-nKgWHeCutA",
+  "title": "Dulcimer – \"And I Turned As I Had Turned As A Boy...\" (Full album) (1971)",
+  "highlight": "Dulcimer – \"And I Turned As I Had Turned As A Boy...\" (Full album) (1971)"
+ },
+ {
+  "kvKey": "cover6:shirley collins|adieu to old england",
+  "artist": "Shirley Collins",
+  "album": "Adieu to Old England",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=pUGRj0wA8Sk",
+  "title": "Shirley Collins - Adieu To Old England (full album)",
+  "highlight": "Shirley Collins - Adieu To Old England (full album)"
+ },
+ {
+  "kvKey": "cover6:glenn underground|a story of deepness",
+  "artist": "Glenn Underground",
+  "album": "A Story of Deepness",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=mdr05hHtPeQ",
+  "title": "Glenn Underground - A Story Of Deepness  (Full Album)",
+  "highlight": "Glenn Underground - A Story Of Deepness  (Full Album)"
+ },
+ {
+  "kvKey": "cover6:tyree|tyree's got a brand new house",
+  "artist": "Tyree",
+  "album": "Tyree's Got a Brand New House",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=OKFHozX5Nvs",
+  "title": "Tyree - Tyree's Got A Brand New House! (Full Album)",
+  "highlight": "Tyree - Tyree's Got A Brand New House! (Full Album)"
+ },
+ {
+  "kvKey": "cover6:virgo four|virgo",
+  "artist": "Virgo Four",
+  "album": "Virgo",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_n7MIx45Z9kavoZXCzSdqpsiQ9unr12u-0",
+  "title": "Virgo",
+  "highlight": "In a Vision"
+ },
+ {
+  "kvKey": "cover6:claude young|soft thru",
+  "artist": "Claude Young",
+  "album": "Soft Thru",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=JAu1G-3opFY",
+  "title": "Claude Young ‎– Soft Thru (Full Album, 1997)",
+  "highlight": "Claude Young ‎– Soft Thru (Full Album, 1997)"
  },
  {
   "kvKey": "cover6:淺堤|live in 卡夫卡:十年社遊",
@@ -4576,6 +5655,359 @@
   "highlight": "Set It Off"
  },
  {
+  "kvKey": "cover6:born against|nine patriotic hymns for children",
+  "artist": "Born Against",
+  "album": "Nine Patriotic Hymns for Children",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=pMW50d-5aI0",
+  "title": "Born Against ‎\"Nine Patriotic Hymns For Children\" Full Album",
+  "highlight": "Born Against ‎\"Nine Patriotic Hymns For Children\" Full Album"
+ },
+ {
+  "kvKey": "cover6:108|threefold misery",
+  "artist": "108",
+  "album": "Threefold Misery",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=U_9dHZHx5eI",
+  "title": "108 - Threefold misery  full album",
+  "highlight": "108 - Threefold misery  full album"
+ },
+ {
+  "kvKey": "cover6:ressurection|i refuse.",
+  "artist": "Ressurection",
+  "album": "I Refuse.",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=1dC1rEptSxk",
+  "title": "Ressurection - I Refuse. (1994) (Full Album)",
+  "highlight": "Ressurection - I Refuse. (1994) (Full Album)"
+ },
+ {
+  "kvKey": "cover6:近藤等則|コントン",
+  "artist": "近藤等則",
+  "album": "コントン",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=fyKBQbF9w80",
+  "title": "[1986] Toshinori Kondo (近藤等則) & IMA – Konton (コントン) [Full Album]",
+  "highlight": "[1986] Toshinori Kondo (近藤等則) & IMA – Konton (コントン) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:不失者|悲愴",
+  "artist": "不失者",
+  "album": "悲愴",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=K7L3ZlkJT8M",
+  "title": "不失者 -  悲愴 [Fushitsusha - Hisou/Pathétique/4] FULL ALBUM",
+  "highlight": "不失者 -  悲愴 [Fushitsusha - Hisou/Pathétique/4] FULL ALBUM"
+ },
+ {
+  "kvKey": "cover6:kaseke|põletus",
+  "artist": "Kaseke",
+  "album": "Põletus",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=ZP7OumD6y1s",
+  "title": "Kaseke – Põletus [Full Album]  (1983)",
+  "highlight": "Kaseke – Põletus [Full Album]  (1983)"
+ },
+ {
+  "kvKey": "cover6:radar|trofee",
+  "artist": "Radar",
+  "album": "Trofee",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=zlg1Bsv-dq8",
+  "title": "Radar: Trofee (Estonia/USSR, 1985) [Full Album]",
+  "highlight": "Radar: Trofee (Estonia/USSR, 1985) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:radar|baltic coast",
+  "artist": "Radar",
+  "album": "Baltic Coast",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=FOsFzvgARTg",
+  "title": "Radar: Baltic Coast (Estonia/USSR, 1987) [Full Album]",
+  "highlight": "Radar: Baltic Coast (Estonia/USSR, 1987) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:imants kalniņš|4. simfonija",
+  "artist": "Imants Kalniņš",
+  "album": "4. simfonija",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_mySMIbf684-Sv1ak6qUjuxgcCV1TG6kI4",
+  "title": "4. simfonija",
+  "highlight": "1. Daļa - Allegretto"
+ },
+ {
+  "kvKey": "cover6:dzeltenie pastnieki|bolderājas dzelzceļš",
+  "artist": "Dzeltenie pastnieki",
+  "album": "Bolderājas dzelzceļš",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=wHIuD7ua7cs",
+  "title": "Dzeltenie Pastnieki - Bolderājas dzelzceļš (1981) [FULL ALBUM]",
+  "highlight": "Dzeltenie Pastnieki - Bolderājas dzelzceļš (1981) [FULL ALBUM]"
+ },
+ {
+  "kvKey": "cover6:dzeltenie pastnieki|man ļoti patīk jaunais vilnis",
+  "artist": "Dzeltenie pastnieki",
+  "album": "Man ļoti patīk jaunais vilnis",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=xDe9Cz6jPtQ",
+  "title": "Dzeltenie Pastnieki - Man ļoti patīk jaunais vilnis (1982) [FULL ALBUM]",
+  "highlight": "Dzeltenie Pastnieki - Man ļoti patīk jaunais vilnis (1982) [FULL ALBUM]"
+ },
+ {
+  "kvKey": "cover6:katedra|mors ultima ratio",
+  "artist": "Katedra",
+  "album": "Mors Ultima Ratio",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=LKPS7j6sjpU",
+  "title": "Katedra - Mors Ultima Ratio [Full Album]",
+  "highlight": "Katedra - Mors Ultima Ratio [Full Album]"
+ },
+ {
+  "kvKey": "cover6:elaheh, mohammad-reza shajarian & jalil shahnaz|golhaye tazeh no. 23: abu ata",
+  "artist": "Elaheh, Mohammad-Reza Shajarian & Jalil Shahnaz",
+  "album": "Golhaye Tazeh No. 23: Abu Ata",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_lOoEbeDCj1CyrStspLyF4g6GIwi6F4FRc",
+  "title": "Golhaye Tazeh No. 23: Abu Ata",
+  "highlight": "Taraneh Abu Ata (Namandeh chera da zamaneye ma)"
+ },
+ {
+  "kvKey": "cover6:လေးဖြူ|ပင်လယ်အော်သံ",
+  "artist": "လေးဖြူ",
+  "album": "ပင်လယ်အော်သံ",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=8gQAl0adzbc",
+  "title": "လေးဖြူ (Lay Phyu) - ပင်လယ်အော်သံ (Full Album)",
+  "highlight": "လေးဖြူ (Lay Phyu) - ပင်လယ်အော်သံ (Full Album)"
+ },
+ {
+  "kvKey": "cover6:aka|reflection",
+  "artist": "AKA",
+  "album": "Reflection",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=YXZ3TWjVIz4",
+  "title": "AKA - Reflection (1971) [Full Album]",
+  "highlight": "AKA - Reflection (1971) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:aka|crazy joe",
+  "artist": "AKA",
+  "album": "Crazy Joe",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=EjDNgxv20OQ",
+  "title": "AKA - Crazy Joe (1972) [Full Album]",
+  "highlight": "AKA - Crazy Joe (1972) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:พุ่มพวง ดวงจันทร์|ตะวันลับฟ้า",
+  "artist": "พุ่มพวง ดวงจันทร์",
+  "album": "ตะวันลับฟ้า",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_lMn71QVPi_pxzioEocpa6LrFqmb-bLy6o",
+  "title": "ตะวันลับฟ้า (เสียงต้นฉบับ – เอื้ออารีย์เจ้าเก่า)",
+  "highlight": "ตะวันลับฟ้า"
+ },
+ {
+  "kvKey": "cover6:พงษ์เทพ กระโดนชำนาญ|เดี่ยว",
+  "artist": "พงษ์เทพ กระโดนชำนาญ",
+  "album": "เดี่ยว",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=XiJobgUiB3A",
+  "title": "พงษ์เทพ กระโดนชำนาญ : เดี่ยว (Full Album)",
+  "highlight": "พงษ์เทพ กระโดนชำนาญ : เดี่ยว (Full Album)"
+ },
+ {
+  "kvKey": "cover6:siekiera|na wszystkich frontach świata",
+  "artist": "Siekiera",
+  "album": "Na wszystkich frontach świata",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=AU6vcze1cAk",
+  "title": "Siekiera - Na Wszystkich Frontach Świata (Punk/Poland/2008) [Full Album]",
+  "highlight": "Siekiera - Na Wszystkich Frontach Świata (Punk/Poland/2008) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:oddział zamknięty|oddział zamknięty",
+  "artist": "Oddział Zamknięty",
+  "album": "Oddział Zamknięty",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=G6JIgoJr4bQ",
+  "title": "Oddział Zamknięty - Oddział Zamknięty (1983) (Full Album)",
+  "highlight": "Oddział Zamknięty - Oddział Zamknięty (1983) (Full Album)"
+ },
+ {
+  "kvKey": "cover6:lombard|śmierć dyskotece",
+  "artist": "Lombard",
+  "album": "Śmierć dyskotece",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=c04aBzl961w",
+  "title": "Lombard - Śmierć Dyskotece! (1983) (Full Album) (Bonus Track Edition)",
+  "highlight": "Lombard - Śmierć Dyskotece! (1983) (Full Album) (Bonus Track Edition)",
+  "cap": 0.55
+ },
+ {
+  "kvKey": "cover6:kombi|nowy rozdział",
+  "artist": "Kombi",
+  "album": "Nowy rozdział",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=Ckrsp0IX0ro",
+  "title": "Kombi - Nowy Rozdział (Full Album Vinyl/Winyl Rip) [Correct Pitch]",
+  "highlight": "Kombi - Nowy Rozdział (Full Album Vinyl/Winyl Rip) [Correct Pitch]"
+ },
+ {
+  "kvKey": "cover6:izrael|biada, biada, biada",
+  "artist": "Izrael",
+  "album": "Biada, biada, biada",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=syCXZTUoJ5E",
+  "title": "Izrael - Biada biada biada - full album (LP)",
+  "highlight": "Izrael - Biada biada biada - full album (LP)"
+ },
+ {
+  "kvKey": "cover6:abaddon|wet za wet",
+  "artist": "Abaddon",
+  "album": "Wet za wet",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=REhu0VPulok",
+  "title": "Abaddon - Wet Za Wet  Vinyl  Full Album",
+  "highlight": "Abaddon - Wet Za Wet  Vinyl  Full Album"
+ },
+ {
+  "kvKey": "cover6:blue mitchell|collision in black",
+  "artist": "Blue Mitchell",
+  "album": "Collision in Black",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=HjwivteR3do",
+  "title": "Blue Mitchell - Collision in Black LP (1969) Soul-Jazz Funk FULL ALBUM",
+  "highlight": "Blue Mitchell - Collision in Black LP (1969) Soul-Jazz Funk FULL ALBUM"
+ },
+ {
+  "kvKey": "cover6:john lee & gerry brown|mango sunrise",
+  "artist": "John Lee & Gerry Brown",
+  "album": "Mango Sunrise",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=DAABTAaeNZ4",
+  "title": "John Lee & Gerry Brown - Mango Sunrise 1975 Jazz Fusion from US (Full Album HQ)",
+  "highlight": "John Lee & Gerry Brown - Mango Sunrise 1975 Jazz Fusion from US (Full Album HQ)"
+ },
+ {
+  "kvKey": "cover6:john lee & gerry brown|still can't say enough",
+  "artist": "John Lee & Gerry Brown",
+  "album": "Still Can't Say Enough",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=G58_dRR3nj0",
+  "title": "J̲ohn L̲ee/G̲erry B̲rown: Still Can´t Say Enough 1976, Jazz-Rock US (Full Album)",
+  "highlight": "J̲ohn L̲ee/G̲erry B̲rown: Still Can´t Say Enough 1976, Jazz-Rock US (Full Album)"
+ },
+ {
+  "kvKey": "cover6:jackie mclean|hipnosis",
+  "artist": "Jackie McLean",
+  "album": "Hipnosis",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=iD7whGegHak",
+  "title": "Jackie McLean Quintet - Hipnosis (Full Album)",
+  "highlight": "Jackie McLean Quintet - Hipnosis (Full Album)"
+ },
+ {
+  "kvKey": "cover6:james moody / george wallington|the beginning and end of bop",
+  "artist": "James Moody / George Wallington",
+  "album": "The Beginning and End of Bop",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=fh3DcaufXRU",
+  "title": "James Moody / George Wallington - The Beginning and End of Bop (Full Album)",
+  "highlight": "James Moody / George Wallington - The Beginning and End of Bop (Full Album)"
+ },
+ {
+  "kvKey": "cover6:geri allen|the nurturer",
+  "artist": "Geri Allen",
+  "album": "The Nurturer",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=mAtOQBmFE8U",
+  "title": "Geri Allen - The Nurturer (full album) 1991",
+  "highlight": "Geri Allen - The Nurturer (full album) 1991"
+ },
+ {
+  "kvKey": "cover6:jack dejohnette|extra special edition",
+  "artist": "Jack DeJohnette",
+  "album": "Extra Special Edition",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=qyFkKvlibk8",
+  "title": "JACK DEJOHNETTE - Extra Special Edition (1994) FULL ALBUM - Contemporary Jazz",
+  "highlight": "JACK DEJOHNETTE - Extra Special Edition (1994) FULL ALBUM - Contemporary Jazz"
+ },
+ {
+  "kvKey": "cover6:geri allen|eyes... in the back of your head",
+  "artist": "Geri Allen",
+  "album": "Eyes... in the Back of Your Head",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_mPjT1pV7Ntqcc5IVstVV5KEonmPoj9dZc",
+  "title": "Eyes . . . In The Back Of Your Head",
+  "highlight": "Mother Wit"
+ },
+ {
   "kvKey": "cover6:dianne reeves|a little moonlight",
   "artist": "Dianne Reeves",
   "album": "A Little Moonlight",
@@ -4598,6 +6030,304 @@
   "highlight": "New Orleans Under Water (Nueva Orleans Bajo Agua)"
  },
  {
+  "kvKey": "cover6:modern jazz playboys|modern jazz screen mood",
+  "artist": "Modern Jazz Playboys",
+  "album": "Modern Jazz Screen Mood",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=vDdZeHcKWUE",
+  "title": "Modern Jazz Playboys – Modern Jazz Screen Mood [Full Album] (1960)",
+  "highlight": "Modern Jazz Playboys – Modern Jazz Screen Mood [Full Album] (1960)"
+ },
+ {
+  "kvKey": "cover6:modern jazz playboys|modern jazz show case",
+  "artist": "Modern Jazz Playboys",
+  "album": "Modern Jazz Show Case",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=3_9oiVCXbHk",
+  "title": "Modern Jazz Playboys – Modern Jazz Show Case [Full Album] (1961)(Reissued in 2009)",
+  "highlight": "Modern Jazz Playboys – Modern Jazz Show Case [Full Album] (1961)(Reissued in 2009)",
+  "cap": 0.55
+ },
+ {
+  "kvKey": "cover6:native son|native son",
+  "artist": "Native Son",
+  "album": "Native Son",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=5cLInY4c5fU",
+  "title": "[1979] Native Son – Native Son [Full Album]",
+  "highlight": "[1979] Native Son – Native Son [Full Album]"
+ },
+ {
+  "kvKey": "cover6:native son|savanna hot-line",
+  "artist": "Native Son",
+  "album": "Savanna Hot-Line",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=3vSXRTATBKI",
+  "title": "[1979] Native Son – Savanna Hot-Line [Full Album]",
+  "highlight": "[1979] Native Son – Savanna Hot-Line [Full Album]"
+ },
+ {
+  "kvKey": "cover6:sunburst|sunburst",
+  "artist": "Sunburst",
+  "album": "Sunburst",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=mGb1dVIqid4",
+  "title": "Sunburst - Sunburst (Full Album) - 1980",
+  "highlight": "Sunburst - Sunburst (Full Album) - 1980"
+ },
+ {
+  "kvKey": "cover6:アンリ菅野|just groovin'",
+  "artist": "アンリ菅野",
+  "album": "Just Groovin'",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=NwaFAqYewz4",
+  "title": "[1980] Anli Sugano (アンリ菅野) - Just Groovin' [Full Album]",
+  "highlight": "[1980] Anli Sugano (アンリ菅野) - Just Groovin' [Full Album]"
+ },
+ {
+  "kvKey": "cover6:99.99|more of 99.99",
+  "artist": "99.99",
+  "album": "More of 99.99",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=UDdhi2CXBPg",
+  "title": "99.99 - More Of 99.99 [Full Album] (1983)",
+  "highlight": "99.99 - More Of 99.99 [Full Album] (1983)"
+ },
+ {
+  "kvKey": "cover6:malta|sweet magic",
+  "artist": "MALTA",
+  "album": "Sweet Magic",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=M2rqtbJkxAE",
+  "title": "Malta - Sweet Magic (1984) [Full Album]",
+  "highlight": "Malta - Sweet Magic (1984) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:marty & mystics|arrival",
+  "artist": "Marty & Mystics",
+  "album": "Arrival",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=7nXJfkrJlbI",
+  "title": "[1984] Marty & Mystics - Arrival (Funk/Boogie/Fusion/Reggae) [Full Album]",
+  "highlight": "[1984] Marty & Mystics - Arrival (Funk/Boogie/Fusion/Reggae) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:john kaizan neptune|tokyosphere",
+  "artist": "John Kaizan Neptune",
+  "album": "Tokyosphere",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=ed-TFFkZ0t0",
+  "title": "John Kaizan Neptune - Tokyosphere (Full Album)",
+  "highlight": "John Kaizan Neptune - Tokyosphere (Full Album)"
+ },
+ {
+  "kvKey": "cover6:malta|my hit & run",
+  "artist": "MALTA",
+  "album": "My Hit & Run",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=oZYI8EwF0Zo",
+  "title": "MALTA - My Hit & Run (Full Album, 1988)",
+  "highlight": "MALTA - My Hit & Run (Full Album, 1988)"
+ },
+ {
+  "kvKey": "cover6:益田幹夫|smokin' night",
+  "artist": "益田幹夫",
+  "album": "Smokin' Night",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=69CtN-X3wX4",
+  "title": "Mikio Masuda (益田 幹夫) - Smokin' Night (Full Album, 1987, Japanese Jazz)",
+  "highlight": "Mikio Masuda (益田 幹夫) - Smokin' Night (Full Album, 1987, Japanese Jazz)"
+ },
+ {
+  "kvKey": "cover6:malta|sapphire",
+  "artist": "MALTA",
+  "album": "Sapphire",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=Q0jOUT_vIPM",
+  "title": "Malta - Sapphire -  [Full Album]",
+  "highlight": "Malta - Sapphire -  [Full Album]"
+ },
+ {
+  "kvKey": "cover6:teddy wilson, 北村英治|teddy wilson meets eiji kitamura",
+  "artist": "Teddy Wilson, 北村英治",
+  "album": "Teddy Wilson Meets Eiji Kitamura",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_lDkGDYA1I5frDh4w01VanArDq4MFYAXFk",
+  "title": "AFTER YOU'VE GONE",
+  "highlight": "君去りし後"
+ },
+ {
+  "kvKey": "cover6:sonia rosa|samba amour",
+  "artist": "Sonia Rosa",
+  "album": "Samba Amour",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=_QrFKUNRQbM",
+  "title": "sonia rosa - samba amour (full album)",
+  "highlight": "sonia rosa - samba amour (full album)"
+ },
+ {
+  "kvKey": "cover6:the players|space travel",
+  "artist": "The Players",
+  "album": "Space Travel",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=fF0GD3klKVY",
+  "title": "The Players - Space Travel (Full Album, 1982) (Jazz Fusion)",
+  "highlight": "The Players - Space Travel (Full Album, 1982) (Jazz Fusion)"
+ },
+ {
+  "kvKey": "cover6:south wind section|south wind",
+  "artist": "South Wind Section",
+  "album": "South Wind",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=T1lE6Cg9J6w",
+  "title": "[1982] South Wind Section – South Wind [Full Album]",
+  "highlight": "[1982] South Wind Section – South Wind [Full Album]"
+ },
+ {
+  "kvKey": "cover6:真梨邑ケイ|p.s. i love you",
+  "artist": "真梨邑ケイ",
+  "album": "P.S. I Love You",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=2yjt2uaCr2E",
+  "title": "[1983] Kei Marimura (真梨邑ケイ) - P.S. I Love You [Full Album, 1986 CD]",
+  "highlight": "[1983] Kei Marimura (真梨邑ケイ) - P.S. I Love You [Full Album, 1986 CD]"
+ },
+ {
+  "kvKey": "cover6:native son|gumbo",
+  "artist": "Native Son",
+  "album": "Gumbo",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=29WaZIHYaDA",
+  "title": "[1984] Native Son – Gumbo [Full Album]",
+  "highlight": "[1984] Native Son – Gumbo [Full Album]"
+ },
+ {
+  "kvKey": "cover6:カリオカ|kartik",
+  "artist": "カリオカ",
+  "album": "Kartik",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=2X2x7pngjYw",
+  "title": "カリオカ (Carioca) - Kartik (1985) (Full Album)",
+  "highlight": "カリオカ (Carioca) - Kartik (1985) (Full Album)"
+ },
+ {
+  "kvKey": "cover6:ottottrio|super guitar session: hot live",
+  "artist": "Ottottrio",
+  "album": "Super Guitar Session: Hot Live",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=SgIrjEYR56Q",
+  "title": "Super Guitar Session: Hot Live (full album) - Ottottrio (1988)",
+  "highlight": "Super Guitar Session: Hot Live (full album) - Ottottrio (1988)"
+ },
+ {
+  "kvKey": "cover6:ottottrio|super guitar session: red live",
+  "artist": "Ottottrio",
+  "album": "Super Guitar Session: Red Live",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=tMwfl7GVJTo",
+  "title": "Super Guitar Session: Red Live (full album) - Ottottrio (1988)",
+  "highlight": "Super Guitar Session: Red Live (full album) - Ottottrio (1988)"
+ },
+ {
+  "kvKey": "cover6:jack dejohnette|have you heard?",
+  "artist": "Jack DeJohnette",
+  "album": "Have You Heard?",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=WqwDaPk8ZcA",
+  "title": "Jack DeJohnette — Have You Heard? (Full Album)",
+  "highlight": "Jack DeJohnette — Have You Heard? (Full Album)"
+ },
+ {
+  "kvKey": "cover6:miroslav vitous|purple",
+  "artist": "Miroslav Vitous",
+  "album": "Purple",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=qeOsL48SyWg",
+  "title": "Miroslav Vitous - Purple 1970 (FULL ALBUM) [Jazz/Fusion/Funk]",
+  "highlight": "Miroslav Vitous - Purple 1970 (FULL ALBUM) [Jazz/Fusion/Funk]"
+ },
+ {
+  "kvKey": "cover6:mal waldron|tokyo reverie",
+  "artist": "Mal Waldron",
+  "album": "Tokyo Reverie",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=1RNzw8QmwU8",
+  "title": "MAL WALDRON - Tokyo Reverie 1970 [full album]",
+  "highlight": "MAL WALDRON - Tokyo Reverie 1970 [full album]"
+ },
+ {
+  "kvKey": "cover6:chick corea|the sun",
+  "artist": "Chick Corea",
+  "album": "The Sun",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=DQLdZljeA2A",
+  "title": "CHICK COREA - The Sun 1970 [full album]",
+  "highlight": "CHICK COREA - The Sun 1970 [full album]"
+ },
+ {
+  "kvKey": "cover6:clifford jordan|hello, hank jones",
+  "artist": "Clifford Jordan",
+  "album": "Hello, Hank Jones",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=RezNLJA5G-k",
+  "title": "Hello, Hank Jones (full album) - Clifford Jordan (1978)",
+  "highlight": "Hello, Hank Jones (full album) - Clifford Jordan (1978)"
+ },
+ {
   "kvKey": "cover6:john lewis & hank jones|piano play house",
   "artist": "John Lewis & Hank Jones",
   "album": "Piano Play House",
@@ -4609,6 +6339,171 @@
   "highlight": "Mirjana"
  },
  {
+  "kvKey": "cover6:freddie hubbard|mistral",
+  "artist": "Freddie Hubbard",
+  "album": "Mistral",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=r2-TNMm7_YY",
+  "title": "FREDDIE HUBBARD - Mistral - Full Album - 1981 - Vinyl Rip - Smooth Jazz Fusion",
+  "highlight": "FREDDIE HUBBARD - Mistral - Full Album - 1981 - Vinyl Rip - Smooth Jazz Fusion"
+ },
+ {
+  "kvKey": "cover6:the dave brubeck quartet|aurex jazz festival '82",
+  "artist": "The Dave Brubeck Quartet",
+  "album": "Aurex Jazz Festival '82",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=fh0W30Efzk0",
+  "title": "The Dave Brubeck Quartet - Aurex Jazz Festival 82’ NM Japan LP 1982 Emi EWJ-80239 FULL ALBUM HQ",
+  "highlight": "The Dave Brubeck Quartet - Aurex Jazz Festival 82’ NM Japan LP 1982 Emi EWJ-80239 FULL ALBUM HQ"
+ },
+ {
+  "kvKey": "cover6:marlene|softly, as in a morning sunrise",
+  "artist": "Marlene",
+  "album": "SOFTLY, AS IN A MORNING SUNRISE",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=4hOwqicDXPM",
+  "title": "[1985] Marlene - Softly, As In A Morning Sunrise (朝日のごとくさわやかに) [Full Album]",
+  "highlight": "[1985] Marlene - Softly, As In A Morning Sunrise (朝日のごとくさわやかに) [Full Album]"
+ },
+ {
+  "kvKey": "cover6:richie beirach|ballads",
+  "artist": "Richie Beirach",
+  "album": "Ballads",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=k16JrXu2sLc",
+  "title": "Richie Beirach  -Ballads  -1986 (FULL ALBUM)",
+  "highlight": "Richie Beirach  -Ballads  -1986 (FULL ALBUM)"
+ },
+ {
+  "kvKey": "cover6:buster williams trio|tokudo",
+  "artist": "Buster Williams Trio",
+  "album": "Tokudo",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=ZB3F5Jq_-x0",
+  "title": "Buster Williams Trio - Tokudo (Full Album)",
+  "highlight": "Buster Williams Trio - Tokudo (Full Album)"
+ },
+ {
+  "kvKey": "cover6:oscar castro-neves|brazilian scandals",
+  "artist": "Oscar Castro-Neves",
+  "album": "Brazilian Scandals",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=I6WSlmtTETE",
+  "title": "[1987] Oscar Castro-Neves – Brazilian Scandals [Full Album]",
+  "highlight": "[1987] Oscar Castro-Neves – Brazilian Scandals [Full Album]"
+ },
+ {
+  "kvKey": "cover6:sonny criss|saturday morning",
+  "artist": "Sonny Criss",
+  "album": "Saturday Morning",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=i3tsiDsly5w",
+  "title": "Sonny Criss - Saturday Morning (full album)",
+  "highlight": "Sonny Criss - Saturday Morning (full album)"
+ },
+ {
+  "kvKey": "cover6:下田逸郎|陽のあたる翼",
+  "artist": "下田逸郎",
+  "album": "陽のあたる翼",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=WWDPYWFZHZM",
+  "title": "下田逸郎 (Itsuro Shimoda) - 陽のあたる翼 (Yō no ataru tsubasa) (1974) (Full Album Vinyl Rip)",
+  "highlight": "下田逸郎 (Itsuro Shimoda) - 陽のあたる翼 (Yō no ataru tsubasa) (1974) (Full Album Vinyl Rip)"
+ },
+ {
+  "kvKey": "cover6:joe sample / ray brown / shelly manne|the three",
+  "artist": "Joe Sample / Ray Brown / Shelly Manne",
+  "album": "The Three",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=yKg-8qRLlmM",
+  "title": "Joe Sample, Ray Brown, Shelly Manne ‎– The Three (Inner City, 1978) Full Album [Jazz]",
+  "highlight": "Joe Sample, Ray Brown, Shelly Manne ‎– The Three (Inner City, 1978) Full Album [Jazz]"
+ },
+ {
+  "kvKey": "cover6:真芽正恵|真芽正恵と小さな詩",
+  "artist": "真芽正恵",
+  "album": "真芽正恵と小さな詩",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=P9DhCSLAXwE",
+  "title": "真芽正恵 1st『真芽正恵と小さな詩』[1971] (Full Album)",
+  "highlight": "真芽正恵 1st『真芽正恵と小さな詩』[1971] (Full Album)"
+ },
+ {
+  "kvKey": "cover6:桃井かおり|four",
+  "artist": "桃井かおり",
+  "album": "Four",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=sWPqZYIRAqo",
+  "title": "[1980] SIDE2.  桃井かおり. Four (FULL ALBUM) ",
+  "highlight": "[1980] SIDE2.  桃井かおり. Four (FULL ALBUM) "
+ },
+ {
+  "kvKey": "cover6:jah wobble's invaders of the heart|rising above bedlam",
+  "artist": "Jah Wobble's Invaders of the Heart",
+  "album": "Rising Above Bedlam",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_lPMPdS2zCzeNh88EfwQGmzo4yAFUtHYmk",
+  "title": "Rising Above Bedlam",
+  "highlight": "Visions of You"
+ },
+ {
+  "kvKey": "cover6:jah wobble & bill laswell|radioaxiom: a dub transmission",
+  "artist": "Jah Wobble & Bill Laswell",
+  "album": "Radioaxiom: A Dub Transmission",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=th6TcIXuqvA",
+  "title": "Jah Wobble Bill Laswell: Radioaxiom A Dub Transmission - Bass: The Final Frontier [Full Album]",
+  "highlight": "Jah Wobble Bill Laswell: Radioaxiom A Dub Transmission - Bass: The Final Frontier [Full Album]"
+ },
+ {
+  "kvKey": "cover6:money mark|mark's keyboard repair",
+  "artist": "Money Mark",
+  "album": "Mark's Keyboard Repair",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=pIoA0byPH80",
+  "title": "Money Mark - Mark's Keyboard Repair 1995 Full Album Vinyl",
+  "highlight": "Money Mark - Mark's Keyboard Repair 1995 Full Album Vinyl"
+ },
+ {
+  "kvKey": "cover6:나윤선|lento",
+  "artist": "나윤선",
+  "album": "Lento",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_kXKY--TfU-8GM5VEJ5EwJajb2sh8T7mvM",
+  "title": "Lento",
+  "highlight": "Momento Magico"
+ },
+ {
   "kvKey": "cover6:dead combo|vol. 1",
   "artist": "Dead Combo",
   "album": "Vol. 1",
@@ -4618,6 +6513,83 @@
   "url": "https://music.youtube.com/playlist?list=OLAK5uy_lMOpdtHv2Av1AefzA31N7ykpf8YjUciq8",
   "title": "Vol. 1",
   "highlight": "Eléctrica Cadente"
+ },
+ {
+  "kvKey": "cover6:fantastic plastic machine|luxury",
+  "artist": "Fantastic Plastic Machine",
+  "album": "Luxury",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=7TQGAVfHmNk",
+  "title": "Fantastic Plastic Machine - Luxury (Full Album)",
+  "highlight": "Fantastic Plastic Machine - Luxury (Full Album)"
+ },
+ {
+  "kvKey": "cover6:rivermaya|trip",
+  "artist": "Rivermaya",
+  "album": "Trip",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=tcKHTAI7Z_U",
+  "title": "Rivermaya Trip (Full Album 1996)",
+  "highlight": "Rivermaya Trip (Full Album 1996)"
+ },
+ {
+  "kvKey": "cover6:radioactive sago project|urban gulaman",
+  "artist": "Radioactive Sago Project",
+  "album": "Urban Gulaman",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=k5_lP1T7qqE",
+  "title": "Radioactive Sago Project (Urban Gulaman Full Album)",
+  "highlight": "Radioactive Sago Project (Urban Gulaman Full Album)"
+ },
+ {
+  "kvKey": "cover6:asin|himig ng pag-ibig",
+  "artist": "Asin",
+  "album": "Himig Ng Pag-ibig",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=KqOIKCBsphU",
+  "title": "Asin - Himig Ng Pag-ibig (1979 Full Album)",
+  "highlight": "Asin - Himig Ng Pag-ibig (1979 Full Album)"
+ },
+ {
+  "kvKey": "cover6:mike hanopol|buhay musikero",
+  "artist": "Mike Hanopol",
+  "album": "Buhay Musikero",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=lYFOx8OCNgs",
+  "title": "Mike Hanopol (Buhay Musikero Full Album)",
+  "highlight": "Mike Hanopol (Buhay Musikero Full Album)"
+ },
+ {
+  "kvKey": "cover6:butterfingers|1.2 milligrams",
+  "artist": "Butterfingers",
+  "album": "1.2 Milligrams",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-full-album",
+  "url": "https://music.youtube.com/watch?v=tEAT6MK0yF0",
+  "title": "Butterfingers – 1 2 Milligrams Full Album",
+  "highlight": "Butterfingers – 1 2 Milligrams Full Album"
+ },
+ {
+  "kvKey": "cover6:osvaldo pugliese|recuerdo 1944-1945",
+  "artist": "Osvaldo Pugliese",
+  "album": "Recuerdo 1944-1945",
+  "reason": "status",
+  "cls": "review",
+  "src": "worker-album",
+  "url": "https://music.youtube.com/playlist?list=OLAK5uy_lcwRrv0yQLVPfHG3EmgoCDMb6DaiObs6w",
+  "title": "Recuerdo (1944 - 1945)",
+  "highlight": "Maleza"
  },
  {
   "kvKey": "cover6:romica puceanu|nici nu ninge, nici nu plouă",
@@ -5453,7 +7425,8 @@
   "src": "worker-full-album",
   "url": "https://music.youtube.com/watch?v=zu5gFJ-aenQ",
   "title": "Evan Parker — Six of One (Full Album)",
-  "highlight": "Evan Parker — Six of One (Full Album)"
+  "highlight": "Evan Parker — Six of One (Full Album)",
+  "cap": 0.55
  },
  {
   "kvKey": "cover6:evan parker|the snake decides",
