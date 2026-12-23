@@ -8244,16 +8244,6 @@
   "verdict": "accept",
   "reason": "A Tribe Called Red 已改名 The Halluci Nation，這是 2016-09-16 原版專輯，不是 2026 年十週年版。｜反方：A Tribe Called Red 已更名為 The Halluci Nation；這是 2016-09-16 的原版 15 軌，十週年版在 Spotify 是另一個條目。"
  },
- "cover6:アリス|alice vii": {
-  "verdict": "reject",
-  "reason": "主線改連原版：審核通過的是 2024「ALICE VII (+6 / Remastered 2024)」3i4dOSozI5Q7BPN2LhGbKW（前 11 軌＝原盤＋6 首加收），反方指出 Spotify 另有 1979-06-05 原版「アリス VII」5HrJsHRstoLwH5q2TlYTTD（11 軌、台灣可播、184 區）——原版比加收版更貼卡片，改由 sp-manual-w32.json 寫原版。",
-  "by": "main",
-  "at": "12-23（14:39 UTC 記）",
-  "was": {
-   "verdict": "accept",
-   "reason": "ALICE 就是アリス，2024 年重製版前 11 軌是 1979 年原專輯曲序，另加 6 首 bonus。｜反方：前 11 軌就是 1979 年原專輯，後 6 首是 2024 重製版的附加曲，屬可接受的 bonus 版（Spotify 另有原版「アリス VII」5HrJsHRstoLwH5q2TlYTTD 可考慮替換）。"
-  }
- },
  "cover6:レベッカ|rebecca iv 〜maybe tomorrow〜": {
   "verdict": "accept",
   "reason": "REBECCA 就是レベッカ，1985 年 REBECCA IV 10 軌曲目一致。｜反方：這是 1985 年原專輯的官方數位版，10 軌從 HOT SPICE 到 Maybe Tomorrow，不是精選，也不是 Complete Edition。"
@@ -8284,8 +8274,13 @@
  },
  "prev:cover6:アリス|alice vii:3i4dOSozI5Q7BPN2LhGbKW": {
   "verdict": "reject",
-  "reason": "同上：改連原版 5HrJsHRstoLwH5q2TlYTTD。",
+  "reason": "主線改連原版：審核通過的是 2024「ALICE VII (+6 / Remastered 2024)」3i4dOSozI5Q7BPN2LhGbKW（前 11 軌＝原盤＋6 首加收），反方指出 Spotify 另有 1979-06-05 原版「アリス VII」5HrJsHRstoLwH5q2TlYTTD（11 軌、台灣可播、184 區）——原版比加收版更貼卡片，改由 sp-manual-w32.json 寫原版。",
   "by": "main",
-  "at": "12-23（14:39 UTC 記）"
+  "at": "12-23（14:39 UTC 記）",
+  "was": {
+   "verdict": "accept",
+   "reason": "ALICE 就是アリス，2024 年重製版前 11 軌是 1979 年原專輯曲序，另加 6 首 bonus。｜反方：前 11 軌就是 1979 年原專輯，後 6 首是 2024 重製版的附加曲，屬可接受的 bonus 版（Spotify 另有原版「アリス VII」5HrJsHRstoLwH5q2TlYTTD 可考慮替換）。"
+  },
+  "movedBy": "rv-items sp new id 5HrJsHRstoLwH5q2TlYTTD"
  }
 }
