@@ -2,7 +2,7 @@
 // 比對規則沿用 match.mjs（只收完全相同／只差版本後綴；另一種作品不收；Spotify 年份早於卡片一年以上不收）。
 // 盤名別名：identify.jsonl 中「嚴格吻合（auto）」的 Deezer／Apple 盤名（例：單程車票 ↔ One Way Ticket）。
 // 目錄快取在 sp-listings/{artistId}.json；結果寫 sp-albums.jsonl（可續跑）。
-// 用法：node sp-albums.mjs [--ids=sp-artist-ids.json] [--max-pages=40]
+// 用法：node sp-albums.mjs [--ids=sp-artist-ids.json] [--max-pages=40] [--limit-artists=N] [--budget=N]
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -11,6 +11,8 @@ import { normalize, titleMatch, stripEdition } from '../spotify-fill-20261106/ma
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith(`--${k}=`)); return m ? m.split('=').slice(1).join('=') : d; };
 const IDS = D + arg('ids', 'sp-artist-ids.json'), MAXP = +arg('max-pages', 40), LIM = +arg('limit-artists', 0) || Infinity;
+// 12-23：每日配額與正式站共用（約千次），加上呼叫數上限；到上限就停（已列完的藝人目錄在 sp-listings/ 快取，下次不再花）
+const BUDGET = +arg('budget', 0) || Infinity;
 const LDIR = D + 'sp-listings/'; fs.mkdirSync(LDIR, { recursive: true });
 const OUT = D + 'sp-albums.jsonl';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -49,6 +51,7 @@ let next = 0;
 async function api(url) {
   for (let i = 0; i < 6; i++) {
     const now = Date.now(); const at = Math.max(now, next); next = at + 380; if (at > now) await sleep(at - now);
+    if (calls >= BUDGET) { console.log(`budget ${BUDGET} reached → stop`); process.exit(4); }
     calls++;
     let r;
     try { r = await fetch(url, { headers: { Authorization: 'Bearer ' + getToken() }, signal: AbortSignal.timeout(20000) }); }
@@ -103,7 +106,8 @@ function match(card, items) {
 
 let n = 0, found = 0;
 let ai = 0;
-for (const [artistId, cards] of byArtist) {
+// 12-23：缺口卡多的藝人先列（一次列目錄能解掉好幾張；--limit-artists 控制當天花多少次 API）
+for (const [artistId, cards] of [...byArtist].sort((a, b) => b[1].length - a[1].length)) {
   if (++ai > LIM) break;
   let L = await listing(artistId, 'album,compilation');
   const rows = [];

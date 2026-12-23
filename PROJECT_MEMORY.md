@@ -6,7 +6,8 @@
   ListenBrainz 借辨識 review 級曲名（命中 31）；MusicBrainz 錄音搜尋補曲名（`sp-mbtracks.mjs`，2,535 張背景跑中）。
 - **古典連結補審**：已上線的古典 Spotify 連結用 sp3 規則（演奏者卡要是那一次錄音）補審 90 張、通過 83；被退的 7 張主線逐張比對上架時 UPC-first 釘選的 Apple 版
   （發行日／曲目數／曲名順序）：4 張換成正確錄音（Celibidache《Bruckner 8》、del Monaco《Otello》Karajan 1961、Stockhausen《Stimmung》Singcircle、Tudor《Rainforest》），
-  3 張拿掉連結但保留鍵與封面（不刪鍵，免得正式站現場搜尋又配回錯的）。
+  3 張拿掉連結但保留鍵與封面（不刪鍵，免得正式站現場搜尋又配回錯的）。另手動收 4 張（F.U.S.E. 30 週年版、U2《War》、CCR、Wink 的現行重製版，皆核對曲目後讀回確認）。
+- **發現**：Spotify 公開藝人頁只帶最新 8 張專輯，剩下的缺口卡有 2,420 張屬於被截斷的 1,362 位藝人，只能用 API 列目錄；已備好 12-24 起的清單與呼叫上限（`sp-albums.mjs --budget`）。
 - **試聽**：v4 審核 401＋古典重審 205 收回後，「沒試聽」3,153 → **3,045**（起點 3,866）；地圖 matched 19,493 → 19,746；暫扣 94 → 0。
 - 驗證：`pv-check.mjs` 全過（runtime＝map matched 19,746、古典都有 v4 accept、review-accepted 都有 accept、拿掉的 820 張都有 matched、無新增沒試聽行、試聽網址 HEAD 40/40）；
   w6／w7 各抽 40／45 筆全對。主要檔案：`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`、`batch-progress/media-gaps-20261223/`。

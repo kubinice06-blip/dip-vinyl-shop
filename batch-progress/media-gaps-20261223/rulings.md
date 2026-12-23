@@ -106,7 +106,7 @@
 ## identify：iTunes 403 全體冷卻
 - 重啟後 iTunes 403 一度三成：一次 403 是整個 IP 被擋約一分鐘，各請求各自退避只會一直撞牆。改成任一請求吃到 403 就全體暫停 45 秒；之後 403 降到 3% 以下，速度約每分鐘 20 張。
 
-## 第六～七波（Spotify，12-23 04:00–05:00 UTC）
+## 第六～七波（Spotify，12-23 03:40–04:05 UTC）
 - w6：計畫 196、寫入 183（藝人頁 184 筆為主）；w7：265 → 251（藝人頁 147、ListenBrainz 66、審核通過 47）。都在 ≥60 秒後整批讀回，全數到位。累計 4,362 張。
 - w6 抽 40、w7 抽 45：全部同一張；非精確命中都有 accept（w7 唯一看起來沒 verdict 的 Mark Korven《The Lighthouse》是古典類，accept 記在 `retro:` 題）。
 - **第四輪藝人頁**（sp-crawl4）：已寫進 KV 的連結反推藝人 ID（專輯頁上名字對得上卡片藝人的），4,076 位藝人、316 張待查、命中 142。
@@ -127,8 +127,15 @@
   冨田勲 1976 原版不在 Spotify（藝人頁只有 2011 重錄與精選）。
 - 非古典：F.U.S.E.《Dimension Intrusion》審核指出 25 週年版改了曲目，另有 30 週年版逐軌相符；主線讀專輯頁確認 13 軌與 1993 原版完全同序 → 下一波手動收。
 
-## 試聽：v4 審核收回（12-23 05:00 UTC）
+## 試聽：v4 審核收回（12-23 04:05 UTC）
 - pv-034～044（v4，401 題）：通過 255；pv-045～050（v4 以前的古典 accept 重審，205 題）：通過 202（3 筆被推翻，維持收回）。
 - 套用後：地圖 matched 19,493 → 19,746（本輪條目 764 → 954），暫扣 94 → 0（放行 69、降級 31），「沒試聽」3,153 → 3,045 行（分岔點 3,865 張，拿掉 820 張，逐張都有 matched 條目；沒有新增的沒試聽行）。
 - 抽查 50 筆新條目（古典 25、其他 25）：都是同一張或同一錄音的再發／擴充版，試聽曲是卡片那張的曲目。
 - 一致性檢查寫成 `pv-check.mjs`（runtime＝map matched、古典都有 v4 accept、review-accepted 都有 accept、拿掉的行都有 matched、沒有新增沒試聽行、隨機 40 個網址 HEAD）：全過，HEAD 40/40。
+
+## 手動收的非古典連結（sp-manual*.json，log 有 before）
+- F.U.S.E.《Dimension Intrusion》→ 30 週年版（13 軌與 1993 原版同序）。
+- 審過的舊 ID 可播市場空白、現行版只差版本後綴（sp-apply 列為 relive-edition 不自動換）：U2《War》→ War (Remastered)（10 軌＝原版）；
+  CCR 同名專輯 → Expanded Edition（原 8 軌＋4 首附加曲，原版已無現行 ID）；Wink《Especially For You》→ Original Remastered 2018（10 軌同序）。三筆皆讀回確認。
+- 其餘 18 筆「審過的舊 ID 可播市場空白、找不到現行版」（Queen《A Kind of Magic》、Metallica 黑專輯、Iron Maiden 等）：多半是藝人頁被截斷（只列最新 8 張）才找不到，
+  明天用 API 列藝人目錄（sp-albums）就會進候選。
