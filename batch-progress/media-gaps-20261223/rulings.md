@@ -746,3 +746,20 @@
   - 試聽這條線在 Apple 來源上已接近天花板，剩下的產出靠：
     - identify-artist2-r2：處理名字寫法不同的藝人。
     - 候選遞補：處理被否決後的同名替代版本。
+
+## Spotify 第二十波 29 張＋pv-125 套用 8 張（12-23 12:01 UTC）
+- **pv-125**（第二輪 v4 合併 25 題）：審 25、通過 8。
+  - 通過：Rubinstein《Chopin: Ballades & Scherzos》《Polonaises》、傅聰《Chopin: Mazurkas》、Klemperer《Brahms 1》、Piazzolla《Adiós Nonino》、Bud Powell《The Amazing Bud Powell Vol. 1》、Sondheim《Into the Woods》、Mina《Mina®》。
+  - 否決 17：古典別份錄音 ×8、作品卡不挑錄音 ×2（Bach）、選輯／合輯 ×4、2026 新卡司 Evita、1996 錄音室卡司 Guys and Dolls、Moğollar 對到另一張。
+  - 主線查選曲：
+    - Piazzolla 選第 1 軌〈Adiós Nonino〉482 秒，是 1969 原版；第 2 軌是 1984 現場版，沒選到。
+    - Into the Woods 選第 13 軌〈Agony (Reprise)〉，在原卡司 19 軌內，不是 bonus。
+    - Mina 選第 6 軌〈Penombra〉。
+  - pv-check 全過。matched＝runtime＝**20,207**；沒試聽（狀態行）**2,662**。
+- **identify-artist2-r2**：11:57 時 350/722 組、找到 91 張，再合併 60 題 → pv-126（40）、pv-127（20），已送審。
+- **sp-mb-artists**：180/3,423 位命中 74 位（41%）。
+  - **sp-crawl7b**：用這些 ID 再爬一次，新比對 261 張，命中 37 張。
+  - 新命中有 Big Ass（泰國團）4 張、Experimental Audio Research 6 張、Rothko 2 張、Dolorian 3 張、Bass Communion 2 張、脫拉庫《歡迎脫拉庫》、Abdel Halim Hafez、Rachelle Ferrell。
+- **第二十波**：計畫 29（藝人頁 exact 28＋ListenBrainz 1），寫入 **29**，讀回 29/29，**累計 4,716**。
+  - 年份差 3 年以上的 11 張逐張看過，都是同名同人的數位再發日期，例如 EAR 1994→2009、High Rise《Dispersion》1992→2023 Black Editions 再版。
+- 新出題：sp-057（22：近似 17＋高風險 5）、sp-058（古典 retro 6），已送審。sp-055～056 還在審。
