@@ -41,6 +41,11 @@ for (const c of inv) {
     for (const it of JSON.parse(fs.readFileSync(f, 'utf8')).items || []) if (it.type !== 'SINGLE' || it.sec !== 'singles') pool.set(it.id, it);
   }
   for (const id of ids) for (const it of moreBy.get(id) || []) if (it?.id && !pool.has(it.id)) pool.set(it.id, it);
+  // API 列過的完整目錄（sp-albums.mjs 的 sp-listings/<藝人ID>-album_compilation.json，12-24 起）：被截斷藝人的舊專輯只在這裡
+  for (const id of ids) {
+    const lf = `${D}sp-listings/${id}-album_compilation.json`; if (!fs.existsSync(lf)) continue;
+    for (const it of JSON.parse(fs.readFileSync(lf, 'utf8')).items || []) if (it?.id && !pool.has(it.id)) pool.set(it.id, { id: it.id, name: it.name, year: +String(it.date || '').slice(0, 4) || 0, type: String(it.type || '').toUpperCase() });
+  }
   const list = [];
   for (const it of pool.values()) {
     if (titleMatch(c.album, it.name)) continue; // 已被正規比對處理過（放行或另有理由跳過）
