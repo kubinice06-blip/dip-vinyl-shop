@@ -467,3 +467,31 @@
   - 已下架 ID 的 55 張排第二：專輯確定在 Spotify 上過，文字搜尋命中率高。
   - 第一順位仍是 KV 有記錄沒連結的卡（目前 1,510 張）。
 - `node sp-search.mjs --budget=0` 確認：待查 7,431 張，其中有 UPC 的 1,602 張；沒打 Spotify，也沒寫檔。
+
+## pv-114～115 套用（12-23 約 10:08 UTC）
+- 32 題：judge 通過 14，反方推翻 2，最後通過 12。
+  - 拼字近似 7 題通過 5：
+    - Mr. Fingers《Ammnesia》＝Apple《Amnesia》：卡片本身就是那張 Jack Trax 未授權彙編，12 軌相同。
+    - Pan Sonic《Aaltopiiri》：17 軌與原盤相同。
+    - Abdel Halim Hafez《Mawoud》：兩段音樂會錄音，各佔原黑膠一面。
+    - 渡辺香津美《Kilowatt》＝《Kirowatt》。
+    - Sweet Charity《Pelarian》：1980 WEA 原盤曲序。
+    - 否決：Binary Star《Water World 3》是續作；Spiros Soukis《Transblues》是別人的作品。
+  - 其他通過：
+    - Oliver Nelson《Stolen Moments》（1975 East Wind）
+    - 富樫雅彦《Eternal Duo》
+    - Grumiaux 莫札特小提琴協奏曲第 3、5 號（1962 LSO／Davis 單聲道版，與立體聲版是同一錄音）
+    - 小澤征爾《November Steps》（RCA 首錄）
+    - 山口百恵《二十才の記念碑 曼珠沙華》
+    - 四人囃子《一触即発》豪華版
+    - 傅聰 1978 夜曲全集
+  - 反方推翻 2 張：
+    - Grumiaux 巴哈小提琴協奏曲：2008 Universal 合輯，無法確認是同一場錄音。
+    - Fusco《L'Avventura》：2012 年 18 軌版和卡片 2016 Doxy 黑膠的選曲不同。
+  - 其他否決的，多是別次錄音、選粹、重錄（角松敏生 2017、喜納昌吉 2016 版）或精選。
+- 試聽曲逐張核對：
+  - 山口百恵選〈いい日旅立ち〉：查 MusicBrainz 1978-12-21 原版黑膠（a50c65bb），12 軌與 Apple 完全相同，第 1 軌就是這首。
+  - 四人囃子選〈空と雲〉：原盤第 2 軌，不是豪華版加收的單聲道版或現場錄音。
+  - 小澤選〈Asterism〉：原 RCA 盤就有收。
+- 套用後：沒試聽 2,701 → **2,693**，matched 20,112 → 20,124；pv-check 全過，Node 格式相同。
+  - 多出的 4 張是 YT 固定卡，原本沒有「沒試聽」狀態行，所以這個數字只降了 8。
