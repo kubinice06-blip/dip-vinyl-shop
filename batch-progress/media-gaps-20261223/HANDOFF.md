@@ -3,59 +3,54 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 現況（12-23 約 09:31 UTC）
+## 現況（12-23 約 11:24 UTC）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 起點缺口 11,934 張，已寫入 4,407 張（w1–w12）。每波寫完都等 60 秒以上讀回，全數到位。
-  - 伍佰《單程車票》《讓水倒流》在 w2；F.U.S.E.《Dimension Intrusion》已手動收（sp-manual）。
-- 還缺 7,527 張：KV 有記錄沒連結 1,477、KV 沒記錄 6,050。
-  - API 搜尋只試過其中 47 張；全數試過 Wikidata，六成以上試過 ListenBrainz。
-- w10–w12 的計畫裡，多數鍵正式站已經自己補上同一個 ID，實際寫入的只有正式站還沒有的。
-- 剩下的大宗要等 12-24 01:00 UTC 之後的 Spotify API 額度（見下節）。
-  - **先跑 KV 有記錄沒連結的 1,477 張**：正式站找過、沒找到，使用者看到的就是灰色。
+- 起點缺口 11,934 張，本批寫入 **4,623 張**（w1–w16），每波都等 60 秒以上讀回，全數到位。
+  - 伍佰《單程車票》《讓水倒流》在 w2，《詩情搖滾》在 w16。
+- 正式站期間自己補上、ID 與我們相同的，記在 `sp-applied-kvfilled.json`，目前 15 張。
+- 還缺約 **7,296 張**，其中 4,353 張（3,423 位藝人）沒有任何 Spotify 藝人 ID，免費爬蟲碰不到。
+  - 這些藝人 Wikidata 都查過；MusicBrainz url-rels（`sp-mb-artists.mjs`）在跑，但這台出口打 MusicBrainz 多半回 503，很慢。
+- 剩下的大宗要等 12-24 01:00 UTC 之後的 API 額度（見下節）。已排 01:10 UTC 的自我提醒：`trig_01JkCHkqerkEYRahQ3MUznET`。
 
 ### 試聽（改 repo 檔，要合併 PR、Pages 部署才生效）
-- 「沒試聽」3,865 → **2,701**；地圖 matched 18,837 → **20,112**；暫扣 0；`pv-check` 每次全過。
+- 「沒試聽」狀態行 3,865 → **2,669**；地圖 matched 18,837 → **20,196**；暫扣 0；`pv-check` 每次全過。
+- 用 `gapset.mjs` 算的缺口卡共 3,064 張：狀態行 2,594、YT 固定 253、地圖非 matched 216、override 1。
 - 已用的路徑，依序：
   1. iTunes 搜尋（identify）
   2. Deezer UPC
-  3. Apple 藝人目錄第一輪
-  4. Apple 藝人目錄第二輪：其他店面＋模糊比對；v3 起用中日韓原名搜藝人
+  3. Apple 藝人目錄第一輪（12-23 10:31 起用 gapset 重跑完）
+  4. 第二輪：其他店面＋模糊比對；v3 用中日韓原名搜藝人；v4 讓 Apple 名字多開頭 The、消歧括號、Jazz Orchestra／尾端數字的藝人也對得上
   5. Wikidata P2281
-  6. 羅馬拼音橋接（`identify-romaji.mjs`）：iTunes API 回羅馬拼音，改抓專輯頁取在地盤名
-  7. Apple Music 網頁版搜尋（`identify-amsearch.mjs`）
+  6. 羅馬拼音橋接
+  7. Apple Music 網頁搜尋（非拉丁字）
+  8. 候選遞補（`identify-alts.mjs`）：最佳候選被否決後，cands 裡同名的那張
+  9. 審核點名的 Apple ID（`identify-named.mjs`）
 - 試過、不做：
   - 中國店：0/12
   - MusicBrainz 的 Apple 連結：0/30
-  - MusicBrainz 實體條碼：0/25（淨增）
+  - MusicBrainz 實體條碼：0/25
   - album.link：0/12
   - 拉丁字盤名的網頁搜尋：0/30
-- 審核：目前沒有在跑的。
+  - 其他店面（DE／FR／BR…11 國）的藝人目錄：0/25
+- 審核：pv-124（9 題）、sp-051～052（29 題）在跑。
 
 ## 背景程序（容器重啟後跑 `./resume.sh`，已在跑的不會重開）
-- `identify-artist2`（第二輪 v3）：1,480 組、1,833 張。12-23 08:42 開始，09:31 約跑到 425 組。
-  - 途中可以先 `node identify-artist2.mjs --merge` 出一批題（merge-rows 會跳過在審的卡）。
-  - 跑完後：
-    1. `--merge`
-    2. `node rv-items.mjs pv --start=<下一號>`
-    3. v4 審核
-    4. 再跑一次 `node identify-romaji.mjs`，新找到藝人 ID 的卡會被撿起來
-- `identify-amsearch`：非拉丁字 584 張，12-23 09:24 開始，約 1.5 小時。
-  - 跑完後：`node identify-amsearch.mjs --merge` → rv-items → v4 審核。
-- `sp-mb`：MusicBrainz 的 Spotify 連結，7,267 張。12-23 08:56 開始，KV 沒記錄的拉丁字卡先跑。MusicBrainz 大量回 503，進度很慢。
-  - 隨時可以用 `node sp-apply.mjs w<N> --dry` 收它目前的命中。
-  - `sp-mbtracks` 暫停在 2,150/2,477；sp-mb 跑完後 resume.sh 會接上。之後：
-    1. `node sp-lb.mjs > sp-lb6.log`
-    2. `rv-items sp`
-    3. sp3 審核
-    4. sp-apply
+- `identify-artist2-r2`（第二輪 v4）：722 組、873 張，12-23 11:24 開始。
+  - 途中可以先 `node identify-artist2.mjs --merge`。跑完後：`--merge` → `node rv-items.mjs pv` → v4 審核。
+- `sp-lb.mjs --deep`（ListenBrainz 深挖，改問第 3～6 首）：3,321 張，12-23 10:59 開始。750 張時命中 14。
+- `sp-lb6`（ListenBrainz 一般模式，新曲名）：1,013 張，11:16 開始。
+- `sp-mb-artists`（MusicBrainz 藝人 Spotify ID）：3,423 位，11:16 開始，缺口卡多的藝人先查。
+  - 跑完後 resume.sh 會接 `sp-crawl7`（用新 ID 爬藝人公開頁）。
+  - 之後再接 `sp-mb`：暫停在 500/7,267，命中率 2.4%。
+- 這些跑完都是：`node sp-apply.mjs w<N> --dry` → 抽查 → 實跑 → 讀回。近似候選走 `rv-items sp` → sp3 審核。
 - 跑完的：
-  - identify-preview、identify-wd
-  - identify-artist 第一輪：1,831 位＋`--only-new` 344 位
-  - identify-artist2 舊版與 v2（v2 跑到 200/1,674 時改用 v3）
-  - identify-romaji 兩段
-  - sp-crawl 第五次：只多出 7 張新卡
-  - sp-lb2～3、sp-wd-artists
+  - identify 全部、identify-wd（兩次）、identify-romaji（兩次）、identify-amsearch（兩次）、identify-alts（兩次）
+  - identify-artist 第一輪（含 gapset 重跑）
+  - identify-artist2 v1～v3
+  - sp-crawl 第六次（命中 59）
+  - sp-mbtracks（167 張，120 張有曲名）
+  - sp-lb2～5、sp-wd-artists
 
 ## 每一輪的固定步驟
 1. 審核回來：`node rv-collect.mjs <pv|sp> [--rules=v4] <journal.jsonl>`——**試聽用 v4 腳本審的一定要帶 `--rules=v4`**，古典卡只認 v4 的 accept。

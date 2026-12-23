@@ -9351,11 +9351,6 @@
   "reason": "同一張 2011 年的《Métamanoir》，9 軌曲目一致。｜反方：9 首法文曲名與原盤相同，〈Mon Tragique Chartreuse〉12 分 54 秒、最短一首 36 秒也完全對上。",
   "rules": "v4"
  },
- "cover6:conlon nancarrow|studies for player piano": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 1977 年 1750 Arch 的 46 軌錄音，不是 1969 年的 Columbia 版。",
-  "rules": "v4"
- },
  "cover6:arditti quartet|carter: string quartets 2 & 3 / elegy": {
   "verdict": "reject",
   "reason": "reject：Apple 收的是 Šipuš 的弦樂四重奏，不是 Carter 的作品。",
@@ -10094,11 +10089,6 @@
  "cover6:horace andy & mad professor|from the roots": {
   "verdict": "reject",
   "reason": "reject：商店為 2019 年 Lee Kelly 加長 Discomix 混音版，非 2004 年原專輯混音。",
-  "rules": "v4"
- },
- "cover6:tony oxley|tony oxley": {
-  "verdict": "reject",
-  "reason": "reject：商店為 Bill Dixon 與 Tony Oxley 的 Papyrus Vol. II，非 1975 年 Incus 同名專輯。",
   "rules": "v4"
  },
  "cover6:barry brown|far east": {
@@ -19897,11 +19887,6 @@
   "reason": "reject：卡片是 1970 年 DG 與 Gerald Moore 錄的十二張黑膠盒（從 D.547 起），Apple 是 2012 年 EMI 錄音的選輯，錄音不同。",
   "rules": "v4"
  },
- "cover6:sterling void|it's all right": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是 2017 年〈It's Alright〉的混音 EP，不是 1989 年收〈Runaway〉〈Set Me Free〉等曲的專輯。",
-  "rules": "v4"
- },
  "cover6:milt jackson|milt jackson with john lewis, percy heath, kenny clarke, lou donaldson and the thelonious monk quintet": {
   "verdict": "reject",
   "reason": "reject：這是 1989 年 CD 重編的 17 軌版，缺了 BLP 1509 的〈Willow Weep for Me〉〈Criss Cross〉〈Eronel〉〈Four in One〉，改收 1948 年的場次，比照 c147 先例退回。",
@@ -20077,11 +20062,6 @@
   "reason": "New Soil 2020 年重新上架的《Ill Considered VIII》即 2019 年發行的第八張。｜反方：同一重發系列的第 VIII 張，即 2019 年的《Ill Considered 8》，不是新作。",
   "rules": "v4"
  },
- "cover6:jordi savall|marin marais: pièces de viole": {
-  "verdict": "reject",
-  "reason": "reject：Apple 是第二冊，卡片是 1983 年 Astrée 錄的第五冊，不是同一張。",
-  "rules": "v4"
- },
  "cover6:vienna octet|schubert: octet d. 803": {
   "verdict": "accept",
   "reason": "℗1958 Decca 的維也納八重奏團錄音，正是卡片的 1958 年版。｜反方：℗1958 Decca 的 Vienna Octet 錄音，正是卡片 1958 年版本，只是掛 Eloquence 全集分冊名。",
@@ -20100,11 +20080,6 @@
  "cover6:jascha horenstein|mahler: symphony no. 3": {
   "verdict": "reject",
   "reason": "reject：Apple 是 Treasure Island 掛群星的廉價版，沒有線索指向 Horenstein 1970 年 Unicorn 錄音。",
-  "rules": "v4"
- },
- "cover6:claudio abbado|mahler: symphony no. 6": {
-  "verdict": "reject",
-  "reason": "reject：卡片是 2006 年琉森現場，Apple 是 1980 年芝加哥交響的錄音。",
   "rules": "v4"
  },
  "cover6:eugene ormandy|rachmaninoff: symphony no. 2": {
@@ -20246,5 +20221,35 @@
   "verdict": "reject",
   "reason": "曲序與 1989 年 A Holocaust in Your Head 原版一致，是 2011 年加收曲目的再發行。｜反方：這張 21 首和先前已撤的 2011 年版曲長完全相同，少了〈Statement〉、多兩首、曲序也不同，是重錄／改版，不是 1989 年 13 首的原盤。",
   "rules": "v4"
+ },
+ "prev:cover6:jordi savall|marin marais: pièces de viole:325778446": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是第二冊，卡片是 1983 年 Astrée 錄的第五冊，不是同一張。",
+  "rules": "v4",
+  "movedBy": "alt-cand"
+ },
+ "prev:cover6:claudio abbado|mahler: symphony no. 6:1575910534": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 2006 年琉森現場，Apple 是 1980 年芝加哥交響的錄音。",
+  "rules": "v4",
+  "movedBy": "alt-cand"
+ },
+ "prev:cover6:sterling void|it's all right:1392413818": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2017 年〈It's Alright〉的混音 EP，不是 1989 年收〈Runaway〉〈Set Me Free〉等曲的專輯。",
+  "rules": "v4",
+  "movedBy": "alt-cand"
+ },
+ "prev:cover6:tony oxley|tony oxley:305869260": {
+  "verdict": "reject",
+  "reason": "reject：商店為 Bill Dixon 與 Tony Oxley 的 Papyrus Vol. II，非 1975 年 Incus 同名專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:conlon nancarrow|studies for player piano:1547157319": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1977 年 1750 Arch 的 46 軌錄音，不是 1969 年的 Columbia 版。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
  }
 }
