@@ -11,7 +11,6 @@ const readJsonl = f => fs.existsSync(D + f) ? fs.readFileSync(D + f, 'utf8').spl
 const resolved = new Set();
 for (const f of fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) resolved.add(a.key);
 for (const r of readJsonl('sp-crawl.jsonl')) if (r.found) resolved.add(r.kvKey);
-const verdicts = JSON.parse(fs.readFileSync(D + 'sp-verdicts.json', 'utf8'));
 // 藝人 → ID：sp-crawl.mjs 每次執行時存的 sp-artist-ids-all.json（與爬蟲用同一份對照）
 const idsAll = JSON.parse(fs.readFileSync(D + 'sp-artist-ids-all.json', 'utf8'));
 const bigr = s => { const t = normalize(s).replace(/\s+/g, ''); const m = new Map(); for (let i = 0; i < t.length - 1; i++) { const g = t.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return [m, Math.max(0, t.length - 1)]; };
@@ -24,6 +23,11 @@ const nums = t => { const s = new Set(); for (const w of String(t).toLowerCase()
   for (const m of String(t).matchAll(/(?:vol\.?|volume|pt\.?|part|no\.?|nos\.?)\s*(i{1,3}|iv|v|vi{0,3}|ix|x)\b/gi)) s.add(ROMAN[m[1].toLowerCase()]);
   return s; };
 const sameNums = (a, b) => { const A = nums(a), B = nums(b); const key = S => [...S].sort((x, y) => x - y).join(','); if (key(A) === key(B)) return true; const one = S => S.size === 1 && S.has(1); return (one(A) && !B.size) || (one(B) && !A.size); };
+// 已快取專輯頁的「More by」（藝人層級的 10 張熱門）也併進候選池，與 sp-crawl.mjs 同一份來源
+const moreBy = new Map();
+for (const f of fs.readdirSync(D + 'sp-pages').filter(f => !f.startsWith('artist-'))) {
+  try { const p = JSON.parse(fs.readFileSync(D + 'sp-pages/' + f, 'utf8')); for (const a of p.artists || []) { if (!moreBy.has(a.id)) moreBy.set(a.id, []); moreBy.get(a.id).push(...(p.more || [])); } } catch {}
+}
 const out = [];
 let cards = 0, noPage = 0;
 for (const c of inv) {
@@ -35,17 +39,19 @@ for (const c of inv) {
     const f = `${D}sp-pages/artist-${id}.json`; if (!fs.existsSync(f)) { noPage++; continue; }
     for (const it of JSON.parse(fs.readFileSync(f, 'utf8')).items || []) if (it.type !== 'SINGLE' || it.sec !== 'singles') pool.set(it.id, it);
   }
-  let best = null;
+  for (const id of ids) for (const it of moreBy.get(id) || []) if (it?.id && !pool.has(it.id)) pool.set(it.id, it);
+  const list = [];
   for (const it of pool.values()) {
     if (titleMatch(c.album, it.name)) continue; // 已被正規比對處理過（放行或另有理由跳過）
     if (!normalize(c.album).replace(/\s+/g, '') || !normalize(it.name).replace(/\s+/g, '')) continue; // 泰文、希伯來文等被正規化清空的盤名無從比
     if (!sameNums(c.album, it.name)) continue;
     if (it.type === 'SINGLE') continue;
-    if (verdicts['prev:' + c.kvKey + ':' + it.id] || verdicts[c.kvKey]?.verdict === 'reject') continue;
+    // 否決過的 (卡, ID) 由 rv-items 的 askable() 擋；這裡每張卡留前三名，第一名被否決後下一輪能問第二名
     const s = dice(c.album, it.name);
-    if (!best || s > best.s) best = { s, ...it };
+    if (s >= 0.6) list.push({ sim: +s.toFixed(2), id: it.id, name: it.name, year: it.year, type: it.type });
   }
-  if (best && best.s >= 0.6) out.push({ key: c.kvKey, card: `${c.artist} — ${c.album} (${c.year})`, sim: +best.s.toFixed(2), id: best.id, name: best.name, year: best.year, type: best.type });
+  list.sort((a, b) => b.sim - a.sim);
+  if (list.length) out.push({ key: c.kvKey, card: `${c.artist} — ${c.album} (${c.year})`, ...list[0], cands: list.slice(0, 3) });
 }
 out.sort((a, b) => b.sim - a.sim);
 fs.writeFileSync(D + 'sp-nearmiss.json', JSON.stringify(out, null, 1));

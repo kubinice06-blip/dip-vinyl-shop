@@ -1011,3 +1011,27 @@
   - **怎麼上線**：`rv-items.mjs sp` 新增一段，把這些出成審核題（flags `nearmiss-title <相似度>`、via `nearmiss`）。審核通過後 sp-apply 以 `review-nearmiss` 寫入，**不自動寫**。
   - 為此 `sp-crawl.mjs` 每次執行會多存一份 `sp-artist-ids-all.json`（藝人→ID 對照），流程本身不變。
 - 公開專輯頁的「More by」：同一位藝人每個專輯頁都是同一組 10 張熱門（伍佰五頁實測相同），沿著它往下爬也展不開目錄。
+
+## 近似盤名審核 sp-080～088 結果＋第三十四波 101 張（12-23 15:33 UTC）
+- **sp-080～088**：297 題。judge 接受 148，反方推翻 7，最後通過 141。
+  - 近似盤名 284 題：通過 130（46%）、否決 154。
+  - 藝人名 10 題：通過 9。
+  - 審核點名 1 題：通過。
+  - 古典回審 1 題（Wicked 十週年豪華版，前 19 軌＝2003 原卡司錄音）：通過。
+  - Frank Loesser《Guys and Dolls》2026 年 57 軌合輯：否決。
+- **近似盤名通過的典型**：
+  - 拼字差：Whisky／Whiskey、Calendar／Calender、Revisited／Revisted、Midnite／Midnight、Stricly、Women's／Woman's、VITAMIN／Vitamine
+  - 詞序或前綴：Omara Portuondo、Hollie Cook、Cowboy Junkies Nomad Series Vol.4、Bud Powell Vol. 3: Bud!、Tony Scott〈…And Other Joys〉全名
+  - 原盤加收再發：ザ・モップス＋2、四人囃子 一触即発＋2、Aril Brikha Revisited（前 12 軌＝原盤）、Kenny Burrell Five Spot Complete Masters（前 5 軌＝原 LP）、The Coup《Steal This Double Album》（前 16 軌＝原盤，第二碟一段現場）
+  - 原文或譯名：Syrius《Az ördög álarcosbálja》、강태환《소리》＝Sorefa
+- **主線抽查**：逐張看了年份差 ≥3 的 28 張，以及合輯、EP、標「Mixed Tracks」的幾張的曲目，都對得上審核理由。
+  - Jimmy Witherspoon：原盤本來就是 5 首，Spotify 因長度標成 EP。
+  - Ash Ra Tempel：同一錄音切段上架。
+  - 笠井紀美子：卡片本身就是ヤマハホール現場盤。
+  - Franco 週年第二冊：卡片就是 Vol. 2。
+  - 同一個 Spotify ID 沒有對到兩張卡。
+- **第三十四波**：計畫 102 張。
+  - 組成：近似盤名 89、藝人名 6、藝人頁 exact 6、審核點名 1（ALICE VII 原版，與 14:41 手寫的同一個 ID，重寫一次無害）。
+  - 寫入 101。另 1 張正式站已補同一個 ID，不計入。讀回 101/101，**累計 5,111**。
+- **古典卡 44 張**：近似盤名審核通過，但古典卡只認「同一次錄音」的古典規則回審，`sp-classical-retro` 已出題（sp-092～093）。
+- **下一批**（sp-089～093）：重跑 `sp-nearmiss`（加入專輯頁 More-by 池、每卡前三名）出近似盤名第二輪 90 題、古典回審 44、版本後綴 2（Dragon、Gregory Isaacs），共 138 題，已送審。
