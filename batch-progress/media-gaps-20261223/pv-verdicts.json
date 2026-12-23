@@ -9890,11 +9890,6 @@
   "reason": "reject：商店為 1998 年 UNKNOWN POSSIBILITY vol.1，與 2008 年 Unknown 3 是不同作品。",
   "rules": "v4"
  },
- "cover6:grouper|grouper": {
-  "verdict": "reject",
-  "reason": "reject：商店是 The Pool Boys 的同名曲專輯，藝人不同。",
-  "rules": "v4"
- },
  "cover6:田中フミヤ|right moment": {
   "verdict": "reject",
   "reason": "reject：商店為 Esme Rose 2026 年同名單曲，非田中フミヤ 2019 年 Perlon 專輯。",
@@ -19610,16 +19605,6 @@
   "reason": "unsure：無法確認 International, Vol. 1 就是卡片那張 1978 年專輯，而且發行日期是佔位值。",
   "rules": "v4"
  },
- "cover6:julio sosa|el varón del tango": {
-  "verdict": "reject",
-  "reason": "unsure：El Varón del Tango 有多種同名合輯，1989 年 Sony 版與卡片的 1994 年版是否同曲目無法確認。",
-  "rules": "v4"
- },
- "cover6:alfredo marceneiro|alfredo marceneiro e o fado": {
-  "verdict": "reject",
-  "reason": "reject：Apple 這張是 2006 年的 20 軌合輯，不是 1972 年的 Alfredo Marceneiro e o fado。",
-  "rules": "v4"
- },
  "cover6:aníbal troilo|quejas de bandoneón - 1944": {
   "verdict": "reject",
   "reason": "reject：Apple 這張是 1991 年 Magenta 的另一張合輯，曲目橫跨不同年份，不是卡片那張 2004 年的 1944 錄音輯。",
@@ -19628,11 +19613,6 @@
  "cover6:vital signs|vital signs 2": {
   "verdict": "accept",
   "reason": "以 Sanwali Saloni 開頭、℗1991，沒有 Dil Dil Pakistan，實際上是 Vital Signs 2，只是標題和年份標錯。｜反方：Apple 的盤名和年份標錯，但 ℗ 1991 EMI Pakistan，曲目（Pass Rehna、Naraaz、Yad Karna、Tere Liye）對得上 MusicBrainz 的《Vital Signs 2》，而第一張在 Apple 另有獨立條目、曲目完全不同。",
-  "rules": "v4"
- },
- "cover6:akira yamaoka|silent hill 2 original game soundtrack": {
-  "verdict": "reject",
-  "reason": "reject：Apple 這張是 2025 年與 Avith Ortega 合作的系列改編專輯，不是 Silent Hill 2 原聲帶。",
   "rules": "v4"
  },
  "cover6:akira yamaoka|silent hill: homecoming (soundtrack)": {
@@ -19658,11 +19638,6 @@
  "cover6:sissy spacek|sissy spacek": {
   "verdict": "reject",
   "reason": "reject：Apple 這張是與 K2 的分輯，不是卡片那張同名專輯。",
-  "rules": "v4"
- },
- "cover6:extreme noise terror|a holocaust in your head": {
-  "verdict": "reject",
-  "reason": "曲序與 1989 年 A Holocaust in Your Head 原版一致，是 2011 年加收曲目的再發行。｜反方：這張 21 首和先前已撤的 2011 年版曲長完全相同，少了〈Statement〉、多兩首、曲序也不同，是重錄／改版，不是 1989 年 13 首的原盤。",
   "rules": "v4"
  },
  "prev:cover6:jordi savall|marin marais: pièces de viole:325778446": {
@@ -20835,6 +20810,36 @@
  "prev:cover6:mal waldron, richard davis, eddie blackwell, donald harrison, terence blanchard|eric dolphy & booker little remembered live at sweet basil vol. ii:1520818889": {
   "verdict": "reject",
   "reason": "reject：Apple 是 1962 年的《The Quest》，與 1987 年 Sweet Basil 現場是不同專輯。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:alfredo marceneiro|alfredo marceneiro e o fado:1770781784": {
+  "verdict": "reject",
+  "reason": "reject：Apple 這張是 2006 年的 20 軌合輯，不是 1972 年的 Alfredo Marceneiro e o fado。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:julio sosa|el varón del tango:470997364": {
+  "verdict": "reject",
+  "reason": "unsure：El Varón del Tango 有多種同名合輯，1989 年 Sony 版與卡片的 1994 年版是否同曲目無法確認。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:grouper|grouper:1423259864": {
+  "verdict": "reject",
+  "reason": "reject：商店是 The Pool Boys 的同名曲專輯，藝人不同。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:akira yamaoka|silent hill 2 original game soundtrack:1807128320": {
+  "verdict": "reject",
+  "reason": "reject：Apple 這張是 2025 年與 Avith Ortega 合作的系列改編專輯，不是 Silent Hill 2 原聲帶。",
+  "rules": "v4",
+  "movedBy": "artist-browse"
+ },
+ "prev:cover6:extreme noise terror|a holocaust in your head:1281105641": {
+  "verdict": "reject",
+  "reason": "曲序與 1989 年 A Holocaust in Your Head 原版一致，是 2011 年加收曲目的再發行。｜反方：這張 21 首和先前已撤的 2011 年版曲長完全相同，少了〈Statement〉、多兩首、曲序也不同，是重錄／改版，不是 1989 年 13 首的原盤。",
   "rules": "v4",
   "movedBy": "artist-browse"
  }

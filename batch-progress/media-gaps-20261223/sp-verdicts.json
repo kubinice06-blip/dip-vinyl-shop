@@ -6294,10 +6294,6 @@
   "verdict": "accept",
   "reason": "這張卡指的是 1961 年 12 月 Barclay 發行的同名專輯（通稱 Il faut savoir），Spotify 這 8 首與原版曲目完全相同。｜反方：卡片簡介明寫本張是 1961 年 12 月 Barclay 發行、通稱《Il faut savoir》，Spotify 這張的 8 首與原版曲序完全一致，是同一張；但封面在 11-14 被換成同年另一張《Je m'voyais déjà》（80 135），封面要另外修。"
  },
- "cover6:artie shaw|begin the beguine": {
-  "verdict": "reject",
-  "reason": "reject：卡片是 1990 年的整張專輯，Spotify 這筆只是收一首歌的單曲。"
- },
  "cover6:青山|淚的小花": {
   "verdict": "reject",
   "reason": "reject：「國語懷念精選1」是後來出的精選輯，選片時已確認不是 1969 年麗歌唱片的青山原盤。"
@@ -6460,14 +6456,6 @@
   "verdict": "accept",
   "reason": "山中千尋的羅馬拼音，盤名與 2025 年份相同，是同一張專輯。｜反方：Chihiro Yamanaka 就是山中千尋，這是 2025-10 的同名錄音室專輯，盤名和年份一致，也找不到別的同名版本。"
  },
- "cover6:the dixie hummingbirds|thank you for one more day: the 70th anniversary of the dixie hummingbirds": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 這張是 2021 年 31 首的廉價精選合輯，不是 1998 年那張 70 週年專輯。"
- },
- "cover6:duke ellington|early ellington: the complete brunswick and vocalion recordings, 1926-1931": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是 1989 年 RCA Victor 錄音的 1927–34 選輯，和卡片的 Brunswick／Vocalion 全集錄音不同、發行也不同。"
- },
  "cover6:giovanni fusco|l'avventura": {
   "verdict": "accept",
   "reason": "卡片是 2016 年黑膠再發的《情事》配樂，Spotify 是 CAM 官方的同一份原始錄音完整 33 軌版，算同一份配樂的擴充版。｜反方：卡片是 1960 年電影配樂原錄音在 2016 年由 Doxy 再發的黑膠；Spotify 是同一批原聲錄音的擴充版，前 18 軌就是標準曲目，後段是同片配樂的第 2 號版本，沒有混進別部片或重錄。"
@@ -6616,5 +6604,206 @@
   "verdict": "reject",
   "reason": "reject：Spotify 是 2022 年只有 1 軌的單曲，不是卡片的 1953 年專輯，也無法確認是哪一次錄音。",
   "movedBy": "rv-items sp new id 7tLucIHLR8bRlVCPyalEXM"
+ },
+ "cover6:mongo santamaría|watermelon man!": {
+  "verdict": "accept",
+  "reason": "前 12 軌和 1963 年 Battle 原盤《Watermelon Man!》曲目、曲序完全一致，後 6 軌是標明 live 的加收曲，屬於加收曲再版。｜反方：這張 18 軌與 Fantasy 官方 CD 重發版（Deezer／Apple 同款，UPC 025218477529）曲序一致，前段依原序收齊 1963 Battle 原專輯曲目，後段只是加收曲與 6 首現場 bonus，屬同一張專輯的擴充版，不是精選或別張專輯。"
+ },
+ "retro:cover6:giovanni fusco|l'avventura": {
+  "verdict": "accept",
+  "reason": "作曲家卡：《情事》1960 年配樂只有一份原始錄音，Spotify 這張 33 軌原聲是同批錄音的完整擴充版，卡片的 2016 Doxy 黑膠只是從中選 16 軌再發，比照 Komeda《Knife in the Water》先例收。｜反方：《情事》配樂只有 1960 年 CAM 的一份原始錄音，Spotify 33 軌是作曲家同一批錄音的官方完整版，卡片 2016 年 Doxy 黑膠的 16 軌（含替代版）都能在其中對上，屬擴充版，不是重錄、現場版或合輯。"
+ },
+ "retro:cover6:alban berg quartett|beethoven: the late string quartets": {
+  "verdict": "reject",
+  "reason": "reject：這張 2005 年 27 軌版的盤名、軌數和曲序（127→130 含終樂章→大賦格→131→132→135），都跟 Apple／Deezer 上標明 1989 年維也納音樂廳現場的同名 2005 版相同，不是卡片的 1982–83 年錄音室版（1984 年 EMI 四片盒）。"
+ },
+ "retro:cover6:phill niblock|touch strings": {
+  "verdict": "accept",
+  "reason": "就是 Touch 廠牌 2009 年的《Touch Strings》，三首〈Stosspeng〉〈Poure〉〈One Large Rose〉與原盤一致，台灣可播。｜反方：Spotify 版就是 Touch 2009 年發行的同名雙 CD（TO:79），三首〈Stosspeng〉〈Poure〉〈One Large Rose〉曲序與原專輯一致；這是作曲家本人唯一的錄音，不是合輯、現場或重錄，台灣可播。"
+ },
+ "cover6:gennady rozhdestvensky|schnittke: symphony no. 1": {
+  "verdict": "reject",
+  "reason": "unsure：Spotify 只掛作曲家、單軌單曲，看不出是不是羅傑斯特汶斯基那份 Melodiya 錄音。"
+ },
+ "cover6:hound dog taylor and the houserockers|natural boogie": {
+  "verdict": "accept",
+  "reason": "Alligator 1974 年原盤的重新母帶版，11 首曲目與曲序完全相同。｜反方：11 首曲目與 1974 年 Alligator 原版完全一致，只是重製版，Hound Dog Taylor 是同一團的簡稱。"
+ },
+ "cover6:大橋純子|tea for tears": {
+  "verdict": "accept",
+  "reason": "大橋純子 1981 年原專輯的 2009 年再版，含〈テレフォン・ナンバー〉與同名曲，另附加收曲。｜反方：曲序是 1981 年原專輯（含標題曲與〈テレフォン・ナンバー〉），2009 年是加收曲的再發版，不是精選。"
+ },
+ "cover6:じゃがたら|それから": {
+  "verdict": "accept",
+  "reason": "JAGATARA 1989 年《それから》的 2008 年再版，8 首曲目相同。｜反方：8 首曲目（含平成元年的〈ヘイ・セイ!〉）與 1989 年原專輯相符，JAGATARA 是同團拼寫，2008 年為再發。"
+ },
+ "cover6:陳百強|偏偏喜歡你": {
+  "verdict": "accept",
+  "reason": "陳百強 1983 年原專輯的 2013 年數位再版，12 首都是原盤曲目。｜反方：曲目是 1983 年原專輯的非主打曲，沒有其他時期的名曲，是 2013 年再發版，不是同名精選。"
+ },
+ "cover6:葉蒨文|祝福": {
+  "verdict": "accept",
+  "reason": "葉蒨文 1988 年粵語專輯《祝福》，發行日與曲目都吻合。｜反方：1988 年同名粵語原專輯，發行日相符，曲目沒有她其他時期的代表作，不是精選。"
+ },
+ "cover6:蔡健雅|goodbye & hello": {
+  "verdict": "accept",
+  "reason": "蔡健雅 2007 年專輯，含〈達爾文〉〈空白格〉，曲目一致。｜反方：2007 年原專輯，〈達爾文〉、〈空白格〉與〈達爾文II 進化版〉都在，日期也相符。"
+ },
+ "cover6:阿爆|vavayan. 女人": {
+  "verdict": "accept",
+  "reason": "阿爆 2016 年排灣語專輯，同名同年 11 首。｜反方：2016 年同一張排灣語專輯，發行日與曲目都相符，ABAO阿爆 就是阿爆。"
+ },
+ "cover6:빛과 소금|빛과 소금 vol.1": {
+  "verdict": "accept",
+  "reason": "빛과 소금 1990 年首張專輯，Light & Salt 是英文團名。｜反方：1990 年首張專輯（含〈샴푸의 요정〉），日期與曲目都相符。"
+ },
+ "cover6:阿爆|kinakaian 母親的舌頭": {
+  "verdict": "accept",
+  "reason": "阿爆 2019 年專輯，同名同年 11 首。｜反方：2019 年原專輯，11 首曲目完全一致。"
+ },
+ "cover6:武満徹|ran": {
+  "verdict": "accept",
+  "reason": "武滿徹為黑澤明《亂》寫的電影原聲帶，2016 年數位版是同一份配樂錄音。｜反方：卡片本身就是電影《亂》原聲帶，Spotify 是同一原聲錄音的數位再發版，不是重錄。"
+ },
+ "cover6:陳百強|一生何求": {
+  "verdict": "accept",
+  "reason": "陳百強 1989 年原專輯，同年發行、10 首含主打〈一生何求〉。｜反方：1989 年同名原專輯，曲目多是非主打曲，不是精選。"
+ },
+ "cover6:豬頭皮|人生半百古來嘻": {
+  "verdict": "accept",
+  "reason": "豬頭皮 2016 年專輯，Pig Head Skin 是英文名，同名同年。｜反方：2016 年原專輯，日期與曲目相符，Pig Head Skin 就是豬頭皮。"
+ },
+ "cover6:빛과 소금|오래된 친구": {
+  "verdict": "accept",
+  "reason": "빛과 소금 1994 年專輯，同名同年 9 首。｜反方：1994 年原專輯，日期相符，曲目含演奏曲，沒有〈샴푸의 요정〉這類代表作，不是精選。"
+ },
+ "cover6:들국화|들국화 2집": {
+  "verdict": "accept",
+  "reason": "들국화 1986 年第二張專輯，同名同年，含〈제발〉〈1960년 겨울〉。｜反方：1986 年第二張專輯（含〈제발〉、〈또 다시 크리스마스〉），日期相符。"
+ },
+ "cover6:大橋純子|paper moon": {
+  "verdict": "accept",
+  "reason": "大橋純子 1976 年《Paper Moon》，含〈キャシーの噂〉等原曲，另附加收曲。｜反方：1976 年原專輯，標題曲落在 B 面首曲的位置，最後幾首是加收曲。"
+ },
+ "cover6:horace silver|the cape verdean blues": {
+  "verdict": "accept",
+  "reason": "Blue Note 1966 年原盤的 RVG 版，六首曲目完全相同。｜反方：6 首曲目與 1966 年 Blue Note 原版一致，是 RVG 重製版。"
+ },
+ "cover6:johnny hammond|breakout": {
+  "verdict": "accept",
+  "reason": "Kudu 1971 年原盤五首加一首現場加收曲，Johnny Hammond 即 Johnny \"Hammond\" Smith。｜反方：1971 年 Kudu 原版 5 首加 1 首現場加收曲，是同一人的不同署名。"
+ },
+ "cover6:johnny hammond|higher ground": {
+  "verdict": "accept",
+  "reason": "Kudu 1974 年原盤，四首曲目完全一致。｜反方：4 首曲目與 1974 年 Kudu 原版一致。"
+ },
+ "cover6:陳慧嫻|嫻情": {
+  "verdict": "accept",
+  "reason": "陳慧嫻 1988 年寶麗金原專輯的 2013 年數位版，10 首曲序相同。｜反方：1988 年原專輯（含〈傻女〉、〈不羈戀人〉），沒有〈千千闕歌〉等其他名曲，不是精選，2013 年為再發。"
+ },
+ "cover6:菅谷昌弘|海の動物園": {
+  "verdict": "accept",
+  "reason": "菅谷昌弘同名專輯 8 首，年份差一年屬發行資料誤差。｜反方：同一藝人唯一一張同名作品，共 8 首，年份只差一年，屬發行資料差異。"
+ },
+ "cover6:糯米糰|青春鳥王": {
+  "verdict": "accept",
+  "reason": "糯米糰 2000 年專輯，Sticky Rice 是英文團名，同名同年。｜反方：2000 年原專輯，日期與曲目相符，Sticky Rice 就是糯米糰。"
+ },
+ "cover6:珂拉琪|memento·mori": {
+  "verdict": "accept",
+  "reason": "珂拉琪 2021 年首張專輯，同名同年 9 首。｜反方：2021 年專輯（含〈萬千花蕊慈母悲哀〉），日期與曲目相符。"
+ },
+ "cover6:珂拉琪|deus ex machina": {
+  "verdict": "accept",
+  "reason": "珂拉琪 2024 年專輯，末曲〈機械降神〉即盤名，同年發行。｜反方：2024 年專輯，收有同名曲〈機械降神〉，日期相符。"
+ },
+ "cover6:糯米糰|糯米糰": {
+  "verdict": "accept",
+  "reason": "糯米糰 1997 年同名首張專輯，同年 11 首。｜反方：1997 年同名首張專輯，日期與曲目相符，不是同名精選。"
+ },
+ "cover6:梶浦由記|.hack//sign original sound & song track 1": {
+  "verdict": "accept",
+  "reason": "梶浦由記 2002 年 .hack//SIGN 原聲帶第一集，同名同日。｜反方：2002-07-24 原版發行日相符，是第一輯原聲帶本身。"
+ },
+ "cover6:이문세|이문세 5집": {
+  "verdict": "accept",
+  "reason": "이문세 1988 年第五張，含〈광화문 연가〉〈붉은 노을〉，同名同年。｜反方：1988 年第五張專輯（含〈광화문 연가〉、〈붉은 노을〉），日期相符。"
+ },
+ "cover6:李英宏|台北直直撞": {
+  "verdict": "accept",
+  "reason": "李英宏即 DJ Didilong，2016 年《台北直直撞》同名同年。｜反方：DJ Didilong 就是李英宏，2016 年原專輯，日期與曲目相符。"
+ },
+ "cover6:李英宏|水哥 2020": {
+  "verdict": "accept",
+  "reason": "李英宏即 DJ Didilong，2020 年《水哥 2020》同名同年。｜反方：DJ Didilong 就是李英宏，2020 年同名專輯，日期相符。"
+ },
+ "cover6:好樂團|在遊蕩的路上學會寬容": {
+  "verdict": "accept",
+  "reason": "好樂團 2022 年專輯，Good Band 是英文團名，同名同年。｜反方：Good Band 就是好樂團，2022 年原專輯（含〈他們說我是沒有用的年輕人〉）。"
+ },
+ "cover6:好樂團|懂": {
+  "verdict": "accept",
+  "reason": "好樂團 2025 年專輯，同一藝人頁、同名同年 10 首。｜反方：從同一藝人頁取得的 2025 年同名專輯，標題與年份完全相符。"
+ },
+ "cover6:椅子樂團|real love is...": {
+  "verdict": "accept",
+  "reason": "椅子樂團 2020 年專輯，The Chairs 是英文團名，同名同年。｜反方：The Chairs 就是椅子樂團，2020 年原專輯，日期相符。"
+ },
+ "cover6:horace silver|silver's serenade": {
+  "verdict": "accept",
+  "reason": "Blue Note 1963 年原盤的 RVG 版，五首曲目相同。｜反方：5 首曲目與 1963 年原版一致，是 RVG 版。"
+ },
+ "cover6:horace silver|that healin' feelin'": {
+  "verdict": "accept",
+  "reason": "1970 年 Blue Note 原盤，九首曲目一致。｜反方：9 首曲目與 1970 年原版一致，不是《The United States of Mind》合輯。"
+ },
+ "cover6:brian blade fellowship|brian blade fellowship": {
+  "verdict": "accept",
+  "reason": "Brian Blade Fellowship 1998 年 Blue Note 首張，八首曲目相同。｜反方：8 首曲目與 1998 年 Blue Note 原版一致。"
+ },
+ "cover6:深町純|introducing jun fukamachi": {
+  "verdict": "accept",
+  "reason": "深町純 1975 年東芝原盤，五首曲目一致。｜反方：1975 年原專輯，發行日與標題相符。"
+ },
+ "cover6:深町純|second phase": {
+  "verdict": "accept",
+  "reason": "深町純 1977 年東芝原盤，七首曲目一致。｜反方：1977 年原專輯，發行日與標題相符。"
+ },
+ "cover6:笠井紀美子|my one and only love": {
+  "verdict": "accept",
+  "reason": "笠井紀美子 1986 年標準曲專輯，同名同年 9 首。｜反方：1986 年同名標準曲專輯，發行日相符，曲目不是精選拼盤。"
+ },
+ "cover6:the cosmic jokers|galactic supermarket": {
+  "verdict": "accept",
+  "reason": "Cosmic Jokers 1974 年原盤兩首長曲的重新母帶版。｜反方：兩首長曲與 1974 年原版一致，是重製版。"
+ },
+ "cover6:jazz q|pozorovatelna": {
+  "verdict": "accept",
+  "reason": "Jazz Q 1973 年首張的 2001 年再版，掛團長 Kratochvíl 名下，原六首加三首加收曲。｜反方：Martin Kratochvíl 是 Jazz Q 團長，2001 年再發版收齊原專輯曲目並加收 II 版等曲，不是重錄。"
+ },
+ "prev:cover6:pablo casals|song of the birds:7tLucIHLR8bRlVCPyalEXM": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 這筆是 2022 年只有 1 軌的單曲，不是卡片上 1953 年的安可小品專輯，之前另一個 ID 也已因同樣原因駁回。",
+  "movedBy": "rv-items sp new id 2eATQW563IMx4m35NPZzJN"
+ },
+ "prev:cover6:chavela vargas|la llorona:6STu4IifGmMPwDA9PFUch7": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1993 年 Turner 原盤（Cruz de olvido、Sombras 等 11 軌），這張 2019 Remastered 只有〈La llorona〉〈Un mundo raro〉兩首同名，其餘九首都不同，是同名的另一張再編輯。",
+  "movedBy": "rv-items sp new id 3B32AFOQB6GPFeMBdM4qNB"
+ },
+ "prev:cover6:the dixie hummingbirds|thank you for one more day: the 70th anniversary of the dixie hummingbirds:29elAef3xDGk5lXLNILzZ4": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 這張是 2021 年 31 首的廉價精選合輯，不是 1998 年那張 70 週年專輯。",
+  "movedBy": "rv-items sp new id 4kenbnA7TwTHmC7Sojezr1"
+ },
+ "prev:cover6:duke ellington|early ellington: the complete brunswick and vocalion recordings, 1926-1931:7JCXqt12TxcDy3Y8iUk7jl": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1989 年 RCA Victor 錄音的 1927–34 選輯，和卡片的 Brunswick／Vocalion 全集錄音不同、發行也不同。",
+  "movedBy": "rv-items sp new id 56sbKCBRCDyvkCRVLceMjj"
+ },
+ "prev:cover6:artie shaw|begin the beguine:24mHJb9UN3jAHwmegADYHZ": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1990 年的整張專輯，Spotify 這筆只是收一首歌的單曲。",
+  "movedBy": "rv-items sp new id 3uXjIDVSLPp8niomuVDd5h"
  }
 }

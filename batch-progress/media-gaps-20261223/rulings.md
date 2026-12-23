@@ -813,3 +813,25 @@
 - **identify-artist2-r2**：12:29 時 625/722 組、找到 143 張，再合併 45 題 → pv-128（40）、pv-129（5），已送審。
 - **sp-lb 深挖**：2,150 張附近 ListenBrainz 連續回錯，程式照設計每批等 1～6 分鐘、試滿就跳過。
   - 端點本身正常：單筆查詢 200、約 0.5 秒。疑似某批查詢內容觸發伺服器錯誤，放著讓它自己跳過。
+
+## Spotify 第二十四、二十五波 97 張＋第二輪藝人目錄跑完（12-23 12:42 UTC）
+- **sp-059～063**（46 題，大宗是中日韓藝人英文名）：審 46、通過 42。
+  - 通過：陳百強／Danny Chan、葉蒨文／Sally Yeh、蔡健雅／Tanya Chua、大橋純子／Junko Ohashi、빛과 소금／Light & Salt、들국화／Deul Guk Hwa、이문세／Lee Moon Sae、糯米糰／Sticky Rice、好樂團／Good Band、珂拉琪／Collage、阿爆、李英宏／DJ Didilong 等。
+  - 否決 4：
+    - Casals 2022 單曲（第二個 ID，同理由）
+    - Rozhdestvensky／Schnittke 1 號只掛作曲家的單軌，看不出錄音（unsure）
+    - Chavela Vargas《La Llorona》2019 同名另編：只有兩首相同
+    - Alban Berg Quartett 晚期四重奏 2005 版是 1989 現場，卡片是 1982–83 錄音室版
+- **第二十四波**：計畫 60（審核通過 38＋ListenBrainz 深挖 exact 19＋藝人頁 3），寫入 **60**，讀回 60/60。
+  - ListenBrainz 深挖這批是大名盤：Bill Evans《Interplay》、Monk《Big Band and Quartet in Concert》、The Who《A Quick One》、James Brown《Slaughter's Big Rip-Off》、Kool & the Gang《Live at the Sex Machine》、Leo Sayer、Loreena McKennitt《The Visit》。
+- **sp-crawl7e**（MusicBrainz 藝人 ID 到 540 位）：新比對 89 張，命中 35。
+  - **第二十五波**：計畫 38，寫入 **37**（另 1 張正式站已補），讀回 37/37，**累計 4,857**。
+  - 年份差大的主線看過：
+    - Steve Spacek《Space Shift》→ 2024《Spaceshift》：17 軌就是 2005 年原盤，含 J Dilla 合作的〈Dollar〉。
+    - Louis & Bebe Barron《Forbidden Planet》→ 2015 再發：原聲 cue 同。
+    - Neşet Ertaş《Zahidem》→ 1999 版：ListenBrainz 從卡片 MB 發行的曲目對過來。
+- **identify-artist2-r2（v4）跑完**：722 組找到 148 張，分四次合併出 135 題（pv-125～130）。
+- **剩下可重試的**：先前候選被審核否決的卡，各路徑重找一次。
+  - 數量：候選遞補 27 張、羅馬拼音 10、網頁搜尋 6、第二輪藝人目錄 124 組（143 張）。
+  - 一支背景 Bash 依序跑完這四支，跑完會叫醒工作階段。
+- **剩餘缺口**：Spotify 約 7,061 張（不含審核中）；試聽 gapset 3,038 張（狀態行 2,586、YT 238、地圖 213、override 1）。
