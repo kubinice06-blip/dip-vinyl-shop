@@ -69,6 +69,15 @@ for (const r of take) {
   if (++n % 25 === 0) { fs.writeFileSync(CACHE, JSON.stringify(cache)); console.log(`picked ${n}`); }
 }
 fs.writeFileSync(CACHE, JSON.stringify(cache));
+// 套裝盒（≥3 片、>40 軌）又沒有熱度訊號時 choose() 回 box-untouched（怕選到盒內別張專輯的歌）。審核 accept 的卡本身就是這個盒裝
+// （歌劇全曲、全集），沒有「別張專輯」的問題 → 取第一首 ≥90 秒的正曲（歌劇多半是序曲）。
+const VARIANT = /\b(demo|live|remix|instrumental|karaoke|alternate|outtake|rough|take \d|session|rehearsal|bbc|radio edit|backing track|mono)\b/i;
+for (const r of take) {
+  const c = cache[r.kvKey];
+  if (c?.source !== 'box-untouched' || c.track || !accepted(verdicts, r.kvKey)) continue;
+  const t = r.best.tracks.find(x => x.ms >= 90000 && x.url && !VARIANT.test(x.name)) || r.best.tracks.find(x => x.url);
+  if (t) cache[r.kvKey] = { ...c, source: 'box-first-real', track: { id: t.id, name: t.name, url: t.url } };
+}
 const plan = take.map(r => ({ kvKey: r.kvKey, mapKey: r.mapKey, artist: r.artist, album: r.album, preview: r.preview, how: r.cls === 'auto' ? r.how : 'review-accepted', storefront: r.best.sf, collectionId: r.best.collectionId, collectionName: r.best.collectionName, artistName: r.best.artistName, viewUrl: r.best.viewUrl, previewTrackCount: (r.best.tracks || []).length, pick: cache[r.kvKey] }))
   .filter(p => p.pick?.track?.url);
 fs.writeFileSync(D + 'pv-plan.json', JSON.stringify(plan, null, 1));

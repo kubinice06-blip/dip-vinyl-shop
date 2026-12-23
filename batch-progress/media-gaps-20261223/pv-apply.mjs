@@ -62,10 +62,13 @@ const fromPlan = new Set(); // 本輪計畫剛寫進地圖的卡：B／C 迴圈�
 for (const p of plan) {
   const id = cardIdOf(p.artist, p.album);
   if (status[id] === 'disabled' || baseStatus[id] === 'disabled') { skipped.push({ ...p, why: 'disabled-by-owner' }); continue; }
-  if (isClassical(p.artist, p.album) && p.how !== 'review-accepted') { skipped.push({ key: p.kvKey, why: 'classical-needs-review' }); continue; }
+  // 古典卡要審核 accept（v4）；辨識 auto 又經審核 accept 的（古典重審 pv-045～050 那批）也算，標成 review-accepted
+  if (isClassical(p.artist, p.album) && p.how !== 'review-accepted') { if (accepted(verdicts0, p.kvKey) || ACCEPT_OVERRIDE.has(p.kvKey)) p.how = 'review-accepted'; else { skipped.push({ key: p.kvKey, why: 'classical-needs-review' }); continue; } }
   const cur = mapDoc.entries[p.mapKey];
   if (cur?.status === 'review' && String(cur.collectionId) === String(p.collectionId) && verdicts0['stale:' + p.kvKey]?.verdict === 'reject' && !ACCEPT_OVERRIDE.has(p.kvKey)) { skipped.push({ key: p.kvKey, why: 'stale-rejected-same-collection' }); continue; }
-  if ((cur?.status === 'matched' || cur?.hold) && cur.previewUrl) { skipped.push({ key: p.kvKey, why: cur.hold ? 'held-pending-review' : 'already-matched' }); continue; }
+  // 起點就有的舊條目（不是本輪寫的）若舊條目覆核 reject、且本輪候選是別的 collection → 直接換成本輪候選（否則同一輪先被跳過、B/C 迴圈又把舊條目降級，兩頭落空）
+  const staleSwap = cur && cur.source !== 'media-gaps-20261223' && verdicts0['stale:' + p.kvKey]?.verdict === 'reject' && String(cur.collectionId) !== String(p.collectionId) && !ACCEPT_OVERRIDE.has(p.kvKey);
+  if (!staleSwap && (cur?.status === 'matched' || cur?.hold) && cur.previewUrl) { skipped.push({ key: p.kvKey, why: cur.hold ? 'held-pending-review' : 'already-matched' }); continue; }
   mapDoc.entries[p.mapKey] = {
     artist: p.artist, album: p.album, pool: cur?.pool || 'seed', status: 'matched',
     // score／previewTrackCount／artistName 對齊既有條目欄位（scripts/verify-apple-audio-map.mjs 的結構檢查）：嚴格自動比對 95、審核通過 88
@@ -98,6 +101,9 @@ for (const c of inv) {
   if (kind === 'B' && baseStatus[id] !== 'unavailable') continue; // disabled 不動（以起點狀態判斷：之前幾輪已拿掉的行要重新判定，判定不過就恢復）
   if (fromPlan.has(c.mapKey)) continue;
   const cur = mapDoc.entries[c.mapKey];
+  // 本輪（含前幾次執行）自己寫的條目不屬於「舊條目覆核」：它們走辨識審核／收回迴圈。舊條目覆核的 reject 是針對起點那個條目，
+  // 不能拿來降級本輪寫的（12-23 04:50 那次重跑誤降 Komeda／Harnoncourt／Scott Ross 三張）。拿掉起點狀態行由最後一個迴圈負責。
+  if (cur?.source === 'media-gaps-20261223') continue;
   if (!(cur?.previewUrl && (cur.status === 'matched' || cur.hold === 'media-gaps-20261223'))) continue;
   const r = idf.get(c.mapKey);
   const rBest = r?.cls === 'auto' ? String(r.best?.collectionId || '') : '';

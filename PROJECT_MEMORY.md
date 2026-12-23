@@ -1,5 +1,19 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：第八波、已上線抽查、試聽套用流程修正、試聽曲稽核）
+
+- **Spotify（KV）**：第八波寫 19 張（另 14 張正式站已自己補上同一張），累計 4,381 張。已上線連結抽查 200 張（sp3 judge＋反方）錯 2 張（Orhan Gencebay
+  同名不同選曲、Big Bill Broonzy 連到另一張）→ 撤連結、保留鍵；Orhan 的封面改回封面登記冊的 1976 原版 Discogs 圖。ListenBrainz 第四輪（MB 曲名）命中 0：對到的都是精選，原盤不在 Spotify。
+- **試聽**：已上線抽查 120 張錯 3 張（Roja 配到馬拉雅拉姆語配音版、Aftermath 配到美版、The Damned 播到加收曲）→ `pv-audit-fix.mjs` 改正。
+  套用流程修三個漏洞（重跑誤降級本輪條目、舊錯條目擋住正確候選、古典審核通過仍被閘門擋＋套裝盒不挑歌）→ 補上 66＋10 張、還原誤降 3 張。
+  「沒試聽」狀態行 3,045 → **2,902**（起點 3,865）；地圖 matched 19,746 → 19,887。
+- **試聽曲稽核（進行中）**：擴充版的加收曲常在熱度排名勝出（Siouxsie《The Scream》播成 John Peel Session）。本分支放行的 1,881 張逐張比對原盤範圍
+  （`pv-trackcheck.mjs`：Deezer 最短版本＋逐首同名），判不出的送 `media-gaps-track-audit` 審核。
+- 主要檔案：`batch-progress/media-gaps-20261223/{pv-apply,pv-plan,pv-audit-fix,pv-trackcheck,sp-classical-fix}.mjs`、`rv-trackitems.py`、`rulings.md`、
+  `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- 驗證：`pv-check.mjs` 全過（runtime＝map matched 19,887、古典皆 v4 accept、review-accepted 皆有 accept、拿掉的 963 行皆有 matched、無新增沒試聽行、HEAD 40/40）；
+  KV 寫入（w8 19、撤連結 2）≥90 秒後讀回全數到位。
+
 ### 2026-12-23｜dip-vinyl-shop＋KV｜Spotify 連結與試聽缺口補齊（續：第六～七波、v4 審核收回）
 
 - **Spotify（KV）**：再寫 434 張（w6 183、w7 251，皆 ≥60 秒後整批讀回全數到位），累計 **4,362 張**。新來源：已上線連結反推藝人 ID 的第四輪藝人頁（命中 142）、

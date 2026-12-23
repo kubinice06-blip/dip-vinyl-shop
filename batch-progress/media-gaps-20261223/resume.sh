@@ -8,3 +8,4 @@ grep -q "sp-crawl done" sp-crawl4.log 2>/dev/null || run sp-crawl4 node sp-crawl
 grep -q "sp-lb done" sp-lb3.log 2>/dev/null || run sp-lb3 node sp-lb.mjs   # 第三輪：加上辨識 review 級的曲名（辨識跑完後再用 sp-lb4.log 跑一輪）（identify-spotify 跑完後補曲名來源）
 grep -q "sp-wd-artists done" sp-wd-artists.log 2>/dev/null || run sp-wd-artists node sp-wd-artists.mjs
 grep -q "sp-mbtracks done" sp-mbtracks.log 2>/dev/null || run sp-mbtracks node sp-mbtracks.mjs   # MusicBrainz 曲名（沒有任何曲名來源的缺口卡）→ 之後 sp-lb 再跑一輪
+grep -q "trackcheck done" pv-trackcheck.log 2>/dev/null || run pv-trackcheck node pv-trackcheck.mjs   # 試聽曲是不是原盤的歌（擴充版加收曲）

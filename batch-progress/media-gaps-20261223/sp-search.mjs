@@ -22,6 +22,10 @@ const readJsonl = f => fs.existsSync(D + f) ? fs.readFileSync(D + f, 'utf8').spl
 const resolved = new Set();
 for (const f of ['sp-wd.jsonl', 'sp-albums.jsonl', 'sp-crawl.jsonl']) for (const r of readJsonl(f)) if (r.found) resolved.add(r.kvKey);
 for (const r of readJsonl('sp-mb.jsonl')) if (r.url) resolved.add(r.kvKey);
+// 12-23：ListenBrainz 命中、各波已寫進 KV 的、主線手動處理過的（含古典拿掉連結的 3 張）都不再花搜尋額度
+for (const r of readJsonl('sp-lb.jsonl')) if (r.found) resolved.add(r.kvKey);
+for (const f of fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) resolved.add(a.key || a);
+for (const f of fs.readdirSync(D).filter(f => /^sp-(classical-)?manual(-\d+)?\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) resolved.add(a.key);
 const done = new Set(readJsonl('sp-search.jsonl').filter(r => !r.err).map(r => r.kvKey));
 const idf = new Map(readJsonl('identify.jsonl').map(r => [r.kvKey, r]));
 const todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !resolved.has(r.kvKey) && !done.has(r.kvKey)).map(card => {

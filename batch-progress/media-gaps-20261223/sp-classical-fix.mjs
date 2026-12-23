@@ -28,7 +28,7 @@ for (const f of FIX) {
     const keepCover = o && o.coverSource && o.coverSource !== 'spotify' && o.imageUrl; // 原本就有非 Spotify 封面（如 CAA）→ 留著
     val = { ...(o || {}), ...(keepCover ? {} : { imageUrl: pg.img || o?.imageUrl || null, coverSource: 'spotify' }), spotifyUrl: 'https://open.spotify.com/album/' + f.id, spotifyFix: f.fix || 'media-gaps-20261223-classical' };
   } else if (f.action === 'unlink') {
-    val = { ...o, spotifyFix: 'media-gaps-20261223-classical-unlinked' };
+    val = { ...o, spotifyFix: f.fix || 'media-gaps-20261223-classical-unlinked', ...(f.imageUrl ? { imageUrl: f.imageUrl, coverSource: f.coverSource || 'discogs' } : {}) };
     delete val.spotifyUrl;
   } else throw new Error('bad action ' + f.action);
   delete val.spotifyUnchecked;

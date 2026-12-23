@@ -139,3 +139,49 @@
   CCR 同名專輯 → Expanded Edition（原 8 軌＋4 首附加曲，原版已無現行 ID）；Wink《Especially For You》→ Original Remastered 2018（10 軌同序）。三筆皆讀回確認。
 - 其餘 18 筆「審過的舊 ID 可播市場空白、找不到現行版」（Queen《A Kind of Magic》、Metallica 黑專輯、Iron Maiden 等）：多半是藝人頁被截斷（只列最新 8 張）才找不到，
   明天用 API 列藝人目錄（sp-albums）就會進候選。
+
+## 第八波＋ListenBrainz 第四輪（12-23 04:20 UTC）
+- w8：計畫 33、寫入 19（另 14 張 KV 已有同一張的連結——正式站使用者瀏覽時 worker 現場搜尋補上，與我們的候選一致，0 張衝突），讀回 19/19。
+- 每波都有一批「計畫了但 KV 已有連結」的卡（盤點快照之後被正式站補上），寫入時跳過、不覆蓋；w8 逐張比對 KV 現值與候選，ID 全同。
+- sp-lb4（MusicBrainz 曲名＋辨識 review 級曲名，327 張）：ListenBrainz 對到 Spotify 曲目 63 張，但**命中 0**——對到的都是精選／合輯（Delta 5 → Singles and Sessions、Vaselines → Enter The Vaselines），
+  原專輯本身不在 Spotify。這類卡是真的沒有，驗證層照規則擋掉（title-other 98、近似 1）。sp-mbtracks 繼續背景跑（免費），但預期產出低。
+- Spotify 審核 sp-029～030（31 題）：通過 19；退回的包括 4 筆候選欄位殘缺、盤名完全不同的（E SENS《저금통》→ THE STRANGER 等），審核把關有效。
+
+## 已上線試聽抽查（pv-060～062，120 張，v4）與修正（12-23 04:45 UTC）
+- 通過 117／120。退回 3 張都是真問題，主線逐張查 Apple 後改正（`pv-audit-fix.mjs` ＋ `pv-audit-fix.json`，log 有 before 可還原；地圖條目 note＝`audit-fix`）：
+  - A.R. Rahman《Roja》：原配到馬拉雅拉姆語配音版（586988586）。卡片簡介寫明 1992 坦米爾語原聲、點名〈Chinna Chinna Aasai〉→ 改 6811092315（℗1992 Pyramid Audio）〈Chinna Chinna Asai〉。
+  - The Rolling Stones《Aftermath》：原配美版、試聽〈Paint It, Black〉英版沒有。簡介寫英國榜 8 週冠軍、同時點名兩版各自獨有的歌 → 改 1966-04-15 英國原版 1440769047，試聽選兩版都有、簡介也點名的〈Under My Thumb〉。
+  - The Damned《Anything》：專輯對，但試聽〈Eloise (Extravagant Mix)〉是加收曲 → 同一個 collection 改播原盤第 2 軌單曲〈Alone Again Or〉。
+- 抽查錯誤率 2.5%，類型集中在「版本」與「加收曲」→ 另開全面的試聽曲稽核（下一段）。
+
+## 試聽套用流程的三個漏洞（12-23 04:50 UTC 發現、修正）
+新一批審核（pv-051～059，343 題通過 153）套用時發現：
+1. **重跑時誤降級本輪條目**：B/C 迴圈（舊條目覆核）沒有排除本輪自己寫的條目；前次寫入的條目重跑時被當成「已 matched」跳過、不在 fromPlan，
+   B/C 迴圈再拿「舊條目覆核」的 reject 去降級它。誤降 Komeda《Knife in the Water》（主線 ACCEPT_OVERRIDE）、Harnoncourt《Beethoven: The Symphonies》、
+   Scott Ross《D. Scarlatti: Sonatas》三張 → 已從 `pv-demoted-run-0450.json` 的 before 還原；B/C 迴圈改成跳過 source＝media-gaps-20261223 的條目。
+   - Harnoncourt：卡片簡介明寫「盤名叫《The Symphonies》，其實只有第四、五號」（2016 Sony、Concentus Musicus Wien）＝Apple 1077755890，舊條目覆核的 reject（以為是全集）是錯的。
+   - Scott Ross：卡片簡介是 Erato 555 首全集（1984–85 錄、1988 發行）＝Apple 1481861728（全集第 1 冊，℗1988 Erato），比照拆冊先例。
+2. **舊條目擋住正確候選**：起點就有的錯條目（Mr. Bungle 的 3 張套裝盒、Električni Orgazam 的 2005 重編版）還是 matched 時，本輪正確候選
+   （Mr. Bungle 1991 原專輯 217612520、Električni Orgazam Remaster 2021 1548926506）被當成 already-matched 跳過，同一輪 B/C 迴圈再把舊條目降級 → 兩頭落空。
+   改成：舊條目覆核 reject、本輪候選是別的 collection → 直接換成本輪候選。
+3. **古典卡審核通過也被擋**：計畫迴圈的古典閘門只認 `how==='review-accepted'`，辨識 auto 又經 v4 審核 accept 的（古典重審 pv-045～050）全被擋，66 張。
+   改成 accepted()（v4）也放行、標 review-accepted。另 `pv-plan` 的 box-untouched（套裝盒沒熱度就不挑歌）對審核 accept 的卡（卡本身就是歌劇全曲／全集）
+   改取第一首 ≥90 秒正曲（box-first-real，10 張：Semiramide 序曲、Ring 萊茵黃金前奏、Webern Op.1、Goldberg Aria…）。
+- 結果：地圖 matched 19,746 → 19,887；狀態檔 unavailable 3,045 → 2,902（起點 3,865）；pv-check 全過、HEAD 40/40。
+- 仍擋著的 2 張（Coloured Balls《Ball Power》、Desmond Dekker《This Is Desmond Dekker》）：專輯對，但自動挑歌又挑到加收曲 → 交給試聽曲稽核處理（限原盤曲目）。
+
+## Spotify 已上線連結抽查（sp-031～035，200 張，sp3）（12-23 05:05 UTC）
+- 通過 196／200（judge 197、反方推翻 1）。主線處置（`sp-audit-fix.json`，sp-classical-fix.mjs 的 unlink 加了 fix 標記與封面覆寫）：
+  - Orhan Gencebay《Batsın Bu Dünya》（1976）：Spotify 2025 Remastered 10 首只有 2 首與 1976 Kervan 原盤（MB 5d78d1d1）重疊，同名不同選曲 → 撤連結。
+    KV 原本無鍵、封面是 w2 順手寫的 Spotify 圖 → 改成封面登記冊（edition-20261114，reviewed ok）的 1976 原版 Discogs 圖。
+  - Big Bill Broonzy《Sings Country Blues》（1957 Folkways）：連到的是另一張 8 首《Big Bill Broonzy Sings》（1956）→ 撤連結（封面原本就是 CAA 正確版，保留）。明天 API 搜尋重找。
+  - 左小祖咒《你知道東方在哪一邊》：原版雙 CD 18 首，Spotify 拆成上集／下集，連的是上集 → **保留**（同一張、發行商拆兩半，上集是最好的入口）。
+  - Silicon Scally《Crushed》：Spotify 只有 20/20 Vision 2021 年 6 首版（同錄音、卡片 2020 自發 15 首）→ **保留**（同名同錄音的正式廠牌版，比灰按鈕好）。
+- 抽查錯誤率 1%（2／200）。KV 讀回 2/2。
+- 封面順帶確認：前台 `resolveCardAssets` 是 `card_catalog.coverUrl || KV imageUrl`，店家校正過的封面優先，Spotify 連結換了不會改到卡面。
+
+## 試聽曲稽核：試聽曲是不是原盤的歌（12-23 05:00 UTC 起）
+- 起因：擴充版 collection 尾端的加收曲（單曲、session、demo）常在 Deezer 熱度勝出。抽查與上面兩張都是這型；Siouxsie《The Scream (Deluxe)》播的是〈Hong Kong Garden (John Peel Session)〉。
+- 範圍：本分支讓它上線的試聽 1,881 張（本輪寫的 1,064＋狀態檔過期放行 537＋YT 固定卡改播地圖 280）。
+- 機器層 `pv-trackcheck.mjs`：Deezer 找同名最短版本，Apple 前 S 首與它逐首同名（≥75%）→ 原盤範圍確定，試聽在範圍內＝in-original，不在＝replace（範圍內熱度最高）。
+- 判不出來（Deezer 沒有更短版本／找不到／曲序對不上）又有風險旗標（ed／var／late／rm-late）的 → `rv-trackitems.py` 出題 → workflow `media-gaps-track-audit.js`（judge＋反方，回 ok／replace＋位置／unsure）。
