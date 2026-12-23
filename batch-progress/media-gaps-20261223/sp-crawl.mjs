@@ -15,6 +15,8 @@ const readJsonl = f => fs.existsSync(D + f) ? fs.readFileSync(D + f, 'utf8').spl
 const resolved = new Set();
 for (const f of ['sp-wd.jsonl', 'sp-albums.jsonl', 'sp-search.jsonl']) for (const r of readJsonl(f)) if (r.found) resolved.add(r.kvKey);
 for (const r of readJsonl('sp-mb.jsonl')) if (r.url) resolved.add(r.kvKey);
+for (const r of readJsonl('sp-lb.jsonl')) if (r.found) resolved.add(r.kvKey);
+for (const f of fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) resolved.add(a.key);
 const done = new Set(readJsonl('sp-crawl.jsonl').map(r => r.kvKey));
 const alias = new Map();
 for (const r of readJsonl('identify.jsonl')) if (r.cls === 'auto') { const dz = r.best?.dz || r.dz; alias.set(r.kvKey, { titles: [dz?.title, r.best?.collectionName].filter(Boolean), artists: [dz?.artist, r.best?.artistName].filter(Boolean) }); }
@@ -23,6 +25,9 @@ const ids = new Map(); // card.artist → Set(artistId)
 const add = (artist, id) => { if (!id) return; if (!ids.has(artist)) ids.set(artist, new Set()); ids.get(artist).add(id); };
 const spa = fs.existsSync(D + 'sp-artists.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists.json', 'utf8')) : {};
 for (const [a, v] of Object.entries(spa)) if (v?.id) add(a, v.id);
+// Wikidata P1902（sp-wd-artists.mjs）：名字對得上卡片藝人的實體所列的 Spotify 藝人 ID（同名異人靠盤名＋專輯頁驗證擋）
+const wdA = fs.existsSync(D + 'sp-artists-wd.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists-wd.json', 'utf8')) : {};
+for (const [a, v] of Object.entries(wdA)) for (const id of v?.ids || []) add(a, id);
 for (const f of ['sp-wd.jsonl', 'sp-search.jsonl']) for (const r of readJsonl(f)) if (r.found) {
   const p = fs.existsSync(`${D}sp-pages/${r.id}.json`) ? JSON.parse(fs.readFileSync(`${D}sp-pages/${r.id}.json`, 'utf8')) : null;
   const vars = nameVariants(r.artist, aliases);

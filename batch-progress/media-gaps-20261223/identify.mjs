@@ -26,7 +26,7 @@ todo = todo.slice(0, LIMIT);
 console.log(`todo ${todo.length} (preview ${todo.filter(needPreview).length}), done ${done.size}`);
 
 // ── 節流（Deezer 50 次／5 秒；iTunes 遇 403 自動放慢）──
-function gate(ms) { let next = 0; const g = async () => { const now = Date.now(); const at = Math.max(now, next); next = at + g.gap; if (at > now) await sleep(at - now); }; g.gap = ms; return g; }
+function gate(ms) { let next = 0; const g = async () => { const now = Date.now(); const at = Math.max(now, next); next = at + g.gap; if (at > now) await sleep(at - now); }; g.gap = ms; g.cool = d => { next = Math.max(next, Date.now() + d); }; return g; }
 const IT_BASE = +(process.env.ITGAP || 420);
 const dzGate = gate(DZGAP), itGate = gate(IT_BASE);
 let dzCalls = 0, itCalls = 0, it403 = 0;
@@ -38,7 +38,8 @@ async function getJson(url, g, kind) {
       kind === 'dz' ? dzCalls++ : itCalls++;
       const r = await fetch(url, { signal: AbortSignal.timeout(25000), headers: { 'User-Agent': 'Mozilla/5.0 (media-gaps batch)' } });
       if (r.status === 403 || r.status === 429 || r.status >= 500) {
-        if (kind === 'it') { it403++; itGate.gap = Math.min(3000, Math.round(itGate.gap * 1.4)); }
+        // iTunes 403 是整個 IP 被擋約一分鐘：全體暫停 45 秒再放行（各請求各自重試只會把封鎖越拖越長；12-23 重啟後 403 一度三成）
+        if (kind === 'it') { it403++; itGate.gap = Math.min(3000, Math.round(itGate.gap * 1.4)); itGate.cool(45000); }
         throw new Error('http ' + r.status);
       }
       if (!r.ok) return { __status: r.status };
@@ -173,6 +174,8 @@ async function processCard(card) {
         .filter(h => h.c.cls !== 'none' && (rel(h.col.artistName) || titleMatch(album, h.col.collectionName)));
       hits.sort((p, q) => (q.c.cls === 'auto') - (p.c.cls === 'auto') || (titleMatch(album, q.col.collectionName) === 'exact') - (titleMatch(album, p.col.collectionName) === 'exact'));
       for (const h of hits.slice(0, 3)) {
+        // 已有候選、這筆又只是 review 級：只記盤名不查曲目（省 iTunes 額度；12-23 實測每張卡平均 7 次 iTunes、403 一成）
+        if (h.c.cls !== 'auto' && row.best) { row.cands.push({ src: 'search', sf, cls: h.c.cls, how: h.c.how ? h.c.how + '-search' : '', why: h.c.why, collectionId: String(h.col.collectionId), collectionName: h.col.collectionName, artistName: h.col.artistName, appleYear: yearOf(h.col.releaseDate), viewUrl: h.col.collectionViewUrl || '', note: 'not-looked-up' }); continue; }
         const lk = await it(`https://itunes.apple.com/lookup?id=${h.col.collectionId}&country=${sf}&entity=song&limit=200`);
         const tracks = appleTracks(lk?.results, h.col.collectionId);
         const cand = { src: 'search', sf, cls: h.c.cls, how: h.c.how ? h.c.how + '-search' : '', why: h.c.why, collectionId: String(h.col.collectionId), collectionName: h.col.collectionName, artistName: h.col.artistName, appleYear: yearOf(h.col.releaseDate), viewUrl: h.col.collectionViewUrl || '', nTracks: tracks.length };

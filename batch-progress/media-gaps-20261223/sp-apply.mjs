@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { titleMatch, normalize } from '../spotify-fill-20261106/match.mjs';
 import { spAlbum } from './sp-page.mjs';
+import { liveReplacement } from './sp-live.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const TAG = process.argv[2]; const DRY = process.argv.includes('--dry');
 if (!TAG) { console.error('usage: sp-apply.mjs <tag> [--dry]'); process.exit(1); }
@@ -18,6 +19,8 @@ const inv = new Map(JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8')).ma
 const rejected = new Set(JSON.parse(fs.readFileSync(D + '../spotify-fill-20261106/rejected.json', 'utf8')).map(r => r.key));
 const appliedBefore = new Set(fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(D + f, 'utf8')).map(x => x.key)));
 const verdicts = fs.existsSync(D + 'sp-verdicts.json') ? JSON.parse(fs.readFileSync(D + 'sp-verdicts.json', 'utf8')) : {};
+// 審核只因「可播市場 0（舊 ID）」退回的：專輯身分沒問題，找得到現行版就用現行版
+const zeroMk = new Set(fs.existsSync(D + 'sp-rejected-zero-markets.json') ? JSON.parse(fs.readFileSync(D + 'sp-rejected-zero-markets.json', 'utf8')) : []);
 // 每張卡收集所有來源的候選，完全同名優先、再依來源優先序；逐一驗證到第一個「頁面還在、台灣可播」的。
 const SRC_ORDER = ['search-upc', 'wikidata', 'artist-page', 'musicbrainz', 'artist-albums-api', 'listenbrainz', 'search-text'];
 const cands = new Map();
@@ -48,23 +51,36 @@ for (const [key, L] of cands) {
     if (!page || page.gone) { skipped.push({ ...p, why: 'page-gone' }); continue; }
     if (page.tw === false) { skipped.push({ ...p, why: 'not-in-TW' }); continue; }
     const v = verdicts[key], vid = rvId.get(key)?.id;
-    if (v && vid === p.id) {
-      if (v.verdict !== 'accept') { skipped.push({ ...p, why: 'review-reject ' + (v.reason || '').slice(0, 60) }); continue; }
+    const zeroRej = !!(v && vid === p.id && v.verdict !== 'accept' && zeroMk.has(key));
+    // 可播市場 0 的舊 ID：先找台灣可播的現行版；找不到時，曲目能轉連結（本機市場 ≥80% 可播）才沿用舊 ID，否則跳過
+    let use = page, relive = null;
+    if (page.markets === 0) {
+      const pp = await spAlbum(p.id, { needPlayable: true });
+      relive = await liveReplacement(pp, card);
+      if (relive) use = relive;
+      else if (zeroRej || !(pp.play >= 0.8)) { skipped.push({ ...p, why: `dead-id markets 0 play ${pp.play}` }); continue; }
+    }
+    // 裁定只對出題時那一個 id 有效：舊 ID 或（換成現行版後再審的）現行版 ID
+    if (v && (vid === p.id || (relive && vid === relive.id))) {
+      if (v.verdict !== 'accept' && !(zeroRej && relive && vid === p.id)) { skipped.push({ ...p, why: 'review-reject ' + (v.reason || '').slice(0, 60) }); continue; }
+      // 審過的是舊 ID、現行版只有版本後綴相符：不自動換（極少數，記下來）
+      if (relive && vid === p.id && relive.how !== 'exact') { skipped.push({ ...p, why: `relive-edition ${relive.id} ${relive.name}` }); continue; }
     } else {
       // 高風險 → 交審核（2026-12-23：版本後綴放太寬，冨田勲 Planets→2011 重錄 Ultimate Edition、Silent Hill→另一款遊戲原聲、Ravel Bolero→2025 電影原聲）
       const flags = [];
-      if (p.how !== 'exact') flags.push(p.how.includes('prefix') ? 'artist-prefix' : 'edition-suffix');
+      const howUse = relive ? (titleMatch(card.album, use.name) === 'exact' ? 'exact' : 'edition') : p.how;
+      if (howUse !== 'exact') flags.push(howUse.includes('prefix') ? 'artist-prefix' : 'edition-suffix');
       const self = normalize(card.album) === normalize(card.artist) || normalize(card.artist).length <= 4 || normalize(card.album).length <= 3;
-      if (self && card.year && page.year && Math.abs(page.year - card.year) > 2) flags.push('self-titled-or-short-name-year-gap');
-      if (page.type === 'COMPILATION' && !isComp(card.album)) flags.push('compilation-type');
+      if (self && card.year && use.year && Math.abs(use.year - card.year) > 2) flags.push('self-titled-or-short-name-year-gap');
+      if (use.type === 'COMPILATION' && !isComp(card.album)) flags.push('compilation-type');
       if (card.year && card.year < 1940) flags.push('pre-1940-card (classical work?)');
-      if (flags.length) { risky.push({ k: key, card: `${card.artist} — ${card.album} (${card.year})`, spotify: `${(page.artists || []).map(a => a.name).join(', ')} — ${page.name} (${page.date?.year || page.year}, ${page.type}, ${page.n} 軌, 台灣可播 ${page.tw})`, id: p.id, flags: flags.join(', '), via: p.via }); done = true; break; }
+      if (flags.length) { risky.push({ k: key, card: `${card.artist} — ${card.album} (${card.year})`, spotify: `${(use.artists || []).map(a => a.name).join(', ')} — ${use.name} (${use.date?.year || use.year}, ${use.type}, ${use.n} 軌, 台灣可播 ${use.tw})`, id: use.id, flags: flags.join(', ') + (relive ? `, relive (原候選 ${p.id} 是舊 ID)` : ''), via: p.via }); done = true; break; }
     }
-    if (p.how !== 'reviewed' && !titleMatch(card.album, page.name) && !p.how?.startsWith?.('alias')) {
-      if (![...SRC_ORDER].includes(p.via) || !p.how) { skipped.push({ ...p, why: 'title-recheck ' + page.name }); continue; }
+    if (p.how !== 'reviewed' && !titleMatch(card.album, use.name) && !p.how?.startsWith?.('alias') && !relive) {
+      if (![...SRC_ORDER].includes(p.via) || !p.how) { skipped.push({ ...p, why: 'title-recheck ' + use.name }); continue; }
     }
     pick.set(key, p);
-    plan.push({ key, artist: card.artist, album: card.album, kv: card.spotify, url: 'https://open.spotify.com/album/' + p.id, id: p.id, spName: page.name, spYear: page.year, spArtists: page.artists.map(a => a.name), via: p.via, how: p.how, img: page.img });
+    plan.push({ key, artist: card.artist, album: card.album, kv: card.spotify, url: 'https://open.spotify.com/album/' + use.id, id: use.id, spName: use.name, spYear: use.year, spArtists: use.artists.map(a => a.name), via: p.via + (relive ? '+relive' : ''), how: p.how, img: use.img, ...(relive ? { relivedFrom: p.id } : {}), ...(use.markets === 0 ? { relinked: true } : {}) });
     done = true; break;
   }
 }

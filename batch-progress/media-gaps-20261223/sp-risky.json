@@ -1,2170 +1,826 @@
 [
  {
-  "k": "cover6:佐藤博|awakening",
-  "card": "佐藤博 — Awakening (1982)",
-  "spotify": "Hiroshi Sato — Awakening (Special Edition) (1982, ALBUM, 20 軌, 台灣可播 true)",
-  "id": "1IYeEoz9qkEJL9zYTotjEq",
+  "k": "cover6:michael chapman|fully qualified survivor",
+  "card": "Michael Chapman — Fully Qualified Survivor (1970)",
+  "spotify": "Michael Chapman — Fully Qualified Survivor (2011 Remaster) (1970, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "2ryQfY3BtpyRvF9Gx8kqb8",
   "flags": "edition-suffix",
-  "via": "search-text"
+  "via": "listenbrainz"
  },
  {
-  "k": "cover6:冨田勲|the planets",
-  "card": "冨田勲 — The Planets (1976)",
-  "spotify": "Isao Tomita — The Planets (Ultimate Edition) (2011, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "2mcEsrXvNsUUwfVplUdCLc",
+  "k": "cover6:tír na nóg|tír na nóg",
+  "card": "Tír na nÓg — Tír na nÓg (1971)",
+  "spotify": "Tír na nÓg — Tír Na NÓg (2012 Remaster) (1971, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "0R8VgaHtEFpPIHnIZtIyqs",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:christy moore|prosperous",
+  "card": "Christy Moore — Prosperous (1972)",
+  "spotify": "Christy Moore — Prosperous (Remastered 2020) (1972, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "7xG8X1ZJXxh09uBOEdCyZB",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:alela diane|the pirate's gospel",
+  "card": "Alela Diane — The Pirate's Gospel (2004)",
+  "spotify": "Alela Diane — The Pirate's Gospel (Deluxe Edition) (2018, ALBUM, 21 軌, 台灣可播 true)",
+  "id": "1rxMCeSrBGC5qf9di9gOJ6",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:char|char",
+  "card": "Char — Char (1976)",
+  "spotify": "Char — Char (1994, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "0liWC3GC1Foz0GrsbclIlB",
+  "flags": "self-titled-or-short-name-year-gap, relive (原候選 1YwI8GobyuUmdxaOLIODKp 是舊 ID)",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:john coltrane|both directions at once: the lost album",
+  "card": "John Coltrane — Both Directions at Once: The Lost Album (2018)",
+  "spotify": "John Coltrane — Both Directions At Once: The Lost Album (Deluxe Version) (2018, ALBUM, 14 軌, 台灣可播 true)",
+  "id": "0NSRgubfAJoYv2kvVAcRKy",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:grant green|matador",
+  "card": "Grant Green — Matador (1979)",
+  "spotify": "Grant Green — The Matador (2003, ALBUM, 5 軌, 台灣可播 true)",
+  "id": "7bwTHGG3dR2cwMFQjEVH9s",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:sonny stitt|stitt plays bird",
+  "card": "Sonny Stitt — Stitt Plays Bird (1964)",
+  "spotify": "Sonny Stitt — Stitt Plays Bird (Remastered Version) (1964, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "1MXypNppCEPqKRxDhGbVxh",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:jimmy smith|bashin': the unpredictable jimmy smith",
+  "card": "Jimmy Smith — Bashin': The Unpredictable Jimmy Smith (1962)",
+  "spotify": "Jimmy Smith — Bashin': The Unpredictable Jimmy Smith (Expanded Edition) (1962, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "34SD5R6dsyvxAzhohq2gxB",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:gladys knight & the pips|i feel a song",
+  "card": "Gladys Knight & the Pips — I Feel a Song (1974)",
+  "spotify": "Gladys Knight & The Pips — I Feel A Song (Expanded Edition) (1974, ALBUM, 17 軌, 台灣可播 true)",
+  "id": "5uWDMnff1U4NZ4pjJOuR2S",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:teena marie|lady t",
+  "card": "Teena Marie — Lady T (1980)",
+  "spotify": "Teena Marie — Lady T (Expanded Edition) (1980, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "4U0XSBp2dWNCD0aFl7oLTz",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:new edition|heart break",
+  "card": "New Edition — Heart Break (1988)",
+  "spotify": "New Edition — Heart Break (Expanded Edition) (1988, ALBUM, 30 軌, 台灣可播 true)",
+  "id": "3RRUuxiRkMYDfditssX33C",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:p-funk all stars|urban dancefloor guerillas",
+  "card": "P-Funk All Stars — Urban Dancefloor Guerillas (1983)",
+  "spotify": "P-Funk All Stars — Urban Dancefloor Guerillas (Expanded Edition) (1984, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "6fHGGxVizWx4zsW8yR7aAU",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:kool & the gang|the force",
+  "card": "Kool & the Gang — The Force (1977)",
+  "spotify": "Kool & The Gang — The Force (Expanded Edition) (1977, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "0B4JHePH0igA2r2evczSqd",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:gq|disco nights",
+  "card": "GQ — Disco Nights (1979)",
+  "spotify": "G.Q. — Disco Nights (Expanded Edition) (1979, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "3hZXGYoUqaktwXViYqKhFN",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:odyssey|odyssey",
+  "card": "Odyssey — Odyssey (1977)",
+  "spotify": "Odyssey — Odyssey (Expanded Edition) (1977, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "1uXAM1SMOvZqP198Xnfda6",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:trouble funk|in times of trouble",
+  "card": "Trouble Funk — In Times of Trouble (1983)",
+  "spotify": "Trouble Funk — In Times Of Trouble (Remastered) (2011, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "3GLGI40JfOiaOypo4nh617",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:shed|shedding the past",
+  "card": "Shed — Shedding the Past (2008)",
+  "spotify": "Shed — Shedding the Past (2016, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "4GESV4uUxwWj3RnMXcvJeU",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:speedy j|ginger",
+  "card": "Speedy J — Ginger (1993)",
+  "spotify": "Speedy J — Ginger (Remastered 2021) (1992, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "2dt8WtyEyqJY0rTOUEMgEV",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:james ruskin|point 2",
+  "card": "James Ruskin — Point 2 (2000)",
+  "spotify": "James Ruskin — Point 2 (2019 Remaster) (2000, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "6UP8QZFE8709Y3zuTQ1c4Z",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:dj koze|kosi comes around",
+  "card": "DJ Koze — Kosi Comes Around (2005)",
+  "spotify": "DJ Koze — Kosi Comes Around (Deluxe Version) (2013, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "7uucOxo1Cx0Zj3PW29NE6i",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:inu|メシ喰うな!",
+  "card": "INU — メシ喰うな! (1981)",
+  "spotify": "Inu — メシ喰うな！ (2015, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "28MsIH2YrtL5ylRNo55iiL",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:flipper’s guitar|three cheers for our side〜海へ行くつもりじゃなかった",
+  "card": "Flipper’s Guitar — Three Cheers for Our Side〜海へ行くつもりじゃなかった (1989)",
+  "spotify": "Flipper's Guitar — THREE CHEERS FOR OUR SIDE～海へ行くつもりじゃなかった～ (Remastered 2006) (1989, ALBUM, 13 軌, 台灣可播 true)",
+  "id": "30oIEiAoaFCFg5ZPPFD4Nb",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:l'arc〜en〜ciel|ark",
+  "card": "L'Arc〜en〜Ciel — ark (1999)",
+  "spotify": "L'Arc-en-Ciel — ark (Remastered 2022) (1998, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "1yswv9nJISyhKOisp0buDe",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:small faces|small faces",
+  "card": "Small Faces — Small Faces (1966)",
+  "spotify": "Small Faces — Small Faces (Deluxe Edition) (1966, ALBUM, 30 軌, 台灣可播 true)",
+  "id": "5x1nkchgXGSztREWo1aK4I",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:led zeppelin|presence",
+  "card": "Led Zeppelin — Presence (1976)",
+  "spotify": "Led Zeppelin — Presence (Remaster) (1976, ALBUM, 7 軌, 台灣可播 true)",
+  "id": "3uhD8hNpb0m3iIZ18RHH5u",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:gamma ray|land of the free",
+  "card": "Gamma Ray — Land of the Free (1995)",
+  "spotify": "Gamma Ray — Land of the Free (Anniversary Edition) (2017, ALBUM, 20 軌, 台灣可播 true)",
+  "id": "02oXxxtb2oI2Gc9OnSD1jA",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:the jayhawks|hollywood town hall",
+  "card": "The Jayhawks — Hollywood Town Hall (1992)",
+  "spotify": "The Jayhawks — Hollywood Town Hall (Expanded Edition) (1992, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "7oXVB3A0tFx7lWnn9UmAur",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:alice cooper|killer",
+  "card": "Alice Cooper — Killer (1971)",
+  "spotify": "Alice Cooper — Killer (Expanded & Remastered) (1971, ALBUM, 21 軌, 台灣可播 true)",
+  "id": "3aGHBWrzv5f3bmdeD1DADz",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:the sugarhill gang|sugarhill gang",
+  "card": "The Sugarhill Gang — Sugarhill Gang (1980)",
+  "spotify": "The Sugarhill Gang — The Sugarhill Gang - 30th Anniversary Edition (Expanded Version) (2010, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "5UairYwDKi0lsi82mHqAWm",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:whodini|escape",
+  "card": "Whodini — Escape (1984)",
+  "spotify": "Whodini — Escape (Expanded Edition) (2017, ALBUM, 17 軌, 台灣可播 true)",
+  "id": "0wXylkn9taeEjiiac1S2zU",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:lord finesse & dj mike smooth|funky technician",
+  "card": "Lord Finesse & DJ Mike Smooth — Funky Technician (1990)",
+  "spotify": "Lord Finesse — Funky Technician (1990, ALBUM, 13 軌, 台灣可播 true)",
+  "id": "3EybHkODqu3wEe15t38c2U",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:wiz khalifa|kush & orange juice",
+  "card": "Wiz Khalifa — Kush & Orange Juice (2010)",
+  "spotify": "Wiz Khalifa — Kush & Orange Juice (15th Anniversary) (2025, ALBUM, 20 軌, 台灣可播 true)",
+  "id": "7b0dTwAi3NXFg74CW1SFdk",
+  "flags": "edition-suffix, relive (原候選 7aqnaqbRYSb6UU2RZo55fT 是舊 ID)",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:phyllis dillon|one life to live",
+  "card": "Phyllis Dillon — One Life to Live (1972)",
+  "spotify": "Phyllis Dillon — One Life to Live (Expanded Version) (1972, ALBUM, 28 軌, 台灣可播 true)",
+  "id": "60BHEQHVN6213VZndkiI4Q",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:lucky dube|prisoner",
+  "card": "Lucky Dube — Prisoner (1989)",
+  "spotify": "Lucky Dube — Prisoner (Remastered 2012) (1989, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "2TNKBasGRDFrjXPErLQgtt",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:nino rota|il casanova di federico fellini",
+  "card": "Nino Rota — Il Casanova di Federico Fellini (1977)",
+  "spotify": "Nino Rota — Il Casanova di Federico Fellini (Original Motion Picture Soundtrack) (1997, ALBUM, 19 軌, 台灣可播 null)",
+  "id": "7JxrbqBFMYFAkO06EKIgfm",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:helene fischer|helene fischer",
+  "card": "Helene Fischer — Helene Fischer (2017)",
+  "spotify": "Helene Fischer — Helene Fischer (Deluxe Version) (2017, ALBUM, 24 軌, 台灣可播 true)",
+  "id": "5xCP0uiTwilsEQpnnQQZuR",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:frank sinatra|watertown",
+  "card": "Frank Sinatra — Watertown (1970)",
+  "spotify": "Frank Sinatra — Watertown (Deluxe Edition / 2022 Mix) (1970, ALBUM, 18 軌, 台灣可播 true)",
+  "id": "1r6CYUhkI07HNT5ONg6AqL",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:toumani diabaté & ballaké sissoko|new ancient strings",
+  "card": "Toumani Diabaté & Ballaké Sissoko — New Ancient Strings (1999)",
+  "spotify": "Toumani Diabaté — New Ancient Strings (1999, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "4QYwF3SPWWDwoiS8SnKX4X",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:wynton marsalis|black codes (from the underground)",
+  "card": "Wynton Marsalis — Black Codes (From the Underground) (1985)",
+  "spotify": "Wynton Marsalis — Black Codes (From The Underground) [2023 Remaster] (1985, ALBUM, 7 軌, 台灣可播 true)",
+  "id": "3yjPy557Rtupp0nxIJ7uZt",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:pan sonic|a",
+  "card": "Pan Sonic — A (1999)",
+  "spotify": "Pan Sonic — A (2009, ALBUM, 17 軌, 台灣可播 true)",
+  "id": "6dE4WLQIwx4Z9lhy0uxfiW",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:sampaguita|sampaguita",
+  "card": "Sampaguita — Sampaguita (1978)",
+  "spotify": "Sampaguita — Sampaguita (2009, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "24TgQUBAF0b4RV6I8G4pQy",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:film|zona sumraka",
+  "card": "Film — Zona sumraka (1982)",
+  "spotify": "Film — Zona Sumraka (2023, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "2cnsTBeMPnDnQrm5NF13YC",
+  "flags": "self-titled-or-short-name-year-gap, relive (原候選 5mwcYpHEIzAjf1wsukDoHo 是舊 ID)",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:michal prokop & framus five|město er",
+  "card": "Michal Prokop & Framus Five — Město ER (1971)",
+  "spotify": "Michal Prokop — Město Er (1971, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "2JvoVTp5sD9BniwwGUdohG",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:brainticket|cottonwoodhill",
+  "card": "Brainticket — Cottonwoodhill (1971)",
+  "spotify": "Brainticket — Cottonwoodhill (2013 Remaster) (2013, ALBUM, 4 軌, 台灣可播 true)",
+  "id": "141Ss6mGivtZpTMt4eN4Q8",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:coloured balls|ball power",
+  "card": "Coloured Balls — Ball Power (1973)",
+  "spotify": "Coloured Balls — Ball Power (Remastered) (1973, ALBUM, 16 軌, 台灣可播 true)",
+  "id": "2KMELBUjq72UQw7FrGoDWg",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:weidorje|weidorje",
+  "card": "Weidorje — Weidorje (1978)",
+  "spotify": "Weidorje — Weidorje (2009, ALBUM, 5 軌, 台灣可播 true)",
+  "id": "1r6Ka4P0lSPeklmyhRBMiY",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:irish coffee|irish coffee",
+  "card": "Irish Coffee — Irish Coffee (1971)",
+  "spotify": "Irish Coffee — Irish Coffee (2004, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "091lPJQBnZvwbFAFROHXwQ",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:memphis jug band|memphis jug band",
+  "card": "Memphis Jug Band — Memphis Jug Band (1981)",
+  "spotify": "Memphis Jug Band — Memphis Jug Band (1990, ALBUM, 23 軌, 台灣可播 true)",
+  "id": "6NWCYDoMPbokeBNAXY4nc5",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:woo|whichever way you are going, you are going wrong",
+  "card": "Woo — Whichever Way You Are Going, You Are Going Wrong (1982)",
+  "spotify": "Woo — Whichever Way You Are Going, You Are Going Wrong (Expanded Edition) (2026, ALBUM, 22 軌, 台灣可播 true)",
+  "id": "0Wxz1lNFUT6OeS8FpBBJVe",
   "flags": "edition-suffix, self-titled-or-short-name-year-gap",
-  "via": "search-text"
+  "via": "listenbrainz"
  },
  {
-  "k": "cover6:關淑怡|冬戀",
-  "card": "關淑怡 — 冬戀 (1989)",
-  "spotify": "Shirley Kwan — 冬戀 (Remastered 2019) (1989, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "1I9VVM1sfaqVZxWOhrM3uT",
+  "k": "cover6:conrad schnitzler|rot",
+  "card": "Conrad Schnitzler — Rot (1973)",
+  "spotify": "Conrad Schnitzler — Rot (2012, ALBUM, 3 軌, 台灣可播 true)",
+  "id": "6WGygbOBu8it5CycM1oUfG",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:deux filles|silence & wisdom",
+  "card": "Deux Filles — Silence & Wisdom (1982)",
+  "spotify": "Deux Filles — Silence & Wisdom (Remastered) (1982, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "0JCvbWETwmTcjlVyfT2KRn",
   "flags": "edition-suffix",
-  "via": "search-text"
+  "via": "listenbrainz"
  },
  {
-  "k": "cover6:坂本龍一|b-2 unit",
-  "card": "坂本龍一 — B-2 Unit (1980)",
-  "spotify": "Ryuichi Sakamoto — B-2 Unit (2019 Remastering) (2019, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "4YR25C97afN2M0zeHVbelI",
+  "k": "cover6:河野康弘|ローマ・イン・ザ・レイン",
+  "card": "河野康弘 — ローマ・イン・ザ・レイン (1984)",
+  "spotify": "河野康弘 — ローマ・イン・ザ・レイン (2019, SINGLE, 5 軌, 台灣可播 true)",
+  "id": "611DpRjOhxXXNml5eol8fM",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:demon fuzz|afreaka!",
+  "card": "Demon Fuzz — Afreaka! (1970)",
+  "spotify": "Demon Fuzz — Afreaka! (Expanded Version) (2004, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "7BNkvpv44NRKzYYSzVajw2",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:sympathy nervous|sympathy nervous",
+  "card": "Sympathy Nervous — Sympathy Nervous (1980)",
+  "spotify": "Sympathy Nervous — Sympathy Nervous (Remastered) (1980, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "2Hh5KFmjgYij8gDoOWiuEN",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:chris mcgregor's brotherhood of breath|chris mcgregor's brotherhood of breath",
+  "card": "Chris McGregor's Brotherhood of Breath — Chris McGregor's Brotherhood of Breath (1971)",
+  "spotify": "Chris McGregor's Brotherhood Of Breath — Chris Mcgregor's Brotherhood of Breath (2007, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "5AFmh7BZAAFSDteA9v2kPE",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:julie tippetts|sunset glow",
+  "card": "Julie Tippetts — Sunset Glow (1975)",
+  "spotify": "Julie Tippetts — Sunset Glow (2022 Remaster) (1975, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "43ub4iiTfDZO2h4MrLboaI",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:phil keaggy|what a day",
+  "card": "Phil Keaggy — What a Day (1973)",
+  "spotify": "Phil Keaggy — What a Day (40th Anniversary) (2014, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "5a4qPeGndzejlltUXFnFTk",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:lamb|lamb iii",
+  "card": "Lamb — Lamb III (1976)",
+  "spotify": "Lamb — Lamb III (2011, ALBUM, 13 軌, 台灣可播 true)",
+  "id": "4mE5b0lOCrnbPAYRuWoLjU",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:daniel amos|shotgun angel",
+  "card": "Daniel Amos — Shotgun Angel (1977)",
+  "spotify": "Daniel Amos — Shotgun Angel (Collector's Edition) (2011, ALBUM, 39 軌, 台灣可播 true)",
+  "id": "2ZLxcW9k9P4uUmGYwC7WCc",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:the pilgrim travelers|look up!",
+  "card": "The Pilgrim Travelers — Look Up! (1957)",
+  "spotify": "The Pilgrim Travelers — Look Up! (Remastered 2022) (1985, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "2HZA5o62HUelrVCZOMEHV5",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:električni orgazam|električni orgazam",
+  "card": "Električni Orgazam — Električni orgazam (1981)",
+  "spotify": "Elektricni Orgazam — Elektricni Orgazam (2005, ALBUM, 16 軌, 台灣可播 true)",
+  "id": "594SOWOSPdUg62DzA2ycZl",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:maxophone|maxophone",
+  "card": "Maxophone — Maxophone (1975)",
+  "spotify": "Maxophone — Maxophone - Ita Version (2009, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "2ANyO7tZgN5uS2uIqX9hS8",
   "flags": "edition-suffix, self-titled-or-short-name-year-gap",
-  "via": "search-text"
+  "via": "listenbrainz"
  },
  {
-  "k": "cover6:竹内まりや|quiet life",
-  "card": "竹内まりや — Quiet Life (1992)",
-  "spotify": "Mariya Takeuchi — Quiet Life (30th Anniversary Edition; 2022 Remaster) (1992, ALBUM, 17 軌, 台灣可播 true)",
-  "id": "6HSiOQVxo7HrYf05PcLC0S",
+  "k": "cover6:the legendary pink dots|curse",
+  "card": "The Legendary Pink Dots — Curse (1983)",
+  "spotify": "The Legendary Pink Dots — Curse (2021 Remaster) (2021, ALBUM, 13 軌, 台灣可播 true)",
+  "id": "0UzUitbYgARU8c7tfTEeNk",
   "flags": "edition-suffix",
-  "via": "search-upc"
+  "via": "listenbrainz"
  },
  {
-  "k": "cover6:蔡琴|蔡琴老歌",
-  "card": "蔡琴 — 蔡琴老歌 (1985)",
-  "spotify": "Tsai Chin — 蔡琴老歌 (2003, ALBUM, 32 軌, 台灣可播 true)",
-  "id": "5ZzzY5grOHm81DghPtoA8m",
+  "k": "cover6:attrition|the attrition of reason",
+  "card": "Attrition — The Attrition of Reason (1984)",
+  "spotify": "Attrition — The Attrition of Reason (Remastered) (1984, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "2MRWI3Ou3SxFjkP7wzbx2H",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:pylon|chomp",
+  "card": "Pylon — Chomp (1983)",
+  "spotify": "Pylon — Chomp (Remastered) (1983, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "0QOaUj1Rs96z0RMF5dSgE7",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:blind lemon jefferson|blind lemon jefferson",
+  "card": "Blind Lemon Jefferson — Blind Lemon Jefferson (1974)",
+  "spotify": "Blind Lemon Jefferson — Blind Lemon Jefferson (1992, ALBUM, 25 軌, 台灣可播 true)",
+  "id": "7rcn2N6vVZQxBL3sM8QiM1",
   "flags": "self-titled-or-short-name-year-gap",
-  "via": "search-upc"
+  "via": "listenbrainz"
  },
  {
-  "k": "cover6:江蕙|半醉半清醒",
-  "card": "江蕙 — 半醉半清醒 (1999)",
-  "spotify": "Jody Chiang — 半醉半清醒 (2002, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4K15m2Jj8fDPVdscPms4Zh",
+  "k": "cover6:celia cruz & johnny pacheco|tremendo caché",
+  "card": "Celia Cruz & Johnny Pacheco — Tremendo caché (1975)",
+  "spotify": "Celia Cruz — Tremendo Cache (1975, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "1Wbmg5TqfFELODTlgeihcN",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:disasterpeace|fez: original soundtrack",
+  "card": "Disasterpeace — FEZ: Original Soundtrack (2012)",
+  "spotify": "Disasterpeace — FEZ (Original Game Soundtrack) (2012, ALBUM, 26 軌, 台灣可播 true)",
+  "id": "53t27Vjh6flQYgzXouSrX2",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:christopher larkin|hollow knight",
+  "card": "Christopher Larkin — Hollow Knight (2017)",
+  "spotify": "Christopher Larkin — Hollow Knight (Original Soundtrack) (2017, ALBUM, 26 軌, 台灣可播 true)",
+  "id": "4XgGOMRY7H4hl6OQi5wb2Z",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:die toten hosen|opel-gang",
+  "card": "Die Toten Hosen — Opel-Gang (1983)",
+  "spotify": "Die Toten Hosen — Opel-Gang (Deluxe-Edition mit Bonus-Tracks) (1983, ALBUM, 30 軌, 台灣可播 true)",
+  "id": "30soTinOAmFjRg67SqnDfh",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:trio|trio",
+  "card": "Trio — Trio (1981)",
+  "spotify": "Trio — Trio (Deluxe Edition) (1981, ALBUM, 31 軌, 台灣可播 true)",
+  "id": "57VnGDMLpZZhV8yHFZn4mF",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:g.i.s.m.|detestation",
+  "card": "G.I.S.M. — DETESTATION (1983)",
+  "spotify": "G.I.S.M. — Detestation (2020, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "4pZscEbJRGFTJzz6gx5Znv",
   "flags": "self-titled-or-short-name-year-gap",
-  "via": "search-upc"
+  "via": "listenbrainz"
  },
  {
-  "k": "cover6:黑豹樂隊|光芒之神",
-  "card": "黑豹樂隊 — 光芒之神 (1993)",
-  "spotify": "黑豹乐队 — 光芒之神 (2025, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "3PfnyxpNOANWZd0IRX1Wcd",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "search-upc"
- },
- {
-  "k": "cover6:cedar walton|cedar!",
-  "card": "Cedar Walton — Cedar! (1967)",
-  "spotify": "Cedar Walton — Cedar! (Remastered 1990) (1967, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "0TQXUNupzbowYm1ZJhs57I",
-  "flags": "edition-suffix",
-  "via": "search-text"
- },
- {
-  "k": "cover6:francis bebey|african electronic music 1975-1982",
-  "card": "Francis Bebey — African Electronic Music 1975-1982 (2012)",
-  "spotify": "Francis Bebey — African Electronic Music 1975-1982 (2012, COMPILATION, 14 軌, 台灣可播 true)",
-  "id": "72ouHPkp2tWBSxvH2UguY4",
-  "flags": "compilation-type",
-  "via": "search-upc"
- },
- {
-  "k": "cover6:makoto matsushita|first light",
-  "card": "Makoto Matsushita — First Light (1981)",
-  "spotify": "Makoto Matsushita — FIRST LIGHT (+1; 2018 Remaster) (1982, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "6iHAKqapZLwgw9yIrVgsUT",
-  "flags": "edition-suffix",
-  "via": "search-text"
- },
- {
-  "k": "cover6:indigo girls|indigo girls",
-  "card": "Indigo Girls — Indigo Girls (1989)",
-  "spotify": "Indigo Girls — Indigo Girls (Expanded Edition) (1989, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "1rkuKm5mDoauq9XKjRV94x",
-  "flags": "edition-suffix",
-  "via": "search-text"
- },
- {
-  "k": "cover6:maurice ravel|bolero",
-  "card": "Maurice Ravel — Bolero (1928)",
-  "spotify": "Maurice Ravel — Boléro (Original Motion Picture Soundtrack) (2025, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "6h952VfHGIVzLO6y4xaFjW",
-  "flags": "edition-suffix, pre-1940-card (classical work?)",
-  "via": "search-upc"
- },
- {
-  "k": "cover6:édith piaf|édith piaf",
-  "card": "Édith Piaf — Édith Piaf (1953)",
-  "spotify": "Édith Piaf — Edith Piaf (2017, COMPILATION, 23 軌, 台灣可播 true)",
-  "id": "5wgjfKINA5OFslTkEbTo7g",
-  "flags": "self-titled-or-short-name-year-gap, compilation-type",
-  "via": "search-text"
- },
- {
-  "k": "cover6:instant funk|instant funk",
-  "card": "Instant Funk — Instant Funk (1979)",
-  "spotify": "Instant Funk — Instant Funk (2012, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "0H7OW7HacjXqLNtEUCdqVB",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "search-upc"
- },
- {
-  "k": "cover6:john ogdon|sorabji: opus clavicembalisticum",
-  "card": "John Ogdon — Sorabji: Opus Clavicembalisticum (1989)",
-  "spotify": "Kaikhosru Sorabji — Sorabji: Opus Clavicembalisticum (2004 Remaster) (2004, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "2mpoEQi9NR1ZoZJDMKuS7S",
-  "flags": "edition-suffix",
-  "via": "search-upc"
- },
- {
-  "k": "cover6:sister rosetta tharpe|gospel train",
-  "card": "Sister Rosetta Tharpe — Gospel Train (1956)",
-  "spotify": "Sister Rosetta Tharpe — Gospel Train (Expanded Edition) (1956, ALBUM, 17 軌, 台灣可播 true)",
-  "id": "3OGOZW8wCyD0zj254FZ0Ei",
-  "flags": "edition-suffix",
-  "via": "search-text"
- },
- {
-  "k": "cover6:furry lewis|back on my feet again",
-  "card": "Furry Lewis — Back on My Feet Again (1961)",
-  "spotify": "Furry Lewis — Back On My Feet Again (Remastered 2025) (2025, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "1Z36t45M4tzumGckwlQPfh",
-  "flags": "edition-suffix",
-  "via": "search-text"
- },
- {
-  "k": "cover6:albert collins|cold snap",
-  "card": "Albert Collins — Cold Snap (1986)",
-  "spotify": "Albert Collins — Cold Snap (2022 Remastered Version) (1986, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "5iKjKMhPQYleU7ypJYoi1b",
-  "flags": "edition-suffix",
-  "via": "search-text"
- },
- {
-  "k": "cover6:bobby rush|porcupine meat",
-  "card": "Bobby Rush — Porcupine Meat (2016)",
-  "spotify": "Bobby Rush — Porcupine Meat (Deluxe Edition) (2026, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "70zDhI5vio4TZkiBK9o6zL",
-  "flags": "edition-suffix",
-  "via": "search-text"
- },
- {
-  "k": "cover6:spandau ballet|true",
-  "card": "Spandau Ballet — True (1983)",
-  "spotify": "Spandau Ballet — True (Special Edition) (1983, ALBUM, 22 軌, 台灣可播 true)",
-  "id": "2iGwIUZh0tNkhOtqoo812B",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:lizzo|cuz i love you",
-  "card": "Lizzo — Cuz I Love You (2019)",
-  "spotify": "Lizzo — Cuz I Love You (Super Deluxe) (2019, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "7hBV0wo7cDHZQLYnuOJ312",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:kesha|animal",
-  "card": "Kesha — Animal (2010)",
-  "spotify": "Kesha — Animal (Expanded Edition) (2010, ALBUM, 18 軌, 台灣可播 true)",
-  "id": "6fpLLJsDSSAlToEDW2jv4F",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:iron maiden|seventh son of a seventh son",
-  "card": "Iron Maiden — Seventh Son of a Seventh Son (1988)",
-  "spotify": "Iron Maiden — Seventh Son Of A Seventh Son (1998 Remastered Edition) (1988, ALBUM, 8 軌, 台灣可播 null)",
-  "id": "7cdDal1Z1YFYfqH2nFGOJa",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:queensrÿche|rage for order",
-  "card": "Queensrÿche — Rage for Order (1986)",
-  "spotify": "Queensrÿche — Rage For Order (Remastered) [Expanded Edition] (1986, COMPILATION, 15 軌, 台灣可播 true)",
-  "id": "4bcTrCj8wfKsFMv8O0NwDe",
-  "flags": "edition-suffix, compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:run-d.m.c.|king of rock",
-  "card": "Run-D.M.C. — King of Rock (1985)",
-  "spotify": "Run–D.M.C. — King Of Rock (Expanded Edition) (1985, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "57FQTvThrTFPrGPAvZCjw6",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:run-d.m.c.|down with the king",
-  "card": "Run-D.M.C. — Down With the King (1993)",
-  "spotify": "Run–D.M.C. — Down With The King (1993, COMPILATION, 15 軌, 台灣可播 true)",
-  "id": "26gFD7tL928WDDcse3rPls",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:creedence clearwater revival|creedence clearwater revival",
-  "card": "Creedence Clearwater Revival — Creedence Clearwater Revival (1968)",
-  "spotify": "Creedence Clearwater Revival — Creedence Clearwater Revival (40th Anniversary Edition) (1968, ALBUM, 12 軌, 台灣可播 null)",
-  "id": "2ikV5ziCXmpwP9F5ZK6Frx",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:geto boys|making trouble",
-  "card": "Geto Boys — Making Trouble (1988)",
-  "spotify": "Geto Boys — Making Trouble (Explicit) (1988, ALBUM, 11 軌, 台灣可播 null)",
-  "id": "71x9X1YvjTadZIahZnM8Vk",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:booker t. & the mg’s|mclemore avenue",
-  "card": "Booker T. & the MG’s — McLemore Avenue (1970)",
-  "spotify": "Booker T. & the M.G.'s — McLemore Avenue (Stax Remasters) (1970, ALBUM, 10 軌, 台灣可播 null)",
-  "id": "0HXphS342SWHbRQJpvjLzv",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:bonnie raitt|bonnie raitt",
-  "card": "Bonnie Raitt — Bonnie Raitt (1971)",
-  "spotify": "Bonnie Raitt — Bonnie Raitt (2008 Remaster) (1971, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "4gjY9JfOCvVlr7yTIyl2e0",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:memphis slim|memphis slim, u.s.a.",
-  "card": "Memphis Slim — Memphis Slim, U.S.A. (1961)",
-  "spotify": "Memphis Slim — Memphis Slim, U.S.A. (1989, COMPILATION, 14 軌, 台灣可播 null)",
-  "id": "7smwxSjLc3wxyTGcdd1lWI",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:a.r. rahman|lagaan",
-  "card": "A.R. Rahman — Lagaan (2001)",
-  "spotify": "A.R. Rahman — Lagaan (Original Motion Picture Soundtrack) (2001, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "1emmJiAJRnSYETup4o1UsM",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:tom rush|the circle game",
-  "card": "Tom Rush — The Circle Game (1968)",
-  "spotify": "Tom Rush — The Circle Game [Expanded & Remastered] (1968, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "0Adpd728rlzyY0I3WPMOVm",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:richard & linda thompson|hokey pokey",
-  "card": "Richard & Linda Thompson — Hokey Pokey (1975)",
-  "spotify": "Richard & Linda Thompson — Hokey Pokey (2004, COMPILATION, 15 軌, 台灣可播 true)",
-  "id": "1FvkiAxIp7GwNFWhhbjg3X",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:roy harper|flat baroque and berserk",
-  "card": "Roy Harper — Flat Baroque and Berserk (1970)",
-  "spotify": "Roy Harper — Flat Baroque and Berserk (2016 Remastered Version) (1970, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "0g8IEyri5tCl5o136TZTM8",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:ralph mctell|spiral staircase",
-  "card": "Ralph McTell — Spiral Staircase (1969)",
-  "spotify": "Ralph McTell — Spiral Staircase (Expanded Edition) (1969, ALBUM, 17 軌, 台灣可播 null)",
-  "id": "4g0FobFyVjCK1evYB6A4jY",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:queen|a kind of magic",
-  "card": "Queen — A Kind of Magic (1986)",
-  "spotify": "Queen — A Kind Of Magic (2011 Remaster) (1986, ALBUM, 9 軌, 台灣可播 null)",
-  "id": "0pEfDPZko6TnNOgrZMe5nn",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:various artists|footloose (original motion picture soundtrack)",
-  "card": "Various Artists — Footloose (Original Motion Picture Soundtrack) (1984)",
-  "spotify": "Various Artists — Footloose (Original Motion Picture Soundtrack) (1984, COMPILATION, 9 軌, 台灣可播 true)",
-  "id": "3Tx8adY1323eMrMuvPILpl",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:journey|frontiers",
-  "card": "Journey — Frontiers (1983)",
-  "spotify": "Journey — Frontiers (2023 Remaster) (1983, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "3pZ6D15onAaT2YyiTbcHmh",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:phil collins|no jacket required",
-  "card": "Phil Collins — No Jacket Required (1985)",
-  "spotify": "Phil Collins — No Jacket Required (2016 Remaster) (1985, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "1rVhockt4RAiZFaK3M3zPB",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:horace silver|6 pieces of silver",
-  "card": "Horace Silver — 6 Pieces of Silver (1956)",
-  "spotify": "Horace Silver — 6 Pieces Of Silver (2010, COMPILATION, 7 軌, 台灣可播 null)",
-  "id": "4Q9uoyB94EARAjdRacoAJ6",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:gene ammons|boss tenor",
-  "card": "Gene Ammons — Boss Tenor (1960)",
-  "spotify": "Gene Ammons — Boss Tenor (RVG Remasters / Remastered 2006) (2006, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "04l5TDoVZFNPvExGNdVjOj",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:art pepper|winter moon",
-  "card": "Art Pepper — Winter Moon (1981)",
-  "spotify": "Art Pepper — Winter Moon (Remastered) (1991, ALBUM, 10 軌, 台灣可播 null)",
-  "id": "7bn4P0k9eNYfO5Uhpwc5Ov",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:tadd dameron|mating call",
-  "card": "Tadd Dameron — Mating Call (1957)",
-  "spotify": "Tadd Dameron — Mating Call [RVG Remaster] (1957, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "10UhtK2nSh8AZRt1Iaf8nA",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:johnny griffin|the congregation",
-  "card": "Johnny Griffin — The Congregation (1958)",
-  "spotify": "Johnny Griffin — The Congregation (Expanded Edition) (2006, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "4xfqENceM0U2iQDi1c4sLy",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:fred jackson|hootin' 'n tootin'",
-  "card": "Fred Jackson — Hootin' 'n Tootin' (1962)",
-  "spotify": "Fred Jackson — Hootin' 'N Tootin' (Expanded Edition) (1962, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "5tJmA37TpC7NvTos1piGdk",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:tal farlow|tal",
-  "card": "Tal Farlow — Tal (1956)",
-  "spotify": "Tal Farlow — Tal (2010, ALBUM, 8 軌, 台灣可播 null)",
-  "id": "4AOj1t2OuIjMkBHBn28zFC",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:eric dolphy|iron man",
-  "card": "Eric Dolphy — Iron Man (1968)",
-  "spotify": "Eric Dolphy — Iron Man (2005, COMPILATION, 5 軌, 台灣可播 null)",
-  "id": "6IJ5eucxSEPApZOZje8MmJ",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:arthur alexander|arthur alexander",
-  "card": "Arthur Alexander — Arthur Alexander (1972)",
-  "spotify": "Arthur Alexander — Arthur Alexander (Expanded Edition) (1972, ALBUM, 18 軌, 台灣可播 true)",
-  "id": "0UPUmJueT3t8EA767t0SIP",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:nuyorican soul|nuyorican soul",
-  "card": "Nuyorican Soul — Nuyorican Soul (1997)",
-  "spotify": "Nuyorican Soul — Nuyorican Soul (1997, COMPILATION, 14 軌, 台灣可播 true)",
-  "id": "3ffiaUa2SUdJcInuJLvagd",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:daft punk|alive 2007",
-  "card": "Daft Punk — Alive 2007 (2007)",
-  "spotify": "Daft Punk — Alive 2007 (2007, COMPILATION, 13 軌, 台灣可播 true)",
-  "id": "7u6zL7kqpgLPISZYXNTgYk",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:burial|tunes 2011-2019",
-  "card": "Burial — Tunes 2011-2019 (2019)",
-  "spotify": "Burial — Tunes 2011-2019 (2019, COMPILATION, 17 軌, 台灣可播 null)",
-  "id": "1I23BuHjVOSjIMfq0yFDcE",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:bt|ima",
-  "card": "BT — Ima (1995)",
-  "spotify": "BT — Ima (1995, COMPILATION, 13 軌, 台灣可播 true)",
-  "id": "275RXZENAjhGHPTSxelhOW",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:little richard|little richard",
-  "card": "Little Richard — Little Richard (1958)",
-  "spotify": "Little Richard — Little Richard (2010, ALBUM, 20 軌, 台灣可播 true)",
-  "id": "5uYlMIICdP4Z23bMgB3Egc",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:queen|queen",
-  "card": "Queen — Queen (1973)",
-  "spotify": "Queen — Queen (Deluxe Edition 2011 Remaster) (1973, ALBUM, 16 軌, 台灣可播 null)",
-  "id": "2hZTdsWsAqlgrYG6Nd6Egg",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:iron maiden|iron maiden",
-  "card": "Iron Maiden — Iron Maiden (1980)",
-  "spotify": "Iron Maiden — Iron Maiden (1998 Remastered Edition) (1980, ALBUM, 9 軌, 台灣可播 null)",
-  "id": "5J5fnu7PEwhgzdkiBBtblw",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:rainbow|ritchie blackmore's rainbow",
-  "card": "Rainbow — Ritchie Blackmore's Rainbow (1975)",
-  "spotify": "Rainbow — Ritchie Blackmore's Rainbow (Remastered) (1975, ALBUM, 9 軌, 台灣可播 null)",
-  "id": "0RsJGRspEXnzwNMBAdrV3u",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:the stranglers|rattus norvegicus",
-  "card": "The Stranglers — Rattus Norvegicus (1977)",
-  "spotify": "The Stranglers — Rattus Norvegicus (1977, COMPILATION, 12 軌, 台灣可播 true)",
-  "id": "38lyLeszq1p2sck1lB53dq",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:run-d.m.c.|tougher than leather",
-  "card": "Run-D.M.C. — Tougher Than Leather (1988)",
-  "spotify": "Run–D.M.C. — Tougher Than Leather (Expanded Edition) (1988, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "5opAMGIf8Hn7xIaTPdHFDv",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:jadakiss|kiss tha game goodbye",
-  "card": "Jadakiss — Kiss tha Game Goodbye (2001)",
-  "spotify": "Jadakiss — Kiss Tha Game Goodbye (2001, COMPILATION, 21 軌, 台灣可播 true)",
-  "id": "0w0pkKJYucpsDacKMKZ3SR",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:styles p|a gangster and a gentleman",
-  "card": "Styles P — A Gangster and a Gentleman (2002)",
-  "spotify": "Styles P — A Gangster And A Gentleman (Explicit Version) (2002, ALBUM, 24 軌, 台灣可播 null)",
-  "id": "27yHwO5PTyq9lLYdzdMTsj",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:kalyanji-anandji|don",
-  "card": "Kalyanji-Anandji — Don (1978)",
-  "spotify": "Kalyanji-Anandji — Don (Original Motion Picture Soundtrack) (1977, ALBUM, 12 軌, 台灣可播 null)",
-  "id": "0avWVNdAm5tK8fQnLHDKYD",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:renaud|mistral gagnant",
-  "card": "Renaud — Mistral gagnant (1985)",
-  "spotify": "Renaud — Mistral gagnant (2010, COMPILATION, 11 軌, 台灣可播 true)",
-  "id": "3RNhp7YkJXZe3KJ3xlTHWb",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:frank sinatra|where are you?",
-  "card": "Frank Sinatra — Where Are You? (1957)",
-  "spotify": "Frank Sinatra — Where Are You? (Remastered / Expanded Edition) (1957, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "1at99XgjdjaKVcQajGq3G1",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:george jones|i am what i am",
-  "card": "George Jones — I Am What I Am (1980)",
-  "spotify": "George Jones — I Am What I Am (Expanded Edition) (1980, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "2KBTp83WoEO5VZWf1KJMnF",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:metallica|metallica (the black album)",
-  "card": "Metallica — Metallica (The Black Album) (1991)",
-  "spotify": "Metallica — Metallica (1991, ALBUM, 12 軌, 台灣可播 null)",
-  "id": "2Kh43m04B1UkVcpcRa1Zug",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:bloc party|intimacy",
-  "card": "Bloc Party — Intimacy (2008)",
-  "spotify": "Bloc Party — Intimacy (Reissue) (2008, ALBUM, 14 軌, 台灣可播 null)",
-  "id": "4XK7fg1PFxtWWGPbAlPnZq",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:u2|war",
-  "card": "U2 — War (1983)",
-  "spotify": "U2 — War (Deluxe Edition Remastered) (1983, ALBUM, 22 軌, 台灣可播 null)",
-  "id": "2jVgzuKDPUnFzgtkAIzdZo",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:haustor|bolero",
-  "card": "Haustor — Bolero (1985)",
-  "spotify": "Haustor — Bolero (Remaster 2023) (2023, ALBUM, 8 軌, 台灣可播 null)",
-  "id": "4IhnbyAKgYkz22PBLc3I7e",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:scrapper blackwell|mr. scrapper's blues",
-  "card": "Scrapper Blackwell — Mr. Scrapper's Blues (1962)",
-  "spotify": "Scrapper Blackwell — Mr. Scrapper's Blues (Remastered 2025) (1962, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "2c15laqGDHRf9oAxSffN8B",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:magma|ẁurdah ïtah",
-  "card": "Magma — Ẁurdah Ïtah (1974)",
-  "spotify": "Magma — Wurdah itah (2020 Remastered) (1974, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "70vQQcZpIvNfiWrOcTg8iA",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:guns n’ roses|chinese democracy",
-  "card": "Guns N’ Roses — Chinese Democracy (2008)",
-  "spotify": "Guns N' Roses — Chinese Democracy (Version 1) (2008, ALBUM, 14 軌, 台灣可播 null)",
-  "id": "7vigRrDl9JImL8q8IghhlM",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:king diamond|\"them\"",
-  "card": "King Diamond — \"Them\" (1988)",
-  "spotify": "King Diamond — Them (Reissue) (1988, ALBUM, 14 軌, 台灣可播 null)",
-  "id": "7y3qhpdNjiRLekCzbmsFPi",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:nitty gritty dirt band|uncle charlie & his dog teddy",
-  "card": "Nitty Gritty Dirt Band — Uncle Charlie & His Dog Teddy (1970)",
-  "spotify": "Nitty Gritty Dirt Band — Uncle Charlie And His Dog Teddy (Remastered) (2002, ALBUM, 23 軌, 台灣可播 true)",
-  "id": "1e7UTqWSWjuU8mtA3BeQPl",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:téléphone|téléphone",
-  "card": "Téléphone — Téléphone (1977)",
-  "spotify": "Téléphone — Telephone (Remasterisé en 2015) (1977, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "1t7KdIC9nOhQmO7SG9cOS5",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:dominique a|la fossette",
-  "card": "Dominique A — La Fossette (1992)",
-  "spotify": "Dominique A — La fossette - Edition spéciale (2012, ALBUM, 31 軌, 台灣可播 true)",
-  "id": "0LC3UP9DiXFqB4OF1I6DLU",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:étienne daho|mythomane",
-  "card": "Étienne Daho — Mythomane (1981)",
-  "spotify": "Étienne Daho — Mythomane (2011 Remaster) (1981, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "26oypvLbWqrLlvLIDr5Wk4",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:étienne daho|la notte, la notte...",
-  "card": "Étienne Daho — La Notte, la Notte... (1984)",
-  "spotify": "Étienne Daho — La notte, la notte (2014 Remaster) (1984, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "1Io9qrzkpY4d8uo4Obn8b3",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:étienne daho|pop satori",
-  "card": "Étienne Daho — Pop Satori (1986)",
-  "spotify": "Étienne Daho — Pop Satori (2006 Remaster) (1986, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "0epJLxAqo8DfByqlQs1Xdb",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:franco battiato|patriots",
-  "card": "Franco Battiato — Patriots (1980)",
-  "spotify": "Franco Battiato — Patriots (2008 Remastered Edition) (1980, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "59eHxfqvwJyXhJGGtORaHv",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:los bravos|black is black",
-  "card": "Los Bravos — Black Is Black (1966)",
-  "spotify": "Los Bravos — Black Is Black (2000, COMPILATION, 12 軌, 台灣可播 true)",
-  "id": "4mtO1j9fDmDwPWp1kGiWFN",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:lou donaldson|swing and soul",
-  "card": "Lou Donaldson — Swing and Soul (1957)",
-  "spotify": "Lou Donaldson — Swing And Soul (1957, COMPILATION, 7 軌, 台灣可播 null)",
-  "id": "6xHIHqbOKTqFCumwLU0a3A",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:louis smith|here comes louis smith",
-  "card": "Louis Smith — Here Comes Louis Smith (1958)",
-  "spotify": "Louis Smith — Here Comes Louis Smith (Remastered) (2008, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "5nmaVQ30ucem6OXJ2IAAKf",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:lou donaldson|here 'tis",
-  "card": "Lou Donaldson — Here 'Tis (1961)",
-  "spotify": "Lou Donaldson — Here 'Tis (1961, COMPILATION, 5 軌, 台灣可播 null)",
-  "id": "2FYwfq89aMg9qvcTPb32Ix",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:stanley turrentine|joyride",
-  "card": "Stanley Turrentine — Joyride (1965)",
-  "spotify": "Stanley Turrentine — Joyride (Remastered / Rudy Van Gelder Edition) (2005, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "7oim2HL6IkoFCnUSHHoBO5",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:donald byrd|blackjack",
-  "card": "Donald Byrd — Blackjack (1968)",
-  "spotify": "Donald Byrd — Blackjack (1967, COMPILATION, 7 軌, 台灣可播 true)",
-  "id": "6crvMAKXsHAQ7KejJJzx06",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:andrew hill|andrew!!!",
-  "card": "Andrew Hill — Andrew!!! (1968)",
-  "spotify": "Andrew Hill — Andrew!!! (Remastered 1994) (2005, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "22tFvCSdUR40cXHUkweMNg",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:earl klugh|earl klugh",
-  "card": "Earl Klugh — Earl Klugh (1976)",
-  "spotify": "Earl Klugh — Earl Klugh (Remastered) (2005, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "6TTF7L5rBpGDtMPgDuvnNI",
+  "k": "cover6:g.i.s.m.|military affairs neurotic",
+  "card": "G.I.S.M. — Military Affairs Neurotic (1987)",
+  "spotify": "G.I.S.M. — Military Affairs Neurotic (Reissue) (2022, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "4bEk4Ki0DV9Tvlaub73DjW",
   "flags": "edition-suffix, self-titled-or-short-name-year-gap",
-  "via": "wikidata"
+  "via": "listenbrainz"
  },
  {
-  "k": "cover6:earl klugh|living inside your love",
-  "card": "Earl Klugh — Living Inside Your Love (1976)",
-  "spotify": "Earl Klugh — Living Inside Your Love (Remastered) (2005, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "0NsMVamMQlzGqYpesRmzgR",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:grant green|born to be blue",
-  "card": "Grant Green — Born to Be Blue (1985)",
-  "spotify": "Grant Green — Born To Be Blue (Expanded Edition) (1985, ALBUM, 9 軌, 台灣可播 null)",
-  "id": "79i4cKGaOuAF3dnszNmuNY",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:soulive|soulive",
-  "card": "Soulive — Soulive (2003)",
-  "spotify": "Soulive — Soulive (2011, COMPILATION, 9 軌, 台灣可播 true)",
-  "id": "3k1hYpWvdD1auTjfAY2Oz8",
-  "flags": "self-titled-or-short-name-year-gap, compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:banco de gaia|maya",
-  "card": "Banco de Gaia — Maya (1994)",
-  "spotify": "Banco De Gaia — Maya (Special Edition) (1994, ALBUM, 12 軌, 台灣可播 null)",
-  "id": "0oK6SekCYgVU7QvJE8C1X7",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:fats domino|rock and rollin' with fats domino",
-  "card": "Fats Domino — Rock and Rollin' with Fats Domino (1956)",
-  "spotify": "Fats Domino — Rock And Rollin' With Fats Domino (2008, COMPILATION, 12 軌, 台灣可播 null)",
-  "id": "4exqZjBGdQBkF6fX693Cm5",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:oxmo puccino|opéra puccino",
-  "card": "Oxmo Puccino — Opéra Puccino (1998)",
-  "spotify": "Oxmo Puccino — Opéra Puccino (Edition Collector) (2018, ALBUM, 39 軌, 台灣可播 true)",
-  "id": "26iCKW9kmEhr2aRTe4Zxpx",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:diam's|dans ma bulle",
-  "card": "Diam's — Dans ma bulle (2006)",
-  "spotify": "Diam's — Dans Ma Bulle (2006, COMPILATION, 15 軌, 台灣可播 true)",
-  "id": "1ZlqqgXvzlq8kZBKsY0hWO",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:dead can dance|the serpent's egg",
-  "card": "Dead Can Dance — The Serpent's Egg (1988)",
-  "spotify": "Dead Can Dance — The Serpent's Egg (Remastered) (1988, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "6Y2JtITG6uG0UiA8bnowPl",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:richard hawley|coles corner",
-  "card": "Richard Hawley — Coles Corner (2005)",
-  "spotify": "Richard Hawley — Coles Corner (2005, COMPILATION, 11 軌, 台灣可播 true)",
-  "id": "3Gm6V4tzZaYFbnhrvubylJ",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:jon lucien|rashida",
-  "card": "Jon Lucien — Rashida (1973)",
-  "spotify": "Jon Lucien — Rashida (Expanded Edition) (1973, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "79Pehr7phvchFGMZ7UBBdE",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:kraftwerk|the mix",
-  "card": "Kraftwerk — The Mix (1991)",
-  "spotify": "Kraftwerk — The Mix (1991, COMPILATION, 11 軌, 台灣可播 null)",
-  "id": "3EtjLDaMwUAlIOZ9evCcGc",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:thievery corporation|the temple of i & i",
-  "card": "Thievery Corporation — The Temple of I & I (2017)",
-  "spotify": "Thievery Corporation — Temple Of I & I (2017, ALBUM, 15 軌, 台灣可播 null)",
-  "id": "7LcmC9Q944UVNeve2uxMZt",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:akira yamaoka|silent hill 4 –the room– original soundtracks",
-  "card": "Akira Yamaoka — SILENT HILL 4 –THE ROOM– ORIGINAL SOUNDTRACKS (2004)",
-  "spotify": "Akira Yamaoka — SILENT HILL4 -THE ROOM- (Original Soundtrack) (2004, ALBUM, 22 軌, 台灣可播 null)",
-  "id": "1WXlLnSpVnaFWQj0VdRgYT",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:akira yamaoka|silent hill: homecoming (soundtrack)",
-  "card": "Akira Yamaoka — Silent Hill: Homecoming (Soundtrack) (2008)",
-  "spotify": "Akira Yamaoka — Silent Hill: Homecoming (Original Soundtrack Album) (2012, ALBUM, 21 軌, 台灣可播 null)",
-  "id": "6PXnEuayEH3Q90EXa1VsdT",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:yuna|chapters",
-  "card": "Yuna — Chapters (2016)",
-  "spotify": "Yuna — Chapters (Deluxe) (2016, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "4hynGWtmIAaKmaOm8snH71",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:wink|especially for you ～優しさにつつまれて～",
-  "card": "Wink — Especially For You ～優しさにつつまれて～ (1989)",
-  "spotify": "Wink — Especially For You ～優しさにつつまれて～ (Remastered 2013) (1989, ALBUM, 10 軌, 台灣可播 null)",
-  "id": "47qcnNG2U8HpMrxo8hTPyO",
-  "flags": "edition-suffix",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:gabor szabo|jazz raga",
-  "card": "Gabor Szabo — Jazz Raga (1967)",
-  "spotify": "Gábor Szabó — Jazz Raga (2010, COMPILATION, 11 軌, 台灣可播 true)",
-  "id": "2fNaf4XoFGa90FbOU7MEA8",
-  "flags": "compilation-type",
-  "via": "wikidata"
- },
- {
-  "k": "cover6:betty davis|betty davis",
-  "card": "Betty Davis — Betty Davis (1973)",
-  "spotify": "Betty Davis — Betty Davis (2008, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "1AmhD6vxwL2B97No3JDPn2",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:clouddead|clouddead",
-  "card": "cLOUDDEAD — cLOUDDEAD (2001)",
-  "spotify": "cLOUDDEAD — cLOUDDEAD (2024 Remastered) (2024, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "761kHhXwfSZgsaolKNA0wJ",
-  "flags": "edition-suffix, self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:gas|königsforst",
-  "card": "Gas — Königsforst (1998)",
-  "spotify": "GAS — Königsforst (2016, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "250sWScTPsQKWAY9s7Oufy",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:pole|1",
-  "card": "Pole — 1 (1998)",
-  "spotify": "Pole — 1 (2008, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "0ybb3fO4tWtCzu4VKieRhL",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:ed sheeran|x",
-  "card": "Ed Sheeran — x (2014)",
-  "spotify": "Ed Sheeran — x (Deluxe Edition) (2014, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "1xn54DMo2qIqBuMqHtUsFd",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:angel olsen|burn your fire for no witness",
-  "card": "Angel Olsen — Burn Your Fire for No Witness (2014)",
-  "spotify": "Angel Olsen — Burn Your Fire For No Witness (Deluxe Edition) (2014, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "62RDt42wD8VdrhfHG6IzpC",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:crosby, stills & nash|daylight again",
-  "card": "Crosby, Stills & Nash — Daylight Again (1982)",
-  "spotify": "Crosby, Stills & Nash — Daylight Again (Deluxe Edition) (1982, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "7mepsTLhRL4ghKLZ4oB31u",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:ultravox|systems of romance",
-  "card": "Ultravox — Systems of Romance (1978)",
-  "spotify": "Ultravox — Systems Of Romance (1978, COMPILATION, 12 軌, 台灣可播 true)",
-  "id": "2i88O2q8557wf6e1LIpfrb",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:ultravox|ultravox!",
-  "card": "Ultravox — Ultravox! (1977)",
-  "spotify": "Ultravox — Ultravox! (1977, COMPILATION, 13 軌, 台灣可播 true)",
-  "id": "09H76Y3uRhgJSu7u5f3e6f",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:gregory porter|great voices of harlem",
-  "card": "Gregory Porter — Great Voices of Harlem (2014)",
-  "spotify": "Gregory Porter — Great Voices of Harlem (2014, COMPILATION, 12 軌, 台灣可播 true)",
-  "id": "2ne6LDkIVUhoWHNscrndOm",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:chick corea|light as a feather",
-  "card": "Chick Corea — Light as a Feather (1973)",
-  "spotify": "Chick Corea — Light As A Feather (Deluxe Edition) (1998, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "2wkmxijYToqAr0ATgcNSsn",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:ill considered|ill considered",
-  "card": "Ill Considered — Ill Considered (2017)",
-  "spotify": "Ill Considered — Ill Considered (2020, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "1ilIz31TI1TqmA8O5JCW0o",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:model 500|no ufo's",
-  "card": "Model 500 — No UFO's (1985)",
-  "spotify": "Model 500 — No Ufo's (Original Version) (1985, EP, 4 軌, 台灣可播 true)",
-  "id": "2HPsmy1REVIz76Ow7cEGWg",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:pole|3",
-  "card": "Pole — 3 (2000)",
-  "spotify": "Pole — 3 (2008, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "5bWOl4J17QLviFkJYboxGL",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:alexander robotnick|ce n'est q'un début",
-  "card": "Alexander Robotnick — Ce n'est q'un début (1984)",
-  "spotify": "Alexander Robotnick — Ce n'est q'un début (Remastered) (1984, EP, 6 軌, 台灣可播 true)",
-  "id": "4LIUpkPUBnNGUYkgNuCHAs",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the gap band|gap band iv",
-  "card": "The Gap Band — Gap Band IV (1982)",
-  "spotify": "The Gap Band — The Gap Band IV (1982, COMPILATION, 8 軌, 台灣可播 true)",
-  "id": "3pJ0uie1bu662cOCCu5cfG",
-  "flags": "edition-suffix, compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:maze|inspiration",
-  "card": "Maze — Inspiration (1979)",
-  "spotify": "Maze — Inspiration (2004, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "3EGf5ZC9RECQIcT8IfhxH5",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:heatwave|current",
-  "card": "Heatwave — Current (1982)",
-  "spotify": "Heatwave — Current (Expanded Edition) (1982, COMPILATION, 11 軌, 台灣可播 true)",
-  "id": "1DnoMTq3rkXEhFdRAv8dVu",
-  "flags": "edition-suffix, compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the j.b.’s|food for thought",
-  "card": "The J.B.’s — Food for Thought (1972)",
-  "spotify": "The J.B.'s — Food For Thought (1972, COMPILATION, 11 軌, 台灣可播 true)",
-  "id": "7MujsVJBUL1A1zieezqofq",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:cameo|cardiac arrest",
-  "card": "Cameo — Cardiac Arrest (1977)",
-  "spotify": "Cameo — Cardiac Arrest (1977, COMPILATION, 8 軌, 台灣可播 true)",
-  "id": "1At2JNXviQaYBxqzcYoJdP",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:isaac hayes|joy",
-  "card": "Isaac Hayes — Joy (1973)",
-  "spotify": "Isaac Hayes — Joy (2016, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "4GYLpYe0iBGKl7jqWuq55W",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:lightnin' hopkins|blues in my bottle",
-  "card": "Lightnin' Hopkins — Blues in My Bottle (1961)",
-  "spotify": "Lightnin' Hopkins — Blues In My Bottle (Remastered 2026) (2026, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "57QlpjTWiNH7Vg01P3WsmV",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:john lee hooker|that's my story: john lee hooker sings the blues",
-  "card": "John Lee Hooker — That's My Story: John Lee Hooker Sings the Blues (1960)",
-  "spotify": "John Lee Hooker — That's My Story: John Lee Hooker Sings The Blues (Remastered 2026) (2026, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4XCtAJIL3RkJ7QQBJ4gi3U",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:professor longhair|rock 'n' roll gumbo",
-  "card": "Professor Longhair — Rock 'n' Roll Gumbo (1974)",
-  "spotify": "Professor Longhair — Rock'N Roll Gumbo (2004, COMPILATION, 14 軌, 台灣可播 true)",
-  "id": "3iOo73M9Xsbpo793BMBvZK",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:koko taylor|koko taylor",
-  "card": "Koko Taylor — Koko Taylor (1969)",
-  "spotify": "Koko Taylor — Koko Taylor (1987, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "4kUcacQmakJzzQ0UppaBTy",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:ann peebles|tellin' it",
-  "card": "Ann Peebles — Tellin' It (1975)",
-  "spotify": "Ann Peebles — Tellin' It (Remastered) (1975, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "2YIPkqK0TbyK8F2TFHlsIQ",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:otis rush|cold day in hell",
-  "card": "Otis Rush — Cold Day in Hell (1976)",
-  "spotify": "Otis Rush — Cold Day in Hell (1992, COMPILATION, 10 軌, 台灣可播 true)",
-  "id": "7cb7DJrdGZJlXbpgNV9gRF",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:otis rush|so many roads: live in concert",
-  "card": "Otis Rush — So Many Roads: Live in Concert (1978)",
-  "spotify": "Otis Rush — So Many Roads: Live in Concert (1995, COMPILATION, 13 軌, 台灣可播 true)",
-  "id": "4diOHnbi62XFEQBXubQI52",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:luther allison|bad news is coming",
-  "card": "Luther Allison — Bad News Is Coming (1972)",
-  "spotify": "Luther Allison — Bad News Is Coming (2001, COMPILATION, 11 軌, 台灣可播 true)",
-  "id": "7wTiVd5wU0aFVXxceOsvHT",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:luther allison|luther's blues",
-  "card": "Luther Allison — Luther's Blues (1974)",
-  "spotify": "Luther Allison — Luther's Blues (2001, COMPILATION, 12 軌, 台灣可播 true)",
-  "id": "0LYzzUFlsvXaxz3L0ntN4Q",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:idir|a vava inou va",
-  "card": "Idir — A Vava Inou Va (1976)",
-  "spotify": "Idir — A Vava Inouva (1991, ALBUM, 17 軌, 台灣可播 true)",
-  "id": "6DrAbBZLRSPeRjVgxlB1q1",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:héctor lavoe|la voz",
-  "card": "Héctor Lavoe — La Voz (1975)",
-  "spotify": "Héctor Lavoe — La Voz (Remastered 2023) (2023, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "4OAr7LoCvz26ux4SYqzUcW",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:héctor lavoe|de ti depende",
-  "card": "Héctor Lavoe — De Ti Depende (1976)",
-  "spotify": "Héctor Lavoe — De Ti Depende (Remastered 2024) (2025, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "19fhJ4eKpPYUZrkWCTpaQb",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:ray barretto|barretto",
-  "card": "Ray Barretto — Barretto (1975)",
-  "spotify": "Ray Barretto — Barretto (Remastered 2025) (2025, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "0NB4niAUw3wEKOOkobsPTF",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:hermeto pascoal|zabumbê-bum-á",
-  "card": "Hermeto Pascoal — Zabumbê-bum-á (1979)",
-  "spotify": "Hermeto Pascoal — Zabumbe-Bum-A (Remasterizado) (1979, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "62BT0ckrJPXXb3CCEkRryj",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:camarón de la isla|como el agua",
-  "card": "Camarón de la Isla — Como el agua (1981)",
-  "spotify": "Camaron De La Isla — Como El Agua (Remastered 2018) (1981, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "7IQkqbOcjw5NhubgIlwfun",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:jackson browne|jackson browne",
-  "card": "Jackson Browne — Jackson Browne (1972)",
-  "spotify": "Jackson Browne — Jackson Browne (Remastered) (1972, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "3nwxyKw4JYWY99B7DPn82X",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:john renbourn|john renbourn",
-  "card": "John Renbourn — John Renbourn (1965)",
-  "spotify": "John Renbourn — John Renbourn (Bonus Track Edition) (2001, COMPILATION, 18 軌, 台灣可播 true)",
-  "id": "2ifqzZAgvplPpwOyYdC3Kf",
-  "flags": "edition-suffix, self-titled-or-short-name-year-gap, compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:pentangle|the pentangle",
-  "card": "Pentangle — The Pentangle (1968)",
-  "spotify": "Pentangle — The Pentangle (Bonus Track Edition) (1968, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "2KkaziQRYqIzZm2Ruw3Qsq",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:pentangle|sweet child",
-  "card": "Pentangle — Sweet Child (1968)",
-  "spotify": "Pentangle — Sweet Child (1968, COMPILATION, 33 軌, 台灣可播 true)",
-  "id": "1pM1YqOb2ZhmBVrj7rZSLK",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:espers|espers",
-  "card": "Espers — Espers (2004)",
-  "spotify": "Espers — Espers (2020, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "4f8Lv9n7A2A7Vejo0G17ZM",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:chicago|chicago 17",
-  "card": "Chicago — Chicago 17 (1984)",
-  "spotify": "Chicago — Chicago 17 (Expanded & Remastered) (1984, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "1ICKrl6sDjJD1YdR9VDfPR",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:daryl hall & john oates|private eyes",
-  "card": "Daryl Hall & John Oates — Private Eyes (1981)",
-  "spotify": "Daryl Hall & John Oates — Private Eyes (Expanded Edition) (1981, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "7rfpaXxmQG7dnFycZjLae0",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:yellow magic orchestra|service",
-  "card": "Yellow Magic Orchestra — Service (1983)",
-  "spotify": "YELLOW MAGIC ORCHESTRA — Service (2019 Bob Ludwig Remastering) (2019, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "3ZWYP0Wld9GR3Il2gfVPdC",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:stanley turrentine|look out!",
-  "card": "Stanley Turrentine — Look Out! (1960)",
-  "spotify": "Stanley Turrentine — Look Out! (Remastered) (2007, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "21YbbJrVCRQIxB5W2EKIbr",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:ike quebec|bossa nova soul samba",
-  "card": "Ike Quebec — Bossa Nova Soul Samba (1962)",
-  "spotify": "Ike Quebec — Bossa Nova Soul Samba (Rudy Van Gelder Edition) (1962, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4ntjTCmyhwHIsK12RScxRP",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:john coltrane|soultrane",
-  "card": "John Coltrane — Soultrane (1958)",
-  "spotify": "John Coltrane — Soultrane (Remastered 2026) (2026, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "6LIRiakFYeNdWyrqiUOlXQ",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:bud powell|jazz giant",
-  "card": "Bud Powell — Jazz Giant (1956)",
-  "spotify": "Bud Powell — Jazz Giant (2001, COMPILATION, 13 軌, 台灣可播 true)",
-  "id": "21I47sl9rvEugaiEIvDVyh",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:serge chaloff|boston blow-up!",
-  "card": "Serge Chaloff — Boston Blow-Up! (1955)",
-  "spotify": "Serge Chaloff — Boston Blow-Up (Remastered) (1955, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "0Jz6q32U9NAHk0ucsViEUZ",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:art blakey & the jazz messengers|the big beat",
-  "card": "Art Blakey & The Jazz Messengers — The Big Beat (1960)",
-  "spotify": "Art Blakey & The Jazz Messengers — The Big Beat (The Rudy Van Gelder Edition) (2005, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "3xTvTulNR8Ba1uk0oDaQbs",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:baby face willette|stop and listen",
-  "card": "Baby Face Willette — Stop and Listen (1961)",
-  "spotify": "Baby Face Willette — Stop And Listen (Remastered) (1961, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "4zRa00V4pk2EfX25ivof8m",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:andrew hill|smoke stack",
-  "card": "Andrew Hill — Smoke Stack (1966)",
-  "spotify": "Andrew Hill — Smoke Stack (Remastered) (2006, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "3D1r5TXZSy3OkmkMH4ioKu",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:eric dolphy|out there",
-  "card": "Eric Dolphy — Out There (1961)",
-  "spotify": "Eric Dolphy — Out There (Rudy Van Gelder Remaster) (1960, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "2GTMwdiWPXKD6wvKgbolIp",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:rufus thomas|do the funky chicken",
-  "card": "Rufus Thomas — Do the Funky Chicken (1970)",
-  "spotify": "Rufus Thomas — Do the Funky Chicken [Stax Remasters] (2011, ALBUM, 19 軌, 台灣可播 true)",
-  "id": "3bMFMHgrG9Icf2osBi6u21",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:jr. walker & the all stars|road runner",
-  "card": "Jr. Walker & the All Stars — Road Runner (1966)",
-  "spotify": "Jr. Walker & The All Stars — Road Runner (1966, COMPILATION, 11 軌, 台灣可播 true)",
-  "id": "5zFjEP5qKjqonWTmBewAf1",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:first choice|armed and extremely dangerous",
-  "card": "First Choice — Armed and Extremely Dangerous (1973)",
-  "spotify": "First Choice — Armed and Extremely Dangerous (Deluxe) (1973, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "3ZUZKDyD61kGiKQjzmniy0",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the emotions|flowers",
-  "card": "The Emotions — Flowers (1976)",
-  "spotify": "The Emotions — Flowers (Bonus Track Version) (1976, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "4lebgv3ia7YVlZAz68jUa8",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:roberta flack|feel like makin' love",
-  "card": "Roberta Flack — Feel Like Makin' Love (1975)",
-  "spotify": "Roberta Flack — Feel Like Makin' Love (2026 Remaster) (1975, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "059pKdrq1ox4NZSEdlNIn7",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:debarge|rhythm of the night",
-  "card": "DeBarge — Rhythm of the Night (1985)",
-  "spotify": "DeBarge — Rhythm Of The Night (1985, COMPILATION, 9 軌, 台灣可播 true)",
-  "id": "13xiHt25Hn4WZ6OLzhK1n8",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:rick james|throwin' down",
-  "card": "Rick James — Throwin' Down (1982)",
-  "spotify": "Rick James — Throwin' Down (Expanded Edition) (1982, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "247DCNzsnfuWLijoteOqY0",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the brand new heavies|the brand new heavies",
-  "card": "The Brand New Heavies — The Brand New Heavies (1990)",
-  "spotify": "The Brand New Heavies — Brand New Heavies (Deluxe) (2014, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4NLKvlLPD5RLQ4mrOO2jSx",
-  "flags": "edition-suffix, self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:porter ricks|porter ricks",
-  "card": "Porter Ricks — Porter Ricks (1997)",
-  "spotify": "Porter Ricks — Porter Ricks (2021, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "2umF7rpmFdCRJIYFF3vUiy",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the who|the who by numbers",
-  "card": "The Who — The Who by Numbers (1975)",
-  "spotify": "The Who — The Who By Numbers (Super Deluxe) (2026, ALBUM, 74 軌, 台灣可播 true)",
-  "id": "7b6rd6kJHUKcs8pk8hcXxR",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:magazine|the correct use of soap",
-  "card": "Magazine — The Correct Use of Soap (1980)",
-  "spotify": "Magazine — The Correct Use Of Soap (1980, COMPILATION, 14 軌, 台灣可播 true)",
-  "id": "0CADblPa3Ui6lnv4251m08",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:crass|stations of the crass",
-  "card": "Crass — Stations of the Crass (1979)",
-  "spotify": "Crass — Stations of the Crass (Remastered) (1979, ALBUM, 37 軌, 台灣可播 true)",
-  "id": "0RGb3DqFrcgme7f9h2LSAy",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:james p. johnson|snowy morning blues",
-  "card": "James P. Johnson — Snowy Morning Blues (1991)",
-  "spotify": "James P. Johnson — Snowy Morning Blues (1991, COMPILATION, 20 軌, 台灣可播 true)",
-  "id": "3ujltlMQeSOsArSea1giVe",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:ennio morricone|nuovo cinema paradiso",
-  "card": "Ennio Morricone — Nuovo Cinema Paradiso (1988)",
-  "spotify": "Ennio Morricone — Nuovo Cinema Paradiso (Original Motion Picture Soundtrack) [Remastered Edition] (1988, ALBUM, 23 軌, 台灣可播 true)",
-  "id": "0O1LCjDQ6gFjaLG05xj0xH",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:herbert grönemeyer|4630 bochum",
-  "card": "Herbert Grönemeyer — 4630 Bochum (1984)",
-  "spotify": "Herbert Grönemeyer — 4630 Bochum (Remastered 2016) (1984, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "72LIvYBtZFIjlcF0ejvRCn",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:earth|earth 2: special low frequency version",
-  "card": "Earth — Earth 2: Special Low Frequency Version (1993)",
-  "spotify": "Earth — Earth 2 (1993, ALBUM, 3 軌, 台灣可播 true)",
-  "id": "3GtMh4VlkB1U6W1QFVXkk1",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:james taylor|james taylor",
-  "card": "James Taylor — James Taylor (1968)",
-  "spotify": "James Taylor — James Taylor (1968, COMPILATION, 16 軌, 台灣可播 true)",
-  "id": "67zzo0nNsK1dR94u5lhH3C",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:james taylor|gorilla",
-  "card": "James Taylor — Gorilla (1975)",
-  "spotify": "James Taylor — Gorilla (2019 Remaster) (1975, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "0x491s63vRDvG25x2Fzrny",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:randy newman|12 songs",
-  "card": "Randy Newman — 12 Songs (1970)",
-  "spotify": "Randy Newman — 12 Songs (1975, COMPILATION, 12 軌, 台灣可播 true)",
-  "id": "3HhJGNadZnFCkAYrPgSuVR",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:eyehategod|dopesick",
-  "card": "Eyehategod — Dopesick (1996)",
-  "spotify": "Eyehategod — Dopesick (remastered Re-issue + Bonus) (2006, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "6hQfZWwzteEX6o7M5DdKB6",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:juju|chapter two: nia",
-  "card": "Juju — Chapter Two: Nia (1974)",
-  "spotify": "JuJu — Chapter Two: Nia (2020, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "1PNUiDs5I1023Xr3nj6Mzc",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:jim sullivan|jim sullivan",
-  "card": "Jim Sullivan — Jim Sullivan (1972)",
-  "spotify": "Jim Sullivan — Jim Sullivan (2019, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "3eTRxEfSqRzRHnY58l3GmE",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:flatt & scruggs|foggy mountain jamboree",
-  "card": "Flatt & Scruggs — Foggy Mountain Jamboree (1957)",
-  "spotify": "Flatt & Scruggs — Foggy Mountain Jamboree (Expanded Edition) (1957, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "17ZwH4iaxFOvVun0hW5Zkc",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:erkin koray|erkin koray tutkusu",
-  "card": "Erkin Koray — Erkin Koray Tutkusu (1977)",
-  "spotify": "Erkin Koray — Erkin Koray Tutkusu (2025 Remastered) (2025, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "1PwOR0IFXQLPAslhi9vRXv",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:orhan gencebay|batsın bu dünya",
-  "card": "Orhan Gencebay — Batsın Bu Dünya (1976)",
-  "spotify": "Orhan Gencebay — Batsın Bu Dünya (Remastered) (2025, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "024qBV22D1S3S3qRlPIBSh",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:joe bataan|riot!",
-  "card": "Joe Bataan — Riot! (1968)",
-  "spotify": "Joe Bataan — Riot! (Remastered 2024) (2024, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "2MDAlQVj6PCzOVvRVj6Vv7",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the monochrome set|eligible bachelors",
-  "card": "The Monochrome Set — Eligible Bachelors (1982)",
-  "spotify": "The Monochrome Set — Eligible Bachelors (Deluxe Edition) (1991, ALBUM, 75 軌, 台灣可播 true)",
-  "id": "5xUgVCRRE3vH92MRXMBwCs",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:forest|forest",
-  "card": "Forest — Forest (1969)",
-  "spotify": "Forest — Forest (2007, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "5XU9tpdYomH8A6HgKYCqhj",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:劉文正|三月裡的小雨",
-  "card": "劉文正 — 三月裡的小雨 (1981)",
-  "spotify": "劉文正 — 三月里的小雨 (2026, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "3G0XXBqvsuQTLTfc3QTkoG",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:929|929同名專輯",
-  "card": "929 — 929同名專輯 (2005)",
-  "spotify": "929 — 929同名專輯 (2008, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "7jxO5lZpWx1oRsQ7uElnZ2",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:suicide|a way of life",
-  "card": "Suicide — A Way of Life (1988)",
-  "spotify": "Suicide — A Way of Life (35th Anniversary Edition; 2023 Remaster) (1988, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "7B7zUoZNVdYgqzrGpxTJ0t",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:gene clark|white light",
-  "card": "Gene Clark — White Light (1971)",
-  "spotify": "Gene Clark — White Light (1971, COMPILATION, 14 軌, 台灣可播 true)",
-  "id": "00QhioPN9frbBoaG7m2mut",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:bessie smith|the complete recordings, volume 1",
-  "card": "Bessie Smith — The Complete Recordings, Volume 1 (1991)",
-  "spotify": "Bessie Smith — The Complete Recordings, Vol. 1 (1991, COMPILATION, 38 軌, 台灣可播 true)",
-  "id": "3A3NisOqKWuird6mnMtPU7",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:n.w.a|n.w.a. and the posse",
-  "card": "N.W.A — N.W.A. and the Posse (1987)",
-  "spotify": "N.W.A. — N.W.A. And The Posse (1987, COMPILATION, 11 軌, 台灣可播 true)",
-  "id": "5fPat8IjkbKuwk27MTQIWy",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:hank williams|ramblin' man",
-  "card": "Hank Williams — Ramblin' Man (1955)",
-  "spotify": "Hank Williams — Ramblin’ Man (Undubbed Edition) (1955, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "3ZgPZQuoMZM4RM5y5amzUh",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:yabby you|beware dub",
-  "card": "Yabby You — Beware Dub (1978)",
-  "spotify": "Yabby You — Beware Dub (2016, COMPILATION, 16 軌, 台灣可播 true)",
-  "id": "3OlcL5hpylwOqRK3qIP8EH",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:h.o.t.|resurrection",
-  "card": "H.O.T. — Resurrection (1998)",
-  "spotify": "H.O.T. — Resurrection - The 3rd Album (1998, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "0yJ02boB03UsjObzoXJ5O4",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:f(x)|pinocchio",
-  "card": "f(x) — Pinocchio (2011)",
-  "spotify": "f(x) — Pinocchio -The 1st Album (2011, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "1NiVUXOzLEaI1qmDxU2L3J",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:juaneco y su combo|el brujo",
-  "card": "Juaneco y su Combo — El brujo (1975)",
-  "spotify": "Juaneco Y Su Combo — El Brujo (2025 Remastered) (2025, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "1UwdX5vjDY84q9FR0TbBY2",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:eddie palmieri|sentido",
-  "card": "Eddie Palmieri — Sentido (1973)",
-  "spotify": "Eddie Palmieri — Sentido (Remastered) (2026, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "6IYywWJZ4IyU9FALAefDaY",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:ghost|ghost",
-  "card": "Ghost — Ghost (1990)",
-  "spotify": "Ghost — Ghost (1997, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "5cwvjOwoGjQLcbLgpG15dA",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:earth crisis|firestorm",
-  "card": "Earth Crisis — Firestorm (1993)",
-  "spotify": "Earth Crisis — Firestorm (Remastered 2025) (1993, EP, 4 軌, 台灣可播 true)",
-  "id": "55CzuqZkSHwOd8UdXyvZyb",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:bobby hutcherson|now!",
-  "card": "Bobby Hutcherson — Now! (1970)",
-  "spotify": "Bobby Hutcherson — Now! (2004, COMPILATION, 9 軌, 台灣可播 true)",
-  "id": "64Q2k5NKlArYdQ90PTgJLx",
-  "flags": "self-titled-or-short-name-year-gap, compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:milt jackson|wizard of the vibes",
-  "card": "Milt Jackson — Wizard of the Vibes (1952)",
-  "spotify": "Milt Jackson — Wizard Of The Vibes (2001, COMPILATION, 17 軌, 台灣可播 true)",
-  "id": "3DfX2LdvDIcrF4rdE3gxd0",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:horace silver|the stylings of silver",
-  "card": "Horace Silver — The Stylings of Silver (1957)",
-  "spotify": "Horace Silver — The Stylings Of Silver (The Rudy Van Gelder Edition) (1957, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "7qaTLsGB0H8AJPvUs98CcO",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:louis smith|smithville",
-  "card": "Louis Smith — Smithville (1958)",
-  "spotify": "Louis Smith — Smithville (Remastered) (2008, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "4xqu6WbEaix1aewSzvBViD",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:horace parlan|up & down",
-  "card": "Horace Parlan — Up & Down (1963)",
-  "spotify": "Horace Parlan — Up And Down (Remastered) (2009, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "1q5qI2Ixl0KQkZgT4xF8rN",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:stanley turrentine|a chip off the old block",
-  "card": "Stanley Turrentine — A Chip off the Old Block (1964)",
-  "spotify": "Stanley Turrentine — A Chip Off The Old Block (Remastered) (2009, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "3jAdBZcrzB40ja8JqqGmJo",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:kenny dorham|trompeta toccata",
-  "card": "Kenny Dorham — Trompeta Toccata (1965)",
-  "spotify": "Kenny Dorham — Trompeta Toccata (Remastered 2014) (1964, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "0MbOmmvDUHC8Y1FBtG3HDl",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:grachan moncur iii|some other stuff",
-  "card": "Grachan Moncur III — Some Other Stuff (1965)",
-  "spotify": "Grachan Moncur III — Some Other Stuff (Remastered 2009 / Rudy Van Gelder Edition) (1965, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "2XPmJPxW3ehIa5MfCo5Sv7",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:stanley turrentine|the spoiler",
-  "card": "Stanley Turrentine — The Spoiler (1967)",
-  "spotify": "Stanley Turrentine — The Spoiler (Reissue) (2007, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "7j2E32emBBwABlR0LG1hNn",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:blue mitchell|boss horn",
-  "card": "Blue Mitchell — Boss Horn (1967)",
-  "spotify": "Blue Mitchell — Boss Horn (Remastered 2003/Rudy Van Gelder Edition) (1967, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "1Zg5gkaCMGezneA4Aq9yXk",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:jackie mclean|new and old gospel",
-  "card": "Jackie McLean — New and Old Gospel (1968)",
-  "spotify": "Jackie McLean — New And Old Gospel (2007 Reissue) (2007, ALBUM, 3 軌, 台灣可播 true)",
-  "id": "2w8CUvLWgSw0FdQ4vE2vR5",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:jack wilson|easterly winds",
-  "card": "Jack Wilson — Easterly Winds (1968)",
-  "spotify": "Jack Wilson — Easterly Winds (Remastered) (2004, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "1Xist2IJU302l9yVzyVoYz",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the three sounds|soul symphony",
-  "card": "The Three Sounds — Soul Symphony (1970)",
-  "spotify": "The Three Sounds — Soul Symphony (Reissue) (1969, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "7uJENyiI17ZGio83FTsMn7",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:reuben wilson|set us free",
-  "card": "Reuben Wilson — Set Us Free (1971)",
-  "spotify": "Reuben Wilson — Set Us Free (Reissue) (1971, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "2AetUwGN4B62h0TCn3J73Y",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:jackie mclean|jacknife",
-  "card": "Jackie McLean — Jacknife (1975)",
-  "spotify": "Jackie McLean — Jacknife (2002 Remastered) (2002, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "49ndPK2cXCBIY5V30rTLNM",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:hank mobley|thinking of home",
-  "card": "Hank Mobley — Thinking of Home (1980)",
-  "spotify": "Hank Mobley — Thinking Of Home (Limited Edition) (1980, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "75UFeOdfzaBqFhJkHSQap0",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:big john patton|accent on the blues",
-  "card": "Big John Patton — Accent on the Blues (1970)",
-  "spotify": "Big John Patton — Accent On The Blues (1997, COMPILATION, 10 軌, 台灣可播 true)",
-  "id": "1kWemVrsE1sTLm95Jd64r6",
-  "flags": "compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:stefon harris|the grand unification theory",
-  "card": "Stefon Harris — The Grand Unification Theory (2003)",
-  "spotify": "Stefon Harris — Grand Unification Theory (2003, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "0FcjILg96XT8fqocugyzC8",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:erik truffaz|in between",
-  "card": "Erik Truffaz — In Between (2010)",
-  "spotify": "Erik Truffaz — In Between (Edition Deluxe) (2010, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "1dGzjYeGaDiohOnLqe7omX",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:norah jones|…little broken hearts",
-  "card": "Norah Jones — …Little Broken Hearts (2012)",
-  "spotify": "Norah Jones — Little Broken Hearts (Deluxe Edition) (2023, COMPILATION, 31 軌, 台灣可播 true)",
-  "id": "3iQMKWUB3u2q5DSQj5G4Pg",
-  "flags": "edition-suffix, compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:gregory porter|all rise",
-  "card": "Gregory Porter — All Rise (2020)",
-  "spotify": "Gregory Porter — All Rise (Deluxe) (2020, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "5jQuMxOb3r5BPmSDke93hy",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:norah jones|i dream of christmas",
-  "card": "Norah Jones — I Dream of Christmas (2021)",
-  "spotify": "Norah Jones — I Dream Of Christmas (Deluxe) (2022, ALBUM, 24 軌, 台灣可播 true)",
-  "id": "1QGL60gbmLX8f4mWFP0xBw",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:gregory porter|christmas wish",
-  "card": "Gregory Porter — Christmas Wish (2023)",
-  "spotify": "Gregory Porter — Christmas Wish (Deluxe) (2024, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "0Rh3n2TXaN8ncw9fvQx4NA",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:fila brazillia|maim that tune",
-  "card": "Fila Brazillia — Maim That Tune (1995)",
-  "spotify": "Fila Brazillia — Maim That Tune (2025 30th Anniversary Remaster) (2025, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "32zzAP1nnJ09pzm7AT5BPD",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:tạ quang thắng|country rock",
-  "card": "Tạ Quang Thắng — Country Rock (2012)",
-  "spotify": "Tạ Quang Thắng — Country Rock (The First Album) (2012, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "3X3aG2c8QnCvUlP98mYSY0",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the coasters|the coasters",
-  "card": "The Coasters — The Coasters (1957)",
-  "spotify": "The Coasters — The Coasters (2005, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "3HRX7bzilG4zT8CZ6KTdtO",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:angelo badalamenti|twin peaks: fire walk with me: music from the motion picture soundtrack",
-  "card": "Angelo Badalamenti — Twin Peaks: Fire Walk With Me: Music From the Motion Picture Soundtrack (1992)",
-  "spotify": "Angelo Badalamenti — Twin Peaks: Fire Walk With Me - Soundtrack (1992, COMPILATION, 12 軌, 台灣可播 true)",
-  "id": "7KTThkarRqhJX5DVkDOo7Z",
-  "flags": "edition-suffix, compilation-type",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:akira yamaoka|silent hill",
-  "card": "Akira Yamaoka — Silent Hill (1999)",
-  "spotify": "Akira Yamaoka — SILENT HILL: The Short Message ORIGINAL SOUNDTRACK (2024, ALBUM, 82 軌, 台灣可播 true)",
-  "id": "0a1JBUSmKoQvCJdu2ETjwP",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:sam rivers|the quest",
-  "card": "Sam Rivers — The Quest (1976)",
-  "spotify": "Sam Rivers — The Quest (2023 Remastered) (2023, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "24lDeDStMwLOsFcFSlbts3",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:mercury rev|the secret migration",
-  "card": "Mercury Rev — The Secret Migration (2005)",
-  "spotify": "Mercury Rev — The Secret Migration (Deluxe Edition) (2005, ALBUM, 54 軌, 台灣可播 true)",
-  "id": "3lcWyMkjjTGacedfMkn2LG",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:cliff martinez|only god forgives",
-  "card": "Cliff Martinez — Only God Forgives (2013)",
-  "spotify": "Cliff Martinez — Only God Forgives (Original Motion Picture Soundtrack) (2013, ALBUM, 17 軌, 台灣可播 true)",
-  "id": "1vI248YSirvShYEsA9yCdO",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the manhattans|there's no me without you",
-  "card": "The Manhattans — There's No Me Without You (1973)",
-  "spotify": "The Manhattans — There's No Me Without You (Expanded Edition) (1973, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "6nGP2C8BMkIqnVyPzXSUFr",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:the manhattans|after midnight",
-  "card": "The Manhattans — After Midnight (1980)",
-  "spotify": "The Manhattans — After Midnight (Expanded Version) (1980, ALBUM, 17 軌, 台灣可播 true)",
-  "id": "2s4V3nu27HX9pp5PglpCVJ",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:meshell ndegeocello|comfort woman",
-  "card": "Meshell Ndegeocello — Comfort Woman (2003)",
-  "spotify": "Meshell Ndegeocello — Comfort Woman (U.S. Version) (2003, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "0EEXYJTOYUVweuXxm2j7wu",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:colin stetson|hereditary: original motion picture soundtrack",
-  "card": "Colin Stetson — Hereditary: Original Motion Picture Soundtrack (2018)",
-  "spotify": "Colin Stetson — Hereditary (Original Soundtrack Album) (2018, ALBUM, 23 軌, 台灣可播 true)",
-  "id": "1D2pqmGuOBFjqtThwcWHXS",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:horace andy|showcase",
-  "card": "Horace Andy — Showcase (1980)",
-  "spotify": "Horace Andy — Showcase (Deluxe Edition) (2024, ALBUM, 22 軌, 台灣可播 true)",
-  "id": "4jIVuS6PW3RqBbvXSArbwu",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:anthony hamilton|back to love",
-  "card": "Anthony Hamilton — Back to Love (2011)",
-  "spotify": "Anthony Hamilton — Back To Love (Deluxe Version) (2011, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "545a3sdz0JkH85iYFZPiR4",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:wink|twin memories",
-  "card": "Wink — Twin Memories (1989)",
-  "spotify": "Wink — Twin Memories (Original Remastered 2018) (1989, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "2QU5cFAPbUpnlYX5m4v8j5",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:frànçois & the atlas mountains|piano ombre",
-  "card": "Frànçois & The Atlas Mountains — Piano ombre (2014)",
-  "spotify": "Frànçois & The Atlas Mountains — Piano Ombre (Édition Deluxe) (2014, ALBUM, 24 軌, 台灣可播 true)",
-  "id": "6hzvjeUSziYniWE3QbFUrG",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:vladislav delay|whistleblower",
-  "card": "Vladislav Delay — Whistleblower (2007)",
-  "spotify": "Vladislav Delay — Whistleblower (2022 Remaster) (2023, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "6WsKCEBwqyVn4xxi9D8avs",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:yo la tengo|fade",
-  "card": "Yo La Tengo — Fade (2013)",
-  "spotify": "Yo La Tengo — Fade (Deluxe Edition) (2013, ALBUM, 24 軌, 台灣可播 true)",
-  "id": "0ZnLsQVesK9T51EzJlib25",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:lindsheaven virtual plaza|ntsc memories",
-  "card": "Lindsheaven Virtual Plaza — NTSC Memories (2013)",
-  "spotify": "Lindsheaven Virtual Plaza — NTSC Memories (Deluxe) (2013, ALBUM, 19 軌, 台灣可播 true)",
-  "id": "1RePd8mAbD303gQyLPOjcq",
-  "flags": "edition-suffix",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:entheogenic|entheogenic",
-  "card": "Entheogenic — Entheogenic (2002)",
-  "spotify": "Entheogenic — Entheogenic (2008, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "51H7cIftsfSnC62QVbDaCM",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-page"
- },
- {
-  "k": "cover6:coil|black antlers",
-  "card": "Coil — Black Antlers (2004)",
-  "spotify": "Coil — Black Antlers (2025, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "3qCfT0VOu9IACIb6GZEPVb",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:coil|gold is the metal (with the broadest shoulders)",
-  "card": "Coil — Gold Is the Metal (With the Broadest Shoulders) (1987)",
-  "spotify": "Coil — Gold Is The Metal (With The Broadest Shoulders) [2026 Remaster] (2026, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "2WoazD1H3rPVYLJ1uiufM6",
-  "flags": "edition-suffix, self-titled-or-short-name-year-gap",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:coil|stolen and contaminated songs",
-  "card": "Coil — Stolen and Contaminated Songs (1992)",
-  "spotify": "Coil — Stolen & Contaminated Songs (2019, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "14Y1xXTT9LBQv1Uhu2kcQL",
-  "flags": "self-titled-or-short-name-year-gap",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:coil|astral disaster",
-  "card": "Coil — Astral Disaster (1999)",
-  "spotify": "Coil — Astral Disaster (Prescription Edition) (1999, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "5Z1HhxCcLVZ0PpEJs45Brl",
-  "flags": "edition-suffix",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:donald byrd|off to the races",
-  "card": "Donald Byrd — Off to the Races (1959)",
-  "spotify": "Donald Byrd — Off To The Races (Remastered) (1959, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "37LKWNJ1xP9OlbKwjDYkZi",
-  "flags": "edition-suffix",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:donald byrd|byrd in flight",
-  "card": "Donald Byrd — Byrd in Flight (1961)",
-  "spotify": "Donald Byrd — Byrd In Flight (Remastered 2015) (1960, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "49MlyFg6P1eZKxe9xWPO8n",
-  "flags": "edition-suffix",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:donald byrd|i'm tryin' to get home",
-  "card": "Donald Byrd — I'm Tryin' to Get Home (1965)",
-  "spotify": "Donald Byrd — I'm Tryin' To Get Home (Remastered 2015) (1989, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "0k5I1omiyIRKxef8bpXRGX",
-  "flags": "edition-suffix",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:donald byrd|slow drag",
-  "card": "Donald Byrd — Slow Drag (1968)",
-  "spotify": "Donald Byrd — Slow Drag (Remastered 2002/Rudy Van Gelder Edition) (1968, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "6Hiv5Xc8ltOoFvnKXOIdJJ",
-  "flags": "edition-suffix",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:art blakey and the jazz messengers|mosaic",
-  "card": "Art Blakey and the Jazz Messengers — Mosaic (1962)",
-  "spotify": "Art Blakey & The Jazz Messengers — Mosaic (The Rudy Van Gelder Edition) (1961, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "0ROzOHhkPnjLnHFLJ49Xco",
-  "flags": "edition-suffix",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:dexter gordon|daddy plays the horn",
-  "card": "Dexter Gordon — Daddy Plays the Horn (1955)",
-  "spotify": "Dexter Gordon — Daddy Plays the Horn (2013 - Remaster) (1955, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "5BPwQKWuTkjx5DOfSMSWI7",
-  "flags": "edition-suffix",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:dexter gordon|the other side of round midnight",
-  "card": "Dexter Gordon — The Other Side of Round Midnight (1986)",
-  "spotify": "Dexter Gordon — Other Side Of Round Midnight (1986, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "5ynR9G9BUZigzoFCNRoLgo",
-  "flags": "edition-suffix",
-  "via": "artist-albums-api"
- },
- {
-  "k": "cover6:kode9 & the spaceape|memories of the future",
-  "card": "Kode9 & The Spaceape — Memories of the Future (2006)",
-  "spotify": "Kode9 — Memories of the Future (2006, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "5pzzcf5f4XrtraLFkwaArO",
+  "k": "cover6:maddy prior & june tabor|silly sisters",
+  "card": "Maddy Prior & June Tabor — Silly Sisters (1976)",
+  "spotify": "Maddy Prior — Silly Sisters (1976, ALBUM, 13 軌, 台灣可播 true)",
+  "id": "0u0IuafUMpSLGwmehkIABt",
   "flags": "artist-prefix",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:kool & the gang|open sesame",
-  "card": "Kool & the Gang — Open Sesame (1976)",
-  "spotify": "Kool & The Gang — Open Sesame (Expanded Edition) (1976, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "1W97hgeJQ5c9DyX1PvNXXn",
+  "k": "cover6:nausea|extinction",
+  "card": "Nausea — Extinction (1990)",
+  "spotify": "Nausea — Extinction (2024 Remaster) (2024, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "2WXjRByPqq9hNqGLoWiKjX",
   "flags": "edition-suffix",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:can|can",
-  "card": "Can — Can (1979)",
-  "spotify": "CAN — Can (Remastered) (1979, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "0yXnI4pSft1HBJAUB0gDhb",
-  "flags": "edition-suffix",
-  "via": "listenbrainz"
- },
- {
-  "k": "cover6:chet baker & paul bley|diane",
-  "card": "Chet Baker & Paul Bley — Diane (1985)",
-  "spotify": "Chet Baker — Diane (1986, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "0FNrlhmr94IAOIFCNCvoDp",
-  "flags": "artist-prefix",
-  "via": "listenbrainz"
- },
- {
-  "k": "cover6:joe locke & kenny barron|but beautiful",
-  "card": "Joe Locke & Kenny Barron — But Beautiful (1991)",
-  "spotify": "Joe Locke — But Beautiful (1991, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "5OIWFONTHjVa2OxzcjFDlJ",
-  "flags": "artist-prefix",
-  "via": "listenbrainz"
- },
- {
-  "k": "cover6:terje rypdal & miroslav vitous & jack dejohnette|terje rypdal / miroslav vitous / jack dejohnette",
-  "card": "Terje Rypdal & Miroslav Vitous & Jack DeJohnette — Terje Rypdal / Miroslav Vitous / Jack DeJohnette (1979)",
-  "spotify": "Terje Rypdal — Terje Rypdal / Miroslav Vitous / Jack DeJohnette (1979, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "7gHyLfeTWnqBfb1rus0l7Q",
-  "flags": "artist-prefix",
-  "via": "listenbrainz"
- },
- {
-  "k": "cover6:brigitte fontaine & areski belkacem|le bonheur",
-  "card": "Brigitte Fontaine & Areski Belkacem — Le Bonheur (1975)",
-  "spotify": "Brigitte Fontaine — Le bonheur (1975, ALBUM, 11 軌, 台灣可播 null)",
-  "id": "0Hcqux4tDsTsjGYvtVx0Gg",
-  "flags": "artist-prefix",
-  "via": "listenbrainz"
- },
- {
-  "k": "cover6:ka|iron works",
-  "card": "Ka — Iron Works (2008)",
-  "spotify": "Ka — Iron Works (2011, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "0ji8jDZ2Zs5oZyhLWUAfUL",
+  "k": "cover6:scratch acid|scratch acid",
+  "card": "Scratch Acid — Scratch Acid (1985)",
+  "spotify": "Scratch Acid — S/T EP (Remastered) (2025, EP, 8 軌, 台灣可播 true)",
+  "id": "4u3KwNiGS06i9QRYQShRFv",
   "flags": "self-titled-or-short-name-year-gap",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:otis clay & johnny rawls|soul brothers",
-  "card": "Otis Clay & Johnny Rawls — Soul Brothers (2014)",
-  "spotify": "Otis Clay — Soul Brothers (2014, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "1JVicMGx2HsyzDxX4ACVtU",
-  "flags": "artist-prefix",
+  "k": "cover6:a filetta|ab eternu",
+  "card": "A Filetta — Ab Eternu (1992)",
+  "spotify": "A Filetta — Ab Eternu (Polyphonies corses) (1992, ALBUM, 16 軌, 台灣可播 true)",
+  "id": "6tmEHx63g92E11Yb97YNRo",
+  "flags": "edition-suffix, relive (原候選 6q5sxLJaHw5KKDNHEpF22N 是舊 ID)",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:toumani diabaté & sidiki diabaté|toumani & sidiki",
-  "card": "Toumani Diabaté & Sidiki Diabaté — Toumani & Sidiki (2014)",
-  "spotify": "Toumani Diabaté — Toumani & Sidiki (2014, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "7fjwxXIWIVFRco4JEjJZl2",
-  "flags": "artist-prefix",
+  "k": "cover6:108|songs of separation",
+  "card": "108 — Songs of Separation (1994)",
+  "spotify": "108 — Songs Of Separation (2001, ALBUM, 14 軌, 台灣可播 true)",
+  "id": "03TYAmwhbsnEMZmJf0nYG3",
+  "flags": "self-titled-or-short-name-year-gap",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:tinariwen|tassili",
-  "card": "Tinariwen — Tassili (2011)",
-  "spotify": "Tinariwen — Tassili (Deluxe Edition) (2011, ALBUM, 16 軌, 台灣可播 null)",
-  "id": "7i1KVcqm3hmV72fT7txaMN",
+  "k": "cover6:ruja|algus (studio 1971-1975)",
+  "card": "Ruja — Algus (Studio 1971-1975) (1971)",
+  "spotify": "RUJA — Algus (Studio 1971-1975) (2020, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "3JuyjhjP7gzryZpI0ceMtY",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:o-hum|nahal-e heyrat",
+  "card": "O-Hum — Nahal-e Heyrat (1999)",
+  "spotify": "O-Hum — Nahal-e Heyrat (Remastered) (1999, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "224hWbTaNR8T6tSSzZIS0W",
   "flags": "edition-suffix",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:vieux farka touré & khruangbin|ali",
-  "card": "Vieux Farka Touré & Khruangbin — Ali (2022)",
-  "spotify": "Vieux Farka Touré — Ali (2022, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "4dfAJiDQHQf4dGX0ZdtxPh",
-  "flags": "artist-prefix",
+  "k": "cover6:perfect|unu",
+  "card": "Perfect — Unu (1982)",
+  "spotify": "Perfect — Unu (2003, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "6VncGyQ2jiToyVgPcoZx2J",
+  "flags": "self-titled-or-short-name-year-gap",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:pat thomas & kwashibu area band|pat thomas & kwashibu area band",
-  "card": "Pat Thomas & Kwashibu Area Band — Pat Thomas & Kwashibu Area Band (2015)",
-  "spotify": "Pat Thomas — Pat Thomas & Kwashibu Area Band (2015, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "2HMkfg3XgwUka7EnAvGbPC",
-  "flags": "artist-prefix",
+  "k": "cover6:klaus mitffoch|klaus mitffoch",
+  "card": "Klaus Mitffoch — Klaus Mitffoch (1984)",
+  "spotify": "Klaus Mitffoch — Klaus Mitffoch (2003, ALBUM, 16 軌, 台灣可播 true)",
+  "id": "03ot9rLBc04N9Brn1wz6CU",
+  "flags": "self-titled-or-short-name-year-gap",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:willie colón & héctor lavoe|lo mato (si no compra este lp)",
-  "card": "Willie Colón & Héctor Lavoe — Lo Mato (Si No Compra Este LP) (1973)",
-  "spotify": "Willie Colón — Lo Mato (1973, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "4TzXeIsjyPLaNvgOd84bwr",
-  "flags": "artist-prefix",
+  "k": "cover6:tilt|tilt",
+  "card": "Tilt — Tilt (1988)",
+  "spotify": "Tilt — Tilt (2000, ALBUM, 16 軌, 台灣可播 true)",
+  "id": "1Z288WeeyOiMuJU66r5vrN",
+  "flags": "self-titled-or-short-name-year-gap",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:savina yannatou & primavera en salonico|sumiglia",
-  "card": "Savina Yannatou & Primavera en Salonico — Sumiglia (2005)",
-  "spotify": "Savina Yannatou — Sumiglia (2005, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "7svQaPXrbJH8OxrOHKuzIE",
-  "flags": "artist-prefix",
+  "k": "cover6:村岡建|rock joy in sax",
+  "card": "村岡建 — Rock Joy In Sax (1971)",
+  "spotify": "村岡建 — Rock Joy In Sax (2018, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "49KzGX0sATkd1PDrVGQ0xA",
+  "flags": "self-titled-or-short-name-year-gap",
   "via": "listenbrainz"
  },
  {
-  "k": "cover6:john holt|1000 volts of holt",
-  "card": "John Holt — 1000 Volts of Holt (1973)",
-  "spotify": "John Holt — 1000 Volts of Holt (Bonus Tracks Edition) (1973, ALBUM, 18 軌, 台灣可播 true)",
-  "id": "2StE7KmJzSOCaTpo7mEyHy",
+  "k": "cover6:日野元彦|フラッシュ",
+  "card": "日野元彦 — フラッシュ (1977)",
+  "spotify": "日野元彦 — フラッシュ (1985, SINGLE, 6 軌, 台灣可播 true)",
+  "id": "5mSIaEGj5JBI3bgZ3Ebf1a",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:chet baker|chet baker sings and plays",
+  "card": "Chet Baker — Chet Baker Sings and Plays (1955)",
+  "spotify": "Chet Baker — Chet Baker Sings And Plays (Remastered 2004) (1955, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "6NVtIIsVMTuphtcAN9FxCc",
   "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:herbie hancock|my point of view",
+  "card": "Herbie Hancock — My Point of View (1963)",
+  "spotify": "Herbie Hancock — My Point Of View (Expanded Edition) (1963, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "2d2kGgtdmuiBR7D9HsOJGh",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:mccoy tyner|time for tyner",
+  "card": "McCoy Tyner — Time for Tyner (1969)",
+  "spotify": "McCoy Tyner — Time For Tyner (2005 Remastered/Rudy Van Gelder Edition) (1969, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "1q2RwlhPN4zVbhlHMV393p",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:jackie mclean & tina brooks|street singer",
+  "card": "Jackie McLean & Tina Brooks — Street Singer (1980)",
+  "spotify": "Jackie McLean — Street Singer (1980, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "5DXNMBy289trdJW2EgFFhO",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:nate mercereau, josh johnson & carlos niño|openness trio",
+  "card": "Nate Mercereau, Josh Johnson & Carlos Niño — Openness Trio (2025)",
+  "spotify": "Nate Mercereau — Openness Trio (2025, ALBUM, 5 軌, 台灣可播 true)",
+  "id": "3DCn9TV1eddK9j4EKqWo84",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:ray barretto & new world spirit|my summertime",
+  "card": "Ray Barretto & New World Spirit — My Summertime (1995)",
+  "spotify": "Ray Barretto — my summertime (1995, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "5AOo42PdO6weSfMYE7Ne0S",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:prysm|prysm",
+  "card": "Prysm — Prysm (1995)",
+  "spotify": "Prysm — Prysm (1998, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "4QEI7W0XWX2s84aUMrjjj5",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:tim hagans & marcus printup|hubsongs",
+  "card": "Tim Hagans & Marcus Printup — HubSongs (1998)",
+  "spotify": "Tim Hagans — Hubsongs (1998, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "59pKnjWQvSgy4kImdZbWIB",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:bob dorough & dave frishberg|who's on first?",
+  "card": "Bob Dorough & Dave Frishberg — Who's on First? (2000)",
+  "spotify": "Bob Dorough — Who's On First? (2000, ALBUM, 17 軌, 台灣可播 true)",
+  "id": "1G9MX6hYTbseDbSUvb8Dxz",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:fabrizio bosso & javier girotto|sol",
+  "card": "Fabrizio Bosso & Javier Girotto — Sol (2008)",
+  "spotify": "Fabrizio Bosso — Sol! (2008, ALBUM, 16 軌, 台灣可播 true)",
+  "id": "6gR6DWjELEjlmszgXKn1Tj",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:elvis costello and the roots|wise up ghost",
+  "card": "Elvis Costello and The Roots — Wise Up Ghost (2013)",
+  "spotify": "Elvis Costello And The Roots — Wise Up Ghost (Deluxe) (2013, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "0WoDC0FdtJViO6dXSICi6E",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:tony allen & jeff mills|tomorrow comes the harvest",
+  "card": "Tony Allen & Jeff Mills — Tomorrow Comes The Harvest (2018)",
+  "spotify": "Tony Allen — Tomorrow Comes The Harvest (2018, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "71W9z9hP84oB6zVmQdRrXW",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:ron carter & danny simmons|the brown beatnik tomes (live at bric house)",
+  "card": "Ron Carter & Danny Simmons — The Brown Beatnik Tomes (Live at BRIC House) (2019)",
+  "spotify": "Ron Carter — The Brown Beatnik Tomes (Live At BRIC House) (2019, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "5fZ35packqBsYheUsgZfne",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:kendrick scott, reuben rogers, walter smith iii|corridors",
+  "card": "Kendrick Scott, Reuben Rogers, Walter Smith III — Corridors (2023)",
+  "spotify": "Kendrick Scott — Corridors (2023, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "378aEOqUQ1caegAwHxlyuv",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:john lewis & hank jones|piano play house",
+  "card": "John Lewis & Hank Jones — Piano Play House (1979)",
+  "spotify": "John Lewis — Piano Playhouse (1979, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "5IE0bk2gC1w0TgfZ4vGjkl",
+  "flags": "artist-prefix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:new age steppers|the new age steppers",
+  "card": "New Age Steppers — The New Age Steppers (1981)",
+  "spotify": "New Age Steppers — New Age Steppers (2011, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "2rYRQavXdhepsAfeyQlH47",
+  "flags": "edition-suffix",
+  "via": "listenbrainz"
+ },
+ {
+  "k": "cover6:mute beat|flower",
+  "card": "Mute Beat — Flower (1987)",
+  "spotify": "MUTE BEAT — Flower (RemasteRed) (2017, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "4JUX7eO2R75P5fZZaqIYR0",
+  "flags": "edition-suffix, relive (原候選 2OkfLFhujgCFypy75yH3Mi 是舊 ID)",
   "via": "listenbrainz"
  }
 ]
