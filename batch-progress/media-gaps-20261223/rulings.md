@@ -468,7 +468,7 @@
   - 第一順位仍是 KV 有記錄沒連結的卡（目前 1,510 張）。
 - `node sp-search.mjs --budget=0` 確認：待查 7,431 張，其中有 UPC 的 1,602 張；沒打 Spotify，也沒寫檔。
 
-## pv-114～115 套用（12-23 約 10:08 UTC）
+## pv-114～115 套用（12-23 約 10:07 UTC）
 - 32 題：judge 通過 14，反方推翻 2，最後通過 12。
   - 拼字近似 7 題通過 5：
     - Mr. Fingers《Ammnesia》＝Apple《Amnesia》：卡片本身就是那張 Jack Trax 未授權彙編，12 軌相同。
