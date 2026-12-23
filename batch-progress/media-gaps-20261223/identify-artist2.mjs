@@ -39,7 +39,10 @@ for (const f of fs.readdirSync(D + 'rv-batches').filter(f => /^pv-\d+\.json$/.te
 const found1 = new Set(readJsonl(D + 'identify-artist.jsonl').flatMap(g => (g.rows || []).map(r => r.kvKey)));
 const foundWd = new Set(readJsonl(D + 'identify-wd.jsonl').filter(r => r.best).map(r => r.kvKey));
 // 續跑按卡片鍵判斷（同一位藝人可能有兩個第一輪分組：舊版的缺口卡、--only-new 的 YT／斜線卡）
-const doneKeys = new Set(readJsonl(OUT).filter(g => !g.err).flatMap(g => g.keys || []));
+// v2（12-23 08:20）：舊版沒找到藝人 ID 的組（apple 空）要重跑；v2 跑過的卡不再跑，免得每次重來
+const prevOut = readJsonl(OUT).filter(g => !g.err);
+const doneKeys = new Set(prevOut.filter(g => (g.apple || []).length || (g.rows || []).length).flatMap(g => g.keys || []));
+const triedV2 = new Set(prevOut.filter(g => g.v >= 2).flatMap(g => g.keys || []));
 
 // 第一輪的藝人分組（含 Apple 藝人 ID）；只取還在缺口裡、第一輪沒找到、沒在審的卡
 // merge-rows.mjs 移開的舊裁定（prev:<鍵>:<collectionId>）裡被否決的那幾張也不再選
@@ -55,7 +58,8 @@ for (const g of readJsonl(D + 'identify-artist.jsonl')) {
     const c = inv.get(k); if (!c) continue;
     // 第一輪／Wikidata 找到的候選若審核否決，第二輪再找一次（那張 collectionId 會在 exclude 裡）
     const rejected = verdicts[k]?.verdict === 'reject';
-    if (doneKeys.has(k) || pending.has(k) || ((found1.has(k) || foundWd.has(k)) && !rejected)) continue;
+    // 已跑過且候選被否決的也重找（exclude 會排掉被否決的那張）
+    if (triedV2.has(k) || pending.has(k) || (!rejected && (doneKeys.has(k) || found1.has(k) || foundWd.has(k)))) continue;
     const isUnav = unavailableIds.has(cardIdOf(c.artist, c.album));
     const isYt = c.preview === 'pinned-yt' && !runtimeKeys.has(c.mapKey);
     if (!isUnav && !isYt) continue;
@@ -180,14 +184,19 @@ async function processGroup(g) {
   const text = artist + ' ' + g.items.map(t => t.card.album).join(' ');
   const lang = langOf(text);
   const { base: sf1, more } = storefronts2(lang, text);
-  const out = { artist, lang, keys: g.items.map(t => t.card.kvKey), apple: [], rows: [] };
+  const out = { v: 2, artist, lang, keys: g.items.map(t => t.card.kvKey), apple: [], rows: [] };
   const left = new Map(g.items.map(t => [t.card.kvKey, t]));
   let errs = 0;
-  // 藝人 ID：第一輪有就用；沒有就拆名再搜（只在第一輪的店面）
+  // 藝人 ID：第一輪有就用；沒有就搜：第一輪的店面只搜拆開的名字（原名第一輪搜過），其他店面連原名一起搜
+  // （v2：漢字日本藝人被判成中文時第一輪只搜台灣／香港店，「安全地帯」「角松敏生」要到日本店才找得到）
   let ids = g.ids;
   if (!ids.length) {
     const m = new Map();
-    for (const sf of sf1) for (const name of splitNames(artist).slice(0, 4)) {
+    const names = splitNames(artist).slice(0, 4);
+    const tries = [];
+    for (const sf of sf1) for (const name of names) tries.push([sf, name]);
+    for (const sf of more.slice(0, 4)) for (const name of [String(artist).trim(), ...names].slice(0, 3)) tries.push([sf, name]);
+    for (const [sf, name] of tries) {
       const s = await it(`https://itunes.apple.com/search?entity=musicArtist&limit=10&country=${sf}&term=${encodeURIComponent(name)}`);
       if (s?.__error) { errs++; continue; }
       for (const a of s?.results || []) if (rel(a.artistName) && !m.has(a.artistId)) m.set(a.artistId, a.artistName);
