@@ -17,7 +17,7 @@
 
 店主：「幫我的dipvinyl.tw網站做健檢 整合功能 優化介面 先做草稿讓我預覽」。八個面向共 152 條問題（逐條由另一位反駁過），完整清單、新舊對照與要店主決定的事在店主的私人報告頁；需要保密的項目只寫在那裡，這裡與 PR 都不寫。
 
-**預覽站**：`https://claude-relaxed-ptolemy-cidgh.dip-vinyl-shop.pages.dev`（分支 `claude/relaxed-ptolemy-cidgh1`）。預覽站能用 Google 登入，收的卡會存進真的唱片櫃；抽到的卡不寫進全站目錄；訂單會真的寄出。
+**預覽站**：`https://claude-relaxed-ptolemy-cidgh.dip-vinyl-shop.pages.dev`（分支 `claude/relaxed-ptolemy-cidgh1`）。預覽站能用 Google 登入，收的卡會存進真的唱片櫃；抽到的卡不寫進全站目錄；訂單會真的送到收單服務。12/23 下午 14:14（預覽站）、14:18（正式站）那兩筆「測試訂單 請忽略」是測試，不用處理：收單服務都回成功，但通知信到 14:26 還沒進信箱，等店主登入收單後台看是不是進了 Spam 資料夾。
 
 - **五個分頁每頁都有**（`dip-nav.js`／`dip-nav.css`）：歌荒救星、店內挖寶、品味生死鬥、搜尋專輯、你的收藏。手機在底部，桌機在頂欄；遊戲進行中不顯示。舊的 `#分頁` 名與所有對外網址都還開得起來。
 - **兩個賣場併成一頁「店內挖寶」`/records/`**：網路商品（Firestore `items`）與書店清單（`settings/shopInventory`，沒有就讀 `data/shop/inventory.json`）由 `dip-shop.js` 的 `merge` 併成 114 張，每張標「可線上訂」或「只在書店」。兩邊名字寫法不同的 8 張用 `SAME` 對照表（item id → Notion 頁面 id）。店主按「移至下架區」而書店清單還沒更新的，先從架上拿掉。
