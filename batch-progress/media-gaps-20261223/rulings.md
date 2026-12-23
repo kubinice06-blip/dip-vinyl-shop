@@ -960,3 +960,13 @@
   - Django Reinhardt《on Vogue – Complete Edition》：卡片本身就是 Sony 2012 8 碟 139 軌箱盒，同一產品，所以不算規則 129 的箱盒例外。
   - pv-check 全過。matched＝runtime＝**20,244**；沒試聽狀態行比 main 少 3。
 - **第五輪重找**已在背景跑：151 組、171 張，網頁搜尋 3 張。每輪都換到下一個沒被否決的候選，命中率 r3 6%、r4 9%，跑到某一輪 0 通過為止。
+
+## Spotify 第三十一波 14 張（12-23 14:29 UTC）
+- **sp-crawl7h**：sp-mb-artists 到 370/2,706（命中 138）。新比對 98 張，命中 17。
+- **第三十一波**：計畫 14，全部是藝人頁 exact。主線逐張看 Spotify 曲目，都是原盤：
+  - Ian & Sylvia《Four Strong Winds》：2006 Vanguard 再發，原 LP 曲序在前、多 2 首。
+  - George Coleman《Amsterdam After Dark》：1989 Timeless CD，原盤 6 首。
+  - Crown Heights Affair《Dreaming a Dream》：擴充版，多收 disco／12 吋版。
+  - Brenda Holloway、Freda Payne、Jones Girls：原盤曲目。
+  - 寫入 **14**，讀回 14/14，**累計 4,993**。
+- 近似題 15 題出 sp-078、古典 retro 1 題出 sp-079，已送審。

@@ -6065,10 +6065,6 @@
   "verdict": "reject",
   "reason": "reject：Spotify 這筆是只有〈Cry Baby〉一首的單曲，不是 1963 年的 12 首專輯。"
  },
- "cover6:santa esmeralda|don't let me be misunderstood": {
-  "verdict": "reject",
-  "reason": "reject：這是單曲重錄版（Rerecording），不是 1977 年的原專輯。"
- },
  "cover6:the crusaders|crusaders 1": {
   "verdict": "accept",
   "reason": "12 首就是 1972 年 Blue Thumb 雙唱片《Crusaders 1》的曲目，標成合輯只是再發行分類。｜反方：12 軌與 1972 年 Blue Thumb 雙 LP 原盤曲目一致，Spotify 標成合輯只是分類問題。"
@@ -8210,5 +8206,10 @@
   "reason": "稽核 sp-069～075：同名 15 軌收 1961–65 年歌（Moon River、Make It Easy on Yourself、I Stand Accused），是精選不是 1960 Vee-Jay 原盤；已撤連結（sp-audit-fix2.json）。",
   "by": "main",
   "at": "12-23（14:14 UTC 記）"
+ },
+ "prev:cover6:santa esmeralda|don't let me be misunderstood:22zkXPpxWp6AUgoTdUGchd": {
+  "verdict": "reject",
+  "reason": "reject：這是單曲重錄版（Rerecording），不是 1977 年的原專輯。",
+  "movedBy": "rv-items sp new id 7gRBG8RdVXZdwDT7Opedm7"
  }
 }
