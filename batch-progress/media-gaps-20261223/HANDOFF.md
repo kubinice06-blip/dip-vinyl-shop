@@ -3,24 +3,22 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 現況（12-23 03:50 UTC）
+## 現況（12-23 05:10 UTC）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 缺口 11,934 張 → 已寫 3,928 張（w1–w5，每波寫完 ≥60 秒整批讀回，全數到位）。伍佰《單程車票》《讓水倒流》在 w2。
-- 剩 8,006 張：
-  - 2,028 張還沒辨識（同時缺試聽的卡，`identify.mjs --only=preview` 還在跑）→ 跑完後再跑 `sp-lb.mjs`（第三輪）與 `sp-apply.mjs w<N>`。
-  - 2,001 張 Deezer／Apple 有嚴格命中，其中 **1,901 張有 UPC、從沒用 Spotify 搜尋查過** → 只能靠每日 Spotify 搜尋（下節）。
-  - 1,059 張辨識只到 review 級；2,811 張 Deezer／Apple 都查無（多半 Spotify 也沒有）；107 張合輯卡（不配）。
-- 待審：sp-024（高風險 37）、sp-025～026（古典 retro 47）、sp-021～023（已上線古典連結補審 90）。古典 retro 被 reject 的已上線連結要還原（見下節「待辦」）。
+- 缺口 11,934 張 → 已寫 4,362 張（w1–w7，每波寫完 ≥60 秒整批讀回，全數到位）。伍佰《單程車票》《讓水倒流》在 w2。
+- 古典 retro 被 reject 的 7 張已處理（4 張換正確錄音、3 張拿掉連結，見 rulings.md）。
+- 剩下的大宗：1,901 張有 UPC、從沒用 Spotify 搜尋查過 → 只能靠每日 Spotify 搜尋（下節）；其餘多半 Spotify 也沒有，或要等辨識／MusicBrainz 曲名跑完再反查。
+- 下一波要手動收：F.U.S.E.《Dimension Intrusion》→ 30 週年版 `1uxzaoVDhJ2V88RpGMo0hm`（13 軌與原版同序，見 rulings.md）。
 
 ### 試聽（改 repo 檔，要合併 PR、Pages 部署才生效）
-- 「沒試聽」（`card-preview-status.js` 的 unavailable）3,866 → 3,153；YT 固定卡改播 Apple 試聽 263 張；地圖 matched 18,837 → 19,493。
-- 待審：pv-034～044（v4，401 題）、pv-045～050（古典 accept 用 v4 重審，205 題）。
+- 「沒試聽」（`card-preview-status.js` 的 unavailable）3,866 → 3,045；地圖 matched 18,837 → 19,746；暫扣 0。
+- 每次套用後跑 `node pv-check.mjs`（一致性檢查，全過才提交）。
 
 ## 背景程序（容器重啟後跑 `./resume.sh`，已在跑的不會重開）
-- `identify-preview`：試聽缺口辨識（同時記 Spotify 需要的 Deezer／Apple 資料），約每分鐘 20 張。
-- `sp-crawl3`：用 3,039 位藝人的 Spotify 公開頁找專輯。
-- 跑完的：`sp-lb2`（ListenBrainz 第二輪）、`sp-wd-artists`（Wikidata 藝人 ID，1,146 位有 ID）。
+- `identify-preview`：試聽缺口辨識（同時記 Spotify 需要的 Deezer／Apple 資料），約每分鐘 20 張。跑完後：`rv-items pv`、`rv-stale`、v4 審核；`sp-lb.mjs`（新 log 名 sp-lb4）。
+- `sp-mbtracks`：MusicBrainz 錄音搜尋補曲名（2,535 張，約 7 小時）。跑完後再跑一輪 `sp-lb.mjs`（sp-lb5），再 `sp-apply.mjs w<N>`。
+- 跑完的：`sp-crawl4`（藝人頁第四輪，命中 142）、`sp-lb3`（命中 31）、`sp-lb2`、`sp-wd-artists`。
 
 ## 每一輪的固定步驟
 1. 審核回來：`node rv-collect.mjs <pv|sp> [--rules=v4] <journal.jsonl>`——**試聽用 v4 腳本審的一定要帶 `--rules=v4`**，古典卡只認 v4 的 accept。
@@ -40,4 +38,4 @@
 - **sp-fix-dead**：w1 的 167 條舊 Spotify ID 修正（換現行版 97、還原 2、刪新建鍵 7、轉連結保留 61）。含 KV 刪鍵，被自動模式擋下，要店主核可：
   `node sp-fix-dead.mjs sp-w1-zero-markets.json`（`--dry` 可先看；`sp-fix-dead-log.json` 記每個鍵的現值，可還原）。
 - **Worker 部署**：dip-vinyl-worker PR #4～#6 已合併、還沒部署（#6＝Spotify 搜尋吃到 429 就記鎖、鎖住期間不再打）。本機 `npx wrangler deploy`。
-- 古典 retro 被 reject 的已上線 Spotify 連結：還原寫入前的值（`sp-before-w*.json`）；寫入前本來沒有鍵的，要刪鍵（同樣需要核可）或改寫成不含 spotifyUrl 的值。
+- PR #673 合併（自動模式擋下，要店主按核可；試聽修正要合併後才上線）。

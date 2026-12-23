@@ -34,6 +34,18 @@ for (const f of ['sp-wd.jsonl', 'sp-search.jsonl']) for (const r of readJsonl(f)
   for (const a of p?.artists || []) if (vars.has(normalize(a.name))) add(r.artist, a.id);
 }
 for (const r of readJsonl('sp-albums.jsonl')) if (r.artistId) add(r.artist, r.artistId);
+// 本輪已寫進 KV 的連結（各波 sp-plan 中確實寫入的）：專輯頁上名字對得上卡片藝人的 Spotify 藝人 ID——
+// 補上一張就能順著藝人頁找同藝人其他缺口專輯（12-23 第四輪：1,916 位新藝人、616 張缺口卡）
+for (const f of fs.readdirSync(D).filter(f => /^sp-plan-w\d+\.json$/.test(f))) {
+  const apf = `${D}sp-applied-${f.slice(8, -5)}.json`; if (!fs.existsSync(apf)) continue;
+  const ap = new Set(JSON.parse(fs.readFileSync(apf, 'utf8')).map(x => x.key || x));
+  for (const p of JSON.parse(fs.readFileSync(D + f, 'utf8'))) {
+    if (!ap.has(p.key) || !p.artist) continue;
+    const pg = fs.existsSync(`${D}sp-pages/${p.id}.json`) ? JSON.parse(fs.readFileSync(`${D}sp-pages/${p.id}.json`, 'utf8')) : null;
+    const vars = nameVariants(p.artist, aliases);
+    for (const a of pg?.artists || []) if (a.id && vars.has(normalize(a.name))) add(p.artist, a.id);
+  }
+}
 const todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !resolved.has(r.kvKey) && !done.has(r.kvKey) && ids.has(r.artist));
 console.log(`artists with ids ${ids.size}, todo cards ${todo.length}`);
 // 同藝人已抓的專輯頁「更多專輯」

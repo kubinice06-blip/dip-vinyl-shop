@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-23｜dip-vinyl-shop＋KV｜Spotify 連結與試聽缺口補齊（續：第六～七波、v4 審核收回）
+
+- **Spotify（KV）**：再寫 434 張（w6 183、w7 251，皆 ≥60 秒後整批讀回全數到位），累計 **4,362 張**。新來源：已上線連結反推藝人 ID 的第四輪藝人頁（命中 142）、
+  ListenBrainz 借辨識 review 級曲名（命中 31）；MusicBrainz 錄音搜尋補曲名（`sp-mbtracks.mjs`，2,535 張背景跑中）。
+- **古典連結補審**：已上線的古典 Spotify 連結用 sp3 規則（演奏者卡要是那一次錄音）補審 90 張、通過 83；被退的 7 張主線逐張比對上架時 UPC-first 釘選的 Apple 版
+  （發行日／曲目數／曲名順序）：4 張換成正確錄音（Celibidache《Bruckner 8》、del Monaco《Otello》Karajan 1961、Stockhausen《Stimmung》Singcircle、Tudor《Rainforest》），
+  3 張拿掉連結但保留鍵與封面（不刪鍵，免得正式站現場搜尋又配回錯的）。
+- **試聽**：v4 審核 401＋古典重審 205 收回後，「沒試聽」3,153 → **3,045**（起點 3,866）；地圖 matched 19,493 → 19,746；暫扣 94 → 0。
+- 驗證：`pv-check.mjs` 全過（runtime＝map matched 19,746、古典都有 v4 accept、review-accepted 都有 accept、拿掉的 820 張都有 matched、無新增沒試聽行、試聽網址 HEAD 40/40）；
+  w6／w7 各抽 40／45 筆全對。主要檔案：`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`、`batch-progress/media-gaps-20261223/`。
+
 ### 2026-12-23｜dip-vinyl-shop＋KV｜Spotify 連結與試聽缺口補齊（第一次上線，後續還在跑）
 
 店主：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」

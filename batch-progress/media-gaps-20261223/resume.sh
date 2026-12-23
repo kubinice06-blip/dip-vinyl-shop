@@ -4,6 +4,7 @@ cd "$(dirname "$0")"
 run() { local name=$1; shift; if pgrep -f "^$*" >/dev/null; then echo "running $name"; else nohup "$@" >> "$name.log" 2>&1 & echo "started $name"; fi; }
 ITGAP=330 run identify-preview node identify.mjs --only=preview --conc=10 --dzgap=300
 grep -q "identify finished" identify-spotify.log 2>/dev/null || run identify-spotify node identify.mjs --only=spotify --conc=6 --dzgap=220
-grep -q "sp-crawl done" sp-crawl3.log 2>/dev/null || run sp-crawl3 node sp-crawl.mjs   # 第三輪：sp-wd-artists 全部跑完（1,146 位有 Spotify 藝人 ID）
-grep -q "sp-lb done" sp-lb2.log 2>/dev/null || run sp-lb2 node sp-lb.mjs   # 第二輪（identify-spotify 跑完後補曲名來源）
+grep -q "sp-crawl done" sp-crawl4.log 2>/dev/null || run sp-crawl4 node sp-crawl.mjs   # 第四輪：加上本輪已寫入連結的藝人 ID
+grep -q "sp-lb done" sp-lb3.log 2>/dev/null || run sp-lb3 node sp-lb.mjs   # 第三輪：加上辨識 review 級的曲名（辨識跑完後再用 sp-lb4.log 跑一輪）（identify-spotify 跑完後補曲名來源）
 grep -q "sp-wd-artists done" sp-wd-artists.log 2>/dev/null || run sp-wd-artists node sp-wd-artists.mjs
+grep -q "sp-mbtracks done" sp-mbtracks.log 2>/dev/null || run sp-mbtracks node sp-mbtracks.mjs   # MusicBrainz 曲名（沒有任何曲名來源的缺口卡）→ 之後 sp-lb 再跑一輪

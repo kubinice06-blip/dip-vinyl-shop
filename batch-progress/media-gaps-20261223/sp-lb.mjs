@@ -66,6 +66,7 @@ async function lb(queries) {
   return null;
 }
 
+const mbTracks = fs.existsSync(D + 'sp-mbtracks.json') ? JSON.parse(fs.readFileSync(D + 'sp-mbtracks.json', 'utf8')) : {};
 // ── 待辦：沒有連結、沒被其他來源解掉、不是合輯卡；有曲名來源的先做
 const todo = [];
 let noSource = 0;
@@ -82,7 +83,12 @@ for (const c of inv) {
   if (r?.cls === 'auto') {
     for (const t of (r.best?.rows || []).filter(x => !dz?.id || String(x.albumId) === String(dz.id)).sort((a, b) => (b.rank || 0) - (a.rank || 0))) tracks.push(t.title);
     for (const t of (r.best?.tracks || []).slice().sort((a, b) => (a.disc - b.disc) || (a.n - b.n))) tracks.push(t.name);
+  } else if (r?.cls === 'review' && r.best) {
+    // review 級（12-23 第三輪起）：只借曲名、不借盤名與藝人別名——候選可能是別張，找到的 Spotify 專輯仍要對得上卡片自己的盤名與藝人
+    for (const t of (r.best?.tracks || []).slice().sort((a, b) => (a.disc - b.disc) || (a.n - b.n))) tracks.push(t.name);
   }
+  // MusicBrainz 錄音搜尋（sp-mbtracks.mjs，12-23 起）：Deezer／Apple 都沒有曲名的卡，借 MB 的曲名（同樣只借曲名）
+  if (!tracks.length && mbTracks[c.kvKey]?.tracks) tracks.push(...mbTracks[c.kvKey].tracks);
   if (!tracks.length && !(r?.cls === 'auto' && dz?.id)) { noSource++; continue; } // 沒曲名、也沒有 Deezer 專輯可抓曲目：先不寫列（辨識跑完後重跑可補）
   todo.push({ c, dz: r?.cls === 'auto' ? dz : null, titles: [...new Set(titles.filter(Boolean))], artists: [...new Set(artists.filter(Boolean))], tracks: [...new Set(tracks.filter(Boolean))] });
 }

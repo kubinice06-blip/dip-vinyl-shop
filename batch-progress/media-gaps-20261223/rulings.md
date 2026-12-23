@@ -105,3 +105,30 @@
 
 ## identify：iTunes 403 全體冷卻
 - 重啟後 iTunes 403 一度三成：一次 403 是整個 IP 被擋約一分鐘，各請求各自退避只會一直撞牆。改成任一請求吃到 403 就全體暫停 45 秒；之後 403 降到 3% 以下，速度約每分鐘 20 張。
+
+## 第六～七波（Spotify，12-23 04:00–05:00 UTC）
+- w6：計畫 196、寫入 183（藝人頁 184 筆為主）；w7：265 → 251（藝人頁 147、ListenBrainz 66、審核通過 47）。都在 ≥60 秒後整批讀回，全數到位。累計 4,362 張。
+- w6 抽 40、w7 抽 45：全部同一張；非精確命中都有 accept（w7 唯一看起來沒 verdict 的 Mark Korven《The Lighthouse》是古典類，accept 記在 `retro:` 題）。
+- **第四輪藝人頁**（sp-crawl4）：已寫進 KV 的連結反推藝人 ID（專輯頁上名字對得上卡片藝人的），4,076 位藝人、316 張待查、命中 142。
+- **ListenBrainz 第三輪**（sp-lb3）：辨識 review 級的候選也借曲名（只借曲名，不借盤名與藝人別名——候選可能是別張，找到的 Spotify 專輯仍要對得上卡片自己的盤名與藝人）。911 張、命中 31。
+- **MusicBrainz 曲名**（sp-mbtracks.mjs）：Deezer／Apple 都查無的卡，已上線連結裡有 378 張屬於這類（Spotify 有、它們沒有），值得補曲名再丟 ListenBrainz。
+  這台出口打 MB 約六成回 503（server busy，疑為共用出口 IP）：改成每張只打一次「錄音搜尋」（release＋artist）、固定 2 秒重試，約每張 10 秒、2,535 張約 7 小時。
+  不在 UA 放聯絡方式（店主資料不外送），因此限流較兇是預期中的。
+
+## 古典 retro 審核的結果與處置
+- sp-021～023（已上線古典連結補審 90）：通過 83；sp-025～026（古典新候選 47）：通過 44。
+- 已上線而被 reject 的 7 張，主線逐張以**上架時 UPC-first 釘選的 Apple 版**（發行日、曲目數、曲名順序）去比 Spotify 藝人頁上的同曲錄音（`sp-classical-manual.json`、`sp-classical-fix.mjs`，log 有 before 可還原）：
+  - 換成正確那一版（4）：Celibidache《Bruckner 8》→ 2024 慕尼黑愛樂自家發行（2024-08-30、4 軌、1890 版，與 Apple 釘選同日同軌數）；
+    del Monaco《Otello》→ 1961 Karajan／維也納愛樂 Decca（1961-01-01、曲名逐軌對上）；Stockhausen《Stimmung》→ 1987 Hyperion Singcircle 版（1987-03-01，曲名標 Singcircle Version）；
+    Tudor《Rainforest》→ 同一張 Mode 1998 的現行 ID（審核 unsure 只因卡片年份寫 1981；上架時 UPC-first 釘的就是這張，照釘選先例收）。
+  - 拿掉 spotifyUrl、保留鍵與封面（3）：Krása《Brundibár》（卡片是 Joža Karas 1993 捷克文版，Spotify 只有別的錄音）、Stockhausen《Mantra》（Spotify 只有 2021 別的二重奏）、
+    Preisner《藍》（Spotify 只有三部曲合輯）。**不刪鍵**：沒鍵時正式站第一次被看到就會現場搜尋，多半又配回同一張錯的。
+- 還沒上線而被 reject 的（冨田勲《The Planets》→ 2011 重錄 Ultimate Edition、Ravel《Bolero》→ 2025 電影原聲、Rózsa《Ben-Hur》→ 88 軌擴充版）：維持灰色。
+  冨田勲 1976 原版不在 Spotify（藝人頁只有 2011 重錄與精選）。
+- 非古典：F.U.S.E.《Dimension Intrusion》審核指出 25 週年版改了曲目，另有 30 週年版逐軌相符；主線讀專輯頁確認 13 軌與 1993 原版完全同序 → 下一波手動收。
+
+## 試聽：v4 審核收回（12-23 05:00 UTC）
+- pv-034～044（v4，401 題）：通過 255；pv-045～050（v4 以前的古典 accept 重審，205 題）：通過 202（3 筆被推翻，維持收回）。
+- 套用後：地圖 matched 19,493 → 19,746（本輪條目 764 → 954），暫扣 94 → 0（放行 69、降級 31），「沒試聽」3,153 → 3,045 行（分岔點 3,865 張，拿掉 820 張，逐張都有 matched 條目；沒有新增的沒試聽行）。
+- 抽查 50 筆新條目（古典 25、其他 25）：都是同一張或同一錄音的再發／擴充版，試聽曲是卡片那張的曲目。
+- 一致性檢查寫成 `pv-check.mjs`（runtime＝map matched、古典都有 v4 accept、review-accepted 都有 accept、拿掉的行都有 matched、沒有新增沒試聽行、隨機 40 個網址 HEAD）：全過，HEAD 40/40。
