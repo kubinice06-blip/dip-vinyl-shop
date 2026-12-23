@@ -56,6 +56,7 @@
 //   第 D 波棒一（樂歷；scratchpad v5/wave-d SPEC-D §7.1）：
 //   --talent '{"atk":1,"def":1,"hp":1,"plea":1,"xp":2}'  樂歷主幹固定檔位（每一趟都帶；newRun talent，engine applyTalent）。序章那場也帶（sim 照舊每趟打序章；真人第 1 趟沒有天賦）
 //   --ladder L｜'{"seedMax":4,"relicPick":3,"goldAdd":0.01}'  樂歷階梯那幾項：數字＝樂歷 Lv L 開了的（engine talentArgs 去掉天賦）；JSON＝直接給
+//              3 以上（v9 整包輪流開著）＝每場開打可以換掉台上一張（tableSwap 1；店主 2026-12-23）：每一支打法都照 engine tableSwapPick 用（台上最弱那張比背包平均低才換）；JSON 多 swap＝{duels, used}
 //   --seeds k:rarity  k 的上限＝seedMax（--ladder 給的，沒給＝CFG.seedMax 3）
 //   --i0 k  趟的編號從 k 起（seedKey sim5-<k+i>；另一批獨立的客人，跟 --i0 0 的合併＝加大樣本；C1 第 75 位的 cpbase 用）
 //   --posmax N  JSON 每格 pos（每一位的到過／首戰／死亡率）存到第 N 位（預設 60；C1 的 --cpbase 要 --from＋10 位，量第 75／100 位中繼點用 --posmax 120）
@@ -497,12 +498,12 @@ if (!(Number.isInteger(BROWSE) && BROWSE >= 1)) { console.error('--browse k（1�
 // 第 D 波棒一（見檔頭）：--talent 主幹固定檔位、--ladder 階梯（seedMax／relicPick／goldAdd）、--posmax
 const TALENT = arg('talent', null) ? JSON.parse(arg('talent')) : null;
 if (TALENT) for (const k of Object.keys(TALENT)) if (!EN.talentDef(C, k) || !(Number.isInteger(TALENT[k]) && TALENT[k] >= 0)) { console.error('--talent：沒有天賦 ' + k + '（或級數不是非負整數）'); process.exit(2); }
-const LADDER_ARG = arg('ladder', null), LADDER_KEYS = ['seedMax', 'relicPick', 'goldAdd', 'lineupBonus', 'marketTiles', 'fortuneFree', 'digN'];
+const LADDER_ARG = arg('ladder', null), LADDER_KEYS = ['seedMax', 'relicPick', 'goldAdd', 'lineupBonus', 'tableSwap', 'marketTiles', 'fortuneFree', 'digN'];
 let LADDER = null;
 if (LADDER_ARG != null) {
-  if (/^\d+$/.test(LADDER_ARG)) { const t = EN.talentArgs(C, { xp: EN.careerXpAt(C, +LADDER_ARG), spent: {} }); LADDER = {}; for (const k of LADDER_KEYS) if (t[k]) LADDER[k] = t[k]; }
+  if (/^\d+$/.test(LADDER_ARG)) { const t = EN.talentArgs(C, { xp: EN.careerXpAt(C, +LADDER_ARG), spent: {} }, { v9: V9_WANT }); LADDER = {}; for (const k of LADDER_KEYS) if (t[k]) LADDER[k] = t[k]; }
   else LADDER = JSON.parse(LADDER_ARG);
-  for (const k of Object.keys(LADDER)) if (!LADDER_KEYS.includes(k)) { console.error('--ladder 只收 ' + LADDER_KEYS.join('／') + '（或樂歷等級數字；lineupBonus＝第 I 波 I-2 Lv3，上場制開著才有；marketTiles／fortuneFree／digN＝I-3a Lv4／6／7，市集開著才有）'); process.exit(2); }
+  for (const k of Object.keys(LADDER)) if (!LADDER_KEYS.includes(k)) { console.error('--ladder 只收 ' + LADDER_KEYS.join('／') + '（或樂歷等級數字；lineupBonus＝第 I 波 I-2 Lv3，上場制開著才有；tableSwap＝Lv3 開打換一張，整包輪流開著才有；marketTiles／fortuneFree／digN＝I-3a Lv4／6／7，市集開著才有）'); process.exit(2); }
 }
 const SEED_MAX = LADDER && LADDER.seedMax > 0 ? LADDER.seedMax | 0 : CFG.seedMax;
 const POSMAX = +arg('posmax', 60);
@@ -764,10 +765,12 @@ const V3 = {
 };
 
 // ---------------- play one duel to the end ----------------
+const SWAPN = { duels: 0, used: 0 };                                      // 樂歷 Lv 3 開打換一張：有得換的場、真的換了的場（--ladder 才印）
 function play(duel, pol, R, mem, K, HS, VS, V9S, G9) {
   const fn = ENCPOL ? EN.encorePolicy(pol) : EN.policies[pol]; let g = 0;   // 第 I 波：--encpol＝會湊翻面條件的上界策略
   K = K || C;                                                             // 切磋：content 視圖（encView；只有 estStars 讀 cards，跟 C 同一份）
   duel._mN = 0; duel._mOn = 0;
+  if (EN.canTableSwap(duel)) { SWAPN.duels++; const i = EN.tableSwapPick(duel); if (i >= 0 && EN.tableSwap(duel, i)) SWAPN.used++; }   // 樂歷 Lv 3 開打換一張（--ladder 3 起才有）
   while (!duel.over) {
     if (++g > (duel.noCap ? 400 : 20)) throw new Error('runaway duel');
     if (duel.e.mercyP != null && duel.plan) { duel._mN++; if (duel.plan.mercy) duel._mOn++; }   // 第 11 位起：這手有沒有放水（plan.mercy；只記不讀）
@@ -2544,6 +2547,7 @@ if (V9G && V9G_ALL.length) {                                           // v9 量
   v9gPrint(O9, R9, B9);
   report.v9gates = { raw: R9, base: B9, gates: O9.rows, detail: O9.detail };
 }
+if (SWAPN.duels) report.swap = Object.assign({}, SWAPN);                  // 樂歷 Lv 3 開打換一張（--ladder 3 起才有；沒有＝JSON 跟以前逐字相同）
 if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify(report, null, 1));
 if (TRACE) fs.writeFileSync(TRACE, JSON.stringify(TRACE_OUT));
 if (failed.length) process.exitCode = 1;

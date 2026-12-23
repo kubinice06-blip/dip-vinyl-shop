@@ -233,7 +233,7 @@
       // 第 I 波 I-2（SPEC-I §10；CONTRACT §1）：上場／耐聽的鍵只驗型別；不對＝交給 fixRun（engine fixLineup）修，不判整趟不合法、不升 RUN_V
       var arr = function (k) { return r[k] == null || Array.isArray(r[k]); }, int = function (k) { return r[k] == null || Number.isInteger(r[k]); };
       if (!(r.lineup === null || arr('lineup')) || !arr('bench') || !arr('lineupFresh') || !arr('rested') || !(r.lineupDue == null || typeof r.lineupDue === 'boolean') ||
-        !int('lineupFrom') || !int('lineupBonus') || !int('wearPos') || !(r.wear == null || (r.wear && typeof r.wear === 'object' && !Array.isArray(r.wear) &&
+        !int('lineupFrom') || !int('lineupBonus') || !int('tableSwap') || !int('wearPos') || !(r.wear == null || (r.wear && typeof r.wear === 'object' && !Array.isArray(r.wear) &&
           Object.keys(r.wear).every(function (k) { var w = r.wear[k]; return w && Number.isInteger(w.g) && Number.isInteger(w.n) && w.g >= 0 && w.n >= 0; })))) fixRun(r);
       if ('encCarry' in r && !(r.encCarry === null || (r.encCarry && typeof r.encCarry === 'object' && ['again', 'star', 'hit'].indexOf(r.encCarry.give) >= 0))) r.encCarry = null;
       // SPEC-B §2.3 寬鬆：run.want 壞＝清空（loadSave 會重同步）、shop.lot 壞＝拿掉（fixLot 重抽），不判整趟不合法
@@ -489,6 +489,10 @@
     // 第 D 波（SPEC-D §2.5；CONTRACT §3.1-1）：樂歷整理（型別、spent 截上限、點數不夠全退、prof／tree／drawn）；抽盤雜湊的 key 空的就補（＝seedKey()）
     if (E.careerFix) { try { s.career = E.careerFix(C, s.career); } catch (e) { console.error(e); s.career = d.career; } }
     if (!s.career.key) s.career.key = seedKey();
+    // 樂歷 Lv 3「開打換一張台上的唱片」（店主 2026-12-23）上線前開的這一趟：等級只在一趟結束才動，現在到了＝開局時就到了，補上（序章那一趟、關樂歷那一趟照舊不給）。正在打的那一場照舊打完，下一場起有
+    if (s.run && !s.run.over && !s.run.prologue && !s.run.careerOff && !((s.run.tableSwap | 0) > 0) && E.talentArgs && E.deckOn && E.deckOn(s.run)) {
+      try { var ts3 = E.talentArgs(C, s.career, { v9: V9Q }).tableSwap | 0; if (ts3 > 0) s.run.tableSwap = ts3; } catch (e) { console.error(e); }
+    }
     // 退版期間（C 版頁面的 SHELF_SRC 沒有 'lexp'）被洗成「老闆送的」的樂歷盤：照 career.got 補回來源（抽的時候一定是還沒擁有，所以原本就是 lexp）
     (s.career.got || []).forEach(function (id) { var e = shf[id]; if (e && e.own && e.src === 'gift') e.src = 'lexp'; });
     var tr = s.trial && typeof s.trial === 'object' && !Array.isArray(s.trial) ? s.trial : {};
@@ -667,6 +671,7 @@
   //   v9：createRun 帶這一趟的 ?v9（nro.v9）＝talentArgs 照這一趟用不用板子給（板子＝board、舊七條不給）；沒帶＝照 content
   function careerArgs(v9) { if (!careerOk()) return {}; try { return E.talentArgs(C, save.career, { v9: v9 }) || {}; } catch (e) { console.error(e); return {}; } }
   function seedMaxNow() { return careerArgs().seedMax || E.CFG.seedMax; }
+  function ladderHow(k) { var t = ((C.career && C.career.ui && C.career.ui.ladderHow) || {})[k]; return t ? '<p class="cx-open tr">' + esc(t) + '</p>' : ''; }   // 升級過場卡：怎麼用
   function ladderName(k) { return ((C.career && C.career.ui && C.career.ui.ladder) || {})[k] || ''; }
   // 細進度條（這一級 into／need）
   function careerBar(lv, cls) {
@@ -811,8 +816,8 @@
           k.profOnly ? '' : '<div class="cx-hd"><b>' + esc(k.list ? CU('lvList', { n: k.lv }) : CU('lvUp', { n: k.lv })) + '</b>' + (k.list ? '<span class="sub">' + esc(CU('lvPts', { n: k.list })) + '</span>' : '') + '</div>') +
           (ids.length ? '<div class="cx-got' + (many ? ' many' : '') + '"><span class="cvs">' + ids.slice(0, 6).map(function (id) { return coverHTML(card(id), { info: false, badge: false }); }).join('') + '</span>' +
             '<span class="tx"><b>' + esc(many ? CU('drawGotN', { n: ids.length }) : CU('drawGot')) + '</b>' + (!many && card(ids[0]) ? '<small>' + esc(card(ids[0]).artist + '《' + card(ids[0]).album + '》') + '</small>' : '') + '</span></div>' : '') +
-          (k.list ? (k.lad.length ? '<p class="cx-open">' + esc(CU('lvNew', { list: k.lad.map(ladderName).filter(Boolean).join('、') })) + '</p>' : '')
-            : (k.lad || []).map(function (key) { return '<p class="cx-open">' + esc(CU('ladderOpen', { name: ladderName(key) })) + '</p>'; }).join('')) +
+          (k.list ? (k.lad.length ? '<p class="cx-open">' + esc(CU('lvNew', { list: k.lad.map(ladderName).filter(Boolean).join('、') })) + '</p>' + k.lad.map(ladderHow).join('') : '')
+            : (k.lad || []).map(function (key) { return '<p class="cx-open">' + esc(CU('ladderOpen', { name: ladderName(key) })) + '</p>' + ladderHow(key); }).join('')) +
           (last ? profHTML() : '') +
           '<div class="foot' + (last && (P.left > 0 || TP) ? ' two' : '') + '">' + (last && P.left > 0 ? '<button type="button" class="lb-btn key" data-a="talent">' + esc(CU('goTalent')) + '</button>' :
             TP ? '<button type="button" class="lb-btn key" data-a="tree">' + esc(FU('goTree')) + '</button>' : '') +
@@ -4524,6 +4529,7 @@
           var n0 = r.duel.n, D0 = r.duel, say = function () {
             if (UI.screen !== 'duel' || save.seen.giftFirst || !save.run || save.run.duel !== D0) return;
             if (D0.n !== n0 || (D0.log || []).length) return;
+            if (!D0.p.hand.every(function (c) { return c && E.isGift(r, C, c.id); })) return;   // 開打換掉一張（樂歷 Lv 3）：台上已經不全是他送的
             if (fSayTill() > Date.now() || qs('.ds-say')) return void later(say, 400);   // 客人上桌那句是 duel.js 自己放的（不經 stageSay）：直接看台上有沒有泡泡
             save.seen.giftFirst = true; persist(); stageSay('o', AT('giftFirst').replace(/^「|」$/g, ''), 'owner a10s', 4200);
           };
@@ -6666,10 +6672,17 @@
   //   v6 第 2 段（C.repWear）：耐聽比上場制早開（wearCfg start ＜ 上場制 from）＝耐聽句在前、上場句接後面；HEAD 上場句在前
   //   v7 畫面第三段（PLAN §2-3；NOTES S1b「規則字」）：照這一趟的快照——b2＝耐聽句換 wearRule、多一句 restRule（{n}＝這一趟休息幾手 run.v7.rest.n）；b3＝上場句換 luRule。
   //     三句的順序＝耐聽、上場、休息（「出 5 次聽膩 −1 星，換輪回 3 格；第 2 輪起挑五張上場。丟過的唱片休息 3 手。」）。沒有快照的一趟、兩條都沒開＝照下面原本那一段
-  //   v9 整包輪流的一趟：「台上固定五張…」（C.v9.duel.ui.deckRule）在前、耐聽句（deckWear）接後面
+  //   v9 整包輪流的一趟：「台上固定五張…」（C.v9.duel.ui.deckRule）在前、耐聽句（deckWear）接後面；樂歷 Lv 3 起中間多一句「出第一張之前…換掉一張」（swapRule；swapRuleOn）
+  // 規則卡寫不寫「開打換一張」：看畫面上這一場（切磋不能換）、這一趟（run.tableSwap）；沒有在跑的一趟＝看樂歷現在幾級（下一趟會不會有）
+  function swapRuleOn() {
+    var r = save && save.run, d = ruleDuel(r);
+    if (d && !d.deck) return false;
+    if (r && !r.over) return !r.prologue && (r.tableSwap | 0) > 0;
+    return (careerArgs(V9Q).tableSwap | 0) > 0;
+  }
   function ruleLn10(t) { return '<span class="ln">' + esc(t) + '</span>'; }   // v10：規則卡底下的說明一句一行，折行時兩行一樣長
   function luRuleHTML() {
-    if (dkOn(save && save.run) && dkU('deckRule')) { var dr = [dkU('deckRule'), C.wear && C.wear.on ? dkU('deckWear') : ''].filter(Boolean); return ace10() ? dr.map(ruleLn10).join('') : esc(dr.join('')); }
+    if (dkOn(save && save.run) && dkU('deckRule')) { var dr = [dkU('deckRule'), swapRuleOn() ? dkU('swapRule') : '', C.wear && C.wear.on ? dkU('deckWear') : ''].filter(Boolean); return ace10() ? dr.map(ruleLn10).join('') : esc(dr.join('')); }
     if (!(C.lineup && C.lineup.on && LU('rule'))) return '';
     var r7 = save && save.run, b2 = v7r(r7, 'b2'), b3 = v7r(r7, 'b3');
     if (b2 || b3) {
@@ -8482,6 +8495,17 @@
       nextGuest();
     });
   }
+  // 試玩：開打換一張（樂歷 Lv 3 的獎勵；不管現在幾級，這一趟直接給）→ 背包至少 8 張（換得到東西）→ 直接開打
+  function trySwap() {
+    tryFightWith('swap', function (r) {
+      if (!dkOn(r)) { toast(TK('aceAsFail')); return; }
+      r.tableSwap = 1;
+      Object.keys(C.gifts || {}).forEach(function (t) { (C.gifts[t] || []).forEach(function (id) { if (r.bag.length < 8 && r.bag.indexOf(id) < 0) r.bag.push(id); }); });
+      r.duel = null; r.duelEnemy = null; persist();
+      toast(dkU('trySwapGo'), 'long');
+      nextGuest();
+    });
+  }
   // v10 試玩：六張王牌一張一顆（換上、直接開打）、老闆給第二張（照真的那條路說那句、出那顆吐司）、重看開場教學、從第 1 位重來
   function T10(k, o) { var U = ((C.v9 && C.v9.ace && C.v9.ace.ui) || {}).tryk || {}; return fill(typeof U[k] === 'string' ? U[k] : '', o); }
   function try10Ids() { var L = ace10() ? C.v9.ace.list : null, o = []; if (L) TIERS.forEach(function (t) { (L[t] || []).forEach(function (id) { if (card(id) && apexPickOk(t, id)) o.push(id); }); }); return o; }
@@ -8868,6 +8892,7 @@
       return '<button type="button" class="lb-btn two wide" data-t="db' + k + '">' + esc(TK('db', { name: A.name || '' })) + '<span class="sub">' + esc(TK('dbSub', { album: (card(id) || {}).album || '', text: A.text || '' })) + '</span></button>'; };
     // v6 第 3 段：王牌輔助（出貨模式才有）放最上面；第 2 段、剛改的手牌排法、第 1 段依序往下
     var row10 = function (t, a, b) { return '<button type="button" class="lb-btn two wide" data-t="' + t + '">' + esc(a) + '<span class="sub">' + esc(b) + '</span></button>'; };
+    var sSw = !dkOn(null) || !dkU('trySwap') ? '' : '<p class="sec">' + esc(dkU('trySwapSec')) + '</p>' + row10('swap', dkU('trySwap'), dkU('trySwapSub'));
     var s10 = !ace10() ? '' : '<p class="sec">' + esc(T10('sec')) + '</p>' + row10('tut10', T10('tut'), T10('tutSub')) + row10('gift5', T10('one'), T10('oneSub')) +
       try10Ids().map(function (id, k) { var A = E.abilityOf(C, id) || {}; return row10('a10' + k, T10('ace', { album: (card(id) || {}).album || '' }), A.text || ''); }).join('') + row10('ace2', T10('two'), T10('twoSub'));
     var s3 = !assistShip() || ace10() ? '' : '<p class="sec">' + esc(TK('sec3')) + '</p>' + btn('assist') + tryDbIds().map(dbBtn).join('') +
@@ -8882,7 +8907,7 @@
     var dk = dkOn(null), dkBtn = !dk || !dkU('tryDeck') ? '' : '<p class="sec">' + esc(dkU('trySec')) + '</p><button type="button" class="lb-btn two wide" data-t="v7_deck">' + esc(dkU('tryDeck')) + '<span class="sub">' + esc(dkU('tryDeckSub')) + '</span></button>';
     var s7 = !tryV7Has() ? '' : dkBtn + '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].filter(function (k) { return !dk || (k !== 'lu' && k !== 'rest'); }).concat(C.v7.rules && C.v7.rules.a1 === true && C.v7.backs ? ['hide'] : []).map(v7Btn).join('');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
-      '<div class="bg" hidden aria-live="polite"></div>' + s10 + s7 + s4 + s3 +
+      '<div class="bg" hidden aria-live="polite"></div>' + sSw + s10 + s7 + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec0')) + '</p>' + ['hands'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec1')) + '</p>' + ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(btn).join('') +
@@ -8897,7 +8922,7 @@
       var t = b.getAttribute('data-t');
       tryPanel(false);
       if (/^v7_/.test(t)) tryV7(t.slice(3));
-      else if (/^a10\d$/.test(t)) tryA10(+t.slice(3)); else if (t === 'ace2') tryAce2(); else if (t === 'tut10') replayTutorial();
+      else if (/^a10\d$/.test(t)) tryA10(+t.slice(3)); else if (t === 'ace2') tryAce2(); else if (t === 'tut10') replayTutorial(); else if (t === 'swap') trySwap();
       else if (t === 'skip') tryFresh(); else if (t === 'dig') tryDig(); else if (t === 'spar') trySparGo();
       else if (t === 'bgm') tryBgm(); else if (t === 'duel') tryDuel(); else if (t === 'hint') tryHint();
       else if (t === 'wear') tryWear(); else if (t === 'drink') tryDrink(); else if (t === 'hp') tryHp(); else if (t === 'back') tryBack(); else if (t === 'rules') tryRules();
@@ -8934,7 +8959,7 @@
     else if (act === 'hands') tryHands();
     else if (act === 'acePick') tryAcePick();
     else if (act === 'assist') tryAssist();
-    else if (/^a10\d$/.test(act)) tryA10(+act.slice(3)); else if (act === 'ace2') tryAce2();
+    else if (/^a10\d$/.test(act)) tryA10(+act.slice(3)); else if (act === 'ace2') tryAce2(); else if (act === 'swap') trySwap();
     else if (/^db\d$/.test(act)) tryDb(+act.slice(2));
     else if (act === 'aceNear') tryAceNear();
     else if (act === 'aceMax') tryAceMax();

@@ -7,7 +7,7 @@
 //   A8 Zodiac：換一個屬性才剋得到的那幾張，標換成那個屬性、描金框、寫「剋他」，張數對；打開就先選那個屬性
 //   A9 第 1 位客人：台上五張＝老闆送的五張、大封面標「老闆送的」；老闆那句等客人那句收掉   A10 第二張：背包裡「換王牌」、只有一張就沒有；老闆拿出來那句＋吐司，不疊、不跟客人搶話
 //   A11 再挑戰一趟：五張飛進底下那排、不被面板蓋住；帶了自己的＝老闆說的張數＝真的留的   A12 以前帶 '77 Live 的存檔：留著、面板三張、換走換得回來、下一趟還是它
-//   A13 清掉唱片櫃之後重新整理：不會白送第二張   A14 試玩面板最上面一段，每一顆都到得了   A15 打輸那場戲底下的格數、張數＝結算頁的張數   A16 大封面底下那行：放得下的整段寫、放不下的整段不寫
+//   A13 清掉唱片櫃之後重新整理：不會白送第二張   A14 試玩面板「王牌」那一段，每一顆都到得了   A15 打輸那場戲底下的格數、張數＝結算頁的張數   A16 大封面底下那行：放得下的整段寫、放不下的整段不寫
 import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle as openTitle0, tapAt, tapSay, answerBargain } from './e2e-lib.mjs';
 const openTitle = (p, q) => openTitle0(p, q).catch(() => openTitle0(p, q));   // 機器很忙時標題 8 秒還沒好：再開一次
 
@@ -183,9 +183,9 @@ S.A13 = [['A13', async (W, H, ok) => {
 }]];
 for (const k of ['tut10', 'gift5', 'a100', 'a101', 'a102', 'a103', 'a104', 'a105', 'ace2']) (S.A14 = S.A14 || []).push(['A14 ' + k, async (W, H, ok) => {
   const { ctx, page } = await newPage(b, W, H, { v9: '1' }), errs = []; page.on('pageerror', e => errs.push(e.message)); await openTitle(page, Q('&try=1')); await jsClick(page, '.lb-try-chip'); await sleep(500);
-  const hit = await page.evaluate(k => { const p = document.querySelector('.lb-try'), e = p && p.querySelector(`[data-t="${k}"]`), sec = p && [...p.querySelectorAll('.sec')].map(x => x.textContent)[0]; if (!e) return null; const t = e.textContent.replace(/\s+/g, ' ').trim(); e.click(); return { t, sec }; }, k); let x = null; const t0 = Date.now(), good = () => x && (k === 'tut10' ? x.s === 'duel' : k === 'ace2' ? /拿去聽聽/.test(x.say) : k === 'gift5' ? /night|duel/.test(x.s || '') : x.s === 'duel' && x.id === Object.values(ACES)[+k[3]][1]);   // a100–a105：直接開打、帶的就是那一張
+  const hit = await page.evaluate(k => { const p = document.querySelector('.lb-try'), e = p && p.querySelector(`[data-t="${k}"]`), secOf = (() => { let s = e; while (s && !s.classList.contains('sec')) s = s.previousElementSibling; return s && s.textContent; })(); if (!e) return null; const t = e.textContent.replace(/\s+/g, ' ').trim(); e.click(); return { t, sec: secOf, want: window.DipLabContent.v9.ace.ui.tryk.sec }; }, k); let x = null; const t0 = Date.now(), good = () => x && (k === 'tut10' ? x.s === 'duel' : k === 'ace2' ? /拿去聽聽/.test(x.say) : k === 'gift5' ? /night|duel/.test(x.s || '') : x.s === 'duel' && x.id === Object.values(ACES)[+k[3]][1]);   // a100–a105：直接開打、帶的就是那一張
   while (hit && Date.now() - t0 < 20000) { await sleep(500); x = await page.evaluate(() => ({ s: window.__lab ? window.__lab.screen() : null, say: (document.querySelector('.ds-say.owner') || {}).textContent || '', id: ((JSON.parse(localStorage.dipGameLab_v1 || '{}').run) || {}).aceId || null })).catch(() => x); if (good()) break; }   // 按下去會重開頁面：那一瞬間問不到就下一輪再問
-  ok('試玩面板「' + (hit ? hit.t.slice(0, 24) : k) + '」到得了', !!hit && hit.sec === '這次改的：王牌' && good() && !errs.length, { hit, x, errs }); await ctx.close();
+  ok('試玩面板「' + (hit ? hit.t.slice(0, 24) : k) + '」到得了', !!hit && hit.sec === hit.want && good() && !errs.length, { hit, x, errs }); await ctx.close();
 }]);
 S.A15 = [['A15', async (W, H, ok) => {
   const { ctx, page, errs } = await mk(W, H, 'zod', { q: '&fast=1', go: true, seed: { pos: 9, hp: 1, retryLeft: 0, level: 1 } }); await page.evaluate(() => window.__lab.forceLose()); let st = null, end = null; const t0 = Date.now();

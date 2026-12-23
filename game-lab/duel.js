@@ -1653,7 +1653,7 @@
       el.querySelector('.n').textContent = String(n);
       el.dataset.l = String(Math.min(2, Math.max(0, n - 1)));
       el.classList.toggle('none', n <= 0);
-      el.setAttribute('aria-label', fillU(U9.poolAria || '', { n: poolN(S.v) }));
+      el.setAttribute('aria-label', fillU(swapOn(S.v) && U9.swapPool ? U9.swapPool + (poolTaps() ? U9.swapPoolTap || '' : '') : U9.poolAria || '', { n: poolN(S.v) }));
     }
     function layoutPool(g) {
       const n = poolN(S.v), room = g.slotS ? g.slotY - g.y0 - POOL_GAP : 0;
@@ -1668,7 +1668,9 @@
       els.pool.hidden = false; els.pool.classList.toggle('sm', sm);
       els.pool.style.cssText = sm ? `left:${x}px;top:${g.y0}px;width:${g.slotS}px;height:16px` : `left:${x}px;top:${g.y0}px;width:${q}px;height:${q}px`;
       S.poolBox = sm ? { x: x + g.slotS / 2 - 8, y: g.y0, s: 16 } : { x, y: g.y0, s: q };
+      els.pool.classList.toggle('ti', !sm && q < 56); els.pool.classList.toggle('na', !sm && q < 48);   // 太窄：側標往外繞；再窄（360 台上六張）側標會壓到張數，那幾秒先不畫
       if (!S.poolAn) setPool(n);
+      poolSwap();
     }
     function poolStop() {
       const P = S.poolAn; if (!P) return;
@@ -1705,6 +1707,117 @@
         g.remove(); P.g = null; setPool(n + 1);
         then(A(els.pool, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: POOL_HOLD, easing: 'ease-out' }), draw);
       });
+    }
+    // ---------------- 開打換一張（樂歷 Lv 3；店主 2026-12-23「樂歷 Lv 3 就改成開打換一張台上的唱片」；規格 dev/v10/SPEC-swap.md；引擎 canTableSwap／tableSwap／view().tswap） ----------------
+    //   出第一張之前、一場一次：打開台上任何一張（王牌除外），大封面右上角多一顆紙色的鈕「換掉這張／從背包抽」；按下去＝那張放到背包最底下、背包最上面那張上來同一格，停在新那張的大封面。
+    //   沒打開時只有背包那一疊下緣束一條「可換一張」；點那一疊＝直接打開台上最弱那張（E.weakOnTable）、那顆鈕頓一下。那個位置打開之後正好是「出這張」：S.openTap 記成那一疊的範圍，連點＝再點同一處＝不會出掉（v9SameSpot）。
+    //   換過了、出了第一張（S.swGone）＝兩處一起收掉；這場沒有這個獎勵（view 沒有 tswap）＝一個元素都不建。
+    //   按下去那一刻引擎就換好並存檔（重新整理不能重抽）；後面的演出約 0.65 秒，跟平常換手（poolTurn）同一套：大封面縮回背包那一疊底下（張數 +1）→ 那一疊頓一下 → 最上面那張飛回來、長成大封面（張數 −1）。
+    //     打開一張的時候背包那一疊被右欄蓋住：演出中在原本的位置放一份複本（.v9o .v9pl）。新那張的圖先解碼好才翻上來（最多等 SW_DEC），不然第一格是灰的。
+    //   演出中（S.swRun）不能出唱片；過了 RUSH_MS 再點一下＝直接看結果，那一下不算別的動作；減少動態、?fast=1＝直接換好
+    const SW_DEC = 200;
+    const swapOn = v => V9B && !!v && !v.over && (v.tswap | 0) > 0 && !S.swGone;
+    const poolTaps = () => !!els.pool && swapOn(S.v) && !els.pool.classList.contains('sm');   // 那一疊現在點了有沒有反應（縮成一小條字＝太矮，不收點擊）
+    function poolSwap() {
+      const el = els.pool; if (!el) return;
+      const on = swapOn(S.v), sw = el.querySelector('.swt'), tap = poolTaps();
+      if (!on) { if (sw) sw.remove(); }
+      else {                                             // 那一疊縮成一小條字（台上 6、7 張）＝沒有「背包」兩個字可以靠，寫「背包可換」
+        const x = sw || el.appendChild(document.createElement('span')), t = (!tap && U9.swapTagSm) || U9.swapTag || '';
+        if (!sw) { x.className = 'swt'; x.setAttribute('aria-hidden', 'true'); }   // 不叫 .sw：style.css 的 .sw 是選單的開關鈕（有框、左右 6px）
+        if (x.textContent !== t) x.textContent = t;
+      }
+      if (el.classList.contains('can') === on && (el.getAttribute('role') === 'button') === tap) return;
+      el.classList.toggle('can', on);
+      el.setAttribute('role', tap ? 'button' : 'img');
+      if (tap) el.tabIndex = 0; else el.removeAttribute('tabindex');
+    }
+    function poolTap(ev) {
+      if (!canAct() || !poolTaps() || S.sel) return;
+      const i = typeof E.weakOnTable === 'function' ? E.weakOnTable(duel) : -1, r = rectOf(els.pool); if (i < 0 || !r) return;
+      const at = ev && ev.detail ? { x: ev.clientX, y: ev.clientY } : null;
+      if (!v9Lift(i, at)) { bumpEl(els.pool); return; }
+      S.openTap = at ? { i, x: at.x, y: at.y, t: performance.now(), r: { left: r.left - 8, right: r.right + 8, top: r.top, bottom: r.bottom + 7 } } : null;   // 手指會偏：左右各多 8、下多 7（那一疊後面露的邊）
+      const b = els.v9o && els.v9o.querySelector('.v9sw');
+      if (b && !rm() && !FAST) A(b, [{ transform: 'scale(1)' }, { transform: 'scale(1)', offset: .4 }, { transform: 'scale(1.14)', offset: .7 }, { transform: 'scale(1)' }], { duration: 480, easing: 'ease-out' });
+      log('swap:pool:' + i);
+    }
+    function swapHTML(v, sel, c) {
+      if (!swapOn(v) || sel.i === 'ace') return '';
+      return `<button type="button" class="v9sw${tagSpan(tagK(c.id)) ? ' tg' : ''}" data-tut="v9-swap" data-i="${sel.i}" aria-label="${esc(fillU(U9.swapAria || '', { t: title(c) }))}"><b>${esc(U9.swap || '')}</b><small>${esc(U9.swapSub || '')}</small></button>`;
+    }
+    function srSay(t) {
+      if (!els.v9sr) { const d = els.v9sr = document.createElement('div'); d.className = 'v9sr'; d.setAttribute('role', 'status'); root.appendChild(d); }
+      els.v9sr.textContent = t;
+    }
+    function swapTap(btn) {
+      const i = S.sel ? S.sel.i : null;
+      if (!canAct() || !swapOn(S.v) || !Number.isInteger(i)) return false;
+      if (!gate({ kind: 'swap', i })) { bumpEl(btn); return false; }
+      let ev = null; try { ev = typeof E.tableSwap === 'function' ? E.tableSwap(duel, i) : null; } catch (e) { console.error(e); }
+      if (!ev) { bumpEl(btn); return false; }
+      if (opts.onSave) try { opts.onSave(duel); } catch (e) { console.error(e); }
+      prefetchBig([ev.card]);
+      const o = els.v9o, run = S.swRun = { t: performance.now(), skip: false }, br = () => run.skip || S.destroyed, kb = document.activeElement === btn;
+      // 換好的樣子：整頁照新的那張重畫（最高屬性先選好；詞、聲望條預告、底下小封面、胸前那張都跟著換）
+      const land = () => {
+        S.v = view();
+        const c = cardOf(S.v, i);
+        S.sel = { i, attr: topAttr9(c) }; S.openTap = null;
+        root.classList.remove('v9swg');
+        o.dataset.id = '';                               // 抽到的剛好是同一張也要重畫（鈕要收掉）
+        renderHand(S.v); renderTri(); renderSlot('p'); if (V7) renderBackWords();
+        holdSleeve('p', c, false);
+        emit('selected', { i, attr: S.sel.attr });
+      };
+      const end = () => {
+        const c = cardOf(S.v, i), w = v9WordNow('raise');
+        S.swRun = null; S.swEnd = { t: performance.now(), skip: run.skip };
+        if (kb) { const cv = o.querySelector('.v9cv'); if (cv) try { cv.focus({ preventScroll: true }); } catch (_) {} }   // 鍵盤按的：鈕收掉了，焦點留在新的那張
+        srSay(fillU(U9.swapDone || '', { t: title(c), a: ZH[S.sel.attr], s: starOf(c, S.sel.attr) }) + (w && W9(w) ? '，' + W9(w) : ''));
+        log('swap:done:' + ev.card.id);
+        emit('swapDone', { i, out: ev.out.id, in: ev.card.id });
+      };
+      log('swap:' + i + ':' + ev.out.id + '>' + ev.card.id);
+      emit('swap', { i, out: ev.out.id, in: ev.card.id });
+      sfx('select');
+      const P = S.poolBox;
+      if (rm() || FAST || !P || !els.pool) { land(); end(); return true; }
+      (async () => {
+        const cw = o.querySelector('.v9cw'), n = poolN(S.v), g = els.pool.cloneNode(true), sm = g.classList.contains('sm'), num = k => { g.querySelector('.n').textContent = String(k); };
+        // 那一疊在大封面那一層裡的位置（都用版面座標，不量畫面：⏸ 的時候也不會歪）
+        let hx = 0, hy = 0; for (let e = els.hand; e && e !== root; e = e.offsetParent) { hx += e.offsetLeft; hy += e.offsetTop; }
+        const px = hx + P.x - o.offsetLeft, py = hy + P.y - o.offsetTop, home = `translate(${px - cw.offsetLeft}px,${py - cw.offsetTop}px) scale(${(P.s / cw.offsetWidth).toFixed(4)})`;
+        g.classList.remove('can', 'ti', 'na'); ['role', 'tabindex', 'aria-label', 'data-tut'].forEach(k => g.removeAttribute(k)); g.setAttribute('aria-hidden', 'true'); { const x = g.querySelector('.swt'); if (x) x.remove(); }
+        g.style.cssText = `left:${sm ? hx + els.pool.offsetLeft - o.offsetLeft : px}px;top:${py}px;width:${els.pool.offsetWidth}px;height:${els.pool.offsetHeight}px`;
+        o.appendChild(g); btn.style.visibility = 'hidden'; renderV9Peek(null); root.classList.add('v9swg');
+        A(g, [{ opacity: 0 }, { opacity: 1 }], { duration: 90 });
+        cw.style.zIndex = '4';                           // 縮到那一疊底下
+        A(cw, [{ transform: 'none' }, { transform: home }], { duration: POOL_BACK, easing: 'cubic-bezier(.45,.05,.55,1)', fill: 'forwards' });
+        await wait(POOL_BACK, br);
+        if (!br()) {
+          cw.style.visibility = 'hidden'; num(n + 1);
+          A(g, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: POOL_HOLD, easing: 'ease-out' });
+          await wait(POOL_HOLD, br);
+        }
+        if (!br()) { const im = new Image(); im.src = bigSrc(ev.card); await Promise.race([im.decode ? im.decode().catch(() => {}) : null, wait(SW_DEC, br)]); }
+        if (S.destroyed) return;
+        land();                                          // 重畫會把複本一起清掉：還要演就再放回去
+        if (!run.skip) {
+          const c2 = o.querySelector('.v9cw'), im = c2.querySelector('img.cv'); if (im) im.decoding = 'sync';
+          num(n); o.appendChild(g); c2.style.zIndex = '6';   // 從那一疊上面抽出來
+          sfx('flip');
+          A(c2, [{ transform: home }, { transform: 'none' }], { duration: POOL_DRAW, easing: 'cubic-bezier(.2,.7,.3,1)' });
+          A(g, [{ opacity: 1 }, { opacity: 1, offset: .45 }, { opacity: 0 }], { duration: POOL_DRAW, fill: 'forwards' });
+          els.v9s && els.v9s.querySelectorAll('.bw').forEach(x => A(x, [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: POOL_DRAW, easing: 'ease-out' }));
+          await wait(POOL_DRAW, br);
+          c2.style.zIndex = '';
+        }
+        g.remove();
+        if (S.destroyed) return;
+        end();
+      })().catch(e => { console.error(e); S.swRun = null; root.classList.remove('v9swg'); o.innerHTML = ''; o.dataset.id = ''; S.v = view(); S.sel = null; renderAll(); });
+      return true;
     }
     function renderHand(v, opt) {
       opt = opt || {};
@@ -1877,7 +1990,7 @@
       root.classList.add('v9open');
       if (prevId !== cid) {
         const oldTabs = els.v9o.querySelector('.v9tabs'), oldCv = turn && from && !rm() && !FAST ? els.v9o.querySelector('.v9cv .cv') : null;
-        els.v9o.innerHTML = `${nowH()}<div class="v9cw">${covH()}</div><div class="v9col" role="group">${colH()}</div><div class="v9tabs" role="group"></div>`;
+        els.v9o.innerHTML = `${nowH()}<div class="v9cw">${covH()}</div>${apx ? '' : swapHTML(v, sel, c)}<div class="v9col" role="group">${colH()}</div><div class="v9tabs" role="group"></div>`;
         v9TabsFill(els.v9o.querySelector('.v9tabs'), v, sel, oldTabs);
         if (oldCv) { const pv = document.createElement('div'); pv.className = 'v9pv'; pv.setAttribute('aria-hidden', 'true'); pv.appendChild(oldCv); els.v9o.prepend(pv); }
         els.v9o.dataset.id = cid;
@@ -1897,7 +2010,7 @@
       renderV9Backs();
       renderV9Peek(pk);
       const cw = els.v9o.querySelector('.v9cw'), pv = els.v9o.querySelector('.v9pv');
-      if (!cw || rm() || FAST) return;
+      if (!cw || rm() || FAST || S.swRun) return;   // 開打換一張：從背包那一疊長回來（swapTap 自己演）
       if (from) {
         const to = cw.getBoundingClientRect();
         const an = to.width ? A(cw, [{ transform: `translate(${Math.round(from.left - to.left)}px,${Math.round(from.bottom - from.width - to.top)}px) scale(${(from.width / to.width).toFixed(3)})` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.7,.3,1)' }) : null;   // 小封面那一格比較扁：下緣對齊
@@ -1908,6 +2021,7 @@
           return;
         }
         A(els.v9o.querySelector('.v9col'), [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+        A(els.v9o.querySelector('.v9sw'), [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
         A(els.v9o.querySelector('.v9tabs'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' });
       } else if (turn) A(cw, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' });
     }
@@ -1959,13 +2073,16 @@
       if (!canAct() || !S.sel) return;
       const same = v9SameSpot(ev), dt = same ? performance.now() - S.openTap.t : Infinity;
       if (dt < DBL_MS) { log('v9:tap:dbl'); return; }
-      if (dt < V9_SAME_MS && t.closest('.v9go, .v9alt, .v9i')) { log('v9:tap:same'); closeHand(true); return; }
+      if (dt < V9_SAME_MS && t.closest('.v9go, .v9alt, .v9i, .v9sw')) { log('v9:tap:same'); closeHand(true); return; }
+      const sd = S.swEnd;                          // 剛換好：連點的那一下落在新的大封面上不算「再點＝收起來」；點一下跳過演出之後，手指還沒看到新的那張，那一小段什麼都不算
+      if (sd && ev && ev.detail && performance.now() - sd.t < RUSH_MS && (sd.skip || t.closest('.v9cv'))) { log('swap:guard'); return; }
+      if ((x = t.closest('.v9sw'))) { swapTap(x); return; }
       if ((x = t.closest('.v9go'))) {
         if (v9Rest(S.sel.i)) return;               // 休息中：大鈕灰的，按了沒反應（J-ux 5-4）
         throwAttr(S.sel.i, S.sel.attr, x);
         return;
       }
-      if ((x = t.closest('.v9alt'))) { if (!previewAttr(S.sel.i, x.dataset.a)) bumpEl(x); return; }   // 或改出：只換屬性，不出牌
+      if ((x = t.closest('.v9alt'))) { if (previewAttr(S.sel.i, x.dataset.a)) S.openTap = null; else bumpEl(x); return; }   // 或改出：只換屬性，不出牌；按過別顆鈕＝不是連點，「再點同一處」的保護收掉
       if ((x = t.closest('.v9i'))) { const c = cardOf(S.v, S.sel.i); if (c) openInfo(c, S.sel.i === 'ace' ? 'hand-ace' : 'hand', S.sel.attr); return; }
       if ((x = t.closest('.v9tab'))) { v9TabTap(x, ev); return; }
       if (t.closest('.v9cv')) {                    // 再點大封面＝收起來（剛打開那一下的雙擊第二下不算）
@@ -2372,7 +2489,7 @@
     // ---------------- input（v5 手風琴：點一張＝在那張打開＋跳屬性鈕；點別張＝換那張打開；再點打開那張或點手牌外面＝收回；點屬性鈕＝照那個屬性丟出） ----------------
     function bumpEl(el) { if (el && !rm()) A(el, [{ transform: 'translateX(0)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0)' }], { duration: 300 }); }
     const isOver = () => !!(S.v && S.v.over) || S.ending;
-    const canAct = () => !S.busy && S.enterDone && !isOver() && !S.held;
+    const canAct = () => !S.busy && !S.swRun && S.enterDone && !isOver() && !S.held;   // swRun＝開打換一張的演出中
     const idxOfTile = tl => (tl.dataset.i === 'ace' ? 'ace' : +tl.dataset.i);
     function applySel(sel, c) {
       const changedCard = !S.sel || S.sel.i !== sel.i;
@@ -2545,6 +2662,7 @@
       if (sw && ev.detail && sw.el.contains(t)) { ev.preventDefault(); return; }   // 長按之後放開的那一下 click（不限時：按多久都一樣；下一次按下就作廢，V5 F6）
       if (S.held) { ev.preventDefault(); return; }
       if (S.apxRun) { if (performance.now() - S.apxRun.t > RUSH_MS) S.apxRun.skip = true; return; }   // v10：王牌正在放＝點一下直接看結果
+      if (S.swRun) { if (performance.now() - S.swRun.t > RUSH_MS) S.swRun.skip = true; return; }      // 開打換一張正在演＝點一下直接看結果
       if (S.apxOpen && !apx9()) {                    // 頂點卡試做：能力框開著——框裡只有「發動」有作用；框外（王牌格以外）＝收起，那一下照常（點別張＝打開那張）
         if (t.closest('.apx-box')) { const g = t.closest('.go'); if (g && !(ev.isTrusted && performance.now() - S.apxAt < 300)) fireApex(); return; }
         if (!t.closest('.tile[data-i="ace"]') && !(A10() ? userCloseApex() : closeApex())) return;
@@ -2572,6 +2690,7 @@
       if (V9B && (x = t.closest('.v9o'))) { if (apxOpen9()) apxTap9(t, ev); else v9OpenTap(t, ev); return; }   // 新牌桌打開一張牌：大鈕、或改出、i、頁籤、大封面
       if ((x = t.closest('.ab'))) { if (!inChipGap(ev)) abTap(x); return; }
       if (t.closest('.pop')) return;                 // 屬性鈕之間的縫：什麼都不做（RV11-2）
+      if (V9B && t.closest('.v9pl.can')) { poolTap(ev); return; }   // 背包那一疊（還能換的時候才收點擊）
       if (t.closest('.hand')) { handTap(t, ev); return; }
       // 「你丟的」預覽（打開那張的半透明）、你的名字與聲望那列：還是手牌這一塊，不收回（RV11-3）
       if (t.closest('.slot.p.pre, .dl-p')) return;
@@ -2655,7 +2774,7 @@
     root.addEventListener('keydown', ev => {
       if (ev.key === 'Escape' && S.rc) { if (!S.rcInfo) { ev.preventDefault(); closeRecap(); } return; }   // 面板開著：Esc 只關面板（手牌照樣開著）
       if (S.rc) return;
-      if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('slot')) { ev.preventDefault(); ev.target.click(); }
+      if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && (ev.target.classList.contains('slot') || ev.target.classList.contains('v9pl'))) { ev.preventDefault(); ev.target.click(); }
       if (ev.key === 'Escape' && S.apxOpen) { ev.preventDefault(); if (A10()) userCloseApex(); else closeApex(); return; }
       if (ev.key === 'Escape' && S.sel) { ev.preventDefault(); closeHand(true); }
     });
@@ -3143,6 +3262,7 @@
       const cl = evs.find(e => e.t === 'clash');
       const over = evs.find(e => e.t === 'over'), hs = evs.find(e => e.t === 'hand'), dr = evs.find(e => e.t === 'draw');
       if (!cl) { console.error('DipLabDuel: no clash event', evs); S.busy = false; S.v = v1; renderAll(); return false; }
+      if (V9B && !S.swGone) { S.swGone = true; poolSwap(); }   // 出了第一張：開打換一張的側標與鈕一起收掉
       const t0 = performance.now();
       if (V9B && cl.eCard) { try { const u = coverSrc(cl.eCard); let im = EIMG.get(u); log('rv:img:' + (im ? 'pre' : 'late')); if (!im) { im = new Image(); im.decoding = 'async'; im.src = u; } S.rvImg = im; } catch (_) { S.rvImg = null; } }   // 新牌桌：他那張的封面先抓（滑過去翻面時要有圖）
       // 第 I 波翻面：這手成立（或上一場留下來的這手生效）＝{t:'encore'}；結果句吃 enc（clashText 多一行）
@@ -3281,6 +3401,7 @@
       holdBack();
       holdSleeve('p', null);
       if (V9B && !v.over) prefetchBig([...(v.hand || []), v.aceCard || v.ace].filter(Boolean));   // D19：這一手開始時預抓手上幾張的大圖
+      if (swapOn(v) && duel.p.draw[0]) { prefetchBig([duel.p.draw[0]]); try { const im = new Image(); im.decoding = 'async'; im.src = coverSrc(duel.p.draw[0]); } catch (_) {} }   // 開打換一張：抽上來那張的封面先抓好，翻過來就有圖（不進畫面，看不出是哪張）
       if (V9B && !v.over) prefetchE(v, id => (content.cards && content.cards[id]) || null);   // 他那副牌單還沒出過的封面（揭曉翻面時要有圖）
       if ((v.n | 0) >= (v.maxRounds || 6)) {
         // 新牌桌：「第 R 輪」那一格（.rounds）不畫，「第 n 手」在頂欄小字（hooks.rounds）——圈頂欄那一行（修正 M4；找不到就不圈）。不限手數的場 maxRounds＝Infinity＝這句不出
@@ -3551,7 +3672,7 @@
       elByName,
       view: () => S.v,
       duel: () => duel,
-      busy: () => S.busy,
+      busy: () => S.busy || !!S.swRun,
       phase: () => S.phase,
       // select(i)＝打開那張（預覽屬性＝topAttr；經 gate 'card'）；select(i, attr)＝打開並預覽那個屬性（不出手）；select(null)＝收回疊好（不經 gate）
       select: (i, attr) => {
@@ -3591,17 +3712,19 @@
         if (b) { b.classList.toggle('pt', !!S.ptBacks); if (S.ptBacks) b.style.setProperty('--ptd', '0ms'); else b.style.removeProperty('--ptd'); }
         return !!S.ptBacks;
       },
+      swap: () => { const b = els.v9o && !els.v9o.hidden && els.v9o.querySelector('.v9sw'); return b ? swapTap(b) : false; },   // 開打換一張：換掉打開著的那張（跟按那顆鈕一樣）
+      swapOn: () => swapOn(S.v),
       apex: open => (open === false ? closeApex() : open === true ? (S.apxOpen || openApex()) : apexTap()),   // 頂點卡試做：開／收能力框
       fireApex: () => fireApex(),
       tri: (lit, peek) => { S.triForce = lit == null ? null : [].concat(lit); if (V9B) root.classList.toggle('v9tri', !!peek); renderTri(); },   // peek：新牌桌揭曉時把相剋圖擺回結果框左邊（教學 h4）
       autoplay: p => autoplay(p),
       stopAuto: () => { S.auto = false; },
-      rerender: () => { if (S.destroyed || S.busy) return; S.v = view(); S.speed = baseSpeed(); setSpeed(S.speed); renderAll(); },
+      rerender: () => { if (S.destroyed || S.busy || S.swRun) return; S.v = view(); S.speed = baseSpeed(); setSpeed(S.speed); renderAll(); },
       debug: () => ({
         phase: S.phase, n: S.v.n, view: S.v, sel: S.sel, open: S.sel ? S.sel.i : null, lay: S.lay, hand: S.handGeom || null, busy: S.busy, held: S.held, speed: S.speed, enterDone: S.enterDone, rush: S.rush,
         ui: snapUI(), hands: S.debug.hands.map(h => ({ n: h.n, sel: h.sel, evs: h.evs, ct: h.ct, ui: h.ui })), last: S.debug.hands[S.debug.hands.length - 1] || null,
         log: S.debug.log.slice(), ms: S.debug.lastMs || null, cls: root.className,
-        ...(V9B ? { rv: S.debug.rv || null, rvs: (S.debug.rvs || []).slice(), rvLive: !!(S.rv && S.rv.live), call9: S.call9 || null } : {}),
+        ...(V9B ? { swap: { on: swapOn(S.v), run: !!S.swRun }, rv: S.debug.rv || null, rvs: (S.debug.rvs || []).slice(), rvLive: !!(S.rv && S.rv.live), call9: S.call9 || null } : {}),
         readRun: S.readRun, sounds: S.sounds.slice(), endTx: S.endTx || null,
         hold: S.hold ? (S.hold.tap ? 'tap' : 'read') : null, holdOn: holdOn(), shown: S.shown | 0, recap: S.rc ? { view: S.rc.view(), k: S.rc.k() } : null, stamp: { text: txt(els.kost.querySelector('b')), sub: txt(els.kost.querySelector('small')), chip: txt(els.kost.querySelector('.chip')), cls: els.kost.className },
       }),

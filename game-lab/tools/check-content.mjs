@@ -1381,6 +1381,10 @@ export function lineupProblems(C, E) {
   const K = C.career || {}, lad = (K.ladder || []).find(x => x && x.key === 'bench');
   ok(lad && lad.lv === L.slotTalentLv && lad.lineupBonus === 1 && lad.needs === 'lineup' && !lad.soon && !lad.ui, 'career.ladder 要有 Lv' + L.slotTalentLv + ' bench（lineupBonus 1、needs lineup；SPEC-I §7.3 d）');
   ok(((K.ui || {}).ladder || {}).bench, 'career.ui.ladder.bench 名字');
+  // 整包輪流開著時 Lv 3 換成「開打可換一張台上的唱片」（店主 2026-12-23；RULINGS.md 87 起）：同一級、一場 1 張、needs deck；名字不能說替補
+  const sw = (K.ladder || []).filter(x => x && x.key === 'swap1')[0], swn = ((K.ui || {}).ladder || {}).swap1;
+  ok(sw && lad && sw.lv === lad.lv && sw.tableSwap === 1 && sw.needs === 'deck' && !sw.soon && !sw.ui, 'career.ladder 要有 Lv' + L.slotTalentLv + ' swap1（tableSwap 1、needs deck）');
+  ok(typeof swn === 'string' && swn && !/替補|上場/.test(swn), 'career.ui.ladder.swap1 名字（不說替補）');
   const U = L.ui || {}, V = W.ui || {};
   for (const k of ['title', 'guests', 'auto', 'go', 'slot', 'bench', 'empty', 'onTag', 'newTag', 'bagBtn', 'benchHint', 'benchHintSwap', 'benchPick', 'swapIn', 'swapWhich', 'due', 'quiet', 'first', 'rule', 'firstLoot', 'upHint']) ok(typeof U[k] === 'string' && U[k], 'lineup.ui.' + k);
   for (const k of ['ear', 'almost', 'worn', 'resting', 'got', 'first', 'rule']) ok(typeof V[k] === 'string' && V[k], 'wear.ui.' + k);
@@ -2487,6 +2491,15 @@ export function v9DuelProblems(C, E) {
     if (ok(obj(D.deck) && int(D.deck.back, 0, G), 'deck 開著要有 deck.back（換輪時每張回幾格，0–' + G + '）') && typeof u.deckWear === 'string')
       ok(u.deckWear.includes('出 ' + G + ' 次') && (D.deck.back > 0 ? u.deckWear.includes('回 ' + D.deck.back + ' 格') : !/回 \d+ 格/.test(u.deckWear)), 'ui.deckWear 要寫「出 ' + G + ' 次」「回 ' + D.deck.back + ' 格」（C.wear.grooves、deck.back）：' + u.deckWear);
     if (C.lineup && C.lineup.slotRelic) ok(obj(S) && int(S.handPlus, 1, 2), 'deck 開著要有 C.v7.relics.fx.sleeve.handPlus（1–2）：整包輪流沒有替補，側袋要改成手牌多一張');
+    // 開打換一張（樂歷 Lv 3 swap1；店主 2026-12-23）：畫面上的字、讀屏的字都在、該帶的空格都帶；書名號不重複（{t}＝藝人《專輯》自己帶）
+    if (((C.career || {}).ladder || []).some(x => x && x.key === 'swap1')) {
+      for (const k of ['swapTag', 'swapTagSm', 'swap', 'swapSub', 'swapRule', 'swapPool', 'swapPoolTap', 'swapAria', 'swapDone', 'trySwapSec', 'trySwap', 'trySwapSub', 'trySwapGo']) ok(typeof u[k] === 'string' && !!u[k].trim(), '樂歷 Lv3 開打換一張開著要有 ui.' + k);
+      ok([...String(u.swapTag || '')].length <= 4 && [...String(u.swapTagSm || '')].length <= 4, 'ui.swapTag／swapTagSm 最多 4 個字（背包那一疊只有 64px 寬）');
+      ok([...String(u.swap || '')].length <= 4 && [...String(u.swapSub || '')].length <= 5, 'ui.swap 最多 4 個字、swapSub 最多 5 個字（大封面右上角那顆鈕 76px 寬）');
+      for (const [k, need] of [['swapPool', ['{n}']], ['swapAria', ['{t}']], ['swapDone', ['{t}', '{a}', '{s}']]]) ok(need.every(x => String(u[k] || '').includes(x)) && !/《\{t\}/.test(String(u[k] || '')), 'ui.' + k + ' 要有 ' + need.join('') + '、不要自己加書名號');
+      ok(String((((C.career.ui || {}).ladderHow) || {}).swap1 || '').includes('「' + u.swap + '」'), 'career.ui.ladderHow.swap1 要寫得出那顆鈕的字「' + u.swap + '」');
+      ok(/換掉/.test(String(u.swapRule || '')) && /一場一次/.test(String(u.swapRule || '')), 'ui.swapRule 要講清楚：換掉一張、一場一次');
+    }
   }
   if (has('mix')) {
     const X = D.mix, tab = (v, hi, what) => { if (typeof v === 'number') return ok(num(v, 0, hi), what + ' 要在 0–' + hi + '：' + v); const ks = posKeys(v, what); ok(ks.length > 0, what + ' 至少要有一格'); for (const k of ks) ok(num(v[k], 0, hi), what + '.' + k + ' 要在 0–' + hi + '：' + v[k]); };

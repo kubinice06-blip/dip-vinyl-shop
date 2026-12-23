@@ -2142,6 +2142,7 @@
     ladder: [
       { lv: 2, key: 'talents' },
       { lv: 3, key: 'bench', lineupBonus: 1, needs: 'lineup' },    // 第 I 波 I-2（§5.2-3、§7.3 d）：上場制多帶一張替補（talentArgs lineupBonus）。needs＝上場制開著才算、才畫（ladderList 濾掉）
+      { lv: 3, key: 'swap1', tableSwap: 1, needs: 'deck' },        // 店主 2026-12-23「樂歷 Lv 3 就改成開打換一張台上的唱片」：整包輪流（C.v9.duel deck）開著才算、才畫，取代上面那一格（兩格永遠只有一格在）。每場丟出第一張之前可以換掉台上 1 張
       { lv: 4, key: 'tile6', marketTiles: 6, needs: 'market' },    // 第 I 波 I-3a（§7.3 d）：市集一般輪多一攤（6 攤、時段不變）。needs market＝市集模式才算、才畫
       { lv: 5, key: 'bgmShelf', ui: true },                       // 第 I 波 §7.3 d（跟 I-4 背景音樂一起上）：⏸ 可選「背景音樂放：包包＋唱片櫃」。ui＝只給畫面、引擎的 CAREER 預設不抄（engine.test 比對時略過）
       { lv: 6, key: 'fortune2', fortuneFree: 1, needs: 'market' }, // 第 I 波 I-3a：算命攤第 2 張免費（＝SPEC-D intel 的雛形）
@@ -2173,8 +2174,10 @@
       ladderTitle: '每一級開什麼', ladderRow: 'Lv{n} {name}',
       ladder: { talents: '天賦頁', power: '對決天賦', relic3: '達人、藏家的配件三選一', off: '可以關掉樂歷', seed4: '開局可帶 4 張',
         gold: '挑唱片時金邊機率 +1%', plea: '備用說情', bgmShelf: '背景音樂也放唱片櫃的歌', bench: '上場多帶一張替補',
+        swap1: '開打換一張台上的唱片',                                       // 整包輪流（店主 2026-12-23）：取代 bench 那一格
         tile6: '市集多一攤', fortune2: '算命攤第 2 張免費', dig4: '挖寶攤多蓋一張',   // 第 I 波 I-3a（市集模式才列）
         seed5: '開局可帶 5 張', relicsNew: '新配件', regulars: '新常客', outfit: '捏角色新服裝' },
+      ladderHow: { swap1: '出第一張之前，打開台上一張，按「換掉這張」。' },   // 升級過場卡「開了：…」下面那行小字：這個獎勵怎麼用（引號裡＝v9.duel.ui.swap）
       drawRow: '每升一級：送一張盤進唱片櫃（Lv10 起每 5 級史詩）',
       // 關掉樂歷（Lv10 起、只在樂歷頁；下一趟起生效）
       off: '下一趟的樂歷', offSub: '關掉＝天賦、開局帶的張數、配件三選一、金邊全部回到新帳號。樂歷照拿。', offOn: '樂歷關', offBest: '關樂歷',   // 配件三選一＝relicPick
@@ -3911,6 +3914,12 @@
         deckRule: '台上固定五張，出掉的回背包，再抽一張上來。', deckWear: '出 5 次聽膩 −1 星，換輪回 1 格。',
         deckGotN: '《{album}》等 {k} 張聽膩了（−{n}）', deckGot: '，冬瓜茶能回滿一張',
         deckDoc: '常出的也能整新。',
+        // 開打換一張（樂歷 Lv 3；店主 2026-12-23；duel.js swapOn／swapTap、dev/v10/SPEC-swap.md）：swapTag＝背包那一疊下緣的側標（swapTagSm＝台上 6、7 張、那一疊縮成一小條時）、swap＋swapSub＝打開台上一張時大封面右上角的鈕、
+        //   swapRule＝規則卡多的那一句（這一趟有這個獎勵才寫）；swapPool（那一疊點得動時後面接 swapPoolTap）／swapAria／swapDone＝讀屏（{n}＝背包幾張、{t}＝藝人《專輯》（自帶書名號）、{a}{s}＝屬性與星數）；trySwap*＝預覽的試玩面板
+        swapTag: '可換一張', swapTagSm: '背包可換', swap: '換掉這張', swapSub: '從背包抽',
+        swapRule: '出第一張之前，台上的唱片可以換掉一張，一場一次。',
+        trySwapSec: '這次改的：樂歷 Lv 3', trySwap: '開打換一張台上的唱片', trySwapSub: '直接開打。打開一張，右上角就能換掉', trySwapGo: '打開台上一張，右上角可以把它換掉。',
+        swapPool: '背包還有 {n} 張，可以換掉台上一張', swapPoolTap: '，點了打開星數最低那張', swapAria: '換掉{t}，從背包抽一張上來，一場一次', swapDone: '換好了，抽到{t}，{a} {s} 星',
         trySec: '輪流上場', tryDeck: '帶唱片上場：10 張＋王牌', tryDeckSub: '五張在台上、五張在背包，出一張補一張', tryBack: '換輪每張回 {n} 格、整輪沒出的回滿',
         // 規則卡六行底下補的那一句（SPEC 1-5 第 2 點；換掉 v7 的 ruleBacks／ruleBacksHide。六行本身不動）：v9 新牌桌的一趟才寫（ui.js v9RuleLine）
         rule: '他出的一定是他說要出的那張，或掛著也可能的那張。'
@@ -3964,10 +3973,10 @@
         { id: 'x0', kind: 'say', target: ['e-hint'], bubble: 'below', tag: '新', text: { hall: '又是紀念版。先別急著出。', pearl: '又是那張大名盤，剛剛剋不動。', heresy: '又是紀念版？我看他在唬你。' } },
         { id: 'x1', kind: 'do', target: ['card-ace'], point: 'card-ace', allow: { apex: 'open' }, bubble: 'above', tag: '新', text: { hall: '剛剛扣的聲望，播王牌補回來。點它。', pearl: '這次先播王牌。點它。', heresy: '播王牌，掀開來看。點它。' } },
         { id: 'x2', kind: 'do', target: ['apex-go'], point: 'apex-go', look: ['v9-cover'], allow: { apex: 'use' }, bubble: 'above', tag: '新', text: '王牌不用出，一場幫你一次。' },
-        { id: 'x3', kind: 'say', target: { hall: ['p-hp'], pearl: ['hand'], heresy: ['e-hint'] }, after: 'apex', tag: '新', text: { hall: '補回來了。播完，照樣出一張。', pearl: '這一手，差幾星都剋得動。照樣出一張。', heresy: '看，說經典，其實要出硬蕊。' } },
+        { id: 'x3', kind: 'say', target: { hall: ['p-hp'], pearl: ['hand'], heresy: ['e-hint'] }, after: 'apex', tag: '新', text: { hall: '補回來了。播完，照樣出一張。', pearl: '播了王牌，這一手差幾星都剋得動。照樣出一張。', heresy: '看，說經典，其實要出硬蕊。' } },
         { id: 'x4', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: { hall: ['oc'], pearl: ['oc'], heresy: ['ch'] }, bubble: 'above', tag: '新', text: { hall: '他出經典，拿冷門回他。', pearl: '剛剛那張，再出一次。', heresy: '硬蕊怕經典。出這張。' } },
         { id: 'x5', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: { hall: ['oc'], pearl: ['oc'], heresy: ['ch'] }, bubble: 'above', tag: '新', text: { hall: '出冷門。', pearl: '出冷門。', heresy: '出經典。' } },
-        { id: 'x6', kind: 'say', target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: { hall: '他倒了。下一位客人，王牌又能播。', pearl: '剋動了，照他的 5 顆星扣。', heresy: '說一套、出一套，被王牌掀開了。' } }
+        { id: 'x6', kind: 'say', target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: { hall: '他倒了。下一位客人，王牌又能播。', pearl: '靠王牌才剋得動，照他的 5 顆星扣。', heresy: '說一套、出一套，被王牌掀開了。' } }
       ],
       learned: { L6: '王牌一場播一次，播完照樣出一張' }
     },
@@ -4001,7 +4010,7 @@
       gift: '老闆送的', giftFirst: '「先用我送你的五張。」', giftKeep: '「那五張，也替你留著。」', giftKeepN: '「另外{n}張，也替你留著。」',   // giftKeepN：這一趟帶了自己的唱片，老闆送的就少幾張（說真的張數）
       miss: '這場的王牌還沒播。',
       // 試玩面板（只有預覽站有）最上面那一段
-      tryk: { sec: '這次改的：王牌', tut: '重看開場教學', tutSub: '最後一手換成：先播王牌，再出一張', one: '從第 1 位重來', oneSub: '放棄這一趟；第 1 位，台上就是老闆送的五張', ace: '王牌《{album}》', aceGo: '王牌換成《{album}》，在最右邊那一格。', two: '老闆再給一張王牌', twoSub: '直接給：看老闆怎麼說，再到背包裡換' },
+      tryk: { sec: '王牌', tut: '重看開場教學', tutSub: '最後一手換成：先播王牌，再出一張', one: '從第 1 位重來', oneSub: '放棄這一趟；第 1 位，台上就是老闆送的五張', ace: '王牌《{album}》', aceGo: '王牌換成《{album}》，在最右邊那一格。', two: '老闆再給一張王牌', twoSub: '直接給：看老闆怎麼說，再到背包裡換' },
       box: { slot: '王牌', use: '播這張', eAceNote: '他這張是 7 星。', healToast: '聲望 +{n}' }   // 舊的小框（切磋、舊存檔的牌桌）蓋過 C.apexTrial.ui 同名的字
     }
   };

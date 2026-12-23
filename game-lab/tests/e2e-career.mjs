@@ -68,7 +68,7 @@ import { execFileSync } from 'child_process';
 import { createRequire } from 'module';
 import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, URL0, SEED, jsClick, tapAt, waitScreen, noScroll, scrollOk, openTitle, seedRun,
   answerBargain, watchSay, tapReady, duelReady, passLoot, clearStall, prologueToDuel, luSkip, marketOpen } from './e2e-lib.mjs';
-// 樂歷頁階梯做好的格數：8 格＋上場制開著時 Lv3「上場多帶一張替補」（第 I 波 I-2；content needs:'lineup'；出貨開）
+// 樂歷頁階梯做好的格數：8 格＋上場制開著時 Lv3 那一格（舊規則「上場多帶一張替補」，content needs:'lineup'；v9 整包輪流「開打換一張台上的唱片」，needs:'deck'，店主 12-23；兩格只會列一格）
 //   ＋市集模式時 Lv4「市集多一攤」、Lv6「算命攤第 2 張免費」、Lv7「挖寶攤多一張蓋牌」三格（第 I 波 I-3a；content needs:'market'；11-23 出貨開，照 I-2 加 bench 那一格的做法）
 const CN0 = createRequire(import.meta.url)('../content.js'), MARKET = ((CN0.waveC || {}).stall || {}).mode === 'market';
 const LAD8 = 8 + ((CN0.lineup || {}).on ? 1 : 0) + (MARKET ? 3 : 0);
@@ -1044,17 +1044,19 @@ async function runSize(browser, w, h) {
       const t3 = await toasts(page);
       const card3 = await page.waitForSelector('.lb-sheet.cxcard', { timeout: 4000 }).then(() => true, () => false);
       const k3 = card3 ? await C(page, () => (document.querySelector('.lb-sheet.cxcard .cx-hd b') || {}).textContent) : null;
+      //   Lv3 開了什麼：新規則＝開打換一張台上的唱片（店主 12-23）、?v9=0＝上場多帶一張替補；只寫那一樣
+      const o3 = card3 ? await C(page, () => { const L = window.DipLabContent.career.ui.ladder, old = /[?&]v9=0/.test(location.search), t = document.querySelector('.lb-sheet.cxcard').textContent; return { yes: t.includes(L[old ? 'bench' : 'swap1']), no: t.includes(L[old ? 'swap1' : 'bench']), old }; }) : null;
       if (card3) { await jsClick(page, '.lb-sheet.cxcard .lb-btn[data-a=next]'); await sleep(500); }
       const d3 = await C(page, () => { const S = window.__lab.save; return { xp: S.career.xp, drawn: S.career.drawn.slice(), bank: S.lexpBank.base, stored: JSON.parse(localStorage.getItem('dipGameLab_v1')).career.drawn }; });
       await C(page, () => { window.__toasts.length = 0; });
       await openTitle(page, Q()); await sleep(1500);
       const t4 = await toasts(page), card4 = !!(await page.$('.lb-sheet.cxcard'));
-      const ok16b = t3.includes(fill(x.recurve, { n: 1 })) && t3.includes(fill(x.depositMore, { n: 50 })) && card3 && k3 === fill(x.lvUp, { n: 3 }) &&
+      const ok16b = t3.includes(fill(x.recurve, { n: 1 })) && t3.includes(fill(x.depositMore, { n: 50 })) && card3 && k3 === fill(x.lvUp, { n: 3 }) && !!o3 && o3.yes && !o3.no &&
         d3.xp === 300 && J(d3.drawn) === '[2,3]' && J(d3.stored) === '[2,3]' && d3.bank === 0 && !t4.length && !card4;
       const ok = t1.includes(fill(x.recurve, { n: 1 })) && card && k0 && k0.hd === fill(x.lvUp, { n: 7 }) && J(d1.drawn) === '[2,3,4,5,6,7]' && J(d1.stored) === J(d1.drawn) && d1.lexp <= 1 &&
         !t2.some(t => t === fill(x.recurve, { n: 1 })) && !card2 && pg && pg.lv === fill(x.title, { n: 7 }) && pg.pts === fill(x.points, { n: 6 }) && pg.soon === 0 && pg.lad.length === LADN && pg.lad.filter(t => t.indexOf(x.ladder.bgmShelf) >= 0).length === 1 && !pg.lad.some(t => /之後開放/.test(t)) && ok16b;
       record(16, size, ok && !errs(page).length, `吐司 ${J(t1)}；卡 ${card} ${J(k0)}；${J(d1)}；重新整理 吐司 ${J(t2)} 卡 ${card2}；樂歷頁 ${J(pg)}；` +
-        `16b 入帳＋補級 吐司 ${J(t3)} 卡 ${card3} ${J(k3)} ${J(d3)}；重新整理 吐司 ${J(t4)} 卡 ${card4}；${errTx(page)}`);
+        `16b 入帳＋補級 吐司 ${J(t3)} 卡 ${card3} ${J(k3)} 開了什麼 ${J(o3)} ${J(d3)}；重新整理 吐司 ${J(t4)} 卡 ${card4}；${errTx(page)}`);
     } catch (e) { record(16, size, false, 'error ' + e.message); }
     await ctx.close();
   }

@@ -886,6 +886,31 @@
 .dl.v9b .v9pl.sm .dk{display:none}
 .dl.v9b .v9pl.sm .n{display:block;min-width:0;height:16px;line-height:16px;padding:0}
 .dl.v9b .v9pl.sm .lb{padding:0;letter-spacing:0}
+/* 開打換一張（樂歷 Lv 3；duel.js swapOn／poolSwap／swapTap；dev/v10/SPEC-swap.md）：背包那一疊下緣束一條側標「可換一張」（黑底白字，跟王牌格下緣那條同一個樣子；.ti＝那一疊不到 56 寬：側標往外繞、張數縮小；.na＝不到 48 寬：張數先不畫）。
+   類別叫 .swt 不叫 .sw：style.css 的 .sw 是選單的開關鈕 */
+.dl.v9b .hand .v9pl.can{pointer-events:auto;cursor:pointer}
+.dl.v9b .hand .v9pl.can.sm{pointer-events:none}
+.dl.v9b .v9pl .swt{position:absolute;left:-1px;right:-1px;bottom:0;z-index:1;height:17px;padding:0;background:var(--ink,#111);color:#fff;font:700 12px/17px var(--dl-zh);text-align:center;white-space:nowrap;letter-spacing:0}
+.dl.v9b .v9pl.can.ti .swt{left:-7px;right:-7px;height:16px;line-height:16px}
+.dl.v9b .v9pl.can.ti .n{min-width:18px;height:18px;padding:0 2px;border-radius:9px;font-size:13px;line-height:18px}
+.dl.v9b .v9pl.can.na .n{display:none}
+.dl.v9b .v9pl.sm.can .sq,.dl.v9b .v9pl.sm.can .lb{display:none}
+.dl.v9b .v9pl.sm .swt{position:static;height:16px;line-height:16px;padding:0 4px}
+/* 打開台上一張：大封面右上角那顆紙色的鈕（跟背包那一疊同一個紙色、右下露一張邊）；.tg＝那張右上角有「首版」這類籤，往下讓一行 */
+.dl.v9b .v9o .v9sw{position:absolute;right:calc(100% - var(--v9B,276px) + 9px);top:8px;z-index:4;box-sizing:border-box;width:76px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f4efe4;color:#111;border:2px solid var(--ink,#111);box-shadow:3px 3px 0 -1px #f4efe4,3px 3px 0 0 var(--ink,#111);white-space:nowrap}
+.dl.v9b .v9o .v9sw b{display:block;font:900 15px/19px var(--dl-zh)}
+.dl.v9b .v9o .v9sw small{display:block;font:700 12px/15px var(--dl-zh);color:#4a4438}
+.dl.v9b .v9o .v9sw.tg{top:26px}
+.dl.v9b .v9o .v9sw:active{transform:scale(.95)}
+/* 換的時候：大封面原本的位置留一圈虛線、右欄與底下那格變淡、他那邊的詞先收；背包那一疊的複本放在它原本的位置（大封面縮到它底下、新的那張從它上面抽出來） */
+.dl.v9b.v9swg .v9o::before{content:'';position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);box-sizing:border-box;border:1.5px dashed #b4b4b4}
+.dl.v9b.v9swg .v9o .v9col,.dl.v9b.v9swg .v9o .v9tab.cur .v9tc{opacity:.28}
+.dl.v9b.v9swg .v9s .bw,.dl.v9b.v9swg .v9o .v9tab.cur .v9w,.dl.v9b.v9swg .v9o .v9i{visibility:hidden}
+.dl.v9b .v9o .v9col{transition:opacity .12s}
+.dl.v9b .v9o .v9pl{position:absolute;z-index:5;pointer-events:none;box-sizing:border-box}
+.dl.v9b .v9o .v9pl.sm{background:#fff}
+.dl.v9b .v9sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){ .dl.v9b .v9o .v9col{transition:none} }
 .dl.v9b .tile.v9pw{visibility:hidden}   /* 出掉的那張還在飛回卡池：那一格先空著 */
 .dl.v9b .tile.v9pf,.dl.v9b .tile.v9pf *{pointer-events:none}   /* 正從卡池飛上來：經過別張上面時不擋點擊 */
 .dl.v9b .v9pg{position:absolute;z-index:20;pointer-events:none;transform-origin:0 0}

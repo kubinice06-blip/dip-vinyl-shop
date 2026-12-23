@@ -38,8 +38,9 @@ const newPage = (browser, w, h, opts) => newPage0(browser, w, h, Object.assign({
 
 const CN0 = createRequire(import.meta.url)('../content.js'), MARKET = ((CN0.waveC || {}).stall || {}).mode === 'market';
 const LAD8 = 8 + ((CN0.lineup || {}).on ? 1 : 0) + (MARKET ? 3 : 0);                 // 樂歷頁階梯做好的格數（同 e2e-career）
-const DECK = ((((CN0.v9 || {}).duel || {}).rules || {}).deck) === true;               // v9 整包輪流（12-22）：沒有上場面板、沒有替補＝階梯不列「上場多帶一張替補」
-const LADT = LAD8 - 1 - (DECK ? 1 : 0);                                               // 板子開著不列「戰力天賦」
+const DECK = ((((CN0.v9 || {}).duel || {}).rules || {}).deck) === true;               // v9 整包輪流（12-22）：沒有上場面板、沒有替補＝Lv3 那一格換成「開打換一張台上的唱片」（店主 12-23），格數不變
+const LADT = LAD8 - 1;                                                                // 板子開著不列「戰力天賦」
+const LV3 = CN0.career.ui.ladder[DECK ? 'swap1' : 'bench'], LV3NO = CN0.career.ui.ladder[DECK ? 'bench' : 'swap1'];   // Lv3 那一格寫的、不該寫的
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const REPO = path.resolve(HERE, '../..');
 const ONLY = (process.env.TAL_ONLY || '').split(',').filter(Boolean).map(Number);
@@ -313,9 +314,9 @@ async function runSize(browser, w, h) {
       const t2 = await tapReady(page, '.lb-page .cx-tabs [data-tab=ladder]'); await sleep(500);
       const L = await careerDom(page), ns2 = await noScroll(page), sz2 = await sizes(page, '.lb-page', '.lb-page .cx-tabs button');
       await shot(page, size, '1c-ladder');
-      const ladOk = L.ladder.length === LADT && !L.ladder.some(t => t.includes(T.powerName)) && L.tabs[1].on && !L.rows.length && L.pts === fill(T.points, { n: 4 });
+      const ladOk = L.ladder.length === LADT && !L.ladder.some(t => t.includes(T.powerName)) && L.ladder.filter(t => t.includes(LV3)).length === 1 && !L.ladder.some(t => t.includes(LV3NO)) && L.tabs[1].on && !L.rows.length && L.pts === fill(T.points, { n: 4 });
       record('1b', size, t1 && g1 && g2 && g3 && t2 && ladOk && sz2.min >= 12 && scrollOk(ns2) && !errs(page).length,
-        `點掉退點那句 ${t1 && g1}、再開 ${g2}、重新整理 ${g3}；階梯分頁 ${t2}：${L.ladder.length} 格（要 ${LADT}）、沒有「${T.powerName}」${!L.ladder.some(t => t.includes(T.powerName))}、${L.pts}；字最小 ${sz2.min}；捲 ${J(ns2)}；${errTx(page)}`);
+        `點掉退點那句 ${t1 && g1}、再開 ${g2}、重新整理 ${g3}；階梯分頁 ${t2}：${L.ladder.length} 格（要 ${LADT}）、沒有「${T.powerName}」${!L.ladder.some(t => t.includes(T.powerName))}、Lv3「${LV3}」${L.ladder.some(t => t.includes(LV3))}、${L.pts}；字最小 ${sz2.min}；捲 ${J(ns2)}；${errTx(page)}`);
     } catch (e) { record(1, size, false, 'exception ' + e.message); }
     await ctx.close();
   }

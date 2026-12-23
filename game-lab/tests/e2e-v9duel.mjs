@@ -1198,12 +1198,12 @@ async function runSize(browser, w, h) {
       await openTitle(page, Q('&fast=1&try=1')); await page.waitForSelector('.lb-try-chip', { timeout: 8000 });
       await tapReady(page, '.lb-try-chip'); await page.waitForSelector('.lb-try [data-t=v7_deck]', { timeout: 5000 }); await sleep(300);
       const P = await page.evaluate(() => { const U = window.DipLabContent.v9.duel.ui, bs = [...document.querySelectorAll('.lb-try [data-t]')].filter(b => !b.classList.contains('x')), b = bs.find(x => x.dataset.t === 'v7_deck'), r = b.getBoundingClientRect(), sub = b.querySelector('.sub');
-        let sc = b.previousElementSibling; while (sc && !sc.classList.contains('sec')) sc = sc.previousElementSibling; b.scrollIntoView({ block: 'center' });   // v10 起第一段是王牌（重看開場教學、六張王牌…），「輪流上場」排第二段
+        let sc = b.previousElementSibling; while (sc && !sc.classList.contains('sec')) sc = sc.previousElementSibling; b.scrollIntoView({ block: 'center' });   // 第一段是最近改的（樂歷 Lv 3 開打換一張），第二段王牌，「輪流上場」排第三段
         return { first: b.dataset.t, top: bs[0].dataset.t, tx: b.firstChild.textContent === U.tryDeck && sub.textContent === U.tryDeckSub, sec: !!sc && sc.textContent === U.trySec && sc.nextElementSibling === b, h: r.height, fs: parseFloat(getComputedStyle(sub).fontSize), ow: b.scrollWidth - b.clientWidth, no: ['v7_lu', 'v7_rest'].filter(k => bs.some(x => x.dataset.t === k)), back: (document.querySelector('.lb-try [data-t=back] .sub') || {}).textContent === U.tryBack.replace('{n}', window.DipLabContent.v9.duel.deck.back) }; });
       await sleep(250); await shot(page, 'k7-try');
       const tapped = await tapReady(page, '.lb-try [data-t=v7_deck]'), dOk = await duelReady(page, 40000); await sleep(900);
       const s = await deckNow(page), sc = await noScroll(page);
-      record('K7', size, P.top === 'tut10' && P.first === 'v7_deck' && P.tx && P.sec && P.h >= 44 && P.fs >= 11 && P.ow <= 1 && !P.no.length && P.back && tapped && dOk && s.deck && s.hand.length === 5 && s.pool === 5 && plOk(s) && scrollOk(sc) && !errs(page).length,
+      record('K7', size, P.top === 'swap' && P.first === 'v7_deck' && P.tx && P.sec && P.h >= 44 && P.fs >= 11 && P.ow <= 1 && !P.no.length && P.back && tapped && dOk && s.deck && s.hand.length === 5 && s.pool === 5 && plOk(s) && scrollOk(sc) && !errs(page).length,
         `最上面是 ${P.top}；輪流上場那段第一顆 ${P.first}（字對 ${P.tx}、高 ${Math.round(P.h)}）、挑五張與休息那兩顆還在 ${J(P.no)}、「換輪回耐聽」的小字對 ${P.back}；按下去 ${dOk}：台上 ${s.hand.length}、卡池 ${s.pool}；捲 ${J(sc)}`);
     } catch (e) { record('K7', size, false, 'exception ' + e.message); }
     await ctx.close();

@@ -6,6 +6,7 @@
 //   上一版從哪來：OLD_BASE＝已經開好的伺服器；沒給＝找 index.html 寫 ?v=<OLD_V> 的最後一筆提交（OLD_V 也沒給＝比現在小的那一號），git archive 到暫存資料夾、自己開一個伺服器（只關自己開的）。
 // 第二段：每一份放進這一版 → 標題按「繼續」→ 再過兩位客人。每一份都要：接得起來、主控台沒有錯誤、每一場的王牌格子點得開、整頁不捲、底下寫的張數＝背包＋王牌；
 //   正在打的那一場照開打時的規則（duel.p.ability.v10 跟存檔裡一樣），下一場起是這一版的；教學打到一半的從這一版的教學重新開打。
+//   樂歷（店主 2026-12-23「樂歷 Lv 3 就改成開打換一張台上的唱片」）：LV3 那幾份另外把樂歷改成 Lv 3 再接一次＝正在打的那一場沒有、下一場起有；原本那幾份（樂歷沒到）一路都沒有。
 // 環境變數：LAB_SIZES（預設 393x671）、OLD_TIERS（預設 hall,pearl,heresy）、OLD_P（第二段同時幾頁，預設 2）、OLD_ONLY（名字含這幾個字的才接，逗號分開）、OLD_SHOT＝資料夾（接起來那一刻、每一場、最後各存一張）
 import fs from 'fs';
 import os from 'os';
@@ -114,11 +115,13 @@ async function capture(b, base, tier) {                   // 第一段
   return out;
 }
 
+const LV3 = ['第 1 位之前', '第 1 位開打', '第 2 位：打完一手'];
 async function resume(b, tier, S) {                       // 第二段
-  const s0 = J(S.ls), r0 = s0.run, was10 = !!(r0.duel && r0.duel.p && r0.duel.p.ability && r0.duel.p.ability.v10), mid = !!r0.duel && r0.prologue !== 'pending', { ctx, page } = await newPage(b, W, H, { v9: '1' }), bad = [], seen = {}, t0 = Date.now();
+  const s0 = J(S.ls); if (S.lv3) { s0.career = Object.assign({ spent: {}, off: false }, s0.career, { xp: 400, drawn: [2, 3] }); s0.run.prologue = null; }   // 樂歷已經 Lv 3 的人，正在玩的是第二趟以後（序章那一趟本來就不吃樂歷的獎勵）
+  const ls0 = S.lv3 ? JSON.stringify(s0) : S.ls, r0 = s0.run, was10 = !!(r0.duel && r0.duel.p && r0.duel.p.ability && r0.duel.p.ability.v10), mid = !!r0.duel && r0.prologue !== 'pending', { ctx, page } = await newPage(b, W, H, { v9: '1' }), bad = [], seen = {}, t0 = Date.now(); let sw = 0;
   const shot = k => (SHOT ? page.screenshot({ path: path.join(SHOT, `${tier}-${S.name}-${k}.png`.replace(/[：、\s]/g, '')) }).catch(() => {}) : null);
   try {
-    await ctx.addInitScript(([k, ls]) => { try { if (!sessionStorage.getItem('put')) { localStorage.setItem(k, ls); sessionStorage.setItem('put', '1'); } } catch (_) {} }, [KEY, S.ls]);
+    await ctx.addInitScript(([k, ls]) => { try { if (!sessionStorage.getItem('put')) { localStorage.setItem(k, ls); sessionStorage.setItem('put', '1'); } } catch (_) {} }, [KEY, ls0]);
     await openTitle(page, Q('&fast=1')); if (!(await page.$('[data-a=cont]'))) bad.push('標題沒有「繼續」');
     await jsClick(page, '[data-a=cont]'); await sleep(2600); const x0 = await look(page); await shot('1接起來');
     if (mid && !(x0.duel && x0.pos === r0.pos && x0.n === r0.duel.n && x0.used === !!r0.duel.p.aceUsed)) bad.push(`正在打的那一場沒接上（第 ${x0.pos} 位第 ${x0.n} 手、用過王牌 ${x0.used}；存檔是第 ${r0.pos} 位第 ${r0.duel.n} 手、${!!r0.duel.p.aceUsed}）`);
@@ -131,6 +134,10 @@ async function resume(b, tier, S) {                       // 第二段
         if (!seen[x.pos]) {
           seen[x.pos] = 1; await sleep(700);
           if (x.v10 !== (mid && x.pos === r0.pos ? was10 : true)) bad.push(`第 ${x.pos} 位的王牌規則不對（v10 ${x.v10}）`);
+          if (x.n === 1 && r0.prologue !== 'pending') {     // 開打換一張：樂歷 Lv 3 起、背包有剩、不是改版前開打的那一場
+            const w = await page.evaluate(() => { const g = window.DipLabDuel.debug() || {}, v = window.DipLabDuel.api().view(); return { on: !!(g.swap && g.swap.on), el: !!document.querySelector('.dl .v9pl .swt'), pool: v.pool }; }), want = !!S.lv3 && !(mid && x.pos === r0.pos) && w.pool > 0;
+            if (w.on !== want || w.el !== want) bad.push(`第 ${x.pos} 位開打換一張不對（要 ${want}、${JSON.stringify(w)}）`); else if (want) sw++;
+          }
           await tapAt(page, '.dl .hand .tile.ace .cvw').catch(() => {}); await sleep(650);
           const o = await page.evaluate(() => ({ page: !!document.querySelector('.dl .a10go'), old: !!document.querySelector('.dl .apx-box:not([hidden])'), sc: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight] }));
           if (x.v10 ? !o.page : !o.old) bad.push(`第 ${x.pos} 位點王牌沒有打開`); if (o.sc[0] > 0 || o.sc[1] > 0) bad.push(`第 ${x.pos} 位整頁會捲 ${o.sc}`);
@@ -143,7 +150,8 @@ async function resume(b, tier, S) {                       // 第二段
     const f = await page.evaluate(() => { const r = window.__lab.run, e = document.querySelector('.lb-bagline .bag'); return r && e ? { bag: r.bag.length, line: e.innerText.replace(/\s+/g, ' ').trim() } : null; });
     if (end && end.s === 'night' && !(f && +(/(\d+)/.exec(f.line) || [])[1] === f.bag + 1)) bad.push('底下的張數不對 ' + JSON.stringify(f));
     const e = (page._errors || []).filter(t => !/net::|Failed to load resource/.test(t)); if (e.length) bad.push('錯誤 ' + JSON.stringify(e.slice(0, 3)));
-    record(`${tier} ${S.name}`, size, !bad.length, bad.length ? bad.join('；') : `接起來＝${x0.duel ? '對決第 ' + x0.n + ' 手' : x0.s}，一路到第 ${end.pos} 位（${end.s}）、看過 ${Object.keys(seen).length} 場的王牌、「${f && f.line}」、${Math.round((Date.now() - t0) / 1000)} 秒`);
+    if (S.lv3 && !sw && end && end.s === 'night') bad.push('樂歷 Lv 3 接起來之後一場都沒有開打換一張');
+    record(`${tier} ${S.name}${S.lv3 ? '（樂歷 Lv 3）' : ''}`, size, !bad.length, bad.length ? bad.join('；') : `接起來＝${x0.duel ? '對決第 ' + x0.n + ' 手' : x0.s}，一路到第 ${end.pos} 位（${end.s}）、看過 ${Object.keys(seen).length} 場的王牌、「${f && f.line}」、${Math.round((Date.now() - t0) / 1000)} 秒`);
   } catch (e) { record(`${tier} ${S.name}`, size, false, 'exception ' + String((e && e.message) || e).slice(0, 300)); }
   await ctx.close();
 }
@@ -153,7 +161,8 @@ try {
   if (SHOT) fs.mkdirSync(SHOT, { recursive: true });
   const base = await oldBase(), all = [];
   for (let i = 0; i < TIERS.length; i += P) (await Promise.all(TIERS.slice(i, i + P).map(async t => (await capture(b, base, t)).map(S => [t, S])))).forEach(x => all.push(...x));
-  const q = all.filter(([t, S]) => !ONLY.length || ONLY.some(o => (t + ' ' + S.name).includes(o)));
+  all.push(...all.filter(x => LV3.includes(x[1].name)).map(([t, S]) => [t, Object.assign({}, S, { lv3: true })]));
+  const q = all.filter(([t, S]) => !ONLY.length || ONLY.some(o => (t + ' ' + S.name + (S.lv3 ? '（樂歷 Lv 3）' : '')).includes(o)));
   await Promise.all(Array.from({ length: P }, async () => { for (let x; (x = q.shift());) await resume(b, x[0], x[1]); }));
 } catch (e) { record('上一版', size, false, 'exception ' + String((e && e.message) || e)); }
 finally { await b.close(); if (SRV) SRV.kill(); }

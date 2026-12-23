@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 2953（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 2968（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -1172,6 +1172,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・ladder.plea | 備用說情 | 本規格新寫 | `career.ui.ladder.plea` |
 | （畫面字）・ladder.bgmShelf | 背景音樂也放唱片櫃的歌 | 本規格新寫 | `career.ui.ladder.bgmShelf` |
 | （畫面字）・ladder.bench | 上場多帶一張替補 | 本規格新寫 | `career.ui.ladder.bench` |
+| （畫面字）・ladder.swap1 | 開打換一張台上的唱片 | 本規格新寫 | `career.ui.ladder.swap1` |
 | （畫面字）・ladder.tile6 | 市集多一攤 | 本規格新寫 | `career.ui.ladder.tile6` |
 | （畫面字）・ladder.fortune2 | 算命攤第 2 張免費 | 本規格新寫 | `career.ui.ladder.fortune2` |
 | （畫面字）・ladder.dig4 | 挖寶攤多蓋一張 | 本規格新寫 | `career.ui.ladder.dig4` |
@@ -1179,6 +1180,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・ladder.relicsNew | 新配件 | 本規格新寫 | `career.ui.ladder.relicsNew` |
 | （畫面字）・ladder.regulars | 新常客 | 本規格新寫 | `career.ui.ladder.regulars` |
 | （畫面字）・ladder.outfit | 捏角色新服裝 | 本規格新寫 | `career.ui.ladder.outfit` |
+| （畫面字）・ladderHow.swap1 | 出第一張之前，打開台上一張，按「換掉這張」。 | 本規格新寫 | `career.ui.ladderHow.swap1` |
 | （畫面字）・drawRow | 每升一級：送一張盤進唱片櫃（Lv10 起每 5 級史詩） | 本規格新寫 | `career.ui.drawRow` |
 
 ## 樂歷・關掉樂歷（Lv10 起、只在樂歷頁）
@@ -2095,6 +2097,19 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・deckGotN | 《{album}》等 {k} 張聽膩了（−{n}） | 本規格新寫 | `v9.duel.ui.deckGotN` |
 | （畫面字）・deckGot | ，冬瓜茶能回滿一張 | 本規格新寫 | `v9.duel.ui.deckGot` |
 | （畫面字）・deckDoc | 常出的也能整新。 | 本規格新寫 | `v9.duel.ui.deckDoc` |
+| （畫面字）・swapTag | 可換一張 | 本規格新寫 | `v9.duel.ui.swapTag` |
+| （畫面字）・swapTagSm | 背包可換 | 本規格新寫 | `v9.duel.ui.swapTagSm` |
+| （畫面字）・swap | 換掉這張 | 本規格新寫 | `v9.duel.ui.swap` |
+| （畫面字）・swapSub | 從背包抽 | 本規格新寫 | `v9.duel.ui.swapSub` |
+| （畫面字）・swapRule | 出第一張之前，台上的唱片可以換掉一張，一場一次。 | 本規格新寫 | `v9.duel.ui.swapRule` |
+| （畫面字）・trySwapSec | 這次改的：樂歷 Lv 3 | 本規格新寫 | `v9.duel.ui.trySwapSec` |
+| （畫面字）・trySwap | 開打換一張台上的唱片 | 本規格新寫 | `v9.duel.ui.trySwap` |
+| （畫面字）・trySwapSub | 直接開打。打開一張，右上角就能換掉 | 本規格新寫 | `v9.duel.ui.trySwapSub` |
+| （畫面字）・trySwapGo | 打開台上一張，右上角可以把它換掉。 | 本規格新寫 | `v9.duel.ui.trySwapGo` |
+| （畫面字）・swapPool | 背包還有 {n} 張，可以換掉台上一張 | 本規格新寫 | `v9.duel.ui.swapPool` |
+| （畫面字）・swapPoolTap | ，點了打開星數最低那張 | 本規格新寫 | `v9.duel.ui.swapPoolTap` |
+| （畫面字）・swapAria | 換掉{t}，從背包抽一張上來，一場一次 | 本規格新寫 | `v9.duel.ui.swapAria` |
+| （畫面字）・swapDone | 換好了，抽到{t}，{a} {s} 星 | 本規格新寫 | `v9.duel.ui.swapDone` |
 | （畫面字）・trySec | 輪流上場 | 本規格新寫 | `v9.duel.ui.trySec` |
 | （畫面字）・tryDeck | 帶唱片上場：10 張＋王牌 | 本規格新寫 | `v9.duel.ui.tryDeck` |
 | （畫面字）・tryDeckSub | 五張在台上、五張在背包，出一張補一張 | 本規格新寫 | `v9.duel.ui.tryDeckSub` |
@@ -2197,7 +2212,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・giftKeep | 「那五張，也替你留著。」 | 本規格新寫 | `v9.ace.ui.giftKeep` |
 | （畫面字）・giftKeepN | 「另外{n}張，也替你留著。」 | 本規格新寫 | `v9.ace.ui.giftKeepN` |
 | （畫面字）・miss | 這場的王牌還沒播。 | 本規格新寫 | `v9.ace.ui.miss` |
-| （畫面字）・tryk.sec | 這次改的：王牌 | 本規格新寫 | `v9.ace.ui.tryk.sec` |
+| （畫面字）・tryk.sec | 王牌 | 本規格新寫 | `v9.ace.ui.tryk.sec` |
 | （畫面字）・tryk.tut | 重看開場教學 | 本規格新寫 | `v9.ace.ui.tryk.tut` |
 | （畫面字）・tryk.tutSub | 最後一手換成：先播王牌，再出一張 | 本規格新寫 | `v9.ace.ui.tryk.tutSub` |
 | （畫面字）・tryk.one | 從第 1 位重來 | 本規格新寫 | `v9.ace.ui.tryk.one` |

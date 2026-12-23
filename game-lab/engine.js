@@ -349,7 +349,10 @@
 //          v9 整包輪流（店主 2026-12-22；規則名 duel.deck；程式與原話在 lineupOn 下面「v9 整包輪流」；裁定 dev/v9/build/RULINGS.md 17 起）：整趟都是：台上 5 張（＋run.handPlus）、其他在卡池；
 //            出掉的那張放回卡池底、從卡池頂抽一張補同一格（duel.deck true；duel.p.draw 當成一條隊伍，duel.p.disc 不用；'draw' 事件照舊）。切磋也是；序章那一場與有劇本的教學照舊。view().pool＝卡池幾張（只有這種場有）。
 //            開著的一趟沒有上場制（lineupOn 是 false、lineupPrep 回 []）、run.v7 沒有 b2／b3；run.fresh＝這一輪新拿到的；側袋＝手牌多一張。deckOn(run) · deckLive(content, v9) · freshOf(run) · slotOn(run, content)
-//            ladderList／ladderAt／ladderNext(content, level, v9)：整包輪流開著＝不列「上場多帶一張替補」。規則上線前開的一趟：fixLineup 讀檔時換過來（正在打的那一場照舊打完）
+//            ladderList／ladderAt／ladderNext(content, level, v9)：整包輪流開著＝Lv3 那一格不列「上場多帶一張替補」（bench），列「開打換一張台上的唱片」（swap1）。規則上線前開的一趟：fixLineup 讀檔時換過來（正在打的那一場照舊打完）
+//          樂歷 Lv 3「開打換一張台上的唱片」（店主 2026-12-23；裁定 RULINGS.md 87 起；程式在 legalActions 上面）：talentArgs 的 tableSwap → run.tableSwap → duel.tswap＝{left, did?}（整包輪流、背包不是空的才有）。
+//            第一手丟出去之前可以換一次：canTableSwap(duel) · tableSwap(duel, i) -> {t:'tswap', i, out, card}｜null（那張放回背包底、背包頂那張補上同一格；不取亂數）· weakOnTable(duel) · tableSwapPick(duel)（策略）。
+//            view().tswap＝還能換幾次（有這個獎勵的場才有這個鍵）。切磋、序章、有劇本的教學不給；說情重打＝新的一場＝又有一次
 // v9 天賦 （dev/v9/SPEC.md 第 3 節；施工筆記 dev/v9/build/NOTES-TAL.md；程式在樂歷那一段的後面「v9 天賦」）。content C.v9.tal＝rules（一格一條）／bins／rows／nodes／ui。
 //            存檔 save.career.board＝{fav, own, on, best}（careerFix 板子開著才補）；板子開著時 careerPoints 只算板子買的格＋備用說情、talentArgs 不給舊七條、多回 board。
 //            newRun(content, {board:{fav, find, kit}}) → run.v9.tal.board（只放生效的；空的不寫＝跟沒有樂歷的一趟逐位元相同）。之後改存檔不影響這一趟。
@@ -2610,6 +2613,7 @@
     // v7 B2 放過休息（dev/v7/SPEC.md §2 B2）：上場制那幾輪（opts.lineup）、上場那幾張全在手上（牌堆空）才有。P.rest[i]＝手牌第 i 格還要休息幾手（0＝可以出；空格也是 0）。
     //   放過的那張留在原位（resolveTurn 不進棄牌堆、不補牌）；view().rest 給畫面。前五位（從包包抽）沒有這個欄位＝照舊丟了補
     if (st.lineup && v7On(st, 'b2') && !P.draw.length && !P.disc.length) P.rest = P.hand.map(() => 0);
+    if (st.deck && (opts.tableSwap | 0) > 0 && P.draw.length) st.tswap = { left: opts.tableSwap | 0 };   // 樂歷 Lv 3 開打換一張：背包是空的＝沒得換＝不寫
     const events = [];
     beginHand(st, events);
     return { duel: st, events };
@@ -3010,6 +3014,30 @@
     if (mv) { st.plan.mk = mv.k; const t = mixTrick(st, plan, attr); if (t) st.plan.trick = t; }   // v9 換花樣：這一手用哪一種說法（量尺看的）、騙的是哪一種（結果句用；揭曉才給）。都不出引擎
     // hand 事件跟 view 一樣：半指／不露不給他打算的那色（attr null）
     events.push({ t: 'hand', n: st.n, hint: { attr: kind === 'one' ? plan : null, line, kind, not }, eHandN: E.hand.length, pile: E.pile.length });
+  }
+
+  // 樂歷 Lv 3「開打換一張台上的唱片」（店主 2026-12-23「樂歷 Lv 3 就改成開打換一張台上的唱片」；裁定 dev/v9/build/RULINGS.md 87 起）
+  //   每一場對決、丟出第一張之前可以換一次：台上第 i 張放回背包最底下、背包最上面那張補上同一格（跟平常輪流同一套，不取亂數）。他的計畫不看你台上有什麼，換了不影響他；播王牌不佔這一手，播完照樣能換。
+  //   duel.tswap＝{left（還能換幾次）, did?:{i, out, in}}；沒有這個獎勵、背包是空的＝沒有這個欄位（狀態一個欄位都不多）。不放進 legalActions（那是「這一手丟哪張」）。
+  function canTableSwap(st) { return !!st && !st.over && !!st.deck && isPlain(st.tswap) && (st.tswap.left | 0) > 0 && st.n === 1 && st.p.draw.length > 0; }
+  function tableSwap(st, i) {
+    if (!canTableSwap(st) || !Number.isInteger(i) || i < 0 || i >= st.p.hand.length || !st.p.hand[i]) return null;
+    const P = st.p, out = P.hand[i];
+    P.draw.push(out); P.hand[i] = P.draw.shift();
+    st.tswap = { left: (st.tswap.left | 0) - 1, did: { i, out: out.id, in: P.hand[i].id } };
+    return { t: 'tswap', i, out, card: P.hand[i] };
+  }
+  // 台上最弱的那一格（最高的屬性幾星；一樣低比三項加起來，再一樣取最左）。沒有＝−1
+  function weakOnTable(st) {
+    let b = -1, bv = null;
+    ((st && st.p && st.p.hand) || []).forEach((c, i) => { if (!c) return; const v = [star(c, topAttr(c)), ATTRS.reduce((n, a) => n + star(c, a), 0)]; if (!bv || v[0] < bv[0] || (v[0] === bv[0] && v[1] < bv[1])) { b = i; bv = v; } });
+    return b;
+  }
+  // 策略（sim、自動打）：最弱那張比背包裡的平均低才換（背包有哪幾張你看得到，只是不知道順序）。回格子｜−1
+  function tableSwapPick(st) {
+    if (!canTableSwap(st)) return -1;
+    const i = weakOnTable(st), D = st.p.draw, avg = D.reduce((n, c) => n + star(c, topAttr(c)), 0) / D.length;
+    return i >= 0 && star(st.p.hand[i], topAttr(st.p.hand[i])) < avg - 1e-9 ? i : -1;
   }
 
   function legalActions(st) {
@@ -3424,6 +3452,7 @@
       out.hand = P.hand.map(c => c && c.worn != null ? Object.assign({}, c, { ear: st.wearOn && P.plays ? Math.max(0, (c.ear | 0) - (P.plays[c.id] | 0)) : null }) : c);
     }
     if (st.deck) out.pool = P.draw.length;                // v9 整包輪流：桌面下的卡池還有幾張（順序不公開）
+    if (isPlain(st.tswap)) out.tswap = canTableSwap(st) ? st.tswap.left | 0 : 0;   // 樂歷 Lv 3：開打還能換幾張（丟出第一張、換過＝0）
     if (st.lineup) out.lineup = true;                     // 第 I 波上場制：手牌＝上場那幾張（畫面不播滑入、不出洗牌字）
     // v8 唱片籤（dev/v8/SPEC.md §2；有 st.pTag 才給）：tags＝手牌每一格的籤（跟 hand 對齊；沒有＝null）、pTag＝這一場帶籤的那幾張（複本）、lastTag＝上一手生效的籤（{k, to, n}｜null）
     if (st.pTag) {
@@ -4294,6 +4323,7 @@
       if ((LU && run.lineupFrom <= PER_ROUND) || (WR && Number.isInteger(run.wearFrom) && run.wearFrom <= PER_ROUND)) run.rested = run.bag.slice();
     }
     if (DECK) run.fresh = [];                                    // 整包輪流：這一輪新拿到的（唱片醫生的重壓、整新要看；上場制那一趟是 run.lineupFresh）
+    if (DECK && Number.isInteger(o.tableSwap) && o.tableSwap > 0) run.tableSwap = o.tableSwap;   // 樂歷 Lv 3（talentArgs）：每場開打可以換掉台上幾張（1）；沒給＝不多這個欄位
     if (o.fac && facCfg(content)) {                              // 第 D 波棒二三流派（?fac=1；畫面 createRun 傳 fac:true）：存在 run 裡、續玩照 run（R-F9）。trialNodes 給錄音室試錄（第 I 波 I-3a）
       run.fac = { picks: {}, tal: {}, trialNodes: {} };
       const tal = facTalOf(content, ace, o.facTal);              // 第 D 波棒三派樹（o.facTal＝treeArgs）：'start' 模式 start 節點開局就送；'first' 模式這裡不送（facOffer 排前面）
@@ -4823,6 +4853,7 @@
     // v10：第一位客人開場，台上就是開局那五張（老闆送的；這一趟自己帶了幾張＝你帶的＋老闆送的）。只排第一批抽到的，之後照舊輪；切磋、說情重打以外的位數照舊洗
     if (!prologue && v10 && o.v9 !== false && deckOn(run) && Number.isInteger(AS10.openAt) && run.pos === AS10.openAt) opts.openIds = [].concat(run.seeds || [], run.gifts || []).filter(id => run.bag.includes(id));
     if (!prologue && deckOn(run)) opts.deck = true;              // v9 整包輪流：出掉的那張放回卡池底、從卡池頂抽一張（切磋也是；序章那場照舊）
+    if (!prologue && o.v9 !== false && deckOn(run) && (run.tableSwap | 0) > 0) opts.tableSwap = run.tableSwap | 0;   // 樂歷 Lv 3 開打換一張（切磋不給：跟客人比短局，不吃樂歷的好處）
     // v7：對決層那幾條照 run.v7 的快照傳進 startDuel（序章那場不傳；o.v7 false＝切磋 encStart：不傳）。沒傳＝這場照舊規則
     if (!prologue && o.v7 !== false && run.v7) { const V7 = v7Duel(run.v7); if (V7) opts.v7 = V7; }
     // v6（店主 12-01「未來有些天賦或特殊能力能讓玩家多拿牌」）：run.handPlus＝這一趟手牌多幾張（0–3；現在只有試玩面板會給，之後天賦／特殊能力接這裡）
@@ -7007,7 +7038,7 @@
   //     耐聽照舊（C.wear；整趟都照「整包上場」那幾輪的規則：換輪每張回幾格、一整輪沒出過的回滿；luRound 一律 false）；回幾格＝deckBack（content C.v9.duel.deck.back，沒給＝C.wear.backPre）：
   //       整包輪流一張唱片一輪大約出兩次，照原本回 3 格＝永遠聽不膩（量過：第 16–30 位打出去的裡聽膩的 7.4%→0%）；
   //     run.fresh [ids]＝這一輪新拿到的（唱片醫生的重壓、整新要看；上場制那一趟是 run.lineupFresh）。
-  //   deckOn(run)＝這一趟是不是整包輪流（照快照）· deckLive(content, v9)＝新開的一趟會不會是（content 的開關；v9＝網址 ?v9=；樂歷階梯「多帶一張替補」那一格用）· freshOf(run)＝這一輪新拿到的 ·
+  //   deckOn(run)＝這一趟是不是整包輪流（照快照）· deckLive(content, v9)＝新開的一趟會不會是（content 的開關；v9＝網址 ?v9=；樂歷階梯 Lv3 那一格列 bench 還是 swap1 用）· freshOf(run)＝這一輪新拿到的 ·
   //     v7ForDeck(V7, on)＝v7 快照拿掉 b2／b3
   const deckOn = run => v9On(run, 'duel.deck');
   function deckLive(content, v9) { const V = v9Of(content, v9 != null ? { v9 } : {}); return !!(V && V.duel && V.duel.rules.deck === true); }
@@ -7478,6 +7509,7 @@
       for (const k of ['lineup', 'bench', 'lineupFresh', 'lineupDue', 'lineupBonus']) delete run[k];
     }
     if (DK) run.fresh = ids(run.fresh); else delete run.fresh;
+    if ('tableSwap' in run && !(DK && Number.isInteger(run.tableSwap) && run.tableSwap > 0)) delete run.tableSwap;
     if (won) {
       if (!wearOn(run)) run.wear = {};
       for (const id of Object.keys(run.wear)) { const w = run.wear[id]; if (!has(id) || !w || typeof w !== 'object' || !Number.isInteger(w.g) || !Number.isInteger(w.n) || w.g < 0 || w.n < 0) delete run.wear[id]; }
@@ -8353,7 +8385,7 @@
       { id: 'piggy', cat: 'money', cost: [1, 'flat'], max: 3, open: 2, soon: true }, { id: 'reroll', cat: 'luck', cost: [2, 'flat'], max: 3, open: 2, soon: true },
       { id: 'ban', cat: 'luck', cost: [2, 'flat'], max: 3, open: 2, soon: true }, { id: 'intel', cat: 'info', cost: [2, 'k+1'], max: 2, open: 5, soon: true }],
     ladder: [
-      { lv: 2, key: 'talents' }, { lv: 3, key: 'bench', lineupBonus: 1, needs: 'lineup' },
+      { lv: 2, key: 'talents' }, { lv: 3, key: 'bench', lineupBonus: 1, needs: 'lineup' }, { lv: 3, key: 'swap1', tableSwap: 1, needs: 'deck' },
       { lv: 4, key: 'tile6', marketTiles: 6, needs: 'market' }, { lv: 6, key: 'fortune2', fortuneFree: 1, needs: 'market' }, { lv: 7, key: 'dig4', digN: 4, needs: 'market' }, { lv: 8, key: 'power' }, { lv: 10, key: 'relic3', relicPick: 3 }, { lv: 10, key: 'off' },
       { lv: 12, key: 'seed4', seedMax: 4 }, { lv: 15, key: 'gold', goldAdd: 0.01 }, { lv: 20, key: 'plea' },
       { lv: 0, key: 'seed5', soon: true }, { lv: 0, key: 'relicsNew', soon: true }, { lv: 0, key: 'regulars', soon: true }, { lv: 0, key: 'outfit', soon: true }],
@@ -8454,6 +8486,7 @@
       if (L.relicPick > 1) out.relicPick = Math.max(out.relicPick | 0, L.relicPick | 0);
       if (L.goldAdd > 0) out.goldAdd = round6((out.goldAdd || 0) + L.goldAdd);
       if (L.lineupBonus > 0 && luCfg(content).on) out.lineupBonus = Math.max(out.lineupBonus | 0, L.lineupBonus | 0);   // 第 I 波 I-2 Lv3：上場制開著才給（newRun o.lineupBonus）
+      if (L.tableSwap > 0 && deckLive(content, opt && opt.v9)) out.tableSwap = Math.max(out.tableSwap | 0, L.tableSwap | 0);   // Lv3（整包輪流開著才給）：每場開打換一張台上的唱片（newRun o.tableSwap）
       if (fairOn(content)) for (const k of ['marketTiles', 'fortuneFree', 'digN']) if (L[k] > 0) out[k] = Math.max(out[k] | 0, L[k] | 0);   // 第 I 波 I-3a Lv4／6／7：市集模式才給
     }
     if (BK) { const bd = boardArgs(content, c, opt && opt.owned); if (bd) out.board = bd; }
@@ -8536,7 +8569,8 @@
   // 解鎖階梯：ladderList＝整條（open＝已開）；ladderAt＝剛好這一級開的（過場卡）；ladderNext＝下一個（標題第二行；沒有＝null）。soon 的不算開、不當下一個
   //   needs:'lineup'（第 I 波 I-2 Lv3 多帶一張替補）＝上場制開著才列（content.lineup.on；?lineup=1 的畫面開機已設好）
   //   needs:'market'（第 I 波 I-3a Lv4 tile6／Lv6 fortune2／Lv7 dig4）＝市集模式才列（content.waveC.stall.mode 'market'；?market=1 的畫面開機已設好）
-  function ladderList(content, level, v9) { const lv = level | 0; return careerCfg(content).ladder.filter(L => L && !(L.needs === 'lineup' && (!luCfg(content).on || deckLive(content, v9))) && !(L.needs === 'market' && !fairOn(content))).map(L => Object.assign({}, L, { open: !L.soon && L.lv > 0 && lv >= L.lv })); }
+  //   needs:'deck'（Lv3 swap1「開打可換一張台上的唱片」；店主 2026-12-23）＝整包輪流開著才列；跟 needs:'lineup' 那一格永遠只有一格在
+  function ladderList(content, level, v9) { const lv = level | 0; return careerCfg(content).ladder.filter(L => L && !(L.needs === 'lineup' && (!luCfg(content).on || deckLive(content, v9))) && !(L.needs === 'deck' && !deckLive(content, v9)) && !(L.needs === 'market' && !fairOn(content))).map(L => Object.assign({}, L, { open: !L.soon && L.lv > 0 && lv >= L.lv })); }
   function ladderAt(content, level, v9) { return ladderList(content, level, v9).filter(L => !L.soon && L.lv === (level | 0)); }
   function ladderNext(content, level, v9) { return ladderList(content, level, v9).filter(L => !L.soon && L.lv > (level | 0)).sort((a, b) => a.lv - b.lv)[0] || null; }
   // 升級抽盤（SPEC-D §2.2）：Lv(≥epicFrom、每 5 級) 史詩，其他 draw.other 擇一（hash01(key#lv<n>#r)）；從「非頂點、非特價、沒擁有」的那個稀有度裡挑
@@ -9609,6 +9643,7 @@
     RARITY, FEATURE_RARITY, SHELF_RARITY, SHOP_ORDER,
     rng, makeRng, shuffle, fnv1a32, hash01, clone, star, power, aceAxis, topAttr, peak, deckMain, clash, relicObj, playerAhead, hpPct,
     enemyDef, playerDef, startDuel, beginHand, legalActions, isLegal, preview, resolveTurn, view, bestChip, blockedChoice,
+    canTableSwap, tableSwap, weakOnTable, tableSwapPick,         // 樂歷 Lv 3 開打換一張台上的唱片
     newRun, current, nextStep, startFight, finishFight, choose, canShop, canBargainPick,
     trialCfg, classAt, roundOf, trialGuest, trialDeck, roundGuests, levelOffer, mercyPAt, titleAt, guestTitle, roundMains, mainAt, guestDef, legacyView, oldDeckIds, pinOldDeck, sellQuote, nextCheckpoint, toCheckpoint, runSummary, restock, fixBins, fixBargain, fixMain, jumpTo, half, hintTableOf,
     relOf, streakOf, guestDist, hintTableFor,

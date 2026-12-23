@@ -146,6 +146,7 @@ function spendTree(cr, ace) {
 // ---------------- 一場、一趟 ----------------
 function play(duel, pol, R, mem) {
   const fn = EN.policies[pol]; let g = 0;
+  if (EN.canTableSwap && EN.canTableSwap(duel)) { const i = EN.tableSwapPick(duel); if (i >= 0) EN.tableSwap(duel, i); }   // 樂歷 Lv 3 開打換一張（店主 2026-12-23；跟 sim.mjs 同一支挑法）
   while (!duel.over) { if (++g > 20) throw new Error('runaway duel'); const act = fn(duel, R, mem, C); if (!EN.isLegal(duel, act)) throw new Error('illegal ' + pol); EN.resolveTurn(duel, act); }
   return duel;
 }

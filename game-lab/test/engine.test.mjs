@@ -4828,7 +4828,8 @@ section('33 第 I 波 I-0 成長曲線：打完第 1 位就升級（第一輪 3 
     ok(EN.careerCfg(K).ladder.filter(L => L && !L.soon && L.lv >= 3 && L.lv <= 7).every(L => !POWERK.some(k => k in L)), 'G1′: ladder Lv3–7 gives no power keys');
     // I-4 合併後：Lv5「背景音樂也放唱片櫃的歌」跟 I-4 那一棒一起上（SPEC-I §4.8、§7.3 d），只給畫面（ui）；其他 Lv3–7 的格子仍要等各自那一棒
     //   I-2：Lv3「上場多帶一張替補」跟 I-2 那一棒一起上（needs lineup＝上場制開著才列、才給 lineupBonus；#35 驗）
-    ok(EN.careerCfg(K).ladder.filter(L => L && !L.soon && L.lv >= 3 && L.lv <= 7 && !['bgmShelf', 'bench', 'tile6', 'fortune2', 'dig4'].includes(L.key)).length === 0, 'I-0: no new ladder cells for Lv3–7 yet except I-4 bgmShelf, I-2 bench and I-3a tile6／fortune2／dig4 (each ships with its own baton; SPEC-I §7.3 d)');
+    //   店主 2026-12-23：整包輪流開著時 Lv3 換成「開打可換一張台上的唱片」（swap1，needs deck；#72 驗）
+    ok(EN.careerCfg(K).ladder.filter(L => L && !L.soon && L.lv >= 3 && L.lv <= 7 && !['bgmShelf', 'bench', 'swap1', 'tile6', 'fortune2', 'dig4'].includes(L.key)).length === 0, 'I-0: no new ladder cells for Lv3–7 yet except I-4 bgmShelf, I-2 bench (swap1 with the rotating bag) and I-3a tile6／fortune2／dig4 (each ships with its own baton; SPEC-I §7.3 d)');
     ok(EN.careerCfg(K).ladder.filter(L => L && L.key === 'bgmShelf').length === 1 && EN.careerCfg(K).ladder.some(L => L && L.key === 'bgmShelf' && L.lv === 5 && L.ui === true && !L.soon && !POWERK.some(k => k in L)), 'I-4: Lv5 bgmShelf is one ui-only cell'); }
 });
 
@@ -11387,6 +11388,7 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
   EN.setCtx(null);
   const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x));
   const KS = Object.assign({}, C0V9, { cards: CARDS, bins: BINS }), KOFF = V9OFF(KS);
+  const noSw = A => { const x = Object.assign({}, A); delete x.tableSwap; return x; };   // 樂歷 Lv 3「開打換一張」只看整包輪流開不開（對決線；#72 驗），跟天賦那一塊無關：比舊七條時拿掉
   const KN = (() => { const x = Object.assign({}, KS); delete x.v9; return x; })();
   const withTal = f => { const v9 = cl(KS.v9); f(v9.tal, v9); return Object.assign({}, KS, { v9 }); };
   const T0 = KS.v9.tal, IX = EN.favIndex(KS), BINS13 = T0.bins.slice();
@@ -11524,8 +11526,8 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
     { const cc = EN.careerFix(KS, car(21, { spent: { plea: 1, atk: 2, money: 3 }, board: { fav: 'jazz', own: { keep: true }, on: { find: 'keep' } } })), A0 = EN.talentArgs(KS, cc);
       eq([A0.talent, A0.board], [{ plea: 1 }, { fav: 'jazz', find: 'keep' }], 'talentArgs（沒給 opt.v9）：照 content＝板子');
       const old = EN.talentArgs(KOFF, cc), bad = [];
-      for (const v of [false, '0', 'duel', ['duel'], 'tal.keep']) { const A = EN.talentArgs(KS, cc, { v9: v }); if (J(A) !== J(old) || 'board' in A || J(A.talent) !== J({ atk: 2, plea: 1, money: 3 })) bad.push([v, A]); }
-      for (const v of [null, undefined, 'all', 'tal', ['tal.fav', 'tal.keep'], 'duel,tal']) { const A = EN.talentArgs(KS, cc, { v9: v }); if (J(A) !== J(A0)) bad.push([v, A]); }
+      for (const v of [false, '0', 'duel', ['duel'], 'tal.keep']) { const A = EN.talentArgs(KS, cc, { v9: v }); if (J(noSw(A)) !== J(old) || 'board' in A || J(A.talent) !== J({ atk: 2, plea: 1, money: 3 }) || ('tableSwap' in A) !== EN.deckLive(KS, v)) bad.push([v, A]); }
+      for (const v of [null, undefined, 'all', 'tal', ['tal.fav', 'tal.keep'], 'duel,tal']) { const A = EN.talentArgs(KS, cc, { v9: v }); if (J(noSw(A)) !== J(noSw(A0)) || ('tableSwap' in A) !== EN.deckLive(KS, v)) bad.push([v, A]); }
       ok(!bad.length, 'talentArgs opt.v9：?v9=0／只開 duel／天賦那一塊一排都不成立＝舊七條照給、不給 board；all／tal／列了本命的清單／沒給＝板子', bad);
       eq(EN.talentArgs(KOFF, cc, { v9: 'all' }), old, 'content 的板子關著：opt.v9 怎麼給都是舊七條');
       const r0 = newR('tal-v9q', Object.assign({ v9: false }, EN.talentArgs(KS, cc, { v9: false }))), r1 = newR('tal-v9q', EN.talentArgs(KOFF, cc), KOFF);
@@ -11778,8 +11780,8 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
     ok(bad === 0 && legalBad === 0 && fights >= (QUICK ? 10 : 50), '黃金：開著但板子是空的（沒給／一格都不成立／存檔只有舊七條）＝關著的一趟：每一場對決、每場打完的 run（拿掉 run.v9）逐字相同；關著給板子也一樣', { bad, legalBad, fights });
     ok(favOnly === 0, '只挑本命、一格都沒開的一趟：除了 run.v9.tal.board 記著本命，整趟跟關著的一趟逐字相同（本命自己不改任何數字；這一批它只是標記）', favOnly);
     ok(keyBad === 0, '板子空的一趟：run.v9＝純快照（沒有 board），run 沒有 swapLeft、stats.tal、lot.keep、src.fav；關著的一趟沒有 v9', keyBad);
-    eq(EN.talentArgs(KS, car(7, { spent: { money: 3, pay: 3 } })), EN.talentArgs(KOFF, car(7)), '存檔層：開著、板子空的 talentArgs＝關著、一點都沒點的 talentArgs（階梯照給）');
-    eq(EN.talentArgs(KS, car(13, { spent: { atk: 1 } })), EN.talentArgs(KOFF, car(13)), '同上（Lv13：種子 4 格、配件三選一這些階梯照舊）');
+    eq(noSw(EN.talentArgs(KS, car(7, { spent: { money: 3, pay: 3 } }))), EN.talentArgs(KOFF, car(7)), '存檔層：開著、板子空的 talentArgs＝關著、一點都沒點的 talentArgs（階梯照給）');
+    eq(noSw(EN.talentArgs(KS, car(13, { spent: { atk: 1 } }))), EN.talentArgs(KOFF, car(13)), '同上（Lv13：種子 4 格、配件三選一這些階梯照舊）');
     // 帶了板子的一趟：每一步合法、對決每手的亂數照舊（板子不碰對決）
     { let lb = 0, fb = 0, f2 = 0;
       for (const [sk, bd] of [['tal-g5', { fav: 'jazz', find: 'keep', kit: 'cash' }], ['tal-g6', { fav: 'tw', find: 'peek', kit: 'swap' }], ['tal-g7', { fav: 'elec', find: 'blind', kit: 'cash' }]].slice(0, QUICK ? 1 : 3)) {
@@ -12202,6 +12204,97 @@ section('71 v10 王牌融進牌桌（店主 2026-12-22；content C.v9.ace）：�
       const z = cl(d); let g = 0; while (!y.over && g++ < 60) { if (EN.canApex(y) !== EN.canApex(z)) bad.push([t, s, 'can']); if (g === 2 && EN.canApex(y)) { EN.activateApex(y); EN.activateApex(z); } const L = EN.legalActions(y), a = L[g % L.length]; if (J(EN.resolveTurn(y, a)) !== J(EN.resolveTurn(z, a))) { bad.push([t, s, 'hand', g]); break; } } old++;
       if (y.over && y.over.win) { EN.finishFight(x, K); ready(x); x.hp = x.maxHp; const f = EN.startFight(x, K, {}); if (!f || !f.duel.p.ability.v10 || !f.duel.p.enc || !f.duel.p.enc.any) bad.push([t, s, 'next']); } }
     ok(old > 0 && bad.length === 0, '改版前打到一半的那一場：照舊規則打完、下一位才換新的', bad.slice(0, 6)); }
+});
+
+// ============================================================================================================================
+// #72 樂歷 Lv 3「開打換一張台上的唱片」（店主 2026-12-23；裁定 dev/v9/build/RULINGS.md 87 起；規格 dev/v10/SPEC-swap.md）
+//   店主：「可以 樂歷 Lv 3 就改成開打換一張台上的唱片」
+// ============================================================================================================================
+section('72 樂歷 Lv 3 開打換一張台上的唱片（content C.career.ladder swap1／tableSwap）：階梯與開局參數（整包輪流開著才有、關著照舊是替補那格）、第一張丟出去之前一次、放回背包底／背包頂補同一格、不取亂數、他的計畫不變、王牌前後都能換、背包空沒得換、切磋／序章沒有、說情重打又有、耐聽與唱片籤照舊、讀檔整理', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x)), ids = a => a.map(c => c && c.id);
+  const K = Object.assign({}, C0V9, { cards: CARDS, bins: BINS }), KOFF = V9OFF(K);
+  const KND = (() => { const v9 = cl(K.v9); delete v9.duel.rules.deck; return Object.assign({}, K, { v9 }); })();   // 沒有整包輪流
+  const at = (KK, n, v9) => EN.talentArgs(KK, { key: 'k', xp: EN.careerXpAt(KK, n), spent: {} }, { v9 });
+  const R0 = { runNo: 2, ace: 'hall', prologue: false }, newR = (sk, o, KK) => EN.newRun(KK || K, Object.assign({ seedKey: sk }, R0, o || {}));
+  const PLAIN = Object.keys(CARDS).filter(id => CARDS[id] && !CARDS[id].tier && Array.isArray(CARDS[id].genres) && EN.ATTRS.every(a => Number.isInteger(CARDS[id][a]) && CARDS[id][a] > 0));
+  const bagTo = (r, n, k) => { for (let i = 0; r.bag.length < n; i++) { const id = PLAIN[(k + i * 37) % PLAIN.length]; if (!r.bag.includes(id)) r.bag.push(id); } r.bag = r.bag.slice(0, n); return r; };
+  const ready = (r, KK) => { KK = KK || K; for (let g = 0; g < 30 && (r.pending || EN.canBargainPick(r)); g++) { const ch = r.pending ? EN.cPolicy(r, KK, {}) || EN.runPolicy(r, KK) : EN.bargainPolicy(r, KK); if (!ch || !EN.choose(r, KK, ch).ok) break; } return r; };
+  const run0 = (sk, pos, n, o, hp) => { const r = ready(newR(sk, Object.assign({ tableSwap: 1 }, o || {}))); if (pos > 1) EN.jumpTo(r, K, pos); ready(r); bagTo(r, n, EN.fnv1a32(sk) % 997); if (hp) r.handPlus = hp; return r; };
+  const fight = (sk, pos, n, o, hp, fo) => { const r = run0(sk, pos, n, o, hp); return { r, d: EN.startFight(r, K, fo || {}).duel }; };
+
+  // ---- 階梯、開局參數 ----
+  { const k3 = (KK, v9) => EN.ladderList(KK, 10, v9).filter(L => L.lv === 3).map(L => L.key);
+    eq([k3(K), k3(K, '0'), k3(KND), k3(KOFF), k3(K, 'duel.deck'), k3(K, 'duel.raise')], [['swap1'], ['bench'], ['bench'], ['bench'], ['swap1'], ['bench']], 'Lv 3 永遠只有一格：整包輪流開著＝開打換一張、關著＝上場多帶一張替補');
+    const nx = EN.ladderNext(K, 2) || {}; eq([nx.key, nx.lv], ['swap1', 3], '樂歷 Lv 2：下一個就是 Lv 3 開打換一張');
+    ok(EN.ladderAt(K, 3).map(L => L.key).join() === 'swap1' && (K.career.ui.ladder.swap1 || '').length > 0 && !/替補|手牌|牌/.test(K.career.ui.ladder.swap1), '升到 Lv 3 的過場卡：只有這一格，名字有寫', K.career.ui.ladder.swap1);
+    eq([1, 2, 3, 4, 10].map(n => at(K, n).tableSwap || 0), [0, 0, 1, 1, 1], '開局參數：Lv 3 起給 1');
+    eq([at(K, 5, '0').tableSwap, at(K, 5, false).tableSwap, at(KND, 5).tableSwap, at(KOFF, 5).tableSwap], [undefined, undefined, undefined, undefined], '開局參數：整包輪流關著不給');
+    eq(EN.talentArgs(K, { key: 'k', xp: EN.careerXpAt(K, 5), spent: {}, off: true }, {}), {}, '關掉樂歷＝什麼都不給');
+    ok(newR('sw-n', at(K, 3)).tableSwap === 1 && !('tableSwap' in newR('sw-n')) && !('tableSwap' in newR('sw-n', { tableSwap: 1 }, KOFF)) && !('tableSwap' in newR('sw-n', { tableSwap: 1, v9: '0' })) && [0, -1, 1.5, '1', null, true].every(x => !('tableSwap' in newR('sw-n', { tableSwap: x }))), 'newRun：給了才記、整包輪流關著不記、壞值不記');
+    const a = newR('sw-same'), b = newR('sw-same', { tableSwap: 1 }); delete b.tableSwap; ok(J(a) === J(b), '開局：多給這一項，其他一個字都不變'); }
+
+  // ---- 換一張：十張的例子 ----
+  { const { r, d } = fight('sw-ten', 8, 10), bag = r.bag.slice().sort(), v0 = EN.view(d), H = ids(d.p.hand), D = ids(d.p.draw);
+    eq([v0.tswap, v0.pool, EN.canTableSwap(d), H.length, D.length], [1, 5, true, 5, 5], '開打：還能換 1 張');
+    const s0 = cl(d), e = EN.tableSwap(d, 2);
+    ok(!!e && e.t === 'tswap' && e.i === 2 && e.out.id === H[2] && e.card.id === D[0], '換第三格：事件寫明哪一格、換掉哪張、換上哪張', e && [e.i, e.out.id, e.card.id]);
+    eq(ids(d.p.hand), [H[0], H[1], D[0], H[3], H[4]], '背包最上面那張補進同一格，其他四張不動'); eq(ids(d.p.draw), D.slice(1).concat(H[2]), '換掉的那張到背包最底下');
+    eq(ids(d.p.hand).concat(ids(d.p.draw)).sort(), bag, '台上＋背包＝整個包包，一張不多一張不少');
+    const s1 = cl(d); for (const s of [s0, s1]) { delete s.p.hand; delete s.p.draw; delete s.tswap; } ok(J(s0) === J(s1), '其他一個欄位都沒動：亂數、他這一手的計畫、他的三張、手數、紀錄、王牌');
+    eq([EN.view(d).tswap, EN.canTableSwap(d), EN.tableSwap(d, 0), d.tswap.left, d.tswap.did.i, d.tswap.did.out, d.tswap.did.in], [0, false, null, 0, 2, H[2], D[0]], '一場只有一次：換過就不能再換，記得換了哪張');
+    // 換掉的那張再輪上來：背包五張＝第五次補唱片時回來（第 5 手出完）
+    d.e.hp = d.e.max = 9999; d.p.hp = d.p.max = 9999; let back = 0; for (let k = 1; k <= 6 && !back; k++) { EN.resolveTurn(d, EN.legalActions(d).find(a => a.i === 0 && !a.ace && !a.apex)); if (ids(d.p.hand).includes(H[2])) back = k; } eq(back, 5, '換掉的那張這一場還會再輪上來（背包五張＝第 5 手出完）'); }
+
+  // ---- 什麼時候不能換 ----
+  { const { d } = fight('sw-late', 5, 9); for (const x of [-1, 5, 1.5, '0', 'ace', null, undefined, NaN]) ok(EN.tableSwap(d, x) === null, '不合法的格子不換：' + String(x)); ok(EN.canTableSwap(d) && d.tswap.left === 1, '不合法的不算用掉');
+    EN.resolveTurn(d, EN.legalActions(d)[0]); ok(!d.over && !EN.canTableSwap(d) && EN.view(d).tswap === 0 && EN.tableSwap(d, 0) === null, '丟出第一張以後不能換');
+    const o = fight('sw-over', 5, 9).d; o.over = { win: true, by: 'ko' }; ok(!EN.canTableSwap(o) && EN.tableSwap(o, 0) === null, '打完的不能換'); ok(!EN.canTableSwap(null) && !EN.canTableSwap({}) && EN.tableSwapPick(null) === -1 && EN.weakOnTable(null) === -1, '空的不會壞');
+    for (const [n, hp, p] of [[5, 0, 0], [6, 0, 1], [6, 1, 0], [7, 2, 0], [7, 1, 1], [8, 2, 1]]) { const { d: q } = fight('sw-n' + n + hp, 4, n, null, hp), v = EN.view(q); ok(v.pool === p && EN.canTableSwap(q) === (p > 0) && ('tswap' in q) === (p > 0) && v.tswap === (p > 0 ? 1 : undefined), '包包 ' + n + ' 張、台上 ' + v.hand.length + ' 張：背包 ' + p + ' 張' + (p ? '＝能換' : '＝沒得換，狀態一個欄位都不多'));
+      if (p) { const i = v.hand.length - 1, top = q.p.draw[0].id; const x = EN.tableSwap(q, i); ok(x && q.p.hand[i].id === top, '  最右邊那格也換得到（第 ' + (i + 1) + ' 格）'); } }
+    const f0 = fight('sw-none', 5, 9, { tableSwap: 0 }).d, f1 = fight('sw-none', 5, 9).d; ok(!('tswap' in f0) && !('tswap' in EN.view(f0)) && EN.tableSwap(f0, 0) === null, '樂歷還沒到：沒有這個欄位、不能換'); const g1 = cl(f1); delete g1.tswap; ok(J(f0) === J(g1), '沒換之前，那一場跟沒有這個獎勵的一模一樣'); }
+
+  // ---- 王牌：先播再換、先換再播都行；播完換，王牌的效果照舊 ----
+  { let n = 0, bad = [];
+    for (const t of TIERS) for (const id of K.v9.ace.list[t]) for (let s = 0; s < (QUICK ? 2 : 6); s++) {
+      const sk = 'sw-ace' + s, o = { ace: t, aceId: id, apexOwned: K.v9.ace.list[t], unlocked: [t], start: t }, a = fight(sk, 4 + s, 9, o, 0, { apex: true }).d; a.p.hp = Math.max(1, a.p.max - 9); const b = cl(a); if (!EN.canApex(a)) { bad.push([t, id, s, 'no ace']); continue; } n++;
+      const e1 = EN.activateApex(a), x1 = EN.tableSwap(a, 1), x2 = EN.tableSwap(b, 1), e2 = EN.activateApex(b); if (!e1.length || !x1 || !x2 || !e2.length) { bad.push([t, id, s, 'step']); continue; }
+      if (J(a) !== J(b)) bad.push([t, id, s, 'order']); if (EN.canTableSwap(a) || J(EN.view(a).hand.map(c => c.id)) !== J(ids(a.p.hand))) bad.push([t, id, s, 'view']); }
+    ok(n >= (QUICK ? 10 : 30) && bad.length === 0, '六張王牌：先播再換、先換再播，結果逐字相同', { n, bad: bad.slice(0, 5) }); }
+
+  // ---- 亂打：換不換都不影響他（他的計畫、每手 8 個亂數）；台上＋背包永遠是整個包包 ----
+  { const bad = []; let n = 0, used = 0;
+    for (let s = 0; s < (QUICK ? 40 : 260); s++) { const pos = 2 + s % 24, sz = 6 + s % 15, sk = 'sw-f' + s, A = fight(sk, pos, sz).d, B = cl(A), RG = lcg(EN.fnv1a32(sk)), i = (RG() * A.p.hand.length) | 0, plan = J([A.plan, A.rng]), bag = ids(A.p.hand).concat(ids(A.p.draw)).sort().join('|'); n++;
+      if (!EN.tableSwap(A, i)) { bad.push([sk, 'swap']); continue; } used++;
+      if (J([A.plan, A.rng]) !== plan) bad.push([sk, 'plan']);
+      for (let k = 0; k < 6 && !A.over && !B.over; k++) { const L = EN.legalActions(A), a = L[(RG() * L.length) | 0], b = EN.legalActions(B).find(q => !q.ace && !q.apex); EN.resolveTurn(A, a); EN.resolveTurn(B, b); if (A.over || B.over) break; if (A.rng !== B.rng) { bad.push([sk, k, 'rng']); break; }
+        if (ids(A.p.hand).concat(ids(A.p.draw)).sort().join('|') !== bag || A.p.hand.some(c => !c)) { bad.push([sk, k, 'bag']); break; } if (EN.canTableSwap(A)) { bad.push([sk, k, 'again']); break; } } }
+    ok(used === n && bad.length === 0, '亂打 ' + n + ' 場：換了之後每一手的亂數跟沒換的一樣、張數不變、不會又能換', bad.slice(0, 6)); }
+
+  // ---- 耐聽、唱片籤、重壓加星跟著那張走；沒出過的不算出過 ----
+  { const r = run0('sw-wear', 9, 9); r.wear = Object.fromEntries(r.bag.map((id, k) => [id, { g: k % 5, n: k % 3 }])); if (EN.tagSet) EN.tagSet(r, K, r.bag[0], 'first'); const d = EN.startFight(r, K, {}).duel, all = d.p.hand.concat(d.p.draw), was = Object.fromEntries(all.map(c => [c.id, J(c)]));
+    const i = Math.max(0, d.p.hand.findIndex(c => c.id === r.bag[0])), out = d.p.hand[i].id, tags = J(d.pTag || {}); EN.tableSwap(d, i); ok(d.p.hand.concat(d.p.draw).every(c => J(c) === was[c.id]) && J(d.pTag || {}) === tags, '換的是那張唱片本身：星數、聽膩、籤都跟著走'); ok(!(d.p.plays && d.p.plays[out]), '換掉的不算出過（不會聽膩）');
+    ok(J(EN.view(d).hand.map(c => c.id)) === J(ids(d.p.hand)), 'view 的台上就是換過之後的五張'); }
+
+  // ---- 說情重打＝新的一場，又可以換；重新整理＝同一場，換過就是換過 ----
+  { const r = run0('sw-retry', 6, 9); let d = EN.startFight(r, K, {}).duel; EN.tableSwap(d, 0); const re = cl(r); ok(re.duel.tswap.left === 0 && !EN.canTableSwap(re.duel) && re.duel.tswap.did.i === 0, '存檔再讀：換過的還是換過'); d.p.hp = 1; d.over = null; let g = 0; while (!d.over && g++ < 200) { d.p.hp = Math.min(d.p.hp, 1); EN.resolveTurn(d, EN.legalActions(d)[0]); if (!d.over) d.e.hp = d.e.max; }
+    ok(d.over && !d.over.win, '（那一場打輸）'); EN.finishFight(r, K); if (r.pending && r.pending.type === 'retry') { const x = EN.choose(r, K, { type: 'retry' }); ok(x.ok, '（說情重打）', x); const d2 = EN.startFight(r, K, {}).duel; ok(EN.canTableSwap(d2) && d2.tswap.left === 1 && !d2.tswap.did, '說情重打：又可以換一次'); } else ok(false, '（應該停在說情那一步）', r.pending && r.pending.type);
+    ok(r.tableSwap === 1, '這一趟的次數不會被用掉'); }
+
+  // ---- 切磋、序章、有劇本的教學、試驗對決：沒有 ----
+  { const KC = Object.assign({}, K, { encounter: Object.assign({}, K.encounter, { on: true }) }), fake = (sk, p) => ({ seedKey: sk, runNo: 2, pos: p, prologue: 'done', pending: null, over: null, duel: null, dare: null }); let done = 0; const bad = [];
+    for (let s = 0; s < 300 && done < 4; s++) for (let p = 3; p <= 20 && done < 4; p++) { if (EN.classAt(p) !== 'normal' || !EN.encOffer(fake('sw-sp-' + s, p), KC)) continue;
+      const r = ready(newR('sw-sp-' + s, { tableSwap: 1 }, KC), KC); EN.jumpTo(r, KC, p); if (EN.nextStep(r) !== 'fight' || !EN.encOffer(r, KC)) continue; bagTo(r, 9, s); if (!EN.choose(r, KC, { type: 'encOpen' }).ok || !EN.choose(r, KC, { type: 'encAccept' }).ok) continue;
+      const e = EN.encStart(r, KC, {}); if (!e) continue; done++; if (r.tableSwap !== 1 || e.duel.deck !== true || !e.duel.p.draw.length || 'tswap' in e.duel || 'tswap' in EN.view(e.duel) || EN.canTableSwap(e.duel)) bad.push([s, p]); }
+    ok(done === 4 && bad.length === 0, '切磋：沒有（跟客人比短局，不吃樂歷的好處）', { done, bad }); }
+  for (const tut of [true, false]) for (const t of TIERS) { const r = EN.newRun(K, { seedKey: 'sw-pro', runNo: 1, ace: t, prologue: true, v7Prologue: true, tableSwap: 1 }); EN.choose(r, K, EN.bargainPolicy(r, K)); const d = EN.startFight(r, K, tut ? { tutorial: true } : {}).duel; ok(!('tswap' in d) && !EN.canTableSwap(d) && !('tswap' in EN.view(d)), '序章那一場（' + (tut ? '教學' : '直接打') + '・' + t + '）：沒有'); }
+
+  // ---- 讀檔整理 ----
+  { const r = run0('sw-fix', 5, 8), b = J(r); EN.fixLineup(r, K); ok(J(r) === b, '好的存檔不動'); for (const x of [0, -1, 1.5, '1', null, {}, true]) { const y = cl(r); y.tableSwap = x; EN.fixLineup(y, K); ok(!('tableSwap' in y), '壞掉的次數拿掉：' + J(x)); } const z = newR('sw-fix2', { v9: '0' }); z.tableSwap = 1; EN.fixLineup(z, K); ok(!('tableSwap' in z), '不是整包輪流的一趟：拿掉'); }
+
+  // ---- 自動打／模擬用的挑法：最弱那張比背包的平均低才換；只看張數裡有什麼，不看順序 ----
+  { const { d } = fight('sw-pick', 7, 12), i = EN.weakOnTable(d), top = c => EN.star(c, EN.topAttr(c)); ok(i >= 0 && d.p.hand.every(c => top(c) >= top(d.p.hand[i])), '台上最弱的那一格', i); const p = EN.tableSwapPick(d), e = cl(d); e.p.draw.reverse(); ok((p === i || p === -1) && EN.tableSwapPick(e) === p, '挑法不看背包的順序', p);
+    const lo = cl(d); lo.p.draw.forEach(c => { c.c = c.o = c.h = 1; }); ok(EN.tableSwapPick(lo) === -1, '背包都比較弱＝不換'); const hi = cl(d); hi.p.draw.forEach(c => { c.c = 7; }); ok(EN.tableSwapPick(hi) === i, '背包都比較強＝換最弱的'); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
