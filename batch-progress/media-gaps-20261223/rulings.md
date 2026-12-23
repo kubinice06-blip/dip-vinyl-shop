@@ -388,3 +388,52 @@
   修正：rv-items 的 Spotify 高風險段改看「卡片＋ID」；換 ID 時舊裁定移到 `prev:<鍵>:<舊ID>`。目前只卡到這 1 張。
 - sp-040（Rammstein 特別版 16 軌）、sp-041（Iron Maiden 2015 Remaster）送審。
 - MusicBrainz 現況：直接打 8 次 7 次 503、1 次連線失敗（代理出口 IP 共用，每 IP 限流被吃掉），sp-mb 每分鐘只跑約 6 張、錯誤列下一輪重試。照跑。
+
+## pv-112～113 套用、Spotify 第十二波、第六條試聽路：Apple Music 網頁版搜尋（12-23 約 09:28 UTC）
+- **pv-112～113：44 題通過 21、否決 23**
+  - 通過的：
+    - 安全地帯Ⅱ／Ⅳ、井上陽水《氷の世界》《断絶》、松任谷由実《流線形'80》、中島みゆき《予感》、沢田研二《TOKIO》
+    - 河合奈保子《DAYDREAM COAST》、プリンセス プリンセス《HERE WE ARE》、羅文《小李飛刀》、小林幸子《おもいで酒》
+    - 芸能山城組《恐山/銅之剣舞》、高田渡《石》、チューリップ《TAKE OFF》
+    - 音樂劇原卡司：Les Misérables（1985 倫敦）、Sweeney Todd（1979 百老匯）、Oklahoma!（1943 原卡司 75 週年版）
+    - 古典：Fischer-Dieskau／Moore《天鵝之歌》、Karajan 蕭士塔高維契第十（1966）
+    - 其他：Sonny Boy Williamson & The Yardbirds、The J.B.'s Reunion
+  - 試聽曲逐張對過，都在原專輯上：
+    - Oklahoma! 取第 2 軌，不是後面的 alternate take。
+    - 《天鵝之歌》取 D957 第一首，不是加收的 9 首歌曲。
+    - Yardbirds 取〈Bye Bye Bird〉，是原盤第 1 軌，不是 Oldays 加收曲。
+  - 否決的：
+    - 同名公版合輯：Django Vogue、Bud Powell（Isis）、Sonny Rollins、Mina（Ri-Fi）、Juan Gabriel、God Bless 精選。
+    - 音樂劇電影版或新卡司版：Into the Woods 2014、Rent 2005、Evita 1996、Guys and Dolls 2023、She Loves Me 1994。
+    - 別次古典錄音：Leister／Vermeer、Rubinstein 1930 年代錄音。
+    - 二合一：Mountain Goats。
+    - 同名不同作品：《金田一耕助の冒険》Apple 那張是 1979 年電影原聲，卡片是 1977 年爵士融合概念專輯。
+  - 套用後：
+    - 沒試聽 2,722 → **2,701**，matched 20,112。
+    - pv-check 全過，地圖檔與 Node 格式相同。
+- **Spotify 第十二波**：寫入 2 張審過的，95 秒後讀回 2/2，累計 4,407。
+  - Rammstein《Liebe ist für alle da》特別版：前 11 軌就是原盤。
+  - Iron Maiden《Seventh Son of a Seventh Son》：2015 Remaster。
+- **sp-apply 修了兩個漏洞**
+  - 審過的 ID 如果某個來源先提過，`reviewed` 那筆會被去重吃掉，排序落到已死的 1998 版後面。改成升級同一筆。
+  - rv-items 換 ID 時封存到 `prev:` 的舊否決，sp-apply 要繼續遵守。新增 `prevRej`。
+- **不做的路**
+  - album.link 公開頁：song.link API 已停止公開存取（401 `PUBLIC_API_ACCESS_DEPRECATED`）。
+    頁面伺服器端資料只帶部分平台。拿 12 張兩邊都已知的卡測，Spotify→Apple 0/12、Apple→Spotify 0/12。
+  - KV 標記「spotify-cover」的 146 張：KV 值是空的 `{}`，沒有可用的 ID。
+- **sp-crawl 重跑**：已知藝人 ID 4,118 位，但新出現可跑的卡只有 7 張，命中 3。
+- **第六條試聽路 `identify-amsearch.mjs`**：Apple Music 網頁版搜尋。頁面是伺服器端渲染，帶在地盤名和在地藝人名。
+  - 測試：
+    - 山口百恵《曼珠沙華》→「二十才の記念碑 曼珠沙華」：是 1978 年原盤的全名，iTunes API 一直找不到。
+    - 角松敏生《Sea Is a Lady》→「SEA IS A LADY 2017」：是重錄版，送審會被擋下。
+  - 規則：
+    - 藝人要對得上：在地名、別名表，或合作名拆開後任一相符。
+    - 盤名要 exact／edition／paren，或 contains（卡名是 Apple 盤名的一段；中日韓至少 2 字、拉丁字至少 6 字）。
+    - 三軌以下的單曲不收。
+    - 一律送審。
+  - 先跑非拉丁字 584 張。
+- **Spotify 缺口盤點**：扣掉本輪已寫入的，還剩 7,527 張。
+  - KV 有記錄但沒連結 1,477 張：正式站找過、沒找到，使用者看到的是灰色。
+  - KV 沒有記錄 6,050 張：正式站在卡片被看到時才會去找。
+  - 這些卡只有 47 張試過 API 搜尋。全部試過 Wikidata，多數試過 ListenBrainz。
+  - 剩下最有效的是 API 搜尋，12-24 01:00 UTC 後額度恢復再用，先跑那 1,477 張。

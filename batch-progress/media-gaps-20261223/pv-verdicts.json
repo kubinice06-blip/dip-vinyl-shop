@@ -18559,5 +18559,225 @@
   "reason": "reject：這是 1974 年的《Лирика》，不是 1970 年那張同名 Melodiya 唱片。",
   "rules": "v4",
   "movedBy": "artist-browse"
+ },
+ "cover6:羅文|小李飛刀": {
+  "verdict": "accept",
+  "reason": "同名專輯，1978 年娛樂唱片版權、主題曲居首、12 軌，即原專輯數位版。｜反方：Apple 這張 12 軌、℗ 1978 娛樂唱片（Crown）、發行日 1978，曲目〈小李飛刀〉〈My Baby〉〈不了情〉〈月兒彎彎〉〈秋思〉〈刀光淚影〉〈愛你變成害你〉等與 1978 年 CST-12-31 原盤研究所列 12 軌一致，Spotify 同盤曲序也相同，是原專輯的數位再發，不是合輯、重錄或同名劇集原聲。",
+  "rules": "v4"
+ },
+ "cover6:муслим магомаев|муслим магомаев": {
+  "verdict": "reject",
+  "reason": "reject：店家標題為《Поёт Муслим Магомаев》，是 2020 年旋律唱片發行，曲目跨不同年代（含 70 年代中期的〈За того парня〉），看來是精選集，不是 1970 年同名 LP。",
+  "rules": "v4"
+ },
+ "cover6:the mountain goats|hot garden stomp": {
+  "verdict": "reject",
+  "reason": "reject：這是和 The Hound Chronicles 合併的二合一重發（32 軌），不是單張 Hot Garden Stomp。",
+  "rules": "v4"
+ },
+ "cover6:小林幸子|おもいで酒": {
+  "verdict": "accept",
+  "reason": "同名專輯，1979-07-25 華納原始發行，曲目即當年收錄的演歌翻唱，與卡片相符。｜反方：Apple 這張連到的 Deezer 條碼 5054197823732，正是 MB 原盤 release-group（Warner-Pioneer L-10148W，1979-07-25）底下 2023 年的數位版，12 軌曲序逐軌相符（〈おもいで酒〉到〈北国の春〉），℗ 1979 Warner，是同名專輯而不是 2 軌單曲或 1981 年的精選。",
+  "rules": "v4"
+ },
+ "cover6:django reinhardt|django reinhardt on vogue – complete edition (1934–1951)": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 Sonodisc 1999 年的 54 軌合輯，收的是 1951–53 年 Blue Star 時期錄音，和卡片的 Vogue 全集不是同一產品。",
+  "rules": "v4"
+ },
+ "cover6:the j.b.'s reunion|bring the funk on down": {
+  "verdict": "accept",
+  "reason": "同團同名專輯，版權為 ℗ 1999 P-Vine 原版，只是日區數位上架年份較晚。｜反方：藝人名與盤名完全相同，℗1999 P-Vine 和卡片年份對得上，2002 是日本店重發／上架日期，14 軌都是錄音室曲目，是同一張專輯。",
+  "rules": "v4"
+ },
+ "cover6:sonny boy williamson ii|sonny boy williamson and the yardbirds": {
+  "verdict": "accept",
+  "reason": "前九軌就是 1966 年原專輯的 Crawdaddy 現場錄音，Oldays 再版另加贈曲。｜反方：前 9 軌就是 1966 年原盤的 Crawdaddy 現場全部曲目，長度也吻合，後 3 軌是標明 Checker／Trumpet 的附加曲，屬同一張的重發版。",
+  "rules": "v4"
+ },
+ "cover6:astor piazzolla|adiós nonino": {
+  "verdict": "reject",
+  "reason": "reject：Caribe Sound 合輯混收不同年代曲目（如 Tanguedia III、Camorra），不是 1969 年原專輯。",
+  "rules": "v4"
+ },
+ "cover6:芸能山城組|恐山/銅之剣舞": {
+  "verdict": "accept",
+  "reason": "同名兩軌 Victor 原專輯，上架年 1977 只是近似日期。｜反方：兩首各約 20 分鐘的長篇正好是原盤 A、B 兩面，Victor ℗1977 跟卡片 1976 只差一年，沒有其他同名作品，是同一張出道專輯。",
+  "rules": "v4"
+ },
+ "cover6:高田渡|石": {
+  "verdict": "accept",
+  "reason": "同名 1973 年 King 原專輯，曲目相符。｜反方：King（Bellwood）1973-06-25 原版、℗1973，11 軌含同名曲〈石〉，就是卡片那張。",
+  "rules": "v4"
+ },
+ "cover6:松任谷由実|流線形'80": {
+  "verdict": "accept",
+  "reason": "1978 年原專輯，十軌曲目完全相符。｜反方：發行日 1978-11-05 與原版相同，10 軌曲序從〈ロッヂで待つクリスマス〉到〈12階のこいびと〉和原盤一致。",
+  "rules": "v4"
+ },
+ "cover6:井上陽水|断絶": {
+  "verdict": "accept",
+  "reason": "1972 年出道專輯的 2018 年數位修復版，曲目相同。｜反方：2018 重製版，12 軌從〈あこがれ〉到〈傘がない〉的曲序和 1972 年原盤相同，錄音也是原版 ℗1972。",
+  "rules": "v4"
+ },
+ "cover6:沢田研二|tokio": {
+  "verdict": "accept",
+  "reason": "1979 年原專輯，美區用羅馬拼音顯示藝人與曲名。｜反方：1979-11-25 原發行、℗1979 渡邊音樂，11 軌含〈TOKIO〉和 Reprise，只是曲名改用羅馬拼音，是同一張。",
+  "rules": "v4"
+ },
+ "cover6:チューリップ|take off（離陸）": {
+  "verdict": "accept",
+  "reason": "版權為 ℗ 1974 原錄音的再版，曲目和 1974 年專輯相符。｜反方：℗1974 原錄音，14 軌含〈青春の影〉等原盤曲目、全長約 34 分，2001 是 CD 重發日期，不是重錄。",
+  "rules": "v4"
+ },
+ "cover6:河合奈保子|daydream coast": {
+  "verdict": "accept",
+  "reason": "1984 年洛杉磯錄音專輯的 CD 再版，十軌曲目相同。｜反方：10 首英文曲名加日文副標，正是 1984 年原盤的曲目，1996 是 Columbia 的 CD 重發日期，她沒有其他同名作品。",
+  "rules": "v4"
+ },
+ "cover6:中島みゆき|予感": {
+  "verdict": "accept",
+  "reason": "1983 年原專輯的 2018 年修復版，九軌相同。｜反方：2018 重製版，9 軌與 1983 年原盤完全相同（以〈ファイト!〉作結）。",
+  "rules": "v4"
+ },
+ "cover6:安全地帯|安全地帯ii": {
+  "verdict": "accept",
+  "reason": "版權為 ℗ 1984 的原專輯再版，曲目相符。｜反方：℗1984 原錄音，10 軌含〈ワインレッドの心〉〈真夜中すぎの恋〉〈あなたに〉，2007 只是數位上架日，是同一張。",
+  "rules": "v4"
+ },
+ "cover6:安全地帯|安全地帯iv": {
+  "verdict": "accept",
+  "reason": "版權為 ℗ 1985 的原專輯再版，曲目相符。｜反方：℗1985 原錄音，10 軌含〈悲しみにさよなら〉〈碧い瞳のエリス〉，與原盤相同。",
+  "rules": "v4"
+ },
+ "cover6:プリンセス プリンセス|here we are": {
+  "verdict": "accept",
+  "reason": "1988 年原專輯，美區用羅馬拼音顯示曲名。｜反方：1988-02-26 原發行、℗1988 Sony，10 軌含〈19 GROWING UP〉〈冗談じゃない〉，是同一張。",
+  "rules": "v4"
+ },
+ "cover6:bud powell|the amazing bud powell, volume one": {
+  "verdict": "reject",
+  "reason": "reject：Isis 2010 年公版重編的 16 軌，曲序與曲數都和 Blue Note 第一輯不同，屬於重編合輯。",
+  "rules": "v4"
+ },
+ "cover6:bill evans|bill evans live in tokyo": {
+  "verdict": "reject",
+  "reason": "reject：收 1960 年錄音的合輯，和 1973 年東京現場無關。",
+  "rules": "v4"
+ },
+ "cover6:the mystery kindaichi band|金田一耕助の冒険": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1979 年大林宣彥電影原聲帶（センチメンタル・シティ・ロマンス），卡片是 1977 年同名爵士融合概念專輯。",
+  "rules": "v4"
+ },
+ "cover6:sonny rollins|sonny rollins plus 4": {
+  "verdict": "reject",
+  "reason": "reject：跨專輯精選合輯，不是 Plus 4 原專輯。",
+  "rules": "v4"
+ },
+ "cover6:brother jack mcduff|brother jack mcduff live!": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1960 年錄音室專輯《Brother Jack》，不是 1963 年現場專輯。",
+  "rules": "v4"
+ },
+ "cover6:major lance|um um um um um um: the best of major lance": {
+  "verdict": "reject",
+  "reason": "reject：SPS 2024 年的 18 軌公版合輯，標題與曲數都和 1964 年 OKeh 精選原版不同。",
+  "rules": "v4"
+ },
+ "cover6:the coasters|the coasters' greatest hits": {
+  "verdict": "reject",
+  "reason": "reject：Drifters 與 Coasters 合併的 1979 年重錄版合輯。",
+  "rules": "v4"
+ },
+ "cover6:mina|mina® (1974)": {
+  "verdict": "reject",
+  "reason": "reject：Ri-Fi 2009 年的標準曲合輯，不是 1974 年 PDU 專輯《Mina®》。",
+  "rules": "v4"
+ },
+ "cover6:stephen sondheim|into the woods": {
+  "verdict": "reject",
+  "reason": "reject：2014 年電影原聲帶，不是 1987 年百老匯原卡司錄音。",
+  "rules": "v4"
+ },
+ "cover6:marlene dietrich|marlene dietrich in london": {
+  "verdict": "reject",
+  "reason": "reject：DV More 1998 年的早期錄音合輯，不是 1964 年倫敦現場專輯。",
+  "rules": "v4"
+ },
+ "cover6:jonathan larson|rent": {
+  "verdict": "reject",
+  "reason": "reject：2005 年電影原聲選輯，不是 1996 年百老匯原卡司錄音。",
+  "rules": "v4"
+ },
+ "cover6:claude-michel schönberg|les misérables": {
+  "verdict": "accept",
+  "reason": "就是 1985 年倫敦原卡司錄音。｜反方：這是 1985 年倫敦原卡司錄音（含後來被刪的〈Little People〉〈Thénardier Waltz〉），不是 1980 年法語版或 2026 年新錄音，正是卡片那張。",
+  "rules": "v4"
+ },
+ "cover6:andrew lloyd webber & tim rice|evita": {
+  "verdict": "reject",
+  "reason": "reject：1996 年瑪丹娜電影原聲，不是 1976 年原概念專輯。",
+  "rules": "v4"
+ },
+ "cover6:井上陽水|氷の世界": {
+  "verdict": "accept",
+  "reason": "1973 年原專輯的 2018 年修復版，曲目相同。｜反方：2018 重製版，13 軌曲序與 1973 年原盤完全相同，錄音是原版 ℗1973。",
+  "rules": "v4"
+ },
+ "cover6:frank loesser|guys and dolls": {
+  "verdict": "reject",
+  "reason": "reject：2023 年倫敦卡司錄音，不是 1950 年百老匯原卡司版。",
+  "rules": "v4"
+ },
+ "cover6:stephen sondheim|sweeney todd: the demon barber of fleet street": {
+  "verdict": "accept",
+  "reason": "就是 1979 年百老匯原卡司錄音（RCA）。｜反方：這是 1979 年 RCA 百老匯原卡司錄音的重製版，不是 2007 年電影版，只在最後多 2 首附加曲。",
+  "rules": "v4"
+ },
+ "cover6:juan gabriel|juan gabriel en el palacio de bellas artes": {
+  "verdict": "reject",
+  "reason": "reject：2010 年錄音室曲目合輯，不是 1990 年藝術宮現場專輯。",
+  "rules": "v4"
+ },
+ "cover6:rodgers & hammerstein|oklahoma!": {
+  "verdict": "accept",
+  "reason": "1943 年百老匯原卡司錄音的 75 週年版。｜反方：這是 1943 年 Decca 百老匯原卡司錄音（Drake、Holm、Roberts）的 75 週年擴充版，序曲約 3 分鐘，符合 78 轉原版，加收曲與替代錄音都屬擴充內容。",
+  "rules": "v4"
+ },
+ "cover6:karl leister & amadeus quartet|brahms: clarinet quintet": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 Leister 與 Vermeer 四重奏的 Orfeo 錄音，不是 1967 年和 Amadeus 四重奏的版本。",
+  "rules": "v4"
+ },
+ "cover6:arthur rubinstein|chopin: polonaises (1964)": {
+  "verdict": "reject",
+  "reason": "reject：Naxos 歷史錄音版是 1930 年代的錄音，不是 1964 年 RCA 立體聲錄音。",
+  "rules": "v4"
+ },
+ "cover6:dietrich fischer-dieskau & gerald moore|schubert: schwanengesang": {
+  "verdict": "accept",
+  "reason": "DG 版天鵝之歌就是 1972 年與 Moore 合作的錄音，此版另附九首藝術歌曲。｜反方：DG 只有 1972 年 Fischer-Dieskau 與 Moore 合作的《天鵝之歌》，這張 2000 年 DG 版完整收錄 14 首，後面另加 9 首歌，所以是同一份錄音加附加曲。",
+  "rules": "v4"
+ },
+ "cover6:herbert von karajan|shostakovich: symphony no. 10 (1966)": {
+  "verdict": "accept",
+  "reason": "版權 ℗ 1967 DG 的柏林愛樂版就是 Karajan 1966 年首錄，不是 1981 年再錄。｜反方：℗1967 DG、柏林愛樂、只收 4 個樂章，就是 1966 年錄音、1967 年發行的原版，不是 1981 年數位重錄。",
+  "rules": "v4"
+ },
+ "cover6:jerry bock & sheldon harnick|she loves me": {
+  "verdict": "reject",
+  "reason": "reject：1994 年倫敦卡司錄音，不是 1963 年百老匯原卡司版。",
+  "rules": "v4"
+ },
+ "cover6:moğollar|moğollar": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 1994 年重組後的《Moğollar'94》，是不同專輯。",
+  "rules": "v4"
+ },
+ "cover6:god bless|god bless": {
+  "verdict": "reject",
+  "reason": "reject：1990 年的跨期精選《The Story of God Bless》，不是 1976 年首張專輯。",
+  "rules": "v4"
  }
 }

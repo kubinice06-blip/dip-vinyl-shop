@@ -25,7 +25,11 @@ const zeroMk = new Set(fs.existsSync(D + 'sp-rejected-zero-markets.json') ? JSON
 // 每張卡收集所有來源的候選，完全同名優先、再依來源優先序；逐一驗證到第一個「頁面還在、台灣可播」的。
 const SRC_ORDER = ['search-upc', 'wikidata', 'artist-page', 'musicbrainz', 'artist-albums-api', 'listenbrainz', 'search-text'];
 const cands = new Map();
-const offer = (key, id, via, how, name) => { if (!key || !id) return; if (!cands.has(key)) cands.set(key, []); const L = cands.get(key); if (!L.some(c => c.id === id)) L.push({ key, id, via, how: how || '', name }); };
+// 審核通過的 ID 若已由某來源提過，就把那一筆升成 reviewed（12-23 09:15：Iron Maiden 2015 Remaster 審過 accept，
+// 但 sp-mb 已先提同一個 ID（how=edition），reviewed 那筆被去重吃掉，排序落在已死的 1998 版後面）
+const offer = (key, id, via, how, name) => { if (!key || !id) return; if (!cands.has(key)) cands.set(key, []); const L = cands.get(key); const old = L.find(c => c.id === id); if (!old) L.push({ key, id, via, how: how || '', name }); else if (how === 'reviewed' && old.how !== 'reviewed') { old.how = 'reviewed'; old.via = via; } };
+// rv-items 換 ID 出題時把舊裁定移到 prev:<鍵>:<舊ID>；那個舊 ID 的否決仍有效
+const prevRej = new Set(Object.entries(verdicts).filter(([k, v]) => k.startsWith('prev:') && v.verdict !== 'accept').map(([k]) => k.slice(5)));
 for (const r of readJsonl('sp-search.jsonl')) if (r.found) offer(r.kvKey, r.id, r.via, r.how, r.name);
 for (const r of readJsonl('sp-wd.jsonl')) if (r.found) offer(r.kvKey, r.id, 'wikidata', r.how, r.name);
 for (const r of readJsonl('sp-crawl.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-page', r.how, r.name);
@@ -49,6 +53,7 @@ for (const [key, L] of cands) {
   L.sort((a, b) => rank(a) - rank(b));
   let done = false;
   for (const p of L) {
+    if (prevRej.has(key + ':' + p.id)) { skipped.push({ ...p, why: 'prev-review-reject' }); continue; }
     const page = await spAlbum(p.id);
     if (!page || page.gone) { skipped.push({ ...p, why: 'page-gone' }); continue; }
     if (page.tw === false) { skipped.push({ ...p, why: 'not-in-TW' }); continue; }
