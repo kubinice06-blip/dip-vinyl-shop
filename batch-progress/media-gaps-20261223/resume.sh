@@ -12,3 +12,4 @@ grep -q "trackcheck done" pv-trackcheck.log 2>/dev/null || run pv-trackcheck nod
 grep -q "identify-artist finished" identify-artist.log 2>/dev/null || run identify-artist node identify-artist.mjs   # 試聽第三條路：Apple 藝人目錄比對盤名（12-23）
 # v2（12-23 08:20）接在舊版的 finished 後面寫，所以看最後一行
 tail -1 identify-artist2.log 2>/dev/null | grep -q "identify-artist2 finished" || run identify-artist2 node identify-artist2.mjs
+grep -q "sp-mb done" sp-mb.log 2>/dev/null || run sp-mb node sp-mb.mjs   # MusicBrainz 發行版上的 Spotify 連結（12-23 抽樣 6/30 命中）→ sp-apply 照常驗證

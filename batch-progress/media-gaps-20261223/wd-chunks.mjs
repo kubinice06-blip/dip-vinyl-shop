@@ -11,7 +11,7 @@ for (const c of chars) {
   if (fs.existsSync(f) && fs.statSync(f).size > 100) continue;
   const q = `SELECT ?a ?s ?l ?pl WHERE { ?a wdt:P2205 ?s . FILTER(STRSTARTS(?s, "${c}")) ?a rdfs:label ?l . FILTER(LANG(?l) IN (${LANGS})) OPTIONAL { ?a wdt:P175 ?p . ?p rdfs:label ?pl . FILTER(LANG(?pl) IN (${LANGS})) } }`;
   for (let i = 0; i < 5; i++) {
-    const r = await fetch('https://query.wikidata.org/sparql', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'text/tab-separated-values', 'User-Agent': 'dip-vinyl-media-gaps/1.0 (https://dipvinyl.tw)' }, body: 'query=' + encodeURIComponent(q) }).catch(e => ({ ok: false, status: String(e) }));
+    const r = await fetch('https://query.wikidata.org/sparql', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'text/tab-separated-values', 'User-Agent': 'dip-vinyl-tools/1.0 ( media-gaps audit )' }, body: 'query=' + encodeURIComponent(q) }).catch(e => ({ ok: false, status: String(e) }));
     if (r.ok) { const t = await r.text(); fs.writeFileSync(f, t); console.log(c, t.split('\n').length); break; }
     console.log(c, 'fail', r.status); await sleep(20000 * (i + 1));
   }

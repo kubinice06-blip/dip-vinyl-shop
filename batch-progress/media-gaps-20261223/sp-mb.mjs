@@ -24,18 +24,27 @@ if (fs.existsSync(D + 'identify.jsonl')) for (const l of fs.readFileSync(D + 'id
   if (r.cls !== 'auto') continue;
   alias.set(r.kvKey, [r.dz?.title, r.best?.dz?.title, r.best?.collectionName].filter(Boolean));
 }
-let todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !done.has(r.kvKey) && !found.has(r.kvKey));
+// 12-23 08:40：本輪各波已寫入的卡不再查
+const applied = new Set();
+for (const f of fs.readdirSync(D).filter(f => /^sp-applied-w\d+\.json$/.test(f))) for (const x of JSON.parse(fs.readFileSync(D + f, 'utf8'))) applied.add(x.key);
+let todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !done.has(r.kvKey) && !found.has(r.kvKey) && !applied.has(r.kvKey));
 // 既有 KV（nourl）帶 rgMbid 的先做（少一次搜尋）
 const rg = {};
-const nourl = todo.filter(r => r.spotify === 'nourl').map(r => r.kvKey);
-for (let i = 0; i < nourl.length; i += 100) {
-  const j = await (await fetch(KV + '/bulk/get', { method: 'POST', headers: H, body: JSON.stringify({ keys: nourl.slice(i, i + 100) }) })).json();
-  for (const [k, v] of Object.entries(j.result?.values || {})) { try { const o = typeof v === 'string' ? JSON.parse(v) : v; if (o?.rgMbid) rg[k] = o.rgMbid; } catch {} }
+// 12-23 08:40：所有待查卡都讀一次 KV——正式站已補上連結的跳過；有 rgMbid 的省一次搜尋
+const filled = new Set();
+const allKeys = todo.map(r => r.kvKey);
+for (let i = 0; i < allKeys.length; i += 100) {
+  const j = await (await fetch(KV + '/bulk/get', { method: 'POST', headers: H, body: JSON.stringify({ keys: allKeys.slice(i, i + 100) }) })).json();
+  if (!j.success) throw new Error('bulk get ' + JSON.stringify(j.errors));
+  for (const [k, v] of Object.entries(j.result?.values || {})) { try { const o = typeof v === 'string' ? JSON.parse(v) : v; if (o?.spotifyUrl) filled.add(k); else if (o?.rgMbid) rg[k] = o.rgMbid; } catch {} }
 }
-todo.sort((a, b) => (!!rg[b.kvKey]) - (!!rg[a.kvKey]));
-console.log(`todo ${todo.length}, with rgMbid ${Object.keys(rg).length}`);
+todo = todo.filter(r => !filled.has(r.kvKey));
+// 抽樣（12-23）命中全在拉丁字母的卡：先跑有 rgMbid 的，再跑拉丁字母，中日韓泰等最後
+const nonLatin = r => /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0e00-\u0e7f\u0400-\u04ff\u0370-\u03ff]/.test(r.artist + r.album);
+todo.sort((a, b) => (!!rg[b.kvKey]) - (!!rg[a.kvKey]) || nonLatin(a) - nonLatin(b));
+console.log(`todo ${todo.length}, with rgMbid ${Object.keys(rg).length}, KV already filled ${filled.size}, non-latin ${todo.filter(nonLatin).length}`);
 
-const UA = { 'User-Agent': 'dip-vinyl-media-gaps/1.0 ( https://dipvinyl.tw )', Accept: 'application/json' };
+const UA = { 'User-Agent': 'dip-vinyl-tools/1.0 ( media-gaps audit )', Accept: 'application/json' };
 let next = 0;
 async function mb(url) {
   for (let i = 0; i < 5; i++) {

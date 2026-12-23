@@ -337,3 +337,13 @@
 - 留審 3：Galliano《A Joyful Noise Unto the Creator》（Spotify 標合輯）、Dropdead 同名（2020 重製 34 軌對 1993 原版）→ sp-038；
   Cicada《散落的時光》→〈Pieces〉（古典旗標）→ sp-039。sp3 審核在跑。
 - `resume.sh`：第二輪 v2 接在舊版的「finished」後面寫，改看 log 最後一行，容器重啟後才會接續。
+
+## Spotify：MusicBrainz 發行版上的 Spotify 連結（sp-mb）重啟全量跑（12-23 約 08:38 UTC）
+- sp-038／039 審核 3 題全收：Galliano（Spotify 把 Talkin' Loud 錄音室專輯都標成合輯，12 首就是原專輯）、Dropdead（2020 重製保留原混音，34 首約 24 分與 1993 原版相符）、
+  Cicada《散落的時光》＝《Pieces》（同日發行、9 軌一致，原創器樂團不適用古典多版本疑慮）。下一波寫入。
+- **sp-mb 抽樣**：隨機 30 張 Spotify 缺口卡，6 張在 MusicBrainz 的發行版上掛著 Spotify 專輯連結（Art Ensemble of Chicago、Sons of Truth、Barry Guy／Marilyn Crispell、
+  Bluetech、Adriano Celentano、Ronnie Laws），命中全在拉丁字母的卡；日文卡 8 張全無。sp-mb.mjs 之前只跑了 12 張就因「太慢」停掉，其實值得全量跑。
+- 改動：已寫入（sp-applied-w*）與 KV 已有連結（正式站補上，40 張）的跳過；有 KV rgMbid 的先跑，再跑拉丁字母，中日韓泰俄希最後；UA 換成跟其他 MusicBrainz 腳本一樣的
+  `dip-vinyl-tools/1.0 ( media-gaps audit )`（舊 UA 帶網站網址，wd-chunks.mjs 也一併換掉）。
+- 7,481 張、1,304 張免搜尋；MusicBrainz 每 1.2 秒一次，約 4～5 小時。命中只是候選：sp-apply 照常用公開頁驗證盤名、藝人、年份、台灣可播、古典與風險旗標。
+- 已加進 `resume.sh`。
