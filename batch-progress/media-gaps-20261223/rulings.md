@@ -294,3 +294,12 @@
 - **藝人目錄第二輪**（`identify-artist2.mjs`）：第一輪找得到藝人、盤名沒對上的 1,048 張。直接用第一輪的藝人 ID，加查 JP、GB 與依卡名字元判斷的本地店面
   （TR／GR／BR／ES／MX／AR／SE…），盤名加模糊比對（實詞八成重疊、數字一致）與古典作品編號比對，藝人名去 The／Trio／Orchestra 再拆名搜尋。
   試跑 30 位找到 5 張，4 張來自日本店（Leroy Hutson、Tyrone Davis、Joe Tex、Antipop Consortium——冷門盤常只有日本重發）。一律送審。
+
+## 新路徑第一批審核 pv-103～104（78 題）（12-23 約 07:05 UTC）
+- 接受 37、否決 41。否決多半是藝人目錄第一輪「盤名開頭相同（prefix）」撈到的別張：同名首張 vs 精選（Kenny Rogers、The Coasters）、
+  Vol. 1 vs Vol. 2（Bud Powell、Clams Casino）、百老匯原卡司 vs 電影版／復排版（Into the Woods、Rent、Sweeney Todd、Oklahoma!、She Loves Me、Evita 2006）、
+  古典同演奏者別次錄音（Karajan 蕭士塔高維契 10 號 1981 數位重錄、Fischer-Dieskau 與 Brendel 版、Leister 與萊比錫四重奏）、
+  二合一（Irène Schweizer、Chrome、Karajan 普羅高菲夫 5 號＋春之祭——與第 129 條同口徑）。
+- 挑歌逐張看過都在原盤範圍（含加收曲的版本：Casadesus 挑 K.488 第一樂章、Klemperer《Fidelio》挑第二幕序奏而非附錄序曲、Slum Village〈Players〉在原 23 首內）。
+- 套用：新上 33 張（另 4 張是本來就有試聽的斜線卡，確認同一張）。「沒試聽」2,774、地圖 matched 20,008，`pv-check` 全過。
+- 進度：藝人目錄第一輪 975／1,831 位（找到 79 張）；第二輪 100／718 位已找到 25 張（多數來自日本店）。
