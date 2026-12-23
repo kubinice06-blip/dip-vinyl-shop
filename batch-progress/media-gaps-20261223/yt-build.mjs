@@ -1,7 +1,8 @@
 // 建 YouTube 試聽索引＋同步狀態檔（2026-12-23 店主：「確保所有專輯都能試聽 可以掛上yt音樂連結」）。
 //   收：yt-classify 判 auto 的列＋送審後 yt-verdicts.json 判 accept 的列；Apple 索引已有的卡不收（Apple 優先）。
 //   出：data/youtube-preview-runtime-v1.json  { version:1, generatedAt, entries:{ appleAudioKey: [清單ID, 最紅那首ID, 秒數, 曲名] } }
-//       秒數＝播放器隨機取 30 秒的範圍；擴充版整張影片（yt-verdicts 的 cap）存「影片長度×cap」，只在前段取。
+//       秒數＝播放器隨機取 30 秒的範圍；擴充版整張影片（yt-verdicts 的 cap）存「影片長度×cap」，只在前段取；
+//       擴充版清單的最紅那首是加收曲（yt-verdicts 的 hl:"first"）就不存那首，從第一首播。
 //       card-preview-status.js：收進索引、沒有固定連結的卡標 "youtube"（原本 unavailable／disabled 的改值，沒有狀態行的補一行）；
 //       之前標 youtube、這次不在索引的改回 unavailable。
 //   "youtube"＝Apple 沒有、播放器改播覆核過的 YouTube；首頁照常顯示試聽鈕，對戰／Roguelike 跳過（iOS iframe 音量控不了）。
@@ -130,8 +131,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (!ok) continue;
     const key = norm(r.artist) + '\u0000' + norm(r.album);
     if (apple[key]) { stats.appleWins++; continue; }
-    const f = r.found, hl = f.highlight || null;
-    const list = f.list || '';
+    const f = r.found, list = f.list || '';
+    // 清單就是卡片那張的擴充版、但「最紅那首」是排在最後的加收曲（主線審稿在 yt-verdicts 標 hl:'first'）：
+    // 不用那首，存成沒有最紅那首的清單——播放器從第一首（原盤開頭）播 30 秒
+    const first = !!list && v0?.hl === 'first';
+    const hl = first ? null : f.highlight || null;
     const video = hl?.videoId || '';
     if (!list && !video) { stats.noSource++; continue; }
     // 擴充版整張影片（主線審稿在 yt-verdicts 標 cap）：播放器在 [10, 長度−40) 秒隨機起播，
@@ -140,7 +144,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const entry = [list, video, Math.round((+hl?.duration || 0) * cap), String(hl?.title || '').slice(0, 120)];
     if (entries[key] && JSON.stringify(entries[key]) !== JSON.stringify(entry)) { stats.keyClash++; continue; }
     entries[key] = entry;
-    built.push({ kvKey: r.kvKey, artist: r.artist, album: r.album, reason: r.reason, cls, src: f.src, url: f.url, title: f.title, highlight: hl?.title || '', ...(cap < 1 ? { cap } : {}) });
+    built.push({ kvKey: r.kvKey, artist: r.artist, album: r.album, reason: r.reason, cls, src: f.src, url: f.url, title: f.title, highlight: hl?.title || '', ...(cap < 1 ? { cap } : {}), ...(first ? { hl: 'first' } : {}) });
     if (!f.src.startsWith('pinned') && !/youtu\.?be|youtube\.com/i.test(ov[ovKeyOf(r.artist, r.album)]?.url || '')) statusIds.push(cardIdOf(r.artist, r.album));
   }
   const sorted = Object.fromEntries(Object.keys(entries).sort().map(k => [k, entries[k]]));

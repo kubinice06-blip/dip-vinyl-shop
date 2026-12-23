@@ -1039,9 +1039,11 @@
   "u": "https://music.youtube.com/playlist?list=OLAK5uy_mHHO09Oh9svzXiDgFROEGdEYp0Lz9oVC4"
  },
  "cover6:sonic youth|confusion is sex": {
-  "verdict": "reject",
-  "reason": "reject：主打〈Kill Yr. Idols〉是加收的 EP 曲目，不在 1983 年《Confusion Is Sex》原輯。",
-  "u": "https://music.youtube.com/playlist?list=OLAK5uy_nkQoqy-H4dbI6D0bbWs2L_eWIpE66BJco"
+  "verdict": "accept",
+  "reason": "reject：主打〈Kill Yr. Idols〉是加收的 EP 曲目，不在 1983 年《Confusion Is Sex》原輯。｜主線（12-23 20:20 UTC 前）改判：YouTube Music 這張就叫《Confusion Is Sex (Plus Kill Yr. Idols)》，是原輯後面接 Kill Yr. Idols EP 的重發版，清單本身對；只是最紅那首是加收的 EP 曲。標 hl:'first'，不用那首、從第 1 首（原輯開頭〈(She's in a) Bad Mood〉）播 30 秒，收。",
+  "u": "https://music.youtube.com/playlist?list=OLAK5uy_nkQoqy-H4dbI6D0bbWs2L_eWIpE66BJco",
+  "hl": "first",
+  "hlBy": "main-line 12-23：擴充版清單、最紅那首是排在最後的加收曲，改從第一首播"
  },
  "cover6:painkiller|guts of a virgin": {
   "verdict": "accept",
@@ -4054,9 +4056,11 @@
   "u": "https://music.youtube.com/watch?v=RezNLJA5G-k"
  },
  "cover6:paul jackson|black octopus": {
-  "verdict": "reject",
-  "reason": "標題寫明 Paul Jackson《Black Octopus》1978，47 分鐘對應 2000 年的九軌擴充版 CD。｜反方：原盤直刻 LP 只有約 27 分鐘，47 分鐘的影片應是 2000 年 CD 加了四首他處另錄的附加曲，約四成內容不屬本盤，隨機 30 秒常會播到。",
-  "u": "https://music.youtube.com/watch?v=g4_-7AL3Gto"
+  "verdict": "accept",
+  "reason": "標題寫明 Paul Jackson《Black Octopus》1978，47 分鐘對應 2000 年的九軌擴充版 CD。｜反方：原盤直刻 LP 只有約 27 分鐘，47 分鐘的影片應是 2000 年 CD 加了四首他處另錄的附加曲，約四成內容不屬本盤，隨機 30 秒常會播到。｜主線（12-23 20:19 UTC 前）改判：反方推翻的是加收曲比例、不是身分；加收曲照慣例排在最後，標 cap 0.5——影片 2,818 秒存成 1,409 秒，隨機 30 秒最晚在第 23 分鐘前結束，落在反方說的約 27 分鐘原盤內，收。",
+  "u": "https://music.youtube.com/watch?v=g4_-7AL3Gto",
+  "cap": 0.5,
+  "capBy": "main-line 12-23：擴充版整張影片，加收的他處錄音排在最後（約四成），隨機 30 秒只在前 50% 取"
  },
  "cover6:freddie hubbard|mistral": {
   "verdict": "accept",

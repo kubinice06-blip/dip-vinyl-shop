@@ -2807,10 +2807,6 @@
   "verdict": "accept",
   "reason": "同一張《Annihilation》電影原聲，Spotify 只顯示第一位藝人。｜反方：這是兩人合作的正式電影原聲，18 軌全部相符，Spotify 頁面只列出第一位藝人。"
  },
- "cover6:gabriels|angels & queens": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是 1 軌單曲，卡片是《Angels & Queens》專輯。"
- },
  "cover6:aux 88|mad scientist": {
   "verdict": "accept",
   "reason": "Keith Tucker 與 Tommy Hamilton 就是 Aux 88 兩位成員，是 2009 年同名 18 軌專輯。｜反方：Keith Tucker 和 Tommy Hamilton 就是 Aux 88 兩位成員，2009 年 Puzzlebox 版的 18 軌都相符。"
@@ -11696,5 +11692,74 @@
  "cover6:pata negra|blues de la frontera": {
   "verdict": "accept",
   "reason": "主線（12-23 19:28 UTC）：Remasterizada＝重新母帶，1987 年、9 軌，〈Bodas de Sangre〉〈Pasa la Vida〉〈Camarón〉〈Lunático〉等全是原盤曲目，同一張。"
+ },
+ "cover6:鳴瀬喜博|stimulus": {
+  "verdict": "accept",
+  "reason": "Yoshihiro Naruse 就是鳴瀬喜博，盤名和 1986 年都一樣，9 首（Snappy Fingers 等）是原專輯。｜反方：Yoshihiro Naruse 就是鳴瀬喜博，這是 1986-05-21 的錄音室原盤 9 軌，卡片的 Apple 試聽曲〈In The Small Hours〉也在裡面，是同一張。"
+ },
+ "cover6:櫻井哲夫|dewdrops": {
+  "verdict": "accept",
+  "reason": "Tetsuo Sakurai 就是櫻井哲夫，這張同名 9 首（REFRESH!、NIGHT DEW…）是 1986 原專輯在 2016 年的數位重發。｜反方：Tetsuo Sakurai 就是櫻井哲夫；2016 只是數位上架日，9 軌曲名和卡片 Apple 版（試聽曲〈REFRESH!〉）一致，沒有重錄的跡象。"
+ },
+ "cover6:松風鉱一|good nature": {
+  "verdict": "accept",
+  "reason": "Koichi Matsukaze 就是松風鉱一，6 首就是 1981 原版 LP 的完整曲目，Spotify 標成單曲只是分類問題。｜反方：Koichi Matsukaze 就是松風鉱一；6 軌是 LP 全部曲目（另有同名的 2021 Remaster），標成 SINGLE 只是類型標錯，是同一張。"
+ },
+ "cover6:蘇芮|驀然回首": {
+  "verdict": "accept",
+  "reason": "Julie Sue 就是蘇芮，這張同名 9 首專輯（含〈心痛的感覺〉）是華納的數位版（標 1985），和卡片是同一張。｜反方：Julie Sue 就是蘇芮；Spotify 和 Apple 是同一個華納 ℗1985 的 9 軌版本，沒有別張同名專輯，年份差一年只是發行日記錄不同。"
+ },
+ "cover6:鳥山雄司|transfusion": {
+  "verdict": "accept",
+  "reason": "Yuji Toriyama 就是鳥山雄司，盤名和年份都一樣，10 首（CAPTAIN HADDOCK 等）是原專輯。｜反方：Yuji Toriyama 就是鳥山雄司，這是 1988 年 10 軌原創錄音室專輯，和卡片試聽曲〈CAPTAIN HADDOCK〉對得上。"
+ },
+ "cover6:cecil taylor unit|akisakila - cecil taylor unit in japan": {
+  "verdict": "accept",
+  "reason": "1973 年東京現場整場〈Bulu Akisakila Kutala〉分成兩段收錄，就是原版雙 LP 的完整內容，標成單曲只是分類問題。｜反方：盤名完全相同；2 軌就是整場東京演出切成上下兩段，是完整專輯，標成 SINGLE 屬長篇曲目常見的類型誤標，和卡片 Apple 版同一來源。"
+ },
+ "cover6:seed ensemble|driftglass": {
+  "verdict": "accept",
+  "reason": "seed. 就是 SEED Ensemble（同一頁有 gratitude），曲目有〈WAKE (For Grenfell)〉等，是 2019 原專輯。｜反方：seed. 就是 SEED Ensemble，2019 年 8 軌和 MusicBrainz 原盤 8 首全部對得上。"
+ },
+ "cover6:moses boyd exodus|displaced diaspora": {
+  "verdict": "accept",
+  "reason": "Moses Boyd Exodus 這張在 Spotify 掛在 Moses Boyd 名下，9 首（Rye Lane Shuffle 等）和原專輯一致。｜反方：是同一張 2018 年作品，Spotify 只掛在 Moses Boyd 名下，9 軌曲目一致。"
+ },
+ "cover6:fat jon the ample soul physician|wave motion": {
+  "verdict": "accept",
+  "reason": "fat jon 就是 Fat Jon the Ample Soul Physician，12 首（Feel The Void 等）是 2001 原專輯在 2009 年的數位重發。｜反方：fat jon 就是 Fat Jon the Ample Soul Physician；2009 是數位重發，12 軌和卡片 Apple 版相同（MusicBrainz 原盤 14 首中對上 12 首），是同一張專輯。"
+ },
+ "cover6:ali mohammed birra|éthiopiques 28: great oromo music": {
+  "verdict": "accept",
+  "reason": "這就是 Éthiopiques 28 合輯本身，15 首曲目相符，Spotify 標的年份是錄音年代。｜反方：盤名和 15 軌曲目都和 Buda Musique 的 Éthiopiques 28（Deezer/Apple 同版）一樣，1975 只是錄音年份。"
+ },
+ "cover6:daniel melingo|maldito tango": {
+  "verdict": "accept",
+  "reason": "Melingo 就是 Daniel Melingo，這是 2007 年《Maldito Tango》原專輯，另外多加收一首 remix。｜反方：Melingo 就是 Daniel Melingo；原盤 11 首都在，只多收 1 首 remix，是同一張。"
+ },
+ "cover6:indus creed|rock'n'roll renegade": {
+  "verdict": "accept",
+  "reason": "Rock Machine 是 Indus Creed 改名前的團名，這張 1988 年首張專輯的 10 首曲目相符。｜反方：Rock Machine 是 Indus Creed 改名前的團名，1988 年首張專輯 10 軌，和 MusicBrainz 的曲目對得上。"
+ },
+ "cover6:國蛋|gdna": {
+  "verdict": "accept",
+  "reason": "Gordon 就是國蛋（同一頁有《顏社煮場秀: 國蛋 Live》），2023 年《GDNA》11 首相符。｜反方：Gordon 就是國蛋 GorDoN，這是 2023 年 11 軌專輯，和卡片 Apple 版逐首相符。"
+ },
+ "cover6:josé mercé|aire": {
+  "verdict": "accept",
+  "reason": "10 首（Aire、Vivo cielo⋯Al alba）就是 2000 年原專輯的曲序，標成合輯只是 EMI 數位上架的分類。｜反方：雖標合輯，但 10 軌（Aire、Vivo cielo…到 Al alba）就是 2000 年原盤的曲序，是 2003 年重新母帶版，和 Deezer 同日期、同軌數。"
+ },
+ "cover6:exists|exist": {
+  "verdict": "accept",
+  "reason": "10 首包含卡片已知的〈Untukmu Ibu〉〈Hidupan Fantasi〉等，沒有後期作品，是 1991 年首張專輯在 2016 年的重發。｜反方：雖標合輯，但 10 軌和 1991 年原盤相同（MusicBrainz 10 首全對上），是 2016 年數位重發，不是精選。"
+ },
+ "prev:cover6:gabriels|angels & queens:1KIvBCWJuLhFYdXPvE8ExK": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1 軌單曲，卡片是《Angels & Queens》專輯。",
+  "movedBy": "main-line new id 6XT2zsJKZ80o1FJndkQwdx"
+ },
+ "cover6:gabriels|angels & queens": {
+  "verdict": "accept",
+  "reason": "主線（12-23 20:33 UTC 前）：卡片 2022 年、Apple 對應是《Angels & Queens – Part I》（runtime 標 angels-queens-part-i）；藝人頁候選是 2023 年 26 軌《(Deluxe)》（Part I＋Part II＋加收），改接 Spotify 的《Angels & Queens - Part I》（2022-09-30、7 軌：Angels & Queens、Taboo、Remember Me⋯Mama），同一張。先前退的是 ListenBrainz 對到的同名 1 軌單曲（已封存成 prev）。"
  }
 }

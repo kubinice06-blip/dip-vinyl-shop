@@ -1117,6 +1117,19 @@
 - w44（19:28 UTC）：剩下 1 張 Pata Negra《Blues de la frontera》→《Blues de la Frontera (Remasterizada)》被規則送審，主線看曲目：
   9 軌（〈Bodas de Sangre〉〈Pasa la Vida〉〈Camarón〉〈Lunático〉…）就是 1987 原盤，Remasterizada 只是重新母帶，收（sp-108）。
 - 四波讀回 1/1、1/1、14/14、1/1。**累計 5,287 張（w1–w44）**。
+- w45（20:14 UTC）：`sp-crawl`（log 7s，MusicBrainz 藝人 ID 又多了一批）做完 28 張、命中 8；sp-apply 寫 6 張
+  （Motherjane《Maktub》、BrandNew Sunset《Welcome Home》、Lomosonic《Anti-Gravity》、Silent Scream《Lost and Found》、The Caulfield Cult《Cult》、Jazzyfact《Lifes Like》，曲目逐張看過），
+  讀回 6/6，累計 5,293 張（w1–w45）。另 2 張 Spotify 標「合輯」類型的（José Mercé《Aire》、Exists《Exist》）送審，
+  和 `rv-items sp` 同時撈出的 13 張藝人名寫法不同的（鳴瀬喜博＝Yoshihiro Naruse 之類）一起出 sp-109（15 題，wf_2e9a319a-b0e）。
+- **sp-109 審完（20:29 UTC 收）**：收 15、反方推翻 0。主線逐張看過都成立：藝人名只差語言或舊團名（Rock Machine＝Indus Creed 改名前）、
+  Spotify 類型標錯（松風鉱一 6 首整張 LP 標 SINGLE、Cecil Taylor 整場切兩段標 SINGLE、José Mercé／Exists 原盤數位重發標合輯——曲序與原盤相同）；
+  Fat Jon《Wave Motion》數位版 12 首（反方說原盤 14 首中對上 12 首，是同一張少兩首）、Melingo 多一首 remix，都還是那張。
+- w46（20:29 UTC）：sp-109 的 15 張寫入 KV，讀回 15/15，累計 5,308 張（w1–w46）。
+- w47（20:32 UTC）：`sp-crawl`（log 7t）做完 16 張、命中 8；寫 6 張（Rita Marley《Who Feels It Knows It》、Tarnation《Gentle Creatures》、Faru《Through Darkness Comes Light》、
+  Psyche《Unveiling the Secret》、Eric Lau《New Territories》、Dirty Beaches《Stateless》），20:33 第一次讀回 Dirty Beaches 還沒到（寫入後不到一分鐘），20:34 再讀 6/6。
+- w48（20:33 UTC）：Gabriels《Angels & Queens》（2022）被規則送審的是 2023 年 26 軌《(Deluxe)》；卡片 Apple 對應是《Angels & Queens – Part I》，
+  主線改接 Spotify 的《Angels & Queens - Part I》（2022-09-30、7 軌；sp-110，via main-line）。先前 sp-018 退的同名 1 軌單曲封存成 prev。讀回 1/1。
+  **累計 5,315 張（w1–w48）**。
 
 ## YouTube 試聽：沒有 Apple 試聽的卡改掛 YouTube Music（12-23 17:29 UTC 起）
 
@@ -1249,7 +1262,7 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     另有官方清單 Mohn、24HERBS（廿四味）、AUX 88《Counterparts LP》、Matthew Shipp《Circular Temple》2023 上架版（掛名 William Parker、Whit Dickey）、Braxton《Series F》法文盤名重發等。
   - 退的 22 張主線看過標題，都該退（例：Grouper 同名首作配到與 Inca Ore 的分輯、Sissy Spacek 同名首作配到與 K2 的分軌盤、Mantra 配到 Mikhashoff 與 Bevan 的另一演出）。
 - **yt-014～017（224 題，wf_2b2675d5-ab5，19:57 UTC 收）**：judge 收 180、反方推翻 1 → 收 179；退 39、存疑 5。主線逐張過目，179 張都留。
-  - 推翻的 1 張照反方：Paul Jackson《Black Octopus》影片 47 分鐘，反方說原盤直刻 LP 約 27 分鐘、多出的是 2000 年 CD 加收的他處錄音。
+  - 推翻的 1 張：Paul Jackson《Black Octopus》影片 47 分鐘，反方說原盤直刻 LP 約 27 分鐘、多出的是 2000 年 CD 加收的他處錄音（後來用限縮取段收回，見下條）。
   - **二合一清單逐張用資料核對最紅那首屬哪半張**（Ruhi Su《Pir Sultan Abdal》的審核理由說「22 軌、第 13 軌」，存的解析列沒有曲目，我先改判退，
     再查到本機 `identify.jsonl` 有同一張二合一的 Apple 22 軌曲序：前 11 首是 Karacaoğlan 的情詩（〈Ela Gözlerini Sevdiğim Dilber〉…）、
     後 11 首是 Pir Sultan Abdal（〈Gelin Canlar Bir Olalım〉〈Yürü Bire Hızır Paşa〉），最紅那首第 13 軌——審核是對的，撤回改判、收）。
@@ -1264,6 +1277,14 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   The Willard、Z.O.A、Muslimgauze、Kyle Creed、Evan Parker《Six of One》、Steel Mill、Midas、Agape、Denise LaSalle、パパイヤ・パラノイア、
   Lightyears Away / Thundermother），在 `yt-verdicts.json` 標 `cap: 0.55`；`yt-build` 把索引的秒數存成「影片長度×0.55」，
   30 秒只會落在前 55%（審核估的加收比例最高約四成）。不用改播放器。審核理由說影片長度就等於原盤的（Pablo Picasso、Company、GZA 等）不標。
+  - **20:19 UTC 前回頭掃歷來被退的「加收曲」案**（理由提到加收／擴充／bonus 的 11 張）：清單類的最紅那首本身是加收曲，限縮取段幫不上；
+    整張影片 6 張裡，Nadja（2007 重錄版）、David Murray（93 分鐘的整場演出，原盤 4 首不一定在前段）、High Rise（'84–'87 加收版）、Madball（併輯 CD，原 EP 只佔約三分之一）、
+    Krzak（無法確認內容）維持退；**Paul Jackson《Black Octopus》收回**：反方推翻的是加收比例不是身分，標 `cap: 0.5`（2,818 秒存 1,409 秒，隨機 30 秒最晚第 23 分鐘前結束，
+    在反方說的約 27 分鐘原盤內）。
+  - 清單類同法掃「最紅那首不在原輯」的 9 張：只有 **Sonic Youth《Confusion Is Sex》收回**——YouTube Music 那張就叫《Confusion Is Sex (Plus Kill Yr. Idols)》，
+    原輯後面接 EP 的重發版，清單本身對、只是最紅那首是加收的 EP 曲。`yt-build` 加 `hl:'first'`（yt-verdicts 標）：不存那首，播放器從第 1 首（原輯開頭）播 30 秒。
+    Neeme Järvi《Stenhammar 2》（最紅的是同張的〈Excelsior!〉序曲）、Hilliard《Ockeghem》（加收〈Ave Maria〉）第 1 首是不是卡片那部作品沒資料可證，維持退；
+    Bergendy 的加收曲排在最前面，第 1 首就是它，也維持退；其餘是身分不對。
 - **索引 20:04 UTC：797 張**（自動 77＋審核收 730－Apple 已有 10）；狀態行 youtube 693 行，另 104 張是固定連結卡。pv-check 不變量全 0；快速測試 26/26（20:02）。
 - **索引 19:53 UTC：619 張**（自動 77＋審核收 551－Apple 已有 9）；狀態行 youtube 521 行，另 98 張是固定連結卡。pv-check 不變量全 0、previewHead 40/40；快速測試 26/26。
 - **索引 19:20 UTC：435 張**（自動 68＋審核收 376－Apple 已有 9）；狀態行 youtube 337 行，另 98 張是固定連結卡。新增 4 張自動配對看過沒問題。
