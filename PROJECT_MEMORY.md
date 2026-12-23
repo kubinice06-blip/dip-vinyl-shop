@@ -1,5 +1,41 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：第十～十二波、藝人目錄第二輪、羅馬拼音橋接、Apple Music 網頁搜尋）
+
+- **試聽**：「沒試聽」由 2,807 降到 **2,701**（起點 3,865），地圖 matched 由 19,975 增至 20,112。
+  - pv-105～113 共審 238 題、通過 104，每題都經 judge＋反方。試聽曲逐張對過都在原專輯上：音樂劇取原卡司曲、不取 alternate take，古典不取加收曲。
+  - 否決的大宗是：同名公版合輯、音樂劇電影版或新卡司版、同一位演奏家的別次錄音、二合一套裝。
+- **iTunes API 的羅馬拼音洞**：日韓藝人的藝人名和盤名，API 一律回羅馬拼音，日本店也一樣。
+  - 例：井上陽水《氷の世界》＝「Koorino Sekai」、安全地帯《安全地帯II》＝「Anzenchitai 2」。所以藝人找到了，盤名卻永遠對不上。
+  - 補了三條路：
+    - `identify-artist2.mjs` v3：用中日韓原名搜藝人。
+    - `identify-romaji.mjs`：抓 Apple 專輯頁取在地盤名再比對，命中 11，其中候選段 19 張有 18 張是同名不同藝人，已加藝人檢查。
+    - `identify-amsearch.mjs`：Apple Music 網頁版搜尋，帶在地盤名和在地藝人名，例如山口百恵《曼珠沙華》→《二十才の記念碑 曼珠沙華》。
+  - 安全地帯、井上陽水、松任谷由実、中島みゆき、沢田研二、羅文等已上線。
+- **裁定只按卡片鍵存的漏洞**：舊題否決的是另一張，新候選就被整張擋掉。
+  - 試聽端：`merge-rows.mjs` 換 collectionId 時把舊裁定移到 `prev:`。
+  - Spotify 端：`rv-items.mjs` 換 ID 時封存舊裁定；`sp-apply.mjs` 讓封存的否決照樣有效，審過的 ID 被別的來源先提過時，升級成 reviewed。例：Iron Maiden 2015 Remaster。
+- **Spotify（KV）**：第十～十二波寫入 9 張，每波讀回全對，累計 4,407。
+  - 來源有 `sp-mb.jsonl`（MusicBrainz 的 Spotify 連結，KV 沒記錄的拉丁字卡先跑），以及審過的 Rammstein、Iron Maiden、Galliano、Dropdead、Cicada 等。
+  - 還缺 7,527 張：KV 有記錄沒連結 1,477、沒記錄 6,050。這些只有 47 張試過 API 搜尋；API 額度 12-24 01:00 UTC 後再用，先跑那 1,477 張。
+- **試過不做**（數據在 `rulings.md`）：
+  - 中國店面 0/12；MusicBrainz 的 Apple 連結 0/30；MusicBrainz 條碼查 iTunes 1/25，淨增 0。
+  - album.link 公開頁兩個方向各 0/12（song.link API 已停公開存取）。
+  - 拉丁盤名的網頁搜尋 0/30；KV「spotify-cover」標記的 146 張，值是空的。
+- **背景還在跑**：`identify-artist2` v3（第二輪，約 425/1,480 位藝人）、`identify-amsearch` 非拉丁字（約 70/584）、`sp-mb`（MusicBrainz 一直回 503，很慢）。
+  - 續跑用 `batch-progress/media-gaps-20261223/resume.sh`。
+- **主要檔案**：
+  - `batch-progress/media-gaps-20261223/{identify-artist2,identify-romaji,identify-amsearch,merge-rows,rv-items,sp-apply,sp-mb}.mjs`、`rulings.md`
+  - `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`
+- **驗證**：
+  - 每次套用後 `pv-check.mjs` 全過：held 0、古典皆 v4 accept、無新增沒試聽行、拿掉的狀態行皆有 matched、HEAD 40/40。
+  - 地圖檔與 Node 格式逐位元相同。
+  - Spotify 每波寫入後隔 70～95 秒讀回全對。
+- **待店主**：
+  - 合併 PR #673：分支上的試聽修正要進 main 才會上線，KV 的 Spotify 連結已經是即時生效。
+  - 同意 sp-fix-dead 實跑。
+  - Worker PR #4～#6 要 `npx wrangler deploy`。
+
 ### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：試聽曲稽核結果、全面身分稽核、套裝口徑、斜線卡鍵錯位、第九波）
 
 - **試聽曲稽核**：本分支放行的 1,881 張出題 354 張（judge＋反方）→ 換曲 26 張（Siouxsie→〈Jigsaw Feeling〉、ABBA→〈Chiquitita〉、Blondie→〈The Tide Is High〉等加收曲／錄音室外版本）；

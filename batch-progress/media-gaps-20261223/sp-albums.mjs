@@ -34,7 +34,12 @@ for (const f of ['identify.jsonl']) if (fs.existsSync(D + f)) for (const l of fs
 const done = new Set();
 // 只跳過已找到的；沒找到的每輪重比（目錄有磁碟快取，重比不花 API），讓後來補上的別名也用得到
 if (fs.existsSync(OUT)) for (const l of fs.readFileSync(OUT, 'utf8').split('\n')) if (l.trim()) { try { const r = JSON.parse(l); if (r.found) done.add(r.kvKey); } catch {} }
-const gap = inv.filter(r => r.spotify !== 'url' && !done.has(r.kvKey) && !prevRejected.has(r.kvKey) && ids[r.artist]?.id);
+let gap = inv.filter(r => r.spotify !== 'url' && !done.has(r.kvKey) && !prevRejected.has(r.kvKey) && ids[r.artist]?.id);
+// 12-23 09:32：先整批讀 KV（不花 Spotify 額度）——正式站已補上的卡拿掉；排序時 KV 有記錄沒連結的卡（使用者看到灰的）算兩張
+const { kvBulk } = await import('./kv-bulk.mjs');
+const kvNow = await kvBulk(gap.map(r => r.kvKey));
+gap = gap.filter(r => !kvNow.get(r.kvKey)?.spotifyUrl);
+const weight = cards => cards.reduce((s, r) => s + (kvNow.has(r.kvKey) ? 2 : 1), 0);
 const byArtist = new Map();
 for (const r of gap) { const id = ids[r.artist].id; if (!byArtist.has(id)) byArtist.set(id, []); byArtist.get(id).push(r); }
 console.log(`cards ${gap.length}, artist ids ${byArtist.size}, aliases ${alias.size}`);
@@ -107,7 +112,7 @@ function match(card, items) {
 let n = 0, found = 0;
 let ai = 0;
 // 12-23：缺口卡多的藝人先列（一次列目錄能解掉好幾張；--limit-artists 控制當天花多少次 API）
-for (const [artistId, cards] of [...byArtist].sort((a, b) => b[1].length - a[1].length)) {
+for (const [artistId, cards] of [...byArtist].sort((a, b) => weight(b[1]) - weight(a[1]))) {
   if (++ai > LIM) break;
   let L = await listing(artistId, 'album,compilation');
   const rows = [];

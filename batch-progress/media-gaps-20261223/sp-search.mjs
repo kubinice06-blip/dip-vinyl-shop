@@ -9,6 +9,7 @@ import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { normalize, titleMatch, nameVariants, langOf } from '../spotify-fill-20261106/match.mjs';
 import { spAlbum } from './sp-page.mjs';
+import { kvBulk } from './kv-bulk.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const ROOT = path.resolve(D, '..', '..');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith(`--${k}=`)); return m ? m.split('=').slice(1).join('=') : d; };
@@ -33,12 +34,16 @@ const todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !r
   const dz = r?.cls === 'auto' ? (r.best?.dz || r.dz) : null;
   return { card, upc: dz?.upc || '', titles: [card.album, dz?.title, r?.cls === 'auto' ? r.best?.collectionName : ''].filter(Boolean), artists: [card.artist, dz?.artist, r?.cls === 'auto' ? r.best?.artistName : '', aliases[card.artist]].filter(Boolean) };
 });
-// 排序：有 UPC 的先（命中即準）→ 中日韓卡先（免費來源最弱）→ 藝人 ID 未知的先（藝人頁爬取幫不上）
+// 12-23 09:32：花額度前先整批讀 KV（讀不花 Spotify 額度）——正式站已補上連結的跳過；
+// KV 有記錄沒連結的（正式站找過、沒找到＝使用者看到灰的，含空物件 {}）排最前，KV 沒記錄的（正式站還沒查過）排後
+const kvNow = await kvBulk(todo.map(t => t.card.kvKey));
+for (let i = todo.length - 1; i >= 0; i--) { const v = kvNow.get(todo[i].card.kvKey); if (v?.spotifyUrl) todo.splice(i, 1); else todo[i].kvState = v ? 'nourl' : 'nokey'; }
+// 排序：KV 有記錄沒連結的先 → 有 UPC 的先（命中即準）→ 中日韓卡先（免費來源最弱）→ 藝人 ID 未知的先（藝人頁爬取幫不上）
 const spa = fs.existsSync(D + 'sp-artists.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists.json', 'utf8')) : {};
 const known = a => !!spa[a]?.id;
 const cjk = s => /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(s);
-todo.sort((a, b) => (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
-console.log(`todo ${todo.length} (with upc ${todo.filter(t => t.upc).length}), budget ${BUDGET}`);
+todo.sort((a, b) => (b.kvState === 'nourl') - (a.kvState === 'nourl') || (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
+console.log(`todo ${todo.length} (KV 有記錄沒連結 ${todo.filter(t => t.kvState === 'nourl').length}, with upc ${todo.filter(t => t.upc).length}), budget ${BUDGET}`);
 
 let token = '', tokenAt = 0, calls = 0;
 function getToken() {

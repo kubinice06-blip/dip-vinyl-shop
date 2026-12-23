@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { normalize, titleMatch, OTHER_WORK, nameVariants } from '../spotify-fill-20261106/match.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const ROOT = path.resolve(D, '..', '..');
-const OUT = D + 'identify-amsearch.jsonl';
+const OUT = process.env.AMS_OUT ? path.resolve(process.env.AMS_OUT) : D + 'identify-amsearch.jsonl'; // 抽樣測試另寫一檔，免得和正式跑的程序同時 append
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const readJsonl = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(l => l.trim()).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
 
@@ -63,6 +63,9 @@ for (const c of inv) {
   if (SCOPE === 'latin' && nl) continue;
   todo.push(c);
 }
+// --sample=N：等距抽 N 張（量命中率用）
+const SAMPLE = +((process.argv.find(a => a.startsWith('--sample=')) || '').slice(9)) || 0;
+if (SAMPLE && todo.length > SAMPLE) { const step = todo.length / SAMPLE; const pick = Array.from({ length: SAMPLE }, (_, i) => todo[Math.floor(i * step)]); todo.length = 0; todo.push(...pick); }
 console.log(`scope ${SCOPE}: cards ${todo.length}, done ${done.size}`);
 
 let itNext = 0, amNext = 0, it403 = 0, itCalls = 0, amCalls = 0, amErr = 0;
