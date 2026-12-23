@@ -13,6 +13,10 @@ const readJsonl = f => fs.existsSync(D + f) ? fs.readFileSync(D + f, 'utf8').spl
 const verdicts = fs.existsSync(D + `${kind}-verdicts.json`) ? JSON.parse(fs.readFileSync(D + `${kind}-verdicts.json`, 'utf8')) : {};
 const BD = D + 'rv-batches/'; fs.mkdirSync(BD, { recursive: true });
 const existing = new Set(fs.readdirSync(BD).filter(f => f.startsWith(kind + '-')).flatMap(f => JSON.parse(fs.readFileSync(BD + f, 'utf8')).map(x => x.k)));
+// 新路徑（artist-browse／wikidata）的候選是換了一張 Apple 專輯再問：只有同一張（k＋collectionId）出過題才跳過
+// （merge-rows.mjs 合併時已把舊裁定移到 prev:；舊題目沒記 cid，不能拿來擋新候選）
+const existingCid = new Set(fs.readdirSync(BD).filter(f => f.startsWith(kind + '-')).flatMap(f => JSON.parse(fs.readFileSync(BD + f, 'utf8')).filter(x => x.cid).map(x => x.k + '|' + x.cid)));
+const FRESH = new Set(['artist-browse', 'wikidata']);
 const items = [];
 let skipped = 0;
 if (kind === 'pv') {
@@ -21,17 +25,17 @@ if (kind === 'pv') {
     const b = r.best; if (!b?.tracks?.length) continue;
     const risk = r.cls === 'auto' ? pvRisk(r) : isClassical(r.artist, r.album) ? ['classical-recording'] : [];
     const needs = r.cls === 'review' || (r.cls === 'auto' && ((r.why || []).length || risk.length));
-    if (!needs || verdicts[r.kvKey] || existing.has(r.kvKey)) continue;
+    if (!needs || verdicts[r.kvKey] || (FRESH.has(r.how) ? existingCid.has(r.kvKey + '|' + b.collectionId) : existing.has(r.kvKey))) continue;
     // 明顯是別張：卡名與 Apple、Deezer 盤名都對不上、都是拉丁字（排除日文／中文譯名的情形）、且沒有任何 3 字以上的共同詞 → 不出題（等同 reject）
     const latin = x => !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(x || '');
     const toks = x => new Set(String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !['the', 'and', 'live', 'edition', 'remastered', 'deluxe', 'version', 'vol', 'of', 'in', 'on', 'to', 'at', 'a'].includes(w)));
     const share = (a, b) => { const A = toks(a); return [...toks(b)].some(w => A.has(w)); };
     const selfOrSym = toks(r.album).size === 0 || normalize(r.album) === normalize(r.artist) || normalize(b.collectionName.replace(/\s*[\(\[].*$/, '')) === normalize(r.artist);
     if (!selfOrSym && r.cls === 'review' && latin(r.album) && latin(b.collectionName) && !titleMatch(r.album, b.collectionName) && !(b.dz && titleMatch(r.album, b.dz.title)) && !share(r.album, b.collectionName) && !(b.dz && share(r.album, b.dz.title))) { skipped++; continue; }
-    items.push({ k: r.kvKey, card: `${r.artist} — ${r.album} (${r.year})`,
+    items.push({ k: r.kvKey, cid: String(b.collectionId), card: `${r.artist} — ${r.album} (${r.year})`,
       apple: `${b.artistName} — ${b.collectionName} (${b.appleYear}) [Apple ${b.sf}, ${b.nTracks} 軌${b.release ? `, released ${b.release}` : ''}${b.copyright ? `, ${String(b.copyright).slice(0, 80)}` : ''}]`,
       deezer: b.dz ? `${b.dz.artist} — ${b.dz.title} (${b.dz.release}, ${b.dz.type}, ${b.dz.nb} 軌)` : '',
-      flags: [...(r.why || []).map(w => w === 'artist-browse' ? "artist-browse (found by browsing the artist's Apple discography after title search failed — check it is the SAME album, not a same-named compilation, re-recording or remix; use the release date and copyright line)" : w === 'title-paren' ? 'title-paren (same title once the parenthetical subtitle is removed)' : w === 'title-prefix' ? 'title-prefix (one title is the start of the other)' : w), ...risk].join(', '), tracks: b.tracks.slice(0, 10).map(t => t.name) });
+      flags: [...(r.why || []).map(w => w === 'artist-browse' ? "artist-browse (found by browsing the artist's Apple discography after title search failed — check it is the SAME album, not a same-named compilation, re-recording or remix; use the release date and copyright line)" : w === 'title-paren' ? 'title-paren (same title once the parenthetical subtitle is removed)' : w === 'title-prefix' ? 'title-prefix (one title is the start of the other)' : w === 'wikidata' ? "wikidata (Wikidata's entry for this album links this Apple Music ID — usually right, but the link may point to a reissue, deluxe set, compilation or a different same-named album; check tracks, release date and copyright)" : w === 'apple-title-differs' ? 'apple-title-differs (the Apple title does not match the card title; only the Wikidata labels matched)' : w === 'artist-prefix' ? 'artist-prefix (the artist credit only shares a prefix, e.g. a band vs. its leader)' : /^wikidata-year /.test(w) ? w + ' (Wikidata publication year differs from the card year by more than 1)' : w), ...risk].join(', '), tracks: b.tracks.slice(0, 10).map(t => t.name) });
   }
 } else if (kind === 'sp') {
   // Spotify：各來源被規則擋下、但盤名或藝人只差一點的候選（checked 列中只有 artist／title／single 其一不合格者）

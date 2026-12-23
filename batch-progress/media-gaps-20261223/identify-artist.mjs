@@ -19,16 +19,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const readJsonl = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(l => l.trim()).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
 
 if (process.argv.includes('--merge')) {
-  const idf = new Map(); for (const r of readJsonl(D + 'identify.jsonl')) idf.set(r.kvKey, r);
-  let n = 0; const lines = [];
-  for (const g of readJsonl(OUT)) for (const r of g.rows || []) {
-    if (!r.best?.tracks?.length) continue;
-    const cur = idf.get(r.kvKey);
-    if (cur?.best?.how === 'artist-browse' && String(cur.best.collectionId) === String(r.best.collectionId)) continue; // 已合併過
-    lines.push(JSON.stringify(r)); n++;
-  }
-  if (lines.length) fs.appendFileSync(D + 'identify.jsonl', lines.join('\n') + '\n');
-  console.log(`merged ${n} rows into identify.jsonl`);
+  // merge-rows.mjs：跳過已是同一張的列；換了一張的卡把舊裁定移到 prev:，讓新候選重新出題
+  const { mergeRows } = await import('./merge-rows.mjs');
+  console.log('artist-browse', mergeRows(D, readJsonl(OUT).flatMap(g => g.rows || []), { dry: process.argv.includes('--dry') }));
   process.exit(0);
 }
 

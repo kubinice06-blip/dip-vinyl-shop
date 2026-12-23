@@ -10,3 +10,4 @@ grep -q "sp-wd-artists done" sp-wd-artists.log 2>/dev/null || run sp-wd-artists 
 grep -q "sp-mbtracks done" sp-mbtracks.log 2>/dev/null || run sp-mbtracks node sp-mbtracks.mjs   # MusicBrainz 曲名（沒有任何曲名來源的缺口卡）→ 之後 sp-lb 再跑一輪
 grep -q "trackcheck done" pv-trackcheck.log 2>/dev/null || run pv-trackcheck node pv-trackcheck.mjs   # 試聽曲是不是原盤的歌（擴充版加收曲）
 grep -q "identify-artist finished" identify-artist.log 2>/dev/null || run identify-artist node identify-artist.mjs   # 試聽第三條路：Apple 藝人目錄比對盤名（12-23）
+grep -q "identify-artist2 finished" identify-artist2.log 2>/dev/null || run identify-artist2 node identify-artist2.mjs

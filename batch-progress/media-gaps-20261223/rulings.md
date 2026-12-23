@@ -280,3 +280,17 @@
   與 1989 原版 13 軌分開——少〈Statement〉、多〈Fucked Up System〉〈No Threat〉、曲序不同，是重錄版。
 - pv-102（斜線卡 7 張覆核）全數接受；sp-037（Nino Rota《8½》古典規則補審）接受、連結保留。
 - **全面身分稽核收齊**：1,031＋56＝1,087 張全部審過。套用後「沒試聽」2,807、地圖 matched 19,975，`pv-check` 全過。
+
+## 試聽第四條路（Wikidata）＋候選換張的兩個流程漏洞＋藝人目錄第二輪（12-23 約 06:51 UTC）
+- **Wikidata P2281**（`wd-fetch.py` → `identify-wd.mjs`）：整批抓 42,537 筆帶 Spotify／Apple Music ID 的專輯條目（Apple 13,223）。
+  缺口 2,966 張只命中 7 張、Apple 查得到 3 張（笠井紀美子《Butterfly》、Καλδάρας《Μικρά Ασία》、山岡晃《Silent Hill》1999 原聲）——
+  GY!BE 三張的 ID 已失效（Apple 根本沒上架）。結論：缺口卡多半是 Apple 本來就沒有的盤，Wikidata 只能補零星。
+  Spotify 那半邊（P2205）上午已跑過（`sp-wd.mjs`），不重做。
+- **漏洞一：裁定只按卡片記、不記 collectionId**（`pv-verdicts.json`）。卡片審過別張被 reject，新路徑找到的另一張會被 rv-items 當成已審、
+  pv-plan 也沿用舊 reject → 永遠不上線；若舊裁定是 accept，新候選會**沒審就上線**。→ `merge-rows.mjs`：合併新候選時，collectionId 不同就把舊裁定移到
+  `prev:<鍵>:<舊 collectionId>`；已有試聽在線上的卡（runtime 有鍵）、題目還在審的卡不換候選（前者會被收回迴圈拿掉已審過的試聽，後者舊題答案會套到新候選）。
+- **漏洞二：rv-items 只要卡片出過題就不再出**。→ 新路徑（artist-browse／wikidata）改按「鍵＋collectionId」判斷；題目從此帶 `cid`。
+- 合併：藝人目錄第一輪已找到的 69 張＋Wikidata 3 張（移開舊裁定 46 筆）→ rv-items 出 78 題（pv-103～104），v4 審核中。
+- **藝人目錄第二輪**（`identify-artist2.mjs`）：第一輪找得到藝人、盤名沒對上的 1,048 張。直接用第一輪的藝人 ID，加查 JP、GB 與依卡名字元判斷的本地店面
+  （TR／GR／BR／ES／MX／AR／SE…），盤名加模糊比對（實詞八成重疊、數字一致）與古典作品編號比對，藝人名去 The／Trio／Orchestra 再拆名搜尋。
+  試跑 30 位找到 5 張，4 張來自日本店（Leroy Hutson、Tyrone Davis、Joe Tex、Antipop Consortium——冷門盤常只有日本重發）。一律送審。
