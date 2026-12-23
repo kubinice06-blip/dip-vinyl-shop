@@ -26,7 +26,8 @@ for (const r of readJsonl('sp-albums.jsonl')) if (r.artistId) add(r.artist, r.ar
 for (const f of fs.readdirSync(D).filter(f => /^sp-plan-w\d+\.json$/.test(f))) {
   const apf = `sp-applied-${f.slice(8, -5)}.json`; if (!fs.existsSync(D + apf)) continue;
   const ap = new Set(rj(apf).map(x => x.key || x));
-  for (const p of rj(f)) { if (!ap.has(p.key) || !p.artist) continue; const pg = rj(`sp-pages/${p.id}.json`); const vars = nameVariants(p.artist, aliases); for (const a of pg?.artists || []) if (a.id && vars.has(normalize(a.name))) add(p.artist, a.id); }
+  // 專輯頁只有一位藝人時不比名字（同 sp-crawl.mjs；中日文藝人在 Spotify 常用英文名）
+  for (const p of rj(f)) { if (!ap.has(p.key) || !p.artist) continue; const pg = rj(`sp-pages/${p.id}.json`); const vars = nameVariants(p.artist, aliases); const arts = (pg?.artists || []).filter(a => a.id); if (arts.length === 1) add(p.artist, arts[0].id); else for (const a of arts) if (vars.has(normalize(a.name))) add(p.artist, a.id); }
 }
 const old = rj('sp-artist-ids-trunc.json');
 const missing = inv.filter(c => c.spotify !== 'url' && !applied.has(c.kvKey));

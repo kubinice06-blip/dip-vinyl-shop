@@ -53,7 +53,11 @@ for (const f of fs.readdirSync(D).filter(f => /^sp-plan-w\d+\.json$/.test(f))) {
     if (!ap.has(p.key) || !p.artist) continue;
     const pg = fs.existsSync(`${D}sp-pages/${p.id}.json`) ? JSON.parse(fs.readFileSync(`${D}sp-pages/${p.id}.json`, 'utf8')) : null;
     const vars = nameVariants(p.artist, aliases);
-    for (const a of pg?.artists || []) if (a.id && vars.has(normalize(a.name))) add(p.artist, a.id);
+    // 12-23（12:19 UTC 記）：中日文藝人在 Spotify 常用英文名（渡辺貞夫＝Sadao Watanabe、日野皓正＝Terumasa Hino），名字比對把本輪寫入卡的藝人 ID 擋掉了
+    // （164 位藝人、303 張缺口卡）。專輯頁只有一位藝人時不比名字：這張專輯已經對過卡片（審核或 exact），那位就是卡片藝人。
+    const arts = (pg?.artists || []).filter(a => a.id);
+    if (arts.length === 1) add(p.artist, arts[0].id);
+    else for (const a of arts) if (vars.has(normalize(a.name))) add(p.artist, a.id);
   }
 }
 const todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !resolved.has(r.kvKey) && !done.has(r.kvKey) && ids.has(r.artist));

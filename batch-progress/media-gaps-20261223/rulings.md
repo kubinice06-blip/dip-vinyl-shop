@@ -787,3 +787,15 @@
   - 新增的有角松敏生、日向敏文、日野皓正、冨田勲、Ricardo Villalobos、Joe Tex，以及一批古典演奏家（Toscanini、Lipatti、Casals、Wunderlich…）。古典卡照例先走 retro 審核。
   - 18 個 ID 還沒有快取的公開頁，下一次 sp-crawl 會補。
   - 01:10 的自我提醒已改成先跑 sp-crawl、sp-trunc-ids 兩步，再動 API 額度。
+
+## 本輪寫入卡的藝人 ID 也不比名字（12-23 12:21 UTC）
+- **漏洞**：164 位藝人（303 張缺口卡）的別張專輯已經接上 Spotify，卻沒有因此得到藝人 ID。
+  - 原因：sp-crawl 從各波寫入的專輯頁收藝人 ID 時要求「名字對得上」，中日韓藝人在 Spotify 常用英文名或羅馬拼音，比對就落空。
+  - 例子：渡辺貞夫＝Sadao Watanabe、日野皓正＝Terumasa Hino。
+  - 正式站原本就連上的那批卡，sp-artists.mjs 已全數解出（1,637/1,637），沒有這個問題。
+- **改法**（sp-crawl.mjs、sp-trunc-ids.mjs）：專輯頁只有一位藝人時不比名字。這張專輯已經對過卡片（審核或 exact），那位就是卡片藝人。多位藝人時照舊比名字。
+- **結果**：
+  - 有藝人 ID 的藝人 4,183 → 4,501；sp-crawl7d 新比對 115 張，exact 命中 3。
+  - 截斷清單再加 31 位 → 1,507 位，涵蓋 2,597 張。
+  - 名字只差語言的同名專輯湧進近似候選，**sp-061 出 40 題**。例如陳百強＝Danny Chan、葉蒨文＝Sally Yeh、蔡健雅＝Tanya Chua、大橋純子＝Junko Ohashi、빛과 소금＝Light & Salt、들국화＝Deul Guk Hwa、이문세＝Lee Moon Sae、糯米糰＝Sticky Rice、好樂團＝Good Band。
+  - 連同 sp-059、060、062、063 共 46 題一起送審。
