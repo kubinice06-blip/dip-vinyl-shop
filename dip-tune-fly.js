@@ -434,9 +434,9 @@
 .fly-aim svg{position:absolute;left:-11px;top:-11px;width:22px;height:22px}.fly-aim .a{fill:var(--cc)}.fly-aim .w{fill:#fff}
 .fly-aim u{position:absolute;left:-1px;bottom:13px;width:2px;background:var(--cc)}
 .fly-box{color:#ffd166}.fly-box.lk{color:#fff}
-.fly-box i{position:absolute;width:9px;height:9px;box-sizing:border-box;border:0 solid currentColor}
+.fly-box i{filter:drop-shadow(1px 1px 0 #060609) drop-shadow(-1px -1px 0 #060609);position:absolute;width:9px;height:9px;box-sizing:border-box;border:0 solid currentColor}
 .fly-box i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.fly-box i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}.fly-box i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.fly-box i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
-@media (prefers-reduced-motion:no-preference){.fly-aim .a{animation:aimT .28s steps(1) infinite}}
+@media (prefers-reduced-motion:no-preference){.fly-aim.on .a{animation:aimT .28s steps(1) infinite}}
 @keyframes aimT{50%{opacity:.45}}
 .fly-fr{position:absolute;left:0;top:0;z-index:950;pointer-events:none;opacity:0;will-change:transform}
 .tune-stage .fly-fr canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0}
@@ -477,7 +477,7 @@ html.tune-inapp-lock body{padding-top:120px}
     return `
 <div class="tune-app" id="tuneApp">
   <div class="tune-stage" id="tuneStage"><canvas class="tune-gl" id="tuneGl"></canvas>
-    <div class="fly-lay" id="flyLay"><div class="fly-fr" id="flyFr"><canvas width="40" height="40"></canvas></div><div class="fly-box" id="flyBox"><i></i><i></i><i></i><i></i></div><div class="fly-aim" id="flyAim"><u></u><svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path class="a" d="M5 0h1v3H5zM5 8h1v3H5zM0 5h3v1H0zM8 5h3v1H8z"/><path class="w" d="M4 3h3v1h1v3H7v1H4V7H3V4h1z"/></svg></div></div>
+    <div class="fly-lay" id="flyLay"><div class="fly-fr" id="flyFr"><canvas width="40" height="40"></canvas></div><div class="fly-box" id="flyBox"><i></i><i></i><i></i><i></i></div><div class="fly-aim" id="flyAim"><u></u><svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="#060609" d="M3 2h5v1h1v5H8v1H3V8H2V3h1z"/><path class="a" d="M5 0h1v3H5zM5 8h1v3H5zM0 5h3v1H0zM8 5h3v1H8z"/><path class="w" d="M4 3h3v1h1v3H7v1H4V7H3V4h1z"/></svg></div></div>
     ${[['l', '靜', AX.x], ['r', '躁', AX.x], ['u', '輕', AX.y], ['d', '重', AX.y], ['f', '冷', AX.cold], ['b', '暖', AX.z]].map(([k, t, c]) => `<i class="fly-ed" data-k="${k}" style="--cc:${c};font-style:normal">${t}</i>`).join('')}
     <div class="fly-plate" id="flyPlate" aria-live="polite"><b></b><span class="s"></span><p></p></div>
     <div class="fly-hist" id="flyHist"></div>
@@ -583,6 +583,7 @@ void main(){float D=6.0,z=mod(a.z*D-uS,D)+.1,zt=z+uL;vec2 d=vec2(cos(a.x),sin(a.
 float w=a.w*(.4+.5*clamp(.8/z,0.0,1.6));vec2 q=d*mix(pt-w,ph+w,e.x)+vec2(-d.y,d.x)*e.y*w*mix(.45,1.0,e.x);
 vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,e.x));gl_Position=vec4(uC+q/uV,0.0,1.0);}`,
         fragmentShader: 'varying vec4 vC;void main(){gl_FragColor=vC;}' })); WARP.m.frustumCulled = false; WARP.m.renderOrder = 8; WARP.m.visible = false; scene.add(WARP.m); }
+    renderer.compile(scene, camera);
     const resize = () => { const r = stage.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; U.uScale.value = r.height * renderer.getPixelRatio() / 160; U.uFar.value.y = 1.8 * renderer.getPixelRatio(); };
     new ResizeObserver(resize).observe(stage); resize(); THREE_OK = true; recolor(); return true;
   }
@@ -1370,10 +1371,10 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,e.x));gl_Position=vec4(uC+q/uV,0.
   // 拖畫面、點旁邊的封面＝在附近走，不出去。外面的鏡頭（距離、高度、慢慢自轉）照前一版
   const OUT = { on: false, snd: false, again: false, go: 0, v: 0, t: -9e9, ax: 'x' };   // go：這一趟轉了多少；v：進出的速度；snd：調頻聲開著（放手後滑行也算）；ax：正在轉哪一顆；again：推一下停一下、還在找，就在外面多待一下，不要一遠一近
   function outAim() { if (FLY.g < .02) { FLY.az = .6; FLY.elv = .448; } }
-  function outTurn(k, d) { if (!OUT.on) { OUT.on = true; OUT.go = FLY.g * 6; outAim(); } const n = performance.now(), w = n - OUT.t; if (w > 1500) OUT.again = false; else if (w > 450) OUT.again = true; OUT.go += Math.abs(d); OUT.t = n; OUT.ax = k; OUT.snd = true; }
+  function outTurn(k, d) { if (!OUT.on) { if (OUT.wh) { OUT.wh = false; airWhooshOff(); } OUT.on = true; OUT.go = FLY.g * 6; outAim(); } const n = performance.now(), w = n - OUT.t; if (w > 1500) OUT.again = false; else if (w > 450) OUT.again = true; OUT.go += Math.abs(d); OUT.t = n; OUT.ax = k; OUT.snd = true; }
   function outWant() {
     if (FLY.over) return 1; if (!OUT.on || !THREE_OK) return 0; const G = FLY.goal, run = G ? distP(G.c) > 5 * Math.max(1, FLY.q) : !FLY.at && FLY.sp > 12;
-    if (!run && performance.now() - OUT.t > (OUT.again ? 750 : FLY.hold ? 450 : 280)) { OUT.on = false; if (FLY.g > .5 && !RM_FX) { OUT.wh = true; airWhoosh(1.15, .55); } return 0; } const w = smooth(2, 4, OUT.go); return RM_FX ? +(w > .3) : w;
+    if (!run && performance.now() - OUT.t > (OUT.again ? 750 : FLY.hold ? 450 : 280)) { OUT.on = false; if (FLY.g > .5 && !RM_FX && !FLY.away && passN) { OUT.wh = true; airWhoosh(1.15, .55); } return 0; } const w = smooth(2, 4, OUT.go); return RM_FX ? +(w > .3) : w;
   }
   // 像彈簧一樣進出：起步、收尾都是慢的，中途反悔也不會頓一下
   function outMove(dt) {
@@ -1444,15 +1445,15 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,e.x));gl_Position=vec4(uC+q/uV,0.
     flyWake(); OUT.on = false; OUT.v = 0; const p = state.p, d = distP(c), far = !RM_FX && THREE_OK && (o.far ?? d > 26), g0 = FLY.g; FLY.v.x = FLY.v.y = FLY.v.z = 0; flyLeave(); if (!FLY.ok[c.i]) FLY.xtra = c.i; tabNeed(c); picAhead(c);
     let done; const r = new Promise(x => { done = x; }), m = !far && FLY.g < .05 ? NODES.get(c.i) : null; FLY.trip = { u: 0, e: 0, from: m ? { x: m.sx - VW.cx, y: m.sy - VW.cy, s: m.sz } : null, c, a: { ...p }, t0: performance.now(), far, u0: far && g0 > .5 ? .3 : 0, ms: RM_FX ? 260 : far ? 2700 : clamp(560 + d / FLY.q * 48, 640, 1500), d, done, g0 }; traveling = true; travelDest = c;
     if (far) {   // 三顆輪子依序轉過去（能量→質地→溫度，照前一版），前後疊一點點；差不多的那一軸不佔時間
-      const T = FLY.trip, D = AXES.map(k => Math.abs(c['p' + k] - p[k])), sum = D.reduce((s, v) => s + (v > 2 ? 14 + v : 0), 0); let at = T.u0 ? .32 : .17; const all = .68 - at;
-      T.leg = D.map(v => { if (v <= 2) return [at, .2]; const w = all * (14 + v) / sum, s = at; at += w; return [s, w + (at < .67 ? .035 : 0)]; }); outAim(); airWhoosh(g0 > .5 ? 1.7 : 2.4); if (FLY.path.length) wayAhead(T);
+      const T = FLY.trip, D = AXES.map(k => Math.abs(c['p' + k] - p[k])), sum = D.reduce((s, v) => s + (v > 2 ? 14 + v : 0), 0); let at = T.u0 ? .32 : .17; const all = .57 - at;
+      T.leg = D.map(v => { if (v <= 2) return [at, .2]; const w = all * (14 + v) / sum, s = at; at += w; return [s, w + (at < .56 ? .035 : 0)]; }); outAim(); airWhoosh(g0 > .5 ? 1.7 : 2.4); if (FLY.path.length) wayAhead(T);
     } return r;
   }
   const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, ease2 = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
   function flyTrip(now) {
     const T = FLY.trip, u = clamp(T.u0 + (now - T.t0) / T.ms, 0, 1), p = state.p, e = ease(u), E = T.far && wayAt(T, u);
     T.u = u; T.e = e; AXES.forEach((k, j) => { p[k] = E ? E[j] : mixv(T.a[k], T.c['p' + k], e); });
-    if (T.far) FLY.g = mixv(T.g0, 1, smooth(T.u0, T.u0 ? .5 : .34, u)) * (1 - smooth(.52, 1, u)); else { FLY.g = T.g0 * (1 - u); FLY.lift = Math.sin(Math.PI * u) * Math.min(.55, T.d / FLY.q / 24); }
+    if (T.far) FLY.g = mixv(T.g0, 1, smooth(T.u0, T.u0 ? .5 : .34, u)) * (1 - smooth(.6, 1, u)); else { FLY.g = T.g0 * (1 - u); FLY.lift = Math.sin(Math.PI * u) * Math.min(.55, T.d / FLY.q / 24); }
     if (u >= 1) { FLY.trip = null; FLY.lift = FLY.g = 0; p.x = T.c.px; p.y = T.c.py; p.z = T.c.pz; flyArrive(T.c); T.done(true); }
   }
   // 停穩在一張上
@@ -1573,7 +1574,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,e.x));gl_Position=vec4(uC+q/uV,0.
       if (isF && FLY.g > .3) size = mixv(size, U * 4.8 * (.84 + .16 * w), smooth(.3, .7, FLY.g));   // 在外面：中間那張大小固定一點，不跟著忽大忽小
       const go = T?.from && T.c === c; if (go) { X = mixv(T.from.x, 0, T.e); Y = mixv(T.from.y, 0, T.e); size = mixv(T.from.s, U * 4.8, T.e); al = 1; sh = 0; }   // 點的那張：從你點的地方直接滑到中間
       { const k = lens * (isF ? 1 - smooth(.35, .8, FLY.g) : 1); X = X * k + FLY.ox; Y = Y * k + FLY.oy; } size *= lens;   // 在外面：中間那張就放在定位的光點上，換一張不會左右跳
-      if (isF) { if (FLY.g > 0) { size = Math.min(size, (FLY.fs || 1e9) * (OUT.on ? 1 : 1 + 8 * dt)); if (THREE_OK) Y -= (size / 2 + 25) * smooth(.3, .7, FLY.g); const y0 = Y; Y = Math.max(Y, mixv(Y, 38 + size / 2 - VW.cy, smooth(.05, .3, FLY.g))); { const k = smooth(0, size * .6, Y - y0); if (!k) AIM.side = X > 0 ? -1 : 1; X += AIM.side * (size / 2 + 18) * k; } } FLY.fs = size; }   // 往外飛只會變小；小封面浮在亮點上面，也不躲到按鈕列後面（太靠上就讓到旁邊）
+      if (isF) { if (FLY.g > 0) { size = Math.min(size, (FLY.fs || 1e9) * (OUT.on ? 1 : 1 + 8 * dt)); if (THREE_OK) { const u = !OUT.on && !FLY.over && !(FLY.trip?.u < .6) ? smooth(.55, 1, FLY.g) : smooth(.3, .7, FLY.g); AIM.up += (u - AIM.up) * (RM_FX ? 1 : 1 - Math.exp(-dt * 40)); Y -= (size / 2 + 25) * AIM.up; } const y0 = Y; Y = Math.max(Y, mixv(Y, 38 + size / 2 - VW.cy, smooth(.05, .3, FLY.g))); { const k = smooth(0, size * .6, Y - y0); if (!k && AIM.sk < .02) AIM.side = X > 0 ? -1 : 1; AIM.sk += (k - AIM.sk) * (RM_FX ? 1 : 1 - Math.exp(-dt * 8)); X += AIM.side * (size / 2 + 18) * AIM.sk * smooth(0, .3, FLY.g); } } else AIM.up = AIM.sk = 0; FLY.fs = size; }   // 往外飛只會變小；小封面浮在亮點上面，也不躲到按鈕列後面（太靠上就讓到旁邊）
       if (!isF) al *= nbA; if (al < .02 || Math.abs(X) > VW.W / 2 + U * 3 || Y < -VW.cy - U * 3 || Y > VW.H - VW.cy + U * 3) continue;
       if (!isF && OUT.on && THREE_OK && FLY.sp > 25 && !NODES.has(o.i)) continue;   // 正要飛出去：原本圍著的縮回去就好，不再添新的
       const m = nodeFor(c); keep.add(o.i); tabNeed(c);
@@ -1621,18 +1622,19 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,e.x));gl_Position=vec4(uC+q/uV,0.
 
   // ── 訂位（2026-12-23 店主：「轉頻道的時候可以有個亮點座標移動　很像是飛船要訂位目標」）──
   // 在外面時：亮點＝現在轉到的座標，小封面浮在它上面；瞄準框跟著亮點找，目的地一決定（放手、骰子、搜尋）就跳到那顆星上，亮點滑進框裡＝鎖定，接著就衝進去
-  const AIM = { n: 72, ax: {}, dots: null, k: 0, lx: 0, ly: 0, lz: 0, x: 0, y: 0, h: 22, on: false, to: null, lk: 0, side: 1 };   // x、y：框離亮點多遠；h：框的半寬；to：目的地；lk：鎖定的時間
+  // 順序一定是：找 → 鎖定 → 衝。手指還按著、還在一下一下找的時候不鎖（不會一直響），真的要飛進去那一刻才鎖
+  const AIM = { n: 72, ax: {}, dots: null, k: 0, lx: 0, ly: 0, lz: 0, x: 0, y: 0, h: 22, on: false, to: null, lk: 0, side: 1, sk: 0, up: 0, o: 0 };   // x、y：框離亮點多遠；h：框的半寬；to：目的地；lk：鎖定的時間；up：小封面浮起來多少；side、sk：太靠上緣時往哪邊讓、讓了多少；o：框從亮點移到封面多少
   const aimXY = c => { const g = FLY.g, w = [(c.px - 50) / 50, (50 - c.py) / 50, (c.pz - 50) / 50], G = AXES.map(k => toG(k, rawOf(k, c['p' + k]))); FLY.pv.set(...w.map((v, k) => mixv(v, G[k], g))).project(camera); return [(FLY.pv.x + 1) / 2 * VW.W, (1 - FLY.pv.y) / 2 * VW.H]; };
   function aimPaint(dt, now) {
-    const A = AIM, g = FLY.g, T = FLY.trip, c = T ? T.c : FLY.goal ? FLY.goal.c : FLY.at && !OUT.on ? FLY.at : null, m = FLY.f && NODES.get(FLY.f.i), show = THREE_OK && FLY.pv && g > .2 && (c || FLY.f);
-    if (!show) { if (A.on) { A.on = false; A.to = null; A.lk = 0; el.aim.style.opacity = el.box.style.opacity = 0; } return; }
-    const dx = VW.cx + FLY.ox, dy = VW.cy + FLY.oy, to = c ? aimXY(c) : [dx, dy], X = to[0] - dx, Y = to[1] - dy, far = Math.hypot(X, Y), e = RM_FX ? 1 : 1 - Math.exp(-dt * 18);
-    if (!A.on) { A.on = true; A.x = X; A.y = Y; A.h = 30; } if (A.to !== c) { A.to = c; A.lk = 0; }
-    if (c && !A.lk && far < 4) { A.lk = now; if (!FLY.over && !FLY.away) sfxLock(); }
-    const lk = A.lk ? now - A.lk : -1, h0 = lk >= 0 ? 14 : c ? clamp(16 + far * .3, 16, 30) : 21 + (RM_FX ? 0 : (now / 150 | 0) % 2 * 2), out = m && lk >= 0 ? 1 - smooth(.5, .85, g) : 0, st = el.aim.style, sb = el.box.style, u = el.aim.firstChild.style;
-    A.x += (X - A.x) * e; A.y += (Y - A.y) * e; A.h += (h0 - A.h) * e; const h = m ? mixv(A.h, m.sz / 2 + 6, out) : A.h, bx = mixv(dx + A.x, m ? m.sx : 0, out), by = mixv(dy + A.y, m ? m.sy : 0, out);
-    st.opacity = smooth(.48, .66, g).toFixed(2); st.setProperty('--cc', CELL_COLOR[(FLY.f || c).cell]); st.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`; const gap = m ? dy - m.sy - m.sz / 2 - 13 : 0; u.height = Math.max(0, gap).toFixed(0) + 'px'; u.opacity = gap > 0 && Math.abs(m.sx - dx) < 3 ? 1 : 0;
-    sb.opacity = smooth(.22, .5, g).toFixed(2); sb.width = sb.height = (h * 2).toFixed(1) + 'px'; sb.transform = `translate3d(${(bx - h).toFixed(1)}px,${(by - h).toFixed(1)}px,0)`; el.box.classList.toggle('lk', lk >= 0 && (lk > 260 || (lk / 65 | 0) % 2 === 0));
+    const A = AIM, g = FLY.g, T = FLY.trip, c = T ? (T.far && T.u < .5 && g < .85 ? null : T.c) : FLY.goal ? FLY.goal.c : FLY.at && (!OUT.on || A.to === FLY.at) ? FLY.at : null, m = FLY.f && NODES.get(FLY.f.i), show = THREE_OK && FLY.pv && g > .2 && (T || c || FLY.f);   // 遠飛：看得到整片了，框才跳到目的地（太早的話那顆星還在鏡頭後面）
+    if (!show) { if (A.on) { A.on = false; A.to = null; A.lk = A.o = 0; el.aim.classList.remove('on'); el.aim.style.opacity = el.box.style.opacity = 0; } return; }
+    const dx = VW.cx + FLY.ox, dy = VW.cy + FLY.oy, to = c ? aimXY(c) : [dx, dy], X = clamp(to[0], 16, VW.W - 16) - dx, Y = clamp(to[1], 16, VW.H - 16) - dy, far = Math.hypot(X, Y), e = RM_FX ? 1 : 1 - Math.exp(-dt * 18);
+    if (!A.on) { A.on = true; A.x = X; A.y = Y; A.h = 30; el.aim.classList.add('on'); } if (A.to !== c) { A.to = c; A.lk = 0; }
+    if (c && !A.lk && (T || RM_FX ? far < 4 && !(T?.far && T.u < .5) : g > .5 && (!OUT.on || (far < 12 && FLY.goal && !FLY.hold && !OUT.again && now - OUT.t > 180)))) { A.lk = now; if (!FLY.over && !FLY.away) sfxLock(); }
+    const lk = A.lk ? now - A.lk : -1, hit = lk >= 0 && !T ? 0 : 1, h0 = lk >= 0 ? 14 : c ? clamp(16 + far * .3, 16, 30) : 21 + (RM_FX ? 0 : (now / 150 | 0) % 2 * 2), st = el.aim.style, sb = el.box.style, u = el.aim.firstChild.style;
+    A.x += (X * hit - A.x) * e; A.y += (Y * hit - A.y) * e; A.h += (h0 - A.h) * e; A.o += ((m && lk >= 0 ? 1 - smooth(.5, .85, g) : 0) - A.o) * e; const out = m ? A.o : 0, h = m ? mixv(A.h, m.sz / 2 + 6, out) : A.h, bx = mixv(dx + A.x, m ? m.sx : 0, out), by = mixv(dy + A.y, m ? m.sy : 0, out), low = by + h - (VW.cy + VW.U * 2.4 + 9 + (el.plate.dy || 0));   // low：框的下緣碰到盤名多少，碰到就不畫下面那兩個角
+    st.opacity = (smooth(.48, .66, g) * (m ? smooth(.45, .8, A.up) : 1)).toFixed(2); st.setProperty('--cc', CELL_COLOR[(FLY.f || T?.c || c).cell]); st.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`; const gap = m ? dy - m.sy - m.sz / 2 - 13 : 0; u.height = Math.max(0, gap).toFixed(0) + 'px'; u.opacity = gap > 0 && Math.abs(m.sx - dx) < 3 ? 1 : 0;
+    sb.opacity = smooth(.22, .5, g).toFixed(2); sb.width = sb.height = (h * 2).toFixed(1) + 'px'; sb.transform = `translate3d(${(bx - h).toFixed(1)}px,${(by - h).toFixed(1)}px,0)`; sb.clipPath = low > 1 && (m || FLY.path.length) ? `inset(-2px -2px ${Math.max(11, low + 1).toFixed(0)}px)` : 'none'; el.box.classList.toggle('lk', lk >= 0 && (lk > 260 || (lk / 65 | 0) % 2 === 0));
   }
   function aimScene(now, G, g) {
     const A = AIM, vis = smooth(.35, .8, g), sp = [FLY.dx, FLY.dy, FLY.dz].map(Math.abs), top = Math.max(...sp); AXES.forEach((k, j) => { const m = A.ax[k], hot = top > 4 && sp[j] > top * .6 ? 1 : 0; m.lv += (hot - m.lv) * (1 - Math.exp(-FLY.dt * 9)); m.visible = vis > 0; const th = Math.min(1, camera.position.distanceTo(m.position) / 3.9) || 1; for (const j of AXES) if (j !== k) m.scale[j] = th; m.position.set(k === 'x' ? 0 : G[0], k === 'y' ? 0 : G[1], k === 'z' ? 0 : G[2]); m.material.opacity = vis * (.22 + .7 * m.lv); });
@@ -1644,11 +1646,12 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,e.x));gl_Position=vec4(uC+q/uV,0.
   // S＝走了多遠、T＝尾巴走到哪（追著 S 跑），兩個的差就是一根光軌的長度
   const WARP = { n: 460, m: null, g: 0, v: 0, S: 0, T: 0, L: 0, w: 0 };
   function warpTick(dt, g) {
-    const W = WARP, r = RM_FX ? 0 : clamp((W.g - g) / dt, 0, 4); W.g = g; W.v += (r - W.v) * (1 - Math.exp(-dt * 16)); if (W.v < .002) W.v = 0; W.S += W.v * 5.5 * dt; W.T += (W.S - W.T) * (1 - Math.exp(-dt * (4 + 9 * (1 - smooth(.2, 1.4, W.v))))); W.L = W.S - W.T; if (W.L < .004) { W.L = 0; W.T = W.S; }
-    const on = W.L > 0; if (on && !W.m.visible) warpTint(); W.w = smooth(.03, .7, W.L); W.m.visible = on; pmat.uniforms.uDim.value = 1 - .72 * W.w; if (!on) return; const u = W.m.material.uniforms; u.uC.value.set((VW.cx + FLY.ox) / VW.W * 2 - 1, 1 - (VW.cy + FLY.oy) / VW.H * 2); u.uV.value.set(VW.W / 2, VW.H / 2); u.uS.value = W.S; u.uL.value = W.L; u.uA.value = .95 * smooth(.02, .35, W.L) * smooth(.02, .2, g);
+    const W = WARP, T = FLY.trip, r = RM_FX || !passN ? 0 : clamp((W.g - g) / dt, 0, 4), k = T?.far ? 1.5 : .8 + .2 * smooth(5, 25, OUT.go), pre = !RM_FX && AIM.lk && g > .9 && r < .15 && W.L < .25 && (T ? T.far : FLY.goal && OUT.on);   // k：飛得遠的衝得猛；pre：鎖定了、還沒衝，星星先拉長一點點
+    W.g = g; W.v += (r * k - W.v) * (1 - Math.exp(-dt * 16)); if (W.v < .002) W.v = 0; W.S += (W.v * 5.5 + (pre ? 1.8 : 0)) * dt; W.T += (W.S - W.T) * (1 - Math.exp(-dt * (g < .36 ? 30 : g > .7 ? 4 : 4 + 9 * (1 - smooth(.2, 1.4, W.v))))); W.L = W.S - W.T; if (W.L < .004) { W.L = 0; W.T = W.S; }
+    const on = W.L > 0; if (on && !W.m.visible) warpTint(); W.w = smooth(.03, .7, W.L) * smooth(.02, .2, g); W.m.visible = on; pmat.uniforms.uDim.value = 1 - .72 * W.w; if (!on) return; const u = W.m.material.uniforms; u.uC.value.set((VW.cx + FLY.ox) / VW.W * 2 - 1, 1 - (VW.cy + FLY.oy) / VW.H * 2); u.uV.value.set(VW.W / 2, VW.H / 2); u.uS.value = W.S; u.uL.value = W.L; u.uA.value = .95 * smooth(.02, .35, W.L) * smooth(.02, .2, g);
   }
-  // 光軌的顏色：目的地那一帶的星是什麼顏色就是什麼顏色，中間是白的
-  function warpTint() { const C = WARP.m.geometry.attributes.c, k = new global.THREE.Color(), L = FLY.near; for (let i = 0; i < WARP.n; i++) { k.set(L.length ? CELL_COLOR[CARDS[L[i % L.length].i].cell] : '#bfe8ff'); const w = .1 + ((i * 37) % 70) / 100; for (let j = 0; j < 4; j++) C.setXYZ(i * 4 + j, mixv(k.r, 1, w), mixv(k.g, 1, w), mixv(k.b, 1, w)); } C.needsUpdate = true; }
+  // 光軌的顏色：藍白為主，帶一點那一帶星雲的顏色
+  function warpTint() { const C = WARP.m.geometry.attributes.c, k = new global.THREE.Color(), L = FLY.near; for (let i = 0; i < WARP.n; i++) { k.set(L.length ? CELL_COLOR[CARDS[L[i % L.length].i].cell] : '#bfe8ff'); const w = .55 + ((i * 37) % 70) / 155; for (let j = 0; j < 4; j++) C.setXYZ(i * 4 + j, mixv(k.r, .8, w), mixv(k.g, .92, w), mixv(k.b, 1, w)); } C.needsUpdate = true; }
 
   // ── 鏡頭 ──
   function flyCam(now) {
@@ -1697,7 +1700,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,e.x));gl_Position=vec4(uC+q/uV,0.
   let tapSound = false; const airMum = () => state.audioOn && !tapSound && !!FLY.at && !mute(FLY.at) && !AIR.vo.has(FLY.at.i);
   let lastTap = [0, 0, -9e9]; function flyTap(x, y, woke) {
     const t = performance.now(); if (t - lastTap[2] < 800 && Math.hypot(x - lastTap[0], y - lastTap[1]) < 24) return;   // 連點兩下：第一下已經起飛了，第二下別打到剛移過來的另一張
-    if (FLY.over) { const c = mapPick(x, y); if (c) { lastTap = [x, y, t]; sfxClick(); pinned = null; flyTo(c, { far: true }); } return; }
+    if (FLY.over) { const m = FLY.f && NODES.get(FLY.f.i), r = m ? m.sz / 2 + 4 : 0; if (FLY.at && ((m && Math.abs(x - m.sx) < r && Math.abs(y - m.sy) < r) || Math.hypot(x - VW.cx - FLY.ox, y - VW.cy - FLY.oy) < 14)) { lastTap = [x, y, t]; mapToggle(); return; } const c = mapPick(x, y); if (c) { lastTap = [x, y, t]; sfxClick(); pinned = null; flyTo(c, { far: true }); } return; }
     let best = null; for (const m of NODES.values()) { const h = Math.max(m.sz / 2, 20) + 4; if (Math.abs(x - m.sx) < h && Math.abs(y - m.sy) < h && (!best || m.z > best.z) && +m.op > .3) best = m; }
     if (!best && FLY.at) { const r = el.lay.getBoundingClientRect(), X = x + r.left, Y = y + r.top; if ([...el.plate.children].some(n => { const b = n.getBoundingClientRect(); return n.textContent && X > b.left && X < b.right && Y > b.top - 2 && Y < b.bottom + 2; })) best = { c: FLY.at }; }   // 點到盤名、藝人、那句介紹：跟點中間那張一樣
     if (!best) return; if (best.c === FLY.at) { if (woke || airMum()) { tapSound = true; if (!playing) airArrive(best.c); return; } emit(best.c); return; } lastTap = [x, y, t]; sfxClick(); pinned = null; flyTo(best.c, { far: false });
