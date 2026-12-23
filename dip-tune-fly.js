@@ -165,12 +165,12 @@
   function airTick(now) {
     if (now - AIR.t < 36) return; AIR.t = now; airPlan(now); const a = airCtx(); if (!a) return; const t = a.currentTime, q = FLY.q, at = FLY.at, T = FLY.trip?.far ? FLY.trip : null, gate = FLY.over ? 0 : T ? smooth(.6, .82, T.u) : 1, keep = new Set(); let best = 0, nv = 1;   // 遠飛：俯衝到一半，那張的歌就開始浮出來
     // 主唱：離開它就跟著變小、變悶，遠了才真的停
-    const m = RIG_N.get(a), P = playing; if (P && m) { const d = Math.hypot(P.px - state.p.x, P.py - state.p.y, P.pz - state.p.z) / q, w = at === P || FLY.over ? 1 : nearW(d) * (T && T.c !== P ? (T.duck = Math.min(T.duck ?? 1, 1 - smooth(.1, .7, FLY.g))) : 1); best = w; to(m.g.gain, w * (at !== P && now - TUNE.t < 170 && TUNE.lv > .5 ? .25 : 1), t, .05); to(m.lp.frequency, w >= .98 ? 20000 : openHz(w), t, .05); if (m.pan) to(m.pan.pan, at === P || FLY.over ? 0 : panOf(P), t, .06); if (d > 4.4 && at !== P && !FLY.over) { stopPreview(); airReset(a); } }
+    const m = RIG_N.get(a), P = playing; if (P && m) { const d = dialD(P) / q, w = at === P || FLY.over ? 1 : nearW(d) * (T && T.c !== P ? (T.duck = Math.min(T.duck ?? 1, 1 - smooth(.1, .7, FLY.g))) : 1); best = w; to(m.g.gain, w * (at !== P && now - TUNE.t < 170 && TUNE.lv > .5 ? .25 : 1), t, .05); to(m.lp.frequency, w >= .98 ? 20000 : openHz(w), t, .05); if (m.pan) to(m.pan.pan, at === P || FLY.over ? 0 : panOf(P), t, .06); if (d > 4.4 && at !== P && !FLY.over) { stopPreview(); airReset(a); } }
     if (AIR.said && at !== AIR.said && distP(AIR.said) / q > 4.4) AIR.said = null;
-    const top = FLY.near[0] ? nearW(FLY.near[0].d / q) : 0; if (gate) for (const o of FLY.near.slice(0, 6)) { const c = CARDS[o.i], d = o.d / q; if (c === P && RIG.c === c) continue; const w = at ? (at === c ? 1 : 0) : T ? (c === T.c ? nearW(d) * gate : 0) : nearW(d); if (w < .015) continue; const v = AIR.vo.get(c.i) || (c.clip && AIR.said !== c && nv-- > 0 ? airVoice(c) : null); if (!v) continue; keep.add(c.i); best = Math.max(best, w); to(v.g.gain, .52 * w * (now - TUNE.t < 170 && TUNE.lv > .5 && FLY.hold ? .4 : 1) * (o === FLY.near[0] ? 1 : 1 - .7 * top), t, at ? .12 : .05); to(v.lp.frequency, at === c ? 19000 : openHz(w), t, .06); if (v.pan) to(v.pan.pan, at === c ? 0 : panOf(c), t, .06); }
+    const NR = FLY.f && dialing() ? [{ i: FLY.f.i, d: dialD(FLY.f) }, ...FLY.near.filter(o => o.i !== FLY.f.i).slice(0, 5)] : FLY.near.slice(0, 6), top = NR[0] ? nearW(NR[0].d / q) : 0; if (gate) for (const o of NR) { const c = CARDS[o.i], d = o.d / q; if (c === P && RIG.c === c) continue; const w = at ? (at === c ? 1 : 0) : T ? (c === T.c ? nearW(d) * gate : 0) : nearW(d); if (w < .015) continue; const v = AIR.vo.get(c.i) || (c.clip && AIR.said !== c && nv-- > 0 ? airVoice(c) : null); if (!v) continue; keep.add(c.i); best = Math.max(best, w); to(v.g.gain, .52 * w * (now - TUNE.t < 170 && TUNE.lv > .5 && FLY.hold ? .4 : 1) * (o === NR[0] ? 1 : 1 - .7 * top), t, at ? .12 : .05); to(v.lp.frequency, at === c ? 19000 : openHz(w), t, .06); if (v.pan) to(v.pan.pan, at === c ? 0 : panOf(c), t, .06); }
     for (const v of [...AIR.vo.values()]) if (!keep.has(v.c.i)) airKill(v, .35);
     // 雜訊：離得越遠、飛得越快越大聲；對準了就退掉。嘯聲＝快要對準時往下滑的那一聲
-    const tuned = now - TUNE.t < 170 && TUNE.lv > .1, busy = !tuned && (passN && !at && !FLY.over && !OUT.snd || FLY.trip), lost = at && !best && now - FLY.atT < 4000 && !AIR.dead, lv = busy ? .06 + .24 * (1 - best) + Math.min(.13, FLY.sp / 480) : lost ? .1 : 0, fd = FLY.f ? Math.hypot(FLY.f.px - state.p.x, FLY.f.py - state.p.y, FLY.f.pz - state.p.z) / q : 9; if (lv || AIR.noise) airNoise(lv > 0); to(AIR.n.ng.gain, lv, t, lv ? .06 : .22); to(AIR.n.nb.frequency, lost ? 850 : 900 + 1700 * (1 - best) + FLY.sp * 14, t, .08);
+    const tuned = now - TUNE.t < 170 && TUNE.lv > .1, busy = !tuned && (passN && !at && !FLY.over && !OUT.snd || FLY.trip), lost = at && !best && now - FLY.atT < 4000 && !AIR.dead, lv = busy ? .06 + .24 * (1 - best) + Math.min(.13, FLY.sp / 480) : lost ? .1 : 0, fd = FLY.f ? dialD(FLY.f) / q : 9; if (lv || AIR.noise) airNoise(lv > 0); to(AIR.n.ng.gain, lv, t, lv ? .06 : .22); to(AIR.n.nb.frequency, lost ? 850 : 900 + 1700 * (1 - best) + FLY.sp * 14, t, .08);
     if (AIR.noise) { const f = AIR.noise.o.frequency; to(f, 140 + 620 * Math.min(3, fd), t, .05); to(AIR.n.wg.gain, busy && FLY.sp > .6 ? .014 * Math.exp(-(((fd - 1.1) / .7) ** 2)) : 0, t, .05); }
   }
   // ── 調頻聲：整套照前一版——粉紅雜訊過帶通（轉越快越響、越亮）＋ 跟著刻度位置滑的嘯聲 ──
@@ -1379,6 +1379,8 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   // 我四周的 26 張：沒動、篩選沒變就用上一次的
   const AT = { x: 0, y: 0, z: 0, i: -2, L: [] }; function flyAround() { const p = state.p; if (AT.i !== FLY.xtra || AT.x !== p.x || AT.y !== p.y || AT.z !== p.z) { AT.L = flyNear(p.x, p.y, p.z, NEAR); AT.x = p.x; AT.y = p.y; AT.z = p.z; AT.i = FLY.xtra; } return AT.L; }
   const posP = c => ({ x: c.px, y: c.py, z: c.pz });
+  // 正在撥（或剛放手還在靠過去）：中間那張只算轉的那一軸離多遠，別的軸差多少不算
+  const dialing = () => DIAL.on || !!FLY.goal?.L, dialD = c => c === FLY.f && dialing() ? Math.abs(c['p' + DIAL.k] - state.p[DIAL.k]) : distP(c);
   const distP = c => Math.hypot(c.px - state.p.x, c.py - state.p.y, c.pz - state.p.z);
 
   // ── 進出星雲（2026-12-22 店主：「轉的時候飛出星雲　轉到的時候再飛進去」）──
@@ -1387,8 +1389,8 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   const OUT = { on: false, far: false, snd: false, again: false, gap: 0, go: 0, hot: 0, v: 0, a: 0, D: 0, to: -1, t: -9e9, ax: 'x' };   // go：這一趟轉了多少；v：進出的速度；snd：調頻聲開著（放手後滑行也算）；ax：正在轉哪一顆；again：推一下停一下、還在找，就照這幾下的間隔（gap）在外面多待一下，不要一遠一近；far：轉得夠快，真的飛出去了；hot：最近轉得多快；a、D、to：進出曲線的加速度、還剩幾秒、要去哪
   function outAim() { if (FLY.g < .02) { FLY.az = .6; FLY.elv = .448; } }
   function outTurn(k, d, px = Math.abs(d) / .156) {
-    const n = performance.now(), w = n - OUT.t; if (!OUT.on) { if (OUT.wh) { OUT.wh = false; airWhooshOff(); } OUT.on = true; OUT.go = FLY.g * 6; OUT.hot = 0; OUT.far = FLY.g > .35; outAim(); }
-    if (w > 1500) OUT.again = false; else if (w > 220) { OUT.again = true; OUT.gap = w; } OUT.go += Math.abs(d); OUT.hot = OUT.hot * Math.exp(-Math.min(w, 1000) / 220) + px; if (OUT.hot > 26) OUT.far = true; OUT.t = n; OUT.ax = k; OUT.snd = true;
+    const n = performance.now(), w = n - OUT.t; if (!OUT.on) { if (OUT.wh) { OUT.wh = false; airWhooshOff(); } OUT.on = true; OUT.go = FLY.g * 6; OUT.hot = 0; OUT.far = FLY.g > .35; OUT.hv = n; outAim(); }
+    if (w > 1500) OUT.again = false; else if (w > 220) { OUT.gap = OUT.again ? Math.max(w, OUT.gap * .85) : w; OUT.again = true; } OUT.go += Math.abs(d); OUT.hot = OUT.hot * Math.exp(-Math.min(w, 1000) / 220) + px; if (w > 160) OUT.hv = Math.max(OUT.hv, n - 260); if (OUT.hot > 26) { OUT.far = true; OUT.hv = n; } else if (OUT.far && OUT.hot < 11 && n - OUT.hv > 420) OUT.far = false; OUT.t = n; OUT.ax = k; OUT.snd = true;
   }
   function outWant() {
     if (FLY.over) return 1; if (!OUT.on || !THREE_OK) return 0; const n = performance.now(), G = FLY.goal, run = G ? distP(G.c) > 5 * Math.max(1, FLY.q) : !FLY.at && FLY.sp > 12;
@@ -1397,7 +1399,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   }
   // 像彈簧一樣進出：起步、收尾都是慢的，中途反悔也不會頓一下
   function outGo(w, dt, up = .72, dn = 1) {
-    const O = OUT, g = FLY.g; if (O.to !== w) { O.to = w; O.D = (w > g ? up : dn) * (.55 + .45 * Math.abs(w - g)); } if (g === w && !O.v) return; if (w && FLY.hold) O.D = Math.min(O.D, up - .28 * smooth(90, 200, O.hot));
+    const O = OUT, g = FLY.g; if (O.to !== w) { O.to = w; O.D = (w > g ? up : dn) * (.55 + .45 * Math.abs(w - g)); } if (g === w && !O.v) return; if (w && O.on && g < .05 && !O.v) { O.v = .35; O.a = 14; } if (w && FLY.hold) O.D = Math.min(O.D, up - .28 * smooth(90, 200, O.hot));
     const D = Math.max(O.D, dt), h = dt / D, V = O.v * D, A = O.a * D * D, d = w - g, a = 10 * d - 6 * V - 1.5 * A, b = 8 * V + 1.5 * A - 15 * d, c = 6 * d - 3 * V - .5 * A, x = g + h * (V + h * (A / 2 + h * (a + h * (b + h * c))));
     O.v = (V + h * (A + h * (3 * a + h * (4 * b + h * 5 * c)))) / D; O.a = (A + h * (6 * a + h * (12 * b + h * 20 * c))) / (D * D); O.D = D - dt; FLY.g = clamp(x, 0, 1);
     if (O.D < .001) { FLY.g = w; O.v = O.a = 0; } else if (x !== FLY.g) { O.v = O.a = 0; O.to = -1; }
@@ -1407,7 +1409,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   // ── 移動：手指帶著走，放手滑一段，最後一定剛好停在一張上 ──
   function flyWake() { FLY.push = FLY.run = 0; FLY.rest = null; FLY.wk = performance.now(); FLY.wall = OUT.snd = false; if (OUT.wh) { OUT.wh = false; airWhooshOff(); } if (FLY.trip) { const T = FLY.trip; if (T.far) airWhooshOff(); FLY.trip = null; FLY.lift = 0; traveling = false; travelDest = null; T.done(false); } FLY.goal = null; FLY.still = 0; FLY.over = DIAL.on = false; clearTimeout(radioT); syncMap(); hintOff(); }
   // 手指推了多少（單位＝百分位）
-  function flyPush(dx, dy, dz, t, u = FLY.q / VW.U) {
+  function flyPush(dx, dy, dz, t, u = FLY.q / VW.U) { DIAL.own = false;
     const p = state.p, v = FLY.v, dt = Math.max(8, t - (FLY.pt || 0)); if (dt > 90 && (FLY.run || t - FLY.wk > 250)) { FLY.rest = FLY.at || FLY.f; FLY.run = 0; } FLY.u = u; FLY.run += Math.hypot(dx, dy, dz) / u; FLY.pt = t; FLY.goal = null; FLY.still = 0; FLY.push += Math.hypot(dx, dy, dz);
     const D = { x: dx, y: dy, z: dz }, m = Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dz));
     for (const k of AXES) { const d = D[k], was = p[k]; p[k] = clamp(was + d, 0, 100); v[k] = (dt > 90 ? 0 : v[k] * .55) + d / dt * 450; if (p[k] !== was + d && Math.abs(d) > m * .5) { FLY.wall = true; if (p[k] === was && Math.abs(d) === m) flyWall(k, d); } }
@@ -1419,7 +1421,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   // 停著看、抬手時抖了幾 px（不到 6 px）：留在那張；慢慢轉（一秒不到 30 px）就放手：停在看到的那張。
   // 滑出去了（不是停住才放手）就一定換一張，往滑的那個方向挑，不彈回剛離開的那張；已經到星圖的邊、還往外推，就沿著邊挑沒聽過的，才不會一直卡在同一張
   function flyLet(t, wheel) {   // wheel：滑鼠滾輪，停了才會走到這裡，照樣算推出去
-    if (DIAL.on) { dialLet(t); return; }
+    if (DIAL.on) { dialLet(t, wheel); return; }
     const v = FLY.v, p = state.p, q = FLY.q, u = FLY.u || q / VW.U, jit = !wheel && !FLY.wall && FLY.rest && FLY.run < 6 ? FLY.rest : null, held = jit || t - (FLY.pt || 0) > 80, sp = held ? 0 : Math.hypot(v.x, v.y, v.z), lim = sp > 150 ? 150 / sp : 1, to = AXES.map(k => p[k] + v[k] * (held || RM_FX || (!wheel && sp < 30 * u) ? 0 : lim / 2.3)), top = Math.max(...AXES.map(k => Math.abs(v[k]))) * .5;
     const was = FLY.at || FLY.path[FLY.path.length - 1], D = was ? [to[0] - was.px, to[1] - was.py, to[2] - was.pz] : [9, 9, 9], far = Math.hypot(...D);
     const flick = (sp > 30 * u || wheel) && far > .6 * q, edge = FLY.wall || (flick && AXES.some((k, i) => (to[i] < 0 || to[i] > 100) && Math.abs(v[k]) > top)), shove = FLY.wall && FLY.push > 1.6 * q; FLY.push = 0; FLY.wall = false;
@@ -1436,7 +1438,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   const DIAL = { px: 12, n: 48, k: '', L: [], at: null, ok: null, c: null, c0: null, i: 0, s: 0, rem: 0, h: [], cs: 0, sv: 0, t: -9e9, run: 0, over: 0, on: false };   // i：手指轉到第幾張（有小數）；s：畫面在第幾張（停手就靠到整張上）；rem：按著停下來時剩的零頭，接著轉要還；h：最近幾次的 [時間, i]；c：上次停的那張；c0：這一把從哪張開始；cs：一秒幾張；sv：手指一秒幾 px；over：到底了還推多少；keep：還沒停穩又接著轉，照剛才那張往下數
   function dialSet(k, from) {
     const D = DIAL, p = from ? posP(from) : state.p, c = from || FLY.at, O = AXES.filter(a => a !== k), off = a => Math.hypot(p[O[0]] - a[O[0]], p[O[1]] - a[O[1]]);
-    if (!(D.k === k && D.ok === FLY.ok && D.ver === FLY.ver && D.L.length && (c ? D.c === c && D.L.includes(c) : off(D.at) < D.r + 1))) {
+    if (!(D.k === k && D.ok === FLY.ok && D.ver === FLY.ver && D.L.length && (c ? D.c === c && D.L.includes(c) : D.own || off(D.at) < D.r + 1))) {
       const A = FLY['q' + O[0]], B = FLY['q' + O[1]], K = FLY['q' + k], a0 = p[O[0]], b0 = p[O[1]], ok = FLY.ok, x = FLY.xtra; let r = 2.4 * Math.max(1, FLY.q), I = [];
       for (; ; r *= 1.3) { I = []; const r2 = r * r; for (let i = 0; i < N; i++) if ((ok[i] || i === x) && (A[i] - a0) ** 2 + (B[i] - b0) ** 2 <= r2) I.push(i); if (I.length >= D.n || r > 150) break; }
       if (I.length > D.n * 1.4) { const d = i => (A[i] - a0) ** 2 + (B[i] - b0) ** 2; I.sort((u, v) => d(u) - d(v)); r = Math.sqrt(d(I[D.n])); I.length = D.n; }
@@ -1445,33 +1447,39 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
       const q = Math.max(1, FLY.q), lo = .8 * Math.min(q, 2), cap = 20 * q, has = new Set(I); for (const sg of [-1, 1]) for (let c = sg < 0 ? I[0] : I[I.length - 1], g = 0; c !== undefined && g < 60; g++) {
         let m = -1, w = 1e9, m2 = -1, w2 = 1e9; const k1 = K[c], a1 = A[c], b1 = B[c]; for (let i = 0; i < N; i++) { const da = (K[i] - k1) * sg; if (da < lo || da > cap || (!ok[i] && i !== x) || has.has(i)) continue; const u = A[i] - a1, v = B[i] - b1, s2 = u * u + v * v, d2 = da * da + s2; if (d2 > cap * cap) continue; const o = Math.hypot(A[i] - a0, B[i] - b0); if (o > 25 * Math.min(q, 3)) continue; const e = Math.sqrt(d2) + .5 * o; if (s2 <= da * da * 1.6) { if (e < w) { w = e; m = i; } } else if (e < w2) { w2 = e; m2 = i; } }
         c = m >= 0 ? m : m2; if (c < 0) break; has.add(c); sg < 0 ? I.unshift(c) : I.push(c); }
+      // 中段的洞：主軸隔超過 3 的，把夾在中間、離兩張連線最近的補進去（一趟掃完所有的洞，最多四趟）
+      for (let t = 0, C = null; t < 4 && I.length < 140; t++) {
+        const n = I.length, X = I.map(i => K[i]), W = X.map((v, j) => j && v - X[j - 1] > 3 * q ? 9 * q + .3 * (v - X[j - 1]) : 0), M = new Int32Array(n).fill(-1); if (!W.some(Boolean)) break; let add = 0;
+        const R = []; for (let y = 0, m = C ? C.length : N; y < m; y++) { const i = C ? C[y] : y, v = K[i]; if (v <= X[0] || v >= X[n - 1] || (!ok[i] && i !== x)) continue; let l = 1, h = n - 1; while (l < h) { const m = (l + h) >> 1; if (X[m] > v) h = m; else l = m + 1; } if (!W[l]) continue; R.push(i); const a = I[l - 1], b = I[l], g = X[l] - X[l - 1], u = v - X[l - 1]; if (u < .8 * q || g - u < .8 * q) continue; const f = u / g, e = Math.hypot(A[i] - A[a] - (A[b] - A[a]) * f, B[i] - B[a] - (B[b] - B[a]) * f) + .25 * Math.abs(u - g / 2); if (e < W[l]) { W[l] = e; M[l] = i; add++; } }
+        C = R; if (!add) break; for (let j = n - 1; j > 0; j--) if (M[j] >= 0) I.splice(j, 0, M[j]);
+      }
       D.L = I.map(i => CARDS[i]);
     }
     const L = D.L, j = c ? L.indexOf(c) : -1; if (j >= 0) D.i = j; else if (!(D.keep && D.L[D.i] && Math.abs(D.L[D.i]['p' + k] - p[k]) < 6 * Math.max(1, FLY.q))) { let u = 0; while (u < L.length - 1 && L[u + 1]['p' + k] <= p[k]) u++; const a = L[u], b = L[u + 1]; D.i = a && b ? u + clamp((p[k] - a['p' + k]) / Math.max(.01, b['p' + k] - a['p' + k]), 0, 1) : u; }
-    D.s = D.i; D.c = c || null; D.c0 = c || L[Math.round(D.i)] || null; D.run = D.over = D.cs = D.sv = D.rem = 0; D.h = []; return L.length;
+    D.cam = { ...state.p }; D.s = D.j = D.i; D.c = c || null; D.c0 = c || L[Math.round(D.i)] || null; D.run = D.over = D.cs = D.sv = D.rem = 0; D.h = []; return L.length;
   }
   const dialCard = () => DIAL.L[Math.round(DIAL.i)] || null;
   // 手指推了 dy px。回傳 [位置動了多少, 輪面走幾 px]：位置由 dialMove 一格一格跟上，輪面永遠貼著手指
   function flyWheel(k, dy, t) {
     const D = DIAL; if (!passN) { const d = dy * .2, p0 = state.p[k]; outTurn(k, 0); flyPush(k === 'x' ? d : 0, k === 'y' ? d : 0, k === 'z' ? d : 0, t, .2); if (state.p[k] !== p0) tuneHiss(k, Math.abs(d)); return [state.p[k] - p0, (state.p[k] - p0) / .2]; }
-    if (!D.on || D.k !== k) { const o = FLY.hold && D.k === k ? D.rem : 0; dialSet(k); if (o) D.i = clamp(D.i + o, 0, D.L.length - 1); D.on = true; D.t = -9e9; }
+    if (FLY.trip || (D.on && D.k !== k && t - D.t < 200)) return [0, 0]; if (!D.on || D.k !== k) { const o = FLY.hold && D.k === k ? D.rem : 0; dialSet(k); if (o) D.i = clamp(D.i + o, 0, D.L.length - 1); D.on = true; D.t = -9e9; }
     const dt = Math.max(8, t - D.t), v = dt > 120 ? 0 : D.sv + (dy / dt * 1000 - D.sv) * (1 - Math.exp(-dt / 45)), i0 = D.i, w = Math.round(i0); if (dt > 250 && !FLY.goal) { D.c0 = dialCard(); D.run = 0; } D.t = t; D.sv = v; D.run += dy; FLY.goal = null; FLY.still = 0; FLY.pt = t;
-    const to = i0 + dy * mixv(1 / D.px, 1 / 4.8, smooth(280, 900, Math.abs(v))); D.i = clamp(to, 0, D.L.length - 1); const m = D.i - i0, rest = to - D.i; outTurn(k, m, Math.abs(m) > 1e-6 ? Math.abs(dy) : 0);
+    const to = i0 + dy * mixv(1 / D.px, 1 / 4.8, smooth(280, 900, Math.abs(v))); D.i = clamp(to, 0, D.L.length - 1); const m = D.i - i0, rest = to - D.i; if (dialCard() !== D.c0) D.c0 = null; outTurn(k, m, Math.abs(m) > 1e-6 ? Math.abs(dy) : 0);
     D.h.push([t, D.i]); if (D.h.length > 40) D.h.splice(0, 20); if (rest) { D.over += Math.abs(dy); flyWall(k, dy); } else D.over = 0; if (Math.round(D.i) !== w && D.cs < 24) { if (FLY.g >= .2) sfxPass(); vibe(4); } if (m) tuneHiss(k, Math.min(Math.abs(m) * .8, Math.abs(dy) * .2)); return [0, rest && !m ? 0 : dy];
   }
   // 每一格：位置跟著轉到第幾張走。慢的時候一張一張卡進去；快的時候走直線，不在一張張之間左右晃
   function dialMove(dt, now) {
     const D = DIAL, L = D.L, k = 'p' + D.k, p = state.p; D.s += ((now - D.t > 150 ? Math.round(D.i) : D.i) - D.s) * (1 - Math.exp(-dt * (now - D.t > 150 ? 14 : 60)));
     D.cs += (Math.abs(D.i - (D.j ?? D.i)) / dt - D.cs) * (1 - Math.exp(-dt * 10)); D.j = D.i; const u = Math.floor(D.s), a = L[u], b = L[Math.min(L.length - 1, u + 1)], f = D.s - u, s = smooth(0, 1, f), q = smooth(7, 20, D.cs), e = 1 - Math.exp(-dt * mixv(20, 32, q)), was = p[D.k];
-    for (const x of AXES) p[x] += (mixv(mixv(a['p' + x], b['p' + x], s), x === D.k ? mixv(a[k], b[k], f) : D.at[x], q) - p[x]) * e; state.spin[D.k] -= (p[D.k] - was) * 4.2;
+    p[D.k] += (mixv(a[k], b[k], mixv(s, f, q)) - p[D.k]) * e; { const rs = now - D.t > 150, rc = L[Math.round(D.s)]; for (const o of AXES) if (o !== D.k) { if (rs) D.cam[o] = p[o] += (rc['p' + o] - p[o]) * (1 - Math.exp(-dt * 10)); else p[o] += (D.cam[o] - p[o]) * e; } } state.spin[D.k] -= (p[D.k] - was) * 4.2;
   }
   // 放手：停在看到的那張。手指還很快才多滑幾張；推了超過 6 px 就一定換一張，不彈回原地；到底了還往外推，就在旁邊挑一張沒聽過的
-  function dialLet(t) {
+  function dialLet(t, wheel) {
     const D = DIAL, L = D.L, n = L.length - 1, p = state.p; { const at = T => { let v = null; for (const h of D.h) if (h[0] <= T) v = h[1]; return v; }, a = at(t - 200), b = at(t - 80); if (a !== null && Math.abs(b - a) * D.px < 2 && Math.abs(D.i - b) < .5) { D.run -= (D.i - b) * D.px; D.i = b; D.sv = 0; } }   // 停穩了才放手：手指離開時滾的那幾 px 不算
     const i0 = D.i, v = t - D.t > 70 ? 0 : D.sv, kick = RM_FX || Math.abs(v) < 420 ? 0 : clamp((Math.abs(v) - 420) / 150, 0, 6) * Math.sign(v); D.on = false; let j = clamp(Math.round(D.i + kick), 0, n), c = L[j];
-    if (c === D.c0 && Math.abs(D.run) >= 6 && !D.over) c = L[j = clamp(j + Math.sign(D.run), 0, n)]; if (D.over > 30) { const o = flyNear(p.x, p.y, p.z, 1, i => FLY.heard.has(i))[0]; if (o) c = CARDS[o.i]; }
-    D.rem = FLY.hold && Math.abs(i0 - j) < 1 ? i0 - j : 0; D.i = D.s = j; D.c = c; D.keep = !kick && L[j] === c; D.run = D.over = 0; const d = distP(c); if (FLY.at === c) { if (d > .001) FLY.goal = { c, k: 8, d0: 1 }; if (state.radio && !playing && (AIR.said === c || AIR.dead || !state.audioOn)) radioNext(state.audioOn ? RADIO_GAP_MS : RADIO_MUTE_MS); return; }
-    setTimeout(() => { if (FLY.goal?.c === c || FLY.at === c) homePlan(c); }, 50); if (!FLY.ok[c.i]) FLY.xtra = c.i; FLY.goal = { c, k: kick ? 3.4 : 7, d0: Math.max(.01, d) }; if (OUT.on) { tabWait(c).then(n => thumbGet(n, 24)); setTimeout(() => { if (FLY.goal?.c === c || FLY.at === c) picAhead(c); }, 220); }
+    if (c === D.c0 && !FLY.hold && Math.abs(D.run) >= (wheel ? .5 : 6) && !D.over) c = L[j = clamp(j + Math.sign(D.run), 0, n)]; if (D.over > 30) { const o = flyNear(p.x, p.y, p.z, 1, i => FLY.heard.has(i))[0]; if (o) { c = CARDS[o.i]; const e = L.indexOf(c); if (e >= 0) j = e; else if (j) { L.push(c); j++; } else L.unshift(c); } }
+    D.rem = FLY.hold && Math.abs(i0 - j) < 1 ? i0 - j : 0; D.i = D.s = j; D.c = c; D.own = true; D.keep = !kick && L[j] === c; D.run = D.over = D.cs = 0; const d = distP(c); if (FLY.at === c) { if (d > .001) FLY.goal = { c, k: 8, d0: 1 }; if (state.radio && !playing && (AIR.said === c || AIR.dead || !state.audioOn)) radioNext(state.audioOn ? RADIO_GAP_MS : RADIO_MUTE_MS); return; }
+    setTimeout(() => { if (FLY.goal?.c === c || FLY.at === c) homePlan(c); }, 50); if (!FLY.ok[c.i]) FLY.xtra = c.i; FLY.goal = { c, k: kick ? 3.4 : 11, d0: Math.max(.01, d), a: i0, b: j, L }; if (OUT.on) { tabWait(c).then(n => thumbGet(n, 24)); setTimeout(() => { if (FLY.goal?.c === c || FLY.at === c) picAhead(c); }, 220); }
   }
   // 往那個方向的下一張（方向鍵、點輪子旁的字）；還沒飛到又按，就從正要去的那張接著往前
   const stepTo = () => FLY.trip?.step ? FLY.trip.c : null;
@@ -1486,7 +1494,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
         const h = FLY.hold && OUT.snd && DIAL.k, w0 = h && p[h]; p.x += (G.c.px - p.x) * e; p.y += (G.c.py - p.y) * e; p.z += (G.c.pz - p.z) * e; if (h) state.spin[h] -= (p[h] - w0) * 4.2; if (d < .05) { p.x = G.c.px; p.y = G.c.py; p.z = G.c.pz; FLY.goal = null; if (FLY.at !== G.c) flyArrive(G.c); } }
     }
     const mx = p.x - o.x, my = p.y - o.y, mz = p.z - o.z, jump = Math.hypot(mx, my, mz) > 30 ? 0 : 1, k = 1 - Math.exp(-dt * 12), vx = mx / dt * jump, vy = my / dt * jump, vz = mz / dt * jump; o.x = p.x; o.y = p.y; o.z = p.z; FLY.dx += (vx - FLY.dx) * k; FLY.dy += (vy - FLY.dy) * k; FLY.dz += (vz - FLY.dz) * k; FLY.sp += (Math.hypot(vx, vy, vz) - FLY.sp) * k; if (FLY.sp < .05) FLY.sp = 0;
-    if (mx || my || mz) { if (jump) flyHiss(mx, my, mz, dt); for (const k of AXES) WHEELS[k]?.draw(); lastTurn = now; scheduleUpdate(); if (FLY.at && distP(FLY.at) > .25 * Math.max(1, FLY.q)) flyLeave(); }
+    if (mx || my || mz) { if (jump) flyHiss(mx, my, mz, dt); for (const k of AXES) WHEELS[k]?.draw(); lastTurn = now; scheduleUpdate(); } if (FLY.at && (distP(FLY.at) > .25 * Math.max(1, FLY.q) || (DIAL.on && dialCard() !== FLY.at))) flyLeave();
   }
   // 調頻聲：放手後滑行、遠飛都照轉輪子那樣響；拖畫面、點一張飛過去只有很輕的嘯聲（雜訊由 airTick 照遠近給）
   function flyHiss(mx, my, mz, dt) {
@@ -1505,7 +1513,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   const wayAt = (T, u) => AXES.map((k, j) => mixv(T.a[k], T.c['p' + k], ease2(clamp((u - T.leg[j][0]) / T.leg[j][1], 0, 1))));
   // 飛去某一張。近的直接過去；遠的（骰子、搜尋、RADIO 換台）先拉遠看到整片星圖，再俯衝下去。手機開不了 3D：外面沒有東西可看，遠近都直接過去
   function flyTo(c, o = {}) {
-    flyWake(); OUT.on = OUT.far = false; OUT.to = -1; const p = state.p, d = distP(c), far = !RM_FX && THREE_OK && (o.far ?? d > 26), g0 = FLY.g; FLY.v.x = FLY.v.y = FLY.v.z = 0; flyLeave(); if (!FLY.ok[c.i]) FLY.xtra = c.i; tabNeed(c); setTimeout(() => { if (FLY.trip?.c === c) picAhead(c); }, 60); setTimeout(() => { if (FLY.trip?.c === c) homePlan(c); }, 110);
+    flyWake(); DIAL.own = false; OUT.on = OUT.far = false; const p = state.p, d = distP(c), far = !RM_FX && THREE_OK && (o.far ?? d > 26), g0 = FLY.g; if (!far || OUT.to !== 1) OUT.to = -1; FLY.v.x = FLY.v.y = FLY.v.z = 0; flyLeave(); if (!FLY.ok[c.i]) FLY.xtra = c.i; tabNeed(c); setTimeout(() => { if (FLY.trip?.c === c) picAhead(c); }, 60); setTimeout(() => { if (FLY.trip?.c === c) homePlan(c); }, 110);
     let done; const r = new Promise(x => { done = x; }), m = !far && FLY.g < .05 ? NODES.get(c.i) : null; FLY.trip = { u: 0, e: 0, from: m ? { x: m.sx - VW.cx, y: m.sy - VW.cy, s: m.sz } : null, c, a: { ...p }, t0: performance.now(), far, u0: far && g0 > .5 ? .3 : 0, ms: RM_FX ? 260 : far ? 2700 : clamp(560 + d / FLY.q * 48, 640, 1500), d, done, g0 }; traveling = true; travelDest = c;
     if (far) {   // 三顆輪子依序轉過去（能量→質地→溫度，照前一版），前後疊一點點；差不多的那一軸不佔時間
       const T = FLY.trip, D = AXES.map(k => Math.abs(c['p' + k] - p[k])), sum = D.reduce((s, v) => s + (v > 2 ? 14 + v : 0), 0); let at = T.u0 ? .32 : .17; const all = .57 - at;
@@ -1516,7 +1524,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   function flyTrip(now) {
     const T = FLY.trip, u = clamp(T.u0 + (now - T.t0) / T.ms, 0, 1), p = state.p, e = ease(u), E = T.far && wayAt(T, u);
     T.u = u; T.e = e; AXES.forEach((k, j) => { p[k] = E ? E[j] : mixv(T.a[k], T.c['p' + k], e); });
-    if (RM_FX) FLY.g = 0; else outGo(T.far && u < .585 ? 1 : 0, FLY.dt, .9, T.far ? 1.12 : Math.min(.9, T.ms / 1000)); if (!T.far) FLY.lift = Math.sin(Math.PI * u) * Math.min(.55, T.d / FLY.q / 24);
+    if (RM_FX) FLY.g = 0; else { outGo(T.far && u < .585 ? 1 : 0, clamp((now - (T.pt || T.t0)) / 1000, .001, 1), .9, T.far ? clamp((1 - u) * T.ms / 1000, .5, 1.12) : Math.min(.9, T.ms / 1000)); T.pt = now; } if (!T.far) FLY.lift = Math.sin(Math.PI * u) * Math.min(.55, T.d / FLY.q / 24);
     if (u >= 1 && FLY.g === 0) { FLY.trip = null; FLY.lift = 0; p.x = T.c.px; p.y = T.c.py; p.z = T.c.pz; flyArrive(T.c); T.done(true); }
   }
   // 停穩在一張上
@@ -1624,19 +1632,20 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     const q = FLY.q * (1 + FLY.lift), lens = Math.pow(LENS, Math.pow(FLY.g, 1.4)), nbA = 1 - smooth(.12, .5, FLY.g);
     // 換焦點：新的那張要近一成多才換，免得兩張中間一直跳
     const T = FLY.trip && !FLY.trip.far ? FLY.trip : null, top = FLY.g > .4 && FLY.sp > 10 && !FLY.at && L.slice(0, 6).find(o => THUMB.get(o.i)?.ok || PICS.get(o.i)?.ok) || L[0], cur = FLY.f && L.find(o => o.i === FLY.f.i);
-    if (T) { if (T.u > .3 && FLY.f !== T.c) flyFocus(T.c); } else if (DIAL.on && !FLY.at) { const D = DIAL, j = Math.round(D.i), c = D.cs < 20 ? D.L[j] : [0, 1, -1, 2, -2].map(o => D.L[j + o]).find(c => c && (THUMB.get(c.i)?.ok || PICS.get(c.i)?.ok)) || D.L[j]; if (c !== FLY.f && (D.cs < 20 || now - FLY.ft > 70)) { const was = FLY.f; FLY.ft = now; flyFocus(c); if (was && FLY.g > .4) wakeAdd(was, now); } if (FLY.f && !L.some(o => o.i === FLY.f.i)) L.push({ i: FLY.f.i, d: distP(FLY.f) }); }   // 撥輪：轉到第幾張就是哪一張
+    if (T) { if (T.u > .3 && FLY.f !== T.c) flyFocus(T.c); } else if (!FLY.at && (DIAL.on || (DIAL.keep && FLY.goal?.c === DIAL.c))) { const D = DIAL, j = Math.round(D.i), c = D.cs < 20 ? D.L[j] : [0, 1, -1, 2, -2].map(o => D.L[j + o]).find(c => c && (THUMB.get(c.i)?.ok || PICS.get(c.i)?.ok)) || D.L[j]; if (c !== FLY.f && (D.cs < 20 || now - FLY.ft > 70)) { const was = FLY.f; FLY.ft = now; flyFocus(c); if (was && FLY.g > .4) wakeAdd(was, now); } if (FLY.f && !L.some(o => o.i === FLY.f.i)) L.push({ i: FLY.f.i, d: distP(FLY.f) }); }   // 撥輪：轉到第幾張就是哪一張
+    else if (FLY.goal?.L && !FLY.at) { const o = FLY.goal, j = Math.round(mixv(o.b, o.a, Math.min(1, distP(o.c) / o.d0))), c = j === o.b ? o.c : o.L[j] || o.c; if (c !== FLY.f && (c === o.c || now - FLY.ft > 45)) { const was = FLY.f; FLY.ft = now; flyFocus(c); if (was && FLY.g > .4) wakeAdd(was, now); } if (FLY.f && !L.some(x => x.i === FLY.f.i)) L.push({ i: FLY.f.i, d: distP(FLY.f) }); }   // 放手後照那一排往前數
     else if (!FLY.at && !FLY.over && (FLY.g < .35 || FLY.path.length || !FLY.trip) && (!cur || top.d < cur.d * .87 || (FLY.g > .5 && FLY.sp > 10 && top.i !== FLY.f.i && now - FLY.ft > 60))) { const was = FLY.f; FLY.ft = now; flyFocus(CARDS[top.i]); if (was && FLY.g > .4) wakeAdd(was, now); }   // 在外面轉：經過一張換一張
     if (FLY.g > .2 && !FLY.at && FLY.sp > 3) { starHot(L, now); if (now - FLY.ta > 70) { FLY.ta = now; if (DIAL.on) { const D = DIAL, s = Math.sign(D.sv) || 1, j = Math.round(D.i + s * D.cs * .3); for (let o = 0; o < 4; o++) { const c = D.L[j + s * o]; if (c) tabWait(c).then(c => thumbGet(c, 14)); } } else for (const k of [.3, .55]) for (const o of flyNear(p.x + FLY.dx * k, p.y + FLY.dy * k, p.z + FLY.dz * k, 2)) tabWait(CARDS[o.i]).then(c => thumbGet(c, 14)); } }
-    const F = FLY.f, fd = F ? distP(F) / FLY.q : 9, wf = Math.exp(-((fd / 1.5) ** 2)), G = FLY.goal, Tf = FLY.trip?.far && FLY.trip.u > .68 && FLY.trip, dock = FLY.at || (Tf ? Tf.c : G && FLY.g > .05 && distP(G.c) < 1.3 * FLY.q ? G.c : null), still = dock && !FLY.over && FLY.g < .6;   // dock：停穩的那張；還在飛進來的路上，就先替要停的那張排好
+    const F = FLY.f, fd = F ? dialD(F) / FLY.q : 9, wf = Math.exp(-((fd / 1.5) ** 2)), G = FLY.goal, Tf = FLY.trip?.far && FLY.trip.u > .68 && FLY.trip, dock = FLY.at || (Tf ? Tf.c : G && FLY.g > .05 && distP(G.c) < 1.3 * FLY.q ? G.c : null), still = dock && !FLY.over && FLY.g < .6;   // dock：停穩的那張；還在飛進來的路上，就先替要停的那張排好
     // calm：圍過來的程度（0 散開、1 圍好）；idle：停久了整片輕輕晃，看得出前後
     if (still && FLY.homeOf !== dock) { const H = flyNear(dock.px, dock.py, dock.pz, NEAR); FLY.homeOf = dock; FLY.home = flyHome(H, dock, Math.max(H[H.length - 1].d, H.length < NEAR ? 9 : 0, 1.5) / 6.9); }   // 照目的地那一圈的大小排一次就好，中途不重排（重排會有封面瞬間換邊）
     FLY.calm = still ? (RM_FX ? 1 : Math.min(1, FLY.calm + dt * 1.5)) : RM_FX ? 0 : Math.max(0, FLY.calm - dt * 3); FLY.idle = still && FLY.at && !RM_FX ? Math.min(1, FLY.idle + dt * .4) : Math.max(0, FLY.idle - dt * 2.5);
     FLY.sx = Math.sin(now / 2300) * .55 * FLY.idle; FLY.sy = Math.cos(now / 3100) * .36 * FLY.idle; const keep = new Set(), rest = smooth(0, 1, FLY.calm); if (THREE_OK) flyCam(now);
-    let nNew = 2, nImg = 2, nTh = 2; const pre = !OUT.far && dock && FLY.g > .05 && FLY.g < .85 && !(FLY.trip && FLY.trip.u < .6);
+    let nNew = FLY.pver !== FLY.ver || (FLY.at && FLY.calm >= 1) ? 26 : 2, nImg = nNew, nTh = 2; FLY.pver = FLY.ver; const pre = !OUT.far && dock && FLY.g > .05 && FLY.g < .85 && !(FLY.trip && FLY.trip.u < .6);
     for (const o of L) {
-      const c = CARDS[o.i], isF = c === F, h = rest > 0 && !isF && FLY.home?.get(o.i), Z = (p.z - c.pz) / q; if (Z < -FOC * .62 && !h) continue;
-      const s = FOC / (FOC + Math.max(Z, -FOC * .62)), w = Math.exp(-((o.d / FLY.q / 1.5) ** 2)), birth = smooth(0, .34, 1 - o.d / R); let X = ((c.px - p.x) / q + FLY.sx * Z / FOC) * U * s, Y = ((c.py - p.y) / q + FLY.sy * Z / FOC) * U * s;
-      if (!isF) { const r = Math.hypot(X, Y) || 1, k = wf * 1.9 * U * Math.exp(-r / (3.4 * U)) / r; X += X * k; Y += Y * k * .8; }   // 中間那張變大，旁邊的讓開一點
+      const c = CARDS[o.i], isF = c === F, h = rest > 0 && !isF && FLY.home?.get(o.i), n0 = NODES.get(o.i), pin = isF && dialing() ? 1 : 0, pn = n0 ? (n0.pn = RM_FX ? pin : (n0.pn || 0) + (pin - (n0.pn || 0)) * (1 - Math.exp(-dt * 18))) : pin, pk = DIAL.k, od = pn > .01 ? mixv(o.d, Math.abs(p[pk] - c['p' + pk]), pn) : o.d, nr = isF && OUT.on ? mixv(1, Math.min(1, 1.2 * FLY.q / (od || 1)), OUT.far ? 1 : pn) : 1, Z = (p.z - c.pz) * nr / q * (pk === 'z' ? 1 : 1 - pn); if (Z < -FOC * .62 && !h) continue;
+      const s = FOC / (FOC + Math.max(Z, -FOC * .62)), w = Math.exp(-((od * nr / FLY.q / 1.5) ** 2)), birth = smooth(0, .34, 1 - od * nr / R); let X = ((c.px - p.x) * nr / q + FLY.sx * Z / FOC) * U * s, Y = ((c.py - p.y) * nr / q + FLY.sy * Z / FOC) * U * s;
+      if (pn > .01) { if (pk !== 'x') X *= 1 - pn; if (pk !== 'y') Y *= 1 - pn; } if (!isF || pn > .01) { const r = Math.hypot(X, Y) || 1, k = (1 - pn) * wf * 1.9 * U * Math.exp(-r / (3.4 * U)) / r; X += X * k; Y += Y * k * .8; }   // 中間那張變大，旁邊的讓開一點
       let size = U * 2.5 * s * (1 + .92 * w) * (.35 + .65 * birth), al = Math.min(1, birth * 2.5) * (Z < -2.2 ? 1 - smooth(2.2, 4.2, -Z) : 1), sh = isF ? 0 : clamp(.04 + Z * .06 + (1 - w) * .1 + (1 - birth) * .5, 0, .8);
       if (h) { X = mixv(X, h.x + FLY.sx * (h.z + 1.5) * U * .16, rest); Y = mixv(Y, h.y + FLY.sy * (h.z + 1.5) * U * .16, rest); size = mixv(size, h.r * 2, rest); al = mixv(al, 1, rest); sh = mixv(sh, .06 + Math.max(0, h.z) * .05, rest); }
       else if (!isF && rest > 0) { al *= 1 - rest * (Z < 0 || (Y > U * 1.4 && Math.abs(X) < Math.min(186, VW.W * .48)) ? 1 : .45); sh = mixv(sh, Math.max(sh, .5), rest); }   // 其他的退到後面；字後面跟貼在眼前的整張讓開
@@ -1646,7 +1655,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
       if (isF) { if (FLY.g > 0) { size = Math.min(size, (FLY.fs || 1e9) * (OUT.far ? 1 : 1 + 8 * dt)); if (THREE_OK) { const u = !OUT.far && !FLY.over && !(FLY.trip?.u < .6) ? smooth(.55, 1, FLY.g) : smooth(.3, .7, FLY.g); AIM.up += (u - AIM.up) * (RM_FX ? 1 : 1 - Math.exp(-dt * 40)); Y -= (size / 2 + 25) * AIM.up; } const y0 = Y; Y = Math.max(Y, mixv(Y, 38 + size / 2 - VW.cy, smooth(.05, .3, FLY.g))); { const k = smooth(0, size * .6, Y - y0); if (!k && AIM.sk < .02) AIM.side = X > 0 ? -1 : 1; AIM.sk += (k - AIM.sk) * (RM_FX ? 1 : 1 - Math.exp(-dt * 8)); X += AIM.side * (size / 2 + 18) * AIM.sk * smooth(0, .3, FLY.g); } } else AIM.up = AIM.sk = 0; FLY.fs = size; }   // 往外飛只會變小；小封面浮在亮點上面，也不躲到按鈕列後面（太靠上就讓到旁邊）
       if (!isF) al *= nbA; if ((al < .02 && !(pre && (FLY.home?.has(o.i) || !FLY.home))) || Math.abs(X) > VW.W / 2 + U * 3 || Y < -VW.cy - U * 3 || Y > VW.H - VW.cy + U * 3) continue;
       if (!isF && OUT.far && THREE_OK && FLY.sp > 25 && !NODES.has(o.i)) continue;   // 正要飛出去：原本圍著的縮回去就好，不再添新的
-      if (!isF && !NODES.has(o.i) && nNew-- <= 0) continue; const m = nodeFor(c); keep.add(o.i); tabNeed(c);
+      if (!isF && !NODES.has(o.i) && nNew-- <= 0) continue; const m = nodeFor(c); if (!n0) m.pn = pn; keep.add(o.i); tabNeed(c);
       if (!m.pic && (isF || nImg > 0)) { const im = FLY.g > .45 && !PICS.get(o.i)?.ok ? null : FLY.sp < 70 || isF || PICS.has(o.i) ? picGet(c, isF) : null; if (im) { nImg--; m.pic = true; m.d.insertBefore(im, m.sh); setTimeout(() => m.d.classList.add('has'), 240); } else if (!m.th && FLY.g > .12 && (isF || nTh > 0) && (FLY.path.length || !FLY.trip)) { if (!THUMB.has(c.i)) nTh--; const t = thumbGet(c, isF ? 10 : 7); if (t) { nImg--; m.th = true; m.d.insertBefore(t.cloneNode(), m.sh); m.d.classList.add('has'); } } }
       m.sx = VW.cx + X; m.sy = VW.cy + Y; m.sz = size; m.d.style.transform = `translate3d(${m.sx.toFixed(2)}px,${m.sy.toFixed(2)}px,0) scale(${(size / VW.B).toFixed(4)})`;
       const op = al.toFixed(2), sv = sh.toFixed(2), z = go ? 910 : isF ? 900 : Math.round(s * 100 + w * 200) + (h && rest > .5 ? 300 : 0); if (m.op !== op) m.d.style.opacity = m.op = op; if (m.sv !== sv) m.sh.style.opacity = m.sv = sv; if (Math.abs(m.z - z) > 3) m.d.style.zIndex = m.z = z; if (m.f !== isF) { m.f = isF; m.d.classList.toggle('f', isF); }
@@ -1686,7 +1695,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     if (F.fast !== FLY.sp > 12) el.lay.classList.toggle('fast', F.fast = FLY.sp > 12);
     const gp = smooth(.12, .75, FLY.g); el.plate.classList.toggle('by', !FLY.over && (FLY.g > .3 ? FLY.path.length > 0 || !FLY.trip : FLY.at === FLY.f || (FLY.sp < 40 && fd < 2.6))); el.plate.classList.toggle('out', FLY.g > .3); { const dy = Math.round(gp * (VW.H - 46 - VW.cy - VW.U * 2.4 - 9)); if (el.plate.dy !== dy) { el.plate.dy = dy; el.plate.style.transform = `translate(-50%,${dy}px)`; } }
     // 往哪邊飛，那一邊的字亮起來
-    const v = { r: FLY.dx, l: -FLY.dx, d: FLY.dy, u: -FLY.dy, f: -FLY.dz, b: FLY.dz }, big = Math.max(...Object.values(v)); for (const k in v) { const on = !FLY.trip?.far && FLY.g < .2 && v[k] > 5 && v[k] > big * .5; if (el.ed[k].on !== on) { el.ed[k].on = on; el.ed[k].classList.toggle('on', on); } }
+    const dk = dialing() && DIAL.k, v = { r: FLY.dx, l: -FLY.dx, d: FLY.dy, u: -FLY.dy, f: -FLY.dz, b: FLY.dz }; if (dk) for (const k in v) if (!({ x: 'rl', y: 'du', z: 'fb' })[dk].includes(k)) v[k] = 0; const big = Math.max(...Object.values(v)); for (const k in v) { const on = !FLY.trip?.far && FLY.g < .2 && v[k] > 5 && v[k] > big * .5; if (el.ed[k].on !== on) { el.ed[k].on = on; el.ed[k].classList.toggle('on', on); } }
   }
 
   // ── 訂位（2026-12-23 店主：「轉頻道的時候可以有個亮點座標移動　很像是飛船要訂位目標」）──
