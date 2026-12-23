@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalize, titleMatch, OTHER_WORK } from '../spotify-fill-20261106/match.mjs';
+import { normalize, titleMatch, OTHER_WORK, nameVariants } from '../spotify-fill-20261106/match.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const ROOT = path.resolve(D, '..', '..');
 const OUT = D + 'identify-romaji.jsonl';
@@ -24,6 +24,7 @@ if (process.argv.includes('--merge')) {
 }
 
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+const aliases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/artist-romanization.json'), 'utf8')).entries || {};
 const KANA = /[\u3040-\u30ff]/, HANGUL = /[\uac00-\ud7af]/;
 const status = fs.readFileSync(path.join(ROOT, 'card-preview-status.js'), 'utf8');
 const cardIdOf = (a, b) => ((a || '') + '|' + (b || '')).toLowerCase().replace(/\//g, '-').trim();
@@ -158,6 +159,12 @@ for (const { c, ids, cands } of todo) {
     const col = (tl?.results || []).find(x => x.wrapperType === 'collection' && String(x.collectionId) === cid);
     const tracks = appleTracks(tl?.results, cid);
     if (!col || !tracks.length) continue;
+    // 12-23 首跑：19 張裡 18 張是同名不同藝人（Kiryu《曼珠沙華》、ARK BRASS《展覧会の絵》、卡拉 OK）→ 藝人要對得上，
+    // 條碼來源的另可用 Deezer 端藝人（同一個商品）；都不符就不收
+    const names = nameVariants(c.artist, aliases);
+    const dzArtists = (r0?.cands || []).filter(x => String(x.collectionId) === cid).map(x => x.dz?.artist).filter(Boolean);
+    const artistOk = names.has(normalize(col.artistName)) || (src === 'upc' && dzArtists.some(a => names.has(normalize(a))));
+    if (!artistOk) { out.tried[out.tried.length - 1].drop = 'artist-differs: ' + col.artistName; continue; }
     const why = ['romaji-bridge', 'identify-cand-' + (src || 'search'), 'title-' + tm, 'storefront-' + sf];
     if (c.year && yearOf(col.releaseDate) && yearOf(col.releaseDate) < c.year - 1) why.push(`year ${yearOf(col.releaseDate)}<${c.year}`);
     if (normalize(col.artistName) !== normalize(c.artist)) why.push('artist-differs');
