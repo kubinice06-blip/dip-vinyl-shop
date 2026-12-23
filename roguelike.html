@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://dipvinyl.tw/roguelike">
 <meta property="og:image" content="https://dipvinyl.tw/og-pvp.png">
 <meta name="twitter:card" content="summary_large_image">
-<script src="dip-cover.js?v=1"></script>
+<script src="dip-cover.js?v=2"></script>
 <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
 <style>
   /* iOS 的 <button> 預設字色是系統藍，沒明寫 color 的按鈕在 iPhone 上會整片變藍 */
@@ -580,11 +580,10 @@
       onAuthStateChanged(auth, u => { if(_authResolve){ _authResolve(u); _authResolve=null; } });
       window.__rogueUser = () => auth.currentUser;
       window.__rogueSignIn = () => signInWithPopup(auth, provider);
-      // 只收乾淨的 https 網址（同 dip-cover.js 的 safe）
-      const cleanCover = u => (typeof u==='string' && /^https:\/\/[^\s"'<>\\`]+$/.test(u) && !/&(#|[a-z\d]+;)/i.test(u)) ? u : '';
+      const cleanCover = u => DipCover.clean(u);
       window.__getMyCollection = async () => {
         const u = auth.currentUser; if(!u) return [];
-        try { const snap = await getDocs(collection(db,'collections',u.uid,'cards')); return snap.docs.map(d=>{ const x={cardId:d.id,...d.data()}, u=x.coverUrl||''; x.coverUrl=/^data:image\/[^\s"<>\\]*$/.test(u)?u:cleanCover(u); return x; }); }
+        try { const snap = await getDocs(collection(db,'collections',u.uid,'cards')); return snap.docs.map(d=>{ const x={cardId:d.id,...d.data()}; x.coverUrl=cleanCover(x.coverUrl); return x; }); }
         catch(e){ return []; }
       };
       const mapGenreIds=['jazz','rock','electronic','soul','hiphop','folk','classical','world','pop','blues'];
@@ -742,7 +741,7 @@ const CFG = {
 const ATTRS = ['classic','obscurity','accessibility'];
 const ATTR_ZH = { classic:'經典', obscurity:'冷門', accessibility:'硬蕊' };
 // 牌上的封面抓剛好夠大的那一檔（同一張牌各處用同一檔，出牌時才不會閃）
-const coverCss = u => String(DipCover.thumb(u, DipCover.px(220))).replace(/'/g,'%27');
+const coverCss = u => DipCover.thumb(DipCover.clean(u), DipCover.px(220)).replace(/'/g,'%27');
 const ATTR_FX_ZH = { classic:'守 +1聲望', obscurity:'挖 +1氣勢', accessibility:'攻 擊中削2氣勢' };
 const ACE_ZH = { hall:'殿堂', pearl:'流亡', heresy:'異端' };
 const COUNTER_SKILL = { classic:'大眾共鳴', obscurity:'品味突襲', accessibility:'降維打擊' };

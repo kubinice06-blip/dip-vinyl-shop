@@ -8,6 +8,7 @@
 //   DipCover.px(cssWidth)     CSS 寬度 → 要抓的像素寬（倍率最多算 2 倍，3 倍螢幕看不出差別）。
 //   DipCover.live             是不是正式站（抽到的卡要不要寫進全站目錄）。
 //   DipCover.safe(url)        只收乾淨的 https 網址，其餘一律當作沒有封面。從資料庫讀封面的地方都先過這一關。
+//   DipCover.clean(url)       同上，另外認得站內自己畫的 data:image（單場對決的盜版盤）；讀唱片櫃與遊戲存檔用。
 (function (root, make) {
   const api = make();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -46,9 +47,10 @@
   }
 
   const safe = url => (typeof url === 'string' && /^https:\/\/[^\s"'<>\\`]+$/.test(url) && !/&(#|[a-z\d]+;)/i.test(url)) ? url : '';
+  const clean = url => (typeof url === 'string' && /^data:image\/[^\s"<>\\]*$/.test(url) && !/&(#|[a-z\d]+;)/i.test(url)) ? url : safe(url);
   const px = cssWidth => Math.round(cssWidth * Math.min(2, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1));
   // 抽到的卡會寫進全站目錄（後台「卡牌校正」的清單）。只有正式站、真的客人抽的才寫：
   // 自動測試、本機與分支預覽都不寫，免得清單被測試卡洗掉。
   const live = typeof location !== 'undefined' && /(^|\.)dipvinyl\.tw$/.test(location.hostname) && !(typeof navigator !== 'undefined' && navigator.webdriver);
-  return { thumb, px, safe, live };
+  return { thumb, px, safe, clean, live };
 });

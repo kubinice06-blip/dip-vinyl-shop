@@ -3489,7 +3489,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
     }
   });
 
-  const esc = (s) => (s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
   async function loadCatalog() {
     const list = document.getElementById('catalogList');
