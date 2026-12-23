@@ -75,7 +75,7 @@ node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
 # 首頁與店內挖寶頁 /records/ 的標題、分享預覽（要排在上面兩頁之後，理由寫在那支裡）
 node scripts/build-home-meta.mjs "$OUT"
 
-# 試玩頁 /play-lab/（類型挑片、猜你喜歡、心情選歌搬進星圖的樣子，評估用）：只有分支預覽才組，正式站（main）不會有
+# 試玩頁 /play-lab/（類型挑片、猜你喜歡、心情選歌改過的樣子，評估用）：只有分支預覽才組，正式站（main）不會有
 if [ -n "${CF_PAGES_BRANCH:-}" ] && [ "$CF_PAGES_BRANCH" != "main" ]; then node scripts/build-play-demo.mjs "$OUT"; fi
 
 # 分支預覽：線上的後端還沒放行預覽網域，直接問會被瀏覽器擋掉（介紹、串流連結、部分封面全空）。

@@ -1,4 +1,4 @@
-// 試玩版 /play-lab/：三個選片玩法搬進星圖的樣子（2026-12-23 評估用）。
+// 試玩版 /play-lab/：三個選片玩法改成邊選邊聽、再接進頻率光譜的樣子（2026-12-23 評估用）。
 // 只有分支預覽會組這一頁（scripts/pages-build.sh），正式站不會有；站上沒有任何入口連過來。
 // 網址不用 /tune 開頭：離線快取把 /tune 開頭的都當成頻率光譜那一頁存。
 // 做法：拿組好的 /tune/ 那一頁，換成「加了掛鉤的星圖引擎副本」，再疊上 play-demo/ 的介面；
@@ -55,7 +55,7 @@ const STEPS = [
  ],
  [
   "if (THREE_OK) renderer.render(scene, camera);\n  }",
-  "if (THREE_OK) renderer.render(scene, camera);\n    SKY.frame?.(now);\n  }"
+  "if (THREE_OK && !SKY.still) renderer.render(scene, camera);\n    SKY.frame?.(now);\n  }"
  ],
  [
   "  function hintFirst() { if (",
@@ -124,6 +124,18 @@ const STEPS = [
  [
   ": flyNear(at.x, at.y, at.z, max)).map(o => CARDS[o.i]); if (FLY.f",
   ": flyNear(at.x, at.y, at.z, maxS)).map(o => CARDS[o.i]); if (FLY.f"
+ ],
+ [
+  "AIR.vo.set(c.i, v); return v;",
+  "AIR.vo.set(c.i, v); SKY.voice?.(c, true); return v;"
+ ],
+ [
+  "  function airKill(v, sec) { AIR.vo.delete(v.c.i);",
+  "  function airKill(v, sec) { AIR.vo.delete(v.c.i); SKY.voice?.(v.c, false);"
+ ],
+ [
+  "k = Math.min(s.length, k + 1); el.ph.innerHTML",
+  "k = Math.min(s.length, k + (SKY.long?.(c) ? 3 : 1)); el.ph.innerHTML"
  ]
 ];
 try {
@@ -131,7 +143,7 @@ try {
   for (const [a, b] of STEPS) { if (s.split(a).length !== 2) throw new Error('引擎對不上：' + a.slice(0, 60)); s = s.replace(a, () => b); }
   let h = fs.readFileSync(path.join(OUT, 'tune/index.html'), 'utf8'); const tag = h.match(/<script src="dip-tune-fly\.js(\?v=\d+)?"><\/script>/)?.[0]; if (!tag) throw new Error('頁面裡找不到引擎的標籤');
   h = h.replace(tag, () => '<link rel="stylesheet" href="/play-lab/sky.css"><script src="/play-lab/near.js"></script><script src="/play-lab/mood-core.js"></script><script src="/play-lab/sky.js"></script><script src="/play-lab/engine.js"></script>')
-    .replace(/<title>[^<]*<\/title>/, () => '<title>試玩：三個玩法搬進星圖</title>\n  <meta name="robots" content="noindex,nofollow">\n  <script>(() => { if (!location.hash) history.replaceState(history.state, "", location.pathname + location.search + "#tune"); for (const k of ["pushState", "replaceState"]) { const f = history[k].bind(history); history[k] = (s, t, u) => { if (u != null) { const x = new URL(u, location.origin); if (x.pathname === "/tune/" || x.pathname === "/tune") u = "/play-lab/" + location.search; } return f(s, t, u); }; } })();</script>')
+    .replace(/<title>[^<]*<\/title>/, () => '<title>試玩：三個選片玩法</title>\n  <meta name="robots" content="noindex,nofollow">\n  <script>(() => { if (!location.hash) history.replaceState(history.state, "", location.pathname + location.search + "#tune"); for (const k of ["pushState", "replaceState"]) { const f = history[k].bind(history); history[k] = (s, t, u) => { if (u != null) { const x = new URL(u, location.origin); if (x.pathname === "/tune/" || x.pathname === "/tune") u = "/play-lab/" + location.search; } return f(s, t, u); }; } })();</script>')
     .replace(/<link rel="canonical"[^>]*>/, '');
   // 心情選歌的出題、判定、抽卡：照抄首頁現成那一段
   const i = h.indexOf('const DipMood = (() => {'), z = h.indexOf('  })();', i) + 7; if (i < 0 || z < 7) throw new Error('找不到心情選歌那一段');
