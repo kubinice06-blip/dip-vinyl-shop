@@ -933,3 +933,20 @@
   - 否決：Lucho Bermúdez 2019《Por Siempre, Vol. 4》精選。這張卡四個 Spotify 候選都已否決，等 API 重找。
 - **第三十波**：寫入 **3**，讀回 3/3，**累計 4,979**。
 - sp-mb-artists：14:06 時 260/2,706、命中 87。
+
+## Spotify 自動連結全面稽核結果（w9 起 270 張）與處置（12-23 14:14 UTC）
+- **結果**：judge 接受 269，反方推翻 2，最後通過 267，不通過 3（1.1%）。與 05:00 抽查的 1% 同一水準。
+- **處置**：記在 `sp-audit-fix2.json`，執行紀錄 `sp-audit-fix2-log.json` 含寫入前的值、可還原。寫入後隔 90 秒讀回，三張都對。
+  - **Django Reinhardt《The Great Artistry of Django Reinhardt》（1953）→ 換連結**
+    - w26 經 ListenBrainz 連到 2006 版 17 軌：1953 Clef 原盤 8 首，後面混入 9 首 1937–49 舊錄音。是公版合輯，同 MJQ《Django》前例。
+    - 主線抓 ListenBrainz 對到的另外 6 個曲目 ID 的公開曲目頁，追到 2010 版 `1MVDnoyB7FvuxoVW0raJkU`：恰好原盤 8 首（Nuages … Manoir de mes rêves），台灣可播。已改連。
+  - **Jerry Butler《He Will Break Your Heart》（1960）→ 撤連結**
+    - w14 從藝人頁連到的同名 15 軌標 1960，但收〈Moon River〉〈Make It Easy on Yourself〉〈I Stand Accused〉等 1961–65 年歌，是精選。
+    - KV 原本無鍵，封面是 w14 寫的精選封面 → 改回上架時的 CAA 原版封面（`batch-progress/c96/covers.json`）。
+    - 他在截斷名單上，12-24 起 API 列目錄時再找原盤。
+  - **Abdel Halim Hafez《Ya Malekan Kalby》（1973）→ 主線改判保留**
+    - 反方說原 LP 只有一首，這張是 5 軌拼盤。
+    - 但卡片自己的 Apple 試聽來源（843513496，℗1991 Sout El Phan）就是同一張 5 軌版：30.3 分鐘的〈Ya Malekan Kalbi〉＝原 LP 全部內容，另 4 首是同一官方廠牌 CD 的加收曲。屬規則 129 的擴充版，不是公版合輯。
+    - 與 Django 案不同：那張另有只收原盤的版本。撤掉的話，連結會和店內試聽不一致。
+- 兩個撤下的 ID 都記成 `prev:` 主線否決。w31 試跑計畫 0 張，確認不會被配回。
+- **累計**：寫入 4,979 次。稽核撤回共 3 張（05:00 那次撤 2：Orhan Gencebay、Big Bill Broonzy；這次撤 1：Jerry Butler），換連結 1 張（Django）。

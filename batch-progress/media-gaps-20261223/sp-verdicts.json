@@ -7112,5 +7112,1103 @@
  "retro:cover6:ludovic morlot|john luther adams: become ocean": {
   "verdict": "accept",
   "reason": "這是莫洛指揮西雅圖交響樂團的 Cantaloupe 原版，發行日 2014-09-30 與 Deezer 同版相同，全曲只有一軌，所以被標成單曲，仍是完整專輯。｜反方：原專輯本來就是單一首約 42 分鐘的曲子，Spotify 因此標成單曲；發行日 2014-09-30 符合 Cantaloupe 原版，也列在 Morlot 的藝人頁，確認是西雅圖交響樂團版。"
+ },
+ "audit:cover6:daniel menche|static burn": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 1994 年份都一致，七段同名分軌就是原專輯。｜反方：1994 年同名專輯共 7 軌，對應 MB 與 Apple 原盤的 7 首 Untitled，ListenBrainz 也把原盤錄音對到這張的各 Part，是同一張。"
+ },
+ "audit:cover6:offonoff|boy.": {
+  "verdict": "accept",
+  "reason": "OFFONOFF 2017 年首張正規專輯，收錄 Cigarette、gold 等曲，是同一張，名稱只有大小寫不同。｜反方：2017-07-24 發行、12 首曲目與 MB 的 boy. 完全一致，是同一張專輯。"
+ },
+ "audit:cover6:art ensemble of chicago|reese and the smooth ones": {
+  "verdict": "accept",
+  "reason": "1969 年原版就分兩段，兩軌對應原 LP 的兩面，是同一張。｜反方：1969 年 BYG 原盤只有 A、B 兩面，Spotify 的兩軌 Pt. 1/2 就是這兩面，與 Apple 一致。"
+ },
+ "audit:cover6:mahalia jackson|the power and the glory": {
+  "verdict": "accept",
+  "reason": "1960 年與 Percy Faith 樂團合作的聖詩專輯，12 首曲目與原版一致。｜反方：12 首 Percy Faith 伴奏的聖詩與 1960 年 Columbia 原盤 12 首全對上，不是同名選輯。"
+ },
+ "audit:cover6:johnny osbourne|nightfall": {
+  "verdict": "accept",
+  "reason": "名稱與 1981 年份一致，收錄 Papa Tullo 參與的加長混音曲目，符合原專輯的形制。｜反方：10 軌數位版與 Apple 同一版本，涵蓋 MB 原盤 9 首、多 1 首加收曲；另一張 Nightfall Showcase 不是這次連結的對象。"
+ },
+ "audit:cover6:the frightnrs|more to say versions": {
+  "verdict": "accept",
+  "reason": "2017 年發行的 dub 版本專輯，名稱、年份與曲目都對應。｜反方：2017 年 Daptone 出的 dub 版專輯，11 首 Version 正是 Nothing More to Say 的配套盤，名稱年份都對。"
+ },
+ "audit:cover6:l'indécis|plethoria": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 2017 年份完全一致，是同一張。｜反方：2017 年同名專輯、11 軌，藝人與年份一致，查不到同名的其他作品。"
+ },
+ "audit:cover6:groundation|hebron gate": {
+  "verdict": "accept",
+  "reason": "2002 年專輯，9 首曲目與原版一致。｜反方：2002 年 Young Tree 原版的 9 首曲目完全對得上，是同一張錄音室專輯。"
+ },
+ "audit:cover6:bcalm|close to home": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 2024 年份完全一致，是同一張。｜反方：15 首與 MB 原盤 15/15 對上（Apple 同樣 15 軌），日期也是 2024 年，是同一張。"
+ },
+ "audit:cover6:freddie joachim|beyond the sea of trees": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 2019 年份完全一致，是同一張。｜反方：Jakarta Records 2019-05-24 發行、16 首，與 MB 及 Apple 相符，包含同名曲。"
+ },
+ "audit:cover6:tyreek mcdole|open up your senses": {
+  "verdict": "accept",
+  "reason": "2025 年首張專輯，收錄 The Creator Has a Master Plan 等曲，是同一張。｜反方：2025 年首張專輯 13 軌，收錄 The Creator Has A Master Plan 與 Ugly Beauty 等曲，就是這張原版。"
+ },
+ "audit:cover6:kirinji|fine": {
+  "verdict": "accept",
+  "reason": "キリンジ 2001 年專輯 Fine，ムラサキ☆サンセット、雨は毛布のように等曲目都吻合。｜反方：2001 年第三張專輯 Fine 的 11 首（ムラサキ☆サンセット 到 Music!!!!!!!）完整對上。"
+ },
+ "audit:cover6:kuso gvki|culture": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 2019 年份完全一致，是同一張。｜反方：Block Opera 2019-09-27 的 8 首版本，連結的是錄音室版，不是另一張 Culture (Live) EP。"
+ },
+ "audit:cover6:mad keys|balance": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 2020 年份完全一致，是同一張。｜反方：2020 年同名專輯 11 軌，藝人與年份一致，沒有同名的其他作品。"
+ },
+ "audit:cover6:caldera|sky islands": {
+  "verdict": "accept",
+  "reason": "1977 年 Capitol 發行的第二張專輯，9 首曲目與原版一致。｜反方：1977 年 Capitol 原盤九首曲目（Sky Islands 到 Pescador）依序完全吻合。"
+ },
+ "audit:cover6:blubell|confissões de camarim": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 2016 年份完全一致，是同一張。｜反方：2016 年同名專輯 11 軌，藝人、盤名、年份都一致。"
+ },
+ "audit:cover6:kuniyuki takahashi|feather world": {
+  "verdict": "accept",
+  "reason": "同藝人同名專輯，年份只差一年，屬上架時間差，視為同一張。｜反方：10 首與 MB 原盤 10/10 對上；卡片的 2012 是日本首發，Spotify 的 2013 是歐洲發行日，是同一張。"
+ },
+ "audit:cover6:illa j|yancey boys": {
+  "verdict": "accept",
+  "reason": "2008 年 Delicious Vinyl 首張專輯，曲目吻合。｜反方：2008 年 Delicious Vinyl 原版 14 首與 Apple、Deezer 一致，不是另一張 Instrumentals 版。"
+ },
+ "audit:cover6:lucki|freewave 3": {
+  "verdict": "accept",
+  "reason": "2019 年作品，收錄 Politics、Geek Monster 等曲，是同一張。｜反方：2019-02-15 發行、15 首，與 Apple、Deezer 曲目完全一致。"
+ },
+ "audit:cover6:ø|konstellaatio": {
+  "verdict": "accept",
+  "reason": "Mika Vainio 以 Ø 名義發行的 2014 年專輯，名稱與年份都一致。｜反方：Mika Vainio 以 Ø 名義在 2014 年發行的 Sähkö 專輯，9 首芬蘭文曲名全對上。"
+ },
+ "audit:cover6:philanthrope & devaloop|cloudfiles": {
+  "verdict": "accept",
+  "reason": "同為 2016 年的 Cloudfiles，Spotify 只列主名 Philanthrope，屬掛名差異。｜反方：Spotify 只掛 Philanthrope，但同為 2016-10-28 發行、27 首曲序相同；Deezer 同一張也列了 Devaloop，Apple 則掛兩人，是同一張。"
+ },
+ "audit:cover6:revenge|triumph.genocide.antichrist": {
+  "verdict": "accept",
+  "reason": "加拿大 Revenge 2003 年首張專輯，8 首曲目一致。｜反方：加拿大 Revenge 2003 年首張專輯的 8 首與 Apple 完全一致，是原版。"
+ },
+ "audit:cover6:despise you|west side horizons": {
+  "verdict": "accept",
+  "reason": "1999 年同名發行，大量短曲的 powerviolence 形制吻合，是同一張。｜反方：卡片本身就是這張 1999 年的作品彙整（樂團合輯），Spotify、Apple、Deezer 都只有這同一個 50 軌數位版；與當年樂評說的 62 首有落差，推測是計算或分軌方式不同。"
+ },
+ "audit:cover6:headache|the head hurts but the heart knows the truth": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 2023 年份完全一致，是同一張。｜反方：PLZ Make It Ruins 2023-05-31 的 8 首完整專輯，Apple（掛 Headache & Vegyn）與 Deezer 同樣 8 軌。"
+ },
+ "audit:cover6:mars kumari|i thought i lost you": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 2023 年份完全一致，是同一張。｜反方：13 首與 Apple 版完全相同，包含同名曲；日期差三週只是上架日不同。"
+ },
+ "audit:cover6:cyne|evolution fight": {
+  "verdict": "accept",
+  "reason": "2005 年 City Centre Offices 發行的第二張專輯，曲目吻合。｜反方：2005-08-29 發行、14 首，與 Apple、Deezer 曲目一致。"
+ },
+ "audit:cover6:andi otto|via": {
+  "verdict": "accept",
+  "reason": "2017 年同名專輯，名稱只有大小寫不同。｜反方：2017 年 Pingipung 專輯 11 首與 Apple 一致，不是另一張 Via (Remixes) EP。"
+ },
+ "audit:cover6:rumtum|glue of everything": {
+  "verdict": "accept",
+  "reason": "名稱只有大小寫不同，藝人與 2025 年份一致。｜反方：2025-05-30 發行、10 首，與 Apple、Deezer 完全一致。"
+ },
+ "audit:cover6:charlesthefirst|solus": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與 2021 年份完全一致，是同一張。｜反方：2021-03-05 發行、13 首，與 Apple、Deezer 一致。"
+ },
+ "audit:cover6:glenn astro|homespun": {
+  "verdict": "accept",
+  "reason": "2020 年同名專輯，末軌是數位版加贈曲，主體為原專輯。｜反方：Tartelet 2020-10-23 原版 11 首（含數位限定加收曲），與 Apple、Deezer 一致。"
+ },
+ "audit:cover6:arthur conley|sweet soul music": {
+  "verdict": "accept",
+  "reason": "同名 1967 年專輯，10 首曲目與 Atco 原版一致。｜反方：1967 年 Atco 原專輯，10 首曲序與原版 LP 完全相同，不是精選輯。"
+ },
+ "audit:cover6:yarbrough & peoples|the two of us": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份一致，收〈Don't Stop the Music〉等原專輯曲目。｜反方：1980 年出道專輯，以 Don't Stop The Music 開頭，9 首皆為原專輯曲目。"
+ },
+ "audit:cover6:james brown|slaughter's big rip-off": {
+  "verdict": "accept",
+  "reason": "同一張 1973 年電影原聲專輯，13 首曲目與原版相符。｜反方：1973 年同名電影原聲專輯，13 首從 Slaughter Theme 到 Straight Ahead，與原版一致。"
+ },
+ "audit:cover6:kool & the gang|live at the sex machine": {
+  "verdict": "accept",
+  "reason": "卡片本身就是 1971 年現場專輯，Spotify 為同一張現場錄音。｜反方：卡片本來就是 1971 年的現場專輯，Spotify 這張是同一張現場專輯，11 首曲目相符。"
+ },
+ "audit:cover6:norma jean wright|norma jean": {
+  "verdict": "accept",
+  "reason": "同名 1978 年 Chic 製作專輯，7 首曲目與原版一致。｜反方：1978 年 Chic 製作的首張個人專輯，7 首曲目與原版相同。"
+ },
+ "audit:cover6:unlimited touch|unlimited touch": {
+  "verdict": "accept",
+  "reason": "同名 1981 年 Prelude 首張專輯，8 首曲目為原專輯內容。｜反方：1981 年 Prelude 同名首張專輯共 8 首，Kevorkian 混音只是原版混音者的署名。"
+ },
+ "audit:cover6:the who|a quick one": {
+  "verdict": "accept",
+  "reason": "1966 年原專輯的擴充再版，前十首即原曲目（新混音加紅利曲）。｜反方：這是 1995 年重混擴充版，前 10 首是英版原專輯的同一批錄音，其餘為加收曲，屬同一張專輯。"
+ },
+ "audit:cover6:silkk the shocker|charge it 2 da game": {
+  "verdict": "accept",
+  "reason": "同名 1998 年 No Limit 專輯，曲目與原版相符。｜反方：1998 年 No Limit 原專輯，20 首含 It Ain't My Fault，與原版曲目相符。"
+ },
+ "audit:cover6:c-murder|life or death": {
+  "verdict": "accept",
+  "reason": "同名 1998 年 No Limit 專輯，曲目與原版相符。｜反方：1998 年 No Limit 首張專輯，含短劇共 26 首，是原版曲目。"
+ },
+ "audit:cover6:benny the butcher|burden of proof": {
+  "verdict": "accept",
+  "reason": "同名 2020 年專輯，12 首曲目與原版一致。｜反方：2020 年原專輯 12 首，曲目與客串陣容完全吻合。"
+ },
+ "audit:cover6:yo-yo|make way for the motherlode": {
+  "verdict": "accept",
+  "reason": "同名 1991 年首張專輯，收 Ice Cube 合作曲等原版曲目。｜反方：1991 年首張專輯，含與 Ice Cube 合作的曲目，16 首與原版相符。"
+ },
+ "audit:cover6:ghetts|conflict of interest": {
+  "verdict": "accept",
+  "reason": "同名 2021 年專輯，曲目與原版一致。｜反方：2021 年原專輯標準版 16 首，曲目與客串都相符，不是豪華版或其他作品。"
+ },
+ "audit:cover6:mary mary|thankful": {
+  "verdict": "accept",
+  "reason": "同名 2000 年專輯，收〈Shackles (Praise You)〉等原版曲目。｜反方：2000 年出道專輯，含 Shackles 與 Wade In The Water，14 首是原版曲目。"
+ },
+ "audit:cover6:julia kadel trio|im vertrauen": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份皆一致，為同一張首作。｜反方：2014 年 Blue Note 首張專輯，團名、專輯名、年份都一致，以同名曲開場。"
+ },
+ "audit:cover6:julia kadel trio|über und unter": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份皆一致，僅大小寫差異。｜反方：2016 年第二張 Blue Note 專輯，團名、專輯名、年份都一致，只有大小寫不同。"
+ },
+ "audit:cover6:fire! orchestra|exit!": {
+  "verdict": "accept",
+  "reason": "同名 2013 年專輯，兩段組曲結構與原版相符。｜反方：2013 年 Rune Grammofon 原專輯，兩段組曲結構與原版 LP 相同。"
+ },
+ "audit:cover6:fire! orchestra|ritual": {
+  "verdict": "accept",
+  "reason": "同名 2016 年專輯，五段組曲結構與原版相符。｜反方：2016 年原專輯，五段組曲與 MusicBrainz 的原版曲目一致。"
+ },
+ "audit:cover6:kanda bongo man|zing-zong": {
+  "verdict": "accept",
+  "reason": "同一張 1991 年專輯，僅連字號差異，曲目相符。｜反方：1991 年原專輯，只差一個連字號，9 首是原版曲目。"
+ },
+ "audit:cover6:the cassette|rừng đom đóm": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份完全一致。｜反方：越南樂團 2021 年的同名專輯，曲目是越南語原創曲並收有同名曲。"
+ },
+ "audit:cover6:the cassette|từ vực thẳm đến rìa ánh sáng": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份完全一致，首尾曲呼應專輯名。｜反方：2024 年同名專輯，首尾兩首拆用專輯標題，可確認是同一張。"
+ },
+ "audit:cover6:multicast dynamics|ancient circuits": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份一致，四段式結構相符。｜反方：2020 年四段式氛圍專輯，藝人、專輯名、年份都一致。"
+ },
+ "audit:cover6:multicast dynamics|metamorphosis": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份一致，為同一張 A/B 兩面作品。｜反方：2021 年單張 LP 的 A、B 兩面長曲，藝人、專輯名、年份都一致。"
+ },
+ "audit:cover6:steve spacek|natural sci-fi": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份一致，為同一張 2018 年專輯。｜反方：2018 年 Eglo 原專輯，含人聲客串曲，不是器樂版。"
+ },
+ "audit:cover6:matt martians|the drum chord theory": {
+  "verdict": "accept",
+  "reason": "同名 2017 年專輯，曲目相符。｜反方：2017 年首張個人專輯，只多一首標明 Bonus 的加收曲。"
+ },
+ "audit:cover6:matt martians|the last party": {
+  "verdict": "accept",
+  "reason": "同名 2019 年專輯，曲目相符。｜反方：2019 年原專輯 8 首，收有同名曲，年份日期相符。"
+ },
+ "audit:cover6:fieldwork|door": {
+  "verdict": "accept",
+  "reason": "同一爵士三重奏的 2008 年專輯，名稱與年份一致。｜反方：Iyer、Lehman、Sorey 三重奏 2008 年在 Pi 唱片發行的原專輯。"
+ },
+ "audit:cover6:fieldwork|simulated progress": {
+  "verdict": "accept",
+  "reason": "同一爵士三重奏的 2005 年專輯，名稱與年份一致。｜反方：同一個爵士三重奏 2005 年在 Pi 唱片發行的原專輯，名稱與年份一致。"
+ },
+ "audit:cover6:case|personal conversation": {
+  "verdict": "accept",
+  "reason": "同名 1999 年專輯，收〈Happily Ever After〉等原版曲目。｜反方：R&B 歌手 Case 1999 年專輯，含 Happily Ever After 與 Faded Pictures，是同一張。"
+ },
+ "audit:cover6:blue wednesday|beat tape 2": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份完全一致。｜反方：2016 年 lo-fi 製作人的同名 beat tape 專輯，名稱與年份一致。"
+ },
+ "audit:cover6:case|open letter": {
+  "verdict": "accept",
+  "reason": "同名 2001 年專輯，收〈Missing You〉等原版曲目。｜反方：2001 年專輯，以 Missing You 開頭，是原版曲目。"
+ },
+ "audit:cover6:'t geruis|the kindest encounters": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份一致，僅大小寫差異。｜反方：2025 年同名專輯，藝人、專輯名、年份都一致。"
+ },
+ "audit:cover6:mondo loops|forest tales": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份完全一致。｜反方：2021 年原專輯 13 首，藝人、專輯名、年份都一致。"
+ },
+ "audit:cover6:mondo loops|golden age": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份完全一致。｜反方：2023 年原專輯，收有同名曲，名稱與年份一致。"
+ },
+ "audit:cover6:delayde|finding solitude": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名、年份一致，僅大小寫差異。｜反方：2018 年原專輯，只有藝人名大小寫不同，名稱與年份一致。"
+ },
+ "audit:cover6:delayde|finding solitude 2": {
+  "verdict": "accept",
+  "reason": "即 2020 年續作本身，名稱與年份一致。｜反方：2020 年續作原專輯，名稱與年份一致，不是第一集。"
+ },
+ "audit:cover6:loop guru|amrita (… all these and the japanese soup warriors)": {
+  "verdict": "accept",
+  "reason": "同一張 1995 年專輯，完整副標一致。｜反方：1995 年原專輯，完整副標題一致，曲目與 MusicBrainz 原版相符。"
+ },
+ "audit:cover6:peter broggs|progressive youth": {
+  "verdict": "accept",
+  "reason": "同名 1979 年專輯，曲目為原版內容。｜反方：1979 年首張專輯 10 首，名稱與年份一致，不是精選輯。"
+ },
+ "audit:cover6:mick karn|titles": {
+  "verdict": "accept",
+  "reason": "同名 1982 年首張專輯，9 首曲目與原版一致。｜反方：1982 年首張個人專輯，原版 8 首加 CD 加收曲 The Sound Of Waves。"
+ },
+ "audit:cover6:mick karn|dreams of reason produce monsters": {
+  "verdict": "accept",
+  "reason": "同名 1987 年專輯，8 首曲目與原版一致。｜反方：1987 年原專輯，8 首曲序與原版 LP 完全相同。"
+ },
+ "audit:cover6:johnny cash|with his hot and blue guitar": {
+  "verdict": "accept",
+  "reason": "1957 年 Sun 首張專輯，12 首曲目與原版一致，市場空白交由管線換 ID。｜反方：1957 年 Sun 首張專輯，12 首曲序與原版 LP 相同；市場欄空白只是舊 ID，管線會自動換掉。"
+ },
+ "audit:cover6:j.d. crowe & the new south|j.d. crowe & the new south": {
+  "verdict": "accept",
+  "reason": "同為 1975 年 Rounder 同名專輯，〈Old Home Place〉〈Cryin' Holy〉等 11 首曲目吻合。｜反方：這是 1975 年 Rounder 的同名專輯，11 首曲目與原版完全相同。"
+ },
+ "audit:cover6:helloween|the time of the oath": {
+  "verdict": "accept",
+  "reason": "原版 12 首曲目完整且順序相同，多出的是加長版 bonus 曲，屬同一張專輯。｜反方：前 12 首就是 1996 年原專輯的曲序，20 軌是加了 bonus 曲的擴充版，仍是同一張。"
+ },
+ "audit:cover6:locomotiv gt|locomotiv gt": {
+  "verdict": "accept",
+  "reason": "1971 年首張同名專輯，〈Ezüst nyár〉〈A napba öltözött lány〉等曲目吻合。｜反方：曲目全是 1971 年匈牙利語首張專輯的歌（不是 1974 年英語同名盤），與卡片來源曲目一致。"
+ },
+ "audit:cover6:gentle faith|gentle faith": {
+  "verdict": "accept",
+  "reason": "1976 年同名專輯，藝人、年份與曲目皆相符。｜反方：這是該團唯一一張 1976 年同名專輯，曲目與卡片來源相符。"
+ },
+ "audit:cover6:snoop dogg|tha last meal": {
+  "verdict": "accept",
+  "reason": "2000 年原專輯 19 首，曲目與順序吻合。｜反方：這是 2000 年原專輯，19 軌，曲序相符。"
+ },
+ "audit:cover6:iu|chat-shire": {
+  "verdict": "accept",
+  "reason": "卡片本身就是這張迷你專輯，7 首曲目完全吻合。｜反方：卡片本身就是 2015 年的迷你專輯，Spotify 標成 EP 正確，7 首曲目相符。"
+ },
+ "audit:cover6:willie colón|the hustler": {
+  "verdict": "accept",
+  "reason": "1968 年 Fania 原專輯 7 首，曲目吻合。｜反方：這是 1968 年 Fania 原專輯，7 首曲目相符。"
+ },
+ "audit:cover6:burn|do or die": {
+  "verdict": "accept",
+  "reason": "2017 年同名專輯，10 首曲目吻合。｜反方：同名同年、10 首，卡片來源曲目（Fate、Dead Identity、Climb Out 等）都在其中。"
+ },
+ "audit:cover6:lou donaldson|the time is right": {
+  "verdict": "accept",
+  "reason": "1960 年 Blue Note 原專輯的 2002 重製版，7 首曲目吻合。｜反方：這是 1960 年 Blue Note 原專輯的 2002 年 RVG 重製版，仍是同一張。"
+ },
+ "audit:cover6:wes montgomery|montgomeryland": {
+  "verdict": "accept",
+  "reason": "同名同年專輯，前段為原 LP 曲目、後段為加錄曲，屬同一張專輯。｜反方：這是 1960 年 Montgomeryland 的重發版，另加同時期的錄音，核心曲目與卡片來源一致。"
+ },
+ "audit:cover6:_by.alexander|000 channel black": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與年份完全一致，曲目屬同一張專輯。｜反方：盤名、年份與曲目完全一致。"
+ },
+ "audit:cover6:gonzalo rubalcaba|inner voyage": {
+  "verdict": "accept",
+  "reason": "1999 年 Blue Note 專輯，〈Blues Lundvall〉等 9 首曲目吻合。｜反方：這是 1999 年 Blue Note 原專輯，9 首曲目相符。"
+ },
+ "audit:cover6:soil&\"pimp\"sessions|dapper": {
+  "verdict": "accept",
+  "reason": "2018 年專輯 DAPPER，客席曲目吻合，只有團名標點寫法不同。｜反方：這是 2018 年 DAPPER 原專輯，客席曲目全都相符，團名只差符號寫法。"
+ },
+ "audit:cover6:uyama hiroto|a son of the sun": {
+  "verdict": "accept",
+  "reason": "2008 年首張專輯，只差大小寫，曲目吻合。｜反方：這是 2008 年首張專輯，14 首，曲目與卡片來源相符。"
+ },
+ "audit:cover6:kanda bongo man|kwassa kwassa": {
+  "verdict": "accept",
+  "reason": "同名專輯，年份差一年是發行日期標示差異，〈Lela-Lela〉〈Belle Amie〉等曲目吻合。｜反方：同名專輯，卡片來源曲目（Lisote、Naloti、Lela-Lela、Bedy）都在其中，年份差一年應是錄音年與發行年的差異。"
+ },
+ "audit:cover6:cá hồi hoang|chương ii": {
+  "verdict": "accept",
+  "reason": "同名專輯，年份差一年屬上架日期差異，〈Muông Thú〉等曲目相符。｜反方：同名專輯，卡片來源曲目都在其中，年份差一年應是數位上架時間的差異。"
+ },
+ "audit:cover6:rome|flowers from exile": {
+  "verdict": "accept",
+  "reason": "2009 年專輯，12 首曲目完全吻合。｜反方：這是 2009 年原專輯，12 首曲目相符。"
+ },
+ "audit:cover6:øzi|øzi: the album": {
+  "verdict": "accept",
+  "reason": "2018 年同名專輯，含 9m88 合作曲在內的曲目吻合。｜反方：這是 2018 年首張專輯，曲目與卡片來源相符。"
+ },
+ "audit:cover6:spaceghostpurrp|mysterious phonk: the chronicles of spaceghostpurrp": {
+  "verdict": "accept",
+  "reason": "2012 年 4AD 專輯，曲目吻合。｜反方：這是 2012 年 4AD 的正式專輯，14 首曲目相符。"
+ },
+ "audit:cover6:billy woods|terror management": {
+  "verdict": "accept",
+  "reason": "2019 年原專輯 18 首，曲目吻合。｜反方：這是 2019 年原專輯，18 首，曲目與卡片來源相符。"
+ },
+ "audit:cover6:l’orange|the orchid days": {
+  "verdict": "accept",
+  "reason": "2014 年 Mello Music Group 專輯，曲目吻合，只有撇號寫法不同。｜反方：這是 2014 年原專輯，曲目與卡片來源相符，藝人名只差撇號寫法。"
+ },
+ "audit:cover6:units|digital stimulation": {
+  "verdict": "accept",
+  "reason": "1980 年首張專輯，11 首曲目吻合。｜反方：這是 1980 年原專輯，曲目相符；同藝人的 History of the Units 精選已被正確排除。"
+ },
+ "audit:cover6:raison d'être|alchymeia": {
+  "verdict": "accept",
+  "reason": "2018 年四段鍊金術組曲專輯，曲目吻合。｜反方：這是 2018 年原專輯，四段組曲與卡片來源一致。"
+ },
+ "audit:cover6:raison d'être|daemonum": {
+  "verdict": "accept",
+  "reason": "2021 年同名專輯，6 首曲目吻合。｜反方：這是 2021 年原專輯，6 首曲目與卡片來源一致。"
+ },
+ "audit:cover6:triston palma|joker lover": {
+  "verdict": "accept",
+  "reason": "1982 年同名專輯，含同名曲在內的 10 首曲目相符。｜反方：這是 1982 年同名專輯，曲目與卡片來源完全一致。"
+ },
+ "audit:cover6:marc johnson|bass desires": {
+  "verdict": "accept",
+  "reason": "1986 年 ECM 專輯，7 首曲目完全吻合。｜反方：這是 1986 年 ECM 原專輯，7 首曲目相符。"
+ },
+ "audit:cover6:marc johnson|shades of jade": {
+  "verdict": "accept",
+  "reason": "2005 年 ECM 專輯，10 首曲目吻合。｜反方：這是 2005 年 ECM 原專輯，10 首曲目相符。"
+ },
+ "audit:cover6:globular|holobiont": {
+  "verdict": "accept",
+  "reason": "2016 年同名專輯，曲目吻合。｜反方：這是 2016 年原專輯，8 首曲目與卡片來源一致。"
+ },
+ "audit:cover6:globular|entangled everything": {
+  "verdict": "accept",
+  "reason": "2018 年同名專輯，曲目吻合。｜反方：這是 2018 年原專輯，10 首曲目與卡片來源一致。"
+ },
+ "audit:cover6:my sister's fugazi shirt|man fears the darkness, and so he scrapes away at the edges of it with fire": {
+  "verdict": "accept",
+  "reason": "2021 年同一張長標題專輯，曲目吻合。｜反方：長標題、年份與曲目完全一致。"
+ },
+ "audit:cover6:lauge|echoes": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與年份一致，是附連續混音軌的同一張專輯。｜反方：這是 2024 年原專輯，卡片來源曲目都在其中，最後一軌的連續混音本來就收在專輯裡。"
+ },
+ "audit:cover6:korallreven|an album by korallreven": {
+  "verdict": "accept",
+  "reason": "2011 年首張專輯，10 首曲目吻合。｜反方：這是 2011 年首張專輯，10 首曲目相符。"
+ },
+ "audit:cover6:the foreign exchange|leave it all behind": {
+  "verdict": "accept",
+  "reason": "2008 年專輯，11 首曲目吻合。｜反方：這是 2008 年原專輯的人聲版（不是演奏版），11 首曲目相符。"
+ },
+ "audit:cover6:the foreign exchange|authenticity": {
+  "verdict": "accept",
+  "reason": "2010 年專輯，曲目吻合。｜反方：這是 2010 年原專輯，11 首曲目與卡片來源相符。"
+ },
+ "audit:cover6:optic nerve|optical": {
+  "verdict": "accept",
+  "reason": "藝人、專輯名與年份完全一致，是同一張專輯。｜反方：同名同年、10 首，卡片來源曲目（含 Dream Mix、Live Show Mix 版本）都在其中。"
+ },
+ "audit:cover6:tropic of cancer|restless idylls": {
+  "verdict": "accept",
+  "reason": "Blackest Ever Black 首張專輯，Spotify 年份晚一年屬上架差異，8 首曲目吻合。｜反方：這是原專輯 8 首，年份差一年只是發行時間的差異。"
+ },
+ "audit:cover6:babyfather|bbf hosted by dj escrow": {
+  "verdict": "accept",
+  "reason": "2016 年 Hyperdub 專輯，標題只多了引號，曲目吻合。｜反方：這是 2016 年 Hyperdub 原專輯，23 軌，標題加引號是官方寫法。"
+ },
+ "audit:cover6:billy woods|dour candy": {
+  "verdict": "accept",
+  "reason": "2013 年與 Blockhead 合作的專輯，曲目吻合。｜反方：這是 2013 年原專輯，15 首曲目與卡片來源相符。"
+ },
+ "audit:cover6:mjg|no more glory": {
+  "verdict": "accept",
+  "reason": "1997 年個人專輯，17 首曲目吻合。｜反方：這是 1997 年原專輯，17 首曲目與卡片來源相符。"
+ },
+ "audit:cover6:shafiq husayn|the loop": {
+  "verdict": "accept",
+  "reason": "2019 年專輯，含 Erykah Badu 等客席的曲目吻合。｜反方：這是 2019 年原專輯，17 首，客席曲目相符。"
+ },
+ "audit:cover6:1974 ad|satabdi": {
+  "verdict": "accept",
+  "reason": "團名與專輯名一致，Spotify 2005 應為數位上架年，是同一張《Satabdi》。｜反方：MB 原盤錄音經 ListenBrainz 對到本張 4 軌（含〈Sambodhan Timilai〉），是同一張 2001 年《Satabdi》的數位版。"
+ },
+ "audit:cover6:soulja slim|give it 2 'em raw": {
+  "verdict": "accept",
+  "reason": "No Limit 1998 原專輯的數位版，開頭曲目與原版相符。｜反方：20 軌是 1998 年 No Limit 原專輯，MB 錄音也對得上，2007 只是數位上架年份。"
+ },
+ "audit:cover6:george russell|the stratus seekers": {
+  "verdict": "accept",
+  "reason": "Riverside 原版六首完整收錄，另加兩首 bonus track，屬加值再版。｜反方：前 6 軌就是 1962 年原盤的曲序，後 2 軌標明是 bonus track，屬於加收版本。"
+ },
+ "audit:cover6:don ellis|how time passes": {
+  "verdict": "accept",
+  "reason": "Candid 原版五首完全相符，2001 為 CD 再版年。｜反方：5 軌和 Candid 原盤完全相同，2001 是再發年份。"
+ },
+ "audit:cover6:明田川荘之|アローン・イン・徳山": {
+  "verdict": "accept",
+  "reason": "標題與藝人完全一致，五首長曲屬原 LP 長度，只是被標成單曲。｜反方：MB 同一個 release-group 收有 2019-07-24 的數位再發，日期吻合；標成 SINGLE 只是發行商照軌數歸類。"
+ },
+ "audit:cover6:russell haswell|live salvage 1997-2000": {
+  "verdict": "accept",
+  "reason": "Mego 原作的數位版，八段以時間地點命名的現場曲目相符，標題僅箭頭寫法不同。｜反方：8 軌以時間和地點命名，與 2001 年 Mego 原盤相同；沒有市場資料的部分交給管線換 ID。"
+ },
+ "audit:cover6:archgoat|whore of bethlehem": {
+  "verdict": "accept",
+  "reason": "同一張首張全長專輯，2015 為再版年，含同名曲。｜反方：是同名的首張全長專輯，MB 錄音對到本張，2015 是再發年份。"
+ },
+ "audit:cover6:vanessa daou|make you love": {
+  "verdict": "accept",
+  "reason": "同名專輯的 2013 數位再發行，含同名主打曲。｜反方：同名專輯 12 軌，MB 錄音對得上，2013 是數位重發年份。"
+ },
+ "audit:cover6:矢野顕子|ごはんができたよ": {
+  "verdict": "accept",
+  "reason": "Akiko Yano 即矢野顕子，1980 年原作曲目相符。｜反方：是 1980 年原專輯 14 軌，Akiko Yano 是同一人的羅馬字掛名。"
+ },
+ "audit:cover6:富樫雅彦|スピリチュアル・モーメンツ": {
+  "verdict": "accept",
+  "reason": "標題、藝人、年份完全一致，五首長曲屬原專輯，標 EP 只是分類。｜反方：5 軌與 1982 年 Paddle Wheel K28P-6138 原盤曲目相同，標 EP 只是因為軌數少。"
+ },
+ "audit:cover6:富樫雅彦|フレイム・アップ": {
+  "verdict": "accept",
+  "reason": "標題、藝人、年份完全一致，含同名曲，標 EP 只是分類。｜反方：4 軌與 1982 年 K28P-6205 原盤一致，A 面同名曲長 15 分，是完整的 LP。"
+ },
+ "audit:cover6:富樫雅彦|コントラスト": {
+  "verdict": "accept",
+  "reason": "標題、藝人、年份完全一致，含同名曲，標 EP 只是分類。｜反方：4 軌與 1983 年 K28P 6243 原盤相同，總長約 36 分，是完整的 LP。"
+ },
+ "audit:cover6:富樫雅彦|voice from yonder": {
+  "verdict": "accept",
+  "reason": "標題、藝人、年份完全一致，含同名曲，是同一張專輯。｜反方：6 軌與 1978 年 Denon 原盤的曲目完全一致。"
+ },
+ "audit:cover6:desert sand feels warm at night|バビロンの空中庭園 下": {
+  "verdict": "accept",
+  "reason": "下集名稱、年份與連結 ID 對應正確，是同一張專輯。｜反方：和卡片一樣是下集，9 軌，MB 錄音也對到本張。"
+ },
+ "audit:cover6:desert sand feels warm at night|バビロンの空中庭園 上": {
+  "verdict": "accept",
+  "reason": "上集名稱、年份與連結 ID 對應正確，是同一張專輯。｜反方：和卡片一樣是上集，9 軌，MB 錄音也對到本張。"
+ },
+ "audit:cover6:脫拉庫|歡迎脫拉庫": {
+  "verdict": "accept",
+  "reason": "脫拉庫 1999 年首張專輯，名稱與年份完全一致。｜反方：是 1999 年首張專輯的原版 14 軌，盤名與發行日都相符。"
+ },
+ "audit:cover6:鈴木宏昌トリオ|ロック・ジョイント琵琶〜組曲 ふることふみ": {
+  "verdict": "accept",
+  "reason": "名稱、藝人、年份完全一致，九段組曲相符。｜反方：同名 1972 年專輯，只差在藝人名的空格與全形空白。"
+ },
+ "audit:cover6:こだま和文|a silent prayer": {
+  "verdict": "accept",
+  "reason": "名稱、藝人、年份一致，只差大小寫。｜反方：是 2003-08-20 發行的同名原專輯 15 軌，年份相符。"
+ },
+ "audit:cover6:죠지|frr": {
+  "verdict": "accept",
+  "reason": "죠지即 george，同一張 2023 年專輯，客席均為韓國藝人。｜反方：george 就是 죠지，FRR 是同一張 2023 年正規專輯。"
+ },
+ "audit:cover6:young jeezy|let's get it: thug motivation 101": {
+  "verdict": "accept",
+  "reason": "Jeezy 即 Young Jeezy 改名，同一張 2005 年專輯。｜反方：Jeezy 是同一人改名後的掛名，19 軌就是 TM101 原專輯。"
+ },
+ "audit:cover6:future|honest": {
+  "verdict": "accept",
+  "reason": "同一張專輯的 18 首豪華版，標準版 12 首完整收錄。｜反方：前 12 軌是標準版，後 6 軌是豪華版加收，屬於同一張專輯。"
+ },
+ "audit:cover6:r.l. burnside|a ass pocket of whiskey": {
+  "verdict": "accept",
+  "reason": "Matador 1996 原專輯，十首曲目相符。｜反方：10 軌與 1996 年原盤的曲目完全相同。"
+ },
+ "audit:cover6:freddie king|freddy king sings": {
+  "verdict": "accept",
+  "reason": "King 原專輯十二首完全相符，年份差一年屬發行日差異。｜反方：12 軌與 King 原盤一致，年份差一年是發行日的誤差。"
+ },
+ "audit:cover6:hank mobley|the turnaround": {
+  "verdict": "accept",
+  "reason": "Blue Note 原專輯的 RVG 再版，另含一首 bonus track。｜反方：是 Blue Note RVG 重製版，曲目是原盤加一首附加曲。"
+ },
+ "audit:cover6:barry harris|barry harris plays tadd dameron": {
+  "verdict": "accept",
+  "reason": "Xanadu 1975 原專輯，八首曲目相符。｜反方：8 軌與 1975 年 Xanadu 原盤相同。"
+ },
+ "audit:cover6:max roach|deeds, not words": {
+  "verdict": "accept",
+  "reason": "Riverside 1958 原專輯，另含一首 CD bonus track。｜反方：Riverside 原盤 7 軌，加上 1 首 CD 附加曲，是同一張專輯。"
+ },
+ "audit:cover6:roberta flack|quiet fire": {
+  "verdict": "accept",
+  "reason": "1971 Atlantic 原專輯八首完全相符。｜反方：8 軌與 1971 年 Atlantic 原盤完全一致。"
+ },
+ "audit:cover6:ray charles|what'd i say": {
+  "verdict": "accept",
+  "reason": "1959 Atlantic 原專輯十首完全相符。｜反方：10 軌與 1959 年 Atlantic 原盤曲序一致，不是同名的精選輯。"
+ },
+ "audit:cover6:bootsy collins|the one giveth, the count taketh away": {
+  "verdict": "accept",
+  "reason": "1982 原專輯十一首完全相符。｜反方：1982 年同名專輯，曲目與原盤吻合，最多多一首附加曲。"
+ },
+ "audit:cover6:lonnie liston smith|renaissance": {
+  "verdict": "accept",
+  "reason": "1976 原專輯七首完全相符。｜反方：7 軌與 1976 年原盤一致。"
+ },
+ "audit:cover6:trouble funk|trouble over here, trouble over there": {
+  "verdict": "accept",
+  "reason": "1987 Island 原專輯，八首曲目相符。｜反方：8 軌與 1987 年原專輯相同。"
+ },
+ "audit:cover6:tommy jarrell|sail away ladies": {
+  "verdict": "accept",
+  "reason": "County 原 LP《Sail Away Ladies》的 Legacy 系列再版，主標題與年份一致，含同名曲。｜反方：Legacy Vol.1 是 County 756 的原廠 CD 重發，MB 把兩者歸在同一個 release-group，Spotify 年份也標 1976。"
+ },
+ "audit:cover6:the microphones|don't wake me up": {
+  "verdict": "accept",
+  "reason": "K Records 1999 原專輯，曲目相符。｜反方：是 1999 年同名專輯，15 軌曲目吻合。"
+ },
+ "audit:cover6:jerry butler|he will break your heart": {
+  "verdict": "reject",
+  "reason": "reject：曲目含 Moon River、Make It Easy on Yourself、I Stand Accused 等 1961–65 年歌曲，是精選輯，不是 1960 原專輯。"
+ },
+ "audit:cover6:orchestra baobab|mouhamadou bamba": {
+  "verdict": "accept",
+  "reason": "名稱、藝人、年份完全一致，六首長曲符合原 LP 篇幅。｜反方：1980 年原盤 6 軌，MB 另記有 2020 年的官方數位再發，是同一張。"
+ },
+ "audit:cover6:dezerter|kolaboracja ii": {
+  "verdict": "accept",
+  "reason": "名稱、藝人、年份完全一致，含同名曲。｜反方：13 軌與 1989 年 PolJazz 原盤的軌數相同，不是 1987 年那張《Kolaboracja》。"
+ },
+ "audit:cover6:the three sounds|bottoms up!": {
+  "verdict": "accept",
+  "reason": "Blue Note 1959 原專輯，曲目相符。｜反方：8 軌與 Blue Note 原盤一致。"
+ },
+ "audit:cover6:duke pearson|tender feelin's": {
+  "verdict": "accept",
+  "reason": "Blue Note 原專輯七首相符，年份差一年屬錄音與發行年差異。｜反方：7 軌與 Blue Note 原盤一致，1960 和 1961 的差距是發行日誤差。"
+ },
+ "audit:cover6:the three sounds|feelin' good": {
+  "verdict": "accept",
+  "reason": "Blue Note 原專輯，名稱與年份一致，曲目相符。｜反方：8 軌與 Blue Note 原盤一致。"
+ },
+ "audit:cover6:reuben wilson|on broadway": {
+  "verdict": "accept",
+  "reason": "Blue Note 原專輯五首相符，1968 為錄音年。｜反方：5 軌與 Blue Note 原盤一致，1968 是錄音年份。"
+ },
+ "audit:cover6:reuben wilson|a groovy situation": {
+  "verdict": "accept",
+  "reason": "1971 年 Blue Note 同名原盤，6 首曲目一致。｜反方：1971 年 Blue Note 原盤 6 首曲目與曲序完全相同，是同一張專輯。"
+ },
+ "audit:cover6:stefon harris|a cloud of red dust": {
+  "verdict": "accept",
+  "reason": "1998 年 Blue Note 同名專輯，11 首曲目一致。｜反方：1998 年 Blue Note 首張，11 首曲目一致。"
+ },
+ "audit:cover6:medeski martin & wood|the dropper": {
+  "verdict": "accept",
+  "reason": "2000 年原盤 13 首一致，藝人名只差逗號。｜反方：2000 年 Blue Note 原盤 13 首完全對上，藝人名只差一個逗號。"
+ },
+ "audit:cover6:stefano di battista|stefano di battista": {
+  "verdict": "accept",
+  "reason": "2000 年 Blue Note 同名專輯，曲目與年份一致。｜反方：2000 年同名 Blue Note 專輯，13 首曲目相符，不是別張同名盤。"
+ },
+ "audit:cover6:sugar minott|wicked ago feel it": {
+  "verdict": "accept",
+  "reason": "1984 年 Wackie's 原盤 9 首加 12 吋版與 dub 的擴充版，核心曲目相同。｜反方：前 9 首就是 1984 年原盤（Apple 9 軌同曲目），後面的 12 吋版與 dub 是加收曲的擴充再版。"
+ },
+ "audit:cover6:georgia anne muldrow|seeds": {
+  "verdict": "accept",
+  "reason": "2012 年原版 11 首，不是 2025 年器樂版。｜反方：2012 年原盤 11 首與 MB 逐一相符，不是 2025 年的純器樂版。"
+ },
+ "audit:cover6:barrington levy|teach me culture": {
+  "verdict": "accept",
+  "reason": "1983 年同名專輯，9 首與 MB 原盤相符。｜反方：1983 年原盤 9 首與 MB 原盤逐一相符。"
+ },
+ "audit:cover6:teddy pendergrass|truly blessed": {
+  "verdict": "accept",
+  "reason": "原盤 11 首一致，1990 與 1991 只是日期登記差異。｜反方：11 首就是 Truly Blessed 原曲目，1990 和 1991 只是發行日差異。"
+ },
+ "audit:cover6:odd nosdam|no more wig for ohio": {
+  "verdict": "accept",
+  "reason": "2003 年 Anticon 版 24 首與原盤相符，不是《Lost Wigs Of Ohio》。｜反方：2003 年 Anticon 原盤，24 段索引與 MB 錄音數相同，不是 2018 年的 Lost Wigs。"
+ },
+ "audit:cover6:anthony braxton|for trio": {
+  "verdict": "accept",
+  "reason": "1978 年 Arista 原盤，Composition 76 兩個版本一致。｜反方：Arista 原盤兩面就是 Composition 76 的兩個版本，2 軌正是原盤。"
+ },
+ "audit:cover6:air|live air": {
+  "verdict": "accept",
+  "reason": "Threadgill 三重奏 1980 年 Black Saint 現場盤，4 首一致。｜反方：爵士三重奏 Air 的 Black Saint 現場盤，4 首與 MB 原盤相符，卡片本身就是這張現場專輯。"
+ },
+ "audit:cover6:sugar minott|sufferer’s choice": {
+  "verdict": "accept",
+  "reason": "1983 年同名專輯 10 首一致，只差撇號字元。｜反方：1983 年原盤 10 首與 MB 逐一相符。"
+ },
+ "audit:cover6:polaris|union": {
+  "verdict": "accept",
+  "reason": "2005 年專輯《Union》，11 首曲目一致。｜反方：日本 Polaris 2005 年專輯，11 首與 MB 原盤相符，不是同名的其他樂團。"
+ },
+ "audit:cover6:lustmord|[ o t h e r ]": {
+  "verdict": "accept",
+  "reason": "[ O T H E R ] 即 Other，2008 年 8 首完全一致。｜反方：盤名是 [ O T H E R ] 的簡寫，8 首曲目與曲序完全相同。"
+ },
+ "audit:cover6:cowboy junkies|black eyed man": {
+  "verdict": "accept",
+  "reason": "1992 年原盤 12 首曲目一致。｜反方：1992 年 RCA 原盤 12 首完全相同。"
+ },
+ "audit:cover6:maria bethânia|álibi": {
+  "verdict": "accept",
+  "reason": "1978 年原盤 11 首曲目一致。｜反方：1978 年 Philips 原盤 11 首相符。"
+ },
+ "audit:cover6:seu jorge|américa brasil o disco": {
+  "verdict": "accept",
+  "reason": "America Brasil 即同一張 2007 年專輯，11 首相同。｜反方：11 首曲目與曲序和巴西 EMI 版《América Brasil O Disco》完全相同，是錄音室盤的另一個發行版本，不是現場版。"
+ },
+ "audit:cover6:tomatito|barrio negro": {
+  "verdict": "accept",
+  "reason": "1991 年原盤 7 首曲目一致。｜反方：1991 年原盤 7 首相符。"
+ },
+ "audit:cover6:bill monroe|knee deep in blue grass": {
+  "verdict": "accept",
+  "reason": "1958 年 Decca 原盤 12 首一致。｜反方：1958 年 Decca 原盤 12 首，曲序一致。"
+ },
+ "audit:cover6:gene ammons & sonny stitt|boss tenors": {
+  "verdict": "accept",
+  "reason": "Verve 原盤全名即此，5 首一致，掛名只少列 Stitt。｜反方：這是 Verve 原盤的完整盤名，5 首曲目相同，只是 Spotify 署名只掛 Ammons。"
+ },
+ "audit:cover6:quasimode|daybreak": {
+  "verdict": "accept",
+  "reason": "2009 年專輯 12 首一致，只差大小寫。｜反方：2009 年 daybreak 12 首，與 MB 原盤曲目相符。"
+ },
+ "audit:cover6:brave old world|beyond the pale": {
+  "verdict": "accept",
+  "reason": "1993 年原盤 14 首曲目一致。｜反方：1993 年原盤 14 首與 MB 相符。"
+ },
+ "audit:cover6:bones|garbage": {
+  "verdict": "accept",
+  "reason": "2014 年原盤 16 首曲目一致。｜反方：BONES 2014 年 Garbage 16 首，曲名與 MB 一致。"
+ },
+ "audit:cover6:elektric music|esperanto": {
+  "verdict": "accept",
+  "reason": "1993 年原盤 8 首曲目一致。｜反方：1993 年原盤 8 首完全相同。"
+ },
+ "audit:cover6:joker|the vision": {
+  "verdict": "accept",
+  "reason": "2011 年 4AD 首張專輯 12 首一致。｜反方：2011 年首張專輯 12 首完全相符。"
+ },
+ "audit:cover6:taiguara|viagem": {
+  "verdict": "accept",
+  "reason": "1970 年原盤 11 首曲目一致。｜反方：1970 年 Odeon 原盤 11 首與 MB 相符。"
+ },
+ "audit:cover6:oblique occasions|punishment": {
+  "verdict": "accept",
+  "reason": "與 Bandcamp 原盤同序，10 首中 9 首相同，2024 是串流上架年。｜反方：9 首全在 MB 那張 2023 年 10 軌原盤內，ListenBrainz 也對到同一批錄音；2024 是串流上架日。"
+ },
+ "audit:cover6:moth equals|sick puppy": {
+  "verdict": "accept",
+  "reason": "14 首與 2014 年 Bandcamp 原盤完全一致，2016 是串流上架年。｜反方：14 首與 MB 原盤錄音數相同，ListenBrainz 也對到；2016 是串流批次上架年。"
+ },
+ "audit:cover6:warmth|the black sand": {
+  "verdict": "accept",
+  "reason": "2024 年原盤 11 首曲目一致。｜反方：2024 年原盤 11 首與 MB 逐一相符。"
+ },
+ "audit:cover6:lauge & baba gnohm|langbortistan": {
+  "verdict": "accept",
+  "reason": "7 首丹麥文曲目與原盤一致，Spotify 只掛名 Lauge。｜反方：同盤名、同 7 首丹麥語曲目，與 MB 原盤完全相同，Spotify 只掛 Lauge 一人。"
+ },
+ "audit:cover6:circular|moon pool": {
+  "verdict": "accept",
+  "reason": "2014 年 Ultimae 原盤 8 首一致。｜反方：2014 年原盤 8 首與 MB 相符。"
+ },
+ "audit:cover6:neat beats|cosmic surgery": {
+  "verdict": "accept",
+  "reason": "2011 年原盤 13 首一致，只差大小寫。｜反方：2011 年原盤 13 首，曲目相符。"
+ },
+ "audit:cover6:wax tailor|the shadow of their suns": {
+  "verdict": "accept",
+  "reason": "2021 年標準版 13 首一致，市場空白交由管線換 ID。｜反方：2021 年原盤 13 首標準版；市場清單空白會由管線換成現行版本，不影響同盤判斷。"
+ },
+ "audit:cover6:wax tailor|dusty rainbow from the dark": {
+  "verdict": "accept",
+  "reason": "2012 年標準版 22 首一致，市場空白交由管線換 ID。｜反方：2012 年原盤 22 軌標準版；市場清單空白不影響同盤判斷。"
+ },
+ "audit:cover6:nino bravo|nino bravo (1971)": {
+  "verdict": "accept",
+  "reason": "1971 年 Polydor 專輯的 2016 重製版，曲目相符。｜反方：Universal 2016 年重製的 1971 年同名原盤，12 首，不是精選。"
+ },
+ "audit:cover6:peter gabriel|peter gabriel (melt)": {
+  "verdict": "accept",
+  "reason": "第三張同名專輯 Melt 重製版，10 首一致。｜反方：第三張同名專輯（Melt）的重製版，10 首與原盤相同，不是德語版。"
+ },
+ "audit:cover6:josey wales|the outlaw josey wales": {
+  "verdict": "accept",
+  "reason": "1983 年首張專輯，Spotify 盤名簡寫，曲目相符。｜反方：Greensleeves 1983 年首張 10 首，Spotify 盤名只是簡寫，不是合輯。"
+ },
+ "audit:cover6:keith mansfield|contempo": {
+  "verdict": "accept",
+  "reason": "KPM 1976 年原盤，含 The Fix 與 Love De Luxe。｜反方：KPM 1000 系列 1976 年圖庫原盤，只多了系列前綴，10 首相同。"
+ },
+ "audit:cover6:robert turman|flux": {
+  "verdict": "accept",
+  "reason": "1981 年原盤 6 段曲目一致。｜反方：1981 年 Flux 的六段，與原盤一致的重發。"
+ },
+ "audit:cover6:heron|twice as nice & half the price": {
+  "verdict": "accept",
+  "reason": "1971 年 Dawn 雙專輯原盤共 21 首，與 Spotify 一致。｜反方：1971 年雙 LP 全部曲目（含 Winter Harlequin、Wanderer），不是 Dawn 時期的選輯。"
+ },
+ "audit:cover6:chris minh doky|cinematique": {
+  "verdict": "accept",
+  "reason": "同藝人 2002 年同名專輯，10 軌電影主題改編曲目相符。｜反方：十軌與 MB 登錄的 2002 年丹麥 Blue Note 原盤逐軌相同，含丹麥加收曲 Circles，是同一張。"
+ },
+ "audit:cover6:circular|substans": {
+  "verdict": "accept",
+  "reason": "挪威 Circular 2009 年 Ultimae 專輯，13 軌與 MB／Apple 原盤一致。｜反方：13 軌與 MB 登錄的 2009 年 Ultimae 原盤錄音數一致，曲名也對得上，是同一張。"
+ },
+ "audit:cover6:pink siifu & fly anakin|flysiifu’s": {
+  "verdict": "accept",
+  "reason": "同一張 2020 年合作專輯的 22 軌原版，Spotify 只列 Pink Siifu 掛名。｜反方：22 軌標準版，曲序與 2020 年原盤一致，不是 32 軌豪華版，也不是伴奏版。"
+ },
+ "audit:cover6:cashforgold|manic pixie nightmare": {
+  "verdict": "accept",
+  "reason": "同藝人同名專輯；MB 首發 2021-11，串流 2022 上架，是同一張，含〈i like it when i drown〉。｜反方：13 軌曲序與 Deezer 2021-11-19 原發行完全相同，年份差只是上架日期。"
+ },
+ "audit:cover6:inspired flight|we all want to fly": {
+  "verdict": "accept",
+  "reason": "2010 年原版 11 軌含同名曲，不是 2022 豪華版。｜反方：同名、同年、同藝人頁的 11 軌專輯，含同名曲，看不出合輯或重錄的跡象。"
+ },
+ "audit:cover6:robot koch|the other side": {
+  "verdict": "accept",
+  "reason": "2011 年同名專輯，曲目與年份相符。｜反方：同名、同年的 13 軌錄音室專輯，出自藝人頁，看不出混音版或合輯的跡象。"
+ },
+ "audit:cover6:pan amsterdam|ha chu": {
+  "verdict": "accept",
+  "reason": "2020 年同名專輯 18 軌原版，含 Iggy Pop 合作曲。｜反方：同名、同年的 18 軌，含與 Iggy Pop 的合作曲，就是原專輯。"
+ },
+ "audit:cover6:hector plimmer|infinity mirrors": {
+  "verdict": "accept",
+  "reason": "2025 年同名專輯，以同名曲開場，年份相符。｜反方：同名、同年的 11 軌，含同名曲，就是原專輯。"
+ },
+ "audit:cover6:war|deliver the word": {
+  "verdict": "accept",
+  "reason": "1973 年原盤 7 軌曲目完全一致。｜反方：七軌與 1973 年原盤曲目逐軌相同。"
+ },
+ "audit:cover6:the whispers|just gets better with time": {
+  "verdict": "accept",
+  "reason": "1987 年原專輯 8 首加 12 吋混音 bonus 的擴充版，屬同一張。｜反方：原盤八首加四個 12 吋混音的擴充版，與 Deezer 官方 12 軌版相同，是同一張；市場欄為空交由管線處理。"
+ },
+ "audit:cover6:richard \"groove\" holmes|soul message": {
+  "verdict": "accept",
+  "reason": "1965 年 Prestige 原盤 6 軌的 RVG 重製版。｜反方：六軌與 1965 年 Prestige 原盤相同，只是 RVG 重製。"
+ },
+ "audit:cover6:rothko|a negative for francis": {
+  "verdict": "accept",
+  "reason": "同一 Rothko 的 1999 年同名專輯，含同名曲，藝人目錄相符。｜反方：16 軌與 1999 年 Lo Recordings LCD12 原盤曲目逐軌一致。"
+ },
+ "audit:cover6:high rise|high rise ii": {
+  "verdict": "accept",
+  "reason": "Spotify 標 EP，但這 6 軌就是 1986 年 PSF 原專輯的完整曲目。｜反方：六軌正是 1986 年 PSF-2 黑膠原盤的全部曲目，總長約 29 分鐘所以被標成 EP，仍是同一張。"
+ },
+ "audit:cover6:big ass|seven": {
+  "verdict": "accept",
+  "reason": "2004 年專輯，含〈ทางหนีไฟ〉〈เล่นของสูง〉等原盤曲目。｜反方：十軌與 2004-07-20 Genie 原盤一致，開場是〈ยักษ์ใหญ่ไล่ยักษ์เล็ก〉，含招牌曲〈เล่นของสูง〉。"
+ },
+ "audit:cover6:big ass|begins": {
+  "verdict": "accept",
+  "reason": "2006 年專輯，含〈ข้าน้อยสมควรตาย〉，10 軌相符。｜反方：2006 年 Genie 原盤十軌，含〈ข้าน้อยสมควรตาย〉與〈พรหมลิขิต〉，是同一張。"
+ },
+ "audit:cover6:big ass|the lion": {
+  "verdict": "accept",
+  "reason": "2017 年同名專輯，11 軌相符。｜反方：11 軌與 MB 原盤一致，首曲是〈เชิดสิงโต〉。"
+ },
+ "audit:cover6:bass communion|indicates void": {
+  "verdict": "accept",
+  "reason": "2005 年同名四段式專輯，曲目一致。｜反方：Indicates Void I 到 IV 共四段，就是 2005 年 Tonefloat 原盤。"
+ },
+ "audit:cover6:bass communion|cenotaph": {
+  "verdict": "accept",
+  "reason": "2011 年同名專輯四軌，曲目一致。｜反方：四軌就是 2011 年原盤的完整曲目。"
+ },
+ "audit:cover6:rachelle ferrell|rachelle ferrell": {
+  "verdict": "accept",
+  "reason": "1992 年同名 R&B 專輯，13 軌含〈'Til You Come Back To Me〉，年份相符。｜反方：13 軌就是 1992 年的同名 R&B 專輯，不是《First Instrument》，年份也相同。"
+ },
+ "audit:cover6:rothko|refuge for abandoned souls": {
+  "verdict": "accept",
+  "reason": "2019 年專輯 10 軌與 MB 原盤一致。｜反方：同名、同年的十軌，就是原專輯。"
+ },
+ "audit:cover6:dolorian|when all the laughter has gone": {
+  "verdict": "accept",
+  "reason": "1999 年首張專輯 7 軌相符。｜反方：七軌就是 1999 年首張專輯的原盤曲目。"
+ },
+ "audit:cover6:dolorian|dolorian": {
+  "verdict": "accept",
+  "reason": "2001 年同名第二張專輯，年份與曲目相符。｜反方：2001 年的同名第二張原盤九軌，年份吻合，沒有同名專輯混淆的問題。"
+ },
+ "audit:cover6:dolorian|voidwards": {
+  "verdict": "accept",
+  "reason": "2006 年專輯 10 軌相符。｜反方：十軌就是 2006 年原盤。"
+ },
+ "audit:cover6:bluetech|love songs to the source": {
+  "verdict": "accept",
+  "reason": "2010 年同名專輯，曲目與年份相符。｜反方：14 軌與 Bandcamp 原盤軌數一致，就是原專輯。"
+ },
+ "audit:cover6:bluetech|spacehop chronicles 2": {
+  "verdict": "accept",
+  "reason": "2025 年同名專輯，名稱與年份一致。｜反方：同名、同年的十軌專輯，就是原專輯。"
+ },
+ "audit:cover6:pan amsterdam|confines": {
+  "verdict": "accept",
+  "reason": "2025 年同名專輯 12 軌，含 Iggy Pop 合作曲。｜反方：同名、同年的 12 軌，含同名曲，就是原專輯。"
+ },
+ "audit:cover6:songhoy blues|résistance": {
+  "verdict": "accept",
+  "reason": "2017 年專輯 12 軌相符。｜反方：12 軌與 2017 年 Transgressive 原盤逐軌相同。"
+ },
+ "audit:cover6:fela kuti|he miss road": {
+  "verdict": "accept",
+  "reason": "1975 年原盤三首長曲完全一致。｜反方：三軌就是 1975 年原盤 LP 的全部曲目。"
+ },
+ "audit:cover6:gyedu-blay ambolley|simigwa": {
+  "verdict": "accept",
+  "reason": "1975 年專輯以〈Kwaakwaa〉開場，6 軌與原盤一致；市場為空的 ID 交由管線換版。｜反方：六軌與 MB 登錄的 1975 年 Essiebons 原盤曲目完全相同；市場欄為空交由管線處理。"
+ },
+ "audit:cover6:joão bosco|galos de briga": {
+  "verdict": "accept",
+  "reason": "1976 年原盤 12 軌曲目相符。｜反方：12 軌與 1976 年原盤曲序一致，是同一張。"
+ },
+ "audit:cover6:kerri chandler|spaces and places": {
+  "verdict": "accept",
+  "reason": "2022 年以俱樂部命名各曲的同名專輯完整版。｜反方：24 軌與卡片 UPC 對應的 Deezer 版軌數一致，是同一張。"
+ },
+ "audit:cover6:the ethiopians|engine 54": {
+  "verdict": "accept",
+  "reason": "1968 年 10 軌原版（不是 Expanded 版），與卡片記載的十軌一致。｜反方：十軌就是 WIRL／Doctor Bird 的原盤十軌版，不是 26 軌擴充版。"
+ },
+ "audit:cover6:the ethiopians|reggae power": {
+  "verdict": "accept",
+  "reason": "1969 年同名專輯，收〈Everything Crash〉〈Hong Kong Flu〉等 Sir JJ 時期錄音。｜反方：十軌與卡片試聽所用的 Apple、Deezer 官方版一致，不是 2018 年的二合一合輯。"
+ },
+ "audit:cover6:bob andy|bob andy's dub book: as revealed to mad professor": {
+  "verdict": "accept",
+  "reason": "1989 年 Mad Professor 製作的同一張 dub 專輯，盤名只差標點。｜反方：九首 dub 就是 1989 年 Ariwa 原盤，標題只差標點。"
+ },
+ "audit:cover6:tagomago|flower instrumental": {
+  "verdict": "accept",
+  "reason": "1996 年同名專輯，只差大小寫。｜反方：1996-10-15 發行的九軌，就是 MB 釘選的原盤，不是《1996–1998》合輯。"
+ },
+ "audit:cover6:loreena mckennitt|the visit": {
+  "verdict": "accept",
+  "reason": "1991 年原盤 9 軌的 2004 重製版。｜反方：九軌與 1991 年原盤相同，只是 2004 年重製。"
+ },
+ "audit:cover6:junip|fields": {
+  "verdict": "accept",
+  "reason": "2010 年首張專輯 11 軌相符。｜反方：11 軌與 2010 年原盤一致。"
+ },
+ "audit:cover6:leo sayer|endless flight": {
+  "verdict": "accept",
+  "reason": "1976 年原盤 10 軌相符。｜反方：十軌與 1976 年原盤一致，Endless Fight 只是曲名錯字。"
+ },
+ "audit:cover6:bill evans|interplay": {
+  "verdict": "accept",
+  "reason": "1962 年錄音、1963 年發行的同一張專輯，多一個 bonus take。｜反方：Riverside 原盤六首加一個 bonus take，1962 是錄音年份，是同一張。"
+ },
+ "audit:cover6:thelonious monk|big band and quartet in concert": {
+  "verdict": "accept",
+  "reason": "同一場 1963 年林肯中心音樂會專輯的擴充版。｜反方：1963 年林肯中心音樂會的 12 軌擴充版，正好對應卡片 UPC 的 Legacy 版。"
+ },
+ "audit:cover6:merle haggard|sing me back home": {
+  "verdict": "accept",
+  "reason": "同一張 1968 年專輯的 2001 年重新母帶版，12 首曲目與原盤一致。｜反方：12 首曲目與曲序就是 1968 年 Capitol 原盤，這是 2001 年重製版；掛名 Merle Haggard & The Strangers 也是原盤掛名。"
+ },
+ "audit:cover6:dropdead|dropdead": {
+  "verdict": "accept",
+  "reason": "這是 1993 年首張同名 LP 的 2020 年重新母帶版，1998 年那張另有獨立條目，曲目相符。｜反方：34 首約 24 分鐘，是 1993 年首張同名 LP 的 2020 重新母帶版；1998 年那張同名專輯在 Spotify 另有「Self Titled 1998」條目。"
+ },
+ "audit:cover6:bud powell|the scene changes": {
+  "verdict": "accept",
+  "reason": "Blue Note 原盤的 RVG 重新母帶版，九首原曲加一首替代錄音。｜反方：Blue Note 原盤 9 首依原曲序，再加 1 首〈Comin' Up〉另版，是 RVG 重製版。"
+ },
+ "audit:cover6:chet baker|chet baker sings it could happen to you": {
+  "verdict": "accept",
+  "reason": "同一張專輯的 OJC 重新母帶版，原本十首後面附替代錄音。｜反方：1958 年 Riverside 原盤 10 首依原曲序，後面加 4 首 alternate take，是 OJC 重製版。"
+ },
+ "audit:cover6:zoot sims|zoot sims and the gershwin brothers": {
+  "verdict": "accept",
+  "reason": "同一張 Pablo 專輯的 CD 再版，11 首蓋希文曲目一致。｜反方：11 首 Gershwin 曲目就是 1975 年 Pablo 原盤內容，這是 OJC 的 CD 再版。"
+ },
+ "audit:cover6:prince buster|fabulous greatest hits": {
+  "verdict": "accept",
+  "reason": "卡片本身就是這張 Fab 精選 LP，Spotify 版 12 首曲序與原盤相同，屬於再版。｜反方：卡片本身就是精選輯，這 12 首的曲目與曲序和 1968 年 FAB 原盤完全一致，Diamond Range 只是再版系列名。"
+ },
+ "audit:cover6:mary lou williams|zoning": {
+  "verdict": "accept",
+  "reason": "Smithsonian Folkways 1995 年再版，原盤曲目加收附錄錄音。｜反方：Smithsonian Folkways 1995 年再版，前段是 1974 年 Mary Records 原盤曲目，最後幾首是加收曲。"
+ },
+ "audit:cover6:joe bataan|gypsy woman": {
+  "verdict": "accept",
+  "reason": "同一張 Fania 原盤的數位版，九首曲目一致，1972 只是再版日期。｜反方：9 首和 1967 年 Fania 首張《Gypsy Woman》原盤曲目一致，1972 是 Fania 數位目錄的錯誤日期。"
+ },
+ "audit:cover6:freddie hubbard|goin' up": {
+  "verdict": "accept",
+  "reason": "Blue Note 原盤的 1997 年重新母帶版，六首曲目一致。｜反方：6 首就是 1961 年 Blue Note 原盤，這是 1997 年重製版。"
+ },
+ "audit:cover6:william onyeabor|body & soul": {
+  "verdict": "accept",
+  "reason": "原 LP 只有四首長曲，Spotify 標成 EP，但內容就是整張專輯。｜反方：Luaka Bop 2016 年再版的原 LP，4 首長曲就是原盤，Spotify 只因曲數少標成 EP。"
+ },
+ "audit:cover6:dave van ronk|dave van ronk, folksinger": {
+  "verdict": "accept",
+  "reason": "1962 年《Folksinger》改名再版，13 首是同一批錄音，只有曲序調整。｜反方：公版重發改了盤名和曲序，但 13 首和 1962 年《Folksinger》原盤完全相同，沒混入別張；官方版另有 ID 可換。"
+ },
+ "audit:cover6:adriano celentano|azzurro / una carezza in un pugno": {
+  "verdict": "accept",
+  "reason": "1968 年原盤的 2011 年重新母帶版，12 首曲目完全一致，只是標題縮短。｜反方：Clan 的 2011 重製版，12 首就是 1968 年《Azzurro / Una carezza in un pugno》原盤曲目。"
+ },
+ "audit:cover6:celeste legaspi|ako at si celeste": {
+  "verdict": "accept",
+  "reason": "Vicor「Re-Issue Series」再版的同一張專輯。｜反方：Vicor 原盤再版系列（Re-Issue Series）的 1977 年原專輯，11 首就是原盤曲目。"
+ },
+ "audit:cover6:illés|illések és pofonok": {
+  "verdict": "accept",
+  "reason": "Hungaroton 2005 年再版，前 12 首是原盤，後面加收單曲。｜反方：前 12 首是 1969 年原盤 A、B 兩面曲目，後 8 首是同時期單曲加收；Illés-Ensemble 就是 Illés 樂團。"
+ },
+ "audit:cover6:j.d. emmanuel|wizards": {
+  "verdict": "accept",
+  "reason": "2015 年再版的同一張《Wizards》，七段與 MusicBrainz 錄音相符。｜反方：Important Records 2015 年再版，前五首就是 1982 年原盤的五段組曲，後兩首是加收曲。"
+ },
+ "audit:cover6:moth equals|the fall and rise": {
+  "verdict": "accept",
+  "reason": "同團同名，10 首與 MusicBrainz 錄音一致，2016 是上架日期。｜反方：10 首和 MusicBrainz 上的原盤曲目一致；2016 是藝人把舊作整批上架的日期。"
+ },
+ "audit:cover6:dick griffin|the eighth wonder": {
+  "verdict": "accept",
+  "reason": "1974 年原專輯加收曲的擴充版，原曲完整排在前面，標題只差一個字母。｜反方：前 6 首和 1974 年 Strata-East 原盤同名同序，後 4 首是 Konnex「and More」CD 的加收曲，Discogs 也歸在同一個 master 下。"
+ },
+ "audit:cover6:genocide organ|leichenlinie": {
+  "verdict": "accept",
+  "reason": "1989 年首張 LP 的 2009 年週年再版，原曲在前，另加兩首。｜反方：1989 年原盤的 20 週年重製版，11 首曲目相同。"
+ },
+ "audit:cover6:abdel halim hafez|ya malekan kalby": {
+  "verdict": "accept",
+  "reason": "主線改判保留：卡片自己的 Apple 試聽來源（843513496，℗1991 Sout El Phan，TR/EG/US 都有）就是這張 1991 年 5 軌版，30.3 分鐘的〈Ya Malekan Kalbi〉＝1973 原 LP 的全部內容，另 4 首是同一官方廠牌 CD 的加收曲。屬規則 129 的擴充版，而非公版廉價合輯（與 Django 案不同：那張另有只收原盤的版本）。Spotify 連結與店內試聽同一張，撤掉反而前後不一致。",
+  "by": "main",
+  "at": "12-23（14:14 UTC 記）",
+  "was": {
+   "verdict": "reject",
+   "reason": "五首曲目與卡片釘選的 MusicBrainz 1973 年版本逐首相符。｜反方：1973 年原黑膠只有〈Ya Malekan Qalby〉一首、佔滿兩面；Spotify 這張是 1991 年的 5 首拼盤，還收了 1962 年電影歌〈Last Adry〉，屬於合輯。"
+  }
+ },
+ "audit:cover6:experimental audio research|pestrepeller": {
+  "verdict": "accept",
+  "reason": "同名專輯的數位再版，三首長曲構成整張。｜反方：3 首就是 1999 年原盤，Space Age 數位再版。"
+ },
+ "audit:cover6:high rise|dispersion": {
+  "verdict": "accept",
+  "reason": "PSF 原盤七首再加兩首加收曲的 2023 年再版。｜反方：1992 年原盤 7 首依原曲序，再加 2 首標明 Bonus Track 的曲子，是 2023 年再版。"
+ },
+ "audit:cover6:big ass|my world": {
+  "verdict": "accept",
+  "reason": "2003 年專輯在 2015 年上架的數位版，含同名曲。｜反方：GMM 2015 年才數位上架的舊作，10 首含同名曲，就是 2003 年原專輯。"
+ },
+ "audit:cover6:étron fou leloublan|batelages": {
+  "verdict": "accept",
+  "reason": "1977 年首張專輯的 2009 年再版，五首曲目一致。｜反方：5 首就是 1977 年原盤，2009 是數位再版日期。"
+ },
+ "audit:cover6:barry brown|barry": {
+  "verdict": "accept",
+  "reason": "同名原盤 10 首加一首加收曲的再版。｜反方：原盤 10 首加 1 首標明 Bonus Track 的 2018 年再版，Barry Brown 已於 2004 年過世，不可能是新作。"
+ },
+ "audit:cover6:oleta adams|all the love": {
+  "verdict": "accept",
+  "reason": "2001 年專輯的再版，曲目（含〈I Hope You Dance〉）一致。｜反方：12 首（含〈I Hope You Dance〉翻唱）就是 2001 年原專輯，2005 是再發日期，她沒有別張同名專輯。"
+ },
+ "audit:cover6:experimental audio research|mesmerised": {
+  "verdict": "accept",
+  "reason": "同名專輯的標準版（不是 Alternative Version），四首曲目一致。｜反方：4 首是 1994 年原盤的標準版；另一張標「Alternative Version」的才是別版，不是這張。"
+ },
+ "audit:cover6:experimental audio research|beyond the pale": {
+  "verdict": "accept",
+  "reason": "同名專輯的數位再版，六首曲目。｜反方：6 首就是 1996 年原盤。"
+ },
+ "audit:cover6:experimental audio research|the köner experiment": {
+  "verdict": "accept",
+  "reason": "同名專輯在 Spotify 上的唯一版本，2003 是再版日期。｜反方：12 段就是 1997 年原盤內容，2003 是再版日期。"
+ },
+ "audit:cover6:experimental audio research|worn to a shadow": {
+  "verdict": "accept",
+  "reason": "同名專輯的數位版，四首曲目。｜反方：4 首就是 2005 年原盤。"
+ },
+ "audit:cover6:les rythmes digitales|darkdancer": {
+  "verdict": "accept",
+  "reason": "原專輯 12 首加收混音的擴充版。｜反方：前 12 首是 1999 年原盤曲序，後 8 首是混音和 B 面加收，屬擴充版；台灣不能播的 1999 年那個 ID 才是舊條目。"
+ },
+ "audit:cover6:walter hawkins|love alive ii": {
+  "verdict": "accept",
+  "reason": "1978 年現場福音專輯的再版，八首一致。｜反方：8 首就是 1978 年 Love Alive II 現場原盤，這是 1993 年 CD 再版。"
+ },
+ "audit:cover6:moskwa tv|dynamics & discipline": {
+  "verdict": "accept",
+  "reason": "1985 年專輯的再版，原曲加一首混音加收曲。｜反方：收 Interface A–D 等 1985 年原盤曲目，最後一首 Bombing Mix 是加收曲。"
+ },
+ "audit:cover6:steve spacek|space shift": {
+  "verdict": "accept",
+  "reason": "2005 年《Space Shift》的 2024 年再版，曲目一致並有加收曲。｜反方：2005 年《Space Shift》的 2024 年再版，含 J Dilla 參與的〈Dollar〉等原盤曲目，後段是加收曲。"
+ },
+ "audit:cover6:moskwa tv|blue planet": {
+  "verdict": "accept",
+  "reason": "1987 年專輯的 2008 年再版，曲目一致。｜反方：12 首（Interface E–G 接續前一張的 A–D）就是 1987 年原盤的再版。"
+ },
+ "audit:cover6:louis and bebe barron|forbidden planet": {
+  "verdict": "accept",
+  "reason": "同一批電影電子配樂錄音，23 段與原聲帶 LP 相同。｜反方：23 軌和官方原聲 LP 的曲目、曲序完全相同（只是曲名有錯字），是同一份錄音；官方版另有 ID 可換。"
+ },
+ "audit:cover6:neşet ertaş|zahidem": {
+  "verdict": "accept",
+  "reason": "這個版本就是 MusicBrainz 同一 release-group 內的 1999 年 Kalan 再版。｜反方：這張的日期 1999-06-07 就是 Kalan Müzik 再版那天，MusicBrainz 把它和 1990 年 Bey Plak 原盤歸在同一個 release group。"
+ },
+ "audit:cover6:bernard fevre|the strange world of bernard fevre": {
+  "verdict": "accept",
+  "reason": "原版 library LP 的 2020 年再版，14 首一致，不是 2009 年的 Strange New World 新作。｜反方：盤名一字不差，14 首就是 1977 年原盤曲目，這是 2020 年再版；不是 2009 年那張《Strange New World》。"
+ },
+ "audit:cover6:guadalcanal diary|walking in the shadow of the big man": {
+  "verdict": "accept",
+  "reason": "1984 年首張專輯的擴充再版，原曲在前，後附加收曲。｜反方：前 10 首是 1984 年原盤，後 6 首是現場版和早期單曲加收，屬擴充版。"
+ },
+ "audit:cover6:django reinhardt|the great artistry of django reinhardt": {
+  "verdict": "reject",
+  "reason": "1953 年 Clef 原盤的曲目依序排在前面，後面加收其他錄音。｜反方：這是 2006 年 17 軌的公版廠牌版，1953 年原盤 8 首後面混入 9 首 1937–49 年的舊錄音，屬同名廉價合輯（和 MJQ《Django》17 軌被撤的前例同型）；官方 8 軌版另外存在。"
+ },
+ "audit:cover6:the three sounds|here we come": {
+  "verdict": "accept",
+  "reason": "Blue Note 原盤的再版，八首曲目一致。｜反方：8 首的曲目與曲序和 Blue Note BLP 4088 原盤一致。"
+ },
+ "prev:cover6:django reinhardt|the great artistry of django reinhardt:0nQdzXFjOWzqfwF2EaErbR": {
+  "verdict": "reject",
+  "reason": "稽核 sp-069～075：2006 版 17 軌＝1953 原盤 8 首＋9 首 1937–49 舊錄音的公版合輯；已改連只有原盤 8 首的 2010 版 1MVDnoyB7FvuxoVW0raJkU（sp-audit-fix2.json）。",
+  "by": "main",
+  "at": "12-23（14:14 UTC 記）"
+ },
+ "prev:cover6:jerry butler|he will break your heart:7rY3wbmypv42oBeSVDf4vC": {
+  "verdict": "reject",
+  "reason": "稽核 sp-069～075：同名 15 軌收 1961–65 年歌（Moon River、Make It Easy on Yourself、I Stand Accused），是精選不是 1960 Vee-Jay 原盤；已撤連結（sp-audit-fix2.json）。",
+  "by": "main",
+  "at": "12-23（14:14 UTC 記）"
  }
 }
