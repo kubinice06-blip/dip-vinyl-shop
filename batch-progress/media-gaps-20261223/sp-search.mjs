@@ -27,6 +27,17 @@ for (const r of readJsonl('sp-mb.jsonl')) if (r.url) resolved.add(r.kvKey);
 for (const r of readJsonl('sp-lb.jsonl')) if (r.found) resolved.add(r.kvKey);
 for (const f of fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) resolved.add(a.key || a);
 for (const f of fs.readdirSync(D).filter(f => /^sp-(classical-)?manual(-\d+)?\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) resolved.add(a.key);
+// 12-23 09:37：免費來源「找到」、但 sp-apply 沒寫成的卡不算已解決——ID 已下架又找不到現行版（w12 時 55 張）、審核否決、台灣不能播⋯
+// 原本被當成已解決，永遠輪不到 API 搜尋，卡片一直是灰的。審核中的（sp-risky／古典待審）與主線手動處理過的不動。
+const lastSkip = fs.readdirSync(D).filter(f => /^sp-skipped-w\d+\.json$/.test(f)).sort((a, b) => +a.match(/\d+/)[0] - +b.match(/\d+/)[0]).pop();
+const skippedNow = lastSkip ? JSON.parse(fs.readFileSync(D + lastSkip, 'utf8')) : [];
+const appliedKeys = new Set(); for (const f of fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) appliedKeys.add(a.key || a);
+const manualKeys = new Set(); for (const f of fs.readdirSync(D).filter(f => /^sp-(classical-)?manual(-\d+)?\.json$/.test(f))) for (const a of JSON.parse(fs.readFileSync(D + f, 'utf8'))) manualKeys.add(a.key);
+const inReview = new Set([...(fs.existsSync(D + 'sp-risky.json') ? JSON.parse(fs.readFileSync(D + 'sp-risky.json', 'utf8')).map(x => x.k) : []),
+  ...(fs.existsSync(D + 'sp-classical-pending.json') ? JSON.parse(fs.readFileSync(D + 'sp-classical-pending.json', 'utf8')).map(x => String(x.k).replace(/^retro:/, '')) : [])]);
+const deadKnown = new Set(skippedNow.filter(x => String(x.why || '').startsWith('dead-id')).map(x => x.key));
+let unresolvedN = 0;
+for (const x of skippedNow) if (resolved.has(x.key) && !appliedKeys.has(x.key) && !manualKeys.has(x.key) && !inReview.has(x.key)) { resolved.delete(x.key); unresolvedN++; }
 const done = new Set(readJsonl('sp-search.jsonl').filter(r => !r.err).map(r => r.kvKey));
 const idf = new Map(readJsonl('identify.jsonl').map(r => [r.kvKey, r]));
 const todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !resolved.has(r.kvKey) && !done.has(r.kvKey)).map(card => {
@@ -42,8 +53,10 @@ for (let i = todo.length - 1; i >= 0; i--) { const v = kvNow.get(todo[i].card.kv
 const spa = fs.existsSync(D + 'sp-artists.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists.json', 'utf8')) : {};
 const known = a => !!spa[a]?.id;
 const cjk = s => /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(s);
-todo.sort((a, b) => (b.kvState === 'nourl') - (a.kvState === 'nourl') || (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
-console.log(`todo ${todo.length} (KV 有記錄沒連結 ${todo.filter(t => t.kvState === 'nourl').length}, with upc ${todo.filter(t => t.upc).length}), budget ${BUDGET}`);
+// 已下架 ID 的卡（上面 deadKnown）：專輯確定在 Spotify 上過，文字搜尋命中率高，排第二
+todo.sort((a, b) => (b.kvState === 'nourl') - (a.kvState === 'nourl') || deadKnown.has(b.card.kvKey) - deadKnown.has(a.card.kvKey) || (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
+console.log(`free-source finds not applied → back to search ${unresolvedN}`);
+console.log(`todo ${todo.length} (KV 有記錄沒連結 ${todo.filter(t => t.kvState === 'nourl').length}, 已下架 ID ${todo.filter(t => deadKnown.has(t.card.kvKey)).length}, with upc ${todo.filter(t => t.upc).length}), budget ${BUDGET}`);
 
 let token = '', tokenAt = 0, calls = 0;
 function getToken() {

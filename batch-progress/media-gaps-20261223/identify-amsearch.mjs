@@ -25,6 +25,9 @@ if (process.argv.includes('--merge')) {
 }
 
 const SCOPE = (process.argv.find(a => a.startsWith('--scope=')) || '--scope=nonlatin').slice(8);
+// --classical：只跑古典卡（iTunes API 對古典的盤名／演奏者搜尋特別弱，網頁版搜尋有作品與演奏者欄）
+const CLASSICAL_ONLY = process.argv.includes('--classical');
+const { isClassical } = await import('./pv-risk.mjs');
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 const KANA = /[\u3040-\u30ff]/, HANGUL = /[\uac00-\ud7af]/;
 const OTHER_SCRIPTS = [[/[\u0400-\u04ff]/, 'RU'], [/[\u0370-\u03ff]/, 'GR'], [/[\u0590-\u05ff]/, 'IL'], [/[\u0600-\u06ff]/, 'EG'], [/[\u0e00-\u0e7f]/, 'TH']];
@@ -59,6 +62,7 @@ for (const c of inv) {
   const isYt = c.preview === 'pinned-yt' && !runtimeKeys.has(c.mapKey);
   if (!isUnav && !isYt) continue;
   const nl = nonLatin(c);
+  if (CLASSICAL_ONLY && !isClassical(c.artist, c.album)) continue;
   if (SCOPE === 'nonlatin' && !nl) continue;
   if (SCOPE === 'latin' && nl) continue;
   todo.push(c);
