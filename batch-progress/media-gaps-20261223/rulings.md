@@ -674,3 +674,19 @@
 - **其他店面抽樣**：藝人在 Apple 上、專輯沒找到的拉丁字卡抽 25 張。用藝人 ID 查 DE／FR／BR／IT／ES／NL／SE／PL／AU／CA／MX 的目錄，0 張命中，不做。
 - **ListenBrainz 深挖**：前 110 張 0 命中，對到的多是同名曲收在別張（title-other 97 次）。先讓它跑完，近似候選會流進 rv-items sp 的近似路徑。
 - 新出題：sp-051（18 題，近似候選＋高風險 1）、sp-052（古典 retro 11），已送審。
+
+## Spotify 第十七波＋MusicBrainz 藝人查詢改節奏＋Deezer 試聽替代源不可行（12-23 11:30 UTC）
+- **sp-lb6**：用 sp-mbtracks 補到的曲名跑 ListenBrainz 一般模式，1,013 張，命中 25；深挖跑到 950 張時命中 17。
+  - 第十七波計畫 21 張，全是 exact 盤名，主線再核兩張：
+    - Celentano《Azzurro / Una carezza in un pugno》→ Spotify《Azzurro (2011 Remaster)》：12 軌曲序與 1968 年原盤相同，以〈Una carezza in un pugno〉開頭。
+    - Nino Bravo 1971 同名 → 《Nino Bravo (Remastered 2016)》：Spotify 標 1971-03-21，12 軌。
+  - 寫入 21 張，讀回 21/21，**累計 4,644**。
+  - 高風險 3 張走審核：George Lewis 1978 同名對 2000 年 8 軌、Horace Silver RVG 版、D'Agaro／Schlippenbach／Bennink。
+- **sp-mb-artists 改節奏**：第一版遇 503 用指數退避，一個請求最久等 105 秒，12 分鐘跑不到 10 位藝人。
+  - 改成跟 sp-mbtracks 一樣隔 2 秒重試，最多 15 次，重開後約每分鐘 5 位。
+  - 前 10 位命中 4 位：山下達郎、Zoviet France、山中千尋、Umm Kulthum。3,423 位全跑完約 11 小時。
+  - 中途可以先跑 `node sp-crawl.mjs > sp-crawl7a.log`：sp-crawl 每次都重比所有沒找到的卡，不怕重跑。
+- **Deezer 試聽當替代源：不做。** gapset 的 3,064 張缺口卡，identify 階段的 Deezer 搜尋 **0 張**有對到專輯（`dz` 全空）。
+  - 缺 Apple 試聽的卡，Deezer 也沒有；加 Deezer 播放器要改前端、改 Worker，換不到東西。
+- **地圖缺口 216 張**全是 `unavailable`：曾經有 Apple 版本，後來台灣店下架或改版，例如 Dead Kennedys、Comsat Angels、Delta 5。
+  - 10:31 起 gapset 已把這些卡併進藝人目錄、iTunes 搜尋、網頁搜尋各路徑重找。

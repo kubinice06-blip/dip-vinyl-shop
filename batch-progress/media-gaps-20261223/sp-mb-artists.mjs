@@ -38,13 +38,16 @@ console.log(`artists without spotify id ${count.size}, done ${Object.keys(out).l
 
 const UA = { 'User-Agent': 'dip-vinyl-tools/1.0 ( media-gaps audit )', Accept: 'application/json' };
 let next = 0, calls = 0, errs = 0;
+// 這台出口打 MusicBrainz 約六成回 503（共用出口 IP 的「server busy」，不是我們超速）：指數退避會讓一個請求等到 105 秒，
+// 改成和 sp-mbtracks 一樣隔 2 秒重試（12-23 11:28 UTC：第一版 12 分鐘跑不到 10 位藝人）
+let throttled = 0;
 async function mb(url) {
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 15; i++) {
     const now = Date.now(); const at = Math.max(now, next); next = at + 1200; if (at > now) await sleep(at - now);
     try {
       calls++;
       const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) });
-      if (r.status === 503 || r.status === 429) { await sleep(5000 * (i + 1)); continue; }
+      if (r.status === 503 || r.status === 429) { throttled++; await r.text().catch(() => {}); next = Date.now() + 2000; continue; }
       if (r.status === 404) return null;
       if (!r.ok) return { __error: r.status };
       return await r.json();
@@ -61,7 +64,7 @@ for (const artist of todo) {
   const vars = nameVariants(artist, aliases);
   const q = `artist:"${esc(artist)}" OR alias:"${esc(artist)}"`;
   const s = await mb(`https://musicbrainz.org/ws/2/artist?query=${encodeURIComponent(q)}&fmt=json&limit=8`);
-  if (!s || s.__error) { n++; continue; } // 不寫：下次重試
+  if (!s || s.__error) { if (++n % 10 === 0) console.log(`${n}/${todo.length} hit ${hit} | mb ${calls} (503 ${throttled}, fail ${errs})`); continue; } // 不寫：下次重試
   // 名字、排序名或別名的正規化要在 nameVariants 裡（不收只是相似的）
   const cands = (s.artists || []).filter(a => (a.score ?? 0) >= 85 && [a.name, a['sort-name'], ...(a.aliases || []).map(x => x.name)].some(x => x && vars.has(normalize(x)))).slice(0, 3);
   const rec = { ids: [], mbids: [], names: [] };
@@ -72,10 +75,10 @@ for (const artist of todo) {
     const ids = (L?.relations || []).map(r => r.url?.resource?.match(SP)?.[1]).filter(Boolean);
     if (ids.length) { rec.mbids.push(a.id); rec.names.push(a.name + (a.disambiguation ? ` (${a.disambiguation})` : '')); for (const id of ids) if (!rec.ids.includes(id)) rec.ids.push(id); }
   }
-  if (bad && !rec.ids.length) { n++; continue; } // 查詢失敗 → 下次重試
+  if (bad && !rec.ids.length) { if (++n % 10 === 0) console.log(`${n}/${todo.length} hit ${hit} | mb ${calls} (503 ${throttled}, fail ${errs})`); continue; } // 查詢失敗 → 下次重試
   out[artist] = rec.ids.length ? { ...rec, src: 'musicbrainz-url-rels' } : null;
   if (rec.ids.length) hit++;
-  if (++n % 10 === 0) { fs.writeFileSync(OUT, JSON.stringify(out, null, 1)); console.log(`${n}/${todo.length} hit ${hit} | mb ${calls} (fail ${errs})`); }
+  if (++n % 10 === 0) { fs.writeFileSync(OUT, JSON.stringify(out, null, 1)); console.log(`${n}/${todo.length} hit ${hit} | mb ${calls} (503 ${throttled}, fail ${errs})`); }
 }
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
 console.log(`sp-mb-artists done: ${n} artists, hit ${hit}, mb ${calls} (fail ${errs})`);
