@@ -950,3 +950,13 @@
     - 與 Django 案不同：那張另有只收原盤的版本。撤掉的話，連結會和店內試聽不一致。
 - 兩個撤下的 ID 都記成 `prev:` 主線否決。w31 試跑計畫 0 張，確認不會被配回。
 - **累計**：寫入 4,979 次。稽核撤回共 3 張（05:00 那次撤 2：Orhan Gencebay、Big Bill Broonzy；這次撤 1：Jerry Butler），換連結 1 張（Django）。
+
+## pv-134～135 套用 5 張（12-23 14:24 UTC）
+- **pv-134～135**（第四輪重找，57 題）：通過 5、否決 52。主線查 Apple 曲序，選曲都在原盤範圍內：
+  - J.J. Johnson《The Eminent Jay Jay Johnson, Vol. 1》：公版重發 9 軌，1953 年與 Clifford Brown 那場。選曲〈Capri〉是第 1 軌正式版，替代版在第 7 軌。
+  - Szeryng／Monteux／倫敦交響《Brahms: Violin Concerto》：1958 錄音的公版重發。第一樂章 22:00，與 Doráti、Haitink 版都不同。
+  - Boulez／Pilarczyk《Pierrot lunaire》：1961–62 Domaine Musical 那份錄音的 BnF 轉錄。
+  - Extreme Noise Terror《A Holocaust in Your Head》：2022 Back on Black「Original Holocaust」，1989 原錄音、不是 2011 改版。選曲〈Raping the Earth〉是第 4 軌，在原盤範圍內。
+  - Django Reinhardt《on Vogue – Complete Edition》：卡片本身就是 Sony 2012 8 碟 139 軌箱盒，同一產品，所以不算規則 129 的箱盒例外。
+  - pv-check 全過。matched＝runtime＝**20,244**；沒試聽狀態行比 main 少 3。
+- **第五輪重找**已在背景跑：151 組、171 張，網頁搜尋 3 張。每輪都換到下一個沒被否決的候選，命中率 r3 6%、r4 9%，跑到某一輪 0 通過為止。
