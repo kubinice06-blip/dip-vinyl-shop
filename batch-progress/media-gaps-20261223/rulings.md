@@ -304,7 +304,7 @@
 - 套用：新上 33 張（另 4 張是本來就有試聽的斜線卡，確認同一張）。「沒試聽」2,774、地圖 matched 20,008，`pv-check` 全過。
 - 進度：藝人目錄第一輪 975／1,831 位（找到 79 張）；第二輪 100／718 位已找到 25 張（多數來自日本店）。
 
-## 新路徑第二批審核 pv-105～106（42 題）（12-23 約 07:30 UTC）
+## 新路徑第二批審核 pv-105～106（42 題）（12-23 約 07:27 UTC）
 - 接受 24（反方推翻 1：Giovanni Fusco《L'Avventura》2013 版選曲與 2016 黑膠只重疊一半）、否決 18。
   通過的多半來自**日本店**（第一輪只查 US／TW）：細野晴臣《泰安洋行》、Mory Kanté《Akwaba Beach》、Horace Parlan《No Blues》、Andrew Hill《Blue Black》、
   川崎燎《Prism》、Al Haig、Great Jazz Trio、Joe Tex、Freddie King、Lowell Fulson、Tyrone Davis、Leroy Hutson（日本重發常是冷門盤唯一的數位版）。
