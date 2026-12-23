@@ -1419,10 +1419,6 @@
   "verdict": "accept",
   "reason": "前 14 首就是 2010 年原盤，擴充版另加收曲和混音。｜反方：前 12 首和 2010 原盤曲序一致，Wikidata 也指向這個 ID，擴充版只是加收軌。"
  },
- "cover6:iron maiden|seventh son of a seventh son": {
-  "verdict": "reject",
-  "reason": "reject：這個 1998 年重製版的 ID 已沒有任何可播市場，藝人頁改列 2015 Remaster（7mpSUw2VYPTeG30cd1QzNV）。"
- },
  "cover6:queensrÿche|rage for order": {
   "verdict": "accept",
   "reason": "前 11 首就是 1986 年原盤，Spotify 雖標成合輯，其實是擴充再版。｜反方：前 11 首就是 1986 原盤曲序，被標合輯只是因為它是 2003 重新母帶加收軌的再版。"
@@ -5325,5 +5321,10 @@
  "cover6:dropdead|dropdead": {
   "verdict": "accept",
   "reason": "這是 1993 年首張同名 LP 的 2020 重新母帶版，34 首約 24 分鐘；1998 年同名專輯與 Discography 合輯在 Spotify 各有條目，不是這張。｜反方：34 首、約 23.7 分鐘，與 1993 年首張 LP 相符（Decibel 記載 34 首、約 24 分），是 2020 年保留 Don Fury 原混音、重新母帶的重發；1998 年那張同名專輯在 Spotify 另有「Self Titled 1998」條目，不會混淆。"
+ },
+ "prev:cover6:iron maiden|seventh son of a seventh son:7cdDal1Z1YFYfqH2nFGOJa": {
+  "verdict": "reject",
+  "reason": "reject：這個 1998 年重製版的 ID 已沒有任何可播市場，藝人頁改列 2015 Remaster（7mpSUw2VYPTeG30cd1QzNV）。",
+  "movedBy": "rv-items sp new id 1rG6IgNdwE1IGFuIKuYosz"
  }
 }

@@ -379,3 +379,12 @@
   留 小林幸子《おもいで酒》（藝人相同），以及 The Mystery Kindaichi Band《金田一耕助の冒険》→ Apple 署名センチメンタル・シティ・ロマンス & 村岡雄治（Deezer 同條碼同署名），
   是不是同一組人要查證，帶 `artist-alias-check` 交審核。腳本已補上藝人檢查（藝人名吻合，或條碼來源且 Deezer 端藝人吻合），之後重跑不會再出這種候選。
 - 合併：橋接 11（封存舊裁定 4）、第二輪 v3 到目前 33（封存 31，多半是否決後重找的卡）。pv-112～113 共 44 題送審。
+
+## Spotify 第十一波＋Spotify 端「裁定只按卡片鍵」漏洞（12-23 約 09:14 UTC）
+- w11 實寫 6（sp-mb 命中 Young Jeezy、Future、Merle Haggard＋sp-038／039 的 Galliano、Dropdead、Cicada），約 70 秒後讀回 6/6。本輪累計 4,405。
+  Merle Haggard《Sing Me Back Home》Spotify 是 2001 年版：公開頁 12 首就是 1968 原專輯的重製（不是二合一），照收。Rufus Wainwright《Want Two》台灣不能播，驗證層擋下。
+- **漏洞**：試聽端修過的「裁定按卡片鍵存、換了候選也被舊裁定擋住」，Spotify 端也有。sp-apply 本身只認同一個 ID 的裁定（沒問題），擋住的是 rv-items：卡片有任何舊裁定就不出題。
+  例：Iron Maiden《Seventh Son of a Seventh Son》舊題否決的是已死的 1998 版 ID，理由還寫著「藝人頁改列 2015 Remaster」；sp-mb 找到 2015 Remaster（1rG6IgNdwE1IGFuIKuYosz）卻一直出不了題。
+  修正：rv-items 的 Spotify 高風險段改看「卡片＋ID」；換 ID 時舊裁定移到 `prev:<鍵>:<舊ID>`。目前只卡到這 1 張。
+- sp-040（Rammstein 特別版 16 軌）、sp-041（Iron Maiden 2015 Remaster）送審。
+- MusicBrainz 現況：直接打 8 次 7 次 503、1 次連線失敗（代理出口 IP 共用，每 IP 限流被吃掉），sp-mb 每分鐘只跑約 6 張、錯誤列下一輪重試。照跑。

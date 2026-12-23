@@ -17,6 +17,18 @@ const existing = new Set(fs.readdirSync(BD).filter(f => f.startsWith(kind + '-')
 // （merge-rows.mjs 合併時已把舊裁定移到 prev:；舊題目沒記 cid，不能拿來擋新候選）
 const existingCid = new Set(fs.readdirSync(BD).filter(f => f.startsWith(kind + '-')).flatMap(f => JSON.parse(fs.readFileSync(BD + f, 'utf8')).filter(x => x.cid).map(x => x.k + '|' + x.cid)));
 const FRESH = new Set(['artist-browse', 'wikidata']);
+// Spotify 也一樣（12-23 09:13）：裁定按卡片鍵存，舊題否決的是另一個 ID 時，新 ID 會被整張擋掉（Iron Maiden：舊 1998 版 ID 已死被否決、
+// 理由寫「藝人頁改列 2015 Remaster」，sp-mb 找到 2015 Remaster 卻出不了題）→ 只有同一個 ID 出過題才跳過；換 ID 時舊裁定移到 prev:<鍵>:<舊ID>
+const existingId = new Set(fs.readdirSync(BD).filter(f => f.startsWith(kind + '-')).flatMap(f => JSON.parse(fs.readFileSync(BD + f, 'utf8')).filter(x => x.id).map(x => x.k + '|' + x.id)));
+const lastId = new Map(); for (const f of fs.readdirSync(BD).filter(f => f.startsWith(kind + '-')).sort()) for (const x of JSON.parse(fs.readFileSync(BD + f, 'utf8'))) if (x.id) lastId.set(x.k, x.id);
+let verdictsDirty = false;
+const archiveVerdict = (k, newId) => {
+  if (!verdicts[k]) return true;
+  const old = lastId.get(k);
+  if (!old || old === newId) return false;
+  verdicts[`prev:${k}:${old}`] = { ...verdicts[k], movedBy: 'rv-items sp new id ' + newId };
+  delete verdicts[k]; verdictsDirty = true; return true;
+};
 const items = [];
 let skipped = 0;
 if (kind === 'pv') {
@@ -52,7 +64,7 @@ if (kind === 'pv') {
   }
   // sp-apply --dry 判為高風險的自動命中（版本後綴、自題專輯年份差大、合輯類型、1940 前的卡）
   for (const x of (fs.existsSync(D + 'sp-risky.json') ? JSON.parse(fs.readFileSync(D + 'sp-risky.json', 'utf8')) : [])) {
-    if (seen.has(x.k) || verdicts[x.k] || existing.has(x.k)) continue;
+    if (seen.has(x.k) || existingId.has(x.k + '|' + x.id) || !archiveVerdict(x.k, x.id)) continue;
     seen.add(x.k); items.push(x);
   }
   for (const r of readJsonl('sp-search.jsonl')) {
@@ -75,4 +87,5 @@ for (let i = 0; i < items.length; i += 40) {
   fs.writeFileSync(f, JSON.stringify(items.slice(i, i + 40), null, 1));
   files.push(f);
 }
-console.log(JSON.stringify({ items: items.length, skippedObviousMismatch: skipped, files }));
+if (verdictsDirty && !process.argv.includes('--dry')) fs.writeFileSync(D + `${kind}-verdicts.json`, JSON.stringify(verdicts, null, 1));
+console.log(JSON.stringify({ items: items.length, skippedObviousMismatch: skipped, files, archivedVerdicts: verdictsDirty }));
