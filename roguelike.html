@@ -706,8 +706,8 @@
   })();
 </script>
 
-<script src="card-preview-status.js?v=1"></script>
-<script src="dip-player.js?v=57"></script>
+<script src="card-preview-status.js?v=2"></script>
+<script src="dip-player.js?v=58"></script>
 <script src="dip-character.js?v=2"></script>
 <script>
 'use strict';
@@ -1827,7 +1827,8 @@ function playRogueAlbum(card,{auto=true}={}){
     void (async()=>{
       const meta=await roguePreviewMeta(card);
       if(meta.previewUrl){
-        if(!rogueDirectPreview(meta.previewUrl)){ window.DipPlayer.stop?.({fade:true}); return; }
+        // 2026-12-23：YouTube 固定卡交給播放器——靜態 Apple 索引有覆核過的試聽就播那條，沒有才靜音（不做即時搜尋）。
+        if(!rogueDirectPreview(meta.previewUrl) && !/youtu\.?be/i.test(meta.previewUrl)){ window.DipPlayer.stop?.({fade:true}); return; }
         await window.DipPlayer.playAlbum({artist:card.artist,album:card.album,prefer:'itunes-only',previewUrl:meta.previewUrl,cover:card.coverUrl||'',fixedOnly:true,auto});
         return;
       }

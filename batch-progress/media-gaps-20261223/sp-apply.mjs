@@ -1,0 +1,102 @@
+// Spotify 補連結寫入 KV（cover6:*）。來源優先序：UPC 搜尋 > Wikidata > 藝人頁 > MusicBrainz > 藝人目錄 API > ListenBrainz > 文字搜尋 > 審核通過的近似候選。
+// 寫入前最後一道關：專輯公開頁還在、台灣可播（不是 false）；自動來源須盤名 titleMatch。
+// nourl（已有 KV）只補 spotifyUrl＋spotifyFix；nokey 新建 {imageUrl(Spotify 640), spotifyUrl, coverSource:'spotify', spotifyFix}。
+// 先備份 before-<tag>.json，寫完記 applied-<tag>.json。用法：node sp-apply.mjs <tag> [--dry]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { titleMatch, normalize } from '../spotify-fill-20261106/match.mjs';
+import { spAlbum } from './sp-page.mjs';
+const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
+const TAG = process.argv[2]; const DRY = process.argv.includes('--dry');
+if (!TAG) { console.error('usage: sp-apply.mjs <tag> [--dry]'); process.exit(1); }
+const ACC = process.env.CLOUDFLARE_ACCOUNT_ID, NS = '5f65e74b17d644b68a3f542b08a5c105';
+const H = { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' };
+const KV = `https://api.cloudflare.com/client/v4/accounts/${ACC}/storage/kv/namespaces/${NS}`;
+const readJsonl = f => fs.existsSync(D + f) ? fs.readFileSync(D + f, 'utf8').split('\n').filter(l => l.trim()).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
+const inv = new Map(JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8')).map(r => [r.kvKey, r]));
+const rejected = new Set(JSON.parse(fs.readFileSync(D + '../spotify-fill-20261106/rejected.json', 'utf8')).map(r => r.key));
+const appliedBefore = new Set(fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(D + f, 'utf8')).map(x => x.key)));
+const verdicts = fs.existsSync(D + 'sp-verdicts.json') ? JSON.parse(fs.readFileSync(D + 'sp-verdicts.json', 'utf8')) : {};
+// 每張卡收集所有來源的候選，完全同名優先、再依來源優先序；逐一驗證到第一個「頁面還在、台灣可播」的。
+const SRC_ORDER = ['search-upc', 'wikidata', 'artist-page', 'musicbrainz', 'artist-albums-api', 'listenbrainz', 'search-text'];
+const cands = new Map();
+const offer = (key, id, via, how, name) => { if (!key || !id) return; if (!cands.has(key)) cands.set(key, []); const L = cands.get(key); if (!L.some(c => c.id === id)) L.push({ key, id, via, how: how || '', name }); };
+for (const r of readJsonl('sp-search.jsonl')) if (r.found) offer(r.kvKey, r.id, r.via, r.how, r.name);
+for (const r of readJsonl('sp-wd.jsonl')) if (r.found) offer(r.kvKey, r.id, 'wikidata', r.how, r.name);
+for (const r of readJsonl('sp-crawl.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-page', r.how, r.name);
+for (const r of readJsonl('sp-mb.jsonl')) if (r.url) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.title);
+for (const r of readJsonl('sp-albums.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-albums-api', r.how, r.name);
+for (const r of readJsonl('sp-lb.jsonl')) if (r.found) offer(r.kvKey, r.id, 'listenbrainz', r.how, r.name);
+// 審核通過的近似候選／高風險候選（rv-batches 裡帶 id；裁定只對那一個 id 有效）
+const rvId = new Map();
+for (const f of fs.readdirSync(D + 'rv-batches').filter(f => f.startsWith('sp-'))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (x.id) rvId.set(x.k, x);
+for (const [k, v] of Object.entries(verdicts)) if (v.verdict === 'accept' && rvId.has(k)) offer(k, rvId.get(k).id, 'review-' + (rvId.get(k).via || ''), 'reviewed', '');
+const rank = c => (c.how === 'reviewed' ? 0 : c.how === 'exact' ? 1 : 2) * 10 + Math.max(0, SRC_ORDER.indexOf(c.via));
+const isComp = s => /best|greatest|hits|collection|anthology|essential|精選|ベスト|golden|selected|retrospective|story of/i.test(s || '');
+const pick = new Map();
+const plan = [];
+const skipped = [];
+const risky = [];
+for (const [key, L] of cands) {
+  const card = inv.get(key);
+  if (!card || card.spotify === 'url' || rejected.has(key) || appliedBefore.has(key)) continue;
+  L.sort((a, b) => rank(a) - rank(b));
+  let done = false;
+  for (const p of L) {
+    const page = await spAlbum(p.id);
+    if (!page || page.gone) { skipped.push({ ...p, why: 'page-gone' }); continue; }
+    if (page.tw === false) { skipped.push({ ...p, why: 'not-in-TW' }); continue; }
+    const v = verdicts[key], vid = rvId.get(key)?.id;
+    if (v && vid === p.id) {
+      if (v.verdict !== 'accept') { skipped.push({ ...p, why: 'review-reject ' + (v.reason || '').slice(0, 60) }); continue; }
+    } else {
+      // 高風險 → 交審核（2026-12-23：版本後綴放太寬，冨田勲 Planets→2011 重錄 Ultimate Edition、Silent Hill→另一款遊戲原聲、Ravel Bolero→2025 電影原聲）
+      const flags = [];
+      if (p.how !== 'exact') flags.push(p.how.includes('prefix') ? 'artist-prefix' : 'edition-suffix');
+      const self = normalize(card.album) === normalize(card.artist) || normalize(card.artist).length <= 4 || normalize(card.album).length <= 3;
+      if (self && card.year && page.year && Math.abs(page.year - card.year) > 2) flags.push('self-titled-or-short-name-year-gap');
+      if (page.type === 'COMPILATION' && !isComp(card.album)) flags.push('compilation-type');
+      if (card.year && card.year < 1940) flags.push('pre-1940-card (classical work?)');
+      if (flags.length) { risky.push({ k: key, card: `${card.artist} — ${card.album} (${card.year})`, spotify: `${(page.artists || []).map(a => a.name).join(', ')} — ${page.name} (${page.date?.year || page.year}, ${page.type}, ${page.n} 軌, 台灣可播 ${page.tw})`, id: p.id, flags: flags.join(', '), via: p.via }); done = true; break; }
+    }
+    if (p.how !== 'reviewed' && !titleMatch(card.album, page.name) && !p.how?.startsWith?.('alias')) {
+      if (![...SRC_ORDER].includes(p.via) || !p.how) { skipped.push({ ...p, why: 'title-recheck ' + page.name }); continue; }
+    }
+    pick.set(key, p);
+    plan.push({ key, artist: card.artist, album: card.album, kv: card.spotify, url: 'https://open.spotify.com/album/' + p.id, id: p.id, spName: page.name, spYear: page.year, spArtists: page.artists.map(a => a.name), via: p.via, how: p.how, img: page.img });
+    done = true; break;
+  }
+}
+fs.writeFileSync(D + 'sp-risky.json', JSON.stringify(risky, null, 1));
+console.log(`cards with candidates ${cands.size}, plan ${plan.length}, risky→review ${risky.length}, skipped ${skipped.length}`);
+fs.writeFileSync(D + `sp-plan-${TAG}.json`, JSON.stringify(plan, null, 1));
+fs.writeFileSync(D + `sp-skipped-${TAG}.json`, JSON.stringify(skipped, null, 1));
+if (DRY || !plan.length) process.exit(0);
+
+// 備份現值
+const before = {};
+for (let i = 0; i < plan.length; i += 100) {
+  const keys = plan.slice(i, i + 100).map(p => p.key);
+  const j = await (await fetch(KV + '/bulk/get', { method: 'POST', headers: H, body: JSON.stringify({ keys }) })).json();
+  if (!j.success) throw new Error('bulk get ' + JSON.stringify(j.errors));
+  for (const k of keys) before[k] = j.result?.values?.[k] ?? null;
+}
+fs.writeFileSync(D + `sp-before-${TAG}.json`, JSON.stringify(before, null, 1));
+const writes = [];
+for (const p of plan) {
+  const old = before[p.key];
+  let o = null; try { o = old == null ? null : (typeof old === 'string' ? JSON.parse(old) : old); } catch { o = null; }
+  if (o && o.spotifyUrl) continue; // 期間已被正式站補上 → 不覆蓋
+  // 舊值沒封面（7 天／3 小時的查無快取）就順手補 Spotify 封面，前台才會存本機快取、卡面也有圖
+  const val = o ? { ...o, ...(o.imageUrl ? {} : { imageUrl: p.img || null, coverSource: 'spotify' }), spotifyUrl: p.url, spotifyFix: 'media-gaps-20261223' } : { imageUrl: p.img || null, spotifyUrl: p.url, coverSource: 'spotify', spotifyFix: 'media-gaps-20261223' };
+  delete val.spotifyUnchecked;
+  writes.push({ key: p.key, value: JSON.stringify(val) });
+}
+for (let i = 0; i < writes.length; i += 1000) {
+  const j = await (await fetch(KV + '/bulk', { method: 'PUT', headers: H, body: JSON.stringify(writes.slice(i, i + 1000)) })).json();
+  if (!j.success || j.result?.unsuccessful_keys?.length) throw new Error('bulk put ' + JSON.stringify(j.errors) + ' unsuccessful ' + JSON.stringify(j.result?.unsuccessful_keys?.slice(0, 5)));
+}
+// KV 寫入約 1 分鐘後才全球可讀：讀回驗證要隔 90 秒以上（立刻讀會讀到舊值，還會被邊緣快取 60 秒）
+fs.writeFileSync(D + `sp-applied-${TAG}.json`, JSON.stringify(plan.filter(p => writes.some(w => w.key === p.key)).map(p => ({ key: p.key, url: p.url, spName: p.spName, via: p.via, how: p.how })), null, 1));
+console.log(`KV written ${writes.length}`);
