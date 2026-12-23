@@ -1,6 +1,7 @@
 // 把 pv-apply 列出的「舊地圖條目待覆核」（B 狀態過期、C YT 固定卡）查 Apple 補齊資訊，切成 pv 審核批次。
 // 題目的 k 是 'stale:'+kvKey（與一般試聽題不撞鍵）。可重跑：已出過題、已有裁定的跳過。
 import fs from 'node:fs';
+import { isClassicalKv } from './pv-risk.mjs';
 const D = new URL('.', import.meta.url).pathname;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const stale = JSON.parse(fs.readFileSync(D + 'pv-stale-status-review.json', 'utf8'));
@@ -33,7 +34,7 @@ for (const s of stale) {
     k: s.k, card: s.card,
     apple: col ? `${col.artistName} — ${col.collectionName} (${(col.releaseDate || '').slice(0, 4)}, ${col.trackCount} tracks; preview track: ${s.map.split('試聽曲 ')[1] || ''})` : `(Apple lookup failed) ${s.map}`,
     deezer: `this round's independent search: ${s.identify}`,
-    flags: ['stale-map-entry', s.kind === 'C' ? 'youtube-pinned-card' : 'status-was-unavailable', other ? 'identify-picked-other' : ''].filter(Boolean).join(', '),
+    flags: ['stale-map-entry', s.kind === 'C' ? 'youtube-pinned-card' : 'status-was-unavailable', other ? 'identify-picked-other' : '', isClassicalKv(s.k) ? 'classical-recording' : ''].filter(Boolean).join(', '),
     tracks: songs.slice(0, 14).map(x => x.trackName),
   });
 }

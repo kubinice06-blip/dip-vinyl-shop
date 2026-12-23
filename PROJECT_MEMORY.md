@@ -1,5 +1,18 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-23｜dip-vinyl-shop＋KV｜Spotify 連結與試聽缺口補齊（第一次上線，後續還在跑）
+
+店主：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」
+
+- **Spotify（寫 KV，即時生效）**：全卡池 11,934 張沒有 Spotify 直連，伍佰《單程車票》是根本沒被查過的那一類。改用不吃 Spotify 配額的來源（ListenBrainz 曲名對照、Wikidata 專輯／藝人 ID、Spotify 公開藝人頁與專輯頁、MusicBrainz），高風險的交兩位代理審核（判定＋反方），分五波寫入 **3,928 張**（伍佰兩張在第二波），每波讀回全數到位。
+- **寫入前最後一道關**：專輯公開頁還在、台灣可播；「可播市場空白」的舊 ID 改找同名、台灣可播的現行版（第一波已寫的 167 條舊 ID 修正腳本備好，含刪 KV 鍵，等店主核可）。
+- **試聽**：「沒試聽」3,866 → **3,153 張**（拿掉的 712 張逐張確認有 Apple 試聽）；YouTube 固定卡 **263 張改播覆核過的 Apple 試聽**（原本一律靜音；播放器 YT 固定卡先查靜態索引，沒有才照舊停）。
+- **古典錄音**：古典卡盤名都是「作曲家: 曲名」，同一位演奏家常錄好幾次，自動比對會配到別次錄音（Gilels《Brahms 2》→ 拿坡里現場版）。古典卡一律審核、要核對樂團／指揮／年份；舊審核的古典 accept 重審，已上的 Spotify 古典連結補審。
+- **還沒做完**：Spotify 剩 8,006 張（2,028 張等辨識跑完；1,901 張有 UPC 要靠每日 Spotify 搜尋，每天 ≤600 次、與正式站共用配額）；試聽辨識還在跑、兩批審核還在跑。交接見 `batch-progress/media-gaps-20261223/HANDOFF.md`。
+- **要店主做**：核可 `sp-fix-dead`（舊 ID 修正）；本機部署 worker（PR #4～#6）。
+- 主要檔案：`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`、`dip-player.js`、`battle.html`、`roguelike.html`（版本號同步）、`batch-progress/media-gaps-20261223/`（腳本、`rulings.md`、`HANDOFF.md`）、`batch-progress/spotify-fill-20261106/match.mjs`。
+- 驗證：KV 五波讀回 3,928/3,928；試聽拆行的 712 張都有 matched 條目、古典卡沒有 v4 審核 accept 的條目 0 條、審核通過但裁定已翻的 0 條；新試聽網址隨機 40 條 HEAD 全 200；播放器無頭測試 6/6（YT 固定卡放行的播 Apple、暫扣與沒配到的停在 YT-MUTED）；`node --check` 通過。
+
 ### 2026-12-23｜dip-vinyl-shop｜頻率光譜換成「在星圖裡飛」：試用版正式上線到 /tune/，原本的備份好
 
 店主看過試用版第七批：「好 上線」；問清楚是「試用版換成正式版」。

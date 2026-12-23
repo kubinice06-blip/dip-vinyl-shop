@@ -7,6 +7,7 @@ import vm from 'node:vm';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { titleMatch, normalize, nameVariants } from '../spotify-fill-20261106/match.mjs';
+import { isClassical, accepted } from './pv-risk.mjs';
 const aliases = JSON.parse(fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data/artist-romanization.json'), 'utf8')).entries || {};
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 const VA = /^(various artists?|v\.?a\.?|群星|合輯|オムニバス)$/i;
@@ -36,11 +37,34 @@ const cardIdOf = (a, b) => ((a || '') + '|' + (b || '')).toLowerCase().replace(/
 const now = new Date().toISOString();
 const applied = [], skipped = [];
 const dropIds = new Set();
+// 起點快照（分支與 main 的分岔點）：狀態檔每次都從這份重建＝「起點的 unavailable 行 − 這次判定可放行的卡」，
+// 收回的卡自動恢復原本那行；地圖條目收回時也還原成起點的值（起點沒有就刪鍵）。
+const BASE = execSync('git merge-base HEAD origin/main', { cwd: ROOT }).toString().trim();
+const baseMap = JSON.parse(execSync(`git show ${BASE}:data/apple-audio-map-v1.json`, { cwd: ROOT, maxBuffer: 1 << 30 }).toString()).entries;
+const baseStatusRaw = execSync(`git show ${BASE}:card-preview-status.js`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString();
+const baseBox = { window: {} }; vm.runInNewContext(baseStatusRaw, baseBox); const baseStatus = baseBox.window.DipPreviewStatus || {};
+const verdicts0 = fs.existsSync(D + 'pv-verdicts.json') ? JSON.parse(fs.readFileSync(D + 'pv-verdicts.json', 'utf8')) : {};
+const inv0 = JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8'));
+const cardByMapKey = new Map(inv0.map(c => [c.mapKey, c]));
+// 審核互相打架時的主線裁定（rulings.md「古典錄音」段）：辨識審核 accept、舊條目覆核 reject、同一個 collection → 以這裡為準
+const ACCEPT_OVERRIDE = new Set(['cover6:krzysztof komeda|knife in the water']);
+// 收回：本輪自動（未經審核）寫進地圖的古典卡——同演奏家多次錄音，盤名對得上不算數，要審核 accept
+const retracted = [];
+for (const [mk, e] of Object.entries(mapDoc.entries)) {
+  // 需要審核的條目（審核通過才寫進來的，或古典卡）：目前的裁定不是 accept 就收回——重審 reject 會蓋掉舊 accept
+  if (e?.source !== 'media-gaps-20261223' || e.status !== 'matched' || !(e.note === 'review-accepted' || isClassical(e.artist, e.album))) continue;
+  const c = cardByMapKey.get(mk);
+  if (c && (accepted(verdicts0, c.kvKey) || ACCEPT_OVERRIDE.has(c.kvKey))) continue;
+  if (baseMap[mk]) mapDoc.entries[mk] = baseMap[mk]; else delete mapDoc.entries[mk];
+  retracted.push({ mapKey: mk, artist: e.artist, album: e.album, collectionId: e.collectionId, collectionName: e.collectionName, why: e.note === 'review-accepted' ? 'review-now-' + (c ? verdicts0[c.kvKey]?.verdict || 'none' : 'no-card') : 'classical-auto' });
+}
 const fromPlan = new Set(); // 本輪計畫剛寫進地圖的卡：B／C 迴圈不可再把它當舊條目處理（否則會重複計數，C 類還會被誤扣）
 for (const p of plan) {
   const id = cardIdOf(p.artist, p.album);
-  if (status[id] === 'disabled') { skipped.push({ ...p, why: 'disabled-by-owner' }); continue; }
+  if (status[id] === 'disabled' || baseStatus[id] === 'disabled') { skipped.push({ ...p, why: 'disabled-by-owner' }); continue; }
+  if (isClassical(p.artist, p.album) && p.how !== 'review-accepted') { skipped.push({ key: p.kvKey, why: 'classical-needs-review' }); continue; }
   const cur = mapDoc.entries[p.mapKey];
+  if (cur?.status === 'review' && String(cur.collectionId) === String(p.collectionId) && verdicts0['stale:' + p.kvKey]?.verdict === 'reject' && !ACCEPT_OVERRIDE.has(p.kvKey)) { skipped.push({ key: p.kvKey, why: 'stale-rejected-same-collection' }); continue; }
   if ((cur?.status === 'matched' || cur?.hold) && cur.previewUrl) { skipped.push({ key: p.kvKey, why: cur.hold ? 'held-pending-review' : 'already-matched' }); continue; }
   mapDoc.entries[p.mapKey] = {
     artist: p.artist, album: p.album, pool: cur?.pool || 'seed', status: 'matched',
@@ -51,7 +75,7 @@ for (const p of plan) {
     collectionViewUrl: p.viewUrl || '', previewTrackId: String(p.pick.track.id || ''), previewTrackName: p.pick.track.name || '',
     previewPick: p.pick.rank != null ? `${p.pick.source}:${p.pick.rank}` : p.pick.source,
   };
-  if (status[id] === 'unavailable') dropIds.add(id);
+  if (baseStatus[id] === 'unavailable') dropIds.add(id);
   fromPlan.add(p.mapKey);
   applied.push({ key: p.kvKey, mapKey: p.mapKey, artist: p.artist, album: p.album, was: p.preview, collectionId: p.collectionId, track: p.pick.track.name, pick: p.pick.source, how: p.how });
 }
@@ -71,7 +95,7 @@ for (const c of inv) {
   const kind = c.preview === 'status-unavail' ? 'B' : c.preview === 'pinned-yt' ? 'C' : '';
   if (!kind) continue;
   const id = cardIdOf(c.artist, c.album);
-  if (kind === 'B' && status[id] !== 'unavailable') continue; // disabled 不動
+  if (kind === 'B' && baseStatus[id] !== 'unavailable') continue; // disabled 不動（以起點狀態判斷：之前幾輪已拿掉的行要重新判定，判定不過就恢復）
   if (fromPlan.has(c.mapKey)) continue;
   const cur = mapDoc.entries[c.mapKey];
   if (!(cur?.previewUrl && (cur.status === 'matched' || cur.hold === 'media-gaps-20261223'))) continue;
@@ -80,7 +104,9 @@ for (const c of inv) {
   const agree = rBest && rBest === String(cur.collectionId);
   const exact = cur.collectionName && titleMatch(c.album, cur.collectionName) === 'exact' && !(rBest && rBest !== String(cur.collectionId)) && artistOk(c.artist, cur.artistName || '');
   const v = verdicts['stale:' + c.kvKey]?.verdict;
-  const ok = v === 'accept' || (v !== 'reject' && (agree || exact));
+  // 辨識審核 accept 的就是這個 collection，也算確認過；古典卡只認審核（agree／exact 兩條捷徑都只比藝人＋盤名，分不出哪一次錄音）
+  const idAcc = accepted(verdicts, c.kvKey) && r?.best && String(r.best.collectionId) === String(cur.collectionId);
+  const ok = accepted(verdicts, 'stale:' + c.kvKey) || (v !== 'reject' && (isClassical(c.artist, c.album) ? idAcc : (agree || exact || idAcc)));
   if (ok) {
     if (kind === 'B') dropIds.add(id);
     if (cur.hold) { const { hold, ...rest } = cur; mapDoc.entries[c.mapKey] = { ...rest, status: 'matched' }; released.push(c.mapKey); }
@@ -94,14 +120,20 @@ for (const c of inv) {
     stale.push({ k: 'stale:' + c.kvKey, kind, card: `${c.artist} — ${c.album} (${c.year})`, map: `${cur.collectionName || '(無盤名)'} [${cur.storefront} ${cur.collectionId}] 試聽曲 ${cur.previewTrackName || ''}`, viewUrl: cur.collectionViewUrl || '', identify: r ? `${r.cls} ${r.best?.collectionName || ''} [${r.best?.collectionId || ''}] ${r.best?.artistName || ''} ${r.why || ''}` : '(未辨識)' });
   }
 }
+// 之前幾輪已寫進地圖、這輪不在計畫裡重跑的條目：仍是 matched 就繼續拿掉起點那行
+for (const c of inv) {
+  const e = mapDoc.entries[c.mapKey], id = cardIdOf(c.artist, c.album);
+  if (baseStatus[id] === 'unavailable' && e?.status === 'matched' && e.previewUrl && e.source === 'media-gaps-20261223') dropIds.add(id);
+}
+fs.writeFileSync(D + 'pv-retracted.json', JSON.stringify(retracted, null, 1));
 fs.writeFileSync(D + 'pv-demoted.json', JSON.stringify(demoted, null, 1));
 fs.writeFileSync(D + 'pv-stale-status-review.json', JSON.stringify(stale, null, 1));
-console.log(`plan ${plan.length}, applied ${applied.length}, skipped ${skipped.length}, status entries to drop ${dropIds.size}, stale/yt map entries needing review ${stale.length} (C held now ${held.length}), released from hold ${released.length}, demoted ${demoted.length}`);
-if (DRY) { fs.writeFileSync(D + 'pv-apply-dry.json', JSON.stringify({ applied, skipped, demoted, held, released, drop: [...dropIds] }, null, 1)); process.exit(0); }
+console.log(`retracted ${retracted.length}; plan ${plan.length}, applied ${applied.length}, skipped ${skipped.length}, status entries to drop ${dropIds.size}, stale/yt map entries needing review ${stale.length} (C held now ${held.length}), released from hold ${released.length}, demoted ${demoted.length}`);
+if (DRY) { fs.writeFileSync(D + 'pv-apply-dry.json', JSON.stringify({ retracted, applied, skipped, demoted, held, released, drop: [...dropIds] }, null, 1)); process.exit(0); }
 mapDoc.generatedAt = now;
 fs.writeFileSync(MAP, JSON.stringify(mapDoc, null, 1) + '\n'); // 原檔是 1 格縮排
 // 狀態檔逐行拿掉（保留其餘排版）
-const lines = statusRaw.split('\n');
+const lines = baseStatusRaw.split('\n');
 const kept = lines.filter(l => { const m = l.match(/^\s*("(?:[^"\\]|\\.)*")\s*:\s*"unavailable",?\s*$/); return !(m && dropIds.has(JSON.parse(m[1]))); });
 fs.writeFileSync(STATUS, kept.join('\n'));
 const check = { window: {} }; vm.runInNewContext(fs.readFileSync(STATUS, 'utf8'), check);

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { choose, deezerFor } from '../../scripts/popular-preview.mjs';
-import { pvRisk } from './pv-risk.mjs';
+import { pvRisk, accepted } from './pv-risk.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const readJsonl = f => fs.existsSync(D + f) ? fs.readFileSync(D + f, 'utf8').split('\n').filter(l => l.trim()).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
@@ -15,7 +15,7 @@ const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) 
 const rows = new Map();
 for (const r of readJsonl('identify.jsonl')) if (r.needPreview && r.best?.tracks?.length) rows.set(r.kvKey, r); // 後寫的覆蓋前面（重跑列）
 // auto 且無風險旗標 → 直接上（審核 reject 的除外）；review 或有風險旗標的 auto → 要審核 accept
-const take = [...rows.values()].filter(r => (r.cls === 'auto' && !pvRisk(r).length) ? verdicts[r.kvKey]?.verdict !== 'reject' : verdicts[r.kvKey]?.verdict === 'accept');
+const take = [...rows.values()].filter(r => (r.cls === 'auto' && !pvRisk(r).length) ? verdicts[r.kvKey]?.verdict !== 'reject' : accepted(verdicts, r.kvKey));
 console.log(`identify rows ${rows.size}, to plan ${take.length}`);
 
 let dzNext = 0;

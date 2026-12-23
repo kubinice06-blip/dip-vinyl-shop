@@ -9,12 +9,14 @@ const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const out = { pv: {}, sp: {} };
 for (const k of ['pv', 'sp']) if (fs.existsSync(D + `${k}-verdicts.json`)) out[k] = JSON.parse(fs.readFileSync(D + `${k}-verdicts.json`, 'utf8'));
 const KIND = process.argv[2];
+// --rules=v4：這次收的裁定是用哪一版審核規則判的（古典卡只認 v4 起的 accept；舊裁定沒有這個欄位）
+const RULES = process.argv.find(a => a.startsWith('--rules='))?.split('=')[1] || '';
 if (!['pv', 'sp'].includes(KIND)) { console.error('usage: rv-collect.mjs <pv|sp> <journal.jsonl>...'); process.exit(1); }
 // 只收這個種類批次裡出過的題
 const asked = new Set();
 for (const f of fs.readdirSync(D + 'rv-batches').filter(f => f.startsWith(KIND + '-'))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) asked.add(x.k);
 let judged = 0, acc = 0, ref = 0;
-for (const jf of process.argv.slice(3)) {
+for (const jf of process.argv.slice(3).filter(a => !a.startsWith('--'))) {
   const judge = new Map(), skep = new Map();
   for (const l of fs.readFileSync(jf, 'utf8').split('\n')) {
     if (!l.trim()) continue; let e; try { e = JSON.parse(l); } catch { continue; }
@@ -35,7 +37,7 @@ for (const jf of process.argv.slice(3)) {
       if (s && !s.refuted) { verdict = 'accept'; acc++; reason = `${j.reason}｜反方：${s.reason}`; }
       else { ref++; reason = `${j.reason}｜反方：${s ? s.reason : '（未回覆，視同否決）'}`; }
     } else reason = `${j.verdict}：${j.reason}`;
-    out[kind][k] = { verdict, reason };
+    out[kind][k] = RULES ? { verdict, reason, rules: RULES } : { verdict, reason };
   }
 }
 for (const k of ['pv', 'sp']) fs.writeFileSync(D + `${k}-verdicts.json`, JSON.stringify(out[k], null, 1));

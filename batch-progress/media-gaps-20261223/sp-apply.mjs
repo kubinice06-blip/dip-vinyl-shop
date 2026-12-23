@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { titleMatch, normalize } from '../spotify-fill-20261106/match.mjs';
 import { spAlbum } from './sp-page.mjs';
 import { liveReplacement } from './sp-live.mjs';
+import { isClassicalKv } from './pv-risk.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const TAG = process.argv[2]; const DRY = process.argv.includes('--dry');
 if (!TAG) { console.error('usage: sp-apply.mjs <tag> [--dry]'); process.exit(1); }
@@ -41,6 +42,7 @@ const pick = new Map();
 const plan = [];
 const skipped = [];
 const risky = [];
+const classicalPending = []; // 古典卡待出 retro 題（sp-classical-retro.mjs 讀）
 for (const [key, L] of cands) {
   const card = inv.get(key);
   if (!card || card.spotify === 'url' || rejected.has(key) || appliedBefore.has(key)) continue;
@@ -60,12 +62,25 @@ for (const [key, L] of cands) {
       if (relive) use = relive;
       else if (zeroRej || !(pp.play >= 0.8)) { skipped.push({ ...p, why: `dead-id markets 0 play ${pp.play}` }); continue; }
     }
+    // 古典卡（12-23 起）：同一位演奏家／指揮常錄同一曲目好幾次，盤名＋藝人對得上不代表是卡片那一次錄音。
+    // 只認「古典規則」版審核（題目 k = retro:<key>，sp3 起）對這個 id 的 accept；沒出過題的先出題，舊審核的 accept 也要重審。
+    let classicalOk = false;
+    if (isClassicalKv(key)) {
+      const rItem = rvId.get('retro:' + key), rv = verdicts['retro:' + key];
+      if (rItem && rItem.id === use.id && rv) {
+        if (rv.verdict !== 'accept') { skipped.push({ ...p, why: 'classical-recheck-reject ' + (rv.reason || '').slice(0, 60) }); done = true; break; }
+        classicalOk = true;
+      } else if (!rItem) {
+        classicalPending.push({ k: 'retro:' + key, card: `${card.artist} — ${card.album} (${card.year})`, spotify: `${(use.artists || []).map(a => a.name).join(', ')} — ${use.name} (${use.date?.year || use.year}, ${use.type}, ${use.n} 軌, 台灣可播 ${use.tw})`, id: use.id, flags: 'classical-recording' + (relive ? `, relive (原候選 ${p.id} 是舊 ID)` : ''), via: p.via });
+        done = true; break;
+      } else { skipped.push({ ...p, why: `classical-recheck-pending (asked ${rItem.id})` }); done = true; break; }
+    }
     // 裁定只對出題時那一個 id 有效：舊 ID 或（換成現行版後再審的）現行版 ID
     if (v && (vid === p.id || (relive && vid === relive.id))) {
       if (v.verdict !== 'accept' && !(zeroRej && relive && vid === p.id)) { skipped.push({ ...p, why: 'review-reject ' + (v.reason || '').slice(0, 60) }); continue; }
       // 審過的是舊 ID、現行版只有版本後綴相符：不自動換（極少數，記下來）
       if (relive && vid === p.id && relive.how !== 'exact') { skipped.push({ ...p, why: `relive-edition ${relive.id} ${relive.name}` }); continue; }
-    } else {
+    } else if (!classicalOk) {
       // 高風險 → 交審核（2026-12-23：版本後綴放太寬，冨田勲 Planets→2011 重錄 Ultimate Edition、Silent Hill→另一款遊戲原聲、Ravel Bolero→2025 電影原聲）
       const flags = [];
       const howUse = relive ? (titleMatch(card.album, use.name) === 'exact' ? 'exact' : 'edition') : p.how;
@@ -85,7 +100,8 @@ for (const [key, L] of cands) {
   }
 }
 fs.writeFileSync(D + 'sp-risky.json', JSON.stringify(risky, null, 1));
-console.log(`cards with candidates ${cands.size}, plan ${plan.length}, risky→review ${risky.length}, skipped ${skipped.length}`);
+fs.writeFileSync(D + 'sp-classical-pending.json', JSON.stringify(classicalPending, null, 1));
+console.log(`cards with candidates ${cands.size}, plan ${plan.length}, risky→review ${risky.length}, classical→retro ${classicalPending.length}, skipped ${skipped.length}`);
 fs.writeFileSync(D + `sp-plan-${TAG}.json`, JSON.stringify(plan, null, 1));
 fs.writeFileSync(D + `sp-skipped-${TAG}.json`, JSON.stringify(skipped, null, 1));
 if (DRY || !plan.length) process.exit(0);

@@ -1,25 +1,51 @@
 [
  {
-  "key": "cover6:aka|reflection",
-  "mapKey": "aka\u0000reflection",
-  "kind": "B",
+  "key": "cover6:krzysztof komeda|knife in the water",
+  "mapKey": "krzysztofkomeda\u0000knifeinthewater",
+  "kind": "C",
   "was": {
-   "artist": "AKA",
-   "album": "Reflection",
+   "artist": "Krzysztof Komeda",
+   "album": "Knife in the Water",
    "pool": "seed",
    "status": "matched",
-   "storefront": "US",
-   "collectionId": "1252934716",
-   "artistName": "Nordton a.k.a Nomad",
-   "collectionName": "Reflection",
-   "previewTrackCount": 2,
-   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview127/v4/27/e6/a2/27e6a2fb-8c2e-b4da-d1dd-865da31471ac/mzaf_3650196064611444815.plus.aac.p.m4a",
-   "score": 95,
-   "matchedAt": "2026-10-24T10:05:42.469Z",
-   "collectionViewUrl": "https://music.apple.com/us/album/reflection/1252934716",
-   "previewTrackId": "1252934727",
-   "previewTrackName": "Static",
-   "previewPick": "apple-star"
+   "storefront": "TW",
+   "collectionId": "582318458",
+   "artistName": "Krzysztof Komeda",
+   "collectionName": "Knife in the Water (Roman Polansky's Original Motion Picture Soundtrack) - EP",
+   "score": 88,
+   "previewTrackCount": 5,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6a/13/b7/6a13b7e7-cef7-9cfb-65bf-92fe863eafa9/mzaf_6729924302455128286.plus.aac.p.m4a",
+   "matchedAt": "2026-12-23T03:12:43.188Z",
+   "source": "media-gaps-20261223",
+   "note": "review-accepted",
+   "collectionViewUrl": "https://music.apple.com/tw/album/knife-in-the-water-roman-polanskys-original-motion/582318458?uo=4",
+   "previewTrackId": "582318693",
+   "previewTrackName": "Ballad for Bernt",
+   "previewPick": "deezer-rank:26518"
+  }
+ },
+ {
+  "key": "cover6:dmitri shostakovich|shostakovich plays shostakovich",
+  "mapKey": "dmitrishostakovich\u0000shostakovichplaysshostakovich",
+  "kind": "C",
+  "was": {
+   "artist": "Dmitri Shostakovich",
+   "album": "Shostakovich plays Shostakovich",
+   "pool": "seed",
+   "status": "review",
+   "storefront": "TW",
+   "collectionId": "994277934",
+   "artistName": "德米特里・蕭斯塔科維契, Orchestra National de la Radiodiffusion Francaise & 克路易坦",
+   "collectionName": "Shostakovich plays Shostakovich",
+   "previewTrackCount": 7,
+   "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/33/f9/1d/33f91d1a-60df-d679-9c0f-f14df68c2235/mzaf_8356599868930171669.plus.aac.p.m4a",
+   "score": 85,
+   "matchedAt": "2026-10-24T07:15:08.061Z",
+   "collectionViewUrl": "https://music.apple.com/tw/album/shostakovich-plays-shostakovich/994277934",
+   "previewTrackId": "994278040",
+   "previewTrackName": "Piano Concerto No. 2 in F Major, Op. 102: II. Andante",
+   "previewPick": "deezer-rank:271771",
+   "hold": "media-gaps-20261223"
   }
  }
 ]

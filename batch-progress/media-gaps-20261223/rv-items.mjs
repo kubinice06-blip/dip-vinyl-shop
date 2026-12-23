@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spAlbum } from './sp-page.mjs';
 import { normalize, titleMatch } from '../spotify-fill-20261106/match.mjs';
-import { pvRisk } from './pv-risk.mjs';
+import { pvRisk, isClassical } from './pv-risk.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const kind = process.argv[2];
 const readJsonl = f => fs.existsSync(D + f) ? fs.readFileSync(D + f, 'utf8').split('\n').filter(l => l.trim()).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
@@ -19,7 +19,7 @@ if (kind === 'pv') {
   const rows = new Map(); for (const r of readJsonl('identify.jsonl')) if (r.needPreview) rows.set(r.kvKey, r);
   for (const r of rows.values()) {
     const b = r.best; if (!b?.tracks?.length) continue;
-    const risk = r.cls === 'auto' ? pvRisk(r) : [];
+    const risk = r.cls === 'auto' ? pvRisk(r) : isClassical(r.artist, r.album) ? ['classical-recording'] : [];
     const needs = r.cls === 'review' || (r.cls === 'auto' && ((r.why || []).length || risk.length));
     if (!needs || verdicts[r.kvKey] || existing.has(r.kvKey)) continue;
     // 明顯是別張：卡名與 Apple、Deezer 盤名都對不上、都是拉丁字（排除日文／中文譯名的情形）、且沒有任何 3 字以上的共同詞 → 不出題（等同 reject）
