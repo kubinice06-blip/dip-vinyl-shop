@@ -63,11 +63,28 @@ const spAltOf = (artist, album, spId) => {
   const qa = names.find(n => normalize(n) === normalize(artist)) || names[0] || artist, qb = p.name || album;
   return normalize(qa) === normalize(artist) && normalize(qb) === normalize(album) ? null : { artist: qa, album: qb };
 };
+// --short：還是找不到、盤名帶尾端括號或副標的卡（Love Can Be Found Anywhere (Even in a Guitar)、Harlem Bush Music - Taifa），
+// 去掉括號／副標再問一次 Worker（YouTube Music 的盤名常沒有副標）。比對規則不變：yt-classify 仍拿卡片原盤名比，標題不同的一律送審。
+const SHORT = process.argv.includes('--short');
+const shortAlbumOf = album => {
+  const a = String(album || '').trim();
+  let s = a.replace(/\s*[(\[（【][^()\[\]（）【】]*[)\]）】]\s*$/, '').trim();
+  if (s === a) {
+    const d = a.match(/^(.+?)\s+[-–]\s+(.+)$/);
+    if (d) s = d[1].trim();
+    else {
+      const c = a.match(/^([^:：]+?)\s*[:：]\s+(.+)$/);
+      if (c) s = /^\S+$/.test(c[1].trim()) ? c[2].trim() : c[1].trim(); // 「作曲家: 作品」取作品；「主標: 副標」取主標
+    }
+  }
+  return s && s !== a && normalize(s).length >= 3 ? s : null;
+};
 // --redo=<檔案>：指定的 kvKey 一律重解（例：固定連結鍵修正後，含斜線的固定卡要用固定連結重算）
 const REDO = new Set(arg('redo', '') ? JSON.parse(fs.readFileSync(path.resolve(D, arg('redo', '')), 'utf8')) : []);
 const done = new Set([...prior.values()].filter(r => !r.err && !REDO.has(r.kvKey) && !(RETRY && r.cls === 'none' && !r.worker?.url && (r.attempt || 1) < 2)
   && !(ALIAS && r.cls === 'none' && !r.worker?.url && aliases[r.artist] && !r.aliasQuery && !r.spQuery)
-  && !(SPNAME && r.cls === 'none' && !r.worker?.url && r.sp?.id && !r.spQuery && spAltOf(r.artist, r.album, r.sp.id))).map(r => r.kvKey));
+  && !(SPNAME && r.cls === 'none' && !r.worker?.url && r.sp?.id && !r.spQuery && spAltOf(r.artist, r.album, r.sp.id))
+  && !(SHORT && r.cls === 'none' && !r.worker?.url && !r.shortQuery && shortAlbumOf(r.album))).map(r => r.kvKey));
 const targets = [];
 for (const c of inv) {
   // 三盲鼠（disabled）重解時沿用原因：狀態改成 "youtube" 之後 gapset 會把它當一般缺口，tbm-disabled 旗標不能因此掉
@@ -239,9 +256,11 @@ async function resolveCard({ c, reason }) {
   const pinned = pinnedOf(c);
   const alt = SPNAME && sp ? spAltOf(c.artist, c.album, sp.id) : null;
   const qArtist = alt ? alt.artist : ALIAS && aliases[c.artist] ? aliases[c.artist] : c.artist;
-  const qAlbum = alt ? alt.album : c.album;
+  const shortAlb = SHORT && !alt ? shortAlbumOf(c.album) : null;
+  const qAlbum = alt ? alt.album : shortAlb || c.album;
   if (alt) row.spQuery = `${alt.artist} — ${alt.album}`;
   else if (qArtist !== c.artist) row.aliasQuery = qArtist;
+  if (shortAlb) row.shortQuery = shortAlb;
   const w = await workerLink(qArtist, qAlbum);
   if (w === null) { row.err = 'worker'; return row; }
   row.worker = w.url ? { url: w.url, source: w.source, title: w.matchedTitle || '', artist: w.matchedArtist || '', highlight: w.highlight || null } : {};

@@ -3,10 +3,10 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 現況（12-23 16:45 UTC 記；YouTube 段 18:10 UTC 更新）
+## 現況（12-23 16:45 UTC 記；YouTube 段與計數 19:13 UTC 更新）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 起點缺口 11,934 張，本批寫入 **5,270 張**（w1–w40）。每波都等 60 秒以上讀回，全數到位。
+- 起點缺口 11,934 張，本批寫入 **5,272 張**（w1–w42）。每波都等 60 秒以上讀回，全數到位。
   - 另有 16 張是正式站自己補上、ID 與我們相同，記在 `sp-applied-kvfilled.json`，不計入寫入數。
   - 還沒接上的 **6,625 張**（`node sp-search.mjs --budget=0`）：
     - KV 有記錄、沒連結：1,378
@@ -30,7 +30,7 @@
 - 剩下的大宗要等 12-24 01:00 UTC 之後的 API 額度（見下節）。已排 01:10 UTC 的自我提醒：`trig_01JkCHkqerkEYRahQ3MUznET`，內容含 API 列完目錄後再跑一輪近似盤名。
 
 ### 試聽（改 repo 檔，要合併 PR、Pages 部署才生效）
-- 「沒試聽」狀態行 3,865 → **2,639**；地圖 matched 18,837 → **20,278**（17:50 UTC 套上近似盤名第一輪 31 張）；暫扣 0；`pv-check` 每次全過。
+- 「沒試聽」狀態行 3,865 → **2,590**（另有 309 行改成 "youtube"）；地圖 matched 18,837 → **20,279**（17:50 UTC 套上近似盤名第一輪 31 張；19:11 UTC 蘇芮《蘇芮專輯》主線改判）；暫扣 0；`pv-check` 每次全過。
 - 已用的路徑，依序：
   1. iTunes 搜尋（identify）
   2. Deezer UPC
@@ -62,19 +62,25 @@
 ### YouTube 試聽（12-23 17:14 UTC 起；改 repo 檔，合併 PR 才上線）
 - 目標：Apple 沒有的卡改播 YouTube Music 官方專輯清單裡觀看數最高那首的 30 秒（沒有清單才用 Full Album 影片，取隨機 30 秒）。
   範圍 3,046 張（含三盲鼠 33 張，一律送審）。播放器、頁面、狀態值的設計與理由見 rulings.md「YouTube 試聽」節。
+  卡片狀態改成 `"youtube"` 前的原值存在 `yt-status-prev.json`（null／unavailable／disabled）：還原時照它回填，
+  Apple 管線（gapset、pv-apply）也照它把三盲鼠這類店主 disabled 的卡仍當 disabled——**這個檔不能刪**。
 - 流程：
   1. `node yt-resolve.mjs --conc=2`（背景；resume.sh 會續跑）。每張問正式站 Worker `/yt-music-link`（間隔 2.5 秒），本機只打 oEmbed，
      輸出 `yt-resolve.jsonl`（同一張卡以最後一列為準）。18:10 時 1,320/3,046，找到 672；每分鐘約 22 張（估計 19:30 UTC 跑完）。
+     卡片清單後段（古典歷史錄音、任天堂遊戲原聲、演歌）命中率只有兩三成，官方多半不上 YouTube Music。
   2. 跑完隔 15 分鐘以上：`node yt-resolve.mjs --retry-none --conc=2`（Worker 對「找不到」只快取 15 分鐘，第二次常會找到）；
-     接著 `--alias`（用羅馬字藝人名再問一次）→ `--spname`（改用 Spotify 上的藝人名／盤名寫法再問一次），
+     接著 `--alias`（用羅馬字藝人名再問一次）→ `--spname`（改用 Spotify 上的藝人名／盤名寫法再問一次）→ `--short`（盤名去掉尾端括號／副標再問一次；
+     spname 與 short 找到的一律送審），
      另有 `--redo=yt-redo-slash.json`（23 張含斜線的固定卡改用固定連結重解）。**resume.sh 都已接好，但要有人跑它**（每跑一次接下一道）。
   3. `node yt-classify.mjs` 看分布（auto／reject／review／none）；`--show=auto --n=40` 抽看。
   4. 送審：`node yt-rv.mjs items --per=56`（只出「同一張卡、同一個來源」還沒問過的 review 列，`rv-batches/yt-NNN.json`）→ workflow 腳本
      `media-gaps-review-yt2-*.js`（judge＋反方，args `{files:[...]}`，每個 workflow 4 檔＝8 支代理）→ `node yt-rv.mjs collect <journal.jsonl>` → `yt-verdicts.json`。
-     批 1 yt-001～004（121 題）收 100、退 21；批 2 yt-005～008（224 題）18:09 UTC 送出（wf_9a028160-952）；yt-009～013（231 題）待送。
+     批 1 yt-001～004（121 題）收 100、退 21；批 2 yt-005～008（224 題）18:09 UTC 送出（wf_9a028160-952）；
+     批 3 yt-009～012（224 題，wf_3097421f-2b1）19:05 UTC 收 169；yt-013（7 題）與之後新出的待送。
   5. `node yt-build.mjs --dry` → `node yt-build.mjs`：寫 `data/youtube-preview-runtime-v1.json`＋把 `card-preview-status.js` 那些卡標 `"youtube"`。
      Apple 索引已有的卡不收（Apple 優先）；pv-apply 之後也會自動重套狀態（`applyYoutubeStatuses`）。
-  6. `node --check ../../card-preview-status.js`；`node yt-player-test.mjs`（無頭瀏覽器＋假 YouTube API，27 項；`--quick` 跳過兩項 30 秒的；18:17 UTC 前快速模式 25/25）。
+  6. `node --check ../../card-preview-status.js`；`node yt-player-test.mjs`（無頭瀏覽器＋假 YouTube API，28 項；`--quick` 跳過兩項 30 秒的；18:29 UTC 前全套 28/28）。
+     `PLAYER_FILE=<舊版 dip-player.js> node yt-player-test.mjs --quick` 可拿舊播放器對照（修正前的版本有 6 項失敗）。
 - 前台限制（要讓店主知道）：iPhone 上 YouTube 沒有淡入淡出（iframe 音量控不了），每次造訪第一次點 YouTube 卡可能要點兩下（代碼 Y2）；
   對戰／Roguelike／頻率光譜頁照舊不播 YouTube。
 - 上線：PR #673、#676 已合併；之後的提交在 **PR #677**（草稿），要合併才上線。

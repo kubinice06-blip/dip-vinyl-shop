@@ -129,6 +129,10 @@ export function classify(r) {
   if (f.src === 'worker-full-album') why.push('full-album-video');
   if (f.src === 'pinned-video') why.push('pinned-video');
   if (r.reason === 'disabled') why.push('tbm-disabled'); // 三盲鼠：2026-07-22 店主曾指示不處理試聽，這次一律送審
+  // 換過盤名／藝人寫法查的（Spotify 寫法、去括號盤名）：Worker 是拿替代寫法比對的，一律送審（羅馬字藝人名照舊：分類本來就認同一份別名表）
+  // （例：「不失者 (Double Live)」去括號查成「不失者」，找到的會是同名錄音室專輯，不是卡片這張現場盤）
+  if (r.shortQuery) why.push('short-query');
+  if (r.spQuery) why.push('spotify-name-query');
 
   // ── 直接收 ──
   // 年份差只在「最紅那首確實在 Spotify 那張的曲目裡」時放行（重發版常見）；highlight-none 不擋（清單從第一首播）

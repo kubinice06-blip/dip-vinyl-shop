@@ -1190,6 +1190,25 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     - 不修（既有行為）：Apple 索引載入失敗不重試、1.2 秒逾時當成沒有——YouTube 索引已不收 Apple 有的卡，最壞只是退回原本的即時 Apple 查詢。
     - 淡出停止（stop fade）期間若有新請求在起播前就失敗，綁請求編號的收尾不會跑，iframe 一直播（iPhone 上連音量都降不下來）→ 淡出結束的暫停也改綁換曲代號。
       被取代的舊請求不再把 Y0／Y2 寫進新請求的失敗代碼。
+- **第三批審核（yt-009～012，wf_3097421f-2b1，19:05 UTC 收）**：224 題，judge 收 172、反方推翻 3 → 收 169。主線逐張過目：
+  - 推翻的 3 張照反方：RCサクセション《ラプソディー》→《ラプソディー ネイキッド》是 2005 年拿掉疊錄的完整版混音，不是 1980 原 LP；
+    David Murray《Flowers for Albert》93 分鐘影片（原盤 4 首約 40 多分鐘）；The Trees《The Christ Tree》→ 2014《The Trees perform…》曲長不符。
+  - **蘇芮《蘇芮專輯》主線查證後收，而且連帶修了 Apple 與 Spotify**：審核收的是《搭錯車(電影原聲大碟)》，跟 10 月連結稽核、v4 審核「兩張不同」的判法衝突。
+    查證：卡片上線簡介寫明《蘇芮專輯》就是電影《搭錯車》原聲大碟（蘇芮首張，1983 飛碟），英文維基《Su Rui (album)》同；
+    Apple（1442650434）與 Spotify（2AQ337ErV5A0XgMXcYoVwO）那張都是 1983、10 軌，〈一樣的月光〉I／II、〈是否〉、〈請跟我來〉都在。
+    → 先前兩次判錯，原因是把「通稱」與「發行名」當成兩張。pv-verdicts 改 accept（原理由保留在後面），Apple 試聽恢復（挑歌〈一樣的月光 I〉，Apple 星號）；
+    Spotify 以主線審核題 sp-107 寫入（第 42 波，讀回 1/1）。11 月 Spotify 補洞用「蘇芮 蘇芮專輯」搜尋，盤名對不上才漏掉。
+  - Lula Côrtes e Zé Ramalho《Paêbirú》→《Paêbirú (Produção 1976)》2019：最紅那首是「土」面整面（Trilha de Sumé／Culto à Terra／Bailado das Muscarias），
+    三段曲名就是已連 Spotify（2003，拆成 14 軌）的前三軌，盤名、藝人相同，收（2019 這版把「土」面三段合成一軌）。
+  - 其餘收的看過沒有疑點；二合一（William Bell、Joe Tex、The Emotions、Swans、Chrome、Irène Schweizer、Ruhi Su ×2、Maitreya Kali、Clark Sisters、Karajan、de Peyer）
+    最紅那首都在卡片那半張。
+- **索引 19:12 UTC：330 張**（自動 64＋審核收 269－Apple 已有 3）；狀態行 youtube 309 行（另 21 張是 YouTube 固定卡，不需要狀態行）。
+  新增的 26 張自動配對主線逐張看過：盤名、藝人完全相同、年份差 ≤1，沒有疑點。快速測試 26/26。
+- **去括號／副標補查（--short，18:36 UTC 加）**：找不到的 1,074 張裡，尾端括號 38 張、副標（冒號、破折號）106 張。spname 那輪跑完後，
+  去掉括號或副標再問 Worker 一次（「作曲家: 作品」取作品、「主標: 副標」取主標）。這種列（和 spname 的列）一律送審：
+  例如「不失者 (Double Live)」查成「不失者」，找到的會是同名錄音室專輯。
+- 命中率從 17:10 的 61% 掉到 18:20 的 25%：卡片清單後段是古典歷史錄音、任天堂遊戲原聲、演歌（官方不上 YouTube Music），不是 Worker 被限流——
+  同一時間問 Fleetwood Mac《Tusk》、Pink Floyd《Animals》都照常回專輯清單。
 - **程式碼審查最終結果（wf_a6d0d630-f00，6 支代理）**：三組共 21 項，反方確認 20 項、駁回 1 項（player-12「索引載入失敗沒有退避」：索引與播放器同一個提交上線，
   缺檔情境不存在；我加的 60 秒退避無害，保留）。確認的 20 項全數修掉，其中兩項是複驗時才補完的：
   - consumers-6：三盲鼠 10 張轉成 "youtube" 後，**PR 合併後分岔點的狀態檔也是 youtube**，pv-apply 只認字面上的 disabled，
