@@ -3158,7 +3158,7 @@ function paintSeedScreen(){
 }
 function setSeedSource(src){ if(RUN._source===src) return; RUN._source=src; paintSeedScreen(); }
 async function seedSignIn(){
-  try{ await window.__rogueSignIn(); }catch(e){ return; }
+  try{ await window.__rogueSignIn(); }catch(e){ const t=DipChar.loginFail(e); if(t) seedToast(t); return; }
   try{ await bindMetaToAccount(window.__rogueUser()); }catch(e){}   // 樂歷、收藏一併綁帳號
   RUN._collLoaded=false; RUN._source=null;   // 重新載唱片櫃、預設切到唱片櫃
   renderSeedSelect();
@@ -4812,7 +4812,7 @@ function openKeepLogin(i){
 }
 function closeKeepLogin(){ const m=document.getElementById('keepLoginMask'); if(m) m.remove(); }
 async function keepLoginGo(){
-  try{ await window.__rogueSignIn(); }catch(e){ return; }
+  try{ await window.__rogueSignIn(); }catch(e){ const t=DipChar.loginFail(e); if(t) seedToast(t); return; }
   try{ await bindMetaToAccount(window.__rogueUser()); }catch(e){}
   const i=_pendingKeepIdx; closeKeepLogin();
   const b=document.getElementById('deathLogin');
@@ -4822,7 +4822,7 @@ async function keepLoginGo(){
 function keepLocalGo(){ const i=_pendingKeepIdx; closeKeepLogin(); doKeepRunCard(i); }
 // 死亡結算畫面的登入鈕：綁定樂歷＋補綁先前本機收藏
 async function deathSignIn(){
-  try{ await window.__rogueSignIn(); }catch(e){ return; }
+  try{ await window.__rogueSignIn(); }catch(e){ const t=DipChar.loginFail(e); if(t) seedToast(t); return; }
   try{ await bindMetaToAccount(window.__rogueUser()); }catch(e){}
   const b=document.getElementById('deathLogin');
   if(b) b.innerHTML='<span style="color:var(--win);font-weight:700">✓ 已綁定帳號，樂歷與收藏會跟著你的 Google 帳號</span>';

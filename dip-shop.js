@@ -181,6 +181,7 @@
     }
     // 已經下架、書店清單還是下架之前的那一份：對到的那張先拿下來，不讓人白跑一趟
     for (const p of (x.gone || [])) { const rec = partner(p); if (rec && --rec.copies < 1) rec.gone = true; }
+    x.left = recs.filter(r => r.gone);                             // 唱片頁要寫「已經不在架上了」
     return recs.filter(r => !r.gone);
   }
 

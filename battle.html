@@ -412,7 +412,7 @@
   <div class="topbar">
     <span class="title">dip · 品味對戰</span>
     <span class="beta">BETA v4 · 星數傷害</span>
-    <span class="top-actions"><button class="btn music-toggle" id="battleMusicToggle" type="button" aria-label="關閉對戰音樂" aria-pressed="true">🔊</button><button class="btn" id="restart">↩ 大廳</button></span>
+    <span class="top-actions"><button class="btn music-toggle" id="battleMusicToggle" type="button" aria-label="關閉對戰音樂" aria-pressed="true">🔊</button><button class="btn" id="restart">← 大廳</button></span>
   </div>
 
   <div class="side enemy">
@@ -1938,7 +1938,7 @@ async function renderLoot(win, plunderIn){
   if(loginBtn) loginBtn.addEventListener('click', async ()=>{
     loginBtn.disabled=true; loginBtn.textContent='登入中…';
     try{ await signInWithPopup(auth, googleProvider); }
-    catch(e){ loginBtn.disabled=false; loginBtn.textContent='登入立刻收藏'; return; }
+    catch(e){ loginBtn.disabled=false; loginBtn.textContent=DipChar.loginFail(e) || '登入立刻收藏'; return; }
     renderLoot(G._lootWin);   // 登入後重繪：掠奪卡自動入冊、借卡勾選解鎖
   });
   const saveBtn=document.getElementById('lootSave');
@@ -1989,7 +1989,7 @@ async function showLobby(){
   document.getElementById('lobbyAuth').innerHTML = lobbyAuthHtml();
   document.getElementById('lobbyRec').innerHTML = lobbyRecHtml();
   document.getElementById('oppList').innerHTML = oppListHtml();
-  const inBtn=document.getElementById('lobIn'); if(inBtn) inBtn.addEventListener('click', ()=>signInWithPopup(auth, googleProvider).catch(()=>{}));
+  const inBtn=document.getElementById('lobIn'); if(inBtn) inBtn.addEventListener('click', ()=>signInWithPopup(auth, googleProvider).catch(e=>{ const t=DipChar.loginFail(e), s=document.querySelector('#lobbyAuth .au-info span'); if(t && s) s.textContent=t; }));
   const outBtn=document.getElementById('lobOut'); if(outBtn) outBtn.addEventListener('click', ()=>signOut(auth));
   document.querySelectorAll('#oppList .opp').forEach(b=>b.addEventListener('click', ()=>startMatch(b.dataset.opp)));
   document.getElementById('lobby').classList.add('show');

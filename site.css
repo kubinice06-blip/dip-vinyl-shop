@@ -126,7 +126,7 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .hp-shop a { display: inline-block; margin: -12px 0; padding: 12px 0; color: var(--gray); text-underline-offset: 3px; }      /* 看起來一行字高，可按 46px */
 /* 封面寬度跟著視窗高度縮，手機第一屏才放得下片名與兩顆鈕 */
 .hp-cover { width: min(100%, max(200px, calc(100svh - 398px))); margin: 0 auto; }
-.hp-by { height: 28px; margin-top: 10px; overflow: hidden; white-space: nowrap; font-size: .8125rem; line-height: 28px; color: var(--gray); }
+.hp-by { height: 28px; margin-top: 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .8125rem; line-height: 28px; color: var(--gray); }
 .hp-album { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
 .hp-album a { color: inherit; text-decoration: none; }
 .hp-hook { order: 2; margin-top: 12px; line-height: 1.7; }

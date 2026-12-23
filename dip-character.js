@@ -126,5 +126,7 @@ function avatarRows(av){
     catch(e){ return null; }
   }
   const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  window.DipChar = { key, load, esc, avatarSVG:(av,size)=>pixArtHTML(avatarRows(av), size||32), profileName:p=>(p&&PROFILE_NAMES[p.axis])||'' };
+  // 登入沒成功要說一聲，不然像按了沒反應；自己關掉登入視窗的不用說
+  const loginFail = e => /closed-by-user|cancelled-popup/.test(e?.code) ? '' : /unauthorized-domain/.test(e?.code) ? '這是預覽站，還不能登入；正式站照常' : '登入失敗，請再試一次';
+  window.DipChar = { key, load, esc, loginFail, avatarSVG:(av,size)=>pixArtHTML(avatarRows(av), size||32), profileName:p=>(p&&PROFILE_NAMES[p.axis])||'' };
 })();

@@ -168,7 +168,7 @@
     }
 
     const login = document.getElementById('mapLogin');
-    login.addEventListener('click', () => signInWithPopup(auth, new GoogleAuthProvider()).catch(() => {}));
+    login.addEventListener('click', () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { document.getElementById('mapStat').textContent = DipChar.loginFail(e) || '登入後顯示你的永久收藏地圖'; }));
     onAuthStateChanged(auth, async user => {
       login.hidden = !!user;
       if (!user) { const e = DipMusicMap.empty(); paint(e, '登入後顯示你的永久收藏地圖'); return map.update(e, '登入後會在這裡顯示你的永久收藏地圖。'); }
