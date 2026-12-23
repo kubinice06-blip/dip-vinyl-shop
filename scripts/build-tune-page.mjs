@@ -47,7 +47,7 @@ else {
   if (g !== h) {
     soft("  loadBannerSetting();\n\n", "  window.__tuneWait.then(() => loadBannerSetting());\n\n", '橫幅');
     soft('<img src="logo-tc.png?v=4"', '<img data-late-src="logo-tc.png?v=4"', '店名大圖');
-    soft('s0.parentNode.insertBefore(s1,s0);', 'window.__tuneWait.then(function () { setTimeout(function () { s0.parentNode.insertBefore(s1,s0); }, 6000); });', '客服視窗');
+    soft('s0.parentNode.insertBefore(s1,s0);', 'window.__tuneWait.then(function () { var n = 0; setTimeout(function w() { var D = window.DipTune; if (D && D.restful && !D.restful() && ++n < 60) setTimeout(w, 1100); else s0.parentNode.insertBefore(s1,s0); }, 6000); });', '客服視窗');
   }
 }
 // 上面動過的那幾段程式先檢查文法，壞了就用沒動過的那份
