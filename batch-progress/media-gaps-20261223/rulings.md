@@ -170,7 +170,7 @@
 - 結果：地圖 matched 19,746 → 19,887；狀態檔 unavailable 3,045 → 2,902（起點 3,865）；pv-check 全過、HEAD 40/40。
 - 仍擋著的 2 張（Coloured Balls《Ball Power》、Desmond Dekker《This Is Desmond Dekker》）：專輯對，但自動挑歌又挑到加收曲 → 交給試聽曲稽核處理（限原盤曲目）。
 
-## Spotify 已上線連結抽查（sp-031～035，200 張，sp3）（12-23 05:05 UTC）
+## Spotify 已上線連結抽查（sp-031～035，200 張，sp3）（12-23 05:00 UTC）
 - 通過 196／200（judge 197、反方推翻 1）。主線處置（`sp-audit-fix.json`，sp-classical-fix.mjs 的 unlink 加了 fix 標記與封面覆寫）：
   - Orhan Gencebay《Batsın Bu Dünya》（1976）：Spotify 2025 Remastered 10 首只有 2 首與 1976 Kervan 原盤（MB 5d78d1d1）重疊，同名不同選曲 → 撤連結。
     KV 原本無鍵、封面是 w2 順手寫的 Spotify 圖 → 改成封面登記冊（edition-20261114，reviewed ok）的 1976 原版 Discogs 圖。
@@ -180,13 +180,13 @@
 - 抽查錯誤率 1%（2／200）。KV 讀回 2/2。
 - 封面順帶確認：前台 `resolveCardAssets` 是 `card_catalog.coverUrl || KV imageUrl`，店家校正過的封面優先，Spotify 連結換了不會改到卡面。
 
-## 試聽曲稽核：試聽曲是不是原盤的歌（12-23 05:00 UTC 起）
+## 試聽曲稽核：試聽曲是不是原盤的歌（12-23 04:55 UTC 起）
 - 起因：擴充版 collection 尾端的加收曲（單曲、session、demo）常在 Deezer 熱度勝出。抽查與上面兩張都是這型；Siouxsie《The Scream (Deluxe)》播的是〈Hong Kong Garden (John Peel Session)〉。
 - 範圍：本分支讓它上線的試聽 1,881 張（本輪寫的 1,064＋狀態檔過期放行 537＋YT 固定卡改播地圖 280）。
 - 機器層 `pv-trackcheck.mjs`：Deezer 找同名最短版本，Apple 前 S 首與它逐首同名（≥75%）→ 原盤範圍確定，試聽在範圍內＝in-original，不在＝replace（範圍內熱度最高）。
 - 判不出來（Deezer 沒有更短版本／找不到／曲序對不上）又有風險旗標（ed／var／late／rm-late）的 → `rv-trackitems.py` 出題 → workflow `media-gaps-track-audit.js`（judge＋反方，回 ok／replace＋位置／unsure）。
 
-### 試聽曲稽核結果（12-23 06:40 UTC）
+### 試聽曲稽核結果（12-23 05:35 UTC）
 - 機器層 1,881 張：in-original 71、replace 4、no-shorter 1,039、no-deezer 718、order-mismatch 46、no-apple 3。送審 354 題（tk-001～010）。
 - 審核（judge＋反方）：ok 320、replace 26、unsure 2、反方不同意 6。**換曲 26 張**全部照審核（`pv-track-fix.json`，note＝track-audit），例：
   Siouxsie〈Hong Kong Garden (John Peel Session)〉→〈Jigsaw Feeling〉、ABBA〈Gimme! Gimme! Gimme!〉→〈Chiquitita〉、Blondie〈Call Me〉→〈The Tide Is High〉、
@@ -204,7 +204,32 @@
   B 迴圈再用舊條目覆核 accept 放回加收曲試聽。→ 收回迴圈跳過 note＝audit-fix／track-audit（主線查證過的）。
 - 結果：地圖 matched 19,888；狀態檔 unavailable 2,902（Earl Hooker 那行恢復）；pv-check 全過。
 
-## 全面身分稽核（12-23 06:30 UTC 起）
+## 全面身分稽核（12-23 05:30 UTC 起）
 - Earl Hooker 證明「辨識也選到同一張」不等於對：辨識的嚴格搜尋只看盤名＋藝人，同名合輯兩邊都會選中。抽查（120 張錯 3）以外、沒有人審過身分的已上線試聽全部出題：
   - 盤名完全相同捷徑放行的 110 張（pv-063～065，`rv-audit-exact.py`）。
   - 本輪自動寫入、沒被抽到的 429 張＋舊條目 identify-agrees 放行的 492 張（pv-066～089，`rv-audit-all.py`，附 Apple 發行日與版權行）。
+
+## 捷徑放行稽核結果（pv-063～065，110 張，v4）（12-23 06:25 UTC）
+- 接受 102、不接受 8（7%，比自動條目抽查的 2.5% 高——盤名完全相同的捷徑最容易撞到同名廉價合輯與重錄版）。
+- 撤下 7（`pv-retract.py pv-retract-exact.json`：地圖降回 review、pv-verdicts 本鍵與 stale: 記主線 reject，log `pv-retract-manual-log.json`）：
+  Bukka White《Mississippi Blues》（℗2011 Kings Road 24 軌廉價合輯）、Fats Waller《The Joint Is Jumpin'》（℗2006 Horgi 雜牌合輯）、
+  Mildred Bailey《The Rockin' Chair Lady》（Record Vault 8 軌版；卡片是 2019 雙碟結集）、Gombloh《Kebyar Kebyar》（1984 版、掛名多一人、無法排除重錄）、
+  Nadja《Bliss Torn From Emptiness》（2008 重錄）、Don Carlos & Gold《Never Run Away》（混入他人曲目）、濱瀬元彦《Reminiscence》（2018 重錄）。
+  每張都在 Apple 搜過正確版本：都沒有（Mildred Bailey 另一張 1994 Decca 同名結集也不是同一張）。
+- 改曲 1（`pv-audit-fix2.json`）：Bootsy's Rubber Band《Player of the Year》——Apple 1067445623 是 Rhino 五張套裝，第 3 碟就是本專輯 → 留這張、改播〈Bootzilla〉。
+
+## 辨識跑完後的補套用（12-23 06:15 UTC）
+- 試聽辨識 3,514 張全部跑完（auto 646、review 1,186）。上次 pv-plan 之後才寫進來的 auto 列有 55 張 → 重跑 pv-plan／pv-apply：「沒試聽」2,902 → 2,847。
+  這 55 張同樣是沒人審過身分就上線的自動條目，排進下一輪全面身分稽核。
+- 新的 review 列 353 張＋覆核 3 張 → pv-090～099（v4 審核中）。
+
+## Spotify 第九波（12-23 06:05 UTC）
+- sp-lb 第五輪（辨識跑完後的曲名）：lb-mapped 158、命中 27。sp-036（6 題 sp3）接受 1。
+- w9 計畫 31：KV 已有同一個 ID 14（正式環境已補上）、寫入 17，90 秒後讀回 17/17。本輪累計 4,398。
+
+## 試聽第三條路：Apple 藝人目錄比對（12-23 06:20 UTC 起）
+- 「沒試聽」裡 1,651 張在 identify 的兩條路（Deezer UPC → Apple、iTunes「藝人＋盤名」搜尋）都沒有候選。抽查發現盤名帶副標的會漏：
+  Parliament《Gloryhallastoopid (or, Pin the Tail on the Funky)》在 Apple 叫《Gloryhallastoopid》，搜尋長字串找不到。
+- `identify-artist.mjs`：Apple 藝人搜尋 → 該藝人全部專輯（最多 200）→ 盤名比對（exact／edition，再放寬到「括號副標拿掉後相同」與「≥8 字的開頭相同」，
+  放寬級別遇到 remix／live 等字樣或泛稱盤名不收）→ 曲目與試聽。對象：沒試聽、且 identify 沒有可用候選（none、審核 reject、明顯別張）的 2,327 張／1,831 位藝人。
+- **找到的一律進審核**（Earl Hooker 的教訓），題目附 Apple 發行日與版權行。跑完 `--merge` 追加到 identify.jsonl → rv-items pv → v4 審核 → pv-plan／pv-apply。

@@ -1,4 +1,4 @@
-// 試聽曲是不是原盤的歌？（12-23 05:00 UTC 起）
+// 試聽曲是不是原盤的歌？（12-23 04:55 UTC 起）
 // 起因：擴充版／豪華版的 Apple collection 尾端常有加收曲（單曲、demo、現場），Deezer 同一個擴充版的熱度排名又常讓加收的暢銷單曲勝出
 // （Desmond Dekker〈Fu Man Chu〉、Coloured Balls〈Devil's Disciple (Bonus Tracks…)〉、The Damned〈Eloise (Extravagant Mix)〉）。
 // 範圍：本分支讓它上線的試聽（本輪寫的條目＋狀態檔過期／YT 固定卡放行的舊條目）。

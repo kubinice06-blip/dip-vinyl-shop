@@ -1,4 +1,4 @@
-# 全面身分稽核（12-23 06:20 UTC）：抽查以外、沒有人審過身分就上線的試聽條目全部出題。
+# 全面身分稽核（12-23 05:25 UTC）：抽查以外、沒有人審過身分就上線的試聽條目全部出題。
 #   A. 本輪自動寫入（deezer-strict／apple-strict／apple-strict-search）、還沒被 rv-audit-pv 抽到的
 #   B. 舊條目靠「本輪辨識也選到同一張」（identify-agrees）放行的（狀態檔過期／YT 固定卡）
 # 起因：Earl Hooker《Sweet Black Angel》走 B 路徑放行，辨識也選到同一張——同名同藝人的 ℗2017 AP Digital 早期單曲合輯（17 軌），

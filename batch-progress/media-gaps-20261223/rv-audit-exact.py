@@ -1,4 +1,4 @@
-# 舊條目「盤名完全相同」捷徑放行的試聽（pv-apply B/C 迴圈 how=map-title-exact，本輪辨識沒有獨立選到同一張）全數稽核（12-23 06:00 UTC）。
+# 舊條目「盤名完全相同」捷徑放行的試聽（pv-apply B/C 迴圈 how=map-title-exact，本輪辨識沒有獨立選到同一張）全數稽核（12-23 05:15 UTC）。
 # 起因：Dexter Gordon《Cry Me a River》靠這條捷徑放行，結果是同名的 1945–55 公版合輯（33 軌）。標準曲名、同名專輯的風險最高。
 # 題目 k = audit:<kvKey>（不影響 pv-plan／pv-apply；reject 由主線逐張修正或撤回）。附 Apple lookup 的發行日、版權行、完整曲目前 15 首。
 # 用法：python3 rv-audit-exact.py <起始批號>

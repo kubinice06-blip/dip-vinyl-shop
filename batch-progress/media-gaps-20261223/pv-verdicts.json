@@ -4369,7 +4369,9 @@
  },
  "cover6:fats waller|the joint is jumpin'": {
   "verdict": "reject",
-  "reason": "reject：Apple 是 2006 年另一張同名合輯，曲目組成和 1987 年的卡片合輯不同。"
+  "reason": "主線（身分稽核）：Apple 是 ℗2006 Horgi 同名雜牌合輯，不是 1987 Bluebird 精選；Apple 沒有原版",
+  "rules": "v4",
+  "by": "main"
  },
  "cover6:sonny stitt|tune-up!": {
   "verdict": "reject",
@@ -4606,7 +4608,9 @@
  },
  "cover6:bukka white|mississippi blues": {
   "verdict": "reject",
-  "reason": "unsure：盤名多了 Aberdeen、2021 年才上架，14 首混有 World Boogie 等可能出自其他場次的曲目，無法確認就是 1964 年 Takoma 原盤。"
+  "reason": "主線（身分稽核）：Apple 是 ℗2011 Kings Road 24 軌廉價合輯，不是 1964 Takoma 原盤；Apple 沒有原盤",
+  "rules": "v4",
+  "by": "main"
  },
  "cover6:taj mahal|giant step / de ole folks at home": {
   "verdict": "accept",
@@ -5158,8 +5162,9 @@
  },
  "cover6:mildred bailey|the rockin' chair lady": {
   "verdict": "reject",
-  "reason": "unsure：Apple 這張是 1994 年 GRP 的 1931-1950 合輯，卡片年份卻是 2019，可能是另一張同名合輯。",
-  "rules": "v4"
+  "reason": "主線（身分稽核）：Apple 是 ℗1951 Record Vault 8 軌版；卡片是 2019 Retrospective 雙碟結集，Apple 另一張 1994 Decca 同名結集也不是同一張",
+  "rules": "v4",
+  "by": "main"
  },
  "cover6:various artists|studio one rockers": {
   "verdict": "reject",
@@ -9385,6 +9390,622 @@
  "stale:cover6:earl hooker|sweet black angel": {
   "verdict": "reject",
   "reason": "主線（試聽曲稽核）：Apple 1283483865 是 ℗2017 AP Digital 同名早期單曲合輯，不是 1969 Blue Thumb 原盤；Apple TW/US/GB 都沒有原盤",
+  "rules": "v4",
+  "by": "main"
+ },
+ "audit:cover6:noah howard|at judson hall": {
+  "verdict": "accept",
+  "reason": "這是 ESP-Disk 1966 年錄音、1968 年發行的同名原盤，〈This Place Called Earth〉〈Homage to Coltrane〉兩首都對得上。｜反方：是 ESP-Disk 1966 年 Judson Hall 現場、1968 年發行的原盤，兩首長曲〈This Place Called Earth〉〈Homage to Coltrane〉完全一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:richie beirach|jazz adagio": {
+  "verdict": "accept",
+  "reason": "同一張 Venus《Jazz Adagio》，莫札特慢板開場、Reprise 收尾，他沒有第二張同名作，卡片的 2015 應是黑膠再版年。｜反方：是同一張 Venus《Jazz Adagio》，選曲是古典慢板加標準曲的概念盤，他沒有第二張同名作；卡片的 2015 是再發年（Apple 這筆也是 2015 年上架）。",
+  "rules": "v4"
+ },
+ "audit:cover6:frank wright trio|frank wright trio": {
+  "verdict": "accept",
+  "reason": "1965 年 11 月錄音的 ESP 同名原盤，The Earth、Jerry、The Moon 三首都對得上。｜反方：是 ESP 1023 原盤，The Earth、Jerry、The Moon 三首與 1965 年錄音完全相符。",
+  "rules": "v4"
+ },
+ "audit:cover6:gianni basso & renato sellani|body and soul": {
+  "verdict": "accept",
+  "reason": "同一張 Venus 二重奏《Body and Soul》，收〈Body and Soul〉〈Star Dust〉，與簡介相符；兩人 2017 年前都已過世，卡片年份是再版年。｜反方：是同一對二重奏的 Venus 同名專輯，收有〈Body and Soul〉〈Star Dust〉，與卡片簡介相符；兩人 2017 年前都已過世，卡片年份只能是再版年。",
+  "rules": "v4"
+ },
+ "audit:cover6:lee konitz & red mitchell|i concentrate on you": {
+  "verdict": "accept",
+  "reason": "SteepleChase 1974 年的 Cole Porter 致敬二重奏原盤，CD 版另加收未發表的版本。｜反方：是 1974 年 SteepleChase 的 Cole Porter 二重奏原盤 CD 版，只多收三首未發表版本。",
+  "rules": "v4"
+ },
+ "audit:cover6:anthony braxton|in the tradition, vol. 2": {
+  "verdict": "accept",
+  "reason": "同一張 SteepleChase《In the Tradition, Vol. 2》，What's New、Duet、Body and Soul、Donna Lee 等曲目都對得上。｜反方：是 SteepleChase 1974 年與 Tete Montoliu、NHØP、Albert Heath 同場錄的第二輯，盤名卷號與曲目都相符，不是合輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:horace parlan|the maestro": {
+  "verdict": "accept",
+  "reason": "同一張 1979 年錄音的 SteepleChase 鋼琴獨奏專輯，八首曲目都對得上，卡片年份是發行年。｜反方：是 SteepleChase 的《The Maestro》原盤（含同名曲），Apple 日期是錄音日、℗1995 是 CD 年，他沒有其他同名作。",
+  "rules": "v4"
+ },
+ "audit:cover6:niels-henning ørsted pedersen quartet|dancing on the tables": {
+  "verdict": "accept",
+  "reason": "同一張 SteepleChase 四重奏原盤，五首曲目都對得上，只是署名少了 Quartet。｜反方：是 1979 年 SteepleChase 原盤，五首曲目與順序一致，只是藝人名少了 Quartet。",
+  "rules": "v4"
+ },
+ "audit:cover6:keith jarrett, gary peacock, jack dejohnette|standards, vol. 2": {
+  "verdict": "accept",
+  "reason": "ECM 1983 年錄音、1985 年發行的原盤，六首曲目都對得上。｜反方：地圖條目是 ECM 單張《Standards, Vol. 2》，六首與原盤一致，不是《Setting Standards》套裝。",
+  "rules": "v4"
+ },
+ "audit:cover6:keith jarrett, gary peacock, jack dejohnette|my foolish heart: live at montreux": {
+  "verdict": "accept",
+  "reason": "卡片本身就是這張 2007 年 ECM 的蒙特勒現場專輯，13 首曲目都對得上。｜反方：是 2007 年 ECM 蒙特勒現場雙碟，13 首一致；卡片本身就是這張現場專輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:pérotin|perotin": {
+  "verdict": "accept",
+  "reason": "卡片盤名就是 Hilliard Ensemble 1989 年的 ECM《Perotin》，九首含 Viderunt omnes 與 Sederunt principes，都對得上。｜反方：卡片原本標的年份就是 1989，對應 Hilliard Ensemble 的 ECM《Perotin》，九首完整一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:william parker|in order to survive": {
+  "verdict": "accept",
+  "reason": "1993 年錄音、Black Saint 發行的同名原盤，四首曲目都對得上。｜反方：是 Black Saint 1993 年錄、1995 年發行的原盤，四首長曲一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:david murray octet|hope scope": {
+  "verdict": "accept",
+  "reason": "1987 年錄音、1991 年 Black Saint 發行的原盤，五首曲目都對得上。｜反方：是 Black Saint《Hope Scope》原盤，五首一致，1987 是錄音年。",
+  "rules": "v4"
+ },
+ "audit:cover6:bill dixon|son of sisyphus": {
+  "verdict": "accept",
+  "reason": "1988 年錄音、1990 年 Soul Note 發行的原盤，九首曲目都對得上。｜反方：是 Soul Note 1988 年錄、1990 年發行的原盤，九首一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:george russell|the essence of george russell": {
+  "verdict": "accept",
+  "reason": "1966–67 年斯德哥爾摩錄音的 Soul Note 再版，Electronic Sonata 三部併成一軌，另有〈Now and Then〉，是同一批錄音。｜反方：是 Sonet 原盤的 Soul Note 再版，同一批 1966–67 年斯德哥爾摩錄音；雖然少收短曲，試聽曲〈Now and Then〉出自原盤。",
+  "rules": "v4"
+ },
+ "audit:cover6:george russell|listen to the silence": {
+  "verdict": "accept",
+  "reason": "1971 年錄音的彌撒原盤的 Soul Note 再版，四段 Event 都對得上。｜反方：是 1971 年 Kongsberg 錄音彌撒原盤的 Soul Note 再版，四段 Event 一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:george russell|new york big band": {
+  "verdict": "accept",
+  "reason": "Soul Note 1982 年《New York Big Band》原盤，℗ 年份與七首曲目都對得上。｜反方：是 Soul Note 1982 年《New York Big Band》原盤，七首長度合乎單張 LP，不是別張。",
+  "rules": "v4"
+ },
+ "audit:cover6:bill dixon|thoughts": {
+  "verdict": "accept",
+  "reason": "1985 年錄音、1987 年 Soul Note 發行的原盤，六首曲目都對得上。｜反方：是 Soul Note 1985 年錄、1987 年發行的原盤，六首一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:andrew hill|shades": {
+  "verdict": "accept",
+  "reason": "與 Clifford Jordan、Rufus Reid、Ben Riley 合錄的 Soul Note 原盤，六首曲目都對得上。｜反方：是 Soul Note 1987 年原盤，六首一致，掛名只是多標三重奏與四重奏。",
+  "rules": "v4"
+ },
+ "audit:cover6:cecil taylor|olu iwa": {
+  "verdict": "accept",
+  "reason": "1986 年柏林錄音、1994 年 Soul Note 發行的原盤，兩首都對得上。｜反方：是 1986 年柏林現場、1994 年由 Soul Note 發行的原盤，兩首長曲一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:jimmy giuffre|dragonfly": {
+  "verdict": "accept",
+  "reason": "1983 年 Soul Note 原盤，八首曲目都對得上。｜反方：是 1983 年 Soul Note 原盤，以 Jimmy Giuffre 4 掛名，八首一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:butcher brown|solar music": {
+  "verdict": "accept",
+  "reason": "2023 年 10 月 Concord Jazz 發行的同一張專輯，發行日與曲目都對得上。｜反方：是 2023-10-06 Concord Jazz 的原發行，就是這張專輯本身。",
+  "rules": "v4"
+ },
+ "audit:cover6:anthony braxton|town hall 1972": {
+  "verdict": "accept",
+  "reason": "Trio Records 1972 年 Town Hall 現場原盤的日本再版，三重奏與五重奏的曲目都對得上。｜反方：是 1972 年 Town Hall 現場 Trio Records 原盤的日本復刻，三重奏與 Jeanne Lee 五重奏段落都在，卡片本身就是現場盤。",
+  "rules": "v4"
+ },
+ "audit:cover6:lennie tristano|descent into the maelstrom": {
+  "verdict": "accept",
+  "reason": "同一張 1950–60 年代錄音彙編原盤的官方再版，11 首曲目都對得上，1966 只是最晚的錄音年。｜反方：是 1952–66 年錄音彙整成的原盤（含 Peter Ind、Roy Haynes 參與的曲目），11 首一致，Apple 年份只是最晚的錄音年。",
+  "rules": "v4"
+ },
+ "audit:cover6:jack dejohnette|time & space": {
+  "verdict": "accept",
+  "reason": "1973 年 Trio Records 與 Dave Holland 合錄的二重奏原盤的 CD 再版，是同一張。｜反方：是 1973 年在東京與 Dave Holland 錄的 Trio 二重奏原盤，九首一致，掛名只是加上 Holland。",
+  "rules": "v4"
+ },
+ "audit:cover6:abdullah ibrahim|good news from africa": {
+  "verdict": "accept",
+  "reason": "1973 年與 Johnny Dyani 合錄的 Enja 二重奏原盤，卡片的 1990 是 CD 再版年。｜反方：是 1973 年與 Johnny Dyani 的 Enja 二重奏原盤（署名 Dollar Brand），卡片的 1990 是 CD 再版年。",
+  "rules": "v4"
+ },
+ "audit:cover6:abdullah ibrahim|africa - tears and laughter": {
+  "verdict": "accept",
+  "reason": "1979 年與 Talib Qadr 合錄的 Enja 原盤的再版，Tsakve、Ishmael、Imam 等曲目都對得上。｜反方：是 1979 年 Enja 與 Talib Qadr 那份錄音的授權再發行，六首原曲加一段 Tsakve，掛名與曲目都相符。",
+  "rules": "v4"
+ },
+ "audit:cover6:abdullah ibrahim|african symphony": {
+  "verdict": "accept",
+  "reason": "2001 年 Enja 與慕尼黑廣播交響樂團、Kristjan Järvi 合作的原盤，曲目都對得上。｜反方：UPC 對到 Enja 9410 的 2001 年《African Symphony》，十一首一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:charles mingus|mingus in europe": {
+  "verdict": "accept",
+  "reason": "1964 年伍珀塔爾現場的 Enja 盤，UPC 對到 Enja 3077，與卡片的 1981 年版相符。｜反方：UPC 對應 ENJ-3077（Vol. II），與卡片 1981 年版相符，是 1964 年伍珀塔爾同一場錄音。",
+  "rules": "v4"
+ },
+ "audit:cover6:marcin wasilewski trio|spark of life": {
+  "verdict": "accept",
+  "reason": "2014 年 ECM 原盤，客座是 Joakim Milder，曲目都對得上。｜反方：是 2014 年 ECM 原盤，Joakim Milder 是客席，曲目一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:marcin wasilewski trio|arctic riff": {
+  "verdict": "accept",
+  "reason": "2020 年 ECM 與 Joe Lovano 合作的原盤，曲目都對得上。｜反方：地圖條目是 2020 年 ECM 與 Joe Lovano 合作的原盤（不是本輪誤選的《January》），曲目一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:cecil taylor|student studies": {
+  "verdict": "accept",
+  "reason": "1966 年 11 月巴黎同一場錄音的再版，雖然只收標題曲的兩段，試聽仍出自這張專輯。｜反方：是 1966 年巴黎同一場錄音的 Charly 數位版，只收標題組曲 Part 1/2（比照拆冊先例），試聽確實出自卡片專輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:barney wilen|moshi": {
+  "verdict": "accept",
+  "reason": "Saravah《Moshi》的完整再版，14 首都對得上，標 1968 年只是商店資料誤植。｜反方：是 1972 年 Saravah 雙 LP《Moshi》完整 14 首，約 75 分鐘，Apple 標的 1968 是資料誤差。",
+  "rules": "v4"
+ },
+ "audit:cover6:count basie & his orchestra|basie at birdland": {
+  "verdict": "accept",
+  "reason": "1961 年 Birdland 現場原盤的 2007 年擴充再版，原本 9 首之外加收同場錄音。｜反方：地圖條目是 1961-07-28 Roulette 原盤的 2007 擴充版，原九首在前、後面加收同期未發表曲，不是《The Atomic Mr. Basie》。",
+  "rules": "v4"
+ },
+ "audit:cover6:joshua rifkin|bach: mass in b minor": {
+  "verdict": "accept",
+  "reason": "Nonesuch 一人一聲部的 1982 年錄音，曲名標 LP Version，商店年份是 CD 重發年。｜反方：獨唱陣容 Nelson、Baird、Dooley、Hoffmeister、Opalach 正是 1982 年 Nonesuch 一人一聲部的原錄音，不是後來的重錄。",
+  "rules": "v4"
+ },
+ "audit:cover6:thomas beecham|haydn: symphonies 93-98": {
+  "verdict": "accept",
+  "reason": "曲名標「12 London Symphonies」，是 Beecham 與皇家愛樂 1957–58 年 EMI 錄音的 CD 再版。｜反方：曲名標「12 London Symphonies」的 EMI 再版，就是 Beecham 與皇家愛樂 1957 年錄、1958 年首發的同一份錄音。",
+  "rules": "v4"
+ },
+ "audit:cover6:đặng thái sơn|chopin: complete nocturnes": {
+  "verdict": "accept",
+  "reason": "1986 年 Victor 夜曲全集的數位版，21 首都在、用日式曲名，查不到他另錄的全集。｜反方：Victor 發行的 21 首全集，與卡片簡介所寫的 1986 年 Victor 錄音是同一套，查不到他另錄的夜曲全集。",
+  "rules": "v4"
+ },
+ "audit:cover6:marie-claire alain|franck: organ works": {
+  "verdict": "accept",
+  "reason": "℗ 1977 Erato 與卡片年份相同，22 軌是法朗克 12 首管風琴作品，屬同一份錄音的 Apex 再版。｜反方：是 ℗1977 Erato 錄音的 Apex 再版，年份與卡片相同，22 軌是同一套法朗克管風琴作品。",
+  "rules": "v4"
+ },
+ "audit:cover6:george benjamin|written on skin": {
+  "verdict": "accept",
+  "reason": "作曲家親自指揮、Hannigan 等人與馬勒室內樂團 2013 年的 Nimbus 錄音，就是卡片這張。｜反方：是作曲家親自指揮 Mahler Chamber Orchestra、Hannigan 等人的 2013 年 Nimbus 錄音，也是唯一的全曲錄音。",
+  "rules": "v4"
+ },
+ "audit:cover6:ju percussion group 朱宗慶打擊樂團|璀璨時刻【朱宗慶打擊樂團經典發燒天碟】": {
+  "verdict": "accept",
+  "reason": "卡片本身就是這張 2009 年風潮發行的精選，盤名與年份都相同。｜反方：盤名（含【經典發燒天碟】字樣）與 2009 年份完全相同，卡片本身就是這張風潮發行的精選。",
+  "rules": "v4"
+ },
+ "audit:cover6:血肉果汁機 flesh juicer|深海童話": {
+  "verdict": "accept",
+  "reason": "Apple 11 軌曲序與 MB 原盤逐軌相符（研究層已核 collection 1398909746），℗2018 樂團自發，是同一張。｜反方：Apple 1398909746 的 11 軌曲序與 MB 原盤 FJ007 逐軌相符，就是 2018 年的原專輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:玖壹壹|玖肆伍參": {
+  "verdict": "accept",
+  "reason": "12 軌（含三首重混）與 MB 2015 原盤曲序完全一致，是同一張專輯。｜反方：12 軌（含碟上本來就有的三軌 remix）與 MB 原盤曲序一致，℗2015 混血兒娛樂，就是原專輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:落日飛車 sunset rollercoaster|infinity sunset": {
+  "verdict": "accept",
+  "reason": "10 軌與 MB 登錄的數位版（五張七吋盒裝的數位版）曲序完全相同，是同一個發行。｜反方：10 軌與 MB 2022-08-19 數位版（五張七吋合作盒裝）逐軌相同，卡片本身就是這套，不是另一張。",
+  "rules": "v4"
+ },
+ "audit:cover6:biréli lagrène, andré ceccarelli & niels-henning ørsted pedersen|standards": {
+  "verdict": "accept",
+  "reason": "12 首標準曲、末軌〈Nuages〉與 1992 法國 Blue Note 原盤相符；℗1992 Parlophone France 是 EMI 法國的承接方。｜反方：12 首標準曲的曲序以〈Nuages〉收尾，與 1992 Blue Note／EMI France 原盤一致；掛名只剩 Lagrène 一人是原盤美加版本來就有的寫法。",
+  "rules": "v4"
+ },
+ "audit:cover6:anna-mari kähärän orkesteri|anna-mari kähärän orkesteri": {
+  "verdict": "accept",
+  "reason": "7 首詩作譜曲與 2005 EMI 芬蘭原盤曲目一致，是同一張。｜反方：7 首英語詩作配曲與 2005 年 EMI／Blue Note 原盤相符，同名自題專輯只有這一張。",
+  "rules": "v4"
+ },
+ "audit:cover6:moses boyd exodus|displaced diaspora": {
+  "verdict": "accept",
+  "reason": "是 2018 年 Exodus 原盤的同期數位版，試聽曲〈Waiting on the Night Bus〉就在原盤曲目中。｜反方：盤名唯一，是 2018 年上架的原版數位專輯；試聽曲〈Waiting on the Night Bus〉確實收在原盤，8 軌對 CD 9 軌只是版本差異。",
+  "rules": "v4"
+ },
+ "audit:cover6:shai maestro trio|the stone skipper": {
+  "verdict": "accept",
+  "reason": "15 軌與 2016 年 Sound Surveyor 原盤逐軌相同。｜反方：15 軌、首尾兩首倒排的曲名、〈Water Colors〉6:47 與總長都和 2016 年 Sound Surveyor 原盤吻合。",
+  "rules": "v4"
+ },
+ "audit:cover6:thủy triều đỏ|nắng mới": {
+  "verdict": "accept",
+  "reason": "十首正曲與 2003 原盤相同，只少兩首器樂版；是樂團自己在 20 週年前上架的數位版，沒有重錄標示。｜反方：2023 年由樂團自行上架；10 首正是 2003 年原盤的十首歌（只少了兩首器樂版），曲序與當年報導一致，也沒有重錄或現場標記。",
+  "rules": "v4"
+ },
+ "audit:cover6:altan urag|made in altan urag": {
+  "verdict": "accept",
+  "reason": "9 軌就是 2006 原盤 11 首去掉 Intro 與 Outro、曲序不變，〈Shiree Lake〉5:50 也與原盤最長曲長相符。｜反方：9 軌就是 2006 年 Sonor 原盤拿掉 Intro、Outro 與加收曲〈Khadak〉之後的同一批錄音，曲序一致，〈Shiree Lake〉5:50 對原盤 5:49。",
+  "rules": "v4"
+ },
+ "audit:cover6:the caulfield cult|cult": {
+  "verdict": "accept",
+  "reason": "11 軌與 2016 原盤曲序完全相同。｜反方：11 首曲序與 2016-03-31 原盤完全相同。",
+  "rules": "v4"
+ },
+ "audit:cover6:dale cooper quartet & the dictaphones|métamanoir": {
+  "verdict": "accept",
+  "reason": "9 軌與 2011 年 Denovali 原盤逐軌相同，只差重音拼法。｜反方：9 首法文曲名與約 60 分鐘總長，都和 2011 年 Denovali 原盤相符。",
+  "rules": "v4"
+ },
+ "audit:cover6:silicon scally|dark matter": {
+  "verdict": "accept",
+  "reason": "是 Satamile 同一張，收齊 MB 黑膠版全部 8 首另加 2 首，試聽曲〈Clone Alone〉在原盤內。｜反方：收齊 2005 年 Satamile 雙 LP 的 8 首，另多 2 首（數位版本身就是 10 首），是同一張專輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:silicon scally|bioroid": {
+  "verdict": "accept",
+  "reason": "10 軌與 Satamile SAT038 原盤逐軌同序，年份差只是上架日期不同。｜反方：前 8 首與 Satamile SAT038 原盤曲序相同，後加 2 首數位加收曲；試聽曲〈Thrusters〉在原盤內。",
+  "rules": "v4"
+ },
+ "audit:cover6:nadja|thaumogenesis": {
+  "verdict": "accept",
+  "reason": "單軌約 61 分 44 秒就是 2007 原作整首，Broken Spine 是樂團自營廠牌的再發。｜反方：單軌 61:44，與 2007 年 aRCHIVE 原盤的 61:43 相符，是 Broken Spine 的重發。",
+  "rules": "v4"
+ },
+ "audit:cover6:nadja|bliss torn from emptiness": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2008 年 Profound Lore 的整首重錄版，卡片是 2005 年 CD-R 原錄音，上架時已裁定不配。",
+  "rules": "v4"
+ },
+ "audit:cover6:don carlos & gold|never run away": {
+  "verdict": "reject",
+  "reason": "reject：Apple 這 16 軌是混入他人曲目的合輯，與 1984 年 Kingdom 原盤 10 首只重疊 4 首，試聽曲〈Declaration of Rights〉也不在原盤。",
+  "rules": "v4"
+ },
+ "audit:cover6:濱瀬元彦|reminiscence": {
+  "verdict": "reject",
+  "reason": "reject：Apple 是 2018 年 Studio Mule 的重新錄音版，7 首與 1986 年 Shi Zen 原盤的 8 首曲目不同。",
+  "rules": "v4"
+ },
+ "audit:cover6:bent fabric|the happy puppy": {
+  "verdict": "accept",
+  "reason": "12 軌與 1962 年 ATCO 33-155 原盤逐軌同序，Grand Avenue 是原錄音的再發。｜反方：12 首曲序與 Atco 33-155 原盤一致（研究層已比對），沒有〈Alley Cat〉，不是精選輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:jmsn|it is.": {
+  "verdict": "accept",
+  "reason": "13 軌與 2016 年 White Room 原盤一致。｜反方：13 首與 2016 年 White Room 原盤相同，只是兩首標成 Single Version，不是另一張專輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:michael franti & spearhead|stay human": {
+  "verdict": "accept",
+  "reason": "22 軌（含電台片段）與 2001 原盤逐軌相同。｜反方：22 軌（歌曲穿插廣播片段）與 2001 年原盤一致，是 Boo Boo Wax 重新上架的版本。",
+  "rules": "v4"
+ },
+ "audit:cover6:mr twin sister|mr twin sister": {
+  "verdict": "accept",
+  "reason": "8 軌與 2014 年 Twin Group 原盤逐軌相同。｜反方：8 首與 2014 年 Twin Group 的同名自題專輯相同。",
+  "rules": "v4"
+ },
+ "audit:cover6:劉以達|麻木": {
+  "verdict": "accept",
+  "reason": "前 11 軌與 1996 原盤一致，另加〈了了 (Remix)〉與〈Starfish〉兩首加收曲，試聽曲〈流星〉在原盤內。｜反方：前 11 首就是 1996 年原盤的曲序（以〈大圓滿〉壓軸），後加〈了了 (Remix)〉〈Starfish〉兩首加收曲；試聽曲〈流星〉在原盤內。",
+  "rules": "v4"
+ },
+ "audit:cover6:petar ugrin|samo muzika": {
+  "verdict": "accept",
+  "reason": "是原廠 RTV 的數位再發，前七首約 39 分與原 LP 七首相符；但試聽曲〈New Way〉應是第 8 首加收曲，宜改播前七首其中一首。｜反方：專輯對：前七首共 39:23，正是 1979 年 LP（A 面 3 首、B 面 4 首，約 39 分鐘）；但試聽曲〈New Way〉是原盤沒有的第 8 首加收曲，應改播前七首之一。",
+  "rules": "v4"
+ },
+ "audit:cover6:gabriel jonáš|impresie": {
+  "verdict": "accept",
+  "reason": "Opus 原廠同一張，7 首含〈Pozdrav Chick Coreovi〉，年份差是 1978 錄音年與 1979 發行年之別。｜反方：7 首的曲名與曲長和 Opus 9115 0729 原盤一致，盤面本來就標 ℗1978。",
+  "rules": "v4"
+ },
+ "audit:cover6:controlled bleeding|headcrack": {
+  "verdict": "accept",
+  "reason": "2017 年 Artoffact 再發，前 11 首就是原 LP 的 11 首無題曲（補上曲名），另加 3 首加收曲，試聽曲在原盤範圍內。｜反方：這是 Artoffact 2017 年的重新母帶版：前 11 段對應原 LP 的 11 段，後 3 首是加收曲；試聽曲在原盤範圍內。",
+  "rules": "v4"
+ },
+ "audit:cover6:harry pussy|ride a dove": {
+  "verdict": "accept",
+  "reason": "單軌 30 分鐘就是原盤那段不中斷的拼貼，發行日 1996-05-21 與原盤相同，Palilalia 是團員 Orcutt 自營廠牌的再發。｜反方：原盤本來就是約 30 分鐘不中斷的單一拼貼；Apple 單軌 30:00、保留 1996-05-21 發行日，是 Palilalia 的重發。",
+  "rules": "v4"
+ },
+ "audit:cover6:pita|get out": {
+  "verdict": "accept",
+  "reason": "2008 年 Editions Mego 再發，是原盤 9 首加 3 首加收曲，試聽曲〈3〉在原盤內。｜反方：原盤九首的曲長（3:09、2:05、11:19…8:50）逐首吻合，另插了三首 2008 年重發的加收曲；試聽曲〈3〉在原盤內。",
+  "rules": "v4"
+ },
+ "audit:cover6:ævangelist|writhes in the murk": {
+  "verdict": "accept",
+  "reason": "8 軌與 2014 原盤逐軌相同。｜反方：8 首、約 59 分鐘、以 9:27 的標題曲壓軸，與 2014 年原盤一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:abruptum|obscuritatem advoco amplectère me": {
+  "verdict": "accept",
+  "reason": "兩段各約 25 分半，就是 1993 原盤的 Part I 與 Part II，屬再發。｜反方：兩段長 25:31 與 25:30，和 1993 年 DSP 原盤的 25:31、25:28 吻合。",
+  "rules": "v4"
+ },
+ "audit:cover6:gnaw their tongues|all the dread magnificence of perversity": {
+  "verdict": "accept",
+  "reason": "是 2009 年 Crucial Blast 原版 9 首，與 MB 登錄版本（多 3 首）的前 9 首一致。｜反方：就是 Crucial Blast 2009 年 CD 版的 9 首（從黑膠 12 首中取 9 首、順序不變），是同一張專輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:bukka white|mississippi blues": {
+  "verdict": "reject",
+  "reason": "reject：這是 Kings Road 2011 年出的 24 軌廉價合輯，曲目和 1964 年 Takoma 原專輯不同，沒有 Shake 'Em On Down、Remembrance of Charlie Patton。",
+  "rules": "v4"
+ },
+ "audit:cover6:b.b. king & bobby bland|together for the first time... live": {
+  "verdict": "accept",
+  "reason": "就是 1974 年兩人合作的現場專輯，12 首曲目與原版一致。｜反方：12 首是 1974 年雙人現場專輯的原版曲目，卡片本身就是現場盤，不是 1976 年的 Together Again，判定同一張。",
+  "rules": "v4"
+ },
+ "audit:cover6:junior parker|driving wheel": {
+  "verdict": "accept",
+  "reason": "Duke 1962 年原專輯的官方再版，12 軌裡有 Driving Wheel、Annie Get Your Yo-Yo、Tin Pan Alley。｜反方：這是 1962 年 Duke 原版 LP 的 12 首曲目，由環球（Geffen）官方重發，(Single Version) 只是標註，判定同一張。",
+  "rules": "v4"
+ },
+ "audit:cover6:b.b. king & eric clapton|riding with the king": {
+  "verdict": "accept",
+  "reason": "2000 年原專輯，12 首曲目和曲序都相符。｜反方：12 首與 2000 年原版完全一致，不是 20 週年加曲版，也不是精選。",
+  "rules": "v4"
+ },
+ "audit:cover6:howlin' wolf, muddy waters & bo diddley|the super super blues band": {
+  "verdict": "accept",
+  "reason": "1968 年 Checker 原專輯，7 首曲目相符；「This Compilation ℗」只是 UMG 慣用的版權字樣。｜反方：7 首與 1968 年 Checker 原版 LP 完全相同，「This Compilation」只是環球版權標示的套語。",
+  "rules": "v4"
+ },
+ "audit:cover6:willie colón & rubén blades|metiendo mano!": {
+  "verdict": "accept",
+  "reason": "1977 年 Fania 原專輯的 Craft 再版，9 首曲目相符。｜反方：9 首與 1977 年 Fania 原版完全一致（Pablo Pueblo 到 Pueblo）。",
+  "rules": "v4"
+ },
+ "audit:cover6:willie colón & rubén blades|canciones del solar de los aburridos": {
+  "verdict": "accept",
+  "reason": "1981 年原專輯，Tiburón、Ligia Elena 等 7 首曲目相符。｜反方：7 首與 1981 年原版一致（含 Tiburón、Ligia Elena），判定同一張。",
+  "rules": "v4"
+ },
+ "audit:cover6:larry harlow|hommy: a latin opera": {
+  "verdict": "accept",
+  "reason": "1973 年 Fania 原版 salsa 歌劇，旁白插段都在，試聽曲是原盤曲目。｜反方：這是 1973 年 Fania 原版拉丁歌劇專輯，旁白拆成 Interlude 各軌，只有一首標 Live，不是另一張現場盤；試聽曲 Soy Sensacional 是原版曲目。",
+  "rules": "v4"
+ },
+ "audit:cover6:astor piazzolla|libertango": {
+  "verdict": "accept",
+  "reason": "1974 年 Carosello 原專輯，8 首曲目完全相符。｜反方：8 首與 1974 年 Carosello 原版曲序完全一致，不是同名精選。",
+  "rules": "v4"
+ },
+ "audit:cover6:michel camilo & tomatito|spain": {
+  "verdict": "accept",
+  "reason": "2000 年原專輯的再版，曲目相符，只是把 Spain 的前奏拆成獨立一軌。｜反方：8 首是 2000 年原版曲目，不是 Spain Again 或 Spain Forever；2016 是重新授權的版權年份。",
+  "rules": "v4"
+ },
+ "audit:cover6:andy palacio & the garifuna collective|wátina": {
+  "verdict": "accept",
+  "reason": "2007 年 Stonetree 原專輯，12 首曲目相符。｜反方：12 首與 2007 年原版完全一致，Stonetree 是原發行廠牌。",
+  "rules": "v4"
+ },
+ "audit:cover6:malavoi|la case à lucie": {
+  "verdict": "accept",
+  "reason": "同名 7 曲專輯，與卡片記載的 1986 年 Blue Silver 七曲原專輯相符，試聽是同名曲。｜反方：同名的 7 軌專輯，Spotify 上同一發行也標為 1986 年 7 軌專輯，與原版規模相符，判定同一張。",
+  "rules": "v4"
+ },
+ "audit:cover6:the albion country band|battle of the field": {
+  "verdict": "accept",
+  "reason": "1976 年 Island 原專輯的再版，9 首曲目相符。｜反方：9 首與 1976 年 Island 原版曲目完全一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:strawbs|from the witchwood": {
+  "verdict": "accept",
+  "reason": "1971 年原專輯的 1998 年再版，只多一首加收曲。｜反方：原版 10 首，加上 1998 年重發附的 bonus〈Keep the Devil Outside〉，判定同一張。",
+  "rules": "v4"
+ },
+ "audit:cover6:林生祥|種樹": {
+  "verdict": "accept",
+  "reason": "掛名與 2006 年原版的三人編制相同，10 首曲目一致；2024 年只是數位再發行。｜反方：2024 年由藝人自家廠牌重發（Spotify 也只見無後綴的 2024 版），掛名原班大竹研與平安隆，10 首務農主題曲目與原版相符，不是重錄。",
+  "rules": "v4"
+ },
+ "audit:cover6:五條人|縣城記": {
+  "verdict": "accept",
+  "reason": "2009 年原專輯，11 首曲目相符。｜反方：11 首與 2009 年首張專輯原版一致，版權方是樂團本人。",
+  "rules": "v4"
+ },
+ "audit:cover6:the cannonball adderley quintet|the cannonball adderley quintet in san francisco": {
+  "verdict": "accept",
+  "reason": "1959 年 Riverside 現場原專輯的公版再發，5 首曲目相符。｜反方：5 首與 1959 年 Riverside 現場原版完全一致，只是公版重發廠牌，不是合輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:toshiko akiyoshi-lew tabackin big band|long yellow road": {
+  "verdict": "accept",
+  "reason": "1975 年原專輯，6 首曲目相符。｜反方：6 首與 1975 年大樂團原版一致，掛名也是 Akiyoshi-Tabackin 大樂團。",
+  "rules": "v4"
+ },
+ "audit:cover6:barry harris|preminado": {
+  "verdict": "accept",
+  "reason": "1961 年 Riverside 原專輯的公版再發，8 首曲目相符。｜反方：8 首與 Riverside 原版曲目完全一致，只是公版重發廠牌。",
+  "rules": "v4"
+ },
+ "audit:cover6:fats waller|the joint is jumpin'": {
+  "verdict": "reject",
+  "reason": "reject：這是 Horgi 2006 年的同名雜牌合輯，選曲和卡片的 1987 年 Bluebird 23 面精選不同。",
+  "rules": "v4"
+ },
+ "audit:cover6:jimmy smith & wes montgomery|the dynamic duo": {
+  "verdict": "accept",
+  "reason": "1966 年 Verve 原專輯的再版，只多一首替代版加收曲。｜反方：原版 5 首，加上 1997 年重發附的 OGD 替代版 bonus，判定同一張。",
+  "rules": "v4"
+ },
+ "audit:cover6:joe williams|count basie swings, joe williams sings": {
+  "verdict": "accept",
+  "reason": "1955 年 Clef 原專輯的再版，曲目相符。｜反方：曲目就是 1955 年 Basie 與 Joe Williams 合作原版的內容，「This Compilation」只是 Verve 的版權套語。",
+  "rules": "v4"
+ },
+ "audit:cover6:rufus featuring chaka khan|ask rufus": {
+  "verdict": "accept",
+  "reason": "1977 年原專輯，9 首曲目相符。｜反方：9 首與 1977 年原版完全一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:bootsy's rubber band|bootsy? player of the year": {
+  "verdict": "reject",
+  "reason": "reject：這是 36 軌的多專輯套裝，開頭是《Stretchin' Out》的曲目，試聽曲不在這張專輯裡。",
+  "rules": "v4"
+ },
+ "audit:cover6:bootsy's rubber band|this boot is made for fonk-n": {
+  "verdict": "accept",
+  "reason": "1979 年原專輯，7 首曲目相符。｜反方：7 首與 1979 年 Warner 原版一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:bootsy collins|ultra wave": {
+  "verdict": "accept",
+  "reason": "1980 年原專輯，7 首曲目相符。｜反方：7 首與 1980 年原版完全一致。",
+  "rules": "v4"
+ },
+ "audit:cover6:daft punk|alive 2007": {
+  "verdict": "accept",
+  "reason": "卡片本身就是這張現場專輯，曲目相符，只多一首加收曲。｜反方：卡片本身就是這張現場專輯，曲目與原版一致，另附 encore bonus 軌。",
+  "rules": "v4"
+ },
+ "audit:cover6:mildred bailey|the rockin' chair lady": {
+  "verdict": "reject",
+  "reason": "reject：這是 8 軌的 Record Vault 版（1951 年 LP 選曲），和卡片的 2019 年 Retrospective 52 軌雙碟結集是不同的合輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:barbara|l'aigle noir": {
+  "verdict": "accept",
+  "reason": "1970 年原專輯，10 首曲目相符，只是 Apple 的年份標錯。｜反方：10 首都是 1970 年原版曲目（含 Drouot、La colère），Deezer 也是 10 軌；商店標 1961 是資料錯誤。",
+  "rules": "v4"
+ },
+ "audit:cover6:rosemary clooney|blue rose": {
+  "verdict": "accept",
+  "reason": "1956 年與 Ellington 合作的原專輯再版，曲目相符。｜反方：原版 11 首，加上 1999 年重發的 2 首 bonus，判定同一張。",
+  "rules": "v4"
+ },
+ "audit:cover6:林俊傑|學不會": {
+  "verdict": "accept",
+  "reason": "就是 2011 年底的同一張專輯，12 首曲目相符，版權後來轉到 JFJ。｜反方：12 軌是 2011 年底發行的原版專輯，商店日期只是數位上架日。",
+  "rules": "v4"
+ },
+ "audit:cover6:dorival caymmi|caymmi visita tom": {
+  "verdict": "accept",
+  "reason": "1964 年 Elenco 原專輯的 Universal 再版，曲目有 Inútil Paisagem、Berimbau 等，都相符。｜反方：9 首與 1964 年 Elenco 原版一致，「This Compilation」是環球巴西重發的套語。",
+  "rules": "v4"
+ },
+ "audit:cover6:juju|chapter two: nia": {
+  "verdict": "accept",
+  "reason": "1974 年原專輯的 2020 年 Strut 再版，6 首曲目相符。｜反方：這是 Strut 2020 年重發的 Black Fire 原版，6 首一致，Deezer 也同為 6 軌。",
+  "rules": "v4"
+ },
+ "audit:cover6:gombloh|kebyar kebyar": {
+  "verdict": "reject",
+  "reason": "unsure：歌名和廠牌都對，但 Apple 是 1984 年版、掛名多了 Wisnu P、只有 11 軌（原版 13 首），無法排除是重錄或改版。",
+  "rules": "v4"
+ },
+ "audit:cover6:konstruktivists|psykho genetika": {
+  "verdict": "accept",
+  "reason": "1983 年原專輯的 2019 年 Klanggalerie 擴充再版，前段是原盤曲目。｜反方：Klanggalerie 2019 年擴充重發，前段是原版曲目、後段是 bonus 與 re-mix，試聽曲在原版段落。",
+  "rules": "v4"
+ },
+ "audit:cover6:明田川荘之|aketa's erotical piano solo & grotesque piano trio": {
+  "verdict": "accept",
+  "reason": "1975 年 Aketa's Disk 原專輯的 2019 年再版，盤名與曲目都相同。｜反方：Octave-Lab 2019 年重發的 Aketa's Disk 原版，7 首 LP 規模，標題獨特不會撞名。",
+  "rules": "v4"
+ },
+ "audit:cover6:明田川荘之|yamazaki blues": {
+  "verdict": "accept",
+  "reason": "1983 年原專輯的 2019 年 Octave-Lab 再版，盤名與曲目都相同。｜反方：Aketa/Octave-Lab 2019 年重發的同名原版，7 首規模與 LP 相符，沒有現場或重錄標記。",
+  "rules": "v4"
+ },
+ "audit:cover6:じゃがたら|南蛮渡来": {
+  "verdict": "accept",
+  "reason": "1982 年原專輯的 2007 年 Sony 再版，曲目相符。｜反方：這是 2007 年 Sony 重發的 1982 年原版，曲目一致，掛名就是當年的團名暗黒大陸じゃがたら。",
+  "rules": "v4"
+ },
+ "audit:cover6:dirty projectors|dirty projectors": {
+  "verdict": "accept",
+  "reason": "2017 年同名專輯，曲目相符，只多一首加收曲。｜反方：2017 年同名專輯原版 9 首，加 1 首 bonus edit，該團沒有其他同名專輯。",
+  "rules": "v4"
+ },
+ "audit:cover6:董事長樂團|花光他的錢": {
+  "verdict": "accept",
+  "reason": "就是 2008 年的雙 CD 原專輯（原錄音加十首 remix），20 軌相符。｜反方：2008 年原版 10 首新歌，後段是 remix bonus，不是精選，年份也接在 2006《真的假的》之後。",
+  "rules": "v4"
+ },
+ "stale:cover6:bukka white|mississippi blues": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 是 ℗2011 Kings Road 24 軌廉價合輯，不是 1964 Takoma 原盤；Apple 沒有原盤",
+  "rules": "v4",
+  "by": "main"
+ },
+ "stale:cover6:fats waller|the joint is jumpin'": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 是 ℗2006 Horgi 同名雜牌合輯，不是 1987 Bluebird 精選；Apple 沒有原版",
+  "rules": "v4",
+  "by": "main"
+ },
+ "stale:cover6:mildred bailey|the rockin' chair lady": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 是 ℗1951 Record Vault 8 軌版；卡片是 2019 Retrospective 雙碟結集，Apple 另一張 1994 Decca 同名結集也不是同一張",
+  "rules": "v4",
+  "by": "main"
+ },
+ "cover6:gombloh|kebyar kebyar": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 是 1984 Golden Hand 版（掛名多了 Wisnu P、11 軌，原版 13 首），無法排除重錄",
+  "rules": "v4",
+  "by": "main"
+ },
+ "stale:cover6:gombloh|kebyar kebyar": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 是 1984 Golden Hand 版（掛名多了 Wisnu P、11 軌，原版 13 首），無法排除重錄",
+  "rules": "v4",
+  "by": "main"
+ },
+ "cover6:nadja|bliss torn from emptiness": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 是 2008 Profound Lore 重錄版，卡片是 2005 CD-R 原錄音",
+  "rules": "v4",
+  "by": "main"
+ },
+ "stale:cover6:nadja|bliss torn from emptiness": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 是 2008 Profound Lore 重錄版，卡片是 2005 CD-R 原錄音",
+  "rules": "v4",
+  "by": "main"
+ },
+ "cover6:don carlos & gold|never run away": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 16 軌混入他人曲目，與 1984 Kingdom 原盤只重疊 4 首",
+  "rules": "v4",
+  "by": "main"
+ },
+ "stale:cover6:don carlos & gold|never run away": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 16 軌混入他人曲目，與 1984 Kingdom 原盤只重疊 4 首",
+  "rules": "v4",
+  "by": "main"
+ },
+ "cover6:濱瀬元彦|reminiscence": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 是 2018 Studio Mule 重錄版，曲目與 1986 Shi Zen 原盤不同",
+  "rules": "v4",
+  "by": "main"
+ },
+ "stale:cover6:濱瀬元彦|reminiscence": {
+  "verdict": "reject",
+  "reason": "主線（身分稽核）：Apple 是 2018 Studio Mule 重錄版，曲目與 1986 Shi Zen 原盤不同",
   "rules": "v4",
   "by": "main"
  }

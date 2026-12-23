@@ -5278,5 +5278,35 @@
   "verdict": "accept",
   "reason": "原專輯曲目加兩首加曲的 2021 年再發版。｜反方：原 5 首依序收錄，另加 2 首 bonus，是 2021 年再發。",
   "rules": "sp3"
+ },
+ "cover6:maher shalal hash baz|maher shalal hash baz 第１集": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 這張是 1999/2000 年的 27 軌雙碟《From A Summer To Another Summer》，跟 1985 年的《第1集》盤名、年份都不同，是另一張作品。",
+  "rules": "sp3"
+ },
+ "cover6:cicada|散落的時光": {
+  "verdict": "accept",
+  "reason": "Spotify 上 Cicada 的《Pieces》同為 2011 年，收有 MusicBrainz《散落的時光》的〈Happily Ever After?〉〈No Words〉，原盤也有同名曲〈Pieces〉，應是同一張的英文盤名。｜反方：《散落的時光》的英文正題就是 Pieces（MusicBrainz 發行組主標題，上架清單也已把 Pieces 列為別名）；Spotify 這張同樣是 Cicada 2011 年的 ALBUM，曲目 Happily Ever After？、No Words 正是本張的〈一起之後...〉〈能說的不多了〉，不是 2016《Farewell》或 2024《回返》的重錄版，確認是同一張。",
+  "rules": "sp3"
+ },
+ "cover6:石川晶とカウント・バッファローズ|dynamic latin exotic sound": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 這張是 1971 年《アフリカン・ロック》（祈り、夜明け等 8 軌）的重發，店內另有 African Rock 卡，跟 1972 年《Dynamic Latin Exotic Sound》不是同一張。",
+  "rules": "sp3"
+ },
+ "cover6:don carlos|spread out": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 只有 1 軌的同名單曲〈Spread Out〉，卡片是 1983 年的完整專輯。",
+  "rules": "sp3"
+ },
+ "cover6:cohol|空洞": {
+  "verdict": "reject",
+  "reason": "reject：Spotify《Rigen (裏現)》是 COHOL 2015 年的另一張專輯，跟 2010 年《空洞》是不同作品。",
+  "rules": "sp3"
+ },
+ "cover6:t e l e p a t h テレパシー能力者|夢の国": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 這張是 2025 年的 7 軌新作《君のいない世界でまた一日が過ぎた》，曲目來自該張本身，跟 2014 年《夢の国》是不同專輯。",
+  "rules": "sp3"
  }
 }
