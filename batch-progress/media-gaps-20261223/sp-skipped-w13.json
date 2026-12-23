@@ -1,0 +1,666 @@
+[
+ {
+  "key": "cover6:冨田勲|the planets",
+  "id": "2mcEsrXvNsUUwfVplUdCLc",
+  "via": "search-text",
+  "how": "edition",
+  "name": "The Planets (Ultimate Edition)",
+  "why": "classical-recheck-reject reject：2011 年 Ultimate Edition 是重新錄製並加曲的新版，非 1976 原作。"
+ },
+ {
+  "key": "cover6:蔡琴|蔡琴老歌",
+  "id": "5ZzzY5grOHm81DghPtoA8m",
+  "via": "search-upc",
+  "how": "exact",
+  "name": "蔡琴老歌",
+  "why": "review-reject reject：這是 2003 年 32 首的老歌合輯，開頭是〈不了情〉，不是 1985 年飛碟那張 10 首（〈癡癡的等"
+ },
+ {
+  "key": "cover6:maurice ravel|bolero",
+  "id": "6h952VfHGIVzLO6y4xaFjW",
+  "via": "search-upc",
+  "how": "edition",
+  "name": "Boléro (Original Motion Picture Soundtrack)",
+  "why": "classical-recheck-reject reject：這是 2025 年電影《Boléro》原聲帶，混入 Chopin 等曲，不是波麗露作品專輯。"
+ },
+ {
+  "key": "cover6:édith piaf|édith piaf",
+  "id": "5wgjfKINA5OFslTkEbTo7g",
+  "via": "search-text",
+  "how": "exact",
+  "name": "Edith Piaf",
+  "why": "review-reject reject：這是 2017 年 23 首的生涯精選，收了 1959–60 年的歌，不是 1953 年那張專輯。"
+ },
+ {
+  "key": "cover6:creedence clearwater revival|creedence clearwater revival",
+  "id": "2ikV5ziCXmpwP9F5ZK6Frx",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "Creedence Clearwater Revival (40th Anniversary Edition)",
+  "why": "relive-edition 7oIftk0P8cViwNpNEdCYl2 Creedence Clearwater Revival (Expanded Edition)"
+ },
+ {
+  "key": "cover6:geto boys|making trouble",
+  "id": "71x9X1YvjTadZIahZnM8Vk",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "Making Trouble (Explicit)",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:memphis slim|memphis slim, u.s.a.",
+  "id": "7smwxSjLc3wxyTGcdd1lWI",
+  "via": "wikidata",
+  "how": "exact",
+  "name": "Memphis Slim, U.S.A.",
+  "why": "dead-id markets 0 play 0.93"
+ },
+ {
+  "key": "cover6:queen|a kind of magic",
+  "id": "0pEfDPZko6TnNOgrZMe5nn",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "A Kind Of Magic (2011 Remaster)",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:horace silver|6 pieces of silver",
+  "id": "4Q9uoyB94EARAjdRacoAJ6",
+  "via": "wikidata",
+  "how": "exact",
+  "name": "6 Pieces Of Silver",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:eric dolphy|iron man",
+  "id": "6IJ5eucxSEPApZOZje8MmJ",
+  "via": "wikidata",
+  "how": "exact",
+  "name": "Iron Man",
+  "why": "dead-id markets 0 play 0.8"
+ },
+ {
+  "key": "cover6:little richard|little richard",
+  "id": "5uYlMIICdP4Z23bMgB3Egc",
+  "via": "wikidata",
+  "how": "exact",
+  "name": "Little Richard",
+  "why": "review-reject reject：曲序打散並混入首張專輯的 Tutti Frutti、Long Tall Sally 等歌，是 2010 年"
+ },
+ {
+  "key": "cover6:queen|queen",
+  "id": "2hZTdsWsAqlgrYG6Nd6Egg",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "Queen (Deluxe Edition 2011 Remaster)",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:iron maiden|iron maiden",
+  "id": "5J5fnu7PEwhgzdkiBBtblw",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "Iron Maiden (1998 Remastered Edition)",
+  "why": "dead-id markets 0 play 0.89"
+ },
+ {
+  "key": "cover6:kalyanji-anandji|don",
+  "id": "0avWVNdAm5tK8fQnLHDKYD",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "Don (Original Motion Picture Soundtrack)",
+  "why": "dead-id markets 0 play 0.5"
+ },
+ {
+  "key": "cover6:metallica|metallica (the black album)",
+  "id": "2Kh43m04B1UkVcpcRa1Zug",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "Metallica",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:bloc party|intimacy",
+  "id": "4XK7fg1PFxtWWGPbAlPnZq",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "Intimacy (Reissue)",
+  "why": "dead-id markets 0 play 0.93"
+ },
+ {
+  "key": "cover6:u2|war",
+  "id": "2jVgzuKDPUnFzgtkAIzdZo",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "War (Deluxe Edition Remastered)",
+  "why": "relive-edition 6GaqU0TlYBKHUiSJ0AT9A2 War (Remastered)"
+ },
+ {
+  "key": "cover6:lou donaldson|swing and soul",
+  "id": "6xHIHqbOKTqFCumwLU0a3A",
+  "via": "wikidata",
+  "how": "exact",
+  "name": "Swing And Soul",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:lou donaldson|here 'tis",
+  "id": "2FYwfq89aMg9qvcTPb32Ix",
+  "via": "wikidata",
+  "how": "exact",
+  "name": "Here 'Tis",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:fats domino|rock and rollin' with fats domino",
+  "id": "4exqZjBGdQBkF6fX693Cm5",
+  "via": "wikidata",
+  "how": "exact",
+  "name": "Rock And Rollin' With Fats Domino",
+  "why": "dead-id markets 0 play 0.42"
+ },
+ {
+  "key": "cover6:kraftwerk|the mix",
+  "id": "3EtjLDaMwUAlIOZ9evCcGc",
+  "via": "wikidata",
+  "how": "exact",
+  "name": "The Mix",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:akira yamaoka|silent hill: homecoming (soundtrack)",
+  "id": "6PXnEuayEH3Q90EXa1VsdT",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "Silent Hill: Homecoming (Original Soundtrack Album)",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:wink|especially for you ～優しさにつつまれて～",
+  "id": "47qcnNG2U8HpMrxo8hTPyO",
+  "via": "wikidata",
+  "how": "edition",
+  "name": "Especially For You ～優しさにつつまれて～ (Remastered 2013)",
+  "why": "relive-edition 2PHetNekcqHsHMMjOjiDWL Especially For You ～優しさにつつまれて～ (Original Remastered 2018)"
+ },
+ {
+  "key": "cover6:idir|a vava inou va",
+  "id": "6DrAbBZLRSPeRjVgxlB1q1",
+  "via": "artist-page",
+  "how": "exact",
+  "name": "A Vava Inouva",
+  "why": "review-reject 同名的 1991 年 CD 再版（店內 Apple 與 Deezer 也用這版），收錄首作招牌曲並附加收曲目。｜反方：這"
+ },
+ {
+  "key": "cover6:eddie palmieri|sentido",
+  "id": "6IYywWJZ4IyU9FALAefDaY",
+  "via": "artist-page",
+  "how": "edition",
+  "name": "Sentido (Remastered)",
+  "why": "review-reject unsure：重製版曲序重排，〈Adoración〉拆成頭尾兩段，多軌長度與原盤差到兩分鐘，可能不是原盤剪輯。"
+ },
+ {
+  "key": "cover6:milt jackson|wizard of the vibes",
+  "id": "3DfX2LdvDIcrF4rdE3gxd0",
+  "via": "artist-page",
+  "how": "exact",
+  "name": "Wizard Of The Vibes",
+  "why": "review-reject reject：2001 年 17 軌重編合輯缺原 10 吋的 1951 年 Monk 場次三軌，又加 1948 年場次與"
+ },
+ {
+  "key": "cover6:akira yamaoka|silent hill",
+  "id": "0a1JBUSmKoQvCJdu2ETjwP",
+  "via": "artist-page",
+  "how": "edition",
+  "name": "SILENT HILL: The Short Message ORIGINAL SOUNDTRACK",
+  "why": "review-reject reject：Spotify 這張是 2024 年《Silent Hill: The Short Message》的原聲"
+ },
+ {
+  "key": "cover6:león gieco|de ushuaia a la quiaca",
+  "id": "0pdNC9WzjFiX4cA3ut6f1M",
+  "via": "artist-page",
+  "how": "exact",
+  "name": "De Ushuaia A La Quiaca",
+  "why": "review-reject reject：卡片是 1985 年第一卷，Spotify 是 59 軌全系列合輯。"
+ },
+ {
+  "key": "cover6:miklós rózsa|ben-hur",
+  "id": "0Af32Z3u4AiTppyBuUvjYe",
+  "via": "artist-page",
+  "how": "edition",
+  "name": "Ben Hur (Original Motion Picture Soundtrack) [Deluxe Version]",
+  "why": "classical-recheck-reject reject：卡片釘 1959 年 MGM 原盤 LP，此為 88 軌電影完整配樂擴充版，錄音與編排不同（Apple 同"
+ },
+ {
+  "key": "cover6:f.u.s.e.|dimension intrusion",
+  "id": "3BSEkF5PStiNQYKZB2RQKE",
+  "via": "artist-page",
+  "how": "edition",
+  "name": "Dimension Intrusion (25th Anniversary Edition)",
+  "why": "review-reject reject：25 週年版把原盤第 6 軌〈Train-Trac.1〉換成〈Downbeat〉，又插入〈Time Sto"
+ },
+ {
+  "key": "cover6:ramesh|ramesh",
+  "id": "1aImzV69dpX6Txlt6stG5Q",
+  "via": "artist-page",
+  "how": "exact",
+  "name": "Ramesh",
+  "why": "review-reject reject：卡片是 2013 年 Pharaway Sounds 的 12 軌選輯（含〈Nago Na〉〈Asmaar"
+ },
+ {
+  "key": "cover6:the cadillacs|the fabulous cadillacs",
+  "id": "5UoyKbXmb2JNJSFMxL1VpY",
+  "via": "artist-page",
+  "how": "exact",
+  "name": "The Fabulous Cadillacs",
+  "why": "review-reject reject：19 軌合輯在原 12 軌中間插入〈Peek a Boo〉（1958）等後期單曲，又加收另一個錄音版本，不"
+ },
+ {
+  "key": "cover6:sweet charity|sweet charity",
+  "id": "0KBTtxMHHax3O5MRhaiUDu",
+  "via": "artist-page",
+  "how": "exact",
+  "name": "Sweet Charity",
+  "why": "review-reject unsure：同名專輯但年份差距大，無法確認是 1979 年原專輯還是同名合輯。"
+ },
+ {
+  "key": "cover6:raison d'être|within the depths of silence and phormations",
+  "id": "6iEcscurjSTCnpEQv7zii8",
+  "via": "artist-page",
+  "how": "edition",
+  "name": "Within the Depths of Silence and Phormations (Sublime Edition)",
+  "why": "review-reject reject：Sublime Edition 的曲目全部標明是重新錄音，不是原錄音。"
+ },
+ {
+  "key": "cover6:exos|strength",
+  "id": "5dPfO4XMdE4mz72C1EQ3WH",
+  "via": "artist-page",
+  "how": "exact",
+  "name": "Strength",
+  "why": "review-reject unsure：2025 年版收了重新剪輯和未發表曲目，無法確認核心曲目是不是 2001 年原專輯。"
+ },
+ {
+  "key": "cover6:rufus wainwright|want two",
+  "id": "6agP9hBwmPQWWEqt5aerMG",
+  "via": "musicbrainz",
+  "how": "exact",
+  "name": "Want Two",
+  "why": "not-in-TW"
+ },
+ {
+  "key": "cover6:arthur rubinstein|chopin: ballades & scherzos",
+  "id": "2QcpC7J7OyA5BAOT4inS9Q",
+  "via": "musicbrainz",
+  "how": "exact",
+  "name": "Chopin: Ballades & Scherzos",
+  "why": "classical-recheck-reject MusicBrainz 把這個連結掛在魯賓斯坦《The Chopin Ballades & Scherzos》發行群組底"
+ },
+ {
+  "key": "cover6:brigitte fontaine & areski belkacem|le bonheur",
+  "id": "0Hcqux4tDsTsjGYvtVx0Gg",
+  "via": "listenbrainz",
+  "how": "exact+artist-prefix",
+  "name": "Le bonheur",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:tinariwen|tassili",
+  "id": "7i1KVcqm3hmV72fT7txaMN",
+  "via": "listenbrainz",
+  "how": "edition",
+  "name": "Tassili (Deluxe Edition)",
+  "why": "dead-id markets 0 play 1"
+ },
+ {
+  "key": "cover6:big youth|screaming target",
+  "id": "00SL37vqaciIS4sS8WhetN",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Screaming Target",
+  "why": "dead-id markets 0 play 0.38"
+ },
+ {
+  "key": "cover6:basil poledouris|conan the barbarian",
+  "id": "0cH8LGOsn2CEvik22GoFZS",
+  "via": "listenbrainz",
+  "how": "edition",
+  "name": "Conan The Barbarian (Original Motion Picture Soundtrack)",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:glenn branca|the ascension",
+  "id": "0xaycmPKGzap64nhRDj6gi",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "The Ascension",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:the locust|plague soundscapes",
+  "id": "3IAeuXl1pBBbzA5mo0HuEz",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Plague Soundscapes",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:john wiese|soft punk",
+  "id": "2jRpEzsjylqGEop70BLBrw",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Soft Punk",
+  "why": "dead-id markets 0 play 0.08"
+ },
+ {
+  "key": "cover6:henry cow|unrest",
+  "id": "6vTezbWZzoG5O9iwYcqxVl",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Unrest",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:john zorn|the big gundown",
+  "id": "3FUVCMdLG4tKE1OrhHhfvO",
+  "via": "listenbrainz",
+  "how": "edition",
+  "name": "The Big Gundown - 15th Anniversary Special Edition",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:irish coffee|irish coffee",
+  "id": "091lPJQBnZvwbFAFROHXwQ",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Irish Coffee",
+  "why": "review-reject 樂團 1971 年唯一專輯的 2004 年再發版，9 首，不是 2013 年的 Revisited 重錄。｜反方：197"
+ },
+ {
+  "key": "cover6:refrigerator|how you continue dreaming",
+  "id": "1ewZBgSSvRAABP4vcSWb5a",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "How You Continue Dreaming",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:c.c.c.c.|amplified crystal",
+  "id": "5qymSwJaf80woeBPw4zxxm",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Amplified Crystal",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:the northern governors|this is the northern governors",
+  "id": "7qN0RXUcfYTsQPlHABnWTD",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "This Is The Northern Governors",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:john lewis & hank jones|piano play house",
+  "id": "5IE0bk2gC1w0TgfZ4vGjkl",
+  "via": "listenbrainz",
+  "how": "exact+artist-prefix",
+  "name": "Piano Playhouse",
+  "why": "review-reject reject：原盤是六軌直刻盤（含 Marchin'、All The Things You Are 等），這個 11 軌"
+ },
+ {
+  "key": "cover6:seringai|serigala militia",
+  "id": "3lU0DUA9piquCBQcSvV7jW",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Serigala Militia",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:raison d'être|prospectus i",
+  "id": "0R5dqIOpiAKJc0hlXsNYMc",
+  "via": "listenbrainz",
+  "how": "edition",
+  "name": "Prospectus I (Sublime Edition)",
+  "why": "review-reject reject：這是 43 軌套裝，曲目都標「2022 Version」，是重製版本，不是 1993 年的原始錄音。"
+ },
+ {
+  "key": "cover6:murcof|cosmos",
+  "id": "0ACvdutNHXmLZSzcYbSJmW",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Cosmos",
+  "why": "dead-id markets 0 play 0.33"
+ },
+ {
+  "key": "cover6:roy montgomery|camera melancholia",
+  "id": "0CzmD6v6RUqsD0pFjOY9lV",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Camera Melancholia",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:hipnosis|hipnosis",
+  "id": "0LSrdqJ05ClNLpYLDS3wmr",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Hipnosis",
+  "why": "review-reject unsure：無法確認 2023 版前九首就是 1984 年原 LP 的曲目，也可能是收錄 remix 的同名合輯。"
+ },
+ {
+  "key": "cover6:ben frost|dark: cycle 1 (original music from the netflix series)",
+  "id": "0EPb82rNVScEuvJc3HiVSu",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Dark: Cycle 1 (Original Music From The Netflix Series)",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:anna webber|shimmer wince",
+  "id": "1rcfqdNoxueqGhbrNGA9ay",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Shimmer Wince",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:john zorn|pool",
+  "id": "76JwoY0sJTFKRtzCHMMxT8",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Pool",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:john zorn|cobra",
+  "id": "1I5uRtUxQOZzCVSVG8dYuc",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Cobra",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:ben frost|dark: cycle 3 (original music from the netflix series)",
+  "id": "16L3L8wlVLjpZvOuCDPUZU",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Dark: Cycle 3 (Original Music From The Netflix Series)",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:yamataka eye & john zorn|nani nani",
+  "id": "2REJZZlPeRkhwMPoI37Slb",
+  "via": "listenbrainz",
+  "how": "exact+artist-prefix",
+  "name": "Nani Nani",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:doopees|doopee time",
+  "id": "4ZrrsbXBe0byye7R0Spx1x",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "DOOPEE TIME",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:mike patton|adult themes for voice",
+  "id": "4Bp31r6jERCJPEj9Mfo9nW",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Adult Themes for Voice",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:john beltran|ten days of blue",
+  "id": "6Fq0lGFFhZ01BfsBWKGolA",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Ten Days Of Blue",
+  "why": "dead-id markets 0 play 0.11"
+ },
+ {
+  "key": "cover6:adham shaikh|journey to the sun",
+  "id": "70OSyM8j556xNzncAHDa3y",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Journey To The Sun",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:cowboy junkies|one soul now",
+  "id": "5rSY13OYANa1l1tW5ypf5R",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "One Soul Now",
+  "why": "dead-id markets 0 play 0.73"
+ },
+ {
+  "key": "cover6:worriedaboutsatan|glass infinites",
+  "id": "0VPKhbX1ZiEPXCc4KNMQyB",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Glass Infinites",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:disparition|transmutations",
+  "id": "1QoQCB7N4b3H3VRpBxFFOf",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Transmutations",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:worriedaboutsatan|crystalline",
+  "id": "0Q06Za87k6RxgfkC3hGJqk",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Crystalline",
+  "why": "dead-id markets 0 play 0.13"
+ },
+ {
+  "key": "cover6:'t geruis|terre, poussière",
+  "id": "12KGwwKgiSqR9T0Nl43XhY",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Terre, Poussière",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:worriedaboutsatan|blank tape",
+  "id": "0S33w07dbDa4gzNPqgZLVp",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Blank Tape",
+  "why": "dead-id markets 0 play 0.2"
+ },
+ {
+  "key": "cover6:rodgers & hammerstein|the king and i",
+  "id": "3xHKTAZfmBwKObyXfaXNUM",
+  "via": "listenbrainz",
+  "how": "edition",
+  "name": "The King And I - Original Film Soundtrack In Stereo",
+  "why": "classical-recheck-reject reject：卡片是 1951 年 Decca 原版百老匯卡司錄音（Gertrude Lawrence、Yul Bryn"
+ },
+ {
+  "key": "cover6:extradition|hush",
+  "id": "3ElsFE6J3Ozjp30ehH7HzG",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Hush",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:henry cow|in praise of learning",
+  "id": "2CQYQDGJdNuY2vfjWcTifC",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "In Praise of Learning",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:non band|non band",
+  "id": "0Fqeapxvq1EV6KWUsNOKQE",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Non Band",
+  "why": "review-reject unsure：Spotify 是 2017 年的 6 軌 EP，無法確認是否等於 1982 年原專輯的完整曲目。"
+ },
+ {
+  "key": "cover6:黃小楨|賞味期限",
+  "id": "27UqBgYlK76uk4aLOxycOA",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "賞味期限",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:khan jamal|drum dance to the motherland",
+  "id": "5CVBE02DSDvyUEbYWOWOml",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Drumdance to the Motherland",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:peter brötzmann|for adolphe sax",
+  "id": "1iPWlr9MIMDaKwYuLTJb2H",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "For Adolphe Sax",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:manfred schoof|european echoes",
+  "id": "1iuLhlyJP7vEKoCgHYwFCP",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "European Echoes",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:errata corrige|siegfried, il drago e altre storie",
+  "id": "6iPjIM62jDUSdo9c5Hz5sF",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Siegfried, Il Drago E Altre Storie",
+  "why": "dead-id markets 0 play 0"
+ },
+ {
+  "key": "cover6:sơn ca|băng nhạc sơn ca 8 (tiếng hát sơn ca)",
+  "id": "1jXXKWluTB7VI985G8ogkX",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Băng Nhạc Sơn Ca 8 (Tiếng Hát Sơn Ca)",
+  "why": "dead-id markets 0 play 0.33"
+ },
+ {
+  "key": "cover6:northern picture library|alaska",
+  "id": "52MCJBLPu0MToRKeZl3Msl",
+  "via": "listenbrainz",
+  "how": "exact",
+  "name": "Alaska",
+  "why": "dead-id markets 0 play 0"
+ }
+]

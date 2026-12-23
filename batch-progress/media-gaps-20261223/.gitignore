@@ -1,0 +1,12 @@
+identify*.jsonl
+*.log
+node_modules/
+sp-pages/
+sp-listings/
+wd/
+overrides.json
+rt-check.txt
+rt-urls.txt
+inventory.json
+*-dry*.json
+wd-albums.json

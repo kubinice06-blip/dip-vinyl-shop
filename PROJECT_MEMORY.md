@@ -1,5 +1,38 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：Spotify 第十三～二十六波、中日韓英文名藝人、試聽 pv-114～129）
+
+- **Spotify（KV）**：第十三～二十六波，累計由 4,407 增到 **4,904**。每波寫入後隔約 90 秒讀回，全對。
+  - 店主舉例的伍佰：18 張中 14 張已接上，《單程車票》在內。
+    - 剩《愛上別人是快樂的事》《伍佰的 Live》《順流逆流》《夢的河流》4 張。
+    - 公開藝人頁只列 8 張專輯，要等 12-24 01:10 UTC 用 API 拉完整目錄（已排程）。
+  - 新來源：
+    - `sp-mb-artists.mjs`：MusicBrainz 藝人的 Spotify 連結，3,423 位沒 ID 的藝人，約四成命中。
+    - `sp-lb.mjs --deep`：ListenBrainz 改問第 3～6 首。
+  - **中日韓藝人在 Spotify 用英文名**（渡辺貞夫＝Sadao Watanabe、方大同＝Khalil Fong），名字比對會擋掉。
+    - `sp-crawl.mjs`、`sp-trunc-ids.mjs` 改為：專輯頁只有一位藝人時不比名字，因為那張已對過卡片。
+    - 這條把 164 位藝人、303 張缺口卡放回比對範圍；名字只差語言的，再交審核。
+  - **二合一防線**：`sp-apply.mjs` 的盤名尾段檢查（`extraTail`）。
+    - 起因：Esplendor Geométrico 三合一、Farmers Manual《Fsck | Less》。
+    - 規則：盤名＝卡片盤名＋「: ／ / ／ | 其他字」、而且那段不是版本字樣，就一律交審核。
+- **試聽**：地圖 matched 由 20,112 增到 **20,236**；「沒試聽」狀態行由 2,701 降到 **2,659**（起點 3,865）。
+  - 大宗是第二輪藝人目錄 v4 的古典同錄音比對，審核逐軌對時長，例如 Landowska、Reiner、Furtwängler、Richter。
+  - 擴充版的選曲，主線都對過 Apple 曲序，確認在原盤範圍內。
+  - 拉丁字缺口抽 30 張，0 張是比對漏掉（`audit-nearmiss.mjs`），剩下的多半 Apple 真的沒有。
+  - Deezer 對 3,064 張缺口 0 張命中，不做。
+- **還沒做完**：
+  - Spotify 約 7,000 張，其中約 4,100 張藝人沒有 Spotify ID。
+  - 12-24 01:10 UTC 排程會依序跑：sp-crawl → 重建截斷名單 → 伍佰優先 → API 列截斷名單上的藝人目錄 → 搜尋（其餘額度）。
+    - 列目錄每天 400 次，缺口多的藝人先列。名單有 1,507 位，要分好幾天。
+  - 試聽 49 題、Spotify 21 題審核中。交接見 `batch-progress/media-gaps-20261223/HANDOFF.md`。
+- **上線**：#673 已合併；本段之後的進度在 #676。
+- **主要檔案**：
+  - `batch-progress/media-gaps-20261223/{sp-apply,sp-crawl,sp-mb-artists,sp-trunc-ids,sp-lb,audit-nearmiss}.mjs`、`rulings.md`、`HANDOFF.md`
+  - `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`
+- **驗證**：
+  - 每次試聽套用後 `pv-check.mjs` 全過：held 0、古典皆 v4、無新增沒試聽行、拿掉的狀態行皆有 matched、HEAD 40/40。
+  - 地圖檔與 Node 格式逐位元相同，`node --check card-preview-status.js` 過。
+
 ### 2026-12-23｜dip-vinyl-shop｜頻率光譜：轉頻道時的訂位亮點、飛進去時的光速跳躍星軌
 
 店主：「目前轉頻道時的小專輯縮圖還不錯但我想要轉頻道的時候可以有個亮點座標移動 很像是飛船要訂位目標 然後飛進去的時候增加周圍星軌跡（很像星際大戰做時空跳躍的樣子）」。
@@ -14,6 +47,103 @@
 - 主要檔案：`dip-tune-fly.js`、`index.html`（`dip-tune-fly.js?v=2`；JS 快取 4 小時，改引擎一定要一起改版本號）。
 - 驗證：四個角度審查（畫面、程式、聲音效能、店主視角）各再反向驗證一輪，成立的都修了；隨機操作 78 趟（直放、橫放、桌機）沒有一次「鎖得比衝晚」、框沒有跑出畫面、停穩後全部收乾淨；基本功能 25 項、轉法 44 次、假 iPhone 14 支、亂按與返回 17 支、WebKit 8 支、首頁進入流程都過；CPU 降 4 倍下每格運算量跟舊版差不多，停穩後的耗電跟舊版一樣。沒有真的 iPhone 可量順不順。
 - 還原：把上面兩個檔退回 `bde0611de` 的版本、版本號再加一。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：第十～十二波、藝人目錄第二輪、羅馬拼音橋接、Apple Music 網頁搜尋）
+
+- **試聽**：「沒試聽」由 2,807 降到 **2,701**（起點 3,865），地圖 matched 由 19,975 增至 20,112。
+  - pv-105～113 共審 238 題、通過 104，每題都經 judge＋反方。試聽曲逐張對過都在原專輯上：音樂劇取原卡司曲、不取 alternate take，古典不取加收曲。
+  - 否決的大宗是：同名公版合輯、音樂劇電影版或新卡司版、同一位演奏家的別次錄音、二合一套裝。
+- **iTunes API 的羅馬拼音洞**：日韓藝人的藝人名和盤名，API 一律回羅馬拼音，日本店也一樣。
+  - 例：井上陽水《氷の世界》＝「Koorino Sekai」、安全地帯《安全地帯II》＝「Anzenchitai 2」。所以藝人找到了，盤名卻永遠對不上。
+  - 補了三條路：
+    - `identify-artist2.mjs` v3：用中日韓原名搜藝人。
+    - `identify-romaji.mjs`：抓 Apple 專輯頁取在地盤名再比對，命中 11，其中候選段 19 張有 18 張是同名不同藝人，已加藝人檢查。
+    - `identify-amsearch.mjs`：Apple Music 網頁版搜尋，帶在地盤名和在地藝人名，例如山口百恵《曼珠沙華》→《二十才の記念碑 曼珠沙華》。
+  - 安全地帯、井上陽水、松任谷由実、中島みゆき、沢田研二、羅文等已上線。
+- **裁定只按卡片鍵存的漏洞**：舊題否決的是另一張，新候選就被整張擋掉。
+  - 試聽端：`merge-rows.mjs` 換 collectionId 時把舊裁定移到 `prev:`。
+  - Spotify 端：`rv-items.mjs` 換 ID 時封存舊裁定；`sp-apply.mjs` 讓封存的否決照樣有效，審過的 ID 被別的來源先提過時，升級成 reviewed。例：Iron Maiden 2015 Remaster。
+- **Spotify（KV）**：第十～十二波寫入 9 張，每波讀回全對，累計 4,407。
+  - 來源有 `sp-mb.jsonl`（MusicBrainz 的 Spotify 連結，KV 沒記錄的拉丁字卡先跑），以及審過的 Rammstein、Iron Maiden、Galliano、Dropdead、Cicada 等。
+  - 還缺 7,527 張：KV 有記錄沒連結 1,477、沒記錄 6,050。這些只有 47 張試過 API 搜尋；API 額度 12-24 01:00 UTC 後再用，先跑那 1,477 張。
+- **試過不做**（數據在 `rulings.md`）：
+  - 中國店面 0/12；MusicBrainz 的 Apple 連結 0/30；MusicBrainz 條碼查 iTunes 1/25，淨增 0。
+  - album.link 公開頁兩個方向各 0/12（song.link API 已停公開存取）。
+  - 拉丁盤名的網頁搜尋 0/30；KV「spotify-cover」標記的 146 張，值是空的。
+- **背景還在跑**：`identify-artist2` v3（第二輪，約 425/1,480 位藝人）、`identify-amsearch` 非拉丁字（約 70/584）、`sp-mb`（MusicBrainz 一直回 503，很慢）。
+  - 續跑用 `batch-progress/media-gaps-20261223/resume.sh`。
+- **主要檔案**：
+  - `batch-progress/media-gaps-20261223/{identify-artist2,identify-romaji,identify-amsearch,merge-rows,rv-items,sp-apply,sp-mb}.mjs`、`rulings.md`
+  - `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`
+- **驗證**：
+  - 每次套用後 `pv-check.mjs` 全過：held 0、古典皆 v4 accept、無新增沒試聽行、拿掉的狀態行皆有 matched、HEAD 40/40。
+  - 地圖檔與 Node 格式逐位元相同。
+  - Spotify 每波寫入後隔 70～95 秒讀回全對。
+- **待店主**：
+  - 合併 PR #673：分支上的試聽修正要進 main 才會上線，KV 的 Spotify 連結已經是即時生效。
+  - 同意 sp-fix-dead 實跑。
+  - Worker PR #4～#6 要 `npx wrangler deploy`。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：試聽曲稽核結果、全面身分稽核、套裝口徑、斜線卡鍵錯位、第九波）
+
+- **試聽曲稽核**：本分支放行的 1,881 張出題 354 張（judge＋反方）→ 換曲 26 張（Siouxsie→〈Jigsaw Feeling〉、ABBA→〈Chiquitita〉、Blondie→〈The Tide Is High〉等加收曲／錄音室外版本）；
+  主線逐張查 8 張爭議：Dexter Gordon《Cry Me a River》原是同名 1945–55 公版合輯 → 換 1962 Montmartre 正確專輯、Louis Armstrong Hot Five Vol. 1 原配到 Vol. 3 → 換 Vol. 1、
+  另 3 張改原盤曲、2 張保留、Earl Hooker《Sweet Black Angel》（℗2017 同名早期單曲合輯、Apple 無原盤）撤下。
+- **全面身分稽核（收齊）**：沒人審過身分就上線的試聽 1,087 張全部出題（Earl Hooker 證明「辨識也選到同一張」不等於對）。
+  盤名完全相同捷徑放行 110 張錯 8（7%）、自動條目 977 張錯 26（2.7%）。合計撤 26（同名廉價合輯、重錄／改編版、別場演出、先例已判不是這張）、
+  改指單張原版 5、改原盤曲 3（T. Rex〈Jewel〉、Auto-Mod〈Requiem〉、Murple 組曲 Pt. 1）、主線保留 4。
+- **套裝口徑（修正自己 06:10 的判準）**：翻到既有第 129 條「二合一套裝一律不釘」與 EXPANSION-PLAN「套裝身分不釘、封面不用、試聽不採，三層一致」
+  → 收回「試聽曲是原版錄音就保留」，改為：Apple 那張必須是同一張專輯的某個版本；二合一／多張套裝、合輯、重錄一律不採，找得到單張原版就改指
+  （Bootsy《Player of the Year》、Miles Davis《A Tribute to Jack Johnson》、Asylum《Crystal Days》、Toots《Funky Kingston》1973 原版、Ammons & Stitt《Boss Tenors》），找不到才撤。
+- **斜線卡鍵錯位**：前台／狀態檔／album_overrides 用 cardIdOf（斜線換連字號），inventory 用原樣 → 320 張含斜線的卡讀不到自己的狀態行與固定試聽。
+  修正後 AC/DC《Dirty Deeds Done Dirt Cheap》、Tony Bennett & Bill Evans 等 4 張接上，7 張覆核通過（`inv-slash-fix.mjs`，inventory.mjs 已改）。
+- **流程漏洞**：主線修正被收回迴圈當成古典自動條目收回、再被舊條目覆核放回加收曲（John Zorn）→ 收回迴圈不收 audit-fix／track-audit。
+- **新路徑**：`identify-artist.mjs`（Apple 藝人完整目錄比對盤名，含括號副標放寬）跑 2,327 張沒試聽＋309 張新播放器下仍靜音的 YT 固定卡；找到的一律送審。
+  `wd-fetch.py`：Wikidata 整批抓帶 Spotify（42,079）／Apple Music（13,776）專輯 ID 的條目，免 API 額度。
+- **Spotify（KV）**：第九波寫 17 張（另 14 張正式站已補同一張），90 秒後讀回 17/17，累計 4,398。
+- 「沒試聽」2,902 → **2,807**（起點 3,865）；地圖 matched 19,975（稽核撤下的比新補的多，數字因此略升，換來的是錯配下架）。
+- 主要檔案：`batch-progress/media-gaps-20261223/{pv-apply,pv-audit-fix,identify,identify-artist,inventory,inv-slash-fix,rv-items}.mjs`、`pv-retract.py`、`rv-audit-*.py`、`rulings.md`、
+  `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- 驗證：每次套用後 `pv-check.mjs` 全過（runtime＝map matched、古典皆 v4 accept、拿掉的狀態行皆有 matched、無新增沒試聽行、HEAD 40/40）；地圖檔與 Node 格式逐位元相同。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：第八波、已上線抽查、試聽套用流程修正、試聽曲稽核）
+
+- **Spotify（KV）**：第八波寫 19 張（另 14 張正式站已自己補上同一張），累計 4,381 張。已上線連結抽查 200 張（sp3 judge＋反方）錯 2 張（Orhan Gencebay
+  同名不同選曲、Big Bill Broonzy 連到另一張）→ 撤連結、保留鍵；Orhan 的封面改回封面登記冊的 1976 原版 Discogs 圖。ListenBrainz 第四輪（MB 曲名）命中 0：對到的都是精選，原盤不在 Spotify。
+- **試聽**：已上線抽查 120 張錯 3 張（Roja 配到馬拉雅拉姆語配音版、Aftermath 配到美版、The Damned 播到加收曲）→ `pv-audit-fix.mjs` 改正。
+  套用流程修三個漏洞（重跑誤降級本輪條目、舊錯條目擋住正確候選、古典審核通過仍被閘門擋＋套裝盒不挑歌）→ 補上 66＋10 張、還原誤降 3 張。
+  「沒試聽」狀態行 3,045 → **2,902**（起點 3,865）；地圖 matched 19,746 → 19,887。
+- **試聽曲稽核（進行中）**：擴充版的加收曲常在熱度排名勝出（Siouxsie《The Scream》播成 John Peel Session）。本分支放行的 1,881 張逐張比對原盤範圍
+  （`pv-trackcheck.mjs`：Deezer 最短版本＋逐首同名），判不出的送 `media-gaps-track-audit` 審核。
+- 主要檔案：`batch-progress/media-gaps-20261223/{pv-apply,pv-plan,pv-audit-fix,pv-trackcheck,sp-classical-fix}.mjs`、`rv-trackitems.py`、`rulings.md`、
+  `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- 驗證：`pv-check.mjs` 全過（runtime＝map matched 19,887、古典皆 v4 accept、review-accepted 皆有 accept、拿掉的 963 行皆有 matched、無新增沒試聽行、HEAD 40/40）；
+  KV 寫入（w8 19、撤連結 2）≥90 秒後讀回全數到位。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜Spotify 連結與試聽缺口補齊（續：第六～七波、v4 審核收回）
+
+- **Spotify（KV）**：再寫 434 張（w6 183、w7 251，皆 ≥60 秒後整批讀回全數到位），累計 **4,362 張**。新來源：已上線連結反推藝人 ID 的第四輪藝人頁（命中 142）、
+  ListenBrainz 借辨識 review 級曲名（命中 31）；MusicBrainz 錄音搜尋補曲名（`sp-mbtracks.mjs`，2,535 張背景跑中）。
+- **古典連結補審**：已上線的古典 Spotify 連結用 sp3 規則（演奏者卡要是那一次錄音）補審 90 張、通過 83；被退的 7 張主線逐張比對上架時 UPC-first 釘選的 Apple 版
+  （發行日／曲目數／曲名順序）：4 張換成正確錄音（Celibidache《Bruckner 8》、del Monaco《Otello》Karajan 1961、Stockhausen《Stimmung》Singcircle、Tudor《Rainforest》），
+  3 張拿掉連結但保留鍵與封面（不刪鍵，免得正式站現場搜尋又配回錯的）。另手動收 4 張（F.U.S.E. 30 週年版、U2《War》、CCR、Wink 的現行重製版，皆核對曲目後讀回確認）。
+- **發現**：Spotify 公開藝人頁只帶最新 8 張專輯，剩下的缺口卡有 2,420 張屬於被截斷的 1,362 位藝人，只能用 API 列目錄；已備好 12-24 起的清單與呼叫上限（`sp-albums.mjs --budget`）。
+- **試聽**：v4 審核 401＋古典重審 205 收回後，「沒試聽」3,153 → **3,045**（起點 3,866）；地圖 matched 19,493 → 19,746；暫扣 94 → 0。
+- 驗證：`pv-check.mjs` 全過（runtime＝map matched 19,746、古典都有 v4 accept、review-accepted 都有 accept、拿掉的 820 張都有 matched、無新增沒試聽行、試聽網址 HEAD 40/40）；
+  w6／w7 各抽 40／45 筆全對。主要檔案：`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`、`batch-progress/media-gaps-20261223/`。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜Spotify 連結與試聽缺口補齊（第一次上線，後續還在跑）
+
+店主：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」
+
+- **Spotify（寫 KV，即時生效）**：全卡池 11,934 張沒有 Spotify 直連，伍佰《單程車票》是根本沒被查過的那一類。改用不吃 Spotify 配額的來源（ListenBrainz 曲名對照、Wikidata 專輯／藝人 ID、Spotify 公開藝人頁與專輯頁、MusicBrainz），高風險的交兩位代理審核（判定＋反方），分五波寫入 **3,928 張**（伍佰兩張在第二波），每波讀回全數到位。
+- **寫入前最後一道關**：專輯公開頁還在、台灣可播；「可播市場空白」的舊 ID 改找同名、台灣可播的現行版（第一波已寫的 167 條舊 ID 修正腳本備好，含刪 KV 鍵，等店主核可）。
+- **試聽**：「沒試聽」3,866 → **3,153 張**（拿掉的 712 張逐張確認有 Apple 試聽）；YouTube 固定卡 **263 張改播覆核過的 Apple 試聽**（原本一律靜音；播放器 YT 固定卡先查靜態索引，沒有才照舊停）。
+- **古典錄音**：古典卡盤名都是「作曲家: 曲名」，同一位演奏家常錄好幾次，自動比對會配到別次錄音（Gilels《Brahms 2》→ 拿坡里現場版）。古典卡一律審核、要核對樂團／指揮／年份；舊審核的古典 accept 重審，已上的 Spotify 古典連結補審。
+- **還沒做完**：Spotify 剩 8,006 張（2,028 張等辨識跑完；1,901 張有 UPC 要靠每日 Spotify 搜尋，每天 ≤600 次、與正式站共用配額）；試聽辨識還在跑、兩批審核還在跑。交接見 `batch-progress/media-gaps-20261223/HANDOFF.md`。
+- **要店主做**：核可 `sp-fix-dead`（舊 ID 修正）；本機部署 worker（PR #4～#6）。
+- 主要檔案：`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`、`dip-player.js`、`battle.html`、`roguelike.html`（版本號同步）、`batch-progress/media-gaps-20261223/`（腳本、`rulings.md`、`HANDOFF.md`）、`batch-progress/spotify-fill-20261106/match.mjs`。
+- 驗證：KV 五波讀回 3,928/3,928；試聽拆行的 712 張都有 matched 條目、古典卡沒有 v4 審核 accept 的條目 0 條、審核通過但裁定已翻的 0 條；新試聽網址隨機 40 條 HEAD 全 200；播放器無頭測試 6/6（YT 固定卡放行的播 Apple、暫扣與沒配到的停在 YT-MUTED）；`node --check` 通過。
 
 ### 2026-12-23｜dip-vinyl-shop｜封面網址與會員資料：讀進畫面前先檢查格式（單獨上線，不等改版草稿）
 
