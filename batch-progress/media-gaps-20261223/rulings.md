@@ -185,3 +185,26 @@
 - 範圍：本分支讓它上線的試聽 1,881 張（本輪寫的 1,064＋狀態檔過期放行 537＋YT 固定卡改播地圖 280）。
 - 機器層 `pv-trackcheck.mjs`：Deezer 找同名最短版本，Apple 前 S 首與它逐首同名（≥75%）→ 原盤範圍確定，試聽在範圍內＝in-original，不在＝replace（範圍內熱度最高）。
 - 判不出來（Deezer 沒有更短版本／找不到／曲序對不上）又有風險旗標（ed／var／late／rm-late）的 → `rv-trackitems.py` 出題 → workflow `media-gaps-track-audit.js`（judge＋反方，回 ok／replace＋位置／unsure）。
+
+### 試聽曲稽核結果（12-23 06:40 UTC）
+- 機器層 1,881 張：in-original 71、replace 4、no-shorter 1,039、no-deezer 718、order-mismatch 46、no-apple 3。送審 354 題（tk-001～010）。
+- 審核（judge＋反方）：ok 320、replace 26、unsure 2、反方不同意 6。**換曲 26 張**全部照審核（`pv-track-fix.json`，note＝track-audit），例：
+  Siouxsie〈Hong Kong Garden (John Peel Session)〉→〈Jigsaw Feeling〉、ABBA〈Gimme! Gimme! Gimme!〉→〈Chiquitita〉、Blondie〈Call Me〉→〈The Tide Is High〉、
+  Dinosaur Jr.〈Just Like Heaven〉→〈Little Fury Things〉、Miles Davis〈Yesternow (take 16)〉→ 專輯版〈Right Off〉、Sinatra〈Lush Life (Session Takes)〉→〈One for My Baby〉。
+- 爭議／不確定 8 張，主線逐張查（`pv-track-manual.json`）：
+  - Dexter Gordon《Cry Me a River》：舊條目是同名 1945–55 公版合輯（33 軌），靠盤名完全相同捷徑放行 → 換 161505959（1962-11-28 Montmartre，℗1990 SteepleChase，卡片簡介的 Radioland Vol. 1）〈Cry Me a River〉。
+  - Louis Armstrong《Hot Five & Hot Seven Vol. 1》：自動比對配到 Vol. 3 → 換 293785408（Vol. 1，US 店面）〈Heebie Jeebies〉。全部上線條目掃過卷號不符，只有這張。
+  - Flatt & Scruggs《At Carnegie Hall!》：MB 原 LP（CL 2045，13 首）沒有〈Reuben〉→〈Salty Dog Blues〉。
+  - Selda Bağcan《Yuh Yuh》：〈Dostum Dostum〉無法確認在原盤 → 同名曲。
+  - Pekka Streng《Magneettimiehen kuolema》：加收的〈Makea Sandra〉另一版 → 取反方的〈Sisältäni portin löysin〉（原盤、最知名）。
+  - Kenny Dorham《Cafe Bohemia》：反方查到原盤 6 首含 Set 1〈Autumn in New York〉、全集只有這一版 → 保留。
+  - Delroy Wilson《Worth Your Weight in Gold》：〈Is It Because I'm Black〉是原盤曲，只是版長不同（原盤 7:08 延長版、這裡 5:25）→ 保留（同一首同一錄音，30 秒片段聽不出差別）。
+  - **Earl Hooker《Sweet Black Angel》**：舊條目是 ℗2017 AP Digital 同名早期單曲合輯（17 軌），辨識的嚴格搜尋也選到同一張（identify-agrees 放行）。Apple TW／US／GB 都沒有 1969 Blue Thumb 原盤 → **撤下**（地圖 status review、pv-verdicts 本鍵與 stale: 都記 main reject，log `pv-retract-manual-log.json`）。
+- 修正後又發現一個收回迴圈的漏洞：主線修正把舊條目改成本輪來源後，古典判定（John Zorn 被當古典）會因辨識 accept 不存在而收回、還原成舊條目，
+  B 迴圈再用舊條目覆核 accept 放回加收曲試聽。→ 收回迴圈跳過 note＝audit-fix／track-audit（主線查證過的）。
+- 結果：地圖 matched 19,888；狀態檔 unavailable 2,902（Earl Hooker 那行恢復）；pv-check 全過。
+
+## 全面身分稽核（12-23 06:30 UTC 起）
+- Earl Hooker 證明「辨識也選到同一張」不等於對：辨識的嚴格搜尋只看盤名＋藝人，同名合輯兩邊都會選中。抽查（120 張錯 3）以外、沒有人審過身分的已上線試聽全部出題：
+  - 盤名完全相同捷徑放行的 110 張（pv-063～065，`rv-audit-exact.py`）。
+  - 本輪自動寫入、沒被抽到的 429 張＋舊條目 identify-agrees 放行的 492 張（pv-066～089，`rv-audit-all.py`，附 Apple 發行日與版權行）。

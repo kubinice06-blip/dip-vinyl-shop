@@ -1282,6 +1282,7 @@ window.DipPreviewStatus = Object.freeze({
   "bikini kill - huggy bear|yeah yeah yeah yeah - our troubled youth": "unavailable",
   "ma rainey|ma rainey's black bottom": "unavailable",
   "washboard sam|rockin' my blues away": "unavailable",
+  "earl hooker|sweet black angel": "unavailable",
   "roscoe mitchell|old - quartet": "unavailable",
   "kid ory|kid ory plays w.c. handy": "unavailable",
   "king oliver|the new york sessions (1929-1930)": "unavailable",

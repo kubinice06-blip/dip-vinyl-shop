@@ -53,6 +53,9 @@ const retracted = [];
 for (const [mk, e] of Object.entries(mapDoc.entries)) {
   // 需要審核的條目（審核通過才寫進來的，或古典卡）：目前的裁定不是 accept 就收回——重審 reject 會蓋掉舊 accept
   if (e?.source !== 'media-gaps-20261223' || e.status !== 'matched' || !(e.note === 'review-accepted' || isClassical(e.artist, e.album))) continue;
+  // 主線逐張查證過的修正（pv-audit-fix.mjs：audit-fix／track-audit）不收回——它們的身分由稽核＋主線核對，不靠辨識 accept
+  // （12-23 06:40：John Zorn《The Big Gundown》被當成古典自動條目收回、又被 B 迴圈以舊條目覆核 accept 放回加收曲試聽）
+  if (e.note === 'audit-fix' || e.note === 'track-audit') continue;
   const c = cardByMapKey.get(mk);
   if (c && (accepted(verdicts0, c.kvKey) || ACCEPT_OVERRIDE.has(c.kvKey))) continue;
   if (baseMap[mk]) mapDoc.entries[mk] = baseMap[mk]; else delete mapDoc.entries[mk];

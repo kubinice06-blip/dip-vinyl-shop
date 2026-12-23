@@ -9375,5 +9375,17 @@
   "verdict": "accept",
   "reason": "這是 Coppey 與列日愛樂、Rophé 的 Aeon 錄音，曲目搭配與卡片相同，他只錄過這一次。｜反方：Coppey 與列日愛樂、Rophé 合作的同一張錄音，協奏曲加 Caplet 的搭配與卡片相符。",
   "rules": "v4"
+ },
+ "cover6:earl hooker|sweet black angel": {
+  "verdict": "reject",
+  "reason": "主線（試聽曲稽核）：Apple 1283483865 是 ℗2017 AP Digital 同名早期單曲合輯，不是 1969 Blue Thumb 原盤；Apple TW/US/GB 都沒有原盤",
+  "rules": "v4",
+  "by": "main"
+ },
+ "stale:cover6:earl hooker|sweet black angel": {
+  "verdict": "reject",
+  "reason": "主線（試聽曲稽核）：Apple 1283483865 是 ℗2017 AP Digital 同名早期單曲合輯，不是 1969 Blue Thumb 原盤；Apple TW/US/GB 都沒有原盤",
+  "rules": "v4",
+  "by": "main"
  }
 }
