@@ -11,9 +11,9 @@ const w = t => [...t].reduce((a, ch) => a + (/[\x00-\x7F]/.test(ch) ? 0.5 : 1), 
 export function check(c, d) {
   const p = [], s = [], n = [...d].length;
   if (n > 240 || n < 150) p.push('字數 ' + n);
-  if (simp.test(d)) p.push('簡體? ' + d.match(simp)[0]);
   if (/[一-鿿][,;:?!]|[,;:?!][一-鿿]|\([一-鿿]|[一-鿿]\)/.test(d)) p.push('半形標點');
   const bare = d.replace(/《[^》]*》|〈[^〉]*〉/g, '');
+  if (simp.test(bare)) p.push('簡體? ' + bare.match(simp)[0]);
   if (ban.test(bare)) p.push('禁詞 ' + [...new Set(bare.match(new RegExp(ban, 'g')))].join('、'));
   if (soft.test(bare)) s.push('書面詞? ' + [...new Set(bare.match(new RegExp(soft, 'g')))].join('、'));
   const jg = bare.match(new RegExp(jargon, 'gi')); if (jg) s.push('術語有解釋嗎? ' + [...new Set(jg)].join('、'));
