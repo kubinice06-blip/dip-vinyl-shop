@@ -7,6 +7,7 @@
 //   node …/r.mjs qa r01        機器檢查成稿
 //   node …/r.mjs view r01      只印新稿；pair r01 新稿＋facts＋舊稿
 //   node …/r.mjs rows <name> r01 r02 …
+//   node …/r.mjs apply e.json   主線改稿 [{id, old, new, why}] 或 [{id, need}]，記到 r/review/main.json
 import fs from 'node:fs';
 import { check } from './plain.mjs';
 const [cmd, a, ...rest] = process.argv.slice(2), D = 'batch-progress/desc-plain-20261224', R = D + '/r';
@@ -42,3 +43,10 @@ if (cmd === 'view') for (const r of J(`${R}/out/${a}.json`)) if (r.desc && !r.ne
 if (cmd === 'pair') { const O = new Map(J(`${R}/out/${a}.json`).map(x => [x.id, x])); for (const c of merged(a)) { const r = O.get(c.id) || {}; console.log(`\n#${c.id} ${c.artist}《${c.album}》${c.year} [${[].concat(c.genres || []).join('/')}]\n新：${r.need ? '【退回】' + r.need : r.desc}\nfacts：\n${(c.facts || []).map(f => `- [${f.block}] ${f.text} <${f.src}>`).join('\n')}\nnotes：${c.notes || '—'}`); } }
 if (cmd === 'rows') { const rows = [], need = []; let bad = 0; for (const c of rest) { const M = new Map(merged(c).map(x => [x.id, x])); for (const r of J(`${R}/out/${c}.json`)) { const k = M.get(r.id); if (r.need || !r.desc) { need.push({ key: k.key, id: k.id, why: r.need || '沒寫' }); continue; } const q = check(qc(k), r.desc); if (q.p.length) { console.log('✗', c, r.id, q.p.join('、')); bad++; continue; } rows.push({ key: k.key, artist: k.artist, album: k.album, desc: r.desc, from: k.desc }); M.delete(r.id); } }
   W(`${D}/rows/${a}.json`, rows); console.log(`${a}：上線列 ${rows.length}，退回 ${need.length}，問題 ${bad}`, need.map(x => x.key)); }
+if (cmd === 'apply') { const E = J(a), lf = `${R}/review/main.json`, log = fs.existsSync(lf) ? J(lf) : []; let n = 0; const left = new Set(E);
+  for (const f of fs.readdirSync(R + '/out')) { const o = J(`${R}/out/${f}`); let ch = 0;
+    for (const e of E) { const r = o.find(x => x.id === e.id); if (!r) continue; left.delete(e);
+      if (e.need) { r.need = e.need; delete r.desc; } else { const k = r.desc ? r.desc.split(e.old).length - 1 : 0; if (k !== 1) { console.log('✗ 找不到或不唯一', e.id, e.old); continue; } r.desc = r.desc.replace(e.old, () => e.new); }
+      ch++; n++; log.push(e); }
+    if (ch) W(`${R}/out/${f}`, o); }
+  for (const e of left) console.log('✗ 沒有這個 id', e.id); W(lf, log); console.log(`套用 ${n}/${E.length}`); }
