@@ -21,9 +21,12 @@ tail -1 identify-artist2.log 2>/dev/null | grep -q "identify-artist2 finished" |
 tail -1 identify-artist2.log 2>/dev/null | grep -q "identify-artist2 finished" && grep -q "identify-artist finished" identify-artist-wide.log 2>/dev/null && { tail -1 identify-artist2-r2.log 2>/dev/null | grep -q "identify-artist2 finished" || run identify-artist2-r2 node identify-artist2.mjs; }
 grep -q "sp-mbtracks done" sp-mbtracks.log 2>/dev/null && { grep -q "sp-lb done" sp-lb6.log 2>/dev/null || run sp-lb6 node sp-lb.mjs; }
 # 12-23 10:53 UTC：沒有 Spotify 藝人 ID 的 3,479 位藝人 → MusicBrainz url-rels（與 sp-mbtracks 搶 MusicBrainz 的每秒 1 次，所以排在它之後）→ 跑完再 sp-crawl 第七輪
-grep -q "sp-mbtracks done" sp-mbtracks.log 2>/dev/null && { grep -q "sp-mb-artists done" sp-mb-artists.log 2>/dev/null || run sp-mb-artists node sp-mb-artists.mjs; }
-grep -q "sp-mb-artists done" sp-mb-artists.log 2>/dev/null && { grep -q "sp-crawl done" sp-crawl7.log 2>/dev/null || run sp-crawl7 node sp-crawl.mjs; }
-grep -q "sp-lb done" sp-lb6.log 2>/dev/null && grep -q "sp-mb-artists done" sp-mb-artists.log 2>/dev/null && { grep -q "sp-mb done" sp-mb.log 2>/dev/null || run sp-mb node sp-mb.mjs; }   # MusicBrainz 發行版上的 Spotify 連結（12-23 抽樣 6/30 命中）→ sp-apply 照常驗證
+# 12-24 停用（改用 MusicBrainz 傾印離線比對）
+# grep -q "sp-mbtracks done" sp-mbtracks.log 2>/dev/null && { grep -q "sp-mb-artists done" sp-mb-artists.log 2>/dev/null || run sp-mb-artists node sp-mb-artists.mjs; }
+# 12-24 停用（改用 MusicBrainz 傾印離線比對）
+# grep -q "sp-mb-artists done" sp-mb-artists.log 2>/dev/null && { grep -q "sp-crawl done" sp-crawl7.log 2>/dev/null || run sp-crawl7 node sp-crawl.mjs; }
+# 12-24 停用（改用 MusicBrainz 傾印離線比對）
+# grep -q "sp-lb done" sp-lb6.log 2>/dev/null && grep -q "sp-mb-artists done" sp-mb-artists.log 2>/dev/null && { grep -q "sp-mb done" sp-mb.log 2>/dev/null || run sp-mb node sp-mb.mjs; }   # MusicBrainz 發行版上的 Spotify 連結（12-23 抽樣 6/30 命中）→ sp-apply 照常驗證
 grep -q "identify-romaji finished" identify-romaji.log 2>/dev/null || run identify-romaji node identify-romaji.mjs   # 試聽第五條路：漢字／韓文盤名的羅馬拼音橋接（12-23）
 grep -q "identify-amsearch finished" identify-amsearch-r2.log 2>/dev/null || run identify-amsearch-r2 node identify-amsearch.mjs --scope=nonlatin   # 12-23 10:44 UTC：gapset 判定＋否決後重找＋編制字尾／異體字
 grep -q "identify-romaji finished" identify-romaji-r2.log 2>/dev/null || run identify-romaji-r2 node identify-romaji.mjs   # 12-23 10:45 UTC：gapset＋否決後重找

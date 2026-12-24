@@ -34,6 +34,7 @@ for (const r of readJsonl('sp-search.jsonl')) if (r.found) offer(r.kvKey, r.id, 
 for (const r of readJsonl('sp-wd.jsonl')) if (r.found) offer(r.kvKey, r.id, 'wikidata', r.how, r.name);
 for (const r of readJsonl('sp-crawl.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-page', r.how, r.name);
 for (const r of readJsonl('sp-mb.jsonl')) if (r.url) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.title);
+for (const r of readJsonl('sp-mbdump.jsonl')) if (r.found) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.name); // 12-24：MusicBrainz 整包資料庫離線比對
 for (const r of readJsonl('sp-albums.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-albums-api', r.how, r.name);
 for (const r of readJsonl('sp-lb.jsonl')) if (r.found) offer(r.kvKey, r.id, 'listenbrainz', r.how, r.name);
 // 12-24：跨語言盤名人工配對（Boomerang↔ブーメラン、失語的鱷魚社會↔The Crocodile Society of Aphasia），how=xlang 一律交審核
@@ -96,7 +97,7 @@ for (const [key, L] of cands) {
       // 高風險 → 交審核（2026-12-23：版本後綴放太寬，冨田勲 Planets→2011 重錄 Ultimate Edition、Silent Hill→另一款遊戲原聲、Ravel Bolero→2025 電影原聲）
       const flags = [];
       const howUse = relive ? (titleMatch(card.album, use.name) === 'exact' ? 'exact' : 'edition') : p.how;
-      if (howUse !== 'exact') flags.push(howUse === 'xlang' ? 'title-other-language' : howUse === 'tracklist' ? 'title-differs-same-tracklist' : howUse.includes('mbtitle') ? 'title-via-mb-release-name' : howUse.includes('prefix') ? 'artist-prefix' : 'edition-suffix'); // mbtitle：12-24 sp-lb --mbrel
+      if (howUse !== 'exact') flags.push(howUse.includes('artist-component') ? 'artist-is-leader-or-member' : howUse.includes('spname') ? 'artist-name-differs' : howUse === 'xlang' ? 'title-other-language' : howUse === 'tracklist' ? 'title-differs-same-tracklist' : howUse.includes('mbtitle') ? 'title-via-mb-release-name' : howUse.includes('prefix') ? 'artist-prefix' : 'edition-suffix'); // mbtitle：12-24 sp-lb --mbrel
       else if (extraTail(card.album, use.name)) flags.push('title-tail-after-colon-or-slash (twofer?)');
       const self = normalize(card.album) === normalize(card.artist) || normalize(card.artist).length <= 4 || normalize(card.album).length <= 3;
       if (self && card.year && use.year && Math.abs(use.year - card.year) > 2) flags.push('self-titled-or-short-name-year-gap');

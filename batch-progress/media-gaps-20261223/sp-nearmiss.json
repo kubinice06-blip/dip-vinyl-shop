@@ -21,13 +21,6 @@
     "name": "ヴァニタスの手記 Original Soundtrack",
     "year": 2022,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "2lA3xStYGlHINVKyab7pAl",
-    "name": ".hack//SIGN ORIGINAL SOUND & SONG TRACK１",
-    "year": 2002,
-    "type": "ALBUM"
    }
   ]
  },
@@ -53,13 +46,6 @@
     "name": "The Besnard Lakes Are The Prayers For The Death of Fame",
     "year": 2022,
     "type": "EP"
-   },
-   {
-    "sim": 0.58,
-    "id": "0xZ3XEvUhKzdlBs6D11PK5",
-    "name": "The Besnard Lakes Are The Roaring Night",
-    "year": 2010,
-    "type": "ALBUM"
    }
   ]
  },
@@ -135,12 +121,23 @@
     "name": "Handel: Flute Sonatas",
     "year": 2022,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:nass el ghiwane|hommage à boudjemaa",
+  "card": "Nass El Ghiwane — Hommage à Boudjemaa (1975)",
+  "sim": 0.94,
+  "id": "4ojZA5tyCP7DSZftzpFKAk",
+  "name": "Hommage à Boudjemma",
+  "year": 2011,
+  "type": "ALBUM",
+  "cands": [
    {
-    "sim": 0.53,
-    "id": "6UKfUVyUHIwG8tLumFEd7X",
-    "name": "Quantz, CPE Bach, F & GA Benda: Flute Baroque Sonatas",
-    "year": 2022,
+    "sim": 0.94,
+    "id": "4ojZA5tyCP7DSZftzpFKAk",
+    "name": "Hommage à Boudjemma",
+    "year": 2011,
     "type": "ALBUM"
    }
   ]
@@ -178,33 +175,37 @@
   ]
  },
  {
-  "key": "cover6:arditti quartet|gerhard: complete string quartets, chaconne",
-  "card": "Arditti Quartet — Gerhard: Complete String Quartets, Chaconne (2013)",
+  "key": "cover6:al cohn & zoot sims|jazz alive! a night at the half note",
+  "card": "Al Cohn & Zoot Sims — Jazz Alive! A Night at the Half Note (1959)",
   "sim": 0.93,
-  "id": "0cFE2zfNeRZeY0QKy73Dql",
-  "name": "Gerhard: Complete String Quartets & Chaconne",
-  "year": 2013,
+  "id": "7JG3HQ0se1jy6zJLQvHfrn",
+  "name": "Jazz Alive! A Night At The Half Note (Live)",
+  "year": 1959,
   "type": "ALBUM",
   "cands": [
    {
     "sim": 0.93,
-    "id": "0cFE2zfNeRZeY0QKy73Dql",
-    "name": "Gerhard: Complete String Quartets & Chaconne",
-    "year": 2013,
+    "id": "7JG3HQ0se1jy6zJLQvHfrn",
+    "name": "Jazz Alive! A Night At The Half Note (Live)",
+    "year": 1959,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:prince far i and the arabs|cry tuff dub encounter chapter 1",
+  "card": "Prince Far I and the Arabs — Cry Tuff Dub Encounter Chapter 1 (1978)",
+  "sim": 0.93,
+  "id": "01M4Jt3pFiOq7spUx03YUS",
+  "name": "Crytuff Dub Encounter: Chapter One",
+  "year": 1978,
+  "type": "ALBUM",
+  "cands": [
    {
-    "sim": 0.66,
-    "id": "11OPL3T9xUelW5r4CB1yh9",
-    "name": "Harvey: Complete String Quartets & Trio",
-    "year": 2009,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.63,
-    "id": "7JiEcFF5bvjo5tTUjZkYSq",
-    "name": "Birtwistle: Complete String Quartets",
-    "year": 2010,
+    "sim": 0.93,
+    "id": "01M4Jt3pFiOq7spUx03YUS",
+    "name": "Crytuff Dub Encounter: Chapter One",
+    "year": 1978,
     "type": "ALBUM"
    }
   ]
@@ -224,13 +225,24 @@
     "name": "Mendelssohn & Bruch: Violin Concertos",
     "year": 1984,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:n.ex.t|the return of n.ex.t part 1: the being",
+  "card": "N.EX.T — The Return of N.EX.T Part 1: The Being (1994)",
+  "sim": 0.92,
+  "id": "0V15NVKMvL61ZzuX0qh3Jd",
+  "name": "The Return Of N.EX.T Pt. 1 The Being",
+  "year": 1994,
+  "type": "ALBUM",
+  "cands": [
    {
-    "sim": 0.5,
-    "id": "5mQ5qhshCss5WjOuMs9oOM",
-    "name": "Great Concertos for Violin",
-    "year": 2026,
-    "type": "COMPILATION"
+    "sim": 0.92,
+    "id": "0V15NVKMvL61ZzuX0qh3Jd",
+    "name": "The Return Of N.EX.T Pt. 1 The Being",
+    "year": 1994,
+    "type": "ALBUM"
    }
   ]
  },
@@ -248,38 +260,6 @@
     "id": "2PjqhJEFQDXdtTIOLURdLg",
     "name": "R. Strauss: Der Rosenkavalier",
     "year": 1954,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:jimmy smith|the sounds of jimmy smith",
-  "card": "Jimmy Smith — The Sounds of Jimmy Smith (1959)",
-  "sim": 0.92,
-  "id": "2h7gzgJFLKT5dV8gYpwMbx",
-  "name": "The Sound Of Jimmy Smith",
-  "year": 2005,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.92,
-    "id": "2h7gzgJFLKT5dV8gYpwMbx",
-    "name": "The Sound Of Jimmy Smith",
-    "year": 2005,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.6,
-    "id": "4M3gl3bfEAwe3MQALIgzYZ",
-    "name": "Jimmy Smith's Finest Hour",
-    "year": 2000,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.56,
-    "id": "6WqWTXtoTtdTRhXyFEsmZi",
-    "name": "Jimmy Smith At The Organ",
-    "year": 2005,
     "type": "ALBUM"
    }
   ]
@@ -303,44 +283,37 @@
   ]
  },
  {
-  "key": "cover6:the icemen|rest in peace e.p.",
-  "card": "The Icemen — Rest in Peace E.P. (1991)",
+  "key": "cover6:ensemble recherche|illés: watercolors and psychograms",
+  "card": "ensemble recherche — Illés: Watercolors and Psychograms (2022)",
   "sim": 0.91,
-  "id": "0Q1Lng1mc2myfpkJPjDWMP",
-  "name": "Rest in Peace",
-  "year": 1991,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.91,
-    "id": "0Q1Lng1mc2myfpkJPjDWMP",
-    "name": "Rest in Peace",
-    "year": 1991,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:lovage|music to make love to your old lady by",
-  "card": "Lovage — Music to Make Love to Your Old Lady By (2001)",
-  "sim": 0.91,
-  "id": "3QFwPfYolMmXNNdOrRLLGE",
-  "name": "Lovage: Music to Make Love to Your Old Lady By",
-  "year": 2001,
+  "id": "7wsmeR8RzWvpe0tdJOGoLI",
+  "name": "Márton Illés: Watercolors and Psychograms",
+  "year": 2022,
   "type": "ALBUM",
   "cands": [
    {
     "sim": 0.91,
-    "id": "3QFwPfYolMmXNNdOrRLLGE",
-    "name": "Lovage: Music to Make Love to Your Old Lady By",
-    "year": 2001,
+    "id": "7wsmeR8RzWvpe0tdJOGoLI",
+    "name": "Márton Illés: Watercolors and Psychograms",
+    "year": 2022,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:art blakey and the jazz messengers|a night at birdland, vol. 1",
+  "card": "Art Blakey and the Jazz Messengers — A Night at Birdland, Vol. 1 (1954)",
+  "sim": 0.9,
+  "id": "00kSJu1snceWGZ0yYkTZXr",
+  "name": "A Night At Birdland (Volume 1/Live)",
+  "year": 1954,
+  "type": "ALBUM",
+  "cands": [
    {
-    "sim": 0.83,
-    "id": "4cJSjRnQTXkzbXuwcZKsbA",
-    "name": "Music to Make Love to Your Old Lady By (Instrumental)",
-    "year": 2001,
+    "sim": 0.9,
+    "id": "00kSJu1snceWGZ0yYkTZXr",
+    "name": "A Night At Birdland (Volume 1/Live)",
+    "year": 1954,
     "type": "ALBUM"
    }
   ]
@@ -396,6 +369,31 @@
   ]
  },
  {
+  "key": "cover6:luciano pavarotti, plácido domingo & josé carreras|the three tenors in concert 1990",
+  "card": "Luciano Pavarotti, Plácido Domingo & José Carreras — The Three Tenors in Concert 1990 (1990)",
+  "sim": 0.89,
+  "id": "4M1xaHN4ztbVWmyxPVNibu",
+  "name": "The Three Tenors in Concert, 1994 (Live)",
+  "year": 1994,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.89,
+    "id": "4M1xaHN4ztbVWmyxPVNibu",
+    "name": "The Three Tenors in Concert, 1994 (Live)",
+    "year": 1994,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.65,
+    "id": "6AWJUvJzyPQWxkTryQTbgE",
+    "name": "The Three Tenors - In Concert, Rome 1990 (And Selected Highlights)",
+    "year": 2020,
+    "type": "COMPILATION"
+   }
+  ]
+ },
+ {
   "key": "cover6:fela kuti|international thief thief (i.t.t.)",
   "card": "Fela Kuti — International Thief Thief (I.T.T.) (1980)",
   "sim": 0.89,
@@ -409,38 +407,6 @@
     "id": "0uipicei1acOWAyBEpLgPL",
     "name": "I.T.T. (International Thief Thief) (Edit)",
     "year": 2021,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:大島ミチル|鋼の錬金術師 オリジナルサウンドトラック 1",
-  "card": "大島ミチル — 鋼の錬金術師 オリジナルサウンドトラック 1 (2004)",
-  "sim": 0.89,
-  "id": "7GjenOdM0JSFXt7oCY9P1p",
-  "name": "鋼の錬金術師 オリジナル・サウンドトラック",
-  "year": 2004,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.89,
-    "id": "7GjenOdM0JSFXt7oCY9P1p",
-    "name": "鋼の錬金術師 オリジナル・サウンドトラック",
-    "year": 2004,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.62,
-    "id": "57DCt3WrSaYIeLxlhS4Vtf",
-    "name": "「この本を盗む者は」オリジナルサウンドトラック",
-    "year": 2025,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "3jInWOyS7tOn10kCwGtnEN",
-    "name": "TVアニメ「やがて君になる」オリジナルサウンドトラック",
-    "year": 2018,
     "type": "ALBUM"
    }
   ]
@@ -514,19 +480,37 @@
   ]
  },
  {
-  "key": "cover6:the abyssinians|satta massagana",
-  "card": "The Abyssinians — Satta Massagana (1976)",
-  "sim": 0.87,
-  "id": "4oKRV9TaWcHfyPeUlxu8qt",
-  "name": "Satta Massagana (Live)",
-  "year": 1996,
+  "key": "cover6:manual with jess kahr|bliss out, volume 20: the north shore",
+  "card": "Manual with Jess Kahr — Bliss Out, Volume 20: The North Shore (2004)",
+  "sim": 0.88,
+  "id": "3BQof2fqOQLwNQdpbYef5l",
+  "name": "The North Shore: Bliss Out v.20",
+  "year": 2004,
   "type": "ALBUM",
   "cands": [
    {
-    "sim": 0.87,
-    "id": "4oKRV9TaWcHfyPeUlxu8qt",
-    "name": "Satta Massagana (Live)",
-    "year": 1996,
+    "sim": 0.88,
+    "id": "3BQof2fqOQLwNQdpbYef5l",
+    "name": "The North Shore: Bliss Out v.20",
+    "year": 2004,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:pi-hsien chen 陳必先|boulez: notations & piano sonatas",
+  "card": "Pi-Hsien Chen 陳必先 — Boulez: Notations & Piano Sonatas (2005)",
+  "sim": 0.88,
+  "id": "68aqmUlz9HhIAAPM9GrNWh",
+  "name": "Notations & Piano Sonatas",
+  "year": 2005,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.88,
+    "id": "68aqmUlz9HhIAAPM9GrNWh",
+    "name": "Notations & Piano Sonatas",
+    "year": 2005,
     "type": "ALBUM"
    }
   ]
@@ -568,6 +552,42 @@
   ]
  },
  {
+  "key": "cover6:andy irvine & paul brady|andy irvine / paul brady",
+  "card": "Andy Irvine & Paul Brady — Andy Irvine / Paul Brady (1976)",
+  "sim": 0.87,
+  "id": "6VmfFekXsv7GJeaZiTZde5",
+  "name": "Andy Irvine & Paul Brady",
+  "year": 1976,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.87,
+    "id": "6VmfFekXsv7GJeaZiTZde5",
+    "name": "Andy Irvine & Paul Brady",
+    "year": 1976,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:josef suk & julius katchen|brahms: violin sonatas",
+  "card": "Josef Suk & Julius Katchen — Brahms: Violin Sonatas (1967)",
+  "sim": 0.87,
+  "id": "4P0kNEJXpK0AvQVOObmaOW",
+  "name": "Brahms: The Violin Sonatas",
+  "year": 1967,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.87,
+    "id": "4P0kNEJXpK0AvQVOObmaOW",
+    "name": "Brahms: The Violin Sonatas",
+    "year": 1967,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:周璇|百代中國時代曲名典一：周璇 天涯歌女",
   "card": "周璇 — 百代中國時代曲名典一：周璇 天涯歌女 (1937)",
   "sim": 0.87,
@@ -580,13 +600,6 @@
     "sim": 0.87,
     "id": "2n4h4HsqMITUnajEGvbtvS",
     "name": "百年中國時代曲名典一: 周璇 - 天涯歌女",
-    "year": 1992,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.58,
-    "id": "0zjT1sYPwVDeTlA3FMVDK6",
-    "name": "百代中國時代曲名典三: 周璇 - 花樣的年華",
     "year": 1992,
     "type": "ALBUM"
    }
@@ -632,13 +645,6 @@
     "name": "Муслим Магомаев. Лирика",
     "year": 1974,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "5CNfwZYKPtR0uNvgzTOQFy",
-    "name": "Поёт Муслим Магомаев (2021 Remastered Version)",
-    "year": 2021,
-    "type": "ALBUM"
    }
   ]
  },
@@ -661,6 +667,38 @@
   ]
  },
  {
+  "key": "cover6:mitsuko uchida 內田光子|mozart: piano sonatas",
+  "card": "Mitsuko Uchida 內田光子 — Mozart: Piano Sonatas (1987)",
+  "sim": 0.86,
+  "id": "39E5TLqxXs6QttsbEDPvzZ",
+  "name": "Mozart: The Piano Sonatas",
+  "year": 2001,
+  "type": "COMPILATION",
+  "cands": [
+   {
+    "sim": 0.86,
+    "id": "39E5TLqxXs6QttsbEDPvzZ",
+    "name": "Mozart: The Piano Sonatas",
+    "year": 2001,
+    "type": "COMPILATION"
+   },
+   {
+    "sim": 0.67,
+    "id": "3FO2k2TZPV2S7LjunYpGyX",
+    "name": "Mozart: Piano Concertos",
+    "year": 2006,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.67,
+    "id": "6qB9Sw4n1f6WcgjJ23hEbA",
+    "name": "Mozart: Piano Concertos",
+    "year": 1993,
+    "type": "COMPILATION"
+   }
+  ]
+ },
+ {
   "key": "cover6:pepe romero|rodrigo: concierto de aranjuez",
   "card": "Pepe Romero — Rodrigo: Concierto de Aranjuez (1979)",
   "sim": 0.86,
@@ -674,13 +712,6 @@
     "id": "3c6ANuPXFmUkYQrTD7OmMh",
     "name": "Rodrigo: Concierto de Aranjuez; Fantasia",
     "year": 1994,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.53,
-    "id": "5PGt3I5BkC5NSkly2s70NW",
-    "name": "Cordero: Caribbean Concertos",
-    "year": 2011,
     "type": "ALBUM"
    }
   ]
@@ -725,13 +756,38 @@
     "name": "The Amazing Bud Powell",
     "year": 1952,
     "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:sasha & john digweed|northern exposure",
+  "card": "Sasha & John Digweed — Northern Exposure (1996)",
+  "sim": 0.86,
+  "id": "3T1fZ3kWFALXPCNVk40abL",
+  "name": "Northern Exposure Redux",
+  "year": 2026,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.86,
+    "id": "3T1fZ3kWFALXPCNVk40abL",
+    "name": "Northern Exposure Redux",
+    "year": 2026,
+    "type": "ALBUM"
    },
    {
-    "sim": 0.5,
-    "id": "1uTAxQTGNHCj3UjAyg1y9i",
-    "name": "The Best Of Bud Powell On Verve",
-    "year": 1994,
-    "type": "COMPILATION"
+    "sim": 0.75,
+    "id": "5iMwWJSj4PAPDfEQWbtQxB",
+    "name": "Northern Exposure Redux (Mixed)",
+    "year": 2026,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.73,
+    "id": "00nJIgOf3G4FdwWuw50ANc",
+    "name": "Northern Exposure Redux (Dub Mix)",
+    "year": 2026,
+    "type": "ALBUM"
    }
   ]
  },
@@ -754,19 +810,44 @@
   ]
  },
  {
-  "key": "cover6:gonzalo rubalcaba|solo",
-  "card": "Gonzalo Rubalcaba — Solo (2006)",
+  "key": "cover6:dock boggs|dock boggs: legendary singer and banjo player",
+  "card": "Dock Boggs — Dock Boggs: Legendary Singer and Banjo Player (1964)",
   "sim": 0.86,
-  "id": "7IgRkbM38KoWmxCAwiXg5V",
-  "name": "Solos",
-  "year": 2021,
+  "id": "4pfG1AYg6gQ78kuJ71g6eP",
+  "name": "Legendary Singer and Banjo Player",
+  "year": 1964,
   "type": "ALBUM",
   "cands": [
    {
     "sim": 0.86,
-    "id": "7IgRkbM38KoWmxCAwiXg5V",
-    "name": "Solos",
-    "year": 2021,
+    "id": "4pfG1AYg6gQ78kuJ71g6eP",
+    "name": "Legendary Singer and Banjo Player",
+    "year": 1964,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.7,
+    "id": "2atWYoiiHXHHtFYhGdls5n",
+    "name": "Excerpts from Interviews with Dock Boggs: Legendary Banjo Player and Singer",
+    "year": 1965,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:the brooklyn allstars|there ain't no water in hell",
+  "card": "The Brooklyn Allstars — There Ain't No Water In Hell (1977)",
+  "sim": 0.86,
+  "id": "07pDRlKSZDhD3cHsRhasPi",
+  "name": "Ain't No Water in Hell",
+  "year": 2013,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.86,
+    "id": "07pDRlKSZDhD3cHsRhasPi",
+    "name": "Ain't No Water in Hell",
+    "year": 2013,
     "type": "ALBUM"
    }
   ]
@@ -793,13 +874,6 @@
     "name": "Do You Want? - String Quintet",
     "year": 2024,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.58,
-    "id": "3yAqdtlkgTylTQqDIAWn3Q",
-    "name": "Beethoven: The String Quartets",
-    "year": 1999,
-    "type": "ALBUM"
    }
   ]
  },
@@ -824,6 +898,49 @@
     "id": "0xXQqUO1wQELOl3xpN9odL",
     "name": "Absolutely The Best: Sonny Terry and Brownie McGhee",
     "year": 2006,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:ensemble mosaik|poppe: schrank",
+  "card": "ensemble mosaik — Poppe: Schrank (2012)",
+  "sim": 0.85,
+  "id": "7DeKLrcXDqDgtipA3Bfv3m",
+  "name": "Enno Poppe: Schrank",
+  "year": 2012,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.85,
+    "id": "7DeKLrcXDqDgtipA3Bfv3m",
+    "name": "Enno Poppe: Schrank",
+    "year": 2012,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:ryuichi sakamoto, david byrne and cong su|the last emperor: original motion picture soundtrack",
+  "card": "Ryuichi Sakamoto, David Byrne and Cong Su — The Last Emperor: Original Motion Picture Soundtrack (1987)",
+  "sim": 0.84,
+  "id": "39M30s6dzpTXxGepQJuWeZ",
+  "name": "Monster (Original Motion Picture Soundtrack)",
+  "year": 2023,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.84,
+    "id": "39M30s6dzpTXxGepQJuWeZ",
+    "name": "Monster (Original Motion Picture Soundtrack)",
+    "year": 2023,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.78,
+    "id": "676FxUf8KIxyd45f2fvXaR",
+    "name": "The Revenant (Original Motion Picture Soundtrack)",
+    "year": 2015,
     "type": "ALBUM"
    }
   ]
@@ -911,13 +1028,6 @@
     "name": "Alfredo Marceneiro - Essencial",
     "year": 2014,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.57,
-    "id": "6uJEMjRAVMQtzjHR8dLo54",
-    "name": "O Fado De Alfredo",
-    "year": 2023,
-    "type": "ALBUM"
    }
   ]
  },
@@ -1004,13 +1114,6 @@
     "name": "Mandrill Is",
     "year": 1972,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "12nhpKRQFb2rTrxBcfskHO",
-    "name": "The Best Of Mandrill",
-    "year": 1975,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -1065,12 +1168,23 @@
     "name": "FINAL FANTASY XII THE ZODIAC AGE ORIGINAL SOUNDTRACK",
     "year": 2017,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:the charles lloyd new quartet|passin' thru",
+  "card": "The Charles Lloyd New Quartet — Passin' Thru (2017)",
+  "sim": 0.82,
+  "id": "2qiyL96vDeoFjWhRdJ4vL5",
+  "name": "Passin' Thru (Live)",
+  "year": 2017,
+  "type": "ALBUM",
+  "cands": [
    {
-    "sim": 0.54,
-    "id": "4mWKDdesXae6hnIOzH5KSI",
-    "name": "Sword of Convallaria Original Soundtrack",
-    "year": 2024,
+    "sim": 0.82,
+    "id": "2qiyL96vDeoFjWhRdJ4vL5",
+    "name": "Passin' Thru (Live)",
+    "year": 2017,
     "type": "ALBUM"
    }
   ]
@@ -1090,6 +1204,24 @@
     "name": "Janacek: Sinfonietta; Taras Bulba; Lachian Dances",
     "year": 2013,
     "type": "COMPILATION"
+   }
+  ]
+ },
+ {
+  "key": "cover6:hamza el din|al oud: instrumental & vocal music of nubia",
+  "card": "Hamza El Din — Al Oud: Instrumental & Vocal Music of Nubia (1965)",
+  "sim": 0.81,
+  "id": "24MNMYNkalUrzh3SDLnW7q",
+  "name": "Al Oud: Instruments & Vocal Music",
+  "year": 1965,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.81,
+    "id": "24MNMYNkalUrzh3SDLnW7q",
+    "name": "Al Oud: Instruments & Vocal Music",
+    "year": 1965,
+    "type": "ALBUM"
    }
   ]
  },
@@ -1114,24 +1246,6 @@
     "id": "1O6EmAc0t7eBmWubvgYREp",
     "name": "Meet You At The Jazz Corner Of The World (Remastered / Rudy Van Gelder Edition)",
     "year": 2001,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:the weathermen|ten deadly kisses",
-  "card": "The Weathermen — Ten Deadly Kisses (1987)",
-  "sim": 0.81,
-  "id": "1JSc6T65GMB2uXyFFDt3TD",
-  "name": "10 Deadly Kisses",
-  "year": 1987,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.81,
-    "id": "1JSc6T65GMB2uXyFFDt3TD",
-    "name": "10 Deadly Kisses",
-    "year": 1987,
     "type": "ALBUM"
    }
   ]
@@ -1212,24 +1326,6 @@
   ]
  },
  {
-  "key": "cover6:角松敏生|sea breeze",
-  "card": "角松敏生 — Sea Breeze (1981)",
-  "sim": 0.8,
-  "id": "2dxQvpMlr7J3rEe2OiJp47",
-  "name": "SEA BREEZE 2016",
-  "year": 2016,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.8,
-    "id": "2dxQvpMlr7J3rEe2OiJp47",
-    "name": "SEA BREEZE 2016",
-    "year": 2016,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
   "key": "cover6:新寶島康樂隊|新寶島康樂隊",
   "card": "新寶島康樂隊 — 新寶島康樂隊 (1992)",
   "sim": 0.8,
@@ -1258,6 +1354,38 @@
     "name": "新寶島康樂隊第狗張",
     "year": 2012,
     "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:nass el ghiwane|nass el ghiwane",
+  "card": "Nass El Ghiwane — Nass El Ghiwane (1973)",
+  "sim": 0.8,
+  "id": "77ZlfrAQC0rhbdYtz9P09d",
+  "name": "Best Of Nass El Ghiwane",
+  "year": 2019,
+  "type": "COMPILATION",
+  "cands": [
+   {
+    "sim": 0.8,
+    "id": "77ZlfrAQC0rhbdYtz9P09d",
+    "name": "Best Of Nass El Ghiwane",
+    "year": 2019,
+    "type": "COMPILATION"
+   },
+   {
+    "sim": 0.71,
+    "id": "58TGI4jcfO1eDhKHNIw0GK",
+    "name": "Nass El Ghiwane \"Collection\"",
+    "year": 2021,
+    "type": "COMPILATION"
+   },
+   {
+    "sim": 0.67,
+    "id": "4ZnhFU8WSvR9hW3QgGE9gh",
+    "name": "Nass El Ghiwane - Greatest Hits",
+    "year": 2000,
+    "type": "COMPILATION"
    }
   ]
  },
@@ -1316,19 +1444,19 @@
   ]
  },
  {
-  "key": "cover6:bamboo|as the music plays",
-  "card": "Bamboo — As the Music Plays (2004)",
+  "key": "cover6:blundetto|world of dub",
+  "card": "Blundetto — World of Dub (2015)",
   "sim": 0.8,
-  "id": "79tRafEG4pTTbZHNpGlKUI",
-  "name": "As The Music Plays the Band",
-  "year": 2004,
+  "id": "4C38jq8InE7s8TWsexNtUk",
+  "name": "World Of",
+  "year": 2015,
   "type": "ALBUM",
   "cands": [
    {
     "sim": 0.8,
-    "id": "79tRafEG4pTTbZHNpGlKUI",
-    "name": "As The Music Plays the Band",
-    "year": 2004,
+    "id": "4C38jq8InE7s8TWsexNtUk",
+    "name": "World Of",
+    "year": 2015,
     "type": "ALBUM"
    }
   ]
@@ -1370,6 +1498,31 @@
   ]
  },
  {
+  "key": "cover6:kyung-wha chung 鄭京和|franck / debussy: violin sonatas",
+  "card": "Kyung-wha Chung 鄭京和 — Franck / Debussy: Violin Sonatas (1980)",
+  "sim": 0.79,
+  "id": "1Jrz8DhPB8ls89AWVuEVrH",
+  "name": "Franck / Debussy: Violin Sonatas / Chausson: Poème",
+  "year": 1998,
+  "type": "COMPILATION",
+  "cands": [
+   {
+    "sim": 0.79,
+    "id": "1Jrz8DhPB8ls89AWVuEVrH",
+    "name": "Franck / Debussy: Violin Sonatas / Chausson: Poème",
+    "year": 1998,
+    "type": "COMPILATION"
+   },
+   {
+    "sim": 0.6,
+    "id": "4E9I0Wjl8bSUDjovGKxzm6",
+    "name": "Brahms: Violin Sonatas",
+    "year": 1997,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:bukka white|mississippi blues",
   "card": "Bukka White — Mississippi Blues (1964)",
   "sim": 0.79,
@@ -1391,13 +1544,6 @@
     "name": "Missipi blues giant",
     "year": 2003,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.57,
-    "id": "1MVK1X7iUByCN67Abh9byW",
-    "name": "Aberdeeen Mississippi Blues - Sounds Of The 30s",
-    "year": 2012,
-    "type": "ALBUM"
    }
   ]
  },
@@ -1416,13 +1562,6 @@
     "name": "Hank Ballard & The Midnighters - Their Very Best",
     "year": 2007,
     "type": "EP"
-   },
-   {
-    "sim": 0.59,
-    "id": "6YeEFQaQNCfHNES9nWHUUW",
-    "name": "Hank Ballard And The Midnighters Plus Singin' & Swingin'",
-    "year": 1976,
-    "type": "ALBUM"
    }
   ]
  },
@@ -1563,19 +1702,19 @@
   ]
  },
  {
-  "key": "cover6:otis rush|the classic cobra recordings 1956-1958",
-  "card": "Otis Rush — The Classic Cobra Recordings 1956-1958 (2000)",
+  "key": "cover6:tampa red|the guitar wizard",
+  "card": "Tampa Red — The Guitar Wizard (1994)",
   "sim": 0.78,
-  "id": "2qmdzBnhgSKueas63F83g7",
-  "name": "1956-1958 Cobra Recordings",
-  "year": 1999,
+  "id": "2kBP8YZjlhNurJ3yJmiO4o",
+  "name": "Tampa Red The Guitar Wizard",
+  "year": 1994,
   "type": "ALBUM",
   "cands": [
    {
     "sim": 0.78,
-    "id": "2qmdzBnhgSKueas63F83g7",
-    "name": "1956-1958 Cobra Recordings",
-    "year": 1999,
+    "id": "2kBP8YZjlhNurJ3yJmiO4o",
+    "name": "Tampa Red The Guitar Wizard",
+    "year": 1994,
     "type": "ALBUM"
    }
   ]
@@ -1595,13 +1734,6 @@
     "name": "Joe Willims Sings - Count Basie Plays and Swings",
     "year": 2020,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "70KmX46g0Cy8aMiwvYLhjq",
-    "name": "Joe Williams' Finest Hour",
-    "year": 2001,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -1638,13 +1770,6 @@
     "name": "五木ひろし 全曲集2021",
     "year": 2020,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.52,
-    "id": "0splmnq5bF7AfKcQWcBTh0",
-    "name": "五木ひろし全曲集2019ベストセレクション",
-    "year": 2018,
-    "type": "ALBUM"
    }
   ]
  },
@@ -1670,13 +1795,6 @@
     "name": "Mozart: Complete Strings Trios & Duos",
     "year": 1996,
     "type": "COMPILATION"
-   },
-   {
-    "sim": 0.52,
-    "id": "6VZ1dC30Tt5LkLqGpPx28F",
-    "name": "Mozart: The Quintets & Quartets for Strings & Wind (Complete Mozart Edition)",
-    "year": 2005,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -1695,12 +1813,41 @@
     "name": "Godbless 36th",
     "year": 1991,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:gigi gryce & clifford brown|gigi gryce clifford brown sextet",
+  "card": "Gigi Gryce & Clifford Brown — Gigi Gryce Clifford Brown Sextet (1954)",
+  "sim": 0.78,
+  "id": "64lQCSdDB4tWSfBniq7Ns8",
+  "name": "Gigi Gryce - Clifford Brown Sextet (Jazz Connoisseur)",
+  "year": 2016,
+  "type": "ALBUM",
+  "cands": [
    {
-    "sim": 0.58,
-    "id": "4WMNQWLuwGxRH5wGjKmsr0",
-    "name": "The Story Of God Bless",
-    "year": 1990,
+    "sim": 0.78,
+    "id": "64lQCSdDB4tWSfBniq7Ns8",
+    "name": "Gigi Gryce - Clifford Brown Sextet (Jazz Connoisseur)",
+    "year": 2016,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:arditti quartet|carter: chamber music",
+  "card": "Arditti Quartet — Carter: Chamber Music (1998)",
+  "sim": 0.78,
+  "id": "50rT4cChDFX92fmdOBxZNE",
+  "name": "Gerhard, R.: Chamber Music",
+  "year": 2013,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.78,
+    "id": "50rT4cChDFX92fmdOBxZNE",
+    "name": "Gerhard, R.: Chamber Music",
+    "year": 2013,
     "type": "ALBUM"
    }
   ]
@@ -1720,24 +1867,6 @@
     "name": "Hovhaness: Mysterious Mountains",
     "year": 2003,
     "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:carpenters|the singles: 1969-1973",
-  "card": "Carpenters — The Singles: 1969-1973 (1973)",
-  "sim": 0.77,
-  "id": "6Gi9Dl7TxRxC1rtmFHexOI",
-  "name": "Singles 1969-1981",
-  "year": 2000,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.77,
-    "id": "6Gi9Dl7TxRxC1rtmFHexOI",
-    "name": "Singles 1969-1981",
-    "year": 2000,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -1762,31 +1891,6 @@
     "id": "06VipNGusy7QloygxYDf6p",
     "name": "Blues Groove",
     "year": 1994,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.59,
-    "id": "2kERcm0ZcBTFmjPtRmQLe9",
-    "name": "Groove's Groove",
-    "year": 1991,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:rufus featuring chaka khan|rufus featuring chaka khan",
-  "card": "Rufus featuring Chaka Khan — Rufus Featuring Chaka Khan (1975)",
-  "sim": 0.77,
-  "id": "3o8GWA6IiUF6V4r26bF0HS",
-  "name": "The Very Best Of Rufus Featuring Chaka Khan",
-  "year": 1982,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.77,
-    "id": "3o8GWA6IiUF6V4r26bF0HS",
-    "name": "The Very Best Of Rufus Featuring Chaka Khan",
-    "year": 1982,
     "type": "COMPILATION"
    }
   ]
@@ -1881,12 +1985,30 @@
     "name": "Bach: Sonatas for Unaccompanied Violin",
     "year": 2001,
     "type": "COMPILATION"
+   }
+  ]
+ },
+ {
+  "key": "cover6:fou ts'ong 傅聰|chopin: mazurkas",
+  "card": "Fou Ts'ong 傅聰 — Chopin: Mazurkas (1986)",
+  "sim": 0.76,
+  "id": "5RwkjqN9d6hmKMexKz37yc",
+  "name": "Frédéric Chopin - Mazurkas",
+  "year": 2025,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.76,
+    "id": "5RwkjqN9d6hmKMexKz37yc",
+    "name": "Frédéric Chopin - Mazurkas",
+    "year": 2025,
+    "type": "ALBUM"
    },
    {
-    "sim": 0.54,
-    "id": "15JNFZ4dV7jHqfpucHG4WL",
-    "name": "Bach: Works for Solo Violin (Live)",
-    "year": 2018,
+    "sim": 0.67,
+    "id": "70l4oCVp6HeuQ6wBVbfgmT",
+    "name": "Fou Ts'ong Plays Chopin Mazurkas",
+    "year": 1984,
     "type": "ALBUM"
    }
   ]
@@ -1992,6 +2114,42 @@
   ]
  },
  {
+  "key": "cover6:ไมโคร|สุริยคราส",
+  "card": "ไมโคร — สุริยคราส (1995)",
+  "sim": 0.76,
+  "id": "1zNCzoYWsjrT7AAEiYSlwF",
+  "name": "ไมโคร สุริยคราส",
+  "year": 1995,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.76,
+    "id": "1zNCzoYWsjrT7AAEiYSlwF",
+    "name": "ไมโคร สุริยคราส",
+    "year": 1995,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:hi-rock|คนพันธุ์ร็อค",
+  "card": "Hi-Rock — คนพันธุ์ร็อค (1990)",
+  "sim": 0.76,
+  "id": "7oiWLiGJHQOXi58HGd2bfn",
+  "name": "คนพันธ์ร็อก",
+  "year": 1991,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.76,
+    "id": "7oiWLiGJHQOXi58HGd2bfn",
+    "name": "คนพันธ์ร็อก",
+    "year": 1991,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:the del-vikings|come go with the del vikings",
   "card": "The Del-Vikings — Come Go with the Del Vikings (1957)",
   "sim": 0.76,
@@ -2020,6 +2178,24 @@
     "name": "The Best Of The Del Vikings",
     "year": 1996,
     "type": "COMPILATION"
+   }
+  ]
+ },
+ {
+  "key": "cover6:little tempo|ron riddim in dub",
+  "card": "LITTLE TEMPO — Ron Riddim In Dub (2000)",
+  "sim": 0.76,
+  "id": "2YybuyRJJ18kCOcTJYLUJe",
+  "name": "RON RIDDIM",
+  "year": 1999,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.76,
+    "id": "2YybuyRJJ18kCOcTJYLUJe",
+    "name": "RON RIDDIM",
+    "year": 1999,
+    "type": "ALBUM"
    }
   ]
  },
@@ -2099,31 +2275,6 @@
     "name": "The Best Of The Animals",
     "year": 1966,
     "type": "COMPILATION"
-   },
-   {
-    "sim": 0.58,
-    "id": "0RF0STVvy7hnUexFMWGrFB",
-    "name": "The Animals Retrospective",
-    "year": 1965,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:elph vs coil|worship the glitch",
-  "card": "ELpH vs Coil — Worship the Glitch (1995)",
-  "sim": 0.75,
-  "id": "1MITVwGpxD9mCM6ShGmhKN",
-  "name": "ELpH vs Coil : Worship The Glitch",
-  "year": 1995,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.75,
-    "id": "1MITVwGpxD9mCM6ShGmhKN",
-    "name": "ELpH vs Coil : Worship The Glitch",
-    "year": 1995,
-    "type": "ALBUM"
    }
   ]
  },
@@ -2159,6 +2310,24 @@
     "id": "6un3iutYdCRI21ILxRM7Sb",
     "name": "Africa obota / Nandipo",
     "year": 1976,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:ewan maccoll & a.l. lloyd|the english and scottish popular ballads",
+  "card": "Ewan MacColl & A.L. Lloyd — The English and Scottish Popular Ballads (1964)",
+  "sim": 0.74,
+  "id": "1w0DQWOpfBaC6vrLeKnAtu",
+  "name": "English and Scottish Folk Ballads",
+  "year": 1993,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.74,
+    "id": "1w0DQWOpfBaC6vrLeKnAtu",
+    "name": "English and Scottish Folk Ballads",
+    "year": 1993,
     "type": "ALBUM"
    }
   ]
@@ -2268,6 +2437,24 @@
   ]
  },
  {
+  "key": "cover6:marion brown quartet|marion brown quartet",
+  "card": "Marion Brown Quartet — Marion Brown Quartet (1966)",
+  "sim": 0.74,
+  "id": "0iQqWVsiFiHhRe3eqCFCJD",
+  "name": "Marion Brown",
+  "year": 1966,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.74,
+    "id": "0iQqWVsiFiHhRe3eqCFCJD",
+    "name": "Marion Brown",
+    "year": 1966,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:j.j. johnson|the eminent jay jay johnson, volume 1",
   "card": "J.J. Johnson — The Eminent Jay Jay Johnson, Volume 1 (1955)",
   "sim": 0.73,
@@ -2300,19 +2487,37 @@
     "name": "Beethoven: The Late String Quartets",
     "year": 2005,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:busch quartet|beethoven: late quartets (1930s)",
+  "card": "Busch Quartet — Beethoven: Late Quartets (1930s) (1941)",
+  "sim": 0.73,
+  "id": "2pPEUlwTLVWbaRV06Mpmh0",
+  "name": "Beethoven Quartets",
+  "year": 2020,
+  "type": "ALBUM",
+  "cands": [
    {
-    "sim": 0.58,
-    "id": "3qq0nF3HOaNeLBBtWY4S4a",
-    "name": "Beethoven: The Complete String Quartets",
-    "year": 1979,
+    "sim": 0.73,
+    "id": "2pPEUlwTLVWbaRV06Mpmh0",
+    "name": "Beethoven Quartets",
+    "year": 2020,
     "type": "ALBUM"
    },
    {
-    "sim": 0.57,
-    "id": "6uzBP9yCHMS79O4vXNZtXA",
-    "name": "Beethoven: Complete String Quartets",
-    "year": 2013,
+    "sim": 0.67,
+    "id": "7dJyAHWhWUT6ijgcNBfitl",
+    "name": "Beethoven: The Late String Quartets",
+    "year": 2008,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.62,
+    "id": "32ixy7TkG9MPFrDHvNhgAK",
+    "name": "Beethoven: The Late String Quartets, Vol. 1",
+    "year": 1993,
     "type": "ALBUM"
    }
   ]
@@ -2354,6 +2559,42 @@
   ]
  },
  {
+  "key": "cover6:hamza el din|escalay: the water wheel",
+  "card": "Hamza El Din — Escalay: The Water Wheel (1971)",
+  "sim": 0.73,
+  "id": "7jbHgjKHav2bxYBZCIPlIU",
+  "name": "Explorer Series: Escalay (The Water Wheel)",
+  "year": 1971,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.73,
+    "id": "7jbHgjKHav2bxYBZCIPlIU",
+    "name": "Explorer Series: Escalay (The Water Wheel)",
+    "year": 1971,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:leonard bernstein & stephen sondheim|west side story (original sound track recording)",
+  "card": "Leonard Bernstein & Stephen Sondheim — West Side Story (Original Sound Track Recording) (1961)",
+  "sim": 0.73,
+  "id": "16oKZSg3msLgn69IK1puzi",
+  "name": "West Side Story (Original Motion Picture Soundtrack)",
+  "year": 2021,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.73,
+    "id": "16oKZSg3msLgn69IK1puzi",
+    "name": "West Side Story (Original Motion Picture Soundtrack)",
+    "year": 2021,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:the dave brubeck quartet|jazz impressions of eurasia",
   "card": "The Dave Brubeck Quartet — Jazz Impressions of Eurasia (1958)",
   "sim": 0.73,
@@ -2379,6 +2620,24 @@
   ]
  },
  {
+  "key": "cover6:the swanee quintet|anniversary album",
+  "card": "The Swanee Quintet — Anniversary Album (1962)",
+  "sim": 0.73,
+  "id": "4qx4QKnulO2o1WeK2sXcmR",
+  "name": "What About Me?/Anniversary Album",
+  "year": 1992,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.73,
+    "id": "4qx4QKnulO2o1WeK2sXcmR",
+    "name": "What About Me?/Anniversary Album",
+    "year": 1992,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:charlie parker|charlie parker at storyville",
   "card": "Charlie Parker — Charlie Parker at Storyville (1985)",
   "sim": 0.73,
@@ -2393,19 +2652,23 @@
     "name": "The Charlie Parker Story",
     "year": 2026,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:don pullen & the african-brazilian connection|live...again (live at montreux)",
+  "card": "Don Pullen & The African-Brazilian Connection — Live...Again (Live at Montreux) (1995)",
+  "sim": 0.73,
+  "id": "3iuRYWM2mQYZuWl3LXMxUL",
+  "name": "Live...Again (Live At Montreux Jazz Festival / 1993)",
+  "year": 1995,
+  "type": "ALBUM",
+  "cands": [
    {
-    "sim": 0.57,
-    "id": "6dECrOGkeOBQKweHYip6r6",
-    "name": "On Savoy: Charlie Parker & Miles Davis",
-    "year": 2022,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "4p7nJR5Pqf4GKvnik8sHFT",
-    "name": "On Savoy: Charlie Parker",
-    "year": 2022,
+    "sim": 0.73,
+    "id": "3iuRYWM2mQYZuWl3LXMxUL",
+    "name": "Live...Again (Live At Montreux Jazz Festival / 1993)",
+    "year": 1995,
     "type": "ALBUM"
    }
   ]
@@ -2425,13 +2688,6 @@
     "name": "Scientist Meets Roots Radics Dubbin with Horns",
     "year": 1996,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "7MHa0O1Efgm8bDZiiVesck",
-    "name": "The Scientist Mistical Ocian",
-    "year": 2003,
-    "type": "ALBUM"
    }
   ]
  },
@@ -2450,6 +2706,24 @@
     "name": "Living On Video (2025 Remix)",
     "year": 2025,
     "type": "EP"
+   }
+  ]
+ },
+ {
+  "key": "cover6:horace andy & mad professor|from the roots",
+  "card": "Horace Andy & Mad Professor — From the Roots (2004)",
+  "sim": 0.73,
+  "id": "6lYZtNE8AiSbd4x6rmRldE",
+  "name": "From the Roots - Discomix",
+  "year": 2019,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.73,
+    "id": "6lYZtNE8AiSbd4x6rmRldE",
+    "name": "From the Roots - Discomix",
+    "year": 2019,
+    "type": "ALBUM"
    }
   ]
  },
@@ -2497,31 +2771,6 @@
   ]
  },
  {
-  "key": "cover6:carmen linares|antología de la mujer en el cante",
-  "card": "Carmen Linares — Antología de la mujer en el cante (1996)",
-  "sim": 0.72,
-  "id": "4Zp9sfbwBm7nQt20NYYD9i",
-  "name": "Antología (La Mujer En El Cante - Remasterizado 2015)",
-  "year": 2015,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.72,
-    "id": "4Zp9sfbwBm7nQt20NYYD9i",
-    "name": "Antología (La Mujer En El Cante - Remasterizado 2015)",
-    "year": 2015,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "2iZtw06UTSreDswLiNipYf",
-    "name": "Antología (La Mujer En El Cante / Edición Especial Premio Princesa De Asturias De Las Artes 2022)",
-    "year": 2022,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
   "key": "cover6:martyn bates|the return of the quiet",
   "card": "Martyn Bates — The Return of the Quiet (1987)",
   "sim": 0.72,
@@ -2535,6 +2784,24 @@
     "id": "3coaubbKFoAAQXBhJK6inQ",
     "name": "Letters Written/The Return Of The Quiet",
     "year": 1982,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:maynard ferguson|m.f. horn",
+  "card": "Maynard Ferguson — M.F. Horn (1970)",
+  "sim": 0.71,
+  "id": "0cLLArVKpI5wpkTCmYAvZ4",
+  "name": "M.F. Horn, Volume 1",
+  "year": 1970,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.71,
+    "id": "0cLLArVKpI5wpkTCmYAvZ4",
+    "name": "M.F. Horn, Volume 1",
+    "year": 1970,
     "type": "ALBUM"
    }
   ]
@@ -2612,6 +2879,24 @@
   ]
  },
  {
+  "key": "cover6:high tide|sea shanties",
+  "card": "High Tide — Sea Shanties (1969)",
+  "sim": 0.71,
+  "id": "4Q6bzDdnTnluUp6PDaopqF",
+  "name": "Sea Shanties/High Tide",
+  "year": 1994,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.71,
+    "id": "4Q6bzDdnTnluUp6PDaopqF",
+    "name": "Sea Shanties/High Tide",
+    "year": 1994,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:vulfpeck|mit peck / vollmilch",
   "card": "Vulfpeck — Mit Peck / Vollmilch (2015)",
   "sim": 0.7,
@@ -2625,13 +2910,6 @@
     "id": "29nRbPGbFQOSAjl6C38ryu",
     "name": "Vollmilch",
     "year": 2012,
-    "type": "EP"
-   },
-   {
-    "sim": 0.57,
-    "id": "2pKkPaDuEsexxRBEFJmu56",
-    "name": "Mit Peck",
-    "year": 2011,
     "type": "EP"
    }
   ]
@@ -2705,6 +2983,38 @@
   ]
  },
  {
+  "key": "cover6:sasha & john digweed|northern exposure: expeditions",
+  "card": "Sasha & John Digweed — Northern Exposure: Expeditions (1999)",
+  "sim": 0.7,
+  "id": "3T1fZ3kWFALXPCNVk40abL",
+  "name": "Northern Exposure Redux",
+  "year": 2026,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.7,
+    "id": "3T1fZ3kWFALXPCNVk40abL",
+    "name": "Northern Exposure Redux",
+    "year": 2026,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.63,
+    "id": "5iMwWJSj4PAPDfEQWbtQxB",
+    "name": "Northern Exposure Redux (Mixed)",
+    "year": 2026,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.62,
+    "id": "00nJIgOf3G4FdwWuw50ANc",
+    "name": "Northern Exposure Redux (Dub Mix)",
+    "year": 2026,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:ruhi su|pir sultan abdal",
   "card": "Ruhi Su — Pir Sultan Abdal (1972)",
   "sim": 0.7,
@@ -2717,13 +3027,6 @@
     "sim": 0.7,
     "id": "3aJKvdK7q5oWb0HemTVTR3",
     "name": "Karacaoğlan - Pir Sultan Abdal",
-    "year": 1993,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.58,
-    "id": "0LU2UBlCiFSusnB6PNQw0A",
-    "name": "Pir Sultandan Levniye",
     "year": 1993,
     "type": "ALBUM"
    }
@@ -2866,13 +3169,6 @@
     "name": "Concert of the Birds",
     "year": 2023,
     "type": "COMPILATION"
-   },
-   {
-    "sim": 0.53,
-    "id": "5C1Hyi6noSXvS2CTx6966T",
-    "name": "Pablo Casals: Song of the Birds (Cello Encores)",
-    "year": 2004,
-    "type": "ALBUM"
    }
   ]
  },
@@ -2926,13 +3222,6 @@
     "id": "384HHfvaAjwFu534x3Shk8",
     "name": "Teresa Carpio",
     "year": 1975,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.58,
-    "id": "5BTHoI4Z61uWtUZQY9cWiA",
-    "name": "Teresa Carpio & Lam",
-    "year": 1978,
     "type": "ALBUM"
    }
   ]
@@ -3002,49 +3291,6 @@
     "name": "Lazy Ways/Beach Party",
     "year": 1983,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "3hmfOOvdPu0YSsbkkkSzWH",
-    "name": "Lazy Ways / Beach Paty",
-    "year": 1983,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:高中正義|jungle jane tour live",
-  "card": "高中正義 — Jungle Jane Tour Live (1986)",
-  "sim": 0.69,
-  "id": "0st3jmmG8JrlYmfO0KCYzN",
-  "name": "JUNGLE JANE",
-  "year": 1986,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.69,
-    "id": "0st3jmmG8JrlYmfO0KCYzN",
-    "name": "JUNGLE JANE",
-    "year": 1986,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:高中正義|jungle jane",
-  "card": "高中正義 — Jungle Jane (1986)",
-  "sim": 0.69,
-  "id": "1dm7sir3rKwDcGXEAPNK6F",
-  "name": "JUNGLE JANE TOUR LIVE",
-  "year": 1986,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.69,
-    "id": "1dm7sir3rKwDcGXEAPNK6F",
-    "name": "JUNGLE JANE TOUR LIVE",
-    "year": 1986,
-    "type": "ALBUM"
    }
   ]
  },
@@ -3069,13 +3315,6 @@
     "id": "4rdjnRtLAJwaqpOBeZxtCi",
     "name": "The Complete Jerry Lee Lewis On Sun",
     "year": 2022,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "18MP7PeHp7MysDCRP2TNpt",
-    "name": "The Golden Rock Hits Of Jerry Lee Lewis",
-    "year": 1964,
     "type": "ALBUM"
    }
   ]
@@ -3149,20 +3388,6 @@
     "name": "The Essential Wynton Marsalis",
     "year": 2007,
     "type": "COMPILATION"
-   },
-   {
-    "sim": 0.59,
-    "id": "2NJc9YzP8irnMe8T1fln7g",
-    "name": "The Spiritual Side of Wynton Marsalis",
-    "year": 2013,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.55,
-    "id": "1PTDkKFbRKSiokB5sVJpTV",
-    "name": "Popular Songs: The Best Of Wynton Marsalis",
-    "year": 2001,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -3199,20 +3424,6 @@
     "name": "Schnabel Plays Beethoven",
     "year": 2016,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.59,
-    "id": "1qr71PVZeai2Gwa9x1vugW",
-    "name": "Schnabel Plays Schubert Piano Duets",
-    "year": 2022,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.55,
-    "id": "34Xg773qaFRsD9qMVXuyUd",
-    "name": "Beethoven: Piano Sonatas",
-    "year": 2004,
-    "type": "ALBUM"
    }
   ]
  },
@@ -3231,20 +3442,6 @@
     "name": "George Lewis: Assemblage",
     "year": 2017,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.57,
-    "id": "2eK7lVHgH8cBklPlHXj5YT",
-    "name": "George Lewis and Alton Purnell",
-    "year": 2009,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "7JjULChHgZBM6LsadQ6XlC",
-    "name": "The Best of George Lewis 1943-1964",
-    "year": 2013,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -3335,13 +3532,6 @@
     "name": "Kraus: Symphonies, Vol. 1",
     "year": 1997,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.58,
-    "id": "5a2b6zopFF1tlOm6qPb8jE",
-    "name": "Kraus: Complete Symphonies",
-    "year": 2016,
-    "type": "ALBUM"
    }
   ]
  },
@@ -3400,52 +3590,20 @@
   ]
  },
  {
-  "key": "cover6:rufus|rufusized",
-  "card": "Rufus — Rufusized (1974)",
+  "key": "cover6:周杰倫|依然范特西",
+  "card": "周杰倫 — 依然范特西 (2006)",
   "sim": 0.67,
-  "id": "6DeVao3dTIsrCoMfqUL9RA",
-  "name": "Rufus",
-  "year": 1973,
+  "id": "2QtCt02mqDZBpyDAZW6JzC",
+  "name": "范特西",
+  "year": 2001,
   "type": "ALBUM",
   "cands": [
    {
     "sim": 0.67,
-    "id": "6DeVao3dTIsrCoMfqUL9RA",
-    "name": "Rufus",
-    "year": 1973,
+    "id": "2QtCt02mqDZBpyDAZW6JzC",
+    "name": "范特西",
+    "year": 2001,
     "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:blind willie johnson|the complete blind willie johnson",
-  "card": "Blind Willie Johnson — The Complete Blind Willie Johnson (1993)",
-  "sim": 0.67,
-  "id": "65tZTuCfaTjoBNCyj65TOi",
-  "name": "The Essential Blind Willie Johnson",
-  "year": 2013,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.67,
-    "id": "65tZTuCfaTjoBNCyj65TOi",
-    "name": "The Essential Blind Willie Johnson",
-    "year": 2013,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.63,
-    "id": "4GScjrZbaKKG6QpaAnjzr5",
-    "name": "Rough Guide To Blind Willie Johnson",
-    "year": 2013,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.61,
-    "id": "4UW9QPzD0DFkUnJ0W8TqBx",
-    "name": "American Epic: The Best of Blind Willie Johnson",
-    "year": 2017,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -3463,13 +3621,6 @@
     "id": "7Ab0BqbkyxNoUs4GLI8RjT",
     "name": "Tiếng hát Phương Dung",
     "year": 2023,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.53,
-    "id": "5xvrWWyf5H1eMSTyb7QyrE",
-    "name": "Phương Dung - Thư người chiến binh",
-    "year": 1996,
     "type": "ALBUM"
    }
   ]
@@ -3496,13 +3647,6 @@
     "name": "Groupo Irakere",
     "year": 2011,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.57,
-    "id": "3AGqXHRrA1xhUM2TRHhKmV",
-    "name": "THE BEST OF IRAKERE",
-    "year": 1994,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -3561,6 +3705,24 @@
   ]
  },
  {
+  "key": "cover6:kenny burrell & the jazz guitar band|generation",
+  "card": "Kenny Burrell & The Jazz Guitar Band — Generation (1987)",
+  "sim": 0.67,
+  "id": "1L4xE6y5n2qKfYqJCoqzLf",
+  "name": "A Generation Ago Today",
+  "year": 1967,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.67,
+    "id": "1L4xE6y5n2qKfYqJCoqzLf",
+    "name": "A Generation Ago Today",
+    "year": 1967,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:高中正義|on guitar",
   "card": "高中正義 — On Guitar (1978)",
   "sim": 0.67,
@@ -3574,31 +3736,6 @@
     "id": "1sjJlce6kjMTjfDOY7FOT8",
     "name": "GUITAR WONDER",
     "year": 1996,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.59,
-    "id": "0HsaLBo1OyjVbugYoiGEQ8",
-    "name": "GUITAR DREAM",
-    "year": 2001,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:moses taiwa molelekwa|genes and spirits",
-  "card": "Moses Taiwa Molelekwa — Genes and Spirits (2000)",
-  "sim": 0.67,
-  "id": "2BvbD1bX4fn9F2O0soqUOz",
-  "name": "Genes & Spirits 2025 Remastered",
-  "year": 2025,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.67,
-    "id": "2BvbD1bX4fn9F2O0soqUOz",
-    "name": "Genes & Spirits 2025 Remastered",
-    "year": 2025,
     "type": "ALBUM"
    }
   ]
@@ -3690,6 +3827,42 @@
   ]
  },
  {
+  "key": "cover6:enrico caruso|the complete recordings",
+  "card": "Enrico Caruso — The Complete Recordings (1920)",
+  "sim": 0.66,
+  "id": "4xm9pq9SuGWqokMBpXUSsL",
+  "name": "Enrico Caruso - The Complete Victor Recordings",
+  "year": 1990,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.66,
+    "id": "4xm9pq9SuGWqokMBpXUSsL",
+    "name": "Enrico Caruso - The Complete Victor Recordings",
+    "year": 1990,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:coil presents black light district|a thousand lights in a darkened room",
+  "card": "Coil presents Black Light District — A Thousand Lights in a Darkened Room (1996)",
+  "sim": 0.66,
+  "id": "06RscW8575rM30mKrxsQYw",
+  "name": "Coil Presents Black Light District: A Thousand Lights in a Darkened Room",
+  "year": 1996,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.66,
+    "id": "06RscW8575rM30mKrxsQYw",
+    "name": "Coil Presents Black Light District: A Thousand Lights in a Darkened Room",
+    "year": 1996,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:paavo berglund|sibelius: the symphonies",
   "card": "Paavo Berglund — Sibelius: The Symphonies (1997)",
   "sim": 0.65,
@@ -3703,13 +3876,6 @@
     "id": "6UvKrD9mNBZWpKPl1v8EQ9",
     "name": "Sibelius: Symphonies & Tone Poems",
     "year": 1994,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "33KrS5WJ8SEbhYtWB1KxCu",
-    "name": "Sibelius: Complete Symphonies, Tapiola, Karelia suite, Finlandia, The Bard",
-    "year": 2013,
     "type": "ALBUM"
    }
   ]
@@ -3729,13 +3895,24 @@
     "name": "The Memphis Slim Story",
     "year": 2026,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:major lance|um um um um um um: the best of major lance",
+  "card": "Major Lance — Um Um Um Um Um Um: The Best of Major Lance (1964)",
+  "sim": 0.65,
+  "id": "0fUT5dIJZ6LHw0QjtDHdmV",
+  "name": "The Very Best Of Major Lance",
+  "year": 2000,
+  "type": "COMPILATION",
+  "cands": [
    {
-    "sim": 0.57,
-    "id": "1s2ZKCsl0XJcs9zldhjsOk",
-    "name": "Memphis Slim: Live in London",
-    "year": 2018,
-    "type": "ALBUM"
+    "sim": 0.65,
+    "id": "0fUT5dIJZ6LHw0QjtDHdmV",
+    "name": "The Very Best Of Major Lance",
+    "year": 2000,
+    "type": "COMPILATION"
    }
   ]
  },
@@ -3753,13 +3930,6 @@
     "id": "3IKChgApqpUVYdOPR0MsRu",
     "name": "LITTLE RICHARD meets TAKANAKA",
     "year": 1992,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.57,
-    "id": "18tV6PLXYvVjsdOVk0S7M8",
-    "name": "Here's Little Richard (Deluxe Edition)",
-    "year": 1957,
     "type": "ALBUM"
    }
   ]
@@ -3779,12 +3949,23 @@
     "name": "The New Soul Stirrers",
     "year": 2017,
     "type": "ALBUM"
-   },
+   }
+  ]
+ },
+ {
+  "key": "cover6:alpha & omega|watch and pray",
+  "card": "Alpha & Omega — Watch and Pray (1992)",
+  "sim": 0.65,
+  "id": "7AUTLy9C6cIsijk9GzOW8T",
+  "name": "Watch & Pray / Overstanding",
+  "year": 1992,
+  "type": "ALBUM",
+  "cands": [
    {
-    "sim": 0.56,
-    "id": "5JDBQsppQsrygDjZGi5myB",
-    "name": "The Soul Stirrers: Collector's Edition",
-    "year": 2006,
+    "sim": 0.65,
+    "id": "7AUTLy9C6cIsijk9GzOW8T",
+    "name": "Watch & Pray / Overstanding",
+    "year": 1992,
     "type": "ALBUM"
    }
   ]
@@ -3803,13 +3984,6 @@
     "id": "4S0H05ZXHT11V0eEdXTs7n",
     "name": "Worship With The Art Of Noise",
     "year": 1984,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.6,
-    "id": "2fQDkFhXLL9j2nFihlBt3X",
-    "name": "The Best Of The Art Of Noise",
-    "year": 1988,
     "type": "COMPILATION"
    }
   ]
@@ -3836,13 +4010,6 @@
     "name": "Dvořák: Cello Concerto & Silent Woods",
     "year": 2022,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.55,
-    "id": "0apsTmjAkVs4ks2tfXIDOs",
-    "name": "Elgar & Walton: Cello Concertos",
-    "year": 2024,
-    "type": "ALBUM"
    }
   ]
  },
@@ -3860,6 +4027,42 @@
     "id": "5jegkQFS0DX9HGmv9eigLg",
     "name": "Four Compositions (Wesleyan - 2013)",
     "year": 2023,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:tommy mccook & bobby ellis|blazing horns",
+  "card": "Tommy McCook & Bobby Ellis — Blazing Horns (1977)",
+  "sim": 0.65,
+  "id": "5e3zl2UkbHdXDh6yEHNn0x",
+  "name": "Blazing Horns / Tenor In Roots",
+  "year": 1977,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.65,
+    "id": "5e3zl2UkbHdXDh6yEHNn0x",
+    "name": "Blazing Horns / Tenor In Roots",
+    "year": 1977,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:alpha & omega|overstanding",
+  "card": "Alpha & Omega — Overstanding (1991)",
+  "sim": 0.65,
+  "id": "7AUTLy9C6cIsijk9GzOW8T",
+  "name": "Watch & Pray / Overstanding",
+  "year": 1992,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.65,
+    "id": "7AUTLy9C6cIsijk9GzOW8T",
+    "name": "Watch & Pray / Overstanding",
+    "year": 1992,
     "type": "ALBUM"
    }
   ]
@@ -3897,13 +4100,6 @@
     "name": "Scriabin: 150th Anniversary – Piano Works",
     "year": 2022,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "5VHQMRRozb1Qv32EOKdxgQ",
-    "name": "Scriabin: Complete Piano Sonatas",
-    "year": 2015,
-    "type": "ALBUM"
    }
   ]
  },
@@ -3922,13 +4118,6 @@
     "name": "Liszt: Piano Music",
     "year": 2001,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "37pNgUtoLVWBnJh8CNuXlK",
-    "name": "Liszt: Liebestraum - Favourite Piano Works",
-    "year": 1995,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -4079,13 +4268,6 @@
     "name": "ヴァニタスの手記 Original Soundtrack",
     "year": 2022,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.52,
-    "id": "2lA3xStYGlHINVKyab7pAl",
-    "name": ".hack//SIGN ORIGINAL SOUND & SONG TRACK１",
-    "year": 2002,
-    "type": "ALBUM"
    }
   ]
  },
@@ -4120,13 +4302,6 @@
     "sim": 0.64,
     "id": "6WqWTXtoTtdTRhXyFEsmZi",
     "name": "Jimmy Smith At The Organ",
-    "year": 2005,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "2h7gzgJFLKT5dV8gYpwMbx",
-    "name": "The Sound Of Jimmy Smith",
     "year": 2005,
     "type": "ALBUM"
    }
@@ -4187,6 +4362,24 @@
   ]
  },
  {
+  "key": "cover6:juu4e|馬鹿世界 โลกบ้า (crazy world)",
+  "card": "JUU4E — 馬鹿世界 โลกบ้า (Crazy World) (2021)",
+  "sim": 0.64,
+  "id": "6z71f5gbodMFAzP7EDLIgE",
+  "name": "Crazy World",
+  "year": 2021,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.64,
+    "id": "6z71f5gbodMFAzP7EDLIgE",
+    "name": "Crazy World",
+    "year": 2021,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:mstislav rostropovich|shostakovich: cello concerto no. 1",
   "card": "Mstislav Rostropovich — Shostakovich: Cello Concerto no. 1 (1960)",
   "sim": 0.63,
@@ -4219,20 +4412,6 @@
     "name": "Barber, Korngold, Walton: Violin Concertos",
     "year": 2006,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.59,
-    "id": "3VvVyUNpm1f4GHrW3uKxw0",
-    "name": "J. S. Bach: The Complete Violin Concertos",
-    "year": 2025,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "6jtX4gSthSl7Lt2xxye58o",
-    "name": "Lalo, Saint-Saëns & Sarasate: Violin Concertos",
-    "year": 2025,
-    "type": "ALBUM"
    }
   ]
  },
@@ -4251,38 +4430,6 @@
     "name": "Kenny Rogers",
     "year": 1976,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "4IVzBlgqcwEyX8oIyAQuy4",
-    "name": "Spend an Hour with..Kenny Rogers",
-    "year": 2014,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "2o4ZbNsv2tjlYkAnbBKzrP",
-    "name": "The Best Of Kenny Rogers: Through The Years",
-    "year": 2018,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:junior mance|junior's blues",
-  "card": "Junior Mance — Junior's Blues (1963)",
-  "sim": 0.63,
-  "id": "6RnF7gvqhPFRbu5raMGQgN",
-  "name": "Junior",
-  "year": 1959,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.63,
-    "id": "6RnF7gvqhPFRbu5raMGQgN",
-    "name": "Junior",
-    "year": 1959,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -4308,13 +4455,6 @@
     "name": "The Best Of Coleman Hawkins",
     "year": 2004,
     "type": "COMPILATION"
-   },
-   {
-    "sim": 0.54,
-    "id": "0yHjnRBq0WmIdsFdqVJHnv",
-    "name": "Hawkins, Coleman: Bean At The Met (1943-1945)",
-    "year": 2005,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -4332,13 +4472,6 @@
     "id": "2XWXdwakVCxGMTX5vArI7W",
     "name": "フランク永井　ベスト",
     "year": 2005,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.53,
-    "id": "60IXGpJff6gttK4uj59DMj",
-    "name": "吉田　正　作品集／フランク永井",
-    "year": 2004,
     "type": "ALBUM"
    }
   ]
@@ -4376,20 +4509,6 @@
     "name": "The Heptones Live in London",
     "year": 2023,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.59,
-    "id": "4BAuGfg8BgnJPs0sfBzHs2",
-    "name": "The Heptones in Treasure Land",
-    "year": 2015,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "4aY6Erhbk9UytTsMGzdGJw",
-    "name": "The Heptones Meets The Paragons",
-    "year": 2019,
-    "type": "ALBUM"
    }
   ]
  },
@@ -4415,49 +4534,42 @@
     "name": "Marlene Dietrich (Deluxe Edition)",
     "year": 1958,
     "type": "COMPILATION"
-   },
-   {
-    "sim": 0.58,
-    "id": "4ZxAg70ooaiNOUUeEdquC9",
-    "name": "The Essential Marlene Dietrich",
-    "year": 1991,
-    "type": "COMPILATION"
    }
   ]
  },
  {
-  "key": "cover6:photon inc.|generate power",
-  "card": "Photon Inc. — Generate Power (1991)",
+  "key": "cover6:james moody / george wallington|the beginning and end of bop",
+  "card": "James Moody / George Wallington — The Beginning and End of Bop (1969)",
   "sim": 0.63,
-  "id": "0PHKjMHwhUvPPAHVBlt45i",
-  "name": "Generate Power (feat. Paula Brion)",
-  "year": 1991,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.63,
-    "id": "0PHKjMHwhUvPPAHVBlt45i",
-    "name": "Generate Power (feat. Paula Brion)",
-    "year": 1991,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:gonzalo rubalcaba|imagine - gonzalo rubalcaba in the usa",
-  "card": "Gonzalo Rubalcaba — Imagine - Gonzalo Rubalcaba in the USA (1996)",
-  "sim": 0.63,
-  "id": "2yhhHLslCiGt4HqxhgQ0u4",
-  "name": "Gonzalo Rubalcaba Live Faith",
-  "year": 2014,
+  "id": "1pnfh3crOPfXgwL0jYBkGj",
+  "name": "In The Beginning",
+  "year": 2016,
   "type": "ALBUM",
   "cands": [
    {
     "sim": 0.63,
-    "id": "2yhhHLslCiGt4HqxhgQ0u4",
-    "name": "Gonzalo Rubalcaba Live Faith",
-    "year": 2014,
+    "id": "1pnfh3crOPfXgwL0jYBkGj",
+    "name": "In The Beginning",
+    "year": 2016,
     "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:carl perkins (rockabilly)|dance album of carl perkins",
+  "card": "Carl Perkins (rockabilly) — Dance Album of Carl Perkins (1957)",
+  "sim": 0.63,
+  "id": "3c1QLP7CZxfIDxA8RwfAGN",
+  "name": "Best Of Carl Perkins",
+  "year": 1993,
+  "type": "COMPILATION",
+  "cands": [
+   {
+    "sim": 0.63,
+    "id": "3c1QLP7CZxfIDxA8RwfAGN",
+    "name": "Best Of Carl Perkins",
+    "year": 1993,
+    "type": "COMPILATION"
    }
   ]
  },
@@ -4494,13 +4606,6 @@
     "name": "String Quartets",
     "year": 2025,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "5ssRdSrJjqAtibTnYcIWIx",
-    "name": "Rand Steiger: String Quartets",
-    "year": 2026,
-    "type": "ALBUM"
    }
   ]
  },
@@ -4518,13 +4623,6 @@
     "id": "31fWAntmi88cKU3xJoMOx9",
     "name": "String Quartets",
     "year": 2025,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "5ssRdSrJjqAtibTnYcIWIx",
-    "name": "Rand Steiger: String Quartets",
-    "year": 2026,
     "type": "ALBUM"
    }
   ]
@@ -4598,20 +4696,6 @@
     "name": "We Mean Business",
     "year": 2013,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.58,
-    "id": "3xdWruZBVJZaigfHrM72dg",
-    "name": "Live Business",
-    "year": 2019,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "0IW87I3Ngu9w9yUX0t2fhn",
-    "name": "Out Of Business",
-    "year": 1999,
-    "type": "ALBUM"
    }
   ]
  },
@@ -4666,20 +4750,6 @@
     "name": "Great Concertos for Violin",
     "year": 2026,
     "type": "COMPILATION"
-   },
-   {
-    "sim": 0.57,
-    "id": "5FerfQaEAeKM5ODawMeSfc",
-    "name": "Itzhak Perlman - Great Violin Concertos",
-    "year": 2025,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.52,
-    "id": "3tWpOBlh7gbhmpqTYkAJor",
-    "name": "Mendelssohn & Bruch: Violin Concertos",
-    "year": 1984,
-    "type": "ALBUM"
    }
   ]
  },
@@ -4734,20 +4804,6 @@
     "name": "On Savoy: Dizzy Gillespie",
     "year": 2022,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.59,
-    "id": "7z4dtBzA0Hvod3JTkZ7Mkf",
-    "name": "Work From Home with Dizzy Gillespie",
-    "year": 2020,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.56,
-    "id": "0EQxCQA72TvrOu2YF6nxJy",
-    "name": "Dizzy Gillespie: A Night in Chicago",
-    "year": 2026,
-    "type": "ALBUM"
    }
   ]
  },
@@ -4765,6 +4821,42 @@
     "id": "4GFWnwli2cVOBp2G1zqhV1",
     "name": "The Genius Of Ray Charles",
     "year": 1959,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:i-roy|presenting i. roy",
+  "card": "I-Roy — Presenting I. Roy (1973)",
+  "sim": 0.62,
+  "id": "69Orv4SDxiD8Gynqg5REHA",
+  "name": "I Roy Essentials",
+  "year": 2014,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.62,
+    "id": "69Orv4SDxiD8Gynqg5REHA",
+    "name": "I Roy Essentials",
+    "year": 2014,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:fou ts'ong 傅聰|chopin: nocturnes (1978)",
+  "card": "Fou Ts'ong 傅聰 — Chopin: Nocturnes (1978) (1978)",
+  "sim": 0.62,
+  "id": "4DdzGJDMTZ8wdLUhhJcQQd",
+  "name": "Fou Ts'ong Plays Chopin Nocturnes",
+  "year": 1978,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.62,
+    "id": "4DdzGJDMTZ8wdLUhhJcQQd",
+    "name": "Fou Ts'ong Plays Chopin Nocturnes",
+    "year": 1978,
     "type": "ALBUM"
    }
   ]
@@ -4813,38 +4905,6 @@
   ]
  },
  {
-  "key": "cover6:高中正義|super takanaka live!",
-  "card": "高中正義 — Super Takanaka Live! (1980)",
-  "sim": 0.62,
-  "id": "0l4YS5OwpdzwX7gTyUHU5j",
-  "name": "TAKANAKA ALL TIME SUPER BEST",
-  "year": 2022,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.62,
-    "id": "0l4YS5OwpdzwX7gTyUHU5j",
-    "name": "TAKANAKA ALL TIME SUPER BEST",
-    "year": 2022,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.61,
-    "id": "6yFKbGAkjgnjQjfttbCAkW",
-    "name": "TAKANAKA",
-    "year": 1977,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "5gm2fCnsrPZApEGPTE0eSu",
-    "name": "TAKANAKA ALL TIME SUPER BEST～SELECTION",
-    "year": 2022,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
   "key": "cover6:nicolas hodges|aperghis: works for piano",
   "card": "Nicolas Hodges — Aperghis: Works for Piano (2010)",
   "sim": 0.62,
@@ -4858,6 +4918,24 @@
     "id": "7IgDRHY2swCA3dIyT8PGUz",
     "name": "Beat Furrer: Works for Piano",
     "year": 2005,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:john beltran|ten days of blue",
+  "card": "John Beltran — Ten Days of Blue (1996)",
+  "sim": 0.62,
+  "id": "2iuJb5mE2FqfkvQdZvFdly",
+  "name": "Ten Days of Blue (Live at Dekmantel)",
+  "year": 2026,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.62,
+    "id": "2iuJb5mE2FqfkvQdZvFdly",
+    "name": "Ten Days of Blue (Live at Dekmantel)",
+    "year": 2026,
     "type": "ALBUM"
    }
   ]
@@ -4974,20 +5052,6 @@
     "name": "Baroque Violin Concertos",
     "year": 2013,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.58,
-    "id": "27kzmyaGnp68ko0nsy0F5A",
-    "name": "Beethoven & Mozart: Violin Concertos (Remastered 2025) [Live]",
-    "year": 2025,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.58,
-    "id": "3leLjcMuol2gO6OJ9zyLVp",
-    "name": "Great Violin Concertos by Mozart, Beethoven, Bruch, Lalo, Brahms...",
-    "year": 2024,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -5006,31 +5070,6 @@
     "name": "Bach, JS : Organ Works",
     "year": 1981,
     "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:ernest ansermet|ravel: complete orchestral works",
-  "card": "Ernest Ansermet — Ravel: Complete Orchestral Works (1965)",
-  "sim": 0.6,
-  "id": "3p5oaVQS2aDbtBrjo4TFn2",
-  "name": "Martin: Orchestral Works",
-  "year": 2018,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.6,
-    "id": "3p5oaVQS2aDbtBrjo4TFn2",
-    "name": "Martin: Orchestral Works",
-    "year": 2018,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.53,
-    "id": "4aNpoZVFPfWGBzFYYppMaA",
-    "name": "Debussy, Dukas: Orchestral Works",
-    "year": 2018,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -5085,20 +5124,6 @@
     "name": "Nielsen: Symphonies, Tone Poems & Concertos",
     "year": 2023,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "588c6FrX0Orz6CJFSzsIFF",
-    "name": "Sibelius: The Symphonies",
-    "year": 2006,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.52,
-    "id": "1dOO94iC2dBaBYMUKx7k4K",
-    "name": "Nielsen: Complete Symphonies; Aladdin Suite; Maskarade",
-    "year": 2014,
-    "type": "COMPILATION"
    }
   ]
  },
@@ -5117,56 +5142,6 @@
     "name": "Chet Baker Sings",
     "year": 1956,
     "type": "ALBUM"
-   },
-   {
-    "sim": 0.57,
-    "id": "2sUMJlBcOoyl9Co5X8yo4O",
-    "name": "Chet Baker Re:imagined",
-    "year": 2025,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.51,
-    "id": "3TA3E97eUt04OgXrZwRmYr",
-    "name": "Coffee with Chet Baker",
-    "year": 2026,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:ernest ansermet|tchaikovsky: the nutcracker (decca 1958)",
-  "card": "Ernest Ansermet — Tchaikovsky: The Nutcracker (Decca 1958) (1958)",
-  "sim": 0.6,
-  "id": "6acjcQGApgOBldBgejkmIE",
-  "name": "Tchaikovsky: The Nutcracker; Swan Lake; Sleeping Beauty",
-  "year": 1959,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.6,
-    "id": "6acjcQGApgOBldBgejkmIE",
-    "name": "Tchaikovsky: The Nutcracker; Swan Lake; Sleeping Beauty",
-    "year": 1959,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:伍佰 & china blue|伍佰的live",
-  "card": "伍佰 & China Blue — 伍佰的Live (1995)",
-  "sim": 0.6,
-  "id": "6vB3vZUjfHw2qxo2rCHtNT",
-  "name": "伍佰的LIVE-枉費青春 (Live)",
-  "year": 1995,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.6,
-    "id": "6vB3vZUjfHw2qxo2rCHtNT",
-    "name": "伍佰的LIVE-枉費青春 (Live)",
-    "year": 1995,
-    "type": "ALBUM"
    }
   ]
  },
@@ -5184,20 +5159,6 @@
     "id": "16cOIJcGCSl6UAqh0K8Ygi",
     "name": "A Night of Miles Davis",
     "year": 2025,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.58,
-    "id": "35C8hY9qDjHBZDgTUXAwAU",
-    "name": "Late Night Miles Davis",
-    "year": 2025,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.57,
-    "id": "6LmOtfMVXd58xVix4tRR1J",
-    "name": "Miles Davis X Sonny Rollins",
-    "year": 2026,
     "type": "ALBUM"
    }
   ]
@@ -5221,3321 +5182,37 @@
   ]
  },
  {
-  "key": "cover6:elisabeth schwarzkopf|r. strauss: vier letzte lieder (szell)",
-  "card": "Elisabeth Schwarzkopf — R. Strauss: Vier letzte Lieder (Szell) (1966)",
-  "sim": 0.59,
-  "id": "2fO4qsew8yqtY8EiijR834",
-  "name": "R. Strauss: Lieder",
-  "year": 2016,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "2fO4qsew8yqtY8EiijR834",
-    "name": "R. Strauss: Lieder",
-    "year": 2016,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:rebecca clarke|viola sonata",
-  "card": "Rebecca Clarke — Viola Sonata (1919)",
-  "sim": 0.59,
-  "id": "6ZbsbIMlnd1MVEzNV7H8Na",
-  "name": "Rebecca Clarkle Viola Sonata",
-  "year": 2015,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "6ZbsbIMlnd1MVEzNV7H8Na",
-    "name": "Rebecca Clarkle Viola Sonata",
-    "year": 2015,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "2R2TvOFcUCqFL80mkdNIbE",
-    "name": "Clarke: Viola & Violin Sonatas",
-    "year": 2024,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:ravi shankar|sound of the sitar",
-  "card": "Ravi Shankar — Sound of the Sitar (1965)",
-  "sim": 0.59,
-  "id": "2vX5sdGl0R8CAeIuabv9h5",
-  "name": "The Best Of Sitar",
-  "year": 2017,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "2vX5sdGl0R8CAeIuabv9h5",
-    "name": "The Best Of Sitar",
-    "year": 2017,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:the bar-kays|black rock",
-  "card": "The Bar-Kays — Black Rock (1971)",
-  "sim": 0.59,
-  "id": "1T59ZsVlwjqnWjopEDqirD",
-  "name": "Black Rock/Gotta Groove",
-  "year": 1994,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "1T59ZsVlwjqnWjopEDqirD",
-    "name": "Black Rock/Gotta Groove",
-    "year": 1994,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:john eliot gardiner|handel: solomon",
-  "card": "John Eliot Gardiner — Handel: Solomon (1984)",
-  "sim": 0.59,
-  "id": "7BcjgLntdAqG083HYUzBAA",
-  "name": "Händel",
-  "year": 2025,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "7BcjgLntdAqG083HYUzBAA",
-    "name": "Händel",
-    "year": 2025,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:bix beiderbecke|singin' the blues",
-  "card": "Bix Beiderbecke — Singin' the Blues (1990)",
-  "sim": 0.59,
-  "id": "4jjcve33dysP9gsA7Qb5Qc",
-  "name": "Bix Beiderbecke, Volume I: Singin' The Blues",
-  "year": 1990,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "4jjcve33dysP9gsA7Qb5Qc",
-    "name": "Bix Beiderbecke, Volume I: Singin' The Blues",
-    "year": 1990,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:崎元仁|vagrantstory original soundtrack",
-  "card": "崎元仁 — VAGRANTSTORY Original Soundtrack (2000)",
-  "sim": 0.59,
-  "id": "4mWKDdesXae6hnIOzH5KSI",
-  "name": "Sword of Convallaria Original Soundtrack",
-  "year": 2024,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "4mWKDdesXae6hnIOzH5KSI",
-    "name": "Sword of Convallaria Original Soundtrack",
-    "year": 2024,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.55,
-    "id": "6sZuKnzCr3vmGpGJScPQpo",
-    "name": "FINAL FANTASY XII THE ZODIAC AGE ORIGINAL SOUNDTRACK",
-    "year": 2017,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:jimmy smith|at club \"baby grand\" wilmington, delaware, volume 1",
-  "card": "Jimmy Smith — At Club \"Baby Grand\" Wilmington, Delaware, Volume 1 (1957)",
-  "sim": 0.59,
-  "id": "7t7jsA8AZSFWezxZT1YErC",
-  "name": "Live at Club “Baby Grand” Vol. 1",
-  "year": 2020,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "7t7jsA8AZSFWezxZT1YErC",
-    "name": "Live at Club “Baby Grand” Vol. 1",
-    "year": 2020,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.59,
-    "id": "0vEn1PRmUyLdalFFlSr4pf",
-    "name": "At Club Baby Grand, Vol. 1 (Live)",
-    "year": 2019,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.52,
-    "id": "3jfwGmbgqXRZ4gmDHViHki",
-    "name": "Live At Club \"Baby Grand\"",
-    "year": 2008,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:lee ritenour|lee ritenour in rio",
-  "card": "Lee Ritenour — Lee Ritenour In Rio (1979)",
-  "sim": 0.59,
-  "id": "1o6tsG4VFi9ar9zDSEqzKH",
-  "name": "The Best Of Lee Ritenour",
-  "year": 2003,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "1o6tsG4VFi9ar9zDSEqzKH",
-    "name": "The Best Of Lee Ritenour",
-    "year": 2003,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.53,
-    "id": "4hi6b3yGFoaq4gyqhhGZJi",
-    "name": "The Very Best Of Lee Ritenour",
-    "year": 2003,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:anthony braxton|six compositions: quartet",
-  "card": "Anthony Braxton — Six Compositions: Quartet (1982)",
-  "sim": 0.59,
-  "id": "3DjQBSBSlbv4LP8ubNyGsq",
-  "name": "Six Monk's Compositions (1987)",
-  "year": 1988,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.59,
-    "id": "3DjQBSBSlbv4LP8ubNyGsq",
-    "name": "Six Monk's Compositions (1987)",
-    "year": 1988,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:dietrich fischer-dieskau|schubert: die schöne müllerin",
-  "card": "Dietrich Fischer-Dieskau — Schubert: Die schöne Müllerin (1962)",
-  "sim": 0.58,
-  "id": "7sZKuEhj9H8npZQObyu5Bc",
-  "name": "Die Forelle: Die schönsten Schubert-Lieder",
-  "year": 2012,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "7sZKuEhj9H8npZQObyu5Bc",
-    "name": "Die Forelle: Die schönsten Schubert-Lieder",
-    "year": 2012,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.53,
-    "id": "5sUh8tTHD2kpy6Ff7r4rku",
-    "name": "Schubert Die Winterreise",
-    "year": 2018,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:martha argerich|ravel: gaspard de la nuit",
-  "card": "Martha Argerich — Ravel: Gaspard de la nuit (1975)",
-  "sim": 0.58,
-  "id": "6J1hCTGDIUwP4kSQVCQWxu",
-  "name": "Ravel: Piano Concerto in G; Gaspard de la Nuit; Sonatine",
-  "year": 1987,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "6J1hCTGDIUwP4kSQVCQWxu",
-    "name": "Ravel: Piano Concerto in G; Gaspard de la Nuit; Sonatine",
-    "year": 1987,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:andrew parrott|monteverdi: vespers",
-  "card": "Andrew Parrott — Monteverdi: Vespers (1984)",
-  "sim": 0.58,
-  "id": "5MTANrf9OEUxNE1KVdvoON",
-  "name": "Monteverdi: L'Orfeo",
-  "year": 2013,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "5MTANrf9OEUxNE1KVdvoON",
-    "name": "Monteverdi: L'Orfeo",
-    "year": 2013,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:clannad|clannad 2",
-  "card": "Clannad — Clannad 2 (1974)",
-  "sim": 0.58,
-  "id": "3t0L7S2KhQBQBW2dDatr56",
-  "name": "Clannad 2 & Dúlamán",
-  "year": 2010,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "3t0L7S2KhQBQBW2dDatr56",
-    "name": "Clannad 2 & Dúlamán",
-    "year": 2010,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:benny goodman|together again!",
-  "card": "Benny Goodman — Together Again! (1964)",
-  "sim": 0.58,
-  "id": "16e5FJDdz9SeEnvhZvN0Ud",
-  "name": "Alone Together",
-  "year": 2022,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "16e5FJDdz9SeEnvhZvN0Ud",
-    "name": "Alone Together",
-    "year": 2022,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:富樫雅彦|スピリチュアル・ネイチャー",
-  "card": "富樫雅彦 — スピリチュアル・ネイチャー (1975)",
-  "sim": 0.58,
-  "id": "4gQj0RCxP7SOPJIBvcjljF",
-  "name": "スピリチュアル・モーメンツ",
-  "year": 1982,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "4gQj0RCxP7SOPJIBvcjljF",
-    "name": "スピリチュアル・モーメンツ",
-    "year": 1982,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:tal farlow|tal farlow quartet",
-  "card": "Tal Farlow — Tal Farlow Quartet (1954)",
-  "sim": 0.58,
-  "id": "6Jub7hdJCGfqFXOCvjW0eT",
-  "name": "The Tal Farlow Album",
-  "year": 1952,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "6Jub7hdJCGfqFXOCvjW0eT",
-    "name": "The Tal Farlow Album",
-    "year": 1952,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "3DhbpcnuskeHWkCzWAM9cO",
-    "name": "The Artistry Of Tal Farlow",
-    "year": 1954,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.55,
-    "id": "08FvzuoNSYybmP2K4CPUaq",
-    "name": "A Recital By Tal Farlow",
-    "year": 1955,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:lou donaldson|midnight sun",
-  "card": "Lou Donaldson — Midnight Sun (1980)",
-  "sim": 0.58,
-  "id": "34ATM9F3xEyKpRngzzes5A",
-  "name": "Midnight Creeper",
-  "year": 1968,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "34ATM9F3xEyKpRngzzes5A",
-    "name": "Midnight Creeper",
-    "year": 1968,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:gonzalo rubalcaba|at montreux",
-  "card": "Gonzalo Rubalcaba — At Montreux (1990)",
-  "sim": 0.58,
-  "id": "6aYnWzlCSBdCC7C7LWyWLo",
-  "name": "Discovery (Live At Montreux)",
-  "year": 1991,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "6aYnWzlCSBdCC7C7LWyWLo",
-    "name": "Discovery (Live At Montreux)",
-    "year": 1991,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:eliane elias|eliane elias plays jobim",
-  "card": "Eliane Elias — Eliane Elias Plays Jobim (1990)",
-  "sim": 0.58,
-  "id": "2v43QGTHvcsLPQDDGQpFhW",
-  "name": "Timeless: Eliane Elias",
-  "year": 2010,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "2v43QGTHvcsLPQDDGQpFhW",
-    "name": "Timeless: Eliane Elias",
-    "year": 2010,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:biréli lagrène|acoustic moments",
-  "card": "Biréli Lagrène — Acoustic Moments (1990)",
-  "sim": 0.58,
-  "id": "3uyiE6tkS6Idx7Nf06xJFf",
-  "name": "Best Moments",
-  "year": 2012,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "3uyiE6tkS6Idx7Nf06xJFf",
-    "name": "Best Moments",
-    "year": 2012,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:ralph peterson|presents the fo'tet",
-  "card": "Ralph Peterson — Presents The Fo'tet (1990)",
-  "sim": 0.58,
-  "id": "5zxhM0xGfsbp2WUDJ5BrCH",
-  "name": "The Fo'Tet Augmented",
-  "year": 2004,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "5zxhM0xGfsbp2WUDJ5BrCH",
-    "name": "The Fo'Tet Augmented",
-    "year": 2004,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:arditti quartet|berio: the string quartets",
-  "card": "Arditti Quartet — Berio: The String Quartets (2002)",
-  "sim": 0.58,
-  "id": "11OPL3T9xUelW5r4CB1yh9",
-  "name": "Harvey: Complete String Quartets & Trio",
-  "year": 2009,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "11OPL3T9xUelW5r4CB1yh9",
-    "name": "Harvey: Complete String Quartets & Trio",
-    "year": 2009,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "3xbzA36DPC8R18EhntLe1F",
-    "name": "Stefano Scodanibbio: String Quartets",
-    "year": 2022,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "7JiEcFF5bvjo5tTUjZkYSq",
-    "name": "Birtwistle: Complete String Quartets",
-    "year": 2010,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:barry brown|prince jammy presents barry brown – showcase",
-  "card": "Barry Brown — Prince Jammy Presents Barry Brown – Showcase (1980)",
-  "sim": 0.58,
-  "id": "57y2hamsFCirCREM9B18Ik",
-  "name": "King Jammys Presents: The Best of Barry Brown",
-  "year": 2012,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "57y2hamsFCirCREM9B18Ik",
-    "name": "King Jammys Presents: The Best of Barry Brown",
-    "year": 2012,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.53,
-    "id": "7L7MYZUbSEghdopkkTO48C",
-    "name": "Barry Brown Showcase Platinum Edition",
-    "year": 2012,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:martyn bates|letters written",
-  "card": "Martyn Bates — Letters Written (1982)",
-  "sim": 0.58,
-  "id": "3coaubbKFoAAQXBhJK6inQ",
-  "name": "Letters Written/The Return Of The Quiet",
-  "year": 1982,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.58,
-    "id": "3coaubbKFoAAQXBhJK6inQ",
-    "name": "Letters Written/The Return Of The Quiet",
-    "year": 1982,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:adam f|colours",
-  "card": "Adam F — Colours (1997)",
-  "sim": 0.57,
-  "id": "2JGG1WnyqvK4uTatkHcW8e",
-  "name": "Colours Revisited",
-  "year": 2025,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "2JGG1WnyqvK4uTatkHcW8e",
-    "name": "Colours Revisited",
-    "year": 2025,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:david oistrakh|shostakovich: violin concerto no. 1",
-  "card": "David Oistrakh — Shostakovich: Violin Concerto no. 1 (1956)",
-  "sim": 0.57,
-  "id": "3FAwsQVCH0P23M3MAHeyGP",
-  "name": "Baroque Violin Concertos",
-  "year": 2013,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "3FAwsQVCH0P23M3MAHeyGP",
-    "name": "Baroque Violin Concertos",
-    "year": 2013,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:plácido domingo|verdi: otello",
-  "card": "Plácido Domingo — Verdi: Otello (1986)",
-  "sim": 0.57,
-  "id": "5oNX5IRL5aXAyqJo5I4k1f",
-  "name": "Verdi",
-  "year": 2013,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "5oNX5IRL5aXAyqJo5I4k1f",
-    "name": "Verdi",
-    "year": 2013,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:michael tilson thomas|ives: symphony no. 4",
-  "card": "Michael Tilson Thomas — Ives: Symphony no. 4 (1991)",
-  "sim": 0.57,
-  "id": "0CEcKeN8dOfJGWsOaiIYQE",
-  "name": "Tchaikovsky: Symphony No. 4",
-  "year": 2009,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "0CEcKeN8dOfJGWsOaiIYQE",
-    "name": "Tchaikovsky: Symphony No. 4",
-    "year": 2009,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:pavel haas|string quartets",
-  "card": "Pavel Haas — String Quartets (1994)",
-  "sim": 0.57,
-  "id": "3gMVA2daEY01DAXLt6rH6d",
-  "name": "Pavel Haas: The Complete String Quartets",
-  "year": 1999,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "3gMVA2daEY01DAXLt6rH6d",
-    "name": "Pavel Haas: The Complete String Quartets",
-    "year": 1999,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:belcea quartet|britten: string quartets",
-  "card": "Belcea Quartet — Britten: String Quartets (2005)",
-  "sim": 0.57,
-  "id": "25k1SezejKK4IzXt8rEn1J",
-  "name": "Beethoven: The Complete String Quartets",
-  "year": 2012,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "25k1SezejKK4IzXt8rEn1J",
-    "name": "Beethoven: The Complete String Quartets",
-    "year": 2012,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "5w26O4luj61UJ6FxHYgrgA",
-    "name": "Brahms: String Quartets & Piano Quintet",
-    "year": 2016,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:randy weston|uhuru afrika",
-  "card": "Randy Weston — Uhuru Afrika (1960)",
-  "sim": 0.57,
-  "id": "1zparN5iYVgrT1vrGYcPZy",
-  "name": "Uhuru Africa / Highlife",
-  "year": 1990,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "1zparN5iYVgrT1vrGYcPZy",
-    "name": "Uhuru Africa / Highlife",
-    "year": 1990,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:peter gabriel|peter gabriel (car)",
-  "card": "Peter Gabriel — Peter Gabriel (Car) (1977)",
-  "sim": 0.57,
-  "id": "4jd6oC0It60c1J3GpXCv6M",
-  "name": "Peter Gabriel 1: Car (Remastered Version)",
-  "year": 1977,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "4jd6oC0It60c1J3GpXCv6M",
-    "name": "Peter Gabriel 1: Car (Remastered Version)",
-    "year": 1977,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:desmond dekker|this is desmond dekker",
-  "card": "Desmond Dekker — This Is Desmond Dekker (1969)",
-  "sim": 0.57,
-  "id": "237tIR5HCa9KHvi8asw1Xk",
-  "name": "Israelites: The Best of Desmond Dekker",
-  "year": 2008,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "237tIR5HCa9KHvi8asw1Xk",
-    "name": "Israelites: The Best of Desmond Dekker",
-    "year": 2008,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.51,
-    "id": "45WV6CgZjm1fqiqobZMVJe",
-    "name": "King of Ska: The Indispensable Desmond Dekker",
-    "year": 2014,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:vilayat khan|the genius of vilayat khan",
-  "card": "Vilayat Khan — The Genius of Vilayat Khan (1962)",
-  "sim": 0.57,
-  "id": "4dnmg9dTVbzk3TQbVk82qk",
-  "name": "Remembering the Legend - Ustad Vilayat Khan",
-  "year": 2016,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "4dnmg9dTVbzk3TQbVk82qk",
-    "name": "Remembering the Legend - Ustad Vilayat Khan",
-    "year": 2016,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.57,
-    "id": "7nZbTv7RhUg4EqNhzrcyg8",
-    "name": "Celebrating the Legend - Ustad Vilayat Khan",
-    "year": 2015,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "6o6GiTATMFnP0wWkAyx0Jp",
-    "name": "Ustad Vilayat Khan - Sitar",
-    "year": 2006,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:robby krieger|robby krieger & friends",
-  "card": "Robby Krieger — Robby Krieger & Friends (1977)",
-  "sim": 0.57,
-  "id": "5tSOHtFtQaSZrmJqrvE86N",
-  "name": "Robby Krieger & The Soul Savages",
-  "year": 2024,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "5tSOHtFtQaSZrmJqrvE86N",
-    "name": "Robby Krieger & The Soul Savages",
-    "year": 2024,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:norah jones|little broken hearts: live at allaire studios",
-  "card": "Norah Jones — Little Broken Hearts: Live at Allaire Studios (2023)",
-  "sim": 0.57,
-  "id": "3iQMKWUB3u2q5DSQj5G4Pg",
-  "name": "Little Broken Hearts (Deluxe Edition)",
-  "year": 2023,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "3iQMKWUB3u2q5DSQj5G4Pg",
-    "name": "Little Broken Hearts (Deluxe Edition)",
-    "year": 2023,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:anthony braxton|saxophone improvisations, series f.",
-  "card": "Anthony Braxton — Saxophone Improvisations, Series F. (1972)",
-  "sim": 0.57,
-  "id": "2uFQjXWRGCbnT69Q47Ar1n",
-  "name": "Anthony Braxton Theater Improvisations",
+  "key": "cover6:gaudi + nusrat fateh ali khan|dub qawwali",
+  "card": "Gaudi + Nusrat Fateh Ali Khan — Dub Qawwali (2007)",
+  "sim": 0.6,
+  "id": "4iTeDgEogwL3sjgF6CtOzj",
+  "name": "Qawwali Night",
   "year": 2026,
   "type": "ALBUM",
   "cands": [
    {
-    "sim": 0.57,
-    "id": "2uFQjXWRGCbnT69Q47Ar1n",
-    "name": "Anthony Braxton Theater Improvisations",
+    "sim": 0.6,
+    "id": "4iTeDgEogwL3sjgF6CtOzj",
+    "name": "Qawwali Night",
     "year": 2026,
     "type": "ALBUM"
    }
   ]
  },
  {
-  "key": "cover6:ben frost|dark: cycle 3 (original music from the netflix series)",
-  "card": "Ben Frost — Dark: Cycle 3 (original music from the Netflix series) (2020)",
-  "sim": 0.57,
-  "id": "2aOQhe5K3b8U5HhGhYADJi",
-  "name": "Fortitude III (Music from the Original TV Series)",
-  "year": 2018,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "2aOQhe5K3b8U5HhGhYADJi",
-    "name": "Fortitude III (Music from the Original TV Series)",
-    "year": 2018,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:tetrack|trouble",
-  "card": "Tetrack — Trouble (1983)",
-  "sim": 0.57,
-  "id": "6pzNpYt3LWXnEvpNv2hRVy",
-  "name": "Trouble Backstage",
-  "year": 1983,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.57,
-    "id": "6pzNpYt3LWXnEvpNv2hRVy",
-    "name": "Trouble Backstage",
-    "year": 1983,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:naná vasconcelos|africadeus",
-  "card": "Naná Vasconcelos — Africadeus (1973)",
-  "sim": 0.56,
-  "id": "1DDxYzrfwrllp9yp9EysRr",
-  "name": "Africadeus - N.Angelo - Novelli",
-  "year": 1975,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "1DDxYzrfwrllp9yp9EysRr",
-    "name": "Africadeus - N.Angelo - Novelli",
-    "year": 1975,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:emil gilels|beethoven: piano concertos (szell)",
-  "card": "Emil Gilels — Beethoven: Piano Concertos (Szell) (1968)",
-  "sim": 0.56,
-  "id": "4RUFNtFsmw7kYl0YGYMAxQ",
-  "name": "Beethoven: Piano Variations",
-  "year": 2004,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "4RUFNtFsmw7kYl0YGYMAxQ",
-    "name": "Beethoven: Piano Variations",
-    "year": 2004,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:wilhelm kempff|schumann: kreisleriana / fantasie",
-  "card": "Wilhelm Kempff — Schumann: Kreisleriana / Fantasie (1957)",
-  "sim": 0.56,
-  "id": "7f9V9jwebM6tVDpItA1O8m",
-  "name": "Schumann: Kinderszenen; Kreisleriana; Waldszenen",
-  "year": 2000,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "7f9V9jwebM6tVDpItA1O8m",
-    "name": "Schumann: Kinderszenen; Kreisleriana; Waldszenen",
-    "year": 2000,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:arditti quartet|scelsi: string quartets",
-  "card": "Arditti Quartet — Scelsi: String Quartets (1990)",
-  "sim": 0.56,
-  "id": "3xbzA36DPC8R18EhntLe1F",
-  "name": "Stefano Scodanibbio: String Quartets",
-  "year": 2022,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "3xbzA36DPC8R18EhntLe1F",
-    "name": "Stefano Scodanibbio: String Quartets",
-    "year": 2022,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "7JiEcFF5bvjo5tTUjZkYSq",
-    "name": "Birtwistle: Complete String Quartets",
-    "year": 2010,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:richard hickox|vaughan williams: a sea symphony",
-  "card": "Richard Hickox — Vaughan Williams: A Sea Symphony (2007)",
-  "sim": 0.56,
-  "id": "6Bssxb8YTxHBypVMOkBdeR",
-  "name": "Vaughan Williams: Christmas Music",
-  "year": 1990,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "6Bssxb8YTxHBypVMOkBdeR",
-    "name": "Vaughan Williams: Christmas Music",
-    "year": 1990,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.56,
-    "id": "4mrVKyk8cIfVoOBfjY8bLK",
-    "name": "Hickox conducts Vaughan Williams",
-    "year": 2000,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:lou rawls|lou rawls live!",
-  "card": "Lou Rawls — Lou Rawls Live! (1966)",
-  "sim": 0.56,
-  "id": "1nhMHLvUIts0CgAM2pcfl7",
-  "name": "Lou Rawls Live At The Century Plaza",
-  "year": 1994,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "1nhMHLvUIts0CgAM2pcfl7",
-    "name": "Lou Rawls Live At The Century Plaza",
-    "year": 1994,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.52,
-    "id": "6RZbUqqODcPvuxw6zAD5fX",
-    "name": "Anthology-Lou Rawls",
-    "year": 2000,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.52,
-    "id": "5sOmXuPJEwCz7tdV5WbClO",
-    "name": "The Best Of Lou Rawls",
-    "year": 2021,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:mina|mina® (1974)",
-  "card": "Mina — Mina® (1974) (1974)",
-  "sim": 0.56,
-  "id": "1rRxjUh92vI349KZZI3VuH",
-  "name": "Mina live 1970",
+  "key": "cover6:paul flaherty & chris corsano|the hated music",
+  "card": "Paul Flaherty & Chris Corsano — The Hated Music (2000)",
+  "sim": 0.6,
+  "id": "7vHMgaLBezggSUGwSh55tn",
+  "name": "The Resurrected Music",
   "year": 2026,
   "type": "ALBUM",
   "cands": [
    {
-    "sim": 0.56,
-    "id": "1rRxjUh92vI349KZZI3VuH",
-    "name": "Mina live 1970",
+    "sim": 0.6,
+    "id": "7vHMgaLBezggSUGwSh55tn",
+    "name": "The Resurrected Music",
     "year": 2026,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:claude-michel schönberg|les misérables",
-  "card": "Claude-Michel Schönberg — Les Misérables (1985)",
-  "sim": 0.56,
-  "id": "69lAEALkTDmPP8putcAXWM",
-  "name": "Les Misérables: Symphonic Highlights",
-  "year": 2020,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "69lAEALkTDmPP8putcAXWM",
-    "name": "Les Misérables: Symphonic Highlights",
-    "year": 2020,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "777yX82jbyBkHz0oGREAh2",
-    "name": "Les misérables (Paris, Thèâtre Mogador 1991)",
-    "year": 1991,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "14vTTa0aC3acVHSlsvVr3x",
-    "name": "Les Misérables 40th Anniversary Cast Album",
-    "year": 2026,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:alfred cortot|victor recordings of 1919-1926",
-  "card": "Alfred Cortot — Victor Recordings of 1919-1926 (1919)",
-  "sim": 0.56,
-  "id": "0w60HB59PD13RhTUJxk8M6",
-  "name": "Alfred Cortot: 1929-1937 Recordings",
-  "year": 2010,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "0w60HB59PD13RhTUJxk8M6",
-    "name": "Alfred Cortot: 1929-1937 Recordings",
-    "year": 2010,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:crying nut|crying nut",
-  "card": "Crying Nut — Crying Nut (1998)",
-  "sim": 0.56,
-  "id": "4oep2mWC7v2QgRe5fVByXP",
-  "name": "Flaming Nuts",
-  "year": 2013,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "4oep2mWC7v2QgRe5fVByXP",
-    "name": "Flaming Nuts",
-    "year": 2013,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:深町純|jun fukamachi at steinway",
-  "card": "深町純 — Jun Fukamachi At Steinway (1976)",
-  "sim": 0.56,
-  "id": "2Z5vOiTvuswglC1yXKFGYs",
-  "name": "Introducing Jun Fukamachi",
-  "year": 1975,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "2Z5vOiTvuswglC1yXKFGYs",
-    "name": "Introducing Jun Fukamachi",
-    "year": 1975,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:nat birchall|sacred dimension",
-  "card": "Nat Birchall — Sacred Dimension (2011)",
-  "sim": 0.56,
-  "id": "3CgcD51J3BxOba5eV4NX2e",
-  "name": "DIMENSION OF THE DRUMS",
-  "year": 2024,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "3CgcD51J3BxOba5eV4NX2e",
-    "name": "DIMENSION OF THE DRUMS",
-    "year": 2024,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:sugar minott|ghetto-ology",
-  "card": "Sugar Minott — Ghetto-ology (1979)",
-  "sim": 0.56,
-  "id": "7EkmNRgI06OU2aDWZrcMwg",
-  "name": "Ghetto Dub",
-  "year": 2025,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "7EkmNRgI06OU2aDWZrcMwg",
-    "name": "Ghetto Dub",
-    "year": 2025,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "1TE5cwhDG2yrNkKvwrx7rO",
-    "name": "Ghetto Child",
-    "year": 2025,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:richard skelton|landings",
-  "card": "Richard Skelton — Landings (2009)",
-  "sim": 0.56,
-  "id": "30FDMLJzKZUbD9MMwgu6aP",
-  "name": "The Complete Landings",
-  "year": 2011,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.56,
-    "id": "30FDMLJzKZUbD9MMwgu6aP",
-    "name": "The Complete Landings",
-    "year": 2011,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:earl wild|rachmaninoff: piano concertos",
-  "card": "Earl Wild — Rachmaninoff: Piano Concertos (1966)",
-  "sim": 0.55,
-  "id": "0g9deSwoCYBMWZnJW9aUxE",
-  "name": "Copland & Menotti: Piano Concertos",
-  "year": 2018,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "0g9deSwoCYBMWZnJW9aUxE",
-    "name": "Copland & Menotti: Piano Concertos",
-    "year": 2018,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:alicia de larrocha|albéniz: iberia",
-  "card": "Alicia de Larrocha — Albéniz: Iberia (1973)",
-  "sim": 0.55,
-  "id": "3GhnvqDdI3gMimyJHgRjgF",
-  "name": "Albéniz: Ibéria; Navarra; Suite Española",
-  "year": 1988,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "3GhnvqDdI3gMimyJHgRjgF",
-    "name": "Albéniz: Ibéria; Navarra; Suite Española",
-    "year": 1988,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:jános starker|kodály: sonata for solo cello",
-  "card": "János Starker — Kodály: Sonata for Solo Cello (1950)",
-  "sim": 0.55,
-  "id": "0WEuObYzhNJsOYAXFTPRvU",
-  "name": "Suites for Solo Cello",
-  "year": 1997,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "0WEuObYzhNJsOYAXFTPRvU",
-    "name": "Suites for Solo Cello",
-    "year": 1997,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:nellie melba|the melba recordings",
-  "card": "Nellie Melba — The Melba Recordings (1913)",
-  "sim": 0.55,
-  "id": "6WXSNj3buGBl9Wafmp0fTL",
-  "name": "Melba, Nellie: London Recordings (1904)",
-  "year": 2002,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "6WXSNj3buGBl9Wafmp0fTL",
-    "name": "Melba, Nellie: London Recordings (1904)",
-    "year": 2002,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.55,
-    "id": "5IoEQFWigXEUsb9qVKk1FL",
-    "name": "Melba, Nellie: London Recordings (1904)",
-    "year": 2002,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:orlando consort|machaut: the dart of love",
-  "card": "Orlando Consort — Machaut: The Dart of Love (2015)",
-  "sim": 0.55,
-  "id": "2oaWbvCkSe2d2Iz3eB7IhA",
-  "name": "Machaut: The Fount of Grace",
-  "year": 2023,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "2oaWbvCkSe2d2Iz3eB7IhA",
-    "name": "Machaut: The Fount of Grace",
-    "year": 2023,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.54,
-    "id": "3mUwu3TKfrzowMQzSvhQBd",
-    "name": "Machaut: A Lover's Death",
-    "year": 2025,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:johnnie taylor|the johnnie taylor philosophy continues",
-  "card": "Johnnie Taylor — The Johnnie Taylor Philosophy Continues (1969)",
-  "sim": 0.55,
-  "id": "3Orzyu8VdQICNxEkAOY5AO",
-  "name": "The Best of Johnnie Taylor",
-  "year": 2010,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "3Orzyu8VdQICNxEkAOY5AO",
-    "name": "The Best of Johnnie Taylor",
-    "year": 2010,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.51,
-    "id": "5AJswf5ljKnzQr2YutdNtr",
-    "name": "The Very Best Of Johnnie Taylor",
-    "year": 2007,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.51,
-    "id": "649U15cfEQGiqh1RVIPT8g",
-    "name": "The Best of Johnnie Taylor on Malaco, Vol. 1",
-    "year": 1992,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:the emotions|untouched",
-  "card": "The Emotions — Untouched (1972)",
-  "sim": 0.55,
-  "id": "43tzlLcK6P1stGMJ5qUI7m",
-  "name": "So I Can Love You / Untouched",
-  "year": 1969,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "43tzlLcK6P1stGMJ5qUI7m",
-    "name": "So I Can Love You / Untouched",
-    "year": 1969,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:rocío dúrcal|canta a juan gabriel, vol. 2",
-  "card": "Rocío Dúrcal — Canta a Juan Gabriel, Vol. 2 (1978)",
-  "sim": 0.55,
-  "id": "4z5xsxYr0Pq2dnSJ14yD2B",
-  "name": "Frente A Frente Vol.2 (with Juan Gabriel)",
-  "year": 2018,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "4z5xsxYr0Pq2dnSJ14yD2B",
-    "name": "Frente A Frente Vol.2 (with Juan Gabriel)",
-    "year": 2018,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:eugen jochum|bruckner: te deum",
-  "card": "Eugen Jochum — Bruckner: Te Deum (1965)",
-  "sim": 0.55,
-  "id": "21iYVE1htCJYNrugHfyZA3",
-  "name": "Bruckner: The Masses",
-  "year": 1995,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "21iYVE1htCJYNrugHfyZA3",
-    "name": "Bruckner: The Masses",
-    "year": 1995,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:武満徹|film music by toru takemitsu - volume 1",
-  "card": "武満徹 — Film Music by Toru Takemitsu - Volume 1 (1990)",
-  "sim": 0.55,
-  "id": "5A85l1vkqiLS9RaCTpfDZ7",
-  "name": "Tōru Takemitsu | Songbook",
-  "year": 2024,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "5A85l1vkqiLS9RaCTpfDZ7",
-    "name": "Tōru Takemitsu | Songbook",
-    "year": 2024,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.53,
-    "id": "0Fki0R0sGqU5ArQZJ5gOuO",
-    "name": "Takemitsu: Piano Music",
-    "year": 2007,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "1gF0ZagY35Er9b3ggNz9RQ",
-    "name": "Tōru Takemitsu. East/West",
-    "year": 2023,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:dietrich fischer-dieskau|schubert: lieder volume 1",
-  "card": "Dietrich Fischer-Dieskau — Schubert: Lieder Volume 1 (1970)",
-  "sim": 0.55,
-  "id": "7uodrP9jUvVUl2UWRFfMDf",
-  "name": "A Schubertiade",
-  "year": 2025,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "7uodrP9jUvVUl2UWRFfMDf",
-    "name": "A Schubertiade",
-    "year": 2025,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.5,
-    "id": "7sZKuEhj9H8npZQObyu5Bc",
-    "name": "Die Forelle: Die schönsten Schubert-Lieder",
-    "year": 2012,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:下村陽子|kingdom hearts original soundtrack",
-  "card": "下村陽子 — Kingdom Hearts Original Soundtrack (2002)",
-  "sim": 0.55,
-  "id": "6PMCmi6QQjdedrkFrPDrAT",
-  "name": "LIVE A LIVE Original Soundtrack Re-Release",
-  "year": 1994,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "6PMCmi6QQjdedrkFrPDrAT",
-    "name": "LIVE A LIVE Original Soundtrack Re-Release",
-    "year": 1994,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:澤野弘之|tvアニメ「進撃の巨人」オリジナルサウンドトラック",
-  "card": "澤野弘之 — TVアニメ「進撃の巨人」オリジナルサウンドトラック (2013)",
-  "sim": 0.55,
-  "id": "4OHuwh9kd4b38gyrP5YMmP",
-  "name": "七つの大罪 オリジナル・サウンドトラック",
-  "year": 2014,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "4OHuwh9kd4b38gyrP5YMmP",
-    "name": "七つの大罪 オリジナル・サウンドトラック",
-    "year": 2014,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:sam mangwana|sam mangwana et l'african all stars",
-  "card": "Sam Mangwana — Sam Mangwana et l'African All Stars (1978)",
-  "sim": 0.55,
-  "id": "1J0c1a8p8aRqe775TRmWE5",
-  "name": "Adios (feat. African All Stars)",
-  "year": 2017,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "1J0c1a8p8aRqe775TRmWE5",
-    "name": "Adios (feat. African All Stars)",
-    "year": 2017,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:kraftwerk|the mix",
-  "card": "Kraftwerk — The Mix (1991)",
-  "sim": 0.55,
-  "id": "5FvNOnZtP0dQKZbDQ1uhGy",
-  "name": "Remixes",
-  "year": 2020,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "5FvNOnZtP0dQKZbDQ1uhGy",
-    "name": "Remixes",
-    "year": 2020,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:gaudi|dub, sweat & tears",
-  "card": "Gaudi — Dub, Sweat & Tears (2014)",
-  "sim": 0.55,
-  "id": "61zEVZz1SaWfaPY2cxuH7e",
-  "name": "Bass, Sweat & Tears (Deluxe Edition)",
-  "year": 2014,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.55,
-    "id": "61zEVZz1SaWfaPY2cxuH7e",
-    "name": "Bass, Sweat & Tears (Deluxe Edition)",
-    "year": 2014,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:naná vasconcelos|naná, nelson angelo & novelli",
-  "card": "Naná Vasconcelos — Naná, Nelson Angelo & Novelli (1974)",
-  "sim": 0.54,
-  "id": "1DDxYzrfwrllp9yp9EysRr",
-  "name": "Africadeus - N.Angelo - Novelli",
-  "year": 1975,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "1DDxYzrfwrllp9yp9EysRr",
-    "name": "Africadeus - N.Angelo - Novelli",
-    "year": 1975,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:otto klemperer|beethoven: symphony no. 3 eroica",
-  "card": "Otto Klemperer — Beethoven: Symphony no. 3 Eroica (1961)",
-  "sim": 0.54,
-  "id": "3XOFx2A5iGm3L99jxWPexS",
-  "name": "Mahler: Symphony No. 3",
-  "year": 2021,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "3XOFx2A5iGm3L99jxWPexS",
-    "name": "Mahler: Symphony No. 3",
-    "year": 2021,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:salvatore accardo|paganini: violin concertos",
-  "card": "Salvatore Accardo — Paganini: Violin Concertos (1976)",
-  "sim": 0.54,
-  "id": "49b080LjIosSa528DNvnB3",
-  "name": "Bruch: The Complete Violin Concertos",
-  "year": 1998,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "49b080LjIosSa528DNvnB3",
-    "name": "Bruch: The Complete Violin Concertos",
-    "year": 1998,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:lazar berman|liszt: années de pèlerinage",
-  "card": "Lazar Berman — Liszt: Années de pèlerinage (1977)",
-  "sim": 0.54,
-  "id": "3z1cvRZL3flGxtk6Jg242K",
-  "name": "Berman Plays Liszt: Années de Pelerinage Book 1: Switzerland, Concerto No. 1",
-  "year": 2006,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "3z1cvRZL3flGxtk6Jg242K",
-    "name": "Berman Plays Liszt: Années de Pelerinage Book 1: Switzerland, Concerto No. 1",
-    "year": 2006,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:otis spann|the bottom of the blues",
-  "card": "Otis Spann — The Bottom of the Blues (1968)",
-  "sim": 0.54,
-  "id": "4VOsqjPQLgQ8x5uZELEWQw",
-  "name": "Sweet Giant of the Blues",
-  "year": 1969,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "4VOsqjPQLgQ8x5uZELEWQw",
-    "name": "Sweet Giant of the Blues",
-    "year": 1969,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:原信夫とシャープス・アンド・フラッツ|operation glenn miller",
-  "card": "原信夫とシャープス・アンド・フラッツ — Operation Glenn Miller (1963)",
-  "sim": 0.54,
-  "id": "636sFWSoqYrrjBEJTmCagb",
-  "name": "The Glenn Miller Story",
-  "year": 1969,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "636sFWSoqYrrjBEJTmCagb",
-    "name": "The Glenn Miller Story",
-    "year": 1969,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:稲垣次郎とソウル・メディア|jazz & rock \"out\"",
-  "card": "稲垣次郎とソウル・メディア — Jazz & Rock \"Out\" (1970)",
-  "sim": 0.54,
-  "id": "0y9y5IAm6iSgFsbHOxPhef",
-  "name": "Jazz Rock Legend",
-  "year": 2013,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "0y9y5IAm6iSgFsbHOxPhef",
-    "name": "Jazz Rock Legend",
-    "year": 2013,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:sidney bechet|sidney bechet with \"wild bill\" davison",
-  "card": "Sidney Bechet — Sidney Bechet with \"Wild Bill\" Davison (1950)",
-  "sim": 0.54,
-  "id": "2907s5BFbhGZ7tjRUqFjRc",
-  "name": "Sidney Bechet",
-  "year": 1968,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "2907s5BFbhGZ7tjRUqFjRc",
-    "name": "Sidney Bechet",
-    "year": 1968,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:paul chambers|chambers' music",
-  "card": "Paul Chambers — Chambers' Music (1956)",
-  "sim": 0.54,
-  "id": "0DfO1WCwNjEWL6bVrFne9M",
-  "name": "Whims Of Chambers",
-  "year": 1957,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "0DfO1WCwNjEWL6bVrFne9M",
-    "name": "Whims Of Chambers",
-    "year": 1957,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:jimmy smith|a date with jimmy smith, volume 1",
-  "card": "Jimmy Smith — A Date With Jimmy Smith, Volume 1 (1957)",
-  "sim": 0.54,
-  "id": "6WqWTXtoTtdTRhXyFEsmZi",
-  "name": "Jimmy Smith At The Organ",
-  "year": 2005,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "6WqWTXtoTtdTRhXyFEsmZi",
-    "name": "Jimmy Smith At The Organ",
-    "year": 2005,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:jimmy smith|jimmy smith trio + ld",
-  "card": "Jimmy Smith — Jimmy Smith Trio + LD (1985)",
-  "sim": 0.54,
-  "id": "40NumAf7Rz2XIMPeBRBnoa",
-  "name": "Jimmy Smith-Retrospective",
-  "year": 2004,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "40NumAf7Rz2XIMPeBRBnoa",
-    "name": "Jimmy Smith-Retrospective",
-    "year": 2004,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.53,
-    "id": "6WqWTXtoTtdTRhXyFEsmZi",
-    "name": "Jimmy Smith At The Organ",
-    "year": 2005,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.53,
-    "id": "2h7gzgJFLKT5dV8gYpwMbx",
-    "name": "The Sound Of Jimmy Smith",
-    "year": 2005,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:eliane elias|eliane elias plays live",
-  "card": "Eliane Elias — Eliane Elias Plays Live (2009)",
-  "sim": 0.54,
-  "id": "2v43QGTHvcsLPQDDGQpFhW",
-  "name": "Timeless: Eliane Elias",
-  "year": 2010,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "2v43QGTHvcsLPQDDGQpFhW",
-    "name": "Timeless: Eliane Elias",
-    "year": 2010,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:slot machine|slot machine",
-  "card": "Slot Machine — Slot Machine (2004)",
-  "sim": 0.54,
-  "id": "6pDNJ7uGiDIPvmLqoQrS7x",
-  "name": "Time Machine : Best Of Slot Machine",
-  "year": 2013,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "6pDNJ7uGiDIPvmLqoQrS7x",
-    "name": "Time Machine : Best Of Slot Machine",
-    "year": 2013,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:fats domino|rock and rollin' with fats domino",
-  "card": "Fats Domino — Rock and Rollin' with Fats Domino (1956)",
-  "sim": 0.54,
-  "id": "3vte37u7rIAmMZJwNyJSjf",
-  "name": "Fats Domino Swings",
-  "year": 1959,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "3vte37u7rIAmMZJwNyJSjf",
-    "name": "Fats Domino Swings",
-    "year": 1959,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:barry brown|i'm not so lucky (showcase)",
-  "card": "Barry Brown — I'm Not So Lucky (Showcase) (1980)",
-  "sim": 0.54,
-  "id": "20ZKLnEVGqyA4qWuZyPjz8",
-  "name": "Showcase",
-  "year": 2013,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.54,
-    "id": "20ZKLnEVGqyA4qWuZyPjz8",
-    "name": "Showcase",
-    "year": 2013,
-    "type": "EP"
-   },
-   {
-    "sim": 0.54,
-    "id": "4D1XRw2MGXIDBYIpfgzOph",
-    "name": "Showcase",
-    "year": 2015,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:eric dolphy|berlin concerts",
-  "card": "Eric Dolphy — Berlin Concerts (1978)",
-  "sim": 0.53,
-  "id": "41ChfK845pZOI6znRdGm5v",
-  "name": "The Illinois Concert",
-  "year": 1999,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "41ChfK845pZOI6znRdGm5v",
-    "name": "The Illinois Concert",
-    "year": 1999,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:trevor pinnock|bach: harpsichord concertos",
-  "card": "Trevor Pinnock — Bach: Harpsichord Concertos (2002)",
-  "sim": 0.53,
-  "id": "4Z9GTf0uQit5gXi34Mvp2L",
-  "name": "Baroque Concertos",
-  "year": 2024,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "4Z9GTf0uQit5gXi34Mvp2L",
-    "name": "Baroque Concertos",
-    "year": 2024,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "3bNl5vaNx1rSflmFqeMpic",
-    "name": "Bach, CPE: Flute Concertos",
-    "year": 2016,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:josef krips|schubert: symphony no. 9 great",
-  "card": "Josef Krips — Schubert: Symphony no. 9 Great (1958)",
-  "sim": 0.53,
-  "id": "265i3a5BD27NN6hgBIBJeG",
-  "name": "Schubert: Symphony No. 9; Weber: Oberon Overture (2024 Remaster)",
-  "year": 2024,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "265i3a5BD27NN6hgBIBJeG",
-    "name": "Schubert: Symphony No. 9; Weber: Oberon Overture (2024 Remaster)",
-    "year": 2024,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:arturo benedetti michelangeli|debussy: images / children's corner",
-  "card": "Arturo Benedetti Michelangeli — Debussy: Images / Children's Corner (1971)",
-  "sim": 0.53,
-  "id": "0Xk4fHkgEMq2kkmKi6e5C7",
-  "name": "Schumann: Piano Concerto / Debussy: Images",
-  "year": 2009,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "0Xk4fHkgEMq2kkmKi6e5C7",
-    "name": "Schumann: Piano Concerto / Debussy: Images",
-    "year": 2009,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:adrian boult|vaughan williams: a london symphony",
-  "card": "Adrian Boult — Vaughan Williams: A London Symphony (1971)",
-  "sim": 0.53,
-  "id": "1ERZznPUXB6PUOqmibxyfM",
-  "name": "Vaughan Williams: An English Music",
-  "year": 2022,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "1ERZznPUXB6PUOqmibxyfM",
-    "name": "Vaughan Williams: An English Music",
-    "year": 2022,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:colin davis|berlioz: les troyens",
-  "card": "Colin Davis — Berlioz: Les Troyens (1970)",
-  "sim": 0.53,
-  "id": "5cwK4YIlPyx1Y8v7OyqfEf",
-  "name": "Berlioz: L'enfance du Christ",
-  "year": 2007,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "5cwK4YIlPyx1Y8v7OyqfEf",
-    "name": "Berlioz: L'enfance du Christ",
-    "year": 2007,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:leonard bernstein|shostakovich: symphony no. 5",
-  "card": "Leonard Bernstein — Shostakovich: Symphony no. 5 (1959)",
-  "sim": 0.53,
-  "id": "1o4kfpiFIgWxQ0ZLi7GIKL",
-  "name": "Mahler Symphony No. 5",
-  "year": 2016,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "1o4kfpiFIgWxQ0ZLi7GIKL",
-    "name": "Mahler Symphony No. 5",
-    "year": 2016,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:james booker|new orleans piano wizard: live!",
-  "card": "James Booker — New Orleans Piano Wizard: Live! (1981)",
-  "sim": 0.53,
-  "id": "225KmVmrXkuPXeVQB1rmyi",
-  "name": "The Piano Prince of New Orleans",
-  "year": 1976,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "225KmVmrXkuPXeVQB1rmyi",
-    "name": "The Piano Prince of New Orleans",
-    "year": 1976,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:amália rodrigues|amália no olympia",
-  "card": "Amália Rodrigues — Amália no Olympia (1957)",
-  "sim": 0.53,
-  "id": "2BPzpbK2bWjVtHJVlaA6sg",
-  "name": "Amália",
-  "year": 2022,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "2BPzpbK2bWjVtHJVlaA6sg",
-    "name": "Amália",
-    "year": 2022,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:bill evans|bill evans live in tokyo",
-  "card": "Bill Evans — Bill Evans Live in Tokyo (1973)",
-  "sim": 0.53,
-  "id": "1EGi1cmEFJ0vi7ZvHnLmcR",
-  "name": "On Riverside: Bill Evans",
-  "year": 2023,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "1EGi1cmEFJ0vi7ZvHnLmcR",
-    "name": "On Riverside: Bill Evans",
-    "year": 2023,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:herbie nichols|herbie nichols trio",
-  "card": "Herbie Nichols — Herbie Nichols Trio (1956)",
-  "sim": 0.53,
-  "id": "2qFgJwiETYUgYQzRAbFMEz",
-  "name": "The Prophetic Herbie Nichols Vol. 1 (Audio)",
-  "year": 2021,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "2qFgJwiETYUgYQzRAbFMEz",
-    "name": "The Prophetic Herbie Nichols Vol. 1 (Audio)",
-    "year": 2021,
-    "type": "EP"
-   },
-   {
-    "sim": 0.5,
-    "id": "7qIDfb79hZOZCDoksKc5Sm",
-    "name": "Born Herbert Horatio Nichols",
-    "year": 2022,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:charles mingus|mingus moves",
-  "card": "Charles Mingus — Mingus Moves (1974)",
-  "sim": 0.53,
-  "id": "7pojWP7x9uEFSJgw765khA",
-  "name": "Mingus Ah Um",
-  "year": 1959,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "7pojWP7x9uEFSJgw765khA",
-    "name": "Mingus Ah Um",
-    "year": 1959,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.53,
-    "id": "4Z8nWz3dGybOP7lhMZpcOo",
-    "name": "Mingus Ah Um",
-    "year": 1959,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:scorpions|blackout",
-  "card": "Scorpions — Blackout (1982)",
-  "sim": 0.53,
-  "id": "4vQ96yyyYbaeTQujH3iTtd",
-  "name": "Comeblack",
-  "year": 2011,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "4vQ96yyyYbaeTQujH3iTtd",
-    "name": "Comeblack",
-    "year": 2011,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:muggsy spanier|the \"ragtime band\" sessions",
-  "card": "Muggsy Spanier — The \"Ragtime Band\" Sessions (1995)",
-  "sim": 0.53,
-  "id": "4DkP6PyqdQjeWBk27ebURC",
-  "name": "Extreme Rarities - The Jukebox Sessions",
-  "year": 2020,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "4DkP6PyqdQjeWBk27ebURC",
-    "name": "Extreme Rarities - The Jukebox Sessions",
-    "year": 2020,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:riccardo chailly|schoenberg: gurre-lieder",
-  "card": "Riccardo Chailly — Schoenberg: Gurre-Lieder (1985)",
-  "sim": 0.53,
-  "id": "0LoyQZsfLQedTzT8p1tBYt",
-  "name": "Schoenberg: Gurrelieder; Verklärte Nacht; Chamber Symphony No.1 &c",
-  "year": 2003,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "0LoyQZsfLQedTzT8p1tBYt",
-    "name": "Schoenberg: Gurrelieder; Verklärte Nacht; Chamber Symphony No.1 &c",
-    "year": 2003,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:the clark sisters|count it all joy",
-  "card": "The Clark Sisters — Count It All Joy (1978)",
-  "sim": 0.53,
-  "id": "6YE2yRsGtfR9zyvlq1i9QP",
-  "name": "Count It All Joy / He Gave Me Nothing To Lose",
-  "year": 2002,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "6YE2yRsGtfR9zyvlq1i9QP",
-    "name": "Count It All Joy / He Gave Me Nothing To Lose",
-    "year": 2002,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:scanner|mass observation",
-  "card": "Scanner — Mass Observation (1994)",
-  "sim": 0.53,
-  "id": "4z9lCsor8dBniZ7urDdUU0",
-  "name": "Mental Reservation",
-  "year": 1995,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "4z9lCsor8dBniZ7urDdUU0",
-    "name": "Mental Reservation",
-    "year": 1995,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:david wise|donkey kong country 2: diddy’s kong quest",
-  "card": "David Wise — Donkey Kong Country 2: Diddy’s Kong Quest (1995)",
-  "sim": 0.53,
-  "id": "7jDHytiLhOgSus3uzPbNZC",
-  "name": "Donkey Kong Country: Piano + Player 2",
-  "year": 2019,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "7jDHytiLhOgSus3uzPbNZC",
-    "name": "Donkey Kong Country: Piano + Player 2",
-    "year": 2019,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:james moody|james moody and his modernists",
-  "card": "James Moody — James Moody and His Modernists (1952)",
-  "sim": 0.53,
-  "id": "554mJoxYrepZ0DwVwRLmV2",
-  "name": "James Moody",
-  "year": 1959,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "554mJoxYrepZ0DwVwRLmV2",
-    "name": "James Moody",
-    "year": 1959,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.53,
-    "id": "5on2P7jo1DH7dmTk50fxIt",
-    "name": "James Moody",
-    "year": 2020,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:bobby hutcherson|spiral",
-  "card": "Bobby Hutcherson — Spiral (1979)",
-  "sim": 0.53,
-  "id": "08KqUD4g3oL8zKeyaQf2eX",
-  "name": "Medina & Spiral",
-  "year": 1980,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "08KqUD4g3oL8zKeyaQf2eX",
-    "name": "Medina & Spiral",
-    "year": 1980,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:bobby hutcherson|medina",
-  "card": "Bobby Hutcherson — Medina (1980)",
-  "sim": 0.53,
-  "id": "08KqUD4g3oL8zKeyaQf2eX",
-  "name": "Medina & Spiral",
-  "year": 1980,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "08KqUD4g3oL8zKeyaQf2eX",
-    "name": "Medina & Spiral",
-    "year": 1980,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:kyoto jazz sextet|mission",
-  "card": "Kyoto Jazz Sextet — Mission (2015)",
-  "sim": 0.53,
-  "id": "6peiIxlkdrwwDsZLOYn9gz",
-  "name": "SUCCESSION",
-  "year": 2022,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "6peiIxlkdrwwDsZLOYn9gz",
-    "name": "SUCCESSION",
-    "year": 2022,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:art blakey and the jazz messengers|live at sweet basil",
-  "card": "Art Blakey and the Jazz Messengers — Live at Sweet Basil (1985)",
-  "sim": 0.53,
-  "id": "1YUcnZxehvdADWLLOYk3f1",
-  "name": "Live at Bubba's 1980",
-  "year": 1980,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "1YUcnZxehvdADWLLOYk3f1",
-    "name": "Live at Bubba's 1980",
-    "year": 1980,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:zaïko langa langa|non stop dancing",
-  "card": "Zaïko Langa Langa — Non Stop Dancing (1974)",
-  "sim": 0.53,
-  "id": "7EqbwcLgO8blHvVwrLuLUS",
-  "name": "Live in Japan - Non Stop",
-  "year": 2010,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "7EqbwcLgO8blHvVwrLuLUS",
-    "name": "Live in Japan - Non Stop",
-    "year": 2010,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:porter ricks|symbiotics",
-  "card": "Porter Ricks — Symbiotics (1999)",
-  "sim": 0.53,
-  "id": "53NpZCeQB2JdALLsHsObjg",
-  "name": "Biokinetics",
-  "year": 2012,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "53NpZCeQB2JdALLsHsObjg",
-    "name": "Biokinetics",
-    "year": 2012,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:jeff mills|the power",
-  "card": "Jeff Mills — The Power (2011)",
-  "sim": 0.53,
-  "id": "3kRHWpwtZpGlgNCJGKKNBg",
-  "name": "Powerland",
-  "year": 2024,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.53,
-    "id": "3kRHWpwtZpGlgNCJGKKNBg",
-    "name": "Powerland",
-    "year": 2024,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:dinu lipatti|grieg / schumann: piano concertos",
-  "card": "Dinu Lipatti — Grieg / Schumann: Piano Concertos (1948)",
-  "sim": 0.52,
-  "id": "7pSLu8vTR8xuporcNw7xZY",
-  "name": "Grieg: Piano Concerto - Schumann: Piano Concerto [2011 - Remaster] (2011 Remastered Version)",
-  "year": 2012,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "7pSLu8vTR8xuporcNw7xZY",
-    "name": "Grieg: Piano Concerto - Schumann: Piano Concerto [2011 - Remaster] (2011 Remastered Version)",
-    "year": 2012,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:milton babbitt|philomel",
-  "card": "Milton Babbitt — Philomel (1980)",
-  "sim": 0.52,
-  "id": "7DeBuQP3lJCiQretTuN2JK",
-  "name": "Milton Babbitt: Philomel",
-  "year": 1995,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "7DeBuQP3lJCiQretTuN2JK",
-    "name": "Milton Babbitt: Philomel",
-    "year": 1995,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:joseph bologne, chevalier de saint-georges|violin concertos",
-  "card": "Joseph Bologne, Chevalier de Saint-Georges — Violin Concertos (2023)",
-  "sim": 0.52,
-  "id": "05VJGrnS8NmnApDuKKviFm",
-  "name": "A Violin Celebration",
-  "year": 2026,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "05VJGrnS8NmnApDuKKviFm",
-    "name": "A Violin Celebration",
-    "year": 2026,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:joshua bell|the red violin",
-  "card": "Joshua Bell — The Red Violin (2007)",
-  "sim": 0.52,
-  "id": "6g1YylaZxuvzHbT2iMrTl8",
-  "name": "Violin Encores",
-  "year": 2011,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "6g1YylaZxuvzHbT2iMrTl8",
-    "name": "Violin Encores",
-    "year": 2011,
-    "type": "COMPILATION"
-   },
-   {
-    "sim": 0.5,
-    "id": "5g9hBtEf61kmuQkDCd2zHs",
-    "name": "Romance of the Violin",
-    "year": 2003,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:lightnin' hopkins|last night blues",
-  "card": "Lightnin' Hopkins — Last Night Blues (1961)",
-  "sim": 0.52,
-  "id": "6oDBeR51HgSslV8tUlhPQV",
-  "name": "Lightnin' Strikes",
-  "year": 1962,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "6oDBeR51HgSslV8tUlhPQV",
-    "name": "Lightnin' Strikes",
-    "year": 1962,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "1A2Uu0lujoj9QY5nyV8zPT",
-    "name": "Lightnin'",
-    "year": 1992,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:brother jack mcduff|brother jack mcduff live!",
-  "card": "Brother Jack McDuff — Brother Jack McDuff Live! (1963)",
-  "sim": 0.52,
-  "id": "2ffotqrxR5IPjxG7BhbBvz",
-  "name": "After Hours in 1962 the Blues of Brother Jack McDuff",
-  "year": 2020,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "2ffotqrxR5IPjxG7BhbBvz",
-    "name": "After Hours in 1962 the Blues of Brother Jack McDuff",
-    "year": 2020,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "6WRxPSROVR7UyFS0fAjw35",
-    "name": "Stitt Meets Brother Jack",
-    "year": 1962,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:panocha quartet|dvořák: string quartets \"american\" & \"slavonic\"",
-  "card": "Panocha Quartet — Dvořák: String Quartets \"American\" & \"Slavonic\" (1985)",
-  "sim": 0.52,
-  "id": "4oA5bmgp8WSlHh1kN7c26f",
-  "name": "Dvořák: String Quartet No. 1, Terzetto, Miniatures",
-  "year": 1997,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "4oA5bmgp8WSlHh1kN7c26f",
-    "name": "Dvořák: String Quartet No. 1, Terzetto, Miniatures",
-    "year": 1997,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.52,
-    "id": "3TC4Y5h1gM4RFPARpgBOKa",
-    "name": "Dvořák: The Essential String Quartets",
-    "year": 2011,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:chế linh|tiếng hát chế linh 1",
-  "card": "Chế Linh — Tiếng hát Chế Linh 1 (1974)",
-  "sim": 0.52,
-  "id": "2jSTIhH7kkT1o6ijFe6qQb",
-  "name": "Chế Linh và Tình Bơ Vơ",
-  "year": 1972,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "2jSTIhH7kkT1o6ijFe6qQb",
-    "name": "Chế Linh và Tình Bơ Vơ",
-    "year": 1972,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "6odrDAQucZB4ozEQ7ZMAvW",
-    "name": "Hát Cho Người Tình Phụ",
-    "year": 2002,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:澤野弘之|mobile suit gundam unicorn original soundtrack",
-  "card": "澤野弘之 — MOBILE SUIT GUNDAM UNICORN ORIGINAL SOUNDTRACK (2010)",
-  "sim": 0.52,
-  "id": "6PWEjpQXWz4bDUtAl0FEoX",
-  "name": "TV Anime \"Attack on Titan\" Original Soundtrack",
-  "year": 2013,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "6PWEjpQXWz4bDUtAl0FEoX",
-    "name": "TV Anime \"Attack on Titan\" Original Soundtrack",
-    "year": 2013,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "1XtpQSucGXigcvW8qmfZHn",
-    "name": "俺だけレベルアップな件 Original Soundtrack",
-    "year": 2024,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "7EabvJ1digABINpKb915pX",
-    "name": "Fate/strange Fake Original Soundtrack",
-    "year": 2026,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:snapcase|snapcase",
-  "card": "Snapcase — Snapcase (1991)",
-  "sim": 0.52,
-  "id": "6jXxpuiYPXpPifblU7pBXq",
-  "name": "Snapcase Vs Boy Sets Fire",
-  "year": 1999,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "6jXxpuiYPXpPifblU7pBXq",
-    "name": "Snapcase Vs Boy Sets Fire",
-    "year": 1999,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:原信夫とシャープス・アンド・フラッツ|sharps & flats in newport",
-  "card": "原信夫とシャープス・アンド・フラッツ — Sharps & Flats In Newport (1967)",
-  "sim": 0.52,
-  "id": "2ZShZxHpydESCe3umlk7ax",
-  "name": "Nobuo Hara and His Sharps & Flats",
-  "year": 1973,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "2ZShZxHpydESCe3umlk7ax",
-    "name": "Nobuo Hara and His Sharps & Flats",
-    "year": 1973,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:rivermaya|rivermaya",
-  "card": "Rivermaya — RiverMaya (1994)",
-  "sim": 0.52,
-  "id": "3eLsoYcNCRuHBZ94Khu2Ss",
-  "name": "Rivermaya Live and Acoustic",
-  "year": 2002,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "3eLsoYcNCRuHBZ94Khu2Ss",
-    "name": "Rivermaya Live and Acoustic",
-    "year": 2002,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:asin|himig ng pag-ibig",
-  "card": "Asin — Himig Ng Pag-ibig (1979)",
-  "sim": 0.52,
-  "id": "1k8p4UGxaX58gTfPiE3HMH",
-  "name": "Himig Ng Lahi",
-  "year": 2007,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "1k8p4UGxaX58gTfPiE3HMH",
-    "name": "Himig Ng Lahi",
-    "year": 2007,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:lennie tristano|new york improvisations",
-  "card": "Lennie Tristano — New York Improvisations (1983)",
-  "sim": 0.52,
-  "id": "5R3msaONZNoVOpqBDQV7Bf",
-  "name": "Abstraction & Improvisation",
-  "year": 1946,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "5R3msaONZNoVOpqBDQV7Bf",
-    "name": "Abstraction & Improvisation",
-    "year": 1946,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:jean-michel jarre|chronologie",
-  "card": "Jean-Michel Jarre — Chronologie (1993)",
-  "sim": 0.52,
-  "id": "3EtJmFBGaAZyjVIFo5gB0y",
-  "name": "Chronology (2015 Remaster)",
-  "year": 1993,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "3EtJmFBGaAZyjVIFo5gB0y",
-    "name": "Chronology (2015 Remaster)",
-    "year": 1993,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:dj cheb i sabbah|shri durga",
-  "card": "DJ Cheb i Sabbah — Shri Durga (1999)",
-  "sim": 0.52,
-  "id": "2KsksVK6xL9ajcW3Rvrwv8",
-  "name": "MahaMaya - Shri Durga Remixed",
-  "year": 2000,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "2KsksVK6xL9ajcW3Rvrwv8",
-    "name": "MahaMaya - Shri Durga Remixed",
-    "year": 2000,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:arditti quartet|ligeti edition 1: string quartets and duets",
-  "card": "Arditti Quartet — Ligeti Edition 1: String Quartets and Duets (1996)",
-  "sim": 0.52,
-  "id": "11OPL3T9xUelW5r4CB1yh9",
-  "name": "Harvey: Complete String Quartets & Trio",
-  "year": 2009,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "11OPL3T9xUelW5r4CB1yh9",
-    "name": "Harvey: Complete String Quartets & Trio",
-    "year": 2009,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.51,
-    "id": "0cFE2zfNeRZeY0QKy73Dql",
-    "name": "Gerhard: Complete String Quartets & Chaconne",
-    "year": 2013,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:junior delgado|more she love it - showcase",
-  "card": "Junior Delgado — More She Love It - Showcase (1981)",
-  "sim": 0.52,
-  "id": "7wxvQqbSeu6gMci2lKxkA5",
-  "name": "Showcase",
-  "year": 2019,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.52,
-    "id": "7wxvQqbSeu6gMci2lKxkA5",
-    "name": "Showcase",
-    "year": 2019,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:géza anda|mozart: piano concertos (自彈自指)",
-  "card": "Géza Anda — Mozart: Piano Concertos (自彈自指) (1964)",
-  "sim": 0.51,
-  "id": "59EoYO5PaLz6mH6rLPxV2I",
-  "name": "Legendary Pianists - Famous Piano Concertos",
-  "year": 2023,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "59EoYO5PaLz6mH6rLPxV2I",
-    "name": "Legendary Pianists - Famous Piano Concertos",
-    "year": 2023,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:wilhelm furtwängler|beethoven: symphony no. 5 (1943 柏林)",
-  "card": "Wilhelm Furtwängler — Beethoven: Symphony no. 5 (1943 柏林) (1943)",
-  "sim": 0.51,
-  "id": "2kLh1WNsHiNYtK6Zl5OK3j",
-  "name": "Beethoven: Symphony No. 5 & Egmont Overture (2026 Remastered)",
-  "year": 2026,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "2kLh1WNsHiNYtK6Zl5OK3j",
-    "name": "Beethoven: Symphony No. 5 & Egmont Overture (2026 Remastered)",
-    "year": 2026,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:jan kubelík|violin recordings",
-  "card": "Jan Kubelík — Violin Recordings (1934)",
-  "sim": 0.51,
-  "id": "01uBMpZQxUxj7L6vLDZ8af",
-  "name": "The Acoustic Recordings",
-  "year": 1990,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "01uBMpZQxUxj7L6vLDZ8af",
-    "name": "The Acoustic Recordings",
-    "year": 1990,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:the dixie hummingbirds|thank you for one more day: the 70th anniversary of the dixie hummingbirds",
-  "card": "The Dixie Hummingbirds — Thank You for One More Day: The 70th Anniversary of the Dixie Hummingbirds (1998)",
-  "sim": 0.51,
-  "id": "6OOut2gT8EjX6XTorDLkCC",
-  "name": "20th Century Masters: The Millennium Collection: Best of The Dixie Hummingbirds",
-  "year": 2002,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "6OOut2gT8EjX6XTorDLkCC",
-    "name": "20th Century Masters: The Millennium Collection: Best of The Dixie Hummingbirds",
-    "year": 2002,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:川井憲次|攻殻機動隊/オリジナル・サウンドトラック",
-  "card": "川井憲次 — 攻殻機動隊/オリジナル・サウンドトラック (1995)",
-  "sim": 0.51,
-  "id": "0Mmg0d64QHevN73UaKmOR1",
-  "name": "『機動警察パトレイバー EZY』オリジナルサウンドトラック Vol.1",
-  "year": 2026,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "0Mmg0d64QHevN73UaKmOR1",
-    "name": "『機動警察パトレイバー EZY』オリジナルサウンドトラック Vol.1",
-    "year": 2026,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "0ObRCr5sH9WThtBZjYfmVn",
-    "name": "映画「トワイライト・ウォリアーズ 決戦！九龍城砦」オリジナル・サウンドトラック",
-    "year": 2026,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:domenico modugno|sings nel blu dipinto di blu (volare) and other italian favorites",
-  "card": "Domenico Modugno — Sings Nel Blu Dipinto di Blu (Volare) And Other Italian Favorites (1958)",
-  "sim": 0.51,
-  "id": "0l2jO2ovVnCBbmXpASDW2Z",
-  "name": "Nel blu dipinto di blu (Remastered)",
-  "year": 2025,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "0l2jO2ovVnCBbmXpASDW2Z",
-    "name": "Nel blu dipinto di blu (Remastered)",
-    "year": 2025,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:kathleen ferrier|brahms: alto rhapsody (krauss 1947)",
-  "card": "Kathleen Ferrier — Brahms: Alto Rhapsody (Krauss 1947) (1947)",
-  "sim": 0.51,
-  "id": "3J6tezEWqMyTgG1jxtxf0w",
-  "name": "Brahms: Alto Rhapsody / Schumann: Frauenliebe Und Leben (Ferrier) (1947-1950)",
-  "year": 2004,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "3J6tezEWqMyTgG1jxtxf0w",
-    "name": "Brahms: Alto Rhapsody / Schumann: Frauenliebe Und Leben (Ferrier) (1947-1950)",
-    "year": 2004,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:ali akbar khan|sound of the sarod",
-  "card": "Ali Akbar Khan — Sound of the Sarod (1967)",
-  "sim": 0.51,
-  "id": "1wqjbKaozHeJOGDpQnIigK",
-  "name": "North India Master of the Sarod",
-  "year": 1964,
-  "type": "EP",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "1wqjbKaozHeJOGDpQnIigK",
-    "name": "North India Master of the Sarod",
-    "year": 1964,
-    "type": "EP"
-   }
-  ]
- },
- {
-  "key": "cover6:hank williams|hank williams sings",
-  "card": "Hank Williams — Hank Williams Sings (1952)",
-  "sim": 0.51,
-  "id": "2SOU9W2MdakG9qJnIzcWtf",
-  "name": "The Unforgettable Hank Williams",
-  "year": 1959,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "2SOU9W2MdakG9qJnIzcWtf",
-    "name": "The Unforgettable Hank Williams",
-    "year": 1959,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:sergiu celibidache|tchaikovsky: symphony no. 5",
-  "card": "Sergiu Celibidache — Tchaikovsky: Symphony no. 5 (1997)",
-  "sim": 0.51,
-  "id": "6ZJ2eU2h20g5gVKRCIT1hV",
-  "name": "Bruckner: Symphony No. 5",
-  "year": 2022,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.51,
-    "id": "6ZJ2eU2h20g5gVKRCIT1hV",
-    "name": "Bruckner: Symphony No. 5",
-    "year": 2022,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:andrew hill|blue black",
-  "card": "Andrew Hill — Blue Black (1977)",
-  "sim": 0.5,
-  "id": "2XOQztLkohDDWZH8DEECkQ",
-  "name": "Black Fire",
-  "year": 2004,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "2XOQztLkohDDWZH8DEECkQ",
-    "name": "Black Fire",
-    "year": 2004,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:paul badura-skoda|beethoven: les sonates pour le pianoforte",
-  "card": "Paul Badura-Skoda — Beethoven: Les sonates pour le pianoforte (1990)",
-  "sim": 0.5,
-  "id": "5TlUXbL1ICsWV8c3TGgo5J",
-  "name": "Beethoven: Piano Works",
-  "year": 2021,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "5TlUXbL1ICsWV8c3TGgo5J",
-    "name": "Beethoven: Piano Works",
-    "year": 2021,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:ivo pogorelich|chopin: piano sonata no. 2",
-  "card": "Ivo Pogorelich — Chopin: Piano Sonata no. 2 (1981)",
-  "sim": 0.5,
-  "id": "4BJc517guJgY8HrPeO65xl",
-  "name": "Liszt: Piano Sonata In B Minor / Scriabin: Piano Sonata No. 2",
-  "year": 1992,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "4BJc517guJgY8HrPeO65xl",
-    "name": "Liszt: Piano Sonata In B Minor / Scriabin: Piano Sonata No. 2",
-    "year": 1992,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:anne-sophie mutter|beethoven: violin concerto (karajan)",
-  "card": "Anne-Sophie Mutter — Beethoven: Violin Concerto (Karajan) (1980)",
-  "sim": 0.5,
-  "id": "6SG2romzHhm4sLlxYEkogf",
-  "name": "Beethoven: Triple Concerto; Overtures",
-  "year": 1985,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "6SG2romzHhm4sLlxYEkogf",
-    "name": "Beethoven: Triple Concerto; Overtures",
-    "year": 1985,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:antoni wit|penderecki: st luke passion",
-  "card": "Antoni Wit — Penderecki: St Luke Passion (2003)",
-  "sim": 0.5,
-  "id": "4I7KIswaHIfVzuBykdm45y",
-  "name": "Penderecki: Sinfoniettas - Oboe Capriccio",
-  "year": 2012,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "4I7KIswaHIfVzuBykdm45y",
-    "name": "Penderecki: Sinfoniettas - Oboe Capriccio",
-    "year": 2012,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:juilliard string quartet|elliott carter: string quartets",
-  "card": "Juilliard String Quartet — Elliott Carter: String Quartets (2014)",
-  "sim": 0.5,
-  "id": "1adAScnQf1Lu3n02uEmCg0",
-  "name": "Beethoven - Bartók - Dvorák: String Quartets",
-  "year": 2021,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "1adAScnQf1Lu3n02uEmCg0",
-    "name": "Beethoven - Bartók - Dvorák: String Quartets",
-    "year": 2021,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:maxim vengerov|shostakovich: violin concerto no. 1",
-  "card": "Maxim Vengerov — Shostakovich: Violin Concerto no. 1 (1994)",
-  "sim": 0.5,
-  "id": "1V7zFNRL3sJLmTpzEHA3NV",
-  "name": "Maxim Vengerov - Great Violin Concertos",
-  "year": 1993,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "1V7zFNRL3sJLmTpzEHA3NV",
-    "name": "Maxim Vengerov - Great Violin Concertos",
-    "year": 1993,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "5ukmDB8wUYYz9hS4CHEH6I",
-    "name": "Mendelssohn Violin Concerto",
-    "year": 2018,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:hampton hawes|hampton hawes trio, vol. 1",
-  "card": "Hampton Hawes — Hampton Hawes Trio, Vol. 1 (1955)",
-  "sim": 0.5,
-  "id": "7h2bxoR498bBdnzgKWERa7",
-  "name": "On Contemporary: Hampton Hawes",
-  "year": 2021,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "7h2bxoR498bBdnzgKWERa7",
-    "name": "On Contemporary: Hampton Hawes",
-    "year": 2021,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:ザ・ピーナッツ|ゴールデン☆ベスト ザ・ピーナッツ",
-  "card": "ザ・ピーナッツ — ゴールデン☆ベスト ザ・ピーナッツ (1999)",
-  "sim": 0.5,
-  "id": "7l0u99oTUxRhJWKGu8ikIb",
-  "name": "決定版！ザ・ピーナッツ ベストコレクション",
-  "year": 2013,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "7l0u99oTUxRhJWKGu8ikIb",
-    "name": "決定版！ザ・ピーナッツ ベストコレクション",
-    "year": 2013,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "2gBftzyZ3EpllakOgNhW5N",
-    "name": "気になる噂/ベスト・オブ・ザ・ピーナッツ",
-    "year": 1974,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:laurel aitken|ska with laurel",
-  "card": "Laurel Aitken — Ska With Laurel (1965)",
-  "sim": 0.5,
-  "id": "0sStryCWcL6hKNeWPIkwiq",
-  "name": "Laurel Aitken: Ska Legend",
-  "year": 2013,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "0sStryCWcL6hKNeWPIkwiq",
-    "name": "Laurel Aitken: Ska Legend",
-    "year": 2013,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:蘇打綠|蘇打綠",
-  "card": "蘇打綠 — 蘇打綠 (2005)",
-  "sim": 0.5,
-  "id": "2TgZn5S6cE7cB8Qd8uvC9X",
-  "name": "冬 未了（蘇打綠版）",
-  "year": 2025,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "2TgZn5S6cE7cB8Qd8uvC9X",
-    "name": "冬 未了（蘇打綠版）",
-    "year": 2025,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "2uxXg5d4mdiC2aHVAeVso0",
-    "name": "秋：故事（蘇打綠版）",
-    "year": 2024,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "2c0MdK70LU7sM67D0wBbYW",
-    "name": "夏／狂熱（蘇打綠版）",
-    "year": 2024,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:孫燕姿|孫燕姿同名專輯",
-  "card": "孫燕姿 — 孫燕姿同名專輯 (2000)",
-  "sim": 0.5,
-  "id": "0yY7xP8LQky8jQwkC5Lu4Y",
-  "name": "孫燕姿STEFANIE同名專輯",
-  "year": 2004,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "0yY7xP8LQky8jQwkC5Lu4Y",
-    "name": "孫燕姿STEFANIE同名專輯",
-    "year": 2004,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:david oistrakh|tchaikovsky: violin concerto (ormandy)",
-  "card": "David Oistrakh — Tchaikovsky: Violin Concerto (Ormandy) (1959)",
-  "sim": 0.5,
-  "id": "3FAwsQVCH0P23M3MAHeyGP",
-  "name": "Baroque Violin Concertos",
-  "year": 2013,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "3FAwsQVCH0P23M3MAHeyGP",
-    "name": "Baroque Violin Concertos",
-    "year": 2013,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:doris norton|personal computer",
-  "card": "Doris Norton — Personal Computer (1984)",
-  "sim": 0.5,
-  "id": "1yec29YqhaDa3WF0dw2wZI",
-  "name": "Nortoncomputerforpeace",
-  "year": 1983,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "1yec29YqhaDa3WF0dw2wZI",
-    "name": "Nortoncomputerforpeace",
-    "year": 1983,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:moğollar|moğollar",
-  "card": "Moğollar — Moğollar (1976)",
-  "sim": 0.5,
-  "id": "4g7j0VWpXyHnDvgloZE0iN",
-  "name": "Anadolu Pop Moğollar, Vol. 1",
-  "year": 2016,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "4g7j0VWpXyHnDvgloZE0iN",
-    "name": "Anadolu Pop Moğollar, Vol. 1",
-    "year": 2016,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.5,
-    "id": "6Pc5PNIgbABth40ozu5wFC",
-    "name": "Moğollar Best Of / 1968-2000",
-    "year": 2000,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:juan luis guerra y 440|fogaraté!",
-  "card": "Juan Luis Guerra y 440 — Fogaraté! (1994)",
-  "sim": 0.5,
-  "id": "3bHkIxCLH1CmadBBWuRLxO",
-  "name": "Para Ti",
-  "year": 2004,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "3bHkIxCLH1CmadBBWuRLxO",
-    "name": "Para Ti",
-    "year": 2004,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:chain of strength|true till death",
-  "card": "Chain of Strength — True Till Death (1989)",
-  "sim": 0.5,
-  "id": "0hnswSr8phfJBcDFWl7e2K",
-  "name": "The One Thing That Still Holds True",
-  "year": 1995,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "0hnswSr8phfJBcDFWl7e2K",
-    "name": "The One Thing That Still Holds True",
-    "year": 1995,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:ahmad jamal|ahmad jamal at the blackhawk",
-  "card": "Ahmad Jamal — Ahmad Jamal at the Blackhawk (1962)",
-  "sim": 0.5,
-  "id": "3nUwuIFxJid3GQo8c4F6HY",
-  "name": "Ahmad Jamal At The Pershing: But Not For Me",
-  "year": 1958,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "3nUwuIFxJid3GQo8c4F6HY",
-    "name": "Ahmad Jamal At The Pershing: But Not For Me",
-    "year": 1958,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:中本マリ|just in time",
-  "card": "中本マリ — Just in Time (1975)",
-  "sim": 0.5,
-  "id": "6ftstlndsZA9fevakcMXOY",
-  "name": "JUST FINE",
-  "year": 1978,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "6ftstlndsZA9fevakcMXOY",
-    "name": "JUST FINE",
-    "year": 1978,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:horace silver|silver 'n wood",
-  "card": "Horace Silver — Silver 'n Wood (1976)",
-  "sim": 0.5,
-  "id": "3g4xMcX04gUDuGIzzOjdC4",
-  "name": "Silver's Blue",
-  "year": 2009,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "3g4xMcX04gUDuGIzzOjdC4",
-    "name": "Silver's Blue",
-    "year": 2009,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:george adams|old feeling",
-  "card": "George Adams — Old Feeling (1991)",
-  "sim": 0.5,
-  "id": "5ozN6xdhnXyEg5eBCnjF5k",
-  "name": "Life Line",
-  "year": 1990,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "5ozN6xdhnXyEg5eBCnjF5k",
-    "name": "Life Line",
-    "year": 1990,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:渡辺香津美|mobo live",
-  "card": "渡辺香津美 — Mobo Live (1985)",
-  "sim": 0.5,
-  "id": "6ul3Lv9wg0kXifMMO1qcFY",
-  "name": "Olive's Step",
-  "year": 2010,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "6ul3Lv9wg0kXifMMO1qcFY",
-    "name": "Olive's Step",
-    "year": 2010,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:hank jones|hanky panky",
-  "card": "Hank Jones — Hanky Panky (1975)",
-  "sim": 0.5,
-  "id": "2EC6x0NWKOYOtle9bV1gmi",
-  "name": "Hank and Frank",
-  "year": 2023,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "2EC6x0NWKOYOtle9bV1gmi",
-    "name": "Hank and Frank",
-    "year": 2023,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:horace andy|pure ranking",
-  "card": "Horace Andy — Pure Ranking (1979)",
-  "sim": 0.5,
-  "id": "4TlWGB1YoqOZb666wlPcPh",
-  "name": "Strickly Ranking",
-  "year": 2021,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "4TlWGB1YoqOZb666wlPcPh",
-    "name": "Strickly Ranking",
-    "year": 2021,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:arditti quartet|carter: chamber music",
-  "card": "Arditti Quartet — Carter: Chamber Music (1998)",
-  "sim": 0.5,
-  "id": "1sD5zrh53A4fewGOAUNiBO",
-  "name": "A Musical Bestiary",
-  "year": 2025,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "1sD5zrh53A4fewGOAUNiBO",
-    "name": "A Musical Bestiary",
-    "year": 2025,
-    "type": "COMPILATION"
-   }
-  ]
- },
- {
-  "key": "cover6:govinda|resonance",
-  "card": "Govinda — Resonance (2012)",
-  "sim": 0.5,
-  "id": "3w3ONSJj2VjfES10h5mqSG",
-  "name": "Luminance",
-  "year": 2014,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.5,
-    "id": "3w3ONSJj2VjfES10h5mqSG",
-    "name": "Luminance",
-    "year": 2014,
     "type": "ALBUM"
    }
   ]
