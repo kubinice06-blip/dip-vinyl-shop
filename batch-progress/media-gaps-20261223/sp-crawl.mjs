@@ -38,6 +38,10 @@ for (const [a, v] of Object.entries(wdA)) for (const id of v?.ids || []) add(a, 
 // MusicBrainz 藝人 url-rels（sp-mb-artists.mjs，12-23 10:53 UTC）：Wikidata 沒有 P1902 的藝人
 const mbA = fs.existsSync(D + 'sp-artists-mb.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists-mb.json', 'utf8')) : {};
 for (const [a, v] of Object.entries(mbA)) for (const id of v?.ids || []) add(a, id);
+// 12-24 網路搜尋找到、sp-web-artists.mjs 用公開頁驗證過的藝人 ID（中日文名 vs Spotify 英文名）；驗證過的 Spotify 名字也加進該卡的名字變體
+const webA = fs.existsSync(D + 'sp-artists-web.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists-web.json', 'utf8')) : {};
+const webNames = new Map();
+for (const [a, v] of Object.entries(webA)) for (const x of v?.ids || []) { add(a, x.id); if (!webNames.has(a)) webNames.set(a, new Set()); if (x.name) webNames.get(a).add(normalize(x.name)); }
 for (const f of ['sp-wd.jsonl', 'sp-search.jsonl']) for (const r of readJsonl(f)) if (r.found) {
   const p = fs.existsSync(`${D}sp-pages/${r.id}.json`) ? JSON.parse(fs.readFileSync(`${D}sp-pages/${r.id}.json`, 'utf8')) : null;
   const vars = nameVariants(r.artist, aliases);
@@ -74,6 +78,7 @@ for (const card of todo) {
   const al = alias.get(card.kvKey) || { titles: [], artists: [] };
   const titles = [card.album, ...al.titles];
   const vars = nameVariants(card.artist, aliases); for (const a of al.artists) vars.add(normalize(a));
+  for (const nm of webNames.get(card.artist) || []) vars.add(nm);
   const pool = new Map();
   for (const aid of ids.get(card.artist)) {
     const A = await spArtist(aid);
