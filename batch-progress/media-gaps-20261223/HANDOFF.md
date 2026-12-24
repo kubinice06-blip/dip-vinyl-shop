@@ -12,8 +12,8 @@
     - KV 有記錄、沒連結：1,113
     - 舊 ID 已下架：51
     - 有 UPC：1,022
-- **伍佰**：18 張中 **17 張**已接上（《單程車票》在 w2；12-24 w50 補《愛上別人是快樂的事》《夢的河流》、w51 補《伍佰的Live》＝《伍佰的LIVE-枉費青春 (Live)》）。
-  - 剩《順流逆流》：API 完整目錄沒有，已排進 `sp-search-priority.json`，下次搜尋第一張。
+- **伍佰**：18 張**全部**已接上（《單程車票》在 w2；12-24 w50 補《愛上別人是快樂的事》《夢的河流》、w51 補《伍佰的Live》＝《伍佰的LIVE-枉費青春 (Live)》）。
+  - 《順流逆流》12-24 06:52 UTC 接上：Spotify 沒單出，整張在《伍佰電影歌曲典藏》第 17～26 首，連結用 highlight 停在第 17 首。**伍佰 18 張全部接上**。
 - **近似盤名**（`sp-nearmiss.mjs`，12-23 下午新增）：
   - 做法：藝人公開頁、專輯頁 More by、API 目錄快取（`sp-listings/`）的專輯，用字元 bigram Dice 和卡名比。卷號不同、單曲、非拉丁字標題正規化後是空的，都不比。
   - 每張卡取前三名，由 `rv-items sp` 出題（旗標 `nearmiss-title <相似度>`）。
@@ -99,6 +99,10 @@
 - 上線：PR #673、#676、**#677 已合併**（#677 merge commit 6e9663409，12-24 00:06 UTC 查正式站 Pages 部署成功）；之後的提交開新 PR。
 
 ## 背景程序（容器重啟後跑 `./resume.sh`，已在跑的不會重開）
+- **12-24 曲名重查（店主：「搜不到通常是關鍵字寫錯」）——已跑完**：`sp-mbrel`（1,159 張抓到 MB 原盤曲目）＋`sp-mbrel-chain.sh`（交給 `sp-lb --mbrel`），08:15:04 UTC 結束；resume.sh 看到 log 的完成字樣就不會重開。
+  結果：接上 22 張（審核收 21＋盤名完全相符 1），寫 KV 讀回 22/22（w53 6＋w54 16；細節見 rulings 12-24 那段）。
+  **待辦**：Luc Ferrari《Music Promenade》古典補審題 sp-119 未裁定（2019 兩軌重發 markets 0，要先確認台灣可播）；28 張真的收在別張裡的（`sp-contains-pending.json`）已排進 `sp-search-priority.json`，額度日先找單出版，找不到才審「連那張＋highlight 首曲」。
+  新曲名來源的卡（之後新增、有 CAA／rgMbid 的）要重查時：`node sp-mbrel.mjs` 再 `node sp-lb.mjs --mbrel`。
 - `sp-mb-artists`：12-24 容器重啟後由 resume.sh 接回，00:07:47 UTC 起跑（02:02:31 的 `date` 減行程已跑 1:54:44），這輪待查 813 位。
   **02:17 UTC 主線停掉**：停在 340/813 位、命中 64（MusicBrainz 3,789 次中 3,184 次回 503）；`sp-artists-mb.json` 已提交（2,900 筆，最後寫入 02:13:32）。
   停的理由：它一直改已提交的快取檔，PR 合併後每次收尾都得另開分支才能提交；當時八成以上的請求也被拒。
@@ -134,7 +138,7 @@
     分不出是每日上限還是打太密：下次可加 `--gap=20000`（每 20 秒一次，12-24 新增的選項）試慢速能不能多列；鎖了腳本會自停（exit 3）。
   - 每頁 10 筆（`limit=10`），一位藝人最多 4 次。
   - 截斷名單 12-24 重建後 1,806 位（涵蓋 2,703 張缺口卡），12-24 列到第 205 張卡；照每天約 90 次要好幾週。
-- 再用剩下的額度：`node sp-search.mjs --budget=<600 減去上一步用掉的>`（**用 sp-albums 結尾印的 `calls N` 算**，不要用中途進度列印；12-24 照進度列印算成 508，當天合計約 607 次、超出約 7 次）；`sp-search-priority.json` 列的卡排最前（12-24 新增，現列伍佰《順流逆流》）：先查有 UPC 的（`upc:` 命中即同一個發行），其餘文字搜尋；遇長 429（>120 秒）自己停。
+- 再用剩下的額度：`node sp-search.mjs --budget=<600 減去上一步用掉的>`（**用 sp-albums 結尾印的 `calls N` 算**，不要用中途進度列印；12-24 照進度列印算成 508，當天合計約 607 次、超出約 7 次）；`sp-search-priority.json` 列的卡排最前（12-24 新增；《順流逆流》已接上，現列 28 張「收在別張裡」的卡）：先查有 UPC 的（`upc:` 命中即同一個發行），其餘文字搜尋；遇長 429（>120 秒）自己停。
 - 之後 `node sp-apply.mjs w<N>`。1,901 張 UPC 約 4 天查完。
 - `/v1/artists/{id}/albums` 被鎖到約 12-25 01:13 UTC；`/v1/albums?ids=` 回 403，不要用。
 - 12-23 09:32 起，兩支腳本出手前都會先整批讀 KV（`kv-bulk.mjs`，不花 Spotify 額度），正式站已補上的卡跳過。
@@ -152,3 +156,5 @@
 - **YouTube 固定連結（album_overrides）有 5 張是錯的**（雲端寫不了 album_overrides）：審核退掉、照舊靜音，店主有空改掉或清空即可——
   Claudio Arrau《Beethoven: Piano Sonatas》（2020 Urania 六首選輯）、George Lewis（同名不同人）、Jean-Claude Vannier（2025 曼陀林新專輯）、
   Steve Lacy《Dreams》（套裝盒）、Zoot Sims《Zoot Sims in Paris》（無法確認）。之後各批審核退掉的固定連結也會列在 rulings.md。
+- **Bola Sete《Ocean》（1975）的 KV 封面是別張**（12-24 曲名重查時發現，不急）：KV 的 CAA 封面取自 MB 發行《Ocean Memories》（1999，19 軌、含〈Dindi〉〈Rosa Morena〉），不是 1975 原盤。
+  Spotify 連結已退件不寫；封面要換得先找到 1975 原盤的 CAA 或可靠封面，雲端可用 `kv-fix.mjs` 單卡改。
