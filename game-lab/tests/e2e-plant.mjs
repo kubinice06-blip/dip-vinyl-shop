@@ -603,7 +603,7 @@ async function headBase() {
   const git = a => execFileSync('git', ['-C', root].concat(a), { maxBuffer: 256 * 1024 * 1024 }).toString();
   // 改版前＝HEAD 往回第一個 content.js 還沒有 C.v9.plant 的提交（還沒提交的時候就是 HEAD）；PLANT_BASE_REV 可指定
   let rev = process.env.PLANT_BASE_REV || null;
-  if (!rev) for (const c of git(['rev-list', '--first-parent', '--max-count=80', 'HEAD']).trim().split('\n')) {
+  if (!rev) for (const c of git(['rev-list', '--first-parent', '--max-count=400', 'HEAD']).trim().split('\n')) {
     let tx = ''; try { tx = git(['show', c + ':game-lab/content.js']); } catch (_) { continue; }
     if (!/\bC\.v9\.plant\b/.test(tx)) { rev = c; break; }
   }

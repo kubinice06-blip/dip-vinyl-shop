@@ -586,7 +586,7 @@ async function headBase() {
   // 改版前＝HEAD 往回第一個還沒有 C.v8 的提交（v8 提交之後 HEAD 本身就有 v8，不能拿來當基準）；V8_BASE_REV 可指定
   const git = a => execFileSync('git', ['-C', root].concat(a)).toString();
   let rev = process.env.V8_BASE_REV || null;
-  if (!rev) for (const c of git(['rev-list', '--first-parent', '--max-count=60', 'HEAD']).trim().split('\n')) {
+  if (!rev) for (const c of git(['rev-list', '--first-parent', '--max-count=400', 'HEAD']).trim().split('\n')) {
     let tx = ''; try { tx = git(['show', c + ':game-lab/content.js']); } catch (_) { continue; }
     if (!/\bC\.v8 = \{/.test(tx)) { rev = c; break; }
   }
