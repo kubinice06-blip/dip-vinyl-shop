@@ -310,8 +310,8 @@
 <script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-genre-tree.js?v=6"></script>
 <script src="dip-tune-fly.js?v=9"></script>
-<script src="dip-sky.js?v=4"></script>
-<script src="dip-sky-play.js?v=2"></script>
+<script src="dip-sky.js?v=5"></script>
+<script src="dip-sky-play.js?v=3"></script>
 <script src="dip-artist-intro.js?v=4"></script>
 <script type="module" onerror="bootFail()">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -709,6 +709,7 @@
   let lastPlayerState = { status:'idle', provider:null, artist:'', album:'' }, turntableAngle = 0, turntableVelocity = 0, turntableTarget = 0, turntableFrame = 0, turntableLastTime = 0, turntableSpinReadyAt = 0;
   const MUSIC_MAP_GENRE_NAMES = { jazz:'Jazz', rock:'Rock', electronic:'Electronic', soul:'Soul', hiphop:'Hip-hop', folk:'Folk', classical:'Classical', world:'World', pop:'Pop', blues:'Blues' };
   const glueEnd = s => String(s ?? '').replace(/[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]{4}$/, t => [...t].join('\u2060'));   // 最後四個字不拆開：一段話的最後一行不要只剩一個字
+  document.addEventListener('copy', e => { const s = String(getSelection() || ''); if (!s.includes('\u2060') || !e.clipboardData) return; e.clipboardData.setData('text/plain', s.replace(/\u2060/g, '')); e.preventDefault(); });   // 自己選字複製時，不帶到上面那個看不見的字元
   const escapeCollectionHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
   const RARITY_ORDER = { hall: 8, pearl: 7, heresy: 6, legendary: 5, epic: 4, uncommon: 3, rare: 2, common: 1 };
 

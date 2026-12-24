@@ -5,7 +5,7 @@
 (function (global) {
   'use strict';
   const D = global.DipSky; if (!D?.kit) return;
-  const K = D.kit, { S, E, NODE, BASE, PLAY, scan, rnd, clamp, plain, played } = K;
+  const K = D.kit, { S, E, NODE, BASE, PLAY, scan, rnd, clamp, plain, played, late } = K;
   const segs = id => (id ? id.split('/').length : 0), last = id => id.slice(id.lastIndexOf('/') + 1), under = (k, id) => !id || k.startsWith(id + '/');
   const shuffle = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const fame = k => k.classic - .8 * k.obscurity + (k.tier === 'hall' ? .6 : 0);      // 名氣：經典、又不冷門的在前面
@@ -44,7 +44,7 @@
   // 哪個年代的人：最有名那三張的中間那年；古典寫的是錄音年份，不看
   const yearsOf = (B, a) => best(B, a).slice(0, 3).map(i => B.L[i].card.year).filter(y => y > 1000), midOf = Y => Y.sort((x, y) => x - y)[Y.length >> 1] || 0;
   // 古典：彈琴的、拉琴的、唱的、指揮的分開（看名字底下那行小字）。分類只寫時期，不分的話選三位鋼琴家，六成抽到交響曲、歌劇
-  const PLAYS = [[/鋼琴$|大鍵琴|管風琴/, 'key'], [/提琴|重奏$/, 'str'], [/[男女]高音|男[中低]音|合唱|重唱/, 'sing'], [/指揮|樂團$/, 'orch'], [/配樂|音樂劇/, 'film'], [/吉他|魯特|豎琴/, 'pluck'], [/長笛|單簧管|小號|法國號/, 'wind'], [/作曲/, 'comp']];
+  const PLAYS = [[/鋼琴$|大鍵琴|管風琴/, 'key'], [/提琴|重奏$/, 'str'], [/[男女][高中低]音|合唱|重唱/, 'sing'], [/指揮|樂團$/, 'orch'], [/配樂|音樂劇/, 'film'], [/吉他|魯特|豎琴/, 'pluck'], [/長笛|單簧管|小號|法國號/, 'wind'], [/作曲/, 'comp']];
   const playOf = (B, a) => { const P = B.play ||= new Map(); let r = P.get(a); if (r === undefined) { const t = lineOf(B, a); P.set(a, r = (PLAYS.find(([re]) => re.test(t)) || [])[1] || ''); } return r; };
   function around(B, a) {      // 這位藝人的附近：每張一個 0～1 的分數
     let w = B.near.get(a); if (w) return w; w = new Float64Array(B.L.length); B.near.set(a, w); const src = (names.k[B.g]?.[a] || [a]).filter(x => B.by.has(x)), ids = src.flatMap(x => B.by.get(x)); if (!ids.length) return w; const here = [...new Set(src.map(x => placeOf(B, x)))], cl = B.g === 'classical', mid = cl ? 0 : midOf(src.flatMap(x => yearsOf(B, x))), play = new Set(cl ? src.map(x => playOf(B, x)).filter(Boolean) : []), same = m => { if (!play.size) return 1; const r = playOf(B, nameOf(m)); return play.has(r) ? 1 : r ? .1 : .3; };
@@ -59,7 +59,7 @@
     for (const a of L) for (const i of B.by.get(a) || []) m[B.L[i].i] = 1; let n = 0; for (const x of m) n += x; const M = { m, n }; B.mask.set(key, M); return M;
   }
   const songs = (B, a) => { let L = B.song.get(a); if (!L) { L = (B.by.get(a) || []).map(i => B.L[i]).sort((x, y) => fame(y.card) - fame(x.card)); B.song.set(a, L); } return L.filter(c => !E.mute(c)); };
-  const unheard = x => songs(setOf(kind(x.id)), x.who).some(c => !played.has(c.h));
+  const unheard = x => songs(setOf(kind(x.id)), x.who).some(c => !played.has(c.h) && !K.soft.has(c.i));      // 太小聲、輪播不放的那幾首不算，不然這一格永遠「還有沒放過的」，一直重放同一張
   // 這位最常掛在哪一格：越有名的唱片越算數（只看張數的話，後來那幾張會蓋過大家認得的那幾張）
   const best = (B, a) => { let L = B.top?.get(a); if (!L) { L = (B.by.get(a) || []).sort((x, y) => fame(B.L[y].card) - fame(B.L[x].card)); (B.top ||= new Map()).set(a, L); } return L; };
   const most = (B, a, deep) => { const m = new Map(); best(B, a).forEach((i, k) => { for (const n of B.nodes[i]) if (n.split('/').length > 2 === deep) m.set(n, (m.get(n) || 0) + 1 / (k + 2)); }); return [...m].sort((x, y) => y[1] - x[1])[0] || ['', 0]; };
@@ -104,24 +104,25 @@
   // 抽：三位輪流當主角，在主角附近、年代接近的裡面挑，不抽你選的那三位自己的；比較少人知道的機會多一點
   function draw(range) {
     const got = range ? gotOf(range) : []; if (!got.length) return PLAY.genre.draw(range); const g = kind(range), B = setOf(g), W = blend(B, got), at = new Map(B.L.map((c, i) => [c.i, W[i]]));
-    const no = new Set(names.d[g] || []), fine = c => c && c !== S.at && !VA.test(c.card.artist) && !no.has(nameOf(c)) && !kin(nameOf(c), got) && !K.isSeen(c), extra = special(g, B, at, fine, range); if (extra) return extra;
-    const shown = new Set(); for (let p = range; p.includes('/');) { p = p.slice(0, p.lastIndexOf('/')); for (const a of A.four.get(p) || []) shown.add(a); }      // 剛剛發過、沒選的那幾位也先不抽，不然選了像沒選
-    for (const strict of [true, false]) for (let t = 0; t < got.length; t++) {
+    const no = new Set(names.d[g] || []), fine = c => c && c !== S.at && !VA.test(c.card.artist) && !no.has(nameOf(c)) && !kin(nameOf(c), got) && !K.isSeen(c), just = late(), shown = new Set(), off = new Set();
+    for (let p = range; p.includes('/');) { p = p.slice(0, p.lastIndexOf('/')); for (const a of A.four.get(p) || []) shown.add(a); for (const a of A.past.get(p) || []) off.add(a); }      // 剛剛發過、沒選的（shown）跟按「換一批」換掉的（off）先不抽，不然選了像沒選
+    const extra = special(g, B, at, fine, range, c => !shown.has(nameOf(c)) && !off.has(nameOf(c))); if (extra) return extra;
+    for (const lax of [0, 1, 2]) for (let t = 0; t < got.length; t++) {
       const a = got[A.turn++ % got.length], w = around(B, a);      // 年代、地方已經算在「像不像」裡
-      const L = B.L.map((c, i) => [w[i] > 0 && !c.card.tier && (!strict || (!played.has(c.h) && !shown.has(nameOf(c)))) && fine(c) ? w[i] : 0, c]).filter(x => x[0] > 0).sort((p, q) => q[0] - p[0]).slice(0, 40);
-      if (L.length < (strict ? 8 : 1)) continue; const c = roll(L.map(([v, c]) => [v * (c.card.obscurity >= 3 ? 1.6 : 1), c])); A.why.set(c.i, [range, `依你所選 ${a} 挑出的`]); return c;
+      const L = B.L.map((c, i) => [w[i] > 0 && !c.card.tier && (lax > 1 || (!just.has(c.h) && !shown.has(nameOf(c)) && (lax || !off.has(nameOf(c))))) && fine(c) ? w[i] : 0, c]).filter(x => x[0] > 0).sort((p, q) => q[0] - p[0]).slice(0, 40);
+      if (L.length < (lax > 1 ? 1 : 8)) continue; const c = roll(L.map(([v, c]) => [v * (c.card.obscurity >= 3 ? 1.6 : 1), c])); A.why.set(c.i, [range, `依你所選 ${a} 挑出的`]); return c;
     }
     const near = B.L.filter((c, i) => W[i] > 0 && !c.card.tier && !VA.test(c.card.artist) && !no.has(nameOf(c)) && !kin(nameOf(c), got)); if (!near.length) return PLAY.genre.draw(g); K.unsee(near); return near.filter(c => c !== S.at)[rnd(near.length - 1)] || near[0];      // 附近的都看過了：清掉重來
   }
   // 原本那版的機會照舊：店裡在售 10%、IG 介紹過 10%、殿堂／流亡／異端各 3%、流行 5%。只挑星圖上有的，跟你選的越像機會越大；
   // 店裡在售、IG 介紹過的：先挑跟選的三位有關的；都沒有關係也照樣給（那一類店裡常常只有一兩張，只給有關的話搖滾會從一成掉到 1.3%），
   // 但話要照實說：落在亮起來的那一片（跟三位最像的那些）才說「也對上你選的」。主類型是這一類的一張都沒有（藍調、古典），才給副類型沾到的。給過一次這一趟就不再出現
-  function special(g, B, at, fine, range) {
+  function special(g, B, at, fine, range, free) {
     const r = Math.random(), X = A.more.get(g) || {}, pull = (L, why, any) => { const own = L.some(c => K.main(c) === g), P = L.filter(c => (own ? K.main(c) === g : c.card.genres.includes(g)) && fine(c)), N = P.filter(c => at.get(c.i) > 0), c = N.length ? roll(N.map(c => [at.get(c.i), c])) : P[rnd(P.length)] || null;
       if (c) A.why.set(c.i, [range, any ? why : why + (maskOf(g, gotOf(range)).m[c.i] ? '，也對上你選的' : own ? '，跟你選的同一類' : `，也帶一點${g === 'world' ? '世界音樂' : NODE.get(g).zh}`)]); return c; };
     if (r < .1) return pull(X.shop || [], '店裡剛好有這張'); if (r < .2) return pull([...(X.reel || new Map()).keys()].map(i => K.C[i]), 'IG 介紹過');
     for (const [t, zh] of [['hall', '殿堂'], ['pearl', '流亡'], ['heresy', '異端']]) if (Math.random() < .03) return pull(B.L.filter(c => c.card.tier === t), `難得出現的「${zh}」`);
-    return Math.random() < .05 ? pull(B.L.filter(c => !c.card.tier && c.card.classic >= 4 && c.card.accessibility <= 2 && c.card.obscurity <= 2 && at.get(c.i) > 0), `依你所選的${gotOf(range).length > 2 ? '三位' : ' ' + gotOf(range).join('、')}，挑一張大家都愛的`, true) : null;
+    return Math.random() < .05 ? pull(B.L.filter(c => !c.card.tier && c.card.classic >= 4 && c.card.accessibility <= 2 && c.card.obscurity <= 2 && at.get(c.i) > 0 && free(c)), `依你所選的${gotOf(range).length > 2 ? '三位' : ' ' + gotOf(range).join('、')}，挑一張大家都愛的`, true) : null;
   }
   const whyOf = c => { const r = A.why.get(c.i); return r && r[0] === S.range ? r[1] : ''; };      // 重選三位以後，上一組的說明不算數
   function more(g) {      // 店裡在售的、IG 介紹過的：背後先查好，抽的時候才來得及
@@ -144,9 +145,9 @@
     hint: on => (S.node ? (scan.pin ? '再點一下選這位，點別的就換一位' : `點一下先${on ? '聽' : '看'}，再點一下選這位`) : scan.pin ? '再點一下進去，點別的就換一種' : `點一下先${on ? '聽' : '看'}，再點一下進去`),
     cols: ({ side }) => (S.node ? (side ? [2, 1] : [2]) : null),
     mask: id => (id.includes('/') && K.ready && K.subs ? maskOf(kind(id), gotOf(id)) : K.maskOf(kind(id))), glow: x => (x.who ? maskOf(kind(x.id), [x.who]) : K.maskOf(x.id)),      // 輪到誰，就亮他附近那一片
-    rep: (x, not) => (x.who ? nextOf(songs(setOf(kind(x.id)), x.who).filter(c => !not?.has(c.i)), 2.4) || songs(setOf(kind(x.id)), x.who)[0] || null : K.repOf(x.id, not)),
+    rep: (x, not) => (x.who ? nextOf(songs(setOf(kind(x.id)), x.who).filter(c => !not?.has(c.i)), 2.4) || nextOf(songs(setOf(kind(x.id)), x.who), 2.4) || null : K.repOf(x.id, not)),
     // 這位能放的都放過了、別位還有沒放過的：先跳過，同一格每次播出來都要是新的一張（停在這位的時候照放）
-    rest: x => !!x.who && scan.pin !== x && !!x.last && x.next !== x.last && !unheard(x) && scan.L.some(y => y !== x && y.who && unheard(y)),
+    rest: x => !!x.who && scan.pin !== x && !!x.last && !x.redo && !unheard(x) && scan.L.some(y => y !== x && y.who && unheard(y)),
     at: c => scan.L.findIndex(x => (x.who ? x.who === nameOf(c) : false)), pick: (x, c) => { if (x.who) A.pick.set(x.id, c); },
     marks: id => id.split('/').map((_, i, a) => A.pick.get(a.slice(0, i + 1).join('/'))).filter(Boolean),
     // 換一批、重選三位：換掉的先記著，不要馬上又發到
@@ -181,8 +182,16 @@
   function said(c) {      // 這張配哪一段話：抽到的照抽卡那一套挑，旁邊的挑同一種心情那段；同一趟裡看過的就不再換，退回去還是原來那段
     const k = c && M.key?.get(c.i), r = S.range, at = r + '|' + c?.i; if (!k) return null; if (M.say.has(at)) return M.say.get(at); const P = mo().bank.passages[k], m = [M.mood.get(r), M.of.get(c.i), ...moodsAt(r)].find(x => x && P[x]); if (!m) return null; const L = ids(r), t = mo().api.passageOf(k, m, L.length ? mo().api.vectorOf(L) : null, scenes(L)) || null; M.say.set(at, t); return t;
   }
-  function moodDraw(range) {      // 答題時才聽過的先不抽（連抽三十次都是聽過的才放行）
-    const api = mo().api, L = ids(range), md = api.classify(L), v = api.vectorOf(L); for (let i = 0; i < 40; i++) { const r = api.pickCard(md, mo().seen(), v, scenes(L)), c = r && M.by.get(r.key); if (!c || (c === S.at && i < 39) || (played.has(c.h) && i < 30)) continue; const at = range + '|' + c.i; M.mood.set(range, r.mood); if (!M.say.has(at)) M.say.set(at, r.passage); M.hit.add(at); return c; } return null;
+  const plays = c => !E.mute(c) && c.card.accessibility < 5;      // 選單上會放的：有試聽、不是純噪音那種
+  // 先照常抽，抽到聽過的才換：先換沒聽過的，再換不是剛剛才聽的，都要是選單會放的那種。只說「先抽沒聽過的」的話，玩個六、七輪以後會一直抽到選單從來不放的那幾張
+  function moodDraw(range) {
+    const api = mo().api, L = ids(range), md = api.classify(L), v = api.vectorOf(L), just = late(); let swap = false;
+    for (let i = 0; i < 80; i++) {
+      const r = api.pickCard(md, mo().seen(), v, scenes(L)), c = r && M.by.get(r.key); if (!c || (c === S.at && i < 79)) continue;
+      if (!swap && played.has(c.h)) { swap = true; continue; } if (swap && i < 70 && (!plays(c) || (i < 40 ? played : just).has(c.h))) continue;
+      const at = range + '|' + c.i; M.mood.set(range, r.mood); if (!M.say.has(at)) M.say.set(at, r.passage); M.hit.add(at); return c;
+    }
+    return null;
   }
   const fresh = () => { for (const k of ['q', 'lead', 'pick', 'mood', 'of', 'say']) M[k].clear(); M.hit.clear(); };
   PLAY.quiz = {
@@ -194,7 +203,7 @@
     hint: on => (scan.pin ? '再點一下選這個，點別的就換一首' : `點一下先${on ? '聽' : '看'}，再點一下選這個`), cols: ({ side }) => (side ? [1, 2] : [1]),
     mask: id => moodMask(moodsAt(id)), glow: x => moodMask([x.mood]),
     // 輪播不放硬蕊度 5 的（純噪音那種，第一題就轟一段會嚇跑人）；最後抽得到，旁邊也逛得到
-    rep(x, not) { if (!M.by) return null; const L = listOf(x.mood).filter(c => !E.mute(c) && c.card.accessibility < 5), P = L.filter(c => !not?.has(c.i)), c = nextOf(P.length ? P : L, 1.4); if (c) M.of.set(c.i, x.mood); return c; },
+    rep(x, not) { if (!M.by) return null; const L = listOf(x.mood).filter(plays), P = L.filter(c => !not?.has(c.i)), c = nextOf(P.length ? P : L, 1.4); if (c) M.of.set(c.i, x.mood); return c; },
     pick: (x, c) => { M.pick.set(x.id, c); }, marks: id => ids(id).map((_, i, a) => M.pick.get(a.slice(0, i + 1).join('/'))).filter(Boolean),
     renew: id => { if (!id) fresh(); }, draw: moodDraw, words: said,
   };
