@@ -12479,5 +12479,153 @@
  "cover6:armin van buuren|communication part 1-3": {
   "verdict": "reject",
   "reason": "主線（12-24）：卡片是 Part 1–3 三首合集，Spotify 是 2007 年 Part 3 單曲。"
+ },
+ "cover6:pi-hsien chen 陳必先|bach: goldberg variations": {
+  "verdict": "reject",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 這張是 2010 年發行、只掛作曲家，看不出是不是卡片 1988 年那次錄音；古典同一人常錄好幾次，不收。"
+ },
+ "cover6:muzsikás|máramaros: the lost jewish music of transylvania": {
+  "verdict": "accept",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：同盤名、同團、14 軌；Spotify 的 1988-01-01 是佔位日期（本盤 1993 年 Hannibal 發行），不是更早的另一張。"
+ },
+ "cover6:martin carthy & dave swarbrick|byker hill": {
+  "verdict": "accept",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：1967-06-05 原盤（14 軌），和已收的《But Two Came By》同樣是掛 Martin Carthy 名下。"
+ },
+ "cover6:charles lloyd|dream weaver": {
+  "verdict": "accept",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：同一份錄音：Autumn Sequence 721 秒＝原盤前三首 83＋481＋154；Meditation＋Dervish Dance 696＝188＋504；其餘三首秒數逐首相符。"
+ },
+ "cover6:revolutionary ensemble|vietnam": {
+  "verdict": "accept",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：原盤就是〈Vietnam 1〉〈Vietnam 2〉兩段長曲（合計 48 分鐘），1972-10-10 發行；Spotify 因只有兩軌標成單曲。"
+ },
+ "cover6:robert henke|piercing music": {
+  "verdict": "accept",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：原作就是一首 60 分鐘的長曲（3642 秒），1994-05-24 發行；Spotify 因只有一軌標成單曲。"
+ },
+ "cover6:thad jones & mel lewis|live at the village vanguard": {
+  "verdict": "accept",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：卡片的 MB 發行就是 2005 年 9 軌版，Spotify 9 首曲名、秒數逐首相符（634／422／428…）。"
+ },
+ "cover6:the rollies|dansa yok dansa": {
+  "verdict": "accept",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：同盤名、Spotify 標 1977 原發行年，2023 重製加收曲；藝人頁是網路搜尋找到、驗證過的 The Rollies。"
+ },
+ "cover6:xpdc|darjah satu": {
+  "verdict": "reject",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 是 2000 年版，含〈Gerak 2000〉，像是重新發行／重錄，沒有原盤曲目可核對。"
+ },
+ "cover6:collage|collage": {
+  "verdict": "reject",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 是 2000 年 24 軌精選，不是 1971 年原專輯。"
+ },
+ "cover6:xpdc|timurbarat": {
+  "verdict": "reject",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 是 1997 年版，卡片 1992 年，沒有原盤曲目可核對。"
+ },
+ "retro:cover6:yehudi menuhin & ravi shankar|west meets east": {
+  "verdict": "accept",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：1966 原盤：前三首秒數逐首相符（242／707／527），Enescu 奏鳴曲 1427 秒在 Spotify 拆成樂章。"
+ },
+ "retro:cover6:lerner & loewe|camelot": {
+  "verdict": "reject",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 是 1965 年 10 首的另一份錄音（精選型態），不是卡片 1960 年的版本。"
+ },
+ "retro:cover6:lerner & loewe|my fair lady": {
+  "verdict": "reject",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 是 2006 年《20th Anniversary Broadway Cast》，另一個卡司的錄音。"
+ },
+ "retro:cover6:die verbannten kinder evas|in darkness let me dwell": {
+  "verdict": "accept",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：不是古典錄音，是 1999 年 darkwave 原專輯，同名同年、9 軌。"
+ },
+ "cover6:lerner & loewe|my fair lady": {
+  "verdict": "reject",
+  "reason": "主線（12-24）：Spotify 是 1961 年 Karin Hübner 主演的德語版卡司錄音，不是卡片那份。"
+ },
+ "cover6:秋吉敏子|toshiko meets her old pals": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：1961 原盤，6 首（So What、The Night Has a Thousand Eyes、Donna Lee、Quebec、Old Pals…）在 Spotify 用日文名《トシコ 旧友に会う》。"
+ },
+ "cover6:本多俊之|burnin' waves": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：katakana of Burnin' Wave(s), same year（Spotify《バーニング・ウェイヴ (1978, ALBUM, 8 軌, 台灣可播 true)》）"
+ },
+ "cover6:本多俊之|opa com deus": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：katakana of Opa! Com Deus, same year（Spotify《オパ!コン・デウス (1979, ALBUM, 8 軌, 台灣可播 true)》）"
+ },
+ "cover6:本多俊之|boomerang": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：katakana of Boomerang, same year（Spotify《ブーメラン (1981, ALBUM, 8 軌, 台灣可播 true)》）"
+ },
+ "cover6:鈴木勲|three cushion": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：katakana of Three Cushion, same year（Spotify《スリー・クッション (1981, EP, 6 軌, 台灣可播 true)》）"
+ },
+ "cover6:鈴木勲|self-portrait": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：自画像 = Self-Portrait, same year（Spotify《自画像 (1981, ALBUM, 7 軌, 台灣可播 true)》）"
+ },
+ "cover6:登川誠仁|スピリチュアル ユニティ": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：katakana ↔ English Spiritual Unity, same year（Spotify《Spiritual Unity (2001, ALBUM, 16 軌, 台灣可播 true)》）"
+ },
+ "cover6:登川誠仁|スタンド！": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：katakana ↔ English Stand!, same year（Spotify《Stand! (2002, ALBUM, 12 軌, 台灣可播 true)》）"
+ },
+ "cover6:阿飛西雅|失語的鱷魚社會": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：失語(aphasia)的鱷魚(crocodile)社會(society), same year（Spotify《The Crocodile Society of Aphasia (2008, ALBUM, 8 軌, 台灣可播 tru》）"
+ },
+ "cover6:阿飛西雅|知覺的礁岩": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：English title of 知覺的礁岩 (知覺=known/perceived, 礁岩=rocks), same year（Spotify《Known Rocks (2017, ALBUM, 11 軌, 台灣可播 true)》）"
+ },
+ "cover6:outer limits|a boy playing the magical bugle horn": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：少年の不思議な角笛 = the boy's magic horn (English title), same year（Spotify《少年の不思議な角笛 (1986, ALBUM, 8 軌, 台灣可播 true)》）"
+ },
+ "cover6:菊地雅章セクステット|matrix": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：1969 年《Matrix》的 2017 再發，6 首（Matrix、Little Abby、Green Dolphin Street…）。"
+ },
+ "cover6:鈴木勲クァルテット|orang-utan": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：katakana of Orang-Utan, same year（Spotify《オランウータン (1975, ALBUM, 4 軌, 台灣可播 true)》）"
+ },
+ "cover6:芸能山城組|恐山/銅之剣舞": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：原作就是兩段長曲〈恐山〉〈銅之剣舞〉（1201／1127 秒），Spotify 羅馬字盤名、標 1977（卡片 1976），因只有兩軌標成單曲。"
+ },
+ "cover6:김현식|김현식 3집": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：3집 = Vol.3 (third album), same year（Spotify《김현식 Vol.3 (1986, ALBUM, 11 軌, 台灣可播 true)》）"
+ },
+ "cover6:김현식|김현식 2집": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：MB 原盤 11 首曲名、秒數逐首相符（사랑했어요 263／266…），Spotify 以主打曲為盤名。"
+ },
+ "cover6:어떤날|어떤날 ii": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：어떤날 = oneday (band name in English), II, same year（Spotify《oneday II (1989, ALBUM, 8 軌, 台灣可播 true)》）"
+ },
+ "cover6:어떤날|어떤날 i": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：어떤날 = oneday; 1st album (subtitled 1960·1965), same year（Spotify《oneday 1 (1960:1965) (1986, ALBUM, 9 軌, 台灣可播 true)》）"
+ },
+ "cover6:владимир чекасин|nomen nescio (некое лицо)": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：same Latin/Russian bilingual title Nomen Nescio = Некое лицо（Spotify《Владимир Чекасин: Nomen Nescio / Некое лицо (1988, ALBUM, 2 》）"
+ },
+ "retro:cover6:冨田勲|展覧会の絵": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：冨田勲 1975 年合成器版：這張列在 Spotify 冨田勲（Isao Tomita）藝人頁的熱門專輯，1975、14 軌；專輯頁只掛作曲家 Mussorgsky。"
+ },
+ "retro:cover6:busch quartet|schubert: death and the maiden / string quartet d 887": {
+  "verdict": "accept",
+  "reason": "主線（12-24 跨語言盤名配對，代理提出、主線逐張核對年份／曲目）：列在 Spotify Busch Quartet 藝人頁；D.810＋D.887 同一組合，Busch 四重奏這兩首各只有一次商業錄音（1936／1938），2008 是再發。"
  }
 }

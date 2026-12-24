@@ -1,5 +1,26 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-24｜dip-vinyl-shop＋KV｜Spotify 額度用完後改用網路搜尋補藝人 ID：再接上 119 張；比對規則補上泰／緬／波斯等文字
+
+- 店主：「你不是有方法可以靠外部方法搜尋嗎」。
+- **做法**：查藝人 ID，不逐張查專輯。2,449 位藝人（2,948 張缺口卡）沒有任何 Spotify 藝人 ID，藝人頁爬取和 API 目錄都碰不到他們。
+  - 缺口卡最多的 150 位，由兩支代理用網路搜尋找，用了 176 次。
+  - Spotify 公開頁驗證通過 143 位：名字相符 93、作品相符 23、人工判定 27（例：浅川マキ＝Maki Asakawa）。
+  - 藝人頁爬取寫進 w55 98 張；代理提出跨語言盤名配對（Boomerang↔ブーメラン、失語的鱷魚社會↔The Crocodile Society of Aphasia），主線核對後寫進 w56 21 張。
+- **系統漏洞（已修）**：`match.mjs` 的 normalize 會把泰、緬甸、波斯、高棉、亞美尼亞文整串刪成空字串，這些語言的 49 張卡一張都沒接上過。已加入這些字元範圍，修好後泰國 Carabao、Caravan、Micro 等陸續對上。
+- **事故**：w56 寫入後未滿 90 秒就抽查正式站。舊版 Worker 遇到新鍵 MISS，當場搜尋後把 `{}` 寫回 KV，蓋掉 1 張（本多俊之《Boomerang》）。
+  - 已用 `kv-fix` 重寫，讀回相符。
+  - 規則：正式站抽查一律等 KV 讀回相符後才打。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`
+  - 新腳本：`sp-web-artists.mjs`
+  - 修改：`sp-crawl.mjs`、`sp-apply.mjs`（新來源 xlang-manual）、`batch-progress/spotify-fill-20261106/match.mjs`
+  - 資料：`sp-web-*`、`sp-artists-web.json`、`sp-xlang*`、`sp-*-w55/w56.json`、`rv-batches/sp-122～125.json`、`sp-verdicts.json`、`sp-artist-ids-trunc.json`、`kv-fix-20261224-boomerang*.json`
+  - 紀錄：`rulings.md`、`HANDOFF.md`
+- **驗證**：
+  - w55 98/98（11:21:03 UTC）、w56 21/21（11:27:37 UTC）讀回相符；正式站抽查 Boomerang、ネーネーズ《あしび》皆為 KV-HIT。
+  - normalize 測試：同名相符、不同名不相符；`node --check` 都通過。
+- **下個工作階段**：第三份名單 27 位泰、緬等藝人；其餘約 2,300 位沒有 ID 的藝人，每次 150 位（見 HANDOFF）。
+
 ### 2026-12-24｜dip-vinyl-shop＋KV｜伍佰《順流逆流》接上（整張收在《伍佰電影歌曲典藏》第 17～26 首）；曲名借錯的卡改用 MB 原盤曲目重查，再接上 22 張
 
 - 店主：「Spotify 搜不到通常是因為搜尋關鍵字寫錯，再試一次」。

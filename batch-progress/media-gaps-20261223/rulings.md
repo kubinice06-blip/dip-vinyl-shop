@@ -1492,3 +1492,37 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   正式站 Worker `/spotify-search` 抽查 Lamp、Talulah Gosh 皆 `X-Cache: KV-HIT`。
 - **剩下 28 張真的收在別張裡**（套裝、精選、卡片那張在中段，例：Sham 69 在《The Albums》第 2～13 首、The Vaselines《Dum-Dum》在 Deluxe 第 8～16 首）：
   寫進 `sp-contains-pending.json`，並排進 `sp-search-priority.json`——下一個額度日 sp-search 先找單出版，找不到才審「連到那張＋highlight 首曲」。
+
+## 12-24 店主：「你不是有方法可以靠外部方法搜尋嗎」（Spotify API 當日額度用完後，09:30 UTC 起）
+
+- **判斷**：Wikidata、MusicBrainz、ListenBrainz、藝人公開頁先前都跑過；還沒大量用的是網路搜尋（WebSearch，每工作階段共用約 200 次，開工前已用 4 次）。
+  逐張查不划算（6,417 張），改查**藝人 ID**：還沒接上的卡裡 2,449 位藝人（2,948 張）沒有任何 Spotify 藝人 ID，藝人頁爬取和 API 目錄都碰不到他們；
+  一次搜尋找到一位，就能順著藝人頁比他名下所有缺口卡。
+- **做法**：缺口卡最多的 150 位（483 張；不含 Various Artists）分兩支代理（Sonnet）各 75 位，只用網路搜尋、只抄結果網址裡的 ID（`sp-web-artists-1/2.jsonl`）。
+  實際用 176 次（一支自述超出上限 8 次），工作階段累計約 180 次。
+- **驗證**（`sp-web-artists.mjs`，Spotify 公開頁，免 API 額度）：名字在別名變體裡 93 位、藝人頁作品對上卡片盤名 23 位、主線人工判定 27 位（`sp-web-artists-manual.json`），共 143 位；不收 7 位：
+  Арсенал（搜到的是比利時電子團 Arsenal）、Ensemble Organum（搜到 Anonymous）、零與聲音解放組織（搜到的「零」是另一個 2025 年的團）、
+  吉沢元治、Cassiber、Каданс、Fred Cockerham/Tommy Jarrell/Oscar Jenkins（沒有結果）。
+  人工判定的例子：浅川マキ＝Maki Asakawa、不失者＝Fushitsusha、阿飛西雅只收《The Crocodile Society of Aphasia》那個 Aphasia（另三個同名外國團不收）、
+  ไมโคร 只收樂團 Micro（不收主唱 กบ ไมโคร 個人頁）、團名卡（日野皓正クインテット、鈴木勲クァルテット、菊地雅章セクステット）收團長個人頁——逐張盤名、年份仍要對上才收。
+- **系統漏洞（已修）**：`match.mjs` 的 normalize 只留拉丁、希臘、西里爾、假名、中文、韓文，**泰、緬甸、波斯、高棉、亞美尼亞文整串被刪成空字串**，
+  這些語言的 49 張缺口卡沒有一張接上過（盤名永遠比不到）。加入這些字元範圍（另含希伯來、印度諸文、寮、喬治亞、衣索比亞），測過：同名相符、異名不相符。
+- **爬取**（`sp-crawl.mjs` 讀 `sp-artists-web.json`，驗證過的 Spotify 名字加進名字變體）：命中 98 張（網路搜尋補到的藝人 92 張）。
+  - 年份差大的逐張看過：泰國 Caravan 三張 2022／2025 版是同一批錄音換曲序（บ้านนาสะเทือน 412／409 秒、คาราวาน 638／630 秒…），收；其餘是同名再版。
+  - 審核 15 題（sp-122、sp-123）：收 9（Charles Lloyd《Dream Weaver》秒數加總相符、Revolutionary Ensemble《Vietnam》與 Robert Henke《Piercing Music》原作就是 2 軌／1 軌長曲、
+    Thad Jones & Mel Lewis 2005 版、Muzsikás、Martin Carthy《Byker Hill》、The Rollies、《West Meets East》、Die Verbannten Kinder Evas），
+    退 6（陳必先 Goldberg 看不出是哪次錄音、XPDC 兩張年份對不上、Collage 2000 精選、Lerner & Loewe《Camelot》《My Fair Lady》是別的卡司錄音）。
+- **寫 KV**：w55 98 張（11:19:27 UTC 寫，11:21:03 讀回 98/98）。
+- 截斷名單重建：`sp-trunc-ids.mjs` 新增 30 位（其中 21 位是這次網路搜尋補到的），明天 API 列完整目錄時一起列。
+- **沒查到的**：第三份名單 `sp-web-targets-3.json`（27 位泰、緬、高棉、波斯文藝人，沒有 ID、也不在這次 150 位裡），本工作階段搜尋額度不夠，留給下個工作階段。
+- **跨語言盤名配對**（程式只比得到同一種寫法，Boomerang↔ブーメラン 這類比不到）：網路搜尋補到的藝人中，還有缺口卡的 112 位，把缺口卡和藝人頁專輯並列，
+  一支代理（不上網，只憑知識）提出 22 組；主線逐張核對年份、曲目後收 21、退 1（鈴木良雄《Wings》卡片 1981、Spotify 1987，可能是另一張）。
+  - 例：本多俊之《Burnin' Waves》《Opa Com Deus》《Boomerang》→ 日文片假名盤名；阿飛西雅《失語的鱷魚社會》→《The Crocodile Society of Aphasia》、《知覺的礁岩》→《Known Rocks》；
+    登川誠仁《スピリチュアル ユニティ》→《Spiritual Unity》；김현식 2집→《사랑했어요, Vol. 2》（MB 原盤 11 首秒數相符）；어떤날 I／II→《oneday》。
+  - 古典兩張另走 retro 題：冨田勲《展覧会の絵》（列在冨田勲藝人頁、1975、14 軌，專輯頁只掛 Mussorgsky）、Busch Quartet D.810＋D.887，收。
+  - 同批另一題 Lerner & Loewe《My Fair Lady》→ 1961 德語卡司，退。
+  - 流程：`sp-xlang.jsonl`（how=xlang）→ `sp-apply` 新來源 `xlang-manual`，一律標 `title-other-language` 交審核（sp-124、sp-125）。
+  - **w56 21 張**（11:24:16 UTC 寫，11:27:37 讀回 21/21——含下面重寫的那張）。正式站抽查本多俊之《Boomerang》、ネーネーズ《あしび》皆回新連結（KV-HIT）。
+  - **w56 讀回 20/21，1 張被我自己弄壞又修好**：寫入（11:24:16）後未滿 90 秒就從正式站 `/spotify-search` 抽查本多俊之《Boomerang》，邊緣節點還讀不到這個新鍵（MISS），
+    正式站 Worker（舊版，#6 未部署）當場搜 Spotify、把空結果 `{}` 寫回 KV，蓋掉了 w56 的值（11:25:51 讀回時是 `{}`）。
+    11:26:10 用 `kv-fix-20261224-boomerang.json` 照同批格式重寫。**規則：正式站抽查一律等 KV 讀回相符之後才打**（新鍵 MISS 會觸發 Worker 現場搜尋並覆寫）。
