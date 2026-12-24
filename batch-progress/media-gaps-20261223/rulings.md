@@ -1326,3 +1326,123 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - 無頭測試加到 27 題（含上列 5 個情境＋清單 30 秒截止；快速模式跳過兩題 30 秒的），快速模式 25/25；**拿修正前的播放器跑，新加的 5 題全部失敗**（確認測試抓得到）。
     註：Playwright 的 `page.evaluate` 本身算一次使用者手勢（`navigator.userActivation.isActive` 為 true），手勢外的測試要等約 5 秒過期才呼叫。
 - **既有問題（不是這次造成）**：repo 原本的 `scripts/verify-playback.mjs` 早就跑不起來（假 window 沒有 addEventListener、斷言還停在舊版 `primePreviewFromGesture()` 字串），這次不修，播放行為改以 yt-player-test 驗證。
+
+## 店主確認三盲鼠要 YouTube 試聽＋#677 合併（12-24 00:10 UTC 前）
+- **#677 已合併**（merge commit 6e9663409，店主核准合併指令），正式站 Cloudflare Pages 部署成功（00:06 UTC 查）。
+- **店主 12-24：「三盲鼠要」**——回覆 12-23 收尾時提的三盲鼠決定。17:29 那條裁定（店主 07-22「三盲鼠維持不處理試聽」→ 這次「所有專輯」優先、一律送審）
+  改由店主確認，19 張保留，不撤。
+- 接著重看剩下 disabled 的三盲鼠：
+  - 狀態檔 21 行 disabled 裡，**7 行用的是舊的羅馬字鍵**（ayako hosokawa、koji moriyama、sunao wada quartet、sunao wada quintet + 1、naosuke miyamoto sextet、
+    new direction unit、今田勝トリオ|toya…）：卡片後來改成日文名（細川綾子、森山浩二 + 山本剛トリオ、和田直カルテット、和田直、宮本直介セクステット、
+    高柳昌行ニュー・ディレクション・ユニット、戸谷重子 with 今田勝トリオ），狀態行對不到卡，這 7 張在 gapset 是一般缺口（map），本來就在 YouTube 解析範圍。
+    其中森山浩二《Smile》、和田直《Coco's Blues》早已審過收進索引（不在 19 張裡，所以三盲鼠播 YouTube 的其實是 21 張，加峰厚介《2nd Album》＝22）。
+    舊鍵那 7 行對不到任何卡、不影響播放（`seed_cards.json` 的藝人欄是日文名，播放器 `dip-player.js:1062` 用「藝人|盤名」查狀態；改名卡的新鍵狀態檔另有一行），先不動。
+  - 剩 5 張改名卡只用日文名問過：把卡片改名前的羅馬字寫法補進 `data/artist-romanization.json`（工具用的對照表，前台不讀；5 筆都是卡片原本的名字），
+    跑 `yt-resolve --alias`（00:11 UTC）：和田直カルテット《Blues Blues Blues》、宮本直介セクステット《STEP!》找到整張影片，出 yt-024（2 題）送審；
+    細川綾子、New Direction Unit、戸谷重子仍找不到。
+  - 在 inventory 用現行鍵的 14 張，都用原名問過 YouTube Music 兩次；第三次 13 張改用羅馬字藝人名（alias），Albert Mangelsdorff 那張（藝人名本來就是英文）改用去掉副標的盤名《Diggin'》
+    （00:21 UTC 前從 yt-resolve.jsonl 核對）：11 張什麼都沒找到；宮間利之《New Herd》、日野皓正五重奏《Live!》找到的是別張，照退；峰厚介《2nd Album》是第三次（Kosuke Mine Quintet）找到的。
+  - **峰厚介五重奏《2nd Album》收**：審核存疑只因三盲鼠卡要年份一致（影片標 1977、卡片 1971）。盤名「2nd Album」就是這個五重奏的第二張，不會有同名的別張；
+    影片 45 分鐘是單張 LP 長度；同一上傳者（Blue Bamboo Music）另外 5 支影片（高柳昌行《Lonely Woman》1982、渡辺貞夫《Pastoral》1969、Ottottrio 兩張 1988、Clifford Jordan 1978）
+    標的年份都和卡片一致（00:17 UTC 前從 yt-resolve.jsonl 查），這張的 1977 可能標的是再版年。店主說要，主線收。
+  - 在 inventory 用原鍵的 14 張裡，收了《2nd Album》後剩 13 張找不到可靠來源，照舊沒有試聽。
+- **yt-024 審核（2 題）**：和田直カルテット《Blues Blues Blues》（DIG IT! Deeper Roots 上傳、標 1977、43:08）、宮本直介セクステット《STEP!》（Thomas Red 上傳、標 1973、48:18），
+  兩關都收（反方另查過《Blues Blues Blues》和已收的《Coco's Blues》是不同影片）。主線看過：藝人羅馬字、盤名、年份都和卡片一致，照收。
+- **計數（資料核對）**：狀態檔 disabled 20 行（現行鍵 13＋舊鍵 7）；`yt-status-prev.json` 原值 disabled 的 20 張現在都是 "youtube"；
+  改名卡 4 張（和田直《Coco's Blues》、森山浩二《Smile》、和田直カルテット、宮本直介セクステット）也是 "youtube"。
+  **三盲鼠播 YouTube 共 24 張**；仍靜音 16 張（現行鍵 13＋改名的細川綾子、New Direction Unit、戸谷重子）。
+- 索引 **852 張**、狀態行 youtube 748；pv-check 不變量全 0、previewHead 40/40；快速測試 26/26（00:18 UTC）。
+- 容器 00:05 UTC 前後重啟過（00:06 查 uptime 1 分鐘），背景的 sp-mb-artists 被砍；跑 `resume.sh` 接回（identify-preview 也被叫起來，0 列就結束）。
+- 分支照規則從合併後的 main 重開同名分支，接著開新 PR。
+
+## 仍靜音的卡換寫法再問 YouTube Music（12-24 00:21～00:31 UTC）＋分類規則兩處誤退
+- **新選項 `yt-resolve --alt=<檔>`**：手動指定查詢寫法（kvKey → [{artist, album}, …]，依序問 Worker、問到有結果為止）。分類照舊拿卡片原名比，
+  換過寫法找到的一律送審（旗標 `alt-query`；審核提示同步補了說明）。整張影片「標題要有盤名」那條也認那個寫法（日文盤名改羅馬字才找得到的情形）。
+- **三盲鼠 15 張（`yt-alt-tbm.json`，00:21 UTC）**：領隊名（山本剛、今田勝、宮間利之…）、日文盤名改羅馬字（銀巴里セッション → Ginparis Session）。
+  中山英二《North Plain》沒有新寫法可試，略過。找到 6 張：
+  - 宮間利之《New Herd》→《Blues Up and Down》（1975）、日野皓正《Live!》→《Hi-Nology》（同一個來源，之前審核已退）：別張，分類／舊審核照退。
+  - 送審 yt-025（4 題）：Albert Mangelsdorff《Diggin'》（Blue Bamboo Music、1971、73:59）、金井英人《Concierto de Aranjuez》（Blue Bamboo Music、標 1978、卡片 1979）、
+    山本剛《Live at the Misty》（影片標「Live at Misty」）、戸谷重子 with 今田勝トリオ（影片標題是《My Funny Valentine》(1972)）。
+  - 戸谷重子那張主線用一次 WebSearch 查（mion.music 盤目頁）：三盲鼠這張 1972 年盤的正式盤名就是「Toya, Shigeko With The Imada, Masaru Trio」，
+    1972 年 10 月 17、18 日錄音，〈My Funny Valentine〉是 B 面第 2 首。影片是拿這首歌當標題的整張上傳。
+- **領隊名 103 張（`yt-alt-leader.json`，00:25～00:31 UTC）**：藝人名帶編制字樣（Quartet、& His Orchestra、トリオ…）而前幾輪都找不到的卡。
+  對照表 `yt-alt-leader-map.json` 手挑：編制字樣就是團名的不拆（Arditti／Borodin／Busch 等弦樂四重奏只改正式全名、Spontaneous Music Ensemble、
+  Siouxsie and the Banshees、The Great Jazz Trio 改用領隊 Hank Jones 等）；店主釘了 YouTube 固定連結的 5 張排除（解析器一律用固定連結，換寫法沒用）。
+  找到 23 張：3 張是之前審核退過的同一個來源（Magic Slim《Grand Slam》、Karl Leister《Brahms: Clarinet Quintet》、Klaus Renft《Renft》），不重問；
+  3 張被分類器退（見下）；**17 張送審 yt-026**。
+- **分類規則兩處誤退（12-24 修）**，修完拿修改前的分級快照逐張比對：只有 13 張由「退」改「送審」，沒有其他變動（自動收仍 77）。13 張送審 yt-027。
+  1. 「翻唱」字樣含 `plays`／`sings`：秋吉敏子《Time Stream》的 YouTube Music 專輯全名是《Toshiko Plays Toshiko -Time Stream》（演奏自己的作品），被當翻唱擋掉；
+     最紅那首〈Long Yellow Road〉其實在卡片的 Spotify 曲目裡（inSp=true）。改成「X plays X」「X sings X」前後同一個名字時不算。
+  2. 整張影片「扣掉一次藝人名後標題還要有盤名」（擋「Björk - Post」配給同名首張）：盤名本身含藝人名時會把盤名一起扣光
+     （Clifford Brown《Clifford Brown Quartet》、Scientist《Scientist Meets the Space Invaders》、Sidney Bechet《Sidney Bechet with "Wild Bill" Davison》…）。
+     改成：藝人名每個寫法（另加去掉編制字樣的領隊名）、每個出現位置都試扣一次，有一種扣法盤名還在就過；盤名比卡片藝人名長、整串出現在標題也算過。
+     盤名＝藝人名的自題盤仍要標題提到兩次才過（Baroque Jazz Trio、Lyubomir Denev Jazz Trio 照退；第一版用領隊名比讓這兩張也過了，改成只拿卡片藝人名比）。
+     這只會多送審，不會多自動收（整張影片一律送審）。Kenny Rogers、The Coasters 那兩支是網友混的「Greatest Hits Mix」，靠審核退。
+- **審核結果（00:23～01:00 UTC）**：
+  - yt-025（三盲鼠 4 題）：收 3（Mangelsdorff《Diggin'》、金井英人《Concierto de Aranjuez》、山本剛《Live at the Misty》），兩關都收。
+    **戸谷重子 with 今田勝トリオ 退**：反方說她在三盲鼠另有 1973《Fine and Mellow》、與今田勝三重奏的現場盤《Yokohama Concert》，影片標題《My Funny Valentine》對不上盤名。
+    主線再查：WebSearch 摘要說〈My Funny Valentine〉是 TBM-11（1972）B 面第 2 首，但讀 mion.music 盤目頁本身只看得到 TBM-11、1972、LP，沒有曲目表；
+    反方說的另兩張也查不到曲目。三盲鼠卡要同一張，證據不足，**維持退**（verdict 理由已附；能確認影片就是 TBM-11 就改 accept）。
+  - yt-026（領隊名 17 題）：兩關收 16。**Philip Cohran《On the Beach》主線改判收＋`cap 0.55`**：審核唯一疑慮是隨機片段落到加收曲；
+    審核說原盤三首、以同名曲收尾、約 35 分；本機 identify.jsonl 的 Apple 六首版前三首正是 The Minstrel、Unity、On the Beach（累計 35.18 分），後三首累計到 60.96 分。
+    影片 61.37 分、標題寫 1968，**沒有章節資料**，曲序是按總長吻合推定與 Apple 版相同（推錯的最壞情況：播到同一團同期的加收曲，不是現場／翻唱）。
+    cap 0.55 → 存 2025 秒；播放器在 [10, 長度−40) 秒隨機起播，30 秒最晚約 33.6 分（2015 秒）結束（擴充版標 cap 的先例：Paul Jackson《Black Octopus》cap 0.5）。卡片年份 2013 早在藝人介紹批次就註記「疑為再版」，原盤三首兩種解讀都屬這張。
+    Ganelin《Con Anima》是二合一清單，最紅那首就是 41 分鐘的〈Con Anima〉本身（卡片那張）；GJT《N.Y. Sophisticate》、菊地雅章《Hairpin Circus》的斜線是人名／副題，不是二合一。
+  - yt-027（救回的 13 題）：收 8（McDuff、Suicide、Demarczyk、Scientist 兩張、生活向上委員会、Clifford Brown、Marion Brown），退 5
+    （Kenny Rogers、The Coasters 是網友混的精選；Sidney Bechet 標題多了 Art Hodes 與 vol2，可能是另一冊；Casiopea 97 分鐘疑為演唱會影像；秋吉敏子《Time Stream》見下）。
+    **生活向上委員会主線加 `cap 0.9`**：影片 49.95 分，反方說原盤三首約 47 分，多出的可能是再版加收；30 秒最晚約 44.8 分（2687 秒）結束。
+- **秋吉敏子トリオ《Time Stream》的 Spotify 連結與封面配錯（主線修正）**：yt-027 反方引用 c131 研究（研究層當時就警告同名陷阱）：
+  卡片是 1985 EASTWORLD 6 軌（MB RG 2d6b449e），YouTube Music 那張《Toshiko Plays Toshiko -Time Stream》是 1997 Nippon Crown 另一張 10 軌。
+  但 KV `cover6:秋吉敏子トリオ|time stream` 存的 Spotify 連結（0ap1USek0f2kcxlDavzP2X）與封面（i.scdn.co …32f1d2df…，sp-pages 快取確認是那張的封面）正是 1997 那張。
+  不是本線哪一波寫的（sp-applied 全無此 ID）：是正式站 Worker `/cover` 模糊命中寫的——Worker 的 MusicBrainz 覆核層拿日文藝人名「秋吉敏子トリオ」查 MB，
+  對不到 MB 的「Toshiko Akiyoshi Trio」，沒覆核到。
+  - 修正：新工具 `kv-fix.mjs`（先備份現值再寫，`kv-fix-before-*.json` 可還原），照 Worker 覆核層同一格式寫 CAA 正面封面（release 1dccc684 的 1200 縮圖，HTTP 200 image/jpeg）、
+    `spotifyUrl: null`（MB 兩筆 1985 發行都沒登錄 Spotify；Spotify 藝人頁快取只有 1997 那張）、`coverSource: coverartarchive`、`rgMbid`、`replacedSpotifyAlbum`。
+    01:00:11 UTC 寫入，01:01:49 讀回相符。
+  - 卡面封面其實一直是對的：Firestore `card_catalog` 這張的 `coverUrl` 本來就是 CAA RG 2d6b449e（`updateTime` 12-22），前台先讀它；
+    錯的是 KV 的 Spotify 連結（按鈕會導到 1997 那張）和 KV 的後備封面（資料庫沒讀到時才用）。Firestore 不用改。
+    另一個工作階段 12-24 的 PR #679（404 張封面）改的是同藝人另一張《Rikuzentakata》，沒碰這個鍵。
+  - `sp-verdicts.json` 加 `prev:cover6:秋吉敏子トリオ|time stream:0ap1USek0f2kcxlDavzP2X` reject：sp-apply 之後不會再把這個 ID 配給這張。
+  - 線索（沒做）：Worker 模糊命中、MB 覆核又因 CJK 藝人名查不到的卡，可能還有別張配錯；可拿 sp-pages 快取比對 KV 連結的 Spotify 盤名與卡片盤名找出來。
+- **計數（01:03 UTC 前，資料核對）**：索引 **880 張**（清單＋最紅那首 257、只有清單 51、只有影片 572）；狀態行 youtube 776、unavailable 1,969、disabled 17（三盲鼠現行鍵 10＋舊鍵 7）。
+  沒有 Apple 試聽的 2,976 張（不含三盲鼠現行鍵）中 YouTube 補上 857 張，**仍靜音 2,119 張**（12-23 收尾 2,146）。
+  **三盲鼠 27 張播 YouTube**（原值 disabled 23＋改名卡 4），仍靜音 13 張（現行鍵 10＋細川綾子、New Direction Unit、戸谷重子）。
+  pv-check 不變量全 0、previewHead 40/40；`node --check` 通過；無頭測試完整 28/28（01:03 UTC）。
+
+## 12-24 Spotify API 額度（01:10 UTC 排程；01:13～ UTC 跑）
+- **伍佰（店主舉例）**：`sp-albums --ids=sp-artist-ids-priority.json --max-pages=8` 花 **6 次**，API 列出 Wu Bai（5H8TJITZE1sPjVR2ACzXNS）完整目錄：
+  專輯＋合輯列出 31 筆（API 回報 total 32，少的 1 筆原因不明）、單曲 13 筆。4 張結果：
+  - 《愛上別人是快樂的事》（1992）→ 同名 1992-08-13、11 軌，exact。
+  - 《夢的河流》（2001）→ 同名 2001-12-18、12 軌，exact。
+  - 《伍佰的Live》（1995）→ 目錄有《伍佰的LIVE-枉費青春 (Live)》1995-07-11、13 軌，副標讓自動比對沒放行，走近似盤名送審。
+  - 《順流逆流》（2000）→ **完整目錄裡沒有**（11-06 那輪文字搜尋也只回兩張演唱會盤，已退）；交給今天的 sp-search 再搜一次。
+- **`/v1/artists/{id}/albums` 又吃 24 小時鎖**：截斷名單（`sp-trunc-ids` 重建後 1,806 位、涵蓋 2,703 張缺口卡）列到約第 93 次（加伍佰約 99 次；鎖前寫完 36 個目錄檔推算 92 頁＋回 429 的那一次——進度列印的 86 是更早一次列印的值）回 429 retry-after 86,212 秒，腳本自停。
+  與 12-23 的「約 90 次就鎖」（retry-after 85,351）一致：這個端點**每天只能用約 90～100 次**，HANDOFF 原寫的 `--budget=400` 用不到；
+  截斷名單 1,806 位照每天 90 次要好幾週。今天伍佰 6 次在 01:13:20、截斷名單約 93 次在 01:15:29～01:16:30（約一分鐘，log 最後寫入時間）就鎖（12-23 那次沒記時間），
+  是「每日上限」還是「短時間太密」分不出來（解鎖前無法試），下次可試把呼叫間隔拉長。正式站 Worker 只用搜尋端點，不受這個鎖影響。今天列出 205 張卡的藝人目錄，exact／edition 找到 31 張（加伍佰 2 張共 33）。
+- 免配額：`sp-crawl8` 新藝人 ID 57 位，命中 11。
+- **sp-search**（`--budget=508`，01:17:51 UTC 開跑，01:32:51 時已跑完）：272 張、命中 56（exact 53、edition 3），508 次。今天合計**約 607 次**（6＋約 93＋508），**比自訂上限 600 多約 7 次**：搜尋預算 508 是拿目錄那段最後一次進度列印的 86 算的，實際已多打幾次。
+  已改 `sp-albums` 停下時印出呼叫數（`calls N`），下次照它算。
+  排序是「KV 有記錄沒連結」1,376 張優先，今天只排到 272 張，**《順流逆流》還沒輪到**（下次搜尋會排在前面）。
+- **第五十波**（w50）：計畫 67 張全是 exact——API 藝人目錄 31（含伍佰 2）、文字搜尋 19、UPC 9、藝人公開頁 8；另有 29 張帶風險旗標轉審核、4 張古典卡轉古典規則審核、116 張跳過。
+  逐張看過：年份差的是 Lou Donaldson《Good Gracious!》（卡 1964、Spotify 1963）、《Pretty Things》（卡 1971、Spotify 1970），
+  Spotify 給的是錄音／首發年，同名同藝人單一張；Jimmy Smith《Softly as a Summer Breeze》是 2006 再發（10 軌，比原盤多加收曲）。
+  01:33:56 UTC 寫入 **67**（正式站期間補上 0），01:35:13 讀回 **67/67**（寫入後約 77 秒，比慣例的 90 秒早，但值已全部是新的）。
+  **累計寫入 5,385 張**（w1–w50）；盤點缺口 11,934 張中還沒接上 **6,527 張**（另 18 張正式站自己補上、4 張人工）。
+- **審核 sp-112～115**（120 題：近似盤名 43、搜尋 64、藝人頁 8、API 目錄 1；古典規則 4；`media-gaps-review-sp3`，判定＋反方）：收 **74**、退 46（反方推翻 3）。
+  - **《伍佰的Live》收**：兩關都說就是 1995 年《伍佰的LIVE—枉費青春》（反方說 13 軌曲序與原盤相符）。
+  - 反方推翻 3 張，主線維持退：Lowlife《Permanent Sleep》、Crown of Thornz《Train Yard Blues》是二合一重發（照第 704 行先例「二合一不收」）；
+    Артемьев《Картины-настроения》Spotify 是 2010 年 18 軌、前 12 首是 Siberiada、Fox Hunting 等配樂，反方說的 1984 原盤曲目不在前 12 首，無法確認同一張。
+  - 主線逐張看過 74 張收的：宮川泰《交響組曲 宇宙戦艦ヤマト》連到「2024mix」——規則寫明「同曲目的週年重混算同一張」，反方也引 Queen 2024 Mix 先例，
+    12 個樂章同序，照收；專輯頁「More by」只有這張與 1972《Yashi No Mi》，沒看到 1977 原混音版，之後搜尋若找到可改指。
+    Charlie Parker《South of the Border》連到 1995 Verve 14 軌——兩關都說和卡片自己的 Apple 試聽是同一個產品，照收。其餘沒有疑點。
+- **第五十一波**（w51）：計畫 76（審核通過 66、exact 9、edition 1）；古典卡 4 張收了但要古典規則審核，連同 sp-crawl9 的 1 張進 sp-117（5 題）；sp-116（13 題）＝藝人公開頁 6 張（sp-crawl9 帶風險旗標的 3 張＋藝人名寫法不同的 3 張：南佳孝《Montage》、James Brown《Papa's Got a Brand New Bag》、古川豪《羅針盤で星占いはできない》）＋前一名被退的卡改問近似盤名下一名 7 張。
+  01:59:27 UTC 寫入 **76**；01:59:42 讀回 0/76（寫入後 14 秒，太早、讀到舊值），02:01:29 再讀 **76/76**。**累計 5,461 張**（w1–w51）。
+- 免配額 `sp-crawl9`（01:37～01:38 UTC）：新藝人 ID 20 位，命中 10——6 張在 w51，3 張帶風險旗標（James Brown《It's a Man's Man's Man's World》、Helén Eriksen《Standards》、Dettinger《Oasis》）進 sp-116，1 張古典（Clarice Jensen）進 sp-117。
+- **審核 sp-116～117**（18 題）：收 **11**、退 7，反方推翻 0。主線逐張看過收的 11 張（南佳孝《Montage》、James Brown 兩張、古川豪、Helén Eriksen《Standards》、
+  Dettinger《Oasis》2024 重新母帶、Clarice Jensen、Richard Skelton《Landings》→《The Complete Landings》（兩關都說第 2～13 軌照原曲序收齊原盤 12 首、頭尾各加一首）、
+  Milton Babbitt《Philomel》、Arditti《Gerhard》、大島ミチル《鋼の錬金術師 OST 1》），沒有疑點。退的 7 張是精選／另一張專輯／作曲家不同（Jimmy Smith 兩張、Arditti 兩張、Scientist、
+  Alfredo Marceneiro、The Del-Vikings）。
+- **第五十二波**（w52）：計畫 11（審核通過 10、exact 1），02:12:04 UTC 寫入 **11**；02:12:26 讀回 0/11（寫入後 22 秒，太早），02:14:44 再讀 **11/11**。
+- **今天合計（12-24）**：API 約 607 次（見上，超出自訂上限約 7 次）；寫入 **154 張**（w50 67＋w51 76＋w52 11），**累計 5,472 張**（w1–w52）；盤點缺口 11,934 張中還沒接上 **6,440 張**。
+  **伍佰 18 張接上 17 張**（12-24 補《愛上別人是快樂的事》《夢的河流》《伍佰的Live》，KV 讀回相符）；剩《順流逆流》：API 完整目錄沒有，排進 `sp-search-priority.json`，下次搜尋第一張。

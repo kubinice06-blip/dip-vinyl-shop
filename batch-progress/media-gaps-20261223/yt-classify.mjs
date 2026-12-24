@@ -75,7 +75,8 @@ export function classify(r) {
   const title = f.title || '';
   const hl = f.highlight || null;
   const tl = f.src.startsWith('pinned') && !title ? 'pinned' : titleLevel(c.album, title);
-  const vf = versionFlags(title.replace(/\bfull[\s-]*album\b|\bfull\s+lp\b|\bcomplete\s+album\b/ig, ''), c.album);
+  // 「X plays X」「X sings X」（前後同一個名字＝演奏自己的作品，例：Toshiko Plays Toshiko）不是翻唱／致敬盤，不算 cover 字樣（12-24）
+  const vf = versionFlags(title.replace(/\bfull[\s-]*album\b|\bfull\s+lp\b|\bcomplete\s+album\b/ig, '').replace(/\b(\p{L}+)\s+(?:plays|sings)\s+\1\b/giu, '$1 $1'), c.album);
   // 「(2010 Version)」：年份跟卡片差兩年以上＝之後重錄的版本（同年的「(1985 Version)」是原錄音、用來跟後來的重錄區分）
   const yv = title.match(/\b((?:19|20)\d\d)\s+version\b/i);
   if (yv && c.year && Math.abs(+yv[1] - c.year) > 1 && !c.album.includes(yv[1]) && !vf.includes('rerecord')) vf.push('rerecord');
@@ -100,11 +101,23 @@ export function classify(r) {
   if (vf.length && !f.src.startsWith('pinned')) return { cls: 'reject', why: vf.map(x => 'yt-adds-' + x), al, inSp };
   // 整張影片：標題拿掉一次藝人名、Full Album 字樣後，盤名還得在（擋「Björk - Post (1995) Full Album」配給同名首張這種）
   if (f.src === 'worker-full-album') {
-    let rest = normalize(title.replace(/\b(?:full[\s-]*album|full\s+lp|complete\s+album|vinyl\s+rip|hq|hd|1080p|720p)\b/ig, ' ').replace(/[\(\[（【][^\)\]）】]*(?:19|20)\d\d[^\)\]）】]*[\)\]）】]/g, ' '));
-    const vars = [...nameVariants(c.artist, aliases)].filter(v => v.length >= 2).sort((a, b) => b.length - a.length);
-    for (const v of vars) { const i = rest.indexOf(v); if (i >= 0) { rest = rest.slice(0, i) + '|' + rest.slice(i + v.length); break; } }
+    const rest0 = normalize(title.replace(/\b(?:full[\s-]*album|full\s+lp|complete\s+album|vinyl\s+rip|hq|hd|1080p|720p)\b/ig, ' ').replace(/[\(\[（【][^\)\]）】]*(?:19|20)\d\d[^\)\]）】]*[\)\]）】]/g, ' '));
+    // 12-24：藝人名另加去掉編制字樣的領隊名（Marion Brown Quartet → Marion Brown），扣藝人名時每個寫法、每個出現位置都試一次，
+    // 只要有一種扣法扣完盤名還在就算有盤名（「Marion Brown - Marion Brown Quartet」扣掉開頭的 Marion Brown，盤名還在）
+    const leaderCore = normalize(String(c.artist).replace(/\s*(?:&|and)\s+(?:his|her|the)\s+.*$/i, '').replace(/\s+(?:trio|quartet|quintet|sextet|septet|octet|orchestra|big band|band|group|ensemble|all[- ]?stars)$/i, ''));
+    const vars = [...new Set([...nameVariants(c.artist, aliases), leaderCore])].filter(v => v.length >= 2).sort((a, b) => b.length - a.length);
     const core = normalize(stripEdition(c.album)), core2 = normalize(dropParens(stripEdition(c.album)));
-    if (core.length >= 2 && !rest.includes(core) && !(core2.length >= 2 && rest.includes(core2))) return { cls: 'reject', why: ['video-title-lacks-album'], al, inSp };
+    // 手動換寫法查的（--alt，例：日文盤名改羅馬字）：標題含那個寫法也算有盤名，但一律送審（alt-query）
+    const altAlb = r.altQuery ? normalize(stripEdition(String(r.altQuery).split(' — ').slice(1).join(' — '))) : '';
+    const hasAlb = t => (core.length >= 2 && t.includes(core)) || (core2.length >= 2 && t.includes(core2)) || (altAlb.length >= 2 && t.includes(altAlb));
+    let found = false, ok = false;
+    for (const v of vars) for (let i = rest0.indexOf(v); i >= 0; i = rest0.indexOf(v, i + 1)) { found = true; if (hasAlb(rest0.slice(0, i) + '|' + rest0.slice(i + v.length))) ok = true; }
+    if (!found) ok = hasAlb(rest0);
+    // 盤名比藝人名長、整串出現在標題（Clifford Brown → 《Clifford Brown Quartet》）：標題那串就是盤名，不是只有藝人名（「Björk - Post」配給同名首張那種仍擋：盤名＝藝人名）
+    // 只拿卡片藝人名本身的寫法比（不含去掉編制字樣的領隊名：Baroque Jazz Trio 自題盤的標題只提一次團名，仍擋）
+    const artVars = [...nameVariants(c.artist, aliases)].filter(v => v.length >= 2);
+    if (!ok && core.length >= 2 && rest0.includes(core) && !artVars.includes(core) && artVars.some(v => core.length > v.length && core.includes(v))) ok = true;
+    if (core.length >= 2 && !ok) return { cls: 'reject', why: ['video-title-lacks-album'], al, inSp };
   }
   if (/^(Single|シングル|單曲|单曲|싱글)$/i.test(f.type || '') && !/\bsingle\b|シングル|單曲/i.test(c.album)) return { cls: 'reject', why: ['type-single'], al, inSp };
   if (twofer && inSp === false && (r.sp?.n || 99) <= 20) return { cls: 'reject', why: ['twofer-highlight-from-other-album'], al, inSp };
@@ -133,6 +146,7 @@ export function classify(r) {
   // （例：「不失者 (Double Live)」去括號查成「不失者」，找到的會是同名錄音室專輯，不是卡片這張現場盤）
   if (r.shortQuery) why.push('short-query');
   if (r.spQuery) why.push('spotify-name-query');
+  if (r.altQuery) why.push('alt-query');
 
   // ── 直接收 ──
   // 年份差只在「最紅那首確實在 Spotify 那張的曲目裡」時放行（重發版常見）；highlight-none 不擋（清單從第一首播）

@@ -54,7 +54,9 @@ const spa = fs.existsSync(D + 'sp-artists.json') ? JSON.parse(fs.readFileSync(D 
 const known = a => !!spa[a]?.id;
 const cjk = s => /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(s);
 // 已下架 ID 的卡（上面 deadKnown）：專輯確定在 Spotify 上過，文字搜尋命中率高，排第二
-todo.sort((a, b) => (b.kvState === 'nourl') - (a.kvState === 'nourl') || deadKnown.has(b.card.kvKey) - deadKnown.has(a.card.kvKey) || (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
+// 12-24：sp-search-priority.json（kvKey 陣列）列的卡排最前（店主點名的卡，例：伍佰《順流逆流》），沒有這個檔就照舊
+const PRIO = new Set(fs.existsSync(D + 'sp-search-priority.json') ? JSON.parse(fs.readFileSync(D + 'sp-search-priority.json', 'utf8')) : []);
+todo.sort((a, b) => PRIO.has(b.card.kvKey) - PRIO.has(a.card.kvKey) || (b.kvState === 'nourl') - (a.kvState === 'nourl') || deadKnown.has(b.card.kvKey) - deadKnown.has(a.card.kvKey) || (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
 console.log(`free-source finds not applied → back to search ${unresolvedN}`);
 console.log(`todo ${todo.length} (KV 有記錄沒連結 ${todo.filter(t => t.kvState === 'nourl').length}, 已下架 ID ${todo.filter(t => deadKnown.has(t.card.kvKey)).length}, with upc ${todo.filter(t => t.upc).length}), budget ${BUDGET}`);
 
