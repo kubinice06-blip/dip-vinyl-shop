@@ -79,12 +79,17 @@ const shortAlbumOf = album => {
   }
   return s && s !== a && normalize(s).length >= 3 ? s : null;
 };
+// --alt=<檔案>：手動指定的查詢寫法（kvKey → [{artist, album}, …]，依序問 Worker、問到有結果為止），給前幾輪（原名、重問、羅馬字、Spotify 寫法、去副標）
+// 都找不到的卡（12-24 三盲鼠：藝人名去掉 Trio／Quintet 等編制字樣、日文盤名改羅馬字）。比對規則不變：yt-classify 照舊拿卡片原名比，換過寫法查的一律送審（alt-query）。
+const ALT = arg('alt', '') ? JSON.parse(fs.readFileSync(path.resolve(D, arg('alt', '')), 'utf8')) : null;
+const altSpecOf = k => (ALT?.[k] || []).map(x => `${x.artist} — ${x.album}`).join(' ｜ ');
 // --redo=<檔案>：指定的 kvKey 一律重解（例：固定連結鍵修正後，含斜線的固定卡要用固定連結重算）
 const REDO = new Set(arg('redo', '') ? JSON.parse(fs.readFileSync(path.resolve(D, arg('redo', '')), 'utf8')) : []);
 const done = new Set([...prior.values()].filter(r => !r.err && !REDO.has(r.kvKey) && !(RETRY && r.cls === 'none' && !r.worker?.url && (r.attempt || 1) < 2)
   && !(ALIAS && r.cls === 'none' && !r.worker?.url && aliases[r.artist] && !r.aliasQuery && !r.spQuery)
   && !(SPNAME && r.cls === 'none' && !r.worker?.url && r.sp?.id && !r.spQuery && spAltOf(r.artist, r.album, r.sp.id))
-  && !(SHORT && r.cls === 'none' && !r.worker?.url && !r.shortQuery && shortAlbumOf(r.album))).map(r => r.kvKey));
+  && !(SHORT && r.cls === 'none' && !r.worker?.url && !r.shortQuery && shortAlbumOf(r.album))
+  && !(ALT?.[r.kvKey] && r.altTried !== altSpecOf(r.kvKey))).map(r => r.kvKey));
 const targets = [];
 for (const c of inv) {
   // 三盲鼠（disabled）重解時沿用原因：狀態改成 "youtube" 之後 gapset 會把它當一般缺口，tbm-disabled 旗標不能因此掉
@@ -261,7 +266,12 @@ async function resolveCard({ c, reason }) {
   if (alt) row.spQuery = `${alt.artist} — ${alt.album}`;
   else if (qArtist !== c.artist) row.aliasQuery = qArtist;
   if (shortAlb) row.shortQuery = shortAlb;
-  const w = await workerLink(qArtist, qAlbum);
+  let w;
+  if (ALT?.[c.kvKey]) {
+    delete row.aliasQuery; delete row.spQuery; delete row.shortQuery;
+    row.altTried = altSpecOf(c.kvKey);
+    for (const m of ALT[c.kvKey]) { w = await workerLink(m.artist, m.album); row.altQuery = `${m.artist} — ${m.album}`; if (w === null || w.url) break; }
+  } else w = await workerLink(qArtist, qAlbum);
   if (w === null) { row.err = 'worker'; return row; }
   row.worker = w.url ? { url: w.url, source: w.source, title: w.matchedTitle || '', artist: w.matchedArtist || '', highlight: w.highlight || null } : {};
 

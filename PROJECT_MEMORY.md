@@ -1,5 +1,73 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-24｜dip-vinyl-shop＋KV｜Spotify 當日 API 額度：伍佰接上 17／18，三波寫入 154 張（累計 5,472）
+
+- 排程 01:10 UTC 觸發，照 HANDOFF 跑當天的 Spotify API 額度（自訂上限 600 次；與正式站共用同一個 app）。
+- **伍佰（店主舉例）**：先花 6 次，用 API 列出 Wu Bai 完整目錄。
+  - 《愛上別人是快樂的事》《夢的河流》exact 接上。
+  - 《伍佰的Live》＝《伍佰的LIVE-枉費青春 (Live)》，走近似盤名，兩關審核收。
+  - **18 張接上 17 張**。剩《順流逆流》：完整目錄沒有，已排進新增的 `sp-search-priority.json`，下次搜尋第一張。
+- **`/v1/artists/{id}/albums` 每天只能用約 90～100 次**：今天約第 99 次（截斷名單約第 93 次）回 429、retry-after 86,212 秒，腳本自停。
+  - 12-23 約 90 次就鎖。HANDOFF 原本排的 400 次用不到，截斷名單 1,806 位要分好幾週。
+  - `sp-albums` 加了 `--gap=<毫秒>`，下次可試慢速，分辨是每日上限還是打太密；停下時會印 `calls N`。
+  - 正式站 Worker 只用搜尋端點，不受這個鎖影響。
+- **今天用量**：目錄約 99 次、搜尋 508 次（272 張、命中 56），合計約 607 次，**比自訂上限 600 多約 7 次**。
+  - 原因：搜尋預算拿目錄那段中途的進度列印（86）算。已改 `sp-albums` 停下時印出呼叫數。
+- **免額度**：`sp-crawl8`、`sp-crawl9` 命中 11＋10；API 目錄進來後重跑近似盤名。
+- **審核**：sp-112～117 共 138 題，判定＋反方兩關，主線複核，收 85。
+  - 反方推翻的 3 張維持退：二合一 2 張（照「二合一不收」先例）、Артемьев 1 張。
+  - 宮川泰《ヤマト》連到 2024mix：依規則「同曲目的週年重混算同一張」收。
+- **寫入 KV**：w50 67、w51 76、w52 11，共 154 張，讀回全數相符。
+  - 累計 5,472 張；盤點缺口 11,934 張中還沒接上 6,440 張。
+  - w51、w52 第一次讀回都太早（寫入後 14／22 秒），讀到舊值；等 90 秒以上再讀才相符，已記進 rulings。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`
+  - 腳本：`sp-albums.mjs`（`--gap`）、`sp-search.mjs`（優先清單）
+  - 資料：`sp-search-priority.json`、`sp-verdicts.json`、`sp-applied/before/plan/skipped-w50～52.json`
+  - 審核題：`rv-batches/sp-112～117.json`
+  - 紀錄：`rulings.md`、`HANDOFF.md`
+- **驗證**：每波 sp-apply 先試跑，逐張看計畫；KV 寫入後讀回 67/67、76/76、11/11；`node --check` 兩支腳本通過。
+- **背景**：`sp-mb-artists` 02:17 UTC 由主線停在 340/813（命中 64；MusicBrainz 回 503 約八成四），快取已提交；下個工作階段跑 `resume.sh` 接續。
+
+### 2026-12-24｜dip-vinyl-shop＋KV｜三盲鼠 YouTube 試聽店主確認要、再補 6 張；仍靜音的卡換寫法再問一輪（＋28 張）；修一張配錯的 Spotify 連結（KV 後備封面一併改對）
+
+- 店主 12-24：「三盲鼠要」（回覆三盲鼠播 YouTube 要不要留）。PR #677 已合併（6e9663409），正式站部署成功。
+- **三盲鼠 27 張播 YouTube**（12-23 是 19 張；另有 2 張改成日文名的卡早已在索引，當時沒算進去）。
+  - 這次新收 6 張：
+    - 峰厚介《2nd Album》（主線改判）。
+    - 改名卡補羅馬字後查到 2 張：和田直カルテット、宮本直介セクステット。
+    - 換寫法查到 3 張：Mangelsdorff《Diggin'》、金井英人《Aranjuez》、山本剛《Live at the Misty》。
+  - 仍靜音 13 張。戸谷重子那張影片標題是另一首歌名，證據不足照退。
+- **換寫法再問 YouTube Music**：
+  - 新選項 `yt-resolve --alt=<檔>`，手動指定查詢寫法；換寫法找到的一律送審。
+  - 三盲鼠 15 張：試領隊名、日文盤名改羅馬字。
+  - 藝人名帶編制字樣的 103 張改查領隊名，對照表手挑，團名本身的不拆。
+- **分類規則兩處誤退修正**：
+  - 「X plays X」不算翻唱。
+  - 自題盤、盤名含藝人名的整張影片，不再被當成「標題沒有盤名」。
+  - 救回 13 張送審，收 8；只會多送審，不會多自動收。
+- **審核**：yt-024～027 共 36 題，兩關審核加主線複核，收 30。
+  - 擴充版影片標 `cap`，隨機 30 秒只在原盤段取：Cohran 0.55、生活向上委員会 0.9。
+- **索引 880 張**；狀態行 youtube 776。
+  - 沒有 Apple 試聽的 2,976 張（不含三盲鼠現行鍵）中 YouTube 補上 857 張，**仍靜音 2,119 張**（12-23 是 2,146）。
+- **配錯修正（KV）**：秋吉敏子トリオ《Time Stream》KV 裡的 Spotify 連結與後備封面是 1997 年另一張《Toshiko Plays Toshiko -Time Stream》。
+  - 卡面封面讀 Firestore，本來就是對的 CAA 圖，不用改；錯的是 Spotify 按鈕連到別張。
+  - 正式站 Worker 模糊命中寫的；MB 覆核拿日文藝人名查 MB，沒查到，所以沒擋下。
+  - 用新工具 `kv-fix.mjs` 改成 c131 研究釘的 CAA 封面、清空 Spotify 連結（先備份），讀回相符。
+  - `sp-verdicts` 加 prev reject，之後不會再配回這個 ID。
+- `data/artist-romanization.json` 補 5 位三盲鼠藝人改名前的羅馬字（工具用，前台不讀）。
+- **還沒做完**：
+  - 01:10 UTC 排程跑 Spotify API（伍佰剩的 4 張等）。
+  - `sp-mb-artists` 容器重啟後已用 resume.sh 接回。
+- **主要檔案**：
+  - `data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`data/artist-romanization.json`
+  - `batch-progress/media-gaps-20261223/{yt-resolve,yt-classify,kv-fix}.mjs`、`yt-verdicts.json`、`sp-verdicts.json`、`yt-alt-*.json`、`rv-batches/yt-024～027.json`、`rulings.md`、`HANDOFF.md`
+- **驗證**：
+  - `pv-check.mjs` 不變量全 0、previewHead 40/40。
+  - `node --check card-preview-status.js` 通過。
+  - 無頭測試完整 28/28。
+  - 分類規則修改前後逐張比對：只有 13 張由退改送審。
+  - KV 寫入後隔 98 秒讀回相符。
+
 ### 2026-12-24｜dip-vinyl-shop＋KV｜簡介改成一般人看得懂的寫法：《Quique》重寫，輕修過的 3,530 張全部重查，1,950 張改寫上線
 
 - 店主看到 Seefeel《Quique》：「主事者是什麼意思？」→「避免這種看不懂的 AI 寫法，重寫這張，並且再檢查所有輕修的專輯」。
