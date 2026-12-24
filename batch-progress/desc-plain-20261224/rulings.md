@@ -8,6 +8,11 @@
 6. **名詞解釋不算新事實**，曲風名可以用卡片的 `genres` 補；國籍、年份、聽感原稿沒寫的一律不補。
 7. **一篇最多解釋兩個詞**，大家知道的不解釋；不要像在跟小孩講話（試寫三份後補的規則）。
 
+8. **要上網查的 1,548 張**：店主「直接開始做」。原本只問先做經典度 4、5 分的 927 張，做完接著把其餘 621 張做完——店主要的是「再檢查所有輕修的專輯」，停在一半等於沒做完。
+9. **查不到聽起來怎樣的卡**：再搜一次；還是沒有，就只寫有出處的曲風、編制、故事，照樣上線。不編、不從樂器名單猜聽感、也不留舊稿。
+10. **「盤名」是收藏圈的話**，一般人不講。改成專輯名／名字，170 張線上稿一起換掉，加進第零節的用詞表和 `tools/plain.mjs` 的禁用詞。
+11. **拒絕自動抓取的網站**（Pitchfork、NME、AllMusic、Discogs 網頁等）不繞路，改用別的來源。
+
 ## 主線審稿
 
 1,950 張由主線逐張讀過才上線（讀者代理先改過 2,612 處，記在 `review/cNN.json`）。主線改 2 處，另外換掉 8 張卡裡的「主事者」：
@@ -16,7 +21,43 @@
 - 373 blink-182《Blink-182》：原稿說〈All of This〉向〈The Love Cats〉致敬，查維基是〈I Miss You〉，張冠李戴，改正。
 - 「主事者」：Quique 以外還有 8 張在用（Alizarin、Éthiopiques 30、Majak、So, What Do You Think?、Kamaal the Abstract、Heavenly vs. Satan、Blood Robots、Release Yourself），換成老闆／負責人／團長等，只換詞。
 
+### 補資料重寫的 1,548 張
+
+1,548 張由主線逐張讀過才上線（讀者代理先改過，記在 `r/review/rNN.json`）。主線動的：
+
+- 1833 The Pilgrim Travelers《Look Up!》：來源沒說〈Come Home〉收在這張，改成「同一時期錄的〈Come Home〉」。
+- 530 Dan Mîndrilă、664 Elek Bacsik：寫作層退回，再查一次後主線自己寫。
+- 主線薄寫 8 張（寫作層退回、查不到聽感）：2111、2112 中村八大兩張、2122 北村英治、2144 村岡建、2266 Antti Sarpila & Severi Pyysalo、2326 Béla Szakcsi Lakatos、2584 Ensemble Studio 4、2732 Ion Baciu Jr.。
+- 2341、2412、2413、3290：爵士用的是電風琴，不是「管風琴」。3129 Planning for Burial：補清楚團名和人的關係。
+- 樂器名統一成「斑鳩琴」（班鳩琴／班卓琴混用），前一批 6 張線上稿一起換（`rows/word-banjo.json`）。
+- Graham Central Station《Release Yourself》第一次上線被擋下：現行稿是同一天換「主事者」那版，跟卡單的舊稿不同。比對後確認沒有別線改過，補寫。
+
 ## 留給店主或本機（seed 欄位沒動）
+
+補資料時查到、跟卡片對不上的：
+
+| 編號 | 卡 | 卡片寫 | 查到的 |
+|---|---|---|---|
+| 123 | Good News From Africa | 1990 | 1973 錄音、1974 發行 |
+| 282 | The Poll Winners | 1974 | 1957 |
+| 579 | Tarik | 1970 | 1969 錄音 |
+| 795 | Nice Mover | 1978 | 可能是 1979 |
+| 814 | Idle Moments | 1964 | 1965 |
+| 1003 | Joey Ayala | 1991 | 1980 年代做的 |
+| 1600 | Sarah Vaughan with Clifford Brown | 1990 | 1954 錄音 |
+| 2243 | Raga Darbari | 1979 | 可能是 1975 |
+| 2423 | Caedmon | 1994 | 1978 |
+| 2836 | Blackmarket Seminar | 2014 | 1996 錄音 |
+| 3100 | The Empty Foxhole | 1967 | 1966 錄音 |
+| 3179 | The Will Come, Is Now | 2002 | 1975 |
+| 112 | Seven Songs（曲風） | jazz／rock | 後龐克 |
+| 1220 | Divine Love（曲風） | electronic | 爵士 |
+
+- 1098 Szymanowski 第三號：查不出是誰演奏的。
+- 疑似重複的卡：Isaac Hayes《Shaft》兩張、《Dictionary of Soul》兩張、Thorvaldsdottir《Aerial》、OMD《Architecture & Morality》《Dazzle Ships》。
+
+先前記的：
+
 
 - 856 Hercules & Love Affair《Hercules & Love Affair》：卡片年份 2007，兩版簡介都寫 2008。
 - 1948 Underworld《Dubnobasswithmyheadman》：卡片年份 1993，簡介寫 1994。
