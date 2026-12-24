@@ -1250,7 +1250,7 @@
       if (!V9B || !els.v9s || els.v9s.hidden) return;
       const up = els.v9s.querySelector('.bk.up');         // v10 掀開之後沒有「說要出」那格：尖角收起來
       els.hint.classList.toggle('pt', !!up);
-      if (!up) return;
+      if (!up || root.classList.contains('v9open')) return;   // 打開的時候泡泡收著：尖角留在原來的位置（收起來會再量一次），不然淡掉那一下尖角會先跳
       const hr = els.hint.getBoundingClientRect(), ur = up.getBoundingClientRect();
       if (!hr.width || !ur.width) return;
       const x = Math.max(16, Math.min(hr.width - 16, Math.round(ur.left + ur.width / 2 - hr.left)));
@@ -2115,6 +2115,7 @@
       if (!ev) { bumpEl(btn); return false; }
       if (opts.onSave) try { opts.onSave(duel); } catch (e) { console.error(e); }
       prefetchBig([ev.card]);
+      mvStop();
       const o = els.v9o, run = S.swRun = { t: performance.now(), skip: false }, br = () => run.skip || S.destroyed, kb = document.activeElement === btn;
       // 換好的樣子：整頁照新的那張重畫（最高屬性先選好；詞、聲望條預告、底下小封面、胸前那張都跟著換）
       const land = () => {
@@ -2182,7 +2183,7 @@
     }
     function renderHand(v, opt) {
       opt = opt || {};
-      poolStop();
+      poolStop(); mvStop();
       // 換手時重畫：留下來的牌從原本的位置滑到新位置（FLIP，跟打開／收回同一個 180 ms 轉場），不在一格裡跳過去（RH-2）
       const prev = {};
       if (!rm()) els.tiles.querySelectorAll('.tile:not(.gone)').forEach(t => { if (t._tf && !prev[t.dataset.card]) prev[t.dataset.card] = { tf: t._tf, w: t._w }; });
@@ -2359,31 +2360,193 @@
         im.style.cssText = v9Under(sm); im.decoding = 'sync'; im.src = u;
       });
     }
+    // ---------------- 打開／收起來的轉場（店主 2026-12-24：「點擊專輯後放大與縮小的動畫做得更順一點 現在轉換的有點突兀」） ----------------
+    //   以前：點開只有那張封面長大 180 ms，手牌、泡泡、他那三張封套同一格就跳成小的；收起來整頁一格換掉，沒有動畫。
+    //   現在：每一塊都從剛剛的位置走到新的位置（只動 transform／opacity／clip-path），同一條曲線、同一段時間，放大和縮小走同一條路：
+    //     大封面 ↔ 手牌裡那張（疊著的只露左邊那一條，頭尾用淡入淡出接起來）；手牌每一張 ↔ 底下那排自己的小封面（飛的是真的手牌，到了才換成小封面）；
+    //     他那三張封套 大 ↔ 小；泡泡、相剋圖、上一手、背包那一疊、右欄＝淡入淡出。
+    //   點下去的那一刻，版面就已經是停好的樣子（點擊、教學量位置都照停好的認），動的只是看得見的那一層。還在長大就收、還在縮就再點開＝從現在的位置接著走。
+    //   減少動態、?fast=1＝直接到位（跟以前一樣）
+    const MV_GROW = 360, MV_SHRINK = 300, MV_TURN = 300, MV_EASE = 'cubic-bezier(.2,0,0,1)';
+    const mvOk = () => V9B && !!els.v9o && !rm() && !FAST && !S.swRun && !S.destroyed && typeof root.animate === 'function';
+    const mvIdx = () => { const q = (els.v9o.dataset.id || '').split('|'); if (q[q.length - 1] === 'apx') q.pop(); return q.pop() || null; };   // 打開的是第幾張（卡的 id 裡本來就有「|」，從後面認）
+    const mvMid = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    const mvSq = r => ({ left: r.left, top: r.top + r.height / 2 - r.width / 2, width: r.width, height: r.width, right: r.left + r.width, bottom: r.top + r.height / 2 + r.width / 2 });   // 小封面那一格比較扁（圖置中裁切）：換算成整張正方形在哪
+    // 他那一排封套：每張的色塊、字、小旗現在看起來在哪；cp＝另外留一份「照現在的樣子」的複本（樣式寫死在元素上：版面換成另一種之後，它還是原來的樣子）
+    const MV_CSS = ('position,box-sizing,left,top,right,bottom,width,height,margin-top,margin-left,padding-top,padding-right,padding-bottom,padding-left,display,align-items,justify-items,justify-content,grid-auto-flow,column-gap,overflow-x,overflow-y,z-index,opacity,'
+      + ['top', 'right', 'bottom', 'left'].map(x => `border-${x}-width,border-${x}-style,border-${x}-color`).join(',') + ',outline-width,outline-style,outline-color,outline-offset,box-shadow,background-color,background-image,'
+      + 'color,font-family,font-style,font-size,font-weight,line-height,letter-spacing,word-spacing,text-align,text-decoration-line,white-space,writing-mode,text-orientation,transform,transform-origin,filter').split(',');
+    const mvPart = b => ({ b, sq: b.querySelector('.sq'), nm: b.querySelector('.nm, .q'), fg: b.querySelector('.fg') });
+    function mvBks(cp) {
+      const m = {};
+      if (els.v9s && !els.v9s.hidden) els.v9s.querySelectorAll('.bk').forEach((b, j) => {
+        const P = mvPart(b), o = m[b.dataset.k || 'x' + j] = { sq: rectOf(P.sq), nm: rectOf(P.nm), fg: rectOf(P.fg), thin: b.classList.contains('out') || b.classList.contains('none') };
+        if (!cp) return;
+        const c = b.cloneNode(true), src = [b, ...b.querySelectorAll('*')], dst = [c, ...c.querySelectorAll('*')]; o.cp = mvPart(c);
+        src.forEach((x, n) => { const cs = getComputedStyle(x), st = dst[n].style; MV_CSS.forEach(k => { st.setProperty(k, cs.getPropertyValue(k)); }); });
+        Object.assign(c.style, { position: 'absolute', left: '0', top: '0', right: 'auto', bottom: 'auto', margin: '0', transform: 'none', opacity: '1', zIndex: 'auto' });
+        if (o.cp.nm) o.cp.nm.style.transform = 'none';
+        if (o.cp.fg) { o.cp.fg.style.transform = 'translateX(-50%)'; o.cp.fg.style.transformOrigin = '50% 0'; }
+        dst.forEach(x => { if (x.classList.contains('sq') && b.classList.contains('seal')) x.dataset.z = '1'; x.className = ''; ['data-k', 'data-a', 'data-w', 'data-tut', 'data-card', 'role', 'aria-label'].forEach(k => x.removeAttribute(k)); });
+      });
+      return m;
+    }
+    // 變之前：每一塊現在看起來在哪（還在動的，量到的就是動到一半的位置）
+    function mvCap() {
+      const M = S.mv, open = root.classList.contains('v9open'), cap = { sel: mvIdx(), tiles: {}, z: {}, bks: mvBks(true), cv: null, pk: [els.epk, els.ppk, els.epn, els.ppn].filter(x => x && !x.hidden) };
+      const strip = open && !(M && M.kind === 'grow');     // 停好的打開狀態：手牌藏著，看得到的是底下那排小封面
+      els.tiles.querySelectorAll('.tile:not(.gone)').forEach(t => {
+        const tc = strip ? rectOf(els.v9o.querySelector(`.v9tab[data-i="${t.dataset.i}"] .v9tc`)) : null, r = tc ? mvSq(tc) : rectOf(t.querySelector('.cvw'));
+        if (r) cap.tiles[t.dataset.i] = r;
+        cap.z[t.dataset.i] = t.style.zIndex || '0';
+      });
+      const cv = open ? els.v9o.querySelector('.v9cv') : M && M.kind === 'shrink' ? M.cv : null, r = rectOf(cv);
+      if (r) cap.cv = { id: open ? cv.dataset.card : M.id, r };
+      cap.pk = open ? cap.pk.map(x => [x.parentNode, x.cloneNode(true)]) : [];   // 聲望條上「會掉多少」的預告：收起來時也慢慢淡掉
+      return cap;
+    }
+    function mvStop() {
+      const M = S.mv; S.mv = null; S.mvTok = null;
+      root.classList.remove('v9mv', 'v9mg');
+      if (!M) return;
+      M.a.forEach(a => { try { a.cancel(); } catch (_) {} });
+      M.tmp.forEach(x => x.remove());
+    }
+    const MV_AT = ['data-tut', 'data-i', 'data-k', 'data-w', 'data-card', 'role', 'aria-label', 'aria-current'], MV_ATS = MV_AT.map(k => '[' + k + ']').join(',');
+    const mvBare = g => { MV_AT.forEach(k => g.removeAttribute(k)); g.querySelectorAll(MV_ATS).forEach(x => MV_AT.forEach(k => x.removeAttribute(k))); g.setAttribute('aria-hidden', 'true'); return g; };   // 只給眼睛看的複本：讀屏不念、程式也找不到
+    // 收起來時留一份給眼睛看的：打開那一層的東西整個搬過去（圖不重抓、不閃），不收點擊
+    function mvGhost() {
+      const o = els.v9o, g = document.createElement('div');
+      g.className = 'v9o v9og'; try { g.inert = true; } catch (_) {}
+      while (o.firstChild) g.appendChild(o.firstChild);
+      g.querySelectorAll('.v9pv, .v9colg, .v9swk').forEach(x => x.remove());
+      mvBare(g);
+      o.after(g);
+      return g;
+    }
+    // 等這一輪都畫好了（手牌排好、封套換好字）再量新的位置、開始走；還沒畫到畫面上，看不到中間那一下
+    function mvSoon(kind, cap, g) {
+      const tok = S.mvTok = {}, bad = () => { if (g) g.remove(); };
+      Promise.resolve().then(() => {
+        if (S.mvTok !== tok || S.destroyed) { bad(); return; }
+        try { mvGo(kind, cap, g); } catch (e) { console.error(e); mvStop(); bad(); }
+      });
+    }
+    function mvGo(kind, cap, g) {
+      const grow = kind === 'grow', box = grow ? els.v9o : g, cw = box.querySelector('.v9cw'), cv = cw && cw.querySelector('.v9cv'), C = rectOf(cw);
+      if (!cv || !C) { mvStop(); if (g) g.remove(); return; }
+      const D = grow ? MV_GROW : MV_SHRINK, i = grow ? mvIdx() : cap.sel, q = s => box.querySelectorAll(s), rd = x => Math.round(x * 1e3) / 1e3;
+      const M = S.mv = { kind, a: [], tmp: g ? [g] : [], cv: g ? cv : null, id: cap.cv ? cap.cv.id : null };
+      const Q = [], an = (el, kf, o) => { if (el) Q.push([el, kf, Object.assign({ duration: D, easing: MV_EASE, fill: 'both' }, o)]); };   // 先排隊：要量的全部量完才一起開始動（邊量邊動，瀏覽器每一次都要重排）
+      const op = el => +getComputedStyle(el).opacity || 1, lin = { easing: 'linear' };
+      const show = (el, a, b) => { if (el) { const o = op(el); an(el, [{ opacity: 0 }, { opacity: 0, offset: a }, { opacity: o, offset: b }, { opacity: o }], lin); } };   // 走到 a 才開始出現、b 之前全出現
+      const hide = (el, b) => { if (el) { const o = op(el); an(el, [{ opacity: o }, { opacity: 0, offset: b }, { opacity: 0 }], lin); } };
+      // ---- 手牌每一張 ↔ 底下那排自己的小封面
+      const tiles = [...els.tiles.querySelectorAll('.tile:not(.gone)')], hr = els.tiles.getBoundingClientRect(), z = hr.width / (els.tiles.offsetWidth || 1) || 1;
+      const at = (t, r) => { const w = t._w || 1, s = r.width / (w * z); return `translate(${rd((r.left - hr.left) / z - .5 * w * (1 - s))}px,${rd((r.top - hr.top) / z - .6 * w * (1 - s))}px) scale(${rd(s)})`; };   // 牌的 transform-origin＝50% 60%（duel.css .dl .tile）
+      tiles.forEach(t => {
+        const from = cap.tiles[t.dataset.i], tab = grow ? els.v9o.querySelector(`.v9tab[data-i="${t.dataset.i}"]`) : null, tc = tab && rectOf(tab.querySelector('.v9tc')), rest = (t._tf || 'none') + ' scale(1)';
+        if (grow) {
+          if (from && tc) an(t, [{ transform: at(t, from) }, { transform: at(t, mvSq(tc)) }]);
+          an(t, [{ zIndex: cap.z[t.dataset.i] || '0' }, { zIndex: cap.z[t.dataset.i] || '0' }]);
+          an(t, [{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0, offset: .8 }, { opacity: 0 }], lin); show(tab, .34, .62);
+        } else if (t.dataset.i !== i) { if (from) { an(t, [{ transform: at(t, from) }, { transform: rest }]); an(t, [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1 }], lin); } }
+        else an(t, [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1, offset: .5 }, { opacity: 1 }], lin);   // 打開的那張：大封面縮回來蓋住它，快到了才在底下放好（字才會在），大封面再淡掉
+      });
+      // ---- 大封面 ↔ 手牌裡那張
+      const tl = tiles.find(t => t.dataset.i === i), R = grow ? cap.tiles[i] : tl ? restRect(tl) : null, back = grow && cap.cv && cap.cv.id === cv.dataset.card ? cap.cv.r : null;
+      const tf = r => `translate(${rd((r.left - C.left) / z)}px,${rd((r.top - C.top) / z)}px) scale(${rd(r.width / C.width)})`, full = 'translate(0px,0px) scale(1)';
+      if (grow) {
+        if (back || R) an(cv, [{ transform: tf(back || R) }, { transform: full }]); else show(cv, 0, .5);
+        if (!back && R) an(cv, [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1 }], lin);   // 疊著的時候右邊那幾張蓋住它：先淡進來兩三格，不是整張一下子蓋上去
+        q('.v9cap, .v9tr, .v9wn').forEach(x => show(x, .25, .7)); q('.v9i, .v9sw').forEach(x => show(x, .5, .9));
+        q('.v9col').forEach(x => { an(x, [{ transform: 'translateX(16px)' }, { transform: 'translateX(0px)' }]); show(x, .22, .62); });
+        q('.a10now').forEach(x => show(x, .3, .8));
+      } else {
+        const from = (cap.cv && cap.cv.r) || C;
+        if (R) { an(cv, [{ transform: tf(from) }, { transform: tf(R) }]); an(cv, [{ opacity: 1 }, { opacity: 1, offset: .52 }, { opacity: 0, offset: .86 }, { opacity: 0 }], lin); } else hide(cv, .5);
+        q('.v9cap, .v9tr, .v9wn').forEach(x => hide(x, .35)); q('.v9i, .v9sw').forEach(x => hide(x, .2));
+        q('.v9col').forEach(x => { an(x, [{ transform: 'translateX(0px)' }, { transform: 'translateX(16px)' }]); hide(x, .35); });
+        q('.v9tabs, .a10now').forEach(x => hide(x, .3));
+      }
+      // ---- 泡泡、相剋圖、上一手、背包那一疊…：打開時淡掉、收起來淡回來
+      [els.hint, root.querySelector('.dl-t .tcol'), root.querySelector('.dl-t .lastplay'), els.pool, els.aceSlot, els.noSay].forEach(x => { if (x && !x.hidden) { if (grow) hide(x, .22); else show(x, .34, .8); } });
+      // 聲望條上「會掉多少」的預告：跟著淡進來、淡掉
+      if (grow) [els.epk, els.ppk, els.epn, els.ppn].forEach(x => { if (x && !x.hidden) show(x, .1, .5); });
+      mvSleeves(M, an, cap.bks, rd);
+      if (!grow) cap.pk.forEach(([bar, x]) => { bar.appendChild(x); M.tmp.push(x); an(x, [{ opacity: 1 }, { opacity: 0, offset: .4 }, { opacity: 0 }], lin); });
+      Q.forEach(([el, kf, o]) => { const a = A(el, kf, o); if (a) M.a.push(a); });
+      Promise.all(M.a.map(a => a.finished)).then(() => { if (S.mv === M) mvStop(); }, () => {});
+    }
+    // 他那一排封套 大 ↔ 小：原來的樣子（複本，疊在上面）跟新的樣子走同一條路——色塊一樣寬、字疊在同一個位置，看起來是一張；複本淡掉，底下那條詞、少掉的字、變矮的那一截就跟著淡接
+    function mvSleeves(M, an, old, rd) {
+      if (!els.v9s || els.v9s.hidden) return;
+      const now = mvBks(false), box = document.createElement('div'), bks = [...els.v9s.querySelectorAll('.bk')], L = [];
+      box.className = 'v9sx'; box.setAttribute('aria-hidden', 'true');
+      bks.forEach((b, j) => {
+        const key = b.dataset.k || 'x' + j, o = old[key], n = now[key]; if (!o || !o.sq || !n || !n.sq) return;
+        let bx = 0, by = 0; { const m = /matrix\(([^)]+)\)/.exec(getComputedStyle(b).transform || ''); if (m) { const v = m[1].split(',').map(Number); bx = v[4] || 0; by = v[5] || 0; } }   // 停好時自己的位移（說要出的那張推高一點）
+        L.push({ o, n, thin: o.thin && n.thin, P: mvPart(b), bx, by });
+      });
+      L.forEach(x => { if (x.o.cp) box.appendChild(x.o.cp.b); }); els.v9s.after(box); M.tmp.push(box);
+      const u = (els.v9s.getBoundingClientRect().width / (els.v9s.offsetWidth || 1)) || 1;   // 整個盤面有沒有被縮放（寬螢幕）
+      // 先把要量的都量完，再一起開始動
+      const go = (P, bx, by, a, c, rest) => {
+        const B = P.b.getBoundingClientRect(), q = rectOf(P.sq); if (!q) return null;
+        const px = B.left - bx * u, py = B.top - by * u, z = q.width / ((P.sq.offsetWidth || 1) * u) || 1;      // z＝「這張不出」那張自己縮成 .86
+        const at = R => { const k = R.width / q.width; return { k, x: R.left - px - k * (q.left - B.left), y: R.top - py - k * (q.top - B.top) }; };
+        const T0 = at(a.sq), T1 = rest ? { k: 1, x: bx * u, y: by * u } : at(c.sq), tf = t => `translate(${rd(t.x / u)}px,${rd(t.y / u)}px) scale(${rd(t.k)})`;
+        const out = [[P.b, [{ transform: tf(T0) }, { transform: tf(T1) }]]];
+        if (P.nm && a.nm && c.nm) {
+          const N = rectOf(P.nm), l = mvMid(N), f = (t, R) => { const g = mvMid(R); return `translate(${rd(((g.x - px - t.x) / t.k - (l.x - B.left)) / z / u)}px,${rd(((g.y - py - t.y) / t.k - (l.y - B.top)) / z / u)}px) scale(${rd(R.height / (N.height * t.k))})`; };
+          out.push([P.nm, [{ transform: f(T0, a.nm) }, { transform: f(T1, c.nm) }]]);
+        }
+        if (P.fg && a.fg && c.fg) {
+          const F = rectOf(P.fg), l = mvMid(F).x, f = (t, R) => `translate(-50%,0px) translate(${rd(((mvMid(R).x - px - t.x) / t.k - (l - B.left)) / u)}px,${rd(((R.top - py - t.y) / t.k - (F.top - B.top)) / u)}px) scale(${rd(R.height / (F.height * t.k))})`;
+          out.push([P.fg, [{ transform: f(T0, a.fg) }, { transform: f(T1, c.fg) }]]);
+        }
+        return out;
+      };
+      L.map(x => ({ x, a: go(x.P, x.bx, x.by, x.o, x.n, true), b: x.o.cp ? go(x.o.cp, 0, 0, x.o, x.n, false) : null })).forEach(({ x, a, b }) => {
+        const lin = { easing: 'linear' };
+        [a, b].forEach(w => (w || []).forEach(([el, kf]) => an(el, kf)));
+        if (!b) return;
+        if (x.P.fg && x.o.cp.fg && x.o.fg && x.n.fg && Math.abs(x.o.fg.width - x.n.fg.width) > 2) { an(x.o.cp.fg, [{ opacity: 1 }, { opacity: 1, offset: .2 }, { opacity: 0, offset: .3 }, { opacity: 0 }], lin); an(x.P.fg, [{ opacity: 0 }, { opacity: 0, offset: .2 }, { opacity: 1, offset: .3 }, { opacity: 1 }], lin); }   // 小旗的字不一樣長：換快一點，不要兩面疊成一團
+        if (x.thin) { an(x.P.b, [{ opacity: 0 }, { opacity: 1, offset: .5 }, { opacity: 1 }], lin); an(x.o.cp.b, [{ opacity: 1 }, { opacity: 0, offset: .5 }, { opacity: 0 }], lin); }   // 半透明的那張：一進一出剛好接起來，疊在一起會變深
+        else { an(x.P.b, [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1 }], lin); an(x.o.cp.b, [{ opacity: 1 }, { opacity: 1, offset: .12 }, { opacity: 0, offset: .5 }, { opacity: 0 }], lin); }
+      });
+    }
     function renderV9Open(opt) {
       if (!V9B || !els.v9o) return;
       opt = opt || {};
       const apx = apxOpen9(), on = apx || v9Open(), was = root.classList.contains('v9open');   // apx＝v10 王牌的那一頁
+      const cap = on !== was && !S.busy && !isOver() && mvOk() ? mvCap() : null;   // 轉場：變之前先記下每一塊在哪
+      if (on !== was || S.busy) mvStop();
+      if (cap) { root.classList.add('v9mv'); root.classList.toggle('v9mg', on); }   // v9mg＝打開的那一段：手牌、泡泡還看得到
       root.classList.toggle('v9apx', apx);
       if (!on) {
         root.classList.remove('v9open');
+        const g = cap && els.v9o.firstChild ? mvGhost() : null;
         if (!els.v9o.hidden || els.v9o.innerHTML) { els.v9o.hidden = true; els.v9o.innerHTML = ''; els.v9o.dataset.id = ''; }
         renderV9Peek(null);
         if (was) renderV9Backs();
+        if (g) { S.movedAt = performance.now() + MV_SHRINK - MOVE_MS; mvSoon('shrink', cap, g); } else if (cap) mvStop();   // movedAt：手牌還在飛的那一小段，點擊照停好之後的位置認（同換手 D-10）
         return;
       }
       poolStop();
       const v = S.v, sel = apx ? { i: 'ace', attr: aceAx(v) } : S.sel, c = cardOf(v, sel.i), pk = apx ? null : v9PeekNow();
       const cid = c.id + '|' + sel.i + (apx ? '|apx' : ''), covH = () => (apx ? cover10(v, c) : v9CoverHTML(v, sel, c)), colH = () => (apx ? col10(v) : v9ColHTML(v, sel, c, pk)), nowH = () => (apx ? `<div class="a10now" role="status">${esc(now10(v))}</div>` : '');
-      // 從疊著打開：先量那張在手牌裡的位置（還沒收起來），大封面從那裡長到定位（180 ms；?fast=1、減少動態＝直接到位）
-      //   從底下那排換一張：從那張小封面長到定位，原本那張墊在底下（.v9pv），長滿才拿掉——中間不露白
+      // 從疊著打開：mvGo（上面）整頁一起走。從底下那排換一張：從那張小封面長到定位，原本那張墊在底下（.v9pv），長滿才拿掉——中間不露白
       const prevId = els.v9o.dataset.id || '', turn = was && !!prevId && prevId !== cid;
-      const from = rectOf(!was ? els.tiles.querySelector(`.tile[data-i="${sel.i}"] .cv`) : turn ? els.v9o.querySelector(`.v9tab[data-i="${sel.i}"] .v9tc`) : null);
+      const from = turn ? rectOf(els.v9o.querySelector(`.v9tab[data-i="${sel.i}"] .v9tc`)) : null;
+      if (turn && S.mv) mvStop();                        // 還在長大就點了別張：其他的先到位
       root.classList.add('v9open');
       if (prevId !== cid) {
-        const oldTabs = els.v9o.querySelector('.v9tabs'), oldCv = turn && from && !rm() && !FAST ? els.v9o.querySelector('.v9cv .cv') : null;
+        const oldTabs = els.v9o.querySelector('.v9tabs'), keep = turn && from && !rm() && !FAST && !S.swRun, oldCv = keep ? els.v9o.querySelector('.v9cv') : null, oldCol = keep ? els.v9o.querySelector('.v9col') : null;
         els.v9o.innerHTML = `${nowH()}<div class="v9cw">${covH()}</div>${apx ? '' : swapHTML(v, sel, c)}<div class="v9col" role="group">${colH()}</div><div class="v9tabs" role="group"></div>`;
         v9TabsFill(els.v9o.querySelector('.v9tabs'), v, sel, oldTabs);
-        if (oldCv) { const pv = document.createElement('div'); pv.className = 'v9pv'; pv.setAttribute('aria-hidden', 'true'); pv.appendChild(oldCv); els.v9o.prepend(pv); }
+        if (oldCv) { const pv = document.createElement('div'); pv.className = 'v9pv'; pv.appendChild(oldCv); els.v9o.append(mvBare(pv)); }   // 放在最後面：程式找 .v9cv／.v9col 找到的是新的那張
+        if (oldCol) { oldCol.className = 'v9col v9colg'; els.v9o.append(mvBare(oldCol)); }
         els.v9o.dataset.id = cid;
         v9BigLater(c);
       } else if (apx) {
@@ -2401,21 +2564,20 @@
       if (apx) fitCap10();
       renderV9Backs();
       renderV9Peek(pk);
-      const cw = els.v9o.querySelector('.v9cw'), pv = els.v9o.querySelector('.v9pv');
-      if (!cw || rm() || FAST || S.swRun) return;   // 開打換一張：從背包那一疊長回來（swapTap 自己演）
-      if (from) {
-        const to = cw.getBoundingClientRect();
-        const an = to.width ? A(cw, [{ transform: `translate(${Math.round(from.left - to.left)}px,${Math.round(from.bottom - from.width - to.top)}px) scale(${(from.width / to.width).toFixed(3)})` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.7,.3,1)' }) : null;   // 小封面那一格比較扁：下緣對齊
-        if (turn) {   // 長大的那 180 毫秒不擋手指：很快連點底下兩張，第二下要點得到那張小封面
-          cw.style.pointerEvents = 'none';
-          const off = () => { cw.style.pointerEvents = ''; if (pv) pv.remove(); };
-          if (an) an.finished.then(off, off); else off();
-          return;
-        }
-        A(els.v9o.querySelector('.v9col'), [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
-        A(els.v9o.querySelector('.v9sw'), [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
-        A(els.v9o.querySelector('.v9tabs'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' });
-      } else if (turn) A(cw, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' });
+      if (cap) { mvSoon('grow', cap, null); return; }
+      const cw = els.v9o.querySelector('.v9cw'), cv = cw && cw.querySelector('.v9cv'), old = [...els.v9o.querySelectorAll('.v9pv, .v9colg')];
+      if (!turn || !cv || rm() || FAST || S.swRun) return;   // 開打換一張：從背包那一疊長回來（swapTap 自己演）
+      const to = from && rectOf(cw);
+      if (!to) { old.forEach(x => x.remove()); A(cv, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' }); return; }
+      // 長大的時候不擋手指（動的是裡面那一層 .v9cv，.v9cw 照樣停在定位；.v9mv 期間 .v9cv 不收點擊）：很快連點底下兩張，第二下要點得到那張小封面
+      const M = S.mv = { kind: 'turn', a: [], tmp: old, cv: null, id: null }, s0 = mvSq(from), o = { duration: MV_TURN, easing: MV_EASE, fill: 'both' }, side = Math.round((1 - from.height / from.width) * 500) / 10;
+      const add = (el, kf, x) => { const a = el ? A(el, kf, Object.assign({}, o, x)) : null; if (a) M.a.push(a); };
+      root.classList.add('v9mv');
+      add(cv, [{ transform: `translate(${Math.round(s0.left - to.left)}px,${Math.round(s0.top - to.top)}px) scale(${(s0.width / to.width).toFixed(3)})` }, { transform: 'translate(0px,0px) scale(1)' }]);
+      add(cv, [{ clipPath: `inset(${side}% 0% ${side}% 0%)` }, { clipPath: 'inset(0% 0% 0% 0%)' }], { duration: Math.round(MV_TURN * .6) });   // 小封面那一格比較扁：上下先裁掉，長大時打開
+      [...cw.querySelectorAll('.v9cap, .v9tr, .v9wn, .v9i'), ...els.v9o.querySelectorAll('.v9sw')].forEach(x => add(x, [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { easing: 'linear' }));
+      old.filter(x => x.classList.contains('v9colg')).forEach(x => add(x, [{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: 'linear' }));   // 右欄：原本的字疊在新的上面淡掉（新的已經在底下，按得到）
+      Promise.all(M.a.map(a => a.finished)).then(() => { if (S.mv === M) mvStop(); }, () => {});
     }
     // 聲望條預告（D6；J-ux 5-4 歸零預告）：斜紋那一段＝要掉的那段（揭曉時「要掉的那一段先變斜紋再消失」是同一個樣子）
     function renderV9Peek(pk) {
@@ -2477,7 +2639,7 @@
       if (dt < DBL_MS) { log('v9:tap:dbl'); return; }
       if (dt < V9_SAME_MS && t.closest('.v9go, .v9alt, .v9i, .v9sw')) { log('v9:tap:same'); closeHand(true); return; }
       const sd = S.swEnd;                          // 剛換好：連點的那一下落在新的大封面上不算「再點＝收起來」；點一下跳過演出之後，手指還沒看到新的那張，那一小段什麼都不算
-      if (sd && ev && ev.detail && performance.now() - sd.t < RUSH_MS && (sd.skip || t.closest('.v9cv'))) { log('swap:guard'); return; }
+      if (sd && ev && ev.detail && performance.now() - sd.t < RUSH_MS && (sd.skip || t.closest('.v9cw'))) { log('swap:guard'); return; }
       if ((x = t.closest('.v9sw'))) { swapTap(x); return; }
       if ((x = t.closest('.v9go'))) {
         if (v9Rest(S.sel.i)) return;               // 休息中：大鈕灰的，按了沒反應（J-ux 5-4）
@@ -2487,7 +2649,7 @@
       if ((x = t.closest('.v9alt'))) { const a = S.sel.attr, to = x.dataset.a, L = S.alt9; S.alt9 = alts9(a).map(y => (y === to ? a : y)); if (previewAttr(S.sel.i, to)) S.openTap = null; else { S.alt9 = L; bumpEl(x); } return; }   // 或改出：只換屬性，不出牌；按過別顆鈕＝不是連點，「再點同一處」的保護收掉
       if ((x = t.closest('.v9i'))) { const c = cardOf(S.v, S.sel.i); if (c) openInfo(c, S.sel.i === 'ace' ? 'hand-ace' : 'hand', S.sel.attr); return; }
       if ((x = t.closest('.v9tab'))) { v9TabTap(x, ev); return; }
-      if (t.closest('.v9cv')) {                    // 再點大封面＝收起來（剛打開那一下的雙擊第二下不算）
+      if (t.closest('.v9cw')) {                    // 再點大封面＝收起來（剛打開那一下的雙擊第二下不算）；.v9cw＝停好的那一格，還在長大時點的也算
         const o = S.openTap;
         if (o && o.i === S.sel.i && ev && ev.detail && performance.now() - o.t < DBL_MS && Math.hypot(ev.clientX - o.x, ev.clientY - o.y) < DBL_PX) return;
         closeHand(true);
@@ -2688,7 +2850,7 @@
       const tiles = [...els.tiles.querySelectorAll('.tile')].filter(t => !t.classList.contains('gone'));
       const n = tiles.length;
       const idOf = t => (t.dataset.i === 'ace' ? 'ace' : +t.dataset.i);
-      const openIdx = S.sel ? tiles.findIndex(t => idOf(t) === S.sel.i) : -1;
+      const openIdx = S.sel && !V9B ? tiles.findIndex(t => idOf(t) === S.sel.i) : -1;   // 新牌桌：打開的時候手牌整排藏著（上面蓋一層），位置不動——打開、收起來的轉場才接得起來
       const open = openIdx >= 0;
       els.hand.classList.toggle('open', open); root.classList.toggle('hopen', open);
       const still = !animate || rm();

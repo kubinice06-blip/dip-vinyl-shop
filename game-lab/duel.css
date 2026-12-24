@@ -664,7 +664,7 @@
 .dl.v9b .v9s .bk .at{position:absolute;left:0;top:0;background:var(--gold,#b8860b);color:#fff;font:700 12px/16px var(--dl-zh);padding:0 4px;letter-spacing:.06em}
 .dl.v9b .v9s .fg+.sq .at{top:9px}   /* 小旗蓋住上緣約 10：「王牌」往下讓，不要被切掉半截（每一種小旗都一樣） */
 .dl.v9b .v9s .bk.out .at{top:13px}   /* 「這手不出」那張縮小 .86：讓的也要多一點 */
-.dl.v9b .v9s .bk.seal .sq::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.42) 0 4px,transparent 4px 11px);pointer-events:none}
+.dl.v9b .v9s .bk.seal .sq::after,.dl.v9b .v9sx [data-z]::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.42) 0 4px,transparent 4px 11px);pointer-events:none}
 .dl.v9b .v9s .bk .sld{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 12px/16px var(--dl-zh);color:#fff;z-index:1}
 .dl.v9b .v9s .bk.none .sq{background:none;border:1px dashed #cfcfcf}
 .dl.v9b .v9s .fg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:3;white-space:nowrap;font:700 12px/18px var(--dl-zh);padding:0 6px;letter-spacing:.06em}
@@ -736,6 +736,21 @@
 /* ---- 打開一張牌（.dl.v9open；duel.js renderV9Open／sizeBoardV9 的 --v9*；SPEC D5、D6、D17；J-ux 5-3「打開一張牌」、5-4、5-8）----
    疊著的手牌、泡泡、相剋圖、上一手小列收起來；他那一列、封套一排（縮小、舉的與也可能底下各一條詞）、你那一列不動；盤面上蓋一層 .v9o：左大封面、右欄、底下頁籤 */
 .dl.v9b.v9open .lastplay,.dl.v9b.v9open .tcol,.dl.v9b.v9open .hint,.dl.v9b.v9open .hand,.dl.v9b.v9open .cheat{visibility:hidden}
+/* 打開／收起來的轉場（.v9mv；duel.js mvGo）：走的那 0.3 秒手牌、泡泡還看得到（自己淡掉），點擊一律照停好的版面認；裁切先關掉（手牌飛到底下那排時會超出手牌區） */
+.dl.v9b.v9mg.v9open .lastplay,.dl.v9b.v9mg.v9open .tcol,.dl.v9b.v9mg.v9open .hint,.dl.v9b.v9mg.v9open .hand{visibility:visible;pointer-events:none}
+.dl.v9b.v9mv .hand .tiles{overflow:visible}
+.dl.v9b .hand .tiles{bottom:-6px}   /* 平常也讓封面底下的影子畫完：轉場開頭結尾才不會跳一下 */
+.dl.v9b.v9mv .v9s .bk,.dl.v9b.v9mv .v9s .sq{transition:none}
+.dl.v9b.v9mv .v9s .bk{transform-origin:0 0}
+.dl.v9b.v9mv .v9s .fg{transform-origin:50% 0}
+.dl.v9b .v9o .v9cv{transform-origin:0 0}
+.dl.v9b.v9mv .v9o .v9cv,.dl.v9b.v9mv .v9o .v9i{pointer-events:none}
+.dl.v9b .v9og{pointer-events:none;z-index:31}
+.dl.v9b .v9o .v9colg{pointer-events:none}
+/* 他那三張原來的樣子（複本）：疊在新的上面一起走、淡掉（duel.js mvSleeves） */
+.dl.v9b .v9sx{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none}
+.dl.v9b .v9sx>*{transform-origin:0 0!important}
+.dl.v9b.v9mv .v9s .sq{overflow:visible}   /* 字從大方塊的正中間走上來，不要被矮的色塊切掉 */
 .dl.v9b .v9s .bk{transition:transform .2s cubic-bezier(.2,.7,.3,1),opacity .2s,width .18s ease-out,height .18s ease-out}
 .dl.v9b .v9s .sq{transition:bottom .18s ease-out}
 .dl.v9b.v9open .v9s{top:var(--v9og,4px);height:var(--v9rho,100px)}
@@ -761,11 +776,10 @@
 .dl.v9b .v9o{position:absolute;left:12px;right:12px;top:var(--v9ot,180px);height:calc(var(--v9B,276px) + var(--v9tg,4px) + var(--v9tabh,44px));z-index:30}
 .dl.v9b .dl-rc{z-index:71}   /* 紀錄那頁要蓋住盤面上所有東西：打開的那張唱片（30）、王牌小框（31）、正從背包抽上來的那張（60）、「他沒說，自己猜」（70） */
 .dl.v9b .v9o .v9cw{position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);transform-origin:0 0;z-index:1}
-.dl.v9b .v9o .v9pv{position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);pointer-events:none}   /* 換一張：原本那張墊在底下，新的長滿就拿掉 */
-.dl.v9b .v9o .v9pv .cv{width:100%;height:100%;border:2px solid var(--ink,#111)}
+.dl.v9b .v9o .v9pv{position:absolute;left:0;top:0;width:var(--v9B,276px);height:var(--v9B,276px);pointer-events:none;z-index:0}   /* 換一張：原本那張墊在底下，新的長滿就拿掉 */
 .dl.v9b .v9o .v9cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:hidden;-webkit-touch-callout:none}
 .dl.v9b .v9o .v9cv .cv{width:100%;height:100%;border:2px solid var(--ink,#111);box-shadow:0 6px 14px rgba(0,0,0,.22)}
-.dl.v9b .v9o .v9cv .cv,.dl.v9b .v9o .v9pv .cv{background-size:cover;background-position:center}   /* D-6：大圖底下墊著的小圖（duel.js v9Under） */
+.dl.v9b .v9o .v9cv .cv{background-size:cover;background-position:center}   /* D-6：大圖底下墊著的小圖（duel.js v9Under） */
 .dl.v9b .v9o .v9cv .cv.noimg{font-size:16px}
 .dl.v9b .v9ab{display:block;width:46px;border:2px solid var(--ink,#111);background:#fff;text-align:center}
 .dl.v9b .v9ab[data-a=c]{--bc:var(--c,#1f5fae)}.dl.v9b .v9ab[data-a=o]{--bc:var(--o,#6a3fa0)}.dl.v9b .v9ab[data-a=h]{--bc:var(--h,#c11628)}

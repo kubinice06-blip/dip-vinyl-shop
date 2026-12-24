@@ -1825,6 +1825,7 @@
       else if (tg && cur.nb && (String(cur.targets[i]).indexOf('strip:') === 0 || te.closest && te.closest('.v7c, .cnd'))) pd = 0;   // .cnd＝左下角那顆片況貼紙：旁邊緊接著隔壁那張的貼紙，外擴會蓋到它的字
     }
     if (tg && document.querySelector('.dl .dl-rc')) tg = null;   // 11-17：上一手詳情／這場紀錄蓋住盤面時，提示框不圈被蓋住的東西
+    if (tg && cur.nb && te.closest && te.closest('.dl.v9mv .hand')) tg = null;   // 打開、收起來的那 0.3 秒：手牌在飛，金框不跟著跑，停好再圈
     if (tg && cur.nb && te.closest && te.closest('.v9open .v9s')) tg = null;   // 打開一張唱片：他那三格縮小、底下換成別的字，金框會壓到字（v143 審查）；收起來再圈回去
     if (tg && cur.nb) [].forEach.call(document.querySelectorAll('.dl .v9bag,.dl .dl-pop:not([hidden])'), function (w) { var bw = rectOf(w); if (tg && bw && tg.left < bw.right && tg.right > bw.left && tg.top < bw.bottom && tg.bottom > bw.top) tg = null; });   // 「背包」那一疊的小窗、點他那三張跳出來的小說明開著：被蓋到的東西不圈（金框會疊在小窗的字上）
     if (cur.nb && cur.thrown) tg = null;                         // 新牌桌：出掉了＝揭曉中，要圈的東西已經收起來（泡泡留著等你看完，不圈）

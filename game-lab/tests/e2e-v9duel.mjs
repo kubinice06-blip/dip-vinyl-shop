@@ -1,4 +1,4 @@
-// tests/e2e-v9duel.mjs — v9 新牌桌（出牌前那一段 W1–W10、打開一張牌那一段 O1–O13；dev/v9/SPEC.md 第 1 節 D1、D3、D4、D9、D10、D12、D13、D14、D16、D17、D19；施工筆記 dev/v9/build/NOTES-UI.md Board B8）
+// tests/e2e-v9duel.mjs — v9 新牌桌（出牌前那一段 W1–W10、打開一張牌那一段 O1–O14；dev/v9/SPEC.md 第 1 節 D1、D3、D4、D9、D10、D12、D13、D14、D16、D17、D19；施工筆記 dev/v9/build/NOTES-UI.md Board B8）
 // 跑法：LAB_BASE=http://localhost:8801 node tests/e2e-v9duel.mjs（四個尺寸；LAB_SIZES 可以換；V9D_ONLY=W1,W5 只跑幾條）。這支一律帶 v9（newPage({v9:'1'})、seedRun({v9:'1'})），不看 LAB_V9。
 //   W1 舉牌：舉的那張推高、黑框、小旗「他說要出這張」（小旗底色＝hint.attr 那一色）；也可能＝虛線框＋「也可能出這張」；淡掉＝eOut、掛「這張不出」；相剋圖只亮一條（指向他說的那色）；泡泡＝那句話、尖角指著舉的；頂欄「第 1／6 手」；讀屏字
 //   W2 手牌的詞＝view().words（實線對舉的、虛線對也可能、'unk'＝「？」）；王牌＝aceWord；每顆 12 級字以上；每張都留「本」那一格；被剋是橘色不是紅色
@@ -289,7 +289,7 @@ async function runSize(browser, w, h) {
       const b1 = await board(page);
       const i0 = b1.tiles.find(t => t.i !== 'ace').i;
       await tapAt(page, `.dl .hand .tile[data-i="${i0}"] .cvw`); await sleep(400);
-      const opened = await page.evaluate(i => !!document.querySelector(`.dl .hand .tile[data-i="${i}"].up`) && !!document.querySelector('.dl .v9s:not([hidden])') && !!document.querySelector('.dl.v9open .v9o:not([hidden]) .v9go'), i0);
+      const opened = await page.evaluate(i => String((window.DipLabDuel.api().debug().sel || {}).i) === String(i) && !!document.querySelector('.dl .v9s:not([hidden])') && !!document.querySelector('.dl.v9open .v9o:not([hidden]) .v9go'), i0);
       await tapAt(page, '.dl .v9o .v9go'); await sleep(600);
       const ok2 = await duelReady(page, 30000); await sleep(1500);
       const b2 = await board(page), sc = await noScroll(page);
@@ -340,6 +340,7 @@ async function runSize(browser, w, h) {
   //   O11 底下那排是小封面（店主 2026-12-22「下面變成封面很小張，也保留最高屬性」；RULINGS.md 47）：每格＝那張的封面＋上緣屬性色條寫「屬性 星數」（最高那一軸、12 級以上、不超出格子），
   //      詞的小籤在右下、蓋住封面不到三成五、不碰到上緣那條；王牌格＝王牌的封面＋「王牌」；那排的高 58／52／66／56；發動過的王牌寫「這手／用過」
   //   O12 換一張、換屬性時小封面沿用同一張圖（不重畫）；一般速度換一張：大封面從那張小封面長出來、墊底的舊封面收乾淨；遠端封面載不到＝有本機的退回本機、沒有的寫一行專輯名（不切字）
+  //   O14 放大、縮小接得順（v145，店主「轉換的有點突兀」）：點下去第 0 毫秒，大封面、每張手牌、他那三張的色塊與字都還在原本的位置；最後一毫秒跟停好的位置一樣；中間真的在長（縮）；0.2–0.42 秒；沒有殘留；點到一半又點也接得起來；減少動態與 ?fast=1 直接到位
   //   O13 封套那一排的字不疊在一起（出牌前與打開都量）：小旗不蓋到屬性字、他舉王牌封套時「王牌」整個看得見、封住那張「屬性」與「封住」分開、「封住」沒有框（style.css 全域 .sw 的框）
   const NOW = { 390: 108, 393: 108, 375: 97, 430: 120, 360: 98 }, BIGT = { 390: 276, 393: 276, 375: 228, 430: 320, 360: 264 }, STRIP = { 390: 58, 393: 58, 375: 52, 430: 66, 360: 56 }, BKW = { 390: 76, 393: 76, 375: 64, 430: 84, 360: 72 };
   const shot = (page, name) => page.screenshot({ path: `${process.env.V9D_SHOTS || '/tmp/claude-0/s/913273823859/scratchpad/v9/ui/shots'}/${name}-${size}.png` }).catch(() => {});
@@ -672,7 +673,7 @@ async function runSize(browser, w, h) {
       const c0 = (await openSt(page)).cover;
       await mark(); await tapAt(page, '.dl .v9o .v9alt'); await sleep(300); const k1 = await kept();
       await tapAt(page, tabSel(3));
-      const mid = await page.evaluate(async () => { const o = []; for (let n = 0; n < 40; n++) { const cw = document.querySelector('.dl .v9o .v9cw'), r = cw.getBoundingClientRect(), pv = document.querySelector('.dl .v9o .v9pv .cv'); o.push({ w: Math.round(r.width), pv: !!pv }); await new Promise(requestAnimationFrame); } return o; });
+      const mid = await page.evaluate(async () => { const o = []; for (let n = 0; n < 40; n++) { const cw = document.querySelector('.dl .v9o .v9cw .v9cv'), r = cw.getBoundingClientRect(), pv = document.querySelector('.dl .v9o .v9pv .cv'); o.push({ w: Math.round(r.width), pv: !!pv }); await new Promise(requestAnimationFrame); } return o; });
       await sleep(400);
       const s1 = await openSt(page), k2 = await kept(), left = await page.evaluate(() => document.querySelectorAll('.dl .v9o .v9pv').length);
       const grew = mid.some(m => m.pv && m.w < c0.w - 4) && mid.every(m => m.pv || m.w >= c0.w - 1), end = s1.open && String(s1.sel.i) === '3' && Math.abs(s1.cover.w - c0.w) <= 0.6 && Math.abs(s1.cover.l - c0.l) <= 0.6 && Math.abs(s1.cover.t - c0.t) <= 0.6 && !left;
@@ -695,6 +696,50 @@ async function runSize(browser, w, h) {
       record('O12', size, ok && k1 && k2 && grew && end && quick && fb && fb.ok && !errs(page).length,
         `換屬性沿用同一張圖 ${k1}、換一張 ${k2}；長出來 ${grew}（${mid.filter(m => m.pv).map(m => m.w).filter((q, n, r) => n % 3 === 0).slice(0, 6).join('→')}）、收尾 ${end}（墊底 ${left}）；很快連點兩張 ${quick}；載不到（大封面退回本機 ${fb && fb.big}）：${fb && fb.t.map(y => y.album + (y.no ? '（名稱）' : '（本機）')).join('、')} ${fb && fb.ok}`);
     } catch (e) { record('O12', size, false, 'exception ' + e.message); }
+    await ctx.close();
+  }
+
+  if (want('O14')) {
+    const { ctx, page } = await fresh();
+    try {
+      const ok = await toDuel(page, { pos: 3 }, { q: Q('') });   // 一般速度：動畫會跑
+      await sleep(1200);
+      // 每一塊看得到的東西現在在哪：手牌（打開時＝底下那排自己的小封面換算成整張）、大封面、他那三張封套的色塊與字
+      const look = () => page.evaluate(() => {
+        const R = e => { if (!e) return null; const b = e.getBoundingClientRect(); return b.width ? [b.left, b.top, b.width, b.height].map(x => Math.round(x * 10) / 10) : null; }, o = { t: {}, b: {}, n: {}, q: {}, c: {} };
+        document.querySelectorAll('.dl .hand .tile:not(.gone)').forEach(t => { o.t[t.dataset.i] = R(t.querySelector('.cvw')); });
+        document.querySelectorAll('.dl .v9s .bk').forEach(b => { const q = R(b.querySelector('.sq')); o.q[b.dataset.k] = q; o.b[b.dataset.k] = q && q.slice(0, 3); o.n[b.dataset.k] = R(b.querySelector('.nm, .q')); });
+        { const bk = [...document.querySelectorAll('.dl .v9s .bk')]; document.querySelectorAll('.dl .v9sx > *').forEach((c, j) => { o.c[bk[j].dataset.k] = R(c.children[[...bk[j].children].findIndex(x => x.classList.contains('sq'))]); }); }   // 舊樣子的複本：打開時色塊是矮的一截，高度靠它淡出接
+        o.cv = R(document.querySelector('.dl .v9o .v9cw .v9cv') || document.querySelector('.dl .v9og .v9cw .v9cv')); o.open = document.querySelector('.dl').classList.contains('v9open');
+        o.tab = Object.fromEntries([...document.querySelectorAll('.dl .v9o .v9tab')].map(t => { const r = t.querySelector('.v9tc').getBoundingClientRect(); return [t.dataset.i, [r.left, r.top + r.height / 2 - r.width / 2, r.width, r.width]]; }));
+        o.left = ['.v9og', '.v9sx', '.v9pv', '.v9colg', '.dl.v9mv', '.dl.v9mg'].filter(x => document.querySelector(x)); return o;
+      });
+      // 點下去、停在第 0 毫秒；再撥到一半、撥到最後
+      const press = sel => page.evaluate(async s => {
+        const e = document.querySelector(s), b = e.getBoundingClientRect(), x = b.left + Math.min(12, b.width / 2), y = b.top + b.height * .6, ev = (C, t) => e.dispatchEvent(new C(t, { bubbles: true, clientX: x, clientY: y, button: 0, detail: 1 }));
+        ev(PointerEvent, 'pointerdown'); ev(PointerEvent, 'pointerup'); ev(MouseEvent, 'click'); for (let q = 0; q < 6; q++) await Promise.resolve();
+        window.__mv = document.getAnimations().filter(a => { const t = a.effect && a.effect.getComputedTiming(), g = a.effect && a.effect.target; return t && isFinite(t.endTime) && a.playState !== 'finished' && g && g.closest && g.closest('.dl'); }); window.__mv.forEach(a => { a.pause(); a.currentTime = 0; }); return Math.max(0, ...window.__mv.map(a => a.effect.getComputedTiming().endTime));
+      }, sel);
+      const seek = f => page.evaluate(f => window.__mv.forEach(a => { a.currentTime = a.effect.getComputedTiming().endTime * f; }), f), end = async () => { await page.evaluate(() => window.__mv.forEach(a => { try { a.finish(); } catch (_) {} })); await sleep(250); };
+      const far = (a, b) => !a || !b ? 999 : Math.max(...a.map((x, i) => Math.abs(x - b[i]))), worst = (A, B) => Math.max(0, ...Object.keys(A).filter(k => A[k] && B[k]).map(k => far(A[k], B[k])));
+      const out = [], bad = [];
+      for (const i of [1, 4, 0]) {
+        const a = await look(), ms1 = await press(`.dl .hand .tile[data-i="${i}"] .cvw`), s0 = await look(); await seek(.35); const m1 = await look(); await seek(.9999); const s1 = await look(); await end(); const b = await look();
+        const o1 = { ms: ms1, cv0: far(s0.cv, a.t[i]), t0: worst(a.t, s0.t), b0: worst(a.b, s0.b), c0: Object.keys(s0.c).length === 3 ? worst(a.q, s0.c) : 99, n0: worst(a.n, s0.n), mid: m1.cv[2] > a.t[i][2] * 1.15 && m1.cv[2] < b.cv[2] * .995, cv1: far(s1.cv, b.cv), t1: worst(s1.t, b.tab), b1: worst(s1.b, b.b), n1: worst(s1.n, b.n), left: b.left };
+        const ms2 = await press('.dl .v9o .v9cw .v9cv'), c0 = await look(); await seek(.35); const m2 = await look(); await seek(.9999); const c1 = await look(); await end(); const c = await look();
+        const o2 = { ms: ms2, cv0: far(c0.cv, b.cv), t0: worst(Object.fromEntries(Object.entries(b.tab).filter(([k]) => k !== String(i))), c0.t), b0: worst(b.b, c0.b), c0: Object.keys(c0.c).length === 3 ? worst(b.q, c0.c) : 99, n0: worst(b.n, c0.n), mid: m2.cv[2] < b.cv[2] * .98 && m2.cv[2] > c.t[i][2] * 1.005, cv1: far(c1.cv, c.t[i]), t1: worst(c1.t, c.t), b1: worst(c1.b, c.b), n1: worst(c1.n, c.n), left: c.left };
+        for (const [k, q] of [['放大', o1], ['縮小', o2]]) { const mx = Math.max(q.cv0, q.t0, q.b0, q.c0, q.n0, q.cv1, q.t1, q.b1, q.n1); out.push(`${k}${i}：${q.ms} 毫秒、最多差 ${Math.round(mx * 10) / 10}`); if (!(q.ms >= 200 && q.ms <= 420 && q.mid && mx <= 2.6 && !q.left.length)) bad.push([k, i, q]); }
+        if (worst(a.t, c.t) > .6 || worst(a.b, c.b) > .6 || b.open !== true || c.open !== false) bad.push(['回不到原位', i]);
+      }
+      // 還在長大就收、收到一半又點開：接得起來、收得乾淨
+      const tapNow = sel => page.evaluate(s => { const e = document.querySelector(s); if (!e) return false; const b = e.getBoundingClientRect(), o = { bubbles: true, clientX: b.left + Math.min(12, b.width / 2), clientY: b.top + b.height * .6, button: 0, detail: 1 }; e.dispatchEvent(new PointerEvent('pointerdown', o)); e.dispatchEvent(new PointerEvent('pointerup', o)); e.dispatchEvent(new MouseEvent('click', o)); return true; }, sel);
+      const base = await look(); await tapNow('.dl .hand .tile[data-i="2"] .cvw'); await sleep(400); await tapNow('.dl .v9o .v9cw'); await sleep(90); await tapNow('.dl .hand .tile[data-i="3"] .cvw'); await sleep(110); await tapNow('.dl .v9o .v9tab[data-i="1"]'); await sleep(420); const q1 = await look(); await tapNow('.dl .v9o .v9cw'); await sleep(600); const q2 = await look();
+      const quick = q1.open && !q1.left.length && !q2.open && !q2.left.length && worst(base.t, q2.t) <= .6 && worst(base.b, q2.b) <= .6;
+      // 減少動態、?fast=1：直接到位，沒有轉場
+      const still = async (reduce, q) => { const x = await fresh(); try { if (reduce) await x.page.emulateMedia({ reducedMotion: 'reduce' }); await toDuel(x.page, { pos: 3 }, { q }); return await x.page.evaluate(async () => { const e = document.querySelector('.dl .hand .tile[data-i="1"] .cvw'), b = e.getBoundingClientRect(), o = { bubbles: true, clientX: b.left + 10, clientY: b.top + b.height * .6, button: 0, detail: 1 }; e.dispatchEvent(new PointerEvent('pointerdown', o)); e.dispatchEvent(new PointerEvent('pointerup', o)); e.dispatchEvent(new MouseEvent('click', o)); for (let k = 0; k < 6; k++) await Promise.resolve(); return document.querySelector('.dl').classList.contains('v9open') && !document.querySelector('.dl.v9mv, .v9sx, .v9og'); }); } finally { await x.ctx.close(); } };
+      const [rd, fs] = [await still(true, Q('')), await still(false, Q('&fast=1'))];
+      record('O14', size, ok && !bad.length && quick && rd && fs && !errs(page).length, `${out.join('；')} px；點到一半又點 ${quick}；減少動態直接到位 ${rd}、快轉直接到位 ${fs}；不對 ${J(bad.slice(0, 2))} ${J(errs(page).slice(0, 2))}`);
+    } catch (e) { record('O14', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 
@@ -1115,7 +1160,7 @@ async function runSize(browser, w, h) {
       if (!(s0.deck && s0.hand.length === 5 && s0.draw.length === 5 && s0.pool === 5 && plOk(s0))) bad.push(['開打', s0.pool, s0.pl]);
       for (let k = 0; k < 3; k++) {
         const a = await deckNow(page), i = [2, 0, 4][k];
-        await tapAt(page, `.dl .hand .tile[data-i="${i}"] .cvw`); await page.waitForSelector('.dl.v9open .v9o .v9go', { timeout: 4000 }); await sleep(320);
+        await tapAt(page, `.dl .hand .tile[data-i="${i}"] .cvw`); await page.waitForSelector('.dl.v9open .v9o .v9go', { timeout: 4000 }); await sleep(520);
         const hid = await page.evaluate(() => { const p = document.querySelector('.dl .v9pl'); return p ? getComputedStyle(p).visibility : null; });
         await page.evaluate(() => { const L = window.__pl = [], t0 = performance.now(); const tick = () => { const n = document.querySelector('.dl .v9pl .n'), g = document.querySelector('.dl .v9pg'), x = (n ? n.textContent : '-') + (g ? 'g' : ''); if (L[L.length - 1] !== x) L.push(x); if (performance.now() - t0 < 12000) requestAnimationFrame(tick); }; tick(); });
         await tapAt(page, '.dl .v9o .v9go');
