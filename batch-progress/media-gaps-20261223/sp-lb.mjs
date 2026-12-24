@@ -27,9 +27,13 @@ const DEEP = process.argv.includes('--deep');
 // （伍佰《順流逆流》借到的是 Apple 候選《愛你伍佰年: 3》的〈真世界〉〈白鴿〉，曲名錯了怎麼查都對不上）。
 // 每張問 3 首（長度最長、沒問過的，較可能是只在原盤上的歌）；盤名對不上的那張，比對曲目是否整張收在裡面（title-contains，交審核）。
 const MBREL = process.argv.includes('--mbrel');
-const mbrel = MBREL && fs.existsSync(D + 'sp-mbrel.json') ? JSON.parse(fs.readFileSync(D + 'sp-mbrel.json', 'utf8')) : {};
+// --spname（12-24 店主「繼續把連結補齊」）：先前送出去的藝人名只有卡片寫法（浅川マキ），Spotify 上叫 Maki Asakawa 的一律對不上。
+// 改送「已知 Spotify 藝人 ID 的頁面名字」和 artist-romanization 的別名，曲名把所有來源合起來（原盤曲目優先）。
+// 命中的標 how +spname；藝人名若只靠 Spotify 名字對上，sp-apply 一律交審核。
+const SPNAME = process.argv.includes('--spname');
+const mbrel = (MBREL || SPNAME) && fs.existsSync(D + 'sp-mbrel.json') ? JSON.parse(fs.readFileSync(D + 'sp-mbrel.json', 'utf8')) : {};
 const lbRows = readJsonl('sp-lb.jsonl');
-const done = new Set(lbRows.filter(r => !r.err && (DEEP ? r.via === 'listenbrainz-deep' : MBREL ? r.via === 'listenbrainz-mbrel' : true)).map(r => r.kvKey));
+const done = new Set(lbRows.filter(r => !r.err && (DEEP ? r.via === 'listenbrainz-deep' : MBREL ? r.via === 'listenbrainz-mbrel' : SPNAME ? r.via === 'listenbrainz-spname' : true)).map(r => r.kvKey));
 const triedTracks = new Map(); for (const r of lbRows) if (!r.err) { if (!triedTracks.has(r.kvKey)) triedTracks.set(r.kvKey, new Set()); for (const x of r.tracks || []) triedTracks.get(r.kvKey).add(x); }
 const foundLb = new Set(lbRows.filter(r => r.found).map(r => r.kvKey));
 // 本輪各波已寫入（含正式站已補的 sp-applied-kvfilled）的卡不再查
@@ -81,6 +85,15 @@ async function lb(queries) {
 }
 
 const mbTracks = fs.existsSync(D + 'sp-mbtracks.json') ? JSON.parse(fs.readFileSync(D + 'sp-mbtracks.json', 'utf8')) : {};
+const spIds = SPNAME ? JSON.parse(fs.readFileSync(D + 'sp-artist-ids-all.json', 'utf8')) : {};
+const COMPOSERS = /^(various artists|ludwig van beethoven|johann sebastian bach|wolfgang amadeus mozart|robert schumann|gustav mahler|modest mussorgsky|george frideric handel|gaetano donizetti|jean-philippe rameau|johannes brahms|franz schubert|frédéric chopin|claude debussy|maurice ravel|igor stravinsky|antonio vivaldi|joseph haydn|franz liszt|richard wagner|giuseppe verdi|richard strauss|pyotr ilyich tchaikovsky|sergei rachmaninoff|antonín dvořák|jean sibelius|anton bruckner|giacomo puccini)$/i;
+function spNames(c) {
+  const out = [], seen = new Set([normalize(c.artist)]);
+  const push = n => { const k = normalize(n || ''); if (k && !seen.has(k) && !COMPOSERS.test(n)) { seen.add(k); out.push(n); } };
+  for (const id of spIds[c.artist] || []) { const f = `${D}sp-pages/artist-${id}.json`; if (fs.existsSync(f)) push(JSON.parse(fs.readFileSync(f, 'utf8')).name); }
+  const al = aliases[c.artist]; for (const v of Array.isArray(al) ? al : typeof al === 'string' ? [al] : Object.values(al || {}).flat()) if (typeof v === 'string') push(v);
+  return out.slice(0, 3);
+}
 // ── 待辦：沒有連結、沒被其他來源解掉、不是合輯卡；有曲名來源的先做
 const todo = [];
 let noSource = 0;
@@ -114,12 +127,26 @@ for (const c of inv) {
   }
   // MusicBrainz 錄音搜尋（sp-mbtracks.mjs，12-23 起）：Deezer／Apple 都沒有曲名的卡，借 MB 的曲名（同樣只借曲名）
   if (!tracks.length && mbTracks[c.kvKey]?.tracks) tracks.push(...mbTracks[c.kvKey].tracks);
-  if (!tracks.length && !(r?.cls === 'auto' && dz?.id)) { noSource++; continue; } // 沒曲名、也沒有 Deezer 專輯可抓曲目：先不寫列（辨識跑完後重跑可補）
+  if (!tracks.length && !(SPNAME && mbrel[c.kvKey]?.tracks?.length) && !(r?.cls === 'auto' && dz?.id)) { noSource++; continue; } // 沒曲名、也沒有 Deezer 專輯可抓曲目：先不寫列（辨識跑完後重跑可補）
   let tl = [...new Set(tracks.filter(Boolean))];
+  if (SPNAME) {
+    if (foundLb.has(c.kvKey)) continue;
+    const names = spNames(c); if (!names.length) continue;
+    const m = mbrel[c.kvKey];
+    const mt = (m?.tracks || []).slice().sort((a, b) => (b.ms || 0) - (a.ms || 0)).map(x => x.t).filter(Boolean);
+    tl = [...new Set([...mt.slice(0, 2), ...tl.slice(0, 2), ...mt.slice(2), ...tl.slice(2)])].slice(0, 4);
+    if (!tl.length) continue;
+    if (m?.title && !titles.some(x => normalize(x) === normalize(m.title))) titles.push(m.title);
+    todo.push({ c, dz: null, names, titles: [...new Set(titles.filter(Boolean))], artists: [...new Set(artists.filter(Boolean))], tracks: tl });
+    continue;
+  }
   if (DEEP) { const tried = triedTracks.get(c.kvKey) || new Set(); tl = tl.filter(x => !tried.has(x)).slice(0, 4); if (!tl.length && !(r?.cls === 'auto' && dz?.id)) continue; }
   todo.push({ c, dz: r?.cls === 'auto' ? dz : null, titles: [...new Set(titles.filter(Boolean))], artists: [...new Set(artists.filter(Boolean))], tracks: tl });
 }
 todo.sort((a, b) => (b.tracks.length > 0) - (a.tracks.length > 0));
+// --shard=i/n：分 n 份同時跑（各自寫同一個 jsonl，一行一筆）
+const SHARD = process.argv.find(a => a.startsWith('--shard='))?.split('=')[1]?.split('/').map(Number);
+if (SHARD) { const keep = todo.filter((_, i) => i % SHARD[1] === SHARD[0]); todo.length = 0; todo.push(...keep); }
 if (LIMIT) todo.length = Math.min(todo.length, LIMIT);
 console.log(`no track source yet ${noSource}; todo ${todo.length} (with track names ${todo.filter(t => t.tracks.length).length}, deezer-only ${todo.filter(t => !t.tracks.length && t.dz?.id).length})`);
 
@@ -137,8 +164,8 @@ function overlap(mbTracks, spTracks) {
   return { hit, of: mbTracks.length, first, end, dur, spN: sp.length };
 }
 let n = 0, hit = 0, lbCards = 0;
-const BATCH = DEEP || MBREL ? 5 : 10;
-const NT = DEEP ? 4 : MBREL ? 3 : 2, NCHECK = DEEP || MBREL ? 6 : 4;
+const BATCH = DEEP || MBREL || SPNAME ? 5 : 10;
+const NT = DEEP || SPNAME ? 4 : MBREL ? 3 : 2, NCHECK = DEEP || MBREL || SPNAME ? 6 : 4;
 for (let i = 0; i < todo.length; i += BATCH) {
   const group = todo.slice(i, i + BATCH);
   for (const t of group) if (!t.tracks.length && t.dz?.id) {
@@ -151,9 +178,9 @@ for (let i = 0; i < todo.length; i += BATCH) {
   // 每張最多 4 組查詢：{卡片藝人, 別名藝人} × {前兩首曲名}；別名藝人配別名盤名（Deezer／Apple 的拼法通常就是 Spotify 的拼法）
   const qs = [], owner = [];
   for (const t of group) {
-    const pairs = [[t.c.artist, t.c.album]];
+    const pairs = SPNAME ? t.names.map(a => [a, t.c.album]) : [[t.c.artist, t.c.album]];
     const altA = t.artists.find(a => normalize(a) !== normalize(t.c.artist));
-    if (altA) pairs.push([altA, t.titles.find(x => normalize(x) !== normalize(t.c.album)) || t.c.album]);
+    if (altA && !SPNAME) pairs.push([altA, t.titles.find(x => normalize(x) !== normalize(t.c.album)) || t.c.album]);
     if (t.mb && t.titles[1]) pairs.push([t.c.artist, t.titles[1]]); // MB 發行名和卡片盤名不同（例：英文名）
     for (const [a, b] of pairs) for (const tr of t.tracks.slice(0, NT)) { qs.push({ artist_name: a, release_name: b, track_name: tr }); owner.push(t); }
   }
@@ -167,7 +194,7 @@ for (let i = 0; i < todo.length; i += BATCH) {
   for (const t of group) {
     const c = t.c;
     const vars = nameVariants(c.artist, aliases); for (const a of t.artists) vars.add(normalize(a));
-    const row = { kvKey: c.kvKey, artist: c.artist, album: c.album, year: c.year, spotify: c.spotify, found: false, via: DEEP ? 'listenbrainz-deep' : MBREL ? 'listenbrainz-mbrel' : 'listenbrainz', tracks: t.tracks.slice(0, NT), lbIds: ids.get(t).slice(0, DEEP ? 10 : 6), checked: [] };
+    const row = { kvKey: c.kvKey, artist: c.artist, album: c.album, year: c.year, spotify: c.spotify, found: false, via: DEEP ? 'listenbrainz-deep' : MBREL ? 'listenbrainz-mbrel' : SPNAME ? 'listenbrainz-spname' : 'listenbrainz', tracks: t.tracks.slice(0, NT), lbIds: ids.get(t).slice(0, DEEP ? 10 : 6), checked: [] };
     if (row.lbIds.length) lbCards++;
     const seenAlbum = new Set();
     for (const tid of row.lbIds.slice(0, NCHECK)) {
@@ -196,7 +223,9 @@ for (let i = 0; i < todo.length; i += BATCH) {
       const p = await spAlbum(T.album.id);
       if (!p || p.gone) { row.checked.push({ id: T.album.id, bad: 'gone' }); continue; }
       const why = [];
-      const exactArtist = p.artists.some(a => vars.has(normalize(a.name)));
+      const spSet = new Set((t.names || []).map(normalize));
+      const cardArtist = p.artists.some(a => vars.has(normalize(a.name)));
+      const exactArtist = cardArtist || p.artists.some(a => spSet.has(normalize(a.name)));
       const prefixArtist = !exactArtist && how === 'exact' && p.artists.some(a => t.artists.some(x => prefixRel(x, a.name))) && (!c.year || (p.year && Math.abs(p.year - c.year) <= 1));
       if (!exactArtist && !prefixArtist) why.push('artist');
       if (c.year && p.year && p.year < c.year - 1) why.push('early ' + p.year);
@@ -205,12 +234,12 @@ for (let i = 0; i < todo.length; i += BATCH) {
       if (p.type === 'COMPILATION' && !/best|greatest|collection|精選|ベスト|anthology/i.test(c.album)) why.push('compilation');
       row.checked.push({ id: p.id, name: p.name, year: p.year, n: p.n, tw: p.tw, type: p.type, bad: why.join(',') });
       // --mbrel：只靠 MB 發行名（不是卡片盤名）對上的標 +mbtitle，sp-apply 交審核——CAA 封面可能取自再版／合輯那張（Bola Sete《Ocean》的封面是 1999《Ocean Memories》）
-      const viaMb = MBREL && !titleMatch(c.album, p.name);
-      if (!why.length) { Object.assign(row, { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: (prefixArtist ? how + '+artist-prefix' : how) + (viaMb ? '+mbtitle' : ''), spArtists: p.artists.map(a => a.name) }); break; }
+      const viaMb = (MBREL || SPNAME) && !titleMatch(c.album, p.name);
+      if (!why.length) { Object.assign(row, { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: (prefixArtist ? how + '+artist-prefix' : how) + (viaMb ? '+mbtitle' : '') + (SPNAME && !cardArtist ? '+spname' : ''), spArtists: p.artists.map(a => a.name) }); break; }
     }
     fs.appendFileSync(OUT, JSON.stringify(row) + '\n');
     n++; if (row.found) hit++;
   }
   if (Math.floor(i / BATCH) % 10 === 9) console.log(`${n}/${todo.length} lb-mapped ${lbCards} hit ${hit}`);
 }
-console.log(`sp-lb done${DEEP ? ' (deep)' : MBREL ? ' (mbrel)' : ''} ${n}, lb-mapped ${lbCards}, hit ${hit}`);
+console.log(`sp-lb done${DEEP ? ' (deep)' : MBREL ? ' (mbrel)' : SPNAME ? ' (spname)' : ''} ${n}, lb-mapped ${lbCards}, hit ${hit}`);
