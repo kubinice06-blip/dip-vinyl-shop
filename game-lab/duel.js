@@ -604,6 +604,7 @@
         h = setTimeout(tick, Math.min(16, ms)); S.timers.add(h);
       });
     }
+    const MU = V9B && opts.music ? { said: {}, t: 0, off: null, due: null } : null;   // 對決音樂（試聽；規則見「對決音樂」那一段）
     function later(fn, ms) { const h = setTimeout(() => { S.timers.delete(h); if (!S.destroyed) fn(); }, ms); S.timers.add(h); return h; }
     function A(el, kf, o) {
       if (!el || !el.animate) return null;
@@ -800,6 +801,7 @@
     function onEvent(ev) { if (hooks.onEvent) try { hooks.onEvent(ev, duel); } catch (e) { console.error(e); } }
     function setPhase(p) {
       S.phase = p;
+      if (p === 'choose') muFar();
       if (S.pk) packClose();
       if (root) root.dataset.phase = p;
       if (tut && typeof tut.onPhase === 'function') try { tut.onPhase(p); } catch (e) { console.error(e); }
@@ -1762,7 +1764,7 @@
       root.classList.add('a10run');
       stg('deck', { rec: { attr: aceAx(v0), card: c.id, kind: 'ace' }, state: 'spin', by: 'p' });
       sfx('needle');
-      const f = Fx(); if (f && f.music && typeof f.music.play === 'function') try { const p = f.music.play(c, { fadeMs: 500, maxMs: 9000 }); if (p && p.catch) p.catch(() => {}); } catch (e) { console.error(e); }
+      const f = Fx(); if (f && f.music && typeof f.music.play === 'function') try { const p = f.music.play(c, muLive() ? { fadeMs: 500, tone: muTone(c) } : { fadeMs: 500, maxMs: 9000 }); if (p && p.then) p.then(ok => { if (ok && muLive() && !S.ending) { f.music.tone(muTone(c), 300); muHold(8000); } }, () => {}); } catch (e) { console.error(e); }
       ban10(v1, ev, c);
       const br = () => run.skip || S.destroyed, quick = rm() || FAST;   // 減少動態：不飛、不放大，但那句大字照樣停在畫面上（跟 fx.js 其他大字一樣）；?fast=1（測試）才整段不等
       (async () => {
@@ -2632,12 +2634,20 @@
       if (!r || !S.sel || o.i !== S.sel.i || !ev || !ev.detail) return false;
       return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
     }
+    // 轉場那 0.3 秒大封面還在飛（.v9mv 期間 .v9cv 不收點擊）：點在「i」停好的那個位置＝點到它，不當成點封面（收起來）
+    function mvInfo(t, ev) {
+      const cw = ev && ev.detail && root.classList.contains('v9mv') ? t.closest('.v9cw') : null, i = cw && cw.querySelector('.v9i'); if (!i) return null;
+      const r = cw.getBoundingClientRect(); let x = r.left + i.offsetWidth / 2, y = r.top + i.offsetHeight / 2;
+      for (let e = i; e && e !== cw; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+      return Math.abs(ev.clientX - x) <= Math.max(22, i.offsetWidth / 2) && Math.abs(ev.clientY - y) <= Math.max(22, i.offsetHeight / 2) ? i : null;
+    }
     function v9OpenTap(t, ev) {
       let x;
       if (!canAct() || !S.sel) return;
+      const inf = t.closest('.v9i') || mvInfo(t, ev);
       const same = v9SameSpot(ev), dt = same ? performance.now() - S.openTap.t : Infinity;
       if (dt < DBL_MS) { log('v9:tap:dbl'); return; }
-      if (dt < V9_SAME_MS && t.closest('.v9go, .v9alt, .v9i, .v9sw')) { log('v9:tap:same'); closeHand(true); return; }
+      if (dt < V9_SAME_MS && (inf || t.closest('.v9go, .v9alt, .v9sw'))) { log('v9:tap:same'); closeHand(true); return; }
       const sd = S.swEnd;                          // 剛換好：連點的那一下落在新的大封面上不算「再點＝收起來」；點一下跳過演出之後，手指還沒看到新的那張，那一小段什麼都不算
       if (sd && ev && ev.detail && performance.now() - sd.t < RUSH_MS && (sd.skip || t.closest('.v9cw'))) { log('swap:guard'); return; }
       if ((x = t.closest('.v9sw'))) { swapTap(x); return; }
@@ -2647,7 +2657,7 @@
         return;
       }
       if ((x = t.closest('.v9alt'))) { const a = S.sel.attr, to = x.dataset.a, L = S.alt9; S.alt9 = alts9(a).map(y => (y === to ? a : y)); if (previewAttr(S.sel.i, to)) S.openTap = null; else { S.alt9 = L; bumpEl(x); } return; }   // 或改出：只換屬性，不出牌；按過別顆鈕＝不是連點，「再點同一處」的保護收掉
-      if ((x = t.closest('.v9i'))) { const c = cardOf(S.v, S.sel.i); if (c) openInfo(c, S.sel.i === 'ace' ? 'hand-ace' : 'hand', S.sel.attr); return; }
+      if (inf) { const c = cardOf(S.v, S.sel.i); if (c) openInfo(c, S.sel.i === 'ace' ? 'hand-ace' : 'hand', S.sel.attr); return; }
       if ((x = t.closest('.v9tab'))) { v9TabTap(x, ev); return; }
       if (t.closest('.v9cw')) {                    // 再點大封面＝收起來（剛打開那一下的雙擊第二下不算）；.v9cw＝停好的那一格，還在長大時點的也算
         const o = S.openTap;
@@ -3784,12 +3794,14 @@
       return { ring: c.pAttr };
     }
     function stageClash(cl) {
+      if (MU) muWarm(cl);
       if (!hasStage('clash')) return null;
       if (hasStage('clearClash')) stg('clearClash');
       return stg('clash', {
         kind: cl.kind, blocked: cl.blocked || null, by: cl.by === undefined ? null : cl.by, toE: cl.toE | 0, toP: cl.toP | 0,
         p: { attr: cl.pAttr, star: cl.pStar, card: cl.pCard && cl.pCard.id, ace: !!cl.ace },
         e: { attr: cl.eAttr, star: cl.eStar, card: cl.eCard && cl.eCard.id, ace: !!cl.eAce && !A10() },   // v10：舞台上的金框（封套、唱盤前那張）只給你的王牌
+        onLand: MU ? w => muWin(w === 'p' ? cl.pCard : cl.eCard) : null,
         nameE: enemy.name || '', speed: S.speed, reduced: rm(), sync: V9B, feel: V9B,   // 新牌桌：小舞台等下面翻開、撞上才接下去（clashGo；stage.js roundItem）
       });
     }
@@ -4187,11 +4199,68 @@
       const even = win && typeof E.playerAhead === 'function' && v.pMax > 0 && v.eMax > 0 && v.pHp * v.eMax === v.eHp * v.pMax;
       return { p: pct.p, e: pct.e, who: win ? '你' : '他', even };
     }
+    // ---------------- 對決音樂（試聽；2026-12-24 店主「對戰時的音樂怎辦？要輪播手上的音樂 然後誰勝利就播誰的這樣（我怕太硬蕊的音樂嚇跑人）」） ----------------
+    //   預設關：ui 試玩面板那顆開了才會給 opts.music＝{ on()：那顆與 ⏸「背景音樂」都開著, cell()：行動網路 }；沒給＝MU 是 null，底下每一支都不做事，對決照舊安靜。
+    //   想牌＝輪播台上那幾張，隔著一道門（悶、小聲：fx ROOM far）；贏的那張落到唱盤（舞台 onLand）＝門打開、換那張放 4.5 秒（硬蕊只開一半、2.5 秒：soft），
+    //   之後門關上，那張在隔壁繼續放，放完接著輪播台上的；平手不換；王牌＝門開著放王牌那首 8 秒，之後在隔壁放；打完＝門開著放贏家最後那張（照舊那一首）。
+    //   ⏸ 背景音樂關、沒開聲音＝不放輪播與輸贏那首（王牌、打完那首照舊）；行動網路＝只放抓過的。每一首自動調成差不多大聲（fx ROOM）。
+    function muF() { const f = Fx(); return MU && f && f.music && f.music.room && !S.destroyed ? f.music : null; }
+    function muLive() { return !!(muF() && opts.music.on()); }   // 現在真的開著（⏸ 關了、試玩那顆關了＝照舊的對決）
+    function muTone(c) { const h = starOf(c, 'h'); return h >= 3 && h >= starOf(c, 'c') && h >= starOf(c, 'o') ? 'soft' : 'near'; }   // 硬蕊（並列）最高＝門只開一半
+    const muWho = cl => (cl.kind === 'counter' || cl.kind === 'mirrorWin' ? cl.pCard : cl.kind === 'countered' || cl.kind === 'mirrorLose' ? cl.eCard : null);   // 這一手誰的唱片上唱盤（跟 stage.js clash 同一個判法）；平手＝沒有
+    function muClear() { if (MU && MU.t) { clearTimeout(MU.t); S.timers.delete(MU.t); MU.t = 0; } }
+    function muHold(ms) { muClear(); MU.t = later(() => { MU.t = 0; const m = muF(); if (m && !S.ending) m.tone('far', 1200); }, ms); }
+    function muCan(c) { const m = muF(); return !!(m && c && c.previewUrl && opts.music.on() && (!opts.music.cell() || m.cached(c.previewUrl))); }
+    function muFar() {                                       // 開始選牌：門關上；沒有歌在放＝輪播台上的
+      const m = muF(); if (!m || S.ending) return;
+      const due = MU.due; MU.due = null;
+      if (due && muCan(due)) { muPlay(due, 'far', 400); return; }   // 演到一半被跳過、唱片沒落到唱盤：在隔壁放
+      if (!MU.t) m.tone('far', 900);                          // 門還開著（剛贏的那幾秒、王牌那 8 秒）＝讓它開完，不跟著點得快不快變成碎音
+      if (!m.session() && !m.loading()) muNext();
+    }
+    function muNext() {                                      // 輪播台上那幾張：從左到右，放過的跳過，都放過了重來
+      const m = muF(); if (!m || S.ending || !S.v || S.v.over) return;
+      const L = (S.v.hand || []).filter(muCan); if (!L.length) return;
+      if (L.every(c => MU.said[c.id])) MU.said = {};
+      const cur = m.current(), Q = L.filter(x => !MU.said[x.id] && !(cur && cur.id === x.id && L.length > 1)), c = Q.find(x => m.cached(x.previewUrl)) || Q[0] || L[0];   // 店裡放過的先放（不用再下載）
+      MU.said[c.id] = 1; muPlay(c, 'far', 1200);
+    }
+    // 門跟著那一首「真的開始放」才動：還在抓檔的時候，正在放的那首不會先被打開。tone＝字串或函式（開始放的那一刻才問）；go(聽感)＝開始放了
+    function muPlay(c, tone, fadeMs, go) {
+      const m = muF(); if (!m) return;
+      try {
+        const p = m.play(c, { fadeMs, tone, session: 'ambient', giveUpMs: 8000 });
+        if (p && p.then) p.then(ok => {
+          const q = ok ? muF() : null, cur = q && q.current(); if (!cur || cur.id !== c.id || S.ending) return;
+          const t = typeof tone === 'function' ? tone() : tone; q.tone(t, fadeMs); if (go) go(t);   // 本來就在放這一張：play 不重來，只換聽感
+        }, () => {});
+      } catch (e) { console.error(e); }
+    }
+    function muWin(c) {                                      // 贏的那張落到唱盤
+      if (MU) MU.due = null;
+      if (!MU || S.ending || !muCan(c)) return;
+      const t = muTone(c), t0 = performance.now(); MU.said[c.id] = 1;
+      muPlay(c, () => (performance.now() - t0 < 2000 ? t : 'far'), 250, k => { if (k !== 'far') muHold(k === 'soft' ? 2500 : 4500); });   // 網路慢、晚了 2 秒以上才到：在隔壁放就好，不在他想下一手的時候突然變大聲
+    }
+    function muWarm(cl) {                                    // 丟出去的那一刻就知道誰贏：先抓檔，落到唱盤時才不用等
+      const m = muF(), c = muWho(cl); MU.due = c; if (m && muCan(c)) try { m.preload([c]); } catch (_) {}
+    }
+    function muStart() {
+      const f = Fx(); if (!MU || !f || !f.music || !f.music.room) return;
+      f.music.room(true); f.music.tone('far', 0);
+      MU.off = f.music.onEnded(() => { later(() => { const m = muF(); if (m && !S.ending && !m.session() && !m.loading()) { muClear(); m.tone('far', 0); muNext(); } }, 400); });
+    }
+    function muStop() {                                      // 離開對決：打到一半走掉的＝淡出；打完的那首照舊放到領獎頁
+      const f = Fx(); if (!MU || !f || !f.music || !f.music.room) return;
+      if (MU.off) { MU.off(); MU.off = null; }
+      if (!S.ending) try { f.music.stop({ fadeMs: 800 }); } catch (_) {}
+      f.music.room(false);
+    }
     // 勝利曲（D §4）：一律播整場贏家最後丟出的那張（＝最後一手贏家那邊的唱片；§2.5.1）
     function winnerSong(win, cl) {
       const card = cl ? (win ? cl.pCard : cl.eCard) : null;
       const f = Fx(); if (!card || !f || !f.music || typeof f.music.play !== 'function') return;
-      try { const p = f.music.play(card, { fadeMs: 600 }); if (p && p.catch) p.catch(() => {}); } catch (e) { console.error(e); }
+      try { const p = f.music.play(card, muLive() ? { fadeMs: 600, tone: muTone(card) } : { fadeMs: 600 }); if (p && p.then) p.then(ok => { if (ok && muLive()) f.music.tone(muTone(card), 300); }, () => {}); if (muLive()) muClear(); } catch (e) { console.error(e); }
     }
     async function finish(over, v1, cl) {
       S.ending = true;
@@ -4270,6 +4339,7 @@
     function afterEnter() {
       if (S.destroyed) return;
       tags(true);
+      muStart();
       const fresh = (S.v.n | 0) <= 1 && !S.v.last;
       const open1 = lines.line || lines.intro;   // 口頭禪，沒有就用推門那句
       if (fresh && open1 && !tut && !enemy.prologue) say('f', Array.isArray(open1) ? open1[0] : open1, 1800);   // 序章男子沒有口頭禪（D §2、COPY-01）
@@ -4319,6 +4389,7 @@
     }
 
     function destroy() {
+      muStop();
       S.destroyed = true;
       document.removeEventListener('click', onDocClick);
       document.removeEventListener('keydown', onDocKey);

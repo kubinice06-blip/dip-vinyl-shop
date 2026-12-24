@@ -5128,6 +5128,7 @@
       duel: p.res.duel, events: p.res.events || [], run: r, content: CC, enter: enter || quick,
       onEnd: function (result) { onDuelEnd(result); },
       onSave: function (d) { if (save.run && !UI.tutReplay) persist(); preNote(d || p.res.duel); },   // 切磋：run.duel 本來就沒寫（對決不存；重新整理＝作廢）
+      music: tryMuOn() && !p.tutorial && !p.replay && !inPrologue(r) && !en.prologue ? { on: function () { return tryMuOn() && bgmOn(); }, cell: bgmCell } : null,   // 對決音樂（試聽）：試玩面板那顆開了才有
       hooks: duelHooks(p)
     };
     preNote(p.res.duel);
@@ -9820,6 +9821,15 @@
       nextGuest();
     });
   }
+  // ---- 對決音樂（試聽；2026-12-24）：只有試玩面板打得開，記在這個分頁（tryMem）；開＝直接開打，開著再按＝關掉
+  function tryMuOn() { return TRY && tryMem().mu === 1; }
+  function tryMu(go) {
+    var o = tryMem();
+    if (o.mu === 1 && !go) { o.mu = 0; tryMemSet(o); toast(TK('muOffGo')); if (UI.screen === 'duel') { bgmStopAmbient(800); try { window.DipLabFx.music.stop({ fadeMs: 800 }); } catch (e) {} } return; }   // 對決裡關＝當場淡出（王牌、剛贏的那首也收），這一場接著打、不再放
+    o.mu = 1; tryMemSet(o);
+    soundUp(); if (!bgmOn()) { save.settings.bgm = true; persist(); bgmToggled(); }        // 聲音、⏸ 的背景音樂關著＝順手打開（這顆就是要聽的，關著按了會像沒反應）
+    tryFightWith('mu', function (r) { r.duel = null; r.duelEnemy = null; persist(); toast(TK('muGo'), 'long'); nextGuest(); });
+  }
   // ---- 片況（2026-12-24；字在 content C.cond.ui.try）：排在最上面四顆。手上那一趟沒有片況（舊的一趟）＝開新的一趟來試
   //   這幾顆會動背包裡唱片的片況、也真的會壞一張：第一次按之前先把自己那一趟抄一份（動過的那一趟記 r.tryc＝不是自己的），按過就多一顆「回到原本那一趟」
   function tryCondNew() { var K = W.DipLabCond; return !!K && K.live() && dkOn(null) && QS.cond !== '0'; }                  // 現在新開一趟會不會有片況（?v9=0、?cond=0＝不會）
@@ -10290,6 +10300,7 @@
     // 片況（2026-12-24）：最上面一段
     var CT = W.DipLabCond, own = !save.run || save.run.over || save.run.tryc ? tryCondMine() : null, sCd = !CT || !(condK(save.run) || tryCondNew()) || !CT.tryTx('sec') ? '' : '<p class="sec">' + esc(CT.tryTx('sec')) + '</p>' +
       ['grade', 'wash', 'broke', 'found'].concat(own ? ['mine'] : []).map(function (k) { return row10('cond:' + k, CT.tryTx(k), CT.tryTx(k + 'Sub', { pos: (own || {}).pos })); }).join('');
+    var mu1 = tryMuOn(), sMu = !dkOn(null) ? '' : '<p class="sec">' + esc(TK('muSec')) + '</p>' + row10('mu', TK(mu1 ? 'muOff' : 'mu'), TK(mu1 ? 'muOffSub' : 'muSub'));
     var sSw = !dkOn(null) || !dkU('trySwap') ? '' : '<p class="sec">' + esc(dkU('trySwapSec')) + '</p>' + row10('swap', dkU('trySwap'), dkU('trySwapSub'));
     var s10 = !ace10() ? '' : '<p class="sec">' + esc(T10('sec')) + '</p>' + row10('tut10', T10('tut'), T10('tutSub')) + row10('gift5', T10('one'), T10('oneSub')) +
       try10Ids().map(function (id, k) { var A = E.abilityOf(C, id) || {}; return row10('a10' + k, T10('ace', { album: (card(id) || {}).album || '' }), A.text || ''); }).join('') + row10('ace2', T10('two'), T10('twoSub'));
@@ -10305,7 +10316,7 @@
     var dk = dkOn(null), dkBtn = !dk || !dkU('tryDeck') ? '' : '<p class="sec">' + esc(dkU('trySec')) + '</p><button type="button" class="lb-btn two wide" data-t="v7_deck">' + esc(dkU('tryDeck')) + '<span class="sub">' + esc(dkU('tryDeckSub')) + '</span></button>';
     var s7 = !tryV7Has() ? '' : dkBtn + '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].filter(function (k) { return !dk || (k !== 'lu' && k !== 'rest'); }).concat(C.v7.rules && C.v7.rules.a1 === true && C.v7.backs ? ['hide'] : []).map(v7Btn).join('');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
-      '<div class="bg" hidden aria-live="polite"></div>' + sCd + sSw + s10 + s7 + s4 + s3 +
+      '<div class="bg" hidden aria-live="polite"></div>' + sMu + sCd + sSw + s10 + s7 + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].filter(function (k) { return !tryCondOn() || (k !== 'wear' && k !== 'back'); }).map(btn).join('') +
       '<p class="sec">' + esc(TK('sec0')) + '</p>' + ['hands'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec1')) + '</p>' + ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(btn).join('') +
@@ -10322,7 +10333,7 @@
       tryPanel(false);
       if (/^v7_/.test(t)) tryV7(t.slice(3));
       else if (/^cond:/.test(t)) tryCond(t.slice(5));
-      else if (/^a10\d$/.test(t)) tryA10(+t.slice(3)); else if (t === 'ace2') tryAce2(); else if (t === 'tut10') replayTutorial(); else if (t === 'swap') trySwap();
+      else if (/^a10\d$/.test(t)) tryA10(+t.slice(3)); else if (t === 'ace2') tryAce2(); else if (t === 'tut10') replayTutorial(); else if (t === 'swap') trySwap(); else if (t === 'mu') tryMu();
       else if (t === 'skip') tryFresh(); else if (t === 'dig') tryDig(); else if (t === 'spar') trySparGo();
       else if (t === 'bgm') tryBgm(); else if (t === 'duel') tryDuel(); else if (t === 'hint') tryHint();
       else if (t === 'wear') tryWear(); else if (t === 'drink') tryDrink(); else if (t === 'hp') tryHp(); else if (t === 'back') tryBack(); else if (t === 'rules') tryRules();
@@ -10360,7 +10371,7 @@
     else if (act === 'hands') tryHands();
     else if (act === 'acePick') tryAcePick();
     else if (act === 'assist') tryAssist();
-    else if (/^a10\d$/.test(act)) tryA10(+act.slice(3)); else if (act === 'ace2') tryAce2(); else if (act === 'swap') trySwap();
+    else if (/^a10\d$/.test(act)) tryA10(+act.slice(3)); else if (act === 'ace2') tryAce2(); else if (act === 'swap') trySwap(); else if (act === 'mu') tryMu(true);
     else if (/^db\d$/.test(act)) tryDb(+act.slice(2));
     else if (act === 'aceNear') tryAceNear();
     else if (act === 'aceMax') tryAceMax();

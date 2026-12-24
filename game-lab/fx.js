@@ -457,7 +457,54 @@
     clearTimeout(cur.maxT);
     try { const t = cur.ctx.currentTime, d = Math.max(0.02, fadeMs / 1000); cur.g.gain.cancelScheduledValues(t); cur.g.gain.setValueAtTime(cur.g.gain.value, t); cur.g.gain.linearRampToValueAtTime(0.0001, t + d); cur.src.stop(t + d + 0.05); } catch (_) {}
   }
+  // ---- 對決音樂試聽版（2026-12-24；店主「對戰時的音樂怎辦…我怕太硬蕊的音樂嚇跑人」；預設關，只有試玩面板打得開；規則寫在 duel.js「對決音樂」）
+  //   on＝之後放的每一首多接兩節：低通濾波（隔著一道門）＋音量（每一首自動調成差不多大聲）；關著＝原本那條線，什麼都不接
+  //   三種聽感 [低通 Hz, 音量倍數]：far 想牌的時候（悶、小聲）｜near 贏的那一刻（全開）｜soft 硬蕊的那一刻（高音收一點、小聲一點）
+  const ROOM = { on: false, tone: 'near', F: { near: [20000, 1], soft: [4800, 0.75], far: [1100, 0.6] }, target: -15, up: 6 };
+  // 這一首有多大聲（LUFS；EBU R128 的 K 權重＋兩道門檻，整首平均抽 100 小段，每首幾毫秒；跟 ffmpeg 量的差中位 0.1 dB）；pk＝抽到的最大振幅
+  const LOUD = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function loudOf(buf) {
+    const hit = LOUD && LOUD.get(buf); if (hit) return hit;
+    const len = buf.length, B = 2048, W = 512, n = Math.min(100, Math.max(1, Math.floor(len / 3072))), chs = [], P = []; let pk = 0;
+    for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chs.push(buf.getChannelData(c));
+    for (let k = 0; k < n; k++) {
+      const s = Math.min(len - B - W, Math.floor((len - B - W) * (k + 0.5) / n)); if (s < 0) break; let e = 0;
+      for (const x of chs) {
+        let x1 = 0, x2 = 0, y1 = 0, y2 = 0, z1 = 0, z2 = 0, sum = 0;
+        for (let i = 0; i < B + W; i++) {
+          const v = x[s + i], y = 1.53512485958697 * v - 2.69169618940638 * x1 + 1.19839281085285 * x2 + 1.69065929318241 * y1 - 0.73248077421585 * y2, z = y - 2 * y1 + y2 + 1.99004745483398 * z1 - 0.99007225036621 * z2;
+          x2 = x1; x1 = v; y2 = y1; y1 = y; z2 = z1; z1 = z; if (i >= W) sum += z * z; if (v > pk) pk = v; else if (-v > pk) pk = -v;
+        }
+        e += sum / B;
+      }
+      P.push(chs.length === 1 ? e * 2 : e);
+    }
+    const lk = p => -0.691 + 10 * Math.log10(p || 1e-12), mean = a => a.reduce((q, x) => q + x, 0) / (a.length || 1), A = P.filter(p => lk(p) > -70);
+    const g = A.length ? lk(mean(A)) - 10 : 0, o = { i: A.length ? lk(mean(A.filter(p => lk(p) > g))) : ROOM.target, pk };
+    if (LOUD) LOUD.set(buf, o); return o;
+  }
+  // 調幾倍：大聲的壓下來；小聲的最多拉 6 dB，不拉到破音
+  function loudK(L) { let k = Math.pow(10, Math.min(ROOM.up, ROOM.target - L.i) / 20); if (k > 1 && L.pk > 0) k = Math.max(1, Math.min(k, 1.25 / L.pk)); return k; }
+  function roomChain(c, src, buf, tone) {
+    let k = 1; try { k = loudK(loudOf(buf)); } catch (_) {}
+    const F = ROOM.F[tone] || ROOM.F.near, lp = c.createBiquadFilter(), lg = c.createGain();
+    lp.type = 'lowpass'; lp.Q.value = 0.5; lp.frequency.value = Math.min(F[0], c.sampleRate / 2 - 100); lg.gain.value = k * F[1]; src.connect(lp); lp.connect(lg); return { lp, lg, k, out: lg };
+  }
+  function roomTone(k, ms) {
+    const F = ROOM.F[k]; if (!F) return; ROOM.tone = k;
+    const cur = M.cur, q = cur && cur.rm; if (!q) return;
+    try {
+      const t = cur.ctx.currentTime, d = Math.max(0.03, (ms == null ? 600 : ms) / 1000), hold = p => { const v = p.value; p.cancelScheduledValues(t); p.setValueAtTime(v, t); };
+      hold(q.lp.frequency); q.lp.frequency.exponentialRampToValueAtTime(Math.min(F[0], cur.ctx.sampleRate / 2 - 100), t + d); hold(q.lg.gain); q.lg.gain.linearRampToValueAtTime(q.k * F[1], t + d);
+    } catch (_) {}
+  }
   const music = {
+    // 對決音樂試聽版：room(true/false) 開關；roomOn()；tone(聽感, 毫秒) 換現在這首與之後的
+    room(on) { ROOM.on = !!on; if (!on) ROOM.tone = 'near'; },
+    roomOn() { return ROOM.on; },
+    tone(k, ms) { if (ROOM.on) roomTone(k, ms); },
+    _room() { const q = M.cur && M.cur.rm; return { on: ROOM.on, tone: ROOM.tone, id: M.cur && M.cur.card ? M.cur.card.id : null, hz: q ? Math.round(q.lp.frequency.value) : null, gain: q ? +q.lg.gain.value.toFixed(3) : null, k: q ? +q.k.toFixed(3) : null }; },   // 測試用
+    _loud(buf) { const L = loudOf(buf); return { i: L.i, pk: L.pk, k: loudK(L) }; },   // 測試用
     // play(card,{fadeMs, maxMs, exclusive, session, why}) → Promise<boolean>：真的出聲才 true。靜音時只換「唱盤上那張」（視覺），不出聲。
     //   maxMs：放這麼久就淡出（試聽機 15 秒）；exclusive：一呼叫就先把正在放的那首收掉（抓檔慢時，不會讓上一首墊在底下被當成題目）
     //   session（第 I 波 §4.2-7）：'ambient'＝背景音樂（換首時跟著靜音鍵）；沒給＝玩家點的、勝利曲、劇本（換首時切回 'playback'）
@@ -499,8 +546,11 @@
             const src = buf && buf.fake ? fakeSrc() : c.createBufferSource(); if (!src.fake) src.buffer = buf;
             const g = c.createGain(); const t = c.currentTime, d = Math.max(0.02, fadeMs / 1000);
             g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(Math.max(0.0001, M.vol), t + d);
-            src.connect(g); g.connect(c.destination); src.start(t);
-            const me = { ctx: c, src, g, card, maxT: 0, ambient, giveUpMs: opts.giveUpMs || 0, at: nowMs(), endAt: (!src.fake && buf && buf.duration > 0) ? t + buf.duration : 0, inEnd: t + d };
+            const tn = typeof opts.tone === 'function' ? opts.tone() : opts.tone;   // 函式＝真的開始放的這一刻才決定（慢網路晚到的那首，門可能已經關了）
+            if (ROOM.on && tn) ROOM.tone = tn;
+            const rm = ROOM.on && !src.fake ? roomChain(c, src, buf, tn || (ambient ? ROOM.tone : 'near')) : null;   // 玩家自己點的試聽＝全開
+            (rm ? rm.out : src).connect(g); g.connect(c.destination); src.start(t);
+            const me = { ctx: c, src, g, card, rm, maxT: 0, ambient, giveUpMs: opts.giveUpMs || 0, at: nowMs(), endAt: (!src.fake && buf && buf.duration > 0) ? t + buf.duration : 0, inEnd: t + d };
             tailFade(me);
             // 自然放完（不是被換掉、不是被 maxMs 收掉）才通知：讓對決畫面接著放下一張，不留 20 秒的空白
             src.onended = () => { if (M.cur === me) { M.cur = null; armIdle(0); M.endCbs.forEach(cb => { try { cb(card); } catch (e) { console.error(e); } }); } };
