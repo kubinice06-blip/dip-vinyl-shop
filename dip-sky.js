@@ -1,8 +1,8 @@
 // ══ 類型挑片、猜你喜歡、心情選歌的星圖版（2026-12-23 店主：「我喜歡星圖的版本」）═══════════════════
 // 跟頻率光譜同一片星圖、同一個引擎（dip-tune-fly.js 的 DipTune.sky 把它借出來）。三個玩法共用這一支，各自的題目與抽法寫在 PLAY
 // （類型挑片在這裡，另外兩個在 dip-sky-play.js）。這支管：
-//   一、選單：每一格輪流亮、輪流唱；點一下停在那一類、只放那一類，再點一下才往下一層（2026-12-24 店主：「點一下也可以播放該類型音樂
-//       輪播的時候同類型每次播出來都會換一張專輯」）；
+//   一、選單：進來是安靜的，點一下才放那一類的一張，放完就停；再點一下才往下一層。同一格每次點都換一張專輯
+//       （2026-12-24 店主：「點一下也可以播放該類型音樂」「同類型每次播出來都會換一張專輯」；12-25：「不要自動輪播歌曲好了 玩家點擊時再播放就好」）；
 //   二、落地：抽到的那張放大，旁邊圍一圈同一類的，點哪張飛哪張；
 //   三、每往前一步都記進瀏覽記錄（index.html 的 stepIn），手機的上一頁一步一步退。
 // 類型挑片的抽法照原本（dip-genre-tree.js）：整類平均抽、頂點牌不抽、這次看過的不重複、不管冷不冷門。
@@ -47,13 +47,13 @@
   // 最上面那行放不下就從前面省，最細的那一格一定看得到
   function crumb(id) { const L = Q.path(id, S.at); if (!L.length) { ui.path.textContent = ''; return; } for (let i = 0; i <= L.length; i++) { ui.path.textContent = i < L.length ? (i ? '… › ' : '') + L.slice(i).join(' › ') : L[L.length - 1]; if (ui.path.scrollWidth <= ui.path.clientWidth && ui.path.scrollHeight <= ui.path.clientHeight + 1) break; } }
   const pathOf = id => { const L = []; for (let n = NODE.get(id); n && n.id; n = n.up) L.unshift(n.zh); return L.join(' › '); };
-  // 放過哪些：同一類每次輪到都要換一張，所以記在瀏覽器裡，離開再進來、重新整理也算數。照放的先後排（上限比全部唱片還多，等於不會忘；記滿也才 250 KB）
+  // 放過哪些：同一類每次點到都要換一張，所以記在瀏覽器裡，離開再進來、重新整理也算數。照放的先後排（上限比全部唱片還多，等於不會忘；記滿也才 250 KB）
   const HEARD = 'dipSkyHeard', played = new Set(); let heardT = 0;
   try { for (const h of JSON.parse(global.localStorage.getItem(HEARD) || '[]')) if (Number.isInteger(h)) played.add(h); } catch (_) {}
   const heardSave = () => { clearTimeout(heardT); heardT = 0; try { global.localStorage.setItem(HEARD, JSON.stringify([...played])); } catch (_) {} };
   function heard(c) { played.delete(c.h); played.add(c.h); for (const h of played) { if (played.size <= 30000) break; played.delete(h); } heardT ||= setTimeout(heardSave, 800); }
   const late = () => new Set([...played].slice(-60));      // 剛剛聽過的那幾十首
-  // 那一格放哪張：先放代表唱片（排前面的常被放到），代表都放過了就換同一類其他有試聽的，整類都放過才從最久沒放的那張重來。同一層別格正要放的先跳過
+  // 那一格放哪張：先放代表唱片（排前面的常被放到），代表都放過了就換同一類其他有試聽的，整類都放過才從最久沒放的那張重來。同一層別格備好的先跳過
   function repOf(id, not) {
     const ok = c => c && !E.mute(c) && !not?.has(c.i), L = (reps[id] || []).map(h => byH.get(h)).filter(ok), P = L.filter(c => !played.has(c.h)); if (P.length) return P[Math.floor(Math.pow(Math.random(), 1.7) * P.length)];
     let A = L; if (!deep(id) || subsOK) { const M = maskOf(id).m, no = new Set([...(skip[id] || []), ...(skip['*'] || [])]); A = [...new Set([...L, ...C.filter((c, i) => (!M || M[i]) && ok(c) && !no.has(c.h.toString(36)))])]; }      // skip：分類有疑問的，不拿來當這一類的例子（抽還是抽得到）
@@ -71,7 +71,7 @@
   }
 
   // ── 一之二、玩法 ───────────────────────────────────────────────
-  // 選單、唱歌、飛、落地、一步一步退都是同一套；每個玩法只說自己的：題目寫什麼、有哪幾格、亮哪一片、輪到時放哪張、最後怎麼抽。
+  // 選單、唱歌、飛、落地、一步一步退都是同一套；每個玩法只說自己的：題目寫什麼、有哪幾格、亮哪一片、點到時放哪張、最後怎麼抽。
   // id 用「/」分段，往下一步多一段：類型挑片 jazz/bop/hard-bop、猜你喜歡 jazz/選的藝人/選的藝人、心情選歌 q_12-1/q_33-0
   const PLAY = {
     genre: {
@@ -83,10 +83,10 @@
       cells: id => NODE.get(id).kids.map(k => ({ id: k.id, zh: k.zh, kids: k.kids.length, go: k.kids.length ? '進去' : '抽一張' })),
       foot: id => ({ id, dice: true, zh: id ? '就這一類，隨便一張' : '都可以，隨便一張' }),
       hint(on) { const n = ready && NODE.size ? maskOf(S.node).n : 0; return scan.pin ? `再點一下${scan.pin.go}，點別的就換一種` : !S.node ? `點一下先${on ? '聽' : '看'}，再點一下進去。喜歡就點封面` : n && (!deep(S.node) || subsOK) ? `一共 ${nf(n)} 張，再選細一點` : '再選細一點'; },
-      mask: maskOf, rep: (x, not) => repOf(x.id, not), draw, at: c => homeOf(c),      // at：從上一層帶下來的那張，在這一層是哪一格的
+      mask: maskOf, rep: (x, not) => repOf(x.id, not), draw,
     },
   };
-  let Q = PLAY.genre; const segs = id => (id ? id.split('/').length : 0), glow = x => (Q.glow ? Q.glow(x) : Q.mask(x.id));      // glow：輪到（或停在）這一格時亮哪一片
+  let Q = PLAY.genre; const segs = id => (id ? id.split('/').length : 0), glow = x => (Q.glow ? Q.glow(x) : Q.mask(x.id));      // glow：停在這一格時亮哪一片
 
   // ── 二、版面：中間那張多大、旁邊圍在哪裡 ─────────────────────────────────
   // 直的手機：上面一排、兩側、字的下面一排；桌機：左右各三欄；手機橫放：左邊星圖、右邊按鍵
@@ -157,8 +157,8 @@
     pinPaint(); markPaint(); namePaint(dt);
   }
 
-  // ── 四、短片段：正在唱的跟下一格的，走站上同一個播放器的出口（音量一樣是 50%）────────────
-  const CLIP = { got: new Map(), cur: null, dec: null, tok: 0, bad: 0, cut: 0 };      // bad：連續幾首載不下來；cut：連續幾首剪短的檔解不開
+  // ── 四、短片段：選單上正在唱的那首，走站上同一個播放器的出口（音量一樣是 50%）────────────
+  const CLIP = { got: new Map(), cur: null, dec: null, tok: 0, cut: 0 };      // cut：連續幾首剪短的檔解不開
   function decode(raw, all) {      // 解出來只留要唱的那幾秒（all：整首都要）
     const O = global.OfflineAudioContext || global.webkitOfflineAudioContext, d = CLIP.dec || (CLIP.dec = new O(2, 1, 44100));
     return new Promise((ok, no) => { const p = d.decodeAudioData(raw, ok, no); p?.then?.(ok, no); }).then(b => { const n = Math.round(6.4 * b.sampleRate); if (all || b.length < n * 1.3) return b; const o = d.createBuffer(b.numberOfChannels, n, b.sampleRate); for (let i = 0; i < b.numberOfChannels; i++) o.copyToChannel(b.getChannelData(i).subarray(0, n), i); return o; });
@@ -173,7 +173,7 @@
     let j = CLIP.got.get(c.i); if (j) return j.p;
     j = { ac: new AbortController(), done: false }; CLIP.got.set(c.i, j);
     j.p = (async () => { await E.wait(c); if (!c.aud || E.mute(c) || j.ac.signal.aborted) return null; return clipGet(c, j.ac.signal); })()
-      .catch(() => null).then(b => { j.done = true; if (!b && CLIP.got.get(c.i) === j) CLIP.got.delete(c.i); if (b) CLIP.bad = 0; else if (!E.mute(c) && !j.ac.signal.aborted && ++CLIP.bad > 2 && S.live && S.mode === 'ask' && E.state.audioOn && !ui.say.textContent) say('聲音載不到'); return b; });
+      .catch(() => null).then(b => { j.done = true; if (!b && CLIP.got.get(c.i) === j) CLIP.got.delete(c.i); return b; });
     if (CLIP.got.size > 6) for (const [i, o] of CLIP.got) { if (o.done && i !== c.i) { CLIP.got.delete(i); break; } }
     return j.p;
   }
@@ -200,36 +200,31 @@
   const guest = { playing: () => !!CLIP.cur, holding: () => S.live && S.mode === 'ask' && scan.live && E.state.audioOn, stop: why => hush(why === 'hidden' || why === 'close' ? .03 : .25) };
   function say(t) { if (ui.say && ui.say.textContent !== t) { ui.say.textContent = t; ui.spk.setAttribute('aria-label', '聲音' + (t ? '：' + t : '')); } }
   const asks = () => /點/.test(ui.say.textContent);      // 正請人「點一下」：這時按喇叭是照做，不是要關掉
-  // 現在這一格從頭再唱一次（剛准出聲、剛從別的 App 回來、剛按開喇叭）
-  function replay(delay = 0) { const u = scan.cur; if (u && CLIP.done !== u.c) { u.x.next = u.c; u.x.redo = true; } scanGo(scan.k, delay); }      // 整首放完的就接下一張
+  // 停在的那一格從頭再唱一次（剛准出聲、剛從別的 App 回來、剛按開喇叭）
+  function replay() { const x = scan.pin; if (!x) return; if (scan.cur?.x === x) x.next = scan.cur.c; cue(x); }
   // 手一碰：該接著唱的接著唱
   function touched() {
-    S.touch = now(); scan.idle = 0; if (!S.live || document.hidden) return;
+    S.touch = now(); if (!S.live || document.hidden) return;
     if (asks()) { if (!S.ate) S.woke = now(); S.ate = true; }      // 請人點一下才出聲的那一下：最多算第一下（停在那一類），不會直接進去。只讓一次：聲音一直起不來的手機，再點就照算
     if (S.nap) { S.nap = false; say(''); if (S.mode === 'ask') replay(); else if (S.mode === 'land') { const c = S.at; setTimeout(() => { if (S.live && S.mode === 'land' && E.fly.at === c && !E.fly.trip && !P()?.debugState?.().playing) E.play(c); }, 140); } return; }
     if (S.due) { S.due = null; say(''); if (S.mode === 'ask' && !S.busy) replay(); }
   }
-  function sleep() { if (!S.live) return; S.nap = S.mode === 'ask' ? scan.L.length > 0 : S.mode === 'land' && !S.ended && !S.still && !!S.at && !E.mute(S.at); scanStop(); hush(.03); }
+  function sleep() { if (!S.live) return; S.nap = S.mode === 'ask' ? scan.live && !!scan.pin : S.mode === 'land' && !S.ended && !S.still && !!S.at && !E.mute(S.at); scanStop(); hush(.03); }
   document.addEventListener('visibilitychange', () => {
     if (!S.live || S.mode === 'open') return; if (document.hidden) { sleep(); return; } if (!S.nap) return; if (S.mode === 'land' && S.ended) { S.nap = false; return; }
-    setTimeout(() => { if (!S.nap || document.hidden || !S.live) return; if (!E.state.audioOn || (S.mode === 'ask' && running())) { S.nap = false; if (S.mode === 'ask') replay(300); } else if (P()?.debugState?.().playing) S.nap = false; else say('點一下繼續聽'); }, 350);
+    setTimeout(() => { if (!S.nap || document.hidden || !S.live) return; if (!E.state.audioOn || (S.mode === 'ask' && running())) { S.nap = false; if (S.mode === 'ask') replay(); } else if (P()?.debugState?.().playing) S.nap = false; else say('點一下繼續聽'); }, 350);
   });
   global.addEventListener('pagehide', sleep);
 
-  // ── 五、星星上的封面（選單輪播時那一張）────────────────────────────────
+  // ── 五、星星上的封面（選單上正在放的那一張）────────────────────────────────
   let pins = [];
   function pin(c, cell) {
     const p0 = pins.find(p => p.c === c && !p.dead); if (p0) { if (cell) p0.cell = cell; return; } const kb = pins.some(p => !p.dead && byKey(p.b)); pinDrop();
     const k = c.card, el = mk('<div class="sky-pin"><button type="button"></button><span class="cap"><b></b><i></i></span></div>'), b = el.firstChild, th = E.thumb(c, 30); b.setAttribute('aria-label', `就聽這張：${k.artist}《${k.album}》`); el.querySelector('b').textContent = k.artist; el.querySelector('i').textContent = c.song ? '♪ ' + c.song : k.album;
     const face = () => { if (th) b.appendChild(th.cloneNode()); if (c.pic) { const im = new Image(); im.alt = ''; im.draggable = false; im.referrerPolicy = 'no-referrer'; im.onload = () => im.classList.add('ok'); im.src = c.pic; b.appendChild(im); } }; face();
-    el.onclick = e => { if (now() - (scan.air || -1e9) < 500) return; const o = lateAt(e, 280) || p; tapPin(o.c, o.cell); };      // scan.air：手指是在空白的地方放開的，封面剛好這時才冒到手指底下，不算按到它
-    el.addEventListener('pointerdown', () => { scan.press = now(); }); ui.pins.appendChild(el); if (kb) b.focus({ preventScroll: true }); const p = { c, cell, el, b, cap: el.lastChild }; pins.push(p);
+    el.onclick = () => tapPin(p.c, p.cell); ui.pins.appendChild(el); if (kb) b.focus({ preventScroll: true }); const p = { c, cell, el, b, cap: el.lastChild }; pins.push(p);
     if (!c.pic) void E.wait(c).then(() => { if (p.dead || !c.pic) return; face(); if (c.song) { el.querySelector('i').textContent = '♪ ' + c.song; p.w = p.W = 0; } });      // 封面跟歌名晚一點才到的，到了補上
-    b.onpointermove = e => { if (e.pointerType === 'mouse' && S.mv) p.over = true; }; b.onpointerleave = () => { p.over = false; };      // 真的把滑鼠移上來才算，封面自己跳到滑鼠底下不算
   }
-  // 看準了要按，封面卻剛好換走：半秒內點在原來那個位置，照樣算點到剛剛那張；新的那張剛好蓋在同一個地方，頭 0.28 秒也算舊的（來不及是看到新的才按）
-  function lateAt(e, ms) { const at = e.timeStamp || now(), r = ui.pins.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return pins.find(p => p.dead && p.s && at - p.dead < ms && Math.abs(x - p.x) < p.s / 2 && Math.abs(y - p.y) < p.s / 2); }
-  function lateTap(e) { if (S.mode !== 'ask' || S.busy || !ui.root) return false; const p = lateAt(e, 560); if (p) tapPin(p.c, p.cell); return !!p; }
   function pinDrop() { for (const p of pins) if (!p.dead) { p.dead = now(); p.el.classList.add('out'); setTimeout(() => p.el.remove(), 340); setTimeout(() => { pins = pins.filter(o => o !== p); }, 600); } }
   function pinPaint() {
     if (!pins.length) return; const A = S.area || { top: 52, bot: E.vw.H * .5, right: E.vw.W }, W = Math.min(E.vw.W, A.right), vis = clamp((E.fly.g - .55) / .3, 0, 1), s = clamp((A.bot - A.top) * .38, 78, W > 560 ? 168 : 136), h = s / 2;
@@ -257,66 +252,45 @@
   // 只亮這一類；亮得越少，每一顆放得越大
   function lit(M, ms) { S.moved = now() + 700; E.only(M.m, M.n, ms); want.grow = clamp(Math.pow(C.length / Math.max(60, M.n), .27), 1, 2.1); }
 
-  // ── 六、選單：一格一格輪流亮、輪流唱；點一下停在那一類，再點一下才進去 ───────────────
-  const scan = { L: [], k: -1, tok: 0, live: false, idle: 0, cur: null, pin: null, ms: 5300 };      // pin：客人點了一下、停在哪一格
-  // 滑鼠停在（或鍵盤走到）哪一格，就先放那一格；一直停著就輪流放那一類的代表
-  function dwell(x, on) { clearTimeout(scan.ht); scan.hover = on ? x : null; if (on) scan.ht = setTimeout(() => { if (!scan.pin && scan.hover === x && scan.cur?.x !== x && S.mode === 'ask' && !S.busy && ready && scan.L.includes(x)) { S.nap = false; say(''); hush(.4); scanGo(scan.L.indexOf(x), 0, true); } }, 260); }
+  // ── 六、選單：進來是安靜的；點一下停在那一類、放一張，再點一下才進去 ───────────────
+  const scan = { L: [], tok: 0, live: false, cur: null, pin: null };      // pin：客人點了、停在哪一格；cur：那一格放的是哪張；live：還在載或還在唱
   function scanStop() { scan.tok++; scan.live = false; longDrop(); for (const x of scan.L) x.el?.classList.remove('on'); }
-  // 還不准出聲的時候只抓第一首，其餘等准了再抓，不要白抓一堆沒人聽到的歌
-  const may = () => running() || !CLIP.got.size || now() - S.touch < 1800;
-  function scanGo(from = 0, delay = 0, quick = false) { scanStop(); from = Math.max(0, from); if (!S.live || S.mode !== 'ask' || !scan.L.length) return; if (document.hidden) { S.nap = true; return; } S.nap = false; scan.k = from - 1; scan.idle = 0; scan.live = true; void scanRun(scan.tok, delay, quick); }
   const byKey = el => { try { return el.matches(':focus-visible'); } catch (_) { return false; } };      // 鍵盤走到的才算（滑鼠按過也會留著焦點；舊手機不認得這個選擇器）
-  const holdPin = () => now() - (scan.press || -1e9) < 900 || (!scan.pin && pins.some(p => !p.dead && (p.over || byKey(p.b))));      // 停在一類的時候本來就放整首，放完照換，不因為滑鼠停在封面上就卡住
-  // 下一格：格子要捲才看得完的時候（手機橫放），只輪看得到的那幾格
-  const inView = x => { const g = ui.grid; if (!g.classList.contains('more')) return true; const t = x.el.offsetTop - g.offsetTop - g.scrollTop, h = x.el.offsetHeight / 2; return t > -h && t < g.clientHeight - (ui.dice?.offsetHeight || 0) - h; };
-  // 下一格輪到誰。Q.rest：玩法說先跳過的（猜你喜歡：那位能放的都放過了）；別格都要跳過時，換最久沒輪到的那格，不要一直停在同一格
-  const after = k => {
-    const n = scan.L.length, L = []; for (let j = 1; j <= n; j++) { const i = (k + j) % n; if (i !== k && inView(scan.L[i])) L.push(i); }
-    return L.find(i => !Q.rest?.(scan.L[i])) ?? L.sort((a, b) => (scan.L[a].off || 0) - (scan.L[b].off || 0))[0] ?? (scan.L[k] && inView(scan.L[k]) ? k : (k + 1) % n);
-  };
-  // 前奏太小聲的（開頭四秒，左右聲道都低於 -40 dB）：輪播時看著封面安靜好幾秒，像壞掉，這一趟換一張放。只有這張可放的照放
-  const soft = new Set(), hushed = (c, b) => { if (soft.has(c.i)) return false; const n = Math.min(b.length, Math.round(b.sampleRate * 4)); for (let h = 0; h < b.numberOfChannels; h++) { const d = b.getChannelData(h); let s = 0; for (let i = 0; i < n; i += 16) s += d[i] * d[i]; if (s * 16 / n > 1e-4) return false; } soft.add(c.i); return true; };
-  const others = x => { const s = new Set(soft); for (const y of scan.L) if (y !== x && y.next) s.add(y.next.i); if (scan.cur) s.add(scan.cur.c.i); return s; };
-  function prep(x, full) { x.next = x.next || Q.rep(x, others(x)); const c = x.next; if (!c) return; if (!x.face) face(x, c); void E.wait(c).then(() => { if (!c.pic) return; E.thumb(c, 30); if (full) { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = c.pic; } }); if (full === true && may()) void clipOf(c).then(b => { if (b && x.next === c && hushed(c, b)) { x.next = null; const y = scan.live && !scan.pin && scan.hover !== x ? scan.L[after(scan.k)] : x; if (y) prep(y, true); } }); }      // full：'pic' 只抓大封面，true 連聲音
-  async function scanRun(k, delay, quick) {      // quick：人挑的，封面先換，歌到了再唱
-    if (delay) await wait(delay); let miss = 0;
-    while (k === scan.tok) {
-      if (++scan.idle > 14) { scanStop(); hush(1.2); S.nap = true; if (E.state.audioOn) say('點一下繼續聽'); return; }      // 放著沒人碰：停下來，不要一直抓歌
-      const n = scan.L.length, at = scan.L.indexOf(scan.pin || scan.hover); scan.k = at >= 0 ? at : after(scan.k); const x = scan.L[scan.k], c = x.next || Q.rep(x, others(x)), was = x.last; x.next = null; x.redo = false; if (!c) { if (++miss >= n) return; continue; } miss = 0; x.last = c; x.off = now();
-      const [buf] = await Promise.all([Promise.race([LONG.c === c ? LONG.p : may() && !quick ? clipOf(c) : null, wait(2200)]), Promise.race([E.wait(c), wait(2200)])]); if (k !== scan.tok) return; if (scan.pin && scan.pin !== x) continue;      // 還在載就被點到別格去了
-      if (buf && !quick && !scan.pin && CLIP.cur?.c !== c && hushed(c, buf)) { x.last = was; scan.idle--; scan.k = (scan.k + n - 1) % n; continue; }
-      const old = CLIP.cur?.c === c ? CLIP.cur : null, left = old ? (old.t0 + old.buf.duration - old.a.currentTime) * 1000 - 300 : 0, air = left > 1500 || (old && !buf) ? old : null, ms = Math.min(scan.ms, Math.max(2600, air ? left : buf ? buf.duration * 1000 - 200 : scan.ms));      // 從上一層帶下來的已經在唱了、比較短的歌：唱完就換，不留一段沒聲音的。同一首快唱完了：從頭再唱一次
-      quick = false; heard(c); if (!air) CLIP.sung = CLIP.done = null; if (!air && !buf && CLIP.cur) hush(.4); const cur = scan.cur = { x, c, on: true }; for (const y of scan.L) y.el.classList.remove('on'); void x.el.offsetWidth; x.el.classList.add('on'); x.el.style.setProperty('--cc', E.colors[c.cell]); x.el.style.setProperty('--ms', (scan.pin === x && E.state.audioOn ? FULL : ms) + 'ms');
-      face(x, c); lit(glow(x)); glide(c); pin(c, x); setTimeout(() => { if (k === scan.tok && (CLIP.cur?.c !== c || (!air && CLIP.cur === old))) { if (buf) sing(c, buf); else if (E.state.audioOn && !E.mute(c) && may()) void clipOf(c).then(b => { if (k === scan.tok && scan.cur?.c === c && b && CLIP.cur?.c !== c) sing(c, b); }); else if (E.state.audioOn && !E.mute(c) && !running() && !asks()) { S.due = c; say('點一下開聲音'); } } }, 90);      // 最後那個：切去別的 App 再按上一頁回來，瀏覽器又不准出聲了，要寫出來
-      if (scan.pin === x) prep(x); else prep(!scan.pin && scan.hover === x ? x : scan.L[after(scan.k)], true); for (const end = now() + ms; k === scan.tok && scan.pin !== x && now() < end;) await wait(60);
-      if (k === scan.tok && scan.pin === x) await stay(k, x, c);
-      for (let i = 0; k === scan.tok && holdPin(); await wait(80)) if (!CLIP.cur && buf && i < 3) { i++; sing(c, buf); }      // 正按著、滑鼠停在上面、鍵盤走到：這張先不要換走，唱完就再唱一次
-      cur.on = false; x.off = now();
-    }
+  // 前奏太小聲的（開頭四秒，左右聲道都低於 -40 dB）：點了好幾秒沒聲音像壞掉，改從聽得到的地方開始放
+  const loud = (b, from, to) => { const i0 = Math.round(from * b.sampleRate), i1 = Math.min(b.length, Math.round(to * b.sampleRate)); for (let h = 0; h < b.numberOfChannels; h++) { const d = b.getChannelData(h); let s = 0; for (let i = i0; i < i1; i += 16) s += d[i] * d[i]; if (i1 > i0 && s * 16 / (i1 - i0) > 1e-4) return true; } return false; };
+  const quiet = b => !loud(b, 0, 4), loudAt = b => { for (let t = 0; t + 3 < b.duration; t += .5) if (loud(b, t, t + .5)) return Math.max(0, t - .3); return 0; };
+  const others = x => { const s = new Set(); for (const y of scan.L) if (y !== x && y.next) s.add(y.next.i); if (scan.cur) s.add(scan.cur.c.i); return s; };
+  function prep(x) { const c = x.next ||= Q.rep(x, others(x)); if (!c) return; if (!x.face) face(x, c); void E.wait(c).then(() => { if (c.pic) E.thumb(c, 30); }); }      // 每一格先備好一張：網址跟小封面先載，聲音等點了才載
+  // 放這一格的一張：封面先換，歌到了就唱，唱完就停
+  function cue(x) { scanStop(); if (!S.live || S.mode !== 'ask' || !ready) return; if (document.hidden) { S.nap = true; return; } S.nap = false; scan.live = true; void cueRun(scan.tok, x); }
+  async function cueRun(k, x) {
+    const c = x.next || Q.rep(x, others(x)); x.next = null; if (!c) { scan.live = false; return; } x.last = c;
+    await Promise.race([E.wait(c), wait(2200)]); if (k !== scan.tok) return;
+    heard(c); CLIP.sung = CLIP.done = null; scan.cur = { x, c }; face(x, c); lit(glow(x)); glide(c); pin(c, x);
+    if (E.state.audioOn && !E.mute(c)) { void x.el.offsetWidth; x.el.style.setProperty('--cc', E.colors[c.cell]); x.el.style.setProperty('--ms', FULL + 'ms'); x.el.classList.add('on'); await stay(k, x, c); if (k === scan.tok && CLIP.sung !== c && E.state.audioOn && !asks()) say('聲音載不到'); }
+    if (k === scan.tok) { scan.live = false; x.el.classList.remove('on'); prep(x); }
   }
-  // 停在這一類：放完整首，再換同一類的下一張；快唱完時先把下一首抓好
+  // 先唱前幾秒，整首到了從同一個位置接下去。前幾秒到手了才去抓整首、才備這一格的下一張：同時抓會互搶頻寬，慢網路點下去要好幾秒才出聲
   const FULL = 29700;
   async function stay(k, x, c) {
-    const mine = () => k === scan.tok && scan.pin === x, of = () => CLIP.cur?.c === c ? CLIP.cur : null, t0 = now(); let idle = 0, got = of()?.buf.duration > 8, ahead = false, head = null;      // idle：從什麼時候開始沒聲音
-    // 前幾秒到手了才去抓整首：同時抓會互搶頻寬，慢網路點下去要好幾秒才出聲
-    if (!got) void Promise.resolve(of()?.buf || clipOf(c)).then(h => { head = h; return mine() && scan.cur?.c === c ? longOf(c) : null; }).then(b => {
-      got = true; if (!b || !mine() || scan.cur?.c !== c) return; const v = of(), at = v ? v.a.currentTime - v.t0 : CLIP.sung === c ? 5.9 : 0; let lag = 0; try { if (at && head && head !== b) lag = E.lag(head, b); } catch (_) {}      // lag：iPhone 會把整首開頭那段空白去掉，前幾秒那段去不掉，接的時候補回來
+    const mine = () => k === scan.tok, of = () => CLIP.cur?.c === c ? CLIP.cur : null, t0 = now(); let idle = 0, got = false, dud = false, head = null;      // idle：從什麼時候開始沒聲音；dud：載不下來
+    void clipOf(c).then(h => { if (!mine()) return null; head = h; if (h && !quiet(h)) sing(c, h); prep(x); return longOf(c); }).then(b => {
+      got = true; if (!mine()) return; if (!b) { dud = !head; if (head && !of() && CLIP.sung !== c) sing(c, head); return; }
+      if (head && quiet(head)) { const at = loudAt(b); sing(c, b, at); x.el.style.setProperty('--ms', Math.round((b.duration - at) * 1000) + 'ms'); return; }
+      const v = of(), at = v ? v.a.currentTime - v.t0 : CLIP.sung === c ? 5.9 : 0; let lag = 0; try { if (at && head && head !== b) lag = E.lag(head, b); } catch (_) {}      // lag：iPhone 會把整首開頭那段空白去掉，前幾秒那段去不掉，接的時候補回來
       sing(c, b, Math.max(0, at + lag)); x.el.style.setProperty('--ms', Math.round(b.duration * 1000) + 'ms');
     });
     while (mine()) {
-      await wait(90); const v = of();
-      if (v) { idle = 0; if (!ahead && v.buf.duration > 8 && v.t0 + v.buf.duration - v.a.currentTime < 9) { ahead = true; prep(x, 'pic'); void longOf(x.next); } }
-      else if (!got && head && CLIP.done === c && E.state.audioOn && now() - t0 < 25000) { CLIP.done = null; sing(c, head); }      // 前幾秒唱完、整首還沒到：再唱一次，不要空著
-      else if ((got || now() - t0 > 15000) && now() - (idle ||= now()) > (CLIP.done === c && E.state.audioOn ? 300 : scan.ms)) return;      // 唱完了；聲音關著、載不下來的，看一下封面就換
+      await wait(90); if (of()) { idle = 0; continue; }
+      if (!got && head && CLIP.done === c && E.state.audioOn && now() - t0 < 25000) { CLIP.done = null; sing(c, head); }      // 前幾秒唱完、整首還沒到：再唱一次，不要空著
+      else if (dud || (got || now() - t0 > 15000) && now() - (idle ||= now()) > (CLIP.done === c ? 300 : 5000)) return;      // 唱完了、載不下來、或還不准出聲
     }
   }
-  // 第一下：停在這一類、只放這一類。正好輪到它就接著唱，剛剛才輪走的（聽到喜歡的、手伸過去慢了半拍）接回剛剛那張，其餘換一張新的
+  // 第一下：停在這一類，放一張；下次再點到這一格就是另一張
   function hold(x) {
     const same = scan.pin === x; scan.pin = x; S.miss = null; for (const b of ui.grid.children) { b.classList.toggle('pin', b === x.el); if (b === x.el) b.setAttribute('aria-pressed', 'true'); else b.removeAttribute('aria-pressed'); }
     sub(); fitTag(); ui.live.textContent = `${ready && E.state?.audioOn ? '正在放' : '停在'}${x.say || x.zh}，再按一次${x.go}`; touched(); if (same || !ready) return;
-    if (scan.live && scan.cur?.x === x && scan.cur.on) { if (E.state.audioOn) x.el.style.setProperty('--ms', FULL + 'ms'); return; } if (x.last && now() - x.off < 2600) x.next = x.last;
-    for (const y of scan.L) if (y !== x && y.next && played.has(y.next.h)) y.next = null;      // 剛從上一層帶下來、已經聽過的那張，不要還排在它那一格等著再放一次
-    hush(.4); scanGo(scan.L.indexOf(x), 0, true);
+    hush(.4); cue(x);
   }
   // 名字長的那一格：「進去 ›」縮成右下角的「›」，還是會蓋到字就放右上角，再不行就不放（亮框跟說明那句還在）
   function fitTag() {
@@ -324,8 +298,11 @@
     for (const k of [[], ['tight'], ['tight', 'up'], ['bare']]) { K.remove('tight', 'up', 'bare'); K.add(...k); const b = e.getBoundingClientRect(); if (!L.some(q => q.right > b.left - 3 && q.left < b.right && q.bottom - 3 > b.top && q.top + 3 < b.bottom)) break; }
   }
   const onSheet = e => { const r = ui.sheet.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };      // 標題那一塊本身不收點擊（會穿到星圖上），所以看位置
-  // 點星圖空白的地方：不停在這一類了，接著輪
-  function unpin() { const x = scan.pin; if (!x || S.busy || S.mode !== 'ask') return; scan.pin = null; x.el.classList.remove('pin'); x.el.removeAttribute('aria-pressed'); ui.live.textContent = ''; sub(); if (ready) { hush(.6); scanGo(after(scan.k)); } }
+  // 點星圖空白的地方：不放了，回到剛進來的樣子
+  function unpin() {
+    const x = scan.pin; if (S.busy || S.mode !== 'ask' || !x && !CLIP.cur) return; scan.pin = null; x?.el.classList.remove('pin'); x?.el.removeAttribute('aria-pressed'); ui.live.textContent = ''; sub();
+    scanStop(); scan.cur = null; hush(.6); pinDrop(); if (ready) lit(Q.mask(S.node));
+  }
 
   // 一句話放不下一行時先在標點後面斷；一段還是太長，就斷在詞跟詞中間，不要把一個詞拆成兩半
   const cutter = window.Intl?.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
@@ -350,7 +327,7 @@
     else x.zh.split(' / ').forEach((s, j, A) => { if (j) t.append(' '); t.append(...bits(s + (j < A.length - 1 ? ' /' : ''))); });
     return b;
   }
-  // 藝人那幾格的小封面：輪到哪張就換成哪張
+  // 藝人那幾格的小封面：放哪張就換成哪張
   function face(x, c) {
     if (!x.art || !c || x.face === c) return; x.face = c;
     void E.wait(c).then(() => { if (x.face !== c) return; const b = x.el.querySelector('.im'), th = E.thumb(c, 30), L = th ? [th.cloneNode()] : []; if (c.pic) { const im = new Image(); im.alt = ''; im.draggable = false; im.referrerPolicy = 'no-referrer'; im.onload = () => im.classList.add('ok'); im.src = c.pic; L.push(im); } b.replaceChildren(...L); });
@@ -359,9 +336,9 @@
     const L = Q.cells(id, keep), foot = Q.foot?.(id), n = L.length; scan.pin = null; ui.sheet.classList.remove('off'); ui.ask.hidden = false; ui.land.hidden = true; ui.app.classList.add('sky-ask'); ui.app.classList.remove('sky-landed'); ui.root.dataset.play = Q.type;
     head(Q.title(id)); ui.backT.textContent = id ? Q.back(id) : '歌荒救星'; ui.path.textContent = Q.step?.(id) || ''; sub();
     const order = L.map((_, i) => i).sort(() => Math.random() - .5); ui.grid.innerHTML = ''; ui.grid.scrollTop = 0; ui.dice = null;
-    L.forEach((x, i) => { const b = x.el = cellOf(x); b.style.setProperty('--d', order[i] * (n > 6 ? 20 : 40) + 'ms'); b.onclick = e => tap(x, e); b.onpointermove = e => { if (e.pointerType === 'mouse' && S.mv && scan.hover !== x) dwell(x, true); }; b.onpointerleave = b.onblur = () => dwell(x, false); b.onfocus = () => { if (byKey(b)) dwell(x, true); }; ui.grid.appendChild(b); });
+    L.forEach((x, i) => { const b = x.el = cellOf(x); b.style.setProperty('--d', order[i] * (n > 6 ? 20 : 40) + 'ms'); b.onclick = e => tap(x, e); ui.grid.appendChild(b); });
     if (foot) { const b = foot.el = mk('<button type="button" class="cell dice"><img alt=""><span></span></button>'); b.firstChild.src = BASE + 'tune/key-rand.png'; b.lastChild.textContent = foot.zh; b.style.setProperty('--d', n * 20 + 'ms'); b.onclick = e => tap(foot, e); ui.grid.appendChild(ui.dice = b); }
-    scan.L = L; scan.k = -1; scan.cur = scan.hover = scan.pin = null; clearTimeout(scan.ht); S.busy = false; S.far = false; ui.app.classList.remove('sky-far'); ui.live.textContent = ''; plateHide(true); marks(Q.marks?.(id)); S.drawn = now(); requestAnimationFrame(() => requestAnimationFrame(() => { S.drawn = now(); })); fit();
+    scan.L = L; scan.cur = scan.pin = null; S.busy = false; S.far = false; ui.app.classList.remove('sky-far'); ui.live.textContent = ''; plateHide(true); marks(Q.marks?.(id)); S.drawn = now(); requestAnimationFrame(() => requestAnimationFrame(() => { S.drawn = now(); })); fit();
     if (from) { const r = ui.ttl.getBoundingClientRect(), f = from.size / parseFloat(getComputedStyle(ui.ttl).fontSize); ui.ttl.animate([{ transform: `translate(${from.x - r.left}px,${from.y - r.top}px) scale(${f})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); }      // 按的那幾個字滑上去變標題
   }
   function sub() { if (ui.sub && S.mode === 'ask') ui.sub.textContent = S.miss === S.node ? '剛剛沒載到，再按一次' : Q.hint(E.state?.audioOn); }
@@ -379,16 +356,14 @@
   // 焦點在這個畫面裡、沒有焦點、或停在剛收起來的東西上：可以把它移到新的標題或按鈕；停在別處就不搶
   const held = () => { const a = document.activeElement; return !a || a === document.body || ui.root.contains(a) || !a.getClientRects().length; };
   function ask(id, o = {}) {
-    tok++; if (S.miss !== id) S.miss = null; Object.assign(S, { mode: 'ask', node: id, at: null, here: false, trail: 0, sys: false, ended: false, nap: false, due: null, ate: false }); say(''); const mine = held();
+    tok++; if (S.miss !== id) S.miss = null; Object.assign(S, { mode: 'ask', node: id, at: null, here: false, trail: 0, sys: false, ended: false, nap: false, due: null, ate: false }); say(''); scanStop(); if (!o.keep) hush(.5); const mine = held();      // keep：剛剛點的那首帶到下一層繼續唱完，不換歌
     sheet(id, o.from, o.keep); if (mine && !o.first) ui.h2.focus({ preventScroll: true }); if (ready) { outside(); dress(o); }
   }
-  // 退到外面看整片；正在唱的那首慢慢收掉，下一首自己接上來
+  // 退到外面看整片
   function outside() { const F = E.fly; H.idle = H.notap = true; uncarry(); F.goal = null; E.stopAll(true); E.aim(); F.over = true; F.path.length = 0; E.path(); E.map(); toLay(0, 520); }
-  const homeOf = c => { const h = c.h.toString(36); let j = scan.L.findIndex(x => (reps[x.id] || []).includes(h)); if (j < 0) j = scan.L.findIndex(x => isIn(c, x.id) && !(skip[x.id] || []).includes(h)); return j >= 0 && inView(scan.L[j]) ? j : -1; };
   function dress(o = {}) {      // o.keep：從上一層帶下來的那張
     const id = S.node; lit(Q.mask(id)); sub(); if (!o.keep) pinDrop(); if (!Q.ok(id)) Q.need(id).then(() => { if (!S.live || S.mode !== 'ask' || S.node !== id) return; if (scan.cur) sub(); else if (Q.late) dress(o); else { sub(); lit(Q.mask(id)); } }, () => {});      // late：歌要等資料到了才有得放（心情選歌）
-    const j = o.keep && Q.at ? Q.at(o.keep) : -1; if (j >= 0) scan.L[j].next = o.keep; scan.L.forEach(x => prep(x));
-    if (scan.pin) scanGo(scan.L.indexOf(scan.pin), 0, true); else if (j >= 0) scanGo(j, 900, true); else scanGo(rnd(scan.L.length), o.keep ? 2300 : E.fly.g < .9 ? 1000 : 250);
+    scan.L.forEach(prep); if (scan.pin) cue(scan.pin);      // 星圖還沒載好就點了：現在放
   }
 
   // 按了一格：第一下先聽（hold）；再按一下，還有下一層就往下走，沒有就飛進去。底下那一格（隨便一張、換一批）只要一下
@@ -396,14 +371,14 @@
     if (S.busy || S.mode !== 'ask' || (e?.timeStamp || now()) - S.drawn < 340) return; if (x.swap) { touched(); hush(.5); pinDrop(); Q.renew(S.node); ask(S.node, { first: true }); return; } if (!x.dice && !(S.miss === S.node && S.missId === x.id) && (scan.pin !== x || now() - (S.woke || -1e9) < 700)) { hold(x); return; } S.busy = true; S.miss = null; const before = snap(), k = ++tok; cfg.step?.(() => put(before)); touched();      // 連按兩下，第二下會落在剛換上來的下一層：頭 0.34 秒不收（看手指碰到螢幕的時間，手機慢的時候那一下會晚很久才輪到）
     x.el.classList.add('hit'); for (const y of ui.grid.children) if (y !== x.el) setTimeout(() => y.classList.add('gone'), rnd(110));
     if (x.dice || !x.kids) { if (!x.dice) Q.pick?.(x, cardOf(x)); void go(x.id); return; }
-    const c = cardOf(x), same = scan.cur?.x === x, r = x.el.querySelector('.tx').getBoundingClientRect(), from = Q.slide ? { x: r.left, y: r.top, size: parseFloat(getComputedStyle(x.el).fontSize) } : null; Q.pick?.(x, c); scanStop();      // x.last：聽到喜歡的、手伸過去時已經輪到下一格，按下去就是剛剛那張
+    const c = cardOf(x), same = scan.cur?.x === x, r = x.el.querySelector('.tx').getBoundingClientRect(), from = Q.slide ? { x: r.left, y: r.top, size: parseFloat(getComputedStyle(x.el).fontSize) } : null; Q.pick?.(x, c); scanStop();
     if (c) {      // 封面當場換成這一格的，聲音到了再唱
       clipDrop(c.i); if (!same) { hush(.5); pin(c); glide(c); heard(c); }
-      if (CLIP.cur?.c !== c) void clipOf(c).then(b => { if (b && CLIP.cur?.c !== c && S.live && S.mode === 'ask' && (k === tok || S.node === x.id) && pins.some(p => p.c === c && !p.dead)) sing(c, b); });
+      if (CLIP.cur?.c !== c && CLIP.done !== c) void clipOf(c).then(b => { if (b && CLIP.cur?.c !== c && S.live && S.mode === 'ask' && (k === tok || S.node === x.id) && pins.some(p => p.c === c && !p.dead)) sing(c, b); });
     }
     if (Q.open(x.id)) setTimeout(() => { if (k === tok && S.live) ask(x.id, { from, keep: c }); }, 190); else void sink(x.id, { from, keep: c });
   }
-  // 按下去的那一刻，這一格算在哪一張上（正在放的、剛輪走的、還是準備好要放的）
+  // 按下去的那一刻，這一格算在哪一張上（正在放的、放過的、還是備好要放的）
   const cardOf = x => (!ready ? null : scan.cur?.x === x ? scan.cur.c : x.last || x.next || Q.rep(x));
   // 星圖或下一步要用的資料還在載：寫出來等，不要按了沒反應。沒載到就把剛剛記的那一步退掉、請人再按一次
   async function hang(id, down) {
@@ -520,9 +495,8 @@
     Object.assign(ui, { root: r, back: $('.sky-back'), backT: $('.sky-back .t'), path: $('.sky-path'), spk: $('.sky-spk'), say: $('.say'), marks: $('.sky-marks'), pins: $('.sky-pins'), names: $('.sky-names'), sheet: $('.sky-sheet'), ask: $('.sky-box'), h2: $('h2'), ttl: $('.ttl'), sub: $('h2 small'), grid: $('.sky-grid'), land: $('.sky-land'), info: $('.info'), tip: $('.tip'), shop: $('.shop'), keys: $('.keys'), prev: $('.prev'), open: $('.open'), more: $('.more'), live: $('.sky-live') });
     ui.grid.addEventListener('keydown', e => { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); });      // 按住 Enter 不放會連按：不要第一下剛停住就跟著進去
     ui.back.onclick = goBack; ui.prev.onclick = () => { if (S.trail > 1) cfg.back?.(1); }; ui.more.onclick = next; ui.open.onclick = () => { if (S.mode === 'land') E.el.draw.click(); };
-    let had = false; ui.spk.addEventListener('pointerdown', () => { had = asks(); }); ui.spk.onclick = e => { const told = e.detail ? had : asks(), mum = E.blocked && S.mode === 'land'; had = false; const on = E.state.audioOn; if (on && told) { touched(); if (mum) E.replay(); return; } if (on && mum) { E.replay(); return; } E.sound(!on, true); if (!on) { S.still = false; S.touch = now(); if (S.mode === 'ask' && !S.busy) replay(60); } };
-    app.parentElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const k = e.clientX + ',' + e.clientY; S.mv = !!S.mk && S.mk !== k; S.mk = k; }, { capture: true, passive: true });      // 畫面在滑鼠底下換掉，瀏覽器也會說「滑鼠動了」：位置真的變了才算
-    for (const ev of ['pointerup', 'keydown']) app.parentElement.addEventListener(ev, e => { if (!S.live || ui.spk.contains(e.target)) return; if (ev === 'pointerup') scan.air = e.target.closest('.sky-pin') ? 0 : now(); const rest = S.ate || !asks(); touched(); if (ev === 'pointerup' && !e.target.closest('button, .sky-pin') && !E.fly.grab && !lateTap(e) && rest && !onSheet(e)) unpin(); }, { capture: true, passive: true });
+    let had = false; ui.spk.addEventListener('pointerdown', () => { had = asks(); }); ui.spk.onclick = e => { const told = e.detail ? had : asks(), mum = E.blocked && S.mode === 'land'; had = false; const on = E.state.audioOn; if (on && told) { touched(); if (mum) E.replay(); return; } if (on && mum) { E.replay(); return; } E.sound(!on, true); if (!on) { S.still = false; S.touch = now(); if (S.mode === 'ask' && !S.busy) replay(); } };
+    for (const ev of ['pointerup', 'keydown']) app.parentElement.addEventListener(ev, e => { if (!S.live || ui.spk.contains(e.target)) return; const rest = S.ate || !asks(); touched(); if (ev === 'pointerup' && !e.target.closest('button, .sky-pin') && !E.fly.grab && rest && !onSheet(e)) unpin(); }, { capture: true, passive: true });
     app.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !S.live) return; const L = E.el.lay, b = L.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let on = false; if (S.mode === 'land') for (const m of E.nodes.values()) if (+m.op > .3 && Math.abs(x - m.sx) < m.sz / 2 && Math.abs(y - m.sy) < m.sz / 2) { on = true; break; } L.style.cursor = on ? 'pointer' : ''; }, { passive: true });
     app.appendChild(r); plateLive('off'); new ResizeObserver(() => { const w = ui.root.clientWidth, k = w + 'x' + ui.root.clientHeight; if (!w || k === S.box) return; S.box = k; fit(); if (S.mode === 'land' || S.mode === 'fly') crumb(S.range); if (ready && S.live) { E.size(); names.of = null; } }).observe(r); ui.spk.setAttribute('aria-pressed', String(!!E.state.audioOn));
   }
@@ -644,6 +618,6 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
     // 專輯頁要問的（給的是卡池那一筆）：這張為什麼在這裡、心情選歌那段話、IG 哪一篇介紹過、底下那顆寫什麼
     soon, where: k => { const c = byH?.get(code(k.artist, k.album)); return c ? Q.where(c) : ''; }, words: k => Q.words?.(byH?.get(code(k.artist, k.album))) || '', reel: k => { const c = byH?.get(code(k.artist, k.album)); return (c && Q.reel?.(c)) || ''; }, get anew() { return Q.type === 'genre' ? '換個類型' : Q.out; }, get play() { return Q.type; }, state: S, dead,
     // 給 dip-sky-play.js：另外兩個玩法用同一套零件
-    kit: { S, E, NODE, BASE, PLAY, scan, now, rnd, clamp, plain, repOf, maskOf, loadTree, loadSubs, isIn, main, fail, heard, played, late, soft, code, isSeen, unsee, get C() { return C; }, get byH() { return byH; }, get ready() { return ready; }, get subs() { return subsOK; }, get cfg() { return cfg; } }, _: { get Q() { return Q; }, PLAY, bits, nameTo, fit, scan, E, CLIP, LONG, NODE, geo, ringOf, draw, repOf, maskOf, played, hold, unpin, ui, want, H, lay, put, crumb, shopLine, get ready() { return ready; }, get subs() { return subsOK; }, get cards() { return C; } },
+    kit: { S, E, NODE, BASE, PLAY, scan, now, rnd, clamp, plain, repOf, maskOf, loadTree, loadSubs, isIn, main, fail, heard, played, late, code, isSeen, unsee, get C() { return C; }, get byH() { return byH; }, get ready() { return ready; }, get subs() { return subsOK; }, get cfg() { return cfg; } }, _: { get Q() { return Q; }, PLAY, bits, nameTo, fit, scan, E, CLIP, LONG, NODE, geo, ringOf, draw, repOf, maskOf, played, hold, unpin, ui, want, H, lay, put, crumb, shopLine, get ready() { return ready; }, get subs() { return subsOK; }, get cards() { return C; } },
   };
 })(window);

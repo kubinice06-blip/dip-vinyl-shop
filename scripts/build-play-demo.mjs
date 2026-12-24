@@ -59,7 +59,7 @@ try {
   console.log('✓ 試玩版 /play-lab/');
 } catch (e) { console.warn('⚠ 試玩版沒做出來：', e.message); }
 
-// 代表唱片一覽 /play-lab/reps/：類型挑片星圖版每一格輪流放哪幾張，給店主點封面聽、挑掉不要的（一樣只有分支預覽有）
+// 代表唱片一覽 /play-lab/reps/：類型挑片星圖版每一格點了會放哪幾張，給店主點封面聽、挑掉不要的（一樣只有分支預覽有）
 try {
   const J = f => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')), { reps } = J('data/genre-reps.json'), subs = J('card-subgenres.json'), T = new Map(), byH = new Map();
   const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };

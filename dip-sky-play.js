@@ -1,6 +1,6 @@
 // ══ 猜你喜歡、心情選歌的星圖版（2026-12-24）═══════════════════════════════════════
 // 點法（點一下先聽、再點一下才選）、聲音、飛、落地、一步一步退都在 dip-sky.js，跟類型挑片同一套；
-// 這支只寫這兩個玩法自己的規則：題目寫什麼、有哪幾格、輪到時放哪張、亮哪一片、最後怎麼抽。每一項的意思見 dip-sky.js 的 PLAY。
+// 這支只寫這兩個玩法自己的規則：題目寫什麼、有哪幾格、點到時放哪張、亮哪一片、最後怎麼抽。每一項的意思見 dip-sky.js 的 PLAY。
 // 這支沒載到也不會壞：這兩個玩法自己走原本那一版（index.html 的 startGuess、openQuiz）。
 (function (global) {
   'use strict';
@@ -10,7 +10,7 @@
   const shuffle = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const fame = k => k.classic - .8 * k.obscurity + (k.tier === 'hall' ? .6 : 0);      // 名氣：經典、又不冷門的在前面
   const roll = L => { let r = Math.random() * L.reduce((s, x) => s + x[0], 0); for (const x of L) { r -= x[0]; if (r <= 0) return x[1]; } return L.length ? L[L.length - 1][1] : null; };      // [[份量, 東西]…] 照份量抽一個
-  // 輪到這一格放哪張：先放沒放過的（排前面的機會大），都放過了從最久沒放的那張重來
+  // 點到這一格放哪張：先放沒放過的（排前面的機會大），都放過了從最久沒放的那張重來
   const nextOf = (L, pow) => {
     const F = L.filter(c => !played.has(c.h)); if (F.length) return F[Math.floor(Math.pow(Math.random(), pow) * F.length)];
     const by = new Map(L.map(c => [c.h, c])); for (const h of played) if (by.has(h)) return by.get(h); return L[0] || null;
@@ -59,7 +59,6 @@
     for (const a of L) for (const i of B.by.get(a) || []) m[B.L[i].i] = 1; let n = 0; for (const x of m) n += x; const M = { m, n }; B.mask.set(key, M); return M;
   }
   const songs = (B, a) => { let L = B.song.get(a); if (!L) { L = (B.by.get(a) || []).map(i => B.L[i]).sort((x, y) => fame(y.card) - fame(x.card)); B.song.set(a, L); } return L.filter(c => !E.mute(c)); };
-  const unheard = x => songs(setOf(kind(x.id)), x.who).some(c => !played.has(c.h) && !K.soft.has(c.i));      // 太小聲、輪播不放的那幾首不算，不然這一格永遠「還有沒放過的」，一直重放同一張
   // 這位最常掛在哪一格：越有名的唱片越算數（只看張數的話，後來那幾張會蓋過大家認得的那幾張）
   const best = (B, a) => { let L = B.top?.get(a); if (!L) { L = (B.by.get(a) || []).sort((x, y) => fame(B.L[y].card) - fame(B.L[x].card)); (B.top ||= new Map()).set(a, L); } return L; };
   const most = (B, a, deep) => { const m = new Map(); best(B, a).forEach((i, k) => { for (const n of B.nodes[i]) if (n.split('/').length > 2 === deep) m.set(n, (m.get(n) || 0) + 1 / (k + 2)); }); return [...m].sort((x, y) => y[1] - x[1])[0] || ['', 0]; };
@@ -144,11 +143,9 @@
     foot: id => (id ? { id, swap: true, zh: '這四位都不熟？換一批' } : null),
     hint: on => (S.node ? (scan.pin ? '再點一下選這位，點別的就換一位' : `點一下先${on ? '聽' : '看'}，再點一下選這位`) : scan.pin ? '再點一下進去，點別的就換一種' : `點一下先${on ? '聽' : '看'}，再點一下進去`),
     cols: ({ side }) => (S.node ? (side ? [2, 1] : [2]) : null),
-    mask: id => (id.includes('/') && K.ready && K.subs ? maskOf(kind(id), gotOf(id)) : K.maskOf(kind(id))), glow: x => (x.who ? maskOf(kind(x.id), [x.who]) : K.maskOf(x.id)),      // 輪到誰，就亮他附近那一片
+    mask: id => (id.includes('/') && K.ready && K.subs ? maskOf(kind(id), gotOf(id)) : K.maskOf(kind(id))), glow: x => (x.who ? maskOf(kind(x.id), [x.who]) : K.maskOf(x.id)),      // 停在誰，就亮他附近那一片
     rep: (x, not) => (x.who ? nextOf(songs(setOf(kind(x.id)), x.who).filter(c => !not?.has(c.i)), 2.4) || nextOf(songs(setOf(kind(x.id)), x.who), 2.4) || null : K.repOf(x.id, not)),
-    // 這位能放的都放過了、別位還有沒放過的：先跳過，同一格每次播出來都要是新的一張（停在這位的時候照放）
-    rest: x => !!x.who && scan.pin !== x && !!x.last && !x.redo && !unheard(x) && scan.L.some(y => y !== x && y.who && unheard(y)),
-    at: c => scan.L.findIndex(x => (x.who ? x.who === nameOf(c) : false)), pick: (x, c) => { if (x.who) A.pick.set(x.id, c); },
+    pick: (x, c) => { if (x.who) A.pick.set(x.id, c); },
     marks: id => id.split('/').map((_, i, a) => A.pick.get(a.slice(0, i + 1).join('/'))).filter(Boolean),
     // 換一批、重選三位：換掉的先記著，不要馬上又發到
     renew(id) { const was = A.four.get(id); if (was) { const p = A.past.get(id) || new Set(); was.forEach(a => p.add(a)); A.past.set(id, p); } A.four.delete(id); for (const M of [A.four, A.past, A.pick]) for (const k of [...M.keys()]) if (under(k, id)) M.delete(k); },
@@ -202,7 +199,7 @@
     cells(id) { const q = asked(id), to = leads(id); return q.o.map((t, i) => ({ id: (id ? id + '/' : '') + q.id + '-' + i, zh: t, say: `「${t}」配的歌`, mood: to[i], cls: 'say', kids: segs(id) < 4 ? 1 : 0, go: '選這個' })); },
     hint: on => (scan.pin ? '再點一下選這個，點別的就換一首' : `點一下先${on ? '聽' : '看'}，再點一下選這個`), cols: ({ side }) => (side ? [1, 2] : [1]),
     mask: id => moodMask(moodsAt(id)), glow: x => moodMask([x.mood]),
-    // 輪播不放硬蕊度 5 的（純噪音那種，第一題就轟一段會嚇跑人）；最後抽得到，旁邊也逛得到
+    // 選單不放硬蕊度 5 的（純噪音那種，第一題就轟一段會嚇跑人）；最後抽得到，旁邊也逛得到
     rep(x, not) { if (!M.by) return null; const L = listOf(x.mood).filter(plays), P = L.filter(c => !not?.has(c.i)), c = nextOf(P.length ? P : L, 1.4); if (c) M.of.set(c.i, x.mood); return c; },
     pick: (x, c) => { M.pick.set(x.id, c); }, marks: id => ids(id).map((_, i, a) => M.pick.get(a.slice(0, i + 1).join('/'))).filter(Boolean),
     renew: id => { if (!id) fresh(); }, draw: moodDraw, words: said,

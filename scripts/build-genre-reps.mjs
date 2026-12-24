@@ -1,9 +1,9 @@
-// 類型挑片（星圖版，dip-sky.js）的代表唱片：選單上每一格輪流亮的時候，放哪幾張。
+// 類型挑片（星圖版，dip-sky.js）的代表唱片：選單上點一下哪一格，就放那一格的其中一張。
 //   來源：scripts/genre-reps-picks.json＝人挑的，{ "格的 id": ["藝人|專輯", …] }，排越前面越常被放到（第一張約兩成，前四張將近一半）。
 //   輸出：data/genre-reps.json＝前台讀的，藝人與專輯換成卡的代號（跟星圖同一套 fnv，約四分之一大小）。reps＝代表唱片；
 //         skip＝代表都放過以後，前台會換同一類的其他唱片接著放，分類有疑問的（batch-progress/genre-reps/proposals.json 的 wrong）先跳過，
 //         一張唱片在某個第二層底下的細類全被標成有疑問，那個第二層也跳過；
-//         「*」＝哪一格都不放：封面確定掛錯、還找不到對的（cover-mismatch.json）。只影響輪播放什麼，抽還是抽得到。
+//         「*」＝哪一格都不放：封面確定掛錯、還找不到對的（cover-mismatch.json）。只影響選單上放什麼，抽還是抽得到。
 // 要換哪一張：改 picks 那份、跑一次這支，兩個檔一起提交。藝人、專輯照 seed_cards.json 的寫法一字不差。
 //   node scripts/build-genre-reps.mjs            檢查並重寫 data/genre-reps.json
 //   node scripts/build-genre-reps.mjs dist       部署時由 pages-build.sh 呼叫：照當天的卡池重做一份進 dist，
