@@ -11765,5 +11765,10 @@
  "cover6:jim williams|possessor": {
   "verdict": "accept",
   "reason": "主線（12-23 20:45 UTC 前）：卡片是 2020 年電影《Possessor》的配樂專輯，Apple 對應就是《Possessor (Original Motion Picture Soundtrack)》（runtime 標 possessor-original-moti…）；Spotify 同名 2020-10-02、27 軌，後綴只是原聲帶的標準寫法，同一張。"
+ },
+ "prev:cover6:秋吉敏子トリオ|time stream:0ap1USek0f2kcxlDavzP2X": {
+  "verdict": "reject",
+  "reason": "reject（主線 12-24）：Spotify 這張是 1997 Nippon Crown《Toshiko Plays Toshiko -Time Stream》10 軌，卡片是 1985 EASTWORLD 6 軌《Time Stream》（MB RG 2d6b449e，c131 研究已警告同名陷阱）。正式站 Worker 模糊配上的，KV 已改回 CAA 封面、清空連結（kv-fix-20261224-timestream.json）；這個 ID 不得再配給這張。",
+  "movedBy": "main-line 12-24 kv-fix"
  }
 }
