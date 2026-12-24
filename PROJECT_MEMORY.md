@@ -1,5 +1,18 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-24｜dip-vinyl-shop＋KV｜Spotify 連結再補 764 張：改用 MusicBrainz 整包資料庫離線比對
+
+- 店主：「繼續把連結補齊」。當天 Spotify API 額度已用完，這輪全程只用 Spotify 公開頁、離線資料與 KV，沒有打 API。
+- **結果**：KV `cover6:` 寫入 764 張（w57–w63）。以 12-23 盤點的 22,302 張計，還沒有 Spotify 連結的剩 5,525 張。
+- **做法**（細節在 `rulings.md` 最後一節）：
+  - MusicBrainz 完整資料庫下載後在本機比對，取代每秒只能問 1 次的線上查詢：457 張帶出 Spotify 專輯連結，另補到 273 位藝人的 Spotify ID，再順著藝人頁爬其他卡。
+  - 從已快取的 Spotify 頁面挖藝人 ID；團長、團員個人頁的命中一律送審。
+  - 跨語言盤名配對擴到全部有藝人 ID 的缺口卡。
+- **審核**：寫法不同、年份差大、古典等有疑慮的都經兩道審核（判斷＋反方），主線再看過收下的配對。
+- **還沒做**：剩下的要靠 Spotify API（12-25 01:13 UTC 之後，每天上限 600 次）與新的網路搜尋額度，名單與指令在 `HANDOFF.md`「12-24 下午」那段。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（新增 `sp-mbdump.mjs`、`sp-artists-local.mjs`、`sp-xlang-items.mjs`、`sp-xlang-apply.mjs`、`kv-readback.mjs`；改 `sp-apply.mjs`、`sp-crawl.mjs`、`sp-lb.mjs`、`resume.sh`）。網站程式沒有改。
+- **驗證**：每一波寫入 90 秒後讀回 KV 比對，全部一致。
+
 ### 2026-12-24｜dip-vinyl-shop＋KV＋Firestore｜正式站：446 個連錯或打不開的 Bandcamp 按鈕拿掉、13 首放錯的試聽改掉、4 張掛錯的封面換成對的
 
 店主看過數字後說「好」。清單與理由在 `batch-progress/genre-reps/`，三份都標了 `applied`，要還原照裡面的 `from`／`before` 寫回去。

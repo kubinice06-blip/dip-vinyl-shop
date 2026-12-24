@@ -1526,3 +1526,20 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - **w56 讀回 20/21，1 張被我自己弄壞又修好**：寫入（11:24:16）後未滿 90 秒就從正式站 `/spotify-search` 抽查本多俊之《Boomerang》，邊緣節點還讀不到這個新鍵（MISS），
     正式站 Worker（舊版，#6 未部署）當場搜 Spotify、把空結果 `{}` 寫回 KV，蓋掉了 w56 的值（11:25:51 讀回時是 `{}`）。
     11:26:10 用 `kv-fix-20261224-boomerang.json` 照同批格式重寫。**規則：正式站抽查一律等 KV 讀回相符之後才打**（新鍵 MISS 會觸發 Worker 現場搜尋並覆寫）。
+
+## 12-24 店主：「繼續把連結補齊」（12:22 UTC 起；當日 Spotify API 額度已用完，全程只用公開頁、KV 與離線資料）
+
+- **本地快取挖藝人 ID**（`sp-artists-local.mjs`）：從已快取的 Spotify 專輯頁、藝人頁認出缺口卡藝人的 ID。
+  `exact` 是名字相同；`component` 是從團名／合作名拆出的團長或團員，命中一律標 `artist-is-leader-or-member` 交審核。
+- **跨語言盤名配對擴到全部**（`sp-xlang-items.mjs` → `xl-batches/` → `sp-xlang-apply.mjs`）：所有有藝人 ID 的缺口卡 1,657 張，代理只憑知識配對、不上網；
+  提出 282 組，機器檢查後送審。最後一小批（xl-029，44 張）由主線自己配 16 組，一樣送審。
+- **MusicBrainz 整包資料庫離線比對**（`sp-mbdump.mjs`，取代每秒 1 次的 `sp-mb`／`sp-mb-artists`）：
+  - 用 20261216-002810 完整傾印（`mbdump.tar.bz2` 7.9 GB，校驗碼已核對），只解出 artist、alias、release_group、release、url 等表，在本機比盤名＋藝人（含別名、譯名）。
+  - 缺口 5,951 張：4,631 張在 MB 有同名作品，其中 457 張帶 Spotify 專輯連結；開公開頁核對，301 張直接相符，112 張只差盤名／掛名寫法（`--soft`，標 `mb+mbtitle` 送審）。
+  - 另外補到 273 位藝人的新 Spotify ID，再爬藝人頁（sp-crawl12 命中 101、sp-crawl13 命中 27、sp-crawl14 命中 0，已收斂）。
+  - 傾印檔很大，沒放進 repo；要重跑就重新下載最新一期，解出上述表後用 `MBX=<目錄> node sp-mbdump.mjs`。
+- **ListenBrainz `--spname`**（改用 Spotify 頁面上的藝人寫法去問）：伺服器一直斷線，1,059 組只問到約 42 組，中 1；已停，不再排。
+- **審核**（sp-126…146）：兩道（判斷＋反方），主線看過每一組收下的配對。主線改判 1 張：鈴木良雄《Wings》（1981 對 1987，維持不收）。
+- 收下的特例：Metallica 黑色專輯連到 2021 重製套裝（原盤 12 首在最前面，目前手上的單張版 ID 都沒有市場）；林生祥《大地書房》連到 2025 重新混音版（審核認定是同一批錄音再混音；有沒有 2010 原版上架沒有另外查）。
+- **已下架的舊 ID**：MB 只給得出沒有市場的編號、還沒補上的卡，併進 `sp-search-priority.json`，等有 API 額度那天優先查。
+

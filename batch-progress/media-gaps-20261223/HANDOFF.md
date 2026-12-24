@@ -124,6 +124,15 @@
   - sp-crawl 第六次、7a～7n（命中 4／37／7／3／35／9／2／17／7／3／5／5／6／7）
   - sp-mbtracks（167 張，120 張有曲名）、sp-lb2～6、sp-wd-artists
 
+## 12-24 下午「繼續把連結補齊」之後的狀態（先看這段；下面 sp-mb／sp-mb-artists／sp-lb 的續跑說明已過時）
+- `sp-mb`、`sp-mb-artists` 不用再跑：已改用 MusicBrainz 整包傾印離線比對（`sp-mbdump.mjs`，方法見 rulings 最後一節）。`sp-lb --spname` 因 ListenBrainz 一直斷線停掉，不排。
+- 藝人頁爬取已收斂（sp-crawl14 命中 0）。剩下的缺口只有兩條路：
+  1. **Spotify API**（12-25 01:13 UTC 之後）：`node sp-albums.mjs --ids=sp-artist-ids-trunc.json --max-pages=4 --budget=85`（截斷名單已重建為 1,902 位）→
+     `node sp-search.mjs --budget=<600 減 calls>`（`sp-search-priority.json` 128 張排最前）→ `node sp-apply.mjs w<N> --dry`。
+  2. **網路搜尋找藝人 ID**（每工作階段約 200 次）：`sp-web-targets-4.json`（沒有 ID 的藝人中缺口最多的 150 位，276 張）＋`sp-web-targets-3.json` 沒查完的；
+     搜尋結果寫 `sp-web-artists-<n>.jsonl` → `sp-web-artists.mjs` 驗證 → `sp-crawl.mjs`。
+- 寫入後用 `node kv-readback.mjs w<N>` 讀回（隔 90 秒以上）。
+
 ## 每一輪的固定步驟
 1. 審核回來：`node rv-collect.mjs <pv|sp> [--rules=v4] <journal.jsonl>`——**試聽用 v4 腳本審的一定要帶 `--rules=v4`**，古典卡只認 v4 的 accept。
 2. 試聽：`node pv-plan.mjs` → `node pv-apply.mjs --dry`（看 retracted／applied／drop）→ `node pv-apply.mjs`。
