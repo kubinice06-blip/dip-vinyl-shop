@@ -40,3 +40,5 @@ tail -1 yt-resolve-retry.log 2>/dev/null | grep -qE "yt-resolve finished|retry-n
 tail -1 yt-resolve.log 2>/dev/null | grep -q "yt-resolve finished" && { tail -1 yt-resolve-slash.log 2>/dev/null | grep -q "yt-resolve finished" || run yt-resolve-slash node yt-resolve.mjs --redo=yt-redo-slash.json --conc=2; }   # 12-23 18:06 UTC 前：含斜線的固定卡改用固定連結重解
 tail -1 yt-resolve-alias.log 2>/dev/null | grep -q "yt-resolve finished" && { tail -1 yt-resolve-spname.log 2>/dev/null | grep -q "yt-resolve finished" || run yt-resolve-spname node yt-resolve.mjs --spname --conc=2; }   # 12-23 18:21 UTC：改用 Spotify 上的藝人名／盤名寫法再問一次
 tail -1 yt-resolve-spname.log 2>/dev/null | grep -q "yt-resolve finished" && { tail -1 yt-resolve-short.log 2>/dev/null | grep -q "yt-resolve finished" || run yt-resolve-short node yt-resolve.mjs --short --conc=2; }   # 12-23 18:36 UTC：盤名去掉尾端括號／副標再問一次（比對仍用原盤名）
+grep -q "sp-mbrel done" sp-mbrel.log 2>/dev/null || run sp-mbrel node sp-mbrel.mjs   # 12-24：未接 Spotify 的卡抓 MusicBrainz 原盤曲目（曲名來源錯就重查）
+grep -q "sp-mbrel-chain finished" sp-lb-mbrel.log 2>/dev/null || run sp-mbrel-chain bash sp-mbrel-chain.sh   # 12-24：原盤曲目陸續交給 sp-lb --mbrel

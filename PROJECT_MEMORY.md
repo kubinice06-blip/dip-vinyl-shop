@@ -171,6 +171,41 @@
 
 店主指定的字。原本的「找一張來聽，從 22,302 張裡挑」連同開頁後補數字的那一行一起拿掉。主要檔案：`index.html`。驗證：建置通過，手機與桌機寬度實際打開看過。
 
+### 2026-12-24｜dip-vinyl-shop＋KV｜伍佰《順流逆流》接上（整張收在《伍佰電影歌曲典藏》第 17～26 首）；曲名借錯的卡改用 MB 原盤曲目重查，再接上 22 張
+
+- 店主：「Spotify 搜不到通常是因為搜尋關鍵字寫錯，再試一次」。
+- **《順流逆流》找不到的原因**：曲名反查借的是辨識候選《愛你伍佰年: 3》的歌名，全是別張的歌。
+  - 改用 MusicBrainz 原盤曲名（〈殺手驪歌〉〈Cockroach City Drive〉）搜 Spotify，只出現在《伍佰電影歌曲典藏》（2000-09-28 魔岩，26 軌）。
+  - 第 17～26 首＝原聲帶 10 首，曲序、秒數逐首相符；Spotify 沒有單出的原聲帶。
+  - KV 連結用 `?highlight=spotify:track:…` 停在第 17 首；封面維持 CAA 原盤。**伍佰 18 張全部接上**。
+  - 裁定與理由（和「二合一不收」的區分）寫在 rulings 12-24 末段。
+- **全面重查**：未接上的約 6,440 張裡，1,575 張的曲名是從未確認的候選借的。
+  - 新 `sp-mbrel.mjs`：有 MB 發行的 1,159 張抓原盤曲目。
+  - `sp-lb.mjs --mbrel`：用原盤曲名問 ListenBrainz，再用公開頁驗證（免 Spotify 額度）。
+  - 新增「整張收在別張裡」比對（`title-contains`），交審核。
+  - `sp-page.mjs` 另存完整曲目（`tracksAll`）。
+  - 背景串接 `sp-mbrel-chain.sh`，已加進 `resume.sh`。
+- **重查結果**（08:15 UTC 跑完）：1,159 張全拿到原盤曲目；ListenBrainz 對到 277 張，盤名對上 13 張、整張收在別張裡 44 張。
+  - 主線逐首比對曲名、秒數後審核：收 21 張、退 9 張；加上盤名完全相符自動收的 1 張，寫進 KV 22 張。連同《順流逆流》，本次共接上 23 張。
+    - 例：Lamp《恋人へ》→ Spotify 英文名《For Lovers》；The Originals《Green Grow the Lilacs》→《Baby, I'm For Real》；《Rocky Horror》1975 原聲。
+  - 修兩個漏洞：
+    - 只靠 MB 發行名對上的改成交審核（Bola Sete《Ocean》的 CAA 封面和曲目都取自 1999 合輯，退件）。
+    - 從第 1 首起逐首相符、只是盤名不同的（英文名、再版名、加收曲版），改標「找到、交審核」，不再混在「收在別張裡」。
+  - 剩 28 張真的收在套裝或精選裡：排進 `sp-search-priority.json`，額度日先找單出版。
+  - Luc Ferrari《Music Promenade》古典補審未裁定。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`
+  - 腳本：`sp-mbrel.mjs`、`sp-mbrel-chain.sh`、`sp-lb.mjs`、`sp-page.mjs`、`resume.sh`
+  - 資料：`kv-fix-20261224-shunliu*.json`、`sp-manual-3.json`、`sp-mbrel.json`、`sp-lb.jsonl`、`sp-verdicts.json`、
+    `sp-*-w53/w54.json`、`rv-batches/sp-118～121.json`、`sp-contains-pending.json`、`sp-search-priority.json`
+  - 也改了 `sp-apply.mjs`（兩種新旗標交審核）
+  - 紀錄：`rulings.md`、`HANDOFF.md`
+- **驗證**：
+  - KV 寫入 106 秒後讀回相符，正式站 Worker `/spotify-search` 回新連結（X-Cache: KV-HIT）。
+  - 包含比對用《順流逆流》測：10 首中 8 首依序對上（第 18～26 首）；沒對上的 2 首是異體字（甚／什）與 MB 拼字錯誤（Cockcroach）。
+  - `--mbrel` 試跑 10 張可正常寫列；`node --check`／`bash -n` 都通過。
+  - w53 6 張、w54 16 張寫入 KV 後讀回 22/22 相符（w54 寫完 14 秒那次 0/16 是還沒同步，等 104 秒重讀全中）；正式站 Worker 抽查 Lamp、Talulah Gosh 皆 KV-HIT。
+- Spotify API：這次加打 4 次（含 2 次參數錯誤回 400），12-24 UTC 合計約 611 次。
+
 ### 2026-12-24｜dip-vinyl-shop＋KV｜輕修線收尾：要上網查的 1,548 張全部查資料、重寫、上線
 
 - 店主：「直接開始做」。先做經典度 4、5 分 927 張，接著把其餘 621 張做完；輕修過的 3,530 張到此全部處理完。

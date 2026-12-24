@@ -23,8 +23,13 @@ for (const r of readJsonl('sp-mb.jsonl')) if (r.url) resolved.add(r.kvKey);
 // ListenBrainz 對到的 Spotify 單曲就落在別張上（未命中 5,812 張裡 1,035 張是這樣，title-other 1,725 次）。
 // 深挖模式：一般模式沒找到的卡，改問第 3～6 首（只在原盤上的歌較可能對到原盤），每張最多查 6 個 Spotify 單曲。
 const DEEP = process.argv.includes('--deep');
+// --mbrel（12-24）：曲名改用 sp-mbrel.json——卡片封面那張 MusicBrainz 發行的原盤曲目，不用辨識候選借來的曲名
+// （伍佰《順流逆流》借到的是 Apple 候選《愛你伍佰年: 3》的〈真世界〉〈白鴿〉，曲名錯了怎麼查都對不上）。
+// 每張問 3 首（長度最長、沒問過的，較可能是只在原盤上的歌）；盤名對不上的那張，比對曲目是否整張收在裡面（title-contains，交審核）。
+const MBREL = process.argv.includes('--mbrel');
+const mbrel = MBREL && fs.existsSync(D + 'sp-mbrel.json') ? JSON.parse(fs.readFileSync(D + 'sp-mbrel.json', 'utf8')) : {};
 const lbRows = readJsonl('sp-lb.jsonl');
-const done = new Set(lbRows.filter(r => !r.err && (DEEP ? r.via === 'listenbrainz-deep' : true)).map(r => r.kvKey));
+const done = new Set(lbRows.filter(r => !r.err && (DEEP ? r.via === 'listenbrainz-deep' : MBREL ? r.via === 'listenbrainz-mbrel' : true)).map(r => r.kvKey));
 const triedTracks = new Map(); for (const r of lbRows) if (!r.err) { if (!triedTracks.has(r.kvKey)) triedTracks.set(r.kvKey, new Set()); for (const x of r.tracks || []) triedTracks.get(r.kvKey).add(x); }
 const foundLb = new Set(lbRows.filter(r => r.found).map(r => r.kvKey));
 // 本輪各波已寫入（含正式站已補的 sp-applied-kvfilled）的卡不再查
@@ -82,6 +87,16 @@ let noSource = 0;
 for (const c of inv) {
   if (c.spotify === 'url' || rejected.has(c.kvKey) || resolved.has(c.kvKey) || done.has(c.kvKey) || VA.test(c.artist.trim())) continue;
   if (DEEP && (!triedTracks.has(c.kvKey) || foundLb.has(c.kvKey))) continue; // 深挖只做一般模式問過、沒找到的
+  if (MBREL) {
+    const m = mbrel[c.kvKey];
+    if (!m?.tracks?.length || foundLb.has(c.kvKey)) continue;
+    const tried = triedTracks.get(c.kvKey) || new Set();
+    const tl = [...new Set(m.tracks.slice().sort((a, b) => (b.ms || 0) - (a.ms || 0)).map(x => x.t).filter(Boolean))].filter(x => !tried.has(x)).slice(0, 3);
+    if (!tl.length) continue;
+    const titles = [c.album]; if (m.title && normalize(m.title) !== normalize(c.album)) titles.push(m.title);
+    todo.push({ c, dz: null, titles, artists: [c.artist], tracks: tl, mb: m });
+    continue;
+  }
   const r = idf.get(c.kvKey);
   const dz = r?.best?.dz || r?.dz || null;
   const e = map[c.mapKey];
@@ -108,9 +123,22 @@ todo.sort((a, b) => (b.tracks.length > 0) - (a.tracks.length > 0));
 if (LIMIT) todo.length = Math.min(todo.length, LIMIT);
 console.log(`no track source yet ${noSource}; todo ${todo.length} (with track names ${todo.filter(t => t.tracks.length).length}, deezer-only ${todo.filter(t => !t.tracks.length && t.dz?.id).length})`);
 
+// 卡片原盤曲目（MB）在 Spotify 那張的曲目裡依序出現幾首；長度兩邊都有時差 3 秒內才算（曲名一邊包含另一邊也算，例：「對白''再來一杯''」⊃「再來一杯」）
+function overlap(mbTracks, spTracks) {
+  const sp = spTracks.map(x => ({ k: normalize(x.t), s: x.s || 0 }));
+  let last = -1, hit = 0, first = 0, end = 0, dur = 0;
+  for (const m of mbTracks) {
+    const k = normalize(m.t); if (!k) continue;
+    const ms = Math.round((m.ms || 0) / 1000);
+    const j = sp.findIndex((x, i) => i > last && x.k && (x.k === k || (k.length >= 2 && x.k.includes(k)) || (x.k.length >= 2 && k.includes(x.k))) && (!ms || !x.s || Math.abs(ms - x.s) <= 3));
+    if (j < 0) continue;
+    hit++; last = j; if (!first) first = j + 1; end = j + 1; if (ms && sp[j].s) dur++;
+  }
+  return { hit, of: mbTracks.length, first, end, dur, spN: sp.length };
+}
 let n = 0, hit = 0, lbCards = 0;
-const BATCH = DEEP ? 5 : 10;
-const NT = DEEP ? 4 : 2, NCHECK = DEEP ? 6 : 4;
+const BATCH = DEEP || MBREL ? 5 : 10;
+const NT = DEEP ? 4 : MBREL ? 3 : 2, NCHECK = DEEP || MBREL ? 6 : 4;
 for (let i = 0; i < todo.length; i += BATCH) {
   const group = todo.slice(i, i + BATCH);
   for (const t of group) if (!t.tracks.length && t.dz?.id) {
@@ -126,6 +154,7 @@ for (let i = 0; i < todo.length; i += BATCH) {
     const pairs = [[t.c.artist, t.c.album]];
     const altA = t.artists.find(a => normalize(a) !== normalize(t.c.artist));
     if (altA) pairs.push([altA, t.titles.find(x => normalize(x) !== normalize(t.c.album)) || t.c.album]);
+    if (t.mb && t.titles[1]) pairs.push([t.c.artist, t.titles[1]]); // MB 發行名和卡片盤名不同（例：英文名）
     for (const [a, b] of pairs) for (const tr of t.tracks.slice(0, NT)) { qs.push({ artist_name: a, release_name: b, track_name: tr }); owner.push(t); }
   }
   let res = qs.length ? await lb(qs) : [];
@@ -138,7 +167,7 @@ for (let i = 0; i < todo.length; i += BATCH) {
   for (const t of group) {
     const c = t.c;
     const vars = nameVariants(c.artist, aliases); for (const a of t.artists) vars.add(normalize(a));
-    const row = { kvKey: c.kvKey, artist: c.artist, album: c.album, year: c.year, spotify: c.spotify, found: false, via: DEEP ? 'listenbrainz-deep' : 'listenbrainz', tracks: t.tracks.slice(0, NT), lbIds: ids.get(t).slice(0, DEEP ? 10 : 6), checked: [] };
+    const row = { kvKey: c.kvKey, artist: c.artist, album: c.album, year: c.year, spotify: c.spotify, found: false, via: DEEP ? 'listenbrainz-deep' : MBREL ? 'listenbrainz-mbrel' : 'listenbrainz', tracks: t.tracks.slice(0, NT), lbIds: ids.get(t).slice(0, DEEP ? 10 : 6), checked: [] };
     if (row.lbIds.length) lbCards++;
     const seenAlbum = new Set();
     for (const tid of row.lbIds.slice(0, NCHECK)) {
@@ -146,6 +175,18 @@ for (let i = 0; i < todo.length; i += BATCH) {
       if (!T || T.gone || !T.album?.id || seenAlbum.has(T.album.id)) continue;
       seenAlbum.add(T.album.id);
       const how = t.titles.map(x => titleMatch(x, T.album.name)).find(Boolean) || '';
+      if (!how && MBREL && t.mb) {
+        const P = await spAlbum(T.album.id, { needAll: true });
+        const ov = P && !P.gone ? overlap(t.mb.tracks, P.tracksAll || []) : null;
+        if (ov && ov.hit >= Math.min(3, t.mb.tracks.length) && ov.hit >= Math.ceil(t.mb.tracks.length * 0.6)) {
+          // 從第 1 首開始、曲數只多 4 首以內、八成以上對上：同一張換了盤名（英文名、再版名、加收曲），標 found＋how=tracklist（sp-apply 一律交審核）；
+          // 其餘（套裝、精選、卡片那張在中段）記 title-contains，額度日先確認 Spotify 沒有單出的版本再審。
+          const same = ov.first === 1 && P.n <= ov.of + 4 && ov.hit >= 0.8 * ov.of && P.tw !== false && !(P.markets === 0 && (P.play ?? 0) < 0.5);
+          row.checked.push({ id: T.album.id, name: T.album.name, year: T.album.year, n: P.n, tw: P.tw, type: P.type, bad: same ? '' : 'title-contains', ov });
+          if (same) { Object.assign(row, { found: true, id: P.id, name: P.name, date: String(P.year), n: P.n, img: P.img, how: 'tracklist', spArtists: P.artists.map(a => a.name) }); break; }
+          continue;
+        }
+      }
       if (!how) {
         // 盤名對不上：多半是精選／別張收錄同一首。只有中日韓盤（可能是譯名）且是 ALBUM 時留作近似候選給審核
         if ((CJK.test(c.album) || CJK.test(T.album.name)) && T.album.type === 'ALBUM') row.checked.push({ id: T.album.id, name: T.album.name, year: T.album.year, bad: 'title' });
@@ -163,11 +204,13 @@ for (let i = 0; i < todo.length; i += BATCH) {
       if (p.type === 'SINGLE' && p.n < 4) why.push('single');
       if (p.type === 'COMPILATION' && !/best|greatest|collection|精選|ベスト|anthology/i.test(c.album)) why.push('compilation');
       row.checked.push({ id: p.id, name: p.name, year: p.year, n: p.n, tw: p.tw, type: p.type, bad: why.join(',') });
-      if (!why.length) { Object.assign(row, { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: prefixArtist ? how + '+artist-prefix' : how, spArtists: p.artists.map(a => a.name) }); break; }
+      // --mbrel：只靠 MB 發行名（不是卡片盤名）對上的標 +mbtitle，sp-apply 交審核——CAA 封面可能取自再版／合輯那張（Bola Sete《Ocean》的封面是 1999《Ocean Memories》）
+      const viaMb = MBREL && !titleMatch(c.album, p.name);
+      if (!why.length) { Object.assign(row, { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: (prefixArtist ? how + '+artist-prefix' : how) + (viaMb ? '+mbtitle' : ''), spArtists: p.artists.map(a => a.name) }); break; }
     }
     fs.appendFileSync(OUT, JSON.stringify(row) + '\n');
     n++; if (row.found) hit++;
   }
   if (Math.floor(i / BATCH) % 10 === 9) console.log(`${n}/${todo.length} lb-mapped ${lbCards} hit ${hit}`);
 }
-console.log(`sp-lb done${DEEP ? ' (deep)' : ''} ${n}, lb-mapped ${lbCards}, hit ${hit}`);
+console.log(`sp-lb done${DEEP ? ' (deep)' : MBREL ? ' (mbrel)' : ''} ${n}, lb-mapped ${lbCards}, hit ${hit}`);
