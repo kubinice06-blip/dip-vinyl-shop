@@ -86,6 +86,16 @@ try {
   fs.writeFileSync(path.join(TO, 'covers/list.json'), JSON.stringify({ groups })); console.log(`✓ 封面換之前換之後 /play-lab/covers/：${rows.length} 張`);
 } catch (e) { console.warn('⚠ 封面換之前換之後沒做出來：', e.message); }
 
+// 還沒換、等店主決定的封面 /play-lab/covers-next/：版面跟上面那頁同一份，資料在 cover-next.json（2026-12-24 查出來的；一樣只有分支預覽有）
+try {
+  const { groups: G, rows, still = [] } = JSON.parse(fs.readFileSync(path.join(ROOT, 'batch-progress/genre-reps/cover-next.json'), 'utf8')), dir = path.join(TO, 'covers-next'); fs.mkdirSync(dir, { recursive: true });
+  let h = fs.readFileSync(path.join(ROOT, 'play-demo/covers/index.html'), 'utf8');
+  for (const [a, b] of [['<html lang="zh-Hant">', '<html lang="zh-Hant" data-next="1">'], ['<title>封面：換之前、換之後</title>', '<title>這些封面要不要換</title>'], ['<h1>封面：換之前、換之後</h1>', '<h1>這些封面要不要換</h1>'], [/<p class="lead">[^<]*<\/p>/, `<p class="lead">左邊是正式站現在掛的，右邊是要換上去的，都還沒換。不想換的點一下標起來，看完按下面的「複製清單」貼給我；全部都要換，直接跟我說「全部換」就好。${still.length ? `另外還有 ${still.length} 張是連側標一起拍、卡帶內頁攤開或實物照，還找不到乾淨的正面，先照舊。` : ''}</p>`]]) { const x = h.replace(a, () => b); if (x === h) throw new Error('版面對不上：' + a); h = x; }
+  fs.writeFileSync(path.join(dir, 'index.html'), h);
+  const groups = G.map(([name, say]) => ({ name, say, rows: rows.filter(r => r.kind === name).map(r => [r.artist, r.album, r.year || '', r.from, r.to || '', r.is || '']) })).filter(g => g.rows.length);
+  fs.writeFileSync(path.join(dir, 'list.json'), JSON.stringify({ groups })); console.log(`✓ 等店主決定的封面 /play-lab/covers-next/：${rows.length} 張`);
+} catch (e) { console.warn('⚠ 等店主決定的封面沒做出來：', e.message); }
+
 // 猜你喜歡的藝人名單 /play-lab/names/：每一類第一輪會發的那幾位（人挑的，76～137 位），給店主點封面聽、挑掉不要的；其餘只列名字（一樣只有分支預覽有）
 try {
   const J = f => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')), { names, top = {}, same = {}, line = {} } = J('data/guess-names.json'), T = new Map(), by = new Map();

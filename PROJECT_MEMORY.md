@@ -1,5 +1,19 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-24｜dip-vinyl-shop｜全站封面用眼睛看過一遍：300 張掛錯或不是正常版，做成左右對照等店主決定（PR #670，正式站沒動）
+
+接著店主換 404 張封面時說的「有些封面用成了 CD 版或其他特別版…我只要正常版就好」往下查。**只查、沒換**：這一批不在店主 12-24 說「好」的範圍（4 張封面、446 個 Bandcamp 按鈕、14 首試聽）裡。
+
+- **怎麼查的**：站上封面先跟音樂平台上同名那張專輯的封面比相似度，像的不看；不像的 1,930 對、沒有同名專輯可比的 2,935 張，由代理一張一張用眼睛看，挑出 559 張可疑。再請另一批代理逐張反駁（預設是誤報，要自己找到正常版的圖），主線把留下來的左右對照全部看過。
+- **結果**（`batch-progress/genre-reps/cover-next.json`，`from`＝現在、`to`＝要換成的、`is`＝現在那張其實是什麼）：掛成別人的 20、掛成同一位的別張 35、單曲或 EP 的封面 20、豪華版、特別版 66、後來的再版 39、側標、卡帶內頁、實拍 118、還沒找到對的圖 2。298 張有圖可以換，每張都實際抓下來確認過；Melvin Sparks《Sparks!》、Ricardo Villalobos《Alcachofa》確定掛錯、還沒找到對的圖。
+- **先留著的 226 張**（同一個檔的 `still`）：連側標一起拍、卡帶內頁攤開、實物照，或再版設計，網路上找不到乾淨的正面。Discogs 現在不登入一律 401，要再找得有 Discogs 金鑰。
+- **給店主看的頁**：`/play-lab/covers-next/`（只有分支預覽有），跟 `/play-lab/covers/` 同一份版面，點一下標「不要換」、複製清單。`play-demo/covers/index.html`、`scripts/build-play-demo.mjs`。
+- **換的時候要注意**：archive.org 的整張封套是 1–2 MB 的 PNG，唱片行與資料站的圖（diskunion、bookoff、jpc、fnac、shopify、wirz.de 等十來張）隨時可能不見，這些要縮成 JPEG 放自己站上；有 6 張只找得到 300–400 點的小圖，但片名、版本都對；i.discogs.com 的要登記 `data/discogs-cover-registry.json`。店主親選過的封面（登記簿裡 43 筆）一律沒列。
+- 一併查到、也沒動：Tamia《Tamia》的卡是 1998 年那位加拿大 R&B 歌手，年份卻寫 1978（跟著封面一起掛到同名的法國歌手）。清單查完之後 Bandcamp 又長出 11 個連錯的（`bandcamp-links.json` 的 `later` 記了 7 個，另外 4 個是 The Who《Who Are You》、Ultima Thule《Ultima Thule》、Locust《Spectral+》、Paul McCartney《McCartney》；The Who、Ultima Thule 那兩個是我實測時打開專輯頁觸發的）。
+- 草稿分支併進 main（#687 串流連結補齊），沒有衝突。
+
+驗證：對照頁手機 390、桌機 1280 都看過，圖全部載得出來、標「不要換」與複製清單正常、`/play-lab/covers/` 沒壞；併進 main 之後三個星圖玩法、專輯頁、上一頁、機率等 9 支關鍵檢查全過；`check-content`、`check-shops`、`check-covers`、`lint-copy` 都過。
+
 ### 2026-12-24｜dip-vinyl-shop＋KV｜Spotify 連結再補 764 張：改用 MusicBrainz 整包資料庫離線比對
 
 - 店主：「繼續把連結補齊」。當天 Spotify API 額度已用完，這輪全程只用 Spotify 公開頁、離線資料與 KV，沒有打 API。

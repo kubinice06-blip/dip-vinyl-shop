@@ -23,7 +23,7 @@ section{padding-top:26px}
 h2{font-size:21px;margin:0 0 4px;font-weight:700}
 h2 small{font-weight:400;font-size:14px;color:var(--mute);margin-left:8px}
 section>p{margin:0 0 14px;color:#333;max-width:46em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px 20px;align-items:start}
 .c{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;display:block;width:100%;-webkit-tap-highlight-color:transparent}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pic{position:relative;display:block;aspect-ratio:1;background:#eee;overflow:hidden}
@@ -56,17 +56,19 @@ footer button:disabled{background:#fff;color:var(--mute);border-color:var(--line
 </main>
 <footer><div><p id="say" aria-live="polite">沒有標任何一張</p><button id="copy" type="button" disabled>複製清單</button></div></footer>
 <script>
-const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), KEY = 'dip-cover-no', no = new Set((() => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } })());
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), NEXT = document.documentElement.dataset.next === '1', KEY = NEXT ? 'dip-cover-keep' : 'dip-cover-no', no = new Set((() => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } })());
+// 這一頁兩用：/play-lab/covers/ 是換過的，/play-lab/covers-next/ 是還沒換、等店主決定的
+const T = NEXT ? { none: '沒標的就照右邊換', some: n => '標了 ' + n + ' 張不要換', bad: '不要換', was: s => '左邊是' + (/^[!-~]/.test(s) ? ' ' : '') + s, head: '這幾張封面不要換：\n' } : { none: '沒有標任何一張', some: n => '標了 ' + n + ' 張不對的', bad: '換得不對', was: s => '原本：' + s, head: '這幾張封面換得不對：\n' };
 // 圖都抓小一點的：coverartarchive 有 500 的、Bandcamp 有 350 的、Apple 給多大就多大
 const small = u => u.replace(/(coverartarchive\.org\/release(?:-group)?\/[\w-]+\/(?:front|\d+))(?:-\d+)?(?:\.jpg)?$/, '$1-500').replace(/(f4\.bcbits\.com\/img\/a\d+)_\d+\.(jpg|png)/, '$1_2.jpg').replace(/\/\d+x\d+bb\.(jpg|png|webp)$/, '/400x400bb.jpg');
-const show = () => { $('#say').textContent = no.size ? '標了 ' + no.size + ' 張不對的' : '沒有標任何一張'; $('#copy').disabled = !no.size; $('#copy').textContent = '複製清單'; try { localStorage.setItem(KEY, JSON.stringify([...no])); } catch (e) {} };
+const show = () => { $('#say').textContent = no.size ? T.some(no.size) : T.none; $('#copy').disabled = !no.size; $('#copy').textContent = '複製清單'; try { localStorage.setItem(KEY, JSON.stringify([...no])); } catch (e) {} };
 fetch('list.json').then(r => r.json()).then(({ groups }) => {
   $('#nav').innerHTML = groups.map((g, i) => `<a href="#g${i}">${esc(g.name)}</a>`).join('');
-  $('#list').innerHTML = groups.map((g, i) => `<section id="g${i}"><h2>${esc(g.name)}<small>${g.rows.length} 張</small></h2><p>${esc(g.say)}</p><div class="grid">${g.rows.map(r => `<button type="button" class="c${no.has(r[0] + '｜' + r[1]) ? ' no' : ''}" aria-pressed="${no.has(r[0] + '｜' + r[1])}" data-k="${esc(r[0] + '｜' + r[1])}"><span class="two"><span class="pic old"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(small(r[3]))}" alt="現在的封面"></span><span class="pic new"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(small(r[4]))}" alt="換上去的封面"></span><em>現在</em><em>換成</em></span><b>${esc(r[0])}</b><i>${esc(r[1])}${r[2] ? '　' + r[2] : ''}</i>${r[5] ? `<i class="w">原本：${esc(r[5])}</i>` : ''}<u>換得不對</u></button>`).join('')}</div></section>`).join('');
+  $('#list').innerHTML = groups.map((g, i) => `<section id="g${i}"><h2>${esc(g.name)}<small>${g.rows.length} 張</small></h2><p>${esc(g.say)}</p><div class="grid">${g.rows.map(r => `<button type="button" class="c${no.has(r[0] + '｜' + r[1]) ? ' no' : ''}" aria-pressed="${no.has(r[0] + '｜' + r[1])}" data-k="${esc(r[0] + '｜' + r[1])}"><span class="two"><span class="pic old"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(small(r[3]))}" alt="現在的封面"></span><span class="pic new">${r[4] ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(small(r[4]))}" alt="換上去的封面">` : '<span class="gone">還沒找到對的圖</span>'}</span><em>現在</em><em>換成</em></span><b>${esc(r[0])}</b><i>${esc(r[1])}${r[2] ? '　' + r[2] : ''}</i>${r[5] ? `<i class="w">${esc(T.was(r[5]))}</i>` : ''}<u>${T.bad}</u></button>`).join('')}</div></section>`).join('');
   $('#list').addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG') return; if (!i.dataset.t) { i.dataset.t = 1; const u = i.src; setTimeout(() => { i.src = ''; i.src = u; }, 2500); } else i.parentNode.innerHTML = '<span class="gone">圖讀不到</span>'; }, true);
   $('#list').addEventListener('click', e => { const b = e.target.closest('.c'); if (!b) return; const k = b.dataset.k, on = !no.has(k); on ? no.add(k) : no.delete(k); b.classList.toggle('no', on); b.setAttribute('aria-pressed', on); show(); }); show();
 }).catch(() => { $('#list').innerHTML = '<p style="padding:30px 0">清單沒載到，重新整理再試一次。</p>'; });
-$('#copy').onclick = async () => { const t = '這幾張封面換得不對：\n' + [...no].join('\n'); try { await navigator.clipboard.writeText(t); $('#copy').textContent = '複製好了'; } catch (e) { prompt('長按複製', t); } };
+$('#copy').onclick = async () => { const t = T.head + [...no].join('\n'); try { await navigator.clipboard.writeText(t); $('#copy').textContent = '複製好了'; } catch (e) { prompt('長按複製', t); } };
 </script>
 </body>
 </html>
