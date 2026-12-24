@@ -63,7 +63,7 @@ for (const r of seed) {
   let preview;
   if (o2?.url && /itunes\.apple\.com|\.m4a/i.test(o2.url)) preview = 'pinned-m4a';
   else if (o2?.url && /youtu/i.test(o2.url)) preview = 'pinned-yt';
-  else if (o2?.st === 'unavailable' || o2?.st === 'disabled' || status[id] === 'unavailable' || status[id] === 'disabled') preview = 'status-unavail';
+  else if (o2?.st === 'unavailable' || o2?.st === 'disabled' || status[id] === 'unavailable' || status[id] === 'disabled' || status[id] === 'youtube') preview = 'status-unavail'; // youtube＝Apple 缺、暫掛 YouTube（12-23）
   else if (runtime[akey(artist, album)]) preview = 'ready';
   else if (mapEntries[akey(artist, album)]) preview = 'map-' + mapEntries[akey(artist, album)].status;
   else preview = 'none';

@@ -423,11 +423,25 @@ Last.fm listeners 只當報警。補充三條口徑（重評線定案）：
   搖滾批 217 張則為 0），見 `audits/cleaned-previews-hiphop.md`。
 - **兩條等價寫入路徑，擇一即可**（2026-07-22 店主確認靜態路徑為預設，不需後台人工操作）：
   1. **靜態路徑（預設）**：ready → 寫進 `data/apple-audio-map-v1.json` 並重建 `data/apple-audio-runtime-v1.json`（鍵＝`appleAudioKey` 正規化，值＝`[storefront, collectionId, previewUrl]`，僅限 Apple .m4a 直連）；unavailable／disabled → 追加進 `card-preview-status.js`。git push 即生效。
-  2. **後台路徑**：經 admin.html 批次工具寫 `album_overrides.previewUrl`／`previewStatus`。YouTube 連結只能走這條（靜態地圖不收）。
-- 驗證器兩條都認：`album_overrides` 有文件就比對文件，否則回讀靜態地圖／狀態檔。
+  2. **後台路徑**：經 admin.html 批次工具寫 `album_overrides.previewUrl`／`previewStatus`。
+  3. **YouTube 靜態索引（2026-12-23 起；店主：「確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」）**：
+     Apple 確定沒有的卡，寫進 `data/youtube-preview-runtime-v1.json`（鍵同 `appleAudioKey`，值＝`[OLAK 專輯清單 ID, 最紅那首影片 ID, 秒數, 曲名]`；
+     整張專輯影片第 1 欄留空），並把 `card-preview-status.js` 那張卡標 `"youtube"`。
+     來源＝正式站 Worker `/yt-music-link`（官方 Album playlist 優先、≥20 分鐘 Full Album 影片其次；最紅那首＝YouTube Data API 依觀看數），
+     再經 `batch-progress/media-gaps-20261223/yt-classify.mjs` 本機複驗（自我同名、精選／現場／重錄字樣、二合一、類型、年份、
+     最紅那首是否在 Spotify 那張的曲目裡）分成直接收／直接退／送審，送審走 judge＋反方兩審。古典卡、固定連結標題對不上的、三盲鼠一律送審；
+     審核結論綁定當時審的那個 YouTube 來源，來源換了就重審。建置：`yt-build.mjs`（也會同步狀態檔；轉成 `"youtube"` 前的原狀態記在
+     `yt-status-prev.json`，退回時照原樣還原）。**YouTube 索引不收 Apple 有的卡**（播放器的 Apple 索引若一時沒載完，才不會先播到 YouTube）。
+     播放器：Apple 索引優先；沒有才播這份索引的「最紅那首 30 秒」（iframe；桌機有淡入淡出，**iPhone 上 iframe 音量控不了、沒有淡入淡出**，
+     且每次造訪第一次要點一下解鎖，代碼 Y2）。對戰／Roguelike（`itunes-only`）照舊不播 YouTube，`"youtube"` 狀態的卡在那兩頁跳過。
+     Apple 之後配上的卡，`pv-apply` 會自動把它從 YouTube 索引拿掉、`"youtube"` 狀態行也拿掉（Apple 優先）。
+     改藝人名時 YouTube 索引的鍵也要跟著改：`inventory.mjs` → `yt-resolve.mjs --only=<新名>` → `yt-build.mjs`（索引鍵出自解析列，只重跑 yt-build 改不了名）。
+     三盲鼠等店主 `disabled` 的卡轉成 `"youtube"` 後，原值留在 `yt-status-prev.json`，Apple 管線（gapset、pv-apply）照它把這些卡仍當 disabled。
+- 驗證器兩條都認：`album_overrides` 有文件就比對文件，否則回讀靜態地圖／狀態檔（`"youtube"` 視同已處理 unavailable／disabled）。
 - 查過但無可靠來源：`previewStatus=unavailable`，不留 URL。
 - 明確不提供試聽：`previewStatus=disabled`，不留 URL。
-- 不可為了提高命中率接受疑似配對。以上三種狀態都代表前端 `fixedOnly`，不得再即時搜尋 provider。
+- 不可為了提高命中率接受疑似配對。以上三種狀態都代表前端 `fixedOnly`，不得再即時搜尋 provider
+  （`"youtube"` 也一樣：播放器只讀 YouTube 靜態索引，不即時搜尋 Apple／YouTube）。
 
 ### 7. Prepare gate
 

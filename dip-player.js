@@ -10,6 +10,10 @@
   // 沒有切片的環境（本機直接開 repo）會自動退回整份。片數與雜湊算法兩邊要一致。
   const APPLE_AUDIO_MAP_URL = '/data/apple-audio-runtime-v1.json?v=5';
   const APPLE_AUDIO_SHARDS = 64;
+  // 2026-12-23 店主：「確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」。
+  // Apple 索引沒有的卡改播這份覆核過的 YouTube Music 索引（官方專輯播放清單＋觀看數最高那首），
+  // 鍵與 Apple 索引相同（appleAudioKey）。同樣用 no-cache＋ETag，不靠手動換版號。
+  const YOUTUBE_PREVIEW_MAP_URL = '/data/youtube-preview-runtime-v1.json';
   const SPOTIFY_PLACEHOLDER = 'spotify:album:4aawyAB9vmqN3uQ7FjRGTy';
   const YOUTUBE_PLACEHOLDER = 'M7lc1UVf-VE';
   const IOS_DEVICE = /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
@@ -37,6 +41,10 @@
   let currentPreviewData = null, lastFailCode = '';
   const appleAudioEntries = Object.create(null), appleAudioLoads = new Map(), appleAudioReady = new Set();
   let appleAudioWhole = null;
+  let youtubePreviewMap = null, youtubePreviewMapPromise = null, youtubePreviewMapFailedAt = 0;
+  // YouTube 試聽的 30 秒收尾（綁 youtubeGeneration，不綁 requestId：之後的請求若在起播前就失敗，也要準時停）；
+  // youtubeUnavailable＝iframe API／播放器建不起來（iOS 才不會一直回 Y2「再點一次」）。2026-12-23 程式碼審查
+  let youtubeEndTimer = null, youtubeEndFadeTimer = null, youtubeUnavailable = false;
   // 店主要求：整體音量固定 50%，開頭 1.5 秒淡入、結尾 1.5 秒淡出。
   // iOS 忽略 audio.volume，iTunes 路徑須經 Web Audio GainNode 才能真正控音量。
   const BASE_GAIN = 0.5, YT_BASE_VOLUME = 50, FADE_MS = 1500, PREVIEW_BUFFER_CACHE_LIMIT = 3;
@@ -64,7 +72,8 @@
   // 全站第一次點擊就武裝音訊 = 一進站就搶走 Spotify 的音訊焦點，這是原始災情的根。
   // 武裝改為只在播放鍵／音樂開關這種「明確要出聲」的手勢內進行。
   const GLOBAL_GESTURE_ARM = false;
-  // YouTube 解鎖會真的以 1% 音量播一小段（同樣搶焦點），而目前沒有任何頁面用它出聲。
+  // YouTube 解鎖會真的以 1% 音量播一小段（同樣搶焦點）。預設仍關；2026-12-23 起改成：
+  // 播放器已因 YouTube 來源建好時，「明確要出聲」的手勢（unlock grant）會順手解鎖（見 unlock）。
   const UNLOCK_YOUTUBE_DEFAULT = false;
   // 載入頁面就預先建好 Spotify／YouTube 兩個 iframe 播放器。詳見 mount() 內的說明：
   // Spotify 嵌入是一台連著使用者帳號的播放器，會讓我們無意間停掉店主正在聽的串流。
@@ -452,6 +461,7 @@
     root.classList.toggle('dip-player-hidden', hiddenMode);
     if (root.parentNode !== container) container.appendChild(root);
     installAudioUnlock();
+    void loadYoutubePreviewMap();
     // 2026-08-10 斷路：原本每次載入就先建好 Spotify 與 YouTube 兩個 iframe 播放器來預熱。
     // 但 2026-07-23 起 order 只剩 iTunes、固定 YouTube 的卡也刻意靜音，這兩個播放器
     // 全站都不會用到——留著只有壞處：
@@ -460,6 +470,8 @@
     //   完全不出聲的操作，也會把店主正在聽的 Spotify 停掉——而且因為我們從未取得
     //   音訊焦點，鎖定畫面的媒體卡片仍顯示 Spotify，看起來完全不像我們幹的。
     // playSpotify／playYoutube 仍會在需要時自己 lazy 建立，恢復 order 不必改這裡。
+    // 2026-12-23 起 YouTube 索引的卡會用到 YouTube 播放器：遇到這類卡（warmYoutubeFor／mappedYoutubePreview）才建，
+    // 仍不在載入時預建。
     if (EAGER_IFRAME_PLAYERS) {
       void ensureController(SPOTIFY_PLACEHOLDER);
       void ensureYoutubePlayer();
@@ -499,10 +511,11 @@
 
   function loadYoutubeApi() {
     if (window.YT?.Player) return Promise.resolve(window.YT);
-    if (youtubeApiPromise) return youtubeApiPromise;
+    if (youtubeApiPromise) return withTimeout(youtubeApiPromise, 10000); // 每個呼叫端都有逾時（不只第一個）
     youtubeApiPromise = new Promise(resolve => {
       const previous = window.onYouTubeIframeAPIReady;
       window.onYouTubeIframeAPIReady = () => {
+        youtubeUnavailable = false;
         resolve(window.YT || null);
         if (typeof previous === 'function') { try { previous(); } catch (_) {} }
       };
@@ -512,7 +525,7 @@
         script.id = 'youtubeIframeApi';
         script.src = YOUTUBE_API;
         script.async = true;
-        script.onerror = () => resolve(null);
+        script.onerror = () => { youtubeUnavailable = true; resolve(null); };
         document.head.appendChild(script);
       }
     });
@@ -537,27 +550,55 @@
 
   async function ensureYoutubePlayer() {
     if (youtubePlayer && youtubeReady) return youtubePlayer;
-    if (youtubePlayerPromise) return withTimeout(youtubePlayerPromise, 8000);
+    const settle = player => { if (!player && !youtubeReady) youtubeUnavailable = true; return player; };
+    if (youtubePlayerPromise) return withTimeout(youtubePlayerPromise, 8000).then(settle);
     const api = await loadYoutubeApi();
-    if (!api?.Player || !youtubeFrameHost) return null;
+    if (!api?.Player || !youtubeFrameHost) return settle(null);
     youtubePlayerPromise = new Promise(resolve => {
       try {
         youtubePlayer = new api.Player(youtubeFrameHost, {
           width: '100%', height: '152', videoId: YOUTUBE_PLACEHOLDER,
           playerVars: { playsinline: 1, controls: 1, rel: 0, origin: location.origin },
           events: {
-            onReady: () => { youtubeReady = true; resolve(youtubePlayer); },
+            onReady: () => { youtubeReady = true; youtubeUnavailable = false; resolve(youtubePlayer); },
+            onStateChange: event => onYoutubeStateChange(event?.data),
             onError: () => {}
           }
         });
       } catch (_) { resolve(null); }
     });
-    return withTimeout(youtubePlayerPromise, 8000);
+    return withTimeout(youtubePlayerPromise, 8000).then(settle);
+  }
+
+  // iframe 自己停了（別的 App 拿走音訊焦點、使用者按了 iframe 的暫停、播到 endSeconds）而狀態還是「播放中」：
+  // 收成 stopped。頁面在背景時被停＝被系統中斷，比照 Apple 試聽撤回自動播放（2026-11-05 店主：「換回網頁時串流就停了」）。
+  // 自己送的暫停都會先改狀態或遞增 youtubeGeneration，這裡延遲 400 ms 再看，避免把自己的換曲當成中斷。
+  function onYoutubeStateChange(code) {
+    if (code !== 0 && code !== 2) return;
+    const generation = youtubeGeneration, token = requestId;
+    setTimeout(() => {
+      if (generation !== youtubeGeneration || token !== requestId) return;
+      if (state.provider !== 'youtube' || state.status !== 'playing') return;
+      let now = -1;
+      try { now = youtubePlayer?.getPlayerState?.(); } catch (_) {}
+      if (now === 1 || now === 3) return;
+      clearTimeout(youtubeEndTimer);
+      clearTimeout(youtubeEndFadeTimer);
+      clearInterval(youtubeFadeTimer);
+      setProvider(null);
+      emit({ status:'stopped', provider:null, tracks:[], trackId:'' });
+      if (code === 2 && document.visibilityState === 'hidden') revokeAutoplayByInterruption('youtube-interrupted');
+    }, 400);
   }
 
   function primeYoutubeFromGesture() {
-    if (youtubePrimed || !youtubeReady || !youtubePlayer) return false;
+    // 2026-12-23：只在真的手勢裡解鎖（index 的抽卡流程會在 await 之後、手勢外呼叫 unlock；那時起播既解不了 iOS 的鎖，
+    // 又會在桌機搶走音訊焦點）。
+    if (youtubePrimed || !youtubeReady || !youtubePlayer || !inUserGesture()) return false;
     try {
+      // 已經在播（桌機／Android 不必解鎖就能播）：別去動它，否則 160 ms 後的暫停會把正在播的試聽停掉
+      const playing = youtubePlayer.getPlayerState?.();
+      if (playing === 1 || playing === 3) { youtubePrimed = true; return true; }
       // iOS 只把手勢處理器直接觸發的有聲播放視為授權；mute→play 不會解鎖後續有聲切歌。
       // 同一個常駐 iframe 以 1% 音量短播後暫停，回合結算時只需換這個 player 的內容。
       youtubePlayer.unMute?.();
@@ -571,6 +612,9 @@
           // 若手勢後已開始載入真正要播的專輯，generation 會遞增；此時不能再讓
           // 解鎖用的延遲動作把 1.5 秒淡入直接跳回 30%。
           if (generation === youtubeGeneration) {
+            // 沒真的開始播（-1 未開始／5 待播）＝這次沒解鎖成功（例：手勢已過期），下一次手勢再試
+            const st = youtubePlayer.getPlayerState?.();
+            if (st !== 1 && st !== 3) youtubePrimed = false;
             youtubePlayer.pauseVideo?.();
             youtubePlayer.setVolume?.(YT_BASE_VOLUME);
           }
@@ -853,12 +897,16 @@
   // 在這裡統一擋掉，往後新增呼叫點也不會再犯同一個錯。
   // grant=true 專給「使用者明確點了某張唱片要聽」（唱片櫃／搜尋頁）——那是本次造訪的
   // 授權，不寫裝置記憶，不會順手把對戰／試煉的自動播放也打開。
-  function unlock({ youtube = UNLOCK_YOUTUBE_DEFAULT, grant = false, hold = 0 } = {}) {
+  function unlock({ youtube, grant = false, hold = 0 } = {}) {
     if (grant) grantAutoplayConsent();
     // 不帶 grant 的是自動路徑（抽卡、碰卡片），只認自動試聽開關；手動通行證只給帶 grant 的播放鍵。
     if (!(grant ? audioAllowed() : autoplayConsent)) return false;
     const previewReady = primePreviewFromGesture(hold);
-    const youtubeReadyNow = youtube ? primeYoutubeFromGesture() : false;
+    // 2026-12-23：沒指定 youtube 時，播放器若已因 YouTube 索引的卡建好，這一下准出聲的手勢就順手解鎖 YouTube——
+    // iOS 只認手勢裡直接起播的那一下，之後換曲才有聲音。整次造訪只解鎖一次（youtubePrimed）。
+    // 明寫 youtube:false 的頁面（對戰／Roguelike：iframe 音量控不了）一律不碰。
+    const wantYoutube = youtube === undefined ? (UNLOCK_YOUTUBE_DEFAULT || youtubeReady) : !!youtube;
+    const youtubeReadyNow = wantYoutube ? primeYoutubeFromGesture() : false;
     return previewReady || youtubeReadyNow;
   }
 
@@ -1008,6 +1056,53 @@
         previewUrl:String(previewUrl), storeUrl:'', collectionId:String(collectionId), storefront:String(storefront)
       }]
     };
+  }
+
+  function loadYoutubePreviewMap() {
+    if (youtubePreviewMap) return Promise.resolve(youtubePreviewMap);
+    if (!youtubePreviewMapPromise && Date.now() - youtubePreviewMapFailedAt < 60000) return Promise.resolve(null); // 失敗後 60 秒內不重抓
+    if (!youtubePreviewMapPromise) {
+      youtubePreviewMapPromise = fetch(YOUTUBE_PREVIEW_MAP_URL, { cache:'no-cache' })
+        .then(response => response?.ok ? response.json() : null)
+        .then(data => {
+          youtubePreviewMap = data?.version === 1 && data?.entries && typeof data.entries === 'object' ? data : null;
+          if (!youtubePreviewMap) { youtubePreviewMapPromise = null; youtubePreviewMapFailedAt = Date.now(); } // 載不到（離線）一分鐘後再試
+          return youtubePreviewMap;
+        })
+        .catch(() => { youtubePreviewMapPromise = null; youtubePreviewMapFailedAt = Date.now(); return null; });
+    }
+    return youtubePreviewMapPromise;
+  }
+
+  // 條目：[播放清單 ID, 最紅那首的影片 ID, 秒數, 曲名]。整張專輯影片沒有清單（第 1 欄空字串），
+  // 只有清單、讀不到曲目時第 2 欄空字串（從第一首播）。
+  async function mappedYoutubePreview(artist, album) {
+    const map = await withTimeout(loadYoutubePreviewMap(), 2500);
+    const hit = map?.entries?.[appleAudioKey(artist, album)];
+    if (!Array.isArray(hit)) return null;
+    const [list, videoId, duration, title] = hit;
+    const okList = /^[A-Za-z0-9_-]{10,64}$/.test(String(list || ''));
+    const okVideo = /^[A-Za-z0-9_-]{11}$/.test(String(videoId || ''));
+    if (!okList && !okVideo) return null;
+    // 有 YouTube 來源就先把 iframe 播放器建好：iOS 要在下一次點擊的手勢裡解鎖它（見 unlock）。
+    void ensureYoutubePlayer();
+    return {
+      source:'youtube-map',
+      url: okList ? `https://music.youtube.com/playlist?list=${list}` : `https://music.youtube.com/watch?v=${videoId}`,
+      highlight: okVideo ? { videoId:String(videoId), duration:Math.max(0, Number(duration) || 0), title:String(title || '') } : null
+    };
+  }
+
+  // 頁面載入的 card-preview-status.js（window.DipPreviewStatus）：鍵＝前台 cardIdOf
+  function staticPreviewStatus(artist, album) {
+    try { return window.DipPreviewStatus?.[`${artist}|${album}`.toLowerCase().replace(/\//g, '-').trim()] || ''; } catch (_) { return ''; }
+  }
+
+  // 固定連結（album_overrides）是 YouTube 時：索引裡同一個清單／影片才借用它的「最紅那首」；
+  // 店主日後換了固定連結、索引還沒跟上，就照固定連結從第一首播（不拿別張的曲子）。
+  function sameYoutubeSource(a, b) {
+    const x = youtubeTarget(a || ''), y = youtubeTarget(b || '');
+    return !!(x && y && ((x.list && x.list === y.list) || (!x.list && !y.list && x.video && x.video === y.video)));
   }
 
   function previewArtistMatches(candidate, artist) {
@@ -1263,10 +1358,18 @@
     return entry[promiseKey];
   }
 
+  // 回傳 true＝這張是 YouTube 試聽的卡（Apple 索引沒有、YouTube 索引有）：呼叫端不必再做即時 Apple 查詢
+  async function warmYoutubeFor(artist, album) {
+    const apple = await mappedItunesPreview(artist, album);
+    if (apple?.tracks?.length) return false;
+    return !!(await mappedYoutubePreview(artist, album)); // 命中時它會建播放器
+  }
+
   function prefetch({ artist = '', album = '', spotify = true, youtube = true, itunes = false } = {}) {
     artist = String(artist).trim();
     album = String(album).trim();
     if (!artist || !album) return Promise.resolve({ spotifyUrl: '', youtubeUrl: '', itunesData: {} });
+    if (root) void warmYoutubeFor(artist, album);
     const entry = linkEntry(artist, album);
     const spotifySource = spotify ? loadCachedSource(entry, 'spotify', '/spotify-album-link', artist, album) : Promise.resolve(entry.spotifyData || {});
     const youtubeSource = youtube ? loadCachedSource(entry, 'youtube', '/yt-music-link', artist, album) : Promise.resolve(entry.youtubeData || {});
@@ -1278,10 +1381,16 @@
 
   // 預先下載＋解碼下一張要播的試聽。沒有授權就整條不跑——它會建立音訊圖並 resume，
   // 等於在玩家還沒同意出聲前就搶走音訊焦點（抽卡預熱一度是停掉店主 Spotify 的元凶之一）。
-  async function warmAlbum({ artist = '', album = '' } = {}) {
-    if (!autoplayConsent) return null;
+  async function warmAlbum({ artist = '', album = '', prefer = '' } = {}) {
     artist = String(artist).trim();
     album = String(album).trim();
+    // YouTube 索引的卡：先把 iframe 播放器建好（不出聲、不搶焦點），iOS 下一次點播放才解鎖得到；
+    // 這類卡不做即時 Apple 查詢與下載（逐張查過確定沒有）。對戰頁（itunes-only）不碰 YouTube。
+    if (artist && album && root && prefer !== 'itunes-only') {
+      if (staticPreviewStatus(artist, album) === 'youtube') { void warmYoutubeFor(artist, album); return null; }
+      if (await warmYoutubeFor(artist, album)) return null;
+    }
+    if (!autoplayConsent) return null;
     if (!artist || !album || !root) return null;
     const entry = linkEntry(artist, album);
     const data = await loadCachedSource(entry, 'itunes', '/itunes-album-preview', artist, album);
@@ -1606,8 +1715,15 @@
   async function playYoutube(data, token) {
     const highlight = data?.highlight?.videoId ? data.highlight : null;
     const target = highlight ? { list:'', video:highlight.videoId } : youtubeTarget(data?.url || '');
+    // iOS：iframe 沒在點擊手勢裡解鎖過，程式叫它播只會停在待播、6 秒後逾時。直接回報 Y2（再點一次），
+    // 這時播放器已在背景建好，下一次點播放鍵 unlock 會順手解鎖它（2026-12-23）。
+    if (IOS_DEVICE && !youtubePrimed) {
+      // 失敗代碼只寫給仍是當前的請求（被取代的舊請求別把 Y0／Y2 寫進新請求的錯誤）
+      if (youtubeUnavailable) { if (token === requestId) lastFailCode = 'Y0'; return false; } // 播放器建不起來：別一直叫人再點一次
+      void ensureYoutubePlayer(); if (token === requestId) lastFailCode = 'Y2'; return false;
+    }
     const player = await ensureYoutubePlayer();
-    if (!target || !player || token !== requestId) return false;
+    if (!target || !player || token !== requestId) { if (!player && token === requestId) lastFailCode = 'Y0'; return false; }
     try {
       clearTimeout(previewTimer);
       clearTimeout(previewFadeTimer);
@@ -1616,7 +1732,9 @@
       if (spotifyEngaged) spotifyController?.pause?.();
       player.pauseVideo?.();
       setProvider('youtube');
-      youtubeGeneration++;
+      clearTimeout(youtubeEndTimer);
+      clearTimeout(youtubeEndFadeTimer);
+      const generation = ++youtubeGeneration;
       // loadVideoById 本身會開始播放。先保持 mute，避免播放器在影片切換／buffering
       // 期間以先前音量出聲；確認目標影片真的在播後，才在 0 音量解除靜音並淡入。
       player.mute?.();
@@ -1636,28 +1754,48 @@
       youtubeEngaged = true;
       player.playVideo?.();
       if (await started) {
+        youtubePrimed = true; // 真的播得出來＝這次造訪已解鎖
         try {
           player.setVolume?.(0);
           player.unMute?.();
           player.setVolume?.(0);
         } catch (_) {}
         fadeYoutube(0, YT_BASE_VOLUME, FADE_MS);
-        if (highlight) {
-          // YT 會在 endSeconds（約 30 秒處）自行停止，淡出要提早開始才播得完。
-          previewFadeTimer = setTimeout(() => {
-            if (token === requestId) fadeYoutube(YT_BASE_VOLUME, 0, FADE_MS);
-          }, 30500 - FADE_MS - 500);
-          previewTimer = setTimeout(() => {
-            if (token !== requestId) return;
-            player.pauseVideo?.();
-            emit({ status:'stopped', provider:null });
-          }, 30500);
-        }
+        // YT 會在 endSeconds（約 30 秒處）自行停止，淡出要提早開始才播得完。
+        // 沒有「最紅那首」的清單（從第一首播）也一樣只播 30 秒，與 Apple 試聽同長（2026-12-23）。
+        // 收尾綁 youtubeGeneration：之後的請求若在起播前就失敗（S11、YT-MUTED…）不會碰 iframe，這裡仍要準時停。
+        youtubeEndFadeTimer = setTimeout(() => {
+          if (generation === youtubeGeneration) fadeYoutube(YT_BASE_VOLUME, 0, FADE_MS);
+        }, 30500 - FADE_MS - 500);
+        youtubeEndTimer = setTimeout(() => {
+          if (generation !== youtubeGeneration) return;
+          try { player.pauseVideo?.(); } catch (_) {}
+          if (token === requestId && state.provider === 'youtube') { setProvider(null); emit({ status:'stopped', provider:null }); }
+        }, 30500);
         return { trackName:highlight?.title || '', startSeconds };
       }
-      player.pauseVideo?.();
+      // 被更新的請求取代時不要動 iframe（它可能正在播新的那首）
+      if (token === requestId) { try { player.pauseVideo?.(); } catch (_) {} lastFailCode = 'Y1'; } // 6 秒內沒開始播（地區限制、影片下架、被瀏覽器擋自動播放）
       return false;
-    } catch (_) { return false; }
+    } catch (_) { if (token === requestId) lastFailCode = 'Y1'; return false; }
+  }
+
+  // YouTube 索引（或 YT 固定連結）起播；成功就 emit playing。失敗交給呼叫端決定要不要 emit。
+  async function playMappedYoutube(data, token, artist, album) {
+    const played = data ? await playYoutube(data, token) : false;
+    if (played && token === requestId) {
+      emit({ status:'playing', provider:'youtube', artist, album, trackName:'', storeUrl:'', attribution:'', tracks:[], trackId:'', ...(played === true ? {} : played) });
+      return true;
+    }
+    return false;
+  }
+
+  // 沒能播 YouTube 時的收尾：iOS 還沒解鎖（Y2）＝停在「可播放」等下一次點擊，不跳找不到試聽；其餘照常報錯。
+  function youtubeFailed(token, artist, album) {
+    if (token !== requestId) return;
+    setProvider(null);
+    if (lastFailCode === 'Y2') emit({ status:'stopped', provider:null, artist, album, code:'Y2', tracks:[], trackId:'' });
+    else emit({ status:'error', provider:null, artist, album, code:lastFailCode || 'Y1', tracks:[], trackId:'' });
   }
 
   async function playAlbum({ artist = '', album = '', prefer = 'auto', previewUrl = '', attribution = '', fixedOnly = false, cover = '', auto = false } = {}) {
@@ -1672,6 +1810,9 @@
     }
     // 使用者自己按的播放＝授權本次造訪的後續自動播放。
     if (!auto) { grantAutoplayConsent(); lastManualPlayAt = Date.now(); }
+    // 狀態檔標 "youtube"＝Apple 逐張查過確定沒有、改播覆核過的 YouTube：視同固定來源，
+    // YouTube 索引一時載不到也不退回即時 Apple 搜尋（只會配到別張）。2026-12-23
+    if (!fixedOnly && staticPreviewStatus(artist, album) === 'youtube') fixedOnly = true;
     const token = ++requestId;
     lastFailCode = '';
     // cover 只餵給鎖定畫面的媒體卡片；沒帶就留空，Chrome 會退回無封面而不是抓網站 logo。
@@ -1700,6 +1841,18 @@
             return true;
           }
         }
+        // 2026-12-23 店主：「確保所有專輯都能試聽 可以掛上yt音樂連結」→ 索引沒有 Apple 的，播 YouTube。
+        // 對戰／Roguelike（prefer:'itunes-only'）照舊不播：iOS 上 iframe 音量控不了（2026-07-21 實機）。
+        // 只播 YouTube 索引收錄的卡（12-23 逐張複驗過）：複驗退掉的固定連結（例：同名不同人）照舊靜音停下。
+        const mappedYt = prefer !== 'itunes-only' && token === requestId ? await mappedYoutubePreview(artist, album) : null;
+        if (mappedYt && token === requestId) {
+          const source = sameYoutubeSource(mappedYt.url, previewUrl) ? mappedYt
+            : mappedYt.highlight && youtubeTarget(previewUrl)?.video === mappedYt.highlight.videoId ? mappedYt
+            : { source:'pinned-youtube', url:previewUrl, highlight:null };
+          if (await playMappedYoutube(source, token, artist, album)) return true;
+          youtubeFailed(token, artist, album);
+          return false;
+        }
         if (token === requestId) {
           setProvider(null);
           emit({ status:'stopped', provider:null, artist, album, code:'YT-MUTED', tracks:[], trackId:'' });
@@ -1709,16 +1862,36 @@
       // 已完成人工覆核的卡片只准用固定來源：連結失效或明確標成無來源時，
       // 直接停止，不再為同一張卡臨時呼叫 Apple／YouTube／Spotify 搜尋。
       if (fixedOnly) {
+        // 人工確認 Apple 沒有的卡（unavailable／disabled）若已有覆核過的 YouTube 來源，播那條。
+        if (prefer !== 'itunes-only' && token === requestId) {
+          const mappedYt = await mappedYoutubePreview(artist, album);
+          if (mappedYt) {
+            if (await playMappedYoutube(mappedYt, token, artist, album)) return true;
+            youtubeFailed(token, artist, album);
+            return false;
+          }
+        }
         if (token === requestId) {
           setProvider(null);
           emit({ status:'error', provider:null, artist, album, code:lastFailCode || 'S11', tracks:[], trackId:'' });
         }
         return false;
       }
+      // Apple 索引沒有、YouTube 索引有：直接播 YouTube，不做即時 Apple 搜尋——這些卡都逐張查過 Apple
+      // 確定沒有，即時搜只會配到別張（2026-12-23）。對戰／Roguelike 不走這條，照舊只用 Apple。
+      if (prefer !== 'itunes-only' && token === requestId) {
+        const appleMapped = await mappedItunesPreview(artist, album);
+        const mappedYt = appleMapped?.tracks?.length ? null : await mappedYoutubePreview(artist, album);
+        if (mappedYt && token === requestId) {
+          if (await playMappedYoutube(mappedYt, token, artist, album)) return true;
+          youtubeFailed(token, artist, album);
+          return false;
+        }
+      }
       // 固定連結失效（檔案被刪、影片下架）→ 照舊走原本的來源查詢，不要讓卡片直接沒聲音。
       const entry = linkEntry(artist, album);
-      // 2026-07-23 店主決定：YouTube／Spotify 的 iframe 都無法淡入淡出，
-      // 暫時只保留 iTunes（Web Audio 路徑）；查無 iTunes 試聽的卡先不播音樂。
+      // 2026-07-23 店主決定：YouTube／Spotify 的 iframe 都無法淡入淡出，即時來源只保留 iTunes（Web Audio 路徑）。
+      // 2026-12-23 起 YouTube 改走上面的覆核索引（不即時搜尋），這裡維持只有 iTunes。
       // 原本的混合退階（iTunes→YouTube→Spotify）保留在 git 歷史，恢復時把 order 換回即可。
       const order = ['itunes'];
       for (const provider of order) {
@@ -1761,6 +1934,8 @@
     const token = ++requestId;
     clearTimeout(previewTimer);
     clearTimeout(previewFadeTimer);
+    clearTimeout(youtubeEndTimer);
+    clearTimeout(youtubeEndFadeTimer);
     clearInterval(previewVolumeTimer);
     clearInterval(youtubeFadeTimer);
     const finish = () => {
@@ -1786,6 +1961,10 @@
         try { from = Number(youtubePlayer.getVolume?.()) || YT_BASE_VOLUME; } catch (_) {}
         fadeYoutube(from, 0, FADE_MS);
         emit({ status:'stopping' });
+        // finish() 綁請求編號；淡出期間若有新請求在起播前就失敗（S11、YT-MUTED），finish 不會跑，iframe 會一直播（iPhone 上音量也降不下來）。
+        // 暫停改綁 YouTube 換曲代號：只要沒有新的 YouTube 來源接手，淡出結束就停（程式碼審查 player-7）。
+        const generation = youtubeGeneration;
+        youtubeEndTimer = setTimeout(() => { if (generation === youtubeGeneration) { try { youtubePlayer?.pauseVideo?.(); } catch (_) {} } }, FADE_MS);
         previewFadeTimer = setTimeout(finish, FADE_MS);
         return true;
       }

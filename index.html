@@ -300,7 +300,7 @@
   setTimeout(bootFail, 15000);
 </script>
 <script src="card-preview-status.js?v=2"></script>
-<script src="dip-player.js?v=60"></script>
+<script src="dip-player.js?v=61"></script>
 <script src="dip-cover.js?v=2"></script>
 <script src="dip-shop.js?v=1"></script>
 <script src="dip-nav.js?v=1"></script>
@@ -1108,6 +1108,8 @@
       fixedOnly: !!card.previewUrl || !!card.previewUnavailable
     }).then(ok => {
       if (ok) return;
+      // Y2＝YouTube 試聽在 iPhone 上還沒被手勢解鎖（播放器剛在背景建好），再點一次就會出聲。
+      if (lastPlayerState.code === 'Y2') { showShareToast && showShareToast('這張是 YouTube 試聽，再點一次唱片就會播'); return; }
       // 失敗代碼幫店主回報真機到底卡在哪一層（S1 封鎖／S3 查無／S5 音檔錯誤…）。
       const code = lastPlayerState.code ? `（代碼 ${lastPlayerState.code}）` : '';
       showShareToast && showShareToast(`這張唱片暫時找不到 30 秒試聽${code}`);
@@ -1119,7 +1121,10 @@
     for (let start = 0; start < records.length && token === collectionPrefetchToken; start += 4) {
       await Promise.allSettled(records.slice(start, start + 4)
         .filter(card => !card.previewUrl && !card.previewUnavailable)
-        .map(card => window.DipPlayer?.prefetch({ artist:card.artist, album:card.album, spotify:false, youtube:true, itunes:true })));
+        // YouTube 試聽卡（12-23）：不做即時查詢，只讓播放器在背景先建好 YouTube 播放器——iPhone 第一次點就解鎖得到。
+        .map(card => card.previewStatus === 'youtube'
+          ? window.DipPlayer?.prefetch({ artist:card.artist, album:card.album, spotify:false, youtube:false, itunes:false })
+          : window.DipPlayer?.prefetch({ artist:card.artist, album:card.album, spotify:false, youtube:true, itunes:true })));
       if (start + 4 < records.length) await new Promise(resolve => setTimeout(resolve, 80));
     }
   }
@@ -1821,7 +1826,7 @@
     if (inlinePv) { paintInline('idle'); inlinePv = null; }
     gpStopPreview();
     gpEnsurePlayer({ grant: manual, hold: 8000 });               // 要在點擊當下就解鎖，後面才查固定試聽
-    const pv = inlinePv = { btn, artist: c.artist, album: c.album };
+    const pv = inlinePv = { btn, artist: c.artist, album: c.album, manual };
     paintInline('loading');
     const id = cardIdOf(c.artist, c.album);
     window.DipPlayer.prime?.(c.artist, c.album);                // 索引跟後台設定同時查，不要一個等一個
@@ -1838,7 +1843,10 @@
     if (!inlinePv) return;
     if (s.artist !== inlinePv.artist || s.album !== inlinePv.album) { if (s.status === 'playing') { paintInline('idle'); inlinePv = null; } return; }
     if (s.status === 'playing' || s.status === 'loading') paintInline(s.status);
-    else if (s.status === 'stopped' || s.status === 'ended' || s.status === 'error') { paintInline('idle'); if (s.status !== 'error') inlinePv = null; }
+    else if (s.status === 'stopped' || s.status === 'ended' || s.status === 'error') {
+      if (s.code === 'Y2' && inlinePv.manual) showShareToast('這張是 YouTube 試聽，再按一次就會播');      // iPhone 要在點擊當下解鎖，播放器剛在背景備好
+      paintInline('idle'); if (s.status !== 'error') inlinePv = null;
+    }
   });
   document.getElementById('cardDetailOverlay').addEventListener('click', (e) => {
     if (e.target.closest('#cdPlay')) { if (detail) void playInline(document.getElementById('cdPlay'), detail); return; }
@@ -5140,7 +5148,11 @@ ${seenList}
       if (mine && s.status === 'error') {
         if (gpPreviewManual) showShareToast && showShareToast(`這張唱片暫時找不到 30 秒試聽${s.code ? `（代碼 ${s.code}）` : ''}`);
         gpPreviewStarted = false;
-      } else if (mine && s.status === 'stopped') gpPreviewStarted = false;
+      } else if (mine && s.status === 'stopped') {
+        // Y2＝YouTube 試聽在 iPhone 上還沒被手勢解鎖（播放器剛在背景建好），再按一次就會出聲（12-23）
+        if (s.code === 'Y2' && gpPreviewManual) showShareToast && showShareToast('這張是 YouTube 試聽，再按一次就會播');
+        gpPreviewStarted = false;
+      }
     }
   });
 

@@ -467,7 +467,9 @@ if (publishedMode && errors.length === 0) {
         else if (entry[2] !== row.preview.url) err(label, '靜態地圖 previewUrl 與 manifest 不一致');
       } else {
         const status = staticPreviewStatus()[keyOf(row.artist, row.album)];
-        if (status !== row.preview.status) err(label, `${row.preview.status} 但 album_overrides 與 card-preview-status.js 皆無對應狀態`);
+        // 2026-12-23：Apple 沒有、之後補上覆核過的 YouTube 試聽的卡，狀態行改成 "youtube"（見 ALBUM_ONBOARDING.md §6），視同已處理。
+        const youtubeCovered = status === 'youtube' && ['unavailable', 'disabled'].includes(row.preview.status);
+        if (status !== row.preview.status && !youtubeCovered) err(label, `${row.preview.status} 但 album_overrides 與 card-preview-status.js 皆無對應狀態`);
       }
     }
 

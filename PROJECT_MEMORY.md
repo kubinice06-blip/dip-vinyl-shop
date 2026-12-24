@@ -43,6 +43,58 @@
 ### 2026-12-23｜dip-vinyl-shop｜草稿首頁：選片玩法的標題改成「找一張來聽吧」（PR #670，未上線）
 
 店主指定的字。原本的「找一張來聽，從 22,302 張裡挑」連同開頁後補數字的那一行一起拿掉。主要檔案：`index.html`。驗證：建置通過，手機與桌機寬度實際打開看過。
+### 2026-12-24｜dip-vinyl-shop＋Firestore＋KV｜正式站 404 張封面換成對的（掛成別張唱片 83、再版或特別版 82、側標貼紙實拍 239）
+
+- 店主：「可以，把那 404 張封面換成對的」。清單怎麼挑出來的：代表唱片 3,575 張＋Bandcamp 來源 531 張逐張看圖，另外拿 Apple 的圖跟站上比了 10,076 張；對的圖每一張都看過、載過（過程記在改版草稿 PR #670）。
+- **清單 `batch-progress/genre-reps/cover-fix.json`**：404 筆 `from`→`to`，加上後端快取 370 鍵的舊圖（要還原就照它寫回去）。
+- **寫了哪些**
+  - Firestore `card_catalog.coverUrl` 404 筆：現值跟 `from` 一模一樣才寫（用 `updateTime` 當條件），寫後回讀 404／404，其他欄位沒動。
+  - KV 370 鍵：`cover6` 278、`bc2` 92，只換 `imageUrl`（與 `coverSource`），連結欄位原封不動；KV 本來沒有鍵的不新增。**這一步不能省**：抽卡時資料庫那一次沒讀到，前台會退回 KV 的圖，`recordDrawnCard` 再把它寫回資料庫，錯的就回來了。`bc2` 是用名字去 Bandcamp 搜來的，這次配錯的 83 張有 67 張就是它給的（混音、致敬、同名別團）。
+  - 頻率光譜小表 121 張、抽卡動畫封面池 13 張、遊戲精選池 81 張＋核心卡 1 張（Slum Village）；遊戲 `cards.js`／`cards-pool.js` 版本號 113（瀏覽器會存 4 小時，兩個檔的內容代碼對不上時封面和試聽會整批不套，一定要一起換號）。
+- **頻率光譜小表的保護**：`fly-record.mjs pack` 會把走慢的來源換成 Apple 縮圖，門檻鬆，會掛到特別版。新圖用 Cover Art Archive 的 85 張寫進 `batch-progress/tune-lab/fly-site-cover.json`，重產時留站上那張。
+- **還沒處理**：3 張確定掛錯、找不到對的圖（石原裕次郎《石原裕次郎のすべて》、宮間利之《New Herd》、Pierre Schaeffer《Musique concrète》）；フランク永井《全曲集》多半是片名寫錯；全站還有將近一萬張封面沒看過；那 67 張的 Bandcamp 鈕也連到同一個搜錯的頁面（混音、致敬、同名別團；少數是正主的再版頁），連結這次沒動，要不要拿掉等店主決定。
+- **驗證**：遊戲 `engine`／`shop` 測試與 `check-covers` 過；精選池工具沒改清單時重產一字不差，改了才套；正式站逐張回讀見 PR。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：沒有 Apple 試聽的卡改播覆核過的 YouTube Music；Spotify 第二十七～四十九波；試聽到 pv-143）
+
+- 店主：「然後確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」
+- **YouTube 試聽（新）**：Apple 沒有試聽的卡，改播覆核過的 YouTube Music。
+  - 索引 `data/youtube-preview-runtime-v1.json` **849 張**，每張 `[清單ID, 最紅那首ID, 秒數, 曲名]`。
+    - 來源照 Worker `/yt-music-link`：官方 OLAK 專輯清單優先，其次整張專輯影片。
+    - 不收現場、翻唱、重混、重錄。
+  - 播法：最紅那首隨機 30 秒，避開頭尾各 10 秒；整張影片在影片內隨機取 30 秒。
+    - 擴充版影片標 `cap`，只在前段取，避開排在最後的加收曲。
+    - 擴充版清單的最紅那首若是加收曲，標 `hl:'first'`，改從第 1 首播。
+  - 審核：自動收 77 張；其餘逐張「判定＋反方」兩關，再由主線複核。
+    - 二合一用本機 `identify.jsonl` 的 Apple 曲序，證明最紅那首在卡片那半張。
+  - `card-preview-status.js`：745 行標 `"youtube"`，視同固定來源，不做即時 Apple 搜尋；原值存在 `yt-status-prev.json`。
+  - 播放器順序：Apple 固定檔 → Apple 索引 → YouTube 索引。
+    - 對戰、Roguelike 照舊不播 YouTube（`itunes-only`），因為 iOS 的 iframe 控不了音量。
+    - 頻率光譜的飛行（`dip-tune-fly`）靠小表裡的 Apple 直連出聲，YouTube 卡照舊當沒有試聽；星圖電台（`dip-tune`）會播 YouTube。
+    - iPhone 每次造訪的第一張 YouTube 卡，可能要點兩下（Y2）。
+  - **三盲鼠 19 張也播 YouTube**。店主 07-22 說過「維持不處理試聽」，這次以「所有專輯」優先、一律送審；要撤，做法見 rulings 的「三盲鼠」條。
+  - 22,302 張卡裡，Apple 沒有試聽的 2,976 張中 YouTube 補上 830 張，**仍靜音 2,146 張**，大多是 YouTube Music 也找不到。
+- **Apple 試聽**：地圖 matched＝runtime 由 20,236 增到 **20,284**。
+  - 來源：第四、五輪重找、近似盤名兩輪（`identify-dice.mjs`）、蘇芮《蘇芮專輯》主線改判。
+  - 「沒試聽」狀態行由 2,659 降到 1,992；減少的部分是改標 youtube 或配上了 Apple。
+- **Spotify（KV）**：第二十七～四十九波，累計由 4,904 增到 **5,318**。每波隔 60 秒以上讀回，全對。
+- **還沒做完**：
+  - 12-24 01:10 UTC 排程（`trig_01JkCHkqerkEYRahQ3MUznET`）跑 Spotify API：伍佰剩的 4 張、截斷的藝人目錄、搜尋。
+  - `sp-mb-artists` 還在背景跑（20:45 UTC 時 1,930/2,706 位）。
+- **店主待辦**（雲端做不到）：
+  - 5 張固定 YouTube 連結複核是錯的，播放器已不播：Arrau、George Lewis、Vannier、Steve Lacy《Dreams》、Zoot Sims《in Paris》。`album_overrides` 要店主改。
+  - Worker PR #4～#6 待部署。
+  - sp-fix-dead 正式執行待核准。
+- **上線**：PR #677。
+- **主要檔案**：
+  - `dip-player.js`、`card-preview-status.js`、`index.html`、`battle.html`、`roguelike.html`
+  - `data/youtube-preview-runtime-v1.json`、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`
+  - `batch-progress/media-gaps-20261223/{yt-resolve,yt-classify,yt-rv,yt-build,yt-player-test,identify-dice,sp-apply,sp-crawl}.mjs`、`rulings.md`、`HANDOFF.md`
+- **驗證**：
+  - `pv-check.mjs` 不變量全 0（held、classicalWithoutV4、reviewedWithoutAccept、newlyUnavailable、droppedWithoutMatch、youtubeWithApple），previewHead 40/40。
+  - 播放器無頭測試 `yt-player-test.mjs` 完整 28/28；最後一次建索引後快速版 26/26。
+  - `node --check card-preview-status.js` 通過；YouTube 與 Apple 索引零重疊。
+  - Spotify 每波 KV 讀回逐筆相符。
 
 ### 2026-12-23｜dip-vinyl-shop｜頻率光譜：輪子轉得細了、飛出去也有星軌、進出更順
 
