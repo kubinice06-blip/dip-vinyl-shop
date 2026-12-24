@@ -1469,3 +1469,26 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - 試跑 10 張（06:56 UTC）：命中 0；`title-contains` 3 張（Sham 69《Tell Us the Truth》在套裝《The Albums》、The Vaselines《Dum-Dum》在《Enter The Vaselines (Deluxe)》、
     Talulah Gosh《Backwash》在《Was It Just a Dream?》）。
   - **`title-contains` 的處理**：下一個額度日先用搜尋確認 Spotify 沒有單出的版本，再送審，通過的比照《順流逆流》連 highlight。
+- **重查結果**（sp-mbrel 1,159 張全有原盤曲目；MB 呼叫 2,577 次、503 有 1,418 次，都重試成功；chain 08:15:04 UTC 結束）：
+  - sp-lb mbrel 列 1,060；ListenBrainz 對到 Spotify 單曲的 277 張；盤名對上 13 張、`title-contains` 44 張。
+  - 盤名對上的 13 張：7 張是 Spotify 已下架的 ID（markets 0），照舊不收；其餘 6 張進 w53（見下）。
+- **只靠 MB 發行名對上的要交審核**（主線發現的漏洞，已修）：
+  - Bola Sete《Ocean》（1975）是靠 MB 發行名《Ocean Memories》對上 1999 年那張 19 軌——卡片的 CAA 封面和 MB 曲目本身就取自 1999 那張，不是原盤，等於拿錯的東西驗錯的東西。
+  - 修法：`sp-lb --mbrel` 盤名只對上 MB 發行名（卡片盤名對不上）的標 `how +mbtitle`；`sp-apply` 看到就標 `title-via-mb-release-name` 交審核。舊列補標 3 張（Bola Sete、Luc Ferrari、Lamp）。
+- **同一張換了盤名的，改成「找到、交審核」**：`title-contains` 裡「從第 1 首開始、Spotify 曲數只比原盤多 4 首以內、八成以上逐首對上」的，
+  其實是英文名／再版名／加收曲版（Lamp《恋人へ》→《For Lovers》就是店主說的語言用錯），不是收在別張裡。
+  `sp-lb` 改標 `found`＋`how=tracklist`，`sp-apply` 一律標 `title-differs-same-tracklist` 交審核；舊列補標 16 張。
+- **主線審核**（逐首比對 MB 原盤曲目與 Spotify 公開頁曲名、秒數；sp-118～121，裁定寫進 `sp-verdicts.json`）：
+  - 接上 22（審核收 21＋Tadd Dameron 盤名完全相符自動收 1）：Lamp《恋人へ》→《For Lovers》（8 首 7 首相符）、Tadd Dameron《The Magic Touch》（2000 年再發，原 LP 10 首）、
+    Martin Carthy & Dave Swarbrick《But Two Came By》、John Scofield & Pat Metheny《I Can See Your House From Here》（都 11/11）、
+    Charles Lloyd《Soundtrack》（4/4）、《The Rocky Horror Picture Show》1975 原聲（前 13 首逐首相符；被系統歸成古典，補一題 retro 再收），
+    以及盤名不同、曲目相同的 16 張（含 Otis Rush——MB 原名就是《The Essential Otis Rush: …》；Talulah Gosh《Backwash》→2013 擴充版、Goblin《Zombi》、Elizabeth Cotten→Smithsonian Folkways 再版、
+    The Originals《Green Grow the Lilacs》→《Baby, I'm For Real》、Big Youth《Dreadlocks Dread》→《Big Youth Special》等，逐張理由在 verdicts）。
+  - 退 9：Bola Sete（上述）、Oasis 曼徹斯特現場→錄音室版、Armin van Buuren Part 1–3 合集→Part 2／Part 3 單曲（兩題）、
+    Santa Esmeralda 1977 專輯→2011 單曲、Beyond《再見理想》→2017 選輯、崔健《解決》→《新长征路上的摇滚》、Alfredo Marceneiro、Del-Vikings 精選。
+    其中 Beyond、Oasis、Santa Esmeralda、Armin（Part 2 那題）原本就有退件理由，這次換成新候選的退件理由（舊裁定由 rv-items 搬到 `prev:` 鍵）。
+  - Luc Ferrari《Music Promenade》→ 2019 兩軌重發（markets 0、台灣可播不明）：古典補審題已出（sp-119），**未裁定、未寫**，留待台灣可播性確認。
+- **寫 KV**：w53 6 張（08:19:35 UTC 寫，08:20:54 讀回 6/6）、w54 16 張（08:21:46 寫，08:23:30 讀回 16/16；08:22:00 那次 0/16 是寫完才 14 秒、還沒同步）。
+  正式站 Worker `/spotify-search` 抽查 Lamp、Talulah Gosh 皆 `X-Cache: KV-HIT`。
+- **剩下 28 張真的收在別張裡**（套裝、精選、卡片那張在中段，例：Sham 69 在《The Albums》第 2～13 首、The Vaselines《Dum-Dum》在 Deluxe 第 8～16 首）：
+  寫進 `sp-contains-pending.json`，並排進 `sp-search-priority.json`——下一個額度日 sp-search 先找單出版，找不到才審「連到那張＋highlight 首曲」。

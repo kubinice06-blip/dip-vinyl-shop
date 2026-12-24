@@ -179,7 +179,11 @@ for (let i = 0; i < todo.length; i += BATCH) {
         const P = await spAlbum(T.album.id, { needAll: true });
         const ov = P && !P.gone ? overlap(t.mb.tracks, P.tracksAll || []) : null;
         if (ov && ov.hit >= Math.min(3, t.mb.tracks.length) && ov.hit >= Math.ceil(t.mb.tracks.length * 0.6)) {
-          row.checked.push({ id: T.album.id, name: T.album.name, year: T.album.year, n: P.n, tw: P.tw, type: P.type, bad: 'title-contains', ov });
+          // 從第 1 首開始、曲數只多 4 首以內、八成以上對上：同一張換了盤名（英文名、再版名、加收曲），標 found＋how=tracklist（sp-apply 一律交審核）；
+          // 其餘（套裝、精選、卡片那張在中段）記 title-contains，額度日先確認 Spotify 沒有單出的版本再審。
+          const same = ov.first === 1 && P.n <= ov.of + 4 && ov.hit >= 0.8 * ov.of && P.tw !== false && !(P.markets === 0 && (P.play ?? 0) < 0.5);
+          row.checked.push({ id: T.album.id, name: T.album.name, year: T.album.year, n: P.n, tw: P.tw, type: P.type, bad: same ? '' : 'title-contains', ov });
+          if (same) { Object.assign(row, { found: true, id: P.id, name: P.name, date: String(P.year), n: P.n, img: P.img, how: 'tracklist', spArtists: P.artists.map(a => a.name) }); break; }
           continue;
         }
       }
@@ -200,7 +204,9 @@ for (let i = 0; i < todo.length; i += BATCH) {
       if (p.type === 'SINGLE' && p.n < 4) why.push('single');
       if (p.type === 'COMPILATION' && !/best|greatest|collection|精選|ベスト|anthology/i.test(c.album)) why.push('compilation');
       row.checked.push({ id: p.id, name: p.name, year: p.year, n: p.n, tw: p.tw, type: p.type, bad: why.join(',') });
-      if (!why.length) { Object.assign(row, { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: prefixArtist ? how + '+artist-prefix' : how, spArtists: p.artists.map(a => a.name) }); break; }
+      // --mbrel：只靠 MB 發行名（不是卡片盤名）對上的標 +mbtitle，sp-apply 交審核——CAA 封面可能取自再版／合輯那張（Bola Sete《Ocean》的封面是 1999《Ocean Memories》）
+      const viaMb = MBREL && !titleMatch(c.album, p.name);
+      if (!why.length) { Object.assign(row, { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: (prefixArtist ? how + '+artist-prefix' : how) + (viaMb ? '+mbtitle' : ''), spArtists: p.artists.map(a => a.name) }); break; }
     }
     fs.appendFileSync(OUT, JSON.stringify(row) + '\n');
     n++; if (row.found) hit++;
