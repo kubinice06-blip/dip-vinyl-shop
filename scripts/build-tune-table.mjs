@@ -20,18 +20,20 @@ export function buildTable(root, outDir) {
   // 歌名：拿掉重製、版本這種尾巴（「(2011 Remaster)」「- Remastered」「[Bonus Track]」），現場、合作、副題留著
   const names = rd('data/apple-audio-map-v1.json').entries, more = rd('batch-progress/tune-lab/fly-songs.json'), NOTE = /remaster|remast[eé]ri[sz]|(album|lp|single|original|standard|mono|stereo) version|bonus track|^(mono|stereo)$|^\d{4} (mix|version)$/i;
   const tidy = t => { const s = t.replace(/\s*[(\[（]([^()\[\]（）]*)[)\]）]/g, (m, x) => NOTE.test(x) ? '' : m).replace(/\s+[-–]\s+([^-–]+)$/, (m, x) => NOTE.test(x) ? '' : m).replace(/\s+/g, ' ').trim(); return [...(s || t)].slice(0, 80).join(''); };
+  // 沒有 Apple 試聽、但專輯頁放得出 YouTube 試聽的（data/youtube-preview-runtime-v1.json）：星圖上還是不出聲，只是話要講對
+  const ytf = path.join(root, 'data/youtube-preview-runtime-v1.json'), tube = fs.existsSync(ytf) ? JSON.parse(fs.readFileSync(ytf, 'utf8')).entries || {} : {}, yt = [];
   const files = new Map(), np = []; let ns = 0, n = 0, nv = 0, nc = 0, big = 0;
   for (const [artist, album] of seed) {
     const id = idOf(artist, album), h = fnv(id), c = pos.get(h); if (!c) continue;
     const key = norm(artist) + '\0' + norm(album), hit = audio[key], v = Array.isArray(hit) ? hit : typeof hit === 'string' ? JSON.parse(hit) : null, pv = v?.[2] && !['unavailable', 'disabled'].includes(status[id]) ? aud(v[2]) : '';
     const nm = names[key], song = pv ? tidy(more[key.replace('\0', '|')] || (nm?.previewUrl === v[2] ? nm.previewTrackName : '') || '') : '';
-    const r = rec[h.toString(36)] || ['', '']; const k = cell(c); if (!files.has(k)) files.set(k, {}); files.get(k)[h.toString(36)] = song ? [r[0], pv, r[1], song] : [r[0], pv, r[1]]; n++; if (song) ns++; if (pv) nv++; else np.push(h); if (r[0]) nc++;
+    const r = rec[h.toString(36)] || ['', '']; const k = cell(c); if (!files.has(k)) files.set(k, {}); files.get(k)[h.toString(36)] = song ? [r[0], pv, r[1], song] : [r[0], pv, r[1]]; n++; if (song) ns++; if (pv) nv++; else { np.push(h); if ((tube[key]?.[0] || tube[key]?.[1]) && status[id] !== 'disabled') yt.push(h); } if (r[0]) nc++;
   }
   fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(outDir, { recursive: true });
   const sum = crypto.createHash('sha1');
   for (const [k, o] of files) { const s = JSON.stringify(o); big = Math.max(big, Buffer.byteLength(s)); sum.update(s); fs.writeFileSync(path.join(outDir, k + '.json'), s); }
-  // 索引檔：切檔界線、沒有試聽的卡（飛的時候不會停在上面）、內容版號（小檔的網址帶它，內容變了才重抓）
-  const ver = sum.digest('hex').slice(0, 8), idx = JSON.stringify({ ver, cut, np: Buffer.from(new Uint32Array(np).buffer).toString('base64') });
+  // 索引檔：切檔界線、沒有試聽的卡（飛的時候不會停在上面）、其中翻開才聽得到的（yt）、內容版號（小檔的網址帶它，內容變了才重抓）
+  const ver = sum.digest('hex').slice(0, 8), b64 = L => Buffer.from(new Uint32Array(L).buffer).toString('base64'), idx = JSON.stringify({ ver, cut, np: b64(np), yt: b64(yt) });
   fs.writeFileSync(path.join(outDir, 'i.json'), idx); return { ver: crypto.createHash('sha1').update(idx).digest('hex').slice(0, 8), cut, n, nv, nc, ns, files: files.size, big };
 }
 if (process.argv[1] && import.meta.url === new URL('file://' + path.resolve(process.argv[1])).href) { const [root = '.', out = 'tune/t'] = process.argv.slice(2); const r = buildTable(root, out); console.log(`${r.files} 檔，${r.n} 張（有試聽 ${r.nv}、有歌名 ${r.ns}、有封面 ${r.nc}），最大一檔 ${(r.big / 1024).toFixed(1)} KB`, JSON.stringify(r.cut)); }

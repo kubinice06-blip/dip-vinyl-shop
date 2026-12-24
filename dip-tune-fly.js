@@ -33,10 +33,10 @@
   const mixv = (a, b, t) => a + (b - a) * t;
 
   // ── 小表：每張的封面縮圖、試聽網址、介紹第一句（scripts/build-tune-table.mjs 部署時切好的 512 小檔，飛到哪載到哪）──
-  const TAB = { cut: null, np: null, ver: '', got: new Map(), ft: 0, fn: 0 };
+  const TAB = { cut: null, np: null, yt: null, ver: '', got: new Map(), ft: 0, fn: 0 };
   function loadTable(n = 0) {
     return fetch(`${BASE}tune/t/i.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(j => {
-      TAB.cut = j.cut; TAB.ver = j.ver; const s = atob(j.np), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); TAB.np = new Set(new Uint32Array(u.buffer));
+      TAB.cut = j.cut; TAB.ver = j.ver; const set = b => { const s = atob(b || ''), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Set(new Uint32Array(u.buffer)); }; TAB.np = set(j.np); TAB.yt = set(j.yt);
     }).catch(e => n < 2 ? wait(700 * (n + 1)).then(() => loadTable(n + 1)) : console.warn('[tune] 小表載不到，封面與試聽改照前一版的路查', e));
   }
   const tabKey = c => [c.x, c.y, c.z].reduce((s, v, k) => s * 8 + TAB.cut[k].filter(b => v >= b).length, 0);
@@ -1976,7 +1976,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     syncFilterUI?.(false); syncMineUI();
   }
   const skyKit = {
-    only: skyOnly, xy: skyXY, near: flyNear, to: flyTo, wait: tabWait, row: tabNeed, pic: picGet, thumb: thumbGet, clip: airFetch, src: NativeSrc, out: a => RIG_N.get(a)?.out || a.destination, mute, size: flySize, light, unlight, dist: distP, aim: outAim, map: syncMap, open: emit,
+    only: skyOnly, xy: skyXY, near: flyNear, to: flyTo, wait: tabWait, row: tabNeed, pic: picGet, thumb: thumbGet, clip: airFetch, src: NativeSrc, out: a => RIG_N.get(a)?.out || a.destination, mute, tube: c => !c.card.previewUrl && !!TAB.yt?.has(c.h), size: flySize, light, unlight, dist: distP, aim: outAim, map: syncMap, open: emit,
     play: airArrive, sound: setAudio, replay: replayBlocked, tree: getTree, paths: getPaths, colors: CELL_COLOR, starAt: mapPick, path: pathDraw, stopAll() { flyWake(); flyLeave(); stopPreview(); unlight(); }, get blocked() { return npBlocked; },
     get whole() { return !!AIR.noAdts; }, set whole(v) { AIR.noAdts = v; }, get three() { return THREE_OK; }, get mat() { return pmat; }, get cards() { return CARDS; }, get count() { return N; }, get vw() { return VW; }, get state() { return state; }, get fly() { return FLY; }, get nodes() { return NODES; }, get el() { return el; }, get cfg() { return cfg; }, get playing() { return playing; }, get built() { return state.built; },
   };

@@ -83,11 +83,11 @@ try {
   fs.writeFileSync(path.join(TO, 'reps/list.json'), JSON.stringify({ cards, tree })); console.log(`✓ 代表唱片一覽 /play-lab/reps/：${cards.length} 張`);
 } catch (e) { console.warn('⚠ 代表唱片一覽沒做出來：', e.message); }
 
-// 封面換之前、換之後 /play-lab/covers/：正式站掛錯的封面準備換成哪一張，給店主先看（還沒換；一樣只有分支預覽有）
+// 封面換之前、換之後 /play-lab/covers/：正式站掛錯的封面換成了哪一張（2026-12-24 已經換上去；一樣只有分支預覽有）
 try {
   const { rows } = JSON.parse(fs.readFileSync(path.join(ROOT, 'batch-progress/genre-reps/cover-fix.json'), 'utf8')), G = [
     ['錯', '掛成別張唱片', '圖是同名的別張、翻唱、混音單曲或別人的唱片，還有一張是圖已經不見了。多半是當初用名字去 Bandcamp 搜來的。'],
-    ['再版', '再版、特別版', '豪華版、系列再版、合輯或別國版的封面，換成原版或一般認得的那一版。灰字是現在這張哪裡不對。'],
+    ['再版', '再版、特別版', '豪華版、系列再版、合輯或別國版的封面，換成原版或一般認得的那一版。灰字是原本那張哪裡不對。'],
     ['實拍', '側標、貼紙、實拍', '日本側標、宣傳貼紙、CD 塑膠盒、光碟片一起拍進去的，換成乾淨的封面。']];
   const brief = s => { const t = s.split(/[，。；（]/)[0].trim(); return t.length > 34 ? t.slice(0, 33) + '…' : t; };   // 為什麼要換：只有再版那組要說，另外兩組看圖就知道
   const groups = G.map(([k, name, say]) => ({ name, say, rows: rows.filter(r => r.kind === k).map(r => [r.artist, r.album, r.year || '', r.from, r.to, ...(k === '再版' && r.wrong ? [brief(r.wrong)] : [])]) })).filter(g => g.rows.length);
