@@ -16,7 +16,9 @@ export const normalize = s => fold(String(s || ''))
   .replace(/[øØ]/g, 'o').replace(/[æÆ]/g, 'ae').replace(/ß/g, 'ss')
   .normalize('NFKC').normalize('NFKD').replace(/[̀-ͯ]/g, '').normalize('NFC').toLowerCase()
   .replace(/&/g, ' and ').replace(/\byr\b\.?/g, 'your').replace(/\bvol(ume)?\b\.?/g, 'vol')
-  .replace(/[^a-z0-9Ͱ-ϿЀ-ӿ぀-ヿ㐀-鿿가-힯]/g, '');
+  // 12-24：加上亞美尼亞、希伯來、阿拉伯／波斯、印度諸文、泰、寮、緬甸、喬治亞、衣索比亞、高棉文——原本這些字整串被刪成空字串，
+  // 泰文／緬甸文／波斯文卡（49 張）盤名永遠比不到，一張都沒接上（店主：「語言用錯了 以前犯過錯不要再犯」）
+  .replace(/[^a-z0-9Ͱ-ϿЀ-ӿ\u0530-\u058f\u0590-\u05ff\u0600-\u06ff\u0750-\u077f\u0900-\u0dff\u0e00-\u0eff\u1000-\u109f\u10a0-\u10ff\u1200-\u137f\u1780-\u17ff぀-ヿ㐀-鿿가-힯]/g, '');
 
 const EDITION = /(remaster|remastered|remasterise|deluxe|expanded|edition|anniversary|bonus|version|reissue|\bmono\b|\bstereo\b|explicit|special|legacy|collector|digital|\d{4}\s*mix|original\s*recording|soundtrack|original\s*score|motion\s*picture|\d+(st|nd|rd|th)\s*album|the\s*\w+\s*album|rudy\s*van\s*gelder|rvg)/i;
 // 「另一種作品」：卡名沒有、Spotify 名卻有 → 不是同一張

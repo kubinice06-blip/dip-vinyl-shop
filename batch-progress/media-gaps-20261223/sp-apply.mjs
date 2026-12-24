@@ -23,7 +23,7 @@ const verdicts = fs.existsSync(D + 'sp-verdicts.json') ? JSON.parse(fs.readFileS
 // 審核只因「可播市場 0（舊 ID）」退回的：專輯身分沒問題，找得到現行版就用現行版
 const zeroMk = new Set(fs.existsSync(D + 'sp-rejected-zero-markets.json') ? JSON.parse(fs.readFileSync(D + 'sp-rejected-zero-markets.json', 'utf8')) : []);
 // 每張卡收集所有來源的候選，完全同名優先、再依來源優先序；逐一驗證到第一個「頁面還在、台灣可播」的。
-const SRC_ORDER = ['search-upc', 'wikidata', 'artist-page', 'musicbrainz', 'artist-albums-api', 'listenbrainz', 'search-text'];
+const SRC_ORDER = ['search-upc', 'wikidata', 'artist-page', 'musicbrainz', 'artist-albums-api', 'listenbrainz', 'search-text', 'xlang-manual']; // xlang-manual：非古典卡一律先審（title-other-language）；古典卡靠 retro 題 accept 才放行
 const cands = new Map();
 // 審核通過的 ID 若已由某來源提過，就把那一筆升成 reviewed（12-23 09:15：Iron Maiden 2015 Remaster 審過 accept，
 // 但 sp-mb 已先提同一個 ID（how=edition），reviewed 那筆被去重吃掉，排序落在已死的 1998 版後面）
@@ -36,6 +36,8 @@ for (const r of readJsonl('sp-crawl.jsonl')) if (r.found) offer(r.kvKey, r.id, '
 for (const r of readJsonl('sp-mb.jsonl')) if (r.url) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.title);
 for (const r of readJsonl('sp-albums.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-albums-api', r.how, r.name);
 for (const r of readJsonl('sp-lb.jsonl')) if (r.found) offer(r.kvKey, r.id, 'listenbrainz', r.how, r.name);
+// 12-24：跨語言盤名人工配對（Boomerang↔ブーメラン、失語的鱷魚社會↔The Crocodile Society of Aphasia），how=xlang 一律交審核
+for (const r of readJsonl('sp-xlang.jsonl')) if (r.found) offer(r.kvKey, r.id, 'xlang-manual', r.how, r.name);
 // 審核通過的近似候選／高風險候選（rv-batches 裡帶 id；裁定只對那一個 id 有效）
 const rvId = new Map();
 for (const f of fs.readdirSync(D + 'rv-batches').filter(f => f.startsWith('sp-'))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (x.id) rvId.set(x.k, x);
@@ -94,7 +96,7 @@ for (const [key, L] of cands) {
       // 高風險 → 交審核（2026-12-23：版本後綴放太寬，冨田勲 Planets→2011 重錄 Ultimate Edition、Silent Hill→另一款遊戲原聲、Ravel Bolero→2025 電影原聲）
       const flags = [];
       const howUse = relive ? (titleMatch(card.album, use.name) === 'exact' ? 'exact' : 'edition') : p.how;
-      if (howUse !== 'exact') flags.push(howUse === 'tracklist' ? 'title-differs-same-tracklist' : howUse.includes('mbtitle') ? 'title-via-mb-release-name' : howUse.includes('prefix') ? 'artist-prefix' : 'edition-suffix'); // mbtitle：12-24 sp-lb --mbrel
+      if (howUse !== 'exact') flags.push(howUse === 'xlang' ? 'title-other-language' : howUse === 'tracklist' ? 'title-differs-same-tracklist' : howUse.includes('mbtitle') ? 'title-via-mb-release-name' : howUse.includes('prefix') ? 'artist-prefix' : 'edition-suffix'); // mbtitle：12-24 sp-lb --mbrel
       else if (extraTail(card.album, use.name)) flags.push('title-tail-after-colon-or-slash (twofer?)');
       const self = normalize(card.album) === normalize(card.artist) || normalize(card.artist).length <= 4 || normalize(card.album).length <= 3;
       if (self && card.year && use.year && Math.abs(use.year - card.year) > 2) flags.push('self-titled-or-short-name-year-gap');
