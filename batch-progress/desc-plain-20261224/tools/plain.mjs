@@ -3,7 +3,7 @@
 //   node …/plain.mjs qa <work.json> <out.json> [--ids=1,2,3]   ids＝該寫的 id（沒給就只檢查有交的）
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-export const ban = /主事者|織體|肌理|音景|音場|場域|語彙|操刀|執掌|操持|撐起|貫穿|收束|推進|鋪陳|鋪成|織進|織成|交織|勾勒|骨架|底色|張力|脈衝|辯證|解構|文本|語境|聲響建構|敘事性|擔綱|坐鎮|自成一格|獨樹一格|傑作|必聽|里程碑|層次豐富|融合多種|具有代表性|不容錯過|淋漓盡致|本作|全碟|彼此滲透|遊走|游走/;
+export const ban = /主事者|盤名|織體|肌理|音景|音場|場域|語彙|操刀|執掌|操持|撐起|貫穿|收束|推進|鋪陳|鋪成|織進|織成|交織|勾勒|骨架|底色|張力|脈衝|辯證|解構|文本|語境|聲響建構|敘事性|擔綱|坐鎮|自成一格|獨樹一格|傑作|必聽|里程碑|層次豐富|融合多種|具有代表性|不容錯過|淋漓盡致|本作|全碟|彼此滲透|遊走|游走/;
 export const soft = /質地|密度|線條|顆粒|堆疊|疊上|敘事|語言|班底|掛名|首作|聲響|氛圍|基調|底子|收尾|並置|駁雜|領銜|被視為|常被|為核心|的存在|空間感|意象|留白|路數|亮相|現身|索性|偏偏|不料|反倒/;
 const jargon = /\b(drone|riff|loop|riddim|lap steel|vamp|ostinato|breakbeat|sequencer|field recording|overdub|dubplate|toasting|slackness|tape delay|feedback|groove|crossover|session)s?\b|對位|調式|微分音|複節奏|泛音|回授|賦格|無調性|切分|動機|宣敘調|複調|序列/i;
 const simp = /[们这来说过时国际开关见证华语电视习动员双专辑签约终选价观论坛对从会众组织实现发达经济应该请问题让边书买卖东车马鸟鱼龙凤丰艺术录历纪乐为无与软权变现类点热战强气长闻队]/;
