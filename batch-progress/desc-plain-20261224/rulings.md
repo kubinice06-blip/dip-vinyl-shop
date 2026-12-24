@@ -50,6 +50,15 @@
 | 2836 | Blackmarket Seminar | 2014 | 1996 錄音 |
 | 3100 | The Empty Foxhole | 1967 | 1966 錄音 |
 | 3179 | The Will Come, Is Now | 2002 | 1975 |
+| 987 | The Harder They Come | 1971 | 1972 |
+| 1472 | Philip Cohran《On the Beach》 | 2013 | 1967 左右錄音，2013 是再版 |
+| 1520 | Standing in Silence | 2008 | 2009 |
+| 1960 | Molam: Thai Country Groove From Isan | 2005 | 可能是 2004 |
+| 2215 | Pocket Symphony | 2006 | 2007 |
+| 2435 | Charles Pasi《Zebra》 | 2020 | 2021 年 2 月正式發行 |
+| 2597 | Errollyn Wallen《Photography》 | 2006 | 2016 |
+| 2708 | Horațiu Rădulescu《Piano Sonatas》 | 2003 | 2016 |
+| 2796 | 12 Conversations with Thilo Heinzmann | 2016 | 2019（2016 是首演） |
 | 112 | Seven Songs（曲風） | jazz／rock | 後龐克 |
 | 1220 | Divine Love（曲風） | electronic | 爵士 |
 
