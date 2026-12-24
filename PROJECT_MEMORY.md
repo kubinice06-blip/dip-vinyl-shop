@@ -1,5 +1,21 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-24｜dip-vinyl-shop＋KV＋Firestore｜正式站：446 個連錯或打不開的 Bandcamp 按鈕拿掉、13 首放錯的試聽改掉、4 張掛錯的封面換成對的
+
+店主看過數字後說「好」。清單與理由在 `batch-progress/genre-reps/`，三份都標了 `applied`，要還原照裡面的 `from`／`before` 寫回去。
+
+- **Bandcamp 按鈕（KV `bc2:`，446 個鍵）**：後端找不到藝人時只比片名，連到翻唱、網友混音、同名不同團。寫之前四位各自重看一遍，沒有一個翻案。
+  - 369 個寫成 `{}`；77 個的備用封面跟站上同一張，留著 `imageUrl`、只把 `bandcampUrl` 清空。**不刪鍵**：刪了下次有人打開那張，後端又會搜出同一個錯的（實測：`{}` 與空網址都照存的回，不會重搜）。
+  - 寫完讀回 446／446 一致。清單 `bandcamp-links.json`。
+  - **根源還在**：`dip-vinyl-worker` 的 `/bandcamp-search` 沒改，新的卡第一次被打開還是可能長出錯的（這兩天又長了 7 個，記在清單的 `later`，還沒動）。
+- **試聽（`data/apple-audio-map-v1.json` → runtime）**：13 首。12 首換成對的；愛沙尼亞的 Ultima Thule 在 Apple 上沒有，改成沒有試聽，並登記在 `card-preview-status.js`（不登記的話播放器會自己去 Apple 搜，又搜到同一團錯的）。原本列了 14 首，換之前再查一次：《The Lord of the Rings Trilogy》那張卡本來就是布拉格愛樂的演奏版，沒放錯，留著不動；Radulescu《Piano Sonatas》改用同一張專輯裡的鋼琴奏鳴曲；The Skatalites 改用他們自己掛名的那張。
+- **封面（`card_catalog.coverUrl` 4 筆）**：Christian Scott aTunde Adjuah《Diaspora》、The Staple Singers《Unlock Your Mind》《Pass It On》、諏訪内晶子《Tchaikovsky: Violin Concerto》，原本掛的是別人的唱片。寫前比對舊值、寫後讀回，其他欄位沒動。頻率光譜縮圖（`fly-record.json`）四張、遊戲精選池一張跟著換。清單 `cover-fix-archive.json`。
+  - 覆核時另外發現 MIKE《Tears of Joy》的封面也掛成 Mike Frost 的，不在這次同意的範圍，還沒動。
+- **遊戲**：精選池的試聽 6 首、封面 1 張跟著換、Orbital《Blue Album》寫死的錯 Bandcamp 連結拿掉（`LINK_OVERRIDES` 也登記，重烤不會長回來）；`cards.js`／`cards-pool.js` `?v=114`。
+- 沒動：分類掛錯／漏掛那批（沒逐筆查證）、只差版本的 24 首試聽、101 個「本人但不是這一張」的 Bandcamp 連結。
+
+驗證：`check-content`、`check-shops`、`check-covers`、`lint-copy` 與遊戲的 `engine`、`shop` 測試都過；試聽小表跟原本比，只動到這 13 筆；12 首新試聽的曲目編號與試聽檔都向 Apple 問過一致、實際下載放得出來。上線後的實測寫在 PR 說明。
+
 ### 2026-12-24｜dip-vinyl-shop＋KV｜Spotify 額度用完後改用網路搜尋補藝人 ID：再接上 119 張；比對規則補上泰／緬／波斯等文字
 
 - 店主：「你不是有方法可以靠外部方法搜尋嗎」。
