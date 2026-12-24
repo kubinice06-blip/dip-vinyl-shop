@@ -39,7 +39,7 @@ Sex Pistols《Anarchy in the UK》2001、《More Product》2017 是重發年份�
 - 嘻哈：Earl King、B.B. King《Completely Well》、Etta James《Etta James Rocks the House》、Percy Mayfield、Jerry Butler《The Ice Man Cometh》、Garnet Mimms & the Enchanters、The Platters、The Moonglows、James Booker《Junco Partner》。
 - 爵士：Maze 五張（靈魂放克）、Etta James、Amy Winehouse、Sade、Jodeci、Mahalia Jackson、IU、Beastie Boys、Santana；Caetano Veloso、Gilberto Gil、Tom Zé、Chico Buarque（巴西）。
 - 靈魂：Moodymann、Todd Terje、Lindstrøm & Prins Thomas、Vitalic、Classixx（電子）；R. D. Burman（印度電影配樂）。
-- 古典：Randy Newman《Good Old Boys》、ROSALÍA《LUX》。
+- 古典：Randy Newman《Good Old Boys》、ROSALÍA《LUX》。另外 Keith Jarrett《El Juicio (The Judgement)》掛了「爵士＋古典」：它是店裡在售、唯一沾到古典的，所以選古典大約每十次有一次抽到這張爵士（同時期的《Belonging》《The Survivors' Suite》都只掛爵士）。
 - 流行：日野皓正《Hi-nology》《Alone, Alone and Alone》（爵士小號手）。
 - 靈魂另有 Snooks Eaglin 兩張（紐奧良的藍調吉他手）；電子的林強兩張是電影配樂；民謠的 Pierre Akendengué 是加彭歌手，比較像世界音樂。
 - 民謠：周華健、齊秦、張雨生、鳳飛飛、潘越雲、張清芳、星野源、Shawn Mendes、Lewis Capaldi、Dido 比較像流行；Mariza、Amália Rodrigues《Amália no Olympia》是 Fado（其他 Fado 都在世界音樂）；ROSALÍA《Los ángeles》。
@@ -48,7 +48,7 @@ Sex Pistols《Anarchy in the UK》2001、《More Product》2017 是重發年份�
 
 ## 換人也救不了、要補卡才會好的
 
-- **民謠的華語**：有試聽、比較少人知道的只有六七位（野孩子、張瑋瑋和郭龍、莫西子詩、小河、蕭福德、黃宇寒），所以選陳綺貞、張懸、黃玠的人，後面兩輪「比較少人知道的」會一直是這幾位。
+- **民謠的華語**：有試聽、比較少人知道的只有六七位（野孩子、張瑋瑋和郭龍、莫西子詩、小河、蕭福德、黃宇寒），所以選陳綺貞、張懸、黃玠的人，後面兩輪「比較少人知道的」會一直是這幾位。頁面後來改成人越少、發得越少次（看到野孩子的從七成降到三成五以下），但人還是只有這幾位。
 - **嘻哈的華語**：張睿銓幾乎每輪都會出現，同一個原因。
 - **藍調**：整類 182 位（能試聽的 170），是十類裡最少的。
-- **古典**：華人裡比較少人知道的只有十位左右；分類不分樂器和聲種，選男高音可能接到指揮。
+- **古典**：華人裡比較少人知道的只有十位左右；分類不分樂器和聲種，頁面後來改看名字底下那行小字（`dip-sky-play.js` 的 `PLAYS`）；唱的能試聽的少，選三位歌手還是有四成抽到不是唱的。

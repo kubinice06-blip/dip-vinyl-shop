@@ -82,6 +82,7 @@ body.game-page .rating-stars.heresy { background-image: var(--crimson-text); }
 body.game-page :is(.rating-stars.hall, .rating-stars.pearl, .rating-stars.heresy) { animation-timing-function: steps(40); }
 body.game-page :is(.rating-stars.hall, .rating-stars.pearl, .rating-stars.heresy) .on { color: transparent; }
 body.game-page .gp-match-note { font-size: var(--t2); line-height: 24px; margin: 0 0 18px; }
+body.game-page .gp-match-note i { display: inline-block; max-width: 100%; font-style: normal; }      /* 一個名字不拆成兩行 */
 body.game-page .quiz-desc-btn { padding: 6px 12px; font-size: var(--t2); }
 body.game-page .shop-mood-line { font-size: var(--t2); line-height: 26px; }
 body.game-page .shop-result-line { font-size: var(--t2); color: var(--px-hot); }

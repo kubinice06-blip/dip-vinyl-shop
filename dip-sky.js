@@ -139,7 +139,7 @@
     ring: ringOf, place: placeOf, ringed: (c, m) => { for (const i of m.keys()) shown.add(i); }, plan() {},
     extra: L => { const F = E.fly, t = F.trip && !F.trip.far ? F.trip.c.i : -1, add = [], has = new Set(L.map(o => o.i)); for (const i of [...(F.home?.keys() || []), t]) if (i >= 0 && !has.has(i)) { has.add(i); add.push({ i, d: E.dist(C[i]) }); } return add.length ? [...L, ...add] : L; },
     air: () => S.mode === 'land' && (E.fly.hold || E.fly.sp > 4) && !E.fly.trip ? 3 : S.mode === 'land' || S.mode === 'fly' ? 1 : 0,      // 在選單上不要抓旁邊的歌；停著只抓這一張
-    words: c => Q.words?.(c),      // 中間那張底下寫什麼（沒有就是介紹的第一句）
+    words: c => glue(Q.words?.(c)),      // 中間那張底下寫什麼（沒有就是介紹的第一句）
     calm: () => S.mode === 'ask' && !E.fly.grab && now() - S.moved > 1100, hit: el => !!ui.root?.contains(el) && !!el.closest?.('.sky-top'), frame,
   };
   S.moved = 0;
@@ -269,15 +269,18 @@
     const n = scan.L.length, L = []; for (let j = 1; j <= n; j++) { const i = (k + j) % n; if (i !== k && inView(scan.L[i])) L.push(i); }
     return L.find(i => !Q.rest?.(scan.L[i])) ?? L.sort((a, b) => (scan.L[a].off || 0) - (scan.L[b].off || 0))[0] ?? (scan.L[k] && inView(scan.L[k]) ? k : (k + 1) % n);
   };
-  const others = x => { const s = new Set(); for (const y of scan.L) if (y !== x && y.next) s.add(y.next.i); if (scan.cur) s.add(scan.cur.c.i); return s; };
-  function prep(x, full) { x.next = x.next || Q.rep(x, others(x)); const c = x.next; if (!c) return; if (!x.face) face(x, c); void E.wait(c).then(() => { if (!c.pic) return; E.thumb(c, 30); if (full) { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = c.pic; } }); if (full === true && may()) void clipOf(c); }      // full：'pic' 只抓大封面，true 連聲音
+  // 前奏太小聲的（開頭四秒低於 -40 dB）：輪播時看著封面安靜好幾秒，像壞掉，這一趟換一張放。只有這張可放的照放
+  const soft = new Set(), hushed = (c, b) => { if (soft.has(c.i)) return false; const d = b.getChannelData(0), n = Math.min(d.length, Math.round(b.sampleRate * 4)); let s = 0; for (let i = 0; i < n; i += 16) s += d[i] * d[i]; if (s * 16 / n > 1e-4) return false; soft.add(c.i); return true; };
+  const others = x => { const s = new Set(soft); for (const y of scan.L) if (y !== x && y.next) s.add(y.next.i); if (scan.cur) s.add(scan.cur.c.i); return s; };
+  function prep(x, full) { x.next = x.next || Q.rep(x, others(x)); const c = x.next; if (!c) return; if (!x.face) face(x, c); void E.wait(c).then(() => { if (!c.pic) return; E.thumb(c, 30); if (full) { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = c.pic; } }); if (full === true && may()) void clipOf(c).then(b => { if (b && x.next === c && hushed(c, b)) { x.next = null; prep(x, true); } }); }      // full：'pic' 只抓大封面，true 連聲音
   async function scanRun(k, delay, quick) {      // quick：人挑的，封面先換，歌到了再唱
     if (delay) await wait(delay); let miss = 0;
     while (k === scan.tok) {
       if (++scan.idle > 14) { scanStop(); hush(1.2); S.nap = true; if (E.state.audioOn) say('點一下繼續聽'); return; }      // 放著沒人碰：停下來，不要一直抓歌
       const n = scan.L.length, at = scan.L.indexOf(scan.pin || scan.hover); scan.k = at >= 0 ? at : after(scan.k); const x = scan.L[scan.k], c = x.next || Q.rep(x, others(x)); x.next = null; if (!c) { if (++miss >= n) return; continue; } miss = 0; x.last = c; x.off = now();
       const [buf] = await Promise.all([Promise.race([LONG.c === c ? LONG.p : may() && !quick ? clipOf(c) : null, wait(2200)]), Promise.race([E.wait(c), wait(2200)])]); if (k !== scan.tok) return; if (scan.pin && scan.pin !== x) continue;      // 還在載就被點到別格去了
-      const air = CLIP.cur?.c === c ? CLIP.cur : null, ms = air ? clamp((air.t0 + air.buf.duration - air.a.currentTime) * 1000 - 300, 2600, scan.ms) : scan.ms;      // 從上一層帶下來的：已經在唱了，唱完就換
+      if (buf && !quick && !scan.pin && CLIP.cur?.c !== c && hushed(c, buf)) { scan.k = (scan.k + n - 1) % n; continue; }
+      const air = CLIP.cur?.c === c ? CLIP.cur : null, ms = Math.min(scan.ms, Math.max(2600, air ? (air.t0 + air.buf.duration - air.a.currentTime) * 1000 - 300 : buf ? buf.duration * 1000 - 200 : scan.ms));      // 從上一層帶下來的已經在唱了、比較短的歌：唱完就換，不留一段沒聲音的
       quick = false; heard(c); if (!air) CLIP.sung = CLIP.done = null; if (!air && !buf && CLIP.cur) hush(.4); const cur = scan.cur = { x, c, on: true }; for (const y of scan.L) y.el.classList.remove('on'); void x.el.offsetWidth; x.el.classList.add('on'); x.el.style.setProperty('--cc', E.colors[c.cell]); x.el.style.setProperty('--ms', (scan.pin === x && E.state.audioOn ? FULL : ms) + 'ms');
       face(x, c); lit(glow(x)); glide(c); pin(c, x); setTimeout(() => { if (k === scan.tok && CLIP.cur?.c !== c) { if (buf) sing(c, buf); else if (E.state.audioOn && !E.mute(c) && may()) void clipOf(c).then(b => { if (k === scan.tok && scan.cur?.c === c && b && CLIP.cur?.c !== c) sing(c, b); }); else if (E.state.audioOn && !E.mute(c) && !running() && !asks()) { S.due = c; say('點一下開聲音'); } } }, 90);      // 最後那個：切去別的 App 再按上一頁回來，瀏覽器又不准出聲了，要寫出來
       if (scan.pin === x) prep(x); else prep(!scan.pin && scan.hover === x ? x : scan.L[after(scan.k)], true); for (const end = now() + ms; k === scan.tok && scan.pin !== x && now() < end;) await wait(60);
@@ -439,11 +442,12 @@
   let ear = null; function listen() { ear ||= P()?.onStateChange?.(s => { if (s?.status === 'playing' && S.live && S.mode === 'land' && [DUD, DONE].includes(ui.tip?.textContent)) tip(HOW); }); }
   function landUI() {
     const c = S.at, k = c.card, mine = held(); S.far = false; ui.app.classList.remove('sky-ask', 'sky-far'); ui.app.classList.add('sky-landed'); ui.ask.hidden = true; ui.land.hidden = false; ui.sheet.classList.remove('off'); plateHide(false);
-    ui.backT.textContent = Q.out; crumb(S.range); ui.prev.hidden = S.trail < 2; shopLine(); { const [b, s, p] = ui.info.children; b.textContent = k.album; s.textContent = k.artist + (k.year ? '　' + k.year : '') + (c.song ? '　♪ ' + c.song : ''); p.textContent = Q.words?.(c) || c.hook || ''; } tip(E.mute(c) ? (E.tube(c) ? '這張翻開才聽得到，旁邊的直接聽' : '這張沒有試聽，旁邊的都有') : Q.why?.(c) || (++S.lands < 5 ? Q.how || HOW : ''));
+    ui.backT.textContent = Q.out; crumb(S.range); ui.prev.hidden = S.trail < 2; shopLine(); { const [b, s, p] = ui.info.children; b.textContent = k.album; s.textContent = k.artist + (k.year ? '　' + k.year : '') + (c.song ? '　♪ ' + c.song : ''); p.textContent = glue(Q.words?.(c) || c.hook || ''); } { const w = Q.why?.(c) || '', yt = E.tube(c); tip(!E.mute(c) ? w || (++S.lands < 5 ? Q.how || HOW : '') : w ? w + (yt ? '（翻開才聽得到）' : '（這張沒有試聽）') : yt ? '這張翻開才聽得到，旁邊的直接聽' : '這張沒有試聽，旁邊的都有'); }
     ui.live.textContent = `現在這張：${k.artist}《${k.album}》${k.year ? '，' + k.year + ' 年' : ''}${E.mute(c) ? (E.tube(c) ? '，翻開才聽得到' : '，沒有試聽') : ''}`; if (mine && !ui.keys.contains(document.activeElement)) (S.last || ui.open).focus({ preventScroll: true }); S.last = null;
   }
   function tip(t) { if (ui.tip) ui.tip.textContent = t; }
-  function shopLine() { const r = S.at && cfg.shopOf?.(S.at.card); ui.shop.hidden = !r; ui.tip.hidden = !!r && !E.mute(S.at); if (r) { ui.shop.textContent = '店內在售' + (r.price ? '・' + r.price : ''); ui.shop.href = r.href; ui.shop.dataset.rec = r.id; } }      // 直接看店裡那張（站上的 a[data-rec] 會接手打開）
+  const glue = s => (s ? s.replace(/[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]{4}$/, t => [...t].join('\u2060')) : s);      // 最後四個字不拆開：不要最後一行只剩一個字
+  function shopLine() { const r = S.at && cfg.shopOf?.(S.at.card); ui.shop.hidden = !r; ui.tip.hidden = !!r && !E.mute(S.at) && !Q.why?.(S.at); if (r) { ui.shop.textContent = '店內在售' + (r.price ? '・' + r.price : ''); ui.shop.href = r.href; ui.shop.dataset.rec = r.id; } }      // 直接看店裡那張（站上的 a[data-rec] 會接手打開）
   // 旁邊每張的名字：真的按鈕（好按、鍵盤走得到、報讀念得出來），跟著封面走，一動就淡掉
   const names = { of: null, m: new Map(), a: 0 };
   function namePaint(dt) {
@@ -550,7 +554,7 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
 .sky-top{position:relative;z-index:4;display:flex;align-items:center;gap:4px;height:50px;padding:0 6px}
 .sky-back{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0 8px!important;font-size:16px!important}
 .sky-back .t,.sky-path:not(:empty){background:#060609c7;padding:1px 5px}
-.sky-path{flex:0 1 auto;min-width:0;font-size:12px;line-height:14px;color:#cfc6a6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;text-wrap:balance}
+.sky-path{flex:0 1 auto;min-width:0;font-size:12px;line-height:14px;color:#cfc6a6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .sky-spk{flex:none;display:flex;align-items:center;gap:7px;height:44px;min-width:44px;justify-content:flex-end;padding:0 10px!important;margin-left:auto!important}
 .sky-spk svg{width:24px;height:24px;display:block}.sky-spk .w{fill:#ffd166}.sky-spk .x{display:none;fill:#ff6a3d}.sky-spk[aria-pressed="false"] .w{display:none}.sky-spk[aria-pressed="false"] .x{display:block}.sky-spk[aria-pressed="false"] svg{color:#8d8468}
 .sky-spk .say{font-size:16px;line-height:20px;background:#e9e2c8;color:#141210;padding:3px 8px;box-shadow:0 -2px #e9e2c8,0 2px #e9e2c8,-2px 0 #e9e2c8,2px 0 #e9e2c8}.sky-spk .say:empty{display:none}
@@ -599,7 +603,7 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
 @media (hover:hover){.sky .nm:hover b,.sky .nm:hover i{color:#fff;text-decoration:underline;text-underline-offset:2px}}
 .sky-land{max-width:480px;margin:0 auto}.sky-land .info{display:none}.sky-land .line{min-height:40px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
 .sky-land .tip{margin:0;font-size:16px;line-height:22px;color:#cfc6a6;text-align:center;text-wrap:balance}.sky-land .tip:not(:empty){background:#060609c7;padding:1px 7px}
-.sky .shop{display:flex;align-items:center;justify-content:center;height:44px;width:100%;--pl:#ffd166;color:#ffd166;font-size:16px;text-decoration:none;pointer-events:auto}.sky .shop[hidden]{display:none}.sky .shop:focus-visible{outline:2px solid #fff3c8;outline-offset:2px}
+.sky .shop{display:flex;align-items:center;justify-content:center;height:44px;width:100%;--pl:#ffd166;color:#ffd166;font-size:16px;text-decoration:none;pointer-events:auto}.sky .shop[hidden]{display:none}.sky .tip:not([hidden]):not(:empty)+.shop{width:auto;flex:none;white-space:nowrap;padding:0 12px;margin-left:8px}.sky .shop:focus-visible{outline:2px solid #fff3c8;outline-offset:2px}
 .sky .keys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:8px;transition:opacity .2s}.sky .prev[hidden]+.open{grid-column:1/3}.keys.busy{opacity:.55;pointer-events:none}.keys.busy button{pointer-events:none!important}
 .sky .keys button{min-width:0;height:50px;font-size:16px;white-space:nowrap}.sky .keys .open{--pl:#e9e2c8;--pf:#e9e2c8;--pb:#b9ad85;--ph:5px;color:#141210}
 .sky .keys button:active{transform:translateY(1px)}
@@ -612,7 +616,7 @@ html.sky-on .tune-panel,.sky-host .tune-panel,.sky-host .tune-hud,.sky-host .tun
 @media (min-width:900px) and (orientation:landscape) and (min-height:601px){
 .sky-ask .sky-sheet{left:auto;right:0;top:0;bottom:0;width:clamp(400px,38vw,540px);margin:0;padding:56px clamp(20px,2.5vw,40px) 24px 44px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#06060900,#060609d9 70px,#060609f0)}
 .sky-ask .sky-box{display:flex;flex-direction:column;min-height:0;max-height:100%}.sky-ask .sky-grid{min-height:0}.sky h2{margin-bottom:16px}.sky .cell{min-height:52px}.sky-grid{gap:8px}}
-@media (max-width:374px){.sky .cell.art{padding:5px;gap:6px}.cell .im{width:38px;height:38px}.sky .cell.art .tx b{font-size:12px;line-height:15px}.sky h2{font-size:20px;line-height:25px}.sky-grid.c3 .cell:not(.dice){font-size:12px;padding-left:16px}.sky-grid.c3 .cell.dice{font-size:12px}.sky h2 small,.sky-land .tip,.sky-spk .say{font-size:12px;line-height:18px}}
+@media (max-width:374px){.sky .cell.art{padding:5px;gap:6px}.cell .im{width:38px;height:38px}.sky .cell.art .tx b{font-size:12px;line-height:15px}.sky h2{font-size:20px;line-height:25px}.sky-grid.c3 .cell:not(.dice){font-size:12px;padding-left:16px}.sky-grid.c3 .cell.dice{font-size:12px}.sky h2 small,.sky-land .tip,.sky-spk .say,.sky .tip:not([hidden]):not(:empty)+.shop{font-size:12px;line-height:18px}}
 @media (max-height:620px){.sky-grid{gap:5px}.sky .cell{min-height:44px}.sky h2{margin-bottom:7px}.sky-sheet{padding-top:24px}}
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px){
 .sky-host .tune-stage{margin-left:env(safe-area-inset-left,0px);width:calc(54% - env(safe-area-inset-left,0px))}.sky-host .tune-stage::after{content:'';position:absolute;top:0;bottom:0;right:0;width:22%;background:linear-gradient(90deg,#06060900,#060609);pointer-events:none}.sky-pins,.sky-names{left:env(safe-area-inset-left,0px);right:46%}.sky-host .tune-msg{height:100%}

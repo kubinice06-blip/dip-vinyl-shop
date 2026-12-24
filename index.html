@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <link rel="stylesheet" href="dip-nav.css?v=1">
 <link rel="stylesheet" href="site.css?v=2">
-<link rel="stylesheet" href="dip-pixel.css?v=2">
+<link rel="stylesheet" href="dip-pixel.css?v=3">
 </head>
 <body class="has-nav">
 
@@ -309,9 +309,9 @@
 <script src="dip-nav.js?v=1"></script>
 <script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-genre-tree.js?v=6"></script>
-<script src="dip-tune-fly.js?v=8"></script>
-<script src="dip-sky.js?v=3"></script>
-<script src="dip-sky-play.js?v=1"></script>
+<script src="dip-tune-fly.js?v=9"></script>
+<script src="dip-sky.js?v=4"></script>
+<script src="dip-sky-play.js?v=2"></script>
 <script src="dip-artist-intro.js?v=4"></script>
 <script type="module" onerror="bootFail()">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -708,6 +708,7 @@
   let collGenre = 'all', currentRecordId = '', currentRecord = null, playerSubscribed = false, collectionPrefetchToken = 0;
   let lastPlayerState = { status:'idle', provider:null, artist:'', album:'' }, turntableAngle = 0, turntableVelocity = 0, turntableTarget = 0, turntableFrame = 0, turntableLastTime = 0, turntableSpinReadyAt = 0;
   const MUSIC_MAP_GENRE_NAMES = { jazz:'Jazz', rock:'Rock', electronic:'Electronic', soul:'Soul', hiphop:'Hip-hop', folk:'Folk', classical:'Classical', world:'World', pop:'Pop', blues:'Blues' };
+  const glueEnd = s => String(s ?? '').replace(/[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]{4}$/, t => [...t].join('\u2060'));   // 最後四個字不拆開：一段話的最後一行不要只剩一個字
   const escapeCollectionHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
   const RARITY_ORDER = { hall: 8, pearl: 7, heresy: 6, legendary: 5, epic: 4, uncommon: 3, rare: 2, common: 1 };
 
@@ -2845,8 +2846,11 @@
     // 問對題比多問題有用：5 題隨機選的召回天花板只有 54%，選對題可以到 82% 有關聯率。
     // 前 2 題廣撒網，之後看累積向量的方向找候選原型，挑最能拉開它們的那一題。
     // 候選用 cosine 不用歐氏距離——用距離的話座標最遠的 lowtide 永遠擠不進候選。
+    // 問的其實是同一件事的題目，一輪只問其中一題（2026-12-24：「放假怎麼過」那五題，第一次來的人一半以上會碰到兩題，選項也幾乎一樣）
+    const TWIN = ['q_006 q_108 q_110 q_112 q_125', 'q_103 q_120', 'q_001 q_104 q_127', 'q_106 q_122 q_123', 'q_051 q_093', 'q_047 q_071', 'q_057 q_094', 'q_089 q_097', 'q_055 q_090', 'q_086 q_116', 'q_026 q_070', 'q_011 q_114'].map(s => s.split(' '));
     function nextQuestion(answeredIds, usedIds) {
-      const { moods, rows, openWeight } = moodPrep, used = new Set(usedIds);
+      const { moods, rows, openWeight } = moodPrep, used = new Set(usedIds), asked = answeredIds.map(x => x.slice(0, x.lastIndexOf('-')));
+      for (const g of TWIN) if (g.some(x => asked.includes(x))) for (const x of g) used.add(x);
       const pickOpener = () => {
         let total = 0;
         for (let i = 0; i < rows.length; i++) if (!used.has(rows[i].q.id)) total += openWeight[i];
@@ -2953,8 +2957,11 @@
         const S = w.reduce((a, b) => a + b, 0);
         w = w.map(x => 0.75 * x / S + 0.25 / pool.length);   // 加權後總和為 1
         // 單張最多一成二（2026-12-24）：殘餘方向剛好最突出的那張會一枝獨秀，某種答法四成多都抽到同一張。超過的分給其他張
-        const cap = Math.max(.12, 2 / pool.length), over = w.reduce((s, x) => s + Math.max(0, x - cap), 0), under = w.reduce((s, x) => s + (x < cap ? x : 0), 0);
-        if (over > 0 && under > 0) w = w.map(x => (x < cap ? x + over * x / under : cap));
+        const cap = Math.max(.12, 2 / pool.length);
+        for (let t = 0; t < 9; t++) {      // 分過去以後可能換別張超過，要分到沒有人超過為止
+          const over = w.reduce((s, x) => s + Math.max(0, x - cap), 0), under = w.reduce((s, x) => s + (x < cap ? x : 0), 0); if (over < 1e-9 || !under) break;
+          w = w.map(x => (x < cap ? x + over * x / under : cap));
+        }
         let x = Math.random(), i = 0;
         for (; i < pool.length - 1; i++) { x -= w[i]; if (x <= 0) break; }
         key = pool[i];
@@ -3745,7 +3752,7 @@ ${seenList}
         <div class="quiz-tier-slot">${resultTierBadgeHtml(resultTierOf(result, result.ratings))}</div>
         <div class="album-ratings-slot"></div>
         ${result._moodLine ? `<div class="shop-mood-line">${result._moodLine}</div>` : ''}
-        <div class="quiz-result-reason">${result._streaming ? '輸入中…' : (result.reason || '')}</div>
+        <div class="quiz-result-reason">${result._streaming ? '輸入中…' : glueEnd(result.reason || '')}</div>
         ${(() => {
           const preview = qzCanPreview ? gpPreviewBtnHtml(result) : '';
           const intro = qzHasIntro ? `<button class="quiz-desc-btn" data-quiz-action="album-intro" data-artist="${_qzAttr(result.artist)}" data-album="${_qzAttr(result.album)}">專輯介紹</button>` : '';
@@ -4194,9 +4201,9 @@ ${seenList}
     if (coverData) editHistory(h => { const r = h.find(x => x.id === id); if (r) r.coverData = coverData; });
   }
   // 星圖版類型挑片：抽到就先記一筆（還沒有介紹），翻開專輯後把介紹補上去；最近記過的不再記一次
-  function noteReason(artist, album, reason) {
+  function noteReason(artist, album, reason, reelUrl) {
     if (!loadHistory().slice(0, 30).some(r => r.artist === artist && r.album === album)) return false;
-    if (reason) editHistory(h => { const r = h.find(x => x.artist === artist && x.album === album); if (r && !r.reason) r.reason = reason; });
+    if (reason || reelUrl) editHistory(h => { const r = h.find(x => x.artist === artist && x.album === album); if (!r) return; if (reason && !r.reason) r.reason = reason; if (reelUrl && !r.reelUrl) r.reelUrl = reelUrl; });
     return true;
   }
   function editHistory(change) {
@@ -5112,7 +5119,7 @@ ${seenList}
       } catch (e) {}
     }
     // 慢回來的舊介紹不能蓋掉已換成新卡的結果頁（連抽兩張時玩家會看到上一張的介紹）
-    if (el && mine === _descSeq && el.isConnected) el.textContent = desc || '（暫無介紹）';
+    if (el && mine === _descSeq && el.isConnected) el.textContent = glueEnd(desc) || '（暫無介紹）';
     return desc;
   }
 
@@ -5478,7 +5485,7 @@ ${seenList}
         obscurity: assets.ov?.obscurity || card.obscurity,
         accessibility: assets.ov?.accessibility || card.accessibility,
       } : null;
-      const note = sky ? escapeCollectionHtml(DipSky.where(card)) : `頻率 <span style="color:${warpColor}">●</span> ${cellName}` + (mineN > 0 ? `　·　已在唱片櫃 ×${mineN}` : '');
+      const note = sky ? escapeCollectionHtml(DipSky.where(card)).replace(/[^、：，]+[、：，]?/g, '<i>$&</i>') : `頻率 <span style="color:${warpColor}">●</span> ${cellName}` + (mineN > 0 ? `　·　已在唱片櫃 ×${mineN}` : '');
       const shown = await showGpResult({
         artist: card.artist, album: card.album, reason: words, ratings,
         _coverUrl: assets.coverUrl, _spotifyUrl: assets.spotifyUrl,
@@ -5504,7 +5511,7 @@ ${seenList}
       shown.reason = reason;
       recordDrawnCard(shown);
       if (reason) _saveReasonWords(reason);
-      (sky && noteReason(card.artist, card.album, reason) ? Promise.resolve() : saveToHistory({ type: play, artist: card.artist, album: card.album, reason, coverUrl: assets.coverUrl }))
+      (sky && noteReason(card.artist, card.album, reason, reel?.url) ? Promise.resolve() : saveToHistory({ type: play, artist: card.artist, album: card.album, reason, reelUrl: reel?.url || '', coverUrl: assets.coverUrl }))
         .then(() => renderHistorySection(document.getElementById('tuneContent')));
     },
   });
@@ -5525,7 +5532,7 @@ ${seenList}
     unsee: (cards) => { for (const c of cards) gpSeenAlbums.delete(`${c.artist}||${c.album}`.toLowerCase()); _saveGpSeen(); },
     drew: (card, pic, play, words) => {            // 抽到（飛到了）就算抽過，翻不翻開都記；words：心情選歌配的那段話
       const k = `${card.artist}||${card.album}`.toLowerCase(); if (play === 'quiz') { loadSeenAlbums().add(k); _saveSeenAlbums(); } else { gpSeenAlbums.add(k); _saveGpSeen(); }
-      if (!noteReason(card.artist, card.album, words)) void saveToHistory({ type: play, artist: card.artist, album: card.album, reason: words, reelUrl: skyReel(card)?.url || '', coverUrl: Promise.resolve(pic).then(u => DipCover.safe(u)) });
+      if (!noteReason(card.artist, card.album, words, skyReel(card)?.url)) void saveToHistory({ type: play, artist: card.artist, album: card.album, reason: words, reelUrl: skyReel(card)?.url || '', coverUrl: Promise.resolve(pic).then(u => DipCover.safe(u)) });
     },
     shop: () => loadShop(),
     shopOf: (card) => { const r = shopByKey.get(shopKeyOf(card.artist, card.album)); return r ? { id: r.id, href: albumHref(r.artist, r.album), price: r.price ? priceTag(r.price) : '' } : null; },
@@ -5780,7 +5787,7 @@ ${seenList}
         <div class="album-ratings-slot"></div>
         ${gpCanPreview && !quiz ? gpPreviewBtnHtml(result) : ''}
         ${result._matchNote ? `<div class="gp-match-note">${result._matchNote}</div>` : ''}
-        <div class="quiz-result-reason">${result.reason || (result._streaming ? '介紹載入中…' : '')}</div>
+        <div class="quiz-result-reason">${result.reason ? glueEnd(result.reason) : (result._streaming ? '介紹載入中…' : '')}</div>
         ${quiz ? `<div class="quiz-act-row">${gpCanPreview ? gpPreviewBtnHtml(result) : ''}<button class="quiz-desc-btn" data-quiz-action="album-intro" data-artist="${_qzAttr(result.artist)}" data-album="${_qzAttr(result.album)}">專輯介紹</button></div>` : ''}
         ${ctaHtml}
         ${stockRecoHtml}

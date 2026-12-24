@@ -125,8 +125,8 @@
   }
   const BUF = [], giveBuf = (b, r) => { if (b.length === 280 * 1024 && BUF.length < 3) BUF.push(b); return r; };
   async function airFetch(url, sec, sig, whole) {
-    const part = !whole && !AIR.noAdts && !AIR.noRange && /^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(url); let r, rgOk = part;   // 只要前面 208 KB（95% 的歌裝得下檔頭＋4 秒）；光是提早收線不夠，已經在路上的照算流量
-    try { r = await fetch(url, { mode: 'cors', signal: sig, headers: part ? { Range: 'bytes=0-212991' } : {} }); } catch (e) { if (!part || e?.name === 'AbortError') throw e; r = await fetch(url, { mode: 'cors', signal: sig }); if (r.ok && ++AIR.rgBad > 2) AIR.noRange = true; rgOk = false; }
+    const part = !whole && !AIR.noAdts && !AIR.noRange && /^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(url); let r, rgOk = part;   // 只要前面 208 KB（95% 的歌裝得下檔頭＋4 秒；星圖選單一格要 6.4 秒，要 340 KB）；光是提早收線不夠，已經在路上的照算流量
+    try { r = await fetch(url, { mode: 'cors', signal: sig, headers: part ? { Range: sec > 4 ? 'bytes=0-348159' : 'bytes=0-212991' } : {} }); } catch (e) { if (!part || e?.name === 'AbortError') throw e; r = await fetch(url, { mode: 'cors', signal: sig }); if (r.ok && ++AIR.rgBad > 2) AIR.noRange = true; rgOk = false; }
     if (!r.ok) throw new Error('HTTP ' + r.status); if (rgOk) AIR.rgBad = 0; const rd = !AIR.noAdts && r.body?.getReader?.(); if (!rd) return r.arrayBuffer();
     let b = BUF.pop() || new Uint8Array(280 * 1024), n = 0, h = null, want = Infinity, count = 0;
     for (;;) { const { done, value } = await rd.read(); if (value) { if (n + value.length > b.length) { const x = new Uint8Array(Math.max(b.length * 2, n + value.length)); x.set(b.subarray(0, n)); b = x; } b.set(value, n); n += value.length; }
