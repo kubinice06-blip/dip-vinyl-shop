@@ -18,7 +18,7 @@ export function check(c, d) {
   if (soft.test(bare)) s.push('書面詞? ' + [...new Set(bare.match(new RegExp(soft, 'g')))].join('、'));
   const jg = bare.match(new RegExp(jargon, 'gi')); if (jg) s.push('術語有解釋嗎? ' + [...new Set(jg)].join('、'));
   if (!d.includes('《')) p.push('沒有盤名《》');
-  if (/\b\d{1,2}:\d\d\b/.test(d)) p.push('曲長');
+  if (/\b\d{1,2}:\d\d\b/.test(bare)) p.push('曲長');
   if (/第\s?[一二三四五六七八九十\d]+\s?軌|軌數|[AB]\s?面/.test(d)) s.push('軌序?');
   if (/\d{4}\s?年\s?\d{1,2}\s?月\s?\d{1,2}\s?日/.test(d)) p.push('發行日到日');
   if (/不只[^。]*而是|不僅[^。]*而是|不是[^。，]*[，]?而是|與其說/.test(d)) p.push('不是…而是');
