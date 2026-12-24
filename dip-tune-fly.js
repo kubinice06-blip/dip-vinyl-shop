@@ -416,7 +416,8 @@
 /* ══ 在星圖裡飛 ══════════════════════════════════════════════
    字：俐方體 11 號（台灣字形的像素字，SIL OFL，tune/cubic11/）。封面是真的圖，浮在 three.js 星點前面，同一套透視（見 flyPaint／flyCam） */
 @font-face{font-family:'Cubic 11';src:url(${BASE}tune/cubic11/Cubic_11.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Dip Px';src:url(${BASE}tune/cubic11/dip-px.woff2) format('woff2');font-display:swap}      /* 俐方體沒有的符號與重音字母（scripts/build-px-font.py） */
+@font-face{font-family:'Dip Px';src:url(${BASE}tune/cubic11/dip-px.woff2?v=2) format('woff2');font-display:swap}      /* 俐方體沒有的符號與重音字母（scripts/build-px-font.py） */
+@font-face{font-family:'Dip Px';src:url(${BASE}tune/cubic11/dip-px-kr.woff2) format('woff2');font-display:swap;unicode-range:U+3131-3163,U+AC00-D7A3}
 .tune-app{--pix:'Cubic 11','Dip Px','Space Mono',monospace;letter-spacing:0}
 .tune-stage{container-type:size;contain:strict}
 .tune-hud{flex-direction:row;max-width:none;top:8px;left:8px;gap:4px}
@@ -937,7 +938,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
 
   // ── 試聽：停下來 0.7 秒就播站上的固定試聽（電台式硬切，不淡入淡出；轉動就停） ──
   let playing = null;
-  function stopPreview() { clearTimeout(idleTimer); if (!playing) return; playing = null; try { cfg.player?.stop?.(); } catch (_) {} setNowPlaying(false); }
+  function stopPreview(fade) { clearTimeout(idleTimer); if (!playing) return; playing = null; try { cfg.player?.stop?.(fade ? { fade: true } : undefined); } catch (_) {} setNowPlaying(false); }
   function armPreview() { if (FLY.at) airArrive(FLY.at); }
   // 還沒有手勢就停在某張（?egg=1／?q= 測試連結、或開場那張）時，瀏覽器不准自動出聲；之後在頻率光譜裡隨便點一下就補播這張
   // （2026-10-28 店主：「為何突然沒聲音」——用測試連結進來，彩蛋那張一直不出聲，原本要碰輪子、一碰又轉走了）
@@ -1582,10 +1583,10 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
       const a = wid(s.slice(0, i).join('')); if (a > max || all - a > max) continue; const d = Math.abs(all - a * 2) + (/[，；：。！？]/.test(c) ? 0 : 110); if (d < bd) { bd = d; best = i; }
     } return best;
   }
-  function flyWords(c) {
-    clearTimeout(FLY.wt); if (FLY.wc === c && el.ph.textContent && !el.ph.querySelector('u')) { el.plate.classList.add('on'); return; } FLY.wc = c; el.ph.textContent = ''; el.plate.setAttribute('aria-busy', 'true'); el.plate.classList.add('on'); const fin = () => el.plate.removeAttribute('aria-busy');
-    const go = n => { if (FLY.at !== c) return; if ((!tabNeed(c) && n < 60) || (FLY.g > .3 && !FLY.over && n < 90)) { FLY.wt = setTimeout(() => go(n + 1), 80); return; } const s = [...(c.hook || '')], cut = lineCut(s), br = (a, b) => { const x = s.slice(a, b), i = cut - a; return cut > a && cut <= b ? esc(x.slice(0, i).join('')) + '<br>' + esc(x.slice(i).join('')) : esc(x.join('')); }; if (!s.length) { fin(); return; } if (RM_FX) { el.ph.innerHTML = `<span>${br(0, s.length)}</span>`; fin(); return; }
-      let k = 0; const step = () => { if (FLY.at !== c) return; k = Math.min(s.length, k + 1); el.ph.innerHTML = `<span>${br(0, k)}</span>` + (k < s.length ? `<i></i><u>${br(k, s.length)}</u>` : ''); if (k < s.length) FLY.wt = setTimeout(step, 32); else fin(); }; step(); }; FLY.wt = setTimeout(() => go(0), RM_FX ? 0 : 240);
+  function flyWords(c) {      // SKY.words：星圖借給選片玩法時，可以換成別段話（長的一次打三個字、不在中間硬切）；沒給就是介紹的第一句
+    const say = SKY?.words?.(c); clearTimeout(FLY.wt); if (FLY.wc === c && FLY.wo === say && el.ph.textContent && !el.ph.querySelector('u')) { el.plate.classList.add('on'); return; } FLY.wc = c; FLY.wo = say; el.ph.textContent = ''; el.plate.setAttribute('aria-busy', 'true'); el.plate.classList.add('on'); const fin = () => el.plate.removeAttribute('aria-busy');
+    const go = n => { if (FLY.at !== c) return; if ((!tabNeed(c) && n < 60) || (FLY.g > .3 && !FLY.over && n < 90)) { FLY.wt = setTimeout(() => go(n + 1), 80); return; } const own = SKY?.words?.(c), long = !!own && own !== c.hook, s = [...(own ?? c.hook ?? '')], cut = long ? -1 : lineCut(s), br = (a, b) => { const x = s.slice(a, b), i = cut - a; return cut > a && cut <= b ? esc(x.slice(0, i).join('')) + '<br>' + esc(x.slice(i).join('')) : esc(x.join('')); }; if (!s.length) { fin(); return; } if (RM_FX) { el.ph.innerHTML = `<span>${br(0, s.length)}</span>`; fin(); return; }
+      let k = 0; const step = () => { if (FLY.at !== c) return; k = Math.min(s.length, k + (long ? 3 : 1)); el.ph.innerHTML = `<span>${br(0, k)}</span>` + (k < s.length ? `<i></i><u>${br(k, s.length)}</u>` : ''); if (k < s.length) FLY.wt = setTimeout(step, 32); else fin(); }; step(); }; FLY.wt = setTimeout(() => go(0), RM_FX ? 0 : 240);
   }
   // 畫面下緣那一行：只有真的要說話才出現（沒聲音要點一下、篩到沒有、第一次進來）
   let hintT = 0; function hintSay(t, ms) { clearTimeout(hintT); FLY.tip = t; if (SKY?.say) { SKY.say(t); if (t && ms) hintT = setTimeout(() => hintSay(''), ms); return; } el.hint.textContent = t; el.hint.classList.toggle('is-tucked', !t); if (t && ms) hintT = setTimeout(() => hintSay(''), ms); }
@@ -1978,7 +1979,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   }
   const skyKit = {
     only: skyOnly, xy: skyXY, near: flyNear, to: flyTo, wait: tabWait, row: tabNeed, pic: picGet, thumb: thumbGet, clip: airFetch, lag: airLag, src: NativeSrc, out: a => RIG_N.get(a)?.out || a.destination, mute, tube: c => !c.card.previewUrl && !!TAB.yt?.has(c.h), size: flySize, light, unlight, dist: distP, aim: outAim, map: syncMap, open: emit,
-    play: airArrive, sound: setAudio, replay: replayBlocked, tree: getTree, paths: getPaths, colors: CELL_COLOR, starAt: mapPick, path: pathDraw, stopAll() { flyWake(); flyLeave(); stopPreview(); unlight(); }, get blocked() { return npBlocked; },
+    play: airArrive, sound: setAudio, replay: replayBlocked, tree: getTree, paths: getPaths, colors: CELL_COLOR, starAt: mapPick, path: pathDraw, stopAll(fade) { flyWake(); flyLeave(); stopPreview(fade); unlight(); }, get blocked() { return npBlocked; },
     get whole() { return !!AIR.noAdts; }, set whole(v) { AIR.noAdts = v; }, get three() { return THREE_OK; }, get mat() { return pmat; }, get cards() { return CARDS; }, get count() { return N; }, get vw() { return VW; }, get state() { return state; }, get fly() { return FLY; }, get nodes() { return NODES; }, get el() { return el; }, get cfg() { return cfg; }, get playing() { return playing; }, get built() { return state.built; },
   };
 

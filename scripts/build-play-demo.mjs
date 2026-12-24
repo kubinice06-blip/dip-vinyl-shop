@@ -18,14 +18,6 @@ const STEPS = [
   "return new URL('/', location.href).href;"
  ],
  [
-  "const s = [...(c.hook || '')], cut = lineCut(s)",
-  "const s = [...(SKY.words?.(c) ?? c.hook ?? '')], cut = SKY.long?.(c) ? -1 : lineCut(s)"
- ],
- [
-  "k = Math.min(s.length, k + 1); el.ph.innerHTML",
-  "k = Math.min(s.length, k + (SKY.long?.(c) ? 3 : 1)); el.ph.innerHTML"
- ],
- [
   "  function emit(c) {\n    if (!c) return;",
   "  function emit(c) {\n    if (!c) return;\n    if (SKY.onOpen) { SKY.onOpen(c); return; }"
  ],
@@ -57,8 +49,8 @@ try {
   h = h.replace(tag, () => '<link rel="stylesheet" href="/play-lab/sky.css"><script src="/play-lab/near.js"></script><script src="/play-lab/mood-core.js"></script><script src="/play-lab/sky.js"></script><script src="/play-lab/engine.js"></script>')
     .replace(/<title>[^<]*<\/title>/, () => '<title>試玩：三個選片玩法</title>\n  <meta name="robots" content="noindex,nofollow">\n  <script>(() => { if (!location.hash) history.replaceState(history.state, "", location.pathname + location.search + "#tune"); for (const k of ["pushState", "replaceState"]) { const f = history[k].bind(history); history[k] = (s, t, u) => { if (u != null) { const x = new URL(u, location.origin); if (x.pathname === "/tune/" || x.pathname === "/tune") u = "/play-lab/" + location.search; } return f(s, t, u); }; } })();</script>')
     .replace(/<link rel="canonical"[^>]*>/, '')
-    .replace(/<script src="dip-sky\.js[^>]*><\/script>\n?/, '')      // 正式的星圖版不要載：它會以為星圖被自己借走，一進來就收回去
-    .replace("if (tab !== 'genre' || gameModal !== 'tuneModal') document.documentElement.classList.remove('sky-on');", '');      // 試玩頁也用這個記號，別讓首頁那行把它拿掉
+    .replace(/<script src="dip-sky(-play)?\.js[^>]*><\/script>\n?/g, '')      // 正式的星圖版不要載：它會以為星圖被自己借走，一進來就收回去
+    .replace("if (!SKY_TABS.has(tab) || gameModal !== 'tuneModal') document.documentElement.classList.remove('sky-on');", '');      // 試玩頁也用這個記號，別讓首頁那行把它拿掉
   // 心情選歌的出題、判定、抽卡：照抄首頁現成那一段
   const i = h.indexOf('const DipMood = (() => {'), z = h.indexOf('  })();', i) + 7; if (i < 0 || z < 7) throw new Error('找不到心情選歌那一段');
   const core = 'window.SkyMood = (() => { let moodData = null, moodBank = null, moodPrep = null;\n  ' + h.slice(i, z) + '\n  return { M: DipMood, get quiz() { return moodData; }, get bank() { return moodBank; } }; })();\n';
@@ -93,3 +85,16 @@ try {
   const groups = G.map(([k, name, say]) => ({ name, say, rows: rows.filter(r => r.kind === k).map(r => [r.artist, r.album, r.year || '', r.from, r.to, ...(k === '再版' && r.wrong ? [brief(r.wrong)] : [])]) })).filter(g => g.rows.length);
   fs.writeFileSync(path.join(TO, 'covers/list.json'), JSON.stringify({ groups })); console.log(`✓ 封面換之前換之後 /play-lab/covers/：${rows.length} 張`);
 } catch (e) { console.warn('⚠ 封面換之前換之後沒做出來：', e.message); }
+
+// 猜你喜歡的藝人名單 /play-lab/names/：每一類第一輪會發的那幾位（人挑的，76～137 位），給店主點封面聽、挑掉不要的；其餘只列名字（一樣只有分支預覽有）
+try {
+  const J = f => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')), { names, top = {}, same = {}, line = {} } = J('data/guess-names.json'), T = new Map(), by = new Map();
+  const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+  for (const f of fs.readdirSync(path.join(OUT, 'tune/t'))) if (/^\d+\.json$/.test(f)) for (const [h, v] of Object.entries(J('tune/t/' + f))) T.set(h, v);
+  const src = fs.readFileSync(path.join(OUT, 'dip-tune-fly.js'), 'utf8'), i = src.indexOf('  const unhex'), j = src.indexOf('\n', src.indexOf('  const audOf', i)); if (i < 0 || j < i) throw new Error('引擎裡找不到還原縮寫的那段');
+  const { picOf, audOf } = new Function(src.slice(i, j) + '\nreturn { picOf, audOf };')();
+  for (const r of J('seed_cards.json')) { const g = (r[5] || [])[0], k = g + '|' + (same[g]?.[r[0]] || r[0]); if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
+  const fame = r => r[2] - .8 * r[3] + (r[7] === 'hall' ? .6 : 0), one = (g, a) => { const L = (by.get(g + '|' + a) || []).map(r => [r, T.get(fnv(`${r[0]}|${r[1]}`.toLowerCase().replace(/\//g, '-').trim()))]).filter(x => x[1]?.[1]).sort((x, y) => fame(y[0]) - fame(x[0])), x = L.find(x => x[1][0]) || L[0]; return x ? [a, line[g]?.[a] || '', x[1][0] ? picOf(x[1][0]) : '', audOf(x[1][1]), x[0][1], x[1][3] || ''] : null; };
+  const genres = J('genre-tree.json').genres.filter(g => names[g.id]).map(g => ({ id: g.id, zh: g.zh, all: names[g.id].length, top: names[g.id].slice(0, top[g.id] || 60).map(a => one(g.id, a)).filter(Boolean), rest: names[g.id].slice(top[g.id] || 60) }));
+  fs.writeFileSync(path.join(TO, 'names/list.json'), JSON.stringify({ genres })); console.log(`✓ 猜你喜歡的藝人名單 /play-lab/names/：${genres.map(g => g.top.length).join('、')} 位`);
+} catch (e) { console.warn('⚠ 猜你喜歡的藝人名單沒做出來：', e.message); }

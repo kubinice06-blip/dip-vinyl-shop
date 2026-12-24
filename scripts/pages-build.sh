@@ -74,6 +74,8 @@ node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
 
 # 類型挑片星圖版的代表唱片：照當天的卡池重做（下架的、沒試聽的先拿掉）；要用到上面切好的小表。做不出來就沿用 repo 裡那份
 node scripts/build-genre-reps.mjs "$OUT" || echo "⚠ data/genre-reps.json 沒重做，沿用 repo 裡的"
+# 猜你喜歡星圖版認得的藝人名單，同上
+node scripts/build-guess-names.mjs "$OUT" || echo "⚠ data/guess-names.json 沒重做，沿用 repo 裡的"
 
 # 首頁與店內挖寶頁 /records/ 的標題、分享預覽（要排在上面兩頁之後，理由寫在那支裡）
 node scripts/build-home-meta.mjs "$OUT"
@@ -99,11 +101,11 @@ if [ -n "$BIG" ]; then
 fi
 
 # 守門二：網站的必要檔案一個都不能少。少了任何一個就是排除清單寫錯了，當場擋下來。
-MUST="index.html records/index.html tune/index.html site.css dip-pixel.css tune/cubic11/Cubic_11.woff2 tune/cubic11/dip-px.woff2 fonts/space-mono.css fonts/space-mono-400.woff2 dip-nav.css dip-nav.js dip-cover.js dip-shop.js sitemap.xml robots.txt og-home.png og-records.png og-pvp.png og-map.png
+MUST="index.html records/index.html tune/index.html site.css dip-pixel.css tune/cubic11/Cubic_11.woff2 tune/cubic11/dip-px.woff2 tune/cubic11/dip-px-kr.woff2 fonts/space-mono.css fonts/space-mono-400.woff2 dip-nav.css dip-nav.js dip-cover.js dip-shop.js sitemap.xml robots.txt og-home.png og-records.png og-pvp.png og-map.png
 data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
  manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
-seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-sky.js dip-tune.js tune-lab/index.html
-genre-tree.json card-subgenres.json data/genre-reps.json
+seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-sky.js dip-sky-play.js dip-tune.js tune-lab/index.html
+genre-tree.json card-subgenres.json data/genre-reps.json data/guess-names.json
 data/apple-audio-runtime-v1.json data/apple-audio-runtime/0.json data/artist-intros/manifest.json"
 for f in $MUST; do
   if [ ! -f "$OUT/$f" ]; then

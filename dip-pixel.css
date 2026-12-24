@@ -5,13 +5,15 @@
    做法：先把 site.css 的顏色、字型變數換掉，再補寫死的那些；框線用 box-shadow 拼（四角各缺一格，不吃版面）。
    字型是俐方體 11 號，一個字 12 格：字級用 12、16、20、24（三倍螢幕剛好整格），兩倍螢幕改 12、18、24。 */
 @font-face { font-family: 'Cubic 11'; src: url(tune/cubic11/Cubic_11.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: 'Dip Px'; src: url(tune/cubic11/dip-px.woff2) format('woff2'); font-display: swap; }      /* 俐方體沒有的符號與重音字母（scripts/build-px-font.py） */
+@font-face { font-family: 'Dip Px'; src: url(tune/cubic11/dip-px.woff2?v=2) format('woff2'); font-display: swap; }      /* 俐方體沒有的符號與重音字母（scripts/build-px-font.py） */
+@font-face { font-family: 'Dip Px'; src: url(tune/cubic11/dip-px-kr.woff2) format('woff2'); font-display: swap; unicode-range: U+3131-3163, U+AC00-D7A3; }      /* 韓文：畫面上出現才下載（41 KB） */
 
 body.game-page {
   --black: #e9e2c8; --gray: #b5ab8a; --line: #5f5439; --bg: #060609; --cream: #fff3c8;
   --mono: 'Cubic 11', 'Dip Px', 'Space Mono', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', monospace;
   --px-card: #0d0c11; --px-head: #fff3c8; --px-line: #8a7a55; --px-low: #2f2a1e; --px-hot: #ffd166; --px-dark: #141210;
   --t1: .75rem; --t2: 1rem; --t3: 1.25rem; --t4: 1.5rem;
+  line-break: strict;      /* 日文的「ー」「ャ」不放在一行開頭 */
   --silver-text: linear-gradient(115deg,#aeb3bc 0 40%,#dfe2e7 40% 46%,#fff 46% 54%,#dfe2e7 54% 60%,#aeb3bc 60%);
   --silver-shine: linear-gradient(115deg,#9da2ab 0 40%,#d5d9df 40% 46%,#fff 46% 54%,#d5d9df 54% 60%,#9da2ab 60%);
   --oil-text: linear-gradient(115deg,#a08be0 0 38%,#3fd0bb 38% 45%,#e277ee 45% 54%,#5b98ff 54% 61%,#a08be0 61%);
