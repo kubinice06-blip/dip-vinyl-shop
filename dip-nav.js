@@ -4,6 +4,8 @@
  * 原本寫死在 index.html；導覽列要在首頁以外的頁面（品味生死鬥、音樂地圖）一起出現，所以搬到這支共用。
  * 改圖請照原圖重描，不要憑印象畫（前六版都不像，見 PROJECT_MEMORY）。
  *
+ * 歌荒救星五個玩法的小圖示（tune／quiz／genre／artist／random）也放在這裡，首頁與店內挖寶頁用。
+ *
  *   DipNav.icon(name, size)   回一段 <svg>；黑色格子是 currentColor，深色底會自動反白
  *   DipNav.mountIcons(root)   把 [data-hubico] 補上圖示
  *   DipNav.mount(active, mine) 在 <body> 開頭插入整條頂欄與導覽；給 mine 就再加「你的收藏」三個子分頁
@@ -95,18 +97,85 @@
       '................................', '................................', '................................',
       '................................', '................................',
     ],
+    // ── 歌荒救星五個玩法（2026-12-24，28×28 格，用 28px 畫＝一格 1px，跟上面同粗細、同一組顏色）。這五張不是照原圖描的，要換掉改這裡就好
+    // 頻率光譜：音響上跳動的燈條
+    tune: [
+      '............................', '............rrrr............', '............rrrr............',
+      '............................', '............gggg............', '............gggg............',
+      '............................', '............gggg......gggg..', '............gggg......gggg..',
+      '............................', '.......kkkk.kkkk......kkkk..', '.......kkkk.kkkk......kkkk..',
+      '............................', '.......kkkk.kkkk.kkkk.kkkk..', '.......kkkk.kkkk.kkkk.kkkk..',
+      '............................', '.......kkkk.kkkk.kkkk.kkkk..', '.......kkkk.kkkk.kkkk.kkkk..',
+      '............................', '..kkkk.kkkk.kkkk.kkkk.kkkk..', '..kkkk.kkkk.kkkk.kkkk.kkkk..',
+      '............................', '..kkkk.kkkk.kkkk.kkkk.kkkk..', '..kkkk.kkkk.kkkk.kkkk.kkkk..',
+      '............................', '..kkkk.kkkk.kkkk.kkkk.kkkk..', '..kkkk.kkkk.kkkk.kkkk.kkkk..',
+      '............................',
+    ],
+    // 心情選歌：戴耳機的臉
+    quiz: [
+      '............................', '............kkkk............', '.........kkkkkkkkkk.........',
+      '.......kkkkk....kkkkk.......', '.....kkkk..........kkkk.....', '....kkk..............kkk....',
+      '...kkk.....kkkkkk.....kkk...', '...kk....kk......kk....kk...', '..kk...kk..........kk...kk..',
+      '..kk..k..............k..kk..', '.kk...k..............k...kk.', '.kk..k................k..kk.',
+      '.rrr.k...kk......kk...k.rrr.', 'rwrrk....kk......kk....krwrr', 'rwrrk....kk......kk....krwrr',
+      'rwrrk....kk......kk....krwrr', 'rrrrk..................krrrr', 'rrrrk..................krrrr',
+      'rrrrk....k........k....krrrr', '.rrr.k....k......k....k.rrr.', '.....k.....kkkkkk.....k.....',
+      '......k..............k......', '......k..............k......', '.......kk..........kk.......',
+      '.........kk......kk.........', '...........kkkkkk...........', '............................',
+      '............................',
+    ],
+    // 類型挑片：一疊封套，後面露出紅色的分類標
+    genre: [
+      '.................rrrrrrrr...', '.................rrrrrrrr...', '.................rrrrrrrr...',
+      '.................rrrrrrrr...', '........kkkkkkkkkrrrrrrrrk..', '........k................k..',
+      '........k................k..', '.....kkkkkkkkkkkkkkkkkk..k..', '.....kggggggggggggggggk..k..',
+      '.....kggggggggggggggggk..k..', '..kkkkkkkkkkkkkkkkkkggk..k..', '..k................kggk..k..',
+      '..k................kggk..k..', '..k.....dkkkkk.....kggk..k..', '..k....dkkkkkkk....kggk..k..',
+      '..k...kkkkkkkkkk...kggk..k..', '..k..kkkkkkkkkkkk..kggk..k..', '..k..kkkkkggkkkkk..kggk..k..',
+      '..k..kkkkg..gkkkk..kggk..k..', '..k..kkkkg..gkkkk..kggk..k..', '..k..kkkkkggkkkkk..kggk..k..',
+      '..k..kkkkkkkkkkkk..kggkkkk..', '..k...kkkkkkkkkk...kggk.....', '..k....kkkkkkkd....kggk.....',
+      '..k.....kkkkkd.....kkkk.....', '..k................k........', '..k................k........',
+      '..kkkkkkkkkkkkkkkkkk........',
+    ],
+    // 猜你喜歡：水晶球裡一顆心
+    artist: [
+      '............................', '............................', '........................g...',
+      '...........kkkkkk......ggg..', '...g.....kk......kk.....g...', '..ggg..ke..........kk.......',
+      '...g..ke.............k......', '......ke.............k......', '.....ke...............k.....',
+      '.....ke...rr....rr....k.....', '....k.e..rrrr..rrrr....k....', '....k.e..rrrrrrrrrr....k....',
+      '....k....rrrrrrrrrr....k....', '....k.....rrrrrrrr.....k....', '....k......rrrrrr......k....',
+      '....k.......rrrr.......k....', '.....k.......rr.......k.....', '.....k................k.....',
+      '......k..............k......', '......k..............k......', '.......kk..........kk.......',
+      '.........kk......kk.........', '.......kkkkkkkkkkkkkk.......', '.....knoooooooooooooonk.....',
+      '.....knnnnnnnnnnnnnnnnk.....', '....knoooooooooooooooonk....', '....knnnnnnnnnnnnnnnnnnk....',
+      '.....kkkkkkkkkkkkkkkkkk.....',
+    ],
+    // 直接來一張：骰子
+    random: [
+      '............................', '............kkkk............', '..........kk....kk..........',
+      '........kk........kk........', '......kk............kk......', '....kk.......rr.......kk....',
+      '..kk........rrrr........kk..', '..kk........rrrr........kk..', '..k.kk.......rr.......kkek..',
+      '..k...kk............kkeeek..', '..k.....kk........kkeeeeek..', '..k..kk...kk....kkeeeeeeek..',
+      '..k..kk.....kkkkeeeeekkeek..', '..k..kk......kkeeeeeekkeek..', '..k..........kkeekkeekkeek..',
+      '..k..........kkeekkeeeeeek..', '..k..........kkeekkeeeeeek..', '..k..........kkeeeeeeeeeek..',
+      '..k..........kkeeeeeekkeek..', '..k......kk..kkeeeeeekkeek..', '..k......kk..kkeekkeekkeek..',
+      '..kk.....kk..kkeekkeeeeekk..', '....kk.......kkeekkeeekk....', '......kk.....kkeeeeekk......',
+      '........kk...kkeeekk........', '..........kk.kkekk..........', '............kkkk............',
+      '............................',
+    ],
   };
   function hubPixSvg(rows, size) {
     // o／b／n／m：唱片箱的木色（亮面／高光／暗面／深木），2026-10-07
     const pal = { k: 'currentColor', g: '#b8860b', s: '#e8b48c', r: '#c11628', w: '#fff', d: '#888', e: '#d8d8d8', o: '#c08a52', b: '#e0b480', n: '#8f5f32', m: '#5c3a1c' };
     const w = rows[0].length, h = rows.length;
-    let rects = '';
+    const d = {};      // 同一個顏色的格子併成一條路徑（一格一個方塊的話，一張圖示就要三四百個節點）
     rows.forEach((row, y) => {
-      for (let x = 0; x < row.length; x++) {
-        const c = pal[row[x]];
-        if (c) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+      for (let x = 0, n; x < row.length; x += n) {
+        for (n = 1; row[x + n] === row[x];) n++;
+        if (pal[row[x]]) d[row[x]] = (d[row[x]] || '') + `M${x} ${y}h${n}v1h-${n}z`;
       }
     });
+    const rects = Object.keys(d).map(c => `<path fill="${pal[c]}" d="${d[c]}"/>`).join('');
     return `<svg width="${size}" height="${Math.round(size * h / w)}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
   }
   const icon = (name, size) => (HUB_PIX[name] ? hubPixSvg(HUB_PIX[name], size || 32) : '');

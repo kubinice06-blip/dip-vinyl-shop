@@ -50,7 +50,6 @@ else {
 }
 // 客服視窗那包（程式約 100 毫秒）再等到停穩、手離開兩秒半才載，不跟轉輪子搶
 g = g.replace('setTimeout(function () { s0.parentNode.insertBefore(s1,s0); }, 6000);', () => 'var n = 0; setTimeout(function w() { var D = window.DipTune; if (D && D.restful && !D.restful() && ++n < 60) setTimeout(w, 1100); else s0.parentNode.insertBefore(s1,s0); }, 6000);');
-g = g.replace(/ *<link rel="preload"[^>]*dip-px-hub\.woff2[^>]*>\n/, '');      // 首頁「歌荒救星」那一塊的字型，這一頁一開始用不到，不跟第一首歌搶
 // 上面動過的那幾段程式先檢查文法，壞了就用沒動過的那份
 { const js = t => [...t.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/type="(?!module|text\/javascript)/.test(m[1])).map(m => [/type="module"/.test(m[1]), m[2]]), old = new Set(js(h).map(x => x[1]));
   for (const [mod, code] of js(g)) { if (old.has(code)) continue; const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tune-page-')), f = path.join(d, mod ? 'a.mjs' : 'a.cjs'); fs.writeFileSync(f, code); try { execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' }); } catch (e) { console.warn('⚠ 晚一點載的那幾段改壞了，/tune/ 這次照原本的時機載：', String(e.stderr || e.message).slice(0, 300)); g = h; break; } finally { fs.rmSync(d, { recursive: true, force: true }); } } }

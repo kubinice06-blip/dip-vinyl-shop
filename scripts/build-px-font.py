@@ -7,8 +7,8 @@
 # 收 KS X 1001 的 2,350 個字與單獨的字母，以後上新的韓國唱片不必重做。
 # 用法：pip install fonttools brotli；python3 scripts/build-px-font.py
 #   韓文要重做才需要：npm pack galmuri@2.40.3 解開，python3 scripts/build-px-font.py --kr package/dist/Galmuri11.ttf
-#   首頁「歌荒救星」那一塊改了字：python3 scripts/build-px-font.py --hub（只切那幾十個字，一開頁就能先載；dip-pixel.css 與 index.html 的 ?v= 要一起加一）
 import json, glob, os, sys, unicodedata as U
+if sys.argv[1:] and sys.argv[1] not in ('--kr', '--show'): sys.exit('只認得 --kr 與 --show，用法在檔頭；直接跑會重做 dip-px.woff2')
 from fontTools.ttLib import TTFont
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -167,12 +167,4 @@ def korean(path):                               # Galmuri11 的字從 (0, 0) 畫
     out = ROOT + 'tune/cubic11/dip-px-kr.woff2'; fb.font.flavor = 'woff2'; fb.font['head'].created = fb.font['head'].modified = SRC['head'].modified; fb.font.recalcTimestamp = False; fb.save(out)
     print(f'✓ 韓文 {len(cmap)} 字，{os.path.getsize(out)} bytes')
 
-def hub():                                      # index.html 裡 .rescue 那兩塊看得到的字；漏了的字畫面上會自己退回整套俐方體，不會變空白
-    import re; from fontTools import subset
-    h = open(ROOT + 'index.html', encoding='utf-8').read(); S = re.findall(r'<section class="rescue".*?</section>', h, re.S); assert len(S) == 2, len(S)
-    text = ''.join(sorted(set(re.sub(r'<[^>]*>|\s', '', ''.join(S))))); lost = [c for c in text if ord(c) not in CM]
-    o = subset.Options(); o.flavor = 'woff2'; o.hinting = False; o.layout_features = []; o.recalc_timestamp = False; o.name_IDs = [0, 1, 2, 13, 14]
-    f = TTFont(ROOT + 'tune/cubic11/Cubic_11.woff2'); s = subset.Subsetter(o); s.populate(text=text); s.subset(f); f.flavor = 'woff2'; out = ROOT + 'tune/cubic11/dip-px-hub.woff2'; f.save(out)
-    print(f'✓ 歌荒救星那一塊 {len(text)} 字，{os.path.getsize(out)} bytes；俐方體沒有的 {len(lost)}：{"".join(lost)}')
-
-if __name__ == '__main__': hub() if '--hub' in sys.argv else korean(sys.argv[sys.argv.index('--kr') + 1]) if '--kr' in sys.argv else main()
+if __name__ == '__main__': korean(sys.argv[sys.argv.index('--kr') + 1]) if '--kr' in sys.argv else main()
