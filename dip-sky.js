@@ -357,7 +357,7 @@
   }
   function sheet(id, from, keep) {
     const L = Q.cells(id, keep), foot = Q.foot?.(id), n = L.length; scan.pin = null; ui.sheet.classList.remove('off'); ui.ask.hidden = false; ui.land.hidden = true; ui.app.classList.add('sky-ask'); ui.app.classList.remove('sky-landed'); ui.root.dataset.play = Q.type;
-    head(Q.title(id)); ui.backT.textContent = id ? Q.back(id) : '找一張來聽'; ui.path.textContent = Q.step?.(id) || ''; sub();
+    head(Q.title(id)); ui.backT.textContent = id ? Q.back(id) : '歌荒救星'; ui.path.textContent = Q.step?.(id) || ''; sub();
     const order = L.map((_, i) => i).sort(() => Math.random() - .5); ui.grid.innerHTML = ''; ui.grid.scrollTop = 0; ui.dice = null;
     L.forEach((x, i) => { const b = x.el = cellOf(x); b.style.setProperty('--d', order[i] * (n > 6 ? 20 : 40) + 'ms'); b.onclick = e => tap(x, e); b.onpointermove = e => { if (e.pointerType === 'mouse' && S.mv && scan.hover !== x) dwell(x, true); }; b.onpointerleave = b.onblur = () => dwell(x, false); b.onfocus = () => { if (byKey(b)) dwell(x, true); }; ui.grid.appendChild(b); });
     if (foot) { const b = foot.el = mk('<button type="button" class="cell dice"><img alt=""><span></span></button>'); b.firstChild.src = BASE + 'tune/key-rand.png'; b.lastChild.textContent = foot.zh; b.style.setProperty('--d', n * 20 + 'ms'); b.onclick = e => tap(foot, e); ui.grid.appendChild(ui.dice = b); }
@@ -538,7 +538,7 @@
   function menu() {
     if (Q.here()) { ask(S.node, { first: true }); return; }
     const k = tok, kind = Q.type; ui.ask.hidden = false; ui.land.hidden = true; ui.app.classList.add('sky-ask'); ui.app.classList.remove('sky-landed'); ui.sheet.classList.remove('off'); ui.root.dataset.play = kind; ui.grid.innerHTML = ''; scan.L = []; marks(); pinDrop();
-    head(Q.first); ui.backT.textContent = '找一張來聽'; ui.path.textContent = ''; sub(); Q.load().then(() => { if (k === tok && S.live) ask('', { first: true }); }, e => fail(e?.sky || PLAY[kind].why0, kind));
+    head(Q.first); ui.backT.textContent = '歌荒救星'; ui.path.textContent = ''; sub(); Q.load().then(() => { if (k === tok && S.live) ask('', { first: true }); }, e => fail(e?.sky || PLAY[kind].why0, kind));
   }
   function resume() { wake(); T.start(); if (S.mode === 'wait') void (S.down ? sink(S.want) : go(S.want)); else if (S.mode === 'ask' && !scan.L.length) menu(); }      // 還在載就離開過：回來接著等，或把選單畫出來
   function leave() { if (!S.live) return; S.live = false; tok++; scanStop(); hush(.3); clipDrop(); say(''); S.nap = false; S.due = null; HTML.classList.remove('sky-on'); P()?.setGuest?.(null); T.stop(); }

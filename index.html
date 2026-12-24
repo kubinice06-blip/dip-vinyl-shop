@@ -32,6 +32,7 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/space-mono-400.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/space-mono-700.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/tune/cubic11/dip-px-hub.woff2?v=1" crossorigin>
   <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
   <!-- 提早開始下載：主程式要等這三支 Firebase 到齊才會跑，跑了才知道要抓店內清單；先講好就能同時抓 -->
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
@@ -42,8 +43,8 @@
   <link rel="preload" href="/data/shop/pending-meta.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <link rel="stylesheet" href="dip-nav.css?v=1">
-<link rel="stylesheet" href="site.css?v=2">
-<link rel="stylesheet" href="dip-pixel.css?v=3">
+<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="dip-pixel.css?v=4">
 </head>
 <body class="has-nav">
 
@@ -89,14 +90,17 @@
     </div>
   </div>
   <div class="ways-wrap">
-    <h2 class="sec-label" id="waysT">找一張來聽吧</h2>
+    <!-- 歌荒救星＝這五個玩法的總稱，是一組的：收在同一塊黑底裡，跟點進去的畫面同一套（樣式在 dip-pixel.css） -->
+    <section class="rescue" aria-labelledby="waysT">
+    <div class="sec-head"><h2 id="waysT">歌荒救星</h2><span class="sec-note">找一張來聽吧</span></div>
     <div class="ways">
-      <a class="way" href="/tune/" data-go="tune"><b>頻率光譜</b><small>不分類型，<wbr>以光譜的方式<wbr>探索音樂。</small></a>
-      <a class="way" href="/#quiz" data-go="quiz"><b>心情選歌</b><small>回答幾個問題，<wbr>讓心情帶你<wbr>找到一張唱片。</small></a>
-      <a class="way" href="/#genre" data-go="genre"><b>類型挑片</b><small>從大類一路選到<wbr>細分類型，<wbr>挖出那張。</small></a>
-      <a class="way" href="/#artist" data-go="artist"><b>猜你喜歡</b><small>選個領域，<wbr>用三位藝人的品味<wbr>猜出你會喜歡的。</small></a>
+      <a class="way" href="/tune/" data-go="tune"><b>頻率<wbr>光譜</b><small>不分類型，<wbr>以光譜的方式<wbr>探索音樂。</small></a>
+      <a class="way" href="/#quiz" data-go="quiz"><b>心情<wbr>選歌</b><small>回答幾個問題，<wbr>讓心情帶你<wbr>找到一張唱片。</small></a>
+      <a class="way" href="/#genre" data-go="genre"><b>類型<wbr>挑片</b><small>從大類一路選到<wbr>細分類型，<wbr>挖出那張。</small></a>
+      <a class="way" href="/#artist" data-go="artist"><b>猜你<wbr>喜歡</b><small>選個領域，<wbr>用三位藝人的品味<wbr>猜出你會喜歡的。</small></a>
       <a class="way way-one" href="/#random" data-go="random"><b>直接來一張</b><small>不想選？<wbr>隨機抽一張<wbr>你沒聽過的。</small></a>
     </div>
+    </section>
     <!-- 跟「搜尋專輯」頁同一條：送出就到那一頁看結果 -->
     <form class="as-bar" id="homeSearch" role="search">
       <select id="hsField" aria-label="搜尋範圍"><option value="all">全部</option><option value="album">專輯</option><option value="artist">藝人</option></select>
@@ -117,13 +121,15 @@
     <form id="recFind" role="search"><input type="search" id="recQ" aria-label="在店裡找專輯名或藝人名" placeholder="專輯名或藝人名…" autocomplete="off" enterkeyhint="search"></form>
   </div>
   <div class="ways-wrap">
-    <h2 class="sec-label">不知從何挑起？從架上抽一張</h2>
+    <section class="rescue" aria-labelledby="shopWaysT">
+    <div class="sec-head"><h2 id="shopWaysT">歌荒救星</h2><span class="sec-note">不知從何挑起？從架上抽一張</span></div>
     <div class="ways ways-slim">
-      <a class="way" href="/?shop=1#quiz" data-go="quiz" data-shop><b>心情選歌</b><small>回答幾個問題，<wbr>挑一張接得住<wbr>你今天心情的。</small></a>
-      <a class="way" href="/?shop=1#genre" data-go="genre" data-shop><b>類型挑片</b><small>選一個大類，<wbr>從店裡這一類<wbr>抽一張。</small></a>
-      <a class="way" href="/?shop=1#artist" data-go="artist" data-shop><b>猜你喜歡</b><small>選個領域和三位藝人，<wbr>從架上猜出<wbr>你會喜歡的。</small></a>
-      <a class="way" href="/?shop=1#random" data-go="random" data-shop><b>直接來一張</b><small>不想選？<wbr>從架上隨機<wbr>抽一張。</small></a>
+      <a class="way" href="/?shop=1#quiz" data-go="quiz" data-shop><b>心情<wbr>選歌</b><small>回答幾個問題，<wbr>挑一張接得住<wbr>你今天心情的。</small></a>
+      <a class="way" href="/?shop=1#genre" data-go="genre" data-shop><b>類型<wbr>挑片</b><small>選一個大類，<wbr>從店裡這一類<wbr>抽一張。</small></a>
+      <a class="way" href="/?shop=1#artist" data-go="artist" data-shop><b>猜你<wbr>喜歡</b><small>選個領域和三位藝人，<wbr>從架上猜出<wbr>你會喜歡的。</small></a>
+      <a class="way" href="/?shop=1#random" data-go="random" data-shop><b>直接<wbr>來一張</b><small>不想選？<wbr>從架上隨機<wbr>抽一張。</small></a>
     </div>
+    </section>
   </div>
   <div class="rec-tools">
     <div class="rec-seg" id="recSeg" role="group" aria-label="怎麼買"></div>
@@ -150,7 +156,7 @@
 <div class="quiz-modal" id="artistModal">
   <div class="quiz-inner">
     <div class="game-topbar">
-      <button class="game-back-btn" type="button" data-game-back>← 找一張來聽</button>
+      <button class="game-back-btn" type="button" data-game-back>← 歌荒救星</button>
       <span class="game-top-slot"></span>
     </div>
     <div id="artistContent"></div>
@@ -161,7 +167,7 @@
 <div class="quiz-modal" id="genreModal">
   <div class="quiz-inner">
     <div class="game-topbar">
-      <button class="game-back-btn" type="button" data-game-back>← 找一張來聽</button>
+      <button class="game-back-btn" type="button" data-game-back>← 歌荒救星</button>
       <span class="game-top-slot"></span>
     </div>
     <div id="genreContent"></div>
@@ -198,7 +204,7 @@
 <div class="quiz-modal" id="quizModal">
   <div class="quiz-inner">
     <div class="game-topbar">
-      <button class="game-back-btn" type="button" data-game-back>← 找一張來聽</button>
+      <button class="game-back-btn" type="button" data-game-back>← 歌荒救星</button>
       <span class="game-top-slot"></span>
     </div>
     <div id="quizContent"></div>
@@ -309,8 +315,8 @@
 <script src="dip-nav.js?v=1"></script>
 <script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-genre-tree.js?v=6"></script>
-<script src="dip-tune-fly.js?v=9"></script>
-<script src="dip-sky.js?v=5"></script>
+<script src="dip-tune-fly.js?v=10"></script>
+<script src="dip-sky.js?v=6"></script>
 <script src="dip-sky-play.js?v=3"></script>
 <script src="dip-artist-intro.js?v=4"></script>
 <script type="module" onerror="bootFail()">
@@ -2230,7 +2236,7 @@
   const GAME_MODAL = { quiz: 'quizModal', genre: 'genreModal', tune: 'tuneModal', artist: 'artistModal', random: 'artistModal', special: 'artistModal' };   // special＝唱片櫃的特殊抽卡券，沒有自己的網址
   const SHOPPABLE = new Set(['quiz', 'genre', 'artist', 'random']);          // 可以只從店裡挑的玩法（頻率光譜不分店內）
   // 分頁標題：專輯詳情開著就寫那張唱片，瀏覽記錄與分享出去才認得
-  const titleOf = tab => tab === 'tune' ? '頻率光譜 — dip vinyl shop' : (VIEW_TITLE[tab] ? VIEW_TITLE[tab] + ' — ' : '沾記唱片 ') + 'dip vinyl shop';
+  const titleOf = tab => tab === 'tune' ? '頻率光譜｜歌荒救星 — dip vinyl shop' : (VIEW_TITLE[tab] ? VIEW_TITLE[tab] + (/^(quiz|genre|artist|random)$/.test(tab) ? '｜歌荒救星' : '') + ' — ' : '沾記唱片 ') + 'dip vinyl shop';
   function paintTitle(tab = currentView) {
     document.title = detail && isPanelOpen('cardDetailOverlay') ? `${detail.artist}《${detail.album}》 — dip vinyl shop` : titleOf(tab);
   }
@@ -2359,7 +2365,7 @@
     const to = gameHome();
     if (history.state?.from === to) goBack(1 + (history.state.deep || 0)); else setActiveTab(to);
   }
-  const paintGameBack = () => document.querySelectorAll('[data-game-back]').forEach(b => { b.textContent = { collection: '← 我的唱片櫃', records: '← 店內挖寶', home: '← 找一張來聽' }[gameHome()]; });
+  const paintGameBack = () => document.querySelectorAll('[data-game-back]').forEach(b => { b.textContent = { collection: '← 我的唱片櫃', records: '← 店內挖寶', home: '← 歌荒救星' }[gameHome()]; });
 
   function cleanUrl(u) {
     const x = new URL(u, location.origin);
@@ -5418,7 +5424,7 @@ ${seenList}
     window.DipSky?.release();           // 類型挑片借走星圖的話，先原樣放回來
     tuneShowApp(true);
     if (!window.DipTune) {              // 頻率光譜那支程式沒載到（網路閃一下）：說一聲、留一條回去的路
-      document.getElementById('tuneApp').innerHTML = '<div class="quiz-inner"><div class="quiz-topbar"><button class="game-back-btn" type="button" data-game-back>← 找一張來聽</button></div><div class="quiz-error" style="padding:24px 16px">⚠ 頻率光譜載不到，可能是網路不穩。<br><br><button type="button" class="quiz-retry-btn" data-tune-reload>再試一次</button></div></div>';
+      document.getElementById('tuneApp').innerHTML = '<div class="quiz-inner"><div class="quiz-topbar"><button class="game-back-btn" type="button" data-game-back>← 歌荒救星</button></div><div class="quiz-error" style="padding:24px 16px">⚠ 頻率光譜載不到，可能是網路不穩。<br><br><button type="button" class="quiz-retry-btn" data-tune-reload>再試一次</button></div></div>';
       document.querySelector('[data-tune-reload]').onclick = () => location.reload(); return;
     }
     // 不先等 three：面板馬上畫，星圖程式庫由模組在載資料時一起等（最多 8 秒，載不到只用面板）
@@ -5537,7 +5543,7 @@ ${seenList}
     },
     shop: () => loadShop(),
     shopOf: (card) => { const r = shopByKey.get(shopKeyOf(card.artist, card.album)); return r ? { id: r.id, href: albumHref(r.artist, r.album), price: r.price ? priceTag(r.price) : '' } : null; },
-    fail: (why, play) => { if (currentView === play) { document.getElementById(GAME_MODAL[play]).dataset.owner = ''; setActiveTab(play, { fromPop: true }); } },      // 星圖開不起來：換原本那一版（瀏覽記錄不動，「← 找一張來聽」才退得回去）
+    fail: (why, play) => { if (currentView === play) { document.getElementById(GAME_MODAL[play]).dataset.owner = ''; setActiveTab(play, { fromPop: true }); } },      // 星圖開不起來：換原本那一版（瀏覽記錄不動，「← 歌荒救星」才退得回去）
     // 心情選歌：出題、判定、抽卡用站上現成那一套；後台切成線上版（AI 現場寫）的時候，走原本那一版
     mood: { api: DipMood, get quiz() { return moodData; }, get bank() { return moodBank; }, seen: loadSeenAlbums, online: () => quizModeOf().then(m => m === 'online') },
     // 猜你喜歡：店裡線上訂得到的、IG 介紹過的，對得上這一類的才拿來抽

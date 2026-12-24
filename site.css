@@ -436,7 +436,7 @@ body.game-page .game-topbar, .quiz-topbar {
   cursor: pointer; color: var(--black); transition: border-color .15s, background-color .15s, color .15s; text-align: center;
 }
 .gt-chip-n { font-size: .8125rem; opacity: .7; margin-left: 2px; }
-/* 「← 上一層」放在內容區左上、緊貼遊戲頂欄的「← 找一張來聽」之下，同一種字級與位置，
+/* 「← 上一層」放在內容區左上、緊貼遊戲頂欄的「← 歌荒救星」之下，同一種字級與位置，
    不再是最底下那顆虛線小鈕（2026-10-18 店主：太不明顯）。 */
 .gt-head-deep { padding-top: 8px; }
 .gt-back-top {

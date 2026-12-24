@@ -1,14 +1,15 @@
 /* 選片玩法的像素風（2026-12-24 店主：「現在點開後是一張白色的底，能否讓全部一致性做成像素風？專輯封面除外」）。
    範圍＝body.game-page：心情選歌、類型挑片、猜你喜歡、直接來一張、頻率光譜的每一頁，和從那裡打開的
-   專輯詳情、購物車、藝人介紹、提示。首頁、店內挖寶、唱片櫃不在裡面，照舊白底。
+   專輯詳情、購物車、藝人介紹、提示。首頁與店內挖寶頁只有「歌荒救星」那一塊（.rescue）是這個樣子，其餘照舊白底。
    顏色跟星圖（dip-sky.js）同一組。封面與唱片照片一律照原圖，不做像素化。
    做法：先把 site.css 的顏色、字型變數換掉，再補寫死的那些；框線用 box-shadow 拼（四角各缺一格，不吃版面）。
    字型是俐方體 11 號，一個字 12 格：字級用 12、16、20、24（三倍螢幕剛好整格），兩倍螢幕改 12、18、24。 */
 @font-face { font-family: 'Cubic 11'; src: url(tune/cubic11/Cubic_11.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: 'Dip Px'; src: url(tune/cubic11/dip-px.woff2?v=2) format('woff2'); font-display: swap; }      /* 俐方體沒有的符號與重音字母（scripts/build-px-font.py） */
 @font-face { font-family: 'Dip Px'; src: url(tune/cubic11/dip-px-kr.woff2) format('woff2'); font-display: swap; unicode-range: U+3131-3163, U+AC00-D7A3; }      /* 韓文：畫面上出現才下載（41 KB） */
+@font-face { font-family: 'Dip Hub'; src: url(tune/cubic11/dip-px-hub.woff2?v=1) format('woff2'); font-display: swap; }      /* 歌荒救星那一塊用到的俐方體，5 KB 左右，跟頁面一起先載（index.html 的 preload）；改了那一塊的字要重切：python3 scripts/build-px-font.py --hub */
 
-body.game-page {
+body.game-page, .rescue {
   --black: #e9e2c8; --gray: #b5ab8a; --line: #5f5439; --bg: #060609; --cream: #fff3c8;
   --mono: 'Cubic 11', 'Dip Px', 'Space Mono', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', monospace;
   --px-card: #0d0c11; --px-head: #fff3c8; --px-line: #8a7a55; --px-low: #2f2a1e; --px-hot: #ffd166; --px-dark: #141210;
@@ -23,7 +24,35 @@ body.game-page {
   --stars: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='620' shape-rendering='crispEdges'><path fill='%23e9e2c8' fill-opacity='0.5' d='M312 532h1v1h-1zM413 566h1v1h-1zM385 225h1v1h-1zM189 210h1v1h-1zM168 581h1v1h-1zM90 161h1v1h-1zM216 220h1v1h-1zM184 373h1v1h-1zM330 468h1v1h-1zM137 605h1v1h-1zM333 101h1v1h-1zM304 370h1v1h-1zM111 412h1v1h-1zM205 164h1v1h-1zM72 185h1v1h-1zM356 17h1v1h-1zM179 247h1v1h-1zM414 605h1v1h-1zM161 197h1v1h-1zM364 607h1v1h-1zM9 21h1v1h-1zM21 471h1v1h-1zM351 157h1v1h-1zM152 341h1v1h-1zM271 126h1v1h-1zM84 319h1v1h-1zM263 181h1v1h-1zM131 515h1v1h-1zM320 444h1v1h-1z'/><path fill='%23e9e2c8' fill-opacity='0.42' d='M352 534h2v2h-2zM4 214h2v2h-2zM270 41h2v2h-2zM26 256h2v2h-2zM200 83h2v2h-2zM50 439h2v2h-2zM381 275h2v2h-2zM374 137h2v2h-2zM274 491h2v2h-2zM347 434h2v2h-2zM154 24h2v2h-2zM87 391h2v2h-2zM236 87h2v2h-2zM35 15h2v2h-2zM224 436h2v2h-2zM136 367h2v2h-2zM193 117h2v2h-2zM401 142h2v2h-2zM225 275h2v2h-2zM65 530h2v2h-2z'/><path fill='%23ffd166' fill-opacity='0.5' d='M168 132h1v1h-1zM363 342h1v1h-1zM45 192h1v1h-1zM409 435h1v1h-1zM171 489h1v1h-1zM242 307h1v1h-1zM261 522h1v1h-1zM77 230h1v1h-1zM331 339h1v1h-1zM175 298h1v1h-1zM351 57h1v1h-1zM103 248h1v1h-1zM314 231h1v1h-1zM291 62h1v1h-1zM14 187h1v1h-1zM393 398h1v1h-1zM132 76h1v1h-1zM191 471h1v1h-1zM196 404h1v1h-1zM305 102h1v1h-1zM366 556h1v1h-1zM251 151h1v1h-1zM235 130h1v1h-1z'/><path fill='%23ffd166' fill-opacity='0.42' d='M97 543h2v2h-2zM370 77h2v2h-2zM40 587h2v2h-2zM249 359h2v2h-2zM97 365h2v2h-2zM46 340h2v2h-2zM14 117h2v2h-2zM295 466h2v2h-2zM32 66h2v2h-2zM392 507h2v2h-2zM114 495h2v2h-2zM213 57h2v2h-2zM97 60h2v2h-2zM317 200h2v2h-2zM400 343h2v2h-2zM173 418h2v2h-2zM143 406h2v2h-2zM398 372h2v2h-2zM387 478h2v2h-2z'/><path fill='%238f9bff' fill-opacity='0.5' d='M404 54h1v1h-1zM214 367h1v1h-1zM140 141h1v1h-1zM356 495h1v1h-1zM9 295h1v1h-1zM415 470h1v1h-1zM304 314h1v1h-1zM261 213h1v1h-1zM265 286h1v1h-1zM333 603h1v1h-1zM73 75h1v1h-1zM32 534h1v1h-1zM158 550h1v1h-1zM96 467h1v1h-1z'/><path fill='%238f9bff' fill-opacity='0.42' d='M62 406h2v2h-2zM139 281h2v2h-2zM249 550h2v2h-2zM223 558h2v2h-2zM320 127h2v2h-2zM329 290h2v2h-2zM309 412h2v2h-2zM157 168h2v2h-2zM249 602h2v2h-2zM69 614h2v2h-2z'/><path fill='%23ff8fa3' fill-opacity='0.5' d='M373 317h1v1h-1zM75 20h1v1h-1zM105 221h1v1h-1zM203 23h1v1h-1zM352 123h1v1h-1zM219 500h1v1h-1zM126 118h1v1h-1zM137 224h1v1h-1z'/><path fill='%23ff8fa3' fill-opacity='0.42' d='M257 244h2v2h-2zM20 389h2v2h-2zM50 122h2v2h-2zM120 330h2v2h-2zM383 185h2v2h-2z'/><path fill='%23fff3c8' fill-opacity='.38' d='M62 404h1v2h2v1h-2v2h-1v-2h-2v-1h2zM312 530h1v2h2v1h-2v2h-1v-2h-2v-1h2zM352 532h1v2h2v1h-2v2h-1v-2h-2v-1h2zM4 212h1v2h2v1h-2v2h-1v-2h-2v-1h2zM373 315h1v2h2v1h-2v2h-1v-2h-2v-1h2zM413 564h1v2h2v1h-2v2h-1v-2h-2v-1h2z'/></svg>");
   background: #060609; color: var(--black); letter-spacing: 0; font-size: var(--t2); font-synthesis: none; color-scheme: dark;
 }
-@media (min-resolution: 1.9dppx) and (max-resolution: 2.1dppx) { body.game-page { --t2: 1.125rem; --t3: 1.5rem; } }
+@media (min-resolution: 1.9dppx) and (max-resolution: 2.1dppx) { body.game-page, .rescue { --t2: 1.125rem; --t3: 1.5rem; } }
+
+/* ── 歌荒救星：這一組玩法的總稱（2026-12-24 店主：「我這組抽專輯遊戲集 總體叫做歌荒救星 是一組的」）。
+   首頁五個、店內挖寶頁四個，都收在同一塊黑底裡，跟點進去的畫面同一套 ── */
+.rescue { --mono: 'Dip Hub', 'Cubic 11', 'Dip Px', 'Space Mono', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', monospace; margin-inline: calc(-1 * var(--pad)); padding: 10px calc(var(--pad) + 2px) 18px; background: #060609 var(--stars) 50% 0; font-family: var(--mono); }
+.rescue .sec-head { padding: 0; margin-bottom: 10px; }
+.rescue .sec-head h2 { color: var(--px-head); font-size: var(--t4); font-weight: 400; line-height: 1.875rem; }
+.rescue .sec-note { flex-basis: auto; font-size: var(--t2); }
+.rescue .ways { gap: 12px; margin: 0; border: 0; background: none; }
+.rescue .way { --pl: var(--px-line); background: var(--px-card); color: var(--black); box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); }
+.rescue .way b { color: var(--px-head); font-size: var(--t2); font-weight: 400; line-height: 1.375; word-break: keep-all; }
+.rescue .way small { font-size: var(--t1); line-height: 1.125rem; }
+/* 手機上的店內挖寶頁：四格一排，四個名字都排兩行（min-content＝一定斷在 HTML 裡的 <wbr>），不要三個一行、一個兩行 */
+@media (max-width: 599px) {
+  #recordsView .rescue { padding-bottom: 14px; }
+  #recordsView .rescue .sec-note { font-size: var(--t1); }
+  .rescue .ways-slim { gap: 10px; }
+  .rescue .ways-slim .way { min-height: 56px; padding: 6px 2px; }
+  .rescue .ways-slim .way b { width: min-content; line-height: 1.25; }
+}
+@media (hover: hover) { .rescue .way:hover { --pl: var(--px-head); background: #17161a; } .rescue .way:hover small { color: var(--black); } }
+.rescue .way:active { background: #17161a; transform: translateY(2px); }
+.rescue .way:active small { color: var(--black); }
+.rescue .way:focus-visible { outline: 2px solid var(--px-head); outline-offset: 4px; }
+@media (min-width: 900px) {
+  .rescue { margin-inline: 0; padding: 10px 16px 16px; }
+  .rescue .way { min-height: 0; padding: 12px 8px; }
+  .rescue .way-one { min-height: 48px; padding: 6px 12px; }
+}
 body.game-page :is(a, button, input, textarea, select, [tabindex="0"]):focus-visible { outline: 2px solid #fff3c8; outline-offset: 4px; }
 
 /* 底：黑，撒一點像素星。專輯頁的星空釘在螢幕上，內容從前面捲過去 */

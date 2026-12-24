@@ -494,7 +494,7 @@ html.tune-inapp-lock body{padding-top:120px}
       <button class="tune-spk" id="tuneSpk" type="button" aria-pressed="true" aria-label="聲音">${SPK}</button>
       <button class="tune-spk tune-hbtn tune-map" id="tuneMap" type="button" aria-pressed="false" aria-label="看整張星圖" title="看整張星圖">${MAP}</button>
       <button class="tune-spk tune-hbtn tune-mine" id="tuneMineBtn" type="button" aria-pressed="false" aria-label="只看我的唱片櫃" title="只看我的唱片櫃">${SHELF}</button>
-      <button class="tune-back" id="tuneBack" type="button" aria-label="回找一張來聽" title="找一張來聽">↩</button>
+      <button class="tune-back" id="tuneBack" type="button" aria-label="回歌荒救星" title="歌荒救星">↩</button>
     </div>
     <div class="tune-hint is-tucked" id="tuneHint" role="status"></div>
     <div class="tune-sugg" id="tuneSugg" role="listbox" aria-label="搜尋結果" hidden></div>
