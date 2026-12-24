@@ -341,16 +341,26 @@
     "text": "Bageshri 是深夜唱的，表現等待和愛人重逢的心情",
     "src": "https://en.wikipedia.org/wiki/Bageshri",
     "block": "sound"
+   },
+   {
+    "text": "Bhoop 那面唱的〈Sahela Re〉是她最有名的歌之一，唱得很美、帶感傷，跟她流派一般比較冷靜的唱法很不同（文章講的是她唱這首歌，沒指名哪一次錄音）。",
+    "src": "https://rotarynewsonline.org/kishori-amonkar-1932-2017-the-lonely-perfectionist/",
+    "block": "sound"
+   },
+   {
+    "text": "她的嗓音偏高；聽她唱歌，會馬上感到一種很深的孤單（講她整體的歌聲，不是專講這張）。",
+    "src": "https://rotarynewsonline.org/kishori-amonkar-1932-2017-the-lonely-perfectionist/",
+    "block": "sound"
    }
   ],
-  "feel": "印度古典女聲獨唱，音和音之間慢慢滑過去，一面平靜，一面是深夜等愛人的心情",
+  "feel": "嗓音偏高的印度古典女聲，音和音慢慢滑過去，感傷又帶點孤單",
   "hook": "Kishori Amonkar 病到唱不了歌的那段時間，想出了自己的唱法",
   "coverage": {
    "what": "ok",
    "story": "ok",
    "sound": "thin"
   },
-  "notes": "找不到直接描述這張唱片聲音的樂評；sound 四條是她的整體唱法和兩個 raga（旋律框架）的性格，不是這張的實錄描述。試過英文搜尋 3 次、The Wire、Open、Dawn、Tribune、Darbar、rec.music.indian.classical、parrikar.org、聽眾部落格；CREM 檔案館 503，scroll.in 403，Britannica 抓不到。伴奏樂器沒查到這張的紀錄，舊稿的 tabla 手名未證實。年份：The Wire 說 1971，另有部落格說她第一張 LP 是 1967 年，未必同一張，不要寫「第一張」。"
+  "notes": "找不到直接描述這張唱片聲音的樂評；sound 四條是她的整體唱法和兩個 raga（旋律框架）的性格，不是這張的實錄描述。試過英文搜尋 3 次、The Wire、Open、Dawn、Tribune、Darbar、rec.music.indian.classical、parrikar.org、聽眾部落格；CREM 檔案館 503，scroll.in 403，Britannica 抓不到。伴奏樂器沒查到這張的紀錄，舊稿的 tabla 手名未證實。年份：The Wire 說 1971，另有部落格說她第一張 LP 是 1967 年，未必同一張，不要寫「第一張」。 補查：Rotary News 有談〈Sahela Re〉的唱法，已補兩條；仍沒有專講這張唱片的樂評，故維持 thin。〈Sahela Re〉就是 Bhoop 那面，依據是搜尋摘要（The Wire 等），不是唱片內頁。"
  },
  {
   "id": 1149,
@@ -386,24 +396,39 @@
     "block": "sound"
    },
    {
-    "text": "樂團有小號、薩克斯風等管樂，鍵盤手 Wolfgang Fiedler 一人彈電鋼琴、合成器、電風琴和鋼琴",
-    "src": "https://jazzmusicarchives.com/album/klaus-lenz/klaus-lenz-big-band-aufbruch",
-    "block": "sound"
-   },
-   {
     "text": "1980 年前後他完全離開音樂圈，改做文物修復，2010 年才和老朋友回來開了幾場音樂會",
     "src": "https://zerosounds.blogspot.com/2021/10/klaus-lenz-aufbruch-amiga-1976.html",
     "block": "after"
+   },
+   {
+    "text": "整張沒有人唱，管樂大樂團配上大量電子樂器，聲音在當時很現代。",
+    "src": "https://meinsammelsuriumblog.wordpress.com/2018/03/01/klaus-lenz-band-aufbruch-1976/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Balkantanz〉用保加利亞民謠的節奏；同名曲〈Aufbruch〉加進阿拉伯民謠的味道，整個樂團一路加強到壯觀的結尾。",
+    "src": "https://meinsammelsuriumblog.wordpress.com/2018/03/01/klaus-lenz-band-aufbruch-1976/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Hallo, Igor〉最長也最複雜，中間有幾小節自由爵士，還有一段藍調味很重的薩克斯風獨奏。",
+    "src": "https://meinsammelsuriumblog.wordpress.com/2018/03/01/klaus-lenz-band-aufbruch-1976/",
+    "block": "sound"
+   },
+   {
+    "text": "最後的〈Ballade für zwei〉又慢又抒情，刻意放在最後，讓唱片平靜結束。",
+    "src": "https://meinsammelsuriumblog.wordpress.com/2018/03/01/klaus-lenz-band-aufbruch-1976/",
+    "block": "sound"
    }
   ],
-  "feel": "東德大樂團的火熱 fusion，管樂配電風琴、電鋼琴和合成器",
+  "feel": "沒有人唱的火熱爵士搖滾大樂團，混進巴爾幹和阿拉伯民謠，最後以慢歌收尾",
   "hook": "專輯名是「出發」的意思，隔年 Klaus Lenz 就離開了東德",
   "coverage": {
    "what": "ok",
    "story": "ok",
-   "sound": "thin"
+   "sound": "ok"
   },
-  "notes": "聲音描述只有一個部落格的兩句，另一條只是樂器，別延伸成快慢或氣氛。試過德文、英文搜尋 3 次、德文維基、zerosounds、progressreview；jazzmusicarchives 只看到搜尋摘要，elvinyl 連不上。「全器樂」沒查證到。1978 年西德 Vinyl Records 版曲目不同（有〈Requiem〉）。舊稿「1974、1975 年同名盤」未查證。「法國 fusion」原文是拿法國經典（如 Vortex）來比。"
+  "notes": "聲音描述只有一個部落格的兩句，另一條只是樂器，別延伸成快慢或氣氛。試過德文、英文搜尋 3 次、德文維基、zerosounds、progressreview；jazzmusicarchives 只看到搜尋摘要，elvinyl 連不上。「全器樂」沒查證到。1978 年西德 Vinyl Records 版曲目不同（有〈Requiem〉）。舊稿「1974、1975 年同名盤」未查證。「法國 fusion」原文是拿法國經典（如 Vortex）來比。 補查：meinsammelsuriumblog 與 vinyl-hst.de 都轉載 1976 年 Werner Sellhorn 的封套文字，有逐曲說明，並確認是純演奏（推翻前面「全器樂沒查證到」）。〈Hallo, Igor〉是向 Stravinsky 致敬（搜尋摘要）。"
  },
  {
   "id": 1150,
@@ -447,15 +472,30 @@
     "text": "有人聲，由爵士與靈魂樂女歌手 Uschi Brüning 和 Klaus Nowodworski 演唱，曲目包括〈Reverend Lee〉",
     "src": "https://jazzmusicarchives.com/album/klaus-lenz/klaus-lenz-modern-soul-big-band(live)",
     "block": "sound"
+   },
+   {
+    "text": "放克節奏很帶勁，管樂一直往前推，鋼琴彈得漂亮，偶爾故意彈得有點怪。",
+    "src": "http://musikzirkus.eu/forum/topic.php?t=12534",
+    "block": "sound"
+   },
+   {
+    "text": "有人在現場聽過這個樂團，說是活潑、一流的爵士搖滾大樂團；唱片的音質也很好。",
+    "src": "http://musikzirkus.eu/forum/topic.php?t=12534",
+    "block": "sound"
+   },
+   {
+    "text": "1973 年 4 月 5 日，東德電台在德勒斯登的衛生博物館錄下這場演出，後來做成這張唱片。",
+    "src": "https://jazzrocksoul.com/artists/klaus-lenz-big-band/",
+    "block": "story"
    }
   ],
-  "feel": "東德大樂團的現場錄音，爵士加靈魂樂，有男女歌手演唱",
+  "feel": "東德大樂團現場，放克節奏帶勁，管樂往前推，有男女歌手演唱",
   "hook": "東德唯一演奏靈魂樂的樂團，和 Klaus Lenz 的爵士樂團合成了一團",
   "coverage": {
    "what": "ok",
    "story": "ok",
-   "sound": "thin"
+   "sound": "ok"
   },
-  "notes": "快慢、熱鬧程度查不到，別推。試過德文搜尋 2 次、德文維基、progressreview、zerosounds；jazzmusicarchives 與 discogs 403（前者只看到搜尋摘要）。舊稿說在德勒斯登衛生博物館錄音，搜尋只看到另一張 1971 年的現場盤在那裡錄，1973 年這張沒查證到，別寫；〈Soul Five〉也沒在查到的曲目摘要裡看到。Modern Soul Band 維基把合團寫成 1973 年，Lenz 條目寫 1972 年。"
+  "notes": "快慢、熱鬧程度查不到，別推。試過德文搜尋 2 次、德文維基、progressreview、zerosounds；jazzmusicarchives 與 discogs 403（前者只看到搜尋摘要）。舊稿說在德勒斯登衛生博物館錄音，搜尋只看到另一張 1971 年的現場盤在那裡錄，1973 年這張沒查證到，別寫；〈Soul Five〉也沒在查到的曲目摘要裡看到。Modern Soul Band 維基把合團寫成 1973 年，Lenz 條目寫 1972 年。 更正上面：德勒斯登衛生博物館（1973-04-05）已由 jazzrocksoul 證實，〈Soul Five〉也在 soundcity-music 的曲目裡，舊稿這兩點沒錯。聲音兩條來自德國論壇樂迷留言，非專業樂評。"
  }
 ]

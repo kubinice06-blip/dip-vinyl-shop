@@ -1,94 +1,486 @@
 [
-{"id":1009,"facts":[
-{"text":"John Butcher 是 1954 年生的英國薩克斯風手，1970 年代自學吹奏，大學讀物理，1980 年代放下夸克研究改以演奏為業。","src":"https://en.wikipedia.org/wiki/John_Butcher_(musician)","block":"what"},
-{"text":"《Thirteen Friendly Numbers》是 1991 年錄的薩克斯風音樂，1992 年由他自己的廠牌 Acta 發行。在這之前他已出現在六張唱片上，但這是第一張完整記錄他獨奏吹法的唱片，2004 年重發。","src":"https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf","block":"what"},
-{"text":"他刻意拿掉薩克斯風平常聽慣的聲音和爵士招牌吹法，改用那些快要控制不住的邊緣聲音來做音樂。","src":"https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf","block":"story"},
-{"text":"靈感來自具象音樂（用錄音剪接各種聲音做成的音樂）：他發現那種音樂裡，聲音可以在一句之內整個變成另一種東西，便想用薩克斯風做到同樣的事。","src":"https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf","block":"story"},
-{"text":"〈The Brittle Chance〉在一次吹出好幾個音的吹法和快速抖動的高音之間來回切換，音量和音色忽然就變，像 1950、60 年代的電子音樂。","src":"https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf","block":"sound"},
-{"text":"有四首是他自己吹好幾軌疊起來的。〈Bells and Clappers〉用四支次中音，每一軌都守著同樣幾個音，疊成又厚又滿的一大片，像一件巨大的樂器。","src":"https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf","block":"sound"},
-{"text":"《Penguin Guide to Jazz》形容〈Bells and Clappers〉像一群脆脆的、嗡嗡作響的高音在合唱，冷冷的，有鐵皮的聲音。","src":"https://www.johnbutcher.org.uk/solo.html","block":"sound"},
-{"text":"〈Mackle Music〉把薩克斯風內部的動靜放大到快要產生回授尖響，聽得到按鍵喀啦喀啦的聲音；《Penguin Guide to Jazz》說它特別讓人不安。","src":"https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf","block":"sound"},
-{"text":"〈Notelet〉是有旋律的一首，《Penguin Guide to Jazz》說它是一道連續不斷的旋律。","src":"https://www.johnbutcher.org.uk/solo.html","block":"sound"},
-{"text":"John Eyles 在 BBC Music 的樂評說，這張一點也不枯燥難熬，反而充滿活力。","src":"https://www.johnbutcher.org.uk/solo.html","block":"after"}
-],"feel":"一個人的即興薩克斯風，很少像爵士，多是抖動的高音、嗡嗡聲和按鍵聲，忽大忽小。","hook":"John Butcher 只用薩克斯風，吹出像早期電子音樂的聲音。","coverage":{"what":"ok","story":"ok","sound":"ok"},"notes":"舊稿年份與四首疊錄正確，但沒說清楚其餘九首是一人一支的獨奏。友好數的事是曲名雜項，可不寫。〈Mackle Music〉曲名各處拼法不一（Mackle／Mackel），這裡照內頁文字。內頁作者是 Bill Meyer（2004 重發版）。〈Mackle Music〉讓人不安那句評語另見 johnbutcher.org.uk/solo.html。"},
-{"id":1010,"facts":[
-{"text":"《Sonatas and Interludes》是美國作曲家 John Cage 在 1946 到 1948 年寫的二十首鋼琴短曲，常被認為是他早期最好的作品。","src":"https://en.wikipedia.org/wiki/Sonatas_and_Interludes","block":"what"},
-{"text":"這份錄音由美國鋼琴家 Joshua Pierce 演奏，1975 年 7 月錄於紐約州。","src":"https://jazzmusicarchives.com/album/john-cage/john-cage-joshua-pierce-%E2%80%8E-sonatas-and-interludes-for-prepared-piano","block":"what"},
-{"text":"曲子要用「預置鋼琴」彈：琴弦之間先塞進螺絲、螺栓等東西，一共要處理四十五個音，準備一次得花兩到三小時。","src":"https://en.wikipedia.org/wiki/Sonatas_and_Interludes","block":"story"},
-{"text":"1946 年初 Cage 教印度音樂家 Gita Sarabhai 西方音樂，請她教印度音樂和哲學作為交換。她告訴他，音樂是要讓心安靜下來。這套曲子是他受印度思想影響後最早的一批成果。","src":"https://en.wikipedia.org/wiki/John_Cage","block":"story"},
-{"text":"二十首曲子想表現印度美學裡的八種基本情感，以及它們最後都走向平靜。","src":"https://cdn.soundohm.com/product/sonatas-interludes-for-pr","block":"story"},
-{"text":"塞了東西的鋼琴會發出輕輕的嗡嗡聲、鏗鏘聲、悶悶的敲擊聲、嘎嘎聲和鈴聲，但仍聽得出旋律。","src":"https://cdn.soundohm.com/product/sonatas-interludes-for-pr","block":"sound"},
-{"text":"有些音還保有原來的音高，有些變成金屬般的嘎嘎聲，完全聽不出是哪個音。","src":"https://en.wikipedia.org/wiki/Sonatas_and_Interludes","block":"sound"},
-{"text":"琴弦被塞住後聲音變得悶而小，整套聽起來貼近、像在冥想；有些段落閃亮如夢，像印尼的甘美朗（銅鑼、鐵琴合奏），有些又像電子音樂的雜音。","src":"https://www.hollywoodbowl.com/musicdb/pieces/3582/sonatas-and-interludes-excerpts","block":"sound"},
-{"text":"Cage 自己說，像鐘聲的曲子讓人想到歐洲，像鼓聲的曲子讓人想到東方。","src":"https://en.wikipedia.org/wiki/Sonatas_and_Interludes","block":"sound"},
-{"text":"紐約公共電台 WNYC 介紹 Pierce 彈這套曲子時，說音樂像玻璃一樣易碎，顏色和情緒一直在變，他彈起來像被自己手下的聲音嚇了一跳。","src":"https://wnyc.org/story/232599-john-cage-tribute/","block":"sound"}
-],"feel":"一台塞了螺絲的鋼琴，彈出鐘聲、鼓聲和嘎嘎聲，聲音悶而小，安靜得像在冥想。","hook":"琴弦裡塞了螺絲和橡皮，一台鋼琴聽起來像一整組鐘和鼓。","coverage":{"what":"ok","story":"ok","sound":"ok"},"notes":"聲音描述多半講曲子本身，不是專講 Pierce 這份 1975 年錄音。WNYC 那段在講 Pierce 彈這套曲子，但沒有指明是哪一次錄音。1977 年 Tomato 版的盤名是《Sonatas and Interludes / A Book of Music》，Wergo CD 是 1989 年；舊稿的 1977 年首發與此相符。BBC Music Magazine 的 Keith Potter 認為 Schleiermacher 較慢的版本更貼近曲子的脆弱詩意，可知 Pierce 彈得相對快，但那是比較，不宜寫死。"},
-{"id":1025,"facts":[
-{"text":"John Kirkpatrick（1905–1991）是美國鋼琴家和學者，最為人知的是長年推廣美國作曲家 Charles Ives 的音樂。","src":"https://en.wikipedia.org/wiki/John_Kirkpatrick_(pianist)","block":"what"},
-{"text":"《Concord Sonata》是 Ives 的第二號鋼琴奏鳴曲。四個樂章用四個名字當標題：Emerson、Hawthorne、The Alcotts、Thoreau，主題是十九世紀美國的超越主義思想。","src":"https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)","block":"what"},
-{"text":"1939 年 1 月 Kirkpatrick 在紐約 Town Hall 演出這首曲子，現場反應極為熱烈；這場演出是大眾開始認識 Ives 的轉折點。","src":"https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)","block":"story"},
-{"text":"他錄過兩次：第一次是 1945 年，1948 年發行；這張是 1968 年的立體聲重錄，1970 年得到 Edison 獎。","src":"https://en.wikipedia.org/wiki/John_Kirkpatrick_(pianist)","block":"story"},
-{"text":"貝多芬第五號交響曲開頭那幾個音，在四個樂章裡都會出現。","src":"https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)","block":"sound"},
-{"text":"樂譜很多地方沒有畫小節線，節奏像散文一樣自由，彈的人可以忽快忽慢。","src":"https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)","block":"sound"},
-{"text":"第二樂章要拿一根約 37 公分長的木條壓琴鍵，讓一大排相鄰的音同時響。","src":"https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)","block":"sound"},
-{"text":"樂評人 Jed Distler 說，這份 1968 年錄音前兩個樂章的音符糾結、躁動，Kirkpatrick 彈得很有勁；刺耳的爆發、抒情的插段和引用的歌曲接得毫不費力，像當場編出來的。","src":"https://arkivmusic.com/products/ives-the-concord-sonata-john-kirkpatrick-200703","block":"sound"},
-{"text":"鋼琴的聲音偏瘦、有點澀，大聲和小聲的差距很大。","src":"https://arkivmusic.com/products/ives-the-concord-sonata-john-kirkpatrick-200703","block":"sound"},
-{"text":"Distler 的結論是這份演奏的經典名聲當之無愧。","src":"https://arkivmusic.com/products/ives-the-concord-sonata-john-kirkpatrick-200703","block":"after"}
-],"feel":"一個人彈的現代鋼琴曲，忽快忽慢、時而刺耳時而抒情，像當場想到就彈。","hook":"最早把這首難曲彈給大眾聽的鋼琴家，近三十年後又錄了一次。","coverage":{"what":"ok","story":"ok","sound":"ok"},"notes":"舊稿說 1939 年 1 月是首次完整公開演出；維基的曲目頁另記 1938 年 11 月他已在康乃狄克州 Cos Cob 公開彈過，1939 年 1 月是紐約首演，寫「在紐約演出」較穩。舊稿的「等了十九年」不建議再用。textura 有各樂章的細描述（Emerson 強勁敲擊、The Alcotts 安靜虔敬、Thoreau 田園），但講的是他 1974 年的現場錄音，沒放進 facts。"},
-{"id":1031,"facts":[
-{"text":"John Surman 是 1944 年生於英國德文郡的爵士樂手，吹薩克斯風、單簧管，也彈合成器，常用民謠的曲調。","src":"https://en.wikipedia.org/wiki/John_Surman","block":"what"},
-{"text":"《Road to Saint Ives》1990 年 4 月在奧斯陸錄音，由 ECM 發行。曲子全是他寫的，樂器也全由他一個人演奏，再一層層疊起來。","src":"https://en.wikipedia.org/wiki/Road_to_Saint_Ives","block":"what"},
-{"text":"靈感來自英國西南端康瓦爾的風景和歷史。每首都用當地地名當曲名，他挑的是名字有趣的地方，並不是要用音樂描寫那些地方。","src":"https://fr.wikipedia.org/wiki/Road_to_Saint_Ives","block":"story"},
-{"text":"AllMusic 的 Stacia Proefrock 形容這張溫和、內省，又帶點冒險；底下是鍵盤和打擊樂，上面疊低音單簧管和薩克斯風。","src":"https://en.wikipedia.org/wiki/Road_to_Saint_Ives","block":"sound"},
-{"text":"開場的〈Polperro〉是高音薩克斯風獨奏，旋律帶民謠味。〈Perranporth〉也是高音薩克斯風，加了回聲，聽起來俏皮又輕飄飄。","src":"https://ecmreviews.com/2012/04/16/road-to-saint-ives/","block":"sound"},
-{"text":"〈Tintagel〉用低音單簧管吹出哀傷的旋律，背後的風琴像在祈禱。","src":"https://ecmreviews.com/2012/04/16/road-to-saint-ives/","block":"sound"},
-{"text":"〈Piperspool〉的低音單簧管在像水波一樣的伴奏上輕快地飄；〈Bodmin Moor〉則是一個音拉很長不停，再加上鋼琴。","src":"https://ecmreviews.com/2012/04/16/road-to-saint-ives/","block":"sound"},
-{"text":"〈Bedruthan Steps〉的伴奏像印尼的甘美朗（銅鑼、鐵琴合奏），高音薩克斯風在裡面鑽進鑽出。","src":"https://ecmreviews.com/2012/04/16/road-to-saint-ives/","block":"sound"},
-{"text":"ECM Reviews 的 Tyran Grillo 認為這是 Surman 最好的獨奏專輯之一。","src":"https://ecmreviews.com/2012/04/16/road-to-saint-ives/","block":"after"}
-],"feel":"溫和安靜的單人爵士，薩克斯風和低音單簧管吹民謠味旋律，底下墊鍵盤，有點夢幻。","hook":"Surman 一個人吹、彈、敲全部樂器，曲名都取自康瓦爾的地名。","coverage":{"what":"ok","story":"ok","sound":"ok"},"notes":"維基英文版說隔年發行，但資訊欄和法文版都寫 1990，舊稿 1990 沒問題。舊稿「無意寫景」正確，補上原因：他挑的是有趣的地名，地方只是靈感。薩克斯風種類各頁不一（高音＋上低音，AllMusic 寫 bass），寫「薩克斯風」即可。沒有來源直接講整張速度，不要寫快慢。"},
-{"id":1052,"facts":[
-{"text":"Joshua Rifkin 是 1944 年生的美國指揮、鋼琴家和音樂學者。這張由他指揮 The Bach Ensemble，用巴哈時代的樂器演奏，樂譜也是他為這次錄音重新整理的。","src":"https://nonesuch.com/albums/bach-mass-b-minor","block":"what"},
-{"text":"《b 小調彌撒》是巴哈晚年完成的大型宗教曲，用拉丁文彌撒經文譜成，有合唱、獨唱和樂團，全曲約兩小時。","src":"https://en.wikipedia.org/wiki/Mass_in_B_minor","block":"what"},
-{"text":"Rifkin 主張巴哈當年根本沒有我們想像中的大合唱團，多數合唱曲每個聲部只有一個人唱。","src":"https://en.wikipedia.org/wiki/Joshua_Rifkin","block":"story"},
-{"text":"這張在 1981 年底到 1982 年初錄音，是《b 小調彌撒》第一次用每個聲部一個人的方式錄成唱片。","src":"https://bach-cantatas.com/Vocal/BWV232-Rifkin.htm","block":"story"},
-{"text":"最多只要八位歌手，有人因此戲稱它是「b 小調牧歌」（牧歌是幾個人圍著唱的小型歌曲）。","src":"https://interlude.hk/b-minor-madrigal/","block":"story"},
-{"text":"人變少以後聲音更清楚，每一條旋律都分得開，歌詞也更聽得懂。","src":"https://interlude.hk/b-minor-madrigal/","block":"sound"},
-{"text":"一位樂迷說它親密又可愛，比較像中世紀音樂，沒有大合唱團那種飽滿厚實的效果。","src":"https://bach-cantatas.com/Vocal/BWV232-Rifkin.htm","block":"sound"},
-{"text":"開頭的〈Kyrie〉聽起來赤裸而哀傷；〈Cum sancto spiritu〉和〈Et resurrexit〉裡各聲部輪流追著唱的段落，清楚得讓人興奮。歌手和樂手唱奏得有力也有溫度。","src":"https://bach-cantatas.com/Articles/MBM-TNT.htm","block":"sound"},
-{"text":"這張拿下 1982–83 年 Gramophone 獎的合唱類。Rifkin 的主張一開始多半被同行否定，後來有好幾位指揮跟著這樣錄，但至今仍沒有共識。","src":"https://en.wikipedia.org/wiki/Joshua_Rifkin","block":"after"}
-],"feel":"巴哈的大型宗教合唱曲，改成每部一人唱，聲音清楚、貼近，少了大合唱的厚重。","hook":"通常由大合唱團唱的巴哈彌撒曲，這張每個聲部只有一個人唱。","coverage":{"what":"ok","story":"ok","sound":"ok"},"notes":"舊稿的散拍前情（Joplin）與這張無關，可省。聲音描述部分來自 bach-cantatas.com 的樂迷文章，不是專業刊物，寫作時不用寫出處。也有人嫌單人聲部太單薄。沒查到這張的速度描述，不要寫快慢。維基寫錄音年 1981，實際跨年錄到 1982 年 1 月。"},
-{"id":1048,"facts":[
-{"text":"José James 是 1978 年生的美國男中音歌手，唱的是結合當代爵士和嘻哈的音樂。","src":"https://en.wikipedia.org/wiki/Jos%C3%A9_James","block":"what"},
-{"text":"Billie Holiday（1915–1959）是美國爵士歌手，她的唱法深深影響了後來的爵士和流行歌手。","src":"https://en.wikipedia.org/wiki/Billie_Holiday","block":"what"},
-{"text":"這張 2015 年由 Blue Note 發行，紀念 Billie Holiday 一百歲冥誕。James 說，就是她讓他想當爵士歌手。","src":"https://www.bluenote.com/?p=3570","block":"story"},
-{"text":"他沒有模仿 Holiday 的唱法。伴奏只有 Jason Moran 的鋼琴、John Patitucci 的貝斯和 Eric Harland 的鼓。","src":"https://www.bluenote.com/?p=3570","block":"story"},
-{"text":"樂評網站 Something Else! 說這張出色但陰沉；James 的唱法混合靈魂樂和爵士，從不用力過頭，三人伴奏低調優雅。","src":"https://somethingelsereviews.com/?p=132028","block":"sound"},
-{"text":"〈Good Morning Heartache〉速度從容，音符很少；〈Lover Man〉很慢，情緒一次次繃緊又放鬆。","src":"https://www.bluenote.com/?p=3570","block":"sound"},
-{"text":"〈What a Little Moonlight Can Do〉是全張最有活力的一首，鋼琴跑得很快，鼓的節奏很有彈性。","src":"https://www.bluenote.com/?p=3570","block":"sound"},
-{"text":"最後一首〈Strange Fruit〉沒有樂隊，只有拍手聲、他的歌聲，以及他自己哼唱疊成的福音式和聲。","src":"https://www.bluenote.com/?p=3570","block":"sound"},
-{"text":"〈Strange Fruit〉是一首抗議私刑的歌，Holiday 1939 年首次演唱，之後唱了約二十年。","src":"https://en.wikipedia.org/wiki/Billie_Holiday","block":"story"}
-],"feel":"男中音配鋼琴三重奏的慢板爵士，唱得克制、氣氛偏陰沉，偶爾有一首快歌。","hook":"José James 翻唱 Billie Holiday，〈Strange Fruit〉只留歌聲、哼唱和拍手。","coverage":{"what":"ok","story":"ok","sound":"ok"},"notes":"舊稿內容沒有發現錯誤，但「最早的清晰音樂記憶」那段這次沒重新讀到原文（舊研究標 Blue Note 官網），facts 沒收。評價不一：Stereophile 覺得他的唱法有時拿不定主意，Jazzwise 給三顆星。"},
-{"id":1049,"facts":[
-{"text":"José Mercé 是 1955 年生於西班牙 Jerez 的佛朗明哥歌手，出身歌手世家，曾祖父是十九世紀的名歌手 Paco la Luz。","src":"https://en.wikipedia.org/wiki/Jos%C3%A9_Merc%C3%A9","block":"what"},
-{"text":"他 1968 年就出唱片，早年唱傳統佛朗明哥，直到 1998 年的《Del amanecer》才大紅；2000 年的《Aire》接著賣到雙白金。","src":"https://zaragoza.es/cont/paginas/noticias/sinopsisflamenco-jose769merce7692.pdf","block":"what"},
-{"text":"這段時期的幾張專輯，讓他紅到平常不聽佛朗明哥的人那裡，連喜歡流行歌的年輕人也聽。","src":"https://zaragoza.es/cont/paginas/noticias/sinopsisflamenco-jose769merce7692.pdf","block":"story"},
-{"text":"《Aire》幾乎全由 Isidro Muñoz 作曲和製作。他讓 Mercé 的歌詞多了城市生活的內容，也把先前沉重的感覺換成清新。","src":"https://www.deflamenco.com/revista/mas-flamenco/grandes-exitos-jose-merce-virgin-2007-review-1.html/amp","block":"story"},
-{"text":"〈Al alba〉翻唱 Luis Eduardo Aute 的歌。這首原本是情歌，後來被當成抗議佛朗哥政權 1975 年最後幾次處決的歌，Mercé 把它唱成佛朗明哥。","src":"https://es.wikipedia.org/wiki/Al_alba","block":"story"},
-{"text":"Mercé 的嗓子圓厚有力。","src":"https://www.deflamenco.com/revista/noticias/jose-merce-releases-confi-de-fua-1.html","block":"sound"},
-{"text":"同名曲〈Aire〉是 bulería，佛朗明哥裡很快、很熱鬧的一種節奏，聚會常用它收尾，發源地正是 Mercé 的家鄉 Jerez。","src":"https://en.wikipedia.org/wiki/Buler%C3%ADas","block":"sound"},
-{"text":"〈La vida sale〉帶一點 salsa 的味道。","src":"https://www.deflamenco.com/revista/mas-flamenco/grandes-exitos-jose-merce-virgin-2007-review-1.html/amp","block":"sound"},
-{"text":"各曲換著不同的佛朗明哥曲式，除了 bulería，還有 alegrías、rumba、tangos、soleá；〈Arrengao〉則標明是藍調。","src":"https://albumblitz.com/jose-merce-aire","block":"sound"}
-],"feel":"圓厚有力的嗓子唱佛朗明哥，有快而熱鬧的曲子，也混一點 salsa 和藍調。","hook":"José Mercé 用佛朗明哥唱法，唱到平常只聽流行歌的人也買單。","coverage":{"what":"ok","story":"ok","sound":"thin"},"notes":"sound 標 thin：找不到直接評論《Aire》整張聽感的樂評，試過西文搜尋三次、deflamenco、西文維基、lahiguera、AllMusic（403）、pointculture（503）、flamencosound（404）、El País（無法讀取）。嗓音那句出自 2004 年下一張專輯的宣傳稿，不是專講《Aire》。〈Aire〉是 bulería 見 Apple Music 與 lahiguera 的曲名標示，節奏說明來自維基 bulerías 頁，屬曲式通則。舊稿的弦樂五重奏、和聲名單可省。"},
-{"id":1058,"facts":[
-{"text":"Juan de la Cruz Band 是 1970 年成立的菲律賓搖滾樂團，開創了 Pinoy rock（菲律賓搖滾）。團名相當於英文的 John Doe，也就是「無名氏」。","src":"https://en.wikipedia.org/wiki/Juan_de_la_Cruz_Band","block":"what"},
-{"text":"1973 年他們改成三人編制，成為菲律賓最紅的搖滾樂團。","src":"https://en.wikipedia.org/wiki/Juan_de_la_Cruz_Band","block":"what"},
-{"text":"《Maskara》1974 年發行，是三人時期的第二張：Wally Gonzalez 彈吉他，Mike Hanopol 彈貝斯，Joey「Pepe」Smith 打鼓，三人都唱。它比前一張《Himig Natin》更有野心。","src":"https://en.wikipedia.org/wiki/Wally_Gonzalez","block":"what"},
-{"text":"前一張《Himig Natin》還靠翻唱藍調歌，這張全是自己寫的，多半用他加祿語（菲律賓的主要語言）唱。","src":"https://rakenrolforever.blogspot.com/2007_08_12_archive.html","block":"story"},
-{"text":"最紅的兩首是〈Beep Beep〉和〈Balong Malalim〉，透過吉普尼（當地的小型公車）司機和迷惘的年輕人，寫 1970 年代的菲律賓生活，後來一直有樂團翻唱。","src":"https://rakenrolforever.blogspot.com/2007_08_12_archive.html","block":"story"},
-{"text":"開場的同名曲很迷幻；接著的〈Pinoy Blues〉和〈Nadapa Sa Arina〉越來越有勁。","src":"https://rakenrolforever.blogspot.com/2007_08_12_archive.html","block":"sound"},
-{"text":"〈Rak En Rol Sa Mundo〉又重又猛；吉他手 Gonzalez 主唱的〈Palengke〉節奏讓人想跟著搖。","src":"https://rakenrolforever.blogspot.com/2007_08_12_archive.html","block":"sound"},
-{"text":"〈Nakatagong Mata〉〈We Love You〉〈Naglalakbay〉是柔和的慢歌，輕到能哄嬰兒睡覺。","src":"https://rakenrolforever.blogspot.com/2007_08_12_archive.html","block":"sound"},
-{"text":"有一首慢歌由吉他手 Gonzalez 作曲並主唱，後面配了一整個弦樂團。","src":"https://en.wikipedia.org/wiki/Wally_Gonzalez","block":"sound"},
-{"text":"這是他們 1970 年代最後一張錄音室專輯。之後 Smith 離團單飛，樂團很快就散了，六年後才重聚。","src":"https://rakenrolforever.blogspot.com/2007_08_12_archive.html","block":"after"}
-],"feel":"菲律賓三人搖滾，用他加祿語唱，有又重又猛的快歌，也有輕柔的慢歌。","hook":"菲律賓搖滾的開創者，這張全部自己寫，多半用他加祿語唱。","coverage":{"what":"ok","story":"ok","sound":"ok"},"notes":"逐曲描述都來自一篇樂迷部落格（給五顆星），該文把年份寫成 1975；維基兩頁都是 1974，照 1974。弦樂團那首沒有來源指名曲目，不要寫曲名。部落格說它是 1970 年代最後一張，但 1975 年還有現場專輯《Super Session》，所以寫「錄音室專輯」。〈Nadapa Sa Arina〉寫 Smith 用古柯鹼的經驗，可斟酌不寫。"}
+ {
+  "id": 1009,
+  "facts": [
+   {
+    "text": "John Butcher 是 1954 年生的英國薩克斯風手，1970 年代自學吹奏，大學讀物理，1980 年代放下夸克研究改以演奏為業。",
+    "src": "https://en.wikipedia.org/wiki/John_Butcher_(musician)",
+    "block": "what"
+   },
+   {
+    "text": "《Thirteen Friendly Numbers》是 1991 年錄的薩克斯風音樂，1992 年由他自己的廠牌 Acta 發行。在這之前他已出現在六張唱片上，但這是第一張完整記錄他獨奏吹法的唱片，2004 年重發。",
+    "src": "https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf",
+    "block": "what"
+   },
+   {
+    "text": "他刻意拿掉薩克斯風平常聽慣的聲音和爵士招牌吹法，改用那些快要控制不住的邊緣聲音來做音樂。",
+    "src": "https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf",
+    "block": "story"
+   },
+   {
+    "text": "靈感來自具象音樂（用錄音剪接各種聲音做成的音樂）：他發現那種音樂裡，聲音可以在一句之內整個變成另一種東西，便想用薩克斯風做到同樣的事。",
+    "src": "https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf",
+    "block": "story"
+   },
+   {
+    "text": "〈The Brittle Chance〉在一次吹出好幾個音的吹法和快速抖動的高音之間來回切換，音量和音色忽然就變，像 1950、60 年代的電子音樂。",
+    "src": "https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf",
+    "block": "sound"
+   },
+   {
+    "text": "有四首是他自己吹好幾軌疊起來的。〈Bells and Clappers〉用四支次中音，每一軌都守著同樣幾個音，疊成又厚又滿的一大片，像一件巨大的樂器。",
+    "src": "https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf",
+    "block": "sound"
+   },
+   {
+    "text": "《Penguin Guide to Jazz》形容〈Bells and Clappers〉像一群脆脆的、嗡嗡作響的高音在合唱，冷冷的，有鐵皮的聲音。",
+    "src": "https://www.johnbutcher.org.uk/solo.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Mackle Music〉把薩克斯風內部的動靜放大到快要產生回授尖響，聽得到按鍵喀啦喀啦的聲音；《Penguin Guide to Jazz》說它特別讓人不安。",
+    "src": "https://www.johnbutcher.org.uk/downloads/13%20Friendly%20Numbers%20sleeve%20notes.pdf",
+    "block": "sound"
+   },
+   {
+    "text": "〈Notelet〉是有旋律的一首，《Penguin Guide to Jazz》說它是一道連續不斷的旋律。",
+    "src": "https://www.johnbutcher.org.uk/solo.html",
+    "block": "sound"
+   },
+   {
+    "text": "John Eyles 在 BBC Music 的樂評說，這張一點也不枯燥難熬，反而充滿活力。",
+    "src": "https://www.johnbutcher.org.uk/solo.html",
+    "block": "after"
+   }
+  ],
+  "feel": "一個人的即興薩克斯風，很少像爵士，多是抖動的高音、嗡嗡聲和按鍵聲，忽大忽小。",
+  "hook": "John Butcher 只用薩克斯風，吹出像早期電子音樂的聲音。",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿年份與四首疊錄正確，但沒說清楚其餘九首是一人一支的獨奏。友好數的事是曲名雜項，可不寫。〈Mackle Music〉曲名各處拼法不一（Mackle／Mackel），這裡照內頁文字。內頁作者是 Bill Meyer（2004 重發版）。〈Mackle Music〉讓人不安那句評語另見 johnbutcher.org.uk/solo.html。"
+ },
+ {
+  "id": 1010,
+  "facts": [
+   {
+    "text": "《Sonatas and Interludes》是美國作曲家 John Cage 在 1946 到 1948 年寫的二十首鋼琴短曲，常被認為是他早期最好的作品。",
+    "src": "https://en.wikipedia.org/wiki/Sonatas_and_Interludes",
+    "block": "what"
+   },
+   {
+    "text": "這份錄音由美國鋼琴家 Joshua Pierce 演奏，1975 年 7 月錄於紐約州。",
+    "src": "https://jazzmusicarchives.com/album/john-cage/john-cage-joshua-pierce-%E2%80%8E-sonatas-and-interludes-for-prepared-piano",
+    "block": "what"
+   },
+   {
+    "text": "曲子要用「預置鋼琴」彈：琴弦之間先塞進螺絲、螺栓等東西，一共要處理四十五個音，準備一次得花兩到三小時。",
+    "src": "https://en.wikipedia.org/wiki/Sonatas_and_Interludes",
+    "block": "story"
+   },
+   {
+    "text": "1946 年初 Cage 教印度音樂家 Gita Sarabhai 西方音樂，請她教印度音樂和哲學作為交換。她告訴他，音樂是要讓心安靜下來。這套曲子是他受印度思想影響後最早的一批成果。",
+    "src": "https://en.wikipedia.org/wiki/John_Cage",
+    "block": "story"
+   },
+   {
+    "text": "二十首曲子想表現印度美學裡的八種基本情感，以及它們最後都走向平靜。",
+    "src": "https://cdn.soundohm.com/product/sonatas-interludes-for-pr",
+    "block": "story"
+   },
+   {
+    "text": "塞了東西的鋼琴會發出輕輕的嗡嗡聲、鏗鏘聲、悶悶的敲擊聲、嘎嘎聲和鈴聲，但仍聽得出旋律。",
+    "src": "https://cdn.soundohm.com/product/sonatas-interludes-for-pr",
+    "block": "sound"
+   },
+   {
+    "text": "有些音還保有原來的音高，有些變成金屬般的嘎嘎聲，完全聽不出是哪個音。",
+    "src": "https://en.wikipedia.org/wiki/Sonatas_and_Interludes",
+    "block": "sound"
+   },
+   {
+    "text": "琴弦被塞住後聲音變得悶而小，整套聽起來貼近、像在冥想；有些段落閃亮如夢，像印尼的甘美朗（銅鑼、鐵琴合奏），有些又像電子音樂的雜音。",
+    "src": "https://www.hollywoodbowl.com/musicdb/pieces/3582/sonatas-and-interludes-excerpts",
+    "block": "sound"
+   },
+   {
+    "text": "Cage 自己說，像鐘聲的曲子讓人想到歐洲，像鼓聲的曲子讓人想到東方。",
+    "src": "https://en.wikipedia.org/wiki/Sonatas_and_Interludes",
+    "block": "sound"
+   },
+   {
+    "text": "紐約公共電台 WNYC 介紹 Pierce 彈這套曲子時，說音樂像玻璃一樣易碎，顏色和情緒一直在變，他彈起來像被自己手下的聲音嚇了一跳。",
+    "src": "https://wnyc.org/story/232599-john-cage-tribute/",
+    "block": "sound"
+   }
+  ],
+  "feel": "一台塞了螺絲的鋼琴，彈出鐘聲、鼓聲和嘎嘎聲，聲音悶而小，安靜得像在冥想。",
+  "hook": "琴弦裡塞了螺絲和橡皮，一台鋼琴聽起來像一整組鐘和鼓。",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "聲音描述多半講曲子本身，不是專講 Pierce 這份 1975 年錄音。WNYC 那段在講 Pierce 彈這套曲子，但沒有指明是哪一次錄音。1977 年 Tomato 版的盤名是《Sonatas and Interludes / A Book of Music》，Wergo CD 是 1989 年；舊稿的 1977 年首發與此相符。BBC Music Magazine 的 Keith Potter 認為 Schleiermacher 較慢的版本更貼近曲子的脆弱詩意，可知 Pierce 彈得相對快，但那是比較，不宜寫死。"
+ },
+ {
+  "id": 1025,
+  "facts": [
+   {
+    "text": "John Kirkpatrick（1905–1991）是美國鋼琴家和學者，最為人知的是長年推廣美國作曲家 Charles Ives 的音樂。",
+    "src": "https://en.wikipedia.org/wiki/John_Kirkpatrick_(pianist)",
+    "block": "what"
+   },
+   {
+    "text": "《Concord Sonata》是 Ives 的第二號鋼琴奏鳴曲。四個樂章用四個名字當標題：Emerson、Hawthorne、The Alcotts、Thoreau，主題是十九世紀美國的超越主義思想。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)",
+    "block": "what"
+   },
+   {
+    "text": "1939 年 1 月 Kirkpatrick 在紐約 Town Hall 演出這首曲子，現場反應極為熱烈；這場演出是大眾開始認識 Ives 的轉折點。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)",
+    "block": "story"
+   },
+   {
+    "text": "他錄過兩次：第一次是 1945 年，1948 年發行；這張是 1968 年的立體聲重錄，1970 年得到 Edison 獎。",
+    "src": "https://en.wikipedia.org/wiki/John_Kirkpatrick_(pianist)",
+    "block": "story"
+   },
+   {
+    "text": "貝多芬第五號交響曲開頭那幾個音，在四個樂章裡都會出現。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)",
+    "block": "sound"
+   },
+   {
+    "text": "樂譜很多地方沒有畫小節線，節奏像散文一樣自由，彈的人可以忽快忽慢。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)",
+    "block": "sound"
+   },
+   {
+    "text": "第二樂章要拿一根約 37 公分長的木條壓琴鍵，讓一大排相鄰的音同時響。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Sonata_No._2_(Ives)",
+    "block": "sound"
+   },
+   {
+    "text": "樂評人 Jed Distler 說，這份 1968 年錄音前兩個樂章的音符糾結、躁動，Kirkpatrick 彈得很有勁；刺耳的爆發、抒情的插段和引用的歌曲接得毫不費力，像當場編出來的。",
+    "src": "https://arkivmusic.com/products/ives-the-concord-sonata-john-kirkpatrick-200703",
+    "block": "sound"
+   },
+   {
+    "text": "鋼琴的聲音偏瘦、有點澀，大聲和小聲的差距很大。",
+    "src": "https://arkivmusic.com/products/ives-the-concord-sonata-john-kirkpatrick-200703",
+    "block": "sound"
+   },
+   {
+    "text": "Distler 的結論是這份演奏的經典名聲當之無愧。",
+    "src": "https://arkivmusic.com/products/ives-the-concord-sonata-john-kirkpatrick-200703",
+    "block": "after"
+   }
+  ],
+  "feel": "一個人彈的現代鋼琴曲，忽快忽慢、時而刺耳時而抒情，像當場想到就彈。",
+  "hook": "最早把這首難曲彈給大眾聽的鋼琴家，近三十年後又錄了一次。",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿說 1939 年 1 月是首次完整公開演出；維基的曲目頁另記 1938 年 11 月他已在康乃狄克州 Cos Cob 公開彈過，1939 年 1 月是紐約首演，寫「在紐約演出」較穩。舊稿的「等了十九年」不建議再用。textura 有各樂章的細描述（Emerson 強勁敲擊、The Alcotts 安靜虔敬、Thoreau 田園），但講的是他 1974 年的現場錄音，沒放進 facts。"
+ },
+ {
+  "id": 1031,
+  "facts": [
+   {
+    "text": "John Surman 是 1944 年生於英國德文郡的爵士樂手，吹薩克斯風、單簧管，也彈合成器，常用民謠的曲調。",
+    "src": "https://en.wikipedia.org/wiki/John_Surman",
+    "block": "what"
+   },
+   {
+    "text": "《Road to Saint Ives》1990 年 4 月在奧斯陸錄音，由 ECM 發行。曲子全是他寫的，樂器也全由他一個人演奏，再一層層疊起來。",
+    "src": "https://en.wikipedia.org/wiki/Road_to_Saint_Ives",
+    "block": "what"
+   },
+   {
+    "text": "靈感來自英國西南端康瓦爾的風景和歷史。每首都用當地地名當曲名，他挑的是名字有趣的地方，並不是要用音樂描寫那些地方。",
+    "src": "https://fr.wikipedia.org/wiki/Road_to_Saint_Ives",
+    "block": "story"
+   },
+   {
+    "text": "AllMusic 的 Stacia Proefrock 形容這張溫和、內省，又帶點冒險；底下是鍵盤和打擊樂，上面疊低音單簧管和薩克斯風。",
+    "src": "https://en.wikipedia.org/wiki/Road_to_Saint_Ives",
+    "block": "sound"
+   },
+   {
+    "text": "開場的〈Polperro〉是高音薩克斯風獨奏，旋律帶民謠味。〈Perranporth〉也是高音薩克斯風，加了回聲，聽起來俏皮又輕飄飄。",
+    "src": "https://ecmreviews.com/2012/04/16/road-to-saint-ives/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Tintagel〉用低音單簧管吹出哀傷的旋律，背後的風琴像在祈禱。",
+    "src": "https://ecmreviews.com/2012/04/16/road-to-saint-ives/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Piperspool〉的低音單簧管在像水波一樣的伴奏上輕快地飄；〈Bodmin Moor〉則是一個音拉很長不停，再加上鋼琴。",
+    "src": "https://ecmreviews.com/2012/04/16/road-to-saint-ives/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Bedruthan Steps〉的伴奏像印尼的甘美朗（銅鑼、鐵琴合奏），高音薩克斯風在裡面鑽進鑽出。",
+    "src": "https://ecmreviews.com/2012/04/16/road-to-saint-ives/",
+    "block": "sound"
+   },
+   {
+    "text": "ECM Reviews 的 Tyran Grillo 認為這是 Surman 最好的獨奏專輯之一。",
+    "src": "https://ecmreviews.com/2012/04/16/road-to-saint-ives/",
+    "block": "after"
+   }
+  ],
+  "feel": "溫和安靜的單人爵士，薩克斯風和低音單簧管吹民謠味旋律，底下墊鍵盤，有點夢幻。",
+  "hook": "Surman 一個人吹、彈、敲全部樂器，曲名都取自康瓦爾的地名。",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "維基英文版說隔年發行，但資訊欄和法文版都寫 1990，舊稿 1990 沒問題。舊稿「無意寫景」正確，補上原因：他挑的是有趣的地名，地方只是靈感。薩克斯風種類各頁不一（高音＋上低音，AllMusic 寫 bass），寫「薩克斯風」即可。沒有來源直接講整張速度，不要寫快慢。"
+ },
+ {
+  "id": 1052,
+  "facts": [
+   {
+    "text": "Joshua Rifkin 是 1944 年生的美國指揮、鋼琴家和音樂學者。這張由他指揮 The Bach Ensemble，用巴哈時代的樂器演奏，樂譜也是他為這次錄音重新整理的。",
+    "src": "https://nonesuch.com/albums/bach-mass-b-minor",
+    "block": "what"
+   },
+   {
+    "text": "《b 小調彌撒》是巴哈晚年完成的大型宗教曲，用拉丁文彌撒經文譜成，有合唱、獨唱和樂團，全曲約兩小時。",
+    "src": "https://en.wikipedia.org/wiki/Mass_in_B_minor",
+    "block": "what"
+   },
+   {
+    "text": "Rifkin 主張巴哈當年根本沒有我們想像中的大合唱團，多數合唱曲每個聲部只有一個人唱。",
+    "src": "https://en.wikipedia.org/wiki/Joshua_Rifkin",
+    "block": "story"
+   },
+   {
+    "text": "這張在 1981 年底到 1982 年初錄音，是《b 小調彌撒》第一次用每個聲部一個人的方式錄成唱片。",
+    "src": "https://bach-cantatas.com/Vocal/BWV232-Rifkin.htm",
+    "block": "story"
+   },
+   {
+    "text": "最多只要八位歌手，有人因此戲稱它是「b 小調牧歌」（牧歌是幾個人圍著唱的小型歌曲）。",
+    "src": "https://interlude.hk/b-minor-madrigal/",
+    "block": "story"
+   },
+   {
+    "text": "人變少以後聲音更清楚，每一條旋律都分得開，歌詞也更聽得懂。",
+    "src": "https://interlude.hk/b-minor-madrigal/",
+    "block": "sound"
+   },
+   {
+    "text": "一位樂迷說它親密又可愛，比較像中世紀音樂，沒有大合唱團那種飽滿厚實的效果。",
+    "src": "https://bach-cantatas.com/Vocal/BWV232-Rifkin.htm",
+    "block": "sound"
+   },
+   {
+    "text": "開頭的〈Kyrie〉聽起來赤裸而哀傷；〈Cum sancto spiritu〉和〈Et resurrexit〉裡各聲部輪流追著唱的段落，清楚得讓人興奮。歌手和樂手唱奏得有力也有溫度。",
+    "src": "https://bach-cantatas.com/Articles/MBM-TNT.htm",
+    "block": "sound"
+   },
+   {
+    "text": "這張拿下 1982–83 年 Gramophone 獎的合唱類。Rifkin 的主張一開始多半被同行否定，後來有好幾位指揮跟著這樣錄，但至今仍沒有共識。",
+    "src": "https://en.wikipedia.org/wiki/Joshua_Rifkin",
+    "block": "after"
+   }
+  ],
+  "feel": "巴哈的大型宗教合唱曲，改成每部一人唱，聲音清楚、貼近，少了大合唱的厚重。",
+  "hook": "通常由大合唱團唱的巴哈彌撒曲，這張每個聲部只有一個人唱。",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿的散拍前情（Joplin）與這張無關，可省。聲音描述部分來自 bach-cantatas.com 的樂迷文章，不是專業刊物，寫作時不用寫出處。也有人嫌單人聲部太單薄。沒查到這張的速度描述，不要寫快慢。維基寫錄音年 1981，實際跨年錄到 1982 年 1 月。"
+ },
+ {
+  "id": 1048,
+  "facts": [
+   {
+    "text": "José James 是 1978 年生的美國男中音歌手，唱的是結合當代爵士和嘻哈的音樂。",
+    "src": "https://en.wikipedia.org/wiki/Jos%C3%A9_James",
+    "block": "what"
+   },
+   {
+    "text": "Billie Holiday（1915–1959）是美國爵士歌手，她的唱法深深影響了後來的爵士和流行歌手。",
+    "src": "https://en.wikipedia.org/wiki/Billie_Holiday",
+    "block": "what"
+   },
+   {
+    "text": "這張 2015 年由 Blue Note 發行，紀念 Billie Holiday 一百歲冥誕。James 說，就是她讓他想當爵士歌手。",
+    "src": "https://www.bluenote.com/?p=3570",
+    "block": "story"
+   },
+   {
+    "text": "他沒有模仿 Holiday 的唱法。伴奏只有 Jason Moran 的鋼琴、John Patitucci 的貝斯和 Eric Harland 的鼓。",
+    "src": "https://www.bluenote.com/?p=3570",
+    "block": "story"
+   },
+   {
+    "text": "樂評網站 Something Else! 說這張出色但陰沉；James 的唱法混合靈魂樂和爵士，從不用力過頭，三人伴奏低調優雅。",
+    "src": "https://somethingelsereviews.com/?p=132028",
+    "block": "sound"
+   },
+   {
+    "text": "〈Good Morning Heartache〉速度從容，音符很少；〈Lover Man〉很慢，情緒一次次繃緊又放鬆。",
+    "src": "https://www.bluenote.com/?p=3570",
+    "block": "sound"
+   },
+   {
+    "text": "〈What a Little Moonlight Can Do〉是全張最有活力的一首，鋼琴跑得很快，鼓的節奏很有彈性。",
+    "src": "https://www.bluenote.com/?p=3570",
+    "block": "sound"
+   },
+   {
+    "text": "最後一首〈Strange Fruit〉沒有樂隊，只有拍手聲、他的歌聲，以及他自己哼唱疊成的福音式和聲。",
+    "src": "https://www.bluenote.com/?p=3570",
+    "block": "sound"
+   },
+   {
+    "text": "〈Strange Fruit〉是一首抗議私刑的歌，Holiday 1939 年首次演唱，之後唱了約二十年。",
+    "src": "https://en.wikipedia.org/wiki/Billie_Holiday",
+    "block": "story"
+   }
+  ],
+  "feel": "男中音配鋼琴三重奏的慢板爵士，唱得克制、氣氛偏陰沉，偶爾有一首快歌。",
+  "hook": "José James 翻唱 Billie Holiday，〈Strange Fruit〉只留歌聲、哼唱和拍手。",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿內容沒有發現錯誤，但「最早的清晰音樂記憶」那段這次沒重新讀到原文（舊研究標 Blue Note 官網），facts 沒收。評價不一：Stereophile 覺得他的唱法有時拿不定主意，Jazzwise 給三顆星。"
+ },
+ {
+  "id": 1049,
+  "facts": [
+   {
+    "text": "José Mercé 是 1955 年生於西班牙 Jerez 的佛朗明哥歌手，出身歌手世家，曾祖父是十九世紀的名歌手 Paco la Luz。",
+    "src": "https://en.wikipedia.org/wiki/Jos%C3%A9_Merc%C3%A9",
+    "block": "what"
+   },
+   {
+    "text": "他 1968 年就出唱片，早年唱傳統佛朗明哥，直到 1998 年的《Del amanecer》才大紅；2000 年的《Aire》接著賣到雙白金。",
+    "src": "https://zaragoza.es/cont/paginas/noticias/sinopsisflamenco-jose769merce7692.pdf",
+    "block": "what"
+   },
+   {
+    "text": "這段時期的幾張專輯，讓他紅到平常不聽佛朗明哥的人那裡，連喜歡流行歌的年輕人也聽。",
+    "src": "https://zaragoza.es/cont/paginas/noticias/sinopsisflamenco-jose769merce7692.pdf",
+    "block": "story"
+   },
+   {
+    "text": "《Aire》幾乎全由 Isidro Muñoz 作曲和製作。他讓 Mercé 的歌詞多了城市生活的內容，也把先前沉重的感覺換成清新。",
+    "src": "https://www.deflamenco.com/revista/mas-flamenco/grandes-exitos-jose-merce-virgin-2007-review-1.html/amp",
+    "block": "story"
+   },
+   {
+    "text": "〈Al alba〉翻唱 Luis Eduardo Aute 的歌。這首原本是情歌，後來被當成抗議佛朗哥政權 1975 年最後幾次處決的歌，Mercé 把它唱成佛朗明哥。",
+    "src": "https://es.wikipedia.org/wiki/Al_alba",
+    "block": "story"
+   },
+   {
+    "text": "Mercé 的嗓子圓厚有力。",
+    "src": "https://www.deflamenco.com/revista/noticias/jose-merce-releases-confi-de-fua-1.html",
+    "block": "sound"
+   },
+   {
+    "text": "同名曲〈Aire〉是 bulería，佛朗明哥裡很快、很熱鬧的一種節奏，聚會常用它收尾，發源地正是 Mercé 的家鄉 Jerez。",
+    "src": "https://en.wikipedia.org/wiki/Buler%C3%ADas",
+    "block": "sound"
+   },
+   {
+    "text": "〈La vida sale〉帶一點 salsa 的味道。",
+    "src": "https://www.deflamenco.com/revista/mas-flamenco/grandes-exitos-jose-merce-virgin-2007-review-1.html/amp",
+    "block": "sound"
+   },
+   {
+    "text": "各曲換著不同的佛朗明哥曲式，除了 bulería，還有 alegrías、rumba、tangos、soleá；〈Arrengao〉則標明是藍調。",
+    "src": "https://albumblitz.com/jose-merce-aire",
+    "block": "sound"
+   }
+  ],
+  "feel": "圓厚有力的嗓子唱佛朗明哥，有快而熱鬧的曲子，也混一點 salsa 和藍調。",
+  "hook": "José Mercé 用佛朗明哥唱法，唱到平常只聽流行歌的人也買單。",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "sound 標 thin：找不到直接評論《Aire》整張聽感的樂評，試過西文搜尋三次、deflamenco、西文維基、lahiguera、AllMusic（403）、pointculture（503）、flamencosound（404）、El País（無法讀取）。嗓音那句出自 2004 年下一張專輯的宣傳稿，不是專講《Aire》。〈Aire〉是 bulería 見 Apple Music 與 lahiguera 的曲名標示，節奏說明來自維基 bulerías 頁，屬曲式通則。舊稿的弦樂五重奏、和聲名單可省。 主線補查：deflamenco 商品頁與 Apple Music 只有「創新、大膽、標竿」類宣傳語，仍無聽感樂評，維持 thin。Playjukebox 搜尋摘要也列有 alegrías、fandangos、bulerías、tangos 與一首藍調。"
+ },
+ {
+  "id": 1058,
+  "facts": [
+   {
+    "text": "Juan de la Cruz Band 是 1970 年成立的菲律賓搖滾樂團，開創了 Pinoy rock（菲律賓搖滾）。團名相當於英文的 John Doe，也就是「無名氏」。",
+    "src": "https://en.wikipedia.org/wiki/Juan_de_la_Cruz_Band",
+    "block": "what"
+   },
+   {
+    "text": "1973 年他們改成三人編制，成為菲律賓最紅的搖滾樂團。",
+    "src": "https://en.wikipedia.org/wiki/Juan_de_la_Cruz_Band",
+    "block": "what"
+   },
+   {
+    "text": "《Maskara》1974 年發行，是三人時期的第二張：Wally Gonzalez 彈吉他，Mike Hanopol 彈貝斯，Joey「Pepe」Smith 打鼓，三人都唱。它比前一張《Himig Natin》更有野心。",
+    "src": "https://en.wikipedia.org/wiki/Wally_Gonzalez",
+    "block": "what"
+   },
+   {
+    "text": "前一張《Himig Natin》還靠翻唱藍調歌，這張全是自己寫的，多半用他加祿語（菲律賓的主要語言）唱。",
+    "src": "https://rakenrolforever.blogspot.com/2007_08_12_archive.html",
+    "block": "story"
+   },
+   {
+    "text": "最紅的兩首是〈Beep Beep〉和〈Balong Malalim〉，透過吉普尼（當地的小型公車）司機和迷惘的年輕人，寫 1970 年代的菲律賓生活，後來一直有樂團翻唱。",
+    "src": "https://rakenrolforever.blogspot.com/2007_08_12_archive.html",
+    "block": "story"
+   },
+   {
+    "text": "開場的同名曲很迷幻；接著的〈Pinoy Blues〉和〈Nadapa Sa Arina〉越來越有勁。",
+    "src": "https://rakenrolforever.blogspot.com/2007_08_12_archive.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Rak En Rol Sa Mundo〉又重又猛；吉他手 Gonzalez 主唱的〈Palengke〉節奏讓人想跟著搖。",
+    "src": "https://rakenrolforever.blogspot.com/2007_08_12_archive.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Nakatagong Mata〉〈We Love You〉〈Naglalakbay〉是柔和的慢歌，輕到能哄嬰兒睡覺。",
+    "src": "https://rakenrolforever.blogspot.com/2007_08_12_archive.html",
+    "block": "sound"
+   },
+   {
+    "text": "有一首慢歌由吉他手 Gonzalez 作曲並主唱，後面配了一整個弦樂團。",
+    "src": "https://en.wikipedia.org/wiki/Wally_Gonzalez",
+    "block": "sound"
+   },
+   {
+    "text": "這是他們 1970 年代最後一張錄音室專輯。之後 Smith 離團單飛，樂團很快就散了，六年後才重聚。",
+    "src": "https://rakenrolforever.blogspot.com/2007_08_12_archive.html",
+    "block": "after"
+   }
+  ],
+  "feel": "菲律賓三人搖滾，用他加祿語唱，有又重又猛的快歌，也有輕柔的慢歌。",
+  "hook": "菲律賓搖滾的開創者，這張全部自己寫，多半用他加祿語唱。",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "逐曲描述都來自一篇樂迷部落格（給五顆星），該文把年份寫成 1975；維基兩頁都是 1974，照 1974。弦樂團那首沒有來源指名曲目，不要寫曲名。部落格說它是 1970 年代最後一張，但 1975 年還有現場專輯《Super Session》，所以寫「錄音室專輯」。〈Nadapa Sa Arina〉寫 Smith 用古柯鹼的經驗，可斟酌不寫。"
+ }
 ]
