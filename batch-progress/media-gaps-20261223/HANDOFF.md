@@ -103,6 +103,11 @@
   結果：接上 22 張（審核收 21＋盤名完全相符 1），寫 KV 讀回 22/22（w53 6＋w54 16；細節見 rulings 12-24 那段）。
   **待辦**：Luc Ferrari《Music Promenade》古典補審題 sp-119 未裁定（2019 兩軌重發 markets 0，要先確認台灣可播）；28 張真的收在別張裡的（`sp-contains-pending.json`）已排進 `sp-search-priority.json`，額度日先找單出版，找不到才審「連那張＋highlight 首曲」。
   新曲名來源的卡（之後新增、有 CAA／rgMbid 的）要重查時：`node sp-mbrel.mjs` 再 `node sp-lb.mjs --mbrel`。
+- **12-24 網路搜尋補藝人 ID（已跑完）**：150 位沒有 Spotify 藝人 ID 的藝人 → 驗證收 143 位（`sp-artists-web.json`，sp-crawl 已讀）→ 爬取 w55 98 張、跨語言配對 w56 21 張。
+  **下個工作階段可接著做**（網路搜尋額度每工作階段約 200 次，本工作階段已用約 180 次）：
+  - `sp-web-targets-3.json`：27 位泰、緬、高棉、波斯文藝人（沒有 ID、這次沒查）；照 rulings「12-24 外部方法搜尋」那段的代理派工方式跑，結果寫 `sp-web-artists-3.jsonl`，再 `node sp-web-artists.mjs` → `node sp-crawl.mjs` → `node sp-apply.mjs w<N>`。
+  - 沒有 ID 的藝人還有約 2,300 位（多數只有 1 張缺口卡），照缺口卡數往下排、每次 150 位。
+  - 跨語言配對：新藝人進來後，用同樣方式把缺口卡和藝人頁專輯並列給代理配對（`sp-xlang.jsonl`，how=xlang 一律交審核）。
 - `sp-mb-artists`：12-24 容器重啟後由 resume.sh 接回，00:07:47 UTC 起跑（02:02:31 的 `date` 減行程已跑 1:54:44），這輪待查 813 位。
   **02:17 UTC 主線停掉**：停在 340/813 位、命中 64（MusicBrainz 3,789 次中 3,184 次回 503）；`sp-artists-mb.json` 已提交（2,900 筆，最後寫入 02:13:32）。
   停的理由：它一直改已提交的快取檔，PR 合併後每次收尾都得另開分支才能提交；當時八成以上的請求也被拒。
