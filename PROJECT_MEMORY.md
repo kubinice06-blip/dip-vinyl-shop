@@ -1,5 +1,17 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-24｜dip-vinyl-shop＋Firestore＋KV｜正式站 404 張封面換成對的（掛成別張唱片 83、再版或特別版 82、側標貼紙實拍 239）
+
+- 店主：「可以，把那 404 張封面換成對的」。清單怎麼挑出來的：代表唱片 3,575 張＋Bandcamp 來源 531 張逐張看圖，另外拿 Apple 的圖跟站上比了 10,076 張；對的圖每一張都看過、載過（過程記在改版草稿 PR #670）。
+- **清單 `batch-progress/genre-reps/cover-fix.json`**：404 筆 `from`→`to`，加上後端快取 370 鍵的舊圖（要還原就照它寫回去）。
+- **寫了哪些**
+  - Firestore `card_catalog.coverUrl` 404 筆：現值跟 `from` 一模一樣才寫（用 `updateTime` 當條件），寫後回讀 404／404，其他欄位沒動。
+  - KV 370 鍵：`cover6` 278、`bc2` 92，只換 `imageUrl`（與 `coverSource`），連結欄位原封不動；KV 本來沒有鍵的不新增。**這一步不能省**：抽卡時資料庫那一次沒讀到，前台會退回 KV 的圖，`recordDrawnCard` 再把它寫回資料庫，錯的就回來了。`bc2` 是用名字去 Bandcamp 搜來的，這次配錯的 83 張有 67 張就是它給的（混音、致敬、同名別團）。
+  - 頻率光譜小表 121 張、抽卡動畫封面池 13 張、遊戲精選池 81 張＋核心卡 1 張（Slum Village）；遊戲 `cards.js`／`cards-pool.js` 版本號 113（瀏覽器會存 4 小時，兩個檔的內容代碼對不上時封面和試聽會整批不套，一定要一起換號）。
+- **頻率光譜小表的保護**：`fly-record.mjs pack` 會把走慢的來源換成 Apple 縮圖，門檻鬆，會掛到特別版。新圖用 Cover Art Archive 的 85 張寫進 `batch-progress/tune-lab/fly-site-cover.json`，重產時留站上那張。
+- **還沒處理**：3 張確定掛錯、找不到對的圖（石原裕次郎《石原裕次郎のすべて》、宮間利之《New Herd》、Pierre Schaeffer《Musique concrète》）；フランク永井《全曲集》多半是片名寫錯；全站還有將近一萬張封面沒看過；那 67 張的 Bandcamp 鈕也連到同一個搜錯的頁面（混音、致敬、同名別團；少數是正主的再版頁），連結這次沒動，要不要拿掉等店主決定。
+- **驗證**：遊戲 `engine`／`shop` 測試與 `check-covers` 過；精選池工具沒改清單時重產一字不差，改了才套；正式站逐張回讀見 PR。
+
 ### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：沒有 Apple 試聽的卡改播覆核過的 YouTube Music；Spotify 第二十七～四十九波；試聽到 pv-143）
 
 - 店主：「然後確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」
