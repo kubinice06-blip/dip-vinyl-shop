@@ -1446,3 +1446,26 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - **第五十二波**（w52）：計畫 11（審核通過 10、exact 1），02:12:04 UTC 寫入 **11**；02:12:26 讀回 0/11（寫入後 22 秒，太早），02:14:44 再讀 **11/11**。
 - **今天合計（12-24）**：API 約 607 次（見上，超出自訂上限約 7 次）；寫入 **154 張**（w50 67＋w51 76＋w52 11），**累計 5,472 張**（w1–w52）；盤點缺口 11,934 張中還沒接上 **6,440 張**。
   **伍佰 18 張接上 17 張**（12-24 補《愛上別人是快樂的事》《夢的河流》《伍佰的Live》，KV 讀回相符）；剩《順流逆流》：API 完整目錄沒有，排進 `sp-search-priority.json`，下次搜尋第一張。
+
+## 12-24 店主：「Spotify 搜不到通常是因為搜尋關鍵字寫錯，再試一次」（06:46 UTC 起）
+
+- **伍佰《順流逆流》接上**（06:52:42 UTC 寫 KV，06:54:28 讀回相符，正式站 Worker `/spotify-search` 回新連結）。
+  - 卡片這張是 2000-09-28 魔岩 MSD-088-4 的電影原聲帶，10 軌（MusicBrainz 發行 385206b2，就是卡片 CAA 封面那張）。
+  - **之前找不到的原因是曲名用錯**：曲名反查（sp-lb）借的是辨識候選 Apple《愛你伍佰年: 3》的〈真世界〉〈白鴿〉，深挖又借〈上帝救救我〉等，全是別張的歌。
+  - 改用 MB 原盤曲名搜（`track` 搜尋、market=TW，API 4 次：2 次 limit=20 回 400、2 次成功）：
+    〈殺手驪歌〉〈Cockroach City Drive〉只出現在《伍佰電影歌曲典藏》（2000-09-28 魔岩，26 軌，台灣可播）。網路搜尋（open.spotify.com）也只找到這張。
+  - 公開頁核對：第 17～26 首＝原聲帶 10 首，曲序相同、秒數逐首相符（31／203／323／29／280／23／352／64／38／200）。
+  - **主線裁定**：Spotify 沒有單出的原聲帶 → 連到這張，網址加 `?highlight=spotify:track:0qyipJc46BvusuAjLDNMLh`，打開就停在第 17 首（原聲帶第一首）。封面維持 CAA 原盤。
+    - 這和「二合一不收」（第 704 行）不衝突的理由：那條擋的是「連過去聽到的是別張」；這裡整張都在、按 highlight 直接落在卡片那段，比照 YouTube「試聽要落在卡片那半張」（第 1245 行）。
+    - 前台各頁都把 KV 的 spotifyUrl 原樣當連結（`href`），工具抓 ID 用 `album\/([A-Za-z0-9]+)`，帶查詢字串不受影響；highlight 若不被支援，也只是退回打開整張。
+  - 記錄：`kv-fix-20261224-shunliu.json`（＋before／applied）、`sp-manual-3.json`（讓各腳本把這張算成已接上）。
+  - 這 4 次是店主要求重試加打的；12-24 UTC 合計約 611 次（自訂上限 600）。
+- **全面重查：曲名來源改成 MB 原盤**（免 Spotify 額度）。
+  - 未接上的約 6,440 張中，1,575 張的曲名是從「未確認的辨識候選」借的（像《順流逆流》這樣可能整組借錯）；1,159 張 KV 封面來自 CAA 或有 rgMbid，能拿到原盤曲目。
+  - `sp-mbrel.mjs`：抓這 1,159 張的 MB 原盤曲目 → `sp-mbrel.json`（06:53:10 UTC 起跑，可續跑）。
+  - `sp-lb.mjs --mbrel`：用原盤曲名（每張 3 首，取最長、沒問過的）問 ListenBrainz → Spotify 單曲 → 專輯公開頁驗證；盤名可比對卡片盤名或 MB 發行名。
+    盤名對不上的，比對原盤曲目是否依序整張收在那張裡（`title-contains`，至少 60% 且 ≥3 首，秒數差 3 秒內）——交審核，不自動收。
+  - `sp-mbrel-chain.sh`：sp-mbrel 抓到的卡每兩分鐘交給 sp-lb 一輪，兩邊都做完才結束。兩支都加進 `resume.sh`。
+  - 試跑 10 張（06:56 UTC）：命中 0；`title-contains` 3 張（Sham 69《Tell Us the Truth》在套裝《The Albums》、The Vaselines《Dum-Dum》在《Enter The Vaselines (Deluxe)》、
+    Talulah Gosh《Backwash》在《Was It Just a Dream?》）。
+  - **`title-contains` 的處理**：下一個額度日先用搜尋確認 Spotify 沒有單出的版本，再送審，通過的比照《順流逆流》連 highlight。
