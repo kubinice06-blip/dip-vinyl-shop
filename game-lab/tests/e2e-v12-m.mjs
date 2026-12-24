@@ -140,12 +140,13 @@ for (const [w, h] of SIZES) {
       await enter(page, 'promo'); const pp = await body(page), promoA = await audit(page); await tap(page, '.lb-sheet.stall .st-foot [data-a=back]'); await sleep(500);
       record(2, sz, /聽現場長樂歷/.test(gg) && /不進背包/.test(pp) && !promoA.length, '門票、公關片各寫一句做什麼用 ' + promoA.join());
       // 唱片醫生：一張帶「首版」籤、一張聽膩；錢剩 $500＝付不起也看得到會怎樣
-      await ev(page, () => { const r = window.__lab.run, C = window.DipLabContent, b = r.bag.filter(id => !C.cards[id].tier); r.wear = r.wear || {}; r.wear[b[0]] = { n: 1, g: 2 }; r.tag = r.tag || {}; r.tag[b[2]] = 'first'; r.fresh = [b[2], b[3]]; window.__lab.money(500); });
+      await ev(page, () => { const r = window.__lab.run, C = window.DipLabContent, b = r.bag.filter(id => !C.cards[id].tier); if (r.cond) r.cond.c[b[0]] = { h: 3, w: 0 }; else { r.wear = r.wear || {}; r.wear[b[0]] = { n: 1, g: 2 }; } r.tag = r.tag || {}; r.tag[b[2]] = 'first'; r.fresh = [b[2], b[3]]; window.__lab.money(500); });
       await enter(page, 'doctor');
       const seen = [];
-      for (const k of ['wash', 'mint', 'press']) { await tap(page, `[data-do=${k}]`); seen.push(await ev(page, () => [(document.querySelector('.lb-sheet.stall .st-fx') || {}).textContent || '', document.querySelector('.st-pay').disabled, document.querySelector('.st-pay').textContent])); }
+      const cnd = await ev(page, () => window.DipLabCond.on(window.__lab.run));
+      for (const k of cnd ? ['mint', 'press'] : ['wash', 'mint', 'press']) { await tap(page, `[data-do=${k}]`); seen.push(await ev(page, () => [(document.querySelector('.lb-sheet.stall .st-fx') || {}).textContent || '', document.querySelector('.st-pay').disabled, document.querySelector('.st-pay').textContent])); }
       const dm = await S(page), fx = await ev(page, () => window.DipLabEngine.v8Cfg ? 1 : 1);
-      record(2, sz, fx && dm.money === 500 && /被剋少扣 3，剋中少扣 2/.test(seen[1][0]) && seen.every(x => x[0].length > 4 && x[1] === true), `醫生（只剩 $500）三件事都寫會怎樣、付錢那顆是灰的：${seen.map(x => x[0] + '｜' + x[2]).join(' ／ ')}`);
+      record(2, sz, fx && dm.money === 500 && seen.some(x => /被剋少扣 3，剋中少扣 2/.test(x[0])) && (!cnd || /VG → NEW/.test(seen[0][0])) && seen.every(x => x[0].length > 4 && x[1] === true), `醫生（只剩 $500）三件事都寫會怎樣、付錢那顆是灰的：${seen.map(x => x[0] + '｜' + x[2]).join(' ／ ')}`);
       await ev(page, () => { window.__lab.money(9000); }); await tap(page, '.lb-sheet.stall .st-foot [data-a=back]'); await sleep(500); await enter(page, 'doctor');
       const fr = await ev(page, () => window.__lab.run.pending.cur.fresh[0]); await tap(page, `[data-doc="${fr}"]`); await tap(page, '[data-do=press]');
       const ax = await ev(page, () => [...document.querySelectorAll('.lb-sheet.stall [data-axp]')].map(x => x.textContent)); await tap(page, '.lb-sheet.stall [data-axp]:not([disabled])');
@@ -242,7 +243,7 @@ for (const [w, h] of SIZES) {
   if (run(5)) {
     const { ctx, page } = await open(browser, w, h, { seen: { v8blind: true, v8ask: true, lotHint: true, lotAll: true, aceSwap: true, unlockHint: true } });
     try {
-      const K = await ev(page, () => { const r = window.__lab.run, E = window.DipLabEngine, C = window.DipLabContent; E.jumpTo(r, C, 8); r.pending = null; const ex = Object.keys(C.cards).filter(id => !C.cards[id].tier && !C.cards[id].pool && r.bag.indexOf(id) < 0); r.seeds = [ex[60]]; r.bag.push(ex[60], ...ex.slice(30, 34)); window.__lab.money(20000); window.__lab.go('night'); const q = id => E.sellQuote(r, C, id); return { gift: r.bag.filter(id => E.isGift(r, C, id)), seed: r.seeds.slice(), plain: r.bag.filter(id => { const x = q(id); return x.ok && !x.reclaim; }), earn: Object.fromEntries(r.bag.map(id => [id, q(id).earn | 0])), min: E.CFG.handSize, bag: r.bag.length, bin: Object.keys(r.shop.bins).find(k => k !== 'feature' && k !== 'new' && r.shop.bins[k].length > 1) }; });
+      const K = await ev(page, () => { const r = window.__lab.run, E = window.DipLabEngine, C = window.DipLabContent; E.jumpTo(r, C, 8); r.pending = null; const ex = Object.keys(C.cards).filter(id => !C.cards[id].tier && !C.cards[id].pool && r.bag.indexOf(id) < 0); r.seeds = [ex[60]]; r.bag.push(ex[60], ...ex.slice(30, 34)); window.__lab.money(20000); window.__lab.go('night'); const q = id => E.sellQuote(r, C, id); return { gift: r.bag.filter(id => E.isGift(r, C, id)), seed: r.seeds.slice(), plain: r.bag.filter(id => { const x = q(id); return x.ok && !x.reclaim; }), earn: Object.fromEntries(r.bag.map(id => [id, q(id).earn | 0])), min: E.bagKeep(r), bag: r.bag.length, bin: Object.keys(r.shop.bins).find(k => k !== 'feature' && k !== 'new' && r.shop.bins[k].length > 1) }; });
       const op = async (f, a) => { await ev(page, ([f, a]) => { window.DipLabEcon[f](a); }, [f, a]); await page.waitForSelector('.ec-drawer .ec-hd', { timeout: 9000 }); await sleep(650); };
       const shut = async () => { await ev(page, () => window.DipLabEcon.close()); await sleep(500); };
       const D = () => ev(page, () => { const t = q => (document.querySelector('.ec-drawer ' + q) || {}).innerText || '', g = document.querySelector('.ec-drawer [data-a=cgo]'), r = window.__lab.run; return { picks: window.DipLabEcon.debug().picks, go: g ? g.innerText : '', off: g ? g.disabled : null, note: t('.ec-cnote'), line: t('.ec-cl'), bag: r.bag.length, money: r.money, toast: window.__toasts.slice(-1)[0] || '' }; });
@@ -254,10 +255,10 @@ for (const [w, h] of SIZES) {
       record(5, sz, b.picks.join() === K.gift[0] && b.go === '交還老闆' && /沒有錢，這一趟拿不回來/.test(b.line) && b2.picks.join() === three.join() && b2.go === a.go, `老闆送的那張單獨問：「${b.go}」「${b.line.replace(/\n/g, ' ')}」；再點要賣的＝先前勾好的 ${b2.picks.length} 張都放回來（v143；不會一起送走、同一張不會算兩次）、鈕「${b2.go}」`);
       await tap(page, '.ec-drawer [data-a=cgo]'); await sleep(600); const c = await D();
       record(5, sz, c.bag === K.bag - 3 && c.money === 20000 + sum && c.toast === `賣掉 3 張，+$${mt(sum)}` && c.picks.length === 0, `再按一次才賣：背包 ${K.bag}→${c.bag}、+$${c.money - 20000}、吐司「${c.toast}」`);
-      // 至少留五張：把背包擺成 7 張一般的 → 第三張點不起來、上面寫原因
-      await ev(page, () => { const r = window.__lab.run, E = window.DipLabEngine, C = window.DipLabContent; r.gifts = []; r.seeds = []; r.bag = r.bag.filter(id => !C.cards[id].tier).slice(0, 5); const ex = Object.keys(C.cards).filter(id => !C.cards[id].tier && !C.cards[id].pool && r.bag.indexOf(id) < 0); while (r.bag.length < 7) r.bag.push(ex[80 + r.bag.length]); }); await shut(); await op('openCounterSell');
+      // 至少留幾張（舊的一趟 5、片況的一趟 8；引擎 bagKeep）：把背包擺成「多兩張」→ 第三張點不起來、上面寫原因
+      await ev(page, () => { const r = window.__lab.run, E = window.DipLabEngine, C = window.DipLabContent; r.gifts = []; r.seeds = []; r.bag = r.bag.filter(id => !C.cards[id].tier).slice(0, 5); const ex = Object.keys(C.cards).filter(id => !C.cards[id].tier && !C.cards[id].pool && r.bag.indexOf(id) < 0); while (r.bag.length < E.bagKeep(r) + 2) r.bag.push(ex[80 + r.bag.length]); if (r.cond) E.fixLineup(r, C); }); await shut(); await op('openCounterSell');
       const all = await ev(page, () => [...document.querySelectorAll('.ec-drawer [data-a=cpick]:not([disabled])')].map(x => x.dataset.cid)); for (const id of all.slice(0, 3)) await cp(id); const m = await D();
-      record(5, sz, m.picks.length === 2 && new RegExp('至少留 ' + K.min + ' 張').test(m.note), `背包 7 張只能挑 2 張；第三張不選、寫「${m.note}」`); await shut();
+      record(5, sz, m.picks.length === 2 && new RegExp('至少留 ' + K.min + ' 張').test(m.note), `背包 ${K.min + 2} 張只能挑 2 張；第三張不選、寫「${m.note}」`); await shut();
       // 配件：先點、再按
       const R0 = await ev(page, () => ({ money: window.__lab.run.money, n: window.__lab.run.relics.length })); await op('openRelicShop');
       const r0 = await ev(page, () => { const b = document.querySelector('.ec-drawer [data-a=rbuy]'); return [b.innerText, b.disabled]; }); await tap(page, '.ec-drawer [data-a=rpick]');
@@ -328,7 +329,7 @@ for (const [w, h] of SIZES) {
       record(7, sz, good(r) && r.keys === 'open' && r.tx.open === '點一張打開，再按「出這張」。按 i 看唱片資訊。', `新帳號（標題頁）：只寫「${r.k.join()}」「${r.tx.open}」；六行與為什麼照舊 ${r.six && r.why}；底 ${r.bottom} ≤ ${h}`);
     } catch (e) { record(7, sz, false, '中斷：' + e.message); }
     await n0.ctx.close();
-    const { ctx, page } = await open(browser, w, h, {});
+    const { ctx, page } = await open(browser, w, h, { seed: { cond: false } });   // 比的是「聽膩」那一行＝舊規則的一趟；片況那一行在 e2e-cond #9
     try {
       await ev(page, () => { window.__lab.save.learned = { L1: 1, L2: 1, L3: 1, L4: 1, L5: 1, L6: 1 }; });
       const at = async (pos, f) => { await ev(page, ([pos, f]) => { const r = window.__lab.run; r.pending = null; if (pos > 1) window.DipLabEngine.jumpTo(r, window.DipLabContent, pos); r.pending = null; (new Function('r', 's', f || ''))(r, window.__lab.save); window.__lab.go('night'); }, [pos, f]); await sleep(700); await open7(page); const r = await read(page); await shut7(page); return r; };
@@ -372,7 +373,7 @@ for (const [w, h] of SIZES) {
         await ev(page, () => { const r = window.__lab.run, E = window.DipLabEngine, C = window.DipLabContent; const f = E.startFight(r, C, {}); f.duel.e.hp = 0; f.duel.over = { win: true, by: 'ko' }; E.finishFight(r, C); const p = r.pending; p.tags = { [p.cards[0]]: 'mint' }; window.__lab.go('reward'); });
         await page.waitForFunction(() => { const T = window.DipLabTut; return !!(T && T.softOn && T.softOn('tip_v8tag')); }, null, { timeout: 15000 }); await sleep(300);
         const tip = await ev(page, () => { const b = document.querySelector('#tut .tut-bub'); return b ? ((b.querySelector('.tx') || b).textContent || '') : ''; });
-        record(8, sz, nsp(tip) === nsp(T.t.tip), `第一次看到封面角落有小字：老闆「${tip}」`);
+        record(8, sz, nsp(tip) === nsp(await ev(page, () => window.DipLabEngine.condOn(window.__lab.run) ? window.DipLabContent.cond.tip.v8tag : '') || T.t.tip), `第一次看到封面角落有小字：老闆「${tip}」`);
         record(8, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
       } catch (e) { record(8, sz, false, '中斷：' + e.message); }
       await ctx.close();
@@ -422,7 +423,7 @@ for (const [w, h] of SIZES) {
         const B = () => ev(page, () => { const s = document.querySelector('.lb-sheet.float.bag'), b = s.getBoundingClientRect().bottom, m = s.querySelector('.lb-more12.on'), T = [...s.querySelectorAll('.lb-ct')].map(t => t.getBoundingClientRect()); return { hid: T.filter(r => r.top > b - 16).length, cut: T.some(r => r.top <= b - 16 && r.top + r.width > b + 4), tx: m ? m.textContent : '', fits: !m || m.firstChild.getBoundingClientRect().bottom <= b + 1 }; });
         const b0 = await B(); await ev(page, () => { document.querySelector('.lb-sheet.float.bag').scrollTop = 9999; }); await sleep(150); const b1 = await B(); await tap(page, '.lb-sheet.float.bag [data-a=close]'); await sleep(250);
         await ev(page, () => { window.DipLabEcon.openCounterSell(); }); await page.waitForSelector('.ec-drawer .ec-grid', { timeout: 6000 }); await sleep(800);
-        const D = () => ev(page, () => { const g = document.querySelector('.ec-drawer .ec-grid'), b = g.getBoundingClientRect().bottom; return { hid: g.closest('.ec-drawer').classList.contains('ec-scroll') ? [...g.children].filter(t => t.getBoundingClientRect().top > b - 14).length : 0, tx: document.querySelector('.ec-drawer .ec-line.ec-cl').textContent.trim() }; });
+        const D = () => ev(page, () => { const g = document.querySelector('.ec-drawer .ec-grid'), b = g.getBoundingClientRect().bottom; return { hid: g.closest('.ec-drawer').classList.contains('ec-scroll') ? [...g.children].filter(t => { const q = t.getBoundingClientRect(); return window.__lab.run.cond ? q.bottom > b + 3 : q.top > b - 14; }).length : 0, tx: document.querySelector('.ec-drawer .ec-line.ec-cl').textContent.trim() }; });
         const d0 = await D(); await ev(page, () => { document.querySelector('.ec-drawer .ec-grid').scrollTop = 9999; }); await sleep(150); const d1 = await D(); await tap(page, '.ec-drawer .ec-x'); await sleep(500);
         got.push({ n, bag: b0, bagEnd: b1.tx, sell: d0, sellEnd: d1.tx, ok: b0.tx === (b0.hid && !b0.cut ? say(b0.hid) : '') && b0.fits && !b1.tx && d0.tx === (d0.hid ? say(d0.hid) : '') && !d1.tx });
       }
@@ -484,11 +485,11 @@ for (const [w, h] of SIZES) {
       record(13, sz, pv.join() === '上一步' && st1 && (!q0.length || heard.includes(`『${a0.split(/[，。,]/)[0]}』啊。來，看這張。`)), `算命：第二題的鈕「${pv.join('」「')}」、按了回到停住那一頁；答「${a0}」→ 阿姨${/『.*?』啊。來，看這張。/.exec(heard) || '（沒接）'}`); await back();
       // 唱片醫生：能做兩件的時候先講；做完一件寫剩幾件；那一排捲到右邊再點不會跳回最左邊
       await market(page, 15, { tiles: ['doctor', 'snack'], left: 3, first: false, money: 30000, extra: 10 });
-      await ev(page, () => { const r = window.__lab.run, C = window.DipLabContent; r.wear = r.wear || {}; r.bag.filter(id => !C.cards[id].tier).forEach(id => { r.wear[id] = { n: 1, g: 2 }; }); }); await enter(page, 'doctor');
+      await ev(page, () => { const r = window.__lab.run, C = window.DipLabContent; const L = r.bag.filter(id => !C.cards[id].tier); if (r.cond) { L.forEach(id => { r.cond.c[id] = { h: 3, w: 0 }; }); r.fresh = []; r.fresh0 = L.slice(0, 2); } else { r.wear = r.wear || {}; L.forEach(id => { r.wear[id] = { n: 1, g: 2 }; }); } }); await enter(page, 'doctor');
       const mx = await ev(page, () => window.__lab.run.pending.cur.max), L0 = await ev(page, () => (document.querySelector('.st-pay') || {}).textContent || '');
       await ev(page, () => { const w = document.querySelector('.st-drow'); w.scrollLeft = w.scrollWidth; }); await sleep(250); const s0 = await ev(page, () => document.querySelector('.st-drow').scrollLeft); const idR = await ev(page, () => { const w = document.querySelector('.st-drow').getBoundingClientRect(); const e = [...document.querySelectorAll('.st-drow [data-doc]')].filter(x => { const b = x.getBoundingClientRect(); return b.left >= w.left && b.right <= w.right + 1; }).pop(); return e && e.getAttribute('data-doc'); });
       await tap(page, `[data-doc="${idR}"]`); await sleep(300); const s1 = await ev(page, () => document.querySelector('.st-drow').scrollLeft);
-      await tap(page, '[data-do=wash]'); await tap(page, '.st-pay'); await sleep(1100); const L1 = await ev(page, () => ({ n: (window.__lab.run.pending.cur || {}).n, foot: [...document.querySelectorAll('.lb-sheet.stall .st-foot button')].map(e => e.textContent.trim()) }));
+      await tap(page, `[data-do=${await ev(page, () => window.DipLabCond.on(window.__lab.run) ? 'mint' : 'wash')}]`); await tap(page, '.st-pay'); await sleep(1100); const L1 = await ev(page, () => ({ n: (window.__lab.run.pending.cur || {}).n, foot: [...document.querySelectorAll('.lb-sheet.stall .st-foot button')].map(e => e.textContent.trim()) }));
       record(13, sz, mx > 1 && L0 === `先點一件事（這次能做 ${mx} 件）` && s0 > 40 && Math.abs(s1 - s0) < 4 && L1.n === 1 && L1.foot.some(x => x === `不做了（剩 ${mx - 1} 件）`), `唱片醫生：「${L0}」；那一排捲到 ${Math.round(s0)}，點一張之後 ${Math.round(s1)}；做完一件「${L1.foot[0]}」`);
       // 倉庫、店裡唱盤：不花錢拿到一張／放好了，都說一句
       await market(page, 10, { tiles: ['home', 'warehouse', 'snack'], left: 4, first: false, money: 9000 });
@@ -514,7 +515,7 @@ for (const [w, h] of SIZES) {
       const id = await ev(page, () => { const r = window.__lab.run, E = window.DipLabEngine, C = window.DipLabContent; E.jumpTo(r, C, 10); const id = Object.keys(C.cards).find(x => !C.cards[x].tier && !C.cards[x].pool && !r.bag.includes(x) && ['c', 'o', 'h'].every(a => C.cards[x][a] < 5)); r.bag.push(id); r.fresh = [id]; r.wear = {}; r.wear[r.bag[0]] = { g: 2, n: 0 }; return id; });
       await market(page, 10, { tiles: ['doctor', 'snack'], left: 3, first: false, money: 5000 }); await enter(page, 'doctor');
       const fx = () => ev(page, () => { const b = document.querySelector('.st-pay'); return { fx: ((document.querySelector('.lb-sheet.stall .st-fx') || {}).textContent || '').trim(), dis: b.disabled, t: b.innerText.replace(/\s+/g, ' ').trim() }; });
-      const X = await ev(page, () => ({ no: window.DipLabContent.shop12.ui.pressNo.replace('{k}', 1), fx: window.DipLabContent.shop12.ui.pressFx.replace('{k}', 1), old: window.__lab.run.bag[0] }));
+      const X = await ev(page, () => ({ no: window.DipLabContent.shop12.ui.pressNo.replace('{k}', 1), fx: ((window.__lab.run.cond && Object.values(window.DipLabContent.cond).map(g => g && g.docPressFx).find(x => typeof x === 'string')) || window.DipLabContent.shop12.ui.pressFx).replace('{k}', 1), old: window.__lab.run.bag[0] }));
       await tap(page, `[data-doc="${id}"]`); await tap(page, '[data-do=press]'); const f0 = await fx();
       const ax = await ev(page, () => document.querySelector('.st-dax [data-axp]:not([disabled])').getAttribute('data-axp')); await tap(page, `.st-dax [data-axp="${ax}"]`); const m0 = await S(page), f1 = await fx(); await tap(page, '.st-pay'); await sleep(600);
       const m1 = await S(page), pl = await ev(page, id => window.__lab.run.plus && window.__lab.run.plus[id], id);

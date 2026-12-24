@@ -8,6 +8,8 @@
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
   font-family:var(--zh,'Noto Sans TC','PingFang TC','Heiti TC',sans-serif);color:var(--ink,#111)}
 #tutTip{z-index:49}
+html.v9c.pg-on #tut,html.v9c.pg-on #tutTip{visibility:hidden}   /* 整頁（唱片櫃、樂歷）蓋著的時候，小提示與正在上的教學都先藏，關掉再出現（pg-on：ui.js openPage／closePage） */
+html.v9c.pg-on #tut .tut-mask .lk{pointer-events:none}   /* 這塊是 pointer-events:fill，藏起來照樣吃點擊，要另外關 */
 #tut:not(.on){display:none}
 #tut .tut-mask{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #tut .tut-mask .m,#tut .tut-mask .tb{fill:#000;fill-opacity:.62}
@@ -89,6 +91,7 @@
 #tutTip .tut-tip.tap .nx{display:block}
 @media (prefers-reduced-motion:reduce){ #tutTip .tut-tip .nx{-webkit-animation:none;animation:none} }
 #tutTip .tip-ring{border-width:2px}
+#tutTip .tip-ring.sm{box-shadow:none;-webkit-animation:none;animation:none}
 
 /* 像素手指：HAND 9×9 ×3＝27px，0.9 s 點兩下循環 */
 #tut .tut-hand{position:absolute;width:27px;height:27px;pointer-events:none;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.45));

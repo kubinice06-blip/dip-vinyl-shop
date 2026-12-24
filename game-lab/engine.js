@@ -73,7 +73,7 @@
 //              take 不用 dropId、buy 不用 sellId、buyBargain 不用 sellIds——第 A 波（店主 11-16「要去櫃檯賣給老闆才能移出包包」）：給了就 'counterOnly'（run 不動）；
 //              bargainPick、收音機不會 'bagFull'。sell {cardId}：櫃檯賣給老闆，canShop（兩位客人之間）時賣一張：一般唱片半價；老闆送的、種子＝老闆收回 $0
 //              （effects {loseCard, earn: 0, reclaim:'gift'|'seed'}；從 run.gifts／run.seeds 拿掉）。sellQuote(run, content, id) -> {ok, earn, reclaim} | {ok:false, error}（同一套檢查、不改 run）。
-//              賣完包包不能少於手牌張數（CFG.handSize 5）→ 'bagMin'。bagCap()（Infinity｜n）· bagLimited() · bagFull(run)
+//              賣完包包不能少於手牌張數（CFG.handSize 5；片況的一趟＝cond.num.floor 8，見 bagKeep(run)）→ 'bagMin'。bagCap()（Infinity｜n）· bagLimited() · bagFull(run)
 //              有上限時（sim --set bagMax=8）take／buy／buyBargain／runPolicy／shopPolicy 走舊規則那條路（逐字照舊；sell 照樣可用）
 //            策略判斷「值不值得放進包包」：bagScore(content, ids)＝手牌 5 張每軸最大星的期望值三軸加總（精確解）；bagGain(run, content, id, drop?)＝收這張漲多少（負＝稀釋）
 //              runPolicy 收獎勵：挑漲最多的那張，漲不到 0.005 就不拿；shopPolicy 'smart'：舊挑法＋要漲才買、不用賣，買完 thinPolicy 瘦身
@@ -860,7 +860,7 @@
   //   v8.3 T2（dev/v8/build/MAIN.md 第四輪；NOTES-E5）：o.plain === true＝店裡的吐司（盲選拆開、委託換籤、整新完成、戰利品收下＋戰利品列那一行）用的通用效果句：
   //     不問 v8SignState、一律 ui.fx[k]（簽名＝「剋中直接讓王牌翻面」），回的物件沒有 sign 鍵。數字（{hit}{pen}{cut}）照樣照快照代。不帶 plain＝照舊（長按唱片資訊、對決）
   function v8TagInfo(src, content, k, o) {
-    const U = (content && isPlain(content.v8) && isPlain(content.v8.ui)) ? content.v8.ui : {}, name = isPlain(U.tag) && typeof U.tag[k] === 'string' ? U.tag[k] : '';
+    const U = (content && isPlain(content.v8) && isPlain(content.v8.ui)) ? content.v8.ui : {}, name = tagZh(src, content, k);
     const F = isPlain(U.fx) ? U.fx : {}; if (!TAG_KINDS.includes(k) || !name || typeof F[k] !== 'string' || !F[k]) return null;
     const V = (o && isPlain(o.v8) ? o.v8 : null) || (src && isPlain(src.v8) ? src.v8 : null) || {}, T = isPlain(V.tag) && isPlain(V.tag[k]) ? V.tag[k] : {};
     let fx = F[k], sign = null;
@@ -907,7 +907,7 @@
     if (!v8On(run, 'blind') || !run || !(run.pos > 0)) return null;
     const X = isPlain(run.v8.blind) ? run.v8.blind : {};
     if (run.pos < Math.max(1, X.from | 0)) return null;
-    const SH = shopOf(run), skip = new Set([].concat(run.bag || [], ...Object.values(SH.bins || {}).filter(Array.isArray), SH.bargain || []));
+    const SH = shopOf(run), skip = new Set([].concat(run.bag || [], ...Object.values(SH.bins || {}).filter(Array.isArray), SH.bargain || [], condOut(run)));
     skip.hard = skip;
     const th0 = wcTh(content, run.pos, 'good', run.tier), pool = v8BlindPool(content, th0), price = Math.max(0, X.price | 0);
     // v9 天賦「盲選有底」（dev/v9/SPEC.md 3-2；NOTES-TAL）：第一包先從本命唱片裡挑（同一個鍵、同一條抽法；favPick：這一位那一級沒有本命唱片就往下一級找）；
@@ -1048,7 +1048,7 @@
     // 不放：包包、這一輪這一檔（lot 每一箱）、現在架上、特價箱、現在那包盲選、各派王牌與這一趟的王牌（候選池已經扣掉頂點與王牌）
     const SH = shopOf(run), L = SH.lot;
     const skip = new Set([].concat(run.bag || [], ...Object.values(SH.bins || {}).filter(Array.isArray), SH.bargain || [],
-      ...(L && isPlain(L.bins) ? Object.values(L.bins).filter(Array.isArray) : []), blindIds(SH.blind), run.aceId ? [run.aceId] : [], SH.radio && SH.radio.id ? [SH.radio.id] : []));
+      ...(L && isPlain(L.bins) ? Object.values(L.bins).filter(Array.isArray) : []), blindIds(SH.blind), run.aceId ? [run.aceId] : [], SH.radio && SH.radio.id ? [SH.radio.id] : [], condOut(run)));
     skip.hard = skip;
     const likes = ((REG[who] && REG[who].likes) || []).map(x => String(x).replace(/^c-/, '')).filter(b => V8_ASK_BINS.includes(b));
     const has = b => v8AskPool(content, b).some(c => !skip.has(c.id));
@@ -1148,11 +1148,11 @@
   // 包包裡能換籤的（不是王牌、不是同一種籤；有別的籤的可以，畫面先問）
   const askSwapIds = (run, content, k) => uniq((run.bag || []).filter(id => cardOf(content, id) && !tagAce(run, content, id) && tagOf(run, id) !== k));
   // 委託的字（畫面、e2e 用）：熟客自己的講法（C.v8.ui.askBy[who]），{dec}{bin}{ini}{name}{tag}{album} 代好
-  function askLines(content, A) {
+  function askLines(content, A, run) {
     const U = ((content.v8 || {}).ui) || {}, By = isPlain(U.askBy) && isPlain(U.askBy[A.who]) ? U.askBy[A.who] : {}, c = cardOf(content, A.id) || {};
-    const R = isPlain(content.regulars) && content.regulars[A.who] ? content.regulars[A.who] : {}, tagZh = (isPlain(U.tag) && U.tag[A.k]) || A.k;
+    const R = isPlain(content.regulars) && content.regulars[A.who] ? content.regulars[A.who] : {}, tagTx = tagZh(run, content, A.k) || A.k;
     const dec = String(U.blindDec || '{n} 年代').replace('{n}', v8Dec(c.year)), bin = ((content.bins || {})[A.bin] || {}).zh || '';
-    const fill = s => typeof s === 'string' ? s.replace(/\{dec\}/g, dec).replace(/\{bin\}/g, bin).replace(/\{ini\}/g, v8Ini(c.artist)).replace(/\{name\}/g, R.name || '').replace(/\{tag\}/g, tagZh).replace(/\{album\}/g, c.album || '') : '';
+    const fill = s => typeof s === 'string' ? s.replace(/\{dec\}/g, dec).replace(/\{bin\}/g, bin).replace(/\{ini\}/g, v8Ini(c.artist)).replace(/\{name\}/g, R.name || '').replace(/\{tag\}/g, tagTx).replace(/\{album\}/g, c.album || '') : '';
     const out = {};
     //   v8.2 S1（NOTES-E4）：三段由寬到窄＝open（試聽＋年代；靜音／沒有試聽改用 openMute：只有年代）→ hint（哪一箱）→ ini（名字開頭）；bar0＝細條還沒聽到哪一箱時的寫法
     for (const k of ['open', 'openMute', 'hint', 'ini', 'got', 'thanks', 'kept', 'lapse']) out[k] = fill(By[k]);
@@ -1168,7 +1168,7 @@
     const SH = run.shop || {}, onShelf = isPlain(SH.bins) ? Object.keys(SH.bins).find(k => Array.isArray(SH.bins[k]) && SH.bins[k].includes(A.id)) || null : null;
     const live = A.round === (run.round || roundOf(run.pos)) && (A.state === 'open' || A.state === 'got');
     const out = { round: A.round, pos: A.pos, who: A.who, name: R.name || '', id: A.id, bin: A.bin, binZh: ((content.bins || {})[A.bin] || {}).zh || '', dec: v8Dec(c.year), decade: (c.year | 0) - ((c.year | 0) % 10),
-      ini: v8Ini(c.artist), k: A.k, tagZh: (isPlain(U.tag) && U.tag[A.k]) || A.k, state: A.state, live, onShelf: A.state === 'open' ? onShelf : null, price: priceOf(content, c), lines: askLines(content, A) };
+      ini: v8Ini(c.artist), k: A.k, tagZh: tagZh(run, content, A.k) || A.k, state: A.state, live, onShelf: A.state === 'open' ? onShelf : null, price: priceOf(content, c), lines: askLines(content, A, run) };
     if (A.state === 'got') { out.paid = A.paid | 0; out.swap = askSwapIds(run, content, A.k); }
     //   v8.3 T6（NOTES-E5）：像的那幾張（這件委託出題時挑的；舊存檔／like 關＝沒有這個鍵）：[{id, by:'dec'（同年代、不同開頭）|'near'（相鄰年代、不同開頭）|'ini'（同開頭、不同年代）, onShelf（現在在哪一箱｜null）}]。
     //     畫面不標它們（規格：抽屜不貼「委託」籤）；給 e2e／策略認
@@ -1180,7 +1180,7 @@
   function askKeepCore(run, content) {
     const A = run.ask, id = A.id, S = run.stats, effects = [];
     if (run.bag.includes(id)) { A.state = 'kept'; delete A.kv; v8Stats(run).askKept++; return effects; }   // 主線驗收：got 期間同一張從別的路進了包包（自動打才會），不重複放
-    run.bag.push(id); S.bought.push(id); run.taken++;
+    run.bag.push(id); S.bought.push(id); run.taken++; if (condOn(run)) condEnter(run, content, id, 'buy');
     if (!Array.isArray(run.entered)) run.entered = []; if (!run.entered.includes(id)) run.entered.push(id);
     if (isPlain(A.kv) && v7On(run, 'a3')) {
       const c0 = cardOf(content, id), old = plusOf(run, id);
@@ -2598,6 +2598,7 @@
     }
     // 第 I 波 I-2：opts.wear＝這場算耐聽（主線、上場制那幾輪、這一位第一場）→ 出牌次數記在 p.plays；opts.lineup＝上場制（手牌＝上場那幾張；畫面不播滑入）。沒有就不加欄位
     if (opts.wear) { st.p.plays = {}; st.wearOn = true; }
+    if (opts.cond) { st.p.plays = {}; st.condOn = true; }        // 片況（run.cond）：主線每一場都記，打贏才算（finishFight → condRecord）；畫面看 condOn 決定要不要寫「這場出過就壞」
     if (opts.lineup) st.lineup = true;
     // v9 整包輪流（duel.deck）：st.deck＝出掉的那張放回卡池底、再從卡池頂抽一張（resolveTurn）；有劇本的那場不寫。沒有＝丟過的另外放、牌堆空了才洗回來（舊規則）
     if (opts.deck && !sc) st.deck = true;
@@ -3511,7 +3512,7 @@
     v7HidCut(E, eSide.i);                                              // v7 蓋一張：蓋著的那格跟著挪（出掉的就是它＝沒有了；沒有這一欄＝什麼都不做）
     if (act.ace) P.aceUsed = true;
     else {
-      if (st.wearOn && P.plays && pPlay.card) P.plays[pPlay.card.id] = (P.plays[pPlay.card.id] | 0) + 1;   // 第 I 波耐聽：非王牌出一次＝1 格
+      if ((st.wearOn || st.condOn) && P.plays && pPlay.card) P.plays[pPlay.card.id] = (P.plays[pPlay.card.id] | 0) + 1;   // 第 I 波耐聽：非王牌出一次＝1 格
       if (st.deck) {                                             // v9 整包輪流：先放回卡池底、再從卡池頂抽一張（卡池空的＝就是它自己回來；不取亂數）
         P.draw.push(P.hand[act.i]); P.hand[act.i] = P.draw.shift();
         events.push({ t: 'draw', i: act.i, card: P.hand[act.i], reshuffled: false });
@@ -4455,7 +4456,9 @@
     // 第 I 波 I-2 上場＋耐聽（o.lineup／o.wear；沒給＝content 的 on，兩個一起開關）：關著＝一個欄位都不多（逐字現況）。lineupFrom：o.lineupFrom（sim）＞新帳號第一趟（o.firstRun）11＞6
     // v9 整包輪流（duel.deck；見 deckOn 那一段）：這一趟的 v9 快照先算好（寫進 run.v9 在後面那一段，鍵的順序不變）。開著＝沒有上場制（不挑五張、沒有替補），v7 的 b2 休息、b3 挑五張也不進快照
     const V9 = v9Of(content, o), DECK = !!(V9 && V9.duel && V9.duel.rules.deck === true);
-    const LU = !DECK && (o.lineup != null ? !!o.lineup : !!luCfg(content).on), WR = o.wear != null ? !!o.wear : !!wearCfg(content).on;
+    // 片況（content.cond；整包輪流的一趟才有）：有片況＝沒有聽膩（run.wear 不寫）。o.cond false（網址 ?cond=0、sim --cond off）＝照舊用聽膩
+    const CD = DECK && o.cond !== false && !!condCfg(content);
+    const LU = !DECK && (o.lineup != null ? !!o.lineup : !!luCfg(content).on), WR = !CD && (o.wear != null ? !!o.wear : !!wearCfg(content).on);
     // v7：這一趟的快照先算好（下面上場制要讀 b3；寫進 run.v7 在後面那一段，鍵的順序不變）。序章那一趟＝null（照舊規則；o.v7Prologue＝sim 量測用）
     const V7 = v7ForDeck(!prologue || o.v7Prologue === true ? v7Of(content, o) : null, DECK, content);
     if (LU || WR) {
@@ -4475,6 +4478,7 @@
       if (LU && run.lineupFrom <= PER_ROUND) run.lineupDue = true;
       if ((LU && run.lineupFrom <= PER_ROUND) || (WR && Number.isInteger(run.wearFrom) && run.wearFrom <= PER_ROUND)) run.rested = run.bag.slice();
     }
+    if (CD) { run.cond = condNew(content); for (const id of run.bag) if (gifts.includes(id)) condGift(run, content, id); else condAdd(run, id, 'own'); }   // 片況：老闆送的有新有舊（condGift）、從唱片櫃帶來的＝全新
     if (DECK) run.fresh = [];                                    // 整包輪流：這一輪新拿到的（唱片醫生的重壓、整新要看；上場制那一趟是 run.lineupFresh）
     if (DECK && Number.isInteger(o.tableSwap) && o.tableSwap > 0) run.tableSwap = o.tableSwap;   // 樂歷 Lv 3（talentArgs）：每場開打可以換掉台上幾張（1）；沒給＝不多這個欄位
     if (o.fac && facCfg(content)) {                              // 第 D 波棒二三流派（?fac=1；畫面 createRun 傳 fac:true）：存在 run 裡、續玩照 run（R-F9）。trialNodes 給錄音室試錄（第 I 波 I-3a）
@@ -4540,7 +4544,7 @@
     const rk = span(EC.relicStock, ECON.relicStock);
     SH.relics = rp.slice(0, CT ? rp.length : Math.min(rk, rp.length));
     swapReset(run);                                    // v9 天賦「換一批」：新的一輪回滿（沒帶這一格＝什麼都不做、run 不多鍵）
-    const bp = (((content.bargain || {}).pool) || []).filter(id => cardOf(content, id) && !run.bag.includes(id));
+    const bp = condBin(run, (((content.bargain || {}).pool) || []).filter(id => cardOf(content, id) && !run.bag.includes(id)));   // condBin：片況的一趟扣掉不再進貨的
     shuffle(bp, st);
     // 每色 2 張；「色」＝bargainLane（峰值那軸、並列取後面那軸；店主 11-16 換牌）。舊 9 張沒有並列 → 跟舊的 topAttr 分堆逐張相同
     const by = { c: [], o: [], h: [] };
@@ -4556,7 +4560,7 @@
       for (const a of ATTRS) if (by[a][0]) out.push(by[a][0]);
       for (let k = 1; k < 4; k++) out.push(by[TL][k]);
     }
-    SH.bargain = out;
+    SH.bargain = condShelf(run, out);                  // 片況：老闆找回來那張擺第一格（沒有＝原本那一箱）
     if (LT.on) { SH.lot = drawLot(run, content, LT); shelve(run, content); }
     else if (SH.lot) delete SH.lot;                    // lot 關（sim --lot off、緊急關閉）：沒有檔
     return SH;
@@ -4599,7 +4603,7 @@
   // 今天的箱子迴圈（restock 拆出來，一行不改；定稿 E2）：每一區從 bins.js 的 pool 抽 FEATURE 2–3／其他 4–6 張、全店不重複。回 {key: [ids]}
   function stockBins(run, content, st) {
     const EC = econ(content);
-    const taken = new Set([content.aces && content.aces[run.ace], ...run.bag, ...bargainIds(content)].filter(Boolean));
+    const taken = new Set([content.aces && content.aces[run.ace], ...run.bag, ...bargainIds(content), ...condOut(run)].filter(Boolean));
     const span = (lohi, fallback) => { const lo = (lohi && lohi[0]) | 0 || fallback[0], hi = (lohi && lohi[1]) | 0 || fallback[1]; return lo + Math.floor(rng(st) * (Math.max(hi, lo) - lo + 1)); };
     const B = content.bins || {};
     const keys = SHOP_ORDER.filter(k => B[k]).concat(Object.keys(B).filter(k => !SHOP_ORDER.includes(k)).sort());
@@ -4674,7 +4678,7 @@
     const B = content.bins || {}, keys = shopKeysOf(content), Q = lotQuota(content, L);
     const first = round === 1 && !!L.firstCurated;
     const lot = { no: round, src: first ? 'cur' : 'all', bins: {}, cur: {}, gone: [], want: [], told: [] };
-    const taken = new Set([content.aces && content.aces[run.ace], run.aceId, ...(run.bag || []), ...(skip || [])].filter(Boolean));
+    const taken = new Set([content.aces && content.aces[run.ace], run.aceId, ...(run.bag || []), ...(skip || []), ...condOut(run)].filter(Boolean));
     const fb = [], src = {};
     for (const key of keys) {
       const b = B[key];
@@ -4736,7 +4740,7 @@
   function shelve(run, content) {
     const SH = run && run.shop, L = SH && SH.lot;
     if (!L || !L.bins || typeof L.bins !== 'object') return false;
-    const LT = lotCfg(content), bag = new Set(run.bag || []), gone = new Set(Array.isArray(L.gone) ? L.gone : []), radioId = SH.radio && SH.radio.id;
+    const LT = lotCfg(content), bag = new Set(run.bag || []), gone = new Set((Array.isArray(L.gone) ? L.gone : []).concat(condOut(run))), radioId = SH.radio && SH.radio.id;
     if (!L.cur || typeof L.cur !== 'object') L.cur = {};
     const bins = {};
     // v9 天賦「老闆幫你留」：本命箱每位客人多擺 n 張（沒帶這一格＝fkeep null＝每一箱照原本的張數）
@@ -4786,7 +4790,7 @@
   function lotLeft(run, key) {
     const SH = run && run.shop, L = SH && SH.lot;
     if (!L || !L.bins || !Array.isArray(L.bins[key])) return 0;
-    const bag = new Set(run.bag || []), gone = new Set(Array.isArray(L.gone) ? L.gone : []), rid = SH.radio && SH.radio.id;
+    const bag = new Set(run.bag || []), gone = new Set((Array.isArray(L.gone) ? L.gone : []).concat(condOut(run))), rid = SH.radio && SH.radio.id;
     return L.bins[key].filter(id => !bag.has(id) && !gone.has(id) && id !== rid).length;
   }
   // 想要清單快照：字串、去重（留第一次出現的位置）、留最後 200 張
@@ -4875,6 +4879,7 @@
     let fresh = {};
     if (miss.length) {
       const tmp = { seedKey: run.seedKey, runNo: run.runNo, round: run.round, ace: run.ace, bag: bag.slice(), relics: (run.relics || []).slice(), want: [] };
+      if (condOn(run)) tmp.cond = run.cond;
       fresh = restock(tmp, content).bins;
     }
     const have = new Set(keys.filter(k => !miss.includes(k)).flatMap(k => SH.bins[k]));
@@ -5000,8 +5005,9 @@
     const flip = enc && o.v7 !== false && v7On(run, 'a4') && isPlain(run.v7.flip) ? run.v7.flip : null;
     // 第 I 波 I-2：上場制那幾輪＝包包換成這一輪上場那幾張（lineupOf）；耐聽開著＝唱片換成聽膩後的拷貝（wornCard；主線、切磋、說情重打都吃）；
     //   o.wear＝這場要記出牌次數（startFight 決定：上場制那幾輪、這一位第一場；切磋不給＝不耗耐聽）
-    const lu = !prologue && lineupOn(run) && luRound(run), wr = !prologue && wearOn(run);
+    const lu = !prologue && lineupOn(run) && luRound(run), cd = !prologue && condOn(run), wr = !prologue && (wearOn(run) || cd);
     if (wr && o.wear) opts.wear = true;
+    if (cd && o.v9 !== false) opts.cond = true;                  // 片況：主線每一場都記出牌次數（說情重打也記，打贏才算）；切磋（o.v9 false）星照扣、不記
     if (lu) opts.lineup = true;
     // v10：第一位客人開場，台上就是開局那五張（老闆送的；這一趟自己帶了幾張＝你帶的＋老闆送的）。只排第一批抽到的，之後照舊輪；切磋、說情重打以外的位數照舊洗
     if (!prologue && v10 && o.v9 !== false && deckOn(run) && Number.isInteger(AS10.openAt) && run.pos === AS10.openAt) opts.openIds = [].concat(run.seeds || [], run.gifts || []).filter(id => run.bag.includes(id));
@@ -5123,6 +5129,8 @@
     if (run.v9demo === 0 && Number.isInteger(duel.v9demo)) run.v9demo = duel.v9demo > 0 ? duel.v9demo : -1;   // v9 對決線 demo：那一位打完了＝記下演在第幾手（沒機會演＝−1），之後不再演
     // 第 I 波 I-2 耐聽：這場要算（duel.wearOn）＝出牌次數先記進 run.wear（在領獎、換輪之前）；新聽膩的給領獎畫面（out.effects {t:'worn', id, n}；還在領獎＝pending.worn 也記一份，重新整理照畫）
     const worn = duel.wearOn && duel.p.plays && wearOn(run) ? wearRecord(run, content, duel.p.plays) : null;
+    // 片況：打贏的那一場才耗（輸了重打、先回店裡準備、序章、切磋都不算）；在領獎之前算＝壞掉的已經離開背包。畫面讀 out.cond｜pending.cond（領獎小字）與 run.cond.news（播壞小卡，演完 condSeen）
+    const cnd = win && !prologue && duel.condOn && condOn(run) ? condRecord(run, content, duel.p.plays) : null;
     const pleaUp = run.pleaUp | 0; if ('pleaUp' in run) delete run.pleaUp;   // 第 D 波棒三「老客人的面子」這場加了幾（choose retry 記；打完就清）
     let earn = 0, heal = 0, ups = 0, aceWon = null, aceFirst = false, aceNew = false, aceUnlock = null, extra = null, lowHeal = 0, deepHeal = 0, rackUp = null;
     if (duel.p.fac && duel.stats.fac) { if (!S.fac || typeof S.fac !== 'object') S.fac = {}; S.fac.fights = (S.fac.fights | 0) + 1; for (const k of Object.keys(duel.stats.fac)) S.fac[k] = (S.fac[k] | 0) + duel.stats.fac[k]; }   // 第 D 波棒二：一趟的派別觸發累計（run.stats.fac；sim、上線後記）
@@ -5183,7 +5191,7 @@
         if (cls === 'boss' && W.chest.on) {
           extra = chestRow(run, content, duel, met, pos, dareWon); extra.kind = 'chest'; cards = extra.cards;
           if (dareWon) { wcEarn(run, 'dare', W.chest.dareCash); wcStats(run).dareWon++; extra.dareCash = W.chest.dareCash; }
-        } else if (cls !== 'boss' && W.loot.on) { extra = favLoot(run, content, lootRow(run, content, duel, met, pos, cls, earn), pos); extra.kind = 'loot'; cards = extra.cards; }   // favLoot＝v9 天賦「多看一張」（沒帶＝原樣回來）
+        } else if (cls !== 'boss' && W.loot.on) { extra = favLoot(run, content, lootRow(run, content, condDeck(run, duel), met, pos, cls, earn), pos); extra.kind = 'loot'; cards = extra.cards; }   // favLoot＝v9 天賦「多看一張」（沒帶＝原樣回來）
         // 客人掉落（SPEC 從唱片櫃挑牌開局 §1 裁定 6、7）：獎勵候選＝他這一場真的丟過的（trialDeck 換牌、加星後那一副；王牌不掉）；沒拿的也記，給一趟留一張
         //   第 C 波開著：＝戰利品列／寶箱翻出來的那幾張（SPEC-C §6「從抽到或對方掉落的專輯裡帶走 1 片」）
         if (!Array.isArray(run.drops)) run.drops = [];
@@ -5208,6 +5216,7 @@
         if (extra && Array.isArray(extra.fav) && extra.fav.length) run.pending.fav = extra.fav.slice();   // v9 天賦「多看一張」：多的那幾張（畫面標出來；沒有＝不多這個鍵）
         // v8 唱片籤（dev/v8/SPEC.md §2.3）：戰利品列／藏家寶箱有 p 的機率其中一張帶籤（pending.tags＝{卡 id: 籤}；翻開才看得到＝畫面管）；這一趟第一列必有（序章那場不算：上面 prologue 那支不走這裡）
         if (extra) { const tg = v8RowTag(run, cards.filter(id => !tagAce(run, content, id)), extra.kind, pos); if (tg) run.pending.tags = tg; }
+        if (cnd) run.pending.cond = clone(cnd);                  // 片況：這場變差的、壞掉的、老闆補的（重新整理照畫）
       }
       settle(run, content);
     } else {
@@ -5243,6 +5252,7 @@
     const out = { win, by: duel.over.by, enemyId, met, offer: run.pending, over: run.over, earn, pos, cls, heal, levelUps: ups, aceWon, aceFirst, aceNew, aceUnlock };
     if (growCfg(content) && duel.apexMode && !prologue) out.aceXp = win && duel.stats && duel.stats.apexAt > 0 ? 1 : 0;   // v6 第 3 段王牌養成：這張王牌有發動、這場打贏＝1 點（畫面記進存檔；序章、切磋不算）
     if (worn) out.effects = worn.map(x => ({ t: 'worn', id: x.id, n: x.n }));
+    if (cnd) out.cond = cnd;
     if (rackUp) out.effects = (out.effects || []).concat([rackUp]);   // v6 第 4 段 gear2 唱片架：{t:'rack', n:1, k:加到第幾, max}（C.gear2.ui.rackUp）
     if (duel.p.enc) out.encCarry = encCarry;
     if (extra) out.packetCash = extra.packet && extra.packet.kind === 'cash' ? extra.packet.n : 0;   // 第 C 波：紅包那筆（已入帳；畫面 cashAfter 起點要扣回、再演第二段）
@@ -5290,6 +5300,7 @@
       run.order = roundOrder(content, run.seedKey, run.runNo, run.round, prev);
       run.retryLeft = trialCfg(content, run.tier).retry;
       if (run.unlock) run.bossCard = bossCardFor(run, content);   // 解鎖制：新一輪的藏家帶哪張（上一輪收到的已經算進 run.acesWon）
+      if (condOn(run)) condRound(run, content);                  // 片況：老闆這一輪有沒有找到一張播壞的（補貨之前：要擺進特價區）
       restock(run, content);
       // 第 C 波（SPEC-C §3.4）：上一輪的踢館帖、算命作廢；攤位在換輪（補貨、一檔貨換檔）之後、這一輪第 1 位之前
       if (run.dare && run.dare.round < run.round) run.dare = null;
@@ -5315,6 +5326,7 @@
     run.retryLeft = trialCfg(content, run.tier).retry;
     if (!Number.isInteger(run.hp) || run.hp < 1) run.hp = run.maxHp;
     if (run.unlock) run.bossCard = bossCardFor(run, content);
+    if (condOn(run)) condRound(run, content);
     restock(run, content);
     if (run.shop && run.shop.lot) for (let i = 0; i < run.idx; i++) shelve(run, content);   // 一檔貨：沒買東西時＝正常走到這一位的架子
     if (lineupOn(run) || wearOn(run) || deckOn(run)) luNewRound(run, content, { noRest: true });   // 第 I 波 I-2：上場制那幾輪＝lineupDue（來客畫面開面板）；跳的不算坐板凳
@@ -5393,6 +5405,7 @@
   function bargainPriceIn(run, content, id) {
     const R = run && run.shop && run.shop.radio;
     if (R && R.id === id) return priceOf(content, id);
+    if (condFind(run) === id) return priceOf(content, id);      // 片況：找回來那張照原價
     return bargainPriceOf(content, id);
   }
   // 收音機轉頻率（v5 第六項第二期）：抽卡池（見檔頭契約）；頻率八格＝content.tunes.order（沒給時用主站 ORDER）
@@ -5400,7 +5413,7 @@
   const tuneCells = content => ((content && content.tunes && Array.isArray(content.tunes.order) && content.tunes.order.length) ? content.tunes.order : TUNE_CELLS);
   function radioPool(run, content, cell) {
     if (!run || !tuneCells(content).includes(cell)) return [];
-    const SH = shopOf(run), bag = new Set(run.bag || []);
+    const SH = shopOf(run), bag = new Set((run.bag || []).concat(condOut(run)));
     const shelf = new Set([].concat(...Object.values(SH.bins || {}).filter(Array.isArray), SH.bargain || [], bargainIds(content)));
     return radioBase(content, cell).filter(c => !bag.has(c.id) && !shelf.has(c.id)).map(c => c.id);
   }
@@ -5437,7 +5450,7 @@
     return !!(run && id && Array.isArray(run.seeds) && run.seeds.includes(id));
   }
   // 櫃檯賣給老闆（第 A 波 5，店主 11-16「要去櫃檯賣給老闆才能移出包包，也是在局中備戰時發生，就是 Monster Train 的方式」）：
-  //   移出包包只有這一條（choose sell）。兩位客人之間（canShop）；包包裡；賣完至少留 5 張（bagFloor，'bagMin'）。
+  //   移出包包只有這一條（choose sell）。兩位客人之間（canShop）；包包裡；賣完至少留 5 張（片況的一趟 8 張；bagFloor，'bagMin'）。
   //   一般唱片半價（sellValue；特價箱的照特價算）；老闆送的（isGift）、從唱片櫃帶來的種子（isSeed）也可以交給老闆：老闆收回、$0（reclaim 'gift'｜'seed'）。
   //   回 {ok:true, earn, reclaim:null|'gift'|'seed', found} | {ok:false, error}（不改 run；畫面列「賣給老闆 $400」「交還老闆」用，choose sell 走同一套）
   //   第 C 波（SPEC-C §3.3 sellCore，CRITIQUE 1.5／2.1）：拆成「時機（canShop）＋sellCore（規則）」；撿來的（run.found）賣回 min(半價, $400)＝跟「不收」一樣，found:true
@@ -5452,6 +5465,10 @@
     const reclaim = isSeed(run, content, id) ? 'seed' : isGift(run, content, id) ? 'gift' : null;
     const found = !reclaim && Array.isArray(run.found) && run.found.includes(id), half = sellValue(content, cardOf(content, id));
     const out = { ok: true, earn: reclaim ? 0 : found ? Math.min(half, wcCfg(content).loot.skipCash) : half, reclaim, found };
+    if (condOn(run)) {                                             // 片況：有雜音的、洗過的，老闆最多出 sellCap（low＝被這一條壓低了，畫面要講）
+      const q = condOf(run, id), cap = Math.max(0, run.cond.k.sellCap | 0); out.cond = q.g;
+      if (condWorse(run, id) && out.earn > cap) { out.earn = cap; out.low = true; }
+    }
     const tg = tagOf(run, id); if (tg) out.tag = tg;                // v8 唱片籤：這張帶的籤（賣掉就沒了；畫面「賣給老闆」那頁照畫）。價錢不因籤改（既有價格不動）
     return out;
   }
@@ -5490,6 +5507,7 @@
   function keepCandidates(run, content, owned) {
     if (!run) return [];
     const has = ownedFn(owned), bought = new Set((run.stats && run.stats.bought) || []);
+    if (condOn(run)) for (const id of run.cond.free || []) bought.delete(id);   // 片況：本來不是買的，播壞了花錢買回來＝還是能帶走
     return uniq([].concat((run.entered || []).filter(id => !bought.has(id)), run.drops || [])).filter(id => canSeed(content, id) && !has(id));
   }
   function keepOne(run, content, id, owned) {
@@ -5511,7 +5529,9 @@
   const bagLimited = () => Number.isFinite(bagCap());
   const bagFull = run => !!run && Array.isArray(run.bag) && run.bag.length >= bagCap();
   // 賣回之後包包最少留幾張：手牌 5 張要補得滿（CFG.handSize）；本來就不到的（理論上不會：開局 7 張）不能再少
-  const bagFloor = run => Math.min(CFG.handSize, (run.bag || []).length);
+  // 背包最少留幾張（賣、寄賣都擋）：台上固定五張；片況的一趟留 8 張（cond.num.floor）——賣到只剩最強的五張，台上永遠同一批，整包輪流跟片況都碰不到他
+  const bagKeep = run => (condOn(run) && run.cond.k.floor > CFG.handSize ? run.cond.k.floor : CFG.handSize);
+  const bagFloor = run => Math.min(bagKeep(run), (run.bag || []).length);
   function canShop(run) { return !!run && !run.over && !run.pending && !run.duel && run.prologue !== 'pending' && !!shopOf(run).bargainPicked; }
   // 特價箱免費挑三張：只在第 1 位之前（裁定 4；之後每輪補貨、要買）
   function canBargainPick(run) { return !!run && !shopOf(run).bargainPicked && !run.duel && !run.over && run.pos === (run.cpFrom || 1); }   // 中繼點開局：第 N 位之前
@@ -5554,10 +5574,12 @@
     const old = Array.isArray(run.gifts) ? run.gifts : (G[from] || []);
     const slots = run.bag.map((id, k) => old.includes(id) ? k : -1).filter(k => k >= 0);
     const rest = run.bag.filter((id, k) => !slots.includes(k));
-    const next = uniq((G[tier] || []).filter(id => cardOf(content, id) && !rest.includes(id))).slice(0, slots.length);
+    const need = slots.length + (condOn(run) ? run.cond.gs | 0 : 0);   // 片況的一趟：上次換派少給的（那張玩家自己買了，老闆就少送一張），換回來補上；原本來回一趟就永遠少一張
+    const next = uniq((G[tier] || []).filter(id => cardOf(content, id) && !rest.includes(id))).slice(0, need);
     const lost = slots.map(k => run.bag[k]);
     let j = 0; const bag = [];
     run.bag.forEach((id, k) => { if (!slots.includes(k)) bag.push(id); else if (j < next.length) bag.push(next[j++]); });   // 原位換；不夠的格子拿掉
+    if (condOn(run)) { while (j < next.length) bag.push(next[j++]); if (need > next.length) run.cond.gs = need - next.length; else delete run.cond.gs; }
     const fromId = want != null || run.aceId != null ? apexAceId(run, content) : null;
     const bag0 = run.bag.slice(), lu0 = Array.isArray(run.lineup) ? run.lineup.slice() : null, bn0 = Array.isArray(run.bench) ? run.bench.slice() : [];
     run.bag = bag; run.ace = tier; run.gifts = next.slice();
@@ -5565,6 +5587,10 @@
     //   上場或替補有人被換掉：還在這一趟第 1 位開打前（canSwitchAce）＝整組重挑（lineup null、lineupDue；來客畫面重開上場面板）。上場制／耐聽關著一行不走
     if (lineupOn(run) || wearOn(run) || deckOn(run)) {
       luBagSync(run, content, bag0);
+      if (condOn(run)) {                                       // 換來的五張照那一派的片況；換掉的是老闆收回去，不是賣掉：這一趟照樣會進貨（還沒開打，沒播過也沒洗過，不會有「賣掉再買回全新」）
+        for (const id of next) condGift(run, content, id);
+        run.cond.out = run.cond.out.filter(id => !lost.includes(id));
+      }
       if (lineupOn(run) && luRound(run) && (lu0 && lu0.some(id => !bag.includes(id)) || bn0.some(id => !bag.includes(id)))) { run.lineup = null; run.bench = []; run.lineupDue = true; }
     }
     if (run.fac) {                                             // 第 D 波棒二：換派＝本派選項清空（第 1 位開打前，本來就空）；棒三：派樹換新派的（o.facTal＝新派的 treeArgs；沒給＝空）
@@ -5703,7 +5729,7 @@
   }
   const wcKey = (run, s) => run.seedKey + '#' + run.runNo + '#' + s;
   // 一趟裡不重複：包包＋路上出現過的＋extra（這次已抽的）都先扣；.hard＝包包＋extra（wcPick 不夠時也不放回）
-  const wcSkip = (run, extra) => { const s = new Set([].concat(run.bag || [], run.road || [], extra || [])); s.hard = new Set([].concat(run.bag || [], extra || [])); return s; };
+  const wcSkip = (run, extra) => { const o = condOut(run), s = new Set([].concat(run.bag || [], run.road || [], extra || [], o)); s.hard = new Set([].concat(run.bag || [], extra || [], o)); return s; };
   function wcRoad(run, ids) {
     if (!Array.isArray(run.road)) run.road = [];
     const S = wcStats(run);
@@ -5774,7 +5800,7 @@
     const n = Math.max(0, v9Num(run, 'tal.nodes.peek.n', 0) | 0), T = talStats(run), lv = v9Get(run, 'tal.nodes.peek.pool', 'power');
     const th0 = wcTh(content, pos, TAL_PEEK_POOL.includes(lv) ? lv : 'power', run.tier), key = wcKey(run, 'loot#' + pos) + '#fav', fav = [];
     //   先挑這一趟路上還沒出現過的（包包、路上、這一列都扣）；都出現過了才放回路上出現過的（包包與這一列永遠不放回）
-    for (const base of [[].concat(run.bag || [], run.road || [], row.cards), [].concat(run.bag || [], row.cards)]) {
+    for (const base of [[].concat(run.bag || [], run.road || [], row.cards, condOut(run)), [].concat(run.bag || [], row.cards, condOut(run))]) {
       const sk = new Set(base.concat(fav));
       while (fav.length < n) { const id = favPick(run, content, wcPool(content, 0), th0, key, sk); if (!id) break; fav.push(id); sk.add(id); }
     }
@@ -5800,7 +5826,7 @@
     const X = wcCfg(content).chest, key = wcKey(run, 'chest#' + pos);
     met = met || [];
     const n = dare ? X.dareN : X.n;
-    const deck = uniq(((duel && duel.e && duel.e.deckIds) || []).filter(id => content.cards[id] && !content.cards[id].tier && !run.bag.includes(id)));
+    const deck = uniq(((duel && duel.e && duel.e.deckIds) || []).filter(id => content.cards[id] && !content.cards[id].tier && !run.bag.includes(id) && !condJust(run).includes(id)));   // 片況：這一場剛播壞的不會又掉一張
     const h = id => hash01(key + '#d#' + id);
     const left = deck.slice().sort((a, b) => (met.includes(a) ? 1 : 0) - (met.includes(b) ? 1 : 0) || h(a) - h(b));   // 沒出過的先
     const kinds = [];
@@ -6135,6 +6161,7 @@
       case 'consign':
         if (a === 'consign') {
           if (!run.bag.includes(ch.cardId) || run.bag.length - 1 < bagFloor(run) || isGift(run, content, ch.cardId) || isSeed(run, content, ch.cardId)) return 'badConsign';
+          if (condWorse(run, ch.cardId)) return 'badCond';         // 片況：有雜音的、洗過的不收
           run.bag.splice(run.bag.indexOf(ch.cardId), 1);
           if (Array.isArray(run.found) && run.found.includes(ch.cardId)) run.found.splice(run.found.indexOf(ch.cardId), 1);
           run.consign = { card: ch.cardId, due: run.round + ST.consignRounds }; S.consign++; effects.push({ loseCard: ch.cardId, consign: true });
@@ -6271,6 +6298,7 @@
     const c = cardOf(content, id); if (!c || !run) return c;
     const pl = plusOf(run, id), inBag = Array.isArray(run.bag) && run.bag.includes(id);
     if (inBag) return pl ? pressCopy(c, pl, pressCap(content)) : c;
+    if (condFind(run) === id) { const L = run.cond.lost.find(x => x && x.id === id); if (L && isPlain(L.plus)) return pressCopy(c, L.plus, pressCap(content)); }   // 老闆找回來的：保留星數的戰利品照壞掉前的星
     // v143（新牌桌那一趟）：架上那個版本只有站在架子前才算；領獎、市集攤位給的是原本那個版本（原本剛好也擺在架上的，畫面寫架上的星數、收下去卻不是）
     const k = run.pending && isPlain(run.pending.kept) && isPlain(run.pending.kept[id]) ? run.pending.kept[id] : run.pending && v9On(run, 'duel.board') ? null : v7ShopKept(run, content, id);
     return k ? Object.assign({}, c, { c: Math.max(1, k.c | 0), o: Math.max(1, k.o | 0), h: Math.max(1, k.h | 0), kept: true }) : c;
@@ -6352,13 +6380,13 @@
     const V8D = v8On(run, 'doc') && v8On(run, 'tag') && isPlain(run.v8.doc) && run.v8.doc.mint === true ? run.v8.doc : null;
     if (V8D) {
       //   v8.2 S5（dev/v8/build/MAIN.md 第三輪；NOTES-E4）：候選不再是整個包包，只放「這一輪上場的五張」（v8DocLineup）＋聽膩／耐聽用過的（worn）＋這一輪新到的（lineupFresh），照這個順序
-      const lu = v8DocLineup(run, content), nw = docFresh(run);
-      cur.mint = uniq([].concat(lu, worn, nw)).filter(id => bag.includes(id) && cardOf(content, id) && !tagAce(run, content, id) && tagOf(run, id) !== 'mint');
+      const lu = v8DocLineup(run, content), nw = docFresh(run), ny = condOn(run) ? bag.filter(id => cardOf(content, id) && condOf(run, id).star > 0).sort((a, b) => condOf(run, b).i - condOf(run, a).i || peak(cardOf(content, b)) - peak(cardOf(content, a))) : [];   // 片況：有雜音的排最前面（快壞的第一、強的先；整新會一起洗乾淨）
+      cur.mint = uniq([].concat(ny, lu, worn, nw)).filter(id => bag.includes(id) && cardOf(content, id) && !tagAce(run, content, id) && (tagOf(run, id) !== 'mint' || condDirty(run, id)) && !condMinted(run, id));
       cur.mintN = Math.max(0, cur.mintN | 0); cur.mintMax = Math.max(1, V8D.max | 0); cur.mintPrice = Math.max(0, V8D.price | 0);
       //   v8.2（BUGS F；NOTES-E4）：清潔墊預設那張要有一顆亮的鈕（照畫面 docIds 的順序：聽膩的能洗 → 新到的能壓 → 能整新的）；都沒有＝照舊（最膩那張｜第一張新到的）
       //   VERIFY3 B8：「沒壓過」照 fresh 的同一條（pressFree）——戰利品／寶箱帶 v7 保留星數（run.plus keep）的新到那張也壓得了，不能用 !plusOf 跳過它
       const full = !(cur.n < cur.max), wOk = id => !full && run.money >= cur.wash, pOk = id => !full && pressFree(plusOf(run, id)) && cur.pressLeft > 0 && run.money >= cur.press, mOk = mintCan(run, cur);
-      const lit = worn.find(wOk) || fresh.find(pOk) || (mOk ? cur.mint[0] : null);
+      const lit = (mOk && ny.find(id => cur.mint.includes(id))) || worn.find(wOk) || fresh.find(pOk) || (mOk ? cur.mint[0] : null);   // 片況：清潔墊先放有雜音的
       if (lit) cur.pick = lit;
     }
     return cur;
@@ -6385,10 +6413,10 @@
     if (!(run.bag || []).includes(cardId) || !cardOf(content, cardId)) return no('notInBag');
     if (tagAce(run, content, cardId)) return no('ace');
     const from = tagOf(run, cardId);
-    if (from === 'mint') return no('minted');
+    if ((from === 'mint' && !condDirty(run, cardId)) || condMinted(run, cardId)) return no('minted');
     if (!cur.mint.includes(cardId)) return no('notOffered');         // v8.2 S5：只有上場的五張＋聽膩／新到的能整新（cur.mint）
     if (run.money < (cur.mintPrice | 0)) return no('money');
-    return { ok: true, id: cardId, from: from || null, price: cur.mintPrice | 0 };
+    return { ok: true, id: cardId, from: from === 'mint' ? null : from || null, price: cur.mintPrice | 0 };
   }
   // 市集的店裡唱盤樂歷：newStalls 開著＝fair.homeLexp（11-27 主線 +20）；關著／沒給＝stall.homeLexp（C 波、I-3a 逐字 +30）
   const mkHomeLexp = content => { const F = fairCfg(content); return nsOn(content) && F && F.homeLexp != null ? Math.max(0, F.homeLexp | 0) : Math.max(0, wcCfg(content).stall.homeLexp | 0); };
@@ -6608,14 +6636,14 @@
           const id = ch.cardId;
           if (!run.bag.includes(id) || !cardOf(content, id)) return 'notInBag';
           if (tagAce(run, content, id)) return 'ace';
-          if (tagOf(run, id) === 'mint') return 'minted';
+          if ((tagOf(run, id) === 'mint' && !condDirty(run, id)) || condMinted(run, id)) return 'minted';   // 片況：已經平整但有雜音＝還能整新（籤不變、洗乾淨）
           if (!cur.mint.includes(id)) return 'notOffered';              // v8.2 S5：候選＝上場的五張＋聽膩／新到的（doctorGoods）
           if (run.money < (cur.mintPrice | 0)) return 'money';
           const t = tagSet(run, content, id, 'mint');
           if (!t.ok) return t.error;
           if (cur.mintPrice) wcSpend(run, 'doctor', cur.mintPrice | 0);
           cur.mintN = (cur.mintN | 0) + 1; v8Stats(run).mint++;
-          effects.push(Object.assign({ mint: id, from: t.from }, cur.mintPrice ? { spend: cur.mintPrice | 0 } : {}), { tagCard: id, k: 'mint' });
+          effects.push(Object.assign({ mint: id, from: t.from }, cur.mintPrice ? { spend: cur.mintPrice | 0 } : {}, condOn(run) ? { cond: condMint(run, id) } : {}), { tagCard: id, k: 'mint' });
         } else return 'badAct';
         cur.n++; doctorGoods(run, content, cur);
         return doctorCan(run, cur) ? STAY : CLOSE;
@@ -6667,6 +6695,7 @@
         if (a === 'consign') {
           if (run.consign) return 'consignBusy';                   // 修正棒：上一張還沒領回＝不能再寄（市集不會抽到；舊存檔／強制擺的攤位格才會遇到）
           if (!run.bag.includes(ch.cardId) || run.bag.length - 1 < bagFloor(run) || isGift(run, content, ch.cardId) || isSeed(run, content, ch.cardId)) return 'badConsign';
+          if (condWorse(run, ch.cardId)) return 'badCond';         // 片況：有雜音的、洗過的不收
           run.bag.splice(run.bag.indexOf(ch.cardId), 1);
           if (Array.isArray(run.found) && run.found.includes(ch.cardId)) run.found.splice(run.found.indexOf(ch.cardId), 1);
           run.consign = { card: ch.cardId, due: run.round + ST.consignRounds }; S.consign++; effects.push({ loseCard: ch.cardId, consign: true });
@@ -7279,7 +7308,7 @@
     return true;
   }
   const slotOn = (run, content) => lineupOn(run) || (deckOn(run) && !!(v7RelicFx(v7RelicCfg(run), luCfg(content).slotRelic) || {}).handPlus);
-  const wearOn = run => !!run && typeof run === 'object' && !!run.wear && typeof run.wear === 'object' && !Array.isArray(run.wear);
+  const wearOn = run => !!run && typeof run === 'object' && !condOn(run) && !!run.wear && typeof run.wear === 'object' && !Array.isArray(run.wear);
   const luFrom = run => Number.isInteger(run.lineupFrom) && run.lineupFrom > 0 ? run.lineupFrom : LINEUP.from;
   const luRoundStart = run => (Math.max(1, run.round | 0) - 1) * PER_ROUND + 1;
   // 這一輪是上場制／耐聽要算的那幾輪：這一輪第 1 位 ≥ lineupFrom（序章那一趟的序章不算）
@@ -7300,6 +7329,7 @@
     return Math.max(0, Math.min(k, (L.max | 0) - luN(content)));
   }
   function wearLayers(run, content, id) {
+    if (condOn(run)) return (run.bag || []).includes(id) && condOf(run, id).star > 0 ? 1 : 0;   // 片況：有雜音＝一層（挑卡策略用）
     if (!wearOn(run)) return 0;
     const w = run.wear[id];
     return w ? Math.max(0, Math.min(Math.max(0, wearCfg(content).maxLayers | 0), w.n | 0)) : 0;
@@ -7313,7 +7343,7 @@
   // wornCard(content, run, id) -> 卡的拷貝（耐聽開著）：worn＝聽膩幾層、ear＝開打時剩幾格、wornAxis＝扣的那軸（有膩才有）；那軸 −層數×star（最低 1）。耐聽關＝原卡
   //   第 I 波 I-3b：重壓過的（run.plus[id]）先加星（pressCopy：pressed＝壓的那軸）再算聽膩；主打軸照加星後的算
   function wornCard(content, run, id) {
-    const pl = plusOf(run, id), c = pl ? pressCopy(cardOf(content, id), pl, pressCap(content)) : cardOf(content, id); if (!c || !wearOn(run)) return c;
+    const pl = plusOf(run, id), c = pl ? pressCopy(cardOf(content, id), pl, pressCap(content)) : cardOf(content, id); if (c && condOn(run)) return condCard(run, id, c); if (!c || !wearOn(run)) return c;
     const W = wearCfg(content), w = run.wear[id] || null, mx = Math.max(0, W.maxLayers | 0);
     const n = w ? Math.max(0, Math.min(mx, w.n | 0)) : 0, g = w ? Math.max(0, w.g | 0) : 0;
     const x = Object.assign({}, c, { worn: n, ear: Math.max(0, (W.grooves | 0) - g) });
@@ -7442,7 +7472,7 @@
     return s / Math.max(1, ctx.guests.length);
   }
   // 這一趟這張牌現在的樣子（聽膩後的；重壓、保留星數照算）
-  const luV7Card = (run, content, id) => (wearOn(run) ? wornCard(content, run, id) : ownCard(content, run, id));
+  const luV7Card = (run, content, id) => (wearOn(run) || condOn(run) ? wornCard(content, run, id) : ownCard(content, run, id));
   // 從 ids 裡挑 n 張（keep＝一定要留著的）：貪心補滿＋兩兩對調。回 [ids]（keep 在前、照挑進來的順序）
   function luV7Pick(run, content, ids, n, keep, ctx) {
     const cs = {}; for (const id of ids) cs[id] = luV7Card(run, content, id);
@@ -7538,6 +7568,7 @@
       if (act) { run.lineup = null; run.bench = []; run.lineupDue = true; } else run.lineupDue = false;
     }
     if (deckOn(run)) { run.fresh0 = Array.isArray(run.fresh) ? run.fresh.slice() : []; run.fresh = []; }   // fresh0＝剛打完那一輪（上一個市集起）拿到的：接下來這個市集的唱片醫生也算「這一輪新到的」（docFresh；RULINGS 153）
+    if (condOn(run)) return;                                        // 片況沒有坐板凳回滿這回事
     run.rested = act || wearRound(run) ? run.bag.slice() : [];
   }
   // 主線對決算完耐聽（finishFight；duel.wearOn＝這場要算：上場制那幾輪、這一位第一場、不是序章）：每張 g＋出牌次數，滿 grooves 格＝聽膩一層、g 回 0；
@@ -7557,8 +7588,263 @@
     }
     return out;
   }
+  // ============================================================================================================================
+  // 片況（content C.cond；規格 dev/v13/SPEC-cond.md）
+  //   店主 2026-12-23：「讓每一張專輯分成不同的片況 每次出牌都會減損耐久 可以靠找老闆洗片恢復一些 但最大值每次都會永久下降（這個數值隱藏 只顯示片況 比如 new nm+ nm vg+ vg fair）
+  //     最後壞了就不能播放了 如果想要就得碰運氣再從店裡買回來」；12-24：「片況就是我說的new nm+這個系統」。
+  //   整包輪流、新開的一趟才有（newRun）；有 run.cond＝沒有 run.wear（聽膩）。舊的一趟、?v9=0、?cond=0＝沒有 run.cond＝下面每一支都不動。
+  //   run.cond＝{ k 數字快照（content.cond.num）, c:{卡 id:{h 還能放幾次, w 洗過幾次, m? 1＝整新過}}, lost:[{id, pos, pk, pw, free?, plus?, o? 擺出來過幾次}] 播壞還沒回來的,
+  //     find 這一輪老闆找到的那張｜null, got 找到過幾次, free:[本來不是買的、播壞了又買回來的]（結束那頁照樣能帶走）, out:[賣掉、寄賣出去的]（這一趟不再進貨）, news:[{t:'broke', ids, fill, pos}｜{t:'found', id, round}] 畫面還沒演的, n:{wash, broke, back, fill}, fu? {r, n} 洗碟機這一輪免費洗掉幾張 }
+  //   h（還能放幾次）是藏起來的數字：只在這一段用。給畫面的一律是等級（condOf／condOffer／對決裡卡片的 cnd），不要把 h 寫上畫面。
+  //   對決裡你的卡（wornCard 的拷貝）多 cnd＝{g 等級, i 第幾級（0＝全新）, noisy? 有雜音, ax? 少星的那一種, from? 原本幾星, n? 少幾星, last? 這場出過就壞}
+  // ============================================================================================================================
+  const condOn = run => !!run && isPlain(run.cond) && isPlain(run.cond.k) && isPlain(run.cond.c);
+  // 數字合不合法：等級由好到壞、at 遞減到 1；caps＝洗過 0／1／2…次能回到的最好；價錢與機會少一個都不行（當成 0 就變成免費洗片、賣不到錢）
+  function condNumOk(k) {
+    if (!isPlain(k) || !Array.isArray(k.grades) || k.grades.length < 2 || !Array.isArray(k.caps) || !k.caps.length || !isPlain(k.start)) return false;
+    if (![k.price, k.sellCap, k.free].every(x => Number.isInteger(x) && x >= 0) || !(typeof k.back === 'number' && k.back >= 0 && k.back <= 1) || !(Number.isInteger(k.floor) && k.floor >= CFG.handSize)) return false;
+    if (!k.grades.every((g, i, a) => isPlain(g) && typeof g.k === 'string' && Number.isInteger(g.at) && g.at >= 1 && (!i || g.at < a[i - 1].at)) || k.grades[k.grades.length - 1].at !== 1) return false;
+    return k.caps.every((x, i, a) => Number.isInteger(x) && x >= 1 && x <= k.grades[0].at && (!i || x <= a[i - 1])) && Object.keys(k.start).every(x => { const v = k.start[x], L = x !== 'gifts' ? [v] : Array.isArray(v) && v.length ? v : [null]; return L.every(y => Number.isInteger(y) && y >= 1 && y <= k.grades[0].at); });
+  }
+  function condCfg(content) { const c = content && content.cond; return isPlain(c) && c.on === true && condNumOk(c.num) ? c : null; }
+  // 新開的一趟會不會有片況（規則頁、唱片資訊這些沒有 run 的地方用；v9＝網址 ?v9=）
+  function condLive(content, v9) { return !!condCfg(content) && deckLive(content, v9); }
+  function condNew(content) { return { k: clone(condCfg(content).num), c: {}, lost: [], find: null, got: 0, free: [], out: [], news: [], n: { wash: 0, broke: 0, back: 0, fill: 0 } }; }
+  function condIdx(k, h) { const G = k.grades; for (let i = 0; i < G.length; i++) if (h >= G[i].at) return i; return G.length - 1; }
+  // 怎麼來的 → 剛拿到剩幾次（k.start：own 從唱片櫃帶來的、gifts 老闆送的那五張由強到弱、buy 照原價買的、crate 藏家木箱、drop 打贏客人拿的、sale 特價區、dig 挖到撿到轉到的；back 買回來＝buy）
+  function condStart(k, src) { const S = k.start, x = S[src === 'back' ? 'buy' : src]; return Number.isInteger(x) ? x : Number.isInteger(S.drop) ? S.drop : k.grades[0].at; }
+  function condAdd(run, id, src) { return (run.cond.c[id] = { h: condStart(run.cond.k, src), w: 0 }); }
+  // 老闆送的那五張（新開一趟、換派）：他自己店裡放的，最常放的最舊——照那一派五張由強到弱拿 k.start.gifts；同一派每次都一樣（從唱片櫃帶來的頂掉幾張，剩下的不變）。沒有這一串、不是那五張＝own
+  function condGift(run, content, id) {
+    const e = condAdd(run, id, 'own'), A = run.cond.k.start.gifts, w = x => cardOf(content, x) || {}; if (!Array.isArray(A) || !A.length) return e;
+    const G = giftsOf(content, run.ace), i = G.slice().sort((a, b) => peak(w(b)) - peak(w(a)) || power(w(b)) - power(w(a)) || G.indexOf(a) - G.indexOf(b)).indexOf(id);
+    if (i >= 0) e.h = A[Math.min(A.length - 1, i)];
+    return e;
+  }
+  const condPeek = (run, id) => isPlain(run.cond.c[id]) ? run.cond.c[id] : { h: condStart(run.cond.k, 'drop'), w: 0 };
+  // condOf(run, id) -> 背包裡這張現在的片況（給畫面；沒有剩幾次）：{g 等級, i 第幾級, star 最高的屬性少幾星, last 這場出過就壞, washed 洗過幾次, to 洗了變哪一級｜null, spent 有雜音但洗不動了, full 洗滿了（還乾淨也算：之後有雜音就洗不動）}
+  function condOf(run, id) {
+    if (!condOn(run)) return null;
+    const K = run.cond.k, e = condPeek(run, id), i = condIdx(K, e.h), n = K.grades[i].star | 0, w = e.w | 0, more = w < K.caps.length - 1;
+    return { g: K.grades[i].k, i, star: n, last: e.h <= 1, washed: w, to: n > 0 && more ? K.grades[condIdx(K, Math.max(e.h, K.caps[w + 1]))].k : null, spent: n > 0 && !more, full: !more };
+  }
+  // 還沒拿到的那張會是什麼片況。where＝它擺在哪：bin 箱子｜blind 盲選｜ask 委託買到的｜bargain 特價區｜loot 打贏拿的｜chest 藏家木箱｜spar 切磋｜dig 挖寶｜warehouse 白拿｜gear 轉蛋｜
+  //   trade 同業調貨｜market 特賣與福袋｜consignGet 寄賣換的｜draft 開場選的｜gift 開局免費挑的三張（在特價區挑的＝跟之後在那裡買的一樣舊）。choose 拿到的跟這裡寫的是同一支（condFrom）
+  const COND_WHERE = { gift: 'sale', bin: 'buy', blind: 'buy', ask: 'buy', trade: 'buy', market: 'buy', loot: 'drop', chest: 'crate', spar: 'drop', consignGet: 'drop', draft: 'drop', bargain: 'sale', dig: 'dig', warehouse: 'dig', gear: 'dig' };
+  function condFrom(run, where, id) {
+    if (where === 'bargain' && id != null) { if (condFind(run) === id) return 'back'; const R = shopOf(run).radio; if (R && R.id === id) return 'buy'; }   // 找回來的、電台那張：照原價＝全新
+    return COND_WHERE[where] || 'drop';
+  }
+  function condOffer(run, where, id) { if (!condOn(run)) return null; const K = run.cond.k; return K.grades[condIdx(K, condStart(K, condFrom(run, where, id)))].k; }
+  // 這個選擇拿到的唱片算從哪來（chooseLu 在做之前先問：做完攤位可能已經收掉了）
+  function condWhere(run, ch) {
+    const p = run.pending;
+    switch (ch && ch.type) {
+      case 'take': return p && p.kind === 'chest' ? 'chest' : 'loot';
+      case 'bargainPick': return 'gift';
+      case 'buyBargain': return 'bargain';
+      case 'buy': return 'bin';
+      case 'blindBuy': return 'blind';
+      case 'askKeep': return 'ask';
+    }
+    return p && isPlain(p.cur) && COND_WHERE[p.cur.kind] ? p.cur.kind : p && p.type === 'draft' ? 'draft' : 'loot';
+  }
+  // 進了背包（luBagSync 叫）：照來源給片況；原本在「播壞的」名單上＝拿回來了，名單劃掉。是老闆找回來那張（src 'back'）＝星數跟壞掉那張一樣（保留星數的戰利品）；籤與重壓的星沒有
+  function condEnter(run, content, id, src) {
+    const C = run.cond, k = C.lost.findIndex(x => x && x.id === id), L = k >= 0 ? C.lost[k] : null;
+    condAdd(run, id, src); C.out = C.out.filter(x => x !== id);
+    if (L) { C.lost.splice(k, 1); if (L.free && !C.free.includes(id)) C.free.push(id); }
+    if (src === 'back') { C.n.back++; if (L && isPlain(L.plus) && !plusOf(run, id)) { if (!isPlain(run.plus)) run.plus = {}; run.plus[id] = Object.assign({}, L.plus); } }
+    if (C.find === id) { C.find = null; const SH = run.shop; if (SH && Array.isArray(SH.bargain)) SH.bargain = SH.bargain.filter(x => x !== id); }
+    C.news = C.news.filter(x => !(x && x.t === 'found' && x.id === id));
+  }
+  // 離開背包（luBagSync 叫；賣掉、寄賣、播壞）：片況、重壓的星跟著那張走；記進「不再進貨」；架上剛好有同一張＝也拿掉（不然賣掉有雜音的再買一張全新的，比洗片便宜）
+  function condLeave(run, gone) {
+    const C = run.cond, SH = run.shop, cut = a => (a.some(x => gone.includes(x)) ? a.filter(x => !gone.includes(x)) : a);
+    for (const id of gone) { delete C.c[id]; if (isPlain(run.plus)) delete run.plus[id]; if (!C.out.includes(id)) C.out.push(id); }
+    if (SH && isPlain(SH.bins)) for (const k of Object.keys(SH.bins)) if (Array.isArray(SH.bins[k])) SH.bins[k] = cut(SH.bins[k]);
+    if (SH && Array.isArray(SH.bargain)) SH.bargain = cut(SH.bargain);
+  }
+  // 這一趟不再進貨的：賣掉、寄賣出去的＋播壞還沒回來的（那張只能等老闆找到，擺在特價區第一格）。箱子、想要清單、特價區、盲選、電台、委託、攤位、補位都扣；客人自己帶來的唱片照掉
+  const condOut = run => (condOn(run) ? (Array.isArray(run.cond.out) ? run.cond.out : []).concat(run.cond.lost.map(x => x && x.id)) : []);
+  //   特價那一堆只有十幾張：扣到剩不到三張＝賣掉的放回去（播壞的不放）
+  function condBin(run, ids) {
+    const o = condOut(run); if (!o.length) return ids;
+    const a = ids.filter(id => !o.includes(id)); if (a.length >= 3) return a;
+    const L = condLost(run); return ids.filter(id => !L.includes(id));
+  }
+  // 雜音扣在哪一軸、扣幾星：這張「還沒重壓」時最高的那一軸（重壓別軸不會把雜音搬走：醫生鈕上寫「經典 3→4」，壓完就是 4）。最低留 1 星 -> [軸, 扣幾星]
+  function condNoise(c, k) {
+    const p = c.pressed, u = ATTRS.includes(p) ? Object.assign({}, c, { [p]: Math.max(1, star(c, p) - 1) }) : c, a = topAttr(u);
+    return [a, Math.max(0, Math.min(k, star(u, a) - 1))];
+  }
+  // 比「會不會變強」用的樣子（bagScore）：背包裡有雜音的＝扣過星的；其他原樣
+  function condStar(run, id, c) {
+    if (!c || !condOn(run) || !(run.bag || []).includes(id)) return c;
+    const n = run.cond.k.grades[condIdx(run.cond.k, condPeek(run, id).h)].star | 0; if (!(n > 0)) return c;
+    const [a, k] = condNoise(c, n), x = Object.assign({}, c); x[a] = star(c, a) - k; return x;
+  }
+  // 對決與比分用的樣子：有雜音＝最高的屬性少 star 星（最低 1 星）。不在背包裡的（架上、對手的）＝原樣、沒有 cnd
+  function condCard(run, id, c) {
+    if (!(run.bag || []).includes(id)) return c;
+    const q = condOf(run, id), x = Object.assign({}, c, { cnd: { g: q.g, i: q.i } });
+    if (q.star > 0) { const [a, k] = condNoise(c, q.star), s = star(c, a); x[a] = s - k; x.wornAxis = a; Object.assign(x.cnd, { noisy: 1, ax: a, from: s, n: k }); }
+    if (q.last) x.cnd.last = 1;
+    return x;
+  }
+  // 打贏一場（finishFight）：plays＝{卡 id: 這場出了幾次}。一場最多掉到剩 1；開打時就剩 1、這場又出過的＝壞了（離開背包）。
+  //   -> {down:[{id, from, g, n? 0＝沒星可少}] 掉了等級的, broke:[id] 壞掉的（星數高的先）, fill:[id] 背包不滿五張老闆補的}｜null（沒有變化）
+  function condRecord(run, content, plays) {
+    const C = run.cond, K = C.k, out = { down: [], broke: [], fill: [] }, st = {};
+    for (const id of run.bag) {
+      const n = (plays && plays[id]) | 0; if (!(n > 0)) continue;
+      const e = isPlain(C.c[id]) ? C.c[id] : condAdd(run, id, 'drop'), h0 = e.h, i0 = condIdx(K, h0);
+      e.h = h0 <= 1 ? 0 : Math.max(1, h0 - n);
+      if (!e.h) { out.broke.push(id); continue; }
+      const i1 = condIdx(K, e.h); if (i1 > i0) out.down.push(Object.assign({ id, from: K.grades[i0].k, g: K.grades[i1].k }, (K.grades[i1].star | 0) > 0 && peak(cardOf(content, id)) <= 1 ? { n: 0 } : {}));   // n 0＝最高只有 1 星，沒星可少（畫面不寫「少 1 星」）
+    }
+    for (const id of out.broke) { const pl = plusOf(run, id), c = pl ? pressCopy(cardOf(content, id), pl, pressCap(content)) : cardOf(content, id); st[id] = c ? { pk: peak(c), pw: power(c) } : { pk: 0, pw: 0 }; }
+    out.broke.sort((a, b) => st[b].pk - st[a].pk || st[b].pw - st[a].pw);
+    for (const id of out.broke) {
+      const pl = plusOf(run, id), L = Object.assign({ id, pos: run.pos }, st[id]);
+      if (pl && pl.keep) { L.plus = Object.assign({}, pl); if (ATTRS.includes(pl.press)) { L.plus[pl.press] = (pl[pl.press] | 0) - Math.max(1, (fairCfg(content).doctor || {}).star | 0); delete L.plus.press; } }   // 保留星數的戰利品：壓的那顆星拿掉、他打出來的星數留著
+      if ((run.entered || []).includes(id) && (C.free.includes(id) || !((run.stats && run.stats.bought) || []).includes(id))) L.free = 1;   // 本來不是買的
+      const before = run.bag.slice(); run.bag.splice(run.bag.indexOf(id), 1);
+      for (const f of ['gifts', 'seeds', 'found', 'sellNext']) if (Array.isArray(run[f])) run[f] = run[f].filter(x => x !== id);   // 買回來＝買的（賣得掉、不算送的）
+      if (isPlain(run.plus)) delete run.plus[id];
+      luBagSync(run, content, before); if (run.tag) tagSync(run);
+      C.lost = C.lost.filter(x => x && x.id !== id).concat([L]); C.out = C.out.filter(x => x !== id); C.n.broke++;
+    }
+    while (run.bag.length < CFG.handSize) { const x = condFill(run, content); if (!x) break; out.fill.push(x); }
+    if (out.broke.length) { C.news = C.news.filter(x => x && x.t !== 'broke'); C.news.push({ t: 'broke', ids: out.broke.slice(), fill: out.fill.slice(), pos: run.pos }); }   // 上一場沒人演的丟掉（自動玩）
+    return out.down.length || out.broke.length ? out : null;
+  }
+  // 背包不滿五張（台上固定五張）：老闆從特價那一堆補一張（免費；片況照特價區）。雜湊挑、不取 run.rng
+  function condFill(run, content) {
+    const all = (((content.bargain || {}).pool) || []).filter(x => cardOf(content, x) && !run.bag.includes(x)), ng = condOut(run), lost = condLost(run);
+    let P = all.filter(x => !ng.includes(x)); if (!P.length) P = all.filter(x => !lost.includes(x)); if (!P.length) P = all;   // 先挑沒賣過、沒壞過的；都壞過了＝再找一張一樣的（名單劃掉）
+    if (!P.length) P = Object.keys(content.cards).filter(x => !run.bag.includes(x) && !cardOf(content, x).tier && !tagAce(run, content, x)).sort((a, b) => power(cardOf(content, a)) - power(cardOf(content, b)) || (a < b ? -1 : 1)).slice(0, 20);
+    if (!P.length) return null;
+    const id = P[Math.floor(hash01(run.seedKey + '#' + run.runNo + '#condfill#' + run.pos + '#' + run.cond.n.fill) * P.length)], before = run.bag.slice(), SH = run.shop;
+    run.bag.push(id); run.taken++; run.cond.n.fill++;
+    if (!Array.isArray(run.gifts)) run.gifts = giftsOf(content, run.ace).filter(x => before.includes(x));   // 算老闆送的：賣不了錢、標「老闆送的」
+    if (!run.gifts.includes(id)) run.gifts.push(id);
+    if (!Array.isArray(run.entered)) run.entered = []; if (!run.entered.includes(id)) run.entered.push(id);
+    if (SH && Array.isArray(SH.bargain)) SH.bargain = SH.bargain.filter(x => x !== id);
+    luBagSync(run, content, before, () => 'sale');
+    return id;
+  }
+  // 開新一輪（advance、jumpTo；補貨之前）：老闆找到一張播壞的——還沒擺出來過的先、星數高的先；這一趟第一次一定找得到，之後每輪機率 back。種子定（重新整理不變）。擺在特價區第一格一整輪（restock → condShelf）
+  function condRound(run, content) {
+    const C = run.cond, L = C.lost.filter(x => x && cardOf(content, x.id) && !run.bag.includes(x.id));
+    C.find = null; C.news = C.news.filter(x => x && x.t !== 'found');
+    if (!L.length || (C.got > 0 && hash01(run.seedKey + '#' + run.runNo + '#condback#' + run.round) >= +C.k.back)) return null;
+    const x = L.slice().sort((a, b) => (a.o | 0) - (b.o | 0) || b.pk - a.pk || b.pw - a.pw || a.pos - b.pos)[0];
+    x.o = (x.o | 0) + 1; C.got++; C.find = x.id; C.news.push({ t: 'found', id: x.id, round: run.round });
+    return x.id;
+  }
+  const condFind = run => (condOn(run) && typeof run.cond.find === 'string' ? run.cond.find : null);
+  const condShelf = (run, out) => { const f = condFind(run); return f ? [f].concat(out.filter(id => id !== f)) : out; };
+  const condLost = run => (condOn(run) ? run.cond.lost.map(x => x.id) : []);
+  // 這一場剛播壞的（同一位客人的戰利品、木箱不會又掉同一張）
+  const condJust = run => (condOn(run) ? run.cond.lost.filter(x => x.pos === run.pos).map(x => x.id) : []);
+  const condDeck = (run, duel) => { const J = condJust(run); return J.length && duel && duel.e && Array.isArray(duel.e.deckIds) ? Object.assign({}, duel, { e: Object.assign({}, duel.e, { deckIds: duel.e.deckIds.filter(id => !J.includes(id)) }) }) : duel; };   // 給戰利品列看的那一副：拿掉這一場剛播壞的
+  // 籤的名字：「近全新」就是 NM 的中文，跟片況撞名 → 有片況的一趟叫「平整」（content.cond.ui.mint）；效果、代號都不變。src＝run 或對決
+  function tagZh(src, content, k) {
+    const U = ((content && content.v8) || {}).ui || {}, M = ((content && content.cond) || {}).ui || {};
+    if (k === 'mint' && src && (condOn(src) || src.condOn === true) && typeof M.mint === 'string' && M.mint) return M.mint;
+    return isPlain(U.tag) && typeof U.tag[k] === 'string' ? U.tag[k] : '';
+  }
+  // 畫面演完那一則：拿掉（condSeen(run, 'broke')）。回那一則｜null
+  function condSeen(run, t) { if (!condOn(run)) return null; const k = run.cond.news.findIndex(x => x && x.t === t); return k >= 0 ? run.cond.news.splice(k, 1)[0] : null; }
+  // 有雜音或洗過＝老闆出不高、寄賣不收
+  function condWorse(run, id) { if (!condOn(run)) return false; const q = condOf(run, id); return q.star > 0 || q.washed > 0; }
+  // 洗片：只收有雜音、還洗得動的（兩位客人之間）。w＋1、回到那一次的上限
+  function condWash(run, id) { const e = isPlain(run.cond.c[id]) ? run.cond.c[id] : condAdd(run, id, 'drop'), P = run.cond.k.caps; e.w = Math.min(P.length - 1, (e.w | 0) + 1); e.h = Math.max(e.h, P[e.w]); run.cond.n.wash++; }
+  // 洗碟機（relic washer）：每一輪免費洗幾張（k.free）；這一輪用掉幾張記在 run.cond.fu＝{r 第幾輪, n}。片況的一趟它只做這件事
+  //   （舊的「聽膩的唱片剋中多扣 3」不算：老闆叫你洗片、它又要片子髒才有用，兩邊打架）
+  function condFree(run) { if (!condOn(run) || !(run.relics || []).includes('washer')) return 0; const u = run.cond.fu; return Math.max(0, (run.cond.k.free | 0) - (isPlain(u) && u.r === run.round ? u.n | 0 : 0)); }
+  function condWashQuote(run, content, ids) {
+    const fail = (error, id) => Object.assign({ ok: false, error, price: 0, each: 0, list: [] }, id ? { id } : {});
+    if (!condOn(run)) return fail('off');
+    if (!canShop(run)) return fail('notNow');
+    if (!Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length) return fail('badCount');
+    const list = [], each = Math.max(0, run.cond.k.price | 0);
+    for (const id of ids) {
+      if (!run.bag.includes(id) || !cardOf(content, id)) return fail('notInBag', id);
+      const q = condOf(run, id);
+      if (!(q.star > 0)) return fail('clean', id);
+      if (!q.to) return fail('spent', id);
+      list.push({ id, from: q.g, to: q.to });
+    }
+    const free = Math.min(condFree(run), list.length), price = each * (list.length - free);
+    return run.money < price ? { ok: false, error: 'noMoney', price, each, free, list } : { ok: true, price, each, free, list };
+  }
+  // 洗片頁要列的：背包裡有雜音的（洗得動的在前、快壞的在前、星數高的在前、其他照背包順序）：[{id, g, to, last, spent, washed, main 背包裡最好的五張之一}]
+  function condWashList(run, content) {
+    if (!condOn(run)) return [];
+    const w = id => { const q = condOf(run, id), pl = plusOf(run, id), c = pl ? pressCopy(cardOf(content, id), pl, pressCap(content)) : cardOf(content, id); return { id, q, pk: peak(c), pw: power(c) }; };
+    const fifth = run.bag.filter(id => cardOf(content, id)).map(id => w(id).pk).sort((a, b) => b - a)[CFG.handSize - 1] || 0;
+    return (run.bag || []).filter(id => cardOf(content, id)).map(w).filter(x => x.q.star > 0)
+      .sort((a, b) => (a.q.spent ? 1 : 0) - (b.q.spent ? 1 : 0) || (b.q.last ? 1 : 0) - (a.q.last ? 1 : 0) || b.pk - a.pk || b.pw - a.pw || run.bag.indexOf(a.id) - run.bag.indexOf(b.id))
+      .map(x => ({ id: x.id, g: x.q.g, to: x.q.to, last: x.q.last, spent: x.q.spent, washed: x.q.washed, main: x.pk >= fifth }));
+  }
+  // 委託：拿背包裡一張跟熟客換（換來的至少跟打贏客人拿的一樣新；你那張比較新＝不變差）。洗過幾次、整新過沒有照留：每一輪都有一件委託、錢也退，歸零＝每輪免費救一張。回 {from, to}
+  function condSwap(run, id) { const from = condOf(run, id).g, e = isPlain(run.cond.c[id]) ? run.cond.c[id] : condAdd(run, id, 'drop'); e.h = Math.max(e.h, condStart(run.cond.k, 'drop')); return { from, to: condOf(run, id).g }; }
+  // 整新：洗到現在能到的最好（上限不降），一張一趟一次。回 {from, to}
+  const condDirty = (run, id) => condOn(run) && condOf(run, id).star > 0;   // 有雜音（VG、FAIR）
+  const condMinted = (run, id) => condOn(run) && !!condPeek(run, id).m;
+  function condMint(run, id) { const from = condOf(run, id).g, e = isPlain(run.cond.c[id]) ? run.cond.c[id] : condAdd(run, id, 'drop'); e.h = Math.max(e.h, run.cond.k.caps[e.w | 0]); e.m = 1; return { from, to: condOf(run, id).g }; }
+  // 讀檔整理（fixLineup 叫）：背包裡每張都要有、不在背包裡的拿掉、數字夾回範圍；名單與找回來那張查不到的拿掉；特價區第一格跟 find 對齊
+  function fixCond(run, content) {
+    const C = run.cond, now = condCfg(content);
+    if (isPlain(C) && isPlain(C.k) && now) for (const x of Object.keys(now.num)) if (C.k[x] == null) C.k[x] = clone(now.num[x]);   // 少一欄（以後加的新數字、存檔壞掉）：拿現在的補，其他欄照開局那份
+    if (!isPlain(C) || !deckOn(run) || (!condNumOk(C.k) && !now)) { delete run.cond; return; }
+    if (!condNumOk(C.k)) C.k = clone(now.num);
+    const top = C.k.grades[0].at, mx = C.k.caps.length - 1, int = (x, lo, hi, d) => (Number.isInteger(x) ? Math.max(lo, Math.min(hi, x)) : d);
+    if (!isPlain(C.c)) C.c = {};
+    for (const id of Object.keys(C.c)) {
+      const e = C.c[id]; if (!isPlain(e) || !run.bag.includes(id)) { delete C.c[id]; continue; }
+      e.w = int(e.w, 0, mx, 0); e.h = int(e.h, 1, top, condStart(C.k, 'drop')); if ('m' in e && e.m !== 1) delete e.m;
+    }
+    for (const id of run.bag) if (!isPlain(C.c[id])) condAdd(run, id, 'drop');
+    C.lost = (Array.isArray(C.lost) ? C.lost : []).filter((x, k, a) => isPlain(x) && typeof x.id === 'string' && cardOf(content, x.id) && !run.bag.includes(x.id) && a.findIndex(y => isPlain(y) && y.id === x.id) === k);
+    for (const x of C.lost) { x.pos = int(x.pos, 1, 9999, 1); x.pk = int(x.pk, 0, 99, 0); x.pw = int(x.pw, 0, 99, 0); if ('plus' in x && !isPlain(x.plus)) delete x.plus; if ('free' in x && x.free !== 1) delete x.free; if ('o' in x) x.o = int(x.o, 0, 99, 0); }
+    if (C.find != null && !C.lost.some(x => x.id === C.find)) C.find = null;
+    const ids = a => (Array.isArray(a) ? a : []).filter((id, k, b) => typeof id === 'string' && cardOf(content, id) && b.indexOf(id) === k);
+    C.find = C.find || null; C.got = int(C.got, 0, 9999, 0); C.free = ids(C.free);
+    if ('fu' in C && !(isPlain(C.fu) && Number.isInteger(C.fu.r) && Number.isInteger(C.fu.n) && C.fu.n >= 0)) delete C.fu;
+    C.out = ids(Array.isArray(C.out) ? C.out : (run.stats || {}).sold).filter(id => !run.bag.includes(id) && !C.lost.some(x => x.id === id));
+    C.news = (Array.isArray(C.news) ? C.news : []).filter(x => isPlain(x) && ((x.t === 'broke' && Array.isArray(x.ids) && x.ids.length && x.ids.every(id => cardOf(content, id))) || (x.t === 'found' && x.id === C.find)));
+    for (const x of C.news) if (x.t === 'broke') x.fill = (Array.isArray(x.fill) ? x.fill : []).filter(id => cardOf(content, id));
+    if (!isPlain(C.n)) C.n = {}; for (const k of ['wash', 'broke', 'back', 'fill']) C.n[k] = int(C.n[k], 0, 99999, 0);
+    const SH = run.shop; if (C.find && SH && Array.isArray(SH.bargain) && SH.bargain[0] !== C.find) SH.bargain = condShelf(run, SH.bargain);
+  }
+  // 領獎那一份（pending.cond：這場變差的、壞掉的、老闆補的）：查不到的拿掉；空了、或這一趟沒有片況＝整份拿掉（畫面不用再擋怪形狀）
+  function fixCondPend(run, content) {
+    const P = run.pending, q = P.cond, ids = a => (Array.isArray(a) ? a : []).filter(id => typeof id === 'string' && cardOf(content, id));
+    if (!condOn(run) || !isPlain(q)) { delete P.cond; return; }
+    const ok = g => run.cond.k.grades.some(x => x.k === g);
+    const x = { down: (Array.isArray(q.down) ? q.down : []).filter(y => isPlain(y) && typeof y.id === 'string' && cardOf(content, y.id) && ok(y.g) && ok(y.from)), broke: ids(q.broke), fill: ids(q.fill) };
+    if (x.down.length || x.broke.length) P.cond = x; else delete P.cond;
+  }
+  // 模擬玩家（sim；遊戲本身不叫）：能逛店的時候先看找回來那張值不值得買（不輸現在第五強的），再把主力裡有雜音的拿去洗
+  function condPolicy(run, content, o) {
+    if (!condOn(run) || !canShop(run)) return 0;
+    const X = Object.assign({ top: 6, buy: true, wash: true, only: 0 }, o), pkOf = id => { const pl = plusOf(run, id), c = cardOf(content, id); return peak(pl && c ? pressCopy(c, pl, pressCap(content)) : c); };
+    let n = 0; const f = condFind(run);
+    if (X.buy && f && !run.bag.includes(f)) {
+      const L = run.cond.lost.find(x => x.id === f), fifth = run.bag.map(pkOf).sort((a, b) => b - a)[4] || 0;
+      if (L && L.pk >= fifth && run.money >= (priceOf(content, f) || 0)) choose(run, content, { type: 'buyBargain', ids: [f] });
+    }
+    if (!X.wash) return n;
+    const mains = mkMains(run, content), rank = run.bag.slice().sort((a, b) => (mains.includes(b) ? 1 : 0) - (mains.includes(a) ? 1 : 0) || pkOf(b) - pkOf(a)).slice(0, X.top);
+    for (const id of rank) { const q = condOf(run, id); if (!q.to || (X.only === 'last' && !q.last)) continue; const r = choose(run, content, { type: 'wash', ids: [id] }); if (!r.ok) break; n++; }
+    return n;
+  }
   // choose 之後（luBagSync）：包包多的進 lineupFresh；少的（賣、寄賣）從 lineup／bench／lineupFresh／rested／wear 拿掉，上場空一格＝lineupDue；替補多於格數就截掉
-  function luBagSync(run, content, before) {
+  //   srcOf（片況才用）＝id → 這張是怎麼來的（condFrom）；沒給＝老闆送的
+  function luBagSync(run, content, before, srcOf) {
     const bag = run.bag || [], gone = before.filter(id => !bag.includes(id)), added = bag.filter(id => !before.includes(id));
     if (lineupOn(run)) for (const id of added) if (!run.lineupFresh.includes(id)) run.lineupFresh.push(id);
     if (deckOn(run)) { if (!Array.isArray(run.fresh)) run.fresh = []; for (const id of added) if (!run.fresh.includes(id)) run.fresh.push(id); }
@@ -7573,7 +7859,9 @@
       }
       if (Array.isArray(run.rested)) run.rested = drop(run.rested);
       if (wearOn(run)) for (const id of gone) delete run.wear[id];
+      if (condOn(run)) condLeave(run, gone);
     }
+    if (condOn(run)) for (const id of added) if (!isPlain(run.cond.c[id])) condEnter(run, content, id, srcOf ? srcOf(id) : 'own');
     if (lineupOn(run) && Array.isArray(run.bench)) { const bn = benchN(run, content); if (run.bench.length > bn) run.bench = run.bench.slice(0, bn); }
   }
   // 驗上場（choose stall lineup／lineup 共用）：ids＝min(n, 包包) 張、不重複、都在包包；keep＝一輪中途補空格（原本上場那幾張要留著）；
@@ -7690,7 +7978,10 @@
   //   關著（退回、舊 run 帶這些鍵）：這些鍵整個拿掉＝跟上場制之前的 run 一樣（整個包包上場、pending.lineup 拿掉＝攤位照舊收攤）。回 true＝有改
   function fixLineup(run, content, o) {
     if (!run || typeof run !== 'object' || !Array.isArray(run.bag)) return false;
-    const before = JSON.stringify(run), won = o && o.wear != null ? !!o.wear : !!wearCfg(content).on;
+    const before = JSON.stringify(run);
+    if ('cond' in run) fixCond(run, content);                       // 片況先整理（整理不了＝拿掉，那一趟照聽膩）
+    if (isPlain(run.pending) && 'cond' in run.pending) fixCondPend(run, content);
+    const won = !condOn(run) && (o && o.wear != null ? !!o.wear : !!wearCfg(content).on);   // 有片況的一趟沒有聽膩
     const has = id => typeof id === 'string' && run.bag.includes(id);
     const ids = a => Array.isArray(a) ? a.filter((id, k, x) => has(id) && x.indexOf(id) === k) : [];
     // v9 整包輪流（與後來的換花樣、不限手數）：這幾條上線之前開、帶著整套 v9 對決線的一趟（快照裡沒有那個鍵、其他開著的規則都在）＝讀檔時換成新規則（deckMove）。
@@ -8105,7 +8396,7 @@
         const b = bestOf(cur.cards); return b ? act('take', { cardId: b }) : act('skip');
       }
       case 'gig': return act('tickets', { n: ticketsFor(run, content, reserve) });
-      case 'consign': { const dw = run.bag.filter(x => !isGift(run, content, x) && !isSeed(run, content, x) && deadWeight(content, run.bag, x, run, run)); return dw.length && run.bag.length > CFG.handSize ? act('consign', { cardId: dw[0] }) : act('skip'); }
+      case 'consign': { const dw = run.bag.filter(x => !isGift(run, content, x) && !isSeed(run, content, x) && !condWorse(run, x) && deadWeight(content, run.bag, x, run, run)); return dw.length && run.bag.length > bagKeep(run) ? act('consign', { cardId: dw[0] }) : act('skip'); }
       case 'dare': {
         const mode = o.dare === 'never' ? null : o.dare === 'always' ? 'tough' : (run.hp >= (o.dareHp != null ? o.dareHp : 0.7) * run.maxHp ? (hash01(wcKey(run, 'dareMode#' + p.after)) < 0.65 ? 'tough' : 'tank') : null);
         return mode ? act('accept', { mode }) : act('decline');
@@ -8115,7 +8406,7 @@
   }
   // 選組估值（合理玩家，不是最佳解；§7.2）
   function stallValue(run, content, k, reserve) {
-    const ST = wcCfg(content).stall, sat = bagScore(content, run.bag) >= 14.9;
+    const ST = wcCfg(content).stall, sat = bagScore(content, run.bag, condOn(run) ? run : undefined) >= 14.9;
     switch (k) {
       case 'snack': return Math.min(ST.snackHp, run.maxHp - run.hp) * 1.0;
       case 'dig': return sat ? 0.4 : 2;
@@ -8125,7 +8416,7 @@
       case 'promo': return 0.6;
       case 'home': return 0.9;
       case 'fortune': return 0.3;
-      case 'consign': return run.bag.length > CFG.handSize + 1 ? 0.5 : 0.1;
+      case 'consign': return run.bag.length > bagKeep(run) + 1 ? 0.5 : 0.1;
       case 'dare': return 0.2;
       case 'warehouse': return 1;
     }
@@ -8151,9 +8442,9 @@
   function chooseLu(run, content, ch) {
     if (!(lineupOn(run) || wearOn(run) || deckOn(run)) || !Array.isArray(run.bag)) return chooseCore(run, content, ch);
     if (ch && lineupOn(run) && ['lineup', 'lineupSwap', 'benchSwap'].includes(ch.type)) return luChoose(run, content, ch);
-    const before = run.bag.slice(), round0 = run.round, p0 = run.pending, r = chooseCore(run, content, ch);
+    const before = run.bag.slice(), round0 = run.round, p0 = run.pending, at0 = condOn(run) ? condWhere(run, ch) : null, r = chooseCore(run, content, ch);
     if (r && r.ok) {
-      luBagSync(run, content, before);
+      luBagSync(run, content, before, at0 ? id => condFrom(run, at0, id) : null);
       // 修正棒 11-22：打完一位、領獎／升級還沒選完就拿到的（藏家寶箱）＝記在這個 pending（luLate），換輪時併進新一輪的 lineupFresh——
       //   跟「領獎那一下就換輪」（沒有升級）同一個結果：下一輪算新拿到的（原本有升級＝被換輪清掉）
       if (lineupOn(run) || deckOn(run)) {
@@ -8374,7 +8665,7 @@
         run.money += paid; S.spent -= paid;
         A.state = 'done'; A.to = id; delete A.kv; v8Stats(run).askDone++;
         effects.push({ askGive: A.id, who: A.who, refund: paid });
-        if (id != null) { const t = tagSet(run, content, id, A.k); if (t.ok) effects.push({ tagCard: id, k: t.k, from: t.from }); }
+        if (id != null) { const t = tagSet(run, content, id, A.k); if (t.ok) effects.push(Object.assign({ tagCard: id, k: t.k, from: t.from }, condOn(run) ? { cond: condSwap(run, id) } : {})); }
         return { ok: true, effects };
       }
       case 'askKeep': {
@@ -8422,7 +8713,7 @@
         const st = { rng: fnv1a32(run.seedKey + '#' + run.runNo + '#radio#' + (run.round || 1) + '#' + ch.cell) || 1 };
         const id = pool[Math.floor(rng(st) * pool.length)];
         if (!Array.isArray(SH.bargain)) SH.bargain = [];
-        SH.bargain.unshift(id);
+        SH.bargain.splice(condFind(run) && SH.bargain[0] === condFind(run) ? 1 : 0, 0, id);   // 片況：找回來那張佔第一格，電台那張排它後面
         SH.radio = { cell: ch.cell, id };
         effects.push({ radio: ch.cell, card: id });
         return { ok: true, effects };
@@ -8430,6 +8721,15 @@
       // 櫃檯賣給老闆（第 A 波 5；移出包包只有這一條）：{type:'sell', cardId}。兩位客人之間（canShop）、包包裡；賣完至少留 5 張（'bagMin'）。
       //   一般唱片半價（sellValue：特價箱的照特價算）；老闆送的、種子＝老闆收回 $0，effects 多 reclaim 'gift'｜'seed'，之後不再算送的／種子
       //   （從 run.gifts／run.seeds 拿掉：之後再買回來＝買的，照半價）。賣掉的不回貨架；run.entered 不動（一趟留一張照樣可以留它）
+      // 片況：找老闆洗片（兩位客人之間）：{type:'wash', ids:[…]}，只收有雜音、還洗得動的，一次可以好幾張。effects 每張一筆 {washed: id, from, to, spend}
+      //   錯誤：off｜notNow｜badCount｜notInBag｜clean（還很乾淨）｜spent（洗過兩次，洗不動）｜noMoney
+      case 'wash': {
+        const q = condWashQuote(run, content, ch.ids);
+        if (!q.ok) return fail(q.error);
+        wcSpend(run, 'wash', q.price); if (q.free) run.cond.fu = { r: run.round, n: (run.cond.fu && run.cond.fu.r === run.round ? run.cond.fu.n | 0 : 0) + q.free };   // 洗碟機（relic）：這一輪免費的用掉幾張
+        q.list.forEach((x, i) => { condWash(run, x.id); effects.push({ washed: x.id, from: x.from, to: x.to, spend: i < q.free ? 0 : q.each }); });
+        return { ok: true, effects };
+      }
       case 'sell': {
         const id = ch.cardId, q = sellQuote(run, content, id);
         if (!q.ok) return fail(q.error);
@@ -9165,7 +9465,7 @@
   //   v7 A3（run.v7 的 a3 開著）：星數照「壓過的樣子」算（ownCard：包包裡的＝run.plus 的 keep；獎勵候選＝run.pending.kept）；沒開＝逐字舊算法
   function bagScore(content, ids, run) {
     const A3K = !!run && v7On(run, 'a3');
-    const cs = (ids || []).map(id => ownCard(content, run, id)).filter(Boolean), N = cs.length;
+    const cs = (ids || []).map(id => condStar(run, id, ownCard(content, run, id))).filter(Boolean), N = cs.length;   // 片況：背包裡有雜音的照扣過的星算（領獎的 ↑、木箱「至少一張會變強」、自動玩都看這支）；還沒拿到的照原星
     if (!N) return 0;
     if (run && luScore(run) && bagV7On(run)) {                    // v7（S1b）：上場制＝這個包包挑得出來最好的那一組上場的分數（luV7Score；不看這一輪是誰＝三色平均）×3＋替手
       const L = luCfg(content), n = luN(content), ctx = luV7Ctx(run, content, { generic: true });
@@ -9410,7 +9710,7 @@
     const r = clone(run), out = [];
     const free = x => isGift(r, content, x) || isSeed(r, content, x);
     for (const id of (r.sellNext || []).slice()) { if (r.bag.includes(id) && choose(r, content, { type: 'sell', cardId: id }).ok) out.push({ type: 'sell', cardId: id }); }   // cPolicy takeSell：收了就拿去櫃檯賣（只有量測選項會設）
-    for (let guard = 0; guard < 60 && r.bag.length > CFG.handSize; guard++) {
+    for (let guard = 0; guard < 60 && r.bag.length > bagKeep(r); guard++) {
       const pick = r.bag.filter(x => deadWeight(content, r.bag, x, undefined, r))
         .sort((a, b) => (free(a) ? 1 : 0) - (free(b) ? 1 : 0) || power(cardOf(content, a)) - power(cardOf(content, b)) || (a < b ? -1 : a > b ? 1 : 0))[0];
       if (pick == null) break;
@@ -9892,6 +10192,7 @@
     isMajor, majorsOf, relicClash, relicFree, relicNeed, relicGive, carryBase, v7ForRun, relicStart, carryOffer, carrySet, counterNow, counterPool, counterPick,   // v7 C1／C2／C3
     v7RelicCfg, v7RelicFx, relicV7, relicInfo, handPlusOf,   // v7 C4
     deckOn, deckLive, deckBack, freshOf, docFresh, slotOn,   // v9 整包輪流（duel.deck）
+    condOn, condCfg, condLive, condNumOk, condOf, condOffer, condWashQuote, condWashList, condFree, bagKeep, condWorse, condFind, condLost, condJust, condOut, condSeen, tagZh, condRound, condPolicy, fixCond,   // 片況（run.cond）
     g2On, g2List, fixGear2, rackView, wcRelics,     // v6 第 4 段 gear2（wcRelics＝攤位配件池，給測試）
     V7_RULES, V7_SEC, V7_DUEL, V7_IMPL, v7Parse, v7Of, v7Duel, v7On, backOf, v7Backs, v7Colors, v7Safe, v7Hide, v7HidDist, v7Held, v7Card, v7ShopKept, v7ModelOn, v7Dist, v7StarDist, v7HumanPrm,
     v7FlipCfg, v7Flip, v7AbilityOf,

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../shop.css">
 <link rel="stylesheet" href="../econ.css">
+<link rel="stylesheet" href="../cond.css">
 <style>
   .hx{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px 10px 10px;gap:6px;font-family:var(--zh);overflow:hidden}
   .hx .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
@@ -29,7 +30,7 @@
     <div class="hx">
       <div class="row"><b>開</b>
         <button class="h" data-k="bin:hiphop">箱子（嘻哈）</button><button class="h" data-k="bin:jazz">箱子（爵士）</button>
-        <button class="h" data-k="pick">特價箱挑三張</button><button class="h" data-k="bargain">特價箱 $100</button><button class="h" data-k="relic">櫃檯配件</button>
+        <button class="h" data-k="pick">特價箱挑三張</button><button class="h" data-k="bargain">特價箱 $100</button><button class="h" data-k="relic">櫃檯配件</button><button class="h" data-k="wash">洗片</button>
       </div>
       <div class="row"><b>模式</b>
         <button class="h" data-m="night">今晚</button><button class="h" data-m="pick">再來一夜（還沒挑）</button><button class="h" data-m="prologue">序章</button>
@@ -49,6 +50,7 @@
 <script src="../bins.js"></script>
 <script src="../content.js"></script>
 <script src="../engine.js"></script>
+<script src="../cond.js"></script>
 <script src="../fx.js"></script>
 <script src="../shop.js"></script>
 <script src="../shop-props.js"></script>
@@ -95,7 +97,7 @@
   // 假的 run：今晚的貨照 engine.newRun（同一個種子同一批貨）；特價箱先挑三張（今晚＝已經挑過），再補到包包張數、配件件數
   function makeRun(o) {
     if (o.mode === 'title') return null;
-    var r = E.newRun(C, { seedKey: o.seed, nightNo: 2, ace: o.ace, prologue: o.mode === 'prologue', v9: o.v9 });   // v9＝'0'：?v9=0 那條舊規則的一趟（沒給＝照 content＝新牌桌）
+    var r = E.newRun(C, { seedKey: o.seed, nightNo: 2, ace: o.ace, prologue: o.mode === 'prologue', v9: o.v9, cond: o.cond });   // v9＝'0'：?v9=0 那條舊規則的一趟（沒給＝照 content＝新牌桌）
     if (o.mode === 'night' || o.mode === 'duel') {
       var res = E.choose(r, C, { type: 'bargainPick', ids: r.shop.bargain.slice(0, 3) });
       if (!res.ok) H.errors.push('bargainPick ' + res.error);
@@ -106,13 +108,14 @@
     while (r.bag.length < o.bag && spare.length) r.bag.push(spare.shift());
     while (r.bag.length > o.bag) r.bag.pop();
     r.relics = ['dustcover', 'stylus', 'cleaner'].slice(0, o.relics);
+    if (r.cond) E.fixCond(r, C);   // 片況：上面直接改了背包，補上每張的紀錄（沒紀錄的＝NM）
     r.money = o.money;
     if (o.mode === 'duel') r.duel = { v: 'lab-4', fake: true };
     return r;
   }
   function opts() {
     return { mode: QS.mode || 'night', seed: QS.seed || 'econ-harness', ace: QS.ace || 'hall',
-      money: QS.money != null ? +QS.money : 800, bag: QS.bag != null ? +QS.bag : 8, relics: QS.relics != null ? +QS.relics : 2, v9: QS.v9 };
+      money: QS.money != null ? +QS.money : 800, bag: QS.bag != null ? +QS.bag : 8, relics: QS.relics != null ? +QS.relics : 2, v9: QS.v9, cond: QS.cond === '0' ? false : undefined };
   }
   H.reset = function (o) {
     EC.close();
@@ -148,6 +151,7 @@
     if (k === 'pick') return EC.bargainPick().then(function (ids) { upd(); return ids; });
     if (k === 'bargain') return EC.openBargain().then(upd);
     if (k === 'relic') return EC.openRelicShop().then(upd);
+    if (k === 'wash') return EC.openWash().then(upd);              // 片況：洗片頁
     if (k === 'sell') return EC.openCounterSell().then(upd);   // 第 A 波 5：櫃檯「賣給老闆」分頁
     if (/^bin:/.test(k)) return EC.openBin(k.slice(4)).then(upd);
     return Promise.resolve();
@@ -165,6 +169,7 @@
     st.say = function (id, text, o) { H.says.push({ t: performance.now(), id: id, text: text }); return os.apply(st, arguments); };
     st.onAction = onAction;
     st.interact('map');
+    if (window.DipLabCond) window.DipLabCond.config({ run: function () { return H.run; }, content: function () { return C; } });
     EC.configure({
       content: C, engine: E, stage: st, run: function () { return H.run; },
       choose: function (ch) { var res = E.choose(H.run, C, ch); H.chooses.push({ ch: ch, res: res }); upd(); return res; },

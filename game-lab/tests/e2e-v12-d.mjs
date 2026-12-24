@@ -40,11 +40,12 @@ const inPage = () => {
   X.rnd = E.makeRng(20261223);
   const pick = (a, n) => { const b = a.slice(), o = []; while (o.length < n && b.length) o.push(b.splice(Math.floor(X.rnd() * b.length), 1)[0]); return o; };
   X.fight = (k, pos) => {
-    const ace = E.TIERS[k % 3], relics = pick(Object.keys(C.relics), 1 + Math.floor(X.rnd() * 3)), r = E.newRun(C, { seedKey: 'v12d-e' + k, runNo: 2, ace, prologue: false, relics });
+    const ace = E.TIERS[k % 3], relics = pick(Object.keys(C.relics), 1 + Math.floor(X.rnd() * 3)), r = E.newRun(C, { seedKey: 'v12d-e' + k, runNo: 2, ace, prologue: false, relics, cond: k % 2 ? false : undefined });   // 單數場＝聽膩的舊規則、雙數場＝片況
     const bp = E.bargainPolicy(r, C); if (bp) E.choose(r, C, bp); if (pos > 1) E.jumpTo(r, C, pos);
     r.relics = relics; r.atk = Math.floor(X.rnd() * 5); r.def = Math.floor(X.rnd() * 4); r.hp = r.maxHp = 40; r.level = 4;
     r.tag = r.tag || {}; r.bag.forEach(id => { if (X.rnd() < .4) r.tag[id] = ['first', 'mint', 'sign'][Math.floor(X.rnd() * 3)]; });
     if (r.wear) r.bag.forEach(id => { if (X.rnd() < .4) r.wear[id] = { g: Math.floor(X.rnd() * 5), n: Math.floor(X.rnd() * 3) }; });
+    if (r.cond) r.bag.forEach(id => { if (X.rnd() < .6) r.cond.c[id].h = 1 + Math.floor(X.rnd() * 6); });
     for (const ch of E.lineupPrep(r, C)) E.choose(r, C, ch);
     if (r.lineupDue && E.runPolicy(r, C)) E.choose(r, C, E.runPolicy(r, C));
     const f = E.startFight(r, C, {}); if (!f) return null; f.duel.e.hp = f.duel.e.max = 60; return { d: f.duel, r };
@@ -164,10 +165,11 @@ S.D3 = async (page, size) => {
   await toDuel(page, { pos: 6, hp: 40, maxHp: 40 }, { q: Q('&fast=1'), settle: 200 }); await page.evaluate(inPage);
   const r = await page.evaluate(async ([src]) => {
     const E = window.DipLabEngine, C = window.DipLabContent, X = window.__v12d, look = (0, eval)('(' + src + ')'), o = { hands: 0, bad: [], names: {}, two: 0, most: 0, tall: 0, longest: '' };
-    X.rnd = E.makeRng(77); const A = X.mount(X.fight(1, 6));
-    for (let k = 0; o.hands < 200 && k < 60; k++) {
-      const f = X.fight(100 + k, 1 + Math.floor(X.rnd() * 25)); if (!f) continue; const d = f.d; if (X.rnd() < .3) d.p.drink = { k: 3, n: 3, kind: 'sorghum' };
-      for (let t = 0; t < 8 && !d.over && o.hands < 200; t++) {
+    X.rnd = E.makeRng(77); let A = null;
+    for (const odd of [1, 0]) { A = X.mount(X.fight(odd ? 1 : 2, 6)); const lim = o.hands + 100;   // 籤名照掛著的那一場：舊的一趟（聽膩）叫近全新、片況的一趟叫平整；各一百手
+    for (let k = 0; o.hands < lim && k < 60; k++) {
+      const f = X.fight(100 + k * 2 + odd, 1 + Math.floor(X.rnd() * 25)); if (!f) continue; const d = f.d; if (X.rnd() < .3) d.p.drink = { k: 3, n: 3, kind: 'sorghum' };
+      for (let t = 0; t < 8 && !d.over && o.hands < lim; t++) {
         if (E.canApex(d) && X.rnd() < .6) E.activateApex(d, {});
         const ev = E.resolveTurn(d, E.policies.thoughtful(d, E.makeRng(k * 9 + t), {}, C)), cl = (ev.events || ev).find(x => x.t === 'clash'); if (!cl) continue; o.hands++;
         A._callout(cl, { duel: d, wait: true, pre: t === 0 && X.rnd() < .5 ? ['放大鏡：他 −2'] : null }); const b = look(), want = [['你', cl.toP | 0], ['他', cl.toE | 0]];
@@ -180,11 +182,11 @@ S.D3 = async (page, size) => {
         if (b.rows.length === 2) o.two++; const m = Math.max(...b.rows.map(x => x.list.length)); if (m > o.most) o.most = m; if (b.c9.h > o.tall) { o.tall = b.c9.h; o.longest = ctx[3]; }
         b.rows.forEach(x => x.list.forEach(t2 => { const q = t2.replace(/（.*?）/g, '').replace(/ [+−]\d+$/, '').replace(/\d+/g, 'n'); o.names[q] = (o.names[q] || 0) + 1; }));
       }
-    }
+    } }
     A._callout(null); return o;
   }, [String(boxLook)]);
   const sc = await noScroll(page);
-  record('D3', size, r.hands === 200 && !r.bad.length && r.most >= 4 && r.two > 0 && ['品味', '底氣', '他的品味', '他的底氣', '首版', '近全新'].every(k => r.names[k] > 0) && scrollOk(sc) && !errs(page).length,
+  record('D3', size, r.hands === 200 && !r.bad.length && r.most >= 4 && r.two > 0 && ['品味', '底氣', '他的品味', '他的底氣', '首版', '近全新', '平整'].every(k => r.names[k] > 0) && scrollOk(sc) && !errs(page).length,
     `200 手隨機對局：小框的數字加起來＝大字、每一顆都看得到；最多一排 ${r.most} 顆、兩邊都扣 ${r.two} 手、最高 ${r.tall} px；出現過 ${Object.keys(r.names).length} 種（${Object.keys(r.names).slice(0, 14).join('、')}…）；不對 ${r.bad.length} ${J(r.bad.slice(0, 4))}；捲 ${J(sc)} ${errs(page).slice(0, 2)}`);
 };
 // 真手指打三手：大字＝聲望真的少了幾點（那一手有回聲望的另外算）。newRun 只收一件開局配件，三件要直接寫進存檔（patch）
@@ -246,7 +248,7 @@ S.D7 = async (page, size) => {
 };
 // ---------------- D11：聽膩 ----------------
 S.D11 = async (page, size) => {
-  await toDuel(page, { pos: 6 }, { settle: 300, patch: r => { r.wear = r.wear || {}; r.bag.forEach((id, k) => { r.wear[id] = k % 2 ? { g: 4, n: 0 } : { g: 0, n: 1 }; }); } });
+  await toDuel(page, { pos: 6, cond: false }, { settle: 300, patch: r => { r.wear = r.wear || {}; r.bag.forEach((id, k) => { r.wear[id] = k % 2 ? { g: 4, n: 0 } : { g: 0, n: 1 }; }); } });
   const list = await page.evaluate(() => window.DipLabDuel.api().view().hand.map((c, i) => c && ({ i, worn: c.worn | 0, ear: c.ear, ax: c.wornAxis, a: { c: c.c, o: c.o, h: c.h } })).filter(Boolean)), bad = [], out = [];
   for (const kind of ['worn', 'almost']) {
     const c = list.find(x => (kind === 'worn' ? x.worn > 0 : !x.worn && (x.ear | 0) === 1)); if (!c) { bad.push(kind + ' 沒有那一張'); continue; }

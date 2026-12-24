@@ -181,9 +181,9 @@ const pk = page => page.evaluate(() => {
 });
 const hitBox = (a, B) => a[0] < B[2] - .5 && a[2] > B[0] + .5 && a[1] < B[3] - .5 && a[3] > B[1] + .5;
 S.R14 = [['R14 小卡', async (W, H, ok) => {
-  const { ctx, page, errs } = await mk(W, H, { patch: fill(12) }), U = (await ui(page)).feel; const a0 = await pk(page);
+  const { ctx, page, errs } = await mk(W, H, { patch: fill(12) }), U = (await ui(page)).feel; const a0 = await pk(page), line = await page.evaluate(() => (window.__lab.run.cond ? window.DipLabContent.cond.ui.pack : null)) || U.packLine;   // 片況的一趟：第一行少了「不會用完」
   await tapAt(page, '.dl .v9pl'); await sleep(300); const a = await pk(page); await shot(page, `r14-${W}x${H}`);
-  ok('點那一疊＝小卡：規則一句、背包裡每一張都有', a0.role === 'button' && !a0.on && a.on && a.rule === U.packLine && a.ids.length === a.draw.length && a.draw.length === 7 && new Set(a.ids).size === 7 && a.ids.every(id => a.draw.includes(id)), { role: a0.role, aria: a0.aria, n: a.ids.length, draw: a.draw.length, rule: a.rule });
+  ok('點那一疊＝小卡：規則一句、背包裡每一張都有', a0.role === 'button' && !a0.on && a.on && a.rule === line && a.ids.length === a.draw.length && a.draw.length === 7 && new Set(a.ids).size === 7 && a.ids.every(id => a.draw.includes(id)), { role: a0.role, aria: a0.aria, n: a.ids.length, draw: a.draw.length, rule: a.rule });
   ok('整張在盤面裡、不蓋手牌與那一疊、字不切、12px 以上、不捲', a.box[0] >= a.root[0] && a.box[2] <= a.root[2] && a.box[1] >= a.root[1] && !a.hand.some(h => hitBox(a.box, h)) && !hitBox(a.box, a.pool) && !a.cut.length && a.fs >= 12 && a.sc[0] <= 0 && a.sc[1] <= 0, { box: a.box.map(Math.round), cut: a.cut, fs: a.fs, sc: a.sc });
   // 換一個抽牌順序，排法要一樣（看不出下一張是哪張）
   await page.keyboard.press('Escape'); await sleep(120); const esc = await pk(page); await page.evaluate(() => { window.DipLabDuel.api().duel().p.draw.reverse(); }); await tapAt(page, '.dl .v9pl'); await sleep(250); const r = await pk(page);

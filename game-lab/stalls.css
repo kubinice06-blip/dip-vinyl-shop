@@ -418,6 +418,7 @@ button.st-sleeve.back{cursor:pointer;}
 .lb-sheet.n9 .st-foot>.lb-btn.pri:only-child{flex:1;}                /* 做完停住那一頁只有一顆：放滿一整排 */
 .lb-sheet.n9 .st-gtip,.lb-sheet.n9 .st-gres{font-size:12px;}
 .lb-sheet.n9 .st-gres.c-ouch,.lb-sheet.n9 .st-gres.c-bump{color:#c25700;}
+.lb-sheet.n9 .st-gwide{margin-top:6px;} .lb-sheet.n9 .st-gwide .st-gres{gap:8px;}   /* 轉到配件（relic）：整排寬的那一列 */
 .lb-sheet.n9 .st-gres .ds9{display:block;font-size:12px;font-weight:400;line-height:1.4;}   /* v143：轉到的配件做什麼 */
 .lb-sheet.n9 .st-gig{justify-content:center;gap:14px;}
 .lb-sheet.n9 .st-gig .st-gn{min-width:44px;font:700 24px/44px var(--mono);text-align:center;}
@@ -485,3 +486,11 @@ button.st-sleeve.back{cursor:pointer;}
 html.v9c .st-dmini .v8t{font-size:12px;line-height:14px;padding:0;}
 html.v9c .st-dmini .st-ptag,html.v9c .st-mat .st-ptag{font-size:12px;line-height:14px;}
 html.v9c .st-slip .stars.st-slst{font-size:12px;}
+/* 片況（2026-12-24；cond.css 的 .cnd.in）：醫生清潔墊那行「[VG] 有雜音」、付錢之前那行「[VG] → [NM]」裡的貼紙跟字留一點空 */
+.lb-sheet.n9 .st-mat .tx small .cnd{margin-right:5px;}
+.lb-sheet.n9 .st-dmini .nw.rt{left:auto;right:0;top:-2px;width:14px;height:24px;padding:0;letter-spacing:0;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;} .lb-sheet.n9 .st-dmini.on .nw.rt{top:-3px;right:-1px;}   /* 那排小封面：左邊疊了片況貼紙（17）＋籤（14）就滿了，「新」換到右上角（「壓」也在右上，但壓過的不會是新到的） */
+.lb-sheet.n9 .st-fx .cnd{margin:0 0 0 4px;}
+.lb-sheet.n9 .st-fx .cnd:first-child{margin:0 4px 0 0;}
+.lb-sheet.n9.st-k-trade .st-shd h3 small,.lb-sheet.n9.st-k-market .st-shd h3 small{letter-spacing:0;color:var(--ink);}   /* 買唱片的兩攤：攤名旁邊「都是 NEW，全新」（360 寬、錢六位數也放得下） */
+.lb-sheet.st-draft .hd .sub{font-size:12px;color:var(--ink);}   /* 中繼點開局挑一張：標題旁邊「都是 NM，很乾淨」 */
+.lb-sheet.n9 .st-gear2 .st-gres.cnd1{margin-top:-16px;}   /* 轉到金邊盤多一行「VG+ 有細紋」：往上借機器底下掉蛋的那塊空位（開完蛋就空著），矮螢幕才不會多捲一行 */

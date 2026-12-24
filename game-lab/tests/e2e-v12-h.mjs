@@ -11,7 +11,7 @@ const want = k => !ONLY.length || ONLY.includes(k);
 const T8 = ['tip_low', 'tip_may', 'tip_swap', 'tip_alt', 'tip_pool', 'tip_worn', 'tip_atk', 'tip_tell', 'tip_six', 'tip_hid', 'tip_mute'];      // 前十則＝規格 T-8；tip_mute＝他什麼都沒說的那一手（合併報告 38）
 const T8x = ['tip_atkA', 'tip_atkD'];      // tip_atk 分開記的兩半
 const OLD = ['tip_mirror', 'tip_bluff', 'tip_block', 'tip_ace', 'tip_rounds', 'tip_lastplay', 'tip_read', 'tip_half', 'tip_none', 'tip_hit', 'tip_apex', 'tip_apexMiss', 'tip_assistCut', 'tip_assistSeal', 'tip_gearDebuff', 'tip_fac', 'tip_rest', 'tip_v7hand', 'tip_v7hid', 'tip_v7back', 'tip_v7read', 'tip_v8tag', 'tip_v8sign', 'tip_enc'];
-const SEEN = Object.assign({ night: true, apexPick: true, ace10: true, lineup: true, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, v7backs: true, encore: true, giftFirst: true, crowdIntro: true, expertIntro: true }, Object.fromEntries(OLD.concat(T8).map(k => [k, true])), Object.fromEntries(T8x.map(k => [k, false])));
+const SEEN = Object.assign({ night: true, apexPick: true, ace10: true, lineup: true, wear: true, aceSwap: true, counterSell: true, unlockHint: true, lotAll: true, lotHint: true, v7backs: true, encore: true, giftFirst: true, crowdIntro: true, expertIntro: true }, Object.fromEntries(OLD.concat(T8).map(k => [k, true])), Object.fromEntries(T8x.map(k => [k, false])), { tip_cond: true, tip_fair: true, condNoise: true, condLast: true });
 const b = await launch();
 const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}.png` }).catch(() => {}); };
 const saveOf = p => p.evaluate(() => JSON.parse(localStorage.dipGameLab_v1));
@@ -67,12 +67,15 @@ const CASE = {
   tip_swap: { seed: { pos: 3, ace: 'hall', seedKey: '20261113' }, at: '.dl .hand .tile:not(.ace)', hands: 5 },
   tip_alt: { seed: { pos: 2, ace: 'pearl', seedKey: '20261100' }, at: '.dl .hand .tile' },
   tip_pool: { seed: { pos: 1, ace: 'hall', seedKey: '20261100' }, at: '.dl .v9pl', hands: 3 },
-  tip_worn: { seed: { pos: 3, ace: 'hall', seedKey: '20261100' }, at: '.dl .hand .v7c .n', patch: 's.run.wear = {}; s.run.bag.forEach((id, k) => { s.run.wear[id] = { g: k % 2 ? 4 : 1, n: 0 }; });' },
+  tip_worn: { seed: { pos: 3, ace: 'hall', seedKey: '20261100', cond: false }, at: '.dl .hand .v7c .n', patch: 's.run.wear = {}; s.run.bag.forEach((id, k) => { s.run.wear[id] = { g: k % 2 ? 4 : 1, n: 0 }; });' },
   tip_atk: { seed: { pos: 3, ace: 'hall', seedKey: '20261100' }, at: '.dl [data-tut^="e-stat"]', chip: true, fresh: ['tip_atk'] },                                      // 品味、底氣都有、兩個都沒講過：圈他名字旁那兩顆小籤（chip＝D-7；還沒有小籤的那一版圈他的名字）
   tip_atkA: { seed: { pos: 2, ace: 'hall', seedKey: '20261100' }, at: '.dl [data-tut^="e-stat"] [data-st="a"]', chip: true, one: true, fresh: ['tip_atk', 'tip_atkA'] },            // 第 2 位只有品味
   tip_atkD: { seed: { pos: 3, ace: 'hall', seedKey: '20261100' }, at: '.dl [data-tut^="e-stat"] [data-st="d"]', chip: true, one: true, fresh: ['tip_atk'], seen: ['tip_atkA'] },   // 品味講過了：第 3 位只補底氣那半句，只圈「底」那一顆（one＝不碰到隔壁那顆）
   tip_tell: { seed: { pos: 2, ace: 'hall', seedKey: '20261104' }, at: '.dl [data-tut="e-hint"]' },
   tip_six: { seed: { pos: 6, ace: 'hall', seedKey: '20261101' }, at: '.dl .v9s .bk.up' },
+  // 片況（v144）：台上第一次有不一樣的貼紙、第一次有快壞的；圈的是那張唱片
+  tip_cond: { seed: { pos: 3, ace: 'hall', seedKey: '20261100' }, at: '.dl .hand .tile:not(.ace)', patch: 's.run.bag.forEach((id, k) => { s.run.cond.c[id].h = k % 2 ? 9 : 5; });' },
+  tip_fair: { seed: { pos: 4, ace: 'hall', seedKey: '20261100' }, at: '.dl .hand .tile:not(.ace)', patch: 's.run.bag.forEach((id, k) => { s.run.cond.c[id].h = k % 2 ? 9 : 1; });' },
   tip_hid: { seed: { pos: 11, ace: 'hall', seedKey: '20261101' }, at: '.dl .v9s .bk.hid' },
   tip_hid2: { id: 'tip_hid', seed: { pos: 11, ace: 'hall', seedKey: '20261104' }, at: '.dl .v9s .bk.hid', two: true },       // 蓋著那張掛著「也可能」：不會是他說的那一種，只剩兩種
   tip_mute: { seed: { pos: 16, ace: 'hall', seedKey: '20261103' }, at: '.dl .v9s .bk' }                                       // 第 16 位起他有時候什麼都不說：三張都掛「可能」、台上沒有標籤；圈三張封套
@@ -92,7 +95,7 @@ const checkTip = (r, id, texts, ringOk) => {
   return bad;
 };
 const ringOn = (page, sel) => page.evaluate(sel => { const g = document.querySelector('#tutTip .tip-ring'); if (!g || g.hidden) return false; const r = g.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; return [...document.querySelectorAll(sel)].some(e => { const q = e.getBoundingClientRect(); return q.width && cx >= q.left - 1 && cx <= q.right + 1 && cy >= q.top - 1 && cy <= q.bottom + 1; }); }, sel);
-const textsOf = (page, id) => page.evaluate(id => { const U = window.DipLabContent.v9.duel.ui.tips, k = id.slice(4); return Object.keys(U).filter(x => x === k || new RegExp('^' + k + '[A-Z0-9]').test(x)).map(x => U[x]); }, id);
+const textsOf = (page, id) => page.evaluate(id => { const U = window.DipLabContent.v9.duel.ui.tips, k = id.slice(4), ct = window.__lab.run && window.__lab.run.cond ? window.DipLabContent.cond.tip : null; if (ct && { cond: 1, fair: 1, six: 1 }[k]) return [ct[k === 'cond' ? 'look' : k]]; return Object.keys(U).filter(x => x === k || new RegExp('^' + k + '[A-Z0-9]').test(x)).map(x => U[x]); }, id);
 
 const jobs = [];
 async function oneTip(tag, W, H) {

@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3428（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3552（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -2482,6 +2482,150 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・rules.atk | 你剋中他就多扣；他扣到你也多扣。 | 本規格新寫 | `shop12.rules.atk` |
 | （畫面字）・rules.def | 被扣時少扣，最多擋一半。 | 本規格新寫 | `shop12.rules.def` |
 
+## 片況・畫面字（貼紙旁邊、背包、唱片資訊、洗片、播壞、找回來、攤位；{x} 由畫面代入）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・k | 片況 | 本規格新寫 | `cond.ui.k` |
+| （畫面字）・zh.NEW | 全新 | 本規格新寫 | `cond.ui.zh.NEW` |
+| （畫面字）・zh.NM+ | 像新的 | 本規格新寫 | `cond.ui.zh.NM+` |
+| （畫面字）・zh.NM | 很乾淨 | 本規格新寫 | `cond.ui.zh.NM` |
+| （畫面字）・zh.VG+ | 有細紋 | 本規格新寫 | `cond.ui.zh.VG+` |
+| （畫面字）・zh.VG | 有雜音 | 本規格新寫 | `cond.ui.zh.VG` |
+| （畫面字）・zh.FAIR | 快壞了 | 本規格新寫 | `cond.ui.zh.FAIR` |
+| （畫面字）・bad | 壞了 | 本規格新寫 | `cond.ui.bad` |
+| （畫面字）・aria | 片況 {g}，{zh} | 本規格新寫 | `cond.ui.aria` |
+| （畫面字）・all | 都是 {g}，{zh} | 本規格新寫 | `cond.ui.all` |
+| （畫面字）・open | {g} {zh} | 本規格新寫 | `cond.ui.open` |
+| （畫面字）・openLast | {g} 再出就壞 | 本規格新寫 | `cond.ui.openLast` |
+| （畫面字）・openWon | {g} 打贏就壞 | 本規格新寫 | `cond.ui.openWon` |
+| （畫面字）・low | {from}→{to} 雜音 | 本規格新寫 | `cond.ui.low` |
+| （畫面字）・lowA | {a} {from}→{to} 雜音 | 本規格新寫 | `cond.ui.lowA` |
+| （畫面字）・pack | 出掉的回背包最底下，再抽一張上來。 | 本規格新寫 | `cond.ui.pack` |
+| （畫面字）・infoLow | {a}少 {n} 星 | 本規格新寫 | `cond.ui.infoLow` |
+| （畫面字）・bag | 左下角是片況，越出越舊。 | 本規格新寫 | `cond.ui.bag` |
+| （畫面字）・wash1 | 洗過 1 次 | 本規格新寫 | `cond.ui.wash1` |
+| （畫面字）・washN | 洗過 {n} 次 | 本規格新寫 | `cond.ui.washN` |
+| （畫面字）・washMax | 洗過 {n} 次，洗不動了 | 本規格新寫 | `cond.ui.washMax` |
+| （畫面字）・fairN | 快壞 {n} 張 | 本規格新寫 | `cond.ui.fairN` |
+| （畫面字）・rule | 越出越舊；VG 起最高的少 1 星，FAIR 再出就壞。雜音找老闆洗。 | 本規格新寫 | `cond.ui.rule` |
+| （畫面字）・wash | 洗片 | 本規格新寫 | `cond.ui.wash` |
+| （畫面字）・washSub | {k} 張有雜音 | 本規格新寫 | `cond.ui.washSub` |
+| （畫面字）・washSubN | 還不用洗 | 本規格新寫 | `cond.ui.washSubN` |
+| （畫面字）・washSub0 | 都洗不動了 | 本規格新寫 | `cond.ui.washSub0` |
+| （畫面字）・washNote | 一張 ${n}。每張第一次到 {a}，第二次到 {b}，再來洗不動。 | 本規格新寫 | `cond.ui.washNote` |
+| （畫面字）・washPick | 先點要洗的 | 本規格新寫 | `cond.ui.washPick` |
+| （畫面字）・washGo | 洗 {k} 張・${n} | 本規格新寫 | `cond.ui.washGo` |
+| （畫面字）・washGo0 | 洗 {k} 張・免費 | 本規格新寫 | `cond.ui.washGo0` |
+| （畫面字）・washFree | 洗碟機免費 {k} 張，再來一張 ${n}。 | 本規格新寫 | `cond.ui.washFree` |
+| （畫面字）・washPoor | 還差 ${n} | 本規格新寫 | `cond.ui.washPoor` |
+| （畫面字）・washTo | {from} → {to} | 本規格新寫 | `cond.ui.washTo` |
+| （畫面字）・washSpent | 洗不動了 | 本規格新寫 | `cond.ui.washSpent` |
+| （畫面字）・washOk | 洗好了 | 本規格新寫 | `cond.ui.washOk` |
+| （畫面字）・washNone | 背包裡沒有要洗的。 | 本規格新寫 | `cond.ui.washNone` |
+| （畫面字）・washNone2 | 出到 VG 就有雜音，再拿來洗。 | 本規格新寫 | `cond.ui.washNone2` |
+| （畫面字）・washAria | 洗了從 {from} 變 {to} | 本規格新寫 | `cond.ui.washAria` |
+| （畫面字）・washDone | 《{album}》洗回 {g} | 本規格新寫 | `cond.ui.washDone` |
+| （畫面字）・broke | 《{album}》壞了 | 本規格新寫 | `cond.ui.broke` |
+| （畫面字）・brokePos | 陪你打到第 {pos} 位 | 本規格新寫 | `cond.ui.brokePos` |
+| （畫面字）・brokeMore | {t}也壞了 | 本規格新寫 | `cond.ui.brokeMore` |
+| （畫面字）・brokeMoreN | 另外 {k} 張也壞了 | 本規格新寫 | `cond.ui.brokeMoreN` |
+| （畫面字）・brokeFill | 背包不滿五張，老闆補了{t} | 本規格新寫 | `cond.ui.brokeFill` |
+| （畫面字）・brokeFillN | 背包不滿五張，老闆補了 {k} 張 | 本規格新寫 | `cond.ui.brokeFillN` |
+| （畫面字）・brokeShelf | 唱片櫃裡那張沒事。 | 本規格新寫 | `cond.ui.brokeShelf` |
+| （畫面字）・brokeStamp | 壞了 | 本規格新寫 | `cond.ui.brokeStamp` |
+| （畫面字）・gotVG | 《{album}》有雜音了，少 1 星 | 本規格新寫 | `cond.ui.gotVG` |
+| （畫面字）・gotVG0 | 《{album}》有雜音了 | 本規格新寫 | `cond.ui.gotVG0` |
+| （畫面字）・gotVGn | 《{album}》等 {k} 張有雜音了 | 本規格新寫 | `cond.ui.gotVGn` |
+| （畫面字）・gotFAIR | 《{album}》快壞了 | 本規格新寫 | `cond.ui.gotFAIR` |
+| （畫面字）・gotFAIRn | 《{album}》等 {k} 張快壞了 | 本規格新寫 | `cond.ui.gotFAIRn` |
+| （畫面字）・gotWash | 找老闆洗 | 本規格新寫 | `cond.ui.gotWash` |
+| （畫面字）・gotIn | 背包裡{t} | 本規格新寫 | `cond.ui.gotIn` |
+| （畫面字）・gotDown | 《{album}》變舊了：{from} → {g} | 本規格新寫 | `cond.ui.gotDown` |
+| （畫面字）・gotDownN | 《{album}》等 {k} 張變舊了 | 本規格新寫 | `cond.ui.gotDownN` |
+| （畫面字）・gotDownS | {k} 張變舊了 | 本規格新寫 | `cond.ui.gotDownS` |
+| （畫面字）・gotDownC | 背包 {k} 張變舊 | 本規格新寫 | `cond.ui.gotDownC` |
+| （畫面字）・gotVGC | 背包 {k} 張雜音 | 本規格新寫 | `cond.ui.gotVGC` |
+| （畫面字）・gotFAIRC | 背包 {k} 張快壞 | 本規格新寫 | `cond.ui.gotFAIRC` |
+| （畫面字）・found | 幫你找到的 | 本規格新寫 | `cond.ui.found` |
+| （畫面字）・foundS | 找到的 | 本規格新寫 | `cond.ui.foundS` |
+| （畫面字）・foundKeep | 老闆幫你找回來的，只留這一輪。 | 本規格新寫 | `cond.ui.foundKeep` |
+| （畫面字）・back | 《{album}》回來了，−${n} | 本規格新寫 | `cond.ui.back` |
+| （畫面字）・spar | 輸贏都不扣東西，唱片也不會變舊。 | 本規格新寫 | `cond.ui.spar` |
+| （畫面字）・home | 挑一張放上去，不會變舊。 | 本規格新寫 | `cond.ui.home` |
+| （畫面字）・foundGo | 點封面，去特價區看 | 本規格新寫 | `cond.ui.foundGo` |
+| （畫面字）・sellMin | 除了王牌，至少留 {n} 張，才輪得動。 | 本規格新寫 | `cond.ui.sellMin` |
+| （畫面字）・sellLow | 有雜音的、洗過的，最多 ${n}。 | 本規格新寫 | `cond.ui.sellLow` |
+| （畫面字）・goalBk | 回去買 | 本規格新寫 | `cond.ui.goalBk` |
+| （畫面字）・lowTag | 有雜音 | 本規格新寫 | `cond.ui.lowTag` |
+| （畫面字）・washedTag | 洗過 | 本規格新寫 | `cond.ui.washedTag` |
+| （畫面字）・noConsign | 有雜音的、洗過的不收。 | 本規格新寫 | `cond.ui.noConsign` |
+| （畫面字）・noTag | 不收 | 本規格新寫 | `cond.ui.noTag` |
+| （畫面字）・mint | 平整 | 本規格新寫 | `cond.ui.mint` |
+| 唱片醫生・docLine | 新到的可以重壓，主力和有雜音的可以整新。 | 本規格新寫 | `cond.ui.docLine` |
+| （畫面字）・docGets | 重壓、整新 | 本規格新寫 | `cond.ui.docGets` |
+| （畫面字）・docNone | 沒有這一輪新到的，也沒有要整新的。 | 本規格新寫 | `cond.ui.docNone` |
+| （畫面字）・docMinted | 整新好了：{from} → {to}，{tag} | 本規格新寫 | `cond.ui.docMinted` |
+| （畫面字）・docMintDone | 《{album}》{tag}了，洗到 {g}。 | 本規格新寫 | `cond.ui.docMintDone` |
+| （畫面字）・docDid | 這張整新過了，一張只做一次。 | 本規格新寫 | `cond.ui.docDid` |
+| （畫面字）・docPressFx | 哪一種加 {k} 星？這一趟都有效，片況不變。 | 本規格新寫 | `cond.ui.docPressFx` |
+| （畫面字）・docFx | {from} → {to}，變成{tag}：{fx}。 | 本規格新寫 | `cond.ui.docFx` |
+| （畫面字）・docFxHas | {from} → {to}，{tag}還在。 | 本規格新寫 | `cond.ui.docFxHas` |
+| （畫面字）・fresh | 新到 | 本規格新寫 | `cond.ui.fresh` |
+| 飲料攤・teaLine | 冬瓜茶一杯，喝了再拚。 | 本規格新寫 | `cond.ui.teaLine` |
+| （畫面字）・consignNone | 沒有能寄的 | 本規格新寫 | `cond.ui.consignNone` |
+| （畫面字）・askNew | 換來的至少是 {g}。 | 本規格新寫 | `cond.ui.askNew` |
+| （畫面字）・washer | 每一輪，找老闆洗片免費 {n} 張。 | 本規格新寫 | `cond.ui.washer` |
+
+## 片況・試玩面板（只在預覽站出現，正式站看不到）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| （畫面字）・try.sec | 這次加的：片況 | 本規格新寫 | `cond.ui.try.sec` |
+| （畫面字）・try.grade | 六種片況 | 本規格新寫 | `cond.ui.try.grade` |
+| （畫面字）・try.gradeSub | 直接開打，台上從 NEW 排到 FAIR | 本規格新寫 | `cond.ui.try.gradeSub` |
+| （畫面字）・try.wash | 找老闆洗片 | 本規格新寫 | `cond.ui.try.wash` |
+| （畫面字）・try.washSub | 三張有雜音，直接開洗片那一頁 | 本規格新寫 | `cond.ui.try.washSub` |
+| （畫面字）・try.broke | 播壞一張 | 本規格新寫 | `cond.ui.try.broke` |
+| （畫面字）・try.brokeSub | 出過 FAIR 又打贏，那張就壞 | 本規格新寫 | `cond.ui.try.brokeSub` |
+| （畫面字）・try.brokeGo | 出過 FAIR 那張再打贏，它就壞了。 | 本規格新寫 | `cond.ui.try.brokeGo` |
+| （畫面字）・try.found | 找回來了 | 本規格新寫 | `cond.ui.try.found` |
+| （畫面字）・try.foundSub | 老闆幫你找到，放在特價區 | 本規格新寫 | `cond.ui.try.foundSub` |
+| （畫面字）・try.mine | 回到原本那一趟 | 本規格新寫 | `cond.ui.try.mine` |
+| （畫面字）・try.mineSub | 第 {pos} 位那一趟，背包照原樣 | 本規格新寫 | `cond.ui.try.mineSub` |
+| （畫面字）・try.sec2 | 第 2 段：聲望 | 本規格新寫 | `cond.ui.try.sec2` |
+| （畫面字）・try.drinkSub | 直接到市集：聲望扣一截 | 本規格新寫 | `cond.ui.try.drinkSub` |
+| （畫面字）・try.drinkGo | 聲望 {hp}/{max}：點飲料攤看冬瓜茶 | 本規格新寫 | `cond.ui.try.drinkGo` |
+| （畫面字）・try.rulesSub | 聲望、片況、上場那幾段照新規則 | 本規格新寫 | `cond.ui.try.rulesSub` |
+| （畫面字）・try.how_washer | 三張有雜音，這一輪前兩張免費洗 | 本規格新寫 | `cond.ui.try.how_washer` |
+| （畫面字）・try.gearWash | {name}：直接洗片 | 本規格新寫 | `cond.ui.try.gearWash` |
+
+## 片況・老闆與站主說的（點老闆洗片、第一次有雜音、播壞、幫你找到）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆・noisy | 《{album}》有雜音了，少 1 星。點我，我幫你洗。 | 本規格新寫 | `cond.say.noisy` |
+| 老闆・noisy0 | 《{album}》有雜音了。點我，我幫你洗。 | 本規格新寫 | `cond.say.noisy0` |
+| 老闆・fairSpent | 《{album}》再出就壞，也洗不動了。 | 本規格新寫 | `cond.say.fairSpent` |
+| 老闆・fair | 《{album}》再出就壞了，要洗趁現在。 | 本規格新寫 | `cond.say.fair` |
+| 老闆・broke1 | 壞了就播不動了。下一輪我幫你找找看。 | 本規格新寫 | `cond.say.broke1` |
+| 老闆・broke | 我再找找看，不一定有。 | 本規格新寫 | `cond.say.broke` |
+| 老闆・brokeTalk | 壞了的那張別丟，封面掛牆上也好看。 | 本規格新寫 | `cond.say.brokeTalk` |
+| 老闆・found | 《{album}》找到了，照原價賣你。 | 本規格新寫 | `cond.say.found` |
+| 老闆・washed | 洗好了。 | 本規格新寫 | `cond.say.washed` |
+| 老闆・washedLast | 好了。這張下次洗不動了。 | 本規格新寫 | `cond.say.washedLast` |
+| 老闆・washedLastN | 好了。有 {k} 張下次洗不動了。 | 本規格新寫 | `cond.say.washedLastN` |
+| 老闆・washedLast1 | 好了。《{album}》下次洗不動了。 | 本規格新寫 | `cond.say.washedLast1` |
+
+## 片況・對決裡第一次遇到的小提示（一輩子各一次）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 老闆・look | 唱片左下角是片況，越出越舊。 | 本規格新寫 | `cond.tip.look` |
+| 老闆・fair | FAIR 再出就壞了，捨不得先別出。 | 本規格新寫 | `cond.tip.fair` |
+| 老闆・six | 後面的客人，帶的唱片有 {n} 顆星的。 | 本規格新寫 | `cond.tip.six` |
+| 老闆・v8tag | 有這種小籤的，打起來不一樣。 | 本規格新寫 | `cond.tip.v8tag` |
+
 ## v9・畫面字（對決線；{x} 由畫面代入）
 
 | 說話者 | 句子 | 出處 | 位置 |
@@ -2588,7 +2732,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・swap | 換掉這張 | 本規格新寫 | `v9.duel.ui.swap` |
 | （畫面字）・swapSub | 從背包抽 | 本規格新寫 | `v9.duel.ui.swapSub` |
 | （畫面字）・swapRule | 出第一張之前，台上的唱片可以換掉一張，一場一次。 | 本規格新寫 | `v9.duel.ui.swapRule` |
-| （畫面字）・trySwapSec | 這次改的：樂歷 Lv 3 | 本規格新寫 | `v9.duel.ui.trySwapSec` |
+| （畫面字）・trySwapSec | 之前改的：樂歷 Lv 3 | 本規格新寫 | `v9.duel.ui.trySwapSec` |
 | （畫面字）・trySwap | 開打換一張台上的唱片 | 本規格新寫 | `v9.duel.ui.trySwap` |
 | （畫面字）・trySwapSub | 直接開打。打開一張，右上角就能換掉 | 本規格新寫 | `v9.duel.ui.trySwapSub` |
 | （畫面字）・trySwapGo | 打開台上一張，右上角可以把它換掉。 | 本規格新寫 | `v9.duel.ui.trySwapGo` |

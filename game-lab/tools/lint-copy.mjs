@@ -4,7 +4,7 @@
 //
 // 檢查：
 //   1. 禁用字串（店主用語、支語、破折號、舊三軸名「入」）：content.js 的字串、cards.js 的 pitch、
-//      ui.js／duel.js／recap.js（11-17 上一手詳情）／tutorial.js／cardinfo.js／econ.js（v4 B3）／stage.js／shop.js／shop-props.js／fx.js／index.html 的字串、shops/*.json 的名牌（缺檔就跳過）。
+//      ui.js／cond.js（片況 12-24）／duel.js／recap.js（11-17 上一手詳情）／tutorial.js／cardinfo.js／econ.js（v4 B3）／stage.js／shop.js／shop-props.js／fx.js／index.html 的字串、shops/*.json 的名牌（缺檔就跳過）。
 //      三軸一律經典／冷門／硬蕊；「唱片資訊」不寫「卡片資訊」；「櫃檯」不寫「櫃台」；「派對」不出現；台詞與提示不用破折號。
 //      藝人／專輯含「派對」：核心卡擋、精選新卡（cards-pool.js，真實專輯名）只警告（第 B 波 D19）。
 //   2. v3 拿掉的系統不准回來（SPEC-v3 §2.3、§10.6）：
@@ -16,7 +16,7 @@
 //      v4 劇本（SPEC-v4 §2.5.4，B2）：序章＋收尾標「原句」的恰好 25 句（原版 RPG_BEATS 19 句扣掉被換掉的 5 句（第一句 11-10 改成開頭旁白）＋TUT_EPILOGUE_BEATS 11 句），
 //      而且跟原版的順序一致；D §2 拿掉的試做版句子不准回來（回嘴、好耳朵、一百塊三張、交流夜…）
 //   4. 每一句都有來源標記（Beat.tag、lineTags、coachTipTags、rulesTag／rulesLinesTag、duelTextTag、relics[].tag、hints[].tag、hintKeywordsTag、
-//      rarityTag、tonightLinesTag、tutorial steps[].tag／uiTag、shopLineTags、shopUiTag、bargainTag、summaryTag、trialTag（無限試煉 C.trial.ui／levelUp／notes）、seedsTag（從唱片櫃挑牌開局 C.seeds.ui）、
+//      condTag（片況 C.cond，12-24）、rarityTag、tonightLinesTag、tutorial steps[].tag／uiTag、shopLineTags、shopUiTag、bargainTag、summaryTag、trialTag（無限試煉 C.trial.ui／levelUp／notes）、seedsTag（從唱片櫃挑牌開局 C.seeds.ui）、
 //      dailyTag（今日推薦集點卡 C.daily，第 B 波）、
 //      tunesTag／radioTag（頻率八格的名字與收音機，v5 第六項第二期）、apexTrialTag（頂點卡純輔助卡試做 ?apex=1：能力名 ≤8、說明 ≤25、畫面字、小提示 ≤20、結果句 ≤25）、
 //      assistTag（v6 第 3 段輔助牌出貨 C.assist：debuff 能力名 ≤8、說明 ≤25、結果句 ≤25、畫面字 ≤30、頁尾 ≤48、小提示 ≤20）、
@@ -156,7 +156,7 @@ HABIT_ZH = new Set(Object.values(C.habits || {}).map(h => h && h.zh).filter(Bool
 const scanned = [];
 const FILES = [
   // [檔名, 種類, 舊系統字, 對決／教學的字]
-  ['content.js', 'js', true, true], ['duel.js', 'js', true, true], ['recap.js', 'js', true, true], ['tutorial.js', 'js', true, true],
+  ['content.js', 'js', true, true], ['cond.js', 'js', true, true], ['duel.js', 'js', true, true], ['recap.js', 'js', true, true], ['tutorial.js', 'js', true, true],
   ['ui.js', 'js', true, false], ['cardinfo.js', 'js', true, false], ['econ.js', 'js', true, false], ['loot.js', 'js', true, false], ['stalls.js', 'js', true, false], ['index.html', 'html', true, false],
   ['stage.js', 'js', false, false], ['shop.js', 'js', false, false], ['shop-props.js', 'js', false, false], ['fx.js', 'js', false, false]
 ];
@@ -836,6 +836,30 @@ if (C.shop12) {
   };
   const walk12 = (o, p) => { for (const [k, v] of Object.entries(o)) if (v && typeof v === 'object') walk12(v, p + '.' + k); else one12(p + '.' + k, v); };
   walk12(C.shop12, 'shop12');
+}
+// 片況（C.cond；condTag；2026-12-24；dev/v13/SPEC-cond.md）：畫面字 ui（含六級的中文 zh、試玩面板 try）、老闆說的 say、對決裡第一次遇到那一句 tip，底下不管幾層都掃。一句 ≤25 字、整條 ≤40（不算 {x}；tip 整條 ≤34＝矮螢幕兩行）；
+//   不准破折號、不寫機率與百分比、不准「版本」、屬性寫全名、v3 拿掉的系統名不准出現；老闆與站主不用驚嘆號。「聽膩、耐聽、近全新」是沒有片況那一趟的說法，這裡不准混用。
+//   每一條都在不在、{x}、塞不塞得下、有沒有寫出還能放幾次＝check-content condProblems。LINES-REVIEW 節「片況・…」
+if (C.cond) {
+  const STC = Object.assign({}, (C.waveC || {}).stations, (C.waveC || {}).fairStations), WHOC = { 'cond.ui.docLine': STC.doctor || '唱片醫生', 'cond.ui.teaLine': STC.snack || '飲料攤', 'cond.say.fairline': STC.doctor || '唱片醫生' };   // 攤位標題下面那句是站主說的
+  const SCC = { ui: '片況・畫面字（貼紙旁邊、背包、唱片資訊、洗片、播壞、找回來、攤位；{x} 由畫面代入）', try: '片況・試玩面板（只在預覽站出現，正式站看不到）', say: '片況・老闆與站主說的（點老闆洗片、第一次有雜音、播壞、幫你找到）', tip: '片況・對決裡第一次遇到的小提示（一輩子各一次）' };
+  const oneC = (where, v) => {
+    if (typeof v !== 'string' || !v) { err(where, '不是字串'); return; }
+    if (!TAG_OK(C.condTag)) err(where, '沒有 tag（condTag）');
+    const g = where.split('.')[1], bare = v.replace(/\$?\{\w+\}/g, ''), max = g === 'tip' ? 34 : 40, who = WHOC[where] || (g === 'ui' ? '（畫面字）' : '老闆');
+    if (len(bare) > max) err(where, '超過 ' + max + ' 字（不算 {x}）：' + v);
+    for (const t of bare.split(/[。；？！\n]/)) if (len(t) > 25) err(where, '一句超過 25 字（不算 {x}）：' + t);
+    if (/[—–]|--/.test(v)) err(where, '破折號 → ' + v);
+    if (/[%％]|百分|機率|幾成/.test(v)) err(where, '不寫機率與百分比 → ' + v);
+    if (/版本/.test(v)) err(where, '不准用「版本」→ ' + v);
+    if (/聽膩|耐聽|近全新|刮傷/.test(v)) err(where, '有片況的一趟不說「聽膩、耐聽、近全新、刮傷」→ ' + v);
+    if (/(^|[^一-鿿])[經冷硬]\s?[0-9０-９]/.test(v)) err(where, '屬性寫全名（經典／冷門／硬蕊）→ ' + v);
+    if (who !== '（畫面字）' && /[!！]/.test(v)) err(where, '老闆、站主不用驚嘆號 → ' + v);
+    for (const w of OLD_MECH) if (v.includes(w)) err(where, 'v3 拿掉的系統「' + w + '」不准出現 → ' + v);
+    add({ scene: SCC[where.startsWith('cond.ui.try.') ? 'try' : g], where, who, key: where.split('.').slice(2).join('.'), text: v.replace(/\n/g, '／'), tag: C.condTag });
+  };
+  const walkC = (o, p) => { for (const [k, v] of Object.entries(o || {})) if (v && typeof v === 'object') walkC(v, p + '.' + k); else oneC(p + '.' + k, v); };
+  for (const g of ['ui', 'say', 'tip']) { if (!C.cond[g] || typeof C.cond[g] !== 'object') err('cond.' + g, '不是物件'); else walkC(C.cond[g], 'cond.' + g); }
 }
 // v9 畫面字（C.v9.<塊>.ui；v9Tag；dev/v9/SPEC.md；對決線的字登記在 dev/v9/build/NEWTEXT-duel.md）：每一塊的 ui 底下不管幾層，每一條字串 ≤30（不算 {x}）、
 //   不准破折號、不寫機率與百分比（SPEC 總則）、不准 v3 拿掉的系統名；試煉階級的新名字（<塊>.ui.tiers.<原名>.name）2–3 字。禁用字照掃 content.js（上面第 1 條）。LINES-REVIEW 節「v9・畫面字」

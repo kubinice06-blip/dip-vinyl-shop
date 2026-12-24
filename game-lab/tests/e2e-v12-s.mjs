@@ -184,7 +184,7 @@ for (const [W, H] of SIZES) {
 
   // ---------------------------------------------------------------- 6 D-11 後半
   if (want(6)) try {
-    const { ctx, page } = await open(W, H, { pos: 3, hp: 11, money: 900 }), g = await C(page, () => (window.DipLabContent.v9.duel.ui || {}).deckGotN || '');
+    const { ctx, page } = await open(W, H, { pos: 3, hp: 11, money: 900, cond: false }), g = await C(page, () => (window.DipLabContent.v9.duel.ui || {}).deckGotN || '');
     await toDuel(page); await C(page, () => { const r = window.__lab.run, d = window.__lab.rawDuel(); r.bag.slice(0, 1).forEach(x => { d.p.plays[x] = 9; }); window.__lab.forceLose(); });
     const m = await toMenu(page), t = await T(page, '.lb-dq');
     rec(6, m && /聽膩了/.test(t || '') && /冬瓜茶/.test(t || ''), { 選單上面: (t || '').slice(0, 90) }); await ctx.close();
@@ -214,7 +214,7 @@ for (const [W, H] of SIZES) {
 
   // ---------------------------------------------------------------- 8 S-18 領獎頁
   if (want(8)) try {
-    const { ctx, page } = await open(W, H, { pos: 5, hp: 12, money: 1200, ownAces: ['hall'], seen: { wear: false }, patch: 's.v8 = {};' });
+    const { ctx, page } = await open(W, H, { pos: 5, hp: 12, money: 1200, cond: false, ownAces: ['hall'], seen: { wear: false }, patch: 's.v8 = {};' });
     await page.evaluate(() => { window.__img = []; const O = window.Image; window.Image = function () { const im = new O(...arguments); const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'); Object.defineProperty(im, 'src', { get() { return d.get.call(im); }, set(v) { window.__img.push([Date.now(), String(v)]); d.set.call(im, v); } }); return im; }; });
     const say8 = await C(page, () => window.DipLabEngine.tierOfApex(window.DipLabContent, window.__lab.run.bossCard));
     await toDuel(page); await C(page, () => { const r = window.__lab.run, d = window.__lab.rawDuel(); r.bag.slice(0, 3).forEach(x => { d.p.plays[x] = 9; }); window.__lab.forceWin(); });
@@ -236,7 +236,7 @@ for (const [W, H] of SIZES) {
   if (want(12)) try {
     const got = [];
     for (const [pos, deep] of [[4, 0], [5, 0], [5, 1]]) {
-      const { ctx, page } = await open(W, H, { pos, hp: 12, money: 1200, seen: { wear: false, loot: true, firstLoot: true }, patch: `r.pending = null; const f = E.startFight(r, C, {}); f.duel.e.hp = 0; f.duel.over = { win: true, by: 'ko' }; E.finishFight(r, C); const L = r.bag.slice(0, 3); r.wear = {}; r.rested = (r.rested || []).filter(x => !L.includes(x));   // 這場出過＝不算整輪沒出（那種換輪會回滿）
+      const { ctx, page } = await open(W, H, { pos, hp: 12, money: 1200, cond: false, seen: { wear: false, loot: true, firstLoot: true }, patch: `r.pending = null; const f = E.startFight(r, C, {}); f.duel.e.hp = 0; f.duel.over = { win: true, by: 'ko' }; E.finishFight(r, C); const L = r.bag.slice(0, 3); r.wear = {}; r.rested = (r.rested || []).filter(x => !L.includes(x));   // 這場出過＝不算整輪沒出（那種換輪會回滿）
         r.wear[L[0]] = { g: 0, n: 1 }; r.wear[L[1]] = { g: 0, n: 1 }; r.wear[L[2]] = ${deep ? '{ g: 3, n: 1 }' : '{ g: 1, n: 0 }'}; r.pending.worn = L.slice(0, ${deep ? 3 : 2}).map(id => ({ id, n: 1 }));` });
       await page.waitForFunction(() => document.querySelector('.lb-sheet .hd'), null, { timeout: 15000 }); let say = ''; const t0 = Date.now();
       while (Date.now() - t0 < 12000 && !say) { say = await C(page, () => { const L = [...document.querySelectorAll('.ds-say.owner')], e = L.find(x => /冬瓜茶|聽膩/.test(x.textContent)), o = L.find(x => /試聽機/.test(x.textContent)); if (o && !e) { const q = o.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; } return e ? e.textContent : ''; }); if (Array.isArray(say)) { await page.touchscreen.tap(say[0], say[1]); say = ''; await sleep(500); } await sleep(150); }   // 標題畫面先講的「今天幫你留了一張」等你點才收：點掉，才輪得到這句（真人也是點掉）

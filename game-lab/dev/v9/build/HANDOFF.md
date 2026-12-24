@@ -1,6 +1,6 @@
-# v9 接手（2026-12-23 教學總檢＋整套試玩修一輪之後）
+# v9 接手（2026-12-24 片況之後）
 
-## 已在預覽（`claude/v7-fun`，`?v=143`）
+## 已在預覽（`claude/v7-fun`，`?v=144`）
 - A1／A1b：序章教學牌撞被剋的那張、開場猜中不再念「猜中的有賞」。
 - 盆栽養成（`C.v9.plant`）。
 - 底座（`C.v9`、run.v9 快照、`?v9=`、sim `--v9`、t9.sh）＋天賦甲（本命卡）。
@@ -16,6 +16,9 @@
 - **教學總檢＋當玩家試玩修一輪**（店主 12-23；`?v=143`）：三派教學六手新劇本（`C.v9.ace.tut`，`?v9=0` 還是舊的）、第一次遇到的事當場講一句、輸了講為什麼＋「先回店裡準備」、市集寫的跟給的一樣、連點保護、藏家木箱、五種尺寸的排版。規格 `dev/v11/SPEC-teach.md`、裁定 RULINGS 103–278、新字 `NEWTEXT-duel.md`／`NEWTEXT-shop.md`、測試 `test/v12-{t,m,d}.test.mjs`、`tests/e2e-v12-*.mjs`（`-x` 是逐條抓到的問題，要改哪一塊先看它的檔頭有沒有釘住）。
   新的引擎行為一律用 `v9On(run,'duel.board')` 擋（RULINGS 219），不要只看 `run.v9`。T8／T9 比之前會把只有新牌桌讀的新設定拿掉（`words-back.mjs` 的 `NEW9`，登記過的才拿）。
   關掉「提示句＝他手上做的，不騙人」＝`C.v9.duel.rules.tell` 改 false；教學換回舊六手＝拿掉 `C.v9.ace.tut`。
+- **片況**（`C.cond`、`run.cond`；店主 12-23、12-24；`?v=144`）：六級 NEW → NM+ → NM → VG+ → VG → FAIR → 壞了，取代「聽膩」（新開的一趟才有；舊的一趟照聽膩玩到底）。規格 `dev/v13/SPEC-cond.md`、實測 `dev/v13/MEASURE-cond.md`、裁定 RULINGS 279 起、測試 engine.test 第 76 節與 `tests/e2e-cond.mjs`。
+  判斷「這一趟有沒有片況」一律 `E.condOn(run)`／`DipLabCond.on(run)`，對決裡看卡上有沒有 `c.cnd`；不要看 `run.v9` 或網址。還剩幾次（`h`）不准寫上畫面。
+  片況的數字只放 `C.cond.num`（開局快照進 `run.cond.k`），不要加進 CFG、`C.economy`、`C.wear`：T8／T9 比之前會倒那幾塊。關掉＝`C.cond.on` 改 false 或 `?cond=0`。
 
 ## 還沒做
 | 線 | 接著做 |

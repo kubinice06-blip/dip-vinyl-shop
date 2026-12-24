@@ -201,6 +201,7 @@ H5-1 只動聲望：**你 10 → 9** 壓通關率（約 −7 點），客人聲�
 | `econ.js`、`econ.css` | 經濟介面：箱子抽屜（名牌＋中文、稀有度、價；FEATURE 金名牌與大稀有度標；錢不夠指去櫃檯）、櫃檯兩個分頁（配件／賣給老闆：包包太長時格子那一區自己捲）、特價箱兩種模式（每格標價） |
 | `tutorial.js`、`tutorial.css` | 教學六手、一次性老闆小提示 |
 | `cardinfo.js` | 唱片資訊（`DipLabCardInfo.open(card)`）＋試聽 |
+| `cond.js`、`cond.css` | 片況的共用畫面（`DipLabCond`，v144）：封面左下角那顆貼紙、等級階梯、唱片資訊那一行、播壞的小卡、洗片的字。數字在 `content.js` 的 `C.cond.num`、規則在 `engine.js`「片況」那一段；還剩幾次是藏起來的，畫面只准寫等級。沒有片況的一趟每一支都回空字串 |
 | `shop.js`、`shop-props.js`、`stage.js`、`shop.css`、`shops/*.json` | 像素店渲染器（命中、深度、避障、腳下範圍）、道具庫、舞台介面（`DipLabStage`：走位、唱盤演出、鏡頭、抽屜聚焦）、店家配置 |
 | `fx.js` | 合成音效（落針＋屬性短音、平手空轉唱針）、試聽播放、遇敵黑條、藏家登場卡 |
 | `chars.js`、`charedit.*` | 16×16 小人與捏人 |
@@ -223,6 +224,8 @@ H5-1 只動聲望：**你 10 → 9** 壓通關率（約 −7 點），客人聲�
   - `__lab.loseNext(1, {noRetry:true})` 下一場第一手就輸（n 場；noRetry＝這一輪的說情也用掉）；`__lab.forceWin()`／`forceLose()`；`__lab.force({kind:'counter',toE:3,toP:0})` 之後每手都照這個結果（`null` 取消）
   - `__lab.money(n)` 設錢；`__lab.shop()` 這一輪的貨；`__lab.timeline()` 逐句執行器的時間軸；`__lab.stageAction('crate:jazz')` 模擬點店裡的東西
   - `__lab.duelLab.start({enemy:'copycat', seed:7, hp, ehp, pos, atk, def, eAtk, eDef, hold})` 直接在對決畫面開一場（打完停在大章、不結算；pos＝照第幾位的曲線，atk／def＝你的品味／底氣；hold:true＝照真玩家揭曉後停住等點，沒給＝照原本時序）；`duelLab.setNext({i,attr})` 他下一手照這個出（e2e-duel 用）
+
+- `?cond=0`：新開的一趟不用片況，照舊是「聽膩」（v144；只在開新的一趟時讀，進行中的那一趟照它自己存的 `run.cond`）。整條關掉＝`C.cond.on` 改 false。模擬：`node game-lab/sim.mjs --cond off`。
 
 ## 檢查（在 repo 根目錄跑；e2e 需要 `python3 -m http.server 8765`）
 
@@ -269,6 +272,8 @@ node game-lab/tests/e2e-v12-p.mjs                        # 序章與面板：P_O
 node game-lab/tests/e2e-v12-s.mjs                        # 一趟的流程（再打一次、結算、帶走一張、來客、樂歷頁）：S_ONLY=1,2,3 / 4,5,6 / 7,8 / 9,10,11
 node game-lab/tests/e2e-v12-m.mjs                        # 市集、櫃檯、規則頁：V12M_ONLY=1…13
 node game-lab/tests/e2e-v12-x.mjs                        # 試玩與審查抓到的每一條（連點、輸了的選單、藏家木箱、破紀錄、吐司、斷行…）：V12X_ONLY=1…51，每一條在做什麼見檔頭
+# 片況（v144；店主 2026-12-23、12-24；dev/v13/SPEC-cond.md）：引擎＝engine.test 第 76 節（ENGINE_ONLY=76,）
+node game-lab/tests/e2e-cond.mjs                         # 片況畫面：真手指、五個尺寸，COND_ONLY=1…40，每一條在做什麼見檔頭
 node game-lab/tests/e2e-talent.mjs                       # v9 天賦畫面（四個尺寸）：樂歷頁兩個分頁、退點那一句、每一排每一格、說明卡（買／改用／點數不夠）、挑本命、全部重配、真的開一趟的快照與錢、暫停「這一趟我帶了什麼」、「本」字四個地方、換一批、本命履歷、開關關著＝跟底座頁面 DOM 一樣（TAL_BASE＝底座 git ref；TAL_SHOTS＝截圖）
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-fac.mjs    # 第 D 波三流派（?fac=1）F1–F8：開局派系卡（新手標、鎖住的派、375 一次一張可滑）、換派、序章那場沒有被動、結果行小字＋第一次那句、頂欄一字圖示、第二招上限（吸血 2／反傷 2 次）、Lv5 本派格、?fac=1&apex=1 章與換一格、沒旗標的頁面續玩、中繼點選秀沒有本派格；FAC_ONLY=2,4 只跑幾項
 ```

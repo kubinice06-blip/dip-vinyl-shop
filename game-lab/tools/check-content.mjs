@@ -26,6 +26,7 @@
 //   v7「讓對決更好玩」（dev/v7/SPEC.md；匯出 v7Problems(C, E)）：C.v7 的 on／rules（＝engine V7_RULES 每條一個布林）、每一節數字的形狀與範圍（見函式前註解）、engine v7Of 照開關。
 //   v8「唱片行本身要好玩」（dev/v8/SPEC.md；匯出 v8Problems(C, E)）：C.v8 的鍵白名單、rules（＝engine V8_RULES；打開的要在 V8_IMPL）、數字範圍、畫面字長（籤名 2–3 字、效果句 ≤14、提示 ≤20、委託樣板）、熟客 ask.by、engine v8Of 照開關。
 //   v9（dev/v9/SPEC.md；匯出 v9Problems(C, E)）：C.v9 的頂層鍵白名單（on／duel／tal／plant）、duel／tal 的 rules（{規則名: 布林}，可以是空的；規則名英數字、不分大小寫不重複）、plant.on 布林、engine v9Of 照開關。
+//   片況（dev/v13/SPEC-cond.md；匯出 condProblems(C, E)）：C.cond 的數字（引擎收不收）、六級都有中文、每一條字都在而且 {x} 對、塞得下它要去的地方、寫死的數字跟 num／引擎一樣、不准寫還能放幾次。
 //   v6 第 4 段熟客冷知識（匯出 triviaCfgProblems(C)）：C.trivia 的開關與數字範圍、srcW／firstSrc／site／srcFmt、C.triviaLines 每位熟客每個來源 ≥2 句（至少一句不帶 {album}）、收尾 ≥2、triviaTag。
 //   v6 第 4 段發燒配件 gear2（匯出 gear2Problems(C, E)）：新配件 11 件的 g2 類別、fx 鍵白名單與範圍、desc／note／note2 長度、C.gear2 的 on／rewardTwo／reward／gear／pref／ui（見函式前註解）。
 //   活店（SPEC-H；匯出 crowdProblems(C, E)、crowdNotes(C)）：LD1 熟客名冊與 C.crowd／C.encounter／C.crowdUi、LD2 撞造型（帽子分族）、LD3 台詞 C.chat／C.ownerChat（形狀、防編造、句數）、
@@ -507,6 +508,7 @@ export function contentProblems(C, E) {
   bad.push(...plantProblems(C));       // v9 盆栽養成（C.v9.plant 的開關、數字、畫面字的形狀）
   bad.push(...ace10Problems(C, E));    // v10 王牌融進牌桌（C.v9.ace：名單、能力、翻面、教學第 6 手、畫面字）
   bad.push(...ui12Problems(C));        // v12 流程、序章面板的字（C.flow.ui、C.v9.ace.ui.p：每一條都在、{x} 對）
+  bad.push(...condProblems(C, E));     // 片況（C.cond；2026-12-24）：六級、洗片、播壞、找回來的字與數字
   bad.push(...shop12Problems(C, E));   // v12 市集、櫃檯、委託、規則頁的字（C.shop12：每一條都在、{x} 對、寫死的事跟引擎一樣）
   bad.push(...v9Problems(C, E, { ship: true }));   // v9（C.v9 的開關骨架：on／duel／tal／plant；天賦線的板子 C.v9.tal）
   bad.push(...triviaCfgProblems(C));   // v6 第 4 段 熟客講唱片冷知識（C.trivia／C.triviaLines；trivia.json 本身由 build-trivia --check、lint-copy 擋）
@@ -2372,6 +2374,92 @@ export function shop12Problems(C, E) {
   if (E.trialCfg) for (let t = 0; t <= tiers; t++) ok(E.trialCfg(C, t).retry === 1, '：rules.lose 寫一輪能重打一次，試煉第 ' + t + ' 階的 retry 是 ' + E.trialCfg(C, t).retry);
   if (E.isCheckpoint && E.classAt) for (let n = 2; n <= 100; n++) if (E.isCheckpoint(n, C)) ok(E.classAt(n) === 'boss', '：start.at 寫第一個就是傳說藏家，第 ' + n + ' 位是 ' + E.classAt(n));
   ok((E.CFG || {}).relicMax === 3, '：gear.cabinet、sleeve 寫三件，引擎的 relicMax 是 ' + (E.CFG || {}).relicMax);
+  return bad;
+}
+// 片況（C.cond；2026-12-24；dev/v13/SPEC-cond.md）：唱片越放越舊，由好到壞六級。
+//   一條寫成「鍵:代號:最多幾個全形字」：代號照字母排、逗號隔開；字數照它要去的地方訂（英數與半形標點算半個，{x} 代 COND_LONG 那幾個長的）；鍵後面的 ?＝可以沒有。新加的字要寫進這裡
+//   還能放幾次是藏起來的數字：整段「n 次」只准寫洗過幾次、放過幾次（COND_TIMES）
+const COND_KEYS = {
+  ui: 'k::2 bad::2 zh.NEW::3 zh.NM+::3 zh.NM::3 zh.VG+::3 zh.VG::3 zh.FAIR::3 aria:g,zh:9 all:g,zh:8 open:g,zh:6 openLast:g:9 openWon:g:9 low:from,to:5 lowA:a,from,to:7.5 ' +
+    'infoLow:a,n:6 bag::17 wash1::5 washN:n:5 washMax:n:10 fairN:n:5 rule::32 ' +
+    'wash::2 pack::18 washSubN::6 washSub:k:6 washNote:a,b,n:28 washPick::8 washGo:k,n:8 washGo0:k:8 washFree:k,n:17 washPoor:n:6 washTo:from,to:6 washSpent::5 washOk::5 washNone::16 washNone2::16 washAria:from,to:12 washDone:album,g:12 washDoneN?:k:8 washSub0?::6 ' +
+    'broke:album:10 brokePos:pos:10 brokeMore:t:22 brokeMoreN:k:10 brokeFill:t:30 brokeFillN:k:16 brokeShelf::12 brokeStamp::2 gotVG:album:16 gotVG0?:album:16 gotVGn:album,k:16 gotFAIR:album:16 gotFAIRn:album,k:16 gotWash::4 gotIn:t:25 gotDown:album,from,g:20 gotDownN:album,k:16 gotDownS:k:8 gotDownC:k:9 gotVGC:k:9 gotFAIRC:k:9 ' +
+    'found::5 foundS::3 foundKeep::20 back:album,n:26 spar::20 home::20 foundGo?::12 sellMin:n:17 sellLow:n:16 goalBk::4 lowTag::3 washedTag::3 noConsign::16 noTag::3 mint::2 ' +
+    'docLine::20 docGets::7 docNone::24 docWash?:g:10 docMinted:from,tag,to:20 docMintDone:album,g,tag:20 docDid::22 docPressFx:k:22 docFx:from,fx,tag,to:25 docFxHas:from,tag,to:25 fresh::2 teaLine::20 consignNone::8 ' +
+    'askNew:g:12 washer:n:18 mostLow?:n:8 mostBad?:n:8 ' +
+    'try.sec::12 try.grade::8 try.gradeSub::22 try.wash::8 try.washSub::22 try.broke::8 try.brokeSub::22 try.brokeGo::22 try.found::8 try.foundSub::22 try.gearWash:name:12 try.mine?::8 try.mineSub?:pos:22',
+  say: 'noisy:album:25 noisy0?:album:25 fair:album:25 fairSpent?:album:25 broke1::25 broke::25 brokeTalk::25 found:album:25 washed::25 washedLast::25 washedLastN?:k:25 washedLast1?:album:25 fairline?::25',
+  tip: 'look::20 fair::20 six:n:20 v8tag::20'
+};
+const COND_LONG = { g: 'VG+', zh: '有雜音', from: 'FAIR', to: 'NM+', a: '經典', b: 'VG+', n: '2', k: '3', t: '《Loveless》、《Hosianna Mantra》', album: 'Loveless', tag: '平整', fx: '被剋少扣 3，剋中少扣 2', pos: '48', 'low.from': '5', 'low.to': '4', 'lowA.from': '5', 'lowA.to': '4', 'washNote.n': '800', 'washNote.a': 'NM', 'washGo.n': '2,400', 'washPoor.n': '1,600', 'washFree.n': '400', 'sellMin.n': '8', 'try.gearWash.name': '超音波洗碟機', 'sellLow.n': '200', 'gotIn.t': '《Loveless》等 3 張有雜音了' };
+const COND_TIMES = ['ui.wash1', 'ui.washN', 'ui.washMax', 'ui.mostLow', 'ui.mostBad'];
+export function condProblems(C, E) {
+  const bad = [], ok = (cond, msg) => { if (!cond) bad.push('cond' + msg); return !!cond; }, obj = x => !!x && typeof x === 'object' && !Array.isArray(x), X = C.cond;
+  if (!ok(obj(X) && obj(X.num) && obj(X.ui) && obj(X.say) && obj(X.tip), ' 要有 num／ui／say／tip')) return bad;
+  ok(typeof X.on === 'boolean' && C.condTag === '新', '.on 要是布林、C.condTag 要是「新」');
+  for (const k of Object.keys(X)) ok(['on', 'num', 'ui', 'say', 'tip'].includes(k), '：不認得的一組 ' + k);
+  // 數字：等級由好到壞、最後一級這場出過就壞；剛拿到的、洗好的都不會有雜音
+  const N = X.num, int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi, CN = '零一二三四五六七八九十';
+  if (!ok(!E.condNumOk || E.condNumOk(N), '.num 引擎不收（grades 的 at 由大到小、最後一級是 1；caps、start 在 1～第一級之間）')) return bad;
+  const G = N.grades, at = h => G.find(g => h >= g.at) || G[G.length - 1], noisy = G.find(g => g.star > 0), last = G[G.length - 1];
+  if (!ok(!!noisy && G.every((g, i) => int(g.star | 0, 0, 2) && (!i || (g.star | 0) >= (G[i - 1].star | 0))) && last.star > 0, '.num.grades 的 star 要 0–2、越舊越多，最後一級一定有雜音')) return bad;
+  ok(Object.keys(N.start).sort().join() === 'buy,crate,dig,drop,gifts,own,sale', '.num.start 要剛好是 gifts own buy crate drop sale dig（engine COND_WHERE、condGift）');
+  const GF = Array.isArray(N.start.gifts) ? N.start.gifts : [], five = Math.max(0, ...Object.keys(C.gifts || {}).map(t => (E.giftsOf ? E.giftsOf(C, t) : C.gifts[t]).length));
+  ok(GF.length === five && GF.every((h, i) => !i || h >= GF[i - 1]) && new Set(GF.map(h => at(h).k)).size >= 3, '.num.start.gifts 要剛好 ' + five + ' 個（老闆送的由強到弱）、越強的越舊、至少三種等級（一開局就看得出每張不一樣）');
+  for (const [k, h] of Object.entries(N.start).filter(x => x[0] !== 'gifts').concat(GF.map((h, i) => ['送的第 ' + (i + 1) + ' 張', h]), N.caps.map((h, i) => ['洗過 ' + i + ' 次', h]))) ok(!at(h).star, '.num：' + k + '＝' + at(h).k + '，拿到／洗好就有雜音了');
+  ok(N.caps.length === 3 && N.caps[0] === G[0].at && at(N.caps[1]).k !== at(N.caps[2]).k, '.num.caps 要三格、第一格是全新、後兩格不同級（ui.washNote 寫第一次、第二次，醫生整新寫回到 ' + G[0].k + '）');
+  ok(int(N.price, 1, 9999) && int(N.sellCap, 0, 9999) && typeof N.back === 'number' && N.back > 0 && N.back <= 1, '.num：price、sellCap 要是整數，back 在 0–1');
+  ok(Object.keys(X.ui.zh || {}).join() === G.map(g => g.k).join() && new Set(Object.values(X.ui.zh || {})).size === G.length, '.ui.zh 要跟 num.grades 一級一句（' + G.map(g => g.k).join(' ') + '），不能重複');
+  // 字：都在、{x} 對、塞得下
+  const flat = (o, p) => Object.entries(o).flatMap(([k, v]) => obj(v) ? flat(v, p + k + '.') : [[p + k, v]]), vars = t => [...new Set([...String(t).matchAll(/\{(\w+)\}/g)].map(m => m[1]))].sort().join();
+  const wide = t => [...t].reduce((n, ch) => n + (/[\x20-\x7e]/.test(ch) ? 0.5 : 1), 0), kit = ((C.tryKit || {}).ui) || {}, T = {};
+  for (const [g, list] of Object.entries(COND_KEYS)) {
+    const want = Object.fromEntries(list.split(' ').map(x => { const m = /^(.+?)(\?)?:([\w,]*):([\d.]+)$/.exec(x); return [m[1], { opt: !!m[2], ph: m[3], max: +m[4] }]; })), got = Object.fromEntries(flat(X[g], ''));
+    for (const [k, v] of Object.entries(got)) {
+      T[g + '.' + k] = String(v);
+      if (k in want) continue;
+      const old = g === 'ui' && k.startsWith('try.') ? kit[k.slice(4)] : null;             // 試玩面板：跟 C.tryKit.ui 同名＝有片況的一趟換掉的那一句
+      ok(typeof old === 'string' && typeof v === 'string' && !!v.trim() && vars(v) === vars(old), '.' + g + '：不認得的鍵 ' + k + '（新加的字要寫進 tools/check-content.mjs 的 COND_KEYS：' + k + ':' + vars(v) + ':最多幾個字）');
+    }
+    for (const [k, q] of Object.entries(want)) {
+      const v = got[k], w = '.' + g + '.' + k; if (v === undefined && q.opt) continue;
+      if (!ok(typeof v === 'string' && !!v.trim(), w + ' 少了或是空的')) continue;
+      ok(vars(v) === q.ph, w + ' 的 {x} 要是「' + (q.ph || '沒有') + '」，現在「' + (vars(v) || '沒有') + '」：' + v);
+      const full = v.replace(/\{(\w+)\}/g, (m, x) => COND_LONG[k + '.' + x] || COND_LONG[x] || m);
+      ok(wide(full) <= q.max, w + ' 太長（最多 ' + q.max + ' 個全形字，現在 ' + wide(full) + '）：' + full);
+      if (g !== 'ui') ok(full.split(/[。？！]/).every(x => [...x].length <= 25), w + ' 有一句超過 25 個字：' + full);
+    }
+  }
+  for (const [k, v] of Object.entries(T)) {
+    for (const m of v.matchAll(/(每?出|第|只做)?\s*(\{\w+\}|\d+|[一二兩三四五六七八九十幾]+)\s*[次格場]/g)) ok(m[1] || COND_TIMES.includes(k), '.' + k + ' 寫到「' + m[0].trim() + '」：還能放幾次不准寫（只有洗過幾次、放過幾次可以）：' + v);
+    ok(!/還(能|可以|剩|夠)|剩下|剩\s*[\d{]/.test(v), '.' + k + '：不准寫還能放多久：' + v);
+    ok(!/聽膩|耐聽|近全新|刮/.test(v), '.' + k + '：有片況的一趟不說聽膩、耐聽、近全新、刮傷：' + v);
+    ok(!/\$\s*\d/.test(v), '.' + k + '：錢不要寫死，用 {n} 帶（num.price、num.sellCap）：' + v);
+  }
+  // 寫死的事
+  const has = (k, x, why) => ok(String(T[k] || '').includes(x), '.' + k + ' 要寫「' + x + '」（' + why + '）：' + T[k]), less = '少 ' + noisy.star + ' 星';
+  ok(new RegExp(noisy.k.replace(/\W/g, '\\$&') + ' 起?(?:最高的)?' + less).test(T['ui.rule'] || ''), '.ui.rule 要寫「' + noisy.k + '（起）' + less + '」（num.grades）：' + T['ui.rule']); has('ui.rule', last.k + ' 再出就壞', '最後一級'); has('ui.washNone2', noisy.k, '第一個有雜音的'); has('tip.fair', last.k, '最後一級');
+  for (const k of ['ui.gotVG', 'say.noisy']) has(k, less, 'num.grades 的 star');
+  has('ui.try.grade', CN[G.length] + '種', 'num.grades 有幾級'); has('ui.try.gradeSub', '從 ' + G[0].k + ' 排到 ' + last.k, 'num.grades 頭尾');
+  for (const k of ['ui.brokeFill', 'ui.brokeFillN']) has(k, '不滿' + CN[(E.CFG || {}).handSize] + '張', '台上幾張 engine CFG.handSize');
+  ok(int(N.free, 0, 9) && int(N.floor, (E.CFG || {}).handSize, 20), '.num：free（洗碟機每一輪免費幾張）、floor（背包最少留幾張，不能少於台上那五張）要是整數');
+  has('ui.washer', '每一輪', '洗碟機每一輪免費洗 num.free 張（engine condFree）'); has('ui.try.how_washer', '前' + (N.free === 2 ? '兩' : CN[N.free]) + '張免費', 'num.free');
+  has('ui.lowTag', X.ui.zh[noisy.k], '跟 zh 同一個說法'); ok(!Object.values(X.ui.zh).includes(X.ui.mint) && X.ui.mint !== (((C.v8 || {}).ui || {}).tag || {}).mint, '.ui.mint（籤名）不能跟片況的說法撞名：' + X.ui.mint);
+  // 程式要的字都在：cond.js 查不到就回 ''＝畫面上空一塊，看不出來（ui('x')、ui(甲 ? 'x' : 'y')；接字串拼出來的鍵不查）
+  for (const f of ['cond.js', 'duel.js', 'cardinfo.js', 'tutorial.js', 'econ.js', 'ui.js', 'stalls.js', 'loot.js']) {
+    let src = ''; try { src = fs.readFileSync(path.join(LAB, f), 'utf8'); } catch (_) { continue; }
+    for (const m of src.matchAll(f === 'cond.js' ? /\b(ui|say|tip|tryTx)\(((?:[^(),']|'[^']*'|\([^()]*\))*)/g : /\.(ui|say|tip|tryTx)\(((?:[^(),']|'[^']*'|\([^()]*\))*)/g))
+      for (const q of m[2].matchAll(/(?:^|[?:]\s*)'(\w{2,})'/g)) ok((m[1] === 'tryTx' ? 'ui.try.' + q[1] in T || q[1] in kit : m[1] + '.' + q[1] in T), '：' + f + ' 用到 ' + m[1] + "('" + q[1] + "')，C.cond." + m[1] + ' 沒有這條');
+  }
+  // 開一趟看引擎給的：整段數字快照進去、每個地方擺出來的等級都有中文；沒有片況的一趟籤名照舊
+  if (X.on && E.condLive && E.condLive(C, '1')) {
+    const seed = { seedKey: 'cc-cond', runNo: 2, ace: 'hall', v7: '1' }, r = E.newRun(C, Object.assign({ v9: '1' }, seed)), r0 = E.newRun(C, Object.assign({ v9: '0' }, seed));
+    if (ok(E.condOn(r) && !E.condOn(r0), '：新牌桌那一趟要有片況、v9=0 那一趟不能有')) {
+      ok(JSON.stringify(r.cond.k) === JSON.stringify(N), '：run.cond.k 要＝C.cond.num');
+      for (const w of ['gift', 'bin', 'blind', 'ask', 'trade', 'market', 'loot', 'spar', 'chest', 'draft', 'consignGet', 'bargain', 'dig', 'warehouse', 'gear']) ok(X.ui.zh[E.condOffer(r, w)], '：engine condOffer ' + w + '＝' + E.condOffer(r, w) + '，ui.zh 沒有');
+      ok(!E.tagZh || (E.tagZh(r, C, 'mint') === X.ui.mint && E.tagZh(r0, C, 'mint') === (((C.v8 || {}).ui || {}).tag || {}).mint), '：籤「mint」有片況＝' + X.ui.mint + '、沒有＝原來的字（engine tagZh）');
+    }
+  }
   return bad;
 }
 // v12 流程的字（C.flow.ui：輸了三選一、結算、帶走一張、開張三句…）與序章面板的字（C.v9.ace.ui.p）：同一種查法——每一條都在、一條不多、{x} 一個不多一個不少。

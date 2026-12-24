@@ -129,7 +129,7 @@
  ],
  "hotspots": [
   {"id": "poster-event", "rect": [214, 27, 17, 23], "label": "公告", "action": "poster:event"},
-  {"id": "owner", "rect": [232, 131, 24, 24], "follow": "o", "rel": [-12, -45, 24, 24], "label": "老闆", "action": "talk:owner", "pri": 2, "noSparkle": true}
+  {"id": "owner", "rect": [232, 131, 24, 24], "follow": "o", "rel": [-12, -45, 24, 24], "label": "老闆", "action": "talk:owner", "pri": 2, "near": 9, "noSparkle": true}
  ],
  "actors": [
   {"id": "o", "at": "counter", "sprite": "owner"}

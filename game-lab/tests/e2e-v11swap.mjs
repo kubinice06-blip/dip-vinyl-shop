@@ -178,9 +178,9 @@ S.W11 = [['W11', async (W, H, ok) => {
 }]];
 S.W12 = [['W12', async (W, H, ok) => {
   const { ctx, page } = await newPage(b, W, H, { v9: '1' }), errs = []; page.on('pageerror', e => errs.push(e.message)); await openTitle(page, Q('&try=1')); const U = await ui(page); await tapAt(page, '.lb-try-chip'); await sleep(450);
-  const p = await page.evaluate(() => { const P = document.querySelector('.lb-try'), s = P && P.querySelector('.sec'), e = s && s.nextElementSibling; return { sec: s && s.textContent, t: e && e.firstChild.textContent, sub: e && (e.querySelector('.sub') || {}).textContent, k: e && e.dataset.t, w: e ? e.scrollWidth - e.clientWidth : 9 }; });
+  const p = await page.evaluate(() => { const P = document.querySelector('.lb-try'), e = P && P.querySelector('[data-t=swap]'); let s = e; while (s && !s.classList.contains('sec')) s = s.previousElementSibling; return { sec: s && s.textContent, t: e && e.firstChild.textContent, sub: e && (e.querySelector('.sub') || {}).textContent, k: e && e.dataset.t, w: e ? e.scrollWidth - e.clientWidth : 9 }; });
   await tapAt(page, '.lb-try [data-t=swap]'); const d = await duelReady(page, 40000); await sleep(1200); const a = d ? await rd(page) : null;
-  ok('試玩面板第一段就是這個；按下去直接開打、有得換', p.sec === U.trySwapSec && p.t === U.trySwap && p.sub === U.trySwapSub && p.k === 'swap' && p.w <= 0 && !!a && a.left === 1 && !!a.strip && a.pile.length >= 1 && !errs.length, { p, left: a && a.left, pile: a && a.pile.length, errs }); await ctx.close();
+  ok('試玩面板有這一段；按下去直接開打、有得換', p.sec === U.trySwapSec && p.t === U.trySwap && p.sub === U.trySwapSub && p.k === 'swap' && p.w <= 0 && !!a && a.left === 1 && !!a.strip && a.pile.length >= 1 && !errs.length, { p, left: a && a.left, pile: a && a.pile.length, errs }); await ctx.close();
 }]];
 S.W13 = [['W13', async (W, H, ok) => {
   const go = async swap => {

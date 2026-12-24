@@ -316,6 +316,8 @@
     feintHit(c) { tone(c, { type: 'sawtooth', f: 400, f2: 90, d: 0.22, g: 0.25, a: 0.003, filter: { type: 'lowpass', f: 2400 } }); noise(c, { d: 0.2, g: 0.18, filter: { type: 'bandpass', f: 1800, f2: 500, q: 0.8 } }); },
     scratch(c) { tone(c, { type: 'sawtooth', f: 300, f2: 120, d: 0.14, g: 0.16, a: 0.003, filter: { type: 'lowpass', f: 2000 } }); noise(c, { d: 0.12, g: 0.12, filter: { type: 'bandpass', f: 1500, f2: 600, q: 0.8 } }); },
     hurt(c, o) { const q = volOf(o); tone(c, { f: 110, d: 0.18, g: 0.5 * q }); tone(c, { type: 'square', f: 55, d: 0.08, g: 0.25 * q }); tone(c, { type: 'square', f: 220, f2: 110, d: 0.14, g: 0.38 * q, filter: { type: 'lowpass', f: 1800 } }); noise(c, { d: 0.06, g: 0.3 * q, filter: { type: 'bandpass', f: 800, q: 0.9 } }); },
+    // 跳針（片況 2026-12-24；播壞了那張小卡）：同一小段音樂卡住重播——「喀」一聲接 60 ms 的兩個音，每 0.18 秒原樣再來，一共四次。四次一模一樣才聽得出是跳針，不是在演奏；主體都在 250 Hz 以上（手機喇叭）
+    skip(c) { [0, 1, 2, 3].forEach(i => { const t = i * 0.18; noise(c, { t, d: 0.018, g: 0.34, a: 0.001, filter: { type: 'highpass', f: 2600 } }); [392, 587.33].forEach(f => tone(c, { type: 'sawtooth', f, t: t + 0.014, d: 0.06, g: 0.15, a: 0.003, lin: true, filter: { type: 'lowpass', f: 2200 } })); }); },
     mirror(c) { tone(c, { f: 720, d: 0.06, g: 0.5, a: 0.001 }); },
     faceChange(c) { SFX.feintHit(c); tone(c, { type: 'square', f: 220, t: 0.06, d: 0.07, g: 0.15 }); tone(c, { type: 'square', f: 220, t: 0.2, d: 0.07, g: 0.15 }); },
     ko(c) { tone(c, { f: 300, f2: 80, d: 0.5, g: 0.6, a: 0.005, lin: true }); },

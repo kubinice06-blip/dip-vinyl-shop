@@ -488,7 +488,11 @@
     const V8T = !!(duel && duel.pTag && typeof E.v8On === 'function' && E.v8On(duel, 'tag'));
     const U8 = (V8T && content.v8 && content.v8.ui) || {};
     const tagK = id => (V8T && id && duel.pTag && typeof duel.pTag[id] === 'string' && duel.pTag[id]) || null;   // 你那張帶的籤（王牌不帶：引擎 startDuel 已經濾掉）
-    const tagName = k => (U8.tag && U8.tag[k]) || '';
+    // 片況（2026-12-24；dev/v13/SPEC-cond.md）：引擎給你的每張唱片多帶 cnd（等級、有沒有雜音、快壞）＝這一場有片況。切磋的卡也有（星數照扣，只是不磨損），所以認卡、不認 duel.condOn，也不看開關與網址。
+    //   一張都沒有 cnd 的場（舊的一趟、序章、?v9=0、?cond=0）＝CD 是 null：貼紙、小標、籤名下面每一處一個字都不多。貼紙的樣子與字都在 cond.js
+    const CD = window.DipLabCond && duel && duel.p && ['hand', 'draw', 'disc'].some(z => (duel.p[z] || []).some(c => c && c.cnd)) ? window.DipLabCond : null;
+    const CDT = (CD && V8T && CD.tagMap(run)) || null;     // 有片況的一趟，「近全新」改叫「平整」（近全新就是 NM 的中文，撞名）；這場紀錄（recap.js）吃同一份：CT_O.tag
+    const tagName = k => (CDT && CDT[k]) || (U8.tag && U8.tag[k]) || '';
     // 結果框那顆小籤（clash 事件／log 的 tag＝{k, to, n}）：首版、近全新＝ct.v8.chip「首版 +2」「近全新 −2」（n＝實際加減，照扣的那一邊寫正負）；
     //   簽名＝ct.v8.line「簽名：王牌翻面」（另起一行）。v8.2 S6（dev/v8/build/MAIN.md 第三輪；BUGS C；NOTES-U5）：只在那手真的因簽名翻面（引擎在 clash 事件／log 的 tag 記 flip：
     //   encore via 'sign'）才出；王牌還沒丟、這場已經翻過的簽名剋中＝什麼都不多（封面那顆籤照在）。簽名不再蓋「看穿」的章（bigOf），翻面本身的演出（翻面那一行、王牌那格）照走。
@@ -510,6 +514,7 @@
       && (duel.v9 ? E.v9On(duel, 'duel.board') : duel.v9show === true && !!run && E.v9On(run, 'duel.board')));
     const U9 = (V9B && content.v9 && content.v9.duel && content.v9.duel.ui) || {};
     if (V9B) CT_O = Object.assign({}, CT_O || {}, { v9: U9 });   // v12：新牌桌的結果句（D-4）；序章那一場沒有 v7 快照也要有
+    if (CDT) CT_O = Object.assign({}, CT_O || {}, { tag: CDT });   // 片況：這場紀錄裡的籤也叫「平整」（clashText 不讀這個鍵）
     const UF = U9.feel || {};                              // v12 R 線・揭曉與打擊感的字（content C.v9.duel.ui.feel）
     const U7B = (V9B && content.v7 && content.v7.ui) || {};   // 新牌桌借用 v7 的幾個字（他手上：…、蓋著、「？」、王牌、封住）：序章那一場沒有 v7 快照（V7 false）也要有
     // v10 王牌融進牌桌（content.v9.ace；引擎 view().apex.v10；規格 dev/v10/SPEC.md）：字在 content.v9.ace.ui。
@@ -717,6 +722,13 @@
         if (best && !(may && tag(best.i, best.a, 'may') === 'lose')) put('tip_alt', [`.dl.v9open .v9o[data-id$="|${best.i}"] [data-tut="v9-alt-${best.a}"]`, `.dl.v9open [data-tut="v9-tab-${best.i}"]`, 'strip:' + best.i], { one: !may });
       }
       if (v.pool > 0 && L.length) put('tip_pool', ['pool'], { n: H.filter(Boolean).length });
+      // 片況（2026-12-24）：台上第一次有快壞的（這場還沒出過、來得及收手的才講；切磋不算磨損＝不講），第 2 位起台上的貼紙第一次不是同一級——各圈那顆貼紙。有片況的卡沒有 worn，下面的 tip_worn 自己就不會送
+      if (CD) {
+        const st = f => { const i = H.findIndex(c => c && c.cnd && f(c)); return i < 0 ? null : [`.dl .hand .tile[data-i="${i}"] .cnd:not(.cndx)`]; };
+        const fa = duel.condOn === true ? st(c => c.cnd.last && !((duel.p.plays || {})[c.id] > 0)) : null, mx = pos >= 2 && new Set(H.map(c => (c && c.cnd && c.cnd.g) || '').filter(Boolean)).size > 1 ? st(c => c.cnd.i > 0) : null;
+        if (fa) put('tip_fair', fa);
+        if (mx) put('tip_cond', mx);
+      }
       { const i = H.findIndex(nearWorn); if (i >= 0) put('tip_worn', [`.dl .hand .tile[data-i="${i}"] .v7c .n`]); }   // 同 chipHTML 畫黃點的條件；圈星數＋黃點那一格（點只有 6 px，圈它會蓋到星數）
       if (v.eAtk > 0 || v.eDef > 0) put('tip_atk', ['e-stat', 'e-stats', 'e-name'], { a: v.eAtk > 0, d: v.eDef > 0 });   // 第 2 位只有品味、後面才兩個都有：外殼分開記，沒講過的那一半第一次遇到再講。第 1 手先講了別的、或他的開場白還沒點掉就出手了＝下一手補
       if (pos >= 2 && may && v.hint && (content.hintAct || []).includes(v.hint.line)) put('tip_tell', ['e-hint']);   // 他做了什麼的那幾句：引擎只在他照實出的那一手用
@@ -1304,7 +1316,8 @@
         if (!c) { el.className = 'slot p empty'; el.innerHTML = `<span class="ph">${esc(T('slotP'))}</span>`; return; }
         const a = S.sel.attr, ace = S.sel.i === 'ace';
         el.className = 'slot p pre' + (ace ? ' ace' : '');
-        el.innerHTML = `<span class="cvw">${img(c)}${ace ? `<span class="acetag">${esc(T('aceWord'))}</span>` : tagSpan(tagK(c.id))}</span><div class="who">${who}<span class="${a}">${ZH[a]} <span class="num">${ace ? aceStarOf(v, c, a) : starOf(c, a)}</span></span></div>`;
+        const cd = ace ? '' : condOpen(c);                    // 片況：切磋打開一張就是看這一格，左下寫全文（台上那顆只寫等級）。放在 .cvw 外面：那一格是半透明的，字要清楚
+        el.innerHTML = `<span class="cvw">${img(c)}${ace ? `<span class="acetag">${esc(T('aceWord'))}</span>` : tagSpan(tagK(c.id))}</span>${cd ? `<span class="cnd ${CD.openKind(c)}" aria-hidden="true">${esc(cd)}</span>` : ''}<div class="who">${who}<span class="${a}">${ZH[a]} <span class="num">${ace ? aceStarOf(v, c, a) : starOf(c, a)}</span></span></div>`;
         return;
       }
       const d = Tb && Tb[side];
@@ -1891,6 +1904,7 @@
       try { return Math.max(0, E.v9Num(duel, 'duel.deck.back', (((content.v9 || {}).duel || {}).rules || {}).deck.back) | 0); } catch (_) { return 0; }
     }
     function wearMark(c) {
+      if (c && c.cnd) return { cls: '', html: '', aria: CD ? CD.tileAria(c) : '' };   // 片況：沒有斜紋、−n、黃點，左下那顆貼紙就是；讀屏只念有雜音、快壞的（每張都念太長）
       if (!c || c.worn == null) return { cls: '', html: '', aria: '' };
       const W0 = content.wear && content.wear.ui || {}, n = c.worn | 0;
       if (V7) {   // v7：封面上只留斜紋（店主看過的「這張聽膩了」記號）；「−n」、黃點併進左上的小標（chipHTML），讀屏字照舊
@@ -1921,7 +1935,7 @@
       if (ta9) w9 = { raise: tagOf9({ i, attr: ta9 }, 'raise'), may: w9.may ? tagOf9({ i, attr: ta9 }, 'may') : null };
       const wa = v9WordsAria(w9);
       return `<div class="tile${isAce ? ' ace' + encCls(v) : ''}${wm.cls}${rn > 0 ? ' v7rest' : ''}${tg ? ' v8tg' : ''}" data-tut="${isAce ? 'hand-ace' : 'hand-' + i}" data-card="${esc(c.id)}" data-i="${i}">`
-        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '王牌：' : '') + title(c) + ta + ea + wm.aria + ra + wa)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${(V7 || V9B) && !isAce ? chipHTML(c, pzT, w9) : ''}${V9B && isAce && !v.apex ? `<span class="v9aw" aria-hidden="true">${v9WordsHTML(w9)}</span>` : ''}${rn > 0 ? restTagHTML(rn, i) : ''}${tg}</div>`;
+        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '王牌：' : '') + title(c) + ta + ea + wm.aria + ra + wa)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${(V7 || V9B) && !isAce ? chipHTML(c, pzT, w9) : ''}${V9B && isAce && !v.apex ? `<span class="v9aw" aria-hidden="true">${v9WordsHTML(w9)}</span>` : ''}${rn > 0 ? restTagHTML(rn, i) : ''}${CD && !isAce ? CD.tileStk(c) : ''}${tg}</div>`;   // 片況貼紙排在籤前面：籤自己站到它上面（cond.css .cnd~.v8t）
     }
     // 新牌桌：手牌屬性標底下的詞（SPEC D4、D12、D17；v12 D-1 起讀 tag）。實線＝對他說要出的那張、虛線（.d）＝對也可能那張；剋他綠底白字、難剋與比星灰底深字、被剋白底橘框橘字；
     //   'unk'（也可能那張蓋著）＝「？」。兩顆底下留一格給天賦的「本」（.v9h：佔位、不畫）
@@ -2072,9 +2086,10 @@
         if (w === 42 ? best === 99 : fits && r < best) { cw = w; cols = c; best = r; }
       }
       const cap = cols * Math.max(1, Math.floor((inH + GAP) / (cw + LAB + GAP))); if (L.length > cap) show = cap - 1;
-      const el = document.createElement('div'); el.className = 'v9bag'; el.dataset.tut = 'pack'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', UF.packLine || '');
-      el.innerHTML = `<p>${esc(L.length ? UF.packLine || '' : UF.packEmpty || '')}</p>` + (L.length ? `<small>${esc(fillU(UF.packLeft || '', { n: L.length }))}</small><div class="g">`
-        + L.slice(0, show).map((x, k) => `<button type="button" class="pk" data-k="${k}" data-card="${esc(x.c.id)}" data-a="${x.a}" aria-label="${esc(fillU(UF.packCell || '', { t: title(x.c), a: ZH[x.a], s: x.n }))}"><span class="tl" aria-hidden="true"><b>${ZH[x.a]}</b><b class="n">${x.n}</b></span>${img(x.c)}</button>`).join('')
+      const PL9 = CD ? CD.ui('pack') : UF.packLine || '';     // 片況的一趟不寫「不會用完」
+      const el = document.createElement('div'); el.className = 'v9bag'; el.dataset.tut = 'pack'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', PL9);
+      el.innerHTML = `<p>${esc(L.length ? PL9 : UF.packEmpty || '')}</p>` + (L.length ? `<small>${esc(fillU(UF.packLeft || '', { n: L.length }))}</small><div class="g">`
+        + L.slice(0, show).map((x, k) => `<button type="button" class="pk" data-k="${k}" data-card="${esc(x.c.id)}" data-a="${x.a}" aria-label="${esc(fillU(UF.packCell || '', { t: title(x.c), a: ZH[x.a], s: x.n }) + (CD ? CD.tileAria(x.c) : ''))}"><span class="tl" aria-hidden="true"><b>${ZH[x.a]}</b><b class="n">${x.n}</b></span>${img(x.c)}${CD ? CD.tileStk(x.c) : ''}</button>`).join('')
         + (show < L.length ? `<span class="pk more">${br10(fillU(UF.packMore || '', { n: L.length - show }))}</span>` : '') + '</div>' : '');
       el.style.setProperty('--pw', cw + 'px'); el.style.setProperty('--pc', String(Math.min(cols, Math.max(1, L.length))));
       el.style.bottom = (root.clientHeight - hy + 6) + 'px';
@@ -2086,7 +2101,7 @@
     }
     function swapHTML(v, sel, c) {
       if (!swapOn(v) || sel.i === 'ace') return '';
-      return `<button type="button" class="v9sw${tagSpan(tagK(c.id)) ? ' tg' : ''}" data-tut="v9-swap" data-i="${sel.i}" aria-label="${esc(fillU(U9.swapAria || '', { t: title(c) }))}"><b>${esc(U9.swap || '')}</b><small>${esc(U9.swapSub || '')}</small></button>`;
+      return `<button type="button" class="v9sw${tagSpan(tagK(c.id)) ? ' tg' : ''}${CD && CD.lowTx(c) ? ' cl' : ''}" data-tut="v9-swap" data-i="${sel.i}" aria-label="${esc(fillU(U9.swapAria || '', { t: title(c) }))}"><b>${esc(U9.swap || '')}</b><small>${esc(U9.swapSub || '')}</small></button>`;
     }
     function srSay(t) {
       if (!els.v9sr) { const d = els.v9sr = document.createElement('div'); d.className = 'v9sr'; d.setAttribute('role', 'status'); root.appendChild(d); }
@@ -2116,7 +2131,7 @@
         const c = cardOf(S.v, i), w = v9WordNow('raise');
         S.swRun = null; S.swEnd = { t: performance.now(), skip: run.skip };
         if (kb) { const cv = o.querySelector('.v9cv'); if (cv) try { cv.focus({ preventScroll: true }); } catch (_) {} }   // 鍵盤按的：鈕收掉了，焦點留在新的那張
-        srSay(fillU(U9.swapDone || '', { t: title(c), a: ZH[S.sel.attr], s: starOf(c, S.sel.attr) }) + (w && W9(w) ? '，' + W9(w) : ''));
+        srSay(fillU(U9.swapDone || '', { t: title(c), a: ZH[S.sel.attr], s: starOf(c, S.sel.attr) }) + (w && W9(w) ? '，' + W9(w) : '') + (CD ? CD.tileAria(c) : ''));
         if (U9.swapOk && !tutOn()) {                     // 看得見的「換好了」：那顆鈕原本的位置停一下就淡掉（不擋點擊；試玩：按完只看到封面不一樣，不確定有沒有換成）
           const k = document.createElement('span'); k.className = 'v9swk' + (tagSpan(tagK(c.id)) ? ' tg' : ''); k.setAttribute('aria-hidden', 'true'); k.textContent = U9.swapOk; o.appendChild(k);
           k.addEventListener('animationend', () => k.remove()); later(() => k.remove(), 2200);
@@ -2257,17 +2272,23 @@
       const sub = [c.artist || '', c.year && txW((c.artist || '') + '・' + c.year, 400) <= (((S.lay || {}).o || {}).B || 276) - 61 ? String(c.year) : ''].filter(Boolean).join('・');   // D-5：藝人先放完，年份放不下就不寫（61＝左右留白 10＋50、多 1）
       const gf = !ace && typeof hooks.gift === 'function' ? hooks.gift(c.id) || '' : '';   // v10：老闆送的那幾張認得出來
       const al = !ace && nearWorn(c) ? String((content.wear && content.wear.ui || {}).almost || '') : '';   // v12 D-11：黃點那張打開＝「再一次就膩」
-      return `<button type="button" class="v9cv" data-tut="v9-cover" data-card="${esc(c.id)}" aria-label="${esc((ace ? T('aceSlot') + '：' : '') + title(c))}（按住看唱片資訊）">${v9BigImg(c)}`
+      const cd = ace ? '' : condOpen(c);                    // 片況：跟「老闆送的」同一排寫全文「VG 有雜音」「FAIR 這場出過就壞」；那一排整條寬，375 也一行放得下
+      return `<button type="button" class="v9cv" data-tut="v9-cover" data-card="${esc(c.id)}" aria-label="${esc((ace ? T('aceSlot') + '：' : '') + title(c) + (cd ? condAria(c, cd) : ''))}（按住看唱片資訊）">${v9BigImg(c)}`
         + `<span class="v9ab big" data-a="${a}" aria-hidden="true">${ace ? `<i class="at">${esc(T('aceWord'))}</i>` : ''}<b class="a">${ZH[a]}</b><b class="n">${n}</b></span>`
         + `<span class="v9wn" data-tut="v9-worn" aria-hidden="true"${wornTx9(sel) ? '' : ' hidden'}>${esc(wornTx9(sel))}</span>`
         + `<span class="v9tr" aria-hidden="true">${tg}<i class="v9h" hidden></i></span>`
-        + `<span class="v9cap" aria-hidden="true">${gf ? `<i class="gf">${esc(gf)}</i>` : ''}${al ? `<i class="gf al" data-tut="v9-almost">${esc(al)}</i>` : ''}<b>${esc(alb9(c))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`
+        + `<span class="v9cap" aria-hidden="true">${cd ? '<span class="cdr">' : ''}${gf ? `<i class="gf">${esc(gf)}</i>` : ''}${al ? `<i class="gf al" data-tut="v9-almost">${esc(al)}</i>` : ''}${cd ? `<i class="gf cd ${CD.openKind(c)}" data-tut="v9-cond">${esc(cd)}</i></span>` : ''}<b>${esc(alb9(c))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`
         + `<button type="button" class="v9i" data-tut="v9-info" aria-label="${esc(T('rcCover', { t: title(c) }))}"><i aria-hidden="true">i</i></button>`;
     }
+    // 片況寫全文（打開一張、切磋牌桌你那格）：快壞的主線才講「這場出過就壞」，這場已經出過又抽回來＝「打贏就壞」；切磋不磨損，照寫「快壞了」。沒有片況＝''
+    const condOpen = c => (CD ? CD.openTx(c, { spar: duel.condOn !== true, played: ((duel.p.plays || {})[c.id] | 0) > 0 }) : '');
+    // 大封面底下那塊讀屏不念，念在按鈕上：「・片況 VG 有雜音，經典少 1 星」
+    const condAria = (c, t) => '・' + CD.ui('k') + ' ' + t + (c.cnd.noisy && c.cnd.n > 0 ? '，' + CD.ui('infoLow', { a: ZH[c.cnd.ax], n: c.cnd.n }) : '');
     // v12 D-11 前半：打開一張聽膩的，屬性標旁邊寫「5→4 聽膩」；現在選的不是被扣的那一種＝前面寫是哪一種「經典 5→4 聽膩」
     //   原本幾星＝現在＋層數×每層幾星（engine wornCard；扣到剩 1 星的看原卡）
     function wornTx9(sel) {
       const c = sel && sel.i !== 'ace' && S.v ? cardOf(S.v, sel.i) : null, wn = c && c.worn != null ? c.worn | 0 : 0;
+      if (c && c.cnd) return CD ? CD.lowTx(c, sel.attr) : '';   // 片況：「5→4 雜音」，原本幾星引擎直接給（cnd.from），不用往回推
       if (!wn || !U9.worn) return '';
       const a = ATTRS.includes(c.wornAxis) ? c.wornAxis : sel.attr, n = starOf(c, a), st = (content.wear && content.wear.star != null ? content.wear.star | 0 : 1);
       const from = n > 1 ? n + wn * st : Math.max(n + 1, starOf((content.cards || {})[c.id], a));
@@ -2645,6 +2666,22 @@
         tg.classList.toggle('v', vis > 0 && vis < need);
       });
     }
+    // 片況貼紙（2026-12-24）：露右緣的那一疊（切磋：打開一張之後它右邊那幾張）換到右下，跟屬性標、籤同一條。
+    //   左下放不下貼紙＋籤兩行（手牌 6、7 張封面縮小、屬性標底下又多一格「壓」）＝先收籤：籤整趟不變、打開那張右上角照寫；貼紙會變，留著。
+    //   連貼紙都碰到「剋他／被剋」（360 寬 7 張）＝屬性標那串先排緊一點（.cndt），再不夠才連貼紙也收：詞要看得到
+    function layoutCond(tiles, pos, g, n, open, openIdx, hasAce) {
+      const m = hasAce ? n - 1 : n, flip = aceSlotOn() && open && openIdx < m;
+      tiles.forEach((t, k) => {
+        const cd = t.querySelector('.cnd'), tg = t.querySelector('.v8t'), ch = t.querySelector('.v7c'); if (!cd) return;
+        cd.classList.toggle('rt', flip && k > openIdx && k < m);   // 不叫 .r：duel.css 有一條 .dl .r 是紅字
+        if (!ch) return;
+        const F = pos[k].s || g.F, h = cd.offsetHeight, low = () => [...ch.children].reduce((b, x) => /^v9(h|w0)\b/.test(x.className) ? b : Math.max(b, x.offsetTop + x.offsetHeight), 0);   // 那串真的有字的下緣（留給「本」、還沒教到的那格是空的）
+        ch.classList.remove('cndt'); let b = low();
+        if (b + h > F) { ch.classList.add('cndt'); b = low(); }
+        if (tg) tg.classList.toggle('cndx', b + tg.offsetHeight + h > F);
+        cd.classList.toggle('cndx', b + h > F);
+      });
+    }
     function layoutHand(animate) {
       const W = els.hand.clientWidth, H = els.hand.clientHeight;
       if (!W || !H) return;
@@ -2694,6 +2731,7 @@
         }
       }
       if (V8T) layoutTags(tiles, pos, g, n, open, openIdx, hasAce);
+      if (CD) layoutCond(tiles, pos, g, n, open, openIdx, hasAce);
       // v12（MERGED 10）：他什麼都沒說的那一手（第 16 位起），屬性標底下那排「剋他／被剋」整排沒有。原地寫一句「他沒說，自己猜」，才不會像畫面壞掉。最右邊整張露出來的那張上面
       if (V9B && U9.noSay) {
         const q = tiles[hasAce ? n - 2 : n - 1], say = !!q && !open && !tutOn() && S.v && Array.isArray(S.v.eBacks) && S.v.eBacks.length > 0 && S.v.raise == null && !S.busy && !isOver();

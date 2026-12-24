@@ -332,3 +332,64 @@ html.v9c .ec-free,html.v9c .ec-ar{font-size:12px;} html.v9c .ec-stars.col{font-s
 /* v143（審查 play2-5）：特價箱「電台」那張的籤、免費挑那頁劃掉的原價：12 級起 */
 html.v9c .ec-radio{font-size:12px;line-height:16px;}
 html.v9c .ec-pt.free s{font-size:12px;}
+
+/* ---------- 片況（2026-12-24；貼紙 .cnd 在 cond.css；econ.js K9；dev/v13/SPEC-cond.md）：下面的 class 只有「有片況的一趟」才畫得出來 ---------- */
+/* 特價區格子：貼紙在左下，價錢讓到右下；放不下（$1,000 以上、小格子）＝價錢往上一行（.up）；左上那條頂到 ✓＝✓ 往下一行（.ckd）；「本」站到價錢上面（econ.js fitTags9） */
+.ec-tcv .cnd~.ec-pt{left:auto;right:0;padding:0 3px;letter-spacing:0;}
+.ec-tcv.up .cnd~.ec-pt{bottom:17px;}
+.ec-tcv .cnd~.ec-pt~.lb-fav{bottom:16px;}
+.ec-tcv.up .cnd~.ec-pt~.lb-fav{bottom:0;}
+.ec-tcv.ckd .ec-chk{top:16px !important;}
+/* 老闆幫你找回來的那張：跟他講話的泡泡同一種黃 */
+.ec-fd9{position:absolute;left:0;top:0;z-index:2;padding:0 3px;font:700 12px/16px var(--zh,sans-serif);letter-spacing:0;color:#5e4500;background:#ffefb8;border:solid var(--gold,#b8860b);border-width:0 1px 1px 0;white-space:nowrap;}
+/* 說明那行：一句一塊，折行折在句號後面 */
+.ec-snt{font-style:normal;display:inline-block;}
+.ec-msg.ec-asknew{margin-top:4px;}
+/* 賣給老闆：有雜音、洗過的，價錢下面寫為什麼 */
+.ec-sv.ec-low9 small{color:#c25700;}
+.ec-cnd9 .ec-stars b.wn:not(.s6){color:#c25700;}   /* 雜音少掉的那顆星：橘（紅只給硬蕊） */
+/* 洗片頁（econ.js washHTML）：一張＝左封面右邊字、兩張兩欄、三張三欄、多的四欄；封面大小 fit() 算 */
+.ec-wnote{line-height:20px;}
+.ec-wnote .cnd{position:relative;top:-1px;}
+.ec-grid.ec-wash{gap:10px 6px;padding:10px 0 4px;} .ec-wt.sel .ec-tcv{outline-width:2px !important;}   /* 一開就全部勾好：框細一點，隔壁的框才不會黏在一起 */
+.ec-grid.ec-wg1{grid-template-columns:minmax(0,1fr);} .ec-grid.ec-wg2{grid-template-columns:repeat(2,minmax(0,1fr));} .ec-grid.ec-wg4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px;}
+.ec-drawer.n12 .ec-grid.ec-wash .ec-wt{flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;}
+.ec-drawer.n12 .ec-grid.ec-wg1 .ec-wt{flex-direction:row;justify-content:center;gap:16px;}
+.ec-wc{position:relative;display:block;flex:none;}
+.ec-wm{display:flex;flex-direction:column;align-items:center;max-width:100%;min-width:0;}
+.ec-wg1 .ec-wm{align-items:flex-start;flex:0 1 auto;gap:4px;} .ec-wg1 .ec-al{-webkit-line-clamp:5;}
+.ec-ws,.ec-ws>.n9,.ec-ws>.o9{display:flex;flex-direction:column;align-items:center;}
+.ec-ws b.to,.ec-ws b.ok,.ec-ws b.no{font:700 14px/20px var(--mono,'Space Mono',monospace);color:var(--ink,#111);letter-spacing:0;white-space:nowrap;}
+.ec-ws b.ok,.ec-ws b.no{font-family:var(--zh,'Noto Sans TC','PingFang TC',sans-serif);} .ec-ws b.ok{color:var(--win,#2e7d52);} .ec-ws b.no{color:#6b6b6b;}
+.ec-ws .ec-stars{gap:5px;font-size:13px;line-height:17px;} .ec-ws .ec-stars b i{font-size:1em;}
+.ec-wg4 .ec-ws b{font-size:12px !important;line-height:16px !important;} .ec-wg4 .ec-ws .ec-stars{gap:2px;font-size:12px;line-height:15px;letter-spacing:0;}
+.ec-wg1 .ec-ws,.ec-wg1 .ec-ws>.n9,.ec-wg1 .ec-ws>.o9{align-items:flex-start;} .ec-wg1 .ec-ws b{font-size:20px !important;line-height:28px !important;} .ec-wg1 .ec-ws .ec-stars{font-size:15px;line-height:20px;}
+.ec-wt.spent .ec-tcv>img{-webkit-filter:grayscale(1);filter:grayscale(1);} .ec-wt.spent .ec-tcv::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;z-index:1;background:rgba(255,255,255,.6);} .ec-wt.spent .ec-stars{opacity:.55;}
+/* 沒有要洗的 */
+.ec-wnone{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 0 14px;text-align:center;font:13px/1.5 var(--zh,sans-serif);color:var(--gray2,#555);}
+.ec-wnone p{margin:0;} .ec-wnone b{font-size:15px;color:var(--ink,#111);}
+/* 正在洗的那一格：封面翻過去變成黑膠、水花、翻回來就是新等級（舊的樣子 .o9 蓋在上面，翻到背面時換掉）。--wt＝還要等多久（重畫時是負的＝接著演） */
+.ec-wdisc,.ec-wdrop,.ec-wt .o9{opacity:0;}
+.ec-wdisc{position:absolute;left:0;top:0;right:0;bottom:0;z-index:7;background:#d6edf9;}
+.ec-wdisc::before,.ec-wdisc::after{content:'';position:absolute;left:5%;top:5%;width:90%;height:90%;border-radius:50%;}
+.ec-wdisc::before{background:radial-gradient(circle closest-side,#fff 0 6%,#d9a521 7% 33%,transparent 34%),repeating-radial-gradient(circle closest-side,#161616 0 2px,#303030 2px 3px);}
+.ec-wdisc::after{background:conic-gradient(transparent 0 30deg,rgba(255,255,255,.5) 50deg,transparent 72deg 210deg,rgba(255,255,255,.5) 230deg,transparent 252deg);}
+.ec-wdrop{position:absolute;left:50%;top:50%;z-index:8;width:5px;height:5px;margin:-2px 0 0 -2px;pointer-events:none;
+  --u:var(--ec-tile,72px);box-shadow:calc(var(--u)*-.5) calc(var(--u)*-.2) #4aa8de,calc(var(--u)*-.36) calc(var(--u)*-.46) #8fd0f0,calc(var(--u)*-.06) calc(var(--u)*-.55) #4aa8de,calc(var(--u)*.3) calc(var(--u)*-.5) #8fd0f0,calc(var(--u)*.52) calc(var(--u)*-.24) #4aa8de,
+    calc(var(--u)*.54) calc(var(--u)*.16) #8fd0f0,calc(var(--u)*.36) calc(var(--u)*.44) #4aa8de,calc(var(--u)*-.28) calc(var(--u)*.5) #8fd0f0,calc(var(--u)*-.53) calc(var(--u)*.2) #4aa8de;}
+.ec-wt.fx .ec-ws{display:grid;} .ec-wt.fx .ec-ws>span{grid-area:1/1;}
+.ec-wt.fx .ec-tcv{animation:ecWFlip .9s ease-in-out both;animation-delay:var(--wt,0ms);}
+.ec-wt.fx .ec-wdisc{animation:ecWDisc .9s steps(1,end) both;animation-delay:var(--wt,0ms);}
+.ec-wt.fx .ec-wdisc::after{animation:ecWSpin .5s linear infinite;}
+.ec-wt.fx .ec-wdrop{animation:ecWDrop .9s ease-out both;animation-delay:var(--wt,0ms);}
+.ec-wt.fx .o9{animation:ecWOld .9s steps(1,end) both;animation-delay:var(--wt,0ms);}
+.ec-wt.fx .n9{animation:ecWNew .9s steps(1,end) both;animation-delay:var(--wt,0ms);}
+.ec-wt.fx .cnd.n9{animation:ecWStamp .9s ease-out both;animation-delay:var(--wt,0ms);-webkit-transform-origin:left bottom;transform-origin:left bottom;}
+@keyframes ecWFlip{0%,100%{transform:none;}13%{transform:scaleX(.02);}26%,61%{transform:none;}74%{transform:scaleX(.02);}90%{transform:scaleX(1.04);}}
+@keyframes ecWDisc{0%{opacity:0;}13%{opacity:1;}74%,100%{opacity:0;}}
+@keyframes ecWSpin{to{transform:rotate(360deg);}}
+@keyframes ecWDrop{0%,20%{opacity:0;transform:scale(.5);}28%{opacity:1;}58%{opacity:1;transform:scale(1.08);}74%,100%{opacity:0;transform:scale(1.2);}}
+@keyframes ecWOld{0%{opacity:1;}74%,100%{opacity:0;}}
+@keyframes ecWNew{0%{opacity:0;}74%,100%{opacity:1;}}
+@keyframes ecWStamp{0%,76%{opacity:0;transform:scale(1.8);}78%{opacity:1;}94%,100%{opacity:1;transform:none;}}
+.ec-drawer.ec-wash .ec-foot{transition:opacity .2s;} .ec-drawer.ec-wait9 .ec-foot{opacity:.4;}   /* 洗的時候、剛洗完那 0.7 秒：底下那顆還不收，看起來也還沒好 */

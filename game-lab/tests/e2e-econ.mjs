@@ -136,6 +136,11 @@ async function shown(page, hotId) {
     return { ok, why: `${id} y ${hot.rect[1]}–${hot.rect[1] + hot.rect[3]} 在鏡頭 ${v.y}–${v.y + v.h}：${inView}；CSS 下緣 ${Math.round(full.bottom)} ≤ 抽屜上緣 ${Math.round(dr.top)}：${full.bottom <= dr.top + 0.5}` };
   }, hotId);
 }
+// 片況的一趟（裁定 347）：格子要捲的時候，抽屜可以比 64% 高（最多 74%），但只准高到「剛好露出完整兩排」——多拉了、或第二排還露不完＝照原本的上限
+async function twoRows(page, lim) {
+  return page.evaluate(lim => { const r = (window.__lab && window.__lab.run) || (window.H && window.H.run), el = document.querySelector('.ec-drawer'), g = el && el.querySelector('.ec-grid'); if (!r || !r.cond || !g || !el.classList.contains('ec-scroll')) return lim;
+    const gap = g.getBoundingClientRect().bottom - g.scrollTop - Math.max(...[...g.children].slice(0, 8).map(x => x.getBoundingClientRect().bottom)); return gap >= -1 && gap <= 4 ? 0.74 : lim; }, lim);
+}
 function panelOk(m, name, lim = 0.5) {   // lim：新牌桌的櫃檯 64%（說明要整句看得到、封面不縮到 36 px；econ.js fit）
   if (!m) return [false, name + '：沒有抽屜'];
   const bad = [];
@@ -328,7 +333,7 @@ async function runSize(browser, w, h) {
       await reset(page, { mode: 'pick', money: 300, bag: 4, relics: 0 });
       await tapHot(page, 'bin:sale');
       await sleep(150); await skipWalk(page); await waitOpen(page);
-      panels.push(['特價（挑三張）', await measure(page)]);
+      panels.push(['特價（挑三張）', await measure(page), await page.evaluate(() => window.DipLabEngine.condOn && window.DipLabEngine.condOn(window.H.run)) ? 0.62 : 0.5]);   // 片況的一趟：介紹多一行，抽屜高那一行（封面不縮；econ.js pitchRoom9）
       const vis10 = await shown(page, 'bin:sale');
       const d0 = await dbg(page), r0 = await run(page);
       const take = page.locator('.ec-drawer [data-a=take]');
@@ -435,7 +440,8 @@ async function runSize(browser, w, h) {
      for (const v9 of ['0', '1']) {
       const nw = v9 === '1', lim = nw ? 0.64 : 0.5, tg = nw ? '新牌桌 ' : '', X12 = await T12(page);
       // (a) 箱子：錢不夠、包包有能換錢的 → 鈕停用「錢不夠 $n・去櫃檯賣唱片」；點了沒交易；引擎 buy 帶 sellId → counterOnly（run 不動）
-      await reset(page, { mode: 'night', money: 0, bag: 8, relics: 2, v9 });
+      const KP = nw ? 8 : 5;   // 背包最少留幾張：片況的一趟（新牌桌預設）8 張、舊的 5 張（引擎 bagKeep）
+      await reset(page, { mode: 'night', money: 0, bag: KP + 3, relics: 2, v9 });
       const setup = await page.evaluate(() => {
         const C = window.DipLabContent, E = window.DipLabEngine, r = window.H.run, id = r.shop.bins.hiphop[0];
         const price = E.priceOf(C, id); r.money = Math.max(0, price - 100);
@@ -453,14 +459,14 @@ async function runSize(browser, w, h) {
       let sCard = `箱子 $${setup.money}／$${setup.price}：鈕停用 ${dis}「${txt}」、點了${nw ? '關掉箱子過去櫃檯 ' + !d0.open + '、' : ''}交易 ${n1 - n0} 次、沒有先賣子面板 ${!d0.sub}；引擎 buy＋sellId → ${setup.eng}`;
       await page.evaluate(() => window.DipLabEcon.close()); await sleep(300);
       // (a2) 審查 A-10：包包 6 張（至少留 5 張＝最多賣 1 張）、$0：賣光也湊不到這張 → 只寫「錢不夠 $n」，不叫你去櫃檯
-      await reset(page, { mode: 'night', money: 0, bag: 6, relics: 2, v9 });
+      await reset(page, { mode: 'night', money: 0, bag: KP + 1, relics: 2, v9 });
       const s2 = await page.evaluate(() => { const C = window.DipLabContent, E = window.DipLabEngine, r = window.H.run, id = r.shop.bins.hiphop[0];
         const mx = Math.max(...r.bag.map(b => { const q = E.sellQuote(r, C, b); return q.ok ? q.earn : 0; }));
         return { price: E.priceOf(C, C.cards[id]), mx }; });
       await openAndWait(page, 'bin:hiphop');
       const txt2 = (await page.locator('.ec-drawer [data-a=buy]').innerText()).replace(/\s+/g, '');
       const okCard2 = s2.mx < s2.price && txt2 === (nw ? '還差$' + s2.price.toLocaleString('en-US') : '錢不夠') + '$' + s2.price.toLocaleString('en-US');
-      sCard += `；包包 6 張、$0、最多賣一張 +$${s2.mx}＜$${s2.price} →「${txt2}」（不指去櫃檯 ${okCard2}）`;
+      sCard += `；包包 ${KP + 1} 張、$0、最多賣一張 +$${s2.mx}＜$${s2.price} →「${txt2}」（不指去櫃檯 ${okCard2}）`;
       await page.evaluate(() => window.DipLabEcon.close()); await sleep(300);
       // (b) 櫃檯兩個分頁：預設「配件」；切到「賣給老闆」：包包每張（能換錢的「+$半價」→ 櫃裡帶來的 → 老闆送的「交還老闆」）
       const tabState = () => page.evaluate(() => { const d = document.querySelector('.ec-drawer'); return { tabs: [...d.querySelectorAll('.ec-tab')].map(t => t.textContent + (t.classList.contains('on') ? '*' : '')),
@@ -472,7 +478,7 @@ async function runSize(browser, w, h) {
       const t0 = await tabState(), dr0 = await dbg(page);
       await tapSel(page, '.ec-drawer [data-a=tab][data-t=sell]'); await sleep(300);
       const t1 = await tabState(), dr1 = await dbg(page), bm = await measure(page), bvis = await shown(page, 'counter');
-      panels.push([tg + '賣給老闆（包包 24 張，格子捲）', bm, lim]);
+      panels.push([tg + '賣給老闆（包包 24 張，格子捲）', bm, await twoRows(page, lim)]);
       const want = await page.evaluate(() => { const C = window.DipLabContent, E = window.DipLabEngine, r = window.H.run, q = id => E.sellQuote(r, C, id);
         const rank = id => E.isGift(r, C, id) ? 2 : E.isSeed(r, C, id) ? 1 : 0;
         const ids = r.bag.map((id, i) => [id, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
@@ -513,22 +519,23 @@ async function runSize(browser, w, h) {
       const r2 = await run(page), says = await page.evaluate(() => window.H.says.filter(s => s.id === 'o').map(s => s.text)), toasts2 = await page.evaluate(() => window.H.toasts.slice());
       const gl = await page.evaluate(() => window.DipLabContent.shopLines.reclaimGift), giftNow = await page.evaluate(id => window.DipLabEngine.isGift(window.H.run, window.DipLabContent, id), g);
       const okBack = nsp(t4.line) === nsp(nw ? '《' + gal + '》' + X12.econ.backLine : '把《' + gal + '》交還老闆？') && t4.go === '交還老闆' && r2.money === r1.money && r2.bag.length === r1.bag.length - 1 && !r2.bag.includes(g) && says.includes(gl) &&
-        toasts2.slice(-1)[0] === '《' + gal + '》交還老闆' && !giftNow;
+        (await page.evaluate(() => !!(window.H.run && window.H.run.cond)) ? !String(toasts2.slice(-1)[0]).includes('交還老闆') : toasts2.slice(-1)[0] === '《' + gal + '》交還老闆') && !giftNow;   // 片況的一趟：那條會蓋住老闆那句，不出
       const sSell = `分頁 ${t0.tabs.join('／')} → ${t1.tabs.join('／')}；${t1.tiles.length} 張照排法 ${JSON.stringify(t1.tiles.map(t => t.id)) === JSON.stringify(want.map(t => t.id))}（送的 ${t1.tiles.filter(t => t.gift).length} 張「${(t1.tiles.find(t => t.gift) || {}).sv}」）、格子捲 ${dr1.scroll}、櫃檯沒被蓋到 ${bvis.ok}；` +
         `捲到 ${s0.st} 點最後一張能換錢的 → ${s1.st}、看得到 ${s1.vis}、選到 ${s1.sel}；「${t2.line}」「${t2.go}」→ $${r0.money} → $${r1.money}、包包 ${r0.bag.length} → ${r1.bag.length}、吐司「${toasts.slice(-1)[0]}」；` +
         `交還送的「${t4.line}」「${t4.go}」→ $${r2.money}、包包 ${r2.bag.length}、老闆「${says.join('／')}」、不再算送的 ${!giftNow}`;
       await page.evaluate(() => window.DipLabEcon.close()); await sleep(300);
       // (e) 包包剩 6 張：賣一張 → 5 張全停用、說明變紅「包包至少留 5 張…」；引擎再賣 → bagMin
-      await reset(page, { mode: 'night', money: 500, bag: 6, relics: 2, v9 });
+      await reset(page, { mode: 'night', money: 500, bag: KP + 1, relics: 2, v9 });
+      const kpE = await page.evaluate(() => window.DipLabEngine.bagKeep(window.H.run));
       await page.evaluate(() => { window.H.open('sell'); }); await sleep(150); await skipWalk(page); await waitOpen(page);
       const m0 = await tabState(), dm = await dbg(page);
       await tapSel(page, `.ec-drawer .ec-cs[data-cid="${m0.tiles[0].id}"]`); await sleep(200);
       await tapSel(page, '.ec-drawer [data-a=cgo]'); await sleep(450);
       const m1 = await tabState(), eng = await page.evaluate(() => { const R = window.H.run, C = window.DipLabContent, E = window.DipLabEngine; return E.choose(JSON.parse(JSON.stringify(R)), C, { type: 'sell', cardId: R.bag[0] }).error; });
-      const minTxt = await page.evaluate(() => window.DipLabContent.shopUi.bagSellMin.replace('{n}', 5));
-      panels.push([tg + '賣給老闆（包包 5 張）', await measure(page), lim]);
-      const okMin = dm.tab === 'sell' && m0.tiles.length === 6 && !m0.warn && m1.tiles.length === 5 && m1.tiles.every(t => t.dis) && m1.warn && m1.note === minTxt && eng === 'bagMin';
-      const sMin = `直接開賣給老闆 ${dm.tab}；6 張賣一張 → ${m1.tiles.length} 張全停用 ${m1.tiles.every(t => t.dis)}、「${m1.note}」紅 ${m1.warn}；引擎 ${eng}`;
+      const minTxt = await page.evaluate(k => (window.DipLabEngine.condOn(window.H.run) ? window.DipLabContent.cond.ui.sellMin : window.DipLabContent.shopUi.bagSellMin).replace('{n}', k), KP);
+      panels.push([tg + '賣給老闆（包包 ' + KP + ' 張）', await measure(page), KP > 5 ? 0.74 : lim]);   // 片況的一趟：封面留 56 px，全部放得下就高一點（econ.js fit 最多 0.74）
+      const okMin = kpE === KP && dm.tab === 'sell' && m0.tiles.length === KP + 1 && !m0.warn && m1.tiles.length === KP && m1.tiles.every(t => t.dis) && m1.warn && m1.note === minTxt && eng === 'bagMin';
+      const sMin = `直接開賣給老闆 ${dm.tab}；${KP + 1} 張賣一張 → ${m1.tiles.length} 張全停用 ${m1.tiles.every(t => t.dis)}、「${m1.note}」紅 ${m1.warn}；引擎 ${eng}`;
       await page.evaluate(() => window.DipLabEcon.close()); await sleep(300);
       // 配件：沒滿 3 件、錢不夠但賣一件就夠（照舊）
       await reset(page, { mode: 'night', money: 0, bag: 5, relics: 2, v9 });
@@ -922,7 +929,7 @@ async function runIndex(browser, w, h) {
       const opened = await page.waitForFunction(() => { const d = window.DipLabEcon.debug(); return d.open && d.tab === 'sell' && document.querySelector('.ec-drawer .ec-cs'); }, null, { timeout: 12000 }).then(() => true, () => false);
       await sleep(400);
       const at = await page.evaluate(() => { const st = window.__lab.stage, a = st.pos('p'), s = st.spot('pay'); return Math.abs(a.x - s[0]) <= 1 && Math.abs(a.y - s[1]) <= 1; });
-      const m = await measure(page), [pok, ps] = panelOk(m, '賣給老闆（來客）', await page.evaluate(() => !!(window.__lab.run && window.__lab.run.v9)) ? 0.64 : 0.5);
+      const m = await measure(page), [pok, ps] = panelOk(m, '賣給老闆（來客）', await twoRows(page, await page.evaluate(() => !!(window.__lab.run && window.__lab.run.v9)) ? 0.64 : 0.5));
       const seen = await page.evaluate(() => !!window.__lab.save.seen.counterSell);
       // 賣第一張能換錢的
       const pick = await page.evaluate(() => { const C = window.DipLabContent, E = window.DipLabEngine, R = window.__lab.run, t = [...document.querySelectorAll('.ec-drawer .ec-cs')].find(x => !x.dataset.back && !x.disabled); const id = t && t.dataset.cid; return id && { id, earn: E.sellQuote(R, C, id).earn, album: C.cards[id].album }; });
@@ -935,7 +942,7 @@ async function runIndex(browser, w, h) {
       await sleep(900);
       const l1 = await nightLine(page);
       const mtv = pick.earn.toLocaleString('en-US');
-      const okSell = !!ow && menu.join() === 'talk,swap,osell' && opened && at && pok && seen && mid.money === 3000 + pick.earn && mid.bag === 23 && mid.toasts.includes('《' + pick.album + '》賣掉，+$' + mtv) &&
+      const okSell = !!ow && /^talk,swap,osell(,owash)?$/.test(menu.join()) && opened && at && pok && seen && mid.money === 3000 + pick.earn && mid.bag === 23 && mid.toasts.includes('《' + pick.album + '》賣掉，+$' + mtv) &&
         l1.bag === '背包24張' && l1.money === '$' + (3000 + pick.earn).toLocaleString('en-US') && l1.saved === 3000 + pick.earn;
       const errs = page._errors.slice();
       record(29, size, ok0 && okSell && !errs.length,

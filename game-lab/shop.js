@@ -1559,7 +1559,12 @@
     var top = hitTop(hots, x, y);
     if (top) {
       if (o.raw) return top;
-      if (top.occluder || !en(top)) return null;   // 被擋住／停用：不往後穿
+      if (top.occluder || !en(top)) {              // 被擋住／停用：不往後穿
+        // h.near（片況 2026-12-24；老闆說「點我，我幫你洗」）：站在櫃子、牆前面的人，手指偏幾格落在他後面那塊上＝也算點他（擋在他前面的東西照舊擋住）
+        var nb = null, nd = Infinity;
+        hots.forEach(function (h) { if (!(h.near > 0) || h.gone || h.occluder || !h.shape || !en(h) || hotBefore(top, h)) return; h.shape.forEach(function (q) { var d2 = rectDist2(q, x, y); if (d2 <= h.near * h.near && d2 < nd) { nd = d2; nb = h; } }); });
+        return nb;
+      }
       if (!top.sub) {   // 主熱點、而它的子熱點也包含這點 → 子熱點
         for (var i = 0; i < hots.length; i++) { var s = hots[i]; if (s.sub && s.parent === top.id && !s.gone && en(s) && inShape(s, x, y)) return s; }
       }

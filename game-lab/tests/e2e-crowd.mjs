@@ -1151,7 +1151,7 @@ async function lc11(browser, w, h, size) {
         const okNp = np1.tg.includes('sheet') && !np1.over.length;
         const I = o1.info || {};
         const rewKey = mode === 'bag' ? 'encRewardBag' : 'encRewardShelf';
-        const want = { title: fillTx(CT.crowdUi.encTitle, { name: R.name }), risk: CT.crowdUi.encRisk, rew: fillTx(CT.crowdUi[rewKey], { name: R.name, cash: '200' }) };
+        const want = { title: fillTx(CT.crowdUi.encTitle, { name: R.name }), risk: await page.evaluate(() => { const E = window.DipLabEngine, r = window.__lab.run; return !!(E.condOn && r && E.condOn(r)); }) ? CT.cond.ui.spar : CT.crowdUi.encRisk, rew: fillTx(CT.crowdUi[rewKey], { name: R.name, cash: '200' }) };
         const bt = Object.fromEntries((I.btn || []).map(b => [b.a, b]));
         const okDare = !!o1.chat && o1.chat.who === who && o1.chat.cat === 'encDare' && chatTexts(who, 'encDare').includes(o1.chat.text) && !!b1 && b1.who === R.name && b1.tx === o1.chat.text;
         const okSheet = o1.ok && o1.action === 'talk:' + who && I.title === want.title && I.risk === want.risk && I.rew === want.rew && I.short === CT.crowdUi.encShort && !/這一輪/.test(I.all || '') && I.inView &&

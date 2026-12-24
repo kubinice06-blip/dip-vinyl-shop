@@ -40,6 +40,12 @@
 .lt-sheet .lt-skip{min-height:48px;}
 .lt-sheet .foot.rel>.lt-skip{flex:0 0 34%;align-self:flex-end;padding:8px 6px;}
 .lt-sheet .note{margin-top:4px;}
+/* 片況（2026-12-24）：標題列中間「都是 NM，很乾淨」。放不下＝那句掉到第二行、被高度裁掉（整句不見，不切一半）；其他人先拿、剩下的才給它（基準 0），標題、「有雜音了」、「↑＝…」都排在它前面 */
+.lt-sheet .hd.cn:not(.wn) h3{flex:0 1 auto;}
+.lt-sheet .hd .lt-cnd{flex:1000 1 0;min-width:0;height:18px;margin-left:-8px;overflow:hidden;display:flex;flex-wrap:wrap;}
+.lt-sheet .hd .lt-cnd::before{content:'';width:0;height:18px;}
+.lt-sheet .hd .lt-cnd i{margin-left:8px;font:normal 400 12px/18px var(--zh);color:var(--ink);white-space:nowrap;}
+.lt-sheet .hd.nb .sub{display:none;}   /* 三樣放不下：背包張數讓開（loot.js condHd） */
 
 /* ---------- 藏家寶箱：面板裡一只木箱（點一下或 1.2 秒自己掀） ---------- */
 .lt-crate{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:4;background:#fff;}

@@ -228,6 +228,7 @@ export async function seedRun(page, o = {}) {
     const nro = { seedKey: o.seedKey || '20261106', runNo: o.runNo || 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] };
     nro.v7 = o.v7 == null || o.v7 === '0' || o.v7 === 0 ? false : (o.v7 === '1' || o.v7 === 1 ? true : o.v7);
     nro.v9 = o.v9 == null || o.v9 === '0' || o.v9 === 0 ? false : (o.v9 === '1' || o.v9 === 1 ? true : o.v9);
+    if (o.cond === false) nro.cond = false;   // 片況（v144）：沒給＝照 content（新牌桌的一趟就有）；false＝舊規則（聽膩）的一趟，專門驗聽膩的測項用
     const r = E.newRun(C, nro);
     if (o.aceId) r.aceId = o.aceId;
     r.tut = o.tut == null ? false : o.tut;
@@ -241,7 +242,7 @@ export async function seedRun(page, o = {}) {
     // v8.1 R2（dev/v8/build/NOTES-U3.md）：唱片籤第一次的小提示（tip_v8tag）也算看過——它改成戰利品列帶籤那張翻開就出、真的等點（它還在時收不走那張），
     //   種好的存檔每一趟第一次戰利品都有一張帶籤；要測它的傳 seen: { tip_v8tag: false }（e2e-v8 U4／U6／U15／U16）。新帳號那幾條（e2e-prologue、e2e-v8 U14）照真的走
     // v12 T-8（tests/e2e-v12-h.mjs）：「第一次遇到的事，老闆當場講一句」那十則也算看過（新牌桌的測項種的是老玩家）；要測的傳 seen: { tip_may: false }；hpCarry＝這輩子第一次打贏第 1 位回到店裡那句（v12 S-01），同理
-    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true, tip_low: true, tip_may: true, tip_swap: true, tip_alt: true, tip_pool: true, tip_worn: true, tip_atk: true, tip_tell: true, tip_six: true, tip_hid: true, tip_mute: true, hpCarry: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
+    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true, tip_low: true, tip_may: true, tip_swap: true, tip_alt: true, tip_pool: true, tip_worn: true, tip_atk: true, tip_tell: true, tip_six: true, tip_hid: true, tip_mute: true, hpCarry: true, tip_cond: true, tip_fair: true, condNoise: true, condLast: true, condBroke: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: o.tutorialDone !== false, prologueDone: !o.prologue,
       lastAce: o.ace || 'pearl', lastBargain: null };
     [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#1', seen: false }; });

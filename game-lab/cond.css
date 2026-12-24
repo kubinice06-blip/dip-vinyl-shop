@@ -1,0 +1,53 @@
+/* cond.css：片況貼紙、階梯、唱片資訊那一行、播壞了的小卡（cond.js；dev/v13/SPEC-cond.md）
+   店裡那種手寫價標的樣子：白底黑字黑框，貼在封面左下角。橘＝有雜音（跟「被剋」「扣星」同一個橘），整塊橘＝再出就壞。紅色只給硬蕊，這裡不用。 */
+.cnd{position:absolute;left:0;bottom:0;z-index:5;display:block;box-sizing:border-box;font:700 12px/16px var(--mono);letter-spacing:-.4px;padding:0 3px;white-space:nowrap;pointer-events:none;
+  background:#fff;color:#111;border:solid #111;border-width:1px 1px 0 0;-webkit-user-select:none;user-select:none;}
+.cnd.vg{color:#c25700;border-color:#c25700;}
+.cnd.fair{background:#c25700;color:#fff;border-color:#c25700;letter-spacing:-.8px;padding:0 2px;}
+/* 同一角有「首版」「平整」「簽名」那類小籤：籤站到貼紙上面（貼紙永遠在左下角，老闆是這樣教的） */
+.cnd~.v8t{bottom:17px;}
+.lb-cv .badge.store~.cnd,.lb-cv .badge.lexp~.cnd,.lb-cv .badge.enc~.cnd,.lb-cv .badge.favx~.cnd{bottom:15px;}
+.lb-cv .badge.store~.cnd~.v8t,.lb-cv .badge.lexp~.cnd~.v8t,.lb-cv .badge.enc~.cnd~.v8t,.lb-cv .badge.favx~.cnd~.v8t{bottom:32px;}
+/* 不是貼在封面上的：跟著字走 */
+.cnd.in{position:static;display:inline-block;vertical-align:middle;border-width:1px;line-height:16px;}
+.cndlad{display:inline-flex;align-items:center;flex-wrap:wrap;gap:3px;}
+.cndlad i{font:700 12px/16px var(--mono);font-style:normal;color:var(--gray2,#6b6b6b);}
+.cndlad .cnd.on{outline:2px solid #111;outline-offset:1px;}
+/* 唱片資訊：片況 [VG] 有雜音，經典少 1 星・洗過 1 次 */
+.cndline{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:6px 0 0;font:13px/18px var(--zh);color:var(--ink,#111);text-align:left;}
+.cndline b{font-weight:700;}
+.cndline .t{min-width:0;}
+
+/* 播壞了的小卡 */
+.lb-sheet.float.cxcard.brk{padding-bottom:0;}   /* 「繼續」貼到底，跟領獎那排一樣 */
+.lb-sheet.cxcard.brk>.cx-card.brk{margin-bottom:0;}
+@media (min-height:800px){.cx-card.brk .bk-cv{width:216px;height:216px;}.cx-card.brk .bk-cv .st{font-size:22px;line-height:30px;bottom:16px;}.cx-card.brk .bk-row{gap:18px;}}   /* 高螢幕：封面放大，下面才不會空一大塊 */
+.cx-card.brk .cx-hd b{font-size:18px;line-height:1.35;letter-spacing:.02em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.brk .bk-row{display:flex;gap:14px;align-items:flex-start;}
+.brk .bk-cv{position:relative;flex:none;width:124px;height:124px;display:block;}
+.brk .bk-cv .h{position:absolute;inset:0;display:block;}
+.brk .bk-cv .h .lb-cv,.brk .bk-cv .h img{width:100%;height:100%;display:block;}
+.brk .bk-cv .h.a{-webkit-clip-path:polygon(0 0,62% 0,52% 20%,63% 33%,45% 52%,56% 66%,38% 82%,44% 100%,0 100%);clip-path:polygon(0 0,62% 0,52% 20%,63% 33%,45% 52%,56% 66%,38% 82%,44% 100%,0 100%);-webkit-transform:translate(-2px,1px) rotate(-1.4deg);transform:translate(-2px,1px) rotate(-1.4deg);}
+.brk .bk-cv .h.b{-webkit-clip-path:polygon(62% 0,100% 0,100% 100%,44% 100%,38% 82%,56% 66%,45% 52%,63% 33%,52% 20%);clip-path:polygon(62% 0,100% 0,100% 100%,44% 100%,38% 82%,56% 66%,45% 52%,63% 33%,52% 20%);-webkit-transform:translate(3px,-1px) rotate(1.6deg);transform:translate(3px,-1px) rotate(1.6deg);}
+.brk .bk-cv .ck{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
+.brk .bk-cv .ck path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:bevel;}
+.brk .bk-cv .ck .w{stroke:#fff;stroke-width:4;}
+.brk .bk-cv .ck .w.s{stroke-width:2;}
+.brk .bk-cv .ck .k{stroke:#111;stroke-width:1;}
+.brk .bk-cv .st{position:absolute;right:-8px;bottom:8px;z-index:2;padding:1px 8px;font:700 16px/22px var(--zh);letter-spacing:.12em;color:#c25700;background:#fff;border:2px solid #c25700;-webkit-transform:rotate(-8deg);transform:rotate(-8deg);}
+.brk .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding-top:2px;}
+.brk .tx p{margin:0;font:13px/19px var(--zh);color:var(--ink,#111);text-wrap:balance;}
+.brk .tx .pos{font-size:15px;line-height:21px;font-weight:700;}
+.brk .tx .sh{color:var(--gray2,#6b6b6b);}
+.brk .bk-say{margin:2px 0 0;padding:8px 10px;border:1px solid #111;background:#fff;font:14px/20px var(--zh);color:var(--ink,#111);}
+.brk .bk-say b{display:block;font-size:12px;line-height:16px;color:var(--gray2,#6b6b6b);}
+.brk.go .bk-cv .h.a{animation:bkA .5s .3s cubic-bezier(.2,1.6,.5,1) both;}
+.brk.go .bk-cv .h.b{animation:bkB .5s .3s cubic-bezier(.2,1.6,.5,1) both;}
+.brk.go .bk-cv .ck{animation:bkC .12s .3s linear both;}
+.brk.go .bk-cv .st{animation:bkS .22s .7s cubic-bezier(.3,1.5,.6,1) both;}
+@keyframes bkA{from{transform:none;}}
+@keyframes bkB{from{transform:none;}}
+@keyframes bkC{from{opacity:0;}}
+@keyframes bkS{from{opacity:0;transform:rotate(-8deg) scale(1.9);}}
+@media (max-height:600px){.brk .bk-cv{width:104px;height:104px;}.brk .bk-row{gap:12px;}.brk .bk-say{padding:6px 10px;}}
+@media (prefers-reduced-motion:reduce){.brk.go .bk-cv .h,.brk.go .bk-cv .ck,.brk.go .bk-cv .st{animation:none;}}

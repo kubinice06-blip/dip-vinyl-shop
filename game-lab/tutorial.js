@@ -1822,7 +1822,7 @@
       var te = resolveTarget(cur.targets[i]); tg = visRect(te);
       // 新牌桌：封套連同上緣的小旗與虛線一起框（框在外面，不蓋掉「虛線」本身）；疊著那排的一條貼著邊框，不蓋到隔壁那條的字
       if (tg && cur.nb && te.classList && te.classList.contains('bk')) { [].forEach.call(te.querySelectorAll('.fg'), function (f) { var fr = rectOf(f); if (fr) tg = union(tg, fr); }); pd = 7; }
-      else if (tg && cur.nb && (String(cur.targets[i]).indexOf('strip:') === 0 || te.closest && te.closest('.v7c'))) pd = 0;
+      else if (tg && cur.nb && (String(cur.targets[i]).indexOf('strip:') === 0 || te.closest && te.closest('.v7c, .cnd'))) pd = 0;   // .cnd＝左下角那顆片況貼紙：旁邊緊接著隔壁那張的貼紙，外擴會蓋到它的字
     }
     if (tg && document.querySelector('.dl .dl-rc')) tg = null;   // 11-17：上一手詳情／這場紀錄蓋住盤面時，提示框不圈被蓋住的東西
     if (tg && cur.nb && te.closest && te.closest('.v9open .v9s')) tg = null;   // 打開一張唱片：他那三格縮小、底下換成別的字，金框會壓到字（v143 審查）；收起來再圈回去
@@ -1830,6 +1830,7 @@
     if (cur.nb && cur.thrown) tg = null;                         // 新牌桌：出掉了＝揭曉中，要圈的東西已經收起來（泡泡留著等你看完，不圈）
     if (cur.nb && cur.thrown && !cur.mini) { cur.mini = true; cur.pos = null; r._.bub.classList.add('mini'); if (!rm()) A(r._.bub, [{ opacity: .3 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' }); }   // 揭曉那一段縮成貼著舞台上緣的一行：字還在、點了才收，底下兩個人與扣的分看得到
     var ring = r._.ring;
+    ring.classList.toggle('sm', !!(tg && cur.nb && te.closest && te.closest('.cnd')));   // 小貼紙：不要外圈（會蓋到上面那顆唱片籤的字）
     if (tg) { var p = pad(tg, pd); ring.hidden = false; ring.style.left = p.left.toFixed(1) + 'px'; ring.style.top = p.top.toFixed(1) + 'px'; ring.style.width = p.width.toFixed(1) + 'px'; ring.style.height = p.height.toFixed(1) + 'px'; }
     else ring.hidden = true;
     if (cur.pos && !force) return;       // 泡泡位置定了就不跟著跑（目標收掉也不動）

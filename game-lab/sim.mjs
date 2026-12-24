@@ -357,6 +357,9 @@ const V8_POLARG = arg('v8pol', null);                                   // --v8p
 if (V8_POLARG) for (const kv of V8_POLARG.split(',')) { const [k, x] = kv.split('='); if (!EN._v8Pol || !(k in EN._v8Pol) || !(+x >= 0)) { console.error('--v8pol tie=…,blindKeep=…,mintV=…,signV=…'); process.exit(2); } EN._v8Pol[k] = +x; }
 // v9（見檔頭）：--v9 off|all|<清單>（--patch 之後套；沒給＝照 content C.v9）。清單的名字＝塊（duel｜tal＝那一整塊）或「塊.規則」（規則＝content 那一塊 rules 的鍵，不分大小寫）
 const V9_ARG = arg('v9', null);
+// 片況（v13；engine「片況」那一段）：--cond off＝新的一趟照舊用聽膩（對照）；沒給＝照 content C.cond。--kx <檔>＝每趟一筆（走到第幾位、錢、壞掉哪幾張、洗片、找到、買回來、補唱片）
+const COND_OFF = arg('cond', null) === 'off', KXF = arg('kx', null), KX = KXF ? [] : null;
+if (KX) process.on('exit', () => fs.writeFileSync(KXF, JSON.stringify(KX)));
 const V9_NAMES = (EN.V9_NS || []).flatMap(ns => [ns].concat(Object.keys((C.v9 && C.v9[ns] && C.v9[ns].rules) || {}).map(k => (ns + '.' + k).toLowerCase())));
 if (V9_ARG != null && !(['off', 'all'].includes(V9_ARG) || (V9_ARG.split(',').filter(Boolean).length && V9_ARG.split(',').every(k => V9_NAMES.concat('ace').includes(k.trim().toLowerCase()))))) { console.error('--v9 off|all|ace,' + V9_NAMES.join(',') + '（清單用逗號；只寫塊名＝那一整塊）'); process.exit(2); }
 const V9_WANT = V9_ARG == null ? undefined : EN.v9Parse(V9_ARG);        // undefined＝照 content、false＝全關、'all'、[名字…]
@@ -1401,7 +1404,9 @@ function runOnce(pol, flow, i, A, X) {
   if (V9_WANT !== undefined) o0.v9 = V9_WANT;                           // v9（--v9；沒給＝不加這欄＝照 content C.v9）
   if (V9_DEMO) o0.v9demo = true;                                        // v9 對決線 --v9demo（engine：demo 那一條沒生效＝不寫）
   if (BOARD) o0.board = Object.assign({}, BOARD);                       // v9 天賦（--board；沒給＝不加這欄＝板子是空的）
+  if (COND_OFF) o0.cond = false;                                        // 片況：--cond off
   const run = EN.newRun(C, o0);
+  const CDX = EN.condOn && EN.condOn(run) ? { broke: [], wash: [], low: [], down: 0, plays: 0, pen: 0, lowBag: [run.bag.length], mint: [] } : null;   // 片況：這一趟的壞掉、洗片…（--kx）
   const TX = BOARD ? { at: {}, favBuy: 0, favTake: 0, blindFav: 0, shop2: 0, shopFav: 0 } : null;   // v9 天賦量尺（每趟；--board 才記）
   const favN = ids => ids.filter(id => EN.favHit(run, C, id)).length, bagPowerOf = id => EN.power(C.cards[id] || {});
   const RM = [], CW = A.cw || null; let rmSeen = 0;                       // 第 C 波：每輪開頭（攤位之前）的錢；踢館帖那輪首戰
@@ -1496,6 +1501,7 @@ function runOnce(pol, flow, i, A, X) {
         if (WS) WS.onShelf += wn;
       }
     }
+    if (CDX && step === 'fight' && flow === 'smart' && EN.canShop(run)) { const w0 = run.cond.n.wash; EN.condPolicy(run, C); if (run.cond.n.wash > w0) CDX.wash.push([run.pos, run.cond.n.wash - w0]); }   // 片況：先找老闆洗片、把找回來那張買回來，再逛
     if (LU && step === 'fight') luPrep(run, A.lu, LU);                  // 第 I 波 I-2：lineupDue（沒攤位、中繼點）先挑上場（切磋也用這一輪上場那幾張）
     if (SPX && step === 'fight' && flow !== 'bare') sparStep(run, pol, A.sp, SPX);   // 切磋（--enc on）：主線客人推門之前；bare＝V3 對照不打
     if (SRC) { const B = srcBuy(), n = srcTag(lastReached < 1 ? 'start' : 'other'); if (B && lastReached >= 1) B.other += n; }
@@ -1571,6 +1577,7 @@ function runOnce(pol, flow, i, A, X) {
     }
     const dareNow = !prologue && !!(run.dare && run.dare.round === run.round);
     const hpEnd = HX ? duel.p.hp : 0;
+    if (CDX && !prologue && duel.p.plays) for (const id of Object.keys(duel.p.plays)) { CDX.plays += duel.p.plays[id]; const q = run.bag.includes(id) ? EN.condOf(run, id) : null; if (q && q.star) CDX.pen += duel.p.plays[id]; }
     const res = EN.finishFight(run, C);
     if (hb >= 0) { const B = HX.b[hb];
       if (res.win) { B.w++; B.heal += res.heal | 0; B.lost += hp0 - Math.max(1, hpEnd); B.nom += EN.trialCfg(C, run.tier).heal | 0; if (run.hp >= run.maxHp) B.fullAfter++; B.lvHp += (run.maxHp - mx0); }
@@ -1579,6 +1586,8 @@ function runOnce(pol, flow, i, A, X) {
     if (LU && !prologue && d >= 16 && d <= 30 && run.stats.wear) { const w1 = run.stats.wear; A.lu.p1630 += (w1.plays | 0) - ((wear0 && wear0.plays) | 0); A.lu.w1630 += (w1.wornPlays | 0) - ((wear0 && wear0.wornPlays) | 0);
       if (MK_ON && !EN.benchN(run, C)) { A.lu.p1630n = (A.lu.p1630n | 0) + (w1.plays | 0) - ((wear0 && wear0.plays) | 0); A.lu.w1630n = (A.lu.w1630n | 0) + (w1.wornPlays | 0) - ((wear0 && wear0.wornPlays) | 0); } }   // I-3a sim 棒：市集開著另記沒替補的場（W3 照 I-2 裁定在沒替補時判）
     if (TR && res.offer && Array.isArray(res.offer.relics) && res.offer.relics.length) TR.push(['r', d, res.offer.relics.join(',')]);
+    if (CDX && res.cond) { CDX.down += res.cond.down.length; for (const id of res.cond.broke) { const L = run.cond.lost.find(x => x.id === id); CDX.broke.push([d, id, L ? L.pk : 0]); } }
+    if (CDX) CDX.lowBag.push(run.bag.length);
     if (prologue) { manTries++; continue; }
     if (CW && att === 0 && d >= 31) { const k = dareNow ? 'dare' : 'plain'; CW[k].f++; if (res.win) CW[k].w++; }   // K2：接帖那輪首戰 vs 平常（踢館帖第 30 位後才出）
     maxHands = Math.max(maxHands, hands);
@@ -1614,6 +1623,7 @@ function runOnce(pol, flow, i, A, X) {
   const end = lostMan ? 0 : cens ? CAP : run.pos;
   if (firstLoss == null) firstLoss = cens ? CAP + 1 : end;
   const S = run.stats, sum = EN.runSummary(run);
+  if (KX) KX.push({ pol, i, end, bag: run.bag.length, money: run.money, spent: S.spent, earned: S.earned, rm: RM, kp: CDX ? { broke: CDX.broke, wash: [].concat(...CDX.wash.map(([p, n]) => Array.from({ length: n }, () => [p]))), plays: CDX.plays, pen: CDX.pen, lowBag: CDX.lowBag, mint: [], foundN: run.cond.got, bk: run.cond.n.back, fill: run.cond.n.fill, down: CDX.down } : null });
   if (A.fx && run.fac) { A.fx.runs++; for (const id of Object.keys(run.fac.picks || {})) A.fx.picks[id] = (A.fx.picks[id] || 0) + 1; }   // 每趟拿到哪些本派選項
   const dx = D1EX ? (() => { const g = EN.careerGain(C, sum, {}), L = sum.lexp || {}; return { lxBase: g.base, lxRoute: g.route, lxRaw: g.route + g.cut, lxGig: L.gig | 0 }; })() : {};   // 第 D 波：這一趟樂歷（沒破紀錄、沒倍率）
   return { ...dx, end, cens, lostMan, firstLoss, fatal, maxHands, level: run.level, atk: run.atk, def: run.def, maxHp: run.maxHp, relics: run.relics.length,

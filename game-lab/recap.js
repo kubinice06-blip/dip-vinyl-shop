@@ -71,10 +71,11 @@
   // v8 唱片籤（dev/v8/SPEC.md §6-2；v8.1 R8，dev/v8/build/NOTES-U3.md）：那手的 log 有 tag（引擎只在這一場有 v8 快照、籤真的生效時才記）＝
   //   跟結果框同一種小籤（.v8c「首版 +2」「近全新 −3」；n＝實際加減，照扣的那一邊寫正負）與簽名剋中那一行（.v8s）。duel.js v8Ct 的同一套：字照 content.v8.ui（chip、tag、signLine），不另外造字。
   //   沒有 tag（v8 關、舊存檔、這手沒生效）＝null（畫面一個元素都不多）
-  function v8Of(t) {
+  //   nm（片況 2026-12-24；ctx.o.tag，cond.js tagMap）：有片況的一趟「近全新」叫「平整」；沒給＝照 v8.ui.tag，一字不變
+  function v8Of(t, nm) {
     const Cn = window.DipLabContent, U = Cn && Cn.v8 && Cn.v8.ui;
     if (!t || !U || !U.tag || !U.tag[t.k]) return null;
-    const name = String(U.tag[t.k]);
+    const name = String((nm && nm[t.k]) || U.tag[t.k]);
     //   v8.2 S6（dev/v8/build/MAIN.md 第三輪；BUGS C；NOTES-U5）：簽名只在那手真的因簽名翻面（log.tag.flip）才算（列表那顆「簽名」、詳情那一行「簽名：王牌翻面」）；沒翻＝null（跟結果框同一條）
     if (t.k === 'sign') return t.flip === true && U.signLine ? { k: 'sign', name, line: String(U.signLine) } : null;
     const n = t.n | 0; if (!n) return null;
@@ -90,7 +91,7 @@
     return (Array.isArray(log) ? log : []).filter(L => L && typeof L === 'object' && L.pAttr && L.eAttr && (ctx.shown == null || L.n <= ctx.shown)).map(L => {
       const c = clashOf(L, ctx.hintLines), ct = F.clashText(c, ctx.T, ctx.hints, 'apex' in c ? ctx.U : undefined, ctx.o);   // ctx.o＝v7 的場 { v7: true }（結果框的字同一套；沒給＝舊算法）
       const hx = c.hint ? F.hintOf(ctx.hints, c.hint, ctx.hintLines) : null;
-      return { n: L.n, L, ct, hint: hx && hx.text ? hx.text : '', v8: v8Of(c.tag),
+      return { n: L.n, L, ct, hint: hx && hx.text ? hx.text : '', v8: v8Of(c.tag, ctx.o && ctx.o.tag),
         e: { card: L.eId ? cardOf(L.eId) : null, attr: L.eAttr, star: L.eStar, ace: !!L.eAce },
         p: { card: L.pId ? cardOf(L.pId) : null, attr: L.pAttr, star: L.pStar, ace: !!L.ace },
         hp: { p: L.pHp, e: L.eHp, pm: ctx.pMax, em: ctx.eMax } };

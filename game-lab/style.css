@@ -889,7 +889,17 @@ html.v9c #app:has(#panel>.lb-sheet:not(.tutintro)) .lb-top .ti.skip,html.v9c #ap
 .lb-recs.five .rc.two .ar{order:3;flex:1 1 100%;white-space:normal;overflow:visible;line-height:1.35;}
 /* S-18 紀錄頁（recap.js）：藝人名放不下就往下折（最多三行；原本切成「Pharoah Sa⋯」），字 12px 以上 */
 .dl-rc.ten .rc-cd .ar{font-size:12px;line-height:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:break-word;}
-@media (max-width:374px){ .dl-rc.ten .rc-cd .cvb{width:74px;height:74px;} }   /* 360 寬：封面小一點，「Underground」這種長字一行放得下 */
+@media (max-width:374px){ .dl-rc.ten .rc-cd .cvb{width:74px;height:74px;} }   /* 360 寬：封面小一點，專輯名多一點位置 */
+/* 藝人名排到封面底下自成一條（那半邊整條寬）：擠在封面旁邊那一欄，360～393 寬都會從字中間拆開（The Velvet Undergroun／d） */
+.dl-rc.ten .rc-cd{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:7px;row-gap:0;align-items:start;align-self:flex-start;}
+.dl-rc.ten .rc-cd.p{grid-template-columns:minmax(0,1fr) auto;}
+.dl-rc.ten .rc-cd>.cvbtn,.dl-rc.ten .rc-cd>.cvb{grid-area:1/1/3/2;}
+.dl-rc.ten .rc-cd.p>.cvbtn,.dl-rc.ten .rc-cd.p>.cvb{grid-area:1/2/3/3;}
+.dl-rc.ten .rc-cd .ct{display:contents;}
+.dl-rc.ten .rc-cd .who{grid-area:1/2;} .dl-rc.ten .rc-cd .al{grid-area:2/2;}
+.dl-rc.ten .rc-cd.p .who{grid-area:1/1;} .dl-rc.ten .rc-cd.p .al{grid-area:2/1;}
+.dl-rc.ten .rc-cd .ar{grid-area:3/1/4/3;margin-top:4px;padding-bottom:3px;}
+.dl-rc.ten .rc-cd .al{-webkit-line-clamp:4;padding-bottom:2px;}
 .dl-rc.ten .rc-hint .lb,.dl-rc.ten .rc-res .nts,.dl-rc.ten .rc-hp,.dl-rc.ten .rc-row .vs,.dl-rc.ten .rc-row .out .k,.dl-rc.ten .rc-row .tg,.dl-rc.ten .rc-hd .rc-t small,.dl-rc.ten .rc-cd .cvb .acetag{font-size:12px;}
 /* S-17 樂歷頁：本命空格底下那一行、「有 2 點，先挑一格。」、點得下去的那幾格先亮（金框，慢慢呼吸；減少動態＝不動） */
 .tl-fav .why{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:var(--gray2);}
@@ -1876,7 +1886,7 @@ html.v9c .lb-night .nc .hd .st-cupm b,html.v9c .lb-night .nc .hd .st-mk.om,html.
 
 /* ---------- v6 試玩捷徑（店主 11-28；只在預覽站 *.pages.dev 或 ?try=1，ui.js tryKit）：左上角半透明小鈕＋小面板，掛在 body、不進 #app ---------- */
 .lb-try-chip{position:fixed;left:2px;top:36px;z-index:2147482000;min-width:0;height:22px;padding:0 6px;border:1px solid var(--ink);border-radius:11px;
-  background:rgba(255,255,255,.6);color:var(--ink);font:700 11px/20px var(--zh);letter-spacing:.08em;opacity:.7;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  background:rgba(255,255,255,.6);color:var(--ink);font:700 12px/20px var(--zh);letter-spacing:.08em;opacity:.7;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .lb-try-chip[aria-expanded="true"]{opacity:1;background:#fff;}
 body[data-screen="duel"] .lb-try-chip{left:auto;right:140px;top:5px;}   /* 對決中：左上角是客人的泡泡，搬到頂欄「紀錄」左邊 */
 body[data-screen="duel"]:has(#tut .tut-skip.intop:not([hidden])) .lb-try-chip{right:172px;}   /* 教學裡「跳過教學」也在頂欄：再往左讓，不疊在一起 */
@@ -1888,8 +1898,8 @@ body[data-screen="duel"]:has(#tut .tut-skip.intop:not([hidden])) .lb-try-chip{ri
 .lb-try .lb-btn{margin:0 0 6px;padding:6px 10px;min-height:44px;}
 .lb-try .bg{border:1px dashed var(--ink);padding:5px 8px;margin:0 0 6px;font-size:12px;line-height:1.55;letter-spacing:.02em;}
 .lb-try .bg[hidden]{display:none;}
-.lb-try .nt{margin:0;font-size:11px;color:var(--gray);letter-spacing:.02em;}
-.lb-try .sec{margin:2px 0 4px;font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.06em;}   /* v6 第 2 段：第 2 段那幾顆在上、第 1 段在下 */
+.lb-try .nt{margin:0;font-size:12px;color:var(--gray);letter-spacing:.02em;}
+.lb-try .sec{margin:2px 0 4px;font-size:12px;font-weight:700;color:var(--gray);letter-spacing:.06em;}   /* v6 第 2 段：第 2 段那幾顆在上、第 1 段在下 */
 /* v6 第 4 段 gear2：削弱對手的配件圖示右上角小紅點（領獎挑一件、配件清單）；說明多一行灰字（削弱對手／有代價、唱片架進度） */
 .lb-relic .pix{position:relative}
 .lb-relic .pix .g2dot{position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--red,#c11628);border:1.5px solid #fff;box-sizing:content-box}
@@ -2258,6 +2268,7 @@ html.v9c .ds-float.lvp{color:var(--gold);}
 .lb-sheet>.foot+.lb-more12{margin-bottom:0;}   /* 面板最後一個孩子（不是 .foot）底下會留 12px：排在按鈕列後面的這條小字不能再留一次，不然它自己把面板撐到要捲（沒有按鈕列的面板照留，總高跟原本一樣） */
 .lb-more12.on{opacity:1;}
 .lb-more12>span{transform:translateY(calc(-1*var(--up,0px)));padding:0 10px;border:1px solid var(--ink,#111);background:#fff;color:var(--ink,#111);font:700 12px/17px var(--zh);white-space:nowrap;box-shadow:0 0 0 2px #fff;}   /* 矮一點：360×640 特賣那頁，上一列的價錢跟按鈕列只隔 25px，高的會蓋到價錢 */
+.lb-more12.hd12{position:static;height:auto;}.lb-more12.hd12>span{transform:none;}   /* 片況的一趟（2026-12-24）：背包頁那顆放在標題那一列 */
 /* v143（審查 play2-5）：新牌桌剩下的小字一律 12 級起。唱片小籤（首版、近全新、簽名）、試煉階級、收音機「播放中」、領獎掉下來那幾顆、認識頁的說明 */
 html.v9c .v8t{font-size:12px;line-height:15px;}
 html.v9c .lb-cv .badge.store~.v8t,html.v9c .lb-cv .badge.lexp~.v8t{bottom:15px;}
@@ -2266,3 +2277,23 @@ html.v9c .tierrow .tr-mid .k,html.v9c .tierrow .tr-mid small,html.v9c .lb-night 
 @media (max-height:600px){html.v9c .lb-tcx.tier .tierrow .tr-mid{letter-spacing:0;}html.v9c .lb-tcx.tier .tierrow .tr-mid .chip{gap:3px;padding:0 2px;}html.v9c .lb-tcx.tier .tierrow .tr-mid small{padding:0 2px;}}   /* 框寬固定 146（左邊還有樂歷那顆）：第 12 階放得下，框線兩邊各留 2px 以上 */
 @media (max-height:700px){html.v9c .lb-tcx.tier.tight .tierrow .tr-mid{letter-spacing:0;}html.v9c .lb-tcx.tier.tight .tierrow .tr-mid .chip{gap:3px;padding:0 2px;}html.v9c .lb-tcx.tier.tight .tierrow .tr-mid small{padding:0 2px;}}
 html.v9c .tr-list .hd .m,html.v9c .tr-list .hd .ck,html.v9c .tr-list .rc{font-size:12px;}
+/* 片況（ui.js 店裡那半；2026-12-24；貼紙本身在 cond.css）。橘＝#c25700（跟貼紙、被剋同一個）；紅色只給硬蕊 */
+/* 底列：背包裡有快壞的＝那顆改寫「快壞 n 張」 */
+.lb-bagline .bag.fair{color:#c25700;font-weight:700;}
+/* 背包頁最上面那顆「洗片　n 張有雜音」：標題列是黏著的，這顆跟著捲走就好 */
+.lb-sheet.float.bag .bgwash{gap:12px;margin:6px 0 4px;padding:6px 14px;}
+.lb-sheet.float.bag .bgwash .n{font-size:13px;letter-spacing:.02em;color:#c25700;}
+/* 點老闆：「賣給老闆｜洗片／n 張有雜音」並排（白底的鈕，小字不能用上面那條給黑底鈕的淡白字） */
+html.v9c .lb-sheet.owner .lb-btn.col .sub{flex:none;} .lb-sheet.owner .wsh .lb-btn.col .sub{font-size:12px;font-weight:700;color:#c25700;} .lb-sheet.owner .wsh .lb-btn.col .sub.ok{font-weight:400;color:#555;}
+.lb-sheet.owner .two.wsh{margin-top:8px;}
+/* 規則頁：一句規則、底下六級一排＋怎麼補救（ui.js cdRuleHTML）。窄的手機把「›」兩邊的縫收掉，那一排才放得下 */
+.lb-rules .cdl{display:flex;align-items:center;gap:6px;margin-top:1px;white-space:nowrap;}
+.lb-rules .cdl .cndlad{flex-wrap:nowrap;}
+.lb-rules.a10 .cdln{display:flex;gap:6px;}
+.lb-rules.a10 .cdln>b{flex:none;}
+@media (max-width:389px){ .lb-rules .cdl{gap:4px;} .lb-rules .cdl .cndlad{gap:1px;} }
+@media (max-width:369px){ .lb-rules .cdl .cndlad{gap:0;} }
+/* 十一行全開（打完過一趟、有開打換一張、帶著配件）在 375×548 多一行就要捲：只有這時候收掉行與行之間那 2px */
+@media (max-height:600px){ .rx12:has([data-rx=cond]):has(.r:nth-child(11)) .r{padding:0;} }
+/* 「店內取得」那條上面有貼紙又有唱片籤：貼紙站在那條上面、籤再站到貼紙上面（上面 html.v9c 那一條比 cond.css 重，這裡補回來） */
+html.v9c .lb-cv .badge.store~.cnd~.v8t,html.v9c .lb-cv .badge.lexp~.cnd~.v8t{bottom:32px;}

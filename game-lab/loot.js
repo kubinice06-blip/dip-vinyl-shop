@@ -58,6 +58,21 @@
   function card(id) { return (C().cards && C().cards[id]) || null; }
   function mt(n) { return E().moneyText ? E().moneyText(n) : String(n); }
   function money(n) { return fill((C().shopUi && C().shopUi.money) || '${n}', { n: mt(n) }); }
+  // 片況（2026-12-24；dev/v13/SPEC-cond.md §1-6）：這一趟有片況才有（cond.js window.DipLabCond）；沒有＝null＝這一列照舊、一個字都不變
+  function CN() { var K = W.DipLabCond, r = H.run(); return K && r && K.on(r) ? K : null; }
+  // 這一列都是同一級＝標題列寫一次（「都是 NM，很乾淨」；木箱 NM+；data-s＝放不下時換的短句「NM 很乾淨」）。切磋收進唱片櫃的那一列不寫：那張不進背包、不會放舊
+  function condHTML() {
+    var K = CN(), w = S.enc ? 'spar' : S.kind === 'chest' ? 'chest' : 'loot', g = K && !(S.enc && S.enc.mode !== 'bag') ? K.offer(w, null, H.run()) : '';
+    return g ? '<span class="lt-cnd" data-s="' + esc(K.ui('open', { g: g, zh: K.zh(g) })) + '"><i>' + esc(K.allAre(w, H.run())) + '</i></span>' : '';
+  }
+  // 標題列放不下（「他掉的唱片：挑一張收進背包」很長，360、375 寬）：先收「背包 n 張」——v143 矮螢幕「聽膩了」那句也是換掉那一格。旁邊已經換成「有雜音了」、或多了「↑＝…」那句＝這句先換短的，還是放不下就讓開（loot.css：整句不見）
+  function condHd(s) {
+    var c = s && qs('.hd .lt-cnd', s), t = c && c.firstChild, hd = c && c.parentNode; if (!c) return;
+    var out = function () { return t.offsetTop - c.offsetTop > 4; };
+    hd.classList.add('cn');
+    if (out() && qs('.sub', hd) && !qs('.lb-worn', hd)) hd.classList.add('nb');
+    if (out()) t.textContent = c.getAttribute('data-s');
+  }
   function ok(fn) { if (H && H.content && H.engine) return true; console.error('[loot] ' + fn + '：先呼叫 DipLabLoot.configure()'); return false; }
   function A() { var a = {}; try { a = H.anim() || {}; } catch (_) {} return { fast: !!a.fast, k: a.k > 0 ? a.k : 1, rm: !!a.rm }; }
   // 時間：動畫加速＝減半（自己翻 1.5→0.6 秒）；?fast=1 再除 k
@@ -94,6 +109,7 @@
   function tileUpInner(i) {
     var id = S.p.cards[i], c = card(id); if (!c) return '';
     var gain = 0;
+    var K = CN();
     try { gain = +H.bagGain(id) || 0; } catch (_) {}
     // 包包裡已經有這張（舊存檔的列、引擎退路沒擋到）：鈕寫「包包裡有了」、按不下去（不讓「收這張」變成死鈕）
     var r = H.run(), shelf = !!(S.enc && S.enc.mode !== 'bag'), have = !shelf && !!r && Array.isArray(r.bag) && r.bag.indexOf(id) >= 0;   // 切磋唱片櫃模式：不進包包（不判包包裡有了、不畫 ↑）
@@ -107,7 +123,7 @@
     var tk = tagAt(id);                                    // v8 唱片籤（翻開才畫：蓋著的 tileDown 不給）
     var fv = !S.enc && !!S.p.src && S.p.src[i] === 'fav';  // v9 天賦「多看一張」：多的那一張（engine pending.src 'fav'）封面下緣一條「多看的一張」（「本」字由 ui.js 的 coverHTML 照這一趟的本命加）
     return '<span class="lt-face">' + H.coverHTML(c, fv ? { tag: tk, favLoot: true } : tk ? { tag: tk } : undefined) + up + '</span>' +
-      '<div class="ar">' + esc(c.artist) + '</div><div class="al">' + esc(c.album) + '</div>' + ((H.luStars && H.luStars(id)) || H.starsHTML(c)) + ear + fxHTML(i, false) +   // luStars：包包裡那張聽膩了＝扣過的星（第 I 波 I-2；沒有＝''）；fxHTML：v8.1 帶籤那張的效果那一行
+      '<div class="ar">' + esc(c.artist) + '</div><div class="al">' + esc(c.album) + '</div>' + ((H.luStars && !(K && r.bag.indexOf(id) >= 0) && H.luStars(id)) || H.starsHTML(c)) + ear + fxHTML(i, false) +   // luStars：包包裡那張聽膩了＝扣過的星（第 I 波 I-2；沒有＝''）；片況：背包裡那張有雜音是那一張的事，這裡寫這張原本的星；fxHTML：v8.1 帶籤那張的效果那一行
       (have ? '<button type="button" class="lb-pickb key" disabled>' + esc((C().shopUi && C().shopUi.owned) || '背包裡有了') + '</button>'
         : sw ? '<span class="lt-bb"><button type="button" class="lb-pickb key" data-pick="' + esc(id) + '">' + esc(U('take')) + '</button>' +
           '<button type="button" class="lb-pickb key lt-sw" data-swap="' + esc(id) + '">' + esc(((C().lineup || {}).ui || {}).swapIn || '') + '</button></span>'
@@ -241,8 +257,8 @@
   function sheetHTML() {
     var p = S.p, r = H.run(), title = S.enc ? S.enc.title : S.kind === 'chest' ? U('chestTitle') : (H.lootTitle && H.lootTitle(!p.relicDone && (p.relics || []).length > 0)) || U('lootTitle');
     var bag = r && Array.isArray(r.bag) && !(S.enc && S.enc.mode !== 'bag') ? H.bagText(H.bagN ? H.bagN(r) : r.bag.length) : '';   // 切磋唱片櫃模式：包包不變，不寫張數
-    var cards = p.cards && p.cards.length;
-    return '<div class="hd"><h3>' + esc(title) + '</h3><span class="sub">' + esc(bag) + '</span></div>' +
+    var cards = p.cards && p.cards.length, cn = cards ? condHTML() : '';
+    return '<div class="hd"><h3>' + esc(title) + '</h3>' + cn + '<span class="sub">' + esc(bag) + '</span></div>' +
       (cards ? '<div class="lt-area' + (S.kind === 'chest' && !S.open ? ' shut' : '') + '">' + gridHTML() + (S.kind === 'chest' && !S.open ? crateHTML() : '') + '</div>' +
         (S.enc && S.enc.note ? '<p class="note en-note">' + esc(S.enc.note) + '</p>' : '') +   // 切磋：盤面上補過星、收下的是原本的星數（審查修正 p2b）
         '<p class="note">' + esc(H.rewardNote()) + '</p>' : '') +
@@ -268,7 +284,9 @@
     var s = H.sheet(html, 'reward lt-sheet ' + S.kind + (S.enc ? ' enc' : '') + (fxRow() ? ' v8fx' : ''));   // v8fx：這一列有帶籤那張的效果那一行（v8.1 R7；矮螢幕收緊間距）
     S.el = s;
     s.addEventListener('click', onClick);
+    condHd(s);
     H.fit(s);
+    condHd(s);                                    // 量完高度，矮螢幕那行灰字可能收掉、「↑＝…」搬進標題列：再看一次放不放得下
     return s;
   }
 

@@ -42,7 +42,7 @@ let fights = 0;
   for (let k = 0; LOG.length < HANDS && k < HANDS; k++) {
     const fac = k % 4 === 0, ace = E.TIERS[(k >> 2) % 3], relics = pick(RELS, 1 + Math.floor(rnd() * 3));   // 四場有一場開著流派（?fac=1 才有）；其餘是現在線上的樣子
     const favs = Object.keys(C.bins), board = !fac && rnd() < .5 ? { fav: favs[Math.floor(rnd() * favs.length)], find: ['keep', 'peek', 'blind'][k % 3], kit: ['cash', 'swap'][k % 2] } : undefined;   // 樂歷的天賦板：不動扣分，帶著打也不能多出一顆對不上的
-    const r = E.newRun(C, { seedKey: `v12d-${SEED}-${k}`, runNo: 2, ace, prologue: false, relics, fac: fac || undefined, board });
+    const r = E.newRun(C, { seedKey: `v12d-${SEED}-${k}`, runNo: 2, ace, prologue: false, relics, fac: fac || undefined, board, cond: k % 3 === 2 ? false : undefined });   // 三場有一場打舊規則的一趟（聽膩；洗碟機的「剋中多扣 3」只剩那裡有）
     const bp = E.bargainPolicy(r, C); if (bp) E.choose(r, C, bp);
     const pos = 1 + Math.floor(rnd() * 26); if (pos > 1) E.jumpTo(r, C, pos);
     r.relics = relics; r.atk = Math.floor(rnd() * 5); r.def = Math.floor(rnd() * 4); r.hp = r.maxHp = 40;
@@ -50,6 +50,7 @@ let fights = 0;
     if (r.fac) { const X = C.factions[ace]; r.fac.picks = {}; pick(X.picks.map(x => x.id), 1 + Math.floor(rnd() * 4)).forEach(id => { r.fac.picks[id] = 1; }); r.fac.tal = {}; E.treeNodes(C, ace).forEach(n => { if (n.op && n.op !== 'undefined' && rnd() < .5) r.fac.tal[n.id] = 1; }); }
     r.tag = r.tag || {}; r.bag.forEach(id => { if (rnd() < .5) r.tag[id] = ['first', 'mint', 'sign'][Math.floor(rnd() * 3)]; });
     if (r.wear) r.bag.forEach(id => { if (rnd() < .4) r.wear[id] = { g: Math.floor(rnd() * 5), n: Math.floor(rnd() * 3) }; });
+    if (r.cond) r.bag.forEach(id => { if (rnd() < .4) r.cond.c[id] = { h: 1 + Math.floor(rnd() * 9), w: Math.floor(rnd() * 3) }; });   // 片況：六級都會遇到（有雜音少 1 星、洗碟機吃得到）
     for (const ch of E.lineupPrep(r, C)) E.choose(r, C, ch);
     if (r.lineupDue && E.runPolicy(r, C)) E.choose(r, C, E.runPolicy(r, C));
     const f = E.startFight(r, C, {}); if (!f) continue;
@@ -60,11 +61,12 @@ let fights = 0;
       const act = rnd() < .7 ? (E.policies.thoughtful(d, E.makeRng(Math.floor(rnd() * 1e9)), {}, C) || a[0]) : a[Math.floor(rnd() * a.length)];
       const v = E.view(d), said = d.plan && d.plan.ri === d.plan.idx && v.raise != null, tag = v.raise != null && act.i != null ? E.v9Tag(d, act, 'raise') : null, open = !!(d.p.apexOn && d.p.apexOn.open);
       const res = E.resolveTurn(d, act), cl = (res.events || res).find(x => x.t === 'clash'); if (!cl) continue;
-      LOG.push({ cl, L: F.ledgerOf(cl, d, W, x => TAG[x]), ct: F.clashText(cl, null, C.hints, null, CTO), old: F.clashText(cl, null, C.hints, null, OLD), said, tag, open, fac, ace, rel: d.p.relics.map(x => x.id), pos });
+      LOG.push({ cl, L: F.ledgerOf(cl, d, W, x => TAG[x]), ct: F.clashText(cl, null, C.hints, null, CTO), old: F.clashText(cl, null, C.hints, null, OLD), said, tag, open, fac, ace, rel: d.p.relics.map(x => x.id), pos, cond: !!r.cond });
     }
   }
 })();
 
+section('〇、片況的一趟：洗碟機只管免費洗片，對決裡不多扣', () => { const M = LOG.filter(x => x.cond && x.rel.includes('washer')); ok(M.length > 50 && !M.some(x => JSON.stringify([x.L.e, x.L.p, x.cl.notes || []]).includes('洗碟機')), '帳裡沒有洗碟機', M.length); });
 section(`一、結果框的帳：${LOG.length} 手（${fights} 場），小框寫的數字加起來＝大字，一顆「其他」都沒有`, () => {
   ok(LOG.length >= 200, '至少 200 手', LOG.length);
   LOG.forEach((x, n) => {
