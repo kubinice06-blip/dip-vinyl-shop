@@ -1,0 +1,630 @@
+[
+ {
+  "id": 2659,
+  "facts": [
+   {
+    "text": "Götz Alsmann 是德國明斯特（Münster）出身的歌手、樂手，也當過電視主持人，八歲開始學鋼琴。",
+    "src": "https://en.wikipedia.org/wiki/G%C3%B6tz_Alsmann",
+    "block": "what"
+   },
+   {
+    "text": "2014 年的專輯，把美國 1930 到 1950 年代的音樂劇、電影老歌（George Gershwin、Cole Porter、Jerome Kern 等人的歌）全部改用德語唱。",
+    "src": "https://de.wikipedia.org/wiki/Am_Broadway",
+    "block": "what"
+   },
+   {
+    "text": "這是「音樂旅行」三部曲的第二張：第一張去巴黎唱法國香頌，這張去紐約唱百老匯，最後一張去羅馬唱義大利老歌。",
+    "src": "https://de.wikipedia.org/wiki/G%C3%B6tz_Alsmann",
+    "block": "story"
+   },
+   {
+    "text": "德語歌詞多半不是新寫的，是找回幾十年沒人唱的舊譯詞。有些翻得很好笑，例如〈Blue Moon〉變成〈Mondnacht am Meer〉（海邊的月夜），場景搬到義大利的塔蘭托灣。",
+    "src": "https://de.wikipedia.org/wiki/Am_Broadway",
+    "block": "story"
+   },
+   {
+    "text": "2014 年初夏他帶著自己的樂團飛到紐約，在當地最老的錄音室錄音。",
+    "src": "https://de.wikipedia.org/wiki/Am_Broadway",
+    "block": "story"
+   },
+   {
+    "text": "整張氣氛親切又懷舊，像以前週日下午的茶舞會：男士穿西裝，邀穿禮服的小姐跳舞。",
+    "src": "https://laut.de/Goetz-Alsmann/Alben/Am-Broadway-94631",
+    "block": "sound"
+   },
+   {
+    "text": "常聽到木琴清脆的敲擊聲，鼓用鼓刷輕輕刷，很有老唱片的味道；每首都重新編曲，樂手常彈出爵士味。",
+    "src": "https://laut.de/Goetz-Alsmann/Alben/Am-Broadway-94631",
+    "block": "sound"
+   },
+   {
+    "text": "他的唱法不像 Frank Sinatra，很有個人怪味，唱得投入又帶點調皮，有些人會覺得奇怪。",
+    "src": "https://laut.de/Goetz-Alsmann/Alben/Am-Broadway-94631",
+    "block": "sound"
+   },
+   {
+    "text": "開場的〈Broadway〉搖擺輕快；〈Ein Wandersmann〉（原曲 Nature Boy）改成拉丁節奏，配上緩緩變大聲的 50 年代風格風琴；〈Es ist die Liebe, die so glücklich macht〉則唱得很甜膩感傷。",
+    "src": "https://laut.de/Goetz-Alsmann/Alben/Am-Broadway-94631",
+    "block": "sound"
+   }
+  ],
+  "feel": "用德語唱的美國老歌，輕快懷舊，像老派茶舞會，唱得有點調皮",
+  "hook": "德國歌手飛到紐約，用幾十年沒人唱的舊德語歌詞唱百老匯老歌",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿的樂器清單、巴黎混音、隱藏曲在底稿裡沒看到，也不必寫。維基說沿用舊譯詞；別寫成他自己翻譯。"
+ },
+ {
+  "id": 2691,
+  "facts": [
+   {
+    "text": "Herbie Hancock 是美國爵士鍵盤手，待過 Miles Davis 的五重奏，1970 年代把爵士和 funk、合成器混在一起，代表作是《Head Hunters》。",
+    "src": "https://en.wikipedia.org/wiki/Herbie_Hancock",
+    "block": "what"
+   },
+   {
+    "text": "《Mr. Hands》1980 年發行，前一張《Monster》是舞曲專輯，這張改成每首換一組樂手、每首風格不同。",
+    "src": "https://en.wikipedia.org/wiki/Mr._Hands_(album)",
+    "block": "what"
+   },
+   {
+    "text": "這是他第一張用上電腦的專輯，拿一台改裝過的 Apple II 來編寫音樂。",
+    "src": "https://fr.wikipedia.org/wiki/Mr._Hands",
+    "block": "story"
+   },
+   {
+    "text": "剛出時沒什麼人注意。之後他轉往節奏藍調，有好一陣子沒再做這種純粹的電氣爵士。",
+    "src": "https://en.wikipedia.org/wiki/Mr._Hands_(album)",
+    "block": "after"
+   },
+   {
+    "text": "〈Calypso〉有加勒比海的味道，聽起來像鋼鼓的聲音其實是他用合成器彈的，旁邊是 Ron Carter 的低音大提琴和 Tony Williams 的鼓。",
+    "src": "https://fr.wikipedia.org/wiki/Mr._Hands",
+    "block": "sound"
+   },
+   {
+    "text": "〈Just Around the Corner〉帶迪斯可和 funk 味，有 Wah Wah Watson 的吉他和用拇指敲弦的 slap 貝斯。",
+    "src": "https://fr.wikipedia.org/wiki/Mr._Hands",
+    "block": "sound"
+   },
+   {
+    "text": "〈4 A.M.〉是爵士混 funk，由 Jaco Pastorius 彈電貝斯。",
+    "src": "https://fr.wikipedia.org/wiki/Mr._Hands",
+    "block": "sound"
+   },
+   {
+    "text": "最後的〈Textures〉只有他一個人，全用合成器彈，是一首讓人沉思、聽完會記得的曲子，AllMusic 樂評認為是全張最好的一首。",
+    "src": "https://ja.wikipedia.org/wiki/MR.%E3%83%8F%E3%83%B3%E3%82%BA",
+    "block": "sound"
+   },
+   {
+    "text": "同一首曲子裡他常把好幾種鍵盤分次錄、疊在一起，有鋼琴、電鋼琴和各種合成器。",
+    "src": "https://fr.wikipedia.org/wiki/Mr._Hands",
+    "block": "sound"
+   }
+  ],
+  "feel": "爵士混 funk，合成器很多，有加勒比海味的、有迪斯可味的，最後一首安靜沉思",
+  "hook": "第一次用電腦做音樂的 Herbie Hancock，每首都換一組樂手、換一種風格",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "〈Shiftless Shuffle〉英文維基說是 1973 年舊帶，日文維基說 1973 年演奏過、1978 年在日本錄的版本先發表，這張另有版本，年份別寫。最好的一首是〈Textures〉：日文頁引樂評，法文頁曲名漏字但寫「全由他演奏那首」。「轉向 R&B 前最後一張」應寫成有好一陣子的最後一張。"
+ },
+ {
+  "id": 2699,
+  "facts": [
+   {
+    "text": "上原ひろみ（Hiromi）是日本爵士鋼琴家，《Spectrum》是她 2019 年的第十一張專輯，從頭到尾只有她一個人彈鋼琴。",
+    "src": "https://en.wikipedia.org/wiki/Spectrum_(Hiromi_album)",
+    "block": "what"
+   },
+   {
+    "text": "這是她相隔十年的第二張鋼琴獨奏專輯，上一張是 2009 年的《Place to Be》。",
+    "src": "https://en.wikipedia.org/wiki/Spectrum_(Hiromi_album)",
+    "block": "what"
+   },
+   {
+    "text": "整張的主題是「顏色」：不同顏色像音符一樣接在一起、慢慢散開。這個想法來自她的第一位鋼琴老師，老師教她用顏色去認識鋼琴。",
+    "src": "https://en.wikipedia.org/wiki/Spectrum_(Hiromi_album)",
+    "block": "story"
+   },
+   {
+    "text": "只有鋼琴，所以她得同時當鼓手和貝斯手，節奏和低音都自己用鋼琴彈出來。",
+    "src": "https://en.wikipedia.org/wiki/Spectrum_(Hiromi_album)",
+    "block": "sound"
+   },
+   {
+    "text": "曲名大多跟顏色有關，像〈Whiteout〉〈Yellow Wurlitzer Blues〉〈Blackbird〉，還有以 Gershwin《Rhapsody in Blue》為底的〈Rhapsody in Various Shades of Blue〉。",
+    "src": "https://www.hiromiuehara.com/s/y01en/artist/001/discography?ima=2848&ct=album&coun=NG",
+    "block": "story"
+   },
+   {
+    "text": "同名曲〈Spectrum〉手指跑得飛快，聲音明亮、火力十足。",
+    "src": "https://somethingelsereviews.com/2019/08/07/hiromi-spectrum-title-track/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Spectrum〉彈到兩分鐘左右，旋律短暫轉成 bebop（1940 年代的快速爵士）的味道，接著一段節奏像在跳舞，再回到開頭的旋律。",
+    "src": "https://somethingelsereviews.com/2019/08/07/hiromi-spectrum-title-track/",
+    "block": "sound"
+   },
+   {
+    "text": "她不只有炫技，也有輕輕碰觸琴鍵、像細雨落下的柔和段落；彈得最華麗時，聽起來還是很親近。",
+    "src": "https://en.wikipedia.org/wiki/Spectrum_(Hiromi_album)",
+    "block": "sound"
+   },
+   {
+    "text": "JazzTimes 把它選進 2019 年度五十大專輯。",
+    "src": "https://en.wikipedia.org/wiki/Spectrum_(Hiromi_album)",
+    "block": "after"
+   }
+  ],
+  "feel": "一個人的爵士鋼琴，明亮、手指飛快，也有輕柔親近的時候",
+  "hook": "一台鋼琴彈出各種顏色，她得同時當鼓手和貝斯手",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "「用《Rhapsody in Blue》為底」出自舊稿，來源網頁只見曲名。佔全盤幾成、錄音幾天都不必寫。"
+ },
+ {
+  "id": 2706,
+  "facts": [
+   {
+    "text": "Horace Silver 是美國爵士鋼琴家和作曲家，1950 年代 hard bop（帶藍調和福音味的爵士）的開創者之一。",
+    "src": "https://en.wikipedia.org/wiki/Horace_Silver",
+    "block": "what"
+   },
+   {
+    "text": "這是他在 Blue Note 二十五年多之後的最後一張專輯，1978 到 1979 年錄音，當年是兩張一套的黑膠。",
+    "src": "https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AB%E3%83%B4%E3%82%A1%E3%83%BC%E3%83%BB%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%88%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%B9%E3%80%9C%E3%82%B9%E3%83%95%E3%82%A3%E3%82%A2%E3%83%BC%E3%81%AE%E9%9F%B3%E6%A5%BD",
+    "block": "what"
+   },
+   {
+    "text": "他從 1970 年代初開始對靈性、信仰很有興趣，也越來越常替自己的曲子寫歌詞。",
+    "src": "https://en.wikipedia.org/wiki/Horace_Silver",
+    "block": "story"
+   },
+   {
+    "text": "整張在講人要身體、心理、靈性三方面平衡，才過得好。他希望這些音樂能幫到正在找人生方向的人。",
+    "src": "https://blp1553.blogspot.com/2021/04/lwb-1033.html",
+    "block": "story"
+   },
+   {
+    "text": "曲子照這三方面排：先是找方向、三首自畫像，再寫內心感受、朋友、同理心、樂觀，最後是和造物主對話。",
+    "src": "https://it.wikipedia.org/wiki/Silver_'n_Strings_Play_the_Music_of_the_Spheres",
+    "block": "story"
+   },
+   {
+    "text": "底子是他的爵士五重奏：小號、薩克斯風、鋼琴、低音大提琴和鼓。小提琴、中提琴、大提琴和豎琴是後來才加錄上去的。",
+    "src": "https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AB%E3%83%B4%E3%82%A1%E3%83%BC%E3%83%BB%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%88%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%B9%E3%80%9C%E3%82%B9%E3%83%95%E3%82%A3%E3%82%A2%E3%83%BC%E3%81%AE%E9%9F%B3%E6%A5%BD",
+    "block": "sound"
+   },
+   {
+    "text": "部分曲子有人唱，由四位歌手分別上場，歌詞是 Silver 的自我分析和信仰；其他曲子只有演奏。",
+    "src": "https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AB%E3%83%B4%E3%82%A1%E3%83%BC%E3%83%BB%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%88%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%B9%E3%80%9C%E3%82%B9%E3%83%95%E3%82%A3%E3%82%A2%E3%83%BC%E3%81%AE%E9%9F%B3%E6%A5%BD",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 的 Scott Yanow 覺得他作曲和彈琴都比寫詞強，有人唱的部分讓音樂變得有點沉重。",
+    "src": "https://en.wikipedia.org/wiki/Silver_'n_Strings_Play_the_Music_of_the_Spheres",
+    "block": "sound"
+   },
+   {
+    "text": "唱片行 Dusty Groove 說，這張的弦樂和編曲聽起來比較偏原聲樂器的音色，比編弦樂的 Wade Marcus 其他作品更不插電。",
+    "src": "https://www.dustygroove.com/item/630076/Horace-Silver:Silver-N-Strings-Play-The-Music-Of-The-Spheres",
+    "block": "sound"
+   }
+  ],
+  "feel": "爵士五重奏加上弦樂和豎琴，部分有人唱，歌詞講自省與信仰，有點沉重",
+  "hook": "爵士鋼琴家用兩張唱片，講身體、心理、靈性要怎麼平衡",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "沒查到每首快慢與氣氛：AllMusic、jazzmusicarchives、Dusty Groove 都被擋，Blue Note 官網與 blp1553 部落格（轉錄原版解說）沒寫聲音，搜尋一次也沒有。年份：日文維基 1980、義文維基 1979。Blue Note 之後 1984 年又恢復錄音，別寫成廠牌結束。別寫成全張都有人唱。 主線補查：再搜一次只多這條（搜尋摘要），快慢仍查不到，維持 thin。"
+ },
+ {
+  "id": 2720,
+  "facts": [
+   {
+    "text": "IAM 是 1989 年在法國馬賽成立的饒舌團體，法國饒舌的先驅之一。《Revoir un printemps》是他們 2003 年的第四張專輯。",
+    "src": "https://en.wikipedia.org/wiki/IAM_(band)",
+    "block": "what"
+   },
+   {
+    "text": "前幾年團員各自出個人作品，這張才又全員到齊；標題的意思是「再看到一次春天」。",
+    "src": "https://fr.wikipedia.org/wiki/Revoir_un_printemps",
+    "block": "story"
+   },
+   {
+    "text": "他們一共做了五十首歌，最後只挑十八首放進專輯。",
+    "src": "https://fr.wikipedia.org/wiki/Revoir_un_printemps",
+    "block": "story"
+   },
+   {
+    "text": "歌詞收起以前愛用的武士、絕地武士這類幻想人物，改講殘酷的現實生活，比以前成熟。",
+    "src": "https://voir.ca/albums/iam-revoir-un-printemps/",
+    "block": "story"
+   },
+   {
+    "text": "電影配樂家 Bruno Coulais 替一半的歌編管弦樂，還請來保加利亞的交響樂團錄音，音樂上和前一張很不一樣。",
+    "src": "https://fr.wikipedia.org/wiki/Revoir_un_printemps",
+    "block": "sound"
+   },
+   {
+    "text": "以前主要是 Akhenaton 和 Shurik'n 兩人饒舌，這張 Freeman 幾乎每首都加入，變成三個人輪流。",
+    "src": "https://fr.wikipedia.org/wiki/Revoir_un_printemps",
+    "block": "sound"
+   },
+   {
+    "text": "饒舌又猛又有衝勁，押韻很密；伴奏扎實、細節多，但聽起來偏冷，不算溫暖。",
+    "src": "https://voir.ca/albums/iam-revoir-un-printemps/",
+    "block": "sound"
+   },
+   {
+    "text": "整體帶點懷舊，也對社會有批評，但不說教。",
+    "src": "https://fr.wikipedia.org/wiki/Revoir_un_printemps",
+    "block": "sound"
+   },
+   {
+    "text": "來賓有 Beyoncé、Method Man、Redman 和 Syleena Johnson。",
+    "src": "https://en.wikipedia.org/wiki/Revoir_un_printemps",
+    "block": "story"
+   },
+   {
+    "text": "評價兩極：法國饒舌網站 Abcdr du son 說很棒；《Le Temps》覺得雜亂、不如預期。",
+    "src": "https://fr.wikipedia.org/wiki/Revoir_un_printemps",
+    "block": "after"
+   }
+  ],
+  "feel": "法語饒舌，三人輪流、押韻密、有衝勁，一半的歌配上管弦樂，帶點懷舊",
+  "hook": "馬賽饒舌老團重聚，做了五十首歌只留十八首，還請來交響樂團",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "IAM 不只三個人，舊稿「三個人」指的是饒舌的三位，另有 DJ 與製作的團員。標題翻譯是字面直譯。「押韻密、細節多」是維基引 Abcdr du son，「偏冷」來自 Voir。舊稿「聲響更宏大」沒查到出處，只查到音樂上和前作很不同。沒有單曲的聲音描述。"
+ },
+ {
+  "id": 2731,
+  "facts": [
+   {
+    "text": "Interpol 是 1997 年在紐約成立的搖滾樂團，和 the Strokes 同一批，2000 年代一起帶回 post-punk（冷冷的、貝斯很重的搖滾）。",
+    "src": "https://en.wikipedia.org/wiki/Interpol_(band)",
+    "block": "what"
+   },
+   {
+    "text": "《Marauder》是他們 2018 年的第六張專輯，做到一半先去巡演，慶祝首張專輯《Turn on the Bright Lights》十五年，回來再接著錄。",
+    "src": "https://en.wikipedia.org/wiki/Marauder_(Interpol_album)",
+    "block": "what"
+   },
+   {
+    "text": "製作人 Dave Fridmann 堅持不用電腦，直接錄在磁帶上，錯了很難事後修，團員得一次彈好，所以錄得比較粗、比較直接。",
+    "src": "https://en.wikipedia.org/wiki/Marauder_(Interpol_album)",
+    "block": "story"
+   },
+   {
+    "text": "歌詞寫慾望、後悔，還有人一邊犯錯一邊想變好的掙扎，寫得比以前直接。〈Number 10〉講的是陰暗的辦公室戀情。",
+    "src": "https://www.newsweek.com/2018/08/24/interpol-marauder-new-album-turn-bright-lights-1076562.html",
+    "block": "story"
+   },
+   {
+    "text": "這是他們十多年來最有力、最強勢的一張，整體緊繃、急切。",
+    "src": "https://www.newsweek.com/2018/08/24/interpol-marauder-new-album-turn-bright-lights-1076562.html",
+    "block": "sound"
+   },
+   {
+    "text": "主唱 Paul Banks 用低沉、憂鬱的男中音唱。",
+    "src": "https://www.newsweek.com/2018/08/24/interpol-marauder-new-album-turn-bright-lights-1076562.html",
+    "block": "sound"
+   },
+   {
+    "text": "第一首單曲〈The Rover〉像連續重擊一樣猛；〈Stay in Touch〉也是搖滾，但反覆到讓人像被催眠。",
+    "src": "https://www.newsweek.com/2018/08/24/interpol-marauder-new-album-turn-bright-lights-1076562.html",
+    "block": "sound"
+   },
+   {
+    "text": "評價大致不錯，但 Pitchfork 批評製作沒有讓他們的聲音變得更有活力。",
+    "src": "https://en.wikipedia.org/wiki/Marauder_(Interpol_album)",
+    "block": "after"
+   }
+  ],
+  "feel": "緊繃有力的紐約搖滾，低沉憂鬱的男聲，錄得粗而直接",
+  "hook": "製作人要他們直接錄在磁帶上，錯了很難修，錄出十多年來最有力的一張",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿「新的錄音直接蓋掉舊的」「破壞式錄音」在底稿裡沒看到，不要用。「十五年」由 2002 年首張、2017 年巡演算出。"
+ },
+ {
+  "id": 2734,
+  "facts": [
+   {
+    "text": "Isaac Hayes 是美國靈魂樂歌手和作曲家，原本在曼菲斯的 Stax 唱片幕後替人寫歌、製作、彈琴，像 Sam & Dave 的歌。這是他 1968 年的第一張個人專輯。",
+    "src": "https://en.wikipedia.org/wiki/Isaac_Hayes",
+    "block": "what"
+   },
+   {
+    "text": "錄音是為了應付 Stax 副總 Al Bell。事前沒準備曲子，他和 Booker T. & the MGs 的貝斯手、鼓手三個人喝了酒，邊玩邊錄，再剪成一張專輯。",
+    "src": "https://en.wikipedia.org/wiki/Presenting_Isaac_Hayes",
+    "block": "story"
+   },
+   {
+    "text": "他自己彈鋼琴、自己唱，只有貝斯和鼓陪著。",
+    "src": "https://musicalphabet.com/2019/02/12/in-february-1968-5",
+    "block": "sound"
+   },
+   {
+    "text": "整張像酒吧打烊後的即興合奏，藍調味很重。",
+    "src": "https://en.wikipedia.org/wiki/Presenting_Isaac_Hayes",
+    "block": "sound"
+   },
+   {
+    "text": "〈When I Fall in Love〉是輕柔的慢歌，他用帶氣音的聲音唱；〈Going to Chicago Blues〉接〈Misty〉也這樣唱，像深夜的爵士酒吧。",
+    "src": "https://beta.dailyvault.com/review/introducing-isaac-hayes-christopher-thelen/",
+    "block": "sound"
+   },
+   {
+    "text": "〈I Just Want to Make Love to You〉接〈Rock Me Baby〉一半爵士、一半藍調，唱得溫暖，像在說情話，不是挑逗。",
+    "src": "https://beta.dailyvault.com/review/introducing-isaac-hayes-christopher-thelen/",
+    "block": "sound"
+   },
+   {
+    "text": "〈You Don't Know Like I Know〉用爵士三重奏彈八分鐘左右，是彈得很精彩的一首。",
+    "src": "https://beta.dailyvault.com/review/introducing-isaac-hayes-christopher-thelen/",
+    "block": "sound"
+   },
+   {
+    "text": "開場的〈Precious, Precious〉原本即興了十九分鐘，發單曲時剪到不到三分鐘。",
+    "src": "https://en.wikipedia.org/wiki/Presenting_Isaac_Hayes",
+    "block": "story"
+   },
+   {
+    "text": "當年賣得很差。隔年 Stax 失去舊歌的版權，要所有歌手趕錄新專輯，他才又錄了《Hot Buttered Soul》，一舉成名。",
+    "src": "https://en.wikipedia.org/wiki/Presenting_Isaac_Hayes",
+    "block": "after"
+   }
+  ],
+  "feel": "深夜酒吧味的藍調爵士，鋼琴、貝斯、鼓，加上他帶氣音的溫暖歌聲",
+  "hook": "三個人喝了酒、沒準備曲子就開錄，成了 Isaac Hayes 的第一張專輯",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "「沒準備曲子」指沒有事先編好；專輯裡其實多是翻唱名曲，不要寫成全新創作或純演奏，他有唱。促成《Hot Buttered Soul》的是 Stax 需要大量新專輯，不是這張本身，舊稿寫錯因果。"
+ },
+ {
+  "id": 2757,
+  "facts": [
+   {
+    "text": "James Brown 是美國靈魂樂歌手，funk 的開創者。1970 年的《Soul on Top》，他改和爵士大樂隊一起唱。",
+    "src": "https://en.wikipedia.org/wiki/James_Brown",
+    "block": "what"
+   },
+   {
+    "text": "他想吸引年紀較大、比較有錢、多半是白人的成人聽眾，所以找自己樂團以外的人合作，錄了這類抒情歌和爵士老歌的專輯。",
+    "src": "https://en.wikipedia.org/wiki/James_Brown",
+    "block": "story"
+   },
+   {
+    "text": "鼓手 Louie Bellson 帶他的十八人爵士大樂隊，由 Oliver Nelson 編曲、指揮，James Brown 自己團裡的薩克斯風手 Maceo Parker 也來了，1969 年在好萊塢錄音。",
+    "src": "https://en.wikipedia.org/wiki/Soul_on_Top",
+    "block": "story"
+   },
+   {
+    "text": "唱的多是爵士老歌、音樂劇歌曲和流行金曲，像〈September Song〉〈That's My Desire〉，也有鄉村歌〈Your Cheatin' Heart〉。",
+    "src": "https://en.wikipedia.org/wiki/Soul_on_Top",
+    "block": "what"
+   },
+   {
+    "text": "有人唱的大樂隊爵士，裡面混了 funk。",
+    "src": "https://en.wikipedia.org/wiki/Soul_on_Top",
+    "block": "sound"
+   },
+   {
+    "text": "他唱得很激動，整個樂隊跟著興奮起來，連指揮都快拉不住。",
+    "src": "https://en.wikipedia.org/wiki/Soul_on_Top",
+    "block": "sound"
+   },
+   {
+    "text": "他的 funk 名曲〈Papa's Got a Brand New Bag〉也重新編成大樂隊版。",
+    "src": "https://en.wikipedia.org/wiki/Soul_on_Top",
+    "block": "sound"
+   },
+   {
+    "text": "做法接近 Ray Charles 用大樂隊唱靈魂樂，但老歌到他手上變了樣。《The Village Voice》說爵士大樂隊史上從沒有過這樣的歌手。",
+    "src": "https://en.wikipedia.org/wiki/Soul_on_Top",
+    "block": "sound"
+   }
+  ],
+  "feel": "James Brown 配十八人爵士大樂隊唱老歌，唱得激動，樂隊也跟著熱起來",
+  "hook": "James Brown 配爵士大樂隊唱老歌，激動到指揮快拉不住",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "大樂隊是 Louie Bellson 的，Oliver Nelson 是編曲兼指揮。葡文維基說是第 32 張，第幾張別寫。NPR 有專文但打不開。"
+ },
+ {
+  "id": 2781,
+  "facts": [
+   {
+    "text": "Jimmy Smith 是美國賓州出身的爵士樂手，讓 Hammond 電風琴在爵士樂裡流行起來。",
+    "src": "https://en.wikipedia.org/wiki/Jimmy_Smith_(musician)",
+    "block": "what"
+   },
+   {
+    "text": "這張 1957 年 2 月錄音，那時他在紐約出道才一年左右，之前多半在節奏藍調樂團演出，所以彈琴很有藍調味。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1551.html",
+    "block": "what"
+   },
+   {
+    "text": "在他之前，爵士圈只有 Fats Waller 和 Wild Bill Davis 靠風琴出名。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1551.html",
+    "block": "story"
+   },
+   {
+    "text": "他一個人就像一個小樂團：左手彈低音和和弦，右手獨奏。",
+    "src": "https://www.bluenote.com/artist/jimmy-smith/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Summertime〉只有風琴和 Lou Donaldson 的薩克斯風，沒有鼓，慢而憂傷；薩克斯風吹得又長又柔，風琴在後面輕輕陪著。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1551.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈There's a Small Hotel〉速度中等，Kenny Burrell 的吉他先輕快地獨奏，接著是一大段很有衝勁的風琴，最後 Art Blakey 來一段有力的鼓。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1551.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈All Day Long〉是小調藍調，吉他和風琴輪流獨奏很久，結尾慢慢變小聲，有點感傷。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1551.html",
+    "block": "sound"
+   },
+   {
+    "text": "最後的〈Yardbird Suite〉氣氛一下子開朗起來，大家玩得很開心，風琴搖擺得很用力。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1551.html",
+    "block": "sound"
+   },
+   {
+    "text": "JazzTimes 特別稱讚〈Summertime〉的二重奏，說旋律即興得非常精彩。",
+    "src": "https://en.wikipedia.org/wiki/Jimmy_Smith_at_the_Organ_(1957_albums)",
+    "block": "after"
+   }
+  ],
+  "feel": "藍調味很重的風琴爵士，從憂傷的慢歌一路玩到開朗搖擺",
+  "hook": "只有風琴和薩克斯風，沒有鼓，把〈Summertime〉奏得又慢又憂傷",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿說其餘三首都是四重奏，錯：〈There's a Small Hotel〉沒有薩克斯風，是三重奏。發行年英文維基 1957、義文維基 1958 年 2 月，寫錄音年較穩。聲音描述來自原版唱片解說（部落格轉錄），本身帶宣傳口吻。"
+ },
+ {
+  "id": 2782,
+  "facts": [
+   {
+    "text": "Jimmy Smith 是美國賓州出身的爵士樂手，讓 Hammond 電風琴在爵士樂裡流行起來。這是 1957 年 2 月同一批錄音的第二集。",
+    "src": "https://en.wikipedia.org/wiki/Jimmy_Smith_at_the_Organ_(1957_albums)",
+    "block": "what"
+   },
+   {
+    "text": "那時他在紐約出道才一年左右，之前多半在節奏藍調樂團演出，藍調味就是這樣來的。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1552.html",
+    "block": "what"
+   },
+   {
+    "text": "〈The Duel〉意思是「決鬥」，是他的風琴和鼓手 Art Blakey 對打。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1552.html",
+    "block": "story"
+   },
+   {
+    "text": "〈The Duel〉又熱又瘋狂，風琴越彈越激動，鼓也跟著狂敲。JazzTimes 說最激烈的地方已經有點脫離常軌。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1552.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Plum Nellie〉是很低沉的藍調，越玩越 funky；吉他陰沉，Lou Donaldson 的薩克斯風吹得快又有感情。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1552.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Billie's Bounce〉熱鬧到讓人一直跟著踏腳，一台風琴彈得像整個大樂隊那麼有力。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1552.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Buns A Plenty〉是輕鬆、速度中等的藍調，由他平常的三人組（風琴、吉他、鼓）演奏。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1551.html",
+    "block": "sound"
+   },
+   {
+    "text": "他一個人就像一個小樂團：左手彈低音和和弦，右手獨奏。",
+    "src": "https://www.bluenote.com/artist/jimmy-smith/",
+    "block": "sound"
+   }
+  ],
+  "feel": "熱鬧的風琴爵士，藍調味重，有輕鬆的，也有和鼓手拚到瘋狂的",
+  "hook": "電風琴和鼓手 Art Blakey 對打，越打越激烈的〈The Duel〉",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "「脫離常軌」出自 JazzTimes，見英文維基同頁。舊稿說比第一卷晚一年上市，義文維基第一卷是 1958 年 2 月，不要寫。〈Plum Nellie〉也有薩克斯風，舊稿漏了。聲音描述來自原版唱片解說（部落格轉錄），帶宣傳口吻。"
+ },
+ {
+  "id": 2783,
+  "facts": [
+   {
+    "text": "Jimmy Smith 是美國爵士樂手，讓 Hammond 電風琴在爵士樂裡流行起來。這張是 1957 年 2 月在紐約連錄三天的成果之一。",
+    "src": "https://en.wikipedia.org/wiki/The_Sounds_of_Jimmy_Smith",
+    "block": "what"
+   },
+   {
+    "text": "多數曲子是風琴、吉他、鼓三個人，奏的多是大家熟的老歌，像〈Blue Moon〉。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1556.html",
+    "block": "what"
+   },
+   {
+    "text": "有兩首完全只有他一個人彈風琴：自己寫的〈The Fight〉和老歌〈All the Things You Are〉。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1556.html",
+    "block": "story"
+   },
+   {
+    "text": "〈The Fight〉和聲變來變去，讓人摸不著頭緒，有時聽起來像教堂的管風琴。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1556.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈All the Things You Are〉彈得很自由，不太管拍子，先三拍再轉四拍，帶一點巴哈的味道。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1556.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Zing! Went the Strings of My Heart〉飛快又刺激，風琴、吉他和 Art Blakey 的鼓輪流接招，最後突然煞住。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1556.html",
+    "block": "sound"
+   },
+   {
+    "text": "開場的〈There Will Never Be Another You〉風琴帶著顫音，快結束時換成像銅管的音色，越來越激動。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1556.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Somebody Loves Me〉速度中等偏快，三個人配合得很有自信，鼓打得乾淨俐落。",
+    "src": "https://blp1553.blogspot.com/2021/03/blp-1556.html",
+    "block": "sound"
+   },
+   {
+    "text": "AllMusic 的 Scott Yanow 說這是很出色的正統爵士，也稱他是有創新的風琴手。",
+    "src": "https://en.wikipedia.org/wiki/The_Sounds_of_Jimmy_Smith",
+    "block": "after"
+   }
+  ],
+  "feel": "風琴爵士，有飛快刺激的三重奏，也有像教堂風琴的獨奏",
+  "hook": "一台電風琴，有時像教堂風琴，有時像銅管，有時飛快",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "發行年英文維基說 1957、義文維基說 1959 年 8 月，寫錄音年較穩。〈First Night Blues〉〈Cherokee〉〈The Third Day〉是後來 CD 才加的，別寫。〈There Will Never Be Another You〉的編制來源不一，沒寫。聲音描述來自唱片解說（部落格轉錄）。"
+ }
+]
