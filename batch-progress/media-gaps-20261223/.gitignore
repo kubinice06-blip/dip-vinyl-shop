@@ -10,3 +10,7 @@ rt-urls.txt
 inventory.json
 *-dry*.json
 wd-albums.json
+# 12-23：Apple 藝人目錄快取（82 MB，超過 Pages 單檔 25 MiB 上限，只留本機）、臨時查看工具與測試輸出
+am-artist-albums.json
+yt-show.py
+yt-test.jsonl

@@ -3,25 +3,34 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 現況（12-23 13:31 UTC 記）
+## 現況（12-23 16:45 UTC 記；YouTube 段與計數 20:44 UTC 更新）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）
-- 起點缺口 11,934 張，本批寫入 **4,904 張**（w1–w26），每波都等 60 秒以上讀回，全數到位。
-  - 伍佰 18 張中 14 張已接上：《單程車票》《讓水倒流》在 w2，《詩情搖滾》在 w16。
-  - 伍佰剩 4 張：《愛上別人是快樂的事》《伍佰的Live》《順流逆流》《夢的河流》。
-    - 公開藝人頁只列 8 張專輯，所以要用 API 列目錄。
-    - 已排在 12-24 花額度的第一步：`sp-artist-ids-priority.json`、`--max-pages=8`。
-    - 《愛上別人是快樂的事》卡片藝人只寫「伍佰」，截斷名單沒有這個鍵，所以另放在優先清單裡。
-- 正式站期間自己補上、ID 與我們相同的，記在 `sp-applied-kvfilled.json`，目前 15 張；累計寫入數不含這些。
-- 12-23 中午的大宗新來源是 **MusicBrainz 藝人 url-rels**（`sp-mb-artists.mjs`）：
-  - 查到的藝人約四成有 Spotify ID。
-  - 中日文藝人在 Spotify 常用英文名或羅馬拼音，例如孫燕姿＝Stefanie Sun、傷心欲絕＝Wayne's so Sad、ゆらゆら帝国＝Yura Yura Teikoku。名字對不上，原本爬不到。
-  - 每多幾百位藝人就跑一次 `node sp-crawl.mjs > sp-crawl7X.log` → `node sp-apply.mjs w<N> --dry` → 實跑 → 讀回。
-  - 名字只差語言的候選走 `rv-items sp` 審核。
-- 剩下的大宗要等 12-24 01:00 UTC 之後的 API 額度（見下節）。已排 01:10 UTC 的自我提醒：`trig_01JkCHkqerkEYRahQ3MUznET`。
+- 起點缺口 11,934 張，本批寫入 **5,318 張**（w1–w49）。每波都等 60 秒以上讀回，全數到位。
+  - 另有 16 張是正式站自己補上、ID 與我們相同，記在 `sp-applied-kvfilled.json`，不計入寫入數。
+  - 還沒接上的 **6,625 張**（`node sp-search.mjs --budget=0`）：
+    - KV 有記錄、沒連結：1,378
+    - 舊 ID 已下架：70
+    - 有 UPC：1,249
+- **伍佰**：18 張中 14 張已接上，《單程車票》在 w2。
+  - 剩 4 張：《愛上別人是快樂的事》《伍佰的Live》《順流逆流》《夢的河流》。公開藝人頁只列 8 張，專輯頁的「More by」也是同一組 10 張熱門（12-23 14:45 實測，五個專輯頁都一樣），所以只能等 API 列目錄。
+  - 已排在 12-24 花額度的第一步。
+- **近似盤名**（`sp-nearmiss.mjs`，12-23 下午新增）：
+  - 做法：藝人公開頁、專輯頁 More by、API 目錄快取（`sp-listings/`）的專輯，用字元 bigram Dice 和卡名比。卷號不同、單曲、非拉丁字標題正規化後是空的，都不比。
+  - 每張卡取前三名，由 `rv-items sp` 出題（旗標 `nearmiss-title <相似度>`）。
+  - 通過率：0.6 以上 46%；0.50～0.65 只有 12%。
+  - **sp-102～104**（84 題）審核中，是第三輪：前兩名被否決的卡改問第三名，另加 API 目錄來的新候選。這輪如果只剩個位數，就停到 12-24 API 列完目錄再跑。
+- **自動寫入稽核**（12-23 13:47 起）：w9 之後沒經過審核的 270 張全審，3 張不過（1.1%）。
+  - Django Reinhardt：換成只收原盤 8 首的版本
+  - Jerry Butler：精選撤連結，封面回 CAA 原版
+  - Abdel Halim Hafez：主線改判保留，因為與卡片的 Apple 試聽是同一張
+  - 檔案：`sp-audit-fix2.json`／`-log.json`
+- 下午的新來源仍是 **MusicBrainz 藝人 url-rels**（`sp-mb-artists.mjs`），每多一兩百位藝人就跑一輪：
+  `node sp-crawl.mjs > sp-crawl7X.log` → `node sp-apply.mjs w<N> --dry` → 逐張看曲目 → 實跑 → 讀回。7h～7n 命中 17／7／3／5／5／6／7。
+- 剩下的大宗要等 12-24 01:00 UTC 之後的 API 額度（見下節）。已排 01:10 UTC 的自我提醒：`trig_01JkCHkqerkEYRahQ3MUznET`，內容含 API 列完目錄後再跑一輪近似盤名。
 
 ### 試聽（改 repo 檔，要合併 PR、Pages 部署才生效）
-- 「沒試聽」狀態行 3,865 → **2,659**；地圖 matched 18,837 → **20,236**；暫扣 0；`pv-check` 每次全過。
+- 「沒試聽」狀態行 3,865 → **2,057**（unavailable 2,027＋disabled 30；另有 691 行是 "youtube"，20:07 UTC）；地圖 matched 18,837 → **20,284**（17:50 UTC 套上近似盤名第一輪 31 張；19:11 UTC 蘇芮《蘇芮專輯》主線改判；20:07 UTC 前近似盤名第二輪 5 張）；暫扣 0；`pv-check` 每次全過。
 - 已用的路徑，依序：
   1. iTunes 搜尋（identify）
   2. Deezer UPC
@@ -32,6 +41,13 @@
   7. Apple Music 網頁搜尋（非拉丁字）
   8. 候選遞補（`identify-alts.mjs`）
   9. 審核點名的 Apple ID（`identify-named.mjs`）
+  10. 被否決卡的重試輪：r3 通過 3、r4 通過 5、r5 通過 3（32 題）；r6 不跑（r5 產出只剩 9%）
+  11. **近似盤名**（`identify-dice.mjs`，12-23 16:43 UTC 前開跑）：藝人在 Apple 有 ID 的 2,556 張缺口卡，抓藝人全部專輯用 bigram Dice 比。
+     - 濾掉：卷號不同、二合一、合輯／混音／伴唱字樣、單曲、同名專輯、問過的、被否決的。
+     - 第一輪每個藝人 ID 只查一個店面（TW→US→JP→GB），約 3,200 次，16:45 時 150 張、命中 22。
+     - 第一輪跑完 resume.sh 會接第二輪（所有店面、只跑第一輪沒命中的卡，約 10,000 次）。
+     - 跑完：`node identify-dice.mjs --merge --dry` → `--merge` → `node rv-items.mjs pv` → 用 v4 審 → 照常 pv-plan／pv-apply。
+     - 試跑 40 張命中 5 張，約一半像樣。例：Charlie Parker《Jazz at Massey Hall》→ The Quintet 版；同時也有 Gary Bartz《Harlem Bush Music - Taifa》→《- Uhuru》這種姊妹作，要靠審核擋。
 - 試過、不做：
   - 中國店：0/12
   - MusicBrainz 的 Apple 連結：0/30
@@ -40,20 +56,56 @@
   - 拉丁字盤名的網頁搜尋：0/30
   - 其他 11 國店面的藝人目錄：0/25
   - Deezer 試聽：缺口卡 Deezer 也找不到
-- **12-23 11:53 上限抽查**（`audit-nearmiss.mjs`）：藝人在 Apple、專輯沒對到的卡抽 30 張，0 張是比對漏抓。剩下的是 Apple 台灣店真的沒有。
-- 審核（13:31 時在跑）：pv-131～133（49 題，第二輪藝人目錄第三次＋網頁搜尋＋候選遞補）、sp-066～067（21 題）。
-- 上線：PR #673 已在 13:18 前合併；之後的提交在 PR #676（草稿）。
+- **12-23 11:53 上限抽查**（`audit-nearmiss.mjs`）：藝人在 Apple、專輯沒對到的卡抽 30 張，0 張是比對漏抓（那次用的是結構化比對）。16:40 前用字元相似度重抽 60 張，約 5% 有像樣的候選，所以才開 identify-dice。
+- ~~播放器只用 Apple 試聽~~（2026-07-23 的決定）→ **12-23 店主改要「確保所有專輯都能試聽 可以掛上yt音樂連結」**，見下一節。Spotify 仍不播。
+
+### YouTube 試聽（12-23 17:14 UTC 起；改 repo 檔，合併 PR 才上線）
+- 目標：Apple 沒有的卡改播 YouTube Music 官方專輯清單裡觀看數最高那首的 30 秒（沒有清單才用 Full Album 影片，取隨機 30 秒）。
+  範圍 3,046 張（含三盲鼠 33 張，一律送審）。播放器、頁面、狀態值的設計與理由見 rulings.md「YouTube 試聽」節。
+  卡片狀態改成 `"youtube"` 前的原值存在 `yt-status-prev.json`（null／unavailable／disabled）：還原時照它回填，
+  Apple 管線（gapset、pv-apply）也照它把三盲鼠這類店主 disabled 的卡仍當 disabled——**這個檔不能刪**。
+- 流程：
+  1. `node yt-resolve.mjs --conc=2`（背景；resume.sh 會續跑）。每張問正式站 Worker `/yt-music-link`（間隔 2.5 秒），本機只打 oEmbed，
+     輸出 `yt-resolve.jsonl`（同一張卡以最後一列為準）。**19:22 UTC 跑完**：3,046 張找到 1,143、自動 123。
+     卡片清單後段（古典歷史錄音、任天堂遊戲原聲、演歌）命中率只有兩三成，官方多半不上 YouTube Music。
+  2. 跑完隔 15 分鐘以上：`node yt-resolve.mjs --retry-none --conc=2`（Worker 對「找不到」只快取 15 分鐘）——**19:55 UTC 主線停掉**：重問 418 張只多 1 張，
+     log 最後一行 `retry-none stopped`（resume.sh 當作跑完）；
+     接著 `--alias`（用羅馬字藝人名再問一次）→ `--spname`（改用 Spotify 上的藝人名／盤名寫法再問一次）→ `--short`（盤名去掉尾端括號／副標再問一次；
+     spname 與 short 找到的一律送審），
+     另有 `--redo=yt-redo-slash.json`（含斜線的卡重解，19:25 UTC 前跑完：12 張都找到、全數送審）。**resume.sh 都已接好，但要有人跑它**（每跑一次接下一道）。
+     alias（73 張找到 30）→ spname（33 張找到 16）→ short（219 張找到 32）**20:09 UTC 前全部跑完**，找到的一律送審（yt-022～023）。
+  3. `node yt-classify.mjs` 看分布（auto／reject／review／none）；`--show=auto --n=40` 抽看。
+  4. 送審：`node yt-rv.mjs items --per=56`（只出「同一張卡、同一個來源」還沒問過的 review 列，`rv-batches/yt-NNN.json`）→ workflow 腳本
+     `media-gaps-review-yt3-*.js`（judge＋反方，加了「以作品命名的卡要播那首作品」與替代寫法查詢兩條；args `{files:[...]}`，每個 workflow 4 檔＝8 支代理）
+     → `node yt-rv.mjs collect <journal.jsonl>` → `yt-verdicts.json`。
+     批 1 yt-001～004（121 題）收 100；批 2 yt-005～008（224 題）收 107；批 3 yt-009～012（224 題）收 169；yt-013（7 題）收 6；
+     yt-018～021（198 題）收 169；yt-014～017（224 題）收 179；yt-022～023（74 題，三道重問找到的）收 52。**目前沒有待審的題。**
+     主線複核規則：二合一要有資料證明最紅那首在卡片那半張（本機 identify.jsonl 的 Apple 曲序、hlInSp、或同名曲）；
+     擴充版整張影片在 yt-verdicts 標 `cap`（預設 0.55；隨機 30 秒只在前段取，避開排在最後的加收曲）；
+     擴充版清單的最紅那首是加收曲時標 `hl:'first'`（不存那首，從第 1 首播）。兩個標記都由 `yt-build` 讀。
+  5. `node yt-build.mjs --dry` → `node yt-build.mjs`：寫 `data/youtube-preview-runtime-v1.json`＋把 `card-preview-status.js` 那些卡標 `"youtube"`。
+     Apple 索引已有的卡不收（Apple 優先）；pv-apply 之後也會自動重套狀態（`applyYoutubeStatuses`）。
+  6. `node --check ../../card-preview-status.js`；`node yt-player-test.mjs`（無頭瀏覽器＋假 YouTube API，28 項；`--quick` 跳過兩項 30 秒的；18:29 UTC 前全套 28/28）。
+     **索引 20:42 UTC：849 張**（狀態行 youtube 745 行，其餘是固定連結卡）；pv-check 不變量全 0；快速測試 26/26（20:43）、完整 28/28（20:18）。
+     22,302 張卡裡 Apple 沒有試聽的 2,976 張（不含 disabled），YouTube 補上 830 張，**仍靜音 2,146 張**（YouTube Music 也找不到為主）。
+     三盲鼠 19 張播 YouTube（17:29 裁定；店主 07-22 說過維持不處理，要撤見 rulings「三盲鼠」條），另 21 行 disabled 照舊。
+     `PLAYER_FILE=<舊版 dip-player.js> node yt-player-test.mjs --quick` 可拿舊播放器對照（修正前的版本有 6 項失敗）。
+- 前台限制（要讓店主知道）：iPhone 上 YouTube 沒有淡入淡出（iframe 音量控不了），每次造訪第一次點 YouTube 卡可能要點兩下（代碼 Y2）；
+  對戰／Roguelike 照舊不播 YouTube；頻率光譜的飛行（dip-tune-fly）YouTube 卡照舊當沒有試聽，星圖電台（dip-tune）會播。
+- 上線：PR #673、#676 已合併；之後的提交在 **PR #677**（草稿），要合併才上線。
 
 ## 背景程序（容器重啟後跑 `./resume.sh`，已在跑的不會重開）
-- 容器在 13:18 前重啟過一次，已用 resume.sh 重開下面兩支。
-- `sp-lb.mjs --deep`：重啟前跑到 2,900/3,321。重開後待辦重算為 1,267 張，13:29 時 600 張、命中 0，產出已很低。
-- `sp-mb-artists`：重啟前 730/3,423 位、命中 283，約四成。重開後剩 2,706 位，13:29 時 40 位、命中 17。缺口卡多的藝人先查。
+- `sp-mb-artists`：12-23 20:11 時 1,850/2,706 位、命中 489（18:10 時 1,540／401）。缺口卡多的藝人先查。MusicBrainz 503 約七成；18:10～20:11 每分鐘約 2.6 位，
+  照這速度剩 856 位估計要五個半小時（約 01:40 UTC）。新 ID 累積一批就跑一輪 `node sp-crawl.mjs`（公開頁，不吃 API 額度）→ sp-apply。
+- `identify-dice`：第一輪 17:34 UTC 跑完（2,556 張，命中 230，合併 235 組、出題 pv-137～142 共 224 題，v4 審核收 31、17:50 套上）；
+  第二輪 19:48 UTC 跑完（2,361 張，命中 23，併入 23 組、出題 pv-143 共 21 題，v4 審核收 5、20:07 UTC 前套上）。兩輪都跑完，resume.sh 不會再開。
+- `yt-resolve`：見上節 YouTube 試聽。
   - 跑完後 resume.sh 會接 `sp-crawl7`；之後才接 `sp-mb`（暫停在 500/7,267）。
 - 跑完的：
-  - identify-artist2-r2（722 組找到 148 張），以及被否決卡的重試一輪：r3 124 組找到 53 張、網頁搜尋 4、候選遞補 1、羅馬拼音 0
-  - identify 全部、identify-wd、identify-romaji、identify-amsearch、identify-alts（各兩次）
+  - `sp-lb --deep`：1,267 張，對到 132，命中 31
+  - identify-artist2 r2～r5、identify-amsearch r3～r5、identify 全部、identify-wd、identify-romaji、identify-alts（各兩次）
   - identify-artist 第一輪（含 gapset 重跑）、identify-artist2 v1～v3
-  - sp-crawl 第六次、7a～7f（命中 4／37／7／3／35／9）
+  - sp-crawl 第六次、7a～7n（命中 4／37／7／3／35／9／2／17／7／3／5／5／6／7）
   - sp-mbtracks（167 張，120 張有曲名）、sp-lb2～6、sp-wd-artists
 
 ## 每一輪的固定步驟
@@ -85,4 +137,7 @@
 - **sp-fix-dead**：w1 的 167 條舊 Spotify ID 修正（換現行版 97、還原 2、刪新建鍵 7、轉連結保留 61）。含 KV 刪鍵，被自動模式擋下，要店主核可：
   `node sp-fix-dead.mjs sp-w1-zero-markets.json`（`--dry` 可先看；`sp-fix-dead-log.json` 記每個鍵的現值，可還原）。
 - **Worker 部署**：dip-vinyl-worker PR #4～#6 已合併、還沒部署（#6＝Spotify 搜尋吃到 429 就記鎖、鎖住期間不再打）。本機 `npx wrangler deploy`。
-- PR #676 合併：試聽 pv-128 起的修正要合併後才上線。#673 已合併。
+- **PR #677 合併**：試聽 pv-131 起的修正、YouTube 試聽要合併後才上線。#673、#676 已合併。
+- **YouTube 固定連結（album_overrides）有 5 張是錯的**（雲端寫不了 album_overrides）：審核退掉、照舊靜音，店主有空改掉或清空即可——
+  Claudio Arrau《Beethoven: Piano Sonatas》（2020 Urania 六首選輯）、George Lewis（同名不同人）、Jean-Claude Vannier（2025 曼陀林新專輯）、
+  Steve Lacy《Dreams》（套裝盒）、Zoot Sims《Zoot Sims in Paris》（無法確認）。之後各批審核退掉的固定連結也會列在 rulings.md。

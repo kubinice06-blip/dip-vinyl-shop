@@ -874,3 +874,455 @@
 - **第二十七波**：計畫 19，全是 exact（藝人頁 9＋ListenBrainz 10），寫入 **19**，讀回 19/19，**累計 4,923**。
   - 年份差大的只有明田川荘之《アローン・イン・徳山》：1981 → 2019 再發，同名、單一藝人頁。
 - **試聽「yt」238 張**：店主固定的 YouTube 試聽卡（gapset 的 pinned-yt），前台照常能播，不是「沒試聽」。只是沒有 Apple 條目而已，不追。
+
+## PR #676 合併＋pv-131～133 套用 3 張（12-23 13:42 UTC）
+- **PR #676**：店主核可後在 13:35 前後合併（main＝5c5c71ad2，13:35 的 `date` 讀數），本分支已快轉。之後的提交另開 PR。
+  - 開 PR 時系統自動訂了 PR 動態，照店主規則已退訂。
+- **pv-131～133**（被否決卡重試，49 題）：通過 3、否決 46。
+  - Menuhin《Beethoven: Violin Concerto (Furtwängler)》：卡片 1953。Apple 是 BnF 轉錄的 1953 Philharmonia 錄音室版，不是 1947 琉森版。之前另外四個候選（合輯、Masur、Silvestri、只掛名 Menuhin）都已否決。
+  - Menuhin《Elgar: Violin Concerto (1932)》：作曲家親自指揮的那份，公版轉錄，各樂章時長比例一致。
+  - 《Evita》1976 概念專輯：Apple 標 1976 Concept Album，收〈Dangerous Jade〉等只在概念專輯的曲目。選曲〈Rainbow High〉。
+  - 否決的大宗：同名精選、別次錄音、二合一。這輪重試命中率約 6%（53 張候選、通過 3），已接近見底。
+  - pv-check 全過。matched＝runtime＝**20,239**；沒試聽狀態行 **2,658**。
+
+## Spotify 第二十八波 33 張＋ListenBrainz 深挖跑完（12-23 13:46 UTC）
+- **sp-066～067**（21 題）：通過 16。
+  - 擴充、重製版：Amália Rodrigues《Com que Voz》2019 重製版（前 12 軌即原盤）、Zior、Bold、Stan Getz Plays Expanded、Earthling《Radar》30 週年、Jill Scott Vol. 3 Deluxe。
+  - 年份或名字有出入的：Junior Delgado（盤名多一個冠詞 A）、艾福杰尼／AfterJourney、Antonio Loureiro《Só》2018 自行再發、dZihan & Kamien（2000 歐洲首發）。
+  - 原聲帶：A.R. Rahman《Taal》、Preisner《雙面薇若妮卡》。
+  - 否決 5：
+    - Chavela Vargas 另一位歌手的同名單曲（這張卡第三個 ID）
+    - Dixie Hummingbirds 精選
+    - Lucho Bermúdez 另一張曲集
+    - 1976 樂團《方向感》不是不插電現場
+    - Jerry Lee Lewis 1979 Elektra 同名專輯：不是 1958 Sun 首張
+- **第二十八波**：計畫 33（ListenBrainz exact 18＋審核通過 13＋藝人頁 2），寫入 **33**，讀回 33/33，**累計 4,956**。
+- **sp-lb 深挖跑完**：重開後 1,267 張，ListenBrainz 對到 132 張、命中 31（多已在第二十四～二十八波寫入）。
+- **sp-crawl7g**：新比對 24 張，命中 2。近似題 26 題出 sp-068，已送審。
+- sp-mb-artists 13:45 時 130/2,706、命中 39，繼續跑。
+
+## Spotify 自動寫入連結全面稽核（w9 起，270 張）（12-23 13:47 UTC）
+- 05:00 那次抽查（sp-031～035，200 張，錯 1%）只涵蓋 w1～w8。
+- w9 以後沒經審核、自動寫入的連結有 270 張，排除審核通過、古典、人工三類。這次全部出題，不抽樣。
+  - 年份差大的 48 張、中日韓 11 張、其他 211 張。
+- 新增 `rv-audit-sp2.py`，是 `rv-audit-sp.py` 的變體：加最小波次參數，全部出題。出 sp-069～075，走同一套 sp3 judge＋反方。
+- 題目鍵是 `audit:`，sp-apply 不讀。否決的由主線照 05:00 那次的處置撤連結：`sp-audit-fix.json`＋`sp-classical-fix.mjs` 的 unlink。
+
+## Spotify 第二十九波 20 張＋試聽第四輪重找（12-23 14:00 UTC）
+- **sp-068**（26 題）：通過 21。
+  - 大宗是中日韓藝人英文名或舊名：大支／Dwagie 4 張、本田竹広／本田竹曠 3 張（舊藝名；5 軌的兩張 Spotify 標成單曲）、阿川泰子 2 張、比屋定篤子 2 張、森園勝敏、人間椅子。
+  - 英文名寫法不同的：Big John Patton、Tha Alkaholiks、GZA。
+  - 古典轉 retro：Caroline Shaw《Orange》、John Luther Adams《Become Ocean》（單軌全曲）。
+  - 否決 5：
+    - Jorge Bolet Liszt 2001 選粹（unsure）
+    - Dixie Hummingbirds 2006 另一張
+    - Lucho Bermúdez 2019 選輯
+    - 1976 樂團《愛的鼓勵》錄音室專輯
+    - Layton Wu 同名單曲
+- **第二十九波**：計畫 20（審核通過 19＋藝人頁 exact 1），寫入 **20**，讀回 20/20，**累計 4,976**。
+  - 藝人頁那張是 Optic Nerve《Children of the Universe》：卡片 1997，Spotify 標 2012。
+  - 主線查 Apple（卡片試聽來源，℗1997 Technosis）：10 軌曲名、曲序與 Spotify 逐首相同，2012 是數位上架日。
+- **試聽第四輪重找**：第二輪藝人目錄 155 組找到 59 張，網頁搜尋 2 張。合併出 pv-134～135（57 題），已送審。
+- Spotify sp-076（1 題）、sp-077（古典 retro 3 題）已送審。
+
+## Spotify 第三十波 3 張（12-23 14:06 UTC）
+- **sp-076～077**（4 題）：通過 3，都是古典 retro，判定為同一錄音。
+  - George Benjamin《Written on Skin》：作曲家自己指揮的 2013 Nimbus 版，16 軌。
+  - Attacca Quartet《Orange》：專輯層掛作曲家名。
+  - Morlot《Become Ocean》：單軌全曲。
+  - 否決：Lucho Bermúdez 2019《Por Siempre, Vol. 4》精選。這張卡四個 Spotify 候選都已否決，等 API 重找。
+- **第三十波**：寫入 **3**，讀回 3/3，**累計 4,979**。
+- sp-mb-artists：14:06 時 260/2,706、命中 87。
+
+## Spotify 自動連結全面稽核結果（w9 起 270 張）與處置（12-23 14:14 UTC）
+- **結果**：judge 接受 269，反方推翻 2，最後通過 267，不通過 3（1.1%）。與 05:00 抽查的 1% 同一水準。
+- **處置**：記在 `sp-audit-fix2.json`，執行紀錄 `sp-audit-fix2-log.json` 含寫入前的值、可還原。寫入後隔 90 秒讀回，三張都對。
+  - **Django Reinhardt《The Great Artistry of Django Reinhardt》（1953）→ 換連結**
+    - w26 經 ListenBrainz 連到 2006 版 17 軌：1953 Clef 原盤 8 首，後面混入 9 首 1937–49 舊錄音。是公版合輯，同 MJQ《Django》前例。
+    - 主線抓 ListenBrainz 對到的另外 6 個曲目 ID 的公開曲目頁，追到 2010 版 `1MVDnoyB7FvuxoVW0raJkU`：恰好原盤 8 首（Nuages … Manoir de mes rêves），台灣可播。已改連。
+  - **Jerry Butler《He Will Break Your Heart》（1960）→ 撤連結**
+    - w14 從藝人頁連到的同名 15 軌標 1960，但收〈Moon River〉〈Make It Easy on Yourself〉〈I Stand Accused〉等 1961–65 年歌，是精選。
+    - KV 原本無鍵，封面是 w14 寫的精選封面 → 改回上架時的 CAA 原版封面（`batch-progress/c96/covers.json`）。
+    - 他在截斷名單上，12-24 起 API 列目錄時再找原盤。
+  - **Abdel Halim Hafez《Ya Malekan Kalby》（1973）→ 主線改判保留**
+    - 反方說原 LP 只有一首，這張是 5 軌拼盤。
+    - 但卡片自己的 Apple 試聽來源（843513496，℗1991 Sout El Phan）就是同一張 5 軌版：30.3 分鐘的〈Ya Malekan Kalbi〉＝原 LP 全部內容，另 4 首是同一官方廠牌 CD 的加收曲。屬規則 129 的擴充版，不是公版合輯。
+    - 與 Django 案不同：那張另有只收原盤的版本。撤掉的話，連結會和店內試聽不一致。
+- 兩個撤下的 ID 都記成 `prev:` 主線否決。w31 試跑計畫 0 張，確認不會被配回。
+- **累計**：寫入 4,979 次。稽核撤回共 3 張（05:00 那次撤 2：Orhan Gencebay、Big Bill Broonzy；這次撤 1：Jerry Butler），換連結 1 張（Django）。
+
+## pv-134～135 套用 5 張（12-23 14:24 UTC）
+- **pv-134～135**（第四輪重找，57 題）：通過 5、否決 52。主線查 Apple 曲序，選曲都在原盤範圍內：
+  - J.J. Johnson《The Eminent Jay Jay Johnson, Vol. 1》：公版重發 9 軌，1953 年與 Clifford Brown 那場。選曲〈Capri〉是第 1 軌正式版，替代版在第 7 軌。
+  - Szeryng／Monteux／倫敦交響《Brahms: Violin Concerto》：1958 錄音的公版重發。第一樂章 22:00，與 Doráti、Haitink 版都不同。
+  - Boulez／Pilarczyk《Pierrot lunaire》：1961–62 Domaine Musical 那份錄音的 BnF 轉錄。
+  - Extreme Noise Terror《A Holocaust in Your Head》：2022 Back on Black「Original Holocaust」，1989 原錄音、不是 2011 改版。選曲〈Raping the Earth〉是第 4 軌，在原盤範圍內。
+  - Django Reinhardt《on Vogue – Complete Edition》：卡片本身就是 Sony 2012 8 碟 139 軌箱盒，同一產品，所以不算規則 129 的箱盒例外。
+  - pv-check 全過。matched＝runtime＝**20,244**；沒試聽狀態行比 main 少 3。
+- **第五輪重找**已在背景跑：151 組、171 張，網頁搜尋 3 張。每輪都換到下一個沒被否決的候選，命中率 r3 6%、r4 9%，跑到某一輪 0 通過為止。
+
+## Spotify 第三十一波 14 張（12-23 14:29 UTC）
+- **sp-crawl7h**：sp-mb-artists 到 370/2,706（命中 138）。新比對 98 張，命中 17。
+- **第三十一波**：計畫 14，全部是藝人頁 exact。主線逐張看 Spotify 曲目，都是原盤：
+  - Ian & Sylvia《Four Strong Winds》：2006 Vanguard 再發，原 LP 曲序在前、多 2 首。
+  - George Coleman《Amsterdam After Dark》：1989 Timeless CD，原盤 6 首。
+  - Crown Heights Affair《Dreaming a Dream》：擴充版，多收 disco／12 吋版。
+  - Brenda Holloway、Freda Payne、Jones Girls：原盤曲目。
+  - 寫入 **14**，讀回 14/14，**累計 4,993**。
+- 近似題 15 題出 sp-078、古典 retro 1 題出 sp-079，已送審。
+
+## sp-078～079 審核＋第三十二波（12-23 14:42 UTC）
+- **sp-078～079**：16 題，通過 13、否決 3。
+  - 否決：
+    - Kudsi Erguner《Sufi Music of Turkey》：Spotify 那張是 Süleyman 名下 1988 年 16 軌，另一張。
+    - Santa Esmeralda：2000 年 3 軌單曲。
+    - David Lang《the little match girl passion》：2023 合輯版，搭了 just／let me come in／Shelter，不是 2009 Harmonia Mundi 原盤。
+  - 通過的多是改名或拼法不同：
+    - T. P. Orchestre Poly-Rythmo、Joyce Moreno、Alim Qasımov、Garnet Silk
+    - the Garifuna Collective、The Halluci Nation、REBECCA
+    - Zhao Chuan＝趙傳、Bobby Chen＝陳昇、Cheer Chen＝陳綺貞
+  - 也有原盤擴充再發：Steve Goodman 1999 版前 12 軌＝1971 原盤；Meat Beat Manifesto 2010 重製。
+- **ALICE《ALICE VII》主線改連原版**：審核通過的是 2024「+6 / Remastered」，反方提到 Spotify 另有 1979-06-05 原版「アリス VII」`5HrJsHRstoLwH5q2TlYTTD`。主線抓公開頁核對：11 軌、台灣可播、184 區，曲目對得上。改連原版（`sp-manual-w32.json`），+6 版記成 `prev:` 否決。
+- **第三十二波**：寫入 12，再加 ALICE 原版 1，讀回 **13/13**。**累計 5,005**（12＋w1–w31；ALICE 那筆走 fix 腳本，不計入 applied）。
+
+## Spotify 第三十三波 5 張（12-23 14:47 UTC）
+- **sp-crawl7i**：比對 56 張，命中 7。
+- **第三十三波**：計畫 5 張，全寫入，讀回 5/5，**累計 5,010**。
+- **年份差 7 年的一張**：Soweto Gospel Choir《Blessed》，卡片 2005，Spotify 標 2012、21 軌。主線比對過曲目：
+  - 卡片的 Apple 試聽來源是 1565474661（℗2005 Shanachie，18 軌）。
+  - 18 首裡有 16 首也在 Spotify 這張。Spotify 少〈Shewane〉〈A Place In Heaven〉〈Oh Happy Day〉，多〈Thula Mama〉〈Halleluja Hosanna〉〈Celebrate〉〈Ngingowakho〉〈La Palome〉，曲序也不同。
+  - **裁定：收。** 同團、同名、核心曲目相同，看起來是同一張專輯的另一個地區版，不是合輯。Spotify 上也只有這一張《Blessed》。
+- **Frank Loesser《Guys and Dolls》**：Spotify 那張是 2026 年 57 軌合輯，標成 compilation-type，已送審。
+- **古典回審**：1 題，累積到下一批再一起送。
+
+## pv-136（第五輪重找）套用 3 張＋Spotify 近似盤名稽核開跑（12-23 14:57 UTC）
+- **pv-136**：第五輪重找 151 組找到 32 張，網頁搜尋 1。出 32 題，通過 3：
+  - Philip Glass《Einstein on the Beach》：℗1979 Sony，Riesman 版 14 段全本。
+  - Gucci Mane《The State vs. Radric Davis II》：Apple 盤名漏了 II，但 2013-12-25 發行、17 軌、曲目吻合。
+  - John Williams《Rodrigo: Concierto de Aranjuez》：1965 Ormandy＋1967 Groves 併錄。
+    - 選曲是〈Fantasia para un gentilhombre〉，不是〈Adagio〉。依店主「播該專輯最紅那首」的規則照 Apple 熱門星號走，不另改。
+  - pv-check 全過，matched＝runtime＝**20,247**。三張都不在狀態行裡，「沒試聽」行數仍是 2,656。
+- 第五輪產出只剩 9%，第六輪大概只剩個位數。藝人目錄這條路先停，改做下面的 Spotify 近似盤名。
+- **Spotify 近似盤名稽核**（新工具 `sp-nearmiss.mjs`）：
+  - **為什麼做**：有 3,525 張缺口卡的藝人有 Spotify ID、藝人頁也抓了，但盤名寫法不同，`titleMatch` 不放行、爬蟲也不驗。例如 Whisky／Whiskey、Calendar／Calender、Revisited／Revisted、詞序顛倒、作曲家前綴。
+  - **怎麼找**：用字元 bigram Dice 相似度 ≥0.6 篩出 **301 張**。先濾掉兩類：
+    - 卷號或續集號不同：Vol. 1／2、II／無、No. 5／6、Water World 3。年份數字不算；「1」與「沒標號」視為相容。
+    - 泰文、希伯來文：正規化後是空字串，無從比。
+  - **怎麼上線**：`rv-items.mjs sp` 新增一段，把這些出成審核題（flags `nearmiss-title <相似度>`、via `nearmiss`）。審核通過後 sp-apply 以 `review-nearmiss` 寫入，**不自動寫**。
+  - 為此 `sp-crawl.mjs` 每次執行會多存一份 `sp-artist-ids-all.json`（藝人→ID 對照），流程本身不變。
+- 公開專輯頁的「More by」：同一位藝人每個專輯頁都是同一組 10 張熱門（伍佰五頁實測相同），沿著它往下爬也展不開目錄。
+
+## 近似盤名審核 sp-080～088 結果＋第三十四波 101 張（12-23 15:33 UTC）
+- **sp-080～088**：297 題。judge 接受 148，反方推翻 7，最後通過 141。
+  - 近似盤名 284 題：通過 130（46%）、否決 154。
+  - 藝人名 10 題：通過 9。
+  - 審核點名 1 題：通過。
+  - 古典回審 1 題（Wicked 十週年豪華版，前 19 軌＝2003 原卡司錄音）：通過。
+  - Frank Loesser《Guys and Dolls》2026 年 57 軌合輯：否決。
+- **近似盤名通過的典型**：
+  - 拼字差：Whisky／Whiskey、Calendar／Calender、Revisited／Revisted、Midnite／Midnight、Stricly、Women's／Woman's、VITAMIN／Vitamine
+  - 詞序或前綴：Omara Portuondo、Hollie Cook、Cowboy Junkies Nomad Series Vol.4、Bud Powell Vol. 3: Bud!、Tony Scott〈…And Other Joys〉全名
+  - 原盤加收再發：ザ・モップス＋2、四人囃子 一触即発＋2、Aril Brikha Revisited（前 12 軌＝原盤）、Kenny Burrell Five Spot Complete Masters（前 5 軌＝原 LP）、The Coup《Steal This Double Album》（前 16 軌＝原盤，第二碟一段現場）
+  - 原文或譯名：Syrius《Az ördög álarcosbálja》、강태환《소리》＝Sorefa
+- **主線抽查**：逐張看了年份差 ≥3 的 28 張，以及合輯、EP、標「Mixed Tracks」的幾張的曲目，都對得上審核理由。
+  - Jimmy Witherspoon：原盤本來就是 5 首，Spotify 因長度標成 EP。
+  - Ash Ra Tempel：同一錄音切段上架。
+  - 笠井紀美子：卡片本身就是ヤマハホール現場盤。
+  - Franco 週年第二冊：卡片就是 Vol. 2。
+  - 同一個 Spotify ID 沒有對到兩張卡。
+- **第三十四波**：計畫 102 張。
+  - 組成：近似盤名 89、藝人名 6、藝人頁 exact 6、審核點名 1（ALICE VII 原版，與 14:41 手寫的同一個 ID，重寫一次無害）。
+  - 寫入 101。另 1 張正式站已補同一個 ID，不計入。讀回 101/101，**累計 5,111**。
+- **古典卡 44 張**：近似盤名審核通過，但古典卡只認「同一次錄音」的古典規則回審，`sp-classical-retro` 已出題（sp-092～093）。
+- **下一批**（sp-089～093）：重跑 `sp-nearmiss`（加入專輯頁 More-by 池、每卡前三名）出近似盤名第二輪 90 題、古典回審 44、版本後綴 2（Dragon、Gregory Isaacs），共 138 題，已送審。
+
+## sp-089～093 審核＋第三十五波 70 張（12-23 16:07 UTC）
+- **sp-089～093**：138 題。judge 接受 74，反方推翻 1，最後通過 73。
+  - 古典回審 44 題全過。都是作曲家卡、演奏者卡的同一份錄音或其再發，例如：
+    - Furtwängler 1951 拜魯特貝九（盤名註明 1951）
+    - Lipatti 1950 日內瓦圓舞曲
+    - Schnabel 舒伯特全集
+    - Quartetto Italiano 1966 德布西／拉威爾
+  - 近似盤名第二輪 90 題：通過 26。
+  - 版本後綴 2 題：Dragon《Universal Radio》Extended 通過，Gregory Isaacs《Cool Ruler》Deluxe 否決。
+- **作曲家卡**（例如 J.S. Bach《The Goldberg Variations》1741、Caccini、Lili Boulanger）：依 sp3 規則，接受任一正常完整錄音。
+  - Bach 藝人頁上的郭德堡只有一張 2026 年大鍵琴全曲，照收。
+  - 這張卡的 Apple 試聽本來就是 unavailable，不會出現連結與試聽不同錄音的問題。
+- **主線抽查**：
+  - 費玉清《長江水》對到 2026 環球「台版」重製：12 首、同一批錄音，審核理由與曲目相符。
+  - Thomas Köner《Nunatak》：11 首無題曲＝《Nunatak Gongamur》。
+  - フランク永井「第１集」：12 首與 1964 年 SJV-1 原盤同序。
+  - 沒有重複的 ID。
+- **第三十五波**：計畫 70 張，全寫入，讀回 70/70，**累計 5,181**。
+  - 組成：近似盤名 61、藝人名 5、藝人頁 exact 4。
+- **下一批**：近似盤名門檻放到 0.5（`MIN=0.5 node sp-nearmiss.mjs`），出 247 題，多是 0.50～0.65 段。加上古典回審 7、藝人名 3、其他 2，共 259 題（sp-094～101），已送審。
+  - 預期通過率比 0.6 以上那段低。審核是 judge＋反方兩道，錯放率照稽核約 1%。
+
+## sp-094～101 審核＋第三十六波 38 張（12-23 16:33 UTC）
+- **sp-094～101**：259 題。judge 接受 43，反方推翻 2，最後通過 41。
+  - 近似盤名（0.50～0.65 段為主）247 題：通過 30（12%），比 0.6 以上那段（46%）低很多，照預期。
+  - 古典回審 7 題全過。
+  - 藝人名 3 題：通過 2。
+- **主線抽查**：
+  - Shape of the Rain 豪華版 61 軌：前 10 首＝1971 Neon 原盤曲序，後面是加收曲。依規則 129「同一張的擴充版」收。
+  - つのだひろと体力バンド《サマー・サンバ》：Spotify 標成單曲，但兩軌各 27～30 分鐘，就是 1979 年 Aketa's Disk 原盤一面一首。收。
+  - Ronnie Foster 與 Bobbi Humphrey 的《Live at Montreux》：各自對到 Blue Note 1973 蒙特勒系列中自己那張，ID 不同。
+  - The Meditations《Message from》：盤名被截，9 首＝首張原盤曲序。
+- **第三十六波**：計畫 38，全寫入，讀回 38/38，**累計 5,219**。
+- **下一批 sp-102～104**：84 題，已送審。
+  - 近似盤名第三輪：前兩名被否決的卡改問第三名，另加 sp-listings 新來的候選。
+  - 古典回審 8、藝人名 4、自題年份差 1（初山博《スマイル》）。
+  - 近似盤名池已經快見底。這輪通過率如果再降到個位數，就停在這裡，等 12-24 API 列完被截斷藝人的完整目錄再跑一次。
+
+## sp-102～104 審核＋第三十七波 25 張（12-23 16:59 UTC）
+- **sp-102～104**：84 題。judge 接受 23，反方推翻 2，最後通過 21。
+  - 近似盤名第三輪 70 題只過 7（10%）。照 16:33 的約定，近似盤名到此停，等 12-24 API 列完被截斷藝人的完整目錄再跑。
+  - 古典回審 8、藝人名 4、審核點名 1、自題年份差 1（初山博《スマイル》2019 復刻）全過。
+- **主線抽查**：
+  - Queen《Queen》→《Queen I (2024 Mix)》：2024 年用原始多軌重新混音的官方版，原 10 首同序，另補回〈Mad the Swine〉。反方查到 2011 舊版 ID 已沒有可播市場，收。
+  - Kleiber《費加洛》33 軌：曲目註明 Basilio 由 Murray Dickie 演唱，與 1955 Decca 卡司相符，是全劇不是選段，收。
+  - Furtwängler《指環》RAI 1953：Warner 2022 版 310 軌，與試聽已核可的版本同一張，收。
+- **第三十七波**：計畫 26，寫入 25，正式站已補 1，讀回 25/25，**累計 5,244**。
+
+## Spotify 第三十八～四十波 26 張（12-23 18:31 UTC 前）
+
+- w38（18:00 UTC 前）：公開頁第 7o 輪 8 張，逐張核對曲目後寫入，讀回 8/8。
+- w39（18:13 UTC）：公開頁第 7p 輪 6 張（Captain Beefheart《Doc at the Radar Station》、Bob Dorough《Too Much Coffee Man》、George Robert《Wingspan》、
+  Arturo O'Farrill《Legacies》、Blue Lab Beats《Blue Eclipse》、Sunaga t Experience《STE》），曲目逐張對過，讀回 6/6。
+- w40（18:29 UTC）：sp-105／106 審核 23 題（judge＋反方）收 12、反方推翻 2。主線逐張過目，12 張都留：
+  小林幸子《おもいで酒》、Nina Hagen Band 同名作（Spotify 掛名 Nina Hagen）、柴田聡子《Your Favorite Things》、石橋英子《Antigone》、黃宇寒《有時有日》
+  （數位版 2019-12、卡片寫 CD 年 2020）、煙雨飄渺《霧島》、Vast & Hazy《求救訊號》、しばたはつみ《Singer Lady》（2025 重製）、
+  Donald Byrd《At the Half Note Cafe, Vol. 1》（2015 重製、單獨的第一集）、Parris Mitchell《Life in the Underground》（2012 數位重發被標成合輯，曲序同原盤）、
+  Tiao Phün Muang《Laos》、Charles Munch《Saint-Saëns: Symphony no. 3》（古典，四軌單曲版＝1959 RCA）。
+  擋得好的：蘇打綠《蘇打綠》→ Spotify 那張是 2024《夏／狂熱（蘇打綠版）》重錄；Art Blakey《Meet You at the Jazz Corner》→ 第一、二集合併版（二合一）。
+  讀回第一次 11/12（Donald Byrd 還沒到），45 秒後 12/12。**累計 5,270 張（w1–w40）**。
+
+## Apple 試聽：骰子比對第二輪（identify-dice --pass=2，12-23 19:48 UTC 跑完）
+
+- 2,361 張跑完中 23 張（iTunes 查 8,815 次、403 零次）。`--merge` 併入 23 列（17 列取代舊列、舊列封存）。
+- `rv-items pv` 出 21 題（pv-143；這次掃描另略過 309 列明顯不符的候選，不出題），照 v4 規則送審（wf_cb1403b8-ef6）。
+- **pv-143 審完（20:06 UTC 收）**：收 5、反方推翻 0、退 16。主線逐張看過，5 張都留：
+  Maynard Ferguson《M.F. Horn》＝Apple《M.F. Horn, Volume 1》（6 軌，後來出續作才補編號）；Pierre Akendengué《Africa Obota》＝Apple JP《Afrika obota》單張 9 軌；
+  T-Bone Walker《I Get So Weary》＝Oldays 復刻《I Get So Warry》（盤名錯字；16 軌＝原盤 12＋加收 4，pv-plan 挑的〈Here in the Dark〉是第 1 軌、在原盤段）；
+  Lee Konitz《Plays With the Gerry Mulligan Quartet》＝同批 1953 錄音的公版重發；The Great Jazz Trio《Direct From L.A.》＝Apple 標成 EP 的 4 首直刻盤。
+  退的 16 張以「作品卡不替它挑錄音」（Bolero、平均律、Dohnányi）與「不同錄音／不同作品」為主，都該退。
+- pv-plan → pv-apply（20:07 UTC 前）：Apple 索引 20,279 → **20,284**；狀態行再拿掉 3 行（共 23）；YouTube 索引裡 2 張改由 Apple 播（pruned 2）→ **795 張**、狀態行 youtube 691。
+  pv-check 不變量全 0、previewHead 40/40、youtubeWithApple 0。
+
+## Spotify 第四十一～四十四波 17 張（12-23 19:29 UTC 前）
+
+- w41（18:34 UTC）：公開頁第 7q 輪只多 1 張：Integrity《In Contrast of Sin》（1990、8 軌，含兩首 demo 加收曲，同一張的擴充版）。
+- w42（19:09 UTC）：蘇芮《蘇芮專輯》→《搭錯車(電影原聲大碟)》，主線審核題 sp-107（理由見 YouTube 節第三批）。
+- w43（19:26 UTC）：公開頁第 7r 輪（MusicBrainz 藝人 ID 查到 1,750/2,706 時跑，這輪查了 41 張卡）中 15 張，14 張盤名、年份完全相同，曲目逐張對過。
+- w44（19:28 UTC）：剩下 1 張 Pata Negra《Blues de la frontera》→《Blues de la Frontera (Remasterizada)》被規則送審，主線看曲目：
+  9 軌（〈Bodas de Sangre〉〈Pasa la Vida〉〈Camarón〉〈Lunático〉…）就是 1987 原盤，Remasterizada 只是重新母帶，收（sp-108）。
+- 四波讀回 1/1、1/1、14/14、1/1。**累計 5,287 張（w1–w44）**。
+- w45（20:14 UTC）：`sp-crawl`（log 7s，MusicBrainz 藝人 ID 又多了一批）做完 28 張、命中 8；sp-apply 寫 6 張
+  （Motherjane《Maktub》、BrandNew Sunset《Welcome Home》、Lomosonic《Anti-Gravity》、Silent Scream《Lost and Found》、The Caulfield Cult《Cult》、Jazzyfact《Lifes Like》，曲目逐張看過），
+  讀回 6/6，累計 5,293 張（w1–w45）。另 2 張 Spotify 標「合輯」類型的（José Mercé《Aire》、Exists《Exist》）送審，
+  和 `rv-items sp` 同時撈出的 13 張藝人名寫法不同的（鳴瀬喜博＝Yoshihiro Naruse 之類）一起出 sp-109（15 題，wf_2e9a319a-b0e）。
+- **sp-109 審完（20:29 UTC 收）**：收 15、反方推翻 0。主線逐張看過都成立：藝人名只差語言或舊團名（Rock Machine＝Indus Creed 改名前）、
+  Spotify 類型標錯（松風鉱一 6 首整張 LP 標 SINGLE、Cecil Taylor 整場切兩段標 SINGLE、José Mercé／Exists 原盤數位重發標合輯——曲序與原盤相同）；
+  Fat Jon《Wave Motion》數位版 12 首（反方說原盤 14 首中對上 12 首，是同一張少兩首）、Melingo 多一首 remix，都還是那張。
+- w46（20:29 UTC）：sp-109 的 15 張寫入 KV，讀回 15/15，累計 5,308 張（w1–w46）。
+- w47（20:32 UTC）：`sp-crawl`（log 7t）做完 16 張、命中 8；寫 6 張（Rita Marley《Who Feels It Knows It》、Tarnation《Gentle Creatures》、Faru《Through Darkness Comes Light》、
+  Psyche《Unveiling the Secret》、Eric Lau《New Territories》、Dirty Beaches《Stateless》），20:33 第一次讀回 Dirty Beaches 還沒到（寫入後不到一分鐘），20:34 再讀 6/6。
+- w48（20:33 UTC）：Gabriels《Angels & Queens》（2022）被規則送審的是 2023 年 26 軌《(Deluxe)》；卡片 Apple 對應是《Angels & Queens – Part I》，
+  主線改接 Spotify 的《Angels & Queens - Part I》（2022-09-30、7 軌；sp-110，via main-line）。先前 sp-018 退的同名 1 軌單曲封存成 prev。讀回 1/1。
+  累計 5,315 張（w1–w48）。
+- w49（20:45 UTC）：`sp-crawl`（log 7u）做完 10 張、命中 3；寫 Damon Wild《Colortheory》、Monophonics《Sage Motel》，
+  加 Jim Williams《Possessor》（規則送審的「(Original Motion Picture Soundtrack)」後綴；卡片 Apple 對應就是同名原聲帶，主線收，sp-111 via main-line）。
+  讀回 3/3。**累計 5,318 張（w1–w49）**。
+
+## YouTube 試聽：沒有 Apple 試聽的卡改掛 YouTube Music（12-23 17:29 UTC 起）
+
+店主：「然後確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」。
+
+**範圍**：3,046 張（狀態 unavailable 2,581＋地圖未配上 197＋YT 固定連結但沒有 Apple 試聽 234＋三盲鼠 disabled 33＋override 1）。
+三盲鼠 2026-07-22 店主曾指示「維持不處理試聽」；這次「所有專輯」優先，但三盲鼠一律送審（tbm-disabled 旗標），不直接收。
+
+**來源＝之前的方式本身**：正式站 Worker `/yt-music-link`（07-18 起：OLAK 官方專輯清單 → ≥20 分鐘 Full Album 影片；最紅那首＝Data API 依觀看數）。
+- 17:03～17:07 UTC 實測：這台容器（GCP 美國出口）直接搜 music.youtube.com，五次重試同一查詢都拿到沒有專輯列的降級頁；
+  watch 頁回 LOGIN_REQUIRED（「確認你不是機器人」）；播放清單頁時而整張藏起（同一清單同一分鐘內一次 6 首一次 0 首）。
+  ＝被 YouTube 當機器人。**不繞過**，改打 Worker（從 Cloudflare 搜，結果快取 30 天，也順便替前台預熱）。
+- 更正 12-23 稍早的判斷：「播放清單頁不帶 gl=TW 會把整張藏起來、帶了就看得到」是錯的，是上面那個機器人降級的隨機結果，跟 gl 無關。
+- Worker 間隔 2.5 秒、併發 2；每找到一張清單用 1 單位 Data API（videos.list），全跑約 1,500 單位，佔每日 10,000 的 15%，不影響正式站。
+- 本機只另打 oEmbed（官方公開端點）確認最紅那首存在、可嵌入、頻道名；Spotify 對照組讀 KV 現值＋公開專輯頁，不花 Spotify API 額度。
+
+**Worker 的比對太寬，收不收由本機 yt-classify.mjs 決定**（試跑 217 張看到的錯配）：
+自我同名卡配到 Best Of（Supertramp、Caravan、Jacques Dutronc）、別張（Björk→Post、Panda Bear→A ? of WHEN、Drunks with Guns→Second Verses）；
+「Songs by Sinatra」→「Christmas Songs by Sinatra」；Spinetta《Artaud》→「Presentación ARTAUD (En Vivo…)」現場版；
+KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「Colours Revisited」；二合一清單的最紅那首來自另一張（Dead Kennedys 的 Nazi Punks Fuck Off）。
+- 直接退：候選標題比卡名多出 live／en vivo／ao vivo／concert／sessions、精選字樣（best of／hits／collection／selection…）、
+  重錄／Revisited／Director's Cut、remix／instrumental、Christmas 等；類型是 Single 而卡不是；二合一而最紅那首不在 Spotify 那張的曲目裡；
+  整張影片標題拿掉一次藝人名後找不到盤名（擋自我同名配錯）。
+- 直接收：Worker 專輯清單、盤名同名或只差版本字樣、藝人對上（含 artist-romanization 別名與「X - Topic」頻道）、類型 Album、
+  沒有其他旗標、年份差 ≤1——年份差較大時要「最紅那首確實在 Spotify 那張的曲目裡」才放行（重發版）。
+  7 月店主覆核過的固定連結：只要不是自我同名、沒有標題對不上或版本字樣就收（年份差視為重發）。
+- 其餘送審（judge＋反方，40 題一批，不用網搜）。最紅那首的曲名對 Spotify 曲目時，文字系統不同（Spotify 公開頁給片假名）就不算數，
+  古典曲名的「作曲家：」前綴先拿掉（Pärt: Spiegel im Spiegel）。
+
+**播放器（dip-player.js v=59）**：
+- 新索引 `data/youtube-preview-runtime-v1.json`（鍵同 Apple 索引；值＝[清單 ID, 最紅那首 ID, 秒數, 曲名]，整張影片第 1 欄空）。
+- 順序：固定 Apple 檔 → Apple 索引 → YouTube 索引（不再即時搜 Apple；這些卡都查過）→ 兩份都沒有的舊卡照舊即時查 Apple。
+  YT 固定連結的卡：Apple 索引有就播 Apple，沒有就播 YouTube（同清單借索引的最紅那首，不同清單照固定連結從第一首播）。
+- 7 月 23 日「YT 卡一律靜音」的原因是 iframe 音量控不了、沒有淡入淡出（07-21 iPhone 實機）。店主這次明說要掛 YT，所以恢復播放；
+  桌機有淡入淡出，iPhone 沒有、而且每次造訪第一次要點一下解鎖（代碼 Y2，提示「再點一次」）。對戰／Roguelike（itunes-only）照舊不播。
+- 一律只播 30 秒（沒有最紅那首的清單也是 30 秒就停），與 Apple 試聽同長。
+- 狀態檔新值 `"youtube"`：前台照常顯示試聽鈕；對戰／Roguelike 跳過；唱片櫃預抓不做即時查。pv-apply 每次重建狀態檔後會重新套上，
+  Apple 之後配上的卡自動拿掉（Apple 優先）。verify-album-onboarding 把 youtube 視同已處理 unavailable／disabled。
+- 無頭測試 yt-player-test.mjs（Chromium＋假 YouTube API）15/15。
+- **17:30～17:38 UTC 主線自查補的**：
+  - YT 固定連結卡只在 YouTube 索引收錄（複驗通過）時才播；複驗退掉的固定連結照舊靜音（YT-MUTED）。
+    例：Claudio Arrau《Beethoven: Piano Sonatas》的固定清單是 2020 年 Urania 六首選輯（審核員指出）——這種不能因為「店主 7 月釘過」就放行。
+  - `unlock()` 沒指定 youtube 時才順手解鎖 YouTube；對戰／Roguelike 明寫 `youtube:false`，一律不碰（測試覆蓋）。
+  - 唱片櫃預抓遇到 "youtube" 卡：不做即時查詢，只在背景建 YouTube 播放器（iPhone 第一下就解鎖得到）。選歌結果頁補 Y2「再按一次」提示。
+  - 頻率光譜頁（dip-tune-fly）不改：它靠小表裡的 Apple 直連網址即時出聲，YouTube 卡照舊當沒有試聽。星圖電台（dip-tune）會播 YouTube（桌機有淡入淡出）。
+  - Apple 管線的檢查同步改：`gapset` 把 "youtube" 當成仍缺 Apple（之後配上 Apple 就換回 Apple）；`pv-check` 的 dropped 不把
+    unavailable→youtube 算成誤刪，另加 `youtubeWithApple`（必須 0）；`inventory` 把 youtube 算進 status-unavail。
+  - 找不到的卡：第一輪跑完 15 分鐘以上補問一次（`--retry-none`），再用 artist-romanization 的羅馬字藝人名問一次（`--alias`；17:38 時 188 張找不到裡 32 張有別名）。
+    比對規則不變，只換查詢字串。
+    18:21 UTC 再加一道 `--spname`：還是找不到、卡片已連上 Spotify、而 Spotify 上的藝人名或盤名寫法不同的，改用 Spotify 的寫法問
+    （YouTube Music 與 Spotify 多半吃同一份發行商資料；例：Charlie Parker → Charlie Parker Quintet、Fela Ransome-Kuti and the Africa '70 → Fela Kuti、
+    今田勝カルテット《Now!!》→ 今田　勝四重奏団《ナウ!!》）。18:20 時找不到的 835 張裡只有 45 張連上 Spotify、32 張寫法不同——缺口卡多半 Spotify 也沒有。
+- **批 1 審核（yt-001～004，121 題，wf_eb1d6ea1-fbf）**：收 100、退 21、反方推翻 0。主線逐題看過 100 個收的，都留：
+  - Terry Riley《In C》《Cadenza on the Night Plain》最紅那首來自「Garrett Mendelow - Topic」頻道——曲長、曲名都對得上，收。
+  - Ed Sheeran《+》是樂迷上傳的整張影片（50:00）；Coil《ANS》是標「bootleg」的同一份錄音上傳；
+    Flipper's Guitar 是樂迷自製的重製版音檔；Coil《The Angelic Conversation》是店主 7 月釘的使用者清單——都是同一份錄音，收。
+  - 退的 21 張裡有 5 張是**店主 7 月釘的 YouTube 固定連結本身就錯**（album_overrides，雲端寫不了，留給店主改）：
+    Claudio Arrau《Beethoven: Piano Sonatas》（Urania 2020 六首選輯）、George Lewis（同名不同人）、Jean-Claude Vannier（2025 年曼陀林新專輯）、
+    Steve Lacy《Dreams》（套裝盒）、Zoot Sims《Zoot Sims in Paris》（審核員無法確認）。這五張照舊 YT-MUTED。
+- **程式碼審查（wf_a6d0d630-f00，資料管線＋頁面整合兩組，反方複驗）抓到、18:10 UTC 前已修的**：
+  - 固定連結鍵：album_overrides 的文件 ID 斜線換連字號，`yt-resolve`／`yt-build`／`gapset` 原本直接拼 `artist|album`，
+    23 張含斜線的固定卡（Pat Metheny《80/81》、Kempff《Schumann: Kreisleriana / Fantasie》…）被當成沒釘。改鍵後這 23 張用固定連結重解（`--redo=yt-redo-slash.json`，resume.sh 已接）。
+  - 狀態退回：轉成 "youtube" 前的原值記在 `yt-status-prev.json`，退回時照原樣（三盲鼠回 disabled、原本沒有狀態行的就刪行），不再一律寫 unavailable。
+    三盲鼠重解時沿用 disabled 原因（狀態改成 youtube 後 gapset 會當一般缺口，tbm-disabled 旗標不能因此掉）。
+  - 分類規則收緊：固定連結的標題只要不是「完全相同／只差版本字樣」就送審（`pinned-adds-live` 等版本字樣、`pinned-title-unknown`），不再因為店主釘過就直接收；
+    古典卡（seed 類型含 classical）一律送審（同 pv-risk：同一位演奏家同曲目常有好幾次錄音）；年份差只放行「YouTube 那張比卡片晚」且非古典；
+    「(2010 Version)」這種年份與卡片差兩年以上的版本字樣、「New Version」算重錄（同年的「(1985 Version)」不算，Cadenza 那張照收）；
+    二合一另認分號「A; B」；現場字樣補 ライヴ／実況／现场／演唱会／实况；藝人層級只認「頻道名完全相符」，部分相符（Beyond→「Beyond Bps」）要審。
+  - 審核退過的列，規則改了變成 auto 也不收；審核結論綁定當時審的來源（`u`），來源換了（重解、固定鍵修正）就重審。
+  - 18:20 UTC 前再收緊（反方複驗指出 18:02 那版仍漏）：重錄版的曲名照舊，「最紅那首在 Spotify 那張的曲目裡」擋不住——
+    Chrisye《Badai Pasti Berlalu》1977 卡配到 1999 年同名專輯（應是 Erwin Gutawa 重錄版）就這樣成了 auto。
+    改為：年份差只在 **1～10 年**內放行（再久一律送審，審核員認得出知名重錄）；最紅那首曲名帶「(Re-Recorded)」「Re-recording」「(Taylor's Version)」「(New Version)」也送審。
+    auto 49 → 38，索引 148 → 137 張（退出的 11 張轉送審，不是退件）；狀態行照 `yt-status-prev.json` 還原（unavailable 7 張、刪行 4 張）。
+  - 播放器：`unlock()` 只在真的手勢裡解鎖 YouTube（index 的抽卡流程會在 await 之後、手勢外呼叫，那時起播既解不了 iOS 的鎖、又會搶桌機音訊焦點）；
+    解鎖沒真的起播就允許下次手勢再試。對戰／Roguelike 的出牌 `unlock({youtube:false})`、預熱 `warmAlbum({prefer:'itunes-only'})`，完全不碰 YouTube。
+  - 狀態 "youtube" 的卡在播放器端視同固定來源：YouTube 索引一時載不到也不退回即時 Apple 搜尋（只會配到別張），回 S11；`warmAlbum` 遇到這類卡不做即時 Apple 查詢與下載
+    （index 抽卡時的預熱原本只排除 unavailable／disabled）。
+  - Apple 優先的保證：播放器的 Apple 索引 1.2 秒內沒載完時會先查 YouTube 索引，所以 **YouTube 索引本身不收 Apple 有的卡**——`yt-build` 建檔時排除，
+    `pv-apply` 每次套用後再 `pruneYoutubeMap()` 拿掉 Apple 新配上的卡。
+  - 改藝人名的六處連動清單（scripts/apply-pub-fix-cards.mjs）補第 7 處：YouTube 索引（改名後重跑 yt-build）。
+  - 無頭測試加到 20 題（狀態 youtube 索引沒收→S11 不即時查、youtube 卡預熱不查 Apple、iPhone 手勢外 unlock 不解鎖），20/20 通過。
+  - 播放器第三組（18:17 UTC 前修）：
+    - 被取代的 YouTube 請求 6 秒逾時後會對共用的 iframe 送暫停，把新請求正在播的那首停掉 → 失敗收尾只在仍是當前請求時才動 iframe。
+    - 桌機／Android 不必解鎖就能播；播放中再點任何東西（unlock）會被當成「解鎖」：起播 160 ms 後暫停，把正在播的試聽停掉
+      → iframe 已在播就只記成已解鎖、不動它；試聽真的起播也記成已解鎖。
+    - 沒有最紅那首的清單（從第一首播）和 YT 固定連結唯一的 30 秒截止綁在請求編號上，之後的請求若在起播前就失敗（S11、YT-MUTED）會一路播下去
+      → 30 秒收尾改綁 YouTube 換曲代號（youtubeGeneration）。
+    - iframe 被外部停掉（別的 App 拿走音訊焦點、按了 iframe 的暫停、播到結尾）狀態仍顯示播放中 → 監聽 onStateChange，400 ms 後確認仍停著就收成 stopped；
+      **頁面在背景時被停＝被系統中斷，比照 Apple 試聽撤回自動播放**（11-05 店主「換回網頁時串流就停了」那條規則，YouTube 也要守）。前景被停只收狀態、不撤回。
+    - iPhone 上 YouTube API／播放器建不起來時會永遠回 Y2「再點一次」→ 確定建不起來就回 Y0；API 逾時每個呼叫端都有（原本只有第一個）；
+      索引載入失敗 60 秒內不重抓（原本每次預熱都重抓）。
+    - 不修（既有行為）：Apple 索引載入失敗不重試、1.2 秒逾時當成沒有——YouTube 索引已不收 Apple 有的卡，最壞只是退回原本的即時 Apple 查詢。
+    - 淡出停止（stop fade）期間若有新請求在起播前就失敗，綁請求編號的收尾不會跑，iframe 一直播（iPhone 上連音量都降不下來）→ 淡出結束的暫停也改綁換曲代號。
+      被取代的舊請求不再把 Y0／Y2 寫進新請求的失敗代碼。
+- **第三批審核（yt-009～012，wf_3097421f-2b1，19:05 UTC 收）**：224 題，judge 收 172、反方推翻 3 → 收 169。主線逐張過目：
+  - 推翻的 3 張照反方：RCサクセション《ラプソディー》→《ラプソディー ネイキッド》是 2005 年拿掉疊錄的完整版混音，不是 1980 原 LP；
+    David Murray《Flowers for Albert》93 分鐘影片（原盤 4 首約 40 多分鐘）；The Trees《The Christ Tree》→ 2014《The Trees perform…》曲長不符。
+  - **蘇芮《蘇芮專輯》主線查證後收，而且連帶修了 Apple 與 Spotify**：審核收的是《搭錯車(電影原聲大碟)》，跟 10 月連結稽核、v4 審核「兩張不同」的判法衝突。
+    查證：卡片上線簡介寫明《蘇芮專輯》就是電影《搭錯車》原聲大碟（蘇芮首張，1983 飛碟），英文維基《Su Rui (album)》同；
+    Apple（1442650434）與 Spotify（2AQ337ErV5A0XgMXcYoVwO）那張都是 1983、10 軌，〈一樣的月光〉I／II、〈是否〉、〈請跟我來〉都在。
+    → 先前兩次判錯，原因是把「通稱」與「發行名」當成兩張。pv-verdicts 改 accept（原理由保留在後面），Apple 試聽恢復（挑歌〈一樣的月光 I〉，Apple 星號）；
+    Spotify 以主線審核題 sp-107 寫入（第 42 波，讀回 1/1）。11 月 Spotify 補洞用「蘇芮 蘇芮專輯」搜尋，盤名對不上才漏掉。
+  - Lula Côrtes e Zé Ramalho《Paêbirú》→《Paêbirú (Produção 1976)》2019：最紅那首是「土」面整面（Trilha de Sumé／Culto à Terra／Bailado das Muscarias），
+    三段曲名就是已連 Spotify（2003，拆成 14 軌）的前三軌，盤名、藝人相同，收（2019 這版把「土」面三段合成一軌）。
+  - 其餘收的看過沒有疑點；二合一（William Bell、Joe Tex、The Emotions、Swans、Chrome、Irène Schweizer、Ruhi Su ×2、Maitreya Kali、Clark Sisters、Karajan、de Peyer）
+    最紅那首都在卡片那半張。
+- **第二批審核（yt-005～008，wf_9a028160-952，19:19 UTC 收）**：224 題，judge 收 114、反方推翻 7 → 收 107；退 80、存疑 30。主線逐張過目，107 張都留。
+  - 推翻的 7 張照反方，其中 4 張是同一個道理：**專輯對、但最紅那首不是卡片那首曲子**（Vengerov 卡是蕭士塔高維契、最紅的是普羅高菲夫；
+    Capuçon 卡是大提琴協奏曲、清單從小提琴協奏曲第一首播；Järvi 卡是第二號交響曲、最紅的是序曲《Excelsior!》；Nott 卡是《安魂曲》、清單第一首是別人指揮的《漢堡協奏曲》）。
+    比照二合一的規則（試聽要落在卡片那半張）：古典卡以作品命名的，試聽要落在那首作品。
+    另 3 張：Alessandrini 是 1997 年先出的第八冊單張、不是 2006 三碟全集；Barbirolli 馬勒九看不出是 1964 EMI 錄音室版；Arditti《Scelsi Collection, Vol. 5》看不出演奏者。
+  - 收的以店主 7 月釘的古典清單為主（作曲家卡照 v4 規則收任何完整錄音），其餘是整張影片與重發版，沒有疑點。
+- **「找不到」重問（--retry-none）19:55 UTC 主線停掉**：19:38 起跑，重問 418/1,872 張只多找到 1 張（Ananda Shankar《Ananda Shankar and His Music》整張影片，送審）、錯誤 0、被擋 0。
+  Worker 正常回應，「找不到」是真的找不到，不是暫時性失敗；剩下 1,454 張照這比例估計約再中 3～4 張、約 60 分鐘（17 分鐘 418 張），不值得佔住 Worker。
+  直接接 `--alias`（羅馬字藝人名，73 張）→ `--spname` → `--short`。retry log 最後一行寫 `retry-none stopped`，resume.sh 認這行當作跑完（不會重開）。
+  要補跑剩下的：把那行刪掉再跑 resume.sh，或直接 `node yt-resolve.mjs --retry-none --conc=2`。
+- **主解析跑完（19:22 UTC）**：3,046 張找到 1,143、自動 123，127 分鐘。卡名帶斜線的 12 張另外重問（12 張都找到，全數送審）。
+  新題 422 題切成 yt-014～021；yt-013（7 題）一併送。審核提示加兩條（wf 腳本 media-gaps-review-yt3）：
+  (1) **以作品命名的卡，最紅那首（沒有就第一首）要是那首作品的樂章**，不是同張別曲；(2) short-query／spotify-name-query 是用替代寫法查到的，要確認不是只是同名短標題的別張。
+- **yt-013（7 題，wf_07495485-f1a，19:33 UTC 收）**：收 6、反方推翻 0、退 1（St. Christopher《Bacharach》配到 Christopher Scott 1969 年的 Moog 翻奏碟）。主線逐張看過，6 張都留：
+  Stan Tracey《The Return of Captain Adventure》——兩關審核都說是同一場 1975 年 100 Club 錄音的 2006 擴充版，最紅那首〈Captain Adventure〉10:42 對上原盤 B2；
+  Social Tension《It Reminds Me of Macbethia》——兩關都說是 Musea 的二合一、前五軌是完整原盤，最紅那首〈Go On My Way〉是原盤 A1；
+  其餘 4 張是標題寫明藝人與盤名的整張影片（審核代理比對的原盤長度都對得上）。
+- **yt-018～021（198 題，wf_bc139128-f90，19:52 UTC 收）**：judge 收 174、反方推翻 5 → 收 169；退 22、存疑 2。主線逐張過目，169 張都留。
+  - 推翻的 5 張照反方，4 張是**影片長度對不上原盤**（反方的理由）：Nadja《Corrasion》78 分鐘，反方說是 2007 年重錄的擴充版（原盤 4 首約 52 分鐘）；
+    Nadja《Bliss Torn From Emptiness》影片自標 PFL-031，反方說是 2008 年重錄版；Welle: Erdball《Der Sinn des Lebens》76 分鐘，反方說原盤約 62 分鐘、多出的來源不明；
+    Russolo《Die Kunst der Geräusche》影片 24 分鐘，反方說原 CD 約 40 分鐘。另 1 張 Bergendy《Jazz》，反方說最紅那首〈At Last〉是數位版加收曲、不在原盤。
+    整張影片是隨機播 30 秒，長度對不上就可能播到別的東西，照反方退。
+  - 收的以整張影片為主（雷鬼 showcase、羅馬尼亞 Electrecord 爵士系列、東德與波蘭爵士、噪音、氛圍、毀滅金屬），標題都寫明藝人與盤名，長度沒有明顯對不上；
+    另有官方清單 Mohn、24HERBS（廿四味）、AUX 88《Counterparts LP》、Matthew Shipp《Circular Temple》2023 上架版（掛名 William Parker、Whit Dickey）、Braxton《Series F》法文盤名重發等。
+  - 退的 22 張主線看過標題，都該退（例：Grouper 同名首作配到與 Inca Ore 的分輯、Sissy Spacek 同名首作配到與 K2 的分軌盤、Mantra 配到 Mikhashoff 與 Bevan 的另一演出）。
+- **yt-014～017（224 題，wf_2b2675d5-ab5，19:57 UTC 收）**：judge 收 180、反方推翻 1 → 收 179；退 39、存疑 5。主線逐張過目，179 張都留。
+  - 推翻的 1 張：Paul Jackson《Black Octopus》影片 47 分鐘，反方說原盤直刻 LP 約 27 分鐘、多出的是 2000 年 CD 加收的他處錄音（後來用限縮取段收回，見下條）。
+  - **二合一清單逐張用資料核對最紅那首屬哪半張**（Ruhi Su《Pir Sultan Abdal》的審核理由說「22 軌、第 13 軌」，存的解析列沒有曲目，我先改判退，
+    再查到本機 `identify.jsonl` 有同一張二合一的 Apple 22 軌曲序：前 11 首是 Karacaoğlan 的情詩（〈Ela Gözlerini Sevdiğim Dilber〉…）、
+    後 11 首是 Pir Sultan Abdal（〈Gelin Canlar Bir Olalım〉〈Yürü Bire Hızır Paşa〉），最紅那首第 13 軌——審核是對的，撤回改判、收）。
+    同法核對歷來收的二合一：Clark Sisters〈A Praying Spirit〉、Maitreya Kali〈Ice and Snow〉都是第 1 軌（前半＝卡片那張）、
+    Ruhi Su《Seferberlik…》〈Kiziroğlu〉第 7 軌（前 10 首是戰爭歌謠、後半是 Yunus Emre）；The Dicks〈Cities Are Burning〉本機沒有曲目，
+    網搜 Wikipedia《These People》曲目第 7 首就是它。其餘二合一的最紅那首在卡片的 Spotify 曲目裡（hlInSp）或就是卡片同名曲。全數成立。
+  - Schwarzkopf《Lehár: Die lustige Witwe》（卡片 1966，沒有 Spotify、沒有 KV）：最紅那首是 Eberhard Wächter 唱 Danilo；
+    兩關審核都說她 1953 年 Ackermann 版的 Danilo 是 Erich Kunz、這是 1962–63 年 Matačić 版。卡片年份 1966 不會是 1953 版的首發年，留。
+- **整張影片是擴充版（加收曲）的，限縮隨機取段範圍（主線，20:01 UTC 前定）**：播放器在影片 [10 秒, 長度−40 秒) 隨機起播 30 秒，
+  加收曲（demo、單曲、同場另錄）照慣例排在最後，擴充版影片隨機取段就可能播到原盤以外的東西。
+  → 審核理由寫明「原盤＋加收曲」的整張影片 15 張（Rapeman、Horace Silver《6 Pieces of Silver》、Lombard、Modern Jazz Playboys《Show Case》、
+  The Willard、Z.O.A、Muslimgauze、Kyle Creed、Evan Parker《Six of One》、Steel Mill、Midas、Agape、Denise LaSalle、パパイヤ・パラノイア、
+  Lightyears Away / Thundermother），在 `yt-verdicts.json` 標 `cap: 0.55`；`yt-build` 把索引的秒數存成「影片長度×0.55」，
+  30 秒只會落在前 55%（審核估的加收比例最高約四成）。不用改播放器。審核理由說影片長度就等於原盤的（Pablo Picasso、Company、GZA 等）不標。
+  - **20:19 UTC 前回頭掃歷來被退的「加收曲」案**（理由提到加收／擴充／bonus 的 11 張）：清單類的最紅那首本身是加收曲，限縮取段幫不上；
+    整張影片 6 張裡，Nadja（2007 重錄版）、David Murray（93 分鐘的整場演出，原盤 4 首不一定在前段）、High Rise（'84–'87 加收版）、Madball（併輯 CD，原 EP 只佔約三分之一）、
+    Krzak（無法確認內容）維持退；**Paul Jackson《Black Octopus》收回**：反方推翻的是加收比例不是身分，標 `cap: 0.5`（2,818 秒存 1,409 秒，隨機 30 秒最晚第 23 分鐘前結束，
+    在反方說的約 27 分鐘原盤內）。
+  - 清單類同法掃「最紅那首不在原輯」的 9 張：只有 **Sonic Youth《Confusion Is Sex》收回**——YouTube Music 那張就叫《Confusion Is Sex (Plus Kill Yr. Idols)》，
+    原輯後面接 EP 的重發版，清單本身對、只是最紅那首是加收的 EP 曲。`yt-build` 加 `hl:'first'`（yt-verdicts 標）：不存那首，播放器從第 1 首（原輯開頭）播 30 秒。
+    Neeme Järvi《Stenhammar 2》（最紅的是同張的〈Excelsior!〉序曲）、Hilliard《Ockeghem》（加收〈Ave Maria〉）第 1 首是不是卡片那部作品沒資料可證，維持退；
+    Bergendy 的加收曲排在最前面，第 1 首就是它，也維持退；其餘是身分不對。
+- **三道重問（alias 30、spname 16、short 32 張找到）→ yt-022～023（74 題，wf_3e7ff963-de1，20:40 UTC 收）**：judge 收 53、反方推翻 1 → 收 52；退 19、存疑 2。
+  - 推翻的照反方：Budapest SQ《Mozart: Haydn Quartets》（1953）配到 2014 年 Sony 合輯，反方說這團不只錄過一次、無法確認是 1953 年那次。
+  - 存疑 2 張不收：Rostropovich《Pathétique》（2018 那張沒列樂團，無法確認是 1977 EMI）、峰厚介《2nd Album》（影片標 1977、卡片 1971，三盲鼠卡要年份一致）。
+  - 退的 19 張主線看過都該退（別張同名、重錄、電影版原聲、三部曲合輯的最紅那首在別部、擴充 CD 的加收曲等）。
+  - 收的 52 張主線逐張看過。改名／舊名（A Tribe Called Red＝The Halluci Nation、《Sit Down Young Stranger》＝《If You Could Read My Mind》、
+    Transsylvania Phoenix《Cantofabule》＝《Cantafabule》）、數位重發（宮下富実夫、伊藤詳、강태환）、整張影片長度對得上原盤的（渡辺貞夫《Pastoral》《Round Trip》、
+    非常階段《Modern》《Windom》、山下洋輔《Hot Menu》）都成立。**主線補三個標記（20:42 UTC 前）**：
+    - Jacques Brel《N°2》：最紅那首是 2004 重發加收的〈Quand on n'a que l'amour (Arrangements différents)〉，不是原盤那版 → `hl:'first'`，從第 1 首播。
+    - 山下達郎《Spacy》：兩關都說 54 分鐘含重發加收曲 → `cap: 0.55`。
+    - 渡辺貞夫《Open Road》：影片 112 分鐘、反方引 MusicBrainz 原盤約 103 分鐘，多出約 9 分鐘說不出來源 → 保守 `cap: 0.9`。
+  - **三盲鼠**：這批又收 9 張 tbm-disabled 卡（今田勝《Now!!》、峰厚介《Mine》、横内章次、福村博、辛島文雄《Gathering》、金井英人《Q》、鈴木勲《Orang-Utan》、
+    高柳昌行、ジョージ川口《The Big 4》）。照 17:29 的裁定（店主 07-22「三盲鼠維持不處理試聽」，這次「所有專輯」優先、一律送審）收；
+    目前 **19 張三盲鼠卡播 YouTube**，另 21 行 disabled 照舊。店主要撤就把這 19 張從 YouTube 索引拿掉、狀態改回 disabled（`yt-status-prev.json` 有原值）。
+- **索引 20:42 UTC：849 張**（自動 77＋審核收 784－Apple 已有 12）；狀態行 youtube 745 行；pv-check 不變量全 0、previewHead 40/40；
+  播放器快速測試 26/26（20:43），完整測試 28/28（20:18，之後只改資料、沒改播放器）。
+  22,302 張卡裡 Apple 沒有試聽的 2,976 張（不含 disabled），YouTube 補上 830 張，**仍靜音 2,146 張**；全數至少用原名問過 YouTube Music 一次；沒找到、又有羅馬字名／Spotify 寫法／可去的副標的，再各問一次（三道合計 325 張次）。
+- **索引 20:04 UTC：797 張**（自動 77＋審核收 730－Apple 已有 10）；狀態行 youtube 693 行，另 104 張是固定連結卡。pv-check 不變量全 0；快速測試 26/26（20:02）。
+- **索引 19:53 UTC：619 張**（自動 77＋審核收 551－Apple 已有 9）；狀態行 youtube 521 行，另 98 張是固定連結卡。pv-check 不變量全 0、previewHead 40/40；快速測試 26/26。
+- **索引 19:20 UTC：435 張**（自動 68＋審核收 376－Apple 已有 9）；狀態行 youtube 337 行，另 98 張是固定連結卡。新增 4 張自動配對看過沒問題。
+- **索引 19:12 UTC：330 張**（自動 64＋審核收 269－Apple 已有 3）；狀態行 youtube 309 行（另 21 張是 YouTube 固定卡，不需要狀態行）。
+  新增的 26 張自動配對主線逐張看過：盤名、藝人完全相同、年份差 ≤1，沒有疑點。快速測試 26/26。
+- **去括號／副標補查（--short，18:36 UTC 加）**：找不到的 1,074 張裡，尾端括號 38 張、副標（冒號、破折號）106 張。spname 那輪跑完後，
+  去掉括號或副標再問 Worker 一次（「作曲家: 作品」取作品、「主標: 副標」取主標）。這種列（和 spname 的列）一律送審：
+  例如「不失者 (Double Live)」查成「不失者」，找到的會是同名錄音室專輯。
+- 命中率從 17:10 的 61% 掉到 18:20 的 25%：卡片清單後段是古典歷史錄音、任天堂遊戲原聲、演歌（官方不上 YouTube Music），不是 Worker 被限流——
+  同一時間問 Fleetwood Mac《Tusk》、Pink Floyd《Animals》都照常回專輯清單。
+- **程式碼審查最終結果（wf_a6d0d630-f00，6 支代理）**：三組共 21 項，反方確認 20 項、駁回 1 項（player-12「索引載入失敗沒有退避」：索引與播放器同一個提交上線，
+  缺檔情境不存在；我加的 60 秒退避無害，保留）。確認的 20 項全數修掉，其中兩項是複驗時才補完的：
+  - consumers-6：三盲鼠 10 張轉成 "youtube" 後，**PR 合併後分岔點的狀態檔也是 youtube**，pv-apply 只認字面上的 disabled，
+    pv-plan.json 裡已有 9 張三盲鼠的 Apple 候選（deezer-strict／審核收）就會被寫進去——店主 07-22 關掉的 Apple 試聽悄悄打開。
+    → pv-apply 與 gapset 讀 `yt-status-prev.json`：轉換前是 disabled 的，對 Apple 管線仍是 disabled（gapset 現在對這 10 張回「不是缺口」）。
+    三盲鼠的 YouTube 試聽照 17:29 的裁定（「所有專輯」優先、一律送審）保留。
+  - consumers-7：改名清單原本寫「重跑 yt-build 就好」是錯的——索引鍵出自 yt-resolve 的解析列（舊名）。改為 inventory → `yt-resolve --only=新名` → yt-build，
+    yt-build 也只收 inventory 現有的卡（舊名的列略過，`staleRows` 計數）。
+  - 無頭測試 28 題（快速模式 26 題，拿修正前的播放器跑有 6 題失敗——都是這次修的問題）。
+  - 無頭測試加到 27 題（含上列 5 個情境＋清單 30 秒截止；快速模式跳過兩題 30 秒的），快速模式 25/25；**拿修正前的播放器跑，新加的 5 題全部失敗**（確認測試抓得到）。
+    註：Playwright 的 `page.evaluate` 本身算一次使用者手勢（`navigator.userActivation.isActive` 為 true），手勢外的測試要等約 5 秒過期才呼叫。
+- **既有問題（不是這次造成）**：repo 原本的 `scripts/verify-playback.mjs` 早就跑不起來（假 window 沒有 addEventListener、斷言還停在舊版 `primePreviewFromGesture()` 字串），這次不修，播放行為改以 yt-player-test 驗證。

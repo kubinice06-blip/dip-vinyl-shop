@@ -1071,7 +1071,7 @@
 </footer>
 
 <script src="card-preview-status.js?v=2"></script>
-<script src="dip-player.js?v=58"></script>
+<script src="dip-player.js?v=59"></script>
 <script src="dip-draw-anim.js?v=5"></script>
 <script src="dip-genre-tree.js?v=5"></script>
 <script src="dip-tune-fly.js?v=4"></script>
@@ -1832,6 +1832,8 @@
       fixedOnly: !!card.previewUrl || !!card.previewUnavailable
     }).then(ok => {
       if (ok) return;
+      // Y2＝YouTube 試聽在 iPhone 上還沒被手勢解鎖（播放器剛在背景建好），再點一次就會出聲。
+      if (lastPlayerState.code === 'Y2') { showShareToast && showShareToast('這張是 YouTube 試聽，再點一次唱片就會播'); return; }
       // 失敗代碼幫店主回報真機到底卡在哪一層（S1 封鎖／S3 查無／S5 音檔錯誤…）。
       const code = lastPlayerState.code ? `（代碼 ${lastPlayerState.code}）` : '';
       showShareToast && showShareToast(`這張唱片暫時找不到 30 秒試聽${code}`);
@@ -1843,7 +1845,10 @@
     for (let start = 0; start < records.length && token === collectionPrefetchToken; start += 4) {
       await Promise.allSettled(records.slice(start, start + 4)
         .filter(card => !card.previewUrl && !card.previewUnavailable)
-        .map(card => window.DipPlayer?.prefetch({ artist:card.artist, album:card.album, spotify:false, youtube:true, itunes:true })));
+        // YouTube 試聽卡（12-23）：不做即時查詢，只讓播放器在背景先建好 YouTube 播放器——iPhone 第一次點就解鎖得到。
+        .map(card => card.previewStatus === 'youtube'
+          ? window.DipPlayer?.prefetch({ artist:card.artist, album:card.album, spotify:false, youtube:false, itunes:false })
+          : window.DipPlayer?.prefetch({ artist:card.artist, album:card.album, spotify:false, youtube:true, itunes:true })));
       if (start + 4 < records.length) await new Promise(resolve => setTimeout(resolve, 80));
     }
   }
@@ -2384,6 +2389,7 @@
       fixedOnly: !!rec.previewUrl || !!rec.previewUnavailable,
     }).then(ok => {
       if (ok) return;
+      if (window.DipPlayer?.debugState?.().code === 'Y2') { showShareToast && showShareToast('這張是 YouTube 試聽，再點一次就會播'); return; }
       showShareToast && showShareToast('這張唱片暫時找不到 30 秒試聽');
     });
   }
@@ -5715,7 +5721,11 @@ ${seenList}
       if (mine && s.status === 'error') {
         if (gpPreviewManual) showShareToast && showShareToast(`這張唱片暫時找不到 30 秒試聽${s.code ? `（代碼 ${s.code}）` : ''}`);
         gpPreviewStarted = false;
-      } else if (mine && s.status === 'stopped') gpPreviewStarted = false;
+      } else if (mine && s.status === 'stopped') {
+        // Y2＝YouTube 試聽在 iPhone 上還沒被手勢解鎖（播放器剛在背景建好），再按一次就會出聲（12-23）
+        if (s.code === 'Y2' && gpPreviewManual) showShareToast && showShareToast('這張是 YouTube 試聽，再按一次就會播');
+        gpPreviewStarted = false;
+      }
     }
   });
 

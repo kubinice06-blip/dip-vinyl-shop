@@ -1,0 +1,19 @@
+[
+ {
+  "key": "cover6:django reinhardt|the great artistry of django reinhardt",
+  "action": "replace",
+  "id": "1MVDnoyB7FvuxoVW0raJkU",
+  "fix": "media-gaps-20261223-audit2-replaced",
+  "was": "0nQdzXFjOWzqfwF2EaErbR",
+  "why": "稽核 sp-069～075（12-23 14:14 UTC 記）：w26 經 ListenBrainz 連到的 2006 版 17 軌＝1953 Clef 原盤 8 首＋9 首 1937–49 舊錄音的公版合輯（同 MJQ《Django》17 軌被撤的前例）。改連 Spotify 上只有原盤 8 首的 2010 版（Nuages／Night And Day／Insensiblement／Blues For Ike／Brazil／September Song／Confessin'／Manoir de mes rêves，台灣可播）；ID 是 ListenBrainz 對到的〈Blues For Ike〉〈September Song〉另一個版本，主線抓公開曲目頁追到的。"
+ },
+ {
+  "key": "cover6:jerry butler|he will break your heart",
+  "action": "unlink",
+  "fix": "media-gaps-20261223-audit2-unlinked",
+  "was": "7rY3wbmypv42oBeSVDf4vC",
+  "imageUrl": "https://coverartarchive.org/release-group/2a045742-ae4d-43d6-851b-99fdcf4e2424/front",
+  "coverSource": "caa",
+  "why": "稽核 sp-069～075（12-23 14:14 UTC 記）：w14 從藝人頁連到的 Spotify 同名 15 軌（標 1960）收〈Moon River〉〈Make It Easy on Yourself〉〈I Stand Accused〉〈Need to Belong〉等 1961–65 年歌，是精選，不是 1960 Vee-Jay 原盤。藝人頁上沒有別的同名版本 → 撤連結。KV 原本無鍵（封面是 w14 順手寫的 Spotify 精選封面）→ 改回上架時的 CAA 原版封面（batch-progress/c96/covers.json，release-group 2a045742）。Jerry Butler 在截斷名單上，12-24 起 API 列目錄時會再找原盤。"
+ }
+]

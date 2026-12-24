@@ -575,7 +575,7 @@
 </div>
 
 <script src="card-preview-status.js?v=2"></script>
-<script src="dip-player.js?v=58"></script>
+<script src="dip-player.js?v=59"></script>
 <script src="dip-draw-anim.js?v=5"></script>
 <script src="dip-character.js?v=2"></script>
 <script>
@@ -714,8 +714,8 @@ function playBattleAlbum(card,{auto=true}={}){
         await window.DipPlayer.playAlbum({artist:card.artist,album:card.album,prefer:'itunes-only',previewUrl:meta.previewUrl,cover:card.coverUrl||'',fixedOnly:true,auto});
         return;
       }
-      if(meta.previewStatus==='unavailable'||meta.previewStatus==='disabled'){ window.DipPlayer.stop?.({fade:true}); return; }
-      void window.DipPlayer.warmAlbum?.({artist:card.artist,album:card.album});
+      if(meta.previewStatus==='unavailable'||meta.previewStatus==='disabled'||meta.previewStatus==='youtube'){ window.DipPlayer.stop?.({fade:true}); return; }
+      void window.DipPlayer.warmAlbum?.({artist:card.artist,album:card.album,prefer:'itunes-only'});
       await window.DipPlayer.playAlbum({artist:card.artist,album:card.album,prefer:'itunes-only',cover:card.coverUrl||'',auto});
     })().catch(()=>{});
     return true;
@@ -1371,7 +1371,7 @@ function resolveClash(pCard,pAttr, eCard,eAttr){
 async function play(pCard, pAttr){
   if(G.busy||G.over) return;
   if(!G.pendingE) return;
-  window.DipPlayer?.unlock?.();
+  window.DipPlayer?.unlock?.({youtube:false});   // 對戰頁不碰 YouTube（iOS iframe 音量控不了）
   G.busy=true; G.sel=null;
   document.getElementById('eTell').innerHTML='';   // 玩家已出招 → 收起本回合氣場提示
   const pUlt = pAttr==='__ult__';                 // 玩家氣勢滿，選擇輾壓
