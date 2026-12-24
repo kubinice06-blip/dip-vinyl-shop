@@ -13,6 +13,9 @@ const arg = (k, d) => { const m = process.argv.find(a => a.startsWith(`--${k}=`)
 const IDS = D + arg('ids', 'sp-artist-ids.json'), MAXP = +arg('max-pages', 40), LIM = +arg('limit-artists', 0) || Infinity;
 // 12-23：每日配額與正式站共用（約千次），加上呼叫數上限；到上限就停（已列完的藝人目錄在 sp-listings/ 快取，下次不再花）
 const BUDGET = +arg('budget', 0) || Infinity;
+// 12-24：--gap=<毫秒> 呼叫間隔（預設 380）。12-23 約 90 次、12-24 約 99 次時吃 24 小時鎖（12-24 截斷名單約 93 次在一分鐘內打完），
+// 分不出是每日上限還是太密；解鎖後可用 --gap=20000 之類的慢速試一次。
+const GAP = Math.max(380, +arg('gap', 380) || 380);
 const LDIR = D + 'sp-listings/'; fs.mkdirSync(LDIR, { recursive: true });
 const OUT = D + 'sp-albums.jsonl';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -55,15 +58,15 @@ function getToken() {
 let next = 0;
 async function api(url) {
   for (let i = 0; i < 6; i++) {
-    const now = Date.now(); const at = Math.max(now, next); next = at + 380; if (at > now) await sleep(at - now);
-    if (calls >= BUDGET) { console.log(`budget ${BUDGET} reached → stop`); process.exit(4); }
+    const now = Date.now(); const at = Math.max(now, next); next = at + GAP; if (at > now) await sleep(at - now);
+    if (calls >= BUDGET) { console.log(`budget ${BUDGET} reached → stop (calls ${calls})`); process.exit(4); }
     calls++;
     let r;
     try { r = await fetch(url, { headers: { Authorization: 'Bearer ' + getToken() }, signal: AbortSignal.timeout(20000) }); }
     catch { await sleep(3000); continue; }
     if (r.status === 429) {
       const ra = +(r.headers.get('retry-after') || 30);
-      if (ra > 120) { console.log(`429 long retry-after ${ra}s → stop`); process.exit(3); }
+      if (ra > 120) { console.log(`429 long retry-after ${ra}s → stop (calls ${calls}，含這次)`); process.exit(3); }
       await sleep((ra + 1) * 1000); continue;
     }
     if (r.status === 401) { token = ''; continue; }

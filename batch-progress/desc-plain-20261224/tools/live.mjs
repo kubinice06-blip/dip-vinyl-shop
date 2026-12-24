@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+const S=process.argv[2];
+const ACC='3a23f905e8f31d91c85050f2ed304321',NS='5f65e74b17d644b68a3f542b08a5c105';
+const parse=v=>{if(v==null)return null;try{return JSON.parse(v).desc??null}catch{return v}};
+const plan=JSON.parse(fs.readFileSync('batch-progress/desc-polish-20261201/batches.json','utf8'));
+const seed=new Map(JSON.parse(fs.readFileSync('seed_cards.json','utf8')).map(r=>[`${r[0].toLowerCase()}|${r[1].toLowerCase()}`,r]));
+const rt=new Map(JSON.parse(fs.readFileSync('batch-progress/desc-retriage-20261118/retriage.json','utf8')).map(c=>[c.k,c]));
+const o=new Map();for(const f of fs.readdirSync('desc-tools/batches/output').filter(f=>/^pl-\d+-out-\d+\.json$/.test(f)))for(const r of JSON.parse(fs.readFileSync('desc-tools/batches/output/'+f,'utf8')))o.set(r.key,r.desc);
+const keys=Object.entries(plan).flatMap(([b,ks])=>ks.map(k=>[b,k]));
+const vals={};const all=keys.flatMap(([,k])=>['desc2:'+k,'desc4:'+k]);
+const chunks=[];for(let i=0;i<all.length;i+=90)chunks.push(all.slice(i,i+90));
+await Promise.all([0,1,2,3].map(async w=>{for(let i=w;i<chunks.length;i+=4){let j;for(let t=0;t<5;t++){try{j=await(await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACC}/storage/kv/namespaces/${NS}/bulk/get`,{method:'POST',headers:{Authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({keys:chunks[i]})})).json();if(j.success)break}catch{}await new Promise(s=>setTimeout(s,3000))}if(!j?.success)throw new Error(JSON.stringify(j?.errors));Object.assign(vals,j.result.values)}}));
+let gone=[],tier=[],drift=[],none=[];
+const out=keys.map(([b,k])=>{const s=seed.get(k);if(!s)gone.push(k);if(s?.[8])tier.push(k);const d=parse(vals['desc2:'+k])??parse(vals['desc4:'+k]);if(!d)none.push(k);if(d&&o.get(k)&&d!==o.get(k))drift.push(k);return{key:k,batch:b,artist:s?.[0],album:s?.[1],year:s?.[6],classic:s?.[2],genres:s?.[5],tier:s?.[8]||null,desc:d,len:d?[...d].length:0,has4:vals['desc4:'+k]!=null,codes:rt.get(k)?.codes}});
+fs.writeFileSync(S+'/live.json',JSON.stringify(out,null,1));
+console.log(out.length,{gone,tier,none,drift:drift.length,d:drift.slice(0,10)});
