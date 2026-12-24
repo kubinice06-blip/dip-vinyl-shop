@@ -533,6 +533,8 @@ function bandcampMatches(url, artist, album) {
 const LINK_OVERRIDES = {
   // 審查 11-13：/bandcamp-search 回的 themilesdavisquintet.bandcamp.com 是第三方的 50 週年 K2 CD 再版頁，不是原版、也不是唱片公司官方
   "miles davis|cookin' with the miles davis quintet": { bandcampUrl: '' },
+  // 2026-12-24 Bandcamp 連結稽核（batch-progress/genre-reps/bandcamp-links.json）：搜回來的 orbita86 是另一個人，不是 Orbital
+  'orbital|blue album': { bandcampUrl: '' },
   // 11-17 稽核（batch-progress/spotify-fallback-20261117；#467）：KV 沒有、主線判讀為同一錄音的，固定保留
   'goblin|profondo rosso': { spotifyUrl: 'https://open.spotify.com/album/2NoDQ9XSGdio43xMKm6rM8' },
   'glenn gould & leonard bernstein|brahms: piano concerto no. 1 (1962)': { spotifyUrl: 'https://open.spotify.com/album/4SDwjgfk4ZSdDEt9k96thp' },

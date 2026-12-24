@@ -2762,4 +2762,5 @@ window.DipPreviewStatus = Object.freeze({
   "宮本直介セクステット|step!": "youtube",
   "clifford brown|clifford brown quartet": "youtube",
   "philip cohran and the artistic heritage ensemble|on the beach": "youtube",
+  "ultima thule|ultima thule": "unavailable",
 });

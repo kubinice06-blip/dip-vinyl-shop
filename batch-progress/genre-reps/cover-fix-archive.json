@@ -1,0 +1,50 @@
+{
+ "note": "封面來自 archive.org／Cover Art Archive 的 5,322 張卡，用發行編號逐一對過藝人與片名，找出這 4 張掛到別人的（2026-12-24）。from＝資料庫 card_catalog.coverUrl 原本的值、to＝對的圖，格式跟 cover-fix.json 一樣。後三張（兩張 The Staple Singers、一張諏訪內晶子）文件裡的 rgMbid 也是別人的（前台沒有用到這一欄）。資料庫 card_catalog.coverUrl 四筆寫前比對、寫後回讀一致；頻率光譜縮圖四張、遊戲精選池一張跟著換。後端快取不用動（一筆本來就是對的，其他三筆沒有圖）。要還原：coverUrl 寫回 from。",
+ "applied": "2026-12-24 19:53（台北）",
+ "rows": [
+  {
+   "artist": "Christian Scott aTunde Adjuah",
+   "album": "Diaspora",
+   "year": 2017,
+   "docId": "christian scott atunde adjuah|diaspora",
+   "kind": "錯",
+   "from": "https://coverartarchive.org/release/f9fa52bf-ab65-4856-8550-08b2278556b0/front-500",
+   "to": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/3a/9a/06/3a9a06ea-27cc-2776-1101-9f07e6741183/824833015174_cover.jpg/600x600bb.jpg",
+   "wrong": "封面是 Natacha Atlas 1995 年的《Diaspora》，同名的另一張唱片。",
+   "why": "Apple 上 Christian Scott aTunde Adjuah《Diaspora》（2017）的封面，專輯編號 1650009792。後端快取裡的那張本來就是對的，只有資料庫掛錯。"
+  },
+  {
+   "artist": "The Staple Singers",
+   "album": "Unlock Your Mind",
+   "year": 1978,
+   "docId": "the staple singers|unlock your mind",
+   "kind": "錯",
+   "from": "https://coverartarchive.org/release/71528599-5b72-4bb1-8570-926a5750aa6c/front-500",
+   "to": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m05/d18/h11/s06.dncgeajk.jpg/600x600bb.jpg",
+   "wrong": "封面是 2Hot4U 1994 年的《Unlock Your Mind》單曲，不是 The Staple Singers。",
+   "why": "Apple 上 The Staple Singers《Unlock Your Mind》（1978）的封面，專輯編號 64744931。"
+  },
+  {
+   "artist": "The Staple Singers",
+   "album": "Pass It On",
+   "year": 1976,
+   "docId": "the staple singers|pass it on",
+   "kind": "錯",
+   "from": "https://coverartarchive.org/release/70d0c987-9fa8-4f5a-913e-fc6825f0c2af/front-500",
+   "to": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m05/d18/h11/s06.cofjqjnt.jpg/600x600bb.jpg",
+   "wrong": "封面是荷蘭歌手 Douwe Bob 2015 年的《Pass It On》，不是 The Staple Singers。",
+   "why": "Apple 上 The Staple Singers《Pass It On》（1976）的封面，專輯編號 64744532。"
+  },
+  {
+   "artist": "Akiko Suwanai 諏訪內晶子",
+   "album": "Tchaikovsky: Violin Concerto",
+   "year": 1990,
+   "docId": "akiko suwanai 諏訪內晶子|tchaikovsky: violin concerto",
+   "kind": "錯",
+   "from": "https://coverartarchive.org/release-group/bc11c560-d7f1-4fb1-bf5b-abe3fa620491/front-500",
+   "to": "https://is1-ssl.mzstatic.com/image/thumb/Music/3a/93/66/mzi.pznopjjp.jpg/600x600bb.jpg",
+   "wrong": "封面是 2003 年的西班牙再版，印的是鋼琴家 Boris Berezovsky，沒有諏訪內晶子的名字（裡面其實收了她同一場的小提琴協奏曲）。",
+   "why": "Apple 上諏訪內晶子這張柴可夫斯基小提琴協奏曲的封面，專輯編號 382084790。"
+  }
+ ]
+}
