@@ -42,6 +42,14 @@ for (const [a, v] of Object.entries(mbA)) for (const id of v?.ids || []) add(a, 
 const webA = fs.existsSync(D + 'sp-artists-web.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists-web.json', 'utf8')) : {};
 const webNames = new Map();
 for (const [a, v] of Object.entries(webA)) for (const x of v?.ids || []) { add(a, x.id); if (!webNames.has(a)) webNames.set(a, new Set()); if (x.name) webNames.get(a).add(normalize(x.name)); }
+// 12-24：已快取頁面裡找到的藝人 ID（sp-artists-local.mjs）；component＝團長／成員個人頁，命中標 +artist-component 交審核
+const locA = fs.existsSync(D + 'sp-artists-local.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists-local.json', 'utf8')) : {};
+const compIds = new Map(); // card.artist → Set(團長／成員的藝人 ID)
+for (const [a, v] of Object.entries(locA)) for (const x of v?.ids || []) {
+  add(a, x.id);
+  if (x.how === 'component') { if (!compIds.has(a)) compIds.set(a, new Set()); compIds.get(a).add(x.id); }
+  else { if (!webNames.has(a)) webNames.set(a, new Set()); webNames.get(a).add(normalize(x.name)); }
+}
 for (const f of ['sp-wd.jsonl', 'sp-search.jsonl']) for (const r of readJsonl(f)) if (r.found) {
   const p = fs.existsSync(`${D}sp-pages/${r.id}.json`) ? JSON.parse(fs.readFileSync(`${D}sp-pages/${r.id}.json`, 'utf8')) : null;
   const vars = nameVariants(r.artist, aliases);
@@ -93,12 +101,14 @@ for (const card of todo) {
     const p = await spAlbum(c.x.id);
     if (!p || p.gone) { row.checked.push({ id: c.x.id, bad: 'gone' }); continue; }
     const why = [];
-    if (!p.artists.some(a => vars.has(normalize(a.name)))) why.push('artist');
+    const nameOk = p.artists.some(a => vars.has(normalize(a.name)));
+    const viaComp = !nameOk && p.artists.some(a => compIds.get(card.artist)?.has(a.id));
+    if (!nameOk && !viaComp) why.push('artist');
     if (card.year && p.year && p.year < card.year - 1) why.push('early ' + p.year);
     if (p.tw === false) why.push('not-in-TW');
     if (p.type === 'SINGLE' && p.n < 4) why.push('single');
     row.checked.push({ id: p.id, name: p.name, year: p.year, n: p.n, tw: p.tw, bad: why.join(',') });
-    if (!why.length) { Object.assign(row, { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: c.how, spArtists: p.artists.map(a => a.name) }); break; }
+    if (!why.length) { Object.assign(row, { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: viaComp ? c.how + '+artist-component' : c.how, spArtists: p.artists.map(a => a.name) }); break; }
   }
   fs.appendFileSync(OUT, JSON.stringify(row) + '\n');
   n++; if (row.found) hit++;
