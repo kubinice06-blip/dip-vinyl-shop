@@ -45,7 +45,7 @@
   "via": "search-upc",
   "how": "exact",
   "name": "Nass El Ghiwane",
-  "why": "review-reject unsure：原盤是七首的 1973 年首作，Spotify 是 2020 年十首同名數位版，且與卡片 Apple 七首"
+  "why": "prev-review-reject"
  },
  {
   "key": "cover6:nat king cole|love is the thing",
@@ -85,14 +85,6 @@
   "via": "wikidata",
   "how": "edition",
   "name": "A Kind Of Magic (2011 Remaster)",
-  "why": "dead-id markets 0 play 1"
- },
- {
-  "key": "cover6:horace silver|6 pieces of silver",
-  "id": "4Q9uoyB94EARAjdRacoAJ6",
-  "via": "wikidata",
-  "how": "exact",
-  "name": "6 Pieces Of Silver",
   "why": "dead-id markets 0 play 1"
  },
  {
@@ -792,14 +784,6 @@
   "why": "dead-id markets 0 play 0"
  },
  {
-  "key": "cover6:sơn ca|băng nhạc sơn ca 8 (tiếng hát sơn ca)",
-  "id": "1jXXKWluTB7VI985G8ogkX",
-  "via": "listenbrainz",
-  "how": "exact",
-  "name": "Băng Nhạc Sơn Ca 8 (Tiếng Hát Sơn Ca)",
-  "why": "dead-id markets 0 play 0.33"
- },
- {
   "key": "cover6:northern picture library|alaska",
   "id": "52MCJBLPu0MToRKeZl3Msl",
   "via": "listenbrainz",
@@ -1054,6 +1038,78 @@
   "how": "xlang",
   "name": "King Tubby's Prophecies of Dub",
   "why": "review-reject reject：1976 年原盤是〈Conquering Dub〉〈Jah Love Dub〉等 12 首，這張 16 首"
+ },
+ {
+  "key": "cover6:鈴木良雄|wings",
+  "id": "5tstqSzFhccCFoz8rPrnPN",
+  "via": "xlang-manual",
+  "how": "xlang",
+  "name": "ウイングス",
+  "why": "review-reject 主線：卡片 1981、Spotify 1987，查無證據是同一張（12-24 第一次也退），維持不收"
+ },
+ {
+  "key": "cover6:土取利行|磬石（サヌカイト） 古代石の自然律",
+  "id": "6mxshocDUIcNN5HhVSzQFw",
+  "via": "xlang-manual",
+  "how": "xlang",
+  "name": "Sanukaito Stone sounds of the Paleolithic Era in Japan",
+  "why": "review-reject unsure：同藝人同樣是讚岐岩石琴演奏，但盤名副題不同且標 2008 年，無法確認是 1986 年原錄音。"
+ },
+ {
+  "key": "cover6:ruja|ruja",
+  "id": "3qbKrJDKGD9ysWlK3RXQ0L",
+  "via": "xlang-manual",
+  "how": "xlang",
+  "name": "Esimene",
+  "why": "review-reject unsure：盤名 Esimene（第一）且含現場曲，無法確認曲目是否即 1982 年同名 LP。"
+ },
+ {
+  "key": "cover6:dariush|cheshme man",
+  "id": "4B4tfBqq9aap2aLE9AwLLC",
+  "via": "xlang-manual",
+  "how": "xlang",
+  "name": "Cheshme Man, Dariush 2",
+  "why": "review-reject Dariush 1991 年 Cheshme Man，僅多了編號副題。｜反方：封面印著「The Best of Dari"
+ },
+ {
+  "key": "cover6:လေးဖြူ|ပင်လယ်အော်သံ",
+  "id": "4K7if2LFupUh3nUgmixP7E",
+  "via": "xlang-manual",
+  "how": "xlang",
+  "name": "Gandarya Pin Lal La Min Aww Than",
+  "why": "review-reject Lay Phyu 1994 年專輯，卡片盤名為全名的簡稱，同年同歌手。｜反方：這是同年另一張盤名相近的現場盤《ကန္တာ"
+ },
+ {
+  "key": "cover6:北村英治|happy cooking",
+  "id": "2bofB6rn2FMnAUDJZDUlzV",
+  "via": "xlang-manual",
+  "how": "xlang",
+  "name": "ハッピー・クッキング",
+  "why": "review-reject ハッピー・クッキング即 Happy Cooking，北村英治且含同名曲，1986 為再發年份。｜反方：卡片是 Livin"
+ },
+ {
+  "key": "cover6:迷幻幼稚園|psychedelic kindergarten",
+  "id": "2DrsOQ8XCpWMrusjF3As50",
+  "via": "xlang-manual",
+  "how": "xlang",
+  "name": "話 Vol.1",
+  "why": "review-reject 2001年水晶唱片首張專輯，含代表曲〈台北〉，為同一張的另一標題。｜反方：原作是 2001 年十五首的雙碟，數位版拆成三"
+ },
+ {
+  "key": "cover6:fania all-stars|our latin thing (nuestra cosa)",
+  "id": "3OrOxtFh2Y0MO1X9MHYXgj",
+  "via": "xlang-manual",
+  "how": "xlang",
+  "name": "Our Latin Thing (40th Anniversary Limited Edition)",
+  "why": "review-reject 原聲帶40週年版，含1971年Cheetah原始錄音，非另編精選。｜反方：這是重編的四十週年版，缺〈Lamento de"
+ },
+ {
+  "key": "cover6:e. power biggs|bach organ favorites",
+  "id": "1Tpc3Aeg5QYsvkdhyf2ues",
+  "via": "xlang-manual",
+  "how": "xlang",
+  "name": "Bach: Great Organ Favorites",
+  "why": "classical-recheck-reject unsure：這是 1988 年 14 軌 CD《Great Organ Favorites》，約 69 分鐘，比單張 "
  },
  {
   "key": "cover6:yasunao tone|solo for wounded cd",

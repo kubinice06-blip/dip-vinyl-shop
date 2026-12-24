@@ -164,7 +164,7 @@ function overlap(mbTracks, spTracks) {
   return { hit, of: mbTracks.length, first, end, dur, spN: sp.length };
 }
 let n = 0, hit = 0, lbCards = 0;
-const BATCH = DEEP || MBREL || SPNAME ? 5 : 10;
+const BATCH = SPNAME ? 2 : DEEP || MBREL ? 5 : 10;
 const NT = DEEP || SPNAME ? 4 : MBREL ? 3 : 2, NCHECK = DEEP || MBREL || SPNAME ? 6 : 4;
 for (let i = 0; i < todo.length; i += BATCH) {
   const group = todo.slice(i, i + BATCH);

@@ -34,6 +34,7 @@ for (const r of readJsonl('sp-search.jsonl')) if (r.found) offer(r.kvKey, r.id, 
 for (const r of readJsonl('sp-wd.jsonl')) if (r.found) offer(r.kvKey, r.id, 'wikidata', r.how, r.name);
 for (const r of readJsonl('sp-crawl.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-page', r.how, r.name);
 for (const r of readJsonl('sp-mb.jsonl')) if (r.url) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.title);
+for (const r of readJsonl('sp-mbdump.jsonl')) if (r.found) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.name); // 12-24：MusicBrainz 整包資料庫離線比對
 for (const r of readJsonl('sp-albums.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-albums-api', r.how, r.name);
 for (const r of readJsonl('sp-lb.jsonl')) if (r.found) offer(r.kvKey, r.id, 'listenbrainz', r.how, r.name);
 // 12-24：跨語言盤名人工配對（Boomerang↔ブーメラン、失語的鱷魚社會↔The Crocodile Society of Aphasia），how=xlang 一律交審核

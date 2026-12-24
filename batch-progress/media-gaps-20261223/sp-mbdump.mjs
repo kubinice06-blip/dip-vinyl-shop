@@ -6,7 +6,7 @@
 // 用法：MBX=<dir> node sp-mbdump.mjs　→　node sp-mbdump.mjs --verify
 import fs from 'node:fs';
 import readline from 'node:readline';
-import { normalize, titleMatch, nameVariants } from '../spotify-fill-20261106/match.mjs';
+import { normalize, titleMatch, nameVariants, stripEdition } from '../spotify-fill-20261106/match.mjs';
 import { spAlbum } from './sp-page.mjs';
 const D = new URL('.', import.meta.url).pathname, X = process.env.MBX + '/';
 const J = f => JSON.parse(fs.readFileSync(D + f, 'utf8'));
@@ -26,7 +26,8 @@ if (process.argv.includes('--verify')) {
     const cs = C[c.kvKey]; if (!cs || have.has(c.kvKey)) continue;
     const vars = nameVariants(c.artist, aliases); for (const x of cs) for (const a of x.artists || []) vars.add(normalize(a));
     const row = { kvKey: c.kvKey, artist: c.artist, album: c.album, year: c.year, found: false, via: 'musicbrainz', checked: [] };
-    for (const x of cs.slice(0, 6)) {
+    let weak = null; // 沒有任何市場的舊 ID：先往下找台灣可播的那張，都沒有才留它（sp-apply 會再找現行版或剔除）
+    for (const x of cs.slice(0, 8)) {
       const p = await spAlbum(x.id); if (!p || p.gone) { row.checked.push({ id: x.id, bad: 'gone' }); continue; }
       const why = [], h0 = titleMatch(c.album, p.name), h = h0 || (titleMatch(x.title, p.name) || titleMatch(x.rel, p.name) ? 'mb+mbtitle' : '');
       const own = nameVariants(c.artist, aliases), okName = p.artists.some(a => own.has(normalize(a.name)) || (spIds[c.artist] || []).includes(a.id)), okMb = p.artists.some(a => vars.has(normalize(a.name)));
@@ -34,12 +35,27 @@ if (process.argv.includes('--verify')) {
       if (c.year && p.year && p.year < c.year - 1) why.push('early ' + p.year);
       if (p.tw === false) why.push('not-in-TW'); if (p.type === 'SINGLE' && p.n < 4) why.push('single');
       row.checked.push({ id: p.id, name: p.name, year: p.year, n: p.n, tw: p.tw, type: p.type, by: p.artists.map(a => a.name).join(', '), bad: why.join(',') });
-      if (!why.length) { Object.assign(row, { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: h + (okName ? '' : '+spname'), spArtists: p.artists.map(a => a.name) }); break; }
+      const rec = { found: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: h + (okName ? '' : '+spname'), spArtists: p.artists.map(a => a.name) };
+      if (!why.length && p.tw !== true) weak ||= rec;
+      if (!why.length && p.tw === true) { Object.assign(row, rec); break; }
     }
+    if (!row.found && weak) Object.assign(row, weak);
     fs.appendFileSync(OUT, JSON.stringify(row) + '\n'); n++; if (row.found) hit++;
     if (n % 50 === 0) console.log(`${T()} ${n} hit ${hit}`);
   }
   console.log(`sp-mbdump verify done ${n} hit ${hit}`); process.exit(0);
+}
+
+// --soft：核對時只差在盤名寫法、署名、或「曲數少被標單曲」（Fela Kuti 一面一首的 LP）的，MB 既然把它掛在同一張 release group 底下，就交審核而不丟。
+if (process.argv.includes('--soft')) {
+  const OUT = D + 'sp-mbdump.jsonl', rows = fs.readFileSync(OUT, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); let n = 0;
+  for (const r of rows) {
+    if (r.found) continue;
+    const L = r.checked.filter(x => x.id && x.bad && x.tw !== false && x.bad.split(',').every(b => ['title', 'artist', 'single'].includes(b))).sort((a, b) => a.bad.length - b.bad.length || Math.abs((a.year || 9999) - r.year) - Math.abs((b.year || 9999) - r.year));
+    const x = L[0]; if (!x) continue; const p = await spAlbum(x.id);
+    Object.assign(r, { found: true, soft: true, id: p.id, name: p.name, date: String(p.year), n: p.n, img: p.img, how: 'mb+mbtitle' + (x.bad.includes('artist') ? '+spname' : ''), spArtists: p.artists.map(a => a.name) }); n++;
+  }
+  fs.writeFileSync(OUT, rows.map(r => JSON.stringify(r)).join('\n') + '\n'); console.log('soft', n); process.exit(0);
 }
 
 const un = s => s === '\\N' ? '' : s.includes('\\') ? s.replace(/\\(.)/g, (m, c) => ({ t: '\t', n: '\n', r: '\r' })[c] || c) : s;
@@ -80,10 +96,17 @@ await each('l_release_url', c => { const s = urlAlb.get(c[3]); if (!s) return; c
 const artSp = new Map(); await each('l_artist_url', c => { const s = urlArt.get(c[3]); if (s && mbArtist.has(c[2])) { if (!artSp.has(c[2])) artSp.set(c[2], new Set()); artSp.get(c[2]).add(s); } });
 console.log(T(), 'spotify album urls', urlAlb.size, 'artist urls', urlArt.size, 'groups with spotify', [...rgs.values()].filter(g => g.sp).length);
 // 卡 → 盤名對上的 rg
-const byArtist = new Map(); for (const g of rgs.values()) for (const a of g.artists) { if (!byArtist.has(a)) byArtist.set(a, []); byArtist.get(a).push(g); }
+// titleMatch 放行的必要條件是下列任一鍵相同（全名、去版本後綴、再去冠詞）：先用鍵篩，再用 titleMatch 精確比
+const ART = /^(the|a|an|le|la|les|el|los|las|il|der|die|das)(?=[a-z0-9])/;
+const keysOf = t => { const n = norm(t), st = norm(stripEdition(t)); return new Set([n, st, st.replace(ART, '')].filter(Boolean)); };
+const wantKey = new Map(); // 卡片藝人 → Map(鍵 → [卡])
+for (const [a, cs] of cardsBy) { const m = new Map(); for (const c of cs) for (const k of keysOf(c.album)) { if (!m.has(k)) m.set(k, []); m.get(k).push(c); } wantKey.set(a, m); }
+const hits = new Map(); // kvKey → [rg]
+for (const g of rgs.values()) for (const t of g.t) { const ks = keysOf(t); for (const a of g.artists) { const m = wantKey.get(a); for (const k of ks) for (const c of m.get(k) || []) if (!hits.get(c.kvKey)?.includes(g) && titleMatch(c.album, t)) { if (!hits.has(c.kvKey)) hits.set(c.kvKey, []); hits.get(c.kvKey).push(g); } } }
+console.log(T(), 'title index done');
 const cands = {}, confirmed = new Map(); let matched = 0;
 for (const [a, cs] of cardsBy) for (const c of cs) {
-  const G = (byArtist.get(a) || []).filter(g => [...g.t].some(t => titleMatch(c.album, t))); if (!G.length) continue; matched++;
+  const G = hits.get(c.kvKey) || []; if (!G.length) continue; matched++;
   for (const g of G) for (const id of credit.get(g.ac) || []) if (mbArtist.get(id).cards.has(a)) { if (!confirmed.has(a)) confirmed.set(a, new Set()); confirmed.get(a).add(id); }
   const L = []; for (const g of G) for (const s of g.sp || []) if (!L.some(x => x.id === s.id)) L.push({ id: s.id, rel: s.rel, title: g.name, artists: [...(credit.get(g.ac) || [])].flatMap(id => [...mbArtist.get(id).names]).slice(0, 20) });
   if (L.length) cands[c.kvKey] = L;

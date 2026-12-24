@@ -1,1713 +1,1273 @@
 [
  {
-  "k": "cover6:horace silver|6 pieces of silver",
-  "card": "Horace Silver — 6 Pieces of Silver (1956)",
-  "spotify": "Horace Silver Quintet — Six Pieces Of Silver (Remastered 1998/Rudy Van Gelder Edition) (1956, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "2p4ipY0YJS0JSDuc1uamxE",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:nass el ghiwane|nass el ghiwane",
+  "card": "Nass El Ghiwane — Nass El Ghiwane (1973)",
+  "spotify": "Nass El Ghiwane — Disque d'or (2015, ALBUM, 7 軌, 台灣可播 true)",
+  "id": "5EeYQacRwyniVMWDp0l5uK",
+  "flags": "title-via-mb-release-name, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
+ },
+ {
+  "k": "cover6:iron maiden|iron maiden",
+  "card": "Iron Maiden — Iron Maiden (1980)",
+  "spotify": "Iron Maiden — Iron Maiden (2015 Remaster) (1980, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "3DNeMApEMCo4IDXNMYnlFi",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
+ },
+ {
+  "k": "cover6:metallica|metallica (the black album)",
+  "card": "Metallica — Metallica (The Black Album) (1991)",
+  "spotify": "Metallica — Metallica (Remastered Deluxe Box Set) (2021, ALBUM, 193 軌, 台灣可播 true)",
+  "id": "7h5xn0Olvx2p0eQcSt1Osy",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
+ },
+ {
+  "k": "cover6:kraftwerk|the mix",
+  "card": "Kraftwerk — The Mix (1991)",
+  "spotify": "Kraftwerk — The Mix (2009 Remaster) (1991, COMPILATION, 11 軌, 台灣可播 true)",
+  "id": "6MSQB6392VPzRUXzkG6Eso",
+  "flags": "edition-suffix, compilation-type",
+  "via": "musicbrainz"
+ },
+ {
+  "k": "cover6:frank loesser|guys and dolls",
+  "card": "Frank Loesser — Guys and Dolls (1950)",
+  "spotify": "Frank Loesser — Guys & Dolls (The 2023 London Cast Recording) (2023, ALBUM, 34 軌, 台灣可播 true)",
+  "id": "1q3aeVfeRerkfJZHcpkGrm",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
+ },
+ {
+  "k": "cover6:gregory isaacs|cool ruler",
+  "card": "Gregory Isaacs — Cool Ruler (1978)",
+  "spotify": "Gregory Isaacs — Cool Ruler Come Again (2017, ALBUM, 14 軌, 台灣可播 true)",
+  "id": "0zuP9lYmr3VpHBm1f3nU8O",
+  "flags": "edition-suffix, relive (原候選 5ZGSAEbxJ1FDyStbilrsMT 是舊 ID)",
+  "via": "musicbrainz"
+ },
+ {
+  "k": "cover6:celia cruz|celia & johnny",
+  "card": "Celia Cruz — Celia & Johnny (1974)",
+  "spotify": "Celia Cruz — Celia & Johnny (Remastered 2024) (1974, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "2Fim0ltdhy5696Nuo2yjY0",
+  "flags": "edition-suffix",
+  "via": "artist-page"
+ },
+ {
+  "k": "cover6:magna carta|songs from wasties orchard",
+  "card": "Magna Carta — Songs From Wasties Orchard (1971)",
+  "spotify": "Magna Carta — Songs From Wasties Orchard (2012 Remastered) (1971, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "6lfyO25UVGCWhaKJXcJ7yg",
+  "flags": "edition-suffix",
+  "via": "artist-page"
+ },
+ {
+  "k": "cover6:grass valley|logos～行～",
+  "card": "GRASS VALLEY — LOGOS～行～ (1989)",
+  "spotify": "GRASS VALLEY — LOGOS～行～ (2019 Remastered) (2019, ALBUM, 13 軌, 台灣可播 true)",
+  "id": "7vHgvE8THfxjnNZrQeVm73",
+  "flags": "edition-suffix",
+  "via": "artist-page"
+ },
+ {
+  "k": "cover6:musica transonic|musica transonic",
+  "card": "Musica Transonic — Musica Transonic (1995)",
+  "spotify": "Musica Transonic — Musica Transonic (2020, ALBUM, 18 軌, 台灣可播 true)",
+  "id": "7e73Mifh7UvLSmxo1Xtj9r",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "artist-page"
+ },
+ {
+  "k": "cover6:ab's|ab's",
+  "card": "AB'S — AB'S (1983)",
+  "spotify": "AB'S — AB'S (+2; 2023 Remaster) (1983, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "16gxBOu8HiW8q8wLSm6M1u",
+  "flags": "edition-suffix",
+  "via": "artist-page"
+ },
+ {
+  "k": "cover6:ehnahre|taming the cannibals",
+  "card": "Ehnahre — Taming the Cannibals (2010)",
+  "spotify": "Ehnahre — Taming the Cannibals (2021 Remastered Version) (2021, EP, 6 軌, 台灣可播 true)",
+  "id": "4k1WfHBxBjamsFbToCWw2t",
+  "flags": "edition-suffix",
+  "via": "artist-page"
+ },
+ {
+  "k": "cover6:seun kuti & egypt 80|black times",
+  "card": "Seun Kuti & Egypt 80 — Black Times (2018)",
+  "spotify": "Seun Kuti — Black Times (2018, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "4pu6BPHCFYrkNa55gyErSM",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:sơn ca|băng nhạc sơn ca 8 (tiếng hát sơn ca)",
-  "card": "Sơn Ca — Băng nhạc Sơn Ca 8 (Tiếng hát Sơn Ca) (1974)",
-  "spotify": "Sơn ca — Tiếng Hát Sơn Ca (1974, ALBUM, 18 軌, 台灣可播 true)",
-  "id": "3j55LNEqnRGri4eUdpCWJn",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:the esso trinidad steel band|esso trinidad steel band",
+  "card": "The Esso Trinidad Steel Band — Esso Trinidad Steel Band (1971)",
+  "spotify": "Esso Trinidad Steel Band — Esso Trinidad Steel Band (1971, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "49Jdj6U9Cfj3d8bhcdc1M8",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:kraftwerk|tour de france soundtracks",
-  "card": "Kraftwerk — Tour de France Soundtracks (2003)",
-  "spotify": "Kraftwerk — Tour de France (2009 Remaster) (2003, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "6NYyISRJeOlJ1IldQtNvMw",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:swamp dogg|rat on!",
+  "card": "Swamp Dogg — Rat On! (1971)",
+  "spotify": "Swamp Dogg — Rat On! (Digitally Remastered) (2013, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "4qlv7rBbwr3yM0nEhom24c",
+  "flags": "edition-suffix",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:the shop assistants|shop assistants",
-  "card": "The Shop Assistants — Shop Assistants (1986)",
-  "spotify": "Shop Assistants — Will Anything Happen (1986, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "6wtQQXsd3wIKyGhwIfGpE9",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:boldy james & the alchemist|the price of tea in china",
+  "card": "Boldy James & The Alchemist — The Price of Tea in China (2020)",
+  "spotify": "Boldy James — The Price Of Tea In China (2020, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "52yTF9qryiuTlSNqhHObgd",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:art blakey and the jazz messengers|hard champion",
-  "card": "Art Blakey and the Jazz Messengers — Hard Champion (1987)",
-  "spotify": "Art Blakey & The Jazz Messengers — ハード・チャンピオン (1987, EP, 4 軌, 台灣可播 true)",
-  "id": "67dBx3hvvM0D7mltiqA7Vq",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:larry june & the alchemist|the great escape",
+  "card": "Larry June & The Alchemist — The Great Escape (2023)",
+  "spotify": "Larry June — The Great Escape (2023, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "1AJrpzYu5KAbDSvmyiIUhr",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:art blakey and the jazz messengers|a night at birdland, vol. 1",
-  "card": "Art Blakey and the Jazz Messengers — A Night at Birdland, Vol. 1 (1954)",
-  "spotify": "Art Blakey — A Night At Birdland (Volume 1/Live) (1954, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "00kSJu1snceWGZ0yYkTZXr",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:partibrejkers|partibrejkers",
+  "card": "Partibrejkers — Partibrejkers (1985)",
+  "spotify": "Partibrejkers — Partibrejkers (Remaster 2025) (1985, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "7kVU8TYswHjDQ1PQjALj3L",
+  "flags": "edition-suffix",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:paul chambers|chambers' music",
-  "card": "Paul Chambers — Chambers' Music (1956)",
-  "spotify": "Paul Chambers — Chambers' Music: A Jazz Delegation From The East (1956, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "10WVjSpEEaXfPedbw3sZXX",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:nic potter & guy evans|the long hello volume two",
+  "card": "Nic Potter & Guy Evans — The Long Hello Volume Two (1981)",
+  "spotify": "Nic Potter — The Long Hello - Volume Two (2011, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "4GcI7WpkPmfC4fgNV3XgMz",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:ja rule|pain is love 2",
-  "card": "Ja Rule — Pain Is Love 2 (2012)",
-  "spotify": "Ja Rule — PIL 2 (2012, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "6lpKs2PPj9w9WHdt7E6thd",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:antis|ša!",
+  "card": "Antis — Ša! (1988)",
+  "spotify": "Antis — Ša! (2003, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "2FusnpB4wkMt7ziOaF1oGi",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:mos def & talib kweli|black star",
-  "card": "Mos Def & Talib Kweli — Black Star (1998)",
-  "spotify": "Black Star — Mos Def & Talib Kweli Are Black Star (1998, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "6GRzmk9UGL7odxprOPop1Q",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:elaheh, aref & emad raam|elaheh, vol 5",
+  "card": "Elaheh, Aref & Emad Raam — Elaheh, Vol 5 (1972)",
+  "spotify": "Elaheh — Elaheh, Vol 5 (1972, ALBUM, 14 軌, 台灣可播 true)",
+  "id": "62V2XTExdeH8o97yLU5xMk",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:808 state|90",
-  "card": "808 State — 90 (1989)",
-  "spotify": "808 State — Ninety (1989, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "46z1u29jqg6fZA6mAO2E8Y",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:the al di meola project|soaring through a dream",
+  "card": "The Al Di Meola Project — Soaring Through a Dream (1985)",
+  "spotify": "Al DiMeola Project — Soaring Through A Dream (1985, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "3c7gTrWiypnm473dfEEAFp",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:高中正義|on guitar",
-  "card": "高中正義 — On Guitar (1978)",
-  "spotify": "Masayoshi Takanaka — オン・ギター (1994, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "20ku6CzcC5hFmNxoCaOzzJ",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:the al di meola project|tirami su",
+  "card": "The Al Di Meola Project — Tirami Su (1987)",
+  "spotify": "Al DiMeola Project — Tirami Su (1987, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "0Nj1ti61IuKpITFWGhDwCp",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:荒井由実|hikōki gumo",
-  "card": "荒井由実 — Hikōki Gumo (1973)",
-  "spotify": "Yumi Arai — ひこうき雲 (1973, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "2Apn7plsxGOwwD7anbcAOS",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:colin vallon trio|le vent",
+  "card": "Colin Vallon Trio — Le Vent (2014)",
+  "spotify": "Colin Vallon — Le Vent (2014, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "3YfxKSV2fozrBaR0ObcU4S",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:this will destroy you|this will destroy you",
-  "card": "This Will Destroy You — This Will Destroy You (2008)",
-  "spotify": "This Will Destroy You — S/T (2007, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "72vAmnfrNfzORX6gG7p8Jf",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:shai maestro trio|the stone skipper",
+  "card": "Shai Maestro Trio — The Stone Skipper (2016)",
+  "spotify": "Shai Maestro — The Stone Skipper (2016, ALBUM, 16 軌, 台灣可播 true)",
+  "id": "2QRwrphvHfO8bfdGBJqfS4",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:exo|xoxo",
-  "card": "EXO — XOXO (2013)",
-  "spotify": "EXO — The 1st Album 'XOXO' (Repackage) (2013, ALBUM, 28 軌, 台灣可播 true)",
-  "id": "4qduCvpyBL5hGYdBvCvcDA",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:petri alanko & martin stig andersen|control: original game soundtrack",
+  "card": "Petri Alanko & Martin Stig Andersen — Control: Original Game Soundtrack (2019)",
+  "spotify": "Petri Alanko — Control (Original Soundtrack) (2020, ALBUM, 16 軌, 台灣可播 true)",
+  "id": "0cS6rif4qDxklIaFKME68N",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:舒米恩|suming",
-  "card": "舒米恩 — Suming (2010)",
-  "spotify": "Suming — Suming: 舒米恩首張個人創作專輯 (2010, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "0QPY47mIJWmXRy8G6AyW82",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:mo’kalamity meets sly & robbie|one love vibration",
+  "card": "Mo’Kalamity meets Sly & Robbie — One Love Vibration (2018)",
+  "spotify": "Mo'Kalamity — One Love Vibration (2018, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "3mDIcsppwAlJPqaoX8xyOQ",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:莫西子詩|原野",
-  "card": "莫西子詩 — 原野 (2014)",
-  "spotify": "Moxi Zishi — The Wilderness (Remastering in Japan) (2017, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4uTCb21Ucz9MZJMioCa9aZ",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:danger mouse & sparklehorse|dark night of the soul",
+  "card": "Danger Mouse & Sparklehorse — Dark Night of the Soul (2010)",
+  "spotify": "Danger Mouse — Dark Night of The Soul (2010, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "2Ts90KROFBxm7XQP8BnBQ3",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:山崎ハコ|飛・び・ま・す",
-  "card": "山崎ハコ — 飛・び・ま・す (1975)",
-  "spotify": "Hako Yamazaki — Tobimasu (2022, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "5eytBfDg2lVuL6c5MWHN7V",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:danger mouse & daniele luppi|rome",
+  "card": "Danger Mouse & Daniele Luppi — Rome (2011)",
+  "spotify": "Danger Mouse — Rome (2011, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "2nBo5nFoszkjuY0bxv1y0A",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:山崎ハコ|綱渡り",
-  "card": "山崎ハコ — 綱渡り (1976)",
-  "spotify": "Hako Yamazaki — Tsunawatari (2022, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "0Tg3Vfm0hk5TC3pgvjTHQ9",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:uschi brüning & günther fischer-quintett|uschi brüning und das günther fischer-quintett",
+  "card": "Uschi Brüning & Günther Fischer-Quintett — Uschi Brüning Und Das Günther Fischer-Quintett (1973)",
+  "spotify": "Uschi Bruning — Uschi Brüning Und Das Günther Fischer-Quintett (1973, ALBUM, 7 軌, 台灣可播 true)",
+  "id": "3HedtobZvsbMwFuHrMBLuq",
+  "flags": "artist-is-leader-or-member",
+  "via": "artist-page"
  },
  {
-  "k": "cover6:tampa red|the guitar wizard",
-  "card": "Tampa Red — The Guitar Wizard (1994)",
-  "spotify": "Tampa Red — Tampa Red The Guitar Wizard (1994, ALBUM, 17 軌, 台灣可播 true)",
-  "id": "2kBP8YZjlhNurJ3yJmiO4o",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:tito puente|the king and i / el rey y yo",
+  "card": "Tito Puente — The King and I / El Rey y yo (1967)",
+  "spotify": "La Lupe — El Rey Y Yo (1967, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "1kQVt3zSZW9TyY6taptZXH",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:dock boggs|dock boggs: legendary singer and banjo player",
-  "card": "Dock Boggs — Dock Boggs: Legendary Singer and Banjo Player (1964)",
-  "spotify": "Dock Boggs — Legendary Singer and Banjo Player (1964, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "4pfG1AYg6gQ78kuJ71g6eP",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:j dilla|rebirth of detroit",
+  "card": "J Dilla — Rebirth of Detroit (2012)",
+  "spotify": "J Dilla — Rebirth of Detroit Instrumentals (2014, ALBUM, 22 軌, 台灣可播 null)",
+  "id": "433E9ZkBccrS3BwE9HQTCp",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:the square|r·e·s·o·r·t",
-  "card": "THE SQUARE — R·E·S·O·R·T (1985)",
-  "spotify": "T-SQUARE — R・E・S・O・R・T (1985, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "2Y4BfSutFsEOGvIzgEzd13",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:大象體操 elephant gym|夢境",
+  "card": "大象體操 Elephant Gym — 夢境 (2022)",
+  "spotify": "Elephant Gym — Dreams (2022, ALBUM, 12 軌, 台灣可播 null)",
+  "id": "3gGYHCVl2KuIIk4iyDO81f",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:ピンク・レディー|ベスト・ヒット・アルバム",
-  "card": "ピンク・レディー — ベスト・ヒット・アルバム (1977)",
-  "spotify": "Pink Lady — BEST HITS ALBUM (2022, ALBUM, 31 軌, 台灣可播 true)",
-  "id": "7I6HOJcah3ZCRbsa4VHsUL",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:chet baker|gerry mulligan quartet",
+  "card": "Chet Baker — Gerry Mulligan Quartet (1955)",
+  "spotify": "Gerry Mulligan Quartet — Gerry Mulligan Quartet (2016, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "2KwCgO4fksT3THnj5ofNa6",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:四人囃子|包",
-  "card": "四人囃子 — 包 (1978)",
-  "spotify": "四人囃子 — Bao (2002, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "7zF5lolEshV7UqrGgeqVtZ",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:toumani diabaté's symmetric orchestra|boulevard de l'indépendance",
+  "card": "Toumani Diabaté's Symmetric Orchestra — Boulevard de l'Indépendance (2006)",
+  "spotify": "Symmetric Orchestra — Boulevard de l'Indépendance (2006, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "2RmcBRi8Fjt3MFgj3J5Zib",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:菊地雅章|susto",
-  "card": "菊地雅章 — Susto (1981)",
-  "spotify": "Masabumi Kikuchi — ススト (2016, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "03RO3xQlKyLb1ndLasfh76",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:fela kuti|international thief thief (i.t.t.)",
+  "card": "Fela Kuti — International Thief Thief (I.T.T.) (1980)",
+  "spotify": "Fela Kuti — ITT (1980, SINGLE, 1 軌, 台灣可播 null)",
+  "id": "3129e77WFbCtfsdRG7Nl0C",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:本田竹曠|this is honda",
-  "card": "本田竹曠 — This Is Honda (1972)",
-  "spotify": "本田竹曠 — ジス・イズ・ホンダ remaster (2012, SINGLE, 6 軌, 台灣可播 true)",
-  "id": "2cjXsjg83yGiERbIi8aj37",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:fela kuti|beasts of no nation",
+  "card": "Fela Kuti — Beasts of No Nation (1989)",
+  "spotify": "Fela Kuti — Beasts of No Nation (1989, SINGLE, 1 軌, 台灣可播 null)",
+  "id": "0a7HzM8CedBqmVatCnPrSC",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:峰厚介|daguri",
-  "card": "峰厚介 — Daguri (1973)",
-  "spotify": "峰厚介 — ダグリ (2017, EP, 5 軌, 台灣可播 true)",
-  "id": "5c6MqcYE3wDaUyxbD6sjdH",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:amália rodrigues|amália no olympia",
+  "card": "Amália Rodrigues — Amália no Olympia (1957)",
+  "spotify": "Amália Rodrigues — Amália no Olympia (Remastered) (2011, ALBUM, 14 軌, 台灣可播 true)",
+  "id": "6iW6MghtcKICE0zY20cFuJ",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:jiro inagaki and soul media|head rock",
-  "card": "Jiro Inagaki and Soul Media — Head Rock (1970)",
-  "spotify": "Jiro Inagaki and His Soul Media — ヘッド・ロック (1970, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "4tLnXR7wNGD4o722P5n4h4",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:林生祥|大地書房",
+  "card": "林生祥 — 大地書房 (2010)",
+  "spotify": "林生祥 — 大地書房 (2025重新混音版) (2025, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "2Ol0aQoJf802wOxSDo6sdx",
+  "flags": "title-via-mb-release-name, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:jiro inagaki and soul media|funky stuff",
-  "card": "Jiro Inagaki and Soul Media — Funky Stuff (1975)",
-  "spotify": "Jiro Inagaki and His Soul Media — ファンキー・スタッフ (1975, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "6XJZInF8Eg8hLBGNKTeHEI",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:various artists|top gun (original motion picture soundtrack)",
+  "card": "Various Artists — Top Gun (Original Motion Picture Soundtrack) (1986)",
+  "spotify": "Various Artists — Top Gun - Motion Picture Soundtrack (Special Expanded Edition) (1999, COMPILATION, 15 軌, 台灣可播 true)",
+  "id": "6K8iDZW8jPaoiqSzFFebJA",
+  "flags": "edition-suffix, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:elmo hope|elmo hope trio",
-  "card": "Elmo Hope — Elmo Hope Trio (1960)",
-  "spotify": "Elmo Hope — Elmo Hope (2023 Remastered) (1959, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "3ssxvUwF8IGQNDIdMOl40s",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:michael gore|fame (the original soundtrack from the motion picture)",
+  "card": "Michael Gore — Fame (The Original Soundtrack From the Motion Picture) (1980)",
+  "spotify": "Various Artists — Fame (Original Motion Picture Soundtrack) (1980, COMPILATION, 12 軌, 台灣可播 true)",
+  "id": "0Dmq3geiHxPk20sTt8sXxy",
+  "flags": "artist-name-differs, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:al cohn & zoot sims|jazz alive! a night at the half note",
-  "card": "Al Cohn & Zoot Sims — Jazz Alive! A Night at the Half Note (1959)",
-  "spotify": "Zoot Sims — Jazz Alive! A Night At The Half Note (Live) (1959, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "7JG3HQ0se1jy6zJLQvHfrn",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:cat stevens|catch bull at four",
+  "card": "Cat Stevens — Catch Bull at Four (1972)",
+  "spotify": "Yusuf / Cat Stevens — Catch Bull At Four (Remastered 2022) (1972, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "6ldykgZnNBeqd34eXntFNx",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:ray charles|ray charles",
-  "card": "Ray Charles — Ray Charles (1957)",
-  "spotify": "Ray Charles — Ray Charles (aka: Hallelujah, I Love Her So) (1957, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "0cw6Sv7IwZ87aLPPvNPSd0",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:中森明菜|bitter and sweet",
+  "card": "中森明菜 — BITTER AND SWEET (1985)",
+  "spotify": "Akina Nakamori — BITTER AND SWEET (2012 Remaster) (1985, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "6ZySGnrk19iOppXvD4ZJzq",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:齊秦|狼的專輯",
-  "card": "齊秦 — 狼的專輯 (1985)",
-  "spotify": "Chyi Chin — 狼 (1985, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "07r4eTUqxQsezjNkrJcuHX",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:高橋幸宏|音楽殺人",
+  "card": "高橋幸宏 — 音楽殺人 (1980)",
+  "spotify": "高橋ユキヒロ — 音楽殺人 (1980, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "3rMkwQudG1pEqEmEVIU7iI",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:桑布伊|椏幹 yaangad",
-  "card": "桑布伊 — 椏幹 yaangad (2016)",
-  "spotify": "Sangpuy — 椏幹 (2016, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "1rWtKr5b3JJZOvzPZ64CcS",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:細野晴臣|s-f-x",
+  "card": "細野晴臣 — S-F-X (1984)",
+  "spotify": "Haruomi Hosono — S-F-X (2008, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "5EnQ7Xj8mZ32lGZtAbVwse",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:くるり|儚くも美しき12の変奏",
-  "card": "くるり — 儚くも美しき12の変奏 (2026)",
-  "spotify": "Quruli — Twelve Ephemeral Variations (2026, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "64v8q6vvalw0ypEXQP5FbU",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:lou rawls|lou rawls live!",
+  "card": "Lou Rawls — Lou Rawls Live! (1966)",
+  "spotify": "Lou Rawls — Live (1978, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "0RHxOjkG1CpNAGba3nN9c5",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:tappa zukie|tappa zukie in dub",
-  "card": "Tappa Zukie — Tappa Zukie in Dub (1976)",
-  "spotify": "Tapper Zukie — In Dub (1976, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "6IiIdOYlgXS9h7kLRStdFs",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:james brown|revolution of the mind",
+  "card": "James Brown — Revolution of the Mind (1971)",
+  "spotify": "James Brown — Revolution Of The Mind (Live) (1971, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "0ECtFRtCqJiGnK5FrzBlJ9",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:brian bennett & alan hawkshaw|synthesis",
-  "card": "Brian Bennett & Alan Hawkshaw — Synthesis (1974)",
-  "spotify": "Alan Hawkshaw — Kpm 1000 Series: Synthesis (1974, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "6H9lWC3gxOefkRfDrxmlaB",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:various artists|5: five years of hyperdub",
+  "card": "Various Artists — 5: Five Years of Hyperdub (2009)",
+  "spotify": "Various Artists — 5 Years Of Hyperdub (2014, COMPILATION, 32 軌, 台灣可播 null)",
+  "id": "7bTL38LMOO2a4RaSLJuiyL",
+  "flags": "title-via-mb-release-name, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:keith mansfield / john cameron|voices in harmony",
-  "card": "Keith Mansfield / John Cameron — Voices in Harmony (1973)",
-  "spotify": "Keith Mansfield — Kpm 1000 Series: Voices in Harmony (1973, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "3VmCC7JnGsOpPf2PncZX8o",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:朴樹|我去2000年",
+  "card": "朴樹 — 我去2000年 (1999)",
+  "spotify": "Pu Shu — 我去2000年 (1999, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "5MXApzS7FdKbHoVRK6IDtw",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:kebnekajse|kebnekaise ii",
-  "card": "Kebnekajse — Kebnekaise II (1973)",
-  "spotify": "Kebnekajse — Kebnekaise (1973, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "54ehcHgdUtzMUeA8ALp5PB",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:jethro tull|songs from the wood",
+  "card": "Jethro Tull — Songs from the Wood (1977)",
+  "spotify": "Jethro Tull — Songs from the Wood (1977, COMPILATION, 10 軌, 台灣可播 true)",
+  "id": "3hqr2lQ7zQdnyguyuID177",
+  "flags": "compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:σταύρος ξαρχάκος|ένα μεσημέρι",
-  "card": "Σταύρος Ξαρχάκος — Ένα μεσημέρι (1966)",
-  "spotify": "Stavros Xarhakos — Ena Mesimeri (2003, COMPILATION, 12 軌, 台灣可播 true)",
-  "id": "3P8otDntTJfywsgr6Gypbq",
-  "flags": "title-other-language, compilation-type",
-  "via": "xlang-manual"
+  "k": "cover6:doug e. fresh & the get fresh crew|oh, my god!",
+  "card": "Doug E. Fresh & The Get Fresh Crew — Oh, My God! (1986)",
+  "spotify": "Doug E. Fresh — Oh My God! (1986, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "6YZy18v4QjrjwEyhJ73M4P",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:γιώργος νταλάρας|50 χρόνια ρεμπέτικο τραγούδι",
-  "card": "Γιώργος Νταλάρας — 50 χρόνια ρεμπέτικο τραγούδι (1975)",
-  "spotify": "George Dalaras — 50 Hronia Rebetiko Tragoudi (Remastered) (1975, COMPILATION, 26 軌, 台灣可播 true)",
-  "id": "1BcbtOiI1jzonmruXdF0fW",
-  "flags": "title-other-language, compilation-type",
-  "via": "xlang-manual"
+  "k": "cover6:菅野よう子、シートベルツ|cowboy bebop",
+  "card": "菅野よう子、シートベルツ — COWBOY BEBOP (1998)",
+  "spotify": "Various Artists — COWBOY BEBOP (Original Motion Picture Soundtrack 3 - Blue) (1999, COMPILATION, 17 軌, 台灣可播 true)",
+  "id": "4MhCKW36bndX2VMQ8qYMv1",
+  "flags": "edition-suffix, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:βίκυ μοσχολιού|το τραμ το τελευταίο και άλλα αρχοντορεμπέτικα",
-  "card": "Βίκυ Μοσχολιού — Το τραμ το τελευταίο και άλλα αρχοντορεμπέτικα (1980)",
-  "spotify": "Vicky Mosholiou — To Tram To Teleftaio Kai Alla Arhontorempetika (2007, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "2BTBctGwLGCL2Wxiy3qy5t",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:r. d. burman|teesri manzil",
+  "card": "R. D. Burman — Teesri Manzil (1966)",
+  "spotify": "R. D. Burman — Teesri Manzil (Original Motion Picture Soundtrack) (1966, ALBUM, 8 軌, 台灣可播 null)",
+  "id": "28pZBUZCuqVof7XSmthRCU",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:明田川荘之|aketa's erotical piano solo & grotesque piano trio",
-  "card": "明田川荘之 — Aketa's Erotical Piano Solo & Grotesque Piano Trio (1975)",
-  "spotify": "明田川荘之 — アケタズ・エロチカル・ピアノ・ソロ & グロテスク・ピアノ・トリオ (2019, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "6iGWsDmf8XDuTQrzY0pmZB",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:a. r. rahman|bombay",
+  "card": "A. R. Rahman — Bombay (1995)",
+  "spotify": "A.R. Rahman — Bombay (Original Motion Picture Soundtrack) (1995, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "4ejbQMeAknwJAl346hKxMN",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:明田川荘之|yamazaki blues",
-  "card": "明田川荘之 — Yamazaki Blues (1983)",
-  "spotify": "明田川荘之 — 山崎ブルース (2019, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "0x8NhbI4LMpWLqEyymzhAY",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:michel berger|starmania",
+  "card": "Michel Berger — Starmania (1978)",
+  "spotify": "Starmania — Starmania (Remasterisé en 2009) (1978, ALBUM, 20 軌, 台灣可播 true)",
+  "id": "1KfEKYPClCYGHtJWTi6PCQ",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:takashi miyasaka quintet|soul tomato",
-  "card": "Takashi Miyasaka Quintet — Soul Tomato (1982)",
-  "spotify": "宮坂高史カルテット — ソウル・トマト (2019, SINGLE, 6 軌, 台灣可播 true)",
-  "id": "1VZVP7QKY927lW3PFRMLJ5",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:johnny cash|bitter tears: ballads of the american indian",
+  "card": "Johnny Cash — Bitter Tears: Ballads of the American Indian (1964)",
+  "spotify": "Johnny Cash — Bitter Tears: Johnny Cash Sings Ballads Of The American Indian (1964, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "6XCxXKCEeMPUD8WoHs4JNq",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:yasuhiro kohno trio + 1|peace",
-  "card": "Yasuhiro Kohno Trio + 1 — Peace (1983)",
-  "spotify": "河野康弘トリオ+1 — ピース (2019, SINGLE, 6 軌, 台灣可播 true)",
-  "id": "2j8j3lGXZmrCPsm26ioafK",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:big star|third/sister lovers",
+  "card": "Big Star — Third/Sister Lovers (1987)",
+  "spotify": "Big Star — Third (2016, ALBUM, 18 軌, 台灣可播 true)",
+  "id": "0NJYYhhvOATAkUipSJEBDb",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:テルズ・シンフォニア|human race party",
-  "card": "テルズ・シンフォニア — Human Race Party (1989)",
-  "spotify": "TERU'S SYMPHONIA — ヒューマン・レース・パーティー (1989, EP, 6 軌, 台灣可播 true)",
-  "id": "2kkWBtHJJhJrQGksD1l79k",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:x japan|blue blood",
+  "card": "X JAPAN — BLUE BLOOD (1989)",
+  "spotify": "X JAPAN — BLUE BLOOD REMASTERED EDITION (2008, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "03ScnRsp9QKQrzxNbgtNup",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:mr. sirius|dirge",
-  "card": "Mr. Sirius — Dirge (1990)",
-  "spotify": "ミスター・シリウス — ダージ (1990, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "3Z0mY47VsmIgJAE0zrsuiI",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:galt macdermot|hair: the american tribal love-rock musical",
+  "card": "Galt MacDermot — Hair: The American Tribal Love-Rock Musical (1968)",
+  "spotify": "Gerome Ragni — Hair (The New Broadway Cast Recording) (2009, ALBUM, 37 軌, 台灣可播 true)",
+  "id": "4ALVyY1OJCf30LCBwhkzOd",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:yas-kaz|縄文頌",
-  "card": "YAS-KAZ — 縄文頌 (1984)",
-  "spotify": "YAS-KAZ — Jomonsho (1984, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "2FH9tb8Ch0QWK3xCPfWpys",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:林憶蓮|都市觸覺, part ii: fuir la cité 逃離鋼筋森林",
+  "card": "林憶蓮 — 都市觸覺, Part II: Fuir la cité 逃離鋼筋森林 (1989)",
+  "spotify": "Sandy Lam — 都市觸覺, Pt. II (2014, ALBUM, 19 軌, 台灣可播 true)",
+  "id": "2eppPkIMnsH6J59qe0xJmS",
+  "flags": "title-via-mb-release-name, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:鈴木良雄|wings",
-  "card": "鈴木良雄 — Wings (1981)",
-  "spotify": "鈴木“チン”良雄 — ウイングス (1987, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "5tstqSzFhccCFoz8rPrnPN",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:various artists|the sound of siam, volume 2: molam & luk thung from north-east thailand 1970-1982",
+  "card": "Various Artists — The Sound of Siam, Volume 2: Molam & Luk Thung From North-East Thailand 1970-1982 (2014)",
+  "spotify": "Various Artists — The Sound of Siam, Vol. 2 (Molam & Luk Thung Isan from North-East Thailand 1970 - 1982) (2014, COMPILATION, 19 軌, 台灣可播 true)",
+  "id": "2F7TpOfpFILPVoqQiczPqi",
+  "flags": "title-via-mb-release-name, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:渋谷毅|shibuyan",
-  "card": "渋谷毅 — Shibuyan (1983)",
-  "spotify": "渋谷毅 — 渋やん (2019, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "7ahxoPmyRpNDjONteBqNHM",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:juan de la cruz band|himig natin",
+  "card": "Juan de la Cruz Band — Himig Natin (1973)",
+  "spotify": "Juan Dela Cruz Band — SCE Himig Natin (2008, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "1Pdd4q7h69sdoTVLTZe3Zu",
+  "flags": "edition-suffix, relive (原候選 6FCC2Aocqfp2LaGdE92IuM 是舊 ID)",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:目黒将司|『ペルソナ5』オリジナル・サウンドトラック",
-  "card": "目黒将司 — 『ペルソナ5』オリジナル・サウンドトラック (2017)",
-  "spotify": "ATLUS Sound Team — PERSONA5 ORIGINAL SOUNDTRACK (2017, ALBUM, 110 軌, 台灣可播 true)",
-  "id": "4pJT0WKggr4xk149X8A6KC",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:juan de la cruz band|maskara",
+  "card": "Juan de la Cruz Band — Maskara (1974)",
+  "spotify": "Juan Dela Cruz Band — Re-Issue Series Maskara (2008, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "4YGzfSk15N3J34xvPuoHjU",
+  "flags": "edition-suffix, relive (原候選 3vGOwNEkavrWg9OfvZLxnM 是舊 ID)",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:平沢進|berserk",
-  "card": "平沢進 — BERSERK (1997)",
-  "spotify": "Susumu Hirasawa — BERSERK Original Soundtrack (1997, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "6sABcXJUztOii5oEYbaw2S",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:валерий ободзинский|поёт валерий ободзинский",
+  "card": "Валерий Ободзинский — Поёт Валерий Ободзинский (1970)",
+  "spotify": "Valery Obodzinsky — Поёт Валерий Ободзинский (2023, ALBUM, 14 軌, 台灣可播 true)",
+  "id": "05GqlyCQk3nFJIlqQBbxVV",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:青江三奈|青江三奈ブルースを唄う",
-  "card": "青江三奈 — 青江三奈ブルースを唄う (1968)",
-  "spotify": "Mina Aoe — Mina Aoe Blues o Utau (2005, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "6sqI3m4qQqzDbpsPDkvgXL",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:various artists|thanh thúy 22 (những vùng đất mang tên anh)",
+  "card": "Various Artists — Thanh Thúy 22 (Những Vùng Đất Mang Tên Anh) (1974)",
+  "spotify": "Various Artists — Thanh Thúy 22 (Những Vùng Đất Mang Tên Anh) (1990, COMPILATION, 19 軌, 台灣可播 null)",
+  "id": "5VyCDmqHht9c7Bxq658Ig1",
+  "flags": "compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:윤상|윤상 2집 part 1",
-  "card": "윤상 — 윤상 2집 Part 1 (1992)",
-  "spotify": "Yoon Sang — PART1 그래도 안녕 (1992, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "5LurJ7vgRT8rTh6SRb9RFs",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:寺川秀保クァルテット|introducing hideyasu terakawa quartet live featuring hiroshi fujii",
+  "card": "寺川秀保クァルテット — Introducing Hideyasu Terakawa Quartet Live Featuring Hiroshi Fujii (1978)",
+  "spotify": "Hideyasu Terakawa Quartet — Introducing Hideyasu Terakawa Quartet Live Featuring Hiroshi Fujii (1978, ALBUM, 7 軌, 台灣可播 true)",
+  "id": "6fR8oSHydBSK285XhgBVdb",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:전인권|파랑새",
-  "card": "전인권 — 파랑새 (1988)",
-  "spotify": "Jeon Inkwon — 파랑새 / 아침이 밝아올 때 까지 (1988, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "5muIB7V20VtsJ81mQa6k4v",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:鈴木良雄|morning picture",
+  "card": "鈴木良雄 — Morning Picture (1984)",
+  "spotify": "Yoshio Chin Suzuki — モーニング・ピクチャー (2019, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "0nwnSiW0Zeo2UnODZu1UNC",
+  "flags": "title-via-mb-release-name, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:신해철|신해철",
-  "card": "신해철 — 신해철 (1990)",
-  "spotify": "Shin Hae Chul — Don`t look so sad (1990, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "0HNkioxOKnubFp0F3ARJWt",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:metró|metro",
+  "card": "Metró — Metro (1969)",
+  "spotify": "metro — Metro (2023, EP, 5 軌, 台灣可播 true)",
+  "id": "5nuKiNrqlbjb1xuBjc8UYF",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:fin.k.l|blue rain",
-  "card": "Fin.K.L — Blue Rain (1998)",
-  "spotify": "Fin.K.L — Fine Killing Liberty : Blue Rain (1998, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "7qYBfdhb8Lq4icwXhHoXoe",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:asin|asin",
+  "card": "Asin — Asin (1978)",
+  "spotify": "Asin — Re-Issue Series: Asin (2004, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "6BQ6nRcDhHjela0LX9EfvM",
+  "flags": "edition-suffix, self-titled-or-short-name-year-gap, relive (原候選 6Nkk1n9AxujSuSfM1VKS5H 是舊 ID)",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:二手玫瑰|二手玫瑰",
-  "card": "二手玫瑰 — 二手玫瑰 (2003)",
-  "spotify": "Second Hand Rose — Second Hand Rose (Er Shou Mei Gui) (2003, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "226S81vk5ke9iMEiAa4vyT",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:муслим магомаев|муслим магомаев",
+  "card": "Муслим Магомаев — Муслим Магомаев (1970)",
+  "spotify": "Muslim Magomayev — \"Чёртово колесо\" и другие песни (1970, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "2noRYRJpLbZXxuBS2LiTds",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:cccp - fedeli alla linea|epica etica etnica pathos",
-  "card": "CCCP - Fedeli alla linea — Epica Etica Etnica Pathos (1990)",
-  "spotify": "CCCP – Fedeli Alla Linea — Epica Etica Etnica Pathos (30° Anniversario) (1990, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "6amRFNxNRwxSxYetYyFDgB",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:scanner|mass observation",
+  "card": "Scanner — Mass Observation (1994)",
+  "spotify": "Scanner — Mass Observation (Remaster) (2018, ALBUM, 5 軌, 台灣可播 true)",
+  "id": "1gxNORiKDeoMzo5QSAVSyZ",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:추다혜차지스|소수민족",
-  "card": "추다혜차지스 — 소수민족 (2025)",
-  "spotify": "CHUDAHYE CHAGIS — SOSUMINJOK (2025, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "6KSOaGCiqk1T1pB15glhQF",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:sphere|inside ourselves",
+  "card": "Sphere — Inside Ourselves (1974)",
+  "spotify": "Sphere — Inside Ourselves (Remastered) (2023, ALBUM, 7 軌, 台灣可播 true)",
+  "id": "0lpXZJqcUtjmLD0vqXwwSP",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:坂本慎太郎|ヤッホー",
-  "card": "坂本慎太郎 — ヤッホー (2026)",
-  "spotify": "Shintaro Sakamoto — Yoo-hoo (2026, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "2ovdkF5kkDDWfjJgk9rHtu",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:rashied ali & frank lowe|duo exchange",
+  "card": "Rashied Ali & Frank Lowe — Duo Exchange (1973)",
+  "spotify": "Rashied Ali — Duo Exchange: Complete Sessions (1973, SINGLE, 2 軌, 台灣可播 true)",
+  "id": "7sdM3LMU8Kj8OQLHG9OtPJ",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:mass of the fermenting dregs|祝おう",
-  "card": "MASS OF THE FERMENTING DREGS — 祝おう (2026)",
-  "spotify": "MASS OF THE FERMENTING DREGS — Iwaou (2026, EP, 6 軌, 台灣可播 true)",
-  "id": "3IAu2faS3zOlSoYxD3c7xq",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:various artists|o brother, where art thou? music from a film by joel coen & ethan coen",
+  "card": "Various Artists — O Brother, Where Art Thou? Music From a Film by Joel Coen & Ethan Coen (2000)",
+  "spotify": "Various Artists — O Brother, Where Art Thou? (Music From The Motion Picture / Deluxe Edition) (2000, COMPILATION, 33 軌, 台灣可播 true)",
+  "id": "61tm5F4leYEEoPPcqkOblM",
+  "flags": "title-via-mb-release-name, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:深町純|jun fukamachi at steinway",
-  "card": "深町純 — Jun Fukamachi At Steinway (1976)",
-  "spotify": "Jun Fukamachi — At Steinway 衝撃のピアノ・ソロ (1976, EP, 4 軌, 台灣可播 true)",
-  "id": "4qrmfXV4YJXUdaVovu7nha",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:閃靈|十殿",
+  "card": "閃靈 — 十殿 (2009)",
+  "spotify": "CHTHONIC — Mirror of Retribution (2009, ALBUM, 12 軌, 台灣可播 null)",
+  "id": "1YHXoORea86A5e9gV47TX9",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:深町純|the sea of dirac",
-  "card": "深町純 — The Sea Of Dirac (1977)",
-  "spotify": "Jun Fukamachi — ディラックの海 (1977, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "0oAepDQfbDcUdE2iQKvFcO",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:滅火器|衝啦!",
+  "card": "滅火器 — 衝啦! (2007)",
+  "spotify": "Fire EX. — Let's Go! (2007, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "50GLf0QKXjyGrtYampuNgk",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:深町純|quark",
-  "card": "深町純 — Quark (1980)",
-  "spotify": "Jun Fukamachi — クオーク (1980, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "7wBx5WyE8lW6feEE5JrudW",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:burial|antidawn",
+  "card": "Burial — Antidawn (2022)",
+  "spotify": "Burial — Antidawn EP (2022, EP, 5 軌, 台灣可播 null)",
+  "id": "7LtQeOwb04n1ovSnFax21b",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:ゼロ戦|サンライズ",
-  "card": "ゼロ戦 — サンライズ (1977)",
-  "spotify": "ZEROSEN — SUNRISE (2017, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "1hwFH7squogu4ZmtItMTUO",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:merzbow|rainbow electronics",
+  "card": "Merzbow — Rainbow Electronics (1990)",
+  "spotify": "Merzbow — Rainbow Electronics (1990, SINGLE, 1 軌, 台灣可播 true)",
+  "id": "32773LJ6OWwjVF8KwOTR1Y",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:益田幹夫|trace",
-  "card": "益田幹夫 — Trace (1974)",
-  "spotify": "益田幹夫 — トレイス (1974, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "3fHdv09NllKaF3LaduC2as",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:r.d. burman|amar prem",
+  "card": "R.D. Burman — Amar Prem (1971)",
+  "spotify": "R. D. Burman — Amar Prem (Original Motion Picture Soundtrack) (1971, ALBUM, 9 軌, 台灣可播 null)",
+  "id": "2eUczyrgWxGjL6jDXZDxBl",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:益田幹夫|mickey's mouth",
-  "card": "益田幹夫 — Mickey's Mouth (1976)",
-  "spotify": "益田幹夫 — ミッキーズ・マウス (1976, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "01cNG3NHrISe6NS1NtExeW",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:r.d. burman|kati patang",
+  "card": "R.D. Burman — Kati Patang (1970)",
+  "spotify": "R. D. Burman — Kati Patang (Original Motion Picture Soundtrack) (1970, ALBUM, 18 軌, 台灣可播 null)",
+  "id": "1OwB3P97qeFzhDQYYHy5uv",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:森園勝敏|bad anima",
-  "card": "森園勝敏 — Bad Anima (1978)",
-  "spotify": "Katsutoshi Morizono — バッド・アニマ (1978, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "56XsYwpTUkN5jDuKsAUb5F",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:古代祐三|bare knuckle",
+  "card": "古代祐三 — Bare Knuckle (1991)",
+  "spotify": "Yuzo Koshiro — Streets of Rage (Official Game Soundtrack) (2020, ALBUM, 17 軌, 台灣可播 true)",
+  "id": "3qjsSdcrvlSS0HwJzjLQJE",
+  "flags": "title-via-mb-release-name, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:森園勝敏|escape",
-  "card": "森園勝敏 — Escape (1980)",
-  "spotify": "Katsutoshi Morizono — エスケープ (1980, EP, 6 軌, 台灣可播 true)",
-  "id": "08HXo7VmZt3GVY8eQHxOz7",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:菅野よう子|残響のテロル オリジナル・サウンドトラック",
+  "card": "菅野よう子 — 残響のテロル オリジナル・サウンドトラック (2014)",
+  "spotify": "Yoko Kanno — 残響のテロル　オリジナル・サウンドトラック (2014, ALBUM, 18 軌, 台灣可播 null)",
+  "id": "5FzuQABR0MQBC4X60iEzSF",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:森園勝敏|spirits",
-  "card": "森園勝敏 — Spirits (1981)",
-  "spotify": "Katsutoshi Morizono — スピリッツ (1981, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "7aNWybfjh1dDDHRNAen2Xf",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:김완선|김완선 5집",
+  "card": "김완선 — 김완선 5집 (1990)",
+  "spotify": "Kim Wan-sun — Piero laughs at us (1990, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "5sXH85pudxKAjusr97Ghb4",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:大野俊三|quarter moon",
-  "card": "大野俊三 — Quarter Moon (1979)",
-  "spotify": "Shunzo Ohno — クォーター・ムーン (1979, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "0xlKZizICukFFf5IPqbYDc",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:shinee|누난 너무 예뻐 (replay)",
+  "card": "SHINee — 누난 너무 예뻐 (Replay) (2008)",
+  "spotify": "SHINee — Replay - The First Mini Album (2008, EP, 5 軌, 台灣可播 true)",
+  "id": "2zarKiOQYtJ9PGWxYxUOk5",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:大野俊三|antares",
-  "card": "大野俊三 — Antares (1980)",
-  "spotify": "Shunzo Ohno — アンターレス (1980, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "1br3EN6GYmYLbqp6mLwfUc",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:刺蝟|noise hit world 噪音襲擊世界",
+  "card": "刺蝟 — Noise Hit World 噪音襲擊世界 (2007)",
+  "spotify": "Hedgehog — Noise Hit World (2007, ALBUM, 11 軌, 台灣可播 null)",
+  "id": "46hUtmNTQtWFe4I93b4hEe",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:大野俊三|something's coming",
-  "card": "大野俊三 — Something's Coming (1975)",
-  "spotify": "Shunzo Ohno — サムシングズ・カミング (1975, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "7zikeXUXgnMy4cxbNKGU6m",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:吹萬|白夜",
+  "card": "吹萬 — 白夜 (2012)",
+  "spotify": "Chui Wan — 白夜 (2012, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "535MTC9Xvo6NwlabYLFM8G",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:村田有美|卑弥呼",
-  "card": "村田有美 — 卑弥呼 (1981)",
-  "spotify": "Yumi Murata — Himiko (1981, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "2x68FT05kJTiLbtul2gsBj",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:aníbal velásquez|mambo loco",
+  "card": "Aníbal Velásquez — Mambo Loco (2010)",
+  "spotify": "Anibal Velasquez — Mambo Loco (Analog Africa No. 7) (2010, ALBUM, 10 軌, 台灣可播 null)",
+  "id": "4wlTfJBXUMlGum0HufadsW",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:土取利行|磬石（サヌカイト） 古代石の自然律",
-  "card": "土取利行 — 磬石（サヌカイト） 古代石の自然律 (1986)",
-  "spotify": "Toshi Tsuchitori — Sanukaito Stone sounds of the Paleolithic Era in Japan (2008, EP, 4 軌, 台灣可播 true)",
-  "id": "6mxshocDUIcNN5HhVSzQFw",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:various artists|cumbias chichadélicas: peruvian psychedelic chicha",
+  "card": "Various Artists — Cumbias Chichadélicas: Peruvian Psychedelic Chicha (2011)",
+  "spotify": "Various Artists — Cumbias Chichadelicas: Peruvian Psychedelic Chicha (2014, COMPILATION, 16 軌, 台灣可播 true)",
+  "id": "1YCdKn5y7C99mM2sb3QTlo",
+  "flags": "compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:ジョージ川口|george kawaguchi plays herbie hancock",
-  "card": "ジョージ川口 — George Kawaguchi Plays Herbie Hancock (1987)",
-  "spotify": "ジョージ川口 — ジョージ川口プレイズ・ハービー・ハンコック (1987, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "6fnN5XA4FAe0vsHftDFt7S",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:johnny hallyday|vie",
+  "card": "Johnny Hallyday — Vie (1970)",
+  "spotify": "Johnny Hallyday — Vie (2022, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "2X9rWSANnBMne49pDu9O8Y",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:笠井紀美子 with cedar walton trio|kimiko is here",
-  "card": "笠井紀美子 with Cedar Walton Trio — Kimiko Is Here (1975)",
-  "spotify": "Kimiko Kasai — キミコ・イズ・ヒア (1975, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "2gDIdtgukXNpEsGYK89R7f",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:udo lindenberg & das panikorchester|alles klar auf der andrea doria",
+  "card": "Udo Lindenberg & Das Panikorchester — Alles klar auf der Andrea Doria (1973)",
+  "spotify": "Udo Lindenberg — Alles klar auf der Andrea Doria (Remastered) (2002, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "0Z07aB4qtgbhQg3xWLsveX",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:北村英治 & happy cooking all stars|sapporo concert",
-  "card": "北村英治 & Happy Cooking All Stars — Sapporo Concert (1980)",
-  "spotify": "Eiji Kitamura — 札幌コンサート (1991, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "2iEkTSOFHFowNwnCJzbCP4",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:折坂悠太|呪文",
+  "card": "折坂悠太 — 呪文 (2024)",
+  "spotify": "Yuta Orisaka — Jumon (2024, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "4ugVLxrB52MJBu39B61Fbd",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:今田勝|andalusian breeze",
-  "card": "今田勝 — Andalusian Breeze (1980)",
-  "spotify": "Masaru Imada — アンダルシアの風+1 remaster (2017, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "65lxnnyGYSDZceTELBFapB",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:gherkin jerks|stomp the beat",
+  "card": "Gherkin Jerks — Stomp the Beat (1988)",
+  "spotify": "Gherkin Jerks — Stomp the Beat EP (2002, EP, 6 軌, 台灣可播 true)",
+  "id": "1Wz2aroi0iIMK0SjBvYlFA",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:今田勝|carnival",
-  "card": "今田勝 — Carnival (1981)",
-  "spotify": "Masaru Imada — 哀愁のカーニヴァル+1 remaster (2017, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "5ZBd1NofnHt74EjSHRqK2m",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:judge|there will be quiet...",
+  "card": "Judge — There Will Be Quiet... (1990)",
+  "spotify": "Judge — The Storm (1990, SINGLE, 3 軌, 台灣可播 true)",
+  "id": "29EaY4tQ2LTSsEOTRkSw9K",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:steps|paradox - live at seventh avenue south",
-  "card": "Steps — Paradox - Live At Seventh Avenue South (1982)",
-  "spotify": "Steps — Paradox (1981, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "55F7RCqOtEVjdeXEOzKheT",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:faramarz aslani|دلمشغولی‌ها",
+  "card": "Faramarz Aslani — دلمشغولی‌ها (1977)",
+  "spotify": "Faramarz Aslani — Age Ye Rooz (1992, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "4k664FvSf20mWMrkpYLIBs",
+  "flags": "edition-suffix, relive (原候選 2hiS731kSkbh66PCUGHh5E 是舊 ID)",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:prince far i and the arabs|cry tuff dub encounter chapter 1",
-  "card": "Prince Far I and the Arabs — Cry Tuff Dub Encounter Chapter 1 (1978)",
-  "spotify": "Prince Far I — Crytuff Dub Encounter: Chapter One (1978, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "01M4Jt3pFiOq7spUx03YUS",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:大象體操 elephant gym|水底",
+  "card": "大象體操 Elephant Gym — 水底 (2018)",
+  "spotify": "Elephant Gym — Underwater (2018, ALBUM, 8 軌, 台灣可播 null)",
+  "id": "7e7NwDlztKAdnioBTzF2iq",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:hi-rock|คนพันธุ์ร็อค",
-  "card": "Hi-Rock — คนพันธุ์ร็อค (1990)",
-  "spotify": "Hi-Rock — คนพันธ์ร็อก (1991, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "7oiWLiGJHQOXi58HGd2bfn",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:原子邦妮|折桂令",
+  "card": "原子邦妮 — 折桂令 (2012)",
+  "spotify": "Astro Bunny — 折桂令 (2015, ALBUM, 9 軌, 台灣可播 null)",
+  "id": "0TuiIgDT0aTYaSweGEbwbe",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:the lemons|залуу ленины ойролцоо 3н давхарт",
-  "card": "The Lemons — Залуу Ленины ойролцоо 3н давхарт (2009)",
-  "spotify": "The Lemons  — Zaluu Leninii Oiroltsoo 3n Davhart... (2009, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "3SpJNLZ0Uq9bB7uNss5Fto",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:ဇော်ဝင်းထွဋ်|မာကျူရီည",
+  "card": "ဇော်ဝင်းထွဋ် — မာကျူရီည (1984)",
+  "spotify": "Zaw Win Htut — Markyuri Nya (2020, ALBUM, 15 軌, 台灣可播 null)",
+  "id": "0fQiD2SV5X0psHc2Gpvr6k",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:kluaythai|12 animals (สิบสองสัตว์)",
-  "card": "KLUAYTHAI — 12 Animals (สิบสองสัตว์) (2009)",
-  "spotify": "Kluaythai — สิบสองสัตว์ (2009, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "1UxM64JE90utNABPSy5txa",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:various artists|thai beat a go-go, volume 1",
+  "card": "Various Artists — Thai Beat a Go-Go, Volume 1 (2004)",
+  "spotify": "Various Artists — Thai Beat A Go-Go Vol. 1 (2004, COMPILATION, 20 軌, 台灣可播 true)",
+  "id": "68rQx2qy2UpgwAknBwnb46",
+  "flags": "compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:аравт|нүүдлийн дайчид",
-  "card": "Аравт — Нүүдлийн дайчид (2015)",
-  "spotify": "Aravt — Nuudliin Daichid (2015, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "4ZavMUxp1AXKcndmu3DRVH",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:秋吉敏子|toshiko's piano",
+  "card": "秋吉敏子 — Toshiko's Piano (1954)",
+  "spotify": "Toshiko Akiyoshi — Toshiko's Piano (1958, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "5CMW0IwBIASyldMgRZ8S3q",
+  "flags": "artist-name-differs, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:аравт|гүрэн",
-  "card": "Аравт — Гүрэн (2017)",
-  "spotify": "Aravt — Guren (2017, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "2B8h2fk7ZIPDE1s3OVO6MZ",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:白木秀雄|祭りの幻想",
+  "card": "白木秀雄 — 祭りの幻想 (1961)",
+  "spotify": "Hideo Shiraki — In Fiesta (2017, ALBUM, 7 軌, 台灣可播 true)",
+  "id": "68D1FiUKh3UDtu9Tum1vqy",
+  "flags": "artist-name-differs, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:carl perkins (rockabilly)|dance album of carl perkins",
-  "card": "Carl Perkins (rockabilly) — Dance Album of Carl Perkins (1957)",
-  "spotify": "Carl Perkins — The Dance Album (1957, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "5pplTeBAdCT686ubsru4sy",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:中村八大|hachidai nakamura",
+  "card": "中村八大 — HACHIDAI NAKAMURA (1959)",
+  "spotify": "Hachidai Nakamura — 中村八大 (1959, ALBUM, 14 軌, 台灣可播 true)",
+  "id": "5Ncjj9ISkKdZclVyOK2Hz1",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:熊仔|夢想成真 sisyphus' dream",
-  "card": "熊仔 — 夢想成真 Sisyphus' Dream (2019)",
-  "spotify": "Kumachan — 夢想成真 (2019, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "7q5NaZqLwkvOIl9uCBOJ0v",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:miles davis|miles davis, vol. 2",
+  "card": "Miles Davis — Miles Davis, Vol. 2 (1953)",
+  "spotify": "Miles Davis — Volume 2 (1956, COMPILATION, 11 軌, 台灣可播 true)",
+  "id": "01EFyT5MpC3LYaOzws2Yjv",
+  "flags": "title-via-mb-release-name, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:deepflow|양화",
-  "card": "Deepflow — 양화 (2015)",
-  "spotify": "DEEPFLOW — YANGHWA (2015, ALBUM, 15 軌, 台灣可播 true)",
-  "id": "2MUW5FYsnyWRAL2j6zc9hL",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:jimmy smith|a date with jimmy smith, volume 1",
+  "card": "Jimmy Smith — A Date With Jimmy Smith, Volume 1 (1957)",
+  "spotify": "Jimmy Smith — A Date With Jimmy Smith (Volume One) (1957, ALBUM, 3 軌, 台灣可播 true)",
+  "id": "5qs5thwKiEidvLMMMBNgPl",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:넉살|작은 것들의 신",
-  "card": "넉살 — 작은 것들의 신 (2016)",
-  "spotify": "Nucksal — The God of Small Things (2016, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "03UJQowlQWa3jnOgp7FPXf",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:jimmy smith|a date with jimmy smith, volume 2",
+  "card": "Jimmy Smith — A Date With Jimmy Smith, Volume 2 (1957)",
+  "spotify": "Jimmy Smith — A Date With Jimmy Smith (Volume Two) (1957, ALBUM, 3 軌, 台灣可播 true)",
+  "id": "3hnYLzhyLqTXg0goih5bLB",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:ktl|ktl 2",
-  "card": "KTL — KTL 2 (2007)",
-  "spotify": "KTL — II (2007, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "2zo4tDbrdXzlpTaZrMzlZL",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:freddie hubbard|the night of the cookers: live at club la marchal, volume 1",
+  "card": "Freddie Hubbard — The Night of the Cookers: Live at Club La Marchal, Volume 1 (1965)",
+  "spotify": "Freddie Hubbard — The Night Of The Cookers (Volume One/Live) (1965, ALBUM, 2 軌, 台灣可播 true)",
+  "id": "4kBRqoHFQZHaZ3sHfvAN3U",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:ktl|ktl",
-  "card": "KTL — KTL (2006)",
-  "spotify": "KTL — I (2006, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "7iBzq6ruoxaIr4t2oT62xn",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:freddie hubbard|the night of the cookers: live at club la marchal, volume 2",
+  "card": "Freddie Hubbard — The Night of the Cookers: Live at Club La Marchal, Volume 2 (1966)",
+  "spotify": "Freddie Hubbard — The Night Of The Cookers (Volume Two/Live) (1965, ALBUM, 2 軌, 台灣可播 true)",
+  "id": "2chCrJTDq8aD9wO75w7fAM",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:近藤等則|大変 taihen",
-  "card": "近藤等則 — 大変 Taihen (1984)",
-  "spotify": "近藤等則 — 大変 (1999, SINGLE, 6 軌, 台灣可播 true)",
-  "id": "5AHJv3sPU0saBX8b6as9CD",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:jimmy mcgriff|black pearl",
+  "card": "Jimmy McGriff — Black Pearl (1971)",
+  "spotify": "Jimmy McGriff — Black Pearl (Live) (1971, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "1suzUa0VyDntg1AHPdsI5P",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:佐藤允彦|マグノリアの木",
-  "card": "佐藤允彦 — マグノリアの木 (1977)",
-  "spotify": "佐藤允彦 — Magnolia No Ki (1977, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "2o7G4AZxeiyNjp8j7bywCA",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:kenny burrell|freedom",
+  "card": "Kenny Burrell — Freedom (1979)",
+  "spotify": "Kenny Burrell — Freedom (Hd Remastered) (2018, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "2U3eL01LiRk9HqDg1sYUYK",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:ruja|ruja",
-  "card": "Ruja — Ruja (1982)",
-  "spotify": "RUJA — Esimene (1981, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "3qbKrJDKGD9ysWlK3RXQ0L",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:les mccann ltd.|les mccann ltd. plays the shout",
+  "card": "Les McCann Ltd. — Les McCann Ltd. Plays The Shout (1960)",
+  "spotify": "Les McCann Ltd. — The Shout (Live) (1960, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "6K3aM3eSZaol2bpvKJLN8a",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:marjan|كوير دل",
-  "card": "Marjan — كوير دل (1996)",
-  "spotify": "Marjan — Kavire Del (2008, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "1VkbrcP8DMzAxtqzLXIW4D",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:miles davis|miles davis, volume 1",
+  "card": "Miles Davis — Miles Davis, Volume 1 (1955)",
+  "spotify": "Miles Davis — Volume 1 (1956, COMPILATION, 12 軌, 台灣可播 true)",
+  "id": "4z4ZBpXhnvBoWFBnkHWpeo",
+  "flags": "title-via-mb-release-name, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:dariush|cheshme man",
-  "card": "Dariush — Cheshme Man (1991)",
-  "spotify": "Dariush — Cheshme Man, Dariush 2 (1991, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "4B4tfBqq9aap2aLE9AwLLC",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:ronnie laws|portrait of the isley brothers: harvest for the world",
+  "card": "Ronnie Laws — Portrait of the Isley Brothers: Harvest for the World (1998)",
+  "spotify": "Ronnie Laws — Harvest For The World (1998, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "56qktZBJUwgoaSmGhzcY0w",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:椅子樂團|love dialogue",
-  "card": "椅子樂團 — Love Dialogue (2025)",
-  "spotify": "The Chairs — 愛的對白 (2025, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "6LHSVcmUUJuSVuBt14uGEV",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:freddie hubbard|without a song: live in europe 1969",
+  "card": "Freddie Hubbard — Without a Song: Live in Europe 1969 (2009)",
+  "spotify": "Freddie Hubbard — Without A Song (2009, ALBUM, 7 軌, 台灣可播 true)",
+  "id": "61NRZuGJAHL2ujBK5TXhde",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:川秋沙|人造沙洲",
-  "card": "川秋沙 — 人造沙洲 (2012)",
-  "spotify": "Goosander — Artificial Shoal (2012, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "5INiWhC0JmGLkwKANp91ss",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:村岡実|bamboo",
+  "card": "村岡実 — Bamboo (1970)",
+  "spotify": "Minoru Muraoka — Bamboo (1970, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "3q4PfaZLuRApEjGT7Mm2N1",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:လေးဖြူ|ပင်လယ်အော်သံ",
-  "card": "လေးဖြူ — ပင်လယ်အော်သံ (1994)",
-  "spotify": "Lay Phyu — Gandarya Pin Lal La Min Aww Than (1994, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4K7if2LFupUh3nUgmixP7E",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:佐藤允彦 & 稲垣次郎とビッグ・ソウル・メディア|bridge over troubled water",
+  "card": "佐藤允彦 & 稲垣次郎とビッグ・ソウル・メディア — Bridge Over Troubled Water (1971)",
+  "spotify": "Masahiko Sato — 明日に架ける橋 (1971, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "7BywsdNgBXt7Am1auLSHdm",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:秋吉敏子クインテット|toshiko at top of the gate",
-  "card": "秋吉敏子クインテット — Toshiko At Top Of The Gate (1969)",
-  "spotify": "秋吉敏子 — トップ・オブ・ザ・ゲイトの秋吉敏子 (1969, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "3Fej0fpXRKA15oH50x1UCk",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:mal waldron & 日野皓正|reminicent suite",
+  "card": "Mal Waldron & 日野皓正 — Reminicent Suite (1973)",
+  "spotify": "Mal Waldron — レミニッセント・スイート (1973, SINGLE, 2 軌, 台灣可播 true)",
+  "id": "5JT9znRPRJTbc9OZCOweUD",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:本田竹広|jōdo",
-  "card": "本田竹広 — Jōdo (1970)",
-  "spotify": "本田竹曠 — 浄土 (2006, SINGLE, 4 軌, 台灣可播 true)",
-  "id": "7p8pl5dfnTC0Z4MrAqLLDU",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:阿川泰子|night line",
+  "card": "阿川泰子 — Night Line (1983)",
+  "spotify": "Yasuko Agawa — NIGHT LINE (2016, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "0nOdKWbIsZ5oMc01vlzWc2",
+  "flags": "self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:宮沢昭|'round midnight - amazing jazz ballad",
-  "card": "宮沢昭 — 'Round Midnight - Amazing Jazz Ballad (1985)",
-  "spotify": "宮沢昭 — ラウンド・ミッドナイト (1985, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "4tYUFCawIVsw6TRi6ZHscj",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:teddy wilson, 北村英治|teddy wilson meets eiji kitamura",
+  "card": "Teddy Wilson, 北村英治 — Teddy Wilson Meets Eiji Kitamura (1970)",
+  "spotify": "Eiji Kitamura — After You've Gone (2003, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "4xWQtqDp09FEqfZE8W5etp",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:石川晶とカウント・バッファローズ|african rock",
-  "card": "石川晶とカウント・バッファローズ — African Rock (1971)",
-  "spotify": "石川晶とカウント・バッファローズ — アフリカン・ロック (2015, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "5Az3FcVDc2Gw5yq6DcihQu",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:casiopea|4×4",
+  "card": "Casiopea — 4×4 (1982)",
+  "spotify": "CASIOPEA — 4×4 FOUR BY FOUR (1982, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "2y2qjubfKLOMM7r8URQMdV",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:松本英彦|four wings",
-  "card": "松本英彦 — Four Wings (1980)",
-  "spotify": "Hidehiko Matsumoto — フォーウィングス (1994, SINGLE, 6 軌, 台灣可播 true)",
-  "id": "4MnkRGiwtSWgCngiXSF6XG",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:the pentagon|the pentagon",
+  "card": "The Pentagon — The Pentagon (1976)",
+  "spotify": "PENTAGON — PENTAGON (2016, EP, 7 軌, 台灣可播 true)",
+  "id": "5qGs7VDF4c6yg7w9x6svTx",
+  "flags": "artist-name-differs, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:白木秀雄クインテット|plays horace silver",
-  "card": "白木秀雄クインテット — Plays Horace Silver (1962)",
-  "spotify": "白木秀雄 — 白木秀雄プレイズ・ホレス・シルヴァー (1962, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "0XBlZKVtgvMLGugfTgN8hi",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:鈴木弘|cat",
+  "card": "鈴木弘 — Cat (1976)",
+  "spotify": "鈴木 弘 — キャット (1976, ALBUM, 5 軌, 台灣可播 true)",
+  "id": "7DIXqjTX8IlgSKRR7DrhB9",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:世良譲トリオ|bacchus swing",
-  "card": "世良譲トリオ — Bacchus Swing (1974)",
-  "spotify": "世良譲トリオ — バッカス・スイング (1994, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "3oILZUIhg6DlLzWCy90LnT",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:terri lyne carrington & social science|waiting game",
+  "card": "Terri Lyne Carrington & Social Science — Waiting Game (2019)",
+  "spotify": "Terri Lyne Carrington — Waiting Game (2019, ALBUM, 15 軌, 台灣可播 true)",
+  "id": "6MQKtOTMLJKwXdooujNavN",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:北村英治|happy cooking",
-  "card": "北村英治 — Happy Cooking (1973)",
-  "spotify": "Eiji Kitamura — ハッピー・クッキング (1986, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "2bofB6rn2FMnAUDJZDUlzV",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:nik bärtsch's ronin|awase",
+  "card": "Nik Bärtsch's Ronin — Awase (2018)",
+  "spotify": "Nik Bärtsch — Awase (2018, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "3qxMkn8mxeVai2ThaI4Uvg",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:jutta hipp|with zoot sims",
-  "card": "Jutta Hipp — With Zoot Sims (1957)",
-  "spotify": "Jutta Hipp — Jutta Hipp With Zoot Sims (Expanded Edition) (1957, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "3Caef1zBtNTPEIg5C3XZI2",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:類家心平|rs5pb",
+  "card": "類家心平 — RS5pb (2020)",
+  "spotify": "Shinpei Ruike — RS5pb (2020, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "2NOB1tNG2MQmJXVNa0nwxc",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:kenny dorham & jackie mclean|inta somethin'",
-  "card": "Kenny Dorham & Jackie McLean — Inta Somethin' (1962)",
-  "spotify": "Kenny Dorham — Inta Somethin' (Recorded Live At The Jazz Workshop, San Francisco) (1962, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "5uupmtb3qo6toWAqXZXJ3N",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:wolfgang|wolfgang",
+  "card": "Wolfgang — Wolfgang (1995)",
+  "spotify": "Wolfgang — The Legends Series: Wolfgang (2004, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "1pWlo5rxmpSCfFVN78cCDL",
+  "flags": "title-via-mb-release-name, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:george russell & the living time orchestra|the african game",
-  "card": "George Russell & The Living Time Orchestra — The African Game (1985)",
-  "spotify": "George Russell — The African Game (Live From Boston, Massachusetts / 1986) (1986, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "6jculQiLU9rgxuFLDujO2p",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:verckys et l'orchestre vévé|congolese funk, afrobeat & psychedelic rumba 1969-1978",
+  "card": "Verckys et l'Orchestre Vévé — Congolese Funk, Afrobeat & Psychedelic Rumba 1969-1978 (2014)",
+  "spotify": "Verckys & L'Orchestre Vévé — Congolese Funk, Afrobeat & Psychedelic Rumba 1969-1978 (Analog Africa No. 17) (2014, COMPILATION, 11 軌, 台灣可播 null)",
+  "id": "32Dk87juogHGfsvZBGr4CS",
+  "flags": "artist-name-differs, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:george russell & the living time orchestra|so what",
-  "card": "George Russell & The Living Time Orchestra — So What (1986)",
-  "spotify": "George Russell — So What (Live At Emanuel Church, Boston, Massachusetts / 1983) (1986, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "1Z7vyaReRQqr3BGqtF81Ds",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:docteur nico|merveilles du passé 1966/1967/1968",
+  "card": "Docteur Nico — Merveilles du passé 1966/1967/1968 (1992)",
+  "spotify": "Docteur Nico — Merveilles du passé (1967) (2009, ALBUM, 16 軌, 台灣可播 null)",
+  "id": "5TEvmQtoIT6jE33EQT06Go",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:don pullen & the african-brazilian connection|live...again (live at montreux)",
-  "card": "Don Pullen & The African-Brazilian Connection — Live...Again (Live at Montreux) (1995)",
-  "spotify": "Don Pullen — Live...Again (Live At Montreux Jazz Festival / 1993) (1995, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "3iuRYWM2mQYZuWl3LXMxUL",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:girma bèyènè & akalé wubé|éthiopiques 30: mistakes on purpose",
+  "card": "Girma Bèyènè & Akalé Wubé — Éthiopiques 30: Mistakes on Purpose (2017)",
+  "spotify": "Girma Bèyènè — Mistakes on Purpose (Ethiopiques 30) (2016, ALBUM, 14 軌, 台灣可播 true)",
+  "id": "5Vg9np3c5uQSZFwvFyDpoW",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:out of the blue|o.t.b.",
-  "card": "Out of the Blue — O.T.B. (1985)",
-  "spotify": "Out of The Blue — Out Of The Blue (1985, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "5C40cQYVN9bg4UPSQLy7LJ",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:la paquera de jerez|la maestría flamenca de la paquera de jerez",
+  "card": "La Paquera de Jerez — La maestría flamenca de La Paquera de Jerez (1969)",
+  "spotify": "La Paquera De Jerez — Maestría Flamenca (1969, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "0JWGbN2p5iwu12vZGWKb09",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:prysm|on tour",
-  "card": "Prysm — On Tour (2001)",
-  "spotify": "Prysm — live (2001, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "3MbLEl62oQRBYoVvMnIeLy",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:夢東 mong tong|向位",
+  "card": "夢東 Mong Tong — 向位 (2021)",
+  "spotify": "Mong Tong — Orientations (2021, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "2ZR3uz2X5YUdlMZHOnjp4C",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:doky brothers|2",
-  "card": "Doky Brothers — 2 (1997)",
-  "spotify": "Doky Brothers — Doky Brothers 2 (1997, COMPILATION, 12 軌, 台灣可播 true)",
-  "id": "4FFc8U4MEKZa1jQBj29eNc",
-  "flags": "title-other-language, compilation-type",
-  "via": "xlang-manual"
+  "k": "cover6:jónsi & alex|riceboy sleeps",
+  "card": "Jónsi & Alex — Riceboy Sleeps (2009)",
+  "spotify": "Jónsi — Riceboy Sleeps (2019 Remaster) (2009, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "2LnLKuyXwiV11E363M8h2Q",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:rachelle ferrell|live in montreux 91-97",
-  "card": "Rachelle Ferrell — Live in Montreux 91-97 (2002)",
-  "spotify": "Rachelle Ferrell — Live In Montreux (2002, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "5NDK0rj1nu9J9cPG5PA4Bl",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:the midnight hour|the midnight hour",
+  "card": "The Midnight Hour — The Midnight Hour (2018)",
+  "spotify": "Various Artists — The Midnight Hour (Deluxe Version) (2018, COMPILATION, 33 軌, 台灣可播 null)",
+  "id": "7CyDVCozSXfK6xgCEN4pZV",
+  "flags": "artist-name-differs, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:bill charlap|stardust",
-  "card": "Bill Charlap — Stardust (2002)",
-  "spotify": "Bill Charlap — Stardust: The Music Of Hoagy Carmichael (2002, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "13m4PuHeRYI7FyfSGmnTiT",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:talib kweli & madlib|liberation",
+  "card": "Talib Kweli & Madlib — Liberation (2006)",
+  "spotify": "Talib Kweli — Liberation (2006, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "2Lvyy8TE9YjUZVaB76DtFS",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:trijntje oosterhuis|everchanging times: burt bacharach songbook iii",
-  "card": "Trijntje Oosterhuis — Everchanging Times: Burt Bacharach Songbook III (2021)",
-  "spotify": "Trijntje Oosterhuis — Everchanging Times (2021, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "09UhH5tXg4GPRG38bsD7yd",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:curren$y & the alchemist|continuance",
+  "card": "Curren$y & The Alchemist — Continuance (2022)",
+  "spotify": "Curren$y — Continuance (2022, ALBUM, 13 軌, 台灣可播 true)",
+  "id": "6nOgR17Z6SkfRQ0ygRogTU",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:山中千尋|utopia",
-  "card": "山中千尋 — Utopia (2018)",
-  "spotify": "Chihiro Yamanaka — ユートピア (2018, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "5dyet4VQmQe4iqoxTqtZT2",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:fat freddy's drop|blackbird",
+  "card": "Fat Freddy's Drop — Blackbird (2013)",
+  "spotify": "Fat Freddy's Drop — Blackbird (Deluxe) (2014, ALBUM, 17 軌, 台灣可播 null)",
+  "id": "4wvDayphsBkPLUxp8fyGXQ",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:山中千尋|guilty pleasure",
-  "card": "山中千尋 — Guilty Pleasure (2016)",
-  "spotify": "Chihiro Yamanaka — ギルティ・プレジャー (2016, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "433TtbOGVFXo5LZjEvNOKc",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:wun two|pirata",
+  "card": "Wun Two — Pirata (2019)",
+  "spotify": "Wun Two — Pirata (German Edition) (2019, ALBUM, 32 軌, 台灣可播 true)",
+  "id": "5PberGbmtv8u8xuYXhVU0F",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:山中千尋|rosa",
-  "card": "山中千尋 — Rosa (2020)",
-  "spotify": "Chihiro Yamanaka — ローザ (2020, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "3z8zr0WDWbxXFW9VfuI6BH",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:agustí fernández / barry guy|some other place",
+  "card": "Agustí Fernández / Barry Guy — Some Other Place (2009)",
+  "spotify": "Agustí Fernández — Some Other Place (2009, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "4bZ98tqPCeuAPfMuEbN5QQ",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:山中千尋|prima del tramonto",
-  "card": "山中千尋 — Prima del Tramonto (2019)",
-  "spotify": "Chihiro Yamanaka — プリマ・デル・トラモント (2019, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "0DeVnNTGvXesx9oxIN9Mwr",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:andy moor, thomas lehn & john butcher|thermal",
+  "card": "Andy Moor, Thomas Lehn & John Butcher — Thermal (2001)",
+  "spotify": "Moor.Lehn.Butcher — Thermal (2003, ALBUM, 14 軌, 台灣可播 true)",
+  "id": "2kFXvbojmW1NLB7eJzKLNX",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:kyoto jazz sextet|mission",
-  "card": "Kyoto Jazz Sextet — Mission (2015)",
-  "spotify": "Kyoto Jazz Sextet — ミッション (2015, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "1fg9Rm88QZLZqwI4oboVsk",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:ivo perelman / mat maneri|two men walking",
+  "card": "Ivo Perelman / Mat Maneri — Two Men Walking (2014)",
+  "spotify": "Ivo Perelman — Two Men Walking (2014, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "7G1mZECwXxEjMvEj1ukWox",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:村岡実|harlem nocturne - bamboo flute miracle sounds",
-  "card": "村岡実 — Harlem Nocturne - Bamboo Flute Miracle Sounds (1967)",
-  "spotify": "村岡 実 — Harlem Nocturne (1967, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "7hCinpU5KiZsgWVXgu6ghW",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:the orb featuring david gilmour|metallic spheres",
+  "card": "The Orb featuring David Gilmour — Metallic Spheres (2010)",
+  "spotify": "The Orb — Metallic Spheres (2010, ALBUM, 3 軌, 台灣可播 true)",
+  "id": "7Kj5DZcW4jlqGjYnu0UTT7",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:ゆらゆら帝国|ゆらゆら帝国のしびれ",
-  "card": "ゆらゆら帝国 — ゆらゆら帝国のしびれ (2003)",
-  "spotify": "Yura Yura Teikoku — YURA YURA TEIKOKU NO SHIBIRE (2003, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "7yVZijHHjHe3Fu429kuJvq",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:lauren newton & joëlle léandre|18 colors",
+  "card": "Lauren Newton & Joëlle Léandre — 18 Colors (1997)",
+  "spotify": "Newton / Leandre / Leimgruber — 18 Colors (1997, ALBUM, 18 軌, 台灣可播 true)",
+  "id": "1xKDPBZ7UnhdunS54vXIJG",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:森進一|森進一のブルース",
-  "card": "森進一 — 森進一のブルース (1970)",
-  "spotify": "Shinichi Mori — Mori Shinichi no Blues (2020, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4EfnS9zctAk48ka5keNcY4",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
+  "k": "cover6:perelman • maneri • feldman • hwang|strings 1",
+  "card": "Perelman • Maneri • Feldman • Hwang — Strings 1 (2018)",
+  "spotify": "Various Artists — Strings 1 (2018, COMPILATION, 9 軌, 台灣可播 true)",
+  "id": "1840P19rGYw7fBwfUHqZha",
+  "flags": "artist-name-differs, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:산울림|산울림 3집 (내 마음)",
-  "card": "산울림 — 산울림 3집 (내 마음) (1978)",
-  "spotify": "Sanullim — Sanullim Vol. 3 - My Heart (1978, EP, 5 軌, 台灣可播 true)",
-  "id": "6i0qLIYK9UmijjX42U9l3y",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:rolf + joachim kühn quintet|transfiguration",
+  "card": "Rolf + Joachim Kühn Quintet — Transfiguration (1967)",
+  "spotify": "Rolf & Joachim Kühn Quintet — Transfiguration (2014, ALBUM, 4 軌, 台灣可播 true)",
+  "id": "7wjX6QMl9PaZURL2mCRDv5",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:시인과 촌장|숲",
-  "card": "시인과 촌장 — 숲 (1988)",
-  "spotify": "Towner & Town Chief — 시인과 촌장 3집 (숲) (1988, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "4qV3hHvXxNgrAMYQw07lMG",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:絕命青年|來一場冒險",
+  "card": "絕命青年 — 來一場冒險 (2022)",
+  "spotify": "Running Youth — 來一場冒險 (2022, ALBUM, 7 軌, 台灣可播 true)",
+  "id": "5YvIfdwOYz1H6aBYBLCQGK",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:서태지와 아이들|서태지와 아이들 iv",
-  "card": "서태지와 아이들 — 서태지와 아이들 IV (1995)",
-  "spotify": "Seo Taiji and Boys — Seotaiji and Boys IV (1995, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "6wZ64exaxdBrA0bK1zciva",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:various artists|clerks: music from the motion picture",
+  "card": "Various Artists — Clerks: Music from the Motion Picture (1994)",
+  "spotify": "Original Soundtrack — Music From The Motion Picture Clerks (1994, COMPILATION, 20 軌, 台灣可播 true)",
+  "id": "4aP5GqnvqKrChNIpIUpf5q",
+  "flags": "artist-name-differs, compilation-type",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:서태지와 아이들|서태지와 아이들",
-  "card": "서태지와 아이들 — 서태지와 아이들 (1992)",
-  "spotify": "Seo Taiji and Boys — Seotaiji and Boys (1992, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "53OG0dLStOizLfNxsD3LPr",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:関藤繁生|special sound series vol. 2",
+  "card": "関藤繁生 — Special Sound Series Vol. 2 (1975)",
+  "spotify": "SHIGEO SEKITO — 華麗なるエレクトーン -ザ・ワード- (1975, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "2rwQ71x5mXHX162ce5ypy7",
+  "flags": "artist-name-differs",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:n.ex.t|the return of n.ex.t part 1: the being",
-  "card": "N.EX.T — The Return of N.EX.T Part 1: The Being (1994)",
-  "spotify": "N.EX.T — The Return Of N.EX.T Pt. 1 The Being (1994, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "0V15NVKMvL61ZzuX0qh3Jd",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:kinoue64|空間、事情、時間、事象。",
+  "card": "kinoue64 — 空間、事情、時間、事象。 (2022)",
+  "spotify": "kinoue64 — Space, Circumstances, Time, and Events. (2022, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "7h5BAi0OK1JtYh46IKQVdj",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:이문세|이문세 3집",
-  "card": "이문세 — 이문세 3집 (1985)",
-  "spotify": "Lee Moon Sae — 3집 - 난 아직 모르잖아요 (1985, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "0YL0Rdm6wtQcTwqK7qkyEs",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:特撮|爆誕",
+  "card": "特撮 — 爆誕 (2000)",
+  "spotify": "Tokusatsu — 爆誕 (2015, ALBUM, 12 軌, 台灣可播 true)",
+  "id": "5baHMk4u0hZPUHuXhRHKT1",
+  "flags": "artist-name-differs, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:장기하와 얼굴들|별일 없이 산다",
-  "card": "장기하와 얼굴들 — 별일 없이 산다 (2009)",
-  "spotify": "Kiha & The Faces — Living the Carefree Life (2009, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "5q1wEL6m4PaMVPcItKnT1H",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:joachim kühn|hip elegy",
+  "card": "Joachim Kühn — Hip Elegy (1976)",
+  "spotify": "Joachim Kühn — Hip Elegy (Most Perfect Sound Edition) (2014, ALBUM, 6 軌, 台灣可播 true)",
+  "id": "1NCrSCwGBZ6hk4IOE6Fv6E",
+  "flags": "edition-suffix",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:장기하와 얼굴들|장기하와 얼굴들",
-  "card": "장기하와 얼굴들 — 장기하와 얼굴들 (2011)",
-  "spotify": "Kiha & The Faces — Kiha & The Faces (2011, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "2uuIKw0jid92nNMMCU7HXh",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:dimenzió|dimenzió",
+  "card": "Dimenzió — Dimenzió (1981)",
+  "spotify": "Des Laszlo — Dimenzió (2008, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "7DB7fds0KhRXQF7585JedZ",
+  "flags": "self-titled-or-short-name-year-gap, relive (原候選 72kAnPgCAQ9zYtoK5nGuD2 是舊 ID)",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:se so neon|여름깃",
-  "card": "SE SO NEON — 여름깃 (2017)",
-  "spotify": "SE SO NEON — Summer Plumage (2017, EP, 6 軌, 台灣可播 true)",
-  "id": "0fDeHCMCA3UZ1s2dKSawFQ",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:stanisław sojka|blublula",
+  "card": "Stanisław Sojka — Blublula (1981)",
+  "spotify": "Stanisław Soyka — Blublula (Polish Jazz) (1981, ALBUM, 8 軌, 台灣可播 true)",
+  "id": "2dNWWz71RbPczqhN7kNnVz",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:paul horn|inside",
-  "card": "Paul Horn — Inside (1969)",
-  "spotify": "Paul Horn — Inside The Taj Mahal (1968, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "5CI3eqdKUPVR2nB32qGgUP",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:ghostdance|ghostdance",
+  "card": "Ghostdance — Ghostdance (1980)",
+  "spotify": "Ghost Dance — Ghost Dance (2015, SINGLE, 3 軌, 台灣可播 true)",
+  "id": "73figcaNHiKpSOulepcAEF",
+  "flags": "title-via-mb-release-name, self-titled-or-short-name-year-gap",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:夾子電動大樂隊|夾子電動大樂隊",
-  "card": "夾子電動大樂隊 — 夾子電動大樂隊 (2000)",
-  "spotify": "夾子電動大樂隊 — 轉吧七彩霓虹燈 (2000, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "2jLMDfMQqaKKQALRNRTDry",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:ulrich schnauss & jonas munk|epic",
+  "card": "Ulrich Schnauss & Jonas Munk — Epic (2010)",
+  "spotify": "Ulrich Schnauss — Ulrich Schnauss and Jonas Munk (2011, ALBUM, 11 軌, 台灣可播 true)",
+  "id": "2H0BRPL2VaixNBgBIZ4Ig9",
+  "flags": "title-via-mb-release-name",
+  "via": "musicbrainz"
  },
  {
-  "k": "cover6:脫拉庫|賀爾蒙先生",
-  "card": "脫拉庫 — 賀爾蒙先生 (2015)",
-  "spotify": "脫拉庫 — 賀爾蒙先生 Mr.Hormone (2015, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4DNqbS1hdB8ZSWHmlxvlhw",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:閃靈|台灣大凱旋",
-  "card": "閃靈 — 台灣大凱旋 (2020)",
-  "spotify": "CHTHONIC — 台灣大凱旋 TAIWAN Victory Live (2020, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "2VZtnyfwnj2BVmnk1pfpCH",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:拷秋勤|拷！！出來了！！！",
-  "card": "拷秋勤 — 拷！！出來了！！！ (2007)",
-  "spotify": "Kou Chou Ching — Kou!! It's Coming Out!!! (2008, ALBUM, 34 軌, 台灣可播 true)",
-  "id": "1VMNcjJpLay62JzfCi0YuE",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:農村武裝青年|根",
-  "card": "農村武裝青年 — 根 (2017)",
-  "spotify": "TUDI-VOICE — 根 Kin (2018, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "4kgk4YeynXwhII0WUTUGXz",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:農村武裝青年|予你的歌",
-  "card": "農村武裝青年 — 予你的歌 (2023)",
-  "spotify": "TUDI-VOICE — 予你的歌 Hōo Lí ê Kua (2023, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "7yIZkL5HcosUUw38Evoptl",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:橙草|積雨雲",
-  "card": "橙草 — 積雨雲 (2008)",
-  "spotify": "Orangegrass — Cumulonimbus (2010, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "2A6bkg6cLCUo3ORnhy3sFU",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:滅火器|海上的人",
-  "card": "滅火器 — 海上的人 (2009)",
-  "spotify": "Fire EX. — Standing Here (2009, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4ZD1WEvL6ittHAtZRQ3Rz8",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:新寶島康樂隊|新寶島康樂隊",
-  "card": "新寶島康樂隊 — 新寶島康樂隊 (1992)",
-  "spotify": "New Formosa Entertainment Troupe  — 新寶島康樂隊1-多情兄 (1992, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "2laNFSw0Suh7GGBNGKj4Oq",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:新寶島康樂隊|第二輯",
-  "card": "新寶島康樂隊 — 第二輯 (1994)",
-  "spotify": "New Formosa Entertainment Troupe  — 新寶島康樂隊第二輯﹣鼓聲若響 (1994, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "6XTuaBSpDzbqmmImz6QL3Z",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:新寶島康樂隊|第3輯",
-  "card": "新寶島康樂隊 — 第3輯 (1995)",
-  "spotify": "New Formosa Entertainment Troupe  — 新寶島康樂隊III (1995, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "3B0D8D9IvNtPJfmRR2l5bf",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:新寶島康樂隊|腳開開",
-  "card": "新寶島康樂隊 — 腳開開 (2011)",
-  "spotify": "New Formosa Entertainment Troupe  — 新寶島康樂隊(八)腳開開 (2011, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "47PMqnwRxaqolhbLcHGgpz",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:新寶島康樂隊|第狗張",
-  "card": "新寶島康樂隊 — 第狗張 (2012)",
-  "spotify": "New Formosa Entertainment Troupe  — 新寶島康樂隊第狗張 (2012, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "1IBJCYCJTF5l9JaQEUZ8zv",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:新寶島康樂隊|up up",
-  "card": "新寶島康樂隊 — Up Up (2016)",
-  "spotify": "New Formosa Entertainment Troupe  — 新寶島康樂隊第11張「UP UP」 (2016, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "7bHkoOt7fCM6SydEP1Vt9F",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:鄭宜農|海王星",
-  "card": "鄭宜農 — 海王星 (2011)",
-  "spotify": "Enno Cheng — Neptune (2011, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "6Ar1yXFON68JXJT3pLx55D",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:selfkill|公路白",
-  "card": "Selfkill — 公路白 (2012)",
-  "spotify": "SELFKILL — Highway Dawn (2012, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "4Epia0dd6TZtQUA1crIJt9",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:迷幻幼稚園|psychedelic kindergarten",
-  "card": "迷幻幼稚園 — Psychedelic Kindergarten (2001)",
-  "spotify": "迷幻幼稚園 Psychedelic Kindergarten — 話 Vol.1 (2001, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "2DrsOQ8XCpWMrusjF3As50",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:四分衛|世界",
-  "card": "四分衛 — 世界 (2008)",
-  "spotify": "Quarterback — WORLD (2008, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "4sVsdBIsXvhAUx75gD59Fc",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:hank williams|hank williams sings",
-  "card": "Hank Williams — Hank Williams Sings (1952)",
-  "spotify": "Hank Williams — Sings (1951, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "1WwzK51uHvKUKyhdMJqhVt",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:hamza el din|al oud: instrumental & vocal music of nubia",
-  "card": "Hamza El Din — Al Oud: Instrumental & Vocal Music of Nubia (1965)",
-  "spotify": "Hamza El Din — Al Oud: Instruments & Vocal Music (1965, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "24MNMYNkalUrzh3SDLnW7q",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:fania all-stars|our latin thing (nuestra cosa)",
-  "card": "Fania All-Stars — Our Latin Thing (Nuestra cosa) (1972)",
-  "spotify": "Fania All Stars — Our Latin Thing (40th Anniversary Limited Edition) (1972, COMPILATION, 13 軌, 台灣可播 true)",
-  "id": "3OrOxtFh2Y0MO1X9MHYXgj",
-  "flags": "title-other-language, compilation-type",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:언니네 이발관|비둘기는 하늘의 쥐",
-  "card": "언니네 이발관 — 비둘기는 하늘의 쥐 (1996)",
-  "spotify": "Sister's Barbershop — 비둘기는 하늘의 쥐 Pigeon Is a Rat in the Sky (1996, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "3BHqrwpW7GGsUQhTga1Ig7",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:언니네 이발관|꿈의 팝송",
-  "card": "언니네 이발관 — 꿈의 팝송 (2002)",
-  "spotify": "Sister's Barbershop — Pop Song of the Dream (2002, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "794YE6t5cmtMO04u6ukUUu",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:델리스파이스|d",
-  "card": "델리스파이스 — D (2001)",
-  "spotify": "DELISPICE — DRRRR! (2001, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "3ObpQ4U4TyRG2JzWus23F5",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:洪榮宏|行船人的愛",
-  "card": "洪榮宏 — 行船人的愛 (1982)",
-  "spotify": "Hong Ronghong — 洪榮宏台語專輯3 行船人的愛．一支小雨傘 (1982, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "1QIgl36wUdZ993Qss00xAr",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:太極|迷",
-  "card": "太極 — 迷 (1986)",
-  "spotify": "Tai Ji — 復黑王 - 迷 (1986, COMPILATION, 11 軌, 台灣可播 true)",
-  "id": "429ujIW3GzQUC68f4S6Ki0",
-  "flags": "title-other-language, compilation-type",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:sven grünberg|om",
-  "card": "Sven Grünberg — OM (1988)",
-  "spotify": "Sven Grünberg — Sven Grünberg: OM (1988, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "4UoUtkiiCC5TtVx3yNaa1c",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:аллегро|контрасты",
-  "card": "Аллегро — Контрасты (1980)",
-  "spotify": "Allegro Jazz Group — Nikolai Levinovsky: Contrasts (1980, ALBUM, 3 軌, 台灣可播 true)",
-  "id": "4UcxM7EEO3OZFWkTc6JMtx",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:аллегро|в этом мире",
-  "card": "Аллегро — В этом мире (1982)",
-  "spotify": "Allegro Jazz Group — Nikolai Levinovsky: In This World (1982, ALBUM, 2 軌, 台灣可播 true)",
-  "id": "4NkyvaZizRygAePgyLHdGo",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:аллегро|sphinx",
-  "card": "Аллегро — Sphinx (1986)",
-  "spotify": "Allegro Jazz Group — Nikolai Levinovsky: Sphinx (1987, ALBUM, 3 軌, 台灣可播 true)",
-  "id": "1N1jDhcwDJPP3bdCGjCx0g",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:idoli|vis idoli",
-  "card": "Idoli — VIS Idoli (1981)",
-  "spotify": "Idoli — Mini Lp (1981, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "546KqE1lDM6DODTe65J1Zs",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:rheingold|r.",
-  "card": "Rheingold — R. (1982)",
-  "spotify": "Rheingold — R. - Die Musik zum Film \"Der Fan\" (Remastered 2005) (1982, ALBUM, 14 軌, 台灣可播 true)",
-  "id": "5EbkCIBgUqMReNpKodsaNX",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:wayne jarrett|bubble up",
-  "card": "Wayne Jarrett — Bubble Up (1982)",
-  "spotify": "Wayne Jarrett — Showcase, Vol. 1 (1982, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "3Xu2yOtnZ0iuubnCTMNXda",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:love joys|lovers rock reggae style",
-  "card": "Love Joys — Lovers Rock Reggae Style (1983)",
-  "spotify": "Love Joys — Lovers Rock / Showcase (1983, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "0yhMaupBKfsrv2mLmB2wrR",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:loop guru|duniya: the intrinsic passion of mysterious joy",
-  "card": "Loop Guru — Duniya: The Intrinsic Passion of Mysterious Joy (1994)",
-  "spotify": "Loop Guru — Duniya (1994, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "2b6y122RIbB2jD3mKI8Up0",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:s.l.a.c.k.|我時想う愛",
-  "card": "S.L.A.C.K. — 我時想う愛 (2011)",
-  "spotify": "S.L.A.C.K. — Ware Toki Omou Ai (2011, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "5xQmtVB5zyNtYFtsGEccTT",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:manual with jess kahr|bliss out, volume 20: the north shore",
-  "card": "Manual with Jess Kahr — Bliss Out, Volume 20: The North Shore (2004)",
-  "spotify": "Manual — The North Shore: Bliss Out v.20 (2004, ALBUM, 7 軌, 台灣可播 true)",
-  "id": "3BQof2fqOQLwNQdpbYef5l",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:kem|intimacy: album iii",
-  "card": "Kem — Intimacy: Album III (2010)",
-  "spotify": "Kem — Intimacy (2010, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "6jnPUIaTYRjJrgBa8xgGka",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:kem|promise to love: album iv",
-  "card": "Kem — Promise to Love: Album IV (2014)",
-  "spotify": "Kem — Promise To Love (2014, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "6TVcFIJHWTx46WP3pfTYR0",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:harry mudie|in dub conference volume one",
-  "card": "Harry Mudie — In Dub Conference Volume One (1976)",
-  "spotify": "Harry Mudie — Harry Mudie Meet King Tubby In Dub Confrence Volume One (1976, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "5b4monNLLD0ctbjjoABzQG",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:harry mudie|in dub conference vol. 2",
-  "card": "Harry Mudie — In Dub Conference Vol. 2 (1977)",
-  "spotify": "Harry Mudie — Harry Mudie Meet King Tubby In Dub Conference Volume Two (Remastered) (1977, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "7eJQ9jRM7f4cAuAHcHnI0X",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:harry mudie|in dub conference, volume 3",
-  "card": "Harry Mudie — In Dub Conference, Volume 3 (1978)",
-  "spotify": "Harry Mudie — Harry Mudie Meet King Tubby In Dub Conference Volume Three (Remastered) (1978, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "68QhVMcG7IBZtLkIY5hXOo",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:triston palma|show case",
-  "card": "Triston Palma — Show Case (1982)",
-  "spotify": "Triston Palma — Show Case In a Roots Radic Drum & Bass (1982, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "6VSzup9xXjk5gue3GxkfIj",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:王心凌|cyndi loves you",
-  "card": "王心凌 — Cyndi Loves You (2004)",
-  "spotify": "Cyndi Wang — 愛你 (2004, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "4uFEggUdHum49dtWY6XJJ8",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:コスモス・ファクトリー|トランシルヴァニアの古城",
-  "card": "コスモス・ファクトリー — トランシルヴァニアの古城 (1973)",
-  "spotify": "Cosmos Factory — Cosmos Factory (1973, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "3SrAUCn0IP4CiOGYWQtExg",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:越美晴 miharu koshi|tutu",
-  "card": "越美晴 Miharu Koshi — Tutu (1983)",
-  "spotify": "Miharu Koshi — チュチュ (1983, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "6ME8pmZHziKtIKE7GgrSr7",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:juu4e|馬鹿世界 โลกบ้า (crazy world)",
-  "card": "JUU4E — 馬鹿世界 โลกบ้า (Crazy World) (2021)",
-  "spotify": "JUU4E — Crazy World (2021, ALBUM, 16 軌, 台灣可播 true)",
-  "id": "6z71f5gbodMFAzP7EDLIgE",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:andrzej trzaskowski quintet|polish jazz vol. 4",
-  "card": "Andrzej Trzaskowski Quintet — Polish Jazz Vol. 4 (1965)",
-  "spotify": "Andrzej Trzaskowski Quintet — The Andrzej Trzaskowski Quintet (Polish Jazz vol. 4) (1965, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "64vCzjk1tmoqSZkD1K1EsT",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:zbigniew namysłowski quintet|kujaviak goes funky",
-  "card": "Zbigniew Namysłowski Quintet — Kujaviak Goes Funky (1975)",
-  "spotify": "Zbigniew Namysłowski — Kujaviak Goes Funky (Polish Jazz vol. 46) (1975, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "5hAaacaVxH0f9HzyC8cWX5",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:janusz muniak quintet|question mark",
-  "card": "Janusz Muniak Quintet — Question Mark (1978)",
-  "spotify": "Janusz Muniak Quintet — Question Mark (Polish Jazz, Vol. 54) (1978, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "49TmSZmYipIEwEYFjrWSmX",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:goblin|profondo rosso",
-  "card": "Goblin — Profondo rosso (1975)",
-  "spotify": "Goblin — Profondo rosso (Gold Tracks) [Colonna Sonora Originale dal Film \"Profondo Rosso\"] (1975, ALBUM, 36 軌, 台灣可播 true)",
-  "id": "2NoDQ9XSGdio43xMKm6rM8",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:franz ferdinand|tonight: franz ferdinand",
-  "card": "Franz Ferdinand — Tonight: Franz Ferdinand (2009)",
-  "spotify": "Franz Ferdinand — Tonight (2009, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "6ppF24fU5pqbPrPuK5zVnS",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:山本剛トリオ|gentle blues",
-  "card": "山本剛トリオ — Gentle Blues (2013)",
-  "spotify": "Tsuyoshi Yamamoto Trio — ジェントル　ブルース (2013, ALBUM, 9 軌, 台灣可播 true)",
-  "id": "0bhgSSryG86QyH1mpZ4met",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:宮間利之とニューハード|nio & pigeon",
-  "card": "宮間利之とニューハード — Nio & Pigeon (1972)",
-  "spotify": "Toshiyuki Miyama & New Herd — 仁王と鳩 (1972, ALBUM, 8 軌, 台灣可播 true)",
-  "id": "7yIGQmYuIJasbdKcz6jxl2",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:中山英二|aya's samba",
-  "card": "中山英二 — Aya's Samba (1978)",
-  "spotify": "Eiji Nakayama — アヤのサンバ（Remastered 2026) (2026, EP, 4 軌, 台灣可播 true)",
-  "id": "2gDmWEDYKM0esxM33cV7b0",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:富樫雅彦|eternal duo",
-  "card": "富樫雅彦 — Eternal Duo (1983)",
-  "spotify": "富樫雅彦 — エターナル・デュオ (1983, EP, 5 軌, 台灣可播 true)",
-  "id": "4O4Q5YZiKUIRnnGCsngFBo",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:富樫雅彦|ギルド・フォー・ヒューマン・ミュージック",
-  "card": "富樫雅彦 — ギルド・フォー・ヒューマン・ミュージック (1976)",
-  "spotify": "富樫雅彦 — Guild for Human Music (1976, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "1DQxeqruUsf4qPyZ3muKxJ",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:富樫雅彦|we now create - music for strings, winds and percussions",
-  "card": "富樫雅彦 — We Now Create - Music for Strings, Winds and Percussions (1969)",
-  "spotify": "Masahiko Togashi — WE NOW CREATE (1969, EP, 4 軌, 台灣可播 true)",
-  "id": "3U8TL2bEuGn6rGQxJ3L99h",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:富樫雅彦|エッセンス",
-  "card": "富樫雅彦 — エッセンス (1977)",
-  "spotify": "富樫雅彦 — Essence (1977, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "12RuezZ0xChLR80dOWsegb",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:富樫雅彦|モーション",
-  "card": "富樫雅彦 — モーション (1977)",
-  "spotify": "富樫雅彦 — Motion (1977, ALBUM, 4 軌, 台灣可播 true)",
-  "id": "5hSaVrE1e0RjpcuPNJJTlz",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:富樫雅彦|セッション・イン・パリ vol.1 ソング・オヴ・ソイル",
-  "card": "富樫雅彦 — セッション・イン・パリ Vol.1 ソング・オヴ・ソイル (1979)",
-  "spotify": "Masahiko Togashi — Session In Paris Vol. 1 \"Song of Soil\" (1979, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "6t46qsKc1a8OtvrNJd047K",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:富樫雅彦|セッション・イン・パリ vol.2 彩られた夢",
-  "card": "富樫雅彦 — セッション・イン・パリ Vol.2 彩られた夢 (1980)",
-  "spotify": "Masahiko Togashi — Session In Paris Vol. 2 \"Colour Of Dream\" (1980, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "5IuK5FLffst01CB3ZGqeN9",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:福居良|mellow dream",
-  "card": "福居良 — Mellow Dream (1977)",
-  "spotify": "Ryo Fukui — メロー・ドリーム (Remastered 2025) (2025, ALBUM, 6 軌, 台灣可播 true)",
-  "id": "2uowxvSQKRKUBm6pWJG5Tl",
-  "flags": "title-other-language, self-titled-or-short-name-year-gap",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:krzysztof komeda|litania",
-  "card": "Krzysztof Komeda — Litania (2016)",
-  "spotify": "Krzysztof Komeda — Krzysztof Komeda w Polskiem Radiu, Vol. 7 - Litania (2016, ALBUM, 3 軌, 台灣可播 true)",
-  "id": "7I0fiokwNC3HNpvKq3pKit",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:zbigniew namysłowski|winobranie",
-  "card": "Zbigniew Namysłowski — Winobranie (1973)",
-  "spotify": "Zbigniew Namysłowski — Winobranie (Polish Jazz, vol. 33) (1973, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "7yG1Zd4fcf91YSzRTD8Oyo",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:jean-claude vannier|jean-claude vannier",
-  "card": "Jean-Claude Vannier — Jean-Claude Vannier (1975)",
-  "spotify": "Jean-Claude Vannier — Mimi, mimi, mimi (1975, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "7vaMr2ghJt0q0lO4fURKgW",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:epik high|신발장",
-  "card": "Epik High — 신발장 (2014)",
-  "spotify": "Epik High — SHOEBOX (2014, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "3jdV0dbTuNfdRwEimoJ28a",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:mc hotdog 熱狗|貧民百萬歌星",
-  "card": "MC HotDog 熱狗 — 貧民百萬歌星 (2012)",
-  "spotify": "MC HotDog — 貧民百萬歌星 2009-2012 Best Singles Collection (2012, COMPILATION, 17 軌, 台灣可播 true)",
-  "id": "6rqodxjuEAmDIwe8iWsxPj",
-  "flags": "title-other-language, compilation-type",
-  "via": "xlang-manual"
- },
- {
-  "k": "cover6:e sens|저금통",
-  "card": "E SENS — 저금통 (2023)",
-  "spotify": "E SENS — Jeogeumtong (2023, ALBUM, 13 軌, 台灣可播 true)",
-  "id": "2A5ezsGN5jDoCwGQytDJ1I",
-  "flags": "title-other-language",
-  "via": "xlang-manual"
+  "k": "cover6:batushka|litourgiya",
+  "card": "Batushka — Litourgiya (2015)",
+  "spotify": "PATRIARKH — Litourgiya (2015, ALBUM, 8 軌, 台灣可播 null)",
+  "id": "06JF5y4HEpmHioTWcqIsBK",
+  "flags": "artist-name-differs",
+  "via": "listenbrainz"
  },
  {
-  "k": "cover6:大支 dwagie|refuse to listen",
-  "card": "大支 Dwagie — Refuse to Listen (2013)",
-  "spotify": "Dwagie — 不聽 (2014, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "2lhybA9FtYNEKnaEUgxkbC",
+  "k": "cover6:trina|da baddest b***h",
+  "card": "Trina — Da Baddest B***h (2000)",
+  "spotify": "Trina — Da Baddest Bitch (2000, ALBUM, 18 軌, 台灣可播 true)",
+  "id": "5tXpmutwVnXITJLptIssVU",
   "flags": "title-other-language",
   "via": "xlang-manual"
  },
  {
-  "k": "cover6:bukka white|mississippi blues",
-  "card": "Bukka White — Mississippi Blues (1964)",
-  "spotify": "Bukka White — The Sonet Blues Story (1963, ALBUM, 11 軌, 台灣可播 true)",
-  "id": "5hFC3PxMstxGEn8HfUI5wL",
+  "k": "cover6:bcuc|emakhosini",
+  "card": "BCUC — Emakhosini (2018)",
+  "spotify": "BCUC — Emakhosini (Bantu Continua Uhuru Consciousness) (2018, ALBUM, 3 軌, 台灣可播 true)",
+  "id": "0xgQHWHNPg93GYyRr1dm6z",
   "flags": "title-other-language",
   "via": "xlang-manual"
  },
  {
-  "k": "cover6:huun-huur-tu|60 horses in my herd",
-  "card": "Huun-Huur-Tu — 60 Horses in My Herd (1993)",
-  "spotify": "Huun-Huur-Tu — Sixty Horses In My Herd (1994, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "5g3w09Hdnbt4JCtdBxAdwh",
+  "k": "cover6:bix|akli kariai",
+  "card": "Bix — Akli kariai (1991)",
+  "spotify": "Bix — Akli kariai = Blind Soldiers (1991, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "1jJZo6CAGVAgf01Hbsxz68",
   "flags": "title-other-language",
   "via": "xlang-manual"
  },
  {
-  "k": "cover6:flatt & scruggs|hard travelin'",
-  "card": "Flatt & Scruggs — Hard Travelin' (1963)",
-  "spotify": "Lester Flatt — Hard Travelin' (with The Foggy Mountain Boys) (1963, ALBUM, 12 軌, 台灣可播 true)",
-  "id": "6GNkKvySjTihnG2W8FagxM",
+  "k": "cover6:深町純 & the new york all stars|live",
+  "card": "深町純 & The New York All Stars — Live (1978)",
+  "spotify": "Jun Fukamachi — 深町純 & ザ･ニューヨーク・オールスターズ・ライヴ (2009, ALBUM, 9 軌, 台灣可播 true)",
+  "id": "3qrrmpbiceEUMKF2DTHiKo",
   "flags": "title-other-language",
   "via": "xlang-manual"
  },
  {
-  "k": "cover6:宮間利之とニューハード + 富樫雅彦|canto of aries",
-  "card": "宮間利之とニューハード + 富樫雅彦 — Canto of Aries (1971)",
-  "spotify": "Toshiyuki Miyama & New Herd — 牡羊座の詩 (1971, ALBUM, 5 軌, 台灣可播 true)",
-  "id": "7gb4usl7bRB6Tj5PkaVD5O",
+  "k": "cover6:亂彈阿翔|把我換成你",
+  "card": "亂彈阿翔 — 把我換成你 (2011)",
+  "spotify": "Luantan Ascent — 把我換成你-十年幕後創作精華 電影電視主題歌曲專輯 (2011, ALBUM, 10 軌, 台灣可播 true)",
+  "id": "5xGzmDvrbOLBXwPGtYzZWC",
   "flags": "title-other-language",
   "via": "xlang-manual"
  },
  {
-  "k": "cover6:andy irvine & paul brady|andy irvine / paul brady",
-  "card": "Andy Irvine & Paul Brady — Andy Irvine / Paul Brady (1976)",
-  "spotify": "Andy Irvine & Paul Brady — Andy Irvine & Paul Brady (1976, ALBUM, 10 軌, 台灣可播 true)",
-  "id": "6VmfFekXsv7GJeaZiTZde5",
+  "k": "cover6:juggaknots|the juggaknots",
+  "card": "Juggaknots — The Juggaknots (1996)",
+  "spotify": "Juggaknots — Re:Release (1996, ALBUM, 23 軌, 台灣可播 true)",
+  "id": "250mnkB8GWZaBKVTC1yLP0",
   "flags": "title-other-language",
   "via": "xlang-manual"
  }
