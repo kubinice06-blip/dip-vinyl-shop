@@ -2,6 +2,7 @@
 //   來源：scripts/genre-reps-picks.json＝人挑的，{ "格的 id": ["藝人|專輯", …] }，排越前面越常被放到（第一張約兩成，前四張將近一半）。
 //   輸出：data/genre-reps.json＝前台讀的，藝人與專輯換成卡的代號（跟星圖同一套 fnv，約四分之一大小）。reps＝代表唱片；
 //         skip＝代表都放過以後，前台會換同一類的其他唱片接著放，分類有疑問的（batch-progress/genre-reps/proposals.json 的 wrong）先跳過，
+//         一張唱片在某個第二層底下的細類全被標成有疑問，那個第二層也跳過；
 //         「*」＝哪一格都不放：封面確定掛錯、還找不到對的（cover-mismatch.json）。只影響輪播放什麼，抽還是抽得到。
 // 要換哪一張：改 picks 那份、跑一次這支，兩個檔一起提交。藝人、專輯照 seed_cards.json 的寫法一字不差。
 //   node scripts/build-genre-reps.mjs            檢查並重寫 data/genre-reps.json
@@ -27,8 +28,13 @@ for (const id of cells) {
   const L = [...new Set(picks[id] || [])].map(k => { const h = pool.get(k); if (!h) { gone.push(`${id}：${k}`); return null; } const t = T.get(h); if (T.size && !(t && t[0] && t[1])) { quiet.push(`${id}：${k}`); return null; } return h; }).filter(Boolean);
   if (L.length) reps[id] = L; n += L.length; if (L.length < 3) thin.push(`${id}（${L.length}）`);
 }
-const skip = {}, bad = read('batch-progress/genre-reps/cover-mismatch.json').rows.filter(r => r.level === '錯' && r.result !== '換' && !/多半是卡片的片名寫錯/.test(r.result || '')).map(r => pool.get(r.artist + '|' + r.album)).filter(Boolean);
-for (const [k, id] of read('batch-progress/genre-reps/proposals.json').wrong) { const h = pool.get(k); if (h && cells.includes(id) && !(reps[id] || []).includes(h)) (skip[id] ||= []).push(h); } if (bad.length) skip['*'] = bad;
+const skip = {}, doubt = {}, bad = read('batch-progress/genre-reps/cover-mismatch.json').rows.filter(r => r.level === '錯' && r.result !== '換' && !/多半是卡片的片名寫錯/.test(r.result || '')).map(r => pool.get(r.artist + '|' + r.album)).filter(Boolean);
+for (const [k, id] of read('batch-progress/genre-reps/proposals.json').wrong) { const h = pool.get(k); if (h && cells.includes(id) && !(reps[id] || []).includes(h)) (skip[id] ||= []).push(h); (doubt[k] ||= new Set()).add(id); }
+const paths = read('card-subgenres.json'); for (const [k, W] of Object.entries(doubt)) {
+  const h = pool.get(k), P = paths[k] || []; if (!h) continue;
+  for (const up of new Set([...W].filter(id => id.split('/').length > 2).map(id => id.split('/').slice(0, 2).join('/')))) { const deep = P.filter(p => p.startsWith(up + '/')); if (deep.length && deep.every(p => W.has(p)) && cells.includes(up) && !(reps[up] || []).includes(h) && !(skip[up] || []).includes(h)) (skip[up] ||= []).push(h); }
+}
+if (bad.length) skip['*'] = bad;
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'data/genre-reps.json'), JSON.stringify({ v: 1, reps, skip }) + '\n');
 console.log(`✓ 代表唱片：${Object.keys(reps).length}／${cells.length} 格、${n} 張次；接著放時跳過 ${Object.values(skip).flat().length} 張次`);
 for (const [t, L] of [['卡池裡沒有（下架或改名），先拿掉', gone], ['沒有試聽或封面，先拿掉', quiet], ['少於三張的格', thin], ['分類裡沒有這一格', stray]]) if (L.length) console.log(`  ${t}：${L.length}　${L.slice(0, OUT === ROOT ? 99 : 6).join('、')}`);

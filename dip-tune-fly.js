@@ -216,7 +216,7 @@
   // 兩邊解出來的起點差多少：Safari 會照檔頭去掉開頭那段空白（每首不一樣長），片段那邊去不掉。拿同一段比對，每首各量一次（幾毫秒）；對不出來就當沒差
   const dotE = (p, i0, q, j0, n, s, R) => { let a = 0, e = 0; for (let i = 0, u = i0, v = j0; i < n; i++, u += s, v += s) { const b = q[v]; a += p[u] * b; e += b * b; } R[0] = a; R[1] = e; }, LR = new Float64Array(2);
   function airLag(x, y) {
-    const A = x.getChannelData(0), B0 = y.getChannelData(0), B1 = y.numberOfChannels > 1 ? y.getChannelData(1) : B0, r = y.sampleRate / x.sampleRate, i0 = Math.round(x.sampleRate * .9), n = 1200, st = 7, M = 4200, Y = new Float32Array(n * st + 2 * M);
+    const A0 = x.getChannelData(0), A1 = x.numberOfChannels > 1 ? x.getChannelData(1) : null, A = A1 ? Float32Array.from({ length: Math.min(A0.length, Math.round(x.sampleRate * .9) + 8800) }, (_, i) => (A0[i] + A1[i]) / 2) : A0, B0 = y.getChannelData(0), B1 = y.numberOfChannels > 1 ? y.getChannelData(1) : B0, r = y.sampleRate / x.sampleRate, i0 = Math.round(x.sampleRate * .9), n = 1200, st = 7, M = 4200, Y = new Float32Array(n * st + 2 * M);
     for (let i = 0; i < Y.length; i++) { const f = (i0 - M + i) * r, k = f | 0, u = f - k; Y[i] = ((B0[k] + B1[k]) * (1 - u) + (B0[k + 1] + B1[k + 1]) * u) / 2; }
     let ea = 0, bi = 0, bv = -1; for (let i = 0; i < n; i++) ea += A[i0 + i * st] ** 2; const cor = L => { dotE(A, i0, Y, M + L, n, st, LR); return LR[0] / Math.sqrt(ea * LR[1] || 1); };
     // 先用每 8 格合一的粗版找出最像的 6 個位置，再回原版在附近細找（跟整段硬掃結果一樣，快五倍）
@@ -416,7 +416,8 @@
 /* ══ 在星圖裡飛 ══════════════════════════════════════════════
    字：俐方體 11 號（台灣字形的像素字，SIL OFL，tune/cubic11/）。封面是真的圖，浮在 three.js 星點前面，同一套透視（見 flyPaint／flyCam） */
 @font-face{font-family:'Cubic 11';src:url(${BASE}tune/cubic11/Cubic_11.woff2) format('woff2');font-display:swap}
-.tune-app{--pix:'Cubic 11','Space Mono',monospace;letter-spacing:0}
+@font-face{font-family:'Dip Px';src:url(${BASE}tune/cubic11/dip-px.woff2) format('woff2');font-display:swap}      /* 俐方體沒有的符號與重音字母（scripts/build-px-font.py） */
+.tune-app{--pix:'Cubic 11','Dip Px','Space Mono',monospace;letter-spacing:0}
 .tune-stage{container-type:size;contain:strict}
 .tune-hud{flex-direction:row;max-width:none;top:8px;left:8px;gap:4px}
 .tune-readout{height:24px;box-sizing:border-box;padding:0 6px;background:rgba(6,6,9,.72)}.tune-readout b{text-shadow:none;min-width:0;width:3em;height:1.3em;contain:strict;overflow:hidden}.tune-readout span:first-child b{width:2.4em}
@@ -669,12 +670,12 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     const R = { x: 8, y: 8, w: W - 16, h: H - 16 };
     // 二、揭露的是一張剛好一螢幕的專輯畫面：大封面＋藝人／專輯／年份（黑底，與星圖同世界）
     const intro = document.createElement('div');
-    intro.style.cssText = 'position:fixed;inset:0;z-index:2147482999;background:#060609;color:#e9e2c8;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;box-sizing:border-box;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;text-align:center;pointer-events:none;clip-path:inset(0 0 100% 0);-webkit-clip-path:inset(0 0 100% 0)';
+    intro.style.cssText = 'position:fixed;inset:0;z-index:2147482999;background:#060609;color:#e9e2c8;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;box-sizing:border-box;font-family:\'Cubic 11\',\'Dip Px\',\'Space Mono\',\'PingFang TC\',\'Microsoft JhengHei\',monospace;font-synthesis:none;text-align:center;pointer-events:none;clip-path:inset(0 0 100% 0);-webkit-clip-path:inset(0 0 100% 0)';
     const side = Math.round(Math.min(W - 48, H * 0.56));
-    const cover = document.createElement('img'); cover.alt = ''; cover.style.cssText = `width:${side}px;height:${side}px;object-fit:cover;display:block;border:1px solid rgba(233,226,200,.25);background:#111;transform-origin:0 0`;
-    const ph = document.createElement('div'); ph.style.cssText = `width:${side}px;height:${side}px;display:none;place-items:center;border:1px solid rgba(233,226,200,.25);color:#6a7058;font-size:12px;transform-origin:0 0`; ph.textContent = '沒有封面';
+    const cover = document.createElement('img'); cover.alt = ''; cover.style.cssText = `width:${side}px;height:${side}px;object-fit:cover;display:block;outline:3px solid #e9e2c8;background:#111;transform-origin:0 0`;
+    const ph = document.createElement('div'); ph.style.cssText = `width:${side}px;height:${side}px;display:none;place-items:center;outline:3px solid #e9e2c8;color:#8d9478;font-size:12px;transform-origin:0 0`; ph.textContent = '沒有封面';
     const mk = (txt, css) => { const d = document.createElement('div'); d.textContent = txt; d.style.cssText = css + ';transform-origin:0 0;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis'; return d; };
-    const tArtist = mk(artist, `font-size:15px;letter-spacing:.06em;color:${color};margin-top:6px`), tAlbum = mk(album, 'font-size:22px;font-weight:700;line-height:1.4'), tYear = mk(year ? String(year) : '', 'font-size:13px;letter-spacing:.14em;color:#8d9478');
+    const tArtist = mk(artist, `font-size:16px;line-height:24px;color:${color};margin-top:6px`), tAlbum = mk(album, 'font-size:24px;line-height:32px;color:#fff3c8'), tYear = mk(year ? String(year) : '', 'font-size:16px;line-height:24px;color:#b5ab8a');
     intro.append(cover, ph, tArtist, tAlbum, tYear); document.body.appendChild(intro);
     let hasCover = false; cover.style.display = 'none'; ph.style.display = 'grid';
     // 懸浮封面模式（2026-10-26 店主）：按下去的正是浮著的那張，就不從星星飛線框，改成那片全像板直接放大、
@@ -703,7 +704,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
         if (dead || cancelled) return; el.lay.classList.add('lift'); setTimeout(() => el.lay.classList.remove('lift'), 2600); for (const n of [img0, tAlbum, tArtist, tYear]) n.style.visibility = '';
         intro.style.transition = `background-color ${ZOOM}ms ease`; intro.style.backgroundColor = 'rgb(6,6,9)';
         for (const n of [img0, tAlbum, tArtist]) { n.style.transition = `transform ${ez}, box-shadow ${ZOOM}ms ease`; n.style.transform = ''; }
-        img0.style.boxShadow = '0 0 0 1px rgba(233,226,200,.25)';
+        img0.style.boxShadow = '0 0 0 3px #e9e2c8';
         tYear.style.transition = `opacity 300ms ease ${ZOOM - 200}ms`; tYear.style.opacity = '1';
         if (state.audioOn) warpSound('sweep', ZOOM / 1000);
       }));
@@ -1976,7 +1977,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     syncFilterUI?.(false); syncMineUI();
   }
   const skyKit = {
-    only: skyOnly, xy: skyXY, near: flyNear, to: flyTo, wait: tabWait, row: tabNeed, pic: picGet, thumb: thumbGet, clip: airFetch, src: NativeSrc, out: a => RIG_N.get(a)?.out || a.destination, mute, tube: c => !c.card.previewUrl && !!TAB.yt?.has(c.h), size: flySize, light, unlight, dist: distP, aim: outAim, map: syncMap, open: emit,
+    only: skyOnly, xy: skyXY, near: flyNear, to: flyTo, wait: tabWait, row: tabNeed, pic: picGet, thumb: thumbGet, clip: airFetch, lag: airLag, src: NativeSrc, out: a => RIG_N.get(a)?.out || a.destination, mute, tube: c => !c.card.previewUrl && !!TAB.yt?.has(c.h), size: flySize, light, unlight, dist: distP, aim: outAim, map: syncMap, open: emit,
     play: airArrive, sound: setAudio, replay: replayBlocked, tree: getTree, paths: getPaths, colors: CELL_COLOR, starAt: mapPick, path: pathDraw, stopAll() { flyWake(); flyLeave(); stopPreview(); unlight(); }, get blocked() { return npBlocked; },
     get whole() { return !!AIR.noAdts; }, set whole(v) { AIR.noAdts = v; }, get three() { return THREE_OK; }, get mat() { return pmat; }, get cards() { return CARDS; }, get count() { return N; }, get vw() { return VW; }, get state() { return state; }, get fly() { return FLY; }, get nodes() { return NODES; }, get el() { return el; }, get cfg() { return cfg; }, get playing() { return playing; }, get built() { return state.built; },
   };

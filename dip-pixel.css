@@ -1,0 +1,223 @@
+/* 選片玩法的像素風（2026-12-24 店主：「現在點開後是一張白色的底，能否讓全部一致性做成像素風？專輯封面除外」）。
+   範圍＝body.game-page：心情選歌、類型挑片、猜你喜歡、直接來一張、頻率光譜的每一頁，和從那裡打開的
+   專輯詳情、購物車、藝人介紹、提示。首頁、店內挖寶、唱片櫃不在裡面，照舊白底。
+   顏色跟星圖（dip-sky.js）同一組。封面與唱片照片一律照原圖，不做像素化。
+   做法：先把 site.css 的顏色、字型變數換掉，再補寫死的那些；框線用 box-shadow 拼（四角各缺一格，不吃版面）。
+   字型是俐方體 11 號，一個字 12 格：字級用 12、16、20、24（三倍螢幕剛好整格），兩倍螢幕改 12、18、24。 */
+@font-face { font-family: 'Cubic 11'; src: url(tune/cubic11/Cubic_11.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Dip Px'; src: url(tune/cubic11/dip-px.woff2) format('woff2'); font-display: swap; }      /* 俐方體沒有的符號與重音字母（scripts/build-px-font.py） */
+
+body.game-page {
+  --black: #e9e2c8; --gray: #b5ab8a; --line: #5f5439; --bg: #060609; --cream: #fff3c8;
+  --mono: 'Cubic 11', 'Dip Px', 'Space Mono', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', monospace;
+  --px-card: #0d0c11; --px-head: #fff3c8; --px-line: #8a7a55; --px-low: #2f2a1e; --px-hot: #ffd166; --px-dark: #141210;
+  --t1: .75rem; --t2: 1rem; --t3: 1.25rem; --t4: 1.5rem;
+  --silver-text: linear-gradient(115deg,#aeb3bc 0 40%,#dfe2e7 40% 46%,#fff 46% 54%,#dfe2e7 54% 60%,#aeb3bc 60%);
+  --silver-shine: linear-gradient(115deg,#9da2ab 0 40%,#d5d9df 40% 46%,#fff 46% 54%,#d5d9df 54% 60%,#9da2ab 60%);
+  --oil-text: linear-gradient(115deg,#a08be0 0 38%,#3fd0bb 38% 45%,#e277ee 45% 54%,#5b98ff 54% 61%,#a08be0 61%);
+  --crimson-text: linear-gradient(115deg,#d8414f 0 42%,#ff6a76 42% 47%,#ffc2c4 47% 53%,#ff6a76 53% 58%,#d8414f 58%);
+  --ic-spk: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='24' height='24' shape-rendering='crispEdges'><path fill='%23e9e2c8' d='M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z'/><path fill='%23ffd166' d='M8 4h1v4H8zM10 2h1v1h-1zM10 9h1v1h-1zM11 3h1v6h-1z'/></svg>");
+  --ic-mute: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='24' height='24' shape-rendering='crispEdges'><path fill='%238d8468' d='M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z'/><path fill='%23ff6a3d' d='M7 4h1v1H7zM8 5h1v2H8zM9 5h1v2H9zM10 4h1v1h-1zM7 7h1v1H7zM10 7h1v1h-1z'/></svg>");
+  --stars: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='620' shape-rendering='crispEdges'><path fill='%23e9e2c8' fill-opacity='0.5' d='M312 532h1v1h-1zM413 566h1v1h-1zM385 225h1v1h-1zM189 210h1v1h-1zM168 581h1v1h-1zM90 161h1v1h-1zM216 220h1v1h-1zM184 373h1v1h-1zM330 468h1v1h-1zM137 605h1v1h-1zM333 101h1v1h-1zM304 370h1v1h-1zM111 412h1v1h-1zM205 164h1v1h-1zM72 185h1v1h-1zM356 17h1v1h-1zM179 247h1v1h-1zM414 605h1v1h-1zM161 197h1v1h-1zM364 607h1v1h-1zM9 21h1v1h-1zM21 471h1v1h-1zM351 157h1v1h-1zM152 341h1v1h-1zM271 126h1v1h-1zM84 319h1v1h-1zM263 181h1v1h-1zM131 515h1v1h-1zM320 444h1v1h-1z'/><path fill='%23e9e2c8' fill-opacity='0.42' d='M352 534h2v2h-2zM4 214h2v2h-2zM270 41h2v2h-2zM26 256h2v2h-2zM200 83h2v2h-2zM50 439h2v2h-2zM381 275h2v2h-2zM374 137h2v2h-2zM274 491h2v2h-2zM347 434h2v2h-2zM154 24h2v2h-2zM87 391h2v2h-2zM236 87h2v2h-2zM35 15h2v2h-2zM224 436h2v2h-2zM136 367h2v2h-2zM193 117h2v2h-2zM401 142h2v2h-2zM225 275h2v2h-2zM65 530h2v2h-2z'/><path fill='%23ffd166' fill-opacity='0.5' d='M168 132h1v1h-1zM363 342h1v1h-1zM45 192h1v1h-1zM409 435h1v1h-1zM171 489h1v1h-1zM242 307h1v1h-1zM261 522h1v1h-1zM77 230h1v1h-1zM331 339h1v1h-1zM175 298h1v1h-1zM351 57h1v1h-1zM103 248h1v1h-1zM314 231h1v1h-1zM291 62h1v1h-1zM14 187h1v1h-1zM393 398h1v1h-1zM132 76h1v1h-1zM191 471h1v1h-1zM196 404h1v1h-1zM305 102h1v1h-1zM366 556h1v1h-1zM251 151h1v1h-1zM235 130h1v1h-1z'/><path fill='%23ffd166' fill-opacity='0.42' d='M97 543h2v2h-2zM370 77h2v2h-2zM40 587h2v2h-2zM249 359h2v2h-2zM97 365h2v2h-2zM46 340h2v2h-2zM14 117h2v2h-2zM295 466h2v2h-2zM32 66h2v2h-2zM392 507h2v2h-2zM114 495h2v2h-2zM213 57h2v2h-2zM97 60h2v2h-2zM317 200h2v2h-2zM400 343h2v2h-2zM173 418h2v2h-2zM143 406h2v2h-2zM398 372h2v2h-2zM387 478h2v2h-2z'/><path fill='%238f9bff' fill-opacity='0.5' d='M404 54h1v1h-1zM214 367h1v1h-1zM140 141h1v1h-1zM356 495h1v1h-1zM9 295h1v1h-1zM415 470h1v1h-1zM304 314h1v1h-1zM261 213h1v1h-1zM265 286h1v1h-1zM333 603h1v1h-1zM73 75h1v1h-1zM32 534h1v1h-1zM158 550h1v1h-1zM96 467h1v1h-1z'/><path fill='%238f9bff' fill-opacity='0.42' d='M62 406h2v2h-2zM139 281h2v2h-2zM249 550h2v2h-2zM223 558h2v2h-2zM320 127h2v2h-2zM329 290h2v2h-2zM309 412h2v2h-2zM157 168h2v2h-2zM249 602h2v2h-2zM69 614h2v2h-2z'/><path fill='%23ff8fa3' fill-opacity='0.5' d='M373 317h1v1h-1zM75 20h1v1h-1zM105 221h1v1h-1zM203 23h1v1h-1zM352 123h1v1h-1zM219 500h1v1h-1zM126 118h1v1h-1zM137 224h1v1h-1z'/><path fill='%23ff8fa3' fill-opacity='0.42' d='M257 244h2v2h-2zM20 389h2v2h-2zM50 122h2v2h-2zM120 330h2v2h-2zM383 185h2v2h-2z'/><path fill='%23fff3c8' fill-opacity='.38' d='M62 404h1v2h2v1h-2v2h-1v-2h-2v-1h2zM312 530h1v2h2v1h-2v2h-1v-2h-2v-1h2zM352 532h1v2h2v1h-2v2h-1v-2h-2v-1h2zM4 212h1v2h2v1h-2v2h-1v-2h-2v-1h2zM373 315h1v2h2v1h-2v2h-1v-2h-2v-1h2zM413 564h1v2h2v1h-2v2h-1v-2h-2v-1h2z'/></svg>");
+  background: #060609; color: var(--black); letter-spacing: 0; font-size: var(--t2); font-synthesis: none; color-scheme: dark;
+}
+@media (min-resolution: 1.9dppx) and (max-resolution: 2.1dppx) { body.game-page { --t2: 1.125rem; --t3: 1.5rem; } }
+body.game-page :is(a, button, input, textarea, select, [tabindex="0"]):focus-visible { outline: 2px solid #fff3c8; outline-offset: 4px; }
+
+/* 底：黑，撒一點像素星。專輯頁的星空釘在螢幕上，內容從前面捲過去 */
+body.game-page .quiz-modal { background: #060609 var(--stars) 50% 0; min-height: 100vh; min-height: 100svh; }
+body.game-page #tuneResultWrap { position: relative; z-index: 0; }
+body.game-page #tuneResultWrap::before { content: ''; position: fixed; inset: 0; z-index: -1; background: #060609 var(--stars) 50% 0; }
+
+/* 頂欄 */
+body.game-page .game-topbar, body.game-page .quiz-topbar { background: #060609; border-bottom: 2px solid var(--px-low); }
+@media (min-width: 640px) { body.game-page .game-topbar, body.game-page .quiz-topbar { border-bottom-color: transparent; } }      /* 寬螢幕這一條只有內容欄那麼寬，線會斷在半空中 */
+body.game-page :is(.game-back-btn, .modal-close-btn, .panel-back) { color: var(--px-head); font-size: var(--t2); font-weight: 400; }
+body.game-page .auth-status { font-size: var(--t2); }
+body.game-page #dipAutoplaySlot .dip-autoplay-toggle { min-width: 44px; min-height: 44px; padding: 0; border: 0; font-size: 0; opacity: 1; background: var(--ic-spk) center/24px 24px no-repeat; }
+body.game-page #dipAutoplaySlot .dip-autoplay-toggle.is-muted { opacity: 1; background-image: var(--ic-mute); }
+
+/* ── 框：四角各缺一格。--pl 是框線色 ── */
+body.game-page :is(.streaming-btn, .quiz-result-cta, .quiz-another-btn, .quiz-retry-btn, .quiz-share-btn, .quiz-desc-btn, .quiz-nav-btn, .quiz-option, .gt-chip, .gt-any, .gt-back, .gp-reshuffle-btn, .cd-share, .cd-whole, .cd-reel-btn, .cd-delete, .act, .chip) {
+  --pl: var(--px-line); border: 0; border-radius: 0; background: var(--px-card); color: var(--black); font-weight: 400;
+  box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl);
+}
+body.game-page :is(.quiz-collect-btn, .quiz-nav-btn.primary, .btn-cart, .btn-checkout, .act-main, .auth-btn-lg, .quiz-option.selected, .chip.on) {
+  --pl: #e9e2c8; border: 0; border-radius: 0; background: #e9e2c8; color: var(--px-dark); font-weight: 400;
+  box-shadow: 0 -2px var(--pl), 0 2px #b9ad85, -2px 0 var(--pl), 2px 0 var(--pl), inset 0 -3px #b9ad85;
+}
+body.game-page :is(.quiz-result-reason, .history-item-detail, .aintro-box, .artist-intro-box, .aintro-desc, .artist-intro-text) {
+  --pl: var(--px-line); border: 0; background: var(--px-card);
+  box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl);
+}
+body.game-page :is(.streaming-btn, .quiz-result-cta, .quiz-another-btn, .quiz-retry-btn, .quiz-share-btn, .quiz-collect-btn, .quiz-option, .quiz-nav-btn, .gt-chip, .gt-any, .gt-back, .act, .cd-share, .cd-whole, .cd-reel-btn, .btn-checkout):active { transform: translateY(2px); }
+
+/* ── 專輯頁 ── */
+body.game-page .quiz-result { padding: 18px 20px 24px; }
+body.game-page .quiz-result-label { font-size: var(--t1); line-height: 16px; margin-bottom: 14px; }
+/* 封面：照原圖；外框跟星圖上停著的那張一樣，米白 3px */
+body.game-page .quiz-result-cover-link { margin-bottom: 22px; }
+body.game-page .quiz-result-cover { border: 0; outline: 3px solid #e9e2c8; background: #0d0f13; }
+body.game-page .quiz-result-cover-link .rc-blank { color: var(--black); font-size: var(--t2); }
+body.game-page .quiz-result-artist { margin-bottom: 8px; font-size: var(--t2); line-height: 24px; color: var(--px-hot); }
+body.game-page .quiz-result-album { font-size: var(--t4); font-weight: 400; line-height: 32px; color: var(--px-head); margin-bottom: 2px; }
+body.game-page .quiz-result-year { font-size: var(--t2); line-height: 24px; margin-bottom: 12px; }
+body.game-page .artist-intro-btn { text-decoration: none; background: linear-gradient(90deg, #a5823f 50%, transparent 0) 0 calc(100% - 2px)/4px 2px repeat-x; }
+body.game-page :is(.artist-intro-btn:hover, .artist-intro-btn:active, .artist-intro-btn:focus-visible) { color: var(--px-head); }
+/* 等級：像素標籤 */
+body.game-page :is(.quiz-hall-badge, .quiz-pearl-badge, .quiz-heresy-badge) { margin: 4px auto 8px; padding: 3px 12px; border: 0; border-radius: 0; font-size: var(--t2); font-weight: 400; line-height: 22px; box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); animation-timing-function: steps(40); }
+body.game-page .quiz-hall-badge { --pl: #aeb3bc; }
+body.game-page .quiz-pearl-badge { --pl: #7d68c4; background-image: var(--oil-text); }
+body.game-page .quiz-heresy-badge { --pl: #a8303c; background-image: var(--crimson-text); }
+/* 三條評分 */
+body.game-page .album-ratings { gap: 4px; margin: 10px auto 6px; }
+body.game-page .rating-label { width: auto; font-size: var(--t2); line-height: 24px; }
+body.game-page .rating-stars { font-size: var(--t2); line-height: 24px; letter-spacing: 0; }
+body.game-page .rating-stars .on { color: var(--px-hot); }
+body.game-page .rating-stars .off { color: #4a4231; }
+body.game-page .rating-stars.pearl { background-image: var(--oil-text); }
+body.game-page .rating-stars.heresy { background-image: var(--crimson-text); }
+body.game-page :is(.rating-stars.hall, .rating-stars.pearl, .rating-stars.heresy) { animation-timing-function: steps(40); }
+body.game-page :is(.rating-stars.hall, .rating-stars.pearl, .rating-stars.heresy) .on { color: transparent; }
+body.game-page .gp-match-note { font-size: var(--t2); line-height: 24px; margin: 0 0 18px; }
+body.game-page .quiz-desc-btn { padding: 6px 12px; font-size: var(--t2); }
+body.game-page .shop-mood-line { font-size: var(--t2); line-height: 26px; }
+body.game-page .shop-result-line { font-size: var(--t2); color: var(--px-hot); }
+/* 介紹：一個對話框 */
+body.game-page .quiz-result-reason { margin: 14px 2px 24px; padding: 16px; font-size: var(--t2); line-height: 28px; }
+body.game-page .streaming-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 2px 24px; }
+body.game-page .streaming-btn { min-height: 44px; padding: 8px 6px; font-size: var(--t2); }
+body.game-page .streaming-btn[disabled] { --pl: #3a3424; color: #837a5f; }
+body.game-page :is(.quiz-collect-btn, .quiz-share-btn, .quiz-another-btn, .quiz-retry-btn, .quiz-result-cta) { width: calc(100% - 4px); margin: 0 2px 14px; padding: 12px; font-size: var(--t2); line-height: 24px; }
+body.game-page .quiz-retry-btn { --pl: #5f5439; color: var(--gray); }
+body.game-page .quiz-collect-btn:disabled { --pl: #5f5439; background: var(--px-card); color: var(--gray); box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); }
+
+/* 小標題後面那條線：虛線點 */
+body.game-page .sec-label { font-size: var(--t2); line-height: 24px; }
+body.game-page .sec-label::after { height: 2px; background: repeating-linear-gradient(90deg, var(--px-line) 0 4px, transparent 4px 8px); }
+/* 一張唱片的小卡（店裡同曲風的） */
+body.game-page .rc-cover { background: #0d0f13; }
+body.game-page .rc-cover::after { box-shadow: inset 0 0 0 2px #8a7a5599; }
+body.game-page .rc-artist { font-size: var(--t1); line-height: 16px; }
+body.game-page .rc-album { font-size: var(--t2); font-weight: 400; line-height: 22px; color: var(--px-head); }
+body.game-page .rc-where { font-size: var(--t1); line-height: 18px; }
+body.game-page .price-tag { background: #141210; font-weight: 400; font-size: var(--t1); }
+body.game-page .price-tag:not(.is-online) { box-shadow: inset 0 0 0 1px #8a7a55; }
+body.game-page .price-tag.is-online { background: #e9e2c8; color: var(--px-dark); }
+body.game-page .price-tag-lg { font-size: var(--t2); }
+
+/* 最近抽到的 */
+body.game-page .history-section { border-top: 2px solid var(--px-low); margin-top: 16px; }
+body.game-page :is(.history-section-title, .history-clear-btn) { font-size: var(--t2); }
+body.game-page .history-thumb { border: 0; outline: 2px solid #8a7a5599; }
+body.game-page .history-thumb-placeholder { background: var(--px-card); outline: 2px solid var(--px-low); }
+body.game-page :is(.history-item-badge, .history-item-date, .history-item-artist) { font-size: var(--t1); }
+body.game-page .history-item-badge { border-color: var(--px-line); }
+body.game-page .history-item-album { font-size: var(--t2); font-weight: 400; color: var(--px-head); }
+body.game-page .history-item-toggle { font-size: var(--t2); }
+body.game-page .history-item-reason { font-size: var(--t2); line-height: 28px; }
+
+/* ── 小視窗：藝人介紹、專輯介紹 ── */
+body.game-page :is(.aintro-overlay, .artist-intro-overlay) { background: rgba(6, 6, 9, .8); }
+body.game-page :is(.aintro-box, .artist-intro-box) { --pl: #e9e2c8; color: var(--black); padding: 22px 20px 22px; }
+body.game-page :is(.aintro-close, .artist-intro-close) { font-size: var(--t4); color: var(--px-head); background: none; }
+body.game-page :is(.aintro-close, .artist-intro-close):focus-visible { outline-offset: -6px; }
+body.game-page :is(.aintro-label, .artist-intro-label) { font-size: var(--t1); letter-spacing: 0; color: var(--gray); }
+body.game-page :is(.aintro-album, .artist-intro-name) { font-size: var(--t3); font-weight: 400; line-height: 28px; color: var(--px-head); }
+body.game-page :is(.aintro-artist, .aintro-year) { font-size: var(--t2); }
+body.game-page :is(.aintro-desc, .artist-intro-text) { --pl: #3a3424; background: #060609; margin: 16px 2px 2px; padding: 14px; font-size: var(--t2); line-height: 28px; scrollbar-width: thin; scrollbar-color: #8a7a55 transparent; }
+
+/* ── 從玩法打開的專輯詳情（店裡那張）── */
+body.game-page .album-panel { background: #060609 var(--stars) 50% 0; }
+body.game-page .cd-bar { background: #060609; border-bottom: 2px solid var(--px-low); }
+body.game-page .cd-share { min-height: 32px; font-size: var(--t2); }
+body.game-page .cd-photos, body.game-page .cd-photos img { background: #0d0f13; }
+body.game-page .cd-photos-wrap:not([class*="rarity-hall"]):not([class*="rarity-pearl"]):not([class*="rarity-heresy"])::after { box-shadow: none; }
+body.game-page .cd-photos-wrap { outline: 3px solid #e9e2c8; }
+body.game-page .cd-gallery { padding: 3px; }
+body.game-page .cd-thumbs { margin-top: 14px; }
+body.game-page .cd-thumbs button { border-color: var(--px-line); background: #0d0f13; }
+body.game-page .cd-thumbs button.on { border-color: #fff3c8; }
+body.game-page .cd-rarity { font-size: var(--t2); }
+body.game-page .cd-artist { margin-bottom: 6px; font-size: var(--t2); line-height: 24px; color: var(--px-hot); }
+body.game-page .cd-album { font-size: var(--t4); font-weight: 400; line-height: 32px; color: var(--px-head); }
+body.game-page .cd-meta { font-size: var(--t2); line-height: 24px; }
+body.game-page .cd-buy { border-top: 2px solid var(--px-line); border-bottom: 2px solid var(--px-low); }
+body.game-page .cd-price { font-size: var(--t4); font-weight: 400; line-height: 32px; color: var(--px-head); }
+body.game-page :is(.cd-bits, .cd-where, .cd-asof, .cd-twin) { font-size: var(--t2); line-height: 26px; }
+body.game-page .cd-stars .album-ratings { margin: 14px 0 0; }
+body.game-page .cd-play { font-size: var(--t2); color: var(--px-head); }
+body.game-page .cd-desc { font-size: var(--t2); line-height: 28px; }
+body.game-page :is(.cd-whole, .cd-reel-btn, .cd-delete) { font-size: var(--t2); }
+body.game-page .cd-delete { --pl: #7d2b30; color: #ff8f8a; }
+body.game-page .btn-cart, body.game-page .btn-checkout { font-size: var(--t2); }
+body.game-page .btn-checkout { width: calc(100% - 4px); margin: 20px 2px 6px; }
+@media (max-width: 899px) { body.game-page .btn-cart { border-top: 2px solid #060609; box-shadow: inset 0 -3px #b9ad85; } }
+
+/* ── 購物車 ── */
+body.game-page .cart-overlay { background: rgba(6, 6, 9, .8); }
+body.game-page .cart-drawer { background: #060609; box-shadow: -2px 0 var(--px-line); }
+body.game-page .cart-header { border-bottom: 2px solid var(--px-low); }
+body.game-page .cart-header h2 { font-size: var(--t3); font-weight: 400; color: var(--px-head); }
+body.game-page .cart-item { border-bottom: 2px solid var(--px-low); }
+body.game-page .cart-item-img { background: #0d0f13; outline: 2px solid #8a7a5599; }
+body.game-page .cart-item-artist { font-size: var(--t1); line-height: 18px; }
+body.game-page .cart-item-name { font-size: var(--t2); font-weight: 400; line-height: 24px; color: var(--px-head); }
+body.game-page :is(.cart-item-price, .cart-item-remove, .cart-note, .msg, .checkout-field label, .checkout-success, .cart-total) { font-size: var(--t2); font-weight: 400; }
+body.game-page .cart-note { line-height: 26px; }
+body.game-page .cart-total-price { font-size: var(--t4); font-weight: 400; color: var(--px-hot); }
+body.game-page .checkout-field input, body.game-page .checkout-field textarea { border: 2px solid var(--px-line); background: var(--px-card); color: var(--px-head); }
+body.game-page .checkout-field [aria-invalid="true"] { border-color: #ff8f8a; }
+body.game-page .msg { color: #ff8f8a; }
+body.game-page .checkout-success ul { border-top: 2px solid var(--px-line); }
+body.game-page .checkout-success li { border-bottom: 2px solid var(--px-low); }
+
+/* ── 提示 ── */
+body.game-page .toast { background: var(--px-card); color: var(--px-head); font-size: var(--t2); box-shadow: 0 -2px #e9e2c8, 0 2px #e9e2c8, -2px 0 #e9e2c8, 2px 0 #e9e2c8; }
+body.game-page .dip-autoplay-hint { background: #e9e2c8; color: var(--px-dark); border: 0; font-family: var(--mono); box-shadow: 0 -2px #e9e2c8, 0 2px #e9e2c8, -2px 0 #e9e2c8, 2px 0 #e9e2c8; }
+body.game-page .dip-autoplay-hint::before { top: -6px; width: 8px; height: 4px; background: #e9e2c8; border: 0; transform: none; }
+body.game-page .spinner { width: 32px; height: 8px; border: 0; border-radius: 0; background: linear-gradient(90deg, var(--px-hot) 8px, transparent 0) 0 0/12px 8px; animation: pxLoad 1s steps(4) infinite; }
+@keyframes pxLoad { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ── 原本那一版的題目頁（店內模式、減少動態、星圖載不到時用）── */
+body.game-page .quiz-progress-track, body.game-page .quiz-progress-fill { height: 8px; }
+body.game-page .quiz-progress-track { background: repeating-linear-gradient(90deg, var(--px-low) 0 6px, transparent 6px 8px); }
+body.game-page .quiz-progress-fill { background: repeating-linear-gradient(90deg, var(--px-hot) 0 6px, transparent 6px 8px); }
+body.game-page :is(.quiz-progress-label, .gt-crumb) { font-size: var(--t2); }
+body.game-page .quiz-question { font-size: var(--t4); font-weight: 400; line-height: 34px; color: var(--px-head); }
+body.game-page .quiz-options { gap: 16px; padding: 2px; }
+body.game-page .quiz-option { font-size: var(--t2); line-height: 24px; }
+body.game-page .gp-opt-meta { font-size: var(--t1); }
+body.game-page .quiz-option.selected .gp-opt-meta { color: #5d5439; }
+body.game-page .gp-reshuffle-btn { --pl: #5f5439; margin: 18px 2px 2px; width: calc(100% - 4px); font-size: var(--t2); }
+body.game-page .quiz-nav { gap: 16px; border-top: 2px solid var(--px-low); }
+body.game-page .quiz-nav-btn { font-size: var(--t2); }
+body.game-page .gt-sub { font-size: var(--t2); line-height: 26px; }
+body.game-page .mini-btn { font-size: var(--t2); }
+body.game-page .gt-chips { gap: 14px; padding: 18px 22px 6px; }
+body.game-page .gt-chip { font-size: var(--t2); min-width: calc(50% - 7px); }
+body.game-page .gt-chip-n { font-size: var(--t1); }
+body.game-page .gt-back-top { font-size: var(--t2); font-weight: 400; color: var(--px-head); }
+body.game-page .gt-nav { gap: 14px; padding: 18px 22px 26px; }
+body.game-page :is(.gt-any, .gt-back) { font-size: var(--t2); }
+body.game-page .gp-genre-grid { gap: 14px; padding: 2px 22px; border: 0; }
+body.game-page .gp-genre-btn { --pl: var(--px-line); min-height: 72px; padding: 14px 16px; border: 0; background: var(--px-card); font-size: var(--t2); font-weight: 400; box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); }
+body.game-page .gp-genre-count { font-size: var(--t1); }
+body.game-page :is(.quiz-loading-text, .quiz-error) { font-size: var(--t2); line-height: 26px; }
+body.game-page .quiz-error { padding: 24px 18px; }
+
+/* 抽卡動畫：時間與參數是店主親手調的，不動；只把白幕換成同一片黑 */
+body.game-page .da-fs { background: #060609 var(--stars) 50% 0; }
+body.game-page .da-face { border: 3px solid #e9e2c8; box-shadow: none; }
+body.game-page .da-handoff-clone { border: 0; outline: 3px solid #e9e2c8; box-shadow: none; }
+/* 牌背：後台設定的底色是白的，在黑底上會亮成一塊；這裡固定用同一套像素牌背 */
+body.game-page .da-face.da-back { background: #0d0c11 repeating-conic-gradient(#1d1910 0 25%, #0d0c11 0 50%) 50% 50%/16px 16px !important; }
+body.game-page .da-face.da-back::before { content: ''; position: absolute; inset: 8px; border: 2px solid var(--px-line); }
+body.game-page .da-backlabel { width: 72px; height: 72px; border: 0; border-radius: 0; background: #0d0c11; color: var(--px-hot); font: 400 48px/72px 'Cubic 11', monospace; box-shadow: 0 -2px var(--px-line), 0 2px var(--px-line), -2px 0 var(--px-line), 2px 0 var(--px-line); }
+body.game-page .da-backbrand { bottom: 16px; color: var(--px-line) !important; font: 400 12px/16px 'Cubic 11', monospace; letter-spacing: 0; text-transform: none; }
+
+/* 滑鼠移上去 */
+@media (hover: hover) {
+  body.game-page :is(.streaming-btn, .quiz-result-cta, .quiz-another-btn, .quiz-retry-btn, .quiz-share-btn, .quiz-desc-btn, .quiz-nav-btn:not(.primary), .gt-chip, .gt-any, .gt-back, .gp-reshuffle-btn, .gp-genre-btn, .quiz-option:not(.selected), .cd-share, .cd-whole, .cd-reel-btn, .act:not(.act-main)):hover { --pl: #fff3c8; background: #1b1812; color: var(--px-head); opacity: 1; }
+  body.game-page :is(.quiz-collect-btn:not(:disabled), .btn-cart, .btn-checkout:not(:disabled), .act-main, .quiz-nav-btn.primary):hover { --pl: #fff3c8; background: #fff3c8; color: var(--px-dark); opacity: 1; }
+}
