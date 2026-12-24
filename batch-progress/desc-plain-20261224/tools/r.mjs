@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 補資料重寫（research-list.json）。repo 根執行。c 例：r01
-//   node …/r.mjs cut <cards.json> <packs.json>  切份（底稿不進 git，放 r/work）
+//   node …/r.mjs cut <cards.json> <packs.json> [append]  切份（底稿不進 git，放 r/work）
 //   node …/r.mjs kit <S> r38 …／fill <S> r38 …  在別的工作階段重建底稿（tools/wiki/kit.sh 包好了）
 //   node …/r.mjs facts r01     驗研究稿
 //   node …/r.mjs prep r01      併成寫作卡單 r/work/r01-w.json
@@ -23,9 +23,9 @@ if (cmd === 'kit' || cmd === 'fill') { const I = J(`${R}/index.json`).filter(x =
 if (cmd === 'cut') {
   const C = J(a), P = J(rest[0]), full = [], thin = [];
   for (const c of C) (P[c.key].level === 'full' ? full : thin).push(c);
-  const idx = []; let n = 0;
+  const old = rest[1] === 'append' ? J(`${R}/index.json`) : [], idx = [...old]; let n = old.length; // append：接在既有份號後面
   const go = (list, size, kind) => { list.sort((x, y) => x.artist < y.artist ? -1 : 1); const N = Math.ceil(list.length / size); for (let i = 0; i < N; i++) { const s = list.slice(Math.floor(i * list.length / N), Math.floor((i + 1) * list.length / N)); const id = 'r' + String(++n).padStart(2, '0'); W(`${R}/work/${id}.json`, s.map(c => { const p = P[c.key]; const links = p.pages[0]?.links; for (const q of p.pages) delete q.links; trim(p); return { ...c, pack: { level: p.level, pages: p.pages, artist: p.artist, artistNative: p.artistNative, links } } })); idx.push({ id, kind, n: s.length, ids: s.map(c => c.id) }); } };
-  go(full, 12, 'full'); go(thin, 8, 'thin'); fs.writeFileSync(`${R}/index.json`, JSON.stringify(idx)); console.log(full.length, thin.length, idx.length, '份');
+  go(full, 12, 'full'); go(thin, 8, 'thin'); fs.writeFileSync(`${R}/index.json`, JSON.stringify(idx)); console.log(full.length, thin.length, idx.length, '份', '新份', idx.slice(old.length).map(x => x.id + x.kind[0]).join(' '));
 }
 if (cmd === 'facts') { let bad = 0; const F = fs.existsSync(`${R}/facts/${a}.json`) ? facts(a) : new Map();
   for (const c of cards(a)) { const f = F.get(c.id), p = []; if (!f) p.push('缺'); else { if (!(f.facts || []).length) p.push('沒有 facts'); for (const x of f.facts || []) { if (!/^https?:\/\/\S+\.\S+/.test(x.src || '')) p.push('src 不是網址：' + String(x.src).slice(0, 40)); if (!['what', 'story', 'sound', 'after'].includes(x.block)) p.push('block ' + x.block); } const ns = (f.facts || []).filter(x => x.block === 'sound').length; if (ns < 3 && f.coverage?.sound === 'ok') p.push('sound 標 ok 卻只有 ' + ns + ' 條'); if (!f.feel && f.coverage?.sound !== 'none') p.push('缺 feel'); }
