@@ -26,7 +26,7 @@
   - 審核題：`rv-batches/sp-112～117.json`
   - 紀錄：`rulings.md`、`HANDOFF.md`
 - **驗證**：每波 sp-apply 先試跑，逐張看計畫；KV 寫入後讀回 67/67、76/76、11/11；`node --check` 兩支腳本通過。
-- **背景**：`sp-mb-artists` 還在跑。02:02 UTC 時 310/813，MusicBrainz 503 約八成四。
+- **背景**：`sp-mb-artists` 02:17 UTC 由主線停在 340/813（命中 64；MusicBrainz 回 503 約八成四），快取已提交；下個工作階段跑 `resume.sh` 接續。
 
 ### 2026-12-24｜dip-vinyl-shop＋KV｜三盲鼠 YouTube 試聽店主確認要、再補 6 張；仍靜音的卡換寫法再問一輪（＋28 張）；修一張配錯的 Spotify 連結（KV 後備封面一併改對）
 
