@@ -20548,11 +20548,6 @@
   "reason": "主線審（12-25，無反方代理）：曲目是 1958 年《Introducing the 3 Sounds》，不是卡片的 1971 年專輯",
   "rules": "main-1225"
  },
- "cover6:kenny burrell|k.b. blues": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：20 首雜編合輯，不是 1979 年日本 Blue Note 那張",
-  "rules": "main-1225"
- },
  "cover6:peter brötzmann|solo": {
   "verdict": "reject",
   "reason": "主線審（12-25，無反方代理）：2013 年上架的另一張獨奏（3 軌），不是 1976 年 FMP 版",
@@ -21280,6 +21275,21 @@
  "cover6:五輪真弓|少女": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:mississippi john hurt|worried blues": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：2017 年 16 軌合輯；1964 年 Piedmont PLP 13161 是另外 10 首（Jazz Music Archives 曲目）",
+  "rules": "main-1225"
+ },
+ "prev:cover6:kenny burrell|k.b. blues:3V4h0EQjOErIpkacJHvq3Z": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：20 首雜編合輯，不是 1979 年日本 Blue Note 那張",
+  "rules": "main-1225"
+ },
+ "cover6:kenny burrell|k.b. blues": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：5 軌曲目與 1979 年 GXF-3052 相同",
   "rules": "main-1225"
  }
 }

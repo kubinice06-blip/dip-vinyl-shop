@@ -1577,3 +1577,21 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - `rv-items.mjs` 換題會把已收的裁定移到 `prev:`；同一天先收再換題會漏寫（Blue Effect《Nová syntéza》、Dark《Round the Edges》，已補回，題在 sp-156）。**收了就先寫，再重新出題。**
 - **卡片疑似誤字**：「張璐」《繁星點點》（1977）在 Spotify 是「張露」（1973）；連結已接，卡片名字沒動，要店主定。
 
+
+## 12-25 下午，店主：「繼續把連結補齊」（網路搜尋逐張找專輯頁）
+
+- **結果**：w66～w74 淨增 **1,229 張**，讀回全數一致（w66 119、w67 311、w68 123、w69 36、w70 126、w71 150、w72 193、w73 170、w74 1；w66／w67 已扣掉下面撤回的 5 張）。另撤回前幾波掛錯的 1 張。缺口 5,312 → **4,063**（中間差的是寫入前正式站已自己補上的卡）。
+- **做法**：`sp-websearch-cut.mjs` 切單（ws-001～053）→ 代理用網路搜尋找 open.spotify.com 專輯頁、只交 ID → `sp-ws.mjs` 開公開頁核盤名與藝人 → `sp-apply`。四個池（trunc、noid、classical、full）的卡都搜過一輪。
+- **命中**（含近似盤名，每 90 張上下）：trunc 約 13～43；noid 約 19～26；古典 14～25；full 第一批 12。
+- **審稿**：近似、高風險、古典由主線看專輯頁判定，沒有另派反方代理，標 `rules: main-1225`。
+  - 二合一、全集只要完整收進這張就收；只收一部分、伴奏版、重錄、別年份的錄音不收；版本查不出來不收。
+  - 古典：卡片是作曲家的，完整的正常錄音就收；卡片是演奏者的，一定要那一次錄音。
+- **掛錯的 6 張已撤**（自動命中只比盤名＋藝人，同一位藝人有兩張同名專輯就會錯）：
+  - w66／w67：Kenny Rogers《Greatest Hits》、The Three Sounds《The 3 Sounds》、Kenny Burrell《K.B. Blues》（撤後改接 2018 年 5 軌版，曲目與 1979 年 GXF-3052 相同，w74）、Peter Brötzmann《Solo》、Giorgio Moroder《E=MC²》（混音 EP）。
+  - w1：Mississippi John Hurt《Worried Blues》（1964 年 Piedmont PLP 13161 是另外 10 首；曲目出自 Jazz Music Archives）。
+  - 怎麼找到的：w1～w73 沒經過審核的自動命中裡，Spotify 年份與卡片差 3 年以上的列出來（w1～w65 449 張、w66～w73 150 張），主線看前幾首曲名。年份差不到 3 年的沒有看。
+  - **以後寫入前要先看這份年份差清單**，`sp-apply` 目前只對同名專輯、短名擋年份差。
+- **踩坑**
+  - 11:41 把 Stockhausen《Stimmung》清掉是錯的：w1 的錯 ID 早已由古典複審換成 Singcircle 版（`4MruSUdU…`），只看 `sp-applied-w1.json` 會看到舊值。11:42 用備份還原，讀回一致。**撤連結前先比對 KV 現值是不是那個錯 ID。**
+  - `sp-classical-retro.mjs` 一次可能產生好幾個題檔，w68 只判了最後一個，漏 40 張，補成 w69。
+- 工具修正檔：`kv-fix-20261225-yeargap.json`、`-yeargap2.json`、`-stimmung-restore.json`（各有 before／applied）。
