@@ -13,10 +13,18 @@ const before = {};
 for (const f of fs.readdirSync(D).filter(f => /^sp-before-w\d+\.json$/.test(f))) Object.assign(before, JSON.parse(fs.readFileSync(D + f, 'utf8')));
 const KV = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/storage/kv/namespaces/5f65e74b17d644b68a3f542b08a5c105`;
 const H = { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' };
-const cur = (await (await fetch(KV + '/bulk/get', { method: 'POST', headers: H, body: JSON.stringify({ keys: rows.map(r => r.key) }) })).json()).result?.values || {};
+// 12-25：bulk/get 一次最多 100 鍵，分批讀；讀失敗就停，不可當成空值（會把封面洗掉）
+const cur = {};
+for (let i = 0; i < rows.length; i += 100) {
+  const j = await (await fetch(KV + '/bulk/get', { method: 'POST', headers: H, body: JSON.stringify({ keys: rows.slice(i, i + 100).map(r => r.key) }) })).json();
+  if (!j.success) throw new Error('bulk get ' + JSON.stringify(j.errors));
+  Object.assign(cur, j.result.values);
+}
 const puts = [], dels = [], log = [];
 for (const r of rows) {
   const card = inv.get(r.key);
+  // 12-25：現值已經不是那個舊 ID（後來被別的步驟換過）→ 不動
+  { let c = cur[r.key]; try { c = typeof c === 'string' ? JSON.parse(c) : c; } catch { c = null; } if (!(c?.spotifyUrl || '').endsWith('/' + r.id)) { log.push({ key: r.key, act: 'skip-changed', from: r.id, near: c?.spotifyUrl || '' }); continue; } }
   const dead = await spAlbum(r.id, { needPlayable: true });
   const rep = await liveReplacement(dead, card);
   const pick = rep ? { id: rep.id, name: rep.name, year: rep.year, how: rep.how, img: rep.img } : null;
@@ -30,7 +38,7 @@ for (const r of rows) {
     log.push({ key: r.key, act: 'keep-relinked', from: r.id, near: pick ? `${pick.name} (${pick.year}) ${pick.id} ${pick.how}` : '' });
   } else {
     const b = before[r.key];
-    if (b) puts.push({ key: r.key, value: JSON.stringify(b) }); else dels.push(r.key);
+    if (b) puts.push({ key: r.key, value: typeof b === 'string' ? b : JSON.stringify(b) }); else dels.push(r.key);
     log.push({ key: r.key, act: b ? 'restore-old-value' : 'delete-key', from: r.id, near: pick ? `${pick.name} (${pick.year}) ${pick.id} ${pick.how}` : '' });
   }
 }

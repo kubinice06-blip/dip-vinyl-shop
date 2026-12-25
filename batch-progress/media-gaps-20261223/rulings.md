@@ -1596,3 +1596,12 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - `sp-classical-retro.mjs` 一次可能產生好幾個題檔，w68 只判了最後一個，漏 40 張，補成 w69。
 - 工具修正檔：`kv-fix-20261225-yeargap.json`、`-yeargap2.json`、`-stimmung-restore.json`（各有 before／applied）。
 - 撤連結時把整筆值清空，會讓卡片一直沒封面（Worker 讀到有鍵就直接回，不再找圖）：Three Sounds、Brötzmann、Moroder、John Hurt 四張補上 Cover Art Archive 原盤封面（`kv-fix-20261225-covers.json`，四張圖都看過）。**撤連結要同時給對的封面。**
+
+## 12-25 店主裁定兩件（「1對 2好」）
+
+- **舊 Spotify 編號清理（`sp-fix-dead.mjs sp-w1-zero-markets.json`）已跑**，12:17 UTC 寫入，讀回 167／167 正確：換成現行版 96、還原 2、刪鍵重建 7、不動 61、略過 1（David Tudor《Rainforest》先前已換好）。
+  - 跑之前修了腳本三處：`bulk/get` 一次最多 100 鍵，舊版一次讀 167 個、失敗後默默當空值，**照跑會把封面洗掉**（12-23 的 log 裡 167 筆現值全是 null，當時寫的「可還原」不成立）；現值已不是那個舊 ID 就略過；還原舊值不再重複編碼。
+  - 換上的 96 張：同藝人、同名、台灣可播；其中 18 張（曲目重疊不到八成、年份差 3 年以上，或快取沒有曲目）另外看過盤名、年份、曲數，沒看到掛錯；有 5 張新頁沒有曲目可比（Tony Bennett、Crusaders、Ozzy Osbourne、M83、Beta Band），只核到盤名、年份、曲數。
+  - 刪掉的 7 張由正式站重建：Jill Scott、Ana Moura 找到台灣市場的現行版；Lunatic 只有封面；竹内まりや《Beginning》、Godspeed You! Black Emperor 三張查無，回空值，把原本的封面放回去、不放死連結（`kv-fix-20261225-deadcovers.json`，圖看過）。
+  - 還原用：`sp-fix-dead-before-20261225.json`（`oldValues` 是跑之前的 167 筆現值）。
+- **「張璐」沒有改名，前面寫的「疑似張露誤字」是錯的。** 2026-11-17 sd-fix-1 已查清（`batch-progress/desc-severe-20261117/rulings.md`）：Discogs 33707097，台灣環球唱片 1977 年 LP（ULP-5125），封面印「張璐」；她是台灣歌手，跟上海時代曲的張露是兩個人，掛錯的是串流平台。店主回「對」是照著我寫錯的提問回的，所以沒有照改，已在回報中說明。Spotify 連結是同一批錄音，留著。
