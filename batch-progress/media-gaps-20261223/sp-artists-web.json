@@ -1125,6 +1125,63 @@
   ],
   "src": "websearch"
  },
+ "Алексей Кузнецов, Николай Громин": {
+  "ids": [
+   {
+    "id": "2sVI9QYlt2qHRz1nteJhCD",
+    "name": "Alexey Kuznetsov",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "5WXc46r3vXhwgqHg0mFOlC",
+    "name": "Alexei Kuznetsov",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "1OHfOpzraEriZbZYwY1vur",
+    "name": "Alexei Kuznetsoff",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Владимир Тарасов": {
+  "ids": [
+   {
+    "id": "0gYeT39HILoA3gVv9jph0a",
+    "name": "Vladimir Tarasov",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Константин Петросян, Татевик Оганесян, Биг-бэнд Владимира Чекасина": {
+  "ids": [
+   {
+    "id": "06HC1e6jkp5Ws60ZGBfCxV",
+    "name": "Datevik Hovanesian",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "5KTARxTCmP3jugl8QCO6vF",
+    "name": "Tatevik Hovhannisyan",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "slowerpace 音楽": {
   "ids": [
    {
@@ -1166,6 +1223,18 @@
      "Song for Biko"
     ],
     "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Niels-Henning Ørsted Pedersen Quartet": {
+  "ids": [
+   {
+    "id": "673nUEedXxOIdNlPvxXLiM",
+    "name": "Niels-Henning Ørsted Pedersen",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
    }
   ],
   "src": "websearch"
@@ -1291,12 +1360,36 @@
   ],
   "src": "websearch"
  },
+ "Georges Cziffra": {
+  "ids": [
+   {
+    "id": "2bwEHQxmBXe3yeoIBNfgbW",
+    "name": "György Cziffra",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "Ginette Neveu": {
   "ids": [
    {
     "id": "5cciREqZHHpQl3jlo1DHul",
     "name": "Ginette Neveu",
     "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Đặng Thái Sơn": {
+  "ids": [
+   {
+    "id": "2J4B5XcqpWnrnA4zEBrfUN",
+    "name": "Dang Thai Son",
+    "how": "manual",
     "albumMatch": null,
     "from": "artist-url"
    }
@@ -1373,6 +1466,18 @@
     "how": "name",
     "albumMatch": null,
     "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Les Percussions de Strasbourg": {
+  "ids": [
+   {
+    "id": "5iT0ZLvKix9DQtS6xSwUAZ",
+    "name": "Percussions de Strasbourg",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
    }
   ],
   "src": "websearch"
@@ -1460,6 +1565,267 @@
    {
     "id": "33AGvI9rf3CpKfFS6Rt8Er",
     "name": "Hans Zender",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Ervin Nyiregyházi": {
+  "ids": [
+   {
+    "id": "4XcP6B4BOMRa5cpuDqqQXR",
+    "name": "Ervin Nyiregyhazi",
+    "how": "name",
+    "albumMatch": [
+     "Ervin Nyiregyhazi in Performance (1972-1982)",
+     "Ervin Nyiregyhazi in Performance (1972-1982)"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Viktor Ullmann": {
+  "ids": [
+   {
+    "id": "0ET8UoYODO7M4qpYmBQ6Qv",
+    "name": "Viktor Ullman",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Nikolai Roslavets": {
+  "ids": [
+   {
+    "id": "2zPhY7i1cnN8SBF2OWvMcH",
+    "name": "Nikolai Roslavets",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Lionel Tertis": {
+  "ids": [
+   {
+    "id": "299AWVLPvfT2eFjZFlhlOW",
+    "name": "Lionel Tertis",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "The Monks of Santo Domingo de Silos": {
+  "ids": [
+   {
+    "id": "2mRZF3ZXyVGrFzgCvXWSIM",
+    "name": "Benedictine Monks' Choir Of Santo Domingo De Silos",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Simón Bolívar Youth Orchestra": {
+  "ids": [
+   {
+    "id": "2U5rLdZ4ARUFcaSYw0shXn",
+    "name": "Simón Bolívar Youth Orchestra of Venezuela",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Alexander Gibson": {
+  "ids": [
+   {
+    "id": "2NU4IyriqgF3r66XpV4x2N",
+    "name": "Alexander Gibson",
+    "how": "name",
+    "albumMatch": [
+     "Witches' Brew",
+     "Witches' Brew"
+    ],
+    "from": "artist-url"
+   },
+   {
+    "id": "5jfBrSuszUGb0Zz4OwWqa0",
+    "name": "Alexander Gibson",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "2tXt8tQb1z7e9xrx5RWKie",
+    "name": "The New Symphony Orchestra of London",
+    "how": "album",
+    "albumMatch": [
+     "Witches' Brew",
+     "Witches' Brew"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Andrew Norman": {
+  "ids": [
+   {
+    "id": "03aBQuQe8ppZQ4vEnP1z45",
+    "name": "Andrew Norman",
+    "how": "name",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Georg Friedrich Haas": {
+  "ids": [
+   {
+    "id": "5aP6nb57FU4o9GkvL5dgLa",
+    "name": "Georg Friedrich Haas",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Chaya Czernowin": {
+  "ids": [
+   {
+    "id": "53vqQxNLfhWwQohiqvcMJE",
+    "name": "Chaya Czernowin",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Olga Neuwirth": {
+  "ids": [
+   {
+    "id": "6WskeEIb76L1xQUfLimAbA",
+    "name": "Olga Neuwirth",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Artur Nikisch": {
+  "ids": [
+   {
+    "id": "1SEdrsOzJuBFO4guNtHqOu",
+    "name": "Arthur Nikisch",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Willem Mengelberg": {
+  "ids": [
+   {
+    "id": "15C0u91ymHEGnLv9HpX6R5",
+    "name": "Willem Mengelberg",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "2ANtgfhQkKpsW6EYSDqldz",
+    "name": "Gustav Mahler",
+    "how": "album",
+    "albumMatch": [
+     "Mahler: Symphony no. 4",
+     "Mahler: Symphony No. 4"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Josef Lhévinne": {
+  "ids": [
+   {
+    "id": "4f3MkqwugB64qQYKMrNQiv",
+    "name": "Josef Lhevinne",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Simon Barere": {
+  "ids": [
+   {
+    "id": "2svwazoOFMZw1QMab3uGqk",
+    "name": "Simon Barere",
+    "how": "name",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Bronisław Huberman": {
+  "ids": [
+   {
+    "id": "3X9T5qpavOOovdQBr528Sw",
+    "name": "Bronislaw Huberman",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Jacques Thibaud": {
+  "ids": [
+   {
+    "id": "00jpyseJZ9ydn4yhiZjt6A",
+    "name": "Jacques Thibaud",
+    "how": "name",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Beatrice Harrison": {
+  "ids": [
+   {
+    "id": "5sxI0guMFjMZwHRdPaKLAV",
+    "name": "Beatrice Harrison",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Rosa Ponselle": {
+  "ids": [
+   {
+    "id": "78VacPGe6MeE1RHLwbu3mL",
+    "name": "Rosa Ponselle",
     "how": "name",
     "albumMatch": null,
     "from": "artist-url"
@@ -5071,6 +5437,18 @@
   ],
   "src": "websearch"
  },
+ "山口五郎": {
+  "ids": [
+   {
+    "id": "6Lrjqetvn8mJtbm41Knq1i",
+    "name": "Goro Yamaguchi",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "ジャックス": {
   "ids": [
    {
@@ -5082,6 +5460,25 @@
      "ジャックスの世界"
     ],
     "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "신중현과 엽전들": {
+  "ids": [
+   {
+    "id": "4cFsZrYUW5rEHhT1IrYXag",
+    "name": "Shin Joong Hyun",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "2wiz0026RdiQOJHnKScvpp",
+    "name": "Shin Joong Hyun",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
    }
   ],
   "src": "websearch"
@@ -5162,6 +5559,18 @@
   ],
   "src": "websearch"
  },
+ "АукцЫон": {
+  "ids": [
+   {
+    "id": "7pUNFHEe0MlfvvDG1dXH3m",
+    "name": "Auktyon",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "Телевизор": {
   "ids": [
    {
@@ -5173,6 +5582,25 @@
      "Отечество иллюзий"
     ],
     "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Жанна Бичевская": {
+  "ids": [
+   {
+    "id": "5N20jQhN3hQDHdZ96GCH0G",
+    "name": "Zhanna Bichevskaya",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "7JBdP0KxNzIU5lLfDFzFGj",
+    "name": "Zhanna Bichevskaya",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
    }
   ],
   "src": "websearch"
@@ -5201,6 +5629,30 @@
   ],
   "src": "websearch"
  },
+ "Эдди Рознер": {
+  "ids": [
+   {
+    "id": "1mojwwsy53H9gqfxqyrvQs",
+    "name": "Eddie Rosner",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Ρίτα Αμπατζή": {
+  "ids": [
+   {
+    "id": "4zyy4YQDftn4g52oftQufo",
+    "name": "Rita Abatzi",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "Αντώνης Νταλγκάς": {
   "ids": [
    {
@@ -5213,12 +5665,141 @@
   ],
   "src": "websearch"
  },
+ "Γιώργος Μητσάκης": {
+  "ids": [
+   {
+    "id": "2csHG8wIrPCcnZ20caUUUC",
+    "name": "Giorgos Mitsakis",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "6Xn7D4scsfMEbx4BtsTFqX",
+    "name": "Γιώργος Μητσάκης : Yiórgos Mitsákis",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Γιάννης Μαρκόπουλος & Νίκος Ξυλούρης": {
+  "ids": [
+   {
+    "id": "3ZhVNzL9l4XLlpVnKFAePf",
+    "name": "Nikos Xilouris",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Γιάννης Μαρκόπουλος": {
+  "ids": [
+   {
+    "id": "4IzL5tjOupRP7jCyAmYvBP",
+    "name": "Yannis Markopoulos",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Ακρίτας": {
+  "ids": [
+   {
+    "id": "0XSL2BMmaXp6RInDGszqvv",
+    "name": "Akritas",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Νίκος Μαμαγκάκης": {
+  "ids": [
+   {
+    "id": "1gi7biUdm50xW6fM7wOItQ",
+    "name": "Nikos Mamagkakis",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "6yYGmbUC2GZvvrPNZTb9cH",
+    "name": "Nikos Mamagakis",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Λένα Πλάτωνος": {
+  "ids": [
+   {
+    "id": "0sCJq0aWIAWwGsNujLLnYV",
+    "name": "Lena Platonos",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Νίκος Ξυλούρης": {
+  "ids": [
+   {
+    "id": "3ZhVNzL9l4XLlpVnKFAePf",
+    "name": "Nikos Xilouris",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "土岐英史": {
   "ids": [
    {
     "id": "6FUx2cDoxDEw9RBHxa14Ib",
     "name": "土岐英史",
     "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "安田南": {
+  "ids": [
+   {
+    "id": "6C7Rrz07tjm2Jz06I9fZnK",
+    "name": "安田南",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "中村達也": {
+  "ids": [
+   {
+    "id": "3g2tjhcWifTz34ptgKOjjc",
+    "name": "Tatsuya Nakamura JAPAN JAZZ UNIT",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "2lEQzbxMjPr3cmr8cSqrjd",
+    "name": "Tatsuya Nakmura JAPAN JAZZ UNIT",
+    "how": "manual",
     "albumMatch": null,
     "from": "artist-url"
    }
@@ -5240,12 +5821,48 @@
   ],
   "src": "websearch"
  },
+ "吉野大作＆プロスティテュート": {
+  "ids": [
+   {
+    "id": "3u9fyQANGvaoXY5ilNb78p",
+    "name": "吉野大作",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "パパイヤ・パラノイア": {
+  "ids": [
+   {
+    "id": "1f8T1TjcKbs537P27z4p8k",
+    "name": "Papaya Paranoia",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "難波弘之": {
   "ids": [
    {
     "id": "5Tt5gZM2PpbiY4xvoV4n3e",
     "name": "難波弘之",
     "how": "name",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "柴野さつき": {
+  "ids": [
+   {
+    "id": "41uROYFIU6V6D0dHUdpS6c",
+    "name": "Satsuki Shibano",
+    "how": "manual",
     "albumMatch": null,
     "from": "album-url"
    }
@@ -5264,6 +5881,182 @@
    {
     "id": "6uSDQ2FtEuGdCkicae5889",
     "name": "上野耕路",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "盛岡夕美子": {
+  "ids": [
+   {
+    "id": "65qxdUIxnh54KIpE7zfS4o",
+    "name": "Yumiko Morioka",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "吉川洋一郎": {
+  "ids": [
+   {
+    "id": "4Ef8qgSxvQrw5PLeuskQ9X",
+    "name": "Yoichiro Yoshikawa",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "三上寛・古澤良治郎": {
+  "ids": [
+   {
+    "id": "2abHhFexKclawgFhSNEZxH",
+    "name": "三上寛",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "4b4Zg8cFwKS7lSKQ7Hc0tp",
+    "name": "古澤良治郎",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "6k86TQQloz0RZNgtbJaM2t",
+    "name": "Kan Mikami",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "高木元輝＝加古隆カルテット": {
+  "ids": [
+   {
+    "id": "6SGJdaXYTp5Qzl8NwvlvAw",
+    "name": "Takashi Kako",
+    "how": "album",
+    "albumMatch": [
+     "パリ日本館コンサート",
+     "パリ日本館コンサート"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "中村達也カルテット": {
+  "ids": [
+   {
+    "id": "0a3jxQls45QJjbtkx19XEL",
+    "name": "TATSUYA NAKAMURA QUARTET",
+    "how": "album",
+    "albumMatch": [
+     "ソング・オブ・パット",
+     "ソング・オブ・パット"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "沈文程": {
+  "ids": [
+   {
+    "id": "32TXDhqWqgiFdhuK3xo43R",
+    "name": "沈文程",
+    "how": "name",
+    "albumMatch": [
+     "心事誰人知",
+     "心事誰人知"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Иверия": {
+  "ids": [
+   {
+    "id": "3WLZry5oXN10fxNNLZLGHU",
+    "name": "Iveria",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "斉藤哲夫": {
+  "ids": [
+   {
+    "id": "18AxqHLLl6oNFv3jQQwRC6",
+    "name": "Tetsuo Saito",
+    "how": "album",
+    "albumMatch": [
+     "君は英雄なんかじゃない",
+     "君は英雄なんかじゃない"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "シバ": {
+  "ids": [
+   {
+    "id": "30UEwG4sFb0Guu9uLXTADR",
+    "name": "三橋誠",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "休みの国": {
+  "ids": [
+   {
+    "id": "498dhZBPcM7399q5MXsqdH",
+    "name": "Yasumi no Kuni",
+    "how": "album",
+    "albumMatch": [
+     "休みの国",
+     "休みの国"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "ダッチャ": {
+  "ids": [
+   {
+    "id": "3BHniIdG3FLXAgIoSiCNPw",
+    "name": "Daccha",
+    "how": "album",
+    "albumMatch": [
+     "26号線",
+     "26号線"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "なぎらけんいち": {
+  "ids": [
+   {
+    "id": "5GtjwpWSJ5RdUK7tEkIYSv",
+    "name": "なぎらけんいち",
     "how": "name",
     "albumMatch": null,
     "from": "artist-url"
@@ -5295,6 +6088,30 @@
   ],
   "src": "websearch"
  },
+ "茶木みやこ": {
+  "ids": [
+   {
+    "id": "3P9nFDHRpImlWgaGO4BMHv",
+    "name": "Miyako Chaki",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "谷山浩子": {
+  "ids": [
+   {
+    "id": "08ffrIZTaCLGgiFV6a18RI",
+    "name": "Hiroko Taniyama",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "柴田容子": {
   "ids": [
    {
@@ -5307,12 +6124,139 @@
   ],
   "src": "websearch"
  },
+ "早坂文雄": {
+  "ids": [
+   {
+    "id": "6odu6nlcu3TxAup878lC0D",
+    "name": "Fumio Hayasaka",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "天野正道": {
+  "ids": [
+   {
+    "id": "5Tx8uz1yVcRDZptDKA4G99",
+    "name": "Masamichi Amano",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "菊田裕樹": {
+  "ids": [
+   {
+    "id": "3omYgFeq4QhHKpEVRsj6mj",
+    "name": "Hiroki Kikuta",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "菊池俊輔": {
+  "ids": [
+   {
+    "id": "1Kexied1xv7xkAkgInDjlV",
+    "name": "Shunsuke Kikuchi",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "02Nv8s5ucNEndpPFncdXIJ",
+    "name": "Shunsuke Kikuchi",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "横山菁児": {
+  "ids": [
+   {
+    "id": "29uXmx8RwiRRfDah4u00mL",
+    "name": "Seiji Yokoyama",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "이승철": {
+  "ids": [
+   {
+    "id": "5Ecf8RR2UWFAvyeItabffF",
+    "name": "Lee Seung Chul",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "신승훈": {
+  "ids": [
+   {
+    "id": "4xgRWQOK2y3pGRFtmWNjyw",
+    "name": "Shin Seung Hun",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "김건모": {
+  "ids": [
+   {
+    "id": "7ueOlHsDGBjqZfjpDj4oJO",
+    "name": "Kim Gun Mo",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "송골매": {
   "ids": [
    {
     "id": "6aUUTwSXUvIKVmBmJQ4XDT",
     "name": "송골매",
     "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "삐삐밴드": {
+  "ids": [
+   {
+    "id": "1XeTV8XcmfcYBKWODIMRDo",
+    "name": "Pippi Band",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "이상은": {
+  "ids": [
+   {
+    "id": "4uaP0mhy7ViCvT00Wduonj",
+    "name": "Lee Sang-Eun",
+    "how": "manual",
     "albumMatch": null,
     "from": "artist-url"
    }
@@ -5383,6 +6327,354 @@
   ],
   "src": "websearch"
  },
+ "張淺潛": {
+  "ids": [
+   {
+    "id": "2yMUBpYhwPgk7POx1769KY",
+    "name": "张浅潜",
+    "how": "name",
+    "albumMatch": [
+     "靈魂出竅",
+     "灵魂出窍"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "聲音碎片": {
+  "ids": [
+   {
+    "id": "0Se8eHLYNyCrnLUf8yIf5T",
+    "name": "声音碎片",
+    "how": "name",
+    "albumMatch": [
+     "世界是噪音的花園",
+     "世界是噪音的花园"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "萬曉利": {
+  "ids": [
+   {
+    "id": "1T2LQiNaPlo5Ke7XMQq39D",
+    "name": "Wan Xiaoli",
+    "how": "album",
+    "albumMatch": [
+     "這一切沒有想像的那麼糟",
+     "這一切沒有想像的那麼糟"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "頂樓的馬戲團": {
+  "ids": [
+   {
+    "id": "3ChRApn7u2HAlo4Kcm74eS",
+    "name": "顶楼的马戏团",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "7wEFeCmFLpibbW7ZrxJ2y4",
+    "name": "Top Floor Circus",
+    "how": "album",
+    "albumMatch": [
+     "上海市經典流行搖滾金曲十三首",
+     "上海市经典流行摇滚金曲十三首"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "단편선 순간들": {
+  "ids": [
+   {
+    "id": "22tmDSGawccc0xwIm7Oi4I",
+    "name": "Danpyunsun and the Moments Ensemble",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "소음발광": {
+  "ids": [
+   {
+    "id": "172kmtoqTumJa0GbPcL8ac",
+    "name": "Soumbalgwang 소음발광",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "謝天笑與冷血動物": {
+  "ids": [
+   {
+    "id": "2GAZ2pTkwPJ4UbsLkIYYjx",
+    "name": "谢天笑",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "1atqm9fAMhX6LB85f2OnR6",
+    "name": "謝天笑與冷血動物 (X.T.X & Cold Animal)",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   },
+   {
+    "id": "3RBMkMDu8Kj9NXR1DNxamA",
+    "name": "XTX (Xie Tianxiao)",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "照屋林助": {
+  "ids": [
+   {
+    "id": "5nFSPC9KKQxAC5EP4uYq3y",
+    "name": "照屋林助",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "古謝美佐子": {
+  "ids": [
+   {
+    "id": "0M5o7IKr5JVMtHxByNxXSl",
+    "name": "Misako Koja",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "前川守賢": {
+  "ids": [
+   {
+    "id": "6cBsz6H521o1IhMTzS86uz",
+    "name": "前川守賢",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "鶴田浩二": {
+  "ids": [
+   {
+    "id": "6wRwDsBdTy0B4WjDHhxs6q",
+    "name": "Koji Tsuruta",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "劉福助 & 黃小冬": {
+  "ids": [
+   {
+    "id": "789ExICbPfTZ4gbW0hmc25",
+    "name": "劉福助",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "あぶらだこ": {
+  "ids": [
+   {
+    "id": "1hqNBr0LLdfcCXdpNaLFvC",
+    "name": "Aburadako",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "勞動服務": {
+  "ids": [
+   {
+    "id": "08uLRu1Q1UalAHZNF4upcu",
+    "name": "勞動服務",
+    "how": "name",
+    "albumMatch": [
+     "海島聲事",
+     "海島聲事"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "今井和雄": {
+  "ids": [
+   {
+    "id": "1B0hPRA9iBwXrUnRraNaWb",
+    "name": "Kazuo Imai",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "中村八大モダン・トリオ": {
+  "ids": [
+   {
+    "id": "30cFsPaLliySuIQTbnfLfb",
+    "name": "Hachidai Nakamura",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "松本英彦・宮沢昭": {
+  "ids": [
+   {
+    "id": "5vzaoizT22njnZneyrLppw",
+    "name": "Hidehiko Matsumoto",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "松本浩・市川秀男カルテット": {
+  "ids": [
+   {
+    "id": "2weqrAPsBiFcmZ15fhBiiw",
+    "name": "松本浩~市川秀男カルテット",
+    "how": "album",
+    "albumMatch": [
+     "Megalopolis",
+     "MEGALOPOLIS"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "白木秀雄クインテット＆スリー琴ガールズ": {
+  "ids": [
+   {
+    "id": "0BzF8Va7ilHincyO9mopiu",
+    "name": "Hideo Shiraki",
+    "how": "album",
+    "albumMatch": [
+     "Sakura Sakura",
+     "Sakura Sakura"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "巨大的轟鳴": {
+  "ids": [
+   {
+    "id": "1eIwDRL56k56ZlGNcIvMz8",
+    "name": "巨大的轟鳴 Gigantic Roar",
+    "how": "album",
+    "albumMatch": [
+     "老子有的是時間",
+     "老子有的是時間"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "沢田駿吾とオールスターズ": {
+  "ids": [
+   {
+    "id": "56TphaXLWoe5CHgYe4WmDn",
+    "name": "SHUNGO SAWADA QUINTET",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "鈴木弘＝富樫雅彦クインテット": {
+  "ids": [
+   {
+    "id": "2FatNL7pp4gwt10zTQHzbA",
+    "name": "鈴木 弘",
+    "how": "album",
+    "albumMatch": [
+     "Variation",
+     "Variation"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "鈴木弘とハピー・キャッツ": {
+  "ids": [
+   {
+    "id": "2FatNL7pp4gwt10zTQHzbA",
+    "name": "鈴木 弘",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "前田憲男・藤舎推峰": {
+  "ids": [
+   {
+    "id": "6eN1DZoxUayd41ReD4T2MS",
+    "name": "藤舎推峰",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "石田勝範": {
+  "ids": [
+   {
+    "id": "68uNPVw8lOwAZm2mM0RDlT",
+    "name": "Katsunori Ishida",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "富樫雅彦・鈴木勲": {
   "ids": [
    {
@@ -5393,6 +6685,61 @@
      "陽光",
      "陽光"
     ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "アンリ菅野": {
+  "ids": [
+   {
+    "id": "5gEOiT9uekjNJacmMwgC51",
+    "name": "Anli Sugano",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "古澤良治郎とリー・オスカー": {
+  "ids": [
+   {
+    "id": "0ZjB2OpMQL3LKJyEdeIz7o",
+    "name": "Lee Oskar",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "鈴木勲・山本剛": {
+  "ids": [
+   {
+    "id": "4Le6xcHzz9CpoxAmXgtZP5",
+    "name": "Tsuyoshi Yamamoto",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "0xzeil7wvwc1KnU4xRhHfR",
+    "name": "Tsuyoshi Yamamoto",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "富樫雅彦〜高柳昌行": {
+  "ids": [
+   {
+    "id": "3ZwVJ1TUN8pE4ctm0U5QUw",
+    "name": "Masahiko Togashi",
+    "how": "manual",
+    "albumMatch": null,
     "from": "artist-url"
    }
   ],
@@ -5425,6 +6772,37 @@
   ],
   "src": "websearch"
  },
+ "浅川マキ・本多俊之": {
+  "ids": [
+   {
+    "id": "5v6wcWUgPVM0fsNw2vZpyO",
+    "name": "Maki Asakawa",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "篠崎正嗣": {
+  "ids": [
+   {
+    "id": "5OEbcf4B5X63P8JMwDYLOX",
+    "name": "Masatsugu Shinozaki Strings",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "6XLz3G7uqUm7LUuN9hjZjt",
+    "name": "Masatsugu Shinozaki Strings",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "水谷公生": {
   "ids": [
    {
@@ -5440,6 +6818,90 @@
   ],
   "src": "websearch"
  },
+ "村岡実 & 沢井忠夫": {
+  "ids": [
+   {
+    "id": "11VO1wQDn3dec4bk3epXr4",
+    "name": "Minoru Muraoka",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "3hTwdAdxr0CfpBlds2NbyT",
+    "name": "Tadao Sawai",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Chris Hinze, 沢井忠夫, 山本邦山": {
+  "ids": [
+   {
+    "id": "6Um8a0CQDDaFsJCclV5YMc",
+    "name": "The Chris Hinze Combination",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "3hTwdAdxr0CfpBlds2NbyT",
+    "name": "Tadao Sawai",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "土取利行・高木元輝": {
+  "ids": [
+   {
+    "id": "3kZA5L5VHH0jcAGgTpo5sL",
+    "name": "Toshi Tsuchitori",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "土取利行・坂本龍一": {
+  "ids": [
+   {
+    "id": "7hXNts8FQfZudbAwVv5AWx",
+    "name": "Toshi Tsuchitori",
+    "how": "album",
+    "albumMatch": [
+     "Disappointment-Hateruma",
+     "Disappointment–Hateruma"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "山本剛 with Sam Jones, Billy Higgins": {
+  "ids": [
+   {
+    "id": "4Le6xcHzz9CpoxAmXgtZP5",
+    "name": "Tsuyoshi Yamamoto",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "0xzeil7wvwc1KnU4xRhHfR",
+    "name": "Tsuyoshi Yamamoto",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
  "峰純子 with Roland Hanna Trio": {
   "ids": [
    {
@@ -5450,6 +6912,517 @@
      "Pre Morning",
      "Pre Morning"
     ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "横倉裕": {
+  "ids": [
+   {
+    "id": "5KMH7YhFAkmP7SvKeH0of8",
+    "name": "Yutaka Yokokura",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "上田力 & The Power Station": {
+  "ids": [
+   {
+    "id": "32TuKlJ653q10ImNzS6nQZ",
+    "name": "Chikara Ueda",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "村松健": {
+  "ids": [
+   {
+    "id": "0keNBb1vBeGm07jE20kOfs",
+    "name": "Ken Muramatsu",
+    "how": "album",
+    "albumMatch": [
+     "緑の想い",
+     "緑の想い"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "伊藤君子": {
+  "ids": [
+   {
+    "id": "3pd2mHNsVndM2whINvJr50",
+    "name": "Kimiko Itoh",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "深町純 & 21st Century Band": {
+  "ids": [
+   {
+    "id": "5m3kGblLuSPlCNb52ULlWq",
+    "name": "21st Century Band",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "梅津和時": {
+  "ids": [
+   {
+    "id": "5wqdSwENmufbbgZGVMcWXe",
+    "name": "Umezu Kazutoki KIKI Band",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "2NQJWPUmwv8SM14bfsHNFQ",
+    "name": "Kazutoki Umezu KIKI Band",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "伊武雅刀": {
+  "ids": [
+   {
+    "id": "0D2mj9akj6YBAejbQwtW4z",
+    "name": "伊武雅刀",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "カルメン・マキ&LAFF": {
+  "ids": [
+   {
+    "id": "5SiSmo8EbE6igPkcJ3SRLQ",
+    "name": "Carmen Maki",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "平山三紀": {
+  "ids": [
+   {
+    "id": "2wW1j6pXi3HCiUhdZgFLBb",
+    "name": "Miki Hirayama",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Takagi Masakatsu 高木正勝": {
+  "ids": [
+   {
+    "id": "7kSP0XY1UueKCMOGJhIV9N",
+    "name": "Masakatsu Takagi",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Соёл Эрдэнэ": {
+  "ids": [
+   {
+    "id": "5YfEuej3i6fYpX198msoBe",
+    "name": "Soyol Erdene",
+    "how": "album",
+    "albumMatch": [
+     "Soyol Erdene",
+     "Soyol Erdene"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "ATΩMEGA": {
+  "ids": [
+   {
+    "id": "5RXMEJA6DGuoZYkeflmhNx",
+    "name": "Nhóm Atomeg A",
+    "how": "album",
+    "albumMatch": [
+     "Đất mẹ",
+     "Đất mẹ"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "廿四味": {
+  "ids": [
+   {
+    "id": "529oXjexAyYU0ApmR7jpMM",
+    "name": "24Herbs",
+    "how": "album",
+    "albumMatch": [
+     "24HERBS",
+     "24herbs"
+    ],
+    "from": "artist-url"
+   },
+   {
+    "id": "5gEuRubBuBGctkdFsy3pB3",
+    "name": "24Herbs",
+    "how": "album",
+    "albumMatch": [
+     "24HERBS",
+     "24herbs"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "신해경": {
+  "ids": [
+   {
+    "id": "5QvjYtqN0mekeCiyhdAjss",
+    "name": "Shin Hae Gyeong",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "にせんねんもんだい": {
+  "ids": [
+   {
+    "id": "2CIYOUcrZaUOkhWxrInbdN",
+    "name": "Nisennenmondai",
+    "how": "album",
+    "albumMatch": [
+     "Destination Tokyo",
+     "Destination Tokyo"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "森は生きている": {
+  "ids": [
+   {
+    "id": "2QjnbJe1rqBMhxASgby972",
+    "name": "Moriwaikiteiru",
+    "how": "album",
+    "albumMatch": [
+     "グッド・ナイト",
+     "グッド・ナイト"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "声音玩具": {
+  "ids": [
+   {
+    "id": "0tiMX5RmW6DK7Lwy4BiooA",
+    "name": "声音玩具",
+    "how": "name",
+    "albumMatch": [
+     "最美妙的旅行",
+     "最美妙的旅行"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "吉田アミ": {
+  "ids": [
+   {
+    "id": "23e0oTwGBPkMRsXTT5lByQ",
+    "name": "Ami Yoshida",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Yu Ching 黃雨晴": {
+  "ids": [
+   {
+    "id": "2Peqh4pXySabABIVbVbKZf",
+    "name": "Yu Ching 黃雨晴",
+    "how": "name",
+    "albumMatch": [
+     "The Crystal Hum",
+     "The Crystal Hum"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "宝島材料行": {
+  "ids": [
+   {
+    "id": "7E3Y9NH4pMF4kVI462EsRa",
+    "name": "宝島材料行",
+    "how": "name",
+    "albumMatch": [
+     "宝正好廳",
+     "宝正好廳"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "荒山茉莉": {
+  "ids": [
+   {
+    "id": "5D8hVSWaIaFmwFpC5y6asU",
+    "name": "荒山茉莉 Molly in Mountain",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "狗毛": {
+  "ids": [
+   {
+    "id": "6AQvpq0BJ4JjMXjB1bd6mo",
+    "name": "狗毛",
+    "how": "name",
+    "albumMatch": [
+     "衝動",
+     "衝動"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "Meiko Miyazawa 宮沢明子": {
+  "ids": [
+   {
+    "id": "2uXCG1kIhmOxvIQuDB4nNY",
+    "name": "Meiko Miyazawa",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "4YHkLp4adFbI3yywR61RMB",
+    "name": "宮沢明子",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "蕭亞軒": {
+  "ids": [
+   {
+    "id": "6yTAPw3o7oDH7lhj34jvbH",
+    "name": "Elva Hsiao",
+    "how": "album",
+    "albumMatch": [
+     "蕭亞軒",
+     "蕭亞軒--"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "烏賊紳士": {
+  "ids": [
+   {
+    "id": "0N5pABnwPv3EwnW7Xh6rRf",
+    "name": "烏賊紳士",
+    "how": "name",
+    "albumMatch": [
+     "狗",
+     "狗"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "姫神": {
+  "ids": [
+   {
+    "id": "7F1bUE2y2JjoReZ4hESAAV",
+    "name": "Himekami",
+    "how": "album",
+    "albumMatch": [
+     "奥の細道",
+     "奥の細道"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "THE 天国畑 JAPON": {
+  "ids": [
+   {
+    "id": "2DDdXvpcSwTZHHEUqMaS2Q",
+    "name": "THE 天国畑 JAPON",
+    "how": "name",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "静香": {
+  "ids": [
+   {
+    "id": "0OArrHkKD2JL4MpJu5QDfU",
+    "name": "Shizuka",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "スズキジュンゾ": {
+  "ids": [
+   {
+    "id": "4hcYSQPsAMU4eifC5GKefT",
+    "name": "Suzuki Junzo",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "陳信輝": {
+  "ids": [
+   {
+    "id": "67DVoI1yayIO8DcKKtlbWk",
+    "name": "Speed, Glue & Shinki",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   },
+   {
+    "id": "2HsbVCYOtxDZBa4o1B24yW",
+    "name": "Shinki Chen",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "東方沙羅": {
+  "ids": [
+   {
+    "id": "67KbjQmEOmHOQpP5VSjx7E",
+    "name": "Toho Sara",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "三橋貴風 & 山屋清": {
+  "ids": [
+   {
+    "id": "0ac6Red5fZLVqdzQDfQ0v8",
+    "name": "Kifu Mitsuhashi",
+    "how": "manual",
+    "albumMatch": null,
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "田畑満": {
+  "ids": [
+   {
+    "id": "7pRZTfZZTjgZfUkUpAfeJC",
+    "name": "Mitsuru Tabata",
+    "how": "album",
+    "albumMatch": [
+     "Lucifer",
+     "Lucifer"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "狩生健志": {
+  "ids": [
+   {
+    "id": "4GtEpgVtgNQajrIaaKc1Ir",
+    "name": "Kenji Kariu",
+    "how": "album",
+    "albumMatch": [
+     "Sekai",
+     "Sekai"
+    ],
+    "from": "album-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "立花ハジメ Hajime Tachibana": {
+  "ids": [
+   {
+    "id": "79J42quelooJZemo926vj8",
+    "name": "Hajime Tachibana",
+    "how": "name",
+    "albumMatch": [
+     "H",
+     "H"
+    ],
+    "from": "artist-url"
+   }
+  ],
+  "src": "websearch"
+ },
+ "志人": {
+  "ids": [
+   {
+    "id": "33D0bQPkeEDBYTElVelc1W",
+    "name": "Sibitt",
+    "how": "manual",
+    "albumMatch": null,
     "from": "album-url"
    }
   ],
