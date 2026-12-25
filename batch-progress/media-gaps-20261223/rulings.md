@@ -1553,5 +1553,27 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     API 顯示裡面的歌全是使用者自己的本機檔案（`is_local`，沒有曲目 ID），別人點了不能播。
   - Apple Music 網頁搜尋 JP／TW／US／GB／FR、Deezer 都沒有。
 - **處理**：掛 YouTube 整張上傳當試聽（`F8HgoZboml4`，42:55，1977 原盤長度；不用 73 分鐘那支，那是 2000 年增曲版）。索引 880 → 881 張。
-- 店主若貼得出專輯連結，再直接接上。
+- 店主 12-25 補充：這張原本有上串流，最近下架了（我們這邊只查得到現在不在架上，看不到下架紀錄）。重新上架時店主會說，再接。
+
+## 12-25 店主：「繼續把連結補齊」（03:33 UTC 起）
+
+- **結果**：w64 164 張、w65 49 張，共 **213 張**，讀回全數一致。缺口 5,525 → **5,312**。
+- **來源**
+  - 網路搜尋（代理，限定 open.spotify.com）查 545 位沒有 Spotify 藝人 ID 的藝人（第 4～10 批）。ID 用公開頁驗證，程式沒過的由主線逐一看樣本專輯，收進 `sp-web-artists-manual.json`（119 位）。
+  - 爬這些藝人的公開頁（sp-crawl15）；另列跨語言盤名題（xl-030～032），主線配對。
+  - Spotify API：列目錄 85 次、逐張搜尋 470 次（348 張卡，命中 17）。加上稍早手動約 35 次，當天約 590 次。
+- **命中率**：第 4、5 批（中日韓俄等在地名、一位多張缺卡）每 75 位爬到 22～26 張；第 10 批（拉丁字名）80 位只有 7 張。
+  剩下 1,082 位（`sp-web-targets-rest.json`）都是拉丁字名，**不再派代理查**，留給每天的 API 搜尋。
+- **不收的藝人頁**：作曲家頁（Bach、Mozart、Brahms、Beethoven、Scarlatti、Paganini、Rachmaninoff、Ustvolskaya、Berlioz）、樂團頁（Boston Symphony）、
+  同名他人（Севиль、Tri-O、Gedo、Elision、Wester、Arkhangelsk 混頁）、Various Artists。
+- **主線審稿**：近似盤名、高風險、跨語言、古典題由主線讀專輯頁（曲目、版權、演出者）判定，**沒有另派反方代理**；裁定標 `rules: main-1225`。
+  - 退回例：Gregory Isaacs《Cool Ruler Come Again》（另一張）、あぶらだこ ADK 合輯、Mengelberg 馬勒四號（實為 Berlin Phil Media 2020）、
+    Rubinstein 蕭邦夜曲（實為 Stephen Hough）、Bruno Walter 馬勒九號（實為 Jonathan Nott）、Accardo 帕格尼尼（1999 重錄）、ゴダイゴ《西遊記》2021 重混。
+  - 收、但盤名不同：김수철 1집＝《못다핀 꽃한송이》、시나위《Down and Up》＝《Two(Dawn and Up)》、古澤良治郎とリー・オスカー《あのころ》＝Lee Oskar《Free (feat. Furusawa)》
+    （同年、同組合、收錄〈Ano Koro〉；這張把握最低，有人回報再撤）。
+  - 《Live in Masuda》《Parallax》原盤就是三首長曲，Spotify 標成單曲，照收。
+- **踩坑**
+  - 第 9 批代理寫檔時索引錯位，藝人掛到別人的 ID；代理自行修正後，用「藝人名 vs 查詢字」逐行核過。驗證檔每次整份重建，錯位的結果沒有流進寫入。
+  - `rv-items.mjs` 換題會把已收的裁定移到 `prev:`；同一天先收再換題會漏寫（Blue Effect《Nová syntéza》、Dark《Round the Edges》，已補回，題在 sp-156）。**收了就先寫，再重新出題。**
+- **卡片疑似誤字**：「張璐」《繁星點點》（1977）在 Spotify 是「張露」（1973）；連結已接，卡片名字沒動，要店主定。
 

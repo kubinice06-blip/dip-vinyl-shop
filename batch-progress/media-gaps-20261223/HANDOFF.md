@@ -3,6 +3,14 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
+## 12-25 更新（先看這段，下面是舊數字）
+
+- 缺口剩 **5,312 張**（22,302 張卡；盤點基準 12-23）。下一波編號 **w66**。
+- 還沒用 API 逐張搜過的 4,746 張（`node sp-search.mjs --budget=0`）。照 12-25 的速度一天約 350 張、命中約 5%。
+- 每天的做法：`node sp-albums.mjs --ids=sp-artist-ids-trunc.json --max-pages=4 --budget=85 --gap=6000`（12-25 這樣跑滿 85 次沒被鎖）
+  → `node sp-search.mjs --budget=<600 減已用>` → `sp-apply w66 --dry` → 審 → 先寫、再 `rv-items` → 讀回。
+- 網路搜尋查藝人 ID：非拉丁字名的已查完；剩 1,082 位拉丁字名（`sp-web-targets-rest.json`）命中太低，不派代理。
+
 ## 現況（12-23 16:45 UTC 記；YouTube 段 12-24 01:04 UTC、Spotify 段 12-24 02:15 UTC 更新）
 
 ### Spotify（寫 KV，寫完即生效，不必部署）

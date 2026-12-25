@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-25｜dip-vinyl-shop＋KV｜再補 213 張 Spotify 連結（缺口剩 5,312 張）
+
+- 店主：「繼續把連結補齊」。
+- KV `cover6:*` 寫入 213 張（w64 164、w65 49），只補沒有連結的卡。
+- 主要靠網路搜尋查出 545 位藝人的 Spotify 藝人頁（多半是中日韓俄等在地名），再爬公開頁比對盤名；另有跨語言盤名配對與當日 API 搜尋。
+- 近似、高風險、古典的由主線讀專輯頁判定，這次沒有另派反方代理。
+- 剩下 1,082 位拉丁字名的藝人用網路搜尋命中太低（80 位只中 7 張），留給每天的 API 額度。
+- 待店主定：卡片「張璐」《繁星點點》疑似是「張露」的誤字，連結已接、名字沒動。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`sp-applied-w64.json`、`sp-applied-w65.json`、`sp-web-artists-4～10.jsonl`、`unv.py`）。網站程式沒有改動。
+- **驗證**：KV 讀回 164／164、49／49 一致；正式站 `/spotify-search` 抽查 3 張都回新連結。
+
 ### 2026-12-25｜dip-vinyl-shop｜The Mystery Kindaichi Band《金田一耕助の冒険》補上 YouTube 試聽；Spotify／Apple Music 查無這張
 
 - 店主點名：「這張我很確定 Spotify Apple Music 有」。
