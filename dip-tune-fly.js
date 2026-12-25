@@ -845,10 +845,10 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     let dp0 = NaN, ds0 = NaN; const sync = () => { if (state.p[axis] === dp0 && state.spin[axis] === ds0) return; dp0 = state.p[axis]; ds0 = state.spin[axis]; hit.setAttribute('aria-valuenow', Math.round(dp0)); draw(); };
     // 輪面貼著手指走；轉到底就停住
     const turn = (dy, t) => { const [dp, px] = flyWheel(axis, dy, t); state.spin[axis] += px * K - dp * 4.2; sync(); };
-    DROP.push(() => { drag = null; }); hit.addEventListener('pointerdown', e => { if (e.button) return; if (drag && !e.isPrimary) return; const T = FLY.trip, mv = !!FLY.goal || !!(T && !T.step), st = stepTo() || FLY.at; flyWake(); if (!drag) FLY.hold++; drag = { id: e.pointerId, y: e.clientY, y0: e.clientY, t: performance.now(), mv, st }; try { hit.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); ensureAudio(); airGesture(); wheelAhead(axis); });
+    DROP.push(() => { drag = null; }); hit.addEventListener('pointerdown', e => { if (e.button) return; if (drag && !e.isPrimary) return; const T = FLY.trip, mv = !!FLY.goal || !!(T && !T.step), st = stepTo() || FLY.at; flyWake(); outKeep(); if (!drag) FLY.hold++; drag = { id: e.pointerId, y: e.clientY, y0: e.clientY, t: performance.now(), mv, st }; try { hit.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); ensureAudio(); airGesture(); wheelAhead(axis); });
     hit.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dy = e.clientY - drag.y; if (!dy) return; drag.y = e.clientY; turn(dy, e.timeStamp); });
     // 點輪子旁的字（躁、靜、重、輕、暖、冷）：往那邊飛一張。輪子還在滑時的一點只當煞車
-    const end = e => { if (!drag || e.pointerId !== drag.id) return; const g = drag, tap = e.type === 'pointerup' && !g.mv && Math.abs(e.clientY - g.y0) < 6 && performance.now() - g.t < 400; drag = null; FLY.hold = Math.max(0, FLY.hold - 1); if (e.type === 'pointerup') { ensureAudio(); airGesture(); } if (tap) { const r = hit.getBoundingClientRect(), m = e.clientY - g.y0; flyStep(axis, Math.abs(m) >= 3 ? Math.sign(m) : e.clientY < r.top + r.height / 2 ? 1 : -1, g.st || undefined); } else if (!FLY.hold && !FLY.trip) flyLet(e.timeStamp); }; hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
+    const end = e => { if (!drag || e.pointerId !== drag.id) return; const g = drag, tap = e.type === 'pointerup' && !g.mv && Math.abs(e.clientY - g.y0) < 6 && performance.now() - g.t < 400; drag = null; FLY.hold = Math.max(0, FLY.hold - 1); outKeep(); if (e.type === 'pointerup') { ensureAudio(); airGesture(); } if (tap) { const r = hit.getBoundingClientRect(), m = e.clientY - g.y0; flyStep(axis, Math.abs(m) >= 3 ? Math.sign(m) : e.clientY < r.top + r.height / 2 ? 1 : -1, g.st || undefined); } else if (!FLY.hold && !FLY.trip) flyLet(e.timeStamp); }; hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
     let wt = 0; hit.addEventListener('wheel', e => { e.preventDefault(); if (!wt) flyWake(); turn(clamp(-e.deltaY, -60, 60) * DIAL.px / 60, e.timeStamp); clearTimeout(wt); wt = setTimeout(() => { wt = 0; if (!FLY.hold && !FLY.trip && !FLY.away) flyLet(performance.now(), true); }, 140); }, { passive: false });
     hit.addEventListener('keydown', e => { const up = e.key === 'ArrowUp' || e.key === 'ArrowRight', dn = e.key === 'ArrowDown' || e.key === 'ArrowLeft'; if (!up && !dn) return; e.preventDefault(); if (e.repeat && FLY.trip) return; ensureAudio(); flyStep(axis, up ? 1 : -1); });
     new ResizeObserver(size).observe(node); size();
@@ -1385,16 +1385,22 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
 
   // ── 進出星雲（2026-12-22 店主：「轉的時候飛出星雲　轉到的時候再飛進去」）──
   // g＝離多遠：0 在裡面、1 退到外面看得到整片。轉輪子就往外退（只動一兩格、手指不到 13 px 就留在裡面，過了就整段退出去，不停在半路）；停了、或滑到快對準了，再飛進去（手指還按著輪子就多等一下，慢慢微調時才不會一進一出）。
+  // 換輪子（2026-12-25 店主：「我在轉　想要換另一個輪子　但畫面會往專輯飛　體驗不佳」）：在外面時手指還在輪子上就絕不飛進去；放開後留 stay 毫秒給人換手，瞄準框慢慢收小＝快要飛了，鎖定才走；剛起飛又按上輪子就退回去（outKeep）
   // 拖畫面、點旁邊的封面＝在附近走，不出去。外面的鏡頭（距離、高度、慢慢自轉）照前一版
-  const OUT = { on: false, far: false, snd: false, again: false, gap: 0, go: 0, hot: 0, v: 0, a: 0, D: 0, to: -1, t: -9e9, ax: 'x' };   // go：這一趟轉了多少；v：進出的速度；snd：調頻聲開著（放手後滑行也算）；ax：正在轉哪一顆；again：推一下停一下、還在找，就照這幾下的間隔（gap）在外面多待一下，不要一遠一近；far：轉得夠快，真的飛出去了；hot：最近轉得多快；a、D、to：進出曲線的加速度、還剩幾秒、要去哪
+  const OUT = { stay: 1200, on: false, far: false, snd: false, go: 0, hot: 0, v: 0, a: 0, D: 0, to: -1, t: -9e9, ax: 'x' };   // go：這一趟轉了多少；v：進出的速度；snd：調頻聲開著（放手後滑行也算）；ax：正在轉哪一顆；stay：放開輪子後在外面等多久才飛進去；far：轉得夠快，真的飛出去了；hot：最近轉得多快；a、D、to：進出曲線的加速度、還剩幾秒、要去哪
   function outAim() { if (FLY.g < .02) { FLY.az = .6; FLY.elv = .448; } }
   function outTurn(k, d, px = Math.abs(d) / .156) {
-    const n = performance.now(), w = n - OUT.t; if (!OUT.on) { if (OUT.wh) { OUT.wh = false; airWhooshOff(); } OUT.on = true; OUT.go = FLY.g * 6; OUT.hot = 0; OUT.far = FLY.g > .35; OUT.hv = n; outAim(); }
-    if (w > 1500) OUT.again = false; else if (w > 220) { OUT.gap = OUT.again ? Math.max(w, OUT.gap * .85) : w; OUT.again = true; } OUT.go += Math.abs(d); OUT.hot = OUT.hot * Math.exp(-Math.min(w, 1000) / 220) + px; if (w > 160) OUT.hv = Math.max(OUT.hv, n - 260); if (OUT.hot > 26) { OUT.far = true; OUT.hv = n; } else if (OUT.far && OUT.hot < 11 && n - OUT.hv > 420) OUT.far = false; OUT.t = n; OUT.ax = k; OUT.snd = true;
+    const n = performance.now(), w = n - OUT.t; if (!OUT.on) { if (OUT.wh) { OUT.wh = false; airWhooshOff(); } OUT.on = true; OUT.go = FLY.g * 6; OUT.hot = 0; OUT.far = FLY.g > .35; outAim(); }
+    OUT.go += Math.abs(d); OUT.hot = OUT.hot * Math.exp(-Math.min(w, 1000) / 220) + px; if (OUT.hot > 26) OUT.far = true; OUT.t = n; OUT.ax = k; OUT.snd = true;
   }
+  // 手指碰到輪子、或剛離開：重新算起。已經起飛但還沒飛一半的，退回外面
+  function outKeep() {
+    if (FLY.over || !THREE_OK || !passN || !(OUT.on ? OUT.far : FLY.g > .5)) return; const n = performance.now(); if (!OUT.on) { OUT.on = OUT.far = true; OUT.go = FLY.g * 6; OUT.hot = 0; } OUT.t = n; AIM.lk = 0;
+  }
+  const outLeft = () => OUT.stay - (performance.now() - OUT.t);   // 還剩多久飛進去
   function outWant() {
     if (FLY.over) return 1; if (!OUT.on || !THREE_OK) return 0; const n = performance.now(), G = FLY.goal, run = G ? distP(G.c) > 5 * Math.max(1, FLY.q) : !FLY.at && FLY.sp > 12;
-    if (!run && n - OUT.t > (OUT.again ? clamp(OUT.gap * 1.4 + 80, FLY.hold ? 650 : 420, 900) : FLY.hold ? 650 : 340) && (!OUT.far || RM_FX || FLY.g > .95)) { OUT.on = OUT.far = false; if (FLY.g > .5 && !RM_FX && !FLY.away && passN) { OUT.wh = true; airWhoosh(1.15, .55); } return 0; }
+    if (OUT.far && FLY.hold && !FLY.grab && n - OUT.t < 2e4) return 1; if (!run && n - OUT.t > (OUT.far ? OUT.stay : FLY.hold ? 650 : 340) && (!OUT.far || RM_FX || FLY.g > .95)) { OUT.on = OUT.far = false; if (FLY.g > .5 && !RM_FX && !FLY.away && passN) { OUT.wh = true; airWhoosh(1.15, .55); } return 0; }
     return OUT.far ? 1 : 0;
   }
   // 像彈簧一樣進出：起步、收尾都是慢的，中途反悔也不會頓一下
@@ -1483,7 +1489,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   }
   // 往那個方向的下一張（方向鍵、點輪子旁的字）；還沒飛到又按，就從正要去的那張接著往前
   const stepTo = () => FLY.trip?.step ? FLY.trip.c : null;
-  function flyStep(k, s, from = stepTo()) { flyWake(); if (!passN) return; if (from) DIAL.c = from; dialSet(k, from); const D = DIAL, i = clamp(Math.round(D.i), 0, D.L.length - 1), at = from || FLY.at, c = D.L[at && D.L[i] === at || (D.L[i]['p' + k] - state.p[k]) * s <= 0 ? i + s : i]; if (c) { D.c = c; flyTo(c, { far: false }); FLY.trip.step = 1; } else { flyWall(k, s); if (from) { flyTo(from, { far: false }); FLY.trip.step = 1; } else flyRest(); } }
+  function flyStep(k, s, from = stepTo()) { flyWake(); if (!passN) return; outKeep(); const out = OUT.on && OUT.far, go = c => { flyTo(c, { far: false }); FLY.trip.step = 1; if (out) { FLY.trip.stay = OUT.on = OUT.far = true; OUT.t = performance.now(); } }; if (from) DIAL.c = from; dialSet(k, from); const D = DIAL, i = clamp(Math.round(D.i), 0, D.L.length - 1), at = from || FLY.at, c = D.L[at && D.L[i] === at || (D.L[i]['p' + k] - state.p[k]) * s <= 0 ? i + s : i]; if (c) { D.c = c; go(c); } else { flyWall(k, s); if (from) go(from); else flyRest(); } }
   function flyMove(dt, now) {
     const p = state.p, o = FLY.lp || (FLY.lp = { ...p });
     if (FLY.trip) flyTrip(now);
@@ -1524,8 +1530,8 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   function flyTrip(now) {
     const T = FLY.trip, u = clamp(T.u0 + (now - T.t0) / T.ms, 0, 1), p = state.p, e = ease(u), E = T.far && wayAt(T, u);
     T.u = u; T.e = e; AXES.forEach((k, j) => { p[k] = E ? E[j] : mixv(T.a[k], T.c['p' + k], e); });
-    if (RM_FX) FLY.g = 0; else { outGo(T.far && u < .585 ? 1 : 0, clamp((now - (T.pt || T.t0)) / 1000, .001, 1), .9, T.far ? clamp((1 - u) * T.ms / 1000, .5, 1.12) : Math.min(.9, T.ms / 1000)); T.pt = now; } if (!T.far) FLY.lift = Math.sin(Math.PI * u) * Math.min(.55, T.d / FLY.q / 24);
-    if (u >= 1 && FLY.g === 0) { FLY.trip = null; FLY.lift = 0; p.x = T.c.px; p.y = T.c.py; p.z = T.c.pz; flyArrive(T.c); T.done(true); }
+    if (RM_FX) FLY.g = 0; else { outGo(T.stay || (T.far && u < .585) ? 1 : 0, clamp((now - (T.pt || T.t0)) / 1000, .001, 1), .9, T.far ? clamp((1 - u) * T.ms / 1000, .5, 1.12) : Math.min(.9, T.ms / 1000)); T.pt = now; } if (!T.far) FLY.lift = Math.sin(Math.PI * u) * Math.min(.55, T.d / FLY.q / 24);
+    if (u >= 1 && (T.stay || FLY.g === 0)) { FLY.trip = null; FLY.lift = 0; p.x = T.c.px; p.y = T.c.py; p.z = T.c.pz; flyArrive(T.c); T.done(true); if (T.stay) OUT.t = now; }
   }
   // 停穩在一張上
   function flyArrive(c, quiet) {
@@ -1708,8 +1714,8 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     if (!show) { if (A.on) { A.on = false; A.to = null; A.lk = A.o = 0; el.aim.classList.remove('on'); el.aim.style.opacity = el.box.style.opacity = 0; } return; }
     const dx = VW.cx + FLY.ox, dy = VW.cy + FLY.oy, to = c ? aimXY(c) : [dx, dy], X = clamp(to[0], 16, VW.W - 16) - dx, Y = clamp(to[1], 16, VW.H - 16) - dy, far = Math.hypot(X, Y), e = RM_FX ? 1 : 1 - Math.exp(-dt * 18);
     if (!A.on) { A.on = true; A.x = X; A.y = Y; A.h = 30; el.aim.classList.add('on'); } if (A.to !== c) { A.to = c; A.lk = 0; }
-    if (c && !A.lk && (T || RM_FX ? far < 4 && !(T?.far && T.u < .5) : g > .5 && (!OUT.on || (far < 12 && FLY.goal && !FLY.hold && !OUT.again && now - OUT.t > 180)))) { A.lk = now; if (!FLY.over && !FLY.away) sfxLock(); }
-    const lk = A.lk ? now - A.lk : -1, hit = lk >= 0 && !T ? 0 : 1, h0 = lk >= 0 ? 14 : c ? clamp(16 + far * .3, 16, 30) : 21 + (RM_FX ? 0 : (now / 150 | 0) % 2 * 2), st = el.aim.style, sb = el.box.style, u = el.aim.firstChild.style;
+    if (c && !A.lk && !T?.stay && (T || RM_FX ? far < 4 && !(T?.far && T.u < .5) : g > .5 && (!OUT.on || (far < 12 && !FLY.hold && outLeft() < 260)))) { A.lk = now; if (!FLY.over && !FLY.away) sfxLock(); }
+    const lk = A.lk ? now - A.lk : -1, hit = lk >= 0 && !T ? 0 : 1, h0 = lk >= 0 ? 14 : c ? (OUT.on && far < 12 ? 14 + 12 * (FLY.hold ? 1 : clamp(outLeft() / OUT.stay, 0, 1)) : clamp(16 + far * .3, 16, 30)) : 21 + (RM_FX ? 0 : (now / 150 | 0) % 2 * 2), st = el.aim.style, sb = el.box.style, u = el.aim.firstChild.style;
     A.x += (X * hit - A.x) * e; A.y += (Y * hit - A.y) * e; A.h += (h0 - A.h) * e; A.o += ((m && lk >= 0 ? 1 - smooth(.5, .85, g) : 0) - A.o) * e; const out = m ? A.o : 0, h = m ? mixv(A.h, m.sz / 2 + 6, out) : A.h, bx = mixv(dx + A.x, m ? m.sx : 0, out), by = mixv(dy + A.y, m ? m.sy : 0, out), low = by + h - (VW.cy + VW.U * 2.4 + 9 + (el.plate.dy || 0));   // low：框的下緣碰到盤名多少，碰到就不畫下面那兩個角
     st.opacity = (smooth(.48, .66, g) * (m ? smooth(.45, .8, A.up) : 1)).toFixed(2); st.setProperty('--cc', CELL_COLOR[(FLY.f || T?.c || c).cell]); st.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`; const gap = m ? dy - m.sy - m.sz / 2 - 13 : 0; u.transform = `scaleY(${Math.max(0, gap).toFixed(0)})`; u.opacity = gap > 0 && Math.abs(m.sx - dx) < 3 ? 1 : 0;
     sb.opacity = smooth(.22, .5, g).toFixed(2); sb.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0)`; { const B = el.box.children, a = (-h).toFixed(1), b = (h - 9).toFixed(1), cut = low > 1 && (m || FLY.path.length) ? 0 : 1; if (A.bh !== b) { A.bh = b; B[0].style.transform = `translate(${a}px,${a}px)`; B[1].style.transform = `translate(${b}px,${a}px)`; B[2].style.transform = `translate(${a}px,${b}px)`; B[3].style.transform = `translate(${b}px,${b}px)`; } if (A.bc !== cut) { A.bc = cut; B[2].style.opacity = B[3].style.opacity = cut; } } el.box.classList.toggle('lk', lk >= 0 && (lk > 260 || (lk / 65 | 0) % 2 === 0));
@@ -1724,7 +1730,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   // S＝走了多遠、T＝尾巴走到哪（追著 S 跑），兩個的差就是一根光軌的長度
   const WARP = { n: 460, m: null, g: 0, v: 0, S: 0, T: 0, L: 0, w: 0 };
   function warpTick(dt, g) {
-    const W = WARP, T = FLY.trip, r = RM_FX || !passN ? 0 : clamp((W.g - g) / dt, -4, 4), k = T?.far ? 1.5 : .8 + .2 * smooth(5, 25, OUT.go), pre = !RM_FX && AIM.lk && g > .9 && Math.abs(r) < .15 && Math.abs(W.L) < .25 && (T ? T.far : FLY.goal && OUT.on);   // r：正的往裡衝、負的往外退；k：飛得遠的衝得猛；pre：鎖定了、還沒衝，星星先拉長一點點
+    const W = WARP, T = FLY.trip, r = RM_FX || !passN ? 0 : clamp((W.g - g) / dt, -4, 4), k = T?.far ? 1.5 : .8 + .2 * smooth(5, 25, OUT.go), pre = !RM_FX && AIM.lk && g > .9 && Math.abs(r) < .15 && Math.abs(W.L) < .25 && (T ? T.far : OUT.on && OUT.far);   // r：正的往裡衝、負的往外退；k：飛得遠的衝得猛；pre：鎖定了、還沒衝，星星先拉長一點點
     W.g = g; W.v += (r * (r > 0 ? k : 1) - W.v) * (1 - Math.exp(-dt * 16)); if (Math.abs(W.v) < .002) W.v = 0; const out = W.v < 0 || (W.L < 0 && !W.v); if (r < -.05 && g < .5) { const n = performance.now(), d = n - (W.at || -9e9); if (d > 700) W.q = clamp(d / 8000, .55, 1); W.at = n; } W.S += (W.v * (out ? 3.4 : 5.5) + (pre ? 1.8 : 0)) * dt; W.T += (W.S - W.T) * (1 - Math.exp(-dt * (out ? 7 + 9 * smooth(.6, .95, g) : g < .36 ? 4 + 14 * smooth(.36, .08, g) : g > .7 ? 4 : 4 + 9 * (1 - smooth(.2, 1.4, W.v))))); W.L = W.S - W.T; if (Math.abs(W.L) < .004) { W.L = 0; W.T = W.S; }
     const l = Math.abs(W.L), on = l > 0, back = W.L < 0, fade = smooth(.02, .2, g); if (on && !W.m.visible && !(back && W.tc)) { warpTint(); W.tc = 0; } W.w = back ? 0 : smooth(.03, .7, l) * fade; W.m.visible = on; pmat.uniforms.uDim.value = 1 - (back ? .7 * smooth(.03, .7, l) * fade : .72 * W.w); if (!on) return; const u = W.m.material.uniforms; u.uC.value.set((VW.cx + FLY.ox) / VW.W * 2 - 1, 1 - (VW.cy + FLY.oy) / VW.H * 2); u.uV.value.set(VW.W / 2, VW.H / 2); u.uS.value = Math.max(W.S, W.T); u.uL.value = l; u.uB.value = +back; u.uA.value = (back ? .65 * (W.q || 1) : .95) * smooth(.02, .35, l) * fade;
   }
@@ -1781,7 +1787,8 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     if (FLY.over) { const m = FLY.f && NODES.get(FLY.f.i), r = m ? m.sz / 2 + 4 : 0; if (FLY.at && ((m && Math.abs(x - m.sx) < r && Math.abs(y - m.sy) < r) || Math.hypot(x - VW.cx - FLY.ox, y - VW.cy - FLY.oy) < 14)) { lastTap = [x, y, t]; mapToggle(); return; } const c = mapPick(x, y); if (c) { lastTap = [x, y, t]; sfxClick(); pinned = null; flyTo(c, { far: true }); } return; }
     let best = null; for (const m of NODES.values()) { const h = Math.max(m.sz / 2, 20) + 4; if (Math.abs(x - m.sx) < h && Math.abs(y - m.sy) < h && (!best || m.z > best.z) && +m.op > .3) best = m; }
     if (!best && FLY.at) { const r = el.lay.getBoundingClientRect(), X = x + r.left, Y = y + r.top; if ([...el.plate.children].some(n => { const b = n.getBoundingClientRect(); return n.textContent && X > b.left && X < b.right && Y > b.top - 2 && Y < b.bottom + 2; })) best = { c: FLY.at }; }   // 點到盤名、藝人、那句介紹：跟點中間那張一樣
-    if (!best) return; if (best.c === FLY.at) { if (woke || airMum()) { tapSound = true; if (!playing) airArrive(best.c); return; } emit(best.c); return; } lastTap = [x, y, t]; sfxClick(); pinned = null; flyTo(best.c, { far: false });
+    if (!best) { if (OUT.on && OUT.far && FLY.at) OUT.t = -9e9; return; } if (best.c === FLY.at) {   // 在外面點一下星空：不等了，現在就飛進去
+      if (woke || airMum()) { tapSound = true; if (!playing) airArrive(best.c); return; } emit(best.c); return; } lastTap = [x, y, t]; sfxClick(); pinned = null; flyTo(best.c, { far: false });
   }
   // 自己飛（RADIO）：旁邊還沒聽過的，順著剛剛飛的方向挑，才會一路往前走，不會在原地打轉
   function flyNext() {
