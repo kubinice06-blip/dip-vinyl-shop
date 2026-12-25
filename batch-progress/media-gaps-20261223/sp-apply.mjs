@@ -23,7 +23,7 @@ const verdicts = fs.existsSync(D + 'sp-verdicts.json') ? JSON.parse(fs.readFileS
 // 審核只因「可播市場 0（舊 ID）」退回的：專輯身分沒問題，找得到現行版就用現行版
 const zeroMk = new Set(fs.existsSync(D + 'sp-rejected-zero-markets.json') ? JSON.parse(fs.readFileSync(D + 'sp-rejected-zero-markets.json', 'utf8')) : []);
 // 每張卡收集所有來源的候選，完全同名優先、再依來源優先序；逐一驗證到第一個「頁面還在、台灣可播」的。
-const SRC_ORDER = ['search-upc', 'wikidata', 'artist-page', 'musicbrainz', 'artist-albums-api', 'listenbrainz', 'search-text', 'xlang-manual']; // xlang-manual：非古典卡一律先審（title-other-language）；古典卡靠 retro 題 accept 才放行
+const SRC_ORDER = ['search-upc', 'wikidata', 'artist-page', 'musicbrainz', 'artist-albums-api', 'web-search', 'listenbrainz', 'search-text', 'xlang-manual']; // xlang-manual：非古典卡一律先審（title-other-language）；古典卡靠 retro 題 accept 才放行
 const cands = new Map();
 // 審核通過的 ID 若已由某來源提過，就把那一筆升成 reviewed（12-23 09:15：Iron Maiden 2015 Remaster 審過 accept，
 // 但 sp-mb 已先提同一個 ID（how=edition），reviewed 那筆被去重吃掉，排序落在已死的 1998 版後面）
@@ -36,6 +36,7 @@ for (const r of readJsonl('sp-crawl.jsonl')) if (r.found) offer(r.kvKey, r.id, '
 for (const r of readJsonl('sp-mb.jsonl')) if (r.url) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.title);
 for (const r of readJsonl('sp-mbdump.jsonl')) if (r.found) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.name); // 12-24：MusicBrainz 整包資料庫離線比對
 for (const r of readJsonl('sp-albums.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-albums-api', r.how, r.name);
+for (const r of readJsonl('sp-ws.jsonl')) if (r.found) offer(r.kvKey, r.id, 'web-search', r.how, r.name); // 12-25：網路搜尋逐張找專輯頁（sp-ws.mjs 核過藝人與盤名）
 for (const r of readJsonl('sp-lb.jsonl')) if (r.found) offer(r.kvKey, r.id, 'listenbrainz', r.how, r.name);
 // 12-24：跨語言盤名人工配對（Boomerang↔ブーメラン、失語的鱷魚社會↔The Crocodile Society of Aphasia），how=xlang 一律交審核
 for (const r of readJsonl('sp-xlang.jsonl')) if (r.found) offer(r.kvKey, r.id, 'xlang-manual', r.how, r.name);

@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-25｜dip-vinyl-shop＋KV｜下午再補 1,229 張 Spotify 連結（缺口剩 4,063 張）
+
+- 店主：「繼續把連結補齊」。
+- KV `cover6:*` 淨增 1,229 張（w66～w74）。缺口卡都用網路搜尋逐張找過專輯頁一輪，再開 Spotify 公開頁核盤名與藝人。
+- 撤回 6 張掛錯的（同一位藝人的另一張同名專輯或合輯）：Kenny Rogers《Greatest Hits》、The Three Sounds《The 3 Sounds》、Kenny Burrell《K.B. Blues》（已改接對的）、Peter Brötzmann《Solo》、Giorgio Moroder《E=MC²》、Mississippi John Hurt《Worried Blues》。
+- 近似、高風險、古典的由主線看專輯頁判定，沒有另派反方代理；自動命中的只看了年份差 3 年以上的 599 張。
+- 待店主定：「張璐」《繁星點點》是不是「張露」；167 個舊 Spotify ID 要不要清。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`sp-applied-w66～w74.json`、`kv-fix-20261225-*.json`）。網站程式沒有改動。
+- **驗證**：KV 每波讀回全數一致，7 筆修正讀回一致。
+
 ### 2026-12-25｜dip-vinyl-shop｜心情選歌改版：規劃＋試玩頁（還沒接進網站，等店主玩過點頭）
 
 - 店主：「健檢我網站的心情選歌這個遊戲的遊戲規則 他是心理測驗選歌 現在的選項很爛 答案也不盡理想 讓選項更好（文筆也要避免ai感 最好更像我）規劃一下」→「我之前是要心理測驗像是塔羅牌解讀 你現在弄的我看不懂在幹嘛」→ **「不用正位逆位 我原本設計是先心理測驗五題 然後按照心情抽牌 抽完後依照選擇幫玩家解讀 期望能說中他們的心聲」**（以最後這句為準）。
