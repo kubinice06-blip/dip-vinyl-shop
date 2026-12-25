@@ -277,7 +277,7 @@ export async function spotifyTop(artistId) {
   const m = (await res.text()).match(/initialState" type="text\/plain">([^<]+)</);
   if (!m) return [];
   const v = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')).entities?.items?.['spotify:artist:' + artistId];
-  return (v?.discography?.topTracks?.items || []).map(x => ({ t: x.track?.name || '', c: +x.track?.playcount || 0 }));
+  return (v?.discography?.topTracks?.items || []).map(x => ({ t: x.track?.name || '', c: +x.track?.playcount || 0, al: x.track?.albumOfTrack?.name || '' }));
 }
 export async function spotifyArtistsOfAlbum(albumId) {
   const res = await fetch('https://open.spotify.com/album/' + albumId, { headers: { 'User-Agent': UA, 'Accept-Language': 'en' }, signal: AbortSignal.timeout(20000) });
@@ -287,7 +287,11 @@ export async function spotifyArtistsOfAlbum(albumId) {
   const v = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')).entities?.items?.['spotify:album:' + albumId];
   return (v?.artists?.items || []).filter(a => !/^various artists$/i.test(a.profile?.name || '')).map(a => (a.uri || '').split(':').pop()).filter(Boolean).slice(0, 3);
 }
-const songsIn = text => [...String(text || '').matchAll(/〈([^〉]+)〉/g)].map(m => m[1]);
+// 介紹裡講到哪幾首：〈歌名〉，以及「標題曲／同名曲」
+export function descSignals(text) {
+  const t = String(text || '');
+  return { descSongs: [...t.matchAll(/〈([^〉]+)〉/g)].map(m => m[1]), descTitle: /標題曲|標題歌|同名曲|同名歌|同名單曲/.test(t) };
+}
 
 // ---------- 4. 選曲（2026-12-25 改版）----------
 // 店主 12-25（Mal Waldron《Left Alone》放成〈Minor Pulsation〉）：「最好都是播放專輯主打歌以及最紅的播放次數最高的那首」。
@@ -299,10 +303,11 @@ const quals = t => [...String(t || '').matchAll(/[\(\[（【]([^\)\]）】]+)[\)
 const NEVER = /\b(interview|commentary|karaoke|backing track|spoken|skit|track by track)\b/i;
 const VARIANT_Q = /\b(demo|live|remix|instrumental|a ?cappella|acapella|alternate|alternative (?:take|version|mix)|outtake|rough|takes? \d+|session|rehearsal|bbc|reprise|bonus|unreleased|early version|vip|dub)\b/i;
 const MIX_Q = /\b(mix|edit|mono|stereo|version|acoustic)\b/i;
-const SEGMENT = /^(?:the )?(?:intro|outro|interlude|prelude|prologue|epilogue|introduction|opening|ending|skit)\b/i;
+const SEGMENT = /^(?:the )?(?:intro|outro|interlude|prelude|prologue|epilogue|introduction|opening|ending|skit)\b|^instrumental$/i;
 // 0 正曲、1 混音／單曲版、2 前奏間奏、3 變體（現場、demo、附贈曲…）、4 絕不播（訪談、解說、伴唱）
-function trackGrade(name) {
-  const q = quals(name);
+function trackGrade(name, ignore = '') {
+  let q = quals(name);
+  if (ignore) q = q.split(' | ').filter(x => normText(x) !== ignore).join(' | ');
   if (NEVER.test(name)) return 4;
   if (VARIANT_Q.test(q)) return 3;
   if (SEGMENT.test(name) || /\b(?:intro|interlude|outro)\b/i.test(q)) return 2;
@@ -324,11 +329,12 @@ function nearTitle(a, b) {
   const [s, l] = x.length < y.length ? [x, y] : [y, x];
   return s.length >= 5 && l.includes(s) && s.length / l.length >= 0.6;
 }
-function deezerRankOf(t, rows) {
+function deezerRankOf(t, rows, ownOnly = false) {
   const k = new Set(songKeys(t.name)), sec = t.ms / 1000;
   const hit = rows.filter(r => !r.top && (meets(k, songKeys(r.title))
     || (r.s && Math.abs(r.s - sec) <= 3 && ((r.n === t.n && r.disc === t.disc) || nearTitle(t.name, r.title)))));
   if (!hit.length) return null; // 必須在 Deezer「這張專輯」的曲目裡；藝人熱門榜只加權
+  if (ownOnly) return Math.max(...hit.map(r => r.rank)); // 只看這張專輯自己的錄音
   for (const r of hit) for (const x of songKeys(r.title)) k.add(x);
   return Math.max(...hit.map(r => r.rank), ...rows.filter(r => r.top && meets(k, songKeys(r.title))).map(r => r.rank));
 }
@@ -336,7 +342,10 @@ const EDITION = /deluxe|expanded|anniversary|legacy|bonus|collector|special edit
 // 專輯 → 可播的歌（同一首的多個版本併成一組，取最像正曲的那軌）＋每首的各項線索
 export function songGroups(tracks, deezerRows, stars, extra = {}) {
   const rows = deezerRows || [];
-  const graded = tracks.map(t => ({ t, g: trackGrade(t.name) }));
+  // 整張都掛同一個註記（(Live at …)、(Steven Wilson Remix)）時，那個註記不算變體；看前 6 首，附贈曲都排在後面
+  const head = tracks.slice(0, 6).map(t => quals(t.name).split(' | ').map(normText));
+  const common = head.flat().filter(Boolean).find(q => head.filter(h => h.includes(q)).length >= Math.max(2, head.length * 0.8)) || '';
+  const graded = tracks.map(t => ({ t, g: trackGrade(t.name, common) }));
   const plain = graded.filter(x => x.g <= 1 && x.t.ms >= 60000).length;
   const variantAlbum = plain < 4 && graded.filter(x => x.g === 3).length > tracks.length / 2; // 整張現場／混音盤
   const discs = new Set(tracks.map(t => t.disc)).size;
@@ -359,14 +368,26 @@ export function songGroups(tracks, deezerRows, stars, extra = {}) {
     const { t, g } = grp.items[0];
     grp.t = t; grp.g = g;
     grp.dz = grp.items.reduce((m, x) => { const r = deezerRankOf(x.t, rows); return r == null ? m : Math.max(m ?? 0, r); }, null);
-    grp.title = meets(grp.keys, albumKeys);
+    grp.own = grp.items.reduce((m, x) => Math.max(m, deezerRankOf(x.t, rows, true) ?? 0), 0);
+    grp.title = meets(grp.keys, albumKeys) || [extra.album, extra.collectionName].some(n => n && nearTitle(t.name, n)); // 〈I'm Left Alone〉也算《Left Alone》的標題曲
     grp.desc = desc.findIndex(d => meets(grp.keys, songKeys(d)));
+    if (grp.desc < 0 && extra.descTitle && grp.title) grp.desc = desc.length;
     grp.star = !!stars?.some(s => s.star && grp.items.some(x => (x.t.disc === s.disc && x.t.n === s.n) || titleBare(x.t.name) === titleBare(s.title)));
-    grp.sp = Math.max(0, ...(extra.sp || []).filter(o => trackGrade(o.t) !== 4 && meets(grp.keys, songKeys(o.t))).map(o => o.c));
+    grp.spHits = (extra.sp || []).filter(o => trackGrade(o.t) !== 4 && meets(grp.keys, songKeys(o.t)));
     // iTunes 查藝人時的歌曲順序（照熱門度，前 100～200 首）；取這首歌各版本最前面的名次
     const at = (extra.itunes || []).findIndex(o => trackGrade(o) !== 4 && meets(grp.keys, songKeys(o)));
     grp.it = at < 0 ? null : at + 1;
     grp.pos = tracks.indexOf(t);
+  }
+  const told = groups.filter(x => x.desc >= 0);
+  if (told.length === 1) told[0].only = true; // 介紹只講這一首
+  // 同名歌可能紅的是別張專輯的錄音（Chet Baker《Strollin'》的〈But Not For Me〉紅的是演唱版）：
+  // Spotify 那首就在這張專輯裡，或 Deezer／Apple 也顯示它在這張裡夠紅，才採用播放次數
+  const maxDz = Math.max(0, ...groups.map(x => x.own));
+  const names = [extra.album, extra.collectionName].filter(Boolean);
+  for (const grp of groups) {
+    const { t, g } = grp;
+    grp.sp = Math.max(0, ...grp.spHits.filter(o => names.some(n => albumMatches(o.al, n) || albumMatches(n, o.al)) || grp.star || grp.title || (maxDz && grp.own >= 0.7 * maxDz)).map(o => o.c));
     grp.ok = t.ms >= 60000 && (g <= 1 || (g === 3 && variantAlbum) || (g === 2 && t.ms >= 90000 && (grp.sp > 0 || grp.dz)));
   }
   const matched = groups.filter(x => x.dz != null).length;
@@ -378,9 +399,9 @@ export function songGroups(tracks, deezerRows, stars, extra = {}) {
   if (boxLike) cand = cand.filter(x => x.dz != null);
   return { cand, groups, deezerOk, boxLike };
 }
-export const WEIGHTS = { dz: 5, title: 0.5, desc: 0.5, star: 1.5, first: 0.4, intro: 0, cur: 0.6 };
+export const WEIGHTS = { dz: 5, title: 0.5, desc: 0.5, only: 0.5, star: 1.5, first: 0.4, intro: -1, cur: 1 };
 export function songScore(x, maxDz, w = WEIGHTS) {
-  return w.dz * Math.log(Math.max(x.dz || 0, maxDz * 0.05) / maxDz) + w.title * x.title + w.desc * (x.desc >= 0) + w.star * x.star + w.first * (x.pos <= 2) + w.intro * (x.g === 2) + w.cur * !!x.cur;
+  return w.dz * Math.log(Math.max(x.dz || 0, maxDz * 0.05) / maxDz) + w.title * x.title + w.desc * (x.desc >= 0) + w.only * !!x.only + w.star * x.star + w.first * (x.pos <= 2) + w.intro * (x.g === 2) + w.cur * !!x.cur;
 }
 export function choose(apple, deezerRows, stars, currentUrl, extra = {}) {
   const tracks = apple.tracks;
@@ -417,7 +438,7 @@ async function cmdPick(outDir) {
   const apple = readJsonl(path.join(outDir, 'apple.jsonl'));
   const deezer = readJsonl(path.join(outDir, 'deezer.jsonl'));
   const amp = readJsonl(path.join(outDir, 'amp.jsonl'));
-  // extras.json：{ key: { sp:[{t,c}], descSongs:[…], itunes:[…] } }，由批次目錄的 extras 腳本產生；沒有就只用 Deezer＋星號
+  // extras.json：{ key: { sp:[{t,c}], descSongs:[…], descTitle, itunes:[…] } }，由批次目錄的 extras 腳本產生；沒有就只用 Deezer＋星號
   const extrasFile = path.join(outDir, 'extras.json');
   const extras = fs.existsSync(extrasFile) ? readJson(extrasFile) : {};
   const mapNow = readJson(MAP_FILE).entries;
@@ -523,7 +544,7 @@ async function cmdManifest(file) {
       const albumId = JSON.stringify(a).match(/open\.spotify\.com\/album\/([A-Za-z0-9]{22})/)?.[1];
       for (const id of albumId ? await spotifyArtistsOfAlbum(albumId) : []) { sp.push(...await spotifyTop(id)); await sleep(800); }
     } catch (_) {}
-    const r = choose({ tracks }, dz.rows, stars, p.url, { album: a.album, collectionName: p.appleCollectionName || '', sp, descSongs: songsIn(JSON.stringify(a.description ?? a.desc ?? '')) });
+    const r = choose({ tracks }, dz.rows, stars, p.url, { album: a.album, collectionName: p.appleCollectionName || '', sp, ...descSignals(a.description?.text ?? a.desc ?? '') });
     if (!r.track) continue;
     if (r.track.url !== p.url) {
       const head = await fetch(r.track.url, { method: 'HEAD' }).catch(() => null);
