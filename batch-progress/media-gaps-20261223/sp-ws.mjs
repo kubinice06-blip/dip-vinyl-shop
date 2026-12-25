@@ -16,14 +16,20 @@ for (const f of fs.readdirSync(D + 'ws-batches').filter(f => f.endsWith('.out'))
   }
 }
 const sim = (a, b) => { const g = s => { const o = new Set(); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; }; const x = g(a), y = g(b); let n = 0; for (const k of x) if (y.has(k)) n++; return x.size + y.size ? 2 * n / (x.size + y.size) : 0; };
+const pages = new Map(); let dn = 0;
+const fetchPages = async () => { const uniq = [...new Set(rows.map(r => r.id))].filter(id => !pages.has(id));
+await Promise.all(Array.from({ length: 4 }, async () => { while (uniq.length) { const id = uniq.pop(); pages.set(id, await spAlbum(id)); if (++dn % 100 === 0) console.log('pages', dn, 'left', uniq.length); } })); };
+await fetchPages();
 // 曲目頁 → 所屬專輯；只留盤名像卡片的（曲目常來自精選輯或別張）
-{ const tp = new Map(), u = [...new Set(trk.map(r => r.id))]; await Promise.all(Array.from({ length: 4 }, async () => { while (u.length) { const id = u.pop(); tp.set(id, await spTrack(id)); } }));
+// 已經有「藝人、盤名都對、台灣可播」專輯頁的卡不必再查曲目頁
+{ const ok = new Set(rows.filter(r => { const c = inv.get(r.key), p = pages.get(r.id); return c && p && p.tw && titleMatch(c.album, p.name) && p.artists.some(a => [...nameVariants(a.name, aliases)].some(v => nameVariants(c.artist, aliases).has(v))); }).map(r => r.key));
+  const need = trk.filter(r => !ok.has(r.key)); console.log(`tracks ${trk.length}, needed ${need.length}`);
+  const tp = new Map(), u = [...new Set(need.map(r => r.id))]; await Promise.all(Array.from({ length: 4 }, async () => { while (u.length) { const id = u.pop(); tp.set(id, await spTrack(id)); } }));
   const seen = new Set(rows.map(r => r.key + r.id)); let n = 0;
-  for (const r of trk) { const c = inv.get(r.key), a = tp.get(r.id)?.album; if (!c || !a?.id || seen.has(r.key + a.id)) continue;
+  for (const r of need) { const c = inv.get(r.key), a = tp.get(r.id)?.album; if (!c || !a?.id || seen.has(r.key + a.id)) continue;
     if (!titleMatch(c.album, a.name) && sim(normalize(stripEdition(c.album)), normalize(stripEdition(a.name))) < 0.6) continue; seen.add(r.key + a.id); rows.push({ key: r.key, id: a.id }); n++; }
   console.log(`tracks ${trk.length} → new albums ${n}`); }
-const pages = new Map(); const uniq = [...new Set(rows.map(r => r.id))]; let dn = 0;
-await Promise.all(Array.from({ length: 4 }, async () => { while (uniq.length) { const id = uniq.pop(); pages.set(id, await spAlbum(id)); if (++dn % 100 === 0) console.log('pages', dn, 'left', uniq.length); } }));
+await fetchPages();
 const good = new Map(), near = new Map(), why = {};
 for (const { key, id } of rows) {
   const c = inv.get(key), p = pages.get(id); const no = w => { why[w] = (why[w] || 0) + 1; };
