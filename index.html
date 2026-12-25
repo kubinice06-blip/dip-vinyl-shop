@@ -303,6 +303,7 @@
 </script>
 <script src="card-preview-status.js?v=2"></script>
 <script src="dip-player.js?v=61"></script>
+<script src="dip-bandcamp.js?v=1"></script>
 <script src="dip-cover.js?v=2"></script>
 <script src="dip-shop.js?v=1"></script>
 <script src="dip-nav.js?v=2"></script>
@@ -3987,7 +3988,7 @@ ${seenList}
         { signal: ctrl.signal }
       );
       clearTimeout(tid);
-      const r = res.ok ? (await res.json()) : {};
+      const r = await DipBandcamp.check(artist, album, res.ok ? (await res.json()) : {});      // 名字對不上的不用，見 dip-bandcamp.js
       console.log('[bandcamp]', r.imageUrl ? '✓' : (r.bandcampUrl ? '~' : '✗'), artist, '-', album);
       return r;
     } catch(e) {

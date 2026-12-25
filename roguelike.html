@@ -713,6 +713,7 @@
 
 <script src="card-preview-status.js?v=2"></script>
 <script src="dip-player.js?v=61"></script>
+<script src="dip-bandcamp.js?v=1"></script>
 <script src="dip-character.js?v=2"></script>
 <script>
 'use strict';
@@ -3723,7 +3724,7 @@ async function hydrateStreamingLinks(container, card){
   const query='artist='+encodeURIComponent(card.artist||'')+'&album='+encodeURIComponent(card.album||'');
   const [spotify,bandcamp]=await Promise.allSettled([
     fetch(DYN_WORKER+'/spotify-search?'+query).then(r=>r.ok?r.json():{}),
-    fetch(DYN_WORKER+'/bandcamp-search?'+query).then(r=>r.ok?r.json():{})
+    fetch(DYN_WORKER+'/bandcamp-search?'+query).then(r=>r.ok?r.json():{}).then(r=>DipBandcamp.check(card.artist,card.album,r))
   ]);
   let spotifyUrl=spotify.status==='fulfilled'&&spotify.value?.spotifyUrl;
   // 2026-11-17 拿掉 /spotify-album-link 退路：它只比藝人、不比專輯名，取同藝人第一張就回（John Zorn《Cobra》→《Cobra-Tokyo Operations '94》）。只用 /spotify-search，查不到就灰。
