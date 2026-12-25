@@ -11299,10 +11299,6 @@
   "verdict": "reject",
   "reason": "reject：這是《Diamonds》與《Rainy Days》併成一片的 19 軌二合一，依前例不收。"
  },
- "cover6:david oistrakh|beethoven: violin concerto": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是 2024 年多首協奏曲的合輯，不是卡片 1959 年的貝多芬協奏曲專輯。"
- },
  "cover6:ernest ansermet|ravel: complete orchestral works": {
   "verdict": "reject",
   "reason": "reject：Spotify 是德布西與杜卡的管弦樂合輯，不是拉威爾管弦樂全集。"
@@ -15519,22 +15515,12 @@
   "reason": "reject：The Resurrected Music 是另一張 Hasselt／Paris 錄音，不是 The Hated Music。",
   "movedBy": "rv-items sp new id 7F67yFkDFMeaydmbcDFIPP"
  },
- "cover6:leonard bernstein|mahler: symphony no. 5 (vpo)": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
-  "rules": "main-1225"
- },
  "cover6:shahram nazeri|atashi dar neyestan": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
   "rules": "main-1225"
  },
  "cover6:eyeless in gaza|rust red september": {
-  "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
-  "rules": "main-1225"
- },
- "cover6:dark|round the edges": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
   "rules": "main-1225"
@@ -15564,11 +15550,6 @@
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
   "rules": "main-1225"
  },
- "cover6:あぶらだこ|あぶらだこ": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：木盤是另一張",
-  "rules": "main-1225"
- },
  "cover6:annie fischer|beethoven: complete piano sonatas": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
@@ -15577,21 +15558,6 @@
  "cover6:dennis brain|mozart: horn concertos": {
   "verdict": "reject",
   "reason": "主線審（12-25，無反方代理）：Mozart 只有第 2、4 號，配 Strauss，是另一張選輯",
-  "rules": "main-1225"
- },
- "cover6:arthur rubinstein|chopin: nocturnes": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：Stephen Hough 2021 年錄音",
-  "rules": "main-1225"
- },
- "cover6:ナイアガラ トライアングル|niagara triangle vol.2": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：EACH SIDE 是另一套",
-  "rules": "main-1225"
- },
- "cover6:sarah chang 張永宙|violin concertos": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
   "rules": "main-1225"
  },
  "cover6:dollar brand|dollar brand plays sphere jazz / jazz epistle – verse 1": {
@@ -15605,9 +15571,10 @@
   "rules": "main-1225"
  },
  "cover6:blue effect|nová syntéza": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、年份、藝人，與卡片相符",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 6XOpLpbR4ijFI1DfyCoIcQ"
  },
  "cover6:the argo singers|the soul of the argo singers": {
   "verdict": "reject",
@@ -15639,11 +15606,6 @@
   "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
   "rules": "main-1225"
  },
- "cover6:bruno walter|mahler: symphony no. 9 (vienna 1938)": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：Jonathan Nott 2026",
-  "rules": "main-1225"
- },
  "cover6:bruno walter|brahms: symphony no. 4": {
   "verdict": "reject",
   "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
@@ -15664,11 +15626,6 @@
   "reason": "主線審（12-25，無反方代理）：1999 年重錄",
   "rules": "main-1225"
  },
- "cover6:崎元仁|vagrantstory original soundtrack": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
-  "rules": "main-1225"
- },
  "cover6:scott ross|d. scarlatti: sonatas": {
   "verdict": "reject",
   "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
@@ -15679,19 +15636,9 @@
   "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
   "rules": "main-1225"
  },
- "cover6:glenn gould|bach: the goldberg variations (1981)": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
-  "rules": "main-1225"
- },
  "cover6:下村陽子|kingdom hearts original soundtrack": {
   "verdict": "reject",
   "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
-  "rules": "main-1225"
- },
- "cover6:alois hába|quarter-tone string quartets": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：曲目範圍不同，無法確認",
   "rules": "main-1225"
  },
  "cover6:菅野よう子|マクロスプラス オリジナルサウンドトラック": {
@@ -15762,6 +15709,282 @@
  "cover6:ちあきなおみ|港が見える丘": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "prev:cover6:leonard bernstein|mahler: symphony no. 5 (vpo):44WzKZdmp76iAdDSR9M5PG": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 1UlOMMyzFz1BR1gyeybDXU"
+ },
+ "prev:cover6:dark|round the edges:7iY6uPX5OfIohmDT1LxOdE": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 1hyK5jZsQpUSYyrFYKg9Ok"
+ },
+ "prev:cover6:あぶらだこ|あぶらだこ:3qgsG6DTJ1XSpN2xHFA2gU": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：木盤是另一張",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 6MU2vdfqyuvJUumkdeBfad"
+ },
+ "prev:cover6:arthur rubinstein|chopin: nocturnes:4laomoW9n1HN2R2DRoFVCn": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：Stephen Hough 2021 年錄音",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 1mvFSxhBUzeOlOFU6SlhAw"
+ },
+ "prev:cover6:ナイアガラ トライアングル|niagara triangle vol.2:5PitORXIwlzke5cIj8B74K": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：EACH SIDE 是另一套",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 1eXJvf74OeQnFlx6G7qbCJ"
+ },
+ "prev:cover6:sarah chang 張永宙|violin concertos:1xYWnkvORn6bH7dz1QUw4C": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 0ExP9IEwlAgGsuP7WcbHHW"
+ },
+ "prev:cover6:bruno walter|mahler: symphony no. 9 (vienna 1938):5Wn0B7FKPGQR67lLQoexCG": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：Jonathan Nott 2026",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 189q3ZF2AWDGwmHawOQKip"
+ },
+ "prev:cover6:崎元仁|vagrantstory original soundtrack:0k7chxP5uvLMv6YOUcgVjF": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 5rsJCTSppss2cccM8a9V0u"
+ },
+ "prev:cover6:glenn gould|bach: the goldberg variations (1981):29xpzdOYRnktVsUKnKeqId": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 6ByK8B2mCmPfnGBsTH1ZYC"
+ },
+ "prev:cover6:alois hába|quarter-tone string quartets:1MVFI0XUodwlS6AG8cfKcW": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：曲目範圍不同，無法確認",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 4oGC4WseR0HgAXFadZaffT"
+ },
+ "prev:cover6:david oistrakh|beethoven: violin concerto:3leLjcMuol2gO6OJ9zyLVp": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2024 年多首協奏曲的合輯，不是卡片 1959 年的貝多芬協奏曲專輯。",
+  "movedBy": "rv-items sp new id 6qrboiklrWvQlXqMWUvTum"
+ },
+ "cover6:leonard bernstein|mahler: symphony no. 5 (vpo)": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:dark|round the edges": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 1hyK5jZsQpUSYyrFYKg9Ok"
+ },
+ "cover6:あぶらだこ|あぶらだこ": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:arthur rubinstein|chopin: nocturnes": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:ナイアガラ トライアングル|niagara triangle vol.2": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "cover6:sarah chang 張永宙|violin concertos": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:bruno walter|mahler: symphony no. 9 (vienna 1938)": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:崎元仁|vagrantstory original soundtrack": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:glenn gould|bach: the goldberg variations (1981)": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:alois hába|quarter-tone string quartets": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:constance demby|novus magnificat": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "cover6:meredith monk|dolmen music": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "cover6:thomas tallis|the lamentations of jeremiah": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:pérotin|perotin": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:béla bartók|44 duos for two violins": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:don pullen quintet|the sixth sense": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "cover6:diamond d|stunts, blunts & hip hop": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "cover6:joe tex|i gotcha": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:david oistrakh|beethoven: violin concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:hélène grimaud|credo": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "cover6:byron janis|the mercury masters": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:amy beach|gaelic symphony": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:alma mahler|lieder": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "cover6:franz schreker|die gezeichneten": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "cover6:carl nielsen|symphony no. 4 the inextinguishable": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "cover6:franz berwald|sinfonie singulière": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225"
+ },
+ "retro:cover6:shahram nazeri|atashi dar neyestan": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:the netherlands bach society|buxtehude: membra jesu nostri": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:david holzman|wolpe: compositions for piano": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:ian pace|finnissy: the history of photography in sound": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:jacques loussier|play bach no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:annie fischer|beethoven: complete piano sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:fritz reiner|rimsky-korsakov: scheherazade": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:yunchan lim 林尹燦|rachmaninoff: piano concerto no. 3": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:josef lhévinne|the complete recordings": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:simon barere|the last recording sessions": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:meredith monk|dolmen music": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:hélène grimaud|credo": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:franz schreker|die gezeichneten": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:carl nielsen|symphony no. 4 the inextinguishable": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "prev:cover6:blue effect|nová syntéza:(sp-151)": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:dark|round the edges:(sp-151)": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
   "rules": "main-1225"
  }
 }
