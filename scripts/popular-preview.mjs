@@ -270,6 +270,25 @@ async function cmdAmp(outDir, onlyFile) {
   console.log('amp: finished');
 }
 
+// ---------- 3b. Spotify 藝人公開頁：熱門 5 首的實際播放次數 ----------
+export async function spotifyTop(artistId) {
+  const res = await fetch('https://open.spotify.com/artist/' + artistId, { headers: { 'User-Agent': UA, 'Accept-Language': 'en' }, signal: AbortSignal.timeout(20000) });
+  if (!res.ok) return [];
+  const m = (await res.text()).match(/initialState" type="text\/plain">([^<]+)</);
+  if (!m) return [];
+  const v = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')).entities?.items?.['spotify:artist:' + artistId];
+  return (v?.discography?.topTracks?.items || []).map(x => ({ t: x.track?.name || '', c: +x.track?.playcount || 0 }));
+}
+export async function spotifyArtistsOfAlbum(albumId) {
+  const res = await fetch('https://open.spotify.com/album/' + albumId, { headers: { 'User-Agent': UA, 'Accept-Language': 'en' }, signal: AbortSignal.timeout(20000) });
+  if (!res.ok) return [];
+  const m = (await res.text()).match(/initialState" type="text\/plain">([^<]+)</);
+  if (!m) return [];
+  const v = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')).entities?.items?.['spotify:album:' + albumId];
+  return (v?.artists?.items || []).filter(a => !/^various artists$/i.test(a.profile?.name || '')).map(a => (a.uri || '').split(':').pop()).filter(Boolean).slice(0, 3);
+}
+const songsIn = text => [...String(text || '').matchAll(/〈([^〉]+)〉/g)].map(m => m[1]);
+
 // ---------- 4. 選曲（2026-12-25 改版）----------
 // 店主 12-25（Mal Waldron《Left Alone》放成〈Minor Pulsation〉）：「最好都是播放專輯主打歌以及最紅的播放次數最高的那首」。
 //   1. Spotify 藝人公開頁熱門歌的實際播放次數（藝人前 5 名有落在這張專輯的，就是這張最紅的）
@@ -382,6 +401,9 @@ export function choose(apple, deezerRows, stars, currentUrl, extra = {}) {
   // 這次查不到熱度，但現在這首當初是有熱度依據選的 → 不動，不要退回標題曲（Kesha《Rainbow》的〈Praying〉）
   const byCur = cand.find(x => x.cur);
   if (byCur && /^(deezer-rank|apple-star|spotify-plays|audit-fix|track-audit)/.test(extra.pick || '')) return { track: byCur.items.some(i => i.t === current && i.g <= 1) ? current : byCur.t, source: 'keep-earlier-signal', current };
+  // iTunes 藝人熱門歌順序（單用約七成準，跟 Deezer 差不多）
+  const byIt = cand.filter(x => x.it).sort((a, b) => a.it - b.it)[0];
+  if (byIt) return out(byIt, 'itunes-order', { rank: byIt.it });
   const title = cand.find(x => x.title);
   if (title) return out(title, 'title-track');
   const told = cand.filter(x => x.desc >= 0).sort((a, b) => a.desc - b.desc)[0];
@@ -395,12 +417,16 @@ async function cmdPick(outDir) {
   const apple = readJsonl(path.join(outDir, 'apple.jsonl'));
   const deezer = readJsonl(path.join(outDir, 'deezer.jsonl'));
   const amp = readJsonl(path.join(outDir, 'amp.jsonl'));
+  // extras.json：{ key: { sp:[{t,c}], descSongs:[…], itunes:[…] } }，由批次目錄的 extras 腳本產生；沒有就只用 Deezer＋星號
+  const extrasFile = path.join(outDir, 'extras.json');
+  const extras = fs.existsSync(extrasFile) ? readJson(extrasFile) : {};
+  const mapNow = readJson(MAP_FILE).entries;
   const picks = {}, stats = {}, changed = [];
   let missingApple = 0;
   for (const t of targetsFromMap()) {
     const a = apple.get(t.key);
     if (!a || !a.tracks?.length) { missingApple++; continue; }
-    const r = choose(a, deezer.get(t.key)?.rows, amp.get(t.key)?.stars, t.previewUrl);
+    const r = choose(a, deezer.get(t.key)?.rows, amp.get(t.key)?.stars, t.previewUrl, { album: t.album, collectionName: t.collectionName, pick: mapNow[t.key]?.previewPick || '', ...extras[t.key] });
     stats[r.source] = (stats[r.source] || 0) + 1;
     if (!r.track) continue;
     const same = r.current && r.current.id === r.track.id;
@@ -491,11 +517,13 @@ async function cmdManifest(file) {
     const tracks = appleTracks(look?.results, cid);
     if (!tracks.length) continue;
     const dz = await deezerFor({ artist: a.artist, album: a.album, artistName: p.appleArtistName || '', collectionName: p.appleCollectionName || '' });
-    let stars = null;
-    if (!deezerUsable(tracks, dz.rows)) {
-      try { stars = ampStars(await (await fetch(`https://music.apple.com/${store.toLowerCase()}/album/${cid}`, { headers: { 'User-Agent': UA } })).text()); } catch (_) {}
-    }
-    const r = choose({ tracks }, dz.rows, stars, p.url);
+    let stars = null, sp = [];
+    try { stars = ampStars(await (await fetch(`https://music.apple.com/${store.toLowerCase()}/album/${cid}`, { headers: { 'User-Agent': UA } })).text()); } catch (_) {}
+    try {
+      const albumId = JSON.stringify(a).match(/open\.spotify\.com\/album\/([A-Za-z0-9]{22})/)?.[1];
+      for (const id of albumId ? await spotifyArtistsOfAlbum(albumId) : []) { sp.push(...await spotifyTop(id)); await sleep(800); }
+    } catch (_) {}
+    const r = choose({ tracks }, dz.rows, stars, p.url, { album: a.album, collectionName: p.appleCollectionName || '', sp, descSongs: songsIn(JSON.stringify(a.description ?? a.desc ?? '')) });
     if (!r.track) continue;
     if (r.track.url !== p.url) {
       const head = await fetch(r.track.url, { method: 'HEAD' }).catch(() => null);
