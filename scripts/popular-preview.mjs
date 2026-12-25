@@ -341,7 +341,8 @@ function deezerRankOf(t, rows, ownOnly = false) {
 const EDITION = /deluxe|expanded|anniversary|legacy|bonus|collector|special edition|complete|super/i;
 // 專輯 → 可播的歌（同一首的多個版本併成一組，取最像正曲的那軌）＋每首的各項線索
 export function songGroups(tracks, deezerRows, stars, extra = {}) {
-  const rows = deezerRows || [];
+  // Deezer rank 剛好 100000 是沒資料時的預設值（全池出現 3,085 次），當成 0
+  const rows = (deezerRows || []).map(r => r.rank === 100000 ? { ...r, rank: 0 } : r);
   // 整張都掛同一個註記（(Live at …)、(Steven Wilson Remix)）時，那個註記不算變體；看前 6 首，附贈曲都排在後面
   const head = tracks.slice(0, 6).map(t => quals(t.name).split(' | ').map(normText));
   const common = head.flat().filter(Boolean).find(q => head.filter(h => h.includes(q)).length >= Math.max(2, head.length * 0.8)) || '';
@@ -387,7 +388,7 @@ export function songGroups(tracks, deezerRows, stars, extra = {}) {
   const names = [extra.album, extra.collectionName].filter(Boolean);
   for (const grp of groups) {
     const { t, g } = grp;
-    grp.sp = Math.max(0, ...grp.spHits.filter(o => names.some(n => albumMatches(o.al, n) || albumMatches(n, o.al)) || grp.star || grp.title || (maxDz && grp.own >= 0.7 * maxDz)).map(o => o.c));
+    grp.sp = Math.max(0, ...grp.spHits.filter(o => names.some(n => albumMatches(o.al, n) || albumMatches(n, o.al) || (titleBare(o.al).length >= 3 && titleBare(o.al) === titleBare(n))) || (!maxDz && grp.desc >= 0) || grp.star || grp.title || (maxDz && grp.own >= 0.7 * maxDz)).map(o => o.c));
     grp.ok = t.ms >= 60000 && (g <= 1 || (g === 3 && variantAlbum) || (g === 2 && t.ms >= 90000 && (grp.sp > 0 || grp.dz)));
   }
   const matched = groups.filter(x => x.dz != null).length;
@@ -400,9 +401,9 @@ export function songGroups(tracks, deezerRows, stars, extra = {}) {
   return { cand, groups, deezerOk, boxLike };
 }
 // 12-25 校準：1,084 張有 Spotify 答案的卡，這組命中 74.5%；只看 Deezer 68.8%；改版前的選曲 68.0%
-export const WEIGHTS = { dz: 5, title: 0.5, desc: 0.5, only: 0.5, star: 2.5, first: 0.4, intro: -1, cur: 1.5 };
+export const WEIGHTS = { dz: 5, title: 0.5, desc: 0.5, only: 0.5, titleOnly: 2, star: 2.5, first: 0.4, intro: -1, cur: 1.5 };
 export function songScore(x, maxDz, w = WEIGHTS) {
-  return w.dz * Math.log(Math.max(x.dz || 0, maxDz * 0.05) / maxDz) + w.title * x.title + w.desc * (x.desc >= 0) + w.only * !!x.only + w.star * x.star + w.first * (x.pos <= 2) + w.intro * (x.g === 2) + w.cur * !!x.cur;
+  return w.dz * Math.log(Math.max(x.dz || 0, maxDz * 0.05) / maxDz) + w.title * x.title + w.desc * (x.desc >= 0) + w.only * !!x.only + w.titleOnly * !!(x.only && x.title) + w.star * x.star + w.first * (x.pos <= 2) + w.intro * (x.g === 2) + w.cur * !!x.cur;
 }
 export function choose(apple, deezerRows, stars, currentUrl, extra = {}) {
   const tracks = apple.tracks;
@@ -424,7 +425,8 @@ export function choose(apple, deezerRows, stars, currentUrl, extra = {}) {
   const byCur = cand.find(x => x.cur);
   if (byCur && /^(deezer-rank|apple-star|spotify-plays|audit-fix|track-audit)/.test(extra.pick || '')) return { track: byCur.items.some(i => i.t === current && i.g <= 1) ? current : byCur.t, source: 'keep-earlier-signal', current };
   // iTunes 藝人熱門歌順序（單用約七成準，跟 Deezer 差不多）
-  const byIt = cand.filter(x => x.it).sort((a, b) => a.it - b.it)[0];
+  const itScore = x => -Math.log(x.it || 200) + 0.5 * x.title + 0.7 * (x.desc >= 0) + 1 * x.cur;
+  const byIt = cand.some(x => x.it) && [...cand].sort((a, b) => (itScore(b) - itScore(a)) || (a.pos - b.pos))[0];
   if (byIt) return out(byIt, 'itunes-order', { rank: byIt.it });
   const title = cand.find(x => x.title);
   if (title) return out(title, 'title-track');

@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-25｜dip-vinyl-shop｜試聽改播主打／最紅那首：全卡池重選，換 7,027 張
+
+- 店主：《Left Alone》試聽放成別首，修正並檢查全卡池，最好播主打歌、播放次數最高的那首。
+- 《Left Alone》改播標題曲〈I'm Left Alone〉。全池 20,091 張重選，換 7,027 張；規則改成 Spotify 目前熱門前 5 首的播放次數優先，沒有才用 Deezer＋Apple 星號＋標題曲＋介紹提到的歌合併評分。
+- 主要檔案：`scripts/popular-preview.mjs`、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、344 份 manifest 的 preview、`batch-progress/tune-lab/fly-songs.json`（刪 244 筆舊歌名）、
+  `game-lab/`（核心卡 110、精選新卡 1,438 張試聽）、`ALBUM_ONBOARDING.md` §6；紀錄 `batch-progress/preview-lead-20261225/`。
+- 驗證：換上的網址逐一 HEAD 全 200 音檔（5 張檔案類型標錯，保留原曲）；manifest 與索引不一致 62 列（改前 63）；試聽切片、光譜小表建置通過；遊戲測試結果見該批 PR。
+- 待店主：後台匯入 `album_overrides-repaste-preview-lead-20261225.json`（61 張後台釘死的試聽會蓋過新選曲）。
+- 既有問題（沒處理）：遊戲清單有兩張古典還是舊名，`bake-cards.mjs --pool-only` 會被擋。
+
 ### 2026-12-26｜dip-vinyl-shop＋KV＋Firestore｜古典整理：作曲家、演奏家、唱片各有自己的欄位和故事
 
 - 店主：「我現在資料庫中的古典音樂類型 有點混亂 因為古典樂有再分作曲家跟演奏家 也有不同的故事 幫我分析該怎麼做才好」→「一次做完」。
