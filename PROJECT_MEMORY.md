@@ -1,5 +1,30 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop＋KV＋Firestore｜古典整理：作曲家、演奏家、唱片各有自己的欄位和故事
+
+- 店主：「我現在資料庫中的古典音樂類型 有點混亂 因為古典樂有再分作曲家跟演奏家 也有不同的故事 幫我分析該怎麼做才好」→「一次做完」。
+- **定案**：古典不拆類型。藝人欄放演奏者，作曲家放 seed 第 8 欄，專輯簡介只講這次錄音。**以後上架照 `ALBUM_ONBOARDING.md` §0.6，作曲家欄必填。**
+- 卡片上「作曲：貝多芬 Beethoven」可以點，跳出作曲家介紹；搜尋認得作曲家中文名；同一首曲子的不同錄音在卡片上互相連結（118 首、277 張）。
+- 作曲家掛名的卡：59 張查到是誰演的，改成演奏者掛名，封面、試聽、簡介、評分身分全部換成那張錄音；7 張是同一個人兩種名字，合併；7 張下架（清單與原因在 rulings.md，可復原）。
+- 新增介紹：作曲家 58 位、演奏家 43 位。
+- 曲風樹：古典的時期只看作曲家對照表，歌劇與聲樂 43 → 218 張；非古典沒有任何變動。
+- 新檔：`data/composers.txt`（作曲家對照表，人手維護）→ `scripts/build-composers.mjs`（順便檢查漏填與寫法）；`data/classical-works.txt` → `scripts/build-classical-works.mjs`。
+- 改名後連帶要搬的地方（下次改名照做）：card_catalog、KV、靜態試聽、情緒座標、心情選歌、曲風代表作、星圖紀錄；做法在 `batch-progress/classical-20261225/`（`kv-move.mjs`、`publish-live.mjs`、`mood-rename.py`）。
+- 已知：舊名的 `album_overrides` 26 筆還在後台資料庫，沒有程式會讀到，不影響網站。
+- **主要檔案**：`seed_cards.json`、`index.html`、`data/composers.*`、`data/classical-works.*`、`scripts/build-composers.mjs`、`scripts/build-classical-works.mjs`、`scripts/build-genre-tree.mjs`、`genre-tree.json`、`card-subgenres.json`、`data/artist-intros/`、`batch-progress/classical-20261225/`、`onboarding-manifest-classical-20261225.json`、`ALBUM_ONBOARDING.md`、`desc-tools/prompts/general-desc-base.md`。
+- **驗證**：published gate 59 張 0 error；card_catalog 59 筆、KV 119 筆寫入後讀回一致；介紹與簡介檢查 0 處；情緒座標錨點 104／104 同格；桌機與手機的點擊、互連、中文搜尋測過，沒有錯誤。
+
+### 2026-12-26｜dip-vinyl-shop｜全站內文換成思源黑體（像素風頁面看不清楚）
+
+- 店主：「我覺得現在像素內文會有一點看不清楚」，看過五款對照後選「1 套用到所有內文包含品味對決」（1＝思源黑體）。
+- **原因**：俐方體一個字只有 11×11 格，筆畫多的字會糊；而且一格要剛好等於整數個螢幕點才銳利，16px 在一倍螢幕是 1.33 點，筆畫忽粗忽細。預覽圖用三倍螢幕拍，剛好對得齊，所以圖上清楚、實際糊。**以後給像素字的預覽圖，一倍螢幕也要拍。**
+- **換的**：專輯介紹、藝人介紹、最近抽到的那段、推薦的那句話、頻率光譜與星圖下方那句介紹、首頁推薦那句、購物車說明；單場對決的規則、簡介、紀錄；品味試煉的對話、說明、規則；品味生死鬥與音樂地圖的說明。像素風頁面的內文固定 16px、行高 1.85、顏色 `#f1ebd6`。
+- **沒換的**：標題、按鈕、星星、選項、小標籤照舊（像素風頁面仍是俐方體）。`game-lab/`（品味對決試做版）本來就用思源黑體，沒動。
+- **做法**：字型放自己站上 `fonts/read/`（108 塊，共 2.2 MB，畫面用到哪一塊才下載哪一塊），`fonts/read.css` 由 `scripts/build-read-font.mjs` 產生。站上叫 `Dip Sans`，不叫 `Noto Sans TC`，免得其他寫著 Noto Sans TC 的按鈕、標題跟著下載。變數是 `--read`；新增一段一段讀的文字，用 `font-family: var(--read)`。希臘文、韓文、泰文這份字型沒有，會用裝置內建的字。
+- 頻率光譜那句介紹斷行時量字寬，改用畫面上實際的字型量（`dip-tune-fly.js` 的 `wid`）。
+- 主要檔案：`site.css`、`dip-pixel.css`、`dip-artist-intro.js`、`dip-tune-fly.js`、`index.html`、`battle.html`、`roguelike.html`、`pvp.html`、`music-map.html`、`scripts/pages-build.sh`。
+- 驗證：正式站模式組站，逐頁查瀏覽器實際用哪個字型畫：內文是思源黑體、標題仍是俐方體；沒有橫向捲動、沒有錯誤；首頁、專輯頁與購物車、類型挑片、手機完整流程測試都過。真 iPhone 沒測。
+
 ### 2026-12-25｜dip-vinyl-shop｜心情選歌第三版：選項全部重寫（上一版改錯地方，還沒接進網站）
 
 - 店主：**「咦 我是說那個選項看起來很尷尬欸 怎麼不是改掉選項」**。他標「很鳥」的是**選項尷尬**，不是解讀；上一版把解讀重寫了，選項有 7 個一字沒動。

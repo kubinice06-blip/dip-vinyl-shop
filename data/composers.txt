@@ -1,0 +1,320 @@
+# 作曲家對照表。一行一位：短名（卡池第 8 欄用字）|全名（介紹視窗的名字）|台灣慣用中文譯名|時期|別名;別名|self＝有自己演奏的卡，可以當藝人掛名
+# 時期：baroque（含中世紀、文藝復興）classical-era romantic modern contemporary。改完跑 node scripts/build-composers.mjs --write
+Hildegard von Bingen|Hildegard von Bingen|賀德佳·馮·賓根|baroque
+Pérotin|Pérotin|佩羅坦|baroque|Perotin
+Machaut|Guillaume de Machaut|馬肖|baroque
+Dufay|Guillaume Dufay|杜飛|baroque
+Ockeghem|Johannes Ockeghem|奧克岡|baroque
+Josquin|Josquin des Prez|若斯坎|baroque
+Tallis|Thomas Tallis|塔利斯|baroque
+Byrd|William Byrd|拜爾德|baroque
+Palestrina|Giovanni Pierluigi da Palestrina|帕勒斯替那|baroque
+Lassus|Orlande de Lassus|拉索|baroque
+Victoria|Tomás Luis de Victoria|維多利亞|baroque
+Gesualdo|Carlo Gesualdo|傑蘇亞爾多|baroque
+Dowland|John Dowland|道蘭|baroque
+Praetorius|Michael Praetorius|普雷托里烏斯|baroque
+Monteverdi|Claudio Monteverdi|蒙台威爾第|baroque
+Allegri|Gregorio Allegri|阿雷格里|baroque
+Schütz|Heinrich Schütz|舒茲|baroque
+Froberger|Johann Jakob Froberger|佛羅貝格|baroque
+Francesca Caccini|Francesca Caccini|芙蘭切絲卡·卡契尼|baroque
+Barbara Strozzi|Barbara Strozzi|芭芭拉·史特羅齊|baroque
+Lully|Jean-Baptiste Lully|盧利|baroque
+Buxtehude|Dieterich Buxtehude|布克斯特胡德|baroque
+Biber|Heinrich Ignaz Franz Biber|畢伯|baroque
+Charpentier|Marc-Antoine Charpentier|夏邦提耶|baroque
+Corelli|Arcangelo Corelli|柯雷里|baroque
+Marin Marais|Marin Marais|馬雷|baroque
+Purcell|Henry Purcell|普賽爾|baroque
+Jacquet de La Guerre|Elisabeth Jacquet de La Guerre|賈凱·德·拉蓋爾|baroque
+Couperin|François Couperin|庫普蘭|baroque
+Vivaldi|Antonio Vivaldi|韋瓦第|baroque
+Telemann|Georg Philipp Telemann|泰勒曼|baroque
+Zelenka|Jan Dismas Zelenka|澤倫卡|baroque
+Rameau|Jean-Philippe Rameau|拉摩|baroque
+J.S. Bach|Johann Sebastian Bach|巴哈|baroque|Bach
+Handel|George Frideric Handel|韓德爾|baroque
+D. Scarlatti|Domenico Scarlatti|史卡拉第|baroque|Scarlatti
+Galuppi|Baldassare Galuppi|加路比|baroque
+W.F. Bach|Wilhelm Friedemann Bach|威廉·弗里德曼·巴哈|baroque
+C.P.E. Bach|Carl Philipp Emanuel Bach|C.P.E. 巴哈|classical-era
+Gluck|Christoph Willibald Gluck|葛路克|classical-era
+Haydn|Joseph Haydn|海頓|classical-era
+Sirmen|Maddalena Laura Sirmen|席爾曼|classical-era
+Saint-Georges|Joseph Bologne, Chevalier de Saint-Georges|聖喬治騎士|classical-era
+Salieri|Antonio Salieri|薩里耶利|classical-era
+Clementi|Muzio Clementi|克雷門悌|classical-era
+Mozart|Wolfgang Amadeus Mozart|莫札特|classical-era
+Kraus|Joseph Martin Kraus|克勞斯|classical-era
+Dussek|Jan Ladislav Dussek|杜賽克|classical-era
+Cherubini|Luigi Cherubini|凱魯碧尼|classical-era
+Nunes Garcia|José Maurício Nunes Garcia|加西亞|classical-era
+Beethoven|Ludwig van Beethoven|貝多芬|classical-era
+Reicha|Anton Reicha|萊哈|classical-era
+Kuhlau|Friedrich Kuhlau|庫勞|classical-era
+Gruber|Heinz Karl Gruber|葛魯伯|contemporary
+Schubert|Franz Schubert|舒伯特|classical-era
+Paganini|Niccolò Paganini|帕格尼尼|romantic
+Rossini|Gioachino Rossini|羅西尼|romantic
+Donizetti|Gaetano Donizetti|董尼采第|romantic
+Bellini|Vincenzo Bellini|貝里尼|romantic
+Berwald|Franz Berwald|貝瓦爾德|romantic
+Berlioz|Hector Berlioz|白遼士|romantic
+Adam|Adolphe Adam|亞當|romantic
+Farrenc|Louise Farrenc|法倫克|romantic
+Fanny Mendelssohn|Fanny Mendelssohn|芬妮·孟德爾頌|romantic
+Mendelssohn|Felix Mendelssohn|孟德爾頌|romantic
+Chopin|Frédéric Chopin|蕭邦|romantic|Frédéric Chopin
+Schumann|Robert Schumann|舒曼|romantic
+Liszt|Franz Liszt|李斯特|romantic
+Mayer|Emilie Mayer|艾蜜莉·梅耶|romantic
+Wagner|Richard Wagner|華格納|romantic
+Verdi|Giuseppe Verdi|威爾第|romantic
+Alkan|Charles-Valentin Alkan|阿爾康|romantic
+Gounod|Charles Gounod|古諾|romantic
+Offenbach|Jacques Offenbach|奧芬巴哈|romantic
+Clara Schumann|Clara Schumann|克拉拉·舒曼|romantic
+Franck|César Franck|法朗克|romantic
+Smetana|Bedřich Smetana|史麥塔納|romantic
+Bruckner|Anton Bruckner|布魯克納|romantic
+Goldmark|Karl Goldmark|高德馬克|romantic
+Brahms|Johannes Brahms|布拉姆斯|romantic
+Saint-Saëns|Camille Saint-Saëns|聖桑|romantic
+Bizet|Georges Bizet|比才|romantic
+Bruch|Max Bruch|布魯赫|romantic
+Mussorgsky|Modest Mussorgsky|穆索斯基|romantic
+Tchaikovsky|Pyotr Ilyich Tchaikovsky|柴可夫斯基|romantic
+Dvořák|Antonín Dvořák|德弗札克|romantic
+Massenet|Jules Massenet|馬斯奈|romantic
+Grieg|Edvard Grieg|葛利格|romantic
+Rimsky-Korsakov|Nikolai Rimsky-Korsakov|林姆斯基－高沙可夫|romantic
+Fauré|Gabriel Fauré|佛瑞|romantic
+Leoncavallo|Ruggero Leoncavallo|雷昂卡發洛|romantic
+Elgar|Edward Elgar|艾爾加|romantic
+Smyth|Ethel Smyth|艾瑟·史密斯|romantic
+Puccini|Giacomo Puccini|普契尼|romantic
+Ysaÿe|Eugène Ysaÿe|易沙意|romantic||self
+Albéniz|Isaac Albéniz|阿爾班尼士|romantic
+Mahler|Gustav Mahler|馬勒|romantic
+Wolf|Hugo Wolf|沃爾夫|romantic
+MacDowell|Edward MacDowell|麥克道威爾|romantic
+Delius|Frederick Delius|戴流士|romantic
+Mascagni|Pietro Mascagni|馬斯卡尼|romantic
+R. Strauss|Richard Strauss|理察·史特勞斯|romantic|Richard Strauss;Strauss
+Sibelius|Jean Sibelius|西貝流士|romantic
+Nielsen|Carl Nielsen|尼爾森|modern
+Busoni|Ferruccio Busoni|布梭尼|romantic||self
+Satie|Erik Satie|薩提|modern
+Granados|Enrique Granados|葛拉納多斯|romantic||self
+Beach|Amy Beach|艾美·畢琪|romantic
+Joplin|Scott Joplin|史考特·喬普林|modern
+Godowsky|Leopold Godowsky|高多夫斯基|romantic||self
+Lehár|Franz Lehár|雷哈爾|romantic
+Stenhammar|Wilhelm Stenhammar|史坦哈馬|romantic
+Alfvén|Hugo Alfvén|阿爾文|romantic
+Zemlinsky|Alexander Zemlinsky|策姆林斯基|modern
+Scriabin|Alexander Scriabin|史克里亞賓|modern
+Vaughan Williams|Ralph Vaughan Williams|佛漢·威廉斯|modern
+Rachmaninoff|Sergei Rachmaninoff|拉赫曼尼諾夫|romantic||self
+Holst|Gustav Holst|霍爾斯特|modern
+Ives|Charles Ives|艾伍士|modern
+Schoenberg|Arnold Schoenberg|荀白克|modern
+Ravel|Maurice Ravel|拉威爾|modern
+Debussy|Claude Debussy|德布西|modern
+Coleridge-Taylor|Samuel Coleridge-Taylor|柯立芝－泰勒|romantic
+Falla|Manuel de Falla|法雅|modern
+Janáček|Leoš Janáček|楊納傑克|modern
+Caplet|André Caplet|卡普雷|modern
+Schreker|Franz Schreker|許瑞克|modern
+Respighi|Ottorino Respighi|雷史碧基|modern
+Medtner|Nikolai Medtner|梅特納|romantic
+Alma Mahler|Alma Mahler|艾瑪·馬勒|romantic
+Bartók|Béla Bartók|巴爾托克|modern
+Dohnányi|Ernő Dohnányi|杜赫納尼|romantic||self
+Myaskovsky|Nikolai Myaskovsky|米亞斯科夫斯基|modern
+Enescu|George Enescu|安奈斯可|modern
+Stravinsky|Igor Stravinsky|史特拉汶斯基|modern
+Kodály|Zoltán Kodály|高大宜|modern
+Szymanowski|Karol Szymanowski|席曼諾夫斯基|modern
+Webern|Anton Webern|魏本|modern
+Varèse|Edgard Varèse|瓦雷茲|modern
+Bax|Arnold Bax|巴克斯|modern
+Berg|Alban Berg|貝爾格|modern
+Rebecca Clarke|Rebecca Clarke|蕾貝卡·克拉克|modern
+Florence Price|Florence Price|芙蘿倫絲·普萊斯|modern
+Villa-Lobos|Heitor Villa-Lobos|魏拉－羅伯士|modern
+Martinů|Bohuslav Martinů|馬替努|modern
+Prokofiev|Sergei Prokofiev|普羅高菲夫|modern
+Lili Boulanger|Lili Boulanger|莉莉·布朗傑|modern
+Wyschnegradsky|Ivan Wyschnegradsky|維許尼格拉德斯基|modern
+Mompou|Federico Mompou|蒙波|modern
+Brian|Havergal Brian|布萊恩|modern
+Hindemith|Paul Hindemith|亨德密特|modern
+Orff|Carl Orff|奧福|modern
+William Grant Still|William Grant Still|威廉·葛蘭特·史提爾|modern
+Roslavets|Nikolai Roslavets|羅斯拉維茲|modern
+Schulhoff|Erwin Schulhoff|舒霍夫|modern
+Krása|Hans Krása|克拉薩|modern
+Ullmann|Viktor Ullmann|烏爾曼|modern
+Pavel Haas|Pavel Haas|帕維爾·哈斯|modern|Haas
+Gerhard|Roberto Gerhard|傑拉德|modern
+Sessions|Roger Sessions|塞欣斯|modern
+Gershwin|George Gershwin|蓋希文|modern
+Korngold|Erich Wolfgang Korngold|康果爾德|modern
+Poulenc|Francis Poulenc|浦朗克|modern
+Revueltas|Silvestre Revueltas|雷維爾塔斯|modern
+Copland|Aaron Copland|柯普蘭|modern
+Chávez|Carlos Chávez|查維斯|modern
+Antheil|George Antheil|安泰爾|modern
+Krenek|Ernst Krenek|克雷內克|modern
+Graciane Finzi|Graciane Finzi|葛拉西安·芬齊|contemporary
+Rodrigo|Joaquín Rodrigo|羅德利哥|modern
+Crawford Seeger|Ruth Crawford Seeger|露絲·克勞佛·西格|modern|Ruth Crawford Seeger
+Walton|William Walton|華爾頓|modern
+Wolpe|Stefan Wolpe|沃爾佩|modern
+Khachaturian|Aram Khachaturian|哈察都量|modern
+Kabalevsky|Dmitry Kabalevsky|卡巴列夫斯基|modern
+Tippett|Michael Tippett|提佩特|modern
+Shostakovich|Dmitri Shostakovich|蕭士塔高維契|modern
+Scelsi|Giacinto Scelsi|謝爾西|modern|Giacinto Scelsi
+Messiaen|Olivier Messiaen|梅湘|modern
+Carter|Elliott Carter|艾略特·卡特|modern|Elliott Carter
+Bacewicz|Grażyna Bacewicz|巴采維奇|modern
+Barber|Samuel Barber|巴伯|modern
+Cage|John Cage|凱吉|modern
+Partch|Harry Partch|帕奇|modern||self
+Nancarrow|Conlon Nancarrow|南卡羅|modern
+Britten|Benjamin Britten|布瑞頓|modern
+Dutilleux|Henri Dutilleux|杜替耶|modern
+Perle|George Perle|裴爾|modern
+Babbitt|Milton Babbitt|巴比特|modern
+Bernstein|Leonard Bernstein|伯恩斯坦|modern
+Ginastera|Alberto Ginastera|希納斯特拉|modern
+Yun|Isang Yun|尹伊桑|modern|Isang Yun 尹伊桑
+Zimmermann|Bernd Alois Zimmermann|齊默曼|modern
+Weinberg|Mieczysław Weinberg|魏因貝格|modern
+Ustvolskaya|Galina Ustvolskaya|烏斯特沃爾斯卡雅|modern
+Piazzolla|Astor Piazzolla|皮亞佐拉|modern
+Shapey|Ralph Shapey|沙佩|modern
+Mamlok|Ursula Mamlok|瑪姆洛克|modern
+Xenakis|Iannis Xenakis|澤納基斯|modern
+Ligeti|György Ligeti|李蓋提|modern|György Ligeti
+Powell|Mel Powell|梅爾·鮑威爾|modern
+Nono|Luigi Nono|諾諾|modern
+Blackwood|Easley Blackwood|布萊克伍德|contemporary
+Huber|Klaus Huber|克勞斯·胡伯|modern
+Constant|Marius Constant|康斯坦|modern
+Maderna|Bruno Maderna|馬德納|modern
+Boucourechliev|André Boucourechliev|布庫雷什利耶夫|modern
+Berio|Luciano Berio|貝里歐|modern
+Boulez|Pierre Boulez|布列茲|modern
+Shifrin|Seymour Shifrin|席夫林|modern
+Aldo Clementi|Aldo Clementi|阿爾多·克雷門悌|modern
+Meyer|Krzysztof Meyer|克日什托夫·邁耶|contemporary
+Feldman|Morton Feldman|費爾德曼|modern
+Kurtág|György Kurtág|庫爾塔克|modern
+Earle Brown|Earle Brown|厄爾·布朗|modern|Brown
+Barraqué|Jean Barraqué|巴拉凱|modern
+Donatoni|Franco Donatoni|多納托尼|modern
+Jolas|Betsy Jolas|若拉絲|modern
+Stockhausen|Karlheinz Stockhausen|史托克豪森|modern
+Morricone|Ennio Morricone|顏尼歐·莫利克奈|modern
+Denisov|Edison Denisov|傑尼索夫|modern
+Miroglio|Francis Miroglio|米羅利奧|modern
+Luc Ferrari|Luc Ferrari|呂克·費拉里|modern|Ferrari
+de Pablo|Luis de Pablo|德帕布洛|contemporary
+Martino|Donald Martino|馬提諾|contemporary
+Kagel|Mauricio Kagel|卡格爾|contemporary|Mauricio Kagel
+Castiglioni|Niccolò Castiglioni|卡斯提里歐尼|contemporary
+Tisné|Antoine Tisné|堤斯奈|contemporary
+Górecki|Henryk Górecki|葛瑞茲基|contemporary
+Penderecki|Krzysztof Penderecki|潘德瑞茨基|modern
+Schnittke|Alfred Schnittke|許尼特克|modern
+Gubaidulina|Sofia Gubaidulina|古拜杜林娜|modern
+Birtwistle|Harrison Birtwistle|伯特威斯爾|contemporary
+Davidovsky|Mario Davidovsky|大衛多夫斯基|contemporary
+Yehudi Wyner|Yehudi Wyner|懷納|contemporary|Wyner
+Reynolds|Roger Reynolds|雷諾茲|contemporary
+Riley|Terry Riley|泰瑞·萊利|contemporary
+Pärt|Arvo Pärt|佩爾特|contemporary
+Lachenmann|Helmut Lachenmann|拉亨曼|contemporary
+Kayn|Roland Kayn|羅蘭·凱恩|contemporary
+Steve Reich|Steve Reich|史提夫·萊許|contemporary
+Philip Glass|Philip Glass|菲利普·葛拉斯|contemporary
+Rzewski|Frederic Rzewski|熱夫斯基|contemporary
+Hespos|Hans-Joachim Hespos|黑斯波斯|contemporary
+Wuorinen|Charles Wuorinen|沃里寧|contemporary
+Holliger|Heinz Holliger|霍利格|contemporary
+Harvey|Jonathan Harvey|強納森·哈維|contemporary
+Estrada|Julio Estrada|埃斯特拉達|contemporary
+Lehmann|Hans Ulrich Lehmann|漢斯·烏里希·雷曼|contemporary
+Hoban|Wieland Hoban||contemporary
+Frank Zappa|Frank Zappa|法蘭克·扎帕|contemporary
+Ferneyhough|Brian Ferneyhough|佛尼霍|contemporary
+Peterson|Wayne Peterson|韋恩·彼得森|contemporary
+Tavener|John Tavener|塔文納|contemporary
+Eötvös|Péter Eötvös|厄特沃什|contemporary
+Aperghis|Georges Aperghis|阿佩吉斯|contemporary
+Lieberson|Peter Lieberson|利伯森|contemporary
+Finnissy|Michael Finnissy|芬尼西|contemporary
+Sciarrino|Salvatore Sciarrino|夏里諾|contemporary
+John Adams|John Adams|約翰·亞當斯|contemporary
+Brian Eno|Brian Eno|布萊恩·伊諾|contemporary
+Dillon|James Dillon|詹姆斯·狄倫|contemporary
+Rihm|Wolfgang Rihm|里姆|contemporary
+Abrahamsen|Hans Abrahamsen|阿布拉罕森|contemporary
+John Luther Adams|John Luther Adams|約翰·路德·亞當斯|contemporary
+Paredes|Hilda Paredes|帕雷德斯|contemporary
+Furrer|Beat Furrer|富瑞爾|contemporary
+Dench|Chris Dench|丹奇|contemporary
+Fox|Christopher Fox|克里斯多福·福克斯|contemporary
+Dusapin|Pascal Dusapin|杜薩潘|contemporary
+Simaku|Thomas Simaku|西馬庫|contemporary
+Hurel|Philippe Hurel|于雷爾|contemporary
+Barrett|Richard Barrett|理查·巴瑞特|contemporary
+Zorn|John Zorn|約翰·佐恩|contemporary
+Adolphe|Bruce Adolphe|阿道夫|contemporary
+Hoffman|Joel Hoffman|霍夫曼|contemporary
+Márquez|Arturo Márquez|馬爾奎斯|contemporary|Arturo Márquez
+Poppe|Enno Poppe|波普|contemporary
+Unsuk Chin|Unsuk Chin|陳銀淑|contemporary|Chin
+Eckardt|Jason Eckardt|艾卡特|contemporary
+Mahnkopf|Claus-Steffen Mahnkopf|曼科普夫|contemporary
+Liza Lim|Liza Lim|林瑞玲|contemporary
+Saunders|Rebecca Saunders|蕾貝卡·桑德斯|contemporary
+Posadas|Alberto Posadas|波薩達斯|contemporary
+Neuwirth|Olga Neuwirth|諾伊維特|contemporary
+Guerrero|Francisco Guerrero Marín|格雷羅|contemporary
+Lesage|Jean Lesage|勒薩吉|contemporary
+Aphex Twin|Aphex Twin||contemporary
+Whitehouse|Whitehouse||contemporary
+Caroline Shaw|Caroline Shaw|卡洛琳·蕭|contemporary
+Cassidy|Aaron Cassidy|艾倫·卡西迪|contemporary
+Illés|Márton Illés|伊列什|contemporary
+Steen-Andersen|Simon Steen-Andersen|史汀－安德森|contemporary
+Takemitsu|Toru Takemitsu|武滿徹|contemporary
+何占豪|He Zhanhao|何占豪|modern
+陳鋼|Chen Gang|陳鋼|modern
+錢南章|Nan-Chang Chien|錢南章|contemporary
+Ma Sicong|Ma Sicong|馬思聰|modern
+Sorabji|Kaikhosru Shapurji Sorabji|索拉布吉|modern
+Reiter|Eva Reiter||contemporary
+Palestine|Charlemagne Palestine||contemporary
+Dumitrescu|Iancu Dumitrescu||contemporary
+Fuentes|Arturo Fuentes||contemporary
+Lutosławski|Witold Lutosławski|盧托斯瓦夫斯基|modern
+Robert Morris|Robert Morris||contemporary
+Hába|Alois Hába|哈巴|modern
+Rosenberg|Rosenberg||modern
+Göritz|Göritz||contemporary
+Erber|James Erber||contemporary
+Harrison|Bryn Harrison||contemporary
+Sergeant|Matthew Sergeant||contemporary
+Waller|Waller||contemporary
+Vázquez|Vázquez||contemporary
+Romero|Romero||contemporary
+Naranjo|Naranjo||contemporary
+Sosa|Sosa||contemporary
+Charles Seeger|Charles Seeger|查爾斯·西格|modern
+Ibert|Jacques Ibert|伊貝爾|modern

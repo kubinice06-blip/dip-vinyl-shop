@@ -1,0 +1,815 @@
+[
+ {
+  "key": "tiny wirtz",
+  "name": "Tiny Wirtz",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "德國女鋼琴家 Tiny Wirtz（本名 Katharina Wirtz）1923 年 12 月 24 日生於科隆附近的 Horrem，2023 年 1 月 9 日過世。",
+      "src": "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+      "src2": "https://d-nb.info/gnd/189456582",
+      "from": "new"
+     },
+     {
+      "f": "她幼年跟教堂管風琴師學琴，7 歲起在科隆隨 Hans Anwander 學習。",
+      "src": "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "1946 年 4 月進科隆音樂院，據說老師、作曲家 Walter Braunfels 在四個學期後就勸她離校，稱她已是「成熟的藝術家」。",
+      "src": "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "她以推廣納粹時期遭禁的現代音樂聞名，1946 年首演 Bernd Alois Zimmermann 的《Extemporale》。",
+      "src": "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "她錄下 Reicha《36 首賦格》全集（CPO，1991–92）；這套賦格 1803 年出版，用複節奏與不受屬音限制的答題方式實驗賦格寫法。",
+      "src": "https://en.wikipedia.org/wiki/36_Fugues_(Reicha)",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1963 至 1994 年任教科隆音樂院，1968 年任教授。",
+      "src": "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+      "src2": "https://d-nb.info/gnd/189456582",
+      "from": "new"
+     },
+     {
+      "f": "她的學生之後在美國、日本、韓國、奧地利與德國任教。",
+      "src": "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "2000 年獲德國聯邦一等十字勳章；柏林藝術學院 1998 年開設她的檔案收藏。",
+      "src": "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1946 年 1 月在 Günter Wand 指揮下彈貝多芬第二號鋼琴協奏曲登台。",
+      "src": "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "1955 至 1957 年赴巴黎隨 Marguerite Long 進修。",
+      "src": "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 5,
+  "failedFetches": 3,
+  "status": "full",
+  "notes": "性別為女（Tiny 是暱稱），寫作勿用「他」。GND 另記「生年 1939 未能確認」，以 1923 兩源為準。CPO 錄音為「整套世界首次錄音」僅英文維基（單源）。勳章單源。"
+ },
+ {
+  "key": "alessandro marangoni",
+  "name": "Alessandro Marangoni",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "義大利鋼琴家 Alessandro Marangoni 1979 年生。",
+      "src": "https://en.wikipedia.org/wiki/Alessandro_Marangoni",
+      "src2": "https://www.alessandromarangoni.com/about-example-1/",
+      "from": "new"
+     },
+     {
+      "f": "他隨 Marco Vincenzi 學琴取得最高成績文憑，後在 Fiesole 音樂學校隨 Maria Tipo（及 Pietro De Maria）進修。",
+      "src": "https://en.wikipedia.org/wiki/Alessandro_Marangoni",
+      "src2": "https://www.alessandromarangoni.com/about-example-1/",
+      "from": "new"
+     },
+     {
+      "f": "他另在帕維亞大學讀哲學，以 Fernando Liuzzi 的音樂哲學為論文題目榮譽畢業。",
+      "src": "https://en.wikipedia.org/wiki/Alessandro_Marangoni",
+      "src2": "https://www.alessandromarangoni.com/about-example-1/",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他為 Naxos 錄音，曲目包括 Clementi《Gradus ad Parnassum》、Rossini《老年之罪》全集與 Castelnuovo-Tedesco 鋼琴協奏曲，含多首首次錄音。",
+      "src": "https://www.alessandromarangoni.com/about-example-1/",
+      "src2": "https://en.wikipedia.org/wiki/Alessandro_Marangoni",
+      "from": "new"
+     },
+     {
+      "f": "他也是室內樂演奏者，合作過指揮 Aldo Ceccato、長笛家 Mario Ancillotti、Nuovo Quartetto Italiano 等。",
+      "src": "https://en.wikipedia.org/wiki/Alessandro_Marangoni",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他曾在米蘭史卡拉劇院與 Daniel Barenboim 合作，參與紀念指揮 Victor de Sabata 的演出，作為國際首演。",
+      "src": "https://www.alessandromarangoni.com/about-example-1/",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "2007 年獲米蘭 Amici di Milano 國際音樂獎。",
+      "src": "https://en.wikipedia.org/wiki/Alessandro_Marangoni",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他是國際勞工組織「音樂反童工」運動的代言人，也在 Novara 音樂院任教。",
+      "src": "https://www.alessandromarangoni.com/about-example-1/",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他曾以虛擬分身 Benito Flores 在網路世界 Second Life 開過一百多場音樂會。",
+      "src": "https://en.wikipedia.org/wiki/Alessandro_Marangoni",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 2,
+  "failedFetches": 0,
+  "status": "full",
+  "notes": "官網稱獲 Abbiati 獎與 ICMA 獎（單源、未寫年份）。2007 獎項僅維基與搜尋摘要，單源。"
+ },
+ {
+  "key": "michael dittrich",
+  "name": "Michael Dittrich",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Michael Dittrich 是奧地利指揮、小提琴家與音樂教育者。",
+      "src": "https://de.wikipedia.org/wiki/Michael_Dittrich_(Dirigent)",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他在代特莫爾德與維也納的音樂院學小提琴，指揮師從 Hans Swarowsky、Karl Österreicher、Otmar Suitner，並在義大利隨 Franco Ferrara 與 Carlo Maria Giulini 學習。",
+      "src": "https://de.wikipedia.org/wiki/Michael_Dittrich_(Dirigent)",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "學生時代任 Tübingen 室內樂團首席兼副指揮，1970 年起是維也納交響樂團團員。",
+      "src": "https://de.wikipedia.org/wiki/Michael_Dittrich_(Dirigent)",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "1977 年創立古樂團體 Bella Musica，巡演歐美。",
+      "src": "https://de.wikipedia.org/wiki/Michael_Dittrich_(Dirigent)",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他指揮斯洛伐克廣播交響樂團為 Naxos 錄下 Salieri 序曲集。",
+      "src": "https://www.classicstoday.com/review/review-4100",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1992 年起任 Stettin 愛樂首席客座指揮，也曾到日本指揮。",
+      "src": "https://de.wikipedia.org/wiki/Michael_Dittrich_(Dirigent)",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "2000 年獲奧地利科學與藝術榮譽十字勳章。",
+      "src": "https://de.wikipedia.org/wiki/Michael_Dittrich_(Dirigent)",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "2006 年起任 Wiener Meisterkurse（維也納大師班）副主席。",
+      "src": "https://de.wikipedia.org/wiki/Michael_Dittrich_(Dirigent)",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 3,
+  "failedFetches": 1,
+  "status": "thin",
+  "notes": "德語維基單一來源（無生年）。唱片獲 Grand Prix du Disque、Diapason d'or 僅此一源、未指明哪張，未收。classicstoday 頁僅搜尋摘要。"
+ },
+ {
+  "key": "petter sundkvist",
+  "name": "Petter Sundkvist",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "瑞典指揮 Petter Sundkvist 生於北部小礦村 Boliden。",
+      "src": "https://www.ltu.se/en/staff/p/petter-sundkvist",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "童年在父親的管樂團吹小號，之後學大提琴與鋼琴。",
+      "src": "https://www.ltu.se/en/staff/p/petter-sundkvist",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他在斯德哥爾摩皇家音樂院隨 Jorma Panula、Kjell Ingebretsen、Eric Ericson 學指揮，1993 年又隨 Peter Eötvös 研習當代音樂。",
+      "src": "https://www.ltu.se/en/staff/p/petter-sundkvist",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他指揮瑞典室內樂團為 Naxos 錄下一系列 Joseph Martin Kraus 作品，幫助這位被遺忘的作曲家重新受到注意。",
+      "src": "https://www.ltu.se/en/education/programme/international-orchestra-academy/meet-a-teacher-petter-sundkvist-professor-of-orchestral-conducting",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "曲目從巴洛克到當代，指揮過二十多部歌劇與許多當代作品首演。",
+      "src": "https://eclassical.com/conductors/sundkvist-petter",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1989 年起以指揮為業，錄了約 50 張 CD。",
+      "src": "https://www.ltu.se/en/education/programme/international-orchestra-academy/meet-a-teacher-petter-sundkvist-professor-of-orchestral-conducting",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "2007 年創立 Norrbotten NEO，稱是瑞典第一個全職的當代藝術音樂合奏團。",
+      "src": "https://www.ltu.se/en/education/programme/international-orchestra-academy/meet-a-teacher-petter-sundkvist-professor-of-orchestral-conducting",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "2003 年任 Luleå 理工大學（Piteå 音樂學院）指揮教授。",
+      "src": "https://www.ltu.se/en/education/programme/international-orchestra-academy/meet-a-teacher-petter-sundkvist-professor-of-orchestral-conducting",
+      "src2": "https://www.ltu.se/en/staff/p/petter-sundkvist",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 4,
+  "failedFetches": 2,
+  "status": "full",
+  "notes": "生年 1964（僅 eclassical，單源）。首張 Kraus CD 1999 年獲 Cannes Classical Award 僅搜尋摘要，未收。Gramophone 頁僅見於搜尋結果、未開。Norrbotten NEO「第一」為本人說法，單源，寫作勿斷言。"
+ },
+ {
+  "key": "julia brown",
+  "name": "Julia Brown",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "管風琴家兼大鍵琴家 Julia Brown 生於巴西里約熱內盧，在聖保羅州 Campinas 長大。",
+      "src": "https://en.wikipedia.org/wiki/Julia_Brown_(organist)",
+      "src2": "https://www.highresaudio.com/en/artist/view/42226a74-a450-4a29-a6c4-98c8bddebab8/julia-brown",
+      "from": "new"
+     },
+     {
+      "f": "她在 Unicamp 大學取得鋼琴演奏學位，之後獲巴西政府獎學金到美國西北大學，隨 Wolfgang Rübsam 取得管風琴碩士與博士。",
+      "src": "https://en.wikipedia.org/wiki/Julia_Brown_(organist)",
+      "src2": "https://www.highresaudio.com/en/artist/view/42226a74-a450-4a29-a6c4-98c8bddebab8/julia-brown",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "她為 Amadis、Paulus 與 Naxos 錄音，曲目包括 Buxtehude、Scheidemann 與 Wilhelm Friedemann Bach。",
+      "src": "https://en.wikipedia.org/wiki/Julia_Brown_(organist)",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "她也彈大鍵琴，重視早期音樂的演奏實踐，是合奏團 Cascade Consort 的共同創辦人。",
+      "src": "https://en.wikipedia.org/wiki/Julia_Brown_(organist)",
+      "src2": "https://www.highresaudio.com/en/artist/view/42226a74-a450-4a29-a6c4-98c8bddebab8/julia-brown",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1996 至 1999 年任巴西管風琴家協會會長。",
+      "src": "https://en.wikipedia.org/wiki/Julia_Brown_(organist)",
+      "src2": "https://www.highresaudio.com/en/artist/view/42226a74-a450-4a29-a6c4-98c8bddebab8/julia-brown",
+      "from": "new"
+     },
+     {
+      "f": "她在 Campinas 主教座堂的歷史管風琴 Cavaillé-Coll 上開辦音樂會系列，並參與籌辦拉丁美洲管風琴家大會。",
+      "src": "https://en.wikipedia.org/wiki/Julia_Brown_(organist)",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "她曾在 Oregon Bach Festival 與 2008 年美國管風琴家協會全國大會演出。",
+      "src": "https://en.wikipedia.org/wiki/Julia_Brown_(organist)",
+      "src2": "https://www.highresaudio.com/en/artist/view/42226a74-a450-4a29-a6c4-98c8bddebab8/julia-brown",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 4,
+  "failedFetches": 0,
+  "status": "full",
+  "notes": "現職地點兩源不一（Grand Rapids／Eugene），未收。2008 年大會年份僅維基。"
+ },
+ {
+  "key": "gil rose",
+  "name": "Gil Rose",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "美國指揮 Gil Rose 生於匹茲堡，在辛辛那提大學音樂學院取得學士，後在 Carnegie Mellon 大學取得藝術碩士與 Artist Diploma。",
+      "src": "https://en.wikipedia.org/wiki/Gil_Rose",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1996 年在波士頓創辦 Boston Modern Orchestra Project（BMOP），只演奏並錄製 20、21 世紀音樂。",
+      "src": "https://odysseyopera.org/gil-rose/",
+      "src2": "https://www.textura.org/archives/interviews/fivequestions_rose.htm",
+      "from": "new"
+     },
+     {
+      "f": "2008 年創立唱片廠牌 BMOP/sound，常挑可能就此消失的被低估作品。",
+      "src": "https://odysseyopera.org/gil-rose/",
+      "src2": "https://www.textura.org/archives/interviews/fivequestions_rose.htm",
+      "from": "new"
+     },
+     {
+      "f": "2013 年又創辦 Odyssey Opera，專做少演的歌劇。",
+      "src": "https://odysseyopera.org/gil-rose/",
+      "src2": "https://www.textura.org/archives/interviews/fivequestions_rose.htm",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他指揮的 Tobias Picker 歌劇《Fantastic Mr. Fox》錄音獲 2020 年葛萊美最佳歌劇錄音獎。",
+      "src": "https://odysseyopera.org/gil-rose/",
+      "src2": "https://en.wikipedia.org/wiki/Fantastic_Mr._Fox_(opera)",
+      "from": "new"
+     },
+     {
+      "f": "BMOP 獲 Musical America 2016 年度樂團。",
+      "src": "https://en.wikipedia.org/wiki/Boston_Modern_Orchestra_Project",
+      "src2": "https://odysseyopera.org/gil-rose/",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 5,
+  "failedFetches": 2,
+  "status": "full",
+  "notes": "獎項主詞為錄音／樂團。Antheil 唱片（BMOP/sound，含 Ballet mécanique 與 A Jazz Symphony）為卡池專輯。wikidata 出生年 2000 顯然錯誤，未收。Gramophone 特別成就獎 2021（樂團）僅 Odyssey 頁。"
+ },
+ {
+  "key": "rick benjamin",
+  "name": "Rick Benjamin",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Rick Benjamin 8 歲時在祖父母車庫發現一台 1917 年的 Victrola 留聲機，從此迷上 ragtime。",
+      "src": "https://en.wikipedia.org/wiki/Rick_Benjamin_(conductor)",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他進茱莉亞學院原想靠低音號為生；下顎一度因拔牙固定，期間研究長號手兼指揮 Arthur Pryor。",
+      "src": "https://en.wikipedia.org/wiki/Rick_Benjamin_(conductor)",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他提議的美國作曲家音樂會遭院長拒絕，便在低音號獨奏會上推出自組的 Paragon Ragtime Orchestra，因此被留校察看，後來默默離校。",
+      "src": "https://en.wikipedia.org/wiki/Rick_Benjamin_(conductor)",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1980 年代中他從紐澤西一家即將拆除的舊劇院搶救出 Arthur Pryor 收藏的數千份樂譜，Paragon Ragtime Orchestra 就以此成團，1986 年組成 14 人編制。",
+      "src": "https://en.wikipedia.org/wiki/Rick_Benjamin_(conductor)",
+      "src2": "https://www.paragonragtime.com/about",
+      "from": "new"
+     },
+     {
+      "f": "他的收藏後來增至約 2 萬份 1830 至 1930 年的美國管弦樂譜，是樂團曲目基礎。",
+      "src": "https://www.paragonragtime.com/about",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "Joplin《Treemonisha》1911 年的原始配器素材幾乎全毀，他依聲樂鋼琴譜重新配器，改用戲院樂池小編制；他認為 1975 年休士頓版太沉重、太像威爾第。",
+      "src": "https://en.wikipedia.org/wiki/Rick_Benjamin_(conductor)",
+      "src2": "https://www.newworldrecords.org/products/scott-joplin-treemonisha",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "樂團 1988 年在紐約 Alice Tully Hall 首次正式亮相。",
+      "src": "https://www.paragonragtime.com/about",
+      "src2": "https://en.wikipedia.org/wiki/Rick_Benjamin_(conductor)",
+      "from": "new"
+     },
+     {
+      "f": "他的《Treemonisha》版本 2003 年 6 月在舊金山 Stern Grove 音樂節首演，2011 年由 New World Records 發行錄音。",
+      "src": "https://en.wikipedia.org/wiki/Rick_Benjamin_(conductor)",
+      "src2": "https://www.newworldrecords.org/products/scott-joplin-treemonisha",
+      "from": "new"
+     },
+     {
+      "f": "廠牌稱這是該劇首套具歷史依據配器的錄音。",
+      "src": "https://www.newworldrecords.org/products/scott-joplin-treemonisha",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 5,
+  "failedFetches": 0,
+  "status": "full",
+  "notes": "取樂譜年份：Paragon 頁寫 1985、維基寫成團 1986，寫「1980 年代中」。維基稱收藏含前所未知的 Joplin、Sousa 作品（單源未收）。"
+ },
+ {
+  "key": "fumika mohri",
+  "name": "Fumika Mohri",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "日本小提琴家 Fumika Mohri 3 歲開始學琴。",
+      "src": "https://eu-japanfest.org/meet-up/wp-content/uploads/2023/10/Fumika-Mohri_CV2023.pdf",
+      "src2": "https://www.concoursmontreal.ca/en/competitors/fumika-mohri/",
+      "from": "new"
+     },
+     {
+      "f": "她隨田尻かをり（Kaori Tajiri）、水野佐知香（Sachika Mizuno）、原田幸一郎（Koichiro Harada）學習，2014 年修完桐朋學園音樂院獨奏家文憑。",
+      "src": "https://eu-japanfest.org/meet-up/wp-content/uploads/2023/10/Fumika-Mohri_CV2023.pdf",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "2015 年起在德國 Kronberg Academy 與科隆音樂院隨 Mihaela Martin 學習。",
+      "src": "https://eu-japanfest.org/meet-up/wp-content/uploads/2023/10/Fumika-Mohri_CV2023.pdf",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "室內樂與協奏合作對象包括 András Schiff、今井信子、Tabea Zimmermann、堤剛等。",
+      "src": "https://eu-japanfest.org/meet-up/wp-content/uploads/2023/10/Fumika-Mohri_CV2023.pdf",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "她錄下 Saint-Georges 小提琴協奏曲（Op. 2 與 Op. 7），Naxos 發行，Michael Halász 指揮 Pardubice 捷克室內愛樂。",
+      "src": "https://classical.music.apple.com/ae/artist/1686437095",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "2015 年獲帕格尼尼國際小提琴大賽第二名與伊莉莎白女王大賽第六名。",
+      "src": "https://eu-japanfest.org/meet-up/wp-content/uploads/2023/10/Fumika-Mohri_CV2023.pdf",
+      "src2": "https://www.concoursmontreal.ca/en/competitors/fumika-mohri/",
+      "from": "new"
+     },
+     {
+      "f": "2019 年獲蒙特婁國際音樂大賽第三名。",
+      "src": "https://www.concoursmontreal.ca/en/competitors/fumika-mohri/",
+      "src2": "https://eu-japanfest.org/meet-up/wp-content/uploads/2023/10/Fumika-Mohri_CV2023.pdf",
+      "from": "new"
+     },
+     {
+      "f": "曾與東京交響樂團、布魯塞爾愛樂、Kremerata Baltica 等合作。",
+      "src": "https://eu-japanfest.org/meet-up/wp-content/uploads/2023/10/Fumika-Mohri_CV2023.pdf",
+      "src2": "https://www.concoursmontreal.ca/en/competitors/fumika-mohri/",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 4,
+  "failedFetches": 2,
+  "status": "thin",
+  "notes": "日文漢字名未查到，保留拉丁拼法；師長漢字為本層推定，寫作請用拉丁原名。1994 年生於日本、2012 首爾國際音樂大賽首獎（最年輕且首位日本首獎）僅官方 CV，單源。apple 頁僅搜尋結果。"
+ },
+ {
+  "key": "malcolm sargent",
+  "name": "Malcolm Sargent",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "英國指揮 Sir Malcolm Sargent 1895 年生於肯特郡 Ashford，1967 年過世。",
+      "src": "https://en.wikipedia.org/wiki/Malcolm_Sargent",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/sir-malcolm-sargent",
+      "from": "new"
+     },
+     {
+      "f": "父親是煤商職員兼業餘管風琴手；他在 Stamford 學校拿獎學金，後隨彼得伯勒主教座堂管風琴師學藝，16 歲取得皇家管風琴師學院文憑。",
+      "src": "https://en.wikipedia.org/wiki/Malcolm_Sargent",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "1921 年 Henry Wood 邀他寫曲並親自首演，讓他同年在倫敦 Proms 登台，之後他放棄作曲專心指揮。",
+      "src": "https://en.wikipedia.org/wiki/Malcolm_Sargent",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他以合唱指揮見長，Toscanini、Beecham 等人視他為世上最好的合唱指揮。",
+      "src": "https://en.wikipedia.org/wiki/Malcolm_Sargent",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他長期推廣英國作曲家，錄製的 Gilbert and Sullivan 喜歌劇為幾代樂迷熟知。",
+      "src": "https://en.wikipedia.org/wiki/Malcolm_Sargent",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "兩次大戰之間他在皇家亞伯特音樂廳指揮扮裝演出的《Hiawatha》，這些熱門演季讓這位年輕指揮成名。",
+      "src": "https://www.classical-music.com/features/works/the-song-of-hiawatha-how-the-cantata-trilogy-made-samuel-coleridge-taylor-a-household-name/",
+      "src2": "https://en.wikipedia.org/wiki/Malcolm_Sargent",
+      "from": "new"
+     },
+     {
+      "f": "他指揮 Philharmonia 管弦樂團與皇家合唱協會錄下《Hiawatha's Wedding Feast》（男高音 Richard Lewis）。",
+      "src": "https://www.warnerclassics.com/release/coleridge-taylor-hiawathas-wedding-feast-op-30-no-1",
+      "src2": "https://musicweb-international.com/classrev/2014/Jan14/ColeridgeT_Hiawatha_HTGCD249.htm",
+      "from": "new"
+     },
+     {
+      "f": "他長年任 BBC Proms 首席指揮直到去世，外號「Flash Harry」，是英國大眾最熟悉的指揮之一。",
+      "src": "https://en.wikipedia.org/wiki/Malcolm_Sargent",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/sir-malcolm-sargent",
+      "from": "new"
+     },
+     {
+      "f": "1936 年一次訪談質疑樂團樂手的終身職權利，此後與許多樂手關係緊張。",
+      "src": "https://en.wikipedia.org/wiki/Malcolm_Sargent",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "二戰爆發時他婉拒澳洲的音樂總監職位返英，以音樂鼓舞士氣。",
+      "src": "https://en.wikipedia.org/wiki/Malcolm_Sargent",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 5,
+  "failedFetches": 0,
+  "status": "full",
+  "notes": "Proms 起年維基 1947、encyclopedia 1948，未寫。Philharmonia 版錄音年 MusicWeb 寫 1962、Warner 封面寫 1961；1930 年首錄僅 Warner 頁（單源）。"
+ },
+ {
+  "key": "paul freeman",
+  "name": "Paul Freeman",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "美國非裔指揮 Paul Freeman 1936 年 1 月 2 日生於維吉尼亞州 Richmond，2015 年 7 月 21 日在加拿大 Victoria 過世，享年 79 歲。",
+      "src": "https://en.wikipedia.org/wiki/Paul_Freeman_(conductor)",
+      "src2": "https://chicagoclassicalreview.com/?p=28534",
+      "from": "new"
+     },
+     {
+      "f": "他在 Eastman 音樂院取得學士到博士學位，獲 Fulbright 獎學金赴柏林學習，後隨 Pierre Monteux 學指揮。",
+      "src": "https://en.wikipedia.org/wiki/Paul_Freeman_(conductor)",
+      "src2": "https://chicagosinfonietta.org/about/paul-freeman/",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1970 年代他為 Columbia 製作九張 LP 的黑人作曲家系列，回溯 1750 年以來的黑人交響作曲家。",
+      "src": "https://chicagosinfonietta.org/about/paul-freeman/",
+      "src2": "https://chicagoclassicalreview.com/?p=28534",
+      "from": "new"
+     },
+     {
+      "f": "之後他與 Chicago Sinfonietta 在 Cedille 廠牌推出三卷 African Heritage Symphonic Series，延續這項工作。",
+      "src": "https://chicagosinfonietta.org/about/paul-freeman/",
+      "src2": "https://chicagoclassicalreview.com/?p=28534",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1987 年創立 Chicago Sinfonietta，讓黑人、拉丁裔等少數族裔樂手有演出機會，領導 24 年至 2011 年退休。",
+      "src": "https://chicagoclassicalreview.com/?p=28534",
+      "src2": "https://chicagosinfonietta.org/about/paul-freeman/",
+      "from": "new"
+     },
+     {
+      "f": "芝加哥樂評媒體認為他最持久的遺產是推廣黑人作曲家的音樂。",
+      "src": "https://chicagoclassicalreview.com/?p=28534",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他歷任達拉斯、底特律交響樂團副指揮、加拿大 Victoria 交響樂團與捷克國家交響樂團音樂總監。",
+      "src": "https://en.wikipedia.org/wiki/Paul_Freeman_(conductor)",
+      "src2": "https://chicagosinfonietta.org/about/paul-freeman/",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 3,
+  "failedFetches": 2,
+  "status": "full",
+  "notes": "卡池的 Nunes Garcia《安魂曲》是否屬 Columbia 系列未能查證（系列頁 404），寫作勿直接寫它是系列一輯。Victoria 任期迄年 1988／1989 不一。樂團「最多元」與 Fanfare 評語未收。"
+ }
+]

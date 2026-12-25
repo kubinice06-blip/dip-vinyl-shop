@@ -74,7 +74,7 @@
   .artist-intro-close { position: absolute; top: 0; right: 0; width: 48px; height: 48px; background: none; border: none; font-size: 18px; cursor: pointer; color: var(--gray, #666); line-height: 1; padding: 0; }
   .artist-intro-label { font-size: 12px; color: var(--gray, #666); letter-spacing: 0.1em; margin-bottom: 14px; }
   .artist-intro-name { font-size: 17px; font-weight: 700; line-height: 1.5; }
-  .artist-intro-text { font-size: 15px; line-height: 1.9; text-align: left; padding: 14px; border: 1px solid var(--line, #ddd); margin-top: 14px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }     /* 字多時只捲這一塊，關閉鈕不會捲不見 */
+  .artist-intro-text { font-family: var(--read, inherit); letter-spacing: 0; font-size: 15px; line-height: 1.9; text-align: left; padding: 14px; border: 1px solid var(--line, #ddd); margin-top: 14px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }     /* 字多時只捲這一塊，關閉鈕不會捲不見 */
   `;
   const style = document.createElement('style');
   style.textContent = css;
