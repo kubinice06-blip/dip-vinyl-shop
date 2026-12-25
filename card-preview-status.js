@@ -334,7 +334,7 @@ window.DipPreviewStatus = Object.freeze({
   "三上寛|1972／コンサートライブ零狐徒": "unavailable",
   "oscar peterson|blues etude": "unavailable",
   "j・a・シーザー|田園に死す": "unavailable",
-  "the mystery kindaichi band|金田一耕助の冒険": "unavailable",
+  "the mystery kindaichi band|金田一耕助の冒険": "youtube",
   "toshinori kondo - dj krush|記憶 ki-oku": "youtube",
   "cedar walton|a night at boomers, vol. 1": "unavailable",
   "fats waller|the joint is jumpin'": "unavailable",

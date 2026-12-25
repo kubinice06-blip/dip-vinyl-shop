@@ -1543,3 +1543,15 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - 收下的特例：Metallica 黑色專輯連到 2021 重製套裝（原盤 12 首在最前面，目前手上的單張版 ID 都沒有市場）；林生祥《大地書房》連到 2025 重新混音版（審核認定是同一批錄音再混音；有沒有 2010 原版上架沒有另外查）。
 - **已下架的舊 ID**：MB 只給得出沒有市場的編號、還沒補上的卡，併進 `sp-search-priority.json`，等有 API 額度那天優先查。
 
+## 12-25 店主點名：The Mystery Kindaichi Band《金田一耕助の冒険》（1977）「很確定 Spotify Apple Music 有」
+
+- **查到的**：兩個平台上叫《金田一耕助の冒険》的，是 1979 年同名電影的原聲帶（センチメンタル・シティ・ロマンス＋村岡雄治，9 首，
+  Spotify `5IZS399gDp5NR05L1HhaWM`、Apple `1701377706`），跟這張 1977 年 King Records 的爵士放克專輯沒有關係，**不接**。
+- **1977 這張沒查到**：
+  - Spotify API（`sp-q.mjs`，TW／JP／US／GB／FR，團名、英日文盤名、曲名、羽田健太郎、WEWANTSOUNDS 廠牌）全部沒有。
+  - Spotify 上有兩份以這張命名的公開播放清單（`3C8JIsrZoCCYNjmXmyT2GE` 有 522 人收藏、`3UshqhNCtksTtAQ28h7QsP`），
+    API 顯示裡面的歌全是使用者自己的本機檔案（`is_local`，沒有曲目 ID），別人點了不能播。
+  - Apple Music 網頁搜尋 JP／TW／US／GB／FR、Deezer 都沒有。
+- **處理**：掛 YouTube 整張上傳當試聽（`F8HgoZboml4`，42:55，1977 原盤長度；不用 73 分鐘那支，那是 2000 年增曲版）。索引 880 → 881 張。
+- 店主若貼得出專輯連結，再直接接上。
+
