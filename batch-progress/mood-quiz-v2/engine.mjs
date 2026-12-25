@@ -2,8 +2,6 @@
 export const makeEngine = D => {
   const M = D.moods, nM = M.length, S4 = 1.2;
   const P = D.q.map(q => M.map((_, m) => { const s = q.p.reduce((t, r) => t + r[m], 0); return q.p.map(r => (r[m] + S4) / (s + 4 * S4)); }));
-  const avg = P.map(T => [0, 1, 2, 3].map(o => T.reduce((t, r) => t + r[o], 0) / nM));
-  const lift = (q, o, m) => Math.log(P[q][m][o] / avg[q][o]);      // 這個答案有多像「這種心情的人才會選的」
   const post = A => { const s = M.map((_, m) => A.reduce((t, [q, o]) => t + Math.log(P[q][m][o]), 0)), mx = Math.max(...s), e = s.map(x => Math.exp(x - mx)), z = e.reduce((a, b) => a + b); return e.map(x => x / z); };
   const H = p => -p.reduce((t, x) => t + (x > 1e-9 ? x * Math.log(x) : 0), 0);
   const top = (q, o) => { const c = M.map((_, m) => P[q][m][o]); return c.indexOf(Math.max(...c)); };
@@ -20,5 +18,6 @@ export const makeEngine = D => {
     const C = (mx < D.flat ? ['balance', by[0], by[1]] : by.slice(0, 3)).map(at), L = C.map(L => L.filter(x => !recent.includes(x.id))).find(L => L.length) || C[0], x = L[n % L.length];
     return { p, ...x, flat: x.k === 'balance', m: M.findIndex(m => m.id === x.k) };
   };
-  return { P, post, next, top, read };
+  const tell = (c, t) => c.s + (t === 'G' ? c.g : c.n);      // 牌那一段：先講封面，再講那件事；好事另外一句
+  return { P, post, next, top, read, tell };
 };

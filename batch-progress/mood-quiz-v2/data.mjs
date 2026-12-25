@@ -15,5 +15,6 @@ const read = {}; let cur; for (const l of lines('read.txt')) { if (l[0] === '@')
 for (const m of [...MS, 'balance']) for (const [t] of last.o) if (!read[m]?.some(x => x.t === t)) throw new Error('沒有配滿 ' + m + ' ' + t);
 for (const m in read) for (const x of read[m]) if (x.p.length !== 2 || !x.out || !x.say || !last.o.some(o => o[0] === x.t)) throw new Error('這份少一塊 ' + m + ' ' + x.say);
 const fx = J('albums.json');
-const cards = lines('cards.txt').map(l => { const [i, m, t] = l.split('|'), f = fx[i]; return { i: +i, m, t, a: f.a, b: f.b, y: f.y, cover: f.cover }; });
+/* 牌：編號|心情|封面上有什麼|那件事|那件事是好事的時候 */
+const cards = lines('cards.txt').map(l => { const [i, m, s, n, g] = l.split('|'), f = fx[i]; if (!g) throw new Error('這張牌少一塊 ' + i); return { i: +i, m, s, n, g, a: f.a, b: f.b, y: f.y, cover: f.cover }; });
 export const data = { q, twin: TW.map(g => g.map(k => id[k]).filter(i => i != null)).filter(g => g.length > 1), moods: MS.map(m => ({ id: m, c: COLOR[m] })), last, read, cards, flat: .2 };

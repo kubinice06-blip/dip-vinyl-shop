@@ -7,7 +7,8 @@
 <meta name="claude:search" content="五題的心理測驗小遊戲，憑直覺選，選完依心情抽一張牌，牌面是唱片封面，照你選的答案解讀，講出你心裡那句話。往下是全部的解題，覺得不中的點一下就標起來。黑底星空、像素字、奶油色牌框。">
 <style>
 @font-face{font-family:'Cubic 11';src:url(px.woff2) format('woff2');font-display:swap}
-:root{color-scheme:dark;--bg:#060609;--ink:#e9e2c8;--dim:#b5ab8a;--line:#5f5439;--low:#17151b;--hot:#ffd166;--dark:#17130a;--px:'Cubic 11','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;--sans:'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif}
+@font-face{font-family:'Dip Sans';src:url(read.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--bg:#060609;--ink:#e9e2c8;--dim:#b5ab8a;--line:#5f5439;--low:#17151b;--hot:#ffd166;--dark:#17130a;--px:'Cubic 11','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;--sans:'Dip Sans','PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}
@@ -57,7 +58,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 #in{margin-top:2px;font:400 17px/1.5 var(--px);color:var(--dim);text-align:center}
 #mean{font:400 clamp(30px,8vw,40px)/1.25 var(--px);color:#fff3c8;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
 @supports(width:1cqw){#tell{container-type:inline-size}#mean{font-size:min(clamp(30px,8vw,40px),calc(100cqw/var(--n,9)/1.09))}} /* 像素字一格是 1.083 個字寬；最長那段放得進一行，句號才不會掉到下一行 */
-#say{margin-top:18px;display:grid;gap:14px;font:400 19px/1.78 var(--px);color:var(--ink)}
+#say{margin-top:20px;display:grid;gap:14px;font:400 16px/1.85 var(--sans);color:#f1ebd6}
 .go2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .go2 button{min-height:52px;font:400 18px/1 var(--px);border:2px solid var(--line)}
 .go2 button:first-child{background:#fff3c8;color:var(--dark);border-color:#fff3c8}
@@ -207,7 +208,7 @@ const line = t => `「${t}」`, para = L => L.map(t => `<p>${esc(t)}</p>`).join(
 function read(c) {
   got = c; usedC = [...usedC.filter(i => i !== c.i), c.i].slice(-Math.floor(D.cards.length * .6)); store.set('mt-used4', usedC);
   $('big').innerHTML = face(c); $('by').textContent = `${c.a}《${c.b}》`; $('out').textContent = `嘴巴上說${line(R.out)}`; $('mean').textContent = line(R.say); $('mean').style.setProperty('--n', Math.max(...line(R.say).split(/(?<=[，。？])(?!」)/).map(x => x.length)));
-  $('say').innerHTML = para([...R.p, c.t]); $('rest').hidden = true; $('other').hidden = hand.length < 2; flagOf(); show('res'); $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); scrollTo({ top: 0 });
+  $('say').innerHTML = para([...R.p, E.tell(c, R.t)]); $('rest').hidden = true; $('other').hidden = hand.length < 2; flagOf(); show('res'); $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); scrollTo({ top: 0 });
 }
 $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); if (A.length === 4) kind = D.last.o[+b.dataset.o][0]; else { A.push([cur, +b.dataset.o]); trail.push(cur); asked = [...asked.filter(i => i !== cur), cur].slice(-24); store.set('mt-asked3', asked); } back($('one').firstElementChild, lit()); setTimeout(() => { if (kind) return deal(); if (A.length < 4) cur = E.next(A, asked); ask(); }, 420); });
 $('skip').onclick = () => { if (busy) return; asked = [...asked.filter(i => i !== cur), cur].slice(-24); cur = E.next(A, asked, cur); ask(); };
@@ -220,12 +221,12 @@ $('other').onclick = () => { $('rest').innerHTML = hand.filter(c => c !== got).m
 let S = store.get('mt-marks5', {});
 const LAST = Object.fromEntries(D.last.o), NAME = { flame: '有衝勁的', restless: '煩的', still: '平靜的', lowtide: '沒力氣的', seeker: '想找新東西的', anchor: '想安穩的', hermit: '想一個人的', crowd: '想找人的', keeper: '什麼都要顧好的', drift: '放空的', balance: '還好的' };
 const QS = [{ id: 'last', q: D.last.q, o: D.last.o.map(x => x[1]) }, ...D.q], SAY = Object.entries(D.read).map(([k, L]) => [k, L.map((x, i) => ({ id: k + i, ...x }))]);
-const name = { ...Object.fromEntries(D.cards.map(c => ['c' + c.i, `牌：《${c.b}》${c.t}`])), ...Object.fromEntries(SAY.flatMap(([, L]) => L.map(x => ['s' + x.id, `解題：「${x.say}」${x.p.join('')}`]))), ...Object.fromEntries(QS.flatMap(q => [['q' + q.id, `整題：${q.q}`], ...q.o.map((o, i) => ['o' + q.id + i, `選項：${o}（${q.q}）`])])) };
+const name = { ...Object.fromEntries(D.cards.map(c => ['c' + c.i, `牌：《${c.b}》${c.s}${c.n}（好事：${c.g}）`])), ...Object.fromEntries(SAY.flatMap(([, L]) => L.map(x => ['s' + x.id, `解題：「${x.say}」${x.p.join('')}`]))), ...Object.fromEntries(QS.flatMap(q => [['q' + q.id, `整題：${q.q}`], ...q.o.map((o, i) => ['o' + q.id + i, `選項：${o}（${q.q}）`])])) };
 const btn = (id, t, keep) => `<button type="button" class="flag" data-id="${id}" data-t="${esc(t)}"${keep ? ' data-keep' : ''} aria-pressed="${!!S[id]}">${S[id] && !keep ? '要換' : esc(t)}</button>`;
 const ask4 = q => `<li class="t"><div class="q2"><h3>${esc(q.q)}</h3>${btn('q' + q.id, '整題換掉')}</div><div class="chips">${q.o.map((o, i) => btn('o' + q.id + i, o, 1)).join('')}</div></li>`;
 const unit = x => `<li class="t"><p class="lip">選「${esc(LAST[x.t])}」的人，嘴巴上說${esc(line(x.out))}，心裡那句是</p><h3>${esc(line(x.say))}</h3>${para(x.p)}${btn('s' + x.id, '換掉')}</li>`;
-const pair = ({ was, card, id }) => { const c = D.cards.find(x => x.i === card), k = id.replace(/\d+$/, ''), x = D.read[k][+id.slice(k.length)]; return `<div class="vs"><div class="was"><small>以前　${esc(c.a)}《${esc(c.b)}》</small><b>${esc(line(was.say))}</b><p>${esc(was.text)}</p></div><div><small>現在　你剛剛想的那件事，嘴巴上說${esc(line(x.out))}，心裡那句是</small><b>${esc(line(x.say))}</b>${para([...x.p, c.t])}</div></div>`; };
-const paint = () => { $('vs').innerHTML = D.vs.map(pair).join(''); $('ls').innerHTML = SAY.map(([k, L]) => `<details><summary>${NAME[k]}，${L.length} 段</summary><ul class="list">${L.map(unit).join('')}</ul></details>`).join(''); $('la').innerHTML = D.cards.map(c => `<li><img src="c/${c.i}.jpg" alt="" loading="lazy"><div><h3>${esc(c.a)}《${esc(c.b)}》</h3><p>${esc(c.t)}</p>${btn('c' + c.i, '換掉')}</div></li>`).join(''); $('lq').innerHTML = QS.map(ask4).join(''); };
+const pair = ({ was, card, id }) => { const c = D.cards.find(x => x.i === card), k = id.replace(/\d+$/, ''), x = D.read[k][+id.slice(k.length)]; return `<div class="vs"><div class="was"><small>以前　${esc(c.a)}《${esc(c.b)}》</small><b>${esc(line(was.say))}</b><p>${esc(was.text)}</p></div><div><small>現在　你剛剛想的那件事，嘴巴上說${esc(line(x.out))}，心裡那句是</small><b>${esc(line(x.say))}</b>${para([...x.p, E.tell(c, x.t)])}</div></div>`; };
+const paint = () => { $('vs').innerHTML = D.vs.map(pair).join(''); $('ls').innerHTML = SAY.map(([k, L]) => `<details><summary>${NAME[k]}，${L.length} 段</summary><ul class="list">${L.map(unit).join('')}</ul></details>`).join(''); $('la').innerHTML = D.cards.map(c => `<li><img src="c/${c.i}.jpg" alt="" loading="lazy"><div><h3>${esc(c.a)}《${esc(c.b)}》</h3><p>${esc(c.s)}${esc(c.n)}</p><p class="lip">是好事的時候：${esc(c.g)}</p>${btn('c' + c.i, '換掉')}</div></li>`).join(''); $('lq').innerHTML = QS.map(ask4).join(''); };
 const stat = () => { const n = Object.keys(S).length; $('bar').hidden = !n; $('stat').textContent = `標了 ${n} 個`; };
 const flagOf = () => { if (!got) return; const id = 's' + R.id; $('flag').dataset.id = id; $('flag').setAttribute('aria-pressed', String(!!S[id])); $('flag').textContent = S[id] ? '標起來了' : '這段不像我'; };
 document.addEventListener('click', e => { const b = e.target.closest('.flag'); if (!b) return; const id = b.dataset.id; if (S[id]) delete S[id]; else S[id] = 1; store.set('mt-marks5', S); for (const x of document.querySelectorAll(`.list .flag[data-id="${CSS.escape(id)}"]`)) { x.setAttribute('aria-pressed', String(!!S[id])); if (!('keep' in x.dataset)) x.textContent = S[id] ? '要換' : x.dataset.t; } flagOf(); stat(); });
