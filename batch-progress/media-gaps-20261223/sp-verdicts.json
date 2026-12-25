@@ -1315,10 +1315,6 @@
   "verdict": "accept",
   "reason": "15 首就是 1993 年原盤曲目，Spotify 把它誤標成合輯。｜反方：15 首就是 1993 原盤的完整曲目，和 Deezer 官方版一致，被標合輯只是再版分類。"
  },
- "cover6:creedence clearwater revival|creedence clearwater revival": {
-  "verdict": "reject",
-  "reason": "reject：這個 40 週年版的 ID 已沒有任何可播市場，應改用可播的 Expanded Edition（7oIftk0P8cViwNpNEdCYl2）。"
- },
  "cover6:téléphone|au cœur de la nuit": {
   "verdict": "accept",
   "reason": "同一張專輯的 2015 重製版，曲目與 1980 年原盤一致。｜反方：2015 重製版，13 軌曲序與 1980 年 10 月原版 12 吋（13 軌）一致。"
@@ -1338,10 +1334,6 @@
  "cover6:paul chambers|paul chambers quintet": {
   "verdict": "reject",
   "reason": "unsure：專輯相同，但此 ID 可播市場為 0、不在藝人作品列，是已被取代的舊 ID，應改查 3YjDsVQMm9N0u2A0uUCiyb；另外 w1 已套用的連結中也有 167 筆是 0 市場 ID。"
- },
- "cover6:erik truffaz|face à face": {
-  "verdict": "reject",
-  "reason": "unsure：這就是 2006 年的雙 CD 現場專輯本身，但此 ID 可播市場為 0（已被取代的舊 ID），要另找現行版本。"
  },
  "cover6:秋本奈緒美|rolling 80's": {
   "verdict": "accept",
@@ -3878,11 +3870,6 @@
   "reason": "Bakufu Slump 即爆風スランプ，1988 年《HIGHLANDER》12 軌含〈ハイランダー〉〈Runner〉，是同一張。｜反方：Bakufu Slump 就是爆風スランプ，1988 年《HIGHLANDER》12 軌含〈Runner〉，是原錄音室專輯。",
   "rules": "sp3"
  },
- "cover6:f.u.s.e.|dimension intrusion": {
-  "verdict": "reject",
-  "reason": "reject：25 週年版把原盤第 6 軌〈Train-Trac.1〉換成〈Downbeat〉，又插入〈Time Stop〉，與 1993 年原版 13 軌不符；Spotify 另有曲序逐軌相符的 30 週年版（1uxzaoVDhJ2V88RpGMo0hm）。",
-  "rules": "sp3"
- },
  "cover6:los saicos|¡demolición! the complete recordings": {
   "verdict": "accept",
   "reason": "卡片本身就是這張 2010 年 12 軌全錄音合輯，Spotify 版本同名、同年、內容相同。｜反方：卡片本身就是這張 2010 年全集，12 軌正是六張 1965 到 1966 年單曲的全部歌曲，是同一張。",
@@ -5545,10 +5532,6 @@
  "cover6:buddy holly|buddy holly": {
   "verdict": "accept",
   "reason": "前 12 軌正是 1958 年同名專輯的原曲序，後面是加收曲。｜反方：前十二軌和 1958 年 Coral 原盤曲序完全一致，後五首是加曲。"
- },
- "cover6:raison d'être|prospectus i": {
-  "verdict": "reject",
-  "reason": "Redux 是首張專輯的重製擴充版，前段是原專輯曲目，後段是同時期的加收曲。｜反方：《Prospectus I (Redux)》是 2012 年重錄、2013 年發行的版本（這張被重錄過三次），不是 1993 年的原始錄音。"
  },
  "cover6:sunn o)))|3:flight of the behemoth": {
   "verdict": "accept",
@@ -8128,10 +8111,6 @@
   "verdict": "accept",
   "reason": "同一張 1974 年《E Langonned》，曲目吻合，只是標題省略括號譯名。｜反方：前 12 軌與 1974 年原專輯曲序完全一致，後 4 軌是加收曲，屬同一張專輯的加曲再版。"
  },
- "cover6:kenny drew|new faces - new sounds, introducing the kenny drew trio": {
-  "verdict": "reject",
-  "reason": "reject：這是以 Howard McGhee 為主的二合一合輯，一半曲目是 McGhee 的錄音，不是 Kenny Drew Trio 原本那張 10 吋專輯。"
- },
  "cover6:urszula dudziak|urszula": {
   "verdict": "accept",
   "reason": "同為 1975 年專輯，Spotify 以藝人名當標題（波蘭版題名），開場曲就是〈Papaya〉，是同一張。｜反方：10 軌、以〈Papaya〉開場、兩面各五首，就是 1975 年 Arista《Urszula》的數位版，只是盤名改用藝人全名；與試聽審查已認定的 Apple 版曲目完全相同。"
@@ -8155,10 +8134,6 @@
  "cover6:ida haendel|sibelius: violin concerto": {
   "verdict": "reject",
   "reason": "reject：這是收了四首協奏曲的現場錄音，不是 1976 年的西貝流士協奏曲錄音室版。"
- },
- "cover6:johnny winter|guitar slinger": {
-  "verdict": "reject",
-  "reason": "reject：這是 4 軌的 EP《Gangster Guitars》，不是 1984 年的《Guitar Slinger》。"
  },
  "cover6:wings|red rose speedway": {
   "verdict": "accept",
@@ -8264,10 +8239,6 @@
   "verdict": "reject",
   "reason": "reject：Spotify 是器樂精選 Instrumental Classics，卡片是人聲精選 Vocal Classics，不同合輯。"
  },
- "cover6:the dave brubeck quartet|jazz impressions of eurasia": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是 1964 年《Jazz Impressions of Japan》，不是 1958 年的《Eurasia》。"
- },
  "cover6:radio futura|la ley del desierto, la ley del mar": {
   "verdict": "accept",
   "reason": "同一張 1984 年專輯，盤名只取前半，曲目（Tormenta de arena、Semilla negra 等）一致並加收一首器樂版。｜反方：1984-04-20 發行的 12 軌與原版黑膠 Ariola I-206131 曲序完全一致（含 Escuela de calor 器樂版），只是盤名縮寫。"
@@ -8287,10 +8258,6 @@
  "cover6:artur schnabel|the complete schubert recordings": {
   "verdict": "accept",
   "reason": "51 軌、1932–1950 年錄音，與卡片簡介所述 51 軌的 Schnabel 舒伯特全集完全吻合。｜反方：51 軌，曲序與卡片所釘的 Music & Arts CD-1175 五片裝一致，標題也對得上「Complete Schubert Recordings 1932-1950」；Spotify 標成合輯，但卡片本身就是這套合輯。"
- },
- "cover6:martyn bates|the return of the quiet": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是《Letters Written》與《The Return of the Quiet》二合一，依二合一不釘口徑不收。"
  },
  "cover6:chavela vargas|noche bohemia": {
   "verdict": "reject",
@@ -8339,10 +8306,6 @@
  "cover6:stefon harris|african tarantella: dances with duke": {
   "verdict": "accept",
   "reason": "同一張 2006 年 Blue Note 專輯，8 首艾靈頓組曲改編一致，只少副標。｜反方：2006 年 Blue Note 原盤，8 軌曲序一致，只少了副標 Dances With Duke。"
- },
- "cover6:the bar-kays|gotta groove": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是《Black Rock》與《Gotta Groove》二合一合輯，依二合一不釘口徑不收。"
  },
  "cover6:giuliano carmignola|vivaldi: late violin concertos": {
   "verdict": "reject",
@@ -8492,10 +8455,6 @@
   "verdict": "accept",
   "reason": "Blue Note 1516 原盤十首一致。｜反方：BLP 1516 原盤 10 軌一致，原本就是現場盤。"
  },
- "cover6:joe tex|buying a book": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是《Happy Soul》與《Buying a Book》二合一重發，依例二合一不採。"
- },
  "cover6:rudolf firkušný|janáček: on an overgrown path / in the mists (dg 1971)": {
   "verdict": "reject",
   "reason": "reject：這個盤名正是 Firkušný 1989/90 年為 RCA 的重錄（1990 首發），不是卡片指定的 DG 1971 錄音。"
@@ -8543,10 +8502,6 @@
  "cover6:the incredible string band|wee tam and the big huge": {
   "verdict": "reject",
   "reason": "reject：Spotify 只有雙專輯後半的《The Big Huge》，缺了《Wee Tam》。"
- },
- "cover6:shelly manne|shelly manne & his men at the black hawk, vol. 1": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是另一張《Play Checkmate》，不是 Black Hawk 現場第一卷。"
  },
  "cover6:rufus|rufusized": {
   "verdict": "reject",
@@ -9290,10 +9245,6 @@
   "verdict": "reject",
   "reason": "reject：Spotify 是 1959 年 Argo 專輯《James Moody》，不是 1951 年弦樂伴奏錄音。"
  },
- "cover6:fats domino|this is fats domino!": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是 1963 年 ABC 時期的《Here Comes Fats Domino》，是另一張專輯。"
- },
  "cover6:béla bartók|bartók at the piano": {
   "verdict": "reject",
   "reason": "reject：Spotify 是當代鋼琴家演奏的巴爾托克鋼琴作品集，不是巴爾托克本人 1920–1945 年的演奏錄音。"
@@ -9541,10 +9492,6 @@
  "cover6:日野皓正|hi-nology": {
   "verdict": "accept",
   "reason": "同名、4 首曲目一致，發行日 1969-10-25 即原盤日期，「1969 Live」只是標明原盤為現場錄音。｜反方：這是日本コロムビア 官方數位化 TAKT 時期九張裡的那張，1969-10-25 就是原盤發行日、4 首相同；「1969 Live」只是廠牌的標示，Spotify 上也沒有別的版本。"
- },
- "cover6:glenn miller|the complete glenn miller 1938-1942": {
-  "verdict": "reject",
-  "reason": "reject：這是 23 首的 1940 年單年選集，不是 1938–1942 全集。"
  },
  "cover6:andré previn|tchaikovsky: the sleeping beauty": {
   "verdict": "reject",
@@ -10000,10 +9947,6 @@
   "verdict": "reject",
   "reason": "reject：Spotify 是 1995 年的作品全集合輯，不是 1989 年的《True Till Death》7 吋 EP。"
  },
- "cover6:ahmad jamal|ahmad jamal at the blackhawk": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是 1958 年 Pershing 俱樂部現場錄音，不是 1962 年 Blackhawk 的現場專輯。"
- },
  "cover6:中本マリ|just in time": {
   "verdict": "reject",
   "reason": "reject：Spotify 是 1978 年的《Just Fine》，曲目裡也沒有〈Just in Time〉，和 1975 年的《Just in Time》不是同一張。"
@@ -10075,10 +10018,6 @@
  "cover6:rivermaya|rivermaya": {
   "verdict": "reject",
   "reason": "reject：Spotify 為 2002 年現場不插電專輯，非 1994 年首張同名錄音室專輯。"
- },
- "cover6:asin|himig ng pag-ibig": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 為 2007 年《Himig Ng Lahi》且無同名曲，非《Himig Ng Pag-ibig》。"
  },
  "cover6:lennie tristano|new york improvisations": {
   "verdict": "reject",
@@ -10184,10 +10123,6 @@
   "verdict": "reject",
   "reason": "reject：盤名與年份都不同：Spotify 是 1978 年的《Teresa Carpio & Lam》，不是 1983 年這張。"
  },
- "cover6:gloria gaynor|experience gloria gaynor": {
-  "verdict": "reject",
-  "reason": "reject：《I Am Gloria Gaynor》是另一張專輯，不是 1975 年的《Experience Gloria Gaynor》。"
- },
  "cover6:györgy kurtág|játékok": {
   "verdict": "accept",
   "reason": "就是 1997 年 ECM 的 Kurtág 夫婦《Játékok》（夾 Bach 改編曲），34 軌與卡片試聽同一張。｜反方：這是 1997-08-11 ECM 庫爾塔格夫婦錄的原版：選自《Játékok》的小品之間穿插巴赫改編曲，34 軌，曲序與原盤一致；先前被退的 2006 年、2025 年版是別次錄音。"
@@ -10203,10 +10138,6 @@
  "cover6:paavo berglund|sibelius: the symphonies": {
   "verdict": "reject",
   "reason": "reject：卡片是 1997 年與歐洲室內樂團的交響曲全集（試聽 23 軌）；這張另收交響詩，共 32 軌，是另一套錄音。"
- },
- "cover6:memphis slim|memphis slim, u.s.a.": {
-  "verdict": "reject",
-  "reason": "reject：這是倫敦現場專輯，不是 1961 年的《Memphis Slim, U.S.A.》。"
  },
  "cover6:little richard|little richard": {
   "verdict": "reject",
@@ -10231,10 +10162,6 @@
  "cover6:光田康典|xenogears original soundtrack": {
   "verdict": "reject",
   "reason": "reject：這是《Final Fantasy X》原聲，不是《Xenogears》。"
- },
- "cover6:coleman hawkins|at ease with coleman hawkins": {
-  "verdict": "reject",
-  "reason": "reject：這是 1943–45 年錄音的合輯，不是 1960 年的《At Ease with Coleman Hawkins》。"
  },
  "cover6:フランク永井|フランク永井全曲集": {
   "verdict": "reject",
@@ -10307,10 +10234,6 @@
  "cover6:slot machine|slot machine": {
   "verdict": "reject",
   "reason": "reject：Spotify 是 2013 年的精選輯，不是 2004 年的同名首張專輯。"
- },
- "cover6:fats domino|rock and rollin' with fats domino": {
-  "verdict": "reject",
-  "reason": "reject：《Fats Domino Swings》是 1959 年另一張熱門曲集，不是 1956 年的《Rock and Rollin' with Fats Domino》。"
  },
  "cover6:eric dolphy|berlin concerts": {
   "verdict": "reject",
@@ -10424,10 +10347,6 @@
   "verdict": "reject",
   "reason": "reject：這是 Cordero 的加勒比協奏曲，不是羅德利哥《阿蘭輝茲協奏曲》。"
  },
- "cover6:bud powell|the amazing bud powell, volume one": {
-  "verdict": "reject",
-  "reason": "reject：這是 Verve 時期的精選合輯，不是 1956 年 Blue Note 的《The Amazing Bud Powell, Vol. 1》。"
- },
  "cover6:amadeus quartet|schubert: string quintet": {
   "verdict": "reject",
   "reason": "reject：這是貝多芬弦樂四重奏全集，不是舒伯特弦樂五重奏。"
@@ -10516,10 +10435,6 @@
   "verdict": "accept",
   "reason": "1970 年 King 原盤全名就是《I Need Help (Live On Stage)》，11 軌相同，卡片試聽也用同一張。｜反方：1970 年 King 原盤的全名就是《I Need Help (Live On Stage)》，11 首曲目相符，不是另出的現場版；卡片的 Apple 試聽也是這張。"
  },
- "cover6:the bar-kays|black rock": {
-  "verdict": "reject",
-  "reason": "reject：這是《Black Rock》與《Gotta Groove》二合一合輯，依二合一不收口徑否決（Gotta Groove 卡已同樣否決）。"
- },
  "cover6:the meditations|message from the meditations": {
   "verdict": "accept",
   "reason": "盤名只是截掉團名，9 軌就是 1976 年首張原盤曲序（樂團自家數位再發），試聽審核也認定是同一張。｜反方：九首曲目就是首張專輯的原曲序，時長也像 70 年代原錄音；「Message from」是被截斷的盤名，跟卡片已用的 Apple 試聽是同一個發行。"
@@ -10560,10 +10475,6 @@
   "verdict": "reject",
   "reason": "reject：這是《Clannad 2》與《Dúlamán》22 軌二合一，依二合一不收口徑否決。"
  },
- "cover6:benny goodman|together again!": {
-  "verdict": "reject",
-  "reason": "reject：這是 2022 年發行的現場盤《Alone Together》，不是 1964 年四重奏重聚的《Together Again!》。"
- },
  "cover6:富樫雅彦|スピリチュアル・ネイチャー": {
   "verdict": "reject",
   "reason": "reject：這是 1982 年的《スピリチュアル・モーメンツ》EP，不是 1975 年《スピリチュアル・ネイチャー》。"
@@ -10579,10 +10490,6 @@
  "cover6:biréli lagrène|acoustic moments": {
   "verdict": "reject",
   "reason": "reject：這是 Sylvain Luc 的精選合輯，藝人和專輯都不對。"
- },
- "cover6:martyn bates|letters written": {
-  "verdict": "reject",
-  "reason": "reject：這是《Letters Written》與《The Return of the Quiet》二合一，依二合一不收口徑否決（另一張卡已同樣否決）。"
  },
  "cover6:adam f|colours": {
   "verdict": "reject",
@@ -10639,10 +10546,6 @@
  "cover6:wilhelm kempff|schumann: kreisleriana / fantasie": {
   "verdict": "reject",
   "reason": "reject：Spotify 收的是兒時情景、克萊斯勒魂、森林情景，沒有幻想曲，不是卡片那張 1957 年錄音。"
- },
- "cover6:mina|mina® (1974)": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是 2026 年發行的 1970 年現場錄音，不是 1974 年《Mina®》。"
  },
  "cover6:吉村弘|soundscape 1: surround": {
   "verdict": "accept",
@@ -11031,10 +10934,6 @@
   "verdict": "reject",
   "reason": "reject：Spotify 是布拉姆斯弦樂四重奏與鋼琴五重奏，不是布瑞頓弦樂四重奏。"
  },
- "cover6:desmond dekker|this is desmond dekker": {
-  "verdict": "reject",
-  "reason": "reject：60 軌的 2014 年精選輯，不是 1969 年原專輯。"
- },
  "cover6:richard hickox|vaughan williams: a sea symphony": {
   "verdict": "reject",
   "reason": "reject：2000 年 Hickox 指揮佛漢威廉斯的小品選集，不是 2007 年的《海洋交響曲》錄音。"
@@ -11190,10 +11089,6 @@
  "cover6:梶浦由記|noir original soundtrack i": {
   "verdict": "reject",
   "reason": "reject：Spotify 是《.hack//SIGN》原聲帶，與《NOIR》是不同作品。"
- },
- "cover6:j.j. johnson|the eminent jay jay johnson, volume 1": {
-  "verdict": "reject",
-  "reason": "9 軌是 1953 年 Clifford Brown 那場的 6 首加 3 個替代版，就是 Vol. 1 的 RVG 版，與已通過的 Vol. 2 RVG 版成對。｜反方：Spotify 這張只有 1953 年與 Clifford Brown 那場的 6 首加 3 個替代版，盤名沒有 Vol. 1、年份標 1953；1955 年 12 吋 Vol. 1 原盤應該還收了 1954 年那場的曲目，核心曲目對不上，無法確認是同一張。"
  },
  "cover6:alban berg quartett|mozart: the late string quartets": {
   "verdict": "reject",
@@ -11665,10 +11560,6 @@
  "cover6:dietrich fischer-dieskau|schubert: die schöne müllerin": {
   "verdict": "reject",
   "reason": "reject：Spotify 是舒伯特藝術歌曲精選，不是《美麗的磨坊少女》全曲錄音。"
- },
- "cover6:lou donaldson|midnight sun": {
-  "verdict": "reject",
-  "reason": "reject：《Midnight Creeper》是 1968 年的另一張專輯，不是《Midnight Sun》。"
  },
  "cover6:gonzalo rubalcaba|at montreux": {
   "verdict": "accept",
@@ -12686,10 +12577,6 @@
  "cover6:barry guy / london jazz composers orchestra|ode": {
   "verdict": "accept",
   "reason": "七部完整的 Ode 即 1972 年錄音，1996 為 CD 再版。｜反方：七個部分即 1972 年牛津錄音，對應 1996 年 Intakt 補全版。"
- },
- "cover6:fred cockerham, tommy jarrell & oscar jenkins|down to the cider mill": {
-  "verdict": "reject",
-  "reason": "County 同名原盤的數位再版，曲目為三人合奏內容。｜反方：這是 2004 年另編的同名 CD（CO-CD-2734），十五軌只有六首出自 1968 年原盤，屬選輯。"
  },
  "cover6:fred cockerham, tommy jarrell & oscar jenkins|stay all night... and don't go home": {
   "verdict": "reject",
@@ -14070,10 +13957,6 @@
   "verdict": "accept",
   "reason": "同專輯數位重製版，10首曲目相符。｜反方：數位重製版，十首與 1971 原盤一致。"
  },
- "cover6:lou rawls|lou rawls live!": {
-  "verdict": "reject",
-  "reason": "reject：這是1977年紐約Mark Hellinger劇院現場，不是1966年的Live!。"
- },
  "cover6:james brown|revolution of the mind": {
   "verdict": "accept",
   "reason": "同為1971年阿波羅劇院現場專輯，曲目相符。｜反方：原專輯本來就是 1971 年 Apollo 現場錄音，曲目相符。"
@@ -14129,10 +14012,6 @@
  "cover6:x japan|blue blood": {
   "verdict": "accept",
   "reason": "同專輯重製版，原盤12首相符。｜反方：官方重製版，12 首與 1989 原盤一致。"
- },
- "cover6:galt macdermot|hair: the american tribal love-rock musical": {
-  "verdict": "reject",
-  "reason": "reject：這是2009年新百老匯卡司重錄版，不是1968年原卡司錄音。"
  },
  "cover6:林憶蓮|都市觸覺, part ii: fuir la cité 逃離鋼筋森林": {
   "verdict": "accept",
@@ -15985,11 +15864,6 @@
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
   "rules": "main-1225"
  },
- "cover6:mose allison|the mose chronicles - live in london, volume 2": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認",
-  "rules": "main-1225"
- },
  "cover6:peter brötzmann|machine gun": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
@@ -16092,11 +15966,6 @@
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
   "rules": "main-1225"
  },
- "cover6:benny goodman|the famous 1938 carnegie hall jazz concert": {
-  "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
-  "rules": "main-1225"
- },
  "cover6:charles lloyd|a night in copenhagen": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
@@ -16156,11 +16025,6 @@
   "rules": "main-1225"
  },
  "cover6:mahalia jackson|in the upper room": {
-  "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
-  "rules": "main-1225"
- },
- "cover6:red garland|soul junction": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
   "rules": "main-1225"
@@ -16243,16 +16107,6 @@
  "cover6:jelly roll morton|the complete library of congress recordings": {
   "verdict": "reject",
   "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認",
-  "rules": "main-1225"
- },
- "cover6:jimmy giuffre|dragonfly": {
-  "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
-  "rules": "main-1225"
- },
- "cover6:juliette gréco|juliette gréco chante ses derniers succès": {
-  "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
   "rules": "main-1225"
  },
  "cover6:kiosk|ordinary man": {
@@ -16381,11 +16235,6 @@
  "prev:cover6:jimmy smith|a new sound, a new star: jimmy smith at the organ, volume 1:2h7gzgJFLKT5dV8gYpwMbx": {
   "verdict": "reject",
   "reason": "reject：Spotify 是 1957 年的《The Sounds of Jimmy Smith》，曲目與 1956 年 Vol. 1 完全不同。"
- },
- "cover6:jimmy smith|a new sound, a new star: jimmy smith at the organ, volume 1": {
-  "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
-  "rules": "main-1225"
  },
  "cover6:jimmy smith|a new sound, a new star: jimmy smith at the organ, volume 2": {
   "verdict": "accept",
@@ -16625,6 +16474,1182 @@
  "cover6:chick corea|the song of singing": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:benny goodman|the famous 1938 carnegie hall jazz concert:388mFkNQAlQfQopTiFIpfA": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:benny goodman|the famous 1938 carnegie hall jazz concert": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:red garland|soul junction:2PaeNDNDm87xLzZtNLKDZ1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:red garland|soul junction": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:jimmy giuffre|dragonfly:4BGFO5q5MhqN2AfLpAbRMQ": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:jimmy giuffre|dragonfly": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:juliette gréco|juliette gréco chante ses derniers succès:4p10l1xULwy7SvY1NamtQn": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:juliette gréco|juliette gréco chante ses derniers succès": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:jimmy smith|a new sound, a new star: jimmy smith at the organ, volume 1:4ZeUiLU2j5cjXdDHCITiZ4": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:jimmy smith|a new sound, a new star: jimmy smith at the organ, volume 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:mika vainio|fe₃o₄ – magnetite": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:mika vainio|aíneen musta puhelin (black telephone of matter)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:dusko goykovich|slavic mood": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:jackie mclean|the jackie mclean quintet": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:mose allison|the mose chronicles: live in london, volume 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:ta-ku|dusty vol.1": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:ta-ku|tribute": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:tabu ley rochereau|the voice of lightness: congo classics 1961-1977": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:本多俊之|saxophone music": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:秋吉敏子トリオ|dedications": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:alton ellis|sings rock and soul": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:art ensemble of chicago|tutankhamun": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:brigitte fontaine & areski belkacem|l'incendie": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:duke ellington|black, brown and beige": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:duke ellington|1969 all-star white house tribute": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:eddie palmieri|harlem river drive": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:elmo hope|elmo hope quintet, volume 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:freddie hubbard|here to stay": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:ganelin trio|con anima": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:hampton hawes|all night session! vol. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:hampton hawes|the seance": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:jacky terrasson|alive": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:lou donaldson|midnight sun:34ATM9F3xEyKpRngzzes5A": {
+  "verdict": "reject",
+  "reason": "reject：《Midnight Creeper》是 1968 年的另一張專輯，不是《Midnight Sun》。"
+ },
+ "cover6:lou donaldson|midnight sun": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:lou rawls|lou rawls live!:0RHxOjkG1CpNAGba3nN9c5": {
+  "verdict": "reject",
+  "reason": "reject：這是1977年紐約Mark Hellinger劇院現場，不是1966年的Live!。"
+ },
+ "cover6:lou rawls|lou rawls live!": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:mark guiliana|family first": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:martyn bates|letters written:3coaubbKFoAAQXBhJK6inQ": {
+  "verdict": "reject",
+  "reason": "reject：這是《Letters Written》與《The Return of the Quiet》二合一，依二合一不收口徑否決（另一張卡已同樣否決）。"
+ },
+ "cover6:martyn bates|letters written": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:martyn bates|the return of the quiet:3coaubbKFoAAQXBhJK6inQ": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Letters Written》與《The Return of the Quiet》二合一，依二合一不釘口徑不收。"
+ },
+ "cover6:martyn bates|the return of the quiet": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:ornette coleman|at the \"golden circle\" stockholm, volume two": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:peter gabriel|peter gabriel (car)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:peter gabriel|peter gabriel (security)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:phương dung|sơn ca 5 (tiếng hát phương dung)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:shelly manne|shelly manne & his men at the black hawk, vol. 1:69zAWlUSip4MeRm65u2dH3": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是另一張《Play Checkmate》，不是 Black Hawk 現場第一卷。"
+ },
+ "cover6:shelly manne|shelly manne & his men at the black hawk, vol. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:shelly manne|the west coast sound": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:sonny criss|sonny's dream (birth of the new cool)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:the bar-kays|gotta groove:1T59ZsVlwjqnWjopEDqirD": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Black Rock》與《Gotta Groove》二合一合輯，依二合一不釘口徑不收。"
+ },
+ "cover6:the bar-kays|gotta groove": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:the bar-kays|black rock:1T59ZsVlwjqnWjopEDqirD": {
+  "verdict": "reject",
+  "reason": "reject：這是《Black Rock》與《Gotta Groove》二合一合輯，依二合一不收口徑否決（Gotta Groove 卡已同樣否決）。"
+ },
+ "cover6:the bar-kays|black rock": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:the dave brubeck quartet|jazz impressions of eurasia:7tOQ0wZyrxr2fqWTO6n8M7": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1964 年《Jazz Impressions of Japan》，不是 1958 年的《Eurasia》。"
+ },
+ "cover6:the dave brubeck quartet|jazz impressions of eurasia": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:산울림|산울림 2집 (내 마음에 주단을 깔고)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:佐野元春|ナポレオンフィッシュと泳ぐ日": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:林生祥|野蓮出庄": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:深町純|jun fukamachi at steinway (take 2)": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:秋吉敏子|george wein presents toshiko": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:笠井紀美子|round and round": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:abba|greatest hits": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:airto moreira|fingers": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:al cohn & zoot sims|al and zoot": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:amp|bliss out, volume 4: perception": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:aníbal troilo|quejas de bandoneón - 1944": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "prev:cover6:asin|himig ng pag-ibig:1k8p4UGxaX58gTfPiE3HMH": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 2007 年《Himig Ng Lahi》且無同名曲，非《Himig Ng Pag-ibig》。"
+ },
+ "cover6:asin|himig ng pag-ibig": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:astro|bio-galaxy": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:ataraxia|adolescence of an ancient warrior": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:attrition|death house": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:benny goodman|together again!:16e5FJDdz9SeEnvhZvN0Ud": {
+  "verdict": "reject",
+  "reason": "reject：這是 2022 年發行的現場盤《Alone Together》，不是 1964 年四重奏重聚的《Together Again!》。"
+ },
+ "cover6:benny goodman|together again!": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:big joe turner|in the evening": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:bob andy|bob andy's song book": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:bud powell|the amazing bud powell, volume one:1uTAxQTGNHCj3UjAyg1y9i": {
+  "verdict": "reject",
+  "reason": "reject：這是 Verve 時期的精選合輯，不是 1956 年 Blue Note 的《The Amazing Bud Powell, Vol. 1》。"
+ },
+ "cover6:bud powell|the amazing bud powell, volume one": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:burning spear|living dub, volume 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:c.o.b.|spirit of love": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:charles lloyd|wild man dance": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:cyclo.|cyclo.": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:desmond dekker|this is desmond dekker:45WV6CgZjm1fqiqobZMVJe": {
+  "verdict": "reject",
+  "reason": "reject：60 軌的 2014 年精選輯，不是 1969 年原專輯。"
+ },
+ "cover6:desmond dekker|this is desmond dekker": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:ebiet g. ade|camellia i": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:eddie \"flashin\" fowlkes|black technosoul": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:esplendor geométrico|comisario de la luz": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "prev:cover6:galt macdermot|hair: the american tribal love-rock musical:4ALVyY1OJCf30LCBwhkzOd": {
+  "verdict": "reject",
+  "reason": "reject：這是2009年新百老匯卡司重錄版，不是1968年原卡司錄音。"
+ },
+ "cover6:galt macdermot|hair: the american tribal love-rock musical": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:glenn miller|the complete glenn miller 1938-1942:07JZD3WNvWJn7eCGQXY1bD": {
+  "verdict": "reject",
+  "reason": "reject：這是 23 首的 1940 年單年選集，不是 1938–1942 全集。"
+ },
+ "cover6:glenn miller|the complete glenn miller 1938-1942": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:gloria gaynor|experience gloria gaynor:3Ck4ECMVfTRlaeuDW4D5yK": {
+  "verdict": "reject",
+  "reason": "reject：《I Am Gloria Gaynor》是另一張專輯，不是 1975 年的《Experience Gloria Gaynor》。"
+ },
+ "cover6:gloria gaynor|experience gloria gaynor": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:guy clark|texas cookin'": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:habib mohebian|salame hamsayeh": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:irène schweizer|wilde señoritas": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:j.j. johnson|the eminent jay jay johnson, volume 1:4TxTaew1OPodAmKE1ICoIC": {
+  "verdict": "reject",
+  "reason": "9 軌是 1953 年 Clifford Brown 那場的 6 首加 3 個替代版，就是 Vol. 1 的 RVG 版，與已通過的 Vol. 2 RVG 版成對。｜反方：Spotify 這張只有 1953 年與 Clifford Brown 那場的 6 首加 3 個替代版，盤名沒有 Vol. 1、年份標 1953；1955 年 12 吋 Vol. 1 原盤應該還收了 1954 年那場的曲目，核心曲目對不上，無法確認是同一張。"
+ },
+ "cover6:j.j. johnson|the eminent jay jay johnson, volume 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:joe tex|buying a book:3LNTP4qKz6fTSxPLB682ly": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Happy Soul》與《Buying a Book》二合一重發，依例二合一不採。"
+ },
+ "cover6:joe tex|buying a book": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:kenny drew|new faces - new sounds, introducing the kenny drew trio:4ygGO64rg2e5MsLdHCruSO": {
+  "verdict": "reject",
+  "reason": "reject：這是以 Howard McGhee 為主的二合一合輯，一半曲目是 McGhee 的錄音，不是 Kenny Drew Trio 原本那張 10 吋專輯。"
+ },
+ "cover6:kenny drew|new faces - new sounds, introducing the kenny drew trio": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:knxwledge|old.klouds.lp": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:marius neset|lion": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:mina|mina® (1974):1rRxjUh92vI349KZZI3VuH": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2026 年發行的 1970 年現場錄音，不是 1974 年《Mina®》。"
+ },
+ "cover6:mina|mina® (1974)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:mongo santamaría|mongo": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:mr. fox|the gipsy": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:p.m. dawn|the bliss album…? (vibrations of love and anger and the ponderance of life and existence)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|éthiopiques 8: swinging addis": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|if deejay was your trade: the dreads at king tubby's 1974-1977": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|the indestructible beat of soweto": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|saigon supersound, vol. 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|the matrix: music from the motion picture": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|shadow music of thailand": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:alan braxe & friends|the upper cuts": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:anno luz|anno luz": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:basil kirchin|worlds within worlds": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:bebo valdés trio con cachao y patato|el arte del sabor": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:blue notes|blue notes for mongezi": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:country cooking|14 bluegrass instrumentals": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:craig leon|nommos": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:farid el atrache|nagham fi hayati": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:interior|interior": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:james cleveland and the angelic choir|peace be still": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:koerner, ray & glover|blues, rags & hollers + lots more blues, rags & hollers": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:kuba więcek trio|multitasking": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:massive attack v mad professor|no protection": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:fred cockerham, tommy jarrell & oscar jenkins|down to the cider mill:4SS6ikkRJOam89HJeGVbyv": {
+  "verdict": "reject",
+  "reason": "County 同名原盤的數位再版，曲目為三人合奏內容。｜反方：這是 2004 年另編的同名 CD（CO-CD-2734），十五軌只有六首出自 1968 年原盤，屬選輯。"
+ },
+ "cover6:fred cockerham, tommy jarrell & oscar jenkins|down to the cider mill": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:roy ayers ubiquity|change up the groove": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:bootsy's rubber band|bootsy? player of the year": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:fletcher henderson|a study in frustration: the fletcher henderson story": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:o.v. wright|8 men and 4 women": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:alan lomax|prison songs, volume 1: murderous home": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:betty harris|the lost queen of new orleans soul": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:herbert von karajan|beethoven: missa solemnis": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:martha argerich|tchaikovsky: piano concerto no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:morton subotnick|the wild bull": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:bernard parmegiani|dedans dehors": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:fritz wunderlich|schumann: dichterliebe": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:glenn gould|10 intermezzi for piano": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:ali akbar khan|music of india: morning and evening ragas": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:astor piazzolla|la camorra: la soledad de la provocación apasionada": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:budapest string quartet|ravel: quartet in f major / debussy: quartet in g minor": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:fritz kreisler|the 1926 & 1927 victor recordings: favourite short pieces": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:pierre henry|le voyage": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:pierre henry|messe de liverpool": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:terry riley|cadenza on the night plain": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:byron janis|rachmaninoff: piano concerto no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:einojuhani rautavaara|cantus arcticus": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:elmer bernstein and orchestra|the man with the golden arm": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:fritz reiner|prokofiev: lieutenant kijé / stravinsky: song of the nightingale": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:kander & ebb|cabaret": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:kayhan kalhor, brooklyn rider|silent city": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:luc ferrari|music promenade": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:peer raben|querelle - ein pakt mit dem teufel": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:philip glass|dance nos. 1-5": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:zbigniew preisner|trois couleurs : rouge": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：合併盤，完整收錄這張",
+  "rules": "main-1225"
+ },
+ "cover6:θάνος μικρούτσικος|music stories": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:arditti quartet|waller / vázquez / romero / naranjo / sosa / paredes: mexico: new music for strings": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:herbert von karajan|beethoven: 9 symphonies (1963)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:herbert von karajan|sibelius: symphonies 4-7": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:herbert von karajan|r. strauss: der rosenkavalier (1956)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev:cover6:erik truffaz|face à face:11tmKlI5knvZv8i1vioYz8": {
+  "verdict": "reject",
+  "reason": "unsure：這就是 2006 年的雙 CD 現場專輯本身，但此 ID 可播市場為 0（已被取代的舊 ID），要另找現行版本。"
+ },
+ "cover6:erik truffaz|face à face": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:mika vainio|sokeiden maassa yksisilmäinen on kuningas (in the land of the blind one-eyed is king)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:ben frost|fortitude": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:dusko goykovich|belgrade blues": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:kurt elling|live in chicago - out takes": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:坂田明|20人格 / 20 personalities": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:大象體操 elephant gym|the world tour live in tokyo": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:charles tolliver|with love": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:grant kirkhope|banjo-kazooie": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:larry harlow|hommy: a latin opera": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:machinefabriek|stillness soundtracks ii": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:moderndog|ทิงนองนอย": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:j.b. hutto & his hawks|hawk squat": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:king oliver|the new york sessions (1929-1930)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:arthur rubinstein|rubinstein plays liszt": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "prev:cover6:creedence clearwater revival|creedence clearwater revival:2ikV5ziCXmpwP9F5ZK6Frx": {
+  "verdict": "reject",
+  "reason": "reject：這個 40 週年版的 ID 已沒有任何可播市場，應改用可播的 Expanded Edition（7oIftk0P8cViwNpNEdCYl2）。"
+ },
+ "cover6:creedence clearwater revival|creedence clearwater revival": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:memphis slim|memphis slim, u.s.a.:1s2ZKCsl0XJcs9zldhjsOk": {
+  "verdict": "reject",
+  "reason": "reject：這是倫敦現場專輯，不是 1961 年的《Memphis Slim, U.S.A.》。"
+ },
+ "cover6:memphis slim|memphis slim, u.s.a.": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:fats domino|rock and rollin' with fats domino:3vte37u7rIAmMZJwNyJSjf": {
+  "verdict": "reject",
+  "reason": "reject：《Fats Domino Swings》是 1959 年另一張熱門曲集，不是 1956 年的《Rock and Rollin' with Fats Domino》。"
+ },
+ "cover6:fats domino|rock and rollin' with fats domino": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:f.u.s.e.|dimension intrusion:3BSEkF5PStiNQYKZB2RQKE": {
+  "verdict": "reject",
+  "reason": "reject：25 週年版把原盤第 6 軌〈Train-Trac.1〉換成〈Downbeat〉，又插入〈Time Stop〉，與 1993 年原版 13 軌不符；Spotify 另有曲序逐軌相符的 30 週年版（1uxzaoVDhJ2V88RpGMo0hm）。",
+  "rules": "sp3"
+ },
+ "cover6:f.u.s.e.|dimension intrusion": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:miles davis|miles davis, vol. 3": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：內容不同或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:friction|軋轢": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:raison d'être|the stains of the embodied sacrifice": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:阿川泰子|lady september": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:fats domino|this is fats domino!:7fjPtykNDFe1Rb5lLb3Dpb": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1963 年 ABC 時期的《Here Comes Fats Domino》，是另一張專輯。"
+ },
+ "cover6:fats domino|this is fats domino!": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:king sunny adé|juju music": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:raison d'être|prospectus i:3J8XNr53iz71fOT24Y76di": {
+  "verdict": "reject",
+  "reason": "Redux 是首張專輯的重製擴充版，前段是原專輯曲目，後段是同時期的加收曲。｜反方：《Prospectus I (Redux)》是 2012 年重錄、2013 年發行的版本（這張被重錄過三次），不是 1993 年的原始錄音。"
+ },
+ "cover6:raison d'être|prospectus i": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:คาราบาว|อเมริกันอันธพาล": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:梅艷芳|赤色梅艷芳": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:秋吉敏子|toshiko mariano quartet": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:ahmad jamal|ahmad jamal at the blackhawk:3nUwuIFxJid3GQo8c4F6HY": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 1958 年 Pershing 俱樂部現場錄音，不是 1962 年 Blackhawk 的現場專輯。"
+ },
+ "cover6:ahmad jamal|ahmad jamal at the blackhawk": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:bomb the bass|into the dragon": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:coleman hawkins|at ease with coleman hawkins:0yHjnRBq0WmIdsFdqVJHnv": {
+  "verdict": "reject",
+  "reason": "reject：這是 1943–45 年錄音的合輯，不是 1960 年的《At Ease with Coleman Hawkins》。"
+ },
+ "cover6:coleman hawkins|at ease with coleman hawkins": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:delroy wilson|worth your weight in gold": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:johnny winter|guitar slinger:0nka8RJU9Zd0LxKWoaTt8E": {
+  "verdict": "reject",
+  "reason": "reject：這是 4 軌的 EP《Gangster Guitars》，不是 1984 年的《Guitar Slinger》。"
+ },
+ "cover6:johnny winter|guitar slinger": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:m.s. viswanathan|apoorva raagangal": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:michał urbaniak group|inactin": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|duke reid's treasure chest": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|trainspotting": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|laos: lam saravane / musique pour le khène": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|luk thung: classic & obscure 78s from the thai countryside": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:antonio carlos jobim & luiz bonfá|black orpheus": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:ghost (sweden)|meliora": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "cover6:hank mobley|hi voltage": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：曲目數、藝人、年份相符，是同一張的重發版",
+  "rules": "main-1225"
+ },
+ "prev:cover6:mose allison|the mose chronicles - live in london, volume 2:2If01HRh3I0w5mQ9M6to7M": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:mose allison|the mose chronicles - live in london, volume 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：2002 年那張（17 首）就是第二輯；第一輯是 2001 年 22 首",
+  "rules": "main-1225"
+ },
+ "retro:cover6:martha argerich|tchaikovsky: piano concerto no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:morton subotnick|the wild bull": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:bernard parmegiani|dedans dehors": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:fritz wunderlich|schumann: dichterliebe": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:glenn gould|10 intermezzi for piano": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:ali akbar khan|music of india: morning and evening ragas": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:astor piazzolla|la camorra: la soledad de la provocación apasionada": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:fritz kreisler|the 1926 & 1927 victor recordings: favourite short pieces": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:pierre henry|le voyage": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:pierre henry|messe de liverpool": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:terry riley|cadenza on the night plain": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:byron janis|rachmaninoff: piano concerto no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:elmer bernstein and orchestra|the man with the golden arm": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:kander & ebb|cabaret": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:kayhan kalhor, brooklyn rider|silent city": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:peer raben|querelle - ein pakt mit dem teufel": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:philip glass|dance nos. 1-5": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:zbigniew preisner|trois couleurs : rouge": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:θάνος μικρούτσικος|music stories": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:arditti quartet|waller / vázquez / romero / naranjo / sosa / paredes: mexico: new music for strings": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:herbert von karajan|beethoven: 9 symphonies (1963)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:herbert von karajan|r. strauss: der rosenkavalier (1956)": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
+  "rules": "main-1225"
+ },
+ "retro:cover6:abdullah ibrahim|african symphony": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：同名同人，本人的管弦樂專輯，只有這一次錄音",
   "rules": "main-1225"
  }
 }
