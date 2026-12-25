@@ -69,7 +69,11 @@
   function condOwn(c, opts) {
     var X = W.DipLabCond, E = W.DipLabEngine, r = null;
     if (!X || opts.plain || c.painted || /-e$/.test(String(opts.from || '')) || (CFG.noCond && CFG.noCond())) return null;   // noCond：正在上教學（教學台上那幾張不算片況）
-    try { r = CFG.run ? CFG.run() : null; return r && X.of(c.id, r) ? { run: r, card: E.effCard(W.DipLabContent, r, c.id) } : null; } catch (_) { return null; }
+    try { r = CFG.run ? CFG.run() : null; if (!r || !X.of(c.id, r)) return null;
+      var d = { run: r, card: E.effCard(W.DipLabContent, r, c.id) };
+      // v15 剛洗好：從對決裡打開＝照台上那一份（cnd.fx 還沒播＝已經各多 1 星；沒有 fx＝這場播過了，就不再寫「第一次播」），星數才會跟外面一樣
+      if (/^duel:/.test(String(opts.from || '')) && c.cnd) { d.fr = !!c.cnd.fx; if (d.fr) d.card = Object.assign({}, d.card, { c: c.c, o: c.o, h: c.h }); }
+      return d; } catch (_) { return null; }
   }
   // 原版 starsHTML：平常 5 格；王牌那軸 7 格。這一手出的那軸（act）標籤金色粗體
   //   low（片況 {ax 哪一種, n 少幾星}）：有雜音少掉的那格畫成橘框空心，看得出原本幾星
@@ -256,7 +260,7 @@
       '<div class="al">' + esc(o.album) + '</div>' +
       '<div class="yr">' + esc(o.year) + mods + '</div>' + tuneHTML(o) +
       (aceTag ? '<div class="acerow">' + aceTag + '</div>' : '') +
-      (o.painted || opts.plain ? '' : '<div class="stats' + (apx ? ' apxdim' : '') + '">' + starsHTML(o, act, cd && cd.card.cnd) + '</div>') + (cd ? W.DipLabCond.line(o.id, cd.run) : '') + v8HTML(o, opts) +
+      (o.painted || opts.plain ? '' : '<div class="stats' + (apx ? ' apxdim' : '') + '">' + starsHTML(o, act, cd && cd.card.cnd) + '</div>') + (cd ? W.DipLabCond.line(o.id, cd.run, cd.fr) : '') + v8HTML(o, opts) +
       (apx ? '<div class="apxns">' + esc(apxU.noStar || '') + '</div>' + apexHTML(apx) : opts.plain ? '' : aceEncOf(o, opts)) +
       (o.previewUrl ? '<button class="lb-mini-player muted" type="button" aria-pressed="false" aria-label="播放試聽"><span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span></button>' : '<div class="lb-mini-none">（這張沒有試聽）</div>') +
       (o.pitch ? '<div class="pitch">' + esc(o.pitch) + '</div>' : '') +

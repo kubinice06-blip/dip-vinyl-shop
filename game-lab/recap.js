@@ -64,6 +64,8 @@
     if (L.script) c.script = true;
     if (L.trick) c.trick = L.trick;                       // v9 換花樣：那一手騙的是哪一種（結果句）
     if ('apex' in L) c.apex = L.apex;
+    if (L.fx) { c.fx = 1; if (L.fxKey) c.fxKey = 1; }      // v15：那一手播的是剛洗好的那張（多 1 星；fxKey＝剛好差這 1 星）
+    if (L.wear && typeof L.wear === 'object') c.wear = L.wear;   // v15 每出一次降一級：那一手剛掉到有雜音、快壞，或壞了（cond.js hitLine）
     if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry, any: !!L.enc.any };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）
     if (L.tag && typeof L.tag === 'object' && L.tag.k) c.tag = Object.assign({ k: L.tag.k, to: L.tag.to, n: L.tag.n | 0 }, L.tag.flip === true ? { flip: true } : {});   // v8 唱片籤這手生效了（log.tag；v8.1 R8 這場紀錄接小籤；v8.2 S6 簽名那手真的翻面＝flip）
     return c;
@@ -91,7 +93,8 @@
     return (Array.isArray(log) ? log : []).filter(L => L && typeof L === 'object' && L.pAttr && L.eAttr && (ctx.shown == null || L.n <= ctx.shown)).map(L => {
       const c = clashOf(L, ctx.hintLines), ct = F.clashText(c, ctx.T, ctx.hints, 'apex' in c ? ctx.U : undefined, ctx.o);   // ctx.o＝v7 的場 { v7: true }（結果框的字同一套；沒給＝舊算法）
       const hx = c.hint ? F.hintOf(ctx.hints, c.hint, ctx.hintLines) : null;
-      return { n: L.n, L, ct, hint: hx && hx.text ? hx.text : '', v8: v8Of(c.tag, ctx.o && ctx.o.tag),
+      const pc = L.pId ? cardOf(L.pId) : null, hl = (c.fx || c.wear) && window.DipLabCond ? window.DipLabCond.hitLine(c, pc && pc.album) : null;   // v15 結果框多的那一行（一手最多一行）：wr＝降級的那種
+      return { n: L.n, L, ct, hint: hx && hx.text ? hx.text : '', v8: v8Of(c.tag, ctx.o && ctx.o.tag), fx: hl && hl.k === 'fx' ? hl.t : '', wr: hl && hl.k !== 'fx' ? hl : null,
         e: { card: L.eId ? cardOf(L.eId) : null, attr: L.eAttr, star: L.eStar, ace: !!L.eAce },
         p: { card: L.pId ? cardOf(L.pId) : null, attr: L.pAttr, star: L.pStar, ace: !!L.ace },
         hp: { p: L.pHp, e: L.eHp, pm: ctx.pMax, em: ctx.eMax } };
@@ -146,6 +149,8 @@
     const v8 = r.v8 || null, chip = v8 && v8.chip ? `<span class="v8c ${esc(v8.k)}">${esc(v8.chip)}</span>` : '';
     const nl = ct.notes.map(x => `<li>${esc(x)}</li>`);
     if (v8 && v8.line) { const li = `<li class="v8s">${esc(v8.line)}</li>`, ei = ct.encLine ? ct.notes.indexOf(ct.encLine) : -1; if (ei >= 0) nl.splice(ei, 0, li); else nl.push(li); }
+    if (r.wr) nl.unshift(`<li class="wr ${r.wr.k}">${esc(r.wr.t)}</li>`);
+    if (r.fx) nl.unshift(`<li class="fx">${esc(r.fx)}</li>`);   // v15 剛洗好那一行（跟結果框同一句）
     return (r.hint ? `<div class="rc-hint"><span class="lb">${esc(t('hintLabel'))}</span><span class="tx">${esc(r.hint)}</span></div>` : '')
       + `<div class="rc-cards">${side('e', r.e)}${side('p', r.p)}</div>`
       + `<div class="rc-res">${verdict ? `<div class="v1${ct.saw ? ' saw' : ct.bluff ? ' bl' : ''}">${esc(ct.l1)}</div>` : ''}`

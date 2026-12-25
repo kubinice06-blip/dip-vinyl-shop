@@ -1528,6 +1528,7 @@ body.lb-tune-open{overflow:hidden;}
 .lb-help .lb-rules .rrel.wenc{font-size:11px;line-height:1.4;margin-top:5px;}
 .lb-help .lb-rules .rfoot{margin-top:4px;}
 @media (max-height:600px){ .lb-help .lb-rules .tri{width:88px;max-width:88px;} }
+@media (max-height:600px){ .lb-help .lb-rules .tri.t15{width:106px;max-width:106px;} }   /* v15 切磋的規則卡：字才有 12 px */
 .drawcard .apx .enc{margin-top:3px;font-size:11.5px;line-height:1.55;color:#5a4200;}
 .drawcard .apx .enc b{color:#8a6100;}
 .drawcard .apx .lv{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(184,134,11,.45);font-size:11.5px;line-height:1.55;color:#444;}   /* v6 第 3 段王牌養成 */

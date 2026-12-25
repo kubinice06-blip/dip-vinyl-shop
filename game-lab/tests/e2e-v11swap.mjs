@@ -179,6 +179,7 @@ S.W11 = [['W11', async (W, H, ok) => {
 S.W12 = [['W12', async (W, H, ok) => {
   const { ctx, page } = await newPage(b, W, H, { v9: '1' }), errs = []; page.on('pageerror', e => errs.push(e.message)); await openTitle(page, Q('&try=1')); const U = await ui(page); await tapAt(page, '.lb-try-chip'); await sleep(450);
   const p = await page.evaluate(() => { const P = document.querySelector('.lb-try'), e = P && P.querySelector('[data-t=swap]'); let s = e; while (s && !s.classList.contains('sec')) s = s.previousElementSibling; return { sec: s && s.textContent, t: e && e.firstChild.textContent, sub: e && (e.querySelector('.sub') || {}).textContent, k: e && e.dataset.t, w: e ? e.scrollWidth - e.clientWidth : 9 }; });
+  await page.evaluate(() => { const e = document.querySelector('.lb-try [data-t=swap]'); if (e) e.scrollIntoView({ block: 'center' }); }); await sleep(120);   // v15 上面多了結算三顆：這一顆要往下捲才看得到
   await tapAt(page, '.lb-try [data-t=swap]'); const d = await duelReady(page, 40000); await sleep(1200); const a = d ? await rd(page) : null;
   ok('試玩面板有這一段；按下去直接開打、有得換', p.sec === U.trySwapSec && p.t === U.trySwap && p.sub === U.trySwapSub && p.k === 'swap' && p.w <= 0 && !!a && a.left === 1 && !!a.strip && a.pile.length >= 1 && !errs.length, { p, left: a && a.left, pile: a && a.pile.length, errs }); await ctx.close();
 }]];

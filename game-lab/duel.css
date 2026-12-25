@@ -802,6 +802,7 @@
 .dl.v9b .v9cv .v9cap .cdr{display:flex;flex-wrap:wrap;gap:3px 5px;margin:0 -44px 3px 0}
 .dl.v9b .v9cv .v9cap .cdr .gf{flex:none;margin:0}
 .dl.v9b .v9cv .v9cap .gf.cd{color:#111;background:#fff;border-color:#fff}
+.dl.v9b .v9cv .v9cap .gf.cd.fr{color:#fff;background:#111;border-color:#fff}
 .dl.v9b .v9cv .v9cap .gf.cd.vg{color:var(--v9org);border-color:var(--v9org)}
 .dl.v9b .v9cv .v9cap .gf.cd.fair{color:#fff;background:var(--v9org);border-color:var(--v9org)}
 .dl.v9b .v9o .v9i{position:absolute;right:2px;bottom:2px;z-index:3;width:44px;height:44px;display:grid;place-items:center}
@@ -952,6 +953,8 @@
 .dl.v9b .callout .v9sd .ns.enc{color:#fff;background:var(--gold-ink,#8a6508);padding:0 6px}
 .dl.v9b .callout .v9sd .ns.heal{color:var(--v9win)}
 .dl.v9b .callout .v9sd .ns.pre{color:#666}
+.dl.v9b .callout .v9sd .ns.fx,.dl .callout .l2 .nt .ns.fx{color:#fff;background:#111;padding:0 6px}   /* v15 剛洗好：跟台上那顆貼紙同一個樣子 */
+.dl.v9b .callout .v9sd .ns.fx.key{box-shadow:0 0 0 1px #fff,0 0 0 2px #111}   /* 剛好差那 1 星 */
 .dl.v9b.v9rvx .dl-p .hand{opacity:0}   /* 帳很長：底下那排淡掉的手牌讓出來 */
 .dl.v9b .callout .l2.g{color:var(--v9win)}
 .dl.v9b .callout .v9r3{display:flex;align-items:flex-end;margin-top:4px;min-height:18px}

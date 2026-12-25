@@ -332,8 +332,8 @@
     // 第 C 波（SPEC-C §4.5；戰利品列、寶箱，loot.js）：主體都在 400 Hz 以上（手機喇叭）
     //   啵：地上跳出一樣東西（o.k＝第幾樣，一次比一次高兩個半音）；入袋：收一張進包包；木箱：寶箱落地／掀蓋；叮：金邊盤翻開
     pop(c, o) { const k = Math.pow(2, (2 * ((o && o.k) | 0)) / 12), q = o && o.q > 0 ? Math.min(1, o.q) : 1; tone(c, { type: 'triangle', f: 520 * k, f2: 980 * k, d: 0.06, g: 0.3 * q, a: 0.002 }); noise(c, { d: 0.02, g: 0.12 * q, filter: { type: 'highpass', f: 3000 } }); },   // o.q＝音量倍率（0–1；v9 盆栽土濕時點它那一聲小的；沒給＝原本的音量）
-    // v9 盆栽：澆水＝三個往下滑的短音（三滴水；音量比按鈕聲小）
-    water(c) { [0, 1, 2].forEach(i => tone(c, { f: 1480 - i * 140, f2: 640 - i * 60, t: i * 0.13, d: 0.09, g: 0.1, a: 0.003 })); },
+    // v9 盆栽：澆水＝三個往下滑的短音（三滴水；音量比按鈕聲小）。o.n＝幾滴、o.q＝音量倍率（v15 一次洗好幾張：後面每張只有一滴、輕一點；沒給＝原本的三滴）
+    water(c, o) { [0, 1, 2].slice(0, (o && o.n) || 3).forEach(i => tone(c, { f: 1480 - i * 140, f2: 640 - i * 60, t: i * 0.13, d: 0.09, g: 0.1 * volOf(o), a: 0.003 })); },
     pocket(c) { noise(c, { d: 0.07, g: 0.22, filter: { type: 'bandpass', f: 1600, f2: 700, q: 0.9 } }); tone(c, { type: 'triangle', f: 660, f2: 440, t: 0.04, d: 0.09, g: 0.26, a: 0.003 }); },
     crate(c) { noise(c, { d: 0.09, g: 0.4, filter: { type: 'bandpass', f: 700, q: 0.8 } }); tone(c, { type: 'square', f: 420, f2: 260, d: 0.08, g: 0.22, filter: { type: 'lowpass', f: 1800 } }); noise(c, { t: 0.1, d: 0.05, g: 0.25, filter: { type: 'bandpass', f: 1100, q: 1 } }); },
     ding(c) { [NOTE.E6, NOTE.B5 * 2].forEach((f, i) => tone(c, { f, t: i * 0.07, d: 0.5, g: 0.16, a: 0.002 })); },

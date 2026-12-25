@@ -47,6 +47,7 @@
 
   // 時間線（毫秒，正常速度）
   var T0 = { cap: 1800, pop: 300, popGap: 110, arm: 900, fly: 1350, autoflip: 1500, flipGap: 150, lid: 1200, lidWait: 4000, chestGap: 350, turn: 110,
+    qpop: 150, qflip: 800, qlid: 460,   // v15（out.quick）：從小結算按「翻開他掉的三張」過來的：三張馬上跳出來、0.6 秒後自己一張一張翻；傳說那頁按「掀開他的木箱」＝木箱落下來直接掀
     tagWait: 650, tagPop: 420 };   // v8.1 R7（NOTES-U3）：帶籤那張最後翻、前面多停一下（tagWait：上一張翻開到它翻開）；籤 pop 一下（tagPop）之後才出第一次的小提示
   var GUARD = 300;                 // v8.1 R7：翻開之後這麼久（真的毫秒，不照速度）點封面不開唱片資訊（不跟自動翻牌搶同一下）
 
@@ -145,6 +146,7 @@
     // v8.1 R7（NOTES-U3）：翻牌中到翻開後 GUARD 毫秒內點封面不開唱片資訊（ui.js bindInfoTaps 看 .arming：吃掉那一下、什麼都不做）。
     //   「點一下翻開」跟自動翻牌搶同一下時，那一下落在剛翻開的封面上＝不算
     if (!quiet) t.classList.add('arming');
+    S.upAt = Date.now() + (A().rm || quiet ? 0 : ms('turn'));   // 最後一張什麼時候翻好的（early15）
     var swap = function () {
       if (!t.isConnected) return;
       t.classList.remove('down', 'turn'); t.classList.add('up');
@@ -189,7 +191,7 @@
     // 帶籤那張一開始就翻開了（減少動態、重新整理回來）或早就被點開了：小提示現在出（翻牌那一下已經送過＝tagTip 自己不重送）；還在翻＝翻開那一刻 flip 送
     if (S.el && qs('.lt-c.up .v8t', S.el)) tagTip(0);
     //   減少動態也一樣等（錢那條照樣在 1.35 秒出、停約 2 秒；而且一開始鏡頭還沒定，量泡泡出不出界會量錯）
-    var wait = S.out && S.kind === 'loot' ? Math.max(0, (S.t0 || 0) + ms('fly') + Math.round(3000 / A().k) - Date.now()) : 0;
+    var wait = S.out && S.out.quick && !(S.out.packetCash > 0) ? ms('pop') : S.out && S.kind === 'loot' ? Math.max(0, (S.t0 || 0) + ms('fly') + Math.round(3000 / A().k) - Date.now()) : 0;
     if (S.kind === 'loot') after(sayFirst, wait);
   }
   // 第一次出戰利品列：老闆提醒一次（save.seen.firstLoot；真的說了才記）。
@@ -237,12 +239,19 @@
     for (var i = 0; i < n; i++) h += S.flipped[i] ? tileUp(i) : tileDown(i);
     return '<div class="lb-rgrid lt-row n' + Math.max(3, Math.min(4, n)) + (fxRow() ? ' v8fx' : '') + (S.popped ? '' : ' hold') + '" role="group">' + h + '</div>';   // v8fx：這一列有帶籤那張的效果那一行（v8.1 R7）
   }
+  // v15 講好的「配件也給你」到手（engine pending.need 'cardThenRelic'）：唱片、配件都拿得到，誰先都行；唱片那一下過了（收了或不收）＝這一頁換成只剩配件（gearHTML）
+  function both15() { var p = S.p; return !!(p && p.kind && p.need === 'cardThenRelic' && !p.prologue); }
+  function V15(k) { return (((C().v15 || {}).ui) || {})[k] || ''; }
+  function gearHTML(relics) {
+    return '<div class="hd"><h3>' + esc(V15(relics.length > 1 ? 'gearPick' : 'gear')) + '</h3></div><div class="lb-opts lt-gear">' + H.relicButtonsHTML(relics, 'data-r') + '</div>' +
+      '<div class="foot"><button type="button" class="lb-btn wide lt-skip" data-a="skip">' + esc(V15('gearNo')) + '</button></div>';
+  }
   function footHTML() {
     var p = S.p, relics = (p.relics || []).filter(function (id) { return (C().relics || {})[id]; });
     var skipTx = esc(S.enc ? S.enc.skip : U('skip', { n: mt(p.skipCash || 0) }));   // 切磋：「改拿 $200」
     if (p.relicDone || !relics.length) return '<div class="foot"><button type="button" class="lb-btn wide lt-skip" data-a="skip">' + skipTx + '</button></div>';
     var skip = '<button type="button" class="lb-btn lt-skip" data-a="skip">' + skipTx + '</button>';
-    var cap = S.kind === 'chest' ? U('chestRelic') : U('orRelic');
+    var cap = both15() ? V15('gear') : S.kind === 'chest' ? U('chestRelic') : U('orRelic');
     // 第 D 波（SPEC-D §2.8-6）：樂歷 Lv10 起菁英／藏家的配件三選一＝三件排成一列三格，「不收 +$200」移到下一行的小字鈕（站面板照捲，三格在第一屏）
     if (relics.length > 1) return '<div class="lt-rel3"><span class="cap">' + esc(cap) + '</span><div class="row3">' + H.relicButtonsHTML(relics, 'data-r', { cell: true }) + '</div></div>' +
       '<div class="foot"><button type="button" class="lb-btn wide lt-skip sm" data-a="skip">' + skipTx + '</button></div>';
@@ -255,7 +264,9 @@
       (pity ? '<span class="pt">' + esc(U('chestPity')) + '</span>' : '') + '<span class="cap">' + esc(U('chestOpen')) + '</span></button>';
   }
   function sheetHTML() {
-    var p = S.p, r = H.run(), title = S.enc ? S.enc.title : S.kind === 'chest' ? U('chestTitle') : (H.lootTitle && H.lootTitle(!p.relicDone && (p.relics || []).length > 0)) || U('lootTitle');
+    var p = S.p, r = H.run(), b15 = both15(), RL = b15 && p.cardDone && !p.relicDone ? (p.relics || []).filter(function (id) { return (C().relics || {})[id]; }) : [];
+    if (RL.length) return gearHTML(RL);
+    var title = S.enc ? S.enc.title : S.kind === 'chest' ? U('chestTitle') : (H.lootTitle && H.lootTitle(!b15 && !p.relicDone && (p.relics || []).length > 0)) || U('lootTitle');
     var bag = r && Array.isArray(r.bag) && !(S.enc && S.enc.mode !== 'bag') ? H.bagText(H.bagN ? H.bagN(r) : r.bag.length) : '';   // 切磋唱片櫃模式：包包不變，不寫張數
     var cards = p.cards && p.cards.length, cn = cards ? condHTML() : '';
     return '<div class="hd"><h3>' + esc(title) + '</h3>' + cn + '<span class="sub">' + esc(bag) + '</span></div>' +
@@ -304,8 +315,18 @@
     if ((el = t.closest && t.closest('[data-a=lid]'))) { if (!S.open) groundTap(); openLid(); return; }
     if ((el = t.closest && t.closest('[data-pick]'))) { if (!el.disabled) takeIt(el.getAttribute('data-pick'), el); return; }
     if ((el = t.closest && t.closest('[data-swap]'))) { if (!el.disabled) takeIt(el.getAttribute('data-swap'), el, true); return; }   // 第 I 波 I-2：收這張＋換上場
+    if ((el = t.closest && t.closest('[data-r],[data-a=skip]')) && early15(e, el)) return;
     if ((el = t.closest && t.closest('[data-r]'))) { relicIt(el.getAttribute('data-r')); return; }
     if ((el = t.closest && t.closest('[data-a=skip]'))) { skipIt(); return; }
+  }
+  // v15：從結算那一頁按黑鈕過來的（out.quick），同一個位置換成「不收」「配件」：三張全翻開之後 1.5 秒內真手指按到不算、晃一下（還沒全翻開時按到＝先翻開給他看，showFirst）。「收這張」不擋
+  var LATE15 = 1500;
+  function early15(e, el) {
+    if (!S.out || !S.out.quick || S.enc || !e.isTrusted || !e.detail || A().k > 1 || !allFlipped()) return false;
+    var ago = Date.now() - (S.upAt || 0);
+    if (ago >= LATE15) { if (!(S.upAt && H.stuck && H.stuck(ago))) return false; }      // 從結算頁、還沒翻好之前就在同一個地方一直點過來的那一串：停一下才算（ui.js stuck）
+    H.stick(el);                                     // 晃一下；同一處第二下起寫「停一下再按」
+    return true;
   }
   // 上線後記（SPEC-C §15「點地上東西的比例」）：這一列玩家自己點了蓋牌／木箱（不是等它自己翻）；一列最多算一次，÷ lootRows 就是比例
   function groundTap() { if (!S || S.tapped) return; S.tapped = true; try { if (H.log) H.log('ground'); } catch (e) { console.error(e); } }
@@ -446,17 +467,19 @@
     if (fx) caption(fx);
     var its = drops(fx, out);
     // 0.3 秒：錢袋、音符、紅包、三張蓋牌一樣一樣跳出來（每樣一聲啵，一次比一次高）
+    var Q = !!out.quick;
     after(function () {
       var grid = qs('.lt-row', S.el), tiles = qsa('.lt-c', S.el), k = 0;
       if (grid) grid.classList.remove('hold');
       S.popped = true;
+      if (Q && !a.rm && out.from && out.from.length === tiles.length) { fromPeeks(tiles, out.from); tiles = []; }   // v15：從小結算那一頁露出上緣的位置跳上來
       its.concat(tiles).forEach(function (node, j) {
         if (a.rm) { node.classList.remove('pre'); node.classList.add('in'); return; }   // 減少動態：直接淡進（不彈）
         node.classList.add('pre');
         after(function () { node.classList.remove('pre'); node.classList.add('in'); sfx('pop', { k: Math.min(6, k++) }); }, j * ms('popGap'));
       });
-    }, a.rm ? 0 : ms('pop'));
-    after(function () { S.armed = true; }, a.rm ? 0 : ms('arm'));
+    }, a.rm ? 0 : ms(Q ? 'qpop' : 'pop'));
+    after(function () { S.armed = true; }, a.rm ? 0 : ms(Q ? 'qflip' : 'arm'));
     // 1.35 秒：錢、經驗飛進頂上那條
     if (fx) after(function () {
       var bag = qs('.lt-it.bag', fx), note = qs('.lt-it.note', fx), pkEl = qs('.lt-it.pk', fx);
@@ -471,8 +494,21 @@
       }, 900);
     }, ms('fly'));                                   // 減少動態也等到 1.35 秒（錢袋、音符先停在面板頂邊看得到，時間到直接收、不飛）
     // 1.5 秒起：沒翻的自己翻
-    if (!a.rm) after(function () { autoFlip(ms('flipGap')); }, ms('autoflip'));
+    if (!a.rm) after(function () { autoFlip(ms('flipGap')); }, ms(Q ? 'qflip' : 'autoflip'));
     else whenAllUp();
+  }
+
+  // v15：三張從小結算那一頁的位置跳到自己那一格（2D 位移＋縮放；一張接一張，每張一聲啵）
+  function fromPeeks(tiles, R) {
+    tiles.forEach(function (t, j) {
+      var f = qs('.lt-face', t), b = f && f.getBoundingClientRect(), r = R[j]; if (!f || !f.animate || !b.width) return;
+      var d = Math.round((60 + j * 0) / A().k), dx = r.left - b.left, dy = r.top - b.top, s = r.width / b.width;
+      f.style.transformOrigin = '0 0';
+      var an = f.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')', offset: 0 }, { transform: 'translate(' + dx * .1 + 'px,' + (dy * .1 - 14) + 'px) scale(' + (1 + (s - 1) * .2) + ')', offset: .7 }, { transform: 'none', offset: 1 }],
+        { duration: Math.round(320 / A().k), delay: j * d, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' });
+      an.onfinish = function () { f.style.transformOrigin = ''; };
+      after(function () { sfx('pop', { k: j }); }, j * d + Math.round(200 / A().k));
+    });
   }
 
   // ------------------------------------------------------------------ 藏家寶箱
@@ -499,7 +535,9 @@
       if (d && !d.shown) { d.shown = true; H.toast(U('dareDone', { n: mt(out.dareCash) }), 'gold keep'); H.cashRise(d.from, d.to); }
     }, ms('pop'));
     // v143（新牌桌）：上面寫「點一下掀開」就真的等你點；1.2 秒起蓋子自己晃一晃提醒，4 秒沒點才自己開（原本 1.2 秒就自己開了，手還沒伸過去）
-    if (H.board12 && H.board12()) { after(function () { var cr = S && !S.open && S.el && qs('.lt-crate', S.el); if (cr) cr.classList.add('nud'); }, ms('lid')); after(openLid, ms('lidWait')); }
+    var cap15 = out.quick && qs('.lt-crate .cap', S.el); if (cap15) cap15.style.visibility = 'hidden';
+    if (out.quick) after(openLid, ms('qlid') + (out.pity ? 700 : 0));   // v15：按過「掀開他的木箱」了，不用再點一次
+    else if (H.board12 && H.board12()) { after(function () { var cr = S && !S.open && S.el && qs('.lt-crate', S.el); if (cr) cr.classList.add('nud'); }, ms('lid')); after(openLid, ms('lidWait')); }
     else after(openLid, ms('lid'));
   }
   function openLid() {
@@ -533,10 +571,21 @@
     if (S.kind === 'chest' && !S.open) S.open = true;
     for (var i = 0; i < S.flipped.length; i++) S.flipped[i] = true;
     render();
+    if (both15() && S.p.cardDone) try { H.unsay('o'); } catch (e) { console.error(e); }   // 只剩配件：老闆教「背包越厚……」那句收掉
     if (!S.enc) policyHook();
   }
 
+  // v15：這一列唱片的面板要多高（小結算那一頁跟它一樣高，按下去鏡頭才不用再動一次）。只量、不留在畫面上
+  function measure(p) {
+    if (!H || !H.probe || !p || !(p.cards || []).length) return 0;
+    var keep = S, h = 0;
+    S = { kind: p.kind, p: p, out: null, el: null, open: true, popped: true, flipped: p.cards.map(function () { return true; }), money: [] };
+    try { h = H.probe(sheetHTML(), 'reward lt-sheet ' + p.kind + (fxRow() ? ' v8fx' : '')); } catch (e) { console.error(e); }
+    S = keep; return h;
+  }
+
   W.DipLabLoot = {
+    measure: measure,
     configure: function (host) { H = host || null; },
     lootFlow: lootFlow,
     chestFlow: chestFlow,

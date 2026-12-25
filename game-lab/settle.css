@@ -1,0 +1,266 @@
+/* settle.css：打完一位的小結算、打贏傳說藏家的結算（v15；settle.js；dev/v15/SPEC.md §3、§4）。前綴 tl-；面板沿用 .lb-sheet
+ * 顏色：黑白灰；金只給藏家送的那張、錢、險勝那顆章；橘只給「有雜音」那顆貼紙（cond.css）、被剋。經驗條用黑。
+ */
+.lb-sheet.tally{padding:10px 12px 0;overflow:hidden;font-family:var(--zh);-webkit-user-select:none;user-select:none;}
+.lb-sheet.tally .pre{opacity:0;pointer-events:none;}   /* 還沒亮出來的點不到（手指穿過去＝點空白＝到齊） */
+.lb-sheet.tally>*{flex:none;}
+.lb-sheet.tally.scr{overflow-y:auto;}   /* 比 548 還矮的畫面才有（settle.js fit） */
+.lb-sheet.tally .foot{margin-top:auto;padding-top:8px;}
+.lb-sheet.tally>.tl-sp{flex:none;height:8px;}   /* 最後一列不要貼著黑鈕上緣那條線（有三張探頭的，間隔在 .tl-pk 自己身上，沒有這一格） */
+.tl-go{min-height:52px;font-size:17px;letter-spacing:.06em;}
+@media (max-height:600px){.tl-go{min-height:46px;}.lb-sheet.tally .foot{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));}}
+/* 全亮了才能按：黑鈕先淡（style.css .talk.arming） */
+.lb-sheet.tally.rise{animation:tlRise .34s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes tlRise{from{transform:translateY(54px);opacity:0;}60%{opacity:1;}to{transform:none;opacity:1;}}
+
+/* ---------- 小結算：左邊大封面＋章，右邊幾行 */
+.tl-top{position:relative;display:flex;gap:14px;align-items:stretch;}
+.tl-cv{position:relative;flex:none;width:128px;height:128px;margin:0 8px 8px 0;display:block;}
+.tl-cv .lb-cv,.tl-b5 .cv .lb-cv,.tl-gv .cv .lb-cv,.tl-w .sl .lb-cv,.tl-w .h .lb-cv{width:100%;height:100%;display:block;aspect-ratio:auto;padding:0;}
+.tl-cv .lb-cv{box-shadow:0 3px 10px rgba(0,0,0,.22);}
+.tl-st{position:absolute;right:-12px;bottom:-8px;z-index:4;padding:3px 9px 2px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:900 20px/26px var(--zh);letter-spacing:.1em;text-indent:.1em;white-space:nowrap;transform:rotate(-5deg);box-shadow:0 3px 10px rgba(0,0,0,.18);pointer-events:none;}
+.tl-st.cl{color:var(--gold);border-color:var(--gold);}
+.tl-st.slam{animation:tlSlam .2s cubic-bezier(.5,0,.9,.5) both;}
+@keyframes tlSlam{0%{opacity:0;transform:rotate(-13deg) scale(2.5);}40%{opacity:1;}84%{transform:rotate(-5deg) scale(.95);}100%{opacity:1;transform:rotate(-5deg) scale(1);}}
+.tl-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.tl-h{margin:0;font:700 14px/19px var(--zh);letter-spacing:.02em;color:var(--ink);}
+.tl-h span{display:inline-block;}
+.tl-h.br span{display:block;}
+.tl-h.br .dot{display:none;}
+.tl-b0{margin-top:3px;font:400 12px/16px var(--zh);color:var(--gray2);letter-spacing:.04em;}
+.tl-big{font:900 22px/27px var(--zh);letter-spacing:.01em;color:var(--ink);}
+.tl-big span{display:inline-block;white-space:nowrap;}
+.tl-al{font:400 13px/18px var(--zh);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tl-cl{display:flex;align-items:baseline;gap:9px;margin-top:auto;white-space:nowrap;overflow:hidden;}
+.tl-tot{flex:none;font:400 12px/16px var(--mono);color:var(--gray2);letter-spacing:-.02em;}
+.tally.nt .tl-tot{display:none;}   /* 放不下（settle.js fit） */
+.tl-cash{flex:none;font:700 18px/22px var(--mono);letter-spacing:.01em;color:var(--gold-ink);transform-origin:0 60%;}
+.tl-cash.hit{animation:tlHit .3s ease-out;}
+@keyframes tlHit{0%{transform:scale(1);}35%{transform:scale(1.18);}100%{transform:scale(1);}}
+.tl-rec{position:absolute;right:0;top:-2px;z-index:3;padding:1px 8px;background:var(--ink);color:#fff;font:700 12px/20px var(--zh);letter-spacing:.06em;transform:rotate(4deg);}
+.tl-cv .tl-rec{right:auto;left:-6px;top:-5px;transform:rotate(-4deg);}   /* 小結算：貼在封面左上角（右邊是標題） */
+.tl-rec.pop{animation:tlPop .26s cubic-bezier(.3,1.7,.6,1) both;}
+@keyframes tlPop{0%{opacity:0;transform:scale(1.9);}100%{opacity:1;}}
+.lb-sheet.tally .up{animation:tlUp .22s ease-out both;}
+@keyframes tlUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* ---------- 經驗、聲望 */
+.tl-xp{display:flex;align-items:center;gap:8px;margin-top:6px;font:400 13px/18px var(--zh);color:var(--ink);}
+.tl-xp>b,.tl-hp b{font-weight:400;color:var(--gray2);}
+.tl-xp .bar{position:relative;flex:1;min-width:36px;height:8px;background:#fff;border:1px solid var(--ink);overflow:hidden;}
+.tl-xp .bar.no{visibility:hidden;}
+.tl-xp .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:width .42s cubic-bezier(.3,.7,.3,1);}
+.tl-xp .lv{font-weight:700;opacity:0;white-space:nowrap;}
+.tl-xp.up .lv{opacity:1;}
+.lb-sheet.tally .tl-xp.up:not(.fl){animation:none;}
+.tl-xp.fl .bar{animation:tlFull .42s ease-out;}
+.tl-xp.fl .lv{animation:tlHit .34s ease-out;transform-origin:0 60%;}
+@keyframes tlFull{0%{filter:invert(0);}25%{filter:invert(1);}55%{filter:invert(0);}75%{filter:invert(1);}100%{filter:invert(0);}}
+.tl-hp{margin-left:auto;padding-left:6px;white-space:nowrap;}
+.tl-hp em{margin-left:5px;font:700 14px/18px var(--mono);font-style:normal;color:var(--ink);}
+.tl-deal,.tl-note{margin:5px 0 0;font:700 13px/19px var(--zh);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tl-deal{display:flex;gap:0;}
+/* 有《片名》的一行（settle.js cutHTML）：.tl-ct＝《片名》，放不下就「…」；.tl-ce＝後面那幾個字，一定完整 */
+.tally .tl-ct{flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tally .tl-ce{flex:none;white-space:nowrap;}
+.tl-deal .ok{flex:none;margin-left:5px;font-style:normal;font-weight:900;}
+.tl-deal.no{font-weight:400;color:var(--gray2);}
+.tl-note{font-weight:400;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;}
+
+/* ---------- 洗片那一列（播壞了也是這一列） */
+.tl-w{position:relative;display:flex;align-items:center;gap:12px;margin-top:8px;padding:6px;border:1px solid var(--line);background:#fff;overflow:hidden;}
+.tl-w .wc{position:relative;flex:none;width:56px;height:56px;display:block;}
+.tl-w .sl,.tl-w .di{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+.tl-w .sl{z-index:2;}
+.tl-w .di{z-index:1;opacity:0;}
+.tl-w .di i{position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle closest-side,#fff 0 7%,var(--gold) 8% 34%,transparent 35%),repeating-radial-gradient(circle closest-side,#161616 0 1.5px,#2e2e2e 1.5px 3px);}
+/* 灰塵：蓋在封面與唱片上，洗的時候從左擦到右 */
+.tl-w:not(.ok):not(.brk) .wc::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.55;
+  background:radial-gradient(circle at 18% 22%,#cfc9bd 0 1px,transparent 1.6px),radial-gradient(circle at 62% 14%,#cfc9bd 0 1.4px,transparent 2px),radial-gradient(circle at 40% 52%,#d8d2c6 0 1px,transparent 1.6px),radial-gradient(circle at 82% 46%,#cfc9bd 0 1.2px,transparent 1.8px),radial-gradient(circle at 28% 80%,#cfc9bd 0 1.4px,transparent 2px),radial-gradient(circle at 70% 78%,#d8d2c6 0 1px,transparent 1.6px),linear-gradient(rgba(190,184,172,.5),rgba(190,184,172,.5));}
+.tl-w .wt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.tl-w .w1{font:700 14px/19px var(--zh);color:var(--ink);display:flex;flex-wrap:wrap;}   /* 《片名》跟後面那幾個字各一段：放不下就整組換到第二行 */
+.tl-w .w2{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;font:400 12px/17px var(--zh);color:var(--gray2);}
+.tl-w .ax{flex:none;padding:0 5px;color:#fff;font:700 12px/17px var(--zh);font-style:normal;}
+.tl-w .ax.c{background:var(--c);}.tl-w .ax.o{background:var(--o);}.tl-w .ax.h{background:var(--h);}
+.tl-w .ax em{display:inline-block;font:700 13px/17px var(--mono);font-style:normal;}
+.tl-w .ax em.hop{animation:tlHop .22s cubic-bezier(.3,1.7,.6,1);}
+@keyframes tlHop{0%{transform:scale(1);}40%{transform:scale(1.7);}100%{transform:scale(1);}}
+.tl-wb{flex:none;flex-direction:column;gap:0;min-width:74px;min-height:46px;padding:4px 10px;font-size:13px;letter-spacing:.02em;}
+.tl-wb b{font:700 14px/18px var(--mono);}
+.tl-wb:disabled{opacity:1;color:var(--gray2);border-color:var(--line);background:#f4f4f4;}
+.tl-wb.bye{opacity:0;transition:opacity .12s;pointer-events:none;}
+.tl-w .cnd.fr{transform-origin:0 100%;}
+/* 兩張以上：疊在一起的封套（第一張在最上面，露出後面兩張的邊）。洗的時候一張一張滑走、下一張頂上來擦掉灰塵，洗完再疊回來 */
+.tl-w.st .sl{top:8px;width:48px;height:48px;transition:transform .15s cubic-bezier(.3,.8,.4,1),opacity .15s;transform:translate(0,0);z-index:5;}
+.tl-w.st .sl .lb-cv{box-shadow:0 0 0 1px #fff;}
+.tl-w.st .sl.s1{transform:translate(4px,-4px);z-index:3;}
+.tl-w.st .sl.s2{transform:translate(8px,-8px);z-index:2;}
+.tl-w.st .sl.s3{transform:translate(8px,-8px);z-index:1;opacity:0;}
+.tl-w.st .sl.out{transform:translate(-62px,2px) rotate(-9deg);z-index:7;transition-timing-function:cubic-bezier(.5,0,.9,.6);}
+.tl-w.st:not(.ok) .sl:not(.s0){pointer-events:none;}
+.tl-w.st:not(.ok) .sl:not(.s0):not(.out) .cnd{visibility:hidden;}
+/* 都洗好了：攤開排成一排（位置由 settle.js spread 算） */
+.tl-w.ok.st .wc{transition:width .2s ease-out;}
+.tl-w.ok.st .sl{top:4px;transition:transform .24s cubic-bezier(.2,.9,.3,1.15);}
+.tl-w.ok.sq .sl:not(:last-child) .cnd{display:none;}
+.tl-w.st .di{top:8px;width:48px;height:48px;z-index:4;}
+.tl-w.st:not(.ok):not(.brk) .wc::after{inset:8px 8px 0 0;z-index:6;}
+.tl-w.run .wc::after{display:none;}
+.tl-w .sl.dt::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.55;background:radial-gradient(circle at 18% 22%,#cfc9bd 0 1px,transparent 1.6px),radial-gradient(circle at 62% 14%,#cfc9bd 0 1.4px,transparent 2px),radial-gradient(circle at 40% 52%,#d8d2c6 0 1px,transparent 1.6px),radial-gradient(circle at 82% 46%,#cfc9bd 0 1.2px,transparent 1.8px),radial-gradient(circle at 28% 80%,#cfc9bd 0 1.4px,transparent 2px),linear-gradient(rgba(190,184,172,.5),rgba(190,184,172,.5));}
+.tl-w .sl.wp::after{animation:tlWipe .15s .04s linear both;}
+.tl-w .sl.wp::before{content:'';position:absolute;top:0;bottom:0;left:0;width:18px;z-index:6;pointer-events:none;background:linear-gradient(90deg,rgba(214,237,249,0),rgba(150,205,235,.85) 60%,#fff);animation:tlCloth2 .17s .03s linear both;}
+@keyframes tlCloth2{0%{opacity:0;transform:translateX(-8px);}15%{opacity:1;}85%{opacity:1;}100%{opacity:0;transform:translateX(40px);}}
+.tl-w.wash .lb-cv,.tl-w.run .lb-cv{pointer-events:none;}   /* 正在洗：點下去＝直接到齊，不要跳去看唱片資訊 */
+.tl-w.wash:not(.st) .sl,.tl-w.wash.st .sl.s0{animation:tlSl .86s ease-in-out both;}
+.tl-w.wash .di{animation:tlDi .86s ease-in-out both;}
+.tl-w.wash .di i{animation:tlSpin .5s linear infinite;}
+.tl-w.wash .wc::after{animation:tlWipe .5s .16s linear both;}
+.tl-w.wash::before{content:'';position:absolute;top:0;bottom:0;left:0;width:30px;z-index:6;pointer-events:none;background:linear-gradient(90deg,rgba(214,237,249,0),rgba(150,205,235,.85) 60%,#fff);animation:tlCloth .5s .16s linear both;}
+@keyframes tlSl{0%{transform:none;}18%,76%{transform:translateX(-46%) rotate(-3deg);}100%{transform:none;}}
+@keyframes tlDi{0%{opacity:1;transform:none;}18%,76%{opacity:1;transform:translateX(16%);}100%{opacity:1;transform:none;}}
+@keyframes tlSpin{to{transform:rotate(360deg);}}
+@keyframes tlWipe{from{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);}to{-webkit-clip-path:inset(0 0 0 100%);clip-path:inset(0 0 0 100%);}}
+@keyframes tlCloth{0%{opacity:0;transform:translateX(-10px);}12%{opacity:1;}88%{opacity:1;}100%{opacity:0;transform:translateX(74px);}}
+.tl-w.shine .cnd.fr{animation:tlFr .24s cubic-bezier(.3,1.7,.6,1) both;}
+@keyframes tlFr{0%{opacity:0;transform:scale(2);}100%{opacity:1;transform:scale(1);}}
+.tl-w.shine::after{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:46px;z-index:6;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95) 45%,rgba(214,237,249,.9) 55%,transparent);animation:tlSheen .5s ease-out both;}
+@keyframes tlSheen{from{transform:translateX(-60px);}to{transform:translateX(430px);}}
+.tl-w.nxt{animation:tlNxt .24s ease-out both;}
+@keyframes tlNxt{from{opacity:0;transform:translateX(26px);}to{opacity:1;transform:none;}}
+/* 壞了：裂成兩半、灰 */
+.tl-w .w2 .mo{display:flex;min-width:0;max-width:100%;}.tl-w .w2 .mo i{font-style:normal;white-space:nowrap;}.tl-w .w2 .mo i:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.tl-w.brk .h{position:absolute;inset:0;display:block;filter:grayscale(1);opacity:.72;}
+.tl-w.brk .h.a{-webkit-clip-path:polygon(0 0,62% 0,52% 20%,63% 33%,45% 52%,56% 66%,38% 82%,44% 100%,0 100%);clip-path:polygon(0 0,62% 0,52% 20%,63% 33%,45% 52%,56% 66%,38% 82%,44% 100%,0 100%);transform:translate(-2px,1px) rotate(-2deg);}
+.tl-w.brk .h.b{-webkit-clip-path:polygon(62% 0,100% 0,100% 100%,44% 100%,38% 82%,56% 66%,45% 52%,63% 33%,52% 20%);clip-path:polygon(62% 0,100% 0,100% 100%,44% 100%,38% 82%,56% 66%,45% 52%,63% 33%,52% 20%);transform:translate(3px,-1px) rotate(2.4deg);}
+
+/* ---------- 三張蓋著的露出上緣（卡背跟 loot.css .lt-back 同一個樣子） */
+.tl-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;margin-top:auto;padding:0 2px;overflow:hidden;opacity:1;}
+.tl-pk{border-top:8px solid transparent;box-sizing:content-box;}
+.lb-sheet.tally .tl-pk+.foot{margin-top:0;padding-top:0;}   /* 三張從黑鈕後面探出頭 */
+.lb-sheet.tally.roomy .tl-pk+.foot{margin-top:calc(-1*var(--rg,0px));}   /* 高螢幕每一列中間撐開的那一份，不要撐在它們中間 */
+.tl-pk.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;}
+.tl-pk .pk{position:relative;display:block;width:100%;aspect-ratio:1/1;background:#1b1b1b;border:1px solid var(--ink);transition:transform .3s cubic-bezier(.3,1.4,.5,1);}
+@supports not (aspect-ratio:1/1){.tl-pk .pk{height:0;padding-top:100%;}}
+.tl-pk .rec{position:absolute;left:11%;top:11%;width:78%;height:78%;border-radius:50%;background:repeating-radial-gradient(circle,#2c2c2c 0 1px,#141414 2px 3px);box-shadow:0 0 0 1px #3a3a3a;}
+.tl-pk .rec::after{content:'';position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 3px #e9d9b0;}
+.tl-pk .pk.gold{background:#241c08;box-shadow:inset 0 0 0 3px var(--gold);}
+.tl-pk .pk.gold .rec::after{background:var(--gold);}
+.lb-sheet.tally .tl-pk.pre{opacity:1;}
+.tl-pk.pre .pk{transform:translateY(100%);}
+
+/* ---------- 打贏傳說藏家 */
+.tl-bt{position:relative;display:flex;align-items:center;gap:14px;min-height:36px;padding:0 2px;}
+.tl-bt .tl-st{position:static;flex:none;font-size:18px;line-height:24px;}
+.tl-bt h3{margin:0;flex:1;min-width:0;font:700 16px/21px var(--zh);letter-spacing:.02em;text-wrap:balance;}
+.tl-bt h3 span{display:inline-block;}
+.tl-bt.rec h3{padding-right:66px;}   /* 右上角有「破紀錄」那顆黑章：標題不要寫到它底下 */
+.tally.boss.k1 .tl-bt.rec h3{padding-right:0;}
+@media (max-width:380px){.tl-bt{gap:10px;}.tl-bt h3{font-size:15px;}}
+/* 三格數字放不下收掉的時候（k1），錢改寫在標題右邊 */
+.tl-bt .c1{display:none;margin:0;flex:none;font-size:15px;line-height:20px;}
+.tally.boss.k1 .tl-bt .c1{display:block;}
+.tally.boss.k1 .tl-bt .c1:not(:last-child){transform:translateY(3px);}   /* 破紀錄那顆黑章在右上角：錢往下讓 */
+.tally.boss.k1 .tl-bt .tl-rec{top:-9px;line-height:17px;}
+.tl-b5{display:flex;justify-content:space-between;gap:8px;margin-top:16px;}
+.tl-b5 .c{position:relative;flex:0 1 72px;min-width:0;text-align:center;}
+.tl-b5.n1,.tl-b5.n2,.tl-b5.n3,.tl-b5.n4{justify-content:center;gap:12px;}
+.tl-b5 .cv{position:relative;display:block;width:100%;aspect-ratio:1/1;}
+.tl-b5 .hd{position:absolute;left:50%;top:-14px;z-index:3;width:28px;height:28px;margin-left:-14px;display:block;border-radius:50%;background:#fff;border:1px solid var(--ink);overflow:hidden;}
+.tl-b5 .hd svg,.tl-b5 .hd canvas,.tl-b5 .hd img{display:block;width:28px;height:auto;margin:1px auto 0;}
+.tl-b5 .c.gold .cv{box-shadow:0 0 0 3px var(--gold);}
+.tl-b5 .c.top.on .cv{box-shadow:0 0 0 3px var(--ink);}
+.tl-b5 .c.top.gold.on .cv{box-shadow:0 0 0 3px var(--gold),0 0 0 6px var(--ink);}
+.tl-b5 .tt{position:absolute;left:50%;bottom:-3px;z-index:4;transform:translateX(-50%);padding:0 5px;background:var(--ink);color:#fff;font:700 12px/17px var(--zh);white-space:nowrap;opacity:0;}
+.tl-b5 .c.top.on .tt{opacity:1;}
+.tl-b5 small{display:block;margin-top:7px;font:700 12px/16px var(--zh);letter-spacing:-.02em;white-space:nowrap;color:var(--ink);}
+.tl-b5 .c.drop{animation:tlDrop .2s cubic-bezier(.4,1.5,.6,1) both;}
+@keyframes tlDrop{0%{opacity:0;transform:translateY(-14px) scale(1.12);}100%{opacity:1;transform:none;}}
+.tl-gv{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px;border:3px solid var(--gold);background:var(--cream);}
+.tl-gv .cv{flex:none;width:76px;height:76px;display:block;}
+.tl-gv .gt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.tl-gv .gt b{font:900 18px/24px var(--zh);color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.tl-gv .gt small{font:400 13px/18px var(--zh);color:var(--cream-ink);text-wrap:balance;}
+.tl-gv.gin{animation:tlGin .32s cubic-bezier(.3,1.4,.5,1) both;}
+@keyframes tlGin{0%{opacity:0;transform:translateY(22px) scale(.96);}100%{opacity:1;transform:none;}}
+.tl-row{display:flex;align-items:center;gap:12px;margin-top:8px;}
+.tl-row .tl-cash{margin:0;flex:none;}
+.tl-row .tl-tot{margin-left:-4px;}
+.tl-row .tl-xp{flex:1;min-width:0;margin:0;gap:6px;white-space:nowrap;}   /* 不折行：太擠＝收「共 $n」（.nt），不要多一行把這一列擠掉（.k1） */
+
+/* 按了黑鈕、整頁往下收（ui.js sinkSheet 會換一個爸爸：CSS 動畫會重播一次，全部關掉）；三張蓋著的在上面那一頁跳起來的那一刻，這裡的收掉 */
+.lb-sheet.tally.gone,.lb-sheet.tally.gone *,.lb-sheet.tally.gone *::before,.lb-sheet.tally.gone *::after{animation:none!important;transition:none!important;}
+.lb-sheet.tally.gone .pre{opacity:0;}
+.lb-sheet.tally.gone.pk .tl-pk{animation:tlGone 1ms .15s linear forwards!important;}
+@keyframes tlGone{to{visibility:hidden;}}
+
+/* ---------- 放不下時照順序收（settle.js fit） */
+.tally.k1:not(.boss) .tl-al{display:none;}
+.tally.k2:not(.boss) .tl-cv{width:96px;height:96px;}
+.tally.k2:not(.boss) .tl-big{font-size:20px;line-height:25px;}
+.tally.k3:not(.boss) .tl-b0{display:none;}
+.tally.k4:not(.boss) .tl-w .w2{display:none;}
+.tally.k4:not(.boss) .tl-w .wc{width:46px;height:46px;}
+.tally.k4:not(.boss) .tl-w.st .sl,.tally.k4:not(.boss) .tl-w.st .di{width:38px;height:38px;}
+.tally.boss.k1 .tl-row{display:none;}
+.tally.boss.k2 .tl-b5 small{display:none;}
+.tally.boss.k2 .tl-b5{margin-bottom:4px;}
+.tally.boss.k3 .tl-gv .cv{width:52px;height:52px;}
+.tally.boss.k3 .tl-gv{padding:5px 8px;margin-top:8px;}
+.tally.boss.k4 .tl-w .w2{display:none;}
+.tally.boss.k4 .tl-w .wc{width:36px;height:36px;}
+.tally.boss.k4 .tl-w.st .sl,.tally.boss.k4 .tl-w.st .di{top:6px;width:30px;height:30px;}
+.tally.boss.k4 .tl-w.st .sl.s1{transform:translate(3px,-3px);}.tally.boss.k4 .tl-w.st .sl.s2,.tally.boss.k4 .tl-w.st .sl.s3{transform:translate(6px,-6px);}
+.tally.boss.k4 .tl-w.st:not(.ok):not(.brk) .wc::after{inset:6px 6px 0 0;}
+.tally.boss.k4 .tl-w{padding:4px 6px;margin-top:7px;}
+.tally.boss.k4 .tl-b5{justify-content:center;gap:18px;margin-top:12px;}
+.tally.boss.k4 .tl-gv{margin-top:6px;}
+.tally.boss.k4 .tl-b5 .c{flex:0 1 52px;}
+.tally.boss.k4 .tl-b5.n1{margin-top:18px;}   /* 只有他一格＝標題常折兩行，帽子不要頂到第二行 */
+/* 375×548、講好的＋洗片都有的那一場：五格、送的那張再緊一點 */
+.tally.boss.k6 .tl-bt{min-height:32px;}
+.tally.boss.k7 .tl-bt{min-height:32px;}
+.tally.boss.k7 .tl-b5{justify-content:center;gap:16px;margin-top:14px;}
+.tally.boss.k7 .tl-b5 .c{flex:0 1 48px;}
+.tally.boss.k7 .tl-b5 small{margin-top:5px;}
+.tally.boss.k7 .tl-row{margin-top:5px;}
+.tally.boss.k6 .tl-b5 .c{flex:0 1 46px;}
+.tally.boss.k6 .tl-gv{padding:2px 8px;}
+.tally.boss.k6 .tl-gv .cv{width:42px;height:42px;}
+.tally.boss.k6 .tl-gv .gt{gap:0;}
+.tally.boss.k6 .tl-deal{margin-top:4px;}
+/* 高螢幕：面板比內容高一大截＝封面、「送你」那框放大，剩的平分給每一列中間（settle.js fit 算 --rg） */
+.lb-sheet.tally.roomy{gap:var(--rg,0px);}
+.tally.roomy>.tl-sp{margin-top:calc(-1*var(--rg,0px));}   /* 那 8 px 不要再多吃一份間隔 */
+.tally.roomy:not(.boss) .tl-cv{width:180px;height:180px;}
+.tally.boss.roomy .tl-b5{margin-top:22px;}
+.tally.boss.big .tl-bt h3{font-size:20px;line-height:26px;}
+.tally.boss.big .tl-st{font-size:21px;line-height:30px;}
+.tally.boss.big .tl-row{flex-wrap:wrap;row-gap:14px;}
+.tally.boss.big .tl-cash{font-size:32px;line-height:38px;}
+.tally.boss.big .tl-tot{font-size:14px;}
+.tally.boss.big .tl-xp{flex:1 0 100%;}
+.tally.boss.roomy .tl-gv{padding:10px;gap:14px;}
+.tally.boss.roomy .tl-gv .cv{width:112px;height:112px;}
+.tally.boss.roomy .tl-gv .gt b{font-size:20px;line-height:27px;}
+/* 唱片架、深耕那幾句：放不下就只留上面的數字 */
+.tally.k5 .tl-note{display:none;}
+/* 高螢幕：封面放大、字放大一級，下面才不會空一大塊 */
+@media (min-height:800px){
+  .tl-cv{width:156px;height:156px;}
+  .tl-st{font-size:24px;line-height:30px;}
+  .tl-h{font-size:16px;line-height:22px;}
+  .tl-big{font-size:26px;line-height:32px;}
+  .tl-cash{font-size:21px;line-height:26px;}
+  .tl-xp{margin-top:10px;}
+  .tl-deal{font-size:14px;margin-top:8px;}
+}
+@media (max-width:374px){.tl-top{gap:10px;}.tl-cv{width:116px;height:116px;}.tl-big{font-size:21px;}.tl-b5{gap:6px;}.tl-w{gap:9px;}}
+@media (prefers-reduced-motion:reduce){
+  .lb-sheet.tally.rise,.lb-sheet.tally .up,.tl-st.slam,.tl-rec.pop,.tl-cash.hit,.tl-xp.fl .bar,.tl-xp.fl .lv,.tl-b5 .c.drop,.tl-gv.gin,.tl-w.nxt{animation:none;}
+  .tl-w.st .sl,.tl-w.ok.st .sl,.tl-w.ok.st .wc{transition:none;}
+  .tl-xp .bar i,.tl-pk .pk{transition:none;}
+}
+
+/* 同一個地方一直點過來、按了回不來的那種鈕（ui.js stickNo）：鈕上面寫一下，1.6 秒後自己不見 */
+.lb-stick{position:absolute;z-index:60;padding:2px 9px;background:var(--ink);color:#fff;font:700 13px/22px var(--zh);letter-spacing:.04em;white-space:nowrap;pointer-events:none;animation:tlUp .16s ease-out both;}
+@media (prefers-reduced-motion:reduce){.lb-stick{animation:none;}}

@@ -26,6 +26,7 @@
 //   v7「讓對決更好玩」（dev/v7/SPEC.md；匯出 v7Problems(C, E)）：C.v7 的 on／rules（＝engine V7_RULES 每條一個布林）、每一節數字的形狀與範圍（見函式前註解）、engine v7Of 照開關。
 //   v8「唱片行本身要好玩」（dev/v8/SPEC.md；匯出 v8Problems(C, E)）：C.v8 的鍵白名單、rules（＝engine V8_RULES；打開的要在 V8_IMPL）、數字範圍、畫面字長（籤名 2–3 字、效果句 ≤14、提示 ≤20、委託樣板）、熟客 ask.by、engine v8Of 照開關。
 //   v9（dev/v9/SPEC.md；匯出 v9Problems(C, E)）：C.v9 的頂層鍵白名單（on／duel／tal／plant）、duel／tal 的 rules（{規則名: 布林}，可以是空的；規則名英數字、不分大小寫不重複）、plant.on 布林、engine v9Of 照開關。
+//   v15（dev/v15/SPEC.md；匯出 v15Problems(C, E)）：C.v15 的數字、每一條字都在而且 {x} 對、塞得下它要去的地方、寫死的數字（連剋三次、四張挑一張）跟設定一樣、settle.js／want.js／endpage.js 等要的字都有
 //   片況（dev/v13/SPEC-cond.md；匯出 condProblems(C, E)）：C.cond 的數字（引擎收不收）、六級都有中文、每一條字都在而且 {x} 對、塞得下它要去的地方、寫死的數字跟 num／引擎一樣、不准寫還能放幾次。
 //   v6 第 4 段熟客冷知識（匯出 triviaCfgProblems(C)）：C.trivia 的開關與數字範圍、srcW／firstSrc／site／srcFmt、C.triviaLines 每位熟客每個來源 ≥2 句（至少一句不帶 {album}）、收尾 ≥2、triviaTag。
 //   v6 第 4 段發燒配件 gear2（匯出 gear2Problems(C, E)）：新配件 11 件的 g2 類別、fx 鍵白名單與範圍、desc／note／note2 長度、C.gear2 的 on／rewardTwo／reward／gear／pref／ui（見函式前註解）。
@@ -509,6 +510,7 @@ export function contentProblems(C, E) {
   bad.push(...ace10Problems(C, E));    // v10 王牌融進牌桌（C.v9.ace：名單、能力、翻面、教學第 6 手、畫面字）
   bad.push(...ui12Problems(C));        // v12 流程、序章面板的字（C.flow.ui、C.v9.ace.ui.p：每一條都在、{x} 對）
   bad.push(...condProblems(C, E));     // 片況（C.cond；2026-12-24）：六級、洗片、播壞、找回來的字與數字
+  bad.push(...v15Problems(C, E));      // v15 打贏他你要哪一樣、三種結算頁（C.v15）：數字、每一條字都在、{x} 對、塞得下、畫面要的字都有
   bad.push(...shop12Problems(C, E));   // v12 市集、櫃檯、委託、規則頁的字（C.shop12：每一條都在、{x} 對、寫死的事跟引擎一樣）
   bad.push(...v9Problems(C, E, { ship: true }));   // v9（C.v9 的開關骨架：on／duel／tal／plant；天賦線的板子 C.v9.tal）
   bad.push(...triviaCfgProblems(C));   // v6 第 4 段 熟客講唱片冷知識（C.trivia／C.triviaLines；trivia.json 本身由 build-trivia --check、lint-copy 擋）
@@ -2389,31 +2391,50 @@ const COND_KEYS = {
     'askNew:g:12 washer:n:18 mostLow?:n:8 mostBad?:n:8 ' +
     'try.sec::12 try.grade::8 try.gradeSub::22 try.wash::8 try.washSub::22 try.broke::8 try.brokeSub::22 try.brokeGo::22 try.found::8 try.foundSub::22 try.gearWash:name:12 try.mine?::8 try.mineSub?:pos:22',
   say: 'noisy:album:25 noisy0?:album:25 fair:album:25 fairSpent?:album:25 broke1::25 broke::25 brokeTalk::25 found:album:25 washed::25 washedLast::25 washedLastN?:k:25 washedLast1?:album:25 fairline?::25',
-  tip: 'look::20 fair::20 six:n:20 v8tag::20'
+  tip: 'look::20 fair::20 six:n:20 v8tag::20',
+  // v15 那一趟（run.cond.k.v15；dev/v15/SPEC.md §1）換掉、多出來的：同名的蓋過上面那一句（cond.js ui()／tip()）。fresh 跟 ui.fresh（醫生「新到」）同名：醫生那頁用 ui0 拿原本那一句
+  ui15: 'rule::36 washNote:n:36 washNone2::16 washFreeO:n:18 washFreeB:k,n:20 washFreeA::20 dirtyN:n:7 fresh::3 freshOpen:g:12 freshInfo::14 freshHit::10 freshKey::10 washDone:album:22 wearNoisy::12 wearFair::6 wearBroke:album:10 openWon:g:9 try.brokeSub::22 try.brokeGo::22',
+  tip15: 'fresh::20 wear::20'
 };
 const COND_LONG = { g: 'VG+', zh: '有雜音', from: 'FAIR', to: 'NM+', a: '經典', b: 'VG+', n: '2', k: '3', t: '《Loveless》、《Hosianna Mantra》', album: 'Loveless', tag: '平整', fx: '被剋少扣 3，剋中少扣 2', pos: '48', 'low.from': '5', 'low.to': '4', 'lowA.from': '5', 'lowA.to': '4', 'washNote.n': '800', 'washNote.a': 'NM', 'washGo.n': '2,400', 'washPoor.n': '1,600', 'washFree.n': '400', 'sellMin.n': '8', 'try.gearWash.name': '超音波洗碟機', 'sellLow.n': '200', 'gotIn.t': '《Loveless》等 3 張有雜音了' };
-const COND_TIMES = ['ui.wash1', 'ui.washN', 'ui.washMax', 'ui.mostLow', 'ui.mostBad'];
+const COND_TIMES = ['ui15.washNote', 'ui.wash1', 'ui.washN', 'ui.washMax', 'ui.mostLow', 'ui.mostBad'];
 export function condProblems(C, E) {
   const bad = [], ok = (cond, msg) => { if (!cond) bad.push('cond' + msg); return !!cond; }, obj = x => !!x && typeof x === 'object' && !Array.isArray(x), X = C.cond;
   if (!ok(obj(X) && obj(X.num) && obj(X.ui) && obj(X.say) && obj(X.tip), ' 要有 num／ui／say／tip')) return bad;
   ok(typeof X.on === 'boolean' && C.condTag === '新', '.on 要是布林、C.condTag 要是「新」');
-  for (const k of Object.keys(X)) ok(['on', 'num', 'ui', 'say', 'tip'].includes(k), '：不認得的一組 ' + k);
-  // 數字：等級由好到壞、最後一級這場出過就壞；剛拿到的、洗好的都不會有雜音
-  const N = X.num, int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi, CN = '零一二三四五六七八九十';
-  if (!ok(!E.condNumOk || E.condNumOk(N), '.num 引擎不收（grades 的 at 由大到小、最後一級是 1；caps、start 在 1～第一級之間）')) return bad;
-  const G = N.grades, at = h => G.find(g => h >= g.at) || G[G.length - 1], noisy = G.find(g => g.star > 0), last = G[G.length - 1];
-  if (!ok(!!noisy && G.every((g, i) => int(g.star | 0, 0, 2) && (!i || (g.star | 0) >= (G[i - 1].star | 0))) && last.star > 0, '.num.grades 的 star 要 0–2、越舊越多，最後一級一定有雜音')) return bad;
-  ok(Object.keys(N.start).sort().join() === 'buy,crate,dig,drop,gifts,own,sale', '.num.start 要剛好是 gifts own buy crate drop sale dig（engine COND_WHERE、condGift）');
-  const GF = Array.isArray(N.start.gifts) ? N.start.gifts : [], five = Math.max(0, ...Object.keys(C.gifts || {}).map(t => (E.giftsOf ? E.giftsOf(C, t) : C.gifts[t]).length));
-  ok(GF.length === five && GF.every((h, i) => !i || h >= GF[i - 1]) && new Set(GF.map(h => at(h).k)).size >= 3, '.num.start.gifts 要剛好 ' + five + ' 個（老闆送的由強到弱）、越強的越舊、至少三種等級（一開局就看得出每張不一樣）');
-  for (const [k, h] of Object.entries(N.start).filter(x => x[0] !== 'gifts').concat(GF.map((h, i) => ['送的第 ' + (i + 1) + ' 張', h]), N.caps.map((h, i) => ['洗過 ' + i + ' 次', h]))) ok(!at(h).star, '.num：' + k + '＝' + at(h).k + '，拿到／洗好就有雜音了');
-  ok(N.caps.length === 3 && N.caps[0] === G[0].at && at(N.caps[1]).k !== at(N.caps[2]).k, '.num.caps 要三格、第一格是全新、後兩格不同級（ui.washNote 寫第一次、第二次，醫生整新寫回到 ' + G[0].k + '）');
-  ok(int(N.price, 1, 9999) && int(N.sellCap, 0, 9999) && typeof N.back === 'number' && N.back > 0 && N.back <= 1, '.num：price、sellCap 要是整數，back 在 0–1');
+  for (const k of Object.keys(X)) ok(['on', 'num', 'ui', 'say', 'tip', 'num15', 'ui15', 'tip15'].includes(k), '：不認得的一組 ' + k);
+  const v15 = X.num15 != null; if (v15) ok(obj(X.num15) && obj(X.ui15) && obj(X.tip15), '：有 num15 就要有 ui15、tip15（v15 那一趟的數字與字）');
+  ok(v15 || !(C.v15 && C.v15.on !== false), '：C.v15 開著就要有 num15（少了，v15 的一趟會用舊的數字、沒有剛洗好）');
+  // 數字：等級由好到壞、最後一級這場出過就壞；剛拿到的、洗好的都不會有雜音。num＝舊的一趟（能洗兩次）、num15＝v15 的一趟（能洗三次）：同一套檢查
+  const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi, CN = '零一二三四五六七八九十', five = Math.max(0, ...Object.keys(C.gifts || {}).map(t => (E.giftsOf ? E.giftsOf(C, t) : C.gifts[t]).length));
+  const nums = (N, w, caps, note) => {
+    if (!ok(!E.condNumOk || E.condNumOk(N), w + ' 引擎不收（grades 的 at 由大到小、最後一級是 1；caps、start 在 1～第一級之間）')) return null;
+    const G = N.grades, at = h => G.find(g => h >= g.at) || G[G.length - 1], noisy = G.find(g => g.star > 0), last = G[G.length - 1];
+    if (!ok(!!noisy && G.every((g, i) => int(g.star | 0, 0, 2) && (!i || (g.star | 0) >= (G[i - 1].star | 0))) && last.star > 0, w + '.grades 的 star 要 0–2、越舊越多，最後一級一定有雜音')) return null;
+    ok(Object.keys(N.start).sort().join() === 'buy,crate,dig,drop,gifts,own,sale', w + '.start 要剛好是 gifts own buy crate drop sale dig（engine COND_WHERE、condGift）');
+    const GF = Array.isArray(N.start.gifts) ? N.start.gifts : [];
+    ok(GF.length === five && GF.every((h, i) => !i || h >= GF[i - 1]) && new Set(GF.map(h => at(h).k)).size >= 3, w + '.start.gifts 要剛好 ' + five + ' 個（老闆送的由強到弱）、越強的越舊、至少三種等級（一開局就看得出每張不一樣）');
+    for (const [k, h] of Object.entries(N.start).filter(x => x[0] !== 'gifts').concat(GF.map((h, i) => ['送的第 ' + (i + 1) + ' 張', h]), N.caps.map((h, i) => ['洗過 ' + i + ' 次', h]))) ok(!at(h).star, w + '：' + k + '＝' + at(h).k + '，拿到／洗好就有雜音了');
+    ok(N.caps.length === caps && N.caps[0] === G[0].at && new Set(N.caps.slice(1).map(h => at(h).k)).size === caps - 1, w + '.caps 要' + CN[caps] + '格、第一格是全新、後面每一格不同級（' + note + '）');
+    ok(int(N.price, 1, 9999) && int(N.sellCap, 0, 9999) && typeof N.back === 'number' && N.back > 0 && N.back <= 1, w + '：price、sellCap 要是整數，back 在 0–1');
+    ok(!('v15' in N), w + '：v15 是引擎開局寫的記號，不要寫在 content');
+    return { G, noisy, last };
+  };
+  const N = X.num, R0 = nums(N, '.num', 3, 'ui.washNote 寫第一次、第二次，醫生整新寫回到全新'); if (!R0) return bad;
+  const { G, noisy, last } = R0; ok(!('fresh' in N), '.num：剛洗好多幾星（fresh）只准寫在 num15，舊的一趟沒有');
+  if (v15) {
+    const N5 = X.num15, R5 = nums(N5, '.num15', 4, 'ui15.washNote 寫一張洗三次就洗不動'); if (!R5) return bad;
+    ok(int(N5.fresh, 1, 3), '.num15.fresh（剛洗好第一次播多幾星）要是 1–3，現在 ' + N5.fresh);
+    ok(R5.G.map(g => g.k).join() === G.map(g => g.k).join() && R5.noisy.k === noisy.k && R5.noisy.star === noisy.star, '.num15.grades 的名字、第一個有雜音的要跟 num 一樣（ui.zh、gotVG、say.noisy 兩種一趟共用）');
+    ok(R5.G.every((g, i) => g.at === R5.G.length - i), '.num15.grades 要一級一次（at 一路 −1）：ui15.rule 寫「每出一次降一級」，引擎出一次扣 1');
+    ok(Object.keys(N5).filter(k => k !== 'fresh').sort().join() === Object.keys(N).sort().join(), '.num15 的欄位要跟 num 一樣，只多一個 fresh');
+  }
   ok(Object.keys(X.ui.zh || {}).join() === G.map(g => g.k).join() && new Set(Object.values(X.ui.zh || {})).size === G.length, '.ui.zh 要跟 num.grades 一級一句（' + G.map(g => g.k).join(' ') + '），不能重複');
   // 字：都在、{x} 對、塞得下
   const flat = (o, p) => Object.entries(o).flatMap(([k, v]) => obj(v) ? flat(v, p + k + '.') : [[p + k, v]]), vars = t => [...new Set([...String(t).matchAll(/\{(\w+)\}/g)].map(m => m[1]))].sort().join();
   const wide = t => [...t].reduce((n, ch) => n + (/[\x20-\x7e]/.test(ch) ? 0.5 : 1), 0), kit = ((C.tryKit || {}).ui) || {}, T = {};
   for (const [g, list] of Object.entries(COND_KEYS)) {
+    if (!obj(X[g])) continue;                                                              // ui15、tip15：沒有 v15 那一組就不查
     const want = Object.fromEntries(list.split(' ').map(x => { const m = /^(.+?)(\?)?:([\w,]*):([\d.]+)$/.exec(x); return [m[1], { opt: !!m[2], ph: m[3], max: +m[4] }]; })), got = Object.fromEntries(flat(X[g], ''));
     for (const [k, v] of Object.entries(got)) {
       T[g + '.' + k] = String(v);
@@ -2427,7 +2448,7 @@ export function condProblems(C, E) {
       ok(vars(v) === q.ph, w + ' 的 {x} 要是「' + (q.ph || '沒有') + '」，現在「' + (vars(v) || '沒有') + '」：' + v);
       const full = v.replace(/\{(\w+)\}/g, (m, x) => COND_LONG[k + '.' + x] || COND_LONG[x] || m);
       ok(wide(full) <= q.max, w + ' 太長（最多 ' + q.max + ' 個全形字，現在 ' + wide(full) + '）：' + full);
-      if (g !== 'ui') ok(full.split(/[。？！]/).every(x => [...x].length <= 25), w + ' 有一句超過 25 個字：' + full);
+      if (!g.startsWith('ui')) ok(full.split(/[。？！]/).every(x => [...x].length <= 25), w + ' 有一句超過 25 個字：' + full);
     }
   }
   for (const [k, v] of Object.entries(T)) {
@@ -2440,6 +2461,12 @@ export function condProblems(C, E) {
   const has = (k, x, why) => ok(String(T[k] || '').includes(x), '.' + k + ' 要寫「' + x + '」（' + why + '）：' + T[k]), less = '少 ' + noisy.star + ' 星';
   ok(new RegExp(noisy.k.replace(/\W/g, '\\$&') + ' 起?(?:最高的)?' + less).test(T['ui.rule'] || ''), '.ui.rule 要寫「' + noisy.k + '（起）' + less + '」（num.grades）：' + T['ui.rule']); has('ui.rule', last.k + ' 再出就壞', '最後一級'); has('ui.washNone2', noisy.k, '第一個有雜音的'); has('tip.fair', last.k, '最後一級');
   for (const k of ['ui.gotVG', 'say.noisy']) has(k, less, 'num.grades 的 star');
+  if (v15) {
+    const N5 = X.num15, more = '多 ' + N5.fresh + ' 星';
+    has('ui15.rule', '每出一次降一級', '引擎 condWear'); has('ui15.wearNoisy', '下次' + less, 'num15.grades'); has('ui15.rule', noisy.k + ' 起' + less, 'num15.grades'); has('ui15.rule', last.k + ' 再出就壞', '最後一級'); has('ui15.washNone2', noisy.k, '第一個有雜音的'); has('ui15.washNote', '洗' + CN[N5.caps.length - 1] + '次就洗不動', 'num15.caps 幾格');
+    for (const k of ['ui15.rule', 'ui15.washNote', 'ui15.freshOpen', 'ui15.freshInfo', 'ui15.freshHit', 'ui15.washDone', 'tip15.fresh']) has(k, more, 'num15.fresh'); has('ui15.freshKey', '那 ' + N5.fresh + ' 星', 'num15.fresh');
+    for (const k of ['ui15.rule', 'ui15.washNote', 'ui15.freshInfo', 'ui15.washDone', 'tip15.fresh']) has(k, '第一次播', '只有第一次播有');
+  }
   has('ui.try.grade', CN[G.length] + '種', 'num.grades 有幾級'); has('ui.try.gradeSub', '從 ' + G[0].k + ' 排到 ' + last.k, 'num.grades 頭尾');
   for (const k of ['ui.brokeFill', 'ui.brokeFillN']) has(k, '不滿' + CN[(E.CFG || {}).handSize] + '張', '台上幾張 engine CFG.handSize');
   ok(int(N.free, 0, 9) && int(N.floor, (E.CFG || {}).handSize, 20), '.num：free（洗碟機每一輪免費幾張）、floor（背包最少留幾張，不能少於台上那五張）要是整數');
@@ -2449,15 +2476,92 @@ export function condProblems(C, E) {
   for (const f of ['cond.js', 'duel.js', 'cardinfo.js', 'tutorial.js', 'econ.js', 'ui.js', 'stalls.js', 'loot.js']) {
     let src = ''; try { src = fs.readFileSync(path.join(LAB, f), 'utf8'); } catch (_) { continue; }
     for (const m of src.matchAll(f === 'cond.js' ? /\b(ui|say|tip|tryTx)\(((?:[^(),']|'[^']*'|\([^()]*\))*)/g : /\.(ui|say|tip|tryTx)\(((?:[^(),']|'[^']*'|\([^()]*\))*)/g))
-      for (const q of m[2].matchAll(/(?:^|[?:]\s*)'(\w{2,})'/g)) ok((m[1] === 'tryTx' ? 'ui.try.' + q[1] in T || q[1] in kit : m[1] + '.' + q[1] in T), '：' + f + ' 用到 ' + m[1] + "('" + q[1] + "')，C.cond." + m[1] + ' 沒有這條');
+      for (const q of m[2].matchAll(/(?:^|[?:]\s*)'(\w{2,})'/g)) ok((m[1] === 'tryTx' ? 'ui.try.' + q[1] in T || q[1] in kit : m[1] + '.' + q[1] in T || m[1] + '15.' + q[1] in T), '：' + f + ' 用到 ' + m[1] + "('" + q[1] + "')，C.cond." + m[1] + ' 沒有這條');
   }
   // 開一趟看引擎給的：整段數字快照進去、每個地方擺出來的等級都有中文；沒有片況的一趟籤名照舊
   if (X.on && E.condLive && E.condLive(C, '1')) {
-    const seed = { seedKey: 'cc-cond', runNo: 2, ace: 'hall', v7: '1' }, r = E.newRun(C, Object.assign({ v9: '1' }, seed)), r0 = E.newRun(C, Object.assign({ v9: '0' }, seed));
+    const seed = { seedKey: 'cc-cond', runNo: 2, ace: 'hall', v7: '1' }, r = E.newRun(C, Object.assign({ v9: '1', v15: false }, seed)), r0 = E.newRun(C, Object.assign({ v9: '0' }, seed));
     if (ok(E.condOn(r) && !E.condOn(r0), '：新牌桌那一趟要有片況、v9=0 那一趟不能有')) {
-      ok(JSON.stringify(r.cond.k) === JSON.stringify(N), '：run.cond.k 要＝C.cond.num');
+      ok(JSON.stringify(r.cond.k) === JSON.stringify(N) && !('v15' in r), '：?v15=0 那一趟的 run.cond.k 要＝C.cond.num');
+      if (v15 && E.v15Live && E.v15Live(C, '1')) {
+        const q = E.newRun(C, Object.assign({ v9: '1' }, seed)); ok(q.v15 && JSON.stringify(q.cond.k) === JSON.stringify(Object.assign({}, X.num15, { v15: 1 })), '：v15 那一趟的 run.cond.k 要＝C.cond.num15 加記號 v15');
+        for (const w of ['gift', 'bin', 'loot', 'chest', 'bargain', 'dig']) ok(X.ui.zh[E.condOffer(q, w)], '：engine condOffer（v15）' + w + '＝' + E.condOffer(q, w) + '，ui.zh 沒有');
+      }
       for (const w of ['gift', 'bin', 'blind', 'ask', 'trade', 'market', 'loot', 'spar', 'chest', 'draft', 'consignGet', 'bargain', 'dig', 'warehouse', 'gear']) ok(X.ui.zh[E.condOffer(r, w)], '：engine condOffer ' + w + '＝' + E.condOffer(r, w) + '，ui.zh 沒有');
       ok(!E.tagZh || (E.tagZh(r, C, 'mint') === X.ui.mint && E.tagZh(r0, C, 'mint') === (((C.v8 || {}).ui || {}).tag || {}).mint), '：籤「mint」有片況＝' + X.ui.mint + '、沒有＝原來的字（engine tagZh）');
+    }
+  }
+  return bad;
+}
+
+// ---------- v15 打贏他你要哪一樣、三種結算頁（C.v15；dev/v15/SPEC.md §2～§5；店主 2026-12-24）----------
+//   格式同 COND_KEYS：鍵:{x} 清單:最多幾個全形字（半形算半個；{x} 用 V15_LONG 代進去再量）；鍵後面 ?＝可以沒有。
+//   最多幾個字＝它要塞得下的地方：兩張牌的名字 7、小字 8、標題 18、對決頂欄那顆小籤 9、整條的鈕 14、一行的句子 18。新加的字要登記在這裡
+const V15_KEYS = 'ask:name:18 askS::18 hint::10 go::5 one::18 boss::18 bossSub:n:8 bossAce:album:18 keep:t:18 stick::6 ' +
+  'more::7 moreSub::8 fresh::7 freshSub::8 same:a:7 sameSub::8 his::7 hisSub:album:12 tag::7 tagSub::8 wash::7 washSub::8 washAll::7 washAllSub::8 cash:n:7 cashSub::8 crate::7 crateSub::8 gear::7 gearClean::8 gearChain::8 gearPick::12 gearNo::6 ' +
+  'chipClean::9 chipChain:k,n:9 chipOk::9 chipNo::9 ' +
+  'won:name:18 streak:n:8 record::6 close::4 best::8 read:n:12 up:e,n,p:14 hit:n:12 high:n:12 last:n:12 aceLast::8 xp::4 lv:n:8 hp::4 hpUp:n:4 deal:t:14 dealClean:n:14 dealChain:n:14 dealWash::14 dealWashAll::14 ' +
+  'noisy:album:18 noisySub::12 fair:album:18 fairSub::12 washGo::5 washFree::4 washPoor:n:7 noisyN:album,k:18 fairN:album,k:18 mixN:album,k:18 mixSub:n:12 washGoN:k:5 lastSub:g:12 total:n:8 washed:album:18 washedN:k:18 washedSub::12 washedLast::12 flip:n:14 flipNew:n:14 flipSame:a,n:14 back::14 num::10 ' +
+  'round:n:18 roundCut:n:18 give:album:18 giveOwn:album:18 unlock:fac:21 giveNew::8 top::6 lid::14 ' +
+  'w.close::5 w.up::5 w.read::5 w.ace::5 w.chain::5 w.clean::5 w.quick::5 w.ok::5 w.again::5 ' +
+  'endAt:n:14 endRec:n:18 endMore:n:18 endSame::18 endLess:n:18 endNear:n:18 endFirst::18 endOne::18 list::8 listSub::14 listAt:n:5 listLost::4 listMore:n:14 proud::14 proudAt:n,name:18 keepIt:album:18 keepSub::18 keepSwap::5 keepOk::14 try.sec::14 try.tally::14 try.tallySub::22 try.boss::14 try.bossSub::22 try.end::14 try.endSub::22';
+const V15_LONG = { name: '地下樂團吉他手', album: 'Loveless', a: '經典', n: '48', k: '3', t: '配件也給你', p: '5', e: '3', fac: '鎮店牌', 'cash.n': '3,000', 'total.n': '28,500', g: 'VG+', 'read.n': '12', 'up.n': '12', 'hit.n': '12', 'high.n': '12', 'last.n': '12', 'hpUp.n': '3', 'bossSub.n': '4', 'chipChain.n': '3', 'dealClean.n': '4', 'dealChain.n': '2', 'washPoor.n': '300', 'flip.n': '三', 'flipNew.n': '三', 'flipSame.n': '三', 'streak.n': '48' };
+// 兩張牌：引擎的那幾樣（engine W15_L／W15_R）各要一個名字；小字＝k＋Sub，配件那一樣的小字＝它的條件
+const V15_L = ['more', 'fresh', 'same', 'his', 'tag'], V15_R = ['wash', 'cash', 'crate', 'gear'];
+export function v15Problems(C, E) {
+  const bad = [], ok = (cond, msg) => { if (!cond) bad.push('v15' + msg); return !!cond; }, obj = x => !!x && typeof x === 'object' && !Array.isArray(x), X = C.v15;
+  if (!ok(obj(X) && obj(X.want) && obj(X.ui), '：C.v15 要有 want／ui')) return bad;
+  ok(typeof X.on === 'boolean' && C.v15Tag === '新', '.on 要是布林、C.v15Tag 要是「新」');
+  for (const k of Object.keys(X)) ok(['on', 'want', 'ui'].includes(k), '：不認得的一組 ' + k);
+  // 數字
+  const W = X.want, int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi, per = ((C.trial || {}).classes || []).length || 5;
+  ok(Object.keys(W).sort().join() === 'allFrom,cash,cashMax,cashUp,chain,gearFrom,poor,tagFrom', '.want 要剛好是 cash cashUp cashMax poor tagFrom gearFrom chain allFrom（engine wantRoll 讀這八個）：' + Object.keys(W));
+  ok(int(W.cash, 100, 1500) && W.cash % 100 === 0, '.want.cash（多給多少）要是 100–1500、整百：' + W.cash);          // 打贏一位 $1,500：多給的不能比打贏的錢還多
+  ok(int(W.cashUp, 100, 1500) && W.cashUp % 100 === 0 && int(W.cashMax, W.cash, 5000) && W.cashMax % 100 === 0, '.want.cashUp／cashMax（每一輪再多多少、最多）要整百、cashMax 至少跟 cash 一樣多、最多 5000：' + W.cashUp + '／' + W.cashMax);
+  ok(int(W.allFrom, 2, 10), '.want.allFrom（第幾輪起「免費洗一張」變「全部洗好」）要是 2–10：' + W.allFrom);
+  ok(int(W.poor, W.cash, 5000), '.want.poor（身上不到多少才出「多給」）要是整數、至少跟 cash 一樣多：' + W.poor);
+  ok(int(W.tagFrom, per + 1, 30), '.want.tagFrom（第幾位起會出「有一張帶籤」）要在第 2 輪以後（第 1 輪一次只多一件新東西）：' + W.tagFrom);
+  ok(int(W.gearFrom, 2, 10), '.want.gearFrom（第幾輪起達人那一位固定是有條件的配件）要是 2–10：' + W.gearFrom);
+  ok(int(W.chain, 2, 5), '.want.chain（連剋幾次）要是 2–5：' + W.chain);
+  // 引擎收不收：真的開一趟，看它抽得出來
+  if (X.on && E && E.v15Live && E.newRun && E.wantOf) {
+    const r = E.newRun(C, { seedKey: 'v15-check', runNo: 2, ace: 'hall', prologue: false }), w = E.wantOf(r, C);
+    if (E.v15Live(C)) ok(obj(r.v15) && JSON.stringify(r.v15.want) === JSON.stringify(W) && w && w.pos === 1 && V15_L.includes((w.l || {}).k) && V15_R.includes((w.r || {}).k), '：引擎開一趟抽不出這一位的兩樣（newRun → run.v15、run.want15）：' + JSON.stringify(w));
+    else ok(false, '.on 是 true，可是引擎說新開的一趟不會有（v15Live：整包輪流要開著）');
+  }
+  // 字：都在、{x} 對、塞得下
+  const flat = (o, p) => Object.entries(o).flatMap(([k, v]) => obj(v) ? flat(v, p + k + '.') : [[p + k, v]]), vars = t => [...new Set([...String(t).matchAll(/\{(\w+)\}/g)].map(m => m[1]))].sort().join();
+  const wide = t => [...t].reduce((n, ch) => n + (/[\x20-\x7e]/.test(ch) ? 0.5 : 1), 0), T = Object.fromEntries(flat(X.ui, ''));
+  const want = Object.fromEntries(V15_KEYS.split(' ').map(x => { const m = /^(.+?)(\?)?:([\w,]*):([\d.]+)$/.exec(x); return [m[1], { opt: !!m[2], ph: m[3], max: +m[4] }]; })), long = Object.assign({}, V15_LONG);
+  for (const e of Object.values(C.enemies || {})) if (e && typeof e.name === 'string' && wide(e.name) > wide(long.name)) long.name = e.name;      // 新客人名字更長＝照最長的量
+  for (const [k, v] of Object.entries(T)) ok(k in want, '.ui：不認得的鍵 ' + k + '（新加的字要寫進 tools/check-content.mjs 的 V15_KEYS：' + k + ':' + vars(v) + ':最多幾個字）');
+  for (const [k, q] of Object.entries(want)) {
+    const v = T[k], w = '.ui.' + k; if (v === undefined && q.opt) continue;
+    if (!ok(typeof v === 'string' && !!v.trim(), w + ' 少了或是空的')) continue;
+    ok(vars(v) === q.ph, w + ' 的 {x} 要是「' + (q.ph || '沒有') + '」，現在「' + (vars(v) || '沒有') + '」：' + v);
+    const full = v.replace(/\{(\w+)\}/g, (m, x) => long[k + '.' + x] || long[x] || m);
+    ok(wide(full) <= q.max, w + ' 太長（最多 ' + q.max + ' 個全形字，現在 ' + wide(full) + '）：' + full);
+    ok(!/\$\s*\d/.test(v), w + '：錢不要寫死，用 {n} 帶（want.cash、片況的 price）：' + v);
+    ok(!/[―—]|戰力|戰利品|發動|打倒|命中|寶箱|手牌|牌組|包包|遺物|還(能|可以|剩|夠)[^，。]*[次格場]|聽膩|耐聽|近全新/.test(v), w + '：用詞不對：' + v);
+  }
+  for (const k of [...V15_L, ...V15_R]) ok(typeof T[k] === 'string' && (k === 'gear' ? T.gearClean && T.gearChain : T[k + 'Sub']), '.ui：引擎會抽到「' + k + '」，要有名字跟小字（' + k + '、' + (k === 'gear' ? 'gearClean、gearChain' : k + 'Sub') + '）');
+  // 寫死的事
+  const CN = '零一二三四五六七八九', N5 = (C.cond || {}).num15 || {}, noisy = (N5.grades || []).find(g => g.star > 0) || {}, has = (k, x, why) => ok(String(T[k] || '').includes(x), '.ui.' + k + ' 要寫「' + x + '」（' + why + '）：' + T[k]);
+  ok(T.num === CN, '.ui.num 要剛好是 0–9 的中文（' + CN + '）：' + T.num);
+  has('gearChain', '連剋', 'want.chain'); has('gearChain', CN[W.chain] + '次', 'want.chain 是 ' + W.chain); has('w.chain', CN[W.chain] + '次', '跟配件那個條件同一個數字（want.chain）');
+  if ((N5.grades || []).length) has('freshSub', N5.grades[0].k, '三張都從最好的那一級開始（cond.num15.grades 第一級）');
+  if (N5.fresh > 0) has('washedSub', '多 ' + N5.fresh + ' 星', 'cond.num15.fresh'); if (noisy.star > 0) has('noisySub', '少 ' + noisy.star + ' 星', 'cond.num15.grades 的 star');
+  has('moreSub', CN[(((C.waveC || {}).loot || {}).n || 3) + 1] + '張', '打贏拿的那一列幾張（waveC.loot.n）＋ 1');
+  // 程式要的字都在、{x} 都有給：查不到就回 ''＝畫面上空一塊，看不出來。整支只用這一套字的（settle.js、want.js、endpage.js）查 U('x')；其他檔查 v15.ui.x 與取這一套字的那支函式
+  const seen = (f, k, line) => ok(typeof T[k] === 'string', '.ui 少了程式要的字：' + f + ' ' + line + '「' + k + '」');
+  for (const f of ['settle.js', 'want.js', 'endpage.js', 'ui.js', 'duel.js', 'loot.js', 'stalls.js', 'cond.js', 'tutorial.js', 'cardinfo.js', 'econ.js']) {
+    let src = ''; try { src = fs.readFileSync(path.join(LAB, f), 'utf8'); } catch (_) { continue; }
+    src = src.replace(/^\s*(\/\/|\*).*$/gm, '');
+    for (const m of src.matchAll(/v15\.ui\.(\w+)(?:\.(\w+))?/g)) if (!['length', 'split', 'replace'].includes(m[1])) seen(f, obj(X.ui[m[1]]) && m[2] ? m[1] + '.' + m[2] : obj(X.ui[m[1]]) ? Object.keys(X.ui[m[1]]).map(x => m[1] + '.' + x)[0] : m[1], 'v15.ui.');
+    const fn = ['settle.js', 'want.js', 'endpage.js'].includes(f) ? ['U'] : [...src.matchAll(/(?:function (\w+)\(|(?:var|const|let) (\w+) = (?:function ?\(|\(?\w+(?:, ?\w+)*\)? =>))[^\n]*v15[^\n]{0,40}\.ui\b/g)].map(m => m[1] || m[2]);
+    for (const name of new Set(fn)) for (const m of src.matchAll(new RegExp('(?:^|[^\\w.$])' + name.replace('$', '\\$') + "\\(((?:[^()',{]|'[^']*'|\\([^()]*\\))*)(?:, *\\{([^}]*)\\})?", 'g'))) {
+      const ks = [...m[1].replace(/[=!]==? *'[^']*'/g, '').matchAll(/'([\w.]+)'/g)].map(x => x[1]); if (/' *\+|\+ *'/.test(m[1])) continue;      // 接字串拼出來的鍵不查
+      for (const k of ks) { if (!seen(f, k, name + '()')) continue; const got = m[2] == null ? null : [...m[2].matchAll(/(?:^|,)\s*(\w+)\s*:/g)].map(x => x[1]); if (got) for (const v of vars(T[k]).split(',').filter(Boolean)) ok(got.includes(v), '.ui.' + k + ' 的 {' + v + '} 沒有給：' + f + ' ' + m[0].trim().slice(0, 80)); else if (vars(T[k]) && /\)$/.test(src.slice(m.index, m.index + m[0].length + 1))) ok(false, '.ui.' + k + ' 有 {' + vars(T[k]) + '}，' + f + ' 叫的時候沒有給：' + m[0].trim().slice(0, 80)); }
     }
   }
   return bad;

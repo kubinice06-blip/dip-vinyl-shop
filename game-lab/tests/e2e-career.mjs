@@ -223,6 +223,14 @@ async function loseToEnd(page, ms = 60000) {
   }
   return false;
 }
+// 一趟結束那一頁：v15 的一趟，樂歷過場卡等玩家點第一下才出來（那一下只叫出面板，按的那顆不算）。看明細：有卡先看完再點
+const on15 = page => C(page, () => !!(window.__lab.run && window.__lab.run.v15) && !/[?&]v9=0/.test(location.search));   // ?v9=0 的結束頁照舊那一張，就算這一趟有 v15
+async function openGain(page) {
+  await jsClick(page, '[data-a=cxp]'); await sleep(500);
+  if (!(await on15(page)) || !(await page.$('.lb-sheet.cxcard'))) return;
+  for (let i = 0; i < 6 && await page.$('.lb-sheet.cxcard'); i++) { await jsClick(page, '.lb-sheet.cxcard .lb-btn[data-a=next]'); await sleep(450); }
+  await sleep(400); await jsClick(page, '[data-a=cxp]'); await sleep(500);
+}
 // 來客畫面（「下一位」那顆）準備好
 const nightReady = (page, ms = 25000) => page.waitForFunction(() => window.__lab && window.__lab.screen() === 'night' && !!document.querySelector('.lb-night [data-a=go]') && !window.__lab.going(), null, { timeout: ms }).then(() => true, () => false);
 // 標題「推門」／結算「再挑戰一趟」之後走到來客畫面：挑種子（onSeeds 處理）、過場卡點掉、特價箱照點、對白往下
@@ -324,9 +332,11 @@ async function runSize(browser, w, h) {
       await C(page, () => window.__lab.go('end')); await sleep(900);
       const e1 = await C(page, () => ({ xp: window.__lab.save.career.xp, runs: window.__lab.save.runs.length, cxp: (document.querySelector('.lb-cxp .t') || {}).textContent }));
       // 明細
-      await jsClick(page, '[data-a=cxp]'); await sleep(500);
-      const m = await C(page, () => { const g = document.querySelector('.lb-modal .cx-gain'); return g ? { h1: g.querySelector('.lb-h1').textContent, li: [...g.querySelectorAll('.cx-parts li')].map(x => x.textContent), page: !!g.querySelector('[data-a=cxpage]') } : null; });
-      await jsClick(page, '.lb-modal [data-x]'); await sleep(400);
+      //   v15 的一趟：第一下只叫出過場卡 → 先按「再挑戰一趟」看卡，明細排到關掉天賦頁之後再看
+      const v15 = await on15(page), look = async () => { await openGain(page);
+        const g0 = await C(page, () => { const g = document.querySelector('.lb-modal .cx-gain'); return g ? { h1: g.querySelector('.lb-h1').textContent, li: [...g.querySelectorAll('.cx-parts li')].map(x => x.textContent), page: !!g.querySelector('[data-a=cxpage]') } : null; });
+        await jsClick(page, '.lb-modal [data-x]'); await sleep(400); return g0; };
+      const auto = !!(await page.$('.lb-sheet.cxcard')); let m = v15 ? null : await look();
       const from = e0.ent.from > 1 ? e0.ent.from : 1;
       const nPos = e0.ent.reached - from + 1;
       const liWant = [fill(x.partPos, { k: nPos, n: 15 * nPos })].concat(e0.ent.bestStreak > 0 ? [fill(x.partStreak, { k: e0.ent.bestStreak, n: 8 * e0.ent.bestStreak })] : []).concat(spec.record ? [fill(x.partRecord, { n: spec.record })] : [])
@@ -340,7 +350,7 @@ async function runSize(browser, w, h) {
       await jsClick(page, '.lb-sheet.cxcard [data-a=talent]'); await sleep(900);
       const k1 = await C(page, () => ({ page: !!document.querySelector('.lb-page .cx-page'), scr: window.__lab.screen(), card: !!document.querySelector('.lb-sheet.cxcard'), shelfLexp: Object.keys(window.__lab.save.shelf).filter(id => window.__lab.save.shelf[id].src === 'lexp') }));
       await jsClick(page, '.lb-page [data-a=close]'); await sleep(600);
-      const scr2 = await C(page, () => window.__lab.screen());
+      const scr2 = await C(page, () => window.__lab.screen()); if (v15) m = await look();
       // 重新整理：xp 不變；「看上一趟結算」數字一樣
       await openTitle(page, Q());
       const e2 = await C(page, () => ({ xp: window.__lab.save.career.xp, end: !!document.querySelector('[data-a=end]') }));
@@ -350,7 +360,7 @@ async function runSize(browser, w, h) {
       await C(page, () => { const r = window.__lab.run; r.lastLoss = { eHp: 2, eMax: 25, flip: { k: 3, kind: 'countered', p: 'c', e: 'h' }, at: r.stats.lostAt && r.stats.lostAt.enemyId }; r.checkpoints = [10, 20]; r.cpFrom = 10; window.__lab.go('end'); });
       await sleep(1200);
       const endBox = () => C(page, () => { const s = document.querySelector('.lb-screen.end .lb-scroll'); return { sh: s.scrollHeight, ch: s.clientHeight, xp: window.__lab.save.career.xp, close: !!document.querySelector('.lb-endhero .close'), cps: !!document.querySelector('.lb-cps'),
-        keep: !!document.querySelector('.lb-keep'), wall: !!document.querySelector('.lb-screen.end .lb-wall'), hero: Math.round(document.querySelector('.lb-endhero').getBoundingClientRect().height) }; });
+        keep: !!document.querySelector('.lb-keep'), wall: !!document.querySelector('.lb-screen.end .lb-wall'), hero: Math.round((document.querySelector('.lb-endhero') || document.querySelector('.lb-screen.end')).getBoundingClientRect().height), e15: !!document.querySelector('.lb-screen.end.e15') }; });
       const worst = await endBox();
       const scW = await noScroll(page);
       // 換成「這一趟的唱片都有了」（沒有帶走一張那顆鈕，改出這一趟那面牆）＋一個中繼點（不是中繼點開局）＝e2e.spec #48 的狀態（C 版 375×548 剛好 319/319 不捲）。
@@ -362,14 +372,15 @@ async function runSize(browser, w, h) {
       await jsClick(page, '[data-a=again]'); await sleep(2200);
       const after = await C(page, () => ({ card: !!document.querySelector('.lb-sheet.cxcard'), scr: window.__lab.screen() }));
       const total = e0.ent.gain && e0.ent.gain.total;
-      const ok = ended && e0.cxp === fill(x.endLine, { n: spec.total }) && e0.bar && total === spec.total && e0.eng === spec.total && e0.xp === XP2 + spec.total && e0.sh - e0.ch <= 1 && scrollOk(sc) &&
+      const ok = ended && !(v15 && auto) && e0.cxp === fill(x.endLine, { n: spec.total }) && e0.bar && total === spec.total && e0.eng === spec.total && e0.xp === XP2 + spec.total && e0.sh - e0.ch <= 1 && scrollOk(sc) &&
         e0.btn && e0.btn.top >= 0 && e0.btn.bottom <= h && e0.btn.h >= 44 && e0.drawn.includes(6) && levelOf(e0.xp) === 6 &&
         e1.xp === e0.xp && e1.cxp === e0.cxp && m && m.h1 === fill(x.gainTitle, { n: spec.total }) && J(m.li) === J(liWant) && m.page &&
         up && k0 && k0.hd === fill(x.lvUp, { n: 6 }) && k0.got === x.drawGot && k0.cv === 1 && k0.talent === x.goTalent && k0.n === '' && k1.page && k1.scr === 'end' && !k1.card && k1.shelfLexp.length === 1 &&
         scr2 === 'end' && e2.xp === e0.xp && e2.end && e3.xp === e0.xp && e3.cxp === e0.cxp && !after.card && after.scr !== 'end';
-      const okW = worst.sh - worst.ch <= 1 && worst.xp === e0.xp && worst.close && worst.cps && worst.keep && scrollOk(scW) && worst2.sh - worst2.ch <= 1 && worst2.xp === e0.xp && worst2.close && worst2.cps && !worst2.keep && worst2.wall && scrollOk(scW2);
+      //   v15 的一趟是另一頁（.e15；沒有這幾塊，版面在 e2e-end15.mjs 量）：這裡只看重畫不會再記一次帳
+      const okW = v15 ? worst.e15 && worst2.e15 && worst.xp === e0.xp && worst2.xp === e0.xp : worst.sh - worst.ch <= 1 && worst.xp === e0.xp && worst.close && worst.cps && worst.keep && scrollOk(scW) && worst2.sh - worst2.ch <= 1 && worst2.xp === e0.xp && worst2.close && worst2.cps && !worst2.keep && worst2.wall && scrollOk(scW2);
       record(2, size, ok && !errs(page).length, `結算「${e0.cxp}」gain ${J(e0.ent.gain)} 引擎 ${e0.eng}、規格 ${J(spec)}、xp ${XP2}→${e0.xp}、捲 ${e0.sh}/${e0.ch} ${J(sc)}、鈕 ${J(e0.btn)}；再畫 ${J(e1)}；明細 ${J(m)}（要 ${J(liWant)}）；` +
-        `過場卡 ${up} ${J(k0)} → 去點天賦 ${J(k1)} → 關頁 ${scr2}；重新整理 ${J(e2)} → 看上一趟 ${J(e3)}；再一趟 ${J(after)}；${errTx(page)}`);
+        `過場卡 ${v15 ? '（v15 點第一下才出來' + (auto ? '；卻自己跳出來了' : '') + '）' : ''}${up} ${J(k0)} → 去點天賦 ${J(k1)} → 關頁 ${scr2}；重新整理 ${J(e2)} → 看上一趟 ${J(e3)}；再一趟 ${J(after)}；${errTx(page)}`);
       record('2b', size, okW, `結算最擠（輸給誰＋翻盤＋中繼點）＋帶走一張 ${J(worst)} ${J(scW)}；＋都有了（那面牆）${J(worst2)} ${J(scW2)}`);
     } catch (e) { record(2, size, false, 'error ' + e.message); record('2b', size, false, 'error ' + e.message); }
     await ctx.close();
@@ -506,6 +517,10 @@ async function runSize(browser, w, h) {
         // v143 S-04（新牌桌）：這一輪的那一次＝三顆（再一場、先回店裡準備、到這裡就好），每顆底下一行小字；備用說情那次沒有「先回店裡」
         const RT = x.flow.retry, noT = t => t.replace(/^▶\s*/, ''), goSub = fill(RT.goSub, { hp: r.hp });
         const m0 = [noT(RT.go) + goSub, noT(RT.shop) + RT.shopSub, RT.end + RT.endSub], pm = noT(x.pleaMenu) + goSub;
+        // v15（SPEC §6）：講好的還在＝「再一場」那一行尾巴多一句「講好的還在：…」；比對前拿掉，另外要求 v15 的一趟真的有寫（備用說情那次也要）
+        const kp = await C(page, () => (window.DipLabContent.v15 || { ui: { keep: '' } }).ui.keep.split('{')[0]), had = seq.slice(1, 3).map(q => !!(kp && q && q.menu && q.menu[0].includes(kp)));
+        if (kp) seq.forEach(q => { if (q.menu && q.menu[0].includes(kp)) q.menu[0] = q.menu[0].slice(0, q.menu[0].indexOf(kp)).replace(/。$/, ''); });
+        const keepOk = J(had) === J((await on15(page)) ? [true, true] : [false, false]);
         const [s1, s2, s3, s4] = seq;
         const flow = s1 && s1.p && s1.p.free && s1.p.safety && !s1.p.plea && (s1.at === 'duel' || (s1.at === 'menu' && s1.menu.length === 1 && !s1.menu.includes(m0[0]))) && s1.after.retryLeft === 1 && s1.after.plea === 1 && !s1.plSaid &&
           s2 && s2.p && !s2.p.free && !s2.p.plea && s2.at === 'menu' && J(s2.menu) === J(m0) && s2.after.retryLeft === 0 && s2.after.plea === 1 && !s2.plSaid &&
@@ -516,8 +531,8 @@ async function runSize(browser, w, h) {
         await openTitle(page, Q()); await jsClick(page, '[data-a=cont]'); await nightReady(page);
         const bar0 = await C(page, () => (document.querySelector('.lb-night .nh .sub') || {}).textContent || '');
         const bar0Want = fill(x.flow.retryPlea, { n: 1 });
-        ok9 = ok9 && flow && r.bar.includes(barWant) && bar0.includes(bar0Want);
-        record(9, size, ok9 && !errs(page).length, `來客條「${r.bar}」；輸了的順序 ${J(seq)}；retryLeft 0＋備用 1 的來客條「${bar0}」（要含「${bar0Want}」）；${errTx(page)}`);
+        ok9 = ok9 && flow && keepOk && r.bar.includes(barWant) && bar0.includes(bar0Want);
+        record(9, size, ok9 && !errs(page).length, `來客條「${r.bar}」；講好的還在 ${J(had)}；輸了的順序 ${J(seq)}；retryLeft 0＋備用 1 的來客條「${bar0}」（要含「${bar0Want}」）；${errTx(page)}`);
       }
     } catch (e) { if (want(4)) record(4, size, false, 'error ' + e.message); if (want(9)) record(9, size, false, 'error ' + e.message); }
     await ctx.close();
@@ -570,7 +585,7 @@ async function runSize(browser, w, h) {
       await jsClick(page, '[data-a=go]');
       const ended = await loseToEnd(page);
       const e = await C(page, () => { const S = window.__lab.save, ent = S.runs[S.runs.length - 1] || {}; return { off: ent.off, gain: ent.gain && ent.gain.total, xp: S.career.xp, far: S.best.far, reached: ent.reached, scr: window.__lab.screen(), runs: S.runs.length }; });
-      await jsClick(page, '[data-a=cxp]'); await sleep(500);
+      await openGain(page);
       const m = await C(page, () => [...document.querySelectorAll('.lb-modal .cx-gain p.sub')].map(p => p.textContent));
       await jsClick(page, '.lb-modal [data-x]'); await sleep(300);
       await openTitle(page, Q()); await sleep(400);
@@ -855,10 +870,11 @@ async function runSize(browser, w, h) {
         const e0 = await C(page, () => { const S = window.__lab.save, b = document.querySelector('.lb-cxp'); return { cxp: b ? b.querySelector('.t').textContent : null, xp: S.career.xp, ent: S.runs[S.runs.length - 1], runs: S.runs.length }; });
         await shot(page, size, label === '13' ? '6-first-end' : '8-first-far-end');
         const spec = gainSpec(e0.ent, 0), total = Math.max(spec.total, xpAt(2)), lv = levelOf(total);
-        await jsClick(page, '[data-a=cxp]'); await sleep(500);
-        const m = await C(page, () => { const g = document.querySelector('.lb-modal .cx-gain'); return g ? { h1: g.querySelector('.lb-h1').textContent, li: [...g.querySelectorAll('.cx-parts li')].map(t => t.textContent) } : null; });
-        if (label === '13') await shot(page, size, '7-first-detail');
-        await jsClick(page, '.lb-modal [data-x]'); await sleep(400);
+        const v15 = await on15(page), look = async () => { await openGain(page);
+          const g0 = await C(page, () => { const g = document.querySelector('.lb-modal .cx-gain'); return g ? { h1: g.querySelector('.lb-h1').textContent, li: [...g.querySelectorAll('.cx-parts li')].map(t => t.textContent) } : null; });
+          if (label === '13') await shot(page, size, '7-first-detail');
+          await jsClick(page, '.lb-modal [data-x]'); await sleep(400); return g0; };
+        let m = v15 ? null : await look();                          // v15 的一趟：第一下只叫出過場卡，明細排到卡看完之後
         await jsClick(page, '[data-a=again]');
         const up = await page.waitForSelector('.lb-sheet.cxcard', { timeout: 4000 }).then(() => true, () => false);
         await sleep(500);
@@ -873,6 +889,7 @@ async function runSize(browser, w, h) {
           k1 = await C(page, () => { const s = document.querySelector('.lb-sheet.cxcard'), c = s && s.querySelector('.cx-card'); return c ? { tier: c.getAttribute('data-tier'), hd: (c.querySelector('.cx-hd b') || {}).textContent, talent: !!s.querySelector('[data-a=talent]'), n: (s.querySelector('.cx-n') || {}).textContent || '' } : null; });
         }
         const drawn = await C(page, () => window.__lab.save.career.drawn.slice());
+        if (v15) { for (let i = 0; i < 4 && await page.$('.lb-sheet.cxcard'); i++) { await jsClick(page, '.lb-sheet.cxcard .lb-btn[data-a=next]'); await sleep(450); } m = await look(); }
         const firstLine = fill(x.partFirst, { n: 2 });
         let ok;
         if (label === '13') ok = ended && e0.ent.gain && e0.ent.gain.total === 100 && e0.ent.gain.first === 100 - spec.total && spec.total < 100 && e0.xp === 100 && e0.runs === 1 && e0.cxp === fill(x.endLine, { n: 100 }) &&

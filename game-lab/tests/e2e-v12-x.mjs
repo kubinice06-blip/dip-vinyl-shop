@@ -53,7 +53,7 @@
 //   52 標題畫面（有一趟在打、背包賣一賣就夠）買不起的那張：灰鈕只寫「還差 $n」，不叫你去櫃檯（那裡過不去）
 //   53 來客頁「離下個中繼點…・輸了還能再打…」那一行：有試煉那顆章、有備用的說情也不切字，ⓘ 看得到；來客頁、對決台上的唱片小籤都 12 級起
 //   54 ⏸ 選單「重置試做版存檔」連點兩下：存檔還在（停一下再按才清）；55 標題畫面開箱子買唱片，連點兩下只買一張（停一下再點才買下一張）；56 背包開著看唱片資訊，在露出店景的地方連點兩下關掉：背包還在；57 老闆小提示的金框：打開唱片、開背包小窗時不壓到字；58 四欄小格的六星色塊不吃前一個數字、唱片醫生那排小籤不切字；59 標題「重新推門」換按另一顆，前一顆的字還原；60 標題試煉那一列：第 0～12 階、有沒有一趟在打，字都在框裡；61 領獎頁最擠的那一種（達人、配件三件、兩張片名長的聽膩）：不用捲、冬瓜茶那句還在；62 特價箱 7 張：封面看得清楚、價錢沒被蓋住；63 藏家登場卡連點（新牌桌收、?v9=0 照舊）；64 結算頁兩張卡，第二張一下就收；65 重壓的「壓」12 級、紀錄那句照標點斷行；66 連點老闆兩下小卡開著；67 標題「另外 n 條」、鎖住的流派那行 12 級；68 封面重抓過一次，點它照樣是唱片資訊；69 店門口、收音機、試聽機連點兩下小卡還在，點老闆後馬上改點箱子一下就開；70 「再挑戰一趟」按出來的升級卡，手指不動按「繼續」第一下就算；71 喝了飲料，頭像上「還剩幾位」看得到
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, waitScreen, seededContinue, hitPoint, duelReady, openTitle, jsClick, prologueToDuel, lootReady, seedRun } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, waitScreen, seededContinue, hitPoint, duelReady, openTitle, jsClick, prologueToDuel, lootReady, seedRun, passTally } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [360, 640]];
 const ONLY = (process.env.V12X_ONLY || '').split(',').filter(Boolean).map(Number), run = n => !ONLY.length || ONLY.includes(n);
@@ -116,16 +116,16 @@ for (const [w, h] of SIZES) {
       } catch (e) { record(4, sz, false, kind + ' 中斷：' + e.message); } await ctx.close();
     }
   }
-  if (run(5)) {
+  if (run(5)) {   // v15 的一趟：老闆那句跟選項同一個畫面（沒有 ▶）；結算頁「再挑戰一趟」不問（連點看 e2e-end15 9a）
     const { ctx, page } = await open(w, h, { pos: 7, relics: [] }); try {
       await sleep(600); await tap(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(400); await ev(page, () => { window.__lab.forceLose(); });
-      await page.waitForFunction(() => { const c = document.querySelector('.kost.on.wait, .dl .callout.wait'); if (c) c.click(); return window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .tx').textContent && document.querySelector('.lb-dq .nx.on'); }, null, { timeout: 25000, polling: 120 });
+      await page.waitForFunction(() => { const c = document.querySelector('.kost.on.wait, .dl .callout.wait'); if (c) c.click(); return window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .tx').textContent && document.querySelector('.lb-dq .nx.on, .lb-dqopt'); }, null, { timeout: 25000, polling: 120 });
       // 先量「到這裡就好」在哪：點掉那句 → 選單亮 → 記位置；再重新整理、從頭用固定節奏點
       const adv = async () => { for (let k = 0; k < 12 && !(await ev(page, () => !!document.querySelector('.lb-dq.hasmenu .lb-dqopt'))); k++) { await ev(page, () => { const e = document.querySelector('.lb-dq .nx.on'); if (e) document.querySelector('.lb-dq').click(); }); await sleep(220); } };
       await adv(); await sleep(1200); const at = await ev(page, () => { const L = [...document.querySelectorAll('.lb-dqopt')], e = L[L.length - 1].getBoundingClientRect(); return { n: L.length, x: e.x + e.width * .5, y: e.y + e.height * .5, tx: L[L.length - 1].textContent.trim() }; });
       const st = () => ev(page, () => { const L = [...document.querySelectorAll('.lb-dqopt')], q = L[L.length - 1]; return { menu: L.length, ask: !!q && q.classList.contains('ask'), sub: q ? q.querySelector('.sub').textContent : '', over: !!window.__lab.run.over, scr: window.__lab.screen() }; });
       await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(400); await ev(page, () => document.querySelector('[data-a=cont]').click());
-      await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on'), null, { timeout: 20000, polling: 100 });
+      await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'), null, { timeout: 20000, polling: 100 });
       let S = [], T = 0; for (; T < 10; T++) { await page.touchscreen.tap(at.x, at.y); await sleep(430); S.push(await st()); } const a = S[S.length - 1];
       record(5, sz, at.n === 3 && a.menu === 3 && !a.over, `輸了的選單：同一處半秒一下點 10 下，還在選單（${at.tx.slice(0, 5)}；${S.map(x => x.menu + (x.ask ? '問' : '')).join('→')}）`);
       const q1 = await st(), ask = await ev(page, () => window.DipLabContent.flow.ui.retry.endAsk); await sleep(1000); if (!q1.ask) { await page.touchscreen.tap(at.x, at.y); await sleep(1000); } await page.touchscreen.tap(at.x, at.y); await sleep(500); const q3 = await st();
@@ -134,7 +134,7 @@ for (const [w, h] of SIZES) {
       const tp = await ev(page, () => [innerWidth * .75, innerHeight - 96]); for (let k = 0; k < 7; k++) { await page.touchscreen.tap(tp[0], tp[1]); await sleep(500); seen.push(await ev(page, () => window.__lab.screen())); if (seen[k] === 'end') break; }
       const foot = await ev(page, () => { const e = document.querySelector('.lb-endbtns [data-a=taipei]'), r = e && e.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; }); await page.touchscreen.tap(foot[0], foot[1]); await sleep(400);
       record(5, sz, (await ev(page, () => window.__lab.screen())) === 'end', '結算頁剛出來就點「出門看看」那個位置：不算（' + seen.join('→') + '）');
-      await sleep(3500); const kp = await ev(page, () => !!document.querySelector('.lb-keep')); if (kp) { const g = await hitPoint(page, '.lb-endbtns [data-a=again]'); await page.touchscreen.tap(g.x, g.y); await sleep(420); await page.touchscreen.tap(g.x, g.y); await sleep(700); const z = await ev(page, () => ({ scr: window.__lab.screen(), tx: (document.querySelector('.lb-endbtns [data-a=again]') || {}).textContent })); record(5, sz, z.scr === 'end' && /再按一次/.test(z.tx || ''), `「再挑戰一趟」連點兩下：那句提醒還在（${z.tx}）`); }
+      await sleep(3500); const kp = await ev(page, () => !!document.querySelector('.lb-keep') && !document.querySelector('.lb-screen.end.e15')); if (kp) { const g = await hitPoint(page, '.lb-endbtns [data-a=again]'); await page.touchscreen.tap(g.x, g.y); await sleep(420); await page.touchscreen.tap(g.x, g.y); await sleep(700); const z = await ev(page, () => ({ scr: window.__lab.screen(), tx: (document.querySelector('.lb-endbtns [data-a=again]') || {}).textContent })); record(5, sz, z.scr === 'end' && /再按一次/.test(z.tx || ''), `「再挑戰一趟」連點兩下：那句提醒還在（${z.tx}）`); }
       record(5, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(5, sz, false, '中斷：' + e.message); } await ctx.close();
   }
@@ -166,8 +166,8 @@ for (const [w, h] of SIZES) {
       record(run(6) ? 6 : 8, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(6, sz, false, '中斷：' + e.message); } await ctx.close();
   }
-  if (run(7)) {
-    const { ctx, page } = await open(w, h, { pos: 5, ownAces: [], hp: 20, maxHp: 20, atk: 4, def: 4 }); try {
+  if (run(7)) {   // 舊的一趟（v15: false）：v15 的一趟解鎖寫在傳說那一頁結算（e2e-settle 3）；14、41 的木箱同理（按過「掀開他的木箱」就直接掀）
+    const { ctx, page } = await open(w, h, { pos: 5, ownAces: [], hp: 20, maxHp: 20, atk: 4, def: 4, v15: false }); try {
       await sleep(500); await tap(page, '[data-a=go]'); const go = async re => { for (let k = 0; k < 90; k++) { const s = await ev(page, () => ({ scr: window.__lab.screen(), menu: !!document.querySelector('.lb-dq.hasmenu .lb-dqopt'), nx: !!document.querySelector('.lb-dq .nx.on'), sh: (document.querySelector('#panel > .lb-sheet') || {}).className || '' })); if (re(s)) return s; if (s.menu) await ev(page, () => document.querySelector('.lb-dqopt').click()); else if (s.nx) await ev(page, () => document.querySelector('.lb-dq').click()); else await ev(page, () => { const c = document.querySelector('.kost.on.wait, .dl .callout.wait'); if (c) c.click(); }); await sleep(160); } return null; };
       await go(s => s.scr === 'duel'); await duelReady(page, 30000); await sleep(400); await ev(page, () => { window.__lab.forceWin(); });
       // 打完：停在「你用過的那張」之前那一句（▼ 亮著），之後就用固定節奏點同一個地方
@@ -236,21 +236,21 @@ for (const [w, h] of SIZES) {
         await ev(page, () => { const A = window.DipLabDuel.api(), v = A.view(), d = A.duel(); if (v.over) return; const E = window.DipLabEngine, L = E.legalActions(d).filter(a => !a.apex && a.i !== 'ace' && !a.act); let best = null; for (const a of L) { const t = E.resolveTurn(JSON.parse(JSON.stringify(d)), a).find(x => x.t === 'clash'); const n = t ? t.toP | 0 : 0; if (!best || n > best.n) best = { n, a }; } if (best && A.play) A.play(best.a); });
         await sleep(700);
       }
-      const inScene = await page.waitForFunction(() => { const c = document.querySelector('.kost.on.wait, .dl .callout.wait'); if (c) c.click(); return window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on'); }, null, { timeout: 25000, polling: 120 }).then(() => true, () => false);
+      const inScene = await page.waitForFunction(() => { const c = document.querySelector('.kost.on.wait, .dl .callout.wait'); if (c) c.click(); return window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'); }, null, { timeout: 25000, polling: 120 }).then(() => true, () => false);
       const adv = async () => { for (let k = 0; k < 12 && !(await ev(page, () => !!document.querySelector('.lb-dq.hasmenu .lb-dqopt'))); k++) { await ev(page, () => { const e = document.querySelector('.lb-dq .nx.on'); if (e) document.querySelector('.lb-dq').click(); }); await sleep(220); } };
       await adv(); await sleep(900); const M = await ev(page, () => { const y = document.querySelector('.lb-dqnote.why'), L = [...document.querySelectorAll('.lb-dqopt')], q = L[L.length - 1], r = q && q.getBoundingClientRect(), W = (window.__lab.run.lastLoss || {}).last; return { why: y ? y.textContent : '', w: W && { k: W.k, n: W.n, hp: W.hp, better: !!W.better }, n: L.length, low: r ? Math.round(innerHeight - r.bottom) : null, top: Math.round((L[0] || q).getBoundingClientRect().top) }; });
       if (process.env.X_SHOT) await page.screenshot({ path: process.env.X_SHOT + '/x13-' + sz + '.png' });
       record(13, sz, inScene && M.n === 3 && !!M.w && M.why.includes('最後一手') && M.why.includes('扣 ' + M.w.n) && M.low >= 0, `輸了的選單寫為什麼輸：「${M.why}」（三個選項都看得到，離底 ${M.low}）`);
       await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(400); await ev(page, () => document.querySelector('[data-a=cont]').click());
-      await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on'), null, { timeout: 20000, polling: 100 }); await adv(); await sleep(600); const M2 = await ev(page, () => (document.querySelector('.lb-dqnote.why') || {}).textContent || '');
+      await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'), null, { timeout: 20000, polling: 100 }); await adv(); await sleep(600); const M2 = await ev(page, () => (document.querySelector('.lb-dqnote.why') || {}).textContent || '');
       await ev(page, () => { const L = [...document.querySelectorAll('.lb-dqopt')]; L[L.length - 1].click(); }); for (let k = 0; k < 30 && (await ev(page, () => window.__lab.screen())) !== 'end'; k++) { await ev(page, () => { const e = document.querySelector('.lb-dq .nx.on'); if (e) document.querySelector('.lb-dq').click(); }); await sleep(250); }
-      await sleep(1200); const E2 = await ev(page, () => { const q = x => (document.querySelector(x) || {}).textContent || ''; return { w1: q('.ed-why .w1'), w2: q('.ed-why .w2'), w3: q('.ed-why .w3') }; }); if (process.env.X_SHOT) await page.screenshot({ path: process.env.X_SHOT + '/x13e-' + sz + '.png' });
-      record(13, sz, M2 === M.why && !!E2.w1 && M.why.startsWith(E2.w1) && (!M.w.better || M.why.endsWith(E2.w2)) && !!E2.w3, `選單開著時重新整理：選單、結算頁那幾句都還在（${E2.w1}｜${E2.w2}｜${E2.w3}）`); record(13, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
+      await sleep(1200); const E2 = await ev(page, () => { const q = x => ((document.querySelector(x) || {}).textContent || '').replace(/\u00a0/g, ' '); return { w1: q('.ed-why .w1'), w2: q('.ed-why .w2'), w3: q('.ed-why .w3'), e15: !!document.querySelector('.lb-screen.end.e15') }; }); if (process.env.X_SHOT) await page.screenshot({ path: process.env.X_SHOT + '/x13e-' + sz + '.png' });
+      record(13, sz, M2 === M.why && !!E2.w1 && M.why.startsWith(E2.w1) && (!M.w.better || M.why.endsWith(E2.w2)) && (!!E2.w3 || E2.e15), `選單開著時重新整理：選單、結算頁那幾句都還在（${E2.w1}｜${E2.w2}｜${E2.w3}）`); record(13, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(13, sz, false, '中斷：' + e.message); } await ctx.close();
   }
   if (run(14)) {
     for (const which of ['r', 'skip']) {
-      const { ctx, page } = await open(w, h, { pos: 10, hp: 20, maxHp: 20, atk: 6, def: 6, ownAces: ['bob marley & the wailers|exodus', 'swans|filth', 'radiohead|ok computer'] }); try {
+      const { ctx, page } = await open(w, h, { pos: 10, hp: 20, maxHp: 20, atk: 6, def: 6, v15: false, ownAces: ['bob marley & the wailers|exodus', 'swans|filth', 'radiohead|ok computer'] }); try {
         await sleep(500); await tap(page, '[data-a=go]'); for (let k = 0; k < 60 && (await ev(page, () => window.__lab.screen())) !== 'duel'; k++) { await ev(page, () => { const b = document.querySelector('.lb-dq.hasmenu .lb-dqopt') || (document.querySelector('.lb-dq .nx.on') && document.querySelector('.lb-dq')); if (b) b.click(); }); await sleep(200); }
         await duelReady(page, 30000); await sleep(400); await ev(page, () => { window.__lab.forceWin(); });
         for (let k = 0; k < 160 && !(await ev(page, () => !!document.querySelector('.lt-crate'))); k++) { await ev(page, () => { const c = document.querySelector('.kost.on.wait, .dl .callout.wait') || document.querySelector('.lb-sheet.one [data-i="0"]') || (document.querySelector('.lb-dq .nx.on') && document.querySelector('.lb-dq')); if (c) c.click(); }); await sleep(90); }
@@ -264,7 +264,7 @@ for (const [w, h] of SIZES) {
   }
   if (run(41)) {   // 藏家的木箱寫「點一下掀開」＝真的等你點（蓋子晃一晃提醒）；沒點 4 秒才自己開
     for (const how of ['點', '不點']) {
-      const { ctx, page } = await open(w, h, { pos: 10, hp: 20, maxHp: 20, atk: 6, def: 6, ownAces: ['bob marley & the wailers|exodus', 'swans|filth', 'radiohead|ok computer'] }); try {
+      const { ctx, page } = await open(w, h, { pos: 10, hp: 20, maxHp: 20, atk: 6, def: 6, v15: false, ownAces: ['bob marley & the wailers|exodus', 'swans|filth', 'radiohead|ok computer'] }); try {
         await sleep(500); await tap(page, '[data-a=go]'); for (let k = 0; k < 60 && (await ev(page, () => window.__lab.screen())) !== 'duel'; k++) { await ev(page, () => { const b = document.querySelector('.lb-dq.hasmenu .lb-dqopt') || (document.querySelector('.lb-dq .nx.on') && document.querySelector('.lb-dq')); if (b) b.click(); }); await sleep(200); }
         await duelReady(page, 30000); await sleep(400); await ev(page, () => { window.__lab.forceWin(); window.__t41 = 0; const M = new MutationObserver(() => { if (!window.__t41 && document.querySelector('.lt-crate')) window.__t41 = performance.now(); if (window.__t41 && !window.__o41 && (window.DipLabLoot.state() || {}).open) window.__o41 = performance.now(); }); M.observe(document.body, { childList: true, subtree: true, attributes: true }); });
         for (let k = 0; k < 160 && !(await ev(page, () => !!document.querySelector('.lt-crate'))); k++) { await ev(page, () => { if (document.querySelector('.lt-crate')) return; const c = document.querySelector('.kost.on.wait, .dl .callout.wait') || document.querySelector('.lb-sheet.one [data-i="0"]') || (document.querySelector('.lb-dq .nx.on') && document.querySelector('.lb-dq')); if (c) c.click(); }); await sleep(90); }
@@ -280,11 +280,11 @@ for (const [w, h] of SIZES) {
     for (const [row, gap] of [[0, 250], [2, 250]]) {
       const { ctx, page } = await open(w, h, { pos: 7, relics: [] }); try {
         await sleep(600); await tap(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(400); await ev(page, () => { window.__lab.forceLose(); });
-        await page.waitForFunction(() => { const c = document.querySelector('.kost.on.wait, .dl .callout.wait'); if (c) c.click(); return window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on'); }, null, { timeout: 25000, polling: 120 });
+        await page.waitForFunction(() => { const c = document.querySelector('.kost.on.wait, .dl .callout.wait'); if (c) c.click(); return window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'); }, null, { timeout: 25000, polling: 120 });
         const adv = async () => { for (let k = 0; k < 12 && !(await ev(page, () => !!document.querySelector('.lb-dq.hasmenu .lb-dqopt'))); k++) { await ev(page, () => { const e = document.querySelector('.lb-dq .nx.on'); if (e) document.querySelector('.lb-dq').click(); }); await sleep(220); } };
         await adv(); await sleep(1200); if (row === 0) { const f = await ev(page, () => { const k = document.querySelector('.ti.skip'); return k ? [k.classList.contains('off'), +getComputedStyle(k).opacity] : null; }); record(42, sz, !!f && f[0] && f[1] < .5, `輸了的三個選項開著：⏩ 變淡（不透明度 ${f && f[1]}）`); }
         const at = await ev(page, row => { const e = document.querySelectorAll('.lb-dqopt')[row].getBoundingClientRect(); return { x: e.x + e.width / 2, y: e.y + e.height / 2 }; }, row);
-        await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(400); await ev(page, () => document.querySelector('[data-a=cont]').click()); await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on'), null, { timeout: 20000, polling: 100 });
+        await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(400); await ev(page, () => document.querySelector('[data-a=cont]').click()); await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'), null, { timeout: 20000, polling: 100 });
         await ev(page, () => { const M = window.__m42 = { lit: 0, n: 0, at: 0 }; const f = () => { const m = document.querySelector('.lb-dq .menu'), o = document.querySelector('.lb-dqopt'); if (o && !M.lit && !m.classList.contains('arming')) { M.lit = 1; M.n = 0; } if (!o && M.lit && !M.at) M.at = M.n; requestAnimationFrame(f); }; f(); document.addEventListener('pointerdown', () => { M.n++; }, true); });
         const cdp = await ctx.newCDPSession(page), t1 = Date.now(); for (let k = 0; k < 36; k++) { const d = t1 + k * gap - Date.now(); if (d > 0) await sleep(d); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: at.x, y: at.y }] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); if (k % 4 === 3 && await ev(page, () => !!window.__m42.at)) break; }
         const m = await ev(page, () => Object.assign({ over: !!window.__lab.run.over }, window.__m42)); record(42, sz, row === 0 ? m.at >= 1 && m.at <= 6 && !m.over : !m.at && !m.over && m.n >= 12, row === 0 ? `四分之一秒一下、手指不動：選項亮了之後第 ${m.at} 下算` : `同樣的節奏點在「到這裡就好」上：${m.n} 下都沒有結束`);
@@ -297,7 +297,7 @@ for (const [w, h] of SIZES) {
       record(42, sz, o.length > 5 && !bad.length && Math.max(...ls) - Math.min(...ls) <= 2, `吐司從出來到停好都在原位、沒有超出畫面（${o.length} 格，左邊 ${ls.join('／')}）`);
       await ev(page, () => { const s = window.__lab.save; s.best.far = 6; window.__lab.persist ? window.__lab.persist() : localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }); await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(600); const t = await ev(page, () => ({ t: (document.querySelector('.lb-foot.info .t') || {}).textContent || '', far: window.__lab.save.best.far }));
       record(42, sz, /第 7 位/.test(t.t) && t.far === 6, `標題「${t.t}」：正在打的這一趟已經走得更遠（存檔裡的紀錄還是 ${t.far}，收了才記）`);
-      await ev(page, () => { window.__lab.save.best.far = 7; document.querySelector('[data-a=cont]').click(); }); await waitScreen(page, 'night', 20000); await sleep(900); await tap(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(400); await ev(page, () => { window.__lab.forceWin(); }); await page.waitForSelector('.lb-sheet.reward', { timeout: 25000 }); await sleep(500);
+      await ev(page, () => { window.__lab.save.best.far = 7; document.querySelector('[data-a=cont]').click(); }); await waitScreen(page, 'night', 20000); await sleep(900); await tap(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(400); await ev(page, () => { window.__lab.forceWin(); }); await page.waitForSelector('.lb-sheet.reward, .lb-sheet.tally', { timeout: 25000 }); await passTally(page); await page.waitForSelector('.lb-sheet.reward', { timeout: 25000 }); await sleep(500);
       const pd8 = await ev(page, () => [window.__lab.run.pos, (window.__lab.run.pending || {}).type, window.__lab.save.best.far].join('／')); await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(600); const t2 = await ev(page, () => (document.querySelector('.lb-foot.info .t') || {}).textContent || '');
       record(42, sz, pd8 === '7／reward／7' && /第 8 位/.test(t2), `剛打贏第 7 位、還在領獎就回標題（${pd8}）：「${t2}」（已經贏到第 8 位）`);
       await ev(page, () => { const s = window.__lab.save; s.trial = { open: 1, pick: 1, best: { 0: 7, 1: 5 } }; s.run.tier = 1; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }); await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(600); const t3 = await ev(page, () => (document.querySelector('.lb-foot.info .t') || {}).textContent || '');
@@ -336,7 +336,7 @@ for (const [w, h] of SIZES) {
   }
   if (run(18) || run(19)) for (const pos of run(18) ? [2, 4] : [7]) {
     const { ctx, page } = await open(w, h, { pos, hp: 9, maxHp: 20, level: 3, money: 3400, relics: ['dustcover'], seen: { apexPick: true, mkMoons: true, firstLoot: true, wear: true } }); const n = run(18) ? 18 : 19; try {
-      const walk = async stop => { for (let k = 0; k < 120; k++) { const s = await ev(page, () => ({ duel: window.__lab.screen() === 'duel', rw: !!document.querySelector('#panel .lb-sheet.reward'), opt: !!document.querySelector('.lb-dq.hasmenu .lb-dqopt'), nx: !!document.querySelector('.lb-dq .nx.on'), ok: !!document.querySelector('.lb-sheet.one [data-a=ok]'), lv: !!document.querySelector('.lb-lvch:not(.out)') })); if (s[stop]) return true; if (s.opt) { await sleep(700); await jsClick(page, '.lb-dq.hasmenu .lb-dqopt'); } else if (s.nx) await jsClick(page, '.lb-dq'); else if (s.ok) await jsClick(page, '.lb-sheet.one [data-a=ok]'); else if (s.lv) await page.touchscreen.tap(w / 2, h * .3); await sleep(250); } return false; };
+      const walk = async stop => { for (let k = 0; k < 120; k++) { await passTally(page); const s = await ev(page, () => ({ duel: window.__lab.screen() === 'duel', rw: !!document.querySelector('#panel .lb-sheet.reward'), opt: !!document.querySelector('.lb-dq.hasmenu .lb-dqopt'), nx: !!document.querySelector('.lb-dq .nx.on'), ok: !!document.querySelector('.lb-sheet.one [data-a=ok]'), lv: !!document.querySelector('.lb-lvch:not(.out)') })); if (s[stop]) return true; if (s.opt) { await sleep(700); await jsClick(page, '.lb-dq.hasmenu .lb-dqopt'); } else if (s.nx) await jsClick(page, '.lb-dq'); else if (s.ok) await jsClick(page, '.lb-sheet.one [data-a=ok]'); else if (s.lv) await page.touchscreen.tap(w / 2, h * .3); await sleep(250); } return false; };
       await sleep(400); await tap(page, '[data-a=go]'); await walk('duel'); await duelReady(page, 30000); await sleep(500);
       if (run(19) && (pos === 7 || pos === 2)) {
         await ev(page, () => { window.__lab.stage.say('o', '先用我送你的五張。', { ms: 0, tone: 'owner', wait: true }); }); await sleep(300); const says = () => ev(page, () => [...document.querySelectorAll('.ds-say.wait')].map(x => x.textContent)), a = await says();
@@ -362,7 +362,7 @@ for (const [w, h] of SIZES) {
     } catch (e) { record(20, sz, false, '中斷：' + e.message); } await ctx.close();
   }
   if (run(21)) {
-    const { ctx, page } = await open(w, h, { pos: 3, hp: 12, maxHp: 16, level: 1, money: 3000, relics: ['dustcover'] }); try {
+    const { ctx, page } = await open(w, h, { v15: false, pos: 3, hp: 12, maxHp: 16, level: 1, money: 3000, relics: ['dustcover'] }); try {
       await sleep(400); await tap(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(600); await ev(page, () => { window.__lab.rawDuel().e.hp = 1; });
       await ev(page, () => { const A = window.DipLabDuel.api(), d = A.duel(), E = window.DipLabEngine; let b = null; for (const a of E.legalActions(d).filter(a => !a.apex && a.i !== 'ace' && !a.act)) { const t = E.resolveTurn(JSON.parse(JSON.stringify(d)), a).find(x => x.t === 'clash'), n = t ? (t.toE | 0) - (t.toP | 0) : 0; if (!b || n > b.n) b = { n, a }; } A.play(b.a); });
       const hold = () => ev(page, () => (document.querySelector('.dl .callout.wait') ? '結果框' : '') + (document.querySelector('.dl .kost.on.wait') ? '大章' : '')); await page.waitForFunction(() => document.querySelector('.dl .kost.on.wait, .dl .callout.wait'), null, { timeout: 15000 }); await sleep(900);
@@ -403,7 +403,7 @@ for (const [w, h] of SIZES) {
     } catch (e) { record(24, sz, false, '跳過之後 中斷：' + e.message); } await ctx.close(); }
   }
   if (run(25)) for (const n of [0, 1]) {
-    const { ctx, page } = await open(w, h, { pos: 5, idx: 4, hp: 14, maxHp: 18, level: 3, money: 3000, relics: ['dustcover'], seen: { bossGift: n, night: true, lineup: true, apexPick: true, mkMoons: true } }); try {
+    const { ctx, page } = await open(w, h, { v15: false, pos: 5, idx: 4, hp: 14, maxHp: 18, level: 3, money: 3000, relics: ['dustcover'], seen: { bossGift: n, night: true, lineup: true, apexPick: true, mkMoons: true } }); try {
       let won = false, say = ''; for (let k = 0; k < 150 && !say; k++) {
         const sc = await ev(page, () => window.__lab.screen()); if (sc === 'duel' && !won) won = await ev(page, () => { try { return !!window.__lab.forceWin(); } catch (_) { return false; } });
         say = won && sc !== 'duel' ? await ev(page, () => { const q = document.querySelector('.lb-dq .tx'), nx = document.querySelector('.lb-dq .nx.on'); return q && nx && /^「……/.test(q.innerText) ? q.innerText.replace(/\n/g, '') : ''; }) : ''; if (say) break;
@@ -462,7 +462,7 @@ for (const [w, h] of SIZES) {
       record(30, sz, ok && m.n === 3 && m.b <= h && m2.ask && m2.b <= h && !m.cut, `輸了的選單：第三顆底 ${m.b}／${h}，按一次之後 ${m2.b}；上面寫「${m.note}」`);
       // 一秒一下照著讀：從那句對白開始，都點在「到這裡就好」的位置
       await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(400); await ev(page, () => document.querySelector('[data-a=cont]').click());
-      await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on'), null, { timeout: 20000, polling: 100 }); const S = []; let t = 0;
+      await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'), null, { timeout: 20000, polling: 100 }); const S = []; let t = 0;
       for (; t < 4; t++) { await page.touchscreen.tap(m.x, m.y); await sleep(1000); S.push(await LM(page)); } record(30, sz, !S.some(x => x.over) && S[S.length - 1].n === 3, `一秒一下點 4 下（同一處）：還在選單（${S.map(x => x.n + (x.ask ? '問' : '')).join('→')}）`);
       record(30, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(30, sz, false, '中斷：' + e.message); } await ctx.close();
@@ -581,7 +581,7 @@ for (const [w, h] of SIZES) {
     }
   }
   if (run(39)) for (const cs of ['rec', 'one', 'more']) {
-    const { ctx, page } = await open(w, h, { pos: 3, hp: 18, maxHp: 18, level: 3, money: 300 }); try {
+    const { ctx, page } = await open(w, h, { v15: false, pos: 3, hp: 18, maxHp: 18, level: 3, money: 300 }); try {
       await ev(page, c => { const r = window.__lab.run; r.farBefore = c === 'more' ? r.pos + 1 : r.pos; r.streak = c === 'one' ? 0 : 3; window.__lab.go('night'); }, cs); await sleep(900); const top = await ev(page, () => { const e = document.querySelector('[data-tut=to-record]'); return e ? e.textContent : ''; });
       await tap(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(500); let k = null;
       for (let g = 0; g < 90 && !k; g++) {
@@ -645,7 +645,7 @@ for (const [w, h] of SIZES) {
     const { ctx, page } = await open(w, h, { pos: 3, idx: 2, hp: 3, maxHp: 10, level: 2, money: 1000, seen: { night: true, lineup: true, apexPick: true } }); try {
       await ev(page, () => { window.__lab.run.retryLeft = 0; window.__c = 0; window.__g = 0; const iv = setInterval(() => { const s = document.querySelector('.cxcard'); if (s && !window.__c) window.__c = performance.now(); if (!s && window.__c) { window.__g = performance.now(); clearInterval(iv); } }, 8); });
       await tap(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(500); await ev(page, () => { window.__lab.forceLose(); });
-      for (let k = 0; k < 120 && !await ev(page, () => window.__c); k++) { const q = await ev(page, () => { const o = [...document.querySelectorAll('.lb-dqopt')].find(e => /到這裡就好|再按一次/.test(e.textContent)), c = o || document.querySelector('.kost.on.wait, .dl .callout.wait, .lb-dq') || (window.__lab.screen() === 'end' ? null : null); if (!c) return null; const r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); if (q) await page.touchscreen.tap(q[0], q[1]); await page.waitForFunction(() => !!window.__c, null, { timeout: 800, polling: 16 }).catch(() => {}); }
+      /* v15（SPEC §9.3-24）：到了結束頁，升級那張等玩家點第一下才出來 */ for (let k = 0; k < 120 && !await ev(page, () => window.__c); k++) { const q = await ev(page, () => { const o = [...document.querySelectorAll('.lb-dqopt')].find(e => /到這裡就好|再按一次/.test(e.textContent)), c = o || document.querySelector('.kost.on.wait, .dl .callout.wait, .lb-dq') ; if (!c) return window.__lab.screen() === 'end' ? [innerWidth / 2, innerHeight * .2] : null; const r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); if (q) await page.touchscreen.tap(q[0], q[1]); await page.waitForFunction(() => !!window.__c, null, { timeout: 800, polling: 16 }).catch(() => {}); }
       await page.waitForFunction(() => !!window.__c, null, { timeout: 15000, polling: 16 }); const past = await ev(page, () => performance.now() - window.__c); if (wait - past > 0) await sleep(wait - past);
       const c = await ev(page, () => { const b = document.querySelector('.cxcard'); if (!b) return null; const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, performance.now() - window.__c]; }); if (c) await page.touchscreen.tap(c[0], c[1]); await sleep(420);
       const gone = await ev(page, () => !!window.__g); if (c && wait < 900 && c[2] > 800) record(47, sz, true, `機器太慢，點下去已經是第 ${Math.round(c[2])} ms（不量）`); else record(47, sz, !!c && (wait < 900 ? !gone : gone), `「樂歷 Lv 2！」出來 ${c && Math.round(c[2])} ms 點一下：${gone ? '收掉' : '還在'}`);
@@ -786,10 +786,11 @@ for (const [w, h] of SIZES) {
     const { ctx, page } = await open(w, h, { pos: 21, hp: 3, maxHp: 10, level: 2, money: 3000 }); try {
       await ev(page, () => { const s = JSON.parse(localStorage.dipGameLab_v1), r = s.run; r.retryLeft = 0; r.plea = 0; s.best = Object.assign({}, s.best, { far: 10 }); s.trial = undefined; s.career = Object.assign({ key: 'k1', xp: 0, spent: {}, off: false, prof: { hall: 0, pearl: 0, heresy: 0 }, drawn: [2, 3, 4, 5], got: [], banked: true, lastGain: null }, s.career || {}); s.career.xp = 1300; s.runs = [{ seedKey: 'x', runNo: 1, ace: 'hall', result: 'lose', reached: 10, bestStreak: 3, taken: 5, wins: 9, level: 2, checkpoints: [], seeds: [] }]; localStorage.dipGameLab_v1 = JSON.stringify(s); });
       await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 20000 }); await sleep(1200); await tap(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000); await sleep(800); await tap(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(500); await ev(page, () => window.__lab.forceLose());
-      await page.waitForFunction(() => { const q = document.querySelector('.lb-dq .nx.on'); if (q) document.querySelector('.lb-dq').click(); if (document.querySelector('.kost.on.wait')) document.querySelector('.dl').click(); const o = document.querySelector('.lb-dqopt'); if (o) { const l = [...document.querySelectorAll('.lb-dqopt')]; l[l.length - 1].click(); } return window.__lab.screen() === 'end' && !!document.querySelector('.cxcard'); }, null, { timeout: 40000, polling: 250 });
+      await page.waitForFunction(() => { const q = document.querySelector('.lb-dq .nx.on'); if (q) document.querySelector('.lb-dq').click(); if (document.querySelector('.kost.on.wait')) document.querySelector('.dl').click(); const o = document.querySelector('.lb-dqopt'); if (o) { const l = [...document.querySelectorAll('.lb-dqopt')]; l[l.length - 1].click(); } return window.__lab.screen() === 'end'; }, null, { timeout: 40000, polling: 250 });
+      const auto1 = await page.waitForSelector('.cxcard', { timeout: 3500 }).then(() => true, () => false), ask0 = Date.now(); let ask = 0; while (!await ev(page, () => !!document.querySelector('.cxcard')) && Date.now() - ask0 < 9000) { ask++; await page.touchscreen.tap(w / 2, h * .2); await sleep(900); }   // v15（SPEC §9.3-24）：升級那張不自己跳出來，等玩家點第一下（還在演＝先演到底，再一下才出來）
       const card = () => ev(page, () => { const s = document.querySelector('.cxcard'); if (!s) return null; const b = s.querySelector('[data-a=next].lb-btn').getBoundingClientRect(), n = s.querySelector('.cx-n'); return { t: ((s.querySelector('.cx-hd') || s).textContent || '').slice(0, 14), n: n ? n.textContent : '', fs: n ? parseFloat(getComputedStyle(n).fontSize) : 0, y: b.top + b.height / 2 }; });
       await sleep(1600); const a = await card(), x = Math.round(w * .74); await page.touchscreen.tap(x, a.y); const t1 = Date.now(); await sleep(120); const b = await card(); await sleep(Math.max(0, 1350 - (Date.now() - t1))); if (b) await page.touchscreen.tap(x, b.y); const at = Date.now() - t1; await sleep(350); const c = await card();
-      record(64, sz, !!b && a.n === '1／2' && b.n === '2／2' && b.t !== a.t && !c && a.fs >= 12 && b.fs >= 12, `結算頁連著兩張卡（${a.t}→${b && b.t}）：第二張出來 ${at} ms，同一個位置按一下「繼續」${c ? '沒反應' : '就收'}；「${a.n}」${a.fs} 級`);
+      record(64, sz, !auto1 && ask > 0 && !!b && a.n === '1／2' && b.n === '2／2' && b.t !== a.t && !c && a.fs >= 12 && b.fs >= 12, `結算頁點 ${ask} 下叫出面板${auto1 ? '（自己跳出來了）' : ''}，連著兩張卡（${a && a.t}→${b && b.t}）：第二張出來 ${at} ms，同一個位置按一下「繼續」${c ? '沒反應' : '就收'}；「${a.n}」${a.fs} 級`);
     } catch (e) { record(64, sz, false, '中斷：' + e.message); } await ctx.close();
   }
   if (run(65)) {

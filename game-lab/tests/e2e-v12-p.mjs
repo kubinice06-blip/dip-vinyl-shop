@@ -151,8 +151,8 @@ S.B = async (W, H, ok) => {
   await walk(page, s => s.beat === 'E11' && s.nx); ok('「無止盡的品味試煉，開始了。」有聲音', await page.evaluate(() => window.__spy.sfx.some(x => x[0] === 'E11' && x[1] === 'slam')));
   await tap(page, '.lb-dq'); ok('接得到來客；主控台 0 錯誤', await waitScreen(page, 'night', 15000).then(() => true, () => false) && !errs.length && !page._errors.length, [errs, page._errors.slice(0, 2)]); await ctx.close();
 };
-const seeded = async (W, H, pos, v9 = '1', seen, early) => {   // early＝掉落頁一打開就回來（唱片還蓋著）
-  const { ctx, page } = await newPage(b, W, H, { v9 }), errs = []; page.on('pageerror', e => errs.push(e.message)); await seededContinue(page, { v9, v7: '1', pos, seedKey: '20261106', seen: Object.assign({ firstLoot: true }, seen || {}) }, Q('')); await waitScreen(page, 'night', 20000); await spy(page);
+const seeded = async (W, H, pos, v9 = '1', seen, early) => {   // early＝掉落頁一打開就回來（唱片還蓋著）；種舊的一趟（v15 的一趟前面多一頁小結算，連點那一串從那一頁就開始算：e2e-settle 4、17）
+  const { ctx, page } = await newPage(b, W, H, { v9 }), errs = []; page.on('pageerror', e => errs.push(e.message)); await seededContinue(page, { v9, v7: '1', pos, seedKey: '20261106', v15: early ? false : undefined, seen: Object.assign({ firstLoot: true }, seen || {}) }, Q('')); await waitScreen(page, 'night', 20000); await spy(page);
   await tapReady(page, '[data-a=go]', 15000); await waitScreen(page, 'duel', 20000); await sleep(1300); await page.evaluate(() => window.__lab.forceWin()); if (early) { await page.waitForSelector('.lb-sheet.reward .lt-c.down', { timeout: 20000 }); return { ctx, page, errs }; } await lootReady(page, 20000); await sleep(500); return { ctx, page, errs };
 };
 S.C = async (W, H, ok) => {

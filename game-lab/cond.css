@@ -4,6 +4,14 @@
   background:#fff;color:#111;border:solid #111;border-width:1px 1px 0 0;-webkit-user-select:none;user-select:none;}
 .cnd.vg{color:#c25700;border-color:#c25700;}
 .cnd.fair{background:#c25700;color:#fff;border-color:#c25700;letter-spacing:-.8px;padding:0 2px;}
+/* v15 剛洗好：黑底白字，只有這一張是反過來的（dev/v15/SPEC.md §1）。封面多半是深色的，外面多一圈白邊才分得出來。.sh＝剛上台時掃過去的一道白光（duel.js freshShine 掃一次就好） */
+.cnd.fr{background:#111;color:#fff;border-color:#fff;font-family:var(--zh);letter-spacing:0;overflow:hidden;}
+.cnd.fr.in{border-color:#111;}
+.cnd.fr.cdt{padding:0;letter-spacing:-.6px;} .st-dmini .cnd.fr{padding:0;letter-spacing:-.6px;}   /* 唱片醫生那排 38 px 的小封面 */
+.cnd.fr .fa{font-style:normal;}
+.cnd.fr.cdw .fa{display:none;}
+.cnd.fr.cdv{padding:1px 0;letter-spacing:0;width:15px;white-space:normal;line-height:13px;word-break:break-all;text-align:center;}
+.cnd .sh{position:absolute;top:0;bottom:0;left:0;width:14px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95) 50%,rgba(255,255,255,0));transform:translateX(-18px) skewX(-18deg);}
 /* 同一角有「首版」「平整」「簽名」那類小籤：籤站到貼紙上面（貼紙永遠在左下角，老闆是這樣教的） */
 .cnd~.v8t{bottom:17px;}
 .lb-cv .badge.store~.cnd,.lb-cv .badge.lexp~.cnd,.lb-cv .badge.enc~.cnd,.lb-cv .badge.favx~.cnd{bottom:15px;}
@@ -18,6 +26,32 @@
 .cndline b{font-weight:700;}
 .cndline .t{min-width:0;}
 
+/* 規則頁：v15 的片況多一行（剛洗好）。375×548、360×640 十一行全開也不捲：只收行距，字級不動 */
+@media (max-height:600px),(max-width:369px){.lb-rules .rx12.k15 .r{padding:0;}}
+@media (max-height:600px){.lb-rules .rx12.k15:has(.r:nth-child(11)) .r{line-height:1.24;}}
+@media (max-height:600px){.lb-help .lb-rules.r12:has(.rx12.k15 .r:nth-child(11)) .rl li{line-height:1.29;}}   /* 375×548 十一行全開只剩 1 px：六行的行高再收一點點 */
+/* 沒有那張表的規則卡（切磋按「?」）：v15 的片況三行（.cdl 後面還有一行 .t），再加上「學會的規則」六張＝五種尺寸有三四種會捲。只收行高、留白；字、字級不動。
+   舊的一趟（片況兩行，沒有 .cdl+.t）、一張都沒學會的＝不進來，一個像素都不變 */
+@media (min-height:761px){
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rl li{padding:2px 0 1px;line-height:1.48;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rrel,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rrel.rlu,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rwhy,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rfoot{line-height:1.4;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-h3{margin:9px 0 5px;}
+}
+@media (max-height:760px){
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rl li{padding:2px 0 1px;line-height:1.34;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rrel,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rrel.rlu,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rwhy,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rfoot{line-height:1.32;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-h3{margin:5px 0 3px;}
+}
+@media (max-height:600px){
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rl li{padding:0;line-height:1.26;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rl{margin-top:2px;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rl li .n{width:17px;height:17px;line-height:17px;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rrel,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rrel.rlu,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rwhy,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rfoot{line-height:1.24;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rrel.rlu,.lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-rules .rfoot{margin-top:2px;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-h3{margin:2px 0;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .lb-learned span{line-height:15px;}
+  .lb-help:has(.lb-learned):has(.rlu .cdl+.t) .mfoot{margin-top:5px;}
+}
 /* 播壞了的小卡 */
 .lb-sheet.float.cxcard.brk{padding-bottom:0;}   /* 「繼續」貼到底，跟領獎那排一樣 */
 .lb-sheet.cxcard.brk>.cx-card.brk{margin-bottom:0;}
@@ -51,3 +85,30 @@
 @keyframes bkS{from{opacity:0;transform:rotate(-8deg) scale(1.9);}}
 @media (max-height:600px){.brk .bk-cv{width:104px;height:104px;}.brk .bk-row{gap:12px;}.brk .bk-say{padding:6px 10px;}}
 @media (prefers-reduced-motion:reduce){.brk.go .bk-cv .h,.brk.go .bk-cv .ck,.brk.go .bk-cv .st{animation:none;}}
+
+/* v15 每出一次降一級（dev/v15/SPEC.md §8）：揭曉時中間你那張左下角的貼紙（比台上那排大一號），停住的時候往下翻一格（duel.js wearFlip）。唱片籤站到它上面 */
+.dl.v9b .slot.wr .cnd{font-size:15px;line-height:20px;padding:0 5px;letter-spacing:-.2px;border-width:2px;z-index:6;-webkit-backface-visibility:hidden;backface-visibility:hidden;}
+.dl.v9b .slot.wr .cnd.bz{font-family:var(--zh);letter-spacing:.04em;}
+.dl.v9b .slot.wr .cvw .v8t{bottom:22px;}
+/* 播壞了：裂成兩半、變灰（跟播壞小卡同一個畫法，cond.js crackHTML）。三個地方：中間那張、換手時掉下去的那張、上一手的小封面 */
+.v9brk .h,.v9brk .ck{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+.slot .cvw>.v9brk{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+.v9brk .h{-webkit-filter:grayscale(1) contrast(.75) brightness(1.12);filter:grayscale(1) contrast(.75) brightness(1.12);}
+.v9brk .h img,.v9brk .h .cv{width:100%;height:100%;display:block;}
+.v9brk .h.a{-webkit-clip-path:polygon(0 0,62% 0,52% 20%,63% 33%,45% 52%,56% 66%,38% 82%,44% 100%,0 100%);clip-path:polygon(0 0,62% 0,52% 20%,63% 33%,45% 52%,56% 66%,38% 82%,44% 100%,0 100%);-webkit-transform:translate(-2px,1px) rotate(-1.4deg);transform:translate(-2px,1px) rotate(-1.4deg);}
+.v9brk .h.b{-webkit-clip-path:polygon(62% 0,100% 0,100% 100%,44% 100%,38% 82%,56% 66%,45% 52%,63% 33%,52% 20%);clip-path:polygon(62% 0,100% 0,100% 100%,44% 100%,38% 82%,56% 66%,45% 52%,63% 33%,52% 20%);-webkit-transform:translate(3px,-1px) rotate(1.6deg);transform:translate(3px,-1px) rotate(1.6deg);}
+.v9brk .ck{overflow:visible;pointer-events:none;}
+.v9brk .ck path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:bevel;}
+.v9brk .ck .w{stroke:#fff;stroke-width:4;}.v9brk .ck .w.s{stroke-width:2;}.v9brk .ck .k{stroke:#111;stroke-width:1;}
+.dl .slot.v9bk .cvw>.cv,.dl .slot.v9bk .cvw>.v9ld{visibility:hidden;}
+.dl .lastplay .lpc.v9brk{position:relative;}
+.dl .lastplay .lpc.v9brk .ck .w{stroke-width:2;}.dl .lastplay .lpc.v9brk .ck .w.s,.dl .lastplay .lpc.v9brk .ck .k{display:none;}
+.dl .lastplay .lpc.v9brk .h.a{-webkit-transform:translate(-1px,0);transform:translate(-1px,0);}.dl .lastplay .lpc.v9brk .h.b{-webkit-transform:translate(1px,0);transform:translate(1px,0);}
+/* 結果框多的那一行：同一顆貼紙＋字（橘＝跟有雜音的貼紙同一個橘）；壞了＝專輯名太長就切專輯名 */
+.dl.v9b .callout .v9sd .ns.wr{display:flex;align-items:center;min-width:0;max-width:100%;gap:5px;color:#c25700;}
+.dl.v9b .callout .v9sd .ns.wr i{font-style:normal;}
+.dl.v9b .callout .v9sd .ns.wr.broke{flex:0 1 auto;gap:0;}
+.dl.v9b .callout .v9sd .ns.wr .al{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.dl.v9b .callout .v9sd .ns.wr .al+i{flex:none;}
+.dl-rc .nts li.wr{color:#c25700;font-weight:700;}
+.dl-rc .nts li.fx{width:-webkit-fit-content;width:fit-content;margin:0 auto 1px;padding:0 6px;color:#fff;background:#111;}   /* 剛洗好那一行：跟結果框同一顆黑底白字（金色只給王牌、藏家送的、錢） */

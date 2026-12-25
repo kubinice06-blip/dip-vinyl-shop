@@ -1,0 +1,68 @@
+/* want.css：來客畫面最下面「打贏他，你要哪一樣？」兩顆鈕、對決頂欄的小籤（want.js；dev/v15/SPEC.md §2.1）
+   鈕是黑底白字（跟原本「下一位」同一種），左邊一格圖；金色只給錢、藏家那張王牌；水滴、木箱、配件照店裡原本的顏色。 */
+.lb-night .wt-h{display:flex;align-items:center;gap:8px;min-height:20px;margin:0 0 5px;}
+.lb-night .wt-q{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 15px/20px var(--zh);letter-spacing:.02em;color:var(--ink,#111);}
+.lb-night .wt-hint{flex:none;font:400 12px/20px var(--zh);color:var(--gray2,#555);}
+.lb-night .wt-r{display:flex;gap:8px;}
+.lb-night .wt-b{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:60px;padding:3px 6px 3px 7px;text-align:left;letter-spacing:0;}
+.wt-p{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;}
+.wt-p>svg{display:block;width:100%;height:100%;overflow:visible;}
+.wt-p.k-more{width:54px;}
+.wt-p.k-wash>svg{width:42px;height:44px;}
+.wt-p.k-gear{background:#fffbe9;border:1.5px solid #fff;box-sizing:border-box;border-radius:3px;}
+.wt-p .lb-cv{width:100%;height:100%;display:block;border:1.5px solid #fff;box-sizing:border-box;}
+.wt-p.ace .lb-cv{border:2px solid var(--gold,#c79a3a);}
+.wt-p .s{position:absolute;font:700 12px/15px var(--mono);white-space:nowrap;}
+.wt-p .new{left:0;bottom:3px;padding:0 3px;letter-spacing:-.4px;background:#fff;color:#111;border:1px solid #111;}
+.wt-p .attr{left:2px;bottom:10px;width:31px;text-align:center;font-family:var(--zh);color:#fff;}
+.wt-p .tag{right:-1px;top:13px;padding:1px 3px 2px;font:700 13px/16px var(--zh);background:#f2c14b;color:#111;border:1px solid #111;-webkit-transform:rotate(9deg);transform:rotate(9deg);}
+.wt-p .cash{left:0;right:0;top:20px;text-align:center;font:700 19px/22px var(--mono);color:#111;}
+.lb-night .wt-x{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
+.lb-night .wt-b .wt-x b{font:700 16px/20px var(--zh);color:#fff;white-space:nowrap;}
+.lb-night .wt-x small{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 12px/16px var(--zh);color:#c9c9c9;letter-spacing:0;}
+.lb-night .wt-b .wt-x i{font:700 13px/17px var(--zh);font-style:normal;color:#fff;letter-spacing:.06em;}
+.lb-night .wt-b.on{outline:2px solid #fff;outline-offset:-4px;}
+.lb-night .wt-b.off{opacity:.28;}
+/* 只有一樣：一顆寬的（第 1 位、傳說藏家、說情後先回店裡） */
+.lb-night .wt-one{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:4px 10px;}
+.lb-night .wt-one .wt-p{width:42px;height:42px;}
+.lb-night .wt-one .wt-x{flex:0 1 auto;align-items:center;}
+.lb-night .wt-one.s2 .wt-x{align-items:flex-start;}
+.lb-night .wt-one .wt-x b{font:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* 委託：標題右邊的小框（取代「點了就開打」），點了照舊開委託 */
+.lb-night .wt-h.ask{position:relative;}
+.lb-night .wt-h.ask .wt-q{flex:0 0 auto;max-width:100%;}
+.lb-night .wt-h .v8askw{position:static;flex:1 1 0;min-width:0;margin:0;display:flex;justify-content:flex-end;}
+.lb-night .wt-h .v8ask{width:auto;max-width:100%;min-height:24px;padding:2px 6px 2px 4px;gap:5px;letter-spacing:0;}
+.lb-night .wt-h .v8ask .who{display:none;}
+/* 對決頂欄的小籤 */
+.wt-chip{flex:none;box-sizing:border-box;margin:0 4px;padding:0 6px;font:700 12px/18px var(--zh);letter-spacing:.02em;white-space:nowrap;color:var(--ink,#111);background:#fff;border:1px solid var(--ink,#111);}
+.wt-chip.ok{background:var(--ink,#111);color:#fff;}
+.wt-chip.no{color:var(--gray,#8a8a8a);border-color:var(--line,#ccc);}
+
+/* 五個頭像那一列：兩顆鈕比原本那顆高，店景不能跟著變矮 → 收掉「第 n 位」那一小行（頂欄寫著第幾位，打過的有勾、這一位是金框）；高的螢幕放得下就留著 */
+.lb-night.wt{padding-top:6px;}
+.lb-night.wt .nh{margin-bottom:2px;}
+.lb-night.wt .nrow{margin-bottom:4px;}
+.lb-night.wt .nc .ps{display:none;}
+/* 走到這一位第一次看到：左、右兩格圖各跳出來一次（關抽屜回來不再跳） */
+.wt15.in .wt-p{-webkit-animation:wtIn .34s .35s cubic-bezier(.3,1.7,.5,1) both;animation:wtIn .34s .35s cubic-bezier(.3,1.7,.5,1) both;}
+.wt15.in .wt-b + .wt-b .wt-p{-webkit-animation-delay:.47s;animation-delay:.47s;}
+@-webkit-keyframes wtIn{from{opacity:0;-webkit-transform:scale(.4) rotate(-14deg);}}
+@keyframes wtIn{from{opacity:0;transform:scale(.4) rotate(-14deg);}}
+@media (prefers-reduced-motion:reduce){.wt15.in .wt-p{-webkit-animation:none;animation:none;}}
+/* 矮螢幕放不下時一級一級收（want.js fit）：t1 行距收緊、字一個都沒少 → t2 小字收掉（有條件的留著） → t3 頭像底下的名字只留一行 */
+.lb-night.wt.t1 .wt-h{margin-bottom:3px;}
+.lb-night.wt.t1 .wt-b{min-height:50px;padding-top:1px;padding-bottom:1px;}
+.lb-night.wt.t1 .wt-b .wt-p{height:44px;}
+.lb-night.wt.t1 .wt-b .wt-p:not(.k-more){width:44px;}
+.lb-night.wt.t1 .wt-b .wt-x b{line-height:18px;}
+.lb-night.wt.t1 .wt-b .wt-x small{line-height:14px;}
+.lb-night.wt.t1 .wt-b .wt-x i{line-height:15px;}
+.lb-night.wt.t2 .wt-b{min-height:44px;}
+.lb-night.wt.t2 .wt-b:not(.need) small{display:none;}
+.lb-night.wt.t3 .nc .nm{-webkit-line-clamp:1;}
+.lb-night .wt-h .v8ask.ring12{outline-width:2px;outline-offset:0;}
+.lb-night .wt-h .v8ask{position:relative;}
+.lb-night .wt-h .v8ask::after{content:"";position:absolute;left:-6px;right:0;top:-12px;bottom:-4px;}   /* 小框只有 24 px 高：手指點得到的範圍往上、往左放大 */
+.lb-night .wt-h .v8pop::after{left:auto;right:44px;}

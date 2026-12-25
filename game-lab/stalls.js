@@ -1321,9 +1321,9 @@
   }
   function docMini(cur, id, on) {
     var c = card(id), r = run(), w = r.wear && r.wear[id], fresh = (cur.fresh || []).indexOf(id) >= 0, K = CN(), g = K ? K.g(id, r) : '';   // 片況：封面左下角貼紙（「−n」不會有）
-    var tag = w && (w.n | 0) > 0 ? '<b class="wn">' + esc('−' + (w.n | 0)) + '</b>' : fresh ? '<b class="nw' + (g ? ' rt' : '') + '">' + esc(K ? K.ui('fresh') : U('mkFreshTag')) + '</b>' : '';
+    var tag = w && (w.n | 0) > 0 ? '<b class="wn">' + esc('−' + (w.n | 0)) + '</b>' : fresh ? '<b class="nw' + (g ? ' rt' : '') + '">' + esc(K ? K.ui0('fresh') : U('mkFreshTag')) + '</b>' : '';
     return '<button type="button" class="st-dmini' + (on ? ' on' : '') + '" data-doc="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(c.artist + '《' + c.album + '》' + (g ? K.aria(g) : '')) + '">' +
-      H.coverHTML(c, { info: false, badge: false, tag: v8tag(id), cnd: g }) + tag + (plusOf(id) ? pressTagHTML() : '') + '</button>';   // v8.1 R1：帶籤的封面左下角那行小字（首版／簽名要先問）
+      H.coverHTML(c, { info: false, badge: false, tag: v8tag(id), cnd: g, cndf: !!g && K.isFresh(id, r) }) + tag + (plusOf(id) ? pressTagHTML() : '') + '</button>';   // v8.1 R1：帶籤的封面左下角那行小字（首版／簽名要先問）
   }
   function matHTML(cur, id) {
     var c = card(id); if (!c) return '';
@@ -1645,7 +1645,7 @@
     var c = card(id); if (!c) return '';
     var r = run(), tg = v8tag(id), k7 = !!(E().v7On && E().v7On(r, 'a3')), K = o.own ? CN() : null, g = K ? K.g(id, r) : '';   // o.own＝從自己背包挑：封面左下角片況貼紙
     var lab = c.artist + '《' + c.album + '》' + (g ? K.aria(g) : '') + (tg ? '・' + v8tagName(tg) : '') + (o.price ? '：' + o.price : '') + (o.sub ? '，' + o.sub : '');
-    return H.tileHTML(c, { cls: 'st-c st-pk' + (o.on ? ' on' : '') + (o.off ? ' off' : '') + (o.cls ? ' ' + o.cls : ''), info: false, tag: tg, cnd: g, starCard: effOf(id), v7: k7,
+    return H.tileHTML(c, { cls: 'st-c st-pk' + (o.on ? ' on' : '') + (o.off ? ' off' : '') + (o.cls ? ' ' + o.cls : ''), info: false, tag: tg, cnd: g, cndf: !!g && K.isFresh(id, r), starCard: effOf(id), v7: k7,
       data: 'data-pk="' + esc(id) + '" role="button" tabindex="' + (o.off ? '-1' : '0') + '" aria-pressed="' + (o.on ? 'true' : 'false') + '"' + (o.off ? ' aria-disabled="true"' : '') + ' aria-label="' + esc(lab) + '"',
       extra: (o.tag ? '<span class="st-tag">' + esc(o.tag) + '</span>' : '') + '<span class="st-cvx"><span class="st-ck" aria-hidden="true">✓</span>' +
         '<button type="button" class="st-inf" data-info="1" data-cid="' + esc(id) + '" aria-label="' + esc(Q('info')) + '"><i aria-hidden="true">i</i></button></span>' +

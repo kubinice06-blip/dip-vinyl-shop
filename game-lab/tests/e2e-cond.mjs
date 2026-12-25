@@ -13,7 +13,7 @@
 //   11 賣給老闆：有雜音、洗過的最多 $200；同一張賣價＝引擎 sellQuote
 //   12 整個流程畫面上沒有舊規則的字（聽膩、耐聽、近全新）、沒有剩幾次、沒有沒代入的 {n}
 //   13 舊的一趟（聽膩）與 ?v9=0：畫面上沒有任何片況的東西（.cnd、洗片、片況兩個字）
-//   14 試玩面板四顆都打得開、回得到自己的進度
+//   14 試玩面板片況那一段四顆都在、都打得開、回得到自己的進度（那一段不一定在最上面：後來加的段落排在前面）
 //   15 ?cond=0：新開的一趟是舊規則（聽膩），規則頁也寫聽膩；沒帶＝有片況
 //   16 有雜音的都洗滿了：「洗片」那顆還在、寫「都洗不動了」，點進去每張寫「洗不動了」、底下是「關閉」
 //   17 結束那一頁：「今晚放最多次」不寫放了幾次，改寫它現在怎樣（VG 有雜音／陪你打到第 n 位）
@@ -46,9 +46,9 @@ const b = await launch(); let SZ = ''; const rec = (n, ok, d) => record(n, SZ, !
 const SEEN = { v8blind: true, v8ask: true, unlockHint: true, counterSell: true, aceSwap: true, lotHint: true, lotAll: true, lotTold: true, bossSay: true, night: true, plantFirst: true, swapHint: true, regHint: true, zhouHint: true, today: true, fastTip: true, ace10: true, wear: true, lineup: true,
   tip_cond: true, tip_fair: true, condNoise: true, condLast: true, condBroke: true };
 async function open(W, H, o = {}, extra = '', v9 = '1') {
-  const { ctx, page } = await newPage(b, W, H, { v9 }); page.setDefaultTimeout(20000);
+  const { ctx, page } = await newPage(b, W, H, { v9 }); page.setDefaultTimeout(20000); extra = '&v15=0' + extra;   // v15：這一支驗的是「舊的一趟」（片況舊的那一組數字），種的存檔與畫面開的新局都明講不要 v15；新數字與剛洗好在 v15 自己的測試
   await openTitle(page, Q(extra));
-  await seedRun(page, Object.assign({ v7: '1', v9, ace: 'hall', runNo: 2, autoNext: false, seedKey: SEED, pos: 8, hp: 14, maxHp: 20, level: 3, money: 6000 }, o, { seen: Object.assign({}, SEEN, o.seen || {}) }));
+  await seedRun(page, Object.assign({ v7: '1', v9, v15: false, ace: 'hall', runNo: 2, autoNext: false, seedKey: SEED, pos: 8, hp: 14, maxHp: 20, level: 3, money: 6000 }, o, { seen: Object.assign({}, SEEN, o.seen || {}) }));
   await C(page, src => { const s = JSON.parse(localStorage.dipGameLab_v1), r = s.run; r.tag = r.tag || {}; if (src) (new Function('s', 'r', 'E', 'C', src))(s, r, window.DipLabEngine, window.DipLabContent); localStorage.dipGameLab_v1 = JSON.stringify(s); }, o.patch || '');
   await openTitle(page, Q(extra)); if (!o.noCont) await jsClick(page, '[data-a=cont]'); return { ctx, page };
 }
@@ -194,12 +194,12 @@ for (const [W, H] of SIZES) {
     for (const k of ['grade', 'wash', 'broke', 'found']) { const { ctx, page } = await open(W, H, { money: 700, patch: 'r.shop.bargainPicked = true;' }, '&try=1'); try {
       await waitScreen(page, 'night'); await sleep(700); const me = await C(page, () => { const r = window.__lab.run; return J0(r); function J0(r) { return JSON.stringify([r.seedKey, r.pos, r.bag, r.money, r.cond.c]); } });
       const panel = async () => { await tap(page, '.lb-try-chip'); await until(page, () => document.querySelector('.lb-try')); await sleep(400); }, press = async t => { await tap(page, `.lb-try [data-t="cond:${t}"]`); };
-      await panel(); const first = await C(page, () => [...document.querySelectorAll('.lb-try [data-t]')].map(x => x.dataset.t).filter(x => x !== 'x')[0]); await press(k); let ok = null;
+      await panel(); const four = await C(page, () => [...document.querySelectorAll('.lb-try [data-t^="cond:"]')].map(x => x.dataset.t.slice(5)).filter(x => x !== 'mine').join()); await press(k); let ok = null;
       if (k === 'grade' || k === 'broke') { for (let i = 0; i < 100 && !(await C(page, () => window.__lab.screen() === 'duel' && !!document.querySelector('.dl .hand .tile')).catch(() => false)); i++) { if (await page.$('.lb-dqopt')) await tapReady(page, '.lb-dqopt', 2000).catch(() => {}); await sleep(250); } await sleep(1500); const g = await C(page, () => [...document.querySelectorAll('.dl .tile .cnd')].map(x => x.dataset.g).join(' ')); ok = k === 'grade' ? ['NEW', 'NM+', 'NM', 'VG+', 'VG', 'FAIR'].every(x => g.split(' ').includes(x)) : /FAIR/.test(g); out[k] = g; }
       else if (k === 'wash') { ok = await until(page, () => { const e = document.querySelector('.ec-wash'); return e && e.querySelectorAll('.ec-wt').length; }, null, 12000); out[k] = ok; ok = ok === 3; }
       else { const f = await until(page, () => window.DipLabEngine.condFind(window.__lab.run), null, 15000); ok = !!f && await C(page, f => window.__lab.run.shop.bargain[0] === f, f); out[k] = f; }
       await look(page, '試玩 ' + k); await sleep(500); await panel(); const has = await page.$('.lb-try [data-t="cond:mine"]'); await press('mine'); await sleep(4000); await waitScreen(page, 'night', 15000).catch(() => {}); const back = await C(page, () => { const r = window.__lab.run; return JSON.stringify([r.seedKey, r.pos, r.bag, r.money, r.cond.c]); });
-      if (!(ok && /^cond:/.test(first) && has && back === me && !errs(page).length)) bad.push([k, { 做到: !!ok, 第一顆: first, 有回去那顆: !!has, 回得去: back === me, 錯: errs(page) }]);
+      if (!(ok && four === 'grade,wash,broke,found' && has && back === me && !errs(page).length)) bad.push([k, { 做到: !!ok, 那四顆: four, 有回去那顆: !!has, 回得去: back === me, 錯: errs(page) }]);
     } finally { await ctx.close(); } }
     rec(14, !bad.length, { ...out, 不對的: bad }); }
 

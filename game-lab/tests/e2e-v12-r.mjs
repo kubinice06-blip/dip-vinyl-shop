@@ -28,6 +28,7 @@ const clearSay = async p => { for (let i = 0; i < 5; i++) if (!(await tapSay(p, 
 const patch = (p, src) => p.evaluate(src => { const s = JSON.parse(localStorage.dipGameLab_v1); (new Function('s', 'E', 'C', src))(s, window.DipLabEngine, window.DipLabContent); localStorage.dipGameLab_v1 = JSON.stringify(s); }, src);
 
 // 種一趟、開打。o.route＝開頁面之前先掛的攔截；o.patch＝改存檔的程式；o.night＝到來客那頁之後跑的程式（改卡片的字）；o.q＝網址多帶的參數
+const OLD15 = { v15: false };   // 大章只有舊的一趟才蓋（v15 的一趟直接到小結算：e2e-settle）
 const mk = async (W, H, o = {}) => {
   const { ctx, page } = await newPage(b, W, H, Object.assign({ v9: o.v9 || '1' }, o.np || {})), q = Q(o.q || ''), errs = []; page.on('pageerror', e => errs.push(e.message));
   if (o.route) await o.route(page, ctx);
@@ -258,13 +259,13 @@ S.R9 = [['R9 三級與順序', async (W, H, ok) => {
 }], ['R9 打倒與大章', async (W, H, ok) => {
   const kost = page => page.evaluate(() => { const k = document.querySelector('.dl .kost'), r = k.getBoundingClientRect(), tp = k.querySelector('.tap'), rt = document.querySelector('.dl').getBoundingClientRect(); return { t: k.querySelector('b').textContent, w: r.width, l: r.left, r: r.right, top: r.top, b: r.bottom, rt: [rt.top, rt.bottom], xl: k.classList.contains('xl'), col: getComputedStyle(k).color, chip: (k.querySelector('.chip') || {}).textContent || '', tap: tp ? parseFloat(getComputedStyle(tp).fontSize) : 0, sc: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight], pose: null }; });
   const end = async page => { await page.waitForFunction(() => { const k = document.querySelector('.dl .kost.on.wait:not(.grd)'); return !!k; }, null, { timeout: 12000 }); await sleep(350); return kost(page); };
-  { const { ctx, page, errs } = await mk(W, H, { patch: 's.run.streak = 3;' }); await rec9(page); await page.evaluate(() => { const d = window.DipLabDuel.api().duel(); d.e.hp = 4; }); await force(page, { kind: 'counter', toE: 3 }); // 扣 3 本來是「中」：打倒那一下一律最重
+  { const { ctx, page, errs } = await mk(W, H, { seed: OLD15, patch: 's.run.streak = 3;' }); await rec9(page); await page.evaluate(() => { const d = window.DipLabDuel.api().duel(); d.e.hp = 4; }); await force(page, { kind: 'counter', toE: 3 }); // 扣 3 本來是「中」：打倒那一下一律最重
     await force(page, { kind: 'counter', toE: 4 }); const h = await hand9(page, 0, { keep: true }); await page.touchscreen.tap(W / 2, H * .5); const a = await end(page); await shot(page, `r9-ko-${W}x${H}`);
     const s = (await page.evaluate(() => window.__t9.s.filter(x => x[1] === 'sfx').map(x => x[2] + (x[3] || '')))), i = s.lastIndexOf('ko');
     ok('打倒他那一下最重', h.hit9.lv === 4 && h.hit9.stop > 90 && h.hit9.px > 5 && /^slam\{"q":1\}$/.test(atHit(h)[0]), { hit9: h.hit9, at: atHit(h) });
     ok('大章約八成寬、整個在盤面裡、不捲', a.xl && a.w / W >= .68 && a.w / W <= .9 && a.l >= 0 && a.r <= W && a.top >= a.rt[0] && a.b <= a.rt[1] && a.sc.every(v => v <= 0) && a.tap >= 12, { t: a.t, w: Math.round(a.w / W * 100), l: Math.round(a.l), r: Math.round(W - a.r), chip: a.chip, sc: a.sc });
     ok('章落定 slam、連勝那顆 pop', i >= 0 && s.slice(i).some(x => /^slam/.test(x)) && s.slice(i).some(x => /^pop\{"k":2\}/.test(x)) && /4/.test(a.chip) && !errs.length, { s: s.slice(i), chip: a.chip, errs }); await ctx.close(); }
-  if (W === sizes[0][0] && H === sizes[0][1]) { const { ctx, page, errs } = await mk(W, H); await rec9(page); await page.evaluate(() => { const d = window.DipLabDuel.api().duel(); d.p.hp = 2; }); await force(page, { kind: 'countered', toP: 2 }); const h = await hand9(page, 0, { keep: true }); await page.touchscreen.tap(W / 2, H * .5); const a = await end(page);
+  if (W === sizes[0][0] && H === sizes[0][1]) { const { ctx, page, errs } = await mk(W, H, { seed: OLD15 }); await rec9(page); await page.evaluate(() => { const d = window.DipLabDuel.api().duel(); d.p.hp = 2; }); await force(page, { kind: 'countered', toP: 2 }); const h = await hand9(page, 0, { keep: true }); await page.touchscreen.tap(W / 2, H * .5); const a = await end(page);
     const s = (await page.evaluate(() => window.__t9.s.filter(x => x[1] === 'sfx').map(x => x[2] + (x[3] || '')))); ok('你聲望歸零：也是重的那一級；章是小的、橘色；沒有 chime', h.hit9.lv === 3 && !a.xl && a.col === 'rgb(194, 87, 0)' && !s.some(x => /^chime/.test(x)) && !errs.length, { hit9: h.hit9, t: a.t, col: a.col, s, errs }); await ctx.close(); }
 }], ['R9 開打與達人登場', async (W, H, ok) => {
   const go = async (pos, rm) => {

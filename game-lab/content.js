@@ -1082,6 +1082,7 @@
       stampSub: L('三十年的耳朵，不會騙人。', '原句'),      // 出場蓋章的副標
       lose: [L('……這張，送你。三十年前，我也是這樣拿到的。', '新:A')],
       give: [L('……這張也拿去。放你那裡，才有人聽。', '新'), L('……這張，我找了十年。你好好放。', '新'), L('……又少一張。木箱快空了，我倒不心疼。', '新')],   // 第二次起打倒他：送片那句換一句（ui.js bossDownFlow；第一次照原句）
+      own: L('……那張你早就有了。木箱打開，自己挑。', '新'),   // v15：他那張王牌你已經有了，沒有東西送（ui.js bossBook15）
       win: L('我的木箱裡，沒有一張爛盤。', '原句')
     }
   };
@@ -2923,6 +2924,16 @@
       sellCap: 200,                                                 // 有雜音的、洗過的，老闆最多出這麼多
       back: 0.5                                                     // 播壞的，每輪多大的機會找得到（這一趟第一次一定找得到）
     },
+    // v15（店主 2026-12-24「讓唱片的耐久度更容易下降更需要洗 洗完第一次播放會有效果加成」；規格 dev/v15/SPEC.md §1）：開著 C.v15 的新一趟用這一組（快照進 run.cond.k，多一個記號 k.v15）；
+    //   舊的一趟、?v15=0 照上面 num。跟 num 同一種形狀，不同的地方：每出一次降一級、可以洗三次、洗一張便宜；fresh＝洗好（整新好）第一次播，三種屬性各多幾星
+    //   店主 2026-12-25「然後讓唱片每次出牌都會降耐久度」（SPEC §8）：at 一級差 1＝出一次貼紙一定往下一格（輸贏都算、當場就變；引擎 condWear）。六級一級一次的結構不要動，要調難度動 start、price、free
+    num15: {
+      grades: [{ k: 'NEW', at: 6 }, { k: 'NM+', at: 5 }, { k: 'NM', at: 4 }, { k: 'VG+', at: 3 }, { k: 'VG', at: 2, star: 1 }, { k: 'FAIR', at: 1, star: 1 }],
+      caps: [6, 5, 4, 3],                                           // 洗一次 → NM+、兩次 → NM、三次 → VG+，再來洗不動
+      start: { gifts: [3, 4, 4, 5, 6], own: 6, buy: 6, crate: 6, drop: 5, sale: 3, dig: 3 },
+      price: 300, free: 2, floor: 8, sellCap: 200, back: 0.5,
+      fresh: 1
+    },
     // 畫面上的字（cond.js 的 ui()；{x} 由畫面代入）。等級照店主寫的英文；zh＝小名，只在打開一張、唱片資訊、讀屏這些寫得下的地方接在後面。
     //   不准寫還剩幾次、洗過之後還能放幾次（藏起來的數字）；舊的字（聽膩、耐聽、近全新）一句都沒刪：沒有片況的一趟照舊用那幾句
     ui: {
@@ -2965,12 +2976,27 @@
       washer: '每一輪，找老闆洗片免費 {n} 張。',
       // 結束那一頁「今晚放最多次」：不寫放了幾次（藏起來的數字）；還在背包＝open（VG 有雜音），壞了＝brokePos（陪你打到第幾位）
       // 預覽的試玩面板（正式站不出）
-      try: { sec: '這次加的：片況', grade: '六種片況', gradeSub: '直接開打，台上從 NEW 排到 FAIR', wash: '找老闆洗片', washSub: '三張有雜音，直接開洗片那一頁', broke: '播壞一張', brokeSub: '出過 FAIR 又打贏，那張就壞', brokeGo: '出過 FAIR 那張再打贏，它就壞了。',
+      try: { sec: '之前加的：片況', grade: '六種片況', gradeSub: '直接開打，台上從 NEW 排到 FAIR', wash: '找老闆洗片', washSub: '三張有雜音，直接開洗片那一頁', broke: '播壞一張', brokeSub: '出過 FAIR 又打贏，那張就壞', brokeGo: '出過 FAIR 那張再打贏，它就壞了。',
         found: '找回來了', foundSub: '老闆幫你找到，放在特價區',
         mine: '回到原本那一趟', mineSub: '第 {pos} 位那一趟，背包照原樣',       // 按過上面任何一顆才出
         // ↓ 舊的那幾顆寫到聽膩、耐聽：有片況的一趟換成這幾句（鍵跟 C.tryKit.ui 同名）
         sec2: '第 2 段：聲望', drinkSub: '直接到市集：聲望扣一截', drinkGo: '聲望 {hp}/{max}：點飲料攤看冬瓜茶', rulesSub: '聲望、片況、上場那幾段照新規則', how_washer: '三張有雜音，這一輪前兩張免費洗', gearWash: '{name}：直接洗片' }   // how_washer＝洗碟機（relic）
     },
+    // v15 那一趟（run.cond.k.v15）換掉、或多出來的字；沒寫在這裡的照上面 ui／tip
+    ui15: {
+      rule: '每出一次降一級；VG 起少 1 星，FAIR 再出就壞。找老闆洗，第一次播多 1 星。',
+      wearNoisy: '有雜音了，下次少 1 星', wearFair: '再出就壞', wearBroke: '《{album}》壞了',   // 對決結果框多的那一行（引擎 clash.wear 的 noisy／fair／broke；一手最多一行）
+      openWon: '{g} 再出就壞',                                        // 打開一張快壞的：這一趟輸贏都算（原本那句是「打贏就壞」）
+      washNote: '一張 ${n}。洗好先上台，第一次播多 1 星。一張洗三次就洗不動了。',
+      washNone2: '出到 VG 就有雜音，再拿來洗。',
+      washFreeO: '老闆免費幫你洗 1 張，再來一張 ${n}。', washFreeB: '老闆、洗碟機免費 {k} 張，再來一張 ${n}。', washFreeA: '老闆全部幫你洗好，洗不動的也行。',   // 免費的那幾張是誰請的：老闆欠你的（run.cond.tk＝1）｜兩樣都有｜老闆欠你一次全部洗好（tk＝2）；只有洗碟機＝上面 ui.washFree
+      dirtyN: '雜音 {n} 張',                                            // 來客畫面背包那一格：沒有快壞的、有有雜音的（快壞的寫 ui.fairN）
+      fresh: '剛洗好', freshOpen: '{g} 剛洗好，多 1 星', freshInfo: '剛洗好，第一次播多 1 星',
+      freshHit: '剛洗好，多 1 星', freshKey: '就靠剛洗好那 1 星',             // 結算框那一行：freshKey＝少了這 1 星，這一手的結果就不一樣
+      washDone: '《{album}》洗好了，第一次播多 1 星',
+      try: { brokeSub: '台上有一張 FAIR，再出就壞', brokeGo: 'FAIR 那張再出一次，它就壞了。' }                 // 試玩那顆（原本那兩句寫「打贏才壞」）
+    },
+    tip15: { fresh: '剛洗好的，第一次播多 1 星。', wear: '出一次就降一級，看貼紙。' },
     // 老闆說的（stageSay；{album} 由畫面代入）。noisy、fair＝第一次掉到有雜音、快壞（一輩子各一次）；broke1＝第一次播壞（寫在小卡上）、broke＝之後
     say: {
       noisy: '《{album}》有雜音了，少 1 星。點我，我幫你洗。', noisy0: '《{album}》有雜音了。點我，我幫你洗。', fairSpent: '《{album}》再出就壞，也洗不動了。', fair: '《{album}》再出就壞了，要洗趁現在。',
@@ -2981,6 +3007,51 @@
     tip: { look: '唱片左下角是片況，越出越舊。', fair: 'FAIR 再出就壞了，捨不得先別出。', six: '後面的客人，帶的唱片有 {n} 顆星的。', v8tag: '有這種小籤的，打起來不一樣。' }
   };
   C.condTag = '新';
+
+  // ===================================================================
+  // v15（規格 dev/v15/SPEC.md；店主 2026-12-24）
+  //   「讓對手與對手之間有一些互動獎勵 讓玩家會期待開啟下一場比賽 比完可以有一個小結算頁面 每五場打完傳說玩家後也有一個結算頁面 最後死亡後也有一個結算頁面」
+  //   開局快照進 run.v15（整包輪流、新開的一趟才有）；沒有 run.v15＝舊的一趟、?v15=0、?v9=0、序章、切磋＝下面全部不進場，原本的流程一個字都不變
+  // ===================================================================
+  C.v15 = {
+    on: true,
+    // 打贏他，你要哪一樣（engine wantRoll／wantDone）。cash＝第 1 輪多給多少、cashUp＝之後每一輪再多多少、cashMax＝最多；poor＝第 1 輪身上不到這麼多才會出「多給」（第 2 輪起錢夠多了，照樣出）；allFrom＝第幾輪起「免費洗一張」變成「全部洗好」（洗不動的也洗）；tagFrom＝第幾位起會出「有一張帶籤」；gearFrom＝第幾輪起達人那一格換成有條件的配件
+    want: { cash: 500, cashUp: 500, cashMax: 3000, poor: 1500, tagFrom: 6, gearFrom: 2, chain: 3, allFrom: 2 },
+    ui: {
+      // 來客畫面最下面
+      ask: '打贏{name}，你要哪一樣？', askS: '贏了他，你要哪一樣？', hint: '點了就開打', go: '開打 ▸',
+      one: '打贏他，老闆免費幫你洗一張', boss: '打贏傳說藏家，開他的木箱', bossSub: '{n} 張挑一張', bossAce: '還有他那張《{album}》',
+      keep: '講好的還在：{t}', stick: '停一下再按',
+      // 八樣：名字（粗）＋小字。same 的 {a}＝他的主打；his 的小字＝《專輯》
+      more: '多翻一張', moreSub: '四張挑一張', fresh: '三張都全新', freshSub: '貼紙都是 NEW', same: '三張都{a}', sameSub: '他的拿手',
+      his: '他手上這張', hisSub: '《{album}》', tag: '有一張帶籤', tagSub: '簽名、平整那種',
+      wash: '免費洗一張', washSub: '可以先留著', washAll: '全部洗好', washAllSub: '洗不動的也行', cash: '多給 ${n}', cashSub: '打贏就拿', crate: '木箱多一張', crateSub: '傳說藏家那一箱',
+      gear: '配件也給你', gearClean: '一次都別被剋', gearChain: '要連剋他三次',                    // gear＝發燒配件（relic）
+      gearPick: '配件也給你：挑一件', gearNo: '不用了',                                                       // relic：唱片拿完那一頁
+      // 對決頂欄那顆小籤（gear 的兩種條件）
+      chipClean: '配件：別被剋', chipChain: '配件：連剋 {k}/{n}', chipOk: '配件：到手', chipNo: '配件：沒了',   // relic
+      // 小結算
+      won: '打贏{name}', streak: '連贏 {n} 位', record: '破紀錄！', close: '險勝！', best: '最漂亮的一手',
+      read: '看穿他，扣 {n}', up: '{p} 星贏 {e} 星，扣 {n}', hit: '剋中他，扣 {n}', high: '星數比他高，扣 {n}', last: '最後一手，扣 {n}', aceLast: '王牌收尾',
+      xp: '經驗', lv: '升到 Lv {n}', hp: '聲望', hpUp: '+{n}',
+      deal: '講好的：{t}', dealClean: '配件沒拿到：被剋了 {n} 次', dealChain: '配件沒拿到：最多連剋 {n} 次', dealWash: '免費洗一張，先幫你記著', dealWashAll: '全部洗好，先幫你記著',   // relic
+      noisy: '《{album}》有雜音了', noisySub: '少 1 星，洗好先上台', fair: '《{album}》快壞了', fairSub: '再出就壞', washGo: '洗這張', washFree: '免費', washPoor: '還差 ${n}',
+      noisyN: '《{album}》等 {k} 張有雜音', fairN: '《{album}》等 {k} 張快壞了', mixN: '《{album}》等 {k} 張要洗了', mixSub: '其中 {n} 張快壞了', washGoN: '洗 {k} 張', lastSub: '最後一次，洗到 {g}', total: '共 ${n}',
+      washed: '《{album}》洗好了', washedSub: '第一次播多 1 星', washedN: '{k} 張都洗好了', washedLast: '多 1 星，下次洗不動了',
+      flip: '翻開他掉的{n}張 ▸', flipNew: '翻開{n}張全新的 ▸', flipSame: '翻開{n}張{a} ▸', back: '回店裡 ▸', num: '零一二三四五六七八九',
+      // 打贏傳說藏家
+      round: '第 {n} 輪，五位都打贏了', roundCut: '第 {n} 輪，打贏了傳說藏家', give: '《{album}》送你', giveOwn: '他又給你一次《{album}》', unlock: '解鎖了{fac}，下一趟點老闆就能換', giveNew: '收進唱片櫃了', top: '最漂亮', lid: '掀開他的木箱 ▸',
+      // 每一位一個小詞（一輪裡不重複；由上往下第一個符合的）
+      w: { close: '險勝', up: '以小贏大', read: '看穿他', ace: '王牌收尾', chain: '連剋三次', clean: '沒被剋', quick: '速戰速決', ok: '贏下來了', again: '第二次才贏' },
+      // 一趟結束
+      endAt: '今晚走到第 {n} 位', endRec: '破紀錄！以前最遠第 {n} 位', endMore: '比上次多走 {n} 位', endSame: '跟上次走到一樣遠', endLess: '上次走到第 {n} 位', endNear: '差 {n} 位就破紀錄', endFirst: '第一次就走到這裡', endOne: '再來一次，他還在等你',
+      list: '今晚的唱片', listSub: '打贏每一位的那張', listAt: '第 {n}', listLost: '輸了', listMore: '前面還有 {n} 位', proud: '今晚最得意的一手', proudAt: '第 {n} 位・{name}',
+      keepIt: '帶《{album}》回去', keepSub: '下一趟可以帶它開局', keepSwap: '換一張', keepOk: '收進唱片櫃了',
+      // 預覽的試玩面板（正式站不出）
+      try: { sec: '這次加的：結算', tally: '打贏一位', tallySub: '直接開小結算', boss: '打贏傳說藏家', bossSub: '直接開第 1 輪的結算', end: '一趟結束', endSub: '直接開結束那一頁' }
+    }
+  };
+  C.v15Tag = '新';
 
   // ===================================================================
   // 活店（SPEC-H：熟客進進出出、點人聊天、行家、切磋）——棒 3a 資料。店主 11-18：「熟客平常會走來走去 翻翻挖挖 然後走出門 就像真的活人」

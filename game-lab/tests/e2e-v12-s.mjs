@@ -15,7 +15,7 @@
 //   12 打完藏家的領獎頁：換一輪就好了的唱片不說它聽膩、老闆也不叫人去喝冬瓜茶；真的膩得深的、第 4 位照說
 //   11 ?v9=0：選單兩顆、來客、結算都沒有這一批的字；11b 沒有兩支同名的函式、規則頁「為什麼這樣剋」那行有字
 import fs from 'fs';
-import { launch, newPage, record, results, sleep, Q, URL0, SEED, jsClick, waitScreen, duelReady, seedRun, openTitle as openTitle0, tapAt, tapReady, advanceUntil, passStamp, prologueToDuel } from './e2e-lib.mjs';
+import { launch, newPage, record, results, sleep, Q, URL0, SEED, jsClick, waitScreen, duelReady, seedRun, openTitle as openTitle0, tapAt, tapReady, advanceUntil, passStamp, passTally, prologueToDuel } from './e2e-lib.mjs';
 
 const ONLY = (process.env.S_ONLY || '').split(',').filter(Boolean), want = n => !ONLY.length || ONLY.includes(String(n));
 const SIZES = (process.env.LAB_SIZES || '390x664').split(',').filter(Boolean).map(s => s.split('x').map(Number));
@@ -89,13 +89,15 @@ for (const [W, H] of SIZES) {
     const { ctx, page } = await open(W, H, { pos: 3, hp: 11, money: 5200 }), F = await FL(page);
     await toDuel(page); const e0 = await enemy(page), hp0 = await C(page, () => window.__lab.rawDuel().p.hp);
     await C(page, () => window.__lab.forceLose()); const m = await toMenu(page), o = await opts(page), hl = await holes(page);
-    const wantO = [F.retry.go + ' ' + fill(F.retry.goSub, { hp: hp0 }), F.retry.shop + ' ' + F.retry.shopSub, F.retry.end + ' ' + F.retry.endSub].map(t => t.replace('▶ ', ''));
-    rec('1a', m && J(o) === J(wantO) && !hl.length && o.every(t => /\d/.test(t) || !/聲望/.test(t)), { 選單: o, 沒代入的字: hl });
+    const dl = await C(page, () => window.DipLabEndPage.deal(window.__lab.run));   // v15：第一顆後面多一句「講好的還在：多翻一張」
+    const wantO = [F.retry.go + ' ' + fill(F.retry.goSub, { hp: hp0 }) + (dl ? '。' + dl : ''), F.retry.shop + ' ' + F.retry.shopSub, F.retry.end + ' ' + F.retry.endSub].map(t => t.replace('▶ ', ''));
+    rec('1a', m && /講好的還在/.test(dl) && J(o) === J(wantO) && !hl.length && o.every(t => /\d/.test(t) || !/聲望/.test(t)), { 選單: o, 沒代入的字: hl });
     await tapSel(page, '.lb-dqopt[data-i="1"]'); await waitScreen(page, 'night'); await sleep(1500);
-    const rd = () => C(page, () => { const r = window.__lab.run; return { nh: document.querySelector('.lb-night .nh').innerText.replace(/\s+/g, ' '), go: document.querySelector('.lb-night [data-a=go]').innerText.trim(), left: r.retryLeft, again: r.again && [r.again.pos, r.again.id], pend: r.pending, over: !!r.over }; });
+    const rd = () => C(page, () => { const r = window.__lab.run; return { nh: document.querySelector('.lb-night .nh').innerText.replace(/\s+/g, ' '), go: (document.querySelector('.lb-night [data-a=go] .wt-x b') || document.querySelector('.lb-night [data-a=go]')).innerText.trim(), left: r.retryLeft, again: r.again && [r.again.pos, r.again.id], pend: r.pending, over: !!r.over }; });
     const n1 = await rd(), nm = await C(page, () => { const r = window.__lab.run; return window.DipLabContent.enemies[r.again.id].name; });
     await openTitle(page, Q('')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night'); await sleep(900); const n2 = await rd();
-    rec('1b', n1.nh.includes(F.againSub) && n1.go === fill(F.nextAgain, { n: 3, name: nm }) && n1.left === 0 && !!n1.again && !n1.pend && J(n1.again) === J(n2.again) && n2.go === n1.go, { 回店裡: n1, 重新整理: n2.go });
+    // v15：有小圖那顆寫不下的時候收掉「第 3 位」（want.js，頂欄就有）
+    rec('1b', n1.nh.includes(F.againSub) && [fill(F.nextAgain, { n: 3, name: nm }), fill(F.nextAgain, { n: 3, name: nm }).replace(/第[^　]*　/, '')].includes(n1.go) && n1.left === 0 && !!n1.again && !n1.pend && J(n1.again) === J(n2.again) && n2.go === n1.go, { 回店裡: n1, 重新整理: n2.go });
     await C(page, () => { const x = document.querySelector('.ds-say.wait'); if (x) x.click(); }); await toDuel(page); const e1 = await enemy(page), a1 = await C(page, () => !!window.__lab.run.again);
     rec('1c', J(e0) === J(e1) && !a1, { 同一位同一副: J(e0) === J(e1), 客人: e1[0] });
     await C(page, () => window.__lab.forceLose()); const m2 = await toMenu(page), o2 = m2 ? await opts(page) : [];
@@ -105,7 +107,7 @@ for (const [W, H] of SIZES) {
 
   // ---------------------------------------------------------------- 2、3 S-05、S-06
   if (want(2) || want(3)) try {
-    const { ctx, page } = await open(W, H, { pos: 3, hp: 3, money: 2600, seen: { fastTip: true }, patch: "s.seen.againTold = true; r.retryLeft = 0; r.safety = false; const ids = Object.keys(C.cards).filter(x => !C.cards[x].tier && r.bag.indexOf(x) < 0 && !(s.shelf[x] && s.shelf[x].own)).slice(40, 46); r.entered = (r.entered || []).concat(ids); r.bag = r.bag.concat(ids.slice(0, 2)); r.stats.bought = ids.slice(0, 1);" }), F = await FL(page);
+    const { ctx, page } = await open(W, H, { v15: false, pos: 3, hp: 3, money: 2600, seen: { fastTip: true }, patch: "s.seen.againTold = true; r.retryLeft = 0; r.safety = false; const ids = Object.keys(C.cards).filter(x => !C.cards[x].tier && r.bag.indexOf(x) < 0 && !(s.shelf[x] && s.shelf[x].own)).slice(40, 46); r.entered = (r.entered || []).concat(ids); r.bag = r.bag.concat(ids.slice(0, 2)); r.stats.bought = ids.slice(0, 1);" }), F = await FL(page);
     await toDuel(page); let hands = 0;
     for (; hands < 8; hands++) { if (await C(page, () => window.__lab.screen() !== 'duel' || !!(window.__lab.rawDuel() || {}).over)) break; await throwBad(page); await C(page, () => 1); for (let k = 0; k < 40; k++) { await sleep(200); const s = await C(page, () => [window.__lab.screen(), !!document.querySelector('.dl .callout.wait'), !!(window.__lab.rawDuel() || {}).over, !!document.querySelector('.kost.on.wait')]); if (s[0] !== 'duel' || s[2]) break; if (s[1]) { await page.touchscreen.tap(6, H * .6); await sleep(500); break; } } }
     await C(page, () => { window.__sfx = []; const f = window.DipLabFx, o = f.sfx; f.sfx = function (n) { window.__sfx.push([n, window.__lab.screen()]); return o.apply(this, arguments); }; });
@@ -205,10 +207,10 @@ for (const [W, H] of SIZES) {
     // 第一趟結束：升級卡收掉才出、等點；「去點天賦」開到天賦那一頁（先讓分頁停在階梯那一頁）
     const E2 = await open(W, H, { pos: 1, hp: 10, money: 900, runNo: 1, seen: { fastTip: false }, patch: 's.runs = []; r.retryLeft = 0; r.safety = false; delete s.seen.fastTip;' }); const p2 = E2.page; await toDuel(p2); await C(p2, () => { window.__lab.run.retryLeft = 0; window.__lab.forceLose(); }); await C(p2, () => { const r = window.__lab.run; if (r) r.retryLeft = 0; });
     let en = false; for (let k = 0; k < 3 && !en; k++) { en = await toEnd(p2, 15000); if (!en && await p2.$('.lb-dqopt')) { const n = (await opts(p2)).length; await tapSel(p2, `.lb-dqopt[data-i="${n - 1}"]`); } }
-    const seq = []; let last = '', card = false, together = false, tip = 0, tipHeld = false; const t0 = Date.now();
-    while (Date.now() - t0 < 20000) { const s = await C(p2, () => [!!document.querySelector('.lb-sheet.cxcard'), [...document.querySelectorAll('.lb-toast:not(.out)')].map(x => x.innerText).join('|')]); const k = J(s); if (k !== last) { last = k; seq.push(s); } if (s[0] && s[1].includes('動畫加速')) together = true; if (s[0] && !card) { card = true; await sleep(500); await tapSel(p2, '.lb-sheet.cxcard .lb-btn.pri', 2500); } if (s[1].includes('動畫加速')) { if (!tip) tip = Date.now(); else if (Date.now() - tip > 4500) { tipHeld = true; break; } } await sleep(200); }
+    const seq = []; let last = '', card = false, ask = 0, together = false, tip = 0, tipHeld = false; const t0 = Date.now();   // v15：升級那張面板等玩家點第一下才出來（SPEC §9.3-24）→ 停一下點空白叫它
+    while (Date.now() - t0 < 20000) { const s = await C(p2, () => [!!document.querySelector('.lb-sheet.cxcard'), [...document.querySelectorAll('.lb-toast:not(.out)')].map(x => x.innerText).join('|')]); const k = J(s); if (k !== last) { last = k; seq.push(s); } if (s[0] && s[1].includes('動畫加速')) together = true; if (!s[0] && !card && Date.now() - t0 > 4500 + 1500 * ask) { ask++; await p2.touchscreen.tap(W / 2, H * .45); } if (s[0] && !card) { card = true; await sleep(500); await tapSel(p2, '.lb-sheet.cxcard .lb-btn.pri', 2500); } if (s[1].includes('動畫加速')) { if (!tip) tip = Date.now(); else if (Date.now() - tip > 4500) { tipHeld = true; break; } } await sleep(200); }
     await p2.touchscreen.tap(W / 2, H * .45); await sleep(700); const gone = await C(p2, () => ![...document.querySelectorAll('.lb-toast:not(.out)')].some(x => /動畫加速/.test(x.innerText)) && window.__lab.save.seen.fastTip === true);
-    rec('7b', en && tipHeld && !together && gone, { 結算: en, 等點: tipHeld, 跟升級卡同時: together, 點掉: gone, 順序: seq });
+    rec('7b', en && card && tipHeld && !together && gone, { 結算: en, 點幾下叫出面板: ask, 等點: tipHeld, 跟升級卡同時: together, 點掉: gone, 順序: seq });
     const E3 = await C(p2, () => { const X = window.DipLabEngine; return window.__lab.save.career.xp; }); await E2.ctx.close();
   } catch (e) { rec(7, false, 'threw ' + (e.stack || e)); }
 
@@ -223,9 +225,9 @@ for (const [W, H] of SIZES) {
       const s = await C(page, () => { const ar = document.querySelector('.lt-area'); return [window.__lab.screen(), !!document.querySelector('.lb-dq .nx.on'), !!document.querySelector('.lb-sheet:not(.lt-sheet) .lb-btn.pri'), ar ? [ar.classList.contains('shut'), document.querySelectorAll('.lt-c.up').length] : null]; });
       if (s[3] && s[3][0] && !shut) shut = Date.now(); if (s[3] && s[3][1] && !up) up = await C(page, () => Date.now());
       got = await C(page, () => { const e = [...document.querySelectorAll('.ds-say.owner')].find(x => /冬瓜茶|聽膩/.test(x.textContent)); if (!e) return null; const q = e.getBoundingClientRect(), o = document.querySelector('.ds-overlay').getBoundingClientRect(); return { t: e.textContent, in: q.left >= o.left - 1 && q.right <= o.right + 1 && q.top >= o.top - 1 && q.bottom <= o.bottom + 1, box: [q.left, q.right].map(Math.round), vw: innerWidth }; });
-      if (await page.$('.kost.on.wait')) await passStamp(page, 1500).catch(() => {}); if (s[1]) await jsClick(page, '.lb-dq'); if (s[0] === 'scene' && s[2]) { await jsClick(page, '.lb-sheet .lb-btn.pri'); await sleep(300); } await sleep(120);
+      if (await page.$('.kost.on.wait')) await passStamp(page, 1500).catch(() => {}); await passTally(page); if (s[1]) await jsClick(page, '.lb-dq'); if (s[0] === 'scene' && s[2]) { await jsClick(page, '.lb-sheet .lb-btn.pri'); await sleep(300); } await sleep(120);
     }
-    for (let k = 0; !up && k < 100; k++) { if (await page.$('.lt-c.up')) up = await C(page, () => Date.now()); else await sleep(100); }   // v143：木箱等你點（4 秒沒點才自己開），老闆那句會先到：等到真的翻開那一刻
+    await passTally(page); for (let k = 0; !up && k < 100; k++) { if (await page.$('.lt-c.up')) up = await C(page, () => Date.now()); else await sleep(100); }   // v143：木箱等你點（4 秒沒點才自己開），老闆那句會先到：等到真的翻開那一刻
     rec('8a', !!got && got.in && got.box[1] <= got.vw, got || '沒看到那句'); rec('8b', !(await cut(page, '.lb-worn.s')).length, { 標題那格: await T(page, '.lb-worn'), 切: await cut(page, '.lb-worn.s') });
     const pre = await C(page, ids => { const C0 = window.DipLabContent; const p = window.__lab.run.pending; return (p && p.cards || []).map(id => { const c = C0.cards[id], u = c.localCover || c.coverUrl || ''; const h = (window.__img || []).find(x => x[1] === u); return h ? h[0] : 0; }); });
     const un8 = await C(page, () => [window.__lab.save.seen.tierNew || null, window.__lab.save.seen.profSay || null]); rec('8d', !!un8[0] && un8[0] === say8 && un8[1] === say8, { 預告: say8, 真的解鎖: un8[0], 蓋章那句等回店裡講: un8[1] });

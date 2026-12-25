@@ -74,7 +74,9 @@ const CASE = {
   tip_tell: { seed: { pos: 2, ace: 'hall', seedKey: '20261104' }, at: '.dl [data-tut="e-hint"]' },
   tip_six: { seed: { pos: 6, ace: 'hall', seedKey: '20261101' }, at: '.dl .v9s .bk.up' },
   // 片況（v144）：台上第一次有不一樣的貼紙、第一次有快壞的；圈的是那張唱片
-  tip_cond: { seed: { pos: 3, ace: 'hall', seedKey: '20261100' }, at: '.dl .hand .tile:not(.ace)', patch: 's.run.bag.forEach((id, k) => { s.run.cond.c[id].h = k % 2 ? 9 : 5; });' },
+  //   v15 的一趟不講「越出越舊」那一句，直接講「出一次就降一級，看貼紙。」（wear15；同一件事一輩子只講一次）；沒有 v15 的一趟照舊
+  tip_cond: { seed: { pos: 3, ace: 'hall', seedKey: '20261100', v15: false }, at: '.dl .hand .tile:not(.ace)', patch: 's.run.bag.forEach((id, k) => { s.run.cond.c[id].h = k % 2 ? 9 : 5; });', fresh: ['tip_cond', 'wear15'] },
+  wear15: { seed: { pos: 2, ace: 'hall', seedKey: '20261100' }, at: '.dl .hand .tile:not(.ace)', patch: 's.run.bag.forEach((id, k) => { s.run.cond.c[id].h = k % 2 ? 9 : 5; });', fresh: ['tip_cond', 'wear15'] },
   tip_fair: { seed: { pos: 4, ace: 'hall', seedKey: '20261100' }, at: '.dl .hand .tile:not(.ace)', patch: 's.run.bag.forEach((id, k) => { s.run.cond.c[id].h = k % 2 ? 9 : 1; });' },
   tip_hid: { seed: { pos: 11, ace: 'hall', seedKey: '20261101' }, at: '.dl .v9s .bk.hid' },
   tip_hid2: { id: 'tip_hid', seed: { pos: 11, ace: 'hall', seedKey: '20261104' }, at: '.dl .v9s .bk.hid', two: true },       // 蓋著那張掛著「也可能」：不會是他說的那一種，只剩兩種
@@ -95,7 +97,7 @@ const checkTip = (r, id, texts, ringOk) => {
   return bad;
 };
 const ringOn = (page, sel) => page.evaluate(sel => { const g = document.querySelector('#tutTip .tip-ring'); if (!g || g.hidden) return false; const r = g.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; return [...document.querySelectorAll(sel)].some(e => { const q = e.getBoundingClientRect(); return q.width && cx >= q.left - 1 && cx <= q.right + 1 && cy >= q.top - 1 && cy <= q.bottom + 1; }); }, sel);
-const textsOf = (page, id) => page.evaluate(id => { const U = window.DipLabContent.v9.duel.ui.tips, k = id.slice(4), ct = window.__lab.run && window.__lab.run.cond ? window.DipLabContent.cond.tip : null; if (ct && { cond: 1, fair: 1, six: 1 }[k]) return [ct[k === 'cond' ? 'look' : k]]; return Object.keys(U).filter(x => x === k || new RegExp('^' + k + '[A-Z0-9]').test(x)).map(x => U[x]); }, id);
+const textsOf = (page, id) => page.evaluate(id => { if (id === 'wear15') return [window.DipLabContent.cond.tip15.wear]; const U = window.DipLabContent.v9.duel.ui.tips, k = id.slice(4), ct = window.__lab.run && window.__lab.run.cond ? window.DipLabContent.cond.tip : null; if (ct && { cond: 1, fair: 1, six: 1 }[k]) return [ct[k === 'cond' ? 'look' : k]]; return Object.keys(U).filter(x => x === k || new RegExp('^' + k + '[A-Z0-9]').test(x)).map(x => U[x]); }, id);
 
 const jobs = [];
 async function oneTip(tag, W, H) {
@@ -318,9 +320,9 @@ const S01 = [
     await tapAt(page, '[data-a=me]'); await sleep(400); const t = await page.evaluate(() => document.querySelector('.lb-me li').textContent); ok('舊規則：聲望小卡沒有多字', /^聲望 \d+\/\d+$/.test(t), t); await ctx.close();
   }],
   ['打贏第 1 位回到店裡', async (W, H, ok) => {
-    const { ctx, page, errs, again } = await toShop(W, H, { hp: 11, seen: { night: true, hpCarry: false } }), U = await SHOP(page); await sleep(900); const { ts, hpEnd } = await winBack(page, W, H); let r = await ownerSay(page);
+    const { ctx, page, errs, again } = await toShop(W, H, { v15: false, hp: 11, seen: { night: true, hpCarry: false } }), U = await SHOP(page); await sleep(900); const { ts, hpEnd } = await winBack(page, W, H); let r = await ownerSay(page);
     const heal = await page.evaluate(() => { const h = window.__lab.run.history || [], x = h[h.length - 1] || {}; return x; }), n = ts.map(t => /^打贏，聲望 \+(\d+)$/.exec(t)).filter(Boolean)[0];
-    ok('吐司「打贏，聲望 +n」，n＝引擎真的補的點數', !!n && +n[1] > 0 && r.run.hp === hpEnd + +n[1] && !ts.some(t => /^聲望 \+/.test(t)), { ts, hpEnd, hp: r.run.hp, heal });
+    ok('吐司「打贏，聲望 +n」，n＝引擎真的補的點數（舊的一趟；v15 寫在小結算）', !!n && +n[1] > 0 && r.run.hp === hpEnd + +n[1] && !ts.some(t => /^聲望 \+/.test(t)), { ts, hpEnd, hp: r.run.hp, heal });
     const bad = []; for (const [w, h] of REAL ? [[W, H]] : FIVE) { if (!REAL) { await page.setViewportSize({ width: w, height: h }); await sleep(500); } const x = await still(page), y = x.says[0]; await shot(page, 's01-won-' + w + 'x' + h); if (x.says.length !== 1 || y.t !== U.won || y.b.l < 0 || y.b.r > w || y.b.t < x.top.b - 1 || y.rows[y.rows.length - 1] < 3) bad.push([w, h, x.says]); }
     if (!REAL) { await page.setViewportSize({ width: W, height: H }); await sleep(500); }
     ok('老闆說「' + U.won + '」，只有這一顆泡泡、沒出界', !bad.length && r.run.pos === 2, bad); r = await rs(page); await sleep(READ); await tap(page, r.says[0].b); r = await until(page, r => r.says.length && !r.says[0].o, 4000); ok('點掉之後客人才開口；記成講過了', r.seen.hpCarry && r.says.length === 1 && !r.says[0].o, { says: r.says, seen: r.seen });

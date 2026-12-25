@@ -228,8 +228,10 @@ export async function seedRun(page, o = {}) {
     const nro = { seedKey: o.seedKey || '20261106', runNo: o.runNo || 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] };
     nro.v7 = o.v7 == null || o.v7 === '0' || o.v7 === 0 ? false : (o.v7 === '1' || o.v7 === 1 ? true : o.v7);
     nro.v9 = o.v9 == null || o.v9 === '0' || o.v9 === 0 ? false : (o.v9 === '1' || o.v9 === 1 ? true : o.v9);
+    if (o.v15 === false) nro.v15 = false;     // v15（dev/v15/SPEC.md）：沒給＝照 content（新牌桌的一趟就有）；false＝舊的一趟（片況舊數字、舊的結算與獎勵；＝網址 ?v15=0 開的那一種）
     if (o.cond === false) nro.cond = false;   // 片況（v144）：沒給＝照 content（新牌桌的一趟就有）；false＝舊規則（聽膩）的一趟，專門驗聽膩的測項用
     const r = E.newRun(C, nro);
+    if (o.v15 === false) delete r.v15;
     if (o.aceId) r.aceId = o.aceId;
     r.tut = o.tut == null ? false : o.tut;
     if (o.bargain !== false) { const ch = E.bargainPolicy(r, C); if (ch) E.choose(r, C, ch); }
@@ -242,7 +244,7 @@ export async function seedRun(page, o = {}) {
     // v8.1 R2（dev/v8/build/NOTES-U3.md）：唱片籤第一次的小提示（tip_v8tag）也算看過——它改成戰利品列帶籤那張翻開就出、真的等點（它還在時收不走那張），
     //   種好的存檔每一趟第一次戰利品都有一張帶籤；要測它的傳 seen: { tip_v8tag: false }（e2e-v8 U4／U6／U15／U16）。新帳號那幾條（e2e-prologue、e2e-v8 U14）照真的走
     // v12 T-8（tests/e2e-v12-h.mjs）：「第一次遇到的事，老闆當場講一句」那十則也算看過（新牌桌的測項種的是老玩家）；要測的傳 seen: { tip_may: false }；hpCarry＝這輩子第一次打贏第 1 位回到店裡那句（v12 S-01），同理
-    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true, tip_low: true, tip_may: true, tip_swap: true, tip_alt: true, tip_pool: true, tip_worn: true, tip_atk: true, tip_tell: true, tip_six: true, tip_hid: true, tip_mute: true, hpCarry: true, tip_cond: true, tip_fair: true, condNoise: true, condLast: true, condBroke: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
+    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true, tip_low: true, tip_may: true, tip_swap: true, tip_alt: true, tip_pool: true, tip_worn: true, tip_atk: true, tip_tell: true, tip_six: true, tip_hid: true, tip_mute: true, hpCarry: true, tip_cond: true, tip_fair: true, fresh15: true, wear15: true, condNoise: true, condLast: true, condBroke: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: o.tutorialDone !== false, prologueDone: !o.prologue,
       lastAce: o.ace || 'pearl', lastBargain: null };
     [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#1', seen: false }; });
@@ -273,6 +275,19 @@ export async function passCards(page, ms = 3000) {
   }
   return n;
 }
+// v15 打完一位的小結算、打贏傳說藏家的結算（settle.js）：開著（或馬上要開）＝照真人等它可以按了，按黑鈕（翻開他留下的三張／掀開他的木箱／回店裡）；沒有這一頁（舊的一趟、看過了）＝馬上回 0。回按了幾下
+//   ?fast=1 會自己按：等的時候它自己走掉了＝也算過
+export async function passTally(page, ms = 6000) {
+  const st = () => page.evaluate(() => { const L = window.__lab, r = L && L.run, s = document.querySelector('.lb-sheet.tally:not(.gone)'); return s ? 'on' : r && r.v15 && r.tally && !r.tally.seen && L.screen() === 'reward' ? 'soon' : null; }).catch(() => null);
+  let s = await st(); if (!s) return 0;
+  const t0 = Date.now();
+  while (s && Date.now() - t0 < ms) {
+    if (s === 'on' && await tapReady(page, '.lb-sheet.tally:not(.gone) [data-a=next]', 1500).catch(() => false)) { await page.waitForFunction(() => { const r = window.__lab.run; return !r || !r.tally || r.tally.seen; }, null, { timeout: 1500 }).catch(() => {}); }
+    else await sleep(120);
+    s = await st();
+  }
+  return 1;
+}
 // 一直點 ▼（場景裡）直到條件成立
 export async function advanceUntil(page, fn, arg, ms = 30000) {
   const t0 = Date.now();
@@ -288,7 +303,8 @@ export async function advanceUntil(page, fn, arg, ms = 30000) {
 export async function passStamp(page, ms = 6000) {
   let n = 0;
   for (let k = 0; k < 3; k++) {
-    const on = await page.waitForFunction(() => !!document.querySelector('.dl .kost.on.wait'), null, { timeout: k ? 900 : ms }).then(() => true, () => false);
+    const on = await page.waitForFunction(() => (document.querySelector('.dl .kost.on.wait') ? 'stamp' : document.querySelector('.lb-sheet.tally') ? 'tally' : null), null, { timeout: k ? 900 : ms }).then(h => h.jsonValue(), () => null);
+    if (on === 'tally') { n += await passTally(page); break; }   // v15：打贏不蓋大章、直接到小結算＝按黑鈕過去（跟點掉大章同一下）
     if (!on) break;
     await sleep(650);                                   // 停住後 500 ms 內的點不算（HOLD_GUARD）
     const p = await hitPoint(page, '.dl .dl-e .nmrow');
@@ -496,7 +512,7 @@ export const lootState = page => page.evaluate(() => {
 // 真點一顆剛出來的鈕：面板剛升起（.arming，約 0.3 秒）時真的點擊會被吃掉（防連點）、遮罩還蓋著時會點到遮罩，等它可以按了再點。回 false＝等不到
 export async function tapReady(page, sel, ms = 5000) {
   // 第 I 波 I-2（修正棒 11-22）：上場制開著（出貨）時，換輪／跳位之後來客畫面先開上場面板、蓋住「下一位」——要點「下一位」時先照預設（幫我挑）按「就這五張」
-  if (/\[data-a=go\]/.test(sel) && (await page.$('#panel > .lb-sheet.lineup [data-a=luGo]'))) await luSkip(page, 100);
+  if (/\[data-a=go\]/.test(sel)) { if (await page.$('.lb-sheet.tally:not(.gone)')) await passTally(page); if (await page.$('#panel > .lb-sheet.lineup [data-a=luGo]')) await luSkip(page, 100); }   // v15：小結算還開著＝先過
   // 也等到真的點得到（解鎖那段的遮罩、轉場蓋在上面時點下去會落在遮罩上）
   const ok = await page.waitForFunction(s => {
     const e = document.querySelector(s); if (!e || e.disabled || e.closest('.arming')) return false;
@@ -519,6 +535,7 @@ export async function luSkip(page, ms = 1200) {
 }
 // 戰利品列／寶箱的三張都翻開了（蓋牌 1.5 秒自己翻、寶箱 1.2 秒自己掀；SPEC-C §4.1、§4.2）。不是戰利品列（舊的挑唱片面板）＝馬上回 true
 export async function lootReady(page, ms = 10000) {
+  await page.waitForFunction(() => !!document.querySelector('.lb-sheet.tally:not(.gone), #panel .lb-sheet.reward'), null, { timeout: ms }).catch(() => {}); await passTally(page);   // v15：先過小結算
   return page.waitForFunction(() => {
     if (!document.querySelector('#panel .lb-sheet.reward.lt-sheet')) return !!document.querySelector('#panel .lb-sheet.reward');
     const L = window.DipLabLoot && window.DipLabLoot.state(); return !!L && L.open && L.flipped.every(Boolean) && !L.busy;
@@ -550,8 +567,10 @@ export async function tipAway(page, ms = 1200) {
 //   o.ms：等面板多久（預設 20 秒）。回 { ok, kind, cards, picked, money0, money1, screen, tries }
 export async function passLoot(page, o = {}) {
   const ms = o.ms || 20000;
-  const ok0 = await page.waitForFunction(() => window.__lab && window.__lab.screen() === 'reward' &&
-    (!!document.querySelector('#panel .lb-sheet.reward') || !!document.querySelector('#panel .lb-sheet.level [data-lv]')), null, { timeout: ms }).then(() => true, () => false);
+  const at = () => page.waitForFunction(() => window.__lab && window.__lab.screen() === 'reward' && (document.querySelector('.lb-sheet.tally:not(.gone)') ? 'tally' : null) || (window.__lab && window.__lab.screen() === 'reward' &&
+    (!!document.querySelector('#panel .lb-sheet.reward') || !!document.querySelector('#panel .lb-sheet.level [data-lv]')) ? 'ok' : null), null, { timeout: ms }).then(h => h.jsonValue(), () => null);
+  let ok0 = await at();
+  if (ok0 === 'tally') { await passTally(page); ok0 = (await screen(page)) === 'night' ? null : await at(); }   // v15：先過小結算
   if (!ok0) return { ok: false, why: 'no reward sheet', screen: await screen(page) };
   const s0 = await lootState(page);
   let picked = null, tries = 0;
@@ -618,6 +637,7 @@ export async function marketOpen(page, kind, ms = 10000) {
 //   沒有攤位就直接回。回 { ok, cash（這一下多的錢）, taps, screen }
 export async function clearStall(page, o = {}) {
   const ms = o.ms || 20000, t0 = Date.now();
+  await passTally(page);                                 // v15：沒有這一頁就馬上回
   const s0 = await stallState(page);
   if (!s0.stall) return { ok: true, none: true, cash: 0, taps: 0, screen: s0.screen };
   let taps = 0;

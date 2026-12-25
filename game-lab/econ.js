@@ -942,7 +942,8 @@
   function washNote9(K, r) {
     var k = r.cond.k, G = k.grades, at = function (h) { for (var i = 0; i < G.length; i++) if (h >= G[i].at) return G[i].k; return G[G.length - 1].k; };
     var st = function (i) { return K.stk(at(k.caps[Math.min(i, k.caps.length - 1)]), { cls: 'in' }).replace(' aria-hidden="true"', ''); };
-    var fr = E().condFree(r), fx = fr > 0 ? K.ui('washFree', { k: fr, n: mt(k.price) }) : '';   // 有洗碟機（relic）、這一輪還有免費的：價錢那一句換成它
+    var fr = E().condFree(r), ow = Math.min(fr, (r.cond.tk | 0) === 1 ? 1 : 0), al = (r.cond.tk | 0) === 2;                // ow＝老闆欠的那一張（v15 打贏講好的 run.cond.tk）；其他的才是洗碟機（relic）這一輪還剩的
+    var fx = al ? K.ui('washFreeA') : fr > 0 ? K.ui(!ow ? 'washFree' : fr > ow ? 'washFreeB' : 'washFreeO', { k: fr, n: mt(k.price) }) : '';   // 還有免費的：價錢那一句換成它，寫清楚是誰請的
     return '<p class="ec-msg ec-cnote ok ec-wnote">' + esc(K.ui('washNote', { n: mt(k.price), a: '\u0001', b: '\u0002' })).replace(/^([^。]*。)?([\s\S]+)$/, function (m, a, b) { return (fx || a ? '<i class="ec-snt">' + (esc(fx) || a) + '</i>' : '') + '<i class="ec-snt">' + b + '</i>'; }).replace('\u0001', st(1)).replace('\u0002', st(2)) + '</p>';
   }
   function washTile9(x, i, r, K, one) {
@@ -954,7 +955,7 @@
     return '<button type="button" class="ec-tile ec-wt' + (on ? ' sel' : '') + (D ? ' done' : x.spent ? ' spent' : '') + (fx ? ' fx' : '') + '" data-a="wpick" data-cid="' + esc(x.id) + '" aria-pressed="' + on + '"' + (D || x.spent ? ' aria-disabled="true"' : '') +   // 不用 disabled：停用的鈕收不到點——正在洗的那格點了要能略過、長按要能看唱片資訊
         (fx ? ' style="--wt:' + (fx.ids.indexOf(x.id) * fx.gap - (Date.now() - fx.t0)) + 'ms"' : '') +
         ' aria-label="' + esc(c.artist + '《' + c.album + '》' + K.aria(x.g) + (tg ? '・' + v8TagName(tg) : '') + favAria(x.id) + '：' + (D ? K.ui('washOk') : x.spent ? K.ui('washSpent') : K.ui('washAria', { from: x.g, to: x.to }))) + '">' +
-      '<span class="ec-wc"><span class="ec-tcv">' + coverImg(c) + (on ? '<span class="ec-chk" aria-hidden="true">✓</span>' : '') + K.stk(x.g, { cls: fx ? 'n9' : '' }) + (fx ? K.stk(D.from, { cls: 'o9' }) : '') + v8TagHTML(r, x.id) + favHTML(x.id) + (fx ? '<span class="ec-wdisc" aria-hidden="true"></span>' : '') + '</span>' +
+      '<span class="ec-wc"><span class="ec-tcv">' + coverImg(c) + (on ? '<span class="ec-chk" aria-hidden="true">✓</span>' : '') + K.stk(x.g, { cls: fx ? 'n9' : '', fresh: K.isFresh(x.id, r) }) + (fx ? K.stk(D.from, { cls: 'o9' }) : '') + v8TagHTML(r, x.id) + favHTML(x.id) + (fx ? '<span class="ec-wdisc" aria-hidden="true"></span>' : '') + '</span>' +
         (fx ? '<span class="ec-wdrop" aria-hidden="true"></span>' : '') + '</span>' +
       '<span class="ec-wm">' + (one ? '<span class="ec-al">' + esc(c.album) + '</span><span class="ec-ar">' + esc(c.artist) + '</span>' : '') +
         (fx ? '<span class="ec-ws"><span class="n9">' + now + '</span><span class="o9" aria-hidden="true">' + was + '</span></span>' : '<span class="ec-ws">' + now + '</span>') + '</span></button>';
@@ -973,7 +974,7 @@
       (n > 8 ? '<p class="ec-line ec-cl">&nbsp;</p>' : '') + foot;
   }
   function washTap9(id) {
-    var w = S.w9, i = w ? w.sel.indexOf(id) : -1; if (!w || w.fx || w.done[id] || (E().condOf(liveRun(), id) || {}).spent) return;   // 洗好的、洗不動的點了沒事
+    var w = S.w9, i = w ? w.sel.indexOf(id) : -1; if (!w || w.fx || w.done[id] || (E().condWashList(liveRun(), C()) || []).some(function (x) { return x.id === id && x.spent; })) return;   // 洗好的、洗不動的點了沒事
     if (i >= 0) w.sel.splice(i, 1); else w.sel.push(id);
     sfx(i >= 0 ? 'tick' : 'select'); render();
   }
@@ -984,7 +985,7 @@
     var res = choose({ type: 'wash', ids: ids }); if (!res) { render(); return; }
     var F = (res.effects || []).filter(function (x) { return x.washed; });
     F.forEach(function (x) { w.done[x.washed] = { from: x.from, to: x.to, c0: c0[x.washed] }; if (E().condOf(r, x.washed).washed >= r.cond.k.caps.length - 1) { last++; lid = x.washed; } });
-    w.sel = []; w.say = { n: F.length, last: last, id: lid };
+    w.sel = []; w.say = { n: F.length, last: last, id: lid, id1: (F[0] || {}).washed };
     sfx('water');
     if (reduced() || !F.length) { sfx('pop'); washEnd9(); return; }
     var fx = w.fx = { ids: F.map(function (x) { return x.washed; }), t0: Date.now(), gap: F.length > 1 ? Math.min(180, Math.round(900 / (F.length - 1))) : 0, tm: [] };
@@ -1006,7 +1007,8 @@
     var w = S.w9, st = ST(), K = K9(liveRun()), x = w && w.say; if (!w) return;
     if (w.fx) { w.fx.tm.forEach(clearTimeout); w.fx = null; }
     w.say = null; if (!x || !K) return;
-    var t = !x.last ? K.say('washed') : x.n > 1 ? (x.last === 1 && x.id && K.say('washedLast1', { album: (card(x.id) || {}).album || '' })) || K.say('washedLastN', { k: x.last }) || K.say('washedLast') : K.say('washedLast');
+    var dn = x.n === 1 && !x.last && x.id1 && K.isFresh(x.id1) ? K.ui('washDone', { album: (card(x.id1) || {}).album || '' }) : '';   // v15：洗一張＝「《X》洗好了，第一次播多 1 星。」
+    var t = dn ? dn + '。' : !x.last ? K.say('washed') : x.n > 1 ? (x.last === 1 && x.id && K.say('washedLast1', { album: (card(x.id) || {}).album || '' })) || K.say('washedLastN', { k: x.last }) || K.say('washedLast') : K.say('washedLast');
     var go = function () { if (t && st && st.say) st.say('o', t, { tone: 'owner', ms: 2400, onClose: function () { S.sayOff9 = Date.now(); } }); };
     if (off) { if (t && CFG && typeof CFG.next === 'function') CFG.next({ say: t }); } else go();   // off＝關掉的那一下：交給 ui.js，等來客那頁重畫完才講，後面排隊的話等玩家點掉它（同「特價區賣完了」那句）
   }
