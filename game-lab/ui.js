@@ -1683,9 +1683,16 @@
     var tg = o.tag ? v8TagName(o.tag) : '';                                                                 // v8 唱片籤（呼叫端照這一趟的快照給 o.tag；沒有＝一字不變）：封面左下角一行小字，讀屏字接「・首版」
     if (tg) badge += v8TagHTML(o.tag);
     var src = coverSrc(c);
-    return '<span class="lb-cv ' + (o.frame === false ? '' : rarityCls(c)) + (o.store ? ' store' : '') + (o.sel ? ' sel' : '') + '"' + st + (o.info === false ? '' : ' data-info="1" data-cid="' + esc(c.id) + '"') +
+    return '<span class="lb-cv ' + (o.frame === false ? '' : rarityCls(c)) + (o.store ? ' store' : '') + (o.sel ? ' sel' : '') + '"' + st + (o.info === false ? '' : ' data-info="1" data-cid="' + esc(c.id) + '"') + (src ? '' : ' data-late="' + esc(c.id) + '"') +
       ' role="img" aria-label="' + esc(c.artist + '《' + c.album + '》' + (tg ? '・' + tg : '') + (o.fav ? '・' + TL('markAria') : '') + (cq ? cq.aria(o.cnd) + (o.cndf ? '，' + cq.ui('freshInfo') : '') : '')) + '"><span class="alt" aria-hidden="true">' + esc(c.album) + '</span>' +
       (src ? '<img alt="" src="' + esc(src) + '" loading="lazy" draggable="false" onerror="DipCoverErr(this)">' : '') + badge + '</span>';
+  }
+  // 封面資料（cards-media.json）比畫面晚到：已經畫出來、還空著的封面（data-late）原地補上圖，不重畫那一頁
+  function lateCovers() {
+    Array.prototype.forEach.call(D.querySelectorAll('.lb-cv[data-late]'), function (el) {
+      var src = coverSrc(card(el.getAttribute('data-late'))), alt = el.querySelector('.alt'); if (!src || !alt) return;
+      el.removeAttribute('data-late'); alt.insertAdjacentHTML('afterend', '<img alt="" src="' + esc(src) + '" loading="lazy" draggable="false" onerror="DipCoverErr(this)">');
+    });
   }
   function starsHTML(c, o) {
     o = o || {};
@@ -10725,9 +10732,9 @@
     var act = null; try { act = W.sessionStorage.getItem(TRY_SS); W.sessionStorage.removeItem(TRY_SS); } catch (_) {}
     if (act) { D.addEventListener('click', function once() { D.removeEventListener('click', once, true); tryUnlock(); }, true); tryResume(act, 0); }
   }
-  // 重新整理之後：標題畫好、舞台與攤位接上了才接著做（最多等 12 秒）
+  // 重新整理之後：標題畫好、舞台與攤位接上了才接著做（最多等 12 秒）；封面與試聽的資料也等一下（最多 6 秒，沒到照開，到了再補）
   function tryResume(act, n) {
-    if (UI.screen !== 'title' || !UI.stage || !UI.stallsOk) { if (n < 60) setTimeout(function () { tryResume(act, n + 1); }, 200); return; }
+    if (UI.screen !== 'title' || !UI.stage || !UI.stallsOk || (n < 30 && C.poolLoaded && !C.mediaReady && !MEDIA.bad)) { if (n < 60) setTimeout(function () { tryResume(act, n + 1); }, 200); return; }
     if (act === 'fresh') toast(TK('skipOk'));
     else if (/^v7go:/.test(act)) tryV7Go(act.slice(5));
     else if (/^cond:/.test(act)) tryCond(act.slice(5), true); else if (/^s15:/.test(act)) tryS15(act.slice(4), true);
@@ -12177,6 +12184,7 @@
     }
     if (f && f.onSound) f.onSound(function () { if (BGM.zone) npSync(); });
     // v6-6：精選新卡的試聽（cards-media.json）比來客畫面晚到＝包包裡原本沒有可放的、現在有了：接著輪播（原本要等下一次換畫面才放）
+    D.addEventListener('dip:media', lateCovers);
     D.addEventListener('dip:media', function () { if (BGM.zone && !BGM.cur && !BGM.loading && !BGM.retryT) bgmStart(); });
     D.addEventListener('pointerdown', bgmTap, true); D.addEventListener('keydown', bgmTap, true); bgmTap();
     // 出了輪播畫面後的點擊（click＝iOS 認得的手勢）：audioSession 切回 'playback'、舊 iOS 的循環靜音 <audio> 再開（審查 M4）

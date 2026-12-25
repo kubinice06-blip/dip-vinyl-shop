@@ -16,6 +16,7 @@
 //   14 下一場開打就收掉這一場的 run.tally；run.set 一場一筆、最多 60 筆；這一頁沒按過重新整理幾次都只記一筆
 //   16 真的引擎：八樣講好的各打贏一次；配件也給你＝唱片拿完再挑配件，重新整理也在
 //   17 升兩級接兩個面板、傳說那一頁連點、紅包與踢館帖重新整理過照演、?v15=0 開的一趟是舊流程
+//   24 封面資料（cards-media.json）晚到：重新整理回到這一頁，先是專輯名字、資料一到原地補上圖（不重畫）；試玩那三顆等資料到了才開
 //   15 紅包、踢館帖撐完、王牌升級、唱片架：該出的都出、同一件事不講兩次
 import * as L from './e2e-lib.mjs';
 const { SIZES, Q, sleep, launch, openTitle, seedRun, jsClick, waitScreen, tapReady, duelReady, passTally, passLoot, clearStall, record, results, hitPoint } = L;
@@ -428,6 +429,17 @@ for (const [w, h] of SIZES) {
     { const { page } = await go({}); await toDuel(page); await win(page); await ready(page); await next(page); await up(page); await sleep(260); const a = await st(page), p = await pt(page, '.lt-sheet [data-pick]'); await page.touchscreen.tap(p.x, p.y); await sleep(900); const b = await st(page); ok(b[2] === a[2] + 1, '「收這張」不擋 ' + b); await page.context().close(); }
     // 配件那一頁只有一件＝不寫「挑一件」
     for (const n of [1, 2]) { const { page } = await go({ pos: 9, relics: ['dustcover'], patch: "r.want15={pos:r.pos,l:{k:'more'},r:{k:'gear',c:'clean'},pick:1,u:[],q:[null,null]};" }); await toDuel(page); await win(page); await ready(page); await run(page, n => { const p = window.__lab.run.pending; if (p && p.relics) { Object.keys(window.DipLabContent.relics).forEach(k => { if (p.relics.length < n && !p.relics.includes(k) && !window.__lab.run.relics.includes(k)) p.relics.push(k); }); p.relics = p.relics.slice(0, n); } }, n); const k = await run(page, () => ((window.__lab.run.pending || {}).relics || []).length); await next(page); await up(page); await sleep(400); await tapReady(page, '.lt-sheet [data-pick]', 4000); await sleep(1000); const t = await run(page, () => { const s = document.querySelector('.lt-sheet'); return s && [s.querySelector('h3').textContent, s.querySelectorAll('[data-r]').length]; }); ok(k === n && t && t[1] === n && (n > 1 ? t[0] === '配件也給你：挑一件' : t[0] === '配件也給你'), `配件 ${n} 件：${t}`); await page.context().close(); }
+  });
+  await T(24, w, h, async (go, ok) => {
+    const cv = page => run(page, () => { const L = [...document.querySelectorAll('#panel .lb-cv')].filter(e => e.offsetParent); return [L.length, L.filter(e => !e.querySelector('img')).length, L.filter(e => e.querySelectorAll('img').length > 1 || (e.querySelector('img') && e.querySelector('.alt').nextElementSibling !== e.querySelector('img'))).length, document.querySelectorAll('[data-late]').length]; });
+    { const { page, q } = await go({ pos: 5, patch: SET4 + 'var pl=Object.keys(C.cards).filter(function(k){ return C.cards[k].pool; }); r.set.forEach(function(x,i){ x.c=pl[40+i*7]; });' }); await toDuel(page); await win(page); await ready(page);
+      let open; const gate = new Promise(z => { open = z; }); await page.route('**/cards-media.json*', async r => { await gate; await r.continue(); });
+      await openTitle(page, q); await jsClick(page, '[data-a=cont]'); await ready(page); await sleep(700); const a = await cv(page); await run(page, () => { window.__same = document.querySelector('#panel .lb-sheet.tally'); });
+      open(); await page.waitForFunction(() => window.DipLabContent.mediaReady, null, { timeout: 15000 }); await sleep(600); const b = await cv(page), same = await run(page, () => window.__same === document.querySelector('#panel .lb-sheet.tally'));
+      ok(a[0] >= 5 && a[1] >= 4 && b[0] === a[0] && !b[1] && !b[2] && !b[3] && same, `晚到：先空 ${a} → 補上 ${b}，同一頁 ${same}`); await page.context().close(); }
+    for (const [k, sel] of [['tally', '#panel .lb-sheet.tally'], ['boss', '#panel .lb-sheet.tally'], ['end', '.lb-screen.end.e15']]) { const { page } = await go({ pos: 7 }, '&try=1'); await waitScreen(page, 'night'); await sleep(500);
+      await page.route('**/cards-media.json*', async r => { await sleep(2500); await r.continue(); }); await jsClick(page, '.lb-try-chip'); await sleep(300); await jsClick(page, `.lb-try [data-t="s15:${k}"]`); await page.waitForSelector(sel, { timeout: 20000 }); await sleep(300);
+      const z = await run(page, sel => { const L = [...document.querySelectorAll(sel + ' .lb-cv')]; return [window.DipLabContent.mediaReady, L.length, L.filter(e => e.querySelector('.alt') && e.hasAttribute('data-late')).length]; }, sel); ok(z[0] && z[1] >= 2 && !z[2], `試玩 ${k}：資料到了才開 ${z}`); await page.context().close(); }
   });
 }
 await B.close();
