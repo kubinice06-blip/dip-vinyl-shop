@@ -14,18 +14,11 @@ export const makeEngine = D => {
     const R = L.map(i => { let e = 0; for (let o = 0; o < 4; o++) { const r = p.map((x, m) => x * P[i][m][o]), z = r.reduce((a, b) => a + b); e += z * H(r.map(x => x / z)); } return [i, e]; }).sort((a, b) => a[1] - b[1]).slice(0, A.length ? 8 : 20);
     return R[Math.floor(rnd() * R.length)][0];
   };
-  /* 也帶一點哪一種：第一種心情講不通的地方，誰最講得通。跟「這種心情的人本來就會答成這樣」比，多出來的才算；都沒有多就是很純的一種 */
-  const more = (q, o, m, j) => Math.max(0, lift(q, o, j) - Math.max(0, lift(q, o, m)));
-  const second = (A, m) => {
-    const z = M.map((_, j) => { if (j === m) return -9; let g = 0, v = 0; for (const [q, o] of A) { const e = P[q][m].reduce((t, x, k) => t + x * more(q, k, m, j), 0); g += more(q, o, m, j) - e; v += P[q][m].reduce((t, x, k) => t + x * (more(q, k, m, j) - e) ** 2, 0); } return g / Math.sqrt(v + .02); });
-    return M.map((_, j) => j).filter(j => z[j] > D.gap).sort((x, y) => z[y] - z[x]);
+  /* 解牌：前四題算出心情，第五題是那件事現在怎樣，兩個一起挑一份。答案只拿來挑，不會出現在字裡。這一格最近都看過了，換第二像的心情 */
+  const read = (A, t, recent = []) => {
+    const p = post(A), mx = Math.max(...p), by = M.map((_, m) => m).sort((a, b) => p[b] - p[a]).map(m => M[m].id), n = A.reduce((s, [q, o]) => s + q + o, 0), at = k => D.read[k].map((x, i) => ({ k, id: k + i, ...x })).filter(x => x.t === t);
+    const C = (mx < D.flat ? ['balance', by[0], by[1]] : by.slice(0, 3)).map(at), L = C.map(L => L.filter(x => !recent.includes(x.id))).find(L => L.length) || C[0], x = L[n % L.length];
+    return { p, ...x, flat: x.k === 'balance', m: M.findIndex(m => m.id === x.k) };
   };
-  /* 解牌：先看是哪一種心情，再看也帶一點哪一種，拿那一份。五題的答案只拿來挑，不會出現在字裡。最近看過的先不拿 */
-  const read = (A, recent = []) => {
-    const p = post(A), m = p.indexOf(Math.max(...p)), flat = p[m] < D.flat, k = flat ? 'balance' : M[m].id, L = D.read[k], seen = i => recent.includes(k + i);
-    const C = flat ? L.map((_, i) => (i + A.reduce((t, [q, o]) => t + q + o, 0)) % L.length) : [...second(A, m).slice(0, 2), m].map(j => L.findIndex(x => x.w.includes(M[j].id)));
-    const i = C.find(x => !seen(x)) ?? L.findIndex((_, x) => !seen(x)), at = i < 0 ? C[0] : i;
-    return { p, flat, m: flat ? -1 : m, two: flat ? -1 : (second(A, m)[0] ?? m), id: k + at, ...L[at] };
-  };
-  return { P, post, second, next, top, lift, read };
+  return { P, post, next, top, read };
 };
