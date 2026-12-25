@@ -295,7 +295,7 @@ export function descSignals(text) {
 
 // ---------- 4. 選曲（2026-12-25 改版）----------
 // 店主 12-25（Mal Waldron《Left Alone》放成〈Minor Pulsation〉）：「最好都是播放專輯主打歌以及最紅的播放次數最高的那首」。
-//   1. Spotify 藝人公開頁熱門歌的實際播放次數（藝人前 5 名有落在這張專輯的，就是這張最紅的）
+//   1. Spotify 藝人公開頁「目前熱門前 5 名」有落在這張專輯的，取播放次數最高的那首（是目前熱門，不是歷來總次數前 5）
 //   2. 沒有 → Deezer rank＋標題曲／介紹提到／曲序／Apple 星號合併評分（權重用第 1 類的卡校準，見 WEIGHTS）
 //   3. 都沒有 → Apple 星號 → 標題曲 → 介紹提到的第一首 → 保留原曲
 const cut = t => String(t || '').replace(/[\(\[（【]\s*(?:feat|ft|featuring|with)\b[^\)\]）】]*[\)\]）】]/gi, ' ').replace(/\s(?:feat|ft)\.?\s.*$/i, ' ');
@@ -399,7 +399,8 @@ export function songGroups(tracks, deezerRows, stars, extra = {}) {
   if (boxLike) cand = cand.filter(x => x.dz != null);
   return { cand, groups, deezerOk, boxLike };
 }
-export const WEIGHTS = { dz: 5, title: 0.5, desc: 0.5, only: 0.5, star: 1.5, first: 0.4, intro: -1, cur: 1 };
+// 12-25 校準：1,084 張有 Spotify 答案的卡，這組命中 74.5%；只看 Deezer 68.8%；改版前的選曲 68.0%
+export const WEIGHTS = { dz: 5, title: 0.5, desc: 0.5, only: 0.5, star: 2.5, first: 0.4, intro: -1, cur: 1.5 };
 export function songScore(x, maxDz, w = WEIGHTS) {
   return w.dz * Math.log(Math.max(x.dz || 0, maxDz * 0.05) / maxDz) + w.title * x.title + w.desc * (x.desc >= 0) + w.only * !!x.only + w.star * x.star + w.first * (x.pos <= 2) + w.intro * (x.g === 2) + w.cur * !!x.cur;
 }
