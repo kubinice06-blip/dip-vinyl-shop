@@ -15,18 +15,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
+  <link rel="stylesheet" href="/fonts/read.css?v=1" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="dip-nav.css?v=1">
   <style>
   /* iOS 的 <button> 預設字色是系統藍，沒明寫 color 的按鈕在 iPhone 上會整片變藍 */
   button { color: inherit; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --black: #111; --gray: #5f5f5f; --line: #ddd; --bg: #fff; --mono: 'Space Mono', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', monospace; }
+    :root { --black: #111; --gray: #5f5f5f; --line: #ddd; --bg: #fff; --read: 'Dip Sans', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; --mono: 'Space Mono', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', monospace; }
     body { background: var(--bg); color: var(--black); font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em; min-height: 100dvh; display: flex; flex-direction: column; }
     .hero { text-align: center; padding: 40px 20px 24px; }
     .hero-title { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; }
     .hero-beta { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; vertical-align: 4px; border: 1px solid currentColor; padding: 1px 5px; border-radius: 2px; animation: betaBlink 2.4s ease-in-out infinite; }
     @keyframes betaBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .hero-sub { margin-top: 12px; font-size: 14px; color: var(--gray); letter-spacing: 0.05em; line-height: 1.7; }
+    .hero-sub, .card-desc { font-family: var(--read); }
     .cards { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
     .card {
       position: relative; border-bottom: 1px solid var(--line); padding: 32px 44px; cursor: pointer;

@@ -14,12 +14,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="dip-cover.js?v=2"></script>
 <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
+<link rel="stylesheet" href="/fonts/read.css?v=1" media="print" onload="this.media='all'">
 <style>
   /* iOS 的 <button> 預設字色是系統藍，沒明寫 color 的按鈕在 iPhone 上會整片變藍 */
   button { color: inherit; }
   /* 與 battle.html / 商店一致：白底黑字、Space Mono、細邊框、金(b8860b)＋紅(c11628) */
   :root{
-    --black:#111; --gray:#666; --line:#ddd; --bg:#fff; --mono:'Space Mono','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;
+    --black:#111; --gray:#666; --line:#ddd; --bg:#fff; --read:'Dip Sans','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif; --mono:'Space Mono','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;
     --ink:#111; --dim:#666;
     --hp:#111; --hp-bg:#eee; --dmg:#c11628; --gold:#b8860b; --qi:#b8860b;
     --atk:#c11628; --def:#1f5fae; --qir:#b8860b;
@@ -125,6 +126,8 @@
   .shop-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px;}
   .shop-picks .card{transition:transform .18s,border-color .18s;}
   .shop-picks .card.fresh{animation:pop .3s;}
+  /* 內文：思源黑體（fonts/read.css）。最後兩個是寫在行內的說明框 */
+  .muted:not(.rogue-mini-player),.bubble,.pitch,.tally .verdict,.rpg-text,.acepick .aceinfo,.cheat .legend,.hint.coach,.drawcard .intro,.drawtwo .opt .intro2,[style*="line-height:1.8"],[style*="line-height:1.9"]{font-family:var(--read);}
   .pitch{font-size:10px;line-height:1.6;color:#5a4a10;background:#fffbe9;border:1px dashed var(--gold);padding:5px 7px;margin-top:6px;min-height:52px;}
   .pickbtns{display:flex;gap:4px;margin-top:6px;}
   .pickbtns .btn{flex:1;padding:6px 4px;font-size:10px;text-transform:none;letter-spacing:0;}

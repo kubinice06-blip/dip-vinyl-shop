@@ -6,6 +6,7 @@
 :root {
   --black: #111; --gray: #666; --line: #ddd; --bg: #fff; --pad: 16px;
   --mono: 'Space Mono', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', monospace;
+  --read: 'Dip Sans', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;      /* 內文：思源黑體（fonts/read.css）；一段一段讀的才用，標題與按鈕照舊 */
   --silver-text: linear-gradient(115deg,#5b5f67 0%,#5b5f67 36%,#7d828b 43%,#a4a9b1 50%,#7d828b 57%,#5b5f67 64%,#5b5f67 100%);
   --silver-shine: linear-gradient(115deg,#9498a0 0%,#9498a0 34%,#c8ccd2 40%,#ffffff 47%,#ffffff 50%,#ffffff 53%,#c8ccd2 60%,#9498a0 66%,#9498a0 100%);
   /* 流亡（極冷門7星）：暗黑油彩——近黑底滲出紫/青綠/洋紅虹光 */
@@ -110,6 +111,8 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .sec-label::after { content: ''; flex: 1; height: 1px; background: #111; }
 
 /* ── 首頁與店內挖寶 ── */
+/* 內文（2026-12-26 店主選思源黑體，「套用到所有內文」）：專輯介紹、藝人介紹、推薦的那句話、玩法說明。藝人介紹的字型寫在 dip-artist-intro.js */
+:is(.cd-desc, .quiz-result-reason, .aintro-desc, .history-item-reason, .gp-match-note, .shop-mood-line, .hp-hook, .collect-empty-sub, .welcome-hall-sub, .special-draw-sub, .checkout-success, .cart-note) { font-family: var(--read); letter-spacing: 0; }
 .view { display: none; line-height: 1.6; }
 .view.show { display: block; }
 .view-head, .rec-tools, .rec-status, .rec-grid, .rec-foot { max-width: 1248px; margin-inline: auto; }
