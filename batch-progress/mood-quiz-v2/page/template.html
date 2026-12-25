@@ -52,7 +52,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 #res{display:grid;gap:18px}
 #big{--w:min(58vw,236px,32svh)}
 .by{font:400 15px/1.5 var(--px);color:var(--dim);text-align:center}
-#out{margin-top:16px;font:400 17px/1.5 var(--px);color:var(--dim);text-align:center}
+#that{margin-top:16px;font:400 17px/1.5 var(--px);color:var(--dim);text-align:center}
+#out{margin-top:2px;font:400 17px/1.5 var(--px);color:var(--dim);text-align:center;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 #in{margin-top:2px;font:400 17px/1.5 var(--px);color:var(--dim);text-align:center}
 #mean{font:400 clamp(30px,8vw,40px)/1.25 var(--px);color:#fff3c8;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
 @supports(width:1cqw){#tell{container-type:inline-size}#mean{font-size:min(clamp(30px,8vw,40px),calc(100cqw/var(--n,9)/1.09))}} /* 像素字一格是 1.083 個字寬；最長那段放得進一行，句號才不會掉到下一行 */
@@ -110,7 +111,7 @@ textarea{position:fixed;inset:16px 16px 90px;z-index:9;padding:12px;font:16px/1.
  #deal{max-width:620px;margin-inline:auto}
  #res{grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center;max-width:860px;margin-inline:auto}
  #big{--w:300px}
- .by,#out,#in,#mean{text-align:left}
+ .by,#that,#out,#in,#mean{text-align:left}
  #rest{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:no-preference){.in{animation:in .3s steps(5)}@keyframes in{from{opacity:0;transform:translateY(10px)}}.pop{animation:pop .34s ease-out}@keyframes pop{from{transform:rotateY(90deg)}}}
@@ -132,6 +133,7 @@ textarea{position:fixed;inset:16px 16px 90px;z-index:9;padding:12px;font:16px/1.
       <div id="big"></div>
       <div id="tell">
         <p class="by" id="by"></p>
+        <p id="that">你剛剛想的那件事，</p>
         <p id="out"></p>
         <p id="in">心裡那句是</p>
         <h2 id="mean"></h2>
@@ -148,15 +150,15 @@ textarea{position:fixed;inset:16px 16px 90px;z-index:9;padding:12px;font:16px/1.
   <h2>解題重寫了</h2>
   <p>以前的解題不中，是因為這四件事：</p>
   <ol><li>只寫你做了什麼，沒有寫你心裡在想什麼。</li><li>把你剛剛選的答案唸回來。</li><li>一段講五件事，中了一句馬上跑掉。</li><li>牌只講封面長怎樣，講完也沒有人替你說話。</li></ol>
-  <p>塔羅老師不會把你選的東西唸一遍，第一句就講你現在怎樣。星座老師點破一件事，馬上講你為什麼會這樣。</p>
-  <p>所以現在一份只講一件事：一個沒人看到的小動作，你那時候心裡在想什麼，為什麼沒有講。你選的答案只拿來挑是哪一份，不會寫出來。</p>
+  <p>塔羅老師不會把你選的東西唸一遍。他會請你先想一件事，後面講的都是那件事。星座老師點破一個念頭，馬上講你為什麼會這樣。</p>
+  <p>所以現在抽牌前先請你想一件事，整份解題都在講它：你嘴巴上怎麼講，心裡在想什麼，哪裡不好意思承認。事情是你自己填的，誰來抽，講的都是他。你選的答案只拿來挑是哪一份，不會寫出來。</p>
   <h3>同一種人，以前跟現在</h3>
   <div id="vs"></div>
 </section>
 
 <section class="band" id="all">
   <h2>全部的解題</h2>
-  <p>覺得不中、尷尬的，點「換掉」，標完按最下面的「複製我標的」貼給我。</p>
+  <p>先想好最近一直在想的一件事，再一份一份看。覺得不中、尷尬的，點「換掉」，標完按最下面的「複製我標的」貼給我。</p>
   <div id="ls"></div>
   <details><summary>牌，__NC__ 張</summary><ul class="list" id="la"></ul></details>
   <details><summary>題目跟選項，__NQ__ 題</summary><ul class="list" id="lq"></ul></details>
@@ -222,7 +224,7 @@ const name = { ...Object.fromEntries(D.cards.map(c => ['c' + c.i, `牌：《${c.
 const btn = (id, t, keep) => `<button type="button" class="flag" data-id="${id}" data-t="${esc(t)}"${keep ? ' data-keep' : ''} aria-pressed="${!!S[id]}">${S[id] && !keep ? '要換' : esc(t)}</button>`;
 const ask4 = q => `<li class="t"><div class="q2"><h3>${esc(q.q)}</h3>${btn('q' + q.id, '整題換掉')}</div><div class="chips">${q.o.map((o, i) => btn('o' + q.id + i, o, 1)).join('')}</div></li>`;
 const unit = x => `<li class="t"><p class="lip">嘴巴上說${esc(line(x.out))}，心裡那句是</p><h3>${esc(line(x.say))}</h3>${para(x.p)}${btn('s' + x.id, '換掉')}</li>`;
-const pair = ({ was, card, id }) => { const c = D.cards.find(x => x.i === card), k = id.replace(/\d+$/, ''), x = D.read[k][+id.slice(k.length)]; return `<div class="vs"><div class="was"><small>以前　${esc(c.a)}《${esc(c.b)}》</small><b>${esc(line(was.say))}</b><p>${esc(was.text)}</p></div><div><small>現在　嘴巴上說${esc(line(x.out))}，心裡那句是</small><b>${esc(line(x.say))}</b>${para([...x.p, c.t])}</div></div>`; };
+const pair = ({ was, card, id }) => { const c = D.cards.find(x => x.i === card), k = id.replace(/\d+$/, ''), x = D.read[k][+id.slice(k.length)]; return `<div class="vs"><div class="was"><small>以前　${esc(c.a)}《${esc(c.b)}》</small><b>${esc(line(was.say))}</b><p>${esc(was.text)}</p></div><div><small>現在　你剛剛想的那件事，嘴巴上說${esc(line(x.out))}，心裡那句是</small><b>${esc(line(x.say))}</b>${para([...x.p, c.t])}</div></div>`; };
 const paint = () => { $('vs').innerHTML = D.vs.map(pair).join(''); $('ls').innerHTML = SAY.map(([k, L]) => `<details><summary>${NAME[k]}，${L.length} 段</summary><ul class="list">${L.map(unit).join('')}</ul></details>`).join(''); $('la').innerHTML = D.cards.map(c => `<li><img src="c/${c.i}.jpg" alt="" loading="lazy"><div><h3>${esc(c.a)}《${esc(c.b)}》</h3><p>${esc(c.t)}</p>${btn('c' + c.i, '換掉')}</div></li>`).join(''); $('lq').innerHTML = D.q.map(ask4).join(''); };
 const stat = () => { const n = Object.keys(S).length; $('bar').hidden = !n; $('stat').textContent = `標了 ${n} 個`; };
 const flagOf = () => { if (!got) return; const id = 's' + R.id; $('flag').dataset.id = id; $('flag').setAttribute('aria-pressed', String(!!S[id])); $('flag').textContent = S[id] ? '標起來了' : '這段不像我'; };
