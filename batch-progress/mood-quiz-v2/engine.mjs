@@ -1,4 +1,4 @@
-// 五題 → 心情 → 抽牌 → 照他選的解讀。頁面跟檢查腳本共用這一份。
+// 五題 → 心情 → 抽牌 → 解牌。頁面跟檢查腳本共用這一份。
 export const makeEngine = D => {
   const M = D.moods, nM = M.length, S4 = 1.2;
   const P = D.q.map(q => M.map((_, m) => { const s = q.p.reduce((t, r) => t + r[m], 0); return q.p.map(r => (r[m] + S4) / (s + 4 * S4)); }));
@@ -14,22 +14,18 @@ export const makeEngine = D => {
     const R = L.map(i => { let e = 0; for (let o = 0; o < 4; o++) { const r = p.map((x, m) => x * P[i][m][o]), z = r.reduce((a, b) => a + b); e += z * H(r.map(x => x / z)); } return [i, e]; }).sort((a, b) => a[1] - b[1]).slice(0, A.length ? 8 : 20);
     return R[Math.floor(rnd() * R.length)][0];
   };
-  const TAG = [/手機|訊息|群組|回「|電話|分頁|留言|評論|傳/, /吃|餐|鍋|薯條|飲料|便當|泡麵|菜單|超商|牛奶/, /也是，/, /睡|醒|躺|早起/, /問你/, /你說/, /大家|朋友|人到齊/, /影片|電影|追劇|鬼片/, /門/, /已經/, /洗澡|浴室|廁所/, /都可以/, /清單/, /走/, /唱|歌/, /忘/, /坐/, /燈/, /取消|改天|約/, /推|好吃吧|聽了沒/, /講到|沒講|都能聊|都能講/, /店員|阿姨|店裡|老闆/, /生日/, /整理|收好|亂/, /照片|合照|頭貼/, /講錯|語氣/, /醫生|打針|看牙|剪頭髮/, /電梯/, /衣服|衣櫃|鞋/, /公車|捷運|月台|計程車|車上/, /排隊|插隊/, /燈泡|開燈|關燈/];
-  const tags = t => new Set(TAG.map((r, i) => r.test(t) ? i : -1).filter(i => i >= 0));
-  const clash = (a, b) => { const x = tags(a), y = tags(b); let n = 0; for (const k of x) if (y.has(k)) n += k === 2 || k === 11 || k > 16 ? 2 : 1; return n; };
-  /* 一題想找人、一題在躲人，中間才加「可是」（哪些選項算，寫在 data.mjs 的 SIDE） */
-  const side = ([q, o]) => (D.q[q].s || [])[o] || 0, turn = (a, b) => side(a) * side(b) < 0;
-  /* 第二種心情：第一種心情講不通的那幾題，誰最講得通。五題都講得通就是很純的一種 */
-  const second = (A, m) => { const g = M.map((_, j) => (j === m ? 0 : A.reduce((t, [q, o]) => t + Math.max(0, lift(q, o, j) - Math.max(0, lift(q, o, m))), 0))); return M.map((_, j) => j).filter(j => j !== m && g[j] > D.gap).sort((x, y) => g[y] - g[x]); };
-  const read = (A, recent = []) => {      // 先點破一句，再拿他選的兩題當證據：一題最像第一種心情，一題像第二種
-    const p = post(A), m = p.indexOf(Math.max(...p)), flat = p[m] < D.flat, seg = ([q, o]) => D.q[q].r[o];
-    const own = ([q, o]) => Math.max(...M.map((_, i) => lift(q, o, i))), of = (a, i) => lift(a[0], a[1], i), max = (L, f) => L.reduce((x, y) => (f(y) > f(x) ? y : x)), key = (i, j) => M[i].id + '+' + M[j].id;
-    let k = 'balance', two = m;
-    if (!flat) { k = M[m].id; const C = [...second(A, m).slice(0, 2), m]; two = C.find(j => !recent.includes(key(m, j))) ?? C[0]; }      // 最近幾次抽過同一句就換一句
-    const i = flat ? D.say.balance.findIndex((_, x) => !recent.includes('balance+' + x)) : two, at = i < 0 ? 0 : i, say = D.say[k][at], claim = D.claim[k][at], c0 = a => .22 * clash(say + claim, seg(a).join(''));      // 同一段裡不要一直出現同樣的東西
-    const one = max(A, a => (flat ? own(a) : of(a, m)) - c0(a)), rest = A.filter(a => a !== one), n = a => .3 * clash(seg(one)[1], seg(a)[1]) + c0(a);
-    const other = max(rest, flat ? a => own(a) - n(a) : a => .65 * of(a, two) + .35 * of(a, m) - n(a));
-    return { p, flat, m: flat ? -1 : m, two: flat ? -1 : two, id: flat ? 'balance+' + at : key(m, two), say, claim, seg: [one, other].map((a, x) => ({ a: seg(a)[0], b: seg(a)[1], ...(x && turn(one, other) ? { but: '可是' } : {}) })), rest: rest.filter(a => a !== other).map(a => ({ q: D.q[a[0]].q, a: seg(a)[0], b: seg(a)[1] })) };
+  /* 也帶一點哪一種：第一種心情講不通的地方，誰最講得通。跟「這種心情的人本來就會答成這樣」比，多出來的才算；都沒有多就是很純的一種 */
+  const more = (q, o, m, j) => Math.max(0, lift(q, o, j) - Math.max(0, lift(q, o, m)));
+  const second = (A, m) => {
+    const z = M.map((_, j) => { if (j === m) return -9; let g = 0, v = 0; for (const [q, o] of A) { const e = P[q][m].reduce((t, x, k) => t + x * more(q, k, m, j), 0); g += more(q, o, m, j) - e; v += P[q][m].reduce((t, x, k) => t + x * (more(q, k, m, j) - e) ** 2, 0); } return g / Math.sqrt(v + .02); });
+    return M.map((_, j) => j).filter(j => z[j] > D.gap).sort((x, y) => z[y] - z[x]);
+  };
+  /* 解牌：先看是哪一種心情，再看也帶一點哪一種，拿那一份。五題的答案只拿來挑，不會出現在字裡。最近看過的先不拿 */
+  const read = (A, recent = []) => {
+    const p = post(A), m = p.indexOf(Math.max(...p)), flat = p[m] < D.flat, k = flat ? 'balance' : M[m].id, L = D.read[k], seen = i => recent.includes(k + i);
+    const C = flat ? L.map((_, i) => (i + A.reduce((t, [q, o]) => t + q + o, 0)) % L.length) : [...second(A, m).slice(0, 2), m].map(j => L.findIndex(x => x.w.includes(M[j].id)));
+    const i = C.find(x => !seen(x)) ?? L.findIndex((_, x) => !seen(x)), at = i < 0 ? C[0] : i;
+    return { p, flat, m: flat ? -1 : m, two: flat ? -1 : (second(A, m)[0] ?? m), id: k + at, ...L[at] };
   };
   return { P, post, second, next, top, lift, read };
 };
