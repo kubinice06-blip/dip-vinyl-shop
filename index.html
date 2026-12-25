@@ -33,6 +33,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/space-mono-400.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/space-mono-700.woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
+  <link rel="stylesheet" href="/fonts/read.css?v=1" media="print" onload="this.media='all'">
   <!-- 提早開始下載：主程式要等這三支 Firebase 到齊才會跑，跑了才知道要抓店內清單；先講好就能同時抓 -->
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js">
@@ -42,8 +43,8 @@
   <link rel="preload" href="/data/shop/pending-meta.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <link rel="stylesheet" href="dip-nav.css?v=1">
-<link rel="stylesheet" href="site.css?v=6">
-<link rel="stylesheet" href="dip-pixel.css?v=5">
+<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="dip-pixel.css?v=6">
 </head>
 <body class="has-nav">
 
@@ -310,10 +311,10 @@
 <script>DipNav.mountIcons();     /* 圖示先畫：不等下面 Firebase 載完，網路慢時才不會空一塊 */</script>
 <script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-genre-tree.js?v=6"></script>
-<script src="dip-tune-fly.js?v=11"></script>
+<script src="dip-tune-fly.js?v=12"></script>
 <script src="dip-sky.js?v=7"></script>
 <script src="dip-sky-play.js?v=4"></script>
-<script src="dip-artist-intro.js?v=4"></script>
+<script src="dip-artist-intro.js?v=5"></script>
 <script type="module" onerror="bootFail()">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getFirestore, collection, getDocs, doc, getDoc, setDoc, deleteDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";

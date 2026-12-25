@@ -13,12 +13,13 @@
 <meta property="og:image" content="https://dipvinyl.tw/og-pvp.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
+<link rel="stylesheet" href="/fonts/read.css?v=1" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <style>
   /* iOS 的 <button> 預設字色是系統藍，沒明寫 color 的按鈕在 iPhone 上會整片變藍 */
   button { color: inherit; }
   :root {
-    --black:#111; --gray:#666; --line:#ddd; --bg:#fff; --mono:'Space Mono','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;
+    --black:#111; --gray:#666; --line:#ddd; --bg:#fff; --read:'Dip Sans','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif; --mono:'Space Mono','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;
     --hp:#111; --hp-bg:#eee; --dmg:#c11628; --gold:#b8860b; --qi:#b8860b;
     --classic:#1f5fae; --obscurity:#6a3fa0; --accessibility:#c11628;   /* 三屬性星格用色（同 roguelike） */
     --silver-shine:linear-gradient(115deg,#9498a0 0%,#9498a0 34%,#c8ccd2 40%,#fff 47%,#fff 50%,#fff 53%,#c8ccd2 60%,#9498a0 66%,#9498a0 100%);
@@ -133,6 +134,7 @@
   .rules-box .x:hover { background:var(--black); color:#fff; }
   .rules-box h3 { font-size:11px; letter-spacing:0.12em; margin:16px 0 6px; padding-bottom:3px; border-bottom:1px solid var(--line); color:var(--black); }
   .rules-box p, .rules-box li { font-size:11px; line-height:1.7; color:#333; letter-spacing:0.03em; }
+  .ri-desc, .cd2-desc, .rules-box p, .rules-box li, .tellbox, .log, .loot-login .ll-txt, .lobby-auth .au-info, .opp .opp-sub { font-family:var(--read); }   /* 內文：思源黑體（fonts/read.css） */
   .rules-box ul { margin:4px 0; padding-left:18px; }
   .rules-box b { color:var(--dmg); } .rules-box em { color:var(--qi); font-style:normal; font-weight:700; }
   .rules-box .ring-cycle { font-weight:700; letter-spacing:0.1em; }

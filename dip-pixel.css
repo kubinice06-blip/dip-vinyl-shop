@@ -88,7 +88,10 @@ body.game-page .quiz-desc-btn { padding: 6px 12px; font-size: var(--t2); }
 body.game-page .shop-mood-line { font-size: var(--t2); line-height: 26px; }
 body.game-page .shop-result-line { font-size: var(--t2); color: var(--px-hot); }
 /* 介紹：一個對話框 */
-body.game-page .quiz-result-reason { margin: 14px 2px 24px; padding: 16px; font-size: var(--t2); line-height: 28px; }
+body.game-page .quiz-result-reason { margin: 14px 2px 24px; padding: 16px; }
+/* 內文不用像素字：一個字只有 11×11 格，筆畫多的字會糊，一倍螢幕上又對不齊格子。用思源黑體（site.css 的 --read），不必湊 12 的倍數 */
+body.game-page :is(.quiz-result-reason, .cd-desc, .aintro-desc, .artist-intro-text, .history-item-reason) { font-size: 1rem; line-height: 1.85; color: #f1ebd6; }
+body.game-page :is(.gp-match-note, .shop-mood-line) { font-size: 1rem; }
 body.game-page .streaming-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 2px 24px; }
 body.game-page .streaming-btn { min-height: 44px; padding: 8px 6px; font-size: var(--t2); }
 body.game-page .streaming-btn[disabled] { --pl: #3a3424; color: #837a5f; }
@@ -119,7 +122,6 @@ body.game-page :is(.history-item-badge, .history-item-date, .history-item-artist
 body.game-page .history-item-badge { border-color: var(--px-line); }
 body.game-page .history-item-album { font-size: var(--t2); font-weight: 400; color: var(--px-head); }
 body.game-page .history-item-toggle { font-size: var(--t2); }
-body.game-page .history-item-reason { font-size: var(--t2); line-height: 28px; }
 
 /* ── 小視窗：藝人介紹、專輯介紹 ── */
 body.game-page :is(.aintro-overlay, .artist-intro-overlay) { background: rgba(6, 6, 9, .8); }
@@ -129,7 +131,7 @@ body.game-page :is(.aintro-close, .artist-intro-close):focus-visible { outline-o
 body.game-page :is(.aintro-label, .artist-intro-label) { font-size: var(--t1); letter-spacing: 0; color: var(--gray); }
 body.game-page :is(.aintro-album, .artist-intro-name) { font-size: var(--t3); font-weight: 400; line-height: 28px; color: var(--px-head); }
 body.game-page :is(.aintro-artist, .aintro-year) { font-size: var(--t2); }
-body.game-page :is(.aintro-desc, .artist-intro-text) { --pl: #3a3424; background: #060609; margin: 16px 2px 2px; padding: 14px; font-size: var(--t2); line-height: 28px; scrollbar-width: thin; scrollbar-color: #8a7a55 transparent; }
+body.game-page :is(.aintro-desc, .artist-intro-text) { --pl: #3a3424; background: #060609; margin: 16px 2px 2px; padding: 14px; scrollbar-width: thin; scrollbar-color: #8a7a55 transparent; }
 
 /* ── 從玩法打開的專輯詳情（店裡那張）── */
 body.game-page .album-panel { background: #060609 var(--stars) 50% 0; }
@@ -151,7 +153,6 @@ body.game-page .cd-price { font-size: var(--t4); font-weight: 400; line-height: 
 body.game-page :is(.cd-bits, .cd-where, .cd-asof, .cd-twin) { font-size: var(--t2); line-height: 26px; }
 body.game-page .cd-stars .album-ratings { margin: 14px 0 0; }
 body.game-page .cd-play { font-size: var(--t2); color: var(--px-head); }
-body.game-page .cd-desc { font-size: var(--t2); line-height: 28px; }
 body.game-page :is(.cd-whole, .cd-reel-btn, .cd-delete) { font-size: var(--t2); }
 body.game-page .cd-delete { --pl: #7d2b30; color: #ff8f8a; }
 body.game-page .btn-cart, body.game-page .btn-checkout { font-size: var(--t2); }
