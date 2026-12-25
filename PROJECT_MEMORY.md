@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-25｜dip-vinyl-shop＋KV｜Bandcamp 按鈕：拿掉 11 個連錯的、名字對不上就不顯示；Tamia《Tamia》年份改 1998
+
+- 店主：「Bandcamp 按鈕拿掉，Tamia 年份也改」（回覆「拿掉 11 個連錯的 Bandcamp 按鈕，並加上藝人名字對不上就不顯示按鈕」與「Tamia 的年份從 1978 改成 1998」）。
+- **已經即時生效的**：後端快取（KV）11 個 `bc2:` 鍵寫成 `{}`（不刪鍵，刪了後端又會搜出同一個錯的）：Alanis Morissette《Jagged Little Pill》、Parliament《Mothership Connection》、Pat Metheny Group 同名、Raekwon《Only Built 4 Cuban Linx...》、Television 同名、The Crusaders《Street Life》、Yeah Yeah Yeahs《Fever to Tell》、The Who《Who Are You》、Ultima Thule 同名、Locust《Spectral+》、Paul McCartney《McCartney》。舊值在 `batch-progress/genre-reps/bandcamp-links.json` 的 `later.new_wrong`（網址）與 `later.new_before`（備用封面）。
+- **名字比對**（`dip-bandcamp.js`，首頁、`battle.html`、`roguelike.html` 共用）：後端只回網址、不回頁面掛名，所以分兩道——網址就是藝人本人的頁面才顯示；放在廠牌或別人頁面上的，要在逐頁查過的名單 `data/bandcamp-ok.json` 裡。都不符就變灰，那張備用封面也不用。只比網址裡有沒有藝人名行不通：查過是對的 1,616 個裡有 657 個放在廠牌頁，會被誤藏。
+- 查完 2,163 個之後後端又長出 175 個新連結，名字對不上的逐頁打開看過：確定是本人那張的 37 個進名單，其餘（網友降速版、致敬翻唱、同名不同團、同一位的別張）不再顯示。以後新長出來的，廠牌頁上的預設不顯示。
+- **新專輯要讓廠牌頁上的 Bandcamp 顯示**：把那筆加進 `bandcamp-links.json` 的 `later.new_ok`，用 KV 的 bulk/get 讀下 `bc2:` 全部，跑 `node scripts/build-bandcamp-ok.mjs 那個檔.json`。
+- **Tamia**：`seed_cards.json` 1978 → 1998，`data/year-overrides.json` 加一筆（MusicBrainz 的 1978 是同名法國歌手，不寫下來年份腳本會再改回去）。
+- 主要檔案：上面那些，加 `scripts/build-bandcamp-ok.mjs`、`scripts/pages-build.sh`（必要檔案清單）。
+- 驗證：規則在後端現有的 1,892 個連結上全部跑過，查過是對的 0 個被藏、連錯的 11 個 0 漏網；KV 寫完讀回 11／11；正式站模式組站後開專輯頁看按鈕亮不亮、年份對不對。
+
 ### 2026-12-25｜dip-vinyl-shop｜整站改版上正式站（PR #670）
 
 - 店主看過測試網站後：「直接上線 換成新的」。這份草稿從 12/23 做起，內容見 PR #670 說明與下面標「PR #670」的各筆（那些寫「還沒上正式站」的，從這一筆起都上了）。
