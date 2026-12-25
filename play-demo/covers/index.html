@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>封面：換之前、換之後</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/fonts/space-mono.css">
+<style>
+:root{--ink:#111;--mute:#666;--line:#ddd;--hit:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:58px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 'Space Mono','PingFang TC','Microsoft JhengHei',sans-serif;padding-bottom:96px}
+main{max-width:1200px;margin:0 auto;padding:22px 16px 0}
+h1{font-size:24px;line-height:1.3;margin:0 0 6px;font-weight:700}
+.lead{margin:0;max-width:46em;color:#333}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--ink);margin:18px -16px 0;padding:0 10px;display:flex;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 9px 11px;font-size:14px}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+section{padding-top:26px}
+h2{font-size:21px;margin:0 0 4px;font-weight:700}
+h2 small{font-weight:400;font-size:14px;color:var(--mute);margin-left:8px}
+section>p{margin:0 0 14px;color:#333;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px 20px;align-items:start}
+.c{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;display:block;width:100%;-webkit-tap-highlight-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pic{position:relative;display:block;aspect-ratio:1;background:#eee;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.two em{display:block;font-style:normal;font-size:12px;line-height:1.3;color:var(--mute);margin-top:4px}
+.old img{filter:saturate(.75)}
+.gone{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.c b,.c i,.c u{display:block;font-weight:400;font-style:normal;text-decoration:none;font-size:14px;line-height:1.4}
+.c b{margin-top:4px}.c i{color:var(--mute);font-size:13px}
+.c .w{overflow-wrap:anywhere}
+.c u{color:var(--hit);font-size:13px;display:none}
+.c.no u{display:block}.c.no .new{opacity:.25}
+.c:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ink);padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px);z-index:6}
+footer>div{max-width:1168px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:46px}
+footer p{margin:0;flex:1;min-width:0;font-size:14px;line-height:1.4}
+footer button{flex:none;height:46px;padding:0 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:14px;cursor:pointer;border-radius:0}
+footer button:disabled{background:#fff;color:var(--mute);border-color:var(--line);cursor:default}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
+@media (min-width:700px){h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>封面：換之前、換之後</h1>
+<p class="lead">12 月 24 日已經換上正式站。左邊是原本掛的，右邊是現在掛的。右邊不對的，點一下標起來，看完按下面的「複製清單」貼給我。</p>
+<nav id="nav" aria-label="跳到哪一種"></nav>
+<div id="list"><p style="padding:30px 0">載入中</p></div>
+</main>
+<footer><div><p id="say" aria-live="polite">沒有標任何一張</p><button id="copy" type="button" disabled>複製清單</button></div></footer>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), NEXT = document.documentElement.dataset.next === '1', KEY = NEXT ? 'dip-cover-keep' : 'dip-cover-no', no = new Set((() => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } })());
+// 這一頁兩用：/play-lab/covers/ 是換過的，/play-lab/covers-next/ 是還沒換、等店主決定的
+const T = NEXT ? { none: '沒標的就照右邊換', some: n => '標了 ' + n + ' 張不要換', bad: '不要換', was: s => '左邊是' + (/^[!-~]/.test(s) ? ' ' : '') + s, head: '這幾張封面不要換：\n' } : { none: '沒有標任何一張', some: n => '標了 ' + n + ' 張不對的', bad: '換得不對', was: s => '原本：' + s, head: '這幾張封面換得不對：\n' };
+// 圖都抓小一點的：coverartarchive 有 500 的、Bandcamp 有 350 的、Apple 給多大就多大
+const small = u => u.replace(/(coverartarchive\.org\/release(?:-group)?\/[\w-]+\/(?:front|\d+))(?:-\d+)?(?:\.jpg)?$/, '$1-500').replace(/(f4\.bcbits\.com\/img\/a\d+)_\d+\.(jpg|png)/, '$1_2.jpg').replace(/\/\d+x\d+bb\.(jpg|png|webp)$/, '/400x400bb.jpg');
+const show = () => { $('#say').textContent = no.size ? T.some(no.size) : T.none; $('#copy').disabled = !no.size; $('#copy').textContent = '複製清單'; try { localStorage.setItem(KEY, JSON.stringify([...no])); } catch (e) {} };
+fetch('list.json').then(r => r.json()).then(({ groups }) => {
+  $('#nav').innerHTML = groups.map((g, i) => `<a href="#g${i}">${esc(g.name)}</a>`).join('');
+  $('#list').innerHTML = groups.map((g, i) => `<section id="g${i}"><h2>${esc(g.name)}<small>${g.rows.length} 張</small></h2><p>${esc(g.say)}</p><div class="grid">${g.rows.map(r => `<button type="button" class="c${no.has(r[0] + '｜' + r[1]) ? ' no' : ''}" aria-pressed="${no.has(r[0] + '｜' + r[1])}" data-k="${esc(r[0] + '｜' + r[1])}"><span class="two"><span class="pic old"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(small(r[3]))}" alt="現在的封面"></span><span class="pic new">${r[4] ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(small(r[4]))}" alt="換上去的封面">` : '<span class="gone">還沒找到對的圖</span>'}</span><em>現在</em><em>換成</em></span><b>${esc(r[0])}</b><i>${esc(r[1])}${r[2] ? '　' + r[2] : ''}</i>${r[5] ? `<i class="w">${esc(T.was(r[5]))}</i>` : ''}<u>${T.bad}</u></button>`).join('')}</div></section>`).join('');
+  $('#list').addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG') return; if (!i.dataset.t) { i.dataset.t = 1; const u = i.src; setTimeout(() => { i.src = ''; i.src = u; }, 2500); } else i.parentNode.innerHTML = '<span class="gone">圖讀不到</span>'; }, true);
+  $('#list').addEventListener('click', e => { const b = e.target.closest('.c'); if (!b) return; const k = b.dataset.k, on = !no.has(k); on ? no.add(k) : no.delete(k); b.classList.toggle('no', on); b.setAttribute('aria-pressed', on); show(); }); show();
+}).catch(() => { $('#list').innerHTML = '<p style="padding:30px 0">清單沒載到，重新整理再試一次。</p>'; });
+$('#copy').onclick = async () => { const t = T.head + [...no].join('\n'); try { await navigator.clipboard.writeText(t); $('#copy').textContent = '複製好了'; } catch (e) { prompt('長按複製', t); } };
+</script>
+</body>
+</html>

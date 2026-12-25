@@ -1,0 +1,12 @@
+// 組試玩頁：node batch-progress/mood-quiz-v2/page/build.mjs 輸出資料夾　→ index.html、px.woff2、c/<編號>.jpg（整個資料夾就能開）
+// 需要 python3 的 fonttools、brotli、Pillow；封面第一次會從網路抓
+import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url'; import { data } from '../data.mjs';
+const here = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(here, '../../..'), OUT = path.resolve(process.argv[2] || 'mood-quiz-v2-site'); fs.mkdirSync(path.join(OUT, 'c'), { recursive: true });
+const D = { ...data, cards: data.cards.map(({ cover, ...c }) => c), bads: JSON.parse(fs.readFileSync(path.join(here, 'bads.json'), 'utf8')) };
+const eng = fs.readFileSync(path.join(here, '../engine.mjs'), 'utf8').replace('export const makeEngine', 'const makeEngine'), stars = fs.readFileSync(path.join(ROOT, 'dip-pixel.css'), 'utf8').match(/--stars: (url\("data:image\/svg\+xml,[\s\S]*?"\));/)[1], n = Object.values(D.say).reduce((s, L) => s + L.length, 0);
+let h = fs.readFileSync(path.join(here, 'template.html'), 'utf8'); const put = (a, b) => { if (h.split(a).length !== 2) throw new Error('佔位 ' + a + ' ' + (h.split(a).length - 1)); h = h.replace(a, () => b); };
+put('--hot:#ffd166;', '--hot:#ffd166;--stars:' + stars + ';'); put('/*ENGINE*/', eng.trim()); put('/*DATA*/null', JSON.stringify(D).replace(/</g, '\\u003c')); put('__NQ__', D.q.length); put('__NS__', n); put('__NC__', D.cards.length);
+fs.writeFileSync(path.join(OUT, 'index.html'), h); fs.writeFileSync(path.join(OUT, 'chars.txt'), [...new Set(h.replace(/data:image[^"]*/g, ''))].join(''));
+execFileSync('python3', ['-m', 'fontTools.subset', path.join(ROOT, 'tune/cubic11/Cubic_11.woff2'), '--text-file=' + path.join(OUT, 'chars.txt'), '--flavor=woff2', '--output-file=' + path.join(OUT, 'px.woff2'), '--layout-features=*'], { stdio: 'inherit' }); fs.rmSync(path.join(OUT, 'chars.txt'));
+for (const c of data.cards) { const o = path.join(OUT, 'c', c.i + '.jpg'); if (fs.existsSync(o)) continue; const raw = o + '.raw'; execFileSync('curl', ['-sfL', '--max-time', '30', '-o', raw, c.cover]); execFileSync('python3', ['-c', 'import sys;from PIL import Image;i=Image.open(sys.argv[1]).convert("RGB");w,h=i.size;s=min(w,h);i=i.crop(((w-s)//2,(h-s)//2,(w-s)//2+s,(h-s)//2+s)).resize((480,480),Image.LANCZOS);i.save(sys.argv[2],quality=84,optimize=True,progressive=True)', raw, o]); fs.rmSync(raw); }
+console.log('題', D.q.length, '句', n, '牌', D.cards.length, '→', OUT);

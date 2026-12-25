@@ -27,6 +27,8 @@
   let pool = null;               // seed 卡池（由 loadCardPool 提供）
 
   function configure(next) { cfg = Object.assign(cfg, next); }
+  // 自己寫的中文說明照印；瀏覽器丟出來的英文換成人話
+  const say = e => (/[\u4e00-\u9fff]/.test(e?.message || '') ? e.message : '沒載到，可能是網路不穩');
 
   // ── 資料載入（與卡池同批快取；失敗時讓呼叫端顯示錯誤）────────────────
   function loadData() {
@@ -108,6 +110,9 @@
   function render(html) {
     const el = host();
     if (el) el.innerHTML = html;
+    // 報讀軟體：換一層就把焦點帶到新標題，才會唸出來；焦點在別處就不搶
+    const at = document.activeElement;
+    if (el && (!at || at === document.body || el.contains(at) || at.contains(el))) el.querySelector('[data-title]')?.focus({ preventScroll: true });
   }
 
   // 大類 → 卡池內主類型張數（topOnly 用）
@@ -150,7 +155,7 @@
       const n = topCounts();
       render(`
         <div class="gt-head">
-          <div class="quiz-question">想聽哪一類？</div>
+          <div class="quiz-question" role="heading" aria-level="1" tabindex="-1" data-title>想聽哪一類？</div>
           <div class="gt-sub">選一個大類，從店裡現有的唱片抽一張。</div>
         </div>
         ${chips(DATA.tree.genres.filter(g => n[g.id]), { counts: n })}`);
@@ -159,7 +164,7 @@
     if (!path.length) {
       render(`
         <div class="gt-head">
-          <div class="quiz-question">想聽哪一類？</div>
+          <div class="quiz-question" role="heading" aria-level="1" tabindex="-1" data-title>想聽哪一類？</div>
           <div class="gt-sub">選一個大類，再一路選到你要的那種音樂。</div>
         </div>
         ${chips(DATA.tree.genres)}`);
@@ -169,12 +174,17 @@
       <div class="gt-head gt-head-deep">
         ${backTop('← 上一層')}
         <div class="gt-crumb">${path.map(p => esc(p.zh)).join(' › ')}</div>
-        <div class="quiz-question">${path.length === 1 ? '再細一點' : '還可以更細'}</div>
+        <div class="quiz-question" role="heading" aria-level="1" tabindex="-1" data-title>${path.length === 1 ? '再細一點' : '還可以更細'}</div>
       </div>
       ${chips(children, { any: true })}`);
   }
 
+  // 每進一層（或抽出一張）先告訴外面一聲，附上怎麼退回來：主站替瀏覽記錄記一步，手機按上一頁就退一層
+  let pickRun = 0;
+  function deeper() { const was = path.slice(); cfg.onDeeper?.(() => { pickRun++; path = was; renderStep(); }); }
+
   async function pick() {
+    const mine = ++pickRun;               // 抽到一半按了上一頁，這一次就作廢
     const pathZh = path.map(p => p.zh).join(' › ');
     let anim = null;
     if (global.DipDrawAnim) {
@@ -187,11 +197,13 @@
         alive: () => !!host()?.closest('.quiz-modal')?.classList.contains('open'),
       }).catch(() => null);
     }
+    if (mine !== pickRun) return;
     if (!anim) render(`<div class="quiz-loading"><div class="spinner"></div><div class="quiz-loading-text">挖掘中…</div></div>`);
 
     const card = draw();
     if (!card || card.exhausted) {
       if (anim) { anim.state.fail = true; await anim.done; }
+      if (mine !== pickRun) return;
       global.DipDrawAnim?.cancel();
       render(`
         <div class="quiz-error" style="padding:40px 20px;">
@@ -204,9 +216,10 @@
       await cfg.onResult({ card, path: path.map(p => p.id).join('/'), pathZh, anim });
     } catch (e) {
       if (anim) { anim.state.fail = true; await anim.done.catch(() => {}); }
+      if (mine !== pickRun) return;
       global.DipDrawAnim?.cancel();
       (cfg.onError || (() => {}))(e);
-      render(`<div class="quiz-error" style="padding:40px 20px;">⚠ ${esc(e.message || '出了點問題')}<br><br>
+      render(`<div class="quiz-error" style="padding:40px 20px;">⚠ ${esc(say(e))}<br><br>
         <button class="gt-back" data-gt-back>← 回上一層</button></div>`);
     }
   }
@@ -224,6 +237,7 @@
         const { children } = path.length ? currentNode() : { children: DATA.tree.genres };
         const node = children.find(x => x.id === id);
         if (node) {
+          deeper();
           path.push({ id: node.id, zh: node.zh });
           // 選到大類就載封面池；選到更深的節點就預載該節點自己的封面
           const ids = path.map(p => p.id);
@@ -232,8 +246,9 @@
         }
         return;
       }
-      if (e.target.closest('[data-gt-any]')) { pick(); return; }
+      if (e.target.closest('[data-gt-any]')) { deeper(); pick(); return; }
       if (e.target.closest('[data-gt-back]')) {
+        if (cfg.stepOut?.()) return;
         // topOnly 只有一層：大類選單上的「回上一頁」離開；錯誤頁的「換一層」回大類選單
         if (cfg.topOnly) {
           // 大類選單上已不放返回鈕（遊戲頂欄的「↩ 店內挖寶」就是）；錯誤頁的「換一層」回大類選單
@@ -245,23 +260,29 @@
         else leave();
         return;
       }
+      if (e.target.closest('[data-gt-reload]')) { start(); return; }
       if (e.target.closest('[data-gt-again]')) { pick(); return; }
-      if (e.target.closest('[data-gt-restart]')) { path = []; renderStep(); }
+      if (e.target.closest('[data-gt-restart]') && !cfg.stepOut?.(true)) { path = []; renderStep(); }
     });
     bound = true;
   }
 
+  let run = 0;                          // 從店內版換到全站版時前一次可能還沒載完，晚到的那份不能蓋掉現在這份
   async function start() {
+    const mine = ++run;
     path = [];
+    bind();
     render(`<div class="quiz-loading"><div class="spinner"></div><div class="quiz-loading-text">載入中…</div></div>`);
     try {
       const [, p] = await Promise.all([loadData(), cfg.loadCardPool()]);
+      if (mine !== run) return;
       pool = p;
-      bind();
       renderStep();
     } catch (e) {
+      if (mine !== run) return;
       (cfg.onError || (() => {}))(e);
-      render(`<div class="quiz-error" style="padding:40px 20px;">⚠ ${esc(e.message || '載入失敗')}</div>`);
+      render(`<div class="quiz-error" style="padding:40px 20px;">⚠ ${esc(say(e))}<br><br>
+        <button class="gt-back" data-gt-reload>再試一次</button></div>`);
     }
   }
 

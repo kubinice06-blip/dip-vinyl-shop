@@ -5,7 +5,11 @@
   // 試聽索引每天跟著上架更新：載入用 cache:'no-cache'（每次帶 ETag 回伺服器確認，沒變只回 304）。
   // 2026-10-25 以前是 force-cache＋手動換 ?v，忘了換版號，玩家手機就一直拿舊索引——
   // 宇多田ヒカル《First Love》改掛名後店主手機查不到新鍵、試聽失效即為此。
+  // 2026-12-23：整份索引傳輸 1.4 MB（解開 4.4 MB），一次卻只查一張，4G 下第一首要多等近 3 秒。
+  // 部署時切成 64 片（scripts/build-audio-shards.mjs），這裡算出要查的卡在哪一片、只抓那一片（約 22 KB）；
+  // 沒有切片的環境（本機直接開 repo）會自動退回整份。片數與雜湊算法兩邊要一致。
   const APPLE_AUDIO_MAP_URL = '/data/apple-audio-runtime-v1.json?v=5';
+  const APPLE_AUDIO_SHARDS = 64;
   // 2026-12-23 店主：「確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」。
   // Apple 索引沒有的卡改播這份覆核過的 YouTube Music 索引（官方專輯播放清單＋觀看數最高那首），
   // 鍵與 Apple 索引相同（appleAudioKey）。同樣用 no-cache＋ETag，不靠手動換版號。
@@ -35,7 +39,8 @@
   // 真實試聽正由 <audio> 元素直接播放（Web Audio 起不來時的後備，見 playPreviewElement）
   let previewElementActive = false;
   let currentPreviewData = null, lastFailCode = '';
-  let appleAudioMap = null, appleAudioMapPromise = null;
+  const appleAudioEntries = Object.create(null), appleAudioLoads = new Map(), appleAudioReady = new Set();
+  let appleAudioWhole = null;
   let youtubePreviewMap = null, youtubePreviewMapPromise = null, youtubePreviewMapFailedAt = 0;
   // YouTube 試聽的 30 秒收尾（綁 youtubeGeneration，不綁 requestId：之後的請求若在起播前就失敗，也要準時停）；
   // youtubeUnavailable＝iframe API／播放器建不起來（iOS 才不會一直回 Y2「再點一次」）。2026-12-23 程式碼審查
@@ -105,6 +110,18 @@
   let state = { status: 'idle', provider: null, artist: '', album: '', cover: '', consent: autoplayConsent };
   let mediaSessionActive = false;
   const revokeListeners = new Set();
+
+  // 借這個出聲通道的人（2026-12-23）：類型挑片的星圖版在選類型時，會把每一類的歌各唱幾秒。那些片段自己接在
+  // 同一個 AudioContext 上，不走 playAlbum，播放器原本不知道有人在唱——被串流搶走、切去別的 App、關開關時就管不到。
+  // 登記 { playing()：現在有沒有聲音, holding()：還會接著唱（中間的空檔也算）, stop(reason)：閉嘴 }，一次只有一個；沒人借＝null，一切照舊。
+  let guest = null;
+  function setGuest(g) {
+    const had = guest; guest = g || null;
+    if (had && !guest) armKeepAliveRelease(1500);      // 借的人走了、也沒有別的歌在放：墊場的靜音別再佔著（客人可能正要接回自己的音樂）
+  }
+  const guestOn = () => { try { return !!guest?.playing?.(); } catch (_) { return false; } };
+  const guestStays = () => { try { return guestOn() || !!guest?.holding?.(); } catch (_) { return false; } };
+  const hushGuest = reason => { try { guest?.stop?.(reason); } catch (_) {} };
 
   function hasAutoplayConsent() { return autoplayConsent; }
   // 'on' | 'off'——頁面用它決定顯示開關圖示。沒表態過的裝置預設 'on'（2026-10-23 店主）。
@@ -177,6 +194,7 @@
   // 少了任何一項，Spotify 那邊按播放後仍可能被我們這頁再搶一次。
   function releaseAudio() {
     clearTimeout(keepAliveTimer);
+    hushGuest('release');
     try { stop(); } catch (_) {}
     try {
       if (previewAudio) {
@@ -198,6 +216,7 @@
   function closeAudioGraph() {
     const ctx = audioCtx;
     if (!ctx) return;
+    hushGuest('close');
     audioCtx = null;
     previewGain = null;
     previewLevel = 0;
@@ -299,10 +318,10 @@
       .dip-player-hidden .dip-player-youtube,.dip-player-hidden .dip-player-youtube iframe{width:200px!important;height:200px!important;min-height:200px!important}
       /* 自動播放提示：position:fixed 而非 absolute——不必要求呼叫頁的容器是定位元素，
          也保證完全不參與版面計算（對戰頁是「一屏不滾動」的版面，不能被推擠）。 */
-      .dip-autoplay-hint{position:fixed;z-index:9999;max-width:calc(100vw - 24px);background:#fff;color:#111;border:1px solid #111;padding:5px 9px;font-family:'Space Mono',ui-monospace,monospace;font-size:9px;line-height:1.5;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:2px 2px 0 #111;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .35s ease,transform .35s ease}
+      .dip-autoplay-hint{position:fixed;z-index:9999;max-width:calc(100vw - 24px);background:#fff;color:#111;border:1px solid #111;padding:5px 9px;font-family:'Space Mono','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;font-size:9px;line-height:1.5;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:2px 2px 0 #111;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .35s ease,transform .35s ease}
       .dip-autoplay-hint::before{content:'';position:absolute;top:-4px;right:var(--dip-hint-arrow,16px);width:6px;height:6px;background:#fff;border-left:1px solid #111;border-top:1px solid #111;transform:rotate(45deg)}
       .dip-autoplay-hint.is-shown{opacity:1;transform:translateY(0)}
-      .dip-autoplay-toggle{font-family:'Space Mono',ui-monospace,monospace;font-size:12px;line-height:1;background:none;border:1px solid currentColor;padding:5px 7px;cursor:pointer;color:inherit;transition:opacity .15s}
+      .dip-autoplay-toggle{font-family:'Space Mono','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;font-size:12px;line-height:1;background:none;border:1px solid currentColor;padding:5px 7px;cursor:pointer;color:inherit;transition:opacity .15s}
       .dip-autoplay-toggle.is-muted{opacity:.45}
       /* is-plain：放在頂欄登入區旁邊的低調版，不要框、不要搶視覺。 */
       .dip-autoplay-toggle.is-plain{border:none;padding:0;font-size:15px;line-height:1;opacity:.5}
@@ -442,8 +461,6 @@
     root.classList.toggle('dip-player-hidden', hiddenMode);
     if (root.parentNode !== container) container.appendChild(root);
     installAudioUnlock();
-    // 在玩家進遊戲後就先取得精簡音源索引；真正點專輯時不必再用名稱搜尋 Apple。
-    void loadAppleAudioMap();
     void loadYoutubePreviewMap();
     // 2026-08-10 斷路：原本每次載入就先建好 Spotify 與 YouTube 兩個 iframe 播放器來預熱。
     // 但 2026-07-23 起 order 只剩 iTunes、固定 YouTube 的卡也刻意靜音，這兩個播放器
@@ -652,7 +669,7 @@
   function watchAudioInterruption(ctx) {
     try {
       ctx.addEventListener?.('statechange', () => {
-        if (!previewBufferSource) return;
+        if (ctx !== audioCtx || (!previewBufferSource && !guestOn())) return;
         if (ctx.state === 'interrupted' || ctx.state === 'suspended') revokeAutoplayByInterruption(ctx.state);
       });
     } catch (_) {}
@@ -665,6 +682,7 @@
     clearTimeout(keepAliveTimer);
     keepAliveTimer = setTimeout(() => {
       if (previewBufferSource || previewElementActive) return;
+      if (guestStays()) { armKeepAliveRelease(holdMs); return; }   // 還有人在唱：等它唱完再放手
       try {
         if (previewAudio && !previewAudio.paused) {
           previewAudio.loop = false;
@@ -696,6 +714,7 @@
   // 切到別的 App／別的分頁而我們沒在播 → 沒有理由再佔著音訊焦點。
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'hidden') return;
+    hushGuest('hidden');
     // 元素模式：iOS 會讓 <audio> 在背景續播（Web Audio 路徑切到背景會自己停），
     // 試聽是前景的體驗，切出去就停（店主 2026-10-19：「跳出去音樂還在播放」）。
     if (previewElementActive) { try { stop(); } catch (_) {} return; }
@@ -932,18 +951,35 @@
     return `${normalizePreviewText(artist)}\u0000${normalizePreviewText(album)}`;
   }
 
-  function loadAppleAudioMap() {
-    if (appleAudioMap) return Promise.resolve(appleAudioMap);
-    if (!appleAudioMapPromise) {
-      appleAudioMapPromise = fetch(APPLE_AUDIO_MAP_URL, { cache:'no-cache' })
-        .then(response => response?.ok ? response.json() : null)
-        .then(data => {
-          appleAudioMap = data?.version === 1 && data?.entries && typeof data.entries === 'object' ? data : null;
-          return appleAudioMap;
-        })
-        .catch(() => null);
+  // FNV-1a；跟 scripts/build-audio-shards.mjs 同一支
+  function appleAudioShard(artist, album) {
+    const key = appleAudioKey(artist, album);
+    let h = 0x811c9dc5;
+    for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 0x01000193);
+    return (h >>> 0) % APPLE_AUDIO_SHARDS;
+  }
+
+  function fetchAppleAudio(url) {
+    return fetch(url, { cache:'no-cache' })
+      .then(response => response?.ok ? response.json() : null)
+      .then(data => data?.version === 1 && data?.entries && typeof data.entries === 'object' ? data.entries : null)
+      .catch(() => null);
+  }
+
+  // 備好這張卡所在的那一片：成功回 true（索引裡有沒有這張是另一回事），載不到回 false、下次再試
+  function loadAppleAudio(artist, album) {
+    const shard = appleAudioShard(artist, album);
+    if (!appleAudioLoads.has(shard)) {
+      appleAudioLoads.set(shard, fetchAppleAudio(`/data/apple-audio-runtime/${shard}.json`)
+        .then(entries => entries || (appleAudioWhole ||= fetchAppleAudio(APPLE_AUDIO_MAP_URL)))
+        .then(entries => {
+          if (!entries) { appleAudioLoads.delete(shard); appleAudioWhole = null; return false; }
+          Object.assign(appleAudioEntries, entries);
+          appleAudioReady.add(shard);
+          return true;
+        }));
     }
-    return appleAudioMapPromise;
+    return appleAudioLoads.get(shard);
   }
 
   // 串流按鈕的 Apple Music 直連（2026-09-28）：搜尋連結 music.apple.com/search?term=…
@@ -951,7 +987,7 @@
   // 使用者只看到 App 首頁。試聽索引裡已有人工覆核過的 storefront＋collectionId，
   // 直接組專輯頁；索引沒收的卡維持原本的搜尋連結。
   function appleAlbumUrl(artist, album) {
-    const hit = appleAudioMap?.entries?.[appleAudioKey(artist, album)];
+    const hit = appleAudioEntries[appleAudioKey(artist, album)];
     if (!Array.isArray(hit)) return '';
     // 第 4 欄是正式網址的名稱段。不能省略：/album/<id> 短網址在網頁版靠 301 補上名稱段，
     // 但 iOS Apple Music App 接手 Universal Link 時不跟轉址，只會停在首頁（2026-10-01 店主實測）。
@@ -971,14 +1007,14 @@
     const links = [...scope.querySelectorAll('a[data-apple-artist]')];
     if (scope.matches?.('a[data-apple-artist]')) links.push(scope);
     if (!links.length) return;
-    loadAppleAudioMap().then(map => links.forEach(link => {
+    links.forEach(link => loadAppleAudio(link.dataset.appleArtist, link.dataset.appleAlbum).then(loaded => {
       const url = appleAlbumUrl(link.dataset.appleArtist, link.dataset.appleAlbum);
       const strict = link.hasAttribute('data-apple-strict');
       if (url) {
         if (link.getAttribute('href') !== url) link.setAttribute('href', url);
         if (strict) link.removeAttribute('disabled');
       } else if (strict) {
-        if (map) { link.removeAttribute('href'); link.setAttribute('disabled', ''); }
+        if (loaded) { link.removeAttribute('href'); link.setAttribute('disabled', ''); }
         else if (link.dataset.appleFallback) { link.setAttribute('href', link.dataset.appleFallback); link.removeAttribute('disabled'); }
       }
     }));
@@ -992,14 +1028,14 @@
     else upgradeAppleLinks(document);
   } catch (_) {}
 
-  // 索引（2.7MB）還沒載完就被點到時，按鈕仍是搜尋連結；這時攔下點擊，等索引最多 2.5 秒，
+  // 索引還沒載完就被點到時，按鈕仍是搜尋連結；這時攔下點擊，等索引最多 2.5 秒，
   // 查得到專輯就以同分頁導向（Universal Link 照樣會叫起 App，也不會被彈窗攔截擋掉）。
   document.addEventListener('click', event => {
     const link = event.target?.closest?.('a[data-apple-artist]');
-    if (!link || appleAudioMap || event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (!link || appleAudioReady.has(appleAudioShard(link.dataset.appleArtist, link.dataset.appleAlbum)) || event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     const fallback = link.href;
-    withTimeout(loadAppleAudioMap(), 2500).then(() => {
+    withTimeout(loadAppleAudio(link.dataset.appleArtist, link.dataset.appleAlbum), 2500).then(() => {
       const url = appleAlbumUrl(link.dataset.appleArtist, link.dataset.appleAlbum);
       if (url) link.setAttribute('href', url);
       window.location.href = url || fallback;
@@ -1008,8 +1044,8 @@
 
   async function mappedItunesPreview(artist, album) {
     // 索引尚在背景載入時只等短時間；離線或首次快取失敗仍可走既有搜尋備援。
-    const map = await withTimeout(loadAppleAudioMap(), 1200);
-    const hit = map?.entries?.[appleAudioKey(artist, album)];
+    await withTimeout(loadAppleAudio(artist, album), 2000);
+    const hit = appleAudioEntries[appleAudioKey(artist, album)];
     if (!Array.isArray(hit) || hit.length < 3) return {};
     const [storefront, collectionId, previewUrl] = hit;
     if (!/^[A-Z]{2}$/.test(String(storefront || '')) || !/^\d+$/.test(String(collectionId || '')) || !/^https:\/\//.test(String(previewUrl || ''))) return {};
@@ -1955,6 +1991,7 @@
       primed: previewPrimed,
       playing: !!previewBufferSource || previewElementActive,
       elem: previewElementActive,
+      guest: guestOn(),
       gesture: inUserGesture(),
       code: lastFailCode || '',
       status: state.status,
@@ -1971,8 +2008,8 @@
   }
 
   window.DipPlayer = {
-    mount, unlock, prefetch, audioContext, appleAlbumUrl, upgradeAppleLinks, warmAlbum, playAlbum, playTrack, stop, onStateChange, debugState,
+    mount, unlock, prefetch, prime: (artist, album) => { void loadAppleAudio(artist, album); }, audioContext, appleAlbumUrl, upgradeAppleLinks, warmAlbum, playAlbum, playTrack, stop, onStateChange, debugState,
     hasAutoplayConsent, grantAutoplayConsent,
-    autoplayPreference, setAutoplayPreference, onAutoplayRevoked, releaseAudio, showHint, createToggle
+    autoplayPreference, setAutoplayPreference, onAutoplayRevoked, releaseAudio, showHint, createToggle, setGuest
   };
 })();

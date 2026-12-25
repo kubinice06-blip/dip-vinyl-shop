@@ -3,7 +3,7 @@
 //   ・index.html 本身就帶 <base href="/">（頁面在 /tune/ 底下，或從首頁點進頻率光譜網址改成 /tune/ 時，
 //     所有相對路徑 data/…、tune/…、dip-tune.js 照樣指回網站根目錄；2026-10-25 少了它從首頁點進來全 404）；
 //   ・標題、分享預覽（og:*）、主畫面名稱、manifest 換成頻率光譜的；
-//   ・頻寬先給第一首歌：橫幅、店名大圖、客服、試聽總表等第一首出聲了再載（只有直接開 /tune/ 才這樣，從首頁點進來照舊）；
+//   ・頻寬先給第一首歌：客服、試聽總表等第一首出聲了再載（只有直接開 /tune/ 才這樣，從首頁點進來照舊）；
 //   ・小表 dist/tune/t/（封面縮圖、試聽網址、介紹第一句，scripts/build-tune-table.mjs）也在這裡切。
 // 開機路由讀 pathname（tune）直接進頻率光譜，setActiveTab 在頻率光譜時把網址寫成 /tune/（不帶 #）。
 // repo 裡的 tune/index.html 是本機開發用的轉址頁（→ /#tune），正式站會被這支的輸出蓋掉。
@@ -18,9 +18,9 @@ let h = fs.readFileSync(src, 'utf8');
 const swap = (from, to) => { if (!h.includes(from)) throw new Error('index.html 找不到：' + from); h = h.replace(from, to); };
 if (!h.includes('<base href="/">')) throw new Error('index.html 少了 <base href="/">：進頻率光譜網址改成 /tune/ 時相對路徑會全部 404');
 swap('<title>dip vinyl shop</title>', [
-  '<title>頻率光譜 — dip vinyl shop</title>',
+  '<title>頻率光譜｜歌荒救星 — dip vinyl shop</title>',
   '  <meta name="description" content="不分類型，以光譜的方式探索音樂。">',
-  '  <meta property="og:title" content="頻率光譜">',
+  '  <meta property="og:title" content="頻率光譜｜歌荒救星">',
   '  <meta property="og:description" content="不分類型，以光譜的方式探索音樂。">',
   '  <meta property="og:url" content="https://dipvinyl.tw/tune/">',
   '  <meta property="og:type" content="website">',
@@ -34,8 +34,8 @@ swap('<meta name="apple-mobile-web-app-title" content="dip 選歌">', '<meta nam
 // ── 頻寬先給第一首歌（2026-12-22 量的：每秒 1.6 Mbps 時，開場那首要跟這些搶，四十幾秒還沒出聲）──
 // __tuneOpen()＝第一首出聲了而且網路夠快、或離開頻率光譜、或過了 45 秒，後面這幾樣才開始載
 // （網路不夠快就等離開：這 2.6 MB 會跟下一首搶，每秒 200 KB 時整首要二十秒才接上）；__tuneOpen(true)＝翻開專輯，只放行試聽總表：
-//   ・播放器一掛上就抓的試聽總表（壓縮後 1.3 MB）——每張卡的試聽網址都在小表裡，專輯頁才要它；
-//   ・商店頁的橫幅圖、上緣的店名大圖；・客服視窗。
+//   ・試聽總表整份（壓縮後 1.3 MB）——每張卡的試聽網址都在小表裡；播放器平常只抓一小片（約 25 KB，不擋），小片抓不到才會要整份；
+//   ・客服視窗。
 // 這幾處是省流量，不是必要：首頁哪天改寫了對不上，就印一行、照原本的時機載，不擋部署
 let g = h; const soft = (from, to, what) => { if (g.split(from).length === 2) g = g.replace(from, () => to); else console.warn('⚠ 首頁的' + what + '改過了，/tune/ 這次照原本的時機載'); };
 const dp = h.match(/<script src="dip-player\.js\?v=\d+"><\/script>/)?.[0];
@@ -43,10 +43,8 @@ if (!/<script src="dip-tune-fly\.js/.test(h)) console.log('引擎不是 dip-tune
 else if (!dp) console.warn('⚠ 首頁的播放器標籤改過了，/tune/ 這次照原本的時機載');
 else {
   soft(dp, `<script>(function () { var f = window.fetch, go, map, m = new Promise(function (r) { map = r; }); window.__tuneWait = new Promise(function (r) { go = r; }); window.__tuneWait.then(function () { map(); document.querySelectorAll('[data-late-src]').forEach(function (i) { i.src = i.dataset.lateSrc; }); }); window.__tuneOpen = function (only) { only ? map() : go(); }; setTimeout(function w() { var L = window.DipTune && window.DipTune.lab; if (L && L.AIR && L.AIR.ms > 500) setTimeout(w, 15000); else go(); }, 45000);
-  window.fetch = function (u) { var a = arguments, me = this; return /apple-audio-runtime/.test(String(u && u.url || u)) ? m.then(function () { return f.apply(me, a); }) : f.apply(me, a); }; })();</script>\n${dp}`, '播放器標籤');
+  window.fetch = function (u) { var a = arguments, me = this; return /apple-audio-runtime-v1/.test(String(u && u.url || u)) ? m.then(function () { return f.apply(me, a); }) : f.apply(me, a); }; })();</script>\n${dp}`, '播放器標籤');
   if (g !== h) {
-    soft("  loadBannerSetting();\n\n", "  window.__tuneWait.then(() => loadBannerSetting());\n\n", '橫幅');
-    soft('<img src="logo-tc.png?v=4"', '<img data-late-src="logo-tc.png?v=4"', '店名大圖');
     soft('s0.parentNode.insertBefore(s1,s0);', 'window.__tuneWait.then(function () { setTimeout(function () { s0.parentNode.insertBefore(s1,s0); }, 6000); });', '客服視窗');
   }
 }

@@ -3,7 +3,7 @@
 // service worker 只負責「離線時的後備」與靜態資源快取。
 // Firestore / Firebase SDK / 字型等跨網域請求一律不攔截，直接走網路。
 
-const VERSION = 'v3';
+const VERSION = 'v5';
 const CACHE = `dip-song-${VERSION}`;
 
 // 程式碼與資料一律「網路優先」：舊版的 stale-while-revalidate 會在部署後
@@ -13,21 +13,21 @@ const CACHE = `dip-song-${VERSION}`;
 const NETWORK_FIRST = /\.(js|css|json)(\?|$)/i;
 
 // 只預快取「外殼」與離線後備所需的同源靜態檔。
+// 2026-12-23 瘦身：原本第一次來的人背景要多抓 1.9 MB（首頁抓兩份、頁面用不到的圖示四張）。
+// 首頁用 force-cache：直接拿瀏覽器剛下載好的那份，不再跟伺服器要一次。
 const PRECACHE = [
-  '/',
-  '/index.html',
+  new Request('/', { cache: 'force-cache' }),
   '/manifest.json',
-  '/favicon.png',
-  '/logo-tc.png',
+  '/site.css',
+  '/dip-nav.css',
+  '/fonts/space-mono.css',
+  '/logo-tc.png?v=4',
   '/questions.json',
   '/reels.json',
   // 心情選歌離線版的判定層（39KB）。內容層 mood-bank.json 有 400KB，
   // 不預快取——它只在按下送出時才需要，走網路優先＋執行期快取就夠了。
   '/mood-quiz.json',
   '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png',
-  '/icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -67,14 +67,15 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          // /tune/ 是首頁的另一份（標題、分享預覽不同），各存各的，免得離線時首頁變成頻率光譜那份
-          caches.open(CACHE).then((c) => c.put(url.pathname.startsWith('/tune') ? '/tune/' : '/index.html', copy));
+          // 只存首頁與 /tune/（首頁的另一份，標題與分享預覽不同）。原本不管開哪一頁都存成首頁，
+          // 開過對戰頁或打錯網址之後，離線時首頁就變成那一頁。
+          const key = /^\/(index\.html)?$/.test(url.pathname) ? '/' : url.pathname.startsWith('/tune') ? '/tune/' : null;
+          if (key && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); }
           return res;
         })
         .catch(() =>
           caches.match(req, { ignoreSearch: true })
-            .then((hit) => hit || caches.match('/index.html') || caches.match('/'))
+            .then((hit) => hit || caches.match('/'))
         )
     );
     return;
@@ -91,7 +92,8 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || Response.error()))
+        // 版本號（?v=）對不上也先用手上那份：離線時有樣式的舊版，比沒樣式好
+        .catch(() => caches.match(req).then((hit) => hit || caches.match(req, { ignoreSearch: true })).then((hit) => hit || Response.error()))
     );
     return;
   }

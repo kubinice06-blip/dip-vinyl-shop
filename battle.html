@@ -2,16 +2,23 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>dip 卡牌對戰 · BETA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="dip-draw-anim.css?v=1">
+<meta name="description" content="用你手邊的專輯，和音樂同好一決高下。">
+<link rel="canonical" href="https://dipvinyl.tw/battle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="單場對決">
+<meta property="og:description" content="用你手邊的專輯，和音樂同好一決高下。">
+<meta property="og:url" content="https://dipvinyl.tw/battle">
+<meta property="og:image" content="https://dipvinyl.tw/og-pvp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts/space-mono.css?v=1">
+<link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <style>
   /* iOS 的 <button> 預設字色是系統藍，沒明寫 color 的按鈕在 iPhone 上會整片變藍 */
   button { color: inherit; }
   :root {
-    --black:#111; --gray:#888; --line:#ddd; --bg:#fff; --mono:'Space Mono',monospace;
+    --black:#111; --gray:#666; --line:#ddd; --bg:#fff; --mono:'Space Mono','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;
     --hp:#111; --hp-bg:#eee; --dmg:#c11628; --gold:#b8860b; --qi:#b8860b;
     --classic:#1f5fae; --obscurity:#6a3fa0; --accessibility:#c11628;   /* 三屬性星格用色（同 roguelike） */
     --silver-shine:linear-gradient(115deg,#9498a0 0%,#9498a0 34%,#c8ccd2 40%,#fff 47%,#fff 50%,#fff 53%,#c8ccd2 60%,#9498a0 66%,#9498a0 100%);
@@ -19,6 +26,7 @@
     --crimson-shine:linear-gradient(115deg,#4a0a13 0%,#4a0a13 36%,#7a1020 41%,#c11628 47%,#ff3048 50%,#c11628 53%,#7a1020 59%,#4a0a13 64%,#4a0a13 100%);
   }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { touch-action:manipulation; }
   body { margin:0; background:var(--bg); color:var(--black); font-family:var(--mono); font-size:11px; letter-spacing:0.04em; }
   @keyframes shimmer { 0%{background-position:200% 0;} 100%{background-position:0 0;} }
   @keyframes pop { 0%{transform:scale(0.6);opacity:0;} 60%{transform:scale(1.08);} 100%{transform:scale(1);opacity:1;} }
@@ -87,7 +95,7 @@
   .cd2 .stream-attribution { margin-top:5px; color:var(--gray); font-size:7px; letter-spacing:.04em; }
   .hpbar { height:14px; background:var(--hp-bg); position:relative; overflow:hidden; }
   .hpbar > i { position:absolute; inset:0 auto 0 0; background:var(--hp); transition:width .5s cubic-bezier(.4,0,.2,1); }
-  .hpbar > span { position:absolute; inset:0; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:9px; font-weight:700; color:var(--gray); mix-blend-mode:difference; }
+  .hpbar > span { position:absolute; inset:0; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:9px; font-weight:700; color:#888; mix-blend-mode:difference; }
   .hpbar.dmg { animation:shake .4s; }
 
   .qiwrap { display:flex; align-items:center; gap:6px; margin-top:5px; }
@@ -117,7 +125,7 @@
   .cheat .legend { flex-direction:column; align-items:flex-start; gap:4px; margin:0; text-align:left; }
   .cheat .rulesbtn { flex:none; font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:0.08em; background:none; border:1px solid var(--black); padding:6px 9px; cursor:pointer; color:var(--black); white-space:nowrap; transition:all .15s; }
   .cheat .rulesbtn:hover { background:var(--black); color:#fff; }
-  .rules-modal { position:fixed; inset:0; background:rgba(255,255,255,0.97); display:none; z-index:120; padding:28px 18px; overflow-y:auto; }
+  .rules-modal { position:fixed; inset:0; background:rgba(255,255,255,0.97); display:none; z-index:135; padding:28px 18px; overflow-y:auto; }
   .rules-modal.show { display:block; animation:flash .35s; }
   .rules-box { max-width:480px; margin:0 auto; }
   .rules-box h2 { font-size:17px; letter-spacing:0.14em; margin:0 0 4px; display:flex; align-items:center; justify-content:space-between; }
@@ -396,6 +404,7 @@
     .log { max-height:26px; }
     .player-zone { padding:7px 10px 10px; }
   }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }   /* 手機開了「減少動態」就不閃不動 */
 </style>
 </head>
 <body>
@@ -403,7 +412,7 @@
   <div class="topbar">
     <span class="title">dip · 品味對戰</span>
     <span class="beta">BETA v4 · 星數傷害</span>
-    <span class="top-actions"><button class="btn music-toggle" id="battleMusicToggle" type="button" aria-label="關閉對戰音樂" aria-pressed="true">🔊</button><button class="btn" id="restart">↩ 大廳</button></span>
+    <span class="top-actions"><button class="btn music-toggle" id="battleMusicToggle" type="button" aria-label="關閉對戰音樂" aria-pressed="true">🔊</button><button class="btn" id="restart">← 大廳</button></span>
   </div>
 
   <div class="side enemy">
@@ -488,14 +497,14 @@
   <div class="ovloot" id="ovLoot"></div>
   <div class="ovbtns">
     <button class="btn" id="ovAgain">再戰</button>
-    <button class="btn" id="ovLobby">↩ 大廳</button>
+    <button class="btn" id="ovLobby">← 大廳</button>
   </div>
 </div>
 
 <!-- 開戰大廳 -->
 <div class="lobby" id="lobby">
   <div class="lobby-box">
-    <div class="lobby-top"><a class="lob-btn" href="index.html">↩ 回主頁</a></div>
+    <div class="lobby-top"><a class="lob-btn" href="index.html">← 回首頁</a></div>
     <h1>單場對決</h1>
     <div class="tagline">PVE 封測 · 用你的選盤品味開打</div>
     <div class="lobby-auth" id="lobbyAuth"></div>
@@ -575,8 +584,10 @@
 </div>
 
 <script src="card-preview-status.js?v=2"></script>
-<script src="dip-player.js?v=59"></script>
-<script src="dip-draw-anim.js?v=5"></script>
+<script src="dip-player.js?v=61"></script>
+<script src="dip-bandcamp.js?v=1"></script>
+<script src="dip-cover.js?v=2"></script>
+<script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-character.js?v=2"></script>
 <script>
   // 序章捏的角色跟著來：名牌換成像素小人＋名字＋耳朵（沒角色就維持「你 · 黑膠玩家」）
@@ -589,7 +600,7 @@
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, getDocs, doc, getDoc, setDoc, query, limit, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, doc, getDoc, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 // ───────── Firebase（與 index.html 同專案）─────────
@@ -803,6 +814,7 @@ let CFG = {
 })();
 const ATTRS = ['classic','obscurity','accessibility'];
 const ATTR_ZH = { classic:'經典', obscurity:'冷門', accessibility:'硬蕊' };
+const attrText = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const ACE_ZH = { hall:'殿堂', pearl:'流亡', heresy:'異端' };
 const COUNTER_SKILL = { classic:'大眾共鳴', obscurity:'品味突襲', accessibility:'降維打擊' };
 const SYN_SKILL = { classic:'品味拓荒', obscurity:'閾值突破', accessibility:'前衛收編' };
@@ -1049,12 +1061,6 @@ const NEOCLASSIC_MAP = {};
 NEOCLASSIC_LIST.forEach(x=>{ NEOCLASSIC_MAP[_neoNorm(x.artist)+'|'+_neoNorm(x.album)] = x; });
 const neoAceOf = (artist,album) => { const n = NEOCLASSIC_MAP[_neoNorm(artist)+'|'+_neoNorm(album)]; return n && ACE_STATS[n.tier] ? n.tier : null; };
 
-// 封面只認乾淨的圖片網址（https，或盜版盤自己畫的 data:image）；其他一律當作沒有封面，畫面退回佔位圖
-function safeCover(u){
-  if(typeof u!=='string' || /&(#|[a-z\d]+;)/i.test(u)) return '';
-  return /^https:\/\/[^\s"'<>\\`]+$/.test(u) || /^data:image\/[^\s"<>\\]*$/.test(u) ? u : '';
-}
-const coverCss = u => safeCover(u).replace(/'/g,'%27');   // 放進 url('…') 用
 // ───────── 唱片櫃 / 評分讀取 ─────────
 const cardIdOf = (artist,album) => ((artist||'')+'|'+(album||'')).toLowerCase().replace(/\//g,'-').trim();
 function clampStat(v){ return Math.max(1, Math.min(5, Math.round(Number(v)||1))); }
@@ -1084,12 +1090,14 @@ async function getMyCollection(){
   if(!currentUser) return [];
   try {
     const snap=await getDocs(collection(db,'collections',currentUser.uid,'cards'));
-    return snap.docs.map(d=>{ const x=d.data(); return { ...x, coverUrl:safeCover(x.coverUrl) }; });
+    // 封面只收乾淨的網址；盜版盤的封面是站內畫的 data:image，已整段編碼，照留
+    return snap.docs.map(d=>{ const x=d.data(); x.coverUrl=DipCover.clean(x.coverUrl); return x; });
   } catch(e){ return []; }
 }
 // 卡池牌（含對手牌）沒存封面 → 先讀全站卡牌目錄、再向 Spotify 取，抓到就存回目錄（跨牌/跨局快取）
 const coverCache = {};
-function saveCoverToCatalog(id, card, url){     // 跟平常抽卡一樣，把封面存進全站卡牌目錄 card_catalog
+function saveCoverToCatalog(id, card, url){
+  if (!DipCover.live) return;     // 跟平常抽卡一樣，把封面存進全站卡牌目錄 card_catalog
   try { setDoc(doc(db,'card_catalog',id), { cardId:id, artist:card.artist||'', album:card.album||'', coverUrl:url, updatedAt:Date.now() }, { merge:true }).catch(()=>{}); } catch(e){}
 }
 function dropFromPool(album){                   // 沒封面可顯示 → 從卡池移除，往後不再抽到
@@ -1100,12 +1108,13 @@ async function ensureCover(card){
   const id = cardIdOf(card.artist, card.album);
   if(id in coverCache){ card.coverUrl = coverCache[id]; if(!coverCache[id] && !card.ace) dropFromPool(card.album); return card.coverUrl; }
   // 先讀全站卡牌目錄（平常抽卡會把封面存這裡）→ 命中就不打 Spotify
-  try { const s = await getDoc(doc(db,'card_catalog',id)); const cu = s.exists() && safeCover(s.data().coverUrl); if(cu){ coverCache[id]=cu; card.coverUrl=cu; return cu; } } catch(e){}
+  let known = false;                                     // 目錄讀到了才算數；讀不到的時候不寫回去，免得蓋掉後台修過的封面
+  try { const s = await getDoc(doc(db,'card_catalog',id)); known = true; const cu = s.exists() && DipCover.safe(s.data().coverUrl); if(cu){ coverCache[id]=cu; card.coverUrl=cu; return cu; } } catch(e){}
   try {
     const res = await fetch(`${WORKER_URL}/spotify-search?artist=${encodeURIComponent(card.artist)}&album=${encodeURIComponent(card.album)}`);
-    const url = res.ok ? safeCover((await res.json()).imageUrl) : '';
+    const url = res.ok ? DipCover.safe((await res.json()).imageUrl) : '';
     coverCache[id] = url; card.coverUrl = url;
-    if(url) saveCoverToCatalog(id, card, url);          // 抓到 → 存下來
+    if(url){ if(known) saveCoverToCatalog(id, card, url); }          // 抓到 → 存下來
     else if(!card.ace) dropFromPool(card.album);         // 抓不到 → 從卡池移除（王牌不在 POOL）
     return url;
   } catch(e){ return ''; }                               // 網路錯誤不視為無封面、不移除、不快取
@@ -1552,7 +1561,11 @@ function renderHp(){
   document.getElementById('eHpfill').style.width=Math.max(0,G.e.hp)/CFG.startHp*100+'%';
   document.getElementById('pHptxt').textContent=Math.max(0,G.p.hp)+' / '+CFG.startHp;
   document.getElementById('eHptxt').textContent=Math.max(0,G.e.hp)+' / '+CFG.startHp;
+  // 有一方剩一半血才去準備戰利品動畫的封面：賽末揭曉不用等，只是打開大廳看看的人也不必下載
+  if(Math.min(G.p.hp,G.e.hp)<=CFG.startHp/2) DipDrawAnim.preload('battle');
 }
+// 牌上的封面最大也只有兩百多像素寬，抓剛好夠大的那一檔（同一張牌各處用同一檔，出牌時才不會閃）
+const coverCss = u => DipCover.thumb(DipCover.clean(u), DipCover.px(220)).replace(/'/g,'%27');
 function renderQi(){
   for(const [side,id,lab] of [['p','pQi','pQiLab'],['e','eQi','eQiLab']]){
     const qi=G[side].qi, full=qi>=CFG.qiMax; let pips='';
@@ -1577,7 +1590,7 @@ function renderHand(){
     const cover=c.coverUrl
       ? `<div class="ht-cover" style="background-image:url('${coverCss(c.coverUrl)}')"></div>`
       : `<div class="ht-cover ht-noimg"><span>${c.album}</span></div>`;
-    return `<div class="handtile${ace}${eUltNext&&c.ace?' counter-ready':''}${sel?' sel':''}" data-uid="${c.uid}">${cover}${aceTag}${borrow}${counterTag}</div>`;
+    return `<div class="handtile${ace}${eUltNext&&c.ace?' counter-ready':''}${sel?' sel':''}" data-uid="${c.uid}" role="button" tabindex="0" aria-pressed="${!!sel}" aria-label="${attrText(`${c.artist}《${c.album}》${ATTRS.map(a=>ATTR_ZH[a]+c[a]).join('、')}`)}">${cover}${aceTag}${borrow}${counterTag}</div>`;
   }).join('');
   el.querySelectorAll('.handtile').forEach(h=>h.addEventListener('click',()=>{
     if(G.busy) return;
@@ -1712,7 +1725,7 @@ async function hydrateStreamingLinks(container, card){
   const query=`artist=${encodeURIComponent(card.artist||'')}&album=${encodeURIComponent(card.album||'')}`;
   const [spotify,bandcamp]=await Promise.allSettled([
     fetch(`${WORKER_URL}/spotify-search?${query}`).then(r=>r.ok?r.json():{}),
-    fetch(`${WORKER_URL}/bandcamp-search?${query}`).then(r=>r.ok?r.json():{})
+    fetch(`${WORKER_URL}/bandcamp-search?${query}`).then(r=>r.ok?r.json():{}).then(r=>DipBandcamp.check(card.artist,card.album,r))
   ]);
   let spotifyUrl=spotify.status==='fulfilled'&&spotify.value?.spotifyUrl;
   // 2026-11-17 拿掉 /spotify-album-link 退路：它只比藝人、不比專輯名，取同藝人第一張就回（John Zorn《Cobra》→《Cobra-Tokyo Operations '94》）。只用 /spotify-search，查不到就灰。
@@ -1774,13 +1787,13 @@ DipDrawAnim.configure({
     const s = await getDoc(doc(db, 'gameConfig', id));
     return s.exists() ? s.data() : {};
   },
+  // 閃卡用的封面跟首頁一樣，拿隨站發布的清單（draw-covers/），隨機挑一類
   fetchCovers: async () => {
-    const snap = await getDocs(query(collection(db, 'card_catalog'), limit(60)));
-    const arr = []; snap.forEach(d => { const u = safeCover(d.data().coverUrl); if (u) arr.push(u); });
-    return arr;
+    const ids = ['jazz','blues','rock','electronic','soul','hiphop','folk','classical','world','pop'];
+    const j = await fetch(`draw-covers/${ids[Math.floor(Math.random()*ids.length)]}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+    return (j?.urls || []).map(DipCover.safe).filter(Boolean);
   },
 });
-setTimeout(()=>DipDrawAnim.preload('battle'), 2000);   // 開場預熱，賽末揭曉零等待
 
 async function endGame(){
   G.over=true; G.busy=false;
@@ -1805,7 +1818,7 @@ async function endGame(){
     ov.classList.add('show');                       // 先亮遮罩，動畫才看得到
     if(anim){
       const url = plunder.coverUrl || await ensureCover(plunder).catch(()=>'');
-      if(url){ anim.state.cover=url; anim.state.apex=!!plunder.ace; anim.state.ready=true; }
+      if(url){ anim.state.cover=url; anim.state.name=[plunder.artist,plunder.album]; anim.state.apex=!!plunder.ace; anim.state.ready=true; }
       else anim.state.fail=true;                    // 無封面可翻 → 跳過動畫
       await anim.done;
     }
@@ -1927,7 +1940,7 @@ async function renderLoot(win, plunderIn){
   if(loginBtn) loginBtn.addEventListener('click', async ()=>{
     loginBtn.disabled=true; loginBtn.textContent='登入中…';
     try{ await signInWithPopup(auth, googleProvider); }
-    catch(e){ loginBtn.disabled=false; loginBtn.textContent='登入立刻收藏'; return; }
+    catch(e){ loginBtn.disabled=false; loginBtn.textContent=DipChar.loginFail(e) || '登入立刻收藏'; return; }
     renderLoot(G._lootWin);   // 登入後重繪：掠奪卡自動入冊、借卡勾選解鎖
   });
   const saveBtn=document.getElementById('lootSave');
@@ -1978,7 +1991,7 @@ async function showLobby(){
   document.getElementById('lobbyAuth').innerHTML = lobbyAuthHtml();
   document.getElementById('lobbyRec').innerHTML = lobbyRecHtml();
   document.getElementById('oppList').innerHTML = oppListHtml();
-  const inBtn=document.getElementById('lobIn'); if(inBtn) inBtn.addEventListener('click', ()=>signInWithPopup(auth, googleProvider).catch(()=>{}));
+  const inBtn=document.getElementById('lobIn'); if(inBtn) inBtn.addEventListener('click', ()=>signInWithPopup(auth, googleProvider).catch(e=>{ const t=DipChar.loginFail(e), s=document.querySelector('#lobbyAuth .au-info span'); if(t && s) s.textContent=t; }));
   const outBtn=document.getElementById('lobOut'); if(outBtn) outBtn.addEventListener('click', ()=>signOut(auth));
   document.querySelectorAll('#oppList .opp').forEach(b=>b.addEventListener('click', ()=>startMatch(b.dataset.opp)));
   document.getElementById('lobby').classList.add('show');
@@ -2004,6 +2017,26 @@ document.getElementById('lobbyRulesBtn').addEventListener('click', openRules);
 document.getElementById('rulesClose').addEventListener('click', closeRules);
 document.getElementById('rulesClose2').addEventListener('click', closeRules);
 rulesModal.addEventListener('click', e=>{ if(e.target===rulesModal) closeRules(); });
+// 手機的上一頁：先關開著的視窗，再從對戰退回大廳，在大廳才離開這一頁。
+// 對戰中、視窗開著各算一步；看畫面決定該有幾步，開關它們的地方都不用另外處理
+{
+  const shown=id=>document.getElementById(id).classList.contains('show');
+  const isWin=()=>shown('rulesModal')||shown('recModal');
+  const want=()=>(shown('lobby')?0:1)+(isWin()?1:0), have=()=>history.state?.step||0;
+  let own=false;                                  // 自己退的那一次，不要再當成客人按的
+  const sync=()=>{
+    if(own) return;                               // 還沒退完，等退完再對一次
+    if(want()<have()){ own=true; history.go(want()-have()); return; }
+    for(let i=have()+1;i<=want();i++) history.pushState({step:i},'');
+  };
+  addEventListener('popstate',()=>{
+    if(own){ own=false; sync(); return; }
+    if(want()>have()&&isWin()){ closeRules(); closeRec(); }
+    if(want()>have()) showLobby();
+    if(want()<have()) sync();
+  });
+  for(const id of ['rulesModal','recModal','lobby']) new MutationObserver(sync).observe(document.getElementById(id),{attributes:true,attributeFilter:['class']});
+}
 // 出牌紀錄 / 點檯面卡看資訊
 const recModal=document.getElementById('recModal');
 let recShowsCardInfo=false, _cardInfoCard=null;
@@ -2029,6 +2062,13 @@ document.getElementById('pRecBtn').addEventListener('click', ()=>openRecords('p'
 document.getElementById('eSlot').addEventListener('click', ()=>{ const s=document.getElementById('eSlot'); if(s.classList.contains('filled')&&G&&G.eShow) openCardInfo(G.eShow); });
 document.getElementById('pSlot').addEventListener('click', ()=>{ const s=document.getElementById('pSlot'); if(s.classList.contains('filled')&&G&&G.pShow) openCardInfo(G.pShow); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeRules(); closeRec(); } });
+// 手牌用鍵盤也選得到：Tab 走到那張、Enter 或空白鍵選，焦點接著跳到出牌鈕
+document.addEventListener('keydown', e => {
+  if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches?.('.handtile')) return;
+  e.preventDefault();
+  const uid = e.target.dataset.uid; e.target.click();
+  (document.querySelector('#tilePop.show .pp-act') || document.querySelector(`.handtile[data-uid="${uid}"]`))?.focus();
+});
 // 手牌橫向捲動 / 視窗縮放時，重新把出牌浮窗對準選取的卡
 document.getElementById('pHand').addEventListener('scroll', ()=>{ if(G&&G.sel&&!G.busy) positionTilePop(); }, {passive:true});
 window.addEventListener('resize', ()=>{ if(G&&G.sel&&!G.busy) positionTilePop(); });
