@@ -1,5 +1,18 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-25｜dip-vinyl-shop＋Firestore＋KV｜正式站 298 張封面換成對的（掛成別人或別張、單曲、豪華版、再版、側標實拍）
+
+- 店主看過左右對照頁（草稿站 `/play-lab/covers-next/`）後說：「全換上」。清單怎麼查出來的記在改版草稿 PR #670。
+- **清單 `batch-progress/genre-reps/cover-next.json`**：`from`→`to`，加上後端快取的舊值（要還原照它寫回去）。店主親選過的 43 筆不在裡面。
+- **寫了哪些**
+  - Firestore `card_catalog.coverUrl` 298 筆：現值跟 `from` 一模一樣才寫，寫後回讀，其他欄位沒動。
+  - KV 226 鍵：`cover6` 215、`bc2` 11，只換 `imageUrl`（與 `coverSource`），連結欄位原封不動，沒有的鍵不新增。
+  - 頻率光譜小表 294 張（4 張本來就是新的）、保護名單 `fly-site-cover.json` 加 129、抽卡動畫封面池 16 張、遊戲精選池 50 張＋核心卡 1 張（生活向上委員会，寫進 `cover-overrides`），`cards.js`／`cards-pool.js` `?v=115`。
+- **27 張放自己站上：`art/card-covers/<docId 的雜湊>.jpg`**（最長邊 1000、每張 200 KB 以內，網址寫 `https://dipvinyl.tw/art/card-covers/…`）。原圖在 archive.org 的 1–2 MB 封套掃描或唱片行、資料站，隨時可能不見；原本從哪裡抓的記在清單的 `src`。Landowska《Goldberg Variations》裁掉左邊書背。**這個資料夾不要改名、不要清**，資料庫直接指過來。
+- 遊戲烘焙的 `POOL-COVER-HOST` 名單加兩個主機：`cdn-images.dzcdn.net`、`dipvinyl.tw`（兩邊都准跨站讀圖）。Discogs 登記簿加 7 筆，當時不登入查不到發行欄位，標題與廠牌留空。
+- **還沒處理**：Melvin Sparks《Sparks!》、Ricardo Villalobos《Alcachofa》確定掛錯、找不到對的圖；另外 226 張（側標、內頁、實物照）找不到乾淨的正面，先留著。有幾張只找得到小圖（James Brown《Bring It On!》220 點，其他 300–400 點），片名、版本都對。
+- **驗證**：game-lab 四支檢查、`engine`、`shop` 測試過，精選池重烤一字不差；正式站逐張回讀見 PR。
+- 改版草稿（PR #670）併進這一批：星圖縮圖 298 張跟著換、對照頁 `/play-lab/covers-next/` 改寫成「已經換上」（`scripts/build-play-demo.mjs`）；三個星圖玩法與進出五個玩法的檢查重跑全過。正式站還是原本那版介面。
 ### 2026-12-25｜dip-vinyl-shop｜心情選歌、類型挑片、猜你喜歡：不再自動輪播，點了才放歌（PR #670，未上線）
 
 店主：「心情選歌 類型挑片 猜你喜歡 不要自動輪播歌曲好了 玩家點擊時再播放就好」。**這一筆取代 2026-12-24 那幾筆寫的「每一格輪流亮、輪流唱」。**
