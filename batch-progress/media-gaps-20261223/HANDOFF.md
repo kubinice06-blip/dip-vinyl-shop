@@ -8,7 +8,8 @@
 - 缺口剩 **4,063 張**（22,302 張卡；盤點基準 12-23）。下一波編號 **w75**。
 - 缺口卡都用網路搜尋逐張找過一輪了（ws-001～053），再派代理重搜產出會更低；接下來靠每天的 API 額度（做法見下一段）。
 - 寫入前先列「自動命中、年份差 3 年以上」的卡看曲目（12-25 靠這個抓到 6 張掛錯，見 `rulings.md`）。
-- 等店主：「張璐」《繁星點點》是不是「張露」；`sp-fix-dead.mjs sp-w1-zero-markets.json` 要不要跑（167 個舊 ID，會刪部分 KV 鍵）。
+- 「張璐」《繁星點點》名字是對的，**不要改成張露**（串流平台掛錯，見 `rulings.md` 最後一節）。
+- `sp-fix-dead.mjs sp-w1-zero-markets.json` 12-25 已跑完，不用再跑。
 
 ## 12-25 上午更新
 
@@ -176,7 +177,7 @@
   - 可以先用 `node sp-search.mjs --budget=0` 看待查數，這樣不會打 Spotify，也不會寫檔。
 
 ## 待辦（需要店主的）
-- **sp-fix-dead**：w1 的 167 條舊 Spotify ID 修正（換現行版 97、還原 2、刪新建鍵 7、轉連結保留 61）。含 KV 刪鍵，被自動模式擋下，要店主核可：
+- **sp-fix-dead（12-25 已跑完，下面是舊記錄）**：w1 的 167 條舊 Spotify ID 修正（換現行版 97、還原 2、刪新建鍵 7、轉連結保留 61）。含 KV 刪鍵，被自動模式擋下，要店主核可：
   `node sp-fix-dead.mjs sp-w1-zero-markets.json`（`--dry` 可先看；`sp-fix-dead-log.json` 記每個鍵的現值，可還原）。
 - **Worker 部署**：dip-vinyl-worker PR #4～#6 已合併、還沒部署（#6＝Spotify 搜尋吃到 429 就記鎖、鎖住期間不再打）。本機 `npx wrangler deploy`。
 - **Worker 覆核層的缺口（雲端不能部署 Worker）**：`/cover` 的 MusicBrainz 覆核拿卡片原名查 MB，CJK 藝人名對不到 MB 的羅馬字掛名就覆核不到，

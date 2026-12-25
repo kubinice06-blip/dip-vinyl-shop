@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-25｜dip-vinyl-shop＋KV｜清掉 167 個 Spotify 舊編號；「張璐」確認不改名
+
+- 店主同意清理舊編號。KV：96 張換成台灣能播的現行版、2 張還原、7 張刪掉重建、61 張不動、1 張先前已換好。
+- 7 張重建的：2 張找到新版（Jill Scott、Ana Moura），5 張沒有連結、保留封面（Lunatic、竹内まりや《Beginning》、Godspeed You! Black Emperor 三張）。
+- 跑之前先修了腳本：舊版一次讀超過 100 個鍵會讀成空值，照跑會把封面洗掉。
+- **「張璐」《繁星點點》名字是對的，不改成「張露」**：1977 年台灣環球 LP 封面就印「張璐」，掛錯的是串流平台（2026-11-17 已查清）。前兩筆寫的「疑似誤字」作廢。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`sp-fix-dead.mjs`、`sp-fix-dead-before-20261225.json`、`kv-fix-20261225-deadcovers.json`、`rulings.md`、`HANDOFF.md`）。網站程式沒有改動。
+- **驗證**：KV 讀回 167／167 正確；補回封面的 4 張讀回一致。
+
 ### 2026-12-25｜dip-vinyl-shop＋KV｜下午再補 1,229 張 Spotify 連結（缺口剩 4,063 張）
 
 - 店主：「繼續把連結補齊」。
