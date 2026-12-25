@@ -455,7 +455,7 @@
 .fly-plate b{font-size:20px;line-height:22px;color:#fff3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fly-plate .s{font-size:12px;line-height:14px;color:var(--cc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fly-plate .s i{font-style:normal;color:#8d9478}.fly-plate .s em{font-style:normal;color:#e9e2c8}
-.fly-plate p{margin-top:3px;font-size:16px;line-height:20px;color:#e9e2c8;min-height:20px;text-wrap:balance;opacity:0}
+.fly-plate p{margin-top:3px;font-size:16px;line-height:20px;color:#f1ebd6;min-height:20px;text-wrap:balance;opacity:0;font-family:var(--read,var(--pix))}
 .fly-plate.on p{opacity:1}.fly-plate p{background:none}.fly-plate p span{background:#060609;padding:2px 0;box-shadow:6px 0 #060609,-6px 0 #060609;-webkit-box-decoration-break:clone;box-decoration-break:clone}.fly-plate p:empty,.tune-stage .tune-hint:empty{visibility:hidden}.fly-plate p u{visibility:hidden;text-decoration:none}.fly-plate p i{position:absolute;width:8px;height:16px;margin:2px 0 0 1px;background:#ffd166}
 @media (min-resolution:1.9dppx) and (max-resolution:2.1dppx){.fly-plate b{font-size:18px}}
 @container (max-height:262px){.fly-plate b{font-size:16px;line-height:18px}.fly-plate p{margin-top:0}}
@@ -1581,7 +1581,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
   const GEN = Object.fromEntries([['rock', '搖滾'], ['jazz', '爵士'], ['electronic', '電子'], ['pop', '流行'], ['soul', '靈魂'], ['folk', '民謠'], ['hiphop', '嘻哈'], ['world', '世界'], ['classical', '古典'], ['blues', '藍調'], ['soundtrack', '原聲'], ['metal', '金屬'], ['ambient', '氛圍'], ['punk', '龐克'], ['experimental', '實驗']]);
   // 停穩之後：介紹的第一句（站上每張都有），一個字一個字打出來
   // 介紹排成兩行時，在標點處換行（量實際字寬；兩邊都放得下、又最接近一半的那個標點）
-  let wcv = null; const wid = (t, px) => { wcv = wcv || document.createElement('canvas').getContext('2d'); wcv.font = `${px || parseFloat(getComputedStyle(el.ph).fontSize) || 16}px 'Cubic 11','Space Mono',monospace`; return wcv.measureText(t).width; };
+  let wcv = null; const wid = (t, px) => { wcv = wcv || document.createElement('canvas').getContext('2d'); if (px) wcv.font = `${px}px 'Cubic 11','Space Mono',monospace`; else { const f = getComputedStyle(el.ph); wcv.font = `${parseFloat(f.fontSize) || 16}px ${f.fontFamily}`; } return wcv.measureText(t).width; };
   function lineCut(s) {
     const max = Math.min(372, VW.W * .96) - 13, all = wid(s.join('')); if (all <= max) return -1; let best = -1, bd = Infinity, deep = 0;   // deep：書名號、引號還沒關，不在裡面切
     for (let i = 1; i < s.length - 3; i++) {
