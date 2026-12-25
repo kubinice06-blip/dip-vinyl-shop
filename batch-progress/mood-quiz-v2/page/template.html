@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>心情選歌新版試玩</title>
-<meta name="claude:search" content="五題的心理測驗小遊戲，憑直覺選，選完依心情抽一張牌，牌面是唱片封面，照你選的答案解讀，講出你心裡那句話。往下是舊版哪裡不好、新版怎麼改，還有全部題目跟解讀可以標。黑底星空、像素字、奶油色牌框。">
+<meta name="claude:search" content="五題的心理測驗小遊戲，憑直覺選，選完依心情抽一張牌，牌面是唱片封面，照你選的答案解讀，講出你心裡那句話。往下是照店主標的改過的句子、新題目，還有全部題目跟解讀可以標。黑底星空、像素字、奶油色牌框。">
 <style>
 @font-face{font-family:'Cubic 11';src:url(px.woff2) format('woff2');font-display:swap}
 :root{color-scheme:dark;--bg:#060609;--ink:#e9e2c8;--dim:#b5ab8a;--line:#5f5439;--low:#17151b;--hot:#ffd166;--dark:#17130a;--px:'Cubic 11','PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;--sans:'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif}
@@ -72,11 +72,18 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 /* 下面 */
 .band{padding:clamp(40px,7vw,72px) max(16px,calc((100vw - 980px)/2))}
 .band h2{font:400 clamp(28px,7vw,40px)/1.2 var(--px);text-wrap:balance}
-#bad{background:#e9e2c8;color:var(--dark)}
-#bad ul{list-style:none;margin-top:24px;display:grid;gap:22px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
-#bad li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline}
-#bad i{font:400 15px/1.6 var(--px);color:#7a6a3a}
-#bad b{font:400 19px/1.5 var(--px)}
+#fix{background:#e9e2c8;color:var(--dark)}
+#fix>p{margin-top:10px}
+#fix h3{color:var(--dark)}
+#fix>h3{margin-top:36px;font:400 24px/1.3 var(--px)}
+#fix .list li{border-color:#cfc5a2}
+#fix .list b{color:#8a3d00}
+#fix .was{margin-top:10px;font-size:14px;line-height:1.5;color:#66592f}
+#fix .was+.row{margin-top:4px}
+#fix .was+.row .o{font-size:17px}
+#fix .flag{color:#66592f}
+#fix .flag[aria-pressed=true]{color:#8a3d00}
+#fix button:focus-visible{outline-color:#8a3d00}
 #all details{border-top:2px solid var(--line);margin-top:18px}
 summary{min-height:58px;display:flex;align-items:center;gap:10px;cursor:pointer;font:400 20px/1.4 var(--px);color:#fff3c8;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -89,6 +96,10 @@ summary::before{content:'＋';color:var(--hot)}
 .list h3{font:400 18px/1.4 var(--px);color:#fff3c8}
 .list p{font-size:15px}
 .list .o{margin-top:8px}
+.list .flag{justify-self:start;min-width:66px;text-align:left}
+.list .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;margin-top:8px}
+.list .row .o{margin-top:0}
+.list .row .flag{margin-top:-8px;text-align:right}
 #bar{position:sticky;bottom:0;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px max(16px,calc((100vw - 980px)/2));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--low);border-top:2px solid var(--line);font-size:14px;line-height:1.4}
 #bar button{flex:none;min-height:46px;padding:0 18px;background:var(--hot);color:var(--dark);font:400 17px/1 var(--px)}
 textarea{position:fixed;inset:16px 16px 90px;z-index:9;padding:12px;font:16px/1.5 var(--sans);color:var(--ink);background:#0d0c11;border:2px solid var(--hot)}
@@ -134,10 +145,15 @@ textarea{position:fixed;inset:16px 16px 90px;z-index:9;padding:12px;font:16px/1.
   </div>
 </section>
 
-<section class="band" id="bad"><h2>舊的哪裡不好，新的怎麼改</h2><ul id="bads"></ul></section>
+<section class="band" id="fix">
+  <h2>你標的 36 個，都換了</h2>
+  <p>__NF__ 句重寫，__ND__ 題拿掉，補了 __NA__ 題新的。還是不像你的，再按一次。</p>
+  <h3>重寫的</h3><ul class="list" id="lf"></ul>
+  <h3>新的題目</h3><ul class="list" id="ln"></ul>
+</section>
 
 <section class="band" id="all">
-  <h2>看到不像你的就標</h2>
+  <h2>全部的句子</h2>
   <details><summary>題目跟每個選項的解讀，__NQ__ 題</summary><ul class="list" id="lq"></ul></details>
   <details><summary>心裡那句跟點破那句，__NS__ 句</summary><ul class="list" id="ls"></ul></details>
   <details><summary>牌，__NC__ 張</summary><ul class="list" id="la"></ul></details>
@@ -153,7 +169,8 @@ const M = D.moods, shuf = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0
 
 /*ENGINE*/
 const E = makeEngine(D);
-let asked = store.get('mt-asked', []), usedC = store.get('mt-used', []), recent = store.get('mt-say', []);
+/* 第一次打開先抽改過的題目：沒動過的當作剛問過 */
+let asked = store.get('mt-asked2', D.q.map((_, i) => i).filter(i => !D.fix.old[D.q[i].id] && !D.fix.add.includes(D.q[i].id))), usedC = store.get('mt-used2', []), recent = store.get('mt-say2', []);
 
 /* ── 牌背：一張唱片，上面五顆星，答一題亮一顆 ── */
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), STAR = [[13, 31], [23, 19], [36, 14], [49, 19], [59, 31]];
@@ -179,15 +196,15 @@ const show = id => { for (const k of ['ask1', 'deal', 'res']) $(k).hidden = k !=
 function ask() { const q = D.q[cur]; busy = false; $('step').textContent = `${A.length + 1} / 5`; $('back').hidden = !A.length; $('q').textContent = q.q; $('opts').innerHTML = shuf(q.o.map((t, i) => `<button type="button" data-o="${i}">${esc(t)}</button>`)).join(''); back($('one').firstElementChild, lit()); show('ask1'); }
 function start() { A = []; trail = []; R = got = null; cur = E.next(A, asked); ask(); }
 function deal() {
-  R = E.read(A, recent); recent = [...recent, R.id].slice(-6); store.set('mt-say', recent); const all = D.cards.filter(c => c.m === (R.flat ? 'balance' : M[R.m].id)), fresh = shuf(all.filter(c => !usedC.includes(c.i))), old = shuf(all.filter(c => usedC.includes(c.i))); hand = [...fresh, ...old].slice(0, 3); hand = shuf(hand);
+  R = E.read(A, recent); recent = [...recent, R.id].slice(-6); store.set('mt-say2', recent); const all = D.cards.filter(c => c.m === (R.flat ? 'balance' : M[R.m].id)), fresh = shuf(all.filter(c => !usedC.includes(c.i))), old = shuf(all.filter(c => usedC.includes(c.i))); hand = [...fresh, ...old].slice(0, 3); hand = shuf(hand);
   $('step').textContent = ''; $('three').innerHTML = hand.map((_, i) => `<button type="button" data-n="${i}" aria-label="第 ${i + 1} 張牌"><canvas class="back" width="72" height="100"></canvas></button>`).join(''); for (const c of $('three').querySelectorAll('canvas')) back(c, lit()); busy = false; show('deal');
 }
 const told = x => `${x.but || ''}<b>${esc(x.a)}</b>${esc(x.b)}`;
 function read(c) {
-  got = c; usedC = [...usedC.filter(i => i !== c.i), c.i].slice(-Math.floor(D.cards.length * .6)); store.set('mt-used', usedC);
+  got = c; usedC = [...usedC.filter(i => i !== c.i), c.i].slice(-Math.floor(D.cards.length * .6)); store.set('mt-used2', usedC);
   $('big').innerHTML = face(c); $('by').textContent = `${c.a}《${c.b}》`; $('mean').textContent = `「${R.say}」`; $('say').innerHTML = c.f ? esc(c.t) + R.seg.map(told).join('') + esc(R.claim) : esc(R.claim) + R.seg.map(told).join('') + esc(c.t); $('more').innerHTML = R.rest.map(x => `<li><small>${esc(x.q)}</small>${told(x)}</li>`).join(''); $('five').open = false; $('rest').hidden = true; $('other').hidden = hand.length < 2; flagOf(); show('res'); $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); scrollTo({ top: 0 });
 }
-$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); A.push([cur, +b.dataset.o]); trail.push(cur); asked = [...asked.filter(i => i !== cur), cur].slice(-24); store.set('mt-asked', asked); back($('one').firstElementChild, lit()); setTimeout(() => { if (A.length < 5) { cur = E.next(A, asked); ask(); } else deal(); }, 420); });
+$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); A.push([cur, +b.dataset.o]); trail.push(cur); asked = [...asked.filter(i => i !== cur), cur].slice(-24); store.set('mt-asked2', asked); back($('one').firstElementChild, lit()); setTimeout(() => { if (A.length < 5) { cur = E.next(A, asked); ask(); } else deal(); }, 420); });
 $('skip').onclick = () => { if (busy) return; asked = [...asked.filter(i => i !== cur), cur].slice(-24); cur = E.next(A, asked, cur); ask(); };
 $('back').onclick = () => { if (busy || !A.length) return; A.pop(); cur = trail.pop(); ask(); };
 $('three').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; for (const x of $('three').children) x.classList.add(x === b ? 'go' : 'no'); setTimeout(() => { busy = false; read(hand[+b.dataset.n]); }, 340); });
@@ -195,16 +212,17 @@ $('again').onclick = start;
 $('other').onclick = () => { $('rest').innerHTML = hand.filter(c => c !== got).map(c => face(c)).join(''); $('rest').hidden = false; $('other').hidden = true; };
 
 /* ── 標記：存在這支手機裡，按複製貼回對話 ── */
-let S = store.get('mt-marks', {});
+let S = store.get('mt-marks2', {});
 const SAY = Object.entries(D.say).flatMap(([k, L]) => L.map((t, i) => [k + '+' + (k === 'balance' ? i : M[i].id), t, D.claim[k][i]]));
 const name = { ...Object.fromEntries(D.cards.map(c => ['c' + c.i, `《${c.b}》${c.t}`])), ...Object.fromEntries(SAY.map(([k, t, u]) => ['s' + k, `「${t}」${u}`])), ...Object.fromEntries(D.q.flatMap(q => [['q' + q.id, `題目：${q.q}`], ...q.o.map((o, i) => ['o' + q.id + i, `${q.q}→${o}：${q.r[i][1]}`])])) };
 const btn = (id, t) => `<button type="button" class="flag" data-id="${id}" data-t="${t}" aria-pressed="${!!S[id]}">${S[id] ? '標起來了' : t}</button>`;
-const paint = () => { $('la').innerHTML = D.cards.map(c => `<li><img src="c/${c.i}.jpg" alt="" loading="lazy"><div><h3>${esc(c.a)}《${esc(c.b)}》</h3><p>${esc(c.t)}</p>${btn('c' + c.i, '不像我')}</div></li>`).join(''); $('ls').innerHTML = SAY.map(([k, t, u]) => `<li class="t"><h3>「${esc(t)}」</h3><p>${esc(u)}</p>${btn('s' + k, '不像我')}</li>`).join(''); $('lq').innerHTML = D.q.map(q => `<li class="t"><h3>${esc(q.q)}</h3>${btn('q' + q.id, '這題不要')}${q.o.map((o, i) => `<p class="o"><b>${esc(o)}</b><br>${esc(q.r[i][1])}</p>${btn('o' + q.id + i, '不像我')}`).join('')}</li>`).join(''); };
+const whole = q => `<li class="t"><h3>${esc(q.q)}</h3>${btn('q' + q.id, '這題不要')}${q.o.map((o, i) => `<div class="row"><p class="o"><b>${esc(o)}</b><br>${esc(q.r[i][1])}</p>${btn('o' + q.id + i, '不像我')}</div>`).join('')}</li>`;
+const redo = q => `<li class="t"><h3>${esc(q.q)}</h3>${Object.entries(D.fix.old[q.id]).map(([i, [o, b]]) => `<p class="was">原本：${esc(o)}　${esc(b)}</p><div class="row"><p class="o"><b>${esc(q.o[i])}</b><br>${esc(q.r[i][1])}</p>${btn('o' + q.id + i, '不像我')}</div>`).join('')}</li>`;
+const paint = () => { $('lf').innerHTML = D.q.filter(q => D.fix.old[q.id]).map(redo).join(''); $('ln').innerHTML = D.q.filter(q => D.fix.add.includes(q.id)).map(whole).join(''); $('la').innerHTML = D.cards.map(c => `<li><img src="c/${c.i}.jpg" alt="" loading="lazy"><div><h3>${esc(c.a)}《${esc(c.b)}》</h3><p>${esc(c.t)}</p>${btn('c' + c.i, '不像我')}</div></li>`).join(''); $('ls').innerHTML = SAY.map(([k, t, u]) => `<li class="t"><h3>「${esc(t)}」</h3><p>${esc(u)}</p>${btn('s' + k, '不像我')}</li>`).join(''); $('lq').innerHTML = D.q.map(whole).join(''); };
 const stat = () => { const n = Object.keys(S).length; $('bar').hidden = !n; $('stat').textContent = `標了 ${n} 個`; };
 const flagOf = () => { if (!got) return; const id = 's' + R.id; $('flag').dataset.id = id; $('flag').setAttribute('aria-pressed', String(!!S[id])); $('flag').textContent = S[id] ? '標起來了' : '這段不像我'; };
-document.addEventListener('click', e => { const b = e.target.closest('.flag'); if (!b) return; const id = b.dataset.id; if (S[id]) delete S[id]; else S[id] = 1; store.set('mt-marks', S); for (const x of document.querySelectorAll(`.list .flag[data-id="${CSS.escape(id)}"]`)) { x.setAttribute('aria-pressed', String(!!S[id])); x.textContent = S[id] ? '標起來了' : x.dataset.t; } flagOf(); stat(); });
+document.addEventListener('click', e => { const b = e.target.closest('.flag'); if (!b) return; const id = b.dataset.id; if (S[id]) delete S[id]; else S[id] = 1; store.set('mt-marks2', S); for (const x of document.querySelectorAll(`.list .flag[data-id="${CSS.escape(id)}"]`)) { x.setAttribute('aria-pressed', String(!!S[id])); x.textContent = S[id] ? '標起來了' : x.dataset.t; } flagOf(); stat(); });
 $('copy').onclick = async () => { const t = ['心情選歌新版，這幾個不像我：', ...Object.keys(S).map(id => '・' + (name[id] || id))].join('\n'); try { await navigator.clipboard.writeText(t); $('stat').textContent = '複製好了，貼回對話就行'; } catch (e) { const a = document.createElement('textarea'); document.body.append(a); a.value = t; a.onblur = () => a.remove(); a.focus(); a.select(); $('stat').textContent = '全選複製，貼回對話'; } };
-$('bads').innerHTML = D.bads.map(b => `<li><i>舊</i><span>${esc(b[0])}</span><i>新</i><b>${esc(b[1])}</b></li>`).join('');
 const boot = () => { paint(); stat(); start(); };
 if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot();
 }
