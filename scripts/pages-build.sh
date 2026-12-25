@@ -8,7 +8,15 @@
 #
 # **排除清單是「排除法」不是「列舉法」**：預設全收，只拿掉明確屬於產線與備份的東西。
 # 這樣新增一個網站頁面不會因為忘了加進白名單而消失。
+#
+# **2026-12-23 起連內部文件與工具腳本也不進網站**：原本 PROJECT_MEMORY.md（2.3 MB 的工作筆記）、
+# 全部規劃文件、`scripts/`（24 MB）與 `.claude/` 都能從 dipvinyl.tw 直接下載。
+# 前台沒有任何一頁會讀 .md／.mjs／.py，整類拿掉；要新增給網站讀的檔請用 .js／.json。
+# `data/` 底下只拿掉前台沒有任何程式會讀的產線中間檔（逐檔 grep 過），`data/shop/print/` 是印刷檔，留著。
 set -euo pipefail
+
+# 店內唱片的卡面資料照最新的卡池、門市清單與後台現在的封面重組；連不上資料庫就沿用舊封面，做不出來就用 repo 裡那份
+node scripts/build-shop-cards.mjs --covers || echo "⚠ data/shop/cards.json 沒重組，沿用 repo 裡的"
 
 OUT=dist
 rm -rf "$OUT"
@@ -31,11 +39,57 @@ tar -c \
   --exclude='./questions.backup*.json' \
   --exclude='./firestore-backup-*.json' \
   --exclude='./kv-backup-*.json' \
+  --exclude=./scripts \
+  --exclude=./functions \
+  --exclude=./play-demo \
+  --exclude=./.claude \
+  --exclude=./.gitignore \
+  --exclude=./.assetsignore \
+  --exclude='*.md' \
+  --exclude='*.mjs' \
+  --exclude='*.py' \
+  --exclude='*.sh' \
+  --exclude='*.rules' \
+  --exclude='./GENRE_FIX_*.json' \
+  --exclude='./album_overrides-*.json' \
+  --exclude=./data/shop/research \
+  --exclude=./data/shop/notion-snapshot.json \
+  --exclude=./data/apple-audio-map-v1.json \
+  --exclude=./data/discogs-cover-registry.json \
+  --exclude=./data/discogs-verify-report.json \
+  --exclude='./data/release-years-*.json' \
+  --exclude=./data/years-pending-review.json \
+  --exclude=./data/year-overrides.json \
+  --exclude=./data/remaining-cards.json \
+  --exclude=./data/pool-removed.json \
+  --exclude=./data/short-artist-cards.json \
   . | tar -x -C "$OUT"
+
+# 試聽索引切成 64 小片：播放器一次只查一張，不必先下載整份（整份也留著，抓不到小片時退回它）
+node scripts/build-audio-shards.mjs "$OUT"
 
 # 頻率光譜獨立網址 /tune/：拿組好的首頁複製一份（加 <base>、換標題與分享預覽），蓋掉 repo 裡的轉址頁；
 # 順便把星圖的小表（封面縮圖、試聽網址、介紹第一句）切到 tune/t/（做不出來只印一行，星圖會自己去查，慢一點）
 node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
+
+# 類型挑片星圖版的代表唱片：照當天的卡池重做（下架的、沒試聽的先拿掉）；要用到上面切好的小表。做不出來就沿用 repo 裡那份
+node scripts/build-genre-reps.mjs "$OUT" || echo "⚠ data/genre-reps.json 沒重做，沿用 repo 裡的"
+# 猜你喜歡星圖版認得的藝人名單，同上
+node scripts/build-guess-names.mjs "$OUT" || echo "⚠ data/guess-names.json 沒重做，沿用 repo 裡的"
+
+# 首頁與店內挖寶頁 /records/ 的標題、分享預覽（要排在上面兩頁之後，理由寫在那支裡）
+node scripts/build-home-meta.mjs "$OUT"
+
+# 試玩頁 /play-lab/（類型挑片、猜你喜歡、心情選歌改過的樣子，評估用）：只有分支預覽才組，正式站（main）不會有
+if [ -n "${CF_PAGES_BRANCH:-}" ] && [ "$CF_PAGES_BRANCH" != "main" ]; then node scripts/build-play-demo.mjs "$OUT"; fi
+
+# 分支預覽：線上的後端還沒放行預覽網域，直接問會被瀏覽器擋掉（介紹、串流連結、部分封面全空）。
+# 預覽版改問同網域的 /w/，由 functions/w/[[path]].js 代轉；正式站（main）不走這裡，仍直接問後端。
+if [ -n "${CF_PAGES_BRANCH:-}" ] && [ "$CF_PAGES_BRANCH" != "main" ]; then
+  grep -rlaF --include='*.html' --include='*.js' 'https://dip-vinyl-worker.kubinice06.workers.dev' "$OUT" \
+    | while read -r f; do sed -i 's#https://dip-vinyl-worker\.kubinice06\.workers\.dev#/w#g' "$f"; done
+  echo "✓ 分支預覽：後端改走 /w/ 代轉"
+fi
 
 # 守門一：Pages 的單檔上限。與其讓 wrangler 丟一行看不懂的錯，不如在這裡講清楚是哪個檔。
 BIG=$(find "$OUT" -type f -size +25M -printf '%p (%s bytes)\n' || true)
@@ -47,9 +101,12 @@ if [ -n "$BIG" ]; then
 fi
 
 # 守門二：網站的必要檔案一個都不能少。少了任何一個就是排除清單寫錯了，當場擋下來。
-MUST="index.html tune/index.html manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
-seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-tune.js tune-lab/index.html
-data/apple-audio-runtime-v1.json data/artist-intros/manifest.json"
+MUST="index.html records/index.html tune/index.html site.css dip-pixel.css tune/cubic11/Cubic_11.woff2 tune/cubic11/dip-px.woff2 tune/cubic11/dip-px-kr.woff2 fonts/space-mono.css fonts/space-mono-400.woff2 dip-nav.css dip-nav.js dip-cover.js dip-shop.js sitemap.xml robots.txt og-home.png og-records.png og-pvp.png og-map.png
+data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
+ manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
+seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-sky.js dip-sky-play.js dip-tune.js tune-lab/index.html
+genre-tree.json card-subgenres.json data/genre-reps.json data/guess-names.json
+data/apple-audio-runtime-v1.json data/apple-audio-runtime/0.json data/artist-intros/manifest.json"
 for f in $MUST; do
   if [ ! -f "$OUT/$f" ]; then
     echo "✘ dist 缺少必要檔案：$f —— 排除清單寫得太寬了"

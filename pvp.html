@@ -4,24 +4,29 @@
   <meta charset="UTF-8"/>
   <link rel="icon" type="image/png" href="/favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>品味生死鬥 · dip</title>
+  <title>品味生死鬥 — dip vinyl shop</title>
+  <meta name="description" content="用你手邊的專輯，一決高下。單場對決、無止盡品味試煉，新來的先由老闆帶打兩場。">
+  <link rel="canonical" href="https://dipvinyl.tw/pvp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="品味生死鬥">
+  <meta property="og:description" content="用你手邊的專輯，一決高下。單場對決、無止盡品味試煉。">
+  <meta property="og:url" content="https://dipvinyl.tw/pvp">
+  <meta property="og:image" content="https://dipvinyl.tw/og-pvp.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#111111">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/space-mono.css?v=1">
+  <link rel="stylesheet" href="dip-nav.css?v=1">
   <style>
   /* iOS 的 <button> 預設字色是系統藍，沒明寫 color 的按鈕在 iPhone 上會整片變藍 */
   button { color: inherit; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --black: #111; --gray: #888; --line: #ddd; --bg: #fff; --mono: 'Space Mono', monospace; }
-    body { background: var(--bg); color: var(--black); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; min-height: 100dvh; display: flex; flex-direction: column; }
-    .topbar { display: flex; align-items: center; border-bottom: 1px solid var(--line); padding: 0 20px; height: 40px; flex-shrink: 0; }
-    .topbar a { color: var(--black); text-decoration: none; font-size: 11px; letter-spacing: 0.08em; }
-    .topbar a:hover { color: var(--gray); }
+    :root { --black: #111; --gray: #5f5f5f; --line: #ddd; --bg: #fff; --mono: 'Space Mono', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', monospace; }
+    body { background: var(--bg); color: var(--black); font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em; min-height: 100dvh; display: flex; flex-direction: column; }
     .hero { text-align: center; padding: 40px 20px 24px; }
     .hero-title { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; }
-    .hero-beta { display: inline-block; margin-left: 8px; font-size: 8px; font-weight: 700; letter-spacing: 0.16em; vertical-align: 4px; border: 1px solid currentColor; padding: 1px 5px; border-radius: 2px; animation: betaBlink 2.4s ease-in-out infinite; }
+    .hero-beta { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; vertical-align: 4px; border: 1px solid currentColor; padding: 1px 5px; border-radius: 2px; animation: betaBlink 2.4s ease-in-out infinite; }
     @keyframes betaBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .hero-sub { margin-top: 12px; font-size: 10px; color: var(--gray); letter-spacing: 0.05em; line-height: 1.7; }
+    .hero-sub { margin-top: 12px; font-size: 14px; color: var(--gray); letter-spacing: 0.05em; line-height: 1.7; }
     .cards { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
     .card {
       position: relative; border-bottom: 1px solid var(--line); padding: 32px 44px; cursor: pointer;
@@ -30,7 +35,7 @@
       border-left: none; border-right: none; border-top: none; font-family: var(--mono); text-decoration: none; color: var(--black);
     }
     .card-name { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 6px; }
-    .card-desc { font-size: 10px; color: var(--gray); letter-spacing: 0.05em; line-height: 1.6; }
+    .card-desc { font-size: 13px; color: var(--gray); letter-spacing: 0.05em; line-height: 1.6; }
     .card-arrow { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 18px; flex-shrink: 0; }
     .card:active { background: #111; color: #fff; }
     .card:active .card-desc { color: #bbb; }
@@ -43,9 +48,9 @@
     .hero-char { margin-top: 16px; display: flex; justify-content: center; }
     .hero-char-card { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--black); padding: 6px 12px 6px 8px; text-decoration: none; color: var(--black); background: #fff; }
     .hero-char-card svg { display: block; }
-    .hero-char-card .hcn { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
-    .hero-char-card .hcp { font-size: 9px; color: #b8860b; border: 1px solid #b8860b; padding: 1px 6px; letter-spacing: 0.06em; }
-    .hero-char-card .hce { font-size: 10px; color: var(--gray); }
+    .hero-char-card .hcn { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; }
+    .hero-char-card .hcp { font-size: 12px; color: #b8860b; border: 1px solid #b8860b; padding: 1px 6px; letter-spacing: 0.06em; }
+    .hero-char-card .hce { font-size: 13px; color: var(--gray); }
     .hero-char-card:hover { background: #111; color: #fff; }
 
     /* ── 第一列：音樂地圖收合條，點開才展開完整地圖 ── */
@@ -59,9 +64,9 @@
     /* 縮圖貼著文字左側、箭頭釘在右側，兩者都脫離排版流，文字維持對齊整列正中央 */
     .mapbar-thumb { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); width: 36px; height: 36px; }
     .mapbar-text { position: relative; min-width: 0; max-width: calc(100% - 56px); }
-    .mapbar-title { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
-    .mapbar-stat { display: block; margin-top: 4px; font-size: 9px; color: var(--gray); letter-spacing: 0.04em; line-height: 1.5; }
-    .mapbar-chev { position: absolute; right: 20px; top: 32px; transform: translateY(-50%); font-size: 10px; color: var(--gray); transition: transform 0.2s; }
+    .mapbar-title { display: block; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; }
+    .mapbar-stat { display: block; margin-top: 4px; font-size: 12px; color: var(--gray); letter-spacing: 0.04em; line-height: 1.5; }
+    .mapbar-chev { position: absolute; right: 20px; top: 32px; transform: translateY(-50%); font-size: 12px; color: var(--gray); transition: transform 0.2s; }
     .maprow.open .mapbar-chev { transform: translateY(-50%) rotate(180deg); }
     .mapbar-panel { display: none; }
     .maprow.open .mapbar-panel { display: block; }
@@ -69,12 +74,26 @@
     /* 標題與張數已在收合條上，面板內不重複 */
     .mapbar-panel .music-map-head { display: none; }
     .mapbar-panel .music-map { padding-top: 4px; }
+    .map-login { display: block; width: 100%; min-height: 48px; margin: 4px 0 12px; background: #111; color: #fff; border: 0; font-family: var(--mono); font-size: 14px; cursor: pointer; }
+    .map-login[hidden] { display: none; }
+    /* 手機橫放：標題區壓扁，對戰入口第一屏就按得到 */
+    @media (max-height: 480px) {
+      .hero { padding: 12px 20px 10px; }
+      .hero-sub { margin-top: 2px; }
+      .hero-sub br { display: none; }
+      .hero-char { margin-top: 8px; }
+      .mapbar-toggle { min-height: 48px; padding: 4px 44px; }
+      .mapbar-chev { top: 24px; }
+      .card { padding: 14px 44px; }
+    }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }   /* 手機開了「減少動態」就不閃不動 */
   </style>
 </head>
 <body>
-  <div class="topbar"><a href="index.html">↩ 回主頁</a></div>
+  <script src="dip-nav.js?v=2"></script><script>DipNav.mount('pvp')</script>
+  <main style="display:contents">
   <div class="hero">
-    <div class="hero-title">品味生死鬥<span class="hero-beta">BETA</span></div>
+    <h1 class="hero-title">品味生死鬥<span class="hero-beta">BETA</span></h1>
     <div class="hero-sub">用你手邊的專輯，一決高下。<br>選一種玩法開打。</div>
     <div class="hero-char" id="heroChar"></div>
   </div>
@@ -88,7 +107,7 @@
         </span>
         <span class="mapbar-chev">▼</span>
       </button>
-      <div class="mapbar-panel" id="mapPanel"><div class="map-entry"><div id="pvpMusicMap"></div></div></div>
+      <div class="mapbar-panel" id="mapPanel"><div class="map-entry"><button type="button" class="map-login" id="mapLogin" hidden>註冊 / 登入</button><div id="pvpMusicMap"></div></div></div>
     </div>
     <a class="card" href="battle.html">
       <div>
@@ -99,7 +118,7 @@
     </a>
     <a class="card" href="roguelike.html">
       <div>
-        <div class="card-name">無盡品味試煉</div>
+        <div class="card-name">無止盡品味試煉</div>
         <div class="card-desc">你的品味禁得起考驗？</div>
       </div>
       <span class="card-arrow">→</span>
@@ -112,6 +131,7 @@
       <span class="card-arrow">→</span>
     </a>
   </div>
+  </main>
   <script src="dip-character.js?v=2"></script>
   <script>
     // 第一次來品味生死鬥（還沒有角色）→ 先去唱片行的序章捏角色；有角色就在標題下顯示他
@@ -122,11 +142,11 @@
       el.innerHTML = `<a class="hero-char-card" href="roguelike.html?char=1" title="改名字／造型">${DipChar.avatarSVG(ch.avatar, 36)}<span class="hcn">${DipChar.esc(ch.name||'黑膠玩家')}</span><span class="hcp">${DipChar.profileName(ch.profile)}</span><span class="hce">✏️</span></a>`;
     })();
   </script>
-  <script src="music-map-widget.js?v=13"></script>
+  <script src="music-map-widget.js?v=14"></script>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
     import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
-    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+    import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
     const app = initializeApp({ apiKey:'AIzaSyBpR5XKKHwT_eQoShtBPtFNRXz4ymzPWQg', authDomain:'price-manager-e8846.firebaseapp.com', projectId:'price-manager-e8846', storageBucket:'price-manager-e8846.firebasestorage.app', messagingSenderId:'570133498387', appId:'1:570133498387:web:8835b8d2373797e91d0de6' });
     const db = getFirestore(app), auth = getAuth(app);
     const map = DipMusicMap.mount(document.getElementById('pvpMusicMap'), { compact:true });
@@ -147,7 +167,10 @@
         || (s.top.length ? `${head} · 主路徑 ${s.top.map(g => g.zh).join(' / ')}` : `${head} · 尚無路徑`);
     }
 
+    const login = document.getElementById('mapLogin');
+    login.addEventListener('click', () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { document.getElementById('mapStat').textContent = DipChar.loginFail(e) || '登入後顯示你的永久收藏地圖'; }));
     onAuthStateChanged(auth, async user => {
+      login.hidden = !!user;
       if (!user) { const e = DipMusicMap.empty(); paint(e, '登入後顯示你的永久收藏地圖'); return map.update(e, '登入後會在這裡顯示你的永久收藏地圖。'); }
       try {
         const profile = (await getDoc(doc(db, 'users', user.uid))).data();

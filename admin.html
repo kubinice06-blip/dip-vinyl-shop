@@ -507,6 +507,7 @@
               <option value="Used">Used（二手）</option>
               <option value="New">New（全新）</option>
             </select>
+            <div style="font-size:10px;color:var(--gray);margin-top:6px;line-height:1.7;">新版網站不分 Used／New，這一欄不影響前台。</div>
           </div>
         </div>
         <div class="field-row">
@@ -601,6 +602,7 @@
 
       <div class="section">
         <div class="section-label">商品描述</div>
+        <div style="font-size:10px;color:var(--gray);margin-bottom:10px;line-height:1.8;">這張如果也在書店的清單裡，前台顯示的是「實體店庫存」那邊的介紹，要改請到那裡改。</div>
         <div class="field">
           <textarea id="descInput" placeholder="輸入商品描述…" style="width:100%;border:1px solid var(--line);padding:9px 10px;font-family:var(--mono);font-size:11px;outline:none;background:#fff;resize:vertical;min-height:80px;line-height:1.6;"></textarea>
           <div style="margin-top:8px;display:flex;align-items:center;gap:10px;">
@@ -612,7 +614,7 @@
 
       <div class="section">
         <div class="section-label">NEW 標籤</div>
-        <div style="font-size:10px;color:var(--gray);margin-bottom:10px;line-height:1.8;">開：強制顯示　關：強制隱藏　自動：7天內自動顯示</div>
+        <div style="font-size:10px;color:var(--gray);margin-bottom:10px;line-height:1.8;">開：強制顯示　關：強制隱藏　自動：7天內自動顯示<br>新版網站寫成「新到」，出現在店內挖寶那張唱片的下面（可以線上訂的才有）。</div>
         <div class="quick-btns">
           <button class="quick-btn" id="badgeOn">開</button>
           <button class="quick-btn" id="badgeOff">關</button>
@@ -749,7 +751,7 @@
       </div>
       <div class="section">
         <div class="section-label">拖曳調整商品順序</div>
-        <p style="font-size:10px;color:var(--gray);margin-bottom:12px;line-height:1.8;">拖曳調整後按「儲存順序」。</p>
+        <p style="font-size:10px;color:var(--gray);margin-bottom:12px;line-height:1.8;">店內挖寶每次打開都重新洗牌，這裡排的順序不影響前台。<br>拖曳調整後按「儲存順序」。</p>
         <div id="sortList" style="border:1px solid var(--line);min-height:100px;"></div>
         <button class="btn-save" id="btnSaveSort" style="margin-top:12px;">儲存順序</button>
         <div class="msg" id="sortMsgBox"></div>
@@ -831,6 +833,7 @@
       <div class="subpanel" id="sub-archive">
       <div class="section">
         <div class="section-label">新增 Digital Archive</div>
+        <p style="font-size:12px;color:var(--gray);margin-bottom:14px;line-height:1.8;">新版網站的導覽沒有 Digital Archive，這裡的影片前台目前不會顯示；資料都還在。</p>
         <div class="field">
           <label>YouTube 連結</label>
           <input type="text" id="archiveUrl" placeholder="https://www.youtube.com/watch?v=...">
@@ -888,7 +891,7 @@
         <div class="section-label" style="margin-bottom:16px;">心情選歌模式</div>
         <div style="display:flex;border:1px solid var(--black);max-width:280px;">
           <button id="mqOfflineBtn" style="flex:1;padding:10px 0;border:none;font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;">離線版</button>
-          <button id="mqOnlineBtn" style="flex:1;padding:10px 0;border:none;border-left:1px solid var(--black);font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;">AI 版（舊）</button>
+          <button id="mqOnlineBtn" style="flex:1;padding:10px 0;border:none;border-left:1px solid var(--black);font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;cursor:not-allowed;" disabled>AI 版（舊）</button>
         </div>
         <div id="mqDesc" style="font-size:10px;color:var(--gray);margin-top:10px;line-height:1.9;">讀取中…</div>
         <div id="mqSaved" style="font-size:10px;color:var(--gray);margin-top:6px;"></div>
@@ -935,7 +938,7 @@
       <!-- 首頁 Banner（併入設定分頁） -->
       <div class="section" style="margin-top:40px;">
         <div class="section-label">首頁 Banner 圖片</div>
-        <p style="font-size:10px;color:var(--gray);margin-bottom:16px;line-height:1.8;">上傳後將顯示於首頁頂部 Banner 區域，取代預設 Logo 圖。建議使用寬幅圖片（16:9 或更寬）。</p>
+        <p style="font-size:10px;color:var(--gray);margin-bottom:16px;line-height:1.8;">新版首頁沒有橫幅了，這裡上傳的圖目前不會顯示。</p>
 
         <!-- 目前 Banner -->
         <div id="bannerCurrentWrap" style="display:none;margin-bottom:20px;">
@@ -1369,7 +1372,7 @@
   onAuthStateChanged(auth, (user) => {
     if (user && user.email === ADMIN_EMAIL) {
       lockEl.classList.add('hidden');
-      loadItems();                                 // 登入之後才讀整份商品清單
+      loadItems();                                 // 登入之後才讀：沒登入時資料庫不給讀整份清單
     } else {
       lockEl.classList.remove('hidden');
       if (user) {  // 登入了但不是管理員
@@ -2041,7 +2044,9 @@ ${discogs ? '- Discogs：' + discogs : ''}
         document.getElementById('newName').value   = selectedImportItem.name    || '';
         document.getElementById('newArtist').value = selectedImportItem.artist  || '';
         document.getElementById('newYear').value   = selectedImportItem.year    || '';
-        document.getElementById('newPrice').value  = selectedImportItem.customPrice || selectedImportItem.basePrice || '';
+        document.getElementById('newPrice').value  = selectedImportItem.customPrice || (selectedImportItem.baseCurrency === 'TWD' && selectedImportItem.basePrice) || '';
+        // 庫存只記外幣時不能直接帶進台幣欄（會標成同數字的台幣），改在格子裡提醒
+        document.getElementById('newPrice').placeholder = !document.getElementById('newPrice').value && selectedImportItem.basePrice ? '庫存記的是 ' + (selectedImportItem.baseCurrency || '外幣') + ' ' + Number(selectedImportItem.basePrice).toLocaleString() + '，請填台幣' : '0';
       });
     });
   }
@@ -3174,7 +3179,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
       document.getElementById('bannerCurrentImg').src = urlToSave;
       document.getElementById('bannerCurrentWrap').style.display = 'block';
       msgEl.className = 'msg success show';
-      msgEl.textContent = '✓ Banner 已儲存！前台將立即生效。';
+      msgEl.textContent = '✓ 已儲存。新版首頁沒有橫幅，前台目前不會顯示。';
       btn.disabled = false;
     } catch(e) {
       msgEl.className = 'msg error show';
@@ -3197,7 +3202,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
       document.getElementById('bannerHeightMobile').value = '80';
       document.getElementById('btnSaveBanner').disabled = true;
       msgEl.className = 'msg success show';
-      msgEl.textContent = '✓ Banner 已移除，前台恢復顯示 Logo。';
+      msgEl.textContent = '✓ 已移除。';
     } catch(e) {
       msgEl.className = 'msg error show';
       msgEl.textContent = '移除失敗：' + e.message;
@@ -3206,7 +3211,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
 
   // ── 心情選歌模式（Firestore gameConfig/moodQuiz.mode）──
   // 離線版＝前端判定＋1272 段查表文案，零 LLM 呼叫。
-  // AI 版是舊的那條線，整條保留在 index.html 裡，出問題按這裡就切回去，不用重新部署。
+  // AI 版是舊的那條線：程式還留在 index.html，但後端（/claude）已經關閉，所以這裡只能切回離線版。
   let mqMode = 'offline';
 
   function renderMqModeUI() {
@@ -3219,8 +3224,8 @@ ${discogs ? '- Discogs：' + discogs : ''}
     active.style.background = 'var(--black)'; active.style.color = '#fff';
     idle.style.background = 'none'; idle.style.color = 'var(--gray)';
     desc.textContent = mqMode === 'offline'
-      ? '離線版：前端判定心情，文案從 300 張精選卡的 1272 段裡查表。不呼叫 AI，秒出結果，內容都審過。'
-      : 'AI 版（舊）：每次讓 Claude Haiku 現場挑專輯、現場寫文案。慢、要算力、內容沒審過，只在離線版出問題時用。';
+      ? '離線版：前端判定心情，文案從 300 張精選卡的 1272 段裡查表。不呼叫 AI，秒出結果，內容都審過。AI 版的後端已經關閉，切過去客人答完題只會看到錯誤頁，所以不能選。'
+      : '目前設在 AI 版，但它的後端已經關閉，客人答完題只會看到錯誤頁。請按「離線版」切回來。';
   }
 
   async function loadMqMode() {
@@ -3245,7 +3250,6 @@ ${discogs ? '- Discogs：' + discogs : ''}
   }
 
   document.getElementById('mqOfflineBtn')?.addEventListener('click', () => setMqMode('offline'));
-  document.getElementById('mqOnlineBtn')?.addEventListener('click', () => setMqMode('online'));
   loadMqMode();
 
   // ───────── 卡牌校正 ─────────
@@ -3743,7 +3747,7 @@ ${discogs ? '- Discogs：' + discogs : ''}
       box.hidden = false;
       box.innerHTML = `<div>Notion 共 ${(data.rows || []).length} 列（${esc(new Date(data.fetchedAt).toLocaleString('zh-TW'))} 讀取）。</div>`
         + (dirty ? lines.join('') : `<div>與目前清單一致，沒有新增或移除。</div>${lines.join('')}`)
-        + `<div class="shop-diff-actions">${dirty || !shopBase.length ? '<button class="gbtn" id="shopApplyBtn" type="button">套用並存檔</button>' : ''}<button class="gbtn" id="shopDiffClose" type="button" style="background:#fff;color:var(--black);border:1px solid var(--line);">關閉</button></div>`;
+        + `<div class="shop-diff-actions"><button class="gbtn" id="shopApplyBtn" type="button">${dirty || !shopBase.length ? '套用並存檔' : '內容一樣，把盤點日期更新成今天'}</button><button class="gbtn" id="shopDiffClose" type="button" style="background:#fff;color:var(--black);border:1px solid var(--line);">關閉</button></div>`;
     } catch (e) {
       box.hidden = false;
       box.innerHTML = `<div class="del">讀取 Notion 失敗：${esc(e.message || String(e))}</div><div style="color:var(--gray);">503＝Worker 還沒設 NOTION_TOKEN；Notion 401＝NOTION_TOKEN 不對；Notion 404＝這張表還沒在 Notion「連線」給 integration。</div>`;

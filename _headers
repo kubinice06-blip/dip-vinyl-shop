@@ -1,0 +1,49 @@
+# Cloudflare Pages 回應標頭（部署時隨 dist/ 一起上傳才會生效）
+# 路徑寫不帶 .html 的版本：Pages 會把 /admin.html 轉到 /admin。
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=15552000
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'
+
+# pages.dev 是正式站的分身（每個分支、每次部署各一份），不給搜尋引擎收，免得跟 dipvinyl.tw 搶排名
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# 不常改的圖片存一週；程式與資料維持 Pages 預設（每次回來都問一次），推上去就看得到
+/icons/*
+  Cache-Control: public, max-age=604800
+/art/*
+  Cache-Control: public, max-age=604800
+/data/shop/covers/*
+  Cache-Control: public, max-age=604800
+# 字型檔內容不會變（樣式檔用 ?v= 換版），存一年
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/og-*
+  Cache-Control: public, max-age=604800
+/logo-tc.png
+  Cache-Control: public, max-age=604800
+/favicon.png
+  Cache-Control: public, max-age=604800
+
+# 後台、試用頁、測試頁不給搜尋引擎收
+/admin*
+  X-Robots-Tag: noindex, nofollow
+/tune-lab/*
+  X-Robots-Tag: noindex, nofollow
+/game-lab/*
+  X-Robots-Tag: noindex, nofollow
+/stage-preview*
+  X-Robots-Tag: noindex, nofollow
+/preview-lab*
+  X-Robots-Tag: noindex, nofollow
+/starmap-lab*
+  X-Robots-Tag: noindex, nofollow
+/apple-test*
+  X-Robots-Tag: noindex, nofollow
+/data/shop/print/*
+  X-Robots-Tag: noindex, nofollow

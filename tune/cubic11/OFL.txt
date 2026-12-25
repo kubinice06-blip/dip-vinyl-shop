@@ -1,3 +1,8 @@
+[Dip Px]
+dip-px.woff2 由 scripts/build-px-font.py 產生：補俐方體 11 號沒有的符號與重音字母，重音字母取自俐方體的字形，同樣採 SIL OFL 1.1。
+dip-px-kr.woff2（韓文）取自 Galmuri11，只留用得到的字、搬到俐方體的基線，同樣採 SIL OFL 1.1。
+[Galmuri]
+Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)
 [Cubic 11]
 These fonts are free software.
 Unlimited permission is granted to use, copy, and distribute them, with or without modification, either commercially or noncommercially.
