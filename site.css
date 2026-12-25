@@ -89,7 +89,6 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 }
 .price-tag:not(.is-online) { box-shadow: inset 0 0 0 1px rgba(245,232,211,.5); }   /* 深色封面上才看得出是一張標籤 */
 .price-tag.is-online { background: var(--cream); color: #111; }
-.price-tag-lg { left: 12px; bottom: 12px; padding: 6px 11px; font-size: .9375rem; line-height: 20px; }
 .rc-artist { display: block; margin-top: 8px; font-size: .75rem; color: var(--gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rc-album { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .875rem; font-weight: 700; overflow-wrap: anywhere; }
 .rc-where { display: block; font-size: .75rem; color: var(--gray); }
@@ -118,20 +117,17 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .view-title { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
 .view-sub { margin-top: 2px; font-size: .8125rem; color: var(--gray); }
 
-.home-pick { display: flex; flex-direction: column; padding: 12px var(--pad) 0; }
-.hp-body, .hp-info { display: contents; }
-.hp-top { order: -1; margin-bottom: 8px; }
-.hp-lead { font-size: .9375rem; font-weight: 700; line-height: 1.6; }
-.hp-shop { font-size: .8125rem; line-height: 1.7; }
-.hp-shop a { display: inline-block; margin: -12px 0; padding: 12px 0; color: var(--gray); text-underline-offset: 3px; }      /* 看起來一行字高，可按 46px */
-/* 封面寬度跟著視窗高度縮，手機第一屏才放得下片名與兩顆鈕 */
-.hp-cover { width: min(100%, max(200px, calc(100svh - 398px))); margin: 0 auto; }
-.hp-by { height: 28px; margin-top: 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .8125rem; line-height: 28px; color: var(--gray); }
-.hp-album { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
+/* 店裡的那一張（在「店內挖寶」標題下面）：封面在左，右邊是片名與兩顆鈕；鈕貼齊封面底，換一張時不會從手指下跑掉 */
+.home-shop { margin-top: 40px; }
+.home-pick { display: grid; grid-template-columns: 140px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 8px 14px; padding: 10px var(--pad) 12px; }
+.hp-cover { grid-row: 1 / 3; align-self: start; width: 100%; }
+.hp-info { min-height: 88px; }
+.hp-by { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .8125rem; line-height: 20px; color: var(--gray); }
+.hp-album { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
 .hp-album a { color: inherit; text-decoration: none; }
-.hp-hook { order: 2; margin-top: 12px; line-height: 1.7; }
-@media (max-width: 599px) { .hp-hook:empty { display: none; } }
-.hp-acts { order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.hp-hook { display: none; }
+.hp-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.9rem, 1fr)); gap: 8px; }      /* 字級調大、放不下兩顆就上下疊 */
+.home-pick .act { min-height: 44px; padding: 4px 6px; font-size: .875rem; white-space: nowrap; }
 .act { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 6px 12px; border: 1px solid #111; background: #fff; color: #111; font-family: var(--mono); font-size: .9375rem; line-height: 1.4; text-align: center; text-decoration: none; cursor: pointer; }
 .act small { font-size: .75rem; }
 .act-main { background: #111; color: #fff; }
@@ -142,50 +138,67 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 #hpPlay.playing b::before, .cd-play.playing b::before { width: 11px; height: 11px; clip-path: none; }
 
 /* ── 歌荒救星：這一組玩法的總稱（2026-12-24 店主：「我這組抽專輯遊戲集 總體叫做歌荒救星 是一組的」）。
-   收在同一個 1px 黑框裡（跟搜尋列、按鈕同一種線），格子之間只用淺灰細線；標題跟「店內挖寶」同一種寫法。
+   收在同一個 1px 黑框裡（跟搜尋列、按鈕同一種線），格子之間只用淺灰細線。
    黑底像素風只留在點進去的畫面（dip-pixel.css），這裡跟著頁面走白底：放黑底夾在白頁中間很突兀（同日店主）。
-   圖示在 dip-nav.js，一格＝1px，跟導覽列同粗細。排法看這一塊自己多寬（用 rem 量）：客人把瀏覽器字級調大，會自己退回一列一個 ── */
-.ways-wrap { margin: 30px var(--pad) 0; }
+   圖示在 dip-nav.js，28×28 格：店內挖寶頁一格＝1px，首頁是主角，一格＝2px（桌機 3px），放大都是整數倍才不會糊。
+   排法看這一塊自己多寬（用 rem 量）：客人把瀏覽器字級調大，會自己退回比較少欄 ── */
+.ways-wrap { margin: 24px var(--pad) 0; }
 .rescue { container-type: inline-size; }
 .rescue .sec-head { padding: 0; margin-bottom: 14px; }
 .rescue .sec-note { order: 0; flex-basis: auto; }
-.ways { border: 1px solid #111; }
-.way { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 12px; align-content: center; align-items: center; min-height: 58px; padding: 8px 12px; background: #fff; color: var(--black); text-decoration: none; }
-.way + .way { border-top: 1px solid var(--line); }
-.way-ico { grid-row: 1 / 3; width: 28px; height: 28px; }
-.way-ico svg { display: block; }
-.way b { font-size: .9375rem; line-height: 1.5; white-space: nowrap; }
+.rescue-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-bottom: 14px; }
+.rescue-top h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.3; }
+.rescue-top p { font-size: .9375rem; color: var(--gray); }
+.ways { display: grid; border: 1px solid #111; }
+.way { display: grid; align-content: start; background: #fff; color: var(--black); text-decoration: none; }
+.way-ico { display: block; }
+.way-ico svg { display: block; width: 100%; height: 100%; }
+.way b { white-space: nowrap; }
 /* keep-all＋HTML 裡的 <wbr>：只在詞與詞之間換行，不會斷成「細／分類型」 */
-.way small { grid-column: 2; font-size: .75rem; line-height: 1.6; color: var(--gray); word-break: keep-all; overflow-wrap: break-word; }
-.way::after { content: ''; grid-area: 1 / 3 / 3; width: 9px; height: 7px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h1v1H5zM6 1h1v1H6zM7 2h1v1H7zM0 3h9v1H0zM7 4h1v1H7zM6 5h1v1H6zM5 6h1v1H5z'/%3E%3C/svg%3E"); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h1v1H5zM6 1h1v1H6zM7 2h1v1H7zM0 3h9v1H0zM7 4h1v1H7zM6 5h1v1H6zM5 6h1v1H5z'/%3E%3C/svg%3E"); }
+.way small { font-size: .75rem; line-height: 1.6; color: var(--gray); word-break: keep-all; overflow-wrap: break-word; }
 .way:focus-visible { outline-offset: -3px; }
-#homeSearch { margin-top: 24px; }
-@media (max-width: 24.3em) { .way small, .ways-slim .way b { letter-spacing: 0; } }      /* 375 寬：字距收掉，最長那句才放得進一行 */
-@media (max-width: 23.3em) {      /* 360 寬：箭頭也收掉 */
-  .ways:not(.ways-slim) .way { grid-template-columns: 28px minmax(0, 1fr); }
-  .way::after { display: none; }
+#homeSearch { margin-top: 14px; }
+/* 首頁：頻率光譜一整列、其餘四個兩兩一排 */
+.ways-big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ways-big .way { padding: 14px 12px 12px; }
+.ways-big .way-ico { width: 56px; height: 56px; }
+.ways-big .way b { margin-top: 10px; font-size: 1.0625rem; line-height: 1.4; }
+.ways-big .way small { margin-top: 2px; width: min-content; }
+.ways-big .way:nth-child(even) { border-right: 1px solid var(--line); }
+.ways-big .way:nth-child(n+2) { border-top: 1px solid var(--line); }
+.ways-big .way:first-child { grid-column: 1 / -1; border-right: 0; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: 1fr 1fr; column-gap: 14px; }
+.ways-big .way:first-child .way-ico { grid-row: 1 / 3; }
+.ways-big .way:first-child b { margin: 0; align-self: end; }
+.ways-big .way:first-child small { width: auto; }
+@container (max-width: 14rem) { .ways-big { grid-template-columns: minmax(0, 1fr); } .ways-big .way:nth-child(even) { border-right: 0; } }      /* 小手機又把字級調大：一個一列 */
+@container (min-width: 40rem) {      /* 夠寬：五個一排，一樣大 */
+  .ways-big { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ways-big .way, .ways-big .way:first-child { grid-column: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 20px clamp(10px, 2cqi, 24px) 18px; border: 0; }
+  .ways-big .way + .way { border-left: 1px solid var(--line); }
+  .ways-big .way:first-child .way-ico { grid-row: auto; }
+  .ways-big .way b, .ways-big .way:first-child b { margin-top: 14px; align-self: auto; }
+  .ways-big .way:first-child small { width: min-content; }
+}
+@container (min-width: 60rem) {
+  .ways-big .way, .ways-big .way:first-child { padding-block: 26px 24px; }
+  .ways-big .way-ico { width: 84px; height: 84px; }
+  .ways-big .way b, .ways-big .way:first-child b { margin-top: 18px; font-size: 1.25rem; }
+  .ways-big .way small { margin-top: 4px; font-size: .8125rem; line-height: 1.65; }
 }
 /* 店內挖寶頁：四格一排，手機只放圖示與名字，讓唱片早點出現 */
 #recordsView .ways-wrap { margin-top: 24px; margin-bottom: 10px; }
-.ways-slim { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.ways-slim .way { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 4px; min-height: 0; padding: 10px 2px 8px; }
-.ways-slim .way + .way { border-top: 0; border-left: 1px solid var(--line); }
-.ways-slim .way-ico { grid-row: auto; }
-.ways-slim .way b { font-size: .8125rem; }
-.ways-slim .way small, .ways-slim .way::after { display: none; }
-/* 夠寬就五格一排：圖示跟名字同一行，說明一律斷成三行短句（min-content＋<wbr>），每格才會一樣高 */
+.ways-slim { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ways-slim .way { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 4px; padding: 10px 2px 8px; }
+.ways-slim .way + .way { border-left: 1px solid var(--line); }
+.ways-slim .way-ico { width: 28px; height: 28px; }
+.ways-slim .way b { font-size: .8125rem; line-height: 1.5; }
+.ways-slim .way small { display: none; }
+@media (max-width: 24.3em) { .way small, .ways-slim .way b { letter-spacing: 0; } }
 @container (min-width: 38.2rem) {
-  .ways { display: grid; grid-template-columns: repeat(5, auto); }
-  .way { grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; row-gap: 4px; align-content: start; min-height: 0; padding: 12px clamp(10px, 1.6cqi, 16px); }
-  .way + .way { border-top: 0; border-left: 1px solid var(--line); }
-  .way-ico { grid-row: auto; }
-  .way small { grid-column: 1 / -1; width: min-content; }
-  .way::after { display: none; }
-  .ways-slim { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .ways-slim .way { grid-template-columns: auto minmax(0, 1fr); justify-items: start; padding: 12px 14px; }
+  .ways-slim .way { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; column-gap: 8px; padding: 12px 14px; }
   .ways-slim .way b { font-size: .9375rem; }
+  .ways-slim .way small { grid-column: 1 / -1; }
 }
-@container (min-width: 44rem) { .ways:not(.ways-slim) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }      /* 再寬一點就五格等寬；桌機右欄剛好差一點，「直接來一張」那格多寬一點 */
 .way:active { background: #111; color: #fff; }
 .way:active small { color: #ccc; }
 .way:active .way-ico { background: var(--cream); color: #111; box-shadow: 0 0 0 2px var(--cream); }      /* 反黑時圖示墊米色底，跟桌機導覽列一樣 */
@@ -231,12 +244,16 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .rec-note { max-width: 1248px; margin: 0 auto; padding: 0 var(--pad) 12px; font-size: .875rem; }
 .rec-note .linklike { padding: 10px 0; }
 .rec-foot { padding: 16px var(--pad) 0; font-size: .8125rem; color: var(--gray); }
-/* 平板直放、手機橫放：封面在左、文字在右 */
-@media (min-width: 600px) and (max-width: 899px) {
-  .home-pick { display: grid; grid-template-columns: min(46vw, max(180px, calc(100svh - 170px))) minmax(0, 1fr); column-gap: 28px; }
-  .hp-cover { width: 100%; }
-  .hp-body, .hp-info { display: block; align-self: center; }
-  .hp-hook { min-height: 3.4em; }
+/* 平板以上：那一張排成一條，封面、介紹、兩顆鈕由左到右 */
+@media (min-width: 600px) {
+  .home-pick { grid-template-columns: 180px minmax(0, 1fr) auto; grid-template-rows: auto; gap: 0 28px; align-items: center; padding-block: 12px 18px; }
+  .hp-cover { grid-row: auto; }
+  .hp-info { min-height: 0; }
+  .hp-by { font-size: .875rem; line-height: 24px; }
+  .hp-album { font-size: 1.5rem; }
+  .hp-hook { display: block; margin-top: 8px; font-size: .9375rem; line-height: 1.7; }
+  .hp-acts { grid-template-columns: 130px; gap: 10px; }
+  .home-pick .act { min-height: 52px; font-size: .9375rem; }
 }
 @media (min-width: 900px) {
   .rec-chips { flex-wrap: wrap; }
@@ -246,39 +263,18 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
   .view-title { font-size: 1.625rem; }
   #recordsView .ways-wrap { margin: 28px max(var(--pad), calc((100% - 1200px) / 2)) 14px; }
   @container (min-width: 38.2rem) { .ways-slim .way small { display: block; width: auto; } }      /* 不認得 @container 的舊瀏覽器就跟手機一樣只放圖示與名字 */
-  /* 首頁左邊一張大封面，右邊是這張的介紹 */
-  #homeHub.show { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 56px; max-width: max(1248px, 78rem); margin: 0 auto; padding: 36px var(--pad) 0; }
-  .home-pick { display: contents; }
-  .hp-cover { grid-column: 1; grid-row: 1 / 3; width: 100%; margin: 0; align-self: start; }
-  .hp-body { grid-column: 2; grid-row: 1; display: block; }
-  .hp-info { display: block; }
-  .hp-top { margin-bottom: 20px; }
-  .hp-lead { font-size: 1.0625rem; }
-  .hp-by { height: 32px; margin-top: 0; font-size: .9375rem; line-height: 32px; }
-  .hp-album { margin-top: 2px; font-size: clamp(1.75rem, 3.2vw - 4px, 2.25rem); line-height: 45px; }
-  .hp-hook { min-height: 3.5em; font-size: 1.0625rem; line-height: 1.75; }
-  .hp-acts { grid-template-columns: repeat(2, minmax(0, 200px)); margin-top: 24px; }
-  .act { min-height: 60px; }
-  #homeHub .ways-wrap { grid-column: 1 / -1; grid-row: 3; margin: 36px 0 0; }
-  #homeSearch { max-width: none; }
-  .home-shop { grid-column: 1 / -1; margin-top: 44px; }
-  .home-shop .sec-head, .home-shop .shelf-row { padding-inline: 0; }
+  .ways-big { grid-auto-rows: 1fr; }
+  #homeHub.show { max-width: max(1248px, 78rem); margin: 0 auto; padding: 32px var(--pad) 0; }
+  #homeHub .ways-wrap { margin: 0; }
+  .rescue-top { margin-bottom: 18px; }
+  .rescue-top h1 { font-size: 2.25rem; }
+  .rescue-top p { font-size: 1.0625rem; }
+  #homeSearch { max-width: none; margin-top: 16px; }
+  .home-shop { margin-top: 48px; }
+  .home-shop .sec-head, .home-shop .shelf-row, .home-pick { padding-inline: 0; }
+  .home-pick { grid-template-columns: 200px minmax(0, 1fr) auto; }
+  .hp-acts { grid-template-columns: repeat(2, 140px); }
   .sec-head h2 { font-size: 1.25rem; }
-}
-
-/* 右欄放得下五格（桌機）：移到右邊，收緊一點，搜尋列的底邊剛好切齊左邊封面的底邊。放不下（平板橫放、窄視窗）就橫跨整頁排在封面下面 */
-@media (min-width: 900px) and (min-width: 78.5em) {
-  #homeHub .ways-wrap { grid-column: 2; grid-row: 2; align-self: end; margin-top: 15px; }      /* 靠底對齊：片名折兩行時吃掉多的 4px */
-  #homeHub .rescue .sec-head { margin-bottom: 12px; }
-  #homeHub .rescue h2 { line-height: 1.25; }
-  #homeHub .way { padding-block: 8px; row-gap: 4px; }
-  .hp-acts { margin-top: 18px; }      /* 上面替兩行介紹留了位置，這裡讓一點給下面 */
-  #homeHub .way small { line-height: 1.4; }
-  #homeSearch { margin-top: 14px; }
-}
-@media (min-width: 900px) and (max-width: 78.49em) {
-  #homeHub.show { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); column-gap: 40px; }
-  .hp-body { grid-row: 1 / 3; align-self: center; }
 }
 
 /* ── 專輯詳情 ── */

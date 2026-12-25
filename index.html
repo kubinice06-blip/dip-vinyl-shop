@@ -42,7 +42,7 @@
   <link rel="preload" href="/data/shop/pending-meta.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <link rel="stylesheet" href="dip-nav.css?v=1">
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 <link rel="stylesheet" href="dip-pixel.css?v=5">
 </head>
 <body class="has-nav">
@@ -71,33 +71,18 @@
 
 <main id="page" tabindex="-1">
 
-<!-- 首頁：先放一張店裡的唱片（當場就聽得到、買得到），接著是五種選片方式，再來是店裡架上的 -->
+<!-- 首頁：歌荒救星（五種選片方式＋搜尋）是主角，店裡在賣的唱片排在下面當配角（店主 2026-12-25） -->
 <section id="homeHub" class="view">
-  <div class="home-pick" id="homePick">
-    <a class="hp-cover" id="hpCover" href="/records/"><span class="hp-blank" aria-hidden="true"></span></a>
-    <div class="hp-body">
-      <div class="hp-top">
-        <h1 class="hp-lead">歌荒了？沾記先挖這張給你。</h1>
-        <p class="hp-shop"><a href="/records/" data-nav="records" id="hpShop">黑膠唱片，目前於水星藝大書店寄售中</a></p>
-      </div>
-      <div class="hp-info" id="hpInfo"><p class="hp-by" aria-hidden="true">&nbsp;</p><p class="hp-album" aria-hidden="true">&nbsp;</p><p class="hp-hook">不知道從何聽起，就讓沾記幫你挖出屬於你的那張。</p></div>
-      <div class="hp-acts">
-        <button class="act act-main" type="button" id="hpPlay"><b>試聽</b></button>
-        <button class="act" type="button" id="hpNext"><b>換一張</b></button>
-      </div>
-      <p class="sr-only" id="hpSay" role="status"></p>
-    </div>
-  </div>
   <div class="ways-wrap">
     <!-- 歌荒救星＝這五個玩法的總稱，是一組的：收在同一個黑框裡（樣式在 site.css、圖示在 dip-nav.js） -->
     <section class="rescue" aria-labelledby="waysT">
-    <div class="sec-head"><h2 id="waysT">歌荒救星</h2><span class="sec-note">找一張來聽吧</span></div>
-    <div class="ways">
-      <a class="way" href="/tune/" data-go="tune"><span class="way-ico" data-hubico="tune" data-ico-size="28"></span><b>頻率<wbr>光譜</b><small>不分類型，<wbr>以光譜的方式<wbr>探索音樂。</small></a>
-      <a class="way" href="/#quiz" data-go="quiz"><span class="way-ico" data-hubico="quiz" data-ico-size="28"></span><b>心情<wbr>選歌</b><small>回答幾個問題，<wbr>讓心情帶你<wbr>找到一張唱片。</small></a>
-      <a class="way" href="/#genre" data-go="genre"><span class="way-ico" data-hubico="genre" data-ico-size="28"></span><b>類型<wbr>挑片</b><small>從大類一路選到<wbr>細分類型，<wbr>挖出那張。</small></a>
-      <a class="way" href="/#artist" data-go="artist"><span class="way-ico" data-hubico="artist" data-ico-size="28"></span><b>猜你<wbr>喜歡</b><small>選個領域，<wbr>用三位藝人的品味<wbr>猜出你會喜歡的。</small></a>
-      <a class="way" href="/#random" data-go="random"><span class="way-ico" data-hubico="random" data-ico-size="28"></span><b>直接來一張</b><small>不想選？<wbr>隨機抽一張<wbr>你沒聽過的。</small></a>
+    <div class="rescue-top"><h1 id="waysT">歌荒救星</h1><p>找一張來聽吧</p></div>
+    <div class="ways ways-big">
+      <a class="way" href="/tune/" data-go="tune"><span class="way-ico" data-hubico="tune" data-ico-size="56"></span><b>頻率<wbr>光譜</b><small>不分類型，<wbr>以光譜的方式<wbr>探索音樂。</small></a>
+      <a class="way" href="/#quiz" data-go="quiz"><span class="way-ico" data-hubico="quiz" data-ico-size="56"></span><b>心情<wbr>選歌</b><small>回答幾個問題，<wbr>讓心情帶你<wbr>找到一張唱片。</small></a>
+      <a class="way" href="/#genre" data-go="genre"><span class="way-ico" data-hubico="genre" data-ico-size="56"></span><b>類型<wbr>挑片</b><small>從大類一路選到<wbr>細分類型，<wbr>挖出那張。</small></a>
+      <a class="way" href="/#artist" data-go="artist"><span class="way-ico" data-hubico="artist" data-ico-size="56"></span><b>猜你<wbr>喜歡</b><small>選個領域，<wbr>用三位藝人的品味<wbr>猜出你會喜歡的。</small></a>
+      <a class="way" href="/#random" data-go="random"><span class="way-ico" data-hubico="random" data-ico-size="56"></span><b>直接<wbr>來一張</b><small>不想選？<wbr>隨機抽一張<wbr>你沒聽過的。</small></a>
     </div>
     </section>
     <!-- 跟「搜尋專輯」頁同一條：送出就到那一頁看結果 -->
@@ -108,7 +93,16 @@
     </form>
   </div>
   <section class="home-shop" aria-labelledby="homeShopT">
-    <div class="sec-head"><h2 id="homeShopT">店內挖寶</h2><span class="sec-note">目前於水星藝大書店寄售中</span><a class="sec-more" href="/records/" data-nav="records">看全部</a></div>
+    <div class="sec-head"><h2 id="homeShopT">店內挖寶</h2><span class="sec-note">目前於水星藝大書店寄售中</span><a class="sec-more" href="/records/" data-nav="records" id="hpShop">看全部</a></div>
+    <div class="home-pick" id="homePick">
+      <a class="hp-cover" id="hpCover" href="/records/"><span class="hp-blank" aria-hidden="true"></span></a>
+      <div class="hp-info" id="hpInfo"></div>
+      <div class="hp-acts">
+        <button class="act act-main" type="button" id="hpPlay"><b>試聽</b></button>
+        <button class="act" type="button" id="hpNext"><b>換一張</b></button>
+      </div>
+      <p class="sr-only" id="hpSay" role="status"></p>
+    </div>
     <div class="shelf-row" id="homeShelf"></div>
   </section>
 </section>
@@ -1397,12 +1391,12 @@
   const albumCode = DipShop.albumCode;
   const albumHref = (artist, album) => '/?album=' + albumCode(artist, album);
   const priceTag = DipShop.money;
-  // 米底＝可線上訂，黑底＝只在書店；大張的（首頁主角）把字也寫出來。線上清單還沒問到（或問不到）時不下結論，先不寫
+  // 米底＝可線上訂，黑底＝只在書店。線上清單還沒問到（或問不到）時不下結論，先不寫
   const whereOf = r => (r.online ? '可線上訂' : shopLive ? '只在書店' : '');
   // 新到：七天內上架的自動標；後台「NEW 標籤」可以強制開或關
   const isNew = r => { const p = r.online; return !!p && (p.showNewBadge === true || (p.showNewBadge !== false && Date.now() - Date.parse(p.createdAt) < 7 * 864e5)); };
   const rcWhere = r => (isNew(r) ? '新到・' : '') + whereOf(r) + (['首版', '見本盤'].includes(r.edition) ? '・' + r.edition : '');
-  const tagHtml = (r, big) => (r.price ? `<span class="price-tag${r.online ? ' is-online' : ''}${big ? ' price-tag-lg' : ''}">${big && whereOf(r) ? whereOf(r) + ' ' : ''}${priceTag(r.price)}</span>` : '');
+  const tagHtml = r => (r.price ? `<span class="price-tag${r.online ? ' is-online' : ''}">${priceTag(r.price)}</span>` : '');
   // 封面一律抓「剛好夠大」的那一檔；小圖抓不到時退回原圖（見下面的 error 監聽）
   // first：大封面用的。先放這個寬度的小張（清單上那張多半已經在快取裡），清楚的抓好再換上去，收訊差時不會對著一塊黑
   function coverImg(url, cssWidth, { alt = '', eager = false, cls = '', first = 0 } = {}) {
@@ -1477,7 +1471,7 @@
   }
 
   // ── 首頁：先給一張店裡的，再往下是架上的一排 ──
-  // 主角從店裡挑：有一句介紹的先上；「換一張」把整疊翻完才會重複。橫列固定同樣十二張，換主角時不跟著跳。
+  // 「店內挖寶」標題下的那一張：有一句介紹的先上；「換一張」把整疊翻完才會重複。橫列固定同樣十二張，換的時候不跟著跳。
   let homeRec = null, homeQ = [];
   // 首頁那張的試聽先備好（後台有沒有指定、索引在哪一片，合計約 25 KB），按下去就能直接抓音檔
   let homeAudioT = 0;
@@ -1492,36 +1486,23 @@
   function paintHome() {
     if (!shopRecs.length || currentView !== 'home') return;        // 別的頁不必先抓一張看不到的大圖
     paintCards(document.getElementById('homeShelf'), shopRecs.filter(x => x.cover).slice(0, 12), 150);
-    const online = shopRecs.filter(r => r.online).length;
-    document.getElementById('hpShop').textContent = _shopBase.items.length ? `架上 ${shopRecs.length} 張黑膠${online ? `，其中 ${online} 張可線上訂` : ''}` : `${online} 張可線上訂`;
+    document.getElementById('hpShop').textContent = _shopBase.items.length ? `看全部 ${shopRecs.length} 張` : '看全部';
     const r = homeRec = (homeRec && shopByKey.get(homeRec.key)) || nextHomeRec();
     const cover = document.getElementById('hpCover'), width = cover.clientWidth || 360;
     cover.setAttribute('aria-label', `${r.artist}《${r.album}》${whereOf(r)} ${priceTag(r.price)}`);
-    if (cover.dataset.rec === r.id) { cover.querySelector('.price-tag')?.remove(); cover.insertAdjacentHTML('beforeend', tagHtml(r, true)); return; }
+    if (cover.dataset.rec === r.id) { cover.querySelector('.price-tag')?.remove(); cover.insertAdjacentHTML('beforeend', tagHtml(r)); document.querySelector('#hpInfo .rc-where').textContent = rcWhere(r); return; }
     cover.dataset.rec = r.id;
     cover.href = albumHref(r.artist, r.album);
-    cover.innerHTML = `<span class="rc-blank" aria-hidden="true">${escapeCollectionHtml(r.album)}</span>${coverImg(r.cover || r.photos[0], width, { eager: true, first: width })}${tagHtml(r, true)}`;
+    cover.innerHTML = `<span class="rc-blank" aria-hidden="true">${escapeCollectionHtml(r.album)}</span>${coverImg(r.cover || r.photos[0], width)}${tagHtml(r)}`;
     const next = DipCover.safe(homeQ[0]?.cover);                  // 下一張的封面等這張出來了再抓，換的時候不閃
     if (next) cover.querySelector('img')?.addEventListener('load', () => { new Image().src = DipCover.thumb(next, width); }, { once: true });
     document.getElementById('hpInfo').innerHTML = `
       <p class="hp-by"><span><span data-artist-intro="${escapeCollectionHtml(r.artist)}">${escapeCollectionHtml(r.artist)}</span>${r.year ? `・${r.year}` : ''}</span></p>
       <p class="hp-album"><a href="${albumHref(r.artist, r.album)}" data-rec="${escapeCollectionHtml(r.id)}">${escapeCollectionHtml(r.album)}</a></p>
+      <span class="rc-where">${rcWhere(r)}</span>
       <p class="hp-hook">${escapeCollectionHtml(r.hook || '')}</p>`;
-    fitHome();
     readyHomeAudio(r);
   }
-  // 藝人與片名各佔一行、長的縮小：行數會變的話，底下的「換一張」會從手指下跑掉（18＝藝人名後面還會補上的箭頭）
-  function fitHome() {
-    for (const [sel, more, min] of [['.hp-by', 18, .75], ['.hp-album', 0, .5]]) {
-      const box = document.querySelector(sel), a = box?.firstElementChild;
-      if (!a || !box.clientWidth) continue;
-      a.style.fontSize = '';
-      const fit = box.clientWidth / (a.getBoundingClientRect().width + more);
-      if (fit < 1) a.style.fontSize = Math.max(min, Math.floor(fit * 98) / 100) + 'em';
-    }
-  }
-  let homeW = 0;                                                  // 手機轉向、視窗拉寬：再量一次
-  new ResizeObserver(([x]) => { const w = Math.round(x.contentRect.width); if (w && w !== homeW) { homeW = w; fitHome(); } }).observe(document.getElementById('homePick'));
   function nextHomeRec() {
     if (!homeQ.length) {
       const mute = r => ['unavailable', 'disabled'].includes(window.DipPreviewStatus?.[cardIdOf(r.artist, r.album)]);
@@ -2378,7 +2359,7 @@
   function setActiveTab(tab, { shop = SHOP_MODE, fromPop = false } = {}) {
     // 獨立頁面，直接導向
     if (['pvp', 'music-map', 'battle', 'roguelike'].includes(tab)) { location.href = tab + '.html'; return; }
-    const wantOnline = tab === 'used', toWays = tab === 'find';
+    const wantOnline = tab === 'used';
     tab = VIEW_ALIAS[tab] || tab;
     const prev = currentView, first = !_booted;
     if (!isView(tab)) tab = 'home';
@@ -2430,7 +2411,6 @@
     if (!fromPop) window.scrollTo(0, 0);
     if (tab === 'records' && (first || !fromPop)) { recW = wantOnline ? 'online' : 'all'; recG = ''; recQ.value = ''; if (wantOnline) repick(); }
     showView(tab, fromPop);
-    if (toWays) document.querySelector('#homeHub .ways-wrap').scrollIntoView();
     if (!first && !(tab === 'album-search' && document.activeElement?.id === 'asQ')) document.getElementById('page').focus({ preventScroll: true });
   }
 
