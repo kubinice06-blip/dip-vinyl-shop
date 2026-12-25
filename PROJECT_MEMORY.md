@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-25｜dip-vinyl-shop｜The Mystery Kindaichi Band《金田一耕助の冒険》補上 YouTube 試聽；Spotify／Apple Music 查無這張
+
+- 店主點名：「這張我很確定 Spotify Apple Music 有」。
+- 兩個平台上同名的是 1979 年電影原聲帶（センチメンタル・シティ・ロマンス），不是這張 1977 年的專輯，沒有接。
+- 1977 這張在台、日、美、英、法都沒查到。Spotify 上兩份同名播放清單裡全是使用者自己的本機檔案，別人不能播。
+- 改掛 YouTube 整張上傳當試聽（`F8HgoZboml4`，1977 原盤長度），索引 881 張。
+- **主要檔案**：`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`batch-progress/media-gaps-20261223/`（新增 `sp-q.mjs`：單張卡手動查 Spotify）。
+- **驗證**：索引與狀態檔只動到這一張；`yt-player-test.mjs --quick` 26/26 通過。`verify-playback.mjs`（`window.addEventListener is not a function`）與 `scripts/verify-apple-audio-map.mjs`（`passed: false`）沒過，但在沒改過的 main 上跑也是同樣結果，與這次無關，還沒修。
+
 ### 2026-12-25｜dip-vinyl-shop＋Firestore＋KV｜正式站 298 張封面換成對的（掛成別人或別張、單曲、豪華版、再版、側標實拍）
 
 - 店主看過左右對照頁（草稿站 `/play-lab/covers-next/`）後說：「全換上」。清單怎麼查出來的記在改版草稿 PR #670。
