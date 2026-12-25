@@ -1,0 +1,46 @@
+[
+ {
+  "key": "cover6:peter brötzmann|solo",
+  "value": {
+   "imageUrl": "https://coverartarchive.org/release/c2470f7d-b7c5-4f32-b2d9-bb8b26bc2549/7934969667-500.jpg",
+   "coverSource": "coverartarchive",
+   "rgMbid": "dceb9aa0-eaff-4b95-88cc-db2a3b81afc7",
+   "spotifyUrl": null,
+   "replacedSpotifyAlbum": "Solo"
+  },
+  "why": "撤掉錯的 Spotify 連結後封面是空的，Worker 讀到有鍵就不再找；補 CAA 原盤封面（看過圖）"
+ },
+ {
+  "key": "cover6:mississippi john hurt|worried blues",
+  "value": {
+   "imageUrl": "https://coverartarchive.org/release/c074b649-60e6-455e-9a47-54491983f353/6106334044-1200.jpg",
+   "coverSource": "coverartarchive",
+   "rgMbid": "d669d807-97c6-3528-b1fe-5e5103f932a7",
+   "spotifyUrl": null,
+   "replacedSpotifyAlbum": "Worried Blues"
+  },
+  "why": "撤掉錯的 Spotify 連結後封面是空的，Worker 讀到有鍵就不再找；補 CAA 原盤封面（看過圖）"
+ },
+ {
+  "key": "cover6:giorgio moroder|e=mc²",
+  "value": {
+   "imageUrl": "https://coverartarchive.org/release/00de613b-0c23-4ddc-b933-e835a7f1af33/5925155636-500.jpg",
+   "coverSource": "coverartarchive",
+   "rgMbid": "edd692d4-294c-3351-880a-527e4c8686cb",
+   "spotifyUrl": null,
+   "replacedSpotifyAlbum": "E=mc2"
+  },
+  "why": "撤掉錯的 Spotify 連結後封面是空的，Worker 讀到有鍵就不再找；補 CAA 原盤封面（看過圖）"
+ },
+ {
+  "key": "cover6:the three sounds|the 3 sounds",
+  "value": {
+   "imageUrl": "https://coverartarchive.org/release/17fd2b2c-73f9-4879-9709-38f50fb9aed1/16887368374-500.jpg",
+   "coverSource": "coverartarchive",
+   "rgMbid": "5a07c5fe-43a7-37e3-aea8-db0fa14c1d14",
+   "spotifyUrl": null,
+   "replacedSpotifyAlbum": "The 3 Sounds"
+  },
+  "why": "撤掉錯的 Spotify 連結後封面是空的，Worker 讀到有鍵就不再找；補 CAA 原盤封面（看過圖）"
+ }
+]

@@ -1595,3 +1595,4 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - 11:41 把 Stockhausen《Stimmung》清掉是錯的：w1 的錯 ID 早已由古典複審換成 Singcircle 版（`4MruSUdU…`），只看 `sp-applied-w1.json` 會看到舊值。11:42 用備份還原，讀回一致。**撤連結前先比對 KV 現值是不是那個錯 ID。**
   - `sp-classical-retro.mjs` 一次可能產生好幾個題檔，w68 只判了最後一個，漏 40 張，補成 w69。
 - 工具修正檔：`kv-fix-20261225-yeargap.json`、`-yeargap2.json`、`-stimmung-restore.json`（各有 before／applied）。
+- 撤連結時把整筆值清空，會讓卡片一直沒封面（Worker 讀到有鍵就直接回，不再找圖）：Three Sounds、Brötzmann、Moroder、John Hurt 四張補上 Cover Art Archive 原盤封面（`kv-fix-20261225-covers.json`，四張圖都看過）。**撤連結要同時給對的封面。**
