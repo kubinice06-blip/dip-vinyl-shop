@@ -1,5 +1,19 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop＋KV＋Firestore｜古典整理：作曲家、演奏家、唱片各有自己的欄位和故事
+
+- 店主：「我現在資料庫中的古典音樂類型 有點混亂 因為古典樂有再分作曲家跟演奏家 也有不同的故事 幫我分析該怎麼做才好」→「一次做完」。
+- **定案**：古典不拆類型。藝人欄放演奏者，作曲家放 seed 第 8 欄，專輯簡介只講這次錄音。**以後上架照 `ALBUM_ONBOARDING.md` §0.6，作曲家欄必填。**
+- 卡片上「作曲：貝多芬 Beethoven」可以點，跳出作曲家介紹；搜尋認得作曲家中文名；同一首曲子的不同錄音在卡片上互相連結（118 首、277 張）。
+- 作曲家掛名的卡：59 張查到是誰演的，改成演奏者掛名，封面、試聽、簡介、評分身分全部換成那張錄音；7 張是同一個人兩種名字，合併；7 張下架（清單與原因在 rulings.md，可復原）。
+- 新增介紹：作曲家 58 位、演奏家 43 位。
+- 曲風樹：古典的時期只看作曲家對照表，歌劇與聲樂 43 → 218 張；非古典沒有任何變動。
+- 新檔：`data/composers.txt`（作曲家對照表，人手維護）→ `scripts/build-composers.mjs`（順便檢查漏填與寫法）；`data/classical-works.txt` → `scripts/build-classical-works.mjs`。
+- 改名後連帶要搬的地方（下次改名照做）：card_catalog、KV、靜態試聽、情緒座標、心情選歌、曲風代表作、星圖紀錄；做法在 `batch-progress/classical-20261225/`（`kv-move.mjs`、`publish-live.mjs`、`mood-rename.py`）。
+- 已知：舊名的 `album_overrides` 26 筆還在後台資料庫，沒有程式會讀到，不影響網站。
+- **主要檔案**：`seed_cards.json`、`index.html`、`data/composers.*`、`data/classical-works.*`、`scripts/build-composers.mjs`、`scripts/build-classical-works.mjs`、`scripts/build-genre-tree.mjs`、`genre-tree.json`、`card-subgenres.json`、`data/artist-intros/`、`batch-progress/classical-20261225/`、`onboarding-manifest-classical-20261225.json`、`ALBUM_ONBOARDING.md`、`desc-tools/prompts/general-desc-base.md`。
+- **驗證**：published gate 59 張 0 error；card_catalog 59 筆、KV 119 筆寫入後讀回一致；介紹與簡介檢查 0 處；情緒座標錨點 104／104 同格；桌機與手機的點擊、互連、中文搜尋測過，沒有錯誤。
+
 ### 2026-12-26｜dip-vinyl-shop｜全站內文換成思源黑體（像素風頁面看不清楚）
 
 - 店主：「我覺得現在像素內文會有一點看不清楚」，看過五款對照後選「1 套用到所有內文包含品味對決」（1＝思源黑體）。

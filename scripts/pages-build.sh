@@ -105,7 +105,7 @@ MUST="index.html records/index.html tune/index.html site.css dip-pixel.css tune/
 data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
  manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
 seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-sky.js dip-sky-play.js dip-tune.js tune-lab/index.html
-genre-tree.json card-subgenres.json data/genre-reps.json data/guess-names.json
+genre-tree.json card-subgenres.json data/genre-reps.json data/guess-names.json data/composers.json data/classical-works.json
 data/apple-audio-runtime-v1.json data/apple-audio-runtime/0.json data/artist-intros/manifest.json"
 for f in $MUST; do
   if [ ! -f "$OUT/$f" ]; then

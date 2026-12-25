@@ -43,7 +43,7 @@
   <link rel="preload" href="/data/shop/pending-meta.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <link rel="stylesheet" href="dip-nav.css?v=1">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 <link rel="stylesheet" href="dip-pixel.css?v=6">
 </head>
 <body class="has-nav">
@@ -89,7 +89,7 @@
     <!-- 跟「搜尋專輯」頁同一條：送出就到那一頁看結果 -->
     <form class="as-bar" id="homeSearch" role="search">
       <select id="hsField" aria-label="搜尋範圍"><option value="all">全部</option><option value="album">專輯</option><option value="artist">藝人</option></select>
-      <input type="search" id="hsQ" aria-label="專輯名或藝人名" placeholder="專輯名或藝人名…" autocomplete="off" enterkeyhint="search">
+      <input type="search" id="hsQ" aria-label="專輯名、藝人名或作曲家" placeholder="專輯、藝人或作曲家…" autocomplete="off" enterkeyhint="search">
       <button type="submit" class="as-go">搜尋</button>
     </form>
   </div>
@@ -1630,6 +1630,7 @@
           <div class="cd-streaming" id="cdStreaming"></div>
           <div class="cd-full" id="cdFull"></div>
           <div id="cdReel"></div>
+          <div class="cd-works" id="cdWorks"></div>
           <div class="cd-similar" id="cdSimilar"></div>
           ${c.coll ? `<button class="cd-delete" type="button" data-cd-delete="${escapeCollectionHtml(c.coll.cardId)}">從唱片櫃刪除這張</button>` : ''}
         </div>
@@ -1643,6 +1644,7 @@
     }
     try { history.replaceState({ ...history.state, rec: r?.id || '' }, '', albumHref(artist, album)); } catch (e) {}      // 同名的兩張短代碼一樣，前後翻要靠 rec 分；從別的寫法的連結進來的，網址換成這張的，才不會被當成另一張重開
     paintSimilar(d);
+    void paintWorks(d);
 
     const mine = () => detail === d;
     const el = id => document.getElementById(id);
@@ -1699,7 +1701,7 @@
       if (!x?.obscurity) x = (await _asPool().catch(() => [])).find(y => albumCode(y.artist, y.album) === albumCode(artist, album));      // 後端沒有的，用卡池那一筆
       if (x?.obscurity && mine()) { d.ratings = x; el('cdStars').innerHTML = albumRatingsHtml(x, SPECIAL_TIERS[d.tier] ? d.tier : false); }
     }
-    if (!r) {                                                     // 年份、作曲家在卡池檔裡；在售的已經有了，不必為此載整份
+    if (!r || r.genres?.includes('classical')) {                  // 年份、作曲家在卡池檔裡；在售的年份已經有了，只有古典要多查作曲家
       await loadCardPool().catch(() => {});
       if (!mine()) return;
       d.year = d.year || releaseYearOf(artist, album); d.composer = d.composer || composerOf(artist, album);
@@ -1733,7 +1735,7 @@
   }
   function cdMetaHtml(d) {
     const g = (d.shop?.genres || []).map(DipShop.genreZh).join('、');
-    return [d.year, g].filter(Boolean).map(escapeCollectionHtml).join('・') + (d.composer ? `<br>${escapeCollectionHtml(d.composer)}` : '');
+    return [d.year, g].filter(Boolean).map(escapeCollectionHtml).join('・') + (d.composer ? `<br>作曲：${composerHtml(d.composer)}` : '');
   }
   // 價格與怎麼買。只在書店架上的只寫「到現場買」——要不要加預訂或詢問的按鈕由店主決定，這裡不自己加
   // 手機上這顆固定在畫面最下面，所以把價格也寫進去
@@ -1773,6 +1775,15 @@
     if (!el || !shopRecs.length) return;
     const genres = d.shop?.genres || poolGenresOf(d.artist, d.album);
     el.innerHTML = similarHtml(d.artist, d.album, genres);
+  }
+  // 同一首曲子的其他版本：古典常常同曲好幾個人錄。資料由 scripts/build-classical-works.mjs 產生，只收卡池裡有兩個版本以上的曲子
+  let _worksP = null;
+  const loadWorks = () => (_worksP = _worksP || fetch('/data/classical-works.json').then(r => { if (!r.ok) throw new Error('works ' + r.status); return r.json(); }).catch(() => { _worksP = null; return []; }));
+  async function paintWorks(d) {
+    const works = await loadWorks(), me = yearKeyOf(d.artist, d.album), el = document.getElementById('cdWorks');
+    if (detail !== d || !el) return;
+    el.innerHTML = works.filter(w => w[1].some(v => yearKeyOf(v[0], v[1]) === me)).slice(0, 3).map(([name, list]) => `<h3 class="sec-label">${escapeCollectionHtml(name)}的其他版本</h3>
+      <ul class="cd-vers">${list.filter(v => yearKeyOf(v[0], v[1]) !== me).map(([a, b, y]) => `<li><a href="${escapeCollectionHtml(albumHref(a, b))}" data-ver="${escapeCollectionHtml(JSON.stringify([a, b]))}"><b>${escapeCollectionHtml(a)}</b><span>${escapeCollectionHtml(b)}</span><i>${Number(y) || ''}</i></a></li>`).join('')}</ul>`).join('');
   }
   // 店家在後台替商品貼的試聽連結 → 對應平台的直連（Apple 的不用：站上的索引比對過專輯名，比較準）
   function streamUrlsOf(url) {
@@ -1849,6 +1860,8 @@
   document.getElementById('cardDetailOverlay').addEventListener('click', (e) => {
     if (e.target.closest('#cdPlay')) { if (detail) void playInline(document.getElementById('cdPlay'), detail); return; }
     if (e.target.closest('[data-cd-whole]')) { openWhole(); return; }
+    const ver = plainClick(e, 'a[data-ver]');
+    if (ver) { e.preventDefault(); const [artist, album] = JSON.parse(ver.dataset.ver); openAlbum({ artist, album }); return; }
     const t = e.target.closest('[data-cd-photo]');
     if (t) {
       const box = document.getElementById('cdPhotos');
@@ -1928,7 +1941,7 @@
         <h1 class="view-title">搜尋專輯</h1>
         <div class="as-bar">
           <select id="asField" aria-label="搜尋範圍">${opt('all', '全部')}${opt('album', '專輯')}${opt('artist', '藝人')}</select>
-          <input type="search" id="asQ" aria-label="專輯名或藝人名" placeholder="專輯名或藝人名…" autocomplete="off" enterkeyhint="search">
+          <input type="search" id="asQ" aria-label="專輯名、藝人名或作曲家" placeholder="專輯、藝人或作曲家…" autocomplete="off" enterkeyhint="search">
           <button type="submit" class="as-go" id="asSubmit">搜尋</button>
         </div>
         <button type="button" class="as-scan" id="asScanBtn">拍封面搜尋 <span>BETA</span></button>
@@ -2004,7 +2017,11 @@
       const k = _asNorm(c.artist) + '|' + _asNorm(c.album);
       if (!byKey.has(k)) byKey.set(k, c);
     }
-    _asPoolRows = [...byKey.values()].map(c => ({ ...c, _a: DipShop.plain(c.artist), _l: DipShop.plain(c.album), _i: DipShop.initials(c.artist) }));
+    // _c／_n：作曲家（古典），原文、全名、中文譯名都找得到
+    _asPoolRows = [...byKey.values()].map(c => {
+      const n = composerNames(composerOf(c.artist, c.album));
+      return { ...c, _a: DipShop.plain(c.artist), _l: DipShop.plain(c.album), _i: DipShop.initials(c.artist), _n: n, _c: n.map(DipShop.plain) };
+    });
     return _asPoolRows;
   }
 
@@ -2049,7 +2066,7 @@
       return;
     }
     if (live && (!q || (q.length < 2 && /^[\x20-\x7e]*$/.test(q)) || (q === _asQuery.q && field === _asQuery.field && _asHits.length))) return;   // 單打一個英文字母會中好幾千張
-    if (!q) { err.hidden = false; err.textContent = '先輸入專輯名或藝人名。'; return; }
+    if (!q) { err.hidden = false; err.textContent = '先輸入專輯名、藝人名或作曲家。'; return; }
     err.hidden = true;
     _asQuery = { q, field };
     try { history.replaceState(history.state, '', `/?q=${encodeURIComponent(q)}#album-search`); } catch (e) {}   // 重新整理、分享搜尋結果都還在
@@ -2071,7 +2088,7 @@
     // 店裡的比店裡那份清單（還沒進卡池的、標價單寫法不同的也找得到），其餘比卡池
     const look = need => {
       const own = shopRecs.filter(r => DipShop.has(r, need, field)), keys = new Set(own.map(r => r.key));
-      return [...own.map(_asRowOf), ...rows.filter(c => (DipShop.hit((byArtist ? c._a : '') + '|' + (byAlbum ? c._l : ''), need, () => [byArtist ? c.artist : '', byAlbum ? c.album : '']) || (byArtist && need.length === 1 && c._i === need[0])) && !keys.has(shopKeyOf(c.artist, c.album)))];
+      return [...own.map(_asRowOf), ...rows.filter(c => (DipShop.hit((byArtist ? [c._a, ...(c._c || [])].join('|') : '') + '|' + (byAlbum ? c._l : ''), need, () => [byArtist ? c.artist : '', byAlbum ? c.album : '', ...(byArtist && c._n || [])]) || (byArtist && need.length === 1 && c._i === need[0])) && !keys.has(shopKeyOf(c.artist, c.album)))];
     };
     let hits = ws.length ? look(ws) : [];
     if (!hits.length && ws.length) {                              // 從串流平台貼過來的片名常帶「(Remastered)」「- Deluxe Edition」：拿掉再找一次
@@ -2083,7 +2100,7 @@
       hits = rows.filter(c => `${byArtist ? c.artist : ''}|${byAlbum ? c.album : ''}`.normalize('NFKC').toLowerCase().includes(raw));
     }
     const fieldRank = v => Math.min(...wholes.map(w => (v === w ? 0 : v.startsWith(w) ? 1 : v.includes(w) ? 2 : 3)));
-    const rank = c => Math.min(byArtist ? fieldRank(c._a) : 9, byAlbum ? fieldRank(c._l) : 9, byArtist && c._i && c._i === wholes[0] ? 0.5 : 9);     // 縮寫對到的緊跟在同名之後
+    const rank = c => Math.min(byArtist ? fieldRank(c._a) : 9, byAlbum ? fieldRank(c._l) : 9, byArtist && c._i && c._i === wholes[0] ? 0.5 : 9, byArtist && c._c?.length ? Math.min(...c._c.map(fieldRank)) + 0.6 : 9);     // 縮寫、作曲家對到的緊跟在同名之後
     const inShop = c => (_asShopRec(c) ? 0 : 1);
     hits.sort((x, y) => inShop(x) - inShop(y) || rank(x) - rank(y) || (y.classic || 0) - (x.classic || 0));
     if (!hits.length) { _asSetHits([], `<div class="state-msg">資料庫裡找不到「${escapeCollectionHtml(q)}」。少打幾個字，或改用原文名稱再試一次。</div>`); return; }
@@ -2762,10 +2779,16 @@
   // 古典特例（2026-08-14 店主指定）：卡片 artist 欄依慣例放演奏者／指揮，
   // 作曲家存卡池第 8 欄，與年份同一套載入路徑，零額外請求。
   const COMPOSER_MAP = new Map();
-  function composerOf(artist, album) {
-    const c = COMPOSER_MAP.get(yearKeyOf(artist, album));
-    return c ? `作曲：${c}` : '';
-  }
+  const composerOf = (artist, album) => COMPOSER_MAP.get(yearKeyOf(artist, album)) || '';
+  // 作曲家對照表：短名 → [全名, 中文譯名, 時期, 別名…]。卡池第 8 欄放短名，多位用「 / 」隔開。
+  // 藝人名點開是演奏家的介紹、這裡點開是作曲家的介紹（同一個小視窗，dip-artist-intro.js 看到 data-artist-intro 就會接手）
+  let COMPOSERS = {};
+  const composerHtml = c => c.split(' / ').map(n => {
+    const [full = n, zh = ''] = COMPOSERS[n] || [];
+    return `<span data-artist-intro="${escapeCollectionHtml(full)}">${escapeCollectionHtml(zh && !n.includes(zh) ? `${zh} ${n}` : n)}</span>`;
+  }).join('、');
+  // 搜尋比對用的字：短名、全名、中文、別名都算
+  const composerNames = c => c.split(' / ').flatMap(n => { const [full, zh, , ...alias] = COMPOSERS[n] || []; return [n, full, zh, ...alias]; }).filter(Boolean);
   // 年份、作曲家、曲風都在卡池檔裡，載卡池時一起記下來（loadCardPool）。
   // 2026-12-23 以前每個訪客一開首頁就先下載整份卡池（傳輸 469 KB）只為了查年份；改成要用到才載。
   const GENRE_MAP = new Map();
@@ -4439,7 +4462,11 @@ ${seenList}
       _cardPoolPromise = (async () => {
         // 2026-08-30 起單一卡池檔：頂級牌就是多了第 9 欄 tier 的普通列。
         // 這裡把它拆回原本的 { cards, apex } 記憶體結構，下游抽卡邏輯一行都不用改。
-        const rows = await fetch('seed_cards.json').then(r => { if (!r.ok) throw new Error('卡池載入失敗，請重試'); return r.json(); });
+        const [rows, who] = await Promise.all([
+          fetch('seed_cards.json').then(r => { if (!r.ok) throw new Error('卡池載入失敗，請重試'); return r.json(); }),
+          fetch('/data/composers.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})),      // 沒載到就只顯示原文短名
+        ]);
+        COMPOSERS = who;
         const cards = [], apex = { hall: [], pearl: [], heresy: [] };
         for (const row of (Array.isArray(rows) ? rows : [])) {
           const [artist, album, classic, obscurity, accessibility, genres, year, composer, tier] = row;

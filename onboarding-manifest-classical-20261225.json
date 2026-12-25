@@ -1,0 +1,4414 @@
+{
+  "schemaVersion": 1,
+  "batch": "2026-12-25-classical",
+  "batchNote": "古典掛名整理：作曲家掛名卡改掛演奏者 59 張",
+  "createdAt": "2026-12-25T17:28:40Z",
+  "albums": [
+    {
+      "artist": "Stéphane Ginsburgh",
+      "album": "Satie: 42 Vexations (1893)",
+      "composer": "Satie",
+      "previousName": "Erik Satie｜Vexations",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Erik Satie」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 1mYoVr26pwQStGkehZw90l、Apple 339765845。",
+        "mbAbsenceProof": {
+          "queries": [
+            "artist:Ginsburgh AND releasegroup:vexations",
+            "artist:Ginsburgh AND artist:Satie"
+          ],
+          "checkedAt": "2026-12-25T17:28:40Z",
+          "conclusion": "兩組查詢都找不到這一版的 release-group，只有同曲其他演奏者的版本。"
+        },
+        "manualEvidenceUrls": [
+          "https://subrosalabel.bandcamp.com/album/42-vexations-1893",
+          "https://en.wikipedia.org/wiki/Vexations",
+          "https://www.lafolia.com/piano-factory-9/"
+        ],
+        "manualRuling": "2026-12-25 古典掛名整理，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 2009,
+        "yearNote": "發行日 2009-09-29（廠牌目錄，搜尋摘要）與 2009-11-03（Spotify／Qobuz）不一，年份同為 2009。PopMatters 403、brainwashed 404、forcedexposure 頁無內容。編制為獨奏鋼琴、無人聲。"
+      },
+      "genres": [
+        "classical",
+        "electronic"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b27395c9b94a22620a6e023b40f2",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 5,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 5、accessibility 4，這次不改列頂點。"
+      },
+      "description": {
+        "text": "同一小段旋律，在這張唱片裡從頭到尾彈了 42 遍。鋼琴家 Stéphane Ginsburgh 2008 年在布魯塞爾一間美術館錄下薩提的《Vexations》，隔年發行。這首短曲寫於 1893 年前後，譜只有三行，薩提留言說，要連彈 840 次最好先做準備。1963 年凱吉找來多位鋼琴家輪流彈滿，花了 18 個多小時；這張由一個人彈，一個多小時就能聽完。整張只有一台鋼琴，一段低音旋律反覆出現，輪流配上聽來不太和諧的和弦。變化很少，聽久了會忘記彈到第幾遍，腦袋慢慢放空。",
+        "sourceUrls": [
+          "https://subrosalabel.bandcamp.com/album/42-vexations-1893",
+          "https://en.wikipedia.org/wiki/Vexations",
+          "https://www.lafolia.com/piano-factory-9/"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "unavailable",
+        "url": "",
+        "source": "none",
+        "httpStatus": 0,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "Apple 沒有這張可試聽的檔。"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Ekaterina Dershavina",
+      "album": "Bach: Goldberg Variations",
+      "composer": "J.S. Bach",
+      "previousName": "Johann Sebastian Bach｜The Goldberg Variations",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "c4d60673-61e6-38f0-8766-b68b46fdffee",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Johann Sebastian Bach」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 2aDrhgLDXNcbFlM4wHKgAy、Apple 403001713。"
+      },
+      "research": {
+        "suggestedYear": 1996,
+        "yearNote": "Spotify (P)／日期寫 1994-02-05，但錄音在 1994-11，日期不可能；MusicBrainz 首發 1996（Arte Nova，barcode 743213401126），俄文維基亦寫首張 1996。維持 1996。姓名另拼 Derzhavina。MusicBrainz API: https:/"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b2738334198beda8cbb443895920",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "第一張唱片就錄巴哈《郭德堡變奏曲》，鋼琴家 Ekaterina Dershavina 當時還沒什麼名氣。這位俄國鋼琴家 1994 年在德國薩爾廣播電台錄音，1996 年發行。曲子原本寫給大鍵琴，開頭一段像歌的旋律，接著 30 段變奏，最後再回到開頭；她用的是現代鋼琴。整體速度偏快，節奏感很強，但沒有顧爾德（Glenn Gould）那麼極端。快的段落俐落有勁，慢的段落柔順細膩，第 15 和第 25 段變奏彈得特別溫柔。旋律旁邊加的裝飾音很華麗，但不會太滿，大小聲也分得很細。",
+        "sourceUrls": [
+          "https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D0%B2%D0%B8%D0%BD%D0%B0,_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%BD%D0%B0",
+          "https://www.musicweb-international.com/classrev/2002/jan02/Bach_Dershavina.htm",
+          "https://en.wikipedia.org/wiki/Goldberg_Variations"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/9e/8f/81/9e8f819e-6c7b-e747-6cac-32e1e369df5e/mzaf_16930824005324846697.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "403001713",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Goldberg Variations BWV 988: Aria. Andante espressivo",
+        "note": "Apple 403001713「Bach: Goldberg Variations」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Vadim Repin",
+      "album": "Beethoven: Violin Concerto / Kreutzer Sonata",
+      "composer": "Beethoven",
+      "previousName": "Ludwig van Beethoven｜Kreutzer Sonata",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "f217c720-bbd4-48fc-963f-c3e66deab04b",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Ludwig van Beethoven」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5GLH37zGL6yhyiC346f6Ae、Apple 1452325478。"
+      },
+      "research": {
+        "suggestedYear": 2007,
+        "yearNote": "奏鳴曲錄音月份：Gramophone 搜尋摘要寫 7 月，MusicWeb／Classical Source 寫 6 月，採 6 月。首發 2007。盤名/掛名無誤（含 Muti、Argerich）。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b273fed59244259f572f9a67897d",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "Vadim Repin 拉貝多芬的協奏曲又鬆又甜，換到《克羅伊策》卻是火花四射。這位俄國小提琴家 2007 年推出的雙 CD，是他在 DG 的第一張唱片：小提琴協奏曲由慕提指揮維也納愛樂，《克羅伊策》奏鳴曲由阿格麗希彈鋼琴。協奏曲的琴聲又大又甜，像在唱歌；樂團停下來讓小提琴獨奏的那一段，用的是克萊斯勒寫的版本，他拉得很自然，像臨時想到的。奏鳴曲的聲音比較乾、比較銳利，速度也比一般版本快，阿格麗希不搶著炫技，兩人一來一往很熱烈。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classRev/2007/Oct07/Beethoven_Repin_4776596.htm",
+          "https://www.classicalsource.com/cd/repin-plays-beethoven-with-muti-and-argerich/",
+          "https://www.classicstoday.com/?p=13960"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/77/f3/5077f3fc-9ba4-5eff-6962-fec5112a868f/mzaf_4602835573248748034.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452325478",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Violin Concerto in D, Op. 61: I. Allegro ma non troppo",
+        "note": "Apple 1452325478「Beethoven: Violin Concerto in D, Violin Sonata \"Kreutzer\"」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Roy Goodman",
+      "album": "Mozart: Requiem (Hanover Band)",
+      "composer": "Mozart",
+      "previousName": "Wolfgang Amadeus Mozart｜Requiem Mass in D minor, K. 626",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "86777378-f287-4ad1-8efd-9baa18cd1115",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Wolfgang Amadeus Mozart」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 3p2FOZNvSXkoeIPahuN37C、Apple 1082786380。"
+      },
+      "research": {
+        "suggestedYear": 1990,
+        "yearNote": "sound：查到的獨立樂評只有 wyastone 轉述 Gramophone 一句；Gramophone 原頁 403，MusicWeb 未查到本版評。spotify 1990 與首發一致。古樂器演出（Hanover Band 為古樂團）。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b2730a674e70c7c5e65f46202302",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 3、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "莫札特沒寫完《安魂曲》就過世，這張錄的是另一種補完的方式。Roy Goodman 1989 年底指揮 The Hanover Band 錄音，隔年發行。用的是學者 Robbins Landon 整理的版本，這個版本是第一次錄成唱片：保留 Süssmayr 的續寫，但前面幾段改用 Eybler 更早補上的寫法。樂團用當年那種老樂器，加上木管、長號和管風琴的低音，音色偏暗。男女混聲合唱用拉丁文唱，獨唱有女高音 Gundula Janowitz。整場演出沉穩克制，不刻意煽情。",
+        "sourceUrls": [
+          "https://ci.nii.ac.jp/ncid/BB23342412",
+          "https://www.wyastone.co.uk/a-portrait-of-mozart.html",
+          "https://en.wikipedia.org/wiki/Requiem_(Mozart)"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b0/49/14/b04914f1-f20a-f8c1-d3a3-6a0a4ce986b8/mzaf_10238413876968738675.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1082786380",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Requiem Mass In D Minor, K. 626: I. Introitus, Requiem Aeternam",
+        "note": "Apple 1082786380「Mozart: Requiem Mass in D Minor, K.626」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Charles Munch",
+      "album": "Debussy: La Mer / Ibert: Escales",
+      "composer": "Debussy / Ibert",
+      "previousName": "Claude Debussy｜The Sea",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "1d4652ad-e024-3fa1-b81b-f4058ffd7d03",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Claude Debussy」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 18KT3zSn13o6wWRlHxbeek、Apple 401529073。"
+      },
+      "research": {
+        "suggestedYear": 1956,
+        "yearNote": "年份要改：現 1957，依規則（1960 前老錄音填錄音年）應為 1956。acousticsounds／musicdirect 寫 1958 錄音、Spotify (P)1958，與 1956 錄音紀錄衝突（1958 較像立體聲版發行年）；lib.ecu.edu 原頁本次 WebFetch 被擋，該日期來自搜尋摘要，"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://dipvinyl.tw/art/card-covers/smd0lc.jpg",
+        "source": "manual",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 2,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 2、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "孟許指揮的《海》沒有霧濛濛的氣氛，聲音又熱又滿。1956 年，孟許（Charles Munch）帶波士頓交響樂團替 RCA 錄下這張，曲目是德布西的《海》和伊貝爾的《寄港地》，都是大樂團演奏，沒有人唱。《海》從海上的清晨寫到正午，再寫波浪嬉戲，最後是風和海的對話。這版不走輕柔朦朧的路線，大聲的地方力量驚人。《寄港地》的靈感來自地中海港口之旅，色彩一樣濃。當時立體聲才剛起步，背景的沙沙聲聽得出來，但樂器鮮活，以那個年代來說好得出奇。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Charles_Munch_discography",
+          "https://www.musicdirect.com/optical-disc/debussy-la-mer-munch-boston-symphony-orchestra-hybrid-sacd",
+          "https://musicweb-international.com/classrev/2004/July04/Debussy_Munch.htm",
+          "https://en.wikipedia.org/wiki/La_mer_(Debussy)",
+          "https://en.wikipedia.org/wiki/Jacques_Ibert"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/03/8a/31/038a3197-e705-2698-aee5-18239926fa75/mzaf_6340622783431989173.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "401529073",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "La Mer: De l'aube à midi sur la mer",
+        "note": "Apple 401529073「Saint-Saëns: Symphony No. 3 - Debussy: La Mer - Ibert: Escales」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "John Wilson",
+      "album": "Ravel: Daphnis et Chloé (Complete Ballet)",
+      "composer": "Ravel",
+      "previousName": "Maurice Ravel｜Daphnis et Chloé- Complete Ballet",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "0a97df62-33d7-4b61-bc32-d36adf12c8a3",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Maurice Ravel」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5lMgpCTFPudEf8IjP9IyTT、Apple 1761728104。"
+      },
+      "research": {
+        "suggestedYear": 2023,
+        "yearNote": "年份 2023 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b273e9d4edbfaf825a0cc0260735",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 2,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 2、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "疫情封城那段日子，指揮 John Wilson 動手重新整理拉威爾這部舞劇的樂譜。舊譜錯漏很多，拉威爾排練時改過的地方，只抄進樂手用的分譜，總譜沒有跟著改。2022 年底，他用新譜指揮 Sinfonia of London 和合唱團，錄下《Daphnis et Chloé》全本，隔年發行。這部 1912 年的芭蕾講牧羊人和被海盜擄走的情人重逢。木管的聲音個個鮮明，日出那段非常燦爛；合唱不唱歌詞，只用人聲當樂器，沒有伴奏時也很準。速度偏快，情緒比較冷靜，精緻清楚是這版的特色。",
+        "sourceUrls": [
+          "https://www.chandos.net/products/catalogue/CHSA%205327",
+          "https://www.classical-music.com/reviews/orchestral/ravel-daphnis-et-chloe-2",
+          "https://theclassicreview.com/album-reviews/review-ravel-daphnis-et-chloe-john-wilson/",
+          "https://musicwebinternational.com/2024/01/ravel-daphnis-et-chloe-chandos-3/"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/53/be/8353be68-d1aa-4a79-d490-efd0c7cc80b5/mzaf_4238488152503947058.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1761728104",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Daphnis et Chloé, M. 57, Première Partie. Une prairie à la lisière d'un bois sacré: No. 1, Introduction et Danse religieuse",
+        "note": "Apple 1761728104「Ravel: Daphnis et Chloé (Complete Ballet)」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "András Schiff",
+      "album": "Bach: Concerti BWV 1052-58",
+      "composer": "J.S. Bach",
+      "previousName": "Johann Sebastian Bach｜Concerti",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "0b504f72-8114-362e-9f7c-e9717ce07bab",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Johann Sebastian Bach」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4a10SoOZRHGBr6Rz7VgifH、Apple 1452507234。"
+      },
+      "research": {
+        "suggestedYear": 1990,
+        "yearNote": "年份 1990（發行）正確。錄音緣起／Schiff 生涯背景未查到一手資料（story thin）；試過 MusicWeb、Gramophone 2024 全集回顧（搜尋摘要）、Classics Today。無人聲。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://cdn-images.dzcdn.net/images/cover/89db4dc06dab06351bdf5e95b5408383/600x600-000000-80-0-0.jpg",
+        "source": "manual",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "巴哈寫給大鍵琴的七首協奏曲，András Schiff 改用現代鋼琴彈。1989 年 1 月，他在維也納一邊彈琴、一邊指揮 Chamber Orchestra of Europe 錄音，隔年由 Decca 發行。這些是巴哈在萊比錫時期的曲子，好幾首改自更早的小提琴或管樂協奏曲，第 7 首就是 A 小調小提琴協奏曲改來的。快的樂章速度偏快，音彈得短而有彈性，聽起來很輕快；慢的樂章彈得很有表情。跟大鍵琴比，鋼琴比較不會和弦樂混在一起，獨奏更突出。整張沒有人唱，只有鋼琴和樂團。",
+        "sourceUrls": [
+          "https://www.musicweb-international.com/classrev/2010/Nov10/Bach_Schiff_4782363.htm",
+          "https://en.wikipedia.org/wiki/Keyboard_concertos_by_Johann_Sebastian_Bach"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/96/a2/08/96a20850-f174-dd26-ba17-e4292bc29db7/mzaf_6315057303664836411.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:30:56.129Z",
+        "appleCollectionId": "1452507234",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Concerto for Harpsichord, Strings, and Continuo No. 5 in F Minor, BWV 1056: II. Largo",
+        "note": "Apple 1452507234「Bach, J.S. : Concerti BWV 1052-58」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "The Hilliard Ensemble",
+      "album": "Tallis: The Lamentations of Jeremiah",
+      "composer": "Tallis",
+      "previousName": "Thomas Tallis｜The Lamentations of Jeremiah",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "a0742e5a-f6f7-3d7f-a879-e4f05ec584d2",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Thomas Tallis」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5xzL1xekOtok9HF0STLt5n、Apple 1452295916。"
+      },
+      "research": {
+        "suggestedYear": 1987,
+        "yearNote": "年份 1987 正確。找不到專業樂評（Gramophone 403、ECM 頁無簡介）；樂評來源為部落格 ECM Reviews。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b2737d2e3f1d2d85a223d713c438",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "五個男聲，不用任何樂器，唱的是英國 16 世紀的哀歌。The Hilliard Ensemble 1986 年在倫敦的教堂錄音，隔年由 ECM 發行，曲目全是塔利斯，主角是拉丁文的《耶利米哀歌》，可能是給當時的天主教徒私下唱的，不在教堂儀式裡用。另外還收了一首四個聲部的彌撒曲。最高的聲音是 David James 的假聲，往下有兩位男高音、一位男中音、一位男低音。人少，所以每個人唱什麼都聽得清楚。句子唱到尾巴會慢慢變小，小到幾乎聽不見。整體音色低沉，帶一點教堂的回音。",
+        "sourceUrls": [
+          "https://ecmrecords.com/product/thomas-tallis-the-lamentations-of-jeremiah-the-hilliard-ensemble/",
+          "https://ecmreviews.com/2010/05/16/the-lamentations-of-jeremiah/"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/28/6c/76/286c76fa-1cc4-8d4c-e1d5-4357d0f1c2cf/mzaf_8923178235424227720.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452295916",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "The Lamentations of Jeremiah: I. Incipit lamentatio",
+        "note": "Apple 1452295916「Tallis: The Lamentations of Jeremiah」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "András Keller & János Pilz",
+      "album": "Bartók: 44 Duos for Two Violins",
+      "composer": "Bartók",
+      "previousName": "Béla Bartók｜44 Duos for Two Violins",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "0ecf5f44-31ff-3e76-a202-af357b13aae4",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Béla Bartók」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 58vJEx07w2jCbjdqe33e89、Apple 1453043916。"
+      },
+      "research": {
+        "suggestedYear": 2002,
+        "yearNote": "年份 2002 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release/f8ab8363-712e-4704-a76a-dfc5221271e2/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "巴爾托克照難易排好的 44 首小曲，兩位小提琴手故意打散來拉。András Keller 和 János Pilz 是 Keller 四重奏的同事，1999 年錄下《44 首雙小提琴二重奏》，2002 年由 ECM 發行。這套曲子大多拿民謠當材料，原本由淺到深排列；兩人換掉順序，讓人專心聽音樂。琴聲飽滿流暢，默契好到像同一個人在拉。另外收了李蓋提和庫爾塔克，作曲家和兩位演奏者全是匈牙利人。最後一首《Ligatura》是庫爾塔克寫的，聲音像從遠處傳來，慢慢散掉。",
+        "sourceUrls": [
+          "https://ecmrecords.com/product/bela-bartok-44-duos-for-two-violins-andras-keller-janos-pilz/",
+          "https://ecmreviews.com/2012/02/19/44-duos/"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/3d/99/dd/3d99dd7c-cc7b-6d3d-50ed-56fd3f1a84c0/mzaf_5146202655445165170.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1453043916",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "44 Duos for Two Violins: No. 44. Transylvanian Song",
+        "note": "Apple 1453043916「44 Duos for Two Violins」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Till Fellner",
+      "album": "Bach: Das wohltemperierte Klavier, Buch I",
+      "composer": "J.S. Bach",
+      "previousName": "Johann Sebastian Bach｜Das wohltemperierte Klavier, Buch I",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "821f9c62-007c-3ac2-aece-12c47079927f",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Johann Sebastian Bach」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 1DMrr1YbInifoIJVclCkeN、Apple 1452307256。"
+      },
+      "research": {
+        "suggestedYear": 2004,
+        "yearNote": "年份 2004 正確。錄音月份：Stereophile／ECMReviews 搜尋摘要寫 9 月，ECM 官網寫 9–10 月。鋼琴獨奏、無人聲。Stereophile 原頁 403。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/821f9c62-007c-3ac2-aece-12c47079927f/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "Till Fellner 彈巴哈不炫技，重點放在讓人聽清楚曲子怎麼搭起來。這位奧地利鋼琴家 2002 年在維也納錄下《平均律鍵盤曲集》第一冊，2004 年發行，是他在 ECM 的第一張專輯。巴哈替 24 個大小調各寫一組前奏曲和賦格，賦格就是同一段旋律由不同聲部先後加入，像輪唱一樣疊起來。Fellner 用現代鋼琴彈，聲音乾淨，情緒收著。好幾段旋律同時進行時，還聽得出哪一段先進來、哪一段在回應，像用顯微鏡看裡面怎麼運作。想弄懂賦格的人，很適合從這套聽起。",
+        "sourceUrls": [
+          "https://ecmrecords.com/product/johann-sebastian-bach-das-wohltemperierte-klavier-i-till-fellner/",
+          "https://en.wikipedia.org/wiki/The_Well-Tempered_Clavier"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/60/66/886066ba-3166-86ee-d7df-72a2c422bffc/mzaf_11656863579078119586.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452307256",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Prelude in C Major BWV 846",
+        "note": "Apple 1452307256「Bach: Das wohltemperierte Klavier I」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Gidon Kremer",
+      "album": "Bach: The Sonatas and Partitas for Violin Solo",
+      "composer": "J.S. Bach",
+      "previousName": "Johann Sebastian Bach｜The Sonatas and Partitas for Violin Solo",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "82443e38-f743-30a4-a05f-f1bfb8f39745",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Johann Sebastian Bach」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5AERaZL6kMewYozwnCH0n6、Apple 1452352401。"
+      },
+      "research": {
+        "suggestedYear": 2005,
+        "yearNote": "年份 2005 正確。ECM 頁寫奏鳴曲在里加 Reformation Church，搜尋摘要寫 Recording Studio。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release/865f215b-a1e2-484f-887a-acd4582866c9/front-1200",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "Gidon Kremer 把巴哈這六首獨奏曲，叫做小提琴的喜馬拉雅山。他 1980 年錄過一次全套，2001 到 2002 年重錄，2005 年發行，當成自己對巴哈的最後一次交代。一半在他每年辦音樂節的奧地利小鎮錄音，一半回到出生地里加錄。從頭到尾只有一把 1730 年的小提琴，沒有伴奏。他不去模仿巴哈時代的拉法，速度快，聲音又猛又烈，大小聲差很多，有時像旁邊還有第二把琴，鋒利得像現代音樂。第 2 號組曲的〈夏康舞曲〉長約 14 分鐘，是全套最精彩的一段。",
+        "sourceUrls": [
+          "https://ecmrecords.com/product/johann-sebastian-bach-the-sonatas-and-partitas-for-violin-solo-gidon-kremer/",
+          "https://musicweb-international.com/classrev/2006/Jan06/Bach_Kremer_4767291.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/a4/e0/23a4e0c8-41fd-dd88-7819-3f0b59957c2f/mzaf_11182090148980605065.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:04.484Z",
+        "appleCollectionId": "1452352401",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Partita for Violin Solo No. 1 in B Minor, BWV 1002: IIIa. Sarabande",
+        "note": "Apple 1452352401「Bach: Sonatas and Partitas」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "András Schiff & Miklós Perényi",
+      "album": "Beethoven: Complete Music for Piano and Violoncello",
+      "composer": "Beethoven",
+      "previousName": "Ludwig van Beethoven｜Complete Music for Piano and Violoncello",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "e6fff5f5-3274-38f5-b768-d80dbd6fa956",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Ludwig van Beethoven」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 091NA9nRBuyJg9uHwbuL9o、Apple 1452653347。"
+      },
+      "research": {
+        "suggestedYear": 2004,
+        "yearNote": "年份 2004 正確。story 缺兩人合作緣起（試過 ECM 頁、MusicWeb、搜尋；Stereophile 403）。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release/e599e34c-67c1-4fc7-93ff-b485ae731fa0/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "貝多芬寫給鋼琴和大提琴的音樂，從早期到晚期，這裡一次聽完。鋼琴家 András Schiff 和大提琴家 Miklós Perényi 2001 到 2002 年在德國分兩次錄音，2004 年由 ECM 發行，內容有五首大提琴奏鳴曲、三組變奏曲，還有一首從法國號奏鳴曲改來的曲子。兩人的速度大致從容，大提琴像在唱歌，鋼琴在旁邊回話，聲音溫暖。想聽火爆激烈的貝多芬，這套會顯得溫和；它好在明亮和陰暗的地方轉得很細，Op. 69 和 Op. 102 這幾首奏鳴曲最出色。",
+        "sourceUrls": [
+          "https://ecmrecords.com/product/ludwig-van-beethoven-complete-music-for-piano-and-violoncello-andras-schiff-miklos-perenyi/",
+          "https://musicweb-international.com/classRev/2004/Dec04/Beethoven_complete_cello.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f5/11/f9/f511f928-946d-4c6e-96b1-bdbdb0f959f3/mzaf_10585800477022566837.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452653347",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Sonata for Piano and Violoncello, Op. 5, No. 1 in F Major: I. Adagio sostenuto - allegro",
+        "note": "Apple 1452653347「Beethoven: Complete Music for Piano and Cello」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Philippe Herreweghe",
+      "album": "Bach: Motetten BWV 225-230",
+      "composer": "J.S. Bach",
+      "previousName": "Johann Sebastian Bach｜Motetten",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "e31d7f1f-6b32-45c7-9a5c-9af649496821",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Johann Sebastian Bach」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5fdO0E9ZR2hVgIW5eZX5wu、Apple 1572069649。"
+      },
+      "research": {
+        "suggestedYear": 2011,
+        "yearNote": "年份 2011 正確。Spotify 版權 2017 為再版／數位。來源未寫演唱語言（經文歌歌詞以德文為主），寫手如提語言需自行確認。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b2736a294f20a1f64512c7029869",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "二十多年後，Philippe Herreweghe 把巴哈的經文歌又錄了一遍。他 1985 年就錄過這六首宗教合唱曲，2011 年再指揮 Collegium Vocale Gent 重錄。有些版本每個聲部只用一個人唱，他沒有這樣做，兩團合唱對唱的曲子，每團有 12 個人。伴奏是大提琴、低音提琴和管風琴，有些曲子再加管樂、弦樂或銅管，平常墊在底下，到重點才跳出來。〈Lobet den Herrn〉唱得輕盈靈活，〈Komm, Jesu, komm〉則很親密，整張聽起來細緻優雅。",
+        "sourceUrls": [
+          "https://www.musicweb-international.com/classrev/2011/Nov11/Bach_motets_LPH002.htm",
+          "https://www.classical-music.com/reviews/bach-js-motets-bwv-225-230/"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ce/69/ca/ce69caeb-45f7-a5e1-3962-8f1202fe1473/mzaf_7847061507399672310.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1572069649",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Singet dem Herrn ein neues Lied, BWV 225: I. Singet dem Herrn ein neues Lied",
+        "note": "Apple 1572069649「Bach: Motetten, BWV 225–230」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Valery Afanassiev",
+      "album": "Schubert: Sonate B-Dur, D. 960",
+      "composer": "Schubert",
+      "previousName": "Franz Schubert & Valery Afanassiev｜Sonate B-Dur, D. 960",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "70bf422f-135c-4200-972e-d4a3646f3d00",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Franz Schubert & Valery Afanassiev」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 0JOqra1yeThukf7SDPlk3K、Apple 1452667926。"
+      },
+      "research": {
+        "suggestedYear": 1986,
+        "yearNote": "年份 1986 正確（錄音 1985）。classical-music 那篇未開原頁，可能評的是別的錄音（Denon？），寫手少用。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://cdn-images.dzcdn.net/images/cover/feb5471228094cc36a47e02ab696a019/600x600-000000-80-0-0.jpg",
+        "source": "manual",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "一組三重奏臨時取消，Valery Afanassiev 上台頂替，彈了舒伯特最後一首鋼琴奏鳴曲。那是 1985 年 7 月奧地利的 Lockenhaus 音樂節，現場錄音隔年發行。這首降 B 大調奏鳴曲寫於舒伯特過世那年，開頭低音的顫音很有名。Afanassiev 生於莫斯科，後來到比利時尋求庇護，平常也寫詩和小說。他彈得極慢，第二樂章花了大約 11 分半，是錄過最長的版本之一；到了最後一個樂章，又整個飛奔起來。他後來在 Denon 重錄過這首，現場的這股熱度沒有再出現。",
+        "sourceUrls": [
+          "https://ecmreviews.com/2012/01/05/edition-lockenhaus-vol-3/",
+          "https://en.wikipedia.org/wiki/Valery_Afanassiev",
+          "https://musicweb-international.com/classrev/2013/Jan13/Schubert_moments_ECM2215.htm",
+          "https://en.wikipedia.org/wiki/Schubert%27s_last_sonatas"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/32/94/60/3294601f-cb01-2d96-709b-7fa3981cc7ed/mzaf_17484545433016458487.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452667926",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Piano Sonata No. 21 in B-Flat, D. 960: I. Molto Moderato",
+        "note": "Apple 1452667926「Schubert: Sonata in B-Flat, D. 960」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Friedrich Gulda",
+      "album": "Bach: Das wohltemperierte Klavier",
+      "composer": "J.S. Bach",
+      "previousName": "Johann Sebastian Bach｜Das Wohltemperierte Klavier",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "731c800d-9bfd-4212-be0b-aedc0f5b6ae7",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Johann Sebastian Bach」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 1pkgkA4XSpokkWAvjZk71g、Apple 982173692。"
+      },
+      "research": {
+        "suggestedYear": 1972,
+        "yearNote": "年份 1972 合理（第一冊首發，第二冊 1973 錄）。Spotify 版權 1972/73。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b2739a79c1b1a29c5e86e8b91411",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "為了錄這套巴哈，一台 Bösendorfer Imperial 大鋼琴特地搬進黑森林的錄音室。奧地利鋼琴家顧爾達 1972 和 1973 年在那裡錄下《平均律鍵盤曲集》兩冊，由 MPS 發行。巴哈在每一冊裡，替每個大小調各寫一首前奏曲和一首賦格（同一段旋律先後進來、互相追逐）。麥克風直接架在琴弦上方，幾乎沒有回音，琴聲像貼在耳邊，有時甚至有點逼人。快慢也差很多，有的前奏曲像在做夢，有的不到一分鐘就衝完。他還會踩弱音踏板模仿小聲的古鍵琴，或把音彈得很短，學大鍵琴的聲音。",
+        "sourceUrls": [
+          "https://www.musicweb-international.com/classrev/2016/Jan/Bach_WTC_0300650MSW.htm",
+          "https://www.mps-music.com/?p=1315"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/97/61/639761ff-197b-75f0-e0af-842cfe376da4/mzaf_312839973198893485.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "982173692",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Das wohltemperierte Klavier 1: Prelude No. 1 in C Major, BWV 846",
+        "note": "Apple 982173692「J.S. Bach: Das Wohltemperierte Klavier, Erster Teil, BWV 846-869」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Steffen Schleiermacher & Josef Christof",
+      "album": "Ives / Wyschnegradsky: Quarter-Tone Pieces",
+      "composer": "Ives / Wyschnegradsky",
+      "previousName": "Ivan Wyschnegradsky｜Quarter-Tone Piano Works",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "6eaec4f7-5b5d-401d-b2b0-0d0d4d2c9e60",
+        "upc": "752156014324",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Ivan Wyschnegradsky」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5Mtxo9z4mlX2XiwTFqPpbm、Apple 941844767。"
+      },
+      "research": {
+        "suggestedYear": 2006,
+        "yearNote": "hathut 官網、Bandcamp（頁面載不出）、Discogs API（需授權）、raygum（403）查不到為何錄這張的文字；Gramophone 原文 403，評論內容取自搜尋摘要，寫作時勿直接引號引述。舊掛名只寫 Wyschnegradsky，實際 Ives 占相當份量。jpc 的 Op. 編號有誤植，勿用。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/6eaec4f7-5b5d-401d-b2b0-0d0d4d2c9e60/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 5,
+        "accessibility": 5,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "epic",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 5、accessibility 5，這次不改列頂點。"
+      },
+      "description": {
+        "text": "兩台鋼琴故意調得差一點點，一起彈就像整台琴走了音。這張 2006 年發行，由 Steffen Schleiermacher 和 Josef Christof 合彈，收美國的艾伍士和長住巴黎的俄國人維許尼格拉德斯基。兩人都寫過四分音音樂，也就是把鋼琴相鄰兩鍵的距離再切一半。艾伍士份量不少，有三首四分音曲和《Three-Page Sonata》；維許尼格拉德斯基主要是十二首前奏曲。整張只有琴聲，音和音之間滑溜溜的，剛聽很陌生。Schleiermacher 還錄過凱吉全部鋼琴曲。",
+        "sourceUrls": [
+          "https://www.jpc.de/jpcng/classic/detail/-/art/Ivan-Wyschnegradsky-1893-1979-24-Pr%C3%A4ludien-f%C3%BCr-2-Klaviere/hnum/8661959",
+          "https://en.wikipedia.org/wiki/Steffen_Schleiermacher",
+          "https://en.wikipedia.org/wiki/Quarter_tone"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/68/38/39/683839b1-6429-d7d4-382d-312668b257fc/mzaf_2756688462073420458.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "941844767",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Preludes in Quarter-Tone System: I",
+        "note": "Apple 941844767「Quarter-Tone Pieces」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Hába-Quartett",
+      "album": "Hába: Complete String Quartets",
+      "composer": "Hába",
+      "previousName": "Alois Hába｜Quarter-Tone String Quartets",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "cd698adf-514e-4842-8ada-2c9bc638687f",
+        "upc": "4260063110016",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Alois Hába」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4oGC4WseR0HgAXFadZaffT、Apple 無。"
+      },
+      "research": {
+        "suggestedYear": 2015,
+        "yearNote": "year 暫定 2015 保留（AllMusic／Forced Exposure 2015-02；Spotify 標 2014-12-10 可能為數位先行）。allmusic 連結內容只見於搜尋摘要。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/cd698adf-514e-4842-8ada-2c9bc638687f/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 5,
+        "accessibility": 5,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "legendary",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 5、accessibility 5，這次不改列頂點。"
+      },
+      "description": {
+        "text": "Hába-Quartett 曾因政治因素改名、解散，重組後又把作曲家哈巴的名字掛回來。這套 2015 年的全集收齊這位捷克人的十六首弦樂四重奏，2003 到 2006 年在法蘭克福錄成。哈巴從第二號開始用四分音，音高落在鋼琴相鄰兩鍵的中間，拉起來像故意偏掉一點點。早期幾首還聽得出古典曲子的樣子，後面也有好聽的旋律。他們長年演這套曲子，放得很開，有點像即興。和 1990 年代 Stamitz Quartet 那套相比，這裡的樂器聽起來更近、更亮。可以先聽第七號「聖誕四重奏」。",
+        "sourceUrls": [
+          "https://www.musicweb-international.com/classrev/2015/Mar/Haba_quartets_11001.htm",
+          "https://www.allmusic.com/album/MW0002701583"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "unavailable",
+        "url": "",
+        "source": "none",
+        "httpStatus": 0,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "Apple 沒有這張可試聽的檔。"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Huelgas Ensemble",
+      "album": "F. Caccini: La liberazione di Ruggiero dall'isola d'Alcina",
+      "composer": "Francesca Caccini",
+      "previousName": "Francesca Caccini｜La liberazione di Ruggiero",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "4708cb4c-a297-45d1-bcc6-01e8e200e0f3",
+        "upc": "886445891744",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Francesca Caccini」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4i2tCei8r3F2xOs9tmn9j5、Apple 1347161001。"
+      },
+      "research": {
+        "suggestedYear": 2018,
+        "yearNote": "story：錄音地點與為何錄查不到（查過 Gramophone 403、Limelight 付費牆、classical-music、維基、iTunes）。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/4708cb4c-a297-45d1-bcc6-01e8e200e0f3/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "壞女巫迷住一名騎士，好女巫扮成男人去救他。這齣義大利語歌劇是芙蘭切絲卡·卡契尼寫的，1625 年首演，常被稱為第一部由女性寫的歌劇。比利時指揮 Paul Van Nevel 帶 Huelgas Ensemble 2016 年現場錄下，2018 年發行。劇中的器樂舞曲也重建補上，以前的完整錄音沒有。歌手大多半說半唱，中間穿插輕快的小曲，速度偏穩，唱得不費力，像在小房間裡聽。伴奏有古老的低音弦樂器 lirone，還有三支直笛合奏。可以先聽壞女巫的悲歌〈Ahi, Melissa〉。",
+        "sourceUrls": [
+          "https://itunes.apple.com/lookup?id=1347161001",
+          "https://en.wikipedia.org/wiki/La_liberazione_di_Ruggiero",
+          "https://limelight-arts.com.au/reviews/francesca-caccini-la-liberazione-di-ruggiero-dallisola-dalcina-huelgas-ensemble-paul-van-nevel",
+          "https://www.classical-music.com/reviews/opera/f-caccini-la-liberazione-di-ruggiero-dallisola-dalcina"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/b3/92/b7/b392b7e2-99ba-e83f-5952-0f52a5e4c9a5/mzaf_5784482402187855173.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:16.590Z",
+        "appleCollectionId": "1347161001",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "La liberazione di Ruggiero dall'isola d'Alcina: Scena I. Sinfonia - Cosi perfida Alcina. - Scena II. Qui si può dire (Live)",
+        "note": "Apple 1347161001「Francesca Caccini: La liberazione di Ruggiero dall'isola d'Alcina (Live)」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Lina Tur Bonet",
+      "album": "Jacquet de La Guerre: Violin Sonatas (Paris 1707)",
+      "composer": "Jacquet de La Guerre",
+      "previousName": "Elisabeth Jacquet de La Guerre｜Sonatas & Cantatas",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "1b7f9516-b13d-4e4f-bb22-3345c14e12da",
+        "upc": "7619990103801",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Elisabeth Jacquet de La Guerre」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 2sjuzbqiXtgZ7bD62ic8yb、Apple 1271921282。"
+      },
+      "research": {
+        "suggestedYear": 2017,
+        "yearNote": "story：為何錄、錄音時地查不到（arkivmusic 404、qobuz 403、官網首頁無文字）。arkivmusic 那條內容取自搜尋摘要。年份 2017 正確（iTunes 2017-09-15）。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/1b7f9516-b13d-4e4f-bb22-3345c14e12da/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "法國作曲家賈凱·德·拉蓋爾大約五歲就進凡爾賽宮演奏，後來把這六首曲子獻給路易十四。西班牙小提琴家 Lina Tur Bonet 把這套 1707 年在巴黎出版的小提琴奏鳴曲一次錄齊，2017 年發行。整張只有三個人：她拉小提琴，Patxi Montero 拉古大提琴（一種老式的低音弦樂器），Kenneth Weiss 彈大鍵琴（聲音清脆的老式鍵盤）。大鍵琴有時不只是伴奏，會和小提琴平起平坐，各彈各的旋律。曲子有法國味，也有義大利味，快慢和輕重分得清楚，但不誇張，細節很細緻。",
+        "sourceUrls": [
+          "https://itunes.apple.com/lookup?id=1271921282",
+          "https://en.wikipedia.org/wiki/%C3%89lisabeth_Jacquet_de_La_Guerre",
+          "https://linaturbonet.com/cds-1"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b5/30/29/b530299b-eefe-62fe-a3bb-89968ba96777/mzaf_279235159327958594.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1271921282",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Violin Sonata No. 1 in D Minor: I. Adagio",
+        "note": "Apple 1271921282「Jacquet de La Guerre: Violin Sonatas Nos. 1-6」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Johannes Goritzki",
+      "album": "Farrenc: Symphonies 1 & 3",
+      "composer": "Farrenc",
+      "previousName": "Louise Farrenc｜Symphony no. 3",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "4f5c5f4e-b30c-45a2-a269-b4b16a8f0142",
+        "upc": "761203960323",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Louise Farrenc」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4jfZbf5m9pwnsIPEvLGzSk、Apple 675920899。"
+      },
+      "research": {
+        "suggestedYear": 1998,
+        "yearNote": "year 1998 正確；Spotify 標 2000 不準。樂團名專輯封面／通路有 Philharmonia Hannover、NDR Radio-Philharmonie 兩種寫法。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/4f5c5f4e-b30c-45a2-a269-b4b16a8f0142/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "德國唱片公司 CPO 想錄下法倫克的全部管弦樂曲，這張是第一步。法倫克是十九世紀巴黎音樂院唯一的女性鋼琴教授，這裡收她的第一號和第三號交響曲。1998 年發行，由 Johannes Goritzki 指揮北德廣播漢諾瓦愛樂。音樂接近海頓、莫札特和貝多芬那一路，沒有人唱。第一號常常突然換調，像走到一半忽然轉彎，第三樂章的重音又粗又大膽；第三號的慢樂章很抒情。和後來 Naxos 的版本相比，這裡樂團人數多，廳裡的回音也長，激動的地方更有份量，銅管和木管的聲音特別大。",
+        "sourceUrls": [
+          "https://www.jpc.de/jpcng/cpo/detail/-/art/Louise-Farrenc-1804-1875-Symphonien-Nr-1-3/hnum/8389514",
+          "https://de.wikipedia.org/wiki/Johannes_Goritzki",
+          "https://en.wikipedia.org/wiki/Louise_Farrenc",
+          "https://www.musicweb-international.com/classrev/2020/May/Farrenc_sy1_8574094.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f4/ad/5f/f4ad5f3f-3934-9da3-571d-6a7a2373c92f/mzaf_13162468094140397146.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:19.806Z",
+        "appleCollectionId": "675920899",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Symphony No. 3 in G Minor, Op. 36: I. Adagio - Allegro",
+        "note": "Apple 675920899「Farrenc: Symphonies Nos. 1 and 3」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Els Biesemans",
+      "album": "Fanny Mendelssohn: Das Jahr",
+      "composer": "Fanny Mendelssohn",
+      "previousName": "Fanny Mendelssohn｜Das Jahr",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "2703f126-254e-4532-84f3-e1bcae2631f9",
+        "upc": "4260036252446",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Fanny Mendelssohn」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 2KGWJ5aVsLZDvwx7QWeegP、Apple 556587320。"
+      },
+      "research": {
+        "suggestedYear": 2012,
+        "yearNote": "錄音日期地點未載。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/2703f126-254e-4532-84f3-e1bcae2631f9/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "一個月一首，芬妮·孟德爾頌用十二首鋼琴曲記下和丈夫的義大利之旅。這套《一年》寫於 1841 年，像一本用琴彈的旅行日記。比利時鋼琴家 Els Biesemans 這張 2012 年發行，是她第一次用古鋼琴錄音。古鋼琴是早期的鋼琴，她彈的這台 Pleyel 只比曲子晚十年左右，聲音偏暗，像作夢，和現在的大鋼琴很不一樣。她彈得熱情，快的曲子忽快忽慢，情緒很濃，手上卻不吃力。〈六月〉有兩個版本，她兩個都彈了。後面還收了幾首小曲，像是跟羅馬道別的〈Abschied von Rom〉。",
+        "sourceUrls": [
+          "https://www.genuinclassics.com/gen12244-fanny-hensel-mendelssohn-1805-1847",
+          "https://musicweb-international.com/classrev/2017/Apr/Hensel_Jahr_CD228.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/04/b4/cc/mzi.rlpxkwqq.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:21.558Z",
+        "appleCollectionId": "556587320",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Das Jahr: 12 Characterstucke: No. 9. September",
+        "note": "Apple 556587320「Mendelssohn-Hensel: Das Jahr」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Francesco Nicolosi",
+      "album": "Clara Schumann: Piano Concerto / Piano Trio",
+      "composer": "Clara Schumann",
+      "previousName": "Clara Schumann｜Piano Concerto / Piano Trio",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "14211a0b-2e33-4f25-9b43-268b8c3d1882",
+        "upc": "747313255221",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Clara Schumann」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 1Iw0xke0kbsuDTgtJwslz8、Apple 60626614。"
+      },
+      "research": {
+        "suggestedYear": 2005,
+        "yearNote": "year 2005 正確。掛名只寫 Nicolosi，協奏曲指揮為 Stefania Rinaldi。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/14211a0b-2e33-4f25-9b43-268b8c3d1882/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "克拉拉·舒曼十三歲開始寫這首鋼琴協奏曲，十六歲生日前就寫完了。義大利鋼琴家 Francesco Nicolosi 2004 年在拿坡里的教堂錄下它，由 Stefania Rinaldi 指揮 Alma Mahler Sinfonietta 伴奏，隔年發行。三個樂章緊緊相連，中間那段整個樂團都停下來，只剩鋼琴和一支大提琴，再由定音鼓滾奏帶進最後一段。另一首鋼琴三重奏晚十一年寫成，由鋼琴、小提琴、大提琴合奏，慢的段落彈得偏快。鋼琴清楚穩定，三個人配合得好，優雅不做作。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2005/apr05/Clara_Schumann_concerto_8557552.htm",
+          "https://en.wikipedia.org/wiki/Piano_Concerto_(Clara_Schumann)",
+          "https://musicweb-international.com/classrev/2005/May05/claraschumann_pianoconcerto_8557552.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/dc/4e/6a/dc4e6a9d-9dd3-744c-339d-e683eb174f9b/mzaf_8257023674199072661.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "60626614",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Piano Concerto in A Minor, Op. 7: I. Allegro maestoso",
+        "note": "Apple 60626614「Clara Schumann: Piano Concerto & Piano Trio」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Leo McFall",
+      "album": "Emilie Mayer: Symphonies 1 & 2",
+      "composer": "Mayer",
+      "previousName": "Emilie Mayer｜Symphonies",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "c021cb6b-65d5-4d7f-a10e-52b577387a2a",
+        "upc": "761203529322",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Emilie Mayer」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 3fdu0pR1p5YEuaTLQwBXO7、Apple 1520421903。"
+      },
+      "research": {
+        "suggestedYear": 2020,
+        "yearNote": "Pizzicato 與 Presto 內容取自搜尋摘要（直接抓取 429／403）。McFall 是否首次錄音查無出處，勿寫「首錄」。維基的創作年表前後不一。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/c021cb6b-65d5-4d7f-a10e-52b577387a2a/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "艾蜜莉·梅耶生前拿過普魯士王室頒的藝術金牌，死後卻很久沒什麼人演她的曲子。近幾十年才有人重新錄她的音樂，這張 2020 年發行的唱片就是其中之一，由 Leo McFall 指揮北德廣播愛樂，演她的第一號和第二號交響曲。兩首都是她跟作曲家 Carl Loewe 學作曲時寫的，那時還沒搬去柏林。整張只有樂團，沒有人唱，旋律好聽，寫得很精緻。平常聽孟德爾頌、舒曼的人會覺得很親切；慢樂章還聽得出貝多芬的影子。想認識她，可以從這兩首聽起。",
+        "sourceUrls": [
+          "https://www.classicalmusicsentinel.com/KEEP/mayer.html",
+          "https://en.wikipedia.org/wiki/Emilie_Mayer"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/6b/cb/5a/6bcb5add-4a8c-1f32-ea54-763e80e097a0/mzaf_15014317594090990492.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:24.691Z",
+        "appleCollectionId": "1520421903",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Symphony No. 2 in E Minor: III. Un poco adagio cantabile",
+        "note": "Apple 1520421903「Mayer: Symphonies Nos. 1 & 2」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Kenneth Schermerhorn",
+      "album": "Beach: Gaelic Symphony / Piano Concerto",
+      "composer": "Beach",
+      "previousName": "Amy Beach｜Gaelic Symphony",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "001f4b77-f923-3721-a59b-1bfff72c0ace",
+        "upc": "636943913925",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Amy Beach」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5RHqEmgcDpIl0TRWcD9qE9、Apple 19363325。"
+      },
+      "research": {
+        "suggestedYear": 2003,
+        "yearNote": "year 2003 正確（MB 2003-04）。掛名指揮，鋼琴家 Alan Feinberg 應在簡介提及。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/001f4b77-f923-3721-a59b-1bfff72c0ace/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "德弗札克鼓勵美國人用本土音樂作曲，艾美·畢琪卻回頭去找愛爾蘭民謠。她的《蓋爾》交響曲用了三首愛爾蘭曲調，1896 年首演，是第一部由美國女性寫成並出版的交響曲。這張由 Kenneth Schermerhorn 指揮 Nashville 交響樂團，2002 年在當地錄音，隔年發行。開頭弦樂在低處翻滾，主旋律再升起來。弦樂聲音很厚，慢樂章和最後一章放得慢一點。另一首鋼琴協奏曲由 Alan Feinberg 獨奏，樂團份量重，鋼琴又快又難，第一樂章特別長。琴聲偏硬，錄得很靠近。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2003/Aug03/Amy_BEACH_sutton.htm",
+          "https://en.wikipedia.org/wiki/Gaelic_Symphony",
+          "https://www.classicstoday.com/?p=9380"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/af/04/8a/af048a4d-18eb-133b-b9e1-c0d29b79b4d4/mzaf_15676294344094363413.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:26.195Z",
+        "appleCollectionId": "19363325",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Scherzo: Vivaco (Perpetuum Mobile)",
+        "note": "Apple 19363325「Piano Concerto/Gaelic Symphony」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Sakari Oramo",
+      "album": "Smyth: Mass in D / Overture to The Wreckers",
+      "composer": "Smyth",
+      "previousName": "Ethel Smyth｜The Wreckers",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "b281c4c7-a7dd-49c2-bcd7-0ac3304616fe",
+        "upc": "095115524022",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Ethel Smyth」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 0rNmjrpmXckU4IWC6JoZ09、Apple 1761726473。"
+      },
+      "research": {
+        "suggestedYear": 2019,
+        "yearNote": "舊卡是歌劇《The Wreckers》，新盤主體是彌撒，簡介勿寫成歌劇錄音。year 2019 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/b281c4c7-a7dd-49c2-bcd7-0ac3304616fe/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "1889 年聖誕夜，艾瑟·史密斯在病中讀了一本宗教書，重新有了信仰。她後來寫出這首 D 大調彌撒，1893 年首演後幾乎沒人演，到 1924 年才再上台。這張 2019 年錄音並發行，由 Sakari Oramo 指揮 BBC 交響樂團與合唱團，加上四位獨唱，用拉丁文唱。史密斯要求把〈榮耀頌〉挪到最後，Oramo 照做。合唱團人多聲音大，咬字卻很清楚，小聲和大聲差很多，很有現場的衝擊力，也聽得出布拉姆斯《德意志安魂曲》的影子。另外收了她的歌劇《The Wreckers》序曲。",
+        "sourceUrls": [
+          "https://www.chandos.net/products/catalogue/CHSA%205240",
+          "https://www.musicweb-international.com/classrev/2019/Nov/Smyth_mass_CHSA5240.htm",
+          "https://en.wikipedia.org/wiki/Mass_in_D_(Smyth)",
+          "https://theclassicreview.com/?p=3385"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/cd/d5/c1cdd525-c885-3fb0-316b-5b2a8891982b/mzaf_12212498891228129939.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:28.343Z",
+        "appleCollectionId": "1761726473",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Mass in D: I. Kyrie eleison",
+        "note": "Apple 1761726473「Smyth: Mass in D & Overture to The Wreckers」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Yan Pascal Tortelier",
+      "album": "Lili Boulanger: Faust et Hélène",
+      "composer": "Lili Boulanger",
+      "previousName": "Lili Boulanger｜Faust et Hélène",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "2f860a56-d009-4019-b3d6-9928d1f97b03",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Lili Boulanger」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4MIHsjykUGTTwE7jMWbiZS、Apple 1761598883。"
+      },
+      "research": {
+        "suggestedYear": 1999,
+        "yearNote": "Gramophone 大獎類別說法不一（Chandos 頁寫 Best Orchestral，搜尋摘要寫 Best Choral），簡介只寫「Gramophone 大獎」。女中音名 Chandos 作 Ann Murray。year 1999 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/2f860a56-d009-4019-b3d6-9928d1f97b03/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "靠著這部《Faust et Hélène》，莉莉·布朗傑成為第一位拿到羅馬大獎音樂類首獎的女性。這是 1913 年的清唱劇，有劇情但只唱不演：浮士德拿靈魂換見海倫一面，最後鬼魂把她帶走。這張 1999 年由 Yan Pascal Tortelier 指揮 BBC 愛樂錄成，用法語唱，拿過 Gramophone 大獎。樂團很大，聽得出德布西和華格納的影響，演得很有戲，有些地方讓人發毛。Lynne Dawson 唱的海倫低沉不安，浮士德熱情衝動。另收兩首詩篇、兩首管弦小曲。",
+        "sourceUrls": [
+          "https://www.chandos.net/products/catalogue/CHAN%209745",
+          "https://en.wikipedia.org/wiki/Faust_et_H%C3%A9l%C3%A8ne",
+          "https://musicweb-international.com/classrev/2000/dec00/Boulanger.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/d1/ec/e5d1ec0d-31b1-30f4-b527-1842285069ef/mzaf_839897119047193195.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:30.158Z",
+        "appleCollectionId": "1761598883",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "D'un matin de printemps",
+        "note": "Apple 1761598883「Boulanger: Faust et Hélène」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Martin Roscoe & Endellion Quartet",
+      "album": "Beach: Piano Quintet / Clarke: Piano Trio / Viola Sonata",
+      "composer": "Beach / Rebecca Clarke",
+      "previousName": "Rebecca Clarke｜Viola Sonata",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "432d7b71-816b-435d-8ab7-d91d43b32fb0",
+        "upc": "743625093223",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Rebecca Clarke」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5dkyKgMbHCianNSSrlsg8l、Apple 1452254236。"
+      },
+      "research": {
+        "suggestedYear": 1995,
+        "yearNote": "Gramophone 內容取自搜尋摘要。原廠牌 ASV，Spotify 顯示 Decca (UMO) 是後來歸屬。year 1995 正確；錄音日期查不到。掛名 Endellion Quartet：Clarke 兩曲僅部分團員。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/432d7b71-816b-435d-8ab7-d91d43b32fb0/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "曾有報紙猜，蕾貝卡·克拉克這個名字是男作曲家 Bloch 的化名。她 1919 年拿中提琴奏鳴曲去比賽，和 Bloch 同分，獎給了對方。這張 1995 年發行，由鋼琴家 Martin Roscoe 和英國 Endellion 四重奏的團員合作，收了這首奏鳴曲、她的鋼琴三重奏，還有艾美·畢琪的鋼琴五重奏。奏鳴曲只有中提琴和鋼琴，聲音厚、情緒濃。畢琪的五重奏是鋼琴加四把弦樂器，主題從布拉姆斯的五重奏改來，聽起來也像他。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Rebecca_Clarke_(composer)",
+          "https://en.wikipedia.org/wiki/Amy_Beach",
+          "https://musicweb-international.com/classrev/2021/Jun/American-quintets-CHAN20224.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/d6/31/48/d631480b-cbc7-0708-19bf-1d1fb1ebc849/mzaf_4119018595881957521.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:31.861Z",
+        "appleCollectionId": "1452254236",
+        "storefront": "GB",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Piano Quintet in F-Sharp Minor, Op. 67: 2. Adagio espressivo",
+        "note": "Apple 1452254236「Beach: Piano Quintet / Clarke: Piano Trio; Viola Sonata」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Silesian Quartet",
+      "album": "Bacewicz: Complete String Quartets",
+      "composer": "Bacewicz",
+      "previousName": "Grażyna Bacewicz｜String Quartets",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "4a253e05-1eee-4835-836c-4d0db0a13600",
+        "upc": "5060946849045",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Grażyna Bacewicz」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 0gF6IUu9380qrZLwtgSFs9、Apple 1761679993。"
+      },
+      "research": {
+        "suggestedYear": 2016,
+        "yearNote": "另有搜尋摘要稱獲 2017 Gramophone 室內樂大獎（gramophone.co.uk/awards/gramophone-classical-music-awards-2017/chamber，抓不到原文，寫前可再核）。year 2016 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/4a253e05-1eee-4835-836c-4d0db0a13600/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "epic",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 4，這次不改列頂點。"
+      },
+      "description": {
+        "text": "巴采維奇當過樂團首席小提琴，車禍重傷後不能再上台，從此專心作曲。這套收齊她 1938 到 1965 年寫的七首弦樂四重奏，由波蘭的 Silesian Quartet 演奏，2016 年發行。四個人平常就常演這些曲子，所以拉得很有把握，有力氣但不刺耳，錄音也很清楚。曲子照寫作先後排，當時的全集只有這套這樣做，從頭聽就聽得到她怎麼變。第一號是在巴黎念書時寫的，有法國味；中間幾首像古典時期的曲子，比較工整；到了 1960 年代的第六、第七號，聲音就變得很前衛。",
+        "sourceUrls": [
+          "https://polishmusic.usc.edu/?p=6314",
+          "https://musicweb-international.com/classrev/2016/Oct/Bacewicz_quartets_CHAN10904.htm",
+          "https://en.wikipedia.org/wiki/Gra%C5%BCyna_Bacewicz",
+          "https://gramophone.co.uk/review/bacewicz-string-quartets"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/71/33/c7713351-0aac-3241-4b27-a05625f0988f/mzaf_17785142130223233749.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1761679993",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "String Quartet No. 1: I. Moderato",
+        "note": "Apple 1761679993「Bacewicz: Complete String Quartets」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Karen Cargill & Simon Lepper",
+      "album": "Alma & Gustav Mahler: Lieder",
+      "composer": "Alma Mahler / Mahler",
+      "previousName": "Alma Mahler｜Lieder",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "0f4cbddd-20c2-4a91-9eca-b33cf9c70f3f",
+        "upc": "691062045322",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Alma Mahler」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 0ErDtf0TBPOOaD1nt3z9Tp、Apple 1561291830。"
+      },
+      "research": {
+        "suggestedYear": 2014,
+        "yearNote": "Alma 五首歌出版年 1910／1911 維基前後不一。year 2014 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release/1d3722c8-e5f5-4303-92d3-17d9120e0cb0/front-1200",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "馬勒婚前寫信要艾瑪放棄作曲，九年後又親自幫她把歌修好出版。這張 2014 年發行，把夫妻兩人的歌放在一起：艾瑪·馬勒的五首，加上馬勒的《呂克特歌曲》《流浪青年之歌》和〈Urlicht〉。蘇格蘭次女高音 Karen Cargill 用德語唱，Simon Lepper 彈鋼琴。馬勒這幾首平常多半配整個樂團，這裡只有歌聲和一架鋼琴，安靜得多。Cargill 嗓子厚實，《流浪青年之歌》唱得最有勁。艾瑪的歌和聲很大膽，可以先聽〈In meines Vaters Garten〉。",
+        "sourceUrls": [
+          "https://www.musicweb-international.com/classrev/2014/Sep14/Mahler_lieder_CKD453.htm",
+          "https://en.wikipedia.org/wiki/Alma_Mahler",
+          "https://www.classical-music.com/reviews/mahler-lieder-sept-14"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/de/2a/fd/de2afd54-7ac9-0538-a9f1-5bcb3c2d95bc/mzaf_18230056931577888879.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1561291830",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Fünf Lieder: I. Die stille Stadt",
+        "note": "Apple 1561291830「Alma & Gustav Mahler: Lieder」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Lothar Zagrosek",
+      "album": "Ullmann: Der Kaiser von Atlantis",
+      "composer": "Ullmann",
+      "previousName": "Viktor Ullmann｜Der Kaiser von Atlantis",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "f25c0830-0e4e-3a83-8e0f-0bf6f7fa3dbd",
+        "upc": "028944085426",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Viktor Ullmann」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 6zezWQF9BaXdpENpIv206t、Apple 1452562592。"
+      },
+      "research": {
+        "suggestedYear": 1994,
+        "yearNote": "錄音年 1993、發行 1994。歌手陣容中 Mazura、Vermillion 取自圖書目錄搜尋摘要（USHMM）。 前兩條的系列名、歌手陣容取自搜尋摘要；系列名寫前可再核。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/f25c0830-0e4e-3a83-8e0f-0bf6f7fa3dbd/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "一齣在集中營裡排練的歌劇，納粹不准演，因為劇中皇帝太像希特勒。這是烏爾曼和編劇 Peter Kien 約 1943 年在 Terezín 寫的《亞特蘭提斯的皇帝》。兩人都在奧斯威辛遇害，手稿靠倖存者保住，1975 年才首演。這張 1993 年在萊比錫錄音，隔年發行，由 Lothar Zagrosek 指揮萊比錫布商大廈管弦樂團，用德語唱。原譜是小樂隊，有班鳩琴、薩克斯風和小風琴；這一版把人數加多，大鍵琴也換成鋼琴，聲音更厚。還聽得到路德的聖詩〈Ein feste Burg〉。",
+        "sourceUrls": [
+          "https://collections.ushmm.org/search/catalog/bib38405",
+          "https://en.wikipedia.org/wiki/Der_Kaiser_von_Atlantis",
+          "https://musicweb-international.com/classrev/2004/Jun04/ullman_Atlantis.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/bc/04/f9/bc04f90a-8b83-2e3c-5c1b-08618b327d9b/mzaf_3480015813031398788.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452562592",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Der Kaiser von Atlantis: Hallo, hallo",
+        "note": "Apple 1452562592「Ullmann: Der Kaiser von Atlantis / Hölderlin-Lieder」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Joža Karas",
+      "album": "Krása: Brundibár / Domažlický: Czech Songs",
+      "composer": "Krása",
+      "previousName": "Hans Krása｜Brundibár",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "f57e6e19-c9c4-4a5d-b709-5fc288957d6b",
+        "upc": "723385519324",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Hans Krása」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 1qbHfNYPYWj0YyFRxFqAi1、Apple 262537169。"
+      },
+      "research": {
+        "suggestedYear": 1993,
+        "yearNote": "營中首演日期維基作 1943-09-23；另一 MusicWeb 頁作 1942-43 冬，以維基為準（1942 冬是布拉格孤兒院首演）。錄音年月僅見搜尋摘要，寫作不要寫。Domažlický 歌曲由誰唱未查到。搜尋摘要稱 1992-06 布拉格錄音，但沒有可指認的網址，故 recorded 留空。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/f57e6e19-c9c4-4a5d-b709-5fc288957d6b/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "集中營裡的孩子，曾經把這齣兒童歌劇演了 55 場。克拉薩 1938 年寫好《Brundibár》，被關進 Terezín 集中營後憑記憶重寫樂譜；多數演出的孩子和他本人，後來都在奧斯威辛遇害。指揮 Joža Karas 1970 年得知樂譜藏在布拉格，後來帶捷克的兒童合唱團用捷克語錄成這張，1993 年發行。故事講一對兄妹想替媽媽買牛奶，在市場唱歌被手搖風琴藝人趕走，最後靠動物和鎮上小孩幫忙。樂團照營中的編制，有鋼琴、手風琴和吉他，旋律帶點爵士味，孩子唱得生動，偶爾生澀。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Joza_Karas",
+          "https://en.wikipedia.org/wiki/Brundib%C3%A1r",
+          "https://www.classical-music.com/reviews/opera/krasadomazlicky",
+          "https://www.classicstoday.com/review/review-13321"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/43/8a/6a/mzm.uzfoxvpy.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "262537169",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Brundibár, Act I: Scene 1",
+        "note": "Apple 262537169「Composers from Theresienstadt 1941-1945 - Krása: Brundibár」。",
+        "popularity": "keep-no-signal"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Andreas Delfs",
+      "album": "Schulhoff: Concertos alla Jazz",
+      "composer": "Schulhoff",
+      "previousName": "Erwin Schulhoff｜Concertos alla Jazz",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "6112242d-7b4a-41fa-8bdb-27e21edadcc9",
+        "upc": "028944481921",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Erwin Schulhoff」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 2NxQeGMqG88OqK7ilWNIYq、Apple 1452580277。"
+      },
+      "research": {
+        "suggestedYear": 1995,
+        "yearNote": "針對本版的樂評全文抓不到（classical.net 503、Gramophone 403），sound 只有曲子本身描述。MusicWeb 一處說 1994 發行，Spotify/版權 1995，維持 1995。附錄的作曲家自彈片段僅見館藏目錄摘要，請核對。Gramophone 1995-12 有評。搜尋摘要稱『爵士"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/6112242d-7b4a-41fa-8bdb-27e21edadcc9/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "汽船汽笛、汽車喇叭和鐵砧，都被舒霍夫寫進鋼琴協奏曲。這張 1995 年發行，由 Andreas Delfs 指揮不來梅的德意志室內愛樂，收他 1923 到 1930 年寫的三首協奏曲。舒霍夫是布拉格出生的猶太作曲家，很早就把爵士節奏放進古典音樂，後來被納粹列為「墮落」藝術家，1942 年死在拘留營。鋼琴協奏曲用了一大堆打擊樂器，聲音一直在變；長笛和鋼琴的雙協奏曲，節奏輕快有彈性；最後一首由 Hawthorne 弦樂四重奏和一整團管樂合奏，很熱鬧，有點像史特拉汶斯基。",
+        "sourceUrls": [
+          "https://library.holycross.edu/Record/eres_on1226070103/Details",
+          "https://en.wikipedia.org/wiki/Erwin_Schulhoff",
+          "https://musicweb-international.com/classrev/2014/Jul14/Schulhoff_concertos_C5197.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b3/cc/42/b3cc4257-c2d4-7a16-bd58-2d9cd856f430/mzaf_14585705335711908265.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452580277",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Concerto for Piano & Small Orchestra, Op. 43, WV66: I. Molto sostenuto / Alla marcia maestoso",
+        "note": "Apple 1452580277「Schulhoff: Concertos alla Jazz」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Hawthorne String Quartet",
+      "album": "Haas / Krása: String Quartets",
+      "composer": "Pavel Haas / Krása",
+      "previousName": "Pavel Haas｜String Quartets",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "b63f186f-1479-46fc-b350-4779cd01bcb0",
+        "upc": "028944085327",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Pavel Haas」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4LPUroecGQNYBtMCjIz6Kd、Apple 1452138046。"
+      },
+      "research": {
+        "suggestedYear": 1994,
+        "yearNote": "本版終樂章是否加打擊樂未查實（只能從 Hurwitz 比較推測，勿寫）。本版聲音的樂評全文抓不到。Krása 弦四曲子聲音未查到。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/b63f186f-1479-46fc-b350-4779cd01bcb0/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "波士頓交響樂團有四位團員，專門演奏集中營裡的作曲家寫的曲子。他們組成 Hawthorne 弦樂四重奏，1994 年推出這張，收帕維爾·哈斯的第 2、第 3 號弦樂四重奏，和克拉薩 1921 年的弦樂四重奏。兩位作曲家同年出生，都被關進 Terezín 集中營，1944 年 10 月在奧斯威辛遇害。整張只有兩把小提琴、一把中提琴和一把大提琴，沒有人唱。哈斯的第 2 號寫夏天出遊，有風景、馬車、月亮和狂野的夜晚，最後一段混了民謠旋律和爵士節奏，可以從這首聽起。",
+        "sourceUrls": [
+          "https://gramophone.co.uk/review/haaskr%C3%A1sa-string-quartets",
+          "https://en.wikipedia.org/wiki/Hawthorne_String_Quartet",
+          "https://en.wikipedia.org/wiki/Hans_Kr%C3%A1sa",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._2_(Haas)"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/f9/26/8a/f9268afb-ed1d-6e7a-3f1f-a5b01d7b88e5/mzaf_6149020189093158856.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452138046",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "String Quartet No. 2, Op. 7 - \"Z opicich hor\": I. Andante \"Krajina\"",
+        "note": "Apple 1452138046「Haas - Krasa: String Quartets」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Lothar Zagrosek",
+      "album": "Schreker: Die Gezeichneten",
+      "composer": "Schreker",
+      "previousName": "Franz Schreker｜Die Gezeichneten",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "4ced97ff-0787-4a35-9185-bede654a0be9",
+        "upc": "028944444223",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Franz Schreker」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4sf8KR0UpwEa3e7QaZ67pH、Apple 1452505551。"
+      },
+      "research": {
+        "suggestedYear": 1995,
+        "yearNote": "發行年 MusicWeb 作 1993/94、Decca 版權與 Spotify 1995，維持 1995。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/4ced97ff-0787-4a35-9185-bede654a0be9/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "epic",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 4，這次不改列頂點。"
+      },
+      "description": {
+        "text": "策姆林斯基請許瑞克寫一個醜男人的悲劇，許瑞克寫完劇本，自己譜成歌劇。《Die Gezeichneten》1918 年首演後大受矚目，1933 年遭納粹禁演。這套由 Lothar Zagrosek 1994 年指揮柏林德意志交響樂團錄音，隔年發行。故事在 16 世紀的熱那亞，駝背貴族遇上想畫他的女畫家，她卻落入浪蕩伯爵手中。樂團非常大，光法國號就有六支，還有兩架豎琴、鋼琴和鑼，聲音濃豔閃亮，又帶點陰森，會讓人想到後來的好萊塢電影配樂。歌手用德語唱，Zagrosek 帶得很穩。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Die_Gezeichneten",
+          "https://www.classical-music.com/reviews/opera/schreker-9",
+          "https://musicweb-international.com/classrev/2003/Feb03/schreker%20gezeichneten.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/bd/f2/9a/bdf29aa7-6f2a-0c0e-3c25-72ab31f134c8/mzaf_6443118230278526758.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452505551",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Die Gezeichneten: Prelude to Act I",
+        "note": "Apple 1452505551「Schreker: Die Gezeichneten」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Lorin Maazel",
+      "album": "Zemlinsky: Lyric Symphony",
+      "composer": "Zemlinsky",
+      "previousName": "Alexander Zemlinsky｜Lyric Symphony",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "3abd777b-a1a1-4b2c-a24f-76d7df89e9d8",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Alexander Zemlinsky」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 014DN6vR8jlxrd67I1n5nD、Apple 1452132831。"
+      },
+      "research": {
+        "suggestedYear": 1982,
+        "yearNote": "錄音場地部分目錄作 Philharmonie，採 MusicWeb 的 Jesus-Christus Kirche。DG 1982 為首次發行，year 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b27312ab3d7ea75f1ef048069342",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "兩位歌手輪流獨唱七段泰戈爾的詩，從頭到尾沒有停。這是策姆林斯基的《抒情交響曲》，馬捷爾（Lorin Maazel）1981 年指揮柏林愛樂在教堂裡錄音，隔年由 DG 發行。策姆林斯基 1922 到 1923 年寫這首曲子，想寫的是馬勒《大地之歌》那樣的音樂。女高音 Julia Varady 和男中音費雪狄斯考用德語唱，樂團很大，聲音濃烈，但人聲和樂團的比例剛好，不會被蓋過去。和其他幾個版本比，馬捷爾這次指揮得特別投入，費雪狄斯考有戲劇性，也有溫柔的時候。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2010/Mar10/Zemlinsky_Lyrische_9120.htm",
+          "https://en.wikipedia.org/wiki/Lyric_Symphony_(Zemlinsky)",
+          "https://enjoythemusic.com/magazine/music/0509/classical/zemlinsky.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/2c/9e/d52c9e84-ea54-0b12-39b0-520d92907d59/mzaf_14988057846694471309.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452132831",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Lyrische Symphonie, Op. 18: I. Langsam - mit ernst-leidenschaftlichem Ausdruck \"Ich bin friedlos, ich bin durstig nach fernen Dingen\"",
+        "note": "Apple 1452132831「Zemlinsky: Lyric Symphony」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Erich Leinsdorf",
+      "album": "Korngold: Die tote Stadt",
+      "composer": "Korngold",
+      "previousName": "Erich Wolfgang Korngold｜Die tote Stadt",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "e198178c-dd48-466e-8168-e54e50fcd8cd",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Erich Wolfgang Korngold」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5Xq0xt2wSa3RgVymZbQX9o、Apple 327369460。"
+      },
+      "research": {
+        "suggestedYear": 1975,
+        "yearNote": "舊片段錄音（1924 前後、1952 廣播）不算完整首錄。year 1975 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b273fa52d3ae28baeb6379784e2a",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "康果爾德 23 歲寫紅的歌劇，等了五十多年才有第一套完整錄音。這就是 Erich Leinsdorf 1975 年在慕尼黑指揮的《死城》，全譜一段都沒刪。歌劇 1920 年首演，後來遭納粹禁演。男主角 Paul 整天守著亡妻的回憶，直到遇見長得很像她的舞者 Marietta。樂團人數加多，聲音非常豐厚，用德語唱。René Kollo 的嗓音明亮熱切，Carol Neblett 一人唱亡妻和舞者，活潑奔放。最有名的一首是〈Glück, das mir verblieb〉。",
+        "sourceUrls": [
+          "https://www.musicweb-international.com/classrev/2021/May/Korngold-Tote-2CDLX7376.htm",
+          "https://en.wikipedia.org/wiki/Die_tote_Stadt",
+          "https://musicweb-international.com/classrev/2002/Nov02/Korngold_Die_Tote_Stadt.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/77/4a/b5774aaa-b970-c123-a291-49d94ccbdedd/mzaf_2576810262699502849.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:46.104Z",
+        "appleCollectionId": "327369460",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Die Tote Stadt: Act I Glück, Das Mir Verblieb (Marietta's Lied)",
+        "note": "Apple 327369460「Korngold: Die Tote Stadt」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Mirga Gražinytė-Tyla",
+      "album": "Weinberg: The Passenger",
+      "composer": "Weinberg",
+      "previousName": "Mieczysław Weinberg｜The Passenger",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "988926f1-39be-4060-b976-205e00502c9c",
+        "upc": "00028948663149",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Mieczysław Weinberg」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 6wUfGx0bQMmBRjbUqOslzA、Apple 1790387638。"
+      },
+      "research": {
+        "suggestedYear": 2025,
+        "yearNote": "本錄音實際唱哪幾種語言未在來源查到（多語版是一般情況，寫作時勿斷言本版）。Gramophone 全文 403。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/988926f1-39be-4060-b976-205e00502c9c/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 4，這次不改列頂點。"
+      },
+      "description": {
+        "text": "遠洋客輪上，前集中營看守認出一名乘客，像是她當年管過的囚犯。這是魏因貝格的歌劇《The Passenger》，原著作者自己就是奧斯威辛的倖存者。這套由 Mirga Gražinytė-Tyla 指揮，2024 年在馬德里現場錄音，隔年發行，是她替 DG 錄的第一套歌劇。魏因貝格 1968 年就寫好，2006 年才首演。船上的舞會有手風琴和吉他組成的小樂隊，大樂團裡還有薩克斯風。有一場，囚犯 Tadeusz 不肯拉指揮官愛聽的圓舞曲，改拉巴哈的〈夏康舞曲〉，琴當場被砸爛。",
+        "sourceUrls": [
+          "https://www.deutschegrammophon.com/en/artists/mirga-grazinyte-tyla/news/mirga-grazinyte-tyla-conducts-mieczysaw-weinbergs-first-opera-the-passenger-274967",
+          "https://en.wikipedia.org/wiki/The_Passenger_(opera)",
+          "https://de.wikipedia.org/wiki/Die_Passagierin_(Oper)"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/43/a2/8343a2fa-5484-527e-addc-6cf2e4983b01/mzaf_18214275797554981737.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1790387638",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "The Passenger, Act I Scene 1: Prelude",
+        "note": "Apple 1790387638「Weinberg: The Passenger」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Ilan Volkov",
+      "album": "Roslavets: Chamber Symphony / In the Hours of the New Moon",
+      "composer": "Roslavets",
+      "previousName": "Nikolai Roslavets｜Chamber Works",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "341fe84e-6289-4323-99e8-e2269d3ed590",
+        "upc": "034571174846",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Nikolai Roslavets」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 0xFTemwy9v1DUpKPS1QAmV、Apple 576001788。"
+      },
+      "research": {
+        "suggestedYear": 2006,
+        "yearNote": "year 2006 正確；錄音日期地點廠牌頁只寫 various。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/341fe84e-6289-4323-99e8-e2269d3ed590/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 5,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "epic",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 5、accessibility 4，這次不改列頂點。"
+      },
+      "description": {
+        "text": "蘇聯官方打壓羅斯拉維茲，讓他的名字從音樂書裡消失了大約三十年。這張 2006 年由 Ilan Volkov 指揮 BBC 蘇格蘭交響樂團，收了兩首曲子，其中《Chamber Symphony》的完整版是第一次錄音。它寫於他失勢之後，只用 18 人左右的樂團，好幾段旋律同時進行，聽起來很滿；慢的樂章很長，接著一段帶民謠味，最後像進行曲。另一首《In the Hours of the New Moon》是早年寫的，頭尾很慢，中間像舞曲，聲音華麗，帶點法國味。",
+        "sourceUrls": [
+          "https://www.hyperion-records.co.uk/dc.asp?dc=D_CDA67484",
+          "https://en.wikipedia.org/wiki/Nikolai_Roslavets",
+          "https://www.classical-music.com/reviews/miscellaneous/roslavets-2"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/04/5b/5c/045b5cbe-7a9b-3395-7eb1-870c7d85c8f9/mzaf_6376736581578391558.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "576001788",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Chamber Symphony: I. Largo ma non troppo – Allegro risoluto",
+        "note": "Apple 576001788「Roslavets: Chamber Symphony & In the Hours of the New Moon」。",
+        "popularity": "keep-no-signal"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Antoni Wit",
+      "album": "Szymanowski: Symphonies 2 & 3",
+      "composer": "Szymanowski",
+      "previousName": "Karol Szymanowski｜Symphony no. 3 Song of the Night",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "c3114ca2-01a4-4fcf-b1a0-650a1bc30a15",
+        "upc": "747313072170",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Karol Szymanowski」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4rnLXsHSYsY8d4kgWiOu86、Apple 275292986。"
+      },
+      "research": {
+        "suggestedYear": 2008,
+        "yearNote": "year 2008 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/c3114ca2-01a4-4fcf-b1a0-650a1bc30a15/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "席曼諾夫斯基把 13 世紀波斯詩人歌頌夜晚的詩，寫成一首有合唱的交響曲。那是 1916 年的第 3 號〈夜之歌〉，這張連同 1910 年的第 2 號一起收。Antoni Wit 2007 年指揮華沙國家愛樂樂團與合唱團，在華沙錄音，隔年發行。第 3 號的樂團非常大，還加上管風琴、鋼片琴和兩架豎琴，男高音和合唱團用波蘭語唱，色彩濃，有點像德布西。第 2 號沒有人唱，有小提琴獨奏，聽得出理察·史特勞斯的影響。樂團聲音寬闊、細節很多，最大聲的時候，合唱會被樂團蓋過去一點。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2008/may08/Szymanowski_8570721.htm",
+          "https://en.wikipedia.org/wiki/Symphony_No._3_(Szymanowski)",
+          "https://www.classical-music.com/reviews/miscellaneous/szymanowski-36"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/72/86/d1/7286d1f9-2afc-b96d-fb52-66ad6b5b1e61/mzaf_16797831377489853420.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "275292986",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Symphony No. 2 in B-Flat Major, Op. 19: I. Allegro Moderato - Grazioso",
+        "note": "Apple 275292986「Szymanowski: Symphonies Nos. 2 and 3」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Karel Ančerl",
+      "album": "Martinů: Symphonies 5 & 6 / Memorial to Lidice",
+      "composer": "Martinů",
+      "previousName": "Bohuslav Martinů｜Symphony no. 6",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "1b30972d-4387-4696-b6a2-c9679022dea3",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Bohuslav Martinů」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4ZdJOxvExREKDqDd6J5kj5、Apple 1782333979。"
+      },
+      "research": {
+        "suggestedYear": 1957,
+        "yearNote": "Spotify 版是 BNF Collection 2015 翻製（標 1961），年份仍填錄音年 1957。第 6 號題獻：MusicWeb 作 Koussevitsky、維基作 Munch，寫作勿提。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b273d18ab0db28d18b01cbc30121",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "指揮 Karel Ančerl 是從奧斯威辛活著回來的人，妻子和孩子都遇害了。戰後他帶領捷克愛樂 18 年，1955 到 1957 年在布拉格錄下馬替努的這三首曲子。《Memorial to Lidice》哀悼被納粹屠殺的 Lidice 村。第 5 號交響曲題獻給捷克愛樂；第 6 號 1956 年由 Ančerl 指揮捷克首演，錄音也在同一年。第 6 號一開頭，幾組樂器各走各的節奏，聽起來霧濛濛的，接著慢慢加快，最後又慢下來。演奏從容但不拖，節奏很緊，單聲道的聲音也很好。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2004/Dec04/Martinu56_ancerl.htm",
+          "https://en.wikipedia.org/wiki/Karel_An%C4%8Derl",
+          "https://en.wikipedia.org/wiki/Symphony_No._6_(Martin%C5%AF)"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/bb/81/70bb811a-c1fe-7373-a4cc-6c340866eb2e/mzaf_9816658710700327405.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1782333979",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Symphony No. 5, H. 310: I. Adagio. Allegro",
+        "note": "Apple 1782333979「Ančerl Gold Edition 34. Martinů: Symphony No. 5, Symphony No. 6, Memorial to Lidice」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Herbert von Karajan",
+      "album": "Nielsen: Symphony no. 4 The Inextinguishable",
+      "composer": "Nielsen",
+      "previousName": "Carl Nielsen｜Symphony no. 4 The Inextinguishable",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "dc2e7cca-3922-3e47-b810-44abad057446",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Carl Nielsen」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 3HPgwRCiTePxXX30Fav1a3、Apple 1452296440。"
+      },
+      "research": {
+        "suggestedYear": 1982,
+        "yearNote": "Spotify 是 1994 年合輯版（DG）；首發 1982 正確。Karajan 為何錄此曲未查到（Gramophone 專文 403）。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/dc2e7cca-3922-3e47-b810-44abad057446/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "卡拉揚錄過的唱片非常多，這張尼爾森算是裡面的異數。他 1981 年指揮柏林愛樂，錄下尼爾森第 4 號交響曲《不滅》，隔年由 DG 發行。這首曲子寫於第一次世界大戰期間，標題指的是生命無論如何都要活下去的意志。四個樂章連著演奏，中間不停。卡拉揚走的是厚重路線，速度偏慢，弦樂又厚又滑，慢的樂章特別美。樂團兩邊各站一組定音鼓，到了最後一個樂章互相對打，一邊打還一邊改變音高，是全曲最熱鬧的地方。想聽俐落快速的演法，這張會顯得沉；想聽柏林愛樂壯觀的大聲響，就很過癮。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Symphony_No._4_(Nielsen)",
+          "https://gramophone.co.uk/features/article/classics-reconsidered-karajan-s-1981-recording-of-nielsen-s-fourth-symphony",
+          "https://www.classical-music.com/reissues/nielsensibelius-0",
+          "https://musicweb-international.com/classrev/2020/Dec/Nielsen-sys-4397762.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/58/06/cf/5806cfb9-d83f-bc22-cc81-84e53507b415/mzaf_12426807927379673729.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452296440",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Symphony No. 4, Op. 29 - \"The Inextinguishable\": IV. Allegro",
+        "note": "Apple 1452296440「Nielsen: Symphony No. 4 \"The Inextinguishable\" - Sibelius: Tapiola, Op. 112」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Ulf Björlin",
+      "album": "Berwald: Sinfonie singulière / Sinfonie sérieuse",
+      "composer": "Berwald",
+      "previousName": "Franz Berwald｜Sinfonie singulière",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "11600657-97b4-408f-a48d-3e92c7714b4e",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Franz Berwald」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5XdN3x1zNntEYOyZsldD8Q、Apple 690857492。"
+      },
+      "research": {
+        "suggestedYear": 1977,
+        "yearNote": "year 1977 正確（錄於 1976）。Spotify 是 2007 年 Warner/EMI 合輯再版。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/d3b10e1f-623b-3a47-a1ad-feaf2eaa4af1/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "貝瓦爾德開過診所、管過玻璃工廠，有一首交響曲等到死後才首演。那首就是《Sinfonie singulière》，1845 年寫成，1905 年才上演。瑞典指揮 Ulf Björlin 1976 年帶英國皇家愛樂樂團，錄下它和更早的《Sinfonie sérieuse》，隔年發行。《Singulière》在慢的樂章中間夾了一段很快的音樂，最後銅管很猛，有些地方像後來的西貝流士和尼爾森。《Sérieuse》有貝多芬的氣勢，法國號和木管清亮。樂團演得認真有力，聲音聽得出年代。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2007/Nov07/Berwald_5009202.htm",
+          "https://en.wikipedia.org/wiki/Ulf_Bj%C3%B6rlin",
+          "https://en.wikipedia.org/wiki/Franz_Berwald",
+          "https://en.wikipedia.org/wiki/Symphony_No._3_(Berwald)",
+          "https://musicweb-international.com/classrev/2004/May04/Berwald_symphonies.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/cd/26/a4/cd26a427-8c42-0ef4-5f8d-5e12ac4d9ff8/mzaf_2847278420870408091.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "690857492",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Symphony No. 3 in C Major, \"Sinfonie singulière\": I. Allegro fuocoso",
+        "note": "Apple 690857492「Berwald: Overtures, Concertos & Symphonies」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Tiny Wirtz",
+      "album": "Reicha: 36 Fugues",
+      "composer": "Reicha",
+      "previousName": "Anton Reicha｜36 Fugues",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "08592289-940d-4f0a-b6d3-373967b6d8ab",
+        "upc": "761203906529",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Anton Reicha」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 35WjRwCIstClJgvaEDob73、Apple 681196530。"
+      },
+      "research": {
+        "suggestedYear": 1992,
+        "yearNote": "Wirtz 本人彈法沒有找到任何樂評描述；錄音年份地點未查到。year 1992 正確（MusicBrainz 首發）。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/08592289-940d-4f0a-b6d3-373967b6d8ab/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 5,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 5、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "貝多芬看了老朋友萊哈的新式賦格，說這樣就不算賦格了。賦格是同一段旋律由不同聲部先後加入的寫法，萊哈 1803 年在維也納出版 36 首，故意不守老規矩。德國鋼琴家 Tiny Wirtz 把全套錄下來，1992 年發行；Wirtz 長年推廣新音樂和納粹時期被禁的曲子。整張只有鋼琴，怪招很多：有的曲子一小節五拍，有的把不同節奏疊在一起，第 13 首只彈白鍵，還有幾首的旋律借自海頓、巴哈和莫札特。和弦常常轉到想不到的地方。想把 36 首從頭聽到尾，可以從這套開始。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release-group/08592289-940d-4f0a-b6d3-373967b6d8ab",
+          "https://de.wikipedia.org/wiki/Tiny_Wirtz",
+          "https://en.wikipedia.org/wiki/36_Fugues_(Reicha)",
+          "https://en.wikipedia.org/wiki/Anton_Reicha",
+          "https://classicstoday.com/?p=9795"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/5e/29/00/5e29005c-aeb0-eeab-c8c4-cd88715903f7/mzaf_3333982517428990624.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:58.015Z",
+        "appleCollectionId": "681196530",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "36 Fugues, Op. 36: 30. Allegro moderato",
+        "note": "Apple 681196530「Reicha: 36 Fugues, Op. 36 for Piano」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Alessandro Marangoni",
+      "album": "Clementi: Gradus ad Parnassum, Vol. 1",
+      "composer": "Clementi",
+      "previousName": "Muzio Clementi｜Gradus ad Parnassum",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Muzio Clementi」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 1taHV8Qz7ZdyxTKK4G9Tl7、Apple 348053920。",
+        "mbAbsenceProof": {
+          "queries": [
+            "artist:Marangoni AND artist:Clementi",
+            "artist:Clementi AND releasegroup:gradus"
+          ],
+          "checkedAt": "2026-12-25T17:28:40Z",
+          "conclusion": "兩組查詢都找不到這一版的 release-group，只有同曲其他演奏者的版本。"
+        },
+        "manualEvidenceUrls": [
+          "https://find.library.upenn.edu/catalog/9961667363503681",
+          "https://en.wikipedia.org/wiki/Muzio_Clementi",
+          "https://www.classicstoday.com/review/review-15703",
+          "https://en.wikipedia.org/wiki/Alessandro_Marangoni"
+        ],
+        "manualRuling": "2026-12-25 古典掛名整理，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 2010,
+        "yearNote": "year 2010 正確。盤名為 Vol. 1 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b273745293503e994b493e03fef6",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "克雷門悌這套鋼琴練習曲，除了練手指，單純放來聽也很好聽。義大利鋼琴家 Alessandro Marangoni 2009 年錄下《Gradus ad Parnassum》的前 24 首，隔年發行。整套共有 100 首，克雷門悌 1826 年才完成，他自己也是鋼琴家，曾和莫札特比過琴。第 16 首讓五根手指反覆跑同一種音型，配上俏皮的和弦；第 8 首由左手唱出抒情的旋律；第 13 首的高音很迷人。Marangoni 彈得自然漂亮，快的曲子俐落，錄音聽起來有點遠。",
+        "sourceUrls": [
+          "https://find.library.upenn.edu/catalog/9961667363503681",
+          "https://en.wikipedia.org/wiki/Muzio_Clementi",
+          "https://www.classicstoday.com/review/review-15703"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/38/77/d3/mzm.shbluvsw.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:31:59.357Z",
+        "appleCollectionId": "348053920",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Gradus Ad Parnassum, Op. 44: No. 7. Vivacissimo",
+        "note": "Apple 348053920「Clementi, M.: Gradus Ad Parnassum, Vol. 1」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Michael Dittrich",
+      "album": "Salieri: Overtures",
+      "composer": "Salieri",
+      "previousName": "Antonio Salieri｜Opera Overtures",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "2d0d024b-bc96-3598-9eee-5af6fd202a7d",
+        "upc": "636943483824",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Antonio Salieri」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5Y25qqrFVbYGsg170hpFyT、Apple 19321173。"
+      },
+      "research": {
+        "suggestedYear": 1993,
+        "yearNote": "year 1993 正確。MusicWeb／ClassicsToday 評的是 Naxos 8.554838，曲目與 Marco Polo 8.223381 完全相同（MusicBrainz），應為同一錄音。曲目含〈Les Danaïdes〉等。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/2d0d024b-bc96-3598-9eee-5af6fd202a7d/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "電影《阿瑪迪斯》把薩里耶利演成害死莫札特的人，這張讓人聽聽他真正寫的音樂。毒殺的說法早就被推翻，他其實長年在維也納宮廷負責義大利歌劇。Michael Dittrich 指揮斯洛伐克廣播交響樂團，錄下他 12 首歌劇序曲（開演前由樂團演奏的曲子），1993 年發行。曲子多半短而熱鬧，沒有人唱：〈Il Talismano〉一開始就是大聲的和弦，〈Cesare in Farmacusa〉先來一陣鼓聲。樂團演得有勁，情緒換得快，錄音乾淨，只是高音有點刺。一次挑幾首聽剛剛好。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release-group/2d0d024b-bc96-3598-9eee-5af6fd202a7d",
+          "https://musicweb-international.com/classRev/2000/july00/salieri.htm",
+          "https://en.wikipedia.org/wiki/Antonio_Salieri",
+          "https://www.classicstoday.com/review/review-4100"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/bf/43/cd/bf43cdb4-fa80-1d9b-76ca-c045a9a2eaa9/mzaf_10045068436757127799.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "19321173",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Il Talismano",
+        "note": "Apple 19321173「Salieri: Overtures」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Petter Sundkvist",
+      "album": "Kraus: Complete Symphonies",
+      "composer": "Kraus",
+      "previousName": "Joseph Martin Kraus｜Symphonies",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "f6e59622-5ce2-4f63-a458-9e83576325a5",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Joseph Martin Kraus」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 5a2b6zopFF1tlOm6qPb8jE、Apple 1155587355。"
+      },
+      "research": {
+        "suggestedYear": 2016,
+        "yearNote": "年份暫定 2009 查無依據：合輯版 2016-06-24（MusicBrainz 9.30195、Spotify、Apple 一致），分集 1997 起發行；是否填 1997 請主線定。四集實際樂器「現代樂器」是由樂評「informed by original instrument practice」推得，寫作時宜只"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b2731ce0a45b4d2f7d020fbf1e37",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "克勞斯和莫札特同年出生，寫的交響曲卻常掛著別人的名字出版。這套由 Petter Sundkvist 指揮瑞典室內樂團（Swedish Chamber Orchestra），分成四集錄完，第一集 1997 年發行，2016 年才合成一套。演奏帶一點兩百多年前的老派拉法，但聲音不尖也不毛，聽起來飽滿順耳，速度有勁，弦樂和管樂都很清楚。氣氛差最多的是《葬禮交響曲》，為遇刺的瑞典國王而寫，又慢又陰沉：定音鼓和銅管很沉重，弦樂加了弱音器，聲音悶悶的，結尾還有一段像教堂聖歌。",
+        "sourceUrls": [
+          "https://arkivmusic.com/products/the-18th-century-symphony-kraus-symphonies-vol-95277",
+          "https://musicweb-international.com/classrev/2002/dec02/Kraus_symphonies4.htm",
+          "https://musicweb-international.com/classrev/2003/Feb03/KRAUS_symphonies.htm",
+          "https://www.classicstoday.com/?p=5399"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/95/4f/eb/954feb42-095a-21cc-60ef-12104d392b39/mzaf_5400364947944281746.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1155587355",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Symphony in C Minor, VB 142: I. Larghetto - Allegro",
+        "note": "Apple 1155587355「Kraus: Complete Symphonies」。"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Julia Brown",
+      "album": "W.F. Bach: Keyboard Works 3",
+      "composer": "W.F. Bach",
+      "previousName": "Wilhelm Friedemann Bach｜Keyboard Works",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "7888274a-4eb7-4490-84e3-1b3e7449d0f6",
+        "upc": "747313281473",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Wilhelm Friedemann Bach」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 0AsLzTQRkhGxz64f7leyXm、Apple 499688319。"
+      },
+      "research": {
+        "suggestedYear": 2012,
+        "yearNote": "Brown 生平的 Wikipedia 條目由搜尋摘要取得。沒查到這一集所用大鍵琴的型號（第四集樂評寫她用 1986 年 Richard Kingston 琴，不能直接套到第三集）。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/7888274a-4eb7-4490-84e3-1b3e7449d0f6/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 5,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 5、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "巴哈的大兒子很有才華，工作卻一直不順，晚年過得又窮又病。巴西演奏家 Julia Brown 2011 年用大鍵琴，錄下這位威廉·弗里德曼·巴哈的四首奏鳴曲和一套 G 小調組曲，隔年由 Naxos 發行。大鍵琴是鋼琴流行以前的鍵盤樂器，按下琴鍵會撥動琴弦，聲音很清脆。作曲家沒有指定要用哪種琴，她選的大鍵琴有上下兩層鍵盤，換著彈就有對比。整張只有她一個人，在美國奧勒岡州一間教堂錄音，沒有樂團，也沒有人唱。曲子的情緒變來變去，每種心情她都彈得出來。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2013/Apr13/BachWF_keyboard_v3_8572814.htm",
+          "https://theclassicalreviewer.blogspot.com/2013/05/julia-brown-makes-excellent-case-for.html"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/cf/bf/84/mzm.qbsegrxp.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "499688319",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Keyboard Sonata in E flat major, Fk. 5: I. Allegro ma non troppo",
+        "note": "Apple 499688319「W.F. Bach: Keyboard Sonatas」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Herbert Henck",
+      "album": "Mompou: Música callada",
+      "composer": "Mompou",
+      "previousName": "Federico Mompou｜Música callada",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "18c98c00-d73f-4b3b-8072-c7726cdbf83e",
+        "upc": "028944569926",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Federico Mompou」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 0ymWN20OTK3cWeZchMiXah、Apple 1452597804。"
+      },
+      "research": {
+        "suggestedYear": 1995,
+        "yearNote": ""
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/18c98c00-d73f-4b3b-8072-c7726cdbf83e/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 3，這次不改列頂點。"
+      },
+      "description": {
+        "text": "曲名的意思是「沉默的音樂」，整套鋼琴曲也真的很安靜。德國鋼琴家 Herbert Henck 1993 年在法蘭克福一間教堂，錄下西班牙作曲家蒙波的《Música callada》全曲，1995 年由 ECM 發行。Henck 開音樂會幾乎只彈 20 世紀的音樂。這套有 28 首短曲，寫法很簡單，有時像民歌，有時和弦不太和諧。整體又慢又輕，帶點哀傷，像一個人靜靜想事情，偶爾俏皮一下。他的速度不算慢，比鋼琴家 Perianes 後來的錄音短了約七分鐘，安靜裡多了一點不安。",
+        "sourceUrls": [
+          "https://ecmreviews.com/2010/11/26/musica-callada/",
+          "https://de.wikipedia.org/wiki/Herbert_Henck",
+          "https://en.wikipedia.org/wiki/Federico_Mompou",
+          "https://www.classicstoday.com/review/review-13349"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a8/1e/fd/a81efde7-8b5b-1933-00c6-ba42aa96d341/mzaf_2527805118590903685.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1452597804",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Música Callada, Book 1: 1. Angelico",
+        "note": "Apple 1452597804「Mompou: Música Callada」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Gil Rose",
+      "album": "Antheil: Ballet mécanique",
+      "composer": "Antheil",
+      "previousName": "George Antheil｜Ballet mécanique",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "66d4da60-7cd0-4e75-ad2a-15fb0e7c07df",
+        "upc": "676695024722",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「George Antheil」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4pHQIhjkVDE37WC9CYDJu0、Apple 810609265。"
+      },
+      "research": {
+        "suggestedYear": 2014,
+        "yearNote": "Spotify 標 2013（℗2013），但 Apple 2014-01-28、MusicBrainz 2014-01，維持 2014。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/66d4da60-7cd0-4e75-ad2a-15fb0e7c07df/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 4，這次不改列頂點。"
+      },
+      "description": {
+        "text": "警報器、一大堆打擊樂器和會自己彈的鋼琴，在這裡一起發出巨響。指揮 Gil Rose 帶 Boston Modern Orchestra Project，錄了安泰爾的兩首曲子，都用最早的版本，2014 年發行。《機械芭蕾》原本要 16 台自動鋼琴同步演奏，當年做不到，只好改寫；這次用電子訊號把鋼琴串在一起，才照 1924 年的寫法演出來。聽起來像一面厚重的牆壓過來，中間又突然安靜很久。《爵士交響曲》有斑鳩琴和瘋瘋癲癲的鋼琴獨奏。整張聲音塞得很滿，適合想被轟炸的時候放。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2014/Apr14/Antheil_mecanique_1033.htm",
+          "https://en.wikipedia.org/wiki/George_Antheil",
+          "https://www.classical-music.com/reviews/orchestral/antheil-ballet-m-canique-and-jazz-symphony-performed-boston-modern-orchestra-project"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music6/v4/2d/e8/97/2de897a5-0fbd-fbaf-6032-a7195c7f194a/mzaf_7256386795535728326.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "810609265",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Ballet pour instruments mécaniques et percussion",
+        "note": "Apple 810609265「George Antheil: Ballet Mécanique」。"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Rick Benjamin",
+      "album": "Joplin: Treemonisha",
+      "composer": "Joplin",
+      "previousName": "Scott Joplin｜Treemonisha",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "03d1a1b0-8b78-41a3-9684-8efb7bbf4d20",
+        "upc": "093228072027",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Scott Joplin」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 43VfaYiSqS9jm3LyxVszr8、Apple 490041013。"
+      },
+      "research": {
+        "suggestedYear": 2011,
+        "yearNote": "MusicWeb 的保留意見見 https://musicweb-international.com/classrev/2012/May12/Joplin_Treemonisha_807202.htm。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.discogs.com/ohBG1dreXFwqNRhEkcH3Nz3FVHj3rAfY47x8EBjfxUI/rs:fit/g:sm/q:90/h:578/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzODMz/NDM5LTE1NjI1ODI0/NjYtNTc3OS5qcGVn.jpeg",
+        "source": "manual",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "史考特·喬普林的歌劇沒留下樂團的譜，得有人重寫一份。指揮 Rick Benjamin 照著歌聲和鋼琴的譜，花了幾年重新編曲，再帶 Paragon Ragtime Orchestra 和歌手錄下《Treemonisha》，2011 年發行，剛好是歌劇一百週年。故事講一位識字的黑人少女，帶大家對抗靠迷信騙人的巫術師。樂團只有 11 人加鋼琴，像當年戲院的小樂隊。比起 1970 年代的大樂團版，這版聲音輕、聽得清楚，唱歌也比較像在講話。全部用英文唱，聽得到靈歌和提琴舞曲。",
+        "sourceUrls": [
+          "https://newworldrecords.org/products/scott-joplin-treemonisha",
+          "https://en.wikipedia.org/wiki/Treemonisha",
+          "https://musicweb-international.com/classrev/2012/May12/Joplin_Treemonisha_807202.htm",
+          "https://www.classicstoday.com/review/revelatory-scott-joplin-opera/"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/5d/73/65/5d73650e-3f52-7407-1050-130e052b7e3e/mzaf_10195097532607317647.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "490041013",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Treemonisha: Act 1: Overture",
+        "note": "Apple 490041013「Scott Joplin: Treemonisha」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Fumika Mohri",
+      "album": "Saint-Georges: Violin Concertos",
+      "composer": "Saint-Georges",
+      "previousName": "Joseph Bologne, Chevalier de Saint-Georges｜Violin Concertos",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "034df549-add7-4276-88ae-2839e7732c5d",
+        "upc": "747313445271",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Joseph Bologne, Chevalier de Saint-Georges」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 1vh4dGRqoAlu371ogH2laI、Apple 1686445414。"
+      },
+      "research": {
+        "suggestedYear": 2023,
+        "yearNote": "查不到錄音日期與地點（Naxos 頁 405、booklet 連結 404、MusicBrainz 只有發行日）。Saint-Georges 生平（黑人血統等）本次未另查來源，寫作若要用需補。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b273b3e423c41c22874c429395ed",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "小提琴一直往很高的音爬，Fumika Mohri 還是拉得很輕鬆。這位日本小提琴家 2023 年推出聖喬治騎士的四首小提琴協奏曲，由 Michael Halász 指揮捷克的 Pardubice 室內愛樂伴奏。她三歲學琴，2015 年拿過帕格尼尼大賽第二名。其中兩首，是作曲家 1772 年寫給自己上台表演用的，所以小提琴的部分特別炫技。音樂和海頓、莫札特同一個時代，明亮優雅，樂團人數不多。最動人的是慢的樂章，尤其 A 大調那首。這個錄音的回音比較重，聽起來像在很空的大廳裡。",
+        "sourceUrls": [
+          "https://arkivmusic.com/products/saint-georges-violin-concertos-opp-2-7-mohri-halasz-czech-chamber-orchestra-pardubice",
+          "https://www.concoursmontreal.ca/en/competitors/fumika-mohri/",
+          "https://www.classical-music.com/reviews/concerto/saint-georges-violin-concertos-opp-2-7",
+          "https://therehearsalstudio.blogspot.com/2023/06/violin-concertos-by-chevalier-de-saint.html"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/ca/6f/4cca6f02-923c-9a3e-4029-c48836ede20e/mzaf_6527707243570485443.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:32:12.386Z",
+        "appleCollectionId": "1686445414",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Violin Concerto in D Major, Op. 2 No. 2: I. Allegro",
+        "note": "Apple 1686445414「Saint-Georges: Violin Concertos, Opp. 2 & 7」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Malcolm Sargent",
+      "album": "Coleridge-Taylor: Hiawatha's Wedding Feast",
+      "composer": "Coleridge-Taylor",
+      "previousName": "Samuel Coleridge-Taylor｜Hiawatha's Wedding Feast",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "f1a13e63-6514-352f-9394-2e44914e92c1",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Samuel Coleridge-Taylor」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4aNqCbBGPJfqWBKp2HSACt、Apple 1830446486。"
+      },
+      "research": {
+        "suggestedYear": 1962,
+        "yearNote": ""
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/f1a13e63-6514-352f-9394-2e44914e92c1/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "Malcolm Sargent 1929 年錄過這部清唱劇，三十二年後又回來錄一次。1961 年，他在倫敦指揮 Royal Choral Society 合唱團和愛樂管弦樂團，錄下柯立芝－泰勒的《海華沙的婚宴》，隔年發行。清唱劇用合唱、獨唱和樂團講故事，這部講的是美洲原住民英雄。二戰前它每年在倫敦連演兩週，有布景也有舞蹈，Sargent 常去指揮。這次改成立體聲，聲音厚實飽滿。全部用英文唱，大多是熱鬧好記的大合唱，中間有男高音 Richard Lewis 獨唱的情歌。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2022/Apr/ColeridgeTaylor-Hiawatha-ALC1462.htm",
+          "https://en.wikipedia.org/wiki/The_Song_of_Hiawatha_(Coleridge-Taylor)"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/da/c8/7adac8fc-7236-fc9b-9a0b-321447cab453/mzaf_1597582229103868178.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1830446486",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "The Song of Hiawatha, Op. 30: No. 1, Hiawatha's Wedding Feast: I. You Shall Hear How Pau-Puk-Keewis",
+        "note": "Apple 1830446486「Coleridge-Taylor: Hiawatha's Wedding Feast, Op. 30 No. 1」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Paul Freeman",
+      "album": "Nunes Garcia: Requiem Mass",
+      "composer": "Nunes Garcia",
+      "previousName": "José Maurício Nunes Garcia｜Requiem",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「José Maurício Nunes Garcia」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 6HH0xcsDOt0O9Cg28a9nAc、Apple 1446247235。",
+        "mbAbsenceProof": {
+          "queries": [
+            "artist:\"Paul Freeman\" AND artist:Garcia",
+            "artist:Garcia AND releasegroup:requiem AND artist:(freeman OR helsinki OR morgan)"
+          ],
+          "checkedAt": "2026-12-25T17:28:40Z",
+          "conclusion": "兩組查詢都找不到這一版的 release-group，只有同曲其他演奏者的版本。"
+        },
+        "manualEvidenceUrls": [
+          "https://yourclassical.org/episode/2023/09/22/garcias-requiem",
+          "https://en.wikipedia.org/wiki/Paul_Freeman_(conductor)",
+          "https://en.wikipedia.org/wiki/Jos%C3%A9_Maur%C3%ADcio_Nunes_Garcia",
+          "https://music.apple.com/us/album/1446247235"
+        ],
+        "manualRuling": "2026-12-25 古典掛名整理，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1975,
+        "yearNote": "年份 1975 為首版黑膠（Columbia M 33421，討論串與拍賣品一致），錄音日期查不到。Spotify 日期 2019 是重發。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b273eda873602fbedde0187414a9",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "美國黑人指揮 Paul Freeman 在 1970 年代，替黑人古典作曲家錄了一整套唱片。1975 年這張是第五輯，由他指揮赫爾辛基愛樂和 Morgan State College 合唱團，錄巴西作曲家加西亞 1816 年寫的《安魂曲》。加西亞是里約的混血神父，祖父母是奴隸；這首聽得出莫札特《安魂曲》的影響。Freeman 是當時少數的黑人古典指揮，整套唱片都由他主持。這張有四位獨唱、大合唱團和管弦樂團，演得厚重，情緒放得很大，和現在流行的輕巧演法差很多。",
+        "sourceUrls": [
+          "https://yourclassical.org/episode/2023/09/22/garcias-requiem",
+          "https://en.wikipedia.org/wiki/Paul_Freeman_(conductor)",
+          "https://en.wikipedia.org/wiki/Jos%C3%A9_Maur%C3%ADcio_Nunes_Garcia",
+          "https://music.apple.com/us/album/1446247235",
+          "https://www.planethugill.com/2019/02/black-composers-series-1974-1978.html"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/41/dd/32/41dd322d-29f5-a4a7-5eae-0a10b0d21850/mzaf_343079283418481332.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1446247235",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Requiem Mass: I. Introitus: Requiem aeternam",
+        "note": "Apple 1446247235「Black Composer Series, Vol. 5: José Mauricio Nunes Garcia: Requiem Mass (Remastered)」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Neeme Järvi",
+      "album": "Bartók: Concerto for Orchestra / Enescu: Romanian Rhapsodies",
+      "composer": "Bartók / Enescu",
+      "previousName": "George Enescu｜Romanian Rhapsodies",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "9a5b9f88-d942-40af-a301-bdf7d98f8926",
+        "upc": "095115894729",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「George Enescu」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 2YKvNwn3cHw2Cdg1gzj57e、Apple 無。"
+      },
+      "research": {
+        "suggestedYear": 1991,
+        "yearNote": "查不到針對這張的樂評（只有後來合輯的 ClassicsToday 批 Enescu 演得沉重）。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/9a5b9f88-d942-40af-a301-bdf7d98f8926/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 1，這次不改列頂點。"
+      },
+      "description": {
+        "text": "樂團裡的每一組樂器，在巴爾托克這首曲子裡都有機會當主角。愛沙尼亞指揮 Neeme Järvi 1990 年帶皇家蘇格蘭國家管弦樂團，在格拉斯哥錄下《管弦樂團協奏曲》，隔年由 Chandos 發行。他 1984 到 1988 年是這個樂團的首席指揮，卸任後又回來錄這張。曲子的第二樂章讓樂器兩兩成對出場，像在玩耍；第三樂章又慢又哀傷，最後一路飛奔。同一張還有安奈斯可的兩首《羅馬尼亞狂想曲》：第一首是熱鬧的舞曲，越轉越快；第二首像在唱歌，最後安靜結束。整張都是大樂團，沒有人唱。",
+        "sourceUrls": [
+          "https://www.chandos.net/products/catalogue/CHAN%208947",
+          "https://en.wikipedia.org/wiki/Neeme_J%C3%A4rvi",
+          "https://en.wikipedia.org/wiki/Concerto_for_Orchestra_(Bart%C3%B3k)",
+          "https://en.wikipedia.org/wiki/Romanian_Rhapsodies_(Enescu)"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "unavailable",
+        "url": "",
+        "source": "none",
+        "httpStatus": 0,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "Apple 沒有這張可試聽的檔。"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Petri Sakari",
+      "album": "Alfvén: Swedish Rhapsodies 1-3",
+      "composer": "Alfvén",
+      "previousName": "Hugo Alfvén｜Swedish Rhapsodies",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "86aee6bb-c61e-3976-8320-cc133cd929f6",
+        "upc": "095115931325",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Hugo Alfvén」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4LS82WRXNUfyRm4ELAyO3y、Apple 1761697638。"
+      },
+      "research": {
+        "suggestedYear": 1994,
+        "yearNote": ""
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/86aee6bb-c61e-3976-8320-cc133cd929f6/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 1，這次不改列頂點。"
+      },
+      "description": {
+        "text": "瑞典人人都認得的曲子，這次交給冰島的樂團來演。Petri Sakari 1993 年在雷克雅維克的大學禮堂，指揮冰島交響樂團錄下阿爾文的三首《瑞典狂想曲》，隔年由 Chandos 發行。最有名的是第一首《仲夏守夜》，另外還收了《海岸礁岩的傳說》和一首悲歌。整張都是管弦樂，沒有人唱，旋律好聽。有時熱鬧得像在過節，有時像在想念家鄉的田野，有一點葛利格和布拉姆斯的影子。Neeme Järvi 在斯德哥爾摩也錄過這幾首，兩個版本放在一起聽，冰島這邊一點都不輸。",
+        "sourceUrls": [
+          "https://www.chandos.net/products/catalogue/CHAN%209313",
+          "https://en.wikipedia.org/wiki/Hugo_Alfv%C3%A9n",
+          "https://www.classical-music.com/reviews/orchestral/alfven"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/7d/93/667d9354-3231-3637-d19c-af0afa43511a/mzaf_15845563225873860002.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1761697638",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Swedish Rhapsody No. 1, Op. 19 \"Midsommarvaka\"",
+        "note": "Apple 1761697638「Alfven: Swedish Rhapsodies」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Carlos Chávez",
+      "album": "Sinfonía India / Sinfonía de Antígona / Sinfonía romántica",
+      "composer": null,
+      "previousName": "Carlos Chávez｜Sinfonía India",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "ff3a935e-8c1c-452c-a834-3bf566a36c59",
+        "upc": "723918904122",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Carlos Chávez」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 4ABXR18u2diMu6WO0aMslk、Apple 1478703588。"
+      },
+      "research": {
+        "suggestedYear": 1959,
+        "yearNote": "錄音年兩說：highresaudio 寫 1959，Qobuz 樂評（搜尋摘要）寫 1958。首發年 1959 正確。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.discogs.com/0mvzU0HjAO8JkZQ9CTsfEbl5oN4PCH8aLsDgio4VTAo/rs:fit/g:sm/q:90/h:600/w:579/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMDI3/ODY3LTE2NTEwNjY5/OTgtNjU5My5qcGVn.jpeg",
+        "source": "manual",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "三首交響曲都是查維斯自己寫的，也由他自己指揮。這位墨西哥作曲家 1959 年推出這張唱片，在紐約錄音；樂團叫 Stadium Symphony Orchestra，其實就是紐約愛樂夏天演出用的名字。快慢和輕重，都照作曲家自己的意思。《印地安交響曲》用了墨西哥北部原住民的旋律，還有多種打擊樂器。《安蒂岡妮交響曲》從希臘悲劇的劇場配樂改來，聽起來冷冷的。《浪漫交響曲》明亮樂觀得多，同樣的旋律會一再出現；他不滿意原來的結尾，還把最後一個樂章重寫過。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Sinfon%C3%ADa_de_Ant%C3%ADgona",
+          "https://mag.highresaudio.com/album/view/pdzbgp/stadium-symphony-orchestra-of-new-york-carlos-cha-vez-chavez-sinfonia-india-sinfonia-de-antigona-sinfonia-romantica-remastered",
+          "https://en.wikipedia.org/wiki/Symphony_No._2_(Ch%C3%A1vez)",
+          "https://en.wikipedia.org/wiki/Symphony_No._4_(Ch%C3%A1vez)",
+          "https://en.wikipedia.org/wiki/Carlos_Ch%C3%A1vez"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/a3/07/6e/a3076e0a-5f22-bda0-710c-7b565372670a/mzaf_15655174746819829052.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1478703588",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Symphony No. 2: Sinfonia India",
+        "note": "Apple 1478703588「Sinfonia India, Sinfonia De Antigona, Sinfonia Romatica (Symphony No. 4)」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Erato Quartett",
+      "album": "Sirmen / Fanny Mendelssohn / Emilie Mayer: String Quartets",
+      "composer": "Sirmen / Fanny Mendelssohn / Mayer",
+      "previousName": "Maddalena Laura Sirmen｜String Quartets",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "3991c30a-afa1-4b6b-8793-609044bf384e",
+        "upc": "761203967926",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Maddalena Laura Sirmen」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 無、Apple 1454033357。"
+      },
+      "research": {
+        "suggestedYear": 1999,
+        "yearNote": "MusicBrainz 首發 1999-11（MusicWeb 2000 年 6 月有樂評），年份維持 1999。錄音日期地點查不到。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/3991c30a-afa1-4b6b-8793-609044bf384e/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 5,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 5、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "三位女作曲家的弦樂四重奏，收在同一張唱片裡。演奏的是瑞士巴塞爾的 Erato Quartett，1999 年由 cpo 發行，只有兩把小提琴、一把中提琴和一把大提琴。芬妮·孟德爾頌是作曲家孟德爾頌的姊姊，這首是她唯一的弦樂四重奏，開頭又慢又安靜，接著活潑起來，後面有一段很溫暖的旋律。艾蜜莉·梅耶那首約半小時，順耳好聽，有貝多芬的影子，慢的樂章用了教堂聖歌的旋律。席爾曼的兩首都很短，優雅，帶義大利味，像在唱歌。四個人拉得有精神，也很細膩。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classRev/2000/june00/stringquartets.htm",
+          "https://www.classical-music.com/reviews/chamber/fanny-mendelssohn-mayer-lombardini-sirmen"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/54/d0/de54d026-c163-ef32-7e57-f4a77fe11bdd/mzaf_7353392789379920039.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:32:23.354Z",
+        "appleCollectionId": "1454033357",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "String Quartet in E-Flat Major: III. Romanze",
+        "note": "Apple 1454033357「String Quartets」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Oliver Knussen",
+      "album": "Crawford Seeger: Portrait",
+      "composer": "Crawford Seeger",
+      "previousName": "Ruth Crawford Seeger｜Portrait",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "9f6cf5cd-0964-39bd-843a-2eb99f2382bd",
+        "upc": "028944992526",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Ruth Crawford Seeger」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 2BTBOLQ7Pb8VDwtvVLShgC、Apple 1452188672。"
+      },
+      "research": {
+        "suggestedYear": 1997,
+        "yearNote": "掛名提醒：Knussen 只指揮樂團曲目，合唱、鋼琴獨奏、弦樂四重奏由他人演出。錄音日期地點來自搜尋摘要（lib.ecu.edu 頁面打不開，未能開頁複核）；曲目以 Apple 曲目表為準（盤名在 Apple 為 Music for Small Orchestra, etc，另標 Charles Seeger: Joh"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b2731db00a5d0d412c35e0a08b23",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "epic",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 4，這次不改列頂點。"
+      },
+      "description": {
+        "text": "寫了幾年前衛音樂，露絲·克勞佛·西格轉頭去整理美國民歌。英國指揮 Oliver Knussen 1997 年主導的這張唱片，收了她 1926 到 1952 年的曲子。Knussen 只指揮 Schönberg Ensemble 的樂團曲目，合唱、鋼琴獨奏和弦樂四重奏都由別人演。聲音因此一直換，大多不和諧、很前衛，也有〈Rissolty Rossolty〉這種民歌改編。最有名的是弦樂四重奏，第三樂章四把琴各自變大聲又變小聲，像一團聲音慢慢起伏。",
+        "sourceUrls": [
+          "https://lib.ecu.edu/catalog-preview/catalog/795758",
+          "https://en.wikipedia.org/wiki/Ruth_Crawford_Seeger",
+          "https://music.apple.com/us/album/ruth-crawford-seeger-music-for-small-orchestra-etc/1452188672"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/8f/3d/62/8f3d62d9-bc60-df58-aa93-b90af6e61a19/mzaf_914320076775740142.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:32:25.449Z",
+        "appleCollectionId": "1452188672",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Three Chants: III. to a Kind God",
+        "note": "Apple 1452188672「Ruth Crawford Seeger: Music for Small Orchestra, etc - Charles Seeger: John Hardy」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    },
+    {
+      "artist": "Julius Katchen",
+      "album": "Rachmaninoff: Paganini Rhapsody / Dohnányi: Variations on a Nursery Song",
+      "composer": "Rachmaninoff / Dohnányi",
+      "previousName": "Ernő Dohnányi｜Variations on a Nursery Song",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "0d5e1bbb-ae94-3c8c-b9c1-2dcd885f8c85",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "原掛作曲家「Ernő Dohnányi」，改掛實際演奏者；卡池已查無同一張的別名卡。Spotify 6ZD8ifQs7ARCX9tlCd6czn、Apple 1648249568。"
+      },
+      "research": {
+        "suggestedYear": 1960,
+        "yearNote": "Apple 與 Spotify 盤名帶 [1959] 與 Adrian Boult – The Decca Legacy III, Vol. 12；℗1960，年份維持 1960。注意 Katchen/Boult 另有 1954 年單聲道版，本卡是 1959 立體聲。"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://i.scdn.co/image/ab67616d0000b273f9cedbb5c3c3a7e57b89e348",
+        "source": "spotify",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "visuallyVerified": true,
+        "note": "主線 2026-12-25 逐張目視，與改掛名後的版本相符。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "note": "改掛演奏者後，三軸改評這張錄音而非曲子（2026-12-25）。"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，這次不改列頂點。"
+      },
+      "description": {
+        "text": "樂團先裝得很嚇人，鋼琴接著卻彈出一首天真的兒歌。這是杜赫納尼的《兒歌主題變奏曲》，美國鋼琴家 Julius Katchen 1959 年在倫敦錄音，Adrian Boult 指揮倫敦愛樂，隔年發行。兒歌接著變成圓舞曲、進行曲，Katchen 每一段都像換一張面具，彈得華麗又好玩。另一首是拉赫曼尼諾夫的《帕格尼尼主題狂想曲》，把一段小提琴旋律變出 24 種樣子，第 18 段的抒情旋律很有名。鋼琴和樂團合得很緊，最後幾段越彈越熱。兩人 1954 年錄過單聲道版，這次是立體聲。",
+        "sourceUrls": [
+          "https://music.apple.com/us/album/1648249568",
+          "https://www.pristineclassical.com/products/pasc266",
+          "https://en.wikipedia.org/wiki/Rhapsody_on_a_Theme_of_Paganini",
+          "https://musicweb-international.com/classrev/2011/Sept11/Dohnanyi_variations_PASC266.htm"
+        ],
+        "note": "古典掛名整理：研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/96/d9/d2/96d9d21d-23d7-4d3c-2fb5-c3f07ca304ac/mzaf_16105481554991716423.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-25T17:28:40Z",
+        "appleCollectionId": "1648249568",
+        "storefront": "US",
+        "collectionExplicitness": "notExplicit",
+        "trackName": "Rhapsody on a Theme of Paganini, Op. 43: Var. 18",
+        "note": "Apple 1648249568「Rachmaninoff: Rhapsody on a theme of Paganini [1959]; Dohnányi: Variations on a Nursery Song [1959] [Adrian Boult – The Decca Legacy III, Vol. 12]」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      }
+    }
+  ]
+}
