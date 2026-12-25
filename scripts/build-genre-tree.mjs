@@ -554,9 +554,14 @@ const ROCK_FALLBACK = [
 // 「part」會吃到任何含 part 的藝人名，指揮掛名的卡又被標籤帶到別的時期）
 const COMPOSERS = readComposers();
 const ERA_OF = new Map(COMPOSERS.flatMap(c => [[c.name, c.era], [c.full.toLowerCase(), c.era], ...c.alias.map(a => [a.toLowerCase(), c.era])]));
-const composerEras = card => [...new Set(card.composer ? card.composer.split(' / ').map(n => ERA_OF.get(n)) : [ERA_OF.get(card.artist.toLowerCase())])].filter(Boolean);
+const composerEras = card => [...new Set(card.composer ? card.composer.split(' / ').map(n => ERA_OF.get(n)) : card.artist.toLowerCase().split(' & ').map(n => ERA_OF.get(n)))].filter(Boolean);
 // 曲子本來就是電影或音樂劇的才留 film／musical；否則「貝多芬第九號被標成電影配樂」這種標籤雜訊不採信
-const FILM_ALBUM = /\b(film|motion picture|soundtrack|movie|cinema|score)\b/i;
+const FILM_ALBUM = /\b(films?|motion picture|soundtrack|movies?|cinema|scores?)\b/i;
+// 歌劇與聲樂看曲名：標籤常常只寫演奏者，《托斯卡》《茶花女》都沒有 opera 標籤（2026-12-25 補）
+const VOCAL_ALBUM = new RegExp([
+  'lieder|\\bsongs(?! without)|mélodies|arias?\\b|opera\\b|requiem|exequien|\\bpassion(?!ata)|passio\\b|messiah|\\bmass(es)?\\b(?!\\.)|messe\\b|missa\\b|cantat|motet|oratorio|miserere|spem in alium|tenebrae|lamentations of jeremiah|membra jesu|vesper|vespro|selva morale|madrigal|te deum|stabat mater|glagolitic|canticles|glagol|l.homme armé|sea pictures|nuits d.été|kindertotenlieder|winterreise|müllerin|schwanengesang|frauenliebe|lied von der erde|hirt auf dem felsen|knoxville|carmina burana|canto sospeso|adam.s lament|récitations|english orpheus|the dart of love|feather on the breath|cantatrice|faust et hélène|hiawatha|kullervo',
+  'dido|orfeo|poppea|giulio cesare|\\batys\\b|indes galantes|médée|liberazione di ruggiero|don giovanni|nozze di figaro|zauberflöte|così fan|fidelio|schöpfung|jahreszeiten|semiramide|rossini / carmen|norma\\b|sonnambula|lucia di|lucrezia|three queens|traviata|trovatore|rigoletto|otello|\\baida\\b|don carlo|tosca|bohème|butterfly|turandot|carmen\\b|gounod: faust|contes d.hoffmann|lustige witwe|troyens$|ring des nibelungen|der ring|tristan und isolde|parsifal|meistersinger|wesendonck|onegin|boris godunov|rusalka|jenůfa|cunning little vixen|pelléas|enfant et les sortil|bluebeard|salome|elektra|rosenkavalier|wozzeck|lulu|moses und aron|pierrot lunaire|gezeichneten|tote stadt|kaiser von atlantis|brundibár|lady macbeth|dialogues des carm|grand macabre|doktor faust|midsummer marriage|passenger|treemonisha|porgy and bess'
+].join('|'), 'i');
 const MUSICAL_ALBUM = /west side story|candide|porgy|threepenny|dreigroschen|mahagonny|show ?boat|musical/i;
 const FILM_RE = /^(film score|soundtrack score|original score|movie score|film music|soundtrack|score)$/;
 const OPERA_RE = /^(opera|operetta|art song|lieder|choral|sacred music|requiem|cantata|oratorio)$/;
@@ -568,6 +573,7 @@ function classifyClassical(card) {
   if (tags.some(t => FILM_RE.test(t)) && (!eras.length || !card.composer || FILM_ALBUM.test(card.album))) out.add('film');
   if (tags.some(t => /^(musical|musicals|show tunes|showtunes|showtune|broadway|west end)$/.test(t)) && (!eras.length || MUSICAL_ALBUM.test(card.album))) out.add('musical');
   else if (tags.some(t => OPERA_RE.test(t))) out.add('opera');
+  if (card.composer && VOCAL_ALBUM.test(card.album)) out.add('opera');
   // 知道是誰寫的，時期就只看作曲家；標籤多半是演奏者整體的標籤，不準
   if (eras.length) for (const era of eras) out.add(era);
   else {

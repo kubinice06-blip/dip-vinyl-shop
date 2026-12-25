@@ -2758,4 +2758,7 @@ window.DipPreviewStatus = Object.freeze({
   "clifford brown|clifford brown quartet": "youtube",
   "philip cohran and the artistic heritage ensemble|on the beach": "youtube",
   "ultima thule|ultima thule": "unavailable",
+  "stéphane ginsburgh|satie: 42 vexations (1893)": "unavailable",
+  "hába-quartett|hába: complete string quartets": "unavailable",
+  "neeme järvi|bartók: concerto for orchestra - enescu: romanian rhapsodies": "unavailable",
 });
