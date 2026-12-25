@@ -95,20 +95,25 @@
   2. 簡介 KV 用 `desc4:` 前綴（CJK 鍵）。
 - 三軸評分（Last.fm listeners）也要用串流拼法查，manifest 記錄實際查詢用名。
 
-### 0.6 古典特例：作曲家欄（2026-08-14 店主指定）
+### 0.6 古典特例：一張唱片三個主角（2026-08-14 店主指定，2026-12-25 補齊）
 
-古典卡的 `artist` 欄依慣例放**演奏者／指揮**（Karl Richter、Martha Argerich），作曲家寫在專輯名。
-但這樣卡片資訊欄看不出這是誰的作品，所以古典開特例：**作曲家另存一欄，前端獨立顯示**。
+作曲家、演奏家、這張錄音各有自己的欄位，故事也各放各的地方，不要混寫：
 
-- **儲存位置**：`seed_cards.json` 每列**第 8 欄**（index 7）、`apex_pool.json` 每列**第 5 欄**（index 4），
-  值為作曲家字串（如 `"J.S. Bach"`）。與年份（seed 第 7 欄／apex 第 4 欄）同一套載入路徑。
-- **向後相容**：既有 7,484 列維持 7 欄不動，只有需要的卡多帶第 8 欄。
-  前端 `COMPOSER_MAP` 讀不到就回空字串，`.cd-composer:empty` 自動收起，非古典卡版面零影響。
-- **不另開檔案**：卡池本體開場就會載入，同一個 URL 走瀏覽器快取，實質零額外請求，
-  也避免另一份檔案的同步問題（與年份欄當初的決策一致）。
-- `build-seed-genres.mjs` 用 `JSON.stringify(r)` 整列寫回、只改第 6 欄，第 8 欄會被保留。
-- **多作曲家的卡**（選輯型如 Stile Antico《Song of Songs》收 Palestrina／Lassus／Victoria）
-  填主要作曲家或留空，不要塞一長串。
+| 主角 | 放哪裡 | 故事寫在 |
+| --- | --- | --- |
+| 演奏者／指揮／樂團 | `artist` 欄 | 藝人介紹（§11） |
+| 作曲家 | seed **第 8 欄**，盤名開頭也寫（`Beethoven: Symphony no. 9`） | 作曲家介紹（同一條藝人介紹產線；卡片上「作曲：」那行點進去看） |
+| 這次錄音 | `album` 欄 | 專輯簡介（這次錄音怎麼來、跟別的版本差在哪；曲子背景最多一句） |
+
+- **`artist` 欄不放作曲家**，除非是本人演奏或指揮（Chávez、Philip Glass、坂本龍一）。本人掛名的不填第 8 欄。
+  查不到是誰演的卡不上架。
+- **第 8 欄必填**，用 `data/composers.txt` 的短名（`J.S. Bach`、`Shostakovich`）；兩位以上用 ` / ` 隔開，全部列出。
+  真的列不完的合輯（一張十幾位）才留空。
+- 新作曲家先在 `data/composers.txt` 加一行（短名｜全名｜中文名｜時期｜別名｜旗標），時期就是曲風樹第二層；
+  沒有介紹的跟新藝人一起補（§11）。
+- 改完跑 `node scripts/build-composers.mjs --write`（查漏填、寫法不一、作曲家誤掛藝人欄）和
+  `node scripts/build-classical-works.mjs --write`（同一首曲子的不同版本會在卡片上互相連結，認盤名）。
+- 同一個人用兩種名字（坂本龍一／Ryuichi Sakamoto）只留一種，照 §0.5。
 
 ### 0.7 古典三軸與 pearl 特例（2026-08-14 店主核定）
 
@@ -505,6 +510,7 @@ node scripts/verify-album-onboarding.mjs <manifest.json> --published
 3. 照 `.claude/skills/dip-artist-intro/SKILL.md` 跑：萃取 → 維基預抓 → 補洞 4 組 → 寫作 2 組 → `qa-artist.mjs` →
    主線逐位審 → alias → issues → `scripts/build-artist-intros.mjs`。
 4. 素材不足 thin 門檻的照該線規則 `skipped`，不硬寫。藝人介紹線不改卡池與專輯簡介。
+5. 古典批次另外檢查 `data/composers.txt` 新加的作曲家（用全名查），沒有介紹的一起排進同一批。
 
 7. 接著執行 `node scripts/build-genre-tree.mjs --write` 更新曲風樹與卡片歸屬；搖滾批次先跑 `node scripts/build-asia-country-map.mjs`，
    把「待裁定」的亞洲藝人國別手寫進 `rock-asia-country-map.json`（日亞搖滾第三層靠它），再 `--write`；樹寫完再跑 `node scripts/build-draw-covers.mjs --pull --write` 更新抽卡動畫的分類封面池（`draw-covers/`）
