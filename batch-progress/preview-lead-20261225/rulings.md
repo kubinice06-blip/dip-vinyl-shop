@@ -28,3 +28,5 @@
   遊戲清單還是舊名，`bake-cards.mjs --pool-only` 會被擋；改名會動存檔，沒處理，這次用 `game-media.mjs` 只換試聽。
 - ListenBrainz 要登入權杖並表明擋自動抓取，沒用。
 - 逐張前後對照：`changes.json`（鍵 → [原曲, 新曲, 依據, 數值]）。
+- 遊戲引擎測試有 5 個黃金值把整包卡片（含試聽網址）算進指紋，換試聽後要重算（`game-lab/test/engine.test.mjs`）。改值前先證明行為沒變：
+  `cards.js` 前後只差 `previewUrl`、引擎不讀這欄；把網址拿掉後，改前改後 63 局的指紋完全相同。

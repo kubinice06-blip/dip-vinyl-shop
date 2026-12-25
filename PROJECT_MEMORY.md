@@ -6,7 +6,7 @@
 - 《Left Alone》改播標題曲〈I'm Left Alone〉。全池 20,091 張重選，換 7,027 張；規則改成 Spotify 目前熱門前 5 首的播放次數優先，沒有才用 Deezer＋Apple 星號＋標題曲＋介紹提到的歌合併評分。
 - 主要檔案：`scripts/popular-preview.mjs`、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、344 份 manifest 的 preview、`batch-progress/tune-lab/fly-songs.json`（刪 244 筆舊歌名）、
   `game-lab/`（核心卡 110、精選新卡 1,438 張試聽）、`ALBUM_ONBOARDING.md` §6；紀錄 `batch-progress/preview-lead-20261225/`。
-- 驗證：換上的網址逐一 HEAD 全 200 音檔（5 張檔案類型標錯，保留原曲）；manifest 與索引不一致 62 列（改前 63）；試聽切片、光譜小表建置通過；遊戲測試結果見該批 PR。
+- 驗證：換上的網址逐一 HEAD 全 200 音檔（5 張檔案類型標錯，保留原曲）；manifest 與索引不一致 62 列（改前 63）；試聽切片、光譜小表建置通過；遊戲六套測試通過（引擎測試 5 個含試聽網址的黃金值重算，拿掉網址後改前改後指紋相同）。
 - 待店主：後台匯入 `album_overrides-repaste-preview-lead-20261225.json`（61 張後台釘死的試聽會蓋過新選曲）。
 - 既有問題（沒處理）：遊戲清單有兩張古典還是舊名，`bake-cards.mjs --pool-only` 會被擋。
 
