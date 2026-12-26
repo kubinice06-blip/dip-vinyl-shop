@@ -4,7 +4,7 @@ const dir = path.dirname(fileURLToPath(import.meta.url)), T = f => fs.readFileSy
 // 「接下來」那段的他要先交代是誰（那個人、那位朋友），不然會以為在講前一段的歌手
 const SETS = [['sleep', 'unsent', 'delay'], ['lie', 'praise', 'closet']];      // 第一組、第二組
 const NO = { sleep: ['說錯|講錯', '會議|開會|明天早上', '最開心', '網購|包裹|下單'], unsent: ['沒聯絡|老朋友', '剛認識', '同事|群組', '暗戀|喜歡的人'], delay: ['日文|日本|報名|初級', '小說|作家|構思', '打掃|房間|整理', '跑步|慢跑'],
-  lie: ['生氣|沒有氣', '快到了|在路上', '改天|下次約|再約|有空再', '沒看到|沒看見|訊息|不回'], praise: ['兇|主管|老闆|上司', '爸|父親|沉默|話很少', '暗戀|喜歡的人|喜歡的對象', '早餐|阿姨'], closet: ['前任|外套', '瘦|褲', '制服|學生|學校|同學', '吊牌|特價|打折'] };
+  lie: ['生氣|沒有氣', '快到了|在路上', '改天|下次約|再約|有空再', '沒看到|沒看見|訊息|不回'], praise: ['兇|主管|老闆|上司', '爸|父親|沉默|話很少', '暗戀|喜歡的人|喜歡的對象', '早餐|阿姨'], closet: ['前任|外套', '國中|牛仔|褲', '限量|聯名|排隊|去日本', '吊牌|特價|打折'] };
 const q = data.q.map(({ id, q, o }) => ({ id, q, o })), bad = [], read = {};
 SETS.forEach((IDS, s) => { const Q = IDS.map(id => q.find(x => x.id === id)), fx = JSON.parse(T(`set${s + 1}-albums.json`)), g = s ? String(s + 1) : ''; let k;      // 答法編號：第一組 000，第二組 2000（前面多一個組號）
 for (const l of T(`set${s + 1}.txt`).split('\n')) { if (!l.trim()) continue; if (l[0] === '@') { const [key, o] = l.slice(1).split('|'); k = key; read[g + k] = []; if ([...k].map((c, i) => Q[i].o[c]).join('／') !== o) bad.push('選項對不上 ' + l); continue; }      // @三題各選第幾個（從 0 開始）|選項
