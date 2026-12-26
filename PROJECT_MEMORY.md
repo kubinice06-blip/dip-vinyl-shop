@@ -10,6 +10,13 @@
 - 主要檔案：`desc-tools/batches/artist/output/ar-d-947-out-*.json`、`desc-tools/batches/artist/progress.json`、`data/artist-intros/*`、`onboarding-manifest-classical-canon-b04.json`。
 - 驗證：`qa-artist.mjs out ar-d-947` 0 處；`build-artist-intros.mjs` 11,093 位、64 個分片。
 
+### 2026-12-26｜dip-vinyl-shop｜心情選歌：33 張牌改成解專輯，不解封面
+
+- 店主：「解讀不是解讀封面 是解讀專輯耶」。33 張牌全部重寫：先用一兩句講這張專輯（怎麼來的、在唱什麼、聽起來怎樣），再接到玩的人身上。**以後加牌都照這樣，不寫封面上有什麼。**
+- 事實照站上現在的簡介（KV `desc2:`）跟 `desc-tools/batches/research/`；《葉惠美》《My Life Will...》在 KV 沒有 `desc2`，前者只寫專輯名字是他媽媽的名字，後者照研究稿。
+- 主要檔案：`batch-progress/mood-quiz-v2/cards.txt`、`pieces.txt`（便利商店那個選項的擋字改窄，不然提到「歌」的牌都不會出）、`page/template.html`、`MOOD_QUIZ_PLAN.md`。
+- 驗證：模擬 6,000 局唸到玩家選的字 0 次；改字頁、連玩 12 局、手機斷行都過。線上的測驗沒有動。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 4 批（小提琴與大提琴 41 張）上架
 
 接第 3 批，同一個工作階段。Perlman 與 Zukerman 雙小提琴、Grumiaux 與 Haskil、Szeryng、Rostropovich 與 Argerich、Rabin、Milstein、林昭亮、鄭京和、Midori、寧峰、金本索里、張漢娜、秦立巍、楊文信、胡乃元等。

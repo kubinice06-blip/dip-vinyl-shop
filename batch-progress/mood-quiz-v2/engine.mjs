@@ -16,7 +16,7 @@ export const makeEngine = D => {
     let L = U.map((x, i) => [x, 2 * fit(x) + (x.k === 'balance' ? D.calm : Q[x.k] || 0) + ((n * 31 + i * 17) % 97) / 97 * .3]); const ok = L.filter(([x]) => !hits(A, x.all)); if (ok.length) L = ok; const F = L.filter(([x]) => !recent.includes(x.id)); if (F.length) L = F;
     const x = L.sort((a, b) => b[1] - a[1])[0][0]; return { ...x, K, Q };
   };
-  const kind = x => 'HKPCL'.includes(x.t[0]) ? 'p' : x.t[0] === 'G' ? 'g' : 'n', tell = (c, x) => c.s + c[kind(x)];      // 牌那一段：先講封面，再講那件事；好事一句，講人的一句
+  const kind = x => 'HKPCL'.includes(x.t[0]) ? 'p' : x.t[0] === 'G' ? 'g' : 'n', tell = (c, x) => c.s + c[kind(x)];      // 牌那一段：先講這張專輯，再講那件事；好事一句，講人的一句
   const head = x => 'HK'.includes(x.t[0]) ? '講到那個人，' : 'PCL'.includes(x.t[0]) ? '最近的你，' : '你放在心裡的那件事，';
   const cards = (x, A) => { const of = m => D.cards.filter(c => (!m || c.m === m) && !hits(A, bare(tell(c, x)))); return [of(x.k), of('balance'), of()].find(L => L.length) || D.cards.filter(c => c.m === x.k); };      // 那種心情的牌全都唸到他選的，就換別種心情的
   return { sum, top, next, read, tell, head, cards, hits, bare };
