@@ -133,11 +133,12 @@ async function runSize(browser, w, h) {
       const line = await C(page, () => (document.querySelector('.lb-page .lb-unl') || {}).textContent || '');
       const wantLine = fill(x.unlockProg, { n: 1 }) + '・' + fill(x.unlockNext, tv('hall', x));
       const lockHint = fill(x.lockHint, tv('hall', x));
-      const ok = t1.includes(x.unlockMigrated) && !t2.includes(x.unlockMigrated) && st.e && st.e.own === true && st.e.src === 'start' && st.stored === 8 &&
+      const told = t1.concat(t2).filter(t => /流派改成/.test(t));   // 店主 2026-12-26：這句拿掉（流派照樣搬好，只是不說）
+      const ok = !told.length && st.e && st.e.own === true && st.e.src === 'start' && st.stored === 8 &&
         u0.tiers === 'pearl' && u0.run === 'pearl' && !hint.toasts.includes(x.aceHint) && !hint.seen && hint.toasts.filter(t => t === lockHint).length === 1 && hint.lockSeen &&
         menu && !menu.swap && menu.none === x.aceSwapNone + x.aceLocked && menu.dis && menu.inView && /^close,talk,osell(,owash)?$/.test(menu.a) && menu.osell && sellTab === 'sell' &&
         scrollOk(scM) && !after.pick && after.eng === 'locked' && line === wantLine;
-      record(1, size, ok && !errs(page).length, `遷移吐司 ${t1.includes(x.unlockMigrated)}（再整理 ${t2.includes(x.unlockMigrated)}）、流亡那張 ${JSON.stringify(st.e)} v${st.stored}；解鎖 ${JSON.stringify(u0)}；` +
+      record(1, size, ok && !errs(page).length, `遷移吐司 ${JSON.stringify(told)}、流亡那張 ${JSON.stringify(st.e)} v${st.stored}；解鎖 ${JSON.stringify(u0)}；` +
         `換王牌提示 ${hint.toasts.includes(x.aceHint)}（seen ${hint.seen}）、流派鎖著的吐司 ${JSON.stringify(hint.toasts)}（seen ${hint.lockSeen}）；點老闆 ${JSON.stringify(menu)} ${JSON.stringify(scM)} → 點了 ${JSON.stringify(after)}；再點老闆 → 賣給老闆 tab ${sellTab}；唱片櫃「${line}」（要「${wantLine}」）；錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
     } catch (e) { record(1, size, false, 'error ' + e.message); }
     await ctx.close();

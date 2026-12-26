@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3571（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3575（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -1086,7 +1086,6 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・unlocked | 解鎖了{title} | 本規格新寫 | `trial.ui.unlocked` |
 | （畫面字）・unlockedSub | 下一趟開局，點老闆就能換。 | 本規格新寫 | `trial.ui.unlockedSub` |
 | （畫面字）・newOwn | 新收藏 | 本規格新寫 | `trial.ui.newOwn` |
-| （畫面字）・unlockMigrated | 流派改成打贏傳說藏家才解鎖。你現在這派照舊。 | 本規格新寫 | `trial.ui.unlockMigrated` |
 | （畫面字）・unlockProg | 流派 {n}／3 | 本規格新寫 | `trial.ui.unlockProg` |
 | （畫面字）・unlockNext | 下一派：{title} | 本規格新寫 | `trial.ui.unlockNext` |
 | （畫面字）・apexProg | 頂點唱片 {n}／{total} | 本規格新寫 | `trial.ui.apexProg` |
@@ -1337,7 +1336,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・ladder.bench | 上場多帶一張替補 | 本規格新寫 | `career.ui.ladder.bench` |
 | （畫面字）・ladder.swap1 | 開打換一張台上的唱片 | 本規格新寫 | `career.ui.ladder.swap1` |
 | （畫面字）・ladder.tile6 | 市集多一攤 | 本規格新寫 | `career.ui.ladder.tile6` |
-| （畫面字）・ladder.fortune2 | 算命攤第 2 張免費 | 本規格新寫 | `career.ui.ladder.fortune2` |
+| （畫面字）・ladder.fortune2 | 鑑定攤第 2 張免費 | 本規格新寫 | `career.ui.ladder.fortune2` |
 | （畫面字）・ladder.dig4 | 挖寶攤多蓋一張 | 本規格新寫 | `career.ui.ladder.dig4` |
 | （畫面字）・ladder.seed5 | 開局可帶 5 張 | 本規格新寫 | `career.ui.ladder.seed5` |
 | （畫面字）・ladder.relicsNew | 新配件 | 本規格新寫 | `career.ui.ladder.relicsNew` |
@@ -2228,13 +2227,17 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・first | 首版 | 本規格新寫 | `v8.ui.tag.first` |
 | （畫面字）・mint | 近全新 | 本規格新寫 | `v8.ui.tag.mint` |
 | （畫面字）・sign | 簽名 | 本規格新寫 | `v8.ui.tag.sign` |
+| （畫面字）・full | 頂點 | 本規格新寫 | `v8.ui.tag.full` |
 | （畫面字）・first | 剋中多扣 {hit}，被剋多扣 {pen} | 本規格新寫 | `v8.ui.fx.first` |
 | （畫面字）・mint | 被剋少扣 {cut}，剋中少扣 {pen} | 本規格新寫 | `v8.ui.fx.mint` |
 | （畫面字）・sign | 剋中直接讓王牌翻面 | 本規格新寫 | `v8.ui.fx.sign` |
+| （畫面字）・full | 剋中多扣 {hit}、王牌翻面，被剋少扣 {cut} | 本規格新寫 | `v8.ui.fx.full` |
+| （畫面字）・fullNo | 剋中多扣 {hit}，被剋少扣 {cut} | 本規格新寫 | `v8.ui.fullNo` |
 | （畫面字）・signNone | 你的王牌不會翻面，沒有作用 | 本規格新寫 | `v8.ui.signNone` |
 | （畫面字）・signDone | 這場王牌翻過了，剋中不再翻 | 本規格新寫 | `v8.ui.signDone` |
 | （畫面字）・chip | {name} {d} | 本規格新寫 | `v8.ui.chip` |
 | （畫面字）・signLine | 簽名：王牌翻面 | 本規格新寫 | `v8.ui.signLine` |
+| （畫面字）・fullLine | 頂點：王牌翻面 | 本規格新寫 | `v8.ui.fullLine` |
 | （畫面字）・tipTag | 封面角落的小字，是這一張的來歷。 | 本規格新寫 | `v8.ui.tipTag` |
 | （畫面字）・infoLine | {name}：{fx}。 | 本規格新寫 | `v8.ui.infoLine` |
 | （畫面字）・blind | 盲選 | 本規格新寫 | `v8.ui.blind` |
@@ -2423,6 +2426,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・econ.pick | 先點一件 | 本規格新寫 | `shop12.econ.pick` |
 | （畫面字）・econ.swapSub | 換主修 | 本規格新寫 | `shop12.econ.swapSub` |
 | （畫面字）・econ.shortSub | 錢不夠，先賣一件舊的 +${n} | 本規格新寫 | `shop12.econ.shortSub` |
+| （畫面字）・econ.sellNoteQ | 半價收。 | 本規格新寫 | `shop12.econ.sellNoteQ` |
 | （畫面字）・econ.sellNote | 半價收，可以一次挑好幾張。 | 本規格新寫 | `shop12.econ.sellNote` |
 | （畫面字）・econ.sellBack | 寫「交還老闆」的沒有錢。 | 本規格新寫 | `shop12.econ.sellBack` |
 | （畫面字）・econ.sellPick | 先點要賣的 | 本規格新寫 | `shop12.econ.sellPick` |

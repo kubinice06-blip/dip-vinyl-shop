@@ -26,6 +26,7 @@
 //   v7「讓對決更好玩」（dev/v7/SPEC.md；匯出 v7Problems(C, E)）：C.v7 的 on／rules（＝engine V7_RULES 每條一個布林）、每一節數字的形狀與範圍（見函式前註解）、engine v7Of 照開關。
 //   v8「唱片行本身要好玩」（dev/v8/SPEC.md；匯出 v8Problems(C, E)）：C.v8 的鍵白名單、rules（＝engine V8_RULES；打開的要在 V8_IMPL）、數字範圍、畫面字長（籤名 2–3 字、效果句 ≤14、提示 ≤20、委託樣板）、熟客 ask.by、engine v8Of 照開關。
 //   v9（dev/v9/SPEC.md；匯出 v9Problems(C, E)）：C.v9 的頂層鍵白名單（on／duel／tal／plant）、duel／tal 的 rules（{規則名: 布林}，可以是空的；規則名英數字、不分大小寫不重複）、plant.on 布林、engine v9Of 照開關。
+//   v16（dev/v16/SPEC.md；匯出 v16Problems(C, E)）：C.v16 的數字、每一條字都在而且 {x} 對、塞得下、每位客人的嗆聲、寫死的數字（兩倍、半價、三下）跟設定一致、程式要的字都有；真的開一趟四塊都抽得出來、十種小事都做得出來
 //   v15（dev/v15/SPEC.md；匯出 v15Problems(C, E)）：C.v15 的數字、每一條字都在而且 {x} 對、塞得下它要去的地方、寫死的數字（連剋三次、四張挑一張）跟設定一樣、settle.js／want.js／endpage.js 等要的字都有
 //   片況（dev/v13/SPEC-cond.md；匯出 condProblems(C, E)）：C.cond 的數字（引擎收不收）、六級都有中文、每一條字都在而且 {x} 對、塞得下它要去的地方、寫死的數字跟 num／引擎一樣、不准寫還能放幾次。
 //   v6 第 4 段熟客冷知識（匯出 triviaCfgProblems(C)）：C.trivia 的開關與數字範圍、srcW／firstSrc／site／srcFmt、C.triviaLines 每位熟客每個來源 ≥2 句（至少一句不帶 {album}）、收尾 ≥2、triviaTag。
@@ -510,6 +511,7 @@ export function contentProblems(C, E) {
   bad.push(...ace10Problems(C, E));    // v10 王牌融進牌桌（C.v9.ace：名單、能力、翻面、教學第 6 手、畫面字）
   bad.push(...ui12Problems(C));        // v12 流程、序章面板的字（C.flow.ui、C.v9.ace.ui.p：每一條都在、{x} 對）
   bad.push(...condProblems(C, E));     // 片況（C.cond；2026-12-24）：六級、洗片、播壞、找回來的字與數字
+  bad.push(...v16Problems(C, E));      // v16 開打前畫面＋挑戰、店裡的「！」、頂點名盤、鑑定攤（C.v16）
   bad.push(...v15Problems(C, E));      // v15 打贏他你要哪一樣、三種結算頁（C.v15）：數字、每一條字都在、{x} 對、塞得下、畫面要的字都有
   bad.push(...shop12Problems(C, E));   // v12 市集、櫃檯、委託、規則頁的字（C.shop12：每一條都在、{x} 對、寫死的事跟引擎一樣）
   bad.push(...v9Problems(C, E, { ship: true }));   // v9（C.v9 的開關骨架：on／duel／tal／plant；天賦線的板子 C.v9.tal）
@@ -711,7 +713,8 @@ export function binsProblems(C, E) {
       const all = Object.values(lot.bins).flat();
       ok(new Set(all).size === all.length, '第 ' + s + ' 趟：第 1 檔有重複的唱片');
       for (const [k, st] of Object.entries(lot.bins)) if (st.length < (Q[k] | 0)) lshort[k] = Math.min(lshort[k] == null ? 99 : lshort[k], st.length);
-      for (const [k, st] of Object.entries(run.shop.bins)) ok(st.length === Math.min(k === 'feature' ? L.featureShow : L.show, (lot.bins[k] || []).length), '第 ' + s + ' 趟：' + k + ' 第 1 位架上 ' + st.length + ' 張');
+      for (const [k, st] of Object.entries(run.shop.bins)) if (run.wall16 && k === 'picks') ok(st.length === C.v16.wall.n, '第 ' + s + ' 趟：牆上的頂點名盤 ' + st.length + ' 張（要 ' + C.v16.wall.n + '）');   // v16：牆上那十張另外抽
+        else ok(st.length === Math.min(k === 'feature' ? L.featureShow : L.show, (lot.bins[k] || []).length), '第 ' + s + ' 趟：' + k + ' 第 1 位架上 ' + st.length + ' 張');
     }
     for (const [k, n] of Object.entries(lshort)) bad.push('bins.' + k + '：第 1 檔（策展池）有幾趟只抽得到 ' + n + ' 張、配額 ' + Q[k] + '（pool 要再多一點，或調 C.lot）');
   }
@@ -2065,7 +2068,7 @@ export function v8Problems(C, E) {
   const V = C.v8;
   if (V == null) return bad;
   if (!ok(V && typeof V === 'object' && !Array.isArray(V), 'v8 要是物件')) return bad;
-  const RULES = (E && E.V8_RULES) || [], SEC = (E && E.V8_SEC) || {}, KINDS = (E && E.TAG_KINDS) || ['first', 'mint', 'sign'];
+  const RULES = (E && E.V8_RULES) || [], SEC = (E && E.V8_SEC) || {}, KINDS = (E && E.TAG_KINDS) || ['first', 'mint', 'sign'], FULL = (E && E.TAG_FULL) || 'full';
   if (!ok(RULES.length && Object.keys(SEC).length, 'engine 沒有 V8_RULES／V8_SEC（v8 骨架）')) return bad;
   const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
   const num = (x, a, b) => typeof x === 'number' && Number.isFinite(x) && x >= a && x <= b;
@@ -2129,14 +2132,14 @@ export function v8Problems(C, E) {
   }
   const U = V.ui;
   if (ok(obj(U), 'v8.ui 要是物件')) {
-    keys(U, ['tag', 'fx', 'askBy'].concat(Object.keys(V8_UI)), 'v8.ui');
+    keys(U, ['tag', 'fx', 'askBy', 'fullNo', 'fullLine'].concat(Object.keys(V8_UI)), 'v8.ui');   // fullNo、fullLine＝v16 牆上的頂點名盤（三張籤一次貼滿）：查在 v16Problems
     if (ok(obj(U.tag), 'v8.ui.tag 要是物件（三種籤名）')) {
-      keys(U.tag, KINDS, 'v8.ui.tag');
+      keys(U.tag, KINDS.concat([FULL]), 'v8.ui.tag');
       for (const k of KINDS) ok(typeof U.tag[k] === 'string' && len(U.tag[k]) >= 2 && len(U.tag[k]) <= 3, 'v8.ui.tag.' + k + ' 要是 2–3 字：' + U.tag[k]);
       ok(new Set(KINDS.map(k => U.tag[k])).size === KINDS.length, 'v8.ui.tag：三種籤名不能重複');
     }
     if (ok(obj(U.fx), 'v8.ui.fx 要是物件（三句效果）')) {
-      keys(U.fx, KINDS, 'v8.ui.fx');
+      keys(U.fx, KINDS.concat([FULL]), 'v8.ui.fx');
       const nums = { first: obj(T) && obj(T.first) ? { hit: T.first.hit, pen: T.first.pen } : {}, mint: obj(T) && obj(T.mint) ? { cut: T.mint.cut, pen: T.mint.pen } : {}, sign: {} };
       for (const k of KINDS) {
         const s = U.fx[k];
@@ -2346,7 +2349,7 @@ const SHOP12_KEYS = {
   ui: 'moons:n,z leave:m,n teaAsk:hp,k,max teaGo info pickOne pickItem buy:n lack:n lackSell:n gotRec:album homeDone:album got relNew relBack relBuy:n,name relTake:name buyDrop sellOpen sellWho sellNone sellGo:n sellGoN:k,n soldN:k,n pickCup drink drinkN:n teaIdle takeItem whRec gacha gearOnce gachaGood:n gachaBad:a,h ' +
     'consignWhy consignGo consigned:album docWash docPress docMint docPick docPickN:n docLeave:n docWorn:n docWear:n docFresh docPressed washFx:g,n washFx0:g washNo washGo:n pressFx:k pressNo:k pressDone pressMax:n pressAx:a,attr,b pressCap:a,attr pressGo:n pressPick ' +
     'mintFx:fx,tag mintFrom:from mintHas:tag mintMax:n mintGo:n flipMore:n flipMoreFree flipNo flipWhy flipHeard:a slipTop:album flipOmen:n digGold recNow recGot:n promoWhy gigWhy gigRoom:n,per gigFull',
-  econ: 'rotate lack:n lackSell:n blindSub pick swapSub shortSub:n sellNote sellBack sellPick sellRec sellGear gearBack:n goal:n goalOk more:k backLine',
+  econ: 'rotate lack:n lackSell:n blindSub pick swapSub shortSub:n sellNote sellNoteQ sellBack sellPick sellRec sellGear gearBack:n goal:n goalOk more:k backLine',
   ask: 'owner ownerCmp ini.xiaoyu:ini ini.akai:ini ini.datou:ini ini.afang:ini ini.laochen:ini ini.zhoujie:ini why:tag got:name giveSub:n,tag giveSub0:n keepSub fx:fit,fx,tag fit.mint fit.first from:from prev go back:n,name',
   gear: 'dustcover stylus cleaner obi testpress boost_c boost_o boost_h sleeve monitor loupe mat brush tube gauge preamp rack cabinet diamond washer',
   start: 'first at:k,m shut note', tag: 'tip sign',
@@ -2374,6 +2377,7 @@ export function shop12Problems(C, E) {
   const T = (g, k) => String((X[g] || {})[k] || ''), W = E.wcCfg ? E.wcCfg(C) : {}, tiers = ((C.trial || {}).tiers || []).length;
   ok(!/兩輪後/.test(T('gets', 'consign') + T('ui', 'consignWhy')) || (W.stall || {}).consignRounds === 2, '：寫「兩輪後」，引擎的 consignRounds 是 ' + (W.stall || {}).consignRounds);
   ok(!/半價/.test(T('econ', 'sellNote')) || (C.economy || {}).sellRate === 0.5, '：寫「半價」，economy.sellRate 是 ' + (C.economy || {}).sellRate);
+  ok(!/半價/.test(T('econ', 'sellNoteQ')) || (C.economy || {}).sellRate === 0.5, '：寫「半價」，economy.sellRate 是 ' + (C.economy || {}).sellRate);
   if (E.trialCfg) for (let t = 0; t <= tiers; t++) ok(E.trialCfg(C, t).retry === 1, '：rules.lose 寫一輪能重打一次，試煉第 ' + t + ' 階的 retry 是 ' + E.trialCfg(C, t).retry);
   if (E.isCheckpoint && E.classAt) for (let n = 2; n <= 100; n++) if (E.isCheckpoint(n, C)) ok(E.classAt(n) === 'boss', '：start.at 寫第一個就是傳說藏家，第 ' + n + ' 位是 ' + E.classAt(n));
   ok((E.CFG || {}).relicMax === 3, '：gear.cabinet、sleeve 寫三件，引擎的 relicMax 是 ' + (E.CFG || {}).relicMax);
@@ -2394,7 +2398,7 @@ const COND_KEYS = {
   say: 'noisy:album:25 noisy0?:album:25 fair:album:25 fairSpent?:album:25 broke1::25 broke::25 brokeTalk::25 found:album:25 washed::25 washedLast::25 washedLastN?:k:25 washedLast1?:album:25 fairline?::25',
   tip: 'look::20 fair::20 six:n:20 v8tag::20',
   // v15 那一趟（run.cond.k.v15；dev/v15/SPEC.md §1）換掉、多出來的：同名的蓋過上面那一句（cond.js ui()／tip()）。fresh 跟 ui.fresh（醫生「新到」）同名：醫生那頁用 ui0 拿原本那一句
-  ui15: 'rule::36 washNote:n:36 washNone2::16 washFreeO:n:18 washFreeB:k,n:20 washFreeA::20 dirtyN:n:7 fresh::3 freshOpen:g:12 freshInfo::14 freshHit::10 freshKey::10 washDone:album:22 wearNoisy::12 wearFair::6 wearBroke:album:10 openWon:g:9 try.brokeSub::22 try.brokeGo::22',
+  ui15: 'rule::36 washNote:n:36 washNoteQ:n:20 washNone2::16 washFreeO:n:18 washFreeB:k,n:20 washFreeA::20 dirtyN:n:7 fresh::3 freshOpen:g:12 freshInfo::14 freshHit::10 freshKey::10 washDone:album:22 wearNoisy::12 wearFair::6 wearBroke:album:10 openWon:g:9 try.brokeSub::22 try.brokeGo::22',
   tip15: 'fresh::20 wear::20'
 };
 const COND_LONG = { g: 'VG+', zh: '有雜音', from: 'FAIR', to: 'NM+', a: '經典', b: 'VG+', n: '2', k: '3', t: '《Loveless》、《Hosianna Mantra》', album: 'Loveless', tag: '平整', fx: '被剋少扣 3，剋中少扣 2', pos: '48', 'low.from': '5', 'low.to': '4', 'lowA.from': '5', 'lowA.to': '4', 'washNote.n': '800', 'washNote.a': 'NM', 'washGo.n': '2,400', 'washPoor.n': '1,600', 'washFree.n': '400', 'sellMin.n': '8', 'try.gearWash.name': '超音波洗碟機', 'sellLow.n': '200', 'gotIn.t': '《Loveless》等 3 張有雜音了' };
@@ -2465,8 +2469,8 @@ export function condProblems(C, E) {
   if (v15) {
     const N5 = X.num15, more = '多 ' + N5.fresh + ' 星';
     has('ui15.rule', '每出一次降一級', '引擎 condWear'); has('ui15.wearNoisy', '下次' + less, 'num15.grades'); has('ui15.rule', noisy.k + ' 起' + less, 'num15.grades'); has('ui15.rule', last.k + ' 再出就壞', '最後一級'); has('ui15.washNone2', noisy.k, '第一個有雜音的'); has('ui15.washNote', '洗' + CN[N5.caps.length - 1] + '次就洗不動', 'num15.caps 幾格');
-    for (const k of ['ui15.rule', 'ui15.washNote', 'ui15.freshOpen', 'ui15.freshInfo', 'ui15.freshHit', 'ui15.washDone', 'tip15.fresh']) has(k, more, 'num15.fresh'); has('ui15.freshKey', '那 ' + N5.fresh + ' 星', 'num15.fresh');
-    for (const k of ['ui15.rule', 'ui15.washNote', 'ui15.freshInfo', 'ui15.washDone', 'tip15.fresh']) has(k, '第一次播', '只有第一次播有');
+    for (const k of ['ui15.rule', 'ui15.washNote', 'ui15.washNoteQ', 'ui15.freshOpen', 'ui15.freshInfo', 'ui15.freshHit', 'ui15.washDone', 'tip15.fresh']) has(k, more, 'num15.fresh'); has('ui15.freshKey', '那 ' + N5.fresh + ' 星', 'num15.fresh');
+    for (const k of ['ui15.rule', 'ui15.washNote', 'ui15.washNoteQ', 'ui15.freshInfo', 'ui15.washDone', 'tip15.fresh']) has(k, '第一次播', '只有第一次播有');
   }
   has('ui.try.grade', CN[G.length] + '種', 'num.grades 有幾級'); has('ui.try.gradeSub', '從 ' + G[0].k + ' 排到 ' + last.k, 'num.grades 頭尾');
   for (const k of ['ui.brokeFill', 'ui.brokeFillN']) has(k, '不滿' + CN[(E.CFG || {}).handSize] + '張', '台上幾張 engine CFG.handSize');
@@ -2509,6 +2513,98 @@ const V15_KEYS = 'ask:name:18 askS::18 hint::10 go::5 one::18 boss::18 bossSub:n
 const V15_LONG = { name: '地下樂團吉他手', album: 'Loveless', a: '經典', n: '48', k: '3', t: '配件也給你', p: '5', e: '3', fac: '鎮店牌', 'cash.n': '3,000', 'total.n': '28,500', g: 'VG+', 'read.n': '12', 'up.n': '12', 'hit.n': '12', 'high.n': '12', 'last.n': '12', 'hpUp.n': '3', 'bossSub.n': '4', 'chipChain.n': '3', 'dealClean.n': '4', 'dealChain.n': '2', 'washPoor.n': '300', 'flip.n': '三', 'flipNew.n': '三', 'flipSame.n': '三', 'streak.n': '48' };
 // 兩張牌：引擎的那幾樣（engine W15_L／W15_R）各要一個名字；小字＝k＋Sub，配件那一樣的小字＝它的條件
 const V15_L = ['more', 'fresh', 'same', 'his', 'tag'], V15_R = ['wash', 'cash', 'crate', 'gear'];
+// v16（dev/v16/SPEC.md）：開打前畫面＋挑戰、店裡的「！」、牆上的頂點名盤、鑑定攤。每一條字：鍵:{x} 名單:最多幾個全形字（五種手機尺寸量過塞得下的寬度）
+//   新加的字要寫進這裡；清單（好幾句輪流的）寫在 V16_LISTS：最少幾句、每句最多幾個字、要有哪個 {x}
+const V16_KEYS = 'go::8 wait:name:12 late:name:12 again:name:16 vs::2 you::2 hp::2 atk::2 def::2 atkSub::4 defSub::4 main:a:6 beat:b,n:10 beat0:b:14 ask::12 one::8 kept::8 boss::10 bossSub:n:15 bossSub0:n:10 bossAce:album:24 ' +
+  'up::3 upHp:n:14 upAtk:n:14 upDef:n:14 both::7 bossBoth::8 bossCash:n:8 elite::18 stay::4 fight::5 plus::1 ' +
+  'ap.name::4 ap.gets::8 ap.line::18 ap.line2::18 ap.line3::18 ap.why::18 ap.go::5 ap.more:n:11 ap.more0::9 ap.now:t:9 ap.pick::4 ap.stick:t:8 ap.keep:t:8 ap.got:t:8 ap.kept:t:8 ap.none::24 ap.read.first::20 ap.read.mint::20 ap.read.sign::20 ' +
+  'ev.back::4 ev.hp:n:5 ev.cash:n:4 ev.wash::6 ev.full::10 ev.if::3 ev.ifSkip::3 ev.ifCat::5 ev.price:n:8 ev.bag::6 ev.poor::4 ev.blind::5 ev.wall::5 ev.last::7 ' +
+  'ev.sell.t::8 ev.sell.no::4 ev.sell.cut::3 ev.sell.buy:n:6 ev.sell.left::14 ev.sell.leftSub::14 ev.sell.noSub::14 ev.sell.got::5 ' +
+  'ev.call.t::8 ev.call.a:x:24 ev.call.b:x:26 ev.call.pick::6 ev.call.no::6 ev.call.go:n:6 ev.call.got::5 ev.call.gotSub::14 ev.call.noSub::14 ' +
+  'ev.swap.t::8 ev.swap.mine::9 ev.swap.no::4 ev.swap.go::4 ev.swap.pick::6 ev.swap.got::5 ev.swap.noSub::14 ' +
+  'ev.skip.t::8 ev.skip.say::24 ev.skip.go::5 ev.skip.miss::14 ev.skip.left:n:6 ev.skip.got::8 ev.skip.gotSub::14 ev.skip.bad::10 ev.skip.badSub::14 ' +
+  'ev.corner.t::8 ev.corner.say::20 ev.corner.got::5 ev.corner.gotSub::16 ev.corner.bad::5 ev.corner.badSub:album:24 ' +
+  'ev.odd.t:x:11 ev.odd.say::16 ev.odd.got::5 ev.odd.gotSub:x:15 ev.odd.bad::5 ev.odd.badSub:album,x:36 ' +
+  'ev.slip.t::8 ev.slip.give::5 ev.slip.keep::5 ev.slip.sign:album:24 ev.slip.gave::8 ev.slip.gaveSub::14 ev.slip.kept::8 ev.slip.keptSub::14 ' +
+  'ev.cat.t::8 ev.cat.say::20 ev.cat.go::4 ev.cat.got::10 ev.cat.gotSub::14 ev.cat.bad::10 ev.cat.badSub::14 ' +
+  'ev.song.t::8 ev.song.say::20 ev.song.again::5 ev.song.got::5 ev.song.gotSub::16 ev.song.bad::5 ev.song.badSub:album:24 ' +
+  'ev.quiz.t::8 ev.quiz.load::14 ev.quiz.hear:m:24 ev.quiz.no::5 ev.quiz.buy:n:8 ev.quiz.got::5 ev.quiz.noSub::14 ' +
+  'wall.name::4 wall.plate::3 wall.plate2::4 wall.name2::3 wall.sub:n:14 wall.sold::4 wall.soldS::2 wall.soldSub::11 wall.got::5 wall.broke::26 ' +
+  'won:t:12 wonBoss::8 wonCash:n:8 keepUp::12 keepBoss::14 chip::8 chipBoss::6 gearSub::5 ' +
+  'try.sec::8 try.pre::6 try.ev::8 try.evSub::10 try.wall::6 try.wallSub::10 try.ap::6 try.apSub::10 try.preSub::10';
+const V16_LISTS = { 'ev.sell.face': [3, 14, ''], 'ev.sell.ok': [3, 14, 'n'], 'ev.swap.say': [4, 20, ''], 'ev.slip.say': [3, 28, ''], 'ev.cat.pet': [2, 14, ''] };   // sell.say＝四種人各兩句，另外查
+const V16_LONG = { name: '地下樂團吉他手', album: 'Selected Ambient Works Vol. II', a: '經典', b: '經典', x: '經典', t: '近全新', n: '48', m: '需要被接住', 'bossCash.n': '15,000', 'ap.more.n': '2,000', 'ev.price.n': '3,000', 'ev.sell.buy.n': '2,400', 'ev.call.go.n': '6,000', 'ev.quiz.buy.n': '1,500', 'ev.cash.n': '1,000', 'wall.sub.n': '6,000', 'wonCash.n': '15,000', 'ev.call.b.x': '店長推薦精選', 'won.t': '全部洗好' };
+export function v16Problems(C, E) {
+  const bad = [], ok = (cond, msg) => { if (!cond) bad.push('v16' + msg); return !!cond; }, obj = x => !!x && typeof x === 'object' && !Array.isArray(x), X = C.v16;
+  if (!ok(obj(X) && obj(X.up) && obj(X.wall) && obj(X.ap) && obj(X.ev) && obj(X.ui), '：C.v16 要有 up／wall／ap／ev／ui')) return bad;
+  ok(typeof X.on === 'boolean' && C.v16Tag === '新', '.on 要是布林、C.v16Tag 要是「新」');
+  for (const k of Object.keys(X)) ok(['on', 'up', 'wall', 'ap', 'ev', 'ui', 'taunt', 'upSay', 'staySay'].includes(k), '：不認得的一組 ' + k);
+  // ---- 數字 ----
+  const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi, h100 = (x, lo, hi) => int(x, lo, hi) && x % 100 === 0, keys = (o, s) => Object.keys(o).sort().join() === s.split(' ').sort().join();
+  const U = X.up, W = X.wall, V = X.ev;
+  ok(keys(U, 'from fromNew hp hpMin atk def deep deepN cash'), '.up 要剛好是 from fromNew hp hpMin atk def deep deepN cash（engine upRoll 讀這九個）：' + Object.keys(U));
+  ok(int(U.from, 1, 20) && int(U.fromNew, 2, 20), '.up.from（第幾位起有挑戰）要 1–20、fromNew（第一趟）要 2–20（第一趟第 1 位什麼都還沒學會）：' + U.from + '／' + U.fromNew);
+  ok(U.hp > 0 && U.hp <= 0.5 && int(U.hpMin, 1, 10) && int(U.atk, 1, 3) && int(U.def, 1, 3) && int(U.deep, 2, 60) && int(U.deepN, Math.max(U.atk, U.def), 5), '.up 他變強多少：hp 0–0.5、hpMin 1–10、atk／def 1–3、deepN 不能比前面的少');
+  ok(h100(U.cash, 100, 5000), '.up.cash（傳說藏家的配件全有了＝改給多少）要整百、100–5000：' + U.cash);
+  ok(keys(W, 'n price step') && int(W.n, 1, 20) && h100(W.price, 3000, 50000) && h100(W.step, 0, 50000), '.wall 要剛好是 n price step：掛 1–20 張、價錢整百（第一張至少 $3,000：店裡一般的傳說卡就要這個價）：' + JSON.stringify(W));
+  ok(keys(X.ap, 'price') && Array.isArray(X.ap.price) && X.ap.price.length >= 1 && X.ap.price.length <= 4 && X.ap.price[0] === 0 && X.ap.price.every((p, i, a) => h100(p, 0, 20000) && (!i || p > a[i - 1])), '.ap.price（第 1、2、3 張）第一張要免費、後面一張比一張貴、整百：' + JSON.stringify(X.ap));
+  ok(keys(V, 'from fromNew two gap first cash full sell call tries odd slip cat quiz'), '.ev 要剛好是 from fromNew two gap first cash full sell call tries odd slip cat quiz：' + Object.keys(V));
+  const EVK = (E && E.EV_K) || ['sell', 'call', 'swap', 'skip', 'corner', 'odd', 'slip', 'cat', 'song', 'quiz'];
+  ok(int(V.from, 1, 20) && int(V.fromNew, 2, 20) && V.two >= 0 && V.two <= 1 && int(V.gap, 0, EVK.length - 3), '.ev 的 from／fromNew／two（0–1）／gap（最多 ' + (EVK.length - 3) + '：不然抽不到兩件不一樣的）');
+  ok(Array.isArray(V.first) && V.first.length >= 1 && new Set(V.first).size === V.first.length && V.first.every(k => EVK.includes(k)), '.ev.first（第一趟頭幾位照順序出哪一種）要是引擎認得的、不重複：' + V.first);
+  ok(obj(V.cash) && h100(V.cash.base, 100, 1500) && h100(V.cash.step, 0, 500) && h100(V.cash.max, V.cash.base, 1500), '.ev.cash 要整百、base ≤ max ≤ 1500（打贏一位 $1,500：猜一張不能比打贏還多）：' + JSON.stringify(V.cash));
+  ok(h100(V.full, 100, 500), '.ev.full（聲望滿了每一點換多少錢）要整百、100–500：' + V.full);
+  ok(obj(V.sell) && V.sell.off > 0.5 && V.sell.off < 1 && V.sell.cut > 0 && int(V.sell.max, 1, 5) && V.sell.off - V.sell.cut * V.sell.max >= 0.5, '.ev.sell 開價要比店裡便宜，殺到底不能低於五成（賣回去就是五成，再低就能倒賣賺錢）：' + JSON.stringify(V.sell));
+  ok(V.sell && V.sell.max === ((X.ui.ev || {}).sell || {}).ok?.length, '.ev.sell.max（最多讓幾次）要跟 ui.ev.sell.ok 的句數一樣多');
+  ok(V.call > 1 && V.call <= 3 && int(V.tries, 1, 5) && int(V.odd, 1, 8) && int(V.slip, 1, 8) && V.quiz > 0 && V.quiz <= 1, '.ev 的 call（1–3 倍）tries（1–5）odd／slip（1–8）quiz（0–1）');
+  ok(Array.isArray(V.cat) && V.cat.length >= 2 && V.cat.length <= 4 && V.cat.every(x => int(x, 1, 6)) && V.cat.length === (((X.ui.ev || {}).cat || {}).pet || []).length + 1, '.ev.cat（每摸一下加多少）2–4 下、ui.ev.cat.pet 的句數要剛好少一句（最後一下是 got）：' + JSON.stringify(V.cat));
+  // ---- 引擎收不收：真的開一趟，四塊都抽得出來 ----
+  if (X.on && E && E.v16On && E.newRun) {
+    const run = E.newRun(C, { seedKey: 'v16-check', runNo: 2, ace: 'hall', prologue: false }); if (E.canBargainPick(run)) E.choose(run, C, E.bargainPolicy(run, C));
+    const more = Object.keys(C.cards).filter(id => E.rarity(C.cards[id]) === 'rare' && !run.bag.includes(id)).slice(0, 6);                    // 電話、交換：背包要有幾張捨得給的才會出
+    if (ok(E.v16On(run) && ['up', 'ev', 'wall', 'ap'].every(k => E.v16Has(run, k)), '：引擎開一趟沒有把四塊都帶進去（engine V16_OK 不收現在的數字）：' + JSON.stringify(Object.keys(run.v16 || {})))) {
+      const wl = E.wallOf(run, C); ok(wl && wl.list.length === W.n && wl.price === W.price && wl.list.every(x => E.rarity(C.cards[x.id]) === 'apex') && new Set(wl.list.map(x => x.id)).size === W.n, '：牆上要掛出 ' + W.n + ' 張不重複的頂點：' + JSON.stringify(wl && wl.list.length));
+      ok(E.wallPool(C).length >= W.n + 8, '：能掛的頂點名盤太少（' + E.wallPool(C).length + ' 張；賣掉一張下一輪要能再掛）');
+      for (const k of EVK) { const r2 = JSON.parse(JSON.stringify(run)); r2.money = 9000; r2.bag.push(...more); ok(E.evPut(r2, C, [k], 'check') === 1 && E.evOf(r2, C)[0].k === k, '：店裡的小事「' + k + '」做不出來'); }
+    }
+  }
+  // ---- 字 ----
+  const flat = (o, p) => Object.entries(o).flatMap(([k, v]) => obj(v) ? flat(v, p + k + '.') : [[p + k, v]]), vars = t => [...new Set([...String(t).matchAll(/\{(\w+)\}/g)].map(m => m[1]))].sort().join();
+  const wide = t => [...t].reduce((n, ch) => n + (/[\x20-\x7e]/.test(ch) ? 0.5 : 1), 0), T = Object.fromEntries(flat(X.ui, ''));
+  const want = Object.fromEntries(V16_KEYS.split(' ').map(x => { const m = /^(.+?):([\w,]*):([\d.]+)$/.exec(x); return [m[1], { ph: m[2], max: +m[3] }]; }));
+  const NO = /[―—]|戰力|戰利品|發動|打倒|命中|寶箱|手牌|牌組|包包|遺物|派對|心聲|反咬|安可|氣勢|輾壓|賭注|相生|割捨|霸權|點播|那張|櫃台|全套|聽膩|耐聽|近全新|\d+ ?%/;
+  const word = (w, v) => { ok(!NO.test(v), w + '：用詞不對（' + (NO.exec(v) || [''])[0] + '）：' + v); ok(!/\$\s*\d/.test(v), w + '：錢不要寫死，用 {n} 帶：' + v); };
+  for (const k of Object.keys(T)) ok(k in want || k in V16_LISTS || k === 'ev.sell.say', '.ui：不認得的鍵 ' + k + '（新加的字要寫進 tools/check-content.mjs 的 V16_KEYS／V16_LISTS）');
+  for (const [k, q] of Object.entries(want)) {
+    const v = T[k], w = '.ui.' + k; if (!ok(typeof v === 'string' && !!v.trim(), w + ' 少了或是空的')) continue;
+    ok(vars(v) === q.ph, w + ' 的 {x} 要是「' + (q.ph || '沒有') + '」，現在「' + (vars(v) || '沒有') + '」：' + v);
+    const full = v.replace(/\{(\w+)\}/g, (m, x) => V16_LONG[k + '.' + x] || V16_LONG[x] || m); ok(wide(full) <= q.max, w + ' 太長（最多 ' + q.max + ' 個全形字，現在 ' + wide(full) + '）：' + full); word(w, v);
+  }
+  const lines = (w, L, n, max, ph) => { if (!ok(Array.isArray(L) && L.length >= n && L.every(t => typeof t === 'string' && t.trim()) && new Set(L).size === L.length, w + ' 要至少 ' + n + ' 句、不重複：' + JSON.stringify(L))) return;
+    for (const t of L) { ok(vars(t) === ph, w + ' 的 {x} 要是「' + (ph || '沒有') + '」：' + t); ok(wide(t.replace('{n}', '2,400')) <= max, w + ' 有一句太長（最多 ' + max + ' 個全形字）：' + t); word(w, t); } };
+  for (const [k, q] of Object.entries(V16_LISTS)) lines('.ui.' + k, T[k], q[0], q[1], q[2]);
+  const P = ((C.crowd || {}).passers || []).length, SS = T['ev.sell.say'];
+  if (ok(Array.isArray(SS) && SS.length === 4 && P >= 4, '.ui.ev.sell.say 要四組（events.js 的四種人，crowd.passers 至少四位）')) SS.forEach((L, i) => lines('.ui.ev.sell.say[' + i + ']', L, 2, 20, ''));
+  lines('.ui.ev.swap.say（四種人各一句）', T['ev.swap.say'], 4, 20, '');
+  // 每一位會來的人：嗆聲三句（同一趟第幾次來換一句）、接挑戰一句、你按「先不打」他回一句
+  const who = Object.keys(C.enemies || {}).filter(id => id !== 'man');
+  for (const id of who) { lines('.taunt.' + id, (X.taunt || {})[id], 3, 22, ''); for (const g of ['upSay', 'staySay']) if (ok(typeof (X[g] || {})[id] === 'string' && X[g][id].trim(), '.' + g + '.' + id + ' 少了')) { ok(wide(X[g][id]) <= 18, '.' + g + '.' + id + ' 太長（最多 18 個全形字）：' + X[g][id]); word('.' + g + '.' + id, X[g][id]); } }
+  for (const g of ['taunt', 'upSay', 'staySay']) for (const id of Object.keys(X[g] || {})) ok(who.includes(id), '.' + g + '：沒有這位客人 ' + id);
+  // 寫死的事
+  ok(String(T['wall.plate']) === 'APEX' && String(T['wall.plate2']) === 'FEATURE', '.ui.wall.plate／plate2：牆上金色跟木色那兩塊牌子（點陣字只有大寫英文）');
+  ok(T['ev.wash'] === (C.v15 && C.v15.ui && C.v15.ui.wash), '.ui.ev.wash 要跟打贏能拿的那一樣（v15.ui.wash）同一個名字：' + T['ev.wash']);
+  ok(String(T['ev.call.a'] || '').includes('兩倍') === (V.call === 2) && String(T['ev.call.b'] || '').includes('兩倍') === (V.call === 2), '.ui.ev.call.a／b 寫的「兩倍」要跟 .ev.call 一樣：' + V.call);
+  ok(String(T['ev.quiz.hear'] || '').includes('半價') === (V.quiz === 0.5) && String(T['ev.quiz.buy'] || '').includes('半價') === (V.quiz === 0.5), '.ui.ev.quiz 寫的「半價」要跟 .ev.quiz 一樣：' + V.quiz);
+  ok(String(T['ev.ifCat'] || '').includes('零一二三四五'[(V.cat || []).length] || 'x'), '.ui.ev.ifCat 要寫對幾下（.ev.cat 有 ' + (V.cat || []).length + ' 下）：' + T['ev.ifCat']);
+  // 程式要的字都在（查不到就回 ''＝畫面上空一塊）
+  const need = (f, k, by) => ok(k in T || flat(X.ui, '').some(([q]) => q.startsWith(k + '.')), '.ui 少了程式要的字：' + f + ' ' + by + '「' + k + '」');
+  const src = f => { try { return fs.readFileSync(path.join(LAB, f), 'utf8').replace(/^\s*(\/\/|\*).*$/gm, ''); } catch (_) { return ''; } };
+  for (const [f, fn, pre] of [['pre.js', 'U', ''], ['ui.js', 'V16U', ''], ['settle.js', 'U16', ''], ['want.js', 'U16', ''], ['stalls.js', 'UA', 'ap.'], ['econ.js', 'W16', 'wall.']]) for (const m of src(f).matchAll(new RegExp('(?:^|[^\\w$])' + fn + "\\(([^()]*)", 'g'))) {
+    const s0 = m[1].split(', {')[0].replace(/[=!]==? *'[^']*'/g, ''); for (const k of [...s0.matchAll(/'([a-zA-Z0-9]+)'/g)].map(x => x[1])) need(f, pre + k, fn + '()');
+  }
+  for (const m of src('events.js').matchAll(/(?:^|[^\w$])([TA])\('(\w+)'(?:, *'(\w+)')?/g)) need('events.js', 'ev.' + m[2] + (m[3] ? '.' + m[3] : ''), m[1] + '()');
+  return bad;
+}
 export function v15Problems(C, E) {
   const bad = [], ok = (cond, msg) => { if (!cond) bad.push('v15' + msg); return !!cond; }, obj = x => !!x && typeof x === 'object' && !Array.isArray(x), X = C.v15;
   if (!ok(obj(X) && obj(X.want) && obj(X.ui), '：C.v15 要有 want／ui')) return bad;
@@ -3276,6 +3372,11 @@ export function poolProblems(C) {
       ok(C.attachMedia(Object.assign({}, media, { v: 'x' + media.v })) === 0, 'C.attachMedia 版本不合要回 0、不套');
     }
   } else bad.push('content.js 沒有 C.attachMedia');
+  // 提示刪減（店主 2026-12-26「整體不用這麼多提示」）：開關 C.quiet。會自己跳出來的只留三則；要多留一則＝先問店主，再改這裡
+  { const Q = C.quiet, N = (((C.v9 || {}).duel || {}).ui || {}).shop, ks = ['night', 'ace2', 'condFound'];
+    if (!Q || typeof Q.on !== 'boolean' || !Array.isArray(Q.keep)) bad.push('C.quiet 要有 on（布林）、keep（陣列）');
+    else { if (Q.keep.join() !== ks.join()) bad.push('C.quiet.keep 只留 ' + ks.join('、') + '：' + Q.keep.join('、')); if (!N || !Array.isArray(N.night) || typeof N.night[Q.night | 0] !== 'string') bad.push('C.quiet.night 指不到 shop.night 的哪一句：' + Q.night); }
+    const told = JSON.stringify([((C.v16 || {}).ui || {}).ev, (C.trial || {}).ui]).match(/驚嘆號|流派改成打贏/); if (told) bad.push('店主拿掉的那兩句又出現了：' + told[0]); }
   const L = C.lot || {};
   for (const k of ['size', 'floor', 'feature', 'show', 'featureShow', 'wantMax']) ok(Number.isInteger(L[k]) && L[k] > 0, 'C.lot.' + k + ' 要是正整數');
   ok(typeof L.on === 'boolean' && typeof L.firstCurated === 'boolean' && L.wantP > 0 && L.wantP < 1, 'C.lot.on／firstCurated（布林）、wantP（0–1）');

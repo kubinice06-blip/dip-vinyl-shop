@@ -199,7 +199,7 @@
   function sayFirst() {
     if (!S || S.kind !== 'loot') return;
     if (S.tipPend || tipOn()) { after(sayFirst, 250); return; }
-    try { if (!H.seen('firstLoot')) { var lf = H.luFirst ? H.luFirst() : null; H.markSeen('firstLoot'); ownerLine(lf ? fill(lf, { n: mt(S.p.skipCash || 400) }) : U('firstLoot', { n: mt(S.p.skipCash || 400) }), 3800); } } catch (e) { console.error(e); }   // 第 I 波 I-2：上場制的一趟換那句（包包多一張不會稀釋）
+    try { if (!H.seen('firstLoot') && !(H.hush && H.hush('firstLoot'))) { var lf = H.luFirst ? H.luFirst() : null; H.markSeen('firstLoot'); ownerLine(lf ? fill(lf, { n: mt(S.p.skipCash || 400) }) : U('firstLoot', { n: mt(S.p.skipCash || 400) }), 3800); } } catch (e) { console.error(e); }   // 第 I 波 I-2：上場制的一趟換那句（包包多一張不會稀釋）
   }
   // v8 第一次看到唱片籤（SPEC §6-5）：等點的老闆小提示圈住翻開那張的籤（ui.js host.v8Tip 管「只在真的一趟、一輩子一次」）。
   //   v8.1 R2（NOTES-U3）：帶籤那張翻開的當下就出（籤 pop 完），不等錢條、不等老闆第一次那句（那句排在它後面）；真的等點（tutorial o.hold：出現後 READ_MS 內的點擊不算、它還在時收不走那張）。
@@ -272,7 +272,7 @@
     return '<div class="hd"><h3>' + esc(title) + '</h3>' + cn + '<span class="sub">' + esc(bag) + '</span></div>' +
       (cards ? '<div class="lt-area' + (S.kind === 'chest' && !S.open ? ' shut' : '') + '">' + gridHTML() + (S.kind === 'chest' && !S.open ? crateHTML() : '') + '</div>' +
         (S.enc && S.enc.note ? '<p class="note en-note">' + esc(S.enc.note) + '</p>' : '') +   // 切磋：盤面上補過星、收下的是原本的星數（審查修正 p2b）
-        '<p class="note">' + esc(H.rewardNote()) + '</p>' : '') +
+        (H.rewardNote() ? '<p class="note">' + esc(H.rewardNote()) + '</p>' : '') : '') +
       footHTML();
   }
   // v143：面板一開就先抓這一列的封面（原本翻開那一刻才抓：先看到一塊寫著專輯名的白方塊）；翻的時候最多等 1.2 秒（coverIn）

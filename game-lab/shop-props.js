@@ -839,21 +839,28 @@
     var tw = pxW(o.plate), w = tw + 6, lw = ledgeW(o);
     return { x: o.x + Math.floor((lw - w) / 2), y: o.y - 23, w: w, h: 9, tw: tw };
   }
+  // v16 牆上的頂點名盤（stage.wall 每格給 S.state.wall；沒有＝照資料畫，一格不差）：PICKS 那一排＝這一趟真的在賣的十張、金框金名牌，賣掉的空著、掛一張小牌；FEATURE 那四張換回木框
+  function ledgeLive(o, S) { var w = S && S.state && S.state.wall, k = o.bin && o.bin.key; return (w && k && w[k]) || null; }
   defO('ledge', {
     layer: 'wall',
+    skey: function (o, S) { var L = ledgeLive(o, S); return L ? [L.plate || '', L.gold ? 1 : 0, (L.cards || []).join('~'), (L.sold || []).map(function (x) { return x ? 1 : 0; }).join('')].join('|') : ''; },
     box: function (o) {
       var lw = ledgeW(o), rows = Math.max(1, o.rows || 1), pl = ledgePlate(o);
       var x0 = o.x, x1 = o.x + lw, y0 = o.y - 13, y1 = o.y + (rows - 1) * 16 + 5;
       if (pl) { x0 = Math.min(x0, pl.x); x1 = Math.max(x1, pl.x + pl.w); y0 = Math.min(y0, pl.y); }
       return [x0, y0, x1 - x0, y1 - y0];
     },
-    draw: function (P, o) {
+    draw: function (P, o0, S) {
+      var L = ledgeLive(o0, S), o = L ? Object.assign({}, o0, { cards: L.cards || o0.cards, plate: L.plate || o0.plate, frame: L.gold ? 'gold' : '' }) : o0, sold = (L && L.sold) || [];
       var gold = o.frame === 'gold', lw = ledgeW(o), rows = Math.max(1, o.rows || 1);
       ledgeCells(o).forEach(function (c) {
         shadowRect(P, c.x + 1, c.y + 1, c.w, c.h, 0.18);
         if (gold) { P.r(c.x - 1, c.y - 1, c.w + 2, c.h + 1, '#8a6a1c'); P.r(c.x - 1, c.y - 1, c.w + 2, 1, '#f2c540'); P.r(c.x - 1, c.y - 1, 1, c.h + 1, '#e0b43a'); }
         else P.r(c.x - 1, c.y - 1, c.w + 2, c.h + 1, '#2a201a');
-        if (c.id) P.cover(c.id, c.x, c.y, c.w, c.h);   // v4：牆上每格都由資料指定（check-shops 擋空格）；沒有就留一個空的展示架，不再隨機抽卡
+        if (sold[c.i]) {                                                    // 賣掉了：空的架子，中間一張小牌
+          P.r(c.x, c.y, c.w, c.h, '#3a2c22'); P.r(c.x + 2, c.y + c.h - 2, c.w - 4, 1, '#4a3a2e');
+          P.r(c.x + 2, c.y + 3, c.w - 4, 5, '#f3ecd9'); P.r(c.x + 2, c.y + 7, c.w - 4, 1, '#d6ccb4'); P.r(c.x + 4, c.y + 5, c.w - 8, 1, '#6b4a1a');
+        } else if (c.id) P.cover(c.id, c.x, c.y, c.w, c.h);   // v4：牆上每格都由資料指定（check-shops 擋空格）；沒有就留一個空的展示架，不再隨機抽卡
         else { P.r(c.x, c.y, c.w, c.h, '#3a2c22'); P.r(c.x + 2, c.y + c.h - 2, c.w - 4, 1, '#4a3a2e'); }
       });
       for (var r = 0; r < rows; r++) {
@@ -1777,6 +1784,7 @@
   //   新圖示（店主 11-20 第 6 點：算命改翻籤、宵夜改飲料攤）：籤＝封套裡抽出一張籤紙；飲料＝冬瓜茶手搖杯（杯蓋、吸管）。stalls.js 市集模式的攤位格也用這兩張（MK_ICON）
   var MK_ICON = {
     fortune: ['....kkkk....', '....kwwk....', '....krrk....', '.kkkkwwkkkk.', '.kppkwwkppk.', '.kppkkkkppk.', '.kpkwwwwkpk.', '.kpkwkkwkpk.', '.kpkwwwwkpk.', '.kppkkkkppk.', '.kppppppppk.', '.kkkkkkkkkk.'],
+    appr: ['..kkkkk.....', '.kwwcwwk....', 'kwwkkkwck...', 'kwkkrkkwk...', 'kwkrwrkwk...', 'kwkkrkkwk...', 'kwwkkkwwk...', '.kwwwwwwkk..', '..kkkkkkukk.', '.......kuuk.', '........kuuk', '.........kk.'],   // v16 鑑定攤：放大鏡底下一張唱片
     snack: ['.......kk...', '......kk....', '..kkkkkkkk..', '.kwwwwkwwwk.', '.kkkkkkkkkk.', '..kttttttk..', '..kttwtttk..', '..kttttttk..', '...kttttk...', '...kttttk...', '...kkkkkk...', '............'],
     // 第 I 波 I-3b（newStalls）：唱片醫生＝一張唱片、紅圓標上白十字；轉蛋機＝玻璃罩裡幾顆蛋＋紅底座；熱美式＝冒煙的馬克杯；高粱＝白瓶紅標＋小酒杯（攤位格、島台、飲料攤的杯、來客條杯子共用）
     doctor: ['...kkkkkk...', '..kddddddk..', '.kddkkkkddk.', 'kddkrrrrkddk', 'kdkrrwwrrkdk', 'kdkrwwwwrkdk', 'kdkrwwwwrkdk', 'kdkrrwwrrkdk', 'kddkrrrrkddk', '.kddkkkkddk.', '..kddddddk..', '...kkkkkk...'],
@@ -1943,6 +1951,44 @@
       // v8.2 S2（NOTES-U5）：兩包（B.n 2）＝第二包在左後方、低一格，跟前面那包錯開晃（一眼看得出是兩包）
       if (B.n > 1) kraftPack(P, o.x - 11, ty + 1 - (up ? 0 : !B.rm && Math.floor(rt / 0.65) % 4 === 0 ? 1 : 0));
       kraftPack(P, o.x, ty - up);
+    }
+  });
+  // ================================================================ v16 店裡的「！」（dev/v16/SPEC.md §2；stage.js bangTick 每格填 S.state.bang）
+  //   道具 bang（shops/dip.json 最後一個：y 比店高還大＝熱點排最前面；box 0 寬＝不擋別人）。米白底黑框的小泡泡，每 0.9 秒跳一下（減少動態＝不跳）；電話在響＝櫃檯右後方擺一台
+  var BANG_W = 13, BANG_H = 16;
+  function bangBub(P, x, y) {   // x, y＝尖角下面那一格
+    var l = x - 6, t = y - BANG_H;
+    P.a(0.35, function () { P.r(l + 1, t + 13, 13, 1, '#1b0e05'); });
+    P.r(l + 1, t, 11, 13, '#111111'); P.r(l, t + 1, 13, 11, '#111111');
+    P.r(l + 1, t + 1, 11, 11, '#fffbe9');
+    P.r(x - 2, t + 12, 5, 1, '#fffbe9'); P.r(x - 3, t + 12, 1, 2, '#111111'); P.r(x + 3, t + 12, 1, 2, '#111111');
+    P.r(x - 1, t + 13, 3, 1, '#fffbe9'); P.p(x - 2, t + 14, '#111111'); P.p(x + 2, t + 14, '#111111'); P.p(x - 2, t + 13, '#111111'); P.p(x + 2, t + 13, '#111111');
+    P.r(x - 1, t + 14, 3, 1, '#111111'); P.p(x, t + 14, '#fffbe9'); P.p(x, t + 15, '#111111');
+    P.r(x - 1, t + 2, 3, 5, '#111111'); P.r(x - 1, t + 7, 3, 1, '#111111'); P.r(x - 1, t + 9, 3, 2, '#111111');
+  }
+  function bangPhone(P, x, y, rt, rm) {   // 轉盤電話 13×10：x, y＝左上；響＝左右抖、兩邊兩條線
+    var on = !rm && Math.floor(rt / 0.9) % 2 === 0, dx = on ? (Math.floor(rt / 0.06) % 2 ? 1 : 0) : 0;
+    P.a(0.4, function () { P.r(x, y + 10, 13, 1, '#1b0e05'); });
+    P.r(x + 1 + dx, y, 11, 3, '#111111'); P.r(x + dx, y + 1, 3, 3, '#111111'); P.r(x + 10 + dx, y + 1, 3, 3, '#111111'); P.r(x + 2 + dx, y, 9, 1, '#4d4d55');
+    P.r(x + 3, y + 3, 7, 2, '#1d1d22'); P.r(x + 1, y + 5, 11, 5, '#1d1d22'); P.r(x + 2, y + 4, 9, 1, '#1d1d22'); P.r(x + 1, y + 5, 11, 1, '#3d3d44');
+    P.r(x + 5, y + 5, 3, 4, '#efe8d6'); P.r(x + 4, y + 6, 5, 2, '#efe8d6'); P.p(x + 6, y + 6, '#1d1d22'); P.p(x + 6, y + 7, '#1d1d22');
+    if (on || rm) { P.p(x - 2, y + 1, '#fffbe9'); P.p(x - 3, y, '#fffbe9'); P.p(x + 14, y + 1, '#fffbe9'); P.p(x + 15, y, '#fffbe9'); }
+  }
+  var BANG_PHONE = [269, 158];
+  function bangUp(B, rt, i) { if (B.rm) return 0; var q = (rt + i * 0.23) % 1.5; return q < 0.1 ? 1 : q < 0.22 ? 3 : q < 0.32 ? 2 : q < 0.4 ? 0 : q < 0.48 ? 1 : 0; }
+  defO('bang', {
+    foot: function (o) { return [o.x, o.y - 1, 1, 1]; },
+    box: function (o) { return [o.x, o.y, 0, 0]; },
+    draw: function () {},
+    glow: function (P, o, S) {
+      var B = S.state && S.state.bang; if (!B) return;
+      B.list.forEach(function (b) { if (b.ic === 'phone' && !b.off) bangPhone(P, BANG_PHONE[0], BANG_PHONE[1], S.rt || 0, B.rm); });
+      B.list.forEach(function (b, i) { if (!b.off) bangBub(P, b.x, b.y - bangUp(B, S.rt || 0, i)); });
+    },
+    hkey: function (o, S) { var B = S && S.state && S.state.bang; return B ? B.list.map(function (b) { return [b.id, b.x, b.y, b.action, b.label].join(','); }).join('|') : ''; },
+    hots: function (o, S) {
+      var B = S && S.state && S.state.bang; if (!B) return [];
+      return B.list.map(function (b) { return { id: b.id, main: true, rect: [b.x - 11, b.y - BANG_H - 4, 23, BANG_H + (b.man ? 48 : 6)], label: b.label, noLabel: true, action: b.action, pri: 9, noSparkle: true }; });
     }
   });
   defO('duelfx', {

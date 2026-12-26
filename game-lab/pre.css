@@ -1,0 +1,92 @@
+/* pre.css：開打前畫面（pre.js；dev/v16/SPEC.md §1）＋來客畫面最下面「去唱盤台 ▸」
+   白底黑線照遊戲其他面板；挑戰加上去的數字、開著的那一條＝橘 #c25700（紅只留給硬蕊）；選起來的＝黑底白字。 */
+.lb-panel.pre{justify-content:flex-start;}
+.lb-screen.pre16{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:9px;color:var(--ink);box-sizing:border-box;}
+.pre16 .gtag{margin-left:6px;font-size:12px;line-height:17px;}
+/* 他是誰 */
+.p16-who{display:flex;align-items:center;gap:10px;min-height:52px;}
+.p16-who .hd{position:relative;flex:none;width:52px;height:52px;box-sizing:border-box;border:2px solid var(--ink);background:#f1ede2;overflow:hidden;}
+.p16-who .hd svg,.p16-go .hd svg{position:absolute;left:50%;bottom:0;-webkit-transform:translateX(-50%) scale(1.5);transform:translateX(-50%) scale(1.5);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;}
+.p16-who .t{min-width:0;}
+.p16-who .nm{font:700 21px/26px var(--zh);letter-spacing:.02em;}
+.p16-who small{display:block;margin-top:2px;font:400 13px/18px var(--zh);color:var(--gray2);}
+/* 兩個人的數字 */
+.p16-vs{display:grid;grid-template-columns:26px repeat(3,minmax(0,1fr));align-items:center;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:4px 0 5px;row-gap:1px;}
+.p16-vs .k{font:700 13px/18px var(--zh);text-align:center;white-space:nowrap;}
+.p16-vs .k small{margin-left:4px;font:400 12px/18px var(--zh);color:var(--gray2);}
+.p16-vs .w{font:700 13px/26px var(--zh);color:var(--gray2);}
+.p16-vs .n{position:relative;justify-self:center;font:700 21px/26px var(--mono);letter-spacing:-.02em;}
+.p16-vs .n small{font:400 13px/1 var(--mono);color:var(--gray2);}
+.p16-vs .n.lo{font-weight:400;}
+.p16-vs .n.hot{font-weight:700;color:#c25700;-webkit-animation:p16hot .42s cubic-bezier(.3,1.7,.5,1);animation:p16hot .42s cubic-bezier(.3,1.7,.5,1);}
+.p16-vs .n em{position:absolute;left:100%;top:3px;margin-left:4px;padding:0 4px;font:700 12px/17px var(--mono);font-style:normal;white-space:nowrap;background:#c25700;color:#fff;}
+@-webkit-keyframes p16hot{0%{-webkit-transform:scale(1);}40%{-webkit-transform:scale(1.5);}100%{-webkit-transform:scale(1);}}
+@keyframes p16hot{0%{transform:scale(1);}40%{transform:scale(1.5);}100%{transform:scale(1);}}
+/* 他常出什麼、你剋得到幾張 */
+.p16-m{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font:400 14px/22px var(--zh);}
+.p16-m .ax{display:inline-block;margin:0 2px;padding:0 5px;font:700 13px/19px var(--zh);color:#fff;background:var(--bc);}
+/* 打贏要哪一樣 */
+.p16-ask h4{margin:0 0 5px;font:700 15px/20px var(--zh);letter-spacing:.02em;}
+.p16-ask.up h4{color:#c25700;}
+.p16-r{position:relative;display:flex;gap:8px;}
+.p16-c{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;min-height:64px;padding:6px 6px 6px 8px;box-sizing:border-box;text-align:left;font-family:var(--zh);color:var(--ink);background:#fff;border:2px solid #b9b9b9;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .14s,border-color .14s,color .14s;}
+.p16-c.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.p16-c .x,.p16-one .x{min-width:0;flex:1 1 auto;}
+.p16-c .x b,.p16-one .x b{display:block;font:700 16px/21px var(--zh);}
+.p16-c .x b{white-space:nowrap;}
+.p16-c .x small,.p16-one .x small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 12px/16px var(--zh);color:var(--gray2);}
+.p16-c.on .x small{color:#cfcfcf;}
+.p16-c:not(.on) .wt-p{opacity:.62;}
+.p16-c .wt-p.k-gear{border-color:#cbbf95;}
+.p16-c .ck{display:none;}
+.p16-ask.kept .p16-c{cursor:default;}
+.p16-ask.kept:not(.up) .p16-c:not(.on){opacity:.4;}
+.p16-r .plus{display:none;}
+.p16-ask.up .plus{display:grid;place-items:center;position:absolute;left:50%;top:50%;z-index:1;width:26px;height:26px;margin:-13px 0 0 -13px;font:700 17px/1 var(--zh);font-style:normal;color:#fff;background:#c25700;border:2px solid #fff;border-radius:50%;box-sizing:border-box;-webkit-animation:p16hot .42s cubic-bezier(.3,1.7,.5,1);animation:p16hot .42s cubic-bezier(.3,1.7,.5,1);}
+.p16-one{display:flex;align-items:center;gap:10px;min-height:60px;padding:6px 10px 6px 8px;box-sizing:border-box;border:2px solid var(--ink);}
+/* 挑戰 */
+.p16-up{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 10px;box-sizing:border-box;text-align:left;font-family:var(--zh);color:var(--ink);background:#fff;border:2px dashed #c25700;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .16s,color .16s;}
+.p16-up .sw{position:relative;flex:none;width:38px;height:22px;box-sizing:border-box;border:2px solid var(--ink);border-radius:12px;background:#fff;transition:background .16s;}
+.p16-up .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:-webkit-transform .16s,transform .16s;}
+.p16-up .x{flex:1 1 auto;min-width:0;}
+.p16-up .x b{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 16px/22px var(--zh);}
+.p16-up .x small{display:block;font:400 13px/17px var(--zh);}
+.p16-up .g{flex:none;padding:0 6px;font:700 13px/19px var(--zh);color:#c25700;border:1.5px solid #c25700;background:#fff;}
+.p16-up.on{background:#c25700;border-style:solid;color:#fff;}
+.p16-up.on .sw{border-color:#fff;background:#fff;}
+.p16-up.on .sw::after{background:#c25700;-webkit-transform:translateX(16px);transform:translateX(16px);}
+.p16-up.on .g{display:none;}
+/* 先不打／開打 */
+.p16-f{display:flex;gap:8px;margin-top:auto;padding-top:1px;}
+.p16-f .lb-btn{flex:1 1 0;min-width:0;}
+.p16-f .lb-btn.pri{flex:2 1 0;font-size:18px;}
+/* 矮螢幕一級一級收 */
+.pre16.t1{gap:6px;padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));}
+.pre16.t1 .p16-who{min-height:44px;} .pre16.t1 .p16-who .hd{width:44px;height:44px;} .pre16.t1 .p16-who .hd svg{-webkit-transform:translateX(-50%) scale(1.25);transform:translateX(-50%) scale(1.25);}
+.pre16.t1 .p16-vs{padding:2px 0;row-gap:0;} .pre16.t1 .p16-vs .n{line-height:22px;} .pre16.t1 .p16-vs .w{line-height:22px;}
+.pre16.t1 .p16-c{min-height:56px;padding-top:2px;padding-bottom:2px;} .pre16.t1 .p16-one{min-height:52px;padding-top:2px;padding-bottom:2px;}
+.pre16.t1 .p16-up{min-height:46px;padding-top:3px;padding-bottom:3px;}
+.pre16.t1 .p16-ask h4{margin-bottom:3px;}
+.pre16.t2 .p16-f .lb-btn{min-height:46px;}
+.pre16.t2 .p16-m{line-height:20px;}
+.pre16.t2 .p16-who small{margin-top:0;line-height:16px;} .pre16.t2 .p16-who .nm{line-height:23px;font-size:19px;}
+.pre16.t3 .p16-c .x small{display:none;}
+.pre16.t3 .p16-c{min-height:50px;}
+@media (max-width:379px){.p16-c{gap:6px;padding-left:6px;} .p16-c .x b{font-size:15px;letter-spacing:-.01em;}}
+/* 高的螢幕：面板放大一點，不要整塊縮在最下面 */
+@media (min-height:800px){
+.lb-screen.pre16{gap:13px;padding-top:14px;}
+.p16-who .hd{width:64px;height:64px;} .p16-who .hd svg{-webkit-transform:translateX(-50%) scale(1.85);transform:translateX(-50%) scale(1.85);} .p16-who .nm{font-size:24px;line-height:30px;}
+.p16-vs{padding:7px 0 8px;} .p16-vs .n{font-size:25px;line-height:32px;} .p16-vs .w{line-height:32px;}
+.p16-m{font-size:15px;} .p16-ask h4{font-size:16px;margin-bottom:7px;}
+.p16-c{min-height:78px;} .p16-c .x b,.p16-one .x b{font-size:17px;} .p16-one{min-height:72px;} .p16-c .x small,.p16-one .x small{font-size:13px;line-height:17px;}
+.p16-up{min-height:64px;} .p16-f .lb-btn{min-height:58px;}
+}
+@media (prefers-reduced-motion:reduce){.p16-vs .n.hot,.p16-ask.up .plus{-webkit-animation:none;animation:none;}}
+
+/* 來客畫面最下面那一顆 */
+.lb-night .p16-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:4px 10px;}
+.p16-go .hd{position:relative;flex:none;width:38px;height:38px;overflow:hidden;background:#f1ede2;}
+.p16-go .x{display:flex;flex-direction:column;align-items:flex-start;min-width:0;}
+.p16-go .x b{font:700 17px/22px var(--zh);letter-spacing:.06em;}
+.p16-go .x small{font:400 13px/17px var(--zh);letter-spacing:0;color:#cfcfcf;}

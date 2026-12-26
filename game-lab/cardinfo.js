@@ -139,7 +139,7 @@
   // v8 唱片籤（dev/v8/SPEC.md §6-1）：三軸下面多一行「首版：剋中多扣 2，被剋多扣 1。」（籤名用跟封面上一樣的白底小字；字色照籤）。沒設 v8tag、不是你帶籤的那張＝不出
   function v8HTML(o, opts) {
     var t = null; try { t = CFG.v8tag ? CFG.v8tag(o.id, opts || {}) : null; } catch (_) { t = null; }
-    if (!t || !t.line || !/^(first|mint|sign)$/.test(t.k)) return '';
+    if (!t || !t.line || !/^(first|mint|sign|full)$/.test(t.k)) return '';
     var L = String(t.line), nm = String(t.name || ''), h = nm && L.indexOf(nm) === 0 ? '<b>' + esc(nm) + '</b>' + esc(L.slice(nm.length)) : esc(L);
     return '<div class="v8line ' + t.k + '" data-tut="info-v8">' + h + '</div>';
   }

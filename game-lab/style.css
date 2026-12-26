@@ -232,6 +232,7 @@ html.v9c .lb-cv>.alt,html.v9c .ec-alt{padding:2px;justify-content:safe center;al
 .lb-cv.r-rare::after{border:2px solid var(--r-rare);}
 .lb-cv.r-common::after{border:2px solid var(--r-common);}
 .lb-cv.r-gold::after{border:3px solid var(--gold);box-shadow:inset 0 0 10px rgba(240,199,94,.9);}
+.lb-cv.r-apex::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;border:3px solid #f0c75e;box-shadow:inset 0 0 0 1px #8a6508,inset 0 0 10px rgba(240,199,94,.8);}   /* v16 牆上買的頂點名盤 */
 .lb-cv.ace::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:3;padding:3px;background-size:200% 100%;animation:shimmer 7.8s linear infinite;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);}
 .lb-cv.ace.hall::after{background-image:var(--silver-shine);}
@@ -2004,6 +2005,7 @@ html.v9c .lb-bagline .v7ct span{font-size:12px;letter-spacing:0;}
 .v8t{position:absolute;left:0;bottom:0;z-index:4;display:block;max-width:100%;overflow:hidden;white-space:nowrap;pointer-events:none;
   background:#fff;color:#a3171f;font:700 10px/13px var(--zh);padding:0 3px;letter-spacing:0;box-shadow:0 0 0 1px rgba(17,17,17,.28);}
 .v8t.mint{color:#0a7d70;}
+.v8t.full,html.v9c .v8t.full{color:#fff;background:var(--gold-ink,#8a6508);font-weight:700;}   /* v16 牆上的頂點名盤：金底白字 */
 .v8t.sign{color:#1c2b52;font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--zh);font-weight:700;letter-spacing:.04em;}
 .lb-cv .v8t,.ec-tcv .v8t,.lu-mini .v8t{z-index:5;}
 .lb-cv .badge.store~.v8t,.lb-cv .badge.lexp~.v8t{bottom:14px;}   /* 「店內取得」那條貼著封面下緣：籤站到它上面，兩個都看得到 */
@@ -2014,6 +2016,7 @@ html.v9c .lb-bagline .v7ct span{font-size:12px;letter-spacing:0;}
 html.v9c .drawcard .v8line.first{color:var(--ink);}   /* 紅只給硬蕊 */
 .drawcard .v8line.mint{color:#0a7d70;}
 .drawcard .v8line.sign{color:#1c2b52;}
+.drawcard .v8line.full{color:var(--ink,#111);} .drawcard .v8line.full b{color:#fff;background:var(--gold-ink,#8a6508);box-shadow:none;}   /* v16 牆上的頂點名盤 */
 .drawcard .v8line b{display:inline-block;margin-right:4px;padding:0 4px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.28);font-weight:700;}
 .drawcard .v8line.sign b{font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--zh);}
 

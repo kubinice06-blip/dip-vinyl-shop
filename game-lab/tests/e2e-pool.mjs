@@ -97,7 +97,7 @@ const BASE7 = (o = {}) => Object.assign({ v: 7, seen: { night: true, apexPick: t
   tutorialDone: true, prologueDone: true, lastAce: 'pearl', lastBargain: null, bring: null, want: [] }, o);
 // 非序章的 run：挑好特價箱（不然來客一進去先開特價區）
 function newRun(o) {
-  const r = E.newRun(C, Object.assign({ runNo: 1, ace: 'pearl', prologue: false, relics: [], want: [] }, o));
+  const r = E.newRun(C, Object.assign({ runNo: 1, ace: 'pearl', prologue: false, relics: [], want: [], v16: false }, o));
   r.tut = false;
   if (!o.prologue) { const ch = E.bargainPolicy(r, C); if (ch) E.choose(r, C, ch); }
   return r;
@@ -933,7 +933,7 @@ async function P1f(w, h, size) {
   } finally { await ctx.close(); }
 }
 async function P1g(w, h, size) {
-  const r = E.newRun(C, { seedKey: '20261110', runNo: 1, ace: 'hall', prologue: true, relics: [], want: [] });
+  const r = E.newRun(C, { seedKey: '20261110', runNo: 1, ace: 'hall', prologue: true, relics: [], want: [], v16: false });
   const shelf = {}; (C.gifts.hall || []).forEach(id => { shelf[id] = { at: '20261110#1', seen: false, own: true, src: 'gift' }; });
   shelf[ACE.hall] = { at: '20261110#1', seen: false, own: true, src: 'start' };
   const v6 = toOld(BASE7({ run: r, shelf, prologueDone: false, tutorialDone: false, runs: [], lastAce: 'hall', seen: {} })); v6.v = 6; delete v6.run.shop.lot; delete v6.run.want;
@@ -962,7 +962,7 @@ async function P1g(w, h, size) {
   } finally { await ctx.close(); }
 }
 async function P2(w, h, size) {
-  const r = E.newRun(C, { seedKey: '20261106', runNo: 3, ace: 'heresy', prologue: false }); E.choose(r, C, E.bargainPolicy(r, C)); E.jumpTo(r, C, 7); r.aceWon = true;
+  const r = E.newRun(C, { seedKey: '20261106', runNo: 3, ace: 'heresy', prologue: false, v16: false }); E.choose(r, C, E.bargainPolicy(r, C)); E.jumpTo(r, C, 7); r.aceWon = true;
   delete r.want; if (r.shop) delete r.shop.lot;
   const known = C.enemies.copycat.deck[0];
   const s = { v: 5, seen: { night: true, apexPick: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r,

@@ -14,6 +14,7 @@
   function run(r) { if (r !== undefined) return r; try { return CFG.run ? CFG.run() : null; } catch (_) { return null; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
   function U(k, o) { var t = ((C().v15 || {}).ui || {})[k]; return typeof t === 'string' ? t.replace(/\{(\w+)\}/g, function (m, q) { return o && o[q] != null ? o[q] : m; }) : ''; }
+  function U16(k) { return ((C().v16 || {}).ui || {})[k] || ''; }
   function card(id) { return (C().cards || {})[id] || {}; }
   function num(n) { return U('num').charAt(n) || String(n); }                                    // 3 → 三（跟「四張挑一張」同一種寫法）
 
@@ -101,7 +102,9 @@
 
   // ---- 對決頂欄那顆小籤：講好的是哪一樣（有條件的配件寫進度；做不到＝灰的「差一點」，不響、不跳） ----
   function chipOf(duel, r) {
-    var w = of(r), x = picked(w), e = E(); if (!x || !duel || duel.spar) return null;
+    var w = of(r), x = picked(w), e = E(), R = run(r), up = R && !(duel && duel.spar) && e && e.upLive ? e.upLive(R, R.pos) : null;
+    if (up && w && duel) return { t: U16(w.boss ? 'chipBoss' : 'chip'), c: ' up' };                        // v16 挑戰開著：兩樣都算，沒有進度要看
+    if (!x || !duel || duel.spar) return null;
     var g = null; if (x.k === 'gear') try { g = e.wantGot(duel, run(r)); } catch (er) { console.error(er); }
     if (!g) return { t: name(x), c: '' };
     return g.bad ? { t: U('chipNo'), c: ' no' } : g.ok ? { t: U('chipOk'), c: ' ok' } : { t: g.c === 'chain' ? U('chipChain', { k: g.n, n: g.need }) : U('chipClean'), c: '' };

@@ -129,7 +129,7 @@
     return '<span class="h a">' + cv + '</span><span class="h b">' + cv + '</span>' +
         '<svg class="ck" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="w" d="M62 0 52 20 63 33 45 52 56 66 38 82 44 100"/><path class="k" d="M62 0 52 20 63 33 45 52 56 66 38 82 44 100"/><path class="w s" d="M45 52 30 47 M56 66 72 71"/></svg>';
   }
-  // 播壞了的小卡（ui.js 領獎前演）。n＝那則 news；o：{cover(id)→封面 HTML、owned(id)→唱片櫃有沒有、first 這一趟還沒找回來過（第一次一定找得到，話才不會講錯）、next 鈕上的字}
+  // 播壞了的小卡（ui.js 領獎前演）。n＝那則 news；o：{cover(id)→封面 HTML、owned(id)→唱片櫃有沒有、say 老闆換一句（v16 牆上買的頂點名盤：特價區找不到）、first 這一趟還沒找回來過（第一次一定找得到，話才不會講錯）、next 鈕上的字}
   //   封面疊兩份各剪一半（clip-path）錯開 2px＝裂成兩半；中間那條白線＝裂痕；「壞了」章。好幾張只畫最強那張，其他寫在字裡
   function brokeHTML(n, o) {
     if (!n || !n.ids || !n.ids.length) return '';
@@ -142,7 +142,7 @@
           P('mo', !more.length ? '' : more.length < 3 ? ui('brokeMore', { t: names(more) }) : ui('brokeMoreN', { k: more.length })) +
           P('fl', !fl.length ? '' : fl.length < 3 ? ui('brokeFill', { t: names(fl) }) : ui('brokeFillN', { k: fl.length })) +
           P('sh', o.owned && o.owned(id) ? ui('brokeShelf') : '') + '</div></div>' +
-      '<p class="bk-say"><b>老闆</b>' + esc(say(o.first ? 'broke1' : 'broke')) + '</p>' +
+      '<p class="bk-say"><b>老闆</b>' + esc(o.say || say(o.first ? 'broke1' : 'broke')) + '</p>' +
       '<div class="foot"><button type="button" class="lb-btn pri key" data-a="next">' + esc(o.next || '') + '</button></div></div>';
   }
 

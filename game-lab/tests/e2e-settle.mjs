@@ -31,7 +31,7 @@ const noLoot = page => page.evaluate(() => { const E = window.DipLabEngine, o = 
 
 // 種一趟：打到第 pos 位（v9 開著＝有片況、有 v15）。patch＝字串程式（s 存檔、r run、E、C）
 async function open(w, h, o = {}, extra = '') {
-  const ctx = await B.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, locale: 'zh-TW', reducedMotion: o.reduce ? 'reduce' : 'no-preference' }), page = await ctx.newPage();
+  const ctx = await B.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, locale: 'zh-TW', reducedMotion: o.reduce ? 'reduce' : 'no-preference' }); await L.labSwitches(ctx, o); const page = await ctx.newPage();
   page.setDefaultTimeout(20000); page._errors = []; page._clicks = 0;
   page.on('pageerror', e => page._errors.push('pageerror ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/CORS|ERR_|Failed to load/.test(m.text())) page._errors.push(m.text()); });

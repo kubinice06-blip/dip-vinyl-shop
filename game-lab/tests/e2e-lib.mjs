@@ -28,6 +28,31 @@ export const Q = (extra = '&fast=1', seed = SEED) => `${URL0}?debug=1&seed=${see
 //   畫面那一棒做完之後把這個預設翻過來（LAB_V9 預設改 '1'，或把補網址那段拿掉）。
 export const V9_DEFAULT = process.env.LAB_V9 == null ? '0' : String(process.env.LAB_V9);
 const V9_KEEP = v => ['', '1', 'on', 'true'].includes(String(v).trim().toLowerCase());   // 這幾個值＝照 content＝不補網址
+// v16（dev/v16/SPEC.md：開打前畫面＋挑戰、店裡的「！」、頂點名盤、鑑定攤）：既有的 e2e 都是照「點了就開打」寫的，所以預設不帶（環境變數 LAB_V16，沒設＝'0'）。
+//   '1'＝照 content（新測項 e2e-v16.mjs 用這個）；'ev,wall,ap'＝只開那幾塊（整套回歸拿它再跑一次：除了開打前畫面，其他都是玩家真的會遇到的樣子）。newPage 的 opts.v16、seedRun 的 o.v16 收一樣的值；seedRun 沒給＝跟著那一頁。
+//   做法：頁面載入 content.js 的那一刻把 C.v16 關掉（或只留那幾塊）＝這一頁不管從哪裡開新的一趟（畫面、seedRun、測項自己叫 E.newRun）都一樣
+export const V16_DEFAULT = process.env.LAB_V16 == null ? '0' : String(process.env.LAB_V16);
+const V16_KEEP = v => ['', '1', 'on', 'true'].includes(String(v).trim().toLowerCase());
+// 提示刪減（店主 2026-12-26「整體不用這麼多提示」；C.quiet）：既有的 e2e 很多是在驗那些提示有沒有照時機出來，所以預設把舊的全部開回來（環境變數 LAB_HINTS，沒設＝'1'）。
+//   '0'＝照 content＝玩家真的會看到的樣子（只剩 C.quiet.keep 那幾則）；newPage 的 opts.hints 收一樣的值
+export const HINTS_DEFAULT = process.env.LAB_HINTS == null ? '1' : String(process.env.LAB_HINTS);
+// 自己開 context 的測項（不走 newPage）也要叫這一支：頁面載入 content.js 的那一刻照開關改 C.v16、C.quiet。網址自己寫了 v16=／hints= 的不動
+export async function labSwitches(ctx, opts = {}) {
+  const v16q = opts.v16 != null ? String(opts.v16) : V16_DEFAULT, hq = opts.hints != null ? String(opts.hints) : HINTS_DEFAULT;
+  if (V16_KEEP(v16q) && hq !== '1') return;
+  await ctx.addInitScript(([v, h, on]) => {
+    try {
+      if (!/\/game-lab\/(index\.html|dev\/[\w-]*harness\.html)?$/.test(location.pathname)) return;
+      const u16 = !on && !/[?&]v16=/.test(location.search), uh = h === '1' && !/[?&]hints=/.test(location.search); if (!u16 && !uh) return;
+      let c; const keep = v.split(',').map(x => x.trim());
+      Object.defineProperty(window, 'DipLabContent', { configurable: true, enumerable: true, get: () => c, set(x) {
+        c = x; const X = x && x.v16;
+        if (uh && x && x.quiet) x.quiet.on = false;
+        if (!u16 || !X) return; if (v === '0') X.on = false; else for (const k of ['up', 'ev', 'wall', 'ap']) if (!keep.includes(k)) delete X[k];
+      } });
+    } catch (_) {}
+  }, [v16q, hq, V16_KEEP(v16q)]);
+}
 export const ALLOWED_LS = new Set(['dipGameLab_v1', 'dipGameLab_v1.bringKey', 'dipGameLab_v1.daily', 'dipGameLab_v1.bak6', 'dipGameLab_v1.bak7', 'dipGameLab_v1.bak8', 'dip:autoplay', 'dip:autoplay-consent', 'dipAutoplayHintSeen', 'dip:autoplay-hint']);
 export const results = [];
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -59,6 +84,7 @@ export async function newPage(browser, w, h, opts = {}) {
         history.replaceState(history.state, '', location.pathname + (location.search ? location.search + '&' : '?') + 'v9=' + v + location.hash);
     } catch (_) {}
   }, encodeURIComponent(v9q).replace(/%2C/gi, ','));
+  await labSwitches(ctx, opts);                                              // v16、提示刪減：見檔頭 V16_DEFAULT、HINTS_DEFAULT
   const page = await ctx.newPage();
   page._errors = []; page._requests = []; page._clicks = 0; page._loadFail = [];
   // 像素店把遠端封面縮進 canvas 要 CORS；偶爾某張圖的回應沒帶 ACAO，店裡改畫色塊。這種瀏覽器自己印的 CORS 訊息不算程式錯誤。
@@ -228,6 +254,7 @@ export async function seedRun(page, o = {}) {
     const nro = { seedKey: o.seedKey || '20261106', runNo: o.runNo || 1, ace: o.ace || 'pearl', prologue: !!o.prologue, relics: o.relics || [] };
     nro.v7 = o.v7 == null || o.v7 === '0' || o.v7 === 0 ? false : (o.v7 === '1' || o.v7 === 1 ? true : o.v7);
     nro.v9 = o.v9 == null || o.v9 === '0' || o.v9 === 0 ? false : (o.v9 === '1' || o.v9 === 1 ? true : o.v9);
+    if (o.v16 != null && !['', '1', 'on', 'true'].includes(String(o.v16))) nro.v16 = o.v16 === false || String(o.v16) === '0' ? false : o.v16;   // v16：沒給＝跟著這一頁的 content（newPage 的 opts.v16／LAB_V16）
     if (o.v15 === false) nro.v15 = false;     // v15（dev/v15/SPEC.md）：沒給＝照 content（新牌桌的一趟就有）；false＝舊的一趟（片況舊數字、舊的結算與獎勵；＝網址 ?v15=0 開的那一種）
     if (o.cond === false) nro.cond = false;   // 片況（v144）：沒給＝照 content（新牌桌的一趟就有）；false＝舊規則（聽膩）的一趟，專門驗聽膩的測項用
     const r = E.newRun(C, nro);

@@ -40,7 +40,7 @@ const inPage = () => {
   X.rnd = E.makeRng(20261223);
   const pick = (a, n) => { const b = a.slice(), o = []; while (o.length < n && b.length) o.push(b.splice(Math.floor(X.rnd() * b.length), 1)[0]); return o; };
   X.fight = (k, pos) => {
-    const ace = E.TIERS[k % 3], relics = pick(Object.keys(C.relics), 1 + Math.floor(X.rnd() * 3)), r = E.newRun(C, { seedKey: 'v12d-e' + k, runNo: 2, ace, prologue: false, relics, cond: k % 2 ? false : undefined });   // 單數場＝聽膩的舊規則、雙數場＝片況
+    const ace = E.TIERS[k % 3], relics = pick(Object.keys(C.relics), 1 + Math.floor(X.rnd() * 3)), r = E.newRun(C, { seedKey: 'v12d-e' + k, runNo: 2, ace, prologue: false, relics, cond: k % 2 ? false : undefined, v16: false });   // 單數場＝聽膩的舊規則、雙數場＝片況
     const bp = E.bargainPolicy(r, C); if (bp) E.choose(r, C, bp); if (pos > 1) E.jumpTo(r, C, pos);
     r.relics = relics; r.atk = Math.floor(X.rnd() * 5); r.def = Math.floor(X.rnd() * 4); r.hp = r.maxHp = 40; r.level = 4;
     r.tag = r.tag || {}; r.bag.forEach(id => { if (X.rnd() < .4) r.tag[id] = ['first', 'mint', 'sign'][Math.floor(X.rnd() * 3)]; });

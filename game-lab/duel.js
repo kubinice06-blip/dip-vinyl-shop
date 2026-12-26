@@ -507,6 +507,7 @@
       if (t.k === 'sign') { if (t.flip === true && U8.signLine) ct.v8 = { k: 'sign', line: String(U8.signLine) }; return ct; }
       const n = t.n | 0; if (!n) return ct;
       ct.v8 = { k: t.k, chip: fillT(U8.chip || '{name} {d}', { name: tagName(t.k), d: (n > 0 ? '+' : '−') + Math.abs(n) }) };
+      if (t.k === 'full' && t.flip === true && U8.fullLine) ct.v8.line = String(U8.fullLine);   // v16 牆上的頂點名盤：剋中同時讓王牌翻面
       return ct;
     }
     const tagSpan = (k, extra) => k && tagName(k) ? `<span class="v8t ${esc(k)}${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.tut ? ` data-tut="${esc(extra.tut)}"` : ''} data-v8t="${esc(k)}" aria-hidden="true">${esc(tagName(k))}</span>` : '';
@@ -1654,7 +1655,7 @@
       return L;
     }
     function now10(v) {
-      const X = v && v.apex; if (!X) return '';
+      const X = v && v.apex; if (!X || (content.quiet && content.quiet.on && (X.why === 'full' || X.why === 'done'))) return '';
       const N = U10.now || {}, st = st10(X, v), L = look10(v);
       if (X.why != null) return st === 'live' ? (X.stay && N.liveStay) || N.live || '' : (X.why === 'used' && X.op === 'reveal' && !((E.ace9(content) || {}).flip || {}).open && N.usedOpen) || N[X.why] || '';   // 會掀開他那張的王牌：掀開的那一手不算看穿，要自己看穿一次
       if (!L) return '';
@@ -4448,7 +4449,7 @@
       muStart();
       const fresh = (S.v.n | 0) <= 1 && !S.v.last;
       const open1 = lines.line || lines.intro;   // 口頭禪，沒有就用推門那句
-      if (fresh && open1 && !tut && !enemy.prologue) say('f', Array.isArray(open1) ? open1[0] : open1, 1800);   // 序章男子沒有口頭禪（D §2、COPY-01）
+      if (fresh && open1 && !tut && !enemy.prologue && !opts.quiet1) say('f', Array.isArray(open1) ? open1[0] : open1, 1800);   // 序章男子沒有口頭禪（D §2、COPY-01）
       renderPop();
       handStart(S.v);
       setPhase('choose');
