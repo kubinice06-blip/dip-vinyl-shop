@@ -1,15 +1,16 @@
-// game-lab/tests/e2e-duelmusic.mjs：對決音樂（試聽；2026-12-24；規則在 duel.js「對決音樂」、fx.js ROOM）。只有試玩面板那顆（?try=1）打得開，沒開＝對決照舊安靜
+// game-lab/tests/e2e-duelmusic.mjs：對決音樂（2026-12-24 試聽、2026-12-26 店主「對決放音樂可以」＝預設開；規則在 duel.js「對決音樂」、fx.js ROOM；C.duelMusic）
 //   LAB_BASE=http://localhost:8765 node game-lab/tests/e2e-duelmusic.mjs；環境變數：LAB_SIZES（預設 393x671,360x640）、MU_ONLY＝只跑這幾項（例 2,）
 //   真的會出聲：試聽檔換成 25 秒的測試音（大小聲照網址不同），走真的解碼、濾波、音量；真手指點。
-//   1 沒開：店裡照樣輪播，進對決停掉、整場 0 次 play、0 次下載、房間關著
-//   2 按那顆：直接開打；想牌＝放台上的、隔著門（far）；贏的那張 1 秒內換上，硬蕊（並列）最高＝門開一半（soft）、其他＝全開（near）；幾秒後門關上、同一張接著放；平手＝不換
+//   1 ?mu=0：店裡照樣輪播，進對決停掉、整場 0 次 play、0 次下載、房間關著；試玩面板沒有「對決放音樂」那顆（已經預設開）
+//   2 什麼都不用按：進對決就有。想牌＝放台上的、隔著門（far）；贏的那張 1 秒內換上，硬蕊（並列）最高＝門開一半（soft）、其他＝全開（near）；幾秒後門關上、同一張接著放；平手＝不換
 //   3 對決裡 ⏸ 關背景音樂＝停、再打一手還是安靜；打開＝下一手又有
 //   4 王牌：門開著放王牌那首，8 秒後在隔壁接著放
 //   5 對決裡看唱片資訊：放那張、門全開；關掉＝接回原本那首、隔著門
 //   6 走掉（回標題）＝淡出、房間關；接著打＝又有；切背景停、回來點一下接著放
 //   7 行動網路：對決裡不下載（只放抓過的）
 //   8 自動差不多大聲：−28／−16／−6 dBFS 三個檔，調完差 ≤1 dB、最多拉 6 dB
-//   9 對決裡再按一次（剛放完王牌、王牌那首還在響）＝當場停、不離開對決；之後打一手、離開再回來都安靜
+//   9 一次造訪抓滿了（C.duelMusic.fetchMax）：之後只放抓過的，打再多手都不多下載；沒滿之前有在數
+//   11 店裡背景音樂也自動差不多大聲（門全開、有調音量）；進對決＝隔著門；序章、教學那幾場照舊安靜
 //   10 網路慢：贏的那首還沒到，正在放的那首不會先被打開；晚一點到（2 秒內）＝到了才開門；太晚＝在隔壁放，不會在想下一手時突然變大聲
 import { launch, newPage, record, results, sleep, Q, SEED, jsClick, waitScreen, duelReady, seedRun, openTitle as ot, tapReady } from './e2e-lib.mjs';
 const ONLY = (process.env.MU_ONLY || '').split(',').filter(Boolean), want = n => !ONLY.length || ONLY.includes(String(n));
@@ -20,13 +21,13 @@ const wav = (seed, sec, db) => { const n = Math.floor(SR * sec), o = Buffer.allo
   for (let i = 0; i < n; i++) { x = (x * 1103515245 + 12345) & 0x7fffffff; o.writeInt16LE(Math.round(32767 * amp * (.55 * Math.sin(2 * Math.PI * f * i / SR) + .3 * Math.sin(6.06 * Math.PI * f * i / SR) + .15 * (x / 0x3fffffff - 1))), 44 + i * 2); } return o; };
 const SEEN = { v8blind: true, v8ask: true, unlockHint: true, counterSell: true, aceSwap: true, lotHint: true, lotAll: true, lotTold: true, bossSay: true, night: true, plantFirst: true, swapHint: true, regHint: true, zhouHint: true, today: true, apexPick: true, lineup: true, encore: true, v7backs: true, tip_cond: true, tip_fair: true, condNoise: true, condLast: true, condBroke: true };
 async function open(W, H, o = {}) {
-  const { ctx, page } = await newPage(b, W, H, { v9: '1' }); page.setDefaultTimeout(20000); page._got = [];
+  const { ctx, page } = await newPage(b, W, H, { v9: '1', mu: '1' }); page.setDefaultTimeout(20000); page._got = [];
   await ctx.route(/audio-ssl\.itunes\.apple\.com/, async r => { const u = r.request().url(); page._got.push(u); if (page._slow) await sleep(page._slow); return r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'audio/wav' }, body: wav(h32(u) % 1000, 25) }); });
   if (o.cell) await ctx.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { type: 'cellular', effectiveType: '4g', saveData: false, addEventListener() {} }, configurable: true }));
-  const q = Q('&try=1'), go = () => ot(page, q).catch(() => ot(page, q)); await go();
+  const q = Q('&try=1' + (o.q || '')), go = () => ot(page, q).catch(() => ot(page, q)); await go();
   await seedRun(page, { v7: '1', v9: '1', ace: 'hall', runNo: 2, autoNext: false, seedKey: SEED, pos: 3, hp: o.hp || 40, maxHp: 40, level: 3, money: 6000, seen: SEEN });
-  await C(page, on => { const s = JSON.parse(localStorage.dipGameLab_v1); s.settings.sound = !!on; localStorage.dipGameLab_v1 = JSON.stringify(s); }, o.sound);
-  await go(); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night'); await sleep(700); return { ctx, page };
+  await C(page, on => { const s = JSON.parse(localStorage.dipGameLab_v1); s.settings.sound = !!on; localStorage.dipGameLab_v1 = JSON.stringify(s); }, o.sound !== false);
+  await go(); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night'); await sleep(700); if (o.max != null) await C(page, n => { window.DipLabContent.duelMusic.fetchMax = n; }, o.max); return { ctx, page };
 }
 // 真手指：點元素露出來的那一點（台上的唱片疊著，正中間常常壓在別張底下）；找不到＝false
 const T = async (page, sel, i = 0) => { const p = await C(page, ([s, i]) => { const e = [...document.querySelectorAll(s)].filter(x => x.getBoundingClientRect().width > 2)[i]; if (!e) return null; const r = e.getBoundingClientRect(), ok = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (e === t || e.contains(t)); };
@@ -34,8 +35,9 @@ const T = async (page, sel, i = 0) => { const p = await C(page, ([s, i]) => { co
 // 等它停好再點（打開、收回有 0.3 秒的動畫）
 const TS = async (page, sel, ms = 4000) => { let p = ''; const t0 = Date.now(); while (Date.now() - t0 < ms) { const q = await C(page, s => { const e = document.querySelector(s), r = e && e.getBoundingClientRect(); return r && r.width > 2 ? [r.left, r.top, r.width].map(x => x.toFixed(1)).join() : ''; }, sel); if (q && q === p) break; p = q; await sleep(110); } return T(page, sel); };
 const until = async (page, f, a, ms = 8000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const v = await C(page, f, a).catch(() => null); if (v) return v; await sleep(100); } return null; };
-const toDuel = async page => { for (let k = 0; k < 150; k++) { const s = await C(page, () => [window.__lab.screen(), !!document.querySelector('.lb-dqopt')]); if (s[0] === 'duel') break; if (s[1]) await tapReady(page, '.lb-dqopt', 3000); else if (s[0] === 'scene') await T(page, '.lb-dq .nx, .lb-dq'); await sleep(180); } return duelReady(page, 30000); };
-const press = async page => { await T(page, '.lb-try-chip'); await sleep(350); const t = await C(page, () => { const e = document.querySelector('.lb-try [data-t=mu]'); return e && e.innerText.replace(/\s+/g, ' '); }); await T(page, '.lb-try [data-t=mu]'); return t; };
+const toDuel = async page => { for (const t0 = Date.now(); Date.now() - t0 < 90000;) { const s = await C(page, () => [window.__lab.screen(), !!document.querySelector('.lb-dqopt')]); if (s[0] === 'duel') break; if (s[1]) await tapReady(page, '.lb-dqopt', 3000); else if (s[0] === 'scene') await T(page, await C(page, () => !!document.querySelector('.lb-sheet.tutintro .say')) ? '.lb-sheet.tutintro .say' : '.lb-dq .nx, .lb-dq'); await sleep(180); } return duelReady(page, 30000); };
+const chip = async page => { await T(page, '.lb-try-chip'); await sleep(350); const t = await C(page, () => { const e = document.querySelector('.lb-try'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; }); await C(page, () => { const e = document.querySelector('.lb-try [data-t=close], .lb-try .x, .lb-try [data-a=close]'); if (e) e.click(); }); await sleep(300); if (await C(page, () => !!document.querySelector('.lb-try'))) { await T(page, '.lb-try-chip'); await sleep(300); } return t; };
+const press = async page => { await tapReady(page, '[data-a=go]', 8000); };   // 進對決（v16 沒開的這一頁：點了就開打）
 const now = page => C(page, () => { const m = window.DipLabFx.music, g = m._gain(), v = window.__lab.screen() === 'duel' && window.DipLabDuel.api() ? window.DipLabDuel.api().view() : null; return Object.assign(m._room(), { ses: m.session(), vol: g.cur == null ? 0 : +g.cur.toFixed(2), 台上: v ? v.hand.map(c => c.id) : [], scr: window.__lab.screen() }); });
 const ready = page => until(page, () => { const a = window.DipLabDuel.api && window.DipLabDuel.api(); return a && a.debug().phase === 'choose' && !a.debug().busy; }, null, 15000);
 // 出第 i 張，回這一手誰贏（那張的 id、是不是硬蕊最高；平手＝null）
@@ -47,11 +49,11 @@ const errs = p => (p._errors || p.__errs || []).slice(0, 3);
 async function run(n, W, H, o, f) { if (!want(n)) return; const SZ = `${W}x${H}`; let P = null; try { P = await open(W, H, o); const [ok, d] = await f(P.page), e = errs(P.page); record(n, SZ, ok && !e.length, (typeof d === 'string' ? d : J(d)) + (e.length ? ' 錯誤 ' + J(e) : '')); } catch (e) { record(n, SZ, false, '例外 ' + String(e && e.message || e).slice(0, 200)); } finally { if (P) await P.ctx.close(); } }
 for (const [W, H] of SIZES) {
   await Promise.all([
-    run(1, W, H, { sound: true }, async p => { await T(p, '.lb-top'); const shop = await until(p, () => window.DipLabFx.music.playing(), null, 6000); await tapReady(p, '[data-a=go]', 8000); await toDuel(p); await sleep(1500); const g0 = p._got.length, a = await now(p); await hand(p, 0); await sleep(2500); const z = await now(p); return [!!shop && !a.on && !a.ses && !z.on && !z.ses && !z.id && p._got.length === g0, { 店裡輪播: !!shop, 進對決: [a.on, a.ses], 打一手後: [z.on, z.id], 對決裡多下載: p._got.length - g0 }]; }),
-    run(2, W, H, {}, async p => { const lab = await press(p); await toDuel(p); const a = await tone(p, 'far', null, 6000); await sleep(700); const v = await now(p), L = [];   // 淡入 1.2 秒：剛開始那一刻音量還是 0.00
-      let ok = /對決放音樂/.test(lab || '') && !!a && v.台上.includes(v.id) && v.vol > 0;
+    run(1, W, H, { q: '&mu=0' }, async p => { await T(p, '.lb-top'); const tr = await chip(p), shop = await until(p, () => window.DipLabFx.music.playing(), null, 6000); await tapReady(p, '[data-a=go]', 8000); await toDuel(p); await sleep(1500); const g0 = p._got.length, a = await now(p); await hand(p, 0); await sleep(2500); const z = await now(p); return [!!shop && tr.length > 20 && !/對決(的)?.?.?音樂/.test(tr) && !a.on && !a.ses && !z.on && !z.ses && !z.id && p._got.length === g0, { 店裡輪播: !!shop, 試玩面板: tr.slice(0, 40), 進對決: [a.on, a.ses], 打一手後: [z.on, z.id], 對決裡多下載: p._got.length - g0 }]; }),
+    run(2, W, H, {}, async p => { await press(p); await toDuel(p); const a = await tone(p, 'far', null, 6000); await sleep(700); const v = await now(p), L = [];   // 淡入 1.2 秒：剛開始那一刻音量還是 0.00
+      let ok = !!a && v.台上.includes(v.id) && v.vol > 0;
       for (let k = 0; k < 4; k++) { const pre = (await now(p)).id, r = await hand(p, k); if (r && r.id) { const x = await tone(p, r.hard ? 'soft' : 'near', r.id, 4000); await sleep(400); const y = await now(p), hz = r.hard ? y.hz === 4800 : y.hz > 10000; await T(p, '.dl'); const z = await tone(p, 'far', r.id, 6500); await sleep(1300); const q = await now(p); L.push([r.id.slice(0, 14), r.hard ? '硬蕊' : '', !!x, y.hz, !!z, q.hz]); ok = ok && !!x && hz && !!z && q.hz === 1100; } else { await sleep(2600); const y = await now(p); L.push(['平手', y.id === pre]); ok = ok && !!r && y.id === pre; await T(p, '.dl'); } }
-      return [ok, { 面板: lab, 想牌: [v.tone, (v.id || '').slice(0, 14)], 每手: L }]; }),
+      return [ok, { 想牌: [v.tone, (v.id || '').slice(0, 14)], 每手: L }]; }),
     run(3, W, H, {}, async p => { await press(p); await toDuel(p); await hand(p, 1); await sleep(2600); await T(p, '.dl'); await sleep(700); await pause(p, '[data-a=bgm]'); await sleep(900); const a = await now(p); await T(p, '[data-a=resume]'); await sleep(400); await hand(p, 1); await sleep(2600); const c = await now(p); await T(p, '.dl'); await sleep(700); await pause(p, '[data-a=bgm]'); await T(p, '[data-a=resume]'); await sleep(400); await hand(p, 1); await sleep(2600); const d = await now(p); return [!a.id && !c.id && !!d.id && !!d.ses, { 關: a.id, 關著打一手: c.id, 打開打一手: [d.id, d.tone] }]; }),
     run(4, W, H, { hp: 14 }, async p => { await press(p); await toDuel(p); await sleep(900); const ace = await C(p, () => document.querySelector('.dl .hand .tile.ace').dataset.card); await T(p, '.dl .hand .tile.ace .cvw'); await TS(p, '.dl .v9o .a10s.can'); const a = await until(p, id => { const r = window.DipLabFx.music._room(); return r.id === id && r.tone !== 'far' ? r : null; }, ace, 5000), z = await tone(p, 'far', ace, 10500); return [!!a && !!z, { 王牌: ace, 播的時候: a && a.tone, 之後: z && z.tone }]; })]);
   await Promise.all([
@@ -66,7 +68,9 @@ for (const [W, H] of SIZES) {
         const pre = S.filter(x => x[1] !== r.id && x[2] != null), aft = S.filter(x => x[1] === r.id), wide = aft.some(x => x[2] > 4000), last = S[S.length - 1]; L.push({ 晚: slow, 真的有抓: p._got.length > g0, 到之前: pre.length ? Math.max(...pre.map(x => x[2])) : null, 幾秒到: aft.length ? +(aft[0][0] / 1000).toFixed(1) : null, 門開過: wide, 最後: last[2] });
         ok = ok && !!r && !!r.id && p._got.length > g0 && pre.length > 3 && pre.every(x => x[2] <= 1200) && aft.length > 3 && wide === (slow < 5000) && last[2] <= 1200; await T(p, '.dl'); await sleep(600); }
       return [ok, L]; }),
-    run(9, W, H, { hp: 14 }, async p => { await press(p); await toDuel(p); await tone(p, 'far', null, 6000); await sleep(600); await T(p, '.dl .hand .tile.ace .cvw'); await TS(p, '.dl .v9o .a10s.can'); const ace = await tone(p, 'near', null, 5000) || await tone(p, 'soft', null, 500); await ready(p); await sleep(900); const t = await press(p); await sleep(1300); const y = await now(p); await hand(p, 0); await sleep(2600); const z = await now(p); await T(p, '.dl'); await sleep(700); await pause(p, '[data-a=title]'); await sleep(900); await jsClick(p, '[data-a=cont]'); await duelReady(p, 20000); await sleep(1500); const x = await now(p); return [!!ace && /再按一次關掉/.test(t || '') && y.scr === 'duel' && !y.id && !z.id && !x.on && !x.id, { 鈕: t, 當場: [y.scr, y.id], 再打一手: z.id, 回來接著打: [x.on, x.id] }]; })]);
+    run(9, W, H, { max: 3 }, async p => { await press(p); await toDuel(p); await C(p, () => { const d = window.DipLabDuel.api().duel(); d.e.hp = d.e.max = 400; d.p.hp = d.p.max = 400; }); const g0 = p._got.length, L = []; await tone(p, 'far', null, 6000); for (let k = 0; k < 6; k++) { await hand(p, k % 5); await sleep(2400); await T(p, '.dl'); await sleep(500); L.push(p._got.length - g0); } const z = await now(p); return [L[0] >= 1 && Math.max(...L) <= 3 && L[5] === L[3] && !!z.id, { '每一手之後新抓幾首（上限 3）': L, 還有在放: z.id, 聽感: z.tone }]; }),
+    run(11, W, H, {}, async p => { await T(p, '.lb-top'); const a = await until(p, () => { const r = window.DipLabFx.music._room(); return r.id && r.hz ? r : null; }, null, 9000), k = []; if (a) k.push([a.on, a.hz, a.k]);
+      await T(p, '.lb-try-chip'); await sleep(400); await C(p, () => document.querySelector('.lb-try [data-t=tut10]').scrollIntoView({ block: 'center' })); await sleep(250); await T(p, '.lb-try [data-t=tut10]'); const d = await toDuel(p), g0 = p._got.length; await sleep(3000); const y = await now(p); return [!!a && !a.on && a.hz > 10000 && a.k > 0 && a.k !== 1 && !!d && y.scr === 'duel' && !y.on && !y.id && p._got.length === g0, { 店裡: k, 教學: [y.scr, y.on, y.id], 教學裡多下載: p._got.length - g0 }]; })]);
 }
 await b.close();
 const bad = results.filter(r => !r.ok); console.log(`\n${results.length - bad.length} 過 / ${bad.length} 沒過`); process.exit(bad.length ? 1 : 0);

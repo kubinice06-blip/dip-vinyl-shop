@@ -8,6 +8,7 @@
 //   正在打的那一場照開打時的規則（duel.p.ability.v10 跟存檔裡一樣），下一場起是這一版的；教學打到一半的：劇本後來改過＝從這一版的教學第 1 手重新開打、沒改過＝接著打，兩種都剛好第 6 手打完（ui.js tutStale）。
 //   教學打到一半已經按過「跳過教學」的（第 3 手那份另外改成按過）：不重教，照舊接在原來那一手、他的聲望不變（ui.js tutStale）。
 //   樂歷（店主 2026-12-23「樂歷 Lv 3 就改成開打換一張台上的唱片」）：LV3 那幾份另外把樂歷改成 Lv 3 再接一次＝正在打的那一場沒有、下一場起有；原本那幾份（樂歷沒到）一路都沒有。
+//   LAB_V16=1 LAB_HINTS=0 LAB_BASE=… node tests/e2e-oldsave.mjs＝出貨的樣子：舊存檔讀進來就換成開打前畫面那一套（engine move16），每一場都從那一頁按「開打」。
 // 環境變數：LAB_SIZES（預設 393x671）、OLD_TIERS（預設 hall,pearl,heresy）、OLD_P（第二段同時幾頁，預設 2）、OLD_ONLY（名字含這幾個字的才接，逗號分開）、OLD_SHOT＝資料夾（接起來那一刻、每一場、最後各存一張）
 import fs from 'fs';
 import os from 'os';
@@ -74,6 +75,7 @@ async function step(page, x, tier, duel, skip) {       // skip＝這一份按過
     return sleep(350);
   }
   if (x.s === 'night') { await sleep(500); await jsClick(page, '[data-a=go]'); return sleep(500); }
+  if (x.s === 'pre') { await sleep(500); await jsClick(page, '[data-a=fight]'); return sleep(500); }   // v16：點唱盤台先到開打前畫面（LAB_V16=1 才會走到）
   if (x.s === 'scene') { await jsClick(page, '.lb-dq'); return sleep(200); }
   return sleep(150);
 }

@@ -193,11 +193,11 @@ for (const k of ['tut10', 'gift5', 'a100', 'a101', 'a102', 'a103', 'a104', 'a105
 S.A15 = [['A15', async (W, H, ok) => {
   const { ctx, page, errs } = await mk(W, H, 'zod', { q: '&fast=1', go: true, seed: { pos: 9, hp: 1, retryLeft: 0, level: 1 } }); await page.evaluate(() => window.__lab.forceLose()); let st = null, end = null; const t0 = Date.now();
   while (Date.now() - t0 < 40000) {
-    const x = await page.evaluate(() => { const s = window.__lab.screen(), e = document.querySelector('.lb-strip'), on = e && e.getBoundingClientRect().width > 0; return { s, n: on ? +(/(\d+)\s*張/.exec(e.textContent) || [])[1] : null, slots: on ? e.querySelectorAll('.slot').length : 0, filled: on ? e.querySelectorAll('.slot.filled').length : 0, sum: [...document.querySelectorAll('.lb-sum li')].map(l => l.textContent.replace(/\s+/g, ' ').trim()) }; });
+    const x = await page.evaluate(() => { const s = window.__lab.screen(), e = document.querySelector('.lb-strip'), on = e && e.getBoundingClientRect().width > 0; return { s, n: on ? +(/(\d+)\s*張/.exec(e.textContent) || [])[1] : null, slots: on ? e.querySelectorAll('.slot').length : 0, filled: on ? e.querySelectorAll('.slot.filled').length : 0, sum: (l => l.length ? l : s === 'end' ? [...document.querySelectorAll('.lb-panel.end')] : [])([...document.querySelectorAll('.lb-sum li')]).map(l => (l.innerText || l.textContent).replace(/\s+/g, ' ').trim()).filter(Boolean) }; });      // v15 起的結算頁沒有那排清單（不寫收了幾張），整頁讀
     if (x.s === 'scene' && x.slots) st = x; if (x.s === 'end' && x.sum.length) { if (end) { end = x; break; } end = x; await sleep(3500); continue; }   // v143 S-05：結算的數字用跑的（從 0 開始），跑完再讀
     await page.evaluate(() => { const o = [...document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt')].pop(); if (o) { o.click(); return; } const w = document.querySelector('.lb-dq'); if (w) w.click(); }); await sleep(200);
   }
-  const m = end && /收了\s*(\d+)\s*張/.exec(end.sum.join(' ')); ok('打輸那場戲底下：有幾張畫幾格、張數＝結算頁的張數', !!st && !!m && st.slots === st.n && st.filled === st.n && +m[1] === st.n && !errs.length, { st, end: end && end.sum, errs }); await ctx.close();
+  const m = end && /收了\s*(\d+)\s*張/.exec(end.sum.join(' ')); const m15 = end && /走到第\s*(\d+)\s*位/.exec(end.sum.join(' ')); ok('打輸那場戲底下：有幾張畫幾格、張數＝結算頁的張數（v15 的結算頁不寫張數，看走到第幾位）', !!st && !!(m || m15) && st.slots === st.n && st.filled === st.n && (m ? +m[1] === st.n : +m15[1] === 9) && !errs.length, { st, end: end && end.sum, errs }); await ctx.close();
 }]];
 for (const ace of Object.keys(ACES)) (S.A16 = S.A16 || []).push(['A16 ' + ace, async (W, H, ok) => {
   const { ctx, page } = await mk(W, H, ace, { go: true, seed: { pos: 7 } }); await openAce(page);

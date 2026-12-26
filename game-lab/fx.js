@@ -457,10 +457,10 @@
     clearTimeout(cur.maxT);
     try { const t = cur.ctx.currentTime, d = Math.max(0.02, fadeMs / 1000); cur.g.gain.cancelScheduledValues(t); cur.g.gain.setValueAtTime(cur.g.gain.value, t); cur.g.gain.linearRampToValueAtTime(0.0001, t + d); cur.src.stop(t + d + 0.05); } catch (_) {}
   }
-  // ---- 對決音樂試聽版（2026-12-24；店主「對戰時的音樂怎辦…我怕太硬蕊的音樂嚇跑人」；預設關，只有試玩面板打得開；規則寫在 duel.js「對決音樂」）
-  //   on＝之後放的每一首多接兩節：低通濾波（隔著一道門）＋音量（每一首自動調成差不多大聲）；關著＝原本那條線，什麼都不接
+  // ---- 對決音樂（2026-12-24；店主「對戰時的音樂怎辦…我怕太硬蕊的音樂嚇跑人」；2026-12-26 起預設開；規則寫在 duel.js「對決音樂」）
+  //   on＝在對決裡：之後放的每一首多接兩節：低通濾波（隔著一道門）＋音量（每一首自動調成差不多大聲）；level＝不在對決裡也調音量（門全開）；兩個都關＝原本那條線，什麼都不接
   //   三種聽感 [低通 Hz, 音量倍數]：far 想牌的時候（悶、小聲）｜near 贏的那一刻（全開）｜soft 硬蕊的那一刻（高音收一點、小聲一點）
-  const ROOM = { on: false, tone: 'near', F: { near: [20000, 1], soft: [4800, 0.75], far: [1100, 0.6] }, target: -15, up: 6 };
+  const ROOM = { on: false, level: false, tone: 'near', F: { near: [20000, 1], soft: [4800, 0.75], far: [1100, 0.6] }, target: -15, up: 6 };
   // 這一首有多大聲（LUFS；EBU R128 的 K 權重＋兩道門檻，整首平均抽 100 小段，每首幾毫秒；跟 ffmpeg 量的差中位 0.1 dB）；pk＝抽到的最大振幅
   const LOUD = typeof WeakMap === 'function' ? new WeakMap() : null;
   function loudOf(buf) {
@@ -499,9 +499,10 @@
     } catch (_) {}
   }
   const music = {
-    // 對決音樂試聽版：room(true/false) 開關；roomOn()；tone(聽感, 毫秒) 換現在這首與之後的
+    // 對決音樂：room(true/false) 進出對決；roomOn()；tone(聽感, 毫秒) 換現在這首與之後的；level(true)＝不在對決裡也每首調成差不多大聲
     room(on) { ROOM.on = !!on; if (!on) ROOM.tone = 'near'; },
     roomOn() { return ROOM.on; },
+    level(on) { ROOM.level = !!on; return ROOM.level; },
     tone(k, ms) { if (ROOM.on) roomTone(k, ms); },
     _room() { const q = M.cur && M.cur.rm; return { on: ROOM.on, tone: ROOM.tone, id: M.cur && M.cur.card ? M.cur.card.id : null, hz: q ? Math.round(q.lp.frequency.value) : null, gain: q ? +q.lg.gain.value.toFixed(3) : null, k: q ? +q.k.toFixed(3) : null }; },   // 測試用
     _loud(buf) { const L = loudOf(buf); return { i: L.i, pk: L.pk, k: loudK(L) }; },   // 測試用
@@ -548,7 +549,7 @@
             g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(Math.max(0.0001, M.vol), t + d);
             const tn = typeof opts.tone === 'function' ? opts.tone() : opts.tone;   // 函式＝真的開始放的這一刻才決定（慢網路晚到的那首，門可能已經關了）
             if (ROOM.on && tn) ROOM.tone = tn;
-            const rm = ROOM.on && !src.fake ? roomChain(c, src, buf, tn || (ambient ? ROOM.tone : 'near')) : null;   // 玩家自己點的試聽＝全開
+            const rm = (ROOM.on || ROOM.level) && !src.fake ? roomChain(c, src, buf, !ROOM.on ? 'near' : tn || (ambient ? ROOM.tone : 'near')) : null;   // 玩家自己點的試聽＝全開
             (rm ? rm.out : src).connect(g); g.connect(c.destination); src.start(t);
             const me = { ctx: c, src, g, card, rm, maxT: 0, ambient, giveUpMs: opts.giveUpMs || 0, at: nowMs(), endAt: (!src.fake && buf && buf.duration > 0) ? t + buf.duration : 0, inEnd: t + d };
             tailFade(me);

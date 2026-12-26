@@ -2975,7 +2975,7 @@
       }).join('') + '</div>' +
         '<div class="row"><div class="tri3" aria-hidden="true"></div>' +
         '<button type="button" class="say"><span class="nm">' + esc((I && I.who) || '老闆') + '</span><span class="tx"></span><span class="nx" aria-hidden="true">▼</span></button></div>';
-      var s = sheet(html, 'tutintro');
+      var s = sheet(html, 'tutintro'); if (ace10()) s._serN = 0;      // 從上一句一路快按過來的人：最多擋三下就讓他翻頁（guardClicks；原本手不停就永遠翻不過去）
       var tri = qs('.tri3', s), tx = qs('.say .tx', s), nx = qs('.say .nx', s), k = -1, at = 0, timer = 0, done = false, bump = null, mark = null;
       // 屬性 → 那張封面（三張照 TIERS 排：經典、冷門、硬蕊）；動的是封面，底下的字不動
       function cvOf(ax) { var t = TIERS.filter(function (x) { return C.aceAxis[x] === ax; })[0]; return t ? qs('.lb-ct[data-tier="' + t + '"] .lb-cv', s) : null; }
@@ -5279,7 +5279,7 @@
       quiet1: !p.view && !p.fakeRun && v16r(r, 'up'),              // v16：開打前畫面已經嗆過一句，開打後不再講口頭禪
       onEnd: function (result) { onDuelEnd(result); },
       onSave: function (d) { if (save.run && !UI.tutReplay) persist(); preNote(d || p.res.duel); },   // 切磋：run.duel 本來就沒寫（對決不存；重新整理＝作廢）
-      music: tryMuOn() && !p.tutorial && !p.replay && !inPrologue(r) && !en.prologue ? { on: function () { return tryMuOn() && bgmOn(); }, cell: bgmCell } : null,   // 對決音樂（試聽）：試玩面板那顆開了才有
+      music: duelMuOn() && !p.tutorial && !p.replay && !inPrologue(r) && !en.prologue ? duelMu() : null,   // 對決音樂（店主 2026-12-26 起預設開）：序章、教學照舊安靜
       hooks: duelHooks(p)
     };
     preNote(p.res.duel);
@@ -10366,15 +10366,6 @@
       tryGo();
     });
   }
-  // ---- 對決音樂（試聽；2026-12-24）：只有試玩面板打得開，記在這個分頁（tryMem）；開＝直接開打，開著再按＝關掉
-  function tryMuOn() { return TRY && tryMem().mu === 1; }
-  function tryMu(go) {
-    var o = tryMem();
-    if (o.mu === 1 && !go) { o.mu = 0; tryMemSet(o); toast(TK('muOffGo')); if (UI.screen === 'duel') { bgmStopAmbient(800); try { window.DipLabFx.music.stop({ fadeMs: 800 }); } catch (e) {} } return; }   // 對決裡關＝當場淡出（王牌、剛贏的那首也收），這一場接著打、不再放
-    o.mu = 1; tryMemSet(o);
-    soundUp(); if (!bgmOn()) { save.settings.bgm = true; persist(); bgmToggled(); }        // 聲音、⏸ 的背景音樂關著＝順手打開（這顆就是要聽的，關著按了會像沒反應）
-    tryFightWith('mu', function (r) { r.duel = null; r.duelEnemy = null; persist(); toast(TK('muGo'), 'long'); tryGo(); });
-  }
   // ---- 片況（2026-12-24；字在 content C.cond.ui.try）：排在最上面四顆。手上那一趟沒有片況（舊的一趟）＝開新的一趟來試
   //   這幾顆會動背包裡唱片的片況、也真的會壞一張：第一次按之前先把自己那一趟抄一份（動過的那一趟記 r.tryc＝不是自己的），按過就多一顆「回到原本那一趟」
   function tryCondNew() { var K = W.DipLabCond; return !!K && K.live() && dkOn(null) && QS.cond !== '0'; }                  // 現在新開一趟會不會有片況（?v9=0、?cond=0＝不會）
@@ -10952,7 +10943,6 @@
     if (s15) own = null;
     var sCd = !CT || !(condK(save.run) || tryCondNew()) || !CT.tryTx('sec') ? '' : '<p class="sec">' + esc(CT.tryTx('sec')) + '</p>' +
       ['grade', 'wash', 'broke', 'found'].concat(own ? ['mine'] : []).map(function (k) { return row10('cond:' + k, CT.tryTx(k), CT.tryTx(k + 'Sub', { pos: (own || {}).pos })); }).join('');
-    var mu1 = tryMuOn(), sMu = !dkOn(null) ? '' : '<p class="sec">' + esc(TK('muSec')) + '</p>' + row10('mu', TK(mu1 ? 'muOff' : 'mu'), TK(mu1 ? 'muOffSub' : 'muSub'));
     var sSw = !dkOn(null) || !dkU('trySwap') ? '' : '<p class="sec">' + esc(dkU('trySwapSec')) + '</p>' + row10('swap', dkU('trySwap'), dkU('trySwapSub'));
     var s10 = !ace10() ? '' : '<p class="sec">' + esc(T10('sec')) + '</p>' + row10('tut10', T10('tut'), T10('tutSub')) + row10('gift5', T10('one'), T10('oneSub')) +
       try10Ids().map(function (id, k) { var A = E.abilityOf(C, id) || {}; return row10('a10' + k, T10('ace', { album: (card(id) || {}).album || '' }), A.text || ''); }).join('') + row10('ace2', T10('two'), T10('twoSub'));
@@ -10968,7 +10958,7 @@
     var dk = dkOn(null), dkBtn = !dk || !dkU('tryDeck') ? '' : '<p class="sec">' + esc(dkU('trySec')) + '</p><button type="button" class="lb-btn two wide" data-t="v7_deck">' + esc(dkU('tryDeck')) + '<span class="sub">' + esc(dkU('tryDeckSub')) + '</span></button>';
     var s7 = !tryV7Has() ? '' : dkBtn + '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].filter(function (k) { return !dk || (k !== 'lu' && k !== 'rest'); }).concat(C.v7.rules && C.v7.rules.a1 === true && C.v7.backs ? ['hide'] : []).map(v7Btn).join('');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
-      '<div class="bg" hidden aria-live="polite"></div>' + s16 + s15 + sMu + sCd + sSw + s10 + s7 + s4 + s3 +
+      '<div class="bg" hidden aria-live="polite"></div>' + s16 + s15 + sCd + sSw + s10 + s7 + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].filter(function (k) { return !tryCondOn() || (k !== 'wear' && k !== 'back'); }).map(btn).join('') +
       '<p class="sec">' + esc(TK('sec0')) + '</p>' + ['hands'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec1')) + '</p>' + ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(btn).join('') +
@@ -10985,7 +10975,7 @@
       tryPanel(false);
       if (/^v7_/.test(t)) tryV7(t.slice(3));
       else if (/^cond:/.test(t)) tryCond(t.slice(5)); else if (/^s15:/.test(t)) tryS15(t.slice(4)); else if (/^s16:/.test(t)) tryS16(t.slice(4));
-      else if (/^a10\d$/.test(t)) tryA10(+t.slice(3)); else if (t === 'ace2') tryAce2(); else if (t === 'tut10') replayTutorial(); else if (t === 'swap') trySwap(); else if (t === 'mu') tryMu();
+      else if (/^a10\d$/.test(t)) tryA10(+t.slice(3)); else if (t === 'ace2') tryAce2(); else if (t === 'tut10') replayTutorial(); else if (t === 'swap') trySwap();
       else if (t === 'skip') tryFresh(); else if (t === 'dig') tryDig(); else if (t === 'spar') trySparGo();
       else if (t === 'bgm') tryBgm(); else if (t === 'duel') tryDuel(); else if (t === 'hint') tryHint();
       else if (t === 'wear') tryWear(); else if (t === 'drink') tryDrink(); else if (t === 'hp') tryHp(); else if (t === 'back') tryBack(); else if (t === 'rules') tryRules();
@@ -11023,7 +11013,7 @@
     else if (act === 'hands') tryHands();
     else if (act === 'acePick') tryAcePick();
     else if (act === 'assist') tryAssist();
-    else if (/^a10\d$/.test(act)) tryA10(+act.slice(3)); else if (act === 'ace2') tryAce2(); else if (act === 'swap') trySwap(); else if (act === 'mu') tryMu(true);
+    else if (/^a10\d$/.test(act)) tryA10(+act.slice(3)); else if (act === 'ace2') tryAce2(); else if (act === 'swap') trySwap();
     else if (/^db\d$/.test(act)) tryDb(+act.slice(2));
     else if (act === 'aceNear') tryAceNear();
     else if (act === 'aceMax') tryAceMax();
@@ -11766,6 +11756,13 @@
   //   context 卡住更久（iOS 被打斷、resume 被擋）＝不算在響：不寫「正在播放」，fx soundState 回 'locked'＝收音機旁「點我放歌」
   function bgmSounding() { var f = FX(); try { return !!(f && f.music && (f.music.audible ? f.music.audible() : (f.music.playing() || (f.music.session && f.music.session() && !bgmHidden())))); } catch (_) { return false; } }
   function bgmHidden() { try { return !!D.hidden; } catch (_) { return false; } }
+  // ---- 對決音樂（C.duelMusic；怎麼放寫在 duel.js「對決音樂」）：⏸「背景音樂」關、10 分鐘沒點畫面＝不放；行動網路、一次造訪新抓滿 fetchMax 首＝只放抓過的
+  var MUD = { got: {}, n: 0 };
+  function duelMuOn() { var M = C && C.duelMusic; return !!M && M.on !== false && QS.mu !== '0'; }
+  function duelMu() {
+    var max = C.duelMusic.fetchMax > 0 ? C.duelMusic.fetchMax : 1e9;
+    return { on: function () { return duelMuOn() && bgmOn() && !BGM.idle; }, cell: function () { return bgmCell() || MUD.n >= max; }, got: function (u) { if (u && !MUD.got[u]) { MUD.got[u] = 1; MUD.n++; } } };
+  }
   // ---- 佇列
   function plAces() { return TIERS.map(function (t) { return C.aces[t]; }); }
   // 王牌、頂點卡不放（§4.2-2）：三張預設王牌、這一趟的王牌（?apex=1 挑了頂點卡當王牌＝那張）、有 tier 的頂點卡（E.canSeed 為 false；?apex=1 打倒藏家拿到的；第三輪審查 F2）
@@ -12456,7 +12453,7 @@
     if (f && f.music && f.music.onEnded) f.music.onEnded(onMusicEnded);
     // 第 I 波背景音樂：音量、maxMs 淡出後接回、櫃檯唱盤與收音機旁的 ♪、聲音開關、閒置計時
     if (f && f.music) {
-      try { if (f.music.setVolume) f.music.setVolume(bgmVol()); } catch (e) { console.error(e); }
+      try { if (f.music.setVolume) f.music.setVolume(bgmVol()); if (f.music.level) f.music.level(!!(C.bgm && C.bgm.level)); } catch (e) { console.error(e); }
       if (f.music.onIdle) f.music.onIdle(function () { bgmKick(); });
       if (f.music.onChange) f.music.onChange(bgmOnChange);
       if (f.music.onResume) f.music.onResume(bgmAdopt);

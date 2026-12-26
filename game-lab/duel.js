@@ -610,7 +610,7 @@
         h = setTimeout(tick, Math.min(16, ms)); S.timers.add(h);
       });
     }
-    const MU = V9B && opts.music ? { said: {}, t: 0, off: null, due: null } : null;   // 對決音樂（試聽；規則見「對決音樂」那一段）
+    const MU = V9B && opts.music ? { said: {}, t: 0, off: null, due: null } : null;   // 對決音樂（規則見「對決音樂」那一段）
     function later(fn, ms) { const h = setTimeout(() => { S.timers.delete(h); if (!S.destroyed) fn(); }, ms); S.timers.add(h); return h; }
     function A(el, kf, o) {
       if (!el || !el.animate) return null;
@@ -4291,13 +4291,14 @@
       const even = win && typeof E.playerAhead === 'function' && v.pMax > 0 && v.eMax > 0 && v.pHp * v.eMax === v.eHp * v.pMax;
       return { p: pct.p, e: pct.e, who: win ? '你' : '他', even };
     }
-    // ---------------- 對決音樂（試聽；2026-12-24 店主「對戰時的音樂怎辦？要輪播手上的音樂 然後誰勝利就播誰的這樣（我怕太硬蕊的音樂嚇跑人）」） ----------------
-    //   預設關：ui 試玩面板那顆開了才會給 opts.music＝{ on()：那顆與 ⏸「背景音樂」都開著, cell()：行動網路 }；沒給＝MU 是 null，底下每一支都不做事，對決照舊安靜。
+    // ---------------- 對決音樂（2026-12-24 店主「對戰時的音樂怎辦？要輪播手上的音樂 然後誰勝利就播誰的這樣（我怕太硬蕊的音樂嚇跑人）」；2026-12-26「對決放音樂可以」＝預設開） ----------------
+    //   ui 給 opts.music＝{ on()：⏸「背景音樂」開著, cell()：只放抓過的（行動網路、這次造訪抓太多了）, got(網址)：要去抓這一首（ui 記幾首） }；沒給（序章、教學、?mu=0）＝MU 是 null，底下每一支都不做事，對決安靜。
     //   想牌＝輪播台上那幾張，隔著一道門（悶、小聲：fx ROOM far）；贏的那張落到唱盤（舞台 onLand）＝門打開、換那張放 4.5 秒（硬蕊只開一半、2.5 秒：soft），
     //   之後門關上，那張在隔壁繼續放，放完接著輪播台上的；平手不換；王牌＝門開著放王牌那首 8 秒，之後在隔壁放；打完＝門開著放贏家最後那張（照舊那一首）。
-    //   ⏸ 背景音樂關、沒開聲音＝不放輪播與輸贏那首（王牌、打完那首照舊）；行動網路＝只放抓過的。每一首自動調成差不多大聲（fx ROOM）。
+    //   ⏸ 背景音樂關、沒開聲音＝不放輪播與輸贏那首（王牌、打完那首照舊）；行動網路＝只放抓過的。每一首自動調成差不多大聲（fx roomChain）。
     function muF() { const f = Fx(); return MU && f && f.music && f.music.room && !S.destroyed ? f.music : null; }
-    function muLive() { return !!(muF() && opts.music.on()); }   // 現在真的開著（⏸ 關了、試玩那顆關了＝照舊的對決）
+    function muLive() { return !!(muF() && opts.music.on()); }   // 現在真的開著（⏸ 關了＝安靜的對決）
+    function muGot(m, c) { if (opts.music.got && !(m.inCache ? m.inCache(c.previewUrl) : m.cached(c.previewUrl))) opts.music.got(c.previewUrl); }
     function muTone(c) { const h = starOf(c, 'h'); return h >= 3 && h >= starOf(c, 'c') && h >= starOf(c, 'o') ? 'soft' : 'near'; }   // 硬蕊（並列）最高＝門只開一半
     const muWho = cl => (cl.kind === 'counter' || cl.kind === 'mirrorWin' ? cl.pCard : cl.kind === 'countered' || cl.kind === 'mirrorLose' ? cl.eCard : null);   // 這一手誰的唱片上唱盤（跟 stage.js clash 同一個判法）；平手＝沒有
     function muClear() { if (MU && MU.t) { clearTimeout(MU.t); S.timers.delete(MU.t); MU.t = 0; } }
@@ -4321,7 +4322,7 @@
     function muPlay(c, tone, fadeMs, go) {
       const m = muF(); if (!m) return;
       try {
-        const p = m.play(c, { fadeMs, tone, session: 'ambient', giveUpMs: 8000 });
+        muGot(m, c); const p = m.play(c, { fadeMs, tone, session: 'ambient', giveUpMs: 8000 });
         if (p && p.then) p.then(ok => {
           const q = ok ? muF() : null, cur = q && q.current(); if (!cur || cur.id !== c.id || S.ending) return;
           const t = typeof tone === 'function' ? tone() : tone; q.tone(t, fadeMs); if (go) go(t);   // 本來就在放這一張：play 不重來，只換聽感
@@ -4335,11 +4336,11 @@
       muPlay(c, () => (performance.now() - t0 < 2000 ? t : 'far'), 250, k => { if (k !== 'far') muHold(k === 'soft' ? 2500 : 4500); });   // 網路慢、晚了 2 秒以上才到：在隔壁放就好，不在他想下一手的時候突然變大聲
     }
     function muWarm(cl) {                                    // 丟出去的那一刻就知道誰贏：先抓檔，落到唱盤時才不用等
-      const m = muF(), c = muWho(cl); MU.due = c; if (m && muCan(c)) try { m.preload([c]); } catch (_) {}
+      const m = muF(), c = muWho(cl); MU.due = c; if (m && muCan(c)) try { muGot(m, c); m.preload([c]); } catch (_) {}
     }
     function muStart() {
       const f = Fx(); if (!MU || !f || !f.music || !f.music.room) return;
-      f.music.room(true); f.music.tone('far', 0);
+      f.music.room(true); f.music.tone('far', 0); if (f.music.cacheFor) f.music.cacheFor(99);   // 對決裡多留幾首（fx 自己有上限），你那幾張轉回來時不用再抓
       MU.off = f.music.onEnded(() => { later(() => { const m = muF(); if (m && !S.ending && !m.session() && !m.loading()) { muClear(); m.tone('far', 0); muNext(); } }, 400); });
     }
     function muStop() {                                      // 離開對決：打到一半走掉的＝淡出；打完的那首照舊放到領獎頁

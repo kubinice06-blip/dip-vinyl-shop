@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>兩位客人之間，還能玩什麼</title>
+<!-- 給店主挑的提案頁：只在預覽站看，正式站（dipvinyl.tw）打開就送回首頁 -->
+<script>if(/(^|\.)dipvinyl\.tw$/.test(location.hostname))location.replace('/');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+<header class="top">
+  <div class="sky" id="sky"></div>
+  <div class="wrap">
+    <h1>打完一位，到下一位來之前</h1>
+    <p class="lead">12 個玩法，每個都能直接玩。喜歡的按「要這個」，最下面會列好編號，複製貼回對話就行。</p>
+    <div class="cmp">
+      <div><b>現在</b><p>一個空檔 1 到 2 件事，每件都是跳一張紙、選一個。</p></div>
+      <div class="hot"><b>挑完之後</b><p>一個空檔 3 件事：一個動手玩的、一個來找你的人、一個整趟慢慢完成的。</p></div>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="list"></main>
+<section class="wrap end" id="rec">
+  <h2>要我挑的話</h2>
+  <p>先做 1、6、8、9、11。這五個不用多學規則，而且彼此接得起來：翻箱賺到好唱片，拿去店裡放給客人聽；打贏的人留下來；櫃子每贏一場多一個提示，玩家會想再打一位。</p>
+  <button class="btn" id="recgo">照這五個選</button>
+</section>
+<div class="bar" id="bar"><div class="wrap"><span id="barTx">還沒選</span><button class="btn sm" id="snd" aria-pressed="true">聲音 開</button><button class="btn sm go" id="copy" disabled>複製</button></div></div>
+<script src="../../chars.js"></script>
+<script src="../../fx.js"></script>
+<script src="ideas-data.js"></script>
+<script src="ideas.js"></script>
+</body>
+</html>

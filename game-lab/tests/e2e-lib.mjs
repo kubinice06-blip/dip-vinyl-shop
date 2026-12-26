@@ -36,22 +36,25 @@ const V16_KEEP = v => ['', '1', 'on', 'true'].includes(String(v).trim().toLowerC
 // 提示刪減（店主 2026-12-26「整體不用這麼多提示」；C.quiet）：既有的 e2e 很多是在驗那些提示有沒有照時機出來，所以預設把舊的全部開回來（環境變數 LAB_HINTS，沒設＝'1'）。
 //   '0'＝照 content＝玩家真的會看到的樣子（只剩 C.quiet.keep 那幾則）；newPage 的 opts.hints 收一樣的值
 export const HINTS_DEFAULT = process.env.LAB_HINTS == null ? '1' : String(process.env.LAB_HINTS);
-// 自己開 context 的測項（不走 newPage）也要叫這一支：頁面載入 content.js 的那一刻照開關改 C.v16、C.quiet。網址自己寫了 v16=／hints= 的不動
+// 對決放音樂（店主 2026-12-26 起預設開；C.duelMusic）：既有的對決測項不需要音樂，開著每一場會真的去抓好幾首試聽，所以預設關（環境變數 LAB_MU，沒設＝'0'）。
+//   '1'＝照 content＝玩家真的會遇到的樣子（e2e-duelmusic.mjs 用這個）；newPage 的 opts.mu 收一樣的值
+export const MU_DEFAULT = process.env.LAB_MU == null ? '0' : String(process.env.LAB_MU);
+// 自己開 context 的測項（不走 newPage）也要叫這一支：頁面載入 content.js 的那一刻照開關改 C.v16、C.quiet、C.duelMusic。網址自己寫了 v16=／hints=／mu= 的不動
 export async function labSwitches(ctx, opts = {}) {
-  const v16q = opts.v16 != null ? String(opts.v16) : V16_DEFAULT, hq = opts.hints != null ? String(opts.hints) : HINTS_DEFAULT;
-  if (V16_KEEP(v16q) && hq !== '1') return;
-  await ctx.addInitScript(([v, h, on]) => {
+  const v16q = opts.v16 != null ? String(opts.v16) : V16_DEFAULT, hq = opts.hints != null ? String(opts.hints) : HINTS_DEFAULT, mq = opts.mu != null ? String(opts.mu) : MU_DEFAULT;
+  if (V16_KEEP(v16q) && hq !== '1' && mq !== '0') return;
+  await ctx.addInitScript(([v, h, on, m]) => {
     try {
       if (!/\/game-lab\/(index\.html|dev\/[\w-]*harness\.html)?$/.test(location.pathname)) return;
-      const u16 = !on && !/[?&]v16=/.test(location.search), uh = h === '1' && !/[?&]hints=/.test(location.search); if (!u16 && !uh) return;
+      const u16 = !on && !/[?&]v16=/.test(location.search), uh = h === '1' && !/[?&]hints=/.test(location.search), um = m === '0' && !/[?&]mu=/.test(location.search); if (!u16 && !uh && !um) return;
       let c; const keep = v.split(',').map(x => x.trim());
       Object.defineProperty(window, 'DipLabContent', { configurable: true, enumerable: true, get: () => c, set(x) {
         c = x; const X = x && x.v16;
-        if (uh && x && x.quiet) x.quiet.on = false;
+        if (uh && x && x.quiet) x.quiet.on = false; if (um && x && x.duelMusic) x.duelMusic.on = false;
         if (!u16 || !X) return; if (v === '0') X.on = false; else for (const k of ['up', 'ev', 'wall', 'ap']) if (!keep.includes(k)) delete X[k];
       } });
     } catch (_) {}
-  }, [v16q, hq, V16_KEEP(v16q)]);
+  }, [v16q, hq, V16_KEEP(v16q), mq]);
 }
 export const ALLOWED_LS = new Set(['dipGameLab_v1', 'dipGameLab_v1.bringKey', 'dipGameLab_v1.daily', 'dipGameLab_v1.bak6', 'dipGameLab_v1.bak7', 'dipGameLab_v1.bak8', 'dip:autoplay', 'dip:autoplay-consent', 'dipAutoplayHintSeen', 'dip:autoplay-hint']);
 export const results = [];
