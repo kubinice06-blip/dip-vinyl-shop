@@ -1402,12 +1402,18 @@
   {
    "id": "classical",
    "zh": "古典",
-   "count": 1809,
+   "count": 1852,
    "children": [
+    {
+     "id": "romantic",
+     "zh": "浪漫時期",
+     "count": 542,
+     "children": []
+    },
     {
      "id": "contemporary",
      "zh": "當代與極簡",
-     "count": 523,
+     "count": 524,
      "children": [
       {
        "id": "avant",
@@ -1432,33 +1438,27 @@
      ]
     },
     {
-     "id": "romantic",
-     "zh": "浪漫時期",
-     "count": 516,
-     "children": []
-    },
-    {
      "id": "modern",
      "zh": "20 世紀",
-     "count": 479,
+     "count": 491,
      "children": []
     },
     {
      "id": "opera",
      "zh": "歌劇與聲樂",
-     "count": 255,
+     "count": 256,
      "children": []
     },
     {
      "id": "classical-era",
      "zh": "古典時期",
-     "count": 207,
+     "count": 221,
      "children": []
     },
     {
      "id": "baroque",
      "zh": "巴洛克與早期",
-     "count": 191,
+     "count": 203,
      "children": []
     },
     {

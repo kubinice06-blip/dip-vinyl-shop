@@ -176,7 +176,7 @@
    },
    {
     "text": "莫札特第五號的伴奏同樣是柏林愛樂，1967 年 2 月錄音，由 Schneiderhan 自己兼任指揮。",
-    "src": "https://musicbrainz.org/release/?query=Schneiderhan%20Mozart%205%20Berliner",
+    "src": "https://music.apple.com/tw/album/beethoven-violin-concerto-mozart-violin-concerto-no-5/1452207218",
     "block": "what"
    },
    {
@@ -210,6 +210,490 @@
    "story": "ok",
    "sound": "thin"
   },
-  "notes": "莫札特由獨奏者自己指揮依研究包 MusicBrainz 關係資料（conductor 1967-02 Schneiderhan）與 Apple 演出者欄，src 網址為 MB 查詢頁、未另開原頁，寫作前若要保守可不提。本碟是 1995 年合輯，原版首發年未查到，year.value 留空。聽感僅一家（老派、有內在力量），未收為 sound。試過：src.py、en/de 維基、classicstoday Jochum box 未見談此錄音。"
+  "notes": "莫札特由獨奏者自己指揮依研究包 MusicBrainz 關係資料（conductor 1967-02 Schneiderhan）與 Apple 演出者欄，src 填 Apple 頁（1967-02 與自任指揮是研究包的 MB 資料，未另開 MB 原頁），寫作前若要保守可不提。本碟是 1995 年合輯，原版首發年未查到，year.value 留空。聽感僅一家（老派、有內在力量），未收為 sound。試過：src.py、en/de 維基、classicstoday Jochum box 未見談此錄音。"
+ },
+ {
+  "i": 416,
+  "artist": "Ivry Gitlis",
+  "album": "Tchaikovsky & Sibelius: Violin Concertos",
+  "year": {
+   "value": "",
+   "recorded": "1954（柴可夫斯基）；1955（西貝流士）",
+   "src": "https://en.wikipedia.org/wiki/Ivry_Gitlis"
+  },
+  "facts": [
+   {
+    "text": "柴可夫斯基協奏曲是 1954 年錄的，Heinrich Hollreiser 指揮維也納交響樂團，Vox 廠牌。",
+    "src": "https://en.wikipedia.org/wiki/Ivry_Gitlis",
+    "src2": "https://www.pizzicato.lu/die-sehr-personlichen-interpretationen-des-ivry-gitlis/",
+    "block": "what"
+   },
+   {
+    "text": "西貝流士協奏曲是 1955 年在維也納替 Vox 錄的，Jascha Horenstein 指揮。",
+    "src": "https://www.audaud.com/sibelius-symphony-no-2-violin-concerto-ivry-gitlis-violin-vienna-symphony-orchestra-orchestre-radio-national-de-france-jascha-horenstein-pristine-review-by-gary-lemco/",
+    "block": "what"
+   },
+   {
+    "text": "Ivry Gitlis 1922 年生於海法，11 歲到巴黎學琴，老師包括 Thibaud、Enescu 與 Carl Flesch。",
+    "src": "https://stringsmagazine.com/essential-historical-recordings-ivry-gitlis/",
+    "src2": "https://en.wikipedia.org/wiki/Ivry_Gitlis",
+    "block": "story"
+   },
+   {
+    "text": "錄這兩首時他三十出頭：1951 年在巴黎首次登台，1954 年錄的 Berg 協奏曲拿下 Grand Prix du Disque。",
+    "src": "https://stringsmagazine.com/essential-historical-recordings-ivry-gitlis/",
+    "src2": "https://en.wikipedia.org/wiki/Ivry_Gitlis",
+    "block": "story"
+   },
+   {
+    "text": "二戰期間他曾在倫敦的軍火工廠做工。",
+    "src": "https://stringsmagazine.com/essential-historical-recordings-ivry-gitlis/",
+    "block": "story"
+   },
+   {
+    "text": "他的節奏自由、抖音很濃很快，個人風格一聽就認得出來。",
+    "src": "https://stringsmagazine.com/essential-historical-recordings-ivry-gitlis/",
+    "src2": "https://www.pizzicato.lu/die-sehr-personlichen-interpretationen-des-ivry-gitlis/",
+    "block": "sound"
+   },
+   {
+    "text": "Pizzicato 樂評認為他的柴可夫斯基句法和彈性速度很不尋常，末樂章的作派要習慣，但那股隨興很能帶動人。",
+    "src": "https://www.pizzicato.lu/die-sehr-personlichen-interpretationen-des-ivry-gitlis/",
+    "block": "sound"
+   },
+   {
+    "text": "西貝流士這一版更敢冒險，強度常讓人吃驚。",
+    "src": "https://www.audaud.com/sibelius-symphony-no-2-violin-concerto-ivry-gitlis-violin-vienna-symphony-orchestra-orchestre-radio-national-de-france-jascha-horenstein-pristine-review-by-gary-lemco/",
+    "block": "sound"
+   },
+   {
+    "text": "Gitlis 2020 年 12 月在巴黎去世，享年 98 歲。",
+    "src": "https://en.wikipedia.org/wiki/Ivry_Gitlis",
+    "src2": "https://stringsmagazine.com/essential-historical-recordings-ivry-gitlis/",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Audaud 評 Pristine 復刻的西貝流士給五星，稱可與 Heifetz、Neveu、Oistrakh 等名版抗衡",
+    "src": "https://www.audaud.com/sibelius-symphony-no-2-violin-concerto-ivry-gitlis-violin-vienna-symphony-orchestra-orchestre-radio-national-de-france-jascha-horenstein-pristine-review-by-gary-lemco/"
+   },
+   {
+    "text": "同期 Berg 協奏曲錄音獲 1954 年 Grand Prix du Disque（非本張）",
+    "src": "https://stringsmagazine.com/essential-historical-recordings-ivry-gitlis/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "Apple 標的樂團 Pro Musica Symphony, Vienna 即 Vox 的掛名；Pizzicato／Pristine 樂評寫作 Vienna Symphony。Apple ℗2022 Artemisia 是再版。首發年未查到。"
+ },
+ {
+  "i": 417,
+  "artist": "Johanna Martzy",
+  "album": "Bach: Sonatas & Partitas for Solo Violin",
+  "year": {
+   "value": "",
+   "recorded": "1954-05 至 1955-05",
+   "src": "https://www.audaud.com/bach-sonatas-partitas-for-violin-johanna-martzy-violin-pristine-audio/"
+  },
+  "facts": [
+   {
+    "text": "Johanna Martzy 的巴哈無伴奏全集是 1954 年 5 月到 1955 年 5 月替 EMI 錄的。",
+    "src": "https://www.audaud.com/bach-sonatas-partitas-for-violin-johanna-martzy-violin-pristine-audio/",
+    "src2": "https://www.classicstoday.com/review/review-16066/",
+    "block": "what"
+   },
+   {
+    "text": "製作人是 EMI 的傳奇人物 Walter Legge。",
+    "src": "https://www.audaud.com/johanna-martzy-violin-works-of-bach-handel-vivaldi-kreisler-falla-ravel-dvorak-brahms-others-audite-2-cds/",
+    "block": "what"
+   },
+   {
+    "text": "Martzy 1924 年生於 Timișoara，1947 年拿下日內瓦大賽後展開國際生涯，錄這套時大約三十歲。",
+    "src": "https://en.wikipedia.org/wiki/Johanna_Martzy",
+    "src2": "https://www.audaud.com/johanna-martzy-violin-works-of-bach-handel-vivaldi-kreisler-falla-ravel-dvorak-brahms-others-audite-2-cds/",
+    "block": "story"
+   },
+   {
+    "text": "她和 EMI 的合作沒能延續到 1950 年代之後；Audaud 樂評歸因於 Legge 不受歡迎的殷勤。",
+    "src": "https://www.audaud.com/bach-sonatas-partitas-for-violin-johanna-martzy-violin-pristine-audio/",
+    "block": "story"
+   },
+   {
+    "text": "到 1950 年代末，她至少在北美的名氣下滑，但仍在南美、澳洲、英國等地巡演，之後逐漸減少。",
+    "src": "https://en.wikipedia.org/wiki/Johanna_Martzy",
+    "block": "story"
+   },
+   {
+    "text": "她偏好慢速度，靠厚實的琴音（低弦尤其飽滿）、細膩的強弱變化和有表情的抖音撐住。",
+    "src": "https://www.classicstoday.com/review/review-16066/",
+    "src2": "https://www.audaud.com/bach-sonatas-partitas-for-violin-johanna-martzy-violin-pristine-audio/",
+    "block": "sound"
+   },
+   {
+    "text": "安靜內省的段落，像 D 小調夏康舞曲中段的大調部分和 A 小調的行板，她拉得屏息而專注。",
+    "src": "https://www.classicstoday.com/review/review-16066/",
+    "block": "sound"
+   },
+   {
+    "text": "快速樂章則有樂評覺得偏方正、平淡。",
+    "src": "https://www.classicstoday.com/review/review-16066/",
+    "block": "sound"
+   },
+   {
+    "text": "這套 EMI 原版 LP 多年在絕版唱片市場上叫價極高。",
+    "src": "https://www.classicstoday.com/review/review-16066/",
+    "src2": "https://arkivmusic.com/products/beethoven-brahms-dvorak-mendelssohn-mozart-schubert-violin-concertos-sonatas-881488220803",
+    "block": "after"
+   },
+   {
+    "text": "Martzy 1979 年去世，年僅 54 歲。",
+    "src": "https://en.wikipedia.org/wiki/Johanna_Martzy",
+    "src2": "https://arkivmusic.com/products/beethoven-brahms-dvorak-mendelssohn-mozart-schubert-violin-concertos-sonatas-881488220803",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Audaud 評 Pristine 復刻版給五星",
+    "src": "https://www.audaud.com/bach-sonatas-partitas-for-violin-johanna-martzy-violin-pristine-audio/"
+   },
+   {
+    "text": "原版 LP 長年高價、收藏圈崇拜（cult）",
+    "src": "https://www.classicstoday.com/review/review-16066/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "淡出原因各說不一：Audaud 歸因 Legge，維基未給原因。arkiv 那段是廠牌文案，僅用於原版高價與卒年的佐證。首發年未查到（約 1955）。"
+ },
+ {
+  "i": 418,
+  "artist": "Viktoria Mullova",
+  "album": "Vivaldi: 5 Violin Concertos",
+  "year": {
+   "value": "2005",
+   "recorded": "2004-06",
+   "src": "https://www.audaud.com/vivaldi-five-violin-concertos-concerto-in-c-rv-187-concerto-in-d-rv-234-linquietude-concerto-in-b-minor-for-4-violins-and-cello-concerto-in-d-il-grosso-mogu/"
+  },
+  "facts": [
+   {
+    "text": "2004 年 6 月錄音，Mullova 和 Giovanni Antonini 指揮的古樂團 Il Giardino Armonico 合作五首韋瓦第協奏曲。",
+    "src": "https://www.audaud.com/vivaldi-five-violin-concertos-concerto-in-c-rv-187-concerto-in-d-rv-234-linquietude-concerto-in-b-minor-for-4-violins-and-cello-concerto-in-d-il-grosso-mogu/",
+    "block": "what"
+   },
+   {
+    "text": "這是 Onyx 廠牌的早期出品（編號 4001），樂評稱之為她的新廠牌。",
+    "src": "https://www.audaud.com/vivaldi-five-violin-concertos-concerto-in-c-rv-187-concerto-in-d-rv-234-linquietude-concerto-in-b-minor-for-4-violins-and-cello-concerto-in-d-il-grosso-mogu/",
+    "src2": "https://www.classicstoday.com/review/review-12044/",
+    "block": "what"
+   },
+   {
+    "text": "她用一把 Julius Falk 史特拉迪瓦里琴，裝羊腸弦、配巴洛克弓。",
+    "src": "https://www.audaud.com/vivaldi-five-violin-concertos-concerto-in-c-rv-187-concerto-in-d-rv-234-linquietude-concerto-in-b-minor-for-4-violins-and-cello-concerto-in-d-il-grosso-mogu/",
+    "block": "what"
+   },
+   {
+    "text": "B 小調四把小提琴協奏曲原收在《L'Estro Armonico》裡，巴哈後來改編成四台大鍵琴的協奏曲。",
+    "src": "https://www.audaud.com/vivaldi-five-violin-concertos-concerto-in-c-rv-187-concerto-in-d-rv-234-linquietude-concerto-in-b-minor-for-4-violins-and-cello-concerto-in-d-il-grosso-mogu/",
+    "src2": "https://www.classicstoday.com/review/review-12044/",
+    "block": "what"
+   },
+   {
+    "text": "Mullova 1980 年贏得西貝流士大賽、1982 年在柴可夫斯基大賽得金牌；1983 年在芬蘭巡演時離開旅館、由記者開車送到瑞典，投奔西方。",
+    "src": "https://en.wikipedia.org/wiki/Viktoria_Mullova",
+    "block": "story"
+   },
+   {
+    "text": "Il Giardino Armonico 以火力全開的拉法出名，這次和她合作收斂了粗獷，興奮感沒有減少。",
+    "src": "https://www.classicstoday.com/review/review-12044/",
+    "block": "sound"
+   },
+   {
+    "text": "她的琴音圓滑柔韌，和樂團開場粗勁的合奏形成很大的對比。",
+    "src": "https://www.classicstoday.com/review/review-12044/",
+    "block": "sound"
+   },
+   {
+    "text": "整張拉得活潑有勁，和聲與巧思兼顧，錄音也好。",
+    "src": "https://www.audaud.com/vivaldi-five-violin-concertos-concerto-in-c-rv-187-concerto-in-d-rv-234-linquietude-concerto-in-b-minor-for-4-violins-and-cello-concerto-in-d-il-grosso-mogu/",
+    "src2": "https://www.classicstoday.com/review/review-12044/",
+    "block": "sound"
+   },
+   {
+    "text": "Classics Today 樂評說這套曲目為連續聆聽而設計，五首都不像《四季》那樣被演到爛。",
+    "src": "https://www.classicstoday.com/review/review-12044/",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Classics Today 盛讚 'stunning program'、音效出色",
+    "src": "https://www.classicstoday.com/review/review-12044/"
+   },
+   {
+    "text": "Audaud 給四星",
+    "src": "https://www.audaud.com/vivaldi-five-violin-concertos-concerto-in-c-rv-187-concerto-in-d-rv-234-linquietude-concerto-in-b-minor-for-4-violins-and-cello-concerto-in-d-il-grosso-mogu/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "Diapason d'or 未查到本張得獎（en 維基只列 1995 年 Brahms/Archduke 三重奏得獎），不收。叛逃故事只有 en 維基一個來源（de 維基 404）。首發 2005-09-13（MusicBrainz）。「自己的廠牌」僅樂評說 her new label，不宜寫成她創辦。"
+ },
+ {
+  "i": 419,
+  "artist": "Leonidas Kavakos",
+  "album": "Sibelius: Violin Concerto (original & final versions)",
+  "year": {
+   "value": "1991",
+   "recorded": "1990-11、1991-01",
+   "src": "https://en.wikipedia.org/wiki/Violin_Concerto_(Sibelius)"
+  },
+  "facts": [
+   {
+    "text": "這張把西貝流士小提琴協奏曲的 1904 年原版和通行的修訂版放在一起，由 Kavakos 獨奏、Osmo Vänskä 指揮 Lahti 交響樂團。",
+    "src": "https://en.wikipedia.org/wiki/Violin_Concerto_(Sibelius)",
+    "src2": "https://en.wikipedia.org/wiki/Leonidas_Kavakos",
+    "block": "what"
+   },
+   {
+    "text": "1991 年 1 月 BIS 發行的這個版本是原版的首次商業錄音。",
+    "src": "https://en.wikipedia.org/wiki/Violin_Concerto_(Sibelius)",
+    "block": "what"
+   },
+   {
+    "text": "西貝流士家屬只偶爾准許少數樂團與獨奏家公開演出原版。",
+    "src": "https://en.wikipedia.org/wiki/Violin_Concerto_(Sibelius)",
+    "block": "story"
+   },
+   {
+    "text": "原版 1904 年 2 月首演由作曲家指揮，獨奏是 Victor Nováček，結果很失敗。",
+    "src": "https://en.wikipedia.org/wiki/Violin_Concerto_(Sibelius)",
+    "block": "story"
+   },
+   {
+    "text": "西貝流士扣下原版大幅修改，1905 年的修訂版由 Richard Strauss 指揮首演。",
+    "src": "https://en.wikipedia.org/wiki/Violin_Concerto_(Sibelius)",
+    "block": "story"
+   },
+   {
+    "text": "原版有記錄的首次公開演出是 1990 年 9 月，由 Manfred Gräsbeck 與同一支樂團和指揮。",
+    "src": "https://en.wikipedia.org/wiki/Violin_Concerto_(Sibelius)",
+    "block": "story"
+   },
+   {
+    "text": "Kavakos 1967 年生於雅典，1985 年贏得西貝流士大賽、1988 年贏得帕格尼尼大賽，錄這張時二十出頭。",
+    "src": "https://en.wikipedia.org/wiki/Leonidas_Kavakos",
+    "block": "story"
+   },
+   {
+    "text": "這張拿下 1991 年 Gramophone 年度協奏曲獎。",
+    "src": "https://en.wikipedia.org/wiki/Leonidas_Kavakos",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "1991 年 Gramophone Concerto of the Year Award",
+    "src": "https://en.wikipedia.org/wiki/Leonidas_Kavakos"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "聽感：研究包與 src.py 均無本錄音樂評（Kavakos 的其他唱片不收），sound 為 none。試過：src.py 研究包、en 維基兩條。「家屬特准」只有維基一源。MusicBrainz 首發 1991-02、維基寫 1991-01 BIS 發行。"
+ },
+ {
+  "i": 420,
+  "artist": "Sayaka Shoji 庄司紗矢香",
+  "album": "Tchaikovsky & Mendelssohn: Violin Concertos",
+  "year": {
+   "value": "",
+   "recorded": "年份各來源不一（見 notes）",
+   "src": "https://en.wikipedia.org/wiki/Sayaka_Shoji"
+  },
+  "facts": [
+   {
+    "text": "庄司紗矢香獨奏，Myung-Whun Chung 指揮法國廣播愛樂，收柴可夫斯基與孟德爾頌兩首小提琴協奏曲，Deutsche Grammophon 出版。",
+    "src": "https://en.wikipedia.org/wiki/Sayaka_Shoji",
+    "src2": "https://ja.wikipedia.org/wiki/%E5%BA%84%E5%8F%B8%E7%B4%97%E7%9F%A2%E9%A6%99",
+    "block": "what"
+   },
+   {
+    "text": "庄司 1983 年生於東京，幼年在義大利度過，約五歲回日本後開始學小提琴。",
+    "src": "https://en.wikipedia.org/wiki/Sayaka_Shoji",
+    "block": "story"
+   },
+   {
+    "text": "1999 年她在熱那亞的帕格尼尼大賽奪冠，是該賽史上最年輕、也是第一位日本籍的得主。",
+    "src": "https://en.wikipedia.org/wiki/Sayaka_Shoji",
+    "src2": "https://ja.wikipedia.org/wiki/%E5%BA%84%E5%8F%B8%E7%B4%97%E7%9F%A2%E9%A6%99",
+    "block": "story"
+   },
+   {
+    "text": "帕格尼尼大賽隔年（2000 年）她和 Deutsche Grammophon 簽下專屬合約。",
+    "src": "https://ja.wikipedia.org/wiki/%E5%BA%84%E5%8F%B8%E7%B4%97%E7%9F%A2%E9%A6%99",
+    "block": "story"
+   },
+   {
+    "text": "錄這張時她二十出頭，已是得獎出身的 DG 簽約演奏家。",
+    "src": "https://en.wikipedia.org/wiki/Sayaka_Shoji",
+    "src2": "https://ja.wikipedia.org/wiki/%E5%BA%84%E5%8F%B8%E7%B4%97%E7%9F%A2%E9%A6%99",
+    "block": "story"
+   },
+   {
+    "text": "2005 年她曾與 Chung Myung-whun 指揮的東京愛樂在亞洲巡演。",
+    "src": "https://ja.wikipedia.org/wiki/%E5%BA%84%E5%8F%B8%E7%B4%97%E7%9F%A2%E9%A6%99",
+    "block": "story"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "thin",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "⚠ 錄音年份對不上：派工寫 2005 年錄；en 維基寫 2003 年的盤；ja 維基條目列 2006-03-29（發行日）；Apple ℗2006。首發年留空，建議主線定（多半 2006 發行，未能打開 DG 本張頁面確認，猜到的 DG 網址是別張專輯）。聽感與份量：沒有。試過：研究包三篇（皆他場音樂會，不能用）、src.py 兩組、en/ja 維基、DG 頁（錯專輯）、UM 日本（404）、MusicBrainz（忙線）。"
+ },
+ {
+  "i": 421,
+  "artist": "Takako Nishizaki 西崎崇子",
+  "album": "The Butterfly Lovers Violin Concerto",
+  "year": {
+   "value": "",
+   "recorded": "錄音年月未查到（Apple ℗1991）",
+   "src": "https://www.classicstoday.com/review/review-10659/"
+  },
+  "facts": [
+   {
+    "text": "西崎崇子獨奏，Kenneth Jean 指揮捷克斯洛伐克廣播交響樂團，Marco Polo 廠牌。",
+    "src": "https://music.apple.com/tw/album/butterfly-lovers-violin-concerto/19404091",
+    "block": "what"
+   },
+   {
+    "text": "《梁祝》小提琴協奏曲是何占豪與陳鋼 1959 年在上海音樂學院求學時寫的，同年 5 月由俞麗拿首演。",
+    "src": "https://en.wikipedia.org/wiki/Butterfly_Lovers%27_Violin_Concerto",
+    "block": "story"
+   },
+   {
+    "text": "曲子模仿二胡、琵琶等中國樂器的演奏手法，取材中國戲曲。",
+    "src": "https://en.wikipedia.org/wiki/Butterfly_Lovers%27_Violin_Concerto",
+    "src2": "https://www.audaud.com/november-2004-pt-2-of-2/",
+    "block": "what"
+   },
+   {
+    "text": "這首曲子在文化大革命期間遭禁，1978 年才在「上海之春」重新演出。",
+    "src": "https://en.wikipedia.org/wiki/Butterfly_Lovers%27_Violin_Concerto",
+    "block": "story"
+   },
+   {
+    "text": "西崎 1944 年生於名古屋，是第一個修完鈴木教學法課程的學生，後來赴美在耶魯與 Juilliard 深造。",
+    "src": "https://en.wikipedia.org/wiki/Takako_Nishizaki",
+    "block": "story"
+   },
+   {
+    "text": "她 1974 年和 Naxos 創辦人 Klaus Heymann 結婚。",
+    "src": "https://www.pizzicato.lu/klaus-heymann-zum-80-geburtstag-die-kompletten-pizzicato-interviews/",
+    "src2": "https://en.wikipedia.org/wiki/Takako_Nishizaki",
+    "block": "story"
+   },
+   {
+    "text": "西崎是把《梁祝》推廣出去的重要人物，前後錄過好幾次；到 2004 年的 Naxos 版已是第七次。",
+    "src": "https://www.audaud.com/november-2004-pt-2-of-2/",
+    "src2": "https://www.classicstoday.com/review/review-10659/",
+    "block": "story"
+   },
+   {
+    "text": "她歷次《梁祝》錄音合計賣出數百萬張。",
+    "src": "https://www.classicstoday.com/review/review-10659/",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Classics Today 樂評讚的是 2004 年 Naxos 版（非本張）；本張沒有查到",
+    "src": "https://www.classicstoday.com/review/review-10659/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "⚠ 本張是哪一次錄音無法確定（第幾次、錄音年月查不到）。樂評都在講 2004 年 Judd／紐西蘭版，聽感一律不收。首發年：研究包 MusicBrainz 為 1992-10-26，Apple ℗1991，故留空。「數百萬張」是跨多版本合計。what 第一條 src 為 Apple 頁（研究包身分資料），未另讀。試過：src.py、en/ja 維基（皆無本張）、MB、arkiv。"
+ },
+ {
+  "i": 422,
+  "artist": "Clara-Jumi Kang 姜珠美",
+  "album": "Modern Solo",
+  "year": {
+   "value": "2011",
+   "recorded": "",
+   "src": "https://en.wikipedia.org/wiki/Clara-Jumi_Kang"
+  },
+  "facts": [
+   {
+    "text": "《Modern Solo》是姜珠美的第一張獨奏專輯，2011 年發行，整張是沒有伴奏的小提琴獨奏。",
+    "src": "https://en.wikipedia.org/wiki/Clara-Jumi_Kang",
+    "src2": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EB%9D%BC_%EC%A3%BC%EB%AF%B8_%EA%B0%95",
+    "block": "what"
+   },
+   {
+    "text": "曲目圍著 Ysaÿe 的無伴奏奏鳴曲、Ernst 的炫技改編曲與 Kreisler 等展開。",
+    "src": "https://music.apple.com/tw/album/modern-solo/1452598219",
+    "block": "what"
+   },
+   {
+    "text": "姜珠美 1987 年生於德國 Mannheim，父母都是韓國聲樂家（歌劇歌手）。",
+    "src": "https://en.wikipedia.org/wiki/Clara-Jumi_Kang",
+    "block": "story"
+   },
+   {
+    "text": "她 3 歲開始拉琴，6 歲就被德國《Die Zeit》放上封面稱作神童，7 歲拿全額獎學金進 Juilliard。",
+    "src": "https://en.wikipedia.org/wiki/Clara-Jumi_Kang",
+    "block": "story"
+   },
+   {
+    "text": "11 歲時手部受重傷，好幾年無法拉琴。",
+    "src": "https://en.wikipedia.org/wiki/Clara-Jumi_Kang",
+    "block": "story"
+   },
+   {
+    "text": "2010 年她接連拿下仙台國際音樂大賽與印第安納波利斯國際小提琴大賽冠軍。",
+    "src": "https://en.wikipedia.org/wiki/Clara-Jumi_Kang",
+    "src2": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EB%9D%BC_%EC%A3%BC%EB%AF%B8_%EA%B0%95",
+    "block": "story"
+   },
+   {
+    "text": "這張出版時她二十三四歲，是兩個大賽冠軍到手後的次年。",
+    "src": "https://en.wikipedia.org/wiki/Clara-Jumi_Kang",
+    "src2": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EB%9D%BC_%EC%A3%BC%EB%AF%B8_%EA%B0%95",
+    "block": "story"
+   },
+   {
+    "text": "2015 年她在柴可夫斯基大賽拿到第四名。",
+    "src": "https://en.wikipedia.org/wiki/Clara-Jumi_Kang",
+    "src2": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EB%9D%BC_%EC%A3%BC%EB%AF%B8_%EA%B0%95",
+    "block": "after"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "聽感與本張樂評：沒有（研究包各篇皆他人唱片）。份量：沒有。en 維基寫 Decca 發行，Apple 標 Universal Music (Korea)。曲目作曲家僅依 Apple 身分資料。試過：src.py 研究包、en/ko 維基。"
  }
 ]
