@@ -3,6 +3,7 @@
 // 頁面只要做兩件事：
 //   1. 載入本檔（<script src="dip-artist-intro.js?v=N"></script>）
 //   2. 在顯示藝人名的元素上加 data-artist-intro="<卡池藝人欄原字>"
+//      古典卡另加 data-intro-role="演出者"／"作曲家"（小視窗標題寫是誰的介紹）、data-intro-name（視窗裡的名字，例：貝多芬 Ludwig van Beethoven）
 // 其餘（樣式、視窗 DOM、關閉、Esc、捲動鎖）全由本檔處理。
 // 要接手機的「上一頁」就給 DipArtistIntro.onOpen／onClose（首頁有接：開一次記一步，按上一頁是關掉它）。
 //
@@ -102,10 +103,11 @@
     return overlay;
   }
   function isOpen() { return !!overlay && overlay.classList.contains('open'); }
-  async function open(key, fallbackName) {
+  async function open(key, fallbackName, { role = '', name = '' } = {}) {
     const ov = ensureOverlay();
     const my = ++token;
-    ov.querySelector('.artist-intro-name').textContent = fallbackName || '';
+    ov.querySelector('.artist-intro-label').textContent = `${role || '藝人'}介紹`;
+    ov.querySelector('.artist-intro-name').textContent = name || fallbackName || '';
     ov.querySelector('.artist-intro-text').textContent = '載入介紹…';
     ov.querySelector('.artist-intro-text').scrollTop = 0;
     if (!isOpen()) {
@@ -123,7 +125,7 @@
     }
     const entry = await lookup(key);
     if (my !== token || !isOpen()) return;
-    ov.querySelector('.artist-intro-name').textContent = (entry && entry.name) || fallbackName || '';
+    ov.querySelector('.artist-intro-name').textContent = name || (entry && entry.name) || fallbackName || '';
     ov.querySelector('.artist-intro-text').textContent = (entry && entry.intro) || '（暫無介紹）';
   }
   function close() {
@@ -159,7 +161,7 @@
     btn.className = 'artist-intro-btn';
     btn.dataset.artistKey = key;
     btn.setAttribute('aria-haspopup', 'dialog');
-    btn.setAttribute('aria-label', `藝人介紹：${entry.name}`);
+    btn.setAttribute('aria-label', `${el.dataset.introRole || '藝人'}介紹：${el.dataset.introName || entry.name}`);
     btn.textContent = label;
     el.textContent = '';
     el.appendChild(btn);
@@ -175,7 +177,8 @@
     if (!btn) return;
     e.preventDefault();
     e.stopPropagation();   // 不要讓外層（卡片、結果頁）把這次點擊當成自己的
-    void open(btn.dataset.artistKey, btn.textContent.trim());
+    const from = btn.closest('[data-artist-intro]')?.dataset || {};
+    void open(btn.dataset.artistKey, btn.textContent.trim(), { role: from.introRole, name: from.introName });
   }, true);
 
   const mo = new MutationObserver(list => {

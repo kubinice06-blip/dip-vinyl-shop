@@ -36,6 +36,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (r[5]?.[0] !== 'classical') continue;
     if (!r[7] && lead(r[1]).some(n => canon.has(n) && canon.get(n) !== r[0] && !list.find(c => c.name === canon.get(n))?.full.includes(r[0]))) errs.push(`漏填作曲家：${r[0]}《${r[1]}》`);
     const self = list.find(c => c.full === r[0] || c.name === r[0]);
+    if (canon.has(r[0])) used.add(canon.get(r[0]));      // 自己掛名的作曲家也要寫進 json：卡片上才標得出「作曲：」
     if (self && !self.self && ERAS.indexOf(self.era) < 3) errs.push(`作曲家當藝人掛名（藝人欄要放演奏者）：${r[0]}《${r[1]}》`);
   }
   const unused = list.filter(c => !used.has(c.name)).map(c => c.name);
