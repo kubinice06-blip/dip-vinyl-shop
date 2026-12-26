@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 11 批（弦樂與室內樂名家 38 張）上架、ar-d-955 演出者介紹 40 位
+
+接第 10 批，同一個工作階段。小提琴有 Elman、Enescu、Schneiderhan、Gitlis、Martzy、Mullova、Kavakos、庄司紗矢香、西崎崇子、姜珠美、Faust、Jansen、Garrett、呂思清，台灣的黃俊文、魏靖儀、林品任；大提琴有 Navarra、Tortelier、Bylsma、Gutman、Heinrich Schiff、Gabetta、Kanneh-Mason、李垂誼、歐陽娜娜；室內樂有 Hollywood、Végh、Janáček、Melos＋Rostropovich、Fitzwilliam、Tokyo、Lindsay、Artemis、Ébène、上海四重奏，再加柏林愛樂十二把大提琴與 Philip Jones 銅管重奏團。
+
+- 稀有度：普通 20／稀有 7／獨特 6／史詩 5；經典 2／3／4／5＝9／13／13／3；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核；年份與不寫的事見 `rulings.md`「第 11 批」。438 名單寫錯曲目（舒伯特其實是荀白克的《佩利亞斯與梅麗桑》），盤名、作曲家、試聽一起改。
+- 演出者介紹 ar-d-955（第 12 批歌手與合唱團 40 位）先上線，站上共 11,324 位；歐陽娜娜篇改一個字。這批 38 張的演出者介紹已隨第 10 批上線。
+- `run/qa.mjs` 修掉中文名作曲家的誤報。`run/02-cards.py` 不要重跑（會蓋回舊的唱片編號）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b11.json`、`seed_cards.json`、`data/composers.json`、`data/apple-audio-*.json`、`data/artist-intros/*`、`desc-tools/batches/artist/*`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 38 筆與 KV 86 鍵回讀一致、`--published` 0 error、情緒錨點 104/104、`qa-artist.mjs out ar-d-955` 0 處。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 10 批（鋼琴與鍵盤名家 43 張）上架、ar-d-954 演出者介紹 33 位
 
 接第 9 批，同一個工作階段。老一輩的 Paderewski、Marguerite Long、Horszowski、Perlemuter、Nikolayeva，中生代的 Goode、Moravec、Kovacevich、Watts、Bunin、Berezovsky，《Shine》電影原聲，新一代的張昊辰、陳薩、劉曉禹、反田恭平、藤田真央、角野隼斗、小林愛實、孫烈音，台灣的陳瑞斌、嚴俊傑，大鍵琴的 Malcolm、Esfahani、Rondeau，管風琴的史懷哲、Hurford、Latry、Cameron Carpenter，Galliano 的手風琴巴哈，Katsaris 的李斯特改編貝多芬交響曲全集等。

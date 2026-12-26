@@ -12,7 +12,7 @@ for(const g of process.argv.slice(2)){const D=J(H+`write/${g}.json`);for(const x
  const h=(d.match(/^.*?[。？！]/)||[''])[0],w=[...h].reduce((a,q)=>a+(q.charCodeAt(0)<128?.5:1),0);if(w>50)e.push('鉤子加權 '+w);if(/^這張|^在這/.test(d))e.push('開頭');
  const k=[...d].slice(0,4).join('');if(heads.has(k))e.push('開頭同 '+heads.get(k));heads.set(k,x.i);
  const S=new Set(x.sources||[]);if(S.size<2)e.push('來源不到兩個');const ok=new Set((r?.facts||[]).flatMap(f=>[f.src,f.src2]).concat(r?.year?.src,(r?.stature||[]).map(s=>s.src)).filter(Boolean));for(const u of S)if(!ok.has(u))e.push('來源不在研究稿：'+u.slice(0,60));
- for(const q of c?.comp||[]){const last=q.split(' ').pop();if(new RegExp('(^|[^A-Za-zÀ-ž])'+last.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^A-Za-zÀ-ž]|$)').test(p)&&!c.artist.includes(last))e.push(`作曲家寫了原文：${last}→${NAME[q]||'？'}`)}
+ for(const q of c?.comp||[]){const last=q.split(' ').pop();if(NAME[q]!==last&&new RegExp('(^|[^A-Za-zÀ-ž])'+last.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^A-Za-zÀ-ž]|$)').test(p)&&!c.artist.includes(last))e.push(`作曲家寫了原文：${last}→${NAME[q]||'？'}`)}
  const yrs=[...p.matchAll(/(?<!\d)(1[0-9]{3}|20\d\d)(?!\d)/g)].map(m=>m[0]);const src=JSON.stringify(r||'')+c?.c;for(const y of yrs)if(!src.includes(y))e.push('年份研究稿沒有：'+y);if(yrs.length>4)e.push('年份 '+yrs.length+' 個');
  if(e.length){n+=e.length;console.log(x.i,x.artist,'→',e.join('；'))}}console.log(g,D.length,'張')}
 console.log('共',n,'處');
