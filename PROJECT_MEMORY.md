@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 1 批（管弦樂名曲 44 張）上架，獨奏會卡補作曲家欄 78 張
+
+店主：「全補上 用補充卡池skill」＋「線上目前好像還沒把演奏者 作曲家 分開介紹」。548 張分 14 批，在同一個工作階段接著跑。
+
+- **第 1 批 44 張**：卡農、藍色多瑙河、1812、天方夜譚以外的管弦樂小品名曲、皮爾金、芬蘭頌、藍色狂想曲、春節組曲等。封面逐張目視、三軸照 §0.7 人工評、簡介兩支寫作＋主線審稿、試聽換成最多人聽的那首。人工身分 2 張（Paray《安塔爾》、李煥之《春節組曲》），其餘釘 release-group。
+- **獨奏會／選輯卡作曲家欄**：108 張空的補了 78 張，新加 35 位作曲家（`data/composers.txt`）。連帶 61 張卡從「現代」移到正確時期（例：Gould《10 Intermezzi》巴洛克→浪漫、Ólafsson《郭德堡》現代→巴洛克）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`（`run/` 工具、`rulings.md`、`recital/`）、`onboarding-manifest-classical-canon-b01.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 44 筆與 KV 89 鍵回讀一致、`--published` 0 error、作曲家表檢查 0 問題、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜心情選歌試玩頁改成可以直接改字
 
 - 店主：「讓我能直接改題目 然後開另一個分頁讓我能改內文 我內文改一部分後 比照我改的方式重寫 現在ai味很重」。試玩頁分成「玩／改題目／改內文」三頁，打字就存，玩的那頁跟著換。

@@ -16,7 +16,7 @@ import fs from 'node:fs'
 
 const batch = process.argv[2]
 if (!batch) { console.error('用法: node artist-wiki.mjs <批名>'); process.exit(1) }
-const UA = 'dip-vinyl-shop/1.0 ( https://github.com/kubinice06-blip/dip-vinyl-shop )'
+const UA = 'dip-vinyl-shop/1.0 (+https://dipvinyl.tw)'
 const LOCAL = { zh: 'zh', ja: 'ja', ko: 'ko', cyr: 'ru' }
 const KEEP = /early|life|background|biograph|career|style|music|legacy|influence|death|personal|honou?r|award|生平|經歷|经历|早年|風格|风格|音樂|音乐|影響|影响|評價|评价|逝世|死去|来歴|経歴|人物|音楽|評価|作風|생애|경력|음악|평가|биограф|творч|жизн|карьер|стиль|наслед|смерть/i
 const DROP = /discograph|album|single|filmograph|see also|reference|external|further|note|bibliograph|作品|唱片|專輯|专辑|ディスコ|参考|脚注|외부|참고|음반|дискограф|литератур|ссылк|примечан/i
@@ -24,12 +24,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms))
 
 async function api(host, params) {
   const u = `https://${host}/w/api.php?` + new URLSearchParams({ format: 'json', formatversion: '2', ...params })
-  for (let i = 0; i < 3; i++) {
+  await sleep(250)
+  for (let i = 0; i < 6; i++) {
+    let wait = 1000 * (i + 1)
     try {
       const r = await fetch(u, { headers: { 'User-Agent': UA } })
       if (r.ok) return await r.json()
+      // 限速（429）要照它給的秒數等；以前等三次就放棄，會把有條目的人記成「查無維基」（2026-12-26）
+      if (r.status === 429 || r.status === 503) wait = Math.max(5000 * (i + 1), 1000 * (+r.headers.get('retry-after') || 0))
     } catch {}
-    await sleep(1000 * (i + 1))
+    await sleep(wait)
   }
   return null
 }
@@ -69,7 +73,11 @@ const LOCAL_JAZZ = { ru: 'джаз', ja: 'ジャズ', zh: '爵士', ko: '재즈'
 const KANA = /[\u3040-\u30ff]/
 // 編制尾巴（トリオ、クァルテット、「とサウンド・リミテッド」⋯）：C 級以團長為主詞，查團長本人
 // 「A & B」「A & the X」：兩人合名各查一次，樂團名義查領隊
-const variants = name => [...new Set([name, name.replace(/^the\s+/i, ''), ...name.split(/\s+(?:&|and)\s+/i).filter(v => !/^the\s/i.test(v)), name.replace(/\s*(トリオ|クァルテット|カルテット|クインテット|セクステット|セプテット|オクテット|オーケストラ|と.+|trio|quartet|quintet|sextet|orchestra)$/i, '')])].filter(Boolean)
+// 「Latin 中文」並列的古典掛名：兩種文字各查一次；三人以上掛名用逗號隔開（2026-12-26）
+const HAN = /[\u3040-\u30ff\u3400-\u9fff][\u3040-\u30ff\u3400-\u9fff・]*/
+const scripts = name => HAN.test(name) && /[a-z]/i.test(name) ? [name.match(HAN)[0], name.replace(HAN, '').trim()] : []
+const people = name => name.split(/\s*(?:&|,|\sand\s)\s*/i).map(v => v.trim()).filter(v => v && !/^others$/i.test(v))
+const variants = name => [...new Set([name, ...scripts(name), ...(name.includes(',') ? people(name) : []), name.replace(/^the\s+/i, ''), ...name.split(/\s+(?:&|and)\s+/i).filter(v => !/^the\s/i.test(v)), name.replace(/\s*(トリオ|クァルテット|カルテット|クインテット|セクステット|セプテット|オクテット|オーケストラ|と.+|trio|quartet|quintet|sextet|orchestra)$/i, '')])].filter(Boolean)
 const toks = s => new Set(norm(s).split(' ').filter(Boolean))
 const NONPERSON = /\((.*\b)?(album|song|single|ep|film|soundtrack)\)$|greatest hits|discography|\bbest of\b/i
 // exact：標題（去括號）與名字字詞完全相同；tokens：名字的字詞全在標題裡（俄文維基「姓, 名 父名」）；CJK 無空格時看包含
@@ -154,6 +162,14 @@ for (const x of bank) {
   rec.en = strip(en)
   if (local) rec.local = { lang: local.lang, ...strip(local) }
   rec.wikidata = await wikidata(en?.qid || local?.qid)
+  // 合掛名：每一位（團）各抓一頁，補洞層才寫得出兩個人的事（2026-12-26）
+  if (x.collab) {
+    rec.members = []
+    for (const who of people(x.name)) {
+      const p = await findOn('en.wikipedia.org', { ...x, name: who }, 2600, word)
+      if (p && p.title !== en?.title) rec.members.push({ name: who, title: p.title, url: p.url, match: p.match, text: p.text })
+    }
+  }
   done.push(rec)
   fs.writeFileSync(outFile, JSON.stringify(done, null, 1) + '\n')
   console.log(`${x.key}｜en:${en ? en.title + '(' + en.albumHits + ')' : '—'}${local ? '｜' + local.lang + ':' + local.title + '(' + local.albumHits + ')' : ''}`)
