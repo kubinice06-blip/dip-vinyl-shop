@@ -264,7 +264,9 @@ for (const [w, h] of SIZES) {
     const { page, q } = await go({ patch: "r.set=[]; for(var i=0;i<60;i++) r.set.push({p:i+1,r:9,e:'broke',c:r.bag[0],w:'ok',n:1,v:1});" }); await toDuel(page); await win(page); await ready(page);
     const n = () => run(page, () => [window.__lab.run.set.length, window.__lab.run.setN | 0, window.__lab.run.set.slice(-1)[0].p]); const a = await n(); ok(a[0] === 60 && a[1] === 1 && a[2] === 3, '60 筆封頂 ' + a);
     await openTitle(page, q); await jsClick(page, '[data-a=cont]'); await ready(page); const b = await n(); ok(String(a) === String(b), '重新整理不多記 ' + b);
-    await passLoot(page, { take: true }); await clearStall(page); await toDuel(page); ok(await run(page, () => !('tally' in window.__lab.run) && window.__lab.screen() === 'duel'), '下一場開打就收掉');
+    await passLoot(page, { take: true }); await clearStall(page);
+    await sleep(2700);                                     // 375×548 提示刪減之後「收這張」剛好疊在開打那兩顆上面：同一個地方緊接著按的那一下本來就不算（ui.js 的 _stick），停一下再按
+    await toDuel(page); ok(await run(page, () => !('tally' in window.__lab.run) && window.__lab.screen() === 'duel'), '下一場開打就收掉');
   });
   await T(15, w, h, async (go, ok) => {
     // 紅包（逛一逛沒花錢之類的 pending.packet）、踢館帖撐完、唱片架、王牌升級：從引擎的結果種（包一層 finishFight）

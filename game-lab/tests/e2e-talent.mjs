@@ -67,7 +67,7 @@ function baseFile(p) {
   try { b = execFileSync('git', ['-C', REPO, 'show', BASE + ':game-lab/' + p], { maxBuffer: 512 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (_) { b = null; }
   baseCache.set(p, b); return b;
 }
-const WORDS139 = [['戰力', '對決'], ['戰利品列金邊機率', '挑唱片時金邊機率'], ['<b>重抽</b>', '<b>再翻一次</b>'], ['每趟多一次重抽', '每趟多一次'], ['看他牌組三色比例', '看他三種各帶幾張'], ['新手保底', '新手多一次'],
+const WORDS139 = [['戰力', '對決'], ['戰利品列金邊機率', '挑唱片時金邊機率'], ['<b>重抽</b>', '<b>再翻一次</b>'], ['每趟多一次重抽', '每趟多一次'], ['算命攤第 2 張免費', '鑑定攤第 2 張免費'], ['看他牌組三色比例', '看他三種各帶幾張'], ['新手保底', '新手多一次'],
   ['解鎖階梯', '每一級開什麼'], ['挖寶攤多一張蓋牌', '挖寶攤多蓋一張'], ['菁英', '達人'], ['種子格 4 格', '開局可帶 4 張'], ['抽一張盤進唱片櫃', '送一張盤進唱片櫃']];
 async function serveBase(ctx) {
   await ctx.route(u => u.origin === B_DIR.origin && u.pathname.startsWith(B_DIR.pathname), async route => {

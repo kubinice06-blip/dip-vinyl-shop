@@ -43,7 +43,7 @@
   var CONDQ = QS.cond != null ? QS.cond : null;
   // v15（dev/v15/SPEC.md §0）：網址 ?v15=0＝新開的這一趟不要（片況舊數字、沒有對手之間的獎勵與新的結算）；沒帶＝null＝照 content C.v15。進行中的那一趟照它自己的快照（run.v15）
   var V15Q = QS.v15 != null ? QS.v15 : null;
-  // v16（dev/v16/SPEC.md §0）：網址 ?v16=0＝新開的這一趟不要（開打前畫面、店裡的「！」、牆上的名盤、鑑定攤）；?v16=up,ev＝只開那幾塊；沒帶＝照 content C.v16。進行中的那一趟照它自己的快照（run.v16）
+  // v16（dev/v16/SPEC.md §0）：網址 ?v16=0＝新開的這一趟不要（開打前畫面、店裡的「！」、牆上的名盤、鑑定攤）；?v16=up,ev＝只開那幾塊；沒帶＝照 content C.v16。進行中的那一趟照它自己的快照（run.v16）；改版前開的（v15 有、v16 沒有）讀檔時換成現在的（fixRun）
   var V16Q = QS.v16 != null ? QS.v16 : null;
   // v6 試玩捷徑（店主 11-28）：預覽站（*.pages.dev）或本機網址帶 ?try=1 才有左上角「試玩」小鈕（?try=0 關）；正式站 dipvinyl.tw 帶 ?try=1 也看不到、不動存檔（tryKit）
   var TRY = QS['try'] !== '0' && (function () { try { var h = W.location.hostname || ''; return /\.pages\.dev$/i.test(h) || (QS['try'] === '1' && !/(^|\.)dipvinyl\.tw$/i.test(h)); } catch (_) { return false; } })();
@@ -7768,7 +7768,7 @@
   function luN() { return Math.max(1, ((E.luCfg ? E.luCfg(C) : C.lineup) || {}).n | 0 || 5); }
   function luMode() { return ((E.luCfg ? E.luCfg(C) : C.lineup) || {}).benchMode || 'worn'; }
   // 讀檔整理（SPEC-I §10 fixRun；validRun 之前）：上場鍵型別錯的修、不在包包的拿掉；開關關著＝這些鍵整組拿掉（退回現況）
-  function fixRun(r) { if (r && typeof r === 'object' && !Array.isArray(r) && Array.isArray(r.bag) && E.fixLineup) { try { E.fixLineup(r, C); } catch (e) { console.error(e); } } }
+  function fixRun(r) { if (r && typeof r === 'object' && !Array.isArray(r) && Array.isArray(r.bag) && E.fixLineup) { try { E.fixLineup(r, C, { v16: V16Q == null ? true : V16Q }); } catch (e) { console.error(e); } } }   // v16＝改版前開的那一趟也換成現在的畫面（engine move16；?v16=0 不換）
   // 一張唱片的耐聽：left＝還剩幾格、n＝聽膩幾層
   function wearOf(r, id) {
     var W0 = (E.wearCfg ? E.wearCfg(C) : C.wear) || {}, G = Math.max(1, W0.grooves | 0), mx = Math.max(0, W0.maxLayers | 0);

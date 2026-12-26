@@ -6000,8 +6000,21 @@
     if (o.cls === 'boss' && !wantGear(run, content)) o.noGear = true;      // 配件全有了：他的木箱只有唱片
     o.up = upOf(run, content); return o;
   }
-  // 讀檔整理（fixLineup 叫）：快照壞一塊＝那一塊拿掉；沒有 v15 的一趟＝整套拿掉；這一位的挑戰壞掉＝照同一顆種子重抽
-  function fix16(run, content) {
+  // v16 上線之前開的一趟（有 run.v15、沒有 run.v16）：讀檔時換成現在的（跟 deckMove 同一種做法；店主 2026-12-26 看到來客畫面還擺著那兩顆鈕：「我說不要這個 為何還在這？」）
+  //   正在打的那一場、領獎、升級那一頁照舊走完（挑戰是關著的，不影響這一場怎麼打、拿什麼）；這一位的挑戰、小事、牆當場就抽好——輸了先回店裡的人，回來看到的也是新的。市集裡的算命攤（站在裡面、看過還沒做的）當場換成鑑定攤。
+  //   只有畫面讀檔會叫（fixLineup 的 o.v16：true＝照 content、網址 ?v16= 的字＝只換那幾塊、'0'＝不換）；沒給＝不換（sim、單元測試照舊）。更舊的一趟（沒有 v15）＝不換
+  function move16(run, content, o) {
+    const X = o == null || o === false || String(o) === '0' || 'v16' in run || !wantOn(run) || run.over ? null : v16Cfg(content), N = X ? v16Snap(X, o) : {};
+    if (!Object.keys(N).length) return;
+    run.v16 = N; if (run.v15.first === 1) N.first = 1;
+    v16Roll(run, content);
+    const P = run.pending; if (!N.ap || !apOn(run) || !isMarket(run)) return;
+    if (isPlain(P.seen)) delete P.seen.fortune;
+    if (isPlain(P.cur) && P.cur.kind === 'fortune') P.cur = stallGoods(run, content, 'fortune', P.cur.key, true);
+  }
+  // 讀檔整理（fixLineup 叫）：快照壞一塊＝那一塊拿掉；沒有 v15 的一趟＝整套拿掉；這一位的挑戰壞掉＝照同一顆種子重抽。o＝move16 的 o
+  function fix16(run, content, o) {
+    move16(run, content, o);
     if (!('v16' in run) && !('up16' in run) && !('ev16' in run) && !('wall16' in run) && !('bossIn16' in run)) return;
     if (!isPlain(run.v16) || !wantOn(run)) { const G0 = isPlain(run.wall16) && isPlain(run.wall16.got) ? Object.keys(run.wall16.got) : []; if (G0.length && Array.isArray(run.bag)) run.bag = run.bag.filter(id => !G0.includes(id));
       for (const k of ['v16', 'up16', 'ev16', 'wall16', 'bossIn16']) delete run[k]; if (isPlain(run.pending)) { delete run.pending.up16; delete run.pending.want16; } return; }
@@ -8803,7 +8816,7 @@
     //   網址只開幾條的一趟（?v9=duel.raise）、沒有 v9 的一趟＝不換。正在打的那一場（run.duel）照開打時的規則打完
     if (deckMove(run, content)) run.fresh = ids(run.lineupFresh);
     if ('v15' in run || 'want15' in run || 'crate15' in run || (isPlain(run.pending) && 'want15' in run.pending) || (isPlain(run.cond) && 'tk' in run.cond)) fixWant(run, content);   // v15 打贏他你要哪一樣（要在 deckMove、fixCond 之後）
-    fix16(run, content);                                           // v16 挑戰、店裡的小事、牆上的名盤（要在 fixWant 之後）
+    fix16(run, content, o ? o.v16 : null);                         // v16 挑戰、店裡的小事、牆上的名盤（要在 fixWant 之後）；o.v16 有給＝舊的一趟換成現在的
     const DK = deckOn(run), on = !DK && (o && o.on != null ? !!o.on : !!luCfg(content).on);   // 整包輪流的一趟沒有上場制＝那幾個鍵拿掉
     if ((on || won) && !(Number.isInteger(run.lineupFrom) && run.lineupFrom > 0)) run.lineupFrom = luCfg(content).from | 0;
     // 修正棒 11-22：攤位 pending 不再帶 lineup 鍵。施工期間的存檔停在「上場那一步」（有 lineup 鍵、q 走完、選過組、沒站在開）＝當成收攤

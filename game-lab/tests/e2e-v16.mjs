@@ -7,7 +7,7 @@
 //   5  挑戰打贏（一般）：小結算寫「挑戰贏了」、兩樣都到手；沒開挑戰＝只有挑的那一樣
 //   6  挑戰打贏傳說藏家：木箱的唱片、配件都拿；配件全有了＝多給錢
 //   7  輸了說情：直接再打＝挑戰還開著、他一樣強；先回店裡＝可以關掉再打
-//   8  第一趟第 1、2 位沒有挑戰、第 3 位有；舊的一趟（沒有 run.v16）與 ?v16=0＝來客畫面兩顆鈕、點了就開打、店裡沒有「！」、牆是原本的店長推薦
+//   8  第一趟第 1、2 位沒有挑戰、第 3 位有；改版前開的那一趟（店裡、打到一半、領獎、輸了四種存檔）讀檔就換成現在的：一顆「去唱盤台」、開打前畫面、「！」、名盤牆；?v16=0＝來客畫面兩顆鈕、點了就開打、店裡沒有「！」、牆是原本的店長推薦
 //   9  十種「！」都點得到、做得完（做對）：錢／聲望／背包真的變、面板不捲、收掉以後那顆「！」不見
 //   10 十種都做錯（不買、不換、猜錯、沒按到、嚇到牠）：什麼都沒少、一樣收得掉
 //   11 點那個東西本身（貓、收音機、試聽機、老闆、那一箱）也打得開，做完恢復原本的用處；做到一半關掉、重新整理都還在；點外面收；下一位換一批
@@ -18,7 +18,7 @@
 //   16 減少動態、心情題庫沒載到（老闆那一題不出）、關掉聲音（收音機那一題不出）
 //   17 自動玩：從來客打到領獎，不會卡在開打前畫面
 //   18 什麼都沒看過的新玩家，照出貨的設定（提示大量刪減，C.quiet）：第 1、2、3、11 位的來客畫面 → 開打前 → 開打，自動跳出來的提示一句都沒有（第 1 位只有老闆那一句）
-import { launch, newPage, record, results, sleep, Q, SEED, jsClick, waitScreen, duelReady, seedRun, openTitle as ot, tapReady, tapHot } from './e2e-lib.mjs';
+import { launch, newPage, record, results, sleep, Q, SEED, jsClick, waitScreen, duelReady, seedRun, openTitle as ot, tapReady, tapHot, passLoot } from './e2e-lib.mjs';
 const ONLY = (process.env.V16_ONLY || '').split(',').filter(Boolean), want = n => !ONLY.length || ONLY.includes(String(n));
 const SIZES = (process.env.LAB_SIZES || '390x664,375x548,430x932,360x640,393x671').split(',').filter(Boolean).map(s => s.split('x').map(Number));
 const openTitle = (p, q) => ot(p, q).catch(() => ot(p, q)), J = JSON.stringify, C = (p, f, a) => p.evaluate(f, a), SHOT = process.env.V16_SHOT || '';
@@ -168,7 +168,16 @@ for (const [W, H] of SIZES) {
   // ---------------------------------------------------------------- 8 第一趟、舊的一趟、?v16=0
   if (want(8)) {
     for (const pos of [1, 2, 3]) await item(8, W, H, { pos, runNo: 1, money: 1000, patch: 's.runs = []; r.v16.first = 1; E.jumpTo(r, C, r.pos);' }, '', async page => { await go(page); const s = await st(page), g = await preGeo(page), up = await C(page, () => !!document.querySelector('.p16-up')); rec(8, up === (pos === 3) && geoOk(g) && !errs(page).length, { 第一趟第幾位: pos, up, g, s, e: errs(page) }); });
-    for (const [nm, o, q] of [['舊的一趟', { patch: 'delete r.v16; delete r.up16; delete r.ev16; delete r.wall16;' }, ''], ['?v16=0', { v16: '0' }, '']]) await item(8, W, H, o, q, async page => {
+    // 改版前開的那一趟（有 v15、沒有 v16）：讀檔就換成現在的（店主 2026-12-26 看到那兩顆鈕：「我說不要這個 為何還在這？」）；四種存檔的地方：店裡、打到一半、領獎、輸了
+    for (const where of ['店裡', '打到一半', '領獎', '輸了']) await item(8, W, H, { noCont: true, patch: 'delete r.v16; delete r.up16; delete r.ev16; delete r.wall16;' + ({ 打到一半: 'E.startFight(r, C, {});', 領獎: 'E.startFight(r, C, {}); r.duel.e.hp = 0; r.duel.over = { win: true, by: "hp" }; E.finishFight(r, C);', 輸了: 'E.startFight(r, C, {}); r.duel.p.hp = 0; r.duel.over = { win: false, by: "hp" }; E.finishFight(r, C);' }[where] || '') }, '', async page => {
+      await jsClick(page, '[data-a=cont]'); await until(page, () => /^(night|duel|reward|retry|over)$/.test(window.__lab.screen()), null, 15000); await sleep(900); const z0 = await scr(page), v = await C(page, () => Object.keys(window.__lab.run.v16 || {}).join());
+      if (where === '打到一半') { await toDuel(page); await C(page, () => window.__lab.forceWin()); } if (where === '打到一半' || where === '領獎') await passLoot(page, { take: true });
+      if (where === '輸了') for (let k = 0; k < 60 && await scr(page) !== 'night'; k++) { await C(page, () => { const e = [...document.querySelectorAll('button')].filter(x => x.offsetWidth && /先回店裡/.test(x.textContent))[0], d = document.querySelector('.lb-dq'); if (e) e.click(); else if (d) d.click(); }); await sleep(300); }   // 他那句講完才有選項
+      await night(page); await sleep(2700); const z = await C(page, () => ({ 兩顆獎勵鈕: document.querySelectorAll('.wt-b, .wt-one').length, 去唱盤台: !!document.querySelector('.p16-go'), 牆: (window.DipLabEngine.wallOf(window.__lab.run, window.DipLabContent) || { list: [] }).list.length, 小事: window.DipLabEngine.evOf(window.__lab.run, window.DipLabContent).length }));
+      if (SHOT) await page.screenshot({ path: `${SHOT}/v16-8-${SZ}-${where}.png` }); await go(page); const s1 = await scr(page), g = await preGeo(page); await tapReady(page, '[data-a=fight]'); const d = await toDuel(page), s2 = await scr(page);
+      rec(8, v === 'up,ev,wall,ap' && z.兩顆獎勵鈕 === 0 && z.去唱盤台 && z.牆 === 10 && z.小事 >= 1 && s1 === 'pre' && geoOk(g) && d && s2 === 'duel' && !errs(page).length, { 舊的一趟: where, z0, v, z, s1, s2, g: geoOk(g) ? undefined : g, e: errs(page) });
+    });
+    for (const [nm, o, q] of [['?v16=0', { v16: '0' }, '']]) await item(8, W, H, o, q, async page => {
       const z = await C(page, () => ({ wt: document.querySelectorAll('.wt-b, .wt-one').length, go16: !!document.querySelector('.p16-go'), bang: ((window.__lab.stage.bangState && window.__lab.stage.bangState()) || {}).list || [], wall: window.DipLabEngine.wallOf(window.__lab.run, window.DipLabContent) }));
       await tapReady(page, '.wt-b[data-a=go], [data-a=go]'); const d = await toDuel(page), seen = await scr(page); rec(8, z.wt >= 1 && !z.go16 && !z.bang.length && !z.wall && d && seen === 'duel' && !errs(page).length, { nm, z, seen, e: errs(page) });
     });
