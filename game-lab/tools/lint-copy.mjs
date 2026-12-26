@@ -160,7 +160,7 @@ const scanned = [];
 const FILES = [
   // [檔名, 種類, 舊系統字, 對決／教學的字]
   ['content.js', 'js', true, true], ['cond.js', 'js', true, true], ['want.js', 'js', true, true], ['duel.js', 'js', true, true], ['recap.js', 'js', true, true], ['tutorial.js', 'js', true, true],
-  ['ui.js', 'js', true, false], ['cardinfo.js', 'js', true, false], ['econ.js', 'js', true, false], ['loot.js', 'js', true, false], ['settle.js', 'js', true, false], ['stalls.js', 'js', true, false], ['endpage.js', 'js', true, false], ['index.html', 'html', true, false],
+  ['ui.js', 'js', true, false], ['cardinfo.js', 'js', true, false], ['econ.js', 'js', true, false], ['loot.js', 'js', true, false], ['settle.js', 'js', true, false], ['pre.js', 'js', true, false], ['events.js', 'js', true, false], ['stalls.js', 'js', true, false], ['endpage.js', 'js', true, false], ['index.html', 'html', true, false],
   ['stage.js', 'js', false, false], ['shop.js', 'js', false, false], ['shop-props.js', 'js', false, false], ['fx.js', 'js', false, false]
 ];
 const SKIP = new Set(String(process.env.LINT_SKIP || '').split(',').map(x => x.trim()).filter(Boolean));
@@ -807,9 +807,9 @@ if (C.v8 && C.v8.ui) {
   };
   for (const [k, v] of Object.entries(U8.tag || {})) { one('v8.ui.tag.' + k, v, 3); if (typeof v === 'string' && len(v) < 2) err('v8.ui.tag.' + k, '籤名要 2–3 字：' + v); }
   for (const [k, v] of Object.entries(U8.fx || {})) {
-    const nums = k === 'first' ? T8.first || {} : k === 'mint' ? T8.mint || {} : {};
+    const nums = k === 'first' ? T8.first || {} : k === 'mint' ? T8.mint || {} : k === 'full' ? { hit: (T8.first || {}).hit, cut: (T8.mint || {}).cut } : {}, cap = k === 'full' ? 20 : 14;   // full＝三種一次全貼（v16 頂點名盤）：一句寫完三件，自己的寬度
     const filled = typeof v === 'string' ? v.replace(/\{(\w+)\}/g, (m, p) => String(nums[p])) : v;
-    one('v8.ui.fx.' + k, v, 14); if (typeof filled === 'string' && len(filled) > 14) err('v8.ui.fx.' + k, '代入數字後超過 14 字：' + filled);
+    one('v8.ui.fx.' + k, v, cap); if (typeof filled === 'string' && len(filled) > cap) err('v8.ui.fx.' + k, '代入數字後超過 ' + cap + ' 字：' + filled);
   }
   const TIP8 = { tipTag: 20, ownerAsk: 20 };
   for (const [k, v] of Object.entries(U8)) if (k !== 'tag' && k !== 'fx' && k !== 'askBy') one('v8.ui.' + k, v, TIP8[k] || 30, /^owner/.test(k) ? '老闆' : null);

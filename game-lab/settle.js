@@ -81,6 +81,8 @@
     if (o.deep) t.deep = o.deep;
     if (o.aceUp) t.aceUp = o.aceUp;
     if (out.want) t.want = out.want;
+    if (out.want2) t.want2 = out.want2;                // v16 挑戰打贏：另一樣
+    if (out.up16) t.up = out.up16;
     if (o.again) t.again = 1;
     if (o.line) t.say = o.line;
     if (o.boss) t.boss = o.boss;
@@ -118,19 +120,26 @@
   }
   // 有《片名》的一行：片名可以「…」，後面那幾個字（有雜音了、✓）一定完整、不拆行；放不下就整組換到第二行（w1）或只切片名（講好的那一行）
   function cutHTML(t) { var i = t.lastIndexOf('》'); return i < 0 ? '<span class="tl-ce">' + esc(t) + '</span>' : '<span class="tl-ct">' + esc(t.slice(0, i + 1)) + '</span>' + (i < t.length - 1 ? '<span class="tl-ce">' + esc(t.slice(i + 1)) + '</span>' : ''); }
-  // 講好的那一行：{t, ok}；沒有講好＝null
+  // 到手的那幾樣（v16 挑戰打贏＝兩樣）裡有沒有這一種：有＝那一樣
+  function gotW(t, k) { return [t.want, t.want2].filter(function (w) { return w && w.ok && w.k === k; })[0] || null; }
+  function U16(k, o) { var s = ((C().v16 || {}).ui || {})[k]; return typeof s === 'string' ? s.replace(/\{(\w+)\}/g, function (m, q) { return o && o[q] != null ? o[q] : m; }) : ''; }
+  // 講好的那一行：{t, ok}；沒有講好＝null。v16 挑戰打贏＝「挑戰贏了：《片名》、多給 $1,000 ✓」（片名放最後面會被切，一律先寫）
   function dealOf(t) {
+    if (t.up) {
+      var L = t.up.both ? [U16('wonBoss')] : t.up.cash ? [U16('wonCash', { n: mt(t.up.cash) })] : [t.want, t.want2].filter(function (x) { return x && x.ok; }).sort(function (x, y) { return (y.k === 'his') - (x.k === 'his'); }).map(wantName);
+      return L.length ? { t: U16('won', { t: L.join('、') }), ok: true } : null;
+    }
     var w = t.want; if (!w || !w.k) return null;
     if (!w.ok) return { t: U(w.c === 'chain' ? 'dealChain' : 'dealClean', { n: w.n | 0 }), no: true };
     if (w.k === 'wash' && !washedOf(t).length && rowKind(t) !== 'wash') return { t: U(w.all ? 'dealWashAll' : 'dealWash') };   // 這一頁沒有洗片列可按＝先記著，不打勾
     return { t: U('deal', { t: wantName(w) }), ok: true };
   }
   function goTx(o) {
-    var p = o.p, n = p && p.type === 'reward' && p.cards ? p.cards.length : 0, w = (S && S.t.want) || {};
+    var p = o.p, n = p && p.type === 'reward' && p.cards ? p.cards.length : 0, t = (S && S.t) || {}, sm = gotW(t, 'same');
     if (!n) return U('back');
     if (p.kind === 'chest') return U('lid');
-    if (w.ok && w.k === 'fresh') return U('flipNew', { n: numZh(n) });
-    if (w.ok && w.k === 'same' && w.a) return U('flipSame', { n: numZh(n), a: ZH[w.a] });
+    if (gotW(t, 'fresh')) return U('flipNew', { n: numZh(n) });
+    if (sm && sm.a) return U('flipSame', { n: numZh(n), a: ZH[sm.a] });
     return U('flip', { n: numZh(n) });
   }
 
@@ -222,7 +231,7 @@
   function brokeNews(t) { var K = CN(), n = K && K.news('broke', H.run()); return t.broke && n && n.ids && n.ids[0] === t.broke ? n : null; }
   function rowKind(t) {
     if (!CN()) return '';
-    var w = t.want, own = w && w.ok && w.k === 'wash' && !washedOf(t).length, L = washList().length;
+    var own = gotW(t, 'wash') && !washedOf(t).length, L = washList().length;
     return brokeNews(t) && !(own && L) ? 'broke' : L ? 'wash' : washedOf(t).length ? 'done' : '';
   }
   function rowHTML(t) { var k = rowKind(t); return k === 'broke' ? brokeRow(t.broke, brokeNews(t)) : k === 'wash' ? washRow(washPlan()) : k === 'done' ? doneRow(t) : ''; }
@@ -372,7 +381,7 @@
     if (t.rec) L.push([700, function (q) { show(qs('.tl-rec', el), q ? '' : 'pop'); if (!q) sfx('pop', { k: 4 }); }]);
     line(640, '.tl-cl', function (q) { cashRun(cashEl(), t, q); });
     line(860, '.tl-xp', function (q) { xpRun(t, q); });
-    line(1040, '.tl-deal,.tl-note', function (q) { if (!q && t.want && t.want.ok) sfx('tick'); });
+    line(1040, '.tl-deal,.tl-note', function (q) { if (!q && ((t.want && t.want.ok) || t.up)) sfx('tick'); });
     line(1160, '.tl-w');
     L.push([1280, function (q) { each('.tl-pk .pk', function (n, i) { n.style.transitionDelay = q ? '0s' : i * 60 + 'ms'; }); show(qs('.tl-pk', el)); }]);
     return L;

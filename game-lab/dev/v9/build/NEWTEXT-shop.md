@@ -208,6 +208,7 @@
 | `shop12.econ.pick` | 先點一件 | 櫃檯配件：還沒點 |
 | `shop12.econ.swapSub` | 換主修 | 櫃檯配件：買了會換掉主修那件 |
 | `shop12.econ.sellNote` | 半價收，可以一次挑好幾張。 | 賣給老闆：最上面那行 |
+| `shop12.econ.sellNoteQ` | 半價收。 | 同上，提示刪減以後的（2026-12-26，C.quiet） |
 | `shop12.econ.sellBack` | 寫「交還老闆」的沒有錢。 | 同上：背包裡有老闆送的、帶來的才接這句 |
 | `shop12.econ.sellPick` | 先點要賣的 | 賣給老闆：還沒挑 |
 | `shop12.econ.sellRec`／`sellGear`／`gearBack` | 先賣唱片／先賣配件／一件 +${n} | 櫃檯配件錢不夠：背包裡的唱片賣一賣就夠＝「先賣唱片」（底下寫價錢、還差多少）；賣一件舊配件也夠＝兩顆都給 |

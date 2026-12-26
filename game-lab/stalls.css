@@ -494,3 +494,32 @@ html.v9c .st-slip .stars.st-slst{font-size:12px;}
 .lb-sheet.n9.st-k-trade .st-shd h3 small,.lb-sheet.n9.st-k-market .st-shd h3 small{letter-spacing:0;color:var(--ink);}   /* 買唱片的兩攤：攤名旁邊「都是 NEW，全新」（360 寬、錢六位數也放得下） */
 .lb-sheet.st-draft .hd .sub{font-size:12px;color:var(--ink);}   /* 中繼點開局挑一張：標題旁邊「都是 NM，很乾淨」 */
 .lb-sheet.n9 .st-gear2 .st-gres.cnd1{margin-top:-16px;}   /* 轉到金邊盤多一行「VG+ 有細紋」：往上借機器底下掉蛋的那塊空位（開完蛋就空著），矮螢幕才不會多捲一行 */
+
+/* ---------- v16 鑑定攤（stalls.js appr9／apGot9） ---------- */
+.lb-sheet.n9 .st-ap{position:relative;display:flex;align-items:center;gap:10px;margin-top:4px;min-height:84px;}
+.lb-sheet.n9 .st-ap .cv{position:relative;z-index:1;flex:none;line-height:0;}
+.lb-sheet.n9 .st-ap .cv .lb-cv{width:84px;height:84px;}
+.lb-sheet.n9 .st-ap .dk{position:absolute;left:44px;top:4px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#111 0 5%,#c25700 6% 26%,#3a3a3a 27% 39%,#0d0d0d 40% 100%);box-shadow:inset 0 0 0 1px #000;}
+.lb-sheet.n9 .st-ap .dk .rg{position:absolute;inset:23px;border-radius:50%;border:1px dashed rgba(240,199,94,.9);}
+.lb-sheet.n9 .st-ap .dk .ln{position:absolute;right:-12px;top:20px;width:30px;height:30px;border-radius:50%;border:3px solid #111;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 2px #fff;}
+.lb-sheet.n9 .st-ap .dk .ln::after{content:'';position:absolute;right:-10px;bottom:-9px;width:14px;height:5px;background:#8d5524;border:2px solid #111;transform:rotate(45deg);}
+.lb-sheet.n9 .st-ap .tx{flex:1;min-width:0;margin-left:50px;display:flex;flex-direction:column;gap:2px;}
+.lb-sheet.n9 .st-ap .tx b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.lb-sheet.n9 .st-ap .tx small{font-size:12px;line-height:1.4;color:var(--gray2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lb-sheet.n9 .st-ap .tx small.nw9{color:var(--ink);font-weight:700;}
+.lb-sheet.n9 .st-ap.got{gap:14px;margin-top:8px;} .lb-sheet.n9 .st-ap.got .cv .lb-cv{width:120px;height:120px;} .lb-sheet.n9 .st-ap.got .tx{margin-left:0;gap:6px;} .lb-sheet.n9 .st-ap.got .tx small{white-space:normal;color:var(--ink);font-weight:700;font-size:13px;}
+.lb-sheet.n9 .st-ap.got .tx strong{font-size:20px;line-height:1.3;color:var(--ink);} .lb-sheet.n9 .st-ap.got .tx strong.mint{color:#0a7d70;} .lb-sheet.n9 .st-ap.got .tx strong.sign{color:#1c2b52;}
+.lb-sheet.n9 .st-apo{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.lb-sheet.n9 .st-apk{position:relative;display:grid;grid-template-columns:auto 1fr;gap:1px 8px;align-items:center;width:100%;min-height:52px;padding:6px 30px 6px 10px;text-align:left;background:#fff;border:1px solid #bbb;font:400 13px/1.45 var(--zh);color:var(--ink);}
+.lb-sheet.n9 .st-apk.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);}
+.lb-sheet.n9 .st-apk .v8t{position:static;grid-row:1 / span 2;padding:3px 6px;font-size:14px;line-height:1.3;}
+.lb-sheet.n9 .st-apk .fx{font-weight:700;}
+.lb-sheet.n9 .st-apk .rd{color:var(--gray2);font-size:12px;}
+.lb-sheet.n9 .st-ap.go .dk .ln{animation:stApLn 1.1s cubic-bezier(.4,0,.3,1) both;}
+.lb-sheet.n9 .st-apo.go .st-apk{animation:stApK .3s ease-out both;animation-delay:calc(var(--i)*170ms + 850ms);}
+.lb-sheet.n9 .st-ap.pop .cv .v8t{animation:stApS .34s cubic-bezier(.2,1.4,.5,1) .1s both;transform-origin:0 100%;}
+@keyframes stApLn{0%{transform:translate(-62px,-26px);}35%{transform:translate(-30px,-34px);}70%{transform:translate(-34px,18px);}100%{transform:none;}}
+@keyframes stApK{0%{opacity:0;transform:translateY(8px);}100%{opacity:1;transform:none;}}
+@keyframes stApS{0%{opacity:0;transform:scale(3) rotate(-12deg);}60%{opacity:1;}100%{opacity:1;transform:none;}}
+@media (max-height:620px){.lb-sheet.n9 .st-ap{min-height:66px;} .lb-sheet.n9 .st-ap .cv .lb-cv{width:66px;height:66px;} .lb-sheet.n9 .st-ap.got .cv .lb-cv{width:96px;height:96px;} .lb-sheet.n9 .st-ap .dk{width:58px;height:58px;left:36px;} .lb-sheet.n9 .st-ap .dk .rg{inset:17px;} .lb-sheet.n9 .st-ap .dk .ln{top:12px;}}
+@media (prefers-reduced-motion:reduce){.lb-sheet.n9 .st-ap .dk .ln,.lb-sheet.n9 .st-apk,.lb-sheet.n9 .st-ap .cv .v8t{animation:none!important;}}

@@ -211,6 +211,8 @@
       if (L.crowd && typeof shop.addHot === 'function') Object.keys(DYN).forEach(function (k) { shop.addHot(DYN[k]); });   // 活店：回到有 crowd 的店，補回執行期熱點
       ISL.reg = {}; ISL.seen = -1; shop.onTick(isleTick);   // 第 I 波 I-3a 市集：島台小道具（每格讀一次 ISL.src）
       shop.onTick(blindTick);                              // v8 盲選：新進那箱上的牛皮紙小包（每格讀一次 BLD.src）
+      shop.onTick(wallTick); wallTick();                   // v16 牆上的頂點名盤：這一趟掛的那十張
+      shop.onTick(bangTick); bangTick();                   // v16 店裡的「！」
       shop.onTick(plantTick); plantTick();                 // v9 盆栽養成：那一小盆現在的樣子（每格讀一次 PLT.src；掛上去就先讀一次，第一格就是對的樣子）
       applyInteract();
       return shop;
@@ -795,6 +797,31 @@
       shop.state.blind = s ? { bin: s.bin || 'new', rm: reduced(), n: s.n > 1 ? 2 : 1 } : null;   // v8.2 S2（NOTES-U5）：n＝幾包（2＝畫兩個小包）
     }
 
+    // ---------------- v16 牆上的頂點名盤（dev/v16/SPEC.md §4）：wall(src)：src()→ { picks:{ cards:[id], sold:[bool], plate, gold, label }, feature:{…} }｜null（照店面資料畫）；每格讀一次填 shop.state.wall
+    var WAL = { src: null };
+    function wallTick() {
+      if (!shop) return;
+      var s = null;
+      if (WAL && WAL.src) { try { s = WAL.src(); } catch (e) { console.error(e); } }
+      shop.state.wall = s || null;
+    }
+
+    // ---------------- v16 店裡的「！」（dev/v16/SPEC.md §2）：bang(src)：src()→ [{ id, at:[x,y]＝尖角指的那一格 ｜ follow: 演員 id（指他頭頂）｜ bin: 哪一箱, action, label, ic: 'phone' 響著的電話 }]｜null；
+    //   每格讀一次填 shop.state.bang＝{ rm, list }；畫在 shop-props.js 道具 bang（打光之後、蓋在最上面；泡泡自己是熱點，永遠比後面的東西先點到）
+    var BNG = { src: null };
+    function bangTick() {
+      if (!shop) return;
+      var a = null;
+      if (BNG && BNG.src) { try { a = BNG.src(); } catch (e) { console.error(e); } }
+      if (!a || !a.length) { shop.state.bang = null; return; }
+      var L1 = a.map(function (b) {
+        var at = b.at; if (b.follow) { var p = shop.pos(b.follow); if (!p || p.hidden) return null; at = [Math.round(p.x) + (b.dx | 0), Math.round(p.y) - 46]; }
+        if (b.bin) { var q = shapeOf('bin:' + b.bin); if (!q) return null; at = [Math.round(q[0] + (q[2] > 40 ? 35 : q[2] / 2)), q[1] + 17]; }   // 那一箱：名牌右邊，不蓋住箱子的名字
+        return at ? { id: b.id, x: at[0], y: at[1], action: b.action, label: b.label || '', ic: b.ic || null, off: !!b.off, man: !!b.follow && b.follow !== 'o' } : null;   // 老闆：只有泡泡是這一件，身體照舊（點他＝聊聊、賣唱片）
+      }).filter(Boolean);
+      shop.state.bang = L1.length ? { rm: reduced(), list: L1 } : null;
+    }
+
     // ---------------- v9 盆栽養成（dev/v9/SPEC.md §4）：plant(src)：src()→ 畫面要的樣子（ui.js plantNow：階段、乾濕、花苞顏色、現在點不點得到、頭上的泡泡與動畫）｜null
     //   （開關關著、新帳號還沒解鎖＝null）。每格讀一次填 shop.state.plant；畫在 shop-props.js 盆栽那一段（只有 id 'plant' 那一盆讀它）。沒有＝原本的畫法，一格不差
     var PLT = { src: null };
@@ -922,6 +949,12 @@
       // v9 盆栽養成：那一小盆的來源（見上面 plantTick）；null＝收掉（變回原本的畫法）。plantState()＝現在畫的（測試用；沒有＝null）
       plant: function (src) { PLT.src = typeof src === 'function' ? src : null; plantTick(); return stage; },
       plantState: function () { return (shop && shop.state.plant) || null; },
+      // v16 牆上的頂點名盤：來源（見上面 wallTick）；null＝照店面資料。wallState()＝現在畫的（測試用）
+      wall: function (src) { WAL.src = typeof src === 'function' ? src : null; wallTick(); return stage; },
+      // v16 店裡的「！」：來源（見上面 bangTick）；null＝收掉。bangState()＝現在畫的（測試用；沒有＝null）
+      bang: function (src) { BNG.src = typeof src === 'function' ? src : null; bangTick(); return stage; },
+      bangState: function () { return (shop && shop.state.bang) || null; },
+      wallState: function () { return (shop && shop.state.wall) || null; },
       blindState: function () {
         var B = shop && shop.state.blind; if (!B) return null;
         var o = (L.props || []).filter(function (p) { return p.type === 'blindPack' && (!p.crate || p.crate === B.bin); })[0] || null;

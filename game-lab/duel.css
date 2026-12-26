@@ -465,6 +465,7 @@
 /* v8.1 R8（dev/v8/build/NOTES-U3.md）：這場紀錄接唱片籤——小籤跟結果框同一種樣子（白底細框、10px、字色照籤：首版深紅、近全新青綠、簽名藍黑楷書）；簽名剋中那一行在補充句裡、藍黑字 */
 .dl-rc .v8c{display:inline-block;margin-left:6px;vertical-align:3px;font:700 10px/13px var(--dl-zh,var(--zh,'Noto Sans TC',sans-serif));padding:0 3px;background:#fff;color:#a3171f;box-shadow:0 0 0 1px rgba(17,17,17,.28);white-space:nowrap;letter-spacing:0}
 .dl-rc .v8c.mint{color:#0a7d70}
+.dl-rc .v8c.full,.dl .callout .l2 .v8c.full,.dl .lastline .v8c.full{color:#fff;background:#8a6508}   /* v16 牆上的頂點名盤 */
 .dl-rc .v8c.sign{color:#1c2b52;font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--dl-zh,var(--zh,'Noto Sans TC',sans-serif));letter-spacing:.04em}
 .dl-rc .rc-row .out .d .v8c{margin-left:4px;vertical-align:1px}
 .dl-rc .rc-res .nts li.v8s{color:#1c2b52}

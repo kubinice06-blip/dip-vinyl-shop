@@ -81,7 +81,7 @@
     //   v8.2 S6（dev/v8/build/MAIN.md 第三輪；BUGS C；NOTES-U5）：簽名只在那手真的因簽名翻面（log.tag.flip）才算（列表那顆「簽名」、詳情那一行「簽名：王牌翻面」）；沒翻＝null（跟結果框同一條）
     if (t.k === 'sign') return t.flip === true && U.signLine ? { k: 'sign', name, line: String(U.signLine) } : null;
     const n = t.n | 0; if (!n) return null;
-    return { k: t.k, name, chip: fill(U.chip || '{name} {d}', { name, d: (n > 0 ? '+' : '−') + Math.abs(n) }) };
+    return Object.assign({ k: t.k, name, chip: fill(U.chip || '{name} {d}', { name, d: (n > 0 ? '+' : '−') + Math.abs(n) }) }, t.k === 'full' && t.flip === true && U.fullLine ? { line: String(U.fullLine) } : {});   // v16 頂點名盤：剋中同時讓王牌翻面
   }
   // v10：他帶的那張照舊 7 星比星＝寫「7 星」、黑白（你的王牌才叫王牌、金色）。這一場有沒有開 v10＝C.v9.ace.on
   function ace7() { const Cn = window.DipLabContent, En = window.DipLabEngine, A = Cn && En && En.ace9 ? En.ace9(Cn) : null; return A && A.ui && A.ui.backAce || ''; }

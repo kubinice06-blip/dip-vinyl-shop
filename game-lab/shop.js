@@ -2225,7 +2225,7 @@
     function tagOn(id) { for (var i = 0; i < marks.length; i++) if (marks[i].kind === 'tag' && marks[i].id === id && marks[i].lr === 'T') return true; return false; }
     function sideShift(el, px) { var w = el.offsetWidth, ow = overlay.clientWidth || W * scale, left = px - w / 2; return left < 2 ? 2 - left : left + w > ow - 2 ? (ow - 2) - (left + w) : 0; }
     function labelFor(h, cls, ms) {
-      var d = document.createElement('div'); d.className = 'ds-label' + (cls ? ' ' + cls : ''); d.textContent = (state.labels && h.id && state.labels[h.id]) || h.label || '';   // labels：市集時島台那一箱寫攤位名（v12；stage.labels）
+      var d = document.createElement('div'); d.className = 'ds-label' + (cls ? ' ' + cls : ''); var w16 = state.wall && /^bin:/.test(h.id || '') ? state.wall[h.id.slice(4)] : null; d.textContent = (state.labels && h.id && state.labels[h.id]) || (w16 && w16.label) || h.label || '';   // labels：市集時島台那一箱寫攤位名（v12；stage.labels）
       return addMark({ el: d, kind: 'label', h: h, until: ms ? state.rt + ms / 1000 : 0, place: function () {
         var r = h.rect, la = h.labelAt, p = la ? toCss(la[0], la[1]) : toCss(r[0] + r[2] / 2, Math.max(r[1], vy)), below = p.y < 26;
         if (below) p = toCss(r[0] + r[2] / 2, r[1] + r[3]);

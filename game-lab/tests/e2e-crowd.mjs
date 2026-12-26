@@ -48,7 +48,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { createRequire } from 'module';
-import { launch, newPage, openTitle, Q, SIZES, record, results, sleep, seedRun, jsClick, waitScreen, tapHot, passLoot, prologueToDuel, duelReady, clearStall, tapReady, pickRelic } from './e2e-lib.mjs';
+import { launch, newPage, openTitle, Q, SIZES, record, results, sleep, seedRun, jsClick, waitScreen, tapHot, passLoot, prologueToDuel, duelReady, clearStall, tapReady, pickRelic, labSwitches } from './e2e-lib.mjs';
 import { loadLib, crowdStops as stopsOf } from '../tools/check-shops.mjs';
 
 const require = createRequire(import.meta.url);
@@ -1628,7 +1628,7 @@ async function shots(browser, w, h, size) {
     const pre = await newPage(browser, w, h);
     await openTitle(pre.page, q); await seedRun(pre.page, { idx: 1, seen: Object.assign({ crowdIntro: true, expertIntro: true }, TIPS_SEEN), ownAces: ['pearl'] });
     const state = await pre.ctx.storageState(); await pre.ctx.close();
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, storageState: state, recordVideo: { dir: vdir, size: { width: w, height: h } } });
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, storageState: state, recordVideo: { dir: vdir, size: { width: w, height: h } } }); await labSwitches(ctx);
     const page = await ctx.newPage(); page._errors = [];
     await page.addInitScript(INSTR);
     try {

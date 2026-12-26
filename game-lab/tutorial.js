@@ -1701,6 +1701,7 @@
   //   12-10 店主試玩回饋六「不要自動跳對話 還沒看清楚對話就跳走了」：不再 5 秒自己收。留到玩家點它（泡泡自己吃點擊、右下角 ▼），
   //   或這一手打完按了繼續（下一手開始）才收；泡泡以外照樣點得到底下的牌。自動遊玩與 ?fast=1（CFG.selfGo）照舊 5 秒、丟出去就收
   function tipTimed() { try { return !!(CFG.selfGo && CFG.selfGo()); } catch (_) { return false; } }
+  function quietTip(id) { try { return !!(CFG.hush && CFG.hush(id)); } catch (_) { return false; } }   // 提示刪減（店主 2026-12-26）：ui.js 說這一則不出（C.quiet）
   function tipText(id) { var C = Cn(); return (C.coachTips && C.coachTips[id]) || (C.hints && C.hints[id]) || ''; }
   function ensureTipRoot() {
     var r = document.getElementById('tutTip');
@@ -1719,7 +1720,7 @@
     return r;
   }
   function queueTip(id, targets) {
-    if (!id || S.lesson) return;                       // 教學進行中不出、也不記
+    if (!id || S.lesson || quietTip(id)) return;       // 教學進行中不出、也不記；提示刪減（2026-12-26）
     var a0 = duelApi(); try { if (S.replayDuel && a0 && a0.duel && a0.duel() === S.replayDuel) return; } catch (_) {}   // 重看教學那場：不出、不記
     if (seen(id)) return;
     var h = tipHand();
@@ -1865,7 +1866,7 @@
     var soft = !!(o && o.soft);
     if (!soft && (/^tip_/.test(id) || (Cn().coachTips && Cn().coachTips[id]))) return queueTip(id, targets);
     if (S.lesson) return;
-    if (seen(id)) return;
+    if (seen(id) || quietTip(id)) return;
     var C = Cn(), SL = C.shopLines || {};
     // v12 S-01：o.steps＝[{ t: 字, to: [目標…] }…]＝一句一句帶著看：每一句圈自己講到的東西、▼ 亮著；點哪裡都是下一句（底下的東西一個都不觸發），最後一句點了才收、才算看過
     var steps = o && Array.isArray(o.steps) ? o.steps.filter(function (x) { return x && x.t; }) : [];
@@ -1980,7 +1981,7 @@
 
   // ---------------------------------------------------------------- 公開
   var api = {
-    configure: function (o) { o = o || {}; ['stage', 'save', 'persist', 'content', 'onEnd', 'selfGo'].forEach(function (k) { if (o[k] !== undefined) CFG[k] = o[k]; }); return api; },
+    configure: function (o) { o = o || {}; ['stage', 'save', 'persist', 'content', 'onEnd', 'selfGo', 'hush'].forEach(function (k) { if (o[k] !== undefined) CFG[k] = o[k]; }); return api; },
     duelHooks: duelHooks,
     startDuelLesson: startDuelLesson,
     step: step,

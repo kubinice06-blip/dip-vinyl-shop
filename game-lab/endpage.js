@@ -106,6 +106,7 @@
   function deal(r) {
     var E = H.engine(), w = null; if (!E || typeof E.wantOf !== 'function') return '';
     try { w = E.wantOf(r, H.content()); } catch (e) { console.error(e); }
+    var up = E.upLive && E.upLive(r, r.pos), u16 = (H.content().v16 || {}).ui || {}; if (up && w) return (w.boss ? u16.keepBoss : u16.keepUp) || '';   // v16 挑戰還開著
     var q = w && (w.pick === 0 ? w.l : w.pick === 1 ? w.r : null); if (!q || !q.k) return '';
     // 「他手上這張」寫是哪一張；第 2 輪起的洗片是「全部洗好」；多給多少錢引擎算好了（n）
     var c = q.k === 'his' ? H.card(q.id) : null, k = c && c.album ? 'hisSub' : q.k === 'wash' && q.all ? 'washAll' : q.k;

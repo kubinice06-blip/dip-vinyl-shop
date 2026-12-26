@@ -37,6 +37,7 @@
 .lb-night .wt-h .v8ask .who{display:none;}
 /* 對決頂欄的小籤 */
 .wt-chip{flex:none;box-sizing:border-box;margin:0 4px;padding:0 6px;font:700 12px/18px var(--zh);letter-spacing:.02em;white-space:nowrap;color:var(--ink,#111);background:#fff;border:1px solid var(--ink,#111);}
+.wt-chip.up{color:#c25700;border-color:#c25700;}
 .wt-chip.ok{background:var(--ink,#111);color:#fff;}
 .wt-chip.no{color:var(--gray,#8a8a8a);border-color:var(--line,#ccc);}
 
