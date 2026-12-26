@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜第 3 批演出者介紹 30 位上線（ar-d-946）
+
+接第 3 批（鋼琴名曲 43 張）。還沒有介紹的演出者 30 位補上，全部是鋼琴家（含 Gavrilov 與 Richter、Gilels 父女、Perahia 與 Lupu 三筆合掛名）。
+
+- 主線逐位對研究稿審，改 4 處：Fleisher 補「美國鋼琴家」、Yves Nat 補生年、Hess 的巴哈聖歌改成全站統一的〈耶穌，吾民仰望的喜悅〉、句子收短。
+- 單源的敏感內容沒寫（Pletnev 泰國案有兩源但與主線無關，也沒寫；殷承宗的四人幫指控只有維基，不寫）。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-946-out-*.json`、`desc-tools/batches/artist/progress.json`、`data/artist-intros/*`。
+- 驗證：`qa-artist.mjs out ar-d-946` 0 處；`build-artist-intros.mjs` 11,064 位、64 個分片。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 3 批（鋼琴名曲 43 張）上架
 
 接第 2 批，同一個工作階段。韓德爾鍵盤組曲、巴哈法國組曲與創意曲、莫札特兩架鋼琴、徹爾尼與布格彌勒練習曲、胡麥爾、菲爾德夜曲、舒曼《少年曲集》、李斯特協奏曲、聖桑、佛瑞、薩提〈吉諾佩第〉、史考特·喬普林、《黃河》協奏曲、〈少女的祈禱〉等。
