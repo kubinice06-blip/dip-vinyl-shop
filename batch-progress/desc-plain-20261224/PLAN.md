@@ -31,3 +31,15 @@
 3. **寫作**：照 `prompt-r-write.md` 交 `r/out/rNN.json`，只准用 facts 裡的事。
 4. **讀者把關**：另一支代理先當客人讀，再對 facts 查有沒有加料，改動記在 `r/review/rNN.json`。
 5. **主線逐張讀過**，改動記在 `r/review/main.json`，再上線。
+
+## 聽感要確定（2026-12-26 起）
+
+店主：「所以只有確定聽感才寫，不確定不寫。告訴我你會微調的專輯，給我範例，還有前後差異。」規則寫在 `general-desc-base.md` 第零節第 9 條與第二節「聽感要確定」。
+
+- 給店主看的頁：https://claude.ai/artifact/A1CK5EPysUec5E4TFJ8mAk （51 張前後對照＋待確認清單，只有店主看得到）。
+- **還沒上線**：45 張改好的稿在 `sound/pending-rows.json`（`from` 是 2026-12-26 的現行稿）。店主點頭後：
+  `node …/pub.mjs put sound1 …/sound/pending-rows.json` → 1–2 分鐘後 `verify` → `manifest … --write`，再把檔案搬進 `rows/sound1.json`。
+- `sound/examples.json`：51 張的現行稿、改稿、拿掉哪些字、理由、來源網址。
+- **待確認 2,330 張**：聽感只靠一個網站的 382 張（`node …/tools/sound.mjs list`），加上只改字句的 1,948 張（`rows/p*`、`rows/q*`，原本 1,950，兩張已不在卡池；其中只有 10 張留有研究稿，997 張的 onboarding manifest 有來源網址但沒對到句子）。其餘 1,166 張有兩個以上網站，排在後面。
+- **試查 20 張**（`sound.mjs draw 10 sound-check-20261226`）：14 張要動，6 張是寫錯或寫過頭，6 張不用動。
+- **建議做法**（等店主決定）：先只用手上的資料，沒有第二個來源的聽感直接拿掉；經典度 5 分的 264 張再上網補第二個來源。每張都上網查太貴，這次 18 張就用掉兩支代理各四十幾萬 token。
