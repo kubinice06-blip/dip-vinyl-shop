@@ -40,8 +40,13 @@
     "block": "story"
    },
    {
-    "text": "ClassicsToday 樂評形容 Fleming 的聲音金色、豐潤溫暖，第一幕 Thaïs 出場時唱出近乎超凡的光輝；另一篇 ClassicsToday 說聽這套錄音比聽她同年代的詠嘆調專輯更能聽出她在音樂廳裡真實的聲音",
+    "text": "ClassicsToday 樂評形容 Fleming 的聲音金色、豐潤溫暖，第一幕 Thaïs 出場時唱出近乎超凡的光輝",
     "src": "https://www.classicstoday.com/review/review-5198/",
+    "block": "sound"
+   },
+   {
+    "text": "另一篇 ClassicsToday 評她同年代的詠嘆調專輯時說，聽這套《Thaïs》更能聽出她在實際音樂廳裡的聲音",
+    "src": "https://www.classicstoday.com/review/review-5227/",
     "block": "sound"
    },
    {
@@ -74,7 +79,7 @@
    "story": "ok",
    "sound": "thin"
   },
-  "notes": "聽感：ClassicsToday 兩篇是同站，Fleming 聲音的形容沒有第二個獨立來源（facts 第 7 條後半引 review-5227，網址 https://www.classicstoday.com/review/review-5227/）；故不填 src2。Apple ℗ 2000 與首發年相符。錄音日期 1997-02-13 至 23、波爾多 Salle Franklin（MusicBrainz），派工寫 1997–98，只查到 1997。"
+  "notes": "聽感：ClassicsToday 兩篇是同站，Fleming 聲音的形容沒有第二個獨立來源；故不填 src2。Apple ℗ 2000 與首發年相符。錄音日期 1997-02-13 至 23、波爾多 Salle Franklin（MusicBrainz），派工寫 1997–98，只查到 1997。"
  },
  {
   "i": 192,
@@ -198,5 +203,537 @@
    "sound": "none"
   },
   "notes": "⚠ 錄音地點／年月只有 MusicBrainz 與俄維基（1992 Philips）。Apple 掛 Decca Music Group、℗ 1993 Universal，實為 Philips 原版。「蘇聯解體」是歷史時點，兩個來源只支持「Philips 基洛夫俄國歌劇系列」。sound 試過：src.py 14 站（Pique Dame Gergiev Kirov、Queen of Spades Gegam Grigorian Guleghina、Queen of Spades Gergiev、Kirov Philips）、MusicWeb RCA／Delos／Opus Arte 三篇、arkiv、en 維基歌劇條目與 discography、de 維基 Gergiev，都沒有這份錄音的聽感描述。Grigorian 唱 Herman 僅為派工外推測，未列入 facts。WebSearch 用在第 195 號。故事梗概「三張牌」依 en 維基劇情段。"
+ },
+ {
+  "i": 194,
+  "artist": "Georg Solti",
+  "album": "Humperdinck: Hänsel und Gretel",
+  "year": {
+   "value": 1978,
+   "recorded": "1978",
+   "src": "https://www.classicstoday.com/review/review-8846/"
+  },
+  "facts": [
+   {
+    "text": "1978 年 Decca 的錄音室錄音：Georg Solti 指揮維也納愛樂，Brigitte Fassbaender 唱哥哥 Hänsel、Lucia Popp 唱妹妹 Gretel",
+    "src": "https://en.wikipedia.org/wiki/Hansel_and_Gretel_(opera)",
+    "block": "what"
+   },
+   {
+    "text": "Walter Berry 唱父親，Edita Gruberova 唱露水仙子，薑餅小孩由維也納少年合唱團演唱",
+    "src": "https://en.wikipedia.org/wiki/Hansel_and_Gretel_(opera)",
+    "block": "what"
+   },
+   {
+    "text": "故事：兄妹在森林裡迷路，走到一間薑餅屋，被拿甜食誘拐小孩的女巫抓住；最後兩人把女巫推進烤爐，被施法的孩子重獲自由",
+    "src": "https://en.wikipedia.org/wiki/Hansel_and_Gretel_(opera)",
+    "block": "what"
+   },
+   {
+    "text": "這齣歌劇 1893 年 12 月 23 日在威瑪首演，指揮是 Richard Strauss；從早年起就和聖誕節連在一起",
+    "src": "https://en.wikipedia.org/wiki/Hansel_and_Gretel_(opera)",
+    "block": "story"
+   },
+   {
+    "text": "作曲的點子來自 Humperdinck 的妹妹，她先為孩子們寫了以這個童話為本的歌",
+    "src": "https://en.wikipedia.org/wiki/Hansel_and_Gretel_(opera)",
+    "block": "story"
+   },
+   {
+    "text": "ClassicsToday 的 Dan Davis 認為這一版主角是 Solti：分量重、有 Richard Strauss 味道，把常被當成「兒童歌劇」的作品認真對待，代價是少了一些別版的親切可愛",
+    "src": "https://www.classicstoday.com/review/review-8846/",
+    "block": "sound"
+   },
+   {
+    "text": "錄音明亮，樂團色彩清楚，低音銅管洪亮，弦樂（尤其大提琴）溫暖",
+    "src": "https://www.classicstoday.com/review/review-8846/",
+    "block": "sound"
+   },
+   {
+    "text": "錄音做了舞台音效：女巫的叫聲加了回聲；母親打翻牛奶罐聽起來像打破大窗戶",
+    "src": "https://www.classicstoday.com/review/review-8846/",
+    "block": "sound"
+   },
+   {
+    "text": "同一樂評盛讚 Popp 的 Gretel 嗓音銀亮，Hamari 的母親一角則偏單薄、有時尖銳",
+    "src": "https://www.classicstoday.com/review/review-8846/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday 評 Artistic 9／Sound 9，非 Reference Recording",
+    "src": "https://www.classicstoday.com/review/review-8846/"
+   },
+   {
+    "text": "MusicWeb 的 RCA 版評論認為 Eichhorn 版是立體聲時代最值得收的版本，Solti 版值得一探但偶爾不耐煩",
+    "src": "https://musicwebinternational.com/2024/03/humperdinck-hansel-und-gretel-rca/"
+   },
+   {
+    "text": "葛萊美、Gramophone 獎：沒查到",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "story：為什麼在 1978 年錄、錄音經過查不到（試過 ClassicsToday、MusicWeb 五篇 Hänsel 評論、audaud、en 維基、葛萊美 21／22 屆頁面未見 Humperdinck）。聽感只有 ClassicsToday 一個來源；「Solti 偶爾不耐煩」(MusicWeb) 與「分量重」是不同形容，不能互相當 src2。Apple 掛名 Lucia Popp（演出者欄），指揮為 Solti。"
+ },
+ {
+  "i": 195,
+  "artist": "Leonie Rysanek & Karl Böhm",
+  "album": "R. Strauss: Die Frau ohne Schatten",
+  "year": {
+   "value": 1956,
+   "recorded": "1955-11/12",
+   "src": "https://music.apple.com/tw/album/r-strauss-die-frau-ohne-schatten/1452793598"
+  },
+  "facts": [
+   {
+    "text": "Karl Böhm 指揮維也納愛樂的 Decca 錄音，Leonie Rysanek 唱皇后、Hans Hopf 唱皇帝、Paul Schöffler 唱染匠 Barak、Christel Goltz 唱染匠之妻、Elisabeth Höngen 唱奶媽",
+    "src": "https://www.musicweb-international.com/classrev/2022/Mar/Bohm-Decca-4851588.htm",
+    "block": "what"
+   },
+   {
+    "text": "1955 年 11 月 28 日至 12 月 10 日分次錄於維也納 Musikverein 大廳",
+    "src": "https://www.musicweb-international.com/classrev/2022/Mar/Bohm-Decca-4851588.htm",
+    "block": "what",
+    "src2": "https://musicbrainz.org/release-group/d5b81fde-d16d-4487-93fd-dd616cca3061"
+   },
+   {
+    "text": "故事：半是靈界之身的皇后沒有影子（象徵不能生育），必須在三天內得到一個影子，否則皇帝會化為石頭；她向染匠之妻買影子，最後不忍奪走別人的幸福而拒絕，反而因此得到影子",
+    "src": "https://en.wikipedia.org/wiki/Die_Frau_ohne_Schatten",
+    "block": "what"
+   },
+   {
+    "text": "1955 年 11 月維也納國家歌劇院戰後重建重開，同一時期 Böhm 在那裡指揮這齣戲；Decca 版依據的正是這套舞台製作",
+    "src": "https://www.musicweb-international.com/classrev/2022/Mar/Bohm-Decca-4851588.htm",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Vienna_State_Opera"
+   },
+   {
+    "text": "幾週前同一批卡司（只換一位）在歌劇院的現場也留下了錄音，日後由 Orfeo 發行",
+    "src": "https://www.classicstoday.com/review/review-12270/",
+    "block": "story"
+   },
+   {
+    "text": "這是此劇第一套錄音室全劇錄音；在此之前只有現場與廣播錄音",
+    "src": "https://operadis-opera-discography.org.uk/CLSTFRAU.HTM",
+    "block": "story"
+   },
+   {
+    "text": "是立體聲早期的錄音；MusicWeb 稱以年代來說音質驚人地好",
+    "src": "https://www.musicweb-international.com/classrev/2022/Mar/Bohm-Decca-4851588.htm",
+    "block": "sound"
+   },
+   {
+    "text": "有刪節，主要在第三幕，沿用歌劇院舞台版的刪法",
+    "src": "https://www.musicweb-international.com/classrev/2022/Mar/Bohm-Decca-4851588.htm",
+    "block": "what",
+    "src2": "https://de.wikipedia.org/wiki/Die_Frau_ohne_Schatten"
+   },
+   {
+    "text": "ClassicsToday 形容年輕的 Rysanek 在這份錄音的皇后角色引人入迷又帶詭異感，聲音完好得驚人，包括音偏高之處",
+    "src": "https://www.classicstoday.com/review/review-5895/",
+    "block": "sound"
+   },
+   {
+    "text": "MusicWeb 認為 Rysanek 的皇后從帶著天真，到被迫違抗權威時轉為睿智堅強",
+    "src": "https://www.musicweb-international.com/classrev/2022/Mar/Bohm-Decca-4851588.htm",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "MusicWeb Böhm Decca 盒裝評論稱其為「前所未有的參考錄音」，若非刪節會是首選",
+    "src": "https://www.musicweb-international.com/classrev/2022/Mar/Bohm-Decca-4851588.htm"
+   },
+   {
+    "text": "ClassicsToday 在評現場版時說 Decca 版與 Orfeo 現場版必須擁有其一",
+    "src": "https://www.classicstoday.com/review/review-12270/"
+   },
+   {
+    "text": "獎項：沒查到",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠ Apple ℗ 1956；MusicBrainz 首發寫 2002-08-22 是 CD 再版年，不是首發，year 用 1956。派工提到的「Decca 本來不想錄、暖氣沒開、不拿酬勞」沒找到任何打開得了的來源（WebSearch 1 次、en／de 維基、Böhm 與 Goltz 條目、MusicWeb 盒裝評論、ClassicsToday、Time 頁面只有 JS 空殼），一律未收。Rysanek 聽感兩家說的不是同一個形容，故不填 src2。"
+ },
+ {
+  "i": 196,
+  "artist": "Lisa Della Casa & Georg Solti",
+  "album": "R. Strauss: Arabella",
+  "year": {
+   "value": 1958,
+   "recorded": "1957",
+   "src": "https://musicbrainz.org/release/9858aac0-b884-4877-a833-910c0bfd368d"
+  },
+  "facts": [
+   {
+    "text": "1957 年 Decca 錄音：Georg Solti 指揮維也納愛樂，Lisa Della Casa 唱 Arabella、George London 唱追求她的 Mandryka、Hilde Güden 唱妹妹 Zdenka",
+    "src": "https://musicbrainz.org/release/9858aac0-b884-4877-a833-910c0bfd368d",
+    "block": "what",
+    "src2": "https://www.classicstoday.com/review/review-5895/"
+   },
+   {
+    "text": "故事：1860 年左右的維也納，家道中落的伯爵夫婦想讓長女 Arabella 嫁給有錢人，為了省嫁妝把次女扮成男孩；誤會之後兩對有情人成婚",
+    "src": "https://musicwebinternational.com/2025/04/r-strauss-arabella-naxos/",
+    "block": "what"
+   },
+   {
+    "text": "這是 Strauss 與劇作家 Hofmannsthal 最後一次合作，Hofmannsthal 1929 年去世時只定稿了第一幕；歌劇 1933 年首演",
+    "src": "https://musicwebinternational.com/2025/04/r-strauss-arabella-naxos/",
+    "block": "story"
+   },
+   {
+    "text": "這套是 Solti 頂替退出的 Karl Böhm 接下的；在 1958 年開始錄《尼貝龍指環》之前，這是他唯一的全劇歌劇錄音",
+    "src": "https://en.wikipedia.org/wiki/Georg_Solti",
+    "block": "story"
+   },
+   {
+    "text": "Della Casa 1951 年在慕尼黑首次演唱 Arabella，此後成了她的招牌角色",
+    "src": "https://en.wikipedia.org/wiki/Lisa_Della_Casa",
+    "block": "story"
+   },
+   {
+    "text": "Solti 年輕時在戰後慕尼黑歌劇院任總監，浸在正宗的 Strauss 傳統裡",
+    "src": "https://www.classicstoday.com/review/big-boxes-soltis-strauss-operas/",
+    "block": "story"
+   },
+   {
+    "text": "ClassicsToday 認為 Della Casa 與 Solti 合作的 Arabella 近乎完美",
+    "src": "https://www.classicstoday.com/review/review-10990/",
+    "block": "sound"
+   },
+   {
+    "text": "另一位 ClassicsToday 樂評形容第一幕 Della Casa 與 Güden 的二重唱閃閃發亮，Solti 指揮得很體貼",
+    "src": "https://www.classicstoday.com/review/review-5895/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "David Hurwitz 稱此套（及 Salome 等三套）仍是該劇的參考版本",
+    "src": "https://www.classicstoday.com/review/big-boxes-soltis-strauss-operas/"
+   },
+   {
+    "text": "Dan Davis：近乎完美",
+    "src": "https://www.classicstoday.com/review/review-10990/"
+   },
+   {
+    "text": "維基稱 Della Casa 此錄音被認為是最佳之一",
+    "src": "https://en.wikipedia.org/wiki/Lisa_Della_Casa"
+   },
+   {
+    "text": "獎項：沒查到",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "派工印象「Solti 第一次錄整齣歌劇」：en 維基 Georg Solti 寫「除 1957 Arabella 外，到 Das Rheingold（1958）前沒有錄過全劇」，支持 Arabella 是第一套（沒有其他更早的），但只有一個來源。聽感皆 ClassicsToday 同站，不填 src2。"
+ },
+ {
+  "i": 197,
+  "artist": "Wolfgang Sawallisch",
+  "album": "R. Strauss: Capriccio",
+  "year": {
+   "value": null,
+   "recorded": "1957/1958",
+   "src": "https://operadis-opera-discography.org.uk/CLSTCAPR.HTM"
+  },
+  "facts": [
+   {
+    "text": "1957 至 58 年的錄音室錄音：Wolfgang Sawallisch 指揮愛樂管弦樂團（Philharmonia），Elisabeth Schwarzkopf 唱伯爵夫人",
+    "src": "https://operadis-opera-discography.org.uk/CLSTCAPR.HTM",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/Capriccio_discography"
+   },
+   {
+    "text": "同台的有 Nicolai Gedda（作曲家 Flamand）、Dietrich Fischer-Dieskau（詩人 Olivier）、Hans Hotter（劇院總監 La Roche）、Christa Ludwig（女演員 Clairon）、Eberhard Wächter（伯爵）",
+    "src": "https://operadis-opera-discography.org.uk/CLSTCAPR.HTM",
+    "block": "what"
+   },
+   {
+    "text": "在倫敦錄音",
+    "src": "https://www.colinscolumn.com/wolfgang-sawallisch-the-warner-classics-edition-complete-opera-recordings-mozart-orff-schubert-richard-strauss-wagner-weber/",
+    "block": "what"
+   },
+   {
+    "text": "故事：一位伯爵夫人在追求她的詩人與作曲家之間拿不定主意，其實也是在問詩與音樂哪一個比較偉大",
+    "src": "https://en.wikipedia.org/wiki/Capriccio_(opera)",
+    "block": "what"
+   },
+   {
+    "text": "Capriccio 是 Strauss 最後一部歌劇，1942 年 10 月在慕尼黑首演",
+    "src": "https://en.wikipedia.org/wiki/Capriccio_(opera)",
+    "block": "story"
+   },
+   {
+    "text": "這是單聲道錄音；ClassicsToday 評 2000 年前後的重製版嘶聲較少、人聲與樂器的層次和色彩都比 1987 年的版本好",
+    "src": "https://www.classicstoday.com/review/review-5068/",
+    "block": "sound"
+   },
+   {
+    "text": "ClassicsToday 的 Jed Distler 認為在此劇的三套正式錄音裡，這一套合作最緊密、指揮最柔軟靈活、演唱水準最難找到對手",
+    "src": "https://www.classicstoday.com/review/review-5068/",
+    "block": "sound"
+   },
+   {
+    "text": "同一篇稱讚 Sawallisch 帶領下的樂團輕靈而善於表達",
+    "src": "https://www.classicstoday.com/review/review-5068/",
+    "block": "sound"
+   },
+   {
+    "text": "Schwarzkopf 1953 年與唱片製作人 Walter Legge 結婚；Legge 正是愛樂管弦樂團的創辦人",
+    "src": "https://en.wikipedia.org/wiki/Elisabeth_Schwarzkopf",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday 評 Artistic 10／Sound 6，列為 Reference Recording",
+    "src": "https://www.classicstoday.com/review/review-5068/"
+   },
+   {
+    "text": "維基：Sawallisch 的 EMI 錄音中，Capriccio 是備受推崇的一套",
+    "src": "https://en.wikipedia.org/wiki/Wolfgang_Sawallisch"
+   },
+   {
+    "text": "獎項：沒查到",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "⚠ year：首次發行年查不到（MusicBrainz 只有 1987、2000 CD；Apple ℗ 2000 為重製），value 留 null。派工說 Walter Legge 製作：沒打開任何寫明他製作本套的頁面（en／de 維基 Capriccio 與 discography、Legge 與 Schwarzkopf 條目、ClassicsToday、colinscolumn、arkiv、MusicBrainz），故只收他與 Schwarzkopf 結婚、創辦樂團（樂團創辦出自同頁）。為什麼是單聲道：查不到。ClassicsToday 6 寫 sonic upgrade 是指 2000 年這版對 1987 版。掛名只有 Sawallisch，主角是 Schwarzkopf。"
+ },
+ {
+  "i": 198,
+  "artist": "Beniamino Gigli",
+  "album": "Giordano: Andrea Chénier",
+  "year": {
+   "value": null,
+   "recorded": "1941",
+   "src": "https://music.apple.com/tw/album/giordano-andrea-ch%C3%A9nier-1941-recording/192027894"
+  },
+  "facts": [
+   {
+    "text": "1941 年的全劇錄音：男高音 Beniamino Gigli 唱詩人 Chénier、Maria Caniglia 唱 Maddalena、男中音 Gino Bechi 唱 Gérard",
+    "src": "https://en.wikipedia.org/wiki/Andrea_Ch%C3%A9nier_discography",
+    "block": "what"
+   },
+   {
+    "text": "Oliviero de Fabritiis 指揮米蘭史卡拉劇院的管弦樂團與合唱團",
+    "src": "https://en.wikipedia.org/wiki/Andrea_Ch%C3%A9nier_discography",
+    "block": "what"
+   },
+   {
+    "text": "故事：法國大革命時期，詩人 Chénier 與伯爵小姐 Maddalena 相愛；曾是她家僕人的革命者 Gérard 出於嫉妒誣告他，最後兩人一起走上斷頭台",
+    "src": "https://en.wikipedia.org/wiki/Andrea_Ch%C3%A9nier",
+    "block": "what"
+   },
+   {
+    "text": "這齣歌劇 1896 年 3 月 28 日就在米蘭史卡拉劇院首演",
+    "src": "https://en.wikipedia.org/wiki/Andrea_Ch%C3%A9nier",
+    "block": "story"
+   },
+   {
+    "text": "故事大致取材於真實的法國詩人 André Chénier（1762–1794），他在大革命中被處決",
+    "src": "https://en.wikipedia.org/wiki/Andrea_Ch%C3%A9nier",
+    "block": "story"
+   },
+   {
+    "text": "Chénier 是 Gigli 在 1920、30 年代特別有代表性的角色之一，他後來錄下了整部",
+    "src": "https://en.wikipedia.org/wiki/Beniamino_Gigli",
+    "block": "story"
+   },
+   {
+    "text": "Gigli 生於 1890 年，錄這套時五十出頭",
+    "src": "https://en.wikipedia.org/wiki/Beniamino_Gigli",
+    "block": "story"
+   },
+   {
+    "text": "轉製版由 Naxos 於 2003 年發行",
+    "src": "https://music.apple.com/tw/album/giordano-andrea-ch%C3%A9nier-1941-recording/192027894",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到具名獎項或樂評首選",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "⚠ year：原始（78 轉）發行年查不到，value 留 null；Naxos 轉製 ℗ 2003。派工說 1941 年 11 月：只確認 1941 年（Apple 標題、en 維基 discography），月份與戰時背景沒找到針對本錄音的來源。sound 試過：src.py（Andrea Chenier 1941 Gigli Caniglia Fabritiis）、ClassicsToday（1931 版、Gigli 的 Tosca 1938、Corelli 合輯、HMV 全集）、MusicWeb 搜尋與舊站猜測網址（404）、arkiv、en 維基三頁、it 維基，都沒有這套的聽感描述。第 6 條與第 4 條等為歌劇與演唱者背景，錄音本身資料偏薄。"
+ },
+ {
+  "i": 199,
+  "artist": "Anita Cerquetti",
+  "album": "Ponchielli: La Gioconda",
+  "year": {
+   "value": 1958,
+   "recorded": "1957-07",
+   "src": "https://musicbrainz.org/release-group/5d09f884-27b2-4192-8264-72e2bfc28444"
+  },
+  "facts": [
+   {
+    "text": "1957 年 Decca 錄音室錄音：Gianandrea Gavazzeni 指揮，Anita Cerquetti 唱 Gioconda，Mario del Monaco、Ettore Bastianini、Giulietta Simionato、Cesare Siepi 同台",
+    "src": "https://en.wikipedia.org/wiki/Anita_Cerquetti",
+    "block": "what"
+   },
+   {
+    "text": "1957 年 7 月在佛羅倫斯 Teatro Comunale 錄音",
+    "src": "https://musicbrainz.org/release-group/5d09f884-27b2-4192-8264-72e2bfc28444",
+    "block": "what"
+   },
+   {
+    "text": "故事背景是十七世紀的威尼斯：街頭歌女 Gioconda 愛著貴族 Enzo，他卻愛別人；她最後成全兩人，為了不落入密探 Barnaba 手中而自盡",
+    "src": "https://en.wikipedia.org/wiki/La_Gioconda_(opera)",
+    "block": "what"
+   },
+   {
+    "text": "這齣歌劇 1876 年在米蘭史卡拉劇院首演",
+    "src": "https://en.wikipedia.org/wiki/La_Gioconda_(opera)",
+    "block": "story"
+   },
+   {
+    "text": "Cerquetti 短暫的生涯裡只有兩張商業錄音室錄音，都是 1957 年替 Decca 錄的：一張詠嘆調專輯和這套全劇",
+    "src": "https://en.wikipedia.org/wiki/Anita_Cerquetti",
+    "block": "story",
+    "src2": "https://de.wikipedia.org/wiki/Anita_Cerquetti"
+   },
+   {
+    "text": "1958 年 1 月她臨時頂替病倒的 Maria Callas 在羅馬演《Norma》，同時兩地趕場；健康大受影響，1961 年三十歲時完全退出舞台",
+    "src": "https://en.wikipedia.org/wiki/Anita_Cerquetti",
+    "block": "story"
+   },
+   {
+    "text": "她後來受訪說，不想再承受那種壓力和沒完沒了的趕場",
+    "src": "https://de.wikipedia.org/wiki/Anita_Cerquetti",
+    "block": "after"
+   },
+   {
+    "text": "ClassicsToday 的 Robert Levine 覺得這套錄音室版她唱得相當拘謹、照本宣科，1956 年佛羅倫斯現場版投入得多",
+    "src": "https://www.classicstoday.com/review/review-9083/",
+    "block": "sound"
+   },
+   {
+    "text": "MusicWeb 一篇評論認為 Cerquetti 這類聲音比 Callas 更天生適合 Gioconda 這個角色",
+    "src": "https://musicwebinternational.com/2024/05/ponchielli-la-gioconda-pristine-audio-3/",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "MusicWeb 評 Decca 四套《La Gioconda》彼此都是市面最佳版本的競爭者，本套列為其一",
+    "src": "https://musicwebinternational.com/2024/02/ponchielli-la-gioconda-1876-decca/"
+   },
+   {
+    "text": "ClassicsToday 稱本套表現很溫順（反面意見）",
+    "src": "https://www.classicstoday.com/review/review-9083/"
+   },
+   {
+    "text": "獎項：沒查到",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "派工「唯一的錄音室全本歌劇」：en 與 de 維基都寫她只有兩張 Decca 商業錄音（詠嘆調＋本套），支持成立。Apple 演出者欄漏了 Cerquetti 與 del Monaco、Bastianini。聽感：只有 ClassicsToday 一家對本套表演下評語；MusicWeb 那句是聲型不是聽感。1958 為首發年（MusicBrainz 註記 Original Release 1958、Apple ℗ 1958）。"
+ },
+ {
+  "i": 200,
+  "artist": "Samuel Ramey",
+  "album": "Date with the Devil",
+  "year": {
+   "value": 2002,
+   "recorded": "2000-10",
+   "src": "https://www.classicstoday.com/review/review-8119/"
+  },
+  "facts": [
+   {
+    "text": "低男中音 Samuel Ramey 的個人選曲專輯，Julius Rudel 指揮慕尼黑廣播管弦樂團，Naxos 發行",
+    "src": "https://www.classicstoday.com/review/review-8119/",
+    "block": "what"
+   },
+   {
+    "text": "曲目全是魔鬼題材：Berlioz、Meyerbeer、Boito、Liszt、Offenbach、Gounod、Stravinsky 的作品",
+    "src": "https://www.classicstoday.com/review/review-8119/",
+    "block": "what"
+   },
+   {
+    "text": "2000 年 10 月分三天錄成",
+    "src": "https://www.classicstoday.com/review/review-8119/",
+    "block": "what"
+   },
+   {
+    "text": "在慕尼黑 Gasteig 音樂廳現場演出並錄音，2002 年夏天出 CD",
+    "src": "https://en.wikipedia.org/wiki/Samuel_Ramey",
+    "block": "what"
+   },
+   {
+    "text": "這套節目源自 1996 年紐約 Avery Fisher Hall 的同名音樂會，Ramey 唱了十四首魔鬼詠嘆調，之後帶著它巡迴各國",
+    "src": "https://en.wikipedia.org/wiki/Samuel_Ramey",
+    "block": "story"
+   },
+   {
+    "text": "Ramey 以「三個魔鬼」聞名：Boito 的《Mefistofele》、Gounod 的《Faust》、Berlioz 的《浮士德的天譴》；在《霍夫曼的故事》裡也一人唱四個反派",
+    "src": "https://en.wikipedia.org/wiki/Samuel_Ramey",
+    "block": "story"
+   },
+   {
+    "text": "ClassicsToday 的 Robert Levine 認為他已過巔峰，嗓音仍美而寬，但常有明顯抖動；Boito 與 Gounod 的詠嘆調唱得不錯，《浮士德的天譴》選段偏平淡",
+    "src": "https://www.classicstoday.com/review/review-8119/",
+    "block": "sound"
+   },
+   {
+    "text": "同一篇指出專輯把現場與棚內補錄混在一起，聽得出哪些是現場（有的結尾有熱烈掌聲，有的一片安靜）",
+    "src": "https://www.classicstoday.com/review/review-8119/",
+    "block": "sound"
+   },
+   {
+    "text": "樂團與指揮表現不錯，除伴奏外還單獨演奏 Rákóczi 進行曲和 Liszt《梅菲斯特圓舞曲》的一段；錄音聲音沒問題",
+    "src": "https://www.classicstoday.com/review/review-8119/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday 評 Artistic 7／Sound 8，非 Reference Recording",
+    "src": "https://www.classicstoday.com/review/review-8119/"
+   },
+   {
+    "text": "獎項：沒查到",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "本張是選曲專輯不是歌劇，故沒有「這齣戲在演什麼」，以節目主題代替。錄音年月：ClassicsToday 寫 2000 年 10 月三天（至少一次現場、另有棚內補錄）。首發：en 維基寫 2002 年夏天、MusicBrainz 2002-05，兩者月份不同但同年。聽感只有 ClassicsToday。"
  }
 ]

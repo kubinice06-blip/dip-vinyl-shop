@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 5 批（歌劇 41 張）上架
+
+接第 4 批，同一個工作階段。Kleiber《魔彈射手》《蝙蝠》、Chailly 與 Bartoli《灰姑娘》、Sutherland 與 Pavarotti《聯隊之花》、Kempe 與 Keilberth 兩張《羅恩格林》、Sawallisch《唐懷瑟》、Abbado《馬克白》《西蒙．波卡涅拉》、Dessay《拉克美》、Solti《糖果屋》、Böhm《沒有影子的女人》、Cerquetti《喬宮達》、Lenya《三便士歌劇》等。
+
+- 稀有度：傳奇 1（195）、史詩 10、獨特 16、稀有 10、普通 4；經典 2／3／4／5＝2／6／20／13；頂點 0。封面逐張目視。
+- 簡介兩支寫作＋主線審稿，改 3 處（見 `rulings.md`）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b05.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 41 筆與 KV 82 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜第 4 批演出者介紹 29 位上線（ar-d-947），補修卡 164 簡介
 
 接第 4 批（小提琴與大提琴 41 張）。還沒有介紹的演出者 29 位補上（含八筆合掛名）。
