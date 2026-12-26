@@ -1,4 +1,4 @@
-// 五題 → 心情 → 抽牌 → 解牌。頁面跟檢查腳本共用這一份。
+// 五題 → 心情 → 給一張牌 → 解牌。頁面跟檢查腳本共用這一份。
 export const makeEngine = D => {
   const M = D.moods, nM = M.length, S4 = 1.2;
   const P = D.q.map(q => M.map((_, m) => { const s = q.p.reduce((t, r) => t + r[m], 0); return q.p.map(r => (r[m] + S4) / (s + 4 * S4)); }));
@@ -12,7 +12,7 @@ export const makeEngine = D => {
     const R = L.map(i => { let e = 0; for (let o = 0; o < 4; o++) { const r = p.map((x, m) => x * P[i][m][o]), z = r.reduce((a, b) => a + b); e += z * H(r.map(x => x / z)); } return [i, e]; }).sort((a, b) => a[1] - b[1]).slice(0, A.length ? 8 : 20);
     return R[Math.floor(rnd() * R.length)][0];
   };
-  /* 解牌：前四題算出心情，第五題是那件事現在怎樣，兩個一起挑一份。答案只拿來挑，不會出現在字裡。這一格最近都看過了，換第二像的心情 */
+  /* 解牌：前四題算出心情，第五題是在想哪一種事，兩個一起挑一份。答案只拿來挑，不會出現在字裡。這一格最近都看過了，換第二像的心情 */
   const read = (A, t, recent = []) => {
     const p = post(A), mx = Math.max(...p), by = M.map((_, m) => m).sort((a, b) => p[b] - p[a]).map(m => M[m].id), n = A.reduce((s, [q, o]) => s + q + o, 0), at = k => D.read[k].map((x, i) => ({ k, id: k + i, ...x })).filter(x => x.t === t);
     const C = (mx < D.flat ? ['balance', by[0], by[1]] : by.slice(0, 3)).map(at), L = C.map(L => L.filter(x => !recent.includes(x.id))).find(L => L.length) || C[0], x = L[n % L.length];
