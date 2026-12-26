@@ -10,6 +10,17 @@
 - 驗證：64 種各三份、專輯跟斷語都沒重複、唸到他選的 0 處、一份中位 111 字；192 張封面逐張看過；手機跟電腦三種寬度斷語沒有折行，改字、重開、上一題都正常。準不準沒有找人試，等店主看。
 - 下一步：店主點頭 → 補第 21 題、分好六組、照同樣做法寫完；之後才談接上網站。
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 13 批（管樂、吉他、豎琴、打擊樂與指揮家 36 張）上架
+
+接第 12 批，同一個工作階段。管樂有 Stoltzman＋Goode、Marcel Moyse、Gazzelloni、Michala Petri＋Keith Jarrett、Thunemann、Baborák、Maurice André、Alison Balsom、Eugene Rousseau；吉他有 Barrueco、David Russell、山下和仁、Sharon Isbin、楊雪霏；豎琴吉野直子、打擊樂 Evelyn Glennie；指揮有 Schuricht、Golovanov、Steinberg、Konwitschny、Skrowaczewski、Frühbeck de Burgos、Temirkanov、Paavo Järvi、Iván Fischer 兩張、Kirill Petrenko、Harding、Mäkelä、Roth、朝比奈隆、小林研一郎、佐渡裕、水藍、van Zweden；另有 Rolf Lislevand。
+
+- 稀有度：普通 19／稀有 13／獨特 4；經典 2／3／4＝4／19／13；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核；年份、試聽換軌與不寫的事見 `rulings.md`「第 13 批」。
+- `run/qa.mjs`：「德國唱片評論獎」是獎名，不再被「評論」一詞誤抓。
+- 這批的演出者介紹（ar-d-956）還沒寫，接著上；作曲家介紹的補洞研究跑到 ar-d-964，內文等店主看過試寫稿才寫。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b13.json`、`seed_cards.json`、`data/composers.json`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 36 筆與 KV 79 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 12 批（歌手、合唱團與聲樂名盤 43 張）上架
 
 接第 11 批，同一個工作階段。古樂團有 Antonini《海頓 2032》第一集、Emmanuelle Haïm、Raphaël Pichon、L'Arpeggiata 兩張；歌手有 Galli-Curci、Florence Foster Jenkins、Anna Moffo、Agnes Baltsa、von Stade、Battle＋Wynton Marsalis、Quasthoff＋von Otter、DiDonato、Garanča、Kirchschlager、Damrau、和慧、黃英、鮫島有美子、David Daniels、米良美一、Orliński、Schipa、Mario Lanza、Bergonzi、Schreier＋Schiff、Flórez、Villazón、Paul Robeson、Hvorostovsky、Gerhaher、Hampson、René Pape；合唱與重唱有 The King's Singers、Voces8、Tenebrae、木十字兒童合唱團、Libera、The Swingle Singers、台北室內合唱團；另有 Nadia Boulanger、Barenboim《崔斯坦與伊索德》、Karajan《莎樂美》。
