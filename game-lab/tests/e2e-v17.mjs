@@ -400,6 +400,7 @@ for (const [W, H] of SIZES) {
         await until(page, () => !!window.DipLabEv17.state(), null, 9000); await sleep(600); const s = await S7(page), g = await g17(page), w = s && (s.w === 'ev' ? s.k : s.w), tri = k === 'tri' ? await C(page, () => { const T = window.DipLabEngine.triOf(window.__lab.run, window.DipLabContent); return !!T && T.can; }) : true, lock = k === 'lock' ? ((await lockOf(page)) || { q: [] }).q.filter(q => q && q[2] != null).length === 3 : true;
         out[k] = t && w === k && g === 'ok' && tri && lock || { t, s, g, tri, lock }; await shot(page, '31-' + k);
       }
+      const dl = await fight(page).then(() => true, () => false); out.對決裡不壓字 = dl && await C(page, () => { const R = s => { const e = document.querySelector(s), r = e && e.getBoundingClientRect(); return r && r.width ? r : null; }, a = R('.lb-try-chip'), t = R('.lb-top .wt-chip'); return !a ? '沒有試玩鈕' : !t ? '沒有獎勵小標' : a.left < t.right && a.right > t.left && a.top < t.bottom && a.bottom > t.top ? '試玩鈕壓到獎勵小標' : true; }); await shot(page, '31-duel');
       out.補給不重複 = new Set(sup).size === 4 || sup; rec(31, Object.values(out).every(x => x === true) && !errs(page).length, { out, e: errs(page) });
     } catch (x) { rec(31, false, String(x && x.message).slice(0, 300)); if (page) await shot(page, '31-x'); } finally { if (ctx) await ctx.close(); }
   }
