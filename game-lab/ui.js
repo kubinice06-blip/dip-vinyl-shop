@@ -4476,7 +4476,8 @@
     var un = unlockedNow(), first = !un.length;
     if (!first && un.indexOf(o.ace) < 0) o.ace = un.indexOf(save.lastAce) >= 0 ? save.lastAce : un[0];
     var nro = { seedKey: k, runNo: o.runNo > 0 ? o.runNo | 0 : nextRunNo(k), ace: o.ace, prologue: !!o.prologue, relics: o.prologue ? [] : (save.relics || []).slice(), seeds: seeds,
-      want: (save.want || []).slice(-200) };       // 想要清單快照（SPEC-B §5.2）
+      want: (save.want || []).slice(-200) };
+    if (!o.prologue && Array.isArray(o.gifts)) nro.gifts = o.gifts.slice();   // 老闆送的自己挑了哪幾張（pick5Flow；沒挑過那一頁＝不加這欄）       // 想要清單快照（SPEC-B §5.2）
     // 店主 12-10（FEEDBACK-1 一：「我點開沒有新東西還是長一樣」）：序章那一趟也要 v7 快照。序章打完是同一趟接著打第 1 位，沒有快照＝新玩家整個第一趟都是舊規則。
     //   engine newRun 本來就有這個參數（sim 量測一直這樣跑）；序章那一場本身照舊規則、舊畫面（fightSetup 在 prologue 不傳 v7；畫面 v7r 在 'pending' 回 false）
     if (o.prologue) nro.v7Prologue = true;
@@ -4612,8 +4613,9 @@
       dlg.run(C.script.again).then(function () {
         // 老闆那句說完、走去特價箱之前：從唱片櫃挑種子（店主 11-13 §1 裁定 2；櫃裡沒有能帶的就跳過）
         //   第 C 波（SPEC-C §4.7）：挑完種子多一步「從哪裡開始？」（第 1 位＋打到過的中繼點；只有第 1 位不出現）
-        return seedPickFlow(tier).then(function (seeds) {
-          return cpPickFlow().then(function (from) { createRun({ ace: tier, prologue: false, seeds: seeds, from: from }); if (tc) { save.run.tryc = 1; persist(); } topLabel(); if (ace10()) { dlg.clear(); if (UI.camName !== 'full') cam('full'); var gk = giftKeepLine(save.run); if (gk) stageSay('o', gk, 'owner', 2600); gearBack(save.run); return stripMore(sc, anchorOf('o')); } });   // 等那幾張飛進底下那排，才往特價箱走（不然小封面飛在面板上面、底下那排被蓋住）
+        return (pick5On() ? pick5Flow(tier) : seedPickFlow(tier)).then(function (x) {
+          var p5 = x && !Array.isArray(x) ? x : null, seeds = p5 ? p5.seeds : x || [];
+          return cpPickFlow().then(function (from) { createRun({ ace: tier, prologue: false, seeds: seeds, gifts: p5 ? p5.gifts : null, from: from }); if (tc) { save.run.tryc = 1; persist(); } topLabel(); if (ace10()) { dlg.clear(); if (UI.camName !== 'full') cam('full'); var gk = p5 ? '' : giftKeepLine(save.run); if (gk) stageSay('o', gk, 'owner', 2600); gearBack(save.run); return stripMore(sc, anchorOf('o')); } });   // 等那幾張飛進底下那排，才往特價箱走（不然小封面飛在面板上面、底下那排被蓋住）
         });
       }).then(function () {
         dlg.clear();
@@ -4709,6 +4711,81 @@
     return id;
   }
   function topAxes(c) { var m = Math.max(c.c || 0, c.o || 0, c.h || 0); return ATTRS.filter(function (a) { return (c[a] || 0) === m; }); }
+  // ---- 開局五張自己挑（店主 2026-12-26）：老闆送的五張跟自己的收藏擺在同一頁，挑滿五張才走；上面五格＝已經挑的，點一下拿掉。
+  //   自己的最多 max 張（樂歷 Lv 12 起 4）。片況跟真的開局一樣：老闆送的有新有舊、自己的全新。回 {seeds, gifts}；沒有收藏可以挑（只剩老闆那五張）＝不開這一頁、回 null（照送五張）
+  function pick5On() { return ace10() && tryCondNew(); }          // ?v9=0、?cond=0 照原本那一頁（挑完老闆補）
+  function pick5Flow(tier) {
+    var own = seedPool(tier), b = bringNow(tier), G = giftsFor(tier).filter(function (id) { return id !== b; }), N = giftsFor(tier).length, max = Math.min(N, seedMaxNow());
+    if (!own.length) return Promise.resolve(null);
+    var rk = function (x, y) { var A = card(x), B = card(y); return E.peak(B) - E.peak(A) || E.power(B) - E.power(A) || (x < y ? -1 : x > y ? 1 : 0); };
+    own.sort(rk); if (b && own.indexOf(b) >= 0) { own.splice(own.indexOf(b), 1); own.unshift(b); } else b = null;
+    var tmp = null; try { tmp = E.newRun(C, { seedKey: 'p5', runNo: 2, ace: tier, prologue: false }); } catch (e) { console.error(e); }   // 只拿來看老闆那五張開局是第幾級，不存
+    var grade = function (id) { var q = tmp && tmp.cond && G.indexOf(id) >= 0 ? E.condOf(tmp, id) : null; return q ? q.g : E.condGrades ? E.condGrades(C)[0] : 'NEW'; };
+    return new Promise(function (res) {
+      var picked = b ? [b] : [], filter = 'all', done = false, tf = 0, flt = [['all', SU('pickAll')]].concat(ATTRS.map(function (a) { return [a, ZH[a]]; }));
+      var tile = function (id, gift) {
+        var c = card(id), ef = gift && tmp && tmp.cond ? E.effCard(C, tmp, id) : null;
+        return tileHTML(c, { store: !gift && isStore(id), lexp: !gift && isLexp(id), enc: !gift && isEncSrc(id), brought: id === b, cnd: grade(id), starCard: ef || undefined, cls: 'ax-' + E.topAttr(c) + (gift ? ' gf' : ''), info: false, data: 'data-pick="' + esc(id) + '" role="button" tabindex="0"' + (gift ? '' : ' data-ax="' + topAxes(c).join(' ') + '"') });
+      };
+      var html = '<div class="sdtop"><div class="hd"><h3>' + esc(SU('p5Title')) + '</h3><div class="p5s" role="group"></div><span class="sub cnt" aria-live="polite"></span></div>' +
+        '<p class="note sdn">' + esc(SU('p5Sub', { max: max })) + '</p></div>' +
+        '<h4 class="p5h">' + esc(SU('p5Gift')) + '</h4><div class="lb-rgrid lb-seeds p5g">' + G.map(function (id) { return tile(id, true); }).join('') + '</div>' +
+        '<div class="p5r"><h4 class="p5h">' + esc(SU('p5Own')) + '</h4><div class="lb-filters sd" role="group">' + flt.map(function (f) { return '<button type="button" class="lb-btn' + (f[0] === 'all' ? ' on' : ' ' + f[0]) + '" data-f="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('') + '</div></div>' +
+        '<div class="lb-rgrid lb-seeds p5o">' + own.map(function (id) { return tile(id, false); }).join('') + '</div>' +
+        '<p class="sub lb-sdempty" hidden>' + esc(SU('pickEmpty')) + '</p>' +
+        '<div class="foot two"><button type="button" class="lb-btn" data-a="none"></button><button type="button" class="lb-btn pri key" data-a="ok"></button></div>';
+      var s = sheet(html, 'seeds p5'), cnt = qs('.cnt', s), okb = qs('[data-a=ok]', s), nob = qs('[data-a=none]', s), tray = qs('.p5s', s);
+      var mine = function () { return picked.filter(function (id) { return own.indexOf(id) >= 0; }).length; };
+      function mark() {
+        var full = picked.length >= N, of = mine() >= max;
+        qsa('.lb-seeds .lb-ct', s).forEach(function (t) {
+          var id = t.getAttribute('data-cid'), on = picked.indexOf(id) >= 0, gf = t.classList.contains('gf'), no = !on && (full || (!gf && of));
+          t.classList.toggle('sel', on); t.classList.toggle('no', no);
+          if (!gf) t.classList.toggle('off', filter !== 'all' && (' ' + t.getAttribute('data-ax') + ' ').indexOf(' ' + filter + ' ') < 0);
+          t.setAttribute('aria-pressed', on ? 'true' : 'false'); if (no) t.setAttribute('aria-disabled', 'true'); else t.removeAttribute('aria-disabled');
+        });
+        qsa('[data-f]', s).forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-f') === filter); });
+        var em = qs('.lb-sdempty', s); if (em) em.hidden = !!qsa('.p5o .lb-ct:not(.off)', s).length;
+        var h = ''; for (var i = 0; i < N; i++) { var c = picked[i] && card(picked[i]); h += c ? '<button type="button" class="p5c" data-out="' + esc(c.id) + '" aria-label="' + esc('《' + c.album + '》') + '">' + coverHTML(c, { info: false, badge: false }) + '</button>' : '<span class="p5c e"></span>'; }
+        tray.innerHTML = h;
+        cnt.textContent = SU('pickCount', { n: picked.length, max: N });
+        okb.disabled = !full; okb.textContent = full ? SU('p5Go') : SU('p5Left', { n: N - picked.length });
+        nob.textContent = SU(full ? 'p5Clear' : picked.length ? 'p5Fill' : 'p5All');
+      }
+      function say(k) { sfx('tick'); qsa('.lb-toast.sdfull', app()).forEach(function (x) { x.remove(); }); toast(SU(k, { max: max }), 'sdfull'); }
+      function fill() { G.concat(own).forEach(function (id) { if (picked.length < N && picked.indexOf(id) < 0 && (G.indexOf(id) >= 0 || mine() < max)) picked.push(id); }); }
+      function out() { done = true; lpOff(); sfx('select'); closeSheet(s); res({ seeds: picked.filter(function (id) { return own.indexOf(id) >= 0; }), gifts: picked.filter(function (id) { return own.indexOf(id) < 0; }) }); }
+      mark(); roomForSheet(s);
+      // 按住唱片＝唱片資訊（放開的那一下不算「挑」；跟下一頁特價區、換王牌同一套）
+      var lp = null, swallow = false, lpOff = function () { if (lp) { clearTimeout(lp.h); lp = null; } };
+      s.addEventListener('pointerdown', function (e) {
+        swallow = false; lpOff(); var t = e.target.closest && e.target.closest('[data-pick]'); if (!t || (e.button != null && e.button > 0)) return;
+        var me = lp = { x: e.clientX, y: e.clientY, h: setTimeout(function () { if (lp !== me || done) return; lp = null; swallow = true; sfx('tick'); info(t.getAttribute('data-pick'), { from: 'seeds' }); }, 450) };
+      });
+      s.addEventListener('pointermove', function (e) { if (lp && (Math.abs(e.clientX - lp.x) > 10 || Math.abs(e.clientY - lp.y) > 10)) lpOff(); });
+      ['pointerup', 'pointercancel'].forEach(function (k) { s.addEventListener(k, lpOff); });
+      s.addEventListener('keydown', function (e) { var t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.hasAttribute && t.hasAttribute('data-pick')) { e.preventDefault(); swallow = false; t.click(); } });
+      s.addEventListener('click', function (e) {
+        if (swallow) { swallow = false; return; }
+        if (done) return; var on = function (q) { return e.target.closest && e.target.closest(q); };
+        var f = on('[data-f]'), pk = on('[data-pick]'), x = on('[data-out]'), a = on('[data-a]'), i;
+        if (f) { filter = f.getAttribute('data-f'); sfx('tick'); mark(); return void s.dispatchEvent(new Event('scroll')); }   // 篩掉幾張：「下面還有 n 張」重算
+        if (pk || x) {
+          var id = pk ? pk.getAttribute('data-pick') : x.getAttribute('data-out'); i = picked.indexOf(id);
+          if (i >= 0) { picked.splice(i, 1); sfx('tick'); return mark(); }
+          if (!pk) return;
+          if (picked.length >= N) return say('p5Full');
+          if (own.indexOf(id) >= 0 && mine() >= max) return say('p5OwnFull');
+          picked.push(id); sfx('select'); return mark();
+        }
+        if (!a) return;
+        if (a.getAttribute('data-a') === 'ok') { if (picked.length >= N) out(); return; }
+        if (picked.length >= N) { if (Date.now() - tf < 700) return; picked = []; sfx('tick'); return mark(); }   // 剛補滿：同一顆鈕變成「重挑」，連點兩下不要清掉
+        var none = !picked.length; tf = Date.now(); fill(); sfx('select'); mark(); if (none && picked.length >= N) out();
+      });
+      autoAct(function () { picked = E.seedPolicy(C, own, max, max); fill(); mark(); okb.click(); }, 260);
+    });
+  }
   function seedPickFlow(tier) {
     var pool = seedPool(tier);
     if (!pool.length) return Promise.resolve([]);
@@ -5664,7 +5741,7 @@
       dlg.run(beats, function (ui) {
         if (ui === 'stake' && card(aceId)) {
           save.seen.bossGift = nth + 1; persist();      // 這句點掉、面板打開才算講過：剛開始打字就重新整理（切出去被系統收掉），第一次那句不能就這樣永遠聽不到（審查 ui-6）
-          var p = cardPanel(card(aceId), { guard: true, title: '他用過的那張', isNew: !!isNew, newText: (un || gain) ? TU('newOwn') : null,
+          var p = cardPanel(card(aceId), { guard: true, title: '他用過的唱片', isNew: !!isNew, newText: (un || gain) ? TU('newOwn') : null,
             unlock: un ? { tier: un, title: TU('unlocked', tierVars(un)), sub: TU('unlockedSub') } : null,
             note: gain ? AU('gotNew') : null, buttons: [{ label: '收進唱片櫃', value: 'ok', pri: true }] });   // 這張是王牌：下一趟是點老闆換，不在「從唱片櫃帶唱片」那一排（E.canSeed 擋）→ 不寫「下一趟就能帶」；怎麼換寫在上面那塊（v143 試玩：照鈕上那句去唱片櫃找，找不到）
           if (un) later(function () { sfx('win'); }, 650);              // 鎖頭打開那一下

@@ -627,6 +627,7 @@ export function contentProblems(C, E) {
   ok(C.shopUi && C.shopUi.seedTag && C.shopUi.giftTag, 'shopUi.seedTag／giftTag（包包面板、賣給老闆的小籤）');
   { const SD = ((C.seeds || {}).ui) || {};
     const need = { pickTitle: [], pickSub: ['max'], pickCount: ['n', 'max'], pickTake: [], picked: [], pickGo: [], pickNone: [], pickAll: [], pickEmpty: [], pickFull: ['max'],
+      p5Title: [], p5Sub: ['max'], p5Gift: [], p5Own: [], p5Go: [], p5Left: ['n'], p5All: [], p5Fill: [], p5Clear: [], p5Full: [], p5OwnFull: ['max'],
       keepTitle: [], keepSub: [], keepPick: [], keepCount: ['n'], keepLater: [], keepDone: ['album'], keepNone: [], fromBag: [], fromDrop: [],
       shelfOwn: ['n'], shelfOwnSub: [], shelfOwnEmpty: [], shelfKnown: ['n', 'total'], shelfKnownSub: [], storeTag: [] };
     for (const [k, ph] of Object.entries(need)) ok(typeof SD[k] === 'string' && SD[k] && ph.every(x => SD[k].includes('{' + x + '}')), 'seeds.ui.' + k + (ph.length ? '（要有 ' + ph.map(x => '{' + x + '}').join('') + '）' : ''));

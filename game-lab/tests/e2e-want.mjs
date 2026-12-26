@@ -133,7 +133,7 @@ for (const [W, H] of SIZES) {
     await night(page); if (k === 'boss2') { await C(page, () => { window.__lab.own([window.__lab.run.bossCard], 'boss'); window.__lab.go('night'); }); await sleep(600); await night(page); }   // 他那張王牌已經有了
     const g = await nightGeo(page), tap = await tapReady(page, '.wt-one'), d = await until(page, () => window.__lab.screen() !== 'night', null, 12000);
     await until(page, () => (window.__lab.run.want15 || {}).f === 1 || !!window.__lab.run.duel, null, 20000); const w = await W15(page);
-    const ok = k === 'first' ? /老闆免費幫你洗一張/.test(g.q) && w.pick === 1 : /木箱/.test(g.q) && w.pick == null && (k === 'boss' ? /三張挑一張.*他那張《/.test(g.go[0].s) && /k-his/.test(g.go[0].pic) : /三張挑一張/.test(g.go[0].s) && !/他那張|《/.test(g.go[0].s) && /k-crate/.test(g.go[0].pic));
+    const ok = k === 'first' ? /老闆免費幫你洗一張/.test(g.q) && w.pick === 1 : /木箱/.test(g.q) && w.pick == null && (k === 'boss' ? /三張挑一張.*他的《/.test(g.go[0].s) && /k-his/.test(g.go[0].pic) : /三張挑一張/.test(g.go[0].s) && !/他的《|《/.test(g.go[0].s) && /k-crate/.test(g.go[0].pic));
     rec(5, g.go.length === 1 && /^下一位：/.test(g.go[0].t) && /▸/.test(g.go[0].t) && ok && tap && d && !errs(page).length, { k, q: g.q, b: g.go[0].t, s: g.go[0].s, 圖: g.go[0].pic, w, e: errs(page) });
   } catch (x) { rec(5, false, k + ' ' + x.message.slice(0, 200)); } finally { await ctx.close(); } }
   // ---------------------------------------------------------------- 6 說情後先回店裡

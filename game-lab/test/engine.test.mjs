@@ -13127,5 +13127,19 @@ section('80 v15 每出一次降一級（店主 2026-12-25「然後讓唱片每�
       ok(steps > 400 && lose > 5 && (QUICK || broke > 0), '（真的走了幾步、輸過幾場、播壞過幾張）', [steps, lose, broke]); } }
 });
 
+section('81 開局自己挑老闆送的哪幾張（店主 2026-12-26「老闆送的就是在唱片櫃給玩家挑，而不是挑完後才自動補進包包」；newRun 的 o.gifts）：照挑的進背包、片況跟著那張、亂給的不收、少給的補滿、沒給＝逐字照舊', () => {
+  EN.setCtx(null); const K = Object.assign({}, C0V9, { cards: CARDS, bins: BINS }), S = JSON.stringify, own = Object.keys(K.cards).filter(id => EN.canSeed(K, id) && !['hall', 'pearl', 'heresy'].some(t => EN.giftsOf(K, t).includes(id))).slice(40, 44);
+  let n = 0; const bad = [];
+  for (const ace of ['hall', 'pearl', 'heresy']) { const G = EN.giftsOf(K, ace), mk = o => EN.newRun(K, Object.assign({ seedKey: 'p5-' + ace, runNo: 2, ace, prologue: false }, o)), base = mk({});
+    for (let k = 0; k <= 3; k++) { const seeds = own.slice(0, k), need = G.length - k;
+      for (let m = 0; m < 1 << G.length; m++) { const pick = G.filter((x, i) => m >> i & 1).reverse(); if (pick.length !== need) continue; n++;
+        const r = mk({ seeds, gifts: pick }); if (S(r.bag) !== S(seeds.concat(pick)) || S(r.gifts) !== S(pick) || S(r.seeds) !== S(seeds)) bad.push([ace, k, m, r.bag]);
+        if (r.cond && (pick.some(id => EN.condOf(r, id).g !== EN.condOf(base, id).g) || seeds.some(id => EN.condOf(r, id).g !== 'NEW'))) bad.push([ace, k, m, 'cond']); }
+      if (S(mk({ seeds })) !== S(mk({ seeds, gifts: null })) || S(mk({ seeds })) !== S(mk({ seeds, gifts: G.slice(0, need) }))) bad.push([ace, k, '照舊']); }
+    const x = mk({ seeds: [own[0]], gifts: ['沒有這張', own[1], G[4], G[4], own[0], G[3]] }); if (S(x.bag) !== S([own[0], G[4], G[3], G[0], G[1]])) bad.push([ace, '亂給', x.bag]);
+    const y = mk({ seeds: [], gifts: [] }); if (S(y) !== S(base)) bad.push([ace, '空的']); }
+  ok(!bad.length && n === 3 * (1 + 5 + 10 + 10), '每一種挑法：背包、送的、自己的、片況都對', { n, bad: bad.slice(0, 4) });
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }

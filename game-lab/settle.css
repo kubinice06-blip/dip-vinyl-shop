@@ -136,8 +136,9 @@
 /* ---------- 三張蓋著的露出上緣（卡背跟 loot.css .lt-back 同一個樣子） */
 .tl-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;margin-top:auto;padding:0 2px;overflow:hidden;opacity:1;}
 .tl-pk{border-top:8px solid transparent;box-sizing:content-box;}
-.lb-sheet.tally .tl-pk+.foot{margin-top:0;padding-top:0;}   /* 三張從黑鈕後面探出頭 */
-.lb-sheet.tally.roomy .tl-pk+.foot{margin-top:calc(-1*var(--rg,0px));}   /* 高螢幕每一列中間撐開的那一份，不要撐在它們中間 */
+.lb-sheet.tally .tl-pk+.foot{margin-top:12px;}   /* 整排露出來，離黑鈕那條線一段，不要貼著像被蓋住 */
+.lb-sheet.tally .tl-pk.no+.foot{margin-top:0;padding-top:0;}   /* 沒有那一排：黑鈕上面只留 .tl-pk 自己那 8 px，最矮的手機洗片那列第二行才放得下 */
+.lb-sheet.tally .tl-pk.no{height:0!important;}.tl-pk.no .pk{display:none;}   /* 放不下＝整排不出現，只剩 8 px 間隔，黑鈕照樣貼在最下面（settle.js fit） */
 .tl-pk.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;}
 .tl-pk .pk{position:relative;display:block;width:100%;aspect-ratio:1/1;background:#1b1b1b;border:1px solid var(--ink);transition:transform .3s cubic-bezier(.3,1.4,.5,1);}
 @supports not (aspect-ratio:1/1){.tl-pk .pk{height:0;padding-top:100%;}}
@@ -229,8 +230,8 @@
 .tally.boss.k6 .tl-gv .gt{gap:0;}
 .tally.boss.k6 .tl-deal{margin-top:4px;}
 /* 高螢幕：面板比內容高一大截＝封面、「送你」那框放大，剩的平分給每一列中間（settle.js fit 算 --rg） */
-.lb-sheet.tally.roomy{gap:var(--rg,0px);}
-.tally.roomy>.tl-sp{margin-top:calc(-1*var(--rg,0px));}   /* 那 8 px 不要再多吃一份間隔 */
+.lb-sheet.tally.roomy,.lb-sheet.tally.air{gap:var(--rg,0px);}   /* air＝那排唱片沒出現，剩的一點高平分給每一列中間 */
+.tally.roomy>.tl-sp,.tally.roomy>.tl-pk.no+.foot,.tally.air>.tl-pk.no+.foot{margin-top:calc(-1*var(--rg,0px))!important;}   /* 那 8 px 不要再多吃一份間隔 */
 .tally.roomy:not(.boss) .tl-cv{width:180px;height:180px;}
 .tally.boss.roomy .tl-b5{margin-top:22px;}
 .tally.boss.big .tl-bt h3{font-size:20px;line-height:26px;}

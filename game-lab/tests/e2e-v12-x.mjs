@@ -98,7 +98,7 @@ for (const [w, h] of SIZES) {
         await tap(page, '[data-a=go]'); await duelReady(page); await sleep(500);
         const L = await ev(page, () => { const A = window.DipLabDuel.api(), d = A.duel(), E = window.DipLabEngine; return { why: E.apexWhy(d), look: E.apexLook(d), ty: [...new Set(d.e.hand.map(c => E.backOf(c)))] }; }); if (L.why !== null) { out.push('（' + L.why + '）'); await ctx.close(); continue; }
         await tap(page, '.dl [data-tut="card-ace"]'); await sleep(500); const line = await ev(page, () => { const e = document.querySelector('.dl .v9o'); return e ? e.textContent.replace(/\s+/g, '') : ''; });
-        const want = L.look.to.length ? `現在播：${ZH[L.look.attr]}不准出，他得換${L.look.to.map(a => ZH[a]).join('或')}` : `現在播：他說的那張${ZH[L.look.attr]}不准出`; if (L.look.to.length) wrote++; if (!line.includes(want)) bad.push(['字', want, line.slice(-60)]);
+        const want = L.look.to.length ? `現在播：${ZH[L.look.attr]}不准出，他得換${L.look.to.map(a => ZH[a]).join('或')}` : `現在播：他說的${ZH[L.look.attr]}不准出`; if (L.look.to.length) wrote++; if (!line.includes(want)) bad.push(['字', want, line.slice(-60)]);
         await tap(page, '.dl [data-tut="apex-go"]'); await sleep(900); const n = await ev(page, () => { const d = window.DipLabDuel.api().duel(); return { said: d.plan.hint.attr, real: d.plan.attr }; });
         if (n.said !== n.real || (L.ty.length > 1 && n.said === L.look.attr) || (L.look.to.length && !L.look.to.includes(n.said))) bad.push([L.look, n]); out.push(ZH[L.look.attr] + '→' + ZH[n.said]); if (page._errors.length) bad.push(page._errors[0]);
       } catch (e) { bad.push('中斷：' + e.message); } await ctx.close();

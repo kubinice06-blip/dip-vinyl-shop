@@ -124,6 +124,8 @@ const OFF_TOPIC = { 卡池: '背包', 包包: '背包', 手牌: '台上的唱片
   寶箱: '木箱', 戰利品: '打贏可以挑的', 種子格: '開局可帶幾張', 菁英: '達人', 戰力: '對決', 保底: '至少', 重抽: '再翻一次', 發動: '用', 對戰: '唱盤台／對決', 命中: '剋中', 打倒: '打贏', 解鎖階梯: '每一級開什麼',
   吸血: '餘韻', 反傷: '回授', 爆擊: '爆音', 暴擊: '爆音', 技能: '寫出做什麼', 裝備: '配件', 副本: '試煉', 關卡: '第 n 位', 敵人: '客人', 敵方: '他', 怪物: '客人', 玩家: '你', 傷害: '扣多少' };
 const OFF_TOPIC_OK = [['charedit.js', '包包'], ['chars.js', '包包頭']];
+// 店主 2026-12-26「避免寫「那張」很不口語」：寫「他的唱片」「哪張」「《專輯》」。店主自己寫的兩句一字不動；畫面不印的設計備註（典故…）照放
+const THAT_ONE = s => /那張/.test(s.replace('在那張長桌上的木箱裡', '').replace('他把那張名盤擦得發亮', ''));
 const HAS_CJK = /[㐀-鿿　-〿＀-￯]/;
 // 「入耳」：舊的軸名不准（入耳 5、入耳：）；店主 11-12 的教學句用它當白話「難入耳」（再難入耳、難入耳），照用
 const AXIS_IN = [/入耳\s?[0-9０-９：:]/, /(^|[^一-鿿])入\s?[0-9０-９]/, /[經冷](典|門)?\s?[0-9０-９]*\s?[／/、・|｜ ]\s?入(?![一-鿿])/, /^入[:：]?$/];
@@ -135,6 +137,7 @@ function scanStrings(file, strings, opts = {}) {
     const at = file + ':' + line;
     for (const f of FORBID) if (s.includes(f)) err(at, '禁用字串「' + f + '」→ ' + s.slice(0, 60));
     if (HAS_CJK.test(s)) for (const w of Object.keys(OFF_TOPIC)) if (s.includes(w) && !OFF_TOPIC_OK.some(([f, k]) => file.endsWith(f) && s.includes(k))) err(at, '跟黑膠無關的行話「' + w + '」（改寫：' + OFF_TOPIC[w] + '）→ ' + s.slice(0, 60));
+    if (THAT_ONE(s)) err(at, '「那張」不口語（店主 12-26；改寫成「他的唱片」「哪張」或直接寫專輯名）→ ' + s.slice(0, 60));
     if (s.includes('—') && (opts.allDash || HAS_CJK.test(s))) err(at, '破折號「—」→ ' + s.slice(0, 60));
     for (const re of AXIS_IN) if (re.test(s)) err(at, '三軸寫成舊名「入」（要寫硬蕊）→ ' + s.slice(0, 60));
     if (/踢館|帖/.test(s) && /切磋/.test(s)) err(at, '踢館帖的字不准有「切磋」（SPEC-H §5.8：跟切磋字面分開）→ ' + s.slice(0, 60));

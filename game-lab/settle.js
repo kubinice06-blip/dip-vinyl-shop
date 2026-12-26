@@ -286,24 +286,27 @@
   //   hold＝這一頁開著、只換了洗片那一列：照現在的高重排，鏡頭不動
   function fit(s, hold, ms) {
     var boss = s.classList.contains('boss'), own = boss && !qs('.tl-gv', s), ks = own ? ['k7', 'k1', 'k5', 'k2', 'k3', 'k4', 'k6'] : boss ? ['k1', 'k5', 'k2', 'k3', 'k4', 'k6'] : ['k1', 'k2', 'k3', 'k5', 'k4'], mx = hold ? Math.max(S.need, H.panelAt(S.need)) : H.maxPanel();   // k5＝唱片架、深耕那幾句（只留上面的數字）
-    ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'roomy', 'big', 'nt'].forEach(function (k) { s.classList.remove(k); }); s.style.removeProperty('--rg');
-    var pk = qs('.tl-pk', s); if (pk) pk.style.height = '0px';
+    ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'roomy', 'air', 'big', 'nt'].forEach(function (k) { s.classList.remove(k); }); s.style.removeProperty('--rg');
+    var pk = qs('.tl-pk', s); if (pk) pk.classList.add('no');   // 先當作那一排不在，其他的排好再看放不放得下
     var nat = function () { return Math.ceil(H.naturalH(s)); }, h = nat(), high = function (n) { return hold ? mx : Math.max(n, H.panelAt(n)); };   // high＝要 n 這麼高，鏡頭停下來面板實際多高（高螢幕：鏡頭有上限，面板會比要的還高）
     for (var i = 0; i < ks.length && h > mx; i++) { s.classList.add(ks[i]); if (ks[i] === 'k1') s.classList.remove('k7'); h = nat(); }   // k7＝沒有「送你」那框：五格縮小、縫收緊，經驗那一列留著；還是放不下才照原本的順序收
     s.classList.toggle('scr', h > mx + 2);                         // 比五種螢幕最矮的（548）還矮：全收了還是放不下＝可以捲，不要被黑鈕切掉（五種螢幕都不會）
     if (pk) {
-      // 剩下的高給三張蓋著的露出上緣（跟著等一下那一排唱片要的高：按下去鏡頭才不會再動一次）；跟上面那一列的 8 px 間隔算在 .tl-pk 自己身上（settle.css）
-      var want = Math.min(mx, Math.max(h + 28, H.lootH ? H.lootH(S.o.p) : 0)), left = high(want) - h;
-      if (left >= 20) pk.style.height = Math.min(left, Math.round(pk.offsetWidth / (qsa('.pk', pk).length || 3) * .8)) + 'px';
-      h = Math.max(h, want);
+      // 蓋著的那一排：放得下就整張露出來，放不下就整排不出現；不要只露上緣（店主 2026-12-26「下面三張被遮住」）。跟上面那一列的 8 px 間隔算在 .tl-pk 自己身上（settle.css）
+      pk.classList.remove('no'); var one = qs('.pk', pk).offsetWidth; pk.style.height = one + 'px';
+      var hf = nat(), ok = one > 0 && hf <= mx; if (!ok) pk.classList.add('no');
+      h = Math.max(ok ? hf : h, Math.min(mx, H.lootH ? H.lootH(S.o.p) : 0));   // 跟等一下那一排唱片要的高對齊：按下去鏡頭才不會再動一次
     }
     // 高螢幕：面板比內容高一大截＝封面、「送你」那框放大，再有剩的平分給每一列中間（不要在黑鈕上面空一大塊）
     var gap = function () { return high(h) - nat(); };
     if (gap() > 60) {
       s.classList.add('roomy'); if (!pk) h = nat();
       if (own && gap() > 150) { s.classList.add('big'); h = nat(); }   // 傳說那頁沒有「送你」那框、也沒有洗片列：錢自己一行放大、經驗條占滿一行
-      var n = qsa(':scope > *', s).filter(function (x) { return x.offsetHeight && !x.matches('.tl-sp'); }).length - 1, g = n > 0 ? Math.min(!own ? (pk || boss ? 24 : 54) : s.classList.contains('big') ? 54 : 36, Math.floor((gap() - 6) / n)) : 0;   // 傳說那頁沒有「送你」那框（那張王牌已經有了）＝列數少，每一列中間多分一點
+      var n = qsa(':scope > *', s).filter(function (x) { return x.offsetHeight && !x.matches('.tl-sp,.tl-pk.no'); }).length - 1, g = n > 0 ? Math.min(!own ? (pk || boss ? 24 : 54) : s.classList.contains('big') ? 54 : 36, Math.floor((gap() - 6) / n)) : 0;   // 傳說那頁沒有「送你」那框（那張王牌已經有了）＝列數少，每一列中間多分一點
       if (g > 2) { s.style.setProperty('--rg', g + 'px'); if (!pk) h = nat(); }
+    } else if (pk && pk.classList.contains('no') && gap() > 6) {   // 那排唱片沒出現、只剩一點高：平分給每一列中間，黑鈕上面、下面都不要空一塊
+      var n2 = qsa(':scope > *', s).filter(function (x) { return x.offsetHeight && !x.matches('.tl-pk'); }).length - 1, g2 = n2 > 0 ? Math.floor(gap() / n2) : 0;
+      if (g2 > 0) { s.classList.add('air'); s.style.setProperty('--rg', g2 + 'px'); }
     }
     // 「共 $n」放不下就收：小結算跟 +$n 同一行；傳說那頁跟經驗條同一行（條至少留 40 px）
     var ln = qs('.tl-cl', s), rw = qs('.tl-row', s), br = rw && qs('.bar', rw), xp = rw && qs('.tl-xp', rw);

@@ -6,7 +6,7 @@
 //   A5 第一次看穿：老闆那句蓋過名牌、「B 面」不拆行；「簽名」籤翻的＝老闆不說看穿他   A6 播王牌那一手又看穿他：兩顆籤都看得到（Exodus 播了他就說實話、Filth 掀開的不算，這兩張不會）   A7 他什麼都沒說：「現在播」那行說得對
 //   A8 Zodiac：換一個屬性才剋得到的那幾張，標換成那個屬性、描金框、寫「剋他」，張數對；打開就先選那個屬性
 //   A9 第 1 位客人：台上五張＝老闆送的五張、大封面標「老闆送的」；老闆那句等客人那句收掉   A10 第二張：背包裡「換王牌」、只有一張就沒有；老闆拿出來那句＋旁邊的小封面（點了開「帶哪一張？」），不疊、不跟客人搶話
-//   A11 再挑戰一趟：五張飛進底下那排、不被面板蓋住；帶了自己的＝老闆說的張數＝真的留的   A12 以前帶 '77 Live 的存檔：留著、面板三張、換走換得回來、下一趟還是它
+//   A11 再挑戰一趟：五張飛進底下那排、不被面板蓋住；帶了自己的＝五張自己挑、老闆不再報張數，留的＝挑的   A12 以前帶 '77 Live 的存檔：留著、面板三張、換走換得回來、下一趟還是它
 //   A13 清掉唱片櫃之後重新整理：不會白送第二張   A14 試玩面板「王牌」那一段，每一顆都到得了   A15 打輸那場戲底下的格數、張數＝結算頁的張數   A16 大封面底下那行：放得下的整段寫、放不下的整段不寫
 import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle as openTitle0, tapAt, tapSay, answerBargain } from './e2e-lib.mjs';
 const openTitle = (p, q) => openTitle0(p, q).catch(() => openTitle0(p, q));   // 機器很忙時標題 8 秒還沒好：再開一次
@@ -154,20 +154,20 @@ S.A10 = [['A10 背包', async (W, H, ok) => {
 for (const n of [0, 3]) (S.A11 = S.A11 || []).push(['A11 帶 ' + n + ' 張', async (W, H, ok) => {
   const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 4 }, stop: true });
   await page.evaluate(n => { const s = JSON.parse(localStorage.dipGameLab_v1), C = window.DipLabContent, own = Object.keys(C.cards).filter(id => !(C.gifts.hall || []).includes(id) && !Object.values(C.aces).includes(id)).slice(40, 46); if (n) own.forEach(id => { s.shelf[id] = { at: 'x#1', seen: true, own: true, src: 'bin' }; }); s.v = 6; s.run = null; s.runs = [{ reached: 4, ace: 'hall' }, { reached: 6, ace: 'hall' }]; s.prologueDone = true; s.tutorialDone = true; localStorage.dipGameLab_v1 = JSON.stringify(s); }, n);
-  await openTitle(page, Q('')); await jsClick(page, '[data-a=push]'); const t0 = Date.now(); let line = '', hid = 0, flew = 0;
+  await openTitle(page, Q('')); await jsClick(page, '[data-a=push]'); const t0 = Date.now(); let line = '', hid = 0, flew = 0, p5 = false;
   while (Date.now() - t0 < 60000) {
     const x = await page.evaluate(() => { const st = document.querySelector('.lb-strip'), sh = document.querySelector('#panel > .lb-sheet'), dr = document.querySelector('.ec-drawer'), fly = [...document.querySelectorAll('.lb-fly')].filter(f => +getComputedStyle(f).opacity > .2), sr = st && st.getBoundingClientRect(), cover = e => { if (!e || !sr) return false; const r = e.getBoundingClientRect(); return r.height > 20 && r.top < sr.bottom - 4 && r.bottom > sr.top + 4; };
       return { s: window.__lab.screen(), sheet: (sh || {}).className || '', o: (document.querySelector('.ds-say') || {}).textContent || '', fly: fly.length, bad: fly.length && (!sr || sr.height <= 10 || cover(sh) || cover(dr)) }; });
     if (/替你留著/.test(x.o)) line = x.o; if (x.fly) { flew = Math.max(flew, x.fly); if (x.bad) hid++; }
     if (x.s === 'night' || x.s === 'duel') break;
     if (x.fly) { await sleep(40); continue; } if (/arming/.test(x.sheet)) { await sleep(60); continue; }
-    if (/seeds/.test(x.sheet)) { await sleep(300); await page.evaluate(n => { const p = document.querySelector('#panel > .lb-sheet'); [...p.querySelectorAll('.lb-ct .lb-pickb')].filter(e => !e.disabled).slice(0, n).forEach(e => e.click()); }, n); await sleep(300); await page.evaluate(() => { const p = document.querySelector('#panel > .lb-sheet'), o = p && (p.querySelector('[data-a=ok]:not([disabled])') || p.querySelector('.foot .lb-btn:not([disabled])')); if (o) o.click(); }); await sleep(80); continue; }
+    if (/seeds/.test(x.sheet)) { await sleep(300); await page.evaluate(n => { const p = document.querySelector('#panel > .lb-sheet'); [...p.querySelectorAll(p.classList.contains('p5') ? '.p5o [data-pick]' : '.lb-ct .lb-pickb')].filter(e => !e.disabled).slice(0, n).forEach(e => e.click()); }, n); await sleep(300); p5 = p5 || /p5/.test(x.sheet); if (/p5/.test(x.sheet)) { await jsClick(page, '.lb-sheet.seeds [data-a=none]'); await sleep(900); } await page.evaluate(() => { const p = document.querySelector('#panel > .lb-sheet'), o = p && (p.querySelector('[data-a=ok]:not([disabled])') || p.querySelector('.foot .lb-btn:not([disabled])')); if (o) o.click(); }); await sleep(80); continue; }
     if (await page.$('.ec-drawer [data-a=tog]') || /bargain/.test(x.sheet)) { await sleep(200); await answerBargain(page); await sleep(700); continue; }
     if (x.sheet) { await sleep(200); await page.evaluate(() => { const p = document.querySelector('#panel > .lb-sheet'); if (!p) return; const o = p.querySelector('[data-a=skip],[data-a=ok]:not([disabled]),[data-a=go]:not([disabled]),.foot .lb-btn:not([disabled]),.lb-btn:not([disabled])'); if (o) o.click(); }); await sleep(200); continue; }
     if (x.s === 'scene') await jsClick(page, '.lb-dq'); await sleep(60);
   }
   const s = await saveOf(page), left = await page.evaluate(r => { const E = window.DipLabEngine, C = window.DipLabContent; return r.bag.filter(id => !E.isSeed(r, C, id) && E.isGift(r, C, id)).length; }, s.run);
-  ok('飛的時候底下那排看得到、沒被面板蓋住', flew > 0 && hid === 0, { flew, hid }); ok('老闆說的張數＝真的留的張數', left === 5 - n && (left >= 5 ? /那五張/.test(line) : new RegExp('另外' + '零一兩三四'[left] + '張').test(line)), { line, left }); await ctx.close();
+  ok('飛的時候底下那排看得到、沒被面板蓋住', flew > 0 && hid === 0, { flew, hid }); ok('老闆說的張數＝真的留的張數（自己挑過五張的那一趟不用再說）', left === 5 - n && p5 === n > 0 && (p5 ? !line : left >= 5 ? /那五張/.test(line) : new RegExp('另外' + '零一兩三四'[left] + '張').test(line)), { line, left, p5 }); await ctx.close();
 }]);
 S.A12 = [['A12', async (W, H, ok) => {
   const { ctx, page, errs } = await mk(W, H, 'fil', { seed: { pos: 4, aceId: undefined, ownIds: [] }, seen: { ace10: false }, patch: "delete s.run.aceId; delete s.seen.ace10; s.lastAce='heresy'; delete s.lastAceId;" }); await waitScreen(page, 'night', 20000); await sleep(1500); await clearSay(page);

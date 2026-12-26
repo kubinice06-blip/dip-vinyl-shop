@@ -4432,7 +4432,9 @@
     // 包包＝種子（0–3 張）＋老闆送的補到 4 張（v6 第 3 段 assist 開著＝5 張；種子跟送的重複：送的往下補下一張）；序章那一趟不挑（裁定 2）
     const G = giftsOf(content, ace);                             // v6 第 3 段：assist.gift5 開著＝每派多送第 5 張
     const seeds = prologue ? [] : seedsOf(content, o.seeds, o.seedMax);   // 第 D 波：o.seedMax（樂歷 Lv12 起 4 格＝送的全換掉）
-    const gifts = G.filter(id => !seeds.includes(id)).slice(0, Math.max(0, G.length - seeds.length));
+    // o.gifts（店主 2026-12-26「老闆送的就是在唱片櫃給玩家挑」）：玩家自己從老闆送的那組裡挑的，排前面；沒給＝照順序拿（逐字現況）。不是那一組的不收，不夠的照順序補
+    const GP = Array.isArray(o.gifts) ? o.gifts.filter((id, k, a) => G.includes(id) && a.indexOf(id) === k) : [];
+    const gifts = GP.concat(G.filter(id => !GP.includes(id))).filter(id => !seeds.includes(id)).slice(0, Math.max(0, G.length - seeds.length));
     const run = {
       v: RUN_V, seedKey, runNo, tier, rng: fnv1a32(seedKey + '#' + runNo) || 1, ace, bossAce: null,
       bag: seeds.concat(gifts), seeds: seeds.slice(), gifts: gifts.slice(), entered: [], drops: [], kept: null,

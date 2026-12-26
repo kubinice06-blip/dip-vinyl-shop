@@ -371,6 +371,24 @@ html.v9c .lb-cv>.alt,html.v9c .ec-alt{padding:2px;justify-content:safe center;al
   font:700 14px/24px var(--zh);text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none;}
 .lb-sheet.seeds .lb-sdempty{margin:12px 0;}
 .lb-sheet.seeds .hd .cnt{font:700 13px 'Space Mono',var(--zh);}
+/* 開局五張自己挑（2026-12-26；ui.js pick5Flow）：上面五格＝已經挑的；老闆送的跟自己的收藏都一排五張；點一下挑、按住看唱片資訊（跟特價區一樣） */
+.lb-sheet.seeds.p5 .p5s{flex:none;display:grid;grid-template-columns:repeat(5,32px);gap:4px;margin-left:auto;margin-right:8px;}
+.p5s .p5c{position:relative;display:block;width:32px;height:32px;padding:0;border:0;background:none;}
+.p5s .p5c.e{border:1.5px dashed #bbb;background:#fafafa;}
+.p5s .p5c .lb-cv{width:32px;height:32px;border-width:1px;display:block;padding:0;aspect-ratio:auto;}
+.lb-sheet.seeds.p5 .p5h{margin:10px 0 0;font:700 13px/18px var(--zh);color:var(--ink);}
+.lb-sheet.seeds.p5 .p5r{display:flex;align-items:flex-end;gap:10px;flex:none;}
+.lb-sheet.seeds.p5 .p5r .p5h{flex:none;padding-bottom:7px;}
+.lb-sheet.seeds.p5 .p5r .lb-filters{flex:1;min-width:0;}
+.lb-sheet.seeds.p5 .lb-rgrid{padding:0 2px;}
+.lb-sheet.seeds.p5 .hd{align-items:center;}
+.lb-sheet.seeds.p5 .lb-ct.sel .lb-cv{outline-offset:0;}
+.lb-sheet.seeds.p5 .lb-seeds{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 7px;}
+.lb-sheet.seeds.p5 .lb-seeds .ar{display:none;}
+.lb-sheet.seeds.p5 .lb-seeds .al{margin-top:4px;}
+.lb-sheet.seeds.p5 .lb-seeds .stars{letter-spacing:-.05em;white-space:nowrap;} .lb-sheet.seeds.p5 .lb-seeds .stars b{margin-right:1px;} .lb-sheet.seeds.p5 .lb-seeds .stars b i{margin-right:0;}
+.lb-sheet.seeds.p5 [data-pick]{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y;}
+.lb-sheet.seeds.p5 .lb-ct.no .lb-cv{opacity:.45;}
 /* 背包裡從唱片櫃帶來的（種子）：背包面板小籤 */
 .lb-ct .sdtag{margin-top:2px;font-size:9px;font-weight:700;color:var(--gold-ink);text-align:center;letter-spacing:.02em;white-space:nowrap;}   /* 深金字：白底對比 ≥4.5（審查 #10） */
 /* 包包面板（包包不限張數，店主 11-16）：張數多了面板自己捲、標題列（張數、錢、✕）黏在上面；兩位客人之間每張底下「賣 $n」，

@@ -84,15 +84,17 @@ const sheet = page => page.evaluate(() => {
     cells: [...s.querySelectorAll('.tl-b5 .c')].map(c => ({ w: (c.querySelector('small') || {}).textContent, top: c.classList.contains('top'), gold: c.classList.contains('gold'), cv: !!c.querySelector('.lb-cv:not(.empty)'), hd: !!c.querySelector('.hd svg,.hd canvas,.hd img') })), give: T('.tl-gv'),
     tot: T('.tl-row .tl-tot') || T('.tl-cl .tl-tot'), btn: s.querySelector('.tl-wb') ? s.querySelector('.tl-wb').innerText.replace(/\s+/g, ' ').trim() : null, w1: T('.tl-w .w1'), w2: T('.tl-w .w2'), sl: s.querySelectorAll('.tl-w .sl').length, fr: s.querySelectorAll('.tl-w .cnd.fr').length, money: window.__lab.run.money,
     gap: (() => { const f = s.querySelector('.foot'), a = [...s.children].filter(e => e !== f && !e.classList.contains('tl-sp') && e.offsetHeight > 0).pop(); return a ? Math.round((f.getBoundingClientRect().top - a.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(a).borderTopWidth) && a.classList.contains('tl-pk') ? 99 : 0)) * 10) / 10 : null; })(), last: (e => e && e.className)([...s.children].filter(e => !e.matches('.foot,.tl-sp') && e.offsetHeight > 0).pop()),
-    say: [...document.querySelectorAll('.ds-say')].map(e => e.textContent).join('/'), cut, small, shop: Math.round(p.top - 32), sc: s.scrollHeight - s.clientHeight, doc: Math.max(document.documentElement.scrollHeight - innerHeight, 0), pre: s.querySelectorAll('.pre').length, goIn: g.bottom <= innerHeight + 1, pk: s.querySelector('.tl-pk') ? s.querySelector('.tl-pk').offsetHeight : 0,
+    say: [...document.querySelectorAll('.ds-say')].map(e => e.textContent).join('/'), cut, small, shop: Math.round(p.top - 32), sc: s.scrollHeight - s.clientHeight, doc: Math.max(document.documentElement.scrollHeight - innerHeight, 0), pre: s.querySelectorAll('.pre').length, goIn: g.bottom <= innerHeight + 1, pk: s.querySelector('.tl-pk') && !s.querySelector('.tl-pk').classList.contains('no') ? s.querySelector('.tl-pk').offsetHeight : 0,
+    // 店主 12-26「下面三張被遮住」：蓋著的那一排要嘛整張看得到、離黑鈕那條線至少 8 px，要嘛整排不出現
+    half: (() => { const r = s.querySelector('.tl-pk'), q = r && r.querySelector('.pk'); const g = s.querySelector('.foot .tl-go') || s.querySelector('.foot button'), un = g && innerHeight - g.getBoundingClientRect().bottom; if (r && un > 20) return '黑鈕下面空 ' + Math.round(un); if (!r || !q.offsetHeight) return ''; const b = q.getBoundingClientRect(), c = r.getBoundingClientRect(), t = s.querySelector('.foot').getBoundingClientRect().top; return c.bottom < b.bottom - 1 || t - b.bottom < 8 || b.height < 40 ? [b.top, b.bottom, c.bottom, t].map(Math.round).join() : ''; })(),
     foe: window.DipLabContent.enemies[window.__lab.run.tally.eid].name, tally: JSON.parse(JSON.stringify(window.__lab.run.tally)) };
 });
 const ready = (page, ms = 6000) => page.waitForFunction(() => { const s = document.querySelector('#panel .lb-sheet.tally'), S = window.DipLabSettle.state(); return !!s && !s.classList.contains('arming') && S && S.left === 0; }, null, { timeout: ms }).then(() => sleep(450)).then(() => true, () => false);
 const run = (page, f, a) => page.evaluate(f, a);
 const next = page => tapReady(page, '.lb-sheet.tally:not(.gone) [data-a=next]', 4000);
 const info = page => page.waitForFunction(() => { const I = window.DipLabCardInfo, c = I.isOpen() && I.current && I.current(); return c ? c.id : null; }, null, { timeout: 2500 }).then(h => h.jsonValue(), () => null);   // 唱片資訊開著的是哪一張
-const okBox = s => !!s && !s.cut.length && !s.small.length && s.sc <= 1 && s.doc <= 1 && s.goIn && s.shop >= 194;
-const box = s => (s ? [s.cut.join('、'), s.small.length ? '字太小 ' + s.small.join(',') : '', 'shop ' + s.shop, 'sc ' + s.sc].filter(Boolean).join(' ') : '沒開');
+const okBox = s => !!s && !s.cut.length && !s.half && !s.small.length && s.sc <= 1 && s.doc <= 1 && s.goIn && s.shop >= 194;
+const box = s => (s ? [s.cut.join("、"), s.half ? "那排唱片被遮住 " + s.half : "", s.small.length ? '字太小 ' + s.small.join(',') : '', 'shop ' + s.shop, 'sc ' + s.sc].filter(Boolean).join(' ') : '沒開');
 async function T(n, w, h, fn) {
   if (!on(n)) return;
   const L0 = []; let e = null; const keep = [];

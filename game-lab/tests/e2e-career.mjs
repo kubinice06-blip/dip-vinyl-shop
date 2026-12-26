@@ -157,7 +157,7 @@ async function watchToasts(page) {
 const toasts = page => C(page, () => (window.__toasts || []).slice());
 const CU = page => C(page, () => { const Cn = window.DipLabContent; return Object.assign({}, Cn.career.ui, { aceTitle: Object.assign({}, Cn.aceTitle), aceNewbie: Object.assign({}, Cn.aceNewbie || {}), best: Cn.summary.best,
   tierOpen: Cn.trial.ui.tierOpen, tier1: (Cn.trial.tiers[0] || {}).text,
-  retryMenu: Cn.trial.ui.retryMenu.slice(), flow: Cn.flow ? JSON.parse(JSON.stringify(Cn.flow.ui)) : null, retryPlea: Cn.lines.owner.retryPlea, pickSub: Cn.seeds.ui.pickSub, giftN: (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, 'hall') : Cn.gifts.hall).length, gigPer: Cn.waveC.stall.gig.lexp, mkLiveUp: Cn.waveC.ui.mkLiveUp }); });
+  retryMenu: Cn.trial.ui.retryMenu.slice(), flow: Cn.flow ? JSON.parse(JSON.stringify(Cn.flow.ui)) : null, retryPlea: Cn.lines.owner.retryPlea, pickSub: Cn.seeds.ui.pickSub, p5Sub: Cn.seeds.ui.p5Sub, giftN: (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, 'hall') : Cn.gifts.hall).length, gigPer: Cn.waveC.stall.gig.lexp, mkLiveUp: Cn.waveC.ui.mkLiveUp }); });
 const stored = page => C(page, () => JSON.parse(localStorage.getItem('dipGameLab_v1') || 'null'));
 // 一份 v8 存檔（D 版形狀）：o.career（null＝沒有這個鍵＝C 波存檔）、o.run（{ace, idx, talent:true＝照 career 的 talentArgs 開, set:{…}}；沒給＝沒有進行中的）、
 //   o.runs、o.best、o.lexpBank、o.lastAce、o.own（再收 n 張能當種子的，src run）。這派預設那張（start）、送的（gift）算擁有
@@ -246,12 +246,13 @@ async function driveToNight(page, onSeeds, ms = 45000) {
   }
   return { ok: false, seeds, cards };
 }
-// 挑種子面板：記下「最多帶 n 張」那行、點 5 張（只會收 max 張）、就這樣開始
+// 挑種子面板：記下「最多帶 n 張」那行、點 5 張（只會收 max 張）、就這樣開始（12-26 起那一頁多了老闆送的：只點自己的）
 async function pickSeeds(page) {
-  const st = await C(page, () => { const s = document.querySelector('.lb-sheet.seeds'); return { sub: (s.querySelector('.sdn') || {}).textContent || '', tiles: s.querySelectorAll('.lb-ct').length }; });
-  await C(page, () => [...document.querySelectorAll('.lb-sheet.seeds [data-pick]')].slice(0, 5).forEach(b => b.click()));
+  const st = await C(page, () => { const s = document.querySelector('.lb-sheet.seeds'); return { sub: (s.querySelector('.sdn') || {}).textContent || '', tiles: s.querySelectorAll('.lb-ct').length, p5: s.classList.contains('p5') }; });
+  await C(page, () => [...document.querySelectorAll(document.querySelector('.lb-sheet.seeds.p5') ? '.p5o [data-pick]' : '.lb-sheet.seeds [data-pick]')].slice(0, 5).forEach(b => b.click()));
   await sleep(250);
   st.picked = await C(page, () => document.querySelectorAll('.lb-sheet.seeds .lb-ct.sel').length);
+  if (st.p5) { await jsClick(page, '.lb-sheet.seeds [data-a=none]'); await sleep(200); }   // 12-26 起五張自己挑：剩下的用老闆的補滿
   await jsClick(page, '.lb-sheet.seeds [data-a=ok]');
   return st;
 }
@@ -494,7 +495,7 @@ async function runSize(browser, w, h) {
       if (want(4)) {
         // v9 天賦板子開著：舊七條不給（品味、聲望、開局錢照新帳號）、備用說情照給；階梯的配件三選一、稀有率、種子 4 格照給（板子關著＝下面 4o）
         const T4 = TALON ? { talent: { plea: 1 }, atk: 0, hp: 0, money: 0 } : { talent: { atk: 1, hp: 1, plea: 1, money: 1 }, atk: 1, hp: 2, money: 500 };
-        const ok4 = dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: x.giftN, max: 4 }) && dn.seeds.picked === 4 && J(r.talent) === J(T4.talent) &&
+        const ok4 = dn.ok && dn.seeds && dn.seeds.sub === fill(dn.seeds.p5 ? x.p5Sub : x.pickSub, { n: x.giftN, max: 4 }) && dn.seeds.picked === 4 && J(r.talent) === J(T4.talent) &&
           r.atk === b.atk + T4.atk && r.def === b.def && r.maxHp === b.maxHp + T4.hp && r.money + r.spent - r.earned === b.money + T4.money && r.plea === 1 && r.relicPick === 3 && r.goldAdd === 0.01 &&
           r.seeds.length === 4 && J(r.bag4) === J(r.seeds) && r.giftsIn === Math.max(0, x.giftN - 4) && r.bar.includes(barWant);
         record(4, size, ok4 && !errs(page).length, `到來客 ${J(dn)}；新帳號 ${J(b)}；這一趟 ${J(r)}（來客條要含「${barWant}」）；${errTx(page)}`);
@@ -553,7 +554,7 @@ async function runSize(browser, w, h) {
         plea: r.plea, relicPick: r.relicPick, goldAdd: r.goldAdd, seeds: (r.seeds || []).slice(), bag4: r.bag.slice(0, 4), giftsIn: r.bag.filter(id => (window.DipLabEngine.giftsOf ? window.DipLabEngine.giftsOf(Cn, 'hall') : Cn.gifts.hall).includes(id)).length, safety: !!r.safety, retryLeft: r.retryLeft,
         tal: !!(r.v9 && r.v9.tal), bar: (document.querySelector('.lb-night .nh .sub') || {}).textContent || '' }; });
       const barWant = fill(x.pleaLeft, { n: 1 }) + fill(x.pleaSpare, { n: 1 });
-      const ok4 = dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: x.giftN, max: 4 }) && dn.seeds.picked === 4 && J(r.talent) === J({ atk: 1, hp: 1, plea: 1, money: 1 }) &&
+      const ok4 = dn.ok && dn.seeds && dn.seeds.sub === fill(dn.seeds.p5 ? x.p5Sub : x.pickSub, { n: x.giftN, max: 4 }) && dn.seeds.picked === 4 && J(r.talent) === J({ atk: 1, hp: 1, plea: 1, money: 1 }) &&
         r.atk === b.atk + 1 && r.def === b.def && r.maxHp === b.maxHp + 2 && r.money + r.spent - r.earned === b.money + 500 && r.plea === 1 && r.relicPick === 3 && r.goldAdd === 0.01 &&
         r.seeds.length === 4 && J(r.bag4) === J(r.seeds) && r.giftsIn === Math.max(0, x.giftN - 4) && r.bar.includes(barWant) && !r.tal;
       record('4o', size, ok4 && !errs(page).length, `板子關著：到來客 ${J(dn)}；新帳號 ${J(b)}；這一趟 ${J(r)}（來客條要含「${barWant}」）；${errTx(page)}`);
@@ -592,7 +593,7 @@ async function runSize(browser, w, h) {
       const t1 = await C(page, () => ({ info: (document.querySelector('.lb-foot.info') || {}).textContent || '', offon: (document.querySelector('.lb-foot.info .cx-offon') || {}).textContent || '' }));
       const infoWant = fill(x.best, { n: e.far }) + '・' + x.offBest;
       const ok = o0 && o0.pressed === 'false' && o0.t === x.off && o0.h >= 44 && o1.pressed === 'true' && o1.off === true && o1.stored === true && t0 === x.offOn &&
-        dn.ok && dn.seeds && dn.seeds.sub === fill(x.pickSub, { n: x.giftN, max: 3 }) && dn.seeds.picked === 3 && r.seeds === 3 && !r.talent && r.atk === b.atk && r.maxHp === b.maxHp && !r.relicPick && !r.goldAdd && !r.plea && r.off &&
+        dn.ok && dn.seeds && dn.seeds.sub === fill(dn.seeds.p5 ? x.p5Sub : x.pickSub, { n: x.giftN, max: 3 }) && dn.seeds.picked === 3 && r.seeds === 3 && !r.talent && r.atk === b.atk && r.maxHp === b.maxHp && !r.relicPick && !r.goldAdd && !r.plea && r.off &&
         ended && e.off === 1 && e.gain > 0 && e.xp === xp0 + e.gain && e.far === e.reached && m.includes(x.partOff) && t1.info.startsWith(infoWant) && t1.offon === x.offOn;
       record(5, size, ok && !errs(page).length, `開關 ${J(o0)} → ${J(o1)}；標題「${t0}」；到來客 ${J(dn)}；這一趟 ${J(r)}（新帳號 ${J(b)}）；打完 ${ended} ${J(e)} 明細 ${J(m)}；重新整理 ${J(t1)}（要「${infoWant}…」）；${errTx(page)}`);
     } catch (e) { record(5, size, false, 'error ' + e.message); }
