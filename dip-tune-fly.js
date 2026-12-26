@@ -455,7 +455,7 @@
 .fly-plate b{font-size:20px;line-height:22px;color:#fff3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fly-plate .s{font-size:12px;line-height:14px;color:var(--cc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fly-plate .s i{font-style:normal;color:#8d9478}.fly-plate .s em{font-style:normal;color:#e9e2c8}
-.fly-plate p{margin-top:3px;font-size:16px;line-height:20px;color:#f1ebd6;min-height:20px;text-wrap:balance;opacity:0;font-family:var(--read,var(--pix))}
+.fly-plate p{margin-top:3px;font-size:16px;line-height:20px;color:#e9e2c8;min-height:20px;text-wrap:balance;opacity:0}
 .fly-plate.on p{opacity:1}.fly-plate p{background:none}.fly-plate p span{background:#060609;padding:2px 0;box-shadow:6px 0 #060609,-6px 0 #060609;-webkit-box-decoration-break:clone;box-decoration-break:clone}.fly-plate p:empty,.tune-stage .tune-hint:empty{visibility:hidden}.fly-plate p u{visibility:hidden;text-decoration:none}.fly-plate p i{position:absolute;width:8px;height:16px;margin:2px 0 0 1px;background:#ffd166}
 @media (min-resolution:1.9dppx) and (max-resolution:2.1dppx){.fly-plate b{font-size:18px}}
 @container (max-height:262px){.fly-plate b{font-size:16px;line-height:18px}.fly-plate p{margin-top:0}}
