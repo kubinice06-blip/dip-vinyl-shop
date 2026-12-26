@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 7 批（交響曲與交響詩 38 張）上架
+
+接第 6 批，同一個工作階段。Harnoncourt《巴黎交響曲》、Böhm、Britten、Walter 的莫札特，Szell 全本《艾格蒙》，Beecham 與 Münchinger 的舒伯特，Davis 白遼士序曲，Munch《羅密歐與茱麗葉》，Bernstein 1964 年《浮士德交響曲》，Neumann 德弗札克，Talich《聖母悼歌》與《亞斯列》，Reiner 與 Karajan 的理察·史特勞斯，Sanderling 蕭士塔高維契，Hanson 自己指揮，余隆《Gateways》等。
+
+- 稀有度：普通 2／稀有 16／獨特 11／史詩 8／傳奇 1；經典 3／4／5＝7／23／8；頂點 0。封面逐張目視。
+- 簡介第 1 組主線自寫、第 2 組寫作代理＋主線審稿改 2 處（見 `rulings.md`）。
+- 同一個 PR 上線演出者介紹 ar-d-951（第 8 批 30 位）、ar-d-952（第 9 批 18 位），主線自寫，站上共 11,211 位。第 7 批自己的 11 位已在 PR #723 上線。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b07.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`、`desc-tools/batches/artist/*`、`data/artist-intros/*`。
+- 驗證：prepare gate 0 error、card_catalog 38 筆與 KV 77 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 6 批（歌曲、合唱與跨界 42 張）上架，第 6、7 批演出者介紹 45 位上線
 
 接第 5 批，同一個工作階段。Pavarotti《O Holy Night》、Te Kanawa、Streich、Björling 與 Merrill《採珠人》二重唱、Christoff 穆索斯基歌曲、Janowitz 與 Davidsen 兩張《最後四首歌》、Tauber 雷哈爾、Davrath《奧弗涅之歌》、Britten 自己指揮《聖誕頌歌儀式》、Rutter《安魂曲》、Jenkins《武裝的人》、Whitacre《Light & Gold》、紅軍合唱團、《交響情人夢 巴黎篇》等。
