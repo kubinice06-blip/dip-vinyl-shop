@@ -152,6 +152,13 @@ node scripts/kv-token-check.mjs      # 會寫一個測試鍵、讀回、刪掉�
   做到 `card_catalog` 為止，把 KV bulk 檔產好放進 `batch-progress/<批>/kv-bulk.json`，
   在 handoff 的 `pendingLocal` 寫明「KV、seed、published gate 待本機」。**不要重試、不要找別的路寫。**
 
+## 工具金鑰（2026-12-26）
+
+- 拿 Spotify 權杖一律用 `scripts/spotify-token.mjs`，不要自己打後端。
+- 整批讀後端的工具要帶工具金鑰（標頭 `X-Tool-Key`）。雲端：環境的網路密鑰會自動加上，Node 的 `fetch` 要加 `NODE_USE_ENV_PROXY=1` 才會走代理。
+  本機：環境變數 `DIP_TOOL_KEY`。
+- 後端回 429 就停一分鐘再繼續，不要連打；沒有金鑰時，整批核對簡介改用 `wrangler kv bulk get`。
+
 ## 分支與 PR
 
 - 雲端在自己的分支上工作（工作階段給的 `claude/…`，或自取 `remote/<批名>`），**不 push `main`**。

@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop＋dip-vinyl-worker｜上架工具拿 Spotify 權杖改走共用的一支
+
+- 六支工具改用新的 `scripts/spotify-token.mjs`（先向後端拿，拿不到再直接向 Spotify 要）；新工具也請用這支，不要自己打後端。用法與工具金鑰見 `REMOTE_RUNBOOK.md`「工具金鑰」。
+- 後端的相應修改在私人 repo 的 PR，**要店主部署才生效**。
+- 主要檔案：`scripts/spotify-token.mjs`（新）、`scripts/kv-spotify-link-repair.mjs`、`scripts/cover-audit/` 的 3／8／9、`batch-progress/spotify-fill-20261106/spotify.mjs`、`batch-progress/spotify-replaced-20261105/sp.mjs`、`REMOTE_RUNBOOK.md`。
+- 驗證：兩條路都實際拿到權杖，帶金鑰時標頭有送出；七支語法檢查通過。六支工具沒有整支重跑。網站本身沒動。
+
 ### 2026-12-26｜dip-vinyl-shop＋KV＋Firestore｜蕭泰然等台灣音樂家：新增 11 張、改名 1 張、補試聽 3 張、介紹 13 位
 
 - 店主：「增加蕭泰然等等左獨音樂家的曲目 給我看規劃名單」→「可破例」（《1947 序曲》那張只有 Spotify、沒有 Apple Music）。
