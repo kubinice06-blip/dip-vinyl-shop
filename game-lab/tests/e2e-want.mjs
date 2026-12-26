@@ -116,7 +116,7 @@ for (const [W, H] of SIZES) {
   } catch (x) { rec(3, false, i + ' ' + x.message.slice(0, 200)); } finally { await ctx.close(); } }
   // ---------------------------------------------------------------- 4 其他開打的路
   if (want(4)) for (const how of ['唱盤台', '客人', '鍵盤', '自動', 'fast']) { const { ctx, page } = await open(W, H, CASES.more, how === 'fast' ? '&fast=1' : ''); try {
-    await night(page); await sleep(900); let t = null, exp = 0; await clearSay(page); await sleep(400);
+    await night(page); await sleep(900); let t = null, exp = 0; await clearSay(page); await sleep(700);   // 遊戲規定：剛點掉老闆那句的 0.45 秒內，點唱盤台不算開打（ui.js oSayOffAt）；以前等 400，剛好踩線、看運氣（2026-12-26）
     if (how === '唱盤台') { t = await tapHot(page, h => h.action === 'duel'); t = t && t.id; }
     else if (how === '客人') {   // 真的點在他身上（站在唱盤台左邊那位；點到的是店景那塊畫布、不是泡泡）
       const p = await C(page, () => { const st = window.__lab.stage, q = st.pos('f'), hb = st.host.getBoundingClientRect(), c = q && st.cssOf(q.x, q.y - 14); if (!c) return null; const x = hb.left + (c.x != null ? c.x : c[0]), y = hb.top + (c.y != null ? c.y : c[1]); return { x, y, on: document.elementFromPoint(x, y) === st.shop.canvas }; });

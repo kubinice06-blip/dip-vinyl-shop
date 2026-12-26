@@ -180,6 +180,9 @@ export async function openTitle(page, q) {
 }
 export const noScroll = page => page.evaluate(() => {
   const a = document.getElementById('app'), de = document.documentElement;
+  // 面板滑上來（lbSheetIn，24 px → 0）的途中剛好重排過，Chrome 會一直記得那一格的高度（11／13／16 px），滑完也不更新。
+  //   讀到大於 1 先把寬度動 0.5 px 逼它真的重排再讀：真的有東西凸出去還是量得到（2026-12-26 用塞一個凸出 14 px 的驗過）
+  if (a.scrollHeight - a.clientHeight > 1) { const w0 = a.style.width; a.style.width = (a.getBoundingClientRect().width - 0.5) + 'px'; void a.scrollHeight; a.style.width = w0; }
   return { app: a.scrollHeight - a.clientHeight, docY: de.scrollHeight - innerHeight, docX: de.scrollWidth - innerWidth, appH: a.getBoundingClientRect().height, vh: innerHeight };
 });
 export const scrollOk = s => s.app <= 1 && s.docY <= 1 && s.docX <= 1;

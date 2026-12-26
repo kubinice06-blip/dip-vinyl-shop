@@ -207,6 +207,7 @@ const layout = page => C(page, () => {
   const btns = [...document.querySelectorAll(sel)].filter(vis).map(b => { const r = rr(b); return { c: (b.className || '').split(' ').slice(0, 3).join('.'), a: b.getAttribute('data-a') || b.getAttribute('data-k') || '', w: Math.round(r.width), h: Math.round(r.height) }; });
   const tiles = [...document.querySelectorAll('.st-mk .st-mt')].filter(vis).map(b => { const r = rr(b); return [Math.round(r.width), Math.round(r.height)]; });
   const grid = document.querySelector('.st-pick.st-mk');
+  if (a.scrollHeight - a.clientHeight > 1) { const w0 = a.style.width; a.style.width = (a.getBoundingClientRect().width - 0.5) + 'px'; void a.scrollHeight; a.style.width = w0; }   // 瀏覽器記住面板滑到一半的高度：真的重排一次再讀（說明見 e2e-lib.mjs 的 noScroll 那一段）
   return { app: a.scrollHeight - a.clientHeight, docY: de.scrollHeight - innerHeight, docX: de.scrollWidth - innerWidth, vh: Math.round(vh), nSheets: all.length, footVis,
     sheetH: sheet ? Math.round(rr(sheet).height) : null, sheetTop: sheet ? Math.round(rr(sheet).top) : null, sheetScroll: sheet ? sheet.scrollHeight - sheet.clientHeight : 0,
     topBot: top ? Math.round(rr(top).bottom) : 0, btns, small: btns.filter(b => b.h < 44), tiles, gridScroll: grid ? grid.scrollHeight - grid.clientHeight : 0,
