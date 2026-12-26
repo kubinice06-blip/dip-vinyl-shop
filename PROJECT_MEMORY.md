@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-962～964 上線（118 位）
+
+鄧雨賢、賀綠汀、林光、杜飛、舒茲、拉索、畢伯、蘇克、寇特·威爾、維爾納、菲爾德、凱魯碧尼、巴拉基列夫、李煥之等。
+
+- 主線自寫自核；不寫與改寫的裁定在 `batch-progress/classical-canon-20261226/rulings.md`「作曲家介紹」段。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-962～964-out-*.json`、`progress.json`、`data/artist-intros/*`。
+- 驗證：三批 `qa-artist.mjs out` 各 0 處，分片重建完成。
+
 ### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-959～961 上線（118 位）
 
 接 ar-d-958，三批一起上：泰勒曼、盧利、巴伯、武滿徹、羅德利哥、塔雷加、裴高雷西、塔替尼、葛令卡、杜卡、蘇沙、奧福、徹爾尼、C.P.E. 巴哈、傑蘇亞爾多、冼星海、陳鋼、何占豪、陳怡、杜鳴心等。
