@@ -134,7 +134,7 @@
   "year": {
    "value": null,
    "recorded": "1959-09-30 至 1959-10-10",
-   "src": "https://www.audaud.com/mozart-great-mass-in-c-minor-k-427-maria-stader-sopranohertha-topper-mezzo-sopranoernst-haefliger-tenorivan-sardi-bass-st-hedwigs-choirrso-berlinferenc-fricsay-tahra/"
+   "src": "https://musicbrainz.org/release-group/7a26d851-0a3c-428c-ac80-7b03b1bbd0fa"
   },
   "facts": [
    {
@@ -235,7 +235,7 @@
     "block": "what"
    },
    {
-    "text": "《Exsultate, jubilate》是 1773 年在米蘭為閹伶（去勢男歌手）Venanzio Rauzzini 寫的經文歌，現在常由女高音唱。",
+    "text": "《Exsultate, jubilate》是 1773 年在米蘭為閹伶（去勢男歌手）Venanzio Rauzzini 寫的經文歌。",
     "src": "https://en.wikipedia.org/wiki/Exsultate,_jubilate",
     "block": "what"
    },
@@ -256,7 +256,7 @@
    "story": "thin",
    "sound": "thin"
   },
-  "notes": "story/sound 薄。試過：packet 樂評全是別張（Gran Partita、交響曲全集、協奏曲）；src.py q「Pinnock Coronation Mass Bonney」「Pinnock Vesperae」「Barbara Bonney Exsultate Pinnock」「Pinnock Krönungsmesse」無本盤樂評；en 維基 Pinnock、English Concert 條目未提本盤。「現在常由女高音唱」為常識性補述，維基頁摘要未含此句，寫作層勿用後半句。沒有可用的聽感形容詞。"
+  "notes": "story/sound 薄。試過：packet 樂評全是別張（Gran Partita、交響曲全集、協奏曲）；src.py q「Pinnock Coronation Mass Bonney」「Pinnock Vesperae」「Barbara Bonney Exsultate Pinnock」「Pinnock Krönungsmesse」無本盤樂評；en 維基 Pinnock、English Concert 條目未提本盤。沒有可用的聽感形容詞。"
  },
  {
   "i": 215,
@@ -313,6 +313,90 @@
    "sound": "none"
   },
   "notes": "sound none。是否「最早的幾張唱片」：en 維基唱片列表裡 1971 只有《Rigoletto》全劇的小角色錄音，本盤 1972 發行是其中最早的莫札特宗教曲集之一，但「個人第一張」沒有來源明說，不要寫。獨唱另有 Elizabeth Bainbridge、Ryland Davies、Gwynne Howell，管風琴 John Constable（Apple 標示）。試過：packet 樂評全是別的唱片；src.py 多組關鍵字無本盤樂評；Decca 頁面猜網址錯（顯示別張）。MB 同組首發 1985 為 CD，不是原版年。"
+ },
+ {
+  "i": 216,
+  "artist": "Matthias Goerne & Jan Lisiecki",
+  "album": "Beethoven: Lieder",
+  "year": {
+   "value": 2020,
+   "recorded": "2019-07",
+   "src": "https://www.pizzicato.lu/beethoven-lieder-nicht-wegen-goerne-aber-wegen-lisiecki/"
+  },
+  "facts": [
+   {
+    "text": "德國男中音 Matthias Goerne 與加拿大鋼琴家 Jan Lisiecki 的貝多芬歌曲集，2019 年 7 月錄音，2020 年 3 月由 DG 發行。",
+    "src": "https://www.pizzicato.lu/beethoven-lieder-nicht-wegen-goerne-aber-wegen-lisiecki/",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/Jan_Lisiecki"
+   },
+   {
+    "text": "曲目包含兩套歌曲集：六首 Gellert 宗教詩歌曲（作品 48）和《An die ferne Geliebte》（致遠方的愛人，作品 98），另有多首單曲。",
+    "src": "https://theclassicreview.com/album-reviews/review-beethoven-songs-matthias-goerne-jan-lisiecki/",
+    "block": "what",
+    "src2": "https://www.pizzicato.lu/beethoven-lieder-nicht-wegen-goerne-aber-wegen-lisiecki/"
+   },
+   {
+    "text": "這是一張紀念貝多芬週年的歌曲總覽；Goerne 這次沒找常合作的鋼琴家，改找 DG 旗下的年輕鋼琴家 Lisiecki。",
+    "src": "https://limelight-arts.com.au/reviews/beethoven-lieder-matthias-goerne-jan-lisiecki/",
+    "block": "story",
+    "src2": "https://www.pizzicato.lu/beethoven-lieder-nicht-wegen-goerne-aber-wegen-lisiecki/"
+   },
+   {
+    "text": "錄音時 Lisiecki 二十四歲（1995 年 3 月生）。",
+    "src": "https://en.wikipedia.org/wiki/Jan_Lisiecki",
+    "block": "story",
+    "src2": "https://www.pizzicato.lu/beethoven-lieder-nicht-wegen-goerne-aber-wegen-lisiecki/"
+   },
+   {
+    "text": "這是 Goerne 2020 年和 DG 簽約後藝術歌曲三部曲的第一張，之後兩張分別與 Seong-Jin Cho、Daniil Trifonov 合作。",
+    "src": "https://en.wikipedia.org/wiki/Matthias_Goerne",
+    "block": "story",
+    "src2": "https://limelight-arts.com.au/reviews/beethoven-lieder-matthias-goerne-jan-lisiecki/"
+   },
+   {
+    "text": "Goerne 的聲音，在偏沉思、色調較暗的歌裡最有味道。",
+    "src": "https://www.pizzicato.lu/beethoven-lieder-nicht-wegen-goerne-aber-wegen-lisiecki/",
+    "block": "sound"
+   },
+   {
+    "text": "Lisiecki 的鋼琴細膩、有想像力，是歌手靈活的搭檔。",
+    "src": "https://www.pizzicato.lu/beethoven-lieder-nicht-wegen-goerne-aber-wegen-lisiecki/",
+    "block": "sound",
+    "src2": "https://theclassicreview.com/album-reviews/review-beethoven-songs-matthias-goerne-jan-lisiecki/"
+   },
+   {
+    "text": "〈Adelaide〉裡鋼琴的風采蓋過歌手。",
+    "src": "https://www.pizzicato.lu/beethoven-lieder-nicht-wegen-goerne-aber-wegen-lisiecki/",
+    "block": "sound"
+   },
+   {
+    "text": "有樂評認為 Goerne 的嗓音不如從前柔順均勻、咬字不夠清楚。",
+    "src": "https://www.pizzicato.lu/beethoven-lieder-nicht-wegen-goerne-aber-wegen-lisiecki/",
+    "block": "sound"
+   },
+   {
+    "text": "另一篇樂評則認為他的音色如今全音域都很圓潤一致；兩方說法相反。",
+    "src": "https://theclassicreview.com/album-reviews/review-beethoven-songs-matthias-goerne-jan-lisiecki/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "獲 2020 年 Diapason d'or；Limelight 後來稱之為得獎唱片，DG 宣傳稱 multiple award-winning（未採後者）。",
+    "src": "https://en.wikipedia.org/wiki/Jan_Lisiecki"
+   },
+   {
+    "text": "Edison 獎 2020 聲樂獨唱獎、葛萊美提名（en 維基 Goerne 條目列於 2020，未點明是哪張）。",
+    "src": "https://en.wikipedia.org/wiki/Matthias_Goerne"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "⚠ 嗓音狀態兩邊說法相反（pizzicato：不如從前；classicreview：全音域圓潤一致），寫作層兩邊都不寫（最後兩條 sound 只供主線判斷）。可寫的聽感：Lisiecki 細膩（兩源）。Goerne「溫暖」只有 classicreview 一源。是否「Goerne 改簽 DG 的第一張」：en 維基只說 2020 簽約三部曲，之前他是否在 DG 出過唱片未查，勿寫「DG 首張」。"
  },
  {
   "i": 217,
@@ -388,5 +472,277 @@
    "sound": "ok"
   },
   "notes": "⚠ Apple 標 ℗1974，但 MusicBrainz 錄音關係與 audaud 都說舒伯特部分 1975 年錄，℗1974 應有誤（operatoday 未寫年份）；原版 LP 年取 MB 的 1976，請主線斟酌。Apple 掛名另有 Meinard Kraak（《浮士德》場景的男聲）。audaud 的「暖音色」是講她整體，未收；「柔潤中音／克制」只有一源。試過：en 維基 Ameling 未提本盤。"
+ },
+ {
+  "i": 218,
+  "artist": "のだめオーケストラ",
+  "album": "のだめカンタービレ 巴里編",
+  "year": {
+   "value": 2008,
+   "recorded": "",
+   "src": "https://itunes.apple.com/lookup?id=1536256634&country=jp&entity=song"
+  },
+  "facts": [
+   {
+    "text": "這是二之宮知子漫畫《のだめカンタービレ》改編電視動畫第二季《巴里編》的音樂專輯，2008 年推出。",
+    "src": "https://itunes.apple.com/lookup?id=1536256634&country=jp&entity=song",
+    "block": "what",
+    "src2": "https://ja.wikipedia.org/wiki/のだめカンタービレ"
+   },
+   {
+    "text": "動畫《巴里編》2008 年 10 月到 12 月在富士電視台播出，接在第一季和真人日劇之後。",
+    "src": "https://ja.wikipedia.org/wiki/のだめカンタービレ",
+    "block": "what"
+   },
+   {
+    "text": "「のだめオーケストラ」是為了這部作品的日劇和動畫組成的樂團，既在劇中扮演虛構樂團，也實際演奏劇中用的曲子。",
+    "src": "https://ja.wikipedia.org/wiki/のだめオーケストラ",
+    "block": "story"
+   },
+   {
+    "text": "樂團 2006 年組成：東京都交響樂團推薦的成員，加上公開甄選從 340 名報名者中挑出的人，合計選出 90 名。",
+    "src": "https://ja.wikipedia.org/wiki/のだめオーケストラ",
+    "block": "story",
+    "src2": "https://ja.wikipedia.org/wiki/のだめカンタービレ_(テレビドラマ)"
+   },
+   {
+    "text": "當年籌組這支樂團與錄製日劇原聲時，有指揮 James DePreist 與東京都交響樂團協助，茂木大輔、梅田俊明等人擔任音樂指導。",
+    "src": "https://ja.wikipedia.org/wiki/のだめカンタービレ_(テレビドラマ)",
+    "block": "story"
+   },
+   {
+    "text": "這部作品台灣譯作《交響情人夢》，日劇曾在緯來日本台播出。",
+    "src": "https://ja.wikipedia.org/wiki/のだめカンタービレ_(テレビドラマ)",
+    "block": "after"
+   },
+   {
+    "text": "曲目跨管弦樂與鋼琴獨奏，有德弗札克第八號交響曲、西貝流士第二號交響曲的樂章，也有 Ravel〈Boléro〉〈Jeux d'eau〉、Liszt 與巴哈的鋼琴曲。",
+    "src": "https://itunes.apple.com/lookup?id=1536256634&country=jp&entity=song",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到本盤的獎項、排行或認證。",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "⚠ 主線派工寫「2008 年日劇特別篇原聲」不對：日劇《巴黎篇》特別篇是 2008-01 播出的真人版；本盤 Apple（Sony，2008-10-17）曲目名稱與時間對應的是動畫第二季《巴里編》（2008-10 起）。「是動畫版專輯」屬由日期與標題推斷，沒有找到寫明的商品頁，請主線確認（松谷卓另有同名配樂盤 2008-11-26，是別張）。⚠ 本盤指揮是誰查不到，不要寫指揮名；DePreist 那條講的是日劇籌組期，不是本盤指揮。⚠ Apple 部分曲目的發行日標 2000-08-23，疑似混用 Sony 舊錄音，不要寫「全部由のだめオーケストラ新錄」。試過：ja 維基 樂團／漫畫／日劇頁（樂團頁專輯表沒有本盤）、MusicBrainz、Sony 官網(404)、HMV/Tower/CDJapan/mora 站內搜尋（無可讀結果）。WebSearch 額度已用完未查。"
+ },
+ {
+  "i": 219,
+  "artist": "Peter Schreier",
+  "album": "Mendelssohn: Lieder",
+  "year": {
+   "value": 1972,
+   "recorded": "",
+   "src": "https://itunes.apple.com/lookup?id=327781432&country=tw&entity=song"
+  },
+  "facts": [
+   {
+    "text": "男高音 Peter Schreier 與鋼琴家 Walter Olbertz 合作的孟德爾頌藝術歌曲選，只有人聲與鋼琴。",
+    "src": "https://itunes.apple.com/lookup?id=327781432&country=tw&entity=song",
+    "block": "what"
+   },
+   {
+    "text": "這份錄音標 ℗1972，出自東德的 Eterna 廠牌。",
+    "src": "https://itunes.apple.com/lookup?id=327781432&country=tw&entity=song",
+    "block": "story"
+   },
+   {
+    "text": "Eterna 是東德國營唱片公司 VEB Deutsche Schallplatten 旗下的廠牌。",
+    "src": "https://de.wikipedia.org/wiki/Eterna",
+    "block": "story"
+   },
+   {
+    "text": "選曲橫跨多個作品號，其中作品 34 第 2 首〈Auf Flügeln des Gesanges〉（乘著歌聲的翅膀）是最廣為人知的一首。",
+    "src": "https://itunes.apple.com/lookup?id=327781432&country=tw&entity=song",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/List_of_compositions_by_Felix_Mendelssohn"
+   },
+   {
+    "text": "〈乘著歌聲的翅膀〉的歌詞是海涅的詩。",
+    "src": "https://en.wikipedia.org/wiki/Auf_Flügeln_des_Gesanges",
+    "block": "what"
+   },
+   {
+    "text": "Schreier 1935 年生於德國邁森附近一帶長大，少年時在德勒斯登聖十字合唱團（Dresdner Kreuzchor）受訓，是指揮 Mauersberger 看中的童聲獨唱。",
+    "src": "https://en.wikipedia.org/wiki/Peter_Schreier",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到本盤的獎項、企鵝評等或樂評首選；Schreier 2011 年獲萊比錫國際孟德爾頌獎（是給他本人，不是給本盤）。",
+    "src": "https://en.wikipedia.org/wiki/Peter_Schreier"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "story/sound 薄。錄音年月查不到；year 1972 取自 Apple ℗（Apple 不同地區版本列表還出現 1967 的發行日，主線可再核）。試過：packet 樂評無本盤；src.py q「Schreier Mendelssohn Lieder Olbertz／Eterna／Berlin Classics」無；de/en 維基 Schreier 未提本盤與 Olbertz；de 維基無 Olbertz 頁；MusicBrainz 查詢遇忙線無結果；Berlin Classics 網站搜尋 404。WebSearch 額度已用完。"
+ },
+ {
+  "i": 220,
+  "artist": "Ian Bostridge",
+  "album": "Schumann: Liederkreis / Dichterliebe",
+  "year": {
+   "value": 1998,
+   "recorded": "1997-07",
+   "src": "https://musicbrainz.org/release/cb80f5b4-4aa3-4056-92b3-6f6035fd7aa5"
+  },
+  "facts": [
+   {
+    "text": "英國男高音 Ian Bostridge 與鋼琴家 Julius Drake 的舒曼歌曲專輯：《Liederkreis》作品 24、《詩人之戀》（Dichterliebe，作品 48）以及幾首單曲，1998 年由 EMI Classics 發行。",
+    "src": "https://en.wikipedia.org/wiki/Julius_Drake",
+    "block": "what",
+    "src2": "https://musicbrainz.org/release-group/2de3d40b-378c-3f78-b122-f81231ada9a7"
+   },
+   {
+    "text": "1997 年 7 月在倫敦 Hampstead 的 AIR Studios 錄音。",
+    "src": "https://musicbrainz.org/release/cb80f5b4-4aa3-4056-92b3-6f6035fd7aa5",
+    "block": "story"
+   },
+   {
+    "text": "作品 24 和《詩人之戀》都是為海涅的詩譜曲，講的多是戀愛與失戀。",
+    "src": "https://en.wikipedia.org/wiki/Dichterliebe",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/Liederkreis,_Op._24_(Schumann)"
+   },
+   {
+    "text": "Drake 是 Bostridge 固定合作的鋼琴家。",
+    "src": "https://en.wikipedia.org/wiki/Ian_Bostridge",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Julius_Drake"
+   },
+   {
+    "text": "這張讓 Bostridge 在 1998 年再拿下 Gramophone 獎；他前一次是 1996 年以舒伯特《美麗的磨坊少女》拿到最佳獨唱聲樂獎。",
+    "src": "https://en.wikipedia.org/wiki/Ian_Bostridge",
+    "block": "after"
+   },
+   {
+    "text": "唱〈Aus meinen Tränen sprießen〉這類歌時，比起 Kaufmann 的版本更有生氣，旋律的起伏勾得更明顯、更多變。",
+    "src": "https://theclassicreview.com/album-reviews/review-jonas-kaufmann-helmut-deutsch-in-schumann-and-schubert/",
+    "block": "sound"
+   },
+   {
+    "text": "Bostridge 唱得認真投入，樂句勾勒得漂亮，讓詩像在講故事。",
+    "src": "https://theclassicreview.com/album-reviews/review-twilight-schumann-songs-ian-bostridge-saskia-giorgini/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "1998 年 Gramophone 獎（維基作 Robert Schumann Lieder 與 Julius Drake；該年度舒曼專輯僅此一張）。",
+    "src": "https://en.wikipedia.org/wiki/Ian_Bostridge"
+   },
+   {
+    "text": "classicreview 稱本盤是 Bostridge 的「breakthrough album」（2025 年評他別張時的回顧）。",
+    "src": "https://theclassicreview.com/album-reviews/review-twilight-schumann-songs-ian-bostridge-saskia-giorgini/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "Gramophone 獎：en 維基只寫「1998 舒曼 Lieder 錄音」未點名本盤，由唱片列表推定。聽感各只有一源，且出自評別張唱片時的順帶比較，不設 src2，寫作層不准用形容詞；可寫的僅曲目與人聲加鋼琴。試過：packet 樂評全是別張（Twilight、Kaufmann、Wolf 等）。"
+ },
+ {
+  "i": 221,
+  "artist": "Lise Davidsen",
+  "album": "R. Strauss: Four Last Songs / Wagner: Arias",
+  "year": {
+   "value": 2019,
+   "recorded": "2018-09",
+   "src": "https://www.pizzicato.lu/lise-davidsen-eine-grandiose-stimme/"
+  },
+  "facts": [
+   {
+    "text": "挪威女高音 Lise Davidsen 在 Decca 的第一張個人專輯，2019 年 5 月 31 日發行，伴奏是 Esa-Pekka Salonen 指揮的愛樂管弦樂團（Philharmonia Orchestra）。",
+    "src": "https://en.wikipedia.org/wiki/Lise_Davidsen",
+    "block": "what",
+    "src2": "https://limelight-arts.com.au/reviews/wagner-%e2%80%a2-strauss-lise-davidsen-philharmonia-orchestra-es"
+   },
+   {
+    "text": "2018 年 9 月錄音；她 2015 年贏得 Operalia 聲樂大賽第一名，2018 年 5 月和 Decca 簽下專屬合約。",
+    "src": "https://www.pizzicato.lu/lise-davidsen-eine-grandiose-stimme/",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Lise_Davidsen"
+   },
+   {
+    "text": "曲目是華格納《唐懷瑟》兩首詠嘆調、理查．史特勞斯的詠嘆調與歌曲，最後以《最後四首歌》收尾。",
+    "src": "https://www.pizzicato.lu/lise-davidsen-eine-grandiose-stimme/",
+    "block": "what",
+    "src2": "https://theclassicreview.com/album-reviews/review-lise-davidsen-sings-strauss-and-wagner/"
+   },
+   {
+    "text": "史特勞斯《最後四首歌》當初是預想由女高音 Kirsten Flagstad 這種大嗓門來唱的。",
+    "src": "https://www.classicstoday.com/review/magnificent-debut-recital-by-lise-davidsen/",
+    "block": "what"
+   },
+   {
+    "text": "她的聲音很大、份量很足，在樂團之上也毫不費力地傳得出來。",
+    "src": "https://www.classicstoday.com/review/magnificent-debut-recital-by-lise-davidsen/",
+    "block": "sound",
+    "src2": "https://www.pizzicato.lu/lise-davidsen-eine-grandiose-stimme/"
+   },
+   {
+    "text": "音色帶著溫暖的光澤，聲音飽滿。",
+    "src": "https://www.classicstoday.com/review/magnificent-debut-recital-by-lise-davidsen/",
+    "block": "sound",
+    "src2": "https://limelight-arts.com.au/reviews/wagner-%e2%80%a2-strauss-lise-davidsen-philharmonia-orchestra-es"
+   },
+   {
+    "text": "弱聲、半聲唱的地方很輕很靜，例如〈Morgen!〉幾乎像耳語。",
+    "src": "https://www.classicstoday.com/review/magnificent-debut-recital-by-lise-davidsen/",
+    "block": "sound",
+    "src2": "https://theclassicreview.com/album-reviews/review-lise-davidsen-sings-strauss-and-wagner/"
+   },
+   {
+    "text": "《最後四首歌》速度偏慢。",
+    "src": "https://www.classicstoday.com/review/magnificent-debut-recital-by-lise-davidsen/",
+    "block": "sound",
+    "src2": "https://theclassicreview.com/album-reviews/review-lise-davidsen-sings-strauss-and-wagner/"
+   },
+   {
+    "text": "有樂評認為《最後四首歌》裡指揮與樂團心不在焉、缺乏飛升感；另有樂評說指揮與歌手非常合拍，評價相反。",
+    "src": "https://www.classicstoday.com/review/magnificent-debut-recital-by-lise-davidsen/",
+    "block": "sound",
+    "src2": "https://www.pizzicato.lu/lise-davidsen-eine-grandiose-stimme/"
+   },
+   {
+    "text": "這張讓她入圍挪威 Spellemann 獎 2019 年度古典類。",
+    "src": "https://no.wikipedia.org/wiki/Lise_Davidsen",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday 演出 9 分，稱為「Magnificent Debut Recital」。",
+    "src": "https://www.classicstoday.com/review/magnificent-debut-recital-by-lise-davidsen/"
+   },
+   {
+    "text": "The Classic Review「Highly recommended」。",
+    "src": "https://theclassicreview.com/album-reviews/review-lise-davidsen-sings-strauss-and-wagner/"
+   },
+   {
+    "text": "入圍 Spellemannprisen 2019 古典類（未得獎；同年她得國際成功獎是給藝人）。Gramophone 2018 Young Artist of the Year 是在本盤之前、給本人。",
+    "src": "https://no.wikipedia.org/wiki/Lise_Davidsen"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "倒數第二條 sound 是兩邊相反的評價（classicstoday／pizzicato 說 Salonen 失焦，classicreview 讚默契），依規則寫作層都不寫。「首張獨唱專輯」：en 維基說她 2016 另有 Dacapo、BIS 錄音，故寫「Decca 首張」。Heimliche Aufforderung 為 Heger 改編版（Apple 標示）。"
  }
 ]

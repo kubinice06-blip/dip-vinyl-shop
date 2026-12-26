@@ -7,7 +7,7 @@ const bad=/主事者|織體|肌理|音景|音場|聲響|語彙|撐起|貫穿|收
 const simp=/[这为来对说时开关乐录团声体国学与后听发现东乌车经过还两问种钢]/;let n=0;const heads=new Map();
 for(const g of process.argv.slice(2)){const D=J(H+`write/${g}.json`);for(const x of D){const c=cards.get(x.i),r=R.get(x.i),d=x.desc||'',L=Array.from(d).length,e=[],p=d.replace(/《[^》]*》|〈[^〉]*〉|（[^）]*）/g,'');
  if(!c||c.artist!==x.artist||c.album!==x.album)e.push('藝人／盤名對不上 cards.json');if(L<150||L>240)e.push('字數 '+L);else if(L<180&&!/thin|none/.test(JSON.stringify(r?.coverage)))e.push('字數偏少 '+L);
- const m=p.match(bad);if(m)e.push('用詞：'+m[0]);const s=d.match(simp);if(s)e.push('疑似簡體：'+s[0]);if(/[,;:?!](?=[\u4e00-\u9fff])|[\u4e00-\u9fff][,;:?!]/.test(p))e.push('半形標點');
+ const m=p.match(bad);if(m)e.push('用詞：'+m[0]);const s=d.replace(/[皇王太夜影歌]后/g,'').match(simp);if(s)e.push('疑似簡體：'+s[0]);if(/[,;:?!](?=[\u4e00-\u9fff])|[\u4e00-\u9fff][,;:?!]/.test(p))e.push('半形標點');
  if(/[\u4e00-\u9fff][A-Za-z0-9]|[A-Za-z0-9][\u4e00-\u9fff]/.test(p))e.push('中英文之間缺空格：'+p.match(/.{0,4}(?:[\u4e00-\u9fff][A-Za-z0-9]|[A-Za-z0-9][\u4e00-\u9fff]).{0,4}/)[0]);
  const h=(d.match(/^.*?[。？！]/)||[''])[0],w=[...h].reduce((a,q)=>a+(q.charCodeAt(0)<128?.5:1),0);if(w>50)e.push('鉤子加權 '+w);if(/^這張|^在這/.test(d))e.push('開頭');
  const k=[...d].slice(0,4).join('');if(heads.has(k))e.push('開頭同 '+heads.get(k));heads.set(k,x.i);
