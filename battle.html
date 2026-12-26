@@ -608,7 +608,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 // ───────── Firebase（與 index.html 同專案）─────────
 const fbApp = initializeApp({
   apiKey: "AIzaSyBpR5XKKHwT_eQoShtBPtFNRXz4ymzPWQg",
-  authDomain: "price-manager-e8846.firebaseapp.com",
+  authDomain: location.hostname === 'dipvinyl.tw' ? 'dipvinyl.tw' : 'price-manager-e8846.firebaseapp.com',
   projectId: "price-manager-e8846",
   storageBucket: "price-manager-e8846.firebasestorage.app",
   messagingSenderId: "570133498387",
@@ -1961,7 +1961,7 @@ async function renderLoot(win, plunderIn){
 const oppKeys = () => Object.keys(OPPONENTS).filter(k=>!OPPONENTS[k].beta || BETA.poOpponent);
 function lobbyAuthHtml(){
   if(currentUser){
-    const n = currentUser.displayName || '會員';
+    const n = (currentUser.displayName || '會員').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
     const cnt = myColl ? myColl.length : '—';
     return `<div class="au-info"><b>${n}</b><br><span>唱片櫃 ${cnt} 張 · 戰績雲端同步</span></div><button class="lob-btn" id="lobOut">登出</button>`;
   }

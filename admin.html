@@ -1348,7 +1348,7 @@
 
   const app = initializeApp({
     apiKey: "AIzaSyBpR5XKKHwT_eQoShtBPtFNRXz4ymzPWQg",
-    authDomain: "price-manager-e8846.firebaseapp.com",
+    authDomain: location.hostname === 'dipvinyl.tw' ? 'dipvinyl.tw' : 'price-manager-e8846.firebaseapp.com',
     projectId: "price-manager-e8846",
     storageBucket: "price-manager-e8846.firebasestorage.app",
     messagingSenderId: "570133498387",

@@ -115,7 +115,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glow);outline-o
 import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import{getFirestore,collection,getDocs}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 import{getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-const app=initializeApp({apiKey:'AIzaSyBpR5XKKHwT_eQoShtBPtFNRXz4ymzPWQg',authDomain:'price-manager-e8846.firebaseapp.com',projectId:'price-manager-e8846',storageBucket:'price-manager-e8846.firebasestorage.app',messagingSenderId:'570133498387',appId:'1:570133498387:web:8835b8d2373797e91d0de6'});
+const app=initializeApp({apiKey:'AIzaSyBpR5XKKHwT_eQoShtBPtFNRXz4ymzPWQg',authDomain:location.hostname === 'dipvinyl.tw' ? 'dipvinyl.tw' : 'price-manager-e8846.firebaseapp.com',projectId:'price-manager-e8846',storageBucket:'price-manager-e8846.firebasestorage.app',messagingSenderId:'570133498387',appId:'1:570133498387:web:8835b8d2373797e91d0de6'});
 const db=getFirestore(app),auth=getAuth(app);
 const OWNER='kubinice06@gmail.com';
 const gateMsg=document.getElementById('gateMsg'),loginBtn=document.getElementById('loginBtn');

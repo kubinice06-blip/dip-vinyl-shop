@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜Google 登入視窗改顯示 dipvinyl.tw
+
+- 店主：玩家登入時要顯示 dipvinyl.tw，不要那個怪網址。
+- 做法：七個有登入的頁面，在 dipvinyl.tw 上把 `authDomain` 換成自己的網域；`functions/__/auth/[[path]].js` 把 `/__/auth/` 代轉給 Firebase 的登入小頁。預覽站與本機照舊用 firebaseapp.com。
+- **合併前提**：Google Cloud 的 OAuth 用戶端要先登記 `https://dipvinyl.tw/__/auth/handler`，沒登記就合併的話正式站會全部登不進去。新增有登入的頁面時，`authDomain` 照抄現有那一行。
+- `sw.js` 不經手 `/__/`；`battle.html` 大廳的會員名改成純文字顯示。
+- 主要檔案：`functions/__/auth/[[path]].js`（新）、`index.html`、`battle.html`、`roguelike.html`、`pvp.html`、`music-map.html`、`admin.html`、`starmap-lab.html`、`sw.js`。
+- 驗證：本機用 Pages 模擬器開首頁與對戰頁按登入，視窗走 dipvinyl.tw 到 Google（登記前 Google 會擋，符合預期）；預覽網域照舊走得到 Google 登入頁。真的登入完成要等登記後才能測。
+
 ### 2026-12-26｜dip-vinyl-shop＋dip-vinyl-worker｜上架工具拿 Spotify 權杖改走共用的一支
 
 - 六支工具改用新的 `scripts/spotify-token.mjs`（先向後端拿，拿不到再直接向 Spotify 要）；新工具也請用這支，不要自己打後端。用法與工具金鑰見 `REMOTE_RUNBOOK.md`「工具金鑰」。
