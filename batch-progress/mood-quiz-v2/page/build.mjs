@@ -1,12 +1,12 @@
 // 組試玩頁：node batch-progress/mood-quiz-v2/page/build.mjs 輸出資料夾　→ index.html、px.woff2（標題的像素字）、read.woff2（內文的思源黑體）、c/<前兩題的答案>.jpg（十二張封面拼一張）（整個資料夾就能開）
 // 需要 python3 的 fonttools、brotli、Pillow；封面第一次會從網路抓（用 node --use-env-proxy 走代理）
-import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url'; import { sets } from '../sets.mjs';
+import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url'; import { sets, NO } from '../sets.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(here, '../../..'), OUT = path.resolve(process.argv[2] || 'mood-quiz-v2-site'); fs.mkdirSync(path.join(OUT, 'c'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'raw'), { recursive: true });
 for (const k in sets.read) for (const c of sets.read[k]) c.r = (k.length > 3 ? k[0] + '-' : '') + c.i;      // 封面檔名：第二組前面加組號
 const all = Object.values(sets.read).flat(), D = { ...sets, read: Object.fromEntries(Object.entries(sets.read).map(([k, L]) => [k, L.map(({ cover, r, ...x }) => x)])) };
 const stars = fs.readFileSync(path.join(ROOT, 'dip-pixel.css'), 'utf8').match(/--stars: (url\("data:image\/svg\+xml,[\s\S]*?"\));/)[1];
 let h = fs.readFileSync(path.join(here, 'template.html'), 'utf8'); const put = (a, b) => { if (h.split(a).length !== 2) throw new Error('佔位 ' + a + ' ' + (h.split(a).length - 1)); h = h.replace(a, () => b); };
-put('--hot:#ffd166;', '--hot:#ffd166;--stars:' + stars + ';'); put('/*DATA*/null', JSON.stringify(D).replace(/</g, '\\u003c'));
+put('--hot:#ffd166;', '--hot:#ffd166;--stars:' + stars + ';'); D.no = NO; put('/*MIX*/', fs.readFileSync(path.join(here, '../mix.mjs'), 'utf8').replace(/^export /gm, '')); put('/*DATA*/null', JSON.stringify(D).replace(/</g, '\\u003c'));
 fs.writeFileSync(path.join(OUT, 'index.html'), h); fs.writeFileSync(path.join(OUT, 'chars.txt'), [...new Set(h.replace(/data:image[^"]*/g, ''))].join(''));
 fs.copyFileSync(path.join(ROOT, 'tune/cubic11/Cubic_11.woff2'), path.join(OUT, 'px.woff2')); /* 店主會打新的字，像素字整套都放 */ execFileSync('python3', [path.join(here, 'read-font.py'), path.join(ROOT, 'fonts/read.css'), path.join(OUT, 'chars.txt'), path.join(OUT, 'read.woff2')], { stdio: 'inherit' }); fs.rmSync(path.join(OUT, 'chars.txt'));
 const cover = async c => { const o = path.join(OUT, 'raw', c.r + '.jpg'); if (fs.existsSync(o)) return; const raw = o + '.raw', r = await fetch(c.cover); if (!r.ok) throw new Error('封面 ' + r.status + ' ' + c.b); fs.writeFileSync(raw, Buffer.from(await r.arrayBuffer())); execFileSync('python3', ['-c', 'import sys;from PIL import Image;i=Image.open(sys.argv[1]).convert("RGB");w,h=i.size;s=min(w,h);i=i.crop(((w-s)//2,(h-s)//2,(w-s)//2+s,(h-s)//2+s)).resize((440,440),Image.LANCZOS);i.save(sys.argv[2],quality=80,optimize=True,progressive=True)', raw, o]); fs.rmSync(raw); };

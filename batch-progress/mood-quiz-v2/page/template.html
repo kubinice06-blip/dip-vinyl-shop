@@ -22,8 +22,9 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 .top span{font-size:15px;color:var(--dim)}
 #pick{display:flex;align-items:center;margin-left:auto;white-space:nowrap;font:400 15px/1.4 var(--px);color:var(--dim)}
 .top h1{white-space:nowrap}
-#pick button{min-height:44px;min-width:34px;padding:0;font:400 15px/1.4 var(--px);color:var(--dim)}
+#pick button{min-height:44px;min-width:27px;padding:0;font:400 15px/1.4 var(--px);color:var(--dim)}
 #pick [aria-pressed=true]{color:var(--hot);text-decoration:underline;text-underline-offset:6px}
+#pick .mx{padding:0 6px}
 #step{min-width:38px;text-align:right}
 .play{flex:1;padding-top:12px;display:grid;align-content:center;justify-items:center;gap:22px;width:100%;max-width:540px;margin-inline:auto}
 .play>*{width:100%}
@@ -116,7 +117,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 <body>
 <nav id="tabs" aria-label="分頁"><a href="#play">玩</a><a href="#questions">改題目</a><a href="#readings">改內文</a></nav>
 <section id="game">
-  <div class="top"><h1>心情選歌</h1><div id="pick" role="group" aria-label="玩哪一組"></div><span id="step">1 / 3</span></div>
+  <div class="top"><h1>心情選歌</h1><div id="pick" role="group" aria-label="混著抽，或只玩一組"></div><span id="step">1 / 3</span></div>
   <div class="play">
     <div id="one"><canvas class="back" width="72" height="100" role="img" aria-label="一張蓋著的牌，每答一題亮一顆星"></canvas></div>
     <div id="ask1">
@@ -144,7 +145,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 </main>
 <main class="edit" id="editr" hidden>
   <h2>改內文</h2>
-  <p>五組一共 960 份，新的第五組在上面。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
+  <p>五組一共 960 份，新的第五組在上面。混著抽的時候，也是從這裡面挑。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
   <div id="ls"></div>
 </main>
 <div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
@@ -152,6 +153,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 <script>
 {
 const D = /*DATA*/null;
+/*MIX*/
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const shuf = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
@@ -188,20 +190,31 @@ const lit = () => A.map(o => COL[o]);
 const im = (k, x) => { const n = +k.at(-1) * 3 + D.read[k].findIndex(y => y.i === x.i); return `<span class="im" role="img" aria-label="${esc(x.a)}《${esc(x.b)}》封面" style="background-image:url(c/${k.slice(0, -1)}.jpg);background-position:${n % 4 / 3 * 100}% ${(n >> 2) * 50}%"></span>`; };      // 前兩題一樣的十二張拼在同一張圖
 const face = c => `<div class="card"><small>${esc(c.y)}</small>${im(c.k, c)}<b>${esc(c.b)}</b></div>`;
 
-/* ── 玩：三題照順序問，三個答案查一份，同一種答法三張輪流給 ── */
-let A = [], R = null, busy = false;
+/* ── 玩。混著抽：全部題目洗牌，一局發三題，從所有解答裡挑最合的；選一組：三題固定，三個答案查一份 ── */
+let A = [], R = null, busy = false, MIX = true, deck = [], C = [], ci = 0;
+const POOL = KEYS.flatMap(k => D.read[k].map(x => { x.k = k; x.id = `n-${k}-${x.i}`; x.src = [...k.slice(-3)].map((c, n) => [D.sets[gi(k)][n], +c]); return x; }));
+function deal() { if (deck.length < 3) deck = [...deck, ...shuf(SET.flat().filter(q => !deck.includes(q)))]; Q3 = deck.splice(0, 3); }
+function find() {      // 分數接近的裡面，先給還沒看過的
+  for (const x of POOL) x.no = !!live(x.id)?.no; const seen = store.get('mt-seen1', []), L = match(POOL, Q3.map((q, i) => [q.id, A[i]]), D.no, 12), top = L.filter((c, i) => i < 3 || c.s >= L[0].s - 2).map(c => c.x); ci = 0;
+  C = [...top.filter(x => !seen.includes(x.id)), ...top.filter(x => seen.includes(x.id))]; }
 const show = id => { for (const k of ['ask1', 'res']) $(k).hidden = k !== id; $('one').hidden = id !== 'ask1'; const el = $(id); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 function ask() { const q = Q3[A.length]; busy = false; $('step').textContent = `${A.length + 1} / 3`; $('back').hidden = !A.length; $('q').textContent = q.q; $('opts').innerHTML = shuf(q.o.map((t, i) => `<button type="button" data-o="${i}">${esc(t)}</button>`)).join(''); back($('one').firstElementChild, lit()); show('ask1'); }
-function start() { A = []; R = null; ask(); }
-function pick() { $('pick').innerHTML = '第' + SET.map((_, i) => `<button type="button" data-g="${i}" aria-label="第${NUM[i]}組" aria-pressed="${i === G}">${NUM[i]}</button>`).join('') + '組'; }
-$('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; G = +b.dataset.g; Q3 = SET[G]; pick(); start(); $('pick').children[G].focus(); });
+function start() { A = []; R = null; if (MIX) deal(); else Q3 = SET[G]; ask(); }
+function pick() { $('pick').innerHTML = `<button type="button" class="mx" data-g="m" aria-pressed="${MIX}">混著抽</button>` + SET.map((_, i) => `<button type="button" data-g="${i}" aria-label="第${NUM[i]}組" aria-pressed="${!MIX && i === G}">${NUM[i]}</button>`).join(''); }
+$('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; MIX = b.dataset.g === 'm'; if (!MIX) G = +b.dataset.g; pick(); start(); $('pick').querySelector('[aria-pressed=true]').focus(); });
 function give() {
+  if (MIX) { R = { ...C[ci++ % C.length] }; store.set('mt-seen1', [R.id, ...store.get('mt-seen1', []).filter(x => x !== R.id)].slice(0, 200)); return put(); }
   const k = pre(G) + A.join(''), L = D.read[k], n = turn[k] || 0; let i = 0; while (i < 2 && live(`n-${k}-${L[(n + i) % 3].i}`)?.no) i++;      // 他說不要的跳過
-  R = { k, ...L[(n + i) % 3] }; turn[k] = (n + i + 1) % 3; store.set('mt-turn1', turn); $('step').textContent = ''; busy = false;
+  R = { k, ...L[(n + i) % 3] }; turn[k] = (n + i + 1) % 3; store.set('mt-turn1', turn); put();
+}
+function put() {
+  $('step').textContent = ''; busy = false;
   $('big').innerHTML = face(R); $('by').textContent = `${R.a}《${R.b}》`; text(); show('res'); $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); scrollTo({ top: 0 });
 }
 const text = () => { bad(); $('mean').textContent = R.say; $('mean').style.setProperty('--n', Math.max(...R.say.split(/(?<=[，。？])/).map(x => x.length))); $('say').innerHTML = [R.now, R.al, R.next].map(t => `<p>${esc(t)}</p>`).join(''); };
-$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); A.push(+b.dataset.o); if (A.length === 2) new Image().src = `c/${pre(G) + A.join('')}.jpg`; back($('one').firstElementChild, lit()); setTimeout(() => A.length === 3 ? give() : ask(), 420); });
+$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); A.push(+b.dataset.o); back($('one').firstElementChild, lit());
+  let ready = 0; if (!MIX && A.length === 2) new Image().src = `c/${pre(G) + A.join('')}.jpg`; if (MIX && A.length === 3) { find(); const m = new Image(); m.src = `c/${C[0].k.slice(0, -1)}.jpg`; ready = Promise.race([m.decode().catch(() => 0), new Promise(r => setTimeout(r, 2500))]); }      // 封面載好再翻牌，最多等兩秒半
+  setTimeout(async () => { if (A.length < 3) return ask(); await ready; give(); }, 420); });
 $('back').onclick = () => { if (busy || !A.length) return; A.pop(); ask(); };
 $('again').onclick = start; $('same').onclick = give;
 
