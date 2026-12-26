@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 14 批（最後一批 19 張）上架，548 張全部上完；演出者介紹 ar-d-956、957 上線
+
+接第 13 批，同一個工作階段。這批是 Barenboim＋Perlman＋馬友友《三重協奏曲》、Kempff 舒伯特、《戰地琴人》原聲帶、Perahia 蕭邦、Pires 舒曼、Corydon Singers 布魯克納經文歌、Lupu 布拉姆斯、Paray 夏布里耶、鄭京和柴可夫斯基／西貝流士、Stokowski《Francesca da Rimini》、Jessye Norman《最後四首歌》、Janet Baker＋Barbirolli 馬勒、Richter 拉二／柴一、Ashkenazy＋Previn 雙鋼琴組曲、Volodos 蒙波、Fassbaender《冬之旅》、Hendricks 黑人靈歌、Auger 情歌集、《Le maître de musique》原聲帶。
+
+- 稀有度：普通 7／稀有 7／獨特 3／史詩 2；經典 2／3／4／5＝1／4／11／3；頂點 0。封面逐張目視。
+- 演出者介紹：ar-d-956（第 13 批 32 位）、ar-d-957（第 14 批 11 位），主線自寫自核；線上共 11,367 位。
+- 作曲家介紹：缺的 309 位（ar-d-958～965）補洞研究全部跑完，內文等店主看過五篇試寫稿（`composer-samples.md`）才寫；約 113 位舊寫法的重寫清單在 `composer-restyle.txt`。
+- 年份、換軌、不寫的事見 `rulings.md`「第 14 批」。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b14.json`、`seed_cards.json`、`data/artist-intros/*`、`desc-tools/batches/artist/*`、`data/composers.json`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 19 筆與 KV 39 鍵回讀一致、`--published` 0 error、情緒錨點 104/104、`qa-artist.mjs out` 兩批各 0 處。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 13 批（管樂、吉他、豎琴、打擊樂與指揮家 36 張）上架
 
 接第 12 批，同一個工作階段。管樂有 Stoltzman＋Goode、Marcel Moyse、Gazzelloni、Michala Petri＋Keith Jarrett、Thunemann、Baborák、Maurice André、Alison Balsom、Eugene Rousseau；吉他有 Barrueco、David Russell、山下和仁、Sharon Isbin、楊雪霏；豎琴吉野直子、打擊樂 Evelyn Glennie；指揮有 Schuricht、Golovanov、Steinberg、Konwitschny、Skrowaczewski、Frühbeck de Burgos、Temirkanov、Paavo Järvi、Iván Fischer 兩張、Kirill Petrenko、Harding、Mäkelä、Roth、朝比奈隆、小林研一郎、佐渡裕、水藍、van Zweden；另有 Rolf Lislevand。

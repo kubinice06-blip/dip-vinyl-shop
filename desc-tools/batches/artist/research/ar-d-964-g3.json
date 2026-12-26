@@ -1,0 +1,953 @@
+[
+ {
+  "key": "márton illés",
+  "name": "Márton Illés",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Márton Illés 是匈牙利作曲家兼鋼琴家，生於布達佩斯。",
+      "src": "https://en.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "src2": "https://musicbrainz.org/ws/2/artist?query=artist%3Aill%C3%A9s",
+      "from": "new"
+     },
+     {
+      "f": "1981 至 1994 年在匈牙利 Győr（傑爾）學鋼琴、作曲與打擊樂。",
+      "src": "https://en.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "在巴塞爾學鋼琴與作曲，2001 至 2005 年在卡爾斯魯厄音樂院隨 Wolfgang Rihm 學作曲；大師班老師包括 György Ligeti、György Kurtág 與 Helmut Lachenmann。",
+      "src": "https://de.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "作品多以系列方式命名為「Scene Polidimensionali」（多維度場景），2006 年並創立同名室內樂團。",
+      "src": "https://en.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他本身也演奏並指揮自己的作品。",
+      "src": "https://de.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "系列中有多首以匈牙利文「線」為題，如弦樂四重奏《Vonalmezők》（線之場域）與管樂合奏《tördelt vonalak》（折線）。",
+      "src": "https://de.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "2008 年獲恩斯特・馮・西門子音樂獎的作曲家獎勵獎。",
+      "src": "https://en.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "src2": "https://de.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "from": "new"
+     },
+     {
+      "f": "2009 年獲羅馬 Villa Massimo 駐村獎學金。",
+      "src": "https://en.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "src2": "https://de.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "首部大型舞台作品《Die weiße Fürstin》2010 年 4 月在慕尼黑雙年展首演。",
+      "src": "https://en.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 4,
+  "failedFetches": 7,
+  "status": "thin",
+  "notes": "薄。出生年月日 1975-12-12 只有英德維基與 wikidata（同源家族），MusicBrainz 只佐證匈牙利、布達佩斯（列表查詢），年份寫作層勿用。獎項第二源為德維基（同家族，非獨立），西門子官網為 JS 空頁、martonilles.com 無內容。sound 缺聽感描述；曲名中譯為字面意譯，寫作時可只用原名。Wikidata/MB 網址為查詢網址。 單源：十六歲獲匈牙利電視台的作曲獎，十八歲接到第一件委託創作（寫給 Győr 打擊樂團）。 https://de.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s；單源：2017 年以《Ez-tér》在多瑙艾辛根音樂節獲 SWR 交響樂團獎。 https://de.wikipedia.org/wiki/M%C3%A1rton_Ill%C3%A9s"
+ },
+ {
+  "key": "naranjo",
+  "name": "Naranjo",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "卡池掛名的 Naranjo 是墨西哥作曲家 Iván Naranjo。",
+      "src": "https://www.wikidata.org/wiki/Q115688451",
+      "src2": "https://musicbrainz.org/artist/13cd6c27-27e9-49b0-8f90-bd5bbaa06b5c",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "弦樂四重奏作品〈Uno〉由 Arditti Quartet 錄進 Mode 唱片 2006 年的《Mexico: New Music for Strings》，全曲約十三分半。",
+      "src": "https://musicbrainz.org/ws/2/release/f5e98568-6e7e-4a0f-b1bb-2257c4958fff?inc=recordings+artist-credits",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "none",
+    "facts": []
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 7,
+  "failedFetches": 8,
+  "status": "thin",
+  "notes": "薄，建議寫作層判斷是否略過或只寫一兩句。身分依 MusicBrainz 曲目署名（mode 165 第 5 軌〈Uno〉作曲 Iván Naranjo）。生年 1977 只有 MusicBrainz 單源，不收 facts。維基預抓為瓜地馬拉馬雅古城 Naranjo，同名無關，不可用。個人網站、CMMAS 查無資料，wikidata 實體頁 429。"
+ },
+ {
+  "key": "nathalie joachim",
+  "name": "Nathalie Joachim",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Nathalie Joachim 是海地裔美國作曲家、長笛手兼歌手，生於紐約布魯克林。",
+      "src": "https://en.wikipedia.org/wiki/Nathalie_Joachim",
+      "src2": "https://www.nathaliejoachim.com/about",
+      "from": "new"
+     },
+     {
+      "f": "四歲開始學鋼琴，九歲改吹長笛，十歲起進茱莉亞音樂院的培育課程，一路念到大學部；之後在 The New School 讀音訊製作與聲音設計。",
+      "src": "https://en.wikipedia.org/wiki/Nathalie_Joachim",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "她說淘兒唱片行（Tower Records）引發了她對嘻哈、爵士與電子音樂的興趣。",
+      "src": "https://en.wikipedia.org/wiki/Nathalie_Joachim",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "《Fanm d’Ayiti》是一部寫給長笛、人聲、弦樂四重奏與電子聲響的整晚長度作品，以她的海地血脈為題（曲名意為「海地女人」）。",
+      "src": "https://www.nathaliejoachim.com/about",
+      "src2": "https://en.wikipedia.org/wiki/Nathalie_Joachim",
+      "from": "new"
+     },
+     {
+      "f": "她與人共組都會流行長笛二重奏 Flutronix，也曾是芝加哥室內樂團 Eighth Blackbird 的長笛手。",
+      "src": "https://en.wikipedia.org/wiki/Nathalie_Joachim",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "創作跨越古典、流行與獨立搖滾，以說故事與人的連結為核心。",
+      "src": "https://www.nathaliejoachim.com/about",
+      "src2": "https://en.wikipedia.org/wiki/Nathalie_Joachim",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "《Fanm d’Ayiti》入圍葛萊美最佳世界音樂專輯獎（入圍，未得獎）。",
+      "src": "https://www.nathaliejoachim.com/about",
+      "src2": "https://en.wikipedia.org/wiki/Nathalie_Joachim",
+      "from": "new"
+     },
+     {
+      "f": "她任普林斯頓大學作曲助理教授，獲 United States Artists Fellow。",
+      "src": "https://www.nathaliejoachim.com/about",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "第二張專輯《Ki moun ou ye》2024 年由 Nonesuch 與 New Amsterdam 聯合發行，追問祖先連結與自我。",
+      "src": "https://www.nathaliejoachim.com/about",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 1,
+  "failedFetches": 4,
+  "status": "full",
+  "notes": "曲名「海地女人」為字面意譯，寫作可只用原名。現職以官網為準（英維基寫多所學校兼任）。"
+ },
+ {
+  "key": "niccolò castiglioni",
+  "name": "Niccolò Castiglioni",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Niccolò Castiglioni 是義大利作曲家兼鋼琴家，1932 年 7 月 17 日生於米蘭，1996 年 9 月 7 日在米蘭過世。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "src2": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Castiglioni",
+      "from": "new"
+     },
+     {
+      "f": "七歲開始學鋼琴，米蘭音樂院畢業，在薩爾茲堡莫札特學院進修；1950 年代一度以鋼琴家身分演出。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "src2": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Castiglioni",
+      "from": "new"
+     },
+     {
+      "f": "在米蘭音樂院的老師包括詩人 Salvatore Quasimodo（教義大利文學），同學有 Franco Donatoni 與 Luciano Berio。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "學生時代崇拜史特拉文斯基，之後走過十二音與序列主義，是較早從嚴格序列寫法走向自由語言的人之一，也不避調性。",
+      "src": "https://it.wikipedia.org/wiki/Niccol%C3%B2_Castiglioni",
+      "src2": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "from": "new"
+     },
+     {
+      "f": "音樂偏愛高音與超高音域，清亮如冰晶；他把「冬天、寒冷」視為清澈與純淨的象徵，也深愛高山。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "src2": "https://it.wikipedia.org/wiki/Niccol%C3%B2_Castiglioni",
+      "from": "new"
+     },
+     {
+      "f": "代表作《Inverno in-ver》（1973）是寫給小型管弦樂團的十一首「音樂詩」，沒有歌詞也沒有人聲，其中有〈結冰的湖〉。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "1970 年代起常以童稚視角寫作，用兒歌、搖籃曲般的素材。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "1960 年的《Eine kleine Weihnachtsmusik》幾乎全曲極弱，像持續的耳語。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "指揮家兼作曲家 Esa-Pekka Salonen 曾是他的學生。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "src2": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Castiglioni",
+      "from": "new"
+     },
+     {
+      "f": "1958 至 1965 年間在德國達姆施塔特暑期新音樂課程任教。",
+      "src": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Castiglioni",
+      "src2": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "from": "new"
+     },
+     {
+      "f": "他性格孤僻、遠離成名的門道，身後作品流傳也受此影響。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1966 至 1970 年在美國多所大學任教。",
+      "src": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Castiglioni",
+      "src2": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "from": "new"
+     },
+     {
+      "f": "1968 年父親過世前後，他經歷嚴重的精神崩潰。",
+      "src": "https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 3,
+  "failedFetches": 2,
+  "status": "full",
+  "notes": "《Attraverso lo specchio》獲獎只有 Treccani，故放 era 並為單源（高風險，寫作層可不用）。Premio Italia 同。Treccani 與 encyclopedia.com（Oxford）返美/返義年份不一（1971 vs 1970），採 Treccani。 單源：1961 年廣播歌劇《Attraverso lo specchio》（取材路易斯・卡羅《愛麗絲鏡中奇遇》）獲 Premio Italia。 https://www.treccani.it/enciclopedia/niccolo-castiglioni_(Dizionario-Biografico)/"
+ },
+ {
+  "key": "nicola fago",
+  "name": "Nicola Fago",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Francesco Nicola Fago 是義大利巴洛克作曲家與教師，1677 年 2 月 26 日生於南義 Taranto，1745 年 2 月 18 日在拿坡里過世。",
+      "src": "https://it.wikipedia.org/wiki/Nicola_Fago",
+      "src2": "https://www.treccani.it/enciclopedia/nicola-fago/",
+      "from": "new"
+     },
+     {
+      "f": "人稱「Il Tarantino」（塔蘭托人）。",
+      "src": "https://it.wikipedia.org/wiki/Nicola_Fago",
+      "src2": "https://en.wikipedia.org/wiki/Nicola_Fago",
+      "from": "new"
+     },
+     {
+      "f": "在拿坡里的 Pietà dei Turchini 音樂院隨 Francesco Provenzale 學習。",
+      "src": "https://www.treccani.it/enciclopedia/nicola-fago/",
+      "src2": "https://en.wikipedia.org/wiki/Nicola_Fago",
+      "from": "new"
+     },
+     {
+      "f": "1701 年娶了著名閹伶歌手 Nicolò Grimaldi（Nicolino）的姊妹，生了十一個孩子，長子 Lorenzo 也成為作曲家。",
+      "src": "https://it.wikipedia.org/wiki/Nicola_Fago",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "寫宗教音樂、神劇、歌劇與喜劇，延續 Provenzale 一脈的拿坡里傳統。",
+      "src": "https://www.treccani.it/enciclopedia/nicola-fago/",
+      "src2": "https://it.wikipedia.org/wiki/Nicola_Fago",
+      "from": "new"
+     },
+     {
+      "f": "作品包括十聲部附樂器的《Magnificat》與四聲部的《Stabat Mater》。",
+      "src": "https://it.wikipedia.org/wiki/Nicola_Fago",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "義大利維基評其風格典雅純淨但欠缺原創性。",
+      "src": "https://it.wikipedia.org/wiki/Nicola_Fago",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "長年掌教拿坡里音樂院，學生包括 Leonardo Leo 與 Niccolò Jommelli。",
+      "src": "https://www.treccani.it/enciclopedia/nicola-fago/",
+      "src2": "https://en.wikipedia.org/wiki/Nicola_Fago",
+      "from": "new"
+     },
+     {
+      "f": "以教學者身分影響了拿坡里樂派的下一代。",
+      "src": "https://www.treccani.it/enciclopedia/nicola-fago/",
+      "src2": "https://en.wikipedia.org/wiki/Nicola_Fago",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1709 至 1731 年兼任拿坡里聖雅納略寶庫禮拜堂（Tesoro di San Gennaro）樂長。",
+      "src": "https://it.wikipedia.org/wiki/Nicola_Fago",
+      "src2": "https://en.wikipedia.org/wiki/Nicola_Fago",
+      "from": "new"
+     }
+    ]
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 2,
+  "failedFetches": 3,
+  "status": "full",
+  "notes": "師承：Treccani 另列 A. Scarlatti。任教年份英義維基有出入（1697 代理、1705 首席至 1740），未收。legacy 第二條為概括，寫作勿誇大。"
+ },
+ {
+  "key": "nicola porpora",
+  "name": "Nicola Porpora",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Nicola Porpora 是拿坡里的歌劇作曲家與聲樂教師，1686 年 8 月 17 日生於拿坡里，1768 年 3 月 3 日在拿坡里過世。",
+      "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "src2": "https://it.wikipedia.org/wiki/Nicola_Porpora",
+      "from": "new"
+     },
+     {
+      "f": "父親是家中人口眾多的書商，把他送進拿坡里的音樂院。",
+      "src": "https://it.wikipedia.org/wiki/Nicola_Porpora",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "1708 年首部歌劇《Agrippina》在拿坡里宮廷成功演出。",
+      "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/porpora-nicola-antonio",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "寫了約四十多部歌劇（Oxford 辭典計 48 部），聲樂寫法華麗，大量使用顫音與裝飾，講究炫技。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/porpora-nicola-antonio",
+      "src2": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "from": "new"
+     },
+     {
+      "f": "晚年他的花腔風格過時，最後一部歌劇失敗。",
+      "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "傳聞他為維也納皇帝寫神劇，皇帝厭惡顫音，前面寫得樸素，終曲賦格卻用一連串顫音主題，逗得皇帝大笑重賞。",
+      "src": "https://it.wikipedia.org/wiki/Nicola_Porpora",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "最持久的名聲在聲樂教學：教出閹伶 Farinelli 與 Caffarelli 等歌手，Farinelli 後來加入他在倫敦的歌劇團。",
+      "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/farinelli",
+      "from": "new"
+     },
+     {
+      "f": "年輕的海頓在維也納窮困時當過他的伴奏兼僕人。",
+      "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/franz-joseph-haydn",
+      "from": "new"
+     },
+     {
+      "f": "海頓後來回憶，老師常罵他「笨驢」「無賴」還戳他肋骨，他全忍下來，因為從中學到歌唱、作曲和義大利語，以及「作曲的真正基礎」。",
+      "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他死時窮困，葬禮費用靠募款音樂會支付；而學生 Farinelli 與 Caffarelli 正靠他教出的本事過著富裕的退休生活。",
+      "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "src2": "https://it.wikipedia.org/wiki/Nicola_Porpora",
+      "from": "new"
+     },
+     {
+      "f": "喬治桑小說《Consuelo》把他寫成女主角的聲樂恩師。",
+      "src": "https://it.wikipedia.org/wiki/Nicola_Porpora",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1729 年受反韓德爾一派邀請到倫敦組歌劇團對抗韓德爾，沒能成功。",
+      "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/porpora-nicola-antonio",
+      "from": "new"
+     },
+     {
+      "f": "1733 至 1734 年即使有高徒 Farinelli 加盟，「貴族歌劇團」仍走向破產。",
+      "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   }
+  },
+  "milestones": [
+   {
+    "f": "Farinelli 的聲樂老師。",
+    "src": "https://en.wikipedia.org/wiki/Nicola_Porpora",
+    "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/farinelli",
+    "from": "new"
+   }
+  ],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 4,
+  "failedFetches": 1,
+  "status": "full",
+  "notes": "⚠ 倫敦年份各源不一（1729 邀請／1733 赴英），寫作避免細年份。Farinelli 是其學生：英義維基＋Oxford（同團）；皇帝顫音故事為義維基單源軼事，必須寫「傳聞」。葬禮募款：義維基引 Villarosa 記樂師分攤喪費，兩源同家族。"
+ },
+ {
+  "key": "nikolai myaskovsky",
+  "name": "Nikolai Myaskovsky",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Nikolai Myaskovsky 是俄國／蘇聯作曲家，1881 年 4 月 20 日生於華沙近郊（舊俄屬波蘭），1950 年 8 月 8 日在莫斯科過世。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/miaskovsky-nikolai-yakovlevich",
+      "src2": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "from": "new"
+     },
+     {
+      "f": "父親是軍中工兵軍官，他照家裡安排讀軍校、當上工兵軍官，音樂起步很晚，25 歲才進聖彼得堡音樂院，隨 Rimsky-Korsakov 與 Lyadov 學習。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/miaskovsky-nikolai-yakovlevich",
+      "src2": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "from": "new"
+     },
+     {
+      "f": "1896 年聽到指揮 Arthur Nikisch 演出柴可夫斯基《悲愴》交響曲，決定當作曲家。",
+      "src": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他是班上年紀最大的學生，卻和最小的同學普羅高菲夫成為終身好友。",
+      "src": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "一戰中在奧地利前線受傷並罹患炮彈休克；父親（前沙皇將軍）1918 至 1919 年冬天在等火車時遭紅軍士兵殺害。",
+      "src": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "寫了 27 首交響曲、13 首弦樂四重奏。",
+      "src": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/myaskovsky-nikolay-yakovlevich",
+      "from": "new"
+     },
+     {
+      "f": "風格結構紮實、情感熱烈，不走極端現代主義，沒有走到無調性；早期受柴可夫斯基與史克里亞賓影響。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/miaskovsky-nikolai-yakovlevich",
+      "src2": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "from": "new"
+     },
+     {
+      "f": "鋼琴家 Glenn Gould 稱他的第一號鋼琴奏鳴曲是那個時代最出色的作品之一。",
+      "src": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他有「蘇聯交響曲之父」的稱呼。",
+      "src": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1921 年起任莫斯科音樂院作曲教授直到過世，學生包括哈察都量、Kabalevsky 與 Shebalin。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/myaskovsky-nikolay-yakovlevich",
+      "src2": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "from": "new"
+     },
+     {
+      "f": "1948 年蘇聯當局以「形式主義」批判一批作曲家，他名列其中。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/myaskovsky-nikolay-yakovlevich",
+      "src2": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "from": "new"
+     },
+     {
+      "f": "有人說整肅形式主義的決議是「歷史性的」，據說他回嘴：「不是歷史性，是歇斯底里。」",
+      "src": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "蕭士塔高維奇到他臨終病榻探望，事後形容他是「最高貴、最謙遜的人」。",
+      "src": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "他終身未婚、害羞內向，朋友認為他那數十首交響曲像是藏身之處。",
+      "src": "https://en.wikipedia.org/wiki/Nikolai_Myaskovsky",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 4,
+  "failedFetches": 3,
+  "status": "full",
+  "notes": "史達林獎次數只有英維基（預抓導言與全文，同一源），寫作層慎用。維基「1947 年被點名」與 Oxford「1948」不同，採 1948（決議年份）。死於癌症僅維基單源，未寫入。Stravinsky 題獻《春之祭》傳聞維基稱不實，勿用。 單源：他拒絕出席作曲家協會的檢討會發表悔過演說；他過世後才獲平反。 https://en.wikipedia.org/wiki/Nikolai_Myaskovsky；單源：五度獲史達林獎（最後一次在死後追贈），1946 年獲蘇聯人民藝術家稱號。 https://en.wikipedia.org/wiki/Nikolai_Myaskovsky"
+ },
+ {
+  "key": "orlande de lassus",
+  "name": "Orlande de Lassus",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Orlande de Lassus（義大利文作 Orlando di Lasso）是法蘭德斯樂派作曲家，約 1532 年生於 Mons（今比利時），1594 年 6 月 14 日在慕尼黑過世。",
+      "src": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "src2": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "from": "new"
+     },
+     {
+      "f": "童年以嗓音出名，相傳因歌聲太美被拐走三次（英維基稱此說未獲證實）。",
+      "src": "https://www.newadvent.org/cathen/09011c.htm",
+      "src2": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "from": "new"
+     },
+     {
+      "f": "十二歲左右跟著西西里總督 Ferrante Gonzaga 離開家鄉到義大利。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "from": "new"
+     },
+     {
+      "f": "1553 年才二十出頭就任羅馬拉特朗聖約翰大教堂樂長。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "from": "new"
+     },
+     {
+      "f": "1556 年進巴伐利亞公爵 Albrecht V 的慕尼黑宮廷，此後終身留在那裡。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "寫了約兩千首作品，拉丁文、法文、義大利文、德文歌樣樣寫，從聖樂經文歌到酒館飲酒歌都有。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "src2": "https://www.newadvent.org/cathen/09011c.htm",
+      "from": "new"
+     },
+     {
+      "f": "擅長讓音樂緊貼歌詞的情感；早期《Prophetiae Sibyllarum》以半音和聲大膽著稱，有些和弦進行要到二十世紀才再聽到。",
+      "src": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "src2": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "from": "new"
+     },
+     {
+      "f": "幽默感強：有經文歌故意模仿唱得很爛的歌手，結巴、停頓、亂成一團。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "《懺悔詩篇》是其名作，公爵讓人抄在羊皮紙上，請畫家 Hans Mielich 配圖裝成巨冊。",
+      "src": "https://www.newadvent.org/cathen/09011c.htm",
+      "src2": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "與 Palestrina、Byrd、Victoria 並列文藝復興晚期最重要的作曲家。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "from": "new"
+     },
+     {
+      "f": "1570 年神聖羅馬皇帝 Maximilian II 授他貴族身分，教宗 Gregory XIII 授他騎士。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "from": "new"
+     },
+     {
+      "f": "名聲大到各國君主想挖角；他回絕德勒斯登時說不想離開自己的房子、花園和慕尼黑的好東西。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "Andrea Gabrieli 到慕尼黑拜訪他，Giovanni Gabrieli 曾在他門下學習。",
+      "src": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "src2": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "from": "new"
+     },
+     {
+      "f": "他的飲酒歌被莎士比亞用進《亨利四世》第二部。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "晚年陷入憂鬱（當時診斷為「疑病性憂鬱」），身心衰退。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "from": "new"
+     },
+     {
+      "f": "遺作《聖彼得的眼淚》（Lagrime di San Pietro）是二十一首宗教牧歌，題獻教宗 Clement VIII，1595 年身後出版。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/orlando-di-lasso",
+      "from": "new"
+     },
+     {
+      "f": "他過世當天，雇主正好決定以節省開支為由解僱他，那封信他沒看到。",
+      "src": "https://en.wikipedia.org/wiki/Orlande_de_Lassus",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 3,
+  "failedFetches": 4,
+  "status": "full",
+  "notes": "預抓檔無條目，自抓英維基＋encyclopedia.com＋Catholic Encyclopedia（1910，生年寫 1520 說，已不採）。CE 稱三次誘拐屬傳說，須寫「相傳」。莎劇引用維基標 citation needed，寫作慎用。解僱信故事單源。"
+ },
+ {
+  "key": "osamu katsuki",
+  "name": "Osamu Katsuki",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "香月修（かつき おさむ）是日本作曲家，1948 年生於佐賀縣。",
+      "src": "https://ja.wikipedia.org/wiki/%E9%A6%99%E6%9C%88%E4%BF%AE",
+      "src2": "https://id.ndl.go.jp/auth/ndlna/00111456",
+      "from": "new"
+     },
+     {
+      "f": "桐朋學園大學作曲科畢業，在學時師事入野義朗與別宮貞雄。",
+      "src": "https://ja.wikipedia.org/wiki/%E9%A6%99%E6%9C%88%E4%BF%AE",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "寫室內樂、獨奏曲與歌曲，有「詩曲」系列（獨奏小提琴、鋼琴四重奏、鋼琴獨奏等版本）。",
+      "src": "https://ja.wikipedia.org/wiki/%E9%A6%99%E6%9C%88%E4%BF%AE",
+      "src2": "https://cir.nii.ac.jp/opensearch/all?q=%E9%A6%99%E6%9C%88%E4%BF%AE%20%E4%BD%9C%E6%9B%B2&format=json",
+      "from": "new"
+     },
+     {
+      "f": "以三好達治、佐藤春夫、三木露風等人的詩譜寫的歌曲，常被歌手選進獨唱會。",
+      "src": "https://ja.wikipedia.org/wiki/%E9%A6%99%E6%9C%88%E4%BF%AE",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "歌劇《夜叉ヶ池》改編自泉鏡花原作，受新國立劇場委託，並在該劇場首演。",
+      "src": "https://ja.wikipedia.org/wiki/%E9%A6%99%E6%9C%88%E4%BF%AE",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "長年在桐朋學園大學指導後進，2015 年 3 月退任；曾任日本作曲家協議會副會長。",
+      "src": "https://ja.wikipedia.org/wiki/%E9%A6%99%E6%9C%88%E4%BF%AE",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 4,
+  "failedFetches": 6,
+  "status": "thin",
+  "notes": "薄。生年由日維基與國立國會圖書館典據（香月, 修, 1948-）雙證，出生地單源。佐賀縣只有日維基，若高風險僅寫「日本作曲家」。夜叉ヶ池 2013 首演為日維基單源（屬首演年份，寫作慎用）。《詩曲》出版紀錄見 CiNii。WebSearch 1 次用於本位。 單源：夜叉ヶ池首演年份 2013（日維基）。"
+ },
+ {
+  "key": "pancrace royer",
+  "name": "Pancrace Royer",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Joseph-Nicolas-Pancrace Royer 是法國巴洛克作曲家與大鍵琴家，生於杜林，1755 年 1 月 11 日在巴黎過世。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/royer-joseph-nicolas-pancrace",
+      "src2": "https://en.wikipedia.org/wiki/Joseph-Nicolas-Pancrace_Royer",
+      "from": "new"
+     },
+     {
+      "f": "父親是薩伏依宮廷的砲兵上尉兼噴泉花園總管；他起初只把音樂當消遣，父親去世沒留下遺產，才認真以琴藝謀生。",
+      "src": "https://fr.wikipedia.org/wiki/Pancrace_Royer",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "1725 年到巴黎；1734 年起擔任路易十五子女的音樂老師。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/royer-joseph-nicolas-pancrace",
+      "src2": "https://fr.wikipedia.org/wiki/Pancrace_Royer",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "大鍵琴曲戲劇性強，把歌劇場面搬到鍵盤上，會在同一首裡從柔情突然轉成巨大聲響。",
+      "src": "https://fr.wikipedia.org/wiki/Pancrace_Royer",
+      "src2": "https://www.warnerclassics.com/release/vertigo",
+      "from": "new"
+     },
+     {
+      "f": "〈Le Vertigo〉（暈眩）是一首戲劇化、狂想式的曲子，以新的炫技見稱。",
+      "src": "https://www.warnerclassics.com/release/vertigo",
+      "src2": "https://fr.wikipedia.org/wiki/Pancrace_Royer",
+      "from": "new"
+     },
+     {
+      "f": "〈La Marche des Scythes〉（斯基泰人進行曲）是炫技招牌曲，原本出自芭蕾歌劇《Zaïde》裡的一段曲調。",
+      "src": "https://fr.wikipedia.org/wiki/Pancrace_Royer",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "在世時地位很高，做到宮廷樂長，1748 年起主持巴黎著名的公開音樂會 Concert Spirituel，1753 年又任歌劇院總監。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/royer-joseph-nicolas-pancrace",
+      "src2": "https://fr.wikipedia.org/wiki/Pancrace_Royer",
+      "from": "new"
+     },
+     {
+      "f": "Rameau 與他在歌劇院爭一席之地；大鍵琴家 Jean Rondeau 稱兩人是那個時代最有想像力的兩位大師。",
+      "src": "https://www.warnerclassics.com/release/vertigo",
+      "single": true,
+      "from": "new"
+     },
+     {
+      "f": "1755 年突然過世後迅速被遺忘。",
+      "src": "https://fr.wikipedia.org/wiki/Pancrace_Royer",
+      "single": true,
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1739 年的英雄芭蕾《Zaïde, reine de Grenade》是他最有名的舞台作品。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/royer-joseph-nicolas-pancrace",
+      "src2": "https://en.wikipedia.org/wiki/Joseph-Nicolas-Pancrace_Royer",
+      "from": "new"
+     }
+    ]
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 3,
+  "failedFetches": 7,
+  "status": "full",
+  "notes": "生年不一：維基／wikidata 1703-05-12，Baker's 作約 1705、Warner 作 1705，故 facts 不寫生年。Warner 為廠牌頁（卡池專輯正是 Rondeau《Vertigo》同名專輯，身分吻合）。"
+ }
+]
