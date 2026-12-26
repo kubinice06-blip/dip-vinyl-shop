@@ -1,5 +1,17 @@
 # dip vinyl 專案備忘錄
 
+<<<<<<< HEAD
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 14 批（最後一批 19 張）上架，548 張全部上完；演出者介紹 ar-d-956、957 上線
+
+接第 13 批，同一個工作階段。這批是 Barenboim＋Perlman＋馬友友《三重協奏曲》、Kempff 舒伯特、《戰地琴人》原聲帶、Perahia 蕭邦、Pires 舒曼、Corydon Singers 布魯克納經文歌、Lupu 布拉姆斯、Paray 夏布里耶、鄭京和柴可夫斯基／西貝流士、Stokowski《Francesca da Rimini》、Jessye Norman《最後四首歌》、Janet Baker＋Barbirolli 馬勒、Richter 拉二／柴一、Ashkenazy＋Previn 雙鋼琴組曲、Volodos 蒙波、Fassbaender《冬之旅》、Hendricks 黑人靈歌、Auger 情歌集、《Le maître de musique》原聲帶。
+
+- 稀有度：普通 7／稀有 7／獨特 3／史詩 2；經典 2／3／4／5＝1／4／11／3；頂點 0。封面逐張目視。
+- 演出者介紹：ar-d-956（第 13 批 32 位）、ar-d-957（第 14 批 11 位），主線自寫自核；線上共 11,367 位。
+- 作曲家介紹：缺的 309 位（ar-d-958～965）補洞研究全部跑完，內文等店主看過五篇試寫稿（`composer-samples.md`）才寫；約 113 位舊寫法的重寫清單在 `composer-restyle.txt`。
+- 年份、換軌、不寫的事見 `rulings.md`「第 14 批」。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b14.json`、`seed_cards.json`、`data/artist-intros/*`、`desc-tools/batches/artist/*`、`data/composers.json`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 19 筆與 KV 39 鍵回讀一致、`--published` 0 error、情緒錨點 104/104、`qa-artist.mjs out` 兩批各 0 處。
+=======
 ### 2026-12-26｜dip-vinyl-shop｜心情選歌第八版：一組三題、每種答法預先寫好，第一組 192 份配 192 張專輯（還沒接進網站）
 
 - 店主想回到最早「答完題，AI 看著答案當場寫」的感覺，但改成預先全部寫好；定案：**一組三題、每種答法三份、專輯不重複**，全部做完是 7 組 21 題、1,344 份、1,344 張。他說「先第一組」。
@@ -9,6 +21,7 @@
 - 主要檔案：`batch-progress/mood-quiz-v2/`（`set1.txt`、`set1-albums.json`、`set1.mjs`、`page/build.mjs`、`page/template.html`）、`MOOD_QUIZ_PLAN.md` 第 0 節。**線上的測驗沒動。**
 - 驗證：64 種各三份、專輯跟斷語都沒重複、唸到他選的 0 處、一份中位 111 字；192 張封面逐張看過；手機跟電腦三種寬度斷語沒有折行，改字、重開、上一題都正常。準不準沒有找人試，等店主看。
 - 下一步：店主點頭 → 補第 21 題、分好六組、照同樣做法寫完；之後才談接上網站。
+>>>>>>> origin/main
 
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 13 批（管樂、吉他、豎琴、打擊樂與指揮家 36 張）上架
 
