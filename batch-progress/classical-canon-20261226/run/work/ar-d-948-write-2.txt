@@ -43,7 +43,7 @@ facts 的 f、conflicts、notes 全文照收，只去掉網址；標〔單源・
 - Valery Gergiev：2022 年因俄國入侵烏克蘭後不表態、被慕尼黑愛樂解約，要寫，事實語氣；近況不寫死；為 Putin 拍廣告只有單源，不寫。
 - Beniamino Gigli：墨索里尼喜愛他、政權垮台後一度受冷落（兩個來源）可以寫一句；《Giovinezza》錄音單源，不寫。
 - Anita Cerquetti：主線＝1958 年代替 Callas 救場唱《諾瑪》，兩個城市來回跑，三十歲左右就退出舞台；退休原因眾說紛紜，寫「原因到現在沒有定論」，不要挑一個當答案。
-- Angela Gheorghiu & Roberto Alagna：兩人結婚（1996 年）、常同台；離婚只有單源，可寫「後來分開」以外的說法都不寫——**不寫離婚也可以**。史卡拉歌劇院被噓走下台只有單源，寫的話用「據載」。
+- Angela Gheorghiu & Roberto Alagna：兩人結婚（1996 年）、常同台；2013 年離婚（專輯研究稿有兩個來源，可以寫一句）。史卡拉歌劇院被噓走下台只有單源，寫的話用「據說」。
 - Leonie Rysanek & Karl Böhm：「第一套完整錄音」查無來源，不寫。
 - Lisa Della Casa & Georg Solti：Strauss 本人預言那句單源，用「據說」。
 - Tito Gobbi & Victoria de los Ángeles：兩人只在《賈尼．史基基》同台（父親和女兒），《外套》沒有她、《修女安潔莉卡》沒有他。**Victoria de los Ángeles 在兩張合掛名裡出現**，兩篇的故事不要重複：和 Monteux 那篇講她的出身（大學工友的女兒，在空教室彈吉他唱歌）與 1961 年拜魯特；和 Gobbi 那篇以 Gobbi 為主角。
@@ -54,3 +54,4 @@ facts 的 f、conflicts、notes 全文照收，只去掉網址；標〔單源・
 - D'Oyly Carte Opera Company、Gian Carlo Menotti、Lotte Lenya：照研究稿。Menotti 是作曲家兼編劇，這張卡是他寫的電視歌劇；Lenya 是歌手兼演員、作曲家 Weill 的太太。
 - 寫完跑 `node qa-artist.mjs out ar-d-948`，自己那組修到 0 處再交。
 - 回報限 8 行：完成幾位、哪幾位材料薄、哪幾處需要主線定奪。
+- **語氣**：不要用「據載」。只有一個來源的小事（成長經過、樂器、軼事）用「據說」帶過，一篇最多兩次；廣為人知、低風險的事直接寫，不必每句都加保留語氣。
