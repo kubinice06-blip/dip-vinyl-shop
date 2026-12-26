@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 12 批（歌手、合唱團與聲樂名盤 43 張）上架
+
+接第 11 批，同一個工作階段。古樂團有 Antonini《海頓 2032》第一集、Emmanuelle Haïm、Raphaël Pichon、L'Arpeggiata 兩張；歌手有 Galli-Curci、Florence Foster Jenkins、Anna Moffo、Agnes Baltsa、von Stade、Battle＋Wynton Marsalis、Quasthoff＋von Otter、DiDonato、Garanča、Kirchschlager、Damrau、和慧、黃英、鮫島有美子、David Daniels、米良美一、Orliński、Schipa、Mario Lanza、Bergonzi、Schreier＋Schiff、Flórez、Villazón、Paul Robeson、Hvorostovsky、Gerhaher、Hampson、René Pape；合唱與重唱有 The King's Singers、Voces8、Tenebrae、木十字兒童合唱團、Libera、The Swingle Singers、台北室內合唱團；另有 Nadia Boulanger、Barenboim《崔斯坦與伊索德》、Karajan《莎樂美》。
+
+- 稀有度：普通 28／稀有 5／獨特 9／傳奇 1（《莎樂美》）；經典 2／3／4／5＝6／19／17／1；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核；年份、試聽換軌與不寫的事見 `rulings.md`「第 12 批」。
+- 這批 43 張的演出者介紹（ar-d-955）已隨第 11 批上線。
+- 第 13、14 批研究齊，作曲家介紹的補洞研究在跑；作曲家內文等店主看過試寫稿才寫。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b12.json`、`seed_cards.json`、`data/composers.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 43 筆與 KV 91 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 11 批（弦樂與室內樂名家 38 張）上架、ar-d-955 演出者介紹 40 位
 
 接第 10 批，同一個工作階段。小提琴有 Elman、Enescu、Schneiderhan、Gitlis、Martzy、Mullova、Kavakos、庄司紗矢香、西崎崇子、姜珠美、Faust、Jansen、Garrett、呂思清，台灣的黃俊文、魏靖儀、林品任；大提琴有 Navarra、Tortelier、Bylsma、Gutman、Heinrich Schiff、Gabetta、Kanneh-Mason、李垂誼、歐陽娜娜；室內樂有 Hollywood、Végh、Janáček、Melos＋Rostropovich、Fitzwilliam、Tokyo、Lindsay、Artemis、Ébène、上海四重奏，再加柏林愛樂十二把大提琴與 Philip Jones 銅管重奏團。
