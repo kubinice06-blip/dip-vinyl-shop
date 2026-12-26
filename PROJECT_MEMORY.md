@@ -1,5 +1,65 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜簡介新規則：聽感確定才寫，不確定不寫；51 張前後對照給店主看（還沒上線）
+
+- 店主問「要怎麼確定你寫的聽感是對的？」，接著定案：「所以只有確定聽感才寫，不確定不寫。告訴我你會微調的專輯，給我範例，還有前後差異。」
+- **規則**（`desc-tools/prompts/general-desc-base.md` 第零節第 9 條、第二節「聽感要確定」，**所有寫簡介的線都適用**）：陰暗、溫暖、有衝勁這種感覺，要兩個互不相干的來源講得一樣才寫；樂器、有沒有人唱、快慢、怎麼錄的，一個可靠來源就可以；說法相反就都不寫。要打開原頁看，不能只看搜尋摘要。
+- **前後對照頁**：https://claude.ai/artifact/A1CK5EPysUec5E4TFJ8mAk （只有店主看得到）。51 張，45 張要改、6 張不用動，每張附理由和來源連結；頁尾有 2,330 張待確認清單可以搜尋。
+- **查出來的問題**：從 12-24 上線的卡隨機抽 20 張逐句對原文，14 張要動，其中 6 張是翻錯、拿錯專輯或寫過頭。原因是只靠一個來源、改白話時加重語氣。
+- 主要檔案：`desc-tools/prompts/general-desc-base.md`、`batch-progress/desc-plain-20261224/`（`sound/` 改好的稿與來源、`tools/sound.mjs`、PLAN、rulings）。
+- 驗證：45 張改稿過機器檢查（字數、禁詞、間距）；現行稿已跟前台逐張比對一致。**KV、seed 都沒動**。
+- 待店主：45 張可不可以上線；2,330 張是不是先把沒有第二個來源的聽感拿掉，經典度 5 分的 264 張再上網補。
+
+### 2026-12-26｜dip-vinyl-shop｜古典擴充名單：816 首名曲、726 位名家全部列出來（還沒上架）
+
+- 店主：「古典擴充再多一點 每個名家 名曲 都列出來」。做成一頁可以搜尋、篩選、按「不要」的名單：https://claude.ai/artifact/UgJ4rthvvUtfBtVrAoQLaf （只有店主看得到）。
+- 名曲 816 首，卡池已有 453、要補 363；名家 726 位，已有 394、要補 332。要補的挑了 548 張專輯，分 14 批，第 14 批 19 張是加收的名版。
+- 548 張都在台灣 Apple Music 查到專輯、封面與試聽，並逐軌核對曲名、作曲家、演出者；跟卡池、`data/pool-removed.json`、名單自己都沒有重複。
+- 選片教訓：條碼或盤名對上不代表內容對，逐軌核對又抓到二十幾張不符，都換掉或改正了。
+- **開工前先讀店主在頁上按的「不要」**（讀法、重算步驟、選片規則都在 `batch-progress/classical-canon-20261226/README.md`）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`。
+- 驗證：從頭重算一次，產出跟頁面上的資料一字不差；頁面的搜尋、篩選、按不要／放回都測過，手機到桌機五種寬度沒有跑版。卡池、KV、Firestore 都沒有動。
+- 待店主：看名單，決定要不要開工、從哪幾批開始。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第六版：題目全部重出，剩 20 題（還沒接進網站）
+
+- 店主自己寫了一題當標準（「睡不著的時候，你都在想什麼？」今天說錯的一句話／明天早上的會議內容／這陣子最開心的事／期待已久的網購商品），說：「應該要這樣命題 懂嗎？ 題目精簡到20題 力求針針見血」。**以後出題都照這一題**，好在哪裡寫在 `MOOD_QUIZ_PLAN.md` 第 3 節。
+- 20 題全部照這個重出，第一題就是他寫的，一個字沒動。沒有固定的第五題了；分五類，一局一類一題，玩四次才會重複。
+- 選項不再是「第五題按什麼就給哪一種」：每個選項標了心事跟心情，五題加起來再挑解題。解題加寫 54 份，共 129 份。
+- 出題的教訓：不要用「看起來厲不厲害」挑題，要看作答的人有沒有想到自己的事。
+- 成績（AI 扮的 18 個人，不是真人）：平均 20 題裡有將近 10 題想到自己的事，最少 7 題；給他的那份解題說中 6.2 分（滿分 10），故意給錯的 4.6 分，18 個人有 16 個覺得最中的是自己那份。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`pieces.txt`、`read.txt`、`cards.txt`、`engine.mjs`、`data.mjs`、`try.mjs`、`page/`；用不到的 `votes.json`、`sim.mjs`、`sim-votes.json`、`page/vs.json` 刪掉）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：`node try.mjs` 五組亂數共 3 萬局，唸到玩家選的字 0 次；前四局 20 題剛好輪一次；試玩頁每個按鈕、六種螢幕大小、手機跟電腦斷行都測過。線上的測驗沒有動。
+- 待店主：看過試玩頁，決定要不要接上網站。
+
+### 2026-12-26｜dip-vinyl-shop＋dip-vinyl-worker｜上架工具拿 Spotify 權杖改走共用的一支
+
+- 六支工具改用新的 `scripts/spotify-token.mjs`（先向後端拿，拿不到再直接向 Spotify 要）；新工具也請用這支，不要自己打後端。用法與工具金鑰見 `REMOTE_RUNBOOK.md`「工具金鑰」。
+- 後端的相應修改在私人 repo 的 PR，**要店主部署才生效**。
+- 主要檔案：`scripts/spotify-token.mjs`（新）、`scripts/kv-spotify-link-repair.mjs`、`scripts/cover-audit/` 的 3／8／9、`batch-progress/spotify-fill-20261106/spotify.mjs`、`batch-progress/spotify-replaced-20261105/sp.mjs`、`REMOTE_RUNBOOK.md`。
+- 驗證：兩條路都實際拿到權杖，帶金鑰時標頭有送出；七支語法檢查通過。六支工具沒有整支重跑。網站本身沒動。
+
+### 2026-12-26｜dip-vinyl-shop＋KV＋Firestore｜蕭泰然等台灣音樂家：新增 11 張、改名 1 張、補試聽 3 張、介紹 13 位
+
+- 店主：「增加蕭泰然等等左獨音樂家的曲目 給我看規劃名單」→「可破例」（《1947 序曲》那張只有 Spotify、沒有 Apple Music）。
+- **新增**：蕭泰然 4 張（含《1947 序曲》）、金希文 2 張、石青如 2 張、五位台灣作曲家三重奏《雋永 福爾摩沙》、鄭智仁詞曲《天頂的星》、高一生《鄒之春神》。
+- **改名**：《Piano Concerto in C minor》→《樂典05：蕭泰然》（簡文彬），年份 1992 → 2011；樂典 03／06／08 補上 Apple 試聽，樂典08 補作曲家。
+- 兩張沒有 Apple Music 的，試聽走 YouTube Music（做法在 `batch-progress/taiwan-classical-20261226/yt-add.mjs`）。
+- `data/composers.txt` 加 9 位；非古典卡也可以填作曲家欄（鄭智仁、高一生），卡片上會出現可以點的「作曲」。
+- YouTube 索引來源檔有 3 張還是舊名、一重建就會掉，已改成新名。**以後改卡名，`batch-progress/media-gaps-20261223/` 的 `yt-resolve.jsonl`、`yt-verdicts.json` 也要改。**
+- 待店主：古典擴充六批（約 240 張）還沒開工。
+- **主要檔案**：`seed_cards.json`、`data/composers.*`、`data/apple-audio-*.json`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`data/artist-intros/`、`data/mood/`、`genre-tree.json`、`card-subgenres.json`、`onboarding-manifest-taiwan-classical-20261226.json`、`batch-progress/taiwan-classical-20261226/`。
+- **驗證**：published gate 12 張 0 error；card_catalog 12 筆、KV 35 筆寫入後讀回一致；介紹檢查 0 處；情緒座標錨點 104／104 同格；手機版搜尋「蕭泰然」「高一生」「金希文」、點作曲家介紹都正常。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第五版：第五題換掉、抽牌拿掉（還沒接進網站）
+
+- 店主看了試玩頁：**「這什麼爛題目？ 然後不要讓人抽三張 直接給他一張 選完測驗還要抽牌很多此一舉」**
+- 第五題從「最近一直在想的一件事，先想好。現在怎樣了？」換成「睡不著的時候，你都在想什麼？」，五個選項：有件事不知道怎麼辦／還在等的那件事／沒跟別人講的事／開心的事／以前的事。解題的五種分法沒有變。
+- 答完第五題直接給一張牌，抽三張、「另外兩張是什麼」都刪掉。
+- 四段提到「剛剛叫你想一件事」的解題改寫（`restless2`、`still1`、`balance6`、`balance7`）；前四題拿掉「睡覺前，想起以前講錯的一句話」，跟第五題太像，剩 43 題。
+- 檔案：`batch-progress/mood-quiz-v2/`（`data.mjs`、`engine.mjs`、`pieces.txt`、`read.txt`、`page/template.html`）、`MOOD_QUIZ_PLAN.md`。線上的測驗沒有動。
+- 驗證：試玩頁按鈕全部過；連玩 12 局沒有唸到玩家選的答案、沒有錯誤；七種螢幕大小選項都看得到。換題目以後沒有再做盲測。
+
 ### 2026-12-26｜dip-vinyl-shop＋KV｜Spotify 連結再補 41 張，並查清剩下的為什麼接不上
 
 - 店主：「繼續把Spotify連結補齊」。w75～w77 寫入 KV 41 張。
@@ -7,6 +67,7 @@
 - 剩約 3,994 張：台灣沒授權 103、舊編號失效 389、審過不是同一張 494、藝人清單完整但沒有這張 812，其餘約 2,185 張靠每天的 API 額度慢慢搜。
 - 主要檔案：`batch-progress/media-gaps-20261223/`（HANDOFF、rulings、上述腳本、`sp-search.mjs` 排序、`sp-page.mjs`、`sp-crawl.mjs`）。
 - 驗證：KV 讀回 41／41 一致；`node --check` 通過。
+
 
 ### 2026-12-26｜dip-vinyl-shop｜星圖畫面那句介紹改回像素字，點進專輯後才用思源黑體
 

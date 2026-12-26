@@ -13,6 +13,7 @@
 // 產出：scripts/cover-audit/data/spotify-meta.json（albumId → 專輯資料），可續跑
 import fs from 'node:fs';
 import path from 'node:path';
+import { spotifyToken } from '../spotify-token.mjs';
 
 const OUT = path.join(process.cwd(), 'scripts', 'cover-audit', 'data');
 const METAFILE = path.join(OUT, 'spotify-meta.json');
@@ -34,7 +35,7 @@ const todo = [...ids].filter(id => !(id in meta));
 console.log(`Spotify album id：${ids.size} 個（已有 ${ids.size - todo.length}、待抓 ${todo.length}）`);
 if (!todo.length) process.exit(0);
 
-let token = (await (await fetch('https://dip-vinyl-worker.kubinice06.workers.dev/spotify-token')).json()).access_token;
+let token = await spotifyToken();
 if (!token) { console.error('拿不到 Spotify token'); process.exit(1); }
 
 let n = 0, fail = 0;
@@ -50,7 +51,7 @@ for (const id of todo) {
       console.log(`\n⚠ 429，等 ${wait}s`);
       await sleep((wait + 1) * 1000);
     } else if (r.status === 401) {                // token 過期（50 分）→ 換一顆再試
-      token = (await (await fetch('https://dip-vinyl-worker.kubinice06.workers.dev/spotify-token')).json()).access_token;
+      token = await spotifyToken();
     } else if (r.status === 404) { break; }       // 專輯下架：記成 null，不重試
     else await sleep(1200 * attempt);
   }

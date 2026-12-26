@@ -2761,4 +2761,6 @@ window.DipPreviewStatus = Object.freeze({
   "stéphane ginsburgh|satie: 42 vexations (1893)": "unavailable",
   "hába-quartett|hába: complete string quartets": "unavailable",
   "neeme järvi|bartók: concerto for orchestra - enescu: romanian rhapsodies": "unavailable",
+  "vakhtang jordania|蕭泰然作品精選集": "youtube",
+  "shien-ta su 蘇顯達|台灣情泰然心": "youtube",
 });

@@ -1,0 +1,242 @@
+# 名曲表（早期～古典時期）。一行一首：id|作曲家短名|曲名|曲目名正則（查新專輯的曲目用）|池裡盤名正則（限同一位作曲家的卡）|池裡另外收了這首的卡（演出者~盤名，多張用 ; 隔開）
+# 正則一律對「去掉重音符號、轉小寫」的字串比對
+hild.symphonia|Hildegard von Bingen|《天界和諧啟示》聖歌||.|
+gregorian.chant||葛利果聖歌|||The Monks of Santo Domingo de Silos~Chant
+carmina.13c||《布蘭詩歌》十三世紀原典|||Clemencic Consort~Carmina Burana (13 世紀原典)
+perotin.viderunt|Pérotin|《眾人皆見》|viderunt omnes|.|
+machaut.mass|Machaut|《聖母彌撒》|messe de n|messe de n|
+dufay.mass|Dufay|《若我面色蒼白》彌撒|se la face|se la face|
+ockeghem.requiem|Ockeghem|《安魂曲》|requiem|requiem|
+josquin.pange|Josquin|《Pange lingua》彌撒|pange lingua|pange lingua|
+josquin.homme|Josquin|《武裝的人》彌撒|l'homme arme|homme arme|
+palestrina.marcelli|Palestrina|《馬塞魯斯教宗彌撒》|papae marcelli|papae marcelli|
+lassus.lagrime|Lassus|《聖彼得的眼淚》|lagrime|lagrime|
+victoria.requiem|Victoria|《安魂曲》（1605）|requiem|requiem|
+victoria.tenebrae|Victoria|《黑暗日課應答曲》||tenebrae|
+tallis.spem|Tallis|《寄望於祢》四十聲部經文歌|spem in alium|spem|
+tallis.lament|Tallis|《耶利米哀歌》|lamentation|lamentation|
+byrd.masses|Byrd|三首彌撒|mass for|three masses|
+gesualdo.tenebrae|Gesualdo|《聖週應答曲》||tenebrae|
+allegri.miserere|Allegri|《求主垂憐》|miserere|miserere|
+gabrieli.canzon|G. Gabrieli|銅管對唱曲（《弱與強奏鳴曲》等）|canzon|canzon|
+praetorius.xmas|Praetorius|《聖誕晨禱彌撒》||christmas|
+caccini.amarilli|G. Caccini|《阿瑪麗莉》|amarilli|amarilli|
+dowland.lute|Dowland|魯特琴曲||lute works|
+dowland.flow|Dowland|《流吧，我的眼淚》|flow,? my tears|flow my tears|
+frescobaldi.toccate|Frescobaldi|觸技曲與變奏曲|toccata|frescobaldi|
+monteverdi.orfeo|Monteverdi|《奧菲歐》|orfeo|orfeo|
+monteverdi.vespers|Monteverdi|《聖母晚禱》|vesp|vespers|vespro|
+monteverdi.poppea|Monteverdi|《波佩亞的加冕》|poppea|poppea|
+monteverdi.m8|Monteverdi|牧歌第八卷《戰爭與愛情》（含《仙女的悲歌》）|ninfa|madrigals book 8|
+schutz.exequien|Schütz|《音樂葬禮》|exequien|exequien|
+cavalli.calisto|Cavalli|《卡莉絲托》|calisto|calisto|
+lully.atys|Lully|《阿提斯》|atys|atys|
+lully.bourgeois|Lully|《貴人迷》|bourgeois gentilhomme|bourgeois|
+charpentier.tedeum|Charpentier|《謝主曲》（歐洲歌唱大賽片頭）|te deum|te deum|
+charpentier.minuit|Charpentier|《午夜彌撒》|messe de minuit|minuit|
+charpentier.medee|Charpentier|《美狄亞》||medee|
+buxtehude.membra|Buxtehude|《我們耶穌的聖體》|membra|membra|
+buxtehude.organ|Buxtehude|管風琴作品||organ|
+biber.rosary|Biber|《玫瑰經奏鳴曲》|myst|rosary|
+pachelbel.canon|Pachelbel|《卡農》|canon|canon|
+corelli.folia|Corelli|小提琴奏鳴曲作品 5（含《佛利亞》）|follia|violin sonatas|
+corelli.xmas|Corelli|大協奏曲作品 6（含《聖誕協奏曲》）|concerto grosso|concerti grossi|
+marais.viole|Marin Marais|古大提琴曲||viole|Jordi Savall~Tous les matins du monde
+purcell.dido|Purcell|《狄多與安涅阿斯》|dido|dido|
+purcell.fairy|Purcell|《仙后》|fairy queen|fairy queen|
+purcell.arthur|Purcell|《亞瑟王》（含《冷之歌》）|king arthur|what power art thou|king arthur|
+purcell.mary|Purcell|《瑪麗女王葬禮音樂》|queen mary|queen mary|
+couperin.clavecin|Couperin|大鍵琴曲集（含《神秘的路障》）|barricades|clavecin|
+couperin.tenebres|Couperin|《黑暗日課》|tenebres|tenebres|
+albinoni.adagio|Albinoni|G 小調慢板|adagio|albinoni|
+albinoni.oboe|Albinoni|雙簧管協奏曲|oboe|albinoni.*oboe|
+marcello.oboe|A. Marcello|D 小調雙簧管協奏曲|marcello|oboe concerto in d minor|marcello|
+vivaldi.seasons|Vivaldi|《四季》|seasons|stagioni|spring|primavera|four seasons|quattro stagioni|
+vivaldi.gloria|Vivaldi|《榮耀頌》RV 589|gloria|gloria|
+vivaldi.estro|Vivaldi|《和諧的靈感》作品 3|estro armonico|op\.? ?3|estro|
+vivaldi.stravaganza|Vivaldi|《異乎尋常》作品 4||stravaganza|
+vivaldi.op10|Vivaldi|長笛（直笛）協奏曲《海上風暴》《夜》《金翅雀》|tempesta|notte|gardellino|recorder|
+vivaldi.stabat|Vivaldi|《聖母悼歌》|stabat mater|stabat mater|
+vivaldi.nisi|Vivaldi|《若非上主》|nisi dominus|nisi dominus|
+vivaldi.mandolin|Vivaldi|曼陀林協奏曲|mandolin|mandolin|
+pergolesi.stabat|Pergolesi|《聖母悼歌》|stabat mater|stabat mater|
+tartini.devil|Tartini|《魔鬼的顫音》|devil|diable|trillo|teufel|devil|
+telemann.tafel|Telemann|《餐桌音樂》|tafelmusik|tafelmusik|
+telemann.viola|Telemann|G 大調中提琴協奏曲|viola concerto|concerto .*viola|viola|
+rameau.indes|Rameau|《優雅的印度國度》|indes galantes|indes galantes|
+rameau.clavecin|Rameau|大鍵琴曲集（含《鳥兒的呼喚》《鼓》）|rappel des oiseaux|tambourin|clavecin|
+zelenka.trio|Zelenka|三重奏鳴曲||trio sonatas|
+handel.messiah|Handel|《彌賽亞》（含《哈利路亞》）|hallelujah|messiah|
+handel.water|Handel|《水上音樂》|water music|water music|
+handel.fireworks|Handel|《皇家煙火》|fireworks|fireworks|
+handel.op6|Handel|大協奏曲作品 6|concerto grosso|concerti grossi|
+handel.organ|Handel|管風琴協奏曲|organ concerto|concerto .*organ|organ concertos|
+handel.suites|Handel|鍵盤組曲（含《快樂的鐵匠》）|suite|suites|
+handel.zadok|Handel|《祭司札多克》|zadok|coronation anthem|
+handel.rinaldo|Handel|《里納爾多》（《讓我哭泣吧》）|lascia ch'?io pianga|rinaldo|
+handel.serse|Handel|《賽爾斯》（《綠樹成蔭》）|ombra mai|serse|xerxes|
+handel.giulio|Handel|《凱撒大帝》|giulio cesare|giulio cesare|
+handel.solomon|Handel|《所羅門》（《示巴女王的來臨》）|sheba|solomon|
+handel.passacaglia|Handel|《帕薩卡雅舞曲》（哈爾沃森改編）|passacaglia|passacaglia|
+scarlatti.sonatas|D. Scarlatti|鍵盤奏鳴曲||scarlatti|
+bach.goldberg|J.S. Bach|《郭德堡變奏曲》|goldberg|goldberg|Víkingur Ólafsson~Goldberg Variations
+bach.wtc|J.S. Bach|《平均律鍵盤曲集》|well-tempered|wohltemperierte|well-tempered|wohltemperierte|
+bach.cello|J.S. Bach|無伴奏大提琴組曲|cello suite|suite for .*cello|cello suites|
+bach.solo|J.S. Bach|無伴奏小提琴奏鳴曲與組曲（含《夏康》）|(partita|chaconne)|(sonatas (&|and) partitas)|Hilary Hahn~6 Partitas
+bach.brandenburg|J.S. Bach|《布蘭登堡協奏曲》|brandenburg|brandenburg|
+bach.suites|J.S. Bach|管弦樂組曲（含《G 弦之歌》）|orchestral suite|ouverture|suite no|orchestral suites|
+bach.matthew|J.S. Bach|《聖馬太受難曲》|matt|matthew|
+bach.john|J.S. Bach|《聖約翰受難曲》|johannes|john passion|johannes-passion|
+bach.bminor|J.S. Bach|B 小調彌撒|mass in b|messe in h|mass in b minor|
+bach.xmas|J.S. Bach|《聖誕神劇》|weihnacht|christmas oratorio|christmas oratorio|
+bach.magnificat|J.S. Bach|《聖母頌歌》|magnificat|magnificat|
+bach.140|J.S. Bach|清唱劇 BWV 140《醒來吧》|wachet auf|bwv ?140|bwv 140|
+bach.147|J.S. Bach|BWV 147《耶穌，吾民仰望的喜悅》|jesu,? joy|jesus bleibet|herz und mund|bwv ?147|bwv 147|
+bach.51|J.S. Bach|清唱劇 BWV 51《每一處都向神歡呼》|jauchzet gott|bwv ?51|bwv 51|
+bach.82|J.S. Bach|清唱劇 BWV 82《我已滿足》|ich habe genug|bwv ?82|bwv 82|
+bach.sheep|J.S. Bach|《羊兒可以安心吃草》|sheep may|schafe konnen|sheep|
+bach.motets|J.S. Bach|經文歌||motet|
+bach.avemaria|Gounod|巴哈／古諾《聖母頌》|ave maria|ave maria|
+bach.toccata|J.S. Bach|D 小調觸技曲與賦格 BWV 565|toccata|organ works|E. Power Biggs~Bach Organ Favorites
+bach.italian|J.S. Bach|《義大利協奏曲》|italian concerto|italienisches|italian concerto|
+bach.french|J.S. Bach|《法國組曲》|french suite|franzosische|french suites|
+bach.english|J.S. Bach|《英國組曲》|english suite|englische|english suites|
+bach.partitas|J.S. Bach|鍵盤組曲（Partitas）|partita|: partitas$|
+bach.inventions|J.S. Bach|二聲部、三聲部創意曲|invention|invention|
+bach.fugue|J.S. Bach|《賦格的藝術》|art of|contrapunctus|art of fugue|
+bach.offering|J.S. Bach|《音樂的奉獻》|musical offering|musikalisches|musical offering|
+bach.keyconc|J.S. Bach|鍵盤協奏曲|(harpsichord|klavier|piano|cembalo|105[2-8])|(harpsichord concertos|bwv 1052)|
+bach.vnconc|J.S. Bach|小提琴協奏曲（含《雙小提琴》）|violin|violin concertos|
+bach.vnharp|J.S. Bach|小提琴與大鍵琴奏鳴曲|sonata .*violin|violin sonata|violin (&|and) harpsichord|
+bach.gamba|J.S. Bach|古大提琴奏鳴曲|gamba|gamba|
+bach.flute|J.S. Bach|長笛奏鳴曲|flute|flute sonatas|
+bach.lute|J.S. Bach|魯特琴組曲|(lute|99[5-9]|1006a|suite)|(\blute)|
+bach.organ|J.S. Bach|管風琴作品||organ works|E. Power Biggs~Bach Organ Favorites
+gluck.orfeo|Gluck|《奧菲歐與尤麗狄茜》|orfeo|orphee|orfeo|
+haydn.paris|Haydn|巴黎交響曲（《熊》《母雞》《皇后》）|symphony no|paris|
+haydn.london|Haydn|倫敦交響曲（《驚愕》《時鐘》《倫敦》）|symphony no|london|symphonies 93|
+haydn.sturm|Haydn|狂飆時期交響曲（《告別》《悲傷》）|symphony no|sturm und drang|
+haydn.passione|Haydn|第 49 號交響曲《受難》|49|passione|passione|
+haydn.trumpet|Haydn|小號協奏曲|trumpet|trumpet|Wynton Marsalis~Trumpet Concertos
+haydn.cello|Haydn|大提琴協奏曲|cello|cello concertos|
+haydn.op20|Haydn|《太陽》四重奏作品 20||op\. 20|
+haydn.op76|Haydn|弦樂四重奏作品 76（《皇帝》《五度》《日出》）|op\. ?76|op\. 76|
+haydn.serenade|Haydn|《小夜曲》四重奏作品 3 第 5 號（舊題海頓）|op\. ?3|op\. 3|
+haydn.lark|Haydn|《雲雀》四重奏|lark|op\. ?64|lark|
+haydn.seven|Haydn|《十架七言》|seven last|sieben letzten|ultime sette|septem|seven last|
+haydn.gypsy|Haydn|鋼琴三重奏（《吉普賽》）|trio|piano trios|
+haydn.sonatas|Haydn|鍵盤奏鳴曲||piano sonatas|
+haydn.creation|Haydn|《創世紀》|schopfung|creation|schopfung|
+haydn.jahres|Haydn|神劇《四季》|jahreszeiten|jahreszeiten|
+haydn.nelson|Haydn|《納爾遜彌撒》||nelson|
+lmozart.toy|L. Mozart|《玩具交響曲》|toy symphony|kindersinfonie|toy symphony|
+boccherini.minuet|Boccherini|《小步舞曲》|minuet|menuet|boccherini|
+boccherini.madrid|Boccherini|《馬德里夜間街頭音樂》《方當戈》|madrid|fandango|boccherini|
+mozart.s25|Mozart|第 25 號交響曲（《阿瑪迪斯》片頭）|symphony no\. ?25|25|
+mozart.s29|Mozart|第 29 號交響曲|symphony no\. ?29|29|
+mozart.s35|Mozart|第 35、36 號交響曲《哈夫納》《林茲》|haffner|linz|haffner|linz|
+mozart.s38|Mozart|第 38、39 號交響曲《布拉格》|prague|symphony no\. ?39|38-41|
+mozart.s40|Mozart|第 40 號交響曲|symphony no\. ?40|40 & 41|38-41|
+mozart.s41|Mozart|第 41 號交響曲《朱比特》|jupiter|symphony no\. ?41|40 & 41|38-41|
+mozart.k525|Mozart|G 大調小夜曲|kleine nachtmusik|kleine nachtmusik|
+mozart.k361|Mozart|《大組曲》管樂小夜曲|361|gran partita|gran partita|
+mozart.div|Mozart|嬉遊曲 K. 136–138、K. 334|divertimento|divertiment|
+mozart.pc20|Mozart|第 20 號鋼琴協奏曲|concerto no\. ?20|20 & 24|
+mozart.pc21|Mozart|第 21 號鋼琴協奏曲（《鴛鴦戀》）|concerto no\. ?21|467|自彈自指|
+mozart.pc23|Mozart|第 23 號鋼琴協奏曲|concerto no\. ?23|23 & 24|17 & 23|
+mozart.pc24|Mozart|第 24 號鋼琴協奏曲|concerto no\. ?24|20 & 24|23 & 24|
+mozart.pc27|Mozart|第 27 號鋼琴協奏曲|concerto no\. ?27|595|27|
+mozart.k365|Mozart|雙鋼琴協奏曲 K. 365|365|365|
+mozart.vc|Mozart|小提琴協奏曲（《土耳其》等）|violin concerto|violin concertos|
+mozart.k364|Mozart|《交響協奏曲》K. 364|364|sinfonia concertante|364|
+mozart.cl|Mozart|單簧管協奏曲|clarinet concerto|clarinet concerto|
+mozart.horn|Mozart|法國號協奏曲|horn concerto|horn concertos|
+mozart.flute|Mozart|長笛協奏曲|flute concerto|flute concerto|
+mozart.k299|Mozart|長笛與豎琴協奏曲|harp|299|harp|
+mozart.quint|Mozart|弦樂五重奏（G 小調 K. 516）|quintet|string quintets|
+mozart.cq|Mozart|單簧管五重奏|clarinet quintet|clarinet quintet|
+mozart.haydnq|Mozart|《海頓》四重奏（《不諧和音》《狩獵》）|quartet|haydn quartets|late string quartets|
+mozart.pq|Mozart|鋼琴四重奏|piano quartet|piano quartets|
+mozart.vs|Mozart|小提琴奏鳴曲|sonata|violin sonatas|
+mozart.k448|Mozart|雙鋼琴奏鳴曲 K. 448|448|two pianos|448|
+mozart.sonatas|Mozart|鋼琴奏鳴曲（K. 331《土耳其進行曲》、K. 545）|331|545|piano sonatas|
+mozart.k265|Mozart|《小星星變奏曲》|vous dirai|265|vous dirai|
+mozart.fantasia|Mozart|D 小調幻想曲|fantas|fantasias|
+mozart.requiem|Mozart|《安魂曲》|requiem|lacrim|requiem|
+mozart.cminor|Mozart|C 小調彌撒|427|mass in c minor|mass in c minor|
+mozart.krönung|Mozart|《加冕彌撒》|317|kronung|coronation|coronation|
+mozart.exsultate|Mozart|《喜悅歡騰》（《哈利路亞》）|exsultate|exsultate|
+mozart.averum|Mozart|《聖體頌》|ave verum|ave verum|
+mozart.laudate|Mozart|《讚美我主》（《懺悔者的晚禱》）|laudate dominum|laudate|
+mozart.figaro|Mozart|《費加洛婚禮》|figaro|figaro|
+mozart.giovanni|Mozart|《唐喬望尼》|giovanni|giovanni|
+mozart.cosi|Mozart|《女人皆如此》|cosi|cosi|
+mozart.flute.opera|Mozart|《魔笛》（夜后詠嘆調）|zauberflote|magic flute|zauberflote|
+mozart.entf|Mozart|《後宮誘逃》|entfuhrung|entfuhrung|
+mozart.tito|Mozart|《狄托的仁慈》|clemenza|tito|clemenza|
+mozart.idomeneo|Mozart|《伊多美尼歐》|idomeneo|idomeneo|
+czerny.etudes|Czerny|鋼琴練習曲（作品 299、849）|299|849|740|etude|czerny|
+hummel.trumpet|Hummel|小號協奏曲|trumpet|hummel|Wynton Marsalis~Trumpet Concertos
+hummel.pc|Hummel|A 小調鋼琴協奏曲|piano concerto|hummel.*piano|
+field.nocturnes|Field|夜曲集|nocturne|nocturne|
+clementi.sonatina|Clementi|小奏鳴曲（作品 36）|sonatin|sonatinen|
+beeth.s3|Beethoven|第三號交響曲《英雄》|symphony no\. ?3|eroica|
+beeth.s5|Beethoven|第五號交響曲《命運》|symphony no\. ?5|symphony no\. 5|symphonies 5|
+beeth.s6|Beethoven|第六號交響曲《田園》|pastoral|symphony no\. ?6|pastoral|
+beeth.s7|Beethoven|第七號交響曲|symphony no\. ?7|symphonies 5 & 7|
+beeth.s9|Beethoven|第九號交響曲《合唱》|symphony no\. ?9|symphony no\. 9|
+beeth.sall|Beethoven|交響曲全集|symphony no|(9 symphonies|the symphonies|beethoven: symphonies|symphonies$)|
+beeth.pc3|Beethoven|第三號鋼琴協奏曲|concerto no\. ?3|piano concerto no\. 3|beethoven: piano concertos|
+beeth.pc4|Beethoven|第四號鋼琴協奏曲|concerto no\. ?4|beethoven: piano concertos|Artur Schnabel~Schnabel Plays the Beethoven Piano Concertos
+beeth.pc5|Beethoven|第五號鋼琴協奏曲《皇帝》|emperor|concerto no\. ?5|emperor|beethoven: piano concertos|
+beeth.vc|Beethoven|小提琴協奏曲|violin concerto|violin concerto|
+beeth.triple|Beethoven|三重協奏曲|triple|56|triple concerto|
+beeth.romance|Beethoven|小提琴浪漫曲|romance|romance|
+beeth.choral|Beethoven|《合唱幻想曲》|choral fantas|chorfantasie|fantasia .*80|choral fantasy|
+beeth.egmont|Beethoven|《艾格蒙》序曲|egmont|egmont|
+beeth.overtures|Beethoven|序曲集（《柯里奧蘭》《蕾奧諾拉第三號》）|coriolan|leonor|overtures|
+beeth.wellington|Beethoven|《威靈頓的勝利》|wellington|wellington|
+beeth.fidelio|Beethoven|《費黛里奧》|fidelio|fidelio|
+beeth.missa|Beethoven|《莊嚴彌撒》|missa solemnis|missa solemnis|
+beeth.moonlight|Beethoven|《月光》奏鳴曲|moonlight|sonata no\. ?14|8, 14, 23|complete piano sonatas|
+beeth.pathetique|Beethoven|《悲愴》奏鳴曲|pathetique|sonata no\. ?8|8, 14, 23|complete piano sonatas|
+beeth.appassionata|Beethoven|《熱情》《華德斯坦》奏鳴曲|appassionata|waldstein|appassionata|8, 14, 23|
+beeth.hammer|Beethoven|《漢馬克拉維》奏鳴曲|hammerklavier|sonata no\. ?29|hammerklavier|late piano sonatas|
+beeth.late|Beethoven|晚期三首鋼琴奏鳴曲（作品 109–111）|sonata no\. ?3[012]|late piano sonatas|complete piano sonatas|
+beeth.diabelli|Beethoven|《迪亞貝里變奏曲》|diabelli|diabelli|
+beeth.elise|Beethoven|《給愛麗絲》|elise|elise|
+beeth.archduke|Beethoven|《大公》三重奏|archduke|archduke|
+beeth.kreutzer|Beethoven|小提琴奏鳴曲《春》《克羅采》|kreutzer|spring|violin sonatas|kreutzer|
+beeth.cellos|Beethoven|大提琴奏鳴曲|cello|cello sonatas|piano and violoncello|
+beeth.midq|Beethoven|《拉蘇莫夫斯基》四重奏||complete string quartets|beethoven: string quartets|
+beeth.lateq|Beethoven|晚期弦樂四重奏（《大賦格》）||late (string )?quartets|
+beeth.septet|Beethoven|七重奏|septet|septet|
+beeth.ferne|Beethoven|《致遠方的愛人》|ferne geliebte|ferne geliebte|
+paganini.caprices|Paganini|二十四首隨想曲|caprice|caprices|
+paganini.vc1|Paganini|第一號小提琴協奏曲|concerto no\. ?1|violin concertos|
+paganini.campanella|Paganini|第二號小提琴協奏曲《鐘》|campanella|concerto no\. ?2|violin concertos|
+weber.freischutz|Weber|《魔彈射手》|freischutz|freischutz|
+weber.invitation|Weber|《邀舞》|invitation|aufforderung|invitation|
+weber.clarinet|Weber|單簧管協奏曲|clarinet|clarinet|
+schubert.s5|Schubert|第五號交響曲|symphony no\. ?5|symphonies 3, 5|
+schubert.s8|Schubert|第八號交響曲《未完成》|unfinished|symphony no\. ?8|unfinished|
+schubert.s9|Schubert|第九號交響曲《偉大》|symphony no\. ?9|symphony no\. 9|
+schubert.rosamunde|Schubert|《羅莎蒙德》|rosamunde|rosamunde|
+schubert.trout|Schubert|《鱒魚》五重奏|trout|forellen|667|trout|
+schubert.quintet|Schubert|弦樂五重奏 D. 956|956|string quintet|
+schubert.octet|Schubert|八重奏|octet|octet|
+schubert.maiden|Schubert|《死與少女》四重奏|death and the maiden|810|death and the maiden|
+schubert.d887|Schubert|第十五號弦樂四重奏 D. 887|887|d 887|
+schubert.d898|Schubert|第一號鋼琴三重奏 D. 898|898|d 898|
+schubert.d929|Schubert|第二號鋼琴三重奏 D. 929（《亂世兒女》配樂）|929|piano trio no\. ?2|929|
+schubert.arpeggione|Schubert|《琶音琴》奏鳴曲|arpeggione|arpeggione|
+schubert.impromptus|Schubert|即興曲|impromptu|impromptus|
+schubert.moments|Schubert|《樂興之時》|moments? music|moments? music|
+schubert.wanderer|Schubert|《流浪者幻想曲》|wanderer|wanderer|
+schubert.d960|Schubert|晚期鋼琴奏鳴曲 D. 958–960|960|d\. ?960|late piano sonatas|
+schubert.d940|Schubert|F 小調四手聯彈幻想曲|940|fantas.*f minor|940|
+schubert.winterreise|Schubert|《冬之旅》|winterreise|gute nacht|winterreise|
+schubert.mullerin|Schubert|《美麗的磨坊少女》|mullerin|mullerin|
+schubert.schwanen|Schubert|《天鵝之歌》（《小夜曲》）|schwanengesang|standchen|schwanengesang|
+schubert.erlkonig|Schubert|《魔王》《野玫瑰》《鱒魚》|erlkonig|heidenroslein|forelle|lieder|
+schubert.avemaria|Schubert|《聖母頌》|ave maria|ellens|ave maria|
